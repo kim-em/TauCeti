@@ -10,39 +10,48 @@ public import Mathlib.Algebra.DirectSum.Decomposition
 public import Mathlib.Algebra.GradedMulAction
 public import Mathlib.RingTheory.Finiteness.Basic
 import TauCeti.Algebra.DirectSum.Internal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous generators of decomposed modules
 
-Let `M` be a module over a semiring `B` with a decomposition `ℳ` of `M` into additive subobjects,
-for instance submodules over some other semiring, or plain additive submonoids. No base semiring
-is involved, and the first two results need no compatibility between the action of `B` and `ℳ`:
+Let $`M` be a module over a semiring $`B` with a decomposition $`\mathcal{M}` of $`M` into additive
+subobjects, for instance submodules over some other semiring, or plain additive submonoids. No base
+semiring is involved, and the first two results need no compatibility between the action of $`B` and
+$`\mathcal{M}`:
 
-* the homogeneous elements span `M` over `B`
-  (`TauCeti.GradedModule.span_setOf_exists_mem_piece_eq_top`);
-* if `M` is finitely generated over `B`, it is spanned over `B` by finitely many homogeneous
+* the homogeneous elements span $`M` over $`B`
+  ({forward}`TauCeti.GradedModule.span_setOf_exists_mem_piece_eq_top`);
+* if $`M` is finitely generated over $`B`, it is spanned over $`B` by finitely many homogeneous
   elements, recorded together with their degrees
-  (`TauCeti.GradedModule.exists_finset_homogeneous_span`).
+  ({forward}`TauCeti.GradedModule.exists_finset_homogeneous_span`).
 
-The last two results take a `ℤ`-indexed decomposition `ℳ` and a decomposition `ℬ` of `B` into
-additive subobjects, compatible with the action in the sense that a scalar of degree `i` sends
-`ℳ j` into `ℳ (j + i)` (for a degree map `e` on the index type of `ℬ`, into `ℳ (j + e i)`):
+The last two results take a $`\mathbb{Z}`-indexed decomposition $`\mathcal{M}` and a decomposition
+$`\mathcal{B}` of $`B` into additive subobjects, compatible with the action in the sense that a
+scalar of degree $`i` sends $`\mathcal{M} j` into $`\mathcal{M} (j + i)` (for a degree map $`e` on
+the index type of $`\mathcal{B}`, into $`\mathcal{M} (j + e(i))`):
 
-* for an `ℕ`-indexed `ℬ`, any `m ∈ ℳ d` in the `B`-span of homogeneous elements `G` is a sum over
-  the elements of `G` of degree `≤ d` with coefficients of degree `(d - p.1).toNat`
-  (`TauCeti.GradedModule.exists_eq_sum_filter_decompose_smul`);
-* if `M` is finitely generated over `B` and every scalar of negative degree vanishes, then the
-  pieces `ℳ d` vanish for all `d` below some integer `d₀`
-  (`TauCeti.GradedModule.exists_forall_lt_forall_mem_piece_eq_zero`). This covers both an
-  `ℕ`-indexed `ℬ`, with `e` the cast to `ℤ`, and a `ℤ`-indexed `ℬ` concentrated in nonnegative
-  degrees, with `e` the identity.
+* for an $`\mathbb{N}`-indexed $`\mathcal{B}`, any $`m \in \mathcal{M} d` in the $`B`-span of
+  homogeneous elements $`G` is a sum over the elements of $`G` of degree $`\le d` with coefficients
+  of degree $`\operatorname{toNat}(d - p_1)`
+  ({forward}`TauCeti.GradedModule.exists_eq_sum_filter_decompose_smul`);
+* if $`M` is finitely generated over $`B` and every scalar of negative degree vanishes, then the
+  pieces $`\mathcal{M} d` vanish for all $`d` below some integer $`d_0`
+  ({forward}`TauCeti.GradedModule.exists_forall_lt_forall_mem_piece_eq_zero`). This covers both an
+  $`\mathbb{N}`-indexed $`\mathcal{B}`, with $`e` the cast to $`\mathbb{Z}`, and a
+  $`\mathbb{Z}`-indexed $`\mathcal{B}` concentrated in nonnegative degrees, with $`e` the identity.
 
-Finally, for `ℕ`-indexed decompositions `𝒜` of `A` and `ℳ` of `M` into submodules over a base
-semiring, compatible in the sense of `SetLike.GradedSMul 𝒜 ℳ`, if `A` is generated in degree one
-(`𝒜 (n + 1) ≤ 𝒜 1 * 𝒜 n`) and `M` is finitely generated over `A`, then `M` is eventually
-generated in degree one: `ℳ (k + 1) = 𝒜 1 • ℳ k` for all large `k`
-(`TauCeti.GradedModule.exists_forall_ge_piece_add_one_eq_smul`). For the Rees algebra this is
-`reesAlgebra.exists_forall_ge_piece_add_one_eq_grade_one_smul`.
+Finally, for $`\mathbb{N}`-indexed decompositions $`\mathcal{A}` of $`A` and $`\mathcal{M}` of $`M`
+into submodules over a base semiring, compatible in the sense of the class
+{name}`SetLike.GradedSMul` for $`\mathcal{A}` and $`\mathcal{M}`, if $`A` is generated in degree one
+($`\mathcal{A}(n + 1) \le \mathcal{A}(1) \cdot \mathcal{A}(n)`) and $`M` is finitely generated over
+$`A`, then $`M` is eventually generated in degree one:
+$`\mathcal{M} (k + 1) = \mathcal{A} 1 \cdot \mathcal{M} k` for all large $`k`
+({forward}`TauCeti.GradedModule.exists_forall_ge_piece_add_one_eq_smul`). For the Rees algebra this
+is
+{name (scope := "TauCeti.RingTheory.ReesAlgebra.GradedModule")}`reesAlgebra.exists_forall_ge_piece_add_one_eq_grade_one_smul`.
 -/
 
 public section
@@ -51,9 +60,9 @@ open DirectSum
 
 namespace TauCeti.GradedModule
 
-/-- The homogeneous elements of a decomposition `ℳ` of `M` into additive subobjects span `M` over
-any semiring acting on `M`. No compatibility between that action and the decomposition is
-needed. -/
+/-- The homogeneous elements of a decomposition {lean}`ℳ` of {lean}`M` into additive subobjects span
+{lean}`M` over any semiring acting on {lean}`M`. No compatibility between that action and the
+decomposition is needed. -/
 theorem span_setOf_exists_mem_piece_eq_top {M ι σ : Type*} (S : Type*) [Semiring S]
     [AddCommMonoid M] [Module S M] [DecidableEq ι] [SetLike σ M] [AddSubmonoidClass σ M]
     (ℳ : ι → σ) [Decomposition ℳ] : Submodule.span S {x : M | ∃ i, x ∈ ℳ i} = ⊤ := by
@@ -62,11 +71,14 @@ theorem span_setOf_exists_mem_piece_eq_top {M ι σ : Type*} (S : Type*) [Semiri
   rw [← sum_support_decompose ℳ x]
   exact Submodule.sum_mem _ fun i _ ↦ Submodule.subset_span ⟨i, (decompose ℳ x i).property⟩
 
-/-- A module that is finitely generated over a semiring `B` and decomposed into additive
-subobjects `ℳ` is spanned over `B` by finitely many homogeneous elements, recorded together with
-their degrees. No compatibility between the action of `B` and the decomposition is needed. This is
-the module analogue of Mathlib's `GradedAlgebra.exists_finset_adjoin_eq_top_and_homogeneous` and of
-its semiring variant `TauCeti.GradedAlgebra.exists_finset_adjoin_eq_top_and_mem_grade_ne_zero`. -/
+/-- A module that is finitely generated over a semiring {lean}`B` and decomposed into additive
+subobjects {lean}`ℳ` is spanned over {lean}`B` by finitely many homogeneous elements, recorded
+together with their degrees. No compatibility between the action of {lean}`B` and the decomposition
+is needed. This is the module analogue of Mathlib's
+{name (scope := "Mathlib.RingTheory.GradedAlgebra.FiniteType")}`GradedAlgebra.exists_finset_adjoin_eq_top_and_homogeneous`
+and of its semiring variant
+{name (scope := "TauCeti.RingTheory.GradedAlgebra.FiniteType")}`TauCeti.GradedAlgebra.exists_finset_adjoin_eq_top_and_mem_grade_ne_zero`.
+-/
 theorem exists_finset_homogeneous_span {B M ι σM : Type*} [DecidableEq ι] [Semiring B]
     [AddCommMonoid M] [Module B M] [Module.Finite B M] [SetLike σM M] [AddSubmonoidClass σM M]
     (ℳ : ι → σM) [Decomposition ℳ] :
@@ -86,10 +98,12 @@ theorem exists_finset_homogeneous_span {B M ι σM : Type*} [DecidableEq ι] [Se
   ext
   simp
 
-/-- Let `ℬ` be an `ℕ`-indexed decomposition of `B` and `ℳ` a `ℤ`-indexed decomposition of the
-`B`-module `M`, both into additive subobjects, such that a scalar of degree `i` sends `ℳ j` into
-`ℳ (j + i)`. Then any `m ∈ ℳ d` in the `B`-span of homogeneous elements `G` decomposes as a sum
-over those elements of degree `≤ d` with coefficients of degree `(d - p.1).toNat`. -/
+/-- Let {lean}`ℬ` be an $`\mathbb{N}`-indexed decomposition of {lean}`B` and {lean}`ℳ` a
+$`\mathbb{Z}`-indexed decomposition of the {lean}`B`-module {lean}`M`, both into additive
+subobjects, such that a scalar of degree $`i` sends $`\mathcal{M} j` into $`\mathcal{M} (j + i)`.
+Then any {lean}`m ∈ ℳ d` in the {lean}`B`-span of homogeneous elements {lean}`G` decomposes as a sum
+over those elements of degree $`\le d` with coefficients of degree $`\operatorname{toNat}(d - p_1)`.
+-/
 theorem exists_eq_sum_filter_decompose_smul {B M σB σM : Type*} [Semiring B] [SetLike σB B]
     [AddSubmonoidClass σB B] (ℬ : ℕ → σB) [Decomposition ℬ]
     [AddCommMonoid M] [Module B M] [SetLike σM M] [AddSubmonoidClass σM M] (ℳ : ℤ → σM)
@@ -113,11 +127,12 @@ theorem exists_eq_sum_filter_decompose_smul {B M σB σM : Type*} [Semiring B] [
       (fun i b hb ↦ hgraded i _ b hb _ (hGmem p.val p.property)) (Finset.mem_filter.mp hp).2
       (c p)
 
-/-- **Vanishing in sufficiently negative degrees.** Let `ℬ` be a decomposition of `B` into additive
-subobjects, with a degree map `e` to `ℤ` under which every scalar of negative degree vanishes, and
-let `ℳ` be a `ℤ`-indexed decomposition of the finitely generated `B`-module `M` into additive
-subobjects such that a scalar in `ℬ i` sends `ℳ j` into `ℳ (j + e i)`. Then `ℳ d` vanishes for
-all `d` below some integer `d₀`. -/
+/-- *Vanishing in sufficiently negative degrees.* Let {lean}`ℬ` be a decomposition of {lean}`B` into
+additive subobjects, with a degree map {lean}`e` to $`\mathbb{Z}` under which every scalar of
+negative degree vanishes, and let {lean}`ℳ` be a $`\mathbb{Z}`-indexed decomposition of the finitely
+generated {lean}`B`-module {lean}`M` into additive subobjects such that a scalar in $`\mathcal{B} i`
+sends $`\mathcal{M} j` into $`\mathcal{M} (j + e(i))`. Then $`\mathcal{M} d` vanishes for all $`d`
+below some integer $`d_0`. -/
 theorem exists_forall_lt_forall_mem_piece_eq_zero {ιB B M σB σM : Type*} [DecidableEq ιB]
     [Semiring B] [SetLike σB B] [AddSubmonoidClass σB B] (ℬ : ιB → σB) [Decomposition ℬ]
     [AddCommMonoid M] [Module B M] [Module.Finite B M] [SetLike σM M] [AddSubmonoidClass σM M]
@@ -148,8 +163,8 @@ variable {R A M : Type*} [Semiring R] [Semiring A] [Module R A] [IsScalarTower R
   {𝒜 : ℕ → Submodule R A} [AddCommMonoid M] [Module R M] [Module A M] [IsScalarTower R A M]
   {ℳ : ℕ → Submodule R M} [SetLike.GradedSMul 𝒜 ℳ]
 
-/-- Over a scalar grading `𝒜` generated in degree one, a scalar of degree `n + 1` sends `ℳ j`
-into `𝒜 1 • ℳ (j + n)`. -/
+/-- Over a scalar grading {lean}`𝒜` generated in degree one, a scalar of degree $`n + 1` sends
+{lean}`ℳ j` into {lean}`𝒜 1 • ℳ (j + n)`. -/
 private theorem smul_mem_piece_one_smul (h𝒜 : ∀ n, 𝒜 (n + 1) ≤ 𝒜 1 * 𝒜 n) {n j : ℕ} {b : A}
     (hb : b ∈ 𝒜 (n + 1)) {m : M} (hm : m ∈ ℳ j) : b • m ∈ 𝒜 1 • ℳ (j + n) := by
   refine Submodule.mul_induction_on (h𝒜 n hb) (fun a ha c hc ↦ ?_) fun x y hx hy ↦ ?_
@@ -159,11 +174,13 @@ private theorem smul_mem_piece_one_smul (h𝒜 : ∀ n, 𝒜 (n + 1) ≤ 𝒜 1 
     exact add_mem hx hy
 
 variable (𝒜 ℳ) in
-/-- **Eventual generation in degree one.** Let `𝒜` be an `ℕ`-indexed decomposition of `A` into
-`R`-submodules that is generated in degree one, `𝒜 (n + 1) ≤ 𝒜 1 * 𝒜 n`, and let `ℳ` be an
-`ℕ`-indexed decomposition into `R`-submodules of a finitely generated `A`-module `M`, so that a
-scalar of degree `i` sends `ℳ j` into `ℳ (i + j)` (`SetLike.GradedSMul 𝒜 ℳ`). Then there is `d`
-such that `ℳ (k + 1) = 𝒜 1 • ℳ k` for all `k ≥ d`. -/
+/-- *Eventual generation in degree one.* Let {lean}`𝒜` be an $`\mathbb{N}`-indexed decomposition of
+{lean}`A` into {lean}`R`-submodules that is generated in degree one,
+$`\mathcal{A}(n + 1) \le \mathcal{A}(1) \cdot \mathcal{A}(n)`, and let {lean}`ℳ` be an
+$`\mathbb{N}`-indexed decomposition into {lean}`R`-submodules of a finitely generated
+{lean}`A`-module {lean}`M`, so that a scalar of degree $`i` sends $`\mathcal{M} j` into
+$`\mathcal{M} (i + j)` ({lean}`SetLike.GradedSMul 𝒜 ℳ`). Then there is $`d` such that
+$`\mathcal{M} (k + 1) = \mathcal{A} 1 \cdot \mathcal{M} k` for all $`k \ge d`. -/
 theorem exists_forall_ge_piece_add_one_eq_smul [Decomposition 𝒜] [Decomposition ℳ]
     [Module.Finite A M] (h𝒜 : ∀ n, 𝒜 (n + 1) ≤ 𝒜 1 * 𝒜 n) :
     ∃ d, ∀ k ≥ d, ℳ (k + 1) = 𝒜 1 • ℳ k := by

@@ -6,14 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Module.Torsion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torsion elements over a domain
 
 Over a commutative domain every nonzero scalar is a nonzerodivisor, so an element of a module is
-torsion exactly when its annihilator `Ideal.torsionOf R M x` is nonzero
-(`Ideal.torsionOf_ne_bot_iff_mem_torsion`). Thus a cyclic submodule `R ∙ x` is either free of
-rank one, when the annihilator vanishes, or contained in the torsion submodule; this is the
+torsion exactly when its annihilator {name}`Ideal.torsionOf` $`R` $`M` $`x` is nonzero
+({forward}`Ideal.torsionOf_ne_bot_iff_mem_torsion`). Thus a cyclic submodule $`R \cdot x` is either
+free of rank one, when the annihilator vanishes, or contained in the torsion submodule; this is the
 dichotomy between the free and the torsion summands of a cyclic decomposition.
 -/
 

@@ -7,48 +7,61 @@ module
 
 public import TauCeti.Algebra.Module.ZLattice.BasisChange
 public import TauCeti.Algebra.Module.ZLattice.Family.DiffeomorphProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basis independence of the trivializations of a family of tori
 
-Let `P : Y → (Λ →ₗ[ℤ] E)` be a `C^n` family of full lattices, parametrized by a real manifold `Y`.
-Each `ℤ`-basis `b` of `Λ` gives a smooth global trivialization
-`TauCeti.torusFamilyDiffeomorphProd P b : (Y × E)/Λ ≃ Y × ℝ^ι/ℤ^ι` over `Y`, sending `[y, v]` to
-`y` and the class of the coordinates of `v` in the period basis `P y (b i)`.
+Let $`P` a map from $`Y` to the $`\mathbb{Z}`-linear maps from $`\Lambda` to $`E` be a $`C^n` family
+of full lattices, parametrized by a real manifold $`Y`. Each $`\mathbb{Z}`-basis $`b` of $`\Lambda`
+gives a smooth global trivialization {name}`TauCeti.torusFamilyDiffeomorphProd` of $`P` and $`b`,
+a diffeomorphism $`(Y \times E)/\Lambda \simeq Y \times \mathbb{R}^{\iota}/\mathbb{Z}^{\iota}` over
+$`Y`, sending $`[y, v]` to $`y` and the class of the coordinates of $`v` in the period
+basis $`P(y)(b(i))`.
 
-This file proves that the trivializations for two `ℤ`-bases `b` and `c` of `Λ` differ by one fixed
-change of coordinates of the standard torus, the diffeomorphism `Module.Basis.torusCoordChange b c`
-induced by the integral change-of-basis matrix `c.toMatrix b`: the transition map
-`(Y × ℝ^ι/ℤ^ι) ≃ (Y × ℝ^κ/ℤ^κ)` is the identity on `Y` times this diffeomorphism, independently of
-the parameter `y` and of the periods. The reason is that the period coordinates at `y` in the two
-bases differ by the real coordinate change `Module.Basis.realCoordChange b c`, which does not
-involve `P` (`TauCeti.realCoordChange_periodBasis_equivFun`). The same holds for the topological
-trivialization `TauCeti.torusFamilyHomeomorphProd` of a continuous family, with the induced
-equivalence of quotient groups `ℝ^ι/ℤ^ι ≃ ℝ^κ/ℤ^κ` on the torus factor.
+This file proves that the trivializations for two $`\mathbb{Z}`-bases $`b` and $`c` of $`\Lambda`
+differ by one fixed change of coordinates of the standard torus, the diffeomorphism
+{name}`Module.Basis.torusCoordChange` of $`b` and $`c` induced by the integral change-of-basis
+matrix {name}`Module.Basis.toMatrix` of $`c` and $`b`: the transition map
+$`(Y \times \mathbb{R}^{\iota}/\mathbb{Z}^{\iota}) \simeq (Y \times \mathbb{R}^{\kappa}/\mathbb{Z}^{\kappa})`
+is the identity on $`Y` times this diffeomorphism, independently of the parameter $`y` and of the
+periods. The reason is that the period coordinates at $`y` in the two bases differ by the real
+coordinate change {name}`Module.Basis.realCoordChange` of $`b` and $`c`, which does not involve $`P`
+({forward}`TauCeti.realCoordChange_periodBasis_equivFun`). The same holds for the topological
+trivialization {name}`TauCeti.torusFamilyHomeomorphProd` of a continuous family, with the induced
+equivalence of quotient groups
+$`\mathbb{R}^{\iota}/\mathbb{Z}^{\iota} \simeq \mathbb{R}^{\kappa}/\mathbb{Z}^{\kappa}` on the torus
+factor.
 
 On the torus factor, the transition map is induced by the real-linear map
-`Module.Basis.realCoordChange b c` of the covering vector spaces. Nothing here says that a
-complex family is holomorphically trivial.
+{name}`Module.Basis.realCoordChange` of $`b` and $`c` on the covering vector spaces. Nothing here
+says that a complex family is holomorphically trivial.
 
 ## Main results
 
-* `TauCeti.periodBasis_toMatrix_periodBasis`: at every `y`, the change-of-basis matrix between
-  the period bases for `b` and `c` is the integral matrix `c.toMatrix b`.
-* `TauCeti.realCoordChange_periodBasis_equivFun`: the period coordinates in the bases `b` and `c`
-  differ by the integral change of coordinates.
-* `TauCeti.torusFamilyHomeomorphProd_eq_prodMap_quotientEquiv`: the topological trivialization
-  for `c` is the trivialization for `b` followed by the equivalence of standard tori induced by
-  `Module.Basis.realCoordChange b c` on the torus factor.
-* `TauCeti.coe_torusFamilyHomeomorphProd_symm_trans`: the transition homeomorphism between the two
-  topological trivializations is the identity of `Y` times that equivalence of standard tori.
-* `TauCeti.torusFamilyDiffeomorphProd_eq_prodMap_torusCoordChange`: the trivialization for `c`
-  is the trivialization for `b` followed by `Module.Basis.torusCoordChange b c` on the torus factor.
-* `TauCeti.coe_torusFamilyDiffeomorphProd_symm_trans`: the transition diffeomorphism between the
-  two trivializations is `Prod.map id (Module.Basis.torusCoordChange b c)`.
+* {forward}`TauCeti.periodBasis_toMatrix_periodBasis`: at every $`y`, the change-of-basis matrix
+  between the period bases for $`b` and $`c` is the integral matrix {name}`Module.Basis.toMatrix` of
+  $`c` and $`b`.
+* {forward}`TauCeti.realCoordChange_periodBasis_equivFun`: the period coordinates in the bases $`b`
+  and $`c` differ by the integral change of coordinates.
+* {forward}`TauCeti.torusFamilyHomeomorphProd_eq_prodMap_quotientEquiv`: the topological
+  trivialization for $`c` is the trivialization for $`b` followed by the equivalence of standard
+  tori induced by {name}`Module.Basis.realCoordChange` of $`b` and $`c` on the torus factor.
+* {forward}`TauCeti.coe_torusFamilyHomeomorphProd_symm_trans`: the transition homeomorphism between
+  the two topological trivializations is the identity of $`Y` times that equivalence of standard
+  tori.
+* {forward}`TauCeti.torusFamilyDiffeomorphProd_eq_prodMap_torusCoordChange`: the trivialization for
+  $`c` is the trivialization for $`b` followed by {name}`Module.Basis.torusCoordChange` of $`b` and
+  $`c` on the torus factor.
+* {forward}`TauCeti.coe_torusFamilyDiffeomorphProd_symm_trans`: the transition diffeomorphism
+  between the two trivializations is {name}`Prod.map` of {name}`id` and
+  {name}`Module.Basis.torusCoordChange` of $`b` and $`c`.
 
 ## References
 
-* Christina Birkenhake and Herbert Lange, *Complex Abelian Varieties*, second edition,
+* Christina Birkenhake and Herbert Lange, _Complex Abelian Varieties_, second edition,
   Grundlehren der mathematischen Wissenschaften 302, Springer, 2004, Chapter 8 (families of
   complex tori given by period matrices).
 * The basis independence of the topological trivialization follows Tau Ceti
@@ -69,9 +82,9 @@ variable {Y : Type*} {Λ : Type*} [AddCommGroup Λ]
   (P : Y → Λ →ₗ[ℤ] E) [∀ y, DiscreteTopology (LinearMap.range (P y))]
   [∀ y, IsZLattice ℝ (LinearMap.range (P y))]
 
-/-- **The period change-of-basis matrix is constant.** At every `y`, the matrix expressing the
-period basis for `b` in the period basis for `c` is the integral change-of-basis matrix
-`c.toMatrix b`, independently of `y` and of the periods. -/
+/-- *The period change-of-basis matrix is constant.* At every {lean}`y`, the matrix expressing the
+period basis for {lean}`b` in the period basis for {lean}`c` is the integral change-of-basis matrix
+{lean}`c.toMatrix b`, independently of {lean}`y` and of the periods. -/
 @[simp] theorem periodBasis_toMatrix_periodBasis {ι κ : Type*} (b : Basis ι ℤ Λ) (c : Basis κ ℤ Λ)
     (hinj : ∀ y, Injective (P y)) (y : Y) :
     (periodBasis P c hinj y).toMatrix (periodBasis P b hinj y) =
@@ -79,9 +92,11 @@ period basis for `b` in the period basis for `c` is the integral change-of-basis
   ext j i
   simp [Basis.toMatrix_apply]
 
-/-- **Change of basis for period coordinates.** The coordinates of `v` in the period basis
-`P y (c j)` are obtained from its coordinates in the period basis `P y (b i)` by the integral
-change of coordinates from `b` to `c`, which depends neither on `y` nor on the periods. -/
+/-- *Change of basis for period coordinates.* The coordinates of {lean}`v` in the period basis
+$`P(y)(c(j))` are obtained from its coordinates in the period basis $`P(y)(b(i))` by the integral
+change of coordinates from {lean}`b` to {lean}`c`, which depends neither on {lean}`y` nor on the
+periods.
+-/
 theorem realCoordChange_periodBasis_equivFun {ι κ : Type*} [Fintype ι] [Fintype κ]
     (b : Basis ι ℤ Λ) (c : Basis κ ℤ Λ) (hinj : ∀ y, Injective (P y)) (y : Y) (v : E) :
     b.realCoordChange c ((periodBasis P b hinj y).equivFun v) =
@@ -106,10 +121,11 @@ variable {Y : Type*} [TopologicalSpace Y] {Λ : Type*} [AddCommGroup Λ]
   {ι κ : Type*} [Fintype ι] [Fintype κ] (b : Basis ι ℤ Λ) (c : Basis κ ℤ Λ)
   (hinj : ∀ y, Injective (P y)) (hcont : ∀ l, Continuous fun y ↦ P y l)
 
-/-- **Basis independence of the topological trivialization.** The global trivialization of a
-continuous family of tori for the `ℤ`-basis `c` is the trivialization for the `ℤ`-basis `b`
-followed, on the standard torus factor, by the fixed equivalence `ℝ^ι/ℤ^ι ≃ ℝ^κ/ℤ^κ` induced by
-the real coordinate change `Module.Basis.realCoordChange b c`. -/
+/-- *Basis independence of the topological trivialization.* The global trivialization of a
+continuous family of tori for the $`\mathbb{Z}`-basis {lean}`c` is the trivialization for the
+$`\mathbb{Z}`-basis {lean}`b` followed, on the standard torus factor, by the fixed equivalence
+$`\mathbb{R}^{\iota}/\mathbb{Z}^{\iota} \simeq \mathbb{R}^{\kappa}/\mathbb{Z}^{\kappa}` induced by
+the real coordinate change {lean}`Module.Basis.realCoordChange b c`. -/
 theorem torusFamilyHomeomorphProd_eq_prodMap_quotientEquiv
     (z : letI := periodAddAction P; AddAction.orbitRel.Quotient Λ (Y × E)) :
     torusFamilyHomeomorphProd P c hinj hcont z =
@@ -124,10 +140,11 @@ theorem torusFamilyHomeomorphProd_eq_prodMap_quotientEquiv
         LinearEquiv.restrictScalars_apply,
     realCoordChange_periodBasis_equivFun]
 
-/-- **The transition between two topological trivializations.** For two `ℤ`-bases `b` and `c` of
-`Λ`, the transition homeomorphism from the topological trivialization of the family for `b` to the
-one for `c` is the identity of `Y` times the fixed equivalence `ℝ^ι/ℤ^ι ≃ ℝ^κ/ℤ^κ` induced by
-`Module.Basis.realCoordChange b c`. -/
+/-- *The transition between two topological trivializations.* For two $`\mathbb{Z}`-bases {lean}`b`
+and {lean}`c` of {lean}`Λ`, the transition homeomorphism from the topological trivialization of the
+family for {lean}`b` to the one for {lean}`c` is the identity of {lean}`Y` times the fixed
+equivalence $`\mathbb{R}^{\iota}/\mathbb{Z}^{\iota} \simeq \mathbb{R}^{\kappa}/\mathbb{Z}^{\kappa}`
+induced by {lean}`Module.Basis.realCoordChange b c`. -/
 theorem coe_torusFamilyHomeomorphProd_symm_trans :
     ⇑((torusFamilyHomeomorphProd P b hinj hcont).symm.trans
         (torusFamilyHomeomorphProd P c hinj hcont)) =
@@ -150,9 +167,10 @@ variable {EY : Type*} [NormedAddCommGroup EY] [NormedSpace ℝ EY] {H : Type*} [
   (hinj : ∀ y, Injective (P y)) {n : WithTop ℕ∞} [IsManifold I n Y]
   (hP : ∀ l, ContMDiff I 𝓘(ℝ, E) n fun y ↦ P y l)
 
-/-- **Basis independence of the smooth trivialization.** The smooth trivialization of a family of
-tori for the `ℤ`-basis `c` is the trivialization for the `ℤ`-basis `b` followed, on the standard
-torus factor, by the fixed change of coordinates `Module.Basis.torusCoordChange b c`. -/
+/-- *Basis independence of the smooth trivialization.* The smooth trivialization of a family of tori
+for the $`\mathbb{Z}`-basis {lean}`c` is the trivialization for the $`\mathbb{Z}`-basis {lean}`b`
+followed, on the standard torus factor, by the fixed change of coordinates
+{lean}`Module.Basis.torusCoordChange b c`. -/
 theorem torusFamilyDiffeomorphProd_eq_prodMap_torusCoordChange
     (z : letI := periodAddAction P; AddAction.orbitRel.Quotient Λ (Y × E)) :
     letI := torusFamilyChartedSpace (H := H) P (fun l ↦ (hP l).continuous) hinj
@@ -164,10 +182,10 @@ theorem torusFamilyDiffeomorphProd_eq_prodMap_torusCoordChange
   rw [torusFamilyDiffeomorphProd_mk, torusFamilyDiffeomorphProd_mk, Prod.map_apply, id_eq,
     Basis.torusCoordChange_mk, realCoordChange_periodBasis_equivFun]
 
-/-- **The transition between two smooth trivializations.** For two `ℤ`-bases `b` and `c` of `Λ`,
-the transition diffeomorphism from the smooth trivialization of the family for `b` to the one for
-`c` is the identity of `Y` times the fixed change of coordinates `Module.Basis.torusCoordChange b c`
-of the standard torus. -/
+/-- *The transition between two smooth trivializations.* For two $`\mathbb{Z}`-bases {lean}`b` and
+{lean}`c` of {lean}`Λ`, the transition diffeomorphism from the smooth trivialization of the family
+for {lean}`b` to the one for {lean}`c` is the identity of {lean}`Y` times the fixed change of
+coordinates {lean}`Module.Basis.torusCoordChange b c` of the standard torus. -/
 theorem coe_torusFamilyDiffeomorphProd_symm_trans :
     letI := periodAddAction P
     letI := torusFamilyChartedSpace (H := H) P (fun l ↦ (hP l).continuous) hinj

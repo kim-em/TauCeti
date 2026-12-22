@@ -13,34 +13,42 @@ public import Mathlib.RingTheory.Length
 import TauCeti.Algebra.Module.GradedModule.HomogeneousGenerators
 import TauCeti.RingTheory.Artinian.FiniteLength
 import TauCeti.RingTheory.GradedAlgebra.FiniteType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness of graded pieces of finitely generated graded modules
 
-Let `A` be a semiring, `B = ⨁_{i : ℕ} ℬ i` a nonnegatively graded semiring whose pieces `ℬ i` are
-`A`-submodules, and `M = ⨁_{d : ℤ} ℳ d` a finitely generated `ℤ`-graded `B`-module (allowing
-generators of negative degree) whose pieces `ℳ d` are `A`-submodules, where a scalar of degree `i`
-sends `ℳ j` into `ℳ (j + i)`. This file studies the pieces `ℳ d` as `A`-modules. The underlying
-results that need no base semiring, namely finite homogeneous generation and vanishing of `ℳ d`
-for all sufficiently negative `d`, are in
-`TauCeti.Algebra.Module.GradedModule.HomogeneousGenerators`.
+Let $`A` be a semiring, $`B = \bigoplus_{i : \mathbb{N}} \mathcal{B} i` a nonnegatively graded
+semiring whose pieces $`\mathcal{B} i` are $`A`-submodules, and
+$`M = \bigoplus_{d : \mathbb{Z}} \mathcal{M} d` a finitely generated $`\mathbb{Z}`-graded
+$`B`-module (allowing generators of negative degree) whose pieces $`\mathcal{M} d` are
+$`A`-submodules, where a scalar of degree $`i` sends $`\mathcal{M} j` into $`\mathcal{M} (j + i)`.
+This file studies the pieces $`\mathcal{M} d` as $`A`-modules. The underlying results that need no
+base semiring, namely finite homogeneous generation and vanishing of $`\mathcal{M} d` for all
+sufficiently negative $`d`, are in
+{module}`TauCeti.Algebra.Module.GradedModule.HomogeneousGenerators`.
 
-If every `ℬ i` is a finite `A`-module, then every `ℳ d` is a finite `A`-module
-(`TauCeti.GradedModule.moduleFinite_piece`), without any Noetherian hypothesis on `A`: each `ℳ d`
-is the finite sum of the images of `ℬ (d - deg g)` under right-multiplication by finitely many
-homogeneous generators `g`. Combining this with finite piece size of finite-type `ℕ`-graded
-algebras yields `TauCeti.GradedModule.gradedPiecesFinite`. Over an Artinian ring `A`, every piece
-`ℳ d` therefore has finite `A`-length (`TauCeti.GradedModule.length_piece_ne_top`).
+If every $`\mathcal{B} i` is a finite $`A`-module, then every $`\mathcal{M} d` is a finite
+$`A`-module ({forward}`TauCeti.GradedModule.moduleFinite_piece`), without any Noetherian hypothesis
+on $`A`: each $`\mathcal{M} d` is the finite sum of the images of $`\mathcal{B}(d - \deg g)` under
+right-multiplication by finitely many homogeneous generators $`g`. Combining this with finite piece
+size of finite-type $`\mathbb{N}`-graded algebras yields
+{forward}`TauCeti.GradedModule.gradedPiecesFinite`. Over an Artinian ring $`A`, every piece
+$`\mathcal{M} d` therefore has finite $`A`-length
+({forward}`TauCeti.GradedModule.length_piece_ne_top`).
 
 ## Main results
 
-* `TauCeti.GradedModule.moduleFinite_piece`: every graded piece of a finitely generated `ℤ`-graded
-  module over an `ℕ`-graded semiring with finite pieces is finite over the base.
-* `TauCeti.GradedModule.gradedPiecesFinite`: every graded piece of a finitely generated `ℤ`-graded
-  module over a finite-type `ℕ`-graded algebra with finite degree-zero part is finite over the
-  base, and the pieces vanish below some degree.
-* `TauCeti.GradedModule.length_piece_ne_top`: over an Artinian ring, every graded piece has finite
-  length.
+* {forward}`TauCeti.GradedModule.moduleFinite_piece`: every graded piece of a finitely generated
+  $`\mathbb{Z}`-graded module over an $`\mathbb{N}`-graded semiring with finite pieces is finite
+  over the base.
+* {forward}`TauCeti.GradedModule.gradedPiecesFinite`: every graded piece of a finitely generated
+  $`\mathbb{Z}`-graded module over a finite-type $`\mathbb{N}`-graded algebra with finite
+  degree-zero part is finite over the base, and the pieces vanish below some degree.
+* {forward}`TauCeti.GradedModule.length_piece_ne_top`: over an Artinian ring, every graded piece has
+  finite length.
 -/
 
 public section
@@ -49,9 +57,9 @@ open DirectSum
 
 namespace TauCeti.GradedModule
 
-/-- **Finiteness of graded pieces.** Every graded piece of a finitely generated `ℤ`-graded module
-over an `ℕ`-graded semiring whose graded pieces are finite `A`-modules is itself a finite
-`A`-module. No Noetherian hypothesis on `A` is needed. -/
+/-- *Finiteness of graded pieces.* Every graded piece of a finitely generated $`\mathbb{Z}`-graded
+module over an $`\mathbb{N}`-graded semiring whose graded pieces are finite {lean}`A`-modules is
+itself a finite {lean}`A`-module. No Noetherian hypothesis on {lean}`A` is needed. -/
 theorem moduleFinite_piece {A B M : Type*} [Semiring A] [Semiring B] [Module A B]
     (ℬ : ℕ → Submodule A B) [DirectSum.Decomposition ℬ] (hℬ : ∀ i, Module.Finite A (ℬ i))
     [AddCommMonoid M] [Module A M] [Module B M] [IsScalarTower A B M] [Module.Finite B M]
@@ -86,9 +94,9 @@ theorem moduleFinite_piece {A B M : Type*} [Semiring A] [Semiring B] [Module A B
         ⟨decompose ℬ (c p) (d - p.val.1).toNat, rfl⟩
   exact Module.Finite.of_fg (hU_eq ▸ hU_fg)
 
-/-- **Graded piece finiteness.** Every graded piece of a finitely generated `ℤ`-graded module over
-a finite-type `ℕ`-graded algebra with finite degree-zero part is a finite `A`-module, and the
-pieces vanish below some degree `d₀`. -/
+/-- *Graded piece finiteness.* Every graded piece of a finitely generated $`\mathbb{Z}`-graded
+module over a finite-type $`\mathbb{N}`-graded algebra with finite degree-zero part is a finite
+{lean}`A`-module, and the pieces vanish below some degree $`d_0`. -/
 theorem gradedPiecesFinite {A B M : Type*} [CommSemiring A] [CommSemiring B] [Algebra A B]
     (ℬ : ℕ → Submodule A B) [GradedAlgebra ℬ] [Algebra.FiniteType (ℬ 0) B]
     [Module.Finite A (ℬ 0)] [AddCommMonoid M] [Module A M] [Module B M]
@@ -101,8 +109,8 @@ theorem gradedPiecesFinite {A B M : Type*} [CommSemiring A] [CommSemiring B] [Al
     (exists_forall_lt_forall_mem_piece_eq_zero ℬ ℳ (↑) (fun i hi ↦ absurd hi (by omega))
       hgraded).imp fun _ h d hd ↦ (Submodule.eq_bot_iff _).mpr (h d hd)⟩
 
-/-- Over an Artinian ring `A`, every graded piece of a finitely generated `ℤ`-graded module over an
-`ℕ`-graded semiring with finite pieces has finite `A`-length. -/
+/-- Over an Artinian ring {lean}`A`, every graded piece of a finitely generated $`\mathbb{Z}`-graded
+module over an $`\mathbb{N}`-graded semiring with finite pieces has finite {lean}`A`-length. -/
 theorem length_piece_ne_top {A B M : Type*} [Ring A] [IsArtinianRing A] [Semiring B]
     [Module A B] (ℬ : ℕ → Submodule A B) [DirectSum.Decomposition ℬ]
     (hℬ : ∀ i, Module.Finite A (ℬ i)) [AddCommGroup M] [Module A M] [Module B M]

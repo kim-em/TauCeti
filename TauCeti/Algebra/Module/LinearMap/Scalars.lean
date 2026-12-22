@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Algebra.Hom
 public import TauCeti.Algebra.Group.Action.Opposite
 
+set_option doc.verso true
+
 /-!
 # Scalar actions on linear maps
 

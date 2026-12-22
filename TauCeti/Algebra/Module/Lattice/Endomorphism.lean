@@ -10,37 +10,40 @@ public import Mathlib.RingTheory.Adjoin.Basic
 public import Mathlib.RingTheory.Noetherian.Basic
 public import TauCeti.Algebra.Module.Lattice
 import Mathlib.LinearAlgebra.Eigenspace.Charpoly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Endomorphisms preserving a full lattice
 
-Let `L` be a full `R`-lattice in a `K`-module `V`, and let `f` be a `K`-linear endomorphism of `V`
-that restricts to an endomorphism `g` of `L`. In the `K`-basis of `V` extended from an `R`-basis
-`b` of `L`, the matrix of `f` is the matrix of `g` in `b`, read in `K`
-(`LinearMap.toMatrix_extendOfIsFullLattice`). Hence, when `L` is free, the characteristic
-polynomial of `f` is that of `g`, read in `K`
-(`LinearMap.charpoly_eq_map_charpoly_of_isFullLattice`). These matrix and characteristic-polynomial
-results are in `TauCeti.Algebra.Module.Lattice`. This file proves that over a domain `K` every
-eigenvalue of `f` is integral over `R`
-(`Module.End.isIntegral_of_hasEigenvalue_of_isFullLattice`). The determinant has the same
-property (`LinearMap.det_eq_algebraMap_det_of_isFullLattice`, in
-`TauCeti.Algebra.Module.Lattice`).
+Let $`L` be a full $`R`-lattice in a $`K`-module $`V`, and let $`f` be a $`K`-linear endomorphism of
+$`V` that restricts to an endomorphism $`g` of $`L`. In the $`K`-basis of $`V` extended from an
+$`R`-basis $`b` of $`L`, the matrix of $`f` is the matrix of $`g` in $`b`, read in $`K`
+({name}`LinearMap.toMatrix_extendOfIsFullLattice`). Hence, when $`L` is free, the characteristic
+polynomial of $`f` is that of $`g`, read in $`K`
+({name}`LinearMap.charpoly_eq_map_charpoly_of_isFullLattice`). These matrix and
+characteristic-polynomial results are in {module}`TauCeti.Algebra.Module.Lattice`. This file proves
+that over a domain $`K` every eigenvalue of $`f` is integral over $`R`
+({forward}`Module.End.isIntegral_of_hasEigenvalue_of_isFullLattice`). The determinant has the same
+property ({name}`LinearMap.det_eq_algebraMap_det_of_isFullLattice`, in
+{module}`TauCeti.Algebra.Module.Lattice`).
 
-For `R = ℤ` this is how a lattice stable under an operator makes its eigenvalues algebraic
+For $`R = \mathbb{Z}` this is how a lattice stable under an operator makes its eigenvalues algebraic
 integers, as in Deligne–Serre's lattice of weight-one modular forms.
 
-More is true of a whole family of operators. Over a Noetherian ring `R`, the `R`-algebra generated
-by endomorphisms of `V` that all map a finitely generated `R`-submodule `L` spanning `V` over `K`
-into itself is a finite `R`-module (`Module.End.finite_adjoin_of_mapsTo`): evaluation at a finite
-generating set of `L` embeds it into finitely many copies of `L`. Over `R = ℤ` such an algebra of
-operators is a finitely generated abelian group, as for the Hecke algebra acting on Deligne–Serre's
-lattice.
+More is true of a whole family of operators. Over a Noetherian ring $`R`, the $`R`-algebra generated
+by endomorphisms of $`V` that all map a finitely generated $`R`-submodule $`L` spanning $`V` over
+$`K` into itself is a finite $`R`-module ({forward}`Module.End.finite_adjoin_of_mapsTo`): evaluation
+at a finite generating set of $`L` embeds it into finitely many copies of $`L`. Over
+$`R = \mathbb{Z}` such an algebra of operators is a finitely generated abelian group, as for the
+Hecke algebra acting on Deligne–Serre's lattice.
 
 ## Main results
 
-* `Module.End.isIntegral_of_hasEigenvalue_of_isFullLattice`: its eigenvalues are integral over the
-  coefficient ring of the lattice.
-* `Module.End.finite_adjoin_of_mapsTo`: operators preserving a finitely generated spanning
+* {forward}`Module.End.isIntegral_of_hasEigenvalue_of_isFullLattice`: its eigenvalues are integral
+  over the coefficient ring of the lattice.
+* {forward}`Module.End.finite_adjoin_of_mapsTo`: operators preserving a finitely generated spanning
   submodule generate an algebra that is finite over a Noetherian coefficient ring.
 -/
 
@@ -53,10 +56,10 @@ section Eigenvalue
 variable {R K V : Type*} [CommRing R] [CommRing K] [Algebra R K]
 variable [AddCommGroup V] [Module R V] [Module K V] [IsScalarTower R K V]
 
-/-- **Eigenvalues of an endomorphism preserving a lattice are integral.** If a `K`-linear
-endomorphism `f` of the ambient space, over a domain `K`, restricts to an endomorphism `g` of a free
-full lattice `L`, then every eigenvalue of `f` is a root of the monic polynomial `g.charpoly`, so is
-integral over `R`. -/
+/-- *Eigenvalues of an endomorphism preserving a lattice are integral.* If a {lean}`K`-linear
+endomorphism {lean}`f` of the ambient space, over a domain {lean}`K`, restricts to an endomorphism
+{lean}`g` of a free full lattice {lean}`L`, then every eigenvalue of {lean}`f` is a root of the
+monic polynomial {name}`LinearMap.charpoly` of $`g`, so is integral over {lean}`R`. -/
 theorem Module.End.isIntegral_of_hasEigenvalue_of_isFullLattice [IsDomain K] {L : Submodule R V}
     [L.IsFullLattice K] [Module.Free R L] {f : Module.End K V} (g : Module.End R L)
     (h : ∀ x : L, f x = g x) {μ : K} (hμ : f.HasEigenvalue μ) : IsIntegral R μ := by
@@ -75,10 +78,10 @@ section Adjoin
 variable {R K V : Type*} [CommRing R] [Semiring K] [Algebra R K]
 variable [AddCommGroup V] [Module R V] [Module K V] [IsScalarTower R K V]
 
-/-- **Operators preserving a lattice generate a finite algebra.** Let `L` be a finitely generated
-`R`-submodule of a `K`-module `V` whose `K`-span is `V`, over a Noetherian ring `R`. If every
-`K`-linear endomorphism in `s` maps `L` into itself, then the `R`-algebra generated by `s` is a
-finite `R`-module. -/
+/-- *Operators preserving a lattice generate a finite algebra.* Let {lean}`L` be a finitely
+generated {lean}`R`-submodule of a {lean}`K`-module {lean}`V` whose {lean}`K`-span is {lean}`V`,
+over a Noetherian ring {lean}`R`. If every {lean}`K`-linear endomorphism in {lean}`s` maps {lean}`L`
+into itself, then the {lean}`R`-algebra generated by {lean}`s` is a finite {lean}`R`-module. -/
 theorem Module.End.finite_adjoin_of_mapsTo [IsNoetherianRing R] {L : Submodule R V} (hL : L.FG)
     (hspan : Submodule.span K (L : Set V) = ⊤) {s : Set (Module.End K V)}
     (hs : ∀ f ∈ s, Set.MapsTo f L L) : Module.Finite R (Algebra.adjoin R s) := by

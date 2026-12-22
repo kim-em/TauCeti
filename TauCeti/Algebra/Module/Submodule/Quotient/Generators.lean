@@ -9,22 +9,26 @@ public import Mathlib.Algebra.Module.SpanRank
 public import Mathlib.LinearAlgebra.Quotient.Basic
 import TauCeti.Algebra.Module.SpanRank
 import TauCeti.LinearAlgebra.Submodule.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generating families of a quotient module
 
-If `M` is spanned modulo a submodule `N` by a family of at most `r` elements, then the quotient
-`M ⧸ N` is spanned by a family indexed by `Fin r`: the images of the family span the quotient,
-and a shorter family is padded with zeros.
+If $`M` is spanned modulo a submodule $`N` by a family of at most $`r` elements, then the quotient
+$`M / N` is spanned by a family indexed by {forward_lean}`Fin r`: the images of the family span the
+quotient, and a shorter family is padded with zeros.
 
 ## Main results
 
-* `Submodule.exists_fin_span_range_eq_top_of_span_sup_eq_top`: if `span R (Set.range y) ⊔ N = ⊤`
-  for a family `y` of at most `r` elements, then `M ⧸ N` is spanned by `r` elements.
+* {forward}`Submodule.exists_fin_span_range_eq_top_of_span_sup_eq_top`: if
+  $`\operatorname{span}_R(\operatorname{range}(y)) \sqcup N = \top` for a family $`y` of at most
+  $`r` elements, then $`M / N` is spanned by $`r` elements.
 
 ## References
 
-* M. Raynaud and L. Gruson, *Critères de platitude et de projectivité*, Première partie, proof of
+* M. Raynaud and L. Gruson, _Critères de platitude et de projectivité_, Première partie, proof of
   Lemme 5.4.2, which counts the generators of a quotient in this way.
 -/
 
@@ -34,8 +38,8 @@ namespace Submodule
 
 variable {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
 
-/-- If `M` is spanned modulo a submodule `N` by a family of at most `r` elements, then `M ⧸ N` is
-spanned by a family of `r` elements. -/
+/-- If {lean}`M` is spanned modulo a submodule {lean}`N` by a family of at most {lean}`r` elements,
+then $`M / N` is spanned by a family of {lean}`r` elements. -/
 theorem exists_fin_span_range_eq_top_of_span_sup_eq_top {κ : Type*} [Finite κ]
     {N : Submodule R M} {y : κ → M} (hy : span R (Set.range y) ⊔ N = ⊤) {r : ℕ}
     (hr : Nat.card κ ≤ r) : ∃ x : Fin r → M ⧸ N, span R (Set.range x) = ⊤ := by

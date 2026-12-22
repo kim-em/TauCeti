@@ -9,30 +9,35 @@ public import TauCeti.Algebra.LinearRecurrence.Alternating
 public import TauCeti.Algebra.MvPolynomial.Laurent.Denominator
 
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Denominator vectors along the rank-two Laurent recurrence
 
-Let `X : ℕ → LaurentRing D (Fin 2)` start at the two variables, `X 0 = x₀` and `X 1 = x₁`, and
+Let `X : ℕ → LaurentRing D (Fin 2)` start at the two variables, $`X 0 = x_0` and $`X 1 = x_1`, and
 satisfy the alternating exchange recurrence
 
 `X m * X (m + 2) = u • X (m + 1) ^ (if Even m then b else c) + v`
 
-with unit coefficients `u` and `v`. If `4 ≤ b * c`, every term `X (n + 2)` is nonzero, its
-denominator vector is exactly `(rankTwoDenom b c 1 c n, rankTwoDenom b c 0 1 n)`, and its reduced
-numerator has a unit constant term. Since the second denominator coordinate is strictly increasing
-along the odd terms, the odd-indexed terms are pairwise distinct.
+with unit coefficients $`u` and $`v`. If $`4 \le b \cdot c`, every term $`X(n + 2)` is nonzero, its
+denominator vector is exactly
+{forward_lean (ns := TauCeti.LaurentRing)}`(rankTwoDenom b c 1 c n, rankTwoDenom b c 0 1 n)`, and
+its reduced numerator has a unit constant term. Since the second denominator coordinate is strictly
+increasing along the odd terms, the odd-indexed terms are pairwise distinct.
 
 ## Main results
 
-* `TauCeti.LaurentRing.denominatorVector_and_isUnit_constantCoeff_of_rankTwoRecurrence`: exact
-  denominator vectors and unit numerator constant terms for the recurrence with `4 ≤ b * c`.
-* `TauCeti.LaurentRing.injective_odd_of_rankTwoRecurrence`: the odd-indexed terms are pairwise
-  distinct.
+* {forward}`TauCeti.LaurentRing.denominatorVector_and_isUnit_constantCoeff_of_rankTwoRecurrence`:
+  exact denominator vectors and unit numerator constant terms for the recurrence with
+  $`4 \le b \cdot c`.
+* {forward}`TauCeti.LaurentRing.injective_odd_of_rankTwoRecurrence`: the odd-indexed terms are
+  pairwise distinct.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras II: Finite type classification*,
+* S. Fomin and A. Zelevinsky, _Cluster algebras II: Finite type classification_,
   Inventiones Mathematicae 154 (2003), §5.
 -/
 
@@ -265,10 +270,10 @@ private theorem rankTwo_step {b c : ℕ} (hb : 1 ≤ b) (hc : 1 ≤ c) (hbc : 4 
   rw [h0] at hq0
   exact hq0 (zero_mul _)
 
-/-- For a two-variable Laurent sequence starting at `(X 0, X 1)` and satisfying the alternating
-exchange recurrence with `4 ≤ b * c`, every term `X (n + 2)` is nonzero with exact denominator
-vector `(rankTwoDenom b c 1 c n, rankTwoDenom b c 0 1 n)` and a unit constant term in its reduced
-polynomial numerator. -/
+/-- For a two-variable Laurent sequence starting at {lean}`(X 0, X 1)` and satisfying the
+alternating exchange recurrence with $`4 \le b \cdot c`, every term {lean}`X (n + 2)` is nonzero
+with exact denominator vector {lean}`(rankTwoDenom b c 1 c n, rankTwoDenom b c 0 1 n)` and a unit
+constant term in its reduced polynomial numerator. -/
 theorem denominatorVector_and_isUnit_constantCoeff_of_rankTwoRecurrence {b c : ℕ}
     (hbc : 4 ≤ b * c) {X : ℕ → LaurentRing D (Fin 2)}
     (hX0 : X 0 = LaurentRing.X 0) (hX1 : X 1 = LaurentRing.X 1)
@@ -295,8 +300,8 @@ theorem denominatorVector_and_isUnit_constantCoeff_of_rankTwoRecurrence {b c : �
     have he : Even (n + 2) ↔ Even n := by simp [Nat.even_add]
     exact rankTwo_step hb hc hbc n (by simpa only [he] using hrec (n + 2)) hn hn1
 
-/-- The odd-indexed terms `X (2 * m + 3)` of the alternating rank-two recurrence are pairwise
-distinct when `4 ≤ b * c`. -/
+/-- The odd-indexed terms $`X(2 \cdot m + 3)` of the alternating rank-two recurrence are pairwise
+distinct when $`4 \le b \cdot c`. -/
 theorem injective_odd_of_rankTwoRecurrence {b c : ℕ} (hbc : 4 ≤ b * c)
     {X : ℕ → LaurentRing D (Fin 2)} (hX0 : X 0 = LaurentRing.X 0) (hX1 : X 1 = LaurentRing.X 1)
     (hrec : ∀ m, ∃ u v : Dˣ,

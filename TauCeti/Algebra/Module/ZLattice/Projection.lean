@@ -10,38 +10,46 @@ public import TauCeti.Analysis.InnerProductSpace.Projection.Basis
 import TauCeti.Algebra.Module.ZLattice.AdaptedBasis
 import TauCeti.Algebra.Module.ZLattice.Basic
 import TauCeti.Analysis.InnerProductSpace.Gram.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projecting a lattice along a rational subspace
 
-Let `Δ` be a discrete full lattice in a finite-dimensional real inner product space `E` and `W`
-a real subspace. The intersection `Δ ∩ W` is recorded as the lattice `ZLattice.comap ℝ Δ W.subtype`
-in `W`, and `W` is rational for `Δ` when `Δ ∩ W` spans `W`. In that case `Δ` has a basis whose
-first `dim W` vectors form a basis of `Δ ∩ W` (`ZLattice.exists_basis_sum_finrank`), and the
-first block of such a basis spans `W` over `ℝ` (`ZLattice.span_range_ofZLatticeBasis_inl`), both
-in `TauCeti.Algebra.Module.ZLattice.AdaptedBasis`.
+Let $`\Delta` be a discrete full lattice in a finite-dimensional real inner product space $`E` and
+$`W` a real subspace. The intersection $`\Delta \cap W` is recorded as the lattice
+{name}`ZLattice.comap` ℝ Δ W.subtype, the pullback of Δ along the inclusion W.subtype
+({name}`Submodule.subtype`) over ℝ, in $`W`, and $`W` is rational for $`\Delta` when
+$`\Delta \cap W` spans $`W`. In that case $`\Delta` has a basis whose first $`\dim W` vectors form a
+basis of $`\Delta \cap W` ({name}`ZLattice.exists_basis_sum_finrank`), and the first block of such a
+basis spans $`W` over $`\mathbb{R}` ({name}`ZLattice.span_range_ofZLatticeBasis_inl`), both in
+{module}`TauCeti.Algebra.Module.ZLattice.AdaptedBasis`.
 
-Let `π : E → Wᗮ` be the orthogonal projection. For a basis of `Δ` whose first block spans `W`, the
-projections of the second block are a real basis of `Wᗮ` whose `ℤ`-span is the image `π(Δ)`
-(`ZLattice.span_orthogonalProjectionInr_ofZLatticeBasis`).
-So if `W` is rational for `Δ`, the projection `π(Δ)` is a full lattice in `Wᗮ`, and its covolume is
-the covolume of `Δ` divided by the covolume of `Δ ∩ W`, all covolumes being taken for the intrinsic
-volumes of `E`, `W` and `Wᗮ` (`ZLattice.covolume_map_orthogonalProjectionOnto`). No unimodularity
-or self-duality of `Δ` is assumed.
+Let $`\pi : E \to W^\perp` be the orthogonal projection. For a basis of $`\Delta` whose first block
+spans $`W`, the projections of the second block are a real basis of $`W^\perp` whose
+$`\mathbb{Z}`-span is the image $`\pi(\Delta)`
+({forward}`ZLattice.span_orthogonalProjectionInr_ofZLatticeBasis`). So if $`W` is rational for
+$`\Delta`, the projection $`\pi(\Delta)` is a full lattice in $`W^\perp`, and its covolume is the
+covolume of $`\Delta` divided by the covolume of $`\Delta \cap W`, all covolumes being taken for the
+intrinsic volumes of $`E`, $`W` and $`W^\perp`
+({forward}`ZLattice.covolume_map_orthogonalProjectionOnto`). No unimodularity or self-duality of
+$`\Delta` is assumed.
 
 ## Main results
 
-* `ZLattice.span_orthogonalProjectionInr_ofZLatticeBasis`: the projections to `Wᗮ` of the second
-  block of a basis of `Δ` whose first block spans `W` span `π(Δ)` over `ℤ`.
-* `ZLattice.discreteTopology_map_orthogonalProjectionOnto`,
-  `ZLattice.isZLattice_map_orthogonalProjectionOnto`: if `Δ ∩ W` spans `W`, then `π(Δ)` is a
-  discrete full lattice in `Wᗮ`.
-* `ZLattice.covolume_map_orthogonalProjectionOnto`: if `Δ ∩ W` spans `W`, then
-  `covolume π(Δ) = covolume Δ / covolume (Δ ∩ W)`.
+* {forward}`ZLattice.span_orthogonalProjectionInr_ofZLatticeBasis`: the projections to $`W^\perp` of
+  the second block of a basis of $`\Delta` whose first block spans $`W` span $`\pi(\Delta)` over
+  $`\mathbb{Z}`.
+* {forward}`ZLattice.discreteTopology_map_orthogonalProjectionOnto`,
+  {forward}`ZLattice.isZLattice_map_orthogonalProjectionOnto`: if $`\Delta \cap W` spans $`W`, then
+  $`\pi(\Delta)` is a discrete full lattice in $`W^\perp`.
+* {forward}`ZLattice.covolume_map_orthogonalProjectionOnto`: if $`\Delta \cap W` spans $`W`, then
+  $`\operatorname{covolume}(\pi(\Delta)) = \operatorname{covolume}(\Delta) / \operatorname{covolume}(\Delta \cap W)`.
 
 ## References
 
-* T. Horesh and Y. Karasik, *Equidistribution of primitive lattices in ℝⁿ*, Q. J. Math. 74
+* T. Horesh and Y. Karasik, _Equidistribution of primitive lattices in ℝⁿ_, Q. J. Math. 74
   (2023), 1253–1294, Proposition B.4, p. 1290.
 -/
 
@@ -56,9 +64,10 @@ section InnerProductSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {Δ : Submodule ℤ E} [DiscreteTopology Δ] [IsZLattice ℝ Δ] {W : Submodule ℝ E}
 
-/-- **The projected basis spans the projected lattice.** Let `b` be a basis of a full lattice `Δ`
-indexed by `ι ⊕ κ` whose first block spans `W`. The `ℤ`-span of the projections to `Wᗮ` of the
-second block is the image of `Δ` under the orthogonal projection to `Wᗮ`. -/
+/-- *The projected basis spans the projected lattice.* Let {lean}`b` be a basis of a full lattice
+{lean}`Δ` indexed by $`\iota \oplus \kappa` whose first block spans {lean}`W`. The
+$`\mathbb{Z}`-span of the projections to {lean}`Wᗮ` of the second block is the image of {lean}`Δ`
+under the orthogonal projection to {lean}`Wᗮ`. -/
 theorem span_orthogonalProjectionInr_ofZLatticeBasis {ι κ : Type*} (b : Basis (ι ⊕ κ) ℤ Δ)
     (hW : span ℝ (Set.range (b.ofZLatticeBasis ℝ Δ ∘ Sum.inl)) = W) :
     span ℤ (Set.range ((b.ofZLatticeBasis ℝ Δ).orthogonalProjectionInr hW)) =
@@ -76,7 +85,7 @@ theorem span_orthogonalProjectionInr_ofZLatticeBasis {ι κ : Type*} (b : Basis 
     · exact subset_span ⟨j, by simp⟩
 
 /-- The projection of a full lattice to the orthogonal complement of a rational subspace is the
-`ℤ`-span of a real basis of the complement. -/
+$`\mathbb{Z}`-span of a real basis of the complement. -/
 private theorem exists_basis_span_eq_map_orthogonalProjectionOnto
     (hL : span ℝ (ZLattice.comap ℝ Δ W.subtype : Set W) = ⊤) :
     ∃ (s : ℕ) (q : Basis (Fin s) ℝ Wᗮ),
@@ -86,7 +95,7 @@ private theorem exists_basis_span_eq_map_orthogonalProjectionOnto
   have hW := span_range_ofZLatticeBasis_inl hL b c hbc
   exact ⟨s, _, span_orthogonalProjectionInr_ofZLatticeBasis b hW⟩
 
-/-- If `Δ ∩ W` spans `W`, the projection of `Δ` to `Wᗮ` is discrete. -/
+/-- If $`\Delta \cap W` spans {lean}`W`, the projection of {lean}`Δ` to {lean}`Wᗮ` is discrete. -/
 theorem discreteTopology_map_orthogonalProjectionOnto
     (hL : span ℝ (ZLattice.comap ℝ Δ W.subtype : Set W) = ⊤) :
     DiscreteTopology (Δ.map ((Wᗮ.orthogonalProjectionOnto : E →ₗ[ℝ] Wᗮ).restrictScalars ℤ)) := by
@@ -94,8 +103,9 @@ theorem discreteTopology_map_orthogonalProjectionOnto
   rw [← hq]
   infer_instance
 
-/-- If `Δ ∩ W` spans `W`, the projection of `Δ` to `Wᗮ` spans `Wᗮ`. Its discreteness, required to
-state this, is `ZLattice.discreteTopology_map_orthogonalProjectionOnto`. -/
+/-- If $`\Delta \cap W` spans {lean}`W`, the projection of {lean}`Δ` to {lean}`Wᗮ` spans {lean}`Wᗮ`.
+Its discreteness, required to state this, is
+{name}`ZLattice.discreteTopology_map_orthogonalProjectionOnto`. -/
 theorem isZLattice_map_orthogonalProjectionOnto
     (hL : span ℝ (ZLattice.comap ℝ Δ W.subtype : Set W) = ⊤)
     [DiscreteTopology (Δ.map ((Wᗮ.orthogonalProjectionOnto : E →ₗ[ℝ] Wᗮ).restrictScalars ℤ))] :
@@ -105,9 +115,10 @@ theorem isZLattice_map_orthogonalProjectionOnto
 
 variable [MeasurableSpace E] [BorelSpace E]
 
-/-- **The covolume of a projected lattice.** If the intersection of a full lattice `Δ` with a real
-subspace `W` spans `W`, the projection of `Δ` to `Wᗮ` has covolume `covolume Δ / covolume (Δ ∩ W)`,
-each covolume being taken for the volume of the inner product of `E`, `W` or `Wᗮ`. -/
+/-- *The covolume of a projected lattice.* If the intersection of a full lattice {lean}`Δ` with a
+real subspace {lean}`W` spans {lean}`W`, the projection of {lean}`Δ` to {lean}`Wᗮ` has covolume
+$`\operatorname{covolume}(\Delta) / \operatorname{covolume}(\Delta \cap W)`, each covolume being
+taken for the volume of the inner product of {lean}`E`, {lean}`W` or {lean}`Wᗮ`. -/
 theorem covolume_map_orthogonalProjectionOnto
     (hL : span ℝ (ZLattice.comap ℝ Δ W.subtype : Set W) = ⊤) :
     covolume (Δ.map ((Wᗮ.orthogonalProjectionOnto : E →ₗ[ℝ] Wᗮ).restrictScalars ℤ)) =

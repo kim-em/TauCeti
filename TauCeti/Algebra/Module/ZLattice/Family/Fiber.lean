@@ -7,24 +7,27 @@ module
 
 public import TauCeti.Algebra.Module.ZLattice.Family.Basic
 
+set_option doc.verso true
+
 /-!
 # The fibres of a period quotient
 
-For a period family `P : Y → (Λ →ₗ[ℤ] E)`, the fibre over `y` of the standard orbit quotient
-`(Y × E)/Λ → Y` is canonically homeomorphic to the standard translation quotient
-`E / LinearMap.range (P y)`. The map sends `[v]` to `[y, v]` and is independent of any choice of
-lattice basis. Its composite with the inclusion of the fibre is a topological embedding.
+For a period family $`P \colon Y \to \operatorname{Hom}_{\mathbb{Z}}(\Lambda, E)`, the fibre over
+$`y` of the standard orbit quotient $`(Y \times E)/\Lambda \to Y` is canonically homeomorphic to
+the standard translation quotient $`E` modulo {name}`LinearMap.range` of $`P(y)`. The map sends
+$`[v]` to $`[y, v]` and is independent of any choice of lattice basis. Its composite with the
+inclusion of the fibre is a topological embedding.
 
 Only continuity of the periods is needed: neither injectivity nor fullness nor discreteness is
 required for this topological identification. In particular it applies to continuous and
 holomorphic families of full lattices. Both quotients carry their quotient topologies, and the
 fibre carries its subspace topology in the total period quotient.
 
-The quotient topology on the slice `{y} × E` agrees with the subspace topology of the fibre.
+The quotient topology on the slice $`\{y\} \times E` agrees with the subspace topology of the fibre.
 
 ## References
 
-* Christina Birkenhake and Herbert Lange, *Complex Abelian Varieties*, second edition,
+* Christina Birkenhake and Herbert Lange, _Complex Abelian Varieties_, second edition,
   Chapter 8 (families of complex tori given by period matrices).
 -/
 
@@ -37,8 +40,8 @@ namespace TauCeti
 variable {Y Λ E : Type*} [AddCommGroup Λ] [AddCommGroup E]
   (P : Y → Λ →ₗ[ℤ] E) (y : Y)
 
-/-- The map from the translation quotient at `y` into the total period quotient,
-sending `[v]` to `[y, v]`. -/
+/-- The map from the translation quotient at {lean}`y` into the total period quotient,
+sending $`[v]` to $`[y, v]`. -/
 def torusFamilyFiberMap :
     letI := periodAddAction P
     AddAction.orbitRel.Quotient (LinearMap.range (P y)) E →
@@ -52,11 +55,11 @@ def torusFamilyFiberMap :
     rw [ha]
     exact eq_sub_iff_add_eq.mpr (by simpa [Submodule.vadd_def, vadd_eq_add, add_comm] using hl)
 
-/-- The inclusion of a fibre sends the class of `v` to the class of `(y, v)`. -/
+/-- The inclusion of a fibre sends the class of {lean}`v` to the class of $`(y, v)`. -/
 @[simp] theorem torusFamilyFiberMap_mk (v : E) :
     torusFamilyFiberMap P y (Quotient.mk _ v) = Quotient.mk _ (y, v) := (rfl)
 
-/-- The image of the fibre map lies over `y`. -/
+/-- The image of the fibre map lies over {lean}`y`. -/
 @[simp] theorem torusFamilyProjection_fiberMap
     (z : AddAction.orbitRel.Quotient (LinearMap.range (P y)) E) :
     torusFamilyProjection P (torusFamilyFiberMap P y z) = y := by
@@ -108,8 +111,8 @@ theorem isEmbedding_torusFamilyFiberMap : IsEmbedding (torusFamilyFiberMap P y) 
     have hy : y = p.1 := by simpa using congrArg (torusFamilyProjection P) hp
     exact ⟨p.2, Prod.ext hy rfl⟩
 
-/-- The canonical identification of the translation quotient at `y` with the literal fibre
-of the total period quotient. It sends `[v]` to `[y, v]` and needs no lattice basis. -/
+/-- The canonical identification of the translation quotient at {lean}`y` with the literal fibre
+of the total period quotient. It sends $`[v]` to $`[y, v]` and needs no lattice basis. -/
 noncomputable def torusFamilyFiberHomeomorph :
     letI := periodAddAction P
     AddAction.orbitRel.Quotient (LinearMap.range (P y)) E ≃ₜ
@@ -122,14 +125,14 @@ noncomputable def torusFamilyFiberHomeomorph :
     (z : AddAction.orbitRel.Quotient (LinearMap.range (P y)) E) :
     (torusFamilyFiberHomeomorph P y hcont z).val = torusFamilyFiberMap P y z := (rfl)
 
-/-- On representatives, the canonical fibre homeomorphism sends `[v]` to `[y, v]`. -/
+/-- On representatives, the canonical fibre homeomorphism sends $`[v]` to $`[y, v]`. -/
 @[simp] theorem torusFamilyFiberHomeomorph_mk (v : E) :
     torusFamilyFiberHomeomorph P y hcont (Quotient.mk _ v) =
       ⟨Quotient.mk _ (y, v), torusFamilyProjection_mk P (y, v)⟩ := by
   apply Subtype.ext
   simp
 
-/-- The inverse fibre homeomorphism sends the class of `(y, v)` to the class of `v`. -/
+/-- The inverse fibre homeomorphism sends the class of $`(y, v)` to the class of {lean}`v`. -/
 @[simp] theorem torusFamilyFiberHomeomorph_symm_mk (v : E) :
     (torusFamilyFiberHomeomorph P y hcont).symm
       ⟨Quotient.mk _ (y, v), torusFamilyProjection_mk P (y, v)⟩ =

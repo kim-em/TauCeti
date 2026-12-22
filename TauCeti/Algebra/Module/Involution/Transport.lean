@@ -7,27 +7,32 @@ module
 
 public import TauCeti.Algebra.Module.Involution.Dual
 public import TauCeti.Algebra.Module.Involution.FormDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting coefficient duality to the opposite ring
 
-Write `P* = Hom_R(P, R)` for the ordinary right dual of a left module and
-`D P = Hom_R(P, M)` for the left dual with coefficients in a module with involution `J` on
-`M`, as in `TauCeti.Algebra.Module.Involution.FormDual`.
+Write $`P^* = \operatorname{Hom}_R(P, R)` for the ordinary right dual of a left module and
+$`D P = \operatorname{Hom}_R(P, M)` for the left dual with coefficients in a module with involution
+$`J` on $`M`, as in {module}`TauCeti.Algebra.Module.Involution.FormDual`.
 
-For an invertible coefficient and finite projective `P`, the ordinary right dual transports
-this duality to the duality with coefficient `M*` over the opposite ring. The comparison
-`(D P)* ≃ D' (P*)` uses the involution on `M*` from
-`TauCeti.ModuleWithInvolution.dual`. Its compatibility with evaluation is what allows
-transport of symmetric forms. We use the dual basis lemma `TauCeti.exists_sum_dual_smul_eq`
-and full faithfulness of the ordinary dual `TauCeti.opDual_lcomp_bijective`.
+For an invertible coefficient and finite projective $`P`, the ordinary right dual transports
+this duality to the duality with coefficient $`M^*` over the opposite ring. The comparison
+$`(D P)^* \simeq D' (P^*)` uses the involution on $`M^*` from
+{name}`TauCeti.ModuleWithInvolution.dual`. Its compatibility with evaluation is what allows
+transport of symmetric forms. We use the dual basis lemma {name}`TauCeti.exists_sum_dual_smul_eq`
+and full faithfulness of the ordinary dual {name}`TauCeti.opDual_lcomp_bijective`.
 
 ## Main results
 
-* `oppositeDualityEquiv` compares the two orders of dualization. The comparison is natural
-  and respects evaluation (`oppositeDualityComparison_formDual`).
-* `transportFormEquiv` takes a pairing on `P` and `Q` to a pairing on `(D P)*` and `(D Q)*`.
-  Transport respects pullback and transposition and preserves nonsingular pairings.
+* {forward (full := TauCeti.ModuleWithInvolution.oppositeDualityEquiv)}`oppositeDualityEquiv`
+  compares the two orders of dualization. The comparison is natural and respects evaluation
+  ({forward (full := TauCeti.ModuleWithInvolution.oppositeDualityComparison_formDual)}`oppositeDualityComparison_formDual`).
+* {forward (full := TauCeti.ModuleWithInvolution.transportFormEquiv)}`transportFormEquiv` takes a
+  pairing on $`P` and $`Q` to a pairing on $`(D P)^*` and $`(D Q)^*`. Transport respects pullback
+  and transposition and preserves nonsingular pairings.
 
 ## References
 
@@ -55,8 +60,8 @@ open FormDual
 variable (h : Function.Bijective J.secondAction)
 
 /-- Compare the ordinary dual of the coefficient dual with the coefficient dual of the
-ordinary dual over the opposite semiring. At `ψ : P*` this restricts a functional to the
-rank-one family defined by `ψ` and applies the dual involution. -/
+ordinary dual over the opposite semiring. At $`\psi : P^*` this restricts a functional to the
+rank-one family defined by $`\psi` and applies the dual involution. -/
 noncomputable def oppositeDualityComparison (P : Type*) [AddCommMonoid P] [Module R P] :
     Module.Dual R (J.FormDual P) →ₗ[Rᵐᵒᵖ] (J.dual h).FormDual (Module.Dual R P) where
   toFun f := ofLinearMap (J.dual h)
@@ -89,7 +94,7 @@ theorem oppositeDualityComparison_naturality (u : P →ₗ[R] Q) :
 
 variable [Module.Finite R P] [Module.Projective R P]
 
-/-- **Opposite-ring comparison on finite projectives.** The comparison is bijective, with
+/-- *Opposite-ring comparison on finite projectives.* The comparison is bijective, with
 no finiteness assumption on the coefficient. -/
 theorem oppositeDualityComparison_bijective :
     Function.Bijective (J.oppositeDualityComparison h P) := by
@@ -114,7 +119,7 @@ theorem oppositeDualityComparison_bijective :
       simp [f]
     rw [oppositeDualityComparison_apply, key, apply_apply]
 
-/-- The natural identification `(D P)* ≃ D' (P*)` between the two orders of dualization. -/
+/-- The natural identification $`(D P)^* \simeq D' (P^*)` between the two orders of dualization. -/
 noncomputable def oppositeDualityEquiv :
     Module.Dual R (J.FormDual P) ≃ₗ[Rᵐᵒᵖ] (J.dual h).FormDual (Module.Dual R P) :=
   LinearEquiv.ofBijective _ (J.oppositeDualityComparison_bijective h)
@@ -138,8 +143,9 @@ theorem oppositeDualityEquiv_symm_apply_formDualRankOne
     (J.oppositeDualityEquiv h).symm F (J.formDualRankOne ψ m) = J.dual h (F ψ) m :=
   LinearMap.congr_fun (J.oppositeDualityEquiv_symm_apply_comp_formDualRankOne h F ψ) m
 
-/-- The vector corresponding by biduality to the rank-one functional `g ↦ f g • J m`
-represents the functional `ψ ↦ (oppositeDualityComparison f ψ) m` on the right dual. -/
+/-- The vector corresponding by biduality to the rank-one functional $`g \mapsto f g \cdot J m`
+represents the functional {lean}`fun ψ => J.oppositeDualityComparison h P f ψ m` on the right dual.
+-/
 theorem oppositeDualityComparison_apply_apply (f : Module.Dual R (J.FormDual P))
     (ψ : Module.Dual R P) (m : M) :
     J.oppositeDualityComparison h P f ψ m =
@@ -149,9 +155,9 @@ theorem oppositeDualityComparison_apply_apply (f : Module.Dual R (J.FormDual P))
   rw [secondAction_apply_formDualEvalEquiv_symm]
   ext; simp
 
-/-- **Compatibility with biduality.** Writing `α` for the comparison and `e`, `e'` for the
-two evaluation maps, `α_(D P) = D'(α_P) ∘ e'_(P*) ∘ (e_P)*`. This compatibility implies that
-transport commutes with transposition (see `transportForm_formTranspose`). -/
+/-- *Compatibility with biduality.* Writing $`\alpha` for the comparison and $`e`, $`e'` for the two
+evaluation maps, $`\alpha_{D P} = D'(\alpha_P) \circ e'_{P^*} \circ (e_P)^*`. This compatibility
+implies that transport commutes with transposition (see {forward}`transportForm_formTranspose`). -/
 theorem oppositeDualityComparison_formDual :
     J.oppositeDualityComparison h (J.FormDual P) =
       (J.dual h).formDualMap (J.oppositeDualityComparison h P) ∘ₗ
@@ -168,8 +174,8 @@ section Forms
 
 omit [Module.Finite R P] [Module.Projective R P]
 
-/-- Transport a coefficient pairing to the right modules `(D P)*` and `(D Q)*`.
-It is the comparison `(D P)* → D' (P*)` followed by precomposition with `B*`. -/
+/-- Transport a coefficient pairing to the right modules $`(D P)^*` and $`(D Q)^*`.
+It is the comparison $`(D P)^* \to D' (P^*)` followed by precomposition with $`B^*`. -/
 noncomputable def transportForm :
     (P →ₗ[R] J.FormDual Q) →+
       (Module.Dual R (J.FormDual P) →ₗ[Rᵐᵒᵖ]
@@ -221,7 +227,7 @@ theorem transportForm_bijective_of_bijective {B : P →ₗ[R] J.FormDual Q}
     (J.oppositeDualityComparison_bijective h)
 
 omit [Module.Finite R P] [Module.Projective R P] in
-/-- **Transport respects transposition.** In particular, symmetric forms transport to
+/-- *Transport respects transposition.* In particular, symmetric forms transport to
 symmetric forms for the dual involution. -/
 @[simp]
 theorem transportForm_formTranspose [Module.Finite R Q] [Module.Projective R Q]
@@ -256,10 +262,10 @@ theorem transportForm_bijective :
   rw [funext he]
   exact e.bijective.comp (h₂.comp h₁)
 
-/-- **Transport of pairings to the opposite ring.** For an invertible coefficient this
+/-- *Transport of pairings to the opposite ring.* For an invertible coefficient this
 identifies all pairings on finite projectives with pairings on their transported modules,
 including degenerate ones. The identification commutes with the transpose by
-`transportForm_formTranspose`. -/
+{name}`transportForm_formTranspose`. -/
 noncomputable def transportFormEquiv :
     (P →ₗ[R] J.FormDual Q) ≃+
       (Module.Dual R (J.FormDual P) →ₗ[Rᵐᵒᵖ]
@@ -270,8 +276,8 @@ noncomputable def transportFormEquiv :
 theorem transportFormEquiv_apply (B : P →ₗ[R] J.FormDual Q) :
     J.transportFormEquiv hJ B = J.transportForm hJ.bijective_secondAction B := (rfl)
 
-/-- Recover the original pairing at `x` by undoing the comparison, transposing back through
-coefficient biduality, and applying ordinary biduality on `D Q`. -/
+/-- Recover the original pairing at {lean}`x` by undoing the comparison, transposing back through
+coefficient biduality, and applying ordinary biduality on $`D Q`. -/
 theorem transportFormEquiv_symm_apply
     (C : Module.Dual R (J.FormDual P) →ₗ[Rᵐᵒᵖ]
       (J.dual hJ.bijective_secondAction).FormDual (Module.Dual R (J.FormDual Q))) (x : P) :

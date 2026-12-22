@@ -7,11 +7,14 @@ module
 
 public import Mathlib.Algebra.MonoidAlgebra.Basic
 public import Mathlib.GroupTheory.FreeGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebra maps out of a free group algebra
 
-`MonoidAlgebra.algHom_ext_freeGroup` reduces equality of algebra maps to agreement on the
+{forward}`MonoidAlgebra.algHom_ext_freeGroup` reduces equality of algebra maps to agreement on the
 free generators, without having to check their inverses or arbitrary group elements.
 -/
 

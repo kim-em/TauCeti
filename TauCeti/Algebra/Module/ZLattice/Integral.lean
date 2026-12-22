@@ -6,61 +6,74 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Module.ZLattice.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral, even and unimodular lattices in a real inner product space
 
-A `ℤ`-submodule `L` of a real inner product space `E` is
+A $`\mathbb{Z}`-submodule $`L` of a real inner product space $`E` is
 
-* **integral** (`ZLattice.IsIntegral`) if `⟪x, y⟫ ∈ ℤ` for all `x, y ∈ L`, that is `L ≤ L^∨`, where
-  `L^∨ = ZLattice.dual L` is the dual lattice;
-* **even** (`ZLattice.IsEven`) if `‖x‖² ∈ 2ℤ` for every `x ∈ L`;
-* **unimodular** (`ZLattice.IsUnimodular`) if it is self-dual, `L = L^∨`.
+* *integral* ({forward}`ZLattice.IsIntegral`) if $`\langle x, y \rangle \in \mathbb{Z}` for all
+  $`x, y \in L`, that is $`L \le L^\vee`, where $`L^\vee = \operatorname{dual}(L)`
+  ({forward}`ZLattice.dual`) is the dual lattice;
+* *even* ({forward}`ZLattice.IsEven`) if $`\|x\|^2 \in 2\mathbb{Z}` for every $`x \in L`;
+* *unimodular* ({forward}`ZLattice.IsUnimodular`) if it is self-dual, $`L = L^\vee`.
 
 The inner product is positive definite, so these are the classical notions for positive-definite
 lattices; no definiteness hypothesis appears. Evenness only involves the norm, so it is defined for
-`ℤ`-submodules of any seminormed additive commutative group. Integrality is recorded as the
-inclusion `L ≤ dual L`, with the elementwise form as `ZLattice.isIntegral_iff`.
+$`\mathbb{Z}`-submodules of any seminormed additive commutative group. Integrality is recorded as
+the inclusion $`L \le \operatorname{dual}(L)`, with the elementwise form as
+{forward}`ZLattice.isIntegral_iff`.
 
 In a real inner product space, an even lattice is integral, by polarization:
-`2⟪x, y⟫ = ‖x + y‖² - ‖x‖² - ‖y‖²`
-(`ZLattice.IsEven.isIntegral`). The converse fails: `ℤ ⊆ ℝ` is unimodular, hence integral, but not
-even (`ZLattice.not_isEven_span_one`), while `√2 ℤ ⊆ ℝ` is even (`ZLattice.isEven_span_sqrt_two`).
-More generally the `ℤ`-span of an orthonormal basis, the lattice `ℤⁿ ⊆ ℝⁿ`, is unimodular
-(`ZLattice.isUnimodular_span_orthonormalBasis`). On the other hand, `½ ℤ ⊆ ℝ` is not integral
-(`ZLattice.not_isIntegral_span_one_half`). The zero lattice is even and integral, and it is
+$`2\langle x, y \rangle = \|x + y\|^2 - \|x\|^2 - \|y\|^2` ({forward}`ZLattice.IsEven.isIntegral`).
+The converse fails: $`\mathbb{Z} \subseteq \mathbb{R}` is unimodular, hence integral, but not even
+({forward}`ZLattice.not_isEven_span_one`), while $`\sqrt{2} \mathbb{Z} \subseteq \mathbb{R}` is even
+({forward}`ZLattice.isEven_span_sqrt_two`). More generally the $`\mathbb{Z}`-span of an orthonormal
+basis, the lattice $`\mathbb{Z}^n \subseteq \mathbb{R}^n`, is unimodular
+({forward}`ZLattice.isUnimodular_span_orthonormalBasis`). On the other hand,
+$`\tfrac{1}{2} \mathbb{Z} \subseteq \mathbb{R}` is not integral
+({forward}`ZLattice.not_isIntegral_span_one_half`). The zero lattice is even and integral, and it is
 unimodular exactly in the zero space, where its dual is again zero
-(`ZLattice.isUnimodular_bot_iff`).
+({forward}`ZLattice.isUnimodular_bot_iff`).
 
 All three predicates are invariant under linear isometry equivalences
-(`ZLattice.isIntegral_comap_iff`, `ZLattice.isEven_comap_iff`, `ZLattice.isUnimodular_comap_iff`),
-stated for the pull-back `ZLattice.comap` of Mathlib.
+({forward}`ZLattice.isIntegral_comap_iff`, {forward}`ZLattice.isEven_comap_iff`,
+{forward}`ZLattice.isUnimodular_comap_iff`), stated for the pull-back {name}`ZLattice.comap` of
+Mathlib.
 
 These are the hypotheses under which the theta series of a lattice is a modular form: an even
 unimodular lattice has a theta series of level one.
 
 ## Main definitions
 
-* `ZLattice.IsIntegral L`: the lattice `L` is integral, `L ≤ dual L`.
-* `ZLattice.IsEven L`: every vector of `L` has even integral squared norm.
-* `ZLattice.IsUnimodular L`: the lattice `L` is self-dual, `L = dual L`.
-* `ZLattice.IsIntegral.integralForm`: the inner product of an integral lattice, as an
-  integer-valued symmetric bilinear form on `L`.
+* {forward}`ZLattice.IsIntegral` of $`L`: the lattice $`L` is integral,
+  $`L \le \operatorname{dual}(L)`.
+* {forward}`ZLattice.IsEven` of $`L`: every vector of $`L` has even integral squared norm.
+* {forward}`ZLattice.IsUnimodular` of $`L`: the lattice $`L` is self-dual,
+  $`L = \operatorname{dual}(L)`.
+* {forward}`ZLattice.IsIntegral.integralForm`: the inner product of an integral lattice, as an
+  integer-valued symmetric bilinear form on $`L`.
 
 ## Main statements
 
-* `ZLattice.isIntegral_iff`: `L` is integral if and only if all inner products on `L` are
+* {forward}`ZLattice.isIntegral_iff`: $`L` is integral if and only if all inner products on $`L` are
   integers.
-* `ZLattice.IsEven.isIntegral`: an even lattice is integral.
-* `ZLattice.IsIntegral.discreteTopology`: an integral lattice is discrete.
-* `ZLattice.IsUnimodular.span_eq_top`: a unimodular lattice in a finite-dimensional space spans it.
-* `ZLattice.isEven_span_singleton_iff`: the lattice `ℤ v` is even if and only if `‖v‖² ∈ 2ℤ`.
-* `ZLattice.IsEven.exists_norm_add_sq_sub_norm_sq_eq`,
-  `ZLattice.IsIntegral.exists_norm_add_sq_sub_norm_sq_eq`: for `γ ∈ L^∨` and `v ∈ L`,
-  `‖γ + v‖² - ‖γ‖²` lies in `2ℤ` when `L` is even and in `ℤ` when `L` is integral, so `‖γ‖² / 2`
-  is well defined modulo `ℤ` on `L^∨ / L` in the first case.
-* `ZLattice.IsEven.exists_natCast_mul_norm_add_sq_eq`: for even `L`, `γ ∈ L^∨` and `N ‖γ‖² ∈ 2ℤ`,
-  `N ‖γ + v‖² ∈ 2ℤ` for every `v ∈ L`.
+* {forward}`ZLattice.IsEven.isIntegral`: an even lattice is integral.
+* {forward}`ZLattice.IsIntegral.discreteTopology`: an integral lattice is discrete.
+* {forward}`ZLattice.IsUnimodular.span_eq_top`: a unimodular lattice in a finite-dimensional space
+  spans it.
+* {forward}`ZLattice.isEven_span_singleton_iff`: the lattice $`\mathbb{Z} v` is even if and only if
+  $`\|v\|^2 \in 2\mathbb{Z}`.
+* {forward}`ZLattice.IsEven.exists_norm_add_sq_sub_norm_sq_eq`,
+  {forward}`ZLattice.IsIntegral.exists_norm_add_sq_sub_norm_sq_eq`: for $`\gamma \in L^\vee` and
+  $`v \in L`, $`\|\gamma + v\|^2 - \|\gamma\|^2` lies in $`2\mathbb{Z}` when $`L` is even and in
+  $`\mathbb{Z}` when $`L` is integral, so $`\|\gamma\|^2 / 2` is well defined modulo $`\mathbb{Z}`
+  on $`L^\vee / L` in the first case.
+* {forward}`ZLattice.IsEven.exists_natCast_mul_norm_add_sq_eq`: for even $`L`, $`\gamma \in L^\vee`
+  and $`N \|\gamma\|^2 \in 2\mathbb{Z}`, $`N \|\gamma + v\|^2 \in 2\mathbb{Z}` for every $`v \in L`.
 -/
 
 public section
@@ -97,7 +110,7 @@ theorem isEven_bot : IsEven (⊥ : Submodule ℤ E) :=
 theorem isEven_of_subsingleton [Subsingleton E] (L : Submodule ℤ E) : IsEven L :=
   Subsingleton.elim (⊥ : Submodule ℤ E) L ▸ isEven_bot
 
-/-- The lattice spanned by a single vector `v` is even if and only if `‖v‖²` is an even
+/-- The lattice spanned by a single vector {lean}`v` is even if and only if $`\|v\|^2` is an even
 integer. -/
 theorem isEven_span_singleton_iff [NormSMulClass ℤ E] {v : E} :
     IsEven (span ℤ {v}) ↔ ∃ m : ℤ, ‖v‖ ^ 2 = 2 * m := by
@@ -109,11 +122,12 @@ theorem isEven_span_singleton_iff [NormSMulClass ℤ E] {v : E} :
 
 end Seminormed
 
-/-- The lattice `√2 ℤ ⊆ ℝ` is even. -/
+/-- The lattice $`\sqrt{2} \mathbb{Z} \subseteq \mathbb{R}` is even. -/
 theorem isEven_span_sqrt_two : IsEven (span ℤ {√2} : Submodule ℤ ℝ) :=
   isEven_span_singleton_iff.mpr ⟨1, by simp⟩
 
-/-- The lattice `ℤ ⊆ ℝ` is not even: the vector `1` has squared norm `1`. -/
+/-- The lattice $`\mathbb{Z} \subseteq \mathbb{R}` is not even: the vector $`1` has squared norm
+$`1`. -/
 theorem not_isEven_span_one : ¬ IsEven (span ℤ {1} : Submodule ℤ ℝ) := by
   rw [isEven_span_singleton_iff]
   rintro ⟨m, hm⟩
@@ -131,7 +145,7 @@ theorem isEven_comap_iff [NormedSpace ℝ E] [NormedSpace ℝ F] (L : Submodule 
   refine ⟨fun h y hy ↦ ?_, fun h x hx ↦ e.norm_map x ▸ h _ hx⟩
   simpa using h (e.symm y) (by rwa [e.apply_symm_apply])
 
-/-- An even lattice is discrete: a nonzero vector has squared norm at least `2`. -/
+/-- An even lattice is discrete: a nonzero vector has squared norm at least $`2`. -/
 theorem IsEven.discreteTopology {L : Submodule ℤ E} (hL : IsEven L) : DiscreteTopology L :=
   discreteTopology_of_norm_sq_mem_int_mul (c := 2) (by norm_num) hL
 
@@ -140,7 +154,7 @@ variable [InnerProductSpace ℝ E] [InnerProductSpace ℝ F]
 /-! ### Integral lattices -/
 
 /-- A lattice is integral if it is contained in its dual, that is, if the inner product of any
-two of its vectors is an integer (`isIntegral_iff`). -/
+two of its vectors is an integer ({forward}`isIntegral_iff`). -/
 def IsIntegral (L : Submodule ℤ E) : Prop :=
   L ≤ dual L
 
@@ -178,13 +192,14 @@ theorem IsIntegral.discreteTopology {L : Submodule ℤ E} (h : IsIntegral L) :
   have hm1 : (1 : ℝ) ≤ m := by exact_mod_cast hm0
   nlinarith
 
-/-- The integer-valued inner product on an integral lattice, as a `ℤ`-bilinear form on `L`. -/
+/-- The integer-valued inner product on an integral lattice, as a $`\mathbb{Z}`-bilinear form on
+{lean}`L`. -/
 noncomputable def IsIntegral.integralForm {L : Submodule ℤ E} (hL : IsIntegral L) :
     LinearMap.BilinForm ℤ L :=
   (LinearMap.BilinForm.dualSubmoduleToDual (innerₗ E) L).comp
     (Submodule.inclusion (hL.trans (dual_def L).le))
 
-/-- The integer-valued inner product of an integral lattice is the inner product of `E`. -/
+/-- The integer-valued inner product of an integral lattice is the inner product of {lean}`E`. -/
 @[simp]
 theorem IsIntegral.integralForm_cast {L : Submodule ℤ E} (hL : IsIntegral L) (x y : L) :
     (hL.integralForm x y : ℝ) = ⟪(x : E), (y : E)⟫ := by
@@ -197,8 +212,10 @@ theorem IsIntegral.isSymm_integralForm {L : Submodule ℤ E} (hL : IsIntegral L)
     hL.integralForm.IsSymm :=
   ⟨fun x y ↦ Int.cast_injective (α := ℝ) <| by simp [real_inner_comm]⟩
 
-/-- For an integral lattice `L`, the squared norm `‖γ‖²` of a dual vector `γ ∈ L^∨` is well
-defined modulo `ℤ` on the coset `γ + L`: `‖γ + v‖² - ‖γ‖² ∈ ℤ` for `v ∈ L`. -/
+/-- For an integral lattice {lean}`L`, the squared norm $`\|\gamma\|^2` of a dual vector
+{lean}`γ ∈ L^∨` is well defined modulo $`\mathbb{Z}` on the coset $`\gamma + L`:
+$`\|\gamma + v\|^2 - \|\gamma\|^2 \in \mathbb{Z}` for $`v \in L`.
+-/
 theorem IsIntegral.exists_norm_add_sq_sub_norm_sq_eq {L : Submodule ℤ E} (hL : IsIntegral L)
     {γ v : E} (hγ : γ ∈ dual L) (hv : v ∈ L) : ∃ m : ℤ, ‖γ + v‖ ^ 2 - ‖γ‖ ^ 2 = m := by
   obtain ⟨a, ha⟩ := mem_dual.mp hγ v hv
@@ -219,8 +236,9 @@ theorem IsEven.isIntegral {L : Submodule ℤ E} (h : IsEven L) : IsIntegral L :=
   push_cast
   linarith
 
-/-- For an even lattice `L`, the half-norm `‖γ‖² / 2` of a dual vector `γ ∈ L^∨` is well defined
-modulo `ℤ` on the coset `γ + L`: `‖γ + v‖² - ‖γ‖² ∈ 2ℤ` for `v ∈ L`. -/
+/-- For an even lattice {lean}`L`, the half-norm $`\|\gamma\|^2 / 2` of a dual vector
+{lean}`γ ∈ L^∨` is well defined modulo $`\mathbb{Z}` on the coset $`\gamma + L`:
+$`\|\gamma + v\|^2 - \|\gamma\|^2 \in 2\mathbb{Z}` for $`v \in L`. -/
 theorem IsEven.exists_norm_add_sq_sub_norm_sq_eq {L : Submodule ℤ E} (hL : IsEven L)
     {γ v : E} (hγ : γ ∈ dual L) (hv : v ∈ L) : ∃ m : ℤ, ‖γ + v‖ ^ 2 - ‖γ‖ ^ 2 = 2 * m := by
   obtain ⟨a, ha⟩ := mem_dual.mp hγ v hv
@@ -229,8 +247,8 @@ theorem IsEven.exists_norm_add_sq_sub_norm_sq_eq {L : Submodule ℤ E} (hL : IsE
   push_cast
   linarith [norm_add_sq_real γ v]
 
-/-- For an even lattice `L`, `γ ∈ L^∨` and `N ‖γ‖² ∈ 2ℤ`, the squared norms on the coset satisfy
-`N ‖γ + v‖² ∈ 2ℤ` for every `v ∈ L`. -/
+/-- For an even lattice {lean}`L`, {lean}`γ ∈ L^∨` and $`N \|\gamma\|^2 \in 2\mathbb{Z}`, the
+squared norms on the coset satisfy $`N \|\gamma + v\|^2 \in 2\mathbb{Z}` for every $`v \in L`. -/
 theorem IsEven.exists_natCast_mul_norm_add_sq_eq {L : Submodule ℤ E} (hL : IsEven L) {γ : E}
     (hγ : γ ∈ dual L) {N : ℕ} (hNγ : ∃ n : ℤ, N * ‖γ‖ ^ 2 = 2 * n) {v : E} (hv : v ∈ L) :
     ∃ m : ℤ, (N : ℝ) * ‖γ + v‖ ^ 2 = 2 * m := by
@@ -238,7 +256,7 @@ theorem IsEven.exists_natCast_mul_norm_add_sq_eq {L : Submodule ℤ E} (hL : IsE
   obtain ⟨j, hj⟩ := hL.exists_norm_add_sq_sub_norm_sq_eq hγ hv
   exact ⟨n + N * j, by push_cast; linear_combination (N : ℝ) * hj + hn⟩
 
-/-- The lattice `½ ℤ ⊆ ℝ` is not integral. -/
+/-- The lattice $`\tfrac{1}{2} \mathbb{Z} \subseteq \mathbb{R}` is not integral. -/
 theorem not_isIntegral_span_one_half :
     ¬ IsIntegral (span ℤ {1 / 2} : Submodule ℤ ℝ) :=
   mt isIntegral_iff_le_dual.mp dual_span_one_half_lt.not_ge
@@ -273,7 +291,7 @@ theorem isUnimodular_of_subsingleton [Subsingleton E] (L : Submodule ℤ E) : Is
   Subsingleton.elim _ _
 
 /-- A unimodular lattice in a finite-dimensional real inner product space spans the space over
-`ℝ`; in particular it is a full lattice. -/
+$`\mathbb{R}`; in particular it is a full lattice. -/
 theorem IsUnimodular.span_eq_top [FiniteDimensional ℝ E] {L : Submodule ℤ E} (h : IsUnimodular L) :
     span ℝ (L : Set E) = ⊤ := by
   -- A nonzero vector `v` orthogonal to `L` lies in `L = L^∨`, and so do all its real multiples,
@@ -303,12 +321,12 @@ theorem IsIntegral.isUnimodular_iff {L : Submodule ℤ E} (h : IsIntegral L) :
     IsUnimodular L ↔ dual L ≤ L :=
   ⟨fun hu ↦ hu.dual_eq.le, h.antisymm⟩
 
-/-- The `ℤ`-span of an orthonormal basis is unimodular. -/
+/-- The $`\mathbb{Z}`-span of an orthonormal basis is unimodular. -/
 theorem isUnimodular_span_orthonormalBasis {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ E) : IsUnimodular (span ℤ (Set.range b)) :=
   (dual_span_orthonormalBasis b).symm
 
-/-- The lattice `ℤ ⊆ ℝ` is unimodular. -/
+/-- The lattice $`\mathbb{Z} \subseteq \mathbb{R}` is unimodular. -/
 theorem isUnimodular_span_one : IsUnimodular (span ℤ {1} : Submodule ℤ ℝ) := by
   simpa using isUnimodular_span_orthonormalBasis (OrthonormalBasis.singleton Unit ℝ)
 

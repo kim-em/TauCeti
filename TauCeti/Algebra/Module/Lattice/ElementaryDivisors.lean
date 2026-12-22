@@ -14,27 +14,30 @@ import Mathlib.Data.Fin.Tuple.Sort
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Basis
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Cartan.DiscreteValuationRing
 import TauCeti.RingTheory.RamificationInertia.DiscreteValuationRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary divisors of two full lattices
 
-Let `R` be a discrete valuation ring with fraction field `K`. Two full lattices `L` and `M`
-in a `K`-vector space have a relative position given by a multiset of integers. For every
-uniformizer `t`, there is a basis `b` of `L` and an integer vector `a` such that the vectors
-`t ^ (a i) • b i` form a basis of `M`. A negative exponent allows `M` to extend outside `L`.
+Let $`R` be a discrete valuation ring with fraction field $`K`. Two full lattices $`L` and $`M`
+in a $`K`-vector space have a relative position given by a multiset of integers. For every
+uniformizer $`t`, there is a basis $`b` of $`L` and an integer vector $`a` such that the vectors
+$`t^{a i} \cdot b i` form a basis of $`M`. A negative exponent allows $`M` to extend outside $`L`.
 
-`Submodule.latticeElementaryDivisors` is the multiset of these exponents. It determines
-the relative position without choosing a uniformizer or keeping particular bases. Swapping
-the lattices negates the exponents, and so does replacing both lattices by their integral duals
-(`Submodule.latticeElementaryDivisors_dualLattice`). The elementary divisors of a tensor product
-of two pairs of lattices are the pairwise sums of those of the factors
-(`Submodule.latticeElementaryDivisors_map₂_tensorProductMk`). Scalar extension multiplies them by
-the ramification index.
+{forward}`Submodule.latticeElementaryDivisors` is the multiset of these exponents. It determines the
+relative position without choosing a uniformizer or keeping particular bases. Swapping the lattices
+negates the exponents, and so does replacing both lattices by their integral duals
+({forward}`Submodule.latticeElementaryDivisors_dualLattice`). The elementary divisors of a tensor
+product of two pairs of lattices are the pairwise sums of those of the factors
+({forward}`Submodule.latticeElementaryDivisors_map₂_tensorProductMk`). Scalar extension multiplies
+them by the ramification index.
 
-The construction uses `TauCeti.existsUnique_monotone_mem_doubleCoset_diagGL_zpow`, the
+The construction uses {name}`TauCeti.existsUnique_monotone_mem_doubleCoset_diagGL_zpow`, the
 Cartan decomposition for the change-of-basis matrix. The bilattice convention follows
-S. Howe and C. Klevdal, *Admissible pairs and p-adic Hodge structures I*, §§3.1–3.2,
-<https://arxiv.org/abs/2308.11065>.
+S. Howe and C. Klevdal, _Admissible pairs and p-adic Hodge structures I_, §§3.1–3.2,
+{url}`https://arxiv.org/abs/2308.11065`.
 -/
 
 public section
@@ -50,8 +53,8 @@ variable {R K V ι : Type*} [CommRing R] [CommRing K] [Algebra R K]
 variable [Fintype ι] [DecidableEq ι]
 
 /-- The transition matrix between full lattice bases lies in the integral double coset of
-`diag(d)` precisely when independent integral basis changes make the second basis `d` times
-the first, vector by vector. -/
+$`\operatorname{diag}(d)` precisely when independent integral basis changes make the second basis
+{lean}`d` times the first, vector by vector. -/
 theorem mem_doubleCoset_diagGL_iff (b : Basis ι R L) (c : Basis ι R M)
     {g : GL ι K} (hg : (g : Matrix ι ι K) =
       (b.extendOfIsFullLattice K).toMatrix (c.extendOfIsFullLattice K)) (d : ι → Kˣ) :
@@ -152,8 +155,8 @@ private theorem exists_monotone_basis_zpow_smul_forall_irreducible :
     mul_zpow, mul_smul]
 
 variable (K) in
-/-- The multiset of integers `aᵢ` for which the second lattice has basis `t ^ aᵢ • bᵢ`,
-where `b` is a basis of the first lattice and `t` is any uniformizer. -/
+/-- The multiset of integers $`a_i` for which the second lattice has basis $`t^a_i \cdot b_i`,
+where $`b` is a basis of the first lattice and $`t` is any uniformizer. -/
 noncomputable def latticeElementaryDivisors : Multiset ℤ :=
   Finset.univ.val.map (exists_monotone_basis_zpow_smul_forall_irreducible (K := K) L M).choose
 
@@ -184,8 +187,9 @@ theorem latticeElementaryDivisors_eq_of_basis {ι : Type*} [Fintype ι] {t : R}
   rw [hD, heq, ← Multiset.map_map, Multiset.map_univ_val_equiv]
 
 variable {L M} in
-/-- If the first lattice is spanned by a `K`-linearly independent family `v` and the second by the
-rescaled family `t ^ aᵢ • vᵢ`, then the elementary divisors are the exponents `aᵢ`. -/
+/-- If the first lattice is spanned by a {lean}`K`-linearly independent family {lean}`v` and the
+second by the rescaled family $`t^a_i \cdot v_i`, then the elementary divisors are the exponents
+$`a_i`. -/
 theorem latticeElementaryDivisors_eq_of_linearIndependent {ι : Type*} [Fintype ι] {v : ι → V}
     (hv : LinearIndependent K v) (hL : span R (Set.range v) = L) {t : R} (ht : Irreducible t)
     (a : ι → ℤ) (hM : span R (Set.range fun i ↦ algebraMap R K t ^ a i • v i) = M) :
@@ -246,8 +250,9 @@ theorem latticeElementaryDivisors_swap :
     rw [inv_mul_cancel₀ (zpow_ne_zero _ ((map_ne_zero_iff _ (IsFractionRing.injective R K)).2
       ht.ne_zero)), one_smul]
 
-/-- Replacing both lattices by their integral duals negates all elementary divisors: if `L` has
-basis `bᵢ` and `M` has basis `t ^ aᵢ • bᵢ`, the dual bases are `bᵢ*` and `t ^ (-aᵢ) • bᵢ*`. -/
+/-- Replacing both lattices by their integral duals negates all elementary divisors: if {lean}`L`
+has basis $`b_i` and {lean}`M` has basis $`t^a_i \cdot b_i`, the dual bases are $`b_i^*` and
+$`t^{-a_i} \cdot b_i^*`. -/
 @[simp]
 theorem latticeElementaryDivisors_dualLattice :
     (L.dualLattice K).latticeElementaryDivisors K (M.dualLattice K) =
@@ -272,11 +277,11 @@ theorem latticeElementaryDivisors_dualLattice :
 
 variable {W : Type*} [AddCommGroup W] [Module R W] [Module K W] [IsScalarTower R K W]
 
-/-- The elementary divisors of the tensor product of two pairs of full lattices are the sums of
-an elementary divisor of the first pair and one of the second, counted with multiplicity: if
-`L` has basis `bᵢ`, `M` has basis `t ^ aᵢ • bᵢ`, `N` has basis `b'ⱼ` and `P` has basis
-`t ^ a'ⱼ • b'ⱼ`, then the tensor lattices have bases `bᵢ ⊗ b'ⱼ` and
-`t ^ (aᵢ + a'ⱼ) • (bᵢ ⊗ b'ⱼ)`. -/
+/-- The elementary divisors of the tensor product of two pairs of full lattices are the sums of an
+elementary divisor of the first pair and one of the second, counted with multiplicity: if {lean}`L`
+has basis $`b_i`, {lean}`M` has basis $`t^a_i \cdot b_i`, {lean}`N` has basis $`b'_j` and {lean}`P`
+has basis $`t^{a'_j} \cdot b'_j`, then the tensor lattices have bases $`b_i \otimes b'_j` and
+$`t^{a_i + a'_j} \cdot (b_i \otimes b'_j)`. -/
 @[simp]
 theorem latticeElementaryDivisors_map₂_tensorProductMk (N P : Submodule R W)
     [N.IsFullLattice K] [P.IsFullLattice K] :
@@ -336,8 +341,8 @@ variable {R S K F V W : Type*}
   [IsScalarTower R K W] [IsScalarTower R S W] [IsScalarTower K F W] [IsScalarTower S F W]
   {f : V →ₗ[K] W}
 
-/-- Under a local extension of DVRs of ramification index `e`, extending both lattices
-multiplies each elementary divisor by `e`. -/
+/-- Under a local extension of DVRs of ramification index $`e`, extending both lattices
+multiplies each elementary divisor by $`e`. -/
 theorem latticeElementaryDivisors_span_image (L M : Submodule R V)
     [L.IsFullLattice K] [M.IsFullLattice K] (hf : IsBaseChange F f) :
     letI := hf.isFullLattice_span_image (S := S) L

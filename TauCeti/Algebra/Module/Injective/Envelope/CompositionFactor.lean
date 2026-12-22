@@ -11,17 +11,19 @@ import TauCeti.Algebra.Module.Injective.Hom
 import TauCeti.Algebra.Module.LinearMap.Defs
 import TauCeti.RingTheory.SimpleModule.Essential
 
+set_option doc.verso true
+
 /-!
 # Detecting composition factors by injective envelopes
 
-Let `e : S →ₗ[R] I` be the injective envelope of a simple module. A module `M` admits a
-nonzero map to `I` exactly when some submodule of `M` surjects onto `S`. Indeed, every nonzero
-image in `I` contains the simple essential submodule `LinearMap.range e`, and injectivity extends
-a map from a submodule to all of `M`. For finite-length `M` this detects whether the Jordan–Hölder
-multiplicity of `S` in `M` is nonzero.
+Let $`e`, an $`R`-linear map from $`S` to $`I`, be the injective envelope of a simple module. A
+module $`M` admits a nonzero map to $`I` exactly when some submodule of $`M` surjects onto $`S`.
+Indeed, every nonzero image in $`I` contains the simple essential submodule {name}`LinearMap.range`
+of $`e`, and injectivity extends a map from a submodule to all of $`M`. For finite-length $`M` this
+detects whether the Jordan–Hölder multiplicity of $`S` in $`M` is nonzero.
 
-The extension step uses `Module.Injective.out` in the universe of `I`. We require only that
-`M` be small in that universe, which is automatic for modules in the same universe.
+The extension step uses {name}`Module.Injective.out` in the universe of $`I`. We require only that
+$`M` be small in that universe, which is automatic for modules in the same universe.
 -/
 
 public section
@@ -68,8 +70,8 @@ variable (he : IsInjectiveEnvelope e)
 
 include he
 
-/-- A simple module `S` is a quotient of a submodule of `M` exactly when `M` admits a
-nonzero map to the injective envelope of `S`. No finiteness assumption is needed. -/
+/-- A simple module {lean}`S` is a quotient of a submodule of {lean}`M` exactly when {lean}`M`
+admits a nonzero map to the injective envelope of {lean}`S`. No finiteness assumption is needed. -/
 theorem exists_surjective_from_submodule_iff_exists_ne_zero (M : Type*) [AddCommMonoid M]
     [Module R M] [Small.{w} M] :
     (∃ (N : Submodule R M) (q : N →ₗ[R] S), Function.Surjective q) ↔
@@ -83,8 +85,8 @@ theorem exists_surjective_from_submodule_iff_exists_ne_zero (M : Type*) [AddComm
   · rintro ⟨f, hf⟩
     exact he.isEssential_range.exists_surjective_from_submodule_of_ne_zero hf
 
-/-- A simple module occurs in a finite-length module `M` exactly when `M` admits a nonzero
-map to the simple module's injective envelope. -/
+/-- A simple module occurs in a finite-length module {lean}`M` exactly when {lean}`M` admits a
+nonzero map to the simple module's injective envelope. -/
 theorem jordanHolderMultiplicity_ne_zero_iff_exists_ne_zero (M : Type*) [AddCommGroup M]
     [Module R M] [Small.{w} M] [IsNoetherian R M] [IsArtinian R M] :
     jordanHolderMultiplicity R M S ≠ 0 ↔ ∃ f : M →ₗ[R] I, f ≠ 0 :=

@@ -8,15 +8,17 @@ module
 public import TauCeti.Algebra.Module.ZLattice.Family.Stabilizer
 public import TauCeti.Topology.Algebra.GroupAction.Quotient
 
+set_option doc.verso true
+
 /-!
 # Quotients of fixed fibres of a torus family
 
-An affine action on a period-lattice family restricts to an action on the torus over any
-fixed point of the base. Its linear and translation parts are the ones computed in
-`TauCeti.Algebra.Module.ZLattice.Family.Stabilizer`. The inclusion of that torus is equivariant,
-so its orbit space maps canonically and injectively to the orbit space of the total family.
-For continuous periods and a continuous action on the total family, this map is a topological
-embedding. Its image consists exactly of the orbits over the chosen fixed base point.
+An affine action on a period-lattice family restricts to an action on the torus over any fixed point
+of the base. Its linear and translation parts are the ones computed in
+{module}`TauCeti.Algebra.Module.ZLattice.Family.Stabilizer`. The inclusion of that torus is
+equivariant, so its orbit space maps canonically and injectively to the orbit space of the total
+family. For continuous periods and a continuous action on the total family, this map is a
+topological embedding. Its image consists exactly of the orbits over the chosen fixed base point.
 
 In particular, for a cyclic action over a rotated disc this identifies the quotient of the
 central torus with the image of the central fibre in the total quotient. These are statements
@@ -26,8 +28,8 @@ is asserted here.
 
 ## References
 
-* W. P. Barth, K. Hulek, C. A. M. Peters, A. Van de Ven, *Compact Complex Surfaces*, second
-  edition, Springer (2004), Chapter V, section *Logarithmic transformations*.
+* W. P. Barth, K. Hulek, C. A. M. Peters, A. Van de Ven, _Compact Complex Surfaces_, second
+  edition, Springer (2004), Chapter V, section _Logarithmic transformations_.
 -/
 
 public section

@@ -8,18 +8,21 @@ module
 public import TauCeti.Algebra.Module.GradedModule.Internal
 public import TauCeti.Algebra.Module.GradedModule.Opposite
 public import Mathlib.RingTheory.GradedAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Koszul twists as algebra automorphisms
 
-On an internally integer-graded algebra, multiplication of degree-`p` elements by
-`(-1)^(n * p)` is an involutive algebra automorphism. Restricting a module action along this
+On an internally integer-graded algebra, multiplication of degree-$`p` elements by
+$`(-1)^{n \cdot p}` is an involutive algebra automorphism. Restricting a module action along this
 map supplies the signed left action on cohomological shifts of DG bimodules. The construction
-bundles `TauCeti.InternalGrading.koszulTwist` using its existing multiplication and unit laws.
+bundles {name}`TauCeti.InternalGrading.koszulTwist` using its existing multiplication and unit laws.
 
-On a graded right module, the Koszul twist of parameter `n` intertwines the action through this
+On a graded right module, the Koszul twist of parameter $`n` intertwines the action through this
 automorphism with the original action
-(`TauCeti.InternalGrading.koszulTwist_op_koszulTwistAlgEquiv_smul`).
+({forward}`TauCeti.InternalGrading.koszulTwist_op_koszulTwistAlgEquiv_smul`).
 -/
 
 public section
@@ -29,7 +32,7 @@ namespace TauCeti.InternalGrading
 variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
   (𝒜 : ℤ → Submodule R A) [GradedAlgebra 𝒜]
 
-/-- The algebra automorphism scaling degree `p` by `(-1)^(n * p)`. -/
+/-- The algebra automorphism scaling degree $`p` by $`(-1)^{n \cdot p}`. -/
 noncomputable def koszulTwistAlgEquiv (n : ℤ) : A ≃ₐ[R] A :=
   AlgEquiv.ofAlgHom
     (AlgHom.ofLinearMap ((ofDecomposition 𝒜).koszulTwist n)
@@ -80,9 +83,9 @@ variable {M : Type*} [AddCommGroup M] [Module R M] [Module Aᵐᵒᵖ M]
   {ℳ : ℤ → Submodule R M} [DirectSum.Decomposition ℳ]
   [SetLike.GradedSMul (ofDecomposition 𝒜).opposite.piece ℳ]
 
-/-- On a graded right module, the Koszul twist of parameter `n` intertwines the action through the
-Koszul automorphism with the original action: an `a ∈ Aᵉ` passing an `x ∈ Mᵖ` costs the sign
-`(-1)^(n e)` recorded by the twist of `a`. -/
+/-- On a graded right module, the Koszul twist of parameter {lean}`n` intertwines the action through
+the Koszul automorphism with the original action: an $`a \in A^e` passing an $`x \in M^p` costs the
+sign $`(-1)^{n e}` recorded by the twist of {lean}`a`. -/
 theorem koszulTwist_op_koszulTwistAlgEquiv_smul (n : ℤ) (a : A) (x : M) :
     (ofDecomposition ℳ).koszulTwist n (op (koszulTwistAlgEquiv 𝒜 n a) • x) =
       op a • (ofDecomposition ℳ).koszulTwist n x := by

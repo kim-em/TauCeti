@@ -16,79 +16,88 @@ public import TauCeti.LinearAlgebra.Matrix.BilinearForm
 import TauCeti.Algebra.Module.ZLattice.BilinFormDual
 import TauCeti.Analysis.InnerProductSpace.Gram.Basic
 import TauCeti.Analysis.InnerProductSpace.Gram.Hadamard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The covolume of a lattice in an inner product space
 
 In a finite-dimensional real inner product space, equipped with the volume measure of its inner
-product, the square of the covolume of a `ℤ`-lattice is the determinant of the Gram matrix of any
-of its `ℤ`-bases. This is the metric form of `ZLattice.covolume_eq_det`, which computes the
-covolume in the coordinate space `ι → ℝ` as the absolute determinant of a basis.
+product, the square of the covolume of a $`\mathbb{Z}`-lattice is the determinant of the Gram matrix
+of any of its $`\mathbb{Z}`-bases. This is the metric form of {name}`ZLattice.covolume_eq_det`,
+which computes the covolume in the coordinate space $`\iota \to \mathbb{R}` as the absolute
+determinant of a basis.
 
 The Gram determinant is computed from inner products alone, so this identity expresses the
 covolume, a measure-theoretic invariant of the lattice, through the metric data of any of its
 bases. In particular the covolume does not depend on a choice of coordinates, and two lattices
 with the same Gram matrix in some bases have the same covolume.
 
-The covolume of the dual lattice `L^∨ = ZLattice.dual L` is the inverse of the covolume of `L`
-(`ZLattice.covolume_dual`). This is the inner-product case, in an orthonormal basis, of the
-covolume formula `LinearMap.BilinForm.covolume_dualSubmodule_mul_covolume` for a general
-bilinear form. The same holds in lower rank: a discrete subgroup `L` is a full lattice
-in its real span `W`, and `L^∨ ∩ W`, its dual inside `W`, has the reciprocal covolume for the volume
-of `W` (`ZLattice.covolume_comap_dual_span`).
+The covolume of the dual lattice $`L^\vee`, written {name}`ZLattice.dual` $`L` in Lean, is the
+inverse of the covolume of $`L` ({forward}`ZLattice.covolume_dual`). This is the inner-product case,
+in an orthonormal basis, of the covolume formula
+{name}`LinearMap.BilinForm.covolume_dualSubmodule_mul_covolume` for a general bilinear form. The
+same holds in lower rank: a discrete subgroup $`L` is a full lattice in its real span $`W`, and
+$`L^\vee \cap W`, its dual inside $`W`, has the reciprocal covolume for the volume of $`W`
+({forward}`ZLattice.covolume_comap_dual_span`).
 
 Independently of any inner product, pulling a full lattice back along a continuous linear
-automorphism `A` of a finite-dimensional real normed space divides its covolume by `|det A|`, for
-every Haar measure (`ZLattice.covolume_comap_continuousLinearEquiv`). Since Mathlib writes the
-image `A L` as the pullback `ZLattice.comap ℝ L A⁻¹`, this says `covolume (A L) = |det A| *
-covolume L`. Likewise, the image of a set `s` under the coordinates of any `ℤ`-basis of `L` has
-Lebesgue measure `μ s / covolume L μ` for every Haar measure `μ`
-(`ZLattice.volume_image_eq_measure_div_covolume`): the coordinates carry `μ` to `covolume L μ` times
-Lebesgue measure. This reduces volume estimates for `L` to estimates for `ℤⁿ ⊆ ℝⁿ`.
+automorphism $`A` of a finite-dimensional real normed space divides its covolume by $`|\det A|`, for
+every Haar measure ({forward}`ZLattice.covolume_comap_continuousLinearEquiv`). Since Mathlib writes
+the image $`A(L)` as the pullback of $`L` along $`A^{-1}` ({name}`ZLattice.comap`), this says
+$`\operatorname{covolume}(A(L)) = |\det A| \cdot \operatorname{covolume}(L)`. Likewise, the image of
+a set $`s` under the coordinates of any $`\mathbb{Z}`-basis of $`L` has Lebesgue measure
+$`\mu(s) / \operatorname{covolume}(L, \mu)` for every Haar measure $`\mu`
+({forward}`ZLattice.volume_image_eq_measure_div_covolume`): the coordinates carry $`\mu` to
+$`\operatorname{covolume}(L, \mu)` times Lebesgue measure. This reduces volume estimates for $`L` to
+estimates for $`\mathbb{Z}^n \subseteq \mathbb{R}^n`.
 
-The covolume is antitone in the lattice: a full sublattice has covolume at least that of the
-ambient lattice, for every Haar measure (`ZLattice.covolume_le_covolume_of_le`). Applied to the
-`ℤ`-span of a real basis `b` made of lattice vectors, this bounds the covolume of a full lattice by
-the volume of the parallelepiped of `b`; in an inner product space that volume is `|det_o b|` for
-any orthonormal basis `o` (`ZLattice.covolume_le_abs_det`). This is the covolume bound in the lower
-half of Minkowski's second theorem, where `b` attains the successive minima but need not be a
-`ℤ`-basis.
+The covolume is antitone in the lattice: a full sublattice has covolume at least that of the ambient
+lattice, for every Haar measure ({forward}`ZLattice.covolume_le_covolume_of_le`). Applied to the
+$`\mathbb{Z}`-span of a real basis $`b` made of lattice vectors, this bounds the covolume of a full
+lattice by the volume of the parallelepiped of $`b`; in an inner product space that volume is
+$`|\det_o b|` for any orthonormal basis $`o` ({forward}`ZLattice.covolume_le_abs_det`). This is the
+covolume bound in the lower half of Minkowski's second theorem, where $`b` attains the successive
+minima but need not be a $`\mathbb{Z}`-basis.
 
-Mathlib's asymptotic lattice-point count `ZLattice.covolume.tendsto_card_le_div''`, applied to the
-dilates of the unit ball, shows that a full lattice in a real normed space of dimension `n` has
-`O(R^n)` points in the ball of radius `R` (`ZLattice.ncard_closedBall_inter_isBigO`).
+Mathlib's asymptotic lattice-point count {name}`ZLattice.covolume.tendsto_card_le_div''`, applied to
+the dilates of the unit ball, shows that a full lattice in a real normed space of dimension $`n` has
+$`O(R^n)` points in the ball of radius $`R` ({forward}`ZLattice.ncard_closedBall_inter_isBigO`).
 
 ## Main results
 
-* `ZLattice.covolume_nonneg`: the covolume of any `ℤ`-submodule is nonnegative.
-* `ZLattice.covolume_sq_eq_det_gram`: `covolume L ^ 2` is the determinant of the Gram matrix of
-  any `ℤ`-basis of `L`.
-* `ZLattice.covolume_span_sq_eq_det_gram`: in particular `covolume (span ℤ (range b)) ^ 2` is the
-  Gram determinant of the basis `b` of the ambient space.
-* `ZLattice.covolume_dual`: `covolume L^∨ = (covolume L)⁻¹`.
-* `ZLattice.covolume_comap_dual_span`: for a discrete subgroup `L` with real span `W`, the
-  covolumes of `L^∨ ∩ W` and `L` in `W` are reciprocal.
-* `ZLattice.covolume_comap_continuousLinearEquiv`: the covolume of the pullback of `L` along a
-  continuous linear automorphism `A` is `|det A|⁻¹ * covolume L`.
-* `ZLattice.volume_image_eq_measure_div_covolume`: the image of `s` under the coordinates of a
-  `ℤ`-basis of `L` has Lebesgue measure `μ s / covolume L μ`.
-* `ZLattice.covolume_le_covolume_of_le`: a full sublattice `L₁ ≤ L₂` has
-  `covolume L₂ μ ≤ covolume L₁ μ`.
-* `ZLattice.covolume_le_abs_det_mul_measureReal`: a real basis `b` of lattice vectors has
-  `covolume L μ ≤ |det_{b₀} b| * μ.real (fundamentalDomain b₀)` for any Haar measure `μ` and any
-  real basis `b₀`.
-* `ZLattice.covolume_le_abs_det`: a real basis `b` of lattice vectors has `covolume L ≤ |det_o b|`
-  for any orthonormal basis `o`.
-* `ZLattice.ncard_closedBall_inter_isBigO`: a full lattice has `O(R^n)` points in the ball of
-  radius `R`.
-* `Submodule.instVAddInvariantMeasure`: translation by a `ℤ`-submodule preserves any
-  left-invariant measure.
+* {forward}`ZLattice.covolume_nonneg`: the covolume of any $`\mathbb{Z}`-submodule is nonnegative.
+* {forward}`ZLattice.covolume_sq_eq_det_gram`: $`\operatorname{covolume}(L)^2` is the determinant of
+  the Gram matrix of any $`\mathbb{Z}`-basis of $`L`.
+* {forward}`ZLattice.covolume_span_sq_eq_det_gram`: in particular
+  $`\operatorname{covolume}(\operatorname{span}_{\mathbb{Z}}(\operatorname{range}(b)))^2` is the
+  Gram determinant of the basis $`b` of the ambient space.
+* {forward}`ZLattice.covolume_dual`:
+  $`\operatorname{covolume}(L^\vee) = \operatorname{covolume}(L)^{-1}`.
+* {forward}`ZLattice.covolume_comap_dual_span`: for a discrete subgroup $`L` with real span $`W`,
+  the covolumes of $`L^\vee \cap W` and $`L` in $`W` are reciprocal.
+* {forward}`ZLattice.covolume_comap_continuousLinearEquiv`: the covolume of the pullback of $`L`
+  along a continuous linear automorphism $`A` is $`|\det A|^{-1} \cdot \operatorname{covolume}(L)`.
+* {forward}`ZLattice.volume_image_eq_measure_div_covolume`: the image of $`s` under the coordinates
+  of a $`\mathbb{Z}`-basis of $`L` has Lebesgue measure $`\mu(s) / \operatorname{covolume}(L, \mu)`.
+* {forward}`ZLattice.covolume_le_covolume_of_le`: a full sublattice $`L_1 \le L_2` has
+  $`\operatorname{covolume}(L_2, \mu) \le \operatorname{covolume}(L_1, \mu)`.
+* {forward}`ZLattice.covolume_le_abs_det_mul_measureReal`: a real basis $`b` of lattice vectors has
+  $`\operatorname{covolume}(L, \mu) \le |\det_{b_0} b| \cdot \mu(\operatorname{fundamentalDomain}(b_0))`
+  for any Haar measure $`\mu` and any real basis $`b_0`.
+* {forward}`ZLattice.covolume_le_abs_det`: a real basis $`b` of lattice vectors has
+  $`\operatorname{covolume}(L) \le |\det_o b|` for any orthonormal basis $`o`.
+* {forward}`ZLattice.ncard_closedBall_inter_isBigO`: a full lattice has $`O(R^n)` points in the ball
+  of radius $`R`.
+* {forward}`Submodule.instVAddInvariantMeasure`: translation by a $`\mathbb{Z}`-submodule preserves
+  any left-invariant measure.
 
 ## References
 
-* J.-H. Evertse, *Geometry of Numbers*, §2.3, lower-bound proof of Theorem 2.9,
-  printed p.27: <https://pub.math.leidenuniv.nl/~evertsejh/dio19-2.pdf>. This is the source of
-  `ZLattice.covolume_le_covolume_of_le` and `ZLattice.covolume_le_abs_det`.
+* J.-H. Evertse, _Geometry of Numbers_, §2.3, lower-bound proof of Theorem 2.9,
+  printed p.27: {url}`https://pub.math.leidenuniv.nl/~evertsejh/dio19-2.pdf`. This is the source of
+  {forward}`ZLattice.covolume_le_covolume_of_le` and {forward}`ZLattice.covolume_le_abs_det`.
 -/
 
 public section
@@ -98,15 +107,15 @@ open LinearMap (BilinForm)
 
 namespace TauCeti
 
-/-- Translation by vectors in a `ℤ`-submodule preserves any left-invariant measure. -/
+/-- Translation by vectors in a $`\mathbb{Z}`-submodule preserves any left-invariant measure. -/
 instance _root_.Submodule.instVAddInvariantMeasure {E : Type*} [AddCommGroup E] [Module ℤ E]
     [MeasurableSpace E] [MeasurableConstVAdd E E] (L : Submodule ℤ E) (μ : Measure E)
     [μ.IsAddLeftInvariant] :
     VAddInvariantMeasure L E μ :=
   inferInstanceAs (VAddInvariantMeasure L.toAddSubmonoid E μ)
 
-/-- The covolume of a `ℤ`-submodule is nonnegative, with no finite-dimensionality or lattice
-hypotheses. -/
+/-- The covolume of a $`\mathbb{Z}`-submodule is nonnegative, with no finite-dimensionality or
+lattice hypotheses. -/
 @[simp]
 theorem _root_.ZLattice.covolume_nonneg {E : Type*} [NormedAddCommGroup E] [MeasurableSpace E]
     (L : Submodule ℤ E) (μ : Measure E := by volume_tac) : 0 ≤ ZLattice.covolume L μ :=
@@ -117,9 +126,10 @@ section NormedSpace
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- Pulling a full lattice back along a continuous linear automorphism `A` divides its covolume
-by `|det A|`, for any Haar measure. Read through images, `covolume (A L) = |det A| * covolume L`.
-Mathlib's `ZLattice.covolume_comap` is the measure-preserving case. -/
+/-- Pulling a full lattice back along a continuous linear automorphism {lean}`A` divides its
+covolume by $`|\det A|`, for any Haar measure. Read through images,
+$`\operatorname{covolume}(A(L)) = |\det A| \cdot \operatorname{covolume}(L)`. Mathlib's
+{name}`ZLattice.covolume_comap` is the measure-preserving case. -/
 theorem _root_.ZLattice.covolume_comap_continuousLinearEquiv (L : Submodule ℤ E)
     [DiscreteTopology L] [IsZLattice ℝ L] (A : E ≃L[ℝ] E) (μ : Measure E := by volume_tac)
     [μ.IsAddHaarMeasure] :
@@ -136,10 +146,12 @@ theorem _root_.ZLattice.covolume_comap_continuousLinearEquiv (L : Submodule ℤ 
     ENNReal.toReal_mul, ENNReal.toReal_ofReal (abs_nonneg _)]
   rw [ContinuousLinearEquiv.toLinearEquiv_symm, LinearEquiv.det_coe_symm, abs_inv]
 
-/-- The coordinates of a `ℤ`-basis `b` of a full lattice `L` carry any Haar measure `μ` to
-`covolume L μ` times Lebesgue measure on `ι → ℝ`: the image of any set `s` has volume
-`μ s / covolume L μ`. This is Mathlib's `ZLattice.volume_image_eq_volume_div_covolume'` for an
-arbitrary Haar measure on a normed space and an arbitrary set. -/
+/-- The coordinates of a $`\mathbb{Z}`-basis {lean}`b` of a full lattice {lean}`L` carry any Haar
+measure {lean}`μ` to $`\operatorname{covolume}(L, \mu)` times Lebesgue measure on
+$`\iota \to \mathbb{R}`: the image of any set {lean}`s` has volume
+$`\mu(s) / \operatorname{covolume}(L, \mu)`. This is Mathlib's
+{name}`ZLattice.volume_image_eq_volume_div_covolume'` for an arbitrary Haar measure on a normed
+space and an arbitrary set. -/
 theorem _root_.ZLattice.volume_image_eq_measure_div_covolume (L : Submodule ℤ E)
     [DiscreteTopology L] [IsZLattice ℝ L] {ι : Type*} [Fintype ι] (b : Basis ι ℤ L)
     (μ : Measure E := by volume_tac) [μ.IsAddHaarMeasure] (s : Set E) :
@@ -153,9 +165,10 @@ theorem _root_.ZLattice.volume_image_eq_measure_div_covolume (L : Submodule ℤ 
     measureReal_def, ENNReal.ofReal_toReal hfin.ne, mul_comm,
     ENNReal.mul_div_cancel_right (ZSpan.measure_fundamentalDomain_ne_zero _) hfin.ne]
 
-/-- **The covolume is antitone in the lattice.** If a full lattice `L₁` is contained in a discrete
-`ℤ`-submodule `L₂`, then `covolume L₂ μ ≤ covolume L₁ μ` for any Haar measure `μ`. The submodule
-`L₂` is then full as well. -/
+/-- *The covolume is antitone in the lattice.* If a full lattice {lean}`L₁` is contained in a
+discrete $`\mathbb{Z}`-submodule {lean}`L₂`, then
+$`\operatorname{covolume}(L_2, \mu) \le \operatorname{covolume}(L_1, \mu)` for any Haar measure
+{lean}`μ`. The submodule {lean}`L₂` is then full as well. -/
 theorem _root_.ZLattice.covolume_le_covolume_of_le {L₁ L₂ : Submodule ℤ E} [DiscreteTopology L₁]
     [IsZLattice ℝ L₁] [DiscreteTopology L₂] (h : L₁ ≤ L₂) (μ : Measure E := by volume_tac)
     [μ.IsAddHaarMeasure] :
@@ -187,11 +200,12 @@ theorem _root_.ZLattice.covolume_le_covolume_of_le {L₁ L₂ : Submodule ℤ E}
   exact hg (Subtype.ext (congrArg Subtype.val hg₀ :))
 
 omit [FiniteDimensional ℝ E] in
-/-- If a finite real basis `b` of `E` consists of vectors of a discrete `ℤ`-submodule `L`, then the
-covolume of `L` is at most `|det_{b₀} b|` times the measure of the fundamental parallelepiped of
-any real basis `b₀`, for any Haar measure. The right side is the covolume of the full sublattice
-spanned by `b`, as in `ZLattice.covolume_eq_det_mul_measureReal`. The finite basis `b` already
-forces `E` to be finite-dimensional. -/
+/-- If a finite real basis {lean}`b` of {lean}`E` consists of vectors of a discrete
+$`\mathbb{Z}`-submodule {lean}`L`, then the covolume of {lean}`L` is at most $`|\det_{b_0} b|` times
+the measure of the fundamental parallelepiped of any real basis {lean}`b₀`, for any Haar measure.
+The right side is the covolume of the full sublattice spanned by {lean}`b`, as in
+{name}`ZLattice.covolume_eq_det_mul_measureReal`. The finite basis {lean}`b` already forces
+{lean}`E` to be finite-dimensional. -/
 theorem _root_.ZLattice.covolume_le_abs_det_mul_measureReal (L : Submodule ℤ E)
     [DiscreteTopology L] {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Basis ι ℝ E)
     (hb : ∀ i, b i ∈ L) (b₀ : Basis ι ℝ E) (μ : Measure E := by volume_tac) [μ.IsAddHaarMeasure] :
@@ -209,8 +223,8 @@ section Growth
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- A full lattice in a real normed space of dimension `n` has `O(R^n)` points in the closed ball
-of radius `R` about the origin, as `R → ∞`. -/
+/-- A full lattice in a real normed space of dimension $`n` has $`O(R^n)` points in the closed ball
+of radius $`R` about the origin, as $`R \to \infty`. -/
 theorem _root_.ZLattice.ncard_closedBall_inter_isBigO (L : Submodule ℤ E) [DiscreteTopology L]
     [IsZLattice ℝ L] :
     (fun R : ℝ ↦ ((closedBall (0 : E) R ∩ L).ncard : ℝ)) =O[atTop]
@@ -261,21 +275,21 @@ section InnerProductSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- The fundamental parallelepiped of an orthonormal basis has volume `1`. -/
+/-- The fundamental parallelepiped of an orthonormal basis has volume $`1`. -/
 @[simp]
 theorem _root_.OrthonormalBasis.volume_fundamentalDomain {ι : Type*} [Fintype ι]
     (o : OrthonormalBasis ι ℝ E) : volume (ZSpan.fundamentalDomain o.toBasis) = 1 := by
   rw [measure_congr (ZSpan.fundamentalDomain_ae_parallelepiped o.toBasis volume),
     OrthonormalBasis.coe_toBasis, o.volume_parallelepiped]
 
-/-- The fundamental parallelepiped of an orthonormal basis has real volume `1`. -/
+/-- The fundamental parallelepiped of an orthonormal basis has real volume $`1`. -/
 @[simp]
 theorem _root_.OrthonormalBasis.volume_real_fundamentalDomain {ι : Type*} [Fintype ι]
     (o : OrthonormalBasis ι ℝ E) : volume.real (ZSpan.fundamentalDomain o.toBasis) = 1 := by
   simp [measureReal_def]
 
 /-- The square of the covolume of a lattice in a finite-dimensional real inner product space is
-the determinant of the Gram matrix of any `ℤ`-basis of the lattice. -/
+the determinant of the Gram matrix of any $`\mathbb{Z}`-basis of the lattice. -/
 theorem _root_.ZLattice.covolume_sq_eq_det_gram (L : Submodule ℤ E) [DiscreteTopology L]
     [IsZLattice ℝ L] {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Basis ι ℤ L) :
     ZLattice.covolume L ^ 2 = (Matrix.gram ℝ fun i ↦ (b i : E)).det := by
@@ -287,8 +301,8 @@ theorem _root_.ZLattice.covolume_sq_eq_det_gram (L : Submodule ℤ E) [DiscreteT
     o.volume_real_fundamentalDomain, mul_one, o.det_gram_eq_norm_det_sq]
   simp [Function.comp_def]
 
-/-- The square of the covolume of the `ℤ`-span of a basis of a finite-dimensional real inner
-product space is the determinant of the Gram matrix of the basis. -/
+/-- The square of the covolume of the $`\mathbb{Z}`-span of a basis of a finite-dimensional real
+inner product space is the determinant of the Gram matrix of the basis. -/
 theorem _root_.ZLattice.covolume_span_sq_eq_det_gram {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b : Basis ι ℝ E) : ZLattice.covolume (span ℤ (Set.range b)) ^ 2 = (Matrix.gram ℝ b).det := by
   rw [ZLattice.covolume_sq_eq_det_gram _ (b.restrictScalars ℤ)]
@@ -308,9 +322,10 @@ theorem _root_.ZLattice.covolume_dual (L : Submodule ℤ E) [DiscreteTopology L]
     abs_one, one_pow, div_one, ← ZLattice.dual_def] at h
   exact eq_inv_of_mul_eq_one_left h
 
-/-- **The reciprocal dual covolume in lower rank.** A discrete subgroup `L` is a full lattice in
-its real span `W`, and the ambient dual `L^∨` meets `W` in the dual of `L` taken inside `W`. The
-covolumes of `L` and of `L^∨ ∩ W`, both for the volume of `W`, are reciprocal. -/
+/-- *The reciprocal dual covolume in lower rank.* A discrete subgroup {lean}`L` is a full lattice in
+its real span $`W`, and the ambient dual $`L^\vee` meets $`W` in the dual of {lean}`L` taken inside
+$`W`. The covolumes of {lean}`L` and of $`L^\vee \cap W`, both for the volume of $`W`, are
+reciprocal. -/
 @[simp]
 theorem _root_.ZLattice.covolume_comap_dual_span (L : Submodule ℤ E) [DiscreteTopology L] :
     ZLattice.covolume (ZLattice.comap ℝ (ZLattice.dual L) (span ℝ (L : Set E)).subtype) =
@@ -318,9 +333,10 @@ theorem _root_.ZLattice.covolume_comap_dual_span (L : Submodule ℤ E) [Discrete
   convert ZLattice.covolume_dual (ZLattice.comap ℝ L (span ℝ (L : Set E)).subtype) using 2
   exact (ZLattice.dual_comap_subtype_of_le _ subset_span).symm
 
-/-- **The covolume is at most the volume of any lattice parallelepiped.** If a real basis `b` of
-`E` consists of vectors of a discrete `ℤ`-submodule `L`, then `covolume L ≤ |det_o b|` for any
-orthonormal basis `o`, the covolume being taken for the volume of the inner product. -/
+/-- *The covolume is at most the volume of any lattice parallelepiped.* If a real basis {lean}`b` of
+{lean}`E` consists of vectors of a discrete $`\mathbb{Z}`-submodule {lean}`L`, then
+$`\operatorname{covolume}(L) \le |\det_o b|` for any orthonormal basis {lean}`o`, the covolume being
+taken for the volume of the inner product. -/
 theorem _root_.ZLattice.covolume_le_abs_det (L : Submodule ℤ E) [DiscreteTopology L] {ι : Type*}
     [Fintype ι] [DecidableEq ι] (b : Basis ι ℝ E) (hb : ∀ i, b i ∈ L)
     (o : OrthonormalBasis ι ℝ E) :

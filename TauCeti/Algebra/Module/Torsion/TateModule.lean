@@ -14,72 +14,80 @@ public import Mathlib.Topology.LocallyConstant.Basic
 import TauCeti.Algebra.Module.Torsion.Map
 import TauCeti.NumberTheory.Padics.RingHoms
 import TauCeti.RingTheory.RootsOfUnity.Congruence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tate modules of abelian groups
 
-For an abelian group `A` and a prime `p`, its `p`-adic Tate module is the inverse limit
+For an abelian group $`A` and a prime $`p`, its $`p`-adic Tate module is the inverse limit
 
-`TateModule p A = lim_n A[p^n]`
+$`\operatorname{TateModule}(p, A) = \varprojlim_n A[p^n]`
 
-along the transition maps `A[p^(n+1)] → A[p^n]`, `x ↦ p • x`.  This file gives the inverse
-limit a concrete carrier, its universal property, the inverse-limit topology, and its canonical
-`ℤ_p`-module structure.  The action at level `n` is through reduction
-`ℤ_p → ZMod (p ^ n)`.
+along the transition maps $`A[p^{n+1}] \to A[p^n]`, $`x \mapsto p \cdot x`. This file gives the
+inverse limit a concrete carrier, its universal property, the inverse-limit topology, and its
+canonical $`\mathbb{Z}_p`-module structure. The action at level $`n` is through reduction
+$`\mathbb{Z}_p \to \operatorname{ZMod}(p^n)`.
 
 The construction applies in particular to the point group of an elliptic curve.  Finite-level
-torsion calculations can therefore be assembled into the `ℓ`-adic representation without
+torsion calculations can therefore be assembled into the $`\mathcal{l}`-adic representation without
 introducing an elliptic-curve-specific copy of the inverse-limit machinery.
 
 ## Main definitions
 
-* `TauCeti.tateModuleSubgroup`: the subgroup of compatible `p`-power torsion families.
-* `TauCeti.TateModule`: the `p`-adic Tate module, with its `ℤ_p`-module and inverse-limit
-  topology.
-* `TauCeti.TateModule.proj`: projection to `A[p^n]`.
-* `TauCeti.TateModule.lift`: the map into the Tate module induced by compatible finite-level
-  maps.
-* `TauCeti.TateModule.mapLinearMap`: the `ℤ_p`-linear map induced by an additive homomorphism.
-* `TauCeti.TateModule.quotientEquivLevel`: `T_p A / p^n ≅ A[p^n]` when the transition maps are
-  surjective.
+* {forward}`TauCeti.tateModuleSubgroup`: the subgroup of compatible $`p`-power torsion families.
+* {forward}`TauCeti.TateModule`: the $`p`-adic Tate module, with its $`\mathbb{Z}_p`-module and
+  inverse-limit topology.
+* {forward}`TauCeti.TateModule.proj`: projection to $`A[p^n]`.
+* {forward}`TauCeti.TateModule.lift`: the map into the Tate module induced by compatible
+  finite-level maps.
+* {forward}`TauCeti.TateModule.mapLinearMap`: the $`\mathbb{Z}_p`-linear map induced by an additive
+  homomorphism.
+* {forward}`TauCeti.TateModule.quotientEquivLevel`: $`T_p A / p^n \cong A[p^n]` when the transition
+  maps are surjective.
 
 ## Main results
 
-* `TauCeti.TateModule.proj_succ`: consecutive components satisfy `p • x_(n+1) = x_n`.
-* `TauCeti.TateModule.proj_smul`: projection is semilinear for reduction
-  `ℤ_p → ZMod (p ^ n)`.
-* `TauCeti.TateModule.exact_map`: Tate modules are left exact. An exact sequence
-  `0 → A → B → C` induces an exact sequence `0 → T_p A → T_p B → T_p C`
-  (`TauCeti.TateModule.mapLinearMap_injective`, `TauCeti.TateModule.range_mapLinearMap_eq_ker`).
-* `TauCeti.TateModule.continuous_iff`: a map into the Tate module is continuous exactly when
-  all its finite-level components are locally constant.
-* `TauCeti.TateModule.continuous_map_apply`: a family of homomorphisms moving each torsion point
-  locally constantly acts jointly continuously on Tate modules.
-* `TauCeti.TateModule.surjective_of_forall_surjective_proj`: a continuous map from a compact
-  space into the Tate module is surjective when each of its components is.
-* `TauCeti.TateModule.proj_surjective`: if the transition maps are surjective, so is every
+* {forward}`TauCeti.TateModule.proj_succ`: consecutive components satisfy $`p \cdot x_{n+1} = x_n`.
+* {forward}`TauCeti.TateModule.proj_smul`: projection is semilinear for reduction
+  $`\mathbb{Z}_p \to \operatorname{ZMod}(p^n)`.
+* {forward}`TauCeti.TateModule.exact_map`: Tate modules are left exact. An exact sequence
+  $`0 \to A \to B \to C` induces an exact sequence $`0 \to T_p A \to T_p B \to T_p C`
+  ({forward}`TauCeti.TateModule.mapLinearMap_injective`,
+  {forward}`TauCeti.TateModule.range_mapLinearMap_eq_ker`).
+* {forward}`TauCeti.TateModule.continuous_iff`: a map into the Tate module is continuous exactly
+  when all its finite-level components are locally constant.
+* {forward}`TauCeti.TateModule.continuous_map_apply`: a family of homomorphisms moving each torsion
+  point locally constantly acts jointly continuously on Tate modules.
+* {forward}`TauCeti.TateModule.surjective_of_forall_surjective_proj`: a continuous map from a
+  compact space into the Tate module is surjective when each of its components is.
+* {forward}`TauCeti.TateModule.proj_surjective`: if the transition maps are surjective, so is every
   projection.
-* `TauCeti.TateModule.nonempty_linearEquiv_of_natCard`: if `A[p^n]` has `(p^n)^r` elements for
-  every `n`, then `T_p A ≃ ℤ_p^r`; hence `T_p A` is free of rank `r`
-  (`TauCeti.TateModule.free_of_natCard`, `TauCeti.TateModule.finrank_eq_of_natCard`).
-* `TauCeti.TateModule.proj_eq_zero_iff`: the kernel of the projection to `A[p^n]` is
-  `p^n T_p A`. So `T_p A` has no `p`-torsion (`TauCeti.TateModule.eq_zero_of_pow_nsmul_eq_zero`)
-  and only `0` is divisible by every power of `p`
-  (`TauCeti.TateModule.eq_zero_of_forall_exists_eq_pow_nsmul`). As a subgroup statement this is
-  `TauCeti.TateModule.ker_proj`; when the transition maps are surjective, the projection induces
-  `T_p A / p^n ≅ A[p^n]` (`TauCeti.TateModule.quotientEquivLevel`).
-* `TauCeti.TateModule.eq_one_of_isOfFinOrder_of_forall_proj_eq`: **Serre's lemma**. An
-  endomorphism of finite order of `T_p A` inducing the identity on `A[p^k]`, with `p^k ≥ 3`, is the
-  identity.
-* `TauCeti.TateModule.instIsTorsionFreePadicInt`: `T_p A` is torsion-free over `ℤ_p`.
-* `TauCeti.TateModule.subsingleton_of_pow_nsmul_eq_zero`: if `p ^ N` kills the `p`-power torsion
-  of `A`, then `T_p A = 0`. In particular the Tate module of a torsion-free group, such as `ℤ`,
-  is zero.
+* {forward}`TauCeti.TateModule.nonempty_linearEquiv_of_natCard`: if $`A[p^n]` has $`(p^n)^r`
+  elements for every $`n`, then $`T_p A \simeq \mathbb{Z}_p^r`; hence $`T_p A` is free of rank $`r`
+  ({forward}`TauCeti.TateModule.free_of_natCard`,
+  {forward}`TauCeti.TateModule.finrank_eq_of_natCard`).
+* {forward}`TauCeti.TateModule.proj_eq_zero_iff`: the kernel of the projection to $`A[p^n]` is
+  $`p^n T_p A`. So $`T_p A` has no $`p`-torsion
+  ({forward}`TauCeti.TateModule.eq_zero_of_pow_nsmul_eq_zero`) and only $`0` is divisible by every
+  power of $`p` ({forward}`TauCeti.TateModule.eq_zero_of_forall_exists_eq_pow_nsmul`). As a subgroup
+  statement this is {forward}`TauCeti.TateModule.ker_proj`; when the transition maps are surjective,
+  the projection induces $`T_p A / p^n \cong A[p^n]`
+  ({forward}`TauCeti.TateModule.quotientEquivLevel`).
+* {forward}`TauCeti.TateModule.eq_one_of_isOfFinOrder_of_forall_proj_eq`: *Serre's lemma*. An
+  endomorphism of finite order of $`T_p A` inducing the identity on $`A[p^k]`, with $`p^k \ge 3`, is
+  the identity.
+* {forward}`TauCeti.TateModule.instIsTorsionFreePadicInt`: $`T_p A` is torsion-free over
+  $`\mathbb{Z}_p`.
+* {forward}`TauCeti.TateModule.subsingleton_of_pow_nsmul_eq_zero`: if $`p^N` kills the $`p`-power
+  torsion of $`A`, then $`T_p A = 0`. In particular the Tate module of a torsion-free group, such as
+  $`\mathbb{Z}`, is zero.
 
 ## References
 
-* J. H. Silverman, *The Arithmetic of Elliptic Curves*, III.7.
-* J.-P. Serre and J. Tate, *Good reduction of abelian varieties*, Ann. of Math. 88 (1968),
+* J. H. Silverman, _The Arithmetic of Elliptic Curves_, III.7.
+* J.-P. Serre and J. Tate, _Good reduction of abelian varieties_, Ann. of Math. 88 (1968),
   492–517.
 -/
 
@@ -91,11 +99,11 @@ namespace TauCeti
 
 variable (p : ℕ) (A : Type*) [AddCommGroup A]
 
-/-- The `n`-th level `A[p^n]` of the `p`-power torsion tower. -/
+/-- The {lean}`n`-th level $`A[p^n]` of the {lean}`p`-power torsion tower. -/
 abbrev TateModuleLevel (n : ℕ) : Type _ :=
   AddSubgroup.torsionBy A ((p ^ n : ℕ) : ℤ)
 
-/-- The transition map `A[p^(n+1)] → A[p^n]`, given by multiplication by `p`. -/
+/-- The transition map $`A[p^{n+1}] \to A[p^n]`, given by multiplication by {lean}`p`. -/
 def tateModuleTransition (n : ℕ) :
     TateModuleLevel p A (n + 1) →+ TateModuleLevel p A n where
   toFun x := ⟨p • (x : A), by
@@ -105,14 +113,14 @@ def tateModuleTransition (n : ℕ) :
   map_zero' := by ext; simp
   map_add' x y := by ext; simp
 
-/-- The transition map is multiplication by `p` on the underlying group. -/
+/-- The transition map is multiplication by {lean}`p` on the underlying group. -/
 @[simp]
 theorem tateModuleTransition_apply (n : ℕ) (x : TateModuleLevel p A (n + 1)) :
     (tateModuleTransition p A n x : A) = p • (x : A) :=
   (rfl)
 
-/-- The subgroup of the product of the groups `A[p^n]` consisting of families compatible under
-multiplication by `p`. Its carrier is `TateModule p A`. -/
+/-- The subgroup of the product of the groups $`A[p^n]` consisting of families compatible under
+multiplication by {lean}`p`. Its carrier is {lean}`TateModule p A`. -/
 def tateModuleSubgroup : AddSubgroup (∀ n, TateModuleLevel p A n) where
   carrier := {x | ∀ n, tateModuleTransition p A n (x (n + 1)) = x n}
   zero_mem' n := by simp [tateModuleTransition]
@@ -126,14 +134,15 @@ def tateModuleSubgroup : AddSubgroup (∀ n, TateModuleLevel p A n) where
     rw [map_neg, hx n]
 
 variable {p A} in
-/-- A family of `p`-power torsion points lies in the Tate module exactly when consecutive
-components are compatible under multiplication by `p`. -/
+/-- A family of {lean}`p`-power torsion points lies in the Tate module exactly when consecutive
+components are compatible under multiplication by {lean}`p`. -/
 theorem mem_tateModuleSubgroup_iff {x : ∀ n, TateModuleLevel p A n} :
     x ∈ tateModuleSubgroup p A ↔
       ∀ n, tateModuleTransition p A n (x (n + 1)) = x n :=
   Iff.rfl
 
-/-- The `p`-adic Tate module of an abelian group: compatible families of `p^n`-torsion points. -/
+/-- The {lean}`p`-adic Tate module of an abelian group: compatible families of $`p^n`-torsion
+points. -/
 def TateModule : Type _ :=
   tateModuleSubgroup p A
 
@@ -144,12 +153,13 @@ instance : AddCommGroup (TateModule p A) :=
 
 variable {p A}
 
-/-- Projection of the Tate module to its `p^n`-torsion level. -/
+/-- Projection of the Tate module to its $`p^n`-torsion level. -/
 def proj (n : ℕ) : TateModule p A →+ TateModuleLevel p A n :=
   (Pi.evalAddMonoidHom (fun n ↦ TateModuleLevel p A n) n).comp
     (tateModuleSubgroup p A).subtype
 
-/-- Consecutive components of a Tate-module point are compatible under multiplication by `p`. -/
+/-- Consecutive components of a Tate-module point are compatible under multiplication by {lean}`p`.
+-/
 @[simp]
 theorem proj_succ (x : TateModule p A) (n : ℕ) :
     tateModuleTransition p A n (proj (n + 1) x) = proj n x :=
@@ -161,7 +171,7 @@ theorem proj_succ (x : TateModule p A) (n : ℕ) :
 theorem ext {x y : TateModule p A} (h : ∀ n, proj n x = proj n y) : x = y :=
   Subtype.ext (funext h)
 
-/-- The level-`0` component of a Tate-module point is `0`, since `A[p ^ 0] = A[1]` is trivial. -/
+/-- The level-$`0` component of a Tate-module point is $`0`, since $`A[p^0] = A[1]` is trivial. -/
 @[simp]
 theorem coe_proj_zero (x : TateModule p A) : (proj 0 x : A) = 0 := by
   simpa using AddSubgroup.torsionBy.nsmul_iff.mp (proj 0 x).property
@@ -171,7 +181,7 @@ def mk (x : ∀ n, TateModuleLevel p A n)
     (hx : ∀ n, tateModuleTransition p A n (x (n + 1)) = x n) : TateModule p A :=
   ⟨x, hx⟩
 
-/-- The projection of a point constructed by `mk` is its prescribed component. -/
+/-- The projection of a point constructed by {name}`mk` is its prescribed component. -/
 @[simp]
 theorem proj_mk (x : ∀ n, TateModuleLevel p A n)
     (hx : ∀ n, tateModuleTransition p A n (x (n + 1)) = x n) (n : ℕ) :
@@ -199,7 +209,7 @@ def lift : B →+ TateModule p A :=
   (AddMonoidHom.pi f).codRestrict (tateModuleSubgroup p A) fun b n ↦
     DFunLike.congr_fun (hf n) b
 
-/-- Projection after `lift` recovers the corresponding finite-level homomorphism. -/
+/-- Projection after {name}`lift` recovers the corresponding finite-level homomorphism. -/
 @[simp]
 theorem proj_lift (n : ℕ) : (proj n).comp (lift f hf) = f n :=
   (rfl)
@@ -216,7 +226,7 @@ section Map
 
 variable {B : Type*} [AddCommGroup B]
 
-/-- The map on the `p^n`-torsion levels induced by an additive homomorphism. -/
+/-- The map on the $`p^n`-torsion levels induced by an additive homomorphism. -/
 def levelMap (f : A →+ B) (n : ℕ) : TateModuleLevel p A n →+ TateModuleLevel p B n :=
   (f.comp (AddSubgroup.torsionBy A ((p ^ n : ℕ) : ℤ)).subtype).codRestrict
     (AddSubgroup.torsionBy B ((p ^ n : ℕ) : ℤ)) fun x ↦ by
@@ -298,8 +308,8 @@ theorem mem_range_map_iff (f : A →+ B)
 
 variable {C : Type*} [AddCommGroup C] {f : A →+ B} {g : B →+ C}
 
-/-- For an exact sequence `0 → A → B → C`, the sequence `T_p A → T_p B → T_p C` is exact.
-Injectivity of the first map is `map_injective_of_injective`. -/
+/-- For an exact sequence $`0 \to A \to B \to C`, the sequence $`T_p A \to T_p B \to T_p C` is
+exact. Injectivity of the first map is {name}`map_injective_of_injective`. -/
 theorem exact_map (hfg : Function.Exact f g) (hf : Function.Injective f) :
     Function.Exact (map (p := p) f) (map (p := p) g) := by
   intro x
@@ -327,7 +337,7 @@ section PadicModule
 
 variable [Fact p.Prime]
 
-/-- The canonical module structure on the `p^n`-torsion level over `ZMod (p^n)`. -/
+/-- The canonical module structure on the $`p^n`-torsion level over {lean}`ZMod (p^n)`. -/
 instance levelZModModule (n : ℕ) :
     Module (ZMod (p ^ n)) (TateModuleLevel p A n) :=
   AddSubgroup.torsionBy.zmodModule
@@ -344,19 +354,19 @@ private theorem transition_smul (n : ℕ) (a : ℤ_[p])
   rw [ZMod.cast_intCast (R := ZMod (p ^ n)) (pow_dvd_pow p n.le_succ),
     Int.cast_smul_eq_zsmul]
 
-/-- Scalar multiplication by `ℤ_p`, obtained by reducing a scalar modulo `p^n` on the `n`-th
-torsion level. -/
+/-- Scalar multiplication by $`\mathbb{Z}_p`, obtained by reducing a scalar modulo $`p^n` on the
+$`n`-th torsion level. -/
 instance : SMul ℤ_[p] (TateModule p A) where
   smul a x := mk (fun n ↦ PadicInt.toZModPow n a • proj n x) fun n ↦ by
     rw [transition_smul, proj_succ]
 
-/-- Scalar multiplication on the `n`-th projection is reduction modulo `p^n`. -/
+/-- Scalar multiplication on the {lean}`n`-th projection is reduction modulo $`p^n`. -/
 @[simp]
 theorem proj_smul (a : ℤ_[p]) (x : TateModule p A) (n : ℕ) :
     proj n (a • x) = PadicInt.toZModPow n a • proj n x :=
   (rfl)
 
-/-- The Tate module is canonically a module over the `p`-adic integers. -/
+/-- The Tate module is canonically a module over the {lean}`p`-adic integers. -/
 instance : Module ℤ_[p] (TateModule p A) where
   one_smul x := ext fun n ↦ by simp
   mul_smul a b x := ext fun n ↦ by simp [mul_smul]
@@ -369,7 +379,7 @@ section Map
 
 variable {B : Type*} [AddCommGroup B]
 
-/-- An additive homomorphism induces a `ℤ_p`-linear map on Tate modules. -/
+/-- An additive homomorphism induces a $`\mathbb{Z}_p`-linear map on Tate modules. -/
 def mapLinearMap (f : A →+ B) : TateModule p A →ₗ[ℤ_[p]] TateModule p B where
   toAddHom := map (p := p) f
   map_smul' a x := by
@@ -377,7 +387,7 @@ def mapLinearMap (f : A →+ B) : TateModule p A →ₗ[ℤ_[p]] TateModule p B 
     intro n
     exact ZMod.map_smul (levelMap (p := p) f n) (PadicInt.toZModPow n a) (proj n x)
 
-/-- The linear map induced on Tate modules has the same underlying additive map as `map`. -/
+/-- The linear map induced on Tate modules has the same underlying additive map as {name}`map`. -/
 @[simp]
 theorem mapLinearMap_apply (f : A →+ B) (x : TateModule p A) : mapLinearMap f x = map f x :=
   (rfl)
@@ -390,14 +400,14 @@ theorem mapLinearMap_injective {f : A →+ B} (hf : Function.Injective f) :
 
 variable {C : Type*} [AddCommGroup C] {f : A →+ B} {g : B →+ C}
 
-/-- For an exact sequence `0 → A → B → C`, the image of `T_p A` in `T_p B` is the kernel of the
-map `T_p B → T_p C`. -/
+/-- For an exact sequence $`0 \to A \to B \to C`, the image of $`T_p A` in $`T_p B` is the kernel of
+the map $`T_p B \to T_p C`. -/
 theorem range_mapLinearMap_eq_ker (hfg : Function.Exact f g) (hf : Function.Injective f) :
     LinearMap.range (mapLinearMap (p := p) f) = LinearMap.ker (mapLinearMap (p := p) g) :=
   ((LinearMap.exact_iff (f := mapLinearMap (p := p) f) (g := mapLinearMap (p := p) g)).mp
     (exact_map hfg hf)).symm
 
-/-- An additive equivalence induces a `ℤ_p`-linear equivalence of Tate modules. -/
+/-- An additive equivalence induces a $`\mathbb{Z}_p`-linear equivalence of Tate modules. -/
 def mapLinearEquiv (e : A ≃+ B) : TateModule p A ≃ₗ[ℤ_[p]] TateModule p B :=
   LinearEquiv.ofLinearMap (mapLinearMap e.toAddMonoidHom)
     (mapLinearMap e.symm.toAddMonoidHom)
@@ -455,7 +465,7 @@ instance : IsTopologicalAddGroup (TateModule p A) :=
   haveI (n : ℕ) : DiscreteTopology (TateModuleLevel p A n) := ⟨rfl⟩
   isInducing_proj.isTopologicalAddGroup (AddMonoidHom.pi proj)
 
-/-- The canonical action of the `p`-adic integers on the Tate module is jointly continuous. -/
+/-- The canonical action of the {lean}`p`-adic integers on the Tate module is jointly continuous. -/
 instance [Fact p.Prime] : ContinuousSMul ℤ_[p] (TateModule p A) where
   continuous_smul := continuous_iff.2 fun n ↦ by
     have ha : IsLocallyConstant (fun x : ℤ_[p] × TateModule p A ↦
@@ -483,7 +493,7 @@ instance : TotallyDisconnectedSpace (TateModule p A) :=
   isEmbedding_proj.isTotallyDisconnected_range.1
     (isTotallyDisconnected_of_totallyDisconnectedSpace _)
 
-/-- If all `p`-power torsion levels are finite, then the Tate module is compact. -/
+/-- If all {lean}`p`-power torsion levels are finite, then the Tate module is compact. -/
 instance [∀ n, Finite (TateModuleLevel p A n)] : CompactSpace (TateModule p A) := by
   let (n : ℕ) : TopologicalSpace (TateModuleLevel p A n) := ⊥
   have (n : ℕ) : DiscreteTopology (TateModuleLevel p A n) := ⟨rfl⟩
@@ -505,11 +515,11 @@ theorem continuous_map {B : Type*} [AddCommGroup B] (f : A →+ B) :
     ((levelMap (p := p) f n : TateModuleLevel p A n → TateModuleLevel p B n) ∘ proj n)
   exact (isLocallyConstant_proj (p := p) (A := A) n).comp (levelMap (p := p) f n)
 
-/-- **Homomorphisms moving torsion locally constantly act continuously on Tate modules.** If
-`f : G → (A →+ B)` is a family of homomorphisms parametrised by a topological space `G`, and
-`g ↦ f g x` is locally constant for every `p`-power torsion point `x`, then
-`(g, y) ↦ map (f g) y` is jointly continuous. This is how a profinite Galois group acting on the
-torsion points of `A` acts continuously on `T_p A`. -/
+/-- *Homomorphisms moving torsion locally constantly act continuously on Tate modules.* If
+{lean}`f : G → (A →+ B)` is a family of homomorphisms parametrised by a topological space {lean}`G`,
+and $`g \mapsto f g x` is locally constant for every {lean}`p`-power torsion point $`x`, then
+{lean}`fun (g, y) ↦ map (p := p) (f g) y` is jointly continuous. This is how a profinite Galois
+group acting on the torsion points of {lean}`A` acts continuously on $`T_p A`. -/
 theorem continuous_map_apply {G : Type*} [TopologicalSpace G] {B : Type*} [AddCommGroup B]
     {f : G → A →+ B} (hf : ∀ n (x : TateModuleLevel p A n), IsLocallyConstant fun g ↦ f g x) :
     Continuous fun q : G × TateModule p A ↦ map (p := p) (f q.1) q.2 := by
@@ -526,7 +536,7 @@ theorem continuous_map_apply {G : Type*} [TopologicalSpace G] {B : Type*} [AddCo
 
 section Free
 
-/-- The components of a Tate-module point satisfy `x_m = p ^ k • x_(m + k)`. -/
+/-- The components of a Tate-module point satisfy $`x_m = p^k \cdot x_{m + k}`. -/
 theorem coe_proj_eq_pow_nsmul (x : TateModule p A) (m k : ℕ) :
     (proj m x : A) = p ^ k • (proj (m + k) x : A) := by
   induction k with
@@ -536,13 +546,13 @@ theorem coe_proj_eq_pow_nsmul (x : TateModule p A) (m k : ℕ) :
     rw [tateModuleTransition_apply] at h
     rw [ih, ← h, ← mul_nsmul', ← pow_succ, add_assoc]
 
-/-- The components of a Tate-module point satisfy `x_m = p ^ (n - m) • x_n` for `m ≤ n`. -/
+/-- The components of a Tate-module point satisfy $`x_m = p^{n - m} \cdot x_n` for $`m \le n`. -/
 theorem coe_proj_eq_pow_sub_nsmul (x : TateModule p A) {m n : ℕ} (h : m ≤ n) :
     (proj m x : A) = p ^ (n - m) • (proj n x : A) := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le h
   rw [Nat.add_sub_cancel_left, coe_proj_eq_pow_nsmul]
 
-/-- **Surjectivity from the finite levels.** A continuous map from a compact space into a Tate
+/-- *Surjectivity from the finite levels.* A continuous map from a compact space into a Tate
 module is surjective as soon as each of its components is surjective. -/
 theorem surjective_of_forall_surjective_proj {X : Type*} [TopologicalSpace X] [CompactSpace X]
     {f : X → TateModule p A} (hf : Continuous f)
@@ -583,8 +593,8 @@ theorem proj_surjective (h : ∀ n, Function.Surjective (tateModuleTransition p 
   · ext
     simpa using hx n
 
-/-- If the `p ^ n`-torsion has `(p ^ n) ^ r` elements for every `n`, then multiplication by `p`
-maps `A[p ^ (n + 1)]` onto `A[p ^ n]`. -/
+/-- If the $`p^n`-torsion has $`(p^n)^r` elements for every {lean}`n`, then multiplication by
+{lean}`p` maps $`A[p^{n + 1}]` onto $`A[p^n]`. -/
 theorem tateModuleTransition_surjective_of_natCard {r : ℕ} (hp : p ≠ 0)
     (hcard : ∀ n, Nat.card (TateModuleLevel p A n) = (p ^ n) ^ r) (n : ℕ) :
     Function.Surjective (tateModuleTransition p A n) := by
@@ -610,8 +620,9 @@ theorem tateModuleTransition_surjective_of_natCard {r : ℕ} (hp : p ≠ 0)
 
 variable {ι : Type*} [Fintype ι] {e : ι → TateModule p A}
 
-/-- If the level-one components of `e` admit no integer relation that is nontrivial modulo `p`,
-then every integer relation among its level-`n` components is divisible by `p ^ n`. -/
+/-- If the level-one components of {lean}`e` admit no integer relation that is nontrivial modulo
+{lean}`p`, then every integer relation among its level-{lean}`n` components is divisible by $`p^n`.
+-/
 private theorem pow_dvd_of_sum_zsmul_eq_zero
     (he : ∀ c : ι → ℤ, ∑ i, c i • (proj 1 (e i) : A) = 0 → ∀ i, (p : ℤ) ∣ c i) (n : ℕ) :
     ∀ c : ι → ℤ, ∑ i, c i • (proj n (e i) : A) = 0 → ∀ i, (p : ℤ) ^ n ∣ c i := by
@@ -633,7 +644,8 @@ private theorem pow_dvd_of_sum_zsmul_eq_zero
     rw [hd i, pow_succ']
     exact mul_dvd_mul_left _ (ih d h2 i)
 
-/-- The `ZMod (p ^ n)`-action on the `n`-th torsion level is multiplication by a representative. -/
+/-- The {lean}`ZMod (p ^ n)`-action on the {lean}`n`-th torsion level is multiplication by a
+representative. -/
 theorem coe_zmod_smul [NeZero p] {n : ℕ} (z : ZMod (p ^ n)) (y : TateModuleLevel p A n) :
     ((z • y : TateModuleLevel p A n) : A) = z.val • (y : A) := by
   conv_lhs => rw [← ZMod.natCast_zmod_val z, Nat.cast_smul_eq_nsmul]
@@ -641,8 +653,8 @@ theorem coe_zmod_smul [NeZero p] {n : ℕ} (z : ZMod (p ^ n)) (y : TateModuleLev
 
 variable [hp : Fact p.Prime]
 
-/-- Under the hypothesis of `pow_dvd_of_sum_zsmul_eq_zero`, the level-`n` components of `e` are
-linearly independent over `ZMod (p ^ n)`. -/
+/-- Under the hypothesis of {name}`pow_dvd_of_sum_zsmul_eq_zero`, the level-{lean}`n` components of
+{lean}`e` are linearly independent over {lean}`ZMod (p ^ n)`. -/
 private theorem eq_zero_of_sum_smul_proj_eq_zero
     (he : ∀ c : ι → ℤ, ∑ i, c i • (proj 1 (e i) : A) = 0 → ∀ i, (p : ℤ) ∣ c i) {n : ℕ}
     {c : ι → ZMod (p ^ n)} (hc : ∑ i, c i • proj n (e i) = 0) : c = 0 := by
@@ -658,8 +670,8 @@ private theorem eq_zero_of_sum_smul_proj_eq_zero
 variable {r : ℕ} (hcard : ∀ n, Nat.card (TateModuleLevel p A n) = (p ^ n) ^ r)
 include hcard
 
-/-- Lifting a `ZMod p`-basis of the first level gives `r` points of the Tate module whose
-level-one components admit no integer relation that is nontrivial modulo `p`. -/
+/-- Lifting a {lean}`ZMod p`-basis of the first level gives {lean}`r` points of the Tate module
+whose level-one components admit no integer relation that is nontrivial modulo {lean}`p`. -/
 private theorem exists_independent_of_natCard :
     ∃ e : Fin r → TateModule p A,
       ∀ c : Fin r → ℤ, ∑ i, c i • (proj 1 (e i) : A) = 0 → ∀ i, (p : ℤ) ∣ c i := by
@@ -685,7 +697,7 @@ private theorem exists_independent_of_natCard :
     proj_surjective (tateModuleTransition_surjective_of_natCard hp.out.ne_zero hcard) 1 (b i)
   exact ⟨e, fun c hc i ↦ hb c (Subtype.ext (by simpa [he] using hc)) i⟩
 
-/-- At each level, the components of such points form a `ZMod (p ^ n)`-basis. -/
+/-- At each level, the components of such points form a {lean}`ZMod (p ^ n)`-basis. -/
 private theorem bijective_sum_smul_proj {e : Fin r → TateModule p A}
     (he : ∀ c : Fin r → ℤ, ∑ i, c i • (proj 1 (e i) : A) = 0 → ∀ i, (p : ℤ) ∣ c i) (n : ℕ) :
     Function.Bijective fun c : Fin r → ZMod (p ^ n) ↦ ∑ i, c i • proj n (e i) := by
@@ -697,8 +709,8 @@ private theorem bijective_sum_smul_proj {e : Fin r → TateModule p A}
     simpa [sub_smul, Finset.sum_sub_distrib, sub_eq_zero] using hcd
   · rw [hcard, Nat.card_fun, Nat.card_zmod, Nat.card_eq_fintype_card, Fintype.card_fin]
 
-/-- The points constructed by `exists_independent_of_natCard` generate the Tate module over
-`ℤ_p`. -/
+/-- The points constructed by {name}`exists_independent_of_natCard` generate the Tate module over
+$`\mathbb{Z}_p`. -/
 private theorem linearCombination_surjective {e : Fin r → TateModule p A}
     (he : ∀ c : Fin r → ℤ, ∑ i, c i • (proj 1 (e i) : A) = 0 → ∀ i, (p : ℤ) ∣ c i) :
     Function.Surjective (Fintype.linearCombination ℤ_[p] e) := by
@@ -732,8 +744,8 @@ private theorem linearCombination_surjective {e : Fin r → TateModule p A}
     sub_eq_zero] at h
   rw [← h, map_intCast, Int.cast_natCast, ZMod.natCast_zmod_val]
 
-/-- **A Tate module whose `p ^ n`-torsion levels have `(p ^ n) ^ r` elements is free of rank
-`r`**: it is isomorphic to `ℤ_p ^ r`. The isomorphism is noncanonical, so the result asserts its
+/-- *A Tate module whose $`p^n`-torsion levels have $`(p^n)^r` elements is free of rank {lean}`r`*:
+it is isomorphic to $`\mathbb{Z}_p^r`. The isomorphism is noncanonical, so the result asserts its
 existence. -/
 theorem nonempty_linearEquiv_of_natCard :
     Nonempty (TateModule p A ≃ₗ[ℤ_[p]] (Fin r → ℤ_[p])) := by
@@ -746,27 +758,28 @@ theorem nonempty_linearEquiv_of_natCard :
       simpa [Fintype.linearCombination_apply] using congrArg (proj n) h
   exact congrFun h' i
 
-/-- A Tate module whose `p ^ n`-torsion levels have `(p ^ n) ^ r` elements is free over `ℤ_p`. -/
+/-- A Tate module whose $`p^n`-torsion levels have $`(p^n)^r` elements is free over $`\mathbb{Z}_p`.
+-/
 theorem free_of_natCard : Module.Free ℤ_[p] (TateModule p A) :=
   Module.Free.of_equiv (nonempty_linearEquiv_of_natCard hcard).some.symm
 
-/-- A Tate module whose `p ^ n`-torsion levels have `(p ^ n) ^ r` elements is finitely generated
-over `ℤ_p`. -/
+/-- A Tate module whose $`p^n`-torsion levels have $`(p^n)^r` elements is finitely generated
+over $`\mathbb{Z}_p`. -/
 theorem finite_of_natCard : Module.Finite ℤ_[p] (TateModule p A) :=
   Module.Finite.equiv (nonempty_linearEquiv_of_natCard hcard).some.symm
 
-/-- A Tate module whose `p ^ n`-torsion levels have `(p ^ n) ^ r` elements has rank `r` over
-`ℤ_p`. -/
+/-- A Tate module whose $`p^n`-torsion levels have $`(p^n)^r` elements has rank {lean}`r` over
+$`\mathbb{Z}_p`. -/
 theorem finrank_eq_of_natCard : Module.finrank ℤ_[p] (TateModule p A) = r := by
   rw [(nonempty_linearEquiv_of_natCard hcard).some.finrank_eq, Module.finrank_fin_fun]
 
 end Free
 
-/-! ### Divisibility by powers of `p`, and endomorphisms of finite order -/
+/-! ### Divisibility by powers of $`p`, and endomorphisms of finite order -/
 
 section Divisibility
 
-/-- **The kernel of the projection to `A[p ^ n]` is `p ^ n T_p A`.** -/
+/-- *The kernel of the projection to $`A[p^n]` is $`p^n T_p A`.* -/
 theorem proj_eq_zero_iff {x : TateModule p A} {n : ℕ} :
     proj n x = 0 ↔ ∃ y : TateModule p A, x = p ^ n • y := by
   refine ⟨fun hx ↦ ?_, ?_⟩
@@ -785,7 +798,7 @@ theorem proj_eq_zero_iff {x : TateModule p A} {n : ℕ} :
     rw [map_nsmul]
     exact AddSubgroup.torsionBy.nsmul _
 
-/-- **The kernel of the projection to `A[p ^ n]` is the subgroup `p ^ n T_p A`.** -/
+/-- *The kernel of the projection to $`A[p^n]` is the subgroup $`p^n T_p A`.* -/
 theorem ker_proj (n : ℕ) :
     (proj (p := p) (A := A) n).ker =
       (nsmulAddMonoidHom (p ^ n) : TateModule p A →+ TateModule p A).range := by
@@ -793,16 +806,16 @@ theorem ker_proj (n : ℕ) :
   rw [AddMonoidHom.mem_ker, proj_eq_zero_iff, AddMonoidHom.mem_range]
   simp [eq_comm]
 
-/-- **`T_p A / p ^ n ≅ A[p ^ n]`**: if every transition map is surjective, the projection to
-`A[p ^ n]` induces an isomorphism from the quotient by `p ^ n T_p A`, which is its kernel
-(`ker_proj`). -/
+/-- *$`T_p A / p^n \cong A[p^n]`*: if every transition map is surjective, the projection to
+$`A[p^n]` induces an isomorphism from the quotient by $`p^n T_p A`, which is its kernel
+({name}`ker_proj`). -/
 def quotientEquivLevel (h : ∀ n, Function.Surjective (tateModuleTransition p A n)) (n : ℕ) :
     TateModule p A ⧸ (nsmulAddMonoidHom (p ^ n) : TateModule p A →+ TateModule p A).range ≃+
       TateModuleLevel p A n :=
   (QuotientAddGroup.quotientAddEquivOfEq (ker_proj n).symm).trans
     (QuotientAddGroup.quotientKerEquivOfSurjective _ (proj_surjective h n))
 
-/-- The isomorphism `T_p A / p ^ n ≅ A[p ^ n]` sends a class to the projection of a
+/-- The isomorphism $`T_p A / p^n \cong A[p^n]` sends a class to the projection of a
 representative. -/
 @[simp]
 theorem quotientEquivLevel_mk (h : ∀ n, Function.Surjective (tateModuleTransition p A n))
@@ -812,20 +825,20 @@ theorem quotientEquivLevel_mk (h : ∀ n, Function.Surjective (tateModuleTransit
       proj n x :=
   (rfl)
 
-/-- **The Tate module has no `p`-torsion.** -/
+/-- *The Tate module has no {lean}`p`-torsion.* -/
 theorem eq_zero_of_pow_nsmul_eq_zero {x : TateModule p A} {k : ℕ} (h : p ^ k • x = 0) :
     x = 0 :=
   ext fun n ↦ Subtype.ext <| by
     rw [coe_proj_eq_pow_nsmul x n k, ← AddSubgroup.coe_nsmul, ← map_nsmul, h, map_zero, map_zero,
       ZeroMemClass.coe_zero, ZeroMemClass.coe_zero]
 
-/-- **Only `0` is divisible by every power of `p` in the Tate module.** -/
+/-- *Only $`0` is divisible by every power of {lean}`p` in the Tate module.* -/
 theorem eq_zero_of_forall_exists_eq_pow_nsmul {x : TateModule p A}
     (h : ∀ n, ∃ y : TateModule p A, x = p ^ n • y) : x = 0 :=
   ext fun n ↦ by rw [proj_eq_zero_iff.mpr (h n), map_zero]
 
-/-- **The Tate module is torsion-free over `ℤ_p`**: a nonzero `p`-adic integer kills no nonzero
-point of `T_p A`. -/
+/-- *The Tate module is torsion-free over $`\mathbb{Z}_p`*: a nonzero {lean}`p`-adic integer kills
+no nonzero point of $`T_p A`. -/
 instance instIsTorsionFreePadicInt [Fact p.Prime] :
     Module.IsTorsionFree ℤ_[p] (TateModule p A) :=
   .of_smul_eq_zero fun a x h ↦ or_iff_not_imp_left.2 fun ha ↦ by
@@ -834,9 +847,9 @@ instance instIsTorsionFreePadicInt [Fact p.Prime] :
       Nat.cast_smul_eq_nsmul] at h
     simpa using eq_zero_of_pow_nsmul_eq_zero h
 
-/-- **The Tate module vanishes under bounded exponent.** If `p ^ N` kills the whole `p`-power
-torsion subgroup of `A`, then `T_p A = 0`. This applies in particular when `A` itself is killed by
-`p ^ N`, and needs no finiteness hypothesis on `A`. -/
+/-- *The Tate module vanishes under bounded exponent.* If $`p^N` kills the whole {lean}`p`-power
+torsion subgroup of {lean}`A`, then $`T_p A = 0`. This applies in particular when {lean}`A` itself
+is killed by $`p^N`, and needs no finiteness hypothesis on {lean}`A`. -/
 theorem subsingleton_of_pow_nsmul_eq_zero {N : ℕ}
     (h : ∀ (n : ℕ) (a : A), p ^ n • a = 0 → p ^ N • a = 0) : Subsingleton (TateModule p A) :=
   subsingleton_of_forall_eq 0 fun x ↦ ext fun n ↦ Subtype.ext <| by
@@ -845,14 +858,14 @@ theorem subsingleton_of_pow_nsmul_eq_zero {N : ℕ}
     rw [coe_proj_eq_pow_nsmul x n N, map_zero, ZeroMemClass.coe_zero]
     exact h _ _ (AddSubgroup.torsionBy.nsmul_iff.mp (proj (n + N) x).property)
 
-/-- The Tate module of a torsion-free abelian group is zero; for example `T_p ℤ = 0`. -/
+/-- The Tate module of a torsion-free abelian group is zero; for example $`T_p \mathbb{Z} = 0`. -/
 instance [IsAddTorsionFree A] : Subsingleton (TateModule p A) :=
   subsingleton_of_pow_nsmul_eq_zero (N := 1) fun n a ha ↦ by
     simp only [nsmul_eq_zero_iff, Nat.pow_eq_zero, ne_eq, pow_one] at ha ⊢
     tauto
 
-/-- **Serre's lemma on the Tate module.** An endomorphism of finite order of `T_p A` that induces
-the identity on `A[p ^ k]`, with `p ^ k ≥ 3`, is the identity. -/
+/-- *Serre's lemma on the Tate module.* An endomorphism of finite order of $`T_p A` that induces
+the identity on $`A[p^k]`, with $`p^k \ge 3`, is the identity. -/
 theorem eq_one_of_isOfFinOrder_of_forall_proj_eq [hp : Fact p.Prime]
     {φ : Module.End ℤ_[p] (TateModule p A)} (hφ : IsOfFinOrder φ) {k : ℕ} (hk : 3 ≤ p ^ k)
     (hfix : ∀ t, proj k (φ t) = proj k t) : φ = 1 := by

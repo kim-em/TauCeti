@@ -18,75 +18,84 @@ public import TauCeti.RingTheory.MvPolynomial.Dehomogenization
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 import Mathlib.RingTheory.MvPolynomial.Tower
 import TauCeti.Algebra.MvPolynomial.Monomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomials in two variables
 
-For `φ : MvPolynomial (Fin 2) R` the monomial with exponent `s : Fin 2 →₀ ℕ` is
-`X₀ ^ s 0 * X₁ ^ s 1`, of degree `s 0 + s 1`.  This file records the evaluation of `φ` at a pair
-`(a, b)` as a sum over these monomials, and the description of the total degree of `φ` as the
-largest `s 0 + s 1` over its support.  These are the forms in which a plane curve equation
-`φ(x, y) = 0` of degree `n` is manipulated term by term.
+For $`\varphi \in R[X_0, X_1]` the monomial with exponent $`s`, a finitely supported function in {lean}`Fin 2 →₀ ℕ` is
+$`X_0^{s(0)} X_1^{s(1)}`, of degree $`s(0) + s(1)`. This file records the evaluation of $`\varphi` at a
+pair $`(a, b)` as a sum over these monomials, and the description of the total degree of $`\varphi`
+as the largest $`s(0) + s(1)` over its support. These are the forms in which a plane curve equation
+$`\varphi(x, y) = 0` of degree $`n` is manipulated term by term.
 
 ## Main results
 
-* `MvPolynomial.aeval_fin_two_eq_sum`: `φ(a, b) = ∑ₛ cₛ a ^ s 0 b ^ s 1`.
-* `MvPolynomial.aeval_monomial_fin_two`: the monomial `c X₀ ^ s 0 X₁ ^ s 1` evaluates at `(a, b)`
-  to `c a ^ s 0 b ^ s 1`.
-* `MvPolynomial.coeff_X_zero_pow_mul_X_one_pow`: the coefficient of `X₀ ^ i X₁ ^ j` in
-  `X₀ ^ r X₁ ^ m` is `1` when `(r, m) = (i, j)` and `0` otherwise.
-* `MvPolynomial.IsHomogeneous.add_eq_of_mem_support`: every monomial of a homogeneous `φ` of
-  degree `n` has degree `n`.
-* `MvPolynomial.add_le_totalDegree_of_mem_support`: every monomial of `φ` has degree at most the
-  total degree of `φ`.
-* `MvPolynomial.exists_mem_support_add_eq_totalDegree`: a nonzero `φ` has a monomial of degree
-  exactly its total degree.
-* `MvPolynomial.eq_single_one_of_mem_support`: if `φ` has total degree at most `n`, its only
-  possible monomial with exponent `n` in `X₁` is `X₁ ^ n`.
-* `MvPolynomial.totalDegree_pos_of_aeval_eq_zero`: if the coefficient of `X₁ ^ n` in `φ` is `1`,
-  where `n` is the total degree of `φ`, and `φ` has a zero, then `n` is positive.
-* `MvPolynomial.sum_coeff_mul_div_pow_mul_inv_pow_eq_zero`: dividing a relation `φ(x, y) = 0` by
-  `y ^ totalDegree φ` gives a vanishing sum in the variables `x / y` and `y⁻¹`.
-* `MvPolynomial.exists_sum_coeff_mul_pow_ne_zero`: over a domain with more than `deg φ` elements,
-  the leading form `φ_n` of `φ` satisfies `φ_n(c, 1) ≠ 0` for some `c`.
-* `MvPolynomial.natDegree_minpoly_le_totalDegree`: if `φ(u + c y, y) = 0` with `u ∈ K` and
-  `φ_n(c, 1) ≠ 0`, then `y` has degree at most `deg φ` over `K`.
-* `Polynomial.Bivariate.aeval_equivMvPolynomial`: evaluating `p ∈ R[X][Y]` at `y` over an
-  `R[X]`-algebra is evaluating the corresponding `φ ∈ R[X₀, X₁]` at `(X, y)`; this reads a plane
-  curve equation `φ` as a polynomial in `X₁` over `R[X₀]`.
-* `Polynomial.Bivariate.aeval_map_eq_aeval_equivMvPolynomial`: the same, after mapping `p` to
-  `K[Y]` for an `R[X]`-algebra `K`.
-* `Polynomial.Bivariate.monic_equivMvPolynomial_symm` and
-  `Polynomial.Bivariate.natDegree_equivMvPolynomial_symm`: if `φ` has total degree at most `n` and
-  the coefficient of `X₁ ^ n` is `1`, then `φ`, read as a polynomial in `X₁` over `R[X₀]`, is monic
-  of degree `n`.
-* `Polynomial.Bivariate.isAlgebraic_of_aeval_algebraMap_eq_zero`: if `φ(a, T) ≠ 0` and
-  `φ(a, y) = 0` for a constant `a ∈ k`, then `y` is algebraic over `k`.
-* `Polynomial.Bivariate.isAlgebraic_of_isAlgebraic_of_aeval_eq_zero`: if `φ` has coefficient `1`
-  on `X₁ ^ (total degree)`, `φ(u, y) = 0` and `u` is algebraic over `k`, then `y` is algebraic
-  over `k`.
+* {forward}`MvPolynomial.aeval_fin_two_eq_sum`: $`\varphi(a, b) = \sum_s c_s a^{s(0)} b^{s(1)}`.
+* {forward}`MvPolynomial.aeval_monomial_fin_two`: the monomial $`c X_0^s 0 X_1^s 1` evaluates at
+  $`(a, b)` to $`c a^s 0 b^s 1`.
+* {forward}`MvPolynomial.coeff_X_zero_pow_mul_X_one_pow`: the coefficient of $`X_0^i X_1^j` in
+  $`X_0^r X_1^m` is $`1` when $`(r, m) = (i, j)` and $`0` otherwise.
+* {forward}`MvPolynomial.IsHomogeneous.add_eq_of_mem_support`: every monomial of a homogeneous
+  $`\varphi` of degree $`n` has degree $`n`.
+* {forward}`MvPolynomial.add_le_totalDegree_of_mem_support`: every monomial of $`\varphi` has degree
+  at most the total degree of $`\varphi`.
+* {forward}`MvPolynomial.exists_mem_support_add_eq_totalDegree`: a nonzero $`\varphi` has a monomial
+  of degree exactly its total degree.
+* {forward}`MvPolynomial.eq_single_one_of_mem_support`: if $`\varphi` has total degree at most $`n`,
+  its only possible monomial with exponent $`n` in $`X_1` is $`X_1^n`.
+* {forward}`MvPolynomial.totalDegree_pos_of_aeval_eq_zero`: if the coefficient of $`X_1^n` in
+  $`\varphi` is $`1`, where $`n` is the total degree of $`\varphi`, and $`\varphi` has a zero, then
+  $`n` is positive.
+* {forward}`MvPolynomial.sum_coeff_mul_div_pow_mul_inv_pow_eq_zero`: dividing a relation
+  $`\varphi(x, y) = 0` by $`y^{\operatorname{totalDegree}(\varphi)}` gives a vanishing sum in the variables $`x / y` and
+  $`y^{-1}`.
+* {forward}`MvPolynomial.exists_sum_coeff_mul_pow_ne_zero`: over a domain with more than
+  $`\deg \varphi` elements, the leading form $`\varphi_n` of $`\varphi` satisfies
+  $`\varphi_n(c, 1) \ne 0` for some $`c`.
+* {forward}`MvPolynomial.natDegree_minpoly_le_totalDegree`: if $`\varphi(u + c y, y) = 0` with
+  $`u \in K` and $`\varphi_n(c, 1) \ne 0`, then $`y` has degree at most $`\deg \varphi` over $`K`.
+* {forward}`Polynomial.Bivariate.aeval_equivMvPolynomial`: evaluating $`p \in R[X][Y]` at $`y` over
+  an $`R[X]`-algebra is evaluating the corresponding $`\varphi \in R[X_0, X_1]` at $`(X, y)`; this
+  reads a plane curve equation $`\varphi` as a polynomial in $`X_1` over $`R[X_0]`.
+* {forward}`Polynomial.Bivariate.aeval_map_eq_aeval_equivMvPolynomial`: the same, after mapping $`p`
+  to $`K[Y]` for an $`R[X]`-algebra $`K`.
+* {forward}`Polynomial.Bivariate.monic_equivMvPolynomial_symm` and
+  {forward}`Polynomial.Bivariate.natDegree_equivMvPolynomial_symm`: if $`\varphi` has total degree
+  at most $`n` and the coefficient of $`X_1^n` is $`1`, then $`\varphi`, read as a polynomial in
+  $`X_1` over $`R[X_0]`, is monic of degree $`n`.
+* {forward}`Polynomial.Bivariate.isAlgebraic_of_aeval_algebraMap_eq_zero`: if $`\varphi(a, T) \ne 0`
+  and $`\varphi(a, y) = 0` for a constant $`a \in k`, then $`y` is algebraic over $`k`.
+* {forward}`Polynomial.Bivariate.isAlgebraic_of_isAlgebraic_of_aeval_eq_zero`: if $`\varphi` has
+  coefficient $`1` on $`X_1^{\text{total degree}}`, $`\varphi(u, y) = 0` and $`u` is algebraic over $`k`,
+  then $`y` is algebraic over $`k`.
 
 ## The chart at infinity
 
-For `n` at least the total degree of `φ`, the degree-`n` homogenization of `φ` is
-`Φ(X₀, X₁, X₂) = ∑ₛ cₛ X₀ ^ s 0 X₁ ^ s 1 X₂ ^ (n - s 0 - s 1)`, and `φ = Φ(X₀, X₁, 1)`.  In the
-affine chart where the first homogeneous coordinate does not vanish, with coordinates
-`(X₂ / X₀, X₁ / X₀)`, the equation `Φ = 0` reads `MvPolynomial.inftyChart n φ = Φ(1, X₁, X₀)`,
-that is `X₀ ^ n φ(1 / X₀, X₁ / X₀)`.  When `n` is the total degree of `φ`, `Φ = 0` is the
-projective closure of the curve `φ = 0`; for larger `n` it also contains the line at infinity
-`X₂ = 0`.  In the case `n = φ.totalDegree`, this chart contains the points at infinity of
-`φ = 0` other than `(0 : 1 : 0)`, and when the coefficient of `X₁ ^ n` is nonzero that point is
-not on the curve.
+For $`n` at least the total degree of $`\varphi`, the degree-$`n` homogenization of $`\varphi` is
+$`\Phi(X_0, X_1, X_2) = \sum_s c_s X_0^{s(0)} X_1^{s(1)} X_2^{n - s(0) - s(1)}`, and $`\varphi = \Phi(X_0, X_1, 1)`.
+In the affine chart where the first homogeneous coordinate does not vanish, with coordinates
+$`(X_2 / X_0, X_1 / X_0)`, the equation $`\Phi = 0` reads
+$`\operatorname{inftyChart}(n, \varphi) = \Phi(1, X_1, X_0)`, that is $`X_0^n \varphi(1 / X_0, X_1 / X_0)`. When
+$`n` is the total degree of $`\varphi`, $`\Phi = 0` is the projective closure of the curve
+$`\varphi = 0`; for larger $`n` it also contains the line at infinity $`X_2 = 0`. In the case
+$`n = \operatorname{totalDegree}(\varphi)`, this chart contains the points at infinity of $`\varphi = 0` other than
+$`(0 : 1 : 0)`, and when the coefficient of $`X_1^n` is nonzero that point is not on the curve.
 
-* `MvPolynomial.coeff_inftyChart` and `MvPolynomial.inftyChart_monomial`: the coefficients of
-  the chart equation.
-* `MvPolynomial.inftyChart_dehomogenize`: for `G` homogeneous of degree `n` in three variables,
-  the chart at infinity of the affine equation `TauCeti.dehomogenize 2 G` is the dehomogenization
-  `TauCeti.dehomogenize 0 G` with its two coordinates swapped.
-* `MvPolynomial.aeval_inftyChart`: `ψ(x⁻¹, y x⁻¹) = x⁻ⁿ φ(x, y)` for `ψ = inftyChart n φ`.
-* `MvPolynomial.aeval_pderiv_one_inftyChart`: `∂ψ/∂X₁ (x⁻¹, y x⁻¹) = x^(1 - n) ∂φ/∂X₁ (x, y)`.
-* `MvPolynomial.totalDegree_inftyChart_le` and `MvPolynomial.coeff_single_one_inftyChart`: the
-  chart equation again has total degree at most `n`, with the same coefficient of `X₁ ^ n`.
+* {forward}`MvPolynomial.coeff_inftyChart` and {forward}`MvPolynomial.inftyChart_monomial`: the
+  coefficients of the chart equation.
+* {forward}`MvPolynomial.inftyChart_dehomogenize`: for $`G` homogeneous of degree $`n` in three
+  variables, the chart at infinity of the affine equation {name}`TauCeti.dehomogenize` with index $`2` applied to $`G` is the
+  dehomogenization $`\operatorname{dehomogenize}(0, G)` with its two coordinates swapped.
+* {forward}`MvPolynomial.aeval_inftyChart`: $`\psi(x^{-1}, y x^{-1}) = x^{-n} \varphi(x, y)` for
+  $`\psi = \operatorname{inftyChart}(n, \varphi)`.
+* {forward}`MvPolynomial.aeval_pderiv_one_inftyChart`:
+  $`\frac{\partial \psi}{\partial X_1}(x^{-1}, y x^{-1}) = x^{1 - n} \frac{\partial \varphi}{\partial X_1}(x, y)`.
+* {forward}`MvPolynomial.totalDegree_inftyChart_le` and
+  {forward}`MvPolynomial.coeff_single_one_inftyChart`: the chart equation again has total degree at
+  most $`n`, with the same coefficient of $`X_1^n`.
 -/
 
 public section
@@ -95,23 +104,23 @@ namespace MvPolynomial
 
 variable {R : Type*} [CommSemiring R]
 
-/-- A polynomial in two variables evaluated at `(a, b)` is the sum of its terms
-`c_s a ^ s 0 b ^ s 1`. -/
+/-- A polynomial in two variables evaluated at $`(a, b)` is the sum of its terms
+$`c_s a^s 0 b^s 1`. -/
 theorem aeval_fin_two_eq_sum {A : Type*} [CommSemiring A] [Algebra R A]
     (φ : MvPolynomial (Fin 2) R) (a b : A) :
     aeval ![a, b] φ = ∑ s ∈ φ.support, algebraMap R A (φ.coeff s) * (a ^ s 0 * b ^ s 1) := by
   rw [aeval_def, eval₂_eq']
   simp [Fin.prod_univ_two]
 
-/-- Evaluating the monomial `c X₀ ^ s 0 X₁ ^ s 1` at `(a, b)` gives `c a ^ s 0 b ^ s 1`. -/
+/-- Evaluating the monomial $`c X_0^s 0 X_1^s 1` at $`(a, b)` gives $`c a^s 0 b^s 1`. -/
 theorem aeval_monomial_fin_two {A : Type*} [CommSemiring A] [Algebra R A] (a b : A)
     (s : Fin 2 →₀ ℕ) (c : R) :
     aeval ![a, b] (monomial s c) = algebraMap R A c * (a ^ s 0 * b ^ s 1) := by
   rw [aeval_monomial, Finsupp.prod_fintype _ _ fun _ => pow_zero _, Fin.prod_univ_two,
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_zero]
 
-/-- The coefficient of `X₀ ^ i X₁ ^ j` in the monomial `X₀ ^ r X₁ ^ m` is `1` when `r = i` and
-`m = j`, and `0` otherwise. -/
+/-- The coefficient of $`X_0^i X_1^j` in the monomial $`X_0^r X_1^m` is $`1` when $`r = i` and
+$`m = j`, and $`0` otherwise. -/
 @[simp]
 theorem coeff_X_zero_pow_mul_X_one_pow (i j r m : ℕ) :
     (X 0 ^ r * X 1 ^ m : MvPolynomial (Fin 2) R).coeff
@@ -121,7 +130,8 @@ theorem coeff_X_zero_pow_mul_X_one_pow (i j r m : ℕ) :
   simp only [add_apply, Finsupp.single_apply] at h
   simpa [Fin.prod_univ_two, Fin.forall_fin_two] using h
 
-/-- Every monomial of a homogeneous polynomial of degree `n` in two variables has degree `n`. -/
+/-- Every monomial of a homogeneous polynomial of degree {lean}`n` in two variables has degree
+{lean}`n`. -/
 theorem IsHomogeneous.add_eq_of_mem_support {φ : MvPolynomial (Fin 2) R} {n : ℕ}
     (hφ : φ.IsHomogeneous n) {s : Fin 2 →₀ ℕ} (hs : s ∈ φ.support) : s 0 + s 1 = n := by
   by_contra h
@@ -140,8 +150,8 @@ theorem exists_mem_support_add_eq_totalDegree {φ : MvPolynomial (Fin 2) R} (hφ
     (Finset.ne_empty_iff_nonempty.mp (mt support_eq_empty.mp hφ)) fun s ↦ s.sum fun _ e ↦ e
   exact ⟨s, hs, by simpa [totalDegree, Finsupp.sum_fintype, Fin.sum_univ_two] using hsup.symm⟩
 
-/-- A monomial of a polynomial in two variables of total degree at most `n` whose exponent of
-`X₁` is `n` is `X₁ ^ n`. -/
+/-- A monomial of a polynomial in two variables of total degree at most {lean}`n` whose exponent of
+$`X_1` is {lean}`n` is $`X_1^n`. -/
 theorem eq_single_one_of_mem_support {φ : MvPolynomial (Fin 2) R} {n : ℕ}
     (hφ : φ.totalDegree ≤ n) {s : Fin 2 →₀ ℕ} (hs : s ∈ φ.support) (h1 : s 1 = n) :
     s = Finsupp.single 1 n := by
@@ -149,8 +159,8 @@ theorem eq_single_one_of_mem_support {φ : MvPolynomial (Fin 2) R} {n : ℕ}
   ext i
   fin_cases i <;> simp <;> omega
 
-/-- If the coefficient of `X₁ ^ n` in a polynomial in two variables of total degree `n` is `1`,
-and the polynomial has a zero, then `n` is positive. -/
+/-- If the coefficient of $`X_1^n` in a polynomial in two variables of total degree $`n` is $`1`,
+and the polynomial has a zero, then $`n` is positive. -/
 theorem totalDegree_pos_of_aeval_eq_zero {φ : MvPolynomial (Fin 2) R}
     (hc : φ.coeff (Finsupp.single 1 φ.totalDegree) = 1) {A : Type*} [CommSemiring A]
     [Nontrivial A] [Algebra R A] {v : Fin 2 → A} (hv : aeval v φ = 0) : 0 < φ.totalDegree := by
@@ -160,11 +170,12 @@ theorem totalDegree_pos_of_aeval_eq_zero {φ : MvPolynomial (Fin 2) R}
 
 /-! ### The chart at infinity -/
 
-/-- **The equation of a plane curve in the chart at infinity**: for `φ = ∑ₛ cₛ X₀ ^ s 0 X₁ ^ s 1`,
-`inftyChart n φ = ∑ₛ cₛ X₀ ^ (n - s 0 - s 1) X₁ ^ s 1`, which is `X₀ ^ n φ(1 / X₀, X₁ / X₀)` when
-`n` is at least the total degree of `φ`.  It is the degree-`n` homogenization of `φ`,
-dehomogenized in the affine chart where the first homogeneous coordinate does not vanish; when
-`n = φ.totalDegree` this is the equation of the projective closure of `φ = 0` in that chart. -/
+/-- *The equation of a plane curve in the chart at infinity*: for $`\varphi = \sum_s c_s X_0^{s(0)} X_1^{s(1)}`,
+$`\operatorname{inftyChart}(n, \varphi) = \sum_s c_s X_0^{n - s(0) - s(1)} X_1^{s(1)}`, which is
+$`X_0^n \varphi(1 / X_0, X_1 / X_0)` when {lean}`n` is at least the total degree of {lean}`φ`. It is
+the degree-{lean}`n` homogenization of {lean}`φ`, dehomogenized in the affine chart where the first
+homogeneous coordinate does not vanish; when {lean}`n = φ.totalDegree` this is the equation of the
+projective closure of $`\varphi = 0` in that chart. -/
 noncomputable def inftyChart (n : ℕ) (φ : MvPolynomial (Fin 2) R) : MvPolynomial (Fin 2) R :=
   ∑ s ∈ φ.support, monomial (Finsupp.single 0 (n - (s 0 + s 1)) + Finsupp.single 1 (s 1))
     (φ.coeff s)
@@ -174,8 +185,8 @@ theorem inftyChart_add (n : ℕ) (φ ψ : MvPolynomial (Fin 2) R) :
     inftyChart n (φ + ψ) = inftyChart n φ + inftyChart n ψ :=
   Finsupp.sum_add_index' (fun _ ↦ by simp) (fun _ _ _ ↦ by simp)
 
-/-- The chart equation at infinity of the monomial `c X₀ ^ s 0 X₁ ^ s 1` is
-`c X₀ ^ (n - s 0 - s 1) X₁ ^ s 1`. -/
+/-- The chart equation at infinity of the monomial $`c X_0^s 0 X_1^s 1` is
+$`c X_0^{n - s 0 - s 1} X_1^s 1`. -/
 @[simp]
 theorem inftyChart_monomial (n : ℕ) (s : Fin 2 →₀ ℕ) (c : R) :
     inftyChart n (monomial s c) =
@@ -185,9 +196,9 @@ theorem inftyChart_monomial (n : ℕ) (s : Fin 2 →₀ ℕ) (c : R) :
   · simp [hc, inftyChart]
   · simp [inftyChart, support_monomial, hc]
 
-/-- **The coefficients of the chart equation at infinity**: for `φ` of total degree at most `n`,
-the coefficient of `X₀ ^ a X₁ ^ b` in `inftyChart n φ` is the coefficient of
-`X₀ ^ (n - a - b) X₁ ^ b` in `φ` if `a + b ≤ n`, and `0` otherwise. -/
+/-- *The coefficients of the chart equation at infinity*: for {lean}`φ` of total degree at most
+{lean}`n`, the coefficient of $`X_0^a X_1^b` in {lean}`inftyChart n φ` is the coefficient of
+$`X_0^{n - a - b} X_1^b` in {lean}`φ` if $`a + b \le n`, and $`0` otherwise. -/
 theorem coeff_inftyChart {φ : MvPolynomial (Fin 2) R} {n : ℕ} (hφ : φ.totalDegree ≤ n)
     (s : Fin 2 →₀ ℕ) :
     (inftyChart n φ).coeff s = if s 0 + s 1 ≤ n then
@@ -216,10 +227,10 @@ theorem coeff_inftyChart {φ : MvPolynomial (Fin 2) R} {n : ℕ} (hφ : φ.total
     simp
     omega
 
-/-- **The chart at infinity as a dehomogenization**: let `G` be homogeneous of degree `n` in the
-homogeneous coordinates `(X₀ : X₁ : X₂)`. The chart at infinity of the affine equation
-`G(X₀, X₁, 1)` is `G(1, X₁, X₀)`, that is the dehomogenization of `G` at the first coordinate
-with its two remaining coordinates swapped. -/
+/-- *The chart at infinity as a dehomogenization*: let {lean}`G` be homogeneous of degree {lean}`n`
+in the homogeneous coordinates $`(X_0 : X_1 : X_2)`. The chart at infinity of the affine equation
+$`G(X_0, X_1, 1)` is $`G(1, X_1, X_0)`, that is the dehomogenization of {lean}`G` at the first
+coordinate with its two remaining coordinates swapped. -/
 theorem inftyChart_dehomogenize {G : MvPolynomial (Fin 3) R} {n : ℕ} (hG : G.IsHomogeneous n) :
     inftyChart n (TauCeti.dehomogenize 2 G) =
       rename (Equiv.swap 0 1) (TauCeti.dehomogenize 0 G) := by
@@ -244,8 +255,8 @@ theorem inftyChart_dehomogenize {G : MvPolynomial (Fin 3) R} {n : ℕ} (hG : G.I
   fin_cases i <;> simp [Finsupp.mapDomain_equiv_apply, h21]
   omega
 
-/-- The chart equation at infinity of a polynomial of total degree at most `n` again has total
-degree at most `n`. -/
+/-- The chart equation at infinity of a polynomial of total degree at most {lean}`n` again has total
+degree at most {lean}`n`. -/
 theorem totalDegree_inftyChart_le {φ : MvPolynomial (Fin 2) R} {n : ℕ}
     (hφ : φ.totalDegree ≤ n) : (inftyChart n φ).totalDegree ≤ n := by
   refine (totalDegree_finsetSum _ _).trans (Finset.sup_le fun s hs ↦ ?_)
@@ -255,15 +266,15 @@ theorem totalDegree_inftyChart_le {φ : MvPolynomial (Fin 2) R} {n : ℕ}
   have := (add_le_totalDegree_of_mem_support hs).trans hφ
   omega
 
-/-- Passing to the chart at infinity keeps the coefficient of `X₁ ^ n`. -/
+/-- Passing to the chart at infinity keeps the coefficient of $`X_1^n`. -/
 @[simp]
 theorem coeff_single_one_inftyChart {φ : MvPolynomial (Fin 2) R} {n : ℕ}
     (hφ : φ.totalDegree ≤ n) :
     (inftyChart n φ).coeff (Finsupp.single 1 n) = φ.coeff (Finsupp.single 1 n) := by
   simpa using coeff_inftyChart hφ (Finsupp.single 1 n)
 
-/-- Dividing a plane relation `φ(x, y) = 0` by `y ^ totalDegree φ` gives a vanishing sum in the
-variables `x / y` and `y⁻¹`. -/
+/-- Dividing a plane relation $`\varphi(x, y) = 0` by {lean}`y ^ totalDegree φ` gives a vanishing
+sum in the variables $`x / y` and $`y^{-1}`. -/
 theorem sum_coeff_mul_div_pow_mul_inv_pow_eq_zero {F : Type*} [Semifield F] [Algebra R F]
     {φ : MvPolynomial (Fin 2) R} {x y : F}
     (hφxy : aeval ![x, y] φ = 0) (hy0 : y ≠ 0) :
@@ -285,8 +296,8 @@ section Semifield
 
 variable {L : Type*} [Semifield L] [Algebra R L] {φ : MvPolynomial (Fin 2) R} {n : ℕ}
 
-/-- **Evaluating the chart equation at infinity**: for `x ≠ 0` and `φ` of total degree at most
-`n`, `inftyChart n φ (x⁻¹, y x⁻¹) = x⁻ⁿ φ(x, y)`. -/
+/-- *Evaluating the chart equation at infinity*: for $`x \ne 0` and {lean}`φ` of total degree at
+most {lean}`n`, $`\operatorname{inftyChart}(n, \varphi)(x^{-1}, y x^{-1}) = x^{-n} \varphi(x, y)`. -/
 theorem aeval_inftyChart (hφ : φ.totalDegree ≤ n) {x : L} (hx : x ≠ 0) (y : L) :
     aeval ![x⁻¹, y * x⁻¹] (inftyChart n φ) = x⁻¹ ^ n * aeval ![x, y] φ := by
   rw [inftyChart, map_sum, aeval_fin_two_eq_sum, Finset.mul_sum]
@@ -299,8 +310,10 @@ theorem aeval_inftyChart (hφ : φ.totalDegree ≤ n) {x : L} (hx : x ≠ 0) (y 
   simp only [mul_pow, pow_add, inv_pow]
   field_simp [hx]
 
-/-- **The partial derivative in `X₁` in the chart at infinity**: for `x ≠ 0` and `φ` of total
-degree at most `n`, `∂(inftyChart n φ)/∂X₁ (x⁻¹, y x⁻¹) = x^(1 - n) ∂φ/∂X₁ (x, y)`. -/
+/-- *The partial derivative in $`X_1` in the chart at infinity*: for $`x \ne 0` and {lean}`φ` of
+total degree at most {lean}`n`,
+$`\partial(\operatorname{inftyChart}(n, \varphi))/\partial X_1(x^{-1}, y(x^{-1})) = x^{1 - n} \partial\varphi/\partial X_1(x, y)`.
+-/
 theorem aeval_pderiv_one_inftyChart (hφ : φ.totalDegree ≤ n) {x : L} (hx : x ≠ 0) (y : L) :
     aeval ![x⁻¹, y * x⁻¹] (pderiv 1 (inftyChart n φ)) =
       x⁻¹ ^ (n - 1) * aeval ![x, y] (pderiv 1 φ) := by
@@ -330,8 +343,8 @@ variable {k : Type*}
 
 open scoped Polynomial
 
-/-- Over a domain with more than `n` elements, the leading form `φ_n` of a nonzero polynomial `φ`
-of total degree `n` satisfies `φ_n(c, 1) ≠ 0` for some `c`. -/
+/-- Over a domain with more than $`n` elements, the leading form $`\varphi_n` of a nonzero
+polynomial {lean}`φ` of total degree $`n` satisfies $`\varphi_n(c, 1) \ne 0` for some $`c`. -/
 theorem exists_sum_coeff_mul_pow_ne_zero [CommRing k] [IsDomain k]
     {φ : MvPolynomial (Fin 2) k} (hφ : φ ≠ 0)
     (hcard : (φ.totalDegree : ℕ∞) < ENat.card k) :
@@ -361,10 +374,11 @@ theorem exists_sum_coeff_mul_pow_ne_zero [CommRing k] [IsDomain k]
     (lt_of_le_of_lt (Nat.cast_le.mpr hdeg) (Cardinal.natCast_lt_toENat.mp hcard))
   exact ⟨c, by simpa [g, Polynomial.eval_finsetSum] using hc⟩
 
-/-- If `φ(u + c y, y) = 0` with `u ∈ K` and the leading form of `φ` does not vanish at `(c, 1)`,
-then `y` has degree at most `deg φ` over `K`: it is a root of `φ(u + c Y, Y)`, whose coefficient of
-`Y ^ n` is `φ_n(c, 1)`. The coefficients may lie in any commutative semiring mapping faithfully
-into `K`, and `y` may lie in any commutative `K`-algebra. -/
+/-- If $`\varphi(u + c y, y) = 0` with $`u \in K` and the leading form of {lean}`φ` does not vanish
+at $`(c, 1)`, then {lean}`y` has degree at most $`\deg \varphi` over {lean}`K`: it is a root of
+$`\varphi(u + c Y, Y)`, whose coefficient of $`Y^n` is $`\varphi_n(c, 1)`. The coefficients may lie
+in any commutative semiring mapping faithfully into {lean}`K`, and {lean}`y` may lie in any
+commutative {lean}`K`-algebra. -/
 theorem natDegree_minpoly_le_totalDegree [CommSemiring k] {K F : Type*} [Field K] [CommRing F]
     [Algebra k K] [FaithfulSMul k K] [Algebra K F] [Algebra k F] [IsScalarTower k K F]
     {φ : MvPolynomial (Fin 2) k} {u : K} {y : F}
@@ -411,7 +425,7 @@ section Infinite
 variable {K : Type*} [Field K] [Infinite K]
 
 /-- A nonzero plane polynomial does not vanish at some point whose first coordinate is nonzero
-and whose slope `v 1 / v 0` avoids a given finite set. -/
+and whose slope $`v(1) / v(0)` avoids a given finite set. -/
 theorem exists_eval_ne_zero_and_div_notMem {H : MvPolynomial (Fin 2) K} (hH : H ≠ 0)
     (s : Finset K) : ∃ v : Fin 2 → K, eval v H ≠ 0 ∧ v 0 ≠ 0 ∧ v 1 / v 0 ∉ s := by
   classical
@@ -443,8 +457,8 @@ open scoped Polynomial
 variable {R A : Type*} [CommSemiring R] [CommSemiring A] [Algebra R A] [Algebra R[X] A]
   [IsScalarTower R R[X] A]
 
-/-- Evaluating `p ∈ R[X][Y]` at `y` in an `R[X]`-algebra `A` is evaluating the corresponding
-polynomial in two variables at the image of `X` and at `y`. -/
+/-- Evaluating $`p \in R[X][Y]` at {lean}`y` in an $`R[X]`-algebra {lean}`A` is evaluating the
+corresponding polynomial in two variables at the image of {name}`X` and at {lean}`y`. -/
 @[simp]
 theorem aeval_equivMvPolynomial (y : A) (p : R[X][Y]) :
     MvPolynomial.aeval ![algebraMap R[X] A X, y] (equivMvPolynomial R p) = aeval y p := by
@@ -457,8 +471,9 @@ theorem aeval_equivMvPolynomial (y : A) (p : R[X][Y]) :
       simp_rw [← C_mul_X_pow_eq_monomial]
       simp [equivMvPolynomial, IsScalarTower.algebraMap_apply R R[X] A]
 
-/-- Evaluating `p ∈ R[X][Y]`, mapped to `K[Y]` for an `R[X]`-algebra `K`, at `y` in a `K`-algebra
-`F` is evaluating the corresponding polynomial in two variables at the image of `X` and at `y`. -/
+/-- Evaluating $`p \in R[X][Y]`, mapped to $`K[Y]` for an $`R[X]`-algebra {lean}`K`, at {lean}`y` in
+a {lean}`K`-algebra {lean}`F` is evaluating the corresponding polynomial in two variables at the
+image of {name}`X` and at {lean}`y`. -/
 theorem aeval_map_eq_aeval_equivMvPolynomial {K F : Type*} [CommSemiring K] [CommSemiring F]
     [Algebra R K] [Algebra R[X] K] [IsScalarTower R R[X] K] [Algebra K F] [Algebra R F]
     [IsScalarTower R K F] (p : R[X][X]) (y : F) :
@@ -476,14 +491,15 @@ section MvPolynomial
 
 variable {R : Type*} [CommSemiring R]
 
-/-- The monomial `c X₀ ^ s 0 X₁ ^ s 1`, read as a polynomial in `X₁` over `R[X₀]`. -/
+/-- The monomial $`c X_0^s 0 X_1^s 1`, read as a polynomial in $`X_1` over $`R[X_0]`. -/
 @[simp]
 theorem equivMvPolynomial_symm_monomial (s : Fin 2 →₀ ℕ) (c : R) :
     (equivMvPolynomial R).symm (MvPolynomial.monomial s c) = C (C c * X ^ s 0) * X ^ s 1 := by
   rw [MvPolynomial.monomial_eq]
   simp [Finsupp.prod_fintype, Fin.prod_univ_two, mul_assoc]
 
-/-- A polynomial in two variables of total degree at most `n` has degree at most `n` in `X₁`. -/
+/-- A polynomial in two variables of total degree at most {lean}`n` has degree at most {lean}`n` in
+$`X_1`. -/
 theorem natDegree_equivMvPolynomial_symm_le {φ : MvPolynomial (Fin 2) R} {n : ℕ}
     (hφ : φ.totalDegree ≤ n) : ((equivMvPolynomial R).symm φ).natDegree ≤ n := by
   conv_lhs => rw [φ.as_sum]
@@ -493,8 +509,8 @@ theorem natDegree_equivMvPolynomial_symm_le {φ : MvPolynomial (Fin 2) R} {n : �
   exact (natDegree_C_mul_X_pow_le _ _).trans
     (by have := (MvPolynomial.add_le_totalDegree_of_mem_support hs).trans hφ; omega)
 
-/-- For a polynomial in two variables of total degree at most `n`, the coefficient of `X₁ ^ n`
-over `R[X₀]` is the constant polynomial given by the coefficient of `X₁ ^ n`. -/
+/-- For a polynomial in two variables of total degree at most {lean}`n`, the coefficient of $`X_1^n`
+over $`R[X_0]` is the constant polynomial given by the coefficient of $`X_1^n`. -/
 theorem coeff_equivMvPolynomial_symm_of_totalDegree_le {φ : MvPolynomial (Fin 2) R} {n : ℕ}
     (hφ : φ.totalDegree ≤ n) :
     ((equivMvPolynomial R).symm φ).coeff n = C (φ.coeff (Finsupp.single 1 n)) := by
@@ -510,16 +526,16 @@ theorem coeff_equivMvPolynomial_symm_of_totalDegree_le {φ : MvPolynomial (Fin 2
     rw [MvPolynomial.notMem_support_iff.mp h]
     simp
 
-/-- A polynomial in two variables of total degree at most `n` in which `X₁ ^ n` has coefficient
-`1` is monic as a polynomial in `X₁` over `R[X₀]`. -/
+/-- A polynomial in two variables of total degree at most {lean}`n` in which $`X_1^n` has
+coefficient $`1` is monic as a polynomial in $`X_1` over $`R[X_0]`. -/
 theorem monic_equivMvPolynomial_symm {φ : MvPolynomial (Fin 2) R} {n : ℕ}
     (hφ : φ.totalDegree ≤ n) (hc : φ.coeff (Finsupp.single 1 n) = 1) :
     ((equivMvPolynomial R).symm φ).Monic :=
   monic_of_natDegree_le_of_coeff_eq_one n (natDegree_equivMvPolynomial_symm_le hφ)
     (by rw [coeff_equivMvPolynomial_symm_of_totalDegree_le hφ, hc, map_one])
 
-/-- A polynomial in two variables of total degree at most `n` in which `X₁ ^ n` has coefficient
-`1` has degree `n` as a polynomial in `X₁` over `R[X₀]`. -/
+/-- A polynomial in two variables of total degree at most {lean}`n` in which $`X_1^n` has
+coefficient $`1` has degree {lean}`n` as a polynomial in $`X_1` over $`R[X_0]`. -/
 theorem natDegree_equivMvPolynomial_symm [Nontrivial R] {φ : MvPolynomial (Fin 2) R} {n : ℕ}
     (hφ : φ.totalDegree ≤ n) (hc : φ.coeff (Finsupp.single 1 n) = 1) :
     ((equivMvPolynomial R).symm φ).natDegree = n :=
@@ -528,9 +544,10 @@ theorem natDegree_equivMvPolynomial_symm [Nontrivial R] {φ : MvPolynomial (Fin 
 
 end MvPolynomial
 
-/-- If `φ ∈ k[X₀, X₁]` and `a ∈ k` are such that `φ(a, T) ≠ 0` and `φ(a, y) = 0`, then `y` is
-algebraic over `k`: it is a root of the nonzero polynomial `φ(a, T)`. This applies in particular
-when `φ` is monic in `X₁` over `k[X₀]` and `k` is nontrivial. -/
+/-- If $`\varphi \in k[X_0, X_1]` and $`a \in k` are such that $`\varphi(a, T) \ne 0` and
+$`\varphi(a, y) = 0`, then {lean}`y` is algebraic over {lean}`k`: it is a root of the nonzero
+polynomial $`\varphi(a, T)`. This applies in particular when {lean}`φ` is monic in $`X_1` over
+$`k[X_0]` and {lean}`k` is nontrivial. -/
 theorem isAlgebraic_of_aeval_algebraMap_eq_zero {k F : Type*} [CommRing k] [CommRing F]
     [Algebra k F] {φ : MvPolynomial (Fin 2) k} {a : k}
     (hq : ((equivMvPolynomial k).symm φ).map (evalRingHom a) ≠ 0) {y : F}
@@ -550,8 +567,9 @@ theorem isAlgebraic_of_aeval_algebraMap_eq_zero {k F : Type*} [CommRing k] [Comm
   refine ringHom_ext (fun r ↦ ?_) ?_ <;> simp [RingHom.algebraMap_toAlgebra]
 
 open scoped IntermediateField in
-/-- If `φ ∈ k[X₀, X₁]` has coefficient `1` on `X₁ ^ φ.totalDegree` (so it is monic in `X₁` over
-`k[X₀]`), `φ(u, y) = 0` and `u` is algebraic over `k`, then `y` is algebraic over `k`. -/
+/-- If $`\varphi \in k[X_0, X_1]` has coefficient $`1` on $`X_1^{\operatorname{totalDegree}(\varphi)}` (so it is monic in
+$`X_1` over $`k[X_0]`), $`\varphi(u, y) = 0` and {lean}`u` is algebraic over {lean}`k`, then
+{lean}`y` is algebraic over {lean}`k`. -/
 theorem isAlgebraic_of_isAlgebraic_of_aeval_eq_zero {k F : Type*} [Field k] [Field F]
     [Algebra k F] {φ : MvPolynomial (Fin 2) k}
     (hlead : φ.coeff (Finsupp.single 1 φ.totalDegree) = 1) {u y : F}

@@ -11,11 +11,13 @@ public import TauCeti.Algebra.Category.ModuleCat.CartanMap.ProjectiveDimension
 import TauCeti.LinearAlgebra.Exact
 public import Mathlib.RingTheory.LocalRing.Module
 
+set_option doc.verso true
+
 /-!
 # Finite free resolutions over local rings
 
-A finite module of projective dimension at most `n` over a Noetherian local ring has a finite
-free resolution of length at most `n`. Convert a bounded finite projective resolution term by
+A finite module of projective dimension at most $`n` over a Noetherian local ring has a finite
+free resolution of length at most $`n`. Convert a bounded finite projective resolution term by
 term using freeness of finite projective modules over local rings.
 -/
 
@@ -50,8 +52,8 @@ theorem HasFiniteFreeResolutionLE.of_finiteProjectiveResolution
     simpa only [ExactStructure.FiniteResolution.length_step] using
       succ_of_surjective hp (ih.of_equiv (hexact.linearEquivOfInjective hi))
 
-/-- A finite module of projective dimension at most `n` over a Noetherian local ring has a
-finite free resolution of length at most `n`. -/
+/-- A finite module of projective dimension at most {lean}`n` over a Noetherian local ring has a
+finite free resolution of length at most {lean}`n`. -/
 theorem HasFiniteFreeResolutionLE.of_hasProjectiveDimensionLE
     {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R] (n : ℕ)
     (M : Type u) [AddCommGroup M] [Module R M] [Module.Finite R M]

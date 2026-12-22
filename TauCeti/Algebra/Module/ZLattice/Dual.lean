@@ -14,96 +14,116 @@ public import TauCeti.Analysis.InnerProductSpace.Nondegenerate
 import TauCeti.LinearAlgebra.Basis.RestrictScalars
 import TauCeti.Topology.Algebra.Module.DiscreteSubgroup
 import TauCeti.Topology.Algebra.Module.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dual lattice in a real inner product space
 
-For a `ℤ`-submodule `L` of a real inner product space `E`, the *dual lattice*
+For a $`\mathbb{Z}`-submodule $`L` of a real inner product space $`E`, the _dual lattice_
 
-`L^∨ = {x ∈ E | ⟪x, y⟫ ∈ ℤ for all y ∈ L}`
+$`L^\vee = \{x \in E \mid \langle x, y \rangle \in \mathbb{Z} \text{ for all } y \in L\}`
 
-is Mathlib's `BilinForm.dualSubmodule` of the inner product `innerₗ E`, with `ℤ` as
-the ring of coefficients. This file names that submodule `ZLattice.dual` and develops the part of
-its theory that holds in a finite-dimensional space: the dual of a full lattice is again a full
-lattice (`ZLattice.dual` carries `DiscreteTopology` and `IsZLattice` instances), and taking the
-dual twice gives back every discrete lattice, full or not (`ZLattice.dual_dual`).
+is Mathlib's {name (full := LinearMap.BilinForm.dualSubmodule)}`BilinForm.dualSubmodule` of the
+inner product {name}`innerₗ` on $`E`, with $`\mathbb{Z}` as the ring of coefficients. This file
+names that submodule {forward}`ZLattice.dual` and develops the part of its theory that holds in a
+finite-dimensional space: the dual of a full lattice is again a full lattice
+({forward}`ZLattice.dual` carries {name}`DiscreteTopology` and {name}`IsZLattice` instances), and
+taking the dual twice gives back every discrete lattice, full or not
+({forward}`ZLattice.dual_dual`).
 
-Both facts come from the dual-basis description of Mathlib: the dual of the `ℤ`-span of an
-`ℝ`-basis `b` is the `ℤ`-span of the basis dual to `b` for the inner product
-(`ZLattice.dual_span_basis`), and a full lattice is the `ℤ`-span of an `ℝ`-basis. In particular the
-`ℤ`-span of an orthonormal basis is its own dual (`ZLattice.dual_span_orthonormalBasis`), the
-self-duality of `ℤⁿ ⊆ ℝⁿ`. A discrete lattice that does not span is full in its real span `K`, and
-every vector orthogonal to `K` lies in `L^∨` (`ZLattice.mem_dual_of_mem_orthogonal_span`) together
-with all its real multiples, so no vector outside `K` lies in the dual of `L^∨`.
+Both facts come from the dual-basis description of Mathlib: the dual of the $`\mathbb{Z}`-span of an
+$`\mathbb{R}`-basis $`b` is the $`\mathbb{Z}`-span of the basis dual to $`b` for the inner product
+({forward}`ZLattice.dual_span_basis`), and a full lattice is the $`\mathbb{Z}`-span of an
+$`\mathbb{R}`-basis. In particular the $`\mathbb{Z}`-span of an orthonormal basis is its own dual
+({forward}`ZLattice.dual_span_orthonormalBasis`), the self-duality of
+$`\mathbb{Z}^n \subseteq \mathbb{R}^n`. A discrete lattice that does not span is full in its real
+span $`K`, and every vector orthogonal to $`K` lies in $`L^\vee`
+({forward}`ZLattice.mem_dual_of_mem_orthogonal_span`) together with all its real multiples, so no
+vector outside $`K` lies in the dual of $`L^\vee`.
 
 The dual is antitone, and it commutes with pulling a lattice back along a linear isometry
-equivalence (`ZLattice.dual_comap`), so every notion defined from it is an isometry invariant.
-Along a general continuous linear equivalence `e` of complete spaces the dual is pulled back along
-the adjoint of `e⁻¹` instead (`ZLattice.dual_comap_continuousLinearEquiv`): the dual of `A L` is
-`(A⁻¹)ᵀ L^∨`, the transport of dual lattices under a linear change of variables.
+equivalence ({forward}`ZLattice.dual_comap`), so every notion defined from it is an isometry
+invariant. Along a general continuous linear equivalence $`e` of complete spaces the dual is pulled
+back along the adjoint of $`e^{-1}` instead ({forward}`ZLattice.dual_comap_continuousLinearEquiv`):
+the dual of $`A L` is $`(A^{-1})^\top L^\vee`, the transport of dual lattices under a linear change
+of variables.
 
-Duals taken inside a subspace `K` are slices of the ambient dual. The dual of the orthogonal
-projection `π(L)` of any lattice to `K`, taken inside `K`, is `L^∨ ∩ K`
-(`ZLattice.dual_map_orthogonalProjectionOnto`), and so is the dual of `L` inside `K` when `L ⊆ K`
-(`ZLattice.dual_comap_subtype_of_le`). In particular a discrete lattice `L` is full in its real span
-`W`, and `L^∨ ∩ W` is its dual there, again a full lattice in `W`, although `L^∨` itself contains
-`Wᗮ` and need not be discrete.
+Duals taken inside a subspace $`K` are slices of the ambient dual. The dual of the orthogonal
+projection $`\pi(L)` of any lattice to $`K`, taken inside $`K`, is $`L^\vee \cap K`
+({forward}`ZLattice.dual_map_orthogonalProjectionOnto`), and so is the dual of $`L` inside $`K` when
+$`L \subseteq K` ({forward}`ZLattice.dual_comap_subtype_of_le`). In particular a discrete lattice
+$`L` is full in its real span $`W`, and $`L^\vee \cap W` is its dual there, again a full lattice in
+$`W`, although $`L^\vee` itself contains $`W^\perp` and need not be discrete.
 
-This is the dual lattice entering Poisson summation over a lattice, and the integrality,
-evenness and unimodularity of a lattice in `TauCeti/Algebra/Module/ZLattice/Integral.lean` are
+This is the dual lattice entering Poisson summation over a lattice, and the integrality, evenness
+and unimodularity of a lattice in {module -checked}`TauCeti.Algebra.Module.ZLattice.Integral` are
 defined from it.
 
 ## Main definitions
 
-* `ZLattice.dual L`: the dual of `L : Submodule ℤ E` with respect to the inner product.
-* `OrthonormalBasis.latticeEquiv` converts between integer coordinates and lattice vectors
-  using `Module.Basis.restrictScalars`.
-* `ZLattice.basisSpanOrthonormalBasis b`: an orthonormal basis `b` as a `ℤ`-basis of its
-  `ℤ`-span.
-* `ZLattice.dualComapEquiv L e`: the `ℤ`-linear equivalence `(e⁻¹ L)^∨ ≃ₗ[ℤ] L^∨` induced by a
-  linear isometry equivalence `e`.
+* {forward}`ZLattice.dual` applied to $`L`: the dual of a $`\mathbb{Z}`-submodule $`L` of $`E`
+  with respect to the inner product.
+* {forward}`OrthonormalBasis.latticeEquiv` converts between integer coordinates and lattice vectors
+  using {name}`Module.Basis.restrictScalars`.
+* {forward}`ZLattice.basisSpanOrthonormalBasis` applied to $`b`: an orthonormal basis $`b` as a
+  $`\mathbb{Z}`-basis of its $`\mathbb{Z}`-span.
+* {forward}`ZLattice.dualComapEquiv` applied to $`L` and $`e`: the $`\mathbb{Z}`-linear equivalence
+  from $`(e^{-1} L)^\vee` to $`L^\vee` induced by a linear isometry equivalence $`e`.
 
 ## Notation
 
-* `L^∨`: the dual lattice `ZLattice.dual L`, scoped in `ZLattice`.
+* $`L^\vee`: the dual lattice {forward}`ZLattice.dual` applied to $`L`, scoped in the ZLattice
+  namespace.
 
 ## Main statements
 
-* `ZLattice.mem_dual`: `x ∈ dual L` if and only if `⟪x, y⟫` is an integer for every `y ∈ L`.
-* `ZLattice.dual_span_basis`: the dual of the `ℤ`-span of an `ℝ`-basis is the `ℤ`-span of its
-  dual basis.
-* `ZLattice.dual_span_orthonormalBasis`: the `ℤ`-span of an orthonormal basis is self-dual.
-* `ZLattice.dual_span_singleton`: the dual of `c ℤ ⊆ ℝ` (`c ≠ 0`) is `c⁻¹ ℤ`.
-* `ZLattice.dual_span_one_half`, `ZLattice.span_two_lt_span_one_half`,
-  `ZLattice.dual_span_one_half_lt`: the dual of `½ ℤ ⊆ ℝ` is `2 ℤ`, strictly contained in `½ ℤ`.
-* `ZLattice.dual_span_singleton_le_self_iff`, `ZLattice.dual_span_singleton_lt_self_iff`:
-  criteria on `c : ℝ` for `(c ℤ)^∨ ≤ c ℤ` and `(c ℤ)^∨ < c ℤ`.
-* `ZLattice.inf_dual_span_singleton_eq_bot_of_irrational_sq`: when `c²` is irrational, `c ℤ ⊆ ℝ`
-  meets its dual `c⁻¹ ℤ` only at `0`.
-* `ZLattice.mem_dual_of_mem_orthogonal_span`: a vector orthogonal to `L` lies in `L^∨`.
-* `ZLattice.dual_dual`: the dual of the dual of a discrete lattice in a finite-dimensional space is
-  the lattice itself.
-* `ZLattice.exists_mem_dual_inner_ne_zero`: the dual of a discrete lattice in a finite-dimensional
-  space separates points: every nonzero vector pairs nontrivially with some vector of `L^∨`.
-* `ZLattice.span_eq_top_of_finite_quotient_smul_submoduleOf_dual`: a lattice in a
-  finite-dimensional space with finite quotient `L^∨ ⧸ (cL ∩ L^∨)`, for some real `c`, spans the
-  space.
-* `ZLattice.dual_comap`: the dual commutes with pulling back along a linear isometry equivalence.
-* `ZLattice.dual_comap_continuousLinearEquiv`: the dual of the pullback along a continuous linear
-  equivalence `e` is the pullback of the dual along the adjoint of `e⁻¹`.
-* `ZLattice.dual_map_orthogonalProjectionOnto`: the dual of the orthogonal projection of `L` to a
-  subspace `K`, taken inside `K`, is `L^∨ ∩ K`.
-* `ZLattice.dual_comap_subtype_of_le`: for `L ⊆ K`, the dual of `L` taken inside `K` is
-  `L^∨ ∩ K`.
-* `ZLattice.instDiscreteTopologyComapDualSpanSubtype`,
-  `ZLattice.instIsZLatticeComapDualSpanSubtype`: for a discrete lattice `L` in a
-  finite-dimensional space, `L^∨ ∩ span ℝ L` is a full lattice in `span ℝ L`.
+* {forward}`ZLattice.mem_dual`: $`x \in \operatorname{dual}(L)` if and only if
+  $`\langle x, y \rangle` is an integer for every $`y \in L`.
+* {forward}`ZLattice.dual_span_basis`: the dual of the $`\mathbb{Z}`-span of an $`\mathbb{R}`-basis
+  is the $`\mathbb{Z}`-span of its dual basis.
+* {forward}`ZLattice.dual_span_orthonormalBasis`: the $`\mathbb{Z}`-span of an orthonormal basis is
+  self-dual.
+* {forward}`ZLattice.dual_span_singleton`: the dual of $`c \mathbb{Z} \subseteq \mathbb{R}`
+  ($`c \ne 0`) is $`c^{-1} \mathbb{Z}`.
+* {forward}`ZLattice.dual_span_one_half`, {forward}`ZLattice.span_two_lt_span_one_half`,
+  {forward}`ZLattice.dual_span_one_half_lt`: the dual of
+  $`\tfrac{1}{2} \mathbb{Z} \subseteq \mathbb{R}` is $`2 \mathbb{Z}`, strictly contained in
+  $`\tfrac{1}{2} \mathbb{Z}`.
+* {forward}`ZLattice.dual_span_singleton_le_self_iff`,
+  {forward}`ZLattice.dual_span_singleton_lt_self_iff`: criteria on $`c : \mathbb{R}` for
+  $`(c \mathbb{Z})^\vee \le c \mathbb{Z}` and $`(c \mathbb{Z})^\vee < c \mathbb{Z}`.
+* {forward}`ZLattice.inf_dual_span_singleton_eq_bot_of_irrational_sq`: when $`c^2` is irrational,
+  $`c \mathbb{Z} \subseteq \mathbb{R}` meets its dual $`c^{-1} \mathbb{Z}` only at $`0`.
+* {forward}`ZLattice.mem_dual_of_mem_orthogonal_span`: a vector orthogonal to $`L` lies in
+  $`L^\vee`.
+* {forward}`ZLattice.dual_dual`: the dual of the dual of a discrete lattice in a finite-dimensional
+  space is the lattice itself.
+* {forward}`ZLattice.exists_mem_dual_inner_ne_zero`: the dual of a discrete lattice in a
+  finite-dimensional space separates points: every nonzero vector pairs nontrivially with some
+  vector of $`L^\vee`.
+* {forward}`ZLattice.span_eq_top_of_finite_quotient_smul_submoduleOf_dual`: a lattice in a
+  finite-dimensional space with finite quotient $`L^\vee / (cL \cap L^\vee)`, for some real $`c`,
+  spans the space.
+* {forward}`ZLattice.dual_comap`: the dual commutes with pulling back along a linear isometry
+  equivalence.
+* {forward}`ZLattice.dual_comap_continuousLinearEquiv`: the dual of the pullback along a continuous
+  linear equivalence $`e` is the pullback of the dual along the adjoint of $`e^{-1}`.
+* {forward}`ZLattice.dual_map_orthogonalProjectionOnto`: the dual of the orthogonal projection of
+  $`L` to a subspace $`K`, taken inside $`K`, is $`L^\vee \cap K`.
+* {forward}`ZLattice.dual_comap_subtype_of_le`: for $`L \subseteq K`, the dual of $`L` taken inside
+  $`K` is $`L^\vee \cap K`.
+* {forward}`ZLattice.instDiscreteTopologyComapDualSpanSubtype`,
+  {forward}`ZLattice.instIsZLatticeComapDualSpanSubtype`: for a discrete lattice $`L` in a
+  finite-dimensional space, $`L^\vee \cap \operatorname{span}(\mathbb{R}, L)` is a full lattice in
+  $`\operatorname{span}(\mathbb{R}, L)`.
 
 ## References
 
-* T. Horesh and Y. Karasik, *Equidistribution of primitive lattices in `ℝⁿ`*, Quart. J. Math. 74
-  (2023), 1253–1294, DOI 10.1093/qmath/haad008, Proposition B.5, p.1291, with its pairing proof.
-  This is the source of `ZLattice.dual_map_orthogonalProjectionOnto`.
+* T. Horesh and Y. Karasik, _Equidistribution of primitive lattices in $`\mathbb{R}^n`_, Quart. J.
+  Math. 74 (2023), 1253–1294, DOI 10.1093/qmath/haad008, Proposition B.5, p.1291, with its pairing
+  proof. This is the source of {forward}`ZLattice.dual_map_orthogonalProjectionOnto`.
 -/
 
 public section
@@ -119,8 +139,8 @@ namespace ZLattice
 variable {E : Type u} {F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- The dual lattice of `L : Submodule ℤ E`: the vectors whose inner product with every vector of
-`L` is an integer. It is Mathlib's `BilinForm.dualSubmodule` of the inner product. -/
+/-- The dual lattice of {lean}`L : Submodule ℤ E`: the vectors whose inner product with every vector
+of {lean}`L` is an integer. It is Mathlib's {name}`BilinForm.dualSubmodule` of the inner product. -/
 noncomputable def dual (L : Submodule ℤ E) : Submodule ℤ E :=
   BilinForm.dualSubmodule (innerₗ E) L
 
@@ -129,8 +149,8 @@ noncomputable def dual (L : Submodule ℤ E) : Submodule ℤ E :=
 theorem dual_def (L : Submodule ℤ E) : dual L = BilinForm.dualSubmodule (innerₗ E) L :=
   (rfl)
 
-/-- A vector lies in the dual lattice exactly when its inner product with every vector of `L` is
-an integer. -/
+/-- A vector lies in the dual lattice exactly when its inner product with every vector of {lean}`L`
+is an integer. -/
 @[simp]
 theorem mem_dual {L : Submodule ℤ E} {x : E} : x ∈ dual L ↔ ∀ y ∈ L, ∃ m : ℤ, ⟪x, y⟫ = m := by
   simp only [dual_def, BilinForm.mem_dualSubmodule, Submodule.mem_one, innerₗ_apply_apply,
@@ -140,14 +160,14 @@ theorem mem_dual {L : Submodule ℤ E} {x : E} : x ∈ dual L ↔ ∀ y ∈ L, �
 theorem dual_anti {L M : Submodule ℤ E} (h : L ≤ M) : dual M ≤ dual L :=
   fun _ hx y hy ↦ hx y (h hy)
 
-/-- `L` lies in the dual of `M` if and only if `M` lies in the dual of `L`: both say that `L` and
-`M` pair integrally. -/
+/-- {lean}`L` lies in the dual of {lean}`M` if and only if {lean}`M` lies in the dual of {lean}`L`:
+both say that {lean}`L` and {lean}`M` pair integrally. -/
 theorem le_dual_comm {L M : Submodule ℤ E} : L ≤ dual M ↔ M ≤ dual L := by
   have h : BilinForm.flip (innerₗ E) = innerₗ E := flip_innerₗ E
   rw [dual_def, dual_def, ← BilinForm.le_flip_dualSubmodule, h]
 
 /-- Every lattice is contained in the dual of its dual. Equality holds for a discrete lattice in a
-finite-dimensional space, `dual_dual`. -/
+finite-dimensional space, {forward}`dual_dual`. -/
 theorem le_dual_dual (L : Submodule ℤ E) : L ≤ dual (dual L) :=
   le_dual_comm.mpr le_rfl
 
@@ -157,7 +177,7 @@ theorem dual_bot : dual (⊥ : Submodule ℤ E) = ⊤ :=
   eq_top_iff.mpr fun _ _ ↦ mem_dual.mpr fun y hy ↦ ⟨0, by simp [(mem_bot ℤ).mp hy]⟩
 
 /-- A vector orthogonal to a lattice lies in its dual lattice, its inner products with the lattice
-being `0`. -/
+being $`0`. -/
 theorem mem_dual_of_mem_orthogonal_span {L : Submodule ℤ E} {x : E}
     (hx : x ∈ (span ℝ (L : Set E))ᗮ) : x ∈ dual L :=
   mem_dual.mpr fun _ hy ↦ ⟨0, by
@@ -178,33 +198,36 @@ theorem span_eq_top_of_forall_mem_dual_le_norm {L : Submodule ℤ E}
   rw [Submodule.norm_coe, hx] at hle
   exact (half_lt_self hr).not_ge hle
 
-/-- The dual of the `ℤ`-span of an `ℝ`-basis is the `ℤ`-span of the dual basis for the inner
-product. -/
+/-- The dual of the $`\mathbb{Z}`-span of an $`\mathbb{R}`-basis is the $`\mathbb{Z}`-span of the
+dual basis for the inner product. -/
 theorem dual_span_basis {ι : Type*} [Finite ι] [DecidableEq ι] (b : Basis ι ℝ E) :
     dual (span ℤ (Set.range b)) =
       span ℤ (Set.range (BilinForm.dualBasis (innerₗ E) TauCeti.nondegenerate_inner b)) :=
   BilinForm.dualSubmodule_span_of_basis (innerₗ E) TauCeti.nondegenerate_inner b
 
-/-- The `ℤ`-span of an orthonormal basis is discrete, as the `ℤ`-span of the underlying basis
-`b.toBasis` is. -/
+/-- The $`\mathbb{Z}`-span of an orthonormal basis is discrete, as the $`\mathbb{Z}`-span of the
+underlying basis {lean}`b.toBasis` is. -/
 instance instDiscreteTopologySpanOrthonormalBasis {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ E) : DiscreteTopology (span ℤ (Set.range b)) := by
   rw [← b.coe_toBasis]
   infer_instance
 
-/-- The `ℤ`-span of an orthonormal basis is a full lattice, a copy of `ℤⁿ ⊆ ℝⁿ`. -/
+/-- The $`\mathbb{Z}`-span of an orthonormal basis is a full lattice, a copy of
+$`\mathbb{Z}^n \subseteq \mathbb{R}^n`. -/
 instance instIsZLatticeSpanOrthonormalBasis {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ E) : IsZLattice ℝ (span ℤ (Set.range b)) where
   span_top := by
     rw [← b.coe_toBasis]
     exact IsZLattice.span_top
 
-/-- An orthonormal basis `b` is a `ℤ`-basis of its `ℤ`-span `ℤ b`. -/
+/-- An orthonormal basis {lean}`b` is a $`\mathbb{Z}`-basis of its $`\mathbb{Z}`-span
+$`\mathbb{Z} b`. -/
 noncomputable def basisSpanOrthonormalBasis {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ E) : Basis ι ℤ (span ℤ (Set.range b)) :=
   (b.toBasis.restrictScalars ℤ).map (LinearEquiv.ofEq _ _ (by rw [b.coe_toBasis]))
 
-/-- The `i`-th vector of the `ℤ`-basis `basisSpanOrthonormalBasis b` of `ℤ b` is `b i`. -/
+/-- The {lean}`i`-th vector of the $`\mathbb{Z}`-basis {lean}`basisSpanOrthonormalBasis b` of
+$`\mathbb{Z} b` is {lean}`b i`. -/
 @[simp]
 theorem coe_basisSpanOrthonormalBasis_apply {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ E) (i : ι) : (basisSpanOrthonormalBasis b i : E) = b i := by
@@ -216,7 +239,7 @@ section
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The linear equivalence from integer coordinates to the lattice spanned by `o`. -/
+/-- The linear equivalence from integer coordinates to the lattice spanned by {lean}`o`. -/
 noncomputable def _root_.OrthonormalBasis.latticeEquiv (o : OrthonormalBasis ι ℝ E) :
     (ι → ℤ) ≃ₗ[ℤ] Submodule.span ℤ (Set.range o.toBasis) :=
   (o.toBasis.restrictScalars ℤ).equivFun.symm
@@ -225,14 +248,16 @@ noncomputable def _root_.OrthonormalBasis.latticeEquiv (o : OrthonormalBasis ι 
 theorem _root_.OrthonormalBasis.latticeEquiv_def (o : OrthonormalBasis ι ℝ E) :
     o.latticeEquiv = (o.toBasis.restrictScalars ℤ).equivFun.symm := (rfl)
 
-/-- The lattice vector with coordinates `n` in the basis `o` is `∑ i, n i • o i`. -/
+/-- The lattice vector with coordinates {lean}`n` in the basis {lean}`o` is {lean}`∑ i, n i • o i`.
+-/
 theorem _root_.OrthonormalBasis.coe_latticeEquiv (o : OrthonormalBasis ι ℝ E) (n : ι → ℤ) :
     (o.latticeEquiv n : E) = ∑ i, (n i : ℝ) • o i := by
   rw [o.latticeEquiv_def, Basis.coe_restrictScalars_equivFun_symm, Basis.equivFun_symm_apply,
     o.coe_toBasis]
   simp only [eq_intCast]
 
-/-- The real coordinates of an integer lattice vector are its integer coordinates cast to `ℝ`. -/
+/-- The real coordinates of an integer lattice vector are its integer coordinates cast to
+$`\mathbb{R}`. -/
 @[simp↓]
 theorem _root_.OrthonormalBasis.repr_latticeEquiv (o : OrthonormalBasis ι ℝ E)
     (n : ι → ℤ) (i : ι) : o.repr (o.latticeEquiv n : E) i = (n i : ℝ) := by
@@ -248,7 +273,7 @@ theorem _root_.OrthonormalBasis.intCast_latticeEquiv_symm (o : OrthonormalBasis 
 
 end
 
-/-- The `ℤ`-span of an orthonormal basis is its own dual. -/
+/-- The $`\mathbb{Z}`-span of an orthonormal basis is its own dual. -/
 @[simp]
 theorem dual_span_orthonormalBasis {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E) :
     dual (span ℤ (Set.range b)) = span ℤ (Set.range b) := by
@@ -261,7 +286,8 @@ theorem dual_span_orthonormalBasis {ι : Type*} [Fintype ι] (b : OrthonormalBas
     simp only [eq_comm]
   rw [← b.coe_toBasis, dual_span_basis, hb, b.coe_toBasis]
 
-/-- The dual of the rank-one lattice `c ℤ ⊆ ℝ` (`c ≠ 0`) is `c⁻¹ ℤ`. -/
+/-- The dual of the rank-one lattice $`c \mathbb{Z} \subseteq \mathbb{R}` ($`c \ne 0`) is
+$`c^{-1} \mathbb{Z}`. -/
 theorem dual_span_singleton {c : ℝ} (hc : c ≠ 0) :
     dual (span ℤ {c} : Submodule ℤ ℝ) = span ℤ {c⁻¹} := by
   ext x
@@ -278,8 +304,9 @@ theorem dual_span_singleton {c : ℝ} (hc : c ≠ 0) :
         = (m : ℝ) * (n : ℝ) * (c * c⁻¹) := by ring
       _ = (m : ℝ) * (n : ℝ) := by rw [mul_inv_cancel₀ hc, mul_one]
 
-/-- The dual of `c ℤ ⊆ ℝ` is contained in `c ℤ` if and only if `(m : ℝ) * c ^ 2 = 1` for some
-`m : ℤ` (equivalently, `c ≠ 0` and `c⁻² ∈ ℤ`). -/
+/-- The dual of $`c \mathbb{Z} \subseteq \mathbb{R}` is contained in $`c \mathbb{Z}` if and only if
+$`(m : \mathbb{R}) \cdot c^2 = 1` for some $`m : \mathbb{Z}` (equivalently, $`c \ne 0` and
+$`c^{-2} \in \mathbb{Z}`). -/
 theorem dual_span_singleton_le_self_iff {c : ℝ} :
     dual (span ℤ {c} : Submodule ℤ ℝ) ≤ span ℤ {c} ↔
       ∃ m : ℤ, (m : ℝ) * c ^ 2 = 1 := by
@@ -294,8 +321,8 @@ theorem dual_span_singleton_le_self_iff {c : ℝ} :
     exact ⟨fun h ↦ by linear_combination c * h + mul_inv_cancel₀ hc,
       fun h ↦ mul_right_cancel₀ hc (by linear_combination h - inv_mul_cancel₀ hc)⟩
 
-/-- The dual of `c ℤ ⊆ ℝ` is strictly contained in `c ℤ` if and only if `(m : ℝ) * c ^ 2 = 1` for
-some `m : ℤ` and `|c| ≠ 1`. -/
+/-- The dual of $`c \mathbb{Z} \subseteq \mathbb{R}` is strictly contained in $`c \mathbb{Z}` if and
+only if $`(m : \mathbb{R}) \cdot c^2 = 1` for some $`m : \mathbb{Z}` and $`|c| \ne 1`. -/
 theorem dual_span_singleton_lt_self_iff {c : ℝ} :
     dual (span ℤ {c} : Submodule ℤ ℝ) < span ℤ {c} ↔
       (∃ m : ℤ, (m : ℝ) * c ^ 2 = 1) ∧ |c| ≠ 1 := by
@@ -319,13 +346,14 @@ theorem dual_span_singleton_lt_self_iff {c : ℝ} :
   · rw [one_smul]
     exact mul_left_cancel₀ hc (by rw [mul_inv_cancel₀ hc, ← sq, hc2])
 
-/-- The dual of the rank-one lattice `½ ℤ ⊆ ℝ` is `2 ℤ`. -/
+/-- The dual of the rank-one lattice $`\tfrac{1}{2} \mathbb{Z} \subseteq \mathbb{R}` is
+$`2 \mathbb{Z}`. -/
 theorem dual_span_one_half :
     dual (span ℤ {1 / 2} : Submodule ℤ ℝ) = span ℤ {2} := by
   rw [dual_span_singleton (by norm_num)]
   norm_num
 
-/-- In `ℝ`, `2 ℤ` is a proper sublattice of `½ ℤ`. -/
+/-- In $`\mathbb{R}`, $`2 \mathbb{Z}` is a proper sublattice of $`\tfrac{1}{2} \mathbb{Z}`. -/
 theorem span_two_lt_span_one_half :
     (span ℤ {2} : Submodule ℤ ℝ) < span ℤ {1 / 2} := by
   refine lt_of_le_not_ge
@@ -338,12 +366,14 @@ theorem span_two_lt_span_one_half :
     have h4' : 4 * n = 1 := by exact_mod_cast h4
     omega
 
-/-- The dual `2 ℤ` of `½ ℤ ⊆ ℝ` is strictly contained in `½ ℤ`. -/
+/-- The dual $`2 \mathbb{Z}` of $`\tfrac{1}{2} \mathbb{Z} \subseteq \mathbb{R}` is strictly
+contained in $`\tfrac{1}{2} \mathbb{Z}`. -/
 theorem dual_span_one_half_lt :
     dual (span ℤ {1 / 2} : Submodule ℤ ℝ) < span ℤ {1 / 2} :=
   dual_span_one_half ▸ span_two_lt_span_one_half
 
-/-- When `c²` is irrational, the rank-one lattice `c ℤ ⊆ ℝ` meets its dual `c⁻¹ ℤ` only at `0`. -/
+/-- When $`c^2` is irrational, the rank-one lattice $`c \mathbb{Z} \subseteq \mathbb{R}` meets its
+dual $`c^{-1} \mathbb{Z}` only at $`0`. -/
 theorem inf_dual_span_singleton_eq_bot_of_irrational_sq {c : ℝ} (hc : Irrational (c ^ 2)) :
     (span ℤ {c} : Submodule ℤ ℝ) ⊓ dual (span ℤ {c}) = ⊥ := by
   have hc0 : c ≠ 0 := by
@@ -379,29 +409,29 @@ theorem dual_comap (L : Submodule ℤ E) (e : F ≃ₗᵢ[ℝ] E) :
   obtain ⟨m, hm⟩ := h (e.symm z) (by rwa [e.apply_symm_apply])
   exact ⟨m, by rwa [← e.inner_map_map, e.apply_symm_apply] at hm⟩
 
-/-- A linear isometry equivalence `e : F ≃ₗᵢ[ℝ] E` identifies the dual of the pullback of `L` with
-the dual of `L`. -/
+/-- A linear isometry equivalence {lean}`e : F ≃ₗᵢ[ℝ] E` identifies the dual of the pullback of
+{lean}`L` with the dual of {lean}`L`. -/
 noncomputable def dualComapEquiv (L : Submodule ℤ E) (e : F ≃ₗᵢ[ℝ] E) :
     dual (ZLattice.comap ℝ L e.toLinearEquiv.toLinearMap) ≃ₗ[ℤ] dual L :=
   (LinearEquiv.ofEq _ _ (dual_comap L e)).trans
     ((e.toLinearEquiv.restrictScalars ℤ).ofSubmodule' (dual L))
 
-/-- Applying `dualComapEquiv L e` applies `e` to the underlying vector. -/
+/-- Applying {lean}`dualComapEquiv L e` applies {lean}`e` to the underlying vector. -/
 @[simp]
 theorem coe_dualComapEquiv_apply (L : Submodule ℤ E) (e : F ≃ₗᵢ[ℝ] E)
     (x : dual (ZLattice.comap ℝ L e.toLinearEquiv.toLinearMap)) :
     (dualComapEquiv L e x : E) = e x :=
   (rfl)
 
-/-- Applying `(dualComapEquiv L e).symm` applies `e.symm` to the underlying vector. -/
+/-- Applying {lean}`(dualComapEquiv L e).symm` applies {lean}`e.symm` to the underlying vector. -/
 @[simp]
 theorem coe_dualComapEquiv_symm_apply (L : Submodule ℤ E) (e : F ≃ₗᵢ[ℝ] E) (y : dual L) :
     ((dualComapEquiv L e).symm y : F) = e.symm y :=
   (rfl)
 
-/-- The dual of the pullback of a lattice along a continuous linear equivalence `e` is the
-pullback of the dual along the adjoint of `e⁻¹`. Read through images, the dual of `A L` is
-`(A⁻¹)ᵀ L^∨` for a linear automorphism `A`. -/
+/-- The dual of the pullback of a lattice along a continuous linear equivalence {lean}`e` is the
+pullback of the dual along the adjoint of $`e^{-1}`. Read through images, the dual of $`A L` is
+$`(A^{-1})^\top L^\vee` for a linear automorphism $`A`. -/
 @[simp]
 theorem dual_comap_continuousLinearEquiv [CompleteSpace E] [CompleteSpace F] (L : Submodule ℤ E)
     (e : F ≃L[ℝ] E) :
@@ -421,18 +451,19 @@ section Subspace
 
 variable (K : Submodule ℝ E)
 
-/-- For a lattice `L` contained in a subspace `K`, the dual of `L` taken inside `K` is the
-ambient dual `L^∨` intersected with `K`. -/
+/-- For a lattice {lean}`L` contained in a subspace {lean}`K`, the dual of {lean}`L` taken inside
+{lean}`K` is the ambient dual {lean}`L^∨` intersected with {lean}`K`. -/
 theorem dual_comap_subtype_of_le {L : Submodule ℤ E} (h : L ≤ K.restrictScalars ℤ) :
     dual (ZLattice.comap ℝ L K.subtype) = ZLattice.comap ℝ (dual L) K.subtype := by
   ext x
   simp only [mem_comap, mem_dual, Submodule.coe_subtype, Submodule.coe_inner]
   exact ⟨fun hx y hy ↦ hx ⟨y, h hy⟩ hy, fun hx y hy ↦ hx y hy⟩
 
-/-- **The dual of a projected lattice.** For any `ℤ`-submodule `L` and the orthogonal projection
-`π` onto a subspace `K`, the dual of `π(L)` taken inside `K` is the ambient dual `L^∨`
-intersected with `K`: for `x ∈ K` and `y ∈ E`, `⟪x, π y⟫ = ⟪x, y⟫`. No discreteness or fullness
-of `L` is needed. -/
+/-- *The dual of a projected lattice.* For any $`\mathbb{Z}`-submodule {lean}`L` and the orthogonal
+projection $`\pi` onto a subspace {lean}`K`, the dual of $`\pi(L)` taken inside {lean}`K` is the
+ambient dual {lean}`L^∨` intersected with {lean}`K`: for $`x \in K` and $`y \in E`,
+$`\langle x, \pi(y) \rangle = \langle x, y \rangle`. No discreteness or fullness of {lean}`L` is
+needed. -/
 @[simp]
 theorem dual_map_orthogonalProjectionOnto (L : Submodule ℤ E) [K.HasOrthogonalProjection] :
     dual (L.map ((K.orthogonalProjectionOnto : E →ₗ[ℝ] K).restrictScalars ℤ)) =
@@ -496,9 +527,9 @@ theorem dual_dual : dual (dual L) = L := by
   simpa using (ZLattice.mem_comap ℝ L K.subtype).mp hyL
 
 omit [IsZLattice ℝ L] in
-/-- **The dual of a discrete lattice separates points.** For a discrete lattice `L` in a
+/-- *The dual of a discrete lattice separates points.* For a discrete lattice {lean}`L` in a
 finite-dimensional space, full or not, every nonzero vector has nonzero inner product with some
-vector of `L^∨`. -/
+vector of {lean}`L^∨`. -/
 theorem exists_mem_dual_inner_ne_zero {x : E} (hx : x ≠ 0) : ∃ y ∈ dual L, ⟪y, x⟫ ≠ 0 := by
   by_contra! h
   have hmem (r : ℝ) : r • x ∈ L := by
@@ -512,16 +543,16 @@ section RealSpan
 
 variable [FiniteDimensional ℝ E] (L : Submodule ℤ E) [DiscreteTopology L]
 
-/-- The ambient dual of a discrete subgroup `L`, intersected with the real span of `L`, is
-discrete: it is the dual of `L` taken inside its span. The ambient dual itself need not be
+/-- The ambient dual of a discrete subgroup {lean}`L`, intersected with the real span of {lean}`L`,
+is discrete: it is the dual of {lean}`L` taken inside its span. The ambient dual itself need not be
 discrete, as it contains the orthogonal complement of the span. -/
 instance instDiscreteTopologyComapDualSpanSubtype :
     DiscreteTopology (ZLattice.comap ℝ (dual L) (span ℝ (L : Set E)).subtype) := by
   rw [← dual_comap_subtype_of_le _ subset_span]
   infer_instance
 
-/-- The ambient dual of a discrete subgroup `L`, intersected with the real span of `L`, is a full
-lattice in that span. -/
+/-- The ambient dual of a discrete subgroup {lean}`L`, intersected with the real span of {lean}`L`,
+is a full lattice in that span. -/
 instance instIsZLatticeComapDualSpanSubtype :
     IsZLattice ℝ (ZLattice.comap ℝ (dual L) (span ℝ (L : Set E)).subtype) where
   span_top := by
@@ -536,10 +567,11 @@ open scoped Pointwise
 
 variable {L : Submodule ℤ E}
 
-/-- A lattice in a finite-dimensional space with finite quotient `L^∨ ⧸ (cL ∩ L^∨)` (the quotient
-by `cL` is taken through `submoduleOf`), for some real `c`, spans: the orthogonal complement of its
-span lies in `L^∨` and meets `cL` only in `0`, so it would inject into the quotient. For `c = 1` the
-quotient is the discriminant group `L^∨ ⧸ (L ∩ L^∨)`. -/
+/-- A lattice in a finite-dimensional space with finite quotient $`L^\vee / (cL \cap L^\vee)` (the
+quotient by $`cL` is taken through {name}`submoduleOf`), for some real {lean}`c`, spans: the
+orthogonal complement of its span lies in {lean}`L^∨` and meets $`cL` only in $`0`, so it would
+inject into the quotient. For $`c = 1` the quotient is the discriminant group
+$`L^\vee / (L \cap L^\vee)`. -/
 theorem span_eq_top_of_finite_quotient_smul_submoduleOf_dual [FiniteDimensional ℝ E] (c : ℝ)
     [Finite (dual L ⧸ (c • L).submoduleOf (dual L))] : span ℝ (L : Set E) = ⊤ := by
   by_contra h

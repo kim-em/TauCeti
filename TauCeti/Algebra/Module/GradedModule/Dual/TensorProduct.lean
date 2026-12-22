@@ -9,24 +9,31 @@ public import Mathlib.LinearAlgebra.Contraction
 public import Mathlib.RingTheory.TensorProduct.Finite
 public import TauCeti.Algebra.Module.GradedModule.Dual.Basic
 public import TauCeti.Algebra.Module.GradedModule.KoszulTensor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded tensor duality
 
-For internally graded modules, the tensor product of homogeneous functionals of degrees `p`
-and `q` is supported on total degree `-(p+q)`. Mathlib's ordinary tensor-dual map therefore
+For internally graded modules, the tensor product of homogeneous functionals of degrees $`p`
+and $`q` is supported on total degree $`-(p+q)`. Mathlib's ordinary tensor-dual map therefore
 preserves degree. The graded comparison additionally uses the Koszul evaluation rule
-`(φ ⊗ ψ)(x ⊗ y) = (-1)^(|ψ||x|) φ(x) ψ(y)`.
+$`(\varphi \otimes \psi)(x \otimes y) = (-1)^{|\psi||x|} \varphi(x) \psi(y)`.
 
-`signedDualDistrib` implements this rule over a commutative ring, with no finiteness assumption.
-For finite projective modules, `signedDualDistribEquiv` identifies the tensor product of the
-duals with the dual of the tensor product. The equivalence and its inverse preserve the
-internal total-degree gradings, so it also identifies each homogeneous piece. This comparison
-allows tensor powers and their graded duals to be interchanged in bar constructions.
+{forward (full := TauCeti.InternalGrading.signedDualDistrib)}`signedDualDistrib` implements this
+rule over a commutative ring, with no finiteness assumption. For finite projective modules,
+{forward (full := TauCeti.InternalGrading.signedDualDistribEquiv)}`signedDualDistribEquiv`
+identifies the tensor product of the duals with the dual of the tensor product. The equivalence and
+its inverse preserve the internal total-degree gradings, so it also identifies each homogeneous
+piece. This comparison allows tensor powers and their graded duals to be interchanged in bar
+constructions.
 
-The sign automorphism is `InternalGrading.koszulTensorTwist`; the underlying finite-projective
-comparison is Mathlib's `TensorProduct.dualDistribEquiv`. The graded evaluation convention
-follows E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Section 1.
+The sign automorphism is
+{name (full := TauCeti.InternalGrading.koszulTensorTwist)}`InternalGrading.koszulTensorTwist`; the
+underlying finite-projective comparison is Mathlib's {name}`TensorProduct.dualDistribEquiv`. The
+graded evaluation convention follows E. Getzler and J. D. S. Jones, _A-infinity algebras and the
+cyclic bar complex_, Section 1.
 -/
 
 public section
@@ -106,8 +113,8 @@ theorem signedDualDistrib_tmul_tmul (G : InternalGrading R M ℤ) (H : InternalG
   rw [signedDualDistrib_apply, G.koszulTensorTwist_tmul H hx hy, Units.smul_def,
     map_zsmul, TensorProduct.dualDistrib_apply, Units.smul_def]
 
-/-- The evaluation sign is `(-1)^(|ψ||x|)`, as prescribed for a tensor product of graded maps.
-If the degree of `y` does not match that of `ψ`, both sides vanish. -/
+/-- The evaluation sign is $`(-1)^{|\psi||x|}`, as prescribed for a tensor product of graded maps.
+If the degree of {lean}`y` does not match that of {lean}`ψ`, both sides vanish. -/
 theorem signedDualDistrib_tmul_tmul_of_mem_dualPiece (G : InternalGrading R M ℤ)
     (H : InternalGrading R N ℤ) (φ : Module.Dual R M) {ψ : Module.Dual R N} {p q s : ℤ}
     {x : M} {y : N} (hx : x ∈ G.piece p) (hy : y ∈ H.piece s) (hψ : ψ ∈ H.dualPiece q) :
@@ -181,8 +188,8 @@ theorem isHomogeneous_signedDualDistribEquiv_symm (G : InternalGrading R M ℤ)
         (H.dual (H.finite_dualPiece_ne_bot H.finite_piece_ne_bot))).piece 0 :=
   (G.isHomogeneous_signedDualDistribEquiv H).linearEquiv_symm
 
-/-- A functional on the tensor product has degree `p` exactly when its inverse image under
-the signed comparison has total degree `p`. -/
+/-- A functional on the tensor product has degree {lean}`p` exactly when its inverse image under
+the signed comparison has total degree {lean}`p`. -/
 theorem signedDualDistribEquiv_mem_piece_iff (G : InternalGrading R M ℤ)
     (H : InternalGrading R N ℤ) (p : ℤ) (w : Module.Dual R M ⊗[R] Module.Dual R N) :
     G.signedDualDistribEquiv H w ∈ (G.tensorProduct H).dualPiece p ↔

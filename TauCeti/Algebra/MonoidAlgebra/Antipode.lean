@@ -8,31 +8,34 @@ module
 public import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
 public import TauCeti.Algebra.HopfAlgebra.Antipode
 public import TauCeti.Algebra.MonoidAlgebra.SubgroupCharSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The antipode of a group algebra
 
-The group algebra `k[G]` of a group is a Hopf algebra whose antipode `S` is the linear extension
-of inversion, `S(g) = g⁻¹` (`MonoidAlgebra.antipode_single`); it reverses products and squares
-to the identity. This file records how `S` interacts with the operations that move elements
+The group algebra $`k[G]` of a group is a Hopf algebra whose antipode $`S` is the linear extension
+of inversion, $`S(g) = g^{-1}` ({name}`MonoidAlgebra.antipode_single`); it reverses products and
+squares to the identity. This file records how $`S` interacts with the operations that move elements
 between group algebras: it commutes with mapping the coefficients along a ring homomorphism
-`k → K` and with transporting along an isomorphism of groups, and it fixes the character sum
-`∑_{h ∈ H} χ(h) h` of a character that takes the same value on `h` and `h⁻¹`.
+$`k \to K` and with transporting along an isomorphism of groups, and it fixes the character sum
+$`\sum_{h \in H} \chi(h) h` of a character that takes the same value on $`h` and $`h^{-1}`.
 
-Through `v · g = g⁻¹ v`, a representation becomes a right module over `k[G]`, and an element `x`
-acts on the right as `S(x)` acts on the left. This is how the antipode enters tensor products
-over a group algebra; the norm element and the signed sum of a subgroup of a permutation group,
-the two factors of a Young symmetrizer, are both fixed by `S`.
+Through $`v \cdot g = g^{-1} v`, a representation becomes a right module over $`k[G]`, and an
+element $`x` acts on the right as $`S(x)` acts on the left. This is how the antipode enters tensor
+products over a group algebra; the norm element and the signed sum of a subgroup of a permutation
+group, the two factors of a Young symmetrizer, are both fixed by $`S`.
 
 ## Main results
 
-* `MonoidAlgebra.antipode_antipode` and `MonoidAlgebra.antipode_bijective`: the antipode is
-  involutive, hence bijective.
-* `MonoidAlgebra.antipode_mapRingHom`, `MonoidAlgebra.antipode_mapAlgHom` and
-  `MonoidAlgebra.antipode_domCongr`: the antipode commutes with mapping the coefficients and with
-  transport along a group isomorphism.
-* `TauCeti.antipode_subgroupCharSum`: the antipode fixes `∑_{h ∈ H} χ(h) h` when `χ(h⁻¹) = χ(h)`
-  on `H`.
+* {forward}`MonoidAlgebra.antipode_antipode` and {forward}`MonoidAlgebra.antipode_bijective`: the
+  antipode is involutive, hence bijective.
+* {forward}`MonoidAlgebra.antipode_mapRingHom`, {forward}`MonoidAlgebra.antipode_mapAlgHom` and
+  {forward}`MonoidAlgebra.antipode_domCongr`: the antipode commutes with mapping the coefficients
+  and with transport along a group isomorphism.
+* {forward}`TauCeti.antipode_subgroupCharSum`: the antipode fixes $`\sum_{h \in H} \chi(h) h` when
+  $`\chi(h^{-1}) = \chi(h)` on $`H`.
 -/
 
 public section
@@ -51,8 +54,8 @@ theorem coeff_antipode {R A G : Type*} [CommSemiring R] [Semiring A] [HopfAlgebr
   | single h r =>
     by_cases hh : h = g⁻¹ <;> simp [inv_eq_iff_eq_inv, hh]
 
-/-- The antipode of a group algebra is involutive: `S(S(x)) = x`. This is the cocommutative case
-`TauCeti.HopfAlgebra.antipode_antipode_of_isCocomm`, which is the simp lemma. -/
+/-- The antipode of a group algebra is involutive: $`S(S(x)) = x`. This is the cocommutative case
+{name}`TauCeti.HopfAlgebra.antipode_antipode_of_isCocomm`, which is the simp lemma. -/
 theorem antipode_antipode {k G : Type*} [CommSemiring k] [Group G] (x : MonoidAlgebra k G) :
     HopfAlgebra.antipode k (HopfAlgebra.antipode k x) = x :=
   TauCeti.HopfAlgebra.antipode_antipode_of_isCocomm x
@@ -95,9 +98,9 @@ end MonoidAlgebra
 
 namespace TauCeti
 
-/-- **The antipode fixes a character sum** `∑_{h ∈ H} χ(h) h` when the character takes the same
-value on each element of `H` and on its inverse, as the trivial character and the sign character
-of a permutation group do. -/
+/-- *The antipode fixes a character sum* $`\sum_{h \in H} \chi(h) h` when the character takes the
+same value on each element of {lean}`H` and on its inverse, as the trivial character and the sign
+character of a permutation group do. -/
 theorem antipode_subgroupCharSum {k G : Type*} [CommSemiring k] [Group G] (χ : G →* k)
     (H : Subgroup G) [Fintype H] (hχ : ∀ h ∈ H, χ h⁻¹ = χ h) :
     HopfAlgebra.antipode k (subgroupCharSum χ H) = subgroupCharSum χ H := by

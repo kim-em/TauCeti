@@ -9,44 +9,48 @@ public import Mathlib.RingTheory.Idempotents
 public import TauCeti.Algebra.Module.ProjectiveCover.Simple
 
 import TauCeti.RingTheory.Jacobson.TNilpotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tops of indecomposable projective modules
 
-Let `P` be a projective module over a ring `R`, and let `I` be a nilpotent ideal.  Then `P` is
-indecomposable exactly when `P / IP` is.
+Let $`P` be a projective module over a ring $`R`, and let $`I` be a nilpotent ideal.  Then $`P` is
+indecomposable exactly when $`P / IP` is.
 
-Over a semiprimary ring with Jacobson radical `J`, the **top** of `P` is `P / JP`.  A projective
+Over a semiprimary ring with Jacobson radical $`J`, the *top* of $`P` is $`P / JP`.  A projective
 module is indecomposable exactly when its top is simple.  For an indecomposable projective module
-`P`, every surjection onto a nonzero module is a projective cover. The submodule `JP` is maximal
+$`P`, every surjection onto a nonzero module is a projective cover. The submodule $`JP` is maximal
 and is the kernel of every surjection onto a nonzero semisimple module; such a target is necessarily
-simple and is canonically equivalent to the top of `P`.
+simple and is canonically equivalent to the top of $`P`.
 
 ## Main definitions
 
-* `TauCeti.IsIndecomposableModule.quotientJacobsonEquivOfSurjective`: the equivalence between the
-  top of an indecomposable projective module and any nonzero semisimple module it maps onto.
+* {forward}`TauCeti.IsIndecomposableModule.quotientJacobsonEquivOfSurjective`: the equivalence
+  between the top of an indecomposable projective module and any nonzero semisimple module it maps
+  onto.
 
 ## Main results
 
-* `TauCeti.isIndecomposableModule_quotient_smul_top_iff`: for a nilpotent ideal `I`, a projective
-  module `P` is indecomposable exactly when `P / IP` is; the reflecting direction
-  `TauCeti.IsIndecomposableModule.of_quotient_smul_top` holds for every module.
-* `TauCeti.isIndecomposableModule_iff_isSimpleModule_quotient_jacobson_smul_top`: over a
+* {forward}`TauCeti.isIndecomposableModule_quotient_smul_top_iff`: for a nilpotent ideal $`I`, a
+  projective module $`P` is indecomposable exactly when $`P / IP` is; the reflecting direction
+  {forward}`TauCeti.IsIndecomposableModule.of_quotient_smul_top` holds for every module.
+* {forward}`TauCeti.isIndecomposableModule_iff_isSimpleModule_quotient_jacobson_smul_top`: over a
   semiprimary ring, a projective module is indecomposable exactly when its top is simple.
-* `TauCeti.IsIndecomposableModule.isCoatom_jacobson_smul_top`: the radical of an
+* {forward}`TauCeti.IsIndecomposableModule.isCoatom_jacobson_smul_top`: the radical of an
   indecomposable projective module is its unique maximal submodule, so it is the kernel of every
-  nonzero map into a semisimple module (`TauCeti.ker_eq_jacobson_smul_top_of_ne_zero`).
-* `TauCeti.IsIndecomposableModule.isProjectiveCover_of_surjective`: every surjection onto a nonzero
-  module is a projective cover.
-* `TauCeti.IsIndecomposableModule.isSimpleModule_of_surjective`: every nonzero semisimple quotient
-  is simple.
+  nonzero map into a semisimple module ({name}`TauCeti.ker_eq_jacobson_smul_top_of_ne_zero`).
+* {forward}`TauCeti.IsIndecomposableModule.isProjectiveCover_of_surjective`: every surjection onto a
+  nonzero module is a projective cover.
+* {forward}`TauCeti.IsIndecomposableModule.isSimpleModule_of_surjective`: every nonzero semisimple
+  quotient is simple.
 
 ## References
 
 * I. Assem, D. Simson, A. Skowroński, *Elements of the Representation Theory of Associative
   Algebras, Vol. 1*, Section I.4.
-* T. Y. Lam, *A First Course in Noncommutative Rings*, 2nd ed., Sections 23--24.
+* T. Y. Lam, _A First Course in Noncommutative Rings_, 2nd ed., Sections 23--24.
 -/
 
 public section
@@ -63,8 +67,8 @@ variable {R : Type u} [Ring R] {P : Type v} [AddCommGroup P] [Module R P] [Modul
   {I : Ideal R}
 
 omit [Module.Projective R P] in
-/-- **Indecomposability reflects from the top.**  If `I` is nilpotent and `P / IP` is
-indecomposable, then so is `P`.  This holds for every module `P`, projective or not. -/
+/-- *Indecomposability reflects from the top.*  If {lean}`I` is nilpotent and $`P / IP` is
+indecomposable, then so is {lean}`P`.  This holds for every module {lean}`P`, projective or not. -/
 theorem IsIndecomposableModule.of_quotient_smul_top (hI : IsNilpotent I)
     (h : IsIndecomposableModule R (P ⧸ I • (⊤ : Submodule R P))) : IsIndecomposableModule R P := by
   let q := Ideal.endMapQ I P
@@ -79,8 +83,8 @@ theorem IsIndecomposableModule.of_quotient_smul_top (hI : IsNilpotent I)
     exact hf.one_sub.eq_zero_of_isNilpotent <| hker _ <| by
       rw [RingHom.mem_ker, map_sub, map_one, hq1, sub_self]
 
-/-- **Indecomposability of a projective module is read off its top.**  If `I` is nilpotent, a
-projective module `P` is indecomposable exactly when `P / IP` is. -/
+/-- *Indecomposability of a projective module is read off its top.*  If {lean}`I` is nilpotent, a
+projective module {lean}`P` is indecomposable exactly when $`P / IP` is. -/
 theorem isIndecomposableModule_quotient_smul_top_iff (hI : IsNilpotent I) :
     IsIndecomposableModule R (P ⧸ I • (⊤ : Submodule R P)) ↔ IsIndecomposableModule R P := by
   refine ⟨IsIndecomposableModule.of_quotient_smul_top hI, fun hP ↦ ?_⟩
@@ -91,8 +95,8 @@ theorem isIndecomposableModule_quotient_smul_top_iff (hI : IsNilpotent I) :
   obtain ⟨f, hf, rfl⟩ := Ideal.exists_isIdempotentElem_endMapQ_eq hI hg
   exact (h f hf).imp (fun hf0 ↦ by simp [hf0]) (fun hf1 ↦ by simp [hf1])
 
-/-- **A projective module is indecomposable exactly when its top is simple.**  Here `R` is
-semiprimary with Jacobson radical `J`, and the top of `P` is `P / JP`. -/
+/-- *A projective module is indecomposable exactly when its top is simple.*  Here {lean}`R` is
+semiprimary with Jacobson radical $`J`, and the top of {lean}`P` is $`P / JP`. -/
 theorem isIndecomposableModule_iff_isSimpleModule_quotient_jacobson_smul_top
     [IsSemiprimaryRing R] :
     IsIndecomposableModule R P ↔
@@ -109,8 +113,8 @@ theorem IsIndecomposableModule.isCoatom_jacobson_smul_top [IsSemiprimaryRing R]
   rw [← isSimpleModule_iff_isCoatom]
   exact isIndecomposableModule_iff_isSimpleModule_quotient_jacobson_smul_top.mp h
 
-/-- **An indecomposable projective module is the projective cover of each of its nonzero
-quotients.**  Over a semiprimary ring, any surjection from an indecomposable projective module onto
+/-- *An indecomposable projective module is the projective cover of each of its nonzero
+quotients.*  Over a semiprimary ring, any surjection from an indecomposable projective module onto
 a nonzero module is a projective cover. -/
 theorem IsIndecomposableModule.isProjectiveCover_of_surjective [IsSemiprimaryRing R]
     (h : IsIndecomposableModule R P) (M : Type w) [AddCommGroup M] [Module R M]
@@ -120,9 +124,9 @@ theorem IsIndecomposableModule.isProjectiveCover_of_surjective [IsSemiprimaryRin
     (P := P) (IsSemiprimaryRing.isNilpotent (R := R))).finite
   exact isProjectiveCover_of_isSimpleModule_quotient_jacobson_smul_top hf
 
-/-- A surjection from an indecomposable projective module `P` onto a nonzero semisimple module
-induces the canonical equivalence from the simple top of `P` to that module, which is therefore
-necessarily simple. -/
+/-- A surjection from an indecomposable projective module {lean}`P` onto a nonzero semisimple module
+induces the canonical equivalence from the simple top of {lean}`P` to that module, which is
+therefore necessarily simple. -/
 noncomputable def IsIndecomposableModule.quotientJacobsonEquivOfSurjective [IsSemiprimaryRing R]
     (h : IsIndecomposableModule R P) (M : Type w) [AddCommGroup M] [Module R M]
     [IsSemisimpleModule R M] [Nontrivial M] (f : P →ₗ[R] M) (hf : Function.Surjective f) :

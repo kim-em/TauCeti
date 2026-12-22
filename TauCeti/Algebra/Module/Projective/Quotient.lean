@@ -9,21 +9,24 @@ public import Mathlib.LinearAlgebra.Quotient.Basic
 public import Mathlib.LinearAlgebra.Quotient.Defs
 public import Mathlib.RingTheory.Ideal.Maps
 public import TauCeti.Algebra.Module.Projective.Semilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projectivity of a reduction along a surjective ring homomorphism
 
-Let `f : A →+* B` be a surjective ring homomorphism and `I` an ideal of `A` contained in the kernel
-of `f`. If `M` is a projective `A`-module, then its reduction `M ⧸ I • M`, endowed with any
-`B`-module structure through which `A` acts via `f`, is a projective `B`-module.
+Let $`f : A \to B` be a surjective ring homomorphism and $`I` an ideal of $`A` contained in the
+kernel of $`f`. If $`M` is a projective $`A`-module, then its reduction $`M / I \cdot M`, endowed
+with any $`B`-module structure through which $`A` acts via $`f`, is a projective $`B`-module.
 
 No commutativity is assumed. A typical application is reduction of coefficients: a projective
-`ℤ_p[G]`-module reduces modulo `p` to a projective `𝔽_p[G]`-module.
+$`\mathbb{Z}_p[G]`-module reduces modulo $`p` to a projective $`\mathbb{F}_p[G]`-module.
 
 ## Main results
 
-* `RingHom.projective_quotient_smul_top`: the reduction of a projective module along a surjective
-  ring homomorphism is projective.
+* {forward}`RingHom.projective_quotient_smul_top`: the reduction of a projective module along a
+  surjective ring homomorphism is projective.
 -/
 
 public section
@@ -34,10 +37,10 @@ namespace RingHom
 
 variable {A B M : Type*} [Ring A] [Ring B] [AddCommGroup M] [Module A M]
 
-/-- **Reduction along a surjective ring homomorphism preserves projectivity.** Let
-`f : A →+* B` be surjective and `I ≤ ker f`. If `M` is a projective `A`-module, then
-`M ⧸ I • M` is a projective `B`-module for any `B`-module structure through which each `a : A` acts
-as `f a`. -/
+/-- *Reduction along a surjective ring homomorphism preserves projectivity.* Let {lean}`f : A →+* B`
+be surjective and {lean}`I ≤ ker f`. If {lean}`M` is a projective {lean}`A`-module, then
+$`M / I \cdot M` is a projective {lean}`B`-module for any {lean}`B`-module structure through which
+each $`a : A` acts as $`f(a)`. -/
 theorem projective_quotient_smul_top [Module.Projective A M] (f : A →+* B)
     (hf : Function.Surjective f) {I : Ideal A} (hI : I ≤ RingHom.ker f)
     [Module B (M ⧸ I • (⊤ : Submodule A M))]

@@ -7,26 +7,30 @@ module
 
 public import TauCeti.Algebra.Module.GradedModule.Internal
 public import TauCeti.Algebra.DirectSum.Internal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Direct sums of internally graded modules
 
 This file equips an external direct sum of internally graded modules with its canonical internal
-grading.  Its degree-`p` piece is the direct sum of the componentwise degree-`p` pieces, included
+grading.  Its degree-$`p` piece is the direct sum of the componentwise degree-$`p` pieces, included
 in the ambient direct sum, so membership is characterized componentwise. The grading indices
 may be any type; no additive structure on them is needed.
 
 ## Main definitions
 
-* `TauCeti.InternalGrading.directSumPieceInclusion`: the inclusion of homogeneous summands of one
-  fixed degree into the ambient direct sum.
-* `TauCeti.InternalGrading.directSumPiece`: the corresponding homogeneous submodule.
-* `TauCeti.InternalGrading.directSum`: the canonical internal grading on an external direct sum.
+* {forward}`TauCeti.InternalGrading.directSumPieceInclusion`: the inclusion of homogeneous summands
+  of one fixed degree into the ambient direct sum.
+* {forward}`TauCeti.InternalGrading.directSumPiece`: the corresponding homogeneous submodule.
+* {forward}`TauCeti.InternalGrading.directSum`: the canonical internal grading on an external direct
+  sum.
 
 ## References
 
-* Mathlib's `DirectSum` API.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.6.
+* Mathlib's {name}`DirectSum` API.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.6.
 -/
 
 public section
@@ -42,7 +46,7 @@ namespace InternalGrading
 variable {R : Type u} {ι : Type v} {M : ι → Type w} {κ : Type*} [DecidableEq κ]
 variable [Semiring R] [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)]
 
-/-- The canonical inclusion of the direct sum of degree-`p` pieces into the direct sum of the
+/-- The canonical inclusion of the direct sum of degree-{lean}`p` pieces into the direct sum of the
 underlying modules. -/
 def directSumPieceInclusion (G : ∀ i, InternalGrading R (M i) κ) (p : κ) :
     (⨁ i, (G i).piece p) →ₗ[R] ⨁ i, M i :=
@@ -56,11 +60,11 @@ theorem directSumPieceInclusion_apply (G : ∀ i, InternalGrading R (M i) κ) (p
   simpa only [directSumPieceInclusion] using
     (TauCeti.DirectSum.piInclusion_apply (fun i ↦ (G i).piece p) x i)
 
-/-- The degree-`p` piece in the direct sum of a family of internally graded modules. -/
+/-- The degree-{lean}`p` piece in the direct sum of a family of internally graded modules. -/
 def directSumPiece (G : ∀ i, InternalGrading R (M i) κ) (p : κ) : Submodule R (⨁ i, M i) :=
   TauCeti.DirectSum.piSubmodule fun i ↦ (G i).piece p
 
-/-- On a homogeneous summand, `directSumPieceInclusion` is the usual external direct-sum
+/-- On a homogeneous summand, {name}`directSumPieceInclusion` is the usual external direct-sum
 inclusion. -/
 @[simp]
 theorem directSumPieceInclusion_lof (G : ∀ i, InternalGrading R (M i) κ) (p : κ) (i : ι)
@@ -69,13 +73,13 @@ theorem directSumPieceInclusion_lof (G : ∀ i, InternalGrading R (M i) κ) (p :
       DirectSum.lof R ι M i x := by
   exact TauCeti.DirectSum.piInclusion_lof (fun i ↦ (G i).piece p) i x
 
-/-- The linear equivalence from the external direct sum of degree-`p` pieces to its range in the
-ambient direct sum. -/
+/-- The linear equivalence from the external direct sum of degree-{lean}`p` pieces to its range in
+the ambient direct sum. -/
 noncomputable def directSumPieceEquiv (G : ∀ i, InternalGrading R (M i) κ) (p : κ) :
     (⨁ i, (G i).piece p) ≃ₗ[R] directSumPiece G p :=
   TauCeti.DirectSum.piSubmoduleEquiv fun i ↦ (G i).piece p
 
-/-- The underlying element of `directSumPieceEquiv` is the canonical inclusion. -/
+/-- The underlying element of {name}`directSumPieceEquiv` is the canonical inclusion. -/
 @[simp]
 theorem directSumPieceEquiv_apply (G : ∀ i, InternalGrading R (M i) κ) (p : κ)
     (x : ⨁ i, (G i).piece p) :
@@ -83,7 +87,7 @@ theorem directSumPieceEquiv_apply (G : ∀ i, InternalGrading R (M i) κ) (p : �
       directSumPieceInclusion G p x := by
   exact TauCeti.DirectSum.piSubmoduleEquiv_apply (fun i ↦ (G i).piece p) x
 
-/-- The componentwise formula for the inverse of `directSumPieceEquiv`. -/
+/-- The componentwise formula for the inverse of {name}`directSumPieceEquiv`. -/
 @[simp]
 theorem directSumPieceEquiv_symm_apply (G : ∀ i, InternalGrading R (M i) κ) (p : κ)
     (y : directSumPiece G p) (i : ι) :
@@ -198,35 +202,36 @@ theorem isInternal_directSumPiece (G : ∀ i, InternalGrading R (M i) κ) :
   intro p x
   simpa only [LinearEquiv.refl_apply] using directSumRecomposeEquiv_lof G p x
 
-/-- The external direct sum of internally graded modules, with degree-`p` piece the image of the
-direct sum of the degree-`p` pieces. -/
+/-- The external direct sum of internally graded modules, with degree-$`p` piece the image of the
+direct sum of the degree-$`p` pieces. -/
 def directSum (G : ∀ i, InternalGrading R (M i) κ) :
     InternalGrading R (⨁ i, M i) κ where
   piece := directSumPiece G
   isInternal := isInternal_directSumPiece G
 
-/-- Membership in the direct sum of degree-`p` pieces is componentwise. -/
+/-- Membership in the direct sum of degree-{lean}`p` pieces is componentwise. -/
 @[simp]
 theorem mem_directSumPiece_iff (G : ∀ i, InternalGrading R (M i) κ) (p : κ)
     (x : ⨁ i, M i) :
     x ∈ directSumPiece G p ↔ ∀ i, x i ∈ (G i).piece p := by
   exact TauCeti.DirectSum.mem_piSubmodule_iff (fun i ↦ (G i).piece p) x
 
-/-- The homogeneous pieces of `directSum` are the ranges of the canonical degreewise inclusions. -/
+/-- The homogeneous pieces of {name}`directSum` are the ranges of the canonical degreewise
+inclusions. -/
 @[simp]
 theorem directSum_piece (G : ∀ i, InternalGrading R (M i) κ) (p : κ) :
     (directSum G).piece p = directSumPiece G p :=
   by rw [directSum]
 
-/-- The inclusion of a degree-`p` element from one summand belongs to the degree-`p` piece of the
-direct-sum grading. -/
+/-- The inclusion of a degree-{lean}`p` element from one summand belongs to the degree-{lean}`p`
+piece of the direct-sum grading. -/
 theorem lof_mem_directSumPiece (G : ∀ i, InternalGrading R (M i) κ) (p : κ) (i : ι)
     (x : (G i).piece p) [DecidableEq ι] :
     DirectSum.lof R ι M i x ∈ directSumPiece G p := by
   exact TauCeti.DirectSum.lof_mem_piSubmodule (fun i ↦ (G i).piece p) i x
 
-/-- If each component map sends the degree-`p` piece into `ℬ q`, then so does the direct-sum
-universal map on the degree-`p` piece of the direct-sum grading. -/
+/-- If each component map sends the degree-{lean}`p` piece into {lean}`ℬ q`, then so does the
+direct-sum universal map on the degree-{lean}`p` piece of the direct-sum grading. -/
 theorem toModule_mem_of_mem_directSumPiece {S : Type*} [Semiring S] [∀ i, Module S (M i)]
     {N : Type*} [AddCommMonoid N] [Module S N] {σN : Type*} [SetLike σN N]
     [AddSubmonoidClass σN N] [DecidableEq ι] (G : ∀ i, InternalGrading R (M i) κ)

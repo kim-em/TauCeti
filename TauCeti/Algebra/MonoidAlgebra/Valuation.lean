@@ -9,11 +9,13 @@ public import Mathlib.RingTheory.Localization.FractionRing
 public import Mathlib.RingTheory.Valuation.ExtendToLocalization
 public import TauCeti.Algebra.MonoidAlgebra.Grading
 
+set_option doc.verso true
+
 /-!
 # Weight valuations of additive monoid algebras
 
 An additive weight on the exponents gives a valuation by taking the least weight of a
-supported exponent. Its value at zero is `⊤`. Over a domain this valuation extends to
+supported exponent. Its value at zero is $`\top`. Over a domain this valuation extends to
 the fraction field, where the value of a nonzero fraction is the difference of the
 least weights of its numerator and denominator.
 -/

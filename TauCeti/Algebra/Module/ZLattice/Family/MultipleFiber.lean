@@ -12,70 +12,77 @@ public import TauCeti.Algebra.Module.ZLattice.Family.Stabilizer
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 import TauCeti.Geometry.Manifold.Immersion.Basic
 import TauCeti.Geometry.Manifold.Immersion.LocalDiffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The multiple fibre of a cyclic quotient of a family of tori
 
-Let `P : Y → (Λ →ₗ[ℤ] E)` be a family of full lattices with total space `X = (Y × E)/Λ`, and let a
-group `Γ` act on `X` by an affine cocycle `g • [y, v] = R g y v +ᵥ b g y`
-(`TauCeti.torusFamilyAffineMulAction`) lifting an action on `Y`. If `y` is fixed by every element
-of `Γ`, then `Γ` acts on the torus `T_y = E / LinearMap.range (P y)` by affine automorphisms
-(`TauCeti.torusFamilyFiberMulAction`), and the inclusion `T_y → X` of the fibre over `y` is
-equivariant. It therefore induces a map of orbit spaces
+Let $`P` from $`Y` to the $`\mathbb{Z}`-linear maps from $`\Lambda` to $`E` be a family of full
+lattices with total space $`X = (Y \times E)/\Lambda`, and let a group $`\Gamma` act on $`X` by an
+affine cocycle $`g \cdot [y, v] = R(g, y, v) +_v b(g, y)`
+({name}`TauCeti.torusFamilyAffineMulAction`) lifting an action on $`Y`. If $`y` is fixed by every
+element of $`\Gamma`, then $`\Gamma` acts on the torus $`T_y = E / \operatorname{range}(P(y))` by
+affine automorphisms ({name}`TauCeti.torusFamilyFiberMulAction`), and the inclusion $`T_y \to X` of
+the fibre over $`y` is equivariant. It therefore induces a map of orbit spaces
 
-`ι : T_y / Γ → X / Γ`, `[[v]] ↦ [[y, v]]`
+$`\iota : T_y / \Gamma \to X / \Gamma`, $`[[v]] \mapsto [[y, v]]`
 
-(`MulActionHom.orbitRelQuotientMap` applied to `TauCeti.torusFamilyFiberMulActionHom`). This map is
-injective (`TauCeti.orbitRelQuotientMap_torusFamilyFiberMulActionHom_injective`), and its image is
-the image in `X / Γ` of the fibre of `X` over `y`
-(`TauCeti.range_orbitRelQuotientMap_torusFamilyFiberMulActionHom`).
+({name}`MulActionHom.orbitRelQuotientMap` applied to {name}`TauCeti.torusFamilyFiberMulActionHom`).
+This map is injective
+({forward}`TauCeti.orbitRelQuotientMap_torusFamilyFiberMulActionHom_injective`), and its image is
+the image in $`X / \Gamma` of the fibre of $`X` over $`y`
+({forward}`TauCeti.range_orbitRelQuotientMap_torusFamilyFiberMulActionHom`).
 
-Suppose the data are `C^n`, `Γ` acts properly discontinuously on `Y` and freely on `X`. Then `Γ`
-also acts freely, properly discontinuously and by `C^n` maps on `T_y`, so the orbit space
-`T_y / Γ` carries Mathlib's quotient atlas (`TauCeti.torusFamilyFiberQuotientChartedSpace`), for
-which it is a `C^n` manifold modelled on `E` (`TauCeti.isManifold_torusFamilyFiberQuotient`). Over
-`ℝ` or `ℂ`, for a boundaryless finite-dimensional model of `Y` and `n ≥ 1`, the map `ι` is a `C^n`
-embedding into the manifold `X / Γ`
-(`TauCeti.isSmoothEmbedding_orbitRelQuotientMap_torusFamilyFiberMulActionHom`): an immersion
-which is a homeomorphism onto its image, the compact torus quotient `T_y / Γ` being embedded in the
-Hausdorff space `X / Γ`. The model of `T_y / Γ` is `E`, while that of `X / Γ` is
-the product of the model of `Y` with `E`.
+Suppose the data are $`C^n`, $`\Gamma` acts properly discontinuously on $`Y` and freely on $`X`.
+Then $`\Gamma` also acts freely, properly discontinuously and by $`C^n` maps on $`T_y`, so the orbit
+space $`T_y / \Gamma` carries Mathlib's quotient atlas
+({forward}`TauCeti.torusFamilyFiberQuotientChartedSpace`), for which it is a $`C^n` manifold
+modelled on $`E` ({forward}`TauCeti.isManifold_torusFamilyFiberQuotient`). Over $`\mathbb{R}` or
+$`\mathbb{C}`, for a boundaryless finite-dimensional model of $`Y` and $`n \ge 1`, the map $`\iota`
+is a $`C^n` embedding into the manifold $`X / \Gamma`
+({forward}`TauCeti.isSmoothEmbedding_orbitRelQuotientMap_torusFamilyFiberMulActionHom`): an
+immersion which is a homeomorphism onto its image, the compact torus quotient $`T_y / \Gamma` being
+embedded in the Hausdorff space $`X / \Gamma`. The model of $`T_y / \Gamma` is $`E`, while that of
+$`X / \Gamma` is the product of the model of $`Y` with $`E`.
 
 ## The central fibre over a rotated disc
 
-Over the disc `D = TauCeti.rootsOfUnityBall m r`, rotated by the group `C_m` of `m`-th roots of
-unity, the centre `u₀` is fixed by every rotation. For a free affine action of `C_m` on the family
-`X → D` lifting the rotations, the orbit space `Q = X / C_m` is a complex manifold with a
-holomorphic map `p_Q : Q → ℂ` induced by `z ↦ z ^ m`
-(`TauCeti.torusFamilyCyclicQuotientProjection`). Its fibre over `0` is the multiple fibre
-`F = p_Q⁻¹(0)`, and it is the image of `ι : T₀ / C_m → Q`
-(`TauCeti.range_orbitRelQuotientMap_torusFamilyFiberMulActionHom_rootsOfUnityBall`). With the
-embedding theorem above, `ι` is a holomorphic embedding of the compact complex manifold `T₀ / C_m`
-onto `F`, of complex codimension one.
+Over the disc $`D` = {name}`TauCeti.rootsOfUnityBall` of $`m` and $`r`, rotated by the group $`C_m`
+of $`m`-th roots of unity, the centre $`u_0` is fixed by every rotation. For a free affine action of
+$`C_m` on the family $`X \to D` lifting the rotations, the orbit space $`Q = X / C_m` is a complex
+manifold with a holomorphic map $`p_Q : Q \to \mathbb{C}` induced by $`z \mapsto z^m`
+({name}`TauCeti.torusFamilyCyclicQuotientProjection`). Its fibre over $`0` is the multiple fibre
+$`F = p_Q^{-1}(0)`, and it is the image of $`\iota : T_0 / C_m \to Q`
+({forward}`TauCeti.range_orbitRelQuotientMap_torusFamilyFiberMulActionHom_rootsOfUnityBall`). With
+the embedding theorem above, $`\iota` is a holomorphic embedding of the compact complex manifold
+$`T_0 / C_m` onto $`F`, of complex codimension one.
 
-The local equation `t = u ^ m` of `F` in the charts of `Q` is
-`TauCeti.torusFamilyAffineQuotientLift_rootsOfUnityBall_eq_pow`.
+The local equation $`t = u^m` of $`F` in the charts of $`Q` is
+{name}`TauCeti.torusFamilyAffineQuotientLift_rootsOfUnityBall_eq_pow`.
 
 ## Main results
 
-* `TauCeti.orbitRelQuotientMap_torusFamilyFiberMulActionHom_injective`,
-  `TauCeti.range_orbitRelQuotientMap_torusFamilyFiberMulActionHom`: the map `T_y / Γ → X / Γ` is
-  injective, with image the image of the fibre over `y`.
-* `TauCeti.isManifold_torusFamilyFiberQuotient`,
-  `TauCeti.isLocalDiffeomorph_torusFamilyFiberQuotient_mk`: `T_y / Γ` is a `C^n` manifold, and the
-  orbit map `T_y → T_y / Γ` is a `C^n` local diffeomorphism.
-* `TauCeti.isSmoothEmbedding_orbitRelQuotientMap_torusFamilyFiberMulActionHom`: the map
-  `T_y / Γ → X / Γ` is a `C^n` embedding.
-* `TauCeti.torusFamilyMultipleFiberEmbedding`: the bundled embedding of the central fibre over
-  the rotated disc.
-* `TauCeti.range_orbitRelQuotientMap_torusFamilyFiberMulActionHom_rootsOfUnityBall`: over the
-  rotated disc, its image is the fibre over `0` of the map `X / C_m → ℂ` induced by `z ↦ z ^ m`.
+* {forward}`TauCeti.orbitRelQuotientMap_torusFamilyFiberMulActionHom_injective`,
+  {forward}`TauCeti.range_orbitRelQuotientMap_torusFamilyFiberMulActionHom`: the map
+  $`T_y / \Gamma \to X / \Gamma` is injective, with image the image of the fibre over $`y`.
+* {forward}`TauCeti.isManifold_torusFamilyFiberQuotient`,
+  {forward}`TauCeti.isLocalDiffeomorph_torusFamilyFiberQuotient_mk`: $`T_y / \Gamma` is a $`C^n`
+  manifold, and the orbit map $`T_y \to T_y / \Gamma` is a $`C^n` local diffeomorphism.
+* {forward}`TauCeti.isSmoothEmbedding_orbitRelQuotientMap_torusFamilyFiberMulActionHom`: the map
+  $`T_y / \Gamma \to X / \Gamma` is a $`C^n` embedding.
+* {forward}`TauCeti.torusFamilyMultipleFiberEmbedding`: the bundled embedding of the central fibre
+  over the rotated disc.
+* {forward}`TauCeti.range_orbitRelQuotientMap_torusFamilyFiberMulActionHom_rootsOfUnityBall`: over
+  the rotated disc, its image is the fibre over $`0` of the map $`X / C_m \to \mathbb{C}` induced by
+  $`z \mapsto z^m`.
 
 ## References
 
-* W. P. Barth, K. Hulek, C. A. M. Peters, A. Van de Ven, *Compact Complex Surfaces*, second
-  edition, Springer (2004), Chapter V, section *Logarithmic transformations*, for the multiple
-  fibre of the cyclic quotient of a family of tori over a disc and its local equation `t = u ^ m`.
+* W. P. Barth, K. Hulek, C. A. M. Peters, A. Van de Ven, _Compact Complex Surfaces_, second
+  edition, Springer (2004), Chapter V, section _Logarithmic transformations_, for the multiple
+  fibre of the cyclic quotient of a family of tori over a disc and its local equation $`t = u^m`.
 -/
 
 public section
@@ -100,9 +107,10 @@ variable {Y Λ E Γ : Type*} [AddCommGroup Λ] [AddCommGroup E] [Group Γ] [MulA
   (hbmul : ∀ (g h : Γ) (y : Y), b (g * h) y = torusFamilyAffineMap R P ρ hequiv b hb g (b h y))
   {y : Y} (hy : ∀ g : Γ, g • y = y)
 
-/-- **The map of orbit spaces from the fibre over a fixed point is injective.** Two points of the
-fibre over a fixed point `y` lying in one orbit of the affine action on the family lie in one orbit
-of the action on the fibre, so the map `T_y / Γ → X / Γ`, `[[v]] ↦ [[y, v]]`, is injective. -/
+/-- *The map of orbit spaces from the fibre over a fixed point is injective.* Two points of the
+fibre over a fixed point {lean}`y` lying in one orbit of the affine action on the family lie in one
+orbit of the action on the fibre, so the map $`T_y / \Gamma \to X / \Gamma`,
+$`[[v]] \mapsto [[y, v]]`, is injective. -/
 theorem orbitRelQuotientMap_torusFamilyFiberMulActionHom_injective :
     letI := periodAddAction P
     letI := torusFamilyAffineMulAction R hone hmul P ρ hequiv b hb hbmul
@@ -121,9 +129,9 @@ theorem orbitRelQuotientMap_torusFamilyFiberMulActionHom_injective :
   rw [← torusFamilyFiberMap_smul R hone hmul P ρ hequiv b hb hbmul hy] at hg
   exact ⟨g, torusFamilyFiberMap_injective P y hg⟩
 
-/-- **The image of the fibre over a fixed point.** The image of the map
-`T_y / Γ → X / Γ`, `[[v]] ↦ [[y, v]]`, consists of the orbits of the points of the family lying
-over `y`. -/
+/-- *The image of the fibre over a fixed point.* The image of the map
+$`T_y / \Gamma \to X / \Gamma`, $`[[v]] \mapsto [[y, v]]`, consists of the orbits of the points of
+the family lying over {lean}`y`. -/
 theorem range_orbitRelQuotientMap_torusFamilyFiberMulActionHom :
     letI := periodAddAction P
     letI := torusFamilyAffineMulAction R hone hmul P ρ hequiv b hb hbmul
@@ -204,13 +212,13 @@ variable {Y : Type*} [TopologicalSpace Y] {Λ : Type*} [AddCommGroup Λ]
   (hbmul : ∀ (g h : Γ) (y : Y), b (g * h) y = torusFamilyAffineMap R P ρ hequiv b hb g (b h y))
   {y : Y} (hy : ∀ g : Γ, g • y = y)
 
-/-- **The atlas of the orbit space of the fibre over a fixed point.** Let `Γ` act properly
-discontinuously on `Y`, fixing `y`, and freely on the family of tori `X = (Y × E)/Λ` of a
-continuous family of discrete lattices by an affine cocycle with continuous linear-part
-evaluations and translation sections. This is Mathlib's quotient atlas
-`MulAction.instChartedSpaceQuotient` on the orbit space `T_y / Γ` of the action on the torus
-`T_y = E / LinearMap.range (P y)`: its charts are local sections of the orbit map followed by
-charts of `T_y`. It does not depend on the proofs of the hypotheses. -/
+/-- *The atlas of the orbit space of the fibre over a fixed point.* Let {lean}`Γ` act properly
+discontinuously on {lean}`Y`, fixing {lean}`y`, and freely on the family of tori
+$`X = (Y \times E)/\Lambda` of a continuous family of discrete lattices by an affine cocycle with
+continuous linear-part evaluations and translation sections. This is Mathlib's quotient atlas
+{name}`MulAction.instChartedSpaceQuotient` on the orbit space $`T_y / \Gamma` of the action on the
+torus $`T_y = E / \operatorname{range}(P(y))`: its charts are local sections of the orbit map
+followed by charts of $`T_y`. It does not depend on the proofs of the hypotheses. -/
 @[instance_reducible]
 noncomputable def torusFamilyFiberQuotientChartedSpace (hcont : ∀ l, Continuous fun y ↦ P y l)
     (hRc : ∀ g : Γ, Continuous fun p : Y × E ↦ R g p.1 p.2)
@@ -264,9 +272,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {EY : Type*} [NormedAddCo
 omit [T2Space Y] [LocallyCompactSpace Y] [∀ y, IsZLattice ℝ (LinearMap.range (P y))]
   [IsManifold I n Y] [ProperlyDiscontinuousSMul Γ Y] in
 include hR in
-/-- The action on the fibre over a fixed point is by `C^n` maps of the torus `T_y` when the
-linear-part evaluations of the affine action are `C^n`: on representatives, `g` acts by
-`v ↦ R g y v + β` for a representative `β` of its translation part. -/
+/-- The action on the fibre over a fixed point is by $`C^n` maps of the torus $`T_y` when the
+linear-part evaluations of the affine action are $`C^n`: on representatives, $`g` acts by
+$`v \mapsto R g y v + \beta` for a representative $`\beta` of its translation part. -/
 theorem contMDiffConstSMul_torusFamilyFiberMulAction :
     letI := torusFamilyFiberMulAction R hone hmul P ρ hequiv b hb hbmul hy
     ContMDiffConstSMul 𝓘(𝕜, E) n Γ (AddAction.orbitRel.Quotient (LinearMap.range (P y)) E) := by
@@ -279,8 +287,8 @@ theorem contMDiffConstSMul_torusFamilyFiberMulAction :
     torusFamilyFiberLinearPart_mk, ← hβ, comp_apply, Submodule.orbitRelQuotient_mk_add]
 
 omit [IsManifold I n Y] in
-/-- The orbit map `T_y → T_y / Γ` is a `C^n` local diffeomorphism, and `T_y / Γ` is a `C^n`
-manifold. -/
+/-- The orbit map $`T_y \to T_y / \Gamma` is a $`C^n` local diffeomorphism, and $`T_y / \Gamma` is a
+$`C^n` manifold. -/
 private theorem isLocalDiffeomorph_torusFamilyFiberQuotient_mk_and_isManifold :
     letI := periodAddAction P
     letI := torusFamilyChartedSpace (H := H) P (fun l ↦ (hP l).continuous) hinj
@@ -305,11 +313,12 @@ private theorem isLocalDiffeomorph_torusFamilyFiberQuotient_mk_and_isManifold :
   exact ⟨isLocalDiffeomorph_quotientMk, inferInstance⟩
 
 omit [IsManifold I n Y] in
-/-- **The orbit space of the fibre over a fixed point is a manifold.** Let `Γ` act properly
-discontinuously on `Y`, fixing `y`, and freely on the family of tori `X = (Y × E)/Λ` of a `C^n`
-family of full lattices by an affine cocycle with `C^n` linear-part evaluations and translation
-sections. Then the orbit space `T_y / Γ` of the torus `T_y = E / LinearMap.range (P y)` is a `C^n`
-manifold modelled on `E`. Over `ℂ` with holomorphic data and `n = ω`, it is a complex manifold. -/
+/-- *The orbit space of the fibre over a fixed point is a manifold.* Let {lean}`Γ` act properly
+discontinuously on {lean}`Y`, fixing {lean}`y`, and freely on the family of tori
+$`X = (Y \times E)/\Lambda` of a $`C^n` family of full lattices by an affine cocycle with $`C^n`
+linear-part evaluations and translation sections. Then the orbit space $`T_y / \Gamma` of the torus
+$`T_y = E / \operatorname{range}(P(y))` is a $`C^n` manifold modelled on {lean}`E`. Over
+$`\mathbb{C}` with holomorphic data and $`n = \omega`, it is a complex manifold. -/
 theorem isManifold_torusFamilyFiberQuotient :
     letI := periodAddAction P
     letI := torusFamilyChartedSpace (H := H) P (fun l ↦ (hP l).continuous) hinj
@@ -322,9 +331,9 @@ theorem isManifold_torusFamilyFiberQuotient :
     hmul hbmul hR hbc hfree hy).2
 
 omit [IsManifold I n Y] in
-/-- **The orbit map of the fibre over a fixed point is a local diffeomorphism.** Under the
-hypotheses of `TauCeti.isManifold_torusFamilyFiberQuotient`, the orbit map `T_y → T_y / Γ` is a
-`C^n` local diffeomorphism. -/
+/-- *The orbit map of the fibre over a fixed point is a local diffeomorphism.* Under the hypotheses
+of {name}`TauCeti.isManifold_torusFamilyFiberQuotient`, the orbit map $`T_y \to T_y / \Gamma` is a
+$`C^n` local diffeomorphism. -/
 theorem isLocalDiffeomorph_torusFamilyFiberQuotient_mk :
     letI := periodAddAction P
     letI := torusFamilyChartedSpace (H := H) P (fun l ↦ (hP l).continuous) hinj
@@ -336,9 +345,10 @@ theorem isLocalDiffeomorph_torusFamilyFiberQuotient_mk :
   (isLocalDiffeomorph_torusFamilyFiberQuotient_mk_and_isManifold P hinj hP R ρ hequiv b hb hone
     hmul hbmul hR hbc hfree hy).1
 
-/-- **The fibre over a fixed point maps smoothly to the quotient.** Under the hypotheses of
-`TauCeti.isManifold_torusFamilyFiberQuotient`, the map `T_y / Γ → X / Γ`, `[[v]] ↦ [[y, v]]`, is
-`C^n`; over `ℂ` with holomorphic data and `n = ω`, it is holomorphic. -/
+/-- *The fibre over a fixed point maps smoothly to the quotient.* Under the hypotheses of
+{name}`TauCeti.isManifold_torusFamilyFiberQuotient`, the map $`T_y / \Gamma \to X / \Gamma`,
+$`[[v]] \mapsto [[y, v]]`, is $`C^n`; over $`\mathbb{C}` with holomorphic data and $`n = \omega`, it
+is holomorphic. -/
 theorem contMDiff_orbitRelQuotientMap_torusFamilyFiberMulActionHom :
     letI := periodAddAction P
     letI := torusFamilyChartedSpace (H := H) P (fun l ↦ (hP l).continuous) hinj
@@ -398,10 +408,10 @@ variable {𝕜 : Type*} [RCLike 𝕜] {EY : Type*} [NormedAddCommGroup EY] [Norm
     IsCancelSMul Γ (AddAction.orbitRel.Quotient Λ (Y × E)))
   {y : Y} (hy : ∀ g : Γ, g • y = y)
 
-/-- **The fibre over a fixed point immerses into the quotient.** Under the hypotheses of
-`TauCeti.isManifold_torusFamilyFiberQuotient`, over `ℝ` or `ℂ`, for a boundaryless
-finite-dimensional model of `Y` and `n ≥ 1`, the map `T_y / Γ → X / Γ`, `[[v]] ↦ [[y, v]]`, is a
-`C^n` immersion. -/
+/-- *The fibre over a fixed point immerses into the quotient.* Under the hypotheses of
+{name}`TauCeti.isManifold_torusFamilyFiberQuotient`, over $`\mathbb{R}` or $`\mathbb{C}`, for a
+boundaryless finite-dimensional model of {lean}`Y` and $`n \ge 1`, the map
+$`T_y / \Gamma \to X / \Gamma`, $`[[v]] \mapsto [[y, v]]`, is a $`C^n` immersion. -/
 theorem isImmersion_orbitRelQuotientMap_torusFamilyFiberMulActionHom (hn : 1 ≤ n) :
     letI := periodAddAction P
     letI := torusFamilyChartedSpace (H := H) P (fun l ↦ (hP l).continuous) hinj
@@ -440,13 +450,14 @@ theorem isImmersion_orbitRelQuotientMap_torusFamilyFiberMulActionHom (hn : 1 ≤
     (isLocalDiffeomorph_torusFamilyFiberQuotient_mk P hinj hP R ρ hequiv b hb hone hmul hbmul
       hR hbc hfree hy z)).1 (himm.isImmersionAt z)
 
-/-- **The fibre over a fixed point embeds into the quotient.** Under the hypotheses of
-`TauCeti.isManifold_torusFamilyFiberQuotient`, over `ℝ` or `ℂ`, for a boundaryless
-finite-dimensional model of `Y` and `n ≥ 1`, the map `T_y / Γ → X / Γ`, `[[v]] ↦ [[y, v]]`, is a
-`C^n` embedding, with image the orbits of the fibre over `y`
-(`TauCeti.range_orbitRelQuotientMap_torusFamilyFiberMulActionHom`). For a complex family with
-holomorphic data and `n = ω`, it embeds the compact complex manifold `T_y / Γ` holomorphically into
-`X / Γ`. -/
+/-- *The fibre over a fixed point embeds into the quotient.* Under the hypotheses of
+{name}`TauCeti.isManifold_torusFamilyFiberQuotient`, over $`\mathbb{R}` or $`\mathbb{C}`, for a
+boundaryless finite-dimensional model of {lean}`Y` and $`n \ge 1`, the map
+$`T_y / \Gamma \to X / \Gamma`, $`[[v]] \mapsto [[y, v]]`, is a $`C^n` embedding, with image the
+orbits of the fibre over {lean}`y`
+({name}`TauCeti.range_orbitRelQuotientMap_torusFamilyFiberMulActionHom`). For a complex family with
+holomorphic data and $`n = \omega`, it embeds the compact complex manifold $`T_y / \Gamma`
+holomorphically into $`X / \Gamma`. -/
 theorem isSmoothEmbedding_orbitRelQuotientMap_torusFamilyFiberMulActionHom (hn : 1 ≤ n) :
     letI := periodAddAction P
     letI := torusFamilyChartedSpace (H := H) P (fun l ↦ (hP l).continuous) hinj
@@ -505,11 +516,12 @@ variable {m : ℕ} [NeZero m] {r : ℝ} {Λ : Type*} [AddCommGroup Λ] {E : Type
   (hbmul : ∀ (g h : rootsOfUnity m ℂ) (z : rootsOfUnityBall m r),
     b (g * h) z = torusFamilyAffineMap R P ρ hequiv b hb g (b h z))
 
-/-- **The multiple fibre is the quotient of the central torus.** For a family of tori `X → D` over
-the disc and an affine action of the `m`-th roots of unity lifting the rotations, the fibre over
-`0` of the map `p_Q : X / C_m → ℂ` induced by `z ↦ z ^ m` is the image of the map
-`T₀ / C_m → X / C_m`, `[[v]] ↦ [[u₀, v]]`, from the orbit space of the central torus
-`T₀ = E / LinearMap.range (P u₀)` under the action of the rotations, which fix the centre `u₀`. -/
+/-- *The multiple fibre is the quotient of the central torus.* For a family of tori $`X \to D` over
+the disc and an affine action of the {lean}`m`-th roots of unity lifting the rotations, the fibre
+over $`0` of the map $`p_Q : X / C_m \to \mathbb{C}` induced by $`z \mapsto z^m` is the image of the
+map $`T_0 / C_m \to X / C_m`, $`[[v]] \mapsto [[u_0, v]]`, from the orbit space of the central torus
+$`T_0` = {lean}`E ⧸ LinearMap.range (P u₀)` under the action of the rotations, which fix the centre
+{lean}`u₀`. -/
 theorem range_orbitRelQuotientMap_torusFamilyFiberMulActionHom_rootsOfUnityBall
     {u₀ : rootsOfUnityBall m r} (hu₀ : (u₀ : ℂ) = 0) :
     letI := periodAddAction P
@@ -561,7 +573,7 @@ variable (R : rootsOfUnity m ℂ → rootsOfUnityBall m r → E →+ E)
     IsCancelSMul (rootsOfUnity m ℂ) (AddAction.orbitRel.Quotient Λ (rootsOfUnityBall m r × E)))
   {u₀ : rootsOfUnityBall m r} (hu₀ : (u₀ : ℂ) = 0) (hn : 1 ≤ n)
 
-/-- The `C^n` embedding of the reduced multiple fibre, presented as the quotient of the
+/-- The $`C^n` embedding of the reduced multiple fibre, presented as the quotient of the
 central torus, into the cyclic quotient of the family. -/
 noncomputable def torusFamilyMultipleFiberEmbedding :
     letI := periodAddAction P

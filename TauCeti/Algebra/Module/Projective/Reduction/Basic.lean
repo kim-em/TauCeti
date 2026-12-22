@@ -19,6 +19,9 @@ import TauCeti.LinearAlgebra.Submodule.Quotient
 import TauCeti.RingTheory.Jacobson.Basic
 import TauCeti.RingTheory.Jacobson.Semiprimary
 import TauCeti.RingTheory.Semisimple.Multiplicity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective modules are determined by a radical quotient
@@ -35,33 +38,34 @@ module of the same rank shows that a finitely generated projective module whose 
 is itself free; the same holds for base changes along a quotient map with kernel in the Jacobson
 radical.
 
-When the radical quotient `R ⧸ J` of the ring is finite, as for a finite ring or for the group
-algebra of a finite group over `ℤ_p`, the radical quotient `P ⧸ J • P` of a finitely generated
-module is semisimple and is determined by its composition factors. These are counted by the
-numbers of maps from `P` to the simple modules, `#Hom(P, S) = #End(S) ^ [P ⧸ J • P : S]`, so a
-finitely generated projective module is determined by the numbers `#Hom(P, S)`. This is the form in
-which a computation of such counts, for instance through characters, identifies a projective
+When the radical quotient $`R / J` of the ring is finite, as for a finite ring or for the group
+algebra of a finite group over $`\mathbb{Z}_p`, the radical quotient $`P / J \cdot P` of a finitely
+generated module is semisimple and is determined by its composition factors. These are counted by
+the numbers of maps from $`P` to the simple modules,
+$`\#\operatorname{Hom}(P, S) = \#\operatorname{End}(S)^{[P / J \cdot P : S]}`, so a finitely
+generated projective module is determined by the numbers $`\#\operatorname{Hom}(P, S)`. This is the
+form in which a computation of such counts, for instance through characters, identifies a projective
 module.
 
 ## Main results
 
-* `Ideal.nonempty_linearEquiv_of_quotient_smul_top`: two projective modules with coatomic
+* {forward}`Ideal.nonempty_linearEquiv_of_quotient_smul_top`: two projective modules with coatomic
   submodule lattices (e.g. finitely generated ones) and isomorphic quotients by an ideal in the
   Jacobson radical are isomorphic.
-* `Module.free_of_free_tensorProduct_of_ker_le_jacobson`: a finitely generated projective module
-  whose reduction modulo an ideal in the Jacobson radical is free is free.
-* `Module.free_tensorProduct_of_ker_le_jacobson`: the base change of a finitely generated
-  projective module to `C` is free when its base change to a quotient of `C` by an ideal in the
+* {forward}`Module.free_of_free_tensorProduct_of_ker_le_jacobson`: a finitely generated projective
+  module whose reduction modulo an ideal in the Jacobson radical is free is free.
+* {forward}`Module.free_tensorProduct_of_ker_le_jacobson`: the base change of a finitely generated
+  projective module to $`C` is free when its base change to a quotient of $`C` by an ideal in the
   Jacobson radical is.
-* `TauCeti.finite_quotient_jacobson_smul_top`: over a ring with finite radical quotient, the
-  radical quotient of a finitely generated module is finite.
-* `TauCeti.nonempty_linearEquiv_of_projective_of_natCard_linearMap_eq`: over a ring with finite
-  radical quotient, two finitely generated projective modules with equally many maps to every
+* {forward}`TauCeti.finite_quotient_jacobson_smul_top`: over a ring with finite radical quotient,
+  the radical quotient of a finitely generated module is finite.
+* {forward}`TauCeti.nonempty_linearEquiv_of_projective_of_natCard_linearMap_eq`: over a ring with
+  finite radical quotient, two finitely generated projective modules with equally many maps to every
   simple module are isomorphic.
 
 ## References
 
-See T. Y. Lam, *A First Course in Noncommutative Rings*, Section 24, for projective covers over
+See T. Y. Lam, _A First Course in Noncommutative Rings_, Section 24, for projective covers over
 semiperfect rings and their uniqueness.
 -/
 
@@ -77,10 +81,10 @@ variable {R : Type u} [Ring R] (I : Ideal R) (M : Type v) (N : Type w)
   [AddCommGroup M] [Module R M] [IsCoatomic (Submodule R M)] [Module.Projective R M]
   [AddCommGroup N] [Module R N] [IsCoatomic (Submodule R N)] [Module.Projective R N]
 
-/-- **Projectives are determined by a radical quotient.** If `I` lies in the Jacobson radical of
-`R`, then an `R`-linear equivalence between `M / IM` and `N / IN` implies that the projective
-modules `M` and `N` are `R`-linearly equivalent, provided their submodule lattices are coatomic
-(as is the case for finitely generated modules).
+/-- *Projectives are determined by a radical quotient.* If {lean}`I` lies in the Jacobson radical of
+{lean}`R`, then an {lean}`R`-linear equivalence between $`M / IM` and $`N / IN` implies that the
+projective modules {lean}`M` and {lean}`N` are {lean}`R`-linearly equivalent, provided their
+submodule lattices are coatomic (as is the case for finitely generated modules).
 
 Only existence of the resulting equivalence is asserted: both quotient maps are projective covers
 of the same reduced module, so uniqueness of projective covers identifies their sources. -/
@@ -107,9 +111,9 @@ namespace Module
 
 open TensorProduct
 
-/-- **Freeness lifts along a radical quotient.** Let `S` be a quotient of a commutative ring `R` by
-an ideal in the Jacobson radical. A finitely generated projective `R`-module `P` whose reduction
-`S ⊗[R] P` is free over `S` is free over `R`. -/
+/-- *Freeness lifts along a radical quotient.* Let {lean}`S` be a quotient of a commutative ring
+{lean}`R` by an ideal in the Jacobson radical. A finitely generated projective {lean}`R`-module
+{lean}`P` whose reduction $`S \otimes_{R} P` is free over {lean}`S` is free over {lean}`R`. -/
 theorem free_of_free_tensorProduct_of_ker_le_jacobson {R S P : Type*} [CommRing R] [CommRing S]
     [Algebra R S] [AddCommGroup P] [Module R P] [Module.Finite R P] [Module.Projective R P]
     (hS : Function.Surjective (algebraMap R S))
@@ -143,10 +147,10 @@ theorem free_of_free_tensorProduct_of_ker_le_jacobson {R S P : Type*} [CommRing 
     ⟨eP ≪≫ₗ f.restrictScalars R ≪≫ₗ eQ.symm⟩
   exact Module.Free.of_equiv g.symm
 
-/-- **Freeness of a base change lifts along a radical quotient.** Let `C → S` be a surjection of
-commutative `B`-algebras whose kernel lies in the Jacobson radical of `C`. If `P` is a finitely
-generated projective `B`-module whose base change `S ⊗[B] P` is free over `S`, then its base change
-`C ⊗[B] P` is free over `C`. -/
+/-- *Freeness of a base change lifts along a radical quotient.* Let $`C \to S` be a surjection of
+commutative {lean}`B`-algebras whose kernel lies in the Jacobson radical of {lean}`C`. If {lean}`P`
+is a finitely generated projective {lean}`B`-module whose base change $`S \otimes_{B} P` is free
+over {lean}`S`, then its base change $`C \otimes_{B} P` is free over {lean}`C`. -/
 theorem free_tensorProduct_of_ker_le_jacobson {B C S P : Type*} [CommRing B] [CommRing C]
     [CommRing S] [Algebra B C] [Algebra C S] [Algebra B S] [IsScalarTower B C S] [AddCommGroup P]
     [Module B P] [Module.Finite B P] [Module.Projective B P]
@@ -165,9 +169,9 @@ universe u v w
 
 variable {R : Type u} [Ring R]
 
-/-- **The radical quotient of a finitely generated module is finite** over a ring `R` whose radical
-quotient `R ⧸ J` is finite. It is a finitely generated module over the semisimple ring `R ⧸ J`,
-hence a finite product of simple modules, and simple modules are quotients of `R ⧸ J`. -/
+/-- *The radical quotient of a finitely generated module is finite* over a ring {lean}`R` whose
+radical quotient $`R / J` is finite. It is a finitely generated module over the semisimple ring
+$`R / J`, hence a finite product of simple modules, and simple modules are quotients of $`R / J`. -/
 theorem finite_quotient_jacobson_smul_top [Finite (R ⧸ Ring.jacobson R)] (M : Type v)
     [AddCommGroup M] [Module R M] [Module.Finite R M] :
     Finite (M ⧸ Ring.jacobson R • (⊤ : Submodule R M)) := by
@@ -182,15 +186,16 @@ theorem finite_quotient_jacobson_smul_top [Finite (R ⧸ Ring.jacobson R)] (M : 
     IsSimpleModule.finite_of_finite_quotient_jacobson (R := R) (R ⧸ m i)
   exact Finite.of_equiv _ e.symm.toEquiv
 
-/-- **Projectives are determined by their maps to simple modules**, over a ring `R` whose radical
-quotient `R ⧸ J` is finite (a finite ring, or the group algebra of a finite group over `ℤ_p`).
-Two finitely generated projective `R`-modules `P` and `Q` are isomorphic as soon as, for every
-simple module `S`, there are as many `R`-linear maps `P → S` as `Q → S`.
+/-- *Projectives are determined by their maps to simple modules*, over a ring {lean}`R` whose
+radical quotient $`R / J` is finite (a finite ring, or the group algebra of a finite group over
+$`\mathbb{Z}_p`). Two finitely generated projective {lean}`R`-modules {lean}`P` and {lean}`Q` are
+isomorphic as soon as, for every simple module $`S`, there are as many {lean}`R`-linear maps
+$`P \to S` as $`Q \to S`.
 
-The number of maps `P → S` is `#End_R(S) ^ [P ⧸ J • P : S]`, and `End_R(S)` is a finite ring with
-at least two elements, so the hypothesis says that the semisimple radical quotients of `P` and `Q`
-have the same composition factors. They are then isomorphic, and projective covers lift the
-isomorphism to `P ≃ Q`. -/
+The number of maps $`P \to S` is $`\#\operatorname{End}_R(S)^{[P / J \cdot P : S]}`, and
+$`\operatorname{End}_R(S)` is a finite ring with at least two elements, so the hypothesis says that
+the semisimple radical quotients of {lean}`P` and {lean}`Q` have the same composition factors. They
+are then isomorphic, and projective covers lift the isomorphism to $`P \simeq Q`. -/
 theorem nonempty_linearEquiv_of_projective_of_natCard_linearMap_eq
     [Finite (R ⧸ Ring.jacobson R)] (P : Type v) (Q : Type w)
     [AddCommGroup P] [Module R P] [Module.Finite R P] [Module.Projective R P]

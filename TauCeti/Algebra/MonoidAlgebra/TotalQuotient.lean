@@ -17,37 +17,41 @@ public import TauCeti.Algebra.MonoidAlgebra.Reduced
 public import TauCeti.Algebra.Regular.NatCast
 public import TauCeti.RingTheory.Localization.Reduced
 public import TauCeti.RingTheory.Localization.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Total quotient rings of monoid algebras
 
-For a finite commutative monoid `M` and a coefficient ring `R` with Artinian total quotient
-ring `K`, `K[M]` is the total quotient ring of `R[M]`. In particular, rationalizing the coefficients
-computes the total quotient ring of an integral finite abelian group ring. The group ring
-need not be a domain: all its nonzerodivisors become units after rationalization.
+For a finite commutative monoid $`M` and a coefficient ring $`R` with Artinian total quotient ring
+$`K`, $`K[M]` is the total quotient ring of $`R[M]`. In particular, rationalizing the coefficients
+computes the total quotient ring of an integral finite abelian group ring. The group ring need not
+be a domain: all its nonzerodivisors become units after rationalization.
 
-For a finite abelian group whose order is nonzero in the coefficient fraction field, the
-total quotient ring is a finite product of finite-dimensional field extensions of that field.
-The components are the quotients by the maximal ideals of the coefficient-field group algebra.
-The decomposition respects coefficient scalars. In characteristic zero, all component fields
-have characteristic zero; the general `charZero_of_injective_algebraMap` theorem can be
+For a finite abelian group whose order is nonzero in the coefficient fraction field, the total
+quotient ring is a finite product of finite-dimensional field extensions of that field. The
+components are the quotients by the maximal ideals of the coefficient-field group algebra. The
+decomposition respects coefficient scalars. In characteristic zero, all component fields have
+characteristic zero; the general
+{name (scope := "Mathlib.Algebra.CharP.Algebra")}`charZero_of_injective_algebraMap` theorem can be
 used to equip them with this instance.
 
-For a finitely generated, possibly infinite, commutative group `G` and a formally real Noetherian
-coefficient ring `R`, such as `ℤ` or `ℚ`, the group ring `R[G]` is reduced and Noetherian, so its
-total quotient ring is Artinian. It is therefore again a finite product of fields, namely its
-residue fields at its maximal ideals, and these have characteristic zero
-(`MonoidAlgebra.exists_ringEquiv_pi_field_of_isFractionRing`). Torsion in `G` is allowed, and no
-splitting of `G` into free and torsion parts is chosen.
+For a finitely generated, possibly infinite, commutative group $`G` and a formally real Noetherian
+coefficient ring $`R`, such as $`\mathbb{Z}` or $`\mathbb{Q}`, the group ring $`R[G]` is reduced and
+Noetherian, so its total quotient ring is Artinian. It is therefore again a finite product of
+fields, namely its residue fields at its maximal ideals, and these have characteristic zero
+({forward}`MonoidAlgebra.exists_ringEquiv_pi_field_of_isFractionRing`). Torsion in $`G` is allowed,
+and no splitting of $`G` into free and torsion parts is chosen.
 
-The algebra structure on coefficient extension is Mathlib's scoped `AlgebraMonoidAlgebra`
+The algebra structure on coefficient extension is Mathlib's scoped AlgebraMonoidAlgebra
 structure. No field structure on the group ring is assumed.
 
 ## References
 
-* V. Turaev, *Introduction to Combinatorial Torsions*, Chapter I, for total quotient
+* V. Turaev, _Introduction to Combinatorial Torsions_, Chapter I, for total quotient
   coefficients of abelian group rings.
-* D. S. Passman, *The Algebraic Structure of Group Rings*, Wiley, 1977, for reducedness of
+* D. S. Passman, _The Algebraic Structure of Group Rings_, Wiley, 1977, for reducedness of
   commutative group rings in characteristic zero.
 -/
 
@@ -193,8 +197,8 @@ variable (R : Type u) (H : Type v) (K : Type w) [CommRing R] [IsFormallyReal R] 
   [CommRing K] [Algebra (AddMonoidAlgebra R H) K] [IsFractionRing (AddMonoidAlgebra R H) K]
 
 /-- The total quotient ring of the group ring of a finitely generated commutative additive group
-over a formally real Noetherian ring, such as `ℤ[H]` for a finitely generated abelian group `H`,
-is a finite product of fields of characteristic zero. -/
+over a formally real Noetherian ring, such as $`\mathbb{Z}[H]` for a finitely generated abelian
+group {lean}`H`, is a finite product of fields of characteristic zero. -/
 theorem AddMonoidAlgebra.exists_ringEquiv_pi_field_of_isFractionRing [IsNoetherianRing R]
     [AddGroup.FG H] :
     ∃ (ι : Type w) (_ : Finite ι) (F : ι → Type w) (_ : ∀ i, Field (F i)),

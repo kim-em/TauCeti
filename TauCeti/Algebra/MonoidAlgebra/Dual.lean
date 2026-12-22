@@ -9,14 +9,18 @@ public import Mathlib.Algebra.MonoidAlgebra.Basic
 public import Mathlib.LinearAlgebra.Quotient.Basic
 public import Mathlib.LinearAlgebra.Dual.Defs
 public import TauCeti.Algebra.MonoidAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duality over a finite group algebra
 
-For a finite group `G` and a commutative semiring `R`, the group algebra `R[G]` is a symmetric
-Frobenius algebra. Taking the coefficient at the identity identifies the `R[G]`-linear dual
-`Hom_{R[G]}(M, R[G])` with the `R`-linear dual `Hom_R(M, R)`. The action on the latter is the
-contragredient action: `op a` sends `ψ` to the functional `m ↦ ψ(a • m)`.
+For a finite group $`G` and a commutative semiring $`R`, the group algebra $`R[G]` is a symmetric
+Frobenius algebra. Taking the coefficient at the identity identifies the $`R[G]`-linear dual
+$`\operatorname{Hom}_{R[G]}(M, R[G])` with the $`R`-linear dual $`\operatorname{Hom}_R(M, R)`. The
+action on the latter is the contragredient action: $`\operatorname{op} a` sends $`\psi` to the
+functional $`m \mapsto \psi(a \cdot m)`.
 
 This file constructs that equivalence explicitly and proves its naturality under precomposition.
 The range statement is the bridge used to express an Auslander--Reiten transpose through an
@@ -26,23 +30,23 @@ coefficients; over a commutative ring, the corresponding quotient comparison is 
 
 ## Main definitions
 
-* `TauCeti.MonoidAlgebra.dualLinearEquiv`: the coefficient-at-one equivalence between the two
-  duals.
-* `LinearMap.contragredientDualMap`: precomposition on base-ring duals, equipped with
+* {forward}`TauCeti.MonoidAlgebra.dualLinearEquiv`: the coefficient-at-one equivalence between the
+  two duals.
+* {forward}`LinearMap.contragredientDualMap`: precomposition on base-ring duals, equipped with
   the contragredient monoid-algebra action.
-* `LinearMap.quotientRangeContragredientDualMapEquiv`: the cokernel of contragredient
+* {forward}`LinearMap.quotientRangeContragredientDualMapEquiv`: the cokernel of contragredient
   precomposition is base-ring linearly equivalent to the cokernel of the base-ring dual map.
 
 ## Main results
 
-* `LinearMap.contragredientDualMap_eq_dualMap`: contragredient precomposition is the
+* {forward}`LinearMap.contragredientDualMap_eq_dualMap`: contragredient precomposition is the
   base-ring dual map.
-* `LinearMap.map_range_lcomp_dualLinearEquiv`: the duality carries the range of
+* {forward}`LinearMap.map_range_lcomp_dualLinearEquiv`: the duality carries the range of
   group-algebra precomposition to the range of contragredient base-ring precomposition.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Grundlehren 323,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Grundlehren 323,
   Springer (2008), (5.6.9).
 -/
 
@@ -153,8 +157,9 @@ theorem LinearMap.contragredientDualMap_eq_dualMap (f : M →ₗ[MonoidAlgebra R
   ext ψ m
   simp
 
-/-- The functionals on `M` that extend along `f`, described as the range of contragredient dual
-precomposition and as the range of the base-ring dual map, agree as base-ring submodules. -/
+/-- The functionals on {lean}`M` that extend along {lean}`f`, described as the range of
+contragredient dual precomposition and as the range of the base-ring dual map, agree as base-ring
+submodules. -/
 theorem LinearMap.restrictScalars_range_contragredientDualMap
     (f : M →ₗ[MonoidAlgebra R G] N) :
     (LinearMap.range (contragredientDualMap f)).restrictScalars R =
@@ -171,15 +176,15 @@ variable {R G M N : Type*} [CommRing R] [Monoid G]
   [AddCommMonoid N] [Module (MonoidAlgebra R G) N] [Module R N]
   [IsScalarTower R (MonoidAlgebra R G) N]
 
-/-- The quotients of `Hom_R(M, R)` by the range of contragredient dual precomposition and by the
-range of the base-ring dual map agree as base-ring modules. -/
+/-- The quotients of $`\operatorname{Hom}_R(M, R)` by the range of contragredient dual
+precomposition and by the range of the base-ring dual map agree as base-ring modules. -/
 def LinearMap.quotientRangeContragredientDualMapEquiv (f : M →ₗ[MonoidAlgebra R G] N) :
     (Module.Dual R M ⧸ LinearMap.range (contragredientDualMap f)) ≃ₗ[R]
       (Module.Dual R M ⧸ LinearMap.range (f.restrictScalars R).dualMap) :=
   (Submodule.Quotient.restrictScalarsEquiv R _).symm.trans <|
     Submodule.quotEquivOfEq _ _ (restrictScalars_range_contragredientDualMap f)
 
-/-- `LinearMap.quotientRangeContragredientDualMapEquiv` sends the class of a
+/-- {name}`LinearMap.quotientRangeContragredientDualMapEquiv` sends the class of a
 functional to its class. -/
 @[simp]
 theorem LinearMap.quotientRangeContragredientDualMapEquiv_mk (f : M →ₗ[MonoidAlgebra R G] N)
@@ -283,7 +288,7 @@ variable {N : Type*} [AddCommMonoid N] [Module (MonoidAlgebra R G) N] [Module R 
   [IsScalarTower R (MonoidAlgebra R G) N]
 
 /-- Group-algebra precomposition becomes contragredient base-ring precomposition under
-`dualLinearEquiv`. -/
+{name}`dualLinearEquiv`. -/
 theorem LinearMap.dualLinearEquiv_comp_lcomp (f : M →ₗ[MonoidAlgebra R G] N) :
     (dualLinearEquiv (G := G) (M := M)).toLinearMap.comp
         (f.lcomp (MonoidAlgebra R G)ᵐᵒᵖ (MonoidAlgebra R G)) =

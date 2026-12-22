@@ -10,28 +10,35 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Quadratic
 public import TauCeti.LinearAlgebra.IntegralLattice.PosDef.Covolume
 public import TauCeti.LinearAlgebra.IntegralLattice.Rationalization
 public import TauCeti.RingTheory.TensorProduct.IsBaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rational model of an integral lattice in a real inner product space
 
-Let `L` be a full integral lattice in a finite-dimensional real inner product space `E`. Its inner
-product is an integer-valued symmetric form `ZLattice.IsIntegral.integralForm` on `L`, and
-`TauCeti.IntegralLattice.ofIntegralForm` rationalizes it to an integral lattice in the rational
-vector space `ℚ ⊗[ℤ] L`. This is the *rational model* `ZLattice.ratModel` of `L`: an integral
-lattice in the sense of `TauCeti.IntegralLattice`, whose carrier is the image `1 ⊗ L` of `L`.
+Let $`L` be a full integral lattice in a finite-dimensional real inner product space $`E`. Its inner
+product is an integer-valued symmetric form {name}`ZLattice.IsIntegral.integralForm` on $`L`, and
+{name}`TauCeti.IntegralLattice.ofIntegralForm` rationalizes it to an integral lattice in the
+rational vector space $`\mathbb{Q} \otimes_{\mathbb{Z}} L`. This is the _rational model_
+{forward}`ZLattice.ratModel` of $`L`: an integral lattice in the sense of
+{name}`TauCeti.IntegralLattice`, whose carrier is the image $`1 \otimes L` of $`L`.
 
-The map `ZLattice.ratModelMap L : ℚ ⊗[ℤ] L → E`, `q ⊗ x ↦ q • x`, is injective, carries the
-rational form to the inner product of `E`, and carries the carrier of the rational model exactly
-onto `L`. Consequently the rational model is positive definite and nondegenerate, it has the rank
-of `L`, it is even exactly when `L` is, and it is unimodular exactly when `L` is; its determinant
-and its discriminant are both the determinant `ZLattice.det L = covolume L ^ 2` of `L`.
+The map $`\operatorname{ratModelMap}(L) : \mathbb{Q} \otimes_{\mathbb{Z}} L \to E`,
+$`q \otimes x \mapsto q \cdot x`, is injective, carries the rational form to the inner product of
+$`E`, and carries the carrier of the rational model exactly onto $`L`. Consequently the rational
+model is positive definite and nondegenerate, it has the rank of $`L`, it is even exactly when $`L`
+is, and it is unimodular exactly when $`L` is; its determinant and its discriminant are both the
+determinant {name}`ZLattice.det` $`L = \operatorname{covolume}(L)^2` of $`L`.
 
-The bridge extends to duals. The map `ratModelMap` carries the dual carrier of the rational model
-onto the dual lattice `L^∨` (`ZLattice.mem_ratModel_dualCarrier_iff`; surjectivity uses that `L` has
-finite index in `L^∨`), which identifies the two duals (`ZLattice.ratModelDualEquiv`) and the two
-discriminant groups (`ZLattice.ratModelDiscriminantGroupEquiv`). Under this identification the
-discriminant pairing of the rational model is the inner product `⟪x, y⟫` of `x, y ∈ L^∨` modulo `ℤ`,
-and, for even `L`, its discriminant quadratic map is the half-norm `‖x‖² / 2` modulo `ℤ`.
+The bridge extends to duals. The map {forward (full := ZLattice.ratModelMap)}`ratModelMap` carries
+the dual carrier of the rational model onto the dual lattice $`L^\vee`
+({forward}`ZLattice.mem_ratModel_dualCarrier_iff`; surjectivity uses that $`L` has finite index in
+$`L^\vee`), which identifies the two duals ({forward}`ZLattice.ratModelDualEquiv`) and the two
+discriminant groups ({forward}`ZLattice.ratModelDiscriminantGroupEquiv`). Under this identification
+the discriminant pairing of the rational model is the inner product $`\langle x, y \rangle` of
+$`x, y \in L^\vee` modulo $`\mathbb{Z}`, and, for even $`L`, its discriminant quadratic map is the
+half-norm $`\|x\|^2 / 2` modulo $`\mathbb{Z}`.
 
 These comparisons let the arithmetic theory of rational integral lattices (discriminant forms,
 isometry classes, genus invariants) be applied to lattices in Euclidean space, such as those
@@ -39,44 +46,50 @@ whose theta series are studied analytically.
 
 ## Main definitions
 
-* `ZLattice.ratModelMap L`: the map `ℚ ⊗[ℤ] L → E`, `q ⊗ x ↦ q • x`.
-* `ZLattice.ratModel hL`: the rational model of an integral full lattice `L`.
-* `ZLattice.ratModelCarrierEquiv hL`: the identification of `L` with the carrier of its rational
-  model.
-* `ZLattice.ratModelDualEquiv hL`: the identification of `L^∨` with the dual carrier of the
+* {forward}`ZLattice.ratModelMap` $`L`: the map $`\mathbb{Q} \otimes_{\mathbb{Z}} L \to E`,
+  $`q \otimes x \mapsto q \cdot x`.
+* {forward}`ZLattice.ratModel` $`hL`: the rational model of an integral full lattice $`L`.
+* {forward}`ZLattice.ratModelCarrierEquiv` $`hL`: the identification of $`L` with the carrier of its
   rational model.
-* `ZLattice.ratModelDiscriminantGroupEquiv hL`: the identification of the discriminant group
-  `L^∨ ⧸ L` with the discriminant group of the rational model.
+* {forward}`ZLattice.ratModelDualEquiv` $`hL`: the identification of $`L^\vee` with the dual carrier
+  of the rational model.
+* {forward}`ZLattice.ratModelDiscriminantGroupEquiv` $`hL`: the identification of the discriminant
+  group $`L^\vee / L` with the discriminant group of the rational model.
 
 ## Main results
 
-* `ZLattice.ratModelMap_injective`: the map `ℚ ⊗[ℤ] L → E` is injective.
-* `ZLattice.ratModel_form_cast`: the rational form is the inner product of `E`.
-* `ZLattice.mem_ratModel_carrier_iff`: the carrier of the rational model is the preimage of
-  `L`.
-* `ZLattice.isPosDef_ratModel`, `ZLattice.instIsNondegenerateRatModel`: the rational model is
-  positive definite and nondegenerate.
-* `ZLattice.finrank_ratModel`, `ZLattice.isEven_ratModel_iff`,
-  `ZLattice.isUnimodular_ratModel_iff`: rank, evenness and unimodularity agree.
-* `ZLattice.determinant_ratModel`, `ZLattice.discriminant_ratModel`,
-  `ZLattice.IsIntegral.determinant_ratModel_eq_card_discriminantGroup`: the determinant and the
-  discriminant of the rational model are `ZLattice.det L = |L^∨ ⧸ L|`.
-* `ZLattice.mem_ratModel_dualCarrier_iff`, `ZLattice.exists_ratModelMap_eq_of_mem_dual`: the dual
-  carrier of the rational model is the preimage of `L^∨`, and `ratModelMap` maps it onto `L^∨`.
-* `ZLattice.discriminantPairing_ratModelDiscriminantGroupEquiv_mk_eq_coe_iff`,
-  `ZLattice.discriminantQuadraticMap_ratModelDiscriminantGroupEquiv_mk_eq_coe_iff`: the
-  discriminant pairing and quadratic map of the rational model are `⟪x, y⟫` and `‖x‖² / 2`
-  modulo `ℤ`, computed on representatives in `L^∨`.
+* {forward}`ZLattice.ratModelMap_injective`: the map $`\mathbb{Q} \otimes_{\mathbb{Z}} L \to E` is
+  injective.
+* {forward}`ZLattice.ratModel_form_cast`: the rational form is the inner product of $`E`.
+* {forward}`ZLattice.mem_ratModel_carrier_iff`: the carrier of the rational model is the preimage of
+  $`L`.
+* {forward}`ZLattice.isPosDef_ratModel`, {forward}`ZLattice.instIsNondegenerateRatModel`: the
+  rational model is positive definite and nondegenerate.
+* {forward}`ZLattice.finrank_ratModel`, {forward}`ZLattice.isEven_ratModel_iff`,
+  {forward}`ZLattice.isUnimodular_ratModel_iff`: rank, evenness and unimodularity agree.
+* {forward}`ZLattice.determinant_ratModel`, {forward}`ZLattice.discriminant_ratModel`,
+  {forward}`ZLattice.IsIntegral.determinant_ratModel_eq_card_discriminantGroup`: the determinant and
+  the discriminant of the rational model are {name}`ZLattice.det` $`L = |L^\vee / L|`.
+* {forward}`ZLattice.mem_ratModel_dualCarrier_iff`,
+  {forward}`ZLattice.exists_ratModelMap_eq_of_mem_dual`: the dual carrier of the rational model is
+  the preimage of $`L^\vee`, and {forward (full := ZLattice.ratModelMap)}`ratModelMap` maps it onto
+  $`L^\vee`.
+* {forward}`ZLattice.discriminantPairing_ratModelDiscriminantGroupEquiv_mk_eq_coe_iff`,
+  {forward}`ZLattice.discriminantQuadraticMap_ratModelDiscriminantGroupEquiv_mk_eq_coe_iff`: the
+  discriminant pairing and quadratic map of the rational model are $`\langle x, y \rangle` and
+  $`\|x\|^2 / 2` modulo $`\mathbb{Z}`, computed on representatives in $`L^\vee`.
 
 ## Implementation notes
 
-The space `E` carries no `ℚ`-module structure of its own, so `ratModelMap` is stated as a
-`ℤ`-linear map. Inside this file the `ℚ`-module structure restricted from `ℝ` is a local instance,
-used to build `ratModelMap` from `LinearMap.liftBaseChange` and to prove it injective.
+The space $`E` carries no $`\mathbb{Q}`-module structure of its own, so
+{forward (full := ZLattice.ratModelMap)}`ratModelMap` is stated as a $`\mathbb{Z}`-linear map.
+Inside this file the $`\mathbb{Q}`-module structure restricted from $`\mathbb{R}` is a local
+instance, used to build {forward (full := ZLattice.ratModelMap)}`ratModelMap` from
+{name}`LinearMap.liftBaseChange` and to prove it injective.
 
 ## References
 
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 * @sqrt-of-2, [Tau Ceti PR #20950](https://github.com/TauCetiProject/TauCeti/pull/20950), an
   earlier formalization of this rational model whose approach is adapted here.
 -/
@@ -90,33 +103,35 @@ namespace ZLattice
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- Rational scalars act on `E` through their embedding into the real scalars. -/
+/-- Rational scalars act on {lean}`E` through their embedding into the real scalars. -/
 noncomputable local instance moduleRat : Module ℚ E := Module.compHom E (algebraMap ℚ ℝ)
 
 /-- The restricted rational action is compatible with the real action. -/
 local instance isScalarTower_rat_real : IsScalarTower ℚ ℝ E :=
   ⟨fun q r x ↦ mul_smul (q : ℝ) r x⟩
 
-/-- The canonical map `ℚ ⊗[ℤ] L → E`, `q ⊗ x ↦ q • x`, from the scalar extension of a lattice to
-its ambient real space. -/
+/-- The canonical map $`\mathbb{Q} \otimes_{\mathbb{Z}} L \to E`, $`q \otimes x \mapsto q \cdot x`,
+from the scalar extension of a lattice to its ambient real space. -/
 noncomputable def ratModelMap (L : Submodule ℤ E) : ℚ ⊗[ℤ] L →ₗ[ℤ] E :=
   (L.subtype.liftBaseChange ℚ).restrictScalars ℤ
 
-/-- The map `ratModelMap L` sends a pure tensor `q ⊗ x` to the real multiple `q • x`. -/
+/-- The map {lean}`ratModelMap L` sends a pure tensor $`q \otimes x` to the real multiple
+$`q \cdot x`. -/
 @[simp]
 theorem ratModelMap_tmul (L : Submodule ℤ E) (q : ℚ) (x : L) :
     ratModelMap L (q ⊗ₜ[ℤ] x) = (q : ℝ) • (x : E) := by
   rw [ratModelMap, LinearMap.restrictScalars_apply, LinearMap.liftBaseChange_tmul]
   exact (IsScalarTower.algebraMap_smul ℝ q (x : E)).symm
 
-/-- The canonical map `ℚ ⊗[ℤ] L → E` is injective. -/
+/-- The canonical map $`\mathbb{Q} \otimes_{\mathbb{Z}} L \to E` is injective. -/
 theorem ratModelMap_injective {L : Submodule ℤ E} : Function.Injective (ratModelMap L) :=
   L.subtype.liftBaseChange_injective (K := ℚ) (nonZeroDivisors ℤ) L.injective_subtype
 
 variable {L : Submodule ℤ E} [FiniteDimensional ℝ E] [DiscreteTopology L] [IsZLattice ℝ L]
 
-/-- The **rational model** of an integral full lattice `L`: the integral lattice in `ℚ ⊗[ℤ] L`
-obtained by rationalizing the integer-valued inner product of `L`. -/
+/-- The *rational model* of an integral full lattice {lean}`L`: the integral lattice in
+$`\mathbb{Q} \otimes_{\mathbb{Z}} L` obtained by rationalizing the integer-valued inner product of
+{lean}`L`. -/
 noncomputable def ratModel (hL : IsIntegral L) : TauCeti.IntegralLattice (ℚ ⊗[ℤ] L) :=
   have := ZLattice.module_free ℝ L
   have := ZLattice.module_finite ℝ L
@@ -129,7 +144,8 @@ theorem ratModel_form (hL : IsIntegral L) :
     (ratModel hL).form = hL.integralForm.baseChange ℚ :=
   TauCeti.IntegralLattice.ofIntegralForm_form _ _
 
-/-- The form of the rational model is the inner product of `E`, read through `ratModelMap`. -/
+/-- The form of the rational model is the inner product of {lean}`E`, read through
+{name}`ratModelMap`. -/
 theorem ratModel_form_cast (hL : IsIntegral L) (x y : ℚ ⊗[ℤ] L) :
     ((ratModel hL).form x y : ℝ) = ⟪ratModelMap L x, ratModelMap L y⟫ := by
   rw [ratModel_form]
@@ -144,13 +160,13 @@ theorem ratModel_form_cast (hL : IsIntegral L) (x y : ℚ ⊗[ℤ] L) :
       push_cast [IsIntegral.integralForm_cast]
       ring
 
-/-- The squared real norm of a rational-model vector is its rational norm, cast to `ℝ`. -/
+/-- The squared real norm of a rational-model vector is its rational norm, cast to $`\mathbb{R}`. -/
 theorem norm_sq_ratModelMap (hL : IsIntegral L) (x : ℚ ⊗[ℤ] L) :
     ‖ratModelMap L x‖ ^ 2 = ((ratModel hL).norm x : ℝ) := by
   rw [TauCeti.IntegralLattice.norm_apply, ratModel_form_cast, real_inner_self_eq_norm_sq]
 
-/-- The identification of an integral full lattice `L` with the carrier of its rational model,
-`x ↦ 1 ⊗ x`. -/
+/-- The identification of an integral full lattice {lean}`L` with the carrier of its rational model,
+$`x \mapsto 1 \otimes x`. -/
 noncomputable def ratModelCarrierEquiv (hL : IsIntegral L) : L ≃ₗ[ℤ] ratModel hL :=
   have := ZLattice.module_free ℝ L
   have := ZLattice.module_finite ℝ L
@@ -168,7 +184,7 @@ theorem ratModelCarrierEquiv_symm_tmul (hL : IsIntegral L) (x : L)
     (ratModelCarrierEquiv hL).symm ⟨1 ⊗ₜ[ℤ] x, h⟩ = x :=
   TauCeti.IntegralLattice.ofIntegralForm.carrierEquiv_symm_tmul _ _ _ _
 
-/-- The carrier identification carries the integer-valued inner product of `L` to the integral
+/-- The carrier identification carries the integer-valued inner product of {lean}`L` to the integral
 form of the rational model. -/
 @[simp]
 theorem integralForm_ratModelCarrierEquiv (hL : IsIntegral L) (x y : L) :
@@ -176,7 +192,7 @@ theorem integralForm_ratModelCarrierEquiv (hL : IsIntegral L) (x y : L) :
       hL.integralForm x y :=
   TauCeti.IntegralLattice.ofIntegralForm.integralForm_carrierEquiv _ _ _ _
 
-/-- The carrier of the rational model is the preimage of `L` under `ratModelMap`. -/
+/-- The carrier of the rational model is the preimage of {lean}`L` under {name}`ratModelMap`. -/
 @[simp]
 theorem mem_ratModel_carrier_iff (hL : IsIntegral L) (x : ℚ ⊗[ℤ] L) :
     x ∈ (ratModel hL).carrier ↔ ratModelMap L x ∈ L := by
@@ -199,12 +215,12 @@ theorem isPosDef_ratModel (hL : IsIntegral L) : (ratModel hL).IsPosDef := by
 instance instIsNondegenerateRatModel (hL : IsIntegral L) : (ratModel hL).IsNondegenerate :=
   ⟨((ratModel hL).isPosDef_iff_isPosSemidef_and_nondegenerate.mp (isPosDef_ratModel hL)).2⟩
 
-/-- The rank of the rational model is the rank of `L`, the dimension of `E`. -/
+/-- The rank of the rational model is the rank of {lean}`L`, the dimension of {lean}`E`. -/
 @[simp]
 theorem finrank_ratModel (hL : IsIntegral L) : finrank ℤ (ratModel hL) = finrank ℝ E :=
   (ratModelCarrierEquiv hL).symm.finrank_eq.trans (ZLattice.rank ℝ L)
 
-/-- The rational model is even exactly when `L` is. -/
+/-- The rational model is even exactly when {lean}`L` is. -/
 @[simp]
 theorem isEven_ratModel_iff (hL : IsIntegral L) : (ratModel hL).IsEven ↔ IsEven L := by
   rw [(ratModel hL).isEven_iff_of_integralForm_equiv hL.integralForm (ratModelCarrierEquiv hL)
@@ -219,7 +235,7 @@ section Determinant
 
 variable [MeasurableSpace E] [BorelSpace E]
 
-/-- The determinant of the rational model is the determinant `covolume L ^ 2` of `L`. -/
+/-- The determinant of the rational model is the determinant {lean}`covolume L ^ 2` of {lean}`L`. -/
 @[simp]
 theorem determinant_ratModel (hL : IsIntegral L) :
     ((ratModel hL).determinant : ℝ) = det L := by
@@ -237,7 +253,8 @@ theorem determinant_ratModel (hL : IsIntegral L) :
   rw [det_eq_det_gram L b, ← TauCeti.IntegralLattice.det_gram_comp_eq_determinant hφ (b.map e)]
   simp [φ]
 
-/-- The discriminant of the rational model is the determinant `covolume L ^ 2` of `L`. -/
+/-- The discriminant of the rational model is the determinant {lean}`covolume L ^ 2` of {lean}`L`.
+-/
 @[simp]
 theorem discriminant_ratModel (hL : IsIntegral L) :
     ((ratModel hL).discriminant : ℝ) = det L := by
@@ -254,7 +271,7 @@ theorem IsIntegral.determinant_ratModel_eq_card_discriminantGroup (hL : IsIntegr
   refine Int.cast_injective (α := ℝ) ?_
   rw [determinant_ratModel, hL.det_eq_card_discriminantGroup, Int.cast_natCast]
 
-/-- The rational model is unimodular exactly when `L` is. -/
+/-- The rational model is unimodular exactly when {lean}`L` is. -/
 theorem isUnimodular_ratModel_iff (hL : IsIntegral L) :
     (ratModel hL).IsUnimodular ↔ IsUnimodular L := by
   -- both sides are measure-free; compare them through the determinant for the Borel structure
@@ -269,8 +286,8 @@ section Discriminant
 open TauCeti.IntegralLattice (dualCarrier mem_carrierInDual_iff discriminantPairing_mk
   discriminantQuadraticMap_mk)
 
-/-- The dual carrier of the rational model is the preimage of the dual lattice `L^∨` under
-`ratModelMap`. -/
+/-- The dual carrier of the rational model is the preimage of the dual lattice {lean}`L^∨` under
+{name}`ratModelMap`. -/
 @[simp]
 theorem mem_ratModel_dualCarrier_iff (hL : IsIntegral L) (x : ℚ ⊗[ℤ] L) :
     x ∈ (ratModel hL).dualCarrier ↔ ratModelMap L x ∈ dual L := by
@@ -288,8 +305,9 @@ theorem mem_ratModel_dualCarrier_iff (hL : IsIntegral L) (x : ℚ ⊗[ℤ] L) :
     rw [ratModel_form_cast, hm]
     simp
 
-/-- Every vector of the dual lattice `L^∨` of an integral full lattice `L` is in the image of
-`ratModelMap`: a multiple `d • y` with `d ≠ 0` lies in `L`, since `L^∨ ⧸ L` is finite. -/
+/-- Every vector of the dual lattice {lean}`L^∨` of an integral full lattice {lean}`L` is in the
+image of {name}`ratModelMap`: a multiple $`d \cdot y` with $`d \ne 0` lies in {lean}`L`, since
+$`L^\vee / L` is finite. -/
 theorem exists_ratModelMap_eq_of_mem_dual (hL : IsIntegral L) {y : E} (hy : y ∈ dual L) :
     ∃ x : ℚ ⊗[ℤ] L, ratModelMap L x = y := by
   -- the finiteness of the discriminant group is proved through the covolume
@@ -305,7 +323,8 @@ theorem exists_ratModelMap_eq_of_mem_dual (hL : IsIntegral L) {y : E} (hy : y �
   rw [ratModelMap_tmul, Rat.cast_inv, Rat.cast_natCast, Submodule.coe_mk,
     ← Nat.cast_smul_eq_nsmul ℝ, inv_smul_smul₀ hd]
 
-/-- `ratModelMap`, restricted to the dual carrier of the rational model, as a map to `L^∨`. -/
+/-- {name}`ratModelMap`, restricted to the dual carrier of the rational model, as a map to
+{lean}`L^∨`. -/
 private noncomputable def ratModelDualCarrierToDual (hL : IsIntegral L) :
     (ratModel hL).dualCarrier →ₗ[ℤ] dual L :=
   (ratModelMap L ∘ₗ (ratModel hL).dualCarrier.subtype).codRestrict (dual L) fun x ↦
@@ -318,34 +337,34 @@ private theorem bijective_ratModelDualCarrierToDual (hL : IsIntegral L) :
   obtain ⟨x, hx⟩ := exists_ratModelMap_eq_of_mem_dual hL y.property
   exact ⟨⟨x, (mem_ratModel_dualCarrier_iff hL x).mpr (hx ▸ y.property)⟩, Subtype.ext hx⟩
 
-/-- The identification of the dual lattice `L^∨` of an integral full lattice `L` with the dual
-carrier of its rational model; it is inverse to `ratModelMap`. -/
+/-- The identification of the dual lattice {lean}`L^∨` of an integral full lattice {lean}`L` with
+the dual carrier of its rational model; it is inverse to {name}`ratModelMap`. -/
 noncomputable def ratModelDualEquiv (hL : IsIntegral L) :
     dual L ≃ₗ[ℤ] (ratModel hL).dualCarrier :=
   (LinearEquiv.ofBijective _ (bijective_ratModelDualCarrierToDual hL)).symm
 
-/-- `ratModelMap` recovers a dual vector from its image under `ratModelDualEquiv`. -/
+/-- {name}`ratModelMap` recovers a dual vector from its image under {name}`ratModelDualEquiv`. -/
 @[simp]
 theorem ratModelMap_ratModelDualEquiv (hL : IsIntegral L) (x : dual L) :
     ratModelMap L (ratModelDualEquiv hL x) = x :=
   congrArg Subtype.val <|
     (LinearEquiv.ofBijective _ (bijective_ratModelDualCarrierToDual hL)).apply_symm_apply x
 
-/-- The inverse of `ratModelDualEquiv` is `ratModelMap`. -/
+/-- The inverse of {name}`ratModelDualEquiv` is {name}`ratModelMap`. -/
 @[simp]
 theorem coe_ratModelDualEquiv_symm (hL : IsIntegral L) (x : (ratModel hL).dualCarrier) :
     ((ratModelDualEquiv hL).symm x : E) = ratModelMap L x := by
   conv_rhs => rw [← (ratModelDualEquiv hL).apply_symm_apply x]
   rw [ratModelMap_ratModelDualEquiv]
 
-/-- The form of the rational model on the dual carrier is the inner product of `L^∨`. -/
+/-- The form of the rational model on the dual carrier is the inner product of {lean}`L^∨`. -/
 theorem ratModel_form_ratModelDualEquiv_cast (hL : IsIntegral L) (x y : dual L) :
     (((ratModel hL).form (ratModelDualEquiv hL x) (ratModelDualEquiv hL y) : ℚ) : ℝ) =
       ⟪(x : E), (y : E)⟫ := by
   rw [ratModel_form_cast, ratModelMap_ratModelDualEquiv, ratModelMap_ratModelDualEquiv]
 
-/-- `ratModelDualEquiv` carries `L`, seen inside `L^∨`, onto the carrier of the rational model
-seen inside its dual carrier. -/
+/-- {name}`ratModelDualEquiv` carries {lean}`L`, seen inside {lean}`L^∨`, onto the carrier of the
+rational model seen inside its dual carrier. -/
 theorem map_ratModelDualEquiv_submoduleOf (hL : IsIntegral L) :
     (L.submoduleOf (dual L)).map (ratModelDualEquiv hL : dual L →ₗ[ℤ] _) =
       (ratModel hL).carrierInDual := by
@@ -354,21 +373,22 @@ theorem map_ratModelDualEquiv_submoduleOf (hL : IsIntegral L) :
     mem_ratModel_carrier_iff, Submodule.submoduleOf, Submodule.mem_comap]
   simp
 
-/-- The identification of the discriminant group `L^∨ ⧸ L` of an integral full lattice `L` with the
-discriminant group of its rational model, induced by `ratModelDualEquiv`. -/
+/-- The identification of the discriminant group $`L^\vee / L` of an integral full lattice {lean}`L`
+with the discriminant group of its rational model, induced by {name}`ratModelDualEquiv`. -/
 noncomputable def ratModelDiscriminantGroupEquiv (hL : IsIntegral L) :
     DiscriminantGroup L ≃ₗ[ℤ] (ratModel hL).DiscriminantGroup :=
   Submodule.Quotient.equiv _ _ (ratModelDualEquiv hL) (map_ratModelDualEquiv_submoduleOf hL)
 
-/-- On representatives, `ratModelDiscriminantGroupEquiv` is `ratModelDualEquiv`. -/
+/-- On representatives, {name}`ratModelDiscriminantGroupEquiv` is {name}`ratModelDualEquiv`. -/
 @[simp]
 theorem ratModelDiscriminantGroupEquiv_mk (hL : IsIntegral L) (x : dual L) :
     ratModelDiscriminantGroupEquiv hL (Submodule.Quotient.mk x) =
       Submodule.Quotient.mk (ratModelDualEquiv hL x) :=
   (rfl)
 
-/-- The discriminant pairing of the rational model, read on the classes of `x, y ∈ L^∨`, is the
-inner product `⟪x, y⟫` modulo `ℤ`: it takes the value `q` exactly when `⟪x, y⟫ - q ∈ ℤ`. -/
+/-- The discriminant pairing of the rational model, read on the classes of $`x, y \in L^\vee`, is
+the inner product $`\langle x, y \rangle` modulo $`\mathbb{Z}`: it takes the value {lean}`q` exactly
+when $`\langle x, y \rangle - q \in \mathbb{Z}`. -/
 theorem discriminantPairing_ratModelDiscriminantGroupEquiv_mk_eq_coe_iff (hL : IsIntegral L)
     (x y : dual L) (q : ℚ) :
     (ratModel hL).discriminantPairing (ratModelDiscriminantGroupEquiv hL (Submodule.Quotient.mk x))
@@ -381,9 +401,9 @@ theorem discriminantPairing_ratModelDiscriminantGroupEquiv_mk_eq_coe_iff (hL : I
     ratModel_form_ratModelDualEquiv_cast, Rat.cast_intCast]
   constructor <;> intro h <;> linarith
 
-/-- For an even lattice `L`, the discriminant quadratic map of the rational model, read on the
-class of `x ∈ L^∨`, is the half-norm `‖x‖² / 2` modulo `ℤ`: it takes the value `q` exactly when
-`‖x‖² / 2 - q ∈ ℤ`. -/
+/-- For an even lattice {lean}`L`, the discriminant quadratic map of the rational model, read on the
+class of $`x \in L^\vee`, is the half-norm $`\|x\|^2 / 2` modulo $`\mathbb{Z}`: it takes the value
+{lean}`q` exactly when $`\|x\|^2 / 2 - q \in \mathbb{Z}`. -/
 theorem discriminantQuadraticMap_ratModelDiscriminantGroupEquiv_mk_eq_coe_iff
     (hL : IsIntegral L) (hE : IsEven L) (x : dual L) (q : ℚ) :
     (ratModel hL).discriminantQuadraticMap ((isEven_ratModel_iff hL).mpr hE)

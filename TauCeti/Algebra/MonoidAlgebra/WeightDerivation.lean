@@ -8,31 +8,40 @@ module
 public import Mathlib.Algebra.MonoidAlgebra.Module
 public import Mathlib.RingTheory.Derivation.Basic
 import Mathlib.Data.Finsupp.Pointwise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derivation of a monoid algebra attached to an additive weight
 
-Let `R` be a commutative semiring and `G` an additive commutative monoid. An additive map
-`w : G →+ R` assigns a weight to each monomial of `R[G]`, and multiplying every monomial by its
-weight, `single g r ↦ single g (w g * r)`, is a derivation of `R[G]`
-(`AddMonoidAlgebra.weightDerivation`): the Leibniz rule on two monomials is the additivity
-`w (g + h) = w g + w h`. All these derivations are diagonal in the monomial basis, so any two of
-them commute (`AddMonoidAlgebra.commute_weightDerivation`). This is the monoid-algebra
-counterpart of `HahnSeries.weightDerivation` for Hahn series.
+Let $`R` be a commutative semiring and $`G` an additive commutative monoid. An additive map an
+additive monoid homomorphism $`w` from $`G` to $`R` assigns a weight to each monomial of $`R[G]`,
+and multiplying every monomial by its weight,
+$`\operatorname{single}(g, r) \mapsto \operatorname{single}(g, w(g) \cdot r)`, is a derivation of
+$`R[G]` ({forward}`AddMonoidAlgebra.weightDerivation`): the Leibniz rule on two monomials is the
+additivity $`w(g + h) = w(g) + w(h)`. All these derivations are diagonal in the monomial basis, so
+any two of them commute ({forward}`AddMonoidAlgebra.commute_weightDerivation`). This is the
+monoid-algebra counterpart of
+{name (scope := "TauCeti.RingTheory.HahnSeries.Derivation")}`HahnSeries.weightDerivation` for Hahn
+series.
 
-For the Laurent polynomial ring `R[x₁^{±1}, …, x_n^{±1}] = R[ℤⁿ]` and the `i`-th coordinate
-`m ↦ m i`, the weight derivation is the Euler derivation `x_i ∂/∂x_i` of the torus; for
-`G = ℕ` and the cast `ℕ →+ R` it is the Euler operator `x d/dx` of the polynomial ring.
+For the Laurent polynomial ring $`R[x_1^{\pm1}, \ldots, x_n^{\pm1}] = R[\mathbb{Z}^n]` and the
+$`i`-th coordinate $`m \mapsto m i`, the weight derivation is the Euler derivation
+$`x_i \partial/\partial x_i` of the torus; for $`G = \mathbb{N}` and the cast additive map from
+$`\mathbb{N}` to $`R` it is the Euler operator $`x \, d/dx` of the polynomial ring.
 
 ## Main definitions
 
-* `AddMonoidAlgebra.weightDerivation w`: the derivation `single g r ↦ single g (w g * r)`.
+* {forward}`AddMonoidAlgebra.weightDerivation` $`w`: the derivation
+  $`\operatorname{single}(g, r) \mapsto \operatorname{single}(g, w(g) \cdot r)`.
 
 ## Main results
 
-* `AddMonoidAlgebra.weightDerivation_single` and `AddMonoidAlgebra.coeff_weightDerivation`: the
-  weight derivation multiplies the coefficient of `g` by `w g`.
-* `AddMonoidAlgebra.commute_weightDerivation`: two weight derivations commute as linear
+* {forward}`AddMonoidAlgebra.weightDerivation_single` and
+  {forward}`AddMonoidAlgebra.coeff_weightDerivation`: the weight derivation multiplies the
+  coefficient of $`g` by $`w(g)`.
+* {forward}`AddMonoidAlgebra.commute_weightDerivation`: two weight derivations commute as linear
   endomorphisms.
 -/
 
@@ -42,7 +51,7 @@ namespace AddMonoidAlgebra
 
 variable {R G : Type*} [CommSemiring R] [AddCommMonoid G]
 
-/-- The linear endomorphism of `R[G]` multiplying the coefficient of `g` by the weight `w g`. -/
+/-- The linear endomorphism of $`R[G]` multiplying the coefficient of $`g` by the weight $`w(g)`. -/
 private noncomputable def weightLinearMap (w : G →+ R) : R[G] →ₗ[R] R[G] where
   toFun f := ofCoeff ((⇑w : G → R) • f.coeff)
   map_add' f f' := by ext; simp
@@ -76,22 +85,23 @@ private theorem weightLinearMap_mul (w : G →+ R) (a b : R[G]) :
       congr 1
       ring
 
-/-- The **weight derivation** of `R[G]` attached to an additive weight `w : G →+ R`: it
-multiplies each monomial `single g r` by its weight `w g`. For the Laurent polynomial ring and a
-coordinate weight it is an Euler derivation `x_i ∂/∂x_i`. -/
+/-- The *weight derivation* of $`R[G]` attached to an additive weight {lean}`w : G →+ R`: it
+multiplies each monomial $`\operatorname{single}(g, r)` by its weight $`w(g)`. For the Laurent
+polynomial ring and a coordinate weight it is an Euler derivation $`x_i \partial/\partial x_i`. -/
 noncomputable def weightDerivation (w : G →+ R) : Derivation R R[G] R[G] :=
   { weightLinearMap w with
     map_one_eq_zero' := by
       rw [one_def, weightLinearMap_single, map_zero, zero_mul, single_zero]
     leibniz' := weightLinearMap_mul w }
 
-/-- The coefficient of `g` in `weightDerivation w f` is `w g` times that of `f`. -/
+/-- The coefficient of {lean}`g` in {lean}`weightDerivation w f` is {lean}`w g` times that of
+{lean}`f`. -/
 @[simp]
 theorem coeff_weightDerivation (w : G →+ R) (f : R[G]) (g : G) :
     (weightDerivation w f).coeff g = w g * f.coeff g :=
   coeff_weightLinearMap w f g
 
-/-- The weight derivation sends the monomial `single g r` to `single g (w g * r)`. -/
+/-- The weight derivation sends the monomial {lean}`single g r` to {lean}`single g (w g * r)`. -/
 @[simp]
 theorem weightDerivation_single (w : G →+ R) (g : G) (r : R) :
     weightDerivation w (single g r) = single g (w g * r) :=

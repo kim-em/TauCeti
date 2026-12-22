@@ -14,28 +14,37 @@ public import TauCeti.Algebra.MonoidAlgebra.Units
 import Mathlib.Algebra.Order.Field.Rat
 import Mathlib.Tactic.Abel
 import TauCeti.GroupTheory.Divisible.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative primality along independent rays in torsion-free group algebras
 
-Using the weighted degree width API (`TauCeti.GradedAlgebra.degWidth` on
-`AddMonoidAlgebra.gradeBy R w` from `TauCeti.Algebra.MonoidAlgebra.Grading`), this file applies
-rational functionals `w : L →+ ℚ` (`TauCeti.exists_addMonoidHom_apply_eq_zero_and_apply_eq`,
-constructed via Baer's criterion) to divisibility in the group algebra `R[L]` of a torsion-free
-commutative group `L` over `[CommSemiring R] [NoZeroDivisors R]`: any divisor of a nonzero element
-supported on `ℤ • a` has ray-collinear support differences, common divisors along `ℤ`-linearly
-independent rays are monomials, and finite products of binomials `1 + single a (c r)` along
-`ℤ`-linearly independent rays are relatively prime without any finite-generation hypothesis on `L`.
+Using the weighted degree width API ({name}`TauCeti.GradedAlgebra.degWidth` on
+{name}`AddMonoidAlgebra.gradeBy` applied to $`R` and $`w` from
+{module}`TauCeti.Algebra.MonoidAlgebra.Grading`), this file applies rational functionals $`w`, i.e.
+additive homomorphisms from $`L` to $`\mathbb{Q}`
+({name}`TauCeti.exists_addMonoidHom_apply_eq_zero_and_apply_eq`, constructed via Baer's criterion)
+to divisibility in the group algebra $`R[L]` of a torsion-free commutative group $`L` over a
+commutative semiring $`R` with no zero divisors ({name}`CommSemiring` and {name}`NoZeroDivisors`
+instances on $`R`): any divisor of a nonzero element supported on $`\mathbb{Z} \cdot a` has
+ray-collinear support differences, common divisors along $`\mathbb{Z}`-linearly independent rays are
+monomials, and finite products of binomials $`1 + \operatorname{single}(a, c(r))` along
+$`\mathbb{Z}`-linearly independent rays are relatively prime without any finite-generation
+hypothesis on $`L`.
 
 ## Main results
 
-* `AddMonoidAlgebra.exists_zsmul_sub_eq_zsmul_of_dvd_of_support_subset_zsmul`: support differences
-  of divisors of nonzero elements supported on `ℤ • a` lie in the `ℤ`-saturation of `ℤ • a`.
-* `AddMonoidAlgebra.exists_eq_single_of_dvd_of_support_subset_zsmul`: common divisors of nonzero
-  elements supported on `ℤ`-linearly independent rays are monomials.
-* `AddMonoidAlgebra.isRelPrime_of_support_subset_zsmul`,
-  `AddMonoidAlgebra.isRelPrime_prod_one_add_single`, `AddMonoidAlgebra.isRelPrime_one_add_single`:
-  relative primality of ray-supported elements and finite products of ray binomials.
+* {forward}`AddMonoidAlgebra.exists_zsmul_sub_eq_zsmul_of_dvd_of_support_subset_zsmul`: support
+  differences of divisors of nonzero elements supported on $`\mathbb{Z} \cdot a` lie in the
+  $`\mathbb{Z}`-saturation of $`\mathbb{Z} \cdot a`.
+* {forward}`AddMonoidAlgebra.exists_eq_single_of_dvd_of_support_subset_zsmul`: common divisors of
+  nonzero elements supported on $`\mathbb{Z}`-linearly independent rays are monomials.
+* {forward}`AddMonoidAlgebra.isRelPrime_of_support_subset_zsmul`,
+  {forward}`AddMonoidAlgebra.isRelPrime_prod_one_add_single`,
+  {forward}`AddMonoidAlgebra.isRelPrime_one_add_single`: relative primality of ray-supported
+  elements and finite products of ray binomials.
 -/
 
 public section
@@ -48,9 +57,10 @@ section RayDivisibility
 
 variable {R L : Type*} [CommSemiring R] [NoZeroDivisors R] [AddCommGroup L] [IsAddTorsionFree L]
 
-/-- **Divisors of ray-supported elements have ray-collinear support differences.** If `h ∣ P` for a
-nonzero `P : R[L]` whose support lies in `ℤ • a`, then for any two exponents `x, y` in the support
-of `h`, some nonzero integer multiple of `x - y` lies in `ℤ • a`. -/
+/-- *Divisors of ray-supported elements have ray-collinear support differences.* If $`h \mid P` for
+a nonzero $`P : R[L]` whose support lies in $`\mathbb{Z} \cdot a`, then for any two exponents
+$`x, y` in the support of {lean}`h`, some nonzero integer multiple of $`x - y` lies in
+$`\mathbb{Z} \cdot a`. -/
 theorem exists_zsmul_sub_eq_zsmul_of_dvd_of_support_subset_zsmul {a : L} {h P : R[L]}
     (hdvd : h ∣ P) (hP0 : P ≠ 0) (hP : (P.coeff.support : Set L) ⊆ Set.range (· • a : ℤ → L))
     {x y : L} (hx : x ∈ h.coeff.support) (hy : y ∈ h.coeff.support) :
@@ -69,9 +79,10 @@ theorem exists_zsmul_sub_eq_zsmul_of_dvd_of_support_subset_zsmul {a : L} {h P : 
   have hw0 : w (x - y) = 0 := by rw [map_sub, hweq, sub_self]
   exact zero_ne_one (hw0.symm.trans hwxy)
 
-/-- **Common divisors along `ℤ`-linearly independent rays are monomials.** If `a, b : L` are
-`ℤ`-linearly independent and `h : R[L]` divides both a nonzero `P` supported on `ℤ • a` and a
-nonzero `Q` supported on `ℤ • b`, then `h` is a single monomial `single d r`. -/
+/-- *Common divisors along $`\mathbb{Z}`-linearly independent rays are monomials.* If $`a, b : L`
+are $`\mathbb{Z}`-linearly independent and $`h : R[L]` divides both a nonzero {lean}`P` supported on
+$`\mathbb{Z} \cdot a` and a nonzero {lean}`Q` supported on $`\mathbb{Z} \cdot b`, then {lean}`h` is
+a single monomial {name (full := AddMonoidAlgebra.single)}`single` $`d` $`r`. -/
 theorem exists_eq_single_of_dvd_of_support_subset_zsmul {a b : L}
     (hlin : LinearIndependent ℤ ![a, b]) {h P Q : R[L]}
     (hdvdP : h ∣ P) (hdvdQ : h ∣ Q) (hP0 : P ≠ 0) (hQ0 : Q ≠ 0)
@@ -99,10 +110,11 @@ theorem exists_eq_single_of_dvd_of_support_subset_zsmul {a b : L}
   have h0 : n₁ • (x - d) = (0 : ℤ) • (x - d) := by simp [h1, hk₁]
   exact (IsAddTorsionFree.zsmul_left_inj hne).mp h0
 
-/-- **Relative primality along `ℤ`-linearly independent rays.** In the group algebra `R[L]` of a
-torsion-free commutative group over a commutative semiring without zero divisors, if `P` is
-supported on `ℤ • a` and has at least one unit coefficient while `Q ≠ 0` is supported on `ℤ • b`
-for `ℤ`-linearly independent `a, b : L`, then `IsRelPrime P Q`. -/
+/-- *Relative primality along $`\mathbb{Z}`-linearly independent rays.* In the group algebra $`R[L]`
+of a torsion-free commutative group over a commutative semiring without zero divisors, if {lean}`P`
+is supported on $`\mathbb{Z} \cdot a` and has at least one unit coefficient while $`Q \ne 0` is
+supported on $`\mathbb{Z} \cdot b` for $`\mathbb{Z}`-linearly independent $`a, b : L`, then
+{lean}`IsRelPrime P Q`. -/
 theorem isRelPrime_of_support_subset_zsmul {a b : L} (hlin : LinearIndependent ℤ ![a, b])
     {P Q : R[L]} (hP : (P.coeff.support : Set L) ⊆ Set.range (· • a : ℤ → L))
     (hQ : (Q.coeff.support : Set L) ⊆ Set.range (· • b : ℤ → L))
@@ -124,12 +136,12 @@ theorem isRelPrime_of_support_subset_zsmul {a b : L} (hlin : LinearIndependent �
 
 end RayDivisibility
 
-/-! ### Finite products of ray binomials `1 + single a (c r)` -/
+/-! ### Finite products of ray binomials $`1 + \operatorname{single}(a, c(r))` -/
 
 section RayBinomials
 
-/-- Every exponent in the support of `∏ r ∈ s, (1 + single a (c r))` is a natural-number multiple
-of `a`. -/
+/-- Every exponent in the support of {lean}`∏ r ∈ s, (1 + single a (c r))` is a natural-number
+multiple of {lean}`a`. -/
 theorem support_prod_one_add_single_subset_nsmul {R L κ : Type*} [CommSemiring R] [AddCommMonoid L]
     (s : Finset κ) (a : L) (c : κ → R) :
     (((∏ r ∈ s, (1 + single a (c r) : R[L])).coeff.support : Set L)) ⊆
@@ -154,8 +166,8 @@ theorem support_prod_one_add_single_subset_nsmul {R L κ : Type*} [CommSemiring 
         rw [Finset.mem_singleton.mp (Finsupp.support_single_subset h1), ← hn₂, add_nsmul,
           one_nsmul]⟩
 
-/-- Every exponent in the support of `∏ r ∈ s, (1 + single a (c r))` is an integer multiple of
-`a`. -/
+/-- Every exponent in the support of {lean}`∏ r ∈ s, (1 + single a (c r))` is an integer multiple of
+{lean}`a`. -/
 theorem support_prod_one_add_single_subset_zsmul {R L κ : Type*} [CommSemiring R] [AddCommGroup L]
     (s : Finset κ) (a : L) (c : κ → R) :
     (((∏ r ∈ s, (1 + single a (c r) : R[L])).coeff.support : Set L)) ⊆
@@ -163,8 +175,8 @@ theorem support_prod_one_add_single_subset_zsmul {R L κ : Type*} [CommSemiring 
   obtain ⟨n, hn⟩ := support_prod_one_add_single_subset_nsmul s a c hm
   exact ⟨n, by simpa [natCast_zsmul] using hn⟩
 
-/-- For a nonzero element `a` of a torsion-free additive commutative group `L`, the constant term
-of `∏ r ∈ s, (1 + single a (c r))` is `1`. -/
+/-- For a nonzero element {lean}`a` of a torsion-free additive commutative group {lean}`L`, the
+constant term of {lean}`∏ r ∈ s, (1 + single a (c r))` is $`1`. -/
 @[simp]
 theorem coeff_zero_prod_one_add_single {R L κ : Type*} [CommSemiring R] [AddCommGroup L]
     [IsAddTorsionFree L] {a : L} (ha : a ≠ 0) (s : Finset κ) (c : κ → R) :
@@ -191,7 +203,8 @@ section TorsionFree
 
 variable {R L : Type*} [CommSemiring R] [NoZeroDivisors R] [AddCommGroup L] [IsAddTorsionFree L]
 
-/-- **Finite products of binomials along `ℤ`-linearly independent rays are relatively prime.** -/
+/-- *Finite products of binomials along $`\mathbb{Z}`-linearly independent rays are relatively
+prime.* -/
 theorem isRelPrime_prod_one_add_single {a b : L} (hlin : LinearIndependent ℤ ![a, b])
     {κ₁ κ₂ : Type*} (s : Finset κ₁) (u : Finset κ₂) (c : κ₁ → R) (d : κ₂ → R) :
     IsRelPrime (∏ r ∈ s, (1 + single a (c r) : R[L]))
@@ -208,8 +221,8 @@ theorem isRelPrime_prod_one_add_single {a b : L} (hlin : LinearIndependent ℤ !
   rw [coeff_zero_prod_one_add_single ha s c]
   exact isUnit_one
 
-/-- **Binomials `1 + single a c` and `1 + single b d` along `ℤ`-linearly independent rays are
-relatively prime.** -/
+/-- *Binomials {lean}`1 + single a c` and {lean}`1 + single b d` along $`\mathbb{Z}`-linearly
+independent rays are relatively prime.* -/
 theorem isRelPrime_one_add_single {a b : L} (hlin : LinearIndependent ℤ ![a, b]) (c d : R) :
     IsRelPrime (1 + single a c : R[L]) (1 + single b d : R[L]) := by
   simpa using isRelPrime_prod_one_add_single hlin ({()} : Finset Unit) ({()} : Finset Unit)

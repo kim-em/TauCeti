@@ -10,12 +10,14 @@ public import Mathlib.Analysis.RCLike.Basic
 public import TauCeti.Algebra.MonoidAlgebra.Star
 import TauCeti.Algebra.MonoidAlgebra.Basic
 
+set_option doc.verso true
+
 /-!
 # Identity coefficients of squares in a group algebra
 
-The pairing given by the identity coefficient of `x * star x` is diagonal in the group basis.
-In particular, the identity coefficient of a self-adjoint idempotent measures its coefficient
-energy, not just its value at a single group element.
+The pairing given by the identity coefficient of $`x \cdot \operatorname{star}(x)` is diagonal in
+the group basis. In particular, the identity coefficient of a self-adjoint idempotent measures its
+coefficient energy, not just its value at a single group element.
 -/
 
 public section

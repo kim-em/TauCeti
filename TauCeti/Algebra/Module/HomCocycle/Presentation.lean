@@ -7,13 +7,15 @@ module
 
 public import TauCeti.Algebra.Module.HomCocycle.Basic
 
+set_option doc.verso true
+
 /-!
 # Contravariance of Hom cocycles in a presentation
 
 A commutative square between presenting arrows induces precomposition on Hom
 cocycles modulo coboundaries. These maps reverse composition of squares and
 commute with postcomposition in the coefficient module. They provide the
-presentation variable of the cocycle model of `Ext¹`.
+presentation variable of the cocycle model of $`\operatorname{Ext}^1`.
 -/
 
 public section

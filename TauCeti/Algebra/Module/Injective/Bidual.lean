@@ -12,41 +12,46 @@ public import Mathlib.LinearAlgebra.LeftExact
 public import Mathlib.RingTheory.Finiteness.Cardinality
 public import TauCeti.Algebra.Module.Injective.Hom
 public import TauCeti.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluation into a double Hom
 
-For an injective module `E`, surjectivity of the evaluation map into the double `E`-dual
-passes to quotients. If every endomorphism of `E` is scalar, evaluation is surjective for
+For an injective module $`E`, surjectivity of the evaluation map into the double $`E`-dual
+passes to quotients. If every endomorphism of $`E` is scalar, evaluation is surjective for
 finite free modules, and hence for every finitely generated module. Together with a
 cogenerator condition, this gives biduality without requiring the original module to be
 projective. The principal application is Matlis duality over a complete local ring.
 
-Injectivity of evaluation also descends along a presentation: if `N → P → M → 0` is exact,
-evaluation is surjective for `N` and injective for `P`, then it is injective for `M`. For a
-self-injective ring `R`, taking `E = R` and a finite free presentation shows that every finitely
-presented `R`-module is reflexive, although it need not be projective: `ℤ/2` over `ℤ/4` is an
-example. Over a Noetherian self-injective ring this applies to every finitely generated module.
-This is the biduality on which duality with finite self-injective coefficients such as `ℤ/ℓⁿ`
-rests.
+Injectivity of evaluation also descends along a presentation: if $`N \to P \to M \to 0` is exact,
+evaluation is surjective for $`N` and injective for $`P`, then it is injective for $`M`. For a
+self-injective ring $`R`, taking $`E = R` and a finite free presentation shows that every finitely
+presented $`R`-module is reflexive, although it need not be projective: $`\mathbb{Z}/2` over
+$`\mathbb{Z}/4` is an example. Over a Noetherian self-injective ring this applies to every finitely
+generated module. This is the biduality on which duality with finite self-injective coefficients
+such as $`\mathbb{Z}/\mathcal{l}^n` rests.
 
-The argument uses Mathlib's `LinearEquiv.piRing` to identify the dual of a finite free
-module, and `Module.Injective.extension_property` to dualize an injection.
+The argument uses Mathlib's {name}`LinearEquiv.piRing` to identify the dual of a finite free
+module, and {name}`Module.Injective.extension_property` to dualize an injection.
 
 ## Main results
 
-* `TauCeti.surjective_applyₗ_of_finite_of_end_eq_smul`: evaluation into the double `E`-dual of a
-  finitely generated module is surjective when `E` is injective with only scalar endomorphisms.
-* `Function.Exact.injective_applyₗ`: injectivity of evaluation descends along a presentation.
-* `Module.IsReflexive.of_injective_of_finitePresentation`: over a self-injective ring every
+* {forward}`TauCeti.surjective_applyₗ_of_finite_of_end_eq_smul`: evaluation into the double
+  $`E`-dual of a finitely generated module is surjective when $`E` is injective with only scalar
+  endomorphisms.
+* {forward}`Function.Exact.injective_applyₗ`: injectivity of evaluation descends along a
+  presentation.
+* {forward}`Module.IsReflexive.of_injective_of_finitePresentation`: over a self-injective ring every
   finitely presented module is reflexive.
-* `Module.IsReflexive.of_injective_of_finite`: over a Noetherian self-injective ring every finitely
-  generated module is reflexive.
+* {forward}`Module.IsReflexive.of_injective_of_finite`: over a Noetherian self-injective ring every
+  finitely generated module is reflexive.
 
 ## References
 
 * The Stacks Project, Proposition 47.7.8, Matlis duality, Tag 08Z9.
-* [SGA 4, Exposé XVIII], 3.2.6, for biduality of finite modules over a self-injective coefficient
+* \[SGA 4, Exposé XVIII\], 3.2.6, for biduality of finite modules over a self-injective coefficient
   ring.
 -/
 
@@ -86,9 +91,9 @@ variable {R : Type u} [CommRing R] {E : Type v} [AddCommGroup E] [Module R E]
   {N P M : Type*} [AddCommGroup N] [Module R N] [AddCommGroup P] [Module R P]
   [AddCommGroup M] [Module R M]
 
-/-- Injectivity of evaluation into the double `E`-dual descends along a presentation: for
-`E` injective and an exact sequence `N → P → M → 0`, if evaluation is surjective for `N` and
-injective for `P`, then it is injective for `M`. -/
+/-- Injectivity of evaluation into the double {lean}`E`-dual descends along a presentation: for
+{lean}`E` injective and an exact sequence $`N \to P \to M \to 0`, if evaluation is surjective for
+{lean}`N` and injective for {lean}`P`, then it is injective for {lean}`M`. -/
 theorem injective_applyₗ [Small.{v} R] [Module.Injective R E]
     {f : N →ₗ[R] P} {g : P →ₗ[R] M} (hfg : Function.Exact f g) (hg : Function.Surjective g)
     (hN : Function.Surjective (applyₗ : N →ₗ[R] (N →ₗ[R] E) →ₗ[R] E))
@@ -118,8 +123,8 @@ section Semiring
 
 variable {R : Type u} [CommSemiring R] {E : Type v} [AddCommMonoid E] [Module R E]
 
-/-- If every endomorphism of `E` is scalar, evaluation into the double `E`-dual of a finite
-free module is surjective. -/
+/-- If every endomorphism of {lean}`E` is scalar, evaluation into the double {lean}`E`-dual of a
+finite free module is surjective. -/
 theorem surjective_applyₗ_pi_of_end_eq_smul
     (hE : ∀ f : Module.End R E, ∃ r : R, f = r • LinearMap.id)
     (ι : Type*) [Finite ι] :
@@ -144,8 +149,8 @@ end Semiring
 
 variable {R : Type u} [CommRing R] {E : Type v} [AddCommGroup E] [Module R E]
 
-/-- If `E` is injective and every endomorphism of `E` is scalar, every finitely generated
-module maps surjectively onto its double `E`-dual by evaluation. -/
+/-- If {lean}`E` is injective and every endomorphism of {lean}`E` is scalar, every finitely
+generated module maps surjectively onto its double {lean}`E`-dual by evaluation. -/
 theorem surjective_applyₗ_of_finite_of_end_eq_smul [Small.{v} R] [Module.Injective R E]
     (hE : ∀ f : Module.End R E, ∃ r : R, f = r • LinearMap.id)
     (M : Type w) [AddCommGroup M] [Module R M] [Module.Finite R M] :
@@ -161,9 +166,9 @@ open LinearMap
 
 variable (R : Type u) [CommRing R]
 
-/-- **Biduality over a self-injective ring**: every finitely presented module over a
-self-injective commutative ring is reflexive. Projectivity is not needed. Over a Noetherian ring
-every finitely generated module is finitely presented, see `IsReflexive.of_injective_of_finite`. -/
+/-- *Biduality over a self-injective ring*: every finitely presented module over a self-injective
+commutative ring is reflexive. Projectivity is not needed. Over a Noetherian ring every finitely
+generated module is finitely presented, see {forward}`IsReflexive.of_injective_of_finite`. -/
 instance (priority := 900) IsReflexive.of_injective_of_finitePresentation [Module.Injective R R]
     (M : Type*) [AddCommGroup M] [Module R M] [Module.FinitePresentation R M] :
     IsReflexive R M := by
@@ -177,8 +182,8 @@ instance (priority := 900) IsReflexive.of_injective_of_finitePresentation [Modul
   · rw [Dual.eval_eq_applyₗ]
     exact TauCeti.surjective_applyₗ_of_finite_of_end_eq_smul hR M
 
-/-- **Biduality over a Noetherian self-injective ring**: every finitely generated module is
-reflexive, so evaluation into its double dual is bijective (`Module.bijective_dual_eval`). -/
+/-- *Biduality over a Noetherian self-injective ring*: every finitely generated module is
+reflexive, so evaluation into its double dual is bijective ({name}`Module.bijective_dual_eval`). -/
 instance (priority := 900) IsReflexive.of_injective_of_finite [IsNoetherianRing R]
     [Module.Injective R R] (M : Type*) [AddCommGroup M] [Module R M] [Module.Finite R M] :
     IsReflexive R M :=

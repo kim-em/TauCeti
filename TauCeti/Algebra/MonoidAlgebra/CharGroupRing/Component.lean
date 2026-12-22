@@ -9,53 +9,68 @@ public import TauCeti.Algebra.MonoidAlgebra.CharGroupRing.Norm
 public import TauCeti.Algebra.MonoidAlgebra.TwistedProj
 public import TauCeti.RepresentationTheory.GroupAlgebra.IdempotentEval
 public import TauCeti.RingTheory.Idempotents.Corner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Character components of group rings as character group rings
 
-Let `O` be a commutative ring (or commutative semiring, where subtraction is not needed), `G` a
-commutative group, `H` a subgroup of `G`, and `χ : H →* Oˣ` a character of `H`. Let
-`Ψ_χ = {ψ : G →* Oˣ | ψ.comp H.subtype = χ}` be the set of characters of `G` extending `χ`.
-Following Dasgupta and Kakde (§2.2), this file relates the character group ring `R_{Ψ_χ}` to
-character idempotents, norm quotients, and complementary subgroup rings:
+Let $`O` be a commutative ring (or commutative semiring, where subtraction is not needed), $`G` a
+commutative group, $`H` a subgroup of $`G`, and $`\chi` (a monoid homomorphism from $`H` to
+$`O^\times`) a character of $`H`. Let
+$`\Psi_{\chi} = \{\psi \in \operatorname{Hom}(G, O^\times) \mid \psi|_H = \chi\}` be the set of
+characters of $`G` extending $`\chi`. Following Dasgupta and Kakde (§2.2), this file relates the
+character group ring $`R_{\Psi_{\chi}}` to character idempotents, norm quotients, and complementary
+subgroup rings:
 
-* **Idempotent description and product decomposition** (when `H` is finite and `#H` is a unit in
-  `O`): the embedded character idempotent `e_χ = (#H)⁻¹ ∑_{h ∈ H} χ(h)⁻¹ h ∈ O[G]` evaluates to `1`
-  on `Ψ_χ`, and when `O` is a domain it evaluates to `0` on every other character of `G`. When `G`
-  is finite and `O` is a domain with enough roots of unity of order `exponent G`,
-  `ker α_{Ψ_χ} = (1 - e_χ)`, `R_{Ψ_χ}` is canonically isomorphic to the idempotent corner
-  `e_χ O[G] e_χ` (`Set.charGroupRing.componentCornerAlgEquiv`), and the projections assemble into
-  an `O`-algebra isomorphism `O[G] ≃ₐ[O] ∏_χ R_{Ψ_χ}` (`Set.charGroupRing.piComponentAlgEquiv`).
-  Neither a complement to `H` in `G` nor any hypothesis on the quotient `G / H` is required here.
-* **Norm quotients of a component** (Dasgupta–Kakde, Corollary 2.3): for a finite commutative group
-  `G`, a domain `O` with enough roots of unity of order `exponent G`, and any two subgroups
-  `H, I ≤ G` with `#H` a unit in `O`, the quotient of `R_{Ψ_χ}` by the image of the norm element
-  `N_I = ∑_{σ ∈ I} σ` is canonically isomorphic to `R_{Ψ_χ ∩ Ψ_I}`, where
-  `Ψ_I = {ψ | ¬ I ≤ ψ.ker}` (`Set.charGroupRing.componentQuotientSpanNormAlgEquiv`).
-* **Complementary subgroup isomorphism** (`R_{Ψ_χ} ≃ₐ[O] O[P]`): when `P` and `H` are complementary
-  subgroups of `G` (`P.IsComplement' H`, e.g. `G = G_p × G'`), the `χ`-twisted projection
-  `MonoidAlgebra.componentProj hPH χ : O[G] →ₐ[O] O[P]` compares directly with `proj` and induces
-  `R_{Ψ_χ} ≃ₐ[O] O[P]` over a domain with enough roots of unity of order `exponent P` for finite
-  `P` *without* assuming that `#H` is a unit in `O` (`Set.charGroupRing.componentEquiv`), because
-  characters of `P` pair bijectively with members of `Ψ_χ` via `Subgroup.IsComplement'.extendChar`.
+* *Idempotent description and product decomposition* (when $`H` is finite and $`\#H` is a unit in
+  $`O`): the embedded character idempotent
+  $`e_{\chi} = (\#H)^{-1} \sum_{h \in H} \chi(h)^{-1} h \in O[G]` evaluates to $`1` on
+  $`\Psi_{\chi}`, and when $`O` is a domain it evaluates to $`0` on every other character of $`G`.
+  When $`G` is finite and $`O` is a domain with enough roots of unity of order
+  $`\operatorname{exponent}(G)`, $`\ker \alpha_{\Psi_{\chi}} = (1 - e_{\chi})`, $`R_{\Psi_{\chi}}`
+  is canonically isomorphic to the idempotent corner $`e_{\chi} O[G] e_{\chi}`
+  ({forward}`Set.charGroupRing.componentCornerAlgEquiv`), and the projections assemble into an
+  $`O`-algebra isomorphism $`O[G] \simeq_{O\text{-alg}} \prod_{\chi} R_{\Psi_{\chi}}`
+  ({forward}`Set.charGroupRing.piComponentAlgEquiv`). Neither a complement to $`H` in $`G` nor any
+  hypothesis on the quotient $`G / H` is required here.
+* *Norm quotients of a component* (Dasgupta–Kakde, Corollary 2.3): for a finite commutative group
+  $`G`, a domain $`O` with enough roots of unity of order $`\operatorname{exponent}(G)`, and any two
+  subgroups $`H, I \le G` with $`\#H` a unit in $`O`, the quotient of $`R_{\Psi_{\chi}}` by the
+  image of the norm element $`N_I = \sum_{\sigma \in I} \sigma` is canonically isomorphic to
+  $`R_{\Psi_{\chi} \cap \Psi_I}`, where $`\Psi_I = \{\psi \mid I \not\le \ker \psi\}`
+  ({forward}`Set.charGroupRing.componentQuotientSpanNormAlgEquiv`).
+* *Complementary subgroup isomorphism* ($`R_{\Psi_{\chi}} \simeq_{O\text{-alg}} O[P]`): when $`P`
+  and $`H` are complementary subgroups of $`G` ({name}`Subgroup.IsComplement'` for $`P` and $`H`,
+  e.g. $`G = G_p \times G'`), the $`\chi`-twisted projection
+  {name}`MonoidAlgebra.componentProj`, an $`O`-algebra homomorphism $`O[G] \to O[P]`, compares
+  directly with {name (full := Set.charGroupRing.proj)}`proj` and induces
+  $`R_{\Psi_{\chi}} \simeq_{O\text{-alg}} O[P]` over a domain with enough roots of unity of order
+  $`\operatorname{exponent}(P)` for finite $`P` _without_ assuming that $`\#H` is a unit in $`O`
+  ({forward}`Set.charGroupRing.componentEquiv`), because characters of $`P` pair bijectively with
+  members of $`\Psi_{\chi}` via {name}`Subgroup.IsComplement'.extendChar`.
 
 ## Main definitions
 
-* `Set.charGroupRing.componentCornerAlgEquiv`: for finite `G` and a domain `O` with enough roots of
-  unity, the identification `R_{Ψ_χ} ≃ₐ[O] e_χ O[G] e_χ` with the idempotent corner when `#H` is
-  a unit in `O`.
-* `Set.charGroupRing.piComponentAlgEquiv`: for finite `G` and a domain `O` with enough roots of
-  unity, the decomposition `O[G] ≃ₐ[O] ∏_χ R_{Ψ_χ}` when `#H` is a unit in `O`.
-* `Set.charGroupRing.componentQuotientSpanNormAlgEquiv`: for finite `G` and a domain `O` with
-  enough roots of unity, the norm-quotient isomorphism
-  `R_{Ψ_χ} / (α_{Ψ_χ}(N_I)) ≃ₐ[O] R_{Ψ_χ ∩ Ψ_I}` when `#H` is a unit in `O`
-  (Dasgupta–Kakde, Corollary 2.3).
-* `Set.charGroupRing.componentEquiv`: for finite `P` and a domain `O` with enough roots of unity of
-  order `exponent P`, the `O`-algebra isomorphism `R_{Ψ_χ} ≃ₐ[O] O[P]`.
+* {forward}`Set.charGroupRing.componentCornerAlgEquiv`: for finite $`G` and a domain $`O` with
+  enough roots of unity, the identification
+  $`R_{\Psi_{\chi}} \simeq_{O\text{-alg}} e_{\chi} O[G] e_{\chi}` with the idempotent corner when
+  $`\#H` is a unit in $`O`.
+* {forward}`Set.charGroupRing.piComponentAlgEquiv`: for finite $`G` and a domain $`O` with enough
+  roots of unity, the decomposition $`O[G] \simeq_{O\text{-alg}} \prod_{\chi} R_{\Psi_{\chi}}` when
+  $`\#H` is a unit in $`O`.
+* {forward}`Set.charGroupRing.componentQuotientSpanNormAlgEquiv`: for finite $`G` and a domain $`O`
+  with enough roots of unity, the norm-quotient isomorphism
+  $`R_{\Psi_{\chi}} / (\alpha_{\Psi_{\chi}}(N_I)) \simeq_{O\text{-alg}} R_{\Psi_{\chi} \cap \Psi_I}`
+  when $`\#H` is a unit in $`O` (Dasgupta–Kakde, Corollary 2.3).
+* {forward}`Set.charGroupRing.componentEquiv`: for finite $`P` and a domain $`O` with enough roots
+  of unity of order $`\operatorname{exponent}(P)`, the $`O`-algebra isomorphism
+  $`R_{\Psi_{\chi}} \simeq_{O\text{-alg}} O[P]`.
 
 ## References
 
-* S. Dasgupta, M. Kakde, *On the Brumer–Stark conjecture*, Ann. of Math. (2) 197 (2023), §2.2
+* S. Dasgupta, M. Kakde, _On the Brumer–Stark conjecture_, Ann. of Math. (2) 197 (2023), §2.2
   (Corollary 2.3).
 -/
 
@@ -67,15 +82,16 @@ section ComponentSets
 
 variable {O G : Type*} [CommSemiring O] [CommGroup G]
 
-/-- Inclusion of `Ψ_χ ∩ Ψ_I` into `Ψ_χ`. -/
+/-- Inclusion of $`\Psi_{\chi} \cap \Psi_I` into $`\Psi_{\chi}`. -/
 theorem componentNorm_subset (H I : Subgroup G) (χ : H →* Oˣ) :
     {ψ : G →* Oˣ | ψ.comp H.subtype = χ ∧ ¬ I ≤ ψ.ker} ⊆
       {ψ : G →* Oˣ | ψ.comp H.subtype = χ} :=
   fun _ h ↦ h.left
 
-/-- For subgroups `H, I` of a finite commutative group `G` and a commutative semiring `O` with
-enough roots of unity of order `exponent G`, there exists a character of `G` extending `χ : H →* Oˣ`
-that is nontrivial on `I` if and only if `I` is not contained in `χ.ker.map H.subtype`. -/
+/-- For subgroups $`H, I` of a finite commutative group {lean}`G` and a commutative semiring
+{lean}`O` with enough roots of unity of order $`\operatorname{exponent}(G)`, there exists a
+character of {lean}`G` extending {lean}`χ : H →* Oˣ` that is nontrivial on {lean}`I` if and only if
+{lean}`I` is not contained in {lean}`χ.ker.map H.subtype`. -/
 theorem nonempty_componentNormSet_iff [Finite G]
     [HasEnoughRootsOfUnity O (Monoid.exponent G)] (H I : Subgroup G) (χ : H →* Oˣ) :
     {ψ : G →* Oˣ | ψ.comp H.subtype = χ ∧ ¬ I ≤ ψ.ker}.Nonempty ↔
@@ -114,8 +130,9 @@ section IdempotentAndNorm
 
 variable {O G : Type*} [CommRing O] [CommGroup G]
 
-/-- When `#H` is a unit in `O`, `1 - e_χ` vanishes on every character of `G` extending `χ`, where
-`e_χ` is the character idempotent of `χ` pushed forward from `O[H]` to `O[G]`. -/
+/-- When $`\#H` is a unit in {lean}`O`, $`1 - e_{\chi}` vanishes on every character of {lean}`G`
+extending {lean}`χ`, where $`e_{\chi}` is the character idempotent of {lean}`χ` pushed forward from
+$`O[H]` to $`O[G]`. -/
 theorem one_sub_charIdempotent_mem_ker_proj (H : Subgroup G) [Fintype H]
     (hH : IsUnit (Nat.card H : O)) (χ : H →* Oˣ) :
     1 - MonoidAlgebra.mapDomainAlgHom O O H.subtype (TauCeti.charIdempotent χ) ∈
@@ -127,10 +144,10 @@ theorem one_sub_charIdempotent_mem_ker_proj (H : Subgroup G) [Fintype H]
 
 variable [IsDomain O] [Finite G] [HasEnoughRootsOfUnity O (Monoid.exponent G)]
 
-/-- For a finite commutative group `G`, a domain `O` with enough roots of unity of order
-`exponent G`, a subgroup `H` with `#H` a unit in `O`, and a character `χ : H →* Oˣ`, the kernel of
-`α_{Ψ_χ} : O[G] → R_{Ψ_χ}` is the principal ideal `(1 - e_χ)` generated by the complementary
-idempotent of `χ`. -/
+/-- For a finite commutative group {lean}`G`, a domain {lean}`O` with enough roots of unity of order
+$`\operatorname{exponent}(G)`, a subgroup {lean}`H` with $`\#H` a unit in {lean}`O`, and a character
+{lean}`χ : H →* Oˣ`, the kernel of $`\alpha_{\Psi_{\chi}} : O[G] \to R_{\Psi_{\chi}}` is the
+principal ideal $`(1 - e_{\chi})` generated by the complementary idempotent of {lean}`χ`. -/
 theorem ker_proj_eq_span_one_sub_charIdempotent (H : Subgroup G) [Fintype H]
     (hH : IsUnit (Nat.card H : O)) (χ : H →* Oˣ) :
     RingHom.ker (RingHomClass.toRingHom (proj {ψ : G →* Oˣ | ψ.comp H.subtype = χ})) =
@@ -155,10 +172,11 @@ theorem ker_proj_eq_span_one_sub_charIdempotent (H : Subgroup G) [Fintype H]
           χ.charEval_charIdempotent_self (Nat.card_eq_fintype_card (α := H) ▸ hH), one_mul] at h0
         exact h0
 
-/-- **Idempotent corner description of a character component**: for a finite commutative group `G`,
-a domain `O` with enough roots of unity of order `exponent G`, and a subgroup `H` with `#H` a unit
-in `O`, the `χ`-component character group ring `R_{Ψ_χ}` is canonically isomorphic as an
-`O`-algebra to the idempotent corner `e_χ O[G] e_χ`. -/
+/-- *Idempotent corner description of a character component*: for a finite commutative group
+{lean}`G`, a domain {lean}`O` with enough roots of unity of order $`\operatorname{exponent}(G)`, and
+a subgroup {lean}`H` with $`\#H` a unit in {lean}`O`, the {lean}`χ`-component character group ring
+$`R_{\Psi_{\chi}}` is canonically isomorphic as an {lean}`O`-algebra to the idempotent corner
+$`e_{\chi} O[G] e_{\chi}`. -/
 noncomputable def componentCornerAlgEquiv (H : Subgroup G) [Fintype H]
     (hH : IsUnit (Nat.card H : O)) (χ : H →* Oˣ) :
     {ψ : G →* Oˣ | ψ.comp H.subtype = χ}.charGroupRing ≃ₐ[O]
@@ -172,7 +190,8 @@ noncomputable def componentCornerAlgEquiv (H : Subgroup G) [Fintype H]
         ((TauCeti.isIdempotentElem_mapDomainAlgHom_charIdempotent H χ).compressAlgHom_surjective
           O (Subsemigroup.mem_center_iff.mpr fun _ ↦ Commute.all _ _)))
 
-/-- `componentCornerAlgEquiv` sends `α_{Ψ_χ}(x)` to the compression of `x` by `e_χ`. -/
+/-- {name}`componentCornerAlgEquiv` sends $`\alpha_{\Psi_{\chi}}(x)` to the compression of {lean}`x`
+by $`e_{\chi}`. -/
 @[simp]
 theorem componentCornerAlgEquiv_proj (H : Subgroup G) [Fintype H]
     (hH : IsUnit (Nat.card H : O)) (χ : H →* Oˣ) (x : MonoidAlgebra O G) :
@@ -180,8 +199,8 @@ theorem componentCornerAlgEquiv_proj (H : Subgroup G) [Fintype H]
       (TauCeti.isIdempotentElem_mapDomainAlgHom_charIdempotent H χ).compress x := by
   simpa [componentCornerAlgEquiv] using IsIdempotentElem.compressAlgHom_apply _ _ _ _
 
-/-- The inverse of `componentCornerAlgEquiv` projects elements of the idempotent corner
-`e_χ O[G] e_χ` to `R_{Ψ_χ}`. -/
+/-- The inverse of {name}`componentCornerAlgEquiv` projects elements of the idempotent corner
+$`e_{\chi} O[G] e_{\chi}` to $`R_{\Psi_{\chi}}`. -/
 @[simp]
 theorem componentCornerAlgEquiv_symm_apply (H : Subgroup G) [Fintype H]
     (hH : IsUnit (Nat.card H : O)) (χ : H →* Oˣ)
@@ -192,10 +211,12 @@ theorem componentCornerAlgEquiv_symm_apply (H : Subgroup G) [Fintype H]
   rw [AlgEquiv.apply_symm_apply, componentCornerAlgEquiv_proj,
     (TauCeti.isIdempotentElem_mapDomainAlgHom_charIdempotent H χ).compress_val]
 
-/-- **Decomposition of a group ring into character components**: for a finite commutative group `G`,
-a domain `O` with enough roots of unity of order `exponent G`, and a subgroup `H ≤ G` whose order is
-invertible in `O`, the product of the canonical projections `α_{Ψ_χ} : O[G] → R_{Ψ_χ}` over all
-`χ : H →* Oˣ` is an `O`-algebra isomorphism `O[G] ≃ₐ[O] ∏_χ R_{Ψ_χ}`. -/
+/-- *Decomposition of a group ring into character components*: for a finite commutative group
+{lean}`G`, a domain {lean}`O` with enough roots of unity of order $`\operatorname{exponent}(G)`, and
+a subgroup $`H \le G` whose order is invertible in {lean}`O`, the product of the canonical
+projections $`\alpha_{\Psi_{\chi}} : O[G] \to R_{\Psi_{\chi}}` over all $`\chi` (a monoid
+homomorphism from $`H` to $`O^\times`) is an {lean}`O`-algebra isomorphism
+$`O[G] \simeq_{O\text{-alg}} \prod_{\chi} R_{\Psi_{\chi}}`. -/
 noncomputable def piComponentAlgEquiv (H : Subgroup G)
     (hH : IsUnit (Nat.card H : O)) :
     MonoidAlgebra O G ≃ₐ[O] ∀ χ : H →* Oˣ, {ψ : G →* Oˣ | ψ.comp H.subtype = χ}.charGroupRing :=
@@ -218,22 +239,24 @@ noncomputable def piComponentAlgEquiv (H : Subgroup G)
       (Ideal.quotientEquivAlgOfEq O (ker_proj_eq_span_one_sub_charIdempotent H hH χ).symm).trans
         (Ideal.quotientKerAlgEquivOfSurjective (proj_surjective _))
 
-/-- The `χ`-coordinate of `piComponentAlgEquiv` is the projection `α_{Ψ_χ}`. -/
+/-- The {lean}`χ`-coordinate of {name}`piComponentAlgEquiv` is the projection
+$`\alpha_{\Psi_{\chi}}`. -/
 @[simp]
 theorem piComponentAlgEquiv_apply (H : Subgroup G) (hH : IsUnit (Nat.card H : O))
     (x : MonoidAlgebra O G) (χ : H →* Oˣ) :
     piComponentAlgEquiv H hH x χ = proj {ψ : G →* Oˣ | ψ.comp H.subtype = χ} x := by
   simp [piComponentAlgEquiv]
 
-/-- Projecting `(piComponentAlgEquiv H hH).symm f` onto the `χ`-component recovers `f χ`. -/
+/-- Projecting {lean}`(piComponentAlgEquiv H hH).symm f` onto the {lean}`χ`-component recovers
+{lean}`f χ`. -/
 @[simp]
 theorem proj_piComponentAlgEquiv_symm (H : Subgroup G) (hH : IsUnit (Nat.card H : O))
     (f : ∀ χ : H →* Oˣ, {ψ : G →* Oˣ | ψ.comp H.subtype = χ}.charGroupRing) (χ : H →* Oˣ) :
     proj {ψ : G →* Oˣ | ψ.comp H.subtype = χ} ((piComponentAlgEquiv H hH).symm f) = f χ := by
   rw [← piComponentAlgEquiv_apply H hH _ χ, (piComponentAlgEquiv H hH).apply_symm_apply]
 
-/-- Evaluating `(piComponentAlgEquiv H hH).symm f` at any character `ψ : G →* Oˣ` reads off the
-`ψ`-coordinate of `f (ψ.comp H.subtype)`. -/
+/-- Evaluating {lean}`(piComponentAlgEquiv H hH).symm f` at any character {lean}`ψ : G →* Oˣ` reads
+off the {lean}`ψ`-coordinate of {lean}`f (ψ.comp H.subtype)`. -/
 @[simp]
 theorem charEval_piComponentAlgEquiv_symm (H : Subgroup G) (hH : IsUnit (Nat.card H : O))
     (f : ∀ χ : H →* Oˣ, {ψ : G →* Oˣ | ψ.comp H.subtype = χ}.charGroupRing) (ψ : G →* Oˣ) :
@@ -243,11 +266,11 @@ theorem charEval_piComponentAlgEquiv_symm (H : Subgroup G) (hH : IsUnit (Nat.car
   rw [← coe_proj_apply (Ψ := {ψ' : G →* Oˣ | ψ'.comp H.subtype = ψ.comp H.subtype}) _ ⟨ψ, rfl⟩,
     proj_piComponentAlgEquiv_symm]
 
-/-- **Kernel of a norm-and-component character group ring** (Dasgupta–Kakde, Corollary 2.3): for a
-finite commutative group `G`, a domain `O` with enough roots of unity of order `exponent G`, and
-subgroups `H, I ≤ G` with `#H` a unit in `O`, the kernel of `α_Ψ` for
-`Ψ = {ψ | ψ.comp H.subtype = χ ∧ ¬ I ≤ ψ.ker}` is generated by `1 - e_χ` and the subgroup norm
-`N_I = ∑_{σ ∈ I} σ`. -/
+/-- *Kernel of a norm-and-component character group ring* (Dasgupta–Kakde, Corollary 2.3): for a
+finite commutative group {lean}`G`, a domain {lean}`O` with enough roots of unity of order
+$`\operatorname{exponent}(G)`, and subgroups $`H, I \le G` with $`\#H` a unit in {lean}`O`, the
+kernel of $`\alpha_{\Psi}` for $`\Psi` = {lean}`{ψ : G →* Oˣ | ψ.comp H.subtype = χ ∧ ¬ I ≤ ψ.ker}`
+is generated by $`1 - e_{\chi}` and the subgroup norm $`N_I = \sum_{\sigma \in I} \sigma`. -/
 theorem ker_proj_component_norm (H I : Subgroup G) [Fintype H] [Fintype I]
     (hH : IsUnit (Nat.card H : O)) (χ : H →* Oˣ) :
     RingHom.ker
@@ -274,9 +297,10 @@ theorem ker_proj_component_norm (H I : Subgroup G) [Fintype H] [Fintype I]
     · rw [Set.mem_singleton_iff.mp hN, SetLike.mem_coe, RingHom.mem_ker]
       exact proj_subgroupCharSum_one_eq_zero_of_forall I fun _ hψ ↦ hψ.right
 
-/-- For a finite commutative group `G`, a domain `O` with enough roots of unity of order
-`exponent G`, and subgroups `H, I ≤ G` with `#H` a unit in `O`, the kernel of the restriction
-`R_{Ψ_χ} → R_{Ψ_χ ∩ Ψ_I}` is the principal ideal generated by `α_{Ψ_χ}(N_I)`. -/
+/-- For a finite commutative group {lean}`G`, a domain {lean}`O` with enough roots of unity of order
+$`\operatorname{exponent}(G)`, and subgroups $`H, I \le G` with $`\#H` a unit in {lean}`O`, the
+kernel of the restriction $`R_{\Psi_{\chi}} \to R_{\Psi_{\chi} \cap \Psi_I}` is the principal ideal
+generated by $`\alpha_{\Psi_{\chi}}(N_I)`. -/
 theorem ker_restrictAlgHom_component_norm (H I : Subgroup G) [Fintype I]
     (hH : IsUnit (Nat.card H : O)) (χ : H →* Oˣ) :
     RingHom.ker (RingHomClass.toRingHom (restrictAlgHom (componentNorm_subset H I χ))) =
@@ -294,11 +318,12 @@ theorem ker_restrictAlgHom_component_norm (H I : Subgroup G) [Fintype I]
     RingHom.mem_ker.mp (one_sub_charIdempotent_mem_ker_proj H hH χ)
   simp only [Set.image_pair, RingHom.coe_coe, hzero, Ideal.span_insert_zero]
 
-/-- **Norm quotients of a character component are character group rings** (Dasgupta–Kakde,
-Corollary 2.3): for a finite commutative group `G`, a domain `O` with enough roots of unity of
-order `exponent G`, and subgroups `H, I ≤ G` with `#H` a unit in `O`, dividing the `χ`-component
-`R_{Ψ_χ}` by the image of the norm element `N_I = ∑_{σ ∈ I} σ` yields the character group ring
-`R_{Ψ_χ ∩ Ψ_I}` of characters extending `χ` that are nontrivial on `I`. -/
+/-- *Norm quotients of a character component are character group rings* (Dasgupta–Kakde, Corollary
+2.3): for a finite commutative group {lean}`G`, a domain {lean}`O` with enough roots of unity of
+order $`\operatorname{exponent}(G)`, and subgroups $`H, I \le G` with $`\#H` a unit in {lean}`O`,
+dividing the {lean}`χ`-component $`R_{\Psi_{\chi}}` by the image of the norm element
+$`N_I = \sum_{\sigma \in I} \sigma` yields the character group ring $`R_{\Psi_{\chi} \cap \Psi_I}`
+of characters extending {lean}`χ` that are nontrivial on {lean}`I`. -/
 noncomputable def componentQuotientSpanNormAlgEquiv (H I : Subgroup G) [Fintype I]
     (hH : IsUnit (Nat.card H : O)) (χ : H →* Oˣ) :
     ({ψ : G →* Oˣ | ψ.comp H.subtype = χ}.charGroupRing ⧸
@@ -309,7 +334,8 @@ noncomputable def componentQuotientSpanNormAlgEquiv (H I : Subgroup G) [Fintype 
     (Ideal.quotientKerAlgEquivOfSurjective
       (restrictAlgHom_surjective (componentNorm_subset H I χ)))
 
-/-- `componentQuotientSpanNormAlgEquiv` acts on residue classes in `R_{Ψ_χ}` by `restrictAlgHom`. -/
+/-- {name}`componentQuotientSpanNormAlgEquiv` acts on residue classes in $`R_{\Psi_{\chi}}` by
+{name}`restrictAlgHom`. -/
 @[simp]
 theorem componentQuotientSpanNormAlgEquiv_mk (H I : Subgroup G) [Fintype I]
     (hH : IsUnit (Nat.card H : O)) (χ : H →* Oˣ)
@@ -322,8 +348,9 @@ theorem componentQuotientSpanNormAlgEquiv_mk (H I : Subgroup G) [Fintype I]
       restrictAlgHom (componentNorm_subset H I χ) y := by
   simp [componentQuotientSpanNormAlgEquiv]
 
-/-- The inverse of `componentQuotientSpanNormAlgEquiv` sends `α_{Ψ_χ ∩ Ψ_I}(x)` to the residue
-class of `α_{Ψ_χ}(x)` modulo `(N_I)`. -/
+/-- The inverse of {name}`componentQuotientSpanNormAlgEquiv` sends
+$`\alpha_{\Psi_{\chi} \cap \Psi_I}(x)` to the residue class of $`\alpha_{\Psi_{\chi}}(x)` modulo
+$`(N_I)`. -/
 @[simp]
 theorem componentQuotientSpanNormAlgEquiv_symm_proj (H I : Subgroup G) [Fintype I]
     (hH : IsUnit (Nat.card H : O)) (χ : H →* Oˣ) (x : MonoidAlgebra O G) :
@@ -344,15 +371,17 @@ section CommSemiring
 
 variable {O G : Type*} [CommSemiring O] [CommGroup G] {P H : Subgroup G}
 
-/-- For complementary subgroups `P.IsComplement' H`, the `χ`-component character set
-`{ψ : G →* Oˣ | ψ.comp H.subtype = χ}` is always nonempty, witnessed by `hPH.extendChar 1 χ`. -/
+/-- For complementary subgroups {lean}`P.IsComplement' H`, the {lean}`χ`-component character set
+{lean}`{ψ : G →* Oˣ | ψ.comp H.subtype = χ}` is always nonempty, witnessed by
+{lean}`hPH.extendChar 1 χ`. -/
 theorem nonempty_componentSet (hPH : P.IsComplement' H) (χ : H →* Oˣ) :
     {ψ : G →* Oˣ | ψ.comp H.subtype = χ}.Nonempty :=
   ⟨hPH.extendChar 1 χ, hPH.extendChar_comp_right 1 χ⟩
 
-/-- For complementary subgroups `P.IsComplement' H` of a commutative group `G` with `P` finite
-and any nontrivial subgroup `I ≤ P`, when `O` has enough roots of unity of order `exponent P`,
-there exists a character of `G` extending `χ` that is nontrivial on `I`. -/
+/-- For complementary subgroups {lean}`P.IsComplement' H` of a commutative group {lean}`G` with
+{lean}`P` finite and any nontrivial subgroup $`I \le P`, when {lean}`O` has enough roots of unity of
+order $`\operatorname{exponent}(P)`, there exists a character of {lean}`G` extending {lean}`χ` that
+is nontrivial on {lean}`I`. -/
 theorem nonempty_componentNormSet [Finite P] [HasEnoughRootsOfUnity O (Monoid.exponent P)]
     {I : Subgroup G} (hPH : P.IsComplement' H) (hIP : I ≤ P) (hI : I ≠ ⊥) (χ : H →* Oˣ) :
     {ψ : G →* Oˣ | ψ.comp H.subtype = χ ∧ ¬ I ≤ ψ.ker}.Nonempty := by
@@ -375,9 +404,10 @@ section Domain
 
 variable [IsDomain O] [Finite P] [HasEnoughRootsOfUnity O (Monoid.exponent P)]
 
-/-- For complementary subgroups `P.IsComplement' H` with `P` finite and a domain `O` with enough
-roots of unity of order `exponent P`, `α_{Ψ_χ}` and `MonoidAlgebra.componentProj hPH χ` have the
-same kernel, even when `H` is infinite or `#H` is not a unit in `O`. -/
+/-- For complementary subgroups {lean}`P.IsComplement' H` with {lean}`P` finite and a domain
+{lean}`O` with enough roots of unity of order $`\operatorname{exponent}(P)`, $`\alpha_{\Psi_{\chi}}`
+and {lean}`MonoidAlgebra.componentProj hPH χ` have the same kernel, even when {lean}`H` is infinite
+or $`\#H` is not a unit in {lean}`O`. -/
 theorem ker_proj_eq_ker_componentProj (hPH : P.IsComplement' H) (χ : H →* Oˣ) :
     RingHom.ker (RingHomClass.toRingHom (proj {ψ : G →* Oˣ | ψ.comp H.subtype = χ})) =
       RingHom.ker (RingHomClass.toRingHom (MonoidAlgebra.componentProj hPH χ)) := by
@@ -392,24 +422,27 @@ theorem ker_proj_eq_ker_componentProj (hPH : P.IsComplement' H) (χ : H →* Oˣ
     have hψ' : hPH.extendChar (ψ.comp P.subtype) χ = ψ := hψ ▸ hPH.extendChar_comp_self ψ
     rw [← hψ', ← MonoidAlgebra.charEval_componentProj, hx, map_zero]
 
-/-- **The `χ`-component character group ring is isomorphic to `O[P]`** (Dasgupta–Kakde, §2.2): for
-complementary subgroups `P.IsComplement' H` with `P` finite and a domain `O` with enough roots of
-unity of order `exponent P`, `R_{Ψ_χ} ≃ₐ[O] O[P]`. No finiteness or invertibility hypothesis on
-`H` is required. -/
+/-- *The {lean}`χ`-component character group ring is isomorphic to $`O[P]`* (Dasgupta–Kakde, §2.2):
+for complementary subgroups {lean}`P.IsComplement' H` with {lean}`P` finite and a domain {lean}`O`
+with enough roots of unity of order $`\operatorname{exponent}(P)`,
+$`R_{\Psi_{\chi}} \simeq_{O\text{-alg}} O[P]`. No finiteness or invertibility hypothesis on
+{lean}`H` is required. -/
 noncomputable def componentEquiv (hPH : P.IsComplement' H) (χ : H →* Oˣ) :
     {ψ : G →* Oˣ | ψ.comp H.subtype = χ}.charGroupRing ≃ₐ[O] MonoidAlgebra O P :=
   (Ideal.quotientKerAlgEquivOfSurjective (proj_surjective _)).symm.trans <|
     (Ideal.quotientEquivAlgOfEq O (ker_proj_eq_ker_componentProj hPH χ)).trans
       (Ideal.quotientKerAlgEquivOfSurjective (MonoidAlgebra.componentProj_surjective hPH χ))
 
-/-- `componentEquiv` sends `α_{Ψ_χ}(x)` to `MonoidAlgebra.componentProj hPH χ x`. -/
+/-- {name}`componentEquiv` sends $`\alpha_{\Psi_{\chi}}(x)` to
+{lean}`MonoidAlgebra.componentProj hPH χ x`. -/
 @[simp]
 theorem componentEquiv_proj (hPH : P.IsComplement' H) (χ : H →* Oˣ) (x : MonoidAlgebra O G) :
     componentEquiv hPH χ (proj {ψ : G →* Oˣ | ψ.comp H.subtype = χ} x) =
       MonoidAlgebra.componentProj hPH χ x := by
   simp [componentEquiv]
 
-/-- The inverse of `componentEquiv` embeds `y ∈ O[P]` into `O[G]` and projects to `R_{Ψ_χ}`. -/
+/-- The inverse of {name}`componentEquiv` embeds $`y \in O[P]` into $`O[G]` and projects to
+$`R_{\Psi_{\chi}}`. -/
 @[simp]
 theorem componentEquiv_symm_apply (hPH : P.IsComplement' H) (χ : H →* Oˣ)
     (y : MonoidAlgebra O P) :
@@ -420,8 +453,8 @@ theorem componentEquiv_symm_apply (hPH : P.IsComplement' H) (χ : H →* Oˣ)
   rw [AlgEquiv.apply_symm_apply, componentEquiv_proj,
     MonoidAlgebra.componentProj_mapDomainAlgHom_left]
 
-/-- Evaluating `componentEquiv hPH χ y` at a character `φ : P →* Oˣ` reads off the
-`hPH.extendChar φ χ`-coordinate of `y`. -/
+/-- Evaluating {lean}`componentEquiv hPH χ y` at a character {lean}`φ : P →* Oˣ` reads off the
+{lean}`hPH.extendChar φ χ`-coordinate of {lean}`y`. -/
 @[simp]
 theorem charEval_componentEquiv (hPH : P.IsComplement' H) (χ : H →* Oˣ) (φ : P →* Oˣ)
     (y : {ψ : G →* Oˣ | ψ.comp H.subtype = χ}.charGroupRing) :

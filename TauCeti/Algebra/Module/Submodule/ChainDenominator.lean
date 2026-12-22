@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Ring.Subsemiring.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Clearing denominators along a chain
 
@@ -24,7 +26,7 @@ public section
 
 namespace Submodule
 
-/-- Clearing each edge by `d` clears the endpoint at step `j` by `d ^ j`. -/
+/-- Clearing each edge by {lean}`d` clears the endpoint at step {lean}`j` by $`d^j`. -/
 theorem pow_smul_mem_of_chain {R : Type*} [Semiring R] {O : Subsemiring R} {m : ℕ}
     {V : Fin (m + 1) → Type*} [∀ j, AddCommMonoid (V j)] [∀ j, Module R (V j)]
     (L : ∀ j, Submodule O (V j)) (v : ∀ j, V j)
@@ -38,8 +40,8 @@ theorem pow_smul_mem_of_chain {R : Type*} [Semiring R] {O : Subsemiring R} {m : 
     simpa only [Fin.val_succ, Fin.val_castSucc, pow_succ', mul_smul, map_smul, hv] using
       hA j (d ^ j.val • v j.castSucc) ih
 
-/-- If `d` clears each edge of both chains, and `a` clears the pairing of integral
-endpoints, then `a * d ^ (2 * m)` clears the weighted sum of pairings. The coefficients
+/-- If {lean}`d` clears each edge of both chains, and {lean}`a` clears the pairing of integral
+endpoints, then $`a \cdot d^{2 \cdot m}` clears the weighted sum of pairings. The coefficients
 of the sum must be integral, but the same denominator works for every finite sum. -/
 theorem mul_pow_mul_sum_pairing_mem_of_chain {R : Type*} [CommSemiring R] {O : Subsemiring R}
     {m : ℕ} {V : Bool → Fin (m + 1) → Type*} [∀ z j, AddCommMonoid (V z j)]

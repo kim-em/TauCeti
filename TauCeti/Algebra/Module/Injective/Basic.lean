@@ -7,19 +7,23 @@ module
 
 public import Mathlib.Algebra.Module.Injective
 import Mathlib.Algebra.Ring.NonZeroDivisors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Retracts and divisibility of injective modules
 
 A retract of an injective module in the same universe is injective, straight from the class
-`Module.Injective`. An injective module is divisible by every element `n` whose right
-multiplication on the ring is injective: extend `a ↦ a • x` along right multiplication by `n`.
+{name}`Module.Injective`. An injective module is divisible by every element $`n` whose right
+multiplication on the ring is injective: extend $`a \mapsto a \cdot x` along right multiplication by
+$`n`.
 
 ## Main results
 
-* `Module.Injective.of_leftInverse`: a retract of an injective module of the same universe is
-  injective.
-* `Module.Injective.exists_smul_eq`: an injective module is divisible by every right
+* {forward}`Module.Injective.of_leftInverse`: a retract of an injective module of the same universe
+  is injective.
+* {forward}`Module.Injective.exists_smul_eq`: an injective module is divisible by every right
   non-zero-divisor.
 -/
 
@@ -30,16 +34,17 @@ universe u v
 variable {R : Type u} [Ring R] {Q : Type v} [AddCommGroup Q] [Module R Q]
   {M : Type v} [AddCommGroup M] [Module R M]
 
-/-- **Injective modules are closed under retracts.** If `M` admits a split inclusion into an
-injective module `Q` of the same universe, then `M` is injective. -/
+/-- *Injective modules are closed under retracts.* If {lean}`M` admits a split inclusion into an
+injective module {lean}`Q` of the same universe, then {lean}`M` is injective. -/
 theorem Module.Injective.of_leftInverse (hQ : Module.Injective R Q) (s : M →ₗ[R] Q)
     (r : Q →ₗ[R] M) (hrs : ∀ m, r (s m) = m) : Module.Injective R M :=
   ⟨fun X Y _ _ _ _ f hf g => by
     obtain ⟨h, hh⟩ := hQ.out f hf (s ∘ₗ g)
     exact ⟨r ∘ₗ h, fun x => by simp only [LinearMap.comp_apply, hh, hrs]⟩⟩
 
-/-- **An injective module is divisible by right non-zero-divisors**: if right multiplication by
-`n` on `R` is injective, every element of an injective module is a multiple of `n`. -/
+/-- *An injective module is divisible by right non-zero-divisors*: if right multiplication by
+{lean}`n` on {lean}`R` is injective, every element of an injective module is a multiple of
+{lean}`n`. -/
 theorem Module.Injective.exists_smul_eq [Module.Injective R Q] [Small.{v} R] {n : R}
     (hn : n ∈ nonZeroDivisorsRight R) (x : Q) : ∃ y : Q, n • y = x := by
   -- Extend `a ↦ a • x` along right multiplication by `n`, and evaluate at `1`.

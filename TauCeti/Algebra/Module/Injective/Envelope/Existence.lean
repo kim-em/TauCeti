@@ -8,43 +8,48 @@ module
 public import TauCeti.Algebra.Module.Injective.Envelope.Basic
 import TauCeti.Algebra.Module.Injective.Basic
 import Mathlib.Algebra.Category.ModuleCat.EnoughInjectives
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of injective envelopes
 
 Every module has an injective envelope (Eckmann–Schopf). More precisely, every embedding
-`i : M →ₗ[R] Q` into an injective module restricts to an injective envelope of `M` inside `Q`
-(`LinearMap.exists_isInjectiveEnvelope_submodule`), and since every module embeds into an injective
-module, every module has an injective envelope in its own universe, for a ring small relative to
-that universe, which is automatic when the ring and the module share a universe
-(`TauCeti.exists_isInjectiveEnvelope`). By `TauCeti.IsInjectiveEnvelope.exists_linearEquiv` this
-envelope is unique up to isomorphism. In particular this provides the injective hull `E(k)` of the
-residue field of a local ring, the dualizing module of Matlis duality.
+$`i \colon M \to Q`, an $`R`-linear map, into an injective module restricts to an injective envelope
+of $`M` inside $`Q` ({forward}`LinearMap.exists_isInjectiveEnvelope_submodule`), and since every
+module embeds into an injective module, every module has an injective envelope in its own universe,
+for a ring small relative to that universe, which is automatic when the ring and the module share a
+universe ({forward}`TauCeti.exists_isInjectiveEnvelope`). By
+{name}`TauCeti.IsInjectiveEnvelope.exists_linearEquiv` this envelope is unique up to isomorphism. In
+particular this provides the injective hull $`E(k)` of the residue field of a local ring, the
+dualizing module of Matlis duality.
 
-The envelope is a maximal essential extension `E` of the image of `M` inside `Q`, which exists by
+The envelope is a maximal essential extension $`E` of the image of $`M` inside $`Q`, which exists by
 Zorn's lemma: a union of a chain of essential extensions is an essential extension
-(`TauCeti.isEssential_comap_subtype_sSup`). To see that `E` is injective, choose by Zorn's lemma a
-submodule `K` of `Q` maximal among those disjoint from `E`. Then `E` embeds in `Q ⧸ K` with
-essential image (`LinearMap.exists_injective_and_isEssential_range_mkQ_comp`).
-The inclusion of `E` into `Q` extends along this embedding to a map `φ : Q ⧸ K →ₗ[R] Q`, and the
-essential image forces `φ` to be injective. The range of `φ` is then an essential extension of `M`
-containing `E`, hence equals `E`, so `Q → Q ⧸ K → E` retracts `Q` onto `E` and `E` is injective
-as a retract of an injective module.
+({name}`TauCeti.isEssential_comap_subtype_sSup`). To see that $`E` is injective, choose by Zorn's
+lemma a submodule $`K` of $`Q` maximal among those disjoint from $`E`. Then $`E` embeds in $`Q / K`
+with essential image ({name}`LinearMap.exists_injective_and_isEssential_range_mkQ_comp`). The
+inclusion of $`E` into $`Q` extends along this embedding to an $`R`-linear map
+$`\varphi \colon Q / K \to Q`, and the essential image forces $`\varphi` to be injective. The
+range of $`\varphi` is then an essential extension of $`M` containing $`E`, hence equals $`E`, so
+$`Q \to Q / K \to E` retracts $`Q` onto $`E` and $`E` is injective as a retract of an injective
+module.
 
 ## Main results
 
-* `LinearMap.exists_isInjectiveEnvelope_submodule`: an embedding into an injective module restricts
-  to an injective envelope inside that module.
-* `TauCeti.exists_isInjectiveEnvelope`: every module `M : Type v` over a ring `R` with
-  `[Small.{v} R]` (automatic when `R` and `M` share a universe) has an injective envelope in
-  `Type v`.
-* `TauCeti.moduleInjective_of_maximal_isEssential`: a maximal essential extension of a submodule
-  inside an injective module is injective.
+* {forward}`LinearMap.exists_isInjectiveEnvelope_submodule`: an embedding into an injective module
+  restricts to an injective envelope inside that module.
+* {forward}`TauCeti.exists_isInjectiveEnvelope`: every module {forward_lean}`fun (M : Type v) => M`
+  over a ring $`R` with {forward_lean}`[Small.{v} R]` (automatic when $`R` and $`M` share a
+  universe) has an injective envelope in {forward_lean}`Type v`.
+* {forward}`TauCeti.moduleInjective_of_maximal_isEssential`: a maximal essential extension of a
+  submodule inside an injective module is injective.
 
 ## References
 
-* B. Eckmann, A. Schopf, *Über injektive Moduln*, Arch. Math. 4 (1953), 75–78.
-* T. Y. Lam, *Lectures on Modules and Rings*, §3D.
+* B. Eckmann, A. Schopf, _Über injektive Moduln_, Arch. Math. 4 (1953), 75–78.
+* T. Y. Lam, _Lectures on Modules and Rings_, §3D.
 -/
 
 public section
@@ -56,8 +61,8 @@ universe u v w
 variable {R : Type u} [Ring R] {M : Type v} [AddCommGroup M] [Module R M]
   {Q : Type w} [AddCommGroup Q] [Module R Q]
 
-/-- A maximal essential extension `E` of a submodule `N` inside an injective module `Q` is
-injective (Lam, §3D). -/
+/-- A maximal essential extension {lean}`E` of a submodule {lean}`N` inside an injective module
+{lean}`Q` is injective (Lam, §3D). -/
 theorem moduleInjective_of_maximal_isEssential [Module.Injective R Q] {N E : Submodule R Q}
     (hE : Maximal (fun P : Submodule R Q => N ≤ P ∧ IsEssential (N.comap P.subtype)) E) :
     Module.Injective R E := by
@@ -88,9 +93,9 @@ theorem moduleInjective_of_maximal_isEssential [Module.Injective R Q] {N E : Sub
       Submodule.subtype_apply] using hφj e)
   exact Module.Injective.of_leftInverse ‹_› E.subtype ρ hρ
 
-/-- **Injective envelopes inside an injective module.** Every embedding into an injective module
-restricts to an injective envelope inside that module: some submodule `P` of `Q` containing the
-image is injective, with the image essential in `P`. -/
+/-- *Injective envelopes inside an injective module.* Every embedding into an injective module
+restricts to an injective envelope inside that module: some submodule $`P` of {lean}`Q` containing
+the image is injective, with the image essential in $`P`. -/
 theorem _root_.LinearMap.exists_isInjectiveEnvelope_submodule [Module.Injective R Q]
     (i : M →ₗ[R] Q) (hi : Function.Injective i) :
     ∃ (P : Submodule R Q) (hP : LinearMap.range i ≤ P),
@@ -110,8 +115,8 @@ theorem _root_.LinearMap.exists_isInjectiveEnvelope_submodule [Module.Injective 
   exact hE.prop.2
 
 variable (R M) in
-/-- **Existence of injective envelopes.** Every module has an injective envelope, in its own
-universe, for a ring small relative to that universe (automatic when `R` and `M` share a
+/-- *Existence of injective envelopes.* Every module has an injective envelope, in its own
+universe, for a ring small relative to that universe (automatic when {lean}`R` and {lean}`M` share a
 universe). -/
 theorem exists_isInjectiveEnvelope [Small.{v} R] :
     ∃ (Q : Type v) (_ : AddCommGroup Q) (_ : Module R Q) (i : M →ₗ[R] Q),

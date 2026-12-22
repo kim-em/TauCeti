@@ -9,18 +9,20 @@ public import Mathlib.Algebra.Module.LocalizedModule.Basic
 public import TauCeti.Algebra.Category.ModuleCat.FilteredColimits
 public import TauCeti.Algebra.Category.ModuleCat.SmulSequence
 
+set_option doc.verso true
+
 /-!
 # Sequential colimits computing module localization
 
-For a sequence `a` in a multiplicative submonoid `S` of `R`, the module localization at `S`
-receives a cocone from `M → M → ⋯` with transitions given by scalar multiplication by `a n`.
-The map at stage `n` divides by the product of the first `n` terms. The cocone is colimiting
-if, starting at each stage, every denominator in `S` divides a finite product of subsequent
-terms. In particular, when `M = R`, `ModuleCat.shortExact_telescopeShortComplex` gives a
-length-one free resolution of the localized ring over `R`.
+For a sequence $`a` in a multiplicative submonoid $`S` of $`R`, the module localization at $`S`
+receives a cocone from $`M \to M \to \cdots` with transitions given by scalar multiplication by
+$`a(n)`. The map at stage $`n` divides by the product of the first $`n` terms. The cocone is
+colimiting if, starting at each stage, every denominator in $`S` divides a finite product of
+subsequent terms. In particular, when $`M = R`, {name}`ModuleCat.shortExact_telescopeShortComplex`
+gives a length-one free resolution of the localized ring over $`R`.
 
-The cocone legs are assembled using Mathlib's `CategoryTheory.NatTrans.ofSequence`.
-The colimit proof applies `TauCeti.ModuleCat.isColimitOfJointlySurjectiveOfMapEqZero`.
+The cocone legs are assembled using Mathlib's {name}`CategoryTheory.NatTrans.ofSequence`.
+The colimit proof applies {name}`TauCeti.ModuleCat.isColimitOfJointlySurjectiveOfMapEqZero`.
 -/
 
 public section
@@ -50,8 +52,8 @@ noncomputable def localizationSequentialCoconeLegs :
       LinearMap.id_apply, prod_range_succ]
     exact mk'_cancel_right f x (∏ k ∈ Finset.range n, a k) (a n)
 
-/-- The localization cocone on the sequence with transition scalars `a n`. Its point is the
-chosen localized module `N`. -/
+/-- The localization cocone on the sequence with transition scalars $`a(n)`. Its point is the
+chosen localized module {lean}`N`. -/
 @[expose, implicit_reducible]
 noncomputable def localizationSequentialCocone :
     Cocone ((ModuleCat.of R M).smulSequence fun n ↦ (a n : R)) where
@@ -63,8 +65,8 @@ noncomputable def localizationSequentialCocone :
 theorem localizationSequentialCocone_pt :
     (f.localizationSequentialCocone a).pt = ModuleCat.of R N := (rfl)
 
-/-- The map from the `n`-th stage sends `x` to `x` divided by the product of the first `n`
-scalars. -/
+/-- The map from the {lean}`n`-th stage sends {lean}`x` to {lean}`x` divided by the product of the
+first {lean}`n` scalars. -/
 @[simp↓]
 theorem localizationSequentialCocone_ι_app (n : ℕ) (x : M) :
     (f.localizationSequentialCocone a).ι.app n x = mk' f x (∏ k ∈ Finset.range n, a k) := by

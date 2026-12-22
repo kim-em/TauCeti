@@ -8,57 +8,63 @@ module
 public import Mathlib.Algebra.Algebra.Operations
 public import TauCeti.Algebra.Module.GradedModule.DirectSum
 public import TauCeti.Algebra.Module.GradedModule.Shift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded modules generated in one degree
 
-An internally graded module is generated in degree `d` when its degree-`d` homogeneous piece
-generates the underlying module.  This is the module-theoretic condition imposed on the `i`th
-projective in a linear resolution: after choosing the degree of the resolved module, its `i`th
+An internally graded module is generated in degree $`d` when its degree-$`d` homogeneous piece
+generates the underlying module.  This is the module-theoretic condition imposed on the $`i`th
+projective in a linear resolution: after choosing the degree of the resolved module, its $`i`th
 projective is generated in the correspondingly shifted degree.
 
-The definition is phrased using `Submodule.span`, so it does not depend on a choice of homogeneous
-generators, and it allows any index type. The results below give the API needed to use it without
-unfolding: generation is invariant under transport by a linear equivalence, its degree changes
-predictably when the grading is shifted, and linear maps out of the module are determined by the
-indicated homogeneous piece.
+The definition is phrased using {name}`Submodule.span`, so it does not depend on a choice of
+homogeneous generators, and it allows any index type. The results below give the API needed to use
+it without unfolding: generation is invariant under transport by a linear equivalence, its degree
+changes predictably when the grading is shifted, and linear maps out of the module are determined by
+the indicated homogeneous piece.
 
 For the integer-graded scalar results, a compatible direct-sum decomposition of the scalar
 semiring suffices; multiplicative grading laws and a commutative base semiring are not needed.
 
 ## Main definitions
 
-* `TauCeti.InternalGrading.IsGeneratedInDegree`: the degree-`d` piece spans the whole module.
+* {forward}`TauCeti.InternalGrading.IsGeneratedInDegree`: the degree-$`d` piece spans the whole
+  module.
 
 ## Main results
 
-* `TauCeti.InternalGrading.isGeneratedInDegree_map_iff`: generation in a degree is invariant
-  under transport of the grading along a linear equivalence.
-* `TauCeti.InternalGrading.isGeneratedInDegree_shift_iff`: shifting a grading indexed by any
-  additive group reindexes the generating degree.
-* `TauCeti.InternalGrading.isGeneratedInDegree_directSum_iff`: over any grading index type, a
-  direct sum is generated in one degree exactly when every summand is generated in that degree.
-* `TauCeti.InternalGrading.linearMap_ext_of_isGeneratedInDegree`: two linear maps out of a module
-  generated in degree `d` agree when they agree on its degree-`d` piece.
-* `TauCeti.InternalGrading.decompose_mem_span_piece_eq_zero_of_lt`: over a nonnegatively graded
-  scalar semiring, elements in the span of `G.piece d` have zero components below degree `d`.
-* `TauCeti.InternalGrading.IsGeneratedInDegree.piece_add_eq_smul`: over a graded algebra `𝒜`, a
-  graded module generated in degree `d` has degree-`m + d` piece `𝒜 m • M_d`.
-* `TauCeti.InternalGrading.IsGeneratedInDegree.piece_eq_bot_of_lt`: over a nonnegatively graded
-  algebra, a graded module generated in degree `d` vanishes in every degree below `d`.
-* `TauCeti.InternalGrading.IsGeneratedInDegree.piece_le_smul_top`: a graded module generated in
-  degree `d` has all of its pieces of degree above `d` inside `A₊ M`, where `A₊` is the sum of the
-  pieces of positive degree.
-* `TauCeti.InternalGrading.apply_mem_smul_top_of_isGeneratedInDegree`: over a nonnegatively graded
-  scalar semiring, a degree-`δ` map from a module generated in degree `d'` to a module generated
-  in degree `d < d' + δ` lands in `A₊ M`.
+* {forward}`TauCeti.InternalGrading.isGeneratedInDegree_map_iff`: generation in a degree is
+  invariant under transport of the grading along a linear equivalence.
+* {forward}`TauCeti.InternalGrading.isGeneratedInDegree_shift_iff`: shifting a grading indexed by
+  any additive group reindexes the generating degree.
+* {forward}`TauCeti.InternalGrading.isGeneratedInDegree_directSum_iff`: over any grading index type,
+  a direct sum is generated in one degree exactly when every summand is generated in that degree.
+* {forward}`TauCeti.InternalGrading.linearMap_ext_of_isGeneratedInDegree`: two linear maps out of a
+  module generated in degree $`d` agree when they agree on its degree-$`d` piece.
+* {forward}`TauCeti.InternalGrading.decompose_mem_span_piece_eq_zero_of_lt`: over a nonnegatively
+  graded scalar semiring, elements in the span of the degree-$`d` piece have zero components below
+  degree $`d`.
+* {forward}`TauCeti.InternalGrading.IsGeneratedInDegree.piece_add_eq_smul`: over a graded algebra
+  $`\mathcal{A}`, a graded module generated in degree $`d` has degree-$`m + d` piece
+  $`\mathcal{A} m \cdot M_d`.
+* {forward}`TauCeti.InternalGrading.IsGeneratedInDegree.piece_eq_bot_of_lt`: over a nonnegatively
+  graded algebra, a graded module generated in degree $`d` vanishes in every degree below $`d`.
+* {forward}`TauCeti.InternalGrading.IsGeneratedInDegree.piece_le_smul_top`: a graded module
+  generated in degree $`d` has all of its pieces of degree above $`d` inside $`A_+ M`, where $`A_+`
+  is the sum of the pieces of positive degree.
+* {forward}`TauCeti.InternalGrading.apply_mem_smul_top_of_isGeneratedInDegree`: over a nonnegatively
+  graded scalar semiring, a degree-$`\delta` map from a module generated in degree $`d'` to a module
+  generated in degree $`d < d' + \delta` lands in $`A_+ M`.
 
 ## References
 
-* S. Priddy, "Koszul resolutions", *Transactions of the American Mathematical Society* **152**
+* S. Priddy, "Koszul resolutions", _Transactions of the American Mathematical Society_ *152*
   (1970), 39--60, for linear resolutions of graded modules.
 * Z. Dancso and A. Licata, "Koszul algebras and flow lattices", *Journal of Combinatorial
-  Theory, Series A* **185** (2022), Section 2.2, for the graded-module conventions used by the
+  Theory, Series A* *185* (2022), Section 2.2, for the graded-module conventions used by the
   downstream Grothendieck-group constructions.
 -/
 
@@ -75,21 +81,22 @@ variable [Semiring R] [Semiring A]
 variable [AddCommMonoid M] [Module R M] [Module A M]
 variable {ι : Type*} [DecidableEq ι]
 
-/-- An internally graded module is generated in degree `d` if the `A`-span of its degree-`d`
-homogeneous piece is the whole module.  The grading pieces are `R`-submodules, while `A` is the
-scalar semiring whose span measures generation (typically the graded algebra acting on the
-module). The grading may use any index type. -/
+/-- An internally graded module is generated in degree {lean}`d` if the {lean}`A`-span of its
+degree-{lean}`d` homogeneous piece is the whole module. The grading pieces are {lean}`R`-submodules,
+while {lean}`A` is the scalar semiring whose span measures generation (typically the graded algebra
+acting on the module). The grading may use any index type. -/
 def IsGeneratedInDegree (G : InternalGrading R M ι) (A : Type u') [Semiring A] [Module A M]
     (d : ι) : Prop :=
   Submodule.span A (G.piece d : Set M) = ⊤
 
-/-- Generation in degree `d`, restated as membership of every element in the span of the
-degree-`d` piece. -/
+/-- Generation in degree {lean}`d`, restated as membership of every element in the span of the
+degree-{lean}`d` piece. -/
 theorem isGeneratedInDegree_iff (G : InternalGrading R M ι) (d : ι) :
     G.IsGeneratedInDegree A d ↔ ∀ x : M, x ∈ Submodule.span A (G.piece d : Set M) :=
   Submodule.eq_top_iff'
 
-/-- If the degree-`d` piece is the whole module, then the module is generated in degree `d`. -/
+/-- If the degree-{lean}`d` piece is the whole module, then the module is generated in degree
+{lean}`d`. -/
 theorem isGeneratedInDegree_of_piece_eq_top (G : InternalGrading R M ι) (d : ι)
     (h : G.piece d = ⊤) : G.IsGeneratedInDegree A d := by
   simp [IsGeneratedInDegree, h]
@@ -122,36 +129,36 @@ theorem isGeneratedInDegree_map_iff (G : InternalGrading k M ι) (e : M ≃ₗ[A
 
 end Map
 
-/-- A shift by `c` reindexes generation in degree `d` as generation in degree `d + c` for the
-original grading. -/
+/-- A shift by {lean}`c` reindexes generation in degree {lean}`d` as generation in degree $`d + c`
+for the original grading. -/
 @[simp]
 theorem isGeneratedInDegree_shift_iff [AddGroup ι] (G : InternalGrading R M ι) (c d : ι) :
     (G.shift c).IsGeneratedInDegree A d ↔ G.IsGeneratedInDegree A (d + c) := by
   rw [IsGeneratedInDegree, IsGeneratedInDegree, shift_piece]
 
-/-- Two linear maps out of a module generated in degree `d` are equal exactly when they agree on
-homogeneous elements of degree `d`. -/
+/-- Two linear maps out of a module generated in degree {lean}`d` are equal exactly when they agree
+on homogeneous elements of degree {lean}`d`. -/
 theorem linearMap_eq_iff_of_isGeneratedInDegree (G : InternalGrading R M ι) {d : ι}
     (hG : G.IsGeneratedInDegree A d) (f g : M →ₗ[A] N) :
     f = g ↔ ∀ x : G.piece d, f x = g x :=
   Submodule.linearMap_eq_iff_of_span_eq_top f g hG
 
-/-- Two linear maps out of a module generated in degree `d` agree everywhere if they agree on
-homogeneous elements of degree `d`. -/
+/-- Two linear maps out of a module generated in degree {lean}`d` agree everywhere if they agree on
+homogeneous elements of degree {lean}`d`. -/
 theorem linearMap_ext_of_isGeneratedInDegree (G : InternalGrading R M ι) {d : ι}
     (hG : G.IsGeneratedInDegree A d) {f g : M →ₗ[A] N}
     (h : ∀ x : G.piece d, f x = g x) : f = g :=
   (G.linearMap_eq_iff_of_isGeneratedInDegree hG f g).2 h
 
-/-- A linear map out of a module generated in degree `d` vanishes exactly when it vanishes on
-homogeneous elements of degree `d`. -/
+/-- A linear map out of a module generated in degree {lean}`d` vanishes exactly when it vanishes on
+homogeneous elements of degree {lean}`d`. -/
 theorem linearMap_eq_zero_iff_of_isGeneratedInDegree (G : InternalGrading R M ι) {d : ι}
     (hG : G.IsGeneratedInDegree A d) (f : M →ₗ[A] N) :
     f = 0 ↔ ∀ x : G.piece d, f x = 0 :=
   Submodule.linearMap_eq_zero_iff_of_span_eq_top f hG
 
-/-- A homogeneous map from a module generated in degree `d` vanishes when the target piece
-in degree `d + δ` vanishes. -/
+/-- A homogeneous map from a module generated in degree {lean}`d` vanishes when the target piece
+in degree $`d + \delta` vanishes. -/
 theorem linearMap_eq_zero_of_isGeneratedInDegree [AddMonoid ι] (G : InternalGrading R M ι)
     {d δ : ι} (hG : G.IsGeneratedInDegree A d) [Module R N] {H : InternalGrading R N ι}
     {f : M →ₗ[A] N} (hf : LinearMap.IsHomogeneous f G.piece H.piece δ)
@@ -165,8 +172,8 @@ section DirectSum
 variable {ι : Type*} {M : ι → Type v} {κ : Type*} [DecidableEq κ]
 variable [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)] [∀ i, Module A (M i)]
 
-/-- An external direct sum is generated in degree `d` if every summand is generated in degree
-`d`. -/
+/-- An external direct sum is generated in degree {lean}`d` if every summand is generated in degree
+{lean}`d`. -/
 theorem isGeneratedInDegree_directSum (G : ∀ i, InternalGrading R (M i) κ) (d : κ)
     (hG : ∀ i, (G i).IsGeneratedInDegree A d) :
     (directSum G).IsGeneratedInDegree A d := by
@@ -187,8 +194,8 @@ theorem isGeneratedInDegree_directSum (G : ∀ i, InternalGrading R (M i) κ) (d
       exact Submodule.subset_span (lof_mem_directSumPiece G d i ⟨y, hy⟩)
   | add x y hx hy => exact Submodule.add_mem _ hx hy
 
-/-- If an external direct sum is generated in degree `d`, then every summand is generated in
-degree `d`. -/
+/-- If an external direct sum is generated in degree {lean}`d`, then every summand is generated in
+degree {lean}`d`. -/
 theorem IsGeneratedInDegree.of_directSum (G : ∀ i, InternalGrading R (M i) κ) (d : κ)
     (hG : (directSum G).IsGeneratedInDegree A d) (i : ι) :
     (G i).IsGeneratedInDegree A d := by
@@ -203,8 +210,8 @@ theorem IsGeneratedInDegree.of_directSum (G : ∀ i, InternalGrading R (M i) κ)
       ((mem_directSumPiece_iff G d y).1 (by rwa [← directSum_piece]) i)
   simpa only [Submodule.mem_comap, DirectSum.component.lof_self] using hmap hx
 
-/-- An external direct sum is generated in degree `d` exactly when every summand is generated in
-degree `d`. -/
+/-- An external direct sum is generated in degree {lean}`d` exactly when every summand is generated
+in degree {lean}`d`. -/
 @[simp]
 theorem isGeneratedInDegree_directSum_iff (G : ∀ i, InternalGrading R (M i) κ) (d : κ) :
     (directSum G).IsGeneratedInDegree A d ↔ ∀ i, (G i).IsGeneratedInDegree A d :=
@@ -244,8 +251,8 @@ theorem isHomogeneous_span_piece (d : ℤ) :
 
 include 𝒜 in
 omit [IsScalarTower k A M] in
-/-- Over a nonnegatively graded scalar semiring, every element of the `A`-span of `G.piece d`
-has zero homogeneous components in degrees below `d`. -/
+/-- Over a nonnegatively graded scalar semiring, every element of the {lean}`A`-span of
+{lean}`G.piece d` has zero homogeneous components in degrees below {lean}`d`. -/
 theorem decompose_mem_span_piece_eq_zero_of_lt (h𝒜 : ∀ i < 0, 𝒜 i = ⊥) {d p : ℤ}
     (hp : p < d) {x : M} (hx : x ∈ Submodule.span A (G.piece d : Set M)) :
     (DirectSum.decompose G.piece x p : M) = 0 := by
@@ -261,9 +268,10 @@ theorem decompose_mem_span_piece_eq_zero_of_lt (h𝒜 : ∀ i < 0, 𝒜 i = ⊥)
       (DirectSum.decompose 𝒜 (c i) (p - d)).property
   rw [h, h0, zero_smul]
 
-/-- Under compatible decompositions of the scalar semiring and module, a module generated in
-degree `d` has degree-`m + d` piece `𝒜 m • M_d`: its homogeneous elements of degree `m + d` are
-exactly the sums of products of degree-`m` scalars with degree-`d` elements of the module. -/
+/-- Under compatible decompositions of the scalar semiring and module, a module generated in degree
+{lean}`d` has degree-$`m + d` piece $`\mathcal{A} m \cdot M_d`: its homogeneous elements of degree
+$`m + d` are exactly the sums of products of degree-{lean}`m` scalars with degree-{lean}`d` elements
+of the module. -/
 theorem IsGeneratedInDegree.piece_add_eq_smul (hG : G.IsGeneratedInDegree A d) (m : ℤ) :
     G.piece (m + d) = 𝒜 m • G.piece d := by
   refine le_antisymm (fun x hx ↦ ?_) (Submodule.smul_le.2 fun a ha y hy ↦
@@ -276,25 +284,26 @@ theorem IsGeneratedInDegree.piece_add_eq_smul (hG : G.IsGeneratedInDegree A d) (
   exact Submodule.smul_mem_smul (DirectSum.decompose 𝒜 (c i) m).property (g i).property
 
 omit [IsScalarTower k A M] in
-/-- Over a nonnegatively graded scalar semiring, a module generated in degree `d` has no nonzero
-homogeneous elements of degree below `d`. -/
+/-- Over a nonnegatively graded scalar semiring, a module generated in degree {lean}`d` has no
+nonzero homogeneous elements of degree below {lean}`d`. -/
 theorem IsGeneratedInDegree.piece_eq_bot_of_lt (h𝒜 : ∀ i < 0, 𝒜 i = ⊥)
     (hG : G.IsGeneratedInDegree A d) {p : ℤ} (hp : p < d) : G.piece p = ⊥ := by
   refine (Submodule.eq_bot_iff _).2 fun x hx ↦ ?_
   rw [← DirectSum.decompose_of_mem_same G.piece hx]
   exact decompose_mem_span_piece_eq_zero_of_lt 𝒜 h𝒜 hp ((G.isGeneratedInDegree_iff d).1 hG x)
 
-/-- A graded module generated in degree `d` has every homogeneous piece of degree above `d`
-inside `A₊ M`, the products of elements of positive degree with elements of the module. -/
+/-- A graded module generated in degree {lean}`d` has every homogeneous piece of degree above
+{lean}`d` inside $`A_+ M`, the products of elements of positive degree with elements of the module.
+-/
 theorem IsGeneratedInDegree.piece_le_smul_top (hG : G.IsGeneratedInDegree A d) {p : ℤ}
     (hp : d < p) : G.piece p ≤ (⨆ (i : ℤ) (_ : 0 < i), 𝒜 i) • ⊤ := by
   rw [← sub_add_cancel p d, hG.piece_add_eq_smul 𝒜]
   exact Submodule.smul_mono (le_iSup₂_of_le (p - d) (by omega) le_rfl) le_top
 
-/-- Over a nonnegatively graded scalar semiring, a degree-`δ` homogeneous map from a module
-generated in degree `d'` to a module generated in degree `d < d' + δ` takes values in `A₊ M`.
-The source has no homogeneous elements below degree `d'`, so every nonzero homogeneous image
-has degree strictly above `d`. -/
+/-- Over a nonnegatively graded scalar semiring, a degree-{lean}`δ` homogeneous map from a module
+generated in degree {lean}`d'` to a module generated in degree $`d < d' + \delta` takes values in
+$`A_+ M`. The source has no homogeneous elements below degree {lean}`d'`, so every nonzero
+homogeneous image has degree strictly above {lean}`d`. -/
 theorem apply_mem_smul_top_of_isGeneratedInDegree (h𝒜 : ∀ i < 0, 𝒜 i = ⊥)
     {M' : Type w} [AddCommMonoid M'] [Module k M'] [Module A M']
     {G' : InternalGrading k M' ℤ} [SetLike.GradedSMul 𝒜 G'.piece] {d' δ : ℤ}

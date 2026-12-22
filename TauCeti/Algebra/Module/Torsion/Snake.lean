@@ -11,61 +11,76 @@ public import Mathlib.RingTheory.QuotSMulTop
 public import TauCeti.Algebra.Module.Submodule.OrbitRelQuotient
 public import TauCeti.Algebra.Module.Torsion.Map
 public import TauCeti.LinearAlgebra.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel–cokernel exact sequence of multiplication by a scalar
 
-Let `r` be an element of a commutative ring `R`. Multiplication by `r` is an endomorphism of every
-`R`-module `M`; its kernel is the `r`-torsion `M[r] = Submodule.torsionBy R M r` and its cokernel
-is `M ⧸ rM = QuotSMulTop r M`. For a short exact sequence `0 → M₁ → M₂ → M₃ → 0` of `R`-modules the
-snake lemma, applied to multiplication by `r` on the three terms, gives the six-term exact sequence
+Let $`r` be an element of a commutative ring $`R`. Multiplication by $`r` is an endomorphism of
+every $`R`-module $`M`; its kernel is the $`r`-torsion $`M[r] = \operatorname{torsionBy}(R, M, r)`
+and its cokernel is $`M / rM`, given by {name}`QuotSMulTop` applied to $`r` and $`M`. For a short
+exact sequence $`0 \to M_1 \to M_2 \to M_3 \to 0` of $`R`-modules the snake lemma, applied to
+multiplication by $`r` on the three terms, gives the six-term exact sequence
 
-`0 → M₁[r] → M₂[r] → M₃[r] → M₁ ⧸ rM₁ → M₂ ⧸ rM₂ → M₃ ⧸ rM₃ → 0`.
+$`0 \to M_1[r] \to M_2[r] \to M_3[r] \to M_1 / rM_1 \to M_2 / rM_2 \to M_3 / rM_3 \to 0`.
 
-The functor `QuotSMulTop r` and the right-exact half of this sequence are Mathlib's
-(`QuotSMulTop.map`, `QuotSMulTop.map_exact`, `QuotSMulTop.map_surjective`); the torsion functor
-`TauCeti.torsionByMap` and the left-exact half are in `TauCeti.Algebra.Module.Torsion.Map`. This
-file supplies the connecting map `TauCeti.torsionByδ` (Mathlib's `SnakeLemma.δ'` for this diagram),
-exactness at its two ends, and its naturality in morphisms of short exact sequences.
+The functor {name}`QuotSMulTop` $`r` and the right-exact half of this sequence are Mathlib's
+({name}`QuotSMulTop.map`, {name}`QuotSMulTop.map_exact`, {name}`QuotSMulTop.map_surjective`); the
+torsion functor {name}`TauCeti.torsionByMap` and the left-exact half are in
+{module}`TauCeti.Algebra.Module.Torsion.Map`. This file supplies the connecting map
+{forward}`TauCeti.torsionByδ` (Mathlib's {name}`SnakeLemma.δ'` for this diagram), exactness at its
+two ends, and its naturality in morphisms of short exact sequences.
 
-Naturality is what makes the connecting map compatible with extra structure. For `R = ℤ`, `r = ℓ`
-and a group `G` acting on the sequence by additive automorphisms, each `g : G` gives a morphism of
-the sequence to itself, and `TauCeti.torsionByδ_comp_torsionByMap` says that the connecting map
-commutes with the actions of `g` on `M₃[ℓ]` and on `M₁ ⧸ ℓM₁`. This is the form in which the
-sequence enters the comparison of `M ⧸ ℓM` with `M[ℓ]` for `G`-modules in Neukirch–Schmidt–Wingberg,
-*Cohomology of Number Fields*, (7.3.3).
+Naturality is what makes the connecting map compatible with extra structure. For $`R = \mathbb{Z}`,
+$`r = \mathcal{l}` and a group $`G` acting on the sequence by additive automorphisms, each $`g : G`
+gives a morphism of the sequence to itself, and {forward}`TauCeti.torsionByδ_comp_torsionByMap` says
+that the connecting map commutes with the actions of $`g` on $`M_3[\mathcal{l}]` and on
+$`M_1 / \ell M_1`. This is the form in which the sequence enters the comparison of $`M / \ell M`
+with $`M[\mathcal{l}]` for $`G`-modules in Neukirch–Schmidt–Wingberg, _Cohomology of Number Fields_,
+(7.3.3).
 
-For `R = ℤ` and an injective additive map `f : Λ → E`, the sequence `0 → Λ → E → E / f(Λ) → 0`
-with the orbit space `E / f(Λ)` of translation by the range of `f` is short exact; for a lattice
-`Λ` in a real vector space `E` this is the torus `E / Λ`. Its connecting map
-`LinearMap.orbitRelQuotientTorsionByδ` sends an `r`-torsion point `[β]` with `r • β = f l` to the
-class of `l` in `Λ ⧸ rΛ`, so this class does not depend on the representative `β`.
+For $`R = \mathbb{Z}` and an injective additive map $`f : \Lambda \to E`, the sequence
+$`0 \to \Lambda \to E \to E / f(\Lambda) \to 0` with the orbit space $`E / f(\Lambda)` of
+translation by the range of $`f` is short exact; for a lattice $`\Lambda` in a real vector space
+$`E` this is the torus $`E / \Lambda`. Its connecting map
+{forward}`LinearMap.orbitRelQuotientTorsionByδ` sends an $`r`-torsion point $`[\beta]` with
+$`r \cdot \beta = f l` to the class of $`l` in $`\Lambda / r\Lambda`, so this class does not depend
+on the representative $`\beta`.
 
 ## Main definitions
 
-* `TauCeti.torsionByδ`: the connecting map `M₃[r] →ₗ[R] M₁ ⧸ rM₁` of a short exact sequence.
-* `TauCeti.torsionByδLinearMap`: `TauCeti.torsionByδ` promoted to an `R ⧸ (r)`-linear map.
-* `TauCeti.torsionByδEquiv`: the connecting map as an isomorphism, when multiplication by `r` is
-  bijective on `M₂`.
-* `LinearMap.orbitRelQuotientTorsionByδ`: the connecting map `(E / f(Λ))[r] → Λ ⧸ rΛ` of the orbit
-  space of an injective map `f : Λ → E`.
+* {forward}`TauCeti.torsionByδ`: the $`R`-linear connecting map $`M_3[r] \to M_1 / rM_1` of a short
+  exact sequence.
+* {forward}`TauCeti.torsionByδLinearMap`: {forward}`TauCeti.torsionByδ` promoted to an
+  $`R / (r)`-linear map.
+* {forward}`TauCeti.torsionByδEquiv`: the connecting map as an isomorphism, when multiplication by
+  $`r` is bijective on $`M_2`.
+* {forward}`LinearMap.orbitRelQuotientTorsionByδ`: the connecting map
+  $`(E / f(\Lambda))[r] \to \Lambda / r\Lambda` of the orbit space of an injective map
+  $`f : \Lambda \to E`.
 
 ## Main results
 
-* `TauCeti.torsionByδ_eq`: the connecting map sends `g y` to the class of `z` when `f z = r • y`.
-* `TauCeti.torsionByδ_apply_eq_factor_of_eq_smul`: multiplication by `m` from `M₃[mk]` to `M₃[k]`
-  corresponds to reduction from `M₁ ⧸ mkM₁` to `M₁ ⧸ kM₁`.
-* `TauCeti.exact_torsionByMap_torsionByδ`, `TauCeti.exact_torsionByδ_quotSMulTop_map`: exactness
-  at `M₃[r]` and at `M₁ ⧸ rM₁`.
-* `TauCeti.injective_torsionByδ`, `TauCeti.surjective_torsionByδ`: the connecting map is injective
-  (resp. surjective) when multiplication by `r` is injective (resp. surjective) on `M₂`.
-* `TauCeti.torsionByδ_comp_torsionByMap`: naturality of the connecting map.
-* `TauCeti.finite_quotSMulTop_of_exact`: `M₁ ⧸ rM₁` is finite when `M₃[r]` and `M₂ ⧸ rM₂` are.
-* `LinearMap.orbitRelQuotientTorsionByδ_eq`, `LinearMap.quotSMulTop_mk_eq_mk_of_smul_eq`: the
-  connecting map of an orbit space sends `[β]` to the class of `l` when `r • β = f l`, and this
-  class is independent of the representative `β`.
-* `LinearMap.injective_orbitRelQuotientTorsionByδ`: the connecting map of an orbit space is
-  injective when multiplication by `r` is injective on `E`.
+* {forward}`TauCeti.torsionByδ_eq`: the connecting map sends $`g(y)` to the class of $`z` when
+  $`f z = r \cdot y`.
+* {forward}`TauCeti.torsionByδ_apply_eq_factor_of_eq_smul`: multiplication by $`m` from $`M_3[mk]`
+  to $`M_3[k]` corresponds to reduction from $`M_1 / mkM_1` to $`M_1 / kM_1`.
+* {forward}`TauCeti.exact_torsionByMap_torsionByδ`,
+  {forward}`TauCeti.exact_torsionByδ_quotSMulTop_map`: exactness at $`M_3[r]` and at $`M_1 / rM_1`.
+* {forward}`TauCeti.injective_torsionByδ`, {forward}`TauCeti.surjective_torsionByδ`: the connecting
+  map is injective (resp. surjective) when multiplication by $`r` is injective (resp. surjective) on
+  $`M_2`.
+* {forward}`TauCeti.torsionByδ_comp_torsionByMap`: naturality of the connecting map.
+* {forward}`TauCeti.finite_quotSMulTop_of_exact`: $`M_1 / rM_1` is finite when $`M_3[r]` and
+  $`M_2 / rM_2` are.
+* {forward}`LinearMap.orbitRelQuotientTorsionByδ_eq`,
+  {forward}`LinearMap.quotSMulTop_mk_eq_mk_of_smul_eq`: the connecting map of an orbit space sends
+  $`[\beta]` to the class of $`l` when $`r \cdot \beta = f l`, and this class is independent of the
+  representative $`\beta`.
+* {forward}`LinearMap.injective_orbitRelQuotientTorsionByδ`: the connecting map of an orbit space is
+  injective when multiplication by $`r` is injective on $`E`.
 -/
 
 public section
@@ -81,7 +96,7 @@ section Snake
 variable {R : Type*} [CommRing R] (r : R) {M₁ M₂ M₃ : Type*} [AddCommGroup M₁] [Module R M₁]
   [AddCommGroup M₂] [Module R M₂] [AddCommGroup M₃] [Module R M₃]
 
-/-- `M ⧸ rM` is the cokernel of multiplication by `r`. -/
+/-- $`M / rM` is the cokernel of multiplication by {lean}`r`. -/
 theorem exact_toLinearMap_mkQ (M : Type*) [AddCommGroup M] [Module R M] :
     Exact (DistribSMul.toLinearMap R M r) (r • (⊤ : Submodule R M)).mkQ := by
   rw [LinearMap.exact_iff, ker_mkQ, pointwise_smul_def, Submodule.map_top]
@@ -89,10 +104,11 @@ theorem exact_toLinearMap_mkQ (M : Type*) [AddCommGroup M] [Module R M] :
 variable {r} {f : M₁ →ₗ[R] M₂} {g : M₂ →ₗ[R] M₃}
 
 variable (r) in
-/-- **The connecting map** `M₃[r] → M₁ ⧸ rM₁` of a short exact sequence `0 → M₁ → M₂ → M₃ → 0`:
-Mathlib's snake-lemma map `SnakeLemma.δ'` for multiplication by `r` on the three terms. It is
-characterized by `TauCeti.torsionByδ_eq`: lift `x` to `y ∈ M₂`, write `r • y = f z`, and take the
-class of `z`. -/
+/-- *The connecting map* $`M_3[r] \to M_1 / rM_1` of a short exact sequence
+$`0 \to M_1 \to M_2 \to M_3 \to 0`: Mathlib's snake-lemma map {name}`SnakeLemma.δ'` for
+multiplication by {lean}`r` on the three terms. It is characterized by
+{forward}`TauCeti.torsionByδ_eq`: lift $`x` to $`y \in M_2`, write $`r \cdot y = f z`, and take the
+class of $`z`. -/
 noncomputable def torsionByδ (hfg : Exact f g) (hf : Injective f) (hg : Surjective g) :
     torsionBy R M₃ r →ₗ[R] QuotSMulTop r M₁ :=
   SnakeLemma.δ' (DistribSMul.toLinearMap R M₁ r) (DistribSMul.toLinearMap R M₂ r)
@@ -100,17 +116,18 @@ noncomputable def torsionByδ (hfg : Exact f g) (hf : Injective f) (hg : Surject
     (LinearMap.ext fun x ↦ map_smul g r x) (torsionBy R M₃ r).subtype (exact_subtype_torsionBy r M₃)
     (r • (⊤ : Submodule R M₁)).mkQ (exact_toLinearMap_mkQ r M₁) hg hf
 
-/-- **The characterization of the connecting map**: if `g y = x` and `f z = r • y`, then the
-connecting map sends `x` to the class of `z`. -/
+/-- *The characterization of the connecting map*: if {lean}`g y = x` and {lean}`f z = r • y`, then
+the connecting map sends {lean}`x` to the class of {lean}`z`. -/
 theorem torsionByδ_eq (hfg : Exact f g) (hf : Injective f) (hg : Surjective g)
     (x : torsionBy R M₃ r) {y : M₂} (hy : g y = x) {z : M₁} (hz : f z = r • y) :
     torsionByδ r hfg hf hg x = Submodule.Quotient.mk z :=
   SnakeLemma.δ'_eq _ _ _ _ _ hfg _ _ hfg _ _ _ _ _ _ hg hf x y hy z hz
 
-/-- **Multiplication by `m` is reduction of classes**: if `x` is killed by `m * k` and `y = m • x`,
-the connecting map at level `k` sends `y` to the reduction modulo `k` of the image of `x` at level
-`m * k`. For `R = ℤ`, `m = ℓ` and `k = ℓ ^ (s - 1)` these are the transition maps of an `ℓ`-adic
-Tate module. -/
+/-- *Multiplication by {lean}`m` is reduction of classes*: if {lean}`x` is killed by $`m \cdot k`
+and $`y = m \cdot x`, the connecting map at level {lean}`k` sends {lean}`y` to the reduction modulo
+{lean}`k` of the image of {lean}`x` at level $`m \cdot k`. For $`R = \mathbb{Z}`, $`m = \mathcal{l}`
+and $`k = \mathcal{l}^{s - 1}` these are the transition maps of an $`\mathcal{l}`-adic Tate module.
+-/
 theorem torsionByδ_apply_eq_factor_of_eq_smul (hfg : Exact f g) (hf : Injective f)
     (hg : Surjective g) {m k : R} (x : torsionBy R M₃ (m * k)) (y : torsionBy R M₃ k)
     (hy : (y : M₃) = m • (x : M₃)) :
@@ -126,13 +143,13 @@ theorem torsionByδ_apply_eq_factor_of_eq_smul (hfg : Exact f g) (hf : Injective
     Submodule.mkQ_apply]
   exact torsionByδ_eq hfg hf hg y (by rw [map_smul, hw, hy]) (by rw [hz, mul_comm, mul_smul])
 
-/-- **Exactness at `M₃[r]`**: the kernel of the connecting map is the image of `M₂[r]`. -/
+/-- *Exactness at $`M_3[r]`*: the kernel of the connecting map is the image of $`M_2[r]`. -/
 theorem exact_torsionByMap_torsionByδ (hfg : Exact f g) (hf : Injective f)
     (hg : Surjective g) : Exact (torsionByMap r g) (torsionByδ r hfg hf hg) :=
   SnakeLemma.exact_δ'_right _ _ _ _ _ hfg _ _ hfg _ _ _ (exact_subtype_torsionBy r M₂) _ _ _ _ hg
     hf _ (subtype_comp_torsionByMap r g).symm (torsionBy R M₃ r).injective_subtype
 
-/-- **Exactness at `M₁ ⧸ rM₁`**: the kernel of `M₁ ⧸ rM₁ → M₂ ⧸ rM₂` is the image of the
+/-- *Exactness at $`M_1 / rM_1`*: the kernel of $`M_1 / rM_1 \to M_2 / rM_2` is the image of the
 connecting map. -/
 theorem exact_torsionByδ_quotSMulTop_map (hfg : Exact f g) (hf : Injective f)
     (hg : Surjective g) :
@@ -140,10 +157,10 @@ theorem exact_torsionByδ_quotSMulTop_map (hfg : Exact f g) (hf : Injective f)
   SnakeLemma.exact_δ'_left _ _ _ _ _ hfg _ _ hfg _ _ _ _ _ _ _ (exact_toLinearMap_mkQ r M₂) hg hf
     _ (QuotSMulTop.map_comp_mkQ r f) (r • (⊤ : Submodule R M₁)).mkQ_surjective
 
-/-- **Finiteness of `M₁ ⧸ rM₁` along an exact sequence** `0 → M₁ → M₂ → M₃`: if `M₃[r]` and
-`M₂ ⧸ rM₂` are finite, so is `M₁ ⧸ rM₁`, which sits between them in the six-term sequence. The map
-`g` need not be surjective: the sequence is read as a short exact sequence ending in the image of
-`g`. -/
+/-- *Finiteness of $`M_1 / rM_1` along an exact sequence* $`0 \to M_1 \to M_2 \to M_3`: if $`M_3[r]`
+and $`M_2 / rM_2` are finite, so is $`M_1 / rM_1`, which sits between them in the six-term sequence.
+The map {lean}`g` need not be surjective: the sequence is read as a short exact sequence ending in
+the image of {lean}`g`. -/
 theorem finite_quotSMulTop_of_exact (hfg : Exact f g) (hf : Injective f)
     [Finite (torsionBy R M₃ r)] [Finite (QuotSMulTop r M₂)] : Finite (QuotSMulTop r M₁) := by
   have hfg' := hfg.rangeRestrict
@@ -156,8 +173,9 @@ theorem finite_quotSMulTop_of_exact (hfg : Exact f g) (hf : Injective f)
     (torsionByδ r hfg' hf g.surjective_rangeRestrict).toAddMonoidHom
     (QuotSMulTop.map r f).toAddMonoidHom fun x hx ↦ (h x).1 hx).finite
 
-/-- **Injectivity of the connecting map**: when multiplication by `r` is injective on `M₂`, the
-connecting map `M₃[r] → M₁ ⧸ rM₁` is injective, since its kernel is the image of `M₂[r] = 0`. -/
+/-- *Injectivity of the connecting map*: when multiplication by {lean}`r` is injective on
+{lean}`M₂`, the connecting map $`M_3[r] \to M_1 / rM_1` is injective, since its kernel is the image
+of $`M_2[r] = 0`. -/
 theorem injective_torsionByδ (hfg : Exact f g) (hf : Injective f) (hg : Surjective g)
     (hr : Injective fun x : M₂ ↦ r • x) : Injective (torsionByδ r hfg hf hg) :=
   (injective_iff_map_eq_zero _).2 fun x hx ↦ by
@@ -166,8 +184,9 @@ theorem injective_torsionByδ (hfg : Exact f g) (hf : Injective f) (hg : Surject
     have hy : y = 0 := Subtype.ext (hr (by simp))
     rw [hy, map_zero]
 
-/-- **Surjectivity of the connecting map**: when multiplication by `r` is surjective on `M₂`, the
-connecting map `M₃[r] → M₁ ⧸ rM₁` is surjective, since `M₂ ⧸ rM₂` vanishes. -/
+/-- *Surjectivity of the connecting map*: when multiplication by {lean}`r` is surjective on
+{lean}`M₂`, the connecting map $`M_3[r] \to M_1 / rM_1` is surjective, since $`M_2 / rM_2` vanishes.
+-/
 theorem surjective_torsionByδ (hfg : Exact f g) (hf : Injective f) (hg : Surjective g)
     (hr : Surjective fun x : M₂ ↦ r • x) : Surjective (torsionByδ r hfg hf hg) :=
   fun q ↦ (exact_torsionByδ_quotSMulTop_map hfg hf hg q).1 <| by
@@ -178,10 +197,11 @@ theorem surjective_torsionByδ (hfg : Exact f g) (hf : Injective f) (hg : Surjec
     exact Submodule.smul_mem_pointwise_smul w r ⊤ trivial
 
 variable (r) in
-/-- **The connecting isomorphism `M₃[r] ≃ M₁ ⧸ rM₁`.** When multiplication by `r` is bijective on
-`M₂`, both `M₂[r]` and `M₂ ⧸ rM₂` vanish, so the six-term sequence makes the connecting map an
-isomorphism. For `R = ℤ`, `r ≠ 0` and a lattice `M₁` in a real vector space `M₂` with quotient
-torus `M₃`, this identifies the `r`-torsion points of the torus with `M₁ ⧸ rM₁`. -/
+/-- *The connecting isomorphism $`M_3[r] \simeq M_1 / rM_1`.* When multiplication by {lean}`r` is
+bijective on {lean}`M₂`, both $`M_2[r]` and $`M_2 / rM_2` vanish, so the six-term sequence makes the
+connecting map an isomorphism. For $`R = \mathbb{Z}`, $`r \ne 0` and a lattice {lean}`M₁` in a real
+vector space {lean}`M₂` with quotient torus {lean}`M₃`, this identifies the {lean}`r`-torsion points
+of the torus with $`M_1 / rM_1`. -/
 noncomputable def torsionByδEquiv (hfg : Exact f g) (hf : Injective f) (hg : Surjective g)
     (hr : Bijective fun x : M₂ ↦ r • x) : torsionBy R M₃ r ≃ₗ[R] QuotSMulTop r M₁ :=
   LinearEquiv.ofBijective (torsionByδ r hfg hf hg)
@@ -197,8 +217,9 @@ theorem torsionByδEquiv_apply (hfg : Exact f g) (hf : Injective f) (hg : Surjec
 variable {N₁ N₂ N₃ : Type*} [AddCommGroup N₁] [Module R N₁] [AddCommGroup N₂] [Module R N₂]
   [AddCommGroup N₃] [Module R N₃] {f' : N₁ →ₗ[R] N₂} {g' : N₂ →ₗ[R] N₃}
 
-/-- **Naturality of the connecting map**: a morphism `(α, β, γ)` of short exact sequences
-intertwines the two connecting maps, `δ' ∘ γ[r] = (α mod r) ∘ δ`. -/
+/-- *Naturality of the connecting map*: a morphism $`(\alpha, \beta, \gamma)` of short exact
+sequences intertwines the two connecting maps,
+$`\delta' \circ \gamma[r] = (\alpha \bmod r) \circ \delta`. -/
 theorem torsionByδ_comp_torsionByMap (hfg : Exact f g) (hf : Injective f) (hg : Surjective g)
     (hfg' : Exact f' g') (hf' : Injective f') (hg' : Surjective g') {α : M₁ →ₗ[R] N₁}
     {β : M₂ →ₗ[R] N₂} {γ : M₃ →ₗ[R] N₃} (hαβ : β ∘ₗ f = f' ∘ₗ α) (hβγ : γ ∘ₗ g = g' ∘ₗ β) :
@@ -226,8 +247,8 @@ variable {R : Type*} [CommRing R] (r : R) {M₁ M₂ M₃ : Type*} [AddCommGroup
 
 variable {f : M₁ →ₗ[R] M₂} {g : M₂ →ₗ[R] M₃}
 
-/-- `TauCeti.torsionByδ` promoted to an `R ⧸ (r)`-linear connecting map
-`M₃[r] →ₗ[R ⧸ (r)] M₁ ⧸ rM₁`. -/
+/-- {name}`TauCeti.torsionByδ` promoted to an $`R / (r)`-linear connecting map
+$`M_3[r] \to M_1 / rM_1`. -/
 noncomputable def torsionByδLinearMap (hfg : Exact f g) (hf : Injective f) (hg : Surjective g) :
     torsionBy R M₃ r →ₗ[R ⧸ Ideal.span {r}] QuotSMulTop r M₁ :=
   LinearMap.extendScalarsOfSurjective Ideal.Quotient.mk_surjective (torsionByδ r hfg hf hg)
@@ -249,26 +270,27 @@ open TauCeti
 variable {Λ E : Type*} [AddCommGroup Λ] [AddCommGroup E] (f : Λ →ₗ[ℤ] E) (hf : Injective f)
   (r : ℤ)
 
-/-- **The connecting map of an orbit space** `(E / f(Λ))[r] → Λ ⧸ rΛ`, for an injective additive
-map `f : Λ → E` and the orbit space `E / f(Λ)` of translation by its range, for instance a lattice
-and its torus: the connecting map `TauCeti.torsionByδ` of the exact sequence
-`0 → Λ → E → E / f(Λ) → 0`. It sends the class of `β` with `r • β = f l` to the class of `l`
-(`LinearMap.orbitRelQuotientTorsionByδ_eq`). -/
+/-- *The connecting map of an orbit space* $`(E / f(\Lambda))[r] \to \Lambda / r\Lambda`, for an
+injective additive map $`f : \Lambda \to E` and the orbit space $`E / f(\Lambda)` of translation by
+its range, for instance a lattice and its torus: the connecting map {name}`TauCeti.torsionByδ` of
+the exact sequence $`0 \to \Lambda \to E \to E / f(\Lambda) \to 0`. It sends the class of $`\beta`
+with $`r \cdot \beta = f l` to the class of $`l`
+({forward}`LinearMap.orbitRelQuotientTorsionByδ_eq`). -/
 noncomputable def orbitRelQuotientTorsionByδ :
     torsionBy ℤ (AddAction.orbitRel.Quotient (range f) E) r →ₗ[ℤ] QuotSMulTop r Λ :=
   torsionByδ r (g := (range f).orbitRelQuotientMkHom.toIntLinearMap)
     (exact_orbitRelQuotientMkHom_range f) hf (range f).orbitRelQuotientMkHom_surjective
 
-/-- **The characterization of the connecting map of an orbit space**: if `x` is the class of `β`
-and `r • β = f l`, then `x` is sent to the class of `l`. -/
+/-- *The characterization of the connecting map of an orbit space*: if {lean}`x` is the class of
+{lean}`β` and {lean}`r • β = f l`, then {lean}`x` is sent to the class of {lean}`l`. -/
 theorem orbitRelQuotientTorsionByδ_eq (x : torsionBy ℤ (AddAction.orbitRel.Quotient (range f) E) r)
     {β : E} (hx : (x : AddAction.orbitRel.Quotient (range f) E) = Quotient.mk _ β) {l : Λ}
     (hl : f l = r • β) :
     f.orbitRelQuotientTorsionByδ hf r x = Submodule.Quotient.mk l :=
   torsionByδ_eq _ hf _ x (by simpa using hx.symm) hl
 
-/-- The class of `β` in the orbit space `E / f(Λ)` is `r`-torsion if and only if `r • β` lies in
-the range of `f`. -/
+/-- The class of {lean}`β` in the orbit space $`E / f(\Lambda)` is {lean}`r`-torsion if and only if
+$`r \cdot \beta` lies in the range of {lean}`f`. -/
 theorem mk_mem_torsionBy_orbitRelQuotient_iff {β : E} :
     (Quotient.mk _ β : AddAction.orbitRel.Quotient (range f) E) ∈ torsionBy ℤ _ r ↔
       ∃ l, f l = r • β := by
@@ -276,15 +298,16 @@ theorem mk_mem_torsionBy_orbitRelQuotient_iff {β : E} :
   rw [Submodule.coe_orbitRelQuotientMkHom] at h
   rw [mem_torsionBy_iff, ← h, Submodule.orbitRelQuotient_mk_eq_zero_iff, mem_range]
 
-/-- The connecting map of an orbit space is injective when multiplication by `r` is injective on
-`E`, as for a real vector space and `r ≠ 0`. -/
+/-- The connecting map of an orbit space is injective when multiplication by {lean}`r` is injective
+on {lean}`E`, as for a real vector space and $`r \ne 0`. -/
 theorem injective_orbitRelQuotientTorsionByδ (hr : Injective fun v : E ↦ r • v) :
     Injective (f.orbitRelQuotientTorsionByδ hf r) :=
   injective_torsionByδ _ hf _ hr
 
 include hf in
-/-- **Independence of the lift.** If `β₁` and `β₂` represent the same point of the orbit space
-`E / f(Λ)`, and `r • β₁ = f l₁`, `r • β₂ = f l₂`, then `l₁` and `l₂` agree modulo `rΛ`. -/
+/-- *Independence of the lift.* If {lean}`β₁` and {lean}`β₂` represent the same point of the orbit
+space $`E / f(\Lambda)`, and {lean}`r • β₁ = f l₁`, {lean}`r • β₂ = f l₂`, then {lean}`l₁` and
+{lean}`l₂` agree modulo $`r\Lambda`. -/
 theorem quotSMulTop_mk_eq_mk_of_smul_eq {β₁ β₂ : E}
     (hβ : (Quotient.mk _ β₁ : AddAction.orbitRel.Quotient (range f) E) = Quotient.mk _ β₂)
     {l₁ l₂ : Λ} (hl₁ : f l₁ = r • β₁) (hl₂ : f l₂ = r • β₂) :

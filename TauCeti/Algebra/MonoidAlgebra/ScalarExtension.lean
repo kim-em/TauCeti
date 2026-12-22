@@ -8,14 +8,17 @@ module
 public import TauCeti.Algebra.MonoidAlgebra.Basis
 public import Mathlib.RingTheory.TensorProduct.IsBaseChangePi
 
+set_option doc.verso true
+
 /-!
 # Scalar extension of a free module on a set
 
-The coefficient map `R[X] → S[X]` exhibits the latter as scalar extension along `R → S`,
-without requiring a multiplication on `X`. It preserves the coefficient sum, so it also
+The coefficient map $`R[X] \to S[X]` exhibits the latter as scalar extension along $`R \to S`,
+without requiring a multiplication on $`X`. It preserves the coefficient sum, so it also
 maps the sum-zero submodules used in permutation representations into one another.
 
-The construction uses Mathlib's `Finsupp.mapRange.linearMap` and `IsBaseChange.finsuppPow`.
+The construction uses Mathlib's {name}`Finsupp.mapRange.linearMap` and
+{name}`IsBaseChange.finsuppPow`.
 -/
 
 public noncomputable section
@@ -26,7 +29,7 @@ section ScalarMap
 
 variable (R S : Type*) [CommSemiring R] [Semiring S] [Algebra R S] (X : Type*)
 
-/-- Extend every coefficient along `R → S` in the free module on `X`. -/
+/-- Extend every coefficient along $`R \to S` in the free module on {lean}`X`. -/
 def monoidAlgebraScalarMap : MonoidAlgebra R X →ₗ[R] MonoidAlgebra S X :=
   (MonoidAlgebra.coeffLinearEquiv R).symm.toLinearMap ∘ₗ
     Finsupp.mapRange.linearMap (Algebra.linearMap R S) ∘ₗ
@@ -64,7 +67,7 @@ end ScalarMap
 
 variable (R S : Type*) [CommSemiring R] [CommSemiring S] [Algebra R S] (X : Type*)
 
-/-- The free module on `X` commutes with extension of scalars. -/
+/-- The free module on {lean}`X` commutes with extension of scalars. -/
 theorem isBaseChange_monoidAlgebraScalarMap : IsBaseChange S (monoidAlgebraScalarMap R S X) := by
   have h := (IsBaseChange.linearMap R S).finsuppPow X
   exact (IsBaseChange.iff_of_equiv_comm

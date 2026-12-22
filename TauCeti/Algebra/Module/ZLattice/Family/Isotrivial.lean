@@ -9,14 +9,16 @@ public import TauCeti.Algebra.Module.ZLattice.Family.LinearEquivProd
 public import TauCeti.Algebra.Module.ZLattice.Family.Manifold
 public import TauCeti.Geometry.Manifold.ContMDiff.ContinuousLinearEquiv
 
+set_option doc.verso true
+
 /-!
 # Trivializing a torus family by linear identifications of its lattices
 
 A family of linear equivalences carrying the period lattices onto one fixed lattice induces
 an equivalence from the varying torus family to a product with the fixed torus.
-If the linear equivalences depend `C^n` on the parameter, this is a `C^n` diffeomorphism.
+If the linear equivalences depend $`C^n` on the parameter, this is a $`C^n` diffeomorphism.
 In particular, complex-linear identifications depending holomorphically on the parameter give
-a holomorphic product trivialization. The inverse identifications are automatically `C^n`.
+a holomorphic product trivialization. The inverse identifications are automatically $`C^n`.
 
 This is an explicit sufficient isotriviality hypothesis, not a conclusion about arbitrary
 holomorphic period families. Real-linear period frames provide smooth trivializations but do
@@ -24,7 +26,7 @@ not generally provide holomorphic ones. No choice of a lattice basis is needed h
 
 ## References
 
-* Christina Birkenhake and Herbert Lange, *Complex Abelian Varieties*, second edition,
+* Christina Birkenhake and Herbert Lange, _Complex Abelian Varieties_, second edition,
   Chapter 8 (families of complex tori and period data).
 -/
 
@@ -52,10 +54,10 @@ variable {Y Λ 𝕜 E F : Type*} [AddCommGroup Λ] [NontriviallyNormedField 𝕜
   (hP : ∀ l, ContMDiff I 𝓘(𝕜, E) n fun y ↦ P y l)
   (hA : ContMDiff I 𝓘(𝕜, E →L[𝕜] F) n fun y ↦ (A y : E →L[𝕜] F))
 
-/-- A `C^n` family of linear identifications of the period lattices with one fixed lattice
+/-- A $`C^n` family of linear identifications of the period lattices with one fixed lattice
 induces a product diffeomorphism. For complex-linear holomorphic identifications this is a
 biholomorphic trivialization with fixed complex-torus fibre. Only the forward linear family
-is assumed `C^n`; regularity of its inverse follows from smooth inversion of operators. -/
+is assumed $`C^n`; regularity of its inverse follows from smooth inversion of operators. -/
 noncomputable def torusFamilyLinearDiffeomorphProd :
     letI := periodAddAction P
     letI := torusFamilyChartedSpace (H := H) P (fun l ↦ (hP l).continuous) hinj
@@ -97,7 +99,7 @@ noncomputable def torusFamilyLinearDiffeomorphProd :
       torusFamilyLinearEquivProd P L
         (fun y ↦ (A y).toLinearEquiv.restrictScalars ℤ) hL := (rfl)
 
-/-- The product diffeomorphism sends `[y,v]` to `(y,[A y v])`. -/
+/-- The product diffeomorphism sends $`[y,v]` to {lean}`(y,[A y v])`. -/
 @[simp] theorem torusFamilyLinearDiffeomorphProd_mk (y : Y) (v : E) :
     letI := periodAddAction P
     letI := torusFamilyChartedSpace (H := H) P (fun l ↦ (hP l).continuous) hinj
@@ -106,7 +108,7 @@ noncomputable def torusFamilyLinearDiffeomorphProd :
   torusFamilyLinearEquivProd_mk P L
     (fun y ↦ (A y).toLinearEquiv.restrictScalars ℤ) hL y v
 
-/-- The inverse product diffeomorphism sends `(y,[v])` to `[y,(A y)⁻¹ v]`. -/
+/-- The inverse product diffeomorphism sends $`(y,[v])` to $`[y,(A y)^{-1} v]`. -/
 @[simp] theorem torusFamilyLinearDiffeomorphProd_symm_mk (y : Y) (v : F) :
     letI := periodAddAction P
     letI := torusFamilyChartedSpace (H := H) P (fun l ↦ (hP l).continuous) hinj

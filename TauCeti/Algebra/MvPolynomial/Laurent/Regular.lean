@@ -8,12 +8,15 @@ module
 public import TauCeti.Algebra.MvPolynomial.Laurent.Basic
 
 import TauCeti.Algebra.MonoidAlgebra.CosetBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular elements in multivariable Laurent rings
 
 Renaming variables of a multivariable Laurent polynomial along an injective map of index types
-preserves and reflects regularity (`TauCeti.LaurentRing.isRegular_rename_iff`).
+preserves and reflects regularity ({forward}`TauCeti.LaurentRing.isRegular_rename_iff`).
 -/
 
 public section

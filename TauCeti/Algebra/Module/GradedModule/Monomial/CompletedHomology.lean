@@ -7,84 +7,91 @@ module
 
 public import TauCeti.Algebra.Module.GradedModule.Homology
 public import TauCeti.Algebra.Module.GradedModule.Monomial.PowerSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homology of completed monomially graded complexes
 
-Let `deg x k` be the degree of the chain `U ^ k x`, for `x : σ` and `k : ℕ`, and let `d` be a
-square-zero `S[U]`-linear endomorphism of the polynomial chains `σ →₀ S[U]`, homogeneous of degree
-`r` for a grading whose pieces are the monomial pieces of `deg` (`TauCeti.monomialGradedPiece`),
-such as `TauCeti.monomialGrading`. A **completion** of `d` is a square-zero
-`S⟦U⟧`-linear endomorphism `dc` of the completed chains `σ → S⟦U⟧` which
+Let $`\deg(x, k)` be the degree of the chain $`U^k x`, for $`x : \sigma` and $`k : \mathbb{N}`, and
+let $`d` be a square-zero $`S[U]`-linear endomorphism of the polynomial chains finitely supported
+functions $`\sigma \to S[U]`, homogeneous of degree $`r` for a grading whose pieces are the monomial
+pieces of $`\deg` ({name}`TauCeti.monomialGradedPiece`), such as {name}`TauCeti.monomialGrading`. A
+*completion* of $`d` is a square-zero $`S[[U]]`-linear endomorphism $`\operatorname{dc}` of the
+completed chains $`\sigma \to S[[U]]` which
 
-* extends `d`: it agrees with `d` on polynomial chains read in the completion, and
-* commutes with homogeneous components, shifting the degree by `r`: the degree-`(a + r)` component
-  of `dc c` is `dc` of the degree-`a` component of `c` (`TauCeti.completedMonomialComponent`).
+* extends $`d`: it agrees with $`d` on polynomial chains read in the completion, and
+* commutes with homogeneous components, shifting the degree by $`r`: the degree-$`(a + r)` component
+  of $`\operatorname{dc}(c)` is $`\operatorname{dc}` of the degree-$`a` component of $`c`
+  ({name}`TauCeti.completedMonomialComponent`).
 
-The completed differentials of Floer-type complexes over `𝔽₂⟦U⟧` are of this form; they are given
-by locally finite polynomial coefficients, and the second condition then follows from
-`TauCeti.completedMonomialComponent_add_apply_eq_apply_completedMonomialComponent`.
+The completed differentials of Floer-type complexes over $`\mathbb{F}_2[[U]]` are of this form; they
+are given by locally finite polynomial coefficients, and the second condition then follows from
+{name}`TauCeti.completedMonomialComponent_add_apply_eq_apply_completedMonomialComponent`.
 
-The completed chains are not the base change of the polynomial chains along `S[U] → S⟦U⟧` when
-there are infinitely many generators, and even for finitely many the homology of `dc` is not read
-off from that of `d` without an argument. When only finitely many chains `U ^ k x` have each degree,
-this file supplies that argument, degree by degree, on the chain carriers:
+The completed chains are not the base change of the polynomial chains along $`S[U] \to S[[U]]` when
+there are infinitely many generators, and even for finitely many the homology of
+$`\operatorname{dc}` is not read off from that of $`d` without an argument. When only finitely many
+chains $`U^k x` have each degree, this file supplies that argument, degree by degree, on the chain
+carriers:
 
-* **Completed cycles and boundaries are products.** A completed chain is a cycle exactly when
-  each of its homogeneous components is a polynomial cycle
-  (`TauCeti.mem_ker_iff_forall_exists_completedMonomialComponent`), and a boundary exactly when
-  its component of degree `a + r` is the boundary of a polynomial chain of degree `a`, for every
-  `a` (`TauCeti.mem_range_iff_forall_exists_completedMonomialComponent`).
-* **Boundaries are detected in the completion.** A homogeneous polynomial chain is a boundary
-  exactly when its image is a completed boundary
-  (`TauCeti.coe_polynomial_finsupp_mem_range_iff`), and then it is the boundary of a homogeneous
-  polynomial chain (`TauCeti.exists_mem_monomialGradedPiece_eq_of_coe_mem_range`).
-* **Completed homology is a product.** The homology of `dc` is, as an `S`-module, the product over
-  all degrees `a` of the degree-`a` pieces of the homology of `d`, graded by the classes of the
-  polynomial cycles of each degree (`TauCeti.completedMonomialHomologyEquivPi`): the degree-`a`
-  entry of the class of a completed cycle is the class of the polynomial cycle which is its
-  degree-`a` component (`TauCeti.completedMonomialHomologyEquivPi_homologyπ`). When `U` lowers
-  every degree by `δ`, `U` acts on the product by moving the entry of degree `a + δ` to degree `a`
-  (`TauCeti.coe_completedMonomialHomologyEquivPi_X_smul`).
-* **Completed chain maps.** A completion `fc` of an `S[U]`-linear map `f` between two such
-  complexes, agreeing with `f` on polynomial chains and commuting with homogeneous components up
-  to a shift `s`, is a chain map as soon as `f` is
-  (`TauCeti.comp_eq_comp_of_completedMonomialComponent`). On homology, written as products of
-  graded pieces, the map induced by `fc` sends the degree-`a` entry to the degree-`(s + a)` entry
-  by the map induced by `f`
-  (`TauCeti.completedMonomialHomologyEquivPi_homologyMap`): the continuous extension of a chain map
-  is computed degree by degree on the polynomial complexes.
+* *Completed cycles and boundaries are products.* A completed chain is a cycle exactly when each of
+  its homogeneous components is a polynomial cycle
+  ({forward}`TauCeti.mem_ker_iff_forall_exists_completedMonomialComponent`), and a boundary exactly
+  when its component of degree $`a + r` is the boundary of a polynomial chain of degree $`a`, for
+  every $`a` ({forward}`TauCeti.mem_range_iff_forall_exists_completedMonomialComponent`).
+* *Boundaries are detected in the completion.* A homogeneous polynomial chain is a boundary exactly
+  when its image is a completed boundary ({forward}`TauCeti.coe_polynomial_finsupp_mem_range_iff`),
+  and then it is the boundary of a homogeneous polynomial chain
+  ({forward}`TauCeti.exists_mem_monomialGradedPiece_eq_of_coe_mem_range`).
+* *Completed homology is a product.* The homology of $`\operatorname{dc}` is, as an $`S`-module, the
+  product over all degrees $`a` of the degree-$`a` pieces of the homology of $`d`, graded by the
+  classes of the polynomial cycles of each degree
+  ({forward}`TauCeti.completedMonomialHomologyEquivPi`): the degree-$`a` entry of the class of a
+  completed cycle is the class of the polynomial cycle which is its degree-$`a` component
+  ({forward}`TauCeti.completedMonomialHomologyEquivPi_homologyπ`). When $`U` lowers every degree by
+  $`\delta`, $`U` acts on the product by moving the entry of degree $`a + \delta` to degree $`a`
+  ({forward}`TauCeti.coe_completedMonomialHomologyEquivPi_X_smul`).
+* *Completed chain maps.* A completion $`\operatorname{fc}` of an $`S[U]`-linear map $`f` between
+  two such complexes, agreeing with $`f` on polynomial chains and commuting with homogeneous
+  components up to a shift $`s`, is a chain map as soon as $`f` is
+  ({forward}`TauCeti.comp_eq_comp_of_completedMonomialComponent`). On homology, written as products
+  of graded pieces, the map induced by $`\operatorname{fc}` sends the degree-$`a` entry to the
+  degree-$`(s + a)` entry by the map induced by $`f`
+  ({forward}`TauCeti.completedMonomialHomologyEquivPi_homologyMap`): the continuous extension of a
+  chain map is computed degree by degree on the polynomial complexes.
 
-No equality of the completion of the homology of `d` with the homology of the completion is assumed;
-the finitely many monomials in each degree are what make each homogeneous component of a completed
-chain a polynomial chain (`TauCeti.exists_mem_monomialGradedPiece_coe_eq`).
+No equality of the completion of the homology of $`d` with the homology of the completion is
+assumed; the finitely many monomials in each degree are what make each homogeneous component of a
+completed chain a polynomial chain ({name}`TauCeti.exists_mem_monomialGradedPiece_coe_eq`).
 
 ## Main definitions
 
-* `TauCeti.completedMonomialHomologyEquivPi`: the homology of a completion is the product of the
-  graded pieces of the homology of the polynomial complex.
+* {forward}`TauCeti.completedMonomialHomologyEquivPi`: the homology of a completion is the product
+  of the graded pieces of the homology of the polynomial complex.
 
 ## Main results
 
-* `TauCeti.mem_ker_iff_forall_exists_completedMonomialComponent`: completed cycles, degree by
-  degree.
-* `TauCeti.mem_range_iff_forall_exists_completedMonomialComponent`: completed boundaries, degree
+* {forward}`TauCeti.mem_ker_iff_forall_exists_completedMonomialComponent`: completed cycles, degree
   by degree.
-* `TauCeti.coe_polynomial_finsupp_mem_range_iff`: a homogeneous polynomial chain is a boundary
-  exactly when its image is a completed boundary.
-* `TauCeti.completedMonomialHomologyEquivPi_homologyπ`: the product decomposition on classes of
-  cycles.
-* `TauCeti.coe_completedMonomialHomologyEquivPi_X_smul`: the action of `U` on the product.
-* `TauCeti.comp_eq_comp_of_completedMonomialComponent`: the completion of a chain map is a chain
-  map.
-* `TauCeti.completedMonomialHomologyEquivPi_homologyMap`: completed chain maps act on the product
+* {forward}`TauCeti.mem_range_iff_forall_exists_completedMonomialComponent`: completed boundaries,
   degree by degree.
+* {forward}`TauCeti.coe_polynomial_finsupp_mem_range_iff`: a homogeneous polynomial chain is a
+  boundary exactly when its image is a completed boundary.
+* {forward}`TauCeti.completedMonomialHomologyEquivPi_homologyπ`: the product decomposition on
+  classes of cycles.
+* {forward}`TauCeti.coe_completedMonomialHomologyEquivPi_X_smul`: the action of $`U` on the product.
+* {forward}`TauCeti.comp_eq_comp_of_completedMonomialComponent`: the completion of a chain map is a
+  chain map.
+* {forward}`TauCeti.completedMonomialHomologyEquivPi_homologyMap`: completed chain maps act on the
+  product degree by degree.
 
 ## References
 
-* I. Zemke, *The equivalence of lattice and Heegaard Floer homology*,
-  [arXiv:2111.14962](https://arxiv.org/abs/2111.14962), §2.3 (completed complexes over `𝔽⟦U⟧` as
-  direct products over their generators, graded degree by degree).
+* I. Zemke, _The equivalence of lattice and Heegaard Floer homology_,
+  [arXiv:2111.14962](https://arxiv.org/abs/2111.14962), §2.3 (completed complexes over
+  $`\mathbb{F}[[U]]` as direct products over their generators, graded degree by degree).
 -/
 
 public section
@@ -104,9 +111,9 @@ variable {S : Type*} [CommRing S] {σ ι : Type*} [DecidableEq ι] [AddGroup ι]
 /-! ### Cycles and boundaries -/
 
 include hext hcomp hfin in
-/-- **Completed cycles are products of polynomial cycles.** For a completion `dc` of `d`, a
-completed chain is a cycle exactly when, in every degree `a`, its degree-`a` component is a
-polynomial cycle of degree `a`, read in the completion. -/
+/-- *Completed cycles are products of polynomial cycles.* For a completion {lean}`dc` of {lean}`d`,
+a completed chain is a cycle exactly when, in every degree $`a`, its degree-$`a` component is a
+polynomial cycle of degree $`a`, read in the completion. -/
 theorem mem_ker_iff_forall_exists_completedMonomialComponent {c : σ → S⟦X⟧} :
     c ∈ LinearMap.ker dc ↔ ∀ a, ∃ z ∈ monomialGradedPiece S deg a, d z = 0 ∧
       (fun x => (z x : S⟦X⟧)) = completedMonomialComponent S deg a c := by
@@ -124,8 +131,8 @@ theorem mem_ker_iff_forall_exists_completedMonomialComponent {c : σ → S⟦X�
     rw [map_zero, ← sub_add_cancel a r, hcomp, ← hzc, hext, hdz, coe_polynomial_finsupp_zero]
 
 include hext hcomp in
-/-- A completed chain is a boundary as soon as, for every `a`, its degree-`(a + r)` component is the
-completed degree-`(a + r)` component of the boundary of a polynomial chain. -/
+/-- A completed chain is a boundary as soon as, for every $`a`, its degree-$`(a + r)` component is
+the completed degree-$`(a + r)` component of the boundary of a polynomial chain. -/
 private theorem mem_range_of_forall_exists {c : σ → S⟦X⟧}
     (h : ∀ a, ∃ y : σ →₀ Polynomial S, completedMonomialComponent S deg (a + r)
       (fun x => (d y x : S⟦X⟧)) = completedMonomialComponent S deg (a + r) c) :
@@ -141,9 +148,9 @@ private theorem mem_range_of_forall_exists {c : σ → S⟦X⟧}
   rw [← hcomp, hext, hy]
 
 include hext hcomp hfin in
-/-- **Completed boundaries are products of polynomial boundaries.** For a completion `dc` of `d`,
-a completed chain is a boundary exactly when, in every degree `a`, its degree-`(a + r)` component is
-the boundary of a polynomial chain of degree `a`, read in the completion. -/
+/-- *Completed boundaries are products of polynomial boundaries.* For a completion {lean}`dc` of
+{lean}`d`, a completed chain is a boundary exactly when, in every degree $`a`, its degree-$`(a + r)`
+component is the boundary of a polynomial chain of degree $`a`, read in the completion. -/
 theorem mem_range_iff_forall_exists_completedMonomialComponent {c : σ → S⟦X⟧} :
     c ∈ LinearMap.range dc ↔ ∀ a, ∃ y ∈ monomialGradedPiece S deg a,
       (fun x => (d y x : S⟦X⟧)) = completedMonomialComponent S deg (a + r) c := by
@@ -158,9 +165,9 @@ theorem mem_range_iff_forall_exists_completedMonomialComponent {c : σ → S⟦X
     exact completedMonomialComponent_mem _ _
 
 include hext hcomp hfin in
-/-- **Completed boundaries of polynomial chains are polynomial boundaries.** For a completion `dc`
-of `d`, a polynomial chain of degree `a + r` whose image in the completion is a completed boundary
-is the boundary of a polynomial chain of degree `a`. -/
+/-- *Completed boundaries of polynomial chains are polynomial boundaries.* For a completion
+{lean}`dc` of {lean}`d`, a polynomial chain of degree $`a + r` whose image in the completion is a
+completed boundary is the boundary of a polynomial chain of degree {lean}`a`. -/
 theorem exists_mem_monomialGradedPiece_eq_of_coe_mem_range {a : ι} {p : σ →₀ Polynomial S}
     (hp : p ∈ monomialGradedPiece S deg (a + r))
     (h : (fun x => (p x : S⟦X⟧)) ∈ LinearMap.range dc) :
@@ -173,8 +180,8 @@ theorem exists_mem_monomialGradedPiece_eq_of_coe_mem_range {a : ι} {p : σ →�
   exact coe_mem_completedMonomialGradedPiece_iff.mpr hp
 
 include hext hcomp hfin in
-/-- **The completion detects boundaries.** For a completion `dc` of `d`, a homogeneous polynomial
-chain is a boundary exactly when its image in the completion is a completed boundary. -/
+/-- *The completion detects boundaries.* For a completion {lean}`dc` of {lean}`d`, a homogeneous
+polynomial chain is a boundary exactly when its image in the completion is a completed boundary. -/
 theorem coe_polynomial_finsupp_mem_range_iff {a : ι} {p : σ →₀ Polynomial S}
     (hp : p ∈ monomialGradedPiece S deg a) :
     (fun x => (p x : S⟦X⟧)) ∈ LinearMap.range dc ↔ p ∈ LinearMap.range d := by
@@ -187,7 +194,8 @@ theorem coe_polynomial_finsupp_mem_range_iff {a : ι} {p : σ →₀ Polynomial 
 
 /-! ### Completed homology is the product of the graded pieces -/
 
-/-- The polynomial chain of degree `a` which is the degree-`a` component of a completed chain. -/
+/-- The polynomial chain of degree {lean}`a` which is the degree-{lean}`a` component of a completed
+chain. -/
 private noncomputable def componentChain (a : ι) : (σ → S⟦X⟧) →ₗ[S] σ →₀ Polynomial S :=
   (monomialGradedPiece S deg a).subtype ∘ₗ
     (monomialGradedPieceEquivCompleted (hfin a)).symm.toLinearMap ∘ₗ
@@ -211,8 +219,8 @@ private theorem coe_componentChain (a : ι) (c : σ → S⟦X⟧) :
 
 omit [AddGroup ι] in
 include hfin in
-/-- A polynomial chain is `componentChain hfin a c` as soon as its image in the completion is the
-degree-`a` component of `c`. -/
+/-- A polynomial chain is {lean}`componentChain hfin a c` as soon as its image in the completion is
+the degree-{lean}`a` component of {lean}`c`. -/
 private theorem componentChain_eq {a : ι} {c : σ → S⟦X⟧} {z : σ →₀ Polynomial S}
     (hzc : (fun x => (z x : S⟦X⟧)) = completedMonomialComponent S deg a c) :
     componentChain hfin a c = z :=
@@ -232,8 +240,8 @@ variable {hd : d ∘ₗ d = 0} {K : InternalGrading S (d.homology hd) ι}
     ∃ z : LinearMap.ker d, (z : σ →₀ Polynomial S) ∈ monomialGradedPiece S deg a ∧
       d.homologyπ hd z = y)
 
-/-- The class of the degree-`a` component of a completed cycle, in the degree-`a` piece of the
-homology of `d`. -/
+/-- The class of the degree-{lean}`a` component of a completed cycle, in the degree-{lean}`a` piece
+of the homology of {lean}`d`. -/
 private noncomputable def homologyComponent (a : ι) : LinearMap.ker dc →ₗ[S] K.piece a :=
   LinearMap.codRestrict _
     ((d.homologyπ hd).restrictScalars S ∘ₗ
@@ -266,7 +274,7 @@ private theorem forall_homologyComponent_eq_zero_iff (z : LinearMap.ker dc) :
     exact ⟨y, (componentChain_eq hfin hy).symm⟩
 
 /-- The map from the homology of the completion to the product of the graded pieces of the homology
-of `d`. -/
+of {lean}`d`. -/
 private noncomputable def completedMonomialHomologyToPi (hdc : dc ∘ₗ dc = 0) :
     dc.homology hdc →ₗ[S] ∀ a, K.piece a :=
   (dc.boundariesInKer.restrictScalars S).liftQ
@@ -310,22 +318,24 @@ private theorem completedMonomialHomologyToPi_bijective (hdc : dc ∘ₗ dc = 0)
     congr 2
     exact componentChain_eq hfin (hc a).symm
 
-/-- **The homology of a completion is the product of the graded pieces of the homology.** Let
-`d` be a square-zero endomorphism of the polynomial chains, with finitely many chains `U ^ k x` of
-each degree (`hfin`), and let `dc` be a completion of `d`: it agrees with `d` on polynomial chains
-(`hext`) and commutes with homogeneous components (`hcomp`). Let `K` be a grading of the homology
-of `d` whose degree-`a` piece consists of the classes of the polynomial cycles of degree `a`
-(`hK`), such as the grading `TauCeti.InternalGrading.homology` induced by a grading of the chains
-whose pieces are the monomial pieces of `deg`. Then the homology of `dc` over `S⟦U⟧` is, as an
-`S`-module, the product over all degrees `a` of the degree-`a` pieces of `K`. The degree-`a` entry
-of the class of a completed cycle is the class of the polynomial cycle which is its degree-`a`
-component (`completedMonomialHomologyEquivPi_homologyπ`). -/
+/-- *The homology of a completion is the product of the graded pieces of the homology.* Let
+{lean}`d` be a square-zero endomorphism of the polynomial chains, with finitely many chains $`U^k x`
+of each degree ({lean}`hfin`), and let {lean}`dc` be a completion of {lean}`d`: it agrees with
+{lean}`d` on polynomial chains ({lean}`hext`) and commutes with homogeneous components
+({lean}`hcomp`). Let {lean}`K` be a grading of the homology of {lean}`d` whose degree-$`a` piece
+consists of the classes of the polynomial cycles of degree $`a` ({lean}`hK`), such as the grading
+{name}`TauCeti.InternalGrading.homology` induced by a grading of the chains whose pieces are the
+monomial pieces of {lean}`deg`. Then the homology of {lean}`dc` over $`S[[U]]` is, as an
+{lean}`S`-module, the product over all degrees $`a` of the degree-$`a` pieces of {lean}`K`. The
+degree-$`a` entry of the class of a completed cycle is the class of the polynomial cycle which is
+its degree-$`a` component ({forward}`completedMonomialHomologyEquivPi_homologyπ`). -/
 noncomputable def completedMonomialHomologyEquivPi (hdc : dc ∘ₗ dc = 0) :
     dc.homology hdc ≃ₗ[S] ∀ a, K.piece a :=
   LinearEquiv.ofBijective _ (completedMonomialHomologyToPi_bijective hext hcomp hfin hK hdc)
 
-/-- The degree-`a` entry of the class of a completed cycle `c` is the class of a polynomial cycle
-`z` whose image in the completion is the degree-`a` component of `c`. -/
+/-- The degree-{lean}`a` entry of the class of a completed cycle {lean}`c` is the class of a
+polynomial cycle {lean}`z` whose image in the completion is the degree-{lean}`a` component of
+{lean}`c`. -/
 theorem completedMonomialHomologyEquivPi_homologyπ (hdc : dc ∘ₗ dc = 0) {c : σ → S⟦X⟧}
     (hc : c ∈ LinearMap.ker dc) {a : ι} {z : σ →₀ Polynomial S} (hz : z ∈ LinearMap.ker d)
     (hzc : (fun x => (z x : S⟦X⟧)) = completedMonomialComponent S deg a c) :
@@ -337,9 +347,9 @@ theorem completedMonomialHomologyEquivPi_homologyπ (hdc : dc ∘ₗ dc = 0) {c 
   congr 2
   exact componentChain_eq hfin hzc
 
-/-- **`U` moves the entries down.** When multiplying each chain `U ^ k x` by `U` lowers its degree
-by `δ`, the degree-`a` entry of `U` times a class of the homology of the completion is `U` times the
-degree-`(a + δ)` entry of the class. -/
+/-- *$`U` moves the entries down.* When multiplying each chain $`U^k x` by $`U` lowers its degree by
+{lean}`δ`, the degree-{lean}`a` entry of $`U` times a class of the homology of the completion is
+$`U` times the degree-$`(a + \delta)` entry of the class. -/
 theorem coe_completedMonomialHomologyEquivPi_X_smul (hdc : dc ∘ₗ dc = 0) {δ : ι}
     (hdeg : ∀ x k, deg x (k + 1) = deg x k - δ) (y : dc.homology hdc) (a : ι) :
     (completedMonomialHomologyEquivPi hext hcomp hfin hK hdc ((X : S⟦X⟧) • y) a :
@@ -381,12 +391,13 @@ variable {τ : Type*} {deg' : τ → ℕ → ι}
     fc (completedMonomialComponent S deg a c))
 
 include hext hcomp hfin hext' hcomp' hfext hfcomp in
-/-- **The completion of a chain map is a chain map.** Let `dc` and `dc'` be completions of `d` and
-`d'`, both shifting the degree by `r`, with finitely many chains `U ^ k x` of each degree on the
-source, and let `fc` be a completion of `f`: it agrees with `f` on polynomial chains (`hfext`) and
-commutes with homogeneous components, shifting the degree by `s` (`hfcomp`). If `f` is a chain map,
-`f ∘ d = d' ∘ f`, then so is `fc`. The shift `s` is written on the left of the degrees, so that
-`s + (a + r) = (s + a) + r` holds without commutativity of the degrees. -/
+/-- *The completion of a chain map is a chain map.* Let {lean}`dc` and {lean}`dc'` be completions of
+{lean}`d` and {lean}`d'`, both shifting the degree by {lean}`r`, with finitely many chains $`U^k x`
+of each degree on the source, and let {lean}`fc` be a completion of {lean}`f`: it agrees with
+{lean}`f` on polynomial chains ({lean}`hfext`) and commutes with homogeneous components, shifting
+the degree by {lean}`s` ({lean}`hfcomp`). If {lean}`f` is a chain map, $`f \circ d = d' \circ f`,
+then so is {lean}`fc`. The shift {lean}`s` is written on the left of the degrees, so that
+$`s + (a + r) = (s + a) + r` holds without commutativity of the degrees. -/
 theorem comp_eq_comp_of_completedMonomialComponent (hf : f ∘ₗ d = d' ∘ₗ f) :
     fc ∘ₗ dc = dc' ∘ₗ fc := by
   refine LinearMap.ext fun c => ext_completedMonomialComponent (R := S) (deg := deg') fun e => ?_
@@ -407,13 +418,13 @@ variable {hd' : d' ∘ₗ d' = 0} {K' : InternalGrading S (d'.homology hd') ι}
       d'.homologyπ hd' z = y)
 
 include hfext hfcomp in
-/-- **Completed chain maps act on completed homology degree by degree.** In the setting of
-`TauCeti.comp_eq_comp_of_completedMonomialComponent`, write the homology of the completions `dc`
-and `dc'` as the products of the graded pieces of the homology of `d` and `d'`
-(`TauCeti.completedMonomialHomologyEquivPi`). Then the degree-`(s + a)` entry of the image of a
-class under the map induced by `fc` is the image of its degree-`a` entry under the map induced by
-`f`: on homology, the completion of `f` is the product of the maps that `f` induces between the
-graded pieces. -/
+/-- *Completed chain maps act on completed homology degree by degree.* In the setting of
+{name}`TauCeti.comp_eq_comp_of_completedMonomialComponent`, write the homology of the completions
+{lean}`dc` and {lean}`dc'` as the products of the graded pieces of the homology of {lean}`d` and
+{lean}`d'` ({name}`TauCeti.completedMonomialHomologyEquivPi`). Then the degree-$`(s + a)` entry of
+the image of a class under the map induced by {lean}`fc` is the image of its degree-{lean}`a` entry
+under the map induced by {lean}`f`: on homology, the completion of {lean}`f` is the product of the
+maps that {lean}`f` induces between the graded pieces. -/
 theorem completedMonomialHomologyEquivPi_homologyMap (hdc : dc ∘ₗ dc = 0)
     (hdc' : dc' ∘ₗ dc' = 0) (hf : f ∘ₗ d = d' ∘ₗ f) (y : dc.homology hdc) (a : ι) :
     (completedMonomialHomologyEquivPi hext' hcomp' hfin' hK' hdc'

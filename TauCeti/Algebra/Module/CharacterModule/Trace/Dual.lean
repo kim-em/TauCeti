@@ -13,11 +13,12 @@ set_option doc.verso true
 /-!
 # Comparing linear duals and additive characters by a trace
 
-Let $`R` be a finite commutative ring and `χ : CharacterModule R` a Matlis generator. Composition
-with $`\chi` identifies $`\operatorname{Hom}_R(M, R)` with
+Let $`R` be a finite commutative ring and $`\chi` an element of {name}`CharacterModule` $`R`, a
+Matlis generator. Composition with $`\chi` identifies $`\operatorname{Hom}_R(M, R)` with
 $`\operatorname{Hom}_{\mathbb{Z}}(M, \mathbb{Q}/\mathbb{Z})` for every $`R`-module $`M`, without a
 freeness assumption. The construction uses Mathlib's {name}`CharacterModule.homEquiv` and the
-identification `R ≃ₗ[R] CharacterModule R` supplied by the generator.
+identification $`R \simeq_{R} \operatorname{CharacterModule}(R)` (an $`R`-linear equivalence between
+$`R` and {name}`CharacterModule` $`R`) supplied by the generator.
 
 The comparison is natural in $`M` and scales by a unit when the generator does. A linear form
 vanishes on an $`R`-submodule exactly when its additive character vanishes there. In particular,

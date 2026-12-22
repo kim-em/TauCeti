@@ -10,43 +10,66 @@ public import Mathlib.GroupTheory.Perm.Sign
 public import TauCeti.GroupTheory.Perm.FiberSubgroup
 import Mathlib.Algebra.BigOperators.GroupWithZero.Action
 import Mathlib.Algebra.MonoidAlgebra.MapDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signed Laurent alternants
 
-For a labelling `ε : ι → S` (e.g. a sign vector) and an exponent `κ : ι → A` (typically
-`A = ℤ`), the signed alternant is the Laurent polynomial `∑ sgn(w) x ^ (κ ∘ w)` in
-`AddMonoidAlgebra R (ι → A)`, summed over the permutations `w ∈ fiberSubgroup ε` preserving `ε`.
+For a labelling $`\varepsilon : \iota \to S` (e.g. a sign vector) and an exponent
+$`\kappa : \iota \to A` (typically $`A = \mathbb{Z}`), the signed alternant is the Laurent
+polynomial $`\sum \operatorname{sgn}(w) x^{\kappa \circ w}` in the {name}`AddMonoidAlgebra` over
+$`R` with exponents in $`\iota \to A`, summed over the permutations
+{forward_lean (ns := TauCeti.IsWeylAntisymm)}`w ∈ fiberSubgroup ε` preserving $`\varepsilon`.
 
-This differs from `TauCeti.alternant`, the determinant `det (X_i ^ α_j)` in `MvPolynomial` with
-natural exponents and all permutations, and from `TauCeti.weylNumerator`, the alternating sum over
-the Weyl group of an abstract root pairing. Here the group is the stabiliser of `ε` in the
-symmetric group (the Weyl group of `U(p) × U(q)` inside that of `U(p+q)`).
+This differs from
+{name (scope := "TauCeti.RingTheory.MvPolynomial.Symmetric.Alternant")}`TauCeti.alternant`, the
+determinant $`\det(X_i^{\alpha_j})` in
+{name (scope := "Mathlib.Algebra.MvPolynomial.Basic")}`MvPolynomial` with natural exponents and
+all permutations, and from
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.Weyl.Numerator")}`TauCeti.weylNumerator`, the
+alternating sum over the Weyl group of an abstract root pairing. Here the group is the
+stabiliser of $`\varepsilon` in the symmetric group (the Weyl group of $`U(p) \times U(q)` inside
+that of $`U(p+q)`).
 
 ## Main definitions
 
-* `TauCeti.signedAlternant R ε κ`: the signed alternant `∑_{w ∈ fiberSubgroup ε} sgn(w) x^(κ ∘ w)`.
-* `TauCeti.IsWeylAntisymm ε t`: `t (γ ∘ w) = sgn(w) t γ` for all `w ∈ fiberSubgroup ε`.
+* {forward}`TauCeti.signedAlternant` (of $`R`, $`\varepsilon` and $`\kappa`): the signed alternant
+  $`\sum_{w \in \operatorname{fiberSubgroup}(\varepsilon)} \operatorname{sgn}(w) x^{\kappa \circ w}`.
+* {forward}`TauCeti.IsWeylAntisymm` (of $`\varepsilon` and $`t`):
+  $`t (\gamma \circ w) = \operatorname{sgn}(w) t \gamma` for all
+  {forward_lean (ns := TauCeti.IsWeylAntisymm)}`w ∈ fiberSubgroup ε`.
 
 ## Main results
 
-* `TauCeti.coeff_signedAlternant`: the coefficient at `γ` is the sum of `sgn(w)` over the
-  `w ∈ fiberSubgroup ε` with `κ ∘ w = γ`; if `i ↦ (ε i, κ i)` is injective, it is `1` at `κ`.
-* `TauCeti.exists_of_coeff_signedAlternant_ne_zero`: the exponents of the signed alternant of
-  `κ` are contained in the orbit `{κ ∘ w | w ∈ fiberSubgroup ε}`.
-* `TauCeti.signedAlternant_comp_perm`, `TauCeti.isWeylAntisymm_signedAlternant`,
-  `TauCeti.signedAlternant_eq_zero`: reindexing by `w ∈ fiberSubgroup ε` multiplies by `sgn(w)`,
-  the coefficients are antisymmetric, and it vanishes if two indices share label and exponent.
-* `TauCeti.eq_smul_of_coeff_eq_on`: antisymmetric Laurent polynomials whose exponents all have
-  conjugates in a set `L` and that agree on `L` up to a scalar are proportional.
+* {forward}`TauCeti.coeff_signedAlternant`: the coefficient at $`\gamma` is the sum of
+  $`\operatorname{sgn}(w)` over the
+  {forward_lean (ns := TauCeti.IsWeylAntisymm)}`w ∈ fiberSubgroup ε` with
+  $`\kappa \circ w = \gamma`; if $`i \mapsto (\varepsilon i, \kappa i)` is injective, it is $`1` at
+  $`\kappa`.
+* {forward}`TauCeti.exists_of_coeff_signedAlternant_ne_zero`: the exponents of the signed alternant
+  of $`\kappa` are contained in the orbit
+  $`\{\kappa \circ w \mid w \in \operatorname{fiberSubgroup}(\varepsilon)\}`.
+* {forward}`TauCeti.signedAlternant_comp_perm`, {forward}`TauCeti.isWeylAntisymm_signedAlternant`,
+  {forward}`TauCeti.signedAlternant_eq_zero`: reindexing by
+  {forward_lean (ns := TauCeti.IsWeylAntisymm)}`w ∈ fiberSubgroup ε` multiplies by
+  $`\operatorname{sgn}(w)`, the coefficients are antisymmetric, and it vanishes if two indices share
+  label and exponent.
+* {forward}`TauCeti.eq_smul_of_coeff_eq_on`: antisymmetric Laurent polynomials whose exponents all
+  have conjugates in a set $`L` and that agree on $`L` up to a scalar are proportional.
 
 ## References
 
-* grh-lean (Apache 2.0, Copyright 2026 Anthropic, PBC): `New.Orbital.alternant`,
-  `New.Orbital.IsWeylAntisymm`, `alternant_apply`, `isWeylAntisymm_alternant` in
-  https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Character/WeylCharacterFormula.lean and
-  `coeff_alternant_self`, `eq_smul_of_coeff_eq_of_level_le` in
+* grh-lean (Apache 2.0, Copyright 2026 Anthropic, PBC): the source's definition
+  New.Orbital.alternant, the source's predicate New.Orbital.IsWeylAntisymm, the source's lemma
+  alternant_apply, the source's lemma isWeylAntisymm_alternant in
+  https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Character/WeylCharacterFormula.lean
+  and the source's lemma coeff_alternant_self,
+  [eq\_smul\_of\_coeff\_eq\_of\_level\_le][FormalDegree-276] in
   https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Character/FormalDegree.lean.
+
+[FormalDegree-276]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Character/FormalDegree.lean#L276
 -/
 
 public section
@@ -57,8 +80,9 @@ open AddMonoidAlgebra Equiv Finset Function
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {S A : Type*}
 
-/-- A function `t` on `A^ι` is **Weyl antisymmetric** for the labelling `ε` if
-`t (γ ∘ w) = sgn(w) t γ` for every permutation `w` in `fiberSubgroup ε`. -/
+/-- A function {lean}`t` on $`A^{\iota}` is *Weyl antisymmetric* for the labelling {lean}`ε` if
+$`t (\gamma \circ w) = \operatorname{sgn}(w) t \gamma` for every permutation $`w` in
+{lean}`fiberSubgroup ε`. -/
 def IsWeylAntisymm {R : Type*} [Mul R] [IntCast R] (ε : ι → S) (t : (ι → A) → R) : Prop :=
   ∀ w ∈ fiberSubgroup ε, ∀ γ : ι → A, t (γ ∘ w) = (Perm.sign w : ℤ) * t γ
 
@@ -76,8 +100,9 @@ section Ring
 variable (R : Type*) [Ring R]
 
 open Classical in
-/-- The **signed alternant** `∑ sgn(w) x ^ (κ ∘ w)` of `κ : ι → A`, summed over the permutations
-`w` in `fiberSubgroup ε`, the stabiliser of the labelling `ε` in `Perm ι`. -/
+/-- The *signed alternant* $`\sum \operatorname{sgn}(w) x^{\kappa \circ w}` of
+$`\kappa : \iota \to A`, summed over the permutations $`w` in {lean}`fiberSubgroup ε`, the
+stabiliser of the labelling {lean}`ε` in {lean}`Perm ι`. -/
 noncomputable def signedAlternant (ε : ι → S) (κ : ι → A) : AddMonoidAlgebra R (ι → A) :=
   ∑ w ∈ univ.filter (· ∈ fiberSubgroup ε), single (κ ∘ w) ((Perm.sign w : ℤ) : R)
 
@@ -95,8 +120,8 @@ theorem signedAlternant_const (s : S) (κ : ι → A) :
   simp [signedAlternant]
 
 open Classical in
-/-- The coefficient of `x ^ γ` in the signed alternant of `κ` is the sum of the signs of the
-permutations `w ∈ fiberSubgroup ε` with `κ ∘ w = γ`. -/
+/-- The coefficient of $`x^{\gamma}` in the signed alternant of {lean}`κ` is the sum of the signs of
+the permutations {forward_lean}`w ∈ fiberSubgroup ε` with $`\kappa \circ w = \gamma`. -/
 theorem coeff_signedAlternant (ε : ι → S) (κ γ : ι → A) :
     (signedAlternant R ε κ).coeff γ =
       ∑ w ∈ univ.filter fun w ↦ w ∈ fiberSubgroup ε ∧ κ ∘ w = γ, ((Perm.sign w : ℤ) : R) := by
@@ -104,7 +129,8 @@ theorem coeff_signedAlternant (ε : ι → S) (κ γ : ι → A) :
   refine sum_congr rfl fun w _ ↦ ?_
   split_ifs <;> simp_all [coeff_single]
 
-/-- If `i ↦ (ε i, κ i)` is injective, the coefficient of `x ^ κ` in the alternant of `κ` is `1`. -/
+/-- If $`i \mapsto (\varepsilon i, \kappa i)` is injective, the coefficient of $`x^{\kappa}` in the
+alternant of {lean}`κ` is $`1`. -/
 @[simp]
 theorem coeff_signedAlternant_self {ε : ι → S} {κ : ι → A} (hεκ : Injective fun i ↦ (ε i, κ i)) :
     (signedAlternant R ε κ).coeff κ = 1 := by
@@ -114,15 +140,16 @@ theorem coeff_signedAlternant_self {ε : ι → S} {κ : ι → A} (hεκ : Inje
     (congrFun (mem_filter.1 hw).2.2 a))) hne]
   simp
 
-/-- If the coefficient of `x ^ γ` in the signed alternant of `κ` is nonzero, then `γ = κ ∘ w` for
-some `w ∈ fiberSubgroup ε`. -/
+/-- If the coefficient of $`x^{\gamma}` in the signed alternant of {lean}`κ` is nonzero, then
+$`\gamma = \kappa \circ w` for some {forward_lean}`w ∈ fiberSubgroup ε`. -/
 theorem exists_of_coeff_signedAlternant_ne_zero {ε : ι → S} {κ γ : ι → A}
     (h : (signedAlternant R ε κ).coeff γ ≠ 0) : ∃ w ∈ fiberSubgroup ε, κ ∘ w = γ := by
   classical
   obtain ⟨w, hw, -⟩ := exists_ne_zero_of_sum_ne_zero (by rwa [coeff_signedAlternant] at h)
   exact ⟨w, (mem_filter.1 hw).2⟩
 
-/-- Reindexing `κ` by `w ∈ fiberSubgroup ε` multiplies the signed alternant by `sgn(w)`. -/
+/-- Reindexing {lean}`κ` by {lean}`w ∈ fiberSubgroup ε` multiplies the signed alternant by
+$`\operatorname{sgn}(w)`. -/
 @[simp]
 theorem signedAlternant_comp_perm {ε : ι → S} {w : Perm ι} (hw : w ∈ fiberSubgroup ε)
     (κ : ι → A) :
@@ -146,8 +173,8 @@ theorem signedAlternant_eq_zero {ε : ι → S} {κ : ι → A} {i j : ι} (hij 
     simp
   · exact hij (by simpa [swap_eq_one_iff] using h)
 
-/-- The product of a Weyl antisymmetric `P` with a `Q` whose coefficients are invariant under
-`fiberSubgroup ε` is Weyl antisymmetric. -/
+/-- The product of a Weyl antisymmetric {lean}`P` with a {lean}`Q` whose coefficients are invariant
+under {lean}`fiberSubgroup ε` is Weyl antisymmetric. -/
 theorem IsWeylAntisymm.mul_left [AddMonoid A] {ε : ι → S} {P Q : AddMonoidAlgebra R (ι → A)}
     (hP : IsWeylAntisymm ε P.coeff)
     (hQ : ∀ w ∈ fiberSubgroup ε, ∀ γ : ι → A, Q.coeff (γ ∘ w) = Q.coeff γ) :
@@ -178,8 +205,9 @@ theorem isWeylAntisymm_signedAlternant (ε : ι → S) (κ : ι → A) :
 
 end Ring
 
-/-- Let `P` and `Q` be Weyl antisymmetric, and let each of their exponents have a conjugate in
-the set `L`. If `P` and `c • Q` agree at every exponent in `L`, they are equal. -/
+/-- Let {lean}`P` and {lean}`Q` be Weyl antisymmetric, and let each of their exponents have a
+conjugate in the set {lean}`L`. If {lean}`P` and $`c \cdot Q` agree at every exponent in {lean}`L`,
+they are equal. -/
 theorem eq_smul_of_coeff_eq_on {R : Type*} [Ring R] {ε : ι → S} {L : Set (ι → A)} {c : R}
     {P Q : AddMonoidAlgebra R (ι → A)} (hP : IsWeylAntisymm ε P.coeff)
     (hQ : IsWeylAntisymm ε Q.coeff)

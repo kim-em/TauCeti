@@ -6,21 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Algebra.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semilinear equivalences along algebra equivalences are linear
 
-Let `φ : A ≃ₐ[R] B` be an equivalence of `R`-algebras, `M` an `A`-module and `N` a `B`-module, both
-`R`-modules through the algebras (`IsScalarTower R A M`, `IsScalarTower R B N`). An equivalence
-`f : M ≃ₛₗ[φ] N`, semilinear along the underlying ring equivalence of `φ`, is `R`-linear, since
-`φ` fixes the scalars of `R`. Mathlib's `LinearEquiv.restrictScalars` covers only the linear case
-`A = B`, `φ = AlgEquiv.refl`. A typical use is an equivalence semilinear along the renaming
-`MvPolynomial.renameEquiv R e` of polynomial variables.
+Let $`\varphi`, an {name}`AlgEquiv` from $`A` to $`B` over $`R`, be an equivalence of $`R`-algebras,
+$`M` an $`A`-module and $`N` a $`B`-module, both $`R`-modules through the algebras
+({name}`IsScalarTower` for $`R`, $`A`, $`M`, {name}`IsScalarTower` for $`R`, $`B`, $`N`). An
+equivalence $`f : M \simeq_{\varphi} N`, semilinear along the underlying ring equivalence of
+$`\varphi`, is $`R`-linear, since $`\varphi` fixes the scalars of $`R`. Mathlib's
+{name}`LinearEquiv.restrictScalars` covers only the linear case $`A = B`, $`\varphi` =
+{name}`AlgEquiv.refl`. A typical use is an equivalence semilinear along the renaming
+$`\operatorname{renameEquiv}(R, e)` of polynomial variables.
 
 ## Main definitions
 
-* `LinearEquiv.restrictScalarsOfAlgEquiv`: the `R`-linear equivalence underlying an equivalence
-  semilinear along an `R`-algebra equivalence.
+* {forward}`LinearEquiv.restrictScalarsOfAlgEquiv`: the $`R`-linear equivalence underlying an
+  equivalence semilinear along an $`R`-algebra equivalence.
 -/
 
 public section
@@ -33,8 +38,8 @@ variable {R A B M N : Type*} [CommSemiring R] [Semiring A] [Semiring B] [Algebra
   {φ : A ≃ₐ[R] B} {σ' : B →+* A} [RingHomInvPair (φ.toRingEquiv : A →+* B) σ']
   [RingHomInvPair σ' (φ.toRingEquiv : A →+* B)]
 
-/-- An equivalence `f : M ≃ₛₗ[φ] N`, semilinear along (the ring equivalence underlying) an
-`R`-algebra equivalence `φ`, is `R`-linear, with the same underlying function. -/
+/-- An equivalence {lean}`f : M ≃ₛₗ[φ] N`, semilinear along (the ring equivalence underlying) an
+{lean}`R`-algebra equivalence {lean}`φ`, is {lean}`R`-linear, with the same underlying function. -/
 def restrictScalarsOfAlgEquiv (f : M ≃ₛₗ[(φ.toRingEquiv : A →+* B)] N) : M ≃ₗ[R] N :=
   { f.toAddEquiv with
     map_smul' := fun r x ↦ by
@@ -43,8 +48,8 @@ def restrictScalarsOfAlgEquiv (f : M ≃ₛₗ[(φ.toRingEquiv : A →+* B)] N) 
       rw [hr, algebraMap_smul, algebraMap_smul] at h
       exact h }
 
-/-- The `R`-linear equivalence `f.restrictScalarsOfAlgEquiv` has the underlying function of
-`f`. -/
+/-- The {lean}`R`-linear equivalence {lean}`f.restrictScalarsOfAlgEquiv` has the underlying function
+of {lean}`f`. -/
 @[simp]
 theorem coe_restrictScalarsOfAlgEquiv (f : M ≃ₛₗ[(φ.toRingEquiv : A →+* B)] N) :
     ⇑f.restrictScalarsOfAlgEquiv = f :=

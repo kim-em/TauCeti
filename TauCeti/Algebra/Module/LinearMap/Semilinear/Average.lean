@@ -10,42 +10,48 @@ public import TauCeti.Algebra.Module.LinearMap.Semilinear.Conj
 
 import TauCeti.Algebra.BigOperators.Finset.Average
 import TauCeti.Algebra.Ring.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maschke's theorem for semilinear representations
 
-Let a finite group `G` act on a commutative ring `R` by ring automorphisms, and semilinearly on
-`R`-modules. Suppose that the order of `G` is invertible in `R`. The average over `G` of the
-semilinear conjugates of a linear map `f` is an equivariant linear map. If `f` is a projection onto
-an invariant submodule `W`, then the average is a projection onto `W` too. So an invariant submodule
-with a linear complement has an invariant complement. In particular, a semilinear representation
-over a field in which the order of `G` is not zero is completely reducible. Mathlib's version of
-Maschke's theorem is for actions that are linear over the base ring.
+Let a finite group $`G` act on a commutative ring $`R` by ring automorphisms, and semilinearly on
+$`R`-modules. Suppose that the order of $`G` is invertible in $`R`. The average over $`G` of the
+semilinear conjugates of a linear map $`f` is an equivariant linear map. If $`f` is a projection
+onto an invariant submodule $`W`, then the average is a projection onto $`W` too. So an invariant
+submodule with a linear complement has an invariant complement. In particular, a semilinear
+representation over a field in which the order of $`G` is not zero is completely reducible.
+Mathlib's version of Maschke's theorem is for actions that are linear over the base ring.
 
 ## Main definitions
 
-* `LinearMap.semilinearAverage`: the average of the semilinear conjugates of a linear map.
+* {forward}`LinearMap.semilinearAverage`: the average of the semilinear conjugates of a linear map.
 
 ## Main results
 
-* `LinearMap.semilinearAverage_zero`, `LinearMap.semilinearAverage_add`: the average is additive.
-* `LinearMap.semilinearAverage_apply_smul`: the average is equivariant.
-* `LinearMap.IsProj.semilinearAverage`: the average of a projection onto an invariant submodule is
-  a projection onto that submodule.
-* `LinearMap.semilinearAverage_eq_self_iff`: a linear map is its own average exactly when it is
-  equivariant.
-* `Submodule.exists_isCompl_forall_smul_mem`: an invariant submodule with a linear complement has
-  an invariant complement.
-* `LinearMap.exists_equivariant_section_of_section`: an equivariant map with a linear section has
-  an equivariant linear section.
+* {forward}`LinearMap.semilinearAverage_zero`, {forward}`LinearMap.semilinearAverage_add`: the
+  average is additive.
+* {forward}`LinearMap.semilinearAverage_apply_smul`: the average is equivariant.
+* {forward}`LinearMap.IsProj.semilinearAverage`: the average of a projection onto an invariant
+  submodule is a projection onto that submodule.
+* {forward}`LinearMap.semilinearAverage_eq_self_iff`: a linear map is its own average exactly when
+  it is equivariant.
+* {forward}`Submodule.exists_isCompl_forall_smul_mem`: an invariant submodule with a linear
+  complement has an invariant complement.
+* {forward}`LinearMap.exists_equivariant_section_of_section`: an equivariant map with a linear
+  section has an equivariant linear section.
 
-The construction and the proof adapt `LinearMap.equivariantProjection` and
-`MonoidAlgebra.Submodule.exists_isCompl` from Mathlib to semilinear actions.
+The construction and the proof adapt
+{name (scope := "Mathlib.RepresentationTheory.Maschke")}`LinearMap.equivariantProjection` and
+{name (scope := "Mathlib.RepresentationTheory.Maschke")}`MonoidAlgebra.Submodule.exists_isCompl`
+from Mathlib to semilinear actions.
 
 ## References
 
-* Mathlib, `Mathlib/RepresentationTheory/Maschke.lean`.
-* K. S. Kedlaya, *Local monodromy of p-adic differential equations: an overview* (2005),
+* Mathlib, {module -checked}`Mathlib.RepresentationTheory.Maschke`.
+* K. S. Kedlaya, _Local monodromy of p-adic differential equations: an overview_ (2005),
   Lemma 4.2.3.
 -/
 
@@ -60,7 +66,8 @@ variable (G : Type*) {R M N : Type*} [Group G] [Fintype G] [CommSemiring R] [Mul
   [AddCommMonoid M] [Module R M] [DistribMulAction G M] [SMulDistribClass G R M]
   [AddCommMonoid N] [Module R N] [DistribMulAction G N] [SMulDistribClass G R N]
 
-/-- The average `⅟|G| • ∑ g, g • f (g⁻¹ • ·)` of the semilinear conjugates of a linear map. -/
+/-- The average $`\frac{1}{|G|} \bullet \sum_{g} g \bullet f(g^{-1} \bullet \cdot)` of the
+semilinear conjugates of a linear map. -/
 def semilinearAverage (f : M →ₗ[R] N) : M →ₗ[R] N :=
   ⅟(Fintype.card G : R) • ∑ g : G, f.semilinearConj g
 
@@ -117,8 +124,9 @@ theorem IsProj.semilinearAverage {W : Submodule R M} (hW : ∀ (g : G), ∀ w �
     have h (g : G) : g • f (g⁻¹ • x) = x := by rw [hf.map_id _ (hW _ _ hx), smul_inv_smul]
     simp only [semilinearAverage_apply, h, Fintype.invOf_card_smul_sum_const]
 
-/-- Let a finite group `G` with invertible order in `R` act semilinearly on `M` and `N`. An
-equivariant linear map `p : M → N` with a linear section has an equivariant linear section. -/
+/-- Let a finite group {lean}`G` with invertible order in {lean}`R` act semilinearly on {lean}`M`
+and {lean}`N`. An equivariant linear map $`p : M \to N` with a linear section has an equivariant
+linear section. -/
 theorem exists_equivariant_section_of_section {p : M →ₗ[R] N}
     (hp : ∀ (g : G) (x : M), p (g • x) = g • p x) {s : N →ₗ[R] M} (hs : p ∘ₗ s = .id) :
     ∃ t : N →ₗ[R] M, p ∘ₗ t = .id ∧ ∀ (g : G) (y : N), t (g • y) = g • t y := by
@@ -132,9 +140,10 @@ end Average
 
 end LinearMap
 
-/-- **Maschke's theorem for semilinear representations.** Let a finite group `G` with invertible
-order in `R` act semilinearly on `M`. If an invariant submodule of `M` has a complement, then it has
-an invariant complement. Over a field, `exists_isCompl` gives the first complement. -/
+/-- *Maschke's theorem for semilinear representations.* Let a finite group {lean}`G` with invertible
+order in {lean}`R` act semilinearly on {lean}`M`. If an invariant submodule of {lean}`M` has a
+complement, then it has an invariant complement. Over a field, {name}`exists_isCompl` gives the
+first complement. -/
 theorem Submodule.exists_isCompl_forall_smul_mem {G R M : Type*} [Group G] [Fintype G] [CommRing R]
     [MulSemiringAction G R] [Invertible (Fintype.card G : R)] [AddCommGroup M] [Module R M]
     [DistribMulAction G M] [SMulDistribClass G R M]

@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Module.Primitive.Basic
 import Mathlib.Algebra.Module.Torsion.Field
 
+set_option doc.verso true
+
 /-!
 # Primitive vectors from rational saturation
 

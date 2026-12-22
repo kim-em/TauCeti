@@ -15,51 +15,59 @@ import TauCeti.Algebra.Module.DiscreteValuationRing.Basic
 import TauCeti.Algebra.Module.Torsion.Basic
 import TauCeti.RingTheory.Length
 import TauCeti.RingTheory.Length.SMulTop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Truncated torsion lengths
 
-For a module `M` over a commutative ring `R`, an element `π : R` and `n : ℕ`, the *truncated
-torsion length* `TauCeti.truncatedTorsionLength R M π n` is the length over `R` of
-`M_tor ⧸ π ^ n M_tor`, where `M_tor = Submodule.torsion R M` is the torsion submodule. It takes
-values in `ℕ∞`.
+For a module $`M` over a commutative ring $`R`, an element $`\pi : R` and $`n : \mathbb{N}`, the
+*truncated torsion length* {forward}`TauCeti.truncatedTorsionLength` of $`M` at $`\pi` and $`n` is
+the length over $`R` of $`M_{\mathrm{tor}} / \pi^n M_{\mathrm{tor}}`, where $`M_{\mathrm{tor}}`
+({name}`Submodule.torsion` of $`M` over $`R`) is the torsion submodule. It takes values
+in {lean}`ℕ∞`.
 
-These are the invariants in which the integral comparison theorems of `p`-adic Hodge theory
-compare torsion in étale and crystalline cohomology: for a proper smooth formal scheme over the
-ring of integers of a complete algebraically closed extension of `ℚ_p`, the truncated torsion
-length of `p`-adic étale cohomology over `ℤ_p` is bounded, for each `n`, by that of crystalline
-cohomology over `W(k)`, both taken with `π = p`. Comparing the quotients `M_tor ⧸ π ^ n M_tor` for
-all `n`, rather than the length of `M_tor` alone, retains the exponents of the torsion: over a
-discrete valuation ring with uniformizer `ϖ`, a module of type `∏ i, R ⧸ (ϖ ^ e i)` has truncated
-torsion lengths `n ↦ ∑ i, min n (e i)`. For instance `ℤ ⧸ p²` and `(ℤ ⧸ p)²` have the same
-torsion length `2`, but truncated torsion lengths `1` and `2` at `n = 1`.
+These are the invariants in which the integral comparison theorems of $`p`-adic Hodge theory compare
+torsion in étale and crystalline cohomology: for a proper smooth formal scheme over the ring of
+integers of a complete algebraically closed extension of $`\mathbb{Q}_p`, the truncated torsion
+length of $`p`-adic étale cohomology over $`\mathbb{Z}_p` is bounded, for each $`n`, by that of
+crystalline cohomology over $`W(k)`, both taken with $`\pi = p`. Comparing the quotients
+$`M_{\mathrm{tor}} / \pi^n M_{\mathrm{tor}}` for all $`n`, rather than the length of
+$`M_{\mathrm{tor}}` alone, retains the exponents of the torsion: over a discrete valuation ring with
+uniformizer $`\varpi`, a module of type $`\prod_i R / (\varpi^{e(i)})` has truncated torsion lengths
+$`n \mapsto \sum_i \min(n, e(i))`. For instance $`\mathbb{Z} / p^2` and $`(\mathbb{Z} / p)^2` have
+the same torsion length $`2`, but truncated torsion lengths $`1` and $`2` at $`n = 1`.
 
 ## Main definitions
 
-* `TauCeti.truncatedTorsionLength R M π n`: the length of `M_tor ⧸ π ^ n M_tor`.
+* {forward}`TauCeti.truncatedTorsionLength` (of $`M` at $`\pi` and $`n`): the length of
+  $`M_{\mathrm{tor}} / \pi^n M_{\mathrm{tor}}`.
 
 ## Main results
 
-* `TauCeti.truncatedTorsionLength_zero`: the value at `n = 0` is `0`.
-* `LinearEquiv.truncatedTorsionLength_eq`: invariance under linear isomorphisms.
-* `TauCeti.truncatedTorsionLength_eq_zero_of_isTorsionFree`: torsion-free modules have value `0`.
-* `TauCeti.truncatedTorsionLength_prod`, `TauCeti.truncatedTorsionLength_pi`: additivity on binary
-  and finite products.
-* `TauCeti.truncatedTorsionLength_monotone`: monotonicity in `n`.
-* `TauCeti.truncatedTorsionLength_ne_top`: finiteness for finitely generated modules over a
+* {forward}`TauCeti.truncatedTorsionLength_zero`: the value at $`n = 0` is $`0`.
+* {forward}`LinearEquiv.truncatedTorsionLength_eq`: invariance under linear isomorphisms.
+* {forward}`TauCeti.truncatedTorsionLength_eq_zero_of_isTorsionFree`: torsion-free modules have
+  value $`0`.
+* {forward}`TauCeti.truncatedTorsionLength_prod`, {forward}`TauCeti.truncatedTorsionLength_pi`:
+  additivity on binary and finite products.
+* {forward}`TauCeti.truncatedTorsionLength_monotone`: monotonicity in $`n`.
+* {forward}`TauCeti.truncatedTorsionLength_ne_top`: finiteness for finitely generated modules over a
   Noetherian ring of Krull dimension at most one, such as a discrete valuation ring.
-* `TauCeti.truncatedTorsionLength_quotient_span_pow`: the value on `R ⧸ (π ^ a)` is
-  `min n a • Ring.ord R π`, so `min n a` for an irreducible `π` in a principal ideal domain
-  (`TauCeti.truncatedTorsionLength_quotient_span_pow_of_irreducible`).
-* `TauCeti.truncatedTorsionLength_eq_sum_min`: the value on `F × ∏ i, R ⧸ (π ^ e i)` with `F`
-  torsion-free.
-* `TauCeti.IsDiscreteValuationRing.exists_truncatedTorsionLength_eq_sum_min`: over a discrete
-  valuation ring with uniformizer `ϖ`, a finitely generated module has truncated torsion lengths
-  `n ↦ ∑ i, min n (e i)` for some positive exponents `e i`.
+* {forward}`TauCeti.truncatedTorsionLength_quotient_span_pow`: the value on $`R / (\pi^a)` is
+  $`\min(n, a)` times {name}`Ring.ord` of $`\pi` over $`R`, so $`\min(n, a)` for an irreducible
+  $`\pi` in a principal ideal domain
+  ({forward}`TauCeti.truncatedTorsionLength_quotient_span_pow_of_irreducible`).
+* {forward}`TauCeti.truncatedTorsionLength_eq_sum_min`: the value on
+  $`F \times \prod_i R / (\pi^{e(i)})` with $`F` torsion-free.
+* {forward}`TauCeti.IsDiscreteValuationRing.exists_truncatedTorsionLength_eq_sum_min`: over a
+  discrete valuation ring with uniformizer $`\varpi`, a finitely generated module has truncated
+  torsion lengths $`n \mapsto \sum_i \min(n, e(i))` for some positive exponents $`e(i)`.
 
 ## References
 
-* B. Bhatt, M. Morrow, P. Scholze, *Integral `p`-adic Hodge theory*, Publ. Math. IHÉS 128
+* B. Bhatt, M. Morrow, P. Scholze, _Integral $`p`-adic Hodge theory_, Publ. Math. IHÉS 128
   (2018), Theorem 14.5(ii) and §2.
 -/
 
@@ -74,8 +82,9 @@ namespace TauCeti
 
 variable (R M : Type*) [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- The *truncated torsion length* of an `R`-module `M` at `π : R` and `n : ℕ`: the length over `R`
-of `M_tor ⧸ π ^ n M_tor`, where `M_tor = Submodule.torsion R M`. -/
+/-- The _truncated torsion length_ of an {lean}`R`-module {lean}`M` at $`\pi : R` and
+$`n : \mathbb{N}`: the length over {lean}`R` of $`M_{\mathrm{tor}} / \pi^n M_{\mathrm{tor}}`, where
+$`M_{\mathrm{tor}}` ({name}`Submodule.torsion` of $`M` over $`R`). -/
 noncomputable def truncatedTorsionLength (π : R) (n : ℕ) : ℕ∞ :=
   length R (QuotSMulTop (π ^ n) (torsion R M))
 
@@ -84,7 +93,7 @@ variable {R M} {N : Type*} [AddCommGroup N] [Module R N] (π : R)
 theorem truncatedTorsionLength_def (n : ℕ) :
     truncatedTorsionLength R M π n = length R (QuotSMulTop (π ^ n) (torsion R M)) := (rfl)
 
-/-- The quotient `M_tor ⧸ π ^ 0 M_tor` is zero. -/
+/-- The quotient $`M_{\mathrm{tor}} / \pi^0 M_{\mathrm{tor}}` is zero. -/
 @[simp]
 theorem truncatedTorsionLength_zero : truncatedTorsionLength R M π 0 = 0 := by
   rw [truncatedTorsionLength_def, length_eq_zero_iff]
@@ -106,7 +115,7 @@ namespace TauCeti
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] {N : Type*} [AddCommGroup N]
   [Module R N] (π : R)
 
-/-- A torsion-free module has truncated torsion length `0`: the definition does not see the free
+/-- A torsion-free module has truncated torsion length $`0`: the definition does not see the free
 part of a module. -/
 @[simp]
 theorem truncatedTorsionLength_eq_zero_of_isTorsionFree [IsTorsionFree R M] (n : ℕ) :
@@ -119,7 +128,7 @@ theorem truncatedTorsionLength_eq_zero_of_isTorsionFree [IsTorsionFree R M] (n :
   rw [truncatedTorsionLength_def, length_eq_zero_iff]
   infer_instance
 
-/-- For a torsion module `M`, the truncated torsion length is the length of `M ⧸ π ^ n M`. -/
+/-- For a torsion module {lean}`M`, the truncated torsion length is the length of $`M / \pi^n M`. -/
 theorem truncatedTorsionLength_of_isTorsion (hM : IsTorsion R M) (n : ℕ) :
     truncatedTorsionLength R M π n = length R (QuotSMulTop (π ^ n) M) := by
   rw [truncatedTorsionLength_def]
@@ -165,7 +174,7 @@ theorem truncatedTorsionLength_le_length_torsion (n : ℕ) :
     truncatedTorsionLength R M π n ≤ length R (torsion R M) :=
   length_le_of_surjective _ (mkQ_surjective _)
 
-/-- The truncated torsion length is monotone in `n`. -/
+/-- The truncated torsion length is monotone in $`n`. -/
 theorem truncatedTorsionLength_monotone : Monotone (truncatedTorsionLength R M π) := by
   intro m n hmn
   have hle : (π ^ n) • (⊤ : Submodule R (torsion R M)) ≤ (π ^ m) • ⊤ := by
@@ -175,14 +184,15 @@ theorem truncatedTorsionLength_monotone : Monotone (truncatedTorsionLength R M �
 
 /-- Over a Noetherian ring of Krull dimension at most one, for instance a discrete valuation ring
 or a Dedekind domain, a finitely generated module has finite truncated torsion lengths, for every
-`π` and every `n`. -/
+{lean}`π` and every {lean}`n`. -/
 theorem truncatedTorsionLength_ne_top [IsNoetherianRing R] [Ring.KrullDimLE 1 R] [Module.Finite R M]
     (n : ℕ) : truncatedTorsionLength R M π n ≠ ⊤ :=
   ne_top_of_le_ne_top (length_ne_top_iff.mpr torsion_isTorsion.isFiniteLength)
     (truncatedTorsionLength_le_length_torsion π n)
 
-/-- For a nonzerodivisor `π`, the cyclic module `R ⧸ (π ^ a)` has truncated torsion length
-`min n a • Ring.ord R π` at `π` and `n`: its quotient by `π ^ n` is `R ⧸ (π ^ min n a)`. -/
+/-- For a nonzerodivisor {lean}`π`, the cyclic module $`R / (\pi^a)` has truncated torsion length
+{lean}`min n a • Ring.ord R π` at {lean}`π` and {lean}`n`: its quotient by $`\pi^n` is
+$`R / (\pi^{\min(n, a)})`. -/
 theorem truncatedTorsionLength_quotient_span_pow {π : R} (hπ : π ∈ nonZeroDivisors R)
     (a n : ℕ) :
     truncatedTorsionLength R (R ⧸ Ideal.span {π ^ a}) π n = min n a • Ring.ord R π := by
@@ -199,17 +209,18 @@ theorem truncatedTorsionLength_quotient_span_pow {π : R} (hπ : π ∈ nonZeroD
     (quotEquivOfEq _ _ (ideal_span_singleton_smul _ _).symm).length_eq,
     Ideal.length_quotient_quotient_smul_top, (quotEquivOfEq _ _ hsup).length_eq]
 
-/-- For an irreducible element `π` of a principal ideal domain, the cyclic module `R ⧸ (π ^ a)`
-has truncated torsion length `min n a` at `π` and `n`. -/
+/-- For an irreducible element {lean}`π` of a principal ideal domain, the cyclic module
+$`R / (\pi^a)` has truncated torsion length {lean}`min n a` at {lean}`π` and {lean}`n`. -/
 theorem truncatedTorsionLength_quotient_span_pow_of_irreducible [IsDomain R]
     [IsPrincipalIdealRing R] {π : R} (hπ : Irreducible π) (a n : ℕ) :
     truncatedTorsionLength R (R ⧸ Ideal.span {π ^ a}) π n = min n a := by
   rw [truncatedTorsionLength_quotient_span_pow (mem_nonZeroDivisors_of_ne_zero hπ.ne_zero),
     Ring.ord_of_irreducible hπ, nsmul_one]
 
-/-- **Truncated torsion lengths of a decomposed module.** If `M ≃ F × ∏ i, R ⧸ (π ^ e i)` with `F`
-torsion-free and `π` a nonzerodivisor, then `M` has truncated torsion length
-`∑ i, min n (e i) • Ring.ord R π` at `π` and `n`. -/
+/-- *Truncated torsion lengths of a decomposed module.* If
+$`M \simeq F \times \prod_i R / (\pi^{e(i)})` with {lean}`F` torsion-free and {lean}`π` a
+nonzerodivisor, then {lean}`M` has truncated torsion length {lean}`∑ i, min n (e i) • Ring.ord R π`
+at {lean}`π` and {lean}`n`. -/
 theorem truncatedTorsionLength_eq_sum_min {F : Type*} [AddCommGroup F] [Module R F]
     [IsTorsionFree R F] {ι : Type*} [Fintype ι] {e : ι → ℕ} {π : R}
     (hπ : π ∈ nonZeroDivisors R) (f : M ≃ₗ[R] F × ∀ i, R ⧸ Ideal.span {π ^ e i}) (n : ℕ) :
@@ -218,10 +229,10 @@ theorem truncatedTorsionLength_eq_sum_min {F : Type*} [AddCommGroup F] [Module R
     truncatedTorsionLength_eq_zero_of_isTorsionFree, zero_add, truncatedTorsionLength_pi,
     truncatedTorsionLength_quotient_span_pow hπ]
 
-/-- **Truncated torsion lengths over a discrete valuation ring.** A finitely generated module over
-a discrete valuation ring with uniformizer `ϖ` has truncated torsion lengths
-`n ↦ ∑ i, min n (e i)` at `ϖ` for some family of positive exponents `e i`: its torsion submodule is
-`∏ i, R ⧸ (ϖ ^ e i)`. -/
+/-- *Truncated torsion lengths over a discrete valuation ring.* A finitely generated module over a
+discrete valuation ring with uniformizer {lean}`ϖ` has truncated torsion lengths
+$`n \mapsto \sum_i \min(n, e(i))` at {lean}`ϖ` for some family of positive exponents $`e(i)`: its
+torsion submodule is $`\prod_i R / (\varpi^{e(i)})`. -/
 theorem IsDiscreteValuationRing.exists_truncatedTorsionLength_eq_sum_min [IsDomain R]
     [IsDiscreteValuationRing R] [Module.Finite R M] {ϖ : R} (hϖ : Irreducible ϖ) :
     ∃ (m : ℕ) (e : Fin m → ℕ), (∀ i, 0 < e i) ∧

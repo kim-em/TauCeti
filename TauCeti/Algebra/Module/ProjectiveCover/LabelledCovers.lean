@@ -16,47 +16,53 @@ import Mathlib.RingTheory.SimpleRing.Matrix
 import TauCeti.Algebra.Category.ModuleCat.Simple
 import TauCeti.CategoryTheory.Abelian.Projective.Cover
 import TauCeti.RingTheory.Semisimple.Wedderburn.Jacobson
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Labelled projective covers of simple modules
 
 A family of labelled covers chooses one representative of each isomorphism class of simple
-objects of `ModuleCat.{v} R`, together with a projective cover of each representative.
+objects of $`\operatorname{ModuleCat}(R)`, together with a projective cover of each representative.
 The labels can later carry a preorder. Distinct labels represent nonisomorphic simples
 even when the preorder puts them in the same stratum.
 
-When `R` is small in universe `v`, a complete family exists exactly when `R` is semiperfect.
+When $`R` is small in universe $`v`, a complete family exists exactly when $`R` is semiperfect.
 This includes semiprimary rings whose regular module has infinite length, and the empty
 labelling for the zero ring.
 
 ## Main results
 
-* `LabelledCovers.exists_range_not_le` shows that the covering projectives generate every
-  module in the chosen universe. For every proper submodule, some map from a covering
-  projective has image outside it.
-* `LabelledCovers.finite` proves that any such family has finitely many labels, even without
-  a smallness assumption on the ring.
-* `LabelledCovers.exists_fin` takes one simple per Wedderburn block of the radical quotient
-  using `IsSemisimpleRing.exists_ringEquiv_pi_matrix_divisionRing` and
-  `RingEquiv.exists_simpleSubmodule_quotient_jacobson_of_pi`. It supplies covers via
-  `TauCeti.exists_isProjectiveCover_of_isSimpleModule_of_isSemiperfectRing`.
-* `LabelledCovers.isSemiperfectRing` uses Sandomierski's criterion (Theorem 4),
-  formalised in `TauCeti.isSemiperfectRing_tfae`.
-* `LabelledCovers.existsUnique_nonempty_iso_projective_iff` classifies the finitely generated
-  indecomposable projectives using the split lifts of
-  `IsEssentialEpi.exists_comp_eq_and_isSplitEpi`.
-* `LabelledCovers.relabel` matches two families via `TauCeti.SimpleClasses`.
-  `LabelledCovers.exists_iso_projection` uses `IsEssentialEpi.exists_iso` to lift a specified
-  isomorphism of the simples to a commuting square of isomorphisms.
-* `LabelledCovers.map` transports covers along an equivalence of module categories when the
-  target ring is small in the target module universe. The induced bijection on simple classes
-  agrees with `TauCeti.SimpleClasses.equiv`.
+* {forward (full := TauCeti.LabelledCovers.exists_range_not_le)}`LabelledCovers.exists_range_not_le`
+  shows that the covering projectives generate every module in the chosen universe. For every proper
+  submodule, some map from a covering projective has image outside it.
+* {forward (full := TauCeti.LabelledCovers.finite)}`LabelledCovers.finite` proves that any such
+  family has finitely many labels, even without a smallness assumption on the ring.
+* {forward (full := TauCeti.LabelledCovers.exists_fin)}`LabelledCovers.exists_fin` takes one simple
+  per Wedderburn block of the radical quotient using
+  {name}`IsSemisimpleRing.exists_ringEquiv_pi_matrix_divisionRing` and
+  {name}`RingEquiv.exists_simpleSubmodule_quotient_jacobson_of_pi`. It supplies covers via
+  {name}`TauCeti.exists_isProjectiveCover_of_isSimpleModule_of_isSemiperfectRing`.
+* {forward (full := TauCeti.LabelledCovers.isSemiperfectRing)}`LabelledCovers.isSemiperfectRing`
+  uses Sandomierski's criterion (Theorem 4), formalised in {name}`TauCeti.isSemiperfectRing_tfae`.
+* {forward (full := TauCeti.LabelledCovers.existsUnique_nonempty_iso_projective_iff)}`LabelledCovers.existsUnique_nonempty_iso_projective_iff`
+  classifies the finitely generated indecomposable projectives using the split lifts of
+  {name (full := TauCeti.IsEssentialEpi.exists_comp_eq_and_isSplitEpi)}`IsEssentialEpi.exists_comp_eq_and_isSplitEpi`.
+* {forward (full := TauCeti.LabelledCovers.relabel)}`LabelledCovers.relabel` matches two families
+  via {name}`TauCeti.SimpleClasses`.
+  {forward (full := TauCeti.LabelledCovers.exists_iso_projection)}`LabelledCovers.exists_iso_projection`
+  uses {name (full := TauCeti.IsEssentialEpi.exists_iso)}`IsEssentialEpi.exists_iso` to lift a
+  specified isomorphism of the simples to a commuting square of isomorphisms.
+* {forward (full := TauCeti.LabelledCovers.map)}`LabelledCovers.map` transports covers along an
+  equivalence of module categories when the target ring is small in the target module universe. The
+  induced bijection on simple classes agrees with {name}`TauCeti.SimpleClasses.equiv`.
 
 ## References
 
-* F. L. Sandomierski, *On semiperfect and perfect rings*, Proc. Amer. Math. Soc. **21** (1969),
+* F. L. Sandomierski, _On semiperfect and perfect rings_, Proc. Amer. Math. Soc. *21* (1969),
   205–207, Theorem 4.
-* T. Y. Lam, *A First Course in Noncommutative Rings*, 2nd ed., §§3, 23–24.
+* T. Y. Lam, _A First Course in Noncommutative Rings_, 2nd ed., §§3, 23–24.
 * I. Assem, D. Simson, A. Skowroński, *Elements of the Representation Theory of
   Associative Algebras*, Vol. 1, §I.5.
 -/
@@ -67,9 +73,9 @@ open CategoryTheory
 
 namespace TauCeti
 
-/-- Representatives of all simple objects of `ModuleCat.{v} R` up to isomorphism, without
-repetition and with chosen projective covers.
-The index type is independent of any order or choice of strata. -/
+/-- Representatives of all simple objects of $`\operatorname{ModuleCat}(R)` up to isomorphism,
+without repetition and with chosen projective covers. The index type is independent of any order or
+choice of strata. -/
 structure LabelledCovers.{u, v, w} (R : Type u) [Ring R] (I : Type w) where
   /-- The simple at each label. -/
   L : I → ModuleCat.{v} R
@@ -77,7 +83,7 @@ structure LabelledCovers.{u, v, w} (R : Type u) [Ring R] (I : Type w) where
   P : I → ModuleCat.{v} R
   /-- Each representative is simple. -/
   simple (i : I) : Simple (L i)
-  /-- Every simple object of `ModuleCat.{v} R` is isomorphic to a representative. -/
+  /-- Every simple object of $`\operatorname{ModuleCat}(R)` is isomorphic to a representative. -/
   complete (M : ModuleCat.{v} R) [Simple M] : ∃ i, Nonempty (M ≅ L i)
   /-- Isomorphic representatives have the same label. -/
   distinct (i j : I) : Nonempty (L i ≅ L j) → i = j
@@ -158,8 +164,8 @@ theorem exists_iso_relabel (i : I) :
   obtain ⟨a⟩ := (D.relabel_eq_iff E i _).mp rfl
   exact ⟨a, D.exists_iso_projection E a⟩
 
-/-- A simple module is the head at `i` exactly when it receives a nonzero map from the
-cover at `i`. This test works without choosing a division-ring basis. -/
+/-- A simple module is the head at {lean}`i` exactly when it receives a nonzero map from the
+cover at {lean}`i`. This test works without choosing a division-ring basis. -/
 theorem nonempty_iso_simple_iff_exists_ne_zero (i : I) (S : ModuleCat.{v} R) [Simple S] :
     Nonempty (D.L i ≅ S) ↔ ∃ f : D.P i ⟶ S, f ≠ 0 :=
   (D.cover i).isEssentialEpi.nonempty_iso_iff_exists_ne_zero S
@@ -315,8 +321,8 @@ variable (R) [IsSemiperfectRing R] (L : I → ModuleCat.{v} R)
     (complete : ∀ (M : ModuleCat.{v} R) [Simple M], ∃ i, Nonempty (M ≅ L i))
     (distinct : ∀ i j, Nonempty (L i ≅ L j) → i = j)
 
-/-- If a semiperfect ring `R` is small in universe `v`, a complete family of pairwise
-nonisomorphic simple objects of `ModuleCat.{v} R` can be equipped with projective covers
+/-- If a semiperfect ring {lean}`R` is small in universe $`v`, a complete family of pairwise
+nonisomorphic simple objects of {lean}`ModuleCat.{v} R` can be equipped with projective covers
 in the same category, retaining the chosen representatives. -/
 noncomputable def ofSimples : LabelledCovers.{u, v} R I := by
   have h (i : I) : ∃ (P : ModuleCat.{v} R) (p : P ⟶ L i), IsProjectiveCover p.hom := by
@@ -338,9 +344,9 @@ theorem ofSimples_L (i : I) : (ofSimples R L simple complete distinct).L i = L i
 end OfSimples
 
 variable (R) in
-/-- A semiperfect ring `R` small in universe `v` admits a complete family of labelled
-projective covers in `ModuleCat.{v} R` indexed by `Fin n` for some `n`. Use one simple per
-Wedderburn block, since primitive idempotents in one block can have isomorphic heads. -/
+/-- A semiperfect ring {lean}`R` small in universe $`v` admits a complete family of labelled
+projective covers in {lean}`ModuleCat.{v} R` indexed by {forward_lean}`Fin n` for some $`n`. Use one
+simple per Wedderburn block, since primitive idempotents in one block can have isomorphic heads. -/
 theorem exists_fin [IsSemiperfectRing R] :
     ∃ n : ℕ, Nonempty (LabelledCovers.{u, v} R (Fin n)) := by
   obtain ⟨n, K, d, _, hd, ⟨e⟩⟩ :=

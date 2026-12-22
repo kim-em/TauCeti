@@ -13,60 +13,68 @@ public import TauCeti.Algebra.MonoidAlgebra.MapDomain
 import Mathlib.RingTheory.Localization.FractionRing
 import TauCeti.Algebra.MonoidAlgebra.Basic
 import TauCeti.RingTheory.IntegralClosure.IntegrallyClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral monomials and saturation of semigroups
 
-Let `f : M →+ N` be a homomorphism of commutative monoids, inducing `R[M] → R[N]`. A monomial
-`single x c` of `R[N]` is integral over `R[M]` as soon as some positive multiple of `x` lies in the
-image of `f`, that is, when `x` lies in the positive-multiple saturation of
-`AddMonoidHom.mrange f`. When `c` is not nilpotent and `N` is cancellative, this is also
-necessary. For the inclusion of a submonoid `S ≤ N` it follows that `R[sat S]` is integral over
-`R[S]`.
+Let $`f`, an additive monoid homomorphism from $`M` to $`N` be a homomorphism of commutative
+monoids, inducing $`R[M] \to R[N]`. A monomial $`\operatorname{single}(x, c)` of $`R[N]` is integral
+over $`R[M]` as soon as some positive multiple of $`x` lies in the image of $`f`, that is, when $`x`
+lies in the positive-multiple saturation of {name}`AddMonoidHom.mrange` $`f`. When $`c` is not
+nilpotent and $`N` is cancellative, this is also necessary. For the inclusion of a submonoid
+$`S \le N` it follows that $`R[\operatorname{sat}(S)]` is integral over $`R[S]`.
 
-When `N = G` is a torsion-free abelian group (`[Module.IsTorsionFree ℤ G]`) and `R` is reduced, the
-integral closure of `R[M]` in `R[G]` is graded
-(`AddMonoidHom.isIntegralElem_mapDomainRingHom_single_coeff`), so it consists exactly of the
-elements supported on the saturation of the image of `f`. For a submonoid `S ≤ G` this identifies
-`R[sat S]` with the integral closure of `R[S]` in `R[G]`, and shows, for `R` nontrivial, that `R[S]`
-is integrally closed in `R[G]` exactly when `S` is saturated in `G`.
+When $`N = G` is a torsion-free abelian group ({name}`Module.IsTorsionFree` ℤ G) and $`R` is
+reduced, the integral closure of $`R[M]` in $`R[G]` is graded
+({name}`AddMonoidHom.isIntegralElem_mapDomainRingHom_single_coeff`), so it consists exactly of the
+elements supported on the saturation of the image of $`f`. For a submonoid $`S \le G` this
+identifies $`R[\operatorname{sat}(S)]` with the integral closure of $`R[S]` in $`R[G]`, and shows,
+for $`R` nontrivial, that $`R[S]` is integrally closed in $`R[G]` exactly when $`S` is saturated in
+$`G`.
 
-Conversely, over any nontrivial commutative ring `R`, if `R[S]` is integrally closed then `S` is
-saturated inside the group it generates: an element `x` of that group with `n • x ∈ S` for some
-`n ≠ 0` already lies in `S`. This uses `IsIntegrallyClosedIn.pow_dvd_pow_iff` on `FractionRing R[S]`
-together with the fact that coefficient-one monomials are non-zero-divisors for cancellative
-monoids (`TauCeti.AddMonoidAlgebra.single_mem_nonZeroDivisors_iff`), requiring no domain
-hypothesis on `R[S]`.
+Conversely, over any nontrivial commutative ring $`R`, if $`R[S]` is integrally closed then $`S` is
+saturated inside the group it generates: an element $`x` of that group with $`n \cdot x \in S` for
+some $`n \ne 0` already lies in $`S`. This uses {name}`IsIntegrallyClosedIn.pow_dvd_pow_iff` on
+{name}`FractionRing` of $`R[S]` together with the fact that coefficient-one monomials are
+non-zero-divisors for cancellative monoids
+({name}`TauCeti.AddMonoidAlgebra.single_mem_nonZeroDivisors_iff`), requiring no domain hypothesis on
+$`R[S]`.
 
-For the integral closure and normality of `R[S]` inside `R[AddSubgroup.closure S]` and inside any
-fraction ring of `R[S]`, see `TauCeti.Algebra.MonoidAlgebra.IntegrallyClosed`.
+For the integral closure and normality of $`R[S]` inside $`R[H]` with $`H` the
+{name}`AddSubgroup.closure` of $`S` and inside any fraction ring of $`R[S]`, see
+{module -checked}`TauCeti.Algebra.MonoidAlgebra.IntegrallyClosed`.
 
 ## Main results
 
-* `AddMonoidHom.isIntegralElem_mapDomainRingHom_single_iff`: for `c` not nilpotent, `single x c` is
-  integral over `R[M]` iff `x ∈ (AddMonoidHom.mrange f).nsmulSaturation`.
-* `AddSubmonoid.isIntegral_mapDomainRingHom_inclusion_nsmulSaturation`: `R[sat S]` is
-  integral over `R[S]`.
-* `AddMonoidHom.isIntegralElem_mapDomainRingHom_iff_forall_mem_support`: for a torsion-free abelian
-  group `G` and a reduced ring `R`, an element of `R[G]` is integral over `R[M]` iff its support
-  lies in the saturation of the image of `f`.
-* `AddSubmonoid.isIntegralClosure_nsmulSaturation`: `R[sat S]` is the integral closure of `R[S]`
-  in `R[G]` for any torsion-free abelian group `G`.
-* `AddSubmonoid.isIntegrallyClosedIn_iff_nsmulSaturated`: for a nontrivial reduced ring `R` and a
-  torsion-free abelian group `G`, `R[S]` is integrally closed in `R[G]` iff `S` is saturated in `G`.
-* `AddSubmonoid.mem_of_nsmul_mem_of_add_mem_of_isIntegrallyClosed_addMonoidAlgebra`: over a
-  nontrivial ring `R`, if `R[S]` is integrally closed, `b ∈ S`, `x + b ∈ S` and `n • x ∈ S` with
-  `n ≠ 0`, then `x ∈ S`.
-* `AddSubmonoid.nsmulSaturation_inf_closure_eq_self_of_isIntegrallyClosed_addMonoidAlgebra`: over a
-  nontrivial ring `R`, if `R[S]` is integrally closed, the saturation of `S` meets the group
-  generated by `S` exactly in `S`.
+* {forward}`AddMonoidHom.isIntegralElem_mapDomainRingHom_single_iff`: for $`c` not nilpotent,
+  $`\operatorname{single}(x, c)` is integral over $`R[M]` iff $`x` lies in the
+  {name}`AddSubmonoid.nsmulSaturation` of {name}`AddMonoidHom.mrange` $`f`.
+* {forward}`AddSubmonoid.isIntegral_mapDomainRingHom_inclusion_nsmulSaturation`:
+  $`R[\operatorname{sat}(S)]` is integral over $`R[S]`.
+* {forward}`AddMonoidHom.isIntegralElem_mapDomainRingHom_iff_forall_mem_support`: for a torsion-free
+  abelian group $`G` and a reduced ring $`R`, an element of $`R[G]` is integral over $`R[M]` iff its
+  support lies in the saturation of the image of $`f`.
+* {forward}`AddSubmonoid.isIntegralClosure_nsmulSaturation`: $`R[\operatorname{sat}(S)]` is the
+  integral closure of $`R[S]` in $`R[G]` for any torsion-free abelian group $`G`.
+* {forward}`AddSubmonoid.isIntegrallyClosedIn_iff_nsmulSaturated`: for a nontrivial reduced ring
+  $`R` and a torsion-free abelian group $`G`, $`R[S]` is integrally closed in $`R[G]` iff $`S` is
+  saturated in $`G`.
+* {forward}`AddSubmonoid.mem_of_nsmul_mem_of_add_mem_of_isIntegrallyClosed_addMonoidAlgebra`: over a
+  nontrivial ring $`R`, if $`R[S]` is integrally closed, $`b \in S`, $`x + b \in S` and
+  $`n \cdot x \in S` with $`n \ne 0`, then $`x \in S`.
+* {forward}`AddSubmonoid.nsmulSaturation_inf_closure_eq_self_of_isIntegrallyClosed_addMonoidAlgebra`:
+  over a nontrivial ring $`R`, if $`R[S]` is integrally closed, the saturation of $`S` meets the
+  group generated by $`S` exactly in $`S`.
 
 ## References
 
-* W. Bruns and J. Gubeladze, *Polytopes, Rings, and K-Theory*, Chapter 4, normality of affine
+* W. Bruns and J. Gubeladze, _Polytopes, Rings, and K-Theory_, Chapter 4, normality of affine
   monoid algebras.
-* W. Bruns and J. Herzog, *Cohen–Macaulay Rings*, §6.1, normal semigroup rings.
-* R. Gilmer, *Commutative Semigroup Rings*, Theorem 12.11.
+* W. Bruns and J. Herzog, _Cohen–Macaulay Rings_, §6.1, normal semigroup rings.
+* R. Gilmer, _Commutative Semigroup Rings_, Theorem 12.11.
 -/
 
 public section
@@ -77,8 +85,8 @@ namespace AddMonoidHom
 
 variable {R M N : Type*} [CommRing R] [AddCommMonoid M] [AddCommMonoid N]
 
-/-- A monomial in `R[N]` whose exponent lies in the positive-multiple saturation of the range of
-`f : M →+ N` is integral over `R[M]`. -/
+/-- A monomial in $`R[N]` whose exponent lies in the positive-multiple saturation of the range of
+{lean}`f : M →+ N` is integral over $`R[M]`. -/
 theorem isIntegralElem_mapDomainRingHom_single (f : M →+ N) {x : N}
     (hx : x ∈ (AddMonoidHom.mrange f).nsmulSaturation) (c : R) :
     (mapDomainRingHom R f).IsIntegralElem (AddMonoidAlgebra.single x c) := by
@@ -86,8 +94,9 @@ theorem isIntegralElem_mapDomainRingHom_single (f : M →+ N) {x : N}
   refine ⟨X ^ n - C (AddMonoidAlgebra.single m (c ^ n)), monic_X_pow_sub_C _ hn.ne', ?_⟩
   simp [single_pow, hm]
 
-/-- A monomial `single x c` of `R[N]` with non-nilpotent coefficient is integral over `R[M]`
-exactly when some positive multiple of `x` lies in the image of `f`. -/
+/-- A monomial {lean}`AddMonoidAlgebra.single x c` of $`R[N]` with non-nilpotent coefficient is
+integral over $`R[M]` exactly when some positive multiple of {lean}`x` lies in the image of
+{lean}`f`. -/
 theorem isIntegralElem_mapDomainRingHom_single_iff [IsRightCancelAdd N] (f : M →+ N) {x : N} {c : R}
     (hc : ¬IsNilpotent c) :
     (mapDomainRingHom R f).IsIntegralElem (AddMonoidAlgebra.single x c) ↔
@@ -113,9 +122,9 @@ theorem isIntegralElem_mapDomainRingHom_single_iff [IsRightCancelAdd N] (f : M �
     hp.coeff_natDegree] at hcoeff
   exact hc ⟨p.natDegree, by simpa [single_pow] using hcoeff⟩
 
-/-- **The integral closure of a monoid algebra in the algebra of a torsion-free abelian group.**
-Over a reduced ring `R`, an element of `R[G]` is integral over `R[M]` along `f : M →+ G` exactly
-when its support lies in the saturation of the image of `f`. -/
+/-- *The integral closure of a monoid algebra in the algebra of a torsion-free abelian group.* Over
+a reduced ring {lean}`R`, an element of $`R[G]` is integral over $`R[M]` along {lean}`f : M →+ G`
+exactly when its support lies in the saturation of the image of {lean}`f`. -/
 theorem isIntegralElem_mapDomainRingHom_iff_forall_mem_support {G : Type*} [AddCommGroup G]
     [Module.IsTorsionFree ℤ G] [IsReduced R] (f : M →+ G) {x : AddMonoidAlgebra R G} :
     (mapDomainRingHom R f).IsIntegralElem x ↔
@@ -132,7 +141,7 @@ end AddMonoidHom
 
 namespace AddSubmonoid
 
-/-- The algebra of the saturation of `S` is integral over the algebra of `S`. -/
+/-- The algebra of the saturation of {lean}`S` is integral over the algebra of {lean}`S`. -/
 theorem isIntegral_mapDomainRingHom_inclusion_nsmulSaturation {N : Type*} [AddCommMonoid N]
     (S : AddSubmonoid N) (R : Type*) [CommRing R] :
     (mapDomainRingHom R (inclusion S.le_nsmulSaturation)).IsIntegral := by
@@ -149,9 +158,10 @@ section CancelMonoid
 
 variable {N : Type*} [AddCommMonoid N] [IsRightCancelAdd N]
 
-/-- Over a nontrivial commutative ring `R`, if the algebra `R[S]` of a submonoid `S` of a
-right-cancellative additive commutative monoid is integrally closed, then `S` is saturated relative
-to its differences: when `b ∈ S`, `x + b ∈ S` and `n • x ∈ S` for some `n ≠ 0`, already `x ∈ S`. -/
+/-- Over a nontrivial commutative ring {lean}`R`, if the algebra $`R[S]` of a submonoid {lean}`S` of
+a right-cancellative additive commutative monoid is integrally closed, then {lean}`S` is saturated
+relative to its differences: when $`b \in S`, $`x + b \in S` and $`n \cdot x \in S` for some
+$`n \ne 0`, already $`x \in S`. -/
 theorem mem_of_nsmul_mem_of_add_mem_of_isIntegrallyClosed_addMonoidAlgebra (S : AddSubmonoid N)
     (R : Type*) [CommRing R] [Nontrivial R] [IsIntegrallyClosed (AddMonoidAlgebra R S)]
     {x b : N} (hb : b ∈ S) (hxb : x + b ∈ S) {n : ℕ} (hn : n ≠ 0) (hnx : n • x ∈ S) :
@@ -175,9 +185,9 @@ theorem mem_of_nsmul_mem_of_add_mem_of_isIntegrallyClosed_addMonoidAlgebra (S : 
     coeff_single, Finsupp.single_eq_same] at hcoeff
   exact zero_ne_one hcoeff
 
-/-- Over a nontrivial commutative ring `R`, if the algebra `R[S]` of a submonoid `S` of an abelian
-group is integrally closed, then `S` is saturated inside the group it generates: the saturation of
-`S` meets `AddSubgroup.closure S` exactly in `S`. -/
+/-- Over a nontrivial commutative ring {lean}`R`, if the algebra $`R[S]` of a submonoid {lean}`S` of
+an abelian group is integrally closed, then {lean}`S` is saturated inside the group it generates:
+the saturation of {lean}`S` meets {lean}`AddSubgroup.closure (S : Set G)` exactly in {lean}`S`. -/
 theorem nsmulSaturation_inf_closure_eq_self_of_isIntegrallyClosed_addMonoidAlgebra
     {G : Type*} [AddCommGroup G] (S : AddSubmonoid G) (R : Type*) [CommRing R] [Nontrivial R]
     [IsIntegrallyClosed (AddMonoidAlgebra R S)] :
@@ -195,9 +205,10 @@ section TorsionFreeGroup
 variable {G : Type*} [AddCommGroup G] [Module.IsTorsionFree ℤ G] (S : AddSubmonoid G)
   (R : Type*) [CommRing R]
 
-/-- **The integral closure of a semigroup algebra in the algebra of a torsion-free abelian group.**
-For a submonoid `S` of a torsion-free abelian group `G` and a reduced ring `R`, the algebra
-`R[sat S]` of the saturation of `S` is the integral closure of `R[S]` in `R[G]`. -/
+/-- *The integral closure of a semigroup algebra in the algebra of a torsion-free abelian group.*
+For a submonoid {lean}`S` of a torsion-free abelian group {lean}`G` and a reduced ring {lean}`R`,
+the algebra $`R[\operatorname{sat}(S)]` of the saturation of {lean}`S` is the integral closure of
+$`R[S]` in $`R[G]`. -/
 theorem isIntegralClosure_nsmulSaturation [IsReduced R] :
     letI := (mapDomainRingHom R S.subtype).toAlgebra
     letI := (mapDomainRingHom R S.nsmulSaturation.subtype).toAlgebra
@@ -212,9 +223,9 @@ theorem isIntegralClosure_nsmulSaturation [IsReduced R] :
   simp only [mapDomainRingHom_apply, ← Set.mem_range, mem_range_mapDomain_iff,
     ← AddMonoidHom.coe_mrange, mrange_subtype, SetLike.mem_coe]
 
-/-- **Normality relative to the ambient group algebra.** For a submonoid `S` of a torsion-free
-abelian group `G` and a nontrivial reduced ring `R`, the algebra `R[S]` is integrally closed in
-`R[G]` exactly when `S` is saturated in `G`. -/
+/-- *Normality relative to the ambient group algebra.* For a submonoid {lean}`S` of a torsion-free
+abelian group {lean}`G` and a nontrivial reduced ring {lean}`R`, the algebra $`R[S]` is integrally
+closed in $`R[G]` exactly when {lean}`S` is saturated in {lean}`G`. -/
 theorem isIntegrallyClosedIn_iff_nsmulSaturated [Nontrivial R] [IsReduced R] :
     letI := (mapDomainRingHom R S.subtype).toAlgebra
     IsIntegrallyClosedIn (AddMonoidAlgebra R S) (AddMonoidAlgebra R G) ↔ S.NSMulSaturated := by

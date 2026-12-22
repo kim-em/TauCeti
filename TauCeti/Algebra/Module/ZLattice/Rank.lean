@@ -8,35 +8,42 @@ module
 public import Mathlib.Algebra.Module.ZLattice.Basic
 import Mathlib.LinearAlgebra.FreeModule.PID
 import TauCeti.LinearAlgebra.Complex.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A rank criterion for discrete integer submodules
 
 A finitely generated integer submodule of a real normed space is discrete
 if and only if its integer rank equals the dimension of its real span.
-The necessity direction follows from `ZLattice.rank` and extends the rank comparison in
-Mathlib's `Real.finrank_eq_int_finrank_of_discrete` to arbitrary ambient dimension.
+The necessity direction follows from {name}`ZLattice.rank` and extends the rank comparison in
+Mathlib's {name}`Real.finrank_eq_int_finrank_of_discrete` to arbitrary ambient dimension.
 
 This criterion allows logarithmic images of finitely generated unit groups to be proved
 discrete from their rank and real span, without a separate compactness argument.
 
 ## Main results
 
-- `TauCeti.discreteTopology_iff_finrank_eq_finrank_span`: discreteness of a finitely generated
-  integer submodule is equivalent to equality of its integer rank and its real span's dimension.
-- `Submodule.moduleFinite_of_discreteTopology_of_finiteDimensional_span`: a discrete integer
-  submodule with finite-dimensional real span is finitely generated.
-- `setFinrank_real_eq_setFinrank_int_of_subset_discreteTopology` and
-  `setFinrank_real_eq_finrank_int`: a set of vectors of a discrete integer submodule has the same
-  real and integer rank, and the real rank of the submodule itself is its integer rank. These two
-  statements and their names follow Kevin H. Wilson's successive-minima proposal for Mathlib,
-  `Mathlib/Algebra/Module/ZLattice/Basic.lean` at revision `8423d1c` of
-  <https://github.com/khwilson/mathlib4>.
-- `TauCeti.ZLattice.finrank_eq_two_mul_finrank_complex`: a full lattice in a finite-dimensional
-  complex space has rank twice the complex dimension.
+- {forward}`TauCeti.discreteTopology_iff_finrank_eq_finrank_span`: discreteness of a finitely
+  generated integer submodule is equivalent to equality of its integer rank and its real span's
+  dimension.
+- {forward}`Submodule.moduleFinite_of_discreteTopology_of_finiteDimensional_span`: a discrete
+  integer submodule with finite-dimensional real span is finitely generated.
+- {forward}`setFinrank_real_eq_setFinrank_int_of_subset_discreteTopology` and
+  {forward}`setFinrank_real_eq_finrank_int`: a set of vectors of a discrete integer submodule has
+  the same real and integer rank, and the real rank of the submodule itself is its integer rank.
+  These two statements and their names follow Kevin H. Wilson's successive-minima proposal for
+  Mathlib, {module}`Mathlib.Algebra.Module.ZLattice.Basic` at revision [8423d1c][mathlib4-8423d1c]
+  of {url}`https://github.com/khwilson/mathlib4`.
+- {forward}`TauCeti.ZLattice.finrank_eq_two_mul_finrank_complex`: a full lattice in a
+  finite-dimensional complex space has rank twice the complex dimension.
 
-Apply `(TauCeti.discreteTopology_iff_finrank_eq_finrank_span (L := L)).mpr hr` to obtain
-discreteness from a rank equality `hr`.
+Apply the {name}`Iff.mpr` direction of
+{forward}`TauCeti.discreteTopology_iff_finrank_eq_finrank_span`, for the submodule L, to a rank
+equality hr to obtain discreteness.
+
+[mathlib4-8423d1c]: https://github.com/khwilson/mathlib4/tree/8423d1c878e50d8504a230ffd9b6ec76ce6a08eb
 -/
 
 public section
@@ -68,8 +75,8 @@ private theorem discreteTopology_of_span_eq_top_of_finrank_eq
   rw [← he]
   infer_instance
 
-/-- A discrete integer submodule whose real span `F` is finite-dimensional is finitely generated:
-it is isomorphic to its pullback to `F`, a discrete subgroup of a finite-dimensional space. -/
+/-- A discrete integer submodule whose real span $`F` is finite-dimensional is finitely generated:
+it is isomorphic to its pullback to $`F`, a discrete subgroup of a finite-dimensional space. -/
 theorem _root_.Submodule.moduleFinite_of_discreteTopology_of_finiteDimensional_span
     (L : Submodule ℤ E) [DiscreteTopology L] [FiniteDimensional ℝ (Submodule.span ℝ (L : Set E))] :
     Module.Finite ℤ L := by
@@ -121,7 +128,8 @@ end TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (L : Submodule ℤ E) [DiscreteTopology L]
 
-/-- A set of vectors of a discrete integer submodule has the same rank over `ℝ` as over `ℤ`. -/
+/-- A set of vectors of a discrete integer submodule has the same rank over $`\mathbb{R}` as over
+$`\mathbb{Z}`. -/
 theorem setFinrank_real_eq_setFinrank_int_of_subset_discreteTopology {s : Set E}
     (hs : s ⊆ L) : Set.finrank ℝ s = Set.finrank ℤ s := by
   have : DiscreteTopology (span ℤ s) := ‹DiscreteTopology L›.of_subset (Submodule.span_le.mpr hs)
@@ -151,8 +159,8 @@ theorem setFinrank_real_eq_finrank_int : Set.finrank ℝ (L : Set E) = Module.fi
 
 namespace TauCeti
 
-/-- A full lattice in a finite-dimensional complex space `E`, such as the period lattice of a
-complex torus `E / L`, has rank `2 * dim_ℂ E`. -/
+/-- A full lattice in a finite-dimensional complex space {lean}`E`, such as the period lattice of a
+complex torus $`E / L`, has rank $`2 \cdot \dim_{\mathbb{C}} E`. -/
 theorem ZLattice.finrank_eq_two_mul_finrank_complex {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] [FiniteDimensional ℂ E] (L : Submodule ℤ E) [DiscreteTopology L]
     [IsZLattice ℝ L] : Module.finrank ℤ L = 2 * Module.finrank ℂ E := by

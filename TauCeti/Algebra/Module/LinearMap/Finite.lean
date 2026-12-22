@@ -10,21 +10,26 @@ public import Mathlib.RingTheory.Finiteness.Defs
 import Mathlib.LinearAlgebra.BilinearMap
 import Mathlib.LinearAlgebra.Pi
 import Mathlib.RingTheory.Finiteness.Cardinality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear maps out of finitely generated modules
 
-Let `A` be a semiring and `R` a semiring acting on an `A`-module `M` through `A`-linear maps. If
-`P` is finitely generated over `A`, precomposition with a surjection `A ^ n → P` embeds
-`Hom_A(P, M)` `R`-linearly into `M ^ n` (`TauCeti.exists_injective_linearMap_pi_of_finite`).
+Let $`A` be a semiring and $`R` a semiring acting on an $`A`-module $`M` through $`A`-linear maps.
+If $`P` is finitely generated over $`A`, precomposition with a surjection $`A^n \to P` embeds
+$`\operatorname{Hom}_A(P, M)` $`R`-linearly into $`M^n`
+({forward}`TauCeti.exists_injective_linearMap_pi_of_finite`).
 -/
 
 public section
 
 namespace TauCeti
 
-/-- If `P` is a finitely generated `A`-module and `R` acts on `M` commuting with `A`, then
-`Hom_A(P, M)` embeds `R`-linearly into a finite power `M ^ n`. -/
+/-- If {lean}`P` is a finitely generated {lean}`A`-module and {lean}`R` acts on {lean}`M` commuting
+with {lean}`A`, then $`\operatorname{Hom}_A(P, M)` embeds {lean}`R`-linearly into a finite power
+$`M^n`. -/
 theorem exists_injective_linearMap_pi_of_finite (R A P M : Type*) [Semiring R] [Semiring A]
     [AddCommMonoid P] [Module A P] [Module.Finite A P]
     [AddCommMonoid M] [Module A M] [Module R M] [SMulCommClass A R M] :

@@ -11,43 +11,49 @@ public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Defs
 public import TauCeti.Algebra.MonoidAlgebra.Augmentation.Basic
 public import TauCeti.Algebra.MonoidAlgebra.SubgroupCharSum
 import Mathlib.RingTheory.IntegralDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluation of a group ring at characters
 
-Let `O` be a commutative semiring (or commutative ring) and `G` a commutative group. A *character*
-of `G` is a group homomorphism `ψ : G →* Oˣ`, and evaluation at `ψ` is the `O`-algebra
-homomorphism `ψ : O[G] → O`, `∑ a_g g ↦ ∑ a_g ψ(g)` (`MonoidHom.charEval`).
+Let $`O` be a commutative semiring (or commutative ring) and $`G` a commutative group. A _character_
+of $`G` is a group homomorphism $`\psi : G \to O^\times`, and evaluation at $`\psi` is the
+$`O`-algebra homomorphism $`\psi : O[G] \to O`, $`\sum a_g g \mapsto \sum a_g \psi(g)`
+({forward}`MonoidHom.charEval`).
 
-This file provides the lightweight character-evaluation API for ordinary group rings `O[G]`:
-its functoriality under `MonoidAlgebra.mapDomainAlgHom` and `MonoidAlgebra.mapDomain` and under
-base change of the coefficients, its
-agreement with `MonoidAlgebra.augmentation` at the trivial character, and row orthogonality on
-character sums `TauCeti.subgroupCharSum`.
+This file provides the lightweight character-evaluation API for ordinary group rings $`O[G]`: its
+functoriality under {name}`MonoidAlgebra.mapDomainAlgHom` and {name}`MonoidAlgebra.mapDomain` and
+under base change of the coefficients, its agreement with {name}`MonoidAlgebra.augmentation` at the
+trivial character, and row orthogonality on character sums {name}`TauCeti.subgroupCharSum`.
 
 ## Main definitions
 
-* `MonoidHom.charEval`: evaluation `O[G] →ₐ[O] O` at a character, the `O[G]`-point
-  `TauCeti.DiagonalizableGroup.point` of the diagonalizable group with values in `O`.
-* `Module.Basis.addMonoidAlgebraLift b t`: for a `ℤ`-basis `b` of an additive group `Y` and units
-  `t_j`, the character `O[Y] → O` of the additive group algebra sending `e_(b_j)` to `t_j`.
+* {forward}`MonoidHom.charEval`: evaluation (an $`O`-algebra homomorphism from $`O[G]` to $`O`) at a
+  character, the $`O[G]`-point {name}`TauCeti.DiagonalizableGroup.point` of the diagonalizable group
+  with values in $`O`.
+* {forward}`Module.Basis.addMonoidAlgebraLift` applied to $`b` and $`t`: for a $`\mathbb{Z}`-basis
+  $`b` of an additive group $`Y` and units $`t_j`, the character $`O[Y] \to O` of the additive group
+  algebra sending $`e_{b_j}` to $`t_j`.
 
 ## Main results
 
-* `MonoidAlgebra.charEval_one_apply` and `MonoidHom.charEval_one`: the trivial character
-  evaluates by the augmentation.
-* `MonoidHom.charEval_comp_mapDomainAlgHom` and `MonoidHom.charEval_mapDomain`: functoriality
-  of character evaluation under `MonoidAlgebra.mapDomainAlgHom` and `MonoidAlgebra.mapDomain`.
-* `MonoidHom.charEval_mapAlgHom`: character evaluation commutes with base change of the
-  coefficients along `MonoidAlgebra.mapAlgHom`.
-* `MonoidHom.charEval_subgroupCharSum_of_le_ker` and
-  `MonoidHom.charEval_subgroupCharSum_eq_zero`: the evaluation of a character sum over a finite
-  subgroup `H`, which is `#H` or `0` (row orthogonality); the norm element `∑_{h ∈ H} h` is the
-  case of the trivial character.
+* {forward}`MonoidAlgebra.charEval_one_apply` and {forward}`MonoidHom.charEval_one`: the trivial
+  character evaluates by the augmentation.
+* {forward}`MonoidHom.charEval_comp_mapDomainAlgHom` and {forward}`MonoidHom.charEval_mapDomain`:
+  functoriality of character evaluation under {name}`MonoidAlgebra.mapDomainAlgHom` and
+  {name}`MonoidAlgebra.mapDomain`.
+* {forward}`MonoidHom.charEval_mapAlgHom`: character evaluation commutes with base change of the
+  coefficients along {name}`MonoidAlgebra.mapAlgHom`.
+* {forward}`MonoidHom.charEval_subgroupCharSum_of_le_ker` and
+  {forward}`MonoidHom.charEval_subgroupCharSum_eq_zero`: the evaluation of a character sum over a
+  finite subgroup $`H`, which is $`\#H` or $`0` (row orthogonality); the norm element
+  $`\sum_{h \in H} h` is the case of the trivial character.
 
 ## References
 
-* S. Dasgupta, M. Kakde, *On the Brumer–Stark conjecture*, Ann. of Math. (2) 197 (2023), §2.2.
+* S. Dasgupta, M. Kakde, _On the Brumer–Stark conjecture_, Ann. of Math. (2) 197 (2023), §2.2.
 -/
 
 public section
@@ -56,13 +62,14 @@ section CommSemiring
 
 variable {O G : Type*} [CommSemiring O] [CommGroup G]
 
-/-- Evaluation of the group ring `O[G]` at a character `ψ : G →* Oˣ`: the `O`-algebra
-homomorphism `∑ a_g g ↦ ∑ a_g ψ(g)`. It is the `O[G]`-point of the diagonalizable group
-`D(G)` with values in `O` attached to `ψ`, and following Dasgupta–Kakde it is written `ψ(x)`
-for `x ∈ O[G]`. Being reducible, it inherits the value lemmas of
-`TauCeti.DiagonalizableGroup.point`: `TauCeti.DiagonalizableGroup.point_single` sends
-`single g a` to `a • ψ g`, and `TauCeti.DiagonalizableGroup.point_single_one` sends `single g 1`
-to `ψ g`. -/
+/-- Evaluation of the group ring $`O[G]` at a character {lean}`ψ : G →* Oˣ`: the {lean}`O`-algebra
+homomorphism $`\sum a_g g \mapsto \sum a_g \psi(g)`. It is the $`O[G]`-point of the diagonalizable
+group $`D(G)` with values in {lean}`O` attached to {lean}`ψ`, and following Dasgupta–Kakde it is
+written $`\psi(x)` for $`x \in O[G]`. Being reducible, it inherits the value lemmas of
+{name}`TauCeti.DiagonalizableGroup.point`: {name}`TauCeti.DiagonalizableGroup.point_single` sends
+$`\operatorname{single}(g, a)` to $`a \cdot \psi g`, and
+{name}`TauCeti.DiagonalizableGroup.point_single_one` sends
+{forward_lean (ns := MonoidAlgebra)}`single g 1` to $`\psi g`. -/
 noncomputable abbrev MonoidHom.charEval (ψ : G →* Oˣ) : MonoidAlgebra O G →ₐ[O] O :=
   TauCeti.DiagonalizableGroup.point ψ
 
@@ -84,8 +91,9 @@ theorem charEval_one :
       MonoidAlgebra.augmentation O G :=
   RingHom.ext MonoidAlgebra.charEval_one_apply
 
-/-- Composing character evaluation at `ψ : G →* Oˣ` with `MonoidAlgebra.mapDomainAlgHom O O f`
-for `f : H →* G` gives character evaluation at the restricted character `ψ.comp f`. -/
+/-- Composing character evaluation at {lean}`ψ : G →* Oˣ` with
+{lean}`MonoidAlgebra.mapDomainAlgHom O O f` for {lean}`f : H →* G` gives character evaluation at the
+restricted character {lean}`ψ.comp f`. -/
 @[simp]
 theorem charEval_comp_mapDomainAlgHom {H : Type*} [CommGroup H] (ψ : G →* Oˣ) (f : H →* G) :
     ψ.charEval.comp (MonoidAlgebra.mapDomainAlgHom O O f) = (ψ.comp f).charEval := by
@@ -94,8 +102,8 @@ theorem charEval_comp_mapDomainAlgHom {H : Type*} [CommGroup H] (ψ : G →* Oˣ
     simp [MonoidHom.charEval]
   · ext
 
-/-- Evaluating at `ψ : G →* Oˣ` after mapping the group along `f : H →* G` agrees with evaluating
-at the restricted character `ψ.comp f`. -/
+/-- Evaluating at {lean}`ψ : G →* Oˣ` after mapping the group along {lean}`f : H →* G` agrees with
+evaluating at the restricted character {lean}`ψ.comp f`. -/
 @[simp]
 theorem charEval_mapDomain {H : Type*} [CommGroup H] (ψ : G →* Oˣ) (f : H →* G)
     (y : MonoidAlgebra O H) :
@@ -103,9 +111,9 @@ theorem charEval_mapDomain {H : Type*} [CommGroup H] (ψ : G →* Oˣ) (f : H �
   simpa only [AlgHom.comp_apply, MonoidAlgebra.mapDomainAlgHom_apply] using
     DFunLike.congr_fun (charEval_comp_mapDomainAlgHom (O := O) ψ f) y
 
-/-- Evaluation commutes with base change of the coefficients: evaluating the image of
-`x ∈ O[G]` in `A[G]` at a character `ψ : G →* Oˣ`, pushed into `Aˣ`, is the image in `A` of
-`ψ(x)`. -/
+/-- Evaluation commutes with base change of the coefficients: evaluating the image of $`x \in O[G]`
+in $`A[G]` at a character {lean}`ψ : G →* Oˣ`, pushed into $`A^x`, is the image in {lean}`A` of
+$`\psi(x)`. -/
 @[simp]
 theorem charEval_mapAlgHom {A : Type*} [CommSemiring A] [Algebra O A] (ψ : G →* Oˣ)
     (x : MonoidAlgebra O G) :
@@ -117,8 +125,8 @@ theorem charEval_mapAlgHom {A : Type*} [CommSemiring A] [Algebra O A] (ψ : G �
   | add x y hx hy => simp only [map_add, hx, hy]
   | single g a => simp
 
-/-- The value of a character `ψ` on the character sum `∑_{h ∈ H} χ(h) h` over a finite subgroup
-`H` is `#H` when `χ ψ` is trivial on `H`. -/
+/-- The value of a character {lean}`ψ` on the character sum $`\sum_{h \in H} \chi(h) h` over a
+finite subgroup {lean}`H` is $`\#H` when $`\chi \psi` is trivial on {lean}`H`. -/
 theorem charEval_subgroupCharSum_of_le_ker (χ ψ : G →* Oˣ) (H : Subgroup G) [Fintype H]
     (hH : H ≤ (χ * ψ).ker) :
     ψ.charEval (TauCeti.subgroupCharSum ((Units.coeHom O).comp χ) H) = Nat.card H := by
@@ -126,8 +134,8 @@ theorem charEval_subgroupCharSum_of_le_ker (χ ψ : G →* Oˣ) (H : Subgroup G)
     rw [← Units.val_mul, ← MonoidHom.mul_apply, hH h.property, Units.val_one]
   simp [TauCeti.subgroupCharSum_def, map_sum, h, Nat.card_eq_fintype_card]
 
-/-- The norm element `∑_{h ∈ H} h` of a finite subgroup `H` on which `ψ` is trivial evaluates
-to `#H` at `ψ`. -/
+/-- The norm element $`\sum_{h \in H} h` of a finite subgroup {lean}`H` on which {lean}`ψ` is
+trivial evaluates to $`\#H` at {lean}`ψ`. -/
 theorem charEval_subgroupCharSum_one_of_le_ker (ψ : G →* Oˣ) (H : Subgroup G) [Fintype H]
     (hH : H ≤ ψ.ker) :
     ψ.charEval (TauCeti.subgroupCharSum (1 : G →* O) H) = Nat.card H := by
@@ -144,8 +152,9 @@ variable {O G : Type*} [CommRing O] [IsDomain O] [CommGroup G]
 
 namespace MonoidHom
 
-/-- Row orthogonality: the value of a character `ψ` on the character sum `∑_{h ∈ H} χ(h) h` over
-a finite subgroup `H` vanishes when `χ ψ` is nontrivial on `H` and `O` is a domain. -/
+/-- Row orthogonality: the value of a character {lean}`ψ` on the character sum
+$`\sum_{h \in H} \chi(h) h` over a finite subgroup {lean}`H` vanishes when $`\chi \psi` is
+nontrivial on {lean}`H` and {lean}`O` is a domain. -/
 theorem charEval_subgroupCharSum_eq_zero (χ ψ : G →* Oˣ) (H : Subgroup G) [Fintype H]
     (hH : ¬ H ≤ (χ * ψ).ker) :
     ψ.charEval (TauCeti.subgroupCharSum ((Units.coeHom O).comp χ) H) = 0 := by
@@ -156,8 +165,9 @@ theorem charEval_subgroupCharSum_eq_zero (χ ψ : G →* Oˣ) (H : Subgroup G) [
   simpa [TauCeti.subgroupCharSum_def, map_sum] using sum_hom_units_eq_zero _ hne
 
 variable [Fintype (⊤ : Subgroup G)] in
-/-- The integral character sum associated to `χ` evaluates to the group order at `χ` and to
-zero at each other character. It is the scaled character idempotent, with no division in `O`. -/
+/-- The integral character sum associated to {lean}`χ` evaluates to the group order at {lean}`χ` and
+to zero at each other character. It is the scaled character idempotent, with no division in
+{lean}`O`. -/
 @[simp]
 theorem charEval_subgroupCharSum_inv_top [DecidableEq (G →* Oˣ)] (χ ψ : G →* Oˣ) :
     ψ.charEval (TauCeti.subgroupCharSum ((Units.coeHom O).comp χ⁻¹) ⊤) =
@@ -171,9 +181,9 @@ theorem charEval_subgroupCharSum_inv_top [DecidableEq (G →* Oˣ)] (χ ψ : G �
   · rw [ite_eq_right h]
     exact charEval_subgroupCharSum_eq_zero χ⁻¹ ψ ⊤ fun hle ↦ h (hker.mp hle)
 
-/-- The norm element `∑_{h ∈ H} h` of a finite subgroup `H` on which `ψ` is nontrivial evaluates
-to `0` at `ψ` when `O` is a domain. For `H = G` this is the vanishing of a nontrivial character
-on the group sum. -/
+/-- The norm element $`\sum_{h \in H} h` of a finite subgroup {lean}`H` on which {lean}`ψ` is
+nontrivial evaluates to $`0` at {lean}`ψ` when {lean}`O` is a domain. For $`H = G` this is the
+vanishing of a nontrivial character on the group sum. -/
 theorem charEval_subgroupCharSum_one_eq_zero (ψ : G →* Oˣ) (H : Subgroup G) [Fintype H]
     (hH : ¬ H ≤ ψ.ker) :
     ψ.charEval (TauCeti.subgroupCharSum (1 : G →* O) H) = 0 := by
@@ -190,8 +200,9 @@ namespace Module.Basis
 
 variable {R : Type*} [CommSemiring R] {Y : Type*} [AddCommGroup Y] {κ : Type*}
 
-/-- The algebra map `R[Y] → R` sending `e_(b_j)` to the unit `t_j`, for a `ℤ`-basis `b` of `Y`:
-it sends `e_y` to the value at `y` of the extension `b.constr ℤ t` of `t` along `b`. -/
+/-- The algebra map $`R[Y] \to R` sending $`e_{b_j}` to the unit $`t_j`, for a $`\mathbb{Z}`-basis
+{lean}`b` of {lean}`Y`: it sends $`e_y` to the value at $`y` of the extension
+{lean}`b.constr ℤ fun j => Additive.ofMul (t j)` of {lean}`t` along {lean}`b`. -/
 noncomputable def addMonoidAlgebraLift (b : Module.Basis κ ℤ Y) (t : κ → Rˣ) :
     AddMonoidAlgebra R Y →ₐ[R] R :=
   AddMonoidAlgebra.lift R R Y <| (Units.coeHom R).comp

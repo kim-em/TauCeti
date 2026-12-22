@@ -9,6 +9,8 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import TauCeti.Algebra.Module.Injective.Envelope.Basic
 import TauCeti.RingTheory.MatlisDuality.ArtinAlgebra
 
+set_option doc.verso true
+
 /-!
 # Finite-dimensional injective envelopes
 
@@ -17,7 +19,7 @@ injective envelope. No algebraic closedness or self-injectivity is required. The
 applies to finitely generated modules, with their base-field action induced from the algebra.
 
 A finite-dimensional algebra over a field is an Artin algebra, so this is the field case of
-`TauCeti.exists_isInjectiveEnvelope_finite`.
+{name}`TauCeti.exists_isInjectiveEnvelope_finite`.
 
 ## References
 

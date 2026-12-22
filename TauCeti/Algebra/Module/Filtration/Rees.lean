@@ -12,58 +12,68 @@ public import Mathlib.LinearAlgebra.Finsupp.Pi
 public import Mathlib.LinearAlgebra.Isomorphisms
 public import Mathlib.Algebra.Exact.Basic
 public import Mathlib.Data.Int.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Rees module of a filtered module
 
-Let `F : ℤ → Submodule R M` be an increasing filtration. Its Rees module is
-`R_F M = ⊕_p F_p M z^p`, the module of Laurent polynomials `∑ m_p z^p` with coefficients in `M`
-whose `p`-th coefficient lies in `F_p M`. This is Mathlib's submodule `Finsupp.submodule F` of
-`ℤ →₀ M`, and the operations on it live in the namespace `TauCeti.ReesModule`: the Rees
-parameter `z` acts by the shift `TauCeti.ReesModule.shift`, `(z x)_p = x_{p-1}`. A filtered map
-`u` induces `TauCeti.ReesModule.map u`, applying `u` to every coefficient. Mathlib's
-`Ideal.Filtration.submodule` is the analogous construction for decreasing `ℕ`-indexed `I`-adic
-filtrations inside `PolynomialModule R M`; the filtrations here are increasing and indexed by `ℤ`,
-so the Rees module consists of Laurent polynomials.
+Let $`F : \mathbb{Z} \to \operatorname{Submodule}(R, M)` be an increasing filtration. Its Rees
+module is $`R_F M = \bigoplus_p F_p M z^p`, the module of Laurent polynomials $`\sum m_p z^p` with
+coefficients in $`M` whose $`p`-th coefficient lies in $`F_p M`. This is Mathlib's submodule
+{name}`Finsupp.submodule` $`F` of $`\mathbb{Z} \to_0 M`, and the operations on it live in the
+namespace TauCeti.ReesModule: the Rees parameter $`z` acts by the shift
+{forward}`TauCeti.ReesModule.shift`, $`(z x)_p = x_{p-1}`. A filtered map $`u` induces
+{forward}`TauCeti.ReesModule.map` $`u`, applying $`u` to every coefficient. Mathlib's
+{name (scope := "Mathlib.RingTheory.Filtration")}`Ideal.Filtration.submodule` is the analogous
+construction for decreasing $`\mathbb{N}`-indexed $`I`-adic filtrations inside
+{name (scope := "Mathlib.Algebra.Polynomial.Module.Basic")}`PolynomialModule` $`R` $`M`; the
+filtrations here are increasing and indexed by $`\mathbb{Z}`, so the Rees module consists of Laurent
+polynomials.
 
-The Rees module interpolates between the module and its associated graded module:
-specializing `z` to `1` recovers `M` when `F` is exhaustive, and specializing `z` to `0` gives
-`gr^F M = ⊕_p F_p M / F_{p-1} M`. Strictness of a filtered map `u : (M, F) → (N, G)` between
-increasing filtrations, with `F` exhaustive, becomes a torsion condition: `u` is strict exactly
-when the cokernel of `R u : R_F M → R_G N` has no `z`-torsion. This cokernel is the cokernel
-of graded modules, not the Rees module of the filtered cokernel. Likewise, a sequence of
-filtered maps is exact at every filtration step exactly when its Rees sequence is exact. These
-are the facts through which Saito's theory of Hodge modules treats strictness of filtered
-`D`-modules by `z`-torsion of Rees modules.
+The Rees module interpolates between the module and its associated graded module: specializing $`z`
+to $`1` recovers $`M` when $`F` is exhaustive, and specializing $`z` to $`0` gives
+$`gr^F M = \bigoplus_p F_p M / F_{p-1} M`. Strictness of a filtered map $`u : (M, F) \to (N, G)`
+between increasing filtrations, with $`F` exhaustive, becomes a torsion condition: $`u` is strict
+exactly when the cokernel of $`R u : R_F M \to R_G N` has no $`z`-torsion. This cokernel is the
+cokernel of graded modules, not the Rees module of the filtered cokernel. Likewise, a sequence of
+filtered maps is exact at every filtration step exactly when its Rees sequence is exact. These are
+the facts through which Saito's theory of Hodge modules treats strictness of filtered $`D`-modules
+by $`z`-torsion of Rees modules.
 
 ## Main definitions
 
-* `TauCeti.ReesModule.single F p`: the Rees monomial `m z^p` of an element `m ∈ F_p M`.
-* `TauCeti.ReesModule.shift hF`: multiplication by the Rees parameter `z`.
-* `TauCeti.ReesModule.map u hu`: the Rees map `R u` of a filtered linear map `u`.
-* `TauCeti.ReesModule.evalOne F`: specialization at `z = 1`, `∑ m_p z^p ↦ ∑ m_p`.
-* `TauCeti.ReesModule.symbol F`: specialization at `z = 0`, sending `∑ m_p z^p` to the classes of
-  its coefficients in the graded pieces `TauCeti.GradedPiece F p`.
+* {forward}`TauCeti.ReesModule.single` $`F` $`p`: the Rees monomial $`m z^p` of an element
+  $`m \in F_p M`.
+* {forward}`TauCeti.ReesModule.shift` applied to the monotonicity hypothesis hF: multiplication by
+  the Rees parameter $`z`.
+* {forward}`TauCeti.ReesModule.map` applied to $`u` and its filtration hypothesis hu: the Rees map
+  $`R u` of a filtered linear map $`u`.
+* {forward}`TauCeti.ReesModule.evalOne` $`F`: specialization at $`z = 1`,
+  $`\sum m_p z^p \mapsto \sum m_p`.
+* {forward}`TauCeti.ReesModule.symbol` $`F`: specialization at $`z = 0`, sending $`\sum m_p z^p` to
+  the classes of its coefficients in the graded pieces {name}`TauCeti.GradedPiece` $`F` $`p`.
 
 ## Main results
 
-* `TauCeti.ReesModule.ker_evalOne`, `TauCeti.ReesModule.range_evalOne`,
-  `TauCeti.ReesModule.quotShiftSubIdEquiv`: `R_F M / (z - 1) R_F M ≅ M` for an exhaustive
-  filtration.
-* `TauCeti.ReesModule.ker_symbol`, `TauCeti.ReesModule.symbol_surjective`,
-  `TauCeti.ReesModule.quotShiftEquiv`: `R_F M / z R_F M ≅ gr^F M`.
-* `TauCeti.ReesModule.mem_range_map_iff`: an element of `R_G N` lies in the image of `R u`
-  exactly when each coefficient lies in the image of the corresponding filtration step.
-* `TauCeti.ReesModule.isStrict_iff_injective_mapQ_shift`: a filtered map between increasing
-  filtrations, with exhaustive source filtration, is strict exactly when `z` acts injectively on
+* {forward}`TauCeti.ReesModule.ker_evalOne`, {forward}`TauCeti.ReesModule.range_evalOne`,
+  {forward}`TauCeti.ReesModule.quotShiftSubIdEquiv`: $`R_F M / (z - 1) R_F M \cong M` for an
+  exhaustive filtration.
+* {forward}`TauCeti.ReesModule.ker_symbol`, {forward}`TauCeti.ReesModule.symbol_surjective`,
+  {forward}`TauCeti.ReesModule.quotShiftEquiv`: $`R_F M / z R_F M \cong gr^F M`.
+* {forward}`TauCeti.ReesModule.mem_range_map_iff`: an element of $`R_G N` lies in the image of
+  $`R u` exactly when each coefficient lies in the image of the corresponding filtration step.
+* {forward}`TauCeti.ReesModule.isStrict_iff_injective_mapQ_shift`: a filtered map between increasing
+  filtrations, with exhaustive source filtration, is strict exactly when $`z` acts injectively on
   the cokernel of its Rees map.
-* `TauCeti.ReesModule.exact_map_iff`: a pair of filtered maps is exact on every filtration step
-  exactly when the pair of Rees maps is exact.
+* {forward}`TauCeti.ReesModule.exact_map_iff`: a pair of filtered maps is exact on every filtration
+  step exactly when the pair of Rees maps is exact.
 
 ## References
 
-* M. Saito, *Modules de Hodge polarisables*, Publ. RIMS 24 (1988), §1.1 and §1.2.
-* P. Deligne, *Théorie de Hodge II*, Publ. Math. IHÉS 40 (1971), §1.1.
+* M. Saito, _Modules de Hodge polarisables_, Publ. RIMS 24 (1988), §1.1 and §1.2.
+* P. Deligne, _Théorie de Hodge II_, Publ. Math. IHÉS 40 (1971), §1.1.
 -/
 
 public section
@@ -96,7 +106,7 @@ theorem ext_iff {x y : Finsupp.submodule F} : x = y ↔ ∀ p, (x : ℤ →₀ M
 section Single
 
 variable (F) in
-/-- The Rees monomial `m z^p` of an element `m ∈ F_p M`. -/
+/-- The Rees monomial $`m z^p` of an element $`m \in F_p M`. -/
 noncomputable def single (p : ℤ) : F p →ₗ[R] Finsupp.submodule F :=
   (Finsupp.lsingle p ∘ₗ (F p).subtype).codRestrict _
     fun m ↦ (Finsupp.comap_lsingle_submodule F p).ge m.property
@@ -115,7 +125,7 @@ end Single
 
 section Shift
 
-/-- Multiplication by the Rees parameter `z` on `R_F M`, sending `m z^p` to `m z^{p+1}`. -/
+/-- Multiplication by the Rees parameter $`z` on $`R_F M`, sending $`m z^p` to $`m z^{p+1}`. -/
 noncomputable def shift (hF : Monotone F) : Finsupp.submodule F →ₗ[R] Finsupp.submodule F :=
   (Finsupp.domLCongr (R := R) (M := M) (Equiv.addRight (1 : ℤ))).toLinearMap.restrict
     fun x hx ↦ (Finsupp.mem_submodule_iff _ _).mpr fun p ↦ by
@@ -123,7 +133,7 @@ noncomputable def shift (hF : Monotone F) : Finsupp.submodule F →ₗ[R] Finsup
 
 variable (hF : Monotone F)
 
-/-- The underlying Laurent polynomial of `z x` is `x` reindexed along `p ↦ p + 1`. -/
+/-- The underlying Laurent polynomial of $`z x` is {lean}`x` reindexed along $`p \mapsto p + 1`. -/
 theorem coe_shift (x : Finsupp.submodule F) :
     (shift hF x : ℤ →₀ M) = Finsupp.domLCongr (R := R) (Equiv.addRight (1 : ℤ)) (x : ℤ →₀ M) :=
   LinearMap.coe_restrict_apply _ _
@@ -133,15 +143,15 @@ theorem coe_shift_apply (x : Finsupp.submodule F) (p : ℤ) :
     (shift hF x : ℤ →₀ M) p = (x : ℤ →₀ M) (p - 1) := by
   simp [shift, Finsupp.domLCongr_apply, sub_eq_add_neg]
 
-/-- Multiplication by `z` sends the monomial `m z^p` to `m z^{p+1}`. -/
+/-- Multiplication by $`z` sends the monomial $`m z^p` to $`m z^{p+1}`. -/
 @[simp]
 theorem shift_single (p : ℤ) (m : F p) :
     shift hF (single F p m) = single F (p + 1) ⟨m, hF (Int.le_add_one le_rfl) m.property⟩ := by
   ext q
   simp [Finsupp.single_apply, sub_eq_iff_eq_add]
 
-/-- An element of `R_F M` is divisible by `z` exactly when each coefficient `m_p` lies in
-`F_{p-1} M`. -/
+/-- An element of $`R_F M` is divisible by $`z` exactly when each coefficient $`m_p` lies in
+$`F_{p-1} M`. -/
 theorem mem_range_shift_iff {x : Finsupp.submodule F} :
     x ∈ LinearMap.range (shift hF) ↔ ∀ p, (x : ℤ →₀ M) p ∈ F (p - 1) := by
   refine ⟨?_, fun hx ↦ ?_⟩
@@ -161,7 +171,7 @@ end Shift
 
 section Map
 
-/-- The Rees map `R u : R_F M → R_G N` of a filtered map `u`, applying `u` to each
+/-- The Rees map $`R u : R_F M \to R_G N` of a filtered map {lean}`u`, applying {lean}`u` to each
 coefficient. -/
 noncomputable def map (u : M →ₗ[R] N) (hu : ∀ p, F p ≤ (G p).comap u) :
     Finsupp.submodule F →ₗ[R] Finsupp.submodule G :=
@@ -192,15 +202,15 @@ theorem map_comp_shift (hF : Monotone F) (hG : Monotone G) (u : M →ₗ[R] N)
   ext x p
   simp
 
-/-- The Rees map sends the monomial `m z^p` to `u m z^p`. -/
+/-- The Rees map sends the monomial $`m z^p` to $`u m z^p`. -/
 @[simp]
 theorem map_single (u : M →ₗ[R] N) (hu : ∀ p, F p ≤ (G p).comap u) (p : ℤ) (m : F p) :
     map u hu (single F p m) = single G p ⟨u m, hu p m.property⟩ := by
   ext q
   simp [Finsupp.single_apply, apply_ite u]
 
-/-- An element of `R_G N` lies in the image of the Rees map `R u` exactly when each of its
-coefficients `n_p` is the image of an element of `F_p M`. -/
+/-- An element of $`R_G N` lies in the image of the Rees map $`R u` exactly when each of its
+coefficients $`n_p` is the image of an element of $`F_p M`. -/
 theorem mem_range_map_iff (u : M →ₗ[R] N) (hu : ∀ p, F p ≤ (G p).comap u)
     {y : Finsupp.submodule G} :
     y ∈ LinearMap.range (map u hu) ↔ ∀ p, (y : ℤ →₀ N) p ∈ (F p).map u := by
@@ -227,8 +237,8 @@ theorem mem_range_map_iff (u : M →ₗ[R] N) (hu : ∀ p, F p ≤ (G p).comap u
     · simp [h]
     · exact hmu p
 
-/-- A Rees monomial `n z^p` lies in the image of the Rees map `R u` exactly when `n` is the image
-of an element of `F_p M`. -/
+/-- A Rees monomial $`n z^p` lies in the image of the Rees map $`R u` exactly when {lean}`n` is the
+image of an element of $`F_p M`. -/
 theorem single_mem_range_map_iff (u : M →ₗ[R] N) (hu : ∀ p, F p ≤ (G p).comap u) {p : ℤ}
     {n : G p} : single G p n ∈ LinearMap.range (map u hu) ↔ (n : N) ∈ (F p).map u := by
   rw [mem_range_map_iff]
@@ -244,13 +254,13 @@ theorem range_map_le_comap_shift (hF : Monotone F) (hG : Monotone G) (u : M →�
   rintro _ ⟨x, rfl⟩
   exact ⟨shift hF x, LinearMap.congr_fun (map_comp_shift hF hG u hu) x⟩
 
-/-- The Rees map vanishes exactly when `u` kills every coefficient. -/
+/-- The Rees map vanishes exactly when {lean}`u` kills every coefficient. -/
 theorem map_apply_eq_zero_iff (u : M →ₗ[R] N) (hu : ∀ p, F p ≤ (G p).comap u)
     (x : Finsupp.submodule F) : map u hu x = 0 ↔ ∀ p, u ((x : ℤ →₀ M) p) = 0 := by
   simp [ext_iff]
 
-/-- A pair of filtered maps `f : (M, F) → (N, G)` and `g : (N, G) → (P, H)` is exact on every
-filtration step exactly when the pair of Rees maps `R f`, `R g` is exact. -/
+/-- A pair of filtered maps $`f : (M, F) \to (N, G)` and $`g : (N, G) \to (P, H)` is exact on every
+filtration step exactly when the pair of Rees maps $`R f`, $`R g` is exact. -/
 theorem exact_map_iff (f : M →ₗ[R] N) (g : N →ₗ[R] P) (hf : ∀ p, F p ≤ (G p).comap f)
     (hg : ∀ p, G p ≤ (H p).comap g) :
     Function.Exact (map f hf) (map g hg) ↔
@@ -269,12 +279,12 @@ theorem exact_map_iff (f : M →ₗ[R] N) (g : N →ₗ[R] P) (hf : ∀ p, F p �
 
 end Map
 
-/-! ### Specialization at `z = 1` -/
+/-! ### Specialization at $`z = 1` -/
 
 section EvalOne
 
 variable (F) in
-/-- Specialization of the Rees parameter at `z = 1`, sending `∑ m_p z^p` to `∑ m_p`. -/
+/-- Specialization of the Rees parameter at $`z = 1`, sending $`\sum m_p z^p` to $`\sum m_p`. -/
 noncomputable def evalOne : Finsupp.submodule F →ₗ[R] M :=
   Finsupp.lsum ℕ (fun _ : ℤ ↦ LinearMap.id) ∘ₗ (Finsupp.submodule F).subtype
 
@@ -286,8 +296,8 @@ theorem evalOne_apply (x : Finsupp.submodule F) :
 theorem evalOne_single (p : ℤ) (m : F p) : evalOne F (single F p m) = m := by
   simp [evalOne_apply]
 
-/-- The image of the specialization at `z = 1` is the supremum `⨆_p F_p M` (the union when `F` is
-increasing). -/
+/-- The image of the specialization at $`z = 1` is the supremum $`\sup_p F_p M` (the union when
+{lean}`F` is increasing). -/
 theorem range_evalOne : LinearMap.range (evalOne F) = ⨆ p, F p := by
   refine le_antisymm ?_ (iSup_le fun p m hm ↦ ⟨_, evalOne_single p ⟨m, hm⟩⟩)
   rintro _ ⟨x, rfl⟩
@@ -297,7 +307,8 @@ theorem range_evalOne : LinearMap.range (evalOne F) = ⨆ p, F p := by
 theorem evalOne_surjective (hex : ⨆ p, F p = ⊤) : Function.Surjective (evalOne F) := by
   rw [← LinearMap.range_eq_top, range_evalOne, hex]
 
-/-- Specialization at `z = 1` is natural in the filtered map: `evalOne ∘ R u = u ∘ evalOne`. -/
+/-- Specialization at $`z = 1` is natural in the filtered map:
+$`\operatorname{evalOne} \circ R u = u \circ \operatorname{evalOne}`. -/
 @[simp]
 theorem evalOne_map (u : M →ₗ[R] N) (hu : ∀ p, F p ≤ (G p).comap u) (x : Finsupp.submodule F) :
     evalOne G (map u hu x) = u (evalOne F x) := by
@@ -322,8 +333,8 @@ variable {R M N : Type*} [Ring R] [AddCommGroup M] [Module R M] [AddCommGroup N]
 
 namespace ReesModule
 
-/-- A filtered map `u` is strict exactly when the Rees parameter `z` acts injectively on the
-cokernel `R_G N / R u (R_F M)` of its Rees map, that is when this cokernel has no `z`-torsion.
+/-- A filtered map {lean}`u` is strict exactly when the Rees parameter $`z` acts injectively on the
+cokernel $`R_G N / R u(R_F M)` of its Rees map, that is when this cokernel has no $`z`-torsion.
 The source filtration is assumed exhaustive. -/
 theorem isStrict_iff_injective_mapQ_shift (hF : Monotone F) (hG : Monotone G)
     (hex : ⨆ p, F p = ⊤) (u : M →ₗ[R] N) (hu : ∀ p, F p ≤ (G p).comap u) :
@@ -346,10 +357,10 @@ theorem isStrict_iff_injective_mapQ_shift (hF : Monotone F) (hG : Monotone G)
       exact hn₁
     rwa [Submodule.Quotient.mk_eq_zero, single_mem_range_map_iff] at hy
 
-/-! ### Specialization at `z = 1` -/
+/-! ### Specialization at $`z = 1` -/
 
-/-- The partial sum `∑_{q ≤ p} m_q`, with a minus sign: the element `y` with `(z - 1) y = x` for
-an `x ∈ R_F M` whose coefficients sum to zero. -/
+/-- The partial sum $`\sum_{q \le p} m_q`, with a minus sign: the element $`y` with $`(z - 1) y = x`
+for an $`x \in R_F M` whose coefficients sum to zero. -/
 private noncomputable def partialSum (x : ℤ →₀ M) (p : ℤ) : M :=
   -∑ q ∈ x.support with q ≤ p, x q
 
@@ -384,7 +395,7 @@ private theorem mem_biUnion_Ico_of_partialSum_ne_zero (x : ℤ →₀ M) (hx : (
   obtain ⟨b, hb, hpb⟩ := hhigh
   exact ⟨a, b, ⟨ha, hb⟩, hap, hpb⟩
 
-/-- The kernel of the specialization at `z = 1` is `(z - 1) R_F M`. -/
+/-- The kernel of the specialization at $`z = 1` is $`(z - 1) R_F M`. -/
 theorem ker_evalOne (hF : Monotone F) :
     LinearMap.ker (evalOne F) = LinearMap.range (shift hF - LinearMap.id) := by
   classical
@@ -403,7 +414,7 @@ theorem ker_evalOne (hF : Monotone F) :
   · rintro _ ⟨y, rfl⟩
     simp
 
-/-- Specialization at `z = 1`: for an exhaustive filtration, `R_F M / (z - 1) R_F M ≅ M`. -/
+/-- Specialization at $`z = 1`: for an exhaustive filtration, $`R_F M / (z - 1) R_F M \cong M`. -/
 noncomputable def quotShiftSubIdEquiv (hF : Monotone F) (hex : ⨆ p, F p = ⊤) :
     (Finsupp.submodule F ⧸ LinearMap.range (shift hF - LinearMap.id)) ≃ₗ[R] M :=
   (Submodule.quotEquivOfEq _ _ (ker_evalOne hF).symm).trans
@@ -415,11 +426,11 @@ theorem quotShiftSubIdEquiv_mk (hF : Monotone F) (hex : ⨆ p, F p = ⊤) (x : F
   rw [quotShiftSubIdEquiv, LinearEquiv.trans_apply, Submodule.quotEquivOfEq_mk,
     LinearMap.quotKerEquivOfSurjective_apply_mk]
 
-/-! ### Specialization at `z = 0` -/
+/-! ### Specialization at $`z = 0` -/
 
 section Symbol
 
-/-- The underlying function of `TauCeti.ReesModule.symbol`. -/
+/-- The underlying function of {forward}`TauCeti.ReesModule.symbol`. -/
 private noncomputable def symbolFun (x : Finsupp.submodule F) : ⨁ p, GradedPiece F p :=
   DirectSum.mk (GradedPiece F) (x : ℤ →₀ M).support
     fun p ↦ Submodule.Quotient.mk ⟨(x : ℤ →₀ M) p, coe_apply_mem x p⟩
@@ -433,8 +444,8 @@ private theorem symbolFun_apply (x : Finsupp.submodule F) (p : ℤ) :
     simp [Finsupp.notMem_support_iff.mp hx]
 
 variable (F) in
-/-- Specialization of the Rees parameter at `z = 0`: the map `R_F M → gr^F M` sending
-`∑ m_p z^p` to the family of classes of `m_p` in `F_p M / F_{p-1} M`. -/
+/-- Specialization of the Rees parameter at $`z = 0`: the map $`R_F M \to gr^F M` sending
+$`\sum m_p z^p` to the family of classes of $`m_p` in $`F_p M / F_{p-1} M`. -/
 noncomputable def symbol : Finsupp.submodule F →ₗ[R] ⨁ p, GradedPiece F p where
   toFun := symbolFun
   map_add' x y := by
@@ -449,7 +460,7 @@ theorem symbol_apply (x : Finsupp.submodule F) (p : ℤ) :
     symbol F x p = Submodule.Quotient.mk ⟨(x : ℤ →₀ M) p, coe_apply_mem x p⟩ :=
   symbolFun_apply x p
 
-/-- The kernel of the specialization at `z = 0` is `z R_F M`. -/
+/-- The kernel of the specialization at $`z = 0` is $`z R_F M`. -/
 theorem ker_symbol (hF : Monotone F) :
     LinearMap.ker (symbol F) = LinearMap.range (shift hF) := by
   ext x
@@ -480,7 +491,7 @@ theorem symbol_surjective : Function.Surjective (symbol F) := by
     obtain ⟨y, rfl⟩ := hb
     exact ⟨x + y, map_add _ _ _⟩
 
-/-- The map `R_F M / z R_F M → gr^F M` induced by `TauCeti.ReesModule.symbol`. -/
+/-- The map $`R_F M / z R_F M \to gr^F M` induced by {name}`TauCeti.ReesModule.symbol`. -/
 private noncomputable def symbolQuot (hF : Monotone F) :
     (Finsupp.submodule F ⧸ LinearMap.range (shift hF)) →ₗ[R] ⨁ p, GradedPiece F p :=
   -- Built with `liftQ`: `quotKerEquivOfSurjective` would compare the two instance paths on
@@ -491,7 +502,8 @@ private theorem symbolQuot_mk (hF : Monotone F) (x : Finsupp.submodule F) :
     symbolQuot hF (Submodule.Quotient.mk x) = symbol F x :=
   Submodule.liftQ_apply _ _ _
 
-/-- Specialization at `z = 0`: `R_F M / z R_F M ≅ gr^F M = ⊕_p F_p M / F_{p-1} M`. -/
+/-- Specialization at $`z = 0`: $`R_F M / z R_F M` is $`R`-linearly isomorphic to
+$`gr^F M = \bigoplus_p F_p M / F_{p-1} M`. -/
 noncomputable def quotShiftEquiv (hF : Monotone F) :
     (Finsupp.submodule F ⧸ LinearMap.range (shift hF)) ≃ₗ[R] ⨁ p, GradedPiece F p :=
   LinearEquiv.ofBijective (symbolQuot hF) (show Function.Bijective (symbolQuot hF) from

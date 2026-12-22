@@ -12,39 +12,45 @@ public import Mathlib.RingTheory.Nilpotent.Basic
 public import Mathlib.SetTheory.Cardinal.Finite
 import TauCeti.Algebra.MonoidAlgebra.Basic
 import Mathlib.GroupTheory.Perm.Cycle.Type
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A monoid algebra is non-reduced in the presence of `p`-torsion
+# A monoid algebra is non-reduced in the presence of $`p`-torsion
 
-This file records the failure of the monoid algebra `R[G]` of a monoid `G` to be
-reduced whenever `R` has prime characteristic `p` and `G` has a nontrivial element killed by a
-power of `p`.
+This file records the failure of the monoid algebra $`R[G]` of a monoid $`G` to be
+reduced whenever $`R` has prime characteristic $`p` and $`G` has a nontrivial element killed by a
+power of $`p`.
 
-The mechanism is the freshman's dream: if `p` is prime, `g ≠ 1` and `g ^ p ^ n = 1`, then in
-characteristic `p` the group-like element `single g 1` and the identity `1 = single 1 1` satisfy
-`(single g 1 - 1) ^ p ^ n = single (g ^ p ^ n) 1 - 1 = single 1 1 - 1 = 0`, while
-`single g 1 - 1 ≠ 0` by `TauCeti.single_sub_one_ne_zero_iff`. So `single g 1 - 1` is a nonzero
-nilpotent and `R[G]` is not reduced. The coefficient ring need not be commutative.
+The mechanism is the freshman's dream: if $`p` is prime, $`g \ne 1` and $`g^{p^n} = 1`, then in
+characteristic $`p` the group-like element $`\operatorname{single}(g, 1)` and the identity
+$`1 = \operatorname{single}(1, 1)` satisfy
+$`(\operatorname{single}(g, 1) - 1)^{p^n} = \operatorname{single}(g^{p^n}, 1) - 1 = \operatorname{single}(1, 1) - 1 = 0`,
+while $`\operatorname{single}(g, 1) - 1 \ne 0` by {name}`TauCeti.single_sub_one_ne_zero_iff`. So
+$`\operatorname{single}(g, 1) - 1` is a nonzero nilpotent and $`R[G]` is not reduced. The
+coefficient ring need not be commutative.
 
 ## Main declarations
 
-* `TauCeti.single_sub_one_pow_eq_zero`: `(single g 1 - 1) ^ p ^ n = 0` when `g ^ p ^ n = 1`, in
-  prime characteristic `p`.
-* `TauCeti.isNilpotent_single_sub_one`: the element `single g 1 - 1` is nilpotent when
-  `g ^ p ^ n = 1`, in prime characteristic `p`.
-* `TauCeti.not_isReduced_monoidAlgebra`: `R[G]` is not reduced when `G` has nontrivial
-  `p`-power torsion and `R` has prime characteristic `p`.
-* `TauCeti.not_isReduced_monoidAlgebra_of_not_isUnit_card`: over a field, noninvertibility
+* {forward}`TauCeti.single_sub_one_pow_eq_zero`: $`(\operatorname{single}(g, 1) - 1)^{p^n} = 0` when
+  $`g^{p^n} = 1`, in prime characteristic $`p`.
+* {forward}`TauCeti.isNilpotent_single_sub_one`: the element $`\operatorname{single}(g, 1) - 1` is
+  nilpotent when $`g^{p^n} = 1`, in prime characteristic $`p`.
+* {forward}`TauCeti.not_isReduced_monoidAlgebra`: $`R[G]` is not reduced when $`G` has nontrivial
+  $`p`-power torsion and $`R` has prime characteristic $`p`.
+* {forward}`TauCeti.not_isReduced_monoidAlgebra_of_not_isUnit_card`: over a field, noninvertibility
   of the order of a finite group forces its group algebra to be non-reduced.
 
 ## References
 
-The freshman's-dream identity `(x - y) ^ p ^ n = x ^ p ^ n - y ^ p ^ n` in prime characteristic
-`p`, for commuting `x` and `y`, is Mathlib's `sub_pow_char_pow_of_commute`; it applies because
-`single g 1` commutes with `1`. The monomial power law `single m r ^ k = single (m ^ k) (r ^ k)` is
-Mathlib's `MonoidAlgebra.single_pow`.
-The characteristic of the monoid algebra is transported from that of `R` along the injective
-ring homomorphism `MonoidAlgebra.singleOneRingHom` (`charP_of_injective_ringHom`).
+The freshman's-dream identity $`(x - y)^{p^n} = x^{p^n} - y^{p^n}` in prime characteristic $`p`, for
+commuting $`x` and $`y`, is Mathlib's {name}`sub_pow_char_pow_of_commute`; it applies because
+$`\operatorname{single}(g, 1)` commutes with $`1`. The monomial power law
+$`\operatorname{single}(m, r)^k = \operatorname{single}(m^k, r^k)` is Mathlib's
+{name}`MonoidAlgebra.single_pow`. The characteristic of the monoid algebra is transported from that
+of $`R` along the injective ring homomorphism {name}`MonoidAlgebra.singleOneRingHom`
+({name}`charP_of_injective_ringHom`).
 -/
 
 public section
@@ -54,8 +60,8 @@ namespace TauCeti
 variable {R : Type*} [Ring R] {G : Type*} [Monoid G]
 variable (p : ℕ) [hp : Fact p.Prime] [CharP R p]
 
-/-- In prime characteristic `p`, the `p ^ n`-th power of `single g 1 - 1` vanishes when
-`g ^ p ^ n = 1`. -/
+/-- In prime characteristic {lean}`p`, the $`p^n`-th power of
+{lean}`MonoidAlgebra.single g (1 : R) - 1` vanishes when $`g^{p^n} = 1`. -/
 theorem single_sub_one_pow_eq_zero {g : G} {n : ℕ} (hgp : g ^ p ^ n = 1) :
     (MonoidAlgebra.single g (1 : R) - 1) ^ p ^ n = 0 := by
   have : CharP (MonoidAlgebra R G) p :=
@@ -65,15 +71,15 @@ theorem single_sub_one_pow_eq_zero {g : G} {n : ℕ} (hgp : g ^ p ^ n = 1) :
     one_pow, hgp, one_pow,
     ← MonoidAlgebra.one_def, sub_self]
 
-/-- The group-like difference `single g 1 - 1` is nilpotent when `g ^ p ^ n = 1` in prime
-characteristic `p`. -/
+/-- The group-like difference {lean}`MonoidAlgebra.single g (1 : R) - 1` is nilpotent when
+$`g^{p^n} = 1` in prime characteristic {lean}`p`. -/
 theorem isNilpotent_single_sub_one {g : G} {n : ℕ} (hgp : g ^ p ^ n = 1) :
     IsNilpotent (MonoidAlgebra.single g (1 : R) - 1) :=
   ⟨p ^ n, single_sub_one_pow_eq_zero p hgp⟩
 
-/-- **A monoid algebra with `p`-power torsion is non-reduced in prime characteristic `p`.** If
-`R` has prime characteristic `p` and `G` has a nontrivial element `g` with `g ^ p ^ n = 1`, then
-`R[G]` is not reduced. -/
+/-- *A monoid algebra with {lean}`p`-power torsion is non-reduced in prime characteristic
+{lean}`p`.* If {lean}`R` has prime characteristic {lean}`p` and {lean}`G` has a nontrivial element
+{lean}`g` with $`g^{p^n} = 1`, then $`R[G]` is not reduced. -/
 theorem not_isReduced_monoidAlgebra {g : G} {n : ℕ} (hg : g ≠ 1) (hgp : g ^ p ^ n = 1) :
     ¬ IsReduced (MonoidAlgebra R G) := by
   intro h

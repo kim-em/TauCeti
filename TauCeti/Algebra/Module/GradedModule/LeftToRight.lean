@@ -7,39 +7,48 @@ module
 
 public import Mathlib.Algebra.Module.GradedModule
 public import TauCeti.RingTheory.GradedAlgebra.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded left modules as right modules over the graded opposite
 
-A left module over an internally graded algebra `A` determines a right module over the
-Koszul-signed graded opposite of `A`. On homogeneous elements of degrees `p` and `q`, the action is
+A left module over an internally graded algebra $`A` determines a right module over the
+Koszul-signed graded opposite of $`A`. On homogeneous elements of degrees $`p` and $`q`, the action
+is
 
-`x * op(a) = (-1) ^ (p * q) • (a • x)`.
+$`x \cdot op(a) = (-1)^{p \cdot q} \cdot (a \cdot x)`.
 
 The construction applies to additive commutative monoids and preserves both the ground-ring scalar
 tower and the module grading.
 
 ## Main definitions
 
-* `GradedOpposite.leftToRightModule`: the right action of the graded opposite associated to a
-  graded left module.
+* {forward (full := TauCeti.GradedOpposite.leftToRightModule)}`GradedOpposite.leftToRightModule`:
+  the right action of the graded opposite associated to a graded left module.
 
 ## Main results
 
-* `GradedOpposite.leftToRight_smul_of_mem`: the action on homogeneous elements is the Koszul-signed
+* {forward (full := TauCeti.GradedOpposite.leftToRight_smul_of_mem)}`GradedOpposite.leftToRight_smul_of_mem`:
+  the action on homogeneous elements is the Koszul-signed original left action.
+* {forward (full := TauCeti.GradedOpposite.leftToRight_smul_of_mem_of_even)}`GradedOpposite.leftToRight_smul_of_mem_of_even`:
+  a homogeneous scalar of even degree acts by the original left action, with no sign.
+* {forward (full := TauCeti.GradedOpposite.leftToRight_units_smul_smul_of_mem)}`GradedOpposite.leftToRight_units_smul_smul_of_mem`:
+  a homogeneous scalar scaled by a unit $`u` of $`\mathbb{Z}` acts by $`u` times the Koszul-signed
   original left action.
-* `GradedOpposite.leftToRight_smul_of_mem_of_even`: a homogeneous scalar of even degree acts by
-  the original left action, with no sign.
-* `GradedOpposite.leftToRight_units_smul_smul_of_mem`: a homogeneous scalar scaled by a unit `u`
-  of `ℤ` acts by `u` times the Koszul-signed original left action.
-* `GradedOpposite.leftToRight_isScalarTower` and
-  `GradedOpposite.leftToRight_gradedSMul`: compatibility with the ground-ring action and the
-  module grading; `GradedOpposite.leftToRight_gradedSMul_gradedRing` states the latter for the
-  decomposition of the graded opposite carried by its graded-algebra structure.
-* `GradedOpposite.leftToRight_leibniz_iff`: a differential satisfies the right graded Leibniz rule
-  for the transported action exactly when it satisfies the left graded Leibniz rule.
+* {forward (full := TauCeti.GradedOpposite.leftToRight_isScalarTower)}`GradedOpposite.leftToRight_isScalarTower`
+  and
+  {forward (full := TauCeti.GradedOpposite.leftToRight_gradedSMul)}`GradedOpposite.leftToRight_gradedSMul`:
+  compatibility with the ground-ring action and the module grading;
+  {forward (full := TauCeti.GradedOpposite.leftToRight_gradedSMul_gradedRing)}`GradedOpposite.leftToRight_gradedSMul_gradedRing`
+  states the latter for the decomposition of the graded opposite carried by its graded-algebra
+  structure.
+* {forward (full := TauCeti.GradedOpposite.leftToRight_leibniz_iff)}`GradedOpposite.leftToRight_leibniz_iff`:
+  a differential satisfies the right graded Leibniz rule for the transported action exactly when it
+  satisfies the left graded Leibniz rule.
 
-The sign convention follows B. Keller, *Introduction to A-infinity algebras and modules*,
+The sign convention follows B. Keller, _Introduction to A-infinity algebras and modules_,
 Section 3.1.
 -/
 
@@ -55,10 +64,10 @@ variable {R : Type uR} {A : Type uA} {M : Type uM}
   [CommRing R] [Ring A] [Algebra R A]
   [AddCommMonoid M] [Module R M] [Module A M] [IsScalarTower R A M]
 
-/-- The right action of the graded opposite associated to a graded left `A`-module.
+/-- The right action of the graded opposite associated to a graded left {lean}`A`-module.
 
-It is obtained by restricting scalars along `(GradedOpposite G)ᵐᵒᵖ ≃ₐ[R] A` and conjugating the
-result by the quadratic twist of the module grading. -/
+It is obtained by restricting scalars along {lean}`(GradedOpposite G)ᵐᵒᵖ ≃ₐ[R] A` and conjugating
+the result by the quadratic twist of the module grading. -/
 @[instance_reducible]
 noncomputable def leftToRightModule (G : InternalGrading R A ℤ) (H : InternalGrading R M ℤ) :
     Module (GradedOpposite G)ᵐᵒᵖ M := by
@@ -95,8 +104,8 @@ theorem leftToRight_isScalarTower (G : InternalGrading R A ℤ)
   exact H.quadraticTwistEquiv.isScalarTower (GradedOpposite G)ᵐᵒᵖ
 
 omit [IsScalarTower R A M] in
-/-- A homogeneous scalar of degree `p` acts on a homogeneous module element of degree `q` by the
-original left action multiplied by the Koszul sign `(-1) ^ (p * q)`. -/
+/-- A homogeneous scalar of degree {lean}`p` acts on a homogeneous module element of degree
+{lean}`q` by the original left action multiplied by the Koszul sign $`(-1)^{p \cdot q}`. -/
 theorem leftToRight_smul_of_mem (G : InternalGrading R A ℤ) (H : InternalGrading R M ℤ)
     [SetLike.GradedSMul G.piece H.piece]
     {p q : ℤ} {a : A} (ha : a ∈ G.piece p) {x : M} (hx : x ∈ H.piece q) :
@@ -144,7 +153,7 @@ theorem leftToRight_smul_of_mem (G : InternalGrading R A ℤ) (H : InternalGradi
 
 omit [IsScalarTower R A M] in
 /-- A homogeneous scalar of even degree acts through the graded opposite by the original left
-action, on every module element: the Koszul sign `(-1) ^ (p * q)` is trivial on each homogeneous
+action, on every module element: the Koszul sign $`(-1)^{p \cdot q}` is trivial on each homogeneous
 component. -/
 theorem leftToRight_smul_of_mem_of_even (G : InternalGrading R A ℤ) (H : InternalGrading R M ℤ)
     [SetLike.GradedSMul G.piece H.piece]
@@ -178,10 +187,10 @@ theorem leftToRight_gradedSMul (G : InternalGrading R A ℤ) (H : InternalGradin
   exact Submodule.smul_mem _ _ (SetLike.GradedSMul.smul_mem ha hx)
 
 omit [IsScalarTower R A M] in
-/-- `TauCeti.GradedOpposite.leftToRight_gradedSMul` for the decomposition of the graded opposite
-carried by its graded-algebra structure `TauCeti.GradedOpposite.instGradedAlgebra`, which is the
-one used by Hom complexes and twisted complexes over the graded opposite. The two decompositions
-agree, but not reducibly, so instance search does not identify them. -/
+/-- {name}`TauCeti.GradedOpposite.leftToRight_gradedSMul` for the decomposition of the graded
+opposite carried by its graded-algebra structure {name}`TauCeti.GradedOpposite.instGradedAlgebra`,
+which is the one used by Hom complexes and twisted complexes over the graded opposite. The two
+decompositions agree, but not reducibly, so instance search does not identify them. -/
 theorem leftToRight_gradedSMul_gradedRing (G : InternalGrading R A ℤ) [GradedAlgebra G.piece]
     (H : InternalGrading R M ℤ) [SetLike.GradedSMul G.piece H.piece] :
     letI := leftToRightModule G H
@@ -197,9 +206,9 @@ variable {R : Type uR} {A : Type uA} {M : Type uM}
   [CommRing R] [Ring A] [Algebra R A]
   [AddCommGroup M] [Module R M] [Module A M] [IsScalarTower R A M]
 
-/-- A signed homogeneous scalar `u • op a` of degree `p` acts on a homogeneous module element of
-degree `q` by the original left action of `a`, multiplied by `u` and the Koszul sign
-`(-1) ^ (p * q)`. -/
+/-- A signed homogeneous scalar $`u \cdot op a` of degree {lean}`p` acts on a homogeneous module
+element of degree {lean}`q` by the original left action of {lean}`a`, multiplied by {lean}`u` and
+the Koszul sign $`(-1)^{p \cdot q}`. -/
 theorem leftToRight_units_smul_smul_of_mem (G : InternalGrading R A ℤ)
     (H : InternalGrading R M ℤ) [SetLike.GradedSMul G.piece H.piece] (u : ℤˣ) {p q : ℤ} {a : A}
     (ha : a ∈ G.piece p) {x : M} (hx : x ∈ H.piece q) :
@@ -217,12 +226,12 @@ section Differential
 /-!
 ### Differentials
 
-A linear endomorphism `dM` of a graded left module satisfies the left graded Leibniz rule
-`dM (a • x) = d a • x + (-1) ^ |a| • (a • dM x)` exactly when it satisfies the right graded Leibniz
-rule `dM (x * b) = dM x * b + (-1) ^ |x| • (x * d b)` for the transported action of the graded
-opposite. Only the degree laws of `d` and `dM` are used, so the comparison serves differential
-graded and curved differential graded modules alike; the square-zero and curvature laws are added
-by their respective theories.
+A linear endomorphism $`dM` of a graded left module satisfies the left graded Leibniz rule
+$`dM(a \cdot x) = d(a) \cdot x + (-1)^{|a|} \cdot (a \cdot dM(x))` exactly when it satisfies the
+right graded Leibniz rule $`dM(x * b) = dM(x) * b + (-1)^{|x|} \cdot (x * d(b))` for the transported
+action of the graded opposite. Only the degree laws of $`d` and $`dM` are used, so the comparison
+serves differential graded and curved differential graded modules alike; the square-zero and
+curvature laws are added by their respective theories.
 -/
 
 variable {R : Type uR} {A : Type uA} {M : Type uM}
@@ -233,7 +242,7 @@ variable {R : Type uR} {A : Type uA} {M : Type uM}
 
 /-- The two Leibniz rules agree on a homogeneous scalar and a homogeneous module element. Both
 sides of the right-handed rule are the left-handed rule multiplied by the Koszul sign
-`(-1) ^ (p * q)`. -/
+$`(-1)^{p \cdot q}`. -/
 private theorem leftToRight_leibniz_of_mem_iff
     (hd : ∀ {p : ℤ} {a : A}, a ∈ G.piece p → d a ∈ G.piece (p + 1))
     (hdM : ∀ {q : ℤ} {x : M}, x ∈ H.piece q → dM x ∈ H.piece (q + 1))
@@ -259,10 +268,11 @@ private theorem leftToRight_leibniz_of_mem_iff
     ring
   rw [hfirst, hsecond, add_comm]
 
-/-- **Left and right graded Leibniz rules.** For degree-raising `d` and `dM`, the differential
-`dM` satisfies the right graded Leibniz rule for the action of the graded opposite transported by
-`leftToRightModule`, on homogeneous module elements and arbitrary scalars, exactly when it
-satisfies the left graded Leibniz rule on homogeneous scalars and arbitrary module elements. -/
+/-- *Left and right graded Leibniz rules.* For degree-raising {lean}`d` and {lean}`dM`, the
+differential {lean}`dM` satisfies the right graded Leibniz rule for the action of the graded
+opposite transported by {name}`leftToRightModule`, on homogeneous module elements and arbitrary
+scalars, exactly when it satisfies the left graded Leibniz rule on homogeneous scalars and arbitrary
+module elements. -/
 theorem leftToRight_leibniz_iff
     (hd : ∀ {p : ℤ} {a : A}, a ∈ G.piece p → d a ∈ G.piece (p + 1))
     (hdM : ∀ {q : ℤ} {x : M}, x ∈ H.piece q → dM x ∈ H.piece (q + 1)) :

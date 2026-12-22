@@ -10,25 +10,30 @@ public import TauCeti.Algebra.Module.Generator
 import Mathlib.LinearAlgebra.BilinearMap
 import Mathlib.LinearAlgebra.Pi
 import Mathlib.RingTheory.Finiteness.Cardinality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generators that are injective over their endomorphism ring
 
-Let `M` be a generator over a ring `A`, with endomorphism ring `Γ = Module.End A M`. By the double
-centralizer property, `A ≅ Module.End Γ M`. If moreover `M` is injective over `Γ`, then for every
-finitely generated `A`-module `K`, every `Γ`-linear map `Hom_A(K, M) → M` is evaluation at an
-element of `K` (`TauCeti.Module.IsGenerator.exists_forall_eq_apply`). This is the step in
-Müller's theorem that identifies the `Γ`-linear maps out of `Hom_A(K, M)`.
+Let $`M` be a generator over a ring $`A`, with endomorphism ring $`\Gamma` = {name}`Module.End` of
+$`A` and $`M`. By the double centralizer property, $`A` ≅ {name}`Module.End` of $`\Gamma` and $`M`.
+If moreover $`M` is injective over $`\Gamma`, then for every finitely generated $`A`-module $`K`,
+every $`\Gamma`-linear map $`\operatorname{Hom}_A(K, M) \to M` is evaluation at an element of $`K`
+({forward}`TauCeti.Module.IsGenerator.exists_forall_eq_apply`). This is the step in Müller's theorem
+that identifies the $`\Gamma`-linear maps out of $`\operatorname{Hom}_A(K, M)`.
 
 ## Main results
 
-* `TauCeti.Module.IsGenerator.exists_forall_eq_apply`: for a generator `M` that is injective over
-  its endomorphism ring `Γ`, every `Γ`-linear map `Hom_A(K, M) → M` with `K` finitely generated
-  is evaluation at an element of `K`.
+* {forward}`TauCeti.Module.IsGenerator.exists_forall_eq_apply`: for a generator $`M` that is
+  injective over its endomorphism ring $`\Gamma`, every $`\Gamma`-linear map
+  $`\operatorname{Hom}_A(K, M) \to M` with $`K` finitely generated is evaluation at an element of
+  $`K`.
 
 ## References
 
-* B. J. Müller, *The classification of algebras by dominant dimension*, Canad. J. Math. 20 (1968),
+* B. J. Müller, _The classification of algebras by dominant dimension_, Canad. J. Math. 20 (1968),
   398–409, Lemma 3, pp. 401–402.
 -/
 
@@ -42,10 +47,11 @@ section Evaluation
 
 variable {A : Type u} [Ring A] {M : Type v} [AddCommGroup M] [Module A M]
 
-/-- **Every map into `M` is an evaluation.** Let `M` be a generator over `A` that is injective over
-its endomorphism ring `Γ`, and let `K` be a finitely generated `A`-module. Then every `Γ`-linear
-map `Hom_A(K, M) → M` is evaluation at an element of `K`. The elements of `K` arise from the double
-centralizer property `A ≅ Module.End Γ M` of a generator. -/
+/-- *Every map into {lean}`M` is an evaluation.* Let {lean}`M` be a generator over {lean}`A` that is
+injective over its endomorphism ring $`\Gamma`, and let {lean}`K` be a finitely generated
+{lean}`A`-module. Then every $`\Gamma`-linear map $`\operatorname{Hom}_A(K, M) \to M` is evaluation
+at an element of {lean}`K`. The elements of {lean}`K` arise from the double centralizer property
+$`A \cong \operatorname{End}_\Gamma(M)` of a generator. -/
 theorem Module.IsGenerator.exists_forall_eq_apply [Module.IsGenerator A M]
     [Module.Injective (Module.End A M) M] {K : Type w} [AddCommGroup K] [Module A K]
     [Module.Finite A K] (h : (K →ₗ[A] M) →ₗ[Module.End A M] M) :

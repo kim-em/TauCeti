@@ -8,43 +8,52 @@ module
 public import Mathlib.Algebra.Module.FinitePresentation
 public import Mathlib.LinearAlgebra.TensorProduct.Pi
 public import Mathlib.LinearAlgebra.TensorProduct.RightExactness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constructions preserving finitely presented modules
 
-Over any ring `R`, factoring a linear map `f : M →ₗ[R] N` from a finitely generated module `M`
-through `LinearMap.range f` shows that `LinearMap.ker f` is finitely generated whenever
-`LinearMap.range f` is finitely presented (`Module.FinitePresentation.fg_ker_of_range`), and
-presenting `M ⧸ N` by `Submodule.mkQ` shows that the quotient of a finitely presented module by a
-finitely generated submodule is finitely presented (`Module.FinitePresentation.quotient`).
-Finite presentation is stable under extensions (`Module.FinitePresentation.of_exact`) and, over a
-commutative ring, under tensor products (`Module.FinitePresentation.tensorProduct`): tensoring a
-presentation of `N` with `M` presents `M ⊗ N`, by right exactness of the tensor product.
+Over any ring $`R`, factoring a linear map
+{lean}`fun (R M N : Type) [Ring R] [AddCommGroup M] [AddCommGroup N] [Module R M] [Module R N] (f : M →ₗ[R] N) => f`
+from a finitely generated module $`M` through {name}`LinearMap.range` of $`f` shows that
+{name}`LinearMap.ker` of $`f` is finitely generated whenever {name}`LinearMap.range` of $`f` is
+finitely presented ({forward}`Module.FinitePresentation.fg_ker_of_range`), and presenting $`M / N`
+by {name}`Submodule.mkQ` shows that the quotient of a finitely presented module by a finitely
+generated submodule is finitely presented ({forward}`Module.FinitePresentation.quotient`). Finite
+presentation is stable under extensions ({forward}`Module.FinitePresentation.of_exact`) and, over a
+commutative ring, under tensor products ({forward}`Module.FinitePresentation.tensorProduct`):
+tensoring a presentation of $`N` with $`M` presents $`M \otimes N`, by right exactness of the tensor
+product.
 
-If an `S`-module `P` is finitely presented as an `R`-module along a ring extension where `S` is
-finite as a left `R`-module, then `P` is also finitely presented over `S`: `P` is finite over `S`,
-and the kernel of any `S`-linear surjection `(Fin n → S) →ₗ[S] P` is finitely generated over `R`
-and hence over `S`. Combining this ascent with `Module.FinitePresentation.trans` shows that over a
-commutative `R`-algebra `S` that is finitely presented as an `R`-module, an `S`-module is finitely
-presented over `S` if and only if it is finitely presented over `R`.
+If an $`S`-module $`P` is finitely presented as an $`R`-module along a ring extension where $`S` is
+finite as a left $`R`-module, then $`P` is also finitely presented over $`S`: $`P` is finite over
+$`S`, and the kernel of any $`S`-linear surjection $`(\operatorname{Fin}(n) \to S) \to P` is
+finitely generated over $`R` and hence over $`S`. Combining this ascent with
+{name}`Module.FinitePresentation.trans` shows that over a commutative $`R`-algebra $`S` that is
+finitely presented as an $`R`-module, an $`S`-module is finitely presented over $`S` if and only if
+it is finitely presented over $`R`.
 
 ## Main results
 
-* `Module.FinitePresentation.fg_ker_of_range`: if `M` is finitely generated and `LinearMap.range f`
-  is finitely presented, then `LinearMap.ker f` is finitely generated.
-* `Module.FinitePresentation.quotient`: the quotient `M ⧸ N` of a finitely presented module by a
-  finitely generated submodule `N` is finitely presented.
-* `Module.FinitePresentation.of_exact`: if `0 → M → N → P → 0` is exact with `M` and `P` finitely
-  presented, then `N` is finitely presented.
-* `Module.FinitePresentation.tensorProduct`: the tensor product of two finitely presented modules
-  over a commutative ring is finitely presented.
-* `Module.FinitePresentation.restrictScalars_of_ringEquiv`: restricting scalars along a ring
-  equivalence preserves finite presentation.
-* `Module.FinitePresentation.of_restrictScalars_finitePresentation`: if `S` is finite as a left
-  `R`-module and `P` is finitely presented over `R`, then `P` is finitely presented over `S`.
-* `Module.finitePresentation_iff_of_finitePresentation`: over a commutative `R`-algebra `S` that is
-  finitely presented as an `R`-module, an `S`-module `P` is finitely presented over `S` if and only
-  if it is finitely presented over `R`.
+* {forward}`Module.FinitePresentation.fg_ker_of_range`: if $`M` is finitely generated and
+  {name}`LinearMap.range` of $`f` is finitely presented, then {name}`LinearMap.ker` of $`f` is
+  finitely generated.
+* {forward}`Module.FinitePresentation.quotient`: the quotient $`M / N` of a finitely presented
+  module by a finitely generated submodule $`N` is finitely presented.
+* {forward}`Module.FinitePresentation.of_exact`: if $`0 \to M \to N \to P \to 0` is exact with $`M`
+  and $`P` finitely presented, then $`N` is finitely presented.
+* {forward}`Module.FinitePresentation.tensorProduct`: the tensor product of two finitely presented
+  modules over a commutative ring is finitely presented.
+* {forward}`Module.FinitePresentation.restrictScalars_of_ringEquiv`: restricting scalars along a
+  ring equivalence preserves finite presentation.
+* {forward}`Module.FinitePresentation.of_restrictScalars_finitePresentation`: if $`S` is finite as a
+  left $`R`-module and $`P` is finitely presented over $`R`, then $`P` is finitely presented over
+  $`S`.
+* {forward}`Module.finitePresentation_iff_of_finitePresentation`: over a commutative $`R`-algebra
+  $`S` that is finitely presented as an $`R`-module, an $`S`-module $`P` is finitely presented over
+  $`S` if and only if it is finitely presented over $`R`.
 
 ## References
 
@@ -71,8 +80,9 @@ theorem Module.FinitePresentation.quotient {R M : Type*} [Ring R] [AddCommGroup 
     Module.FinitePresentation R (M ⧸ N) :=
   Module.finitePresentation_of_surjective N.mkQ N.mkQ_surjective (by rwa [Submodule.ker_mkQ])
 
-/-- **Extensions of finitely presented modules are finitely presented.** If `0 → M → N → P → 0` is
-exact with `M` and `P` finitely presented, then `N` is finitely presented. -/
+/-- *Extensions of finitely presented modules are finitely presented.* If
+$`0 \to M \to N \to P \to 0` is exact with {lean}`M` and {lean}`P` finitely presented, then
+{lean}`N` is finitely presented. -/
 @[stacks 0519 "(2)"]
 theorem Module.FinitePresentation.of_exact {R M N P : Type*} [Ring R] [AddCommGroup M]
     [Module R M] [AddCommGroup N] [Module R N] [AddCommGroup P] [Module R P]
@@ -126,8 +136,9 @@ theorem Module.FinitePresentation.restrictScalars_of_ringEquiv
   exact Module.finitePresentation_of_free_of_surjective f' (hf.comp (E n).surjective)
     ((LinearMap.exact_iff.mp hexact).symm ▸ Submodule.fg_range g')
 
-/-- If `S` is finite as a left `R`-module and `P` is finitely presented as an `R`-module, then `P`
-is finitely presented as an `S`-module (Stacks, Lemma 10.6.4, Tag 0519). -/
+/-- If {lean}`S` is finite as a left {lean}`R`-module and {lean}`P` is finitely presented as an
+{lean}`R`-module, then {lean}`P` is finitely presented as an {lean}`S`-module (Stacks, Lemma 10.6.4,
+Tag 0519). -/
 @[stacks 0519]
 theorem Module.FinitePresentation.of_restrictScalars_finitePresentation
     (R S P : Type*) [Ring R] [Ring S] [AddCommGroup P] [Module R S] [IsScalarTower R S S]
@@ -140,9 +151,9 @@ theorem Module.FinitePresentation.of_restrictScalars_finitePresentation
   exact Submodule.FG.of_restrictScalars R
     (Module.FinitePresentation.fg_ker (f.restrictScalars R) hf)
 
-/-- Over an `R`-algebra `S` that is finitely presented as an `R`-module, an `S`-module `P` is
-finitely presented over `S` if and only if it is finitely presented over `R`
-(Stacks, Lemma 10.6.4, Tag 0519). -/
+/-- Over an {lean}`R`-algebra {lean}`S` that is finitely presented as an {lean}`R`-module, an
+{lean}`S`-module {lean}`P` is finitely presented over {lean}`S` if and only if it is finitely
+presented over {lean}`R` (Stacks, Lemma 10.6.4, Tag 0519). -/
 @[stacks 0519]
 theorem Module.finitePresentation_iff_of_finitePresentation
     {R S P : Type*} [CommRing R] [CommRing S] [Algebra R S]

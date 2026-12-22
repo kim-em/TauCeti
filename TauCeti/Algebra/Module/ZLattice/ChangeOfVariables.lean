@@ -8,35 +8,41 @@ module
 public import TauCeti.Algebra.Module.ZLattice.Determinant
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.LinearAlgebra.Complex.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lattices under a linear change of variables
 
-A continuous linear automorphism `A` of a finite-dimensional real vector space carries a full
-`ℤ`-lattice `L` to the full lattice `A L`, which Mathlib writes as the pullback
-`ZLattice.comap ℝ L A⁻¹`. Pulling back along `A` divides the covolume by `|det A|`
-(`ZLattice.covolume_comap_continuousLinearEquiv`), so `covolume (A L) = |det A| * covolume L`, and
-the dual lattice transforms by the adjoint of `A⁻¹` (`ZLattice.dual_comap_continuousLinearEquiv`).
-A `ℂ`-linear automorphism `A` of a finite-dimensional complex space has real determinant
-`|det A|²`, so pulling back along it divides the covolume by `|det A|²`
-(`ZLattice.covolume_comap_restrictScalars`).
+A continuous linear automorphism $`A` of a finite-dimensional real vector space carries a full
+$`\mathbb{Z}`-lattice $`L` to the full lattice $`A(L)`, which Mathlib writes as the pullback
+{name}`ZLattice.comap` of $`L` along $`A^{-1}`. Pulling back along $`A` divides the covolume by
+$`|\det A|` ({name}`ZLattice.covolume_comap_continuousLinearEquiv`), so
+$`\operatorname{covolume}(A(L)) = |\det A| \cdot \operatorname{covolume}(L)`, and the dual lattice
+transforms by the adjoint of $`A^{-1}` ({name}`ZLattice.dual_comap_continuousLinearEquiv`). A
+$`\mathbb{C}`-linear automorphism $`A` of a finite-dimensional complex space has real determinant
+$`|\det A|^2`, so pulling back along it divides the covolume by $`|\det A|^2`
+({forward}`ZLattice.covolume_comap_restrictScalars`).
 
-In a finite-dimensional real inner product space this exhibits every full lattice as a linear
-image of the self-dual lattice spanned by an orthonormal basis: for every orthonormal basis there
-is an automorphism `A` carrying that lattice onto `L`, with `(A⁻¹)ᵀ` carrying it onto `L^∨` and
-with `|det A| = covolume L` (`ZLattice.exists_comap_span_orthonormalBasis_eq`). With the Fourier
-change of variables `ContinuousLinearEquiv.fourier_comp`, this is what reduces a summation formula
-over a general lattice and its dual to the same formula over `ℤⁿ`, the constant `|det A|` becoming
-the covolume.
+In a finite-dimensional real inner product space this exhibits every full lattice as a linear image
+of the self-dual lattice spanned by an orthonormal basis: for every orthonormal basis there is an
+automorphism $`A` carrying that lattice onto $`L`, with $`(A^{-1})^T` carrying it onto $`L^\vee` and
+with $`|\det A| = \operatorname{covolume}(L)`
+({forward}`ZLattice.exists_comap_span_orthonormalBasis_eq`). With the Fourier change of variables
+{name (scope := "TauCeti.Analysis.Fourier.ChangeOfVariables")}`ContinuousLinearEquiv.fourier_comp`,
+this is what reduces a summation formula over a general lattice and its dual to the same formula
+over $`\mathbb{Z}^n`, the constant $`|\det A|` becoming the covolume.
 
 ## Main statements
 
-* `ZLattice.covolume_comap_restrictScalars`: pulling a full lattice back along a `ℂ`-linear
-  automorphism `A` divides its covolume by `|det A|²`, for every Haar measure.
-* `ZLattice.exists_comap_span_orthonormalBasis_eq`: every full lattice in a finite-dimensional
-  real inner product space is the image of the lattice spanned by a given orthonormal basis under
-  an automorphism `A` with `|det A| = covolume L`, and its pullback along the adjoint of `A` is
-  `L^∨`.
+* {forward}`ZLattice.covolume_comap_restrictScalars`: pulling a full lattice back along a
+  $`\mathbb{C}`-linear automorphism $`A` divides its covolume by $`|\det A|^2`, for every Haar
+  measure.
+* {forward}`ZLattice.exists_comap_span_orthonormalBasis_eq`: every full lattice in a
+  finite-dimensional real inner product space is the image of the lattice spanned by a given
+  orthonormal basis under an automorphism $`A` with $`|\det A| = \operatorname{covolume}(L)`, and
+  its pullback along the adjoint of $`A` is $`L^\vee`.
 -/
 
 public section
@@ -50,10 +56,10 @@ section ComplexLinear
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- **Complex change of variables for covolumes.** Pulling a full lattice back along a
-`ℂ`-linear automorphism `A` divides its covolume by `|det A|²`, for any Haar measure: as a real
-linear map, `A` has determinant `Complex.normSq (det A)`. Read through images,
-`covolume (A L) = |det A|² * covolume L`. -/
+/-- *Complex change of variables for covolumes.* Pulling a full lattice back along a
+$`\mathbb{C}`-linear automorphism {lean}`A` divides its covolume by $`|\det A|^2`, for any Haar
+measure: as a real linear map, {lean}`A` has determinant {name}`Complex.normSq` of $`\det A`. Read
+through images, $`\operatorname{covolume}(A(L)) = |\det A|^2 \cdot \operatorname{covolume}(L)`. -/
 theorem covolume_comap_restrictScalars (L : Submodule ℤ E) [DiscreteTopology L]
     [IsZLattice ℝ L] (A : E ≃L[ℂ] E) (μ : Measure E := by volume_tac) [μ.IsAddHaarMeasure] :
     covolume (ZLattice.comap ℝ L (A.restrictScalars ℝ).toLinearMap) μ =
@@ -69,10 +75,11 @@ section InnerProductSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- Every full lattice `L` in a finite-dimensional real inner product space is the image of the
-lattice spanned by an orthonormal basis `o` under a linear automorphism `A` with
-`|det A| = covolume L`. The adjoint of `A` pulls that self-dual lattice back to the dual `L^∨`;
-read through images, `L^∨ = (A⁻¹)ᵀ (span ℤ (range o))`. -/
+/-- Every full lattice {lean}`L` in a finite-dimensional real inner product space is the image of
+the lattice spanned by an orthonormal basis {lean}`o` under a linear automorphism $`A` with
+$`|\det A| = \operatorname{covolume}(L)`. The adjoint of $`A` pulls that self-dual lattice back to
+the dual {lean}`L^∨`; read through images,
+$`L^\vee = (A^{-1})^T(\operatorname{span}(\mathbb{Z}, \operatorname{range}(o)))`. -/
 theorem exists_comap_span_orthonormalBasis_eq (L : Submodule ℤ E) [DiscreteTopology L]
     [IsZLattice ℝ L] {ι : Type*} [Fintype ι] (o : OrthonormalBasis ι ℝ E) :
     ∃ A : E ≃L[ℝ] E, ZLattice.comap ℝ (span ℤ (Set.range o)) A.symm.toLinearMap = L ∧

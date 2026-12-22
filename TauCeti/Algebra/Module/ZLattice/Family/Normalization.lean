@@ -8,25 +8,28 @@ module
 public import TauCeti.Algebra.Module.ZLattice.Family.Gauge
 public import TauCeti.Algebra.Module.ZLattice.Family.Lift
 
+set_option doc.verso true
+
 /-!
 # Independence of the lift in cyclic translation normalization
 
-Suppose a period family `P` is invariant under a base map `r`. Replacing a vector lift `β`
-of a torus-valued translation by `β + P μ` changes its orbit-sum period `λ` to `λ + m • μ`.
-Thus the class of `λ` modulo `mΛ` is independent of the lift. Over a preconnected base, the
-comparison applies to any two continuous lifts, not just to a prescribed period change.
+Suppose a period family $`P` is invariant under a base map $`r`. Replacing a vector lift $`\beta` of
+a torus-valued translation by $`\beta + P \mu` changes its orbit-sum period $`\lambda` to
+$`\lambda + m \cdot \mu`. Thus the class of $`\lambda` modulo $`m\Lambda` is independent of the
+lift. Over a preconnected base, the comparison applies to any two continuous lifts, not just to a
+prescribed period change.
 
-When `m` is invertible in the scalar field, the centered lift `β - (1/m) • P λ` is unchanged
-by this replacement. Consequently its weighted cyclic correction is literally independent of
-the lift. This correction conjugates the original
-translation to `(1/m) • P λ`; the normalized torus translation is also independent of the
-representative `λ`. These are comparisons on the actual varying period quotient, without
-replacing the family by a constant torus. They supply the change-of-lift law needed when
+When $`m` is invertible in the scalar field, the centered lift
+$`\beta - \frac{1}{m} \cdot P \lambda` is unchanged by this replacement. Consequently its weighted
+cyclic correction is literally independent of the lift. This correction conjugates the original
+translation to $`\frac{1}{m} \cdot P \lambda`; the normalized torus translation is also independent
+of the representative $`\lambda`. These are comparisons on the actual varying period quotient,
+without replacing the family by a constant torus. They supply the change-of-lift law needed when
 constructing logarithmic gauges.
 
 ## References
 
-* W. P. Barth, K. Hulek, C. A. M. Peters, A. Van de Ven, *Compact Complex Surfaces*, second
+* W. P. Barth, K. Hulek, C. A. M. Peters, A. Van de Ven, _Compact Complex Surfaces_, second
   edition, Chapter V, section on logarithmic transformations.
 -/
 
@@ -39,7 +42,7 @@ section Algebra
 variable {Y Λ E : Type*} [AddCommGroup Λ] [AddCommGroup E]
   (P : Y → Λ →ₗ[ℤ] E) (r : Y → Y)
 
-/-- Adding an invariant period to a lift adds `m` times that period to its orbit sum. -/
+/-- Adding an invariant period to a lift adds {lean}`m` times that period to its orbit sum. -/
 theorem birkhoffSum_add_period (hP : ∀ y, P (r y) = P y) (β : Y → E)
     (μ : Λ) (m : ℕ) (y : Y) :
     birkhoffSum r (fun y ↦ β y + P y μ) m y =
@@ -51,8 +54,8 @@ theorem birkhoffSum_add_period (hP : ∀ y, P (r y) = P y) (β : Y → E)
     (funext fun y ↦ congrArg (fun p ↦ p μ) (hP y))]
   simp
 
-/-- For injective periods, the orbit-sum lattice vector changes by `m • μ` when the lift
-changes by the period `μ`. Only one base point is needed to identify lattice vectors. -/
+/-- For injective periods, the orbit-sum lattice vector changes by $`m \cdot \mu` when the lift
+changes by the period {lean}`μ`. Only one base point is needed to identify lattice vectors. -/
 theorem eq_add_nsmul_of_birkhoffSum_eq_period (hP : ∀ y, P (r y) = P y)
     {β β' : Y → E} {l l' μ : Λ} {m : ℕ}
     (hβ : ∀ y, β' y = β y + P y μ)
@@ -76,7 +79,7 @@ theorem sub_inv_natCast_smul_period_add_nsmul {m : ℕ} (hm : (m : 𝕜) ≠ 0)
   rw [← Nat.cast_smul_eq_nsmul 𝕜, inv_smul_smul₀ hm]
   abel
 
-/-- Normalized translations from representatives differing by `mΛ` are the same map on
+/-- Normalized translations from representatives differing by $`m\Lambda` are the same map on
 the torus family. This comparison retains the varying periods. -/
 theorem torusFamilyGauge_inv_natCast_smul_period_add_nsmul {m : ℕ}
     (hm : (m : 𝕜) ≠ 0) (l μ : Λ) :
@@ -88,9 +91,9 @@ theorem torusFamilyGauge_inv_natCast_smul_period_add_nsmul {m : ℕ}
   rw [← Nat.cast_smul_eq_nsmul 𝕜, inv_smul_smul₀ hm]
   exact LinearMap.mem_range_self (P y) μ
 
-/-- The correction of the centered lift conjugates a cyclic translation to its normalized
-period. Unlike the correction of an uncentered lift, this choice is independent of adding
-periods to the lift. The base map has order dividing `m`, not necessarily exact order `m`. -/
+/-- The correction of the centered lift conjugates a cyclic translation to its normalized period.
+Unlike the correction of an uncentered lift, this choice is independent of adding periods to the
+lift. The base map has order dividing {lean}`m`, not necessarily exact order {lean}`m`. -/
 theorem torusFamilyGauge_cyclicCorrection_centered_conj_mk
     (hP : ∀ y, P (r y) = P y) (β : Y → E) {m : ℕ} (l : Λ)
     (hperiod : r^[m] = id) (hm : (m : 𝕜) ≠ 0)
@@ -136,7 +139,7 @@ variable {Y Λ E : Type*} [TopologicalSpace Y] [PreconnectedSpace Y] [Nonempty Y
 include hcont hinj hP
 
 /-- Any two continuous lifts of the same torus-valued translation give orbit-sum lattice
-vectors differing by `mΛ`. In particular their classes modulo `mΛ` agree. -/
+vectors differing by $`m\Lambda`. In particular their classes modulo $`m\Lambda` agree. -/
 theorem exists_eq_add_period_and_eq_add_nsmul_of_mk_eq_mk
     {β β' : Y → E} (hβ : Continuous β) (hβ' : Continuous β')
     (heq : ∀ y, letI := periodAddAction P
@@ -150,7 +153,7 @@ theorem exists_eq_add_period_and_eq_add_nsmul_of_mk_eq_mk
 
 /-- The centered cyclic correction is literally the same for any two continuous lifts of
 a translation with their orbit-sum periods. Hence the normalizing gauge, and its restriction
-to every overlap, are independent of the lift. No choice of a representative modulo `mΛ`
+to every overlap, are independent of the lift. No choice of a representative modulo $`m\Lambda`
 is asserted to be canonical. -/
 theorem cyclicCorrection_sub_period_eq_of_mk_eq_mk
     {𝕜 : Type*} [DivisionRing 𝕜] [Module 𝕜 E]

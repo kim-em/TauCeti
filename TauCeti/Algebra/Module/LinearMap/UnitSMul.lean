@@ -8,18 +8,22 @@ module
 public import Mathlib.Algebra.Exact.Basic
 import Mathlib.Algebra.GroupWithZero.Action.Units
 import Mathlib.Algebra.Module.Submodule.Pointwise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rescaling linear maps by a unit
 
 Scaling a semilinear map by a unit acting through the target semiring preserves its range
-(`LinearMap.range_smul_of_isUnit`).
+({forward}`LinearMap.range_smul_of_isUnit`).
 
-Multiplying a linear map over a commutative semiring by a unit `c` changes neither its kernel nor
-its range. Hence it preserves bijectivity (`LinearMap.bijective_smul_iff`) and exactness in either
-position (`LinearMap.exact_smul_left_iff`, `LinearMap.exact_smul_right_iff`). Over a field, every
-nonzero scalar is a unit, for instance the signs `(-1) ^ m` relating the principal symbol of a
-formal adjoint to the adjoint of a principal symbol.
+Multiplying a linear map over a commutative semiring by a unit $`c` changes neither its kernel nor
+its range. Hence it preserves bijectivity ({forward}`LinearMap.bijective_smul_iff`) and exactness in
+either position ({forward}`LinearMap.exact_smul_left_iff`,
+{forward}`LinearMap.exact_smul_right_iff`). Over a field, every nonzero scalar is a unit, for
+instance the signs $`(-1)^m` relating the principal symbol of a formal adjoint to the adjoint of a
+principal symbol.
 -/
 
 public section

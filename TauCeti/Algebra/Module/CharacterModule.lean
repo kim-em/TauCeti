@@ -16,17 +16,20 @@ set_option doc.verso true
 /-!
 # Character modules of abelian groups
 
-The characters `CharacterModule M = M →+ AddCircle (1 : ℚ)` of an abelian group $`M` separate its
-points, and when $`M` is finite its character module is finite with as many elements as $`M`; when
-$`M` is infinite, so is its character module:
+The characters {lean}`∀ (M : Type) [AddCommGroup M], CharacterModule M = (M →+ AddCircle (1 : ℚ))`
+of an abelian group $`M` separate its points, and when $`M` is finite its character module is finite
+with as many elements as $`M`; when $`M` is infinite, so is its character module:
 
 * {forward}`TauCeti.CharacterModule.eval_injective`: evaluation embeds $`M` in its double character
   module;
-* instances `Finite (CharacterModule M)` and `Finite (M →+ AddCircle (1 : ℚ))` for finite $`M`;
-* {forward}`TauCeti.natCard_characterModule`: `Nat.card (CharacterModule M) = Nat.card M` for every
-  abelian group $`M`; when $`M` is infinite both sides are $`0`;
-* {forward}`AddSubgroup.eq_top_of_injective_subtype_flip`: a subgroup $`E` of `CharacterModule M`
-  for finite $`M` whose points separate $`M` is all of `CharacterModule M`;
+* instances {lean}`∀ (M : Type) [AddCommGroup M] [Finite M], Finite (CharacterModule M)` and
+  {lean}`∀ (M : Type) [AddCommGroup M] [Finite M], Finite (M →+ AddCircle (1 : ℚ))` for finite $`M`;
+* {forward}`TauCeti.natCard_characterModule`:
+  {lean}`∀ (M : Type) [AddCommGroup M], Nat.card (CharacterModule M) = Nat.card M` for every abelian
+  group $`M`; when $`M` is infinite both sides are $`0`;
+* {forward}`AddSubgroup.eq_top_of_injective_subtype_flip`: a subgroup $`E` of
+  {name}`CharacterModule` $`M` for finite $`M` whose points separate $`M` is all of
+  {name}`CharacterModule` $`M`;
 * {forward}`AddMonoidHom.card_sq_le_card_of_isotropic`: the order of an isotropic subgroup on which
   the adjoint of a pairing is injective is at most the square root of the group order.
 
@@ -43,18 +46,18 @@ nonzero element of finite order this character detects it, taking a nonzero valu
 * {forward}`TauCeti.CharacterModule.exists_apply_eq_inv_addOrderOf`: some character of the whole
   group takes $`a` to $`1 / \operatorname{addOrderOf}(a)`.
 
-The group operations of `CharacterModule M`, including the scalar actions of $`\mathbb{N}` and
-$`\mathbb{Z}`, are computed pointwise. The {name}`IsZeroApply`, {name}`IsAddApply`,
+The group operations of {name}`CharacterModule` $`M`, including the scalar actions of $`\mathbb{N}`
+and $`\mathbb{Z}`, are computed pointwise. The {name}`IsZeroApply`, {name}`IsAddApply`,
 {name}`IsNegApply`, {name}`IsSubApply` and {name}`IsSMulApply` instances record this, so that the
 generic {name}`FunLike` simp lemmas {name}`zero_apply`, {name}`add_apply`, {name}`neg_apply`,
 {name}`sub_apply` and {name}`smul_apply`, and lemmas such as {name}`sum_apply`, evaluate characters.
 
 ## Provenance
 
-The finite multiplicative evaluation argument is adapted from `New.QZChar.exists_eval_eq_on_finset`
-in [src/Lib/General/Groups/ProfiniteCharacters.lean][ProfiniteCharacters] of grh-lean
-(https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
-Anthropic, PBC).
+The finite multiplicative evaluation argument is adapted from a grh-lean lemma on evaluating
+characters on a finite set in [src/Lib/General/Groups/ProfiniteCharacters.lean][ProfiniteCharacters]
+of grh-lean (https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0,
+Copyright 2026 Anthropic, PBC).
 
 [ProfiniteCharacters]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/Groups/ProfiniteCharacters.lean
 [grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
@@ -99,7 +102,8 @@ instance (M : Type*) [AddCommGroup M] [Finite M] : Finite (CharacterModule M) :=
 
 /-- The additive homomorphisms {lean}`M →+ AddCircle (1 : ℚ)` of a finite abelian group form a
 finite type. This is the previous instance, read through the definitional equality
-`CharacterModule M = M →+ AddCircle (1 : ℚ)`, for maps stated with the unfolded type. -/
+{lean}`∀ (M : Type) [AddCommGroup M], CharacterModule M = (M →+ AddCircle (1 : ℚ))`, for maps stated
+with the unfolded type. -/
 instance (M : Type*) [AddCommGroup M] [Finite M] : Finite (M →+ AddCircle (1 : ℚ)) :=
   inferInstanceAs (Finite (CharacterModule M))
 

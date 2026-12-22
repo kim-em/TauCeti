@@ -7,39 +7,47 @@ module
 
 public import TauCeti.Algebra.Module.ZLattice.Family.LinearEquivProd
 public import TauCeti.Analysis.Normed.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The global trivialization of a continuous family of tori
 
-Let `P : Y → (Λ →ₗ[ℤ] E)` be a continuous family of full lattices in a finite-dimensional real
-normed space `E`, as in `TauCeti.Algebra.Module.ZLattice.Family.Basic`, and let `b` be a
-`ℤ`-basis of `Λ` indexed by `ι`. At each `y` the periods `P y (b i)` form a real basis of `E`
-(`TauCeti.periodBasis`), whose coordinate map `F_y⁻¹ : E ≃ ℝ^ι` carries the lattice
-`LinearMap.range (P y)` onto the standard lattice `ℤ^ι = span ℤ (range (Pi.basisFun ℝ ι))`.
-Both `F_y` and `F_y⁻¹` depend continuously on `y` in the operator norm, as does any family of
-bases whose vectors depend continuously on the parameter
-(`Module.Basis.continuous_equivFunL_of_continuous`).
+Let $`P` from $`Y` to the $`\mathbb{Z}`-linear maps from $`\Lambda` to $`E` be a continuous family
+of full lattices in a finite-dimensional real normed space $`E`, as in
+{module}`TauCeti.Algebra.Module.ZLattice.Family.Basic`, and let $`b` be a $`\mathbb{Z}`-basis of
+$`\Lambda` indexed by $`\iota`. At each $`y` the periods $`P(y)(b(i))` form a real basis of $`E`
+({name}`TauCeti.periodBasis`), whose coordinate map $`F_y^{-1} : E \simeq \mathbb{R}^{\iota}`
+carries the lattice {name}`LinearMap.range` of $`P(y)` onto the standard lattice
+$`\mathbb{Z}^{\iota}`, the $`\mathbb{Z}`-span of the range of the standard basis {name}`Pi.basisFun`
+of $`\mathbb{R}^{\iota}`. Both $`F_y` and $`F_y^{-1}` depend continuously on $`y` in the operator
+norm, as does any family of bases whose vectors depend continuously on the parameter
+({name}`Module.Basis.continuous_equivFunL_of_continuous`).
 
-Consequently `[y, v] ↦ (y, [F_y⁻¹ v])` descends to a homeomorphism
-`(Y × E)/Λ ≃ₜ Y × ℝ^ι/ℤ^ι` over `Y` (`TauCeti.torusFamilyHomeomorphProd`), from the orbit space of
-the period translation action to the product of the parameter space with one fixed torus, the
-quotient `(ι → ℝ) ⧸ span ℤ (range (Pi.basisFun ℝ ι))`. This is the global trivialization of the
-family. The
-trivialization is real-linear on fibres, not complex-linear: when `E` is a complex vector space
-the complex structure of the fibre `E ⧸ LinearMap.range (P y)` varies with `y`, and a family whose
-period ratio varies is not holomorphically a product.
+Consequently $`[y, v] \mapsto (y, [F_y^{-1} v])` descends to a homeomorphism
+$`(Y \times E)/\Lambda \simeq_{t} Y \times \mathbb{R}^{\iota}/\mathbb{Z}^{\iota}` over $`Y`
+({forward}`TauCeti.torusFamilyHomeomorphProd`), from the orbit space of the period translation
+action to the product of the parameter space with one fixed torus, the quotient
+$`(\iota \to \mathbb{R})` modulo the $`\mathbb{Z}`-span of the range of {name}`Pi.basisFun`. This is
+the global trivialization of the family. The trivialization is real-linear on fibres, not
+complex-linear: when $`E` is a complex vector space the complex structure of the fibre
+$`E / \operatorname{range}(P(y))` varies with $`y`, and a family whose period ratio varies is not
+holomorphically a product.
 
 ## Main results
 
-* `TauCeti.periodBasis_equivFun_mem_span_iff`: the coordinates of `v` in the period basis at `y` are
-  integers exactly when `v` is a period at `y`.
-* `TauCeti.continuous_periodBasis_equivFunL_symm`, `TauCeti.continuous_periodBasis_equivFunL`:
-  the frame `F_y` and its inverse depend continuously on `y`.
-* `TauCeti.torusFamilyHomeomorphProd`: the homeomorphism `(Y × E)/Λ ≃ₜ Y × ℝ^ι/ℤ^ι` over `Y`.
+* {forward}`TauCeti.periodBasis_equivFun_mem_span_iff`: the coordinates of $`v` in the period basis
+  at $`y` are integers exactly when $`v` is a period at $`y`.
+* {forward}`TauCeti.continuous_periodBasis_equivFunL_symm`,
+  {forward}`TauCeti.continuous_periodBasis_equivFunL`: the frame $`F_y` and its inverse depend
+  continuously on $`y`.
+* {forward}`TauCeti.torusFamilyHomeomorphProd`: the homeomorphism
+  $`(Y \times E)/\Lambda \simeq_{t} Y \times \mathbb{R}^{\iota}/\mathbb{Z}^{\iota}` over $`Y`.
 
 ## References
 
-* Christina Birkenhake and Herbert Lange, *Complex Abelian Varieties*, second edition,
+* Christina Birkenhake and Herbert Lange, _Complex Abelian Varieties_, second edition,
   Grundlehren der mathematischen Wissenschaften 302, Springer, 2004, Chapter 8 (families of
   complex tori given by period matrices).
 -/
@@ -56,8 +64,9 @@ variable {Y : Type*} {Λ : Type*} [AddCommGroup Λ]
   [∀ y, IsZLattice ℝ (LinearMap.range (P y))]
   {ι : Type*} [Finite ι] (b : Basis ι ℤ Λ) (hinj : ∀ y, Injective (P y))
 
-/-- **Integral coordinates detect periods.** The coordinates of `v` in the period basis at `y`
-lie in the standard lattice `ℤ^ι` exactly when `v` is a period at `y`. -/
+/-- *Integral coordinates detect periods.* The coordinates of {lean}`v` in the period basis at
+{lean}`y` lie in the standard lattice $`\mathbb{Z}^{\iota}` exactly when {lean}`v` is a period at
+{lean}`y`. -/
 theorem periodBasis_equivFun_mem_span_iff (y : Y) (v : E) :
     (periodBasis P b hinj y).equivFun v ∈ span ℤ (range (Pi.basisFun ℝ ι)) ↔
       v ∈ LinearMap.range (P y) := by
@@ -78,24 +87,26 @@ theorem map_range_periodBasis_equivFun (y : Y) :
 
 variable [TopologicalSpace Y]
 
-/-- **Continuity of the period frame.** The real linear isomorphism `F_y : ℝ^ι → E`,
-`x ↦ ∑ i, x i • P y (b i)`, depends continuously on `y` in the operator norm. -/
+/-- *Continuity of the period frame.* The real linear isomorphism $`F_y : \mathbb{R}^{\iota} \to E`,
+$`x \mapsto \sum_i x(i) \cdot P(y)(b(i))`, depends continuously on $`y` in the operator norm. -/
 theorem continuous_periodBasis_equivFunL_symm (hcont : ∀ l, Continuous fun y ↦ P y l) :
     Continuous fun y ↦ ((periodBasis P b hinj y).equivFunL.symm : (ι → ℝ) →L[ℝ] E) :=
   Basis.continuous_equivFunL_symm_of_continuous fun i ↦ by simpa using hcont (b i)
 
-/-- **Continuity of the inverse period frame.** The coordinate map `F_y⁻¹ : E → ℝ^ι` of the period
-basis depends continuously on `y` in the operator norm. -/
+/-- *Continuity of the inverse period frame.* The coordinate map
+$`F_y^{-1} : E \to \mathbb{R}^{\iota}` of the period basis depends continuously on $`y` in the
+operator norm. -/
 theorem continuous_periodBasis_equivFunL (hcont : ∀ l, Continuous fun y ↦ P y l) :
     Continuous fun y ↦ ((periodBasis P b hinj y).equivFunL : E →L[ℝ] ι → ℝ) :=
   Basis.continuous_equivFunL_of_continuous fun i ↦ by simpa using hcont (b i)
 
-/-- **The global trivialization** of a continuous family of full lattices. For a `ℤ`-basis `b`
-of `Λ` indexed by `ι`, the map `[y, v] ↦ (y, [F_y⁻¹ v])`, with `F_y⁻¹` the coordinate map of the
-period basis at `y`, is a homeomorphism from the orbit space of the period translation action to
-the product of `Y` with the fixed torus `ℝ^ι/ℤ^ι`. It lies over `Y`
-(`TauCeti.fst_torusFamilyHomeomorphProd`), and on each fibre it is induced by the real linear
-isomorphism `F_y⁻¹`. -/
+/-- *The global trivialization* of a continuous family of full lattices. For a $`\mathbb{Z}`-basis
+{lean}`b` of {lean}`Λ` indexed by {lean}`ι`, the map $`[y, v] \mapsto (y, [F_y^{-1} v])`, with
+$`F_y^{-1}` the coordinate map of the period basis at $`y`, is a homeomorphism from the orbit space
+of the period translation action to the product of {lean}`Y` with the fixed torus
+$`\mathbb{R}^{\iota}/\mathbb{Z}^{\iota}`. It lies over {lean}`Y`
+({forward}`TauCeti.fst_torusFamilyHomeomorphProd`), and on each fibre it is induced by the real
+linear isomorphism $`F_y^{-1}`. -/
 noncomputable def torusFamilyHomeomorphProd (hcont : ∀ l, Continuous fun y ↦ P y l) :
     letI := periodAddAction P
     AddAction.orbitRel.Quotient Λ (Y × E) ≃ₜ
@@ -143,8 +154,8 @@ noncomputable def torusFamilyHomeomorphProd (hcont : ∀ l, Continuous fun y ↦
 
 variable (hcont : ∀ l, Continuous fun y ↦ P y l)
 
-/-- The homeomorphism sends the class of `(y, v)` to `y` and the class of the period coordinates
-of `v` at `y`. -/
+/-- The homeomorphism sends the class of $`(y, v)` to $`y` and the class of the period coordinates
+of $`v` at $`y`. -/
 @[simp] theorem torusFamilyHomeomorphProd_mk (p : Y × E) :
     letI := periodAddAction P
     torusFamilyHomeomorphProd P b hinj hcont (Quotient.mk _ p) =
@@ -153,8 +164,8 @@ of `v` at `y`. -/
   rcases p with ⟨y, v⟩
   simp [torusFamilyHomeomorphProd]
 
-/-- The inverse homeomorphism sends `y` and the class of `x` to the class of
-`(y, ∑ i, x i • P y (b i))`. -/
+/-- The inverse homeomorphism sends {lean}`y` and the class of {lean}`x` to the class of
+$`(y, \sum_i x(i) \cdot P(y)(b(i)))`. -/
 @[simp] theorem torusFamilyHomeomorphProd_symm_mk (y : Y) (x : ι → ℝ) :
     letI := periodAddAction P
     (torusFamilyHomeomorphProd P b hinj hcont).symm (y, Submodule.Quotient.mk x) =

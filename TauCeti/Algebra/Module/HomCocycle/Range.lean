@@ -8,15 +8,18 @@ module
 public import TauCeti.Algebra.Module.HomCocycle.Basic
 public import Mathlib.LinearAlgebra.Isomorphisms
 
+set_option doc.verso true
+
 /-!
 # Descending Hom cocycles to the image
 
-A map vanishing on the kernel of `f : P₁ → P₀` descends uniquely to `range f`.
+A map vanishing on the kernel of $`f : P_1 \to P_0` descends uniquely to $`\operatorname{range}(f)`.
 This identifies Hom cocycles modulo coboundaries with the cokernel of restriction
-`Hom(P₀,N) → Hom(range f,N)`. In a projective presentation this is the syzygy
-model of `Ext¹`, including presentations whose leftmost arrow is not injective.
+$`\operatorname{Hom}(P_0, N) \to \operatorname{Hom}(\operatorname{range}(f), N)`. In a projective
+presentation this is the syzygy model of $`\operatorname{Ext}^1`, including presentations whose
+leftmost arrow is not injective.
 
-The descent uses Mathlib's `LinearMap.liftOfSurjective`. No exactness,
+The descent uses Mathlib's {name}`LinearMap.liftOfSurjective`. No exactness,
 projectivity or finiteness assumption is needed.
 -/
 
@@ -28,8 +31,8 @@ variable {k A P₀ P₁ N : Type*} [CommRing k] [Ring A] [Algebra k A]
   [AddCommGroup P₀] [Module A P₀] [AddCommGroup P₁] [Module A P₁]
   [AddCommGroup N] [Module A N] [Module k N] [IsScalarTower k A N]
 
-/-- Precomposition with the surjection onto `range f` identifies maps on the image
-with maps vanishing on `ker f`. -/
+/-- Precomposition with the surjection onto {lean}`range f` identifies maps on the image
+with maps vanishing on {lean}`ker f`. -/
 noncomputable def rangeHomEquivCocycles (f : P₁ →ₗ[A] P₀) :
     (range f →ₗ[A] N) ≃ₗ[k] ker ((ker f).subtype.lcomp k N) := by
   let F : (range f →ₗ[A] N) →ₗ[k] ker ((ker f).subtype.lcomp k N) :=
@@ -62,7 +65,7 @@ theorem rangeHomEquivCocycles_apply_val (f : P₁ →ₗ[A] P₀) (h : range f �
     (rangeHomEquivCocycles (k := k) f h).val = h.comp f.rangeRestrict :=
   (rfl)
 
-/-- Descent evaluates at `f x` by evaluating the original cocycle at `x`. -/
+/-- Descent evaluates at {lean}`f x` by evaluating the original cocycle at {lean}`x`. -/
 @[simp]
 theorem rangeHomEquivCocycles_symm_apply_rangeRestrict (f : P₁ →ₗ[A] P₀)
     (h : ker ((ker f).subtype.lcomp k N)) (x : P₁) :

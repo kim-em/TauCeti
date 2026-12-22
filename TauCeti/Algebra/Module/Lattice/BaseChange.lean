@@ -8,19 +8,22 @@ module
 public import Mathlib.RingTheory.TensorProduct.IsBaseChangeFree
 public import TauCeti.Algebra.Module.Lattice
 import TauCeti.RingTheory.TensorProduct.IsBaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending full lattices along a change of coefficients
 
-Let `f : V →ₗ[K] W` exhibit `W` as the scalar extension of `V` from `K` to `F`.
-Given coefficient rings `R → S` acting compatibly on these modules, the extended
-lattice of `L` is the `S`-span of `f '' L` in `W`. When `F` is the total ring of fractions of
-`S`, this construction takes full lattices to full lattices. In particular the `S`-span of a full
-`R`-lattice in `V` is a full `S`-lattice when `K` is also the total ring of fractions of `S`
-(`Submodule.isFullLattice_span_of_isFractionRing`).
+Let a $`K`-linear map $`f` from $`V` to $`W` exhibit $`W` as the scalar extension of $`V` from $`K`
+to $`F`. Given coefficient rings $`R \to S` acting compatibly on these modules, the extended lattice
+of $`L` is the $`S`-span of $`f '' L` in $`W`. When $`F` is the total ring of fractions of $`S`,
+this construction takes full lattices to full lattices. In particular the $`S`-span of a full
+$`R`-lattice in $`V` is a full $`S`-lattice when $`K` is also the total ring of fractions of $`S`
+({forward}`Submodule.isFullLattice_span_of_isFractionRing`).
 
-An integral basis of `L` gives a basis of the extended lattice whose vectors are
-the images under `f` of the original basis vectors. This lets one compute with
+An integral basis of $`L` gives a basis of the extended lattice whose vectors are
+the images under $`f` of the original basis vectors. This lets one compute with
 several lattices after extending their common ambient space.
 -/
 
@@ -82,8 +85,8 @@ theorem IsBaseChange.isFullLattice_span_image (hf : IsBaseChange F f)
   rw [← span_span_of_tower K, span_image, h, Submodule.map_top]
   exact hf.span_range_eq_top
 
-/-- The `S`-span of a full `R`-lattice is a full `S`-lattice, when `K` is also the total ring of
-fractions of `S`. -/
+/-- The {lean}`S`-span of a full {lean}`R`-lattice is a full {lean}`S`-lattice, when {lean}`K` is
+also the total ring of fractions of {lean}`S`. -/
 instance Submodule.isFullLattice_span_of_isFractionRing [Module S V] [Algebra S K]
     [IsScalarTower S K V] [IsScalarTower R S V] [IsFractionRing S K] (L : Submodule R V)
     [L.IsFullLattice K] : (span S (L : Set V)).IsFullLattice K := by

@@ -7,36 +7,39 @@ module
 
 public import Mathlib.Algebra.Module.LocalizedModule.Basic
 public import Mathlib.Algebra.Module.LocalizedModule.IsLocalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localizing a localization map
 
-Let `f : M → M'` and `f₂ : N → N'` be localizations at a submonoid `S`. If a scalar `r` acts
-invertibly on `M`, it acts invertibly on `M'`, because the action of `r` on `M'` is the map
-induced by the action of `r` on `M`. Consequently, if `g : M → N` is a localization at a second
-submonoid `T`, then so is the induced map `M' → N'`: localizations at `S` and at `T` commute. For
-the module of sections of a quasi-coherent sheaf this says that restricting from `D(s)` to
-`D(s t)` is a localization away from `t`.
+Let $`f : M \to M'` and $`f_2 : N \to N'` be localizations at a submonoid $`S`. If a scalar $`r`
+acts invertibly on $`M`, it acts invertibly on $`M'`, because the action of $`r` on $`M'` is the map
+induced by the action of $`r` on $`M`. Consequently, if $`g : M \to N` is a localization at a second
+submonoid $`T`, then so is the induced map $`M' \to N'`: localizations at $`S` and at $`T` commute.
+For the module of sections of a quasi-coherent sheaf this says that restricting from $`D(s)` to
+$`D(s t)` is a localization away from $`t`.
 
-Injectivity and surjectivity of a map `g : M → N` can partly be read off from its localization
-`M' → N'`: when `S` acts regularly on `M`, `g` is injective if its localization is, and the
-cokernel of `g` is `S`-torsion when the localization is surjective.
+Injectivity and surjectivity of a map $`g : M \to N` can partly be read off from its localization
+$`M' \to N'`: when $`S` acts regularly on $`M`, $`g` is injective if its localization is, and the
+cokernel of $`g` is $`S`-torsion when the localization is surjective.
 
 ## Main statements
 
-* `IsLocalizedModule.isUnit_algebraMap_of_isUnit`: invertible scalars stay invertible on a
+* {forward}`IsLocalizedModule.isUnit_algebraMap_of_isUnit`: invertible scalars stay invertible on a
   localization.
-* `IsLocalizedModule.isLocalizedModule_map`: the map induced on localizations at `S` by a
-  localization at `T` is a localization at `T`.
-* `IsLocalizedModule.injective_of_map_injective`: a map out of a module on which `S` acts
+* {forward}`IsLocalizedModule.isLocalizedModule_map`: the map induced on localizations at $`S` by a
+  localization at $`T` is a localization at $`T`.
+* {forward}`IsLocalizedModule.injective_of_map_injective`: a map out of a module on which $`S` acts
   regularly is injective if its localization is.
-* `IsLocalizedModule.exists_smul_mem_range_of_map_surjective`: a map whose localization is
-  surjective has `S`-torsion cokernel.
-* `IsLocalizedModule.iff_of_bijective_semilinearMap`: a linear map identified, along a ring
-  homomorphism `σ : R →+* A`, with an `A`-linear map is a localization at `S` exactly when the
-  `A`-linear map is a localization at the image of `S`.
-* `IsLocalizedModule.liftOfLE_comp_map`, `IsLocalizedModule.liftOfLE_map_apply`: naturality of
-  `IsLocalizedModule.liftOfLE` with respect to `IsLocalizedModule.map`.
+* {forward}`IsLocalizedModule.exists_smul_mem_range_of_map_surjective`: a map whose localization is
+  surjective has $`S`-torsion cokernel.
+* {forward}`IsLocalizedModule.iff_of_bijective_semilinearMap`: a linear map identified, along a ring
+  homomorphism $`\sigma` from $`R` to $`A`, with an $`A`-linear map is a localization at $`S`
+  exactly when the $`A`-linear map is a localization at the image of $`S`.
+* {forward}`IsLocalizedModule.liftOfLE_comp_map`, {forward}`IsLocalizedModule.liftOfLE_map_apply`:
+  naturality of {name}`IsLocalizedModule.liftOfLE` with respect to {name}`IsLocalizedModule.map`.
 -/
 
 public section
@@ -74,8 +77,9 @@ theorem isUnit_algebraMap_of_isUnit {r : R} (h : IsUnit (algebraMap R (Module.En
   rw [e]
   exact ⟨map_injective S f f _ h.1, map_surjective S f f _ h.2⟩
 
-/-- Localizations at two submonoids commute: if `g : M → N` is a localization at `T`, then the
-map induced by `g` between localizations at `S` is again a localization at `T`. -/
+/-- Localizations at two submonoids commute: if $`g : M \to N` is a localization at {lean}`T`, then
+the map induced by {lean}`g` between localizations at {lean}`S` is again a localization at
+{lean}`T`. -/
 theorem isLocalizedModule_map (f₂ : N →ₗ[R] N') [IsLocalizedModule S f₂] (g : M →ₗ[R] N)
     [IsLocalizedModule T g] : IsLocalizedModule T (map S f f₂ g) where
   map_units t := isUnit_algebraMap_of_isUnit S f₂ (IsLocalizedModule.map_units g t)
@@ -96,16 +100,17 @@ theorem isLocalizedModule_map (f₂ : N →ₗ[R] N') [IsLocalizedModule S f₂]
 
 variable (f₂ : N →ₗ[R] N') [IsLocalizedModule S f₂] {g : M →ₗ[R] N}
 
-/-- If every element of `S` is regular on `M` and the localization of `g : M → N` at `S` is
-injective, then `g` is injective. -/
+/-- If every element of {lean}`S` is regular on {lean}`M` and the localization of $`g : M \to N` at
+{lean}`S` is injective, then {lean}`g` is injective. -/
 theorem injective_of_map_injective (hS : ∀ s : S, IsSMulRegular M (s : R))
     (h : Function.Injective (map S f f₂ g)) : Function.Injective g := by
   refine Function.Injective.of_comp (f := f₂) ?_
   rw [← LinearMap.coe_comp, ← map_comp S f f₂ g, LinearMap.coe_comp]
   exact h.comp ((injective_iff_isRegular S f).mpr hS)
 
-/-- If the localization of `g : M → N` at `S` is surjective, then the cokernel of `g` is
-`S`-torsion: some element of `S` carries each `y : N` into the range of `g`. -/
+/-- If the localization of $`g : M \to N` at {lean}`S` is surjective, then the cokernel of {lean}`g`
+is {lean}`S`-torsion: some element of {lean}`S` carries each $`y : N` into the range of {lean}`g`.
+-/
 theorem exists_smul_mem_range_of_map_surjective (h : Function.Surjective (map S f f₂ g))
     (y : N) : ∃ s : S, s • y ∈ LinearMap.range g := by
   obtain ⟨p, hp⟩ := h (f₂ y)
@@ -116,10 +121,11 @@ theorem exists_smul_mem_range_of_map_surjective (h : Function.Surjective (map S 
 
 end Map
 
-/-- **Localizations transported along semilinear bijections.** Let `σ : R →+* A` be a ring
-homomorphism, `f : M →ₗ[R] N` an `R`-linear map and `f' : M' →ₗ[A] N'` an `A`-linear map. If `f`
-corresponds to `f'` under `σ`-semilinear bijections `M → M'` and `N → N'`, then `f` is a
-localization at `S` if and only if `f'` is a localization at the image `S.map σ`. -/
+/-- *Localizations transported along semilinear bijections.* Let {lean}`σ : R →+* A` be a ring
+homomorphism, {lean}`f : M →ₗ[R] N` an {lean}`R`-linear map and {lean}`f' : M' →ₗ[A] N'` an
+{lean}`A`-linear map. If {lean}`f` corresponds to {lean}`f'` under {lean}`σ`-semilinear bijections
+$`M \to M'` and $`N \to N'`, then {lean}`f` is a localization at {lean}`S` if and only if {lean}`f'`
+is a localization at the image {lean}`S.map σ`. -/
 theorem iff_of_bijective_semilinearMap {A : Type*} [CommSemiring A] {σ : R →+* A}
     {M N M' N' : Type*} [AddCommMonoid M] [AddCommMonoid N] [AddCommMonoid M'] [AddCommMonoid N']
     [Module R M] [Module R N] [Module A M'] [Module A N'] (f : M →ₗ[R] N) (f' : M' →ₗ[A] N')
@@ -154,8 +160,9 @@ variable {R : Type*} [CommSemiring R] (S₁ S₂ : Submonoid R) (h : S₁ ≤ S�
   [IsLocalizedModule S₁ f₁] [IsLocalizedModule S₂ f₂]
   [IsLocalizedModule S₁ g₁] [IsLocalizedModule S₂ g₂]
 
-/-- `IsLocalizedModule.liftOfLE` is natural with respect to `IsLocalizedModule.map`:
-passing along an inclusion of submonoids `S₁ ≤ S₂` commutes with the localized map of `u`. -/
+/-- {name}`IsLocalizedModule.liftOfLE` is natural with respect to {name}`IsLocalizedModule.map`:
+passing along an inclusion of submonoids $`S_1 \le S_2` commutes with the localized map of
+{lean}`u`. -/
 theorem liftOfLE_comp_map (u : M →ₗ[R] N) :
     liftOfLE S₁ S₂ h g₁ g₂ ∘ₗ map S₁ f₁ g₁ u =
       map S₂ f₂ g₂ u ∘ₗ liftOfLE S₁ S₂ h f₁ f₂ := by
@@ -163,8 +170,8 @@ theorem liftOfLE_comp_map (u : M →ₗ[R] N) :
   ext m
   simp
 
-/-- Pointwise naturality of `IsLocalizedModule.liftOfLE` with respect to
-`IsLocalizedModule.map`. -/
+/-- Pointwise naturality of {name}`IsLocalizedModule.liftOfLE` with respect to
+{name}`IsLocalizedModule.map`. -/
 theorem liftOfLE_map_apply (u : M →ₗ[R] N) (x : M₁) :
     liftOfLE S₁ S₂ h g₁ g₂ (map S₁ f₁ g₁ u x) =
       map S₂ f₂ g₂ u (liftOfLE S₁ S₂ h f₁ f₂ x) :=

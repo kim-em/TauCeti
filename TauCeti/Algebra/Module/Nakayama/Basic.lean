@@ -10,27 +10,33 @@ public import Mathlib.Algebra.Algebra.Basic
 public import TauCeti.LinearAlgebra.Dual.FiniteProjective
 public import TauCeti.Algebra.Module.Dual.ProjectiveInjective
 import TauCeti.Algebra.Module.Injective.DivisionRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nakayama modules
 
-The Nakayama construction sends a left `A`-module `P` to
-`ν(P) = Hom_k(Hom_A(P, A), k)`. Both dualizations reverse arrows, so `ν` is covariant.
-The left action is `(a • φ)(ψ) = φ(ψ · a)`, where the inner dual is a right `A`-module.
-Finite projective modules go to injective modules when `k` is a field.
+The Nakayama construction sends a left $`A`-module $`P` to
+$`\nu(P) = \operatorname{Hom}_k(\operatorname{Hom}_A(P, A), k)`. Both dualizations reverse arrows,
+so $`\nu` is covariant. The left action is $`(a \cdot \varphi)(\psi) = \varphi(\psi \cdot a)`, where
+the inner dual is a right $`A`-module. Finite projective modules go to injective modules when $`k`
+is a field.
 
-These modules are the injective terms obtained by dualizing a projective presentation when
-computing the Auslander–Reiten translate. The type synonym keeps the domain action separate
-from Mathlib's codomain action on linear maps. `NakayamaModule.equivDual` identifies the
-underlying scalar module with the double dual, and `LinearMap.nakayamaMap` computes its maps.
+These modules are the injective terms obtained by dualizing a projective presentation when computing
+the Auslander–Reiten translate. The type synonym keeps the domain action separate from Mathlib's
+codomain action on linear maps.
+{forward (full := TauCeti.NakayamaModule.equivDual)}`NakayamaModule.equivDual` identifies the
+underlying scalar module with the double dual, and {forward}`LinearMap.nakayamaMap` computes its
+maps.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Section IV.1.
 
-The action uses `TauCeti.linearMapRightAction`; injectivity uses the opposite dual of a finite
-projective module and `LinearEquiv.moduleInjective_of_dual_projective`.
+The action uses {name}`TauCeti.linearMapRightAction`; injectivity uses the opposite dual of a finite
+projective module and {name}`LinearEquiv.moduleInjective_of_dual_projective`.
 -/
 
 public section
@@ -42,8 +48,8 @@ universe u v w z t
 variable (k : Type u) (A : Type v) (P : Type w)
   [CommSemiring k] [Semiring A] [Algebra k A] [AddCommMonoid P] [Module A P]
 
-/-- The Nakayama module `ν(P) = D Hom_A(P, A)`, with the left action dual to the right
-action on `Hom_A(P, A)`. -/
+/-- The Nakayama module $`\nu(P) = D \operatorname{Hom}_A(P, A)`, with the left action dual to the
+right action on $`\operatorname{Hom}_A(P, A)`. -/
 -- The module compiler needs the synonym exposed to compile its inherited operations.
 -- A `def`, rather than an `abbrev`, keeps instance search from identifying the two actions.
 @[expose] def NakayamaModule := Module.Dual k (Module.Dual A P)
@@ -61,7 +67,7 @@ instance : Module k (NakayamaModule k A P) :=
 instance : Module A (NakayamaModule k A P) :=
   Module.compHom (Module.Dual k (Module.Dual A P)) (linearMapRightAction k (Module.Dual A P) k)
 
-/-- The underlying scalar module of `ν(P)` is the scalar dual of its algebra-valued dual. -/
+/-- The underlying scalar module of $`\nu(P)` is the scalar dual of its algebra-valued dual. -/
 def equivDual : NakayamaModule k A P ≃ₗ[k] Module.Dual k (Module.Dual A P) :=
   LinearEquiv.refl k _
 

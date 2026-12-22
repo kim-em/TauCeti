@@ -10,58 +10,68 @@ public import Mathlib.Algebra.Module.Injective
 public import Mathlib.Algebra.Module.ZMod
 public import Mathlib.Data.ZMod.QuotientRing
 public import TauCeti.Algebra.Module.Injective.PrincipalIdealRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `ℤ/nℤ` is an injective module over itself
+# $`\mathbb{Z}/n\mathbb{Z}` is an injective module over itself
 
-For `n ≠ 0` the ring `ℤ/nℤ` is self-injective: every `ℤ/nℤ`-linear map from an ideal of `ℤ/nℤ`
-to `ℤ/nℤ` extends to the whole ring, which is Baer's criterion (`Module.Baer`) for the module
-`ℤ/nℤ` over itself. Consequently `Hom(-, ℤ/nℤ)` is exact on the abelian groups killed by `n`, which
-is what makes the dual `M ↦ Hom(M, ℤ/nℤ)` of a finite abelian group of exponent dividing `n` behave
-like the dual of a vector space; the duality statements for the finite `ℤ/pⁱ[G]`-modules of a
-profinite group rest on this.
+For $`n \ne 0` the ring $`\mathbb{Z}/n\mathbb{Z}` is self-injective: every
+$`\mathbb{Z}/n\mathbb{Z}`-linear map from an ideal of $`\mathbb{Z}/n\mathbb{Z}` to
+$`\mathbb{Z}/n\mathbb{Z}` extends to the whole ring, which is Baer's criterion ({name}`Module.Baer`)
+for the module $`\mathbb{Z}/n\mathbb{Z}` over itself. Consequently
+$`\operatorname{Hom}(-, \mathbb{Z}/n\mathbb{Z})` is exact on the abelian groups killed by $`n`,
+which is what makes the dual $`M \mapsto \operatorname{Hom}(M, \mathbb{Z}/n\mathbb{Z})` of a finite
+abelian group of exponent dividing $`n` behave like the dual of a vector space; the duality
+statements for the finite $`\mathbb{Z}/p^i[G]`-modules of a profinite group rest on this.
 
-The ring `ℤ/nℤ` is the quotient of the principal ideal domain `ℤ` by the nonzero ideal `(n)`
-(`Int.quotientSpanNatEquivZMod`), so this is the special case `Module.Injective.quotient_self` of
-the self-injectivity of a principal ideal domain modulo a nonzero ideal, transported along that ring
-isomorphism by Mathlib's `Module.Injective.of_ringEquiv`. The hypothesis `n ≠ 0` is necessary: `ℤ`
-is not injective over itself, since the map `2ℤ → ℤ`, `2 ↦ 1`, does not extend.
+The ring $`\mathbb{Z}/n\mathbb{Z}` is the quotient of the principal ideal domain $`\mathbb{Z}` by
+the nonzero ideal $`(n)` ({name}`Int.quotientSpanNatEquivZMod`), so this is the special case
+{name}`Module.Injective.quotient_self` of the self-injectivity of a principal ideal domain modulo a
+nonzero ideal, transported along that ring isomorphism by Mathlib's
+{name}`Module.Injective.of_ringEquiv`. The hypothesis $`n \ne 0` is necessary: $`\mathbb{Z}` is not
+injective over itself, since the map $`2\mathbb{Z} \to \mathbb{Z}`, $`2 \mapsto 1`, does not extend.
 
 ## Main results
 
-* `Module.Baer.zmod_self`: `ℤ/nℤ` satisfies Baer's criterion over itself, for `n ≠ 0`.
-* `Module.Baer.of_addEquiv_zmod`: a `ℤ/nℤ`-module isomorphic to `ℤ/nℤ` as an additive group
-  satisfies Baer's criterion, for `n ≠ 0`.
-* `Module.Baer.exists_module_of_addEquiv_zmod`: an additive group isomorphic to `ℤ/nℤ` carries a
-  `ℤ/nℤ`-module structure satisfying Baer's criterion, for `n ≠ 0`.
+* {forward}`Module.Baer.zmod_self`: $`\mathbb{Z}/n\mathbb{Z}` satisfies Baer's criterion over
+  itself, for $`n \ne 0`.
+* {forward}`Module.Baer.of_addEquiv_zmod`: a $`\mathbb{Z}/n\mathbb{Z}`-module isomorphic to
+  $`\mathbb{Z}/n\mathbb{Z}` as an additive group satisfies Baer's criterion, for $`n \ne 0`.
+* {forward}`Module.Baer.exists_module_of_addEquiv_zmod`: an additive group isomorphic to
+  $`\mathbb{Z}/n\mathbb{Z}` carries a $`\mathbb{Z}/n\mathbb{Z}`-module structure satisfying Baer's
+  criterion, for $`n \ne 0`.
 -/
 
 public section
 
-/-- **`ℤ/nℤ` is self-injective**, in the form of Baer's criterion: for `n ≠ 0`, every
-`ZMod n`-linear map from an ideal of `ZMod n` to `ZMod n` extends to a linear map on `ZMod n`.
-By `Module.Baer.extension_property`, every `ZMod n`-linear map into `ZMod n` then extends along
-any injective linear map of `ZMod n`-modules. This is `Module.Injective.quotient_self` for
-`ℤ ⧸ (n)`, transported along `Int.quotientSpanNatEquivZMod`. -/
+/-- *$`\mathbb{Z}/n\mathbb{Z}` is self-injective*, in the form of Baer's criterion: for $`n \ne 0`,
+every {lean}`ZMod n`-linear map from an ideal of {lean}`ZMod n` to {lean}`ZMod n` extends to a
+linear map on {lean}`ZMod n`. By {name}`Module.Baer.extension_property`, every {lean}`ZMod n`-linear
+map into {lean}`ZMod n` then extends along any injective linear map of {lean}`ZMod n`-modules. This
+is {name}`Module.Injective.quotient_self` for $`\mathbb{Z} / (n)`, transported along
+{name}`Int.quotientSpanNatEquivZMod`. -/
 theorem Module.Baer.zmod_self (n : ℕ) [NeZero n] : Module.Baer (ZMod n) (ZMod n) :=
   have := Module.Injective.quotient_self (I := Ideal.span {(n : ℤ)}) <| by
     simpa only [ne_eq, Ideal.span_singleton_eq_bot, Nat.cast_eq_zero] using NeZero.ne n
   .of_injective <| .of_ringEquiv (Int.quotientSpanNatEquivZMod n)
     (Int.quotientSpanNatEquivZMod n).toSemilinearEquiv
 
-/-- **A `ℤ/nℤ`-module additively isomorphic to `ℤ/nℤ` is self-injective**: for `n ≠ 0`, a
-`ZMod n`-module `W` with an additive isomorphism `W ≃+ ZMod n` satisfies Baer's criterion over
-`ZMod n`. Every additive homomorphism of `ZMod n`-modules is linear, so the isomorphism transports
-`Module.Baer.zmod_self`. -/
+/-- *A $`\mathbb{Z}/n\mathbb{Z}`-module additively isomorphic to $`\mathbb{Z}/n\mathbb{Z}` is
+self-injective*: for $`n \ne 0`, a {lean}`ZMod n`-module {lean}`W` with an additive isomorphism
+{lean}`W ≃+ ZMod n` satisfies Baer's criterion over {lean}`ZMod n`. Every additive homomorphism of
+{lean}`ZMod n`-modules is linear, so the isomorphism transports {name}`Module.Baer.zmod_self`. -/
 theorem Module.Baer.of_addEquiv_zmod {n : ℕ} [NeZero n] {W : Type*} [AddCommGroup W]
     [Module (ZMod n) W] (e : W ≃+ ZMod n) : Module.Baer (ZMod n) W :=
   Module.Baer.of_equiv (e.symm.toLinearEquiv fun c x => ZMod.map_smul _ c x)
     (Module.Baer.zmod_self n)
 
-/-- **An additive group isomorphic to `ℤ/nℤ` is a self-injective `ℤ/nℤ`-module**: for `n ≠ 0`, an
-additive group `W` with `W ≃+ ZMod n` is killed by `n`, so it carries a `ZMod n`-module structure
-(`AddCommGroup.zmodModule`), and for it `W` satisfies Baer's criterion over `ZMod n`
-(`Module.Baer.of_addEquiv_zmod`). -/
+/-- *An additive group isomorphic to $`\mathbb{Z}/n\mathbb{Z}` is a self-injective
+$`\mathbb{Z}/n\mathbb{Z}`-module*: for $`n \ne 0`, an additive group {lean}`W` with
+{lean}`W ≃+ ZMod n` is killed by {lean}`n`, so it carries a {lean}`ZMod n`-module structure
+({name}`AddCommGroup.zmodModule`), and for it {lean}`W` satisfies Baer's criterion over
+{lean}`ZMod n` ({name}`Module.Baer.of_addEquiv_zmod`). -/
 theorem Module.Baer.exists_module_of_addEquiv_zmod {n : ℕ} [NeZero n] {W : Type*}
     [AddCommGroup W] (e : W ≃+ ZMod n) : ∃ _ : Module (ZMod n) W, Module.Baer (ZMod n) W :=
   let : Module (ZMod n) W := AddCommGroup.zmodModule fun x ↦ e.injective <| by

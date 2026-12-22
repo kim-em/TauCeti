@@ -9,21 +9,24 @@ public import Mathlib.Algebra.Module.LocalizedModule.Basic
 public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.RingTheory.Finiteness.Defs
 import Mathlib.Algebra.Module.FinitePresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The kernel of a localization map is the `S`-torsion
+# The kernel of a localization map is the $`S`-torsion
 
-The kernel of a localization map `f : M →ₗ[R] M'` at a submonoid `S` consists of the elements
-killed by some element of `S`: it is the `S`-torsion submodule of `M`. When the kernel is
-finitely generated, the product of the elements killing a finite generating set kills all of it,
-so a single `s ∈ S` kills the whole kernel.
+The kernel of an $`R`-linear localization map $`f \colon M \to M'` at a submonoid $`S` consists
+of the elements killed by some element of $`S`: it is the $`S`-torsion submodule of $`M`. When the
+kernel is finitely generated, the product of the elements killing a finite generating set kills
+all of it, so a single $`s \in S` kills the whole kernel.
 
 ## Main results
 
-* `IsLocalizedModule.ker_eq_torsion'`: the kernel of a localization map at `S` is the `S`-torsion
-  submodule.
-* `IsLocalizedModule.exists_mem_smul_eq_zero_of_mem_ker`: a single `s ∈ S` kills every element of
-  a finitely generated kernel of a localization map at `S`.
+* {forward}`IsLocalizedModule.ker_eq_torsion'`: the kernel of a localization map at $`S` is the
+  $`S`-torsion submodule.
+* {forward}`IsLocalizedModule.exists_mem_smul_eq_zero_of_mem_ker`: a single $`s \in S` kills every
+  element of a finitely generated kernel of a localization map at $`S`.
 -/
 
 public section
@@ -35,8 +38,8 @@ section CommSemiring
 variable {R M M' : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid M']
   [Module R M'] (S : Submonoid R) (f : M →ₗ[R] M') [IsLocalizedModule S f]
 
-/-- **The kernel of a localization map is the `S`-torsion.** The kernel of a localization map at `S`
-is the submodule of elements killed by some element of `S`. -/
+/-- *The kernel of a localization map is the {lean}`S`-torsion.* The kernel of a localization map at
+{lean}`S` is the submodule of elements killed by some element of {lean}`S`. -/
 theorem ker_eq_torsion' : LinearMap.ker f = Submodule.torsion' R M S := by
   ext m
   rw [IsLocalizedModule.mem_ker_iff S, Submodule.mem_torsion'_iff]
@@ -49,8 +52,9 @@ section CommRing
 variable {R M M' : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup M']
   [Module R M'] (S : Submonoid R) (f : M →ₗ[R] M') [IsLocalizedModule S f]
 
-/-- **The kernel of a localization map is killed by one scalar.** If `f` is a localization map at
-`S` with finitely generated kernel, a single `s ∈ S` kills every element of the kernel. -/
+/-- *The kernel of a localization map is killed by one scalar.* If {lean}`f` is a localization map
+at {lean}`S` with finitely generated kernel, a single $`s \in S` kills every element of the kernel.
+-/
 theorem exists_mem_smul_eq_zero_of_mem_ker [Module.Finite R (LinearMap.ker f)] :
     ∃ s ∈ S, ∀ m ∈ LinearMap.ker f, s • m = 0 := by
   obtain ⟨s, hs⟩ := Module.Finite.exists_smul_of_comp_eq_of_isLocalizedModule S f

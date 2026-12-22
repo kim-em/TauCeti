@@ -6,40 +6,45 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Module.PseudoCoherent.TwoOutOfThree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudocoherence along a pseudocoherent ring map
 
-Let `S` be a ring with an `R`-module structure compatible with its multiplication, for instance an
-`R`-algebra, and let `N` be an `S`-module, regarded also as an `R`-module by restriction of
-scalars. When `S` is pseudocoherent as an `R`-module, in particular finite over `R`, an `S`-module
-is pseudocoherent over `S` exactly when it is pseudocoherent over `R`, degree by degree. The
-typical case is a quotient `S = R ⧸ I` for which `R ⧸ I` is pseudocoherent over `R`, such as the
-quotient by a non-zero-divisor; then pseudocoherence of an `R ⧸ I`-module can be tested over `R`.
+Let $`S` be a ring with an $`R`-module structure compatible with its multiplication, for instance an
+$`R`-algebra, and let $`N` be an $`S`-module, regarded also as an $`R`-module by restriction of
+scalars. When $`S` is pseudocoherent as an $`R`-module, in particular finite over $`R`, an
+$`S`-module is pseudocoherent over $`S` exactly when it is pseudocoherent over $`R`, degree by
+degree. The typical case is a quotient $`S = R / I` for which $`R / I` is pseudocoherent over $`R`,
+such as the quotient by a non-zero-divisor; then pseudocoherence of an $`R / I`-module can be tested
+over $`R`.
 
-The two directions need different hypotheses on `S`. Pseudocoherence in degree `m` descends from
-`S` to `R` when `S` is `m`-pseudocoherent over `R`, and ascends from `R` to `S` already when `S` is
-`(m - 1)`-pseudocoherent over `R`; in degree `0` the ascent asks nothing of `S`.
+The two directions need different hypotheses on $`S`. Pseudocoherence in degree $`m` descends from
+$`S` to $`R` when $`S` is $`m`-pseudocoherent over $`R`, and ascends from $`R` to $`S` already when
+$`S` is $`(m - 1)`-pseudocoherent over $`R`; in degree $`0` the ascent asks nothing of $`S`.
 
-The hypotheses on `S` cannot be dropped in either direction. For a field `k` and
-`S = k[y₁, y₂, …]` acting on `N = k` through `yᵢ ↦ 0`, the module `N` is finitely presented over
-`k` but not over `S`. For `S = R ⧸ I` with `I` not finitely generated, `N = S` is free over `S` but
-not finitely presented over `R`.
+The hypotheses on $`S` cannot be dropped in either direction. For a field $`k` and
+$`S = k[y_1, y_2, \ldots]` acting on $`N = k` through $`y_i \mapsto 0`, the module $`N` is finitely
+presented over $`k` but not over $`S`. For $`S = R / I` with $`I` not finitely generated, $`N = S`
+is free over $`S` but not finitely presented over $`R`.
 
 ## Main results
 
-* `TauCeti.Huber.IsPseudoCoherentOver.trans`: an `m`-pseudocoherent `S`-module is
-  `m`-pseudocoherent over `R` when `S` is `m`-pseudocoherent over `R`.
-* `TauCeti.Huber.IsPseudoCoherentOver.of_restrictScalars`: an `S`-module that is
-  `m`-pseudocoherent over `R` is `m`-pseudocoherent over `S` when `S` is `(m - 1)`-pseudocoherent
-  over `R`.
-* `TauCeti.Huber.isPseudoCoherentOver_restrictScalars_iff`: when `S` is `m`-pseudocoherent over
-  `R`, an `S`-module is `m`-pseudocoherent over `R` exactly when it is `m`-pseudocoherent over `S`.
+* {forward}`TauCeti.Huber.IsPseudoCoherentOver.trans`: an $`m`-pseudocoherent $`S`-module is
+  $`m`-pseudocoherent over $`R` when $`S` is $`m`-pseudocoherent over $`R`.
+* {forward}`TauCeti.Huber.IsPseudoCoherentOver.of_restrictScalars`: an $`S`-module that is
+  $`m`-pseudocoherent over $`R` is $`m`-pseudocoherent over $`S` when $`S` is
+  $`(m - 1)`-pseudocoherent over $`R`.
+* {forward}`TauCeti.Huber.isPseudoCoherentOver_restrictScalars_iff`: when $`S` is
+  $`m`-pseudocoherent over $`R`, an $`S`-module is $`m`-pseudocoherent over $`R` exactly when it is
+  $`m`-pseudocoherent over $`S`.
 
 ## References
 
 * The Stacks Project, Lemma 15.66.11, Tag 064Z (with the index negated).
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory, II: Imperfect period rings*, §1.1,
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory, II: Imperfect period rings_, §1.1,
   Remark 1.1.13.
 -/
 
@@ -61,10 +66,11 @@ namespace IsPseudoCoherentOver
 two-out-of-three properties. The inductions run over modules in the universe of `S`, where the
 kernels of such surjections live. -/
 
-/-! ### From `S` to `R` -/
+/-! ### From $`S` to $`R` -/
 
-/-- Finite-degree descent for modules in the universe of `S`: if `S` is `n`-pseudocoherent over
-`R`, then every `n`-pseudocoherent `S`-module `K : Type u` is `n`-pseudocoherent over `R`. -/
+/-- Finite-degree descent for modules in the universe of {lean}`S`: if {lean}`S` is
+{lean}`n`-pseudocoherent over {lean}`R`, then every {lean}`n`-pseudocoherent {lean}`S`-module
+{lean}`K : Type u` is {lean}`n`-pseudocoherent over {lean}`R`. -/
 private theorem trans_nat : ∀ (n : ℕ) {K : Type u} [AddCommGroup K] [Module R K] [Module S K]
     [IsScalarTower R S K], IsPseudoCoherentOver R S n → IsPseudoCoherentOver S K n →
       IsPseudoCoherentOver R K n
@@ -81,9 +87,9 @@ private theorem trans_nat : ∀ (n : ℕ) {K : Type u} [AddCommGroup K] [Module 
       Subtype.val_injective (exact_subtype_ker_map π) hπ
       (fun _ ↦ by simpa using hK') (pi fun _ ↦ hS)
 
-/-- **Pseudocoherence descends along a pseudocoherent ring map.** If `S` is `m`-pseudocoherent as
-an `R`-module, then every `m`-pseudocoherent `S`-module is `m`-pseudocoherent over `R`
-(Stacks, Tag 064Z). -/
+/-- *Pseudocoherence descends along a pseudocoherent ring map.* If {lean}`S` is
+{lean}`m`-pseudocoherent as an {lean}`R`-module, then every {lean}`m`-pseudocoherent
+{lean}`S`-module is {lean}`m`-pseudocoherent over {lean}`R` (Stacks, Tag 064Z). -/
 theorem trans (hS : IsPseudoCoherentOver R S m) (h : IsPseudoCoherentOver S N m) :
     IsPseudoCoherentOver R N m := by
   -- Replace `N` by an equivalent quotient of `Sᵏ`, which lies in the universe of `S`.
@@ -97,11 +103,11 @@ theorem trans (hS : IsPseudoCoherentOver R S m) (h : IsPseudoCoherentOver S N m)
   | top => exact top_iff.mpr fun n ↦ hnat n (top_iff.mp hS n) (top_iff.mp h n)
   | coe n => exact hnat n hS h
 
-/-! ### From `R` to `S` -/
+/-! ### From $`R` to $`S` -/
 
-/-- Positive finite-degree ascent for modules in the universe of `S`: if `S` is `n`-pseudocoherent
-over `R`, then every `S`-module `K : Type u` that is `(n + 1)`-pseudocoherent over `R` is
-`(n + 1)`-pseudocoherent over `S`. -/
+/-- Positive finite-degree ascent for modules in the universe of {lean}`S`: if {lean}`S` is
+{lean}`n`-pseudocoherent over {lean}`R`, then every {lean}`S`-module {lean}`K : Type u` that is
+$`(n + 1)`-pseudocoherent over {lean}`R` is $`(n + 1)`-pseudocoherent over {lean}`S`. -/
 private theorem of_restrictScalars_nat : ∀ (n : ℕ) {K : Type u} [AddCommGroup K] [Module R K]
     [Module S K] [IsScalarTower R S K], IsPseudoCoherentOver R S n →
       IsPseudoCoherentOver R K (n + 1 : ℕ) → IsPseudoCoherentOver S K (n + 1 : ℕ)
@@ -122,10 +128,11 @@ private theorem of_restrictScalars_nat : ∀ (n : ℕ) {K : Type u} [AddCommGrou
       exact zero_iff.mpr (.of_restrictScalars_finite R S _)
     | succ n => exact of_restrictScalars_nat n (hS.mono (by simp)) hK
 
-/-- **Pseudocoherence ascends along a finite ring map.** If `S` is `(m - 1)`-pseudocoherent as an
-`R`-module (no condition when `m = 0`), then every `S`-module that is `m`-pseudocoherent over `R` is
-`m`-pseudocoherent over `S` (Stacks, Tag 064Z). In degree `1` this says that a module finitely
-presented over `R` is finitely presented over a finite `R`-algebra `S`. -/
+/-- *Pseudocoherence ascends along a finite ring map.* If {lean}`S` is $`(m - 1)`-pseudocoherent as
+an {lean}`R`-module (no condition when $`m = 0`), then every {lean}`S`-module that is
+{lean}`m`-pseudocoherent over {lean}`R` is {lean}`m`-pseudocoherent over {lean}`S` (Stacks, Tag
+064Z). In degree $`1` this says that a module finitely presented over {lean}`R` is finitely
+presented over a finite {lean}`R`-algebra {lean}`S`. -/
 theorem of_restrictScalars (hS : 0 < m → IsPseudoCoherentOver R S (m - 1))
     (h : IsPseudoCoherentOver R N m) : IsPseudoCoherentOver S N m := by
   have := h.finite
@@ -149,9 +156,9 @@ theorem of_restrictScalars (hS : 0 < m → IsPseudoCoherentOver R S (m - 1))
 
 end IsPseudoCoherentOver
 
-/-- **Pseudocoherence along a pseudocoherent ring map.** If `S` is `m`-pseudocoherent as an
-`R`-module, an `S`-module is `m`-pseudocoherent over `R` exactly when it is `m`-pseudocoherent
-over `S` (Stacks, Tag 064Z). -/
+/-- *Pseudocoherence along a pseudocoherent ring map.* If {lean}`S` is {lean}`m`-pseudocoherent as
+an {lean}`R`-module, an {lean}`S`-module is {lean}`m`-pseudocoherent over {lean}`R` exactly when it
+is {lean}`m`-pseudocoherent over {lean}`S` (Stacks, Tag 064Z). -/
 theorem isPseudoCoherentOver_restrictScalars_iff (hS : IsPseudoCoherentOver R S m) :
     IsPseudoCoherentOver R N m ↔ IsPseudoCoherentOver S N m :=
   ⟨.of_restrictScalars fun _ ↦ hS.mono tsub_le_self, hS.trans⟩

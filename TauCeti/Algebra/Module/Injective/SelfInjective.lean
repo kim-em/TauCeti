@@ -10,50 +10,55 @@ public import Mathlib.LinearAlgebra.Basis.VectorSpace
 public import Mathlib.LinearAlgebra.PerfectPairing.Basic
 public import Mathlib.RingTheory.Finiteness.Projective
 public import Mathlib.RingTheory.SimpleModule.InjectiveProjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Self-injective algebras
 
-A ring is **self-injective** when its regular left module is injective, `Module.Injective A A`.
-This file proves the criterion producing the examples which come from a Frobenius structure: an
-algebra over a field carrying an associative perfect bilinear form is self-injective.
+A ring is *self-injective* when its regular left module is injective, {name}`Module.Injective` for
+$`A` over $`A`. This file proves the criterion producing the examples which come from a Frobenius
+structure: an algebra over a field carrying an associative perfect bilinear form is self-injective.
 
-The form is a `k`-bilinear `B : A →ₗ[k] A →ₗ[k] k` which is *associative*,
-`B (x * y) z = B x (y * z)`, and *perfect* in the sense of `LinearMap.IsPerfPair`. Associativity
-already forces `B x y = B 1 (x * y)`, so the form is multiplication followed by the linear
-functional `B 1`, the Frobenius trace; perfectness is nondegeneracy in the strong form which also
-makes every functional on `A` of the shape `B · a`.
+The form is a $`k`-bilinear $`B`, a $`k`-linear map from $`A` to the $`k`-linear maps from $`A` to
+$`k`, which is _associative_, $`B(x \cdot y, z) = B(x, y \cdot z)`, and _perfect_ in the sense of
+{name}`LinearMap.IsPerfPair`. Associativity already forces $`B(x, y) = B(1, x \cdot y)`, so the form
+is multiplication followed by the linear functional $`B(1)`, the Frobenius trace; perfectness is
+nondegeneracy in the strong form which also makes every functional on $`A` of the shape
+$`B \cdot a`.
 
 Two general facts about retracts and idempotent corners are proved along the way. A retract of a
-Baer module is Baer (`Module.Baer.of_leftInverse`). Consequently the left ideal cut out by an
-idempotent is Baer over a self-injective ring (`Module.Baer.of_isIdempotentElem`): over a
-self-injective ring the principal projective modules are injective. More generally, every finitely
+Baer module is Baer ({forward}`Module.Baer.of_leftInverse`). Consequently the left ideal cut out by
+an idempotent is Baer over a self-injective ring ({forward}`Module.Baer.of_isIdempotentElem`): over
+a self-injective ring the principal projective modules are injective. More generally, every finitely
 generated projective module over a self-injective ring is injective
-(`Module.Injective.of_finite_projective`). The Baer facts are stated for
-`Module.Baer` because `Module.Baer.of_isIdempotentElem` is a statement about ideals and the
-conversion `Module.Baer.of_injective` from injective modules costs a smallness hypothesis on the
-ring.
+({forward}`Module.Injective.of_finite_projective`). The Baer facts are stated for
+{name}`Module.Baer` because {forward}`Module.Baer.of_isIdempotentElem` is a statement about ideals
+and the conversion {name}`Module.Baer.of_injective` from injective modules costs a smallness
+hypothesis on the ring.
 
 Over a self-injective commutative ring, every finitely generated ideal is its double
 annihilator, by the Ikeda--Nakayama criterion
-`TauCeti.exists_eq_sum_mul_of_forall_mul_eq_zero`.
+{forward}`TauCeti.exists_eq_sum_mul_of_forall_mul_eq_zero`.
 
 ## Main results
 
-* `Function.Bijective.moduleBaer_self` and `Function.Bijective.moduleInjective_self`: an algebra
-  over a field carrying an associative bilinear form whose flip is bijective is self-injective.
-* `TauCeti.moduleInjective_self_of_isSemisimpleRing`: a semisimple ring is self-injective.
-* `Module.Baer.of_leftInverse`: a retract of a Baer module is Baer.
-* `Module.Baer.of_isIdempotentElem`: over a self-injective ring, a left ideal consisting of the
-  elements fixed by right multiplication by an idempotent is Baer.
-* `Module.Injective.of_finite_projective`: every finitely generated projective module over a
-  self-injective ring is injective.
-* `Ideal.annihilator_annihilator_of_fg`: a finitely generated ideal of a self-injective
+* {forward}`Function.Bijective.moduleBaer_self` and
+  {forward}`Function.Bijective.moduleInjective_self`: an algebra over a field carrying an
+  associative bilinear form whose flip is bijective is self-injective.
+* {forward}`TauCeti.moduleInjective_self_of_isSemisimpleRing`: a semisimple ring is self-injective.
+* {forward}`Module.Baer.of_leftInverse`: a retract of a Baer module is Baer.
+* {forward}`Module.Baer.of_isIdempotentElem`: over a self-injective ring, a left ideal consisting of
+  the elements fixed by right multiplication by an idempotent is Baer.
+* {forward}`Module.Injective.of_finite_projective`: every finitely generated projective module over
+  a self-injective ring is injective.
+* {forward}`Ideal.annihilator_annihilator_of_fg`: a finitely generated ideal of a self-injective
   commutative ring equals its double annihilator.
 
 ## References
 
-See Curtis--Reiner, *Methods of representation theory* I, Section 9, and Lam, *Lectures on modules
+See Curtis--Reiner, _Methods of representation theory_ I, Section 9, and Lam, *Lectures on modules
 and rings*, Sections 3 and 16, for Frobenius algebras and self-injectivity, and Section 15
 for the double-annihilator argument in quasi-Frobenius theory.
 -/
@@ -71,9 +76,9 @@ section Retract
 variable {R : Type u} [Ring R] {Q : Type v} [AddCommGroup Q] [Module R Q]
   {M : Type w} [AddCommGroup M] [Module R M]
 
-/-- **Baer modules are closed under retracts.** If `M` admits a split inclusion into a Baer module
-`Q`, then `M` is Baer. In particular, this criterion applies to projective summands of a
-self-injective regular module. -/
+/-- *Baer modules are closed under retracts.* If {lean}`M` admits a split inclusion into a Baer
+module {lean}`Q`, then {lean}`M` is Baer. In particular, this criterion applies to projective
+summands of a self-injective regular module. -/
 theorem _root_.Module.Baer.of_leftInverse (hQ : Module.Baer R Q) (s : M →ₗ[R] Q) (r : Q →ₗ[R] M)
     (hrs : ∀ m, r (s m) = m) : Module.Baer R M := fun I g => by
   obtain ⟨g', hg'⟩ := hQ I (s ∘ₗ g)
@@ -85,11 +90,13 @@ section Idempotent
 
 variable {A : Type u} [Ring A]
 
-/-- **Over a self-injective ring the principal projective modules are injective**, in Baer's form:
-if the regular module is Baer then so is a left ideal `p` consisting of the elements fixed by right
-multiplication by an idempotent `e`, such a `p` being a retract of the regular module by right
-multiplication by `e`. For `p = Ideal.span {e}` the hypothesis `hp` is
-`TauCeti.mem_span_singleton_iff_mul_eq_self`. -/
+/-- *Over a self-injective ring the principal projective modules are injective*, in Baer's form: if
+the regular module is Baer then so is a left ideal {lean}`p` consisting of the elements fixed by
+right multiplication by an idempotent {lean}`e`, such a {lean}`p` being a retract of the regular
+module by right multiplication by {lean}`e`. For {lean}`p = Ideal.span {e}` the hypothesis
+{lean}`hp` is
+{name (scope := "TauCeti.RingTheory.Idempotents.Primitive.Basic")}`TauCeti.mem_span_singleton_iff_mul_eq_self`.
+-/
 theorem _root_.Module.Baer.of_isIdempotentElem (hA : Module.Baer A A) {e : A}
     (he : IsIdempotentElem e) {p : Ideal A} (hp : ∀ x : A, x ∈ p ↔ x * e = x) :
     Module.Baer A p :=
@@ -105,7 +112,7 @@ end Idempotent
 
 section Semisimple
 
-/-- **A semisimple ring is self-injective**, for instance a field: every module over it is
+/-- *A semisimple ring is self-injective*, for instance a field: every module over it is
 injective. -/
 instance moduleInjective_self_of_isSemisimpleRing (R : Type u) [Ring R] [IsSemisimpleRing R] :
     Module.Injective R R :=
@@ -137,9 +144,9 @@ section Annihilator
 
 variable {R : Type u} [Ring R] {ι : Type w} [Fintype ι] {a : ι → R} {x : R}
 
-/-- **The Ikeda--Nakayama annihilator criterion**, for a left self-injective ring: if every `r`
-with `r * a i = 0` for all `i` also satisfies `r * x = 0`, then `x` lies in the right ideal
-generated by the `a i`. -/
+/-- *The Ikeda--Nakayama annihilator criterion*, for a left self-injective ring: if every $`r` with
+$`r \cdot a(i) = 0` for all $`i` also satisfies $`r \cdot x = 0`, then {lean}`x` lies in the right
+ideal generated by the $`a(i)`. -/
 theorem exists_eq_sum_mul_of_forall_mul_eq_zero [Module.Injective R R]
     (h : ∀ r : R, (∀ i, r * a i = 0) → r * x = 0) :
     ∃ c : ι → R, x = ∑ i, a i * c i := by
@@ -154,9 +161,9 @@ theorem exists_eq_sum_mul_of_forall_mul_eq_zero [Module.Injective R R]
   simpa only [← Pi.single_smul, smul_eq_mul, mul_one] using
     map_smul f (a i) (Pi.single i 1)
 
-/-- **The Ikeda--Nakayama annihilator criterion**, for a right self-injective ring: if every `r`
-with `a i * r = 0` for all `i` also satisfies `x * r = 0`, then `x` lies in the left ideal
-generated by the `a i`. -/
+/-- *The Ikeda--Nakayama annihilator criterion*, for a right self-injective ring: if every $`r` with
+$`a(i) \cdot r = 0` for all $`i` also satisfies $`x \cdot r = 0`, then {lean}`x` lies in the left
+ideal generated by the $`a(i)`. -/
 theorem exists_eq_sum_mul_of_forall_mul_eq_zero' [Module.Injective Rᵐᵒᵖ R]
     (h : ∀ r : R, (∀ i, a i * r = 0) → x * r = 0) :
     ∃ c : ι → R, x = ∑ i, c i * a i := by
@@ -205,8 +212,8 @@ section Frobenius
 variable {k : Type w} [Field k] {A : Type u} [Ring A] [Algebra k A]
   {B : A →ₗ[k] A →ₗ[k] k}
 
-/-- **An algebra over a field carrying an associative bilinear form whose flip is bijective is
-self-injective**, in Baer's form: every linear map from a left ideal to the regular module extends
+/-- *An algebra over a field carrying an associative bilinear form whose flip is bijective is
+self-injective*, in Baer's form: every linear map from a left ideal to the regular module extends
 to the algebra. -/
 theorem _root_.Function.Bijective.moduleBaer_self (hB : Function.Bijective B.flip)
     (hassoc : ∀ x y z : A, B (x * y) z = B x (y * z)) : Module.Baer A A := by
@@ -239,8 +246,8 @@ theorem _root_.Function.Bijective.moduleBaer_self (hB : Function.Bijective B.fli
   simp only [LinearMap.flip_apply]
   rw [← hassoc, hax, hψ _ hyx, hf, ← hone]
 
-/-- **An algebra over a field carrying an associative bilinear form whose flip is bijective is
-self-injective**: its regular left module is an injective module. -/
+/-- *An algebra over a field carrying an associative bilinear form whose flip is bijective is
+self-injective*: its regular left module is an injective module. -/
 theorem _root_.Function.Bijective.moduleInjective_self (hB : Function.Bijective B.flip)
     (hassoc : ∀ x y z : A, B (x * y) z = B x (y * z)) : Module.Injective A A :=
   Module.Baer.injective (hB.moduleBaer_self hassoc)

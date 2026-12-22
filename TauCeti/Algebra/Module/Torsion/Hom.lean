@@ -7,19 +7,23 @@ module
 
 public import Mathlib.Algebra.Module.Hom
 public import Mathlib.Algebra.Module.Torsion.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torsion-freeness of bundled homomorphisms
 
-Additive monoid homomorphisms `A →+ B` into a torsion-free `R`-module `B` form a torsion-free
-`R`-module under the pointwise scalar action (`TauCeti.AddMonoidHom.instModuleIsTorsionFree`),
-since evaluation embeds `A →+ B` `R`-linearly into `A → B`.
+Additive monoid homomorphisms (the type {name}`AddMonoidHom` from $`A` to $`B`) into a torsion-free
+$`R`-module $`B` form a torsion-free $`R`-module under the pointwise scalar action
+({forward}`TauCeti.AddMonoidHom.instModuleIsTorsionFree`), since evaluation embeds (the type
+{name}`AddMonoidHom` from $`A` to $`B`) $`R`-linearly into $`A \to B`.
 
-For the same reason, additive monoid homomorphisms and semilinear maps into an additive monoid
-with unique division by nonzero natural numbers have unique division
-(`TauCeti.AddMonoidHom.instHasUniqueDiv`, `TauCeti.LinearMap.instHasUniqueDiv`). In particular
-the endomorphisms of a module that is torsion-free as an abelian group form a ring that is
-torsion-free as an abelian group.
+For the same reason, additive monoid homomorphisms and semilinear maps into an additive monoid with
+unique division by nonzero natural numbers have unique division
+({forward}`TauCeti.AddMonoidHom.instHasUniqueDiv`, {forward}`TauCeti.LinearMap.instHasUniqueDiv`).
+In particular the endomorphisms of a module that is torsion-free as an abelian group form a ring
+that is torsion-free as an abelian group.
 -/
 
 public section

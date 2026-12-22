@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Module.Trace.Quotient
 public import TauCeti.CategoryTheory.ObjectProperty.Orthogonal
 
+set_option doc.verso true
+
 /-!
 # Trace kernels and right orthogonality
 

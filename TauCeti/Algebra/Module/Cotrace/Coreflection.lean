@@ -26,7 +26,8 @@ The inclusion is an isomorphism for modules already in the orthogonal.
 The cotrace therefore gives a right adjoint to the inclusion of that full subcategory.
 
 The categorical construction follows the projective-side API of
-`TauCeti.Module.traceQuotient` and `TauCeti.Module.traceQuotientHomEquiv`.
+{name (scope := "TauCeti.Algebra.Module.Trace.Quotient")}`TauCeti.Module.traceQuotient` and
+{name (scope := "TauCeti.Algebra.Module.Trace.Quotient")}`TauCeti.Module.traceQuotientHomEquiv`.
 -/
 
 public section

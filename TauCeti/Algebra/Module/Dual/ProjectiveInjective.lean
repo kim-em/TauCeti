@@ -13,32 +13,35 @@ public import TauCeti.LinearAlgebra.Dual.RightAction
 import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.RingTheory.Finiteness.Small
 
+set_option doc.verso true
+
 /-!
 # Linear duality exchanges projective and injective modules
 
-For an algebra `A` over a commutative ring `k` and an injective `k`-module `E`, the functor
-`Hom_k(-, E)` sends projective right modules to injective left modules. If moreover `E` is a
-cogenerator for which `A` is reflexive, it also sends injective right modules to projective left
-modules, as soon as the dual is finitely generated. These are the projective and injective terms
-used when dualizing finite module presentations. Taking `E = k` over a field gives linear duality
-over a finite-dimensional algebra.
+For an algebra $`A` over a commutative ring $`k` and an injective $`k`-module $`E`, the functor
+$`\operatorname{Hom}_k(-, E)` sends projective right modules to injective left modules. If moreover
+$`E` is a cogenerator for which $`A` is reflexive, it also sends injective right modules to
+projective left modules, as soon as the dual is finitely generated. These are the projective and
+injective terms used when dualizing finite module presentations. Taking $`E = k` over a field gives
+linear duality over a finite-dimensional algebra.
 
-When moreover `A` and a finitely generated right module `N` are reflexive for `Hom_k(-, E)`, the
-converse also holds: the left dual is injective exactly when `N` is projective.
+When moreover $`A` and a finitely generated right module $`N` are reflexive for
+$`\operatorname{Hom}_k(-, E)`, the converse also holds: the left dual is injective exactly when $`N`
+is projective.
 
 The left action on a dual is specified by a linear equivalence and the identity
-`e (a • q) x = e q (op a • x)`. This follows the convention of
-`TauCeti.LinearAlgebra.Dual.RightAction`, avoiding a second global action on every linear dual.
-The statements allow independent universes for the field, algebra, and modules.
+$`e(a \cdot q)(x) = e(q)(\operatorname{op}(a) \cdot x)`. This follows the convention of
+{module}`TauCeti.LinearAlgebra.Dual.RightAction`, avoiding a second global action on every linear
+dual. The statements allow independent universes for the field, algebra, and modules.
 
 ## References
 
-* M. Auslander, I. Reiten, S. Smalø, *Representation Theory of Artin Algebras*, Sections I.3
+* M. Auslander, I. Reiten, S. Smalø, _Representation Theory of Artin Algebras_, Sections I.3
   and I.5.
 
 The projective-dual argument uses the existing injectivity of the dual regular module.
 The injective-dual argument generalizes the transposed free-presentation proof previously in
-`TauCeti.Algebra.Module.Injective.FiniteDimensional`.
+{module -checked}`TauCeti.Algebra.Module.Injective.FiniteDimensional`.
 -/
 
 public section
@@ -56,9 +59,9 @@ variable {k : Type u} [CommRing k] {A : Type v} [Ring A] [Algebra k A]
   {Q : Type z} [AddCommGroup Q] [Module A Q] [Module k Q]
   {E : Type t} [AddCommGroup E] [Module k E]
 
-/-- For an injective `k`-module `E`, the module `Hom_k(N, E)` of a projective right module `N` is an
-injective left module, with the action given by precomposition. The algebra need not be finite over
-`k`. -/
+/-- For an injective {lean}`k`-module {lean}`E`, the module $`\operatorname{Hom}_k(N, E)` of a
+projective right module {lean}`N` is an injective left module, with the action given by
+precomposition. The algebra need not be finite over {lean}`k`. -/
 theorem moduleInjective_of_dual_projective [Small.{t} k] [Module.Injective k E]
     (e : Q ≃ₗ[k] (N →ₗ[k] E))
     (he : ∀ (a : A) (q : Q) (x : N), e (a • q) x = e q (MulOpposite.op a • x))
@@ -109,8 +112,9 @@ theorem moduleInjective_of_dual_projective [Small.{t} k] [Module.Injective k E]
     exact hx
   simpa [s, r, map_finsuppSum] using congr(e q $hf)
 
-/-- The transposed free presentation of `Q` embeds `N` into `Hom_k(A, E)ⁿ`; a splitting of this
-embedding, which exists since `N` is injective, makes `Q` a direct summand of `Aⁿ`. -/
+/-- The transposed free presentation of {lean}`Q` embeds {lean}`N` into
+$`\operatorname{Hom}_k(A, E)^n`; a splitting of this embedding, which exists since {lean}`N` is
+injective, makes {lean}`Q` a direct summand of $`A^n`. -/
 private theorem projective_of_injective_transpose [Small.{w} Aᵐᵒᵖ]
     [Module.Injective Aᵐᵒᵖ N] [Module Aᵐᵒᵖ (A →ₗ[k] E)]
     (hsmul : ∀ (c : Aᵐᵒᵖ) (ψ : A →ₗ[k] E) (x : A), (c • ψ) x = ψ (c.unop * x))
@@ -175,9 +179,9 @@ private theorem projective_of_injective_transpose [Small.{w} Aᵐᵒᵖ]
     _ = e q x := by rw [Finset.univ_sum_single, hrj]
     _ = e (LinearMap.id q) x := rfl
 
-/-- If `E` cogenerates an injective right module `N` and `A` is reflexive for `Hom_k(-, E)`, then a
-finitely generated left module `Q` identified with `Hom_k(N, E)` is projective, with the action
-given by precomposition. -/
+/-- If {lean}`E` cogenerates an injective right module {lean}`N` and {lean}`A` is reflexive for
+$`\operatorname{Hom}_k(-, E)`, then a finitely generated left module {lean}`Q` identified with
+$`\operatorname{Hom}_k(N, E)` is projective, with the action given by precomposition. -/
 theorem moduleProjective_of_dual_injective_of_bijective [Module.Finite A Q]
     [Small.{w} Aᵐᵒᵖ] [Module.Injective Aᵐᵒᵖ N] (e : Q ≃ₗ[k] (N →ₗ[k] E))
     (he : ∀ (a : A) (q : Q) (x : N), e (a • q) x = e q (MulOpposite.op a • x))
@@ -200,9 +204,10 @@ theorem moduleProjective_of_dual_injective_of_bijective [Module.Finite A Q]
   exact projective_of_injective_transpose hsmul e he hA hN b hb j hj_apply
 
 attribute [local instance] RingHomInvPair.of_ringEquiv in
-/-- If `A` and a finitely generated right module `N` are reflexive for `Hom_k(-, E)` and `E` is
-injective, then `N` is projective exactly when the left module `Q` identified with `Hom_k(N, E)` is
-injective, with the action given by precomposition. -/
+/-- If {lean}`A` and a finitely generated right module {lean}`N` are reflexive for
+$`\operatorname{Hom}_k(-, E)` and {lean}`E` is injective, then {lean}`N` is projective exactly when
+the left module {lean}`Q` identified with $`\operatorname{Hom}_k(N, E)` is injective, with the
+action given by precomposition. -/
 theorem moduleInjective_iff_projective_of_dual_of_bijective [Small.{t} k] [Module.Injective k E]
     [Module.Finite Aᵐᵒᵖ N] [Small.{z} A] (e : Q ≃ₗ[k] (N →ₗ[k] E))
     (he : ∀ (a : A) (q : Q) (x : N), e (a • q) x = e q (MulOpposite.op a • x))

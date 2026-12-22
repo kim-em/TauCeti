@@ -12,100 +12,114 @@ public import TauCeti.Algebra.Module.ZLattice.Integral
 public import TauCeti.Algebra.Module.ZLattice.Quotient
 import TauCeti.GroupTheory.Rank
 import TauCeti.LinearAlgebra.Matrix.Determinant.Skew
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant and the discriminant group of a lattice
 
-Let `L` be a full `ℤ`-lattice in a finite-dimensional real inner product space `E`, with the
-volume measure of the inner product. This file defines the determinant and the discriminant
-group of `L`, using that the covolume of the dual lattice `L^∨ = ZLattice.dual L` is the inverse
-of the covolume of `L` (`ZLattice.covolume_dual`).
+Let $`L` be a full $`\mathbb{Z}`-lattice in a finite-dimensional real inner product space $`E`, with
+the volume measure of the inner product. This file defines the determinant and the discriminant
+group of $`L`, using that the covolume of the dual lattice $`L^\vee` ({name}`ZLattice.dual` $`L`) is
+the inverse of the covolume of $`L` ({name}`ZLattice.covolume_dual`).
 
-The *determinant* of `L` is `ZLattice.det L = covolume L ^ 2`, the Gram determinant of any
-`ℤ`-basis of `L` (`ZLattice.det_eq_det_gram`). The *discriminant group* is the quotient
-`ZLattice.DiscriminantGroup L = L^∨ ⧸ (L ∩ L^∨)`; it is defined for every lattice, and for an
-integral lattice, where `L ≤ L^∨`, it is the quotient `L^∨ ⧸ L`. By the second isomorphism theorem,
-the inclusion `L^∨ ↪ L ⊔ L^∨` identifies `DiscriminantGroup L` with `(L ⊔ L^∨) ⧸ L`
-(`ZLattice.discriminantGroupEquivQuotientSup`), so whenever `DiscriminantGroup L` is finite the sum
-lattice `L ⊔ L^∨` is discrete if and only if `L` is (`ZLattice.discreteTopology_sup_dual_iff`) and
-the dual lattice `L^∨` is discrete (`ZLattice.instDiscreteTopologyDualOfFinite`). For
-an integral lattice the discriminant group is finite of order `det L = [L^∨ : L]`
-(`ZLattice.IsIntegral.det_eq_card_discriminantGroup`); in particular `det L` is then a positive
-integer. Without integrality the discriminant group may be infinite — for `c ℤ ⊆ ℝ` with `c²`
-irrational (such as `L = 2^{1/4} ℤ`), the dual `c⁻¹ ℤ` meets `c ℤ` only at `0`, so the discriminant
-group and every quotient `L^∨ ⧸ (L^∨ ∩ a L^∨ ∩ L)` are infinite
-(`ZLattice.infinite_discriminantGroup_span_singleton_of_irrational_sq`,
-`ZLattice.infinite_quotient_smul_dual_inf_of_irrational_sq`) — or trivial without unimodularity, as
-happens precisely when `L^∨ < L` (`ZLattice.dual_lt_iff`), for instance for `L = ½ ℤ` with dual
-`2 ℤ` (`ZLattice.dual_span_singleton_lt_self_iff`). For an integral full lattice of rank
-`n` and a natural number `c ≠ 0`, the quotient `L^∨ / cL` of the dual by the scaled lattice
-`cL = (c : ℝ) • L` is finite with `cⁿ |L^∨ / L|` elements.
+The _determinant_ of $`L` is {forward}`ZLattice.det` $`L = \operatorname{covolume}(L)^2`, the Gram
+determinant of any $`\mathbb{Z}`-basis of $`L` ({forward}`ZLattice.det_eq_det_gram`). The
+_discriminant group_ is the quotient {forward}`ZLattice.DiscriminantGroup`
+$`L = L^\vee / (L \cap L^\vee)`; it is defined for every lattice, and for an integral lattice, where
+$`L \le L^\vee`, it is the quotient $`L^\vee / L`. By the second isomorphism theorem, the inclusion
+$`L^\vee \hookrightarrow L \sqcup L^\vee` identifies {forward}`ZLattice.DiscriminantGroup` $`L` with
+$`(L \sqcup L^\vee) / L` ({forward}`ZLattice.discriminantGroupEquivQuotientSup`), so whenever
+{forward}`ZLattice.DiscriminantGroup` $`L` is finite the sum lattice $`L \sqcup L^\vee` is discrete
+if and only if $`L` is ({forward}`ZLattice.discreteTopology_sup_dual_iff`) and the dual lattice
+$`L^\vee` is discrete ({forward}`ZLattice.instDiscreteTopologyDualOfFinite`). For an integral
+lattice the discriminant group is finite of order $`\det L = [L^\vee : L]`
+({forward}`ZLattice.IsIntegral.det_eq_card_discriminantGroup`); in particular $`\det L` is then a
+positive integer. Without integrality the discriminant group may be infinite — for
+$`c \mathbb{Z} \subseteq \mathbb{R}` with $`c^2` irrational (such as $`L = 2^{1/4} \mathbb{Z}`), the
+dual $`c^{-1} \mathbb{Z}` meets $`c \mathbb{Z}` only at $`0`, so the discriminant group and every
+quotient $`L^\vee / (L^\vee \cap a L^\vee \cap L)` are infinite
+({forward}`ZLattice.infinite_discriminantGroup_span_singleton_of_irrational_sq`,
+{forward}`ZLattice.infinite_quotient_smul_dual_inf_of_irrational_sq`) — or trivial without
+unimodularity, as happens precisely when $`L^\vee < L` ({forward}`ZLattice.dual_lt_iff`), for
+instance for $`L = \tfrac{1}{2} \mathbb{Z}` with dual $`2 \mathbb{Z}`
+({name}`ZLattice.dual_span_singleton_lt_self_iff`). For an integral full lattice of rank $`n` and a
+natural number $`c \ne 0`, the quotient $`L^\vee / cL` of the dual by the scaled lattice
+$`cL = (c : \mathbb{R}) \cdot L` is finite with $`c^n \lvert L^\vee / L \rvert` elements.
 
-For an integral lattice, unimodularity `L = L^∨` is equivalent to each of `covolume L = 1`,
-`det L = 1` and the triviality of the discriminant group. A unimodular lattice is automatically
-discrete and full, and has covolume one with no further assumption
-(`ZLattice.IsUnimodular.covolume_eq_one`). Without integrality, a lattice can have trivial
-discriminant group without being unimodular: for `½ ℤ ⊆ ℝ`, `L^∨ = 2 ℤ < L`, so the discriminant
-group is trivial of order `1` (`ZLattice.instUniqueDiscriminantGroupSpanOneHalf`,
-`ZLattice.card_discriminantGroup_span_one_half`).
+For an integral lattice, unimodularity $`L = L^\vee` is equivalent to each of
+$`\operatorname{covolume}(L) = 1`, $`\det L = 1` and the triviality of the discriminant group. A
+unimodular lattice is automatically discrete and full, and has covolume one with no further
+assumption ({forward}`ZLattice.IsUnimodular.covolume_eq_one`). Without integrality, a lattice can
+have trivial discriminant group without being unimodular: for
+$`\tfrac{1}{2} \mathbb{Z} \subseteq \mathbb{R}`, $`L^\vee = 2 \mathbb{Z} < L`, so the discriminant
+group is trivial of order $`1` ({forward}`ZLattice.instUniqueDiscriminantGroupSpanOneHalf`,
+{forward}`ZLattice.card_discriminantGroup_span_one_half`).
 
-For an even lattice of even rank `2k`, the signed determinant `(-1)^k det L` is congruent to `0`
-or `1` modulo `4`, because the Gram matrix of a `ℤ`-basis is a symmetric integer matrix with even
-diagonal (`Matrix.IsSymm.neg_one_pow_mul_det_modEq_zero_or_one`).
+For an even lattice of even rank $`2k`, the signed determinant $`(-1)^k \det L` is congruent to $`0`
+or $`1` modulo $`4`, because the Gram matrix of a $`\mathbb{Z}`-basis is a symmetric integer matrix
+with even diagonal ({name}`Matrix.IsSymm.neg_one_pow_mul_det_modEq_zero_or_one`).
 
 ## Main definitions
 
-* `ZLattice.det L`: the determinant `covolume L ^ 2` of a lattice.
-* `ZLattice.DiscriminantGroup L`: the discriminant group `L^∨ ⧸ (L ∩ L^∨)`.
-* `ZLattice.discriminantGroupEquivQuotientSup L`: the `ℤ`-linear equivalence
-  `DiscriminantGroup L ≃ₗ[ℤ] ↥(L ⊔ L^∨) ⧸ L.submoduleOf (L ⊔ L^∨)`.
-* `ZLattice.discriminantGroupComapEquiv L e`: the `ℤ`-linear equivalence of discriminant groups
-  induced by a linear isometry equivalence `e`.
+* {forward}`ZLattice.det` $`L`: the determinant $`\operatorname{covolume}(L)^2` of a lattice.
+* {forward}`ZLattice.DiscriminantGroup` $`L`: the discriminant group $`L^\vee / (L \cap L^\vee)`.
+* {forward}`ZLattice.discriminantGroupEquivQuotientSup` $`L`: the $`\mathbb{Z}`-linear equivalence
+  $`\operatorname{DiscriminantGroup}(L) \simeq_{\mathbb{Z}} (L \sqcup L^\vee) / L`, with $`L` viewed
+  in $`L \sqcup L^\vee` via {name}`Submodule.submoduleOf`.
+* {forward}`ZLattice.discriminantGroupComapEquiv` $`L` $`e`: the $`\mathbb{Z}`-linear equivalence of
+  discriminant groups induced by a linear isometry equivalence $`e`.
 
 ## Main statements
 
-* `ZLattice.det_eq_det_gram`: `det L` is the Gram determinant of any `ℤ`-basis of `L`.
-* `ZLattice.det_dual`: `det L^∨ = (det L)⁻¹`.
-* `ZLattice.dual_lt_iff`: `L^∨ < L` if and only if `DiscriminantGroup L` is a subsingleton and `L`
-  is not integral.
-* `ZLattice.discreteTopology_sup_dual_iff`: when `DiscriminantGroup L` is finite, `L ⊔ L^∨` is
-  discrete if and only if `L` is.
-* `ZLattice.instDiscreteTopologyDualOfFinite`: when `DiscriminantGroup L` is finite, `L^∨` is
-  discrete.
-* `ZLattice.card_discriminantGroup_comap`: the order of the discriminant group is invariant under
-  linear isometry equivalences.
-* `ZLattice.IsIntegral.det_eq_card_discriminantGroup`: for integral `L`, `det L = |L^∨ ⧸ L|`.
-* `ZLattice.IsIntegral.finite_discriminantGroup`: for integral `L`, `L^∨ ⧸ L` is finite.
-* `ZLattice.IsIntegral.one_le_det`: for integral `L`, `1 ≤ det L`.
-* `ZLattice.IsIntegral.one_le_covolume`: a full integral lattice has covolume at least one.
-* `ZLattice.IsIntegral.det_toMatrix_integralForm`: for integral `L`, the integer Gram matrix of
-  any `ℤ`-basis has determinant `|L^∨ ⧸ L|`.
-* `ZLattice.IsIntegral.card_quotient_smul_submoduleOf_dual`,
-  `ZLattice.IsIntegral.finite_quotient_smul_submoduleOf_dual`: for an integral full lattice `L`
-  of rank `n` and `c ≠ 0`, the quotient `L^∨ / cL` is finite with `cⁿ |L^∨ / L|` elements.
-* `ZLattice.infinite_quotient_smul_dual_inf_of_irrational_sq`,
-  `ZLattice.infinite_discriminantGroup_span_singleton_of_irrational_sq`: when `c²` is irrational,
-  the discriminant group of `c ℤ ⊆ ℝ` and every quotient `L^∨ ⧸ (L^∨ ∩ a L^∨ ∩ L)` are infinite.
-* `ZLattice.subsingleton_discriminantGroup_span_singleton_iff`: criterion on `c : ℝ` for `c ℤ ⊆ ℝ`
-  to have trivial discriminant group.
-* `ZLattice.rank_discriminantGroup_le`: the discriminant group of a full lattice of rank `n` is
-  generated by `n` elements.
-* `ZLattice.IsUnimodular.subsingleton_discriminantGroup`,
-  `ZLattice.IsUnimodular.card_discriminantGroup_eq_one`: a unimodular lattice has trivial
-  discriminant group of order `1`.
-* `ZLattice.instUniqueDiscriminantGroupSpanOneHalf`,
-  `ZLattice.card_discriminantGroup_span_one_half`: the non-integral lattice `½ ℤ ⊆ ℝ` has trivial
-  discriminant group of order `1`.
-* `ZLattice.IsIntegral.isUnimodular_iff_covolume_eq_one`,
-  `ZLattice.IsIntegral.isUnimodular_iff_det_eq_one`,
-  `ZLattice.IsIntegral.isUnimodular_iff_subsingleton_discriminantGroup`: the forms of
+* {forward}`ZLattice.det_eq_det_gram`: $`\det L` is the Gram determinant of any $`\mathbb{Z}`-basis
+  of $`L`.
+* {forward}`ZLattice.det_dual`: $`\det L^\vee = (\det L)^{-1}`.
+* {forward}`ZLattice.dual_lt_iff`: $`L^\vee < L` if and only if
+  {forward}`ZLattice.DiscriminantGroup` $`L` is a subsingleton and $`L` is not integral.
+* {forward}`ZLattice.discreteTopology_sup_dual_iff`: when {forward}`ZLattice.DiscriminantGroup` $`L`
+  is finite, $`L \sqcup L^\vee` is discrete if and only if $`L` is.
+* {forward}`ZLattice.instDiscreteTopologyDualOfFinite`: when {forward}`ZLattice.DiscriminantGroup`
+  $`L` is finite, $`L^\vee` is discrete.
+* {forward}`ZLattice.card_discriminantGroup_comap`: the order of the discriminant group is invariant
+  under linear isometry equivalences.
+* {forward}`ZLattice.IsIntegral.det_eq_card_discriminantGroup`: for integral $`L`,
+  $`\det L = \lvert L^\vee / L \rvert`.
+* {forward}`ZLattice.IsIntegral.finite_discriminantGroup`: for integral $`L`, $`L^\vee / L` is
+  finite.
+* {forward}`ZLattice.IsIntegral.one_le_det`: for integral $`L`, $`1 \le \det L`.
+* {forward}`ZLattice.IsIntegral.one_le_covolume`: a full integral lattice has covolume at least one.
+* {forward}`ZLattice.IsIntegral.det_toMatrix_integralForm`: for integral $`L`, the integer Gram
+  matrix of any $`\mathbb{Z}`-basis has determinant $`\lvert L^\vee / L \rvert`.
+* {forward}`ZLattice.IsIntegral.card_quotient_smul_submoduleOf_dual`,
+  {forward}`ZLattice.IsIntegral.finite_quotient_smul_submoduleOf_dual`: for an integral full lattice
+  $`L` of rank $`n` and $`c \ne 0`, the quotient $`L^\vee / cL` is finite with
+  $`c^n \lvert L^\vee / L \rvert` elements.
+* {forward}`ZLattice.infinite_quotient_smul_dual_inf_of_irrational_sq`,
+  {forward}`ZLattice.infinite_discriminantGroup_span_singleton_of_irrational_sq`: when $`c^2` is
+  irrational, the discriminant group of $`c \mathbb{Z} \subseteq \mathbb{R}` and every quotient
+  $`L^\vee / (L^\vee \cap a L^\vee \cap L)` are infinite.
+* {forward}`ZLattice.subsingleton_discriminantGroup_span_singleton_iff`: criterion on
+  $`c : \mathbb{R}` for $`c \mathbb{Z} \subseteq \mathbb{R}` to have trivial discriminant group.
+* {forward}`ZLattice.rank_discriminantGroup_le`: the discriminant group of a full lattice of rank
+  $`n` is generated by $`n` elements.
+* {forward}`ZLattice.IsUnimodular.subsingleton_discriminantGroup`,
+  {forward}`ZLattice.IsUnimodular.card_discriminantGroup_eq_one`: a unimodular lattice has trivial
+  discriminant group of order $`1`.
+* {forward}`ZLattice.instUniqueDiscriminantGroupSpanOneHalf`,
+  {forward}`ZLattice.card_discriminantGroup_span_one_half`: the non-integral lattice
+  $`\tfrac{1}{2} \mathbb{Z} \subseteq \mathbb{R}` has trivial discriminant group of order $`1`.
+* {forward}`ZLattice.IsIntegral.isUnimodular_iff_covolume_eq_one`,
+  {forward}`ZLattice.IsIntegral.isUnimodular_iff_det_eq_one`,
+  {forward}`ZLattice.IsIntegral.isUnimodular_iff_subsingleton_discriminantGroup`: the forms of
   unimodularity for an integral lattice.
-* `ZLattice.IsEven.neg_one_pow_mul_card_discriminantGroup_modEq_zero_or_one`: for an even
-  lattice of rank `2k`, `(-1)^k det L ≡ 0` or `1` modulo `4`.
+* {forward}`ZLattice.IsEven.neg_one_pow_mul_card_discriminantGroup_modEq_zero_or_one`: for an even
+  lattice of rank $`2k`, $`(-1)^k \det L \equiv 0` or $`1` modulo $`4`.
 
 ## References
 
-* W. Ebeling, *Lattices and Codes*, 3rd ed., Springer, 2013, Chapter 1.
+* W. Ebeling, _Lattices and Codes_, 3rd ed., Springer, 2013, Chapter 1.
 -/
 
 public section
@@ -121,22 +135,24 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 section DiscriminantGroup
 
-/-- The discriminant group `L^∨ ⧸ (L ∩ L^∨)` of a lattice `L`, as the quotient of the dual lattice
-by the vectors of `L` in it. For an integral lattice, where `L ≤ L^∨`, this is `L^∨ ⧸ L`, a finite
-group of order `det L` (`IsIntegral.det_eq_card_discriminantGroup`). -/
+/-- The discriminant group $`L^\vee / (L \cap L^\vee)` of a lattice {lean}`L`, as the quotient of
+the dual lattice by the vectors of {lean}`L` in it. For an integral lattice, where {lean}`L ≤ L^∨`,
+this is $`L^\vee / L`, a finite group of order $`\det L`
+({forward}`IsIntegral.det_eq_card_discriminantGroup`).
+-/
 abbrev DiscriminantGroup (L : Submodule ℤ E) : Type _ :=
   dual L ⧸ L.submoduleOf (dual L)
 
 variable {L : Submodule ℤ E}
 
 /-- A vector of the dual lattice represents the zero class of the discriminant group exactly when
-it lies in `L`. -/
+it lies in {lean}`L`. -/
 theorem discriminantGroup_mk_eq_zero_iff (x : dual L) :
     (Submodule.Quotient.mk x : DiscriminantGroup L) = 0 ↔ (x : E) ∈ L := by
   rw [Submodule.Quotient.mk_eq_zero, submoduleOf, Submodule.mem_comap, subtype_apply]
 
 /-- Two vectors of the dual lattice represent the same class of the discriminant group exactly
-when their difference lies in `L`. -/
+when their difference lies in {lean}`L`. -/
 @[simp]
 theorem discriminantGroup_mk_eq_mk_iff (x y : dual L) :
     (Submodule.Quotient.mk x : DiscriminantGroup L) = Submodule.Quotient.mk y ↔
@@ -144,24 +160,25 @@ theorem discriminantGroup_mk_eq_mk_iff (x y : dual L) :
   rw [Submodule.Quotient.eq, submoduleOf, Submodule.mem_comap, subtype_apply,
     AddSubgroupClass.coe_sub]
 
-/-- The order of the discriminant group is the index of `L ∩ L^∨` in `L^∨`. -/
+/-- The order of the discriminant group is the index of $`L \cap L^\vee` in {lean}`L^∨`. -/
 theorem card_discriminantGroup :
     Nat.card (DiscriminantGroup L) = L.toAddSubgroup.relIndex (dual L).toAddSubgroup :=
   -- A quotient by a submodule is by definition the quotient by its underlying additive subgroup,
   -- and `relIndex` is the order of that quotient.
   (rfl)
 
-/-- The discriminant group is trivial exactly when the dual lattice is contained in `L`. -/
+/-- The discriminant group is trivial exactly when the dual lattice is contained in {lean}`L`. -/
 theorem subsingleton_discriminantGroup_iff : Subsingleton (DiscriminantGroup L) ↔ dual L ≤ L := by
   rw [Submodule.Quotient.subsingleton_iff, submoduleOf_eq_top]
 
-/-- The dual lattice is strictly contained in `L` if and only if the discriminant group of `L` is
-trivial and `L` is not integral. -/
+/-- The dual lattice is strictly contained in {lean}`L` if and only if the discriminant group of
+{lean}`L` is trivial and {lean}`L` is not integral. -/
 theorem dual_lt_iff : dual L < L ↔ Subsingleton (DiscriminantGroup L) ∧ ¬ IsIntegral L := by
   rw [lt_iff_le_not_ge, subsingleton_discriminantGroup_iff, isIntegral_iff_le_dual]
 
-/-- The inclusion `L^∨ ↪ L ⊔ L^∨` identifies the discriminant group `L^∨ ⧸ (L ∩ L^∨)` with the
-quotient `(L ⊔ L^∨) ⧸ L` of the sum lattice by `L`. -/
+/-- The inclusion $`L^\vee \hookrightarrow L \sqcup L^\vee` identifies the discriminant group
+$`L^\vee / (L \cap L^\vee)` with the quotient $`(L \sqcup L^\vee) / L` of the sum lattice by
+{lean}`L`. -/
 noncomputable def discriminantGroupEquivQuotientSup (L : Submodule ℤ E) :
     DiscriminantGroup L ≃ₗ[ℤ] ↥(L ⊔ dual L) ⧸ L.submoduleOf (L ⊔ dual L) :=
   (Submodule.quotEquivOfEq _ _ (by simp [submoduleOf])).trans <|
@@ -172,28 +189,28 @@ noncomputable def discriminantGroupEquivQuotientSup (L : Submodule ℤ E) :
         exact ⟨fun ⟨_, hx, hxy⟩ ↦ hxy ▸ hx, fun hy ↦ ⟨⟨y, (sup_comm (dual L) L).ge y.property⟩, hy,
             rfl⟩⟩
 
-/-- `discriminantGroupEquivQuotientSup L` sends the class of `x ∈ L^∨` to the class of `x` in
-`(L ⊔ L^∨) ⧸ L`. -/
+/-- {lean}`discriminantGroupEquivQuotientSup L` sends the class of $`x \in L^\vee` to the class of
+{lean}`x` in $`(L \sqcup L^\vee) / L`. -/
 @[simp]
 theorem discriminantGroupEquivQuotientSup_mk (L : Submodule ℤ E) (x : dual L) :
     discriminantGroupEquivQuotientSup L (Submodule.Quotient.mk x) =
       Submodule.Quotient.mk ⟨x, mem_sup_right x.property⟩ :=
   (rfl)
 
-/-- The index of `L` in `L ⊔ L^∨` equals the order of the discriminant group. -/
+/-- The index of {lean}`L` in {lean}`L ⊔ L^∨` equals the order of the discriminant group. -/
 @[simp]
 theorem card_quotient_sup_dual :
     Nat.card (↥(L ⊔ dual L) ⧸ L.submoduleOf (L ⊔ dual L)) = Nat.card (DiscriminantGroup L) :=
   Nat.card_congr (discriminantGroupEquivQuotientSup L).symm.toEquiv
 
-/-- The quotient `(L ⊔ L^∨) ⧸ L` is finite if and only if the discriminant group of `L` is
-finite. -/
+/-- The quotient $`(L \sqcup L^\vee) / L` is finite if and only if the discriminant group of
+{lean}`L` is finite. -/
 theorem finite_quotient_sup_dual_iff :
     Finite (↥(L ⊔ dual L) ⧸ L.submoduleOf (L ⊔ dual L)) ↔ Finite (DiscriminantGroup L) :=
   (discriminantGroupEquivQuotientSup L).toEquiv.finite_iff.symm
 
-/-- When the discriminant group of `L` is finite, `L` has finite index in `L ⊔ L^∨`, so `L ⊔ L^∨`
-is discrete if and only if `L` is discrete. -/
+/-- When the discriminant group of {lean}`L` is finite, {lean}`L` has finite index in
+{lean}`L ⊔ L^∨`, so {lean}`L ⊔ L^∨` is discrete if and only if {lean}`L` is discrete. -/
 theorem discreteTopology_sup_dual_iff [Finite (DiscriminantGroup L)] :
     DiscreteTopology ↥(L ⊔ dual L) ↔ DiscreteTopology L := by
   have hrel : L.toAddSubgroup.relIndex (L ⊔ dual L).toAddSubgroup ≠ 0 := by
@@ -206,8 +223,8 @@ theorem discreteTopology_sup_dual_iff [Finite (DiscriminantGroup L)] :
   exact (AddSubgroup.discreteTopology_iff_of_isFiniteRelIndex
     (toAddSubgroup_mono (le_sup_left : L ≤ L ⊔ dual L))).symm
 
-/-- When the discriminant group of `L` is finite, `L ⊓ L^∨` is an integral lattice of finite index
-in `L^∨`, so `L^∨` is discrete. -/
+/-- When the discriminant group of {lean}`L` is finite, {lean}`L ⊓ L^∨` is an integral lattice of
+finite index in {lean}`L^∨`, so {lean}`L^∨` is discrete. -/
 instance instDiscreteTopologyDualOfFinite [Finite (DiscriminantGroup L)] :
     DiscreteTopology (dual L) := by
   have hd_inf : DiscreteTopology ↥(L ⊓ dual L) :=
@@ -222,14 +239,14 @@ instance instDiscreteTopologyDualOfFinite [Finite (DiscriminantGroup L)] :
   exact (AddSubgroup.discreteTopology_iff_of_isFiniteRelIndex
     (toAddSubgroup_mono (inf_le_right : L ⊓ dual L ≤ dual L))).mp hd_inf
 
-/-- When `L` is discrete and its discriminant group is finite, the sum lattice `L ⊔ L^∨` is
-discrete. -/
+/-- When {lean}`L` is discrete and its discriminant group is finite, the sum lattice {lean}`L ⊔ L^∨`
+is discrete. -/
 instance instDiscreteTopologySupDual [DiscreteTopology L] [Finite (DiscriminantGroup L)] :
     DiscreteTopology ↥(L ⊔ dual L) :=
   discreteTopology_sup_dual_iff.mpr ‹_›
 
-/-- When `L` is a full lattice with finite discriminant group, the sum lattice `L ⊔ L^∨` is a full
-lattice. -/
+/-- When {lean}`L` is a full lattice with finite discriminant group, the sum lattice {lean}`L ⊔ L^∨`
+is a full lattice. -/
 instance instIsZLatticeSupDual [DiscreteTopology L] [IsZLattice ℝ L]
     [Finite (DiscriminantGroup L)] : IsZLattice ℝ (L ⊔ dual L) :=
   IsZLattice.of_le le_sup_left
@@ -244,27 +261,29 @@ theorem IsUnimodular.subsingleton_discriminantGroup (h : IsUnimodular L) :
     Subsingleton (DiscriminantGroup L) :=
   subsingleton_discriminantGroup_iff.mpr h.dual_eq.le
 
-/-- The discriminant group of a unimodular lattice has order `1`. -/
+/-- The discriminant group of a unimodular lattice has order $`1`. -/
 theorem IsUnimodular.card_discriminantGroup_eq_one (h : IsUnimodular L) :
     Nat.card (DiscriminantGroup L) = 1 :=
   have := h.subsingleton_discriminantGroup
   Nat.card_unique
 
-/-- The discriminant group `(½ ℤ)^∨ ⧸ ((½ ℤ) ∩ (½ ℤ)^∨)` of `½ ℤ ⊆ ℝ` has a single element, the
-zero class. -/
+/-- The discriminant group
+$`(\tfrac{1}{2} \mathbb{Z})^\vee / ((\tfrac{1}{2} \mathbb{Z}) \cap (\tfrac{1}{2} \mathbb{Z})^\vee)`
+of $`\tfrac{1}{2} \mathbb{Z} \subseteq \mathbb{R}` has a single element, the zero class. -/
 noncomputable instance instUniqueDiscriminantGroupSpanOneHalf :
     Unique (DiscriminantGroup (span ℤ {1 / 2} : Submodule ℤ ℝ)) :=
   have : Subsingleton (DiscriminantGroup (span ℤ {1 / 2} : Submodule ℤ ℝ)) :=
     subsingleton_discriminantGroup_iff.mpr dual_span_one_half_lt.le
   uniqueOfSubsingleton 0
 
-/-- The discriminant group of `½ ℤ ⊆ ℝ` has cardinality `1`. -/
+/-- The discriminant group of $`\tfrac{1}{2} \mathbb{Z} \subseteq \mathbb{R}` has cardinality $`1`.
+-/
 theorem card_discriminantGroup_span_one_half :
     Nat.card (DiscriminantGroup (span ℤ {1 / 2} : Submodule ℤ ℝ)) = 1 :=
   Nat.card_unique
 
-/-- A linear isometry equivalence `e : F ≃ₗᵢ[ℝ] E` identifies the discriminant group of the
-pullback of `L` with the discriminant group of `L`. -/
+/-- A linear isometry equivalence {lean}`e : F ≃ₗᵢ[ℝ] E` identifies the discriminant group of the
+pullback of {lean}`L` with the discriminant group of {lean}`L`. -/
 noncomputable def discriminantGroupComapEquiv (L : Submodule ℤ E) (e : F ≃ₗᵢ[ℝ] E) :
     DiscriminantGroup (ZLattice.comap ℝ L e.toLinearEquiv.toLinearMap) ≃ₗ[ℤ] DiscriminantGroup L :=
   Submodule.Quotient.equiv _ _ (dualComapEquiv L e) <| by
@@ -275,7 +294,8 @@ noncomputable def discriminantGroupComapEquiv (L : Submodule ℤ E) (e : F ≃�
     rintro ⟨x, hx, rfl⟩
     simpa using hx
 
-/-- `discriminantGroupComapEquiv L e` acts on quotient classes via `dualComapEquiv L e`. -/
+/-- {lean}`discriminantGroupComapEquiv L e` acts on quotient classes via {lean}`dualComapEquiv L e`.
+-/
 @[simp]
 theorem discriminantGroupComapEquiv_mk (L : Submodule ℤ E) (e : F ≃ₗᵢ[ℝ] E)
     (x : dual (ZLattice.comap ℝ L e.toLinearEquiv.toLinearMap)) :
@@ -292,8 +312,8 @@ theorem card_discriminantGroup_comap (L : Submodule ℤ E) (e : F ≃ₗᵢ[ℝ]
 
 open scoped Pointwise in
 /-- If a lattice in a finite-dimensional space does not span, its discriminant group is infinite:
-the orthogonal complement of its span injects into it. This is the case `c = 1` of
-`ZLattice.span_eq_top_of_finite_quotient_smul_submoduleOf_dual`. -/
+the orthogonal complement of its span injects into it. This is the case $`c = 1` of
+{name}`ZLattice.span_eq_top_of_finite_quotient_smul_submoduleOf_dual`. -/
 theorem infinite_discriminantGroup_of_span_ne_top [FiniteDimensional ℝ E]
     (h : span ℝ (L : Set E) ≠ ⊤) : Infinite (DiscriminantGroup L) := by
   by_contra hfin
@@ -302,8 +322,8 @@ theorem infinite_discriminantGroup_of_span_ne_top [FiniteDimensional ℝ E]
     exact not_infinite_iff_finite.mp hfin
   exact h (span_eq_top_of_finite_quotient_smul_submoduleOf_dual 1)
 
-/-- In a nontrivial space, the zero lattice `⊥` has an infinite discriminant group: its dual is
-the whole space. -/
+/-- In a nontrivial space, the zero lattice {lean}`(⊥ : Submodule ℤ E)` has an infinite discriminant
+group: its dual is the whole space. -/
 instance infinite_discriminantGroup_bot [Nontrivial E] :
     Infinite (DiscriminantGroup (⊥ : Submodule ℤ E)) := by
   obtain ⟨x, hx⟩ := exists_ne (0 : E)
@@ -324,8 +344,8 @@ lattice. -/
 instance : AddGroup.FG (DiscriminantGroup L) :=
   Module.Finite.iff_addGroup_fg.mp inferInstance
 
-/-- The discriminant group of a full lattice of rank `n` is generated by `n` elements: the classes
-of a `ℤ`-basis of the dual lattice. -/
+/-- The discriminant group of a full lattice of rank $`n` is generated by $`n` elements: the classes
+of a $`\mathbb{Z}`-basis of the dual lattice. -/
 theorem rank_discriminantGroup_le : AddGroup.rank (DiscriminantGroup L) ≤ finrank ℝ E := by
   have : AddGroup.FG (dual L) := Module.Finite.iff_addGroup_fg.mp inferInstance
   calc AddGroup.rank (DiscriminantGroup L)
@@ -344,9 +364,10 @@ section Determinant
 
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- The determinant of a lattice `L`: the square of its covolume. For a full lattice it is the Gram
-determinant of any `ℤ`-basis of `L` (`det_eq_det_gram`), and for an integral lattice it is the
-order of the discriminant group (`IsIntegral.det_eq_card_discriminantGroup`). -/
+/-- The determinant of a lattice {lean}`L`: the square of its covolume. For a full lattice it is the
+Gram determinant of any $`\mathbb{Z}`-basis of {lean}`L` ({forward}`det_eq_det_gram`), and for an
+integral lattice it is the order of the discriminant group
+({forward}`IsIntegral.det_eq_card_discriminantGroup`). -/
 noncomputable def det (L : Submodule ℤ E) : ℝ :=
   covolume L ^ 2
 
@@ -368,7 +389,7 @@ theorem inv_covolume_eq_inv_sqrt_det :
   rw [det_def, Real.sqrt_sq (by unfold ZLattice.covolume; exact ENNReal.toReal_nonneg)]
 
 /-- The determinant of a full lattice is the determinant of the Gram matrix of any of its
-`ℤ`-bases. -/
+$`\mathbb{Z}`-bases. -/
 theorem det_eq_det_gram {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Basis ι ℤ L) :
     det L = (Matrix.gram ℝ fun i ↦ (b i : E)).det :=
   covolume_sq_eq_det_gram L b
@@ -392,14 +413,14 @@ theorem det_comap (e : F ≃ₗᵢ[ℝ] E) :
 
 variable {L}
 
-/-- For an integral lattice `L`, the determinant is the index of `L` in its dual. -/
+/-- For an integral lattice {lean}`L`, the determinant is the index of {lean}`L` in its dual. -/
 theorem IsIntegral.det_eq_relIndex (h : IsIntegral L) :
     det L = L.toAddSubgroup.relIndex (dual L).toAddSubgroup := by
   rw [← covolume_div_covolume_eq_relIndex' L (dual L) (isIntegral_iff_le_dual.mp h),
     covolume_dual, div_inv_eq_mul, det_def, sq]
 
-/-- For an integral lattice `L`, the determinant is the order of the discriminant group
-`L^∨ ⧸ L`. In particular it is a positive integer. -/
+/-- For an integral lattice {lean}`L`, the determinant is the order of the discriminant group
+$`L^\vee / L`. In particular it is a positive integer. -/
 theorem IsIntegral.det_eq_card_discriminantGroup (h : IsIntegral L) :
     det L = Nat.card (DiscriminantGroup L) := by
   rw [h.det_eq_relIndex, card_discriminantGroup]
@@ -439,8 +460,9 @@ theorem IsIntegral.one_le_covolume (h : IsIntegral L) (hspan : span ℝ (L : Set
   exact (one_le_sq_iff₀ (covolume_pos L volume).le).mp (det_def L ▸ h.one_le_det)
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- For an integral full lattice `L`, the Gram matrix of a `ℤ`-basis `b` in the integer-valued
-inner product `IsIntegral.integralForm` has determinant `|L^∨ / L| = det L`. -/
+/-- For an integral full lattice {lean}`L`, the Gram matrix of a $`\mathbb{Z}`-basis {lean}`b` in
+the integer-valued inner product {name}`IsIntegral.integralForm` has determinant
+$`\lvert L^\vee / L \rvert = \det L`. -/
 theorem IsIntegral.det_toMatrix_integralForm (h : IsIntegral L) {ι : Type*} [Fintype ι]
     [DecidableEq ι] (b : Basis ι ℤ L) :
     (LinearMap.BilinForm.toMatrix b h.integralForm).det = Nat.card (DiscriminantGroup L) := by
@@ -455,13 +477,13 @@ theorem IsIntegral.det_toMatrix_integralForm (h : IsIntegral L) {ι : Type*} [Fi
   simp [LinearMap.BilinForm.toMatrix_apply, Matrix.gram_apply]
 
 omit [MeasurableSpace E] [BorelSpace E] [DiscreteTopology L] [IsZLattice ℝ L] in
-/-- **The signed determinant of an even lattice is a discriminant.** For an even lattice `L` in a
-real inner product space of even dimension `2k`, the signed determinant `(-1)^k det L` is an
-integer congruent to `0` or `1` modulo `4`. Here `det L` appears as the order of the discriminant
-group, which for a full lattice it equals (`ZLattice.IsIntegral.det_eq_card_discriminantGroup`). If
-`L` does not span `E`, its discriminant group is infinite
-(`ZLattice.infinite_discriminantGroup_of_span_ne_top`), so `Nat.card` is `0` and the statement is
-trivial. -/
+/-- *The signed determinant of an even lattice is a discriminant.* For an even lattice {lean}`L` in
+a real inner product space of even dimension $`2k`, the signed determinant $`(-1)^k \det L` is an
+integer congruent to $`0` or $`1` modulo $`4`. Here $`\det L` appears as the order of the
+discriminant group, which for a full lattice it equals
+({name}`ZLattice.IsIntegral.det_eq_card_discriminantGroup`). If {lean}`L` does not span {lean}`E`,
+its discriminant group is infinite ({name}`ZLattice.infinite_discriminantGroup_of_span_ne_top`), so
+{name}`Nat.card` is $`0` and the statement is trivial. -/
 theorem IsEven.neg_one_pow_mul_card_discriminantGroup_modEq_zero_or_one (h : IsEven L) {k : ℕ}
     (hk : finrank ℝ E = 2 * k) :
     (-1) ^ k * (Nat.card (DiscriminantGroup L) : ℤ) ≡ 0 [ZMOD 4] ∨
@@ -533,10 +555,12 @@ open scoped Pointwise
 
 variable [FiniteDimensional ℝ E] {L : Submodule ℤ E} [DiscreteTopology L] [IsZLattice ℝ L]
 
-/-- For an integral full lattice `L` of rank `n`, `Nat.card (L^∨ / cL) = cⁿ |L^∨ / L|`: the tower
-`cL ≤ L ≤ L^∨` has indices `cⁿ` and `|L^∨ / L| = det L`. For `c ≠ 0` the quotient is therefore
-finite with `cⁿ |L^∨ / L|` elements; for `c = 0` and positive rank both sides are `0`, the value
-`Nat.card` gives an infinite type. -/
+/-- For an integral full lattice {lean}`L` of rank $`n`,
+$`\operatorname{card}(L^\vee / cL) = c^n \lvert L^\vee / L \rvert` (with {name}`Nat.card`): the
+tower $`cL \le L \le L^\vee` has indices $`c^n` and $`\lvert L^\vee / L \rvert = \det L`. For
+$`c \ne 0` the quotient is therefore finite with $`c^n \lvert L^\vee / L \rvert` elements; for
+$`c = 0` and positive rank both sides are $`0`, the value {name}`Nat.card` gives an infinite type.
+-/
 theorem IsIntegral.card_quotient_smul_submoduleOf_dual (h : IsIntegral L) (c : ℕ) :
     Nat.card (dual L ⧸ ((c : ℝ) • L).submoduleOf (dual L)) =
       c ^ finrank ℝ E * Nat.card (DiscriminantGroup L) := by
@@ -548,7 +572,7 @@ theorem IsIntegral.card_quotient_smul_submoduleOf_dual (h : IsIntegral L) (c : �
   exact (AddSubgroup.relIndex_mul_relIndex _ _ _ hcL
     (toAddSubgroup_mono (isIntegral_iff_le_dual.mp h))).symm
 
-/-- For an integral full lattice `L` and `c ≠ 0`, the quotient `L^∨ / cL` is finite. -/
+/-- For an integral full lattice {lean}`L` and $`c \ne 0`, the quotient $`L^\vee / cL` is finite. -/
 theorem IsIntegral.finite_quotient_smul_submoduleOf_dual (h : IsIntegral L) (c : ℕ) [NeZero c] :
     Finite (dual L ⧸ ((c : ℝ) • L).submoduleOf (dual L)) := by
   borelize E
@@ -557,8 +581,8 @@ theorem IsIntegral.finite_quotient_smul_submoduleOf_dual (h : IsIntegral L) (c :
   rw [h.card_quotient_smul_submoduleOf_dual]
   exact mul_ne_zero (pow_ne_zero _ (NeZero.ne c)) Nat.card_pos.ne'
 
-/-- When `c²` is irrational, every quotient `L^∨ ⧸ (L^∨ ∩ a L^∨ ∩ L)` of `L = c ℤ ⊆ ℝ` is
-infinite. -/
+/-- When $`c^2` is irrational, every quotient $`L^\vee / (L^\vee \cap a L^\vee \cap L)` of
+$`L = c \mathbb{Z} \subseteq \mathbb{R}` is infinite. -/
 theorem infinite_quotient_smul_dual_inf_of_irrational_sq {c : ℝ} (hc : Irrational (c ^ 2))
     (a : ℝ) :
     Infinite (dual (span ℤ {c} : Submodule ℤ ℝ) ⧸
@@ -585,7 +609,8 @@ theorem infinite_quotient_smul_dual_inf_of_irrational_sq {c : ℝ} (hc : Irratio
   exact Infinite.of_injective (quotEquivOfEqBot _ hbot).symm
     (quotEquivOfEqBot _ hbot).symm.injective
 
-/-- When `c²` is irrational, the discriminant group of `c ℤ ⊆ ℝ` is infinite. -/
+/-- When $`c^2` is irrational, the discriminant group of $`c \mathbb{Z} \subseteq \mathbb{R}` is
+infinite. -/
 theorem infinite_discriminantGroup_span_singleton_of_irrational_sq {c : ℝ}
     (hc : Irrational (c ^ 2)) :
     Infinite (DiscriminantGroup (span ℤ {c} : Submodule ℤ ℝ)) := by
@@ -596,8 +621,9 @@ theorem infinite_discriminantGroup_span_singleton_of_irrational_sq {c : ℝ}
   rw [DiscriminantGroup, heq]
   exact infinite_quotient_smul_dual_inf_of_irrational_sq hc 1
 
-/-- The discriminant group of `c ℤ ⊆ ℝ` is trivial if and only if `(m : ℝ) * c ^ 2 = 1` for some
-`m : ℤ` (equivalently, `c ≠ 0` and `c⁻² ∈ ℤ`). -/
+/-- The discriminant group of $`c \mathbb{Z} \subseteq \mathbb{R}` is trivial if and only if
+$`(m : \mathbb{R}) \cdot c^2 = 1` for some $`m : \mathbb{Z}` (equivalently, $`c \ne 0` and
+$`c^{-2} \in \mathbb{Z}`). -/
 theorem subsingleton_discriminantGroup_span_singleton_iff {c : ℝ} :
     Subsingleton (DiscriminantGroup (span ℤ {c} : Submodule ℤ ℝ)) ↔
       ∃ m : ℤ, (m : ℝ) * c ^ 2 = 1 :=

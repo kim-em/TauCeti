@@ -8,45 +8,53 @@ module
 public import TauCeti.Algebra.Module.ZLattice.Family.ContMDiff
 public import TauCeti.Algebra.Module.ZLattice.Family.HomeomorphProd
 public import TauCeti.Algebra.Module.ZLattice.Family.Isotrivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smooth global trivialization of a family of tori
 
-Let `P : Y → (Λ →ₗ[ℤ] E)` be a `C^n` family of full lattices in a finite-dimensional real normed
-space `E`, parametrized by a real manifold `Y`, and let `b` be a `ℤ`-basis of `Λ` indexed by `ι`.
-The orbit space `(Y × E)/Λ` of the period translation action is a `C^n` manifold
-(`TauCeti.isManifold_torusFamily`), and so is the standard torus
-`T = ℝ^ι/ℤ^ι`, the orbit space `AddAction.orbitRel.Quotient ℤ^ι (ι → ℝ)` of translation by the
-standard lattice `ℤ^ι = span ℤ (range (Pi.basisFun ℝ ι))`
-(`Submodule.instLieAddGroupOrbitRelQuotient`).
+Let $`P` from $`Y` to the $`\mathbb{Z}`-linear maps from $`\Lambda` to $`E` be a $`C^n` family of
+full lattices in a finite-dimensional real normed space $`E`, parametrized by a real manifold $`Y`,
+and let $`b` be a $`\mathbb{Z}`-basis of $`\Lambda` indexed by $`\iota`. The orbit space
+$`(Y \times E)/\Lambda` of the period translation action is a $`C^n` manifold
+({name}`TauCeti.isManifold_torusFamily`), and so is the standard torus
+$`T = \mathbb{R}^{\iota}/\mathbb{Z}^{\iota}`, the orbit space
+$`(\iota \to \mathbb{R})/\mathbb{Z}^{\iota}` of translation by the standard lattice
+$`\mathbb{Z}^{\iota}`, the {name}`Submodule.span` over $`\mathbb{Z}` of the range of
+{name}`Pi.basisFun` (the standard basis of $`\iota \to \mathbb{R}`)
+({name}`Submodule.instLieAddGroupOrbitRelQuotient`).
 
-This file proves that the global trivialization `[y, v] ↦ (y, [F_y⁻¹ v])` of
-`TauCeti.torusFamilyHomeomorphProd`, with `F_y⁻¹` the coordinate map of the period basis at `y`,
-is a `C^n` diffeomorphism `(Y × E)/Λ ≃ Y × T` over `Y` (`TauCeti.torusFamilyDiffeomorphProd`).
-This is the specialization of `TauCeti.torusFamilyLinearDiffeomorphProd` to the coordinate
-maps of the period bases, which depend `C^n` on `y`
-(`TauCeti.contMDiff_periodBasis_equivFunL`).
+This file proves that the global trivialization $`[y, v] \mapsto (y, [F_y^{-1} v])` of
+{name}`TauCeti.torusFamilyHomeomorphProd`, with $`F_y^{-1}` the coordinate map of the period basis
+at $`y`, is a $`C^n` diffeomorphism $`(Y \times E)/\Lambda \simeq Y \times T` over $`Y`
+({forward}`TauCeti.torusFamilyDiffeomorphProd`). This is the specialization of
+{name}`TauCeti.torusFamilyLinearDiffeomorphProd` to the coordinate maps of the period bases, which
+depend $`C^n` on $`y` ({name}`TauCeti.contMDiff_periodBasis_equivFunL`).
 
-The diffeomorphism is real-linear on fibres and depends on the basis `b`. Only a real `C^n`
-trivialization is constructed: no complex structure is supplied on `T`, and no holomorphic
+The diffeomorphism is real-linear on fibres and depends on the basis $`b`. Only a real $`C^n`
+trivialization is constructed: no complex structure is supplied on $`T`, and no holomorphic
 triviality of a complex family is claimed.
 
 ## Main definitions
 
-* `TauCeti.torusFamilyDiffeomorphProd`: the `C^n` diffeomorphism `(Y × E)/Λ ≃ Y × ℝ^ι/ℤ^ι` over
-  `Y`.
+* {forward}`TauCeti.torusFamilyDiffeomorphProd`: the $`C^n` diffeomorphism
+  $`(Y \times E)/\Lambda \simeq Y \times \mathbb{R}^{\iota}/\mathbb{Z}^{\iota}` over $`Y`.
 
 ## Main results
 
-* `TauCeti.torusFamilyDiffeomorphProd_mk`, `TauCeti.torusFamilyDiffeomorphProd_symm_mk`: the
-  diffeomorphism and its inverse on representatives.
-* `TauCeti.fst_torusFamilyDiffeomorphProd`: the diffeomorphism lies over `Y`.
-* `TauCeti.orbitRelQuotientAddEquiv_snd_torusFamilyDiffeomorphProd`: it is the homeomorphism
-  `TauCeti.torusFamilyHomeomorphProd`, read on the orbit-space model of the standard torus.
+* {forward}`TauCeti.torusFamilyDiffeomorphProd_mk`,
+  {forward}`TauCeti.torusFamilyDiffeomorphProd_symm_mk`: the diffeomorphism and its inverse on
+  representatives.
+* {forward}`TauCeti.fst_torusFamilyDiffeomorphProd`: the diffeomorphism lies over $`Y`.
+* {forward}`TauCeti.orbitRelQuotientAddEquiv_snd_torusFamilyDiffeomorphProd`: it is the
+  homeomorphism {name}`TauCeti.torusFamilyHomeomorphProd`, read on the orbit-space model of the
+  standard torus.
 
 ## References
 
-* Christina Birkenhake and Herbert Lange, *Complex Abelian Varieties*, second edition,
+* Christina Birkenhake and Herbert Lange, _Complex Abelian Varieties_, second edition,
   Grundlehren der mathematischen Wissenschaften 302, Springer, 2004, Chapter 8 (families of
   complex tori given by period matrices).
 -/
@@ -67,14 +75,16 @@ variable {EY : Type*} [NormedAddCommGroup EY] [NormedSpace ℝ EY] {H : Type*} [
   {ι : Type*} [Fintype ι] (b : Basis ι ℤ Λ) (hinj : ∀ y, Injective (P y)) {n : WithTop ℕ∞}
   [IsManifold I n Y] (hP : ∀ l, ContMDiff I 𝓘(ℝ, E) n fun y ↦ P y l)
 
-/-- **The smooth global trivialization** of a `C^n` family of full lattices. For a `ℤ`-basis `b`
-of `Λ` indexed by `ι`, the map `[y, v] ↦ (y, [F_y⁻¹ v])`, with `F_y⁻¹` the coordinate map of the
-period basis at `y`, is a `C^n` diffeomorphism from the orbit space `(Y × E)/Λ` of the period
-translation action to the product of `Y` with the standard torus `ℝ^ι/ℤ^ι`, the orbit space of
-translation by `span ℤ (range (Pi.basisFun ℝ ι))`. It lies over `Y`
-(`TauCeti.fst_torusFamilyDiffeomorphProd`), and as a map it is the homeomorphism
-`TauCeti.torusFamilyHomeomorphProd`
-(`TauCeti.orbitRelQuotientAddEquiv_snd_torusFamilyDiffeomorphProd`). -/
+/-- *The smooth global trivialization* of a $`C^n` family of full lattices. For a
+$`\mathbb{Z}`-basis {lean}`b` of {lean}`Λ` indexed by {lean}`ι`, the map
+$`[y, v] \mapsto (y, [F_y^{-1} v])`, with $`F_y^{-1}` the coordinate map of the period basis at
+$`y`, is a $`C^n` diffeomorphism from the orbit space $`(Y \times E)/\Lambda` of the period
+translation action to the product of {lean}`Y` with the standard torus
+$`\mathbb{R}^{\iota}/\mathbb{Z}^{\iota}`, the orbit space of translation by
+{lean}`span ℤ (range (Pi.basisFun ℝ ι))`. It lies over {lean}`Y`
+({forward}`TauCeti.fst_torusFamilyDiffeomorphProd`), and as a map it is the homeomorphism
+{name}`TauCeti.torusFamilyHomeomorphProd`
+({forward}`TauCeti.orbitRelQuotientAddEquiv_snd_torusFamilyDiffeomorphProd`). -/
 noncomputable def torusFamilyDiffeomorphProd :
     letI := periodAddAction P
     letI := torusFamilyChartedSpace (H := H) P (fun l ↦ (hP l).continuous) hinj
@@ -86,8 +96,8 @@ noncomputable def torusFamilyDiffeomorphProd :
       map_range_periodBasis_equivFun P b hinj) hinj hP
     (contMDiff_periodBasis_equivFunL P b hinj hP)
 
-/-- The smooth trivialization sends the class of `(y, v)` to `y` and the class of the period
-coordinates of `v` at `y`. -/
+/-- The smooth trivialization sends the class of $`(y, v)` to $`y` and the class of the period
+coordinates of $`v` at $`y`. -/
 @[simp] theorem torusFamilyDiffeomorphProd_mk (p : Y × E) :
     letI := periodAddAction P
     letI := torusFamilyChartedSpace (H := H) P (fun l ↦ (hP l).continuous) hinj
@@ -99,8 +109,8 @@ coordinates of `v` at `y`. -/
   simp only [torusFamilyDiffeomorphProd, torusFamilyLinearDiffeomorphProd_mk,
     ← ContinuousLinearEquiv.coe_toLinearEquiv, Basis.equivFunL_toLinearEquiv]
 
-/-- The inverse of the smooth trivialization sends `y` and the class of `x` to the class of
-`(y, ∑ i, x i • P y (b i))`. -/
+/-- The inverse of the smooth trivialization sends {lean}`y` and the class of {lean}`x` to the class
+of {lean}`(y, ∑ i, x i • P y (b i))`. -/
 @[simp] theorem torusFamilyDiffeomorphProd_symm_mk (y : Y) (x : ι → ℝ) :
     letI := periodAddAction P
     letI := torusFamilyChartedSpace (H := H) P (fun l ↦ (hP l).continuous) hinj
@@ -119,9 +129,9 @@ coordinates of `v` at `y`. -/
   induction z using Quotient.inductionOn
   simp
 
-/-- The smooth trivialization is the homeomorphism `TauCeti.torusFamilyHomeomorphProd`, whose
-fibre is the quotient module `ℝ^ι ⧸ ℤ^ι`, read on the orbit space of translation by `ℤ^ι` through
-`Submodule.orbitRelQuotientAddEquiv`. -/
+/-- The smooth trivialization is the homeomorphism {name}`TauCeti.torusFamilyHomeomorphProd`, whose
+fibre is the quotient module $`\mathbb{R}^{\iota} / \mathbb{Z}^{\iota}`, read on the orbit space of
+translation by $`\mathbb{Z}^{\iota}` through {name}`Submodule.orbitRelQuotientAddEquiv`. -/
 theorem orbitRelQuotientAddEquiv_snd_torusFamilyDiffeomorphProd
     (z : letI := periodAddAction P; AddAction.orbitRel.Quotient Λ (Y × E)) :
     letI := torusFamilyChartedSpace (H := H) P (fun l ↦ (hP l).continuous) hinj

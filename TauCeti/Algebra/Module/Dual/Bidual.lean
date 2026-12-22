@@ -22,12 +22,13 @@ required.
 
 ## Main results
 
-* {forward}`TauCeti.bijective_lcomp_of_evalEquiv`: precomposition
-  `(M →ₗ\[R\] N) → ((N →ₗ\[R\] E) →ₗ\[S\] (M →ₗ\[R\] E))` is bijective whenever evaluation
-  identifies $`N` with `(N →ₗ\[R\] E) →ₗ\[S\] E`.
-* {forward}`TauCeti.bijective_lcomp_of_bijective_applyₗ`: precomposition
-  `(M →ₗ\[R\] N) → ((N →ₗ\[R\] E) →ₗ\[R\] (M →ₗ\[R\] E))` is bijective whenever
-  {name}`LinearMap.applyₗ` is bijective on $`N`.
+* {forward}`TauCeti.bijective_lcomp_of_evalEquiv`: precomposition (from $`R`-linear maps $`M \to N`
+  to $`S`-linear maps from the $`R`-linear maps $`N \to E` to the $`R`-linear maps $`M \to E`) is
+  bijective whenever evaluation identifies $`N` with the $`S`-linear maps from the $`R`-linear maps
+  $`N \to E` to $`E`.
+* {forward}`TauCeti.bijective_lcomp_of_bijective_applyₗ`: precomposition (from $`R`-linear maps
+  $`M \to N` to $`R`-linear maps from the $`R`-linear maps $`N \to E` to the $`R`-linear maps
+  $`M \to E`) is bijective whenever {name}`LinearMap.applyₗ` is bijective on $`N`.
 -/
 
 public section

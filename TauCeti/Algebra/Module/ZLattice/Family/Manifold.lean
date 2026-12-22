@@ -15,80 +15,89 @@ import TauCeti.Geometry.Manifold.Immersion.Basic
 import TauCeti.Geometry.Manifold.Immersion.Differential
 import TauCeti.Geometry.Manifold.RegularValue
 import TauCeti.Geometry.Manifold.Submersion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The manifold structure of a family of tori
 
-Let `P : Y → (Λ →ₗ[ℤ] E)` be a family of full lattices in a finite-dimensional normed space `E`
-over a manifold `Y`, as in `TauCeti.Algebra.Module.ZLattice.Family.Basic`: each period
-`y ↦ P y l` is continuous, and each `P y` is injective with discrete, full range. The period
-translation action `l +ᵥ (y, v) = (y, v + P y l)` of `Λ` on `Y × E` is free and properly
-discontinuous, so its standard orbit space `(Y × E)/Λ` carries Mathlib's quotient atlas
-`AddAction.instChartedSpaceQuotient`, installed here from the direct hypotheses on `P` as
-`TauCeti.torusFamilyChartedSpace`.
+Let $`P`, sending each $`y \in Y` to a $`\mathbb{Z}`-linear map $`\Lambda \to E`, be a family of
+full lattices in a finite-dimensional normed space $`E` over a manifold $`Y`, as in
+{module}`TauCeti.Algebra.Module.ZLattice.Family.Basic`: each period $`y \mapsto P y l` is
+continuous, and each $`P(y)` is injective with discrete, full range. The period translation action
+$`l +_{v} (y, v) = (y, v + P(y)(l))` of $`\Lambda` on $`Y \times E` is free and properly
+discontinuous, so its standard orbit space $`(Y \times E)/\Lambda` carries Mathlib's quotient atlas
+{name}`AddAction.instChartedSpaceQuotient`, installed here from the direct hypotheses on $`P` as
+{forward}`TauCeti.torusFamilyChartedSpace`.
 
-If the periods are `C^n` for a model `I` of `Y` over a field `𝕜`, the period translations are
-`C^n`, so `(Y × E)/Λ` is a `C^n` manifold and the orbit map `q : Y × E → (Y × E)/Λ` is a `C^n`
-local diffeomorphism. It is also a covering map
-(`TauCeti.isAddQuotientCoveringMap_torusFamily_mk`). The projection `p : (Y × E)/Λ → Y` of the
-family is a `C^n` submersion with complement `E`: in a chart of `(Y × E)/Λ` read through a local
-section of `q` and in the matching chart of `Y`, it is the first projection. The zero section
-`y ↦ [y, 0]` and the inclusion `E ⧸ LinearMap.range (P y) → (Y × E)/Λ` of each fibre are `C^n`.
+If the periods are $`C^n` for a model $`I` of $`Y` over a field $`\mathbb{k}`, the period
+translations are $`C^n`, so $`(Y \times E)/\Lambda` is a $`C^n` manifold and the orbit map
+$`q : Y \times E \to (Y \times E)/\Lambda` is a $`C^n` local diffeomorphism. It is also a covering
+map ({name}`TauCeti.isAddQuotientCoveringMap_torusFamily_mk`). The projection
+$`p : (Y \times E)/\Lambda \to Y` of the family is a $`C^n` submersion with complement $`E`: in a
+chart of $`(Y \times E)/\Lambda` read through a local section of $`q` and in the matching chart of
+$`Y`, it is the first projection. The zero section $`y \mapsto [y, 0]` and the inclusion
+$`E / \operatorname{range}(P(y)) \to (Y \times E)/\Lambda` of each fibre are $`C^n`.
 
-For a complex manifold `Y`, a finite-dimensional complex normed space `E`, `𝕜 = ℂ` and holomorphic
-periods, these say that `(Y × E)/Λ` is a complex manifold, `q` is a local biholomorphism and a
-covering map, and `p` is a holomorphic submersion. The maps `q` and `p` are different: `q` has
-discrete fibres, while the fibre of `p` over `y` is the torus `E ⧸ LinearMap.range (P y)`
-(`TauCeti.torusFamilyFiberHomeomorph`), so `p` is not a local diffeomorphism when `E ≠ 0`.
+For a complex manifold $`Y`, a finite-dimensional complex normed space $`E`,
+$`\mathbb{k} = \mathbb{C}` and holomorphic periods, these say that $`(Y \times E)/\Lambda` is a
+complex manifold, $`q` is a local biholomorphism and a covering map, and $`p` is a holomorphic
+submersion. The maps $`q` and $`p` are different: $`q` has discrete fibres, while the fibre of $`p`
+over $`y` is the torus $`E / \operatorname{range}(P(y))`
+({name}`TauCeti.torusFamilyFiberHomeomorph`), so $`p` is not a local diffeomorphism when $`E \ne 0`.
 
-Over `𝕜 = ℝ` or `ℂ`, for a boundaryless model of `Y` and `n ≥ 1`, the inclusion
-`E ⧸ LinearMap.range (P y) → (Y × E)/Λ` of the fibre over `y` is a `C^n` embedding in Mathlib's
-sense, `Manifold.IsSmoothEmbedding`: an immersion which is a homeomorphism onto its image. Its
-image is the literal fibre `p⁻¹(y)` (`TauCeti.range_torusFamilyFiberMap`), its tangent image at
-each point is the vertical tangent space `ker dp`, and a map into `E ⧸ LinearMap.range (P y)` is
-`C^n` exactly when its composite with the inclusion is. For a complex family this identifies the
-fibre over `y`, as an embedded complex submanifold of the total space, biholomorphically with the
-complex torus `E ⧸ LinearMap.range (P y)`. The immersion property is read off from a local left
-inverse of the inclusion: a local inverse of `q` near `[y, v]`, followed by the second projection
-and the orbit map of `E`.
+Over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, for a boundaryless model of $`Y` and $`n \ge 1`,
+the inclusion $`E / \operatorname{range}(P(y)) \to (Y \times E)/\Lambda` of the fibre over $`y` is a
+$`C^n` embedding in Mathlib's sense, {name}`Manifold.IsSmoothEmbedding`: an immersion which is a
+homeomorphism onto its image. Its image is the literal fibre $`p^{-1}(y)`
+({name}`TauCeti.range_torusFamilyFiberMap`), its tangent image at each point is the vertical tangent
+space $`\ker dp`, and a map into $`E / \operatorname{range}(P(y))` is $`C^n` exactly when its
+composite with the inclusion is. For a complex family this identifies the fibre over $`y`, as an
+embedded complex submanifold of the total space, biholomorphically with the complex torus
+$`E / \operatorname{range}(P(y))`. The immersion property is read off from a local left inverse of
+the inclusion: a local inverse of $`q` near $`[y, v]`, followed by the second projection and the
+orbit map of $`E`.
 
-The real structure of `E` enters only through the lattice hypotheses, and the regularity statements
-use the `𝕜`-structure; for a complex space `E` these are its real and complex structures.
+The real structure of $`E` enters only through the lattice hypotheses, and the regularity statements
+use the $`\mathbb{k}`-structure; for a complex space $`E` these are its real and complex structures.
 
 ## Main definitions
 
-* `TauCeti.torusFamilyChartedSpace`: the quotient atlas on `(Y × E)/Λ`.
+* {forward}`TauCeti.torusFamilyChartedSpace`: the quotient atlas on $`(Y \times E)/\Lambda`.
 
 ## Main results
 
-* `TauCeti.exists_torusFamilyProjection_symm_eq_of_mem_atlas`: every chart of `(Y × E)/Λ` reads
-  the projection `p` as its first coordinate followed by the inverse of a chart of `Y`.
-* `TauCeti.contMDiffConstVAdd_periodAddAction`: `C^n` periods give `C^n` period translations.
-* `TauCeti.isManifold_torusFamily`: `(Y × E)/Λ` is a `C^n` manifold.
-* `TauCeti.isLocalDiffeomorph_torusFamily_mk`: the orbit map `q` is a `C^n` local
+* {forward}`TauCeti.exists_torusFamilyProjection_symm_eq_of_mem_atlas`: every chart of
+  $`(Y \times E)/\Lambda` reads the projection $`p` as its first coordinate followed by the inverse
+  of a chart of $`Y`.
+* {forward}`TauCeti.contMDiffConstVAdd_periodAddAction`: $`C^n` periods give $`C^n` period
+  translations.
+* {forward}`TauCeti.isManifold_torusFamily`: $`(Y \times E)/\Lambda` is a $`C^n` manifold.
+* {forward}`TauCeti.isLocalDiffeomorph_torusFamily_mk`: the orbit map $`q` is a $`C^n` local
   diffeomorphism.
-* `TauCeti.isSubmersionOfComplement_torusFamilyProjection`: the projection `p` is a `C^n`
-  submersion with complement `E`; in particular it is `C^n`
-  (`TauCeti.contMDiff_torusFamilyProjection`).
-* `TauCeti.contMDiff_torusFamily_mk_zero`: the zero section is `C^n`.
-* `TauCeti.contMDiff_torusFamilyFiberMap`: the inclusion of each fibre is `C^n`.
-* `TauCeti.isImmersion_torusFamilyFiberMap`,
-  `TauCeti.isSmoothEmbedding_torusFamilyFiberMap`: the inclusion of each fibre is a `C^n`
-  immersion and a `C^n` embedding.
-* `TauCeti.range_mfderiv_torusFamilyFiberMap`: the tangent image of the fibre is the kernel of
-  the derivative of the projection.
-* `TauCeti.contMDiff_torusFamilyFiberMap_comp_iff`: a map into the fibre torus is `C^n` exactly
-  when its composite with the inclusion of the fibre is.
+* {forward}`TauCeti.isSubmersionOfComplement_torusFamilyProjection`: the projection $`p` is a $`C^n`
+  submersion with complement $`E`; in particular it is $`C^n`
+  ({forward}`TauCeti.contMDiff_torusFamilyProjection`).
+* {forward}`TauCeti.contMDiff_torusFamily_mk_zero`: the zero section is $`C^n`.
+* {forward}`TauCeti.contMDiff_torusFamilyFiberMap`: the inclusion of each fibre is $`C^n`.
+* {forward}`TauCeti.isImmersion_torusFamilyFiberMap`,
+  {forward}`TauCeti.isSmoothEmbedding_torusFamilyFiberMap`: the inclusion of each fibre is a $`C^n`
+  immersion and a $`C^n` embedding.
+* {forward}`TauCeti.range_mfderiv_torusFamilyFiberMap`: the tangent image of the fibre is the kernel
+  of the derivative of the projection.
+* {forward}`TauCeti.contMDiff_torusFamilyFiberMap_comp_iff`: a map into the fibre torus is $`C^n`
+  exactly when its composite with the inclusion of the fibre is.
 
 ## References
 
-* Christina Birkenhake and Herbert Lange, *Complex Abelian Varieties*, second edition,
+* Christina Birkenhake and Herbert Lange, _Complex Abelian Varieties_, second edition,
   Grundlehren der mathematischen Wissenschaften 302, Springer, 2004, Chapter 8 (families of
   complex tori given by period matrices).
 * Tau Ceti PR [#20968](https://github.com/TauCetiProject/TauCeti/pull/20968) (closed, unmerged)
   installed the same quotient atlas and proved the manifold and local-diffeomorphism statements;
-  `TauCeti.torusFamilyChartedSpace`, `TauCeti.isManifold_torusFamily` and
-  `TauCeti.isLocalDiffeomorph_torusFamily_mk` follow its outline.
+  {forward}`TauCeti.torusFamilyChartedSpace`, {forward}`TauCeti.isManifold_torusFamily` and
+  {forward}`TauCeti.isLocalDiffeomorph_torusFamily_mk` follow its outline.
 -/
 
 public section
@@ -105,8 +114,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {EY : Type*} [NormedAddCo
   {Y : Type*} [TopologicalSpace Y] [ChartedSpace H Y] {Λ : Type*} [AddCommGroup Λ]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] (P : Y → Λ →ₗ[ℤ] E) {n : WithTop ℕ∞}
 
-/-- If every period `y ↦ P y l` is `C^n`, then every period translation
-`(y, v) ↦ (y, v + P y l)` of `Y × E` is `C^n`. -/
+/-- If every period $`y \mapsto P y l` is $`C^n`, then every period translation
+$`(y, v) \mapsto (y, v + P y l)` of $`Y \times E` is $`C^n`. -/
 theorem contMDiffConstVAdd_periodAddAction (hP : ∀ l, ContMDiff I 𝓘(𝕜, E) n fun y ↦ P y l) :
     letI := periodAddAction P
     ContMDiffConstVAdd (I.prod 𝓘(𝕜, E)) n Λ (Y × E) := by
@@ -128,10 +137,10 @@ variable {Y : Type*} [TopologicalSpace Y] {Λ : Type*} [AddCommGroup Λ]
 
 variable {H : Type*} [TopologicalSpace H] [ChartedSpace H Y]
 
-/-- **The atlas of a family of tori.** For a continuous family of full lattices, Mathlib's quotient
-atlas `AddAction.instChartedSpaceQuotient` on the orbit space `(Y × E)/Λ` of the period
-translation action: its charts are local sections of the orbit map followed by charts of `Y × E`.
-It does not depend on the proofs `hcont` and `hinj`. -/
+/-- *The atlas of a family of tori.* For a continuous family of full lattices, Mathlib's quotient
+atlas {name}`AddAction.instChartedSpaceQuotient` on the orbit space $`(Y \times E)/\Lambda` of the
+period translation action: its charts are local sections of the orbit map followed by charts of
+$`Y \times E`. It does not depend on the proofs {lean}`hcont` and {lean}`hinj`. -/
 @[instance_reducible]
 noncomputable def torusFamilyChartedSpace :
     letI := periodAddAction P
@@ -142,10 +151,10 @@ noncomputable def torusFamilyChartedSpace :
   haveI := isCancelVAdd_periodAddAction P hinj
   AddAction.instChartedSpaceQuotient
 
-/-- **Charts of a family of tori are adapted to the projection.** Every chart `e` of the atlas of
-`(Y × E)/Λ` reads the projection to `Y` as the first coordinate followed by the inverse of a chart
-of `Y`: there is a point `y` such that `p (e.symm (u, v)) = (chartAt H y).symm u` on the target
-of `e`. -/
+/-- *Charts of a family of tori are adapted to the projection.* Every chart {lean}`e` of the atlas
+of $`(Y \times E)/\Lambda` reads the projection to {lean}`Y` as the first coordinate followed by the
+inverse of a chart of {lean}`Y`: there is a point $`y` such that
+$`p(e^{-1}(u, v)) = (\operatorname{chartAt}(H, y))^{-1}(u)` on the target of {lean}`e`. -/
 theorem exists_torusFamilyProjection_symm_eq_of_mem_atlas
     {e : letI := periodAddAction P
       OpenPartialHomeomorph (AddAction.orbitRel.Quotient Λ (Y × E)) (ModelProd H E)}
@@ -180,8 +189,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {EY : Type*} [NormedAddCo
   (hinj : ∀ y, Injective (P y)) {n : WithTop ℕ∞} [IsManifold I n Y]
   (hP : ∀ l, ContMDiff I 𝓘(𝕜, E) n fun y ↦ P y l)
 
-/-- **A family of tori is a manifold.** For a `C^n` family of full lattices, the orbit space
-`(Y × E)/Λ` of the period translation action is a `C^n` manifold for the quotient atlas. -/
+/-- *A family of tori is a manifold.* For a $`C^n` family of full lattices, the orbit space
+$`(Y \times E)/\Lambda` of the period translation action is a $`C^n` manifold for the quotient
+atlas. -/
 theorem isManifold_torusFamily :
     letI := periodAddAction P
     letI := torusFamilyChartedSpace (H := H) P (fun l ↦ (hP l).continuous) hinj
@@ -193,9 +203,9 @@ theorem isManifold_torusFamily :
   have := contMDiffConstVAdd_periodAddAction P hP
   exact inferInstance
 
-/-- **The orbit map is a local diffeomorphism.** For a `C^n` family of full lattices, the orbit map
-`Y × E → (Y × E)/Λ` is a `C^n` local diffeomorphism for the quotient atlas. For holomorphic
-periods of a complex family it is a local biholomorphism. -/
+/-- *The orbit map is a local diffeomorphism.* For a $`C^n` family of full lattices, the orbit map
+$`Y \times E \to (Y \times E)/\Lambda` is a $`C^n` local diffeomorphism for the quotient atlas. For
+holomorphic periods of a complex family it is a local biholomorphism. -/
 theorem isLocalDiffeomorph_torusFamily_mk :
     letI := periodAddAction P
     letI := torusFamilyChartedSpace (H := H) P (fun l ↦ (hP l).continuous) hinj
@@ -208,10 +218,11 @@ theorem isLocalDiffeomorph_torusFamily_mk :
   have := contMDiffConstVAdd_periodAddAction P hP
   exact isLocalDiffeomorph_addQuotientMk
 
-/-- **The projection of a family of tori is a submersion.** For a `C^n` family of full lattices,
-the projection `(Y × E)/Λ → Y` is a `C^n` submersion with complement `E`: around each point there
-are a chart of `(Y × E)/Λ`, given by a local section of the orbit map followed by a product chart
-of `Y × E`, and a chart of `Y`, in which the projection is `(u, v) ↦ u`. -/
+/-- *The projection of a family of tori is a submersion.* For a $`C^n` family of full lattices, the
+projection $`(Y \times E)/\Lambda \to Y` is a $`C^n` submersion with complement {lean}`E`: around
+each point there are a chart of $`(Y \times E)/\Lambda`, given by a local section of the orbit map
+followed by a product chart of $`Y \times E`, and a chart of {lean}`Y`, in which the projection is
+$`(u, v) \mapsto u`. -/
 theorem isSubmersionOfComplement_torusFamilyProjection :
     letI := periodAddAction P
     letI := torusFamilyChartedSpace (H := H) P (fun l ↦ (hP l).continuous) hinj
@@ -254,9 +265,9 @@ theorem isSubmersionOfComplement_torusFamilyProjection :
       ModelWithCorners.prod_symm_apply, ContinuousLinearEquiv.coe_refl', id_eq, comp_apply]
     rw [OpenPartialHomeomorph.prod_symm_apply, (chartAt H z.1).right_inv hwc.1, I.right_inv hwI.1]
 
-/-- **The projection of a family of tori is `C^n`.** For a `C^n` family of full lattices, the
-projection `(Y × E)/Λ → Y` is `C^n`; for holomorphic periods of a complex family it is
-holomorphic. -/
+/-- *The projection of a family of tori is $`C^n`.* For a $`C^n` family of full lattices, the
+projection $`(Y \times E)/\Lambda \to Y` is $`C^n`; for holomorphic periods of a complex family it
+is holomorphic. -/
 theorem contMDiff_torusFamilyProjection :
     letI := periodAddAction P
     letI := torusFamilyChartedSpace (H := H) P (fun l ↦ (hP l).continuous) hinj
@@ -265,8 +276,8 @@ theorem contMDiff_torusFamilyProjection :
   let _ := torusFamilyChartedSpace (H := H) P (fun l ↦ (hP l).continuous) hinj
   exact (isSubmersionOfComplement_torusFamilyProjection P hinj hP).contMDiff
 
-/-- **The zero section of a family of tori is `C^n`.** For a `C^n` family of full lattices, the
-zero section `y ↦ [y, 0]` of the projection `(Y × E)/Λ → Y` is `C^n`. -/
+/-- *The zero section of a family of tori is $`C^n`.* For a $`C^n` family of full lattices, the
+zero section $`y \mapsto [y, 0]` of the projection $`(Y \times E)/\Lambda \to Y` is $`C^n`. -/
 theorem contMDiff_torusFamily_mk_zero :
     letI := periodAddAction P
     letI := torusFamilyChartedSpace (H := H) P (fun l ↦ (hP l).continuous) hinj
@@ -277,9 +288,9 @@ theorem contMDiff_torusFamily_mk_zero :
   exact (isLocalDiffeomorph_torusFamily_mk P hinj hP).contMDiff.comp
     (contMDiff_id.prodMk contMDiff_const)
 
-/-- **The inclusion of a fibre is `C^n`.** For a `C^n` family of full lattices, the map
-`E ⧸ LinearMap.range (P y) → (Y × E)/Λ`, `[v] ↦ [y, v]`, from the quotient manifold of `E` by the
-periods at `y` is `C^n`. -/
+/-- *The inclusion of a fibre is $`C^n`.* For a $`C^n` family of full lattices, the map
+$`E / \operatorname{range}(P(y)) \to (Y \times E)/\Lambda`, $`[v] \mapsto [y, v]`, from the quotient
+manifold of {lean}`E` by the periods at {lean}`y` is $`C^n`. -/
 theorem contMDiff_torusFamilyFiberMap (y : Y) :
     letI := periodAddAction P
     letI := torusFamilyChartedSpace (H := H) P (fun l ↦ (hP l).continuous) hinj
@@ -307,9 +318,10 @@ variable {𝕜 : Type*} [RCLike 𝕜] {EY : Type*} [NormedAddCommGroup EY] [Norm
   (hinj : ∀ y, Injective (P y)) {n : WithTop ℕ∞} [IsManifold I n Y]
   (hP : ∀ l, ContMDiff I 𝓘(𝕜, E) n fun y ↦ P y l)
 
-/-- **The inclusion of a fibre is an immersion.** For a `C^n` family of full lattices over a
-boundaryless manifold, `n ≥ 1`, the map
-`E ⧸ LinearMap.range (P y) → (Y × E)/Λ`, `[v] ↦ [y, v]`, is a `C^n` immersion. -/
+/-- *The inclusion of a fibre is an immersion.* For a $`C^n` family of full lattices over a
+boundaryless manifold, $`n \ge 1`, the map
+$`E / \operatorname{range}(P(y)) \to (Y \times E)/\Lambda`, $`[v] \mapsto [y, v]`, is a $`C^n`
+immersion. -/
 theorem isImmersion_torusFamilyFiberMap (hn : 1 ≤ n) (y : Y) :
     letI := periodAddAction P
     letI := torusFamilyChartedSpace (H := H) P (fun l ↦ (hP l).continuous) hinj
@@ -354,12 +366,12 @@ theorem isImmersion_torusFamilyFiberMap (hn : 1 ≤ n) (y : Y) :
         hq.localInverse (torusFamilyFiberMap P y z) := Prod.ext hy.symm rfl
     rw [comp_apply, torusFamilyFiberMap_mk, id_eq, hp, hqz]
 
-/-- **The inclusion of a fibre is an embedding.** For a `C^n` family of full lattices over a
-boundaryless manifold, `n ≥ 1`, the map
-`E ⧸ LinearMap.range (P y) → (Y × E)/Λ`, `[v] ↦ [y, v]`, is a `C^n` embedding, with image the
-fibre over `y` (`TauCeti.range_torusFamilyFiberMap`). For holomorphic periods of a complex family
-and `n = ω`, it embeds the complex torus `E ⧸ LinearMap.range (P y)` holomorphically onto the
-fibre. -/
+/-- *The inclusion of a fibre is an embedding.* For a $`C^n` family of full lattices over a
+boundaryless manifold, $`n \ge 1`, the map
+$`E / \operatorname{range}(P(y)) \to (Y \times E)/\Lambda`, $`[v] \mapsto [y, v]`, is a $`C^n`
+embedding, with image the fibre over {lean}`y` ({name}`TauCeti.range_torusFamilyFiberMap`). For
+holomorphic periods of a complex family and $`n = \omega`, it embeds the complex torus
+{lean}`E ⧸ LinearMap.range (P y)` holomorphically onto the fibre. -/
 theorem isSmoothEmbedding_torusFamilyFiberMap (hn : 1 ≤ n) (y : Y) :
     letI := periodAddAction P
     letI := torusFamilyChartedSpace (H := H) P (fun l ↦ (hP l).continuous) hinj
@@ -369,10 +381,10 @@ theorem isSmoothEmbedding_torusFamilyFiberMap (hn : 1 ≤ n) (y : Y) :
   exact ⟨isImmersion_torusFamilyFiberMap P hinj hP hn y,
     isEmbedding_torusFamilyFiberMap P y fun l ↦ (hP l).continuous⟩
 
-/-- **The tangent space of a fibre is vertical.** For a `C^n` family of full lattices over a
-boundaryless manifold, `n ≥ 1`, the image of the derivative of the
-inclusion `E ⧸ LinearMap.range (P y) → (Y × E)/Λ` at any point is the kernel of the derivative of
-the projection `(Y × E)/Λ → Y` at its image. -/
+/-- *The tangent space of a fibre is vertical.* For a $`C^n` family of full lattices over a
+boundaryless manifold, $`n \ge 1`, the image of the derivative of the inclusion
+$`E / \operatorname{range}(P(y)) \to (Y \times E)/\Lambda` at any point is the kernel of the
+derivative of the projection $`(Y \times E)/\Lambda \to Y` at its image. -/
 theorem range_mfderiv_torusFamilyFiberMap (hn : 1 ≤ n) (y : Y)
     (z : AddAction.orbitRel.Quotient (LinearMap.range (P y)) E) :
     letI := periodAddAction P
@@ -395,11 +407,11 @@ theorem range_mfderiv_torusFamilyFiberMap (hn : 1 ≤ n) (y : Y)
     (((isImmersion_torusFamilyFiberMap P hinj hP hn y).isImmersionAt z).mfderiv_injective hn0) ?_
   rw [Module.finrank_prod, add_comm]
 
-/-- **Maps into a fibre.** For a `C^n` family of full lattices over a boundaryless manifold,
-`n ≥ 1`, a map `g` into `E ⧸ LinearMap.range (P y)` is `C^n` exactly
-when its composite with the inclusion `[v] ↦ [y, v]` of the fibre over `y` is `C^n`. Every map into
-the total space with values in the fibre over `y` is such a composite
-(`TauCeti.range_torusFamilyFiberMap`). -/
+/-- *Maps into a fibre.* For a $`C^n` family of full lattices over a boundaryless manifold,
+$`n \ge 1`, a map {lean}`g` into {lean}`E ⧸ LinearMap.range (P y)` is $`C^n` exactly when its
+composite with the inclusion $`[v] \mapsto [y, v]` of the fibre over {lean}`y` is $`C^n`. Every map
+into the total space with values in the fibre over {lean}`y` is such a composite
+({name}`TauCeti.range_torusFamilyFiberMap`). -/
 theorem contMDiff_torusFamilyFiberMap_comp_iff (hn : 1 ≤ n) (y : Y)
     {EM : Type*} [NormedAddCommGroup EM] [NormedSpace 𝕜 EM] {HM : Type*} [TopologicalSpace HM]
     {J : ModelWithCorners 𝕜 EM HM} {M : Type*} [TopologicalSpace M] [ChartedSpace HM M]

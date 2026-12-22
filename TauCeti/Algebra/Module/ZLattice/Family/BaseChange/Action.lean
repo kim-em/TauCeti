@@ -9,57 +9,69 @@ public import TauCeti.Algebra.Module.ZLattice.Family.Action
 public import TauCeti.Algebra.Module.ZLattice.Family.BaseChange.AffineAction
 public import TauCeti.Algebra.Module.ZLattice.Family.BaseChange.ContMDiff
 public import TauCeti.Geometry.Manifold.Quotient.Descent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth equivariant base change of actions on families of tori
 
-Let `P : Y → (Λ →ₗ[ℤ] E)` be a `C^n` family of full period lattices over a `C^n` manifold `Y`,
-carrying a `C^n` affine action `g • [y, v] = R g y v +ᵥ b g y` of `Γ`
-(`TauCeti.torusFamilyAffineMulAction`, `TauCeti.contMDiffConstSMul_torusFamilyAffineMulAction`).
-Given a `C^n` map `f : Z → Y` intertwining an action of `Γ'` on a `C^n` manifold `Z` with the
-action of `Γ` on `Y` along `σ : Γ' →* Γ`, this file proves that the pulled-back affine action on
-`(Z × E)/Λ` is `C^n`, descends `C^m`-smoothly (`m ≤ n`) to free properly discontinuous second
-quotients `((Z × E)/Λ)/Γ' → ((Y × E)/Λ)/Γ`, and restricts any properly discontinuous `C^n` affine
-action over `Y` to a free properly discontinuous `C^n` action over `TauCeti.freeLocus Γ Y`.
+Let $`P`, assigning to each point of $`Y` a $`\mathbb{Z}`-linear map from $`\Lambda` to $`E`, be a
+$`C^n` family of full period lattices over a $`C^n` manifold $`Y`, carrying a $`C^n` affine action
+$`g \cdot [y, v] = R(g, y, v) +_{v} b(g, y)` of $`\Gamma`
+({name}`TauCeti.torusFamilyAffineMulAction`,
+{name}`TauCeti.contMDiffConstSMul_torusFamilyAffineMulAction`). Given a $`C^n` map $`f : Z \to Y`
+intertwining an action of $`\Gamma'` on a $`C^n` manifold $`Z` with the action of $`\Gamma` on $`Y`
+along a monoid homomorphism $`\sigma : \Gamma' \to \Gamma`, this file proves that the pulled-back
+affine action on $`(Z \times E)/\Lambda` is $`C^n`, descends $`C^m`-smoothly ($`m \le n`) to free
+properly discontinuous second quotients
+$`((Z \times E)/\Lambda)/\Gamma' \to ((Y \times E)/\Lambda)/\Gamma`, and restricts any properly
+discontinuous $`C^n` affine action over $`Y` to a free properly discontinuous $`C^n` action over
+$`\operatorname{freeLocus}(\Gamma, Y)`.
 
-* `TauCeti.contMDiff_torusFamilyBaseChangeTranslation` proves that the pulled-back torus-valued
-  translation section `TauCeti.torusFamilyBaseChangeTranslation` is `C^n` without requiring
-  vector-space lifts.
-* `TauCeti.contMDiff_torusFamilyBaseChangeAffineMap`,
-  `TauCeti.contMDiffConstSMul_torusFamilyBaseChangeAffineMulAction`, and
-  `TauCeti.contMDiffConstSMul_torusFamilyBaseChangeLinearMulAction` give `C^n` regularity of the
-  pulled-back affine and linear actions.
-* `TauCeti.contMDiff_orbitRelQuotientMap_torusFamilyAffineBaseChangeHom` proves that when `Γ` and
-  `Γ'` act properly discontinuously on the bases and freely on the total spaces `(Y × E)/Λ` and
-  `(Z × E)/Λ` (freeness on the bases is not required), the induced map of second-quotient
-  manifolds `((Z × E)/Λ)/Γ' → ((Y × E)/Λ)/Γ` is `C^m` for `m ≤ n`. Over `𝕜 = ℂ` with holomorphic
-  data, it is holomorphic.
-* Restricting along `Subtype.val : TauCeti.freeLocus Γ Y → Y` needs no freeness assumption on `Y`
-  or on `(Y × E)/Λ`: the second quotient `((freeLocus Γ Y × E)/Λ)/Γ` is a `C^n` manifold
-  (`TauCeti.isManifold_torusFamilyAffineQuotient_freeLocus`), embeds as an open subset into the
-  full second quotient `((Y × E)/Λ)/Γ`
-  (`TauCeti.isOpenEmbedding_orbitRelQuotientMap_torusFamilyAffineBaseChangeHom_freeLocus`), and
-  maps `C^m`-smoothly into `((Y × E)/Λ)/Γ` whenever `Γ` acts freely on `(Y × E)/Λ`
-  (`TauCeti.contMDiff_orbitRelQuotientMap_torusFamilyAffineBaseChangeHom_freeLocus`).
+* {forward}`TauCeti.contMDiff_torusFamilyBaseChangeTranslation` proves that the pulled-back
+  torus-valued translation section {name}`TauCeti.torusFamilyBaseChangeTranslation` is $`C^n`
+  without requiring vector-space lifts.
+* {forward}`TauCeti.contMDiff_torusFamilyBaseChangeAffineMap`,
+  {forward}`TauCeti.contMDiffConstSMul_torusFamilyBaseChangeAffineMulAction`, and
+  {forward}`TauCeti.contMDiffConstSMul_torusFamilyBaseChangeLinearMulAction` give $`C^n` regularity
+  of the pulled-back affine and linear actions.
+* {forward}`TauCeti.contMDiff_orbitRelQuotientMap_torusFamilyAffineBaseChangeHom` proves that when
+  $`\Gamma` and $`\Gamma'` act properly discontinuously on the bases and freely on the total spaces
+  $`(Y \times E)/\Lambda` and $`(Z \times E)/\Lambda` (freeness on the bases is not required), the
+  induced map of second-quotient manifolds
+  $`((Z \times E)/\Lambda)/\Gamma' \to ((Y \times E)/\Lambda)/\Gamma` is $`C^m` for $`m \le n`. Over
+  $`\mathbb{k} = \mathbb{C}` with holomorphic data, it is holomorphic.
+* Restricting along the inclusion {name}`Subtype.val` of the free locus
+  $`\operatorname{freeLocus}(\Gamma, Y)` ({name}`TauCeti.freeLocus`) into $`Y` needs no freeness
+  assumption on $`Y` or on $`(Y \times E)/\Lambda`: the second quotient
+  $`((\operatorname{freeLocus}(\Gamma, Y) \times E)/\Lambda)/\Gamma` is a $`C^n` manifold
+  ({forward}`TauCeti.isManifold_torusFamilyAffineQuotient_freeLocus`), embeds as an open subset into
+  the full second quotient $`((Y \times E)/\Lambda)/\Gamma`
+  ({name}`TauCeti.isOpenEmbedding_orbitRelQuotientMap_torusFamilyAffineBaseChangeHom_freeLocus`),
+  and maps $`C^m`-smoothly into $`((Y \times E)/\Lambda)/\Gamma` whenever $`\Gamma` acts freely on
+  $`(Y \times E)/\Lambda`
+  ({forward}`TauCeti.contMDiff_orbitRelQuotientMap_torusFamilyAffineBaseChangeHom_freeLocus`).
 
 ## Main results
 
-* `TauCeti.contMDiff_torusFamilyBaseChangeTranslation`: the pulled-back torus-valued translation
-  section is `C^n`.
-* `TauCeti.contMDiffConstSMul_torusFamilyBaseChangeAffineMulAction`,
-  `TauCeti.contMDiffConstSMul_torusFamilyBaseChangeLinearMulAction`: `C^n` regularity of the
-  pulled-back affine and linear actions.
-* `TauCeti.contMDiff_orbitRelQuotientMap_torusFamilyAffineBaseChangeHom`: the induced map of
-  second-quotient manifolds `((Z × E)/Λ)/Γ' → ((Y × E)/Λ)/Γ` is `C^m` for `m ≤ n`.
-* `TauCeti.isManifold_torusFamilyAffineQuotient_freeLocus`,
-  `TauCeti.contMDiff_orbitRelQuotientMap_torusFamilyAffineBaseChangeHom_freeLocus`: manifold
-  structure and smoothness of the open embedding (see
-  `TauCeti.isOpenEmbedding_orbitRelQuotientMap_torusFamilyAffineBaseChangeHom_freeLocus`) for an
-  equivariant torus family restricted to the free locus of the base action.
+* {forward}`TauCeti.contMDiff_torusFamilyBaseChangeTranslation`: the pulled-back torus-valued
+  translation section is $`C^n`.
+* {forward}`TauCeti.contMDiffConstSMul_torusFamilyBaseChangeAffineMulAction`,
+  {forward}`TauCeti.contMDiffConstSMul_torusFamilyBaseChangeLinearMulAction`: $`C^n` regularity of
+  the pulled-back affine and linear actions.
+* {forward}`TauCeti.contMDiff_orbitRelQuotientMap_torusFamilyAffineBaseChangeHom`: the induced map
+  of second-quotient manifolds $`((Z \times E)/\Lambda)/\Gamma' \to ((Y \times E)/\Lambda)/\Gamma`
+  is $`C^m` for $`m \le n`.
+* {forward}`TauCeti.isManifold_torusFamilyAffineQuotient_freeLocus`,
+  {forward}`TauCeti.contMDiff_orbitRelQuotientMap_torusFamilyAffineBaseChangeHom_freeLocus`:
+  manifold structure and smoothness of the open embedding (see
+  {name}`TauCeti.isOpenEmbedding_orbitRelQuotientMap_torusFamilyAffineBaseChangeHom_freeLocus`) for
+  an equivariant torus family restricted to the free locus of the base action.
 
 ## References
 
-* Christina Birkenhake and Herbert Lange, *Complex Abelian Varieties*, second edition,
+* Christina Birkenhake and Herbert Lange, _Complex Abelian Varieties_, second edition,
   Grundlehren der mathematischen Wissenschaften 302, Springer, 2004, Chapter 8 (families of
   complex tori given by period matrices, and the actions of discrete groups on them).
 -/
@@ -95,11 +107,11 @@ variable {EZ : Type*} [NormedAddCommGroup EZ] [NormedSpace 𝕜 EZ]
 
 section Pullback
 
-/-- **Smoothness of the pulled-back translation section.** When the period family `P`, the
-equivariant base map `f : Z → Y`, the base action map `z ↦ g • z`, and the torus-valued
-translation section `b (σ g)` are `C^n`, the pulled-back section
-`torusFamilyBaseChangeTranslation P f σ hf b hb g` is `C^n`. Over `ℂ` with holomorphic data, it is
-holomorphic without requiring any vector-space lift. -/
+/-- *Smoothness of the pulled-back translation section.* When the period family {lean}`P`, the
+equivariant base map $`f : Z \to Y`, the base action map $`z \mapsto g \cdot z`, and the
+torus-valued translation section {lean}`b (σ g)` are $`C^n`, the pulled-back section
+{lean}`torusFamilyBaseChangeTranslation P f σ hf b hb g` is $`C^n`. Over $`\mathbb{C}` with
+holomorphic data, it is holomorphic without requiring any vector-space lift. -/
 theorem contMDiff_torusFamilyBaseChangeTranslation {Γ Γ' : Type*} [SMul Γ Y] [SMul Γ' Z]
     (f : Z → Y) (hf_diff : ContMDiff J I n f) (σ : Γ' → Γ)
     (hf : ∀ (g : Γ') (z : Z), f (g • z) = σ g • f z)
@@ -137,8 +149,8 @@ theorem contMDiff_torusFamilyBaseChangeTranslation {Γ Γ' : Type*} [SMul Γ Y] 
           torusFamilyBaseChangeMap_baseChangeEquiv_symm P f _⟩).symm
 
 omit [T2Space Y] [LocallyCompactSpace Y] [IsManifold I n Y] in
-/-- A `C^n` linear cocycle pulled back along a `C^n` `σ`-equivariant map `f : Z → Y` acts by `C^n`
-maps on `(Z × E)/Λ` whenever `Γ'` acts by `C^n` maps on `Z`. -/
+/-- A $`C^n` linear cocycle pulled back along a $`C^n` {lean}`σ`-equivariant map $`f : Z \to Y` acts
+by $`C^n` maps on $`(Z \times E)/\Lambda` whenever {lean}`Γ'` acts by $`C^n` maps on {lean}`Z`. -/
 theorem contMDiffConstSMul_torusFamilyBaseChangeLinearMulAction
     {Γ Γ' : Type*} [Monoid Γ] [Monoid Γ'] [MulAction Γ Y] [MulAction Γ' Z]
     [ContMDiffConstSMul J n Γ' Z]
@@ -183,8 +195,9 @@ theorem contMDiffConstSMul_torusFamilyBaseChangeLinearMulAction
   exact hq.contMDiff.comp (((contMDiff_const_smul g).comp contMDiff_fst).prodMk
     ((hR (σ g)).comp (hf_diff.prodMap (contMDiff_id (I := 𝓘(𝕜, E))))))
 
-/-- The pulled-back affine map of `g` on `(Z × E)/Λ` is `C^n` when `f`, `z ↦ g • z`, the linear
-evaluation of `R (σ g)`, and the translation section `b (σ g)` are `C^n`. -/
+/-- The pulled-back affine map of {lean}`g` on $`(Z \times E)/\Lambda` is $`C^n` when {lean}`f`,
+$`z \mapsto g \cdot z`, the linear evaluation of {lean}`R (σ g)`, and the translation section
+{lean}`b (σ g)` are $`C^n`. -/
 theorem contMDiff_torusFamilyBaseChangeAffineMap
     {Γ Γ' : Type*} [Monoid Γ] [Monoid Γ'] [MulAction Γ Y] [MulAction Γ' Z]
     (R : Γ → Y → E →+ E) (ρ : Representation ℤ Γ Λ)
@@ -221,10 +234,11 @@ theorem contMDiff_torusFamilyBaseChangeAffineMap
     (hR.comp (hf_diff.prodMap (contMDiff_id (I := 𝓘(𝕜, E)))))
     (contMDiff_torusFamilyBaseChangeTranslation P hinj hP f hf_diff σ hf b hb hg hbc)
 
-/-- **Smoothness of the pulled-back affine action.** A `C^n` affine cocycle on `(Y × E)/Λ` pulled
-back along a `C^n` `σ`-equivariant map `f : Z → Y` acts by `C^n` maps on `(Z × E)/Λ` whenever `Γ'`
-acts by `C^n` maps on `Z`. Over `ℂ` with holomorphic data and a group `Γ'`, the pulled-back action
-is by biholomorphisms; neither freeness on the bases nor vector lifts of `b` are required. -/
+/-- *Smoothness of the pulled-back affine action.* A $`C^n` affine cocycle on
+$`(Y \times E)/\Lambda` pulled back along a $`C^n` {lean}`σ`-equivariant map $`f : Z \to Y` acts by
+$`C^n` maps on $`(Z \times E)/\Lambda` whenever {lean}`Γ'` acts by $`C^n` maps on {lean}`Z`. Over
+$`\mathbb{C}` with holomorphic data and a group {lean}`Γ'`, the pulled-back action is by
+biholomorphisms; neither freeness on the bases nor vector lifts of {lean}`b` are required. -/
 theorem contMDiffConstSMul_torusFamilyBaseChangeAffineMulAction
     {Γ Γ' : Type*} [Monoid Γ] [Monoid Γ'] [MulAction Γ Y] [MulAction Γ' Z]
     [ContMDiffConstSMul J n Γ' Z]
@@ -287,13 +301,14 @@ variable {Γ : Type*} [Group Γ] [MulAction Γ Y]
   (hb : ∀ (g : Γ) (y : Y), torusFamilyProjection P (b g y) = g • y)
   (hbmul : ∀ (g h : Γ) (y : Y), b (g * h) y = torusFamilyAffineMap R P ρ hequiv b hb g (b h y))
 
-/-- **Smoothness of the descended map of second quotients.** Suppose `Γ` and `Γ'` act properly
-discontinuously on `Y` and `Z`, `Γ'` acts by `C^n` maps on `Z`, the affine cocycle `(R, b)` is
-`C^n` on `Y`, and the total-space affine actions on `(Y × E)/Λ` and `(Z × E)/Λ` are free
-(freeness of the actions on `Y` and `Z` is not required; see
-`TauCeti.isCancelSMul_torusFamilyBaseChangeAffineMulAction`). Then for any `C^n` `σ`-equivariant
-map `f : Z → Y` and `m ≤ n`, the induced map of quotient manifolds
-`((Z × E)/Λ)/Γ' → ((Y × E)/Λ)/Γ` is `C^m`. -/
+/-- *Smoothness of the descended map of second quotients.* Suppose {lean}`Γ` and {lean}`Γ'` act
+properly discontinuously on {lean}`Y` and {lean}`Z`, {lean}`Γ'` acts by $`C^n` maps on {lean}`Z`,
+the affine cocycle $`(R, b)` is $`C^n` on {lean}`Y`, and the total-space affine actions on
+$`(Y \times E)/\Lambda` and $`(Z \times E)/\Lambda` are free (freeness of the actions on {lean}`Y`
+and {lean}`Z` is not required; see
+{name}`TauCeti.isCancelSMul_torusFamilyBaseChangeAffineMulAction`). Then for any $`C^n`
+{lean}`σ`-equivariant map $`f : Z \to Y` and $`m \le n`, the induced map of quotient manifolds
+$`((Z \times E)/\Lambda)/\Gamma' \to ((Y \times E)/\Lambda)/\Gamma` is $`C^m`. -/
 theorem contMDiff_orbitRelQuotientMap_torusFamilyAffineBaseChangeHom
     {Γ' : Type*} [Group Γ'] [MulAction Γ' Z]
     [ProperlyDiscontinuousSMul Γ Y] [ProperlyDiscontinuousSMul Γ' Z]
@@ -437,11 +452,12 @@ variable (P : Y → Λ →ₗ[ℤ] E)
   (hb : ∀ (g : Γ) (y : Y), torusFamilyProjection P (b g y) = g • y)
   (hbmul : ∀ (g h : Γ) (y : Y), b (g * h) y = torusFamilyAffineMap R P ρ hequiv b hb g (b h y))
 
-/-- **Manifold structure of the second quotient over the free locus.** Let `Γ` act properly
-discontinuously and by `C^n` maps on `Y` (possibly with fixed points), and act on `(Y × E)/Λ` by a
-`C^n` affine cocycle `(R, b)`. Pulling the family and action back to `TauCeti.freeLocus Γ Y`
-makes `((freeLocus Γ Y × E)/Λ)/Γ` a `C^n` manifold without assuming freeness on `Y` or on
-`(Y × E)/Λ`. -/
+/-- *Manifold structure of the second quotient over the free locus.* Let {lean}`Γ` act properly
+discontinuously and by $`C^n` maps on {lean}`Y` (possibly with fixed points), and act on
+$`(Y \times E)/\Lambda` by a $`C^n` affine cocycle $`(R, b)`. Pulling the family and action back to
+{lean}`TauCeti.freeLocus Γ Y` makes
+$`((\operatorname{freeLocus}(\Gamma, Y) \times E)/\Lambda)/\Gamma` a $`C^n` manifold without
+assuming freeness on {lean}`Y` or on $`(Y \times E)/\Lambda`. -/
 theorem isManifold_torusFamilyAffineQuotient_freeLocus
     (hR : ∀ g : Γ, ContMDiff (I.prod 𝓘(𝕜, E)) 𝓘(𝕜, E) n fun p : Y × E ↦ R g p.1 p.2)
     (hbc : letI := periodAddAction P
@@ -530,10 +546,12 @@ theorem isManifold_torusFamilyAffineQuotient_freeLocus
     isCancelSMul_torusFamilyAffineMulAction _ _ _ _ _ _ _ _ _
   exact inferInstance
 
-/-- **Smoothness of the inclusion of the free-locus second quotient.** When `Γ` acts properly
-discontinuously and by `C^n` maps on `Y`, and its `C^n` affine action on `(Y × E)/Λ` is free (even
-though `Γ` may have fixed points on `Y`), the canonical open embedding
-`((freeLocus Γ Y × E)/Λ)/Γ → ((Y × E)/Λ)/Γ` is `C^m` for every `m ≤ n`. -/
+/-- *Smoothness of the inclusion of the free-locus second quotient.* When {lean}`Γ` acts properly
+discontinuously and by $`C^n` maps on {lean}`Y`, and its $`C^n` affine action on
+$`(Y \times E)/\Lambda` is free (even though {lean}`Γ` may have fixed points on {lean}`Y`), the
+canonical open embedding
+$`((\operatorname{freeLocus}(\Gamma, Y) \times E)/\Lambda)/\Gamma \to ((Y \times E)/\Lambda)/\Gamma`
+is $`C^m` for every $`m \le n`. -/
 theorem contMDiff_orbitRelQuotientMap_torusFamilyAffineBaseChangeHom_freeLocus
     (hR : ∀ g : Γ, ContMDiff (I.prod 𝓘(𝕜, E)) 𝓘(𝕜, E) n fun p : Y × E ↦ R g p.1 p.2)
     (hbc : letI := periodAddAction P

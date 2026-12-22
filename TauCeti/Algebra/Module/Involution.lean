@@ -10,72 +10,87 @@ public import Mathlib.Algebra.Module.Projective
 public import Mathlib.RingTheory.PicardGroup
 public import TauCeti.RingTheory.Antistructure
 public import TauCeti.RingTheory.RingInvo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Modules with involution and their invertibility
 
-Hermitian K-theory of a ring `R` takes its coefficients in a *module with involution*: an
-abelian group `M` with two commuting left `R`-actions, that is an `R ⊗ R`-module, together with an
-additive involution `J` exchanging them, `J ((r ⊗ s) • m) = (s ⊗ r) • J m`. It is *invertible*
-when it is finitely generated projective and the map `R → Hom_R(M₁, M₂)` sending `1` to `J` is
-bijective, where `M₁` and `M₂` are `M` with the first and the second action.
+Hermitian K-theory of a ring $`R` takes its coefficients in a _module with involution_: an abelian
+group $`M` with two commuting left $`R`-actions, that is an $`R \otimes R`-module, together with an
+additive involution $`J` exchanging them, $`J ((r \otimes s) \cdot m) = (s \otimes r) \cdot J m`. It
+is _invertible_ when it is finitely generated projective and the map
+$`R \to \operatorname{Hom}_R(M_1, M_2)` sending $`1` to $`J` is bijective, where $`M_1` and $`M_2`
+are $`M` with the first and the second action.
 
-Since `J` is an involution exchanging the actions, the second action is determined by the first:
-`(1 ⊗ s) • m = J ((s ⊗ 1) • J m)`. We therefore record a module with involution as an `R`-module
-`M` (the first action) with an additive involution `J` such that `s ⋆ m := J (s • J m)` commutes
-with the given action (`TauCeti.ModuleWithInvolution`). This is equivalent to the `R ⊗ R`-module
-description: the second action is `TauCeti.ModuleWithInvolution.secondAction`, and `J` exchanges
-the two actions (`TauCeti.ModuleWithInvolution.apply_smul_secondAction`). Because `J` is an
-isomorphism `M₁ ≅ M₂`, finite generation and projectivity for one action are equivalent to those
-for the other, and composing with `J` identifies `Hom_R(M₁, M₂)` with `End_R(M₁)`, carrying
-`r ↦ r • J` to the second action. So invertibility says that `M` is finitely generated projective
-and that the second action is a bijection `R → End_R(M)`
-(`TauCeti.ModuleWithInvolution.IsInvertible`).
+Since $`J` is an involution exchanging the actions, the second action is determined by the first:
+$`(1 \otimes s) \cdot m = J ((s \otimes 1) \cdot J m)`. We therefore record a module with involution
+as an $`R`-module $`M` (the first action) with an additive involution $`J` such that
+$`s \star m := J(s \cdot J(m))` commutes with the given action
+({forward}`TauCeti.ModuleWithInvolution`). This is equivalent to the $`R \otimes R`-module
+description: the second action is {forward}`TauCeti.ModuleWithInvolution.secondAction`, and $`J`
+exchanges the two actions ({forward}`TauCeti.ModuleWithInvolution.apply_smul_secondAction`). Because
+$`J` is an isomorphism $`M_1 \cong M_2`, finite generation and projectivity for one action are
+equivalent to those for the other, and composing with $`J` identifies
+$`\operatorname{Hom}_R(M_1, M_2)` with $`\operatorname{End}_R(M_1)`, carrying $`r \mapsto r \cdot J`
+to the second action. So invertibility says that $`M` is finitely generated projective and that the
+second action is a bijection $`R \to \operatorname{End}_R(M)`
+({forward}`TauCeti.ModuleWithInvolution.IsInvertible`).
 
 ## Main definitions
 
-* `TauCeti.ModuleWithInvolution R M`: a module with involution over `R` on the `R`-module `M`.
-* `TauCeti.ModuleWithInvolution.secondAction`: the second action, as a ring homomorphism
-  `R →+* Module.End R M`.
-* `TauCeti.ModuleWithInvolution.IsInvertible`: invertibility.
-* The sign twist `-J`, with the same actions and the negated involution; `-(-J) = J`.
-* `TauCeti.ModuleWithInvolution.Equiv`: `R`-linear equivalences commuting with the involutions.
-  The sign twist `TauCeti.ModuleWithInvolution.Equiv.neg` preserves identities (`Equiv.neg_refl`),
-  inverses (`Equiv.neg_symm`), and composition (`Equiv.neg_trans`).
-* `TauCeti.Antistructure.toModuleWithInvolution`: the module with involution `R(ε)` of an
-  antistructure `TauCeti.Antistructure R` in the sense of Wall, also called an `ε`-involution: a
-  ring isomorphism `σ` from `R` to `Rᵐᵒᵖ` and a unit `ε` with `σ (σ r) = ε r ε⁻¹` and
-  `σ ε = ε⁻¹`. It is `R` with `(r ⊗ s) • x = r x (σ s)` and `J x = ε⁻¹ (σ x)`.
-* `TauCeti.ModuleWithInvolution.trivial`: a module over a commutative ring with the identity
-  involution.
+* {forward}`TauCeti.ModuleWithInvolution` $`R` $`M`: a module with involution over $`R` on the
+  $`R`-module $`M`.
+* {forward}`TauCeti.ModuleWithInvolution.secondAction`: the second action, as a ring homomorphism
+  from $`R` to $`\operatorname{End}_R(M)` ({name}`Module.End` $`R` $`M`).
+* {forward}`TauCeti.ModuleWithInvolution.IsInvertible`: invertibility.
+* The sign twist $`-J`, with the same actions and the negated involution; $`-(-J) = J`.
+* {forward}`TauCeti.ModuleWithInvolution.Equiv`: $`R`-linear equivalences commuting with the
+  involutions. The sign twist {forward}`TauCeti.ModuleWithInvolution.Equiv.neg` preserves identities
+  ({forward (full := TauCeti.ModuleWithInvolution.Equiv.neg_refl)}`Equiv.neg_refl`), inverses
+  ({name}`Equiv.neg_symm`), and composition
+  ({forward (full := TauCeti.ModuleWithInvolution.Equiv.neg_trans)}`Equiv.neg_trans`).
+* {forward}`TauCeti.Antistructure.toModuleWithInvolution`: the module with involution
+  $`R(\varepsilon)` of an antistructure {forward}`TauCeti.Antistructure` on $`R` in the sense of
+  Wall, also called an $`\varepsilon`-involution: a ring isomorphism $`\sigma` from $`R` to
+  $`R^{mop}` and a unit $`\varepsilon` with $`\sigma(\sigma(r)) = \varepsilon r \varepsilon^{-1}`
+  and $`\sigma \varepsilon = \varepsilon^{-1}`. It is $`R` with
+  $`(r \otimes s) \cdot x = r x \sigma(s)` and $`J(x) = \varepsilon^{-1} \sigma(x)`.
+* {forward}`TauCeti.ModuleWithInvolution.trivial`: a module over a commutative ring with the
+  identity involution.
 
 ## Main results
 
-* `TauCeti.Antistructure.isInvertible_toModuleWithInvolution`: `R(ε)` is invertible.
-* `TauCeti.Antistructure.toModuleWithInvolution_neg`: `R(-ε)` is the sign twist of `R(ε)`. With
-  `TauCeti.Antistructure.toModuleWithInvolution_ofRingInvo_id`, over a commutative ring with the
-  identity involution `R(1)` is `R` with the identity involution and `R(-1)` is its sign twist.
-* `TauCeti.ModuleWithInvolution.isInvertible_trivial`: an invertible module (a line) over a
+* {forward}`TauCeti.Antistructure.isInvertible_toModuleWithInvolution`: $`R(\varepsilon)` is
+  invertible.
+* {forward}`TauCeti.Antistructure.toModuleWithInvolution_neg`: $`R(-\varepsilon)` is the sign twist
+  of $`R(\varepsilon)`. With {forward}`TauCeti.Antistructure.toModuleWithInvolution_ofRingInvo_id`,
+  over a commutative ring with the identity involution $`R(1)` is $`R` with the identity involution
+  and $`R(-1)` is its sign twist.
+* {forward}`TauCeti.ModuleWithInvolution.isInvertible_trivial`: an invertible module (a line) over a
   commutative ring is invertible with the identity involution.
-* `TauCeti.ModuleWithInvolution.not_isInvertible_of_subsingleton`: over a nontrivial ring the zero
-  module is never invertible.
-* `TauCeti.ModuleWithInvolution.neg_eq_self_of_two_eq_zero`: over a ring in which `2 = 0` the sign
-  twist does nothing.
+* {forward}`TauCeti.ModuleWithInvolution.not_isInvertible_of_subsingleton`: over a nontrivial ring
+  the zero module is never invertible.
+* {forward}`TauCeti.ModuleWithInvolution.neg_eq_self_of_two_eq_zero`: over a ring in which $`2 = 0`
+  the sign twist does nothing.
 
 ## Implementation notes
 
-The convention `J x = ε⁻¹ (σ x)` for `R(ε)` matters when `ε` is not central: the variant
-`x ↦ ε (σ x)` squares to `x ↦ ε² x ε⁻²`, which is not the identity unless `ε²` is central.
+The convention $`J(x) = \varepsilon^{-1} \sigma(x)` for $`R(\varepsilon)` matters when
+$`\varepsilon` is not central: the variant $`x \mapsto \varepsilon \sigma(x)` squares to
+$`x \mapsto \varepsilon^2 x \varepsilon^{-2}`, which is not the identity unless $`\varepsilon^2` is
+central.
 
 ## References
 
 * B. Calmès, E. Dotto, Y. Harpaz, F. Hebestreit, M. Land, K. Moi, D. Nardin, T. Nikolaus,
-  W. Steimle, *Hermitian K-theory for stable ∞-categories I: Foundations*, Definitions 4.2.2 and
+  W. Steimle, _Hermitian K-theory for stable ∞-categories I: Foundations_, Definitions 4.2.2 and
   4.2.4.
 * B. Calmès, E. Dotto, Y. Harpaz, F. Hebestreit, M. Land, K. Moi, D. Nardin, T. Nikolaus,
   W. Steimle, *Hermitian K-theory for stable ∞-categories III: Grothendieck–Witt groups of
   rings*, Definition R.1 and Example R.2.
-* C. T. C. Wall, *On the axiomatic foundations of the theory of Hermitian forms*, Proc. Cambridge
+* C. T. C. Wall, _On the axiomatic foundations of the theory of Hermitian forms_, Proc. Cambridge
   Philos. Soc. 67 (1970), 243–250.
 -/
 
@@ -87,10 +102,11 @@ namespace TauCeti
 
 /-! ### Modules with involution -/
 
-/-- A module with involution over a ring `R` on the `R`-module `M`: an additive involution `J` of
-`M` such that the second action `s ⋆ m := J (s • J m)` commutes with the given action of `R`.
-Equivalently, `M` is an `R ⊗ R`-module, whose first factor acts through the given action and whose
-second factor acts through `⋆`, and `J` exchanges the two factors. -/
+/-- A module with involution over a ring {lean}`R` on the {lean}`R`-module {lean}`M`: an additive
+involution $`J` of {lean}`M` such that the second action $`s \star m := J(s \cdot J(m))` commutes
+with the given action of {lean}`R`. Equivalently, {lean}`M` is an $`R \otimes R`-module, whose first
+factor acts through the given action and whose second factor acts through $`\star`, and $`J`
+exchanges the two factors. -/
 structure ModuleWithInvolution (R : Type*) (M : Type*) [Semiring R] [AddCommMonoid M]
     [Module R M] where
   /-- The involution, as an additive map. -/
@@ -149,8 +165,8 @@ theorem apply_injective : Function.Injective J :=
 theorem apply_inj {m m' : M} : J m = J m' ↔ m = m' :=
   J.apply_injective.eq_iff
 
-/-- The second action of `R` on a module with involution, `s ⋆ m = J (s • J m)`, as a ring
-homomorphism into the `R`-linear endomorphisms for the first action. -/
+/-- The second action of {lean}`R` on a module with involution, $`s \star m = J(s \cdot J(m))`, as a
+ring homomorphism into the {lean}`R`-linear endomorphisms for the first action. -/
 def secondAction : R →+* Module.End R M where
   toFun s :=
     { toFun m := J (s • J m)
@@ -174,16 +190,17 @@ theorem apply_smul (r : R) (m : M) : J (r • m) = J.secondAction r (J m) := by
 theorem apply_secondAction (r : R) (m : M) : J (J.secondAction r m) = r • J m := by
   rw [secondAction_apply, apply_apply]
 
-/-- The involution exchanges the two factors of the `R ⊗ R`-action:
-`J ((r ⊗ s) • m) = (s ⊗ r) • J m`. -/
+/-- The involution exchanges the two factors of the $`R \otimes R`-action:
+$`J ((r \otimes s) \cdot m) = (s \otimes r) \cdot J m`. -/
 theorem apply_smul_secondAction (r s : R) (m : M) :
     J (r • J.secondAction s m) = s • J.secondAction r (J m) := by
   rw [apply_smul, apply_secondAction, map_smul]
 
-/-- A module with involution over `R` is *invertible* if it is finitely generated projective and
-the second action is a bijection from `R` onto the `R`-linear endomorphisms of `M`. Composing
-with the involution, the second condition says that the map `R → Hom_R(M₁, M₂)` sending `1`
-to `J`, from `M` with the first action to `M` with the second, is bijective. -/
+/-- A module with involution over {lean}`R` is _invertible_ if it is finitely generated projective
+and the second action is a bijection from {lean}`R` onto the {lean}`R`-linear endomorphisms of
+{lean}`M`. Composing with the involution, the second condition says that the map
+$`R \to \operatorname{Hom}_R(M_1, M_2)` sending $`1` to {lean}`J`, from {lean}`M` with the first
+action to {lean}`M` with the second, is bijective. -/
 structure IsInvertible : Prop where
   finite : Module.Finite R M
   projective : Module.Projective R M
@@ -193,18 +210,18 @@ theorem isInvertible_iff : J.IsInvertible ↔
     Module.Finite R M ∧ Module.Projective R M ∧ Function.Bijective J.secondAction :=
   ⟨fun ⟨h₁, h₂, h₃⟩ ↦ ⟨h₁, h₂, h₃⟩, fun ⟨h₁, h₂, h₃⟩ ↦ ⟨h₁, h₂, h₃⟩⟩
 
-/-- Over a nontrivial ring, a module with involution on the zero module is not invertible: `R`
-does not embed in `End_R(0) = 0`. -/
+/-- Over a nontrivial ring, a module with involution on the zero module is not invertible: {lean}`R`
+does not embed in $`\operatorname{End}_R(0) = 0`. -/
 theorem not_isInvertible_of_subsingleton [Nontrivial R] [Subsingleton M] : ¬J.IsInvertible :=
   fun h ↦ zero_ne_one <| h.bijective_secondAction.injective <| Subsingleton.elim _ _
 
 /-! ### Equivalences -/
 
-/-- An equivalence of modules with involution: an `R`-linear equivalence commuting with the
+/-- An equivalence of modules with involution: an {lean}`R`-linear equivalence commuting with the
 involutions. It is then also linear for the second actions
-(`TauCeti.ModuleWithInvolution.Equiv.map_secondAction`). -/
+({forward}`TauCeti.ModuleWithInvolution.Equiv.map_secondAction`). -/
 structure Equiv where
-  /-- The underlying `R`-linear equivalence. -/
+  /-- The underlying {lean}`R`-linear equivalence. -/
   toLinearEquiv : M ≃ₗ[R] N
   map_involution' (m : M) : toLinearEquiv (J m) = K (toLinearEquiv m)
 
@@ -319,8 +336,8 @@ section AddCommGroup
 variable {R M N : Type*} [Semiring R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
   (J : ModuleWithInvolution R M)
 
-/-- The sign twist `-J` of a module with involution: the same module, with the involution
-`m ↦ -J m`. -/
+/-- The sign twist $`-J` of a module with involution: the same module, with the involution
+$`m \mapsto -J m`. -/
 instance : Neg (ModuleWithInvolution R M) where
   neg J :=
     { toAddMonoidHom := -J.toAddMonoidHom
@@ -356,13 +373,13 @@ theorem Equiv.neg_apply {J : ModuleWithInvolution R M} {K : ModuleWithInvolution
     (e : J.Equiv K) (m : M) : e.neg m = e m :=
   (rfl)
 
-/-- The sign twist sends the identity equivalence on `J` to the identity on `-J`. -/
+/-- The sign twist sends the identity equivalence on {lean}`J` to the identity on $`-J`. -/
 @[simp]
 theorem Equiv.neg_refl : (Equiv.refl J).neg = Equiv.refl (-J) := by
   ext m
   simp only [Equiv.neg_apply, Equiv.refl_apply]
 
-/-- The sign twist of the inverse of `e` is the inverse of the sign twist of `e`. -/
+/-- The sign twist of the inverse of {lean}`e` is the inverse of the sign twist of {lean}`e`. -/
 @[simp]
 theorem Equiv.neg_symm {J : ModuleWithInvolution R M} {K : ModuleWithInvolution R N}
     (e : J.Equiv K) : e.symm.neg = e.neg.symm := by
@@ -370,7 +387,8 @@ theorem Equiv.neg_symm {J : ModuleWithInvolution R M} {K : ModuleWithInvolution 
   apply e.neg.toLinearEquiv.injective
   simp
 
-/-- The sign twist of the composite of `e` and `e'` is the composite of their sign twists. -/
+/-- The sign twist of the composite of {lean}`e` and {lean}`e'` is the composite of their sign
+twists. -/
 @[simp]
 theorem Equiv.neg_trans {J : ModuleWithInvolution R M} {K : ModuleWithInvolution R N}
     {P : Type*} [AddCommGroup P] [Module R P] {L : ModuleWithInvolution R P}
@@ -378,8 +396,8 @@ theorem Equiv.neg_trans {J : ModuleWithInvolution R M} {K : ModuleWithInvolution
   ext m
   simp only [Equiv.neg_apply, Equiv.trans_apply]
 
-/-- Over a ring in which `2 = 0`, such as an `𝔽₂`-algebra, the sign twist of a module with
-involution is itself. -/
+/-- Over a ring in which $`2 = 0`, such as an $`\mathbb{F}_2`-algebra, the sign twist of a module
+with involution is itself. -/
 theorem neg_eq_self_of_two_eq_zero (h : (2 : R) = 0) : -J = J := by
   ext m
   rw [neg_apply, neg_eq_iff_add_eq_zero, ← two_smul R, h, zero_smul]
@@ -392,7 +410,7 @@ section CommSemiring
 
 variable (R M : Type*) [CommSemiring R] [AddCommMonoid M] [Module R M]
 
-/-- A module over a commutative ring, with the identity involution; both factors of `R ⊗ R`
+/-- A module over a commutative ring, with the identity involution; both factors of $`R \otimes R`
 act through the given action. -/
 def trivial : ModuleWithInvolution R M where
   toAddMonoidHom := AddMonoidHom.id M
@@ -422,7 +440,7 @@ end CommSemiring
 
 end ModuleWithInvolution
 
-/-! ### Antistructures and the modules with involution `R(ε)` -/
+/-! ### Antistructures and the modules with involution $`R(\varepsilon)` -/
 
 namespace Antistructure
 
@@ -430,8 +448,8 @@ section Semiring
 
 variable {R : Type*} [Semiring R] (A : Antistructure R)
 
-/-- The module with involution `R(ε)` of an antistructure: `R` with `(r ⊗ s) • x = r x (σ s)` and
-the involution `J x = ε⁻¹ (σ x)`. -/
+/-- The module with involution $`R(\varepsilon)` of an antistructure: {lean}`R` with
+$`(r \otimes s) \cdot x = r x \sigma(s)` and the involution $`J(x) = \varepsilon^{-1} \sigma(x)`. -/
 def toModuleWithInvolution : ModuleWithInvolution R R where
   toAddMonoidHom :=
     { toFun x := ↑A.unit⁻¹ * A.conj x
@@ -450,7 +468,8 @@ theorem toModuleWithInvolution_apply (x : R) :
     A.toModuleWithInvolution x = ↑A.unit⁻¹ * A.conj x :=
   (rfl)
 
-/-- The second action of `R(ε)` is right multiplication by the conjugate: `s ⋆ x = x (σ s)`. -/
+/-- The second action of $`R(\varepsilon)` is right multiplication by the conjugate:
+$`s \star x = x \sigma(s)`. -/
 @[simp]
 theorem secondAction_toModuleWithInvolution_apply (s x : R) :
     A.toModuleWithInvolution.secondAction s x = x * A.conj s := by
@@ -458,7 +477,7 @@ theorem secondAction_toModuleWithInvolution_apply (s x : R) :
     toModuleWithInvolution_apply, smul_eq_mul]
   simp [← mul_assoc]
 
-/-- The module with involution `R(ε)` of an antistructure is invertible. -/
+/-- The module with involution $`R(\varepsilon)` of an antistructure is invertible. -/
 theorem isInvertible_toModuleWithInvolution : A.toModuleWithInvolution.IsInvertible where
   finite := inferInstance
   projective := inferInstance
@@ -476,7 +495,7 @@ section Ring
 
 variable {R : Type*} [Ring R] (A : Antistructure R)
 
-/-- `R(-ε)` is the sign twist of `R(ε)`. -/
+/-- $`R(-\varepsilon)` is the sign twist of $`R(\varepsilon)`. -/
 @[simp]
 theorem toModuleWithInvolution_neg :
     (-A).toModuleWithInvolution = -A.toModuleWithInvolution := by
@@ -489,7 +508,7 @@ section CommRing
 
 variable (R : Type*) [CommRing R]
 
-/-- Over a commutative ring, `R(1)` for the identity involution is `R` with the identity
+/-- Over a commutative ring, $`R(1)` for the identity involution is {lean}`R` with the identity
 involution. -/
 @[simp]
 theorem toModuleWithInvolution_ofRingInvo_id :

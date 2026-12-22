@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Module.GradedModule.Nakayama.Basic
 public import TauCeti.Algebra.Module.GradedModule.Quotient
 import TauCeti.Algebra.Module.Submodule.Map
 
+set_option doc.verso true
+
 /-!
 # Graded Nakayama for linear maps
 
@@ -25,19 +27,21 @@ The final criterion supplies these lower bounds for finite modules over a nonneg
 graded ring.
 
 Surjectivity uses only that the image generates; no splitting is needed. Injectivity uses a
-retraction onto the kernel built from a section of the map, which need not be homogeneous.
-These are the generation and kernel-retraction arguments of the graded-category criteria
-`TauCeti.GradedModuleCat.surjective_positiveReduction_iff` (generation),
-`TauCeti.GradedModuleCat.isIso_of_injective_positiveReduction` and
-`TauCeti.GradedModuleCat.isIso_of_bijective_positiveReduction` (kernel retraction), stated here
-for linear maps between internally graded modules; those criteria are now derived from the
-present ones.
+retraction onto the kernel built from a section of the map, which need not be homogeneous. These are
+the generation and kernel-retraction arguments of the graded-category criteria
+{name (scope := "TauCeti.Algebra.Category.GradedModuleCat.Reduction")}`TauCeti.GradedModuleCat.surjective_positiveReduction_iff`
+(generation),
+{name (scope := "TauCeti.Algebra.Category.GradedModuleCat.Reduction")}`TauCeti.GradedModuleCat.isIso_of_injective_positiveReduction`
+and
+{name (scope := "TauCeti.Algebra.Category.GradedModuleCat.Reduction")}`TauCeti.GradedModuleCat.isIso_of_bijective_positiveReduction`
+(kernel retraction), stated here for linear maps between internally graded modules; those criteria
+are now derived from the present ones.
 
 ## References
 
-* D. Eisenbud, *Commutative Algebra with a View Toward Algebraic Geometry*, Section 20
+* D. Eisenbud, _Commutative Algebra with a View Toward Algebraic Geometry_, Section 20
   (Theorem 20.2 and Lemma 20.3), for the projective Nakayama argument.
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Section 2.3.
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Section 2.3.
 -/
 
 public section
@@ -54,7 +58,7 @@ variable {k A M N : Type*} [CommSemiring k] [Semiring A] [Algebra k A]
   {𝒜 : ℤ → Submodule k A} {G : InternalGrading k M ℤ} {H : InternalGrading k N ℤ}
   [SetLike.GradedSMul 𝒜 H.piece] {f : M →ₗ[A] N} {r : ℤ}
 
-/-- **Graded Nakayama for surjectivity.** A homogeneous map whose image generates modulo the
+/-- *Graded Nakayama for surjectivity.* A homogeneous map whose image generates modulo the
 positive-degree action on a bounded-below target is surjective. -/
 theorem surjective_of_range_sup_positive_smul_top_eq_top
     (hf : IsHomogeneous f G.piece H.piece r) (b : ℤ)
@@ -76,7 +80,7 @@ variable {k A M N : Type*} [CommSemiring k] [Semiring A] [Algebra k A]
   {f : M →ₗ[A] N} {r : ℤ}
 
 omit [IsScalarTower k A N] [SetLike.GradedSMul 𝒜 H.piece] in
-/-- **Graded Nakayama for a split surjection.** If a homogeneous split surjection has kernel
+/-- *Graded Nakayama for a split surjection.* If a homogeneous split surjection has kernel
 contained in the positive-degree action on its bounded-below source, it is injective.
 The section need not be homogeneous. -/
 theorem injective_of_rightInverse_of_ker_le_positive_smul_top
@@ -102,7 +106,7 @@ theorem injective_of_rightInverse_of_ker_le_positive_smul_top
     InternalGrading.subsingleton_of_positive_smul_top_eq_top 𝒜 b hK hpositive
   exact (injective_iff_map_eq_zero f).2 (ker_eq_bot'.mp Submodule.eq_bot_of_subsingleton)
 
-/-- **Graded Nakayama for bijectivity onto a projective module.** A homogeneous map between
+/-- *Graded Nakayama for bijectivity onto a projective module.* A homogeneous map between
 bounded-below modules with projective target is bijective if its image generates modulo the
 positive-degree action and its kernel lies in that action. These conditions hold in particular
 when the induced map modulo the positive-degree action is bijective. -/

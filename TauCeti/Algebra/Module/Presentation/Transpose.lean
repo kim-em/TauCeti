@@ -18,80 +18,105 @@ import TauCeti.LinearAlgebra.Matrix.ToLin
 import TauCeti.RingTheory.FittingIdeal.BaseChange
 import TauCeti.RingTheory.FittingIdeal.Matrix
 import TauCeti.RingTheory.FittingIdeal.Semilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transposed presentations and their Fitting ideals
 
-Let `R` and `S` be commutative rings connected by a ring isomorphism `σ : S ≃+* R` (such as the
-contragredient involution `# : R^# ≃+* R` on a commutative group ring or character group ring), and
-let `P₁ →f P₀ → M → 0` be a presentation of an `R`-module `M`. Applying the contragredient dual
-`P^* = ContragredientDual σ P` reverses `f` into an `S`-linear map `f^* : P₀^* →ₗ[S] P₁^*`. Its
-cokernel
+Let $`R` and $`S` be commutative rings connected by a ring isomorphism $`\sigma : S \simeq_{+*} R`
+(such as the contragredient involution $`\# : R^\# \simeq_{+*} R` on a commutative group ring or
+character group ring), and let $`P_1 \to f P_0 \to M \to 0` be a presentation of an $`R`-module
+$`M`. Applying the contragredient dual $`P^*` =
+{name (full := TauCeti.ContragredientDual)}`ContragredientDual` σ P reverses $`f` into an
+$`S`-linear map $`f^*` from $`P_0^*` to $`P_1^*`. Its cokernel
 
-  `PresentationTranspose σ f =`
-  `ContragredientDual σ P₁ ⧸ LinearMap.range (ContragredientDual.map σ f)`
+  {forward_lean (ns := TauCeti)}`PresentationTranspose σ f` =
+  $`P_1^* / \operatorname{range}(f^*)`
 
-is the **transpose** attached to the presentation, using the standard quotient API (`Submodule.mkQ`,
-`Submodule.liftQ`, `Submodule.quot_hom_ext`) and identified `σ`-semilinearly with
-`TauCeti.AuslanderReitenTranspose f` via `PresentationTranspose.auslanderReitenTransposeEquiv`. Note
-that Dasgupta and Kakde write the presentation with indices swapped (`P₀ → P₁ → M`).
+is the *transpose* attached to the presentation, using the standard quotient API
+({name}`Submodule.mkQ`, {name}`Submodule.liftQ`, {name}`Submodule.quot_hom_ext`) and identified
+$`\sigma`-semilinearly with {name}`TauCeti.AuslanderReitenTranspose` of $`f` via
+{forward (full := TauCeti.PresentationTranspose.auslanderReitenTransposeEquiv)}`PresentationTranspose.auslanderReitenTransposeEquiv`.
+Note that Dasgupta and Kakde write the presentation with indices swapped ($`P_0 \to P_1 \to M`).
 
-The transpose belongs to the presentation map `f`, not to the isomorphism class of `M` alone:
-`id : R →ₗ[R] R` and `fst : R × R →ₗ[R] R` both present the zero module, yet the transpose of `id`
-vanishes (`PresentationTranspose.subsingleton_id`) while the transpose of `fst` is isomorphic to
-`S` (`PresentationTranspose.fstEquiv`).
+The transpose belongs to the presentation map $`f`, not to the isomorphism class of $`M` alone:
+$`\operatorname{id}`, the $`R`-linear map from $`R` to $`R` and $`\operatorname{fst}`, the
+$`R`-linear map from $`R \times R` to $`R` both present the zero module, yet the transpose of
+{name}`id` vanishes
+({forward (full := TauCeti.PresentationTranspose.subsingleton_id)}`PresentationTranspose.subsingleton_id`)
+while the transpose of {name (full := LinearMap.fst)}`fst` is isomorphic to $`S`
+({forward (full := TauCeti.PresentationTranspose.fstEquiv)}`PresentationTranspose.fstEquiv`).
 
-When `f` comes from a quadratic presentation `P` of `M` with relation matrix `P.rel`, the transpose
-carries a canonical quadratic presentation over `S` with relation matrix `P.relᵀ.map σ.symm` up to
-canonical index identification (`PresentationTranspose.quadraticPresentation`), of determinant
-`σ⁻¹(det P.rel)` (`PresentationTranspose.det_quadraticPresentation_rel`), and therefore its zeroth
-Fitting ideal over `S` is `σ⁻¹(Fitt₀(M))`
-(`PresentationTranspose.fittingIdeal_eq_of_quadraticPresentation`, Dasgupta–Kakde Lemma 6.1). More
-generally, if `P₁ →f P₀ → M → 0` is an exact presentation by finitely generated projective
-`R`-modules of constant ranks `t` and `t + s` (without assuming `P₁` or `P₀` free), localizing at
-maximal ideals of `R` reduces to the free case (`PresentationTranspose.fittingIdeal_eq_of_free`)
-and shows `Fitt₀_S(M^tr) = σ⁻¹(Fitt_s(M))` (`PresentationTranspose.fittingIdeal_eq_of_projective`,
+When $`f` comes from a quadratic presentation $`P` of $`M` with relation matrix
+{name}`TauCeti.QuadraticPresentation.rel` of $`P`, the transpose carries a canonical quadratic
+presentation over $`S` with relation matrix the transpose of
+{name}`TauCeti.QuadraticPresentation.rel` of $`P` with $`\sigma^{-1}` applied entrywise up to
+canonical index identification
+({forward (full := TauCeti.PresentationTranspose.quadraticPresentation)}`PresentationTranspose.quadraticPresentation`),
+of determinant $`\sigma^{-1}(\det(\operatorname{rel}(P)))`
+({forward (full := TauCeti.PresentationTranspose.det_quadraticPresentation_rel)}`PresentationTranspose.det_quadraticPresentation_rel`),
+and therefore its zeroth Fitting ideal over $`S` is $`\sigma^{-1}(\operatorname{Fitt}_0(M))`
+({forward (full := TauCeti.PresentationTranspose.fittingIdeal_eq_of_quadraticPresentation)}`PresentationTranspose.fittingIdeal_eq_of_quadraticPresentation`,
+Dasgupta–Kakde Lemma 6.1). More generally, if $`P_1 \to f P_0 \to M \to 0` is an exact presentation
+by finitely generated projective $`R`-modules of constant ranks $`t` and $`t + s` (without assuming
+$`P_1` or $`P_0` free), localizing at maximal ideals of $`R` reduces to the free case
+({forward (full := TauCeti.PresentationTranspose.fittingIdeal_eq_of_free)}`PresentationTranspose.fittingIdeal_eq_of_free`)
+and shows $`\operatorname{Fitt}_{0,S}(M^{\mathrm{tr}}) = \sigma^{-1}(\operatorname{Fitt}_s(M))`
+({forward (full := TauCeti.PresentationTranspose.fittingIdeal_eq_of_projective)}`PresentationTranspose.fittingIdeal_eq_of_projective`,
 Dasgupta–Kakde equation (171)).
 
 ## Main definitions
 
-* `TauCeti.PresentationTranspose σ f`: the cokernel `coker(f^* : P₀^* → P₁^*)` as the `S`-module
-  quotient `ContragredientDual σ P₁ ⧸ LinearMap.range (ContragredientDual.map σ f)`.
-* `TauCeti.PresentationTranspose.auslanderReitenTransposeEquiv`: the `σ`-semilinear identification
-  with `TauCeti.AuslanderReitenTranspose f`, constructed via `Submodule.Quotient.equiv` and
-  `AuslanderReitenTranspose.cokernelDualMapEquiv`.
-* `TauCeti.PresentationTranspose.congr`: functoriality of the transpose under an isomorphism of
-  presenting arrows.
-* `TauCeti.PresentationTranspose.fstEquiv` and `TauCeti.PresentationTranspose.mulLeftEquiv`:
-  explicit identifications `PresentationTranspose σ (LinearMap.fst R R R) ≃ₗ[S] S` and
-  `PresentationTranspose σ (LinearMap.mulLeft R a) ≃ₗ[S] S ⧸ Ideal.span {σ.symm a}`, characterized
-  on representatives by `fstEquiv_mk`, `fstEquiv_symm_apply`, `mulLeftEquiv_mk`, and
-  `mulLeftEquiv_symm_mk`.
-* `TauCeti.PresentationTranspose.quadraticPresentation`: the quadratic presentation over `S`
-  attached to a quadratic presentation `P` over `R`, characterized by `quadraticPresentation_size`,
-  `quadraticPresentation_rel`, and `quadraticPresentation_gen_apply`.
+* {forward}`TauCeti.PresentationTranspose` σ f: the cokernel
+  $`\operatorname{coker}(f^* : P_0^* \to P_1^*)` as the $`S`-module quotient
+  $`P_1^* / \operatorname{range}(f^*)`.
+* {forward}`TauCeti.PresentationTranspose.auslanderReitenTransposeEquiv`: the $`\sigma`-semilinear
+  identification with {name}`TauCeti.AuslanderReitenTranspose` of $`f`, constructed via
+  {name}`Submodule.Quotient.equiv` and
+  {name (full := TauCeti.AuslanderReitenTranspose.cokernelDualMapEquiv)}`AuslanderReitenTranspose.cokernelDualMapEquiv`.
+* {forward}`TauCeti.PresentationTranspose.congr`: functoriality of the transpose under an
+  isomorphism of presenting arrows.
+* {forward}`TauCeti.PresentationTranspose.fstEquiv` and
+  {forward}`TauCeti.PresentationTranspose.mulLeftEquiv`: explicit $`S`-linear equivalences
+  $`\operatorname{PresentationTranspose}(\sigma, \operatorname{fst} : R \times R \to R) \simeq_S S`
+  and $`\operatorname{PresentationTranspose}(\sigma, a \cdot - : R \to R)
+  \simeq_S S / (\sigma^{-1}(a))`, characterized on representatives by
+  {forward (full := TauCeti.PresentationTranspose.fstEquiv_mk)}`fstEquiv_mk`,
+  {forward (full := TauCeti.PresentationTranspose.fstEquiv_symm_apply)}`fstEquiv_symm_apply`,
+  {forward (full := TauCeti.PresentationTranspose.mulLeftEquiv_mk)}`mulLeftEquiv_mk`, and
+  {forward (full := TauCeti.PresentationTranspose.mulLeftEquiv_symm_mk)}`mulLeftEquiv_symm_mk`.
+* {forward}`TauCeti.PresentationTranspose.quadraticPresentation`: the quadratic presentation over
+  $`S` attached to a quadratic presentation $`P` over $`R`, characterized by
+  {forward (full := TauCeti.PresentationTranspose.quadraticPresentation_size)}`quadraticPresentation_size`,
+  {forward (full := TauCeti.PresentationTranspose.quadraticPresentation_rel)}`quadraticPresentation_rel`,
+  and
+  {forward (full := TauCeti.PresentationTranspose.quadraticPresentation_gen_apply)}`quadraticPresentation_gen_apply`.
 
 ## Main results
 
-* `TauCeti.PresentationTranspose.det_quadraticPresentation_rel` and
-  `TauCeti.PresentationTranspose.fittingIdeal_eq_of_quadraticPresentation`: for a quadratic
-  presentation `P` of an `R`-module `M`, the transposed relation determinant is
-  `σ⁻¹(det P.rel)` and
-  `Fitt₀_S(PresentationTranspose σ (Matrix.toLin' P.rel)) = σ⁻¹(Fitt₀_R(M))`.
-* `TauCeti.PresentationTranspose.fittingIdeal_toLin'_eq_minorsIdeal` and
-  `TauCeti.PresentationTranspose.fittingIdeal_eq_of_free`: the free excess-generators formula
-  identifying `Fitt₀_S(M^tr)` with the `t × t` minors of the transposed matrix and with
-  `σ⁻¹(Fitt_s(M))`.
-* `TauCeti.PresentationTranspose.fittingIdeal_eq_of_projective`: for an exact sequence
-  `P₁ →f P₀ →π M → 0` with `P₁`, `P₀` finitely generated projective of constant stalk ranks `t`
-  and `t + s`, `Fitt₀_S(PresentationTranspose σ f) = σ⁻¹(Fitt_s(M))`.
+* {forward}`TauCeti.PresentationTranspose.det_quadraticPresentation_rel` and
+  {forward}`TauCeti.PresentationTranspose.fittingIdeal_eq_of_quadraticPresentation`: for a quadratic
+  presentation $`P` of an $`R`-module $`M`, the transposed relation determinant is
+  $`\sigma^{-1}(\det(\operatorname{rel}(P)))` and
+  $`\operatorname{Fitt}_{0,S}(\operatorname{PresentationTranspose}(\sigma,
+  \operatorname{toLin'}(\operatorname{rel}(P)))) = \sigma^{-1}(\operatorname{Fitt}_{0,R}(M))`.
+* {forward}`TauCeti.PresentationTranspose.fittingIdeal_toLin'_eq_minorsIdeal` and
+  {forward}`TauCeti.PresentationTranspose.fittingIdeal_eq_of_free`: the free excess-generators
+  formula identifying $`\operatorname{Fitt}_{0,S}(M^{\mathrm{tr}})` with the $`t \times t` minors of
+  the transposed matrix and with $`\sigma^{-1}(\operatorname{Fitt}_s(M))`.
+* {forward}`TauCeti.PresentationTranspose.fittingIdeal_eq_of_projective`: for an exact sequence
+  $`P_1 \to f P_0 \to\pi M \to 0` with $`P_1`, $`P_0` finitely generated projective of constant
+  stalk ranks $`t` and $`t + s`,
+  $`\operatorname{Fitt}_{0,S}(\operatorname{PresentationTranspose}(\sigma, f)) = \sigma^{-1}(\operatorname{Fitt}_s(M))`.
 
 ## References
 
-* S. Dasgupta, M. Kakde, *On the Brumer–Stark conjecture*, Ann. of Math. (2) 197 (2023), §6.1,
+* S. Dasgupta, M. Kakde, _On the Brumer–Stark conjecture_, Ann. of Math. (2) 197 (2023), §6.1,
   equation (81) and Lemma 6.1, p. 40; Appendix A.4, proof of Lemma A.8, p. 86; Appendix B.2,
   proof of Lemma B.4, equation (171), p. 93.
-* M. Auslander, M. Bridger, *Stable module theory*, Mem. Amer. Math. Soc. 94 (1969), Section 2.1.
+* M. Auslander, M. Bridger, _Stable module theory_, Mem. Amer. Math. Soc. 94 (1969), Section 2.1.
 -/
 
 public section
@@ -110,17 +135,18 @@ variable {R S P₀ P₁ Q₀ Q₁ : Type*} [CommRing R] [CommRing S]
   [AddCommMonoid P₀] [Module R P₀] [AddCommMonoid P₁] [Module R P₁]
   [AddCommMonoid Q₀] [Module R Q₀] [AddCommMonoid Q₁] [Module R Q₁]
 
-/-- The **transpose** `coker(f^* : P₀^* → P₁^*)` of a presentation arrow `f : P₁ →ₗ[R] P₀`, viewed
-as an `S`-module quotient along a ring isomorphism `σ : S ≃+* R` through `ContragredientDual`.
-It depends on the presentation arrow `f` rather than on `coker f` alone. -/
+/-- The *transpose* $`\operatorname{coker}(f^* : P_0^* \to P_1^*)` of a presentation arrow
+{lean}`f : P₁ →ₗ[R] P₀`, viewed as an {lean}`S`-module quotient along a ring isomorphism
+{lean}`σ : S ≃+* R` through {name}`ContragredientDual`. It depends on the presentation arrow
+{lean}`f` rather than on $`\operatorname{coker}(f)` alone. -/
 abbrev PresentationTranspose (σ : S ≃+* R) (f : P₁ →ₗ[R] P₀) : Type _ :=
   ContragredientDual σ P₁ ⧸ LinearMap.range (ContragredientDual.map σ f)
 
 namespace PresentationTranspose
 
-/-- `PresentationTranspose σ f` is `σ`-semilinearly equivalent to `AuslanderReitenTranspose f`,
-constructed from `ContragredientDual.toDualLinearEquiv`, `Submodule.Quotient.equiv`, and
-`AuslanderReitenTranspose.cokernelDualMapEquiv`. -/
+/-- {lean}`PresentationTranspose σ f` is {lean}`σ`-semilinearly equivalent to
+{lean}`AuslanderReitenTranspose f`, constructed from {name}`ContragredientDual.toDualLinearEquiv`,
+{name}`Submodule.Quotient.equiv`, and {name}`AuslanderReitenTranspose.cokernelDualMapEquiv`. -/
 def auslanderReitenTransposeEquiv (σ : S ≃+* R) (f : P₁ →ₗ[R] P₀) :
     PresentationTranspose σ f ≃ₛₗ[(σ : S →+* R)] AuslanderReitenTranspose f :=
   (Submodule.Quotient.equiv _ (LinearMap.range f.dualMap)
@@ -128,8 +154,8 @@ def auslanderReitenTransposeEquiv (σ : S ≃+* R) (f : P₁ →ₗ[R] P₀) :
     (ContragredientDual.map_toDualLinearEquiv_range_map f)).trans
     (AuslanderReitenTranspose.cokernelDualMapEquiv f).symm
 
-/-- `auslanderReitenTransposeEquiv` sends the quotient class of `φ` to
-`AuslanderReitenTranspose.mk f φ.toDual`. -/
+/-- {name}`auslanderReitenTransposeEquiv` sends the quotient class of {lean}`φ` to
+{lean}`AuslanderReitenTranspose.mk f φ.toDual`. -/
 @[simp]
 theorem auslanderReitenTransposeEquiv_mk {σ : S ≃+* R} {f : P₁ →ₗ[R] P₀}
     (φ : ContragredientDual σ P₁) :
@@ -137,8 +163,9 @@ theorem auslanderReitenTransposeEquiv_mk {σ : S ≃+* R} {f : P₁ →ₗ[R] P�
       AuslanderReitenTranspose.mk f φ.toDual := by
   simp [auslanderReitenTransposeEquiv, Submodule.Quotient.equiv_apply]
 
-/-- The inverse of `auslanderReitenTransposeEquiv` sends `AuslanderReitenTranspose.mk f φ` to the
-quotient class of `ContragredientDual.ofDual φ`. -/
+/-- The inverse of {name}`auslanderReitenTransposeEquiv` sends
+{lean}`AuslanderReitenTranspose.mk f φ` to the quotient class of
+{lean}`(ContragredientDual.ofDual φ : ContragredientDual σ P₁)`. -/
 @[simp]
 theorem auslanderReitenTransposeEquiv_symm_mk {σ : S ≃+* R} {f : P₁ →ₗ[R] P₀}
     (φ : Module.Dual R P₁) :
@@ -147,8 +174,8 @@ theorem auslanderReitenTransposeEquiv_symm_mk {σ : S ≃+* R} {f : P₁ →ₗ[
   apply (auslanderReitenTransposeEquiv σ f).injective
   simp
 
-/-- An isomorphism of presentation arrows `(e₁, e₀)` with `e₀ ∘ f = g ∘ e₁` induces an `S`-linear
-equivalence between their transposes. -/
+/-- An isomorphism of presentation arrows $`(e_1, e_0)` with $`e_0 \circ f = g \circ e_1` induces an
+{lean}`S`-linear equivalence between their transposes. -/
 def congr (σ : S ≃+* R) {f : P₁ →ₗ[R] P₀} {g : Q₁ →ₗ[R] Q₀}
     (e₁ : P₁ ≃ₗ[R] Q₁) (e₀ : P₀ ≃ₗ[R] Q₀)
     (hfg : e₀.toLinearMap ∘ₗ f = g ∘ₗ e₁.toLinearMap) :
@@ -180,27 +207,28 @@ theorem congr_symm_mk (σ : S ≃+* R) {f : P₁ →ₗ[R] P₀} {g : Q₁ →�
   rw [LinearEquiv.apply_symm_apply, congr_mk, ← ContragredientDual.congr_symm,
     LinearEquiv.symm_apply_apply]
 
-/-- The transpose of the identity presentation `id : P₁ →ₗ[R] P₁` vanishes. -/
+/-- The transpose of the identity presentation {lean}`id : P₁ →ₗ[R] P₁` vanishes. -/
 instance subsingleton_id (σ : S ≃+* R) :
     Subsingleton (PresentationTranspose σ (LinearMap.id : P₁ →ₗ[R] P₁)) :=
   (auslanderReitenTransposeEquiv σ (LinearMap.id : P₁ →ₗ[R] P₁)).toEquiv.subsingleton_congr.2
     inferInstance
 
-/-- The presentation `fst : R × R →ₗ[R] R`, `(a, b) ↦ a`, of the zero module has transpose
-isomorphic to `S` via `[φ] ↦ σ⁻¹(φ (0, 1))`. This exhibits the dependence of the transpose on the
-chosen presentation. -/
+/-- The presentation $`\operatorname{fst}`, the $`R`-linear map from $`R \times R` to $`R`,
+$`(a, b) \mapsto a`, of the zero module has transpose isomorphic to {lean}`S` via
+$`[\varphi] \mapsto \sigma^{-1}(\varphi (0, 1))`. This exhibits the dependence of the transpose on
+the chosen presentation. -/
 def fstEquiv (σ : S ≃+* R) : PresentationTranspose σ (LinearMap.fst R R R) ≃ₗ[S] S :=
   ((auslanderReitenTransposeEquiv σ (LinearMap.fst R R R)).trans
     ((AuslanderReitenTranspose.fstEquiv R R).restrictScalars R)).trans
     ((LinearMap.ringLmapEquivSelf R R R).trans σ.toSemilinearEquiv.symm)
 
-/-- `fstEquiv` sends the class of `φ` to `σ⁻¹(φ (0, 1))`. -/
+/-- {name}`fstEquiv` sends the class of {lean}`φ` to $`\sigma^{-1}(\varphi (0, 1))`. -/
 @[simp]
 theorem fstEquiv_mk (σ : S ≃+* R) (φ : ContragredientDual σ (R × R)) :
     fstEquiv σ (Submodule.Quotient.mk φ) = σ.symm (φ (0, 1)) := by
   simp [fstEquiv]
 
-/-- The inverse of `fstEquiv` sends `s : S` to `s • [snd]`. -/
+/-- The inverse of {name}`fstEquiv` sends $`s : S` to $`s \cdot [\operatorname{snd}]`. -/
 @[simp]
 theorem fstEquiv_symm_apply (σ : S ≃+* R) (s : S) :
     (fstEquiv σ).symm s =
@@ -209,8 +237,8 @@ theorem fstEquiv_symm_apply (σ : S ≃+* R) (s : S) :
   apply (fstEquiv σ).injective
   simp
 
-/-- The transpose of multiplication by `a : R` (`R →(a) R`) is `S`-linearly isomorphic to
-`S ⧸ Ideal.span {σ.symm a}` via `[φ] ↦ [σ⁻¹(φ 1)]`. -/
+/-- The transpose of multiplication by $`a : R` ($`R \to(a) R`) is {lean}`S`-linearly isomorphic to
+{lean}`S ⧸ Ideal.span {σ.symm a}` via $`[\varphi] \mapsto [\sigma^{-1}(\varphi 1)]`. -/
 def mulLeftEquiv (σ : S ≃+* R) (a : R) :
     PresentationTranspose σ (LinearMap.mulLeft R a) ≃ₗ[S] S ⧸ Ideal.span {σ.symm a} :=
   Submodule.Quotient.equiv _ (Ideal.span {σ.symm a})
@@ -218,8 +246,8 @@ def mulLeftEquiv (σ : S ≃+* R) (a : R) :
       ((LinearMap.ringLmapEquivSelf R R R).trans σ.toSemilinearEquiv.symm))
     (ContragredientDual.map_range_map_mulLeft σ a)
 
-/-- `mulLeftEquiv` sends the class of `φ` to the quotient class of `σ⁻¹(φ 1)` modulo
-`Ideal.span {σ.symm a}`. -/
+/-- {name}`mulLeftEquiv` sends the class of {lean}`φ` to the quotient class of
+$`\sigma^{-1}(\varphi 1)` modulo {lean}`Ideal.span {σ.symm a}`. -/
 @[simp]
 theorem mulLeftEquiv_mk (σ : S ≃+* R) (a : R) (φ : ContragredientDual σ R) :
     mulLeftEquiv σ a (Submodule.Quotient.mk φ) =
@@ -227,7 +255,7 @@ theorem mulLeftEquiv_mk (σ : S ≃+* R) (a : R) (φ : ContragredientDual σ R) 
   rw [← Ideal.Quotient.mk_eq_mk]
   simp [mulLeftEquiv, Submodule.Quotient.equiv_apply]
 
-/-- The inverse of `mulLeftEquiv` sends `[s]` to `s • [id]`. -/
+/-- The inverse of {name}`mulLeftEquiv` sends $`[s]` to $`s \cdot [id]`. -/
 @[simp]
 theorem mulLeftEquiv_symm_mk (σ : S ≃+* R) (a : R) (s : S) :
     (mulLeftEquiv σ a).symm (Ideal.Quotient.mk (Ideal.span {σ.symm a}) s) =
@@ -257,10 +285,11 @@ variable {R S M P₀ P₁ : Type*} [CommRing R] [CommRing S] [AddCommGroup M] [M
 
 namespace PresentationTranspose
 
-/-- **Quadratic presentation of the transpose.** If `P` is a quadratic presentation of `M` over
-`R` with square relation matrix `P.rel`, then `PresentationTranspose σ (Matrix.toLin' P.rel)` is
-quadratically presented over `S` of the same size `P.size` with relation matrix
-`P.relᵀ.map σ.symm` up to `quadraticPresentation_size`. -/
+/-- *Quadratic presentation of the transpose.* If {lean}`P` is a quadratic presentation of {lean}`M`
+over {lean}`R` with square relation matrix {lean}`P.rel`, then
+{lean}`PresentationTranspose σ (Matrix.toLin' P.rel)` is quadratically presented over {lean}`S` of
+the same size {lean}`P.size` with relation matrix {lean}`P.relᵀ.map σ.symm` up to
+{forward}`quadraticPresentation_size`. -/
 def quadraticPresentation (σ : S ≃+* R) (P : QuadraticPresentation R M) :
     QuadraticPresentation S (PresentationTranspose σ (Matrix.toLin' P.rel)) :=
   QuadraticPresentation.ofExact P.size_pos
@@ -269,14 +298,14 @@ def quadraticPresentation (σ : S ≃+* R) (P : QuadraticPresentation R M) :
     (LinearMap.exact_iff.2 (Submodule.ker_mkQ _))
     (Submodule.mkQ_surjective _)
 
-/-- The quadratic presentation of the transpose has the same size as `P`. -/
+/-- The quadratic presentation of the transpose has the same size as {lean}`P`. -/
 @[simp]
 theorem quadraticPresentation_size (σ : S ≃+* R) (P : QuadraticPresentation R M) :
     (quadraticPresentation σ P).size = P.size :=
   (rfl)
 
-/-- The relation matrix of `quadraticPresentation σ P` is `P.relᵀ.map σ.symm`, reindexed along
-`quadraticPresentation_size σ P`. -/
+/-- The relation matrix of {lean}`quadraticPresentation σ P` is {lean}`P.relᵀ.map σ.symm`, reindexed
+along {lean}`quadraticPresentation_size σ P`. -/
 @[simp]
 theorem quadraticPresentation_rel (σ : S ≃+* R) (P : QuadraticPresentation R M) :
     (quadraticPresentation σ P).rel =
@@ -290,14 +319,16 @@ theorem quadraticPresentation_rel (σ : S ≃+* R) (P : QuadraticPresentation R 
   refine congrArg₂ (P.relᵀ.map σ.symm) (Fin.ext ?_) (Fin.ext ?_) <;>
     simp
 
-/-- The relation matrix of `quadraticPresentation σ P` has determinant `σ⁻¹(det P.rel)`. -/
+/-- The relation matrix of {lean}`quadraticPresentation σ P` has determinant
+$`\sigma^{-1}(\det(\operatorname{rel}(P)))`. -/
 theorem det_quadraticPresentation_rel (σ : S ≃+* R) (P : QuadraticPresentation R M) :
     (quadraticPresentation σ P).rel.det = σ.symm P.rel.det := by
   rw [quadraticPresentation_rel, Matrix.det_reindex_self, ← P.rel.det_transpose]
   exact ((σ.symm : R →+* S).map_det P.relᵀ).symm
 
-/-- The generator map of `quadraticPresentation σ P` sends `v` to the linear combination of the
-classes of the coordinate projections in `PresentationTranspose σ (Matrix.toLin' P.rel)`. -/
+/-- The generator map of {lean}`quadraticPresentation σ P` sends {lean}`v` to the linear combination
+of the classes of the coordinate projections in
+{lean}`PresentationTranspose σ (Matrix.toLin' P.rel)`. -/
 @[simp]
 theorem quadraticPresentation_gen_apply (σ : S ≃+* R) (P : QuadraticPresentation R M)
     (v : Fin (quadraticPresentation σ P).size → S) :
@@ -324,9 +355,10 @@ theorem quadraticPresentation_gen_apply (σ : S ≃+* R) (P : QuadraticPresentat
     Function.comp_apply]
   rfl
 
-/-- **Fitting ideal of a transposed quadratic presentation** (Dasgupta–Kakde, Lemma 6.1): for a
-quadratic presentation `P` of an `R`-module `M`,
-`Fitt₀_S(PresentationTranspose σ (Matrix.toLin' P.rel)) = σ⁻¹(Fitt₀_R(M))`. -/
+/-- *Fitting ideal of a transposed quadratic presentation* (Dasgupta–Kakde, Lemma 6.1): for a
+quadratic presentation {lean}`P` of an {lean}`R`-module {lean}`M`,
+{lean}`TauCeti.fittingIdeal S (PresentationTranspose σ (Matrix.toLin' P.rel)) 0 =
+Ideal.map σ.symm (letI := P.finite; TauCeti.fittingIdeal R M 0)`. -/
 theorem fittingIdeal_eq_of_quadraticPresentation (σ : S ≃+* R) (P : QuadraticPresentation R M) :
     TauCeti.fittingIdeal S (PresentationTranspose σ (Matrix.toLin' P.rel)) 0 =
       Ideal.map σ.symm (letI := P.finite; TauCeti.fittingIdeal R M 0) := by
@@ -334,9 +366,9 @@ theorem fittingIdeal_eq_of_quadraticPresentation (σ : S ≃+* R) (P : Quadratic
   rw [(quadraticPresentation σ P).fittingIdeal_eq, P.fittingIdeal_eq,
     det_quadraticPresentation_rel, Ideal.map_span, Set.image_singleton, RingHom.coe_coe]
 
-/-- For an `m × t` matrix `A` over `R`, the zeroth Fitting ideal over `S` of the transpose of
-`Matrix.toLin' A : (Fin t → R) →ₗ[R] (Fin m → R)` is the ideal of `t × t` minors of the transposed
-matrix `Aᵀ.map σ.symm`. -/
+/-- For an $`m \times t` matrix {lean}`A` over {lean}`R`, the zeroth Fitting ideal over {lean}`S` of
+the transpose of {lean}`Matrix.toLin' A : (Fin t → R) →ₗ[R] (Fin m → R)` is the ideal of
+$`t \times t` minors of the transposed matrix {lean}`Aᵀ.map σ.symm`. -/
 theorem fittingIdeal_toLin'_eq_minorsIdeal (σ : S ≃+* R) {m t : ℕ} (A : Matrix (Fin m) (Fin t) R) :
     TauCeti.fittingIdeal S (PresentationTranspose σ (Matrix.toLin' A)) 0 =
       (LinearMap.range (Aᵀ.map σ.symm).mulVecLin).minorsIdeal t := by
@@ -354,8 +386,9 @@ theorem fittingIdeal_toLin'_eq_minorsIdeal (σ : S ≃+* R) {m t : ℕ} (A : Mat
     exact hex₀.toMatrix_mulVecLin d₀ d₁
   rw [hex₁.fittingIdeal_eq_minorsIdeal_range_mulVecLin hq 0, Fintype.card_fin, Nat.sub_zero]
 
-/-- For an `m × t` matrix `A` over `R`, the zeroth Fitting ideal over `S` of the transpose of
-`Matrix.toLin' A` is the image along `σ⁻¹` of the ideal of `t × t` minors of `A`. -/
+/-- For an $`m \times t` matrix {lean}`A` over {lean}`R`, the zeroth Fitting ideal over {lean}`S` of
+the transpose of {lean}`Matrix.toLin' A` is the image along $`\sigma^{-1}` of the ideal of
+$`t \times t` minors of {lean}`A`. -/
 theorem fittingIdeal_toLin'_eq_map_minorsIdeal (σ : S ≃+* R) {m t : ℕ}
     (A : Matrix (Fin m) (Fin t) R) :
     TauCeti.fittingIdeal S (PresentationTranspose σ (Matrix.toLin' A)) 0 =
@@ -364,9 +397,11 @@ theorem fittingIdeal_toLin'_eq_map_minorsIdeal (σ : S ≃+* R) {m t : ℕ}
   exact (Matrix.minorsIdeal_range_map_mulVecLin (σ.symm : R →+* S) Aᵀ t).trans
     (by rw [Matrix.minorsIdeal_range_transpose_mulVecLin])
 
-/-- **Free form of the excess-generators Fitting-ideal identity**: if `P₁ →f P₀ →π M → 0` is an
-exact sequence of `R`-modules with `P₁` and `P₀` finite free of ranks `t` and `t + s`, then
-`Fitt₀_S(PresentationTranspose σ f) = σ⁻¹(Fitt_s(M))`. -/
+/-- *Free form of the excess-generators Fitting-ideal identity*: if $`P_1 \to f P_0 \to\pi M \to 0`
+is an exact sequence of {lean}`R`-modules with {lean}`P₁` and {lean}`P₀` finite free of ranks
+{lean}`t` and $`t + s`, then
+$`\operatorname{Fitt}_{0,S}(\operatorname{PresentationTranspose}(\sigma, f)) = \sigma^{-1}(\operatorname{Fitt}_s(M))`.
+-/
 theorem fittingIdeal_eq_of_free (σ : S ≃+* R) {t s : ℕ}
     [Module.Finite R P₀] [Module.Free R P₀] [Module.Finite R P₁] [Module.Free R P₁]
     (f : P₁ →ₗ[R] P₀) (π : P₀ →ₗ[R] M) (hπ : Function.Surjective π)
@@ -390,10 +425,12 @@ theorem fittingIdeal_eq_of_free (σ : S ≃+* R) {t s : ℕ}
     fittingIdeal_toLin'_eq_map_minorsIdeal, hex.fittingIdeal_eq_minorsIdeal_range_mulVecLin hπ' s,
     Fintype.card_fin, Nat.add_sub_cancel]
 
-/-- **Higher Fitting ideals and transposes with excess generators** (Dasgupta–Kakde, equation (171),
-proof of Lemma B.4): if `P₁ →f P₀ →π M → 0` is an exact sequence of `R`-modules in which `P₁` and
-`P₀` are finitely generated projective of constant stalk ranks `t` and `t + s` (without assuming
-freeness), then `Fitt₀_S(PresentationTranspose σ f) = σ⁻¹(Fitt_s(M))`. -/
+/-- *Higher Fitting ideals and transposes with excess generators* (Dasgupta–Kakde, equation (171),
+proof of Lemma B.4): if $`P_1 \to f P_0 \to\pi M \to 0` is an exact sequence of {lean}`R`-modules in
+which {lean}`P₁` and {lean}`P₀` are finitely generated projective of constant stalk ranks {lean}`t`
+and $`t + s` (without assuming freeness), then
+$`\operatorname{Fitt}_{0,S}(\operatorname{PresentationTranspose}(\sigma, f)) = \sigma^{-1}(\operatorname{Fitt}_s(M))`.
+-/
 theorem fittingIdeal_eq_of_projective (σ : S ≃+* R) {t s : ℕ}
     [Module.Finite R P₀] [Module.Projective R P₀] [Module.Finite R P₁] [Module.Projective R P₁]
     (f : P₁ →ₗ[R] P₀) (π : P₀ →ₗ[R] M) (hπ : Function.Surjective π)

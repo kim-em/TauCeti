@@ -7,21 +7,26 @@ module
 
 public import TauCeti.Algebra.Module.Involution
 public import TauCeti.LinearAlgebra.Dual.FiniteProjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duality with coefficients in a module with involution
 
-For a module with involution `J` on `M`, the coefficient dual of a left module `P` is
-`D P = Hom_R(P, M)`. The first action on `M` defines linearity of a functional and the
-second defines scalar multiplication on `D P`. Evaluation into `D (D P)` therefore applies
-`J` to the value of a functional.
+For a module with involution $`J` on $`M`, the coefficient dual of a left module $`P` is
+$`D P = \operatorname{Hom}_R(P, M)`. The first action on $`M` defines linearity of a functional and
+the second defines scalar multiplication on $`D P`. Evaluation into $`D(D P)` therefore applies $`J`
+to the value of a functional.
 
-When the second action identifies `R` with `End_R(M)`, `formDualEvalEquiv` identifies a
-finite projective with its coefficient bidual, using `TauCeti.exists_sum_dual_smul_eq`.
-The transpose `formTranspose` exchanges the arguments of a pairing and applies `J`.
-These constructions allow comparison with duality over the opposite ring. For the identity
-involution on a commutative semiring, the coefficient dual is the ordinary dual
-(`formDualTrivialEquiv`).
+When the second action identifies $`R` with $`\operatorname{End}_R(M)`,
+{forward (full := TauCeti.ModuleWithInvolution.formDualEvalEquiv)}`formDualEvalEquiv` identifies a
+finite projective with its coefficient bidual, using {name}`TauCeti.exists_sum_dual_smul_eq`. The
+transpose {forward (full := TauCeti.ModuleWithInvolution.formTranspose)}`formTranspose` exchanges
+the arguments of a pairing and applies $`J`. These constructions allow comparison with duality over
+the opposite ring. For the identity involution on a commutative semiring, the coefficient dual is
+the ordinary dual
+({forward (full := TauCeti.ModuleWithInvolution.formDualTrivialEquiv)}`formDualTrivialEquiv`).
 
 ## References
 
@@ -39,7 +44,8 @@ variable {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
 
 -- The compiler needs the type synonym exposed to reuse the linear map instances.
 -- The index selects the scalar action even though the underlying additive monoid ignores it.
-/-- The coefficient dual `Hom_R(P, M)`, a left module via the second action on `M`. -/
+/-- The coefficient dual $`\operatorname{Hom}_R(P, M)`, a left module via the second action on
+{lean}`M`. -/
 @[expose] def FormDual (_J : ModuleWithInvolution R M) (P : Type*) [AddCommMonoid P] [Module R P] :=
   P →ₗ[R] M
 
@@ -68,7 +74,7 @@ theorem ext {f g : J.FormDual P} (h : ∀ x, f x = g x) : f = g :=
   DFunLike.ext f g h
 
 variable (J) in
-/-- Regard an ordinary linear map into `M` as a member of the coefficient dual. -/
+/-- Regard an ordinary linear map into {lean}`M` as a member of the coefficient dual. -/
 def ofLinearMap : (P →ₗ[R] M) ≃+ J.FormDual P := AddEquiv.refl _
 
 @[simp]
@@ -164,8 +170,8 @@ theorem formDualMap_formDualEval_comp_formDualEval :
     J.formDualMap (J.formDualEval P) ∘ₗ J.formDualEval (J.FormDual P) = LinearMap.id := by
   ext; simp
 
-/-- An ordinary functional `ψ` gives a linear family of rank-one coefficient functionals
-`m ↦ (x ↦ ψ x • J m)`. -/
+/-- An ordinary functional {lean}`ψ` gives a linear family of rank-one coefficient functionals
+$`m \mapsto (x \mapsto \psi x \cdot J m)`. -/
 def formDualRankOne (ψ : Module.Dual R P) : M →ₗ[R] J.FormDual P where
   toFun m := ofLinearMap J (ψ.smulRight (J m))
   map_add' _ _ := by ext; simp [smul_add]
@@ -196,7 +202,7 @@ section FiniteProjective
 
 variable {ι : Type*} [Fintype ι] {b : ι → P} {ψ : ι → Module.Dual R P}
 
-/-- A dual basis for `P` expands every coefficient functional into rank-one terms. -/
+/-- A dual basis for {lean}`P` expands every coefficient functional into rank-one terms. -/
 theorem sum_formDualRankOne_eq (hb : ∀ x, ∑ i, ψ i x • b i = x) (f : J.FormDual P) :
     ∑ i, J.formDualRankOne (ψ i) (J (f (b i))) = f := by
   ext x
@@ -234,8 +240,8 @@ instance FormDual.projective [Module.Projective R M] : Module.Projective R (J.Fo
   have ⟨_, i, p, hp⟩ := J.exists_formDual_retract (P := P)
   .of_split i p hp
 
-/-- **Coefficient biduality.** For finite projective `P`, evaluation into the coefficient
-bidual is bijective as soon as the second action identifies `R` with `End_R(M)`. -/
+/-- *Coefficient biduality.* For finite projective {lean}`P`, evaluation into the coefficient bidual
+is bijective as soon as the second action identifies {lean}`R` with $`\operatorname{End}_R(M)`. -/
 theorem formDualEval_bijective (h : Function.Bijective J.secondAction) :
     Function.Bijective (J.formDualEval P) := by
   obtain ⟨n, b, ψ, hb⟩ := exists_sum_dual_smul_eq (R := R) (M := P)
@@ -272,8 +278,8 @@ theorem formDualEval_formDualEvalEquiv_symm (h : Function.Bijective J.secondActi
     J.formDualEval P ((J.formDualEvalEquiv h).symm F) = F :=
   (J.formDualEvalEquiv h).apply_symm_apply F
 
-/-- Restriction to the rank-one family of `φ` recovers the second action of the value of
-`φ` on the vector represented by `F`. -/
+/-- Restriction to the rank-one family of {lean}`φ` recovers the second action of the value of
+{lean}`φ` on the vector represented by {lean}`F`. -/
 @[simp]
 theorem secondAction_apply_formDualEvalEquiv_symm (h : Function.Bijective J.secondAction)
     (F : J.FormDual (J.FormDual P)) (φ : Module.Dual R P) :
@@ -337,8 +343,8 @@ section Trivial
 
 variable {S : Type*} [CommSemiring S] (P : Type*) [AddCommMonoid P] [Module S P]
 
-/-- For the identity involution on a commutative semiring `S`, the coefficient dual of `P` is the
-ordinary dual `Module.Dual S P`. -/
+/-- For the identity involution on a commutative semiring {lean}`S`, the coefficient dual of
+{lean}`P` is the ordinary dual {lean}`Module.Dual S P`. -/
 def formDualTrivialEquiv : (trivial S S).FormDual P ≃ₗ[S] Module.Dual S P where
   toFun f := (ofLinearMap _).symm f
   invFun f := ofLinearMap _ f

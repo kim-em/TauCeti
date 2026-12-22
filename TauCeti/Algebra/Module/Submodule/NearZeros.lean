@@ -10,47 +10,63 @@ public import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 
 import TauCeti.RingTheory.Perfect.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Near-zero submodules and radical near-zero ideals
 
-Let `A` be a commutative ring, `I` an ideal of `A`, and `φ : ∀ i, A →+* B i` a family of ring
-homomorphisms. For any family of `S`-submodules `κ i` of an `S`-module `X`, the *near-zero
-submodule* `Ideal.nearZeros I φ κ` consists of those `x : X` for which there exists `a ∈ I`
-such that `x ∈ κ i` whenever `φ i (1 - a)` is a unit. Geometrically, `φ i (1 - a)` being a unit
-means `Spec (B i)` lands in the basic open neighbourhood `D(1 - a)` of `V(I)` in `Spec A`. Closure
-under addition follows from `1 - (a + (1 - a) * b) = (1 - a) * (1 - b)`.
+Let $`A` be a commutative ring, $`I` an ideal of $`A`, and $`\varphi = (\varphi_i)_i`, with
+$`\varphi_i` a ring homomorphism from $`A` to $`B(i)`, a family of ring homomorphisms. For any
+family of $`S`-submodules $`\kappa i` of an $`S`-module $`X`, the *near-zero submodule*
+$`\operatorname{nearZeros}(I, \varphi, \kappa)` consists of those $`x : X` for which there exists
+$`a \in I` such that $`x \in \kappa i` whenever $`\varphi i (1 - a)` is a unit. Geometrically,
+$`\varphi i (1 - a)` being a unit means $`\operatorname{Spec}(B(i))` lands in the basic open
+neighbourhood $`D(1 - a)` of $`V(I)` in $`\operatorname{Spec} A`. Closure under addition follows
+from $`1 - (a + (1 - a) \cdot b) = (1 - a) \cdot (1 - b)`.
 
-When `κ i` is a family of radical ideals of a commutative semiring `R`, `Ideal.nearZeros I φ κ`
-is again a radical ideal of `R`; if `R` is a perfect ring of exponential characteristic `p`, the
-quotient by this ideal is again perfect. By right exactness of tensor products, the kernel of right
-tensoring with the quotient map lands inside the near-zero submodule of the tensored kernels.
+When $`\kappa i` is a family of radical ideals of a commutative semiring $`R`,
+$`\operatorname{nearZeros}(I, \varphi, \kappa)` is again a radical ideal of $`R`; if $`R` is a
+perfect ring of exponential characteristic $`p`, the quotient by this ideal is again perfect. By
+right exactness of tensor products, the kernel of right tensoring with the quotient map lands inside
+the near-zero submodule of the tensored kernels.
 
 ## Main definitions
 
-* `Ideal.nearZeros`: the submodule of `x` for which some `a ∈ I` has `x ∈ κ i` whenever
-  `φ i (1 - a)` is a unit.
+* {forward}`Ideal.nearZeros`: the submodule of $`x` for which some $`a \in I` has $`x \in \kappa i`
+  whenever $`\varphi i (1 - a)` is a unit.
 
 ## Main results
 
-* `Ideal.mem_nearZeros`, `Ideal.nearZeros_mono`, `Ideal.iInf_le_nearZeros`,
-  `Ideal.nearZeros_bot`, `Ideal.restrictScalars_nearZeros`: membership, monotonicity, infimum
-  bound, value at `⊥`, and scalar restriction for `nearZeros`.
-* `Ideal.nearZeros_le_of_le_ker`: if `I ≤ RingHom.ker (φ i)`, then `nearZeros I φ κ ≤ κ i`.
-* `Ideal.isRadical_nearZeros`: if every ideal `κ i` is radical, then `nearZeros I φ κ` is
-  radical.
-* `Ideal.perfectRing_quotient_nearZeros`: the quotient of a perfect ring of exponential
-  characteristic `p` by `nearZeros I φ κ` is perfect when every `κ i` is radical.
-* `Ideal.ker_rTensor_mkQ_nearZeros_le`, `Ideal.ker_rTensor_mkₐ_nearZeros_le`: compatibility
-  of near-zero kernels with right tensoring.
+* {forward}`Ideal.mem_nearZeros`, {forward}`Ideal.nearZeros_mono`,
+  {forward}`Ideal.iInf_le_nearZeros`, {forward}`Ideal.nearZeros_bot`,
+  {forward}`Ideal.restrictScalars_nearZeros`: membership, monotonicity, infimum bound, value at
+  $`\bot`, and scalar restriction for {forward (full := Ideal.nearZeros)}`nearZeros`.
+* {forward}`Ideal.nearZeros_le_of_le_ker`: if $`I \le \ker(\varphi(i))`, then
+  $`\operatorname{nearZeros}(I, \varphi, \kappa) \le \kappa(i)`.
+* {forward}`Ideal.isRadical_nearZeros`: if every ideal $`\kappa i` is radical, then
+  $`\operatorname{nearZeros}(I, \varphi, \kappa)` is radical.
+* {forward}`Ideal.perfectRing_quotient_nearZeros`: the quotient of a perfect ring of exponential
+  characteristic $`p` by $`\operatorname{nearZeros}(I, \varphi, \kappa)` is perfect when every
+  $`\kappa i` is radical.
+* {forward}`Ideal.ker_rTensor_mkQ_nearZeros_le`, {forward}`Ideal.ker_rTensor_mkₐ_nearZeros_le`:
+  compatibility of near-zero kernels with right tensoring.
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean` (`New.Variety.PadicTest.nearZeros`,
-`New.Variety.PadicTest.tiltNearZeros`, `New.Variety.PadicTest.perfectRing_quotient_tiltNearZeros`,
-`New.Variety.PadicTest.mem_nearZeros_of_rTensor_eq_zero`).
+Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean][PeriodCoefficients] (the
+source's definition New.Variety.PadicTest.nearZeros,
+{name (scope := "TauCeti.RingTheory.Perfectoid.PadicTest.NearZeros")}`New.Variety.PadicTest.tiltNearZeros`,
+{name (scope := "TauCeti.RingTheory.Perfectoid.PadicTest.NearZeros")}`New.Variety.PadicTest.perfectRing_quotient_tiltNearZeros`,
+the source's lemma
+[`New.Variety.PadicTest.mem_nearZeros_of_rTensor_eq_zero`][PeriodCoefficients-622]).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[PeriodCoefficients]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean
+[PeriodCoefficients-622]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean#L622
 -/
 
 public section
@@ -63,9 +79,10 @@ section Basic
 
 variable {S X : Type*} [Semiring S] [AddCommMonoid X] [Module S X]
 
-/-- Given an ideal `I` of a commutative ring `A`, ring homomorphisms `φ : ∀ i, A →+* B i`, and
-`S`-submodules `κ i` of `X`, the *near-zero submodule* consists of all `x : X` for which there
-exists `a ∈ I` such that `x ∈ κ i` whenever `φ i (1 - a)` is a unit. -/
+/-- Given an ideal {lean}`I` of a commutative ring {lean}`A`, ring homomorphisms
+{lean}`φ : ∀ i, A →+* B i`, and {lean}`S`-submodules $`\kappa i` of {lean}`X`, the _near-zero
+submodule_ consists of all $`x : X` for which there exists $`a \in I` such that $`x \in \kappa i`
+whenever $`\varphi i (1 - a)` is a unit. -/
 def nearZeros (I : Ideal A) (φ : ∀ i : ι, A →+* B i) (κ : ι → Submodule S X) : Submodule S X where
   carrier := {x : X | ∃ a ∈ I, ∀ i, IsUnit (φ i (1 - a)) → x ∈ κ i}
   zero_mem' := ⟨0, I.zero_mem, fun i _ ↦ (κ i).zero_mem⟩
@@ -82,17 +99,17 @@ theorem mem_nearZeros {I : Ideal A} {φ : ∀ i : ι, A →+* B i} {κ : ι → 
     x ∈ nearZeros I φ κ ↔ ∃ a ∈ I, ∀ i, IsUnit (φ i (1 - a)) → x ∈ κ i :=
   Iff.rfl
 
-/-- `nearZeros` is monotone in both the ideal `I` and the submodule family `κ`. -/
+/-- {name}`nearZeros` is monotone in both the ideal {lean}`I` and the submodule family {lean}`κ`. -/
 theorem nearZeros_mono {I I' : Ideal A} {φ : ∀ i : ι, A →+* B i} {κ κ' : ι → Submodule S X}
     (hI : I ≤ I') (hκ : ∀ i, κ i ≤ κ' i) : nearZeros I φ κ ≤ nearZeros I' φ κ' :=
   fun _ ⟨a, ha, hx⟩ ↦ ⟨a, hI ha, fun i hi ↦ hκ i (hx i hi)⟩
 
-/-- Every element in the intersection of all `κ i` lies in `nearZeros I φ κ`. -/
+/-- Every element in the intersection of all $`\kappa i` lies in {lean}`nearZeros I φ κ`. -/
 theorem iInf_le_nearZeros (I : Ideal A) (φ : ∀ i : ι, A →+* B i) (κ : ι → Submodule S X) :
     ⨅ i, κ i ≤ nearZeros I φ κ :=
   fun _ hx ↦ ⟨0, I.zero_mem, fun i _ ↦ iInf_le κ i hx⟩
 
-/-- For the zero ideal `⊥`, `nearZeros ⊥ φ κ` is the intersection `⨅ i, κ i`. -/
+/-- For the zero ideal $`\bot`, {lean}`nearZeros ⊥ φ κ` is the intersection {lean}`⨅ i, κ i`. -/
 @[simp]
 theorem nearZeros_bot (φ : ∀ i : ι, A →+* B i) (κ : ι → Submodule S X) :
     nearZeros ⊥ φ κ = ⨅ i, κ i := by
@@ -103,7 +120,7 @@ theorem nearZeros_bot (φ : ∀ i : ι, A →+* B i) (κ : ι → Submodule S X)
   rw [Submodule.mem_iInf]
   exact fun i ↦ hx i (by rw [sub_zero, map_one]; exact isUnit_one)
 
-/-- If `φ i` vanishes on `I`, then `nearZeros I φ κ ≤ κ i`. -/
+/-- If {lean}`φ i` vanishes on {lean}`I`, then {lean}`nearZeros I φ κ ≤ κ i`. -/
 theorem nearZeros_le_of_le_ker {I : Ideal A} {φ : ∀ i : ι, A →+* B i} {κ : ι → Submodule S X}
     {i : ι} (hi : I ≤ RingHom.ker (φ i)) : nearZeros I φ κ ≤ κ i := by
   rintro x ⟨a, ha, hx⟩
@@ -112,7 +129,7 @@ theorem nearZeros_le_of_le_ker {I : Ideal A} {φ : ∀ i : ι, A →+* B i} {κ 
     rwa [RingHom.mem_ker.mp (hi ha), add_zero, map_one] at hadd
   exact hx i (h1.symm ▸ isUnit_one)
 
-/-- Restricting scalars commutes with `nearZeros`. -/
+/-- Restricting scalars commutes with {name}`nearZeros`. -/
 @[simp]
 theorem restrictScalars_nearZeros (R : Type*) [Semiring R] [Module R X] [SMul R S]
     [IsScalarTower R S X] (I : Ideal A) (φ : ∀ i : ι, A →+* B i) (κ : ι → Submodule S X) :
@@ -124,15 +141,16 @@ end Basic
 
 section Radical
 
-/-- If every ideal `κ i` is radical, then the near-zero ideal `nearZeros I φ κ` is radical. -/
+/-- If every ideal $`\kappa i` is radical, then the near-zero ideal {lean}`nearZeros I φ κ` is
+radical. -/
 theorem isRadical_nearZeros {R : Type*} [CommSemiring R]
     (I : Ideal A) (φ : ∀ i : ι, A →+* B i) {κ : ι → Ideal R} (hκ : ∀ i, (κ i).IsRadical) :
     Ideal.IsRadical (nearZeros I φ κ) := by
   rintro x ⟨n, a, ha, hx⟩
   exact ⟨a, ha, fun i hi ↦ hκ i ⟨n, hx i hi⟩⟩
 
-/-- If `R` is a perfect ring of exponential characteristic `p` and every ideal `κ i` is radical,
-then the quotient of `R` by `nearZeros I φ κ` is perfect. -/
+/-- If {lean}`R` is a perfect ring of exponential characteristic {lean}`p` and every ideal
+$`\kappa i` is radical, then the quotient of {lean}`R` by {lean}`nearZeros I φ κ` is perfect. -/
 theorem perfectRing_quotient_nearZeros {R : Type*} [CommRing R] (p : ℕ) [ExpChar R p]
     [PerfectRing R p] (I : Ideal A) (φ : ∀ i : ι, A →+* B i) {κ : ι → Ideal R}
     (hκ : ∀ i, (κ i).IsRadical) :
@@ -145,9 +163,9 @@ section TensorProduct
 
 variable {k : Type*} [CommRing k]
 
-/-- For `k`-linear maps `ψ i : N →ₗ[k] C i` and a `k`-module `M`, the kernel of
-`(nearZeros I φ (fun i ↦ LinearMap.ker (ψ i))).mkQ.rTensor M` lies in
-`nearZeros I φ (fun i ↦ LinearMap.ker ((ψ i).rTensor M))`. -/
+/-- For {lean}`k`-linear maps {lean}`fun i ↦ (ψ i : N →ₗ[k] C i)` and a {lean}`k`-module {lean}`M`,
+the kernel of {lean}`(nearZeros I φ (fun i ↦ LinearMap.ker (ψ i))).mkQ.rTensor M` lies in
+{lean}`nearZeros I φ (fun i ↦ LinearMap.ker ((ψ i).rTensor M))`. -/
 theorem ker_rTensor_mkQ_nearZeros_le {N M : Type*} [AddCommGroup N] [Module k N]
     [AddCommGroup M] [Module k M] {C : ι → Type*} [∀ i, AddCommMonoid (C i)]
     [∀ i, Module k (C i)] (I : Ideal A) (φ : ∀ i : ι, A →+* B i) (ψ : ∀ i : ι, N →ₗ[k] C i) :
@@ -164,10 +182,11 @@ theorem ker_rTensor_mkQ_nearZeros_le {N M : Type*} [AddCommGroup N] [Module k N]
     rw [map_add]
     exact add_mem hx hy
 
-/-- Algebra-quotient form of `ker_rTensor_mkQ_nearZeros_le`: for `k`-algebra homomorphisms
-`ψ i : R →ₐ[k] C i` and a `k`-module `M`, the kernel of right tensoring the quotient map
-`R →ₐ[k] R ⧸ nearZeros I φ (fun i ↦ RingHom.ker (ψ i).toRingHom)` with `M` lies in
-`nearZeros I φ (fun i ↦ LinearMap.ker ((ψ i).toLinearMap.rTensor M))`. -/
+/-- Algebra-quotient form of {name}`ker_rTensor_mkQ_nearZeros_le`: for {lean}`k`-algebra
+homomorphisms {lean}`fun i ↦ (ψ i : R →ₐ[k] C i)` and a {lean}`k`-module {lean}`M`, the kernel of
+right tensoring the quotient map
+{lean}`R →ₐ[k] R ⧸ nearZeros I φ (fun i ↦ RingHom.ker (ψ i).toRingHom)` with {lean}`M` lies in
+{lean}`nearZeros I φ (fun i ↦ LinearMap.ker ((ψ i).toLinearMap.rTensor M))`. -/
 theorem ker_rTensor_mkₐ_nearZeros_le {R M : Type*} [CommRing R] [Algebra k R]
     [AddCommGroup M] [Module k M] {C : ι → Type*} [∀ i, Semiring (C i)]
     [∀ i, Algebra k (C i)] (I : Ideal A) (φ : ∀ i : ι, A →+* B i) (ψ : ∀ i : ι, R →ₐ[k] C i) :

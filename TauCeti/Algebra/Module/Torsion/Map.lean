@@ -9,45 +9,55 @@ public import Mathlib.Algebra.Exact.Basic
 public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 import TauCeti.Algebra.Exact.Ladder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear maps on scalar and ideal torsion
 
-Let `r` be an element of a commutative semiring `R`. A linear map `f : M → N` carries the
-`r`-torsion `M[r] = Submodule.torsionBy R M r` into `N[r]`; its restriction
-`TauCeti.torsionByMap r f : M[r] →ₗ[R] N[r]` is the action on morphisms of the functor
-`M ↦ M[r]`, dual to Mathlib's `QuotSMulTop.map` for `M ↦ M ⧸ rM`. This functor is left exact.
+Let $`r` be an element of a commutative semiring $`R`. A linear map $`f : M \to N` carries the
+$`r`-torsion $`M[r]`, defined as {name}`Submodule.torsionBy` applied to $`R`, $`M` and $`r` into
+$`N[r]`; its restriction {forward}`TauCeti.torsionByMap` applied to $`r` and $`f`, an $`R`-linear
+map $`M[r] \to N[r]`, is the action on morphisms of the functor $`M \mapsto M[r]`, dual to Mathlib's
+{name (scope := "Mathlib.RingTheory.QuotSMulTop")}`QuotSMulTop.map` for $`M \mapsto M / rM`. This
+functor is left exact.
 
-Along an exact sequence `M₁ → M₂ → M₃` the map `M₂[r] → M₃[r]` is injective when `M₁ → M₂` is
-injective and multiplication by `r` is injective on `M₁`, and it is surjective when `M₂ → M₃` is
-surjective and multiplication by `r` is surjective on `M₁`. Hence a surjection with uniquely
-`r`-divisible kernel induces a bijection on `r`-torsion, so every `r`-torsion point lifts uniquely.
+Along an exact sequence $`M_1 \to M_2 \to M_3` the map $`M_2[r] \to M_3[r]` is injective when
+$`M_1 \to M_2` is injective and multiplication by $`r` is injective on $`M_1`, and it is surjective
+when $`M_2 \to M_3` is surjective and multiplication by $`r` is surjective on $`M_1`. Hence a
+surjection with uniquely $`r`-divisible kernel induces a bijection on $`r`-torsion, so every
+$`r`-torsion point lifts uniquely.
 
-The connecting map `M₃[r] → M₁ ⧸ rM₁` of a short exact sequence, and the six-term exact sequence
-it completes, are in `TauCeti.Algebra.Module.Torsion.Snake`.
+The connecting map $`M_3[r] \to M_1 / rM_1` of a short exact sequence, and the six-term exact
+sequence it completes, are in {module -checked}`TauCeti.Algebra.Module.Torsion.Snake`.
 
-For any ideal `I`, an `R`-linear map also induces an `R ⧸ I`-linear map on the submodules
-annihilated by `I`. For a maximal ideal this gives maps on socles over the residue field.
+For any ideal $`I`, an $`R`-linear map also induces an $`R / I`-linear map on the submodules
+annihilated by $`I`. For a maximal ideal this gives maps on socles over the residue field.
 
 ## Main definitions
 
-* `TauCeti.torsionByMap`: the restriction `M[r] →ₗ[R] N[r]` of a linear map.
-* `TauCeti.torsionByLinearMap`: `TauCeti.torsionByMap` promoted to an `R ⧸ (r)`-linear map.
-* `LinearMap.torsionByIdeal`: the induced `R ⧸ I`-linear map on `I`-torsion.
+* {forward}`TauCeti.torsionByMap`: the restriction (an $`R`-linear map from $`M[r]` to $`N[r]`) of a
+  linear map.
+* {forward}`TauCeti.torsionByLinearMap`: {forward}`TauCeti.torsionByMap` promoted to an
+  $`R / (r)`-linear map.
+* {forward}`LinearMap.torsionByIdeal`: the induced $`R / I`-linear map on $`I`-torsion.
 
 ## Main results
 
-* `TauCeti.injective_torsionByMap`, `TauCeti.exact_torsionByMap`: `M[r]` is left exact.
-* `TauCeti.injective_torsionByMap_of_injective_smul`: along an exact sequence `0 → M₁ → M₂ → M₃`,
-  the map `M₂[r] → M₃[r]` is injective when multiplication by `r` is injective on `M₁`.
-* `TauCeti.surjective_torsionByMap_of_surjective_smul`: along an exact sequence
-  `M₁ → M₂ → M₃ → 0`, the map `M₂[r] → M₃[r]` is surjective when multiplication by `r` is
-  surjective on `M₁`.
-* `Submodule.torsionBySet_eq_top_of_subset_annihilator`: the `s`-torsion of `M` is all of `M`
-  when `s` annihilates `M`.
-* `TauCeti.bijective_torsionByMap_of_bijective_ker_smul`,
-  `TauCeti.existsUnique_torsion_lift_of_bijective_ker_smul`: a surjection with uniquely
-  `r`-divisible kernel induces a bijection on `r`-torsion and lifts `r`-torsion uniquely.
+* {forward}`TauCeti.injective_torsionByMap`, {forward}`TauCeti.exact_torsionByMap`: $`M[r]` is left
+  exact.
+* {forward}`TauCeti.injective_torsionByMap_of_injective_smul`: along an exact sequence
+  $`0 \to M_1 \to M_2 \to M_3`, the map $`M_2[r] \to M_3[r]` is injective when multiplication by
+  $`r` is injective on $`M_1`.
+* {forward}`TauCeti.surjective_torsionByMap_of_surjective_smul`: along an exact sequence
+  $`M_1 \to M_2 \to M_3 \to 0`, the map $`M_2[r] \to M_3[r]` is surjective when multiplication by
+  $`r` is surjective on $`M_1`.
+* {forward}`Submodule.torsionBySet_eq_top_of_subset_annihilator`: the $`s`-torsion of $`M` is all of
+  $`M` when $`s` annihilates $`M`.
+* {forward}`TauCeti.bijective_torsionByMap_of_bijective_ker_smul`,
+  {forward}`TauCeti.existsUnique_torsion_lift_of_bijective_ker_smul`: a surjection with uniquely
+  $`r`-divisible kernel induces a bijection on $`r`-torsion and lifts $`r`-torsion uniquely.
 -/
 
 public section
@@ -61,8 +71,9 @@ section Map
 variable {R : Type*} [CommSemiring R] (r : R) {M N P : Type*} [AddCommMonoid M] [Module R M]
   [AddCommMonoid N] [Module R N] [AddCommMonoid P] [Module R P]
 
-/-- A linear map carries `r`-torsion to `r`-torsion; this is its restriction `M[r] →ₗ[R] N[r]`,
-the action on morphisms of the functor `M ↦ M[r]` dual to `QuotSMulTop.map`. -/
+/-- A linear map carries {lean}`r`-torsion to {lean}`r`-torsion; this is its restriction (an
+$`R`-linear map from $`M[r]` to $`N[r]`), the action on morphisms of the functor $`M \mapsto M[r]`
+dual to {name (scope := "Mathlib.RingTheory.QuotSMulTop")}`QuotSMulTop.map`. -/
 def torsionByMap (f : M →ₗ[R] N) : torsionBy R M r →ₗ[R] torsionBy R N r :=
   f.restrict fun x hx ↦ by
     rw [mem_torsionBy_iff] at hx ⊢
@@ -89,27 +100,28 @@ theorem torsionByMap_zero : torsionByMap r (0 : M →ₗ[R] N) = 0 := by
   ext
   rfl
 
-/-- The inclusion of the `r`-torsion intertwines `torsionByMap` with the map itself. -/
+/-- The inclusion of the {lean}`r`-torsion intertwines {name}`torsionByMap` with the map itself. -/
 theorem subtype_comp_torsionByMap (f : M →ₗ[R] N) :
     (torsionBy R N r).subtype ∘ₗ torsionByMap r f = f ∘ₗ (torsionBy R M r).subtype := by
   ext
   rfl
 
 variable (M) in
-/-- The `r`-torsion is the kernel of multiplication by `r`. -/
+/-- The {lean}`r`-torsion is the kernel of multiplication by {lean}`r`. -/
 theorem exact_subtype_torsionBy :
     Exact (torsionBy R M r).subtype (DistribSMul.toLinearMap R M r) := fun x ↦
   ⟨fun hx ↦ ⟨⟨x, hx⟩, rfl⟩, by rintro ⟨y, rfl⟩; exact y.property⟩
 
 variable {r}
 
-/-- The restriction of an injective linear map to the `r`-torsion is injective. -/
+/-- The restriction of an injective linear map to the {lean}`r`-torsion is injective. -/
 theorem injective_torsionByMap {f : M →ₗ[R] N} (hf : Injective f) :
     Injective (torsionByMap r f) := fun _ _ h ↦
   Subtype.ext <| hf <| congrArg Subtype.val h
 
-/-- **Left exactness of `r`-torsion**: if `f` is injective and `f`, `g` are exact, then so are
-`M[r] → N[r] → P[r]`. Only the injectivity of `f` is used, not the surjectivity of `g`. -/
+/-- *Left exactness of {lean}`r`-torsion*: if {lean}`f` is injective and {lean}`f`, {lean}`g` are
+exact, then so are $`M[r] \to N[r] \to P[r]`. Only the injectivity of {lean}`f` is used, not the
+surjectivity of {lean}`g`. -/
 theorem exact_torsionByMap {f : M →ₗ[R] N} {g : N →ₗ[R] P} (hfg : Exact f g) (hf : Injective f) :
     Exact (torsionByMap r f) (torsionByMap r g) := by
   intro y
@@ -131,8 +143,9 @@ variable {R : Type*} [CommSemiring R] {r : R} {M₁ M₂ M₃ : Type*} [AddCommM
   [AddCommGroup M₂] [Module R M₂] [AddCommMonoid M₃] [Module R M₃] {f : M₁ →ₗ[R] M₂}
   {g : M₂ →ₗ[R] M₃}
 
-/-- Along an exact sequence `0 → M₁ → M₂ → M₃`, if multiplication by `r` is injective on `M₁`,
-then `M₂[r] → M₃[r]` is injective, since its kernel is the image of `M₁[r] = 0`. -/
+/-- Along an exact sequence $`0 \to M_1 \to M_2 \to M_3`, if multiplication by {lean}`r` is
+injective on {lean}`M₁`, then $`M_2[r] \to M_3[r]` is injective, since its kernel is the image of
+$`M_1[r] = 0`. -/
 theorem injective_torsionByMap_of_injective_smul (hfg : Exact f g) (hf : Injective f)
     (hr : Injective fun x : M₁ ↦ r • x) : Injective (torsionByMap r g) := fun x₁ x₂ h ↦ by
   -- `x₁ - x₂ ∈ M₂[r]` dies in `M₃[r]`, so it comes from `M₁[r] = 0` by left exactness; as `M₃`
@@ -146,8 +159,9 @@ theorem injective_torsionByMap_of_injective_smul (hfg : Exact f g) (hf : Injecti
   have hw0 : (w : M₁) = 0 := hr <| by simp
   exact Subtype.ext <| sub_eq_zero.1 <| by simpa [hw0] using (congrArg Subtype.val hw).symm
 
-/-- Along an exact sequence `M₁ → M₂ → M₃ → 0`, if multiplication by `r` is surjective on `M₁`,
-then `M₂[r] → M₃[r]` is surjective. The map `M₁ → M₂` need not be injective. -/
+/-- Along an exact sequence $`M_1 \to M_2 \to M_3 \to 0`, if multiplication by {lean}`r` is
+surjective on {lean}`M₁`, then $`M_2[r] \to M_3[r]` is surjective. The map $`M_1 \to M_2` need not
+be injective. -/
 theorem surjective_torsionByMap_of_surjective_smul (hfg : Exact f g) (hg : Surjective g)
     (hr : Surjective fun x : M₁ ↦ r • x) : Surjective (torsionByMap r g) := fun x ↦ by
   -- a lift `y` of `x` has `g (r • y) = 0`; correct it by the image of `M₁ = r • M₁`
@@ -172,7 +186,8 @@ namespace TauCeti
 variable {R : Type*} [CommRing R] (r : R) {M₁ M₂ M₃ : Type*} [AddCommGroup M₁] [Module R M₁]
   [AddCommGroup M₂] [Module R M₂] [AddCommGroup M₃] [Module R M₃]
 
-/-- `TauCeti.torsionByMap` promoted to an `R ⧸ (r)`-linear map on `r`-torsion submodules. -/
+/-- {name}`TauCeti.torsionByMap` promoted to an $`R / (r)`-linear map on {lean}`r`-torsion
+submodules. -/
 noncomputable def torsionByLinearMap (f : M₁ →ₗ[R] M₂) :
     torsionBy R M₁ r →ₗ[R ⧸ Ideal.span {r}] torsionBy R M₂ r :=
   LinearMap.extendScalarsOfSurjective Ideal.Quotient.mk_surjective (torsionByMap r f)
@@ -197,7 +212,8 @@ theorem torsionByLinearMap_zero : torsionByLinearMap r (0 : M₁ →ₗ[R] M₂)
 
 end TauCeti
 
-/-- If every scalar of `s` annihilates `M`, then the `s`-torsion of `M` is all of `M`. -/
+/-- If every scalar of {lean}`s` annihilates {lean}`M`, then the {lean}`s`-torsion of {lean}`M` is
+all of {lean}`M`. -/
 theorem Submodule.torsionBySet_eq_top_of_subset_annihilator {R M : Type*} [CommSemiring R]
     [AddCommMonoid M] [Module R M] {s : Set R} (hs : s ⊆ Module.annihilator R M) :
     torsionBySet R M s = ⊤ :=
@@ -255,8 +271,8 @@ section Lift
 variable {R : Type*} [CommSemiring R] (r : R) {M N : Type*}
   [AddCommGroup M] [Module R M] [AddCommMonoid N] [Module R N]
 
-/-- A surjective linear map induces a bijection on `r`-torsion when multiplication
-by `r` is bijective on its kernel. -/
+/-- A surjective linear map induces a bijection on {lean}`r`-torsion when multiplication
+by {lean}`r` is bijective on its kernel. -/
 theorem bijective_torsionByMap_of_bijective_ker_smul (f : M →ₗ[R] N)
     (hf : Surjective f) (hr : Bijective fun x : LinearMap.ker f ↦ r • x) :
     Bijective (torsionByMap r f) :=
@@ -266,8 +282,8 @@ theorem bijective_torsionByMap_of_bijective_ker_smul (f : M →ₗ[R] N)
   ⟨injective_torsionByMap_of_injective_smul hex (LinearMap.ker f).injective_subtype hr.1,
     surjective_torsionByMap_of_surjective_smul hex hf hr.2⟩
 
-/-- A surjective linear map whose kernel is uniquely divisible by `r` lifts every
-`r`-torsion point uniquely to an `r`-torsion point. -/
+/-- A surjective linear map whose kernel is uniquely divisible by {lean}`r` lifts every
+{lean}`r`-torsion point uniquely to an {lean}`r`-torsion point. -/
 theorem existsUnique_torsion_lift_of_bijective_ker_smul (f : M →ₗ[R] N)
     (hf : Surjective f) (hr : Bijective fun x : LinearMap.ker f ↦ r • x)
     (y : N) (hy : r • y = 0) : ∃! x : M, r • x = 0 ∧ f x = y := by

@@ -7,44 +7,50 @@ module
 
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import TauCeti.Algebra.MonoidAlgebra.CharGroupRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotients of group rings by subgroup norms as character group rings
 
-Let `O` be an integral domain, `G` a finite commutative group such that `O` has enough roots of
-unity of order the exponent of `G`, and `I` a subgroup of `G` with norm element
-`N_I = ∑_{σ ∈ I} σ ∈ O[G]` (`TauCeti.subgroupCharSum (1 : G →* O) I`). Let
-`Ψ = {ψ : G →* Oˣ | ¬ I ≤ ψ.ker}` be the set of characters of `G` that are nontrivial on `I`.
+Let $`O` be an integral domain, $`G` a finite commutative group such that $`O` has enough roots of
+unity of order the exponent of $`G`, and $`I` a subgroup of $`G` with norm element
+$`N_I = \sum_{\sigma \in I} \sigma \in O[G]` ({name}`TauCeti.subgroupCharSum` applied to the trivial
+character $`1 : G \to O` and $`I`). Let
+$`\Psi = \{\psi : G \to O^{\times} \mid I \not\le \ker \psi\}` be the set of characters of $`G` that
+are nontrivial on $`I`.
 
 This file proves Lemma 2.2 of Dasgupta and Kakde: the kernel of the canonical surjection
-`α_Ψ : O[G] → R_Ψ` onto the character group ring of `Ψ` is the principal ideal `(N_I)`, so that
-`O[G] / (N_I) ≃ₐ[O] R_Ψ` is a character group ring.
+$`\alpha_{\Psi} : O[G] \to R_{\Psi}` onto the character group ring of $`\Psi` is the principal ideal
+$`(N_I)`, so that $`O[G] / (N_I) \simeq_{O\text{-alg}} R_{\Psi}` is a character group ring.
 
-No invertibility of `#I` in `O` is needed:
+No invertibility of $`\#I` in $`O` is needed:
 
-* Every `ψ ∈ Ψ` is nontrivial on `I`, so `ψ(N_I) = 0` by row orthogonality
-  (`MonoidHom.charEval_subgroupCharSum_one_eq_zero`); this half holds for any commutative group
-  `G` and finite subgroup `I`.
-* Conversely, if `ψ(x) = 0` for every `ψ ∈ Ψ` and `h ∈ I`, then `(h - 1) x` vanishes at every
-  character `ψ : G →* Oˣ` — at characters trivial on `I` because `ψ(h) = 1`, and at characters
-  nontrivial on `I` because `ψ(x) = 0`. Since the joint evaluation at all characters is injective
-  (`TauCeti.eq_of_forall_charEval_eq`), `h x = x` for every `h ∈ I`, so `x` is constant on cosets
-  of `I` and lies in `(N_I)` by `TauCeti.mem_span_subgroupCharSum_one_iff`.
+* Every $`\psi \in \Psi` is nontrivial on $`I`, so $`\psi(N_I) = 0` by row orthogonality
+  ({name}`MonoidHom.charEval_subgroupCharSum_one_eq_zero`); this half holds for any commutative
+  group $`G` and finite subgroup $`I`.
+* Conversely, if $`\psi(x) = 0` for every $`\psi \in \Psi` and $`h \in I`, then $`(h - 1)x` vanishes
+  at every character $`\psi : G \to O^{\times}` — at characters trivial on $`I` because
+  $`\psi(h) = 1`, and at characters nontrivial on $`I` because $`\psi(x) = 0`. Since the joint
+  evaluation at all characters is injective ({name}`TauCeti.eq_of_forall_charEval_eq`), $`h x = x`
+  for every $`h \in I`, so $`x` is constant on cosets of $`I` and lies in $`(N_I)` by
+  {name}`TauCeti.mem_span_subgroupCharSum_one_iff`.
 
 ## Main definitions and results
 
-* `Set.charGroupRing.proj_subgroupCharSum_one_eq_zero_of_forall` and
-  `Set.charGroupRing.span_norm_le_ker_proj_of_forall`: `(N_I) ≤ ker α_Ψ` whenever every
-  character in `Ψ` is nontrivial on `I`.
-* `Set.charGroupRing.ker_proj_eq_span_norm`: for finite `G` and `O` with enough roots of unity,
-  `ker α_Ψ = (N_I)` (Dasgupta–Kakde, Lemma 2.2).
-* `Set.charGroupRing.quotientSpanNormAlgEquiv`: the induced `O`-algebra isomorphism
-  `O[G] / (N_I) ≃ₐ[O] R_Ψ`, characterized on residue classes by
-  `Set.charGroupRing.quotientSpanNormAlgEquiv_mk`.
+* {forward}`Set.charGroupRing.proj_subgroupCharSum_one_eq_zero_of_forall` and
+  {forward}`Set.charGroupRing.span_norm_le_ker_proj_of_forall`: $`(N_I) \le \ker \alpha_{\Psi}`
+  whenever every character in $`\Psi` is nontrivial on $`I`.
+* {forward}`Set.charGroupRing.ker_proj_eq_span_norm`: for finite $`G` and $`O` with enough roots of
+  unity, $`\ker \alpha_{\Psi} = (N_I)` (Dasgupta–Kakde, Lemma 2.2).
+* {forward}`Set.charGroupRing.quotientSpanNormAlgEquiv`: the induced $`O`-algebra isomorphism
+  $`O[G] / (N_I) \simeq_{O\text{-alg}} R_{\Psi}`, characterized on residue classes by
+  {forward}`Set.charGroupRing.quotientSpanNormAlgEquiv_mk`.
 
 ## References
 
-* S. Dasgupta, M. Kakde, *On the Brumer–Stark conjecture*, Ann. of Math. (2) 197 (2023), §2.2,
+* S. Dasgupta, M. Kakde, _On the Brumer–Stark conjecture_, Ann. of Math. (2) 197 (2023), §2.2,
   Lemma 2.2.
 -/
 
@@ -56,8 +62,8 @@ section Domain
 
 variable {O G : Type*} [CommRing O] [IsDomain O] [CommGroup G]
 
-/-- Evaluating `α_Ψ` at the subgroup norm `N_I = ∑_{σ ∈ I} σ` gives `0` whenever every character
-in `Ψ` is nontrivial on `I`. -/
+/-- Evaluating $`\alpha_{\Psi}` at the subgroup norm $`N_I = \sum_{\sigma \in I} \sigma` gives $`0`
+whenever every character in {lean}`Ψ` is nontrivial on {lean}`I`. -/
 theorem proj_subgroupCharSum_one_eq_zero_of_forall {Ψ : Set (G →* Oˣ)} (I : Subgroup G)
     [Fintype I] (hΨ : ∀ ψ ∈ Ψ, ¬ I ≤ ψ.ker) :
     proj Ψ (TauCeti.subgroupCharSum (1 : G →* O) I) = 0 := by
@@ -65,9 +71,9 @@ theorem proj_subgroupCharSum_one_eq_zero_of_forall {Ψ : Set (G →* Oˣ)} (I : 
   intro ψ hψ
   exact ψ.charEval_subgroupCharSum_one_eq_zero I (hΨ ψ hψ)
 
-/-- The subgroup norm `N_I = ∑_{σ ∈ I} σ` vanishes in `R_Ψ` whenever every character in `Ψ` is
-nontrivial on `I`: `(N_I) ≤ ker α_Ψ`. Neither finiteness of `G` nor roots of unity in `O` are
-required. -/
+/-- The subgroup norm $`N_I = \sum_{\sigma \in I} \sigma` vanishes in $`R_{\Psi}` whenever every
+character in {lean}`Ψ` is nontrivial on {lean}`I`: $`(N_I) \le \ker \alpha_{\Psi}`. Neither
+finiteness of {lean}`G` nor roots of unity in {lean}`O` are required. -/
 theorem span_norm_le_ker_proj_of_forall {Ψ : Set (G →* Oˣ)} (I : Subgroup G) [Fintype I]
     (hΨ : ∀ ψ ∈ Ψ, ¬ I ≤ ψ.ker) :
     Ideal.span {TauCeti.subgroupCharSum (1 : G →* O) I} ≤
@@ -77,10 +83,11 @@ theorem span_norm_le_ker_proj_of_forall {Ψ : Set (G →* Oˣ)} (I : Subgroup G)
 
 variable [Finite G] [HasEnoughRootsOfUnity O (Monoid.exponent G)]
 
-/-- **Quotients by subgroup norms are character group rings** (Dasgupta–Kakde, Lemma 2.2): for a
-subgroup `I` of a finite commutative group `G` and a domain `O` with enough roots of unity, the
-kernel of `α_Ψ : O[G] → R_Ψ` for `Ψ = {ψ : G →* Oˣ | ¬ I ≤ ψ.ker}` is the principal ideal
-generated by the norm element `N_I = ∑_{σ ∈ I} σ`. -/
+/-- *Quotients by subgroup norms are character group rings* (Dasgupta–Kakde, Lemma 2.2): for a
+subgroup {lean}`I` of a finite commutative group {lean}`G` and a domain {lean}`O` with enough roots
+of unity, the kernel of $`\alpha_{\Psi} : O[G] \to R_{\Psi}` for
+$`\Psi = \{\psi : G \to O^{\times} \mid I \not\le \ker \psi\}` is the principal ideal generated by
+the norm element $`N_I = \sum_{\sigma \in I} \sigma`. -/
 theorem ker_proj_eq_span_norm (I : Subgroup G) [Fintype I] :
     RingHom.ker (RingHomClass.toRingHom (proj {ψ : G →* Oˣ | ¬ I ≤ ψ.ker})) =
       Ideal.span {TauCeti.subgroupCharSum (1 : G →* O) I} := by
@@ -94,17 +101,18 @@ theorem ker_proj_eq_span_norm (I : Subgroup G) [Fintype I] :
       Units.val_one, mul_one]
   · rw [map_mul, hx ψ hI, zero_mul]
 
-/-- **The `O`-algebra isomorphism `O[G] / (N_I) ≃ₐ[O] R_Ψ`** (Dasgupta–Kakde, Lemma 2.2), where
-`N_I = ∑_{σ ∈ I} σ` and `Ψ = {ψ : G →* Oˣ | ¬ I ≤ ψ.ker}` is the set of characters nontrivial on
-`I`. -/
+/-- *The {lean}`O`-algebra isomorphism $`O[G] / (N_I) \simeq_{O\text{-alg}} R_{\Psi}`*
+(Dasgupta–Kakde, Lemma 2.2), where $`N_I = \sum_{\sigma \in I} \sigma` and
+$`\Psi = \{\psi : G \to O^{\times} \mid I \not\le \ker \psi\}` is the set of characters nontrivial
+on {lean}`I`. -/
 noncomputable def quotientSpanNormAlgEquiv (I : Subgroup G) [Fintype I] :
     (MonoidAlgebra O G ⧸ Ideal.span {TauCeti.subgroupCharSum (1 : G →* O) I}) ≃ₐ[O]
       {ψ : G →* Oˣ | ¬ I ≤ ψ.ker}.charGroupRing :=
   (Ideal.quotientEquivAlgOfEq O (ker_proj_eq_span_norm I).symm).trans
     (Ideal.quotientKerAlgEquivOfSurjective (proj_surjective _))
 
-/-- `quotientSpanNormAlgEquiv` sends the residue class of `x ∈ O[G]` modulo `(N_I)` to
-`α_Ψ(x)`. -/
+/-- {name}`quotientSpanNormAlgEquiv` sends the residue class of $`x \in O[G]` modulo $`(N_I)` to
+$`\alpha_{\Psi}(x)`. -/
 @[simp]
 theorem quotientSpanNormAlgEquiv_mk (I : Subgroup G) [Fintype I] (x : MonoidAlgebra O G) :
     quotientSpanNormAlgEquiv I
@@ -112,8 +120,8 @@ theorem quotientSpanNormAlgEquiv_mk (I : Subgroup G) [Fintype I] (x : MonoidAlge
         proj {ψ : G →* Oˣ | ¬ I ≤ ψ.ker} x := by
   simp [quotientSpanNormAlgEquiv]
 
-/-- The inverse of `quotientSpanNormAlgEquiv` sends `α_Ψ(x)` back to the residue class of `x`
-modulo `(N_I)`. -/
+/-- The inverse of {name}`quotientSpanNormAlgEquiv` sends $`\alpha_{\Psi}(x)` back to the residue
+class of {lean}`x` modulo $`(N_I)`. -/
 @[simp]
 theorem quotientSpanNormAlgEquiv_symm_proj (I : Subgroup G) [Fintype I] (x : MonoidAlgebra O G) :
     (quotientSpanNormAlgEquiv I).symm (proj {ψ : G →* Oˣ | ¬ I ≤ ψ.ker} x) =

@@ -8,23 +8,27 @@ module
 public import Mathlib.Algebra.Module.Injective
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import TauCeti.LinearAlgebra.Dual.RightAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dual regular module is injective
 
-For an algebra `A` over a commutative ring `k` and an injective `k`-module `E`, the module
-`Hom_k(A, E)` is an injective left `A`-module, with action through right multiplication on `A`. For
-a field and `E = k` this is the dual of the right regular module. Together with its cogenerator
-property, this provides injective modules containing finite-dimensional modules, without a
-self-injectivity assumption on the algebra.
+For an algebra $`A` over a commutative ring $`k` and an injective $`k`-module $`E`, the module
+$`\operatorname{Hom}_k(A, E)` is an injective left $`A`-module, with action through right
+multiplication on $`A`. For a field and $`E = k` this is the dual of the right regular module.
+Together with its cogenerator property, this provides injective modules containing
+finite-dimensional modules, without a self-injectivity assumption on the algebra.
 
 The action on the dual is specified through an equivariant linear equivalence, rather than
 installed as a global instance on all duals. This follows the convention of
-`TauCeti.LinearAlgebra.Dual.RightAction`.
+{module}`TauCeti.LinearAlgebra.Dual.RightAction`.
 
 ## Main results
 
-* `LinearEquiv.moduleInjective_of_dual_regular`: `Hom_k(A, E)` is injective.
+* {forward}`LinearEquiv.moduleInjective_of_dual_regular`: $`\operatorname{Hom}_k(A, E)` is
+  injective.
 
 ## References
 
@@ -43,8 +47,9 @@ variable {k A Q : Type*} {E : Type v}
 variable [CommRing k] [Small.{v} k] [Ring A] [Algebra k A] [AddCommGroup Q] [Module A Q]
   [Module k Q] [AddCommGroup E] [Module k E] [Module.Injective k E]
 
-/-- For an injective `k`-module `E`, the module `Hom_k(A, E)`, with action
-`(a • φ) x = φ (x * a)`, is an injective left module over any `k`-algebra `A`. -/
+/-- For an injective {lean}`k`-module {lean}`E`, the module $`\operatorname{Hom}_k(A, E)`, with
+action $`(a \cdot \varphi)(x) = \varphi(x \cdot a)`, is an injective left module over any
+{lean}`k`-algebra {lean}`A`. -/
 theorem moduleInjective_of_dual_regular (e : Q ≃ₗ[k] (A →ₗ[k] E))
     (he : ∀ (a : A) (q : Q) (x : A), e (a • q) x = e q (x * a)) :
     Module.Injective A Q := by

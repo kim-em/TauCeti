@@ -8,60 +8,68 @@ module
 public import TauCeti.Algebra.Module.ZLattice.Family.LogGauge.Regluing
 import Mathlib.Geometry.Manifold.Algebra.Structures
 import TauCeti.Analysis.SpecialFunctions.Complex.Log.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the lattice vector of a logarithmic gauge
 
-Let `P : D_t → (Λ →ₗ[ℤ] E)` be a family of periods over the disc `D_t` of radius `r ^ m`, with
-family of tori `Y = (D_t × E)/Λ`, and let `X` be its pullback along `z ↦ z ^ m`. A pure
-translation of order dividing `m` on `X` determines its lattice vector `l : Λ` only modulo `mΛ`:
-another vector lift of the translation changes `l` by an element of `mΛ`
-(`TauCeti.eq_add_nsmul_of_birkhoffSum_eq_period`). This file compares the constructions of the
-logarithmic transform for `l` and for `l + m • μ`.
+Let $`P`, a map from $`D_t` to the $`\mathbb{Z}`-linear maps from $`\Lambda` to $`E`, be a family of
+periods over the disc $`D_t` of radius $`r^m`, with family of tori $`Y = (D_t \times E)/\Lambda`,
+and let $`X` be its pullback along $`z \mapsto z^m`. A pure translation of order dividing $`m` on
+$`X` determines its lattice vector $`l : \Lambda` only modulo $`m\Lambda`: another vector lift of
+the translation changes $`l` by an element of $`m\Lambda`
+({name (scope := "TauCeti.Algebra.Module.ZLattice.Family.Normalization")}`TauCeti.eq_add_nsmul_of_birkhoffSum_eq_period`).
+This file compares the constructions of the logarithmic transform for $`l` and for
+$`l + m \cdot \mu`.
 
-The normalized pure translation actions of `l` and of `l + m • μ` on `X` are equal
-(`TauCeti.logTranslationMulAction_add_nsmul`): the rotation by `ζ` translates by
-`(log ζ / 2πi) • P (z ^ m) (l + m • μ)`, which differs from the translation for `l` by
-`(m log ζ / 2πi) • P (z ^ m) μ`, an integer multiple of a period since `ζ ^ m = 1`. So the cyclic
-quotient `Q = X / C_m`, its freeness and its atlas do not depend on the representative of
-`l` modulo `mΛ`.
+The normalized pure translation actions of $`l` and of $`l + m \cdot \mu` on $`X` are equal
+({forward}`TauCeti.logTranslationMulAction_add_nsmul`): the rotation by $`\zeta` translates by
+$`\frac{\log \zeta}{2\pi i} \cdot P(z^m)(l + m \cdot \mu)`, which differs from the translation for
+$`l` by $`\frac{m \log \zeta}{2\pi i} \cdot P(z^m)(\mu)`, an integer multiple of a period since
+$`\zeta^m = 1`. So the cyclic quotient $`Q = X / C_m`, its freeness and its atlas do not depend on
+the representative of $`l` modulo $`m\Lambda`.
 
-The logarithmic gauges `Q* ≃ Y*` of `l` and `l + m • μ` do depend on it. They differ by the
-*logarithmic twist* `TauCeti.torusFamilyLogTwist`,
-`τ_μ [t, e] = [t, e - (log t / 2πi) • P t μ]`,
-a fibre-preserving bijection of `Y` over `D_t` which over `t ≠ 0` does not depend on the branch of
-the logarithm (`TauCeti.torusFamilyLogTwist_mk_of_exp_eq`). It need not be continuous across the
-central fibre, since `log t` is unbounded as `t → 0`; its regularity is proved only on the
-punctured family `Y*` (see below). The gauge of `l + m • μ` is the gauge of `l` followed
-by `τ_μ` (`TauCeti.torusFamilyLogGauge_add_nsmul`,
-`TauCeti.torusFamilyLogGaugeEquiv_add_nsmul_mk`), since `m log z` is a logarithm of `t = z ^ m`.
-The twists form an action of `Λ` on `Y` (`TauCeti.torusFamilyLogTwist_trans`,
-`TauCeti.torusFamilyLogTwist_symm`), and for `C^n` periods each restricts to a `C^n`
-diffeomorphism of the punctured family `Y*` (`TauCeti.torusFamilyLogTwistDiffeomorph`), a
-biholomorphism for holomorphic periods. Accordingly, on the class of a point `(z, e)` with
-`z ≠ 0`, the regluing map of the logarithmic transform built from `l + m • μ` is `ι ∘ τ_μ`
-applied to the logarithmic gauge of `l`
-(`TauCeti.coe_torusFamilyLogTransformPartialDiffeomorph_add_nsmul_mk`).
+The logarithmic gauges $`Q^* \simeq Y^*` of $`l` and $`l + m \cdot \mu` do depend on it. They differ
+by the _logarithmic twist_ {forward}`TauCeti.torusFamilyLogTwist`,
+$`\tau_{\mu}[t, e] = [t, e - \frac{\log t}{2\pi i} \cdot P(t)(\mu)]`, a fibre-preserving bijection
+of $`Y` over $`D_t` which over $`t \ne 0` does not depend on the branch of the logarithm
+({forward}`TauCeti.torusFamilyLogTwist_mk_of_exp_eq`). It need not be continuous across the central
+fibre, since $`\log t` is unbounded as $`t \to 0`; its regularity is proved only on the punctured
+family $`Y^*` (see below). The gauge of $`l + m \cdot \mu` is the gauge of $`l` followed by
+$`\tau_{\mu}` ({forward}`TauCeti.torusFamilyLogGauge_add_nsmul`,
+{forward}`TauCeti.torusFamilyLogGaugeEquiv_add_nsmul_mk`), since $`m \log z` is a logarithm of
+$`t = z^m`. The twists form an action of $`\Lambda` on $`Y`
+({forward}`TauCeti.torusFamilyLogTwist_trans`, {forward}`TauCeti.torusFamilyLogTwist_symm`), and for
+$`C^n` periods each restricts to a $`C^n` diffeomorphism of the punctured family $`Y^*`
+({forward}`TauCeti.torusFamilyLogTwistDiffeomorph`), a biholomorphism for holomorphic periods.
+Accordingly, on the class of a point $`(z, e)` with $`z \ne 0`, the regluing map of the logarithmic
+transform built from $`l + m \cdot \mu` is $`\iota \circ \tau_{\mu}` applied to the logarithmic
+gauge of $`l` ({forward}`TauCeti.coe_torusFamilyLogTransformPartialDiffeomorph_add_nsmul_mk`).
 
 ## Main definitions
 
-* `TauCeti.torusFamilyLogTwist`: the logarithmic twist `[t, e] ↦ [t, e - (log t / 2πi) • P t μ]`.
-* `TauCeti.torusFamilyLogTwistDiffeomorph`: the logarithmic twist as a `C^n` diffeomorphism of the
-  punctured family.
+* {forward}`TauCeti.torusFamilyLogTwist`: the logarithmic twist
+  $`[t, e] \mapsto [t, e - \frac{\log t}{2\pi i} \cdot P(t)(\mu)]`.
+* {forward}`TauCeti.torusFamilyLogTwistDiffeomorph`: the logarithmic twist as a $`C^n`
+  diffeomorphism of the punctured family.
 
 ## Main results
 
-* `TauCeti.logTranslationMulAction_add_nsmul`: the normalized actions of `l` and `l + m • μ` agree.
-* `TauCeti.torusFamilyLogGauge_add_nsmul`, `TauCeti.torusFamilyLogGaugeEquiv_add_nsmul_mk`: the
-  logarithmic gauges of `l` and `l + m • μ` differ by the twist `τ_μ`.
-* `TauCeti.coe_torusFamilyLogTransformPartialDiffeomorph_add_nsmul_mk`: away from the central
-  fibre, the regluing map of the logarithmic transform for `l + m • μ` is `ι ∘ τ_μ` applied to the
-  logarithmic gauge of `l`.
+* {forward}`TauCeti.logTranslationMulAction_add_nsmul`: the normalized actions of $`l` and
+  $`l + m \cdot \mu` agree.
+* {forward}`TauCeti.torusFamilyLogGauge_add_nsmul`,
+  {forward}`TauCeti.torusFamilyLogGaugeEquiv_add_nsmul_mk`: the logarithmic gauges of $`l` and
+  $`l + m \cdot \mu` differ by the twist $`\tau_{\mu}`.
+* {forward}`TauCeti.coe_torusFamilyLogTransformPartialDiffeomorph_add_nsmul_mk`: away from the
+  central fibre, the regluing map of the logarithmic transform for $`l + m \cdot \mu` is
+  $`\iota \circ \tau_{\mu}` applied to the logarithmic gauge of $`l`.
 
 ## References
 
-* W. P. Barth, K. Hulek, C. A. M. Peters, A. Van de Ven, *Compact Complex Surfaces*, second
-  edition, Springer (2004), Chapter V, section *Logarithmic transformations*.
+* W. P. Barth, K. Hulek, C. A. M. Peters, A. Van de Ven, _Compact Complex Surfaces_, second
+  edition, Springer (2004), Chapter V, section _Logarithmic transformations_.
 -/
 
 public section
@@ -76,21 +84,22 @@ section Twist
 variable {s : ℝ} {Λ : Type*} [AddCommGroup Λ] {E : Type*} [AddCommGroup E] [Module ℂ E]
   (P : Metric.ball (0 : ℂ) s → Λ →ₗ[ℤ] E)
 
-/-- **The logarithmic twist** by `μ : Λ` of a family of tori over a disc:
-`[t, e] ↦ [t, e - (log t / 2πi) • P t μ]`. It is the translation gauge
-`TauCeti.torusFamilyGauge` by `-(log t / 2πi) • P t μ`, so a fibre-preserving bijection over the
-disc. Over `t ≠ 0` it may be computed with any logarithm of `t`
-(`TauCeti.torusFamilyLogTwist_mk_of_exp_eq`); over `t = 0` it uses `log 0 = 0`, so it need
-not be continuous across the central fibre. Its regularity is proved only on the punctured family
-(`TauCeti.torusFamilyLogTwistDiffeomorph`). -/
+/-- *The logarithmic twist* by $`\mu : \Lambda` of a family of tori over a disc:
+$`[t, e] \mapsto [t, e - \frac{\log t}{2\pi i} \cdot P(t)(\mu)]`. It is the translation gauge
+{name}`TauCeti.torusFamilyGauge` by $`-\frac{\log t}{2\pi i} \cdot P(t)(\mu)`, so a fibre-preserving
+bijection over the disc. Over $`t \ne 0` it may be computed with any logarithm of $`t`
+({forward}`TauCeti.torusFamilyLogTwist_mk_of_exp_eq`); over $`t = 0` it uses {lean}`log 0 = 0`, so
+it need not be continuous across the central fibre. Its regularity is proved only on the punctured
+family ({forward}`TauCeti.torusFamilyLogTwistDiffeomorph`). -/
 noncomputable def torusFamilyLogTwist (μ : Λ) :
     letI := periodAddAction P
     AddAction.orbitRel.Quotient Λ (Metric.ball (0 : ℂ) s × E) ≃
       AddAction.orbitRel.Quotient Λ (Metric.ball (0 : ℂ) s × E) :=
   torusFamilyGauge P fun t ↦ -((log (t : ℂ) / (2 * π * I)) • P t μ)
 
-/-- The logarithmic twist by `μ` is the translation gauge by `-(log t / 2πi) • P t μ`, so the
-API of `TauCeti.torusFamilyGauge` applies to it. -/
+/-- The logarithmic twist by {lean}`μ` is the translation gauge by
+$`-\frac{\log t}{2\pi i} \cdot P(t)(\mu)`, so the API of {name}`TauCeti.torusFamilyGauge` applies to
+it. -/
 theorem torusFamilyLogTwist_eq_torusFamilyGauge (μ : Λ) :
     torusFamilyLogTwist P μ = torusFamilyGauge P fun t ↦ -((log (t : ℂ) / (2 * π * I)) • P t μ) :=
   (rfl)
@@ -102,9 +111,9 @@ theorem torusFamilyLogTwist_eq_torusFamilyGauge (μ : Λ) :
       Quotient.mk _ (t, e - (log (t : ℂ) / (2 * π * I)) • P t μ) := by
   rw [torusFamilyLogTwist_eq_torusFamilyGauge, torusFamilyGauge_mk, sub_eq_add_neg, add_comm e]
 
-/-- **Independence of the branch.** Over `t ≠ 0` the logarithmic twist may be computed with any
-logarithm `L` of `t`: replacing `L` by `L + 2πi k` changes the representative by the period
-`-k • P t μ`. -/
+/-- *Independence of the branch.* Over $`t \ne 0` the logarithmic twist may be computed with any
+logarithm {lean}`L` of {lean}`t`: replacing {lean}`L` by $`L + 2\pi i k` changes the representative
+by the period $`-k \cdot P t \mu`. -/
 theorem torusFamilyLogTwist_mk_of_exp_eq (μ : Λ) {t : Metric.ball (0 : ℂ) s} {L : ℂ}
     (hL : exp L = (t : ℂ)) (e : E) :
     letI := periodAddAction P
@@ -120,7 +129,7 @@ theorem torusFamilyLogTwist_mk_of_exp_eq (μ : Λ) {t : Metric.ball (0 : ℂ) s}
     torusFamilyProjection P (torusFamilyLogTwist P μ y) = torusFamilyProjection P y :=
   torusFamilyProjection_gauge _ _ y
 
-/-- The twist by `0` is the identity. -/
+/-- The twist by $`0` is the identity. -/
 @[simp] theorem torusFamilyLogTwist_zero : torusFamilyLogTwist P 0 = Equiv.refl _ := by
   simp only [torusFamilyLogTwist_eq_torusFamilyGauge, map_zero, smul_zero, neg_zero]
   exact torusFamilyGauge_zero P
@@ -134,7 +143,7 @@ theorem torusFamilyLogTwist_mk_of_exp_eq (μ : Λ) {t : Metric.ball (0 : ℂ) s}
   ext t
   simp only [Pi.add_apply, map_add, smul_add, neg_add]
 
-/-- The inverse of the twist by `μ` is the twist by `-μ`. -/
+/-- The inverse of the twist by {lean}`μ` is the twist by $`-\mu`. -/
 @[simp] theorem torusFamilyLogTwist_symm (μ : Λ) :
     (torusFamilyLogTwist P μ).symm = torusFamilyLogTwist P (-μ) := by
   rw [torusFamilyLogTwist_eq_torusFamilyGauge, torusFamilyGauge_symm,
@@ -150,10 +159,11 @@ section ChangeOfLatticeVector
 variable {m : ℕ} [NeZero m] {r : ℝ} {Λ : Type*} [AddCommGroup Λ] {E : Type*} [AddCommGroup E]
   [Module ℂ E] (P : Metric.ball (0 : ℂ) (r ^ m) → Λ →ₗ[ℤ] E) (l μ : Λ)
 
-/-- **The normalized action depends on `l` only modulo `mΛ`.** The normalized pure translation
-actions of `l` and of `l + m • μ` on the pulled-back family are equal: their translations by the
-rotation `ζ` differ by `(m log ζ / 2πi) • P (z ^ m) μ`, an integer multiple of a period since
-`ζ ^ m = 1`. -/
+/-- *The normalized action depends on {lean}`l` only modulo $`m\Lambda`.* The normalized pure
+translation actions of {lean}`l` and of $`l + m \cdot \mu` on the pulled-back family are equal:
+their translations by the rotation $`\zeta` differ by
+$`\frac{m \log \zeta}{2\pi i} \cdot P(z^m)(\mu)`, an integer multiple of a period since
+$`\zeta^m = 1`. -/
 theorem logTranslationMulAction_add_nsmul :
     logTranslationMulAction P (l + m • μ) = logTranslationMulAction P l := by
   let _ := periodAddAction (powPullbackPeriod m r P)
@@ -173,11 +183,11 @@ theorem logTranslationMulAction_add_nsmul :
     simp only [powPullbackPeriod_apply, rootsOfUnityBall.powMap_smul, map_add, map_nsmul]
     module
 
-/-- **Changing the lattice vector changes the gauge by a twist.** The logarithmic gauge of
-`l + m • μ` is the logarithmic gauge of `l` followed by the logarithmic twist by `μ`: over `z ≠ 0`
-the extra term `(log z / 2πi) • P (z ^ m) (m • μ)` is `(L / 2πi) • P t μ` for the logarithm
-`L = m log z` of `t = z ^ m`, and over `z = 0` all three maps are the identity on representatives,
-through `log 0 = 0`. -/
+/-- *Changing the lattice vector changes the gauge by a twist.* The logarithmic gauge of
+$`l + m \cdot \mu` is the logarithmic gauge of {lean}`l` followed by the logarithmic twist by
+{lean}`μ`: over $`z \ne 0` the extra term $`\frac{\log z}{2\pi i} \cdot P(z^m)(m \cdot \mu)` is
+$`\frac{L}{2\pi i} \cdot P(t)(\mu)` for the logarithm $`L = m \log z` of $`t = z^m`, and over
+$`z = 0` all three maps are the identity on representatives, through {lean}`log 0 = 0`. -/
 theorem torusFamilyLogGauge_add_nsmul
     (x : letI := periodAddAction (powPullbackPeriod m r P)
       AddAction.orbitRel.Quotient Λ (rootsOfUnityBall m r × E)) :
@@ -200,10 +210,10 @@ theorem torusFamilyLogGauge_add_nsmul
 
 variable (hr : 0 ≤ r)
 
-/-- **Changing the lattice vector changes the gauge equivalence by a twist.** On the class of a
-point over `z ≠ 0`, the logarithmic gauge `Q* ≃ Y*` of `l + m • μ` is that of `l` followed by the
-logarithmic twist by `μ`. Both cyclic quotients are the quotient by the same action
-(`TauCeti.logTranslationMulAction_add_nsmul`). -/
+/-- *Changing the lattice vector changes the gauge equivalence by a twist.* On the class of a point
+over $`z \ne 0`, the logarithmic gauge $`Q^* \simeq Y^*` of $`l + m \cdot \mu` is that of {lean}`l`
+followed by the logarithmic twist by {lean}`μ`. Both cyclic quotients are the quotient by the same
+action ({name}`TauCeti.logTranslationMulAction_add_nsmul`). -/
 theorem torusFamilyLogGaugeEquiv_add_nsmul_mk
     (x : letI := periodAddAction (powPullbackPeriod m r P)
       AddAction.orbitRel.Quotient Λ (rootsOfUnityBall m r × E)) (hx hx') :
@@ -228,7 +238,7 @@ variable {s : ℝ} {Λ : Type*} [AddCommGroup Λ]
   [∀ t, IsZLattice ℝ (LinearMap.range (P t))]
   (hinj : ∀ t, Function.Injective (P t))
 
-/-- The logarithmic twist is `C^n` at every point over `t ≠ 0`, hence holomorphic there for
+/-- The logarithmic twist is $`C^n` at every point over $`t \ne 0`, hence holomorphic there for
 holomorphic periods, including on the branch cut of the principal logarithm. -/
 theorem contMDiffAt_torusFamilyLogTwist (μ : Λ)
     {y : letI := periodAddAction P
@@ -258,7 +268,7 @@ theorem contMDiffAt_torusFamilyLogTwist (μ : Λ)
   filter_upwards [hopen.mem_nhds ht₀] with p hp
   exact torusFamilyLogTwist_mk_of_exp_eq P μ (exp_log_add_log_div ht₀ hp) p.2
 
-/-- The logarithmic twist as an equivalence of the punctured family `Y* = {t ≠ 0}`. -/
+/-- The logarithmic twist as an equivalence of the punctured family $`Y^* = \{t \ne 0\}`. -/
 private noncomputable def torusFamilyLogTwistPunctured (μ : Λ) :
     letI := periodAddAction P
     {y : AddAction.orbitRel.Quotient Λ (Metric.ball (0 : ℂ) s × E) //
@@ -268,7 +278,7 @@ private noncomputable def torusFamilyLogTwistPunctured (μ : Λ) :
   (torusFamilyLogTwist P μ).subtypeEquiv fun y ↦ by
     rw [torusFamilyProjection_torusFamilyLogTwist]
 
-/-- The restriction of the logarithmic twist to the punctured family is `C^n`. -/
+/-- The restriction of the logarithmic twist to the punctured family is $`C^n`. -/
 private theorem contMDiff_torusFamilyLogTwistPunctured (μ : Λ) :
     letI := periodAddAction P
     letI := torusFamilyChartedSpace (H := ℂ) P (fun l ↦ (hP l).continuous) hinj
@@ -290,11 +300,12 @@ private theorem contMDiff_torusFamilyLogTwistPunctured (μ : Λ) :
   exact (contMDiffAt_subtype_iff (U := U) (x := y)).2
     (contMDiffAt_torusFamilyLogTwist P hP hinj μ y.property)
 
-/-- **The logarithmic twist is a diffeomorphism of the punctured family.** For a `C^n` family of
-full lattices over a disc, the logarithmic twist `[t, e] ↦ [t, e - (log t / 2πi) • P t μ]`
-restricts to a `C^n` diffeomorphism of the punctured family `Y* = {t ≠ 0}`, for its open-subset
-atlas, with inverse the twist by `-μ`. For holomorphic periods and `n = ω` it is a biholomorphism
-over the punctured disc. -/
+/-- *The logarithmic twist is a diffeomorphism of the punctured family.* For a $`C^n` family of full
+lattices over a disc, the logarithmic twist
+$`[t, e] \mapsto [t, e - \frac{\log t}{2\pi i} \cdot P(t)(\mu)]` restricts to a $`C^n`
+diffeomorphism of the punctured family $`Y^* = \{t \ne 0\}`, for its open-subset atlas, with inverse
+the twist by $`-\mu`. For holomorphic periods and $`n = \omega` it is a biholomorphism over the
+punctured disc. -/
 noncomputable def torusFamilyLogTwistDiffeomorph (μ : Λ) :
     letI := periodAddAction P
     letI := torusFamilyChartedSpace (H := ℂ) P (fun l ↦ (hP l).continuous) hinj
@@ -339,7 +350,7 @@ noncomputable def torusFamilyLogTwistDiffeomorph (μ : Λ) :
       torusFamilyLogTwist P μ y :=
   (rfl)
 
-/-- The inverse of the twist diffeomorphism by `μ` is the twist diffeomorphism by `-μ`. -/
+/-- The inverse of the twist diffeomorphism by {lean}`μ` is the twist diffeomorphism by $`-\mu`. -/
 @[simp] theorem torusFamilyLogTwistDiffeomorph_symm (μ : Λ) :
     letI := periodAddAction P
     letI := torusFamilyChartedSpace (H := ℂ) P (fun l ↦ (hP l).continuous) hinj
@@ -384,11 +395,11 @@ variable {m : ℕ} [NeZero m] {r : ℝ} {Λ : Type*} [AddCommGroup Λ]
     IsLocalDiffeomorph (𝓘(ℂ).prod 𝓘(ℂ, E)) (𝓘(ℂ).prod 𝓘(ℂ, E)) n ι)
   (hιinj : Injective ι)
 
-/-- **The regluing map after changing the lattice vector.** On the class of a point
-`(z, e)` with `z ≠ 0`, the regluing map of the logarithmic transform built from `l + m • μ` is
-`ι ∘ τ_μ` applied to the logarithmic gauge of `l`, where `τ_μ` is the logarithmic twist. The
-cyclic quotient it is defined on is the same for `l` and for `l + m • μ`
-(`TauCeti.logTranslationMulAction_add_nsmul`). -/
+/-- *The regluing map after changing the lattice vector.* On the class of a point $`(z, e)` with
+$`z \ne 0`, the regluing map of the logarithmic transform built from $`l + m \cdot \mu` is
+$`\iota \circ \tau_{\mu}` applied to the logarithmic gauge of {lean}`l`, where $`\tau_{\mu}` is the
+logarithmic twist. The cyclic quotient it is defined on is the same for {lean}`l` and for
+$`l + m \cdot \mu` ({name}`TauCeti.logTranslationMulAction_add_nsmul`). -/
 theorem coe_torusFamilyLogTransformPartialDiffeomorph_add_nsmul_mk {z : rootsOfUnityBall m r}
     (hz : (z : ℂ) ≠ 0) (e : E) :
     letI := periodAddAction P

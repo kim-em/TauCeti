@@ -10,30 +10,33 @@ public import Mathlib.LinearAlgebra.TensorProduct.Associator
 public import Mathlib.RingTheory.Ideal.Prime
 
 import Mathlib.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vanishing of elements of projective modules
 
-An element `s` of a projective `A`-module vanishes if for every nonzero `a : A` there is a prime
-`p` avoiding `a` such that `s` vanishes in the localization at `p`
-(`Module.Projective.eq_zero_of_forall_ne_zero`). Indeed, a projective module is a direct summand
-of a free module, and each coordinate `a` of `s` in that free module is killed by an element
-outside every such prime; if `a` were nonzero, choosing the prime to avoid `a` would contradict
-primality.
+An element $`s` of a projective $`A`-module vanishes if for every nonzero $`a : A` there is a prime
+$`p` avoiding $`a` such that $`s` vanishes in the localization at $`p`
+({forward}`Module.Projective.eq_zero_of_forall_ne_zero`). Indeed, a projective module is a direct
+summand of a free module, and each coordinate $`a` of $`s` in that free module is killed by an
+element outside every such prime; if $`a` were nonzero, choosing the prime to avoid $`a` would
+contradict primality.
 
-Similarly, base change along a family of `A`-algebras `L i` that jointly detect the vanishing of
-elements of `A` jointly detects the vanishing of elements of a projective `A`-module
-(`Module.Projective.eq_zero_of_forall_one_tmul_eq_zero`): a nonzero element is nonzero under some
-linear form, and the value of that form is the image of the element in `L i ⊗[A] A = L i`. For
-instance, specializations at a family of points detect sections of a finite locally free module
-as soon as they detect functions.
+Similarly, base change along a family of $`A`-algebras $`L(i)` that jointly detect the vanishing of
+elements of $`A` jointly detects the vanishing of elements of a projective $`A`-module
+({forward}`Module.Projective.eq_zero_of_forall_one_tmul_eq_zero`): a nonzero element is nonzero
+under some linear form, and the value of that form is the image of the element in
+$`L i \otimes_{A} A = L i`. For instance, specializations at a family of points detect sections of a
+finite locally free module as soon as they detect functions.
 -/
 
 public section
 
-/-- An element `s` of a projective `A`-module vanishes if for every nonzero `a : A` there is a
-prime `p` with `a ∉ p` such that `s` is killed by some element outside `p`, that is, `s` vanishes
-in the localization at `p`. -/
+/-- An element {lean}`s` of a projective {lean}`A`-module vanishes if for every nonzero $`a : A`
+there is a prime $`p` with $`a \notin p` such that {lean}`s` is killed by some element outside $`p`,
+that is, {lean}`s` vanishes in the localization at $`p`. -/
 theorem Module.Projective.eq_zero_of_forall_ne_zero {A P : Type*} [CommRing A] [AddCommGroup P]
     [Module A P] [Module.Projective A P] {s : P}
     (h : ∀ a : A, a ≠ 0 → ∃ p : Ideal A, p.IsPrime ∧ a ∉ p ∧ ∃ u ∉ p, u • s = 0) : s = 0 := by
@@ -45,9 +48,9 @@ theorem Module.Projective.eq_zero_of_forall_ne_zero {A P : Type*} [CommRing A] [
   have hui : u * f s i = 0 := by simpa using congr(f $hus i)
   exact (hp.mem_or_mem (hui ▸ p.zero_mem)).elim hu hap
 
-/-- Let `L i` be a family of `A`-algebras whose structure maps jointly detect the vanishing of
-elements of `A`. Then an element `s` of a projective `A`-module vanishes as soon as its image
-`1 ⊗ s` in every base change `L i ⊗[A] P` vanishes. -/
+/-- Let $`L(i)` be a family of {lean}`A`-algebras whose structure maps jointly detect the vanishing
+of elements of {lean}`A`. Then an element {lean}`s` of a projective {lean}`A`-module vanishes as
+soon as its image $`1 \otimes s` in every base change $`L i \otimes_{A} P` vanishes. -/
 theorem Module.Projective.eq_zero_of_forall_one_tmul_eq_zero {A P ι : Type*} [CommSemiring A]
     [AddCommMonoid P] [Module A P] [Module.Projective A P] {L : ι → Type*}
     [∀ i, Semiring (L i)] [alg : ∀ i, Algebra A (L i)]

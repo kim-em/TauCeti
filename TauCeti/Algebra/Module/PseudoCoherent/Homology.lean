@@ -10,26 +10,32 @@ public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import TauCeti.Algebra.Module.PseudoCoherent.ProjectiveResolution
 
 import TauCeti.Algebra.Homology.ModuleCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudocoherence of the cohomology of a complex of finite projective modules
 
-Let `K` be a bounded above cochain complex of finitely generated projective modules over a ring
-`R`, exact in every degree except `n`. Then its cohomology module `Hⁿ(K)` is pseudocoherent
-(`TauCeti.Huber.IsPseudoCoherentOver.homology`). This is the algebraic half of the statement that a
-module sheaf which, placed in one degree, is a pseudo-coherent complex is a pseudo-coherent module
-sheaf (`TauCeti.AlgebraicGeometry.PseudoCoherence.isPseudoCoherentComplex_singleFunctor_obj_iff`).
+Let $`K` be a bounded above cochain complex of finitely generated projective modules over a ring
+$`R`, exact in every degree except $`n`. Then its cohomology module $`H^n(K)` is pseudocoherent
+({forward}`TauCeti.Huber.IsPseudoCoherentOver.homology`). This is the algebraic half of the
+statement that a module sheaf which, placed in one degree, is a pseudo-coherent complex is a
+pseudo-coherent module sheaf
+({name (scope := "TauCeti.AlgebraicGeometry.Modules.PseudoCoherent.Single")}`TauCeti.AlgebraicGeometry.PseudoCoherence.isPseudoCoherentComplex_singleFunctor_obj_iff`).
 
-The proof splits `Hⁿ(K)` as the cokernel of the boundaries `Bⁿ ⊆ Zⁿ` in the cycles.
+The proof splits $`H^n(K)` as the cokernel of the boundaries $`B^n \subseteq Z^n` in the cycles.
 
-* The cycles `Zⁿ` are pseudocoherent by descending induction: above the top degree of `K` they are
-  the whole term, and exactness in degree `i + 1 > n` makes `0 → Zⁱ → Kⁱ → Zⁱ⁺¹ → 0` exact, so
-  `TauCeti.Huber.IsPseudoCoherentOver.kernel` passes pseudocoherence from `Zⁱ⁺¹` to `Zⁱ`.
-* The boundaries `Bⁿ` have the resolution `⋯ → Kⁿ⁻² → Kⁿ⁻¹ → Bⁿ → 0` by finitely generated
-  projective modules, exact because `K` is exact below `n`, so they are pseudocoherent by
-  `TauCeti.Huber.IsPseudoCoherentOver.of_exact`.
+* The cycles $`Z^n` are pseudocoherent by descending induction: above the top degree of $`K` they
+  are the whole term, and exactness in degree $`i + 1 > n` makes
+  $`0 \to Z^i \to K^i \to Z^{i+1} \to 0` exact, so {name}`TauCeti.Huber.IsPseudoCoherentOver.kernel`
+  passes pseudocoherence from $`Z^{i+1}` to $`Z^i`.
+* The boundaries $`B^n` have the resolution $`\cdots \to K^{n-2} \to K^{n-1} \to B^n \to 0` by
+  finitely generated projective modules, exact because $`K` is exact below $`n`, so they are
+  pseudocoherent by {name}`TauCeti.Huber.IsPseudoCoherentOver.of_exact`.
 
-`TauCeti.Huber.IsPseudoCoherentOver.cokernel` then shows that `Hⁿ(K) = Zⁿ / Bⁿ` is pseudocoherent.
+{name}`TauCeti.Huber.IsPseudoCoherentOver.cokernel` then shows that $`H^n(K) = Z^n / B^n` is
+pseudocoherent.
 
 ## References
 
@@ -46,9 +52,9 @@ universe u v
 
 variable {R : Type u} [Ring R] (K : CochainComplex (ModuleCat.{v} R) ℤ)
 
-/-- The boundaries `Bᵃ⁺¹`, the range of `Kᵃ → Kᵃ⁺¹`, are pseudocoherent when the terms `Kⁱ` with
-`i ≤ a` are finitely generated and projective and `K` is exact in every degree `i ≤ a`: they are
-resolved by `⋯ → Kᵃ⁻¹ → Kᵃ → Bᵃ⁺¹ → 0`. -/
+/-- The boundaries $`B^{a+1}`, the range of $`K^a \to K^{a+1}`, are pseudocoherent when the terms
+$`K^i` with $`i \le a` are finitely generated and projective and {lean}`K` is exact in every degree
+$`i \le a`: they are resolved by $`\cdots \to K^{a-1} \to K^a \to B^{a+1} \to 0`. -/
 private theorem range_d (a : ℤ) (hfin : ∀ i ≤ a, Module.Finite R (K.X i))
     (hproj : ∀ i ≤ a, Module.Projective R (K.X i)) (hK : ∀ i ≤ a, K.ExactAt i) :
     IsPseudoCoherentOver R (range (K.d a (a + 1)).hom) ⊤ := by
@@ -64,9 +70,9 @@ private theorem range_d (a : ℤ) (hfin : ∀ i ≤ a, Module.Finite R (K.X i))
   · exact (hK _ (by lia)).function_exact (by simp only [CochainComplex.prev]; lia)
       (by simp only [CochainComplex.next]; lia)
 
-/-- The cycles `Zⁱ`, the kernel of `Kⁱ → Kⁱ⁺¹`, are pseudocoherent in every degree `i ≥ n` when
-`K` is bounded above, its terms `Kⁱ` with `i ≥ n` are pseudocoherent, and `K` is exact in every
-degree above `n`. -/
+/-- The cycles $`Z^i`, the kernel of $`K^i \to K^{i+1}`, are pseudocoherent in every degree
+$`i \ge n` when {lean}`K` is bounded above, its terms $`K^i` with $`i \ge n` are pseudocoherent, and
+{lean}`K` is exact in every degree above {lean}`n`. -/
 private theorem ker_d (N n : ℤ) [K.IsStrictlyLE N]
     (hK : ∀ i, n ≤ i → IsPseudoCoherentOver R (K.X i) ⊤) (hex : ∀ i, n < i → K.ExactAt i)
     (i : ℤ) (hi : n ≤ i) : IsPseudoCoherentOver R (ker (K.d i (i + 1)).hom) ⊤ := by
@@ -96,10 +102,10 @@ private theorem ker_d (N n : ℤ) [K.IsStrictlyLE N]
     exact kernel (Submodule.injective_subtype _) hfg hg (hK i hni)
       (by simpa using ih (i + 1) (by lia) (by lia))
 
-/-- **The cohomology of a bounded above complex of finite projective modules, exact outside one
-degree, is pseudocoherent.** Let `K` be a bounded above cochain complex of finitely generated
-projective `R`-modules that is exact in every degree except `n`. Then `Hⁿ(K)` is pseudocoherent
-(compare Stacks, Section 15.66). -/
+/-- *The cohomology of a bounded above complex of finite projective modules, exact outside one
+degree, is pseudocoherent.* Let {lean}`K` be a bounded above cochain complex of finitely generated
+projective {lean}`R`-modules that is exact in every degree except {lean}`n`. Then $`H^n(K)` is
+pseudocoherent (compare Stacks, Section 15.66). -/
 theorem homology (N n : ℤ) [K.IsStrictlyLE N] (hfin : ∀ i, Module.Finite R (K.X i))
     (hproj : ∀ i, Module.Projective R (K.X i)) (hK : ∀ i ≠ n, K.ExactAt i) :
     IsPseudoCoherentOver R (K.homology n) ⊤ := by

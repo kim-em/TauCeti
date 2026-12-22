@@ -9,24 +9,29 @@ public import Mathlib.LinearAlgebra.Isomorphisms
 public import Mathlib.Algebra.GradedMulAction
 public import TauCeti.Algebra.Module.GradedModule.Quotient
 public import TauCeti.Algebra.Module.GradedModule.TensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products over a graded commutative ring
 
-Let `A` be a commutative `k`-algebra with a decomposition `𝒜 : ι → Submodule k A`, indexed by
-an additive commutative monoid `ι`, and let `M` and `N` be `A`-modules with internal gradings
-`G` and `H` by `k`-submodules on which `𝒜` acts homogeneously. The tensor product `M ⊗[A] N`
-over `A` is then graded by total degree: its degree-`d` piece is spanned by the pure tensors
-`m ⊗ₜ n` with `m` of degree `p`, `n` of degree `q` and `p + q = d`. The degree pieces are
-`k`-submodules; they need not be `A`-submodules, since multiplication by an element of `𝒜 i`
-moves degree `d` to degree `i + d`.
+Let $`A` be a commutative $`k`-algebra with a decomposition
+$`\mathcal{A} : \iota \to \operatorname{Submodule}(k, A)`, indexed by an additive commutative monoid
+$`\iota`, and let $`M` and $`N` be $`A`-modules with internal gradings $`G` and $`H` by
+$`k`-submodules on which $`\mathcal{A}` acts homogeneously. The tensor product $`M \otimes_{A} N`
+over $`A` is then graded by total degree: its degree-$`d` piece is spanned by the pure tensors
+$`m \otimes n` with $`m` of degree $`p`, $`n` of degree $`q` and $`p + q = d`. The degree pieces are
+$`k`-submodules; they need not be $`A`-submodules, since multiplication by an element of
+$`\mathcal{A} i` moves degree $`d` to degree $`i + d`.
 
-The grading is the image of the total-degree grading `InternalGrading.tensorProduct` of
-`M ⊗[k] N` under the canonical surjection `TensorProduct.mapOfCompatibleSMul` onto `M ⊗[A] N`.
-The images are independent because the kernel of this surjection is homogeneous: on a
-balancing relation `(a • m) ⊗ n - m ⊗ (a • n)` with `a`, `m` and `n` homogeneous, both terms have
-degree `|a| + |m| + |n|`. No flatness or finiteness hypothesis is needed, and the actions
-introduce no Koszul sign.
+The grading is the image of the total-degree grading
+{name (full := TauCeti.InternalGrading.tensorProduct)}`InternalGrading.tensorProduct` of
+$`M \otimes_{k} N` under the canonical surjection {name}`TensorProduct.mapOfCompatibleSMul` onto
+$`M \otimes_{A} N`. The images are independent because the kernel of this surjection is homogeneous:
+on a balancing relation $`(a \cdot m) \otimes n - m \otimes (a \cdot n)` with $`a`, $`m` and $`n`
+homogeneous, both terms have degree $`|a| + |m| + |n|`. No flatness or finiteness hypothesis is
+needed, and the actions introduce no Koszul sign.
 
 This is the tensor product of graded modules over a graded commutative ring, such as a ring of
 symmetric polynomials with its weighted grading, used for graded state spaces and graded
@@ -34,31 +39,32 @@ hom-modules.
 
 ## Main definitions
 
-* `TauCeti.InternalGrading.tensorProductOver`: the total-degree grading of `M ⊗[A] N`.
+* {forward}`TauCeti.InternalGrading.tensorProductOver`: the total-degree grading of
+  $`M \otimes_{A} N`.
 
 ## Main results
 
-* `TauCeti.InternalGrading.tensorProductOver_piece`: a degree piece is the image of the
-  corresponding piece of `M ⊗[k] N`.
-* `TauCeti.InternalGrading.tmul_mem_tensorProductOver`: degrees add on pure tensors.
-* `TauCeti.InternalGrading.tensorProductOver_piece_le_of_add_eq`: a submodule containing the
-  homogeneous pure tensors of total degree `d` contains the degree-`d` piece.
-* `TauCeti.InternalGrading.isHomogeneous_of_tmul_mem_tensorProductOver`: homogeneity of a map
-  out of `M ⊗[A] N` can be checked on homogeneous pure tensors.
-* `LinearMap.IsHomogeneous.tensorProductOver`: tensoring homogeneous `A`-linear maps adds
+* {forward}`TauCeti.InternalGrading.tensorProductOver_piece`: a degree piece is the image of the
+  corresponding piece of $`M \otimes_{k} N`.
+* {forward}`TauCeti.InternalGrading.tmul_mem_tensorProductOver`: degrees add on pure tensors.
+* {forward}`TauCeti.InternalGrading.tensorProductOver_piece_le_of_add_eq`: a submodule containing
+  the homogeneous pure tensors of total degree $`d` contains the degree-$`d` piece.
+* {forward}`TauCeti.InternalGrading.isHomogeneous_of_tmul_mem_tensorProductOver`: homogeneity of a
+  map out of $`M \otimes_{A} N` can be checked on homogeneous pure tensors.
+* {forward}`LinearMap.IsHomogeneous.tensorProductOver`: tensoring homogeneous $`A`-linear maps adds
   their degrees.
-* `TauCeti.InternalGrading.isHomogeneous_comm_tensorProductOver` and
-  `TauCeti.InternalGrading.isHomogeneous_assoc_tensorProductOver`: the symmetry and associativity
-  isomorphisms preserve total degree.
-* `TauCeti.InternalGrading.isHomogeneous_lid_tensorProductOver` and
-  `TauCeti.InternalGrading.isHomogeneous_rid_tensorProductOver`: so do the unit isomorphisms
-  with the regular module `A`.
-* `TauCeti.InternalGrading.gradedSMul_tensorProductOver`: `𝒜` acts homogeneously on the
-  tensor product.
+* {forward}`TauCeti.InternalGrading.isHomogeneous_comm_tensorProductOver` and
+  {forward}`TauCeti.InternalGrading.isHomogeneous_assoc_tensorProductOver`: the symmetry and
+  associativity isomorphisms preserve total degree.
+* {forward}`TauCeti.InternalGrading.isHomogeneous_lid_tensorProductOver` and
+  {forward}`TauCeti.InternalGrading.isHomogeneous_rid_tensorProductOver`: so do the unit
+  isomorphisms with the regular module $`A`.
+* {forward}`TauCeti.InternalGrading.gradedSMul_tensorProductOver`: $`\mathcal{A}` acts homogeneously
+  on the tensor product.
 
 ## References
 
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Lecture Notes in Mathematics
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Lecture Notes in Mathematics
   1836, Chapter 2.
 -/
 
@@ -79,8 +85,8 @@ namespace InternalGrading
 
 section Kernel
 
-/-- The degree-`d` component of a pure tensor over `k`, viewed in `M ⊗[A] N`, as an
-additive function of both factors. -/
+/-- The degree-{lean}`d` component of a pure tensor over {lean}`k`, viewed in $`M \otimes_{A} N`, as
+an additive function of both factors. -/
 private noncomputable def tensorComponent (d : ι) : M →+ N →+ M ⊗[A] N :=
   LinearMap.toAddMonoidHom'.comp
     ((TensorProduct.mk k M N).compr₂
@@ -94,8 +100,8 @@ private theorem tensorComponent_apply (d : ι) (m : M) (n : N) :
   (rfl)
 
 include 𝒜 in
-/-- The component map of `tensorComponent` is balanced over `A`: both terms of a balancing
-relation on homogeneous inputs have the same total degree. -/
+/-- The component map of {name}`tensorComponent` is balanced over {lean}`A`: both terms of a
+balancing relation on homogeneous inputs have the same total degree. -/
 private theorem tensorComponent_smul (d : ι) (a : A) (m : M) (n : N) :
     tensorComponent G H d (a • m) n = tensorComponent (A := A) G H d m (a • n) := by
   classical
@@ -123,7 +129,7 @@ private theorem tensorComponent_smul (d : ι) (a : A) (m : M) (n : N) :
       mapOfCompatibleSMul_tmul, smul_tmul]
   · rw [decompose_of_mem_ne _ h₁ hd, decompose_of_mem_ne _ h₂ hd]
 
-/-- The homogeneous projection of `M ⊗[A] N` induced from that of `M ⊗[k] N`. -/
+/-- The homogeneous projection of $`M \otimes_{A} N` induced from that of $`M \otimes_{k} N`. -/
 private noncomputable def tensorProj (d : ι) : M ⊗[A] N →+ M ⊗[A] N :=
   liftAddHom (tensorComponent G H d) (tensorComponent_smul 𝒜 G H d)
 
@@ -137,8 +143,8 @@ private theorem mapOfCompatibleSMul_decompose (d : ι) (z : M ⊗[k] N) :
     simp only [decompose_add, DirectSum.add_apply, Submodule.coe_add, map_add, hx, hy]
 
 include 𝒜 in
-/-- The kernel of the canonical surjection `M ⊗[k] N → M ⊗[A] N` is homogeneous for the
-total-degree grading. -/
+/-- The kernel of the canonical surjection $`M \otimes_{k} N \to M \otimes_{A} N` is homogeneous for
+the total-degree grading. -/
 theorem isHomogeneous_ker_mapOfCompatibleSMul :
     SetLike.IsHomogeneous (G.tensorProduct H).piece
       (LinearMap.ker (mapOfCompatibleSMul A k k M N)) := fun d z hz ↦ by
@@ -147,17 +153,17 @@ theorem isHomogeneous_ker_mapOfCompatibleSMul :
 
 end Kernel
 
-/-- The total-degree grading of the tensor product `M ⊗[A] N` over a graded commutative ring:
-the degree-`d` piece is spanned by the pure tensors of homogeneous elements whose degrees sum
-to `d`. The decomposition `𝒜` of `A` enters only through the homogeneity of the balancing
-relations. -/
+/-- The total-degree grading of the tensor product $`M \otimes_{A} N` over a graded commutative
+ring: the degree-$`d` piece is spanned by the pure tensors of homogeneous elements whose degrees sum
+to $`d`. The decomposition {lean}`𝒜` of {lean}`A` enters only through the homogeneity of the
+balancing relations. -/
 noncomputable def tensorProductOver : InternalGrading k (M ⊗[A] N) ι :=
   ((G.tensorProduct H).quotient _ (isHomogeneous_ker_mapOfCompatibleSMul 𝒜 G H)).map
     ((mapOfCompatibleSMul A k k M N).quotKerEquivOfSurjective
       (mapOfCompatibleSMul_surjective A k k M N))
 
-/-- A degree piece of the tensor product over `A` is the image of the corresponding degree
-piece of the tensor product over `k`. -/
+/-- A degree piece of the tensor product over {lean}`A` is the image of the corresponding degree
+piece of the tensor product over {lean}`k`. -/
 theorem tensorProductOver_piece (d : ι) :
     (G.tensorProductOver 𝒜 H).piece d =
       ((G.tensorProduct H).piece d).map (mapOfCompatibleSMul A k k M N) := by
@@ -166,30 +172,30 @@ theorem tensorProductOver_piece (d : ι) :
   -- proves this pointwise identity `LinearMap.quotKerEquivOfSurjective_apply_mk` by `rfl`.
   rfl
 
-/-- An element of `M ⊗[A] N` has degree `d` exactly when it is the image of an element of
-`M ⊗[k] N` of degree `d`. -/
+/-- An element of $`M \otimes_{A} N` has degree {lean}`d` exactly when it is the image of an element
+of $`M \otimes_{k} N` of degree {lean}`d`. -/
 theorem mem_tensorProductOver_piece_iff {d : ι} {z : M ⊗[A] N} :
     z ∈ (G.tensorProductOver 𝒜 H).piece d ↔
       ∃ x ∈ (G.tensorProduct H).piece d, mapOfCompatibleSMul A k k M N x = z := by
   rw [tensorProductOver_piece, Submodule.mem_map]
 
-/-- A pure tensor of elements of degrees `p` and `q` has degree `p + q`. -/
+/-- A pure tensor of elements of degrees {lean}`p` and {lean}`q` has degree $`p + q`. -/
 theorem tmul_mem_tensorProductOver {p q : ι} {m : M} {n : N} (hm : m ∈ G.piece p)
     (hn : n ∈ H.piece q) : m ⊗ₜ[A] n ∈ (G.tensorProductOver 𝒜 H).piece (p + q) :=
   (G.mem_tensorProductOver_piece_iff 𝒜 H).2
     ⟨_, G.tmul_mem_tensorProduct H hm hn, mapOfCompatibleSMul_tmul _ _ _ _ _ m n⟩
 
-/-- A `k`-submodule containing every pure tensor of homogeneous elements whose degrees sum to
-`d` contains the degree-`d` piece. -/
+/-- A {lean}`k`-submodule containing every pure tensor of homogeneous elements whose degrees sum to
+{lean}`d` contains the degree-{lean}`d` piece. -/
 theorem tensorProductOver_piece_le_of_add_eq {d : ι} {C : Submodule k (M ⊗[A] N)}
     (h : ∀ p q : ι, p + q = d → ∀ m ∈ G.piece p, ∀ n ∈ H.piece q, m ⊗ₜ[A] n ∈ C) :
     (G.tensorProductOver 𝒜 H).piece d ≤ C := by
   rw [tensorProductOver_piece, Submodule.map_le_iff_le_comap]
   exact G.tensorProduct_piece_le_of_add_eq H fun p q hpq m hm n hn ↦ h p q hpq m hm n hn
 
-/-- A linear map out of `M ⊗[A] N` that shifts the degree of every homogeneous pure tensor by `s`
-is homogeneous of degree `s`. The map may be linear over any scalars compatible with `k`, such as
-`A` or an `A`-algebra acting on the left factor. -/
+/-- A linear map out of $`M \otimes_{A} N` that shifts the degree of every homogeneous pure tensor
+by {lean}`s` is homogeneous of degree {lean}`s`. The map may be linear over any scalars compatible
+with {lean}`k`, such as {lean}`A` or an {lean}`A`-algebra acting on the left factor. -/
 theorem isHomogeneous_of_tmul_mem_tensorProductOver {R Q : Type*} [Semiring R] [AddCommMonoid Q]
     [Module k Q] [Module R (M ⊗[A] N)] [Module R Q] [LinearMap.CompatibleSMul (M ⊗[A] N) Q k R]
     (𝓠 : ι → Submodule k Q) (f : M ⊗[A] N →ₗ[R] Q) (s : ι)
@@ -201,7 +207,7 @@ theorem isHomogeneous_of_tmul_mem_tensorProductOver {R Q : Type*} [Semiring R] [
       fun p q hpq _ hm _ hn ↦ by
         simpa only [Submodule.mem_comap, LinearMap.restrictScalars_apply, ← hpq] using hf hm hn) hz
 
-/-- The decomposition `𝒜` acts homogeneously on the tensor product over `A`. -/
+/-- The decomposition {lean}`𝒜` acts homogeneously on the tensor product over {lean}`A`. -/
 instance gradedSMul_tensorProductOver :
     SetLike.GradedSMul 𝒜 (G.tensorProductOver 𝒜 H).piece where
   smul_mem {i d} a z ha hz := by
@@ -216,8 +222,8 @@ section Assoc
 variable {P : Type*} [AddCommGroup P] [Module k P] [Module A P] [IsScalarTower k A P]
   (K : InternalGrading k P ι) [SetLike.GradedSMul 𝒜 K.piece]
 
-/-- The symmetry `m ⊗ n ↦ n ⊗ m` of the tensor product over `A` preserves total degree. No Koszul
-sign is introduced. -/
+/-- The symmetry $`m \otimes n \mapsto n \otimes m` of the tensor product over {lean}`A` preserves
+total degree. No Koszul sign is introduced. -/
 theorem isHomogeneous_comm_tensorProductOver :
     LinearMap.IsHomogeneous (TensorProduct.comm A M N).toLinearMap
       (G.tensorProductOver 𝒜 H).piece (H.tensorProductOver 𝒜 G).piece 0 :=
@@ -225,7 +231,7 @@ theorem isHomogeneous_comm_tensorProductOver :
     rw [LinearEquiv.coe_toLinearMap, comm_tmul, add_zero, add_comm]
     exact H.tmul_mem_tensorProductOver 𝒜 G hn hm
 
-/-- Reassociating a triple tensor product over `A` preserves total degree. -/
+/-- Reassociating a triple tensor product over {lean}`A` preserves total degree. -/
 theorem isHomogeneous_assoc_tensorProductOver :
     LinearMap.IsHomogeneous (TensorProduct.assoc A M N P).toLinearMap
       ((G.tensorProductOver 𝒜 H).tensorProductOver 𝒜 K).piece
@@ -249,7 +255,8 @@ section Unit
 
 variable [SetLike.GradedMul 𝒜]
 
-/-- The left unit isomorphism `A ⊗[A] M ≃ M`, `a ⊗ m ↦ a • m`, preserves total degree. -/
+/-- The left unit isomorphism $`A \otimes_{A} M \simeq M`, $`a \otimes m \mapsto a \cdot m`,
+preserves total degree. -/
 theorem isHomogeneous_lid_tensorProductOver :
     LinearMap.IsHomogeneous (TensorProduct.lid A M).toLinearMap
       ((ofDecomposition 𝒜).tensorProductOver 𝒜 G).piece G.piece 0 :=
@@ -259,7 +266,8 @@ theorem isHomogeneous_lid_tensorProductOver :
       rw [LinearEquiv.coe_toLinearMap, lid_tmul, add_zero]
       exact SetLike.GradedSMul.smul_mem ha hm
 
-/-- The right unit isomorphism `M ⊗[A] A ≃ M`, `m ⊗ a ↦ a • m`, preserves total degree. -/
+/-- The right unit isomorphism $`M \otimes_{A} A \simeq M`, $`m \otimes a \mapsto a \cdot m`,
+preserves total degree. -/
 theorem isHomogeneous_rid_tensorProductOver :
     LinearMap.IsHomogeneous (TensorProduct.rid A M).toLinearMap
       (G.tensorProductOver 𝒜 (ofDecomposition 𝒜)).piece G.piece 0 :=
@@ -282,8 +290,8 @@ variable {G H} {M' N' : Type*}
   [SetLike.GradedSMul 𝒜 G'.piece] [SetLike.GradedSMul 𝒜 H'.piece]
   {f : M →ₗ[A] M'} {g : N →ₗ[A] N'}
 
-/-- Tensoring `A`-linear maps of degrees `s` and `t` gives a map of degree `s + t` for the
-total-degree gradings over `A`. -/
+/-- Tensoring {lean}`A`-linear maps of degrees {lean}`s` and {lean}`t` gives a map of degree
+$`s + t` for the total-degree gradings over {lean}`A`. -/
 theorem _root_.LinearMap.IsHomogeneous.tensorProductOver {s t : ι}
     (hf : LinearMap.IsHomogeneous f G.piece G'.piece s)
     (hg : LinearMap.IsHomogeneous g H.piece H'.piece t) :
@@ -293,8 +301,8 @@ theorem _root_.LinearMap.IsHomogeneous.tensorProductOver {s t : ι}
     rw [map_tmul, add_add_add_comm]
     exact G'.tmul_mem_tensorProductOver 𝒜 H' (hf.map_mem hm) (hg.map_mem hn)
 
-/-- Tensoring `A`-linear maps of degree zero gives a map of degree zero for the total-degree
-gradings over `A`. -/
+/-- Tensoring {lean}`A`-linear maps of degree zero gives a map of degree zero for the total-degree
+gradings over {lean}`A`. -/
 theorem _root_.LinearMap.IsHomogeneous.tensorProductOver_zero
     (hf : LinearMap.IsHomogeneous f G.piece G'.piece 0)
     (hg : LinearMap.IsHomogeneous g H.piece H'.piece 0) :

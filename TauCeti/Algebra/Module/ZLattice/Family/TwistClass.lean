@@ -7,65 +7,73 @@ module
 
 public import TauCeti.Algebra.Module.ZLattice.Family.RotatedDisc
 public import TauCeti.RepresentationTheory.Homological.GroupCohomology.CyclicAutomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The twist class of a cyclic translation over a fixed point
 
-Let a group `Γ` act on a family of tori `(Y × E)/Λ → Y` with periods `P` by an affine cocycle
-(`TauCeti.torusFamilyAffineMulAction`), and let `g` fix a point `y` of the base and act on the
-fibre `T_y = E / LinearMap.range (P y)` by a translation. Suppose that the translation section of
-`g` lifts to `β : Y → E`, `b g y' = [g • y', β y']`, and that `g ^ m = 1`. The orbit sum of `β`
-is then a period at each point (`TauCeti.birkhoffSum_translation_mem_range_of_pow_eq_one`), and,
-for a continuous lift over a preconnected base, the same lattice vector `l : Λ` at every point
-(`TauCeti.exists_birkhoffSum_translation_eq_period`):
-`∑ j < m, β (g ^ j • y') = P y' l`. This lattice vector is determined by the translation only
-modulo `mΛ` (`TauCeti.exists_eq_add_period_and_eq_add_nsmul_of_mk_eq_mk`). Its class in `Λ ⧸ mΛ`,
-the *twist class* of `g`, is what the normalized translation of a logarithmic transform depends on
-(`TauCeti.logTranslationMulAction_add_nsmul`).
+Let a group $`\Gamma` act on a family of tori $`(Y \times E)/\Lambda \to Y` with periods $`P` by an
+affine cocycle ({name}`TauCeti.torusFamilyAffineMulAction`), and let $`g` fix a point $`y` of the
+base and act on the fibre $`T_y = E / \operatorname{range}(P(y))` by a translation. Suppose that the
+translation section of $`g` lifts to $`\beta : Y \to E`, $`b g y' = [g \cdot y', \beta y']`, and
+that $`g^m = 1`. The orbit sum of $`\beta` is then a period at each point
+({name}`TauCeti.birkhoffSum_translation_mem_range_of_pow_eq_one`), and, for a continuous lift over a
+preconnected base, the same lattice vector $`l : \Lambda` at every point
+({name}`TauCeti.exists_birkhoffSum_translation_eq_period`):
+$`\sum_{j < m} \beta(g^j \cdot y') = P(y')(l)`. This lattice vector is determined by the translation
+only modulo $`m\Lambda`
+({name (scope := "TauCeti.Algebra.Module.ZLattice.Family.Normalization")}`TauCeti.exists_eq_add_period_and_eq_add_nsmul_of_mk_eq_mk`).
+Its class in $`\Lambda / m\Lambda`, the _twist class_ of $`g`, is what the normalized translation of
+a logarithmic transform depends on
+({name (scope := "TauCeti.Algebra.Module.ZLattice.Family.LogGauge.Twist")}`TauCeti.logTranslationMulAction_add_nsmul`).
 
-At the fixed point `y` the orbit sum is `m • β y`, so the translation part `t = [β y]` of `g` on
-`T_y` is an `m`-torsion point with `m • β y = P y l`. This file identifies the class of `l` with
-`t` in the two ways in which `t` determines a class:
+At the fixed point $`y` the orbit sum is $`m \cdot \beta y`, so the translation part
+$`t = [\beta y]` of $`g` on $`T_y` is an $`m`-torsion point with $`m \cdot \beta y = P y l`. This
+file identifies the class of $`l` with $`t` in the two ways in which $`t` determines a class:
 
-* the snake-lemma isomorphism `T_y[m] ≃ Λ ⧸ mΛ` of `0 → Λ → E → T_y → 0`
-  (`LinearMap.orbitRelQuotientTorsionByδ`) sends `t` to the class of `l`
-  (`TauCeti.orbitRelQuotientTorsionByδ_eq_of_birkhoffSum_eq_period`);
-* for the trivial action of the cyclic group `C_m` of order `m` on that sequence, the connecting
-  homomorphism `H¹(C_m, T_y) → H²(C_m, Λ)` sends the class of `t`, under
-  `H¹(C_m, T_y) ≃ T_y[m]` (`TauCeti.groupCohomologyOddEquivTorsionBy`), to the class of `l`, under
-  `H²(C_m, Λ) ≃ Λ ⧸ mΛ` (`TauCeti.groupCohomologyEvenEquivQuotSMulTop`)
-  (`TauCeti.groupCohomologyEvenEquivQuotSMulTop_δ_eq_of_birkhoffSum_eq_period`).
+* the snake-lemma isomorphism $`T_y[m] \simeq \Lambda / m\Lambda` of
+  $`0 \to \Lambda \to E \to T_y \to 0` ({name}`LinearMap.orbitRelQuotientTorsionByδ`) sends $`t` to
+  the class of $`l` ({forward}`TauCeti.orbitRelQuotientTorsionByδ_eq_of_birkhoffSum_eq_period`);
+* for the trivial action of the cyclic group $`C_m` of order $`m` on that sequence, the connecting
+  homomorphism $`H^1(C_m, T_y) \to H^2(C_m, \Lambda)` sends the class of $`t`, under
+  $`H^1(C_m, T_y) \simeq T_y[m]` ({name}`TauCeti.groupCohomologyOddEquivTorsionBy`), to the class of
+  $`l`, under $`H^2(C_m, \Lambda) \simeq \Lambda / m\Lambda`
+  ({name}`TauCeti.groupCohomologyEvenEquivQuotSMulTop`)
+  ({forward}`TauCeti.groupCohomologyEvenEquivQuotSMulTop_δ_eq_of_birkhoffSum_eq_period`).
 
-Replacing `g` by `g⁻¹` negates the translation part on `T_y`
-(`TauCeti.torusFamilyFiberTranslationPart_inv`), and so negates the class of `l`
-(`TauCeti.quotSMulTop_mk_eq_neg_of_birkhoffSum_inv_eq_period`).
+Replacing $`g` by $`g^{-1}` negates the translation part on $`T_y`
+({name}`TauCeti.torusFamilyFiberTranslationPart_inv`), and so negates the class of $`l`
+({forward}`TauCeti.quotSMulTop_mk_eq_neg_of_birkhoffSum_inv_eq_period`).
 
-Over the rotated disc `TauCeti.rootsOfUnityBall m r`, with `g` a primitive `m`-th root of unity
-and `y` the centre, the affine action on the total space is free exactly when `t` has exact order
-`m` (`TauCeti.isCancelSMul_torusFamilyAffineMulAction_rootsOfUnityBall_iff_addOrderOf_eq`). So it
-is free exactly when the class of `t` in `H¹(C_m, T_y)` has exact order `m`
-(`isCancelSMul_torusFamilyAffineMulAction_rootsOfUnityBall_iff_addOrderOf_groupCohomology_eq`),
-and, when multiplication by `m` is injective on `E`, exactly when the class of `l` in `Λ ⧸ mΛ` has
-exact order `m`
-(`TauCeti.isCancelSMul_torusFamilyAffineMulAction_rootsOfUnityBall_iff_addOrderOf_mk_eq`).
+Over the rotated disc {name}`TauCeti.rootsOfUnityBall` of $`m` and $`r`, with $`g` a primitive
+$`m`-th root of unity and $`y` the centre, the affine action on the total space is free exactly when
+$`t` has exact order $`m`
+({name}`TauCeti.isCancelSMul_torusFamilyAffineMulAction_rootsOfUnityBall_iff_addOrderOf_eq`). So it
+is free exactly when the class of $`t` in $`H^1(C_m, T_y)` has exact order $`m`
+({forward (full := TauCeti.isCancelSMul_torusFamilyAffineMulAction_rootsOfUnityBall_iff_addOrderOf_groupCohomology_eq)}`isCancelSMul_torusFamilyAffineMulAction_rootsOfUnityBall_iff_addOrderOf_groupCohomology_eq`),
+and, when multiplication by $`m` is injective on $`E`, exactly when the class of $`l` in
+$`\Lambda / m\Lambda` has exact order $`m`
+({name}`TauCeti.isCancelSMul_torusFamilyAffineMulAction_rootsOfUnityBall_iff_addOrderOf_mk_eq`).
 
 ## Main results
 
-* `TauCeti.orbitRelQuotientTorsionByδ_eq_of_birkhoffSum_eq_period`: the snake isomorphism sends the
-  translation part at the fixed point to the class of the orbit-sum lattice vector.
-* `TauCeti.groupCohomologyEvenEquivQuotSMulTop_δ_eq_of_birkhoffSum_eq_period`: the connecting
-  homomorphism of group cohomology sends the class of the translation part to the class of the
-  orbit-sum lattice vector.
-* `TauCeti.quotSMulTop_mk_eq_neg_of_birkhoffSum_inv_eq_period`: the orbit-sum lattice vectors of
-  `g` and `g⁻¹` have opposite classes.
-* `isCancelSMul_torusFamilyAffineMulAction_rootsOfUnityBall_iff_addOrderOf_groupCohomology_eq`:
-  over the rotated disc, freeness is exact order `m` of the class in `H¹(C_m, T_y)`.
+* {forward}`TauCeti.orbitRelQuotientTorsionByδ_eq_of_birkhoffSum_eq_period`: the snake isomorphism
+  sends the translation part at the fixed point to the class of the orbit-sum lattice vector.
+* {forward}`TauCeti.groupCohomologyEvenEquivQuotSMulTop_δ_eq_of_birkhoffSum_eq_period`: the
+  connecting homomorphism of group cohomology sends the class of the translation part to the class
+  of the orbit-sum lattice vector.
+* {forward}`TauCeti.quotSMulTop_mk_eq_neg_of_birkhoffSum_inv_eq_period`: the orbit-sum lattice
+  vectors of $`g` and $`g^{-1}` have opposite classes.
+* {forward (full := TauCeti.isCancelSMul_torusFamilyAffineMulAction_rootsOfUnityBall_iff_addOrderOf_groupCohomology_eq)}`isCancelSMul_torusFamilyAffineMulAction_rootsOfUnityBall_iff_addOrderOf_groupCohomology_eq`:
+  over the rotated disc, freeness is exact order $`m` of the class in $`H^1(C_m, T_y)`.
 
 ## References
 
-* W. P. Barth, K. Hulek, C. A. M. Peters, A. Van de Ven, *Compact Complex Surfaces*, second
-  edition, Springer (2004), Chapter V, section *Logarithmic transformations*.
-* J. S. Milne, *Class Field Theory*, Chapter II, Example 1.20 and Remark 1.21, for the first
+* W. P. Barth, K. Hulek, C. A. M. Peters, A. Van de Ven, _Compact Complex Surfaces_, second
+  edition, Springer (2004), Chapter V, section _Logarithmic transformations_.
+* J. S. Milne, _Class Field Theory_, Chapter II, Example 1.20 and Remark 1.21, for the first
   cohomology of a cyclic group and its connecting homomorphism.
 -/
 
@@ -82,9 +90,10 @@ variable {Y Λ E Γ : Type*} [AddCommGroup Λ] [AddCommGroup E] [Group Γ] [MulA
   (b : Γ → Y → letI := periodAddAction P; AddAction.orbitRel.Quotient Λ (Y × E))
   (hb : ∀ (g : Γ) (y : Y), torusFamilyProjection P (b g y) = g • y)
 
-/-- At a fixed point `y` of `g`, a lift `β` of the translation section of `g` represents the
-translation part of `g` on the fibre over `y`, and its orbit sum is `m • β y`. So the orbit-sum
-lattice vector `l` satisfies `m • β y = P y l`. -/
+/-- At a fixed point {lean}`y` of {lean}`g`, a lift {lean}`β` of the translation section of
+{lean}`g` represents the translation part of {lean}`g` on the fibre over {lean}`y`, and its orbit
+sum is {lean}`m • β y`. So the orbit-sum lattice vector {lean}`l` satisfies {lean}`m • β y = P y l`.
+-/
 private theorem torusFamilyFiberTranslationPart_eq_mk_and_eq_nsmul {g : Γ} {y : Y}
     (hy : g • y = y) {β : Y → E} (hβ : b g y = Quotient.mk _ (g • y, β y)) {m : ℕ} {l : Λ}
     (hsum : birkhoffSum (g • ·) β m y = P y l) :
@@ -93,11 +102,12 @@ private theorem torusFamilyFiberTranslationPart_eq_mk_and_eq_nsmul {g : Γ} {y :
   exact ⟨torusFamilyFiberTranslationPart_eq_mk P b hb hy hβ,
     hsum.symm.trans (Function.IsFixedPt.birkhoffSum_eq hy β m)⟩
 
-/-- **The twist class under the snake isomorphism.** Let `g` fix `y`, and let `β` lift the
-translation section of `g` with orbit sum `∑ j < m, β (g ^ j • y) = P y l` at `y`, for instance
-the lattice vector of `TauCeti.exists_birkhoffSum_translation_eq_period`. Then the connecting map
-`T_y[m] → Λ ⧸ mΛ` of `0 → Λ → E → T_y → 0` sends the translation part of `g` on the fibre `T_y`
-over `y` to the class of `l`. -/
+/-- *The twist class under the snake isomorphism.* Let {lean}`g` fix {lean}`y`, and let {lean}`β`
+lift the translation section of {lean}`g` with orbit sum {lean}`∑ j < m, β (g ^ j • y) = P y l` at
+{lean}`y`, for instance the lattice vector of
+{name}`TauCeti.exists_birkhoffSum_translation_eq_period`. Then the connecting map
+$`T_y[m] \to \Lambda / m\Lambda` of $`0 \to \Lambda \to E \to T_y \to 0` sends the translation part
+of {lean}`g` on the fibre $`T_y` over {lean}`y` to the class of {lean}`l`. -/
 theorem orbitRelQuotientTorsionByδ_eq_of_birkhoffSum_eq_period {g : Γ} {y : Y}
     (hinj : Function.Injective (P y)) (hy : g • y = y) {β : Y → E}
     (hβ : b g y = Quotient.mk _ (g • y, β y)) {m : ℕ} {l : Λ}
@@ -109,10 +119,11 @@ theorem orbitRelQuotientTorsionByδ_eq_of_birkhoffSum_eq_period {g : Γ} {y : Y}
   obtain ⟨ht, hl⟩ := torusFamilyFiberTranslationPart_eq_mk_and_eq_nsmul P b hb hy hβ hsum
   exact (P y).orbitRelQuotientTorsionByδ_eq hinj m x (hx.trans ht) (by rw [hl, natCast_zsmul])
 
-/-- **The twist class of the inverse.** Let `g` fix `y` and act on the fibre over `y` by a
-translation. If `β` and `β'` lift the translation sections of `g` and of `g⁻¹`, with orbit sums
-`P y l` and `P y l'` at `y`, then `l'` and `-l` agree modulo `mΛ`: replacing the generator `g` by
-`g⁻¹` negates the twist class. -/
+/-- *The twist class of the inverse.* Let {lean}`g` fix {lean}`y` and act on the fibre over
+{lean}`y` by a translation. If {lean}`β` and {lean}`β'` lift the translation sections of {lean}`g`
+and of $`g^{-1}`, with orbit sums {lean}`P y l` and {lean}`P y l'` at {lean}`y`, then {lean}`l'` and
+$`-l` agree modulo $`m\Lambda`: replacing the generator {lean}`g` by $`g^{-1}` negates the twist
+class. -/
 theorem quotSMulTop_mk_eq_neg_of_birkhoffSum_inv_eq_period (R : Γ → Y → E →+ E)
     (hone : ∀ (y : Y) (v : E), R 1 y v = v)
     (hmul : ∀ (g h : Γ) (y : Y) (v : E), R (g * h) y v = R g (h • y) (R h y v))
@@ -143,11 +154,13 @@ variable {Y Γ : Type*} {Λ E : Type} [AddCommGroup Λ] [AddCommGroup E] [Group 
   (b : Γ → Y → letI := periodAddAction P; AddAction.orbitRel.Quotient Λ (Y × E))
   (hb : ∀ (g : Γ) (y : Y), torusFamilyProjection P (b g y) = g • y)
 
-/-- **The twist class under the connecting homomorphism.** Let `g` fix `y`, and let `β` lift the
-translation section of `g` with orbit sum `∑ j < m, β (g ^ j • y) = P y l` at `y`. Let the cyclic
-group `C_m` act trivially on `0 → Λ → E → T_y → 0`. Then the connecting homomorphism
-`H¹(C_m, T_y) → H²(C_m, Λ)` sends the class of the translation part of `g` on `T_y`, read through
-`H¹(C_m, T_y) ≃ T_y[m]`, to the class of `l`, read through `H²(C_m, Λ) ≃ Λ ⧸ mΛ`. -/
+/-- *The twist class under the connecting homomorphism.* Let {lean}`g` fix {lean}`y`, and let
+{lean}`β` lift the translation section of {lean}`g` with orbit sum
+{lean}`∑ j < m, β (g ^ j • y) = P y l` at {lean}`y`. Let the cyclic group $`C_m` act trivially on
+$`0 \to \Lambda \to E \to T_y \to 0`. Then the connecting homomorphism
+$`H^1(C_m, T_y) \to H^2(C_m, \Lambda)` sends the class of the translation part of {lean}`g` on
+$`T_y`, read through $`H^1(C_m, T_y) \simeq T_y[m]`, to the class of {lean}`l`, read through
+$`H^2(C_m, \Lambda) \simeq \Lambda / m\Lambda`. -/
 theorem groupCohomologyEvenEquivQuotSMulTop_δ_eq_of_birkhoffSum_eq_period {m : ℕ} [NeZero m]
     {g : Γ} {y : Y} (hinj : Function.Injective (P y)) (hy : g • y = y) {β : Y → E}
     (hβ : b g y = Quotient.mk _ (g • y, β y)) {l : Λ}
@@ -190,11 +203,12 @@ variable {Λ E : Type} [AddCommGroup Λ] [AddCommGroup E]
   (hbmul : ∀ (g h : rootsOfUnity m ℂ) (z : rootsOfUnityBall m r),
     b (g * h) z = torusFamilyAffineMap R P ρ hP b hb g (b h z))
 
-/-- **Freeness through the first cohomology class.** Let `ζ` be a primitive `m`-th root of unity
-whose linear part at the centre `u₀` of the disc is the identity, so that `ζ` acts on the central
-torus `T₀` by the translation by an `m`-torsion point `t`. The affine action of the rotations on
-the total space is free exactly when the class of `t` in `H¹(C_m, T₀)`, for the trivial action of
-the cyclic group `C_m` of order `m`, has exact additive order `m`. -/
+/-- *Freeness through the first cohomology class.* Let {lean}`ζ` be a primitive {lean}`m`-th root of
+unity whose linear part at the centre {lean}`u₀` of the disc is the identity, so that {lean}`ζ` acts
+on the central torus $`T_0` by the translation by an {lean}`m`-torsion point $`t`. The affine action
+of the rotations on the total space is free exactly when the class of $`t` in $`H^1(C_m, T_0)`, for
+the trivial action of the cyclic group $`C_m` of order {lean}`m`, has exact additive order
+{lean}`m`. -/
 theorem isCancelSMul_torusFamilyAffineMulAction_rootsOfUnityBall_iff_addOrderOf_groupCohomology_eq
     {u₀ : rootsOfUnityBall m r} (hu₀ : (u₀ : ℂ) = 0) {ζ : rootsOfUnity m ℂ}
     (hζ : IsPrimitiveRoot ζ m) (hR : ∀ v, R ζ u₀ v = v)

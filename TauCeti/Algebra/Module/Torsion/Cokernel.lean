@@ -15,48 +15,61 @@ import Mathlib.RingTheory.Finiteness.Cardinality
 import Mathlib.SetTheory.Cardinal.Finite
 import TauCeti.LinearAlgebra.FreeModule.Int
 import TauCeti.LinearAlgebra.Matrix.AbsoluteValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torsion of a cokernel with short relations
 
-Let `ι` be a finite type and `Λ₀` a set of vectors of `ℤ^ι` whose `ℓ¹` norms `∑ i, |v i|` are at
-most `b ≥ 1`. Then the torsion subgroup of the cokernel `ℤ^ι ⧸ ⟨Λ₀⟩`, which is finite as the
-torsion of a finitely generated abelian group (`Module.finite_of_fg_torsion`), has at most
-`b ^ #ι` elements. For `ι` a point and `Λ₀ = {b}` the cokernel is `ℤ ⧸ b`, of order `b ^ #ι`.
+Let $`\iota` be a finite type and $`\Lambda_0` a set of vectors of $`\mathbb{Z}^{\iota}` whose
+$`\mathcal{l}^1` norms $`\sum_{i} |v(i)|` are at most $`b \ge 1`. Then the torsion subgroup of the
+cokernel $`\mathbb{Z}^{\iota} / \langle\Lambda_0\rangle`, which is finite as the torsion of a
+finitely generated abelian group
+({name (scope := "Mathlib.GroupTheory.FiniteAbelian.Basic")}`Module.finite_of_fg_torsion`), has at
+most $`b^{\#\iota}` elements. For $`\iota` a point and $`\Lambda_0 = \{b\}` the cokernel is
+$`\mathbb{Z} / b`, of order $`b^{\#\iota}`.
 
-The proof chooses a subset `s ⊆ Λ₀` that is a basis of the rational span of `Λ₀` and completes it
-by unit vectors to a basis `B` of `ℚ^ι`. The lattice `L` spanned by `B` has finite index
-`|det B| ≠ 0` (`Matrix.natCard_quotient_range_mulVecLin_eq_natAbs_det`), which by the `ℓ¹` form
-of Hadamard's bound (`Matrix.abs_det_le_prod_sum_abs'`) is at most the product of the `ℓ¹` norms
-of the members of `s`, the unit vectors having norm `1`. An element of `L` whose class in
-`ℤ^ι ⧸ ⟨Λ₀⟩` is torsion lies in the span of `s`, so the image of `L` in the cokernel meets the
-torsion trivially, and then the torsion injects into a quotient of `ℤ^ι ⧸ L`. The last step is a
-general fact about modules, `Submodule.natCard_torsion_quotient_le_of_disjoint`.
+The proof chooses a subset $`s \subseteq \Lambda_0` that is a basis of the rational span of
+$`\Lambda_0` and completes it by unit vectors to a basis $`B` of $`\mathbb{Q}^{\iota}`. The lattice
+$`L` spanned by $`B` has finite index $`|\det B| \ne 0`
+({name}`Matrix.natCard_quotient_range_mulVecLin_eq_natAbs_det`), which by the $`\mathcal{l}^1` form
+of Hadamard's bound ({name}`Matrix.abs_det_le_prod_sum_abs'`) is at most the product of the
+$`\mathcal{l}^1` norms of the members of $`s`, the unit vectors having norm $`1`. An element of $`L`
+whose class in $`\mathbb{Z}^{\iota} / \langle\Lambda_0\rangle` is torsion lies in the span of $`s`,
+so the image of $`L` in the cokernel meets the torsion trivially, and then the torsion injects into
+a quotient of $`\mathbb{Z}^{\iota} / L`. The last step is a general fact about modules,
+{forward}`Submodule.natCard_torsion_quotient_le_of_disjoint`.
 
 ## Main results
 
-* `Submodule.finite_torsion_quotient_of_disjoint`,
-  `Submodule.natCard_torsion_quotient_le_of_disjoint`: if `M ⧸ L` is finite and the image of `L`
-  in `M ⧸ N` meets the torsion of `M ⧸ N` trivially, that torsion is finite with at most
-  `Nat.card (M ⧸ L)` elements.
-* `Set.exists_natCard_torsion_quotient_span_le_prod`: the torsion of `ℤ^ι ⧸ ⟨Λ₀⟩` has at most
-  as many elements as the product of the `ℓ¹` norms of a subset of `Λ₀` that is a basis of the
-  rational span of `Λ₀`.
-* `TauCeti.natCard_torsion_quotient_span_le_pow`: if every vector of `Λ₀` has `ℓ¹` norm at most
-  `b ≥ 1`, the torsion of `ℤ^ι ⧸ ⟨Λ₀⟩` has at most `b ^ #ι` elements.
-* `Matrix.natCard_torsion_quotient_range_mulVecLin_le_pow`: the same bound for the cokernel of an
-  integer matrix whose columns have `ℓ¹` norm at most `b ≥ 1`.
+* {forward}`Submodule.finite_torsion_quotient_of_disjoint`,
+  {forward}`Submodule.natCard_torsion_quotient_le_of_disjoint`: if $`M / L` is finite and the image
+  of $`L` in $`M / N` meets the torsion of $`M / N` trivially, that torsion is finite with at most
+  {name}`Nat.card` of $`M / L` elements.
+* {forward}`Set.exists_natCard_torsion_quotient_span_le_prod`: the torsion of
+  $`\mathbb{Z}^{\iota} / \langle\Lambda_0\rangle` has at most as many elements as the product of the
+  $`\mathcal{l}^1` norms of a subset of $`\Lambda_0` that is a basis of the rational span of
+  $`\Lambda_0`.
+* {forward}`TauCeti.natCard_torsion_quotient_span_le_pow`: if every vector of $`\Lambda_0` has
+  $`\mathcal{l}^1` norm at most $`b \ge 1`, the torsion of
+  $`\mathbb{Z}^{\iota} / \langle\Lambda_0\rangle` has at most $`b^{\#\iota}` elements.
+* {forward}`Matrix.natCard_torsion_quotient_range_mulVecLin_le_pow`: the same bound for the cokernel
+  of an integer matrix whose columns have $`\mathcal{l}^1` norm at most $`b \ge 1`.
 
 ## References
 
-* C. Soulé, *Perfect forms and the Vandiver conjecture*, J. reine angew. Math. 517 (1999),
-  209–221, Lemma 1 (p. 5 of arXiv:math/9812171v1), which bounds the torsion of such a cokernel by
-  the product of the Euclidean norms of a subfamily of `Λ₀` that is a basis of its real span.
-* L. Alpöge, the Lean formalization of the Riemann hypothesis for Dirichlet `L`-functions,
-  <https://github.com/leanprover-community/riemann-hypothesis> (commit
-  `40e56bab026552e089d7afcfeff08d2defb9c005`): the bound
-  `TauCeti.natCard_torsion_quotient_span_le_pow` is stated there as `UpperTheory.V.KH.cokerTors`
-  (`Development/AutomorphicArithmetic/AutomorphicVarieties/TorsionBoundsChains/CokerTors.lean`).
+* C. Soulé, _Perfect forms and the Vandiver conjecture_, J. reine angew. Math. 517 (1999), 209–221,
+  Lemma 1 (p. 5 of arXiv:math/9812171v1), which bounds the torsion of such a cokernel by the product
+  of the Euclidean norms of a subfamily of $`\Lambda_0` that is a basis of its real span.
+* L. Alpöge, the Lean formalization of the Riemann hypothesis for Dirichlet $`L`-functions,
+  {url}`https://github.com/leanprover-community/riemann-hypothesis` (commit
+  [40e56bab026552e089d7afcfeff08d2defb9c005][riemannhypothesis-40e56ba]): the bound
+  {forward}`TauCeti.natCard_torsion_quotient_span_le_pow` is stated there as the declaration
+  UpperTheory.V.KH.cokerTors ([CokerTors.lean][CokerTors]).
+
+[riemannhypothesis-40e56ba]: https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005
+[CokerTors]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/AutomorphicVarieties/TorsionBoundsChains/CokerTors.lean
 -/
 
 public section
@@ -67,25 +80,26 @@ namespace Submodule
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- If the image of `L` in `M ⧸ N` meets the torsion trivially, the torsion of `M ⧸ N` maps
-injectively to `M ⧸ (N ⊔ L)`: the kernel of `M ⧸ N → M ⧸ (N ⊔ L)` is the image of `L`. -/
+/-- If the image of {lean}`L` in $`M / N` meets the torsion trivially, the torsion of $`M / N` maps
+injectively to $`M / (N \sqcup L)`: the kernel of $`M / N \to M / (N \sqcup L)` is the image of
+{lean}`L`. -/
 private theorem injective_factor_domRestrict_torsion {N L : Submodule R M}
     (h : Disjoint (L.map N.mkQ) (torsion R (M ⧸ N))) :
     Function.Injective ((factor (le_sup_left : N ≤ N ⊔ L)).domRestrict (torsion R (M ⧸ N))) := by
   rw [LinearMap.injective_domRestrict_iff]
   simpa [ker_mapQ, map_sup] using h.symm
 
-/-- If `M ⧸ L` is finite and the image of `L` in `M ⧸ N` meets the torsion of `M ⧸ N` trivially,
-then that torsion is finite. -/
+/-- If $`M / L` is finite and the image of {lean}`L` in $`M / N` meets the torsion of $`M / N`
+trivially, then that torsion is finite. -/
 theorem finite_torsion_quotient_of_disjoint (N : Submodule R M) {L : Submodule R M}
     [Finite (M ⧸ L)]
     (h : Disjoint (L.map N.mkQ) (torsion R (M ⧸ N))) : Finite (torsion R (M ⧸ N)) :=
   have : Finite (M ⧸ (N ⊔ L)) := .of_surjective _ (factor_surjective le_sup_right)
   .of_injective _ (injective_factor_domRestrict_torsion h)
 
-/-- **Torsion of a quotient through a lattice of finite index.** If `M ⧸ L` is finite and the
-image of `L` in `M ⧸ N` meets the torsion of `M ⧸ N` trivially, then that torsion has at most
-`Nat.card (M ⧸ L)` elements: it injects into `M ⧸ (N ⊔ L)`, a quotient of `M ⧸ L`. -/
+/-- *Torsion of a quotient through a lattice of finite index.* If $`M / L` is finite and the image
+of {lean}`L` in $`M / N` meets the torsion of $`M / N` trivially, then that torsion has at most
+{lean}`Nat.card (M ⧸ L)` elements: it injects into $`M / (N \sqcup L)`, a quotient of $`M / L`. -/
 theorem natCard_torsion_quotient_le_of_disjoint (N : Submodule R M) {L : Submodule R M}
     [Finite (M ⧸ L)]
     (h : Disjoint (L.map N.mkQ) (torsion R (M ⧸ N))) :
@@ -102,20 +116,23 @@ open Submodule
 
 variable {ι : Type*}
 
-/-- The coordinatewise inclusion `ℤ^ι → ℚ^ι`, as a `ℤ`-linear map. -/
+/-- The coordinatewise inclusion $`\mathbb{Z}^{\iota} \to \mathbb{Q}^{\iota}`, as a
+$`\mathbb{Z}`-linear map. -/
 private noncomputable abbrev castQ (ι : Type*) : (ι → ℤ) →ₗ[ℤ] ι → ℚ :=
   (Int.castAddHom ℚ).toIntLinearMap.compLeft ι
 
 private theorem castQ_injective : Function.Injective (castQ ι) :=
   Function.Injective.piMap fun _ ↦ Int.cast_injective
 
-/-- Integer vectors whose images in `ℚ^ι` are linearly independent are linearly independent. -/
+/-- Integer vectors whose images in $`\mathbb{Q}^{\iota}` are linearly independent are linearly
+independent. -/
 private theorem linearIndepOn_id_of_castQ {B : Set (ι → ℤ)} (hB : LinearIndepOn ℚ (castQ ι) B) :
     LinearIndepOn ℤ id B :=
   LinearIndependent.of_comp (castQ ι) (v := ((↑) : B → ι → ℤ)) (hB.restrict_scalars' ℤ)
 
-/-- A subset `s ⊆ Λ₀` whose image in `ℚ^ι` is a basis of the rational span of `Λ₀`, completed by
-unit vectors to a set `B` whose image is a basis of `ℚ^ι`. -/
+/-- A subset $`s \subseteq \Lambda_0` whose image in $`\mathbb{Q}^{\iota}` is a basis of the
+rational span of {lean}`Λ₀`, completed by unit vectors to a set $`B` whose image is a basis of
+$`\mathbb{Q}^{\iota}`. -/
 private theorem exists_completion [Finite ι] [DecidableEq ι] (Λ₀ : Set (ι → ℤ)) :
     ∃ s B : Set (ι → ℤ), s ⊆ Λ₀ ∧ s ⊆ B ∧ B ⊆ s ∪ range (fun i ↦ Pi.single i 1) ∧
       LinearIndepOn ℚ (castQ ι) B ∧ castQ ι '' Λ₀ ⊆ span ℚ (castQ ι '' s) ∧
@@ -131,9 +148,10 @@ private theorem exists_completion [Finite ι] [DecidableEq ι] (Λ₀ : Set (ι 
   refine hspan ⟨Pi.single i 1, subset_union_right ⟨i, rfl⟩, funext fun j ↦ ?_⟩
   simpa using LinearMap.apply_single (fun _ ↦ (Int.castAddHom ℚ).toIntLinearMap) i j 1
 
-/-- If `s ⊆ Λ₀ ∩ B`, the image of `B` in `ℚ^ι` is linearly independent and the image of `Λ₀` lies in
-the rational span of the image of `s`, then an element of the span of `B` whose class modulo
-`⟨Λ₀⟩` is torsion lies in `⟨Λ₀⟩`. -/
+/-- If $`s \subseteq \Lambda_0 \cap B`, the image of {lean}`B` in $`\mathbb{Q}^{\iota}` is linearly
+independent and the image of {lean}`Λ₀` lies in the rational span of the image of {lean}`s`, then an
+element of the span of {lean}`B` whose class modulo $`\langle\Lambda_0\rangle` is torsion lies in
+$`\langle\Lambda_0\rangle`. -/
 private theorem disjoint_map_span_torsion {Λ₀ s B : Set (ι → ℤ)} (hsΛ : s ⊆ Λ₀) (hsB : s ⊆ B)
     (hBi : LinearIndepOn ℚ (castQ ι) B) (hΛ : castQ ι '' Λ₀ ⊆ span ℚ (castQ ι '' s)) :
     Disjoint ((span ℤ B).map (span ℤ Λ₀).mkQ) (torsion ℤ ((ι → ℤ) ⧸ span ℤ Λ₀)) := by
@@ -157,9 +175,10 @@ private theorem disjoint_map_span_torsion {Λ₀ s B : Set (ι → ℤ)} (hsΛ :
     (disjoint_def.mp h3 _ (h1 hzN) (h2 (smul_mem _ a hz))).trans (map_zero _).symm
   exact (smul_eq_zero.mp (castQ_injective h0)).resolve_left (nonZeroDivisors.ne_zero ha)
 
-/-- If the image of a set `B ⊆ ℤ^ι` in `ℚ^ι` is linearly independent, `ℚ^ι` has a basis indexed
-by `B`, and `B` consists of the members of `s` and of unit vectors, then `ℤ^ι ⧸ ⟨B⟩` is finite
-with at most `∏ v ∈ s, ‖v‖₁` elements. -/
+/-- If the image of a set $`B \subseteq \mathbb{Z}^{\iota}` in $`\mathbb{Q}^{\iota}` is linearly
+independent, $`\mathbb{Q}^{\iota}` has a basis indexed by {lean}`B`, and {lean}`B` consists of the
+members of {lean}`s` and of unit vectors, then $`\mathbb{Z}^{\iota} / \langle B\rangle` is finite
+with at most $`\prod_{v \in s} \|v\|_1` elements. -/
 private theorem finite_quotient_span_and_natCard_le [Fintype ι] [DecidableEq ι]
     {s : Finset (ι → ℤ)} {B : Set (ι → ℤ)} (hsB : ↑s ⊆ B)
     (hB : B ⊆ ↑s ∪ range (fun i ↦ Pi.single i 1)) (hBi : LinearIndepOn ℚ (castQ ι) B)
@@ -196,11 +215,12 @@ private theorem finite_quotient_span_and_natCard_le [Fintype ι] [DecidableEq ι
       obtain ⟨i, rfl⟩ := (hB (mem_toFinset.mp hvB)).resolve_left hvs
       simp [Pi.single_apply, apply_ite Int.natAbs]
 
-/-- **Torsion of a cokernel, sharp form.** For a set `Λ₀` of vectors of `ℤ^ι`, there is a finite
-linearly independent subset `s ⊆ Λ₀` with the same rational span as `Λ₀` (so `s` is a basis of the
-rational span of `Λ₀`) such that the torsion subgroup of `ℤ^ι ⧸ ⟨Λ₀⟩` has at most
-`∏ v ∈ s, ∑ i, |v i|` elements. That torsion subgroup is finite, as is the torsion of any finitely
-generated abelian group (`Module.finite_of_fg_torsion`). -/
+/-- *Torsion of a cokernel, sharp form.* For a set {lean}`Λ₀` of vectors of $`\mathbb{Z}^{\iota}`,
+there is a finite linearly independent subset $`s \subseteq \Lambda_0` with the same rational span
+as {lean}`Λ₀` (so $`s` is a basis of the rational span of {lean}`Λ₀`) such that the torsion subgroup
+of $`\mathbb{Z}^{\iota} / \langle\Lambda_0\rangle` has at most $`\prod_{v \in s} \sum_{i} |v(i)|`
+elements. That torsion subgroup is finite, as is the torsion of any finitely generated abelian group
+({name (scope := "Mathlib.GroupTheory.FiniteAbelian.Basic")}`Module.finite_of_fg_torsion`). -/
 theorem _root_.Set.exists_natCard_torsion_quotient_span_le_prod [Fintype ι] (Λ₀ : Set (ι → ℤ)) :
     ∃ s : Finset (ι → ℤ), ↑s ⊆ Λ₀ ∧ LinearIndepOn ℤ id (s : Set (ι → ℤ)) ∧
       span ℚ ((fun (v : ι → ℤ) i ↦ (v i : ℚ)) '' s) =
@@ -223,10 +243,12 @@ theorem _root_.Set.exists_natCard_torsion_quotient_span_le_prod [Fintype ι] (Λ
   · rw [← torsion_int]
     exact ((span ℤ Λ₀).natCard_torsion_quotient_le_of_disjoint hdisj).trans hcard
 
-/-- **Torsion of a cokernel with short relations.** If every vector of a set `Λ₀ ⊆ ℤ^ι` has
-`ℓ¹` norm `∑ i, |v i|` at most `b ≥ 1`, the torsion subgroup of `ℤ^ι ⧸ ⟨Λ₀⟩` has at most
-`b ^ #ι` elements. That torsion subgroup is finite, as is the torsion of any finitely generated
-abelian group (`Module.finite_of_fg_torsion`). -/
+/-- *Torsion of a cokernel with short relations.* If every vector of a set
+$`\Lambda_0 \subseteq \mathbb{Z}^{\iota}` has $`\mathcal{l}^1` norm $`\sum_{i} |v(i)|` at most
+$`b \ge 1`, the torsion subgroup of $`\mathbb{Z}^{\iota} / \langle\Lambda_0\rangle` has at most
+$`b^{\#\iota}` elements. That torsion subgroup is finite, as is the torsion of any finitely
+generated abelian group
+({name (scope := "Mathlib.GroupTheory.FiniteAbelian.Basic")}`Module.finite_of_fg_torsion`). -/
 theorem natCard_torsion_quotient_span_le_pow [Fintype ι] {Λ₀ : Set (ι → ℤ)} {b : ℕ}
     (hb : 1 ≤ b) (hΛ : ∀ v ∈ Λ₀, ∑ i, (v i).natAbs ≤ b) :
     Nat.card (AddCommGroup.torsion ((ι → ℤ) ⧸ span ℤ Λ₀)) ≤ b ^ Fintype.card ι := by
@@ -239,9 +261,9 @@ theorem natCard_torsion_quotient_span_le_pow [Fintype ι] {Λ₀ : Set (ι → �
 
 end TauCeti
 
-/-- **Torsion of the cokernel of an integer matrix with short columns.** If every column of
-`A : Matrix ι κ ℤ` has `ℓ¹` norm at most `b ≥ 1`, the torsion subgroup of the cokernel
-`ℤ^ι ⧸ A ℤ^κ` has at most `b ^ #ι` elements. -/
+/-- *Torsion of the cokernel of an integer matrix with short columns.* If every column of
+{lean}`A : Matrix ι κ ℤ` has $`\mathcal{l}^1` norm at most $`b \ge 1`, the torsion subgroup of the
+cokernel $`\mathbb{Z}^{\iota} / A \mathbb{Z}^{\kappa}` has at most $`b^{\#\iota}` elements. -/
 theorem Matrix.natCard_torsion_quotient_range_mulVecLin_le_pow {ι κ : Type*} [Fintype ι]
     [Fintype κ] (A : Matrix ι κ ℤ) {b : ℕ} (hb : 1 ≤ b) (hA : ∀ j, ∑ i, (A i j).natAbs ≤ b) :
     Nat.card (AddCommGroup.torsion ((ι → ℤ) ⧸ LinearMap.range A.mulVecLin)) ≤

@@ -9,24 +9,28 @@ public import TauCeti.Algebra.Module.Submodule.Essential
 public import TauCeti.Algebra.Module.Submodule.Superfluous
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Essential and superfluous submodules under linear duality
 
-For a finite-dimensional right module `M` over a `k`-algebra `A`, annihilation identifies its
+For a finite-dimensional right module $`M` over a $`k`-algebra $`A`, annihilation identifies its
 submodule lattice with the opposite of the submodule lattice of its left dual. Consequently a
 submodule is superfluous exactly when its annihilator is essential. This is the lattice
 minimality comparison used to dualize projective covers and minimal projective presentations.
 
-The dual action is specified by a linear equivalence `e : N ≃ₗ[k] Module.Dual k M` satisfying
-`e (a • n) m = e n (op a • m)`. No competing global module instance on a linear-map type is
-introduced. The annihilator constructions use Mathlib's `Submodule.dualAnnihilator` and
-`Submodule.dualCoannihilator`; double annihilation uses their vector-space API.
+The dual action is specified by a $`k`-linear equivalence $`e` from $`N` to the dual
+{name}`Module.Dual` of $`M` over $`k`, satisfying
+$`e(a \cdot n)(m) = e(n)(\operatorname{op}(a) \cdot m)`. No competing global module instance on a
+linear-map type is introduced. The annihilator constructions use Mathlib's
+{name}`Submodule.dualAnnihilator` and {name}`Submodule.dualCoannihilator`; double annihilation uses
+their vector-space API.
 
 ## References
 
 * I. Assem, D. Simson, A. Skowroński, *Elements of the Representation Theory of Associative
   Algebras*, Vol. 1, Sections I.4 and I.5.
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Section I.3.
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Section I.3.
 -/
 
 public section

@@ -8,36 +8,42 @@ module
 public import Mathlib.Algebra.Module.Injective
 public import Mathlib.RingTheory.Finiteness.Projective
 public import TauCeti.RingTheory.Finiteness.Faithful
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective-injective modules over a ring acting on a finitely generated module
 
-Let `M` be a finitely generated module over a semiring `A`, and let a ring `Γ` act faithfully on
-`M` by `A`-linear maps. The main example is the endomorphism ring `Γ = Module.End A M`, acting by
-evaluation. Then `Γ` embeds into a finite power `Mᵏ` as a `Γ`-module
-(`TauCeti.exists_injective_pi_of_faithfulSMul`, in `TauCeti.RingTheory.Finiteness.Faithful`).
+Let $`M` be a finitely generated module over a semiring $`A`, and let a ring $`\Gamma` act
+faithfully on $`M` by $`A`-linear maps. The main example is the endomorphism ring
+$`\Gamma = \operatorname{End}_A(M)`, acting by evaluation. Then $`\Gamma` embeds into a finite power
+$`M^k` as a $`\Gamma`-module ({name}`TauCeti.exists_injective_pi_of_faithfulSMul`, in
+{module}`TauCeti.RingTheory.Finiteness.Faithful`).
 
-Hence a finitely generated projective `Γ`-module `P`, a direct summand of some `Γⁿ`, embeds into
-`Mⁿᵏ`. If `P` is also injective, this embedding splits, so **`P` is a retract of a finite power of
-`M`**: it lies in the additive closure `add M`
-(`TauCeti.exists_comp_eq_id_pi_of_projective_of_injective`). Neither `A` nor `Γ` needs any
-finiteness or chain condition.
+Hence a finitely generated projective $`\Gamma`-module $`P`, a direct summand of some $`\Gamma^n`,
+embeds into $`M^{nk}`. If $`P` is also injective, this embedding splits, so *$`P` is a retract of a
+finite power of $`M`*: it lies in the additive closure $`\operatorname{add}(M)`
+({forward}`TauCeti.exists_comp_eq_id_pi_of_projective_of_injective`). Neither $`A` nor $`\Gamma`
+needs any finiteness or chain condition.
 
 This is the step of the Morita-Tachikawa correspondence that recovers the additive closure of a
-generator-cogenerator `M` from its endomorphism ring: `M` is itself finitely generated, projective
-and injective over `Module.End A M`, and the finitely generated projective-injective modules over
-`Module.End A M` are exactly the retracts of finite powers of `M`.
+generator-cogenerator $`M` from its endomorphism ring: $`M` is itself finitely generated, projective
+and injective over $`\operatorname{End}_A(M)` (the ring {name}`Module.End` of $`A`-linear
+endomorphisms of $`M`), and the finitely generated projective-injective modules over
+$`\operatorname{End}_A(M)` (the ring {name}`Module.End` of $`A`-linear endomorphisms of $`M`) are
+exactly the retracts of finite powers of $`M`.
 
 ## Main results
 
-* `TauCeti.exists_comp_eq_id_pi_of_projective_of_injective`: a finitely generated projective and
-  injective module over such a ring is a retract of a finite power of `M`.
+* {forward}`TauCeti.exists_comp_eq_id_pi_of_projective_of_injective`: a finitely generated
+  projective and injective module over such a ring is a retract of a finite power of $`M`.
 
 ## References
 
-* B. J. Müller, *The classification of algebras by dominant dimension*, Canad. J. Math. 20 (1968),
+* B. J. Müller, _The classification of algebras by dominant dimension_, Canad. J. Math. 20 (1968),
   398–409.
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   Studies in Advanced Mathematics 36, CUP (1995), Section VI.5.
 -/
 
@@ -52,11 +58,12 @@ variable {A : Type*} [Semiring A] {Γ : Type*} [Ring Γ] {M : Type v} [AddCommGr
 
 variable (A M) in
 include A in
-/-- **A finitely generated projective-injective module lies in the additive closure.** Let `Γ` act
-faithfully and `A`-linearly on a finitely generated `A`-module `M`, for instance
-`Γ = Module.End A M`. Then every finitely generated projective and injective `Γ`-module `P` is a
-retract of a finite power of `M`: there are `Γ`-linear maps `s : P → Mⁿ` and `r : Mⁿ → P` with
-`r ∘ s = id`. -/
+/-- *A finitely generated projective-injective module lies in the additive closure.* Let {lean}`Γ`
+act faithfully and {lean}`A`-linearly on a finitely generated {lean}`A`-module {lean}`M`, for
+instance $`\Gamma = \operatorname{End}_A(M)` (the ring {name}`Module.End` of $`A`-linear
+endomorphisms of $`M`). Then every finitely generated projective and injective {lean}`Γ`-module
+{lean}`P` is a retract of a finite power of {lean}`M`: there are {lean}`Γ`-linear maps
+$`s : P \to M^n` and $`r : M^n \to P` with $`r \circ s = id`. -/
 theorem exists_comp_eq_id_pi_of_projective_of_injective (P : Type v) [AddCommGroup P]
     [Module Γ P] [Module.Finite Γ P] [Module.Projective Γ P] [Module.Injective Γ P] :
     ∃ (n : ℕ) (s : P →ₗ[Γ] (Fin n → M)) (r : (Fin n → M) →ₗ[Γ] P), r ∘ₗ s = .id := by

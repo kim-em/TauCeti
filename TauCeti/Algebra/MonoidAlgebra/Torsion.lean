@@ -12,40 +12,43 @@ import TauCeti.Algebra.MonoidAlgebra.Frobenius
 public import TauCeti.Algebra.MonoidAlgebra.NotReduced
 import TauCeti.Algebra.MonoidAlgebra.SubgroupCharSum
 public import TauCeti.RingTheory.Idempotents.Connected.Spectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torsion in a character group
 
 The group algebra of a group with torsion cannot be both reduced and connected over a field.
 For torsion of order equal to the characteristic, the group algebra contains the familiar
-nonzero nilpotent `g - 1`. For torsion of order prime to the characteristic, averaging over the
+nonzero nilpotent $`g - 1`. For torsion of order prime to the characteristic, averaging over the
 finite cyclic subgroup produces a nontrivial idempotent.
 
 Consequently, if the group algebra of a commutative group is reduced and has connected prime
 spectrum, then the group is torsion-free. This is the algebraic input that distinguishes tori
 from general groups of multiplicative type.
 
-Both hypotheses are needed. In exponential characteristic `p` the `p`-th power map of a monoid
-algebra indexed by a `p`-torsion monoid is the `p`-th power of its counit, so every element differs
-from a scalar by a `p`-nilpotent, and over a coefficient ring with connected prime spectrum the
-monoid algebra again has connected prime spectrum, however much `p`-torsion the monoid carries.
-The coordinate Hopf algebra of `μ_p` in characteristic `p` is the standard instance: connected,
-not reduced, and with a character of order `p`.
+Both hypotheses are needed. In exponential characteristic $`p` the $`p`-th power map of a monoid
+algebra indexed by a $`p`-torsion monoid is the $`p`-th power of its counit, so every element
+differs from a scalar by a $`p`-nilpotent, and over a coefficient ring with connected prime spectrum
+the monoid algebra again has connected prime spectrum, however much $`p`-torsion the monoid carries.
+The coordinate Hopf algebra of $`\mu_p` in characteristic $`p` is the standard instance: connected,
+not reduced, and with a character of order $`p`.
 
 ## Main declarations
 
-* `TauCeti.isMulTorsionFree_of_isReduced_monoidAlgebra_of_connectedSpace`: reducedness and
+* {forward}`TauCeti.isMulTorsionFree_of_isReduced_monoidAlgebra_of_connectedSpace`: reducedness and
   connectedness of a group algebra force its indexing group to be torsion-free.
-* `TauCeti.pow_expChar_monoidAlgebra_eq_algebraMap`: in exponential characteristic `p`, the
-  `p`-th power map of a `p`-torsion monoid algebra is the `p`-th power of its counit.
-* `TauCeti.connectedSpace_primeSpectrum_monoidAlgebra_of_pow_eq_one`: over a coefficient ring with
-  connected prime spectrum, a `p`-torsion monoid algebra in exponential characteristic `p` again
-  has connected prime spectrum.
+* {forward}`TauCeti.pow_expChar_monoidAlgebra_eq_algebraMap`: in exponential characteristic $`p`,
+  the $`p`-th power map of a $`p`-torsion monoid algebra is the $`p`-th power of its counit.
+* {forward}`TauCeti.connectedSpace_primeSpectrum_monoidAlgebra_of_pow_eq_one`: over a coefficient
+  ring with connected prime spectrum, a $`p`-torsion monoid algebra in exponential characteristic
+  $`p` again has connected prime spectrum.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Definitions 12.14 and 12.17.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapter 2.
+* J. S. Milne, _Algebraic Groups_ (2017), Definitions 12.14 and 12.17.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapter 2.
 -/
 
 public section
@@ -90,13 +93,13 @@ theorem isMulTorsionFree_of_isReduced_monoidAlgebra_of_connectedSpace
         (by simpa only [hcard] using Ne.isUnit hchar) hzero
     · exact groupAlgebraSubgroupAverage_ne_one k P ⟨y, Subgroup.mem_zpowers y⟩ hy_ne_one hone
 
-/-! ### Connectedness of a `p`-torsion group algebra in characteristic `p`
+/-! ### Connectedness of a $`p`-torsion group algebra in characteristic $`p`
 
-The two hypotheses of `isMulTorsionFree_of_isReduced_monoidAlgebra_of_connectedSpace` are
-independent. Connectedness alone does not suffice: over a field of characteristic `p`, the group
-algebra of a group killed by `p` is connected, while `not_isReduced_monoidAlgebra` shows it is not
-reduced as soon as the group is nontrivial. The coordinate Hopf algebra of `μ_p` is the standard
-instance. -/
+The two hypotheses of {forward}`isMulTorsionFree_of_isReduced_monoidAlgebra_of_connectedSpace` are
+independent. Connectedness alone does not suffice: over a field of characteristic $`p`, the group
+algebra of a group killed by $`p` is connected, while {name}`not_isReduced_monoidAlgebra` shows it
+is not reduced as soon as the group is nontrivial. The coordinate Hopf algebra of $`\mu_p` is the
+standard instance. -/
 
 section ExpChar
 
@@ -104,8 +107,9 @@ section Power
 
 variable (k : Type*) [CommSemiring k] {M : Type*} [CommMonoid M] (p : ℕ) [ExpChar k p]
 
-/-- In a monoid algebra over a commutative semiring of exponential characteristic `p`, indexed by a
-commutative monoid killed by `p`, the `p`-th power map is the `p`-th power of the counit. -/
+/-- In a monoid algebra over a commutative semiring of exponential characteristic {lean}`p`, indexed
+by a commutative monoid killed by {lean}`p`, the {lean}`p`-th power map is the {lean}`p`-th power of
+the counit. -/
 @[simp]
 theorem pow_expChar_monoidAlgebra_eq_algebraMap (hM : ∀ m : M, m ^ p = 1) (x : k[M]) :
     x ^ p = algebraMap k k[M] (Coalgebra.counit (R := k) x ^ p) := by
@@ -126,9 +130,9 @@ section Connected
 variable (k : Type*) [CommRing k] [ConnectedSpace (PrimeSpectrum k)]
   {M : Type*} [CommMonoid M] (p : ℕ) [ExpChar k p]
 
-/-- Over a connected commutative ring of exponential characteristic `p`, the monoid algebra of a
-commutative monoid killed by `p` has connected prime spectrum: every element differs from its
-counit by a `p`-nilpotent element, so the only idempotents are the two trivial ones. -/
+/-- Over a connected commutative ring of exponential characteristic {lean}`p`, the monoid algebra of
+a commutative monoid killed by {lean}`p` has connected prime spectrum: every element differs from
+its counit by a {lean}`p`-nilpotent element, so the only idempotents are the two trivial ones. -/
 theorem connectedSpace_primeSpectrum_monoidAlgebra_of_pow_eq_one (hM : ∀ m : M, m ^ p = 1) :
     ConnectedSpace (PrimeSpectrum k[M]) := by
   let : Nontrivial k := PrimeSpectrum.nonempty_iff_nontrivial.mp inferInstance

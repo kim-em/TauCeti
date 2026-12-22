@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Module.MinimalProjectivePresentation.Basic
 public import TauCeti.Algebra.Module.Projective.FinitePresentation
 public import TauCeti.Algebra.Module.ProjectiveCover.Semiperfect
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite minimal projective presentations
@@ -15,17 +18,18 @@ public import TauCeti.Algebra.Module.ProjectiveCover.Semiperfect
 Over a semiperfect ring, a finitely presented module has a minimal presentation by finitely
 generated projectives. This covers finitely generated modules over a semiprimary Noetherian ring,
 such as an Artin algebra. This file packages that presentation using
-`FiniteProjectivePresentation`, retaining the minimality proof needed to form an
+{name}`TauCeti.FiniteProjectivePresentation`, retaining the minimality proof needed to form an
 Auslander–Reiten translate independent of choices up to actual isomorphism.
 
-The covers come from `TauCeti.exists_isProjectiveCover_of_isSemiperfectRing`. The ring need only be
-small in the universe of the module: each cover is cut out of a finite free surjection in that
-universe (`TauCeti.IsProjectiveCover.exists_isProjectiveCover_comp_subtype`), so both covering
-modules stay in it. Finite presentation makes the kernel of the first cover finitely generated.
+The covers come from {name}`TauCeti.exists_isProjectiveCover_of_isSemiperfectRing`. The ring need
+only be small in the universe of the module: each cover is cut out of a finite free surjection in
+that universe ({name}`TauCeti.IsProjectiveCover.exists_isProjectiveCover_comp_subtype`), so both
+covering modules stay in it. Finite presentation makes the kernel of the first cover finitely
+generated.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Sections I.2 and IV.1.
 -/
 
@@ -64,7 +68,7 @@ theorem exists_isMinimal :
     (LinearMap.ker π).subtype ∘ₗ (g ∘ₗ e.toLinearMap) ∘ₗ P₁.subtype, π, h.exact, h.surjective⟩, h⟩
 
 /-- A chosen finite minimal projective presentation. Its minimality is recorded by
-`isMinimal_minimal`; constructions using it should provide independence of this choice. -/
+{forward}`isMinimal_minimal`; constructions using it should provide independence of this choice. -/
 noncomputable def minimal : FiniteProjectivePresentation M :=
   exists_isMinimal.choose
 

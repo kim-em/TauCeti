@@ -17,42 +17,46 @@ import Mathlib.RingTheory.TensorProduct.MonoidAlgebra
 import Mathlib.Tactic.Ring
 import TauCeti.Algebra.MonoidAlgebra.Frobenius
 import TauCeti.RingTheory.TensorProduct.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduced group algebras and monoid algebras
 
-Let `R` be a formally real commutative semiring, such as `ℕ`, `ℤ`, `ℚ` or `ℝ`, and let `G` be a
-commutative group. Inversion on `G` induces the ring involution `σ` of `R[G]` with
-`σ x g = x g⁻¹`. The coefficient of the identity in `x * σ x` is the sum of the squares of the
-coefficients of `x` (`MonoidAlgebra.coeff_mul_mapDomainRingEquiv_inv_one`), so it vanishes only
-when `x = 0`.
+Let $`R` be a formally real commutative semiring, such as $`\mathbb{N}`, $`\mathbb{Z}`,
+$`\mathbb{Q}` or $`\mathbb{R}`, and let $`G` be a commutative group. Inversion on $`G` induces the
+ring involution $`\sigma` of $`R[G]` with $`\sigma x g = x g^{-1}`. The coefficient of the identity
+in $`x \cdot \sigma(x)` is the sum of the squares of the coefficients of $`x`
+({name}`MonoidAlgebra.coeff_mul_mapDomainRingEquiv_inv_one`), so it vanishes only when $`x = 0`.
 
-If `x ^ 2 = 0`, then `y = x * σ x` satisfies `y * σ y = x ^ 2 * σ x ^ 2 = 0`, so `y = 0` and then
-`x = 0`. Hence `R[G]` is reduced (`MonoidAlgebra.isReduced_of_isFormallyReal`). No finiteness of
-`G` is needed, and `G` may have torsion: for instance `ℤ[G]` is reduced for every commutative
-group `G`.
+If $`x^2 = 0`, then $`y = x \cdot \sigma(x)` satisfies
+$`y \cdot \sigma(y) = x^2 \cdot \sigma(x)^2 = 0`, so $`y = 0` and then $`x = 0`. Hence $`R[G]` is
+reduced ({forward}`MonoidAlgebra.isReduced_of_isFormallyReal`). No finiteness of $`G` is needed, and
+$`G` may have torsion: for instance $`\mathbb{Z}[G]` is reduced for every commutative group $`G`.
 
-Extending scalars from `ℚ`, which is formally real and perfect, the group algebra `R[G]` is
-reduced for every reduced `ℚ`-algebra `R` (`MonoidAlgebra.isReduced_of_algebraRat`), although
-such an `R`, for instance `ℂ`, need not be formally real.
+Extending scalars from $`\mathbb{Q}`, which is formally real and perfect, the group algebra $`R[G]`
+is reduced for every reduced $`\mathbb{Q}`-algebra $`R`
+({forward}`MonoidAlgebra.isReduced_of_algebraRat`), although such an $`R`, for instance
+$`\mathbb{C}`, need not be formally real.
 
-In prime characteristic `p` the monoid matters. For a commutative ring `R` of characteristic `p`
-and a commutative monoid `M`, the `p`-th power map of `R[M]` raises coefficients and monomials to
-the `p`-th power, so `R[M]` is reduced exactly when `R` is reduced and the `p`-th power map of `M`
-is injective (`MonoidAlgebra.isReduced_iff_isReduced_and_pow_injective`). Together with the
-characteristic-zero case this gives the criterion over a domain `R` of exponential characteristic
-`p`: the group algebra `R[G]` of a commutative group `G` is reduced exactly when `G` has no
-`p`-torsion (`MonoidAlgebra.isReduced_iff_forall_pow_eq_one_imp_eq_one`). For a field this is the
-algebraic form of the statement that the diagonalizable group with character group `G` is
-geometrically reduced exactly when `G` has no `p`-torsion.
+In prime characteristic $`p` the monoid matters. For a commutative ring $`R` of characteristic $`p`
+and a commutative monoid $`M`, the $`p`-th power map of $`R[M]` raises coefficients and monomials to
+the $`p`-th power, so $`R[M]` is reduced exactly when $`R` is reduced and the $`p`-th power map of
+$`M` is injective ({forward}`MonoidAlgebra.isReduced_iff_isReduced_and_pow_injective`). Together
+with the characteristic-zero case this gives the criterion over a domain $`R` of exponential
+characteristic $`p`: the group algebra $`R[G]` of a commutative group $`G` is reduced exactly when
+$`G` has no $`p`-torsion ({forward}`MonoidAlgebra.isReduced_iff_forall_pow_eq_one_imp_eq_one`). For
+a field this is the algebraic form of the statement that the diagonalizable group with character
+group $`G` is geometrically reduced exactly when $`G` has no $`p`-torsion.
 
-Each statement has an additive form for `AddMonoidAlgebra`.
+Each statement has an additive form for {name}`AddMonoidAlgebra`.
 
 ## References
 
-* D. S. Passman, *The Algebraic Structure of Group Rings*, Wiley, 1977: the trace-form argument
+* D. S. Passman, _The Algebraic Structure of Group Rings_, Wiley, 1977: the trace-form argument
   for semiprimeness of group algebras in characteristic zero.
-* J. S. Milne, *Algebraic Groups* (2017), Remark 12.5: the criterion in terms of `p`-torsion.
+* J. S. Milne, _Algebraic Groups_ (2017), Remark 12.5: the criterion in terms of $`p`-torsion.
 -/
 
 public section
@@ -100,7 +104,7 @@ section AlgebraRat
 
 variable {R G : Type*} [CommRing R] [Algebra ℚ R] [IsReduced R] [CommGroup G]
 
-/-- The group algebra of a commutative group over a reduced `ℚ`-algebra is reduced. -/
+/-- The group algebra of a commutative group over a reduced $`\mathbb{Q}`-algebra is reduced. -/
 @[to_additive (dont_translate := R)
 /-- The group algebra of a commutative additive group over a reduced `ℚ`-algebra is reduced. -/]
 instance isReduced_of_algebraRat : IsReduced (MonoidAlgebra R G) :=
@@ -115,11 +119,11 @@ section CharP
 
 variable {R M : Type*} [CommRing R] [CommMonoid M] (p : ℕ)
 
-/-- **A commutative monoid algebra in prime characteristic `p` is reduced exactly when its
-coefficient ring is reduced and the `p`-th power map of the monoid is injective.** -/
+/-- *A commutative monoid algebra in prime characteristic {lean}`p` is reduced exactly when its
+coefficient ring is reduced and the {lean}`p`-th power map of the monoid is injective.* -/
 @[to_additive (dont_translate := R)
-/-- **A commutative additive monoid algebra in prime characteristic `p` is reduced exactly when
-its coefficient ring is reduced and multiplication by `p` on the monoid is injective.** -/]
+/-- *A commutative additive monoid algebra in prime characteristic `p` is reduced exactly when
+its coefficient ring is reduced and multiplication by `p` on the monoid is injective.* -/]
 theorem isReduced_iff_isReduced_and_pow_injective [Fact p.Prime] [CharP R p] :
     IsReduced (MonoidAlgebra R M) ↔ IsReduced R ∧ Function.Injective fun m : M ↦ m ^ p := by
   have hp : p.Prime := Fact.out
@@ -141,12 +145,12 @@ section ExpChar
 
 variable (R : Type*) [CommRing R] (G : Type*) [CommGroup G] (p : ℕ)
 
-/-- **The group algebra of a commutative group over a domain of exponential characteristic `p`
-is reduced exactly when the group has no `p`-torsion.** In characteristic zero, where `p = 1`,
+/-- *The group algebra of a commutative group over a domain of exponential characteristic {lean}`p`
+is reduced exactly when the group has no {lean}`p`-torsion.* In characteristic zero, where $`p = 1`,
 the condition is empty and every such group algebra is reduced. -/
 @[to_additive (dont_translate := R)
-/-- **The group algebra of a commutative additive group over a domain of exponential
-characteristic `p` is reduced exactly when the group has no `p`-torsion.** In characteristic
+/-- *The group algebra of a commutative additive group over a domain of exponential
+characteristic `p` is reduced exactly when the group has no `p`-torsion.* In characteristic
 zero, where `p = 1`, the condition is empty and every such group algebra is reduced. -/]
 theorem isReduced_iff_forall_pow_eq_one_imp_eq_one [IsDomain R] [ExpChar R p] :
     IsReduced (MonoidAlgebra R G) ↔ ∀ g : G, g ^ p = 1 → g = 1 := by

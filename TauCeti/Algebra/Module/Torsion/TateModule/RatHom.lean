@@ -10,42 +10,53 @@ public import TauCeti.Algebra.Module.Torsion.TateModule
 import TauCeti.Algebra.Group.Hom.CompatibleRoots
 import TauCeti.Data.Nat.Prime.Basic
 import TauCeti.GroupTheory.Divisible.Rat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Homomorphisms from `ℚ` vanishing at `1` and the Tate modules at all primes
+# Homomorphisms from $`\mathbb{Q}` vanishing at $`1` and the Tate modules at all primes
 
-For an abelian group `A`, a homomorphism `χ : ℚ →+ A` with `χ 1 = 0` is a homomorphism
-`ℚ/ℤ →+ A`. For a natural number `ℓ`, its values `χ (1 / ℓ ^ k)` form a point of the `ℓ`-adic
-Tate module `TauCeti.TateModule ℓ A = lim_k A[ℓ ^ k]`. Over all primes `ℓ` these points determine
-`χ`, and every family of points comes from some `χ`: the group of such `χ` is the product over all
-primes `ℓ` of the Tate modules `T_ℓ A`. For `A` the units of a ring, this identifies the Tate
-module `Hom(ℚ/ℤ, Rˣ)` of the multiplicative group with the product of its `ℓ`-adic Tate modules
-`T_ℓ(Rˣ) = lim_k μ_{ℓ ^ k}(R)`.
+For an abelian group $`A`, a homomorphism $`\chi : \mathbb{Q} \to A` with $`\chi 1 = 0` is a
+homomorphism $`\mathbb{Q}/\mathbb{Z} \to A`. For a natural number $`\mathcal{l}`, its values
+$`\chi (1 / \mathcal{l}^k)` form a point of the $`\mathcal{l}`-adic Tate module
+$`\operatorname{TateModule}(\mathcal{l}, A) = \lim_k A[\mathcal{l}^k]` ({name}`TauCeti.TateModule`).
+Over all primes $`\mathcal{l}` these points determine $`\chi`, and every family of points comes from
+some $`\chi`: the group of such $`\chi` is the product over all primes $`\mathcal{l}` of the Tate
+modules $`T_{\mathcal{l}} A`. For $`A` the units of a ring, this identifies the Tate module
+$`\operatorname{Hom}(\mathbb{Q}/\mathbb{Z}, R^x)` of the multiplicative group with the product of
+its $`\mathcal{l}`-adic Tate modules $`T_{\mathcal{l}}(R^x) = \lim_k \mu_{\mathcal{l}^k}(R)`.
 
-The inverse sends a family `(x_ℓ)_ℓ` to the homomorphism given at `1 / n` by the sum, over the
-primes `ℓ` dividing `n`, of `u⁻¹ • x_{ℓ, v}`, where `n = ℓ ^ v * u` with `u` prime to `ℓ` and `u⁻¹`
-is the inverse of `u` in `ℤ_[ℓ]`.
+The inverse sends a family $`(x_{\mathcal{l}})_{\mathcal{l}}` to the homomorphism given at $`1 / n`
+by the sum, over the primes $`\mathcal{l}` dividing $`n`, of $`u^{-1} \cdot x_{\mathcal{l}, v}`,
+where $`n = \mathcal{l}^v \cdot u` with $`u` prime to $`\mathcal{l}` and $`u^{-1}` is the inverse of
+$`u` in $`\mathbb{Z}_{\mathcal{l}}`.
 
 ## Main definitions
 
-* `TauCeti.TateModule.ofRatKer ℓ`: the homomorphism `χ ↦ (χ (1 / ℓ ^ k))_k` from the
-  homomorphisms `ℚ →+ A` vanishing at `1` to `TauCeti.TateModule ℓ A`.
-* `TauCeti.ratKerEquivPiTateModule A`: the group of homomorphisms `ℚ →+ A` vanishing at `1` is
-  isomorphic to the product of the Tate modules `TauCeti.TateModule ℓ A` over all primes `ℓ`,
-  through `χ ↦ (ℓ ↦ TauCeti.TateModule.ofRatKer ℓ χ)`.
+* $`\operatorname{ofRatKer}(\mathcal{l})` ({forward}`TauCeti.TateModule.ofRatKer`): the homomorphism
+  $`\chi \mapsto (\chi (1 / \mathcal{l}^k))_k` from the homomorphisms $`\mathbb{Q} \to A` vanishing
+  at $`1` to $`\operatorname{TateModule}(\mathcal{l}, A)` ({name}`TauCeti.TateModule`).
+* {forward}`TauCeti.ratKerEquivPiTateModule` $`A`: the group of homomorphisms $`\mathbb{Q} \to A`
+  vanishing at $`1` is isomorphic to the product of the Tate modules
+  $`\operatorname{TateModule}(\mathcal{l}, A)` ({name}`TauCeti.TateModule`) over all primes
+  $`\mathcal{l}`, through
+  $`\chi \mapsto (\mathcal{l} \mapsto \operatorname{ofRatKer}(\mathcal{l}, \chi))` (with
+  {forward}`TauCeti.TateModule.ofRatKer`).
 
 ## Main results
 
-* `TauCeti.TateModule.coe_proj_ofRatKer`: the `k`-th component of `ofRatKer ℓ χ` is
-  `χ (1 / ℓ ^ k)`.
-* `TauCeti.TateModule.map_ofRatKer`: `ofRatKer` is natural in `A`.
-* `TauCeti.ratKerEquivPiTateModule_apply`,
-  `TauCeti.ratKerEquivPiTateModule_symm_apply_inv_pow`: the isomorphism and its inverse on the
-  values `χ (1 / ℓ ^ k)`.
+* {forward}`TauCeti.TateModule.coe_proj_ofRatKer`: the $`k`-th component of
+  $`\operatorname{ofRatKer}(\mathcal{l}, \chi)` is $`\chi (1 / \mathcal{l}^k)`.
+* {forward}`TauCeti.TateModule.map_ofRatKer`:
+  {forward (full := TauCeti.TateModule.ofRatKer)}`ofRatKer` is natural in $`A`.
+* {forward}`TauCeti.ratKerEquivPiTateModule_apply`,
+  {forward}`TauCeti.ratKerEquivPiTateModule_symm_apply_inv_pow`: the isomorphism and its inverse on
+  the values $`\chi (1 / \mathcal{l}^k)`.
 
 ## References
 
-* J. S. Milne, *Étale Cohomology*, Princeton University Press (1980), the Tate module of the
+* J. S. Milne, _Étale Cohomology_, Princeton University Press (1980), the Tate module of the
   multiplicative group.
 -/
 
@@ -61,8 +72,8 @@ namespace TateModule
 
 variable (ℓ : ℕ)
 
-/-- The point `(χ (1 / ℓ ^ k))_k` of the `ℓ`-adic Tate module of `A` attached to a homomorphism
-`χ : ℚ →+ A` with `χ 1 = 0`. -/
+/-- The point $`(\chi (1 / \mathcal{l}^k))_k` of the {lean}`ℓ`-adic Tate module of {lean}`A`
+attached to a homomorphism $`\chi : \mathbb{Q} \to A` with $`\chi 1 = 0`. -/
 def ofRatKer : (AddMonoidHom.eval (1 : ℚ) : (ℚ →+ A) →+ A).ker →+ TateModule ℓ A :=
   lift (fun k ↦ ((AddMonoidHom.eval ((ℓ ^ k : ℕ) : ℚ)⁻¹).comp
       (AddMonoidHom.eval (1 : ℚ) : (ℚ →+ A) →+ A).ker.subtype).codRestrict _
@@ -73,16 +84,16 @@ def ofRatKer : (AddMonoidHom.eval (1 : ℚ) : (ℚ →+ A) →+ A).ker →+ Tate
 
 variable {ℓ}
 
-/-- The `k`-th component of `ofRatKer ℓ χ` is `χ (1 / ℓ ^ k)`. -/
+/-- The {lean}`k`-th component of {lean}`ofRatKer ℓ χ` is $`\chi (1 / \mathcal{l}^k)`. -/
 @[simp]
 theorem coe_proj_ofRatKer (χ : (AddMonoidHom.eval (1 : ℚ) : (ℚ →+ A) →+ A).ker) (k : ℕ) :
     (proj k (ofRatKer ℓ χ) : A) = χ.val ((ℓ : ℚ) ^ k)⁻¹ := by
   rw [ofRatKer, ← AddMonoidHom.comp_apply, proj_lift]
   simp
 
-/-- `ofRatKer` is natural: if `ψ = f ∘ χ` for an additive map `f : A →+ B`, then the point of the
-Tate module of `B` attached to `ψ` is the image under `TateModule.map f` of the point attached to
-`χ`. -/
+/-- {name}`ofRatKer` is natural: if $`\psi = f \circ \chi` for an additive map {lean}`f : A →+ B`,
+then the point of the Tate module of {lean}`B` attached to {lean}`ψ` is the image under
+{lean}`TateModule.map f` of the point attached to {lean}`χ`. -/
 theorem map_ofRatKer {B : Type*} [AddCommGroup B] (f : A →+ B)
     {χ : (AddMonoidHom.eval (1 : ℚ) : (ℚ →+ A) →+ A).ker}
     {ψ : (AddMonoidHom.eval (1 : ℚ) : (ℚ →+ B) →+ B).ker} (h : ∀ q, ψ.val q = f (χ.val q)) :
@@ -92,8 +103,9 @@ theorem map_ofRatKer {B : Type*} [AddCommGroup B] (f : A →+ B)
 
 variable {p : Nat.Primes}
 
-/-- The `p`-part of the value at `1 / n` of the homomorphism attached to `x ∈ T_p A`: writing
-`n = p ^ v * u` with `u` prime to `p`, it is `u⁻¹ • x_v`, with `u⁻¹ ∈ ℤ_[p]`. -/
+/-- The {lean}`p`-part of the value at $`1 / n` of the homomorphism attached to $`x \in T_p A`:
+writing $`n = p^v \cdot u` with $`u` prime to {lean}`p`, it is $`u^{-1} \cdot x_v`, with
+$`u^{-1} \in \mathbb{Z}_p`. -/
 private def ratKerComponent (x : TateModule p A) (n : ℕ) : A :=
   proj (n.factorization p) (Ring.inverse ((ordCompl[p] n : ℕ) : ℤ_[p]) • x)
 
@@ -106,7 +118,7 @@ private theorem ratKerComponent_pow (x : TateModule p A) (k : ℕ) :
   rw [ratKerComponent, Nat.ordCompl_self_pow p.prop, Nat.factorization_pow_self p.prop,
     Nat.cast_one, Ring.inverse_one, one_smul]
 
-/-- The `p`-parts are compatible: `m • c (m * n) = c n`. -/
+/-- The {lean}`p`-parts are compatible: $`m \cdot c(m \cdot n) = c(n)`. -/
 private theorem nsmul_ratKerComponent (x : TateModule p A) {m : ℕ} (hm : m ≠ 0) (n : ℕ) :
     m • ratKerComponent x (m * n) = ratKerComponent x n := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -137,7 +149,7 @@ private theorem nsmul_ratKerComponent (x : TateModule p A) {m : ℕ} (hm : m ≠
     _ = ratKerComponent x n := by
         rw [ratKerComponent, ← hcancel, Nat.cast_smul_eq_nsmul, map_nsmul, AddSubgroup.coe_nsmul]
 
-/-- The primes dividing `n`, as a finite set of `Nat.Primes`. -/
+/-- The primes dividing {lean}`n`, as a finite set of {name}`Nat.Primes`. -/
 private def primesDvd (n : ℕ) : Finset Nat.Primes :=
   n.primeFactors.subtype Nat.Prime
 
@@ -146,8 +158,9 @@ private theorem mem_primesDvd {n : ℕ} (hn : n ≠ 0) {ℓ : Nat.Primes} :
   unfold primesDvd
   exact Finset.mem_subtype.trans (by simp [Nat.mem_primeFactors, ℓ.prop, hn])
 
-/-- The value at `1 / n` of the homomorphism attached to a family `x` of points of the Tate
-modules at all primes: the sum of the `ℓ`-parts over the primes `ℓ` dividing `n`. -/
+/-- The value at $`1 / n` of the homomorphism attached to a family {lean}`x` of points of the Tate
+modules at all primes: the sum of the $`\mathcal{l}`-parts over the primes $`\mathcal{l}` dividing
+{lean}`n`. -/
 private def ratKerRoot (x : ∀ ℓ : Nat.Primes, TateModule ℓ A) (n : ℕ) : A :=
   ∑ ℓ ∈ primesDvd n, ratKerComponent (x ℓ) n
 
@@ -167,8 +180,8 @@ private theorem ratKerRoot_compat (x : ∀ ℓ : Nat.Primes, TateModule ℓ A) (
       Multiplicative.ofAdd (ratKerRoot x n) := by
   rw [← ofAdd_nsmul, PNat.mul_coe, nsmul_ratKerRoot x m.ne_zero]
 
-/-- The homomorphism `ℚ →+ A` attached to a family of points of the Tate modules at all
-primes, built from the compatible values `ratKerRoot x n` at `1 / n`. -/
+/-- The homomorphism {lean}`ℚ →+ A` attached to a family of points of the Tate modules at all
+primes, built from the compatible values $`\operatorname{ratKerRoot}(x, n)` at $`1 / n`. -/
 private def ratKerHom (x : ∀ ℓ : Nat.Primes, TateModule ℓ A) : ℚ →+ A :=
   (AddMonoidHom.toMultiplicative (α := ℚ) (β := A)).symm (ratHomOfCompatibleRoots
     (fun n ↦ Multiplicative.ofAdd (ratKerRoot x n)) (ratKerRoot_compat x))
@@ -191,7 +204,7 @@ private theorem ratKerRoot_pow (x : ∀ ℓ : Nat.Primes, TateModule ℓ A) (ℓ
   · exact ratKerComponent_eq_zero _ (by simpa using ℓ.prop.not_dvd_one)
   · exact absurd ((mem_primesDvd hn).mpr (dvd_pow_self _ (Nat.succ_ne_zero k))) hℓ
 
-/-- The homomorphism `ℚ →+ A`, vanishing at `1`, attached to a family of points of the Tate
+/-- The homomorphism {lean}`ℚ →+ A`, vanishing at $`1`, attached to a family of points of the Tate
 modules at all primes. -/
 private def ratKerOfPi (x : ∀ ℓ : Nat.Primes, TateModule ℓ A) :
     (AddMonoidHom.eval (1 : ℚ) : (ℚ →+ A) →+ A).ker :=
@@ -213,8 +226,8 @@ private theorem ratKerOfPi_apply_inv_pow (x : ∀ ℓ : Nat.Primes, TateModule �
   rw [PNat.mk_coe, Nat.cast_pow] at h
   exact h
 
-/-- A homomorphism `χ : ℚ →+ A` with `χ 1 = 0` vanishing at every `1 / ℓ ^ k`, `ℓ` prime, is
-zero. -/
+/-- A homomorphism {lean}`χ : ℚ →+ A` with $`\chi 1 = 0` vanishing at every $`1 / \mathcal{l}^k`,
+$`\mathcal{l}` prime, is zero. -/
 private theorem eq_zero_of_forall_ofRatKer_eq_zero
     (χ : (AddMonoidHom.eval (1 : ℚ) : (ℚ →+ A) →+ A).ker)
     (h : ∀ ℓ : Nat.Primes, ofRatKer ℓ χ = 0) : χ = 0 := by
@@ -248,9 +261,11 @@ end TateModule
 open TateModule
 
 variable (A) in
-/-- **The Tate module `Hom(ℚ/ℤ, A)` is the product of the `ℓ`-adic Tate modules.** The group of
-homomorphisms `χ : ℚ →+ A` with `χ 1 = 0` is isomorphic to the product over all primes `ℓ` of
-the Tate modules `T_ℓ A = lim_k A[ℓ ^ k]`, through `χ ↦ (ℓ ↦ (χ (1 / ℓ ^ k))_k)`. -/
+/-- *The Tate module $`\operatorname{Hom}(\mathbb{Q}/\mathbb{Z}, A)` is the product of the
+$`\mathcal{l}`-adic Tate modules.* The group of homomorphisms $`\chi : \mathbb{Q} \to A` with
+$`\chi 1 = 0` is isomorphic to the product over all primes $`\mathcal{l}` of the Tate modules
+$`T_{\mathcal{l}} A = \lim_k A[\mathcal{l}^k]`, through
+$`\chi \mapsto (\mathcal{l} \mapsto (\chi (1 / \mathcal{l}^k))_k)`. -/
 def ratKerEquivPiTateModule :
     (AddMonoidHom.eval (1 : ℚ) : (ℚ →+ A) →+ A).ker ≃+ ∀ ℓ : Nat.Primes, TateModule ℓ A :=
   AddEquiv.ofBijective (AddMonoidHom.pi fun ℓ : Nat.Primes ↦ ofRatKer ℓ)
@@ -259,16 +274,16 @@ def ratKerEquivPiTateModule :
       fun x ↦ ⟨ratKerOfPi x, funext fun ℓ ↦ ext fun k ↦ Subtype.ext <| by
         simp [ratKerOfPi_apply_inv_pow]⟩⟩
 
-/-- The component at `ℓ` of `ratKerEquivPiTateModule A χ` is `ofRatKer ℓ χ`, the point
-`(χ (1 / ℓ ^ k))_k`. -/
+/-- The component at {lean}`ℓ` of {lean}`ratKerEquivPiTateModule A χ` is {lean}`ofRatKer ℓ χ`, the
+point $`(\chi (1 / \mathcal{l}^k))_k`. -/
 @[simp]
 theorem ratKerEquivPiTateModule_apply (χ : (AddMonoidHom.eval (1 : ℚ) : (ℚ →+ A) →+ A).ker)
     (ℓ : Nat.Primes) : ratKerEquivPiTateModule A χ ℓ = ofRatKer ℓ χ := by
   rw [ratKerEquivPiTateModule]
   exact congrFun (AddEquiv.ofBijective_apply _ _ χ) ℓ
 
-/-- The homomorphism attached to a family `x` of points of the Tate modules sends `1 / ℓ ^ k` to
-the `k`-th component of `x ℓ`. -/
+/-- The homomorphism attached to a family {lean}`x` of points of the Tate modules sends
+$`1 / \mathcal{l}^k` to the {lean}`k`-th component of {lean}`x ℓ`. -/
 @[simp]
 theorem ratKerEquivPiTateModule_symm_apply_inv_pow (x : ∀ ℓ : Nat.Primes, TateModule ℓ A)
     (ℓ : Nat.Primes) (k : ℕ) :

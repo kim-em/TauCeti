@@ -7,15 +7,18 @@ module
 
 public import TauCeti.Algebra.Module.Injective.Envelope.Existence
 public import TauCeti.RingTheory.KrullSchmidt.Indecomposable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Envelopes inside indecomposable injective modules
 
-Any nonzero injective module embedded in an indecomposable module fills the target.
-Any nonzero submodule of an indecomposable injective module is essential
-(`TauCeti.IsIndecomposableModule.isEssential_of_ne_bot`). Hence every embedding of a nonzero
-module into an indecomposable injective module is an injective envelope
-(`TauCeti.IsIndecomposableModule.isInjectiveEnvelope_of_injective`).
+Any nonzero injective module embedded in an indecomposable module fills the target. Any nonzero
+submodule of an indecomposable injective module is essential
+({forward}`TauCeti.IsIndecomposableModule.isEssential_of_ne_bot`). Hence every embedding of a
+nonzero module into an indecomposable injective module is an injective envelope
+({forward}`TauCeti.IsIndecomposableModule.isInjectiveEnvelope_of_injective`).
 -/
 
 public section

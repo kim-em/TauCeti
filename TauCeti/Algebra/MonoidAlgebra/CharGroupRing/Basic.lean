@@ -10,61 +10,71 @@ public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 public import Mathlib.RingTheory.IntegralDomain
 public import TauCeti.Algebra.MonoidAlgebra.CharEval.Basic
 import TauCeti.Algebra.Algebra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Character group rings
 
-Let `O` be a commutative ring and `G` a commutative group. Collecting character evaluations
-`MonoidHom.charEval` (`TauCeti.Algebra.MonoidAlgebra.CharEval.Basic`) at a set `Ψ` of characters
-`G →* Oˣ` gives the joint evaluation `O[G] → ∏_{ψ ∈ Ψ} O`, whose image is the *character group
-ring* `R_Ψ`: an `O`-subalgebra of the product, and a quotient of `O[G]` by the intersection of the
-kernels of the evaluations at the members of `Ψ`.
+Let $`O` be a commutative ring and $`G` a commutative group. Collecting character evaluations
+{name}`MonoidHom.charEval` ({module}`TauCeti.Algebra.MonoidAlgebra.CharEval.Basic`) at a set $`\Psi`
+of characters (monoid homomorphisms from $`G` to $`O^\times`) gives the joint evaluation
+$`O[G] \to \prod_{\psi \in \Psi} O`, whose image is the *character group ring* $`R_{\Psi}`: an
+$`O`-subalgebra of the product, and a quotient of $`O[G]` by the intersection of the kernels of the
+evaluations at the members of $`\Psi`.
 
-Character group rings are the coefficient orders of the integral Brumer–Stark arguments of
-Dasgupta and Kakde: they interpolate between `O` (`Ψ = {1}`) and, for `G` finite and `O` a
-domain with enough roots of unity, `O[G]` itself (`Ψ` all characters). Under the same
-hypotheses, the quotient `O[G] / N_I O[G]` by the norm element `N_I` of a subgroup `I` is the
-character group ring of the set of characters that are nontrivial on `I` (Dasgupta–Kakde,
-Lemma 2.2; proved in `TauCeti.Algebra.MonoidAlgebra.CharGroupRing.Norm`). Character group rings are
-in general proper suborders of the product `∏_{ψ ∈ Ψ} O`.
+Character group rings are the coefficient orders of the integral Brumer–Stark arguments of Dasgupta
+and Kakde: they interpolate between $`O` ($`\Psi = \{1\}`) and, for $`G` finite and $`O` a domain
+with enough roots of unity, $`O[G]` itself ($`\Psi` all characters). Under the same hypotheses, the
+quotient $`O[G] / N_I O[G]` by the norm element $`N_I` of a subgroup $`I` is the character group
+ring of the set of characters that are nontrivial on $`I` (Dasgupta–Kakde, Lemma 2.2; proved in
+{module -checked}`TauCeti.Algebra.MonoidAlgebra.CharGroupRing.Norm`). Character group rings are in
+general proper suborders of the product $`\prod_{\psi \in \Psi} O`.
 
-The main theorem is that the joint evaluation at all characters is injective when `G` is finite
-and `O` is a domain with enough roots of unity (`Set.jointEval_injective`), so that the
-character group ring of the set of all characters is `O[G]` itself.
+The main theorem is that the joint evaluation at all characters is injective when $`G` is finite
+and $`O` is a domain with enough roots of unity ({forward}`Set.jointEval_injective`), so that the
+character group ring of the set of all characters is $`O[G]` itself.
 
 ## Main definitions
 
-* `Set.jointEval`: the joint evaluation `O[G] →ₐ[O] (Ψ → O)` at a set of characters.
-* `Set.charGroupRing`: the character group ring `R_Ψ`, the range of `Ψ.jointEval`.
-* `Set.charGroupRing.proj`: the canonical surjection `α_Ψ : O[G] →ₐ[O] R_Ψ` onto the character
-  group ring.
-* `Set.charGroupRing.restrictAlgHom`: the canonical surjective transition homomorphism
-  `R_Ψ →ₐ[O] R_{Ψ'}` for `Ψ' ⊆ Ψ`.
-* `Set.charGroupRing.evalAlgHom`: coordinate evaluation `R_Ψ →ₐ[O] O` at `ψ ∈ Ψ`.
-* `Set.charGroupRing.singletonAlgEquiv`: the canonical isomorphism `R_{{ψ}} ≃ₐ[O] O`.
+* {forward}`Set.jointEval`: the joint evaluation $`O[G] \to (\Psi \to O)`, an $`O`-algebra
+  homomorphism, at a set of characters.
+* {forward}`Set.charGroupRing`: the character group ring $`R_{\Psi}`, the range of
+  {forward_lean}`Set.jointEval Ψ`.
+* {forward}`Set.charGroupRing.proj`: the canonical surjection $`\alpha_{\Psi} : O[G] \to R_{\Psi}`
+  (an $`O`-algebra homomorphism) onto the character group ring.
+* {forward}`Set.charGroupRing.restrictAlgHom`: the canonical surjective transition homomorphism
+  $`R_{\Psi} \to R_{\Psi'}` of $`O`-algebras for $`\Psi' \subseteq \Psi`.
+* {forward}`Set.charGroupRing.evalAlgHom`: coordinate evaluation $`R_{\Psi} \to O` of $`O`-algebras
+  at $`\psi \in \Psi`.
+* {forward}`Set.charGroupRing.singletonAlgEquiv`: the canonical isomorphism
+  $`R_{\{\psi\}} \simeq_{O\text{-alg}} O`.
 
 ## Main results
 
-* `TauCeti.eq_of_forall_charEval_eq` and `Set.jointEval_injective`: for `G` finite and `O` a
-  domain with enough roots of unity, an element of `O[G]` is determined by its values at all
-  characters.
-* `Set.charGroupRing.proj_eq_proj_iff` and `Set.charGroupRing.ker_proj`: the kernel of `α_Ψ`.
+* {forward}`TauCeti.eq_of_forall_charEval_eq` and {forward}`Set.jointEval_injective`: for $`G`
+  finite and $`O` a domain with enough roots of unity, an element of $`O[G]` is determined by its
+  values at all characters.
+* {forward}`Set.charGroupRing.proj_eq_proj_iff` and {forward}`Set.charGroupRing.ker_proj`: the
+  kernel of $`\alpha_{\Psi}`.
 
 ## Implementation notes
 
 Injectivity of the joint evaluation is not proved by inverting the character table, which would
-first require showing that the order of `G` is nonzero in `O`. Instead, the functions
-`ψ ↦ ψ(g)` are pairwise distinct characters of the character group, hence linearly independent
-by Artin's theorem `linearIndependent_monoidHom`, and the joint evaluation sends the standard
-basis of `O[G]` to them.
+first require showing that the order of $`G` is nonzero in $`O`. Instead, the functions
+$`\psi \mapsto \psi(g)` are pairwise distinct characters of the character group, hence linearly
+independent by Artin's theorem {name}`linearIndependent_monoidHom`, and the joint evaluation sends
+the standard basis of $`O[G]` to them.
 
-Declarations whose first explicit argument is a set of characters live in the `Set` namespace, so
-that `Ψ.jointEval` and `Ψ.charGroupRing` elaborate by dot notation.
+Declarations whose first explicit argument is a set of characters live in the {name}`Set` namespace,
+so that {forward}`Set.jointEval` of Ψ and {forward}`Set.charGroupRing` of Ψ elaborate by dot
+notation.
 
 ## References
 
-* S. Dasgupta, M. Kakde, *On the Brumer–Stark conjecture*, Ann. of Math. 197 (2023), §2.2.
-* E. Artin, *Galois Theory*, Theorem 12, for the linear independence of characters.
+* S. Dasgupta, M. Kakde, _On the Brumer–Stark conjecture_, Ann. of Math. 197 (2023), §2.2.
+* E. Artin, _Galois Theory_, Theorem 12, for the linear independence of characters.
 -/
 
 public section
@@ -75,22 +85,22 @@ variable {O G : Type*} [CommSemiring O] [CommGroup G]
 
 namespace Set
 
-/-- The joint evaluation `ev_Ψ : O[G] → ∏_{ψ ∈ Ψ} O`, `x ↦ (ψ(x))_{ψ ∈ Ψ}`, at a set `Ψ` of
-characters of `G`. -/
+/-- The joint evaluation $`ev_{\Psi} : O[G] \to \prod_{\psi \in \Psi} O`,
+$`x \mapsto (\psi(x))_{\psi \in \Psi}`, at a set {lean}`Ψ` of characters of {lean}`G`. -/
 noncomputable def jointEval (Ψ : Set (G →* Oˣ)) : MonoidAlgebra O G →ₐ[O] (Ψ → O) :=
   AlgHom.pi fun ψ ↦ ψ.val.charEval
 
-/-- The `ψ`-coordinate of the joint evaluation is the evaluation at `ψ`. -/
+/-- The {lean}`ψ`-coordinate of the joint evaluation is the evaluation at {lean}`ψ`. -/
 @[simp]
 theorem jointEval_apply (Ψ : Set (G →* Oˣ)) (x : MonoidAlgebra O G) (ψ : Ψ) :
     jointEval Ψ x ψ = ψ.val.charEval x :=
   (rfl)
 
-/-- The *character group ring* `R_Ψ` of a set `Ψ` of characters of `G`: the image of the joint
-evaluation `O[G] → ∏_{ψ ∈ Ψ} O`, an `O`-subalgebra of the product. When `O` is a commutative
-ring, it is equivalently the quotient of `O[G]` by the intersection of the kernels of the
-evaluations at the members of `Ψ` (`Set.charGroupRing.ker_proj`). It is in general a proper
-suborder of the product. -/
+/-- The _character group ring_ $`R_{\Psi}` of a set {lean}`Ψ` of characters of {lean}`G`: the image
+of the joint evaluation $`O[G] \to \prod_{\psi \in \Psi} O`, an {lean}`O`-subalgebra of the product.
+When {lean}`O` is a commutative ring, it is equivalently the quotient of $`O[G]` by the intersection
+of the kernels of the evaluations at the members of {lean}`Ψ`
+({forward}`Set.charGroupRing.ker_proj`). It is in general a proper suborder of the product. -/
 noncomputable def charGroupRing (Ψ : Set (G →* Oˣ)) : Subalgebra O (Ψ → O) :=
   (jointEval Ψ).range
 
@@ -102,30 +112,31 @@ namespace charGroupRing
 
 variable {Ψ : Set (G →* Oˣ)}
 
-/-- A function on `Ψ` lies in the character group ring exactly when it is the family of values
-of some element of `O[G]` at the members of `Ψ`. -/
+/-- A function on {lean}`Ψ` lies in the character group ring exactly when it is the family of values
+of some element of $`O[G]` at the members of {lean}`Ψ`. -/
 theorem mem_iff {y : Ψ → O} :
     y ∈ charGroupRing Ψ ↔ ∃ x : MonoidAlgebra O G, ∀ ψ : Ψ, ψ.val.charEval x = y ψ := by
   simp [charGroupRing, funext_iff]
 
-/-- Two elements of the character group ring are equal when all their `ψ`-coordinates are. -/
+/-- Two elements of the character group ring are equal when all their $`\psi`-coordinates are. -/
 @[ext]
 theorem ext {y z : charGroupRing Ψ} (h : ∀ ψ : Ψ, (y : Ψ → O) ψ = (z : Ψ → O) ψ) : y = z :=
   Subtype.ext (funext h)
 
 variable (Ψ) in
-/-- The canonical surjection `α_Ψ : O[G] →ₐ[O] R_Ψ` onto the character group ring. -/
+/-- The canonical surjection $`\alpha_{\Psi} : O[G] \to R_{\Psi}` (an $`O`-algebra homomorphism)
+onto the character group ring. -/
 noncomputable def proj : MonoidAlgebra O G →ₐ[O] charGroupRing Ψ :=
   (jointEval Ψ).rangeRestrict
 
-/-- The `ψ`-coordinate of `α_Ψ(x)` is `ψ(x)`. -/
+/-- The {lean}`ψ`-coordinate of $`\alpha_{\Psi}(x)` is $`\psi(x)`. -/
 @[simp]
 theorem coe_proj_apply (x : MonoidAlgebra O G) (ψ : Ψ) :
     (proj Ψ x : Ψ → O) ψ = ψ.val.charEval x :=
   (rfl)
 
 variable (Ψ) in
-/-- The projection `α_Ψ` onto the character group ring is surjective. -/
+/-- The projection $`\alpha_{\Psi}` onto the character group ring is surjective. -/
 theorem proj_surjective : Function.Surjective (proj Ψ) :=
   AlgHom.rangeRestrict_surjective _
 
@@ -134,20 +145,22 @@ variable (Ψ) in
 instance [Finite G] : Module.Finite O (charGroupRing Ψ) :=
   Module.Finite.of_surjective (proj Ψ).toLinearMap (proj_surjective Ψ)
 
-/-- Two elements of `O[G]` have the same image in `R_Ψ` exactly when they have the same value at
-every member of `Ψ`. -/
+/-- Two elements of $`O[G]` have the same image in $`R_{\Psi}` exactly when they have the same value
+at every member of {lean}`Ψ`. -/
 theorem proj_eq_proj_iff {x y : MonoidAlgebra O G} :
     proj Ψ x = proj Ψ y ↔ ∀ ψ ∈ Ψ, ψ.charEval x = ψ.charEval y := by
   simp [charGroupRing.ext_iff]
 
-/-- The kernel criterion: `α_Ψ(x) = 0` exactly when `ψ(x) = 0` for every `ψ ∈ Ψ`. -/
+/-- The kernel criterion: $`\alpha_{\Psi}(x) = 0` exactly when $`\psi(x) = 0` for every
+$`\psi \in \Psi`. -/
 theorem proj_eq_zero_iff {x : MonoidAlgebra O G} :
     proj Ψ x = 0 ↔ ∀ ψ ∈ Ψ, ψ.charEval x = 0 := by
   simpa using proj_eq_proj_iff (Ψ := Ψ) (x := x) (y := 0)
 
 variable (Ψ) in
-/-- The kernel of `α_Ψ : O[G] → R_Ψ` is the intersection of the kernels of the evaluations at the
-members of `Ψ`. When `O` is a commutative ring, this gives `R_Ψ ≅ O[G] / ⋂_{ψ ∈ Ψ} ker ψ`. -/
+/-- The kernel of $`\alpha_{\Psi} : O[G] \to R_{\Psi}` is the intersection of the kernels of the
+evaluations at the members of {lean}`Ψ`. When {lean}`O` is a commutative ring, this gives
+$`R_{\Psi} \cong O[G] / \bigcap_{\psi \in \Psi} \ker \psi`. -/
 theorem ker_proj : RingHom.ker (proj Ψ : MonoidAlgebra O G →+* Ψ.charGroupRing) =
     ⨅ ψ ∈ Ψ, RingHom.ker (ψ.charEval : MonoidAlgebra O G →+* O) := by
   ext x
@@ -163,14 +176,15 @@ private theorem map_restrictAmbient_charGroupRing {Ψ' Ψ : Set (G →* Oˣ)} (h
     simp
   rw [charGroupRing_def, charGroupRing_def, ← AlgHom.range_comp, hcomp]
 
-/-- For `Ψ' ⊆ Ψ`, restricting functions from `Ψ` to `Ψ'` defines the canonical surjective
-`O`-algebra transition homomorphism `R_Ψ →ₐ[O] R_{Ψ'}` through which `α_{Ψ'}` factors. -/
+/-- For $`\Psi' \subseteq \Psi`, restricting functions from {lean}`Ψ` to {lean}`Ψ'` defines the
+canonical surjective {lean}`O`-algebra transition homomorphism $`R_{\Psi} \to R_{\Psi'}` of
+$`O`-algebras through which $`\alpha_{\Psi'}` factors. -/
 noncomputable def restrictAlgHom {Ψ' Ψ : Set (G →* Oˣ)} (h : Ψ' ⊆ Ψ) :
     Ψ.charGroupRing →ₐ[O] Ψ'.charGroupRing :=
   (Subalgebra.equivOfEq _ _ (map_restrictAmbient_charGroupRing h)).toAlgHom.comp
     ((TauCeti.AlgHom.funLeft O (fun _ ↦ O) (Set.inclusion h)).subalgebraMap Ψ.charGroupRing)
 
-/-- Coordinatewise formula for `restrictAlgHom`. -/
+/-- Coordinatewise formula for {name}`restrictAlgHom`. -/
 @[simp]
 theorem coe_restrictAlgHom_apply {Ψ' Ψ : Set (G →* Oˣ)} (h : Ψ' ⊆ Ψ)
     (y : Ψ.charGroupRing) (ψ : Ψ') :
@@ -184,7 +198,8 @@ theorem restrictAlgHom_self (h : Ψ ⊆ Ψ) :
   ext y ψ
   simp
 
-/-- Iterated restriction along `Ψ'' ⊆ Ψ' ⊆ Ψ` agrees with restriction along `Ψ'' ⊆ Ψ`. -/
+/-- Iterated restriction along $`\Psi'' \subseteq \Psi' \subseteq \Psi` agrees with restriction
+along $`\Psi'' \subseteq \Psi`. -/
 @[simp]
 theorem restrictAlgHom_restrictAlgHom {Ψ'' Ψ' Ψ : Set (G →* Oˣ)}
     (h₁ : Ψ'' ⊆ Ψ') (h₂ : Ψ' ⊆ Ψ) (y : Ψ.charGroupRing) :
@@ -192,65 +207,67 @@ theorem restrictAlgHom_restrictAlgHom {Ψ'' Ψ' Ψ : Set (G →* Oˣ)}
   ext ψ
   simp
 
-/-- Composition of transition homomorphisms `restrictAlgHom`. -/
+/-- Composition of transition homomorphisms {name}`restrictAlgHom`. -/
 @[simp]
 theorem restrictAlgHom_comp {Ψ'' Ψ' Ψ : Set (G →* Oˣ)}
     (h₁ : Ψ'' ⊆ Ψ') (h₂ : Ψ' ⊆ Ψ) :
     (restrictAlgHom h₁).comp (restrictAlgHom h₂) = restrictAlgHom (h₁.trans h₂) :=
   AlgHom.ext (restrictAlgHom_restrictAlgHom h₁ h₂)
 
-/-- `restrictAlgHom` commutes with the canonical projections `α_Ψ` and `α_{Ψ'}`. -/
+/-- {name}`restrictAlgHom` commutes with the canonical projections $`\alpha_{\Psi}` and
+$`\alpha_{\Psi'}`. -/
 @[simp]
 theorem restrictAlgHom_proj {Ψ' Ψ : Set (G →* Oˣ)} (h : Ψ' ⊆ Ψ) (x : MonoidAlgebra O G) :
     restrictAlgHom h (proj Ψ x) = proj Ψ' x := by
   ext ψ
   simp
 
-/-- Composing `restrictAlgHom` with `proj Ψ` recovers `proj Ψ'`. -/
+/-- Composing {name}`restrictAlgHom` with {lean}`proj Ψ` recovers {lean}`proj Ψ'`. -/
 @[simp]
 theorem restrictAlgHom_comp_proj {Ψ' Ψ : Set (G →* Oˣ)} (h : Ψ' ⊆ Ψ) :
     (restrictAlgHom h).comp (proj Ψ) = proj Ψ' :=
   AlgHom.ext (restrictAlgHom_proj h)
 
-/-- `restrictAlgHom` is surjective whenever `Ψ' ⊆ Ψ`. -/
+/-- {name}`restrictAlgHom` is surjective whenever $`\Psi' \subseteq \Psi`. -/
 theorem restrictAlgHom_surjective {Ψ' Ψ : Set (G →* Oˣ)} (h : Ψ' ⊆ Ψ) :
     Function.Surjective (restrictAlgHom h) :=
   (Subalgebra.equivOfEq _ _ (map_restrictAmbient_charGroupRing h)).surjective.comp
     ((TauCeti.AlgHom.funLeft O (fun _ ↦ O) (Set.inclusion h)).subalgebraMap_surjective
       Ψ.charGroupRing)
 
-/-- Evaluation of `R_Ψ` at a member `ψ ∈ Ψ`: the surjective `O`-algebra homomorphism `R_Ψ →ₐ[O] O`
-projecting onto the `ψ`-coordinate. -/
+/-- Evaluation of $`R_{\Psi}` at a member $`\psi \in \Psi`: the surjective {lean}`O`-algebra
+homomorphism $`R_{\Psi} \to O` of $`O`-algebras projecting onto the {lean}`ψ`-coordinate. -/
 noncomputable def evalAlgHom {ψ : G →* Oˣ} (hψ : ψ ∈ Ψ) : Ψ.charGroupRing →ₐ[O] O :=
   (Pi.evalAlgHom O (fun _ : Ψ ↦ O) ⟨ψ, hψ⟩).comp Ψ.charGroupRing.val
 
-/-- `evalAlgHom` reads off the `ψ`-coordinate in `Ψ → O`. -/
+/-- {name}`evalAlgHom` reads off the {lean}`ψ`-coordinate in $`\Psi \to O`. -/
 @[simp]
 theorem evalAlgHom_apply {ψ : G →* Oˣ} (hψ : ψ ∈ Ψ) (y : Ψ.charGroupRing) :
     evalAlgHom hψ y = (y : Ψ → O) ⟨ψ, hψ⟩ := by
   simp [evalAlgHom]
 
-/-- Composing `evalAlgHom` with `proj Ψ` gives `ψ.charEval`. -/
+/-- Composing {name}`evalAlgHom` with {lean}`proj Ψ` gives {lean}`ψ.charEval`. -/
 @[simp]
 theorem evalAlgHom_comp_proj {ψ : G →* Oˣ} (hψ : ψ ∈ Ψ) :
     (evalAlgHom hψ).comp (proj Ψ) = ψ.charEval :=
   AlgHom.ext fun x ↦ by simp
 
-/-- Composing `evalAlgHom` on `R_{Ψ'}` with `restrictAlgHom` recovers `evalAlgHom` on `R_Ψ`. -/
+/-- Composing {name}`evalAlgHom` on $`R_{\Psi'}` with {name}`restrictAlgHom` recovers
+{name}`evalAlgHom` on $`R_{\Psi}`. -/
 @[simp]
 theorem evalAlgHom_comp_restrictAlgHom {Ψ' Ψ : Set (G →* Oˣ)} (h : Ψ' ⊆ Ψ)
     {ψ : G →* Oˣ} (hψ : ψ ∈ Ψ') :
     (evalAlgHom hψ).comp (restrictAlgHom h) = evalAlgHom (h hψ) :=
   AlgHom.ext fun y ↦ by simp
 
-/-- Coordinate evaluation `R_Ψ →ₐ[O] O` at any `ψ ∈ Ψ` is surjective, split by
-`algebraMap O R_Ψ`. -/
+/-- Coordinate evaluation $`R_{\Psi} \to O` of $`O`-algebras at any $`\psi \in \Psi` is surjective,
+split by the structure map $`O \to R_{\Psi}`. -/
 theorem evalAlgHom_surjective {ψ : G →* Oˣ} (hψ : ψ ∈ Ψ) :
     Function.Surjective (evalAlgHom hψ) :=
   fun a ↦ ⟨algebraMap O Ψ.charGroupRing a, (evalAlgHom hψ).commutes a⟩
 
-/-- A nontrivial character group ring `R_Ψ` is necessarily indexed by a nonempty set `Ψ`, since
-`∅ → O` is a subsingleton. -/
+/-- A nontrivial character group ring $`R_{\Psi}` is necessarily indexed by a nonempty set
+{lean}`Ψ`, since $`\emptyset \to O` is a subsingleton. -/
 theorem nonempty_of_nontrivial [Nontrivial Ψ.charGroupRing] : Ψ.Nonempty := by
   by_contra h
   rw [Set.not_nonempty_iff_eq_empty] at h
@@ -258,19 +275,20 @@ theorem nonempty_of_nontrivial [Nontrivial Ψ.charGroupRing] : Ψ.Nonempty := by
   exact zero_ne_one
     (ext (y := (0 : (∅ : Set (G →* Oˣ)).charGroupRing)) fun ψ ↦ False.elim ψ.property)
 
-/-- When `Ψ` is nonempty, `algebraMap O R_Ψ` is a local homomorphism because it has a left inverse
-`evalAlgHom hψ`. -/
+/-- When {lean}`Ψ` is nonempty, the structure map $`O \to R_{\Psi}` is a local homomorphism because
+it has a left inverse {name}`evalAlgHom` applied to a proof hψ of $`\psi \in \Psi`. -/
 instance [Nonempty Ψ] : IsLocalHom (algebraMap O Ψ.charGroupRing) := by
   obtain ⟨ψ, hψ⟩ := ‹Nonempty Ψ›
   exact isLocalHom_of_leftInverse (evalAlgHom hψ) (fun a ↦ (evalAlgHom hψ).commutes a)
 
-/-- When `R_Ψ` is nontrivial, `Ψ` is nonempty and hence `algebraMap O R_Ψ` is a local
-homomorphism. -/
+/-- When $`R_{\Psi}` is nontrivial, {lean}`Ψ` is nonempty and hence the structure map
+$`O \to R_{\Psi}` is a local homomorphism. -/
 instance [Nontrivial Ψ.charGroupRing] : IsLocalHom (algebraMap O Ψ.charGroupRing) := by
   have := (nonempty_of_nontrivial (Ψ := Ψ)).to_subtype
   infer_instance
 
-/-- The character group ring of a singleton `{ψ}` is canonically isomorphic to `O`. -/
+/-- The character group ring of a singleton {lean}`({ψ} : Set (G →* Oˣ))` is canonically isomorphic
+to {lean}`O`. -/
 noncomputable def singletonAlgEquiv (ψ : G →* Oˣ) : ({ψ} : Set (G →* Oˣ)).charGroupRing ≃ₐ[O] O :=
   AlgEquiv.ofAlgHom
     (evalAlgHom (Set.mem_singleton ψ))
@@ -280,13 +298,13 @@ noncomputable def singletonAlgEquiv (ψ : G →* Oˣ) : ({ψ} : Set (G →* Oˣ)
       cases Set.mem_singleton_iff.mp hχ
       simp)
 
-/-- `singletonAlgEquiv` evaluates at `ψ`. -/
+/-- {name}`singletonAlgEquiv` evaluates at {lean}`ψ`. -/
 @[simp]
 theorem singletonAlgEquiv_apply (ψ : G →* Oˣ) (y : ({ψ} : Set (G →* Oˣ)).charGroupRing) :
     singletonAlgEquiv ψ y = (y : ({ψ} : Set (G →* Oˣ)) → O) ⟨ψ, Set.mem_singleton ψ⟩ := by
   simp [singletonAlgEquiv]
 
-/-- The inverse of `singletonAlgEquiv` is `algebraMap O R_{{ψ}}`. -/
+/-- The inverse of {name}`singletonAlgEquiv` is the structure map $`O \to R_{\{\psi\}}`. -/
 @[simp]
 theorem singletonAlgEquiv_symm_apply (ψ : G →* Oˣ) (a : O) :
     (singletonAlgEquiv ψ).symm a = algebraMap O ({ψ} : Set (G →* Oˣ)).charGroupRing a := by
@@ -304,8 +322,8 @@ variable {O G : Type*} [CommRing O] [IsDomain O] [CommGroup G]
 
 variable [Finite G] [HasEnoughRootsOfUnity O (Monoid.exponent G)]
 
-/-- For a finite commutative group `G` and a domain `O` with enough roots of unity, an element
-of `O[G]` is determined by its values at all characters `G →* Oˣ`. -/
+/-- For a finite commutative group {lean}`G` and a domain {lean}`O` with enough roots of unity, an
+element of $`O[G]` is determined by its values at all characters {lean}`G →* Oˣ`. -/
 theorem TauCeti.eq_of_forall_charEval_eq {x y : MonoidAlgebra O G}
     (h : ∀ ψ : G →* Oˣ, ψ.charEval x = ψ.charEval y) : x = y := by
   -- The functions `ψ ↦ ψ(g)` are pairwise distinct characters of the character group.
@@ -321,16 +339,17 @@ theorem TauCeti.eq_of_forall_charEval_eq {x y : MonoidAlgebra O G}
     simp [L, e]
   exact hL (funext h)
 
-/-- **The joint evaluation at all characters is injective**: for a finite commutative group `G`
-and a domain `O` with enough roots of unity, `ev_Ψ : O[G] → ∏_{ψ ∈ Ψ} O` with `Ψ = univ` is
-injective. -/
+/-- *The joint evaluation at all characters is injective*: for a finite commutative group {lean}`G`
+and a domain {lean}`O` with enough roots of unity, $`ev_{\Psi} : O[G] \to \prod_{\psi \in \Psi} O`
+with {forward_lean (ns := Set.charGroupRing)}`Ψ = univ` is injective. -/
 theorem Set.jointEval_injective :
     Function.Injective (jointEval (Set.univ : Set (G →* Oˣ))) := fun _ _ h ↦
   TauCeti.eq_of_forall_charEval_eq fun ψ ↦ by
     simpa using congr_fun h ⟨ψ, Set.mem_univ ψ⟩
 
-/-- For a finite commutative group `G` and a domain `O` with enough roots of unity, the character
-group ring of the set of all characters is `O[G]` itself: `α_Ψ` with `Ψ = univ` is bijective. -/
+/-- For a finite commutative group {lean}`G` and a domain {lean}`O` with enough roots of unity, the
+character group ring of the set of all characters is $`O[G]` itself: $`\alpha_{\Psi}` with
+{forward_lean (ns := Set.charGroupRing)}`Ψ = univ` is bijective. -/
 theorem Set.charGroupRing.proj_univ_bijective :
     Function.Bijective (proj (Set.univ : Set (G →* Oˣ))) :=
   ⟨fun _ _ h ↦ Set.jointEval_injective (congr_arg Subtype.val h), proj_surjective _⟩

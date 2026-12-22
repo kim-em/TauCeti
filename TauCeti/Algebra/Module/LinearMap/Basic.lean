@@ -6,19 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Module.LinearMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Splitting by left multiplication; injectivity of square roots of `-1`
+# Splitting by left multiplication; injectivity of square roots of $`-1`
 
-In a (not necessarily associative) ring `A`, left multiplication by `a` and by `1 - a` add up
-to the identity (`LinearMap.mulLeft_add_mulLeft_one_sub`). Hence a composite `f ∘ g` through `A`
-splits as `f ∘ a ∘ g + f ∘ (1 - a) ∘ g`
-(`LinearMap.comp_eq_comp_mulLeft_comp_add_comp_mulLeft_one_sub_comp`).
-With `a` a cutoff function, this splits a composition of operators into a part near the support
-of the cutoff and a part away from it.
+In a (not necessarily associative) ring $`A`, left multiplication by $`a` and by $`1 - a` add up to
+the identity ({forward}`LinearMap.mulLeft_add_mulLeft_one_sub`). Hence a composite $`f \circ g`
+through $`A` splits as $`f \circ a \circ g + f \circ (1 - a) \circ g`
+({forward}`LinearMap.comp_eq_comp_mulLeft_comp_add_comp_mulLeft_one_sub_comp`). With $`a` a cutoff
+function, this splits a composition of operators into a part near the support of the cutoff and a
+part away from it.
 
-An endomorphism `J` with `J² = -1` is injective, with left inverse `-J`
-(`LinearMap.injective_of_comp_eq_neg_id`).
+An endomorphism $`J` with $`J^2 = -1` is injective, with left inverse $`-J`
+({forward}`LinearMap.injective_of_comp_eq_neg_id`).
 -/
 
 public section
@@ -30,14 +33,14 @@ section MulLeft
 variable {R A M N : Type*} [Semiring R] [NonAssocRing A] [Module R A] [SMulCommClass R A A]
   [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
 
-/-- Left multiplication by `a` and by `1 - a` add up to the identity. -/
+/-- Left multiplication by {lean}`a` and by $`1 - a` add up to the identity. -/
 theorem mulLeft_add_mulLeft_one_sub (a : A) :
     mulLeft R a + mulLeft R (1 - a) = LinearMap.id := by
   ext b
   simp [sub_mul]
 
-/-- **Splitting a composite by left multiplication.** For linear maps `f : A → N`, `g : M → A`
-and `a : A`, `f ∘ g = f ∘ a ∘ g + f ∘ (1 - a) ∘ g`. -/
+/-- *Splitting a composite by left multiplication.* For linear maps $`f : A \to N`, $`g : M \to A`
+and $`a : A`, $`f \circ g = f \circ a \circ g + f \circ (1 - a) \circ g`. -/
 theorem comp_eq_comp_mulLeft_comp_add_comp_mulLeft_one_sub_comp (f : A →ₗ[R] N)
     (g : M →ₗ[R] A) (a : A) :
     f ∘ₗ g = f ∘ₗ mulLeft R a ∘ₗ g + f ∘ₗ mulLeft R (1 - a) ∘ₗ g := by
@@ -47,7 +50,7 @@ end MulLeft
 
 variable {R E : Type*} [Ring R] [AddCommGroup E] [Module R E]
 
-/-- If `J² = -1`, then `J` is injective, with left inverse `-J`. -/
+/-- If $`J^2 = -1`, then {lean}`J` is injective, with left inverse $`-J`. -/
 theorem injective_of_comp_eq_neg_id {J : E →ₗ[R] E} (hJ : J.comp J = -LinearMap.id) :
     Function.Injective J :=
   injective_of_comp_eq_id J (-J) (by rw [neg_comp, hJ, neg_neg])

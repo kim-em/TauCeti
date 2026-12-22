@@ -11,35 +11,41 @@ import Mathlib.GroupTheory.FiniteAbelian.Duality
 import TauCeti.Algebra.Group.Subgroup.Ker
 import TauCeti.Algebra.Group.TypeTags.Hom
 import TauCeti.RingTheory.RootsOfUnity.ZMod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Annihilators in biadditive pairings into `ℤ/n`
+# Annihilators in biadditive pairings into $`\mathbb{Z}/n`
 
-Let `n ≠ 0`, let `N` be an additive commutative group killed by `n`, and suppose the left
-adjoint `e : M →+ N →+ ZMod n` is bijective. The annihilator of a subgroup `H ≤ N` is the
-kernel of the restricted pairing `e.compl₂ H.subtype`. Its `Nat.card` equals the index of
-`H`, and `Nat.card (e.compl₂ H.subtype).ker * Nat.card H = Nat.card M`. Neither identity
-requires finiteness. The first gives zero on both sides when `H` has infinite index; the
-second gives zero on both sides whenever `N` (and hence `M`) is infinite.
+Let $`n \ne 0`, let $`N` be an additive commutative group killed by $`n`, and suppose the left
+adjoint $`e`, an additive homomorphism from $`M` to the additive homomorphisms from $`N` to
+$`\operatorname{ZMod}(n)`, is bijective. The annihilator of a subgroup $`H \le N` is the kernel of
+the restricted pairing {name}`AddMonoidHom.compl₂` of $`e` with {name}`AddSubgroup.subtype` of $`H`.
+Its {name}`Nat.card` equals the index of $`H`, and
+{lean}`∀ {M N : Type} [AddCommGroup M] [AddCommGroup N] {n : ℕ} (e : M →+ N →+ ZMod n) (H : AddSubgroup N), Nat.card (e.compl₂ H.subtype).ker * Nat.card H = Nat.card M`.
+Neither identity requires finiteness. The first gives zero on both sides when $`H` has infinite
+index; the second gives zero on both sides whenever $`N` (and hence $`M`) is infinite.
 
-Consequently, when `M` is finite, a subgroup `U ≤ M` orthogonal to `H` satisfies
-`Nat.card U * Nat.card H ≤ Nat.card M`.
+Consequently, when $`M` is finite, a subgroup $`U \le M` orthogonal to $`H` satisfies
+{forward_lean}`Nat.card U * Nat.card H ≤ Nat.card M`.
 
-When `N` is finite, an arbitrary subgroup `U ≤ M` equals this annihilator if and only if
-it is orthogonal to `H` and `Nat.card U * Nat.card H = Nat.card M`. This counting criterion
-upgrades orthogonality and order computations to equality of local conditions under finite
-Tate pairings. It works for composite `n`, without choosing module structures or bases.
-Bijectivity of the left adjoint is not asserted to be two-sided perfection for infinite `N`.
+When $`N` is finite, an arbitrary subgroup $`U \le M` equals this annihilator if and only if it is
+orthogonal to $`H` and {forward_lean}`Nat.card U * Nat.card H = Nat.card M`. This counting criterion
+upgrades orthogonality and order computations to equality of local conditions under finite Tate
+pairings. It works for composite $`n`, without choosing module structures or bases. Bijectivity of
+the left adjoint is not asserted to be two-sided perfection for infinite $`N`.
 
-The proofs use Mathlib's identification of the kernel of character restriction with the
-characters of the quotient, `TauCeti.natCard_addMonoidHom_zmod` for their order, and Mathlib's
-character-duality theorem `CommGroup.forall_monoidHom_apply_eq_one_iff` for
-`AddMonoidHom.ker_flip_compl₂_subtype_ker_compl₂_subtype_zmod`, with companions for pairings valued
-in an arbitrary group `C ≃+ ZMod n`.
+The proofs use Mathlib's identification of the kernel of character restriction with the characters
+of the quotient, {name}`TauCeti.natCard_addMonoidHom_zmod` for their order, and Mathlib's
+character-duality theorem {name}`CommGroup.forall_monoidHom_apply_eq_one_iff` for
+{forward}`AddMonoidHom.ker_flip_compl₂_subtype_ker_compl₂_subtype_zmod`, with companions for
+pairings valued in an arbitrary group $`C` with an additive isomorphism
+$`C \simeq_{+} \operatorname{ZMod}(n)`.
 
 ## References
 
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed., I, §2, for the application to local
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed., I, §2, for the application to local
   conditions under Tate duality.
 -/
 
@@ -50,8 +56,8 @@ namespace AddMonoidHom
 variable {n : ℕ} [NeZero n] {M N : Type*} [AddCommGroup M] [AddCommGroup N]
   (e : M →+ N →+ ZMod n)
 
-/-- If `n ≠ 0`, `N` is killed by `n`, and the left adjoint `e` is bijective, the
-annihilator of `H` has `Nat.card` equal to `[N : H]`. No finiteness is required. -/
+/-- If $`n \ne 0`, {lean}`N` is killed by {lean}`n`, and the left adjoint {lean}`e` is bijective,
+the annihilator of {lean}`H` has {name}`Nat.card` equal to $`[N : H]`. No finiteness is required. -/
 theorem natCard_ker_compl₂_subtype_eq_index_zmod (he : Function.Bijective e)
     (hN : ∀ y : N, n • y = 0) (H : AddSubgroup N) :
     Nat.card (e.compl₂ H.subtype).ker = H.index := by
@@ -69,16 +75,18 @@ theorem natCard_ker_compl₂_subtype_eq_index_zmod (he : Function.Bijective e)
     obtain ⟨y, rfl⟩ := QuotientAddGroup.mk'_surjective H y
     rw [← map_nsmul, hN, map_zero]
 
-/-- If `n ≠ 0`, `N` is killed by `n`, and the left adjoint `e` is bijective, the product
-of the `Nat.card`s of the annihilator and `H` equals `Nat.card M`. No finiteness is required. -/
+/-- If $`n \ne 0`, {lean}`N` is killed by {lean}`n`, and the left adjoint {lean}`e` is bijective,
+the product of the {name}`Nat.card`s of the annihilator and {lean}`H` equals {lean}`Nat.card M`. No
+finiteness is required. -/
 theorem natCard_ker_compl₂_subtype_mul_natCard_zmod (he : Function.Bijective e)
     (hN : ∀ y : N, n • y = 0) (H : AddSubgroup N) :
     Nat.card (e.compl₂ H.subtype).ker * Nat.card H = Nat.card M := by
   rw [e.natCard_ker_compl₂_subtype_eq_index_zmod he hN, H.index_mul_card,
     Nat.card_congr (Equiv.ofBijective e he), TauCeti.natCard_addMonoidHom_zmod hN]
 
-/-- If `n ≠ 0`, `N` is killed by `n`, the left adjoint `e` is bijective and `M` is finite, then
-orthogonal subgroups `U ≤ M` and `H ≤ N` satisfy `Nat.card U * Nat.card H ≤ Nat.card M`. -/
+/-- If $`n \ne 0`, {lean}`N` is killed by {lean}`n`, the left adjoint {lean}`e` is bijective and
+{lean}`M` is finite, then orthogonal subgroups $`U \le M` and $`H \le N` satisfy
+{lean}`Nat.card U * Nat.card H ≤ Nat.card M`. -/
 theorem natCard_mul_natCard_le_zmod [Finite M] (he : Function.Bijective e)
     (hN : ∀ y : N, n • y = 0) {U : AddSubgroup M} {H : AddSubgroup N}
     (horth : ∀ x ∈ U, ∀ y ∈ H, e x y = 0) : Nat.card U * Nat.card H ≤ Nat.card M := by
@@ -87,9 +95,9 @@ theorem natCard_mul_natCard_le_zmod [Finite M] (he : Function.Bijective e)
   ext ⟨y, hy⟩
   exact horth x hx y hy
 
-/-- For finite `N` killed by `n ≠ 0` and bijective left adjoint `e`, a subgroup `U ≤ M`
-equals the annihilator of `H` if and only if `U` is orthogonal to `H` and
-`Nat.card U * Nat.card H = Nat.card M`. -/
+/-- For finite {lean}`N` killed by $`n \ne 0` and bijective left adjoint {lean}`e`, a subgroup
+$`U \le M` equals the annihilator of {lean}`H` if and only if {lean}`U` is orthogonal to {lean}`H`
+and {lean}`Nat.card U * Nat.card H = Nat.card M`. -/
 theorem eq_ker_compl₂_subtype_iff_forall_eq_zero_and_natCard_mul_eq_zmod [Finite N]
     (he : Function.Bijective e) (hN : ∀ y : N, n • y = 0) (U : AddSubgroup M) (H : AddSubgroup N) :
     U = (e.compl₂ H.subtype).ker ↔
@@ -106,9 +114,9 @@ theorem eq_ker_compl₂_subtype_iff_forall_eq_zero_and_natCard_mul_eq_zmod [Fini
     have h := e.natCard_ker_compl₂_subtype_mul_natCard_zmod he hN H
     exact (Nat.mul_right_cancel Nat.card_pos (h.trans hcard.symm)).le
 
-/-- **Double-annihilator theorem for finite `ℤ/n`-pairings.** For finite `N` killed by `n ≠ 0` and
-bijective left adjoint `e : M →+ N →+ ZMod n`, the annihilator under `e.flip` of the annihilator of
-`H ≤ N` is `H` itself. -/
+/-- *Double-annihilator theorem for finite $`\mathbb{Z}/n`-pairings.* For finite {lean}`N` killed by
+$`n \ne 0` and bijective left adjoint {lean}`e : M →+ N →+ ZMod n`, the annihilator under
+{lean}`e.flip` of the annihilator of $`H \le N` is {lean}`H` itself. -/
 @[simp]
 theorem ker_flip_compl₂_subtype_ker_compl₂_subtype_zmod [Finite N] (he : Function.Bijective e)
     (hN : ∀ y : N, n • y = 0) (H : AddSubgroup N) :
@@ -124,10 +132,10 @@ theorem ker_flip_compl₂_subtype_ker_compl₂_subtype_zmod [Finite N] (he : Fun
   simp [AddMonoidHom.toMultiplicativeUnits_apply_apply, mem_ker_compl₂_subtype_iff,
     Multiplicative.mem_toSubgroup, flip_apply]
 
-/-- For finite `N` killed by `n ≠ 0`, a group `C` equipped with `eC : C ≃+ ZMod n`, and a
-pairing `d : M →+ N →+ C` whose left adjoint is bijective, a subgroup `U ≤ M` equals the
-annihilator of `H ≤ N` if and only if `U` is orthogonal to `H` and
-`Nat.card U * Nat.card H = Nat.card M`. -/
+/-- For finite {lean}`N` killed by $`n \ne 0`, a group {lean}`C` equipped with
+{lean}`eC : C ≃+ ZMod n`, and a pairing {lean}`d : M →+ N →+ C` whose left adjoint is bijective, a
+subgroup $`U \le M` equals the annihilator of $`H \le N` if and only if {lean}`U` is orthogonal to
+{lean}`H` and {lean}`Nat.card U * Nat.card H = Nat.card M`. -/
 theorem eq_ker_compl₂_subtype_iff_forall_eq_zero_and_natCard_mul_eq_of_addEquiv_zmod
     {C : Type*} [AddCommGroup C] [Finite N] (d : M →+ N →+ C) (eC : C ≃+ ZMod n)
     (hd : Function.Bijective d) (hN : ∀ y : N, n • y = 0) (U : AddSubgroup M) (H : AddSubgroup N) :
@@ -139,9 +147,10 @@ theorem eq_ker_compl₂_subtype_iff_forall_eq_zero_and_natCard_mul_eq_of_addEqui
     e.eq_ker_compl₂_subtype_iff_forall_eq_zero_and_natCard_mul_eq_zmod he hN]
   simp [e]
 
-/-- **Double-annihilator theorem for `C`-valued pairings (`C ≃+ ZMod n`).** For finite `N` killed
-by `n ≠ 0` and a pairing `d : M →+ N →+ C` whose left adjoint is bijective, the annihilator under
-`d.flip` of the annihilator of `H ≤ N` is `H` itself. -/
+/-- *Double-annihilator theorem for {lean}`C`-valued pairings ({lean}`C ≃+ ZMod n`).* For finite
+{lean}`N` killed by $`n \ne 0` and a pairing {lean}`d : M →+ N →+ C` whose left adjoint is
+bijective, the annihilator under {lean}`d.flip` of the annihilator of $`H \le N` is {lean}`H`
+itself. -/
 theorem ker_flip_compl₂_subtype_ker_compl₂_subtype_of_addEquiv_zmod
     {C : Type*} [AddCommGroup C] [Finite N] (d : M →+ N →+ C) (eC : C ≃+ ZMod n)
     (hd : Function.Bijective d) (hN : ∀ y : N, n • y = 0) (H : AddSubgroup N) :

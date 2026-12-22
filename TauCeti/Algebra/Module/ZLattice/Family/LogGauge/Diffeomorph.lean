@@ -9,51 +9,58 @@ public import TauCeti.Algebra.Module.ZLattice.Family.LogGauge.ContMDiff
 public import TauCeti.Geometry.Manifold.ContMDiff.Subtype
 import Mathlib.Geometry.Manifold.Algebra.Structures
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithmic gauge is a diffeomorphism
 
-Let `P : D_t → (Λ →ₗ[ℤ] E)` be a `C^n` family of full lattices over the disc `D_t` of radius
-`r ^ m`, with family of tori `Y = (D_t × E)/Λ`, and let `X = (D_z × E)/Λ` be its pullback along
-`z ↦ z ^ m` from the disc `D_z` of radius `r`. Fix `l : Λ` and suppose that the normalized pure
-translation action `TauCeti.logTranslationMulAction` of the `m`-th roots of unity on `X` is free,
-so that the cyclic quotient `Q = X / C_m` carries its quotient atlas
-`TauCeti.torusFamilyCyclicQuotientChartedSpace` and is a `C^n` manifold
-(`TauCeti.isManifold_torusFamilyCyclicQuotient`). When `0 < r`, freeness is a condition on the
-central torus only: it holds exactly when the class of `l` in `Λ ⧸ mΛ` has exact order `m`
-(`TauCeti.isCancelSMul_torusFamilyAffineMulAction_rootsOfUnityBall_iff_addOrderOf_mk_eq`).
+Let $`P : D_t \to \operatorname{Hom}_{\mathbb{Z}}(\Lambda, E)` be a $`C^n` family of full lattices
+over the disc $`D_t` of radius $`r^m`, with family of tori $`Y = (D_t \times E)/\Lambda`, and let
+$`X = (D_z \times E)/\Lambda` be its pullback along $`z \mapsto z^m` from the disc $`D_z` of radius
+$`r`. Fix $`l : \Lambda` and suppose that the normalized pure translation action
+{name}`TauCeti.logTranslationMulAction` of the $`m`-th roots of unity on $`X` is free, so that the
+cyclic quotient $`Q = X / C_m` carries its quotient atlas
+{name}`TauCeti.torusFamilyCyclicQuotientChartedSpace` and is a $`C^n` manifold
+({name}`TauCeti.isManifold_torusFamilyCyclicQuotient`). When $`0 < r`, freeness is a condition on
+the central torus only: it holds exactly when the class of $`l` in $`\Lambda / m\Lambda` has exact
+order $`m`
+({name (scope := "TauCeti.Algebra.Module.ZLattice.Family.RotatedDisc")}`TauCeti.isCancelSMul_torusFamilyAffineMulAction_rootsOfUnityBall_iff_addOrderOf_mk_eq`).
 
-The punctured parts `Q* = {t ≠ 0}` of `Q` and `Y* = {t ≠ 0}` of `Y` are open subsets, and carry
-the induced open-subset atlases. This file proves that the logarithmic gauge
-`TauCeti.torusFamilyLogGaugeEquiv : Q* ≃ Y*`,
-`[[z, e]] ↦ [z ^ m, e - (log z / 2πi) • P (z ^ m) l]`, is a `C^n` diffeomorphism
-(`TauCeti.torusFamilyLogGaugeDiffeomorph`); for holomorphic periods and `n = ω` it is a
-biholomorphism of complex manifolds over the punctured disc `D_t*`. The period family keeps
-varying throughout.
+The punctured parts $`Q^* = \{t \ne 0\}` of $`Q` and $`Y^* = \{t \ne 0\}` of $`Y` are open
+subsets, and carry the induced open-subset atlases. This file proves that the logarithmic gauge
+{name}`TauCeti.torusFamilyLogGaugeEquiv`, an equivalence $`Q^* \simeq Y^*` given by
+$`[[z, e]] \mapsto [z^m, e - (\log z / 2\pi i) \cdot P(z^m)(l)]`,
+is a $`C^n` diffeomorphism ({forward}`TauCeti.torusFamilyLogGaugeDiffeomorph`); for holomorphic
+periods and $`n = \omega` it is a biholomorphism of complex manifolds over the punctured disc
+$`D_t^*`. The period family keeps varying throughout.
 
 Both directions are computed locally through the orbit maps, which are local diffeomorphisms.
-Upstairs, the gauge is `C^n` off the central fibre (`TauCeti.contMDiffAt_torusFamilyLogGauge`).
-Its inverse is `[t, e] ↦ [[z, e + (L / 2πi) • P t l]]` for any `m`-th root `z` of `t` and any
-logarithm `L` of `z` (`TauCeti.torusFamilyLogGaugeEquiv_symm_mk`); near `t₀ ≠ 0` the branch
-`L t = log z₀ + (1 / m) log (t / z₀ ^ m)` of the logarithm of an `m`-th root of `t` is
-holomorphic, and with `z = exp (L t)` the formula is `C^n`.
+Upstairs, the gauge is $`C^n` off the central fibre
+({name}`TauCeti.contMDiffAt_torusFamilyLogGauge`). Its inverse is
+$`[t, e] \mapsto [[z, e + (L / 2\pi i) \cdot P(t)(l)]]` for any $`m`-th root $`z` of $`t` and any
+logarithm $`L` of $`z` ({name}`TauCeti.torusFamilyLogGaugeEquiv_symm_mk`); near $`t_0 \ne 0` the
+branch $`L t = \log z_0 + (1 / m) \log (t / z_0^m)` of the logarithm of an $`m`-th root of $`t` is
+holomorphic, and with $`z = \exp(L(t))` the formula is $`C^n`.
 
 ## Main definitions
 
-* `TauCeti.torusFamilyLogGaugeDiffeomorph`: the logarithmic gauge `Q* ≃ Y*` as a `C^n`
-  diffeomorphism, a biholomorphism for holomorphic data.
+* {forward}`TauCeti.torusFamilyLogGaugeDiffeomorph`: the logarithmic gauge $`Q^* \simeq Y^*` as a
+  $`C^n` diffeomorphism, a biholomorphism for holomorphic data.
 
 ## Main results
 
-* `TauCeti.torusFamilyLogGaugeDiffeomorph_mk`, `TauCeti.torusFamilyLogGaugeDiffeomorph_symm_mk`:
-  the diffeomorphism and its inverse on representatives, with any root and branch.
-* `TauCeti.coe_torusFamilyProjection_torusFamilyLogGaugeDiffeomorph`: it lies over the identity
-  of the punctured disc.
+* {forward}`TauCeti.torusFamilyLogGaugeDiffeomorph_mk`,
+  {forward}`TauCeti.torusFamilyLogGaugeDiffeomorph_symm_mk`: the diffeomorphism and its inverse on
+  representatives, with any root and branch.
+* {forward}`TauCeti.coe_torusFamilyProjection_torusFamilyLogGaugeDiffeomorph`: it lies over the
+  identity of the punctured disc.
 
 ## References
 
-* W. P. Barth, K. Hulek, C. A. M. Peters, A. Van de Ven, *Compact Complex Surfaces*, second
-  edition, Springer (2004), Chapter V, section *Logarithmic transformations*.
+* W. P. Barth, K. Hulek, C. A. M. Peters, A. Van de Ven, _Compact Complex Surfaces_, second
+  edition, Springer (2004), Chapter V, section _Logarithmic transformations_.
 -/
 
 public section
@@ -75,7 +82,7 @@ variable {m : ℕ} [NeZero m] {r : ℝ} {Λ : Type*} [AddCommGroup Λ]
     IsCancelSMul (rootsOfUnity m ℂ) (AddAction.orbitRel.Quotient Λ (rootsOfUnityBall m r × E)))
 
 /-- A map out of the cyclic quotient which agrees with the logarithmic gauge on the punctured
-part is `C^n` at the class of every point over `z ≠ 0`. -/
+part is $`C^n` at the class of every point over $`z \ne 0`. -/
 private theorem contMDiffAt_of_eq_torusFamilyLogGaugeEquiv
     (F : letI := periodAddAction P
       letI := periodAddAction (powPullbackPeriod m r P)
@@ -121,8 +128,8 @@ private theorem contMDiffAt_of_eq_torusFamilyLogGaugeEquiv
     exact pow_ne_zero m hx
   rw [Function.comp_apply, hF _ hq, torusFamilyLogGaugeEquiv_mk]
 
-/-- A map out of the family `Y` which agrees with the inverse of the logarithmic gauge on the
-punctured part is `C^n` at the class of every point over `t ≠ 0`. -/
+/-- A map out of the family $`Y` which agrees with the inverse of the logarithmic gauge on the
+punctured part is $`C^n` at the class of every point over $`t \ne 0`. -/
 private theorem contMDiffAt_of_eq_torusFamilyLogGaugeEquiv_symm
     (F : letI := periodAddAction P
       letI := periodAddAction (powPullbackPeriod m r P)
@@ -171,7 +178,7 @@ private theorem contMDiffAt_of_eq_torusFamilyLogGaugeEquiv_symm
     torusFamilyLogGaugeEquiv_symm_mk P l hr (hLw t hp).1 (hLw t hp).2]
   rfl
 
-/-- The logarithmic gauge is `C^n` from the punctured cyclic quotient to the punctured family. -/
+/-- The logarithmic gauge is $`C^n` from the punctured cyclic quotient to the punctured family. -/
 private theorem contMDiff_torusFamilyLogGaugeEquiv :
     letI := periodAddAction P
     letI := torusFamilyChartedSpace (H := ℂ) P (fun l ↦ (hP l).continuous) hinj
@@ -240,7 +247,7 @@ private theorem contMDiff_torusFamilyLogGaugeEquiv :
     (fun q hq ↦ Subtype.val_injective.extend_apply _ _ ⟨q, hq⟩) fun h ↦ hq ?_
   rw [torusFamilyCyclicQuotientProjection_mk, h, zero_pow (NeZero.ne m)]
 
-/-- The inverse of the logarithmic gauge is `C^n` from the punctured family to the punctured cyclic
+/-- The inverse of the logarithmic gauge is $`C^n` from the punctured family to the punctured cyclic
 quotient. -/
 private theorem contMDiff_torusFamilyLogGaugeEquiv_symm :
     letI := periodAddAction P
@@ -310,15 +317,15 @@ private theorem contMDiff_torusFamilyLogGaugeEquiv_symm :
     (fun y hy ↦ Subtype.val_injective.extend_apply _ _ ⟨y, hy⟩)
     (by rwa [torusFamilyProjection_mk] at hy) e
 
-/-- **The logarithmic gauge is a diffeomorphism.** For a `C^n` family of periods `P` over the disc
-of radius `r ^ m` and `l : Λ` such that the normalized pure translation action
-`TauCeti.logTranslationMulAction` on the pulled-back family `X` is free, the logarithmic gauge
-`[[z, e]] ↦ [z ^ m, e - (log z / 2πi) • P (z ^ m) l]` from the punctured cyclic quotient
-`Q* = {t ≠ 0}` of `Q = X / C_m` to the punctured family `Y* = {t ≠ 0}`
-(`TauCeti.torusFamilyLogGaugeEquiv`) is a `C^n` diffeomorphism for the open-subset atlases
-induced by the quotient atlases of `Q` and `Y`. For holomorphic periods and `n = ω` it is a
+/-- *The logarithmic gauge is a diffeomorphism.* For a $`C^n` family of periods {lean}`P` over the
+disc of radius $`r^m` and $`l : \Lambda` such that the normalized pure translation action
+{name}`TauCeti.logTranslationMulAction` on the pulled-back family $`X` is free, the logarithmic
+gauge $`[[z, e]] \mapsto [z^m, e - (\log z / 2\pi i) \cdot P(z^m)(l)]` from the punctured cyclic
+quotient $`Q^* = \{t \ne 0\}` of $`Q = X / C_m` to the punctured family $`Y^* = \{t \ne 0\}`
+({name}`TauCeti.torusFamilyLogGaugeEquiv`) is a $`C^n` diffeomorphism for the open-subset atlases
+induced by the quotient atlases of $`Q` and $`Y`. For holomorphic periods and $`n = \omega` it is a
 biholomorphism of complex manifolds, lying over the identity of the punctured disc
-(`TauCeti.coe_torusFamilyProjection_torusFamilyLogGaugeEquiv`). -/
+({name}`TauCeti.coe_torusFamilyProjection_torusFamilyLogGaugeEquiv`). -/
 noncomputable def torusFamilyLogGaugeDiffeomorph :
     letI := periodAddAction P
     letI := torusFamilyChartedSpace (H := ℂ) P (fun l ↦ (hP l).continuous) hinj
@@ -382,7 +389,7 @@ noncomputable def torusFamilyLogGaugeDiffeomorph :
     contMDiff_toFun := contMDiff_torusFamilyLogGaugeEquiv P l hr hP hinj hfree
     contMDiff_invFun := contMDiff_torusFamilyLogGaugeEquiv_symm P l hr hP hinj hfree }
 
-/-- The diffeomorphism has the underlying equivalence `TauCeti.torusFamilyLogGaugeEquiv`. -/
+/-- The diffeomorphism has the underlying equivalence {name}`TauCeti.torusFamilyLogGaugeEquiv`. -/
 @[simp] theorem torusFamilyLogGaugeDiffeomorph_toEquiv :
     letI := periodAddAction P
     letI := torusFamilyChartedSpace (H := ℂ) P (fun l ↦ (hP l).continuous) hinj
@@ -412,7 +419,7 @@ noncomputable def torusFamilyLogGaugeDiffeomorph :
       torusFamilyLogGaugeEquiv P l hr :=
   (rfl)
 
-/-- The diffeomorphism has the logarithmic gauge `TauCeti.torusFamilyLogGaugeEquiv` as its
+/-- The diffeomorphism has the logarithmic gauge {name}`TauCeti.torusFamilyLogGaugeEquiv` as its
 underlying map. -/
 @[simp] theorem coe_torusFamilyLogGaugeDiffeomorph :
     letI := periodAddAction P
@@ -443,7 +450,7 @@ underlying map. -/
   (rfl)
 
 /-- The inverse of the diffeomorphism is the inverse of the logarithmic gauge, computed by
-`TauCeti.torusFamilyLogGaugeEquiv_symm_mk`. -/
+{name}`TauCeti.torusFamilyLogGaugeEquiv_symm_mk`. -/
 @[simp] theorem coe_torusFamilyLogGaugeDiffeomorph_symm :
     letI := periodAddAction P
     letI := torusFamilyChartedSpace (H := ℂ) P (fun l ↦ (hP l).continuous) hinj
@@ -473,7 +480,7 @@ underlying map. -/
       (torusFamilyLogGaugeEquiv P l hr).symm :=
   (rfl)
 
-/-- The logarithmic gauge on the class of a point over `z ≠ 0`. -/
+/-- The logarithmic gauge on the class of a point over $`z \ne 0`. -/
 theorem torusFamilyLogGaugeDiffeomorph_mk
     (x : letI := periodAddAction (powPullbackPeriod m r P)
       AddAction.orbitRel.Quotient Λ (rootsOfUnityBall m r × E)) (hx) :
@@ -507,7 +514,7 @@ theorem torusFamilyLogGaugeDiffeomorph_mk
   torusFamilyLogGaugeEquiv_mk P l hr x hx
 
 /-- The logarithmic gauge lies over the identity of the punctured disc: the image of a point of
-`Q*` with coordinate `t` lies over `t`. -/
+$`Q^*` with coordinate $`t` lies over $`t`. -/
 theorem coe_torusFamilyProjection_torusFamilyLogGaugeDiffeomorph
     (q : letI := periodAddAction (powPullbackPeriod m r P)
       letI := logTranslationMulAction P l
@@ -551,8 +558,8 @@ theorem coe_torusFamilyProjection_torusFamilyLogGaugeDiffeomorph
         (logTranslationSection_mul P l) q.val :=
   coe_torusFamilyProjection_torusFamilyLogGaugeEquiv P l hr q
 
-/-- **The inverse of the logarithmic gauge**, with any root and branch: if `z ^ m = t` and
-`exp L = z`, it sends `[t, e]` to the class of `[z, e + (L / 2πi) • P t l]`. -/
+/-- *The inverse of the logarithmic gauge*, with any root and branch: if $`z^m = t` and
+{lean}`exp L = z`, it sends $`[t, e]` to the class of $`[z, e + (L / 2\pi i) \cdot P(t)(l)]`. -/
 theorem torusFamilyLogGaugeDiffeomorph_symm_mk {t : Metric.ball (0 : ℂ) (r ^ m)}
     {z : rootsOfUnityBall m r} (hz : rootsOfUnityBall.powMap m r z = t) {L : ℂ}
     (hL : exp L = (z : ℂ)) (e : E) (ht) :

@@ -10,57 +10,66 @@ public import Mathlib.Algebra.Module.Submodule.Union
 public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.RingTheory.LocalRing.ResidueField.Defs
 public import Mathlib.RingTheory.Nakayama
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Avoiding finite families of submodules
 
 A vector space over an infinite field is not a finite union of proper subspaces
-(`Submodule.exists_forall_notMem_of_forall_ne_top`). This file proves the same for any module
+({name}`Submodule.exists_forall_notMem_of_forall_ne_top`). This file proves the same for any module
 over a local ring whose residue field is infinite, and, over any commutative ring, for proper
-submodules each containing `𝔪 M` for a maximal ideal `𝔪` with infinite residue field. This is
-the general-position input for choosing elements of a module that avoid finitely many proper
-submodules at once, for instance elements whose images form bases of finitely many fibres
-simultaneously.
+submodules each containing $`\mathfrak{m} M` for a maximal ideal $`\mathfrak{m}` with infinite
+residue field. This is the general-position input for choosing elements of a module that avoid
+finitely many proper submodules at once, for instance elements whose images form bases of finitely
+many fibres simultaneously.
 
 The file also shows that the range of a spanning additive map into a characteristic-zero vector
 space contains a vector outside finitely many proper subspaces, by B. H. Neumann's coset-cover
 lemma. This supplies directions in an integral lattice transverse to finitely many cells.
 
-Over an infinite field `k`, finitely many families `a : σ → M` in a `k`-module, with `σ` finite,
-are separated by one linear combination `a ↦ ∑ i, c i • a i` of their coordinates: for each pair
-`a ≠ b` the coefficient vectors `c` with `∑ i, c i • (a i - b i) = 0` form a proper subspace of
-`σ → k`. For points of `K^σ`, with `K` a field extension of `k`, this is the linear form in the
-coordinates that separates finitely many points.
+Over an infinite field $`k`, finitely many families $`a : \sigma \to M` in a $`k`-module, with
+$`\sigma` finite, are separated by one linear combination $`a \mapsto \sum_{i} c(i) \cdot a(i)` of
+their coordinates: for each pair $`a \ne b` the coefficient vectors $`c` with
+$`\sum_{i} c(i) \cdot (a(i) - b(i)) = 0` form a proper subspace of $`\sigma \to k`. For points of
+$`K^{\sigma}`, with $`K` a field extension of $`k`, this is the linear form in the coordinates that
+separates finitely many points.
 
-Over any commutative ring, one element avoids finitely many proper submodules `pᵢ` each
-containing `𝔪ᵢ M` for a maximal ideal `𝔪ᵢ` with infinite residue field. The `pᵢ` with a given
-`𝔪ᵢ = 𝔪` become proper subspaces of the vector space `M / 𝔪 M` over `R / 𝔪`, which some element
-avoids, and the Chinese remainder theorem glues elements chosen for the finitely many `𝔪` into
-one, congruent to each modulo `𝔪 M`.
+Over any commutative ring, one element avoids finitely many proper submodules $`p_i` each containing
+$`\mathfrak{m}_i M` for a maximal ideal $`\mathfrak{m}_i` with infinite residue field. The $`p_i`
+with a given $`\mathfrak{m}_i = \mathfrak{m}` become proper subspaces of the vector space
+$`M / \mathfrak{m} M` over $`R / \mathfrak{m}`, which some element avoids, and the Chinese remainder
+theorem glues elements chosen for the finitely many $`\mathfrak{m}` into one, congruent to each
+modulo $`\mathfrak{m} M`.
 
-The local-ring proof reduces to the field case. Pick `yᵢ ∉ pᵢ` and let `L` be the finitely generated
-submodule they span. By Nakayama's lemma, each `pᵢ ∩ L + 𝔪 L` is still a proper submodule of `L`,
-so its image in the vector space `L / 𝔪 L` over the residue field is a proper subspace. An element
-of `L` whose image avoids these finitely many subspaces avoids every `pᵢ`.
+The local-ring proof reduces to the field case. Pick $`y_i \notin p_i` and let $`L` be the finitely
+generated submodule they span. By Nakayama's lemma, each $`p_i \cap L + \mathfrak{m} L` is still a
+proper submodule of $`L`, so its image in the vector space $`L / \mathfrak{m} L` over the residue
+field is a proper subspace. An element of $`L` whose image avoids these finitely many subspaces
+avoids every $`p_i`.
 
 ## Main results
 
-* `Submodule.exists_forall_notMem_of_forall_ne_top_of_isLocalRing`: over a local ring with
+* {forward}`Submodule.exists_forall_notMem_of_forall_ne_top_of_isLocalRing`: over a local ring with
   infinite residue field, a module is not the union of finitely many proper submodules.
-* `Submodule.exists_forall_notMem_of_smul_top_le`: an element avoids finitely many proper
-  submodules `pᵢ` as soon as each `pᵢ` contains `𝔪ᵢ M` for a maximal ideal `𝔪ᵢ` with infinite
-  residue field.
-* `AddMonoidHom.exists_forall_apply_notMem_of_span_eq_top`: an additive subgroup spanning a
+* {forward}`Submodule.exists_forall_notMem_of_smul_top_le`: an element avoids finitely many proper
+  submodules $`p_i` as soon as each $`p_i` contains $`\mathfrak{m}_i M` for a maximal ideal
+  $`\mathfrak{m}_i` with infinite residue field.
+* {forward}`AddMonoidHom.exists_forall_apply_notMem_of_span_eq_top`: an additive subgroup spanning a
   vector space in characteristic zero contains one vector outside a finite family of proper
   subspaces. This supplies a transverse direction in an integral lattice.
-* `Set.Finite.exists_injOn_sum_smul`: over an infinite field, a linear combination of the
-  coordinates is injective on a given finite set of families `σ → M`.
+* {forward}`Set.Finite.exists_injOn_sum_smul`: over an infinite field, a linear combination of the
+  coordinates is injective on a given finite set of families $`\sigma \to M`.
 
-The specialization `AddMonoidHom.exists_forall_apply_notMem_of_span_eq_top` of B. H. Neumann's
-coset-cover lemma is adapted from
-`Mei/Algebra/Module/Submodule/Union.lean` in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `9cf969cdee9748087aae45dbf4888a130890655c` (Apache 2.0).
-Original author and copyright: Codex and Mei contributors, respectively.
+The specialization {forward}`AddMonoidHom.exists_forall_apply_notMem_of_span_eq_top` of B. H.
+Neumann's coset-cover lemma is adapted from [Mei/Algebra/Module/Submodule/Union.lean][Union] in
+[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[9cf969cdee9748087aae45dbf4888a130890655c][Mei-9cf969c] (Apache 2.0). Original author and copyright:
+Codex and Mei contributors, respectively.
+
+[Union]: https://github.com/yuma-mizuno-lean/Mei/blob/9cf969cdee9748087aae45dbf4888a130890655c/Mei/Algebra/Module/Submodule/Union.lean
+[Mei-9cf969c]: https://github.com/yuma-mizuno-lean/Mei/tree/9cf969cdee9748087aae45dbf4888a130890655c
 -/
 
 public section
@@ -72,9 +81,9 @@ namespace Submodule
 variable {ι R M : Type*} [CommRing R] [IsLocalRing R] [Infinite (ResidueField R)]
   [AddCommGroup M] [Module R M] [Finite ι]
 
-/-- **A module over a local ring with infinite residue field is not a finite union of proper
-submodules.** If `pᵢ` are finitely many proper submodules of `M`, some element of `M` lies in
-none of them. -/
+/-- *A module over a local ring with infinite residue field is not a finite union of proper
+submodules.* If $`p_i` are finitely many proper submodules of {lean}`M`, some element of {lean}`M`
+lies in none of them. -/
 theorem exists_forall_notMem_of_forall_ne_top_of_isLocalRing (p : ι → Submodule R M)
     (h : ∀ i, p i ≠ ⊤) : ∃ x, ∀ i, x ∉ p i := by
   -- the finitely generated submodule `L` spanned by chosen elements `yᵢ ∉ pᵢ`
@@ -110,10 +119,10 @@ namespace Submodule
 
 variable {ι R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] [Finite ι]
 
-/-- **Avoiding finitely many submodules containing `𝔪 M`.** Let `pᵢ` be finitely many proper
-submodules of `M`, each containing `Iᵢ • M` for a maximal ideal `Iᵢ` with infinite residue field.
-Then some element of `M` lies in none of them. No finiteness is asked of `M`, nor of the set of
-maximal ideals of `R`. -/
+/-- *Avoiding finitely many submodules containing $`\mathfrak{m} M`.* Let $`p_i` be finitely many
+proper submodules of {lean}`M`, each containing $`I_i \cdot M` for a maximal ideal $`I_i` with
+infinite residue field. Then some element of {lean}`M` lies in none of them. No finiteness is asked
+of {lean}`M`, nor of the set of maximal ideals of {lean}`R`. -/
 theorem exists_forall_notMem_of_smul_top_le (p : ι → Submodule R M) (I : ι → Ideal R)
     [∀ i, (I i).IsMaximal] [∀ i, Infinite (R ⧸ I i)] (hI : ∀ i, I i • (⊤ : Submodule R M) ≤ p i)
     (hp : ∀ i, p i ≠ ⊤) : ∃ x, ∀ i, x ∉ p i := by
@@ -204,9 +213,9 @@ namespace Set.Finite
 
 variable {σ k M : Type*} [Fintype σ] [Field k] [Infinite k] [AddCommGroup M] [Module k M]
 
-/-- Over an infinite field `k`, finitely many families `a : σ → M` in a `k`-module, with `σ`
-finite, are separated by a single linear combination `a ↦ ∑ i, c i • a i` of their
-coordinates. -/
+/-- Over an infinite field {lean}`k`, finitely many families $`a : \sigma \to M` in a
+{lean}`k`-module, with {lean}`σ` finite, are separated by a single linear combination
+$`a \mapsto \sum_{i} c(i) \cdot a(i)` of their coordinates. -/
 theorem exists_injOn_sum_smul {S : Set (σ → M)} (hS : S.Finite) :
     ∃ c : σ → k, S.InjOn fun a ↦ ∑ i, c i • a i := by
   classical

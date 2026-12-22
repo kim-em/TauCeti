@@ -12,13 +12,17 @@ public import Mathlib.Algebra.MonoidAlgebra.Basic
 public import Mathlib.GroupTheory.QuotientGroup.Defs
 public import Mathlib.RingTheory.Finiteness.Cardinality
 public import Mathlib.RingTheory.Finiteness.Finsupp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite morphisms of group algebras
 
-For a homomorphism `p : M →* N` of commutative groups, `R[N]` is finite over `R[M]`
-through `mapDomainRingHom R p` if the cokernel of `p` is finite. Over a nonzero coefficient
-ring the converse holds as well. No injectivity or finite generation of the groups is needed.
+For a homomorphism $`p` from $`M` to $`N` of commutative groups, $`R[N]` is finite over $`R[M]`
+through $`\operatorname{mapDomainRingHom}(R, p)` if the cokernel of $`p` is finite. Over a nonzero
+coefficient ring the converse holds as well. No injectivity or finite generation of the groups is
+needed.
 
 Coset representatives span the target as a module over the source. Conversely, the group
 algebra of the cokernel is a quotient of the target on which the source acts through its
@@ -27,28 +31,32 @@ augmentation, so finiteness forces its standard basis to be finite.
 This is the coordinate-ring finiteness criterion for morphisms of diagonalizable groups;
 it supplies the finiteness condition in the character description of their isogenies.
 
-Without commutativity, `R[N]` is still a finitely generated `R[M]`-module through any monoid
-homomorphism `p : M →* N` into a finite monoid, since it is already finitely generated over `R`
-(`TauCeti.MonoidAlgebra.mapDomainRingHom_moduleFinite_of_finite`). This is the finiteness behind
-restricting representations of a finite group along a homomorphism. For any homomorphism
-`p : M →* N` of commutative monoids whose target is covered by translates of the image of `p` along
-a family `s : ι → N`, the monomials `single (s i) 1` span `R[N]` as an `R[M]`-module
-(`TauCeti.MonoidAlgebra.span_range_single_eq_top_of_forall_exists_mul`). When the translate family
-is finite, `R[N]` is a finite `R[M]`-module over any commutative semiring `R`
-(`TauCeti.MonoidAlgebra.mapDomainRingHom_moduleFinite_of_exists_finset_mul`), and hence
-`(mapDomainRingHom R p).Finite` holds over any commutative ring `R`
-(`TauCeti.MonoidAlgebra.mapDomainRingHom_finite_of_exists_finset_mul`). Combining this with
-bounded-shift representatives for submonoid saturations shows that `R[N]` is finite over `R[M]`
-whenever `N` is finitely generated and every element of `N` has a positive power in the image of
-`p` (`TauCeti.MonoidAlgebra.mapDomainRingHom_moduleFinite_of_forall_mem_powSaturation` and
-`TauCeti.MonoidAlgebra.mapDomainRingHom_finite_of_forall_mem_powSaturation`), and that `R[T]` is
-finite over `R[S]` for any finitely generated `T` with `S ≤ T ≤ S.powSaturation`
-(`Submonoid.FG.moduleFinite_mapDomainRingHom_inclusion_of_le_powSaturation` and
-`Submonoid.FG.finite_mapDomainRingHom_inclusion_of_le_powSaturation`), and hence that for a
-finitely generated submonoid `S` the algebra of its saturation in an ambient free abelian group or
-in `AddSubgroup.closure (S : Set G)` (for any abelian group `G`) is finite over `R[S]`
-(`AddSubmonoid.FG.finite_mapDomainRingHom_inclusion_nsmulSaturation` and
-`AddSubmonoid.FG.finite_mapDomainRingHom_inclusion_nsmulSaturation_inf_closure`).
+Without commutativity, $`R[N]` is still a finitely generated $`R[M]`-module through any monoid
+homomorphism $`p` from $`M` to $`N` into a finite monoid, since it is already finitely generated
+over $`R` ({forward}`TauCeti.MonoidAlgebra.mapDomainRingHom_moduleFinite_of_finite`). This is the
+finiteness behind restricting representations of a finite group along a homomorphism. For any
+homomorphism $`p` from $`M` to $`N` of commutative monoids whose target is covered by translates of
+the image of $`p` along a family $`s : \iota \to N`, the monomials {name}`MonoidAlgebra.single`
+$`(s(i), 1)` span $`R[N]` as an $`R[M]`-module
+({forward}`TauCeti.MonoidAlgebra.span_range_single_eq_top_of_forall_exists_mul`). When the translate
+family is finite, $`R[N]` is a finite $`R[M]`-module over any commutative semiring $`R`
+({forward}`TauCeti.MonoidAlgebra.mapDomainRingHom_moduleFinite_of_exists_finset_mul`), and hence
+{name}`RingHom.Finite` for {name}`MonoidAlgebra.mapDomainRingHom` $`R` $`p` holds over any
+commutative ring $`R`
+({forward}`TauCeti.MonoidAlgebra.mapDomainRingHom_finite_of_exists_finset_mul`). Combining this with
+bounded-shift representatives for submonoid saturations shows that $`R[N]` is finite over $`R[M]`
+whenever $`N` is finitely generated and every element of $`N` has a positive power in the image of
+$`p` ({forward}`TauCeti.MonoidAlgebra.mapDomainRingHom_moduleFinite_of_forall_mem_powSaturation` and
+{forward}`TauCeti.MonoidAlgebra.mapDomainRingHom_finite_of_forall_mem_powSaturation`), and that
+$`R[T]` is finite over $`R[S]` for any finitely generated $`T` with
+$`S \le T \le \operatorname{powSaturation}(S)`
+({forward}`Submonoid.FG.moduleFinite_mapDomainRingHom_inclusion_of_le_powSaturation` and
+{forward}`Submonoid.FG.finite_mapDomainRingHom_inclusion_of_le_powSaturation`), and hence that for a
+finitely generated submonoid $`S` the algebra of its saturation in an ambient free abelian group or
+in the subgroup $`\langle S \rangle` generated by $`S` in $`G` (for any abelian group $`G`)
+is finite over $`R[S]`
+({forward}`AddSubmonoid.FG.finite_mapDomainRingHom_inclusion_nsmulSaturation` and
+{forward}`AddSubmonoid.FG.finite_mapDomainRingHom_inclusion_nsmulSaturation_inf_closure`).
 -/
 
 public section
@@ -57,9 +65,10 @@ namespace TauCeti.MonoidAlgebra
 
 open _root_.MonoidAlgebra
 
-/-- If every element of `N` is a translate `s i * p m` of an element of `p`'s image by a member of
-a family `s : ι → N`, then the monomials `single (s i) 1` span `R[N]` as an `R[M]`-module along
-`mapDomainRingHom R p` over any commutative semiring `R`. -/
+/-- If every element of {lean}`N` is a translate $`s(i) \cdot p(m)` of an element of {lean}`p`'s
+image by a member of a family $`s : \iota \to N`, then the monomials {name}`MonoidAlgebra.single`
+$`(s(i), 1)` span $`R[N]` as an $`R[M]`-module along {lean}`mapDomainRingHom R p` over any
+commutative semiring {lean}`R`. -/
 @[to_additive (dont_translate := R)
   TauCeti.AddMonoidAlgebra.span_range_single_eq_top_of_forall_exists_add
   /-- If every element of `N` is a shift `s i + p m` of an element of `p`'s image by a member of a
@@ -140,11 +149,11 @@ theorem mapDomainRingHom_finite_iff_finite_quotient [Nontrivial R] (p : M →* N
 
 end CommGroup
 
-/-- **Finiteness over the algebra of any monoid mapping to a finite one.** For a monoid
-homomorphism `p : M →* N` with `N` finite, `R[N]` is a finitely generated `R[M]`-module through
-`mapDomainRingHom R p`, because it is already finitely generated over `R`. Neither monoid need be
-commutative, so the algebras need not be, and the statement uses the module structure
-`RingHom.toModule` rather than `RingHom.Finite`. -/
+/-- *Finiteness over the algebra of any monoid mapping to a finite one.* For a monoid homomorphism
+{lean}`p : M →* N` with {lean}`N` finite, $`R[N]` is a finitely generated $`R[M]`-module through
+{lean}`mapDomainRingHom R p`, because it is already finitely generated over {lean}`R`. Neither
+monoid need be commutative, so the algebras need not be, and the statement uses the module structure
+{name}`RingHom.toModule` rather than {name}`RingHom.Finite`. -/
 theorem mapDomainRingHom_moduleFinite_of_finite {R : Type*} [Semiring R] {M N : Type*}
     [Monoid M] [Monoid N] [Finite N] (p : M →* N) :
     letI := (mapDomainRingHom R p).toModule
@@ -158,12 +167,12 @@ end TauCeti.MonoidAlgebra
 
 namespace RingHom
 
-/-- **Finiteness along a coefficient map.** For a ring homomorphism `f : R →+* S` between
-semirings and any monoid `G`, if `S` is finitely generated as an `R`-module through `f`,
-then `S[G]` is finitely generated as an `R[G]`-module through the coefficient-extension map
-`MonoidAlgebra.mapRingHom G f`: a finite `R`-spanning set of `S`, placed at the identity of
-`G`, spans `S[G]` over `R[G]`. This is the finiteness input for restriction of scalars on
-`G₀` along a coefficient extension. -/
+/-- *Finiteness along a coefficient map.* For a ring homomorphism {lean}`f : R →+* S` between
+semirings and any monoid {lean}`G`, if {lean}`S` is finitely generated as an {lean}`R`-module
+through {lean}`f`, then $`S[G]` is finitely generated as an $`R[G]`-module through the
+coefficient-extension map {lean}`MonoidAlgebra.mapRingHom G f`: a finite {lean}`R`-spanning set of
+{lean}`S`, placed at the identity of {lean}`G`, spans $`S[G]` over $`R[G]`. This is the finiteness
+input for restriction of scalars on $`G_0` along a coefficient extension. -/
 theorem moduleFinite_mapRingHom_monoidAlgebra {R S G : Type*} [Semiring R] [Semiring S]
     [Monoid G] (f : R →+* S) (hf : letI := f.toModule; Module.Finite R S) :
     letI := (MonoidAlgebra.mapRingHom G f).toModule
@@ -212,9 +221,9 @@ namespace TauCeti.MonoidAlgebra
 
 open _root_.MonoidAlgebra
 
-/-- If the target of a commutative-monoid homomorphism `p : M →* N` is covered by finitely many
-translates of the image of `p`, then `R[N]` is a finite `R[M]`-module along `mapDomainRingHom R p`
-over any commutative semiring `R`. -/
+/-- If the target of a commutative-monoid homomorphism {lean}`p : M →* N` is covered by finitely
+many translates of the image of {lean}`p`, then $`R[N]` is a finite $`R[M]`-module along
+{lean}`mapDomainRingHom R p` over any commutative semiring {lean}`R`. -/
 @[to_additive (dont_translate := R)
   TauCeti.AddMonoidAlgebra.mapDomainRingHom_moduleFinite_of_exists_finset_add
   /-- If the target of a commutative additive-monoid homomorphism `p : M →+ N` is covered by
@@ -233,10 +242,10 @@ theorem mapDomainRingHom_moduleFinite_of_exists_finset_mul {M N : Type*} [CommMo
     let ⟨z, hz, s, hx⟩ := hF_mul x
     ⟨⟨z, hz⟩, s, hx⟩
 
-/-- If the target of a commutative-monoid homomorphism `p : M →* N` is covered by finitely many
-translates of the image of `p`, then `mapDomainRingHom R p` is a finite ring homomorphism over any
-commutative ring `R` (`RingHom.Finite` requires commutative rings; see
-`TauCeti.MonoidAlgebra.mapDomainRingHom_moduleFinite_of_exists_finset_mul` for commutative
+/-- If the target of a commutative-monoid homomorphism {lean}`p : M →* N` is covered by finitely
+many translates of the image of {lean}`p`, then {lean}`mapDomainRingHom R p` is a finite ring
+homomorphism over any commutative ring {lean}`R` ({name}`RingHom.Finite` requires commutative rings;
+see {name}`TauCeti.MonoidAlgebra.mapDomainRingHom_moduleFinite_of_exists_finset_mul` for commutative
 semirings). -/
 @[to_additive (dont_translate := R)
   TauCeti.AddMonoidAlgebra.mapDomainRingHom_finite_of_exists_finset_add
@@ -251,9 +260,9 @@ theorem mapDomainRingHom_finite_of_exists_finset_mul {M N : Type*} [CommMonoid M
     (mapDomainRingHom R p).Finite :=
   mapDomainRingHom_moduleFinite_of_exists_finset_mul p hF R
 
-/-- If every element of a finitely generated commutative monoid `N` has a positive power in the
-image of `p : M →* N`, then `R[N]` is a finite `R[M]`-module along `mapDomainRingHom R p` over any
-commutative semiring `R`. -/
+/-- If every element of a finitely generated commutative monoid {lean}`N` has a positive power in
+the image of {lean}`p : M →* N`, then $`R[N]` is a finite $`R[M]`-module along
+{lean}`mapDomainRingHom R p` over any commutative semiring {lean}`R`. -/
 @[to_additive (dont_translate := R)
   TauCeti.AddMonoidAlgebra.mapDomainRingHom_moduleFinite_of_forall_mem_nsmulSaturation
   /-- If every element of a finitely generated commutative additive monoid `N` has a positive
@@ -270,9 +279,9 @@ theorem mapDomainRingHom_moduleFinite_of_forall_mem_powSaturation {M N : Type*} 
   obtain ⟨z, hz, _, ⟨s, rfl⟩, hx⟩ := hF x (Submonoid.mem_top x)
   exact ⟨z, hz, s, hx⟩
 
-/-- If every element of a finitely generated commutative monoid `N` has a positive power in the
-image of `p : M →* N`, then `mapDomainRingHom R p` is a finite ring homomorphism over any
-commutative ring `R`. -/
+/-- If every element of a finitely generated commutative monoid {lean}`N` has a positive power in
+the image of {lean}`p : M →* N`, then {lean}`mapDomainRingHom R p` is a finite ring homomorphism
+over any commutative ring {lean}`R`. -/
 @[to_additive (dont_translate := R)
   TauCeti.AddMonoidAlgebra.mapDomainRingHom_finite_of_forall_mem_nsmulSaturation
   /-- If every element of a finitely generated commutative additive monoid `N` has a positive
@@ -288,9 +297,10 @@ end TauCeti.MonoidAlgebra
 
 namespace Submonoid.FG
 
-/-- If `S ≤ T ≤ S.powSaturation` in a commutative monoid `M` and `T` is finitely generated, then
-`R[T]` is a finite `R[S]`-module along `MonoidAlgebra.mapDomainRingHom R (Submonoid.inclusion hST)`
-over any commutative semiring `R`. -/
+/-- If $`S \le T` and $`T \le` {name}`Submonoid.powSaturation` of $`S` in a commutative monoid
+{lean}`M` and {lean}`T` is finitely generated, then $`R[T]` is a finite $`R[S]`-module along
+{lean}`MonoidAlgebra.mapDomainRingHom R (Submonoid.inclusion hST)` over any commutative semiring
+{lean}`R`. -/
 @[to_additive (dont_translate := R)
   /-- If `S ≤ T ≤ S.nsmulSaturation` in a commutative additive monoid `M` and `T` is finitely
   generated, then `R[T]` is a finite `R[S]`-module along
@@ -304,9 +314,10 @@ theorem moduleFinite_mapDomainRingHom_inclusion_of_le_powSaturation {M : Type*} 
   TauCeti.MonoidAlgebra.mapDomainRingHom_moduleFinite_of_exists_finset_mul _
     (Submonoid.exists_finset_inclusion_mul hST (hT.exists_finset_subset_forall_exists_mul hTS)) R
 
-/-- If `S ≤ T ≤ S.powSaturation` in a commutative monoid `M` and `T` is finitely generated, then
-`MonoidAlgebra.mapDomainRingHom R (Submonoid.inclusion hST)` is a finite ring homomorphism over any
-commutative ring `R`. -/
+/-- If $`S \le T` and $`T \le` {name}`Submonoid.powSaturation` of $`S` in a commutative monoid
+{lean}`M` and {lean}`T` is finitely generated, then
+{lean}`MonoidAlgebra.mapDomainRingHom R (Submonoid.inclusion hST)` is a finite ring homomorphism
+over any commutative ring {lean}`R`. -/
 @[to_additive (dont_translate := R)
   /-- If `S ≤ T ≤ S.nsmulSaturation` in a commutative additive monoid `M` and `T` is finitely
   generated, then `AddMonoidAlgebra.mapDomainRingHom R (AddSubmonoid.inclusion hST)` is a finite
@@ -323,17 +334,17 @@ namespace AddSubmonoid.FG
 
 open AddMonoidAlgebra
 
-/-- For a finitely generated submonoid `S` of a free abelian group `L`, `R[S.nsmulSaturation]` is
-a finite `R[S]`-algebra over any commutative ring `R`. -/
+/-- For a finitely generated submonoid {lean}`S` of a free abelian group {lean}`L`,
+{lean}`R[S.nsmulSaturation]` is a finite $`R[S]`-algebra over any commutative ring {lean}`R`. -/
 theorem finite_mapDomainRingHom_inclusion_nsmulSaturation {L : Type*} [AddCommGroup L]
     [Module.Free ℤ L] {S : AddSubmonoid L} (hS : S.FG) (R : Type*) [CommRing R] :
     (mapDomainRingHom R (AddSubmonoid.inclusion S.le_nsmulSaturation)).Finite :=
   hS.nsmulSaturation.finite_mapDomainRingHom_inclusion_of_le_nsmulSaturation R
     S.le_nsmulSaturation le_rfl
 
-/-- For a finitely generated submonoid `S` of an abelian group `G`, the algebra of the saturation
-of `S` inside `AddSubgroup.closure (S : Set G)` is a finite `R[S]`-algebra over any commutative
-ring `R`. -/
+/-- For a finitely generated submonoid {lean}`S` of an abelian group {lean}`G`, the algebra of the
+saturation of {lean}`S` inside {lean}`AddSubgroup.closure (S : Set G)` is a finite $`R[S]`-algebra
+over any commutative ring {lean}`R`. -/
 theorem finite_mapDomainRingHom_inclusion_nsmulSaturation_inf_closure {G : Type*} [AddCommGroup G]
     {S : AddSubmonoid G} (hS : S.FG) (R : Type*) [CommRing R] :
     (mapDomainRingHom R

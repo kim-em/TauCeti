@@ -8,32 +8,36 @@ module
 public import TauCeti.Algebra.MonoidAlgebra.LocalRing
 public import TauCeti.Algebra.MonoidAlgebra.RelationModule.Basic
 public import TauCeti.Algebra.Module.ProjectiveCover.Surjection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relation modules of a finite group over a local ring
 
-Let `G` be a finite group and `R` a local ring. A generating family `g : ι → G` indexed by a finite
-type gives Lyndon's exact sequence `0 → relationModule R G g → R[G]^ι → I_G → 0`. This file proves
-that for two generating families `g` and `g'` indexed by finite types of the same cardinality the
-presentation maps onto `I_G` differ by an isomorphism of the free modules, so that the relation
+Let $`G` be a finite group and $`R` a local ring. A generating family $`g : \iota \to G` indexed by
+a finite type gives Lyndon's exact sequence
+$`0 \to \operatorname{relationModule}(R, G, g) \to R[G]^\iota \to I_G \to 0`. This file proves that
+for two generating families $`g` and $`g'` indexed by finite types of the same cardinality the
+presentation maps onto $`I_G` differ by an isomorphism of the free modules, so that the relation
 module depends, up to isomorphism, only on the group and the number of generators. No completeness
-of `R` is needed. For `R = ℤ_p` this is the independence of `R^ab(p)` from the chosen generators
-used in the computation of the generator rank of the absolute Galois group of a `p`-adic field
-(NSW (5.6.6), (7.4.1)).
+of $`R` is needed. For $`R = \mathbb{Z}_p` this is the independence of $`R^{ab}(p)` from the chosen
+generators used in the computation of the generator rank of the absolute Galois group of a $`p`-adic
+field (NSW (5.6.6), (7.4.1)).
 
 ## Main results
 
-* `TauCeti.MonoidAlgebra.exists_linearEquiv_linearCombination_comp_eq`: the presentation maps
-  `e_i ↦ g_i - 1` and `e_k ↦ g'_k - 1` of two generating families of the same size differ by an
-  isomorphism of free modules.
-* `TauCeti.MonoidAlgebra.nonempty_relationModule_linearEquiv_of_closure`: two generating families
-  of the same size have isomorphic relation modules.
+* {forward}`TauCeti.MonoidAlgebra.exists_linearEquiv_linearCombination_comp_eq`: the presentation
+  maps $`e_i \mapsto g_i - 1` and $`e_k \mapsto g'_k - 1` of two generating families of the same
+  size differ by an isomorphism of free modules.
+* {forward}`TauCeti.MonoidAlgebra.nonempty_relationModule_linearEquiv_of_closure`: two generating
+  families of the same size have isomorphic relation modules.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, second edition, (5.6.6),
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, second edition, (5.6.6),
   (5.6.10) and (7.4.1).
-* K. W. Gruenberg, *Relation modules of finite groups*, CBMS Regional Conference Series in
+* K. W. Gruenberg, _Relation modules of finite groups_, CBMS Regional Conference Series in
   Mathematics 25, American Mathematical Society (1976).
 -/
 
@@ -49,9 +53,9 @@ variable (R : Type u) [CommRing R] [IsLocalRing R] {G : Type v} [Group G] {ι : 
 
 variable [Finite G]
 
-/-- **Lyndon's sequence is right exact modulo `𝔪`.** An element of the augmentation ideal that
-reduces to zero modulo the maximal ideal is the image, under `e_i ↦ g_i - 1` for a generating
-family, of a family that reduces to zero. -/
+/-- *Lyndon's sequence is right exact modulo $`\mathfrak{m}`.* An element of the augmentation ideal
+that reduces to zero modulo the maximal ideal is the image, under $`e_i \mapsto g_i - 1` for a
+generating family, of a family that reduces to zero. -/
 private theorem exists_linearCombination_eq_of_mapRingHom_residue_eq_zero {g : ι → G}
     (hg : Subgroup.closure (Set.range g) = ⊤) {x : MonoidAlgebra R G}
     (hx : augmentation R G x = 0) (hx' : mapRingHom G (residue R) x = 0) :
@@ -80,8 +84,8 @@ private theorem exists_linearCombination_eq_of_mapRingHom_residue_eq_zero {g : �
       ← Finset.sum_smul, haug, zero_smul, sub_zero]
     simpa [smul_single'] using hsum
 
-/-- The case of `exists_linearEquiv_linearCombination_comp_eq` where both families are indexed by
-the same type. -/
+/-- The case of {forward}`exists_linearEquiv_linearCombination_comp_eq` where both families are
+indexed by the same type. -/
 private theorem exists_linearEquiv_linearCombination_comp_eq_of_same_index {g g' : ι → G}
     (hg : Subgroup.closure (Set.range g) = ⊤) (hg' : Subgroup.closure (Set.range g') = ⊤) :
     ∃ θ : (ι → MonoidAlgebra R G) ≃ₗ[MonoidAlgebra R G] (ι → MonoidAlgebra R G),
@@ -140,10 +144,11 @@ private theorem exists_linearEquiv_linearCombination_comp_eq_of_same_index {g g'
   choose x hx using fun i ↦ hred (θ₀.symm (fun j ↦ red (y j)) i)
   exact ⟨x, fun i ↦ by rw [hθred, funext hx, LinearEquiv.apply_symm_apply]⟩
 
-/-- **Two generating families of the same size give isomorphic presentations.** For generating
-families `g : ι → G` and `g' : κ → G` of a finite group `G`, indexed by finite types of the same
-cardinality, and a local ring `R`, the maps `R[G]^ι → R[G]`, `e_i ↦ g_i - 1`, and
-`R[G]^κ → R[G]`, `e_k ↦ g'_k - 1`, differ by an isomorphism `R[G]^ι ≃ R[G]^κ`. -/
+/-- *Two generating families of the same size give isomorphic presentations.* For generating
+families $`g : \iota \to G` and $`g' : \kappa \to G` of a finite group {lean}`G`, indexed by finite
+types of the same cardinality, and a local ring {lean}`R`, the maps $`R[G]^{\iota} \to R[G]`,
+$`e_i \mapsto g_i - 1`, and $`R[G]^{\kappa} \to R[G]`, $`e_k \mapsto g'_k - 1`, differ by an
+isomorphism $`R[G]^{\iota} \simeq R[G]^{\kappa}`. -/
 theorem exists_linearEquiv_linearCombination_comp_eq {κ : Type*} [Fintype κ]
     (hcard : Nat.card ι = Nat.card κ) {g : ι → G} {g' : κ → G}
     (hg : Subgroup.closure (Set.range g) = ⊤) (hg' : Subgroup.closure (Set.range g') = ⊤) :
@@ -164,9 +169,9 @@ theorem exists_linearEquiv_linearCombination_comp_eq {κ : Type*} [Fintype κ]
   rw [← e.sum_comp]
   simp only [Equiv.symm_apply_apply]
 
-/-- **The relation module depends only on the number of generators.** Two generating families of a
-finite group `G`, indexed by finite types of the same cardinality, have isomorphic relation modules
-over the group algebra `R[G]` of `G` over a local ring `R`. -/
+/-- *The relation module depends only on the number of generators.* Two generating families of a
+finite group {lean}`G`, indexed by finite types of the same cardinality, have isomorphic relation
+modules over the group algebra $`R[G]` of {lean}`G` over a local ring {lean}`R`. -/
 theorem nonempty_relationModule_linearEquiv_of_closure {κ : Type*} [Fintype κ]
     (hcard : Nat.card ι = Nat.card κ) {g : ι → G} {g' : κ → G}
     (hg : Subgroup.closure (Set.range g) = ⊤) (hg' : Subgroup.closure (Set.range g') = ⊤) :

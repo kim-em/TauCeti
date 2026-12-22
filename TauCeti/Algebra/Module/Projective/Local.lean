@@ -10,28 +10,34 @@ public import Mathlib.RingTheory.Finiteness.Basic
 public import Mathlib.RingTheory.Jacobson.Radical
 public import Mathlib.RingTheory.LocalRing.Defs
 public import TauCeti.LinearAlgebra.End.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective modules with local endomorphism rings
 
-Let `P` be a projective module whose endomorphism ring is local. Then the sum of two proper
-submodules of `P` is proper: if `N ⊔ N' = P`, the surjection `N × N' ⟶ P` splits since `P` is
-projective, writing the identity of `P` as `a + b` with `a` factoring through `N` and `b` through
-`N'`; as `End P` is local, `a` or `b` is invertible, so `N` or `N'` is all of `P`.
+Let $`P` be a projective module whose endomorphism ring is local. Then the sum of two proper
+submodules of $`P` is proper: if $`N \sqcup N' = P`, the surjection $`N \times N' \longrightarrow P`
+splits since $`P` is projective, writing the identity of $`P` as $`a + b` with $`a` factoring
+through $`N` and $`b` through $`N'`; as $`\operatorname{End} P` is local, $`a` or $`b` is
+invertible, so $`N` or $`N'` is all of $`P`.
 
-Consequently every proper submodule lies in the radical `Module.jacobson R P`, and a finitely
-generated such module is *local*: its radical is its unique maximal submodule.
+Consequently every proper submodule lies in the radical {name}`Module.jacobson` of $`P`, and a
+finitely generated such module is _local_: its radical is its unique maximal submodule.
 
 ## Main results
 
-* `Module.Projective.sup_ne_top_of_isLocalRing_end`: the sum of two proper submodules is proper.
-* `Module.Projective.le_jacobson_of_isLocalRing_end`: every proper submodule lies in the radical.
-* `Module.Projective.isCoatom_jacobson_of_isLocalRing_end`: for `P` finitely generated, the radical
-  is the unique maximal submodule.
+* {forward}`Module.Projective.sup_ne_top_of_isLocalRing_end`: the sum of two proper submodules is
+  proper.
+* {forward}`Module.Projective.le_jacobson_of_isLocalRing_end`: every proper submodule lies in the
+  radical.
+* {forward}`Module.Projective.isCoatom_jacobson_of_isLocalRing_end`: for $`P` finitely generated,
+  the radical is the unique maximal submodule.
 
 ## References
 
-* T. Y. Lam, *A First Course in Noncommutative Rings*, 2nd ed., GTM 131, Springer (2001), (21.18)
+* T. Y. Lam, _A First Course in Noncommutative Rings_, 2nd ed., GTM 131, Springer (2001), (21.18)
   and the proof of Theorem (23.6).
 -/
 
@@ -44,8 +50,8 @@ section Semiring
 variable {R P : Type*} [Semiring R] [AddCommMonoid P] [Module R P] [Module.Projective R P]
   [IsLocalRing (Module.End R P)]
 
-/-- **In a projective module with local endomorphism ring, the sum of two proper submodules is
-proper.** -/
+/-- *In a projective module with local endomorphism ring, the sum of two proper submodules is
+proper.* -/
 theorem sup_ne_top_of_isLocalRing_end {N N' : Submodule R P} (hN : N ≠ ⊤) (hN' : N' ≠ ⊤) :
     N ⊔ N' ≠ ⊤ := by
   intro h
@@ -75,7 +81,7 @@ variable {R P : Type*} [Ring R] [AddCommGroup P] [Module R P] [Module.Projective
   [IsLocalRing (Module.End R P)]
 
 /-- In a projective module with local endomorphism ring, every proper submodule lies in the
-radical: a proper submodule not below a maximal submodule `M` would sum with `M` to the whole
+radical: a proper submodule not below a maximal submodule $`M` would sum with $`M` to the whole
 module. -/
 theorem le_jacobson_of_isLocalRing_end {N : Submodule R P} (hN : N ≠ ⊤) :
     N ≤ Module.jacobson R P := by
@@ -84,7 +90,7 @@ theorem le_jacobson_of_isLocalRing_end {N : Submodule R P} (hN : N ≠ ⊤) :
   exact sup_ne_top_of_isLocalRing_end hN hM.1
     (hM.2 _ (lt_of_le_of_ne le_sup_right fun h ↦ hNM (h ▸ le_sup_left)))
 
-/-- **A finitely generated projective module with local endomorphism ring is local**: its radical
+/-- *A finitely generated projective module with local endomorphism ring is local*: its radical
 is its unique maximal submodule. -/
 theorem isCoatom_jacobson_of_isLocalRing_end [Module.Finite R P] :
     IsCoatom (Module.jacobson R P) := by

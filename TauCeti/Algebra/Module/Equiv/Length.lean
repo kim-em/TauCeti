@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.Length
 
+set_option doc.verso true
+
 /-!
 # Length under semilinear equivalences
 

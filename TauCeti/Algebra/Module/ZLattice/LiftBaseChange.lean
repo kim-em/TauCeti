@@ -14,54 +14,62 @@ import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.LinearAlgebra.TensorProduct.Basis
 import Mathlib.RingTheory.Flat.TorsionFree
 import TauCeti.GroupTheory.FiniteAbelian.IntegralDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely generated abelian groups with injective real extension
 
-Let `H` be a finitely generated abelian group and `l : H → E` an additive map into a real normed
-space whose real extension `ℝ ⊗[ℤ] H → E`, `r ⊗ x ↦ r • l x`, is injective. Then `l` has finite
-preimages of bounded sets (`LinearMap.finite_preimage_of_injective_liftBaseChange`). Under this
-hypothesis the kernel of `l` is exactly the torsion subgroup of `H`, which is finite, and the
-images of a basis of the free part are linearly independent over `ℝ`, so they span a discrete
-subgroup of their real span.
+Let $`H` be a finitely generated abelian group and $`l : H \to E` an additive map into a real normed
+space whose real extension $`\mathbb{R} \otimes_{\mathbb{Z}} H \to E`,
+$`r \otimes x \mapsto r \cdot l x`, is injective. Then $`l` has finite preimages of bounded sets
+({forward}`LinearMap.finite_preimage_of_injective_liftBaseChange`). Under this hypothesis the kernel
+of $`l` is exactly the torsion subgroup of $`H`, which is finite, and the images of a basis of the
+free part are linearly independent over $`\mathbb{R}`, so they span a discrete subgroup of their
+real span.
 
-The hypothesis cannot be weakened to injectivity of `l` itself: the map `ℤ² → ℝ`,
-`(a, b) ↦ a + b √2`, is injective, but its image is dense, so the preimage of `[-1, 1]` is
-infinite.
+The hypothesis cannot be weakened to injectivity of $`l` itself: the map
+$`\mathbb{Z}^2 \to \mathbb{R}`, $`(a, b) \mapsto a + b \sqrt{2}`, is injective, but its image is
+dense, so the preimage of $`[-1, 1]` is infinite.
 
-The typical instance is the period map of a compact manifold `X`: `H = H₂(X; ℤ)`, and `l` records
-the integrals of finitely many closed forms whose de Rham classes span `H²(X; ℝ)`. By the de Rham
-and universal coefficient theorems its real extension is injective. A bound on these integrals
-then leaves only finitely many integral classes, including their torsion parts. This is the
-finiteness step of Gromov compactness: integrals of a fixed form over a curve are bounded by the
-comass of the form times the area of the curve.
+The typical instance is the period map of a compact manifold $`X`: $`H = H_2(X; \mathbb{Z})`, and
+$`l` records the integrals of finitely many closed forms whose de Rham classes span
+$`H^2(X; \mathbb{R})`. By the de Rham and universal coefficient theorems its real extension is
+injective. A bound on these integrals then leaves only finitely many integral classes, including
+their torsion parts. This is the finiteness step of Gromov compactness: integrals of a fixed form
+over a curve are bounded by the comass of the form times the area of the curve.
 
-A family `θ i : H →+ ℝ` that spans the real vector space `H →+ ℝ` gives such an `l`: evaluation
-at the `θ i` has injective real extension `ℝ ⊗[ℤ] H → (ι → ℝ)`, already for finitely many of
-the `θ i`, and only finitely many `A : H` satisfy `∀ i, |θ i A| ≤ C i`. Torsion elements are not
-lost: each such window contains whole cosets of the finite torsion subgroup. The spanning
-hypothesis cannot be weakened to joint injectivity modulo torsion, by the same `ℤ²` example. For
-the period maps of closed forms on a manifold the spanning hypothesis is de Rham's theorem on
-periods (`TauCeti.span_range_closedFormHomologyPeriod`), which is how Gromov's finiteness of the
-classes of pseudoholomorphic curves of bounded area is derived
-(`TauCeti.SmoothTwoForm.Tames.finite_setOf_isCurveClass_closedFormHomologyPeriod_le`).
+A family $`\theta i` of additive homomorphisms from $`H` to $`\mathbb{R}` that spans the real vector
+space $`\operatorname{Hom}(H, \mathbb{R})` of additive homomorphisms gives such an $`l`: evaluation
+at the $`\theta i` has injective real extension
+$`\mathbb{R} \otimes_{\mathbb{Z}} H \to (\iota \to \mathbb{R})`, already for finitely many of the
+$`\theta i`, and only finitely many $`A : H` satisfy $`\forall i,\ |\theta i(A)| \le C i`. Torsion
+elements are not lost: each such window contains whole cosets of the finite torsion subgroup. The
+spanning hypothesis cannot be weakened to joint injectivity modulo torsion, by the same
+$`\mathbb{Z}^2` example. For the period maps of closed forms on a manifold the spanning hypothesis
+is de Rham's theorem on periods
+({name (scope := "TauCeti.Geometry.Manifold.SmoothSingular.DeRham.PrescribedPeriods")}`TauCeti.span_range_closedFormHomologyPeriod`),
+which is how Gromov's finiteness of the classes of pseudoholomorphic curves of bounded area is
+derived
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.ComassBound")}`TauCeti.SmoothTwoForm.Tames.finite_setOf_isCurveClass_closedFormHomologyPeriod_le`).
 
 ## Main results
 
-* `LinearIndependent.finite_setOf_sum_intCast_smul_mem`: only finitely many integer
+* {forward}`LinearIndependent.finite_setOf_sum_intCast_smul_mem`: only finitely many integer
   combinations of linearly independent vectors lie in a bounded set.
-* `LinearMap.finite_preimage_of_injective_liftBaseChange`: the preimage of a bounded set is
+* {forward}`LinearMap.finite_preimage_of_injective_liftBaseChange`: the preimage of a bounded set is
   finite.
-* `TauCeti.liftBaseChange_pi_injective_of_span_eq_top`: evaluation at a family spanning
-  `H →+ ℝ` has injective real extension.
-* `TauCeti.exists_finset_liftBaseChange_pi_injective`: finitely many members of such a family
-  already have injective real extension.
-* `TauCeti.finite_setOf_forall_abs_apply_le`: only finitely many elements have all pairings
+* {forward}`TauCeti.liftBaseChange_pi_injective_of_span_eq_top`: evaluation at a family spanning
+  $`\operatorname{Hom}(H, \mathbb{R})` of additive homomorphisms has injective real extension.
+* {forward}`TauCeti.exists_finset_liftBaseChange_pi_injective`: finitely many members of such a
+  family already have injective real extension.
+* {forward}`TauCeti.finite_setOf_forall_abs_apply_le`: only finitely many elements have all pairings
   with such a family in a bounded window.
 
 ## References
 
-* M. Gromov, *Pseudo holomorphic curves in symplectic manifolds*, Invent. Math. 82 (1985),
+* M. Gromov, _Pseudo holomorphic curves in symplectic manifolds_, Invent. Math. 82 (1985),
   307–347.
 -/
 
@@ -104,8 +112,9 @@ namespace LinearMap
 
 variable {H E : Type*} [AddCommGroup H] [AddGroup.FG H] [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- A finitely generated abelian group `H` mapped additively into a real normed space, with
-injective real extension `ℝ ⊗[ℤ] H → E`, has finite preimages of bounded sets. -/
+/-- A finitely generated abelian group {lean}`H` mapped additively into a real normed space, with
+injective real extension $`\mathbb{R} \otimes_{\mathbb{Z}} H \to E`, has finite preimages of bounded
+sets. -/
 theorem finite_preimage_of_injective_liftBaseChange (l : H →ₗ[ℤ] E)
     (hl : Function.Injective (l.liftBaseChange ℝ)) {s : Set E} (hs : Bornology.IsBounded s) :
     (l ⁻¹' s).Finite := by
@@ -150,9 +159,11 @@ open Set
 
 variable {H ι : Type*} [AddCommGroup H]
 
-/-- If the real-valued homomorphisms `θ i` span `H →+ ℝ`, then evaluation at them has injective
-real extension `ℝ ⊗[ℤ] H → (ι → ℝ)`. For finite `ι` this is the injectivity hypothesis of
-`TauCeti.IsComassBounded.finite_setOf_area_le`. -/
+/-- If the real-valued homomorphisms $`\theta i` span {lean}`H →+ ℝ`, then evaluation at them has
+injective real extension $`\mathbb{R} \otimes_{\mathbb{Z}} H \to (\iota \to \mathbb{R})`. For finite
+{lean}`ι` this is the injectivity hypothesis of
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.AreaWindow")}`TauCeti.IsComassBounded.finite_setOf_area_le`.
+-/
 theorem liftBaseChange_pi_injective_of_span_eq_top (θ : ι → H →+ ℝ)
     (hθ : Submodule.span ℝ (range θ) = ⊤) :
     Function.Injective
@@ -175,9 +186,10 @@ theorem liftBaseChange_pi_injective_of_span_eq_top (θ : ι → H →+ ℝ)
     | smul => simp_all
   simpa using hx' (Ψ.symm φ) (by simp [hθ])
 
-/-- **Finitely many homomorphisms suffice.** In a finitely generated abelian group `H`, if the
-real-valued homomorphisms `θ i` span `H →+ ℝ`, then finitely many of them, indexed by a finset `s`,
-already have injective real extension `ℝ ⊗[ℤ] H → (s → ℝ)`. -/
+/-- *Finitely many homomorphisms suffice.* In a finitely generated abelian group {lean}`H`, if the
+real-valued homomorphisms $`\theta i` span {lean}`H →+ ℝ`, then finitely many of them, indexed by a
+finset $`s`, already have injective real extension
+$`\mathbb{R} \otimes_{\mathbb{Z}} H \to (s \to \mathbb{R})`. -/
 theorem exists_finset_liftBaseChange_pi_injective [AddGroup.FG H] (θ : ι → H →+ ℝ)
     (hθ : Submodule.span ℝ (range θ) = ⊤) :
     ∃ s : Finset ι, Function.Injective
@@ -193,9 +205,9 @@ theorem exists_finset_liftBaseChange_pi_injective [AddGroup.FG H] (θ : ι → H
   refine eq_top_iff.2 (hθ ▸ hbspan ▸ Submodule.span_mono fun f hf ↦ ?_)
   exact ⟨⟨c ⟨f, hf⟩, Finset.mem_image_of_mem c (Finset.mem_univ _)⟩, hc ⟨f, hf⟩⟩
 
-/-- **Bounded real pairings cut out a finite set.** In a finitely generated abelian group `H`, if
-the real-valued homomorphisms `θ i` span `H →+ ℝ`, then only finitely many elements have all
-pairings `|θ i A| ≤ C i`. -/
+/-- *Bounded real pairings cut out a finite set.* In a finitely generated abelian group {lean}`H`,
+if the real-valued homomorphisms $`\theta i` span {lean}`H →+ ℝ`, then only finitely many elements
+have all pairings $`|\theta i A| \le C i`. -/
 theorem finite_setOf_forall_abs_apply_le [AddGroup.FG H] (θ : ι → H →+ ℝ)
     (hθ : Submodule.span ℝ (range θ) = ⊤) (C : ι → ℝ) :
     {A : H | ∀ i, |θ i A| ≤ C i}.Finite := by

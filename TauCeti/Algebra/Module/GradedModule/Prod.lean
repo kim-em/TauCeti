@@ -11,20 +11,24 @@ public import Mathlib.LinearAlgebra.Prod
 public import Mathlib.Algebra.GradedMulAction
 
 import TauCeti.Algebra.DirectSum.Internal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of internally graded modules
 
-The product of two internally graded modules has the componentwise grading. This supplies
-the grading on finite biproducts and mapping cones of curved differential graded modules.
-Its pieces are the containment product grading `TauCeti.Graded.prod` of the two families of pieces
-(`TauCeti.InternalGrading.prod_piece_eq`), so the degrees of the projections, the inclusions and
-products of maps (`LinearMap.isHomogeneous_inl`, `LinearMap.IsHomogeneous.prodMap`) are those of
-`TauCeti.LinearAlgebra.Graded.Prod`.
+The product of two internally graded modules has the componentwise grading. This supplies the
+grading on finite biproducts and mapping cones of curved differential graded modules. Its pieces are
+the containment product grading {name}`TauCeti.Graded.prod` of the two families of pieces
+({forward}`TauCeti.InternalGrading.prod_piece_eq`), so the degrees of the projections, the
+inclusions and products of maps ({name}`LinearMap.isHomogeneous_inl`,
+{name}`LinearMap.IsHomogeneous.prodMap`) are those of {module}`TauCeti.LinearAlgebra.Graded.Prod`.
 
-For decompositions `𝒜` and `ℬ`, the coordinatewise pieces `(𝒜 i).prod (ℬ i)` form a decomposition
-(`DirectSum.instDecompositionProd`), whose components are the pairs of components
-(`DirectSum.coe_decompose_prod`).
+For decompositions $`\mathcal{A}` and $`\mathcal{B}`, the coordinatewise pieces
+$`\mathcal{A}_i \times \mathcal{B}_i` form a decomposition
+({forward}`DirectSum.instDecompositionProd`), whose components are the pairs of components
+({forward}`DirectSum.coe_decompose_prod`).
 -/
 
 public section
@@ -101,7 +105,7 @@ noncomputable def prod : InternalGrading R (M × N) ι := by
     (coeLinearMap_comp_prodDecompose G H) (prodDecompose_comp_coeLinearMap G H)
   exact InternalGrading.ofDecomposition fun p ↦ (G.piece p).prod (H.piece p)
 
-/-- The degree-`p` piece of the product is the product of the degree-`p` pieces. -/
+/-- The degree-{lean}`p` piece of the product is the product of the degree-{lean}`p` pieces. -/
 @[simp]
 theorem prod_piece (p : ι) : (G.prod H).piece p = (G.piece p).prod (H.piece p) := by
   simp only [prod, ofDecomposition_piece]

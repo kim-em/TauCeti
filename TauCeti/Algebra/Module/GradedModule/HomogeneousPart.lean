@@ -8,30 +8,34 @@ module
 public import Mathlib.Algebra.GradedMulAction
 public import TauCeti.Algebra.Module.GradedModule.Internal
 import TauCeti.Algebra.DirectSum.Internal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous parts of linear maps
 
-The degree-`r` part of a map sends a homogeneous input of degree `p` to the
-degree-`(p + r)` projection of its image. Summing over the finite homogeneous decomposition
-of the input defines this operation even when the map is not a finite sum of homogeneous maps.
-The degrees lie in any cancellative commutative additive monoid, for example `ℤ` or the character
-lattice of a torus.
+The degree-$`r` part of a map sends a homogeneous input of degree $`p` to the degree-$`(p + r)`
+projection of its image. Summing over the finite homogeneous decomposition of the input defines this
+operation even when the map is not a finite sum of homogeneous maps. The degrees lie in any
+cancellative commutative additive monoid, for example $`\mathbb{Z}` or the character lattice of a
+torus.
 
-`InternalGrading.homogeneousPart` is linear over the coefficient semiring of the grading.
-`InternalGrading.homogeneousPartOfGradedSMul` instead preserves linearity over a graded scalar
-semiring acting compatibly on both modules. Its action need not be related to the coefficient
-action by a scalar tower.
+{forward (full := TauCeti.InternalGrading.homogeneousPart)}`InternalGrading.homogeneousPart` is
+linear over the coefficient semiring of the grading.
+{forward (full := TauCeti.InternalGrading.homogeneousPartOfGradedSMul)}`InternalGrading.homogeneousPartOfGradedSMul`
+instead preserves linearity over a graded scalar semiring acting compatibly on both modules. Its
+action need not be related to the coefficient action by a scalar tower.
 
 The construction is shared by homogeneous splittings, polynomial-linear retractions, and the
 degree-zero lift that makes projective underlying modules projective in the graded category.
-Likewise, a map of degree `r` with values in the range of an injective degree-zero map factors
-through it by a map of degree `r`: injectivity forces the ungraded factorization to be
+Likewise, a map of degree $`r` with values in the range of an injective degree-zero map factors
+through it by a map of degree $`r`: injectivity forces the ungraded factorization to be
 homogeneous.
 
 ## References
 
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Section 2.3, for graded
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Section 2.3, for graded
   projective modules and the homogeneous-component argument.
 -/
 
@@ -78,8 +82,8 @@ private theorem homogeneousPartAddHom_map_smul {A : Type uA}
       (· + s) (add_left_injective s) (fun _ _ hy ↦ hH hy) (p + r) (f x)).symm
   | add x y hx hy => simp [smul_add, hx, hy]
 
-/-- The degree-`r` part of a coefficient-linear map. On each degree-`p` input component it
-retains the degree-`(p + r)` component of the image. -/
+/-- The degree-{lean}`r` part of a coefficient-linear map. On each degree-$`p` input component it
+retains the degree-$`(p + r)` component of the image. -/
 def homogeneousPart (f : M →ₗ[k] N) (r : ι) : M →ₗ[k] N where
   toFun := homogeneousPartAddHom G H f.toAddMonoidHom r
   map_add' := map_add _
@@ -102,7 +106,7 @@ theorem homogeneousPart_apply_smul {A : Type uA} [DistribSMul A M] [DistribSMul 
     G.homogeneousPart H f r (a • x) = a • G.homogeneousPart H f r x :=
   homogeneousPartAddHom_map_smul G H f.toAddMonoidHom r s a hf hG hH x
 
-/-- The degree-`r` part is homogeneous of degree `r`. -/
+/-- The degree-{lean}`r` part is homogeneous of degree {lean}`r`. -/
 @[simp]
 theorem isHomogeneous_homogeneousPart (f : M →ₗ[k] N) (r : ι) :
     LinearMap.IsHomogeneous (G.homogeneousPart H f r) G.piece H.piece r := by
@@ -120,7 +124,8 @@ theorem homogeneousPart_eq_self (f : M →ₗ[k] N) (r : ι)
   rw [G.homogeneousPart_apply_of_mem H f r hx]
   exact DirectSum.decompose_of_mem_same H.piece (hf.map_mem hx)
 
-/-- A map is fixed by its degree-`r` component exactly when it is homogeneous of degree `r`. -/
+/-- A map is fixed by its degree-{lean}`r` component exactly when it is homogeneous of degree
+{lean}`r`. -/
 @[simp]
 theorem homogeneousPart_eq_self_iff (f : M →ₗ[k] N) (r : ι) :
     G.homogeneousPart H f r = f ↔ LinearMap.IsHomogeneous f G.piece H.piece r := by
@@ -164,16 +169,16 @@ private theorem homogeneousPartAddHom_comp_apply_of_mem {A : Type uA} [Semiring 
     homogeneousPartAddHom_apply_of_mem H I f r (hg.map_mem hx), add_assoc]
   rfl
 
-/-- Postcomposition by a degree-`s` homogeneous coefficient-linear map shifts the selected
-component by `s`. -/
+/-- Postcomposition by a degree-{lean}`s` homogeneous coefficient-linear map shifts the selected
+component by {lean}`s`. -/
 theorem comp_homogeneousPart (f : M →ₗ[k] N) (r : ι) {g : N →ₗ[k] P} {s : ι}
     (hg : LinearMap.IsHomogeneous g H.piece I.piece s) :
     g.comp (G.homogeneousPart H f r) = G.homogeneousPart I (g.comp f) (r + s) := by
   refine G.linearMap_ext fun p x hx ↦ ?_
   exact comp_homogeneousPartAddHom_apply_of_mem G H I f.toAddMonoidHom r hg hx
 
-/-- Precomposition by a degree-`s` homogeneous coefficient-linear map shifts the selected
-component by `s`. -/
+/-- Precomposition by a degree-{lean}`s` homogeneous coefficient-linear map shifts the selected
+component by {lean}`s`. -/
 theorem homogeneousPart_comp (f : N →ₗ[k] P) (r : ι) {g : M →ₗ[k] N} {s : ι}
     (hg : LinearMap.IsHomogeneous g G.piece H.piece s) :
     G.homogeneousPart I (f.comp g) (s + r) = (H.homogeneousPart I f r).comp g := by
@@ -202,8 +207,9 @@ private theorem homogeneousPartAddHom_map_smul_of_graded (f : M →ₗ[A] N) (r 
       (fun _ _ hy ↦ by simpa [add_comm] using SetLike.GradedSMul.smul_mem a.property hy) x
   | add a b ha hb => simp [add_smul, ha, hb]
 
-/-- The degree-`r` part of an `A`-linear map for a common graded scalar action. The coefficient
-and scalar semirings may act independently, and the scalar pieces may be any additive subobjects.
+/-- The degree-{lean}`r` part of an {lean}`A`-linear map for a common graded scalar action. The
+coefficient and scalar semirings may act independently, and the scalar pieces may be any additive
+subobjects.
 -/
 def homogeneousPartOfGradedSMul (f : M →ₗ[A] N) (r : ι) : M →ₗ[A] N where
   toFun := homogeneousPartAddHom G H f.toAddMonoidHom r
@@ -265,7 +271,8 @@ theorem exists_finset_homogeneousPartOfGradedSMul_eq_zero [Module.Finite A M] (f
   exact hr (Finset.mem_biUnion.2 ⟨x, Finset.mem_coe.1 hx, Finset.mem_biUnion.2 ⟨p, hp,
     Finset.mem_preimage.2 (DFinsupp.mem_support_iff.2 fun h ↦ hne (by simp [h]))⟩⟩)
 
-/-- A graded-scalar map is fixed by its degree-`r` component exactly when it has degree `r`. -/
+/-- A graded-scalar map is fixed by its degree-{lean}`r` component exactly when it has degree
+{lean}`r`. -/
 @[simp]
 theorem homogeneousPartOfGradedSMul_eq_self_iff (f : M →ₗ[A] N) (r : ι) :
     G.homogeneousPartOfGradedSMul H 𝒜 f r = f ↔
@@ -289,7 +296,8 @@ theorem homogeneousPartOfGradedSMul_add (f g : M →ₗ[A] N) (r : ι) :
 variable {P : Type uP} [AddCommMonoid P] [Module k P] [Module A P]
   (I : InternalGrading k P ι) [SetLike.GradedSMul 𝒜 I.piece]
 
-/-- Postcomposition by a degree-`s` homogeneous map shifts the selected component by `s`. -/
+/-- Postcomposition by a degree-{lean}`s` homogeneous map shifts the selected component by
+{lean}`s`. -/
 theorem comp_homogeneousPartOfGradedSMul (f : M →ₗ[A] N) (r : ι) {g : N →ₗ[A] P} {s : ι}
     (hg : LinearMap.IsHomogeneous g H.piece I.piece s) :
     g.comp (G.homogeneousPartOfGradedSMul H 𝒜 f r) =
@@ -297,7 +305,8 @@ theorem comp_homogeneousPartOfGradedSMul (f : M →ₗ[A] N) (r : ι) {g : N →
   refine G.linearMap_ext fun p x hx ↦ ?_
   exact comp_homogeneousPartAddHom_apply_of_mem G H I f.toAddMonoidHom r hg hx
 
-/-- Precomposition by a degree-`s` homogeneous map shifts the selected component by `s`. -/
+/-- Precomposition by a degree-{lean}`s` homogeneous map shifts the selected component by {lean}`s`.
+-/
 theorem homogeneousPartOfGradedSMul_comp (f : N →ₗ[A] P) (r : ι) {g : M →ₗ[A] N} {s : ι}
     (hg : LinearMap.IsHomogeneous g G.piece H.piece s) :
     G.homogeneousPartOfGradedSMul I 𝒜 (f.comp g) (s + r) =
@@ -312,9 +321,9 @@ section Factorization
 variable {A : Type uA} [Semiring A] [Module A M] [Module A N]
   {P : Type uP} [AddCommMonoid P] [Module k P] [Module A P] (I : InternalGrading k P ι)
 
-/-- **Homogeneous factorization through an injective map.** If `f` is injective and homogeneous
-of degree zero, then a map of degree `r` whose range lies in the range of `f` factors through `f`
-by a map of degree `r`. -/
+/-- *Homogeneous factorization through an injective map.* If {lean}`f` is injective and homogeneous
+of degree zero, then a map of degree {lean}`r` whose range lies in the range of {lean}`f` factors
+through {lean}`f` by a map of degree {lean}`r`. -/
 theorem exists_isHomogeneous_comp_eq_of_injective {f : M →ₗ[A] N} (hf : Function.Injective f)
     (hf₀ : LinearMap.IsHomogeneous f G.piece H.piece 0) {χ : P →ₗ[A] N} {r : ι}
     (hχ : LinearMap.IsHomogeneous χ I.piece H.piece r)

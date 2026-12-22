@@ -12,74 +12,88 @@ public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 public import TauCeti.Algebra.Module.ZLattice.RationalModel
 public import TauCeti.LinearAlgebra.BilinearForm.BaseChange
 public import TauCeti.LinearAlgebra.IntegralLattice.Isometry.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real model of a positive definite rational lattice
 
-Let `M` be a positive definite integral lattice in a rational vector space `V`. Extending scalars
-to `ℝ`, the form of `M` becomes a positive definite symmetric bilinear form on `ℝ ⊗[ℚ] V`, hence
-an inner product. The space `ℝ ⊗[ℚ] V` with this inner product is the Euclidean space
-`TauCeti.IntegralLattice.RealModelSpace`, and the image `1 ⊗ M` of the carrier is the
-*real model* `TauCeti.IntegralLattice.realModel` of `M`: a full integral `ℤ`-lattice in it.
+Let $`M` be a positive definite integral lattice in a rational vector space $`V`. Extending scalars
+to $`\mathbb{R}`, the form of $`M` becomes a positive definite symmetric bilinear form on
+$`\mathbb{R} \otimes_{\mathbb{Q}} V`, hence an inner product. The space
+$`\mathbb{R} \otimes_{\mathbb{Q}} V` with this inner product is the Euclidean space
+{forward}`TauCeti.IntegralLattice.RealModelSpace`, and the image $`1 \otimes M` of the carrier is
+the _real model_ {forward}`TauCeti.IntegralLattice.realModel` of $`M`: a full integral
+$`\mathbb{Z}`-lattice in it.
 
-This is the converse of the rational model `ZLattice.ratModel` of an integral lattice in a real
-inner product space, and the two constructions are mutually inverse up to isometry:
+This is the converse of the rational model {name}`ZLattice.ratModel` of an integral lattice in a
+real inner product space, and the two constructions are mutually inverse up to isometry:
 
-* the rational model of the real model of `M` is isometric to `M`
-  (`TauCeti.IntegralLattice.ratModelRealModelIsometry`);
-* the real model of the rational model of an integral full lattice `L ⊆ E` is carried onto `L`
-  by a linear isometry equivalence of its real model space with `E`
-  (`ZLattice.realModelRatModelIsometry`).
+* the rational model of the real model of $`M` is isometric to $`M`
+  ({forward}`TauCeti.IntegralLattice.ratModelRealModelIsometry`);
+* the real model of the rational model of an integral full lattice $`L \subseteq E` is carried onto
+  $`L` by a linear isometry equivalence of its real model space with $`E`
+  ({forward}`ZLattice.realModelRatModelIsometry`).
 
 The rational embedding also identifies the dual carrier with the dual real lattice
-(`realModelDualEquiv`) and the discriminant groups (`realModelDiscriminantGroupEquiv`). The
-latter preserves the discriminant pairing and, for even lattices, the half-norm quadratic map,
-read through `ZLattice.ratModelDiscriminantGroupEquiv`. Thus discriminant-form computations on
+({forward (full := TauCeti.IntegralLattice.realModelDualEquiv)}`realModelDualEquiv`) and the
+discriminant groups
+({forward (full := TauCeti.IntegralLattice.realModelDiscriminantGroupEquiv)}`realModelDiscriminantGroupEquiv`).
+The latter preserves the discriminant pairing and, for even lattices, the half-norm quadratic map,
+read through {name}`ZLattice.ratModelDiscriminantGroupEquiv`. Thus discriminant-form computations on
 the rational lattice apply to the real model without introducing another discriminant form.
 
 Moreover a real linear isometry carrying one real model onto another induces an isometry of the
-rational lattices (`TauCeti.IntegralLattice.Isometry.ofRealModel`), so that facts proved about
-isometry classes of rational lattices, such as non-isometry, transfer to the real models.
+rational lattices ({forward}`TauCeti.IntegralLattice.Isometry.ofRealModel`), so that facts proved
+about isometry classes of rational lattices, such as non-isometry, transfer to the real models.
 
 ## Main definitions
 
-* `TauCeti.IntegralLattice.RealModelSpace M hM`: the real inner product space `ℝ ⊗[ℚ] V`.
-* `TauCeti.IntegralLattice.realModelMap M hM`: the rational embedding `V → ℝ ⊗[ℚ] V`.
-* `TauCeti.IntegralLattice.realModel M hM`: the real model of `M`, a full lattice.
-* `TauCeti.IntegralLattice.realModelCarrierEquiv M hM`: the carrier of `M` is identified with
-  its real model.
-* `TauCeti.IntegralLattice.ratModelRealModelIsometry M hM`: the isometry from `M` to the rational
-  model of its real model.
-* `ZLattice.realModelRatModelIsometry hL`: the linear isometry from the real model space of the
-  rational model of `L` onto `E`.
-* `TauCeti.IntegralLattice.Isometry.ofRealModel`: the isometry of rational lattices induced by an
-  isometry of real models.
+* {forward}`TauCeti.IntegralLattice.RealModelSpace` applied to $`M` and $`hM`: the real inner
+  product space $`\mathbb{R} \otimes_{\mathbb{Q}} V`.
+* {forward}`TauCeti.IntegralLattice.realModelMap` applied to $`M` and $`hM`: the rational embedding
+  $`V \to \mathbb{R} \otimes_{\mathbb{Q}} V`.
+* {forward}`TauCeti.IntegralLattice.realModel` applied to $`M` and $`hM`: the real model of $`M`, a
+  full lattice.
+* {forward}`TauCeti.IntegralLattice.realModelCarrierEquiv` applied to $`M` and $`hM`: the carrier of
+  $`M` is identified with its real model.
+* {forward}`TauCeti.IntegralLattice.ratModelRealModelIsometry` applied to $`M` and $`hM`: the
+  isometry from $`M` to the rational model of its real model.
+* {forward}`ZLattice.realModelRatModelIsometry` applied to $`hL`: the linear isometry from the real
+  model space of the rational model of $`L` onto $`E`.
+* {forward}`TauCeti.IntegralLattice.Isometry.ofRealModel`: the isometry of rational lattices induced
+  by an isometry of real models.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.inner_realModelMap`: the inner product extends the rational form.
-* `TauCeti.IntegralLattice.isIntegral_realModel`: the real model is an integral lattice.
-* `TauCeti.IntegralLattice.linearIndependent_realModelMap_iff`: lattice vectors are independent
-  over `ℤ` exactly when their images in the real model space are independent over `ℝ`.
-* `TauCeti.IntegralLattice.isEven_realModel_iff` and
-  `TauCeti.IntegralLattice.isUnimodular_realModel_iff`: the real model is even, resp. unimodular,
-  exactly when `M` is.
-* `TauCeti.IntegralLattice.RealModelSpace.finrank_eq`: the real model space has the rank of `M`.
-* `TauCeti.IntegralLattice.det_realModel`,
-  `TauCeti.IntegralLattice.natCard_discriminantGroup_realModel`, and
-  `TauCeti.IntegralLattice.IsPosDef.determinant_eq_card_discriminantGroup`: the real model has the
-  determinant of `M`, its discriminant group has the order of that of `M`, and
-  `M.determinant = |M.DiscriminantGroup|`.
-* `ZLattice.map_realModel_realModelRatModelIsometry`: the isometry carries the real model of the
-  rational model onto `L`.
-* `TauCeti.IntegralLattice.Isometry.realModelMap_ofRealModel_apply`: the induced isometry agrees
-  with the real isometry on the rational vectors.
-* `TauCeti.IntegralLattice.map_realModel_ne_realModel`: if two positive definite rational lattices
-  are not isometric, no real linear isometry carries the real model of one onto that of the other.
+* {forward}`TauCeti.IntegralLattice.inner_realModelMap`: the inner product extends the rational
+  form.
+* {forward}`TauCeti.IntegralLattice.isIntegral_realModel`: the real model is an integral lattice.
+* {forward}`TauCeti.IntegralLattice.linearIndependent_realModelMap_iff`: lattice vectors are
+  independent over $`\mathbb{Z}` exactly when their images in the real model space are independent
+  over $`\mathbb{R}`.
+* {forward}`TauCeti.IntegralLattice.isEven_realModel_iff` and
+  {forward}`TauCeti.IntegralLattice.isUnimodular_realModel_iff`: the real model is even, resp.
+  unimodular, exactly when $`M` is.
+* {forward}`TauCeti.IntegralLattice.RealModelSpace.finrank_eq`: the real model space has the rank of
+  $`M`.
+* {forward}`TauCeti.IntegralLattice.det_realModel`,
+  {forward}`TauCeti.IntegralLattice.natCard_discriminantGroup_realModel`, and
+  {forward}`TauCeti.IntegralLattice.IsPosDef.determinant_eq_card_discriminantGroup`: the real model
+  has the determinant of $`M`, its discriminant group has the order of that of $`M`, and
+  $`\operatorname{determinant}(M) = |\operatorname{DiscriminantGroup}(M)|`.
+* {forward}`ZLattice.map_realModel_realModelRatModelIsometry`: the isometry carries the real model
+  of the rational model onto $`L`.
+* {forward}`TauCeti.IntegralLattice.Isometry.realModelMap_ofRealModel_apply`: the induced isometry
+  agrees with the real isometry on the rational vectors.
+* {forward}`TauCeti.IntegralLattice.map_realModel_ne_realModel`: if two positive definite rational
+  lattices are not isometric, no real linear isometry carries the real model of one onto that of the
+  other.
 
 ## References
 
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 -/
 
 public section
@@ -91,8 +105,9 @@ namespace TauCeti.IntegralLattice
 
 variable {V : Type*} [AddCommGroup V] [Module ℚ V]
 
-/-- The real vector space `ℝ ⊗[ℚ] V` of a positive definite integral lattice `M` in `V`. It
-carries the inner product extending the form of `M` (`inner_realModelMap`). -/
+/-- The real vector space $`\mathbb{R} \otimes_{\mathbb{Q}} V` of a positive definite integral
+lattice {lean}`M` in {lean}`V`. It carries the inner product extending the form of {lean}`M`
+({forward}`inner_realModelMap`). -/
 @[expose]
 def RealModelSpace (M : IntegralLattice V) (_hM : M.IsPosDef) : Type _ := ℝ ⊗[ℚ] V
 
@@ -112,15 +127,15 @@ noncomputable instance : Module ℚ (M.RealModelSpace hM) :=
 instance : IsScalarTower ℚ ℝ (M.RealModelSpace hM) :=
   inferInstanceAs (IsScalarTower ℚ ℝ (ℝ ⊗[ℚ] V))
 
-/-- The scalar extension to `ℝ` of the form of a positive definite lattice is positive
+/-- The scalar extension to $`\mathbb{R}` of the form of a positive definite lattice is positive
 definite. -/
 private theorem posDef_baseChange (hM : M.IsPosDef) :
     (M.form.baseChange ℝ).toQuadraticMap.PosDef :=
   have := M.finiteDimensional
   (M.form.posDef_toQuadraticMap_baseChange_iff (K := ℝ)).mpr hM
 
-/-- The inner product structure on `ℝ ⊗[ℚ] V` given by the scalar extension of the form of a
-positive definite lattice. -/
+/-- The inner product structure on $`\mathbb{R} \otimes_{\mathbb{Q}} V` given by the scalar
+extension of the form of a positive definite lattice. -/
 @[instance_reducible]
 noncomputable def core (M : IntegralLattice V) (hM : M.IsPosDef) :
     InnerProductSpace.Core ℝ (M.RealModelSpace hM) where
@@ -158,21 +173,21 @@ end RealModelSpace
 
 variable (M : IntegralLattice V) (hM : M.IsPosDef)
 
-/-- The rational embedding `x ↦ 1 ⊗ x` of `V` into the real model space. -/
+/-- The rational embedding $`x \mapsto 1 \otimes x` of {lean}`V` into the real model space. -/
 noncomputable def realModelMap : V →ₗ[ℚ] M.RealModelSpace hM :=
   TensorProduct.mk ℚ ℝ V 1
 
-/-- The rational embedding sends `x` to the pure tensor `1 ⊗ x`. -/
+/-- The rational embedding sends {lean}`x` to the pure tensor $`1 \otimes x`. -/
 theorem realModelMap_apply (x : V) : M.realModelMap hM x = (1 : ℝ) ⊗ₜ[ℚ] x := (rfl)
 
-/-- The inner product of the real model space extends the rational form of `M`. -/
+/-- The inner product of the real model space extends the rational form of {lean}`M`. -/
 @[simp]
 theorem inner_realModelMap (x y : V) :
     ⟪M.realModelMap hM x, M.realModelMap hM y⟫ = (M.form x y : ℝ) := by
   rw [RealModelSpace.inner_def]
   simp [realModelMap_apply, Algebra.smul_def]
 
-/-- The squared norm in the real model is the rational lattice norm, cast to `ℝ`. -/
+/-- The squared norm in the real model is the rational lattice norm, cast to $`\mathbb{R}`. -/
 @[simp]
 theorem norm_sq_realModelMap (x : V) :
     ‖M.realModelMap hM x‖ ^ 2 = (M.norm x : ℝ) := by
@@ -183,12 +198,12 @@ theorem realModelMap_injective : Function.Injective (M.realModelMap hM) := by
   refine (injective_iff_map_eq_zero _).mpr fun x hx ↦ ?_
   exact (Module.FaithfullyFlat.one_tmul_eq_zero_iff ℚ V x).mp hx
 
-/-- The **real model** of a positive definite integral lattice `M`: the image `1 ⊗ M` of its
-carrier in the Euclidean space `ℝ ⊗[ℚ] V`. -/
+/-- The *real model* of a positive definite integral lattice {lean}`M`: the image $`1 \otimes M` of
+its carrier in the Euclidean space $`\mathbb{R} \otimes_{\mathbb{Q}} V`. -/
 noncomputable def realModel : Submodule ℤ (M.RealModelSpace hM) :=
   M.carrier.map ((M.realModelMap hM).restrictScalars ℤ)
 
-/-- The vectors of the real model are the images `1 ⊗ x` of the carrier vectors `x`. -/
+/-- The vectors of the real model are the images $`1 \otimes x` of the carrier vectors $`x`. -/
 theorem mem_realModel_iff {y : M.RealModelSpace hM} :
     y ∈ M.realModel hM ↔ ∃ x ∈ M.carrier, M.realModelMap hM x = y :=
   Submodule.mem_map
@@ -200,8 +215,8 @@ theorem realModelMap_mem_realModel_iff {x : V} :
   rw [← SetLike.mem_coe, realModel, Submodule.map_coe]
   exact (M.realModelMap_injective hM).mem_set_image
 
-/-- Vectors of the carrier are linearly independent over `ℤ` exactly when their images `1 ⊗ x`
-in the real model space are linearly independent over `ℝ`. -/
+/-- Vectors of the carrier are linearly independent over $`\mathbb{Z}` exactly when their images
+$`1 \otimes x` in the real model space are linearly independent over $`\mathbb{R}`. -/
 theorem linearIndependent_realModelMap_iff {ι : Type*} {x : ι → M} :
     LinearIndependent ℝ (fun j ↦ M.realModelMap hM (x j)) ↔ LinearIndependent ℤ x := by
   refine ⟨fun hx ↦ .of_comp (((M.realModelMap hM).restrictScalars ℤ).comp M.carrier.subtype)
@@ -210,7 +225,8 @@ theorem linearIndependent_realModelMap_iff {ι : Type*} {x : ι → M} :
     (LinearIndependent.iff_fractionRing ℤ ℚ).mp (hx.map' M.carrier.subtype M.carrier.ker_subtype)
   exact Module.Flat.linearIndependent_one_tmul hV
 
-/-- The `ℝ`-basis of the real model space obtained from a `ℤ`-basis of the carrier. -/
+/-- The $`\mathbb{R}`-basis of the real model space obtained from a $`\mathbb{Z}`-basis of the
+carrier. -/
 private noncomputable def realModelBasis :
     Basis (Free.ChooseBasisIndex ℤ M) ℝ (M.RealModelSpace hM) :=
   M.rationalBasis.baseChange ℝ
@@ -219,7 +235,8 @@ private theorem realModelBasis_apply (i : Free.ChooseBasisIndex ℤ M) :
     realModelBasis M hM i = M.realModelMap hM (M.rationalBasis i) :=
   Basis.baseChange_apply ℝ M.rationalBasis i
 
-/-- The real model is spanned over `ℤ` by an `ℝ`-basis of the real model space. -/
+/-- The real model is spanned over $`\mathbb{Z}` by an $`\mathbb{R}`-basis of the real model space.
+-/
 private theorem realModel_eq_span :
     M.realModel hM = Submodule.span ℤ (Set.range (realModelBasis M hM)) := by
   have hb : M.carrier =
@@ -249,17 +266,17 @@ theorem isIntegral_realModel : ZLattice.IsIntegral (M.realModel hM) := by
   refine ⟨M.integralForm ⟨x, hx⟩ ⟨y, hy⟩, ?_⟩
   rw [inner_realModelMap, ← M.integralForm_cast ⟨x, hx⟩ ⟨y, hy⟩, Rat.cast_intCast]
 
-/-- The identification of the carrier of `M` with its real model, `x ↦ 1 ⊗ x`. -/
+/-- The identification of the carrier of {lean}`M` with its real model, $`x \mapsto 1 \otimes x`. -/
 noncomputable def realModelCarrierEquiv : M ≃ₗ[ℤ] M.realModel hM :=
   M.carrier.equivMapOfInjective ((M.realModelMap hM).restrictScalars ℤ)
     (M.realModelMap_injective hM)
 
-/-- The carrier identification sends `x` to `1 ⊗ x`. -/
+/-- The carrier identification sends {lean}`x` to $`1 \otimes x`. -/
 @[simp]
 theorem coe_realModelCarrierEquiv (x : M) :
     (M.realModelCarrierEquiv hM x : M.RealModelSpace hM) = M.realModelMap hM x := (rfl)
 
-/-- The integer-valued inner product of the real model is the integral form of `M`. -/
+/-- The integer-valued inner product of the real model is the integral form of {lean}`M`. -/
 @[simp]
 theorem integralForm_realModelCarrierEquiv (x y : M) :
     (M.isIntegral_realModel hM).integralForm (M.realModelCarrierEquiv hM x)
@@ -268,25 +285,25 @@ theorem integralForm_realModelCarrierEquiv (x y : M) :
   rw [← Rat.cast_intCast (M.integralForm x y), M.integralForm_cast]
   simp [ZLattice.IsIntegral.integralForm_cast]
 
-/-- A positive definite integral lattice `M` is isometric to the rational model of its real
-model: the isometry sends a lattice vector `x` to `1 ⊗ (1 ⊗ x)`. -/
+/-- A positive definite integral lattice {lean}`M` is isometric to the rational model of its real
+model: the isometry sends a lattice vector $`x` to $`1 \otimes (1 \otimes x)`. -/
 noncomputable def ratModelRealModelIsometry :
     Isometry M (ZLattice.ratModel (M.isIntegral_realModel hM)) :=
   .ofCarrierEquiv
     ((M.realModelCarrierEquiv hM).trans (ZLattice.ratModelCarrierEquiv _))
     fun x y ↦ by simp
 
-/-- The isometry from `M` to the rational model of its real model sends a lattice vector to the
-unit pure tensor of its image in the real model. -/
+/-- The isometry from {lean}`M` to the rational model of its real model sends a lattice vector to
+the unit pure tensor of its image in the real model. -/
 theorem ratModelRealModelIsometry_apply_coe (x : M) :
     M.ratModelRealModelIsometry hM x = 1 ⊗ₜ[ℤ] M.realModelCarrierEquiv hM x := by
   simp [ratModelRealModelIsometry]
 
-/-- The real model of `M` is even exactly when `M` is even. -/
+/-- The real model of {lean}`M` is even exactly when {lean}`M` is even. -/
 theorem isEven_realModel_iff : ZLattice.IsEven (M.realModel hM) ↔ M.IsEven :=
   (ZLattice.isEven_ratModel_iff _).symm.trans (M.ratModelRealModelIsometry hM).isEven_iff.symm
 
-/-- The real model of `M` is unimodular exactly when `M` is unimodular. -/
+/-- The real model of {lean}`M` is unimodular exactly when {lean}`M` is unimodular. -/
 theorem isUnimodular_realModel_iff : ZLattice.IsUnimodular (M.realModel hM) ↔ M.IsUnimodular := by
   rw [← ZLattice.isUnimodular_ratModel_iff (M.isIntegral_realModel hM),
     isUnimodular_iff_natCard_discriminantGroup_eq_one,
@@ -409,8 +426,8 @@ theorem discriminantQuadraticMap_realModelDiscriminantGroupEquiv (hE : M.IsEven)
   simpa [Isometry.discriminantQuadraticIsometry_apply] using
     ((M.ratModelRealModelIsometry hM).discriminantQuadraticIsometry hE).map_app x
 
-/-- The discriminant group of the real model of `M` has the order of the discriminant group of
-`M`. -/
+/-- The discriminant group of the real model of {lean}`M` has the order of the discriminant group of
+{lean}`M`. -/
 @[simp]
 theorem natCard_discriminantGroup_realModel :
     Nat.card (ZLattice.DiscriminantGroup (M.realModel hM)) = Nat.card M.DiscriminantGroup :=
@@ -418,7 +435,8 @@ theorem natCard_discriminantGroup_realModel :
     (ZLattice.ratModelDiscriminantGroupEquiv (M.isIntegral_realModel hM)).toEquiv.trans
       (M.ratModelRealModelIsometry hM).discriminantGroupEquiv.symm.toEquiv
 
-/-- The determinant of the real model of `M`, its squared covolume, is the determinant of `M`. -/
+/-- The determinant of the real model of {lean}`M`, its squared covolume, is the determinant of
+{lean}`M`. -/
 @[simp]
 theorem det_realModel [MeasurableSpace (M.RealModelSpace hM)] [BorelSpace (M.RealModelSpace hM)] :
     ZLattice.det (M.realModel hM) = M.determinant := by
@@ -449,8 +467,8 @@ private theorem realModelMap_realModelCarrierEquivOfIsometry
     M'.realModelMap hM' (realModelCarrierEquivOfIsometry f hf x) = f (M.realModelMap hM x) := by
   simp [← coe_realModelCarrierEquiv, realModelCarrierEquivOfIsometry]
 
-/-- A real linear isometry carrying the real model of `M` onto the real model of `M'` induces an
-isometry of the integral lattices `M` and `M'`. -/
+/-- A real linear isometry carrying the real model of {lean}`M` onto the real model of {lean}`M'`
+induces an isometry of the integral lattices {lean}`M` and {lean}`M'`. -/
 noncomputable def ofRealModel (f : M.RealModelSpace hM ≃ₗᵢ[ℝ] M'.RealModelSpace hM')
     (hf : (M.realModel hM).map (f.toLinearEquiv.restrictScalars ℤ).toLinearMap =
       M'.realModel hM') :
@@ -480,9 +498,9 @@ section
 variable {W : Type*} [AddCommGroup W] [Module ℚ W] {M} {hM} {N : IntegralLattice W}
   {hN : N.IsPosDef}
 
-/-- **Non-isometric lattices have non-isometric real models**: if the positive definite rational
-lattices `M` and `N` are not isometric, no real linear isometry of the ambient spaces carries the
-real model of `M` onto that of `N`. -/
+/-- *Non-isometric lattices have non-isometric real models*: if the positive definite rational
+lattices {lean}`M` and {lean}`N` are not isometric, no real linear isometry of the ambient spaces
+carries the real model of {lean}`M` onto that of {lean}`N`. -/
 theorem map_realModel_ne_realModel (hMN : IsEmpty (M.Isometry N))
     (f : M.RealModelSpace hM ≃ₗᵢ[ℝ] N.RealModelSpace hN) :
     (M.realModel hM).map (f.toLinearEquiv.restrictScalars ℤ).toLinearMap ≠ N.realModel hN :=
@@ -507,7 +525,9 @@ open TauCeti.IntegralLattice
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {L : Submodule ℤ E}
 
-/-- The real-linear map `ℝ ⊗[ℚ] (ℚ ⊗[ℤ] L) → E`, `r ⊗ z ↦ r • ratModelMap L z`. -/
+/-- The real-linear map
+$`\mathbb{R} \otimes_{\mathbb{Q}} (\mathbb{Q} \otimes_{\mathbb{Z}} L) \to E`,
+$`r \otimes z \mapsto r \cdot \operatorname{ratModelMap}(L, z)`. -/
 private noncomputable def realModelRatModelLinearMap (L : Submodule ℤ E) :
     ℝ ⊗[ℚ] (ℚ ⊗[ℤ] L) →ₗ[ℝ] E :=
   L.subtype.liftBaseChange ℝ ∘ₗ (AlgebraTensorModule.cancelBaseChange ℤ ℚ ℝ ℝ L).toLinearMap
@@ -535,9 +555,10 @@ private theorem inner_realModelRatModelLinearMap (hL : IsIntegral L)
         ← ratModel_form_cast hL, Algebra.smul_def]
       ring
 
-/-- The real model space of the rational model of an integral full lattice `L` is isometric to
-`E`, by the real-linear extension `r ⊗ z ↦ r • ratModelMap L z` of `ratModelMap L`. It carries the
-real model onto `L` (`map_realModel_realModelRatModelIsometry`). -/
+/-- The real model space of the rational model of an integral full lattice {lean}`L` is isometric to
+{lean}`E`, by the real-linear extension
+$`r \otimes z \mapsto r \cdot \operatorname{ratModelMap}(L, z)` of {lean}`ratModelMap L`. It carries
+the real model onto {lean}`L` ({forward}`map_realModel_realModelRatModelIsometry`). -/
 noncomputable def realModelRatModelIsometry (hL : IsIntegral L) :
     (ratModel hL).RealModelSpace (isPosDef_ratModel hL) ≃ₗᵢ[ℝ] E :=
   LinearIsometry.toLinearIsometryEquiv
@@ -545,21 +566,22 @@ noncomputable def realModelRatModelIsometry (hL : IsIntegral L) :
       (inner_realModelRatModelLinearMap hL x y).trans (RealModelSpace.inner_def x y).symm)
     (RealModelSpace.finrank_eq.trans (finrank_ratModel hL))
 
-/-- The isometry `realModelRatModelIsometry hL` sends `r ⊗ z` to `r • ratModelMap L z`. -/
+/-- The isometry {lean}`realModelRatModelIsometry hL` sends $`r \otimes z` to
+{lean}`r • ratModelMap L z`. -/
 @[simp]
 theorem realModelRatModelIsometry_tmul (hL : IsIntegral L) (r : ℝ) (z : ℚ ⊗[ℤ] L) :
     realModelRatModelIsometry hL (r ⊗ₜ[ℚ] z) = r • ratModelMap L z :=
   realModelRatModelLinearMap_tmul r z
 
-/-- The isometry `realModelRatModelIsometry hL` extends `ratModelMap L`. -/
+/-- The isometry {lean}`realModelRatModelIsometry hL` extends {lean}`ratModelMap L`. -/
 @[simp]
 theorem realModelRatModelIsometry_realModelMap (hL : IsIntegral L) (z : ℚ ⊗[ℤ] L) :
     realModelRatModelIsometry hL ((ratModel hL).realModelMap (isPosDef_ratModel hL) z) =
       ratModelMap L z :=
   (realModelRatModelLinearMap_tmul 1 z).trans (one_smul ℝ _)
 
-/-- The isometry `realModelRatModelIsometry hL` carries the real model of the rational model of
-`L` onto `L`. -/
+/-- The isometry {lean}`realModelRatModelIsometry hL` carries the real model of the rational model
+of {lean}`L` onto {lean}`L`. -/
 theorem map_realModel_realModelRatModelIsometry (hL : IsIntegral L) :
     ((ratModel hL).realModel (isPosDef_ratModel hL)).map
       ((realModelRatModelIsometry hL).toLinearEquiv.restrictScalars ℤ).toLinearMap = L := by

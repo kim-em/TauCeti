@@ -10,14 +10,16 @@ public import TauCeti.Algebra.DirectSum.Component
 public import TauCeti.Algebra.Module.GradedModule.Internal
 import TauCeti.Algebra.DirectSum.Internal
 
+set_option doc.verso true
+
 /-!
 # Scalar action on the bottom component of a graded module
 
-For a module supported in degrees at least `d` over a nonnegatively graded algebra,
-only the degree-zero part of a scalar contributes to the degree-`d` component of a product.
-The degrees need no subtraction, so this applies to both `ℕ`- and `ℤ`-gradings.
+For a module supported in degrees at least $`d` over a nonnegatively graded algebra,
+only the degree-zero part of a scalar contributes to the degree-$`d` component of a product.
+The degrees need no subtraction, so this applies to both $`\mathbb{N}`- and $`\mathbb{Z}`-gradings.
 This allows a map on the bottom piece to extend by zero to higher degrees when its target
-is concentrated in degree `d`.
+is concentrated in degree $`d`.
 -/
 
 public section

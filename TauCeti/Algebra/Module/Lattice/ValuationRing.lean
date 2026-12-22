@@ -8,36 +8,41 @@ module
 public import TauCeti.Algebra.Module.Lattice
 import Mathlib.RingTheory.Finiteness.Cofinite
 import TauCeti.RingTheory.Valuation.ValuationRing.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Full lattices over a valuation ring
 
-Let `R` be a valuation ring with fraction field `K` and `V` a `K`-vector space. A valuation ring
-need not be Noetherian (the ring of integers of `ℂ_p`, or of `ℂ` at a place above `p`, is not),
-so a submodule of a finitely generated `R`-module need not be finitely generated, and
-`Submodule.isFullLattice_comap`, stated for Noetherian rings, does not apply. The part `S ∩ Z` of
-a full lattice `S` lying in a `K`-subspace `Z` is still a full lattice of `Z`: it is the kernel of
-`S → V ⧸ Z`, whose image is finitely generated and torsion-free, hence free, so `S ∩ Z` is a
-direct summand of `S`, hence finitely generated, and it spans `Z` because every vector has a
-nonzero multiple in `S`. Every lattice over `R` is free, so these lattices are free of rank
-`dim Z` (`Submodule.IsFullLattice.finrank_eq`).
+Let $`R` be a valuation ring with fraction field $`K` and $`V` a $`K`-vector space. A valuation ring
+need not be Noetherian (the ring of integers of $`\mathbb{C}_p`, or of $`\mathbb{C}` at a place
+above $`p`, is not), so a submodule of a finitely generated $`R`-module need not be finitely
+generated, and {name}`Submodule.isFullLattice_comap`, stated for Noetherian rings, does not apply.
+The part $`S \cap Z` of a full lattice $`S` lying in a $`K`-subspace $`Z` is still a full lattice of
+$`Z`: it is the kernel of $`S \to V / Z`, whose image is finitely generated and torsion-free, hence
+free, so $`S \cap Z` is a direct summand of $`S`, hence finitely generated, and it spans $`Z`
+because every vector has a nonzero multiple in $`S`. Every lattice over $`R` is free, so these
+lattices are free of rank $`\dim Z` ({name}`Submodule.IsFullLattice.finrank_eq`).
 
 ## Main results
 
-* `Submodule.IsLattice.free_of_valuationRing`: a lattice over a valuation ring is free.
-* `Submodule.isComplemented_comap_subtype_of_valuationRing`: for a finitely generated
-  `R`-submodule `S` and a `K`-subspace `Z`, `S ∩ Z` is a direct summand of `S`, for any algebra
-  map `R → K` (`R` acts on `V` through its image in `K`, again a valuation ring).
-* `Submodule.fg_inf_restrictScalars_of_valuationRing`: `S ∩ Z` is finitely generated.
-* `Submodule.IsFullLattice.inf_of_valuationRing`: the intersection of two full lattices is a full
-  lattice.
-* `Submodule.isFullLattice_comap_of_valuationRing`: the pullback of a full lattice along an
-  injective `K`-linear map is a full lattice; the instance
-  `Submodule.isFullLattice_comap_subtype_of_valuationRing` is the case of a subspace `Z`.
-* `Submodule.isFullLattice_map_inf_of_valuationRing`: for a `K`-subspace `A` and a `K`-linear map
-  `p` with `p A = U`, the image `p (S ∩ A)` is a full lattice of `U`; for subspaces `Z ≤ A` and
-  `p : V → Z` restricting to the identity of `Z`, it contains `S ∩ Z`
-  (`Submodule.comap_subtype_le_map_inf_of_le`, in `TauCeti.LinearAlgebra.Projection.LeftInverse`).
+* {forward}`Submodule.IsLattice.free_of_valuationRing`: a lattice over a valuation ring is free.
+* {forward}`Submodule.isComplemented_comap_subtype_of_valuationRing`: for a finitely generated
+  $`R`-submodule $`S` and a $`K`-subspace $`Z`, $`S \cap Z` is a direct summand of $`S`, for any
+  algebra map $`R \to K` ($`R` acts on $`V` through its image in $`K`, again a valuation ring).
+* {forward}`Submodule.fg_inf_restrictScalars_of_valuationRing`: $`S \cap Z` is finitely generated.
+* {forward}`Submodule.IsFullLattice.inf_of_valuationRing`: the intersection of two full lattices is
+  a full lattice.
+* {forward}`Submodule.isFullLattice_comap_of_valuationRing`: the pullback of a full lattice along an
+  injective $`K`-linear map is a full lattice; the instance
+  {forward}`Submodule.isFullLattice_comap_subtype_of_valuationRing` is the case of a subspace $`Z`.
+* {forward}`Submodule.isFullLattice_map_inf_of_valuationRing`: for a $`K`-subspace $`A` and a
+  $`K`-linear map $`p` with $`p(A) = U`, the image $`p (S \cap A)` is a full lattice of $`U`; for
+  subspaces $`Z \le A` and $`p : V \to Z` restricting to the identity of $`Z`, it contains
+  $`S \cap Z`
+  ({name (scope := "TauCeti.LinearAlgebra.Projection.LeftInverse")}`Submodule.comap_subtype_le_map_inf_of_le`,
+  in {module -checked}`TauCeti.LinearAlgebra.Projection.LeftInverse`).
 
 ## References
 
@@ -57,16 +62,17 @@ variable {R K V W U : Type*} [CommRing R] [IsDomain R] [ValuationRing R] [Field 
   [AddCommGroup U] [Module R U] [Module K U] [IsScalarTower R K U]
 
 variable (K) in
-/-- A lattice `M` over a valuation ring `R`, in a module over a field `K` containing `R`, is a
-free `R`-module. -/
+/-- A lattice {lean}`M` over a valuation ring {lean}`R`, in a module over a field {lean}`K`
+containing {lean}`R`, is a free {lean}`R`-module. -/
 theorem IsLattice.free_of_valuationRing [FaithfulSMul R K] (M : Submodule R V) [M.IsLattice K] :
     Module.Free R M :=
   have := Module.IsTorsionFree.trans_faithfulSMul R K V
   free_of_fg_of_valuationRing (IsLattice.fg K M)
 
-/-- Over a valuation ring `R` with an algebra map to a field `K` (not necessarily injective), for a
-finitely generated `R`-submodule `S` and a `K`-subspace `Z` of `V`, the part `S ∩ Z` of `S` lying
-in `Z` is a direct summand of `S`. -/
+/-- Over a valuation ring {lean}`R` with an algebra map to a field {lean}`K` (not necessarily
+injective), for a finitely generated {lean}`R`-submodule {lean}`S` and a {lean}`K`-subspace
+{lean}`Z` of {lean}`V`, the part $`S \cap Z` of {lean}`S` lying in {lean}`Z` is a direct summand of
+{lean}`S`. -/
 theorem isComplemented_comap_subtype_of_valuationRing {S : Submodule R V} (hS : S.FG)
     (Z : Submodule K V) : IsComplemented ((Z.restrictScalars R).comap S.subtype) := by
   -- `R` acts on `V` through its image `R'` in `K`, a valuation ring acting faithfully on `K`.
@@ -86,8 +92,9 @@ theorem isComplemented_comap_subtype_of_valuationRing {S : Submodule R V} (hS : 
   have hCR := (isCompl_restrictScalars_iff R).2 hC
   exact ⟨C.restrictScalars R, hCR⟩
 
-/-- Over a valuation ring `R` with an algebra map to a field `K`, the part `S ∩ Z` of a finitely
-generated `R`-submodule `S` lying in a `K`-subspace `Z` is finitely generated. -/
+/-- Over a valuation ring {lean}`R` with an algebra map to a field {lean}`K`, the part $`S \cap Z`
+of a finitely generated {lean}`R`-submodule {lean}`S` lying in a {lean}`K`-subspace {lean}`Z` is
+finitely generated. -/
 theorem fg_inf_restrictScalars_of_valuationRing {S : Submodule R V} (hS : S.FG)
     (Z : Submodule K V) : (S ⊓ Z.restrictScalars R).FG := by
   have : Module.Finite R S := .of_fg hS
@@ -95,15 +102,16 @@ theorem fg_inf_restrictScalars_of_valuationRing {S : Submodule R V} (hS : S.FG)
   rw [← map_comap_subtype]
   exact (CoFG.fg_of_isCompl h.symm CoFG.of_finite).map S.subtype
 
-/-- Over a valuation ring `R` with fraction field `K`, the intersection of two full lattices is a
-full lattice. -/
+/-- Over a valuation ring {lean}`R` with fraction field {lean}`K`, the intersection of two full
+lattices is a full lattice. -/
 instance IsFullLattice.inf_of_valuationRing [IsFractionRing R K] (S T : Submodule R V)
     [S.IsFullLattice K] [T.IsFullLattice K] : (S ⊓ T).IsFullLattice K :=
   have := Module.IsTorsionFree.trans_faithfulSMul R K V
   IsFullLattice.inf_of_fg S T ((IsLattice.fg K S).inf_of_valuationRing (IsLattice.fg K T))
 
-/-- Over a valuation ring `R` with fraction field `K`, the pullback of a full lattice `S` of `V`
-along an injective `K`-linear map `f : W → V` is a full lattice of `W`. -/
+/-- Over a valuation ring {lean}`R` with fraction field {lean}`K`, the pullback of a full lattice
+{lean}`S` of {lean}`V` along an injective {lean}`K`-linear map $`f : W \to V` is a full lattice of
+{lean}`W`. -/
 theorem isFullLattice_comap_of_valuationRing [IsFractionRing R K] (S : Submodule R V)
     [S.IsFullLattice K] (f : W →ₗ[K] V) (hf : Function.Injective f) :
     (S.comap (f.restrictScalars R)).IsFullLattice K where
@@ -119,16 +127,17 @@ theorem isFullLattice_comap_of_valuationRing [IsFractionRing R K] (S : Submodule
     rw [← smul_mem_iff_of_isUnit _ hu, algebraMap_smul]
     exact subset_span (by simpa using hrw)
 
-/-- Over a valuation ring `R` with fraction field `K`, the part `S ∩ Z` of a full lattice `S` of
-`V` lying in a `K`-subspace `Z` is a full lattice of `Z`. -/
+/-- Over a valuation ring {lean}`R` with fraction field {lean}`K`, the part $`S \cap Z` of a full
+lattice {lean}`S` of {lean}`V` lying in a {lean}`K`-subspace {lean}`Z` is a full lattice of
+{lean}`Z`. -/
 instance isFullLattice_comap_subtype_of_valuationRing [IsFractionRing R K] (S : Submodule R V)
     [S.IsFullLattice K] (Z : Submodule K V) :
     (S.comap (Z.subtype.restrictScalars R)).IsFullLattice K :=
   isFullLattice_comap_of_valuationRing S Z.subtype Z.injective_subtype
 
-/-- Over a valuation ring `R` with fraction field `K`, let `S` be a full lattice of `V`, `A` a
-`K`-subspace of `V` and `p : V → U` a `K`-linear map with `p A = U`. Then the image `p (S ∩ A)`
-is a full lattice of `U`. -/
+/-- Over a valuation ring {lean}`R` with fraction field {lean}`K`, let {lean}`S` be a full lattice
+of {lean}`V`, {lean}`A` a {lean}`K`-subspace of {lean}`V` and $`p : V \to U` a {lean}`K`-linear map
+with $`p(A) = U`. Then the image $`p (S \cap A)` is a full lattice of {lean}`U`. -/
 theorem isFullLattice_map_inf_of_valuationRing [IsFractionRing R K] (S : Submodule R V)
     [S.IsFullLattice K] {A : Submodule K V} (p : V →ₗ[K] U) (hA : A.map p = ⊤) :
     ((S ⊓ A.restrictScalars R).map (p.restrictScalars R)).IsFullLattice K := by

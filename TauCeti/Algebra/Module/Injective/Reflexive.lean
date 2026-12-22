@@ -22,44 +22,47 @@ import TauCeti.Algebra.Module.Injective.Bidual
 import TauCeti.Algebra.Module.Submodule.Superfluous
 import TauCeti.RingTheory.Jacobson.TNilpotent
 import TauCeti.RingTheory.Ideal.Annihilator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reflexive modules over a self-injective local ring are finitely generated
 
-A module `M` over a commutative ring `R` is reflexive (`Module.IsReflexive`) when evaluation
-`M → M**` into its double `R`-dual is bijective. Over a field the reflexive modules are exactly the
-finite-dimensional ones (`Module.instFiniteDimensionalOfIsReflexive`). This file proves the same
-finiteness over a self-injective local ring whose maximal ideal is nilpotent, for instance over
-`O ⧸ 𝔪 ^ k` for a discrete valuation ring `O` and `k ≥ 1`, or over `ℤ ⧸ ℓ ^ k`: there every
-reflexive module is finitely generated. These are the coefficient rings of torsion étale
-cohomology, where reflexivity of the cohomology modules is what makes the biduality map of a
-complex an isomorphism.
+A module $`M` over a commutative ring $`R` is reflexive ({name}`Module.IsReflexive`) when evaluation
+$`M \to M\cdot\cdot` into its double $`R`-dual is bijective. Over a field the reflexive modules are
+exactly the finite-dimensional ones ({name}`Module.instFiniteDimensionalOfIsReflexive`). This file
+proves the same finiteness over a self-injective local ring whose maximal ideal is nilpotent, for
+instance over $`O / \mathfrak{m}^k` for a discrete valuation ring $`O` and $`k \ge 1`, or over
+$`\mathbb{Z} / \mathcal{l}^k`: there every reflexive module is finitely generated. These are the
+coefficient rings of torsion étale cohomology, where reflexivity of the cohomology modules is what
+makes the biduality map of a complex an isomorphism.
 
-The argument reduces to linear algebra over the residue field. Let `I` be a maximal ideal of a
-self-injective ring `R` and `s ≠ 0` an element killed by `I`, so that `r ↦ r * s` embeds `R ⧸ I`
-into `R`. Through this embedding every `R ⧸ I`-linear functional on `V = M ⧸ I • M` becomes an
-`R`-linear functional on `M`, and self-injectivity extends functionals along the resulting
-embedding of duals. Hence every `R ⧸ I`-linear functional on the dual of `V` comes from a
-functional on `M**`, that is from an element of `M` when `M` is reflexive. So `V` is reflexive over
-the field `R ⧸ I` and therefore finite-dimensional. When the maximal ideal is nilpotent, the last
-nonzero power of it supplies `s`, and Nakayama's lemma for a nilpotent ideal lifts finiteness from
-`M ⧸ 𝔪 • M` to `M`.
+The argument reduces to linear algebra over the residue field. Let $`I` be a maximal ideal of a
+self-injective ring $`R` and $`s \ne 0` an element killed by $`I`, so that $`r \mapsto r \cdot s`
+embeds $`R / I` into $`R`. Through this embedding every $`R / I`-linear functional on
+$`V = M / I \cdot M` becomes an $`R`-linear functional on $`M`, and self-injectivity extends
+functionals along the resulting embedding of duals. Hence every $`R / I`-linear functional on the
+dual of $`V` comes from a functional on $`M\cdot\cdot`, that is from an element of $`M` when $`M` is
+reflexive. So $`V` is reflexive over the field $`R / I` and therefore finite-dimensional. When the
+maximal ideal is nilpotent, the last nonzero power of it supplies $`s`, and Nakayama's lemma for a
+nilpotent ideal lifts finiteness from $`M / \mathfrak{m} \cdot M` to $`M`.
 
 ## Main results
 
-* `Module.finite_quotient_smul_top_of_isReflexive`: over a self-injective ring, if a maximal ideal
-  `I` kills a nonzero element, the top `M ⧸ I • M` of a reflexive module is finite-dimensional
-  over `R ⧸ I`.
-* `Module.Finite.of_isReflexive_of_isNilpotent`: over a self-injective local ring with nilpotent
-  maximal ideal, every reflexive module is finitely generated.
-* `Module.isReflexive_iff_finite_of_artinian_local_of_injective`: over a self-injective Artinian
-  local ring, reflexivity is equivalent to finite generation.
+* {forward}`Module.finite_quotient_smul_top_of_isReflexive`: over a self-injective ring, if a
+  maximal ideal $`I` kills a nonzero element, the top $`M / I \cdot M` of a reflexive module is
+  finite-dimensional over $`R / I`.
+* {forward}`Module.Finite.of_isReflexive_of_isNilpotent`: over a self-injective local ring with
+  nilpotent maximal ideal, every reflexive module is finitely generated.
+* {forward}`Module.isReflexive_iff_finite_of_artinian_local_of_injective`: over a self-injective
+  Artinian local ring, reflexivity is equivalent to finite generation.
 
 ## References
 
-* D. Hansen, T. Kaletha, J. Weinstein, *On the Kottwitz conjecture for local shtuka spaces*,
-  Forum Math. Pi 10 (2022), Lemma B.1.1, where the statement is proved over `O ⧸ 𝔪 ^ k` by
-  induction on `k`.
+* D. Hansen, T. Kaletha, J. Weinstein, _On the Kottwitz conjecture for local shtuka spaces_,
+  Forum Math. Pi 10 (2022), Lemma B.1.1, where the statement is proved over $`O / \mathfrak{m}^k` by
+  induction on $`k`.
 -/
 
 public section
@@ -68,9 +71,9 @@ namespace Module
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- Over a self-injective commutative ring `R`, let `I` be a maximal ideal killing a nonzero
-element `s` of `R`. Then the top `M ⧸ I • M` of every reflexive `R`-module `M` is
-finite-dimensional over the residue field `R ⧸ I`. -/
+/-- Over a self-injective commutative ring {lean}`R`, let {lean}`I` be a maximal ideal killing a
+nonzero element {lean}`s` of {lean}`R`. Then the top $`M / I \cdot M` of every reflexive
+{lean}`R`-module {lean}`M` is finite-dimensional over the residue field $`R / I`. -/
 theorem finite_quotient_smul_top_of_isReflexive [Module.Injective R R] (I : Ideal R)
     [I.IsMaximal] {s : R} (hs : s ≠ 0) (hIs : ∀ x ∈ I, x * s = 0) [IsReflexive R M] :
     Module.Finite (R ⧸ I) (M ⧸ I • (⊤ : Submodule R M)) := by
@@ -110,9 +113,9 @@ theorem finite_quotient_smul_top_of_isReflexive [Module.Injective R R] (I : Idea
   have : IsReflexive (R ⧸ I) V := ⟨⟨eval_apply_injective _, hsurj⟩⟩
   infer_instance
 
-/-- **Reflexive modules over a self-injective local ring with nilpotent maximal ideal are finitely
-generated.** This applies to `O ⧸ 𝔪 ^ k` for a discrete valuation ring `O` and `k ≥ 1`, and more
-generally to every self-injective Artinian local ring. -/
+/-- *Reflexive modules over a self-injective local ring with nilpotent maximal ideal are finitely
+generated.* This applies to $`O / \mathfrak{m}^k` for a discrete valuation ring $`O` and $`k \ge 1`,
+and more generally to every self-injective Artinian local ring. -/
 theorem Finite.of_isReflexive_of_isNilpotent [IsLocalRing R] [Module.Injective R R]
     (h : IsNilpotent (IsLocalRing.maximalIdeal R)) [IsReflexive R M] : Module.Finite R M := by
   set 𝔪 := IsLocalRing.maximalIdeal R

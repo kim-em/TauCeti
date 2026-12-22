@@ -15,8 +15,8 @@ set_option doc.verso true
 /-!
 # Tensoring the Auslander–Bridger transpose
 
-For a map `f : P₁ →ₗ[A] P₀` between finite projective left modules, tensoring its transpose with a
-left module $`N` gives the cokernel of precomposition
+For an $`A`-linear map $`f : P_1 \to P_0` between finite projective left modules, tensoring its
+transpose with a left module $`N` gives the cokernel of precomposition
 $`\operatorname{Hom}_A(P_0,N) \to \operatorname{Hom}_A(P_1,N)`. The equivalence sends
 $`[\varphi] \otimes n` to the class of $`x \mapsto \varphi(x) \cdot n`, and is natural in $`N`.
 

@@ -7,18 +7,20 @@ module
 
 public import TauCeti.Algebra.Module.GradedModule.TensorProduct.Basic
 
+set_option doc.verso true
+
 /-!
 # The Koszul sign automorphism of a tensor product
 
 The Koszul sign is often needed without exchanging the two factors, for example in the
 pairing between a tensor product and the tensor product of its graded duals. This file
-constructs the linear automorphism acting by `(-1)^(p*q)` on bidegree `(p,q)`, and proves
+constructs the linear automorphism acting by $`(-1)^{p\cdot q}` on bidegree $`(p,q)`, and proves
 its evaluation formula, the corresponding inverse formula, and preservation of total degree.
 
 The construction reuses the quadratic twist of an internal grading: the identity
-`choose(p+q,2) = choose(p,2) + choose(q,2) + p*q` supplies the sign.
-The convention follows E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic
-bar complex*, Section 1.
+$`\operatorname{choose}(p+q,2) = \operatorname{choose}(p,2) + \operatorname{choose}(q,2) + p q`
+supplies the sign. The convention follows E. Getzler and J. D. S. Jones, *A-infinity algebras and
+the cyclic bar complex*, Section 1.
 -/
 
 public section
@@ -37,8 +39,8 @@ variable {R : Type u} [CommRing R]
 variable {M : Type v} {N : Type w}
 variable [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 
-/-- The Koszul sign automorphism of a graded tensor product. On bidegree `(p,q)` it
-multiplies by `(-1)^(p*q)`, without interchanging the factors. -/
+/-- The Koszul sign automorphism of a graded tensor product. On bidegree $`(p,q)` it
+multiplies by $`(-1)^{p\cdot q}`, without interchanging the factors. -/
 noncomputable def koszulTensorTwist (G : InternalGrading R M ℤ) (H : InternalGrading R N ℤ) :
     M ⊗[R] N ≃ₗ[R] M ⊗[R] N :=
   TensorProduct.congr G.quadraticTwistEquiv H.quadraticTwistEquiv ≪≫ₗ

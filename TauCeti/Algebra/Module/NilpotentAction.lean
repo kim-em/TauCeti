@@ -7,21 +7,25 @@ module
 
 public import Mathlib.Algebra.Module.Defs
 import Mathlib.RingTheory.Ideal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nilpotent action of sums and differences of commuting scalars on a vector
 
-Commuting elements of a semiring annihilating a vector of a module in degrees `r₁` and `r₀` have
-sum annihilating it in every degree `k` with `r₁ + r₀ ≤ k + 1`; over a ring, so does their
+Commuting elements of a semiring annihilating a vector of a module in degrees $`r_1` and $`r_0` have
+sum annihilating it in every degree $`k` with $`r_1 + r_0 \le k + 1`; over a ring, so does their
 difference. These are the pointwise forms of Mathlib's
-`Commute.add_pow_eq_zero_of_add_le_succ_of_pow_eq_zero`.
+{name (scope := "Mathlib.RingTheory.Nilpotent.Basic")}`Commute.add_pow_eq_zero_of_add_le_succ_of_pow_eq_zero`.
 
 ## Main results
 
-* `Commute.add_pow_smul_eq_zero_of_add_le_succ_of_pow_smul_eq_zero`,
-  `Commute.sub_pow_smul_eq_zero_of_add_le_succ_of_pow_smul_eq_zero`: nilpotent action of `x + y`
-  (`x`, `y` in a semiring) and of `x - y` (`x`, `y` in a ring) at each degree `k` with
-  `r₁ + r₀ ≤ k + 1` when commuting `x`, `y` kill a vector `u` of a module at degrees `r₁`, `r₀`.
+* {forward}`Commute.add_pow_smul_eq_zero_of_add_le_succ_of_pow_smul_eq_zero`,
+  {forward}`Commute.sub_pow_smul_eq_zero_of_add_le_succ_of_pow_smul_eq_zero`: nilpotent action of
+  $`x + y` ($`x`, $`y` in a semiring) and of $`x - y` ($`x`, $`y` in a ring) at each degree $`k`
+  with $`r_1 + r_0 \le k + 1` when commuting $`x`, $`y` kill a vector $`u` of a module at degrees
+  $`r_1`, $`r_0`.
 -/
 
 public section
@@ -30,9 +34,11 @@ namespace Commute
 
 variable {A M : Type*} [AddCommMonoid M] {x y : A} {r₁ r₀ k : ℕ} {u : M}
 
-/-- If commuting elements `x` and `y` of a semiring satisfy `x ^ r₁ • u = 0` and `y ^ r₀ • u = 0`,
-then `(x + y) ^ k • u = 0` whenever `r₁ + r₀ ≤ k + 1`. This is the pointwise form of
-`Commute.add_pow_eq_zero_of_add_le_succ_of_pow_eq_zero`. -/
+/-- If commuting elements {lean}`x` and {lean}`y` of a semiring satisfy $`x^r_1 \cdot u = 0` and
+$`y^r_0 \cdot u = 0`, then $`(x + y)^k \cdot u = 0` whenever $`r_1 + r_0 \le k + 1`. This is the
+pointwise form of
+{name (scope := "Mathlib.RingTheory.Nilpotent.Basic")}`Commute.add_pow_eq_zero_of_add_le_succ_of_pow_eq_zero`.
+-/
 theorem add_pow_smul_eq_zero_of_add_le_succ_of_pow_smul_eq_zero [Semiring A] [Module A M]
     (hxy : Commute x y) (hx : x ^ r₁ • u = 0) (hy : y ^ r₀ • u = 0) (hk : r₁ + r₀ ≤ k + 1) :
     (x + y) ^ k • u = 0 := by
@@ -42,8 +48,8 @@ theorem add_pow_smul_eq_zero_of_add_le_succ_of_pow_smul_eq_zero [Semiring A] [Mo
   exact (hmem _).1 <|
     Ideal.add_pow_mem_of_pow_mem_of_le_of_commute _ ((hmem _).2 hx) ((hmem _).2 hy) hk hxy
 
-/-- If commuting elements `x` and `y` of a ring satisfy `x ^ r₁ • u = 0` and `y ^ r₀ • u = 0`,
-then `(x - y) ^ k • u = 0` whenever `r₁ + r₀ ≤ k + 1`. -/
+/-- If commuting elements {lean}`x` and {lean}`y` of a ring satisfy $`x^r_1 \cdot u = 0` and
+$`y^r_0 \cdot u = 0`, then $`(x - y)^k \cdot u = 0` whenever $`r_1 + r_0 \le k + 1`. -/
 theorem sub_pow_smul_eq_zero_of_add_le_succ_of_pow_smul_eq_zero [Ring A] [Module A M]
     (hxy : Commute x y) (hx : x ^ r₁ • u = 0) (hy : y ^ r₀ • u = 0) (hk : r₁ + r₀ ≤ k + 1) :
     (x - y) ^ k • u = 0 := by

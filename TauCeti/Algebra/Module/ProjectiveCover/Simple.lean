@@ -10,30 +10,33 @@ public import TauCeti.Algebra.Module.LinearMap.EndQuotient
 public import TauCeti.Algebra.Module.Projective.Local
 public import TauCeti.RingTheory.Jacobson.Semiprimary
 public import TauCeti.RingTheory.KrullSchmidt.Indecomposable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple heads of indecomposable projective modules
 
 Over a ring with semisimple radical quotient, a projective module with local
-endomorphism ring and coatomic submodule lattice has simple head `P / J P`. In particular this
+endomorphism ring and coatomic submodule lattice has simple head $`P / J P`. In particular this
 holds for indecomposable projective modules of finite length. Every nonzero map from a module
-with simple head into a semisimple module has kernel `J P`. A surjection from such a projective
+with simple head into a semisimple module has kernel $`J P`. A surjection from such a projective
 module with coatomic submodule lattice onto any nonzero module is a projective cover.
 Its nonzero semisimple quotients are necessarily simple and unique up to isomorphism. Over any
 semiring, a surjection from a projective module with local endomorphism ring onto a nonzero module
-is a projective cover (`TauCeti.isProjectiveCover_of_isLocalRing_end`). Without any
+is a projective cover ({forward}`TauCeti.isProjectiveCover_of_isLocalRing_end`). Without any
 hypothesis on the ring, every proper submodule of a projective module with local endomorphism ring
-lies in its radical (`Module.Projective.le_jacobson_of_isLocalRing_end`). Conversely, a
+lies in its radical ({name}`Module.Projective.le_jacobson_of_isLocalRing_end`). Conversely, a
 projective cover of a simple module has a local endomorphism ring
-(`TauCeti.IsProjectiveCover.isLocalRing_end`) and is indecomposable
-(`TauCeti.IsProjectiveCover.isIndecomposableModule`).
+({forward}`TauCeti.IsProjectiveCover.isLocalRing_end`) and is indecomposable
+({forward}`TauCeti.IsProjectiveCover.isIndecomposableModule`).
 
-The locality argument uses `Ideal.endMapQ`: projectivity makes reduction of endomorphisms
+The locality argument uses {name}`Ideal.endMapQ`: projectivity makes reduction of endomorphisms
 surjective, so the endomorphism ring of the head is local as well.
 
 ## References
 
-* T. Y. Lam, *A First Course in Noncommutative Rings*, 2nd ed., §§23–24.
+* T. Y. Lam, _A First Course in Noncommutative Rings_, 2nd ed., §§23–24.
 * I. Assem, D. Simson, A. Skowroński, *Elements of the Representation Theory of Associative
   Algebras*, Vol. 1, §I.4.
 -/
@@ -42,8 +45,8 @@ public section
 
 namespace TauCeti
 
-/-- **A surjection from a projective module with local endomorphism ring onto a nonzero module is
-a projective cover.** -/
+/-- *A surjection from a projective module with local endomorphism ring onto a nonzero module is
+a projective cover.* -/
 theorem isProjectiveCover_of_isLocalRing_end {R P S : Type*} [Semiring R]
     [AddCommMonoid P] [Module R P] [Module.Projective R P] [IsLocalRing (Module.End R P)]
     [AddCommMonoid S] [Module R S] [Nontrivial S] {f : P →ₗ[R] S} (hf : Function.Surjective f) :
@@ -83,7 +86,7 @@ theorem IsIndecomposableModule.isSimpleModule_quotient_jacobson_smul_top
   exact isSimpleModule_quotient_jacobson_smul_top_of_isLocalRing_end
 
 /-- If a module has simple head, every nonzero map into a semisimple module has kernel exactly
-`J P`. In particular, this identifies all its nonzero semisimple quotients with its head. -/
+$`J P`. In particular, this identifies all its nonzero semisimple quotients with its head. -/
 theorem ker_eq_jacobson_smul_top_of_ne_zero
     [IsSimpleModule R (P ⧸ Ring.jacobson R • (⊤ : Submodule R P))]
     [IsSemisimpleModule R S] {f : P →ₗ[R] S} (hf : f ≠ 0) :
@@ -117,7 +120,7 @@ theorem IsProjectiveCover.isIndecomposableModule [IsSimpleModule R S] {f : P →
     (hf : IsProjectiveCover f) : IsIndecomposableModule R P :=
   isIndecomposableModule_of_isSuperfluous_ker hf.surjective hf.isSuperfluous_ker
 
-/-- **The cover of a simple module has a local endomorphism ring.** -/
+/-- *The cover of a simple module has a local endomorphism ring.* -/
 theorem IsProjectiveCover.isLocalRing_end [IsSimpleModule R S] {p : P →ₗ[R] S}
     (hp : IsProjectiveCover p) : IsLocalRing (Module.End R P) := by
   have := hp.projective

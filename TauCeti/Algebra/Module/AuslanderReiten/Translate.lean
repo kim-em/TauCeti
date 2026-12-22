@@ -19,7 +19,7 @@ $`D = \operatorname{Hom}_R(-, E)` turns a right $`A`-module into a left $`A`-mod
 ({name}`TauCeti.MatlisDual`). This file applies that duality to the Auslander--Reiten transpose to
 define the *Auslander--Reiten translate*
 
-`τ M = D (Tr M)`
+$`\tau(M) = D(\operatorname{Tr}(M))`
 
 of a module $`M` presented by a minimal projective presentation $`P_1 \to P_0 \to M \to 0`, the
 Matlis dual of the Auslander--Reiten transpose {name}`TauCeti.AuslanderReitenTranspose` of that
@@ -28,7 +28,8 @@ $`M` was.
 
 For an Artin algebra, $`E` is an injective hull of $`R / J(R)`; for an algebra over a field $`k`, it
 is $`k` itself, and $`\tau = \operatorname{Hom}_k(\operatorname{Tr} -, k)` is the classical
-translate. Both are the one construction `TauCeti.AuslanderReitenTranslate R E`.
+translate. Both are the one construction {forward}`TauCeti.AuslanderReitenTranslate` (with
+parameters $`R` and $`E`).
 
 The translate is attached to a _presentation_, not directly to $`M`: like the transpose it is well
 defined only because a minimal projective presentation is unique up to isomorphism of the whole
@@ -38,10 +39,10 @@ that statement, and it is what licenses the notation $`\tau M`.
 
 ## Main definitions
 
-* `TauCeti.AuslanderReitenTranslate R E`: the Matlis dual $`D(\operatorname{Tr})` of the
-  Auslander--Reiten transpose of a linear map $`p_1 : P_1 \to P_0`, carrying the resulting
-  $`A`-module structure. It is the Auslander--Reiten translate of $`M` when $`p_1` is the first map
-  of a minimal projective presentation of $`M`.
+* {forward}`TauCeti.AuslanderReitenTranslate` (with parameters $`R` and $`E`): the Matlis dual
+  $`D(\operatorname{Tr})` of the Auslander--Reiten transpose of a linear map $`p_1 : P_1 \to P_0`,
+  carrying the resulting $`A`-module structure. It is the Auslander--Reiten translate of $`M` when
+  $`p_1` is the first map of a minimal projective presentation of $`M`.
 
 ## Main results
 
@@ -63,12 +64,16 @@ that statement, and it is what licenses the notation $`\tau M`.
 The translate is a reducible abbreviation of {name}`TauCeti.MatlisDual`, so that the whole Matlis
 duality API applies to it unchanged: its $`A`-action is {name}`TauCeti.MatlisDual.smul_apply`, its
 transport along an isomorphism of transposes is {name}`TauCeti.MatlisDual.congrOp`, and biduality,
-faithfulness and the exchange of projectives and injectives are those of
-`TauCeti/RingTheory/MatlisDuality/`. Over a field $`k` the elements of
-`AuslanderReitenTranslate k k p₁` are $`k`-linear functionals on the transpose through
+faithfulness and the exchange of projectives and injectives are those of the files in the directory
+TauCeti/RingTheory/MatlisDuality. Over a field $`k` the elements of
+{forward}`TauCeti.AuslanderReitenTranslate` applied to $`k`, $`k` and
+{forward_lean (ns := TauCeti)}`p₁` are $`k`-linear functionals on the transpose through
 {name}`TauCeti.MatlisDual.equivLinearMap`.
 
-The shorter name `arTranslate` is used for the translate of a _module_, `ModuleCat.arTranslate`,
+The shorter name
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.AuslanderReiten.Translate") (full := TauCeti.ModuleCat.arTranslate)}`arTranslate`
+is used for the translate of a _module_,
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.AuslanderReiten.Translate")}`TauCeti.ModuleCat.arTranslate`,
 which chooses a minimal presentation.
 
 ## References

@@ -8,29 +8,34 @@ module
 public import TauCeti.Algebra.Module.GradedModule.Shift
 public import TauCeti.LinearAlgebra.Graded.Shift
 public import TauCeti.Algebra.Ring.NegOnePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Suspension of dependent homogeneous multilinear operations
 
-Suspension regrades every input and the output by one. An arity-`n` operation of degree
-`q + 1 - n` therefore becomes an operation of degree `q`. The commuting suspension square
-also requires the tensor-map Koszul sign: input `i` contributes its original degree once
+Suspension regrades every input and the output by one. An arity-$`n` operation of degree
+$`q + 1 - n` therefore becomes an operation of degree $`q`. The commuting suspension square
+also requires the tensor-map Koszul sign: input $`i` contributes its original degree once
 for every input to its right.
 
-`InternalGrading.suspensionEquiv` implements this square for possibly different input modules.
-Its inverse uses the same twists, computed from the original gradings, not the suspended ones.
-It applies to operations on composable morphisms as well as to algebra and module operations.
-The output needs only a family of submodules, not an internal direct-sum grading.
+{forward (full := TauCeti.InternalGrading.suspensionEquiv)}`InternalGrading.suspensionEquiv`
+implements this square for possibly different input modules. Its inverse uses the same twists,
+computed from the original gradings, not the suspended ones. It applies to operations on composable
+morphisms as well as to algebra and module operations. The output needs only a family of submodules,
+not an internal direct-sum grading.
 
-The degree calculation uses `MultilinearMap.isHomogeneous_shift_const_iff`; the sign uses the
-existing Koszul twists, hence Mathlib's integer sign character. This generalizes the
-Koszul-twist construction of `AInfinity.suspensionTaylor` in
-`TauCeti.Algebra.Homology.AInfinity.Coderivation` to dependent input modules.
+The degree calculation uses {name}`MultilinearMap.isHomogeneous_shift_const_iff`; the sign uses the
+existing Koszul twists, hence Mathlib's integer sign character. This generalizes the Koszul-twist
+construction of
+{name (scope := "TauCeti.Algebra.Homology.AInfinity.Coderivation")}`AInfinity.suspensionTaylor` in
+{module -checked}`TauCeti.Algebra.Homology.AInfinity.Coderivation` to dependent input modules.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.6 and 7.1.
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.6 and 7.1.
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2.
 -/
 
 public section
@@ -76,8 +81,8 @@ variable {R : Type uR} [CommRing R] {n : ℕ} {M : Fin n → Type uM} {N : Type 
   [AddCommMonoid N] [Module R N]
   (G : ∀ i, InternalGrading R (M i) ℤ) (ℬ : ℤ → Submodule R N)
 
-/-- Suspension identifies arity-`n` operations of degree `q + 1 - n` with operations of
-degree `q` on the suspended pieces. Both directions twist input `i` by `n - 1 - i`
+/-- Suspension identifies arity-{lean}`n` operations of degree $`q + 1 - n` with operations of
+degree {lean}`q` on the suspended pieces. Both directions twist input $`i` by $`n - 1 - i`
 using its original grading. -/
 noncomputable def suspensionEquiv (q : ℤ) :
     (MultilinearMap.homogeneousSubmodule (R := R) (S := R)

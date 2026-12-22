@@ -9,35 +9,41 @@ public import TauCeti.RingTheory.IntegralOrder.LeftOrder
 
 import TauCeti.LinearAlgebra.End.Restrict
 import TauCeti.RingTheory.Ideal.Extended
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The multiplier ring of a submodule of an algebra
 
-Let `B` be an `R`-algebra, not necessarily commutative, and `M` an `R`-submodule of `B`. The left
-order `O_l(M) = {b ∈ B | b M ⊆ M}` of `M` (`Submodule.leftOrder`) is an `R`-subalgebra of `B`.
-When `R` and `B` are rings, its underlying subring is the *multiplier ring* `B₀` of the underlying
-additive subgroup of `M` (`AddSubgroup.multiplierRing`, see `Submodule.toSubring_leftOrder`). For
-an ideal `I` of `R`, the `R`-submodule `I • M` of `B` lies in `O_l(M)` only under a hypothesis such
-as `I • (M * M) ≤ M` (see `Submodule.smul_subset_leftOrder`). If `M` is finitely generated and
-contains `1`, every element of `B₀` is integral over `R`
-(`Submodule.FG.isIntegral_of_mem_multiplierRing`), and so is every right multiplier `b`, with
-`M b ⊆ M` (`Submodule.FG.isIntegral_of_forall_mul_mem`).
+Let $`B` be an $`R`-algebra, not necessarily commutative, and $`M` an $`R`-submodule of $`B`. The
+left order $`O_l(M) = \{b \in B \mid b M \subseteq M\}` of $`M` ({name}`Submodule.leftOrder`) is an
+$`R`-subalgebra of $`B`. When $`R` and $`B` are rings, its underlying subring is the _multiplier
+ring_ $`B_0` of the underlying additive subgroup of $`M` ({name}`AddSubgroup.multiplierRing`, see
+{name}`Submodule.toSubring_leftOrder`). For an ideal $`I` of $`R`, the $`R`-submodule $`I \cdot M`
+of $`B` lies in $`O_l(M)` only under a hypothesis such as $`I \cdot (M \cdot M) \le M` (see
+{forward}`Submodule.smul_subset_leftOrder`). If $`M` is finitely generated and contains $`1`, every
+element of $`B_0` is integral over $`R` ({forward}`Submodule.FG.isIntegral_of_mem_multiplierRing`),
+and so is every right multiplier $`b`, with $`M b \subseteq M`
+({forward}`Submodule.FG.isIntegral_of_forall_mul_mem`).
 
-The file also compares `I • M` with the extension `J = I O_l(M)` of `I` along the structure map
-`R → O_l(M)`, whose `n`-th power is `Iⁿ • O_l(M)` (`Ideal.pow_smul_top_eq_restrictScalars_map_pow`).
-These comparisons are how a lattice in a finite algebra over a Huber ring yields a pair of
-definition.
+The file also compares $`I \cdot M` with the extension $`J = I O_l(M)` of $`I` along the structure
+map $`R \to O_l(M)`, whose $`n`-th power is $`I^n \cdot O_l(M)`
+({name}`Ideal.pow_smul_top_eq_restrictScalars_map_pow`). These comparisons are how a lattice in a
+finite algebra over a Huber ring yields a pair of definition.
 
 ## Main results
 
-* `Submodule.smul_subset_leftOrder`: if `I` carries `M * M` into `M`, then `I • M ⊆ O_l(M)`.
-* `Submodule.coe_map_pow_subset`: if `1 ∈ M`, the powers of the extension `J = I O_l(M)` satisfy
-  `Jⁿ ⊆ Iⁿ • M`.
-* `Submodule.smul_subset_coe_map_pow`: if `Iʲ • M ⊆ O_l(M)`, then `I^(n + j) • M ⊆ Jⁿ`.
-* `Submodule.FG.isIntegral_of_mem_multiplierRing`: if `M` is finitely generated and contains `1`,
-  every element of `B₀` is integral over `R`.
-* `Submodule.FG.isIntegral_of_forall_mul_mem`: if `M` is finitely generated and contains `1`,
-  every `b` with `M b ⊆ M` is integral over `R`.
+* {forward}`Submodule.smul_subset_leftOrder`: if $`I` carries $`M \cdot M` into $`M`, then
+  $`I \cdot M \subseteq O_l(M)`.
+* {forward}`Submodule.coe_map_pow_subset`: if $`1 \in M`, the powers of the extension
+  $`J = I O_l(M)` satisfy $`J^n \subseteq I^n \cdot M`.
+* {forward}`Submodule.smul_subset_coe_map_pow`: if $`I^j \cdot M \subseteq O_l(M)`, then
+  $`I^{n + j} \cdot M \subseteq J^n`.
+* {forward}`Submodule.FG.isIntegral_of_mem_multiplierRing`: if $`M` is finitely generated and
+  contains $`1`, every element of $`B_0` is integral over $`R`.
+* {forward}`Submodule.FG.isIntegral_of_forall_mul_mem`: if $`M` is finitely generated and contains
+  $`1`, every $`b` with $`M b \subseteq M` is integral over $`R`.
 -/
 
 public section
@@ -50,15 +56,16 @@ section Semiring
 
 variable {R : Type*} [CommSemiring R] {B : Type*} [Semiring B] [Algebra R B]
 
-/-- If an ideal `I` carries `M * M` into `M`, then `I • M` lies in the left order of `M`. -/
+/-- If an ideal {lean}`I` carries $`M \cdot M` into {lean}`M`, then $`I \cdot M` lies in the left
+order of {lean}`M`. -/
 theorem smul_subset_leftOrder {M : Submodule R B} {I : Ideal R} (h : I • (M * M) ≤ M) :
     ((I • M : Submodule R B) : Set B) ⊆ M.leftOrder := fun x hx ↦
   -- The product of submodules is their pointwise scalar action, so `smul_assoc` applies.
   mem_leftOrder_iff.mpr fun m hm ↦
     Submodule.mul_le.mp ((Submodule.smul_assoc I M M).trans_le h) x hx m hm
 
-/-- The powers of the extension `J = I O_l(M)` of an ideal `I` of `R` to the left order lie in
-`Iⁿ • M` when `1 ∈ M`. -/
+/-- The powers of the extension $`J = I O_l(M)` of an ideal {lean}`I` of {lean}`R` to the left order
+lie in $`I^n \cdot M` when $`1 \in M`. -/
 theorem coe_map_pow_subset {M : Submodule R B} (h1 : (1 : B) ∈ M) (I : Ideal R) (n : ℕ) :
     Subtype.val '' ((I.map (algebraMap R M.leftOrder) ^ n : Ideal M.leftOrder) :
       Set M.leftOrder) ⊆ ((I ^ n • M : Submodule R B) : Set B) := by
@@ -73,8 +80,8 @@ theorem coe_map_pow_subset {M : Submodule R B} (h1 : (1 : B) ∈ M) (I : Ideal R
   simpa only [AlgHom.toLinearMap_apply, Subalgebra.coe_val, mul_one] using
     mem_leftOrder_iff.mp y.property 1 h1
 
-/-- If `Iʲ • M` lies in the left order, then `I^(n + j) • M` lies in the `n`-th power of the
-extension `J = I O_l(M)` of `I` to the left order. -/
+/-- If $`I^j \cdot M` lies in the left order, then $`I^{n + j} \cdot M` lies in the {lean}`n`-th
+power of the extension $`J = I O_l(M)` of {lean}`I` to the left order. -/
 theorem smul_subset_coe_map_pow {M : Submodule R B} {I : Ideal R} {j : ℕ}
     (hj : ((I ^ j • M : Submodule R B) : Set B) ⊆ M.leftOrder) (n : ℕ) :
     ((I ^ (n + j) • M : Submodule R B) : Set B) ⊆
@@ -96,9 +103,10 @@ section Ring
 
 variable {R : Type*} [CommRing R] {B : Type*} [Ring B] [Algebra R B]
 
-/-- **The multiplier ring of a finitely generated submodule containing `1` is integral.** If `M`
-is a finitely generated `R`-submodule of an `R`-algebra `B` with `1 ∈ M`, every `b ∈ B` with
-`b M ⊆ M` is integral over `R`. The algebra `B` need not be commutative. -/
+/-- *The multiplier ring of a finitely generated submodule containing $`1` is integral.* If
+{lean}`M` is a finitely generated {lean}`R`-submodule of an {lean}`R`-algebra {lean}`B` with
+$`1 \in M`, every $`b \in B` with $`b M \subseteq M` is integral over {lean}`R`. The algebra
+{lean}`B` need not be commutative. -/
 theorem FG.isIntegral_of_mem_multiplierRing {M : Submodule R B} (hM : M.FG) (h1 : (1 : B) ∈ M)
     {b : B} (hb : b ∈ M.toAddSubgroup.multiplierRing B) : IsIntegral R b := by
   have : Module.Finite R M := Module.Finite.iff_fg.mpr hM
@@ -120,10 +128,10 @@ theorem FG.isIntegral_of_mem_multiplierRing {M : Submodule R B} (hM : M.FG) (h1 
     (isIntegral_algHom_iff (B := Module.End R M) φ hφ).mp (Algebra.IsIntegral.isIntegral _)
   simpa only [Subalgebra.coe_val] using h.map M.leftOrder.val
 
-/-- **Right multipliers of a finitely generated submodule containing `1` are integral.** If `M`
-is a finitely generated `R`-submodule of an `R`-algebra `B` with `1 ∈ M`, every `b ∈ B` with
-`M b ⊆ M` is integral over `R`. This is the right-multiplier counterpart of
-`Submodule.FG.isIntegral_of_mem_multiplierRing`. -/
+/-- *Right multipliers of a finitely generated submodule containing $`1` are integral.* If {lean}`M`
+is a finitely generated {lean}`R`-submodule of an {lean}`R`-algebra {lean}`B` with $`1 \in M`, every
+$`b \in B` with $`M b \subseteq M` is integral over {lean}`R`. This is the right-multiplier
+counterpart of {name}`Submodule.FG.isIntegral_of_mem_multiplierRing`. -/
 theorem FG.isIntegral_of_forall_mul_mem {M : Submodule R B} (hM : M.FG) (h1 : (1 : B) ∈ M)
     {b : B} (hb : ∀ m ∈ M, m * b ∈ M) : IsIntegral R b := by
   -- In the opposite algebra `Bᵐᵒᵖ`, right multiplication by `b` becomes left multiplication by

@@ -7,59 +7,68 @@ module
 
 public import TauCeti.Algebra.Module.ZLattice.Content
 public import TauCeti.Algebra.Module.ZLattice.Level
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Fricke partner of an even lattice
 
-Let `L` be an even full lattice in a finite-dimensional real inner product space `E`, of rank `n`
-and level `N = level L`. Its *Fricke partner* is the scaled dual lattice `√N • L^∨`. The Fricke
-involution `τ ↦ -1 / (N τ)` exchanges the theta series of `L` and of `√N • L^∨`, which is why the
-partner appears in the transformation law of `Θ_L` under the Fricke matrix `!![0, -1; N, 0]`.
+Let $`L` be an even full lattice in a finite-dimensional real inner product space $`E`, of rank $`n`
+and level $`N = \operatorname{level}(L)`. Its _Fricke partner_ is the scaled dual lattice
+$`\sqrt{N} \cdot L^\vee`. The Fricke involution $`\tau \mapsto -1 / (N \tau)` exchanges the theta
+series of $`L` and of $`\sqrt{N} \cdot L^\vee`, which is why the partner appears in the
+transformation law of $`\Theta_L` under the Fricke matrix {forward_lean}`!![0, -1; N, 0]`.
 
 This file proves that the Fricke partner is again an even lattice, that its determinant is
-`Nⁿ / det L`, and computes its level. Since `(√N • L^∨)^∨ = (√N)⁻¹ • L`, an integer `K` is a
-multiple of the level of the partner exactly when `N` divides `K ‖x‖² / 2` for every `x ∈ L`. So
-the level is governed by the *content* `c_L` of `L`, the greatest common divisor of the half-norms
-`‖x‖² / 2` of the vectors of `L` (`ZLattice.content`):
-```text
+$`N^n / \det L`, and computes its level. Since
+$`(\sqrt{N} \cdot L^\vee)^\vee = (\sqrt{N})^{-1} \cdot L`, an integer $`K` is a multiple of the
+level of the partner exactly when $`N` divides $`K \|x\|^2 / 2` for every $`x \in L`. So the level
+is governed by the _content_ $`c_L` of $`L`, the greatest common divisor of the half-norms
+$`\|x\|^2 / 2` of the vectors of $`L` ({name}`ZLattice.content`):
+```
 level (√N • L^∨) = N / gcd (N, c_L).
 ```
-In particular the level of the partner divides `N`, and it equals `N` exactly when no prime
-dividing `N` divides every half-norm of `L`. Equality fails in general: the lattice `2 ℤ ⊆ ℝ` has
-level `8` and content `2`, and its Fricke partner `√8 • ½ ℤ = √2 ℤ` has level `4`
-(`ZLattice.level_sqrt_level_smul_dual_span_two`). Similarly `√2 • E₈` has level `2` and content
-`2`, while its Fricke partner is `E₈`, of level `1`. More generally, in positive dimension an even
-unimodular lattice `L` scaled by `√m`, `m > 0`, has level exactly `m` and Fricke partner `L`: the
-level divides `m` because `(√m • L)^∨ = (√m)⁻¹ • L`, and it is at least `m` because the Fricke
-partner `√N • (√m)⁻¹ • L`, being integral, has determinant `(N / m)ⁿ ≥ 1`.
+In particular the level of the partner divides $`N`, and it equals $`N` exactly when no prime
+dividing $`N` divides every half-norm of $`L`. Equality fails in general: the lattice
+$`2 \mathbb{Z} \subseteq \mathbb{R}` has level $`8` and content $`2`, and its Fricke partner
+$`\sqrt{8} \cdot \tfrac{1}{2} \mathbb{Z} = \sqrt{2} \mathbb{Z}` has level $`4`
+({forward}`ZLattice.level_sqrt_level_smul_dual_span_two`). Similarly $`\sqrt{2} \cdot E_8` has level
+$`2` and content $`2`, while its Fricke partner is $`E_8`, of level $`1`. More generally, in
+positive dimension an even unimodular lattice $`L` scaled by $`\sqrt{m}`, $`m > 0`, has level
+exactly $`m` and Fricke partner $`L`: the level divides $`m` because
+$`(\sqrt{m} \cdot L)^\vee = (\sqrt{m})^{-1} \cdot L`, and it is at least $`m` because the Fricke
+partner $`\sqrt{N} \cdot (\sqrt{m})^{-1} \cdot L`, being integral, has determinant
+$`(N / m)^n \ge 1`.
 
-The content and its basic API live in `TauCeti.Algebra.Module.ZLattice.Content`.
+The content and its basic API live in {module}`TauCeti.Algebra.Module.ZLattice.Content`.
 
 ## Main statements
 
-* `ZLattice.isEven_sqrt_level_smul_dual`: the Fricke partner `√N • L^∨` is even, for every `L`.
-* `ZLattice.det_sqrt_level_smul_dual`: for a full lattice of rank `n`,
-  `det (√N • L^∨) = Nⁿ / det L`.
-* `ZLattice.IsIntegral.mul_card_discriminantGroup_sqrt_level_smul_dual`: for an integral
-  lattice in a finite-dimensional space of dimension `n`,
-  `Nat.card A_L * Nat.card A_{√N • L^∨} = Nⁿ`. For a full
-  lattice these are the orders `|A_L| * |A_{√N • L^∨}|`; if `L` does not span, then `N = 0` and
-  `A_L` is infinite, so both sides are `0`.
-* `ZLattice.IsEven.level_sqrt_level_smul_dual`: for an even lattice in a finite-dimensional space,
-  `level (√N • L^∨) = N / gcd (N, c_L)`.
-* `ZLattice.IsEven.level_sqrt_level_smul_dual_dvd`: in a finite-dimensional space, the level of the
-  Fricke partner divides `N`.
-* `ZLattice.IsEven.level_sqrt_level_smul_dual_eq_level_iff`: for an even full lattice, it equals `N`
-  exactly when `N` is coprime to the content.
-* `ZLattice.IsEven.level_sqrt_smul_of_isUnimodular`,
-  `ZLattice.IsEven.sqrt_level_smul_dual_sqrt_smul_of_isUnimodular`: for an even unimodular `L`, in
-  a finite-dimensional space of positive dimension the lattice `√m • L` has level `m` for every
-  `m : ℕ`, and for `m > 0` its Fricke partner is `L`.
+* {forward}`ZLattice.isEven_sqrt_level_smul_dual`: the Fricke partner $`\sqrt{N} \cdot L^\vee` is
+  even, for every $`L`.
+* {forward}`ZLattice.det_sqrt_level_smul_dual`: for a full lattice of rank $`n`,
+  $`\det(\sqrt{N} \cdot L^\vee) = N^n / \det L`.
+* {forward}`ZLattice.IsIntegral.mul_card_discriminantGroup_sqrt_level_smul_dual`: for an integral
+  lattice in a finite-dimensional space of dimension $`n`,
+  $`\operatorname{Nat.card}(A_L) \cdot \operatorname{Nat.card}(A_{\sqrt{N} \cdot L^\vee}) = N^n`.
+  For a full lattice these are the orders $`|A_L| \cdot |A_{\sqrt{N} \cdot L^\vee}|`; if $`L` does
+  not span, then $`N = 0` and $`A_L` is infinite, so both sides are $`0`.
+* {forward}`ZLattice.IsEven.level_sqrt_level_smul_dual`: for an even lattice in a finite-dimensional
+  space, $`\operatorname{level}(\sqrt{N} \cdot L^\vee) = N / \gcd(N, c_L)`.
+* {forward}`ZLattice.IsEven.level_sqrt_level_smul_dual_dvd`: in a finite-dimensional space, the
+  level of the Fricke partner divides $`N`.
+* {forward}`ZLattice.IsEven.level_sqrt_level_smul_dual_eq_level_iff`: for an even full lattice, it
+  equals $`N` exactly when $`N` is coprime to the content.
+* {forward}`ZLattice.IsEven.level_sqrt_smul_of_isUnimodular`,
+  {forward}`ZLattice.IsEven.sqrt_level_smul_dual_sqrt_smul_of_isUnimodular`: for an even unimodular
+  $`L`, in a finite-dimensional space of positive dimension the lattice $`\sqrt{m} \cdot L` has
+  level $`m` for every $`m : \mathbb{N}`, and for $`m > 0` its Fricke partner is $`L`.
 
 ## References
 
-* W. Ebeling, *Lattices and Codes*, 3rd ed., Springer, 2013, Chapter 3.
-* H. Iwaniec, *Topics in Classical Automorphic Forms*, AMS, 1997, Chapter 10.
+* W. Ebeling, _Lattices and Codes_, 3rd ed., Springer, 2013, Chapter 3.
+* H. Iwaniec, _Topics in Classical Automorphic Forms_, AMS, 1997, Chapter 10.
 -/
 
 public section
@@ -74,13 +83,14 @@ namespace ZLattice
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {L : Submodule ℤ E}
 
 variable (L) in
-/-- The Fricke partner `√N • L^∨` of a lattice `L` of level `N` is even: for `x ∈ L^∨` the squared
-norm `‖√N • x‖² = N ‖x‖²` is an even integer by the definition of the level. -/
+/-- The Fricke partner $`\sqrt{N} \cdot L^\vee` of a lattice {lean}`L` of level $`N` is even: for
+{lean}`x ∈ L^∨` the squared norm $`\|\sqrt{N} \cdot x\|^2 = N \|x\|^2` is an even integer by the
+definition of the level. -/
 theorem isEven_sqrt_level_smul_dual : IsEven (√(level L : ℝ) • dual L) :=
   (isEven_smul_iff _ _).mpr fun x hx ↦ by
     simpa [Real.sq_sqrt (Nat.cast_nonneg _)] using exists_level_mul_norm_sq_eq hx
 
-/-- The Fricke partner `√N • L^∨` of a lattice `L` of level `N` is integral. -/
+/-- The Fricke partner $`\sqrt{N} \cdot L^\vee` of a lattice {lean}`L` of level $`N` is integral. -/
 theorem isIntegral_sqrt_level_smul_dual : IsIntegral (√(level L : ℝ) • dual L) :=
   (isEven_sqrt_level_smul_dual L).isIntegral
 
@@ -88,18 +98,18 @@ section FiniteDimensional
 
 variable [FiniteDimensional ℝ E] [DiscreteTopology L] [IsZLattice ℝ L]
 
-/-- The Fricke partner of a full lattice `L` of level `N` and rank `n` has determinant
-`det (√N • L^∨) = Nⁿ / det L`. -/
+/-- The Fricke partner of a full lattice {lean}`L` of level $`N` and rank $`n` has determinant
+$`\det(\sqrt{N} \cdot L^\vee) = N^n / \det L`. -/
 theorem det_sqrt_level_smul_dual [MeasurableSpace E] [BorelSpace E] :
     det (√(level L : ℝ) • dual L) = level L ^ finrank ℝ E / det L := by
   rw [det_sqrt_smul, det_dual, div_eq_mul_inv]
 
 omit [DiscreteTopology L] [IsZLattice ℝ L] in
-/-- For an integral lattice `L` in a finite-dimensional space of dimension `n` and level `N`, the
-cardinalities `Nat.card` of the discriminant groups of `L` and of its Fricke partner `√N • L^∨`
-multiply to `Nⁿ`. For a full lattice these are the orders of the two finite discriminant groups. If
-`L` does not span, then `N = 0` and the discriminant group of `L` is infinite, so both sides
-are `0`. -/
+/-- For an integral lattice {lean}`L` in a finite-dimensional space of dimension $`n` and level
+$`N`, the cardinalities {name}`Nat.card` of the discriminant groups of {lean}`L` and of its Fricke
+partner $`\sqrt{N} \cdot L^\vee` multiply to $`N^n`. For a full lattice these are the orders of the
+two finite discriminant groups. If {lean}`L` does not span, then $`N = 0` and the discriminant group
+of {lean}`L` is infinite, so both sides are $`0`. -/
 theorem IsIntegral.mul_card_discriminantGroup_sqrt_level_smul_dual (h : IsIntegral L) :
     Nat.card (DiscriminantGroup L) * Nat.card (DiscriminantGroup (√(level L : ℝ) • dual L)) =
       level L ^ finrank ℝ E := by
@@ -118,9 +128,9 @@ theorem IsIntegral.mul_card_discriminantGroup_sqrt_level_smul_dual (h : IsIntegr
     ← isIntegral_sqrt_level_smul_dual.det_eq_card_discriminantGroup, det_sqrt_level_smul_dual,
     mul_div_cancel₀ _ (det_pos L).ne']
 
-/-- An integer `K` is a multiple of the level of the Fricke partner `√N • L^∨` of a full integral
-lattice `L` of level `N` exactly when `N` divides `K ‖x‖² / 2` for every `x ∈ L`: the dual of the
-partner is `(√N)⁻¹ • L`. -/
+/-- An integer {lean}`K` is a multiple of the level of the Fricke partner $`\sqrt{N} \cdot L^\vee`
+of a full integral lattice {lean}`L` of level $`N` exactly when $`N` divides $`K \|x\|^2 / 2` for
+every $`x \in L`: the dual of the partner is $`(\sqrt{N})^{-1} \cdot L`. -/
 private theorem IsIntegral.level_sqrt_level_smul_dual_dvd_iff (h : IsIntegral L) {K : ℕ} :
     level (√(level L : ℝ) • dual L) ∣ K ↔
       ∀ x ∈ L, ∃ m : ℤ, (K : ℝ) * ‖x‖ ^ 2 = 2 * level L * m := by
@@ -138,10 +148,10 @@ private theorem IsIntegral.level_sqrt_level_smul_dual_dvd_iff (h : IsIntegral L)
     linear_combination hm
 
 omit [DiscreteTopology L] [IsZLattice ℝ L] in
-/-- **The level of the Fricke partner.** For an even lattice `L` in a finite-dimensional space, of
-level `N` and content `c_L` (the greatest common divisor of its half-norms `‖x‖² / 2`), the Fricke
-partner `√N • L^∨` has level `N / gcd (N, c_L)`. A lattice that does not span has level `0`, and
-then both sides vanish. -/
+/-- *The level of the Fricke partner.* For an even lattice {lean}`L` in a finite-dimensional space,
+of level $`N` and content $`c_L` (the greatest common divisor of its half-norms $`\|x\|^2 / 2`), the
+Fricke partner $`\sqrt{N} \cdot L^\vee` has level $`N / \gcd (N, c_L)`. A lattice that does not span
+has level $`0`, and then both sides vanish. -/
 theorem IsEven.level_sqrt_level_smul_dual (h : IsEven L) :
     level (√(level L : ℝ) • dual L) = level L / Nat.gcd (level L) (content L) := by
   have := h.discreteTopology
@@ -179,16 +189,16 @@ theorem IsEven.level_sqrt_level_smul_dual (h : IsEven L) :
     exact Nat.modEq_zero_iff_dvd.mpr ((key _).mp dvd_rfl)
 
 omit [DiscreteTopology L] [IsZLattice ℝ L] in
-/-- In a finite-dimensional space, the level of the Fricke partner `√N • L^∨` of an even lattice of
-level `N` divides `N`. -/
+/-- In a finite-dimensional space, the level of the Fricke partner $`\sqrt{N} \cdot L^\vee` of an
+even lattice of level $`N` divides $`N`. -/
 theorem IsEven.level_sqrt_level_smul_dual_dvd (h : IsEven L) :
     level (√(level L : ℝ) • dual L) ∣ level L := by
   rw [h.level_sqrt_level_smul_dual]
   exact Nat.div_dvd_of_dvd (Nat.gcd_dvd_left _ _)
 
-/-- The Fricke partner `√N • L^∨` of an even full lattice of level `N` has level exactly `N` if and
-only if `N` is coprime to the content of `L`, that is, no prime dividing `N` divides every
-half-norm `‖x‖² / 2` of `L`. -/
+/-- The Fricke partner $`\sqrt{N} \cdot L^\vee` of an even full lattice of level $`N` has level
+exactly $`N` if and only if $`N` is coprime to the content of {lean}`L`, that is, no prime dividing
+$`N` divides every half-norm $`\|x\|^2 / 2` of {lean}`L`. -/
 theorem IsEven.level_sqrt_level_smul_dual_eq_level_iff (h : IsEven L) :
     level (√(level L : ℝ) • dual L) = level L ↔ (level L).Coprime (content L) := by
   rw [h.level_sqrt_level_smul_dual, Nat.div_eq_self, or_iff_right h.isIntegral.level_pos.ne',
@@ -197,10 +207,10 @@ theorem IsEven.level_sqrt_level_smul_dual_eq_level_iff (h : IsEven L) :
 /-! ### Scaled even unimodular lattices -/
 
 omit [DiscreteTopology L] [IsZLattice ℝ L] in
-/-- **Scaled even unimodular lattices.** In a finite-dimensional space of positive dimension,
-scaling an even unimodular lattice `L` by `√m`, for a natural number `m`, gives an even lattice of
-level exactly `m`. For instance `√2 • E₈` has level `2`. For `m = 0` the lattice is `0`, whose dual
-is the whole space, so that its level is `0`. -/
+/-- *Scaled even unimodular lattices.* In a finite-dimensional space of positive dimension, scaling
+an even unimodular lattice {lean}`L` by $`\sqrt{m}`, for a natural number {lean}`m`, gives an even
+lattice of level exactly {lean}`m`. For instance $`\sqrt{2} \cdot E_8` has level $`2`. For $`m = 0`
+the lattice is $`0`, whose dual is the whole space, so that its level is $`0`. -/
 theorem IsEven.level_sqrt_smul_of_isUnimodular [Nontrivial E] (h : IsEven L)
     (hU : IsUnimodular L) {m : ℕ} : level (√(m : ℝ) • L) = m := by
   rcases eq_or_ne m 0 with rfl | hm
@@ -242,9 +252,10 @@ theorem IsEven.level_sqrt_smul_of_isUnimodular [Nontrivial E] (h : IsEven L)
   exact Nat.le_antisymm (Nat.le_of_dvd (Nat.pos_of_ne_zero hm) hNm) (by exact_mod_cast hmN)
 
 omit [DiscreteTopology L] [IsZLattice ℝ L] in
-/-- The Fricke partner of `√m • L`, for an even unimodular lattice `L` in a finite-dimensional space
-and a positive integer `m`, is `L` itself: `√m • (√m • L)^∨ = L`. For instance the Fricke partner
-of `√2 • E₈` is `E₈`, of level `1`. -/
+/-- The Fricke partner of $`\sqrt{m} \cdot L`, for an even unimodular lattice {lean}`L` in a
+finite-dimensional space and a positive integer {lean}`m`, is {lean}`L` itself:
+{lean}`√m • (√m • L)^∨ = L`. For instance the Fricke partner of $`\sqrt{2} \cdot E_8` is $`E_8`, of
+level $`1`. -/
 theorem IsEven.sqrt_level_smul_dual_sqrt_smul_of_isUnimodular (h : IsEven L)
     (hU : IsUnimodular L) {m : ℕ} (hm : m ≠ 0) :
     √(level (√(m : ℝ) • L) : ℝ) • dual (√(m : ℝ) • L) = L := by
@@ -258,10 +269,11 @@ end FiniteDimensional
 
 /-! ### An example -/
 
-/-- The Fricke partner of `2 ℤ ⊆ ℝ`, which has level `8`, is `√8 • ½ ℤ = √2 ℤ`, of level `4`: the
-level of the Fricke partner of an even lattice can be a proper divisor of the level. This agrees
-with `IsEven.level_sqrt_level_smul_dual`, since the content of `2 ℤ` is `2` (`content_span_two`)
-and `8 / gcd (8, 2) = 4`. -/
+/-- The Fricke partner of $`2 \mathbb{Z} \subseteq \mathbb{R}`, which has level $`8`, is
+$`\sqrt{8} \cdot \tfrac{1}{2} \mathbb{Z} = \sqrt{2} \mathbb{Z}`, of level $`4`: the level of the
+Fricke partner of an even lattice can be a proper divisor of the level. This agrees with
+{name}`IsEven.level_sqrt_level_smul_dual`, since the content of $`2 \mathbb{Z}` is $`2`
+({name}`content_span_two`) and $`8 / \gcd (8, 2) = 4`. -/
 theorem level_sqrt_level_smul_dual_span_two :
     level (√(level (span ℤ {2} : Submodule ℤ ℝ) : ℝ) • dual (span ℤ {2} : Submodule ℤ ℝ)) = 4 := by
   set b := OrthonormalBasis.singleton Unit ℝ

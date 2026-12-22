@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Module.Projective
 public import Mathlib.RingTheory.Finiteness.Basic
 
+set_option doc.verso true
+
 /-!
 # Finite submodules of finite free modules
 

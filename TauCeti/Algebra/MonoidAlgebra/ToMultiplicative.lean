@@ -7,15 +7,19 @@ module
 
 public import Mathlib.Algebra.MvPolynomial.Basic
 public import Mathlib.Algebra.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial variables in the multiplicative monoid algebra
 
-The polynomial ring `A[σ]` is the additive monoid algebra of the monomials `σ →₀ ℕ`, and Mathlib's
-`AddMonoidAlgebra.toMultiplicativeAlgEquiv` reads it as the monoid algebra of
-`Multiplicative (σ →₀ ℕ)`. Under this equivalence the variable `xᵢ` is the basis element at the
-monomial `xᵢ` (`MvPolynomial.toMultiplicativeAlgEquiv_X`), and likewise for the variable of
-`A[X]` (`Polynomial.toMultiplicativeAlgEquiv_X`).
+The polynomial ring $`A[\sigma]` is the additive monoid algebra of the monomials
+{forward_lean}`σ →₀ ℕ`, and Mathlib's {name}`AddMonoidAlgebra.toMultiplicativeAlgEquiv` reads it as
+the monoid algebra of {forward_lean}`Multiplicative (σ →₀ ℕ)`. Under this equivalence the variable
+$`x_i` is the basis element at the monomial $`x_i`
+({forward}`MvPolynomial.toMultiplicativeAlgEquiv_X`), and likewise for the variable of $`A[X]`
+({forward}`Polynomial.toMultiplicativeAlgEquiv_X`).
 -/
 
 public section
@@ -24,8 +28,8 @@ namespace MvPolynomial
 
 variable {R A σ : Type*} [CommSemiring R] [CommSemiring A] [Algebra R A]
 
-/-- Read in the monoid algebra of the monomials, the variable `xᵢ` is the basis element at the
-monomial `xᵢ`. -/
+/-- Read in the monoid algebra of the monomials, the variable $`x_i` is the basis element at the
+monomial $`x_i`. -/
 @[simp]
 theorem toMultiplicativeAlgEquiv_X (i : σ) :
     AddMonoidAlgebra.toMultiplicativeAlgEquiv R A (σ →₀ ℕ) (X i) =
@@ -38,8 +42,8 @@ namespace Polynomial
 
 variable {R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
 
-/-- Read in the monoid algebra of the powers of one letter, the variable `X` is the basis element
-at the letter. -/
+/-- Read in the monoid algebra of the powers of one letter, the variable {name}`X` is the basis
+element at the letter. -/
 @[simp]
 theorem toMultiplicativeAlgEquiv_X :
     AddMonoidAlgebra.toMultiplicativeAlgEquiv R A ℕ (X : A[X]) =

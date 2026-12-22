@@ -12,62 +12,70 @@ import TauCeti.Algebra.Module.ZLattice.GaugeBasis
 import TauCeti.MeasureTheory.Integral.Average.Lipschitz
 import TauCeti.MeasureTheory.Integral.Tent
 import TauCeti.Topology.MetricSpace.DiscreteAddSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riemann sums over a translated lattice
 
-Let `L` be a full lattice in a finite-dimensional real normed space `E` and `μ` a Haar measure on
-`E`. For a Lipschitz function `f` of compact support, the sum of `f` over a translate `t + L` is
-a Riemann sum for `∫ f ∂μ / covolume L μ`: if some fundamental domain `F` of `L` lies in the
-closed ball of radius `h` about the origin, then
+Let $`L` be a full lattice in a finite-dimensional real normed space $`E` and $`\mu` a Haar measure
+on $`E`. For a Lipschitz function $`f` of compact support, the sum of $`f` over a translate $`t + L`
+is a Riemann sum for $`\int f \, d\mu / \operatorname{covolume}(L, \mu)`: if some fundamental domain
+$`F` of $`L` lies in the closed ball of radius $`h` about the origin, then
 
-```text
+```
 |∑ ℓ ∈ L, f (t + ℓ) - ∫ f ∂μ / covolume L μ| ≤ c * h * #{ℓ ∈ L | t + ℓ ∈ cthickening h (support f)},
 ```
 
-where `c` is a Lipschitz constant of `f`. The integral splits over the cells `t + ℓ + F`, and
-the point `t + ℓ` is the sample of the cell `t + ℓ + F`. The cell lies in the closed ball of
-radius `h` about its sample, but the sample need not lie in the cell, since `F` need not contain
-`0`. So each value of `f` on the cell differs from the sample value `f (t + ℓ)` by at most
-`c * h`, and the error of the cell, `f (t + ℓ)` minus the average of `f` over the cell, is at most
-`c * h` in absolute value. That error vanishes if both the cell and its sample avoid the support
-of `f`; if either of them meets the support, the sample lies in the closed `h`-thickening of the
-support. So the error is counted by the points of `t + L` in that thickening. Apart from this
-count, the bound sees `L` only through the radius `h`. The count is finite because a translate
-of a discrete subgroup meets a bounded set in finitely many points
-(`AddSubgroup.finite_setOf_add_mem`). The bound for one cell
-is `LipschitzWith.abs_sub_setAverage_le`.
+where $`c` is a Lipschitz constant of $`f`. The integral splits over the cells
+$`t + \mathcal{l} + F`, and the point $`t + \mathcal{l}` is the sample of the cell
+$`t + \mathcal{l} + F`. The cell lies in the closed ball of radius $`h` about its sample, but the
+sample need not lie in the cell, since $`F` need not contain $`0`. So each value of $`f` on the cell
+differs from the sample value $`f (t + \mathcal{l})` by at most $`c \cdot h`, and the error of the
+cell, $`f (t + \mathcal{l})` minus the average of $`f` over the cell, is at most $`c \cdot h` in
+absolute value. That error vanishes if both the cell and its sample avoid the support of $`f`; if
+either of them meets the support, the sample lies in the closed $`h`-thickening of the support. So
+the error is counted by the points of $`t + L` in that thickening. Apart from this count, the bound
+sees $`L` only through the radius $`h`. The count is finite because a translate of a discrete
+subgroup meets a bounded set in finitely many points ({name}`AddSubgroup.finite_setOf_add_mem`). The
+bound for one cell is {name}`LipschitzWith.abs_sub_setAverage_le`.
 
-For a tent `x ↦ max (r - dist x y) 0`, the count of points of `t + L` within `h` of the ball of
-radius `s` about `y`, multiplied by `r - (h + s)`, is in turn bounded by the sum of the tent over
-`t + L`: within `h` of that ball the tent is at least `r - (h + s)`. This holds for any discrete
-subgroup `L` of a proper metric additive group.
+For a tent $`x \mapsto \max(r - \operatorname{dist}(x, y), 0)`, the count of points of $`t + L`
+within $`h` of the ball of radius $`s` about $`y`, multiplied by $`r - (h + s)`, is in turn bounded
+by the sum of the tent over $`t + L`: within $`h` of that ball the tent is at least $`r - (h + s)`.
+This holds for any discrete subgroup $`L` of a proper metric additive group.
 
-A fundamental domain of small radius exists as soon as `L` contains `n = dim E` linearly
-independent vectors of norm at most `s`: by Cassels' lemma `ZLattice.exists_basis_gauge_le`,
-`L` then has a `ℤ`-basis of vectors of norm at most `n * s`, whose parallelepiped lies in the
-closed ball of radius `n ^ 2 * s`.
+A fundamental domain of small radius exists as soon as $`L` contains $`n = \dim E` linearly
+independent vectors of norm at most $`s`: by Cassels' lemma {name}`ZLattice.exists_basis_gauge_le`,
+$`L` then has a $`\mathbb{Z}`-basis of vectors of norm at most $`n \cdot s`, whose parallelepiped
+lies in the closed ball of radius $`n^2 \cdot s`.
 
 ## Main results
 
-* `ZLattice.abs_tsum_sub_integral_div_covolume_le`: the Riemann-sum estimate above.
-* `ZLattice.exists_isAddFundamentalDomain_subset_closedBall`: a fundamental domain inside the
-  closed ball of radius `n ^ 2 * s`, from `n` linearly independent lattice vectors of norm at
-  most `s`.
-* `AddSubgroup.mul_ncard_cthickening_ball_le_tsum`: for a discrete subgroup `L` of a proper
-  metric additive group, the points of `t + L` within `h` of the ball of radius `s` about `y`,
-  counted with weight `r - (h + s)`, are bounded by the sum over `t + L` of the tent of height `r`
-  about `y`.
+* {forward}`ZLattice.abs_tsum_sub_integral_div_covolume_le`: the Riemann-sum estimate above.
+* {forward}`ZLattice.exists_isAddFundamentalDomain_subset_closedBall`: a fundamental domain inside
+  the closed ball of radius $`n^2 \cdot s`, from $`n` linearly independent lattice vectors of norm
+  at most $`s`.
+* {forward}`AddSubgroup.mul_ncard_cthickening_ball_le_tsum`: for a discrete subgroup $`L` of a
+  proper metric additive group, the points of $`t + L` within $`h` of the ball of radius $`s` about
+  $`y`, counted with weight $`r - (h + s)`, are bounded by the sum over $`t + L` of the tent of
+  height $`r` about $`y`.
 
 ## References
 
-* J. W. S. Cassels, *An Introduction to the Geometry of Numbers*, Springer, 1959, Chapter V.
-* S. Lang, *Algebraic Number Theory*, Chapter VI.
-* The estimate is the lattice form of the cell-by-cell bound
-  `New.ZetaIntegral.norm_setIntegral_vadd_sub_adelicTent_le` of
-  https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6`, file
-  `src/Lib/ClassField/HeckeL/IdelicThetaSum.lean` (Apache 2.0; it descends from lsernau/grh-lean).
-  This file is based on https://github.com/TauCetiProject/TauCeti/pull/47174 by Dharmavati213.
+* J. W. S. Cassels, _An Introduction to the Geometry of Numbers_, Springer, 1959, Chapter V.
+* S. Lang, _Algebraic Number Theory_, Chapter VI.
+* The estimate is the lattice form of the cell-by-cell bound the source's cell-by-cell estimate for
+  the adelic tent (a lemma in its namespace New.ZetaIntegral) of
+  https://github.com/leanprover-community/riemann-hypothesis at commit
+  [bc0e48a9c6][riemannhypothesis-bc0e48a], file
+  [src/Lib/ClassField/HeckeL/IdelicThetaSum.lean][IdelicThetaSum] (Apache 2.0; it descends from
+  lsernau/grh-lean). This file is based on https://github.com/TauCetiProject/TauCeti/pull/47174 by
+  Dharmavati213.
+
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[IdelicThetaSum]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/ClassField/HeckeL/IdelicThetaSum.lean
 -/
 
 public section
@@ -79,11 +87,12 @@ namespace AddSubgroup
 
 variable {E : Type*} [AddGroup E] [MetricSpace E] [IsTopologicalAddGroup E] [ProperSpace E]
 
-/-- **Counting lattice points near a ball by a tent.** The points of a translate `t + L` of a
-discrete subgroup within distance `h ≥ 0` of the open ball of radius `s` about `y` lie in the
-closed ball of radius `h + s`, where the tent of height `r` about `y` is at least `r - (h + s)`.
-So their number times `r - (h + s)` is at most the sum of that tent over `t + L`; this bounds the
-error term of `ZLattice.abs_tsum_sub_integral_div_covolume_le` for a tent. -/
+/-- *Counting lattice points near a ball by a tent.* The points of a translate $`t + L` of a
+discrete subgroup within distance $`h \ge 0` of the open ball of radius {lean}`s` about {lean}`y`
+lie in the closed ball of radius $`h + s`, where the tent of height {lean}`r` about {lean}`y` is at
+least $`r - (h + s)`. So their number times $`r - (h + s)` is at most the sum of that tent over
+$`t + L`; this bounds the error term of {forward}`ZLattice.abs_tsum_sub_integral_div_covolume_le`
+for a tent. -/
 theorem mul_ncard_cthickening_ball_le_tsum (L : AddSubgroup E) [DiscreteTopology L] (y : E)
     {h : ℝ} (hh : 0 ≤ h) (s r : ℝ) (t : E) :
     (r - (h + s)) * {ℓ : L | t + (ℓ : E) ∈ cthickening h (ball y s)}.ncard ≤
@@ -116,9 +125,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 variable [MeasurableSpace E]
 
-/-- **A fundamental domain of small radius.** If a discrete subgroup `L` of `E` contains
-`n = finrank ℝ E` linearly independent vectors of norm at most `s`, then some fundamental domain
-of `L`, for any measure, lies in the closed ball of radius `n ^ 2 * s` about the origin. -/
+/-- *A fundamental domain of small radius.* If a discrete subgroup {lean}`L` of {lean}`E` contains
+$`n = \operatorname{finrank}(\mathbb{R}, E)` linearly independent vectors of norm at most {lean}`s`,
+then some fundamental domain of {lean}`L`, for any measure, lies in the closed ball of radius
+$`n^2 \cdot s` about the origin. -/
 theorem exists_isAddFundamentalDomain_subset_closedBall [OpensMeasurableSpace E]
     (L : Submodule ℤ E) [DiscreteTopology L] (μ : Measure E) {a : Fin (finrank ℝ E) → E}
     (haL : ∀ i, a i ∈ L) (ha : LinearIndependent ℝ a) {s : ℝ} (hs : ∀ i, ‖a i‖ ≤ s) :
@@ -153,11 +163,11 @@ theorem exists_isAddFundamentalDomain_subset_closedBall [OpensMeasurableSpace E]
 
 variable [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure]
 
-/-- **Riemann sums over a translated lattice.** Let `L` be a full lattice in `E` with a
-fundamental domain in the closed ball of radius `h`, and `f` a `c`-Lipschitz function of compact
-support. Then the sum of `f` over the translate `t + L` differs from `∫ f ∂μ / covolume L μ` by at
-most `c * h` times the number of points of `t + L` in the closed `h`-thickening of the support of
-`f`. -/
+/-- *Riemann sums over a translated lattice.* Let {lean}`L` be a full lattice in {lean}`E` with a
+fundamental domain in the closed ball of radius {lean}`h`, and {lean}`f` a {lean}`c`-Lipschitz
+function of compact support. Then the sum of {lean}`f` over the translate $`t + L` differs from
+$`\int f \, d\mu / \operatorname{covolume}(L, \mu)` by at most $`c \cdot h` times the number of
+points of $`t + L` in the closed {lean}`h`-thickening of the support of {lean}`f`. -/
 theorem abs_tsum_sub_integral_div_covolume_le (L : Submodule ℤ E) [DiscreteTopology L]
     [IsZLattice ℝ L] {F : Set E} (hF : IsAddFundamentalDomain L F μ) {h : ℝ}
     (hFh : F ⊆ closedBall 0 h) {c : ℝ≥0} {f : E → ℝ} (hf : LipschitzWith c f)

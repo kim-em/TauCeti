@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Module.Projective
 
+set_option doc.verso true
+
 /-!
 # Changing scalars on projective modules
 
@@ -17,8 +19,8 @@ polynomial module. This is the splitting input for descending projectivity from 
 ring in the presence of a monic annihilator.
 
 Projectivity also descends along surjective scalar maps, without assuming commutativity:
-if the `R`-action on an `S`-module factors through a surjection `R → S`, a splitting over
-`R` is automatically `S`-linear.
+if the $`R`-action on an $`S`-module factors through a surjection $`R \to S`, a splitting over
+$`R` is automatically $`S`-linear.
 
 ## References
 
@@ -33,8 +35,9 @@ namespace Module.Projective
 variable {R S P : Type*} [Semiring R] [Semiring S] [Module R S] [IsScalarTower R S S]
   [AddCommMonoid P] [Module S P] [Module R P] [IsScalarTower R S P]
 
-/-- A scalar whose multiplication on `S` admits an `R`-linear left inverse also has an
-`R`-linear left inverse on every projective `S`-module. Neither ring need be commutative. -/
+/-- A scalar whose multiplication on {lean}`S` admits an {lean}`R`-linear left inverse also has an
+{lean}`R`-linear left inverse on every projective {lean}`S`-module. Neither ring need be
+commutative. -/
 theorem exists_leftInverse_smul [Projective S P] (s : S) (l : S →ₗ[R] S)
     (hl : ∀ a : S, l (s * a) = a) :
     ∃ r : P →ₗ[R] P, ∀ x : P, r (s • x) = x := by
@@ -48,9 +51,9 @@ theorem exists_leftInverse_smul [Projective S P] (s : S) (l : S →ₗ[R] S)
   simp only [LinearMap.comp_apply, LinearMap.restrictScalars_apply, map_smul, hL]
   exact LinearMap.congr_fun hi x
 
-/-- Projectivity descends along a surjective scalar map. In particular, an `R`-projective
-module whose action factors through a quotient semiring `S` is projective over `S`.
-Surjectivity is expressed using the scalar action on the unit of `S`. -/
+/-- Projectivity descends along a surjective scalar map. In particular, an {lean}`R`-projective
+module whose action factors through a quotient semiring {lean}`S` is projective over {lean}`S`.
+Surjectivity is expressed using the scalar action on the unit of {lean}`S`. -/
 theorem of_surjective_smul [Projective R P]
     (h : Function.Surjective (fun r : R => r • (1 : S))) : Projective S P := by
   apply Module.Projective.of_lifting_property''

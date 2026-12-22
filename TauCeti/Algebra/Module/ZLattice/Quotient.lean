@@ -16,53 +16,60 @@ public import TauCeti.Topology.Algebra.Group.DiscontinuousSubgroup
 public import TauCeti.Topology.Algebra.Module.Quotient
 public import TauCeti.Topology.Algebra.Module.Submodule
 import TauCeti.LinearAlgebra.FreeModule.ModN
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Quotients by full lattices: compactness, circle coordinates and `L / cL`
+# Quotients by full lattices: compactness, circle coordinates and $`L / cL`
 
-Let `L : Submodule ℤ E` be a full lattice, `IsZLattice ℝ L`, in a finite-dimensional real normed
-space `E`. The orbit space `AddAction.orbitRel.Quotient L E` of translation by `L`, with the
-additive group structure of `E ⧸ L` (`Submodule.orbitRelQuotientAddEquiv`), is the image of a
-compact fundamental parallelepiped of the lattice, so it is compact. For a complex vector space
-`E` this is the compactness of the complex torus `E / L`.
+Let $`L`, a $`\mathbb{Z}`-submodule of $`E`, be a full lattice ({name}`IsZLattice` over
+$`\mathbb{R}`) in a finite-dimensional real normed space $`E`. The orbit space
+({name}`AddAction.orbitRel.Quotient`) of translation by $`L` on $`E`, with the additive group
+structure of $`E / L` ({name}`Submodule.orbitRelQuotientAddEquiv`), is the image of a compact
+fundamental parallelepiped of the lattice, so it is compact. For a complex vector space $`E` this
+is the compactness of the complex torus $`E / L`.
 
-A lattice basis also supplies circle coordinates on the quotient: reduce its real coordinates
-modulo one. The resulting `Module.Basis.quotientLatticeEquiv` is an isomorphism of topological
+A lattice basis also supplies circle coordinates on the quotient: reduce its real coordinates modulo
+one. The resulting {forward}`Module.Basis.quotientLatticeEquiv` is an isomorphism of topological
 additive groups onto a product of additive circles.
 
-If `L ∩ V` is a full lattice in a subspace `V`, the map `V / (L ∩ V) → E / L` induced by the
-inclusion is a closed embedding, so the compact torus `V / (L ∩ V)` is identified with a closed
-subgroup of `E / L`.
+If $`L \cap V` is a full lattice in a subspace $`V`, the map $`V / (L \cap V) \to E / L` induced by
+the inclusion is a closed embedding, so the compact torus $`V / (L \cap V)` is identified with a
+closed subgroup of $`E / L`.
 
-For a linear map `f : E → E'` carrying `L` into a subgroup `L'` of `E'`, the inclusion of `ker f`
-induces a map from `ker f / (L ∩ ker f)` into the kernel `f⁻¹(L') / L` of the induced map
-`E / L → E' / L'`.
+For a linear map $`f : E \to E'` carrying $`L` into a subgroup $`L'` of $`E'`, the inclusion of
+$`\ker f` induces a map from $`\ker f / (L \cap \ker f)` into the kernel $`f^{-1}(L') / L` of the
+induced map $`E / L \to E' / L'`.
 
-For `c : ℕ`, the lattice `cL` is `(c : ℝ) • L`, read in `L` through `Submodule.submoduleOf`. The
-quotient `L / cL` has `c ^ n` elements when `L` has rank `n`, so it is finite for `c ≠ 0`, and
-for `c ≠ 0` a `ℤ`-basis of `L` identifies it with `(ℤ / c)^n` by reducing coordinates modulo `c`.
+For $`c : \mathbb{N}`, the lattice $`cL` is $`(c : \mathbb{R}) \cdot L`, read in $`L` through
+{name}`Submodule.submoduleOf`. The quotient $`L / cL` has $`c^n` elements when $`L` has rank $`n`,
+so it is finite for $`c \ne 0`, and for $`c \ne 0` a $`\mathbb{Z}`-basis of $`L` identifies it with
+$`(\mathbb{Z} / c)^n` by reducing coordinates modulo $`c`.
 
 ## Main results
 
-* `Submodule.instCompactSpaceOrbitRelQuotient`: the translation orbit space is compact.
-* `QuotientAddGroup.instCompactSpaceOfIsZLattice`,
-  `Submodule.instCompactSpaceQuotientToAddSubgroup`: the additive quotient is compact.
-* `Module.Basis.latticeCircleCoordinates`: the continuous homomorphism of circle coordinates.
-* `Module.Basis.quotientLatticeEquiv`: the quotient is a product of additive circles.
-* `Module.Basis.orbitRelQuotientLatticeEquiv`: the same circle coordinates on the orbit space.
-* `Submodule.isClosedEmbedding_orbitRelQuotientMap_subtype`: if `L ∩ V` is a full lattice in `V`,
-  then `V / (L ∩ V) → E / L` is a closed embedding.
-* `Submodule.orbitRelQuotientToKerOrbitRelQuotientMap`: for a linear map `f` carrying `L` into
-  `L'`, the map `ker f / (L ∩ ker f) → f⁻¹(L') / L` into the kernel of the induced map
-  `E / L → E' / L'`, induced by the inclusion of `ker f`.
-* `ZLattice.card_quotient_smul_submoduleOf`: `L / cL` has `c ^ n` elements for a full lattice
-  `L` of rank `n`; it is finite for `c ≠ 0`.
-* `Module.Basis.quotientSmulEquivPiZMod`: for `c ≠ 0`, the coordinates modulo `c` in a `ℤ`-basis
-  of `L` identify `L / cL` with `(ℤ / c)^n`.
+* {forward}`Submodule.instCompactSpaceOrbitRelQuotient`: the translation orbit space is compact.
+* {forward}`QuotientAddGroup.instCompactSpaceOfIsZLattice`,
+  {forward}`Submodule.instCompactSpaceQuotientToAddSubgroup`: the additive quotient is compact.
+* {forward}`Module.Basis.latticeCircleCoordinates`: the continuous homomorphism of circle
+  coordinates.
+* {forward}`Module.Basis.quotientLatticeEquiv`: the quotient is a product of additive circles.
+* {forward}`Module.Basis.orbitRelQuotientLatticeEquiv`: the same circle coordinates on the orbit
+  space.
+* {forward}`Submodule.isClosedEmbedding_orbitRelQuotientMap_subtype`: if $`L \cap V` is a full
+  lattice in $`V`, then $`V / (L \cap V) \to E / L` is a closed embedding.
+* {forward}`Submodule.orbitRelQuotientToKerOrbitRelQuotientMap`: for a linear map $`f` carrying $`L`
+  into $`L'`, the map $`\ker f / (L \cap \ker f) \to f^{-1}(L') / L` into the kernel of the induced
+  map $`E / L \to E' / L'`, induced by the inclusion of $`\ker f`.
+* {forward}`ZLattice.card_quotient_smul_submoduleOf`: $`L / cL` has $`c^n` elements for a full
+  lattice $`L` of rank $`n`; it is finite for $`c \ne 0`.
+* {forward}`Module.Basis.quotientSmulEquivPiZMod`: for $`c \ne 0`, the coordinates modulo $`c` in a
+  $`\mathbb{Z}`-basis of $`L` identify $`L / cL` with $`(\mathbb{Z} / c)^n`.
 
 ## References
 
-* Christina Birkenhake and Herbert Lange, *Complex Abelian Varieties*, second edition,
+* Christina Birkenhake and Herbert Lange, _Complex Abelian Varieties_, second edition,
   Grundlehren der mathematischen Wissenschaften 302, Springer, 2004, Chapter 1, Section 1.1.
 -/
 
@@ -88,7 +95,7 @@ instance QuotientAddGroup.instCompactSpaceOfIsZLattice {E : Type*} [NormedAddCom
     (map_continuous L.toIntSubmodule.orbitRelQuotientContinuousAddEquiv)
 
 /-- The additive quotient of a finite-dimensional real normed space by the additive subgroup of a
-full lattice `L : Submodule ℤ E` is compact. -/
+full lattice {lean}`L : Submodule ℤ E` is compact. -/
 instance Submodule.instCompactSpaceQuotientToAddSubgroup {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] (L : Submodule ℤ E) [DiscreteTopology L]
     [IsZLattice ℝ L] : CompactSpace (E ⧸ L.toAddSubgroup) :=
@@ -142,7 +149,7 @@ theorem latticeCircleCoordinates_surjective : Function.Surjective b.latticeCircl
   exact hx i
 
 /-- A lattice basis identifies the quotient by the lattice with a product of additive circles.
-The `i`-th coordinate of a vector is its `i`-th real basis coordinate modulo one. -/
+The $`i`-th coordinate of a vector is its $`i`-th real basis coordinate modulo one. -/
 def quotientLatticeEquiv : (E ⧸ L) ≃ₜ+ UnitAddTorus ι :=
   let e := QuotientAddGroup.liftEquiv L
     b.latticeCircleCoordinates_surjective b.ker_latticeCircleCoordinates.symm
@@ -185,9 +192,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {L : Submodule ℤ E} [DiscreteTopology L] [IsZLattice ℝ L] {ι : Type*} [Fintype ι]
   (b : Basis ι ℤ L)
 
-/-- A lattice basis identifies the orbit space `E / L` of translation by the lattice with a product
-of additive circles: `Module.Basis.quotientLatticeEquiv`, read on the orbit space through
-`Submodule.orbitRelQuotientContinuousAddEquiv`. -/
+/-- A lattice basis identifies the orbit space $`E / L` of translation by the lattice with a product
+of additive circles: {name}`Module.Basis.quotientLatticeEquiv`, read on the orbit space through
+{name}`Submodule.orbitRelQuotientContinuousAddEquiv`. -/
 def orbitRelQuotientLatticeEquiv : AddAction.orbitRel.Quotient L E ≃ₜ+ UnitAddTorus ι :=
   -- `quotientLatticeEquiv` is stated for an additive subgroup `L'` through `L'.toIntSubmodule`.
   -- For `L' = L.toAddSubgroup` this submodule is `L` itself, by `AddSubgroup.toIntSubmodule` and
@@ -196,8 +203,8 @@ def orbitRelQuotientLatticeEquiv : AddAction.orbitRel.Quotient L E ≃ₜ+ UnitA
   haveI : IsZLattice ℝ L.toAddSubgroup.toIntSubmodule := ‹IsZLattice ℝ L›
   L.orbitRelQuotientContinuousAddEquiv.trans (quotientLatticeEquiv (L := L.toAddSubgroup) b)
 
-/-- The `i`-th circle coordinate of the orbit of `x` is the `i`-th real basis coordinate of `x`
-modulo one. -/
+/-- The {lean}`i`-th circle coordinate of the orbit of {lean}`x` is the {lean}`i`-th real basis
+coordinate of {lean}`x` modulo one. -/
 @[simp]
 theorem orbitRelQuotientLatticeEquiv_apply_mk (x : E) (i : ι) :
     b.orbitRelQuotientLatticeEquiv (_root_.Quotient.mk (AddAction.orbitRel L E) x) i =
@@ -233,9 +240,9 @@ variable {K : Type*} [NormedField K] [NormedSpace ℝ K]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedSpace K E] [IsScalarTower ℝ K E]
   [FiniteDimensional ℝ E] (L : Submodule ℤ E)
 
-/-- If `L ∩ V` is a full lattice in a subspace `V`, then the map of quotients
-`V / (L ∩ V) → E / L` induced by the inclusion of `V` is a closed embedding: the compact torus
-`V / (L ∩ V)` is identified with its image, a closed subgroup of `E / L`. -/
+/-- If $`L \cap V` is a full lattice in a subspace {lean}`V`, then the map of quotients
+$`V / (L \cap V) \to E / L` induced by the inclusion of {lean}`V` is a closed embedding: the compact
+torus $`V / (L \cap V)` is identified with its image, a closed subgroup of $`E / L`. -/
 theorem Submodule.isClosedEmbedding_orbitRelQuotientMap_subtype [DiscreteTopology L]
     (V : Submodule K E) [IsZLattice ℝ (ZLattice.comap K L V.subtype)] :
     IsClosedEmbedding ((ZLattice.comap K L V.subtype).orbitRelQuotientMap L
@@ -255,14 +262,16 @@ variable {𝕜 : Type*} [NormedField 𝕜] {E : Type*} [NormedAddCommGroup E] [N
   {E' : Type*} [AddCommGroup E'] [Module 𝕜 E'] (L : Submodule ℤ E) {L' : Submodule ℤ E'}
   (f : E →ₗ[𝕜] E') (h : L ≤ L'.comap (f.restrictScalars ℤ))
 
-/-- For a linear map `f : E → E'` carrying the subgroup `L ≤ E` into `L' ≤ E'`, the map
-`ker f / (L ∩ ker f) → f⁻¹(L') / L` induced by the inclusion of `ker f`: the map of orbit spaces
-induced by `(LinearMap.ker f).subtype`, with its codomain restricted to the kernel `f⁻¹(L') / L`
-of the map `E / L → E' / L'` induced by `f`.
+/-- For a linear map $`f : E \to E'` carrying the subgroup $`L \le E` into $`L' \le E'`, the map
+$`\ker f / (L \cap \ker f) \to f^{-1}(L') / L` induced by the inclusion of $`\ker f`: the map of
+orbit spaces induced by {lean}`(LinearMap.ker f).subtype`, with its codomain restricted to the
+kernel $`f^{-1}(L') / L` of the map $`E / L \to E' / L'` induced by {lean}`f`.
 
-When `f` is a continuous real or complex linear map of finite-dimensional spaces, `L` is a full
-lattice and `L'` is discrete, its domain is the torus `ker f / (L ∩ ker f)` and its image is the
-identity component of the kernel (`Submodule.range_orbitRelQuotientMap_ker_subtype`). -/
+When {lean}`f` is a continuous real or complex linear map of finite-dimensional spaces, {lean}`L` is
+a full lattice and {lean}`L'` is discrete, its domain is the torus $`\ker f / (L \cap \ker f)` and
+its image is the identity component of the kernel
+({name (scope := "TauCeti.Topology.Algebra.Module.DiscretePreimage")}`Submodule.range_orbitRelQuotientMap_ker_subtype`).
+-/
 def Submodule.orbitRelQuotientToKerOrbitRelQuotientMap :
     AddAction.orbitRel.Quotient (ZLattice.comap 𝕜 L (LinearMap.ker f).subtype) (LinearMap.ker f) →+
       (L.orbitRelQuotientMap L' (f.restrictScalars ℤ) h).ker :=
@@ -276,9 +285,9 @@ def Submodule.orbitRelQuotientToKerOrbitRelQuotientMap :
         (congrArg _ (Submodule.orbitRelQuotientMap_mk _ L _ le_rfl x)).trans ?_
       simp [LinearMap.mem_ker.1 x.property]
 
-/-- Followed by the inclusion of the kernel into `E / L`,
-`Submodule.orbitRelQuotientToKerOrbitRelQuotientMap` is the map of quotients induced by the
-inclusion of `ker f`. -/
+/-- Followed by the inclusion of the kernel into $`E / L`,
+{name}`Submodule.orbitRelQuotientToKerOrbitRelQuotientMap` is the map of quotients induced by the
+inclusion of $`\ker f`. -/
 theorem Submodule.coe_orbitRelQuotientToKerOrbitRelQuotientMap
     (t : AddAction.orbitRel.Quotient (ZLattice.comap 𝕜 L (LinearMap.ker f).subtype)
       (LinearMap.ker f)) :
@@ -287,7 +296,8 @@ theorem Submodule.coe_orbitRelQuotientToKerOrbitRelQuotientMap
         ((LinearMap.ker f).subtype.restrictScalars ℤ) le_rfl t :=
   congrArg Subtype.val (AddMonoidHom.codRestrict_apply _ _ _ t)
 
-/-- The orbit of `x ∈ ker f` in `ker f / (L ∩ ker f)` is sent to the orbit of `x` in `E / L`. -/
+/-- The orbit of $`x \in \ker f` in $`\ker f / (L \cap \ker f)` is sent to the orbit of {lean}`x` in
+$`E / L`. -/
 @[simp]
 theorem Submodule.coe_orbitRelQuotientToKerOrbitRelQuotientMap_mk (x : LinearMap.ker f) :
     (L.orbitRelQuotientToKerOrbitRelQuotientMap f h (_root_.Quotient.mk _ x) :
@@ -296,7 +306,7 @@ theorem Submodule.coe_orbitRelQuotientToKerOrbitRelQuotientMap_mk (x : LinearMap
 
 end KernelInclusion
 
-/-! ### The quotient `L / cL` -/
+/-! ### The quotient $`L / cL` -/
 
 open Module Submodule
 open scoped Pointwise
@@ -305,7 +315,8 @@ namespace ZLattice
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {L : Submodule ℤ E}
 
-/-- A vector of `L` lies in `cL = (c : ℝ) • L` exactly when it is `c` times a vector of `L`. -/
+/-- A vector of {lean}`L` lies in $`cL` = {lean}`(c : ℝ) • L` exactly when it is {lean}`c` times a
+vector of {lean}`L`. -/
 theorem mem_smul_submoduleOf_iff {c : ℕ} {v : L} :
     v ∈ ((c : ℝ) • L).submoduleOf L ↔ ∃ w : L, c • w = v := by
   rw [submoduleOf, Submodule.mem_comap, subtype_apply, mem_smul_pointwise_iff_exists]
@@ -316,27 +327,28 @@ theorem mem_smul_submoduleOf_iff {c : ℕ} {v : L} :
     exact ⟨w, w.property, by rw [Submodule.coe_smul_of_tower, Nat.cast_smul_eq_nsmul]⟩
 
 variable (L) in
-/-- For `c : ℕ`, the lattice `cL = (c : ℝ) • L` is contained in `L`. -/
+/-- For $`c : \mathbb{N}`, the lattice $`cL` = {lean}`(c : ℝ) • L` is contained in {lean}`L`. -/
 theorem natCast_smul_le (c : ℕ) : (c : ℝ) • L ≤ L := by
   rintro _ ⟨w, hw, rfl⟩
   simpa [Nat.cast_smul_eq_nsmul] using L.nsmul_mem hw c
 
-/-- The lattice `cL` is the image of multiplication by `c` on `L`, the submodule that Mathlib's
-`ModN L c` quotients by. -/
+/-- The lattice $`cL` is the image of multiplication by {lean}`c` on {lean}`L`, the submodule that
+Mathlib's {lean}`ModN L c` quotients by. -/
 theorem smul_submoduleOf_eq_range_lsmul (c : ℕ) :
     ((c : ℝ) • L).submoduleOf L = LinearMap.range (LinearMap.lsmul ℤ L c) := by
   ext v
   simp [-mem_submoduleOf, mem_smul_submoduleOf_iff]
 
-/-- For a `ℤ`-basis `b` of `L` and `c ≠ 0`, reduction modulo `c` of the coordinates in `b`
-identifies `L / cL` with `(ℤ / c)^ι`. This is the coordinate map of the basis `ModN.basis b` of
-`L / cL` over `ℤ / c`. -/
+/-- For a $`\mathbb{Z}`-basis {lean}`b` of {lean}`L` and $`c \ne 0`, reduction modulo {lean}`c` of
+the coordinates in {lean}`b` identifies $`L / cL` with $`(\mathbb{Z} / c)^{\iota}`. This is the
+coordinate map of the basis {lean}`ModN.basis (n := c) b` of $`L / cL` over $`\mathbb{Z} / c`. -/
 noncomputable def _root_.Module.Basis.quotientSmulEquivPiZMod {ι : Type*} [Finite ι]
     (b : Basis ι ℤ L) (c : ℕ) [NeZero c] : (L ⧸ ((c : ℝ) • L).submoduleOf L) ≃ₗ[ℤ] (ι → ZMod c) :=
   (Submodule.quotEquivOfEq _ _ (smul_submoduleOf_eq_range_lsmul c)).trans
     ((ModN.basis b).equivFun.restrictScalars ℤ)
 
-/-- The class of `v ∈ L` has the coordinates of `v` in `b`, reduced modulo `c`. -/
+/-- The class of $`v \in L` has the coordinates of {lean}`v` in {lean}`b`, reduced modulo {lean}`c`.
+-/
 @[simp]
 theorem _root_.Module.Basis.quotientSmulEquivPiZMod_mk {ι : Type*} [Finite ι] (b : Basis ι ℤ L)
     (c : ℕ) [NeZero c] (v : L) (i : ι) :
@@ -344,9 +356,9 @@ theorem _root_.Module.Basis.quotientSmulEquivPiZMod_mk {ι : Type*} [Finite ι] 
   rw [Module.Basis.quotientSmulEquivPiZMod, LinearEquiv.trans_apply, quotEquivOfEq_mk,
     LinearEquiv.restrictScalars_apply, Basis.equivFun_apply, ModN.basis_repr_mk]
 
-/-- The class in `L / cL` with coordinates `x` modulo `c` in `b` is the class of
-`∑ i, (x i).val • b i`, the combination of `b` with the least natural representatives of the
-coordinates. -/
+/-- The class in $`L / cL` with coordinates {lean}`x` modulo {lean}`c` in {lean}`b` is the class of
+{lean}`∑ i, (x i).val • b i`, the combination of {lean}`b` with the least natural representatives of
+the coordinates. -/
 @[simp]
 theorem _root_.Module.Basis.quotientSmulEquivPiZMod_symm_apply {ι : Type*} [Fintype ι]
     (b : Basis ι ℤ L) (c : ℕ) [NeZero c] (x : ι → ZMod c) :
@@ -357,8 +369,8 @@ theorem _root_.Module.Basis.quotientSmulEquivPiZMod_symm_apply {ι : Type*} [Fin
 
 variable (L) [FiniteDimensional ℝ E] [DiscreteTopology L] [IsZLattice ℝ L]
 
-/-- The quotient `L / cL` of a full lattice of rank `n` has `c ^ n` elements. For `c = 0` this
-reads `Nat.card L = 0 ^ n`: the lattice is infinite unless `n = 0`. -/
+/-- The quotient $`L / cL` of a full lattice of rank $`n` has $`c^n` elements. For $`c = 0` this
+reads {forward_lean}`Nat.card L = 0 ^ n`: the lattice is infinite unless $`n = 0`. -/
 theorem card_quotient_smul_submoduleOf (c : ℕ) :
     Nat.card (L ⧸ ((c : ℝ) • L).submoduleOf L) = c ^ finrank ℝ E := by
   have h : (((c : ℝ) • L).submoduleOf L).toAddSubgroup = (nsmulAddMonoidHom (α := L) c).range := by
@@ -374,8 +386,8 @@ instance (c : ℕ) [NeZero c] : Finite (L ⧸ ((c : ℝ) • L).submoduleOf L) :
     rw [card_quotient_smul_submoduleOf]
     exact pow_ne_zero _ (NeZero.ne c)
 
-/-- The finite quotient `L / cL` as a `Fintype`, so that finite sums over it, such as the Gauss
-sums of a lattice, elaborate for a full lattice and `c ≠ 0`. -/
+/-- The finite quotient $`L / cL` as a {name}`Fintype`, so that finite sums over it, such as the
+Gauss sums of a lattice, elaborate for a full lattice and $`c \ne 0`. -/
 noncomputable instance instFintypeQuotientSmulSubmoduleOf (c : ℕ) [NeZero c] :
     Fintype (L ⧸ ((c : ℝ) • L).submoduleOf L) :=
   Fintype.ofFinite _

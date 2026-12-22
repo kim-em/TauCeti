@@ -8,13 +8,16 @@ module
 public import TauCeti.Algebra.Module.ZLattice.Family.AffineQuotient
 public import TauCeti.Geometry.Manifold.Quotient.Pullback
 
+set_option doc.verso true
+
 /-!
 # Recovering a torus family through a covering of the base
 
-Let `X = (Y × E)/Λ` be a varying period quotient, with an affine action of `Γ` lifting
-an action on `Y`, and let `β : Y → Z` be a quotient covering by `Γ`. The canonical map
-`x ↦ (p x, [x])` identifies `X` with the literal pullback of `X/Γ → Z` along `β`.
-The inverse takes an orbit representative and translates it to the specified base point.
+Let $`X = (Y \times E)/\Lambda` be a varying period quotient, with an affine action of $`\Gamma`
+lifting an action on $`Y`, and let $`\beta : Y \to Z` be a quotient covering by $`\Gamma`. The
+canonical map $`x \mapsto (p x, [x])` identifies $`X` with the literal pullback of $`X/\Gamma \to Z`
+along $`\beta`. The inverse takes an orbit representative and translates it to the specified base
+point.
 
 This is the covering comparison for cyclic quotients over a punctured disc. It allows
 nontrivial linear monodromy and does not identify the quotient downstairs with a family
@@ -22,7 +25,7 @@ extending across the puncture. The lattice continues to vary with the base point
 
 ## References
 
-* W. P. Barth, K. Hulek, C. A. M. Peters, A. Van de Ven, *Compact Complex Surfaces*,
+* W. P. Barth, K. Hulek, C. A. M. Peters, A. Van de Ven, _Compact Complex Surfaces_,
   second edition, Chapter V, section on logarithmic transformations.
 -/
 
@@ -51,7 +54,7 @@ variable {Y : Type*} [TopologicalSpace Y] {Λ : Type*} [AddCommGroup Λ]
   {Z : Type*} [TopologicalSpace Z] (β : Y → Z) (hβ : IsQuotientCoveringMap β Γ)
 
 /-- The upstairs torus family is the pullback of its affine quotient through the quotient
-covering of the base, via `x ↦ (p x, [x])`. The target has the product subspace topology. -/
+covering of the base, via $`x \mapsto (p x, [x])`. The target has the product subspace topology. -/
 noncomputable def torusFamilyAffineQuotientPullbackHomeomorph :
     letI := periodAddAction P
     letI := torusFamilyAffineMulAction R hone hmul P ρ hequiv b hb hbmul
@@ -85,7 +88,7 @@ noncomputable def torusFamilyAffineQuotientPullbackHomeomorph :
     MulActionHom.orbitRelQuotientPullback_val]
   rfl
 
-/-- The inverse covering comparison sends `(g • y, [[y, v]])` to `g • [y, v]`.
+/-- The inverse covering comparison sends $`(g \cdot y, [[y, v]])` to $`g \cdot [y, v]`.
 This formula allows arbitrary linear and translation parts of the affine action. -/
 @[simp] theorem torusFamilyAffineQuotientPullbackHomeomorph_symm_mk
     (g : Γ) (y : Y) (v : E) :
@@ -132,8 +135,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {EY : Type*} [NormedAddCo
     ∀ g, ContMDiff I (I.prod 𝓘(𝕜, E)) n (b g))
   {Z : Type*} [TopologicalSpace Z] (β : Y → Z) (hβ : IsQuotientCoveringMap β Γ)
 
-/-- Recovering a `C^n` varying torus family from its affine quotient through a covering
-of the base is a `C^n` diffeomorphism. For holomorphic input it is biholomorphic.
+/-- Recovering a $`C^n` varying torus family from its affine quotient through a covering
+of the base is a $`C^n` diffeomorphism. For holomorphic input it is biholomorphic.
 The literal pullback receives its atlas from the installed quotient atlas through the
 second projection; no manifold structure on that pullback is assumed. -/
 noncomputable def torusFamilyAffineQuotientPullbackDiffeomorph :

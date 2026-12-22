@@ -21,12 +21,15 @@ is a finite minimal presentation of $`M` and $`Q` is a finite minimal right pres
 $`\operatorname{Tr} P`, the left-valued right transpose of $`Q` is isomorphic to $`M`. Thus minimal
 transposition recovers actual indecomposable modules, rather than only stable objects.
 
-The Matlis-dual form proves the recovery composite $`\operatorname{Tr} D(D \operatorname{Tr} M) \cong M` over an Artin algebra: Matlis
-biduality identifies $`D(D \operatorname{Tr} M)` with $`\operatorname{Tr} M`. Both presentations may be chosen
+The Matlis-dual form proves the recovery composite
+$`\operatorname{Tr} D(D \operatorname{Tr} M) \cong M` over an Artin algebra: Matlis biduality
+identifies $`D(D \operatorname{Tr} M)` with $`\operatorname{Tr} M`. Both presentations may be chosen
 independently. The transpose recovery holds for rings Artinian on both sides.
 
-The construction uses the right-module recovery criterion of {module}`TauCeti.Algebra.Module.AuslanderReiten.DoubleTranspose.Minimal`,
-reflection of isomorphism classes by {module}`TauCeti.Algebra.Module.AuslanderReiten.Isomorphism`, and Mathlib's finite-length module API.
+The construction uses the right-module recovery criterion of
+{module}`TauCeti.Algebra.Module.AuslanderReiten.DoubleTranspose.Minimal`, reflection of isomorphism
+classes by {module}`TauCeti.Algebra.Module.AuslanderReiten.Isomorphism`, and Mathlib's finite-length
+module API.
 
 ## References
 
@@ -82,10 +85,10 @@ variable {R : Type u} [CommRing R] [IsArtinianRing R] [Algebra R A] [Module.Fini
   {M : ModuleCat.{max u v w} A} {N : ModuleCat.{max u v w} Aᵐᵒᵖ}
 
 /-- *$`\tau^- \tau M \cong M`.* The inverse translate $`\operatorname{Tr} D` recovers a
-non-projective indecomposable module over an Artin algebra from its translate $`D \operatorname{Tr}`: the right
-transpose of a finite minimal presentation of the Matlis dual $`D(D \operatorname{Tr} M)` is isomorphic to
-{lean}`M`. The dual is given up to an isomorphism {lean}`e`, and its presentation may be chosen
-independently of that of {lean}`M`. -/
+non-projective indecomposable module over an Artin algebra from its translate
+$`D \operatorname{Tr}`: the right transpose of a finite minimal presentation of the Matlis dual
+$`D(D \operatorname{Tr} M)` is isomorphic to {lean}`M`. The dual is given up to an isomorphism
+{lean}`e`, and its presentation may be chosen independently of that of {lean}`M`. -/
 theorem nonempty_linearEquiv_rightTranspose_matlisDual_translate
     (hE : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Module.length R (R ⧸ 𝔪 →ₗ[R] E) = 1)
     (P : FiniteProjectivePresentation M) (hP : IsMinimalProjectivePresentation P.p P.π)

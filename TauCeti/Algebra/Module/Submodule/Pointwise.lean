@@ -16,87 +16,92 @@ import TauCeti.Algebra.Module.Submodule.Map
 import Mathlib.Algebra.Order.Group.Action
 import Mathlib.Algebra.Ring.Action.Pointwise.Set
 import TauCeti.GroupTheory.Index.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise scalar actions on submodules
 
-This file also records how scalar products that fix or annihilate a scalar control its
-pointwise image of the whole module, and that `b M ≤ a M` when `a` divides `b`, as well as
-`(a) P ≤ (b) P` for the principal left ideals and any submodule `P` when `b` divides `a`. If
-`P + I M = M`, then `P + Iⁿ M = M` for every `n`; if `P + r M = M`, then `r` acts surjectively on
-`M ⧸ S` for every `S ≥ P`. The image-membership result needs only a distributive monoid action.
-Over a ring of scalars, negating the scalar does not change the pointwise image of a submodule,
-since a submodule is closed under negation, and when `I` has finite quotient `M ⧸ I`, finiteness
-of `a • (I ⊓ D)` implies finiteness of `a • D`. A unit of a ring stabilizes an additive subgroup,
-viewed as a `ℤ`-submodule, exactly when multiplication by the unit and by its inverse both
-preserve it.
+This file also records how scalar products that fix or annihilate a scalar control its pointwise
+image of the whole module, and that $`b M \le a M` when $`a` divides $`b`, as well as
+$`(a) P \le (b) P` for the principal left ideals and any submodule $`P` when $`b` divides $`a`. If
+$`P + I M = M`, then $`P + I^n M = M` for every $`n`; if $`P + r M = M`, then $`r` acts surjectively
+on $`M / S` for every $`S \ge P`. The image-membership result needs only a distributive monoid
+action. Over a ring of scalars, negating the scalar does not change the pointwise image of a
+submodule, since a submodule is closed under negation, and when $`I` has finite quotient $`M / I`,
+finiteness of $`a \cdot (I \sqcap D)` implies finiteness of $`a \cdot D`. A unit of a ring
+stabilizes an additive subgroup, viewed as a $`\mathbb{Z}`-submodule, exactly when multiplication by
+the unit and by its inverse both preserve it.
 
 Membership in a pointwise translate under a group action is tested by the inverse action, and
 translation by a nonzero element of a group with zero preserves and reflects membership. A
 group acts on submodules by order automorphisms, so an element stabilizes a submodule exactly when
 it and its inverse both carry the submodule into itself. Pointwise actions of commuting monoids on
 submodules commute, and commute with multiplication by an ideal.
-For a subalgebra `C`, two translates `s C` and `t C` by ambient units agree exactly when
-`s⁻¹ t` is a unit of `C`. In a scalar tower, an `M`-regular scalar restricts to an injective
-self-map of any finite submodule `N`, hence surjects onto `N` and satisfies `a • N = N`.
+For a subalgebra $`C`, two translates $`s C` and $`t C` by ambient units agree exactly when
+$`s^{-1} t` is a unit of $`C`. In a scalar tower, an $`M`-regular scalar restricts to an injective
+self-map of any finite submodule $`N`, hence surjects onto $`N` and satisfies $`a \cdot N = N`.
 
-Let `S` be a subring of a commutative ring `A`, `M` an `A`-module and `M₀` an `S`-submodule of
-`M`. This file collects the elementary facts about the family `rⁿ • M₀`, for `r : S`, in
+Let $`S` be a subring of a commutative ring $`A`, $`M` an $`A`-module and $`M_0` an $`S`-submodule
+of $`M`. This file collects the elementary facts about the family $`r^n \cdot M_0`, for $`r : S`, in
 Mathlib's pointwise action on submodules.
 
-The family is written out as `rⁿ • M₀` rather than wrapped in a definition of its own:
-`Submodule.mem_smul_pointwise_iff_exists` already characterises membership and
-`Submodule.smul_le_self_of_tower` already gives the shrinking, so a wrapper would only oblige
+The family is written out as $`r^n \cdot M_0` rather than wrapped in a definition of its own:
+{name}`Submodule.mem_smul_pointwise_iff_exists` already characterises membership and
+{name}`Submodule.smul_le_self_of_tower` already gives the shrinking, so a wrapper would only oblige
 this file to restate both.
 
 ## Main results
 
-* `Submodule.mem_pointwise_smul_iff_inv_smul_mem`: membership in `g • N` is equivalent to
-  membership of `g⁻¹ • x` in `N`.
-* `Submodule.mem_units_smul_iff_inv_mul_mem`: membership in the translate `u N` of a submodule of
-  an algebra by a unit `u` is membership of `u⁻¹ x` in `N`.
-* `Submodule.smul_mem_pointwise_smul_iff₀`: for `a ≠ 0` in a group with zero,
-  `a • x ∈ a • S ↔ x ∈ S`.
-* `Submodule.comap_restrictScalars_units_smul`: pulling back along a `K`-linear map commutes with
-  the homothety by `t ∈ Kˣ`.
-* `Submodule.finite_pointwise_smul_of_finite_quotient`: if `M ⧸ I` and `a • (I ⊓ D)` are finite,
-  then `a • D` is finite.
-* `Submodule.smul_eq_self_of_finite`: an `M`-regular scalar in a tower fixes any finite submodule
-  `N`, `a • N = N`.
-* `Submodule.mem_stabilizer_iff_smul_le`: a group element stabilizes a submodule exactly when it
-  and its inverse both carry the submodule into itself.
-* `Submodule.pointwise_smul_le_pointwise_smul_iff`,
-  `Submodule.pointwise_smul_lt_pointwise_smul_iff`: a group acts on submodules by order
+* {forward}`Submodule.mem_pointwise_smul_iff_inv_smul_mem`: membership in $`g \cdot N` is equivalent
+  to membership of $`g^{-1} \cdot x` in $`N`.
+* {forward}`Submodule.mem_units_smul_iff_inv_mul_mem`: membership in the translate $`u N` of a
+  submodule of an algebra by a unit $`u` is membership of $`u^{-1} x` in $`N`.
+* {forward}`Submodule.smul_mem_pointwise_smul_iff₀`: for $`a \ne 0` in a group with zero,
+  $`a \cdot x \in a \cdot S \leftrightarrow x \in S`.
+* {forward}`Submodule.comap_restrictScalars_units_smul`: pulling back along a $`K`-linear map
+  commutes with the homothety by $`t \in K^x`.
+* {forward}`Submodule.finite_pointwise_smul_of_finite_quotient`: if $`M / I` and
+  $`a \cdot (I \sqcap D)` are finite, then $`a \cdot D` is finite.
+* {forward}`Submodule.smul_eq_self_of_finite`: an $`M`-regular scalar in a tower fixes any finite
+  submodule $`N`, $`a \cdot N = N`.
+* {forward}`Submodule.mem_stabilizer_iff_smul_le`: a group element stabilizes a submodule exactly
+  when it and its inverse both carry the submodule into itself.
+* {forward}`Submodule.pointwise_smul_le_pointwise_smul_iff`,
+  {forward}`Submodule.pointwise_smul_lt_pointwise_smul_iff`: a group acts on submodules by order
   automorphisms.
-* `Submodule.pointwise_smul_le_iff`, `Submodule.le_pointwise_smul_iff`: translating by a group
-  element moves across an inclusion as translation by its inverse.
-* `Submodule.pointwiseSMulCommClass`: pointwise actions of commuting monoids on submodules
+* {forward}`Submodule.pointwise_smul_le_iff`, {forward}`Submodule.le_pointwise_smul_iff`:
+  translating by a group element moves across an inclusion as translation by its inverse.
+* {forward}`Submodule.pointwiseSMulCommClass`: pointwise actions of commuting monoids on submodules
   commute.
-* `Submodule.ideal_smul_pointwise_smul`: multiplying by an ideal commutes with a linear
+* {forward}`Submodule.ideal_smul_pointwise_smul`: multiplying by an ideal commutes with a linear
   translation.
-* `Submodule.units_smul_eq_smul_of_val_eq`: a unit of an `R`-algebra coming from `c : R`
-  translates submodules as `c` does.
-* `Submodule.zpow_smul_le_zpow_smul`: translates of a submodule by powers of such a unit shrink
-  as the exponent grows.
-* `Subalgebra.smul_toSubmodule_eq_smul_toSubmodule_iff`: translates `s C` and `t C` by ambient
-  units agree exactly when `s⁻¹ t` is a unit of `C`.
-* `Submodule.pow_smul_mem_pow_smul`: the ambient-scalar bridge — an element of `M₀` scaled by
-  `sⁿ : A` lands in `⟨s, _⟩ⁿ • M₀`, so a consumer speaking `A` needs no coercion plumbing.
-* `Submodule.pow_smul_antitone`: the family is antitone in the exponent.
-* `Submodule.pow_add_smul_mem`: `M₀` absorbs further powers of a scalar drawn from `S`.
-* `Submodule.smul_top_le_smul_top_of_dvd`: `b M ≤ a M` when `a ∣ b`.
-* `Submodule.ideal_span_singleton_smul_le_of_dvd`: `(a) P ≤ (b) P` when `b ∣ a`, for the principal
-  left ideals of a semiring acting on any submodule `P`.
-* `Submodule.sup_pow_smul_top_eq_top`: `P + I M = M` implies `P + Iⁿ M = M`.
-* `Submodule.surjective_smul_quotient_of_sup_smul_top_eq_top`: if `P + r M = M`, then `r` acts
-  surjectively on `M ⧸ S` for every `S ≥ P`.
-* `Submodule.neg_smul_eq_smul`: over a ring of scalars, `(-a) • N = a • N`.
-* `Submodule.smul_top_eq_span_singleton`: pointwise scaling of `⊤ : Submodule R R` by `e` equals
-  `Ideal.span {e}`.
-* `Ideal.span_singleton_eq_op_smul_top`: the left ideal `A e` is `MulOpposite.op e • ⊤`.
-* `Submodule.mem_stabilizer_units_iff`: a unit `u` of a ring stabilizes an additive subgroup `L`
-  under the pointwise action exactly when multiplication by `u` and by `u⁻¹` carries `L` into
-  itself.
+* {forward}`Submodule.units_smul_eq_smul_of_val_eq`: a unit of an $`R`-algebra coming from $`c : R`
+  translates submodules as $`c` does.
+* {forward}`Submodule.zpow_smul_le_zpow_smul`: translates of a submodule by powers of such a unit
+  shrink as the exponent grows.
+* {forward}`Subalgebra.smul_toSubmodule_eq_smul_toSubmodule_iff`: translates $`s C` and $`t C` by
+  ambient units agree exactly when $`s^{-1} t` is a unit of $`C`.
+* {forward}`Submodule.pow_smul_mem_pow_smul`: the ambient-scalar bridge — an element of $`M_0`
+  scaled by $`s^n : A` lands in $`\langle s, \_ \rangle^n \cdot M_0`, so a consumer speaking $`A`
+  needs no coercion plumbing.
+* {forward}`Submodule.pow_smul_antitone`: the family is antitone in the exponent.
+* {forward}`Submodule.pow_add_smul_mem`: $`M_0` absorbs further powers of a scalar drawn from $`S`.
+* {forward}`Submodule.smul_top_le_smul_top_of_dvd`: $`b M \le a M` when $`a \mid b`.
+* {forward}`Submodule.ideal_span_singleton_smul_le_of_dvd`: $`(a) P \le (b) P` when $`b \mid a`, for
+  the principal left ideals of a semiring acting on any submodule $`P`.
+* {forward}`Submodule.sup_pow_smul_top_eq_top`: $`P + I M = M` implies $`P + I^n M = M`.
+* {forward}`Submodule.surjective_smul_quotient_of_sup_smul_top_eq_top`: if $`P + r M = M`, then $`r`
+  acts surjectively on $`M / S` for every $`S \ge P`.
+* {forward}`Submodule.neg_smul_eq_smul`: over a ring of scalars, $`(-a) \cdot N = a \cdot N`.
+* {forward}`Submodule.smul_top_eq_span_singleton`: pointwise scaling of the top submodule
+  $`\top` of $`R` by $`e` equals {name}`Ideal.span` $`\{e\}`.
+* {forward}`Ideal.span_singleton_eq_op_smul_top`: the left ideal $`A e` is {name}`MulOpposite.op`
+  $`e \cdot \top`.
+* {forward}`Submodule.mem_stabilizer_units_iff`: a unit $`u` of a ring stabilizes an additive
+  subgroup $`L` under the pointwise action exactly when multiplication by $`u` and by $`u^{-1}`
+  carries $`L` into itself.
 -/
 
 public section
@@ -111,23 +116,24 @@ theorem mem_pointwise_smul_iff_inv_smul_mem {R M G : Type*} [Semiring R] [AddCom
     {N : Submodule R M} {g : G} {x : M} : x ∈ g • N ↔ g⁻¹ • x ∈ N := by
   rw [← SetLike.mem_coe, coe_pointwise_smul, Set.mem_smul_set_iff_inv_smul_mem, SetLike.mem_coe]
 
-/-- Membership in the translate `u N` of a submodule of an algebra by a unit `u` of the algebra:
-`x ∈ u N ↔ u⁻¹ x ∈ N`, with the action of `u⁻¹` written as multiplication. -/
+/-- Membership in the translate $`u N` of a submodule of an algebra by a unit {lean}`u` of the
+algebra: $`x \in u N \leftrightarrow u^{-1} x \in N`, with the action of $`u^{-1}` written as
+multiplication. -/
 theorem mem_units_smul_iff_inv_mul_mem {R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
     {N : Submodule R A} {u : Aˣ} {x : A} : x ∈ u • N ↔ ↑u⁻¹ * x ∈ N :=
   mem_pointwise_smul_iff_inv_smul_mem
 
 /-- Translating by a nonzero element of a group with zero preserves and reflects membership:
-`a • x ∈ a • S ↔ x ∈ S`. This is the submodule form of
-`AddSubmonoid.smul_mem_pointwise_smul_iff₀`. -/
+$`a \cdot x \in a \cdot S \leftrightarrow x \in S`. This is the submodule form of
+{name}`AddSubmonoid.smul_mem_pointwise_smul_iff₀`. -/
 @[simp]
 theorem smul_mem_pointwise_smul_iff₀ {R M G₀ : Type*} [Semiring R] [AddCommMonoid M]
     [Module R M] [GroupWithZero G₀] [DistribMulAction G₀ M] [SMulCommClass G₀ R M] {a : G₀}
     (ha : a ≠ 0) (S : Submodule R M) (x : M) : a • x ∈ a • S ↔ x ∈ S := by
   rw [← SetLike.mem_coe, coe_pointwise_smul, Set.smul_mem_smul_set_iff₀ ha, SetLike.mem_coe]
 
-/-- Pulling back along a `K`-linear map commutes with homotheties: `f⁻¹(tS) = t · f⁻¹(S)` for an
-`O`-submodule `S` and `t ∈ Kˣ`. -/
+/-- Pulling back along a {lean}`K`-linear map commutes with homotheties:
+$`f^{-1}(tS) = t \cdot f^{-1}(S)` for an {lean}`O`-submodule {lean}`S` and $`t \in K^x`. -/
 theorem comap_restrictScalars_units_smul {O K V V' : Type*} [CommRing O] [Field K]
     [Algebra O K] [AddCommGroup V] [Module K V] [Module O V] [IsScalarTower O K V]
     [AddCommGroup V'] [Module K V'] [Module O V'] [IsScalarTower O K V'] (f : V' →ₗ[K] V)
@@ -144,8 +150,9 @@ theorem comap_restrictScalars_units_smul {O K V V' : Type*} [CommRing O] [Field 
   · rintro ⟨y, hy, rfl⟩
     exact ⟨f y, hy, (map_smul f _ y).symm⟩
 
-/-- If `I` has finite quotient `M ⧸ I` and `a • (I ⊓ D)` is finite, then `a • D` is finite:
-`D ⧸ (I ⊓ D)` embeds into `M ⧸ I` and surjects onto `(a • D) ⧸ (a • (I ⊓ D))`. -/
+/-- If {lean}`I` has finite quotient $`M / I` and $`a \cdot (I \sqcap D)` is finite, then
+$`a \cdot D` is finite: $`D / (I \sqcap D)` embeds into $`M / I` and surjects onto
+$`(a \cdot D) / (a \cdot (I \sqcap D))`. -/
 theorem finite_pointwise_smul_of_finite_quotient {α R M : Type*} [Monoid α] [Ring R]
     [AddCommGroup M] [Module R M] [DistribMulAction α M] [SMulCommClass α R M]
     {I D : Submodule R M} (hI : Finite (M ⧸ I)) {a : α} (hID : Finite ↥(a • (I ⊓ D))) :
@@ -174,8 +181,9 @@ theorem finite_pointwise_smul_of_finite_quotient {α R M : Type*} [Monoid α] [R
         (LinearMap.range_eq_top.mpr hπ₀_surj)))
   exact (LinearMap.exact_subtype_mkQ U).finite
 
-/-- If scalar multiplication by `a` is injective on `M` and `N` is a finite submodule of `M`, then
-`a • N = N`: an injective self-map of the finite type `N` is surjective. -/
+/-- If scalar multiplication by {lean}`a` is injective on {lean}`M` and {lean}`N` is a finite
+submodule of {lean}`M`, then $`a \cdot N = N`: an injective self-map of the finite type {lean}`N` is
+surjective. -/
 theorem smul_eq_self_of_finite {α R M : Type*} [Monoid α] [Semiring R] [AddCommMonoid M]
     [Module R M] [SMul α R] [DistribMulAction α M] [SMulCommClass α R M] [IsScalarTower α R M]
     (N : Submodule R M) [Finite N] {a : α} (ha : IsSMulRegular M a) : a • N = N := by
@@ -193,8 +201,8 @@ theorem pointwise_smul_le_pointwise_smul_iff {R M G : Type*} [Semiring R] [AddCo
     {g : G} {S T : Submodule R M} : g • S ≤ g • T ↔ S ≤ T :=
   ⟨fun h => by simpa using smul_le_smul_left g⁻¹ h, smul_le_smul_left g⟩
 
-/-- An element `g` of a group stabilizes a submodule `N` exactly when `g` and `g⁻¹` both carry `N`
-into itself. -/
+/-- An element {lean}`g` of a group stabilizes a submodule {lean}`N` exactly when {lean}`g` and
+$`g^{-1}` both carry {lean}`N` into itself. -/
 theorem mem_stabilizer_iff_smul_le {R M G : Type*} [Semiring R] [AddCommMonoid M]
     [Module R M] [Group G] [DistribMulAction G M] [SMulCommClass G R M]
     {g : G} {N : Submodule R M} :
@@ -214,27 +222,27 @@ theorem pointwise_smul_lt_pointwise_smul_iff {R M G : Type*} [Semiring R] [AddCo
     {g : G} {S T : Submodule R M} : g • S < g • T ↔ S < T := by
   simp only [lt_iff_le_not_ge, pointwise_smul_le_pointwise_smul_iff]
 
-/-- Translating a submodule by a group element into `T` is the same as lying in the translate of
-`T` by the inverse. -/
+/-- Translating a submodule by a group element into {lean}`T` is the same as lying in the translate
+of {lean}`T` by the inverse. -/
 theorem pointwise_smul_le_iff {R M G : Type*} [Semiring R] [AddCommMonoid M]
     [Module R M] [Group G] [DistribMulAction G M] [SMulCommClass G R M]
     {g : G} {S T : Submodule R M} : g • S ≤ T ↔ S ≤ g⁻¹ • T := by
   rw [← pointwise_smul_le_pointwise_smul_iff (g := g⁻¹), inv_smul_smul]
 
-/-- A submodule lies in the translate of `T` by a group element exactly when its translate by the
-inverse lies in `T`. -/
+/-- A submodule lies in the translate of {lean}`T` by a group element exactly when its translate by
+the inverse lies in {lean}`T`. -/
 theorem le_pointwise_smul_iff {R M G : Type*} [Semiring R] [AddCommMonoid M]
     [Module R M] [Group G] [DistribMulAction G M] [SMulCommClass G R M]
     {g : G} {S T : Submodule R M} : S ≤ g • T ↔ g⁻¹ • S ≤ T := by
   rw [← pointwise_smul_le_pointwise_smul_iff (g := g⁻¹), inv_smul_smul]
 
-/-- The strict form of `Submodule.pointwise_smul_le_iff`. -/
+/-- The strict form of {name}`Submodule.pointwise_smul_le_iff`. -/
 theorem pointwise_smul_lt_iff {R M G : Type*} [Semiring R] [AddCommMonoid M]
     [Module R M] [Group G] [DistribMulAction G M] [SMulCommClass G R M]
     {g : G} {S T : Submodule R M} : g • S < T ↔ S < g⁻¹ • T := by
   rw [← pointwise_smul_lt_pointwise_smul_iff (g := g⁻¹), inv_smul_smul]
 
-/-- The strict form of `Submodule.le_pointwise_smul_iff`. -/
+/-- The strict form of {name}`Submodule.le_pointwise_smul_iff`. -/
 theorem lt_pointwise_smul_iff {R M G : Type*} [Semiring R] [AddCommMonoid M]
     [Module R M] [Group G] [DistribMulAction G M] [SMulCommClass G R M]
     {g : G} {S T : Submodule R M} : S < g • T ↔ g⁻¹ • S < T := by
@@ -257,16 +265,16 @@ theorem ideal_smul_pointwise_smul {R M G : Type*} [Semiring R] [AddCommMonoid M]
     (N : Submodule R M) : I • (g • N) = g • (I • N) := by
   simp only [pointwise_smul_def, map_smul'']
 
-/-- Translating a submodule by a unit of an `R`-algebra `A` which comes from `c : R` is
-multiplying it by `c`. -/
+/-- Translating a submodule by a unit of an {lean}`R`-algebra {lean}`A` which comes from $`c : R` is
+multiplying it by {lean}`c`. -/
 theorem units_smul_eq_smul_of_val_eq {R A M : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
     [AddCommMonoid M] [Module R M] [Module A M] [IsScalarTower R A M] {a : Aˣ} {c : R}
     (h : (a : A) = algebraMap R A c) (N : Submodule R M) : a • N = c • N := by
   ext x
   simp only [mem_smul_pointwise_iff_exists, Units.smul_def, h, algebraMap_smul]
 
-/-- If `a` is the image in `Aˣ` of `c : R`, the translates `aⁿ N` of a submodule `N` shrink as the
-exponent `n` grows: `a ^ n • N ≤ a ^ m • N` for `m ≤ n`. -/
+/-- If {lean}`a` is the image in $`A^x` of $`c : R`, the translates $`a^n N` of a submodule
+{lean}`N` shrink as the exponent {lean}`n` grows: $`a^n \cdot N \le a^m \cdot N` for $`m \le n`. -/
 theorem zpow_smul_le_zpow_smul {R A M : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
     [AddCommMonoid M] [Module R M] [Module A M] [IsScalarTower R A M] {a : Aˣ} {c : R}
     (h : (a : A) = algebraMap R A c) {m n : ℤ} (hmn : m ≤ n) (N : Submodule R M) :
@@ -279,22 +287,22 @@ theorem zpow_smul_le_zpow_smul {R A M : Type*} [CommSemiring R] [Semiring A] [Al
 
 variable {A : Type*} [CommRing A] {M : Type*} [AddCommMonoid M] [Module A M]
 
-/-- **The ambient-scalar bridge.** Membership in `rⁿ • M₀` is stated in Mathlib's terms with the
-subring scalar `r : S`, while a caller typically holds the ambient `s : A`. This is the crossing,
-so the coercion plumbing is done once here.
+/-- *The ambient-scalar bridge.* Membership in $`r^n \cdot M_0` is stated in Mathlib's terms with
+the subring scalar $`r : S`, while a caller typically holds the ambient $`s : A`. This is the
+crossing, so the coercion plumbing is done once here.
 
-Only this direction holds: the converse would need multiplication by `sⁿ` to be injective.
+Only this direction holds: the converse would need multiplication by $`s^n` to be injective.
 
-Not `@[simp]`: the left-hand side is already reducible by
-`Submodule.mem_smul_pointwise_iff_exists`, so simp would rather rewrite it than close it, and the
-simpNF linter says so. This is a bridge to apply, not a normalisation. -/
+Not {attr}`@[simp]`: the left-hand side is already reducible by
+{name}`Submodule.mem_smul_pointwise_iff_exists`, so simp would rather rewrite it than close it, and
+the simpNF linter says so. This is a bridge to apply, not a normalisation. -/
 theorem pow_smul_mem_pow_smul {S : Subring A} (M₀ : Submodule S M) {s : A} (hs0 : s ∈ S) {y : M}
     (hy : y ∈ M₀) (n : ℕ) : s ^ n • y ∈ (⟨s, hs0⟩ : S) ^ n • M₀ :=
   Submodule.mem_smul_pointwise_iff_exists _ _ _ |>.mpr
     ⟨y, hy, by rw [Subring.smul_def]; push_cast; rfl⟩
 
-/-- **The family `rⁿ • M₀` is antitone in `n`.** Raising the exponent multiplies by a further
-`r`, and `Submodule.smul_le_self_of_tower` says that shrinks the submodule. -/
+/-- *The family $`r^n \cdot M_0` is antitone in $`n`.* Raising the exponent multiplies by a further
+{lean}`r`, and {name}`Submodule.smul_le_self_of_tower` says that shrinks the submodule. -/
 theorem pow_smul_antitone {S : Subring A} (M₀ : Submodule S M) {r : S} :
     Antitone fun n : ℕ ↦ r ^ n • M₀ := by
   intro i j hij
@@ -302,8 +310,8 @@ theorem pow_smul_antitone {S : Subring A} (M₀ : Submodule S M) {r : S} :
   calc r ^ (i + d) • M₀ = r ^ i • (r ^ d • M₀) := by rw [pow_add, mul_smul]
     _ ≤ r ^ i • M₀ := smul_mono_right _ (M₀.smul_le_self_of_tower _)
 
-/-- **A submodule over a subring absorbs further powers of a scalar from that subring**: raising
-the exponent cannot leave `M₀`, because the extra factor is itself a scalar from `S`. -/
+/-- *A submodule over a subring absorbs further powers of a scalar from that subring*: raising
+the exponent cannot leave {lean}`M₀`, because the extra factor is itself a scalar from {lean}`S`. -/
 theorem pow_add_smul_mem {S : Subring A} (M₀ : Submodule S M) {s : A} (hs0 : s ∈ S)
     (j k : ℕ) (z : M) (hz : s ^ k • z ∈ M₀) : s ^ (j + k) • z ∈ M₀ := by
   have he : s ^ (j + k) • z = (⟨s, hs0⟩ : S) ^ j • (s ^ k • z) := by
@@ -313,11 +321,12 @@ theorem pow_add_smul_mem {S : Subring A} (M₀ : Submodule S M) {s : A} (hs0 : s
     rw [pow_add]
   rw [he]; exact M₀.smul_mem _ hz
 
-/-- **Scaling into `sⁿ • M₀`.** If `c` factors as `s ^ (n + k) • b` with `b : S`, and `s ^ k • m`
-already lies in `M₀`, then `c • m` lies in `sⁿ • M₀`.
+/-- *Scaling into $`s^n \cdot M_0`.* If {lean}`c` factors as $`s^{n + k} \cdot b` with $`b : S`, and
+$`s^k \cdot m` already lies in {lean}`M₀`, then $`c \cdot m` lies in $`s^n \cdot M_0`.
 
-This is the step that both a submodules-basis `smul` condition and a module-filter-basis
-`smul_right'` axiom reduce to, which is why it is stated once here rather than inline at each. -/
+This is the step that both a submodules-basis {name}`smul` condition and a module-filter-basis
+{name (scope := "Mathlib.Topology.Algebra.FilterBasis")}`ModuleFilterBasis.smul_right'` axiom reduce
+to, which is why it is stated once here rather than inline at each. -/
 theorem smul_mem_pow_smul {S : Subring A} (M₀ : Submodule S M) {s : A} (hs0 : s ∈ S) {b : A}
     (hb : b ∈ S) {c : A} {m : M} {n k : ℕ} (hcb : s ^ (n + k) • b = c)
     (hk : s ^ k • m ∈ M₀) : c • m ∈ (⟨s, hs0⟩ : S) ^ n • M₀ := by
@@ -332,7 +341,7 @@ theorem smul_mem_pow_smul {S : Subring A} (M₀ : Submodule S M) {s : A} (hs0 : 
   rw [he]
   exact Submodule.smul_mem_pointwise_smul _ _ _ hmem
 
-/-- If `a` divides `b`, then `b M ≤ a M`. -/
+/-- If {lean}`a` divides {lean}`b`, then $`b M \le a M`. -/
 theorem smul_top_le_smul_top_of_dvd {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
     {a b : R} (h : a ∣ b) : b • (⊤ : Submodule R M) ≤ a • ⊤ := by
   obtain ⟨c, rfl⟩ := h
@@ -341,8 +350,8 @@ theorem smul_top_le_smul_top_of_dvd {R M : Type*} [CommSemiring R] [AddCommMonoi
   rw [mul_smul]
   exact smul_mem_pointwise_smul _ _ ⊤ mem_top
 
-/-- If `b` divides `a`, then `(a) P ≤ (b) P` for the actions of the principal left ideals on any
-submodule `P`, over any semiring. -/
+/-- If {lean}`b` divides {lean}`a`, then $`(a) P \le (b) P` for the actions of the principal left
+ideals on any submodule {lean}`P`, over any semiring. -/
 theorem ideal_span_singleton_smul_le_of_dvd {R M : Type*} [Semiring R] [AddCommMonoid M]
     [Module R M] {a b : R} (h : b ∣ a) (P : Submodule R M) :
     Ideal.span {a} • P ≤ Ideal.span {b} • P := by
@@ -352,7 +361,8 @@ theorem ideal_span_singleton_smul_le_of_dvd {R M : Type*} [Semiring R] [AddCommM
   rw [mul_smul, mul_smul]
   exact smul_mem _ s (smul_mem_smul (Ideal.mem_span_singleton_self b) (P.smul_mem c hn))
 
-/-- If `P` and `I M` together span `M`, then so do `P` and `Iⁿ M`, for every `n`. -/
+/-- If {lean}`P` and $`I M` together span {lean}`M`, then so do {lean}`P` and $`I^n M`, for every
+{lean}`n`. -/
 theorem sup_pow_smul_top_eq_top {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
     {I : Ideal R} {P : Submodule R M} (h : P ⊔ I • ⊤ = ⊤)
     (n : ℕ) : P ⊔ I ^ n • ⊤ = ⊤ := by
@@ -365,8 +375,8 @@ theorem sup_pow_smul_top_eq_top {R M : Type*} [CommSemiring R] [AddCommMonoid M]
         rw [smul_sup, ← sup_assoc, pow_succ, Submodule.mul_smul]
         exact sup_le_sup_right (sup_le le_rfl smul_le_right) _
 
-/-- If `P` and `r M` together span `M`, then multiplication by `r` is surjective on `M ⧸ S` for
-every `S ≥ P`. -/
+/-- If {lean}`P` and $`r M` together span {lean}`M`, then multiplication by {lean}`r` is surjective
+on $`M / S` for every $`S \ge P`. -/
 theorem surjective_smul_quotient_of_sup_smul_top_eq_top {R M : Type*} [CommRing R]
     [AddCommGroup M] [Module R M] {r : R} {P S : Submodule R M} (h : P ⊔ r • ⊤ = ⊤)
     (hPS : P ≤ S) : Function.Surjective fun x : M ⧸ S ↦ r • x := by
@@ -385,15 +395,15 @@ section Ring
 variable {α R M : Type*} [Ring α] [Ring R] [AddCommGroup M] [Module α M] [Module R M]
   [SMulCommClass α R M]
 
-/-- **Negating the scalar does not change the image.** Over a ring of scalars,
-`(-a) • N = -(a • N)`, and a submodule is its own negation. -/
+/-- *Negating the scalar does not change the image.* Over a ring of scalars,
+$`(-a) \cdot N = -(a \cdot N)`, and a submodule is its own negation. -/
 @[simp]
 theorem neg_smul_eq_smul (a : α) (N : Submodule R M) : (-a) • N = a • N :=
   SetLike.coe_injective <| by
     rw [coe_pointwise_smul, Set.neg_smul_set, ← coe_pointwise_smul, ← coe_set_neg, neg_eq_self]
 
-/-- A unit `u` of a ring stabilizes an additive subgroup `L` exactly when multiplication by `u` and
-by `u⁻¹` both carry `L` into itself. -/
+/-- A unit {lean}`u` of a ring stabilizes an additive subgroup {lean}`L` exactly when multiplication
+by {lean}`u` and by $`u^{-1}` both carry {lean}`L` into itself. -/
 theorem mem_stabilizer_units_iff {R : Type*} [Ring R] {L : Submodule ℤ R} {u : Rˣ} :
     u ∈ MulAction.stabilizer Rˣ L ↔
       (∀ l ∈ L, (u : R) * l ∈ L) ∧ ∀ l ∈ L, ((u⁻¹ : Rˣ) : R) * l ∈ L := by
@@ -403,8 +413,8 @@ theorem mem_stabilizer_units_iff {R : Type*} [Ring R] {L : Submodule ℤ R} {u :
 
 end Ring
 
-/-- Pointwise scaling of `⊤ : Submodule R R` by a single element `e : R` equals the principal ideal
-`Ideal.span {e}`. -/
+/-- Pointwise scaling of {lean}`⊤ : Submodule R R` by a single element $`e : R` equals the principal
+ideal {lean}`Ideal.span {e}`. -/
 theorem smul_top_eq_span_singleton {R : Type*} [CommSemiring R] (e : R) :
     e • (⊤ : Submodule R R) = Ideal.span {e} :=
   (singleton_set_smul (⊤ : Submodule R R) e).symm.trans (set_smul_top_eq_span {e})
@@ -415,7 +425,8 @@ section Subalgebra
 
 variable {R S : Type*} [CommSemiring R] [Semiring S] [Algebra R S]
 
-/-- Two translates `s C` and `t C` of a subalgebra agree exactly when `s⁻¹ t` is a unit of `C`. -/
+/-- Two translates $`s C` and $`t C` of a subalgebra agree exactly when $`s^{-1} t` is a unit of
+{lean}`C`. -/
 theorem Subalgebra.smul_toSubmodule_eq_smul_toSubmodule_iff {C : Subalgebra R S} {s t : Sˣ} :
     s • Subalgebra.toSubmodule C = t • Subalgebra.toSubmodule C ↔
       s⁻¹ * t ∈ C.toSubmonoid.units := by
@@ -450,10 +461,12 @@ namespace Ideal
 
 variable {A : Type*} [Semiring A] {e : A}
 
-/-- **The principal left ideal `Ideal.span {e} = A e` is the pointwise image
-`MulOpposite.op e • ⊤`** of `A` under right multiplication by `e`, acting through the opposite
-ring. For an idempotent `e` this is the bridge to the Peirce decomposition
-`TauCeti.isInternal_smul_top`. -/
+/-- *The principal left ideal {lean}`(Ideal.span {e} : Ideal A)` $`= A e` is the pointwise image
+{name}`MulOpposite.op` $`e \cdot \top`* of {lean}`A` under right multiplication by {lean}`e`, acting
+through the opposite ring. For an idempotent {lean}`e` this is the bridge to the Peirce
+decomposition
+{name (scope := "TauCeti.RingTheory.Idempotents.Module")}`TauCeti.isInternal_smul_top`.
+-/
 theorem span_singleton_eq_op_smul_top :
     (Ideal.span {e} : Ideal A) = MulOpposite.op e • (⊤ : Submodule A A) := by
   ext x
@@ -468,8 +481,9 @@ section Monoid
 variable {S M R : Type*} [Semiring S] [Monoid R]
   [AddCommMonoid M] [Module S M] [DistribMulAction R M] [SMulCommClass R S M]
 
-/-- **An element `r` fixed on the left by `f` carries the whole module into `f • M`**: if
-`f * r = r` then every multiple of `r` lies in `f • M`. No idempotency is needed. -/
+/-- *An element {lean}`r` fixed on the left by {lean}`f` carries the whole module into
+$`f \cdot M`*: if $`f \cdot r = r` then every multiple of {lean}`r` lies in $`f \cdot M`. No
+idempotency is needed. -/
 theorem smul_mem_smul_top_of_mul_eq_self {f r : R} (hr : f * r = r) (x : M) :
     r • x ∈ f • (⊤ : Submodule S M) := by
   rw [← hr, mul_smul]
@@ -482,8 +496,8 @@ section Semiring
 variable {S M R : Type*} [Semiring S] [Semiring R]
   [AddCommMonoid M] [Module S M] [Module R M] [SMulCommClass R S M]
 
-/-- **An element that kills `e` on the right annihilates `e • M`**: if `r * e = 0` then `r` sends
-every element of `e • M` to zero. No idempotency is needed. -/
+/-- *An element that kills {lean}`e` on the right annihilates $`e \cdot M`*: if $`r \cdot e = 0`
+then {lean}`r` sends every element of $`e \cdot M` to zero. No idempotency is needed. -/
 theorem smul_eq_zero_of_mul_eq_zero_of_mem_smul_top {r e : R} (hr : r * e = 0) {x : M}
     (hx : x ∈ e • (⊤ : Submodule S M)) : r • x = 0 := by
   obtain ⟨y, -, rfl⟩ := (Submodule.mem_smul_pointwise_iff_exists _ _ _).1 hx

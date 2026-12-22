@@ -7,34 +7,40 @@ module
 
 public import TauCeti.Algebra.Module.GradedModule.Multilinear.Basic
 public import TauCeti.Algebra.Ring.NegOnePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signed substitution of dependent graded multilinear maps
 
-Substituting homogeneous operations `gᵢ` into an operation `f` uses the tensor-map Koszul rule.
-The operation `gᵢ` crosses all inputs belonging to earlier blocks. Here the outer slots are
-ordered by `Fin n`, while the input modules and the finite slot type of each inner operation
-may vary with the block. In particular, these modules can be Hom modules along composable
+Substituting homogeneous operations $`g_i` into an operation $`f` uses the tensor-map Koszul rule.
+The operation $`g_i` crosses all inputs belonging to earlier blocks. Here the outer slots are
+ordered by {forward_lean}`Fin n`, while the input modules and the finite slot type of each inner
+operation may vary with the block. In particular, these modules can be Hom modules along composable
 strings in a graded linear quiver.
 
-`InternalGrading.signedCompMultilinearMap` constructs this substitution on the total modules,
-not only on a specified tuple of degrees. It precomposes each input by the existing Koszul
-twist for the sum of the degrees of the operations to its right. The stored homogeneity of
-`f` and each `gᵢ` ensures that the degree parameters actually describe those operations.
-The result has degree `deg f + ∑ᵢ deg gᵢ`. Its homogeneous evaluation formula gives the exact
-Koszul sign, including the one-slot case, where a degree-`q` operation crosses the prefix.
+{forward (full := TauCeti.InternalGrading.signedCompMultilinearMap)}`InternalGrading.signedCompMultilinearMap`
+constructs this substitution on the total modules, not only on a specified tuple of degrees. It
+precomposes each input by the existing Koszul twist for the sum of the degrees of the operations to
+its right. The stored homogeneity of $`f` and each $`g_i` ensures that the degree parameters
+actually describe those operations. The result has degree
+$`\operatorname{deg} f + \sum_i \operatorname{deg} g_i`. Its homogeneous evaluation formula gives
+the exact Koszul sign, including the one-slot case, where a degree-$`q` operation crosses the
+prefix.
 
-The flattened input index is a dependent sum. Mathlib's `domDomCongrLinearEquiv'` and
-`LinearEquiv.multilinearMapCongrLeft` provide reindexing and coordinate changes without an
-interface based on equality casts. Empty input blocks are allowed.
+The flattened input index is a dependent sum. Mathlib's
+{name}`MultilinearMap.domDomCongrLinearEquiv'` and {name}`LinearEquiv.multilinearMapCongrLeft`
+provide reindexing and coordinate changes without an interface based on equality casts. Empty input
+blocks are allowed.
 
-The construction uses Mathlib's dependent `MultilinearMap.compMultilinearMap` and the
-homogeneous multilinear-map API of `TauCeti.LinearAlgebra.Graded.Multilinear`.
+The construction uses Mathlib's dependent {name}`MultilinearMap.compMultilinearMap` and the
+homogeneous multilinear-map API of {module}`TauCeti.LinearAlgebra.Graded.Multilinear`.
 
 ## References
 
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.1 and 7.1.
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.1 and 7.1.
 -/
 
 public section
@@ -59,7 +65,7 @@ variable {R : Type uR} [CommRing R] {n : ℕ} {β : Fin n → Type uβ}
     (fun j ↦ (G i j).piece) (H i) (q i))
 
 /-- Simultaneous Koszul-signed substitution of homogeneous multilinear maps with dependent
-input modules. Each input in block `i` is twisted by the sum of the degrees of operations in
+input modules. Each input in block $`i` is twisted by the sum of the degrees of operations in
 later blocks. The output degree is the sum of all inner degrees plus the outer degree. -/
 noncomputable def signedCompMultilinearMap :
     MultilinearMap.homogeneousSubmodule (R := R) (S := R)
@@ -118,9 +124,9 @@ theorem signedCompMultilinearMap_apply_eq_prefix_sign
   intro ij _
   split_ifs <;> simp
 
-/-- Inserting one operation of degree `r` in slot `k`, with degree-zero operations in every
-other slot, gives precisely `(-1)^(r * prefix degree)`. In particular, the other operations may
-be unary identity maps. -/
+/-- Inserting one operation of degree {lean}`r` in slot {lean}`k`, with degree-zero operations in
+every other slot, gives precisely $`(-1)^{r \cdot \text{prefix degree}}`. In particular, the other
+operations may be unary identity maps. -/
 theorem signedCompMultilinearMap_apply_of_single_degree
     (k : Fin n) (r : ℤ) (hq : q = fun i ↦ if i = k then r else 0)
     (d : (Σ i, β i) → ℤ) (x : ∀ ij : Σ i, β i, M ij.1 ij.2)

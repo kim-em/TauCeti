@@ -9,35 +9,38 @@ public import Mathlib.Algebra.MonoidAlgebra.Basic
 public import Mathlib.RingTheory.Localization.Away.Basic
 public import Mathlib.RingTheory.Localization.BaseChange
 public import Mathlib.RingTheory.TensorProduct.MonoidAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localizations of monoid algebras
 
-Let `f : M →* N` be an injective homomorphism of commutative monoids and let `x : M` be an element
-whose image is a unit of `N`. When every element of `N` becomes an element of the image of `f`
-after multiplying by a sufficiently large power of `f x`, the induced map of monoid algebras
-`R[M] → R[N]` is the localization away from the monomial of `x`.
+Let $`f : M \to N` be an injective homomorphism of commutative monoids and let $`x : M` be an
+element whose image is a unit of $`N`. When every element of $`N` becomes an element of the image of
+$`f` after multiplying by a sufficiently large power of $`f(x)`, the induced map of monoid algebras
+$`R[M] \to R[N]` is the localization away from the monomial of $`x`.
 
 This is the algebraic form of an open immersion of affine monoid schemes: in toric geometry, the
-coordinate ring of the affine chart of a face `σ ∩ m^⊥` of a cone `σ` is obtained from the
-coordinate ring of `σ` by inverting the monomial of `m`.
+coordinate ring of the affine chart of a face $`\sigma \cap m^\perp` of a cone $`\sigma` is obtained
+from the coordinate ring of $`\sigma` by inverting the monomial of $`m`.
 
 Localizing the coefficient ring also localizes the monoid algebra, at the corresponding
 constant monomials, for arbitrary commutative monoids and commutative coefficient semirings.
 
 ## Main declarations
 
-* `MonoidAlgebra.isLocalization_coefficients`: localization of the coefficient ring.
+* {forward}`MonoidAlgebra.isLocalization_coefficients`: localization of the coefficient ring.
 
-* `TauCeti.MonoidAlgebra.isLocalization_away_mapDomainRingHom`: the induced map of monoid
-  algebras is a localization away from the monomial of `x`.
-* `TauCeti.AddMonoidAlgebra.isLocalization_away_mapDomainRingHom`: the same statement for
-  additive monoid algebras, where `x` maps to an additive unit and powers become multiples.
+* {forward}`TauCeti.MonoidAlgebra.isLocalization_away_mapDomainRingHom`: the induced map of monoid
+  algebras is a localization away from the monomial of $`x`.
+* {forward}`TauCeti.AddMonoidAlgebra.isLocalization_away_mapDomainRingHom`: the same statement for
+  additive monoid algebras, where $`x` maps to an additive unit and powers become multiples.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.2–1.3.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §1.3.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.2–1.3.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §1.3.
 -/
 
 public section
@@ -48,10 +51,10 @@ open MonoidAlgebra
 
 variable (R : Type*) [CommSemiring R] {M N : Type*} [CommMonoid M] [CommMonoid N]
 
-/-- Let `f : M →* N` be an injective homomorphism of commutative monoids, and let `x : M` map to
-a unit of `N` such that every element of `N` lands in the image of `f` after multiplication by a
-power of `f x`. Then the induced map of monoid algebras `R[M] → R[N]` is the localization away
-from the monomial of `x`. -/
+/-- Let {lean}`f : M →* N` be an injective homomorphism of commutative monoids, and let $`x : M` map
+to a unit of {lean}`N` such that every element of {lean}`N` lands in the image of {lean}`f` after
+multiplication by a power of {lean}`f x`. Then the induced map of monoid algebras $`R[M] \to R[N]`
+is the localization away from the monomial of {lean}`x`. -/
 theorem MonoidAlgebra.isLocalization_away_mapDomainRingHom (f : M →* N)
     (hf : Function.Injective f) (x : M) (hx : IsUnit (f x))
     (hsurj : ∀ y : N, ∃ n : ℕ, y * f x ^ n ∈ Set.range f) :
@@ -92,10 +95,10 @@ theorem AddMonoidAlgebra.localization_algHom_ext {R S T : Type*}
     f = g :=
   IsLocalization.algHom_ext M (_root_.AddMonoidAlgebra.algHom_ext h (Subsingleton.elim _ _))
 
-/-- Let `f : A →+ B` be an injective homomorphism of commutative additive monoids, and let `x : A`
-map to an additive unit of `B` such that every element of `B` lands in the image of `f` after
-adding a multiple of `f x`. Then the induced map of additive monoid algebras `R[A] → R[B]` is the
-localization away from the monomial of `x`. -/
+/-- Let {lean}`f : A →+ B` be an injective homomorphism of commutative additive monoids, and let
+$`x : A` map to an additive unit of {lean}`B` such that every element of {lean}`B` lands in the
+image of {lean}`f` after adding a multiple of {lean}`f x`. Then the induced map of additive monoid
+algebras $`R[A] \to R[B]` is the localization away from the monomial of {lean}`x`. -/
 theorem AddMonoidAlgebra.isLocalization_away_mapDomainRingHom (f : A →+ B)
     (hf : Function.Injective f) (x : A) (hx : IsAddUnit (f x))
     (hsurj : ∀ y : B, ∃ n : ℕ, y + n • f x ∈ Set.range f) :

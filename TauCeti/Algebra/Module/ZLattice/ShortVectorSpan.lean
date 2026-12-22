@@ -11,17 +11,19 @@ import TauCeti.Analysis.InnerProductSpace.Projection.Dimension
 import TauCeti.LinearAlgebra.Dimension.Submodule
 import TauCeti.Topology.MetricSpace.SubgroupGeneration
 
+set_option doc.verso true
+
 /-!
 # Spans of short lattice vectors
 
-The vectors of a lattice of norm strictly less than `r` span a subspace whose dimension counts
-its successive minima strictly below `r`. In particular, thresholds below oppositely indexed
+The vectors of a lattice of norm strictly less than $`r` span a subspace whose dimension counts
+its successive minima strictly below $`r`. In particular, thresholds below oppositely indexed
 minima of a lattice and its inner-product dual leave a common perpendicular to the two spans.
 Such a vector makes the Fourier phase constant on the short lattice vectors while translating the
 short dual-lattice vectors in a direction orthogonal to them. Testing coverage along a normal
 to the short-vector span also bounds the last successive minimum by twice the covering radius.
-In a real seminormed space, if every point has distance at most `r` from some point of `L`,
-then the vectors of `L` of norm less than any `s > 2r` span the real span of `L`. In particular,
+In a real seminormed space, if every point has distance at most $`r` from some point of $`L`,
+then the vectors of $`L` of norm less than any $`s > 2r` span the real span of $`L`. In particular,
 a basis of the span can be selected from these short vectors.
 
 The use of the two short-vector spans is from W. Banaszczyk, *New bounds in some transference
@@ -43,7 +45,7 @@ section Normed
 
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The real span of the vectors of `L` of norm strictly less than `r`. -/
+/-- The real span of the vectors of {lean}`L` of norm strictly less than {lean}`r`. -/
 def shortVectorSpan (L : Submodule ℤ E) (r : ℝ) : Submodule ℝ E :=
   span ℝ {x | x ∈ L ∧ ‖x‖ < r}
 
@@ -75,7 +77,7 @@ theorem shortVectorSpan_eq_bot_of_nonpos (L : Submodule ℤ E) {r : ℝ} (hr : r
   le_bot_iff.mp <| shortVectorSpan_le_iff.mpr fun x _ hx ↦
     (hx.not_ge (hr.trans (norm_nonneg x))).elim
 
-/-- Scaling the lattice by a nonzero real `c` and the threshold by `|c|` does not change the
+/-- Scaling the lattice by a nonzero real {lean}`c` and the threshold by $`|c|` does not change the
 short-vector span. -/
 theorem shortVectorSpan_smul (L : Submodule ℤ E) {c : ℝ} (hc : c ≠ 0) (r : ℝ) :
     shortVectorSpan (c • L) (|c| * r) = shortVectorSpan L r := by
@@ -91,8 +93,8 @@ theorem shortVectorSpan_smul (L : Submodule ℤ E) {c : ℝ} (hc : c ≠ 0) (r :
       simpa only [norm_smul, Real.norm_eq_abs, mul_lt_mul_iff_right₀ (abs_pos.mpr hc)] using hyr
   rw [shortVectorSpan_def, shortVectorSpan_def, hs, span_smul_eq_of_isUnit _ _ hc.isUnit]
 
-/-- If closed balls of radius `r` centered at the points of `L` cover the space, the vectors of
-`L` strictly shorter than any `s > 2r` span the real span of `L`.
+/-- If closed balls of radius {lean}`r` centered at the points of {lean}`L` cover the space, the
+vectors of {lean}`L` strictly shorter than any $`s > 2r` span the real span of {lean}`L`.
 
 For the finite-dimensional Euclidean covering-to-span result, see
 [`New.span_norm_le_eq_top_of_covering`](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean#L193-L197).
@@ -120,9 +122,9 @@ section Minima
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- The short-vector span at `r` has dimension greater than `i` exactly when the zero-indexed
-`i`-th successive minimum for the norm is strictly less than `r`. The subgroup must span,
-but need not be discrete. -/
+/-- The short-vector span at {lean}`r` has dimension greater than {lean}`i` exactly when the
+zero-indexed {lean}`i`-th successive minimum for the norm is strictly less than {lean}`r`. The
+subgroup must span, but need not be discrete. -/
 theorem successiveMin_closedBall_lt_iff (L : Submodule ℤ E)
     (hspan : span ℝ (L : Set E) = ⊤) (i : Fin (finrank ℝ E)) (r : ℝ) :
     successiveMin L (ConvexBody.closedBall 0 1 zero_le_one) i < r ↔
@@ -189,8 +191,8 @@ theorem exists_mem_orthogonal_shortVectorSpan_dual [FiniteDimensional ℝ E]
   rw [Fin.val_rev] at hD
   omega
 
-/-- If every point lies within distance `r` of a vector of `L`, then the last Euclidean
-successive minimum of `L` is at most `2 * r`. -/
+/-- If every point lies within distance {lean}`r` of a vector of {lean}`L`, then the last Euclidean
+successive minimum of {lean}`L` is at most $`2 \cdot r`. -/
 theorem successiveMin_last_le_two_mul_of_cover [FiniteDimensional ℝ E]
     {L : Submodule ℤ E} {r : ℝ} (hn : 0 < finrank ℝ E)
     (hcover : ∀ u : E, ∃ x ∈ L, ‖u - x‖ ≤ r) :

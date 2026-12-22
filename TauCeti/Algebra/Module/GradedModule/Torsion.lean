@@ -15,32 +15,39 @@ public import Mathlib.RingTheory.Polynomial.Basic
 public import TauCeti.Algebra.Module.GradedModule.Polynomial
 public import TauCeti.Algebra.Module.GradedModule.Quotient
 import TauCeti.Algebra.Module.GradedModule.DirectSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous torsion in graded polynomial modules
 
-Suppose `M` is internally integer graded over a domain `k`, is torsion-free over `k`, and
-multiplication by `X` strictly lowers degree. Then its `k[X]`-torsion submodule is precisely its
-`X`-power torsion submodule, even for elements with several homogeneous components. This torsion
+Suppose $`M` is internally integer graded over a domain $`k`, is torsion-free over $`k`, and
+multiplication by $`X` strictly lowers degree. Then its $`k[X]`-torsion submodule is precisely its
+$`X`-power torsion submodule, even for elements with several homogeneous components. This torsion
 submodule is homogeneous, so it and its quotient inherit gradings through
-`InternalGrading.submodule` and `InternalGrading.quotient`, as gradings by `k`-submodules.
-Over a field, finite generation gives a single power of `X` annihilating the entire torsion
-submodule; the ambient module need not be torsion.
+{name (full := TauCeti.InternalGrading.submodule)}`InternalGrading.submodule` and
+{name (full := TauCeti.InternalGrading.quotient)}`InternalGrading.quotient`, as gradings by
+$`k`-submodules. Over a field, finite generation gives a single power of $`X` annihilating the
+entire torsion submodule; the ambient module need not be torsion.
 
 The primary-torsion equality supplies the hypothesis on the torsion submodule for Mathlib's
-`Module.torsion_by_prime_power_decomposition`. The torsion submodule also admits a homogeneous
-polynomial-linear complement. This file does not construct homogeneous cyclic generators or a
-bigraded decomposition. Examples use the existing negative-degree polynomial grading and its
-induced quotient grading on `k[X] / (X²)`.
+{name (scope := "Mathlib.Algebra.Module.PID")}`Module.torsion_by_prime_power_decomposition`. The
+torsion submodule also admits a homogeneous polynomial-linear complement. This file does not
+construct homogeneous cyclic generators or a bigraded decomposition. Examples use the existing
+negative-degree polynomial grading and its induced quotient grading on $`k[X] / (X^2)`.
 
 ## Main results
 
-* `InternalGrading.torsion_eq_torsion'_powers_X`: polynomial torsion is `X`-power torsion.
-* `InternalGrading.isHomogeneous_torsion`: every component of a torsion element is torsion.
-* `InternalGrading.torsion_eq_torsionBy_X_pow`: for a finitely generated module over a field,
-  its torsion submodule is the kernel of a single power of `X`.
-* `InternalGrading.exists_isCompl_torsion_of_X_smul_mem_piece`: torsion has a homogeneous
-  polynomial-linear complement.
+* {forward (full := TauCeti.InternalGrading.torsion_eq_torsion'_powers_X)}`InternalGrading.torsion_eq_torsion'_powers_X`:
+  polynomial torsion is $`X`-power torsion.
+* {forward (full := TauCeti.InternalGrading.isHomogeneous_torsion)}`InternalGrading.isHomogeneous_torsion`:
+  every component of a torsion element is torsion.
+* {forward (full := TauCeti.InternalGrading.torsion_eq_torsionBy_X_pow)}`InternalGrading.torsion_eq_torsionBy_X_pow`:
+  for a finitely generated module over a field, its torsion submodule is the kernel of a single
+  power of $`X`.
+* {forward (full := TauCeti.InternalGrading.exists_isCompl_torsion_of_X_smul_mem_piece)}`InternalGrading.exists_isCompl_torsion_of_X_smul_mem_piece`:
+  torsion has a homogeneous polynomial-linear complement.
 -/
 
 public section
@@ -56,8 +63,8 @@ variable {k M : Type*} [CommRing k] [IsDomain k] [AddCommGroup M]
   [Module k M] [Module k[X] M] [IsScalarTower k k[X] M] [Module.IsTorsionFree k M]
   {G : InternalGrading k M ℤ} {d : ℕ}
 
-/-- If `X` strictly lowers degree in a module torsion-free over its coefficient domain, the
-polynomial torsion submodule equals the submodule of elements killed by powers of `X`.
+/-- If {name}`X` strictly lowers degree in a module torsion-free over its coefficient domain, the
+polynomial torsion submodule equals the submodule of elements killed by powers of {name}`X`.
 No homogeneity assumption on the elements is needed. -/
 theorem torsion_eq_torsion'_powers_X (hd : d ≠ 0)
     (hX : ∀ ⦃p : ℤ⦄ ⦃x : M⦄, x ∈ G.piece p → (X : k[X]) • x ∈ G.piece (p - d)) :
@@ -78,7 +85,7 @@ theorem torsion_eq_torsion'_powers_X (hd : d ≠ 0)
   · rintro ⟨⟨_, n, rfl⟩, hx⟩
     exact ⟨⟨X ^ n, pow_mem X_mem_nonZeroDivisors n⟩, hx⟩
 
-/-- The torsion submodule of a graded polynomial module is homogeneous if `X` strictly lowers
+/-- The torsion submodule of a graded polynomial module is homogeneous if {name}`X` strictly lowers
 degree and the module is torsion-free over its coefficient domain. In particular it is a valid
 input to the existing submodule and quotient grading constructors. -/
 theorem isHomogeneous_torsion (hd : d ≠ 0)
@@ -103,8 +110,8 @@ variable {k M : Type*} [Field k] [AddCommGroup M]
   {G : InternalGrading k M ℤ} {d : ℕ}
 
 /-- Over a field, the torsion submodule of a finitely generated graded polynomial module is
-annihilated by one power of `X`, and equals the kernel of that power. The module itself need not
-be torsion. The exponent may be zero when the torsion submodule is zero. -/
+annihilated by one power of {name}`X`, and equals the kernel of that power. The module itself need
+not be torsion. The exponent may be zero when the torsion submodule is zero. -/
 theorem torsion_eq_torsionBy_X_pow (hd : d ≠ 0)
     (hX : ∀ ⦃p : ℤ⦄ ⦃x : M⦄, x ∈ G.piece p → (X : k[X]) • x ∈ G.piece (p - d)) :
     ∃ N : ℕ, Submodule.torsion k[X] M = Submodule.torsionBy k[X] M (X ^ N) := by
@@ -137,7 +144,7 @@ theorem torsion_eq_torsionBy_X_pow (hd : d ≠ 0)
       ⟨⟨X ^ N, pow_mem X_mem_nonZeroDivisors N⟩, (Submodule.mem_torsionBy_iff _ x).mp hx⟩
 
 /-- A finitely generated polynomial module over a field admits a homogeneous complement to
-its torsion submodule when `X` strictly lowers degree. The complement is not canonical;
+its torsion submodule when {name}`X` strictly lowers degree. The complement is not canonical;
 no homogeneous basis is assumed or asserted. -/
 theorem exists_isCompl_torsion_of_X_smul_mem_piece (G : InternalGrading k M ℤ) (hd : d ≠ 0)
     (hX : ∀ ⦃p : ℤ⦄ ⦃x : M⦄, x ∈ G.piece p → (X : k[X]) • x ∈ G.piece (p - d)) :

@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.Noetherian.Basic
 public import TauCeti.Order.MaximalDisjoint
 
+set_option doc.verso true
+
 /-!
 # Splitting independent sums over left Noetherian rings
 

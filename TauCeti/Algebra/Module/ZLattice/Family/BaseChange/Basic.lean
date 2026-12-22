@@ -9,39 +9,44 @@ public import TauCeti.Algebra.Module.ZLattice.Family.Basic
 public import TauCeti.Algebra.Module.ZLattice.Family.Fiber
 public import TauCeti.Algebra.Module.ZLattice.Family.Translation
 public import Mathlib.Topology.LocalAtTarget
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of period quotients
 
-Pulling a period family `P` back along `f : Z → Y` gives the period family `P ∘ f`.
-The map `[z, v] ↦ [f z, v]` on the standard orbit quotients is functorial, commutes with
-fibrewise translation and fibre inclusions, and together with its projection to `Z`
-identifies the quotient for `P ∘ f` with the literal pullback
-`{r : Z × (Y × E)/Λ | p r.2 = f r.1}` (`TauCeti.torusFamilyBaseChangeEquiv`).
+Pulling a period family $`P` back along $`f : Z \to Y` gives the period family $`P \circ f`. The map
+$`[z, v] \mapsto [f z, v]` on the standard orbit quotients is functorial, commutes with fibrewise
+translation and fibre inclusions, and together with its projection to $`Z` identifies the quotient
+for $`P \circ f` with the literal pullback
+$`\{r : Z \times (Y \times E)/\Lambda \mid p(r_2) = f(r_1)\}`
+({forward}`TauCeti.torusFamilyBaseChangeEquiv`).
 
-For continuous `f` and continuous periods this identification is a homeomorphism for the
-inherited product and subtype topologies (`TauCeti.torusFamilyBaseChangeHomeomorph`), and
+For continuous $`f` and continuous periods this identification is a homeomorphism for the
+inherited product and subtype topologies ({forward}`TauCeti.torusFamilyBaseChangeHomeomorph`), and
 an open map or open embedding of bases induces an open map or open embedding of period
 quotients. No choice of basis, injectivity, discreteness, or fullness is needed. In
 particular, the construction applies to varying full period lattices without replacing them
 by a constant family. This is a topological comparison; it makes no assertion of
 holomorphic local triviality.
 
-When the periods of `P` are discrete or form full lattices, the pulled-back family `P ∘ f`
-inherits those properties (`TauCeti.discreteTopology_range_baseChange`,
-`TauCeti.isZLattice_range_baseChange`).
+When the periods of $`P` are discrete or form full lattices, the pulled-back family $`P \circ f`
+inherits those properties ({forward}`TauCeti.discreteTopology_range_baseChange`,
+{forward}`TauCeti.isZLattice_range_baseChange`).
 
 ## Main definitions
 
-* `TauCeti.torusFamilyBaseChangeMap`: the map `[z, v] ↦ [f z, v]` from `(Z × E)/Λ` to `(Y × E)/Λ`.
-* `TauCeti.torusFamilyBaseChangeEquiv`: the algebraic identification of `(Z × E)/Λ` with the
-  fibre product `Z ×_Y (Y × E)/Λ`.
-* `TauCeti.torusFamilyBaseChangeHomeomorph`: the homeomorphism onto `Z ×_Y (Y × E)/Λ` for
-  continuous periods and continuous `f`.
+* {forward}`TauCeti.torusFamilyBaseChangeMap`: the map $`[z, v] \mapsto [f z, v]` from
+  $`(Z \times E)/\Lambda` to $`(Y \times E)/\Lambda`.
+* {forward}`TauCeti.torusFamilyBaseChangeEquiv`: the algebraic identification of
+  $`(Z \times E)/\Lambda` with the fibre product $`Z \times_Y (Y \times E)/\Lambda`.
+* {forward}`TauCeti.torusFamilyBaseChangeHomeomorph`: the homeomorphism onto
+  $`Z \times_Y (Y \times E)/\Lambda` for continuous periods and continuous $`f`.
 
 ## References
 
-* Christina Birkenhake and Herbert Lange, *Complex Abelian Varieties*, second edition,
+* Christina Birkenhake and Herbert Lange, _Complex Abelian Varieties_, second edition,
   Grundlehren der mathematischen Wissenschaften 302, Springer, 2004, Chapter 8 (families of
   complex tori given by period matrices).
 -/
@@ -52,13 +57,14 @@ open Set Function Topology
 
 namespace TauCeti
 
-/-- Pulling back a family of discrete period subgroups along `f : Z → Y` preserves discreteness. -/
+/-- Pulling back a family of discrete period subgroups along $`f : Z \to Y` preserves discreteness.
+-/
 instance discreteTopology_range_baseChange {Y Z Λ E : Type*} [AddCommGroup Λ] [AddCommGroup E]
     [TopologicalSpace E] (P : Y → Λ →ₗ[ℤ] E) [∀ y, DiscreteTopology (LinearMap.range (P y))]
     (f : Z → Y) (z : Z) : DiscreteTopology (LinearMap.range ((P ∘ f) z)) :=
   inferInstanceAs (DiscreteTopology (LinearMap.range (P (f z))))
 
-/-- Pulling back a family of full lattices along `f : Z → Y` preserves fullness. -/
+/-- Pulling back a family of full lattices along $`f : Z \to Y` preserves fullness. -/
 instance isZLattice_range_baseChange {K Y Z Λ E : Type*} [NormedField K] [AddCommGroup Λ]
     [NormedAddCommGroup E] [NormedSpace K E]
     (P : Y → Λ →ₗ[ℤ] E) [∀ y, DiscreteTopology (LinearMap.range (P y))]
@@ -70,7 +76,7 @@ variable {Y Z W Λ E : Type*} [AddCommGroup Λ] [AddCommGroup E]
   (P : Y → Λ →ₗ[ℤ] E) (f : Z → Y)
 
 /-- The map from the pulled-back period quotient to the original quotient,
-sending `[z, v]` to `[f z, v]`. -/
+sending $`[z, v]` to $`[f(z), v]`. -/
 def torusFamilyBaseChangeMap :
     letI := periodAddAction P
     letI := periodAddAction (P ∘ f)
@@ -81,11 +87,11 @@ def torusFamilyBaseChangeMap :
     obtain ⟨h₁, l, h₂⟩ := (mem_orbit_periodAddAction_iff (P ∘ f)).1 h
     exact (mem_orbit_periodAddAction_iff P).2 ⟨congrArg f h₁, l, h₂⟩
 
-/-- Base change acts on representatives by applying `f` to the parameter. -/
+/-- Base change acts on representatives by applying {lean}`f` to the parameter. -/
 @[simp] theorem torusFamilyBaseChangeMap_mk (z : Z) (v : E) :
     torusFamilyBaseChangeMap P f (Quotient.mk _ (z, v)) = Quotient.mk _ (f z, v) := (rfl)
 
-/-- The base-change map lies over `f`. -/
+/-- The base-change map lies over {lean}`f`. -/
 @[simp] theorem torusFamilyProjection_baseChangeMap
     (x : letI := periodAddAction (P ∘ f); AddAction.orbitRel.Quotient Λ (Z × E)) :
     torusFamilyProjection P (torusFamilyBaseChangeMap P f x) =
@@ -112,7 +118,7 @@ def torusFamilyBaseChangeMap :
     rcases a with ⟨w, v⟩
     simp
 
-/-- Base change commutes with fibrewise translation by vectors of `E`. -/
+/-- Base change commutes with fibrewise translation by vectors of {lean}`E`. -/
 @[simp] theorem torusFamilyBaseChangeMap_vadd (v : E)
     (x : letI := periodAddAction (P ∘ f); AddAction.orbitRel.Quotient Λ (Z × E)) :
     letI := torusFamilyTranslationAddAction P
@@ -131,7 +137,8 @@ def torusFamilyBaseChangeMap :
     rw [torusFamilyFiberMap_mk, torusFamilyBaseChangeMap_mk]
     exact (torusFamilyFiberMap_mk P (f z) v).symm
 
-/-- The image of the base-change map is the preimage of `range f` under the family projection. -/
+/-- The image of the base-change map is the preimage of {lean}`range f` under the family projection.
+-/
 theorem range_torusFamilyBaseChangeMap :
     range (torusFamilyBaseChangeMap P f) = torusFamilyProjection P ⁻¹' range f := by
   ext x
@@ -143,7 +150,8 @@ theorem range_torusFamilyBaseChangeMap :
       have ha : f z = a.1 := by simpa using hz
       exact ⟨Quotient.mk _ (z, a.2), congrArg (Quotient.mk _) (Prod.ext ha rfl)⟩
 
-/-- Lift a point of `(Y × E)/Λ` lying over `f z` to the fibre of `(Z × E)/Λ` over `z`. -/
+/-- Lift a point of $`(Y \times E)/\Lambda` lying over {lean}`f z` to the fibre of
+$`(Z \times E)/\Lambda` over {lean}`z`. -/
 private def torusFamilyBaseChangeInv (z : Z) :
     letI := periodAddAction P
     letI := periodAddAction (P ∘ f)
@@ -167,10 +175,10 @@ private theorem torusFamilyBaseChangeInv_eq_mk (z : Z)
   subst ha
   rfl
 
-/-- **Algebraic pullback of a period quotient.** Together with its projection to `Z`, the
-base-change map identifies `(Z × E)/Λ` with the fibre product
-`{r : Z × (Y × E)/Λ | torusFamilyProjection P r.2 = f r.1}`, sending `[z, v]` to `(z, [f z, v])`.
-No topology or lattice hypotheses are required. -/
+/-- *Algebraic pullback of a period quotient.* Together with its projection to {lean}`Z`, the
+base-change map identifies $`(Z \times E)/\Lambda` with the fibre product
+$`\{r : Z \times (Y \times E)/\Lambda \mid \operatorname{torusFamilyProjection}(P, r_2) = f(r_1)\}`,
+sending $`[z, v]` to $`(z, [f(z), v])`. No topology or lattice hypotheses are required. -/
 def torusFamilyBaseChangeEquiv :
     letI := periodAddAction P
     letI := periodAddAction (P ∘ f)
@@ -201,27 +209,27 @@ coordinate the base-change map. -/
     (torusFamilyBaseChangeEquiv P f x).val =
       (torusFamilyProjection (P ∘ f) x, torusFamilyBaseChangeMap P f x) := (rfl)
 
-/-- On representatives, the algebraic pullback equivalence sends `[z, v]` to `(z, [f z, v])`. -/
+/-- On representatives, the algebraic pullback equivalence sends $`[z, v]` to $`(z, [f(z), v])`. -/
 @[simp] theorem torusFamilyBaseChangeEquiv_mk (z : Z) (v : E) :
     torusFamilyBaseChangeEquiv P f (Quotient.mk _ (z, v)) =
       ⟨(z, Quotient.mk _ (f z, v)), torusFamilyProjection_mk P (f z, v)⟩ :=
   Subtype.ext (Prod.ext (torusFamilyProjection_mk (P ∘ f) (z, v)) rfl)
 
-/-- The inverse algebraic pullback equivalence sends `(z, [f z, v])` to `[z, v]`. -/
+/-- The inverse algebraic pullback equivalence sends $`(z, [f(z), v])` to $`[z, v]`. -/
 @[simp] theorem torusFamilyBaseChangeEquiv_symm_mk (z : Z) (v : E) :
     (torusFamilyBaseChangeEquiv P f).symm
       ⟨(z, Quotient.mk _ (f z, v)), torusFamilyProjection_mk P (f z, v)⟩ =
       Quotient.mk _ (z, v) := (rfl)
 
-/-- The inverse pullback equivalence projects to the given point of `Z`. -/
+/-- The inverse pullback equivalence projects to the given point of {lean}`Z`. -/
 @[simp] theorem torusFamilyProjection_baseChangeEquiv_symm {z : Z}
     {x : letI := periodAddAction P; AddAction.orbitRel.Quotient Λ (Y × E)}
     (hx : torusFamilyProjection P x = f z) :
     torusFamilyProjection (P ∘ f) ((torusFamilyBaseChangeEquiv P f).symm ⟨(z, x), hx⟩) = z :=
   congrArg (fun r ↦ r.val.1) ((torusFamilyBaseChangeEquiv P f).apply_symm_apply ⟨(z, x), hx⟩)
 
-/-- Composing the inverse pullback equivalence with `torusFamilyBaseChangeMap` recovers the
-given point of `(Y × E)/Λ`. -/
+/-- Composing the inverse pullback equivalence with {name}`torusFamilyBaseChangeMap` recovers the
+given point of $`(Y \times E)/\Lambda`. -/
 @[simp] theorem torusFamilyBaseChangeMap_baseChangeEquiv_symm {z : Z}
     {x : letI := periodAddAction P; AddAction.orbitRel.Quotient Λ (Y × E)}
     (hx : torusFamilyProjection P x = f z) :
@@ -229,7 +237,7 @@ given point of `(Y × E)/Λ`. -/
   congrArg (fun r ↦ r.val.2) ((torusFamilyBaseChangeEquiv P f).apply_symm_apply ⟨(z, x), hx⟩)
 
 /-- Two points of a pulled-back period quotient are equal as soon as they have the same base
-point in `Z` and the same image in `(Y × E)/Λ`. -/
+point in {lean}`Z` and the same image in $`(Y \times E)/\Lambda`. -/
 theorem torusFamilyBaseChange_ext
     {x y : letI := periodAddAction (P ∘ f); AddAction.orbitRel.Quotient Λ (Z × E)}
     (hproj : torusFamilyProjection (P ∘ f) x = torusFamilyProjection (P ∘ f) y)
@@ -237,8 +245,8 @@ theorem torusFamilyBaseChange_ext
     x = y :=
   (torusFamilyBaseChangeEquiv P f).injective (Subtype.ext (Prod.ext hproj hmap))
 
-/-- A point of `(Z × E)/Λ` equals the pullback of `(z, x)` if and only if it lies over `z` and
-maps to `x` in `(Y × E)/Λ`. -/
+/-- A point of $`(Z \times E)/\Lambda` equals the pullback of $`(z, x)` if and only if it lies over
+{lean}`z` and maps to {lean}`x` in $`(Y \times E)/\Lambda`. -/
 theorem eq_torusFamilyBaseChangeEquiv_symm_iff
     {y : letI := periodAddAction (P ∘ f); AddAction.orbitRel.Quotient Λ (Z × E)} {z : Z}
     {x : letI := periodAddAction P; AddAction.orbitRel.Quotient Λ (Y × E)}
@@ -248,7 +256,7 @@ theorem eq_torusFamilyBaseChangeEquiv_symm_iff
   rw [Equiv.eq_symm_apply, Subtype.ext_iff, Prod.ext_iff]
   rfl
 
-/-- On a fibre inclusion, the inverse pullback equivalence sends `(z, [f z, v])` to `[z, v]`. -/
+/-- On a fibre inclusion, the inverse pullback equivalence sends $`(z, [f(z), v])` to $`[z, v]`. -/
 @[simp] theorem torusFamilyBaseChangeEquiv_symm_fiberMap (z : Z)
     (w : AddAction.orbitRel.Quotient (LinearMap.range ((P ∘ f) z)) E) :
     (torusFamilyBaseChangeEquiv P f).symm
@@ -298,7 +306,7 @@ theorem isOpenEmbedding_torusFamilyBaseChangeMap (hcont : ∀ l, Continuous fun 
     (isOpenMap_torusFamilyBaseChangeMap P f hcont hf.isOpenMap)
 
 /-- The period quotient commutes with continuous base change. The target has the subspace
-topology of the product, and the map is `[z, v] ↦ (z, [f z, v])`. -/
+topology of the product, and the map is $`[z, v] \mapsto (z, [f z, v])`. -/
 noncomputable def torusFamilyBaseChangeHomeomorph
     (hcont : ∀ l, Continuous fun y ↦ P y l) (hf : Continuous f) :
     letI := periodAddAction P
@@ -362,13 +370,13 @@ coordinate the base-change map. -/
     (torusFamilyBaseChangeHomeomorph P f hcont hf x).val =
       (torusFamilyProjection (P ∘ f) x, torusFamilyBaseChangeMap P f x) := (rfl)
 
-/-- On representatives, the pullback homeomorphism sends `[z, v]` to `(z, [f z, v])`. -/
+/-- On representatives, the pullback homeomorphism sends $`[z, v]` to $`(z, [f(z), v])`. -/
 @[simp] theorem torusFamilyBaseChangeHomeomorph_mk (z : Z) (v : E) :
     torusFamilyBaseChangeHomeomorph P f hcont hf (Quotient.mk _ (z, v)) =
       ⟨(z, Quotient.mk _ (f z, v)), torusFamilyProjection_mk P (f z, v)⟩ :=
   torusFamilyBaseChangeEquiv_mk P f z v
 
-/-- The inverse comparison sends `(z, [f z, v])` to `[z, v]`. -/
+/-- The inverse comparison sends $`(z, [f(z), v])` to $`[z, v]`. -/
 @[simp] theorem torusFamilyBaseChangeHomeomorph_symm_mk (z : Z) (v : E) :
     (torusFamilyBaseChangeHomeomorph P f hcont hf).symm
       ⟨(z, Quotient.mk _ (f z, v)), torusFamilyProjection_mk P (f z, v)⟩ =

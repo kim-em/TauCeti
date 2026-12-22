@@ -10,44 +10,48 @@ public import TauCeti.RingTheory.Spectrum.Prime.FreeLocus
 import Mathlib.RingTheory.LocalRing.Module
 import TauCeti.Algebra.Module.Projective.Reduction.Basic
 import TauCeti.RingTheory.Ideal.Quotient.ChineseRemainder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely generated projective modules over semilocal rings
 
-Over a commutative semilocal ring `R`, a ring with finitely many maximal ideals, a finitely
+Over a commutative semilocal ring $`R`, a ring with finitely many maximal ideals, a finitely
 generated projective module is determined up to isomorphism by its rank function
-`Module.rankAtStalk`. By Chinese remainder for modules, the reduction of `M` modulo the Jacobson
-radical `J` of `R` is the product of the fibres `(R ⧸ P) ⊗[R] M` over the maximal ideals `P`, and
-each fibre is a vector space over the field `R ⧸ P` whose dimension is the rank of `M` at `P`.
-Equal ranks therefore give isomorphic reductions `M ⧸ J M ≃ N ⧸ J N`, and projective modules with
-isomorphic radical reductions are isomorphic (`Ideal.nonempty_linearEquiv_of_quotient_smul_top`).
+{name}`Module.rankAtStalk`. By Chinese remainder for modules, the reduction of $`M` modulo the
+Jacobson radical $`J` of $`R` is the product of the fibres $`(R / P) \otimes_{R} M` over the maximal
+ideals $`P`, and each fibre is a vector space over the field $`R / P` whose dimension is the rank of
+$`M` at $`P`. Equal ranks therefore give isomorphic reductions $`M / J M \simeq N / J N`, and
+projective modules with isomorphic radical reductions are isomorphic
+({name}`Ideal.nonempty_linearEquiv_of_quotient_smul_top`).
 
-The Chinese remainder step uses `Ideal.quotientSMulTopEquivPiTensorProduct`.
+The Chinese remainder step uses {name}`Ideal.quotientSMulTopEquivPiTensorProduct`.
 
 Consequences: stably equivalent finitely generated projective modules over a semilocal ring are
-isomorphic (cancellation of free summands), and if the spectrum of `R` is connected, so that the
-rank is constant, every finitely generated projective module is free. The rank function need not
-be constant in general: over `k × k` the module `k × 0` has rank `1` at one point and `0` at the
-other.
+isomorphic (cancellation of free summands), and if the spectrum of $`R` is connected, so that the
+rank is constant, every finitely generated projective module is free. The rank function need not be
+constant in general: over $`k \times k` the module $`k \times 0` has rank $`1` at one point and $`0`
+at the other.
 
-This is the module-level input for the classification of the projective `K₀` of a commutative
+This is the module-level input for the classification of the projective $`K_0` of a commutative
 semilocal ring by locally constant ranks.
 
 ## Main results
 
-* `Module.nonempty_linearEquiv_of_finrank_quotient_tensorProduct_eq`: over a semilocal ring,
-  finitely generated projective modules whose fibres at the maximal ideals have equal dimensions
-  are isomorphic.
-* `Module.nonempty_linearEquiv_iff_rankAtStalk_eq`: over a semilocal ring, finitely generated
-  projective modules are isomorphic if and only if they have the same rank function.
-* `TauCeti.StableEquivalent.nonempty_linearEquiv_of_finite_maximalSpectrum`: over a semilocal ring,
-  stably equivalent finitely generated projective modules are isomorphic.
-* `Module.free_of_connectedSpace_of_finite_maximalSpectrum`: over a semilocal ring with connected
-  spectrum, every finitely generated projective module is free.
+* {forward}`Module.nonempty_linearEquiv_of_finrank_quotient_tensorProduct_eq`: over a semilocal
+  ring, finitely generated projective modules whose fibres at the maximal ideals have equal
+  dimensions are isomorphic.
+* {forward}`Module.nonempty_linearEquiv_iff_rankAtStalk_eq`: over a semilocal ring, finitely
+  generated projective modules are isomorphic if and only if they have the same rank function.
+* {forward}`TauCeti.StableEquivalent.nonempty_linearEquiv_of_finite_maximalSpectrum`: over a
+  semilocal ring, stably equivalent finitely generated projective modules are isomorphic.
+* {forward}`Module.free_of_connectedSpace_of_finite_maximalSpectrum`: over a semilocal ring with
+  connected spectrum, every finitely generated projective module is free.
 
 ## References
 
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter II, §2,
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter II, §2,
   Exercise 2.6, p. 79.
 * [The Stacks Project, Tag 02M9](https://stacks.math.columbia.edu/tag/02M9)
 -/
@@ -62,10 +66,10 @@ variable {R : Type*} [CommRing R] [Finite (MaximalSpectrum R)]
   {M N : Type*} [AddCommGroup M] [Module R M] [Module.Finite R M] [Projective R M]
   [AddCommGroup N] [Module R N] [Module.Finite R N] [Projective R N]
 
-/-- **Projective modules over a semilocal ring are determined by their fibres.** If `R` has
-finitely many maximal ideals, and the fibres `(R ⧸ P) ⊗[R] M` and `(R ⧸ P) ⊗[R] N` of two
-finitely generated projective modules have the same dimension over `R ⧸ P` at every maximal
-ideal `P`, then `M` and `N` are isomorphic. -/
+/-- *Projective modules over a semilocal ring are determined by their fibres.* If {lean}`R` has
+finitely many maximal ideals, and the fibres $`(R / P) \otimes_{R} M` and $`(R / P) \otimes_{R} N`
+of two finitely generated projective modules have the same dimension over $`R / P` at every maximal
+ideal $`P`, then {lean}`M` and {lean}`N` are isomorphic. -/
 theorem nonempty_linearEquiv_of_finrank_quotient_tensorProduct_eq
     (h : ∀ P : MaximalSpectrum R, finrank (R ⧸ P.asIdeal) ((R ⧸ P.asIdeal) ⊗[R] M) =
       finrank (R ⧸ P.asIdeal) ((R ⧸ P.asIdeal) ⊗[R] N)) :
@@ -86,9 +90,9 @@ theorem nonempty_linearEquiv_of_finrank_quotient_tensorProduct_eq
   exact (Ideal.quotientSMulTopEquivPiTensorProduct M I hI).trans
     ((LinearEquiv.piCongrRight fibre).trans (Ideal.quotientSMulTopEquivPiTensorProduct N I hI).symm)
 
-/-- **Projective modules over a semilocal ring are classified by rank.** If `R` has finitely many
-maximal ideals, two finitely generated projective `R`-modules are isomorphic if and only if they
-have the same rank at every prime. -/
+/-- *Projective modules over a semilocal ring are classified by rank.* If {lean}`R` has finitely
+many maximal ideals, two finitely generated projective {lean}`R`-modules are isomorphic if and only
+if they have the same rank at every prime. -/
 theorem nonempty_linearEquiv_iff_rankAtStalk_eq :
     Nonempty (M ≃ₗ[R] N) ↔ rankAtStalk (R := R) M = rankAtStalk (R := R) N := by
   refine ⟨fun ⟨e⟩ ↦ rankAtStalk_eq_of_equiv e, fun h ↦ ?_⟩
@@ -96,9 +100,9 @@ theorem nonempty_linearEquiv_iff_rankAtStalk_eq :
   rw [finrank_quotient_tensorProduct_eq_rankAtStalk, finrank_quotient_tensorProduct_eq_rankAtStalk,
     h]
 
-/-- **Projective modules over a connected semilocal ring are free.** If `R` has finitely many
+/-- *Projective modules over a connected semilocal ring are free.* If {lean}`R` has finitely many
 maximal ideals and its prime spectrum is connected, every finitely generated projective
-`R`-module is free. -/
+{lean}`R`-module is free. -/
 theorem free_of_connectedSpace_of_finite_maximalSpectrum [ConnectedSpace (PrimeSpectrum R)] :
     Free R M := by
   have := finitePresentation_of_projective R M
@@ -117,9 +121,9 @@ variable {R : Type*} [CommRing R] [Finite (MaximalSpectrum R)]
   {M N : Type*} [AddCommGroup M] [Module R M] [Module.Finite R M] [Module.Projective R M]
   [AddCommGroup N] [Module R N] [Module.Finite R N] [Module.Projective R N]
 
-/-- **Cancellation over semilocal rings.** If `R` has finitely many maximal ideals, stably
-equivalent finitely generated projective `R`-modules are isomorphic: `M × Rⁿ ≃ₗ[R] N × Rⁿ`
-implies `M ≃ₗ[R] N`. -/
+/-- *Cancellation over semilocal rings.* If {lean}`R` has finitely many maximal ideals, stably
+equivalent finitely generated projective {lean}`R`-modules are isomorphic: an $`R`-linear
+equivalence $`M \times R^n \simeq_{R} N \times R^n` implies {lean}`M ≃ₗ[R] N`. -/
 theorem nonempty_linearEquiv_of_finite_maximalSpectrum (h : StableEquivalent R M N) :
     Nonempty (M ≃ₗ[R] N) := by
   obtain ⟨n, ⟨e⟩⟩ := stableEquivalent_iff.1 h

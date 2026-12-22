@@ -14,41 +14,44 @@ import Mathlib.RingTheory.Flat.Localization
 import Mathlib.RingTheory.Localization.BaseChange
 import Mathlib.RingTheory.Localization.Finiteness
 import TauCeti.Algebra.Module.PseudoCoherent.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent of pseudocoherence
 
-Pseudocoherence (`TauCeti.Huber.IsPseudoCoherentOver`) descends along faithfully flat ring maps
-and is local on `Spec R`, in every degree `m ∈ ℕ ∪ {∞}`:
+Pseudocoherence ({name}`TauCeti.Huber.IsPseudoCoherentOver`) descends along faithfully flat ring
+maps and is local on $`\operatorname{Spec} R`, in every degree $`m \in \mathbb{N} \cup \{\infty\}`:
 
-* if `S` is a faithfully flat `R`-algebra and `S ⊗[R] M` is `m`-pseudocoherent over `S`, then `M`
-  is `m`-pseudocoherent over `R`;
-* if `s ⊆ R` generates the unit ideal and every localization `M_g`, `g ∈ s`, is
-  `m`-pseudocoherent over `R_g`, then `M` is `m`-pseudocoherent over `R`.
+* if $`S` is a faithfully flat $`R`-algebra and $`S \otimes_{R} M` is $`m`-pseudocoherent over $`S`,
+  then $`M` is $`m`-pseudocoherent over $`R`;
+* if $`s \subseteq R` generates the unit ideal and every localization $`M_g`, $`g \in s`, is
+  $`m`-pseudocoherent over $`R_g`, then $`M` is $`m`-pseudocoherent over $`R`.
 
-Together with flat base change (`TauCeti.Huber.IsPseudoCoherentOver.baseChange`) these say that
-pseudocoherence of a module can be checked after a faithfully flat extension, or on a cover of
-`Spec R` by standard opens. To show that the sections of a pseudocoherent sheaf over an affine
-open are pseudocoherent, the second statement supplies the descent step from a standard-open
-cover, once the sections over each member of the cover are known to be pseudocoherent.
+Together with flat base change ({name}`TauCeti.Huber.IsPseudoCoherentOver.baseChange`) these say
+that pseudocoherence of a module can be checked after a faithfully flat extension, or on a cover of
+$`\operatorname{Spec} R` by standard opens. To show that the sections of a pseudocoherent sheaf over
+an affine open are pseudocoherent, the second statement supplies the descent step from a
+standard-open cover, once the sections over each member of the cover are known to be pseudocoherent.
 
 ## Main results
 
-* `TauCeti.Huber.IsPseudoCoherentOver.of_baseChange`: faithfully flat base change reflects
-  `m`-pseudocoherence.
-* `TauCeti.Huber.isPseudoCoherentOver_baseChange_iff`: `M` is `m`-pseudocoherent exactly when
-  `S ⊗[R] M` is, for a faithfully flat `R`-algebra `S`.
-* `TauCeti.Huber.IsPseudoCoherentOver.of_localizationSpan'` and
-  `TauCeti.Huber.IsPseudoCoherentOver.of_localizationSpan`: `m`-pseudocoherence is local on
-  `Spec R`.
+* {forward}`TauCeti.Huber.IsPseudoCoherentOver.of_baseChange`: faithfully flat base change reflects
+  $`m`-pseudocoherence.
+* {forward}`TauCeti.Huber.isPseudoCoherentOver_baseChange_iff`: $`M` is $`m`-pseudocoherent exactly
+  when $`S \otimes_{R} M` is, for a faithfully flat $`R`-algebra $`S`.
+* {forward}`TauCeti.Huber.IsPseudoCoherentOver.of_localizationSpan'` and
+  {forward}`TauCeti.Huber.IsPseudoCoherentOver.of_localizationSpan`: $`m`-pseudocoherence is local
+  on $`\operatorname{Spec} R`.
 
 ## References
 
 * The Stacks Project, Tag 068R (faithfully flat descent of pseudo-coherence) and Tag 066D
-  (pseudo-coherence is local on `Spec R`), for complexes; here for modules.
-* The syzygy induction and the reduction to modules in the universe of `R` follow
-  `TauCeti.Module.IsFPD.of_baseChange` in
-  `TauCeti/Algebra/Module/PseudoCoherent/FaithfullyFlat.lean`.
+  (pseudo-coherence is local on $`\operatorname{Spec} R`), for complexes; here for modules.
+* The syzygy induction and the reduction to modules in the universe of $`R` follow
+  {name (scope := "TauCeti.Algebra.Module.PseudoCoherent.FaithfullyFlat")}`TauCeti.Module.IsFPD.of_baseChange`
+  in {module -checked}`TauCeti.Algebra.Module.PseudoCoherent.FaithfullyFlat`.
 -/
 
 public section
@@ -70,8 +73,9 @@ variable {R : Type u} [CommRing R] {M : Type v} [AddCommGroup M] [Module R M] {m
 
 namespace IsPseudoCoherentOver
 
-/-- Over a flat `R`-algebra `S`, if `S ⊗[R] N` is `(m + 1)`-pseudocoherent then so is `S ⊗[R] ker f`
-in degree `m`, for every surjection `f : P → N` from a finitely generated projective module. -/
+/-- Over a flat {lean}`R`-algebra {lean}`S`, if $`S \otimes_{R} N` is $`(m + 1)`-pseudocoherent then
+so is $`S \otimes_{R} \ker f` in degree {lean}`m`, for every surjection $`f : P \to N` from a
+finitely generated projective module. -/
 private theorem baseChange_ker {S : Type*} [CommRing S] [Algebra R S] [Module.Flat R S]
     {N P : Type*} [AddCommGroup N] [Module R N] [AddCommGroup P] [Module R P] [Module.Finite R P]
     [Module.Projective R P] {f : P →ₗ[R] N} (hf : Function.Surjective f)
@@ -80,8 +84,8 @@ private theorem baseChange_ker {S : Type*} [CommRing S] [Algebra R S] [Module.Fl
   (h.ker_of_projective (f := AlgebraTensorModule.lTensor S S f)
     (lTensor_surjective S hf)).of_equiv (tensorKerEquiv S S f).symm
 
-/-- Descent of `n`-pseudocoherence along a family of flat algebras that jointly detect finite
-generation, for modules in the universe of `R`, where the syzygies live. -/
+/-- Descent of {lean}`n`-pseudocoherence along a family of flat algebras that jointly detect finite
+generation, for modules in the universe of {lean}`R`, where the syzygies live. -/
 private theorem of_baseChange_family_aux {ι : Type*} (S : ι → Type*) [∀ i, CommRing (S i)]
     [∀ i, Algebra R (S i)] [∀ i, Module.Flat R (S i)]
     (hfin : ∀ (N : Type u) [AddCommGroup N] [Module R N],
@@ -96,8 +100,8 @@ private theorem of_baseChange_family_aux {ι : Type*} (S : ι → Type*) [∀ i,
     exact (succ_iff_ker hf).mpr
       (of_baseChange_family_aux S hfin n _ fun i ↦ baseChange_ker hf (h i))
 
-/-- Descent of `m`-pseudocoherence along a family of flat algebras that jointly detect finite
-generation of modules in the universe of `R`, for a finitely generated module `M`. -/
+/-- Descent of {lean}`m`-pseudocoherence along a family of flat algebras that jointly detect finite
+generation of modules in the universe of {lean}`R`, for a finitely generated module {lean}`M`. -/
 private theorem of_baseChange_family {ι : Type*} (S : ι → Type*) [∀ i, CommRing (S i)]
     [∀ i, Algebra R (S i)] [∀ i, Module.Flat R (S i)]
     (hfin : ∀ (N : Type u) [AddCommGroup N] [Module R N],
@@ -115,9 +119,9 @@ private theorem of_baseChange_family {ι : Type*} (S : ι → Type*) [∀ i, Com
   | top => exact top_iff.mpr fun n ↦ hnat n fun i ↦ top_iff.mp (h i) n
   | coe n => exact hnat n h
 
-/-- **Faithfully flat base change reflects pseudocoherence.** If `S` is a faithfully flat
-`R`-algebra and `S ⊗[R] M` is `m`-pseudocoherent over `S`, then `M` is `m`-pseudocoherent over
-`R` (Stacks, Tag 068R). -/
+/-- *Faithfully flat base change reflects pseudocoherence.* If {lean}`S` is a faithfully flat
+{lean}`R`-algebra and $`S \otimes_{R} M` is {lean}`m`-pseudocoherent over {lean}`S`, then {lean}`M`
+is {lean}`m`-pseudocoherent over {lean}`R` (Stacks, Tag 068R). -/
 theorem of_baseChange (S : Type*) [CommRing S] [Algebra R S] [Module.FaithfullyFlat R S]
     (h : IsPseudoCoherentOver S (S ⊗[R] M) m) : IsPseudoCoherentOver R M m :=
   have := h.finite
@@ -127,9 +131,9 @@ theorem of_baseChange (S : Type*) [CommRing S] [Algebra R S] [Module.FaithfullyF
 
 end IsPseudoCoherentOver
 
-/-- **Faithfully flat base change detects pseudocoherence.** An `R`-module `M` is
-`m`-pseudocoherent exactly when `S ⊗[R] M` is `m`-pseudocoherent over a faithfully flat
-`R`-algebra `S`. -/
+/-- *Faithfully flat base change detects pseudocoherence.* An {lean}`R`-module {lean}`M` is
+{lean}`m`-pseudocoherent exactly when $`S \otimes_{R} M` is {lean}`m`-pseudocoherent over a
+faithfully flat {lean}`R`-algebra {lean}`S`. -/
 theorem isPseudoCoherentOver_baseChange_iff (S : Type*) [CommRing S] [Algebra R S]
     [Module.FaithfullyFlat R S] :
     IsPseudoCoherentOver S (S ⊗[R] M) m ↔ IsPseudoCoherentOver R M m :=
@@ -137,12 +141,13 @@ theorem isPseudoCoherentOver_baseChange_iff (S : Type*) [CommRing S] [Algebra R 
 
 namespace IsPseudoCoherentOver
 
-/-- **Pseudocoherence is local on `Spec R`.** If `s ⊆ R` generates the unit ideal and, for every
-`g ∈ s`, the localization `Mₚ g` of `M` away from `g` is `m`-pseudocoherent over the localization
-`Rₚ g` of `R` away from `g`, then `M` is `m`-pseudocoherent over `R` (Stacks, Tag 066D).
+/-- *Pseudocoherence is local on $`\operatorname{Spec} R`.* If $`s \subseteq R` generates the unit
+ideal and, for every $`g \in s`, the localization $`M_p g` of {lean}`M` away from $`g` is
+{lean}`m`-pseudocoherent over the localization $`R_p g` of {lean}`R` away from $`g`, then {lean}`M`
+is {lean}`m`-pseudocoherent over {lean}`R` (Stacks, Tag 066D).
 
-General version for any modules `Mₚ g` and rings `Rₚ g` satisfying the universal properties of
-the localizations; see `TauCeti.Huber.IsPseudoCoherentOver.of_localizationSpan` for the
+General version for any modules $`M_p g` and rings $`R_p g` satisfying the universal properties of
+the localizations; see {forward}`TauCeti.Huber.IsPseudoCoherentOver.of_localizationSpan` for the
 specialized version. -/
 theorem of_localizationSpan' (s : Set R) (hs : Ideal.span s = ⊤)
     {Mₚ : ∀ (_ : s), Type*} [∀ g : s, AddCommGroup (Mₚ g)] [∀ g : s, Module R (Mₚ g)]
@@ -158,9 +163,9 @@ theorem of_localizationSpan' (s : Set R) (hs : Ideal.span s = ⊤)
     fun g ↦ (h g).of_equiv
       (IsLocalizedModule.isBaseChange (Submonoid.powers g.val) (Rₚ g) (ϕ g)).equiv.symm
 
-/-- **Pseudocoherence is local on `Spec R`.** If `s ⊆ R` generates the unit ideal and, for every
-`g ∈ s`, the localized module `M_g` is `m`-pseudocoherent over `R_g`, then `M` is
-`m`-pseudocoherent over `R` (Stacks, Tag 066D). -/
+/-- *Pseudocoherence is local on $`\operatorname{Spec} R`.* If $`s \subseteq R` generates the unit
+ideal and, for every $`g \in s`, the localized module $`M_g` is {lean}`m`-pseudocoherent over
+$`R_g`, then {lean}`M` is {lean}`m`-pseudocoherent over {lean}`R` (Stacks, Tag 066D). -/
 theorem of_localizationSpan (s : Set R) (hs : Ideal.span s = ⊤)
     (h : ∀ g : s, IsPseudoCoherentOver (Localization.Away g.val) (LocalizedModule.Away g.val M) m) :
     IsPseudoCoherentOver R M m :=

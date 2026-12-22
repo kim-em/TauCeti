@@ -9,6 +9,9 @@ public import Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors
 public import Mathlib.Algebra.MonoidAlgebra.Support
 public import TauCeti.Algebra.Group.Submonoid.Units
 public import TauCeti.Algebra.Group.UniqueProds.Submonoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Units of monoid algebras
@@ -16,22 +19,22 @@ public import TauCeti.Algebra.Group.UniqueProds.Submonoid
 Over a nontrivial semiring without zero divisors, a monoid with two unique products has
 only monomial units in its monoid algebra. The coefficient and exponent must both be units.
 The additive version applies to monoids with two unique sums. In particular, for an
-additive submonoid `S` of a lattice, the permitted exponents are precisely those `a ∈ S` with
-`-a ∈ S`. No saturation or finite generation assumption on `S` is needed.
+additive submonoid $`S` of a lattice, the permitted exponents are precisely those $`a \in S` with
+$`-a \in S`. No saturation or finite generation assumption on $`S` is needed.
 
-`MonoidAlgebra.unitsEquiv` identifies the unit group with the product of the coefficient
-unit group and the unit group of the monoid. `AddMonoidAlgebra.unitsEquiv` gives the additive
-version, with the additive unit group written multiplicatively.
-For an additive commutative group `Y`, `TauCeti.groupAlgebraUnit R y` is the monomial unit
-with exponent `y` and coefficient one.
+{forward}`MonoidAlgebra.unitsEquiv` identifies the unit group with the product of the coefficient
+unit group and the unit group of the monoid. {forward}`AddMonoidAlgebra.unitsEquiv` gives the
+additive version, with the additive unit group written multiplicatively. For an additive commutative
+group $`Y`, {forward}`TauCeti.groupAlgebraUnit` applied to $`R` and $`y` is the monomial unit with
+exponent $`y` and coefficient one.
 
-The support argument uses Mathlib's `TwoUniqueProds` and
-`MonoidAlgebra.coeff_mul_mul_of_uniqueMul`: a product with singleton support cannot have
+The support argument uses Mathlib's {name}`TwoUniqueProds` and
+{name}`MonoidAlgebra.coeff_mul_mul_of_uniqueMul`: a product with singleton support cannot have
 two distinct uniquely represented products with nonzero coefficients.
 
 ## References
 
-* W. Bruns and J. Gubeladze, *Polytopes, Rings, and K-Theory*, Chapter 2, units of monoid rings.
+* W. Bruns and J. Gubeladze, _Polytopes, Rings, and K-Theory_, Chapter 2, units of monoid rings.
 -/
 
 public section
@@ -105,7 +108,7 @@ section NoZeroDivisors
 
 variable [Nontrivial R] [NoZeroDivisors R] [TwoUniqueProds M]
 
-/-- If `f * g = 1`, then the left factor `f` has exactly one exponent in its support. -/
+/-- If $`f \cdot g = 1`, then the left factor {lean}`f` has exactly one exponent in its support. -/
 @[to_additive (dont_translate := R) card_support_coeff_eq_one_of_mul_eq_one
 /-- If `f * g = 1`, then the left factor `f` has exactly one exponent in its support. -/]
 theorem card_support_coeff_eq_one_of_mul_eq_one (f g : MonoidAlgebra R M)
@@ -199,13 +202,14 @@ end MonoidAlgebra
 namespace AddMonoidAlgebra
 
 /-- Monomials with coefficient one at opposite exponents multiply to one. The priority lets
-`simp` cancel them before `single_mul_single` rewrites the product to a single monomial. -/
+{tactic}`simp` cancel them before {name}`single_mul_single` rewrites the product to a single
+monomial. -/
 @[simp high]
 theorem single_mul_single_neg {R G : Type*} [Semiring R] [AddGroup G] (g : G) :
     (single g (1 : R) : AddMonoidAlgebra R G) * single (-g) 1 = 1 := by
   simp [single_mul_single, one_def]
 
-/-- The monomial at `-g` is also a left inverse to the monomial at `g`. -/
+/-- The monomial at $`-g` is also a left inverse to the monomial at {lean}`g`. -/
 @[simp high]
 theorem single_neg_mul_single {R G : Type*} [Semiring R] [AddGroup G] (g : G) :
     (single (-g) (1 : R) : AddMonoidAlgebra R G) * single g 1 = 1 := by
@@ -291,7 +295,7 @@ namespace TauCeti
 
 variable (R : Type*) [CommSemiring R] {Y : Type*} [AddCommGroup Y]
 
-/-- The unit `e_y` of the group algebra `R[Y]`. -/
+/-- The unit $`e_y` of the group algebra $`R[Y]`. -/
 noncomputable def groupAlgebraUnit (y : Y) : (AddMonoidAlgebra R Y)ˣ :=
   (AddMonoidAlgebra.of R Y).toHomUnits (Multiplicative.ofAdd y)
 

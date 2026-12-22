@@ -7,51 +7,58 @@ module
 
 public import TauCeti.Algebra.Module.Involution
 public import TauCeti.LinearAlgebra.Dual.Opposite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dual of a module with involution
 
-The dual `M^∨ = Hom_R(M, R)` of a module with involution `M` over `R` is a module over `Rᵐᵒᵖ`,
-with scalars acting on the values on the right. When the second action `R → End_R(M)` is
-bijective, as it is for an invertible `M`, the dual is again a module with involution, over
-`Rᵐᵒᵖ`, and it is invertible when `M` is. It is the coefficient that appears when the duality
-`Hom_R(-, M)` on finitely generated projective left modules is transported to right modules along
-`Hom_R(-, R)`, which is how Poincaré structures pass to the opposite ring (Calmès et al. III,
-Remark R.11).
+The dual $`M^\vee = \operatorname{Hom}_R(M, R)` of a module with involution $`M` over $`R` is a
+module over $`R^{mop}`, with scalars acting on the values on the right. When the second action
+$`R \to \operatorname{End}_R(M)` is bijective, as it is for an invertible $`M`, the dual is again a
+module with involution, over $`R^{mop}`, and it is invertible when $`M` is. It is the coefficient
+that appears when the duality $`\operatorname{Hom}_R(-, M)` on finitely generated projective left
+modules is transported to right modules along $`\operatorname{Hom}_R(-, R)`, which is how Poincaré
+structures pass to the opposite ring (Calmès et al. III, Remark R.11).
 
-The involution of the dual comes from a pairing. For a linear form `f` and `m ∈ M`, the rank one
-map `m' ↦ f m' • m` is `R`-linear, so when the second action is bijective it is the second action
-of a unique scalar `⟪f, m⟫` (`TauCeti.ModuleWithInvolution.smulRightPairing`). The dual involution
-sends `f` to the form `m ↦ ⟪f, J m⟫`, and its second action is precomposition with the second
-action of `M`. When `M` is finitely generated projective, precomposition identifies `End_R(M)`
-with the endomorphisms of the dual (`TauCeti.opDual_lcomp_bijective`), so the dual of an
-invertible module with involution is invertible. Evaluation `m ↦ (φ ↦ op (φ m))` into the dual of
-the dual, a module over `Rᵐᵒᵖᵐᵒᵖ` (`TauCeti.opDualDualEval`), carries the involution of `M` to
-that of the double dual; for a finitely generated projective `M` it is an equivalence
-(`TauCeti.opDualDualEquiv`), so `M` is its own double dual, compatibly with the involutions. For
-an antistructure on `R`, the dual of `R(ε)` is `Rᵐᵒᵖ` with the opposite antistructure.
+The involution of the dual comes from a pairing. For a linear form $`f` and $`m \in M`, the rank one
+map $`m' \mapsto f m' \cdot m` is $`R`-linear, so when the second action is bijective it is the
+second action of a unique scalar $`\langle\!\langle f, m \rangle\!\rangle`
+({forward}`TauCeti.ModuleWithInvolution.smulRightPairing`). The dual involution sends $`f` to the
+form $`m \mapsto \langle\!\langle f, J(m) \rangle\!\rangle`, and its second action is precomposition
+with the second action of $`M`. When $`M` is finitely generated projective, precomposition
+identifies $`\operatorname{End}_R(M)` with the endomorphisms of the dual
+({name}`TauCeti.opDual_lcomp_bijective`), so the dual of an invertible module with involution is
+invertible. Evaluation $`m \mapsto (\varphi \mapsto \operatorname{op}(\varphi(m)))` into the dual of
+the dual, a module over $`R^{mopmop}` ({name}`TauCeti.opDualDualEval`), carries the involution of
+$`M` to that of the double dual; for a finitely generated projective $`M` it is an equivalence
+({name}`TauCeti.opDualDualEquiv`), so $`M` is its own double dual, compatibly with the involutions.
+For an antistructure on $`R`, the dual of $`R(\varepsilon)` is $`R^{mop}` with the opposite
+antistructure.
 
 ## Main definitions
 
-* `TauCeti.ModuleWithInvolution.smulRightPairing`: the scalar `⟪f, m⟫` whose second action is
-  the rank one map `m' ↦ f m' • m`.
-* `TauCeti.ModuleWithInvolution.dual`: the dual `M^∨`, a module with involution over `Rᵐᵒᵖ` with
-  involution `f ↦ (m ↦ ⟪f, J m⟫)`.
-* `TauCeti.ModuleWithInvolution.Equiv.dualMap`: the equivalence of duals induced by an
+* {forward}`TauCeti.ModuleWithInvolution.smulRightPairing`: the scalar
+  $`\langle\!\langle f, m \rangle\!\rangle` whose second action is the rank one map
+  $`m' \mapsto f m' \cdot m`.
+* {forward}`TauCeti.ModuleWithInvolution.dual`: the dual $`M^\vee`, a module with involution over
+  $`R^{mop}` with involution $`f \mapsto (m \mapsto \langle\!\langle f, J(m) \rangle\!\rangle)`.
+* {forward}`TauCeti.ModuleWithInvolution.Equiv.dualMap`: the equivalence of duals induced by an
   equivalence of modules with involution.
-* `TauCeti.Antistructure.dualEquiv`: the dual of `R(ε)` is `Rᵐᵒᵖ(ε⁻¹)` for the opposite
-  antistructure `TauCeti.Antistructure.op`.
+* {forward}`TauCeti.Antistructure.dualEquiv`: the dual of $`R(\varepsilon)` is
+  $`R^{mop}(\varepsilon^{-1})` for the opposite antistructure {name}`TauCeti.Antistructure.op`.
 
 ## Main results
 
-* `TauCeti.ModuleWithInvolution.secondAction_dual_apply`: the second action of the dual is
-  precomposition with the second action of `M`.
-* `TauCeti.ModuleWithInvolution.isInvertible_dual`: the dual of an invertible module with
+* {forward}`TauCeti.ModuleWithInvolution.secondAction_dual_apply`: the second action of the dual is
+  precomposition with the second action of $`M`.
+* {forward}`TauCeti.ModuleWithInvolution.isInvertible_dual`: the dual of an invertible module with
   involution is invertible.
-* `TauCeti.ModuleWithInvolution.dual_dual_opDualDualEval`: evaluation into the double dual
-  carries the involution of `M` to the involution of the double dual.
-* `TauCeti.ModuleWithInvolution.dual_neg`: the dual of the sign twist is the sign twist of the
-  dual.
+* {forward}`TauCeti.ModuleWithInvolution.dual_dual_opDualDualEval`: evaluation into the double dual
+  carries the involution of $`M` to the involution of the double dual.
+* {forward}`TauCeti.ModuleWithInvolution.dual_neg`: the dual of the sign twist is the sign twist of
+  the dual.
 
 ## References
 
@@ -71,22 +78,25 @@ section Semiring
 variable {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M] (J : ModuleWithInvolution R M)
   (h : Function.Bijective J.secondAction)
 
-/-- For a module with involution whose second action is bijective, the pairing `⟪f, m⟫` of a
-linear form `f` with `m ∈ M`: the unique scalar whose second action is the rank one map
-`m' ↦ f m' • m` (`TauCeti.ModuleWithInvolution.secondAction_smulRightPairing`). -/
+/-- For a module with involution whose second action is bijective, the pairing
+$`\langle\!\langle f, m \rangle\!\rangle` of a linear form {lean}`f` with $`m \in M`: the unique
+scalar whose second action is the rank one map $`m' \mapsto f m' \cdot m`
+({forward}`TauCeti.ModuleWithInvolution.secondAction_smulRightPairing`).
+-/
 noncomputable def smulRightPairing (f : Module.Dual R M) (m : M) : R :=
   (RingEquiv.ofBijective J.secondAction h).symm (f.smulRight m)
 
 variable {J h}
 
-/-- The pairing `⟪f, m⟫` is the scalar whose second action is the rank one map
-`m' ↦ f m' • m`. -/
+/-- The pairing $`\langle\!\langle f, m \rangle\!\rangle` is the scalar whose second action is the
+rank one map $`m' \mapsto f m' \cdot m`. -/
 theorem smulRightPairing_eq_iff {f : Module.Dual R M} {m : M} {s : R} :
     J.smulRightPairing h f m = s ↔ J.secondAction s = f.smulRight m := by
   rw [smulRightPairing, RingEquiv.symm_apply_eq, RingEquiv.ofBijective_apply, eq_comm]
 
 variable (J h) in
-/-- The second action of `⟪f, m⟫` is the rank one map `m' ↦ f m' • m`. -/
+/-- The second action of $`\langle\!\langle f, m \rangle\!\rangle` is the rank one map
+$`m' \mapsto f m' \cdot m`. -/
 @[simp]
 theorem secondAction_smulRightPairing (f : Module.Dual R M) (m : M) :
     J.secondAction (J.smulRightPairing h f m) = f.smulRight m :=
@@ -120,14 +130,14 @@ theorem smulRightPairing_secondAction (f : Module.Dual R M) (s : R) (m : M) :
     J.smulRightPairing h f (J.secondAction s m) = s * J.smulRightPairing h f m :=
   smulRightPairing_eq_iff.2 <| by ext; simp
 
-/-- The pairing is balanced: scaling the values of the form on the right by `r` is acting by `r`
-on the second argument. -/
+/-- The pairing is balanced: scaling the values of the form on the right by {lean}`r` is acting by
+{lean}`r` on the second argument. -/
 theorem smulRightPairing_smul_left (r : Rᵐᵒᵖ) (f : Module.Dual R M) (m : M) :
     J.smulRightPairing h (r • f) m = J.smulRightPairing h f (r.unop • m) :=
   smulRightPairing_eq_iff.2 <| by ext; simp [smul_eq_mul_unop, mul_smul]
 
-/-- Precomposing the form with the second action of `s` multiplies the pairing by `s` on the
-right. -/
+/-- Precomposing the form with the second action of {lean}`s` multiplies the pairing by {lean}`s` on
+the right. -/
 @[simp]
 theorem smulRightPairing_comp_secondAction (f : Module.Dual R M) (s : R) (m : M) :
     J.smulRightPairing h (f ∘ₗ J.secondAction s) m = J.smulRightPairing h f m * s :=
@@ -155,10 +165,11 @@ private theorem dual_smul_comm {T : Module.Dual R M →+ Module.Dual R M}
   simp [hT, key, smulRightPairing_smul_left, smul_eq_mul_unop]
 
 variable (J h) in
-/-- **The dual of a module with involution.** For a module with involution `M` over `R` whose
-second action is bijective, the dual `Hom_R(M, R)`, a module over `Rᵐᵒᵖ`, with the involution
-sending `f` to `m ↦ ⟪f, J m⟫`. Its second action is precomposition with the second action of `M`
-(`TauCeti.ModuleWithInvolution.secondAction_dual_apply`). -/
+/-- *The dual of a module with involution.* For a module with involution {lean}`M` over {lean}`R`
+whose second action is bijective, the dual $`\operatorname{Hom}_R(M, R)`, a module over $`R^{mop}`,
+with the involution sending $`f` to $`m \mapsto \langle\!\langle f, J(m) \rangle\!\rangle`. Its
+second action is precomposition with the second action of {lean}`M`
+({forward}`TauCeti.ModuleWithInvolution.secondAction_dual_apply`). -/
 noncomputable def dual : ModuleWithInvolution Rᵐᵒᵖ (Module.Dual R M) where
   toAddMonoidHom :=
     { toFun f :=
@@ -170,20 +181,21 @@ noncomputable def dual : ModuleWithInvolution Rᵐᵒᵖ (Module.Dual R M) where
   involutive' := dual_involutive fun _ _ ↦ rfl
   smul_comm' := dual_smul_comm fun _ _ ↦ rfl
 
-/-- The dual involution sends `f` to the form `m ↦ ⟪f, J m⟫`. -/
+/-- The dual involution sends {lean}`f` to the form
+$`m \mapsto \langle\!\langle f, J(m) \rangle\!\rangle`. -/
 @[simp]
 theorem dual_apply (f : Module.Dual R M) (m : M) :
     J.dual h f m = J.smulRightPairing h f (J m) := by
   simp [dual]
 
-/-- The pairing of the dual involution of `f` with `m` is `f (J m)`. -/
+/-- The pairing of the dual involution of {lean}`f` with {lean}`m` is {lean}`f (J m)`. -/
 @[simp]
 theorem smulRightPairing_dual (f : Module.Dual R M) (m : M) :
     J.smulRightPairing h (J.dual h f) m = f (J m) := by
   have := LinearMap.congr_fun ((J.dual h).apply_apply f) (J m)
   rwa [dual_apply, apply_apply] at this
 
-/-- The second action of the dual is precomposition with the second action of `M`. -/
+/-- The second action of the dual is precomposition with the second action of {lean}`M`. -/
 @[simp]
 theorem secondAction_dual_apply (r : Rᵐᵒᵖ) (f : Module.Dual R M) :
     (J.dual h).secondAction r f = f ∘ₗ J.secondAction r.unop := by
@@ -191,8 +203,8 @@ theorem secondAction_dual_apply (r : Rᵐᵒᵖ) (f : Module.Dual R M) :
   simp [secondAction_apply, smulRightPairing_smul_left, -apply_smul]
 
 variable (J) in
-/-- **The dual of an invertible module with involution is invertible**, as a module with
-involution over `Rᵐᵒᵖ`. -/
+/-- *The dual of an invertible module with involution is invertible*, as a module with
+involution over $`R^{mop}`. -/
 theorem isInvertible_dual (hJ : J.IsInvertible) :
     (J.dual hJ.bijective_secondAction).IsInvertible := by
   have := hJ.finite
@@ -205,18 +217,19 @@ theorem isInvertible_dual (hJ : J.IsInvertible) :
   rw [this]
   exact (opDual_lcomp_bijective R M).comp (hJ.bijective_secondAction.comp unop_bijective)
 
-/-- The pairing of the dual pairs the evaluation `φ ↦ op (φ m)` at `m ∈ M` with a linear form
-`φ` to `op ⟪φ, m⟫`. -/
+/-- The pairing of the dual pairs the evaluation $`\varphi \mapsto \operatorname{op}(\varphi(m))` at
+$`m \in M` with a linear form {lean}`φ` to
+$`\operatorname{op}(\langle\!\langle \varphi, m \rangle\!\rangle)`. -/
 @[simp]
 theorem smulRightPairing_dual_opDualDualEval {h' : Function.Bijective (J.dual h).secondAction}
     (m : M) (φ : Module.Dual R M) :
     (J.dual h).smulRightPairing h' (opDualDualEval R M m) φ = op (J.smulRightPairing h φ m) :=
   smulRightPairing_eq_iff.2 <| by ext; simp [smul_eq_mul_unop]
 
-/-- **The double dual.** Evaluation `m ↦ (φ ↦ op (φ m))` from `M` to the dual of its dual
-carries the involution of `M` to the involution of the double dual. For a finitely generated
-projective `M`, for instance an invertible one, evaluation is the equivalence
-`TauCeti.opDualDualEquiv`. -/
+/-- *The double dual.* Evaluation $`m \mapsto (\varphi \mapsto \operatorname{op}(\varphi(m)))` from
+{lean}`M` to the dual of its dual carries the involution of {lean}`M` to the involution of the
+double dual. For a finitely generated projective {lean}`M`, for instance an invertible one,
+evaluation is the equivalence {name}`TauCeti.opDualDualEquiv`. -/
 @[simp]
 theorem dual_dual_opDualDualEval {h' : Function.Bijective (J.dual h).secondAction} (m : M) :
     (J.dual h).dual h' (opDualDualEval R M m) = opDualDualEval R M (J m) := by
@@ -240,7 +253,7 @@ def Equiv.dualMap (e : J.Equiv K) (h : Function.Bijective J.secondAction)
   toLinearEquiv := e.toLinearEquiv.symm.congrLeft R Rᵐᵒᵖ
   map_involution' f := LinearMap.ext fun m ↦ by simp [smulRightPairing_comp_equiv (hK := hK)]
 
-/-- The equivalence of duals induced by `e` is precomposition with `e`. -/
+/-- The equivalence of duals induced by {lean}`e` is precomposition with {lean}`e`. -/
 @[simp]
 theorem Equiv.dualMap_apply (e : J.Equiv K) (f : Module.Dual R N) :
     e.dualMap h hK f = f ∘ₗ e.toLinearEquiv.toLinearMap := by
@@ -252,7 +265,8 @@ theorem Equiv.dualMap_refl : (Equiv.refl J).dualMap h h = Equiv.refl (J.dual h) 
   ext f m
   simp
 
-/-- The inverse of the equivalence of duals induced by `e` is induced by the inverse of `e`. -/
+/-- The inverse of the equivalence of duals induced by {lean}`e` is induced by the inverse of
+{lean}`e`. -/
 @[simp]
 theorem Equiv.dualMap_symm (e : J.Equiv K) : (e.dualMap h hK).symm = e.symm.dualMap hK h := by
   ext f : 1
@@ -301,7 +315,7 @@ theorem smulRightPairing_neg_right (f : Module.Dual R M) (m : M) :
     J.smulRightPairing h f (-m) = -J.smulRightPairing h f m :=
   smulRightPairing_eq_iff.2 <| by ext; simp
 
-/-- **The dual of the sign twist is the sign twist of the dual.** -/
+/-- *The dual of the sign twist is the sign twist of the dual.* -/
 @[simp]
 theorem dual_neg {h' : Function.Bijective (-J).secondAction} :
     (-J).dual h' = -J.dual (J.secondAction_neg ▸ h') := by
@@ -318,9 +332,9 @@ open MulOpposite
 
 variable {R : Type*} [Semiring R] (A : Antistructure R)
 
-/-- **The dual of `R(ε)`.** The dual of the module with involution `R(ε)` of an antistructure is
-`Rᵐᵒᵖ(ε⁻¹)`, the module with involution of the opposite antistructure `TauCeti.Antistructure.op`,
-by `f ↦ op (f 1)`. -/
+/-- *The dual of $`R(\varepsilon)`.* The dual of the module with involution $`R(\varepsilon)` of an
+antistructure is $`R^{mop}(\varepsilon^{-1})`, the module with involution of the opposite
+antistructure {name}`TauCeti.Antistructure.op`, by $`f \mapsto op (f 1)`. -/
 def dualEquiv :
     (A.toModuleWithInvolution.dual
       A.isInvertible_toModuleWithInvolution.bijective_secondAction).Equiv
@@ -335,13 +349,14 @@ def dualEquiv :
       simp [hn, mul_assoc]
     simp [key]
 
-/-- The identification of the dual of `R(ε)` with `Rᵐᵒᵖ(ε⁻¹)` is evaluation at `1`. -/
+/-- The identification of the dual of $`R(\varepsilon)` with $`R^{mop}(\varepsilon^{-1})` is
+evaluation at $`1`. -/
 @[simp]
 theorem dualEquiv_apply (f : Module.Dual R R) : A.dualEquiv f = op (f 1) := by
   simp [dualEquiv, ← ModuleWithInvolution.Equiv.coe_toLinearEquiv]
 
-/-- The form attached to `x ∈ Rᵐᵒᵖ` by the inverse identification is right multiplication by
-`unop x`. -/
+/-- The form attached to $`x \in R^{mop}` by the inverse identification is right multiplication by
+{lean}`unop x`. -/
 @[simp]
 theorem dualEquiv_symm_apply (x : Rᵐᵒᵖ) (n : R) : A.dualEquiv.symm x n = n * x.unop := by
   obtain ⟨f, rfl⟩ := EquivLike.surjective A.dualEquiv x

@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Module.Injective.Envelope.Indecomposable
 public import TauCeti.Algebra.Module.Injective.SelfInjective
 public import TauCeti.RingTheory.SimpleModule.Socle
 
+set_option doc.verso true
+
 /-!
 # Socles of injectives and maps to indecomposable modules
 
@@ -25,14 +27,14 @@ every nonprojective indecomposable left module. Taking the envelope inside the s
 avoids any finiteness assumption on the ring or the modules.
 
 We use Baer's criterion for injectivity across universes. For the regular module this
-is equivalent to self-injectivity by `Module.Baer.iff_injective`.
+is equivalent to self-injectivity by {name}`Module.Baer.iff_injective`.
 
 ## References
 
 * K. Erdmann and A. Skowroński,
   [Algebras of generalized dihedral type](https://doi.org/10.1017/nmj.2019.1),
   Nagoya Math. J. 240 (2020), 181–236, proof of Proposition 6.2(v), for the socle quotient.
-* T. Y. Lam, *Lectures on Modules and Rings*, §3D, for injective envelopes.
+* T. Y. Lam, _Lectures on Modules and Rings_, §3D, for injective envelopes.
 -/
 
 public section

@@ -7,12 +7,15 @@ module
 
 public import Mathlib.RingTheory.TensorProduct.IsBaseChangePi
 
+set_option doc.verso true
+
 /-!
 # Localization of modules commutes with direct sums
 
-If each `fᵢ : Mᵢ →ₗ[R] M'ᵢ` is a localization of modules at a submonoid `S` of `R`, then so is
-the componentwise map `⨁ i, Mᵢ →ₗ[R] ⨁ i, M'ᵢ`, for an arbitrary index type. This is the
-direct-sum counterpart of Mathlib's `IsLocalizedModule.prodMap` and `IsLocalizedModule.pi`.
+If each $`R`-linear map $`f_i` from $`M_i` to $`M'_i` is a localization of modules at a submonoid
+$`S` of $`R`, then so is the componentwise $`R`-linear map
+$`\bigoplus_i M_i \to_R \bigoplus_i M'_i`, for an arbitrary index type. This is the direct-sum
+counterpart of Mathlib's {name}`IsLocalizedModule.prodMap` and {name}`IsLocalizedModule.pi`.
 -/
 
 public section

@@ -11,23 +11,27 @@ public import Mathlib.Data.Fintype.Card
 import Mathlib.Combinatorics.Nullstellensatz
 import Mathlib.Data.Finsupp.Weight
 import TauCeti.Algebra.MvPolynomial.Degrees
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonvanishing of polynomials of small degree on the Boolean cube
 
-Let `D` be a polynomial over an integral domain in the finitely many variables `E`, with total
-degree less than the number of variables. If `D` is nonzero at `0`, then `D` is nonzero at some
-other point of `{0, 1} ^ E`. The proof applies the Combinatorial Nullstellensatz to
-`D - c ∏ e, (X e - 1)`, with the constant `c` chosen so that this polynomial vanishes at `0`.
+Let $`D` be a polynomial over an integral domain in the finitely many variables $`E`, with total
+degree less than the number of variables. If $`D` is nonzero at $`0`, then $`D` is nonzero at some
+other point of $`\{0, 1\}^E`. The proof applies the Combinatorial Nullstellensatz to
+$`D - c \prod_{e} (X(e) - 1)`, with the constant $`c` chosen so that this polynomial vanishes at
+$`0`.
 
 ## Main statements
 
-* `MvPolynomial.exists_ne_zero_zero_one_eval_ne_zero_of_totalDegree_lt_card`: the nonvanishing
-  statement above.
+* {forward}`MvPolynomial.exists_ne_zero_zero_one_eval_ne_zero_of_totalDegree_lt_card`: the
+  nonvanishing statement above.
 
 ## References
 
-* Noga Alon, *Combinatorial Nullstellensatz*, Combinatorics, Probability and Computing 8 (1999),
+* Noga Alon, _Combinatorial Nullstellensatz_, Combinatorics, Probability and Computing 8 (1999),
   7-29.
 -/
 
@@ -37,8 +41,8 @@ open Finset
 
 namespace MvPolynomial
 
-/-- A polynomial `D` over an integral domain, of total degree less than the number of its
-variables and nonzero at `0`, is nonzero at some point of `{0, 1} ^ E` other than `0`. -/
+/-- A polynomial {lean}`D` over an integral domain, of total degree less than the number of its
+variables and nonzero at $`0`, is nonzero at some point of $`\{0, 1\}^E` other than $`0`. -/
 theorem exists_ne_zero_zero_one_eval_ne_zero_of_totalDegree_lt_card {R E : Type*} [CommRing R]
     [IsDomain R] [Fintype E] {D : MvPolynomial E R} (hD : D.totalDegree < Fintype.card E)
     (h0 : eval 0 D ≠ 0) :

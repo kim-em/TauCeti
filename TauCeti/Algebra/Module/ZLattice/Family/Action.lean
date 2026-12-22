@@ -8,44 +8,51 @@ module
 public import TauCeti.Algebra.Module.ZLattice.Family.AffineAction
 public import TauCeti.Algebra.Module.ZLattice.Family.Manifold
 public import TauCeti.Algebra.Module.ZLattice.Family.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth affine actions on a family of tori
 
-For a `C^n` family of full period lattices `P : Y → (Λ →ₗ[ℤ] E)`, fibrewise translation
-`v +ᵥ [y, w] = [y, v + w]` is jointly `C^n` for the quotient atlas on `(Y × E)/Λ`
-(`TauCeti.contMDiffVAdd_torusFamilyTranslationAddAction`). Consequently the affine map
-`[y, v] ↦ R g y v +ᵥ b g y` is `C^n` whenever the evaluation `(y, v) ↦ R g y v` and the
-section `b g` are `C^n` (`TauCeti.contMDiff_torusFamilyAffineMap`). The section is valued in
-the torus family itself: it is not required to admit a global vector-space lift.
+For a $`C^n` family of full period lattices $`P`, a map from $`Y` to the $`\mathbb{Z}`-linear maps
+from $`\Lambda` to $`E`, fibrewise translation $`v +_{\mathrm{v}} [y, w] = [y, v + w]` is jointly
+$`C^n` for the quotient atlas on $`(Y \times E)/\Lambda`
+({forward}`TauCeti.contMDiffVAdd_torusFamilyTranslationAddAction`). Consequently the affine map
+$`[y, v] \mapsto R(g, y, v) +_{\mathrm{v}} b(g, y)` is $`C^n` whenever the evaluation
+$`(y, v) \mapsto R g y v` and the section $`b(g)` are $`C^n`
+({forward}`TauCeti.contMDiff_torusFamilyAffineMap`). The section is valued in the torus family
+itself: it is not required to admit a global vector-space lift.
 
-For cocycles defining an action, `TauCeti.contMDiffConstSMul_torusFamilyAffineMulAction`
+For cocycles defining an action, {forward}`TauCeti.contMDiffConstSMul_torusFamilyAffineMulAction`
 provides Mathlib's pointwise regularity class. For a group, installing this class makes
-`Diffeomorph.constSmul` available, with inverse given by the inverse group element. In particular,
-over `ℂ` with holomorphic periods, linear-part evaluations and translation sections, every
-affine action map is biholomorphic. No freeness of the action on the base is required. The same
-holds for the linear actions of `TauCeti.torusFamilyLinearMulAction`: if `Γ` acts by `C^n` maps on
-the base and the evaluations `(y, v) ↦ R g y v` are `C^n`, then `Γ` acts by `C^n` maps on the family
-(`TauCeti.contMDiffConstSMul_torusFamilyLinearMulAction`).
+{name}`Diffeomorph.constSmul` available, with inverse given by the inverse group element. In
+particular, over $`\mathbb{C}` with holomorphic periods, linear-part evaluations and translation
+sections, every affine action map is biholomorphic. No freeness of the action on the base is
+required. The same holds for the linear actions of {name}`TauCeti.torusFamilyLinearMulAction`: if
+$`\Gamma` acts by $`C^n` maps on the base and the evaluations $`(y, v) \mapsto R g y v` are $`C^n`,
+then $`\Gamma` acts by $`C^n` maps on the family
+({forward}`TauCeti.contMDiffConstSMul_torusFamilyLinearMulAction`).
 
-If moreover `Γ` acts properly discontinuously on the base (for instance, if `Γ` is finite) and
-freely on the family, the orbit space `X / Γ` of the family `X = (Y × E)/Λ` carries Mathlib's
-quotient atlas (`TauCeti.torusFamilyAffineQuotientChartedSpace`), for which it is a `C^n` manifold
-(`TauCeti.isManifold_torusFamilyAffineQuotient`) and the orbit map `X → X / Γ` is a `C^n` local
-diffeomorphism (`TauCeti.isLocalDiffeomorph_torusFamilyAffineQuotient_mk`). Freeness on the
-family is weaker than freeness on the base: a base stabilizer can act on its fibre by a
-translation without fixed points. Over `ℂ` with holomorphic data, `X / Γ` is a complex manifold.
-The inverse of each of its charts is the inverse of a chart of `X` followed by the orbit map
-(`TauCeti.exists_symm_eq_mk_of_mem_atlas_torusFamilyAffineQuotient`).
+If moreover $`\Gamma` acts properly discontinuously on the base (for instance, if $`\Gamma` is
+finite) and freely on the family, the orbit space $`X / \Gamma` of the family
+$`X = (Y \times E)/\Lambda` carries Mathlib's quotient atlas
+({forward}`TauCeti.torusFamilyAffineQuotientChartedSpace`), for which it is a $`C^n` manifold
+({forward}`TauCeti.isManifold_torusFamilyAffineQuotient`) and the orbit map $`X \to X / \Gamma` is a
+$`C^n` local diffeomorphism ({forward}`TauCeti.isLocalDiffeomorph_torusFamilyAffineQuotient_mk`).
+Freeness on the family is weaker than freeness on the base: a base stabilizer can act on its fibre
+by a translation without fixed points. Over $`\mathbb{C}` with holomorphic data, $`X / \Gamma` is a
+complex manifold. The inverse of each of its charts is the inverse of a chart of $`X` followed by
+the orbit map ({forward}`TauCeti.exists_symm_eq_mk_of_mem_atlas_torusFamilyAffineQuotient`).
 
-The regularity statements use any normed scalar field `𝕜`; the real structure of `E` is used
-only for the full-lattice hypotheses. Smoothness is checked before taking the period quotient,
-using its surjective local diffeomorphism, rather than through a real period frame (which need
-not be holomorphic).
+The regularity statements use any normed scalar field $`\mathbb{k}`; the real structure of $`E` is
+used only for the full-lattice hypotheses. Smoothness is checked before taking the period quotient,
+using its surjective local diffeomorphism, rather than through a real period frame (which need not
+be holomorphic).
 
 ## References
 
-* Christina Birkenhake and Herbert Lange, *Complex Abelian Varieties*, second edition,
+* Christina Birkenhake and Herbert Lange, _Complex Abelian Varieties_, second edition,
   Grundlehren der mathematischen Wissenschaften 302, Springer, 2004, Chapter 8 (families of
   complex tori given by period matrices).
 -/
@@ -66,8 +73,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {EY : Type*} [NormedAddCo
   (hinj : ∀ y, Function.Injective (P y)) {n : ℕ∞ω} [IsManifold I n Y]
   (hP : ∀ l, ContMDiff I 𝓘(𝕜, E) n fun y ↦ P y l)
 
-/-- Fibrewise translation is jointly `C^n` for the quotient manifold structure of a `C^n`
-family of full lattices. For holomorphic periods over `ℂ`, it is jointly holomorphic. -/
+/-- Fibrewise translation is jointly $`C^n` for the quotient manifold structure of a $`C^n`
+family of full lattices. For holomorphic periods over $`\mathbb{C}`, it is jointly holomorphic. -/
 theorem contMDiffVAdd_torusFamilyTranslationAddAction :
     letI := periodAddAction P
     letI := torusFamilyChartedSpace (H := H) P (fun l ↦ (hP l).continuous) hinj
@@ -91,8 +98,8 @@ variable {Γ : Type*} [Monoid Γ] [MulAction Γ Y] (R : Γ → Y → E →+ E)
   (b : Γ → Y → letI := periodAddAction P; AddAction.orbitRel.Quotient Λ (Y × E))
   (hb : ∀ (g : Γ) (y : Y), torusFamilyProjection P (b g y) = g • y)
 
-/-- The affine map of `g` is `C^n` if its linear-part evaluation and its torus-valued translation
-section are `C^n`. No global vector-space lift of the section is needed. -/
+/-- The affine map of {lean}`g` is $`C^n` if its linear-part evaluation and its torus-valued
+translation section are $`C^n`. No global vector-space lift of the section is needed. -/
 theorem contMDiff_torusFamilyAffineMap {g : Γ}
     (hR : ContMDiff (I.prod 𝓘(𝕜, E)) 𝓘(𝕜, E) n fun p : Y × E ↦ R g p.1 p.2)
     (hbc : letI := periodAddAction P
@@ -116,9 +123,9 @@ variable (hone : ∀ (y : Y) (v : E), R 1 y v = v)
   (hmul : ∀ (g h : Γ) (y : Y) (v : E), R (g * h) y v = R g (h • y) (R h y v))
   (hbmul : ∀ (g h : Γ) (y : Y), b (g * h) y = torusFamilyAffineMap R P ρ hequiv b hb g (b h y))
 
-/-- A `C^n` affine cocycle acts by `C^n` maps on the torus family. For a group, this class
-also supplies `C^n` inverses through `Diffeomorph.constSmul`; over `ℂ` with holomorphic data,
-these are biholomorphisms. Neither a free base action nor global vector lifts are required. -/
+/-- A $`C^n` affine cocycle acts by $`C^n` maps on the torus family. For a group, this class also
+supplies $`C^n` inverses through {name}`Diffeomorph.constSmul`; over $`\mathbb{C}` with holomorphic
+data, these are biholomorphisms. Neither a free base action nor global vector lifts are required. -/
 theorem contMDiffConstSMul_torusFamilyAffineMulAction
     (hR : ∀ g : Γ,
       ContMDiff (I.prod 𝓘(𝕜, E)) 𝓘(𝕜, E) n fun p : Y × E ↦ R g p.1 p.2)
@@ -147,10 +154,10 @@ variable {Γ : Type*} [Monoid Γ] [MulAction Γ Y] [ContMDiffConstSMul I n Γ Y]
   (ρ : Representation ℤ Γ Λ)
   (hequiv : ∀ (g : Γ) (y : Y) (l : Λ), P (g • y) (ρ g l) = R g y (P y l))
 
-/-- **A `C^n` linear cocycle acts by `C^n` maps on the torus family.** If `Γ` acts by `C^n` maps
-on the base and each evaluation `(y, v) ↦ R g y v` is `C^n`, then each map
-`[y, v] ↦ [g • y, R g y v]` of the descended linear action is `C^n`. Over `ℂ` with holomorphic
-data, a group acts by biholomorphisms (`Diffeomorph.constSmul`). -/
+/-- *A $`C^n` linear cocycle acts by $`C^n` maps on the torus family.* If {lean}`Γ` acts by $`C^n`
+maps on the base and each evaluation $`(y, v) \mapsto R g y v` is $`C^n`, then each map
+$`[y, v] \mapsto [g \cdot y, R g y v]` of the descended linear action is $`C^n`. Over $`\mathbb{C}`
+with holomorphic data, a group acts by biholomorphisms ({name}`Diffeomorph.constSmul`). -/
 theorem contMDiffConstSMul_torusFamilyLinearMulAction
     (hR : ∀ g : Γ, ContMDiff (I.prod 𝓘(𝕜, E)) 𝓘(𝕜, E) n fun p : Y × E ↦ R g p.1 p.2) :
     letI := periodAddAction P
@@ -180,12 +187,12 @@ variable {Γ : Type*} [Group Γ] [MulAction Γ Y] [ProperlyDiscontinuousSMul Γ 
   (hmul : ∀ (g h : Γ) (y : Y) (v : E), R (g * h) y v = R g (h • y) (R h y v))
   (hbmul : ∀ (g h : Γ) (y : Y), b (g * h) y = torusFamilyAffineMap R P ρ hequiv b hb g (b h y))
 
-/-- **The atlas of the quotient by a free affine action.** Let `Γ` act properly discontinuously
-on `Y`, and freely on the family of tori `X = (Y × E)/Λ` of a continuous family of full lattices
-by an affine cocycle with continuous linear-part evaluations and translation sections. This is
-Mathlib's quotient atlas `MulAction.instChartedSpaceQuotient` on the orbit space `X / Γ`: its
-charts are local sections of the orbit map followed by charts of `X`. It does not depend on the
-proofs of the hypotheses. -/
+/-- *The atlas of the quotient by a free affine action.* Let {lean}`Γ` act properly discontinuously
+on {lean}`Y`, and freely on the family of tori $`X = (Y \times E)/\Lambda` of a continuous family of
+full lattices by an affine cocycle with continuous linear-part evaluations and translation sections.
+This is Mathlib's quotient atlas {name}`MulAction.instChartedSpaceQuotient` on the orbit space
+$`X / \Gamma`: its charts are local sections of the orbit map followed by charts of $`X`. It does
+not depend on the proofs of the hypotheses. -/
 @[instance_reducible]
 noncomputable def torusFamilyAffineQuotientChartedSpace (hcont : ∀ l, Continuous fun y ↦ P y l)
     (hRc : ∀ g : Γ, Continuous fun p : Y × E ↦ R g p.1 p.2)
@@ -210,8 +217,8 @@ noncomputable def torusFamilyAffineQuotientChartedSpace (hcont : ∀ l, Continuo
   haveI := hfree
   MulAction.instChartedSpaceQuotient (H := ModelProd H E)
 
-/-- The inverse of a chart of the quotient atlas on `X / Γ` is the inverse of a chart of the
-family `X` followed by the orbit map `X → X / Γ`. -/
+/-- The inverse of a chart of the quotient atlas on $`X / \Gamma` is the inverse of a chart of the
+family $`X` followed by the orbit map $`X \to X / \Gamma`. -/
 theorem exists_symm_eq_mk_of_mem_atlas_torusFamilyAffineQuotient
     (hcont : ∀ l, Continuous fun y ↦ P y l)
     (hRc : ∀ g : Γ, Continuous fun p : Y × E ↦ R g p.1 p.2)
@@ -255,8 +262,8 @@ variable (hR : ∀ g : Γ, ContMDiff (I.prod 𝓘(𝕜, E)) 𝓘(𝕜, E) n fun 
     letI := torusFamilyAffineMulAction R hone hmul P ρ hequiv b hb hbmul
     IsCancelSMul Γ (AddAction.orbitRel.Quotient Λ (Y × E)))
 
-/-- The orbit map `X → X / Γ` of a free `C^n` affine action is a `C^n` local diffeomorphism, and
-`X / Γ` is a `C^n` manifold. -/
+/-- The orbit map $`X \to X / \Gamma` of a free $`C^n` affine action is a $`C^n` local
+diffeomorphism, and $`X / \Gamma` is a $`C^n` manifold. -/
 private theorem isLocalDiffeomorph_torusFamilyAffineQuotient_mk_and_isManifold :
     letI := periodAddAction P
     letI := torusFamilyChartedSpace (H := H) P (fun l ↦ (hP l).continuous) hinj
@@ -284,11 +291,11 @@ private theorem isLocalDiffeomorph_torusFamilyAffineQuotient_mk_and_isManifold :
     hbmul hR hbc
   exact ⟨isLocalDiffeomorph_quotientMk, inferInstance⟩
 
-/-- **The quotient by a free affine action is a manifold.** Let `Γ` act properly discontinuously
-on `Y`, and freely on the family of tori `X = (Y × E)/Λ` of a `C^n` family of full lattices by an
-affine cocycle with `C^n` linear-part evaluations and translation sections. Then the orbit space
-`X / Γ` is a `C^n` manifold for the quotient atlas. Over `ℂ` with holomorphic data and `n = ω`, it
-is a complex manifold. -/
+/-- *The quotient by a free affine action is a manifold.* Let {lean}`Γ` act properly discontinuously
+on {lean}`Y`, and freely on the family of tori $`X = (Y \times E)/\Lambda` of a $`C^n` family of
+full lattices by an affine cocycle with $`C^n` linear-part evaluations and translation sections.
+Then the orbit space $`X / \Gamma` is a $`C^n` manifold for the quotient atlas. Over $`\mathbb{C}`
+with holomorphic data and $`n = \omega`, it is a complex manifold. -/
 theorem isManifold_torusFamilyAffineQuotient :
     letI := periodAddAction P
     letI := torusFamilyChartedSpace (H := H) P (fun l ↦ (hP l).continuous) hinj
@@ -301,9 +308,10 @@ theorem isManifold_torusFamilyAffineQuotient :
   (isLocalDiffeomorph_torusFamilyAffineQuotient_mk_and_isManifold P hinj hP R ρ hequiv b hb hone
     hmul hbmul hR hbc hfree).2
 
-/-- **The orbit map of a free affine action is a local diffeomorphism.** Under the hypotheses of
-`TauCeti.isManifold_torusFamilyAffineQuotient`, the orbit map `X → X / Γ` is a `C^n` local
-diffeomorphism. Over `ℂ` with holomorphic data and `n = ω`, it is a local biholomorphism. -/
+/-- *The orbit map of a free affine action is a local diffeomorphism.* Under the hypotheses of
+{name}`TauCeti.isManifold_torusFamilyAffineQuotient`, the orbit map $`X \to X / \Gamma` is a $`C^n`
+local diffeomorphism. Over $`\mathbb{C}` with holomorphic data and $`n = \omega`, it is a local
+biholomorphism. -/
 theorem isLocalDiffeomorph_torusFamilyAffineQuotient_mk :
     letI := periodAddAction P
     letI := torusFamilyChartedSpace (H := H) P (fun l ↦ (hP l).continuous) hinj

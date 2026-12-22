@@ -14,37 +14,43 @@ import Mathlib.RingTheory.Polynomial.IsIntegral
 import Mathlib.RingTheory.Polynomial.ScaleRoots
 import TauCeti.Algebra.MonoidAlgebra.MapDomain
 import TauCeti.Algebra.MonoidAlgebra.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral elements of group algebras of torsion-free abelian groups
 
-Let `G` be a torsion-free abelian group (`[Module.IsTorsionFree ℤ G]`) and `φ : A →+* B` a ring
-homomorphism. An element of `B[G]` that is integral over `A[G]` has all its coefficients integral
-over `A`. For the polynomial ring this is `MvPolynomial.isIntegral_iff_isIntegral_coeff`; the
-Laurent ring `B[ℤ^K]` reduces to it after multiplication by a common monomial denominator, and the
-general torsion-free case reduces to the finitely generated—hence free—subgroup spanned by the
-exponents of the element and its monic equation.
+Let $`G` be a torsion-free abelian group ($`G` is {name}`Module.IsTorsionFree` over $`\mathbb{Z}`)
+and $`\varphi` from $`A` to $`B` a ring homomorphism. An element of $`B[G]` that is integral over
+$`A[G]` has all its coefficients integral over $`A`. For the polynomial ring this is
+{name}`MvPolynomial.isIntegral_iff_isIntegral_coeff`; the Laurent ring $`B[\mathbb{Z}^K]` reduces to
+it after multiplication by a common monomial denominator, and the general torsion-free case reduces
+to the finitely generated—hence free—subgroup spanned by the exponents of the element and its monic
+equation.
 
-Applied to the diagonal map `R[G] → (R[G])[G]`, `single g c ↦ single g (single g c)`, this shows
-that the integral closure of a monoid algebra in `R[G]` is graded: if `x ∈ R[G]` is integral over
-`R[M]` along `f : M →+ G`, then so is every term `single g (x.coeff g)` of `x`. This is the input
-to the computation of the integral closure of a semigroup algebra by the saturation of the
-semigroup.
+Applied to the diagonal map $`R[G] \to (R[G])[G]`,
+$`\operatorname{single}(g, c) \mapsto \operatorname{single}(g, \operatorname{single}(g, c))`, this
+shows that the integral closure of a monoid algebra in $`R[G]` is graded: if $`x \in R[G]` is
+integral over $`R[M]` along an additive monoid homomorphism $`f` from $`M` to $`G`, then so is every
+term $`\operatorname{single}(g, \operatorname{coeff}(x, g))` of $`x`. This is the input to the
+computation of the integral closure of a semigroup algebra by the saturation of the semigroup.
 
-Some torsion-freeness of `G` is needed: in `ℚ[ℤ/2]` the idempotent
-`(1 + single 1 1) / 2` is integral over `ℤ[ℤ/2]`, but its coefficients are not integral over `ℤ`.
+Some torsion-freeness of $`G` is needed: in $`\mathbb{Q}[\mathbb{Z}/2]` the idempotent
+$`(1 + \operatorname{single}(1, 1)) / 2` is integral over $`\mathbb{Z}[\mathbb{Z}/2]`, but its
+coefficients are not integral over $`\mathbb{Z}`.
 
 ## Main results
 
-* `RingHom.isIntegralElem_addMonoidAlgebra_coeff`: the coefficients of an element of `B[G]`
-  integral over `A[G]` are integral over `A`.
-* `AddMonoidHom.isIntegralElem_mapDomainRingHom_single_coeff`: the terms of an element of `R[G]`
-  integral over `R[M]` are integral over `R[M]`.
+* {forward}`RingHom.isIntegralElem_addMonoidAlgebra_coeff`: the coefficients of an element of
+  $`B[G]` integral over $`A[G]` are integral over $`A`.
+* {forward}`AddMonoidHom.isIntegralElem_mapDomainRingHom_single_coeff`: the terms of an element of
+  $`R[G]` integral over $`R[M]` are integral over $`R[M]`.
 
 ## References
 
-* N. Bourbaki, *Commutative Algebra*, Chapter V, §1, no. 8, integral closures of graded rings.
-* W. Bruns and J. Gubeladze, *Polytopes, Rings, and K-Theory*, Chapter 4, normality of affine
+* N. Bourbaki, _Commutative Algebra_, Chapter V, §1, no. 8, integral closures of graded rings.
+* W. Bruns and J. Gubeladze, _Polytopes, Rings, and K-Theory_, Chapter 4, normality of affine
   monoid algebras.
 -/
 
@@ -60,7 +66,8 @@ open TauCeti MvPolynomial
 
 variable {K : Type*}
 
-/-- The case of Laurent rings `B[ℤ^K]` of `RingHom.isIntegralElem_addMonoidAlgebra_coeff`. -/
+/-- The case of Laurent rings $`B[\mathbb{Z}^K]` of
+{forward}`RingHom.isIntegralElem_addMonoidAlgebra_coeff`. -/
 private theorem isIntegralElem_coeff_laurentRing (φ : A →+* B) {y : LaurentRing B K}
     (hy : (mapRingHom (K →₀ ℤ) φ).IsIntegralElem y) (m : K →₀ ℤ) :
     φ.IsIntegralElem (y.coeff m) := by
@@ -137,9 +144,9 @@ private theorem isIntegralElem_coeff_of_free [Module.Free ℤ G] (φ : A →+* B
   simpa [Finsupp.mapDomain_apply_of_injective e.injective] using
     isIntegralElem_coeff_laurentRing φ hy'.of_comp (e g)
 
-/-- **Coefficients of integral elements of group algebras.** For a torsion-free abelian group `G`
-and a ring homomorphism `φ : A →+* B`, the coefficients of an element of `B[G]` that is integral
-over `A[G]` are integral over `A`. -/
+/-- *Coefficients of integral elements of group algebras.* For a torsion-free abelian group
+{lean}`G` and a ring homomorphism {lean}`φ : A →+* B`, the coefficients of an element of $`B[G]`
+that is integral over $`A[G]` are integral over {lean}`A`. -/
 theorem RingHom.isIntegralElem_addMonoidAlgebra_coeff [Module.IsTorsionFree ℤ G] (φ : A →+* B)
     {y : AddMonoidAlgebra B G} (hy : (mapRingHom G φ).IsIntegralElem y) (g : G) :
     φ.IsIntegralElem (y.coeff g) := by
@@ -167,8 +174,9 @@ section Diagonal
 
 variable {R M : Type*} [CommRing R] [AddCommMonoid M]
 
-/-- The diagonal map `R[M] → (R[M])[G]` along `f : M →+ G`, sending `single m c` to
-`single (f m) (single m c)`: it records the degree `f m` of each term a second time. -/
+/-- The diagonal map $`R[M] \to (R[M])[G]` along {lean}`f : M →+ G`, sending
+$`\operatorname{single}(m, c)` to $`\operatorname{single}(f(m), \operatorname{single}(m, c))`: it
+records the degree $`f(m)` of each term a second time. -/
 private noncomputable def diagonal (f : M →+ G) :
     AddMonoidAlgebra R M →+* AddMonoidAlgebra (AddMonoidAlgebra R M) G :=
   (lift R (AddMonoidAlgebra (AddMonoidAlgebra R M) G) M
@@ -194,9 +202,9 @@ private theorem coeff_diagonal_id (x : AddMonoidAlgebra R G) (g : G) :
       simp
     · simp [coeff_single, hg]
 
-/-- **The integral closure of a monoid algebra in the algebra of a torsion-free abelian group is
-graded.** If `x ∈ R[G]` is integral over `R[M]` along `f : M →+ G`, then so is each of its terms
-`single g (x.coeff g)`. -/
+/-- *The integral closure of a monoid algebra in the algebra of a torsion-free abelian group is
+graded.* If $`x \in R[G]` is integral over $`R[M]` along {lean}`f : M →+ G`, then so is each of its
+terms {lean}`single g (x.coeff g)`. -/
 theorem AddMonoidHom.isIntegralElem_mapDomainRingHom_single_coeff [Module.IsTorsionFree ℤ G]
     (f : M →+ G) {x : AddMonoidAlgebra R G} (hx : (mapDomainRingHom R f).IsIntegralElem x)
     (g : G) :

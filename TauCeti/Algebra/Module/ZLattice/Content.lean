@@ -7,38 +7,45 @@ module
 
 public import Mathlib.RingTheory.Int.Basic
 public import TauCeti.Algebra.Module.ZLattice.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The content of a lattice
 
-The *content* `c_L` of a lattice `L` is the greatest common divisor of the half-norms `‖x‖² / 2`
-of the vectors `x ∈ L`. It governs the level of the Fricke partner `√N • L^∨` of an even lattice
-of level `N`, which is `N / gcd (N, c_L)`.
+The _content_ $`c_L` of a lattice $`L` is the greatest common divisor of the half-norms
+$`\|x\|^2 / 2` of the vectors $`x \in L`. It governs the level of the Fricke partner
+$`\sqrt{N} \cdot L^\vee` of an even lattice of level $`N`, which is $`N / \gcd (N, c_L)`.
 
-Like the level `ZLattice.level`, the content is defined directly on the real model, for every
-`ℤ`-submodule of a seminormed group, so it needs no integrality hypothesis to state: it is the
-nonnegative generator of the ideal of `ℤ` spanned by the half-norms of the vectors of even squared
-norm. For an even lattice every vector qualifies. The content is the half-norm counterpart of the
-norm ideal `TauCeti.IntegralLattice.normIdeal` of a rational lattice, the ideal spanned by the
-full norms.
+Like the level {name (scope := "TauCeti.Algebra.Module.ZLattice.Level")}`ZLattice.level`, the
+content is defined directly on the real model, for every $`\mathbb{Z}`-submodule of a seminormed
+group, so it needs no integrality hypothesis to state: it is the nonnegative generator of the ideal
+of $`\mathbb{Z}` spanned by the half-norms of the vectors of even squared norm. For an even lattice
+every vector qualifies. The content is the half-norm counterpart of the norm ideal
+{name (scope := "TauCeti.LinearAlgebra.IntegralLattice.Ideals")}`TauCeti.IntegralLattice.normIdeal`
+of a rational lattice, the ideal spanned by the full norms.
 
 ## Main definitions
 
-* `ZLattice.content L`: the nonnegative generator of the ideal of `ℤ` spanned by the half-norms
-  `‖x‖² / 2` of the vectors `x ∈ L` of even squared norm.
+* {forward}`ZLattice.content` of $`L`: the nonnegative generator of the ideal of $`\mathbb{Z}`
+  spanned by the half-norms $`\|x\|^2 / 2` of the vectors $`x \in L` of even squared norm.
 
 ## Main statements
 
-* `ZLattice.span_natCast_content`: the content generates the ideal spanned by the half-norms.
-* `ZLattice.dvd_content_iff`: `d` divides the content exactly when it divides every half-norm.
-* `ZLattice.dvd_mul_content`: if `n` divides `k` times every half-norm, it divides `k` times the
-  content.
-* `ZLattice.content_comap`: the content is invariant under linear isometry equivalences.
-* `ZLattice.content_span_two`: the lattice `2 ℤ ⊆ ℝ` has content `2`.
+* {forward}`ZLattice.span_natCast_content`: the content generates the ideal spanned by the
+  half-norms.
+* {forward}`ZLattice.dvd_content_iff`: $`d` divides the content exactly when it divides every
+  half-norm.
+* {forward}`ZLattice.dvd_mul_content`: if $`n` divides $`k` times every half-norm, it divides $`k`
+  times the content.
+* {forward}`ZLattice.content_comap`: the content is invariant under linear isometry equivalences.
+* {forward}`ZLattice.content_span_two`: the lattice $`2 \mathbb{Z} \subseteq \mathbb{R}` has content
+  $`2`.
 
 ## References
 
-* W. Ebeling, *Lattices and Codes*, 3rd ed., Springer, 2013, Chapter 3.
+* W. Ebeling, _Lattices and Codes_, 3rd ed., Springer, 2013, Chapter 3.
 -/
 
 public section
@@ -51,22 +58,22 @@ section Seminormed
 
 variable {E : Type*} [SeminormedAddCommGroup E]
 
-/-- The ideal of `ℤ` spanned by the half-norms `‖x‖² / 2` of the vectors `x ∈ L` of even squared
-norm. Its nonnegative generator is the content. -/
+/-- The ideal of $`\mathbb{Z}` spanned by the half-norms $`\|x\|^2 / 2` of the vectors $`x \in L` of
+even squared norm. Its nonnegative generator is the content. -/
 private def halfNormIdeal (L : Submodule ℤ E) : Ideal ℤ :=
   Ideal.span {m : ℤ | ∃ x ∈ L, ‖x‖ ^ 2 = 2 * m}
 
-/-- The **content** of a lattice `L`: the nonnegative generator of the ideal of `ℤ` spanned by the
-half-norms `‖x‖² / 2` of the vectors `x ∈ L` whose squared norm is an even integer. For an even
-lattice every vector qualifies, and the content is the greatest common divisor of all half-norms
-of `L` (`dvd_content_iff`). -/
+/-- The *content* of a lattice {lean}`L`: the nonnegative generator of the ideal of $`\mathbb{Z}`
+spanned by the half-norms $`\|x\|^2 / 2` of the vectors $`x \in L` whose squared norm is an even
+integer. For an even lattice every vector qualifies, and the content is the greatest common divisor
+of all half-norms of {lean}`L` ({forward}`dvd_content_iff`). -/
 noncomputable def content (L : Submodule ℤ E) : ℕ :=
   (Submodule.IsPrincipal.generator (halfNormIdeal L)).natAbs
 
 variable {L : Submodule ℤ E}
 
-/-- The content of `L` generates the ideal of `ℤ` spanned by the half-norms `‖x‖² / 2` of the
-vectors `x ∈ L` of even squared norm. -/
+/-- The content of {lean}`L` generates the ideal of $`\mathbb{Z}` spanned by the half-norms
+$`\|x\|^2 / 2` of the vectors $`x \in L` of even squared norm. -/
 theorem span_natCast_content :
     Ideal.span {(content L : ℤ)} = Ideal.span {m : ℤ | ∃ x ∈ L, ‖x‖ ^ 2 = 2 * m} := by
   rw [content, Int.span_natAbs]
@@ -77,8 +84,8 @@ theorem natCast_content_mem_span :
     (content L : ℤ) ∈ Ideal.span {m : ℤ | ∃ x ∈ L, ‖x‖ ^ 2 = 2 * m} :=
   span_natCast_content (L := L) ▸ Ideal.mem_span_singleton_self _
 
-/-- `d` divides the content of `L` exactly when `d` divides every half-norm `‖x‖² / 2` of a vector
-`x ∈ L` of even squared norm. -/
+/-- {lean}`d` divides the content of {lean}`L` exactly when {lean}`d` divides every half-norm
+$`\|x\|^2 / 2` of a vector $`x \in L` of even squared norm. -/
 theorem dvd_content_iff {d : ℤ} :
     d ∣ content L ↔ ∀ x ∈ L, ∀ m : ℤ, ‖x‖ ^ 2 = 2 * m → d ∣ m := by
   rw [← Ideal.span_singleton_le_span_singleton, span_natCast_content, Ideal.span_le]
@@ -86,13 +93,13 @@ theorem dvd_content_iff {d : ℤ} :
   · exact Ideal.mem_span_singleton.mp (h ⟨x, hx, hm⟩)
   · exact Ideal.mem_span_singleton.mpr (h x hx m hm)
 
-/-- The content of `L` divides every half-norm `‖x‖² / 2` of a vector `x ∈ L` of even squared
-norm. -/
+/-- The content of {lean}`L` divides every half-norm $`\|x\|^2 / 2` of a vector $`x \in L` of even
+squared norm. -/
 theorem content_dvd {x : E} (hx : x ∈ L) {m : ℤ} (hm : ‖x‖ ^ 2 = 2 * m) : (content L : ℤ) ∣ m :=
   dvd_content_iff.mp dvd_rfl x hx m hm
 
-/-- If `n` divides `k` times every half-norm `‖x‖² / 2` of a vector `x ∈ L` of even squared norm,
-then it divides `k` times the content. -/
+/-- If {lean}`n` divides {lean}`k` times every half-norm $`\|x\|^2 / 2` of a vector $`x \in L` of
+even squared norm, then it divides {lean}`k` times the content. -/
 theorem dvd_mul_content {n k : ℤ} (h : ∀ x ∈ L, ∀ m : ℤ, ‖x‖ ^ 2 = 2 * m → n ∣ k * m) :
     n ∣ k * content L := by
   refine Submodule.span_induction (p := fun z _ ↦ n ∣ k * z) ?_ ?_ ?_ ?_
@@ -128,7 +135,8 @@ end Normed
 
 /-! ### An example -/
 
-/-- The lattice `2 ℤ ⊆ ℝ` has content `2`: its half-norms are the integers `2 k²`. -/
+/-- The lattice $`2 \mathbb{Z} \subseteq \mathbb{R}` has content $`2`: its half-norms are the
+integers $`2 k^2`. -/
 theorem content_span_two : content (span ℤ {2} : Submodule ℤ ℝ) = 2 := by
   refine Nat.dvd_antisymm (Int.natCast_dvd_natCast.mp ?_) (Int.natCast_dvd_natCast.mp ?_)
   · exact content_dvd (x := 2) (mem_span_singleton_self _) (by norm_num)

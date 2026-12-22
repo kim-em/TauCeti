@@ -12,15 +12,17 @@ public import TauCeti.Algebra.MonoidAlgebra.SubgroupCharSum.Mul
 import Mathlib.Tactic.Abel
 import TauCeti.GroupTheory.Index.Basic
 
+set_option doc.verso true
+
 /-!
 # Differences of subgroup averages
 
-Write `e_H` for the normalized average of a finite subgroup `H`. For `H ≤ K`, both products
-of `e_H` and `e_K` equal `e_K`, so `e_H - e_K` and its complement are idempotents. The
-group algebra involution fixes these elements. Multiplication by the order of `K` clears
+Write $`e_H` for the normalized average of a finite subgroup $`H`. For $`H \le K`, both products
+of $`e_H` and $`e_K` equal $`e_K`, so $`e_H - e_K` and its complement are idempotents. The
+group algebra involution fixes these elements. Multiplication by the order of $`K` clears
 the denominators of the complementary idempotent when this order is invertible.
 
-Taking `K` to be the affine group of a finite field and `H` the stabilizer of zero gives
+Taking $`K` to be the affine group of a finite field and $`H` the stabilizer of zero gives
 the integral operator used in the reduced Prym construction of Lawrence and Venkatesh,
 §7.2. The ambient group need not be finite.
 -/
@@ -55,7 +57,7 @@ theorem isIdempotentElem_groupAlgebraSubgroupAverage_sub (R : Type*) [CommRing R
     (isIdempotentElem_groupAlgebraSubgroupAverage R H)
     (groupAlgebraSubgroupAverage_mul_of_le R h) (mul_groupAlgebraSubgroupAverage_of_le R h)
 
-/-- The integral operator `|K| - [K : H] ∑ h + ∑ k`. For `H ≤ K` this clears the
+/-- The integral operator $`|K| - [K : H] \sum h + \sum k`. For $`H \le K` this clears the
 denominators of the complement of the difference of the two averages. -/
 noncomputable def integralSubgroupAverageComplement (H K : Subgroup G) [Fintype H] [Fintype K] :
     ℤ[G] :=

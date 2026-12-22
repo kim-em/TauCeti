@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.MonoidAlgebra.Degree
 public import Mathlib.Algebra.MonoidAlgebra.MapDomain
 
+set_option doc.verso true
+
 /-!
 # Leading coefficients and coefficient maps
 

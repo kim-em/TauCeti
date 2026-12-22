@@ -7,19 +7,26 @@ module
 
 public import Mathlib.LinearAlgebra.TensorProduct.Graded.External
 public import TauCeti.Algebra.Module.GradedModule.TensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Koszul symmetry of internally graded tensor products
 
-`TauCeti.InternalGrading.koszulComm` swaps the factors of an internally graded tensor product
-with the Koszul sign. It is the transport of Mathlib's `TensorProduct.gradedComm` through
-`DirectSum.decomposeLinearEquiv` on both factors.
-The construction and its pure-tensor formula `koszulComm_tmul` are the module analogues of
-Mathlib's `GradedTensorProduct.comm` and `GradedTensorProduct.comm_coe_tmul_coe` in
-`Mathlib.LinearAlgebra.TensorProduct.Graded.Internal`, using the same transport.
-The swap preserves total degree, cancels with the reverse swap by `koszulComm_koszulComm`,
-and is natural for degree-zero linear maps. These are the Koszul signs used in Keller's
-*Introduction to A-infinity algebras and modules*, Section 3.1.
+{forward}`TauCeti.InternalGrading.koszulComm` swaps the factors of an internally graded tensor
+product with the Koszul sign. It is the transport of Mathlib's {name}`TensorProduct.gradedComm`
+through {name}`DirectSum.decomposeLinearEquiv` on both factors. The construction and its pure-tensor
+formula {forward (full := TauCeti.InternalGrading.koszulComm_tmul)}`koszulComm_tmul` are the module
+analogues of Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.TensorProduct.Graded.Internal")}`GradedTensorProduct.comm`
+and
+{name (scope := "Mathlib.LinearAlgebra.TensorProduct.Graded.Internal")}`GradedTensorProduct.comm_coe_tmul_coe`
+in {module -checked}`Mathlib.LinearAlgebra.TensorProduct.Graded.Internal`, using the same transport.
+The swap preserves total degree, cancels with the reverse swap by
+{forward (full := TauCeti.InternalGrading.koszulComm_koszulComm)}`koszulComm_koszulComm`, and is
+natural for degree-zero linear maps. These are the Koszul signs used in Keller's _Introduction to
+A-infinity algebras and modules_, Section 3.1.
 -/
 
 public section
@@ -32,7 +39,7 @@ variable {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M]
   [AddCommGroup N] [Module R N]
 
 /-- The Koszul swap on internally graded tensor products. It exchanges homogeneous factors of
-degrees `p` and `q` with sign `(-1) ^ (p * q)`. -/
+degrees $`p` and $`q` with sign $`(-1)^{p \cdot q}`. -/
 noncomputable def koszulComm (G : InternalGrading R M ℤ) (H : InternalGrading R N ℤ) :
     M ⊗[R] N ≃ₗ[R] N ⊗[R] M :=
   TensorProduct.congr (DirectSum.decomposeLinearEquiv G.piece)

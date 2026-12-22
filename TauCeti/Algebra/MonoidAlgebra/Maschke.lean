@@ -11,36 +11,40 @@ public import Mathlib.RepresentationTheory.Maschke
 public import Mathlib.RingTheory.Flat.Basic
 import Mathlib.LinearAlgebra.TensorProduct.Prod
 import TauCeti.LinearAlgebra.TensorProduct.ScalarExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exact sequences of group-algebra modules split after a flat division-ring extension
 
-Let `R` be a commutative ring, `Q` a division ring that is a flat `R`-algebra, and `G` a finite
-group whose order is nonzero in `Q`. A short exact sequence `0 → M → N → P → 0` of
-`R[G]`-modules need not split, but it does after tensoring with `Q`: this is Maschke's theorem
-over `Q`. This file proves it in the form used for integral representations, where the
-rationalizations are written `M ⊗[R] Q` and remain modules over `R[G]` rather than over `Q[G]`.
-The main example is a domain `R` with field of fractions `Q`, where the order of `G` is nonzero
-in `Q` as soon as it is nonzero in `R`.
+Let $`R` be a commutative ring, $`Q` a division ring that is a flat $`R`-algebra, and $`G` a finite
+group whose order is nonzero in $`Q`. A short exact sequence $`0 \to M \to N \to P \to 0` of
+$`R[G]`-modules need not split, but it does after tensoring with $`Q`: this is Maschke's theorem
+over $`Q`. This file proves it in the form used for integral representations, where the
+rationalizations are written $`M \otimes_{R} Q` and remain modules over $`R[G]` rather than over
+$`Q[G]`. The main example is a domain $`R` with field of fractions $`Q`, where the order of $`G` is
+nonzero in $`Q` as soon as it is nonzero in $`R`.
 
-No finiteness or projectivity is needed. Since `Q` is flat over `R`, the sequence stays exact
-after tensoring with `Q`, and `P ⊗[R] Q` is a free `Q`-module, so `N ⊗ Q → P ⊗ Q` has an
-`R`-linear section `s`. Averaged over `G`, `t = ∑_g g⁻¹ s g` is `R[G]`-linear and satisfies
-`g ∘ t = #G`. As `#G` is invertible on `P ⊗[R] Q`, the map `(m, x) ↦ f m + t x` from
-`(M ⊗ Q) × (P ⊗ Q)` to `N ⊗ Q` is then an `R[G]`-linear bijection.
+No finiteness or projectivity is needed. Since $`Q` is flat over $`R`, the sequence stays exact
+after tensoring with $`Q`, and $`P \otimes_{R} Q` is a free $`Q`-module, so
+$`N \otimes Q \to P \otimes Q` has an $`R`-linear section $`s`. Averaged over $`G`,
+$`t = \sum_g g^{-1} s g` is $`R[G]`-linear and satisfies $`g \circ t = \#G`. As $`\#G` is invertible
+on $`P \otimes_{R} Q`, the map $`(m, x) \mapsto f m + t x` from
+$`(M \otimes Q) \times (P \otimes Q)` to $`N \otimes Q` is then an $`R[G]`-linear bijection.
 
-For `R = ℤ_p` and `Q = ℚ_p` this computes the rational representation of an extension of
-`ℤ_p[G]`-lattices from those of its two ends.
+For $`R = \mathbb{Z}_p` and $`Q = \mathbb{Q}_p` this computes the rational representation of an
+extension of $`\mathbb{Z}_p[G]`-lattices from those of its two ends.
 
 ## Main results
 
-* `TauCeti.MonoidAlgebra.nonempty_tensor_linearEquiv_prod_of_exact`: for an exact sequence
-  `0 → M → N → P → 0` of `R[G]`-modules, the scalar extension `N ⊗[R] Q` is `R[G]`-linearly
-  isomorphic to `(M × P) ⊗[R] Q`.
+* {forward}`TauCeti.MonoidAlgebra.nonempty_tensor_linearEquiv_prod_of_exact`: for an exact sequence
+  $`0 \to M \to N \to P \to 0` of $`R[G]`-modules, the scalar extension $`N \otimes_{R} Q` is
+  $`R[G]`-linearly isomorphic to $`(M \times P) \otimes_{R} Q`.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Springer GTM 42 (1977), §1.3 and §15.
+* J.-P. Serre, _Linear Representations of Finite Groups_, Springer GTM 42 (1977), §1.3 and §15.
 -/
 
 public section
@@ -58,10 +62,11 @@ variable {R : Type*} [CommRing R] (Q : Type*) [DivisionRing Q] [Algebra R Q]
   [AddCommGroup P] [Module R P] [Module (MonoidAlgebra R G) P]
   [IsScalarTower R (MonoidAlgebra R G) P]
 
-/-- **Short exact sequences of group-algebra modules split after a flat division-ring
-extension.** Let `Q` be a division ring that is a flat `R`-algebra and `G` a finite group whose
-order is nonzero in `Q`. For an exact sequence `0 → M → N → P → 0` of `R[G]`-modules, the scalar
-extension `N ⊗[R] Q` is `R[G]`-linearly isomorphic to `(M × P) ⊗[R] Q`. -/
+/-- *Short exact sequences of group-algebra modules split after a flat division-ring extension.* Let
+{lean}`Q` be a division ring that is a flat {lean}`R`-algebra and {lean}`G` a finite group whose
+order is nonzero in {lean}`Q`. For an exact sequence $`0 \to M \to N \to P \to 0` of
+$`R[G]`-modules, the scalar extension $`N \otimes_{R} Q` is $`R[G]`-linearly isomorphic to
+$`(M \times P) \otimes_{R} Q`. -/
 theorem nonempty_tensor_linearEquiv_prod_of_exact [NeZero (Nat.card G : Q)]
     {f : M →ₗ[MonoidAlgebra R G] N} {g : N →ₗ[MonoidAlgebra R G] P}
     (hfg : Function.Exact f g) (hf : Function.Injective f) (hg : Function.Surjective g) :

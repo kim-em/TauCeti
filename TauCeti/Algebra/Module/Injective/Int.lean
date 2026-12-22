@@ -8,26 +8,30 @@ module
 public import Mathlib.Algebra.Module.Injective
 public import Mathlib.Algebra.Module.Projective
 import TauCeti.Algebra.Module.Injective.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective and injective abelian groups
 
-An abelian group that is both projective and injective as a `ℤ`-module is zero
-(`Module.subsingleton_of_projective_of_injective_int`). An injective abelian group is divisible,
-while a nonzero projective one has a nonzero linear form to `ℤ`, whose value on a nonzero element
-cannot be divisible by every positive integer. So `ℤ` has dominant dimension zero.
+An abelian group that is both projective and injective as a $`\mathbb{Z}`-module is zero
+({forward}`Module.subsingleton_of_projective_of_injective_int`). An injective abelian group is
+divisible, while a nonzero projective one has a nonzero linear form to $`\mathbb{Z}`, whose value on
+a nonzero element cannot be divisible by every positive integer. So $`\mathbb{Z}` has dominant
+dimension zero.
 
 ## Main results
 
-* `Module.subsingleton_of_projective_of_injective_int`: a projective and injective `ℤ`-module is
-  zero.
+* {forward}`Module.subsingleton_of_projective_of_injective_int`: a projective and injective
+  $`\mathbb{Z}`-module is zero.
 -/
 
 public section
 
 namespace Module
 
-/-- **A projective and injective `ℤ`-module is zero.** -/
+/-- *A projective and injective $`\mathbb{Z}`-module is zero.* -/
 theorem subsingleton_of_projective_of_injective_int (I : Type*) [AddCommGroup I] [Module ℤ I]
     [Module.Projective ℤ I] [Module.Injective ℤ I] : Subsingleton I := by
   refine ⟨fun x y ↦ sub_eq_zero.1 ?_⟩

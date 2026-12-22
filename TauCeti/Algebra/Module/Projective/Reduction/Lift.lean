@@ -25,54 +25,59 @@ import TauCeti.RingTheory.Ideal.Operations
 import TauCeti.RingTheory.Jacobson.Basic
 import TauCeti.RingTheory.Jacobson.Finite
 import TauCeti.RingTheory.Noetherian.LinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting projective modules along a reduction
 
-Let `π : A →+* B` be a surjective ring homomorphism. A **reduction** of an `A`-module `P` is a
-`B`-module `Y` with a surjection `f : P → Y`, semilinear along `π`, whose kernel is `ker π • P`; in
-other words `Y ≅ P ⧸ ker π • P` with its `B`-module structure. The main case is the reduction
-`O[G] → k[G]` of a group algebra over a complete discrete valuation ring with residue field `k`
-(`TauCeti/RepresentationTheory/GroupAlgebra/ProjectiveLift.lean`).
+Let $`\pi` from $`A` to $`B` be a surjective ring homomorphism. A *reduction* of an $`A`-module $`P`
+is a $`B`-module $`Y` with a surjection $`f : P \to Y`, semilinear along $`\pi`, whose kernel is
+$`\ker \pi \cdot P`; in other words $`Y \cong P / \ker \pi \cdot P` with its $`B`-module structure.
+The main case is the reduction $`O[G] \to k[G]` of a group algebra over a complete discrete
+valuation ring with residue field $`k`
+({module -checked}`TauCeti.RepresentationTheory.GroupAlgebra.ProjectiveLift`).
 
-This file proves that finitely generated projective `A`-modules and their reductions correspond:
+This file proves that finitely generated projective $`A`-modules and their reductions correspond:
 
-* the reduction of a projective `A`-module is a projective `B`-module
-  (`TauCeti.projective_of_reduction`; finiteness is Mathlib's `Module.Finite.of_surjective`);
-* two finitely generated (more generally, coatomic) projective `A`-modules with the same
-  reduction are isomorphic when `ker π` lies in the Jacobson radical of `A`
-  (`TauCeti.nonempty_linearEquiv_of_reduction`).
+* the reduction of a projective $`A`-module is a projective $`B`-module
+  ({forward}`TauCeti.projective_of_reduction`; finiteness is Mathlib's
+  {name}`Module.Finite.of_surjective`);
+* two finitely generated (more generally, coatomic) projective $`A`-modules with the same
+  reduction are isomorphic when $`\ker \pi` lies in the Jacobson radical of $`A`
+  ({forward}`TauCeti.nonempty_linearEquiv_of_reduction`).
 
-When moreover `A` is an algebra over a Noetherian ring `O`, finite as an `O`-module, `O` is
-complete with respect to a principal ideal `(ϖ)` and `ker π = ϖ A`, then `ϖ A` lies in the Jacobson
-radical of `A` (`TauCeti.span_algebraMap_le_jacobson` in `TauCeti/RingTheory/Jacobson/Finite.lean`),
-and:
+When moreover $`A` is an algebra over a Noetherian ring $`O`, finite as an $`O`-module, $`O` is
+complete with respect to a principal ideal $`(\varpi)` and $`\ker \pi = \varpi A`, then $`\varpi A`
+lies in the Jacobson radical of $`A` ({name}`TauCeti.span_algebraMap_le_jacobson` in
+{module}`TauCeti.RingTheory.Jacobson.Finite`), and:
 
-* every finitely generated projective `B`-module is the reduction of a finitely generated
-  projective `A`-module (`TauCeti.exists_projective_reduction_of_projective`);
-* a finitely generated projective `A`-module is indecomposable exactly when its reduction is
-  (`TauCeti.isIndecomposableModule_iff_of_reduction`), and, when `B` is semiprimary, exactly when
-  the top of its reduction is simple
-  (`TauCeti.isIndecomposableModule_iff_isSimpleModule_quotient_jacobson_smul_top_of_reduction`).
+* every finitely generated projective $`B`-module is the reduction of a finitely generated
+  projective $`A`-module ({forward}`TauCeti.exists_projective_reduction_of_projective`);
+* a finitely generated projective $`A`-module is indecomposable exactly when its reduction is
+  ({forward}`TauCeti.isIndecomposableModule_iff_of_reduction`), and, when $`B` is semiprimary,
+  exactly when the top of its reduction is simple
+  ({forward}`TauCeti.isIndecomposableModule_iff_isSimpleModule_quotient_jacobson_smul_top_of_reduction`).
 
-Indecomposability is transported by idempotent endomorphisms: an idempotent endomorphism of `P`
+Indecomposability is transported by idempotent endomorphisms: an idempotent endomorphism of $`P`
 descends to the reduction, and with the kernel of reduction in the radical it vanishes exactly when
-its reduction does; conversely an idempotent endomorphism of the reduction `Y ≃ P ⧸ ϖ P` lifts to
-an idempotent endomorphism of `P` because `End_A(P)` is `ϖ`-adically complete
-(`TauCeti.exists_isIdempotentElem_endMapQ_eq`).
+its reduction does; conversely an idempotent endomorphism of the reduction $`Y \simeq P / \varpi P`
+lifts to an idempotent endomorphism of $`P` because $`\operatorname{End}_A(P)` is $`\varpi`-adically
+complete ({name}`TauCeti.exists_isIdempotentElem_endMapQ_eq`).
 
 ## Main results
 
-* `TauCeti.projective_of_reduction`: the reduction of a projective module is projective.
-* `TauCeti.nonempty_linearEquiv_of_reduction`: lifts are unique up to isomorphism.
-* `TauCeti.isIndecomposableModule_iff_of_reduction`: a finitely generated projective `A`-module is
-  indecomposable exactly when its reduction is.
-* `TauCeti.exists_projective_reduction_of_projective`: projective `B`-modules lift.
+* {forward}`TauCeti.projective_of_reduction`: the reduction of a projective module is projective.
+* {forward}`TauCeti.nonempty_linearEquiv_of_reduction`: lifts are unique up to isomorphism.
+* {forward}`TauCeti.isIndecomposableModule_iff_of_reduction`: a finitely generated projective
+  $`A`-module is indecomposable exactly when its reduction is.
+* {forward}`TauCeti.exists_projective_reduction_of_projective`: projective $`B`-modules lift.
 
 ## References
 
-* P. Webb, *A Course in Finite Group Representation Theory*, Propositions 9.4.3 and 9.4.5.
-* C. W. Curtis, I. Reiner, *Methods of Representation Theory, Vol. I*, §6.
+* P. Webb, _A Course in Finite Group Representation Theory_, Propositions 9.4.3 and 9.4.5.
+* C. W. Curtis, I. Reiner, _Methods of Representation Theory, Vol. I_, §6.
 -/
 
 public section
@@ -88,9 +93,9 @@ variable (hπ : Function.Surjective π) {f : P →ₛₗ[π] Y} (hf : Function.S
   (hfker : ∀ x, f x = 0 ↔ x ∈ RingHom.ker π • (⊤ : Submodule A P))
 
 include hπ hf hfker in
-/-- The descent of a semilinear map `h : P → M` to a `B`-linear map `Y → M` along a reduction
-`f : P → Y`: Mathlib's `LinearMap.liftOfSurjective` for `f` and `h` regarded as `A`-linear maps,
-which is `B`-linear because `π` is surjective. -/
+/-- The descent of a semilinear map $`h : P \to M` to a {lean}`B`-linear map $`Y \to M` along a
+reduction $`f : P \to Y`: Mathlib's {name}`LinearMap.liftOfSurjective` for {lean}`f` and {lean}`h`
+regarded as {lean}`A`-linear maps, which is {lean}`B`-linear because {lean}`π` is surjective. -/
 private noncomputable def descend {M : Type*} [AddCommGroup M] [Module B M] (h : P →ₛₗ[π] M) :
     Y →ₗ[B] M :=
   letI : Module A Y := Module.compHom Y π
@@ -115,8 +120,8 @@ private theorem descend_apply {M : Type*} [AddCommGroup M] [Module B M] (h : P �
     (g := h.toLinearMapOfCompHom fun _ _ ↦ rfl) (m := x) _ _
 
 include hf hfker in
-/-- A reduction `f : P → Y` induces a linear equivalence `P ⧸ ker π • P ≃ Y`, when `Y` is regarded
-as an `A`-module through `π`. -/
+/-- A reduction $`f : P \to Y` induces a linear equivalence $`P / \ker \pi \cdot P \simeq Y`, when
+{lean}`Y` is regarded as an {lean}`A`-module through {lean}`π`. -/
 private noncomputable def quotientEquiv [Module A Y] (hY : ∀ (a : A) (y : Y), a • y = π a • y) :
     (P ⧸ RingHom.ker π • (⊤ : Submodule A P)) ≃ₗ[A] Y :=
   (Submodule.quotEquivOfEq _ _ (Submodule.ext fun x ↦ by
@@ -130,9 +135,10 @@ private theorem quotientEquiv_mk [Module A Y] (hY : ∀ (a : A) (y : Y), a • y
   simp [quotientEquiv]
 
 include hπ hf hfker in
-/-- **The reduction of a projective module is projective.** If `P` is a projective `A`-module and
-`f : P → Y` is a reduction of `P`, then `Y` is a projective `B`-module. This is
-`RingHom.projective_quotient_smul_top` for `I = ker π`, transported along `P ⧸ ker π • P ≃ Y`. -/
+/-- *The reduction of a projective module is projective.* If {lean}`P` is a projective
+{lean}`A`-module and $`f : P \to Y` is a reduction of {lean}`P`, then {lean}`Y` is a projective
+{lean}`B`-module. This is {name}`RingHom.projective_quotient_smul_top` for $`I = \ker \pi`,
+transported along $`P / \ker \pi \cdot P \simeq Y`. -/
 theorem projective_of_reduction [Module.Projective A P] : Module.Projective B Y := by
   let _ : Module A Y := Module.compHom Y π
   let e := quotientEquiv hf hfker fun _ _ ↦ rfl
@@ -147,10 +153,10 @@ theorem projective_of_reduction [Module.Projective A P] : Module.Projective B Y 
   exact .of_equiv (e.toAddEquiv.linearEquiv B)
 
 include hf hfker in
-/-- **Projective lifts are unique.** Two projective `A`-modules with coatomic submodule lattices
-(for instance finitely generated ones) and the same reduction `Y` are isomorphic, when the kernel
-of `π` lies in the Jacobson radical of `A`, for instance when it is `ϖ A`
-(`TauCeti.span_algebraMap_le_jacobson`). -/
+/-- *Projective lifts are unique.* Two projective {lean}`A`-modules with coatomic submodule lattices
+(for instance finitely generated ones) and the same reduction {lean}`Y` are isomorphic, when the
+kernel of {lean}`π` lies in the Jacobson radical of {lean}`A`, for instance when it is $`\varpi A`
+({name}`TauCeti.span_algebraMap_le_jacobson`). -/
 theorem nonempty_linearEquiv_of_reduction (hJ : RingHom.ker π ≤ Ring.jacobson A)
     [IsCoatomic (Submodule A P)] [Module.Projective A P] {Q : Type*} [AddCommGroup Q]
     [Module A Q] [IsCoatomic (Submodule A Q)] [Module.Projective A Q]
@@ -166,8 +172,8 @@ variable {O : Type*} [CommRing O] [IsNoetherianRing O] (ϖ : O) [IsAdicComplete 
   [Algebra O A] [Module.Finite O A]
 
 include hf hfker in
-/-- An idempotent endomorphism of a reduction `Y` of a finitely generated projective `A`-module `P`
-is the reduction of an idempotent endomorphism of `P`. -/
+/-- An idempotent endomorphism of a reduction {lean}`Y` of a finitely generated projective
+{lean}`A`-module {lean}`P` is the reduction of an idempotent endomorphism of {lean}`P`. -/
 private theorem exists_isIdempotentElem_map_eq [Module.Finite A P] [Module.Projective A P]
     (hker : RingHom.ker π = Ideal.span {algebraMap O A ϖ}) {q : Module.End B Y}
     (hq : IsIdempotentElem q) :
@@ -194,10 +200,10 @@ private theorem exists_isIdempotentElem_map_eq [Module.Finite A P] [Module.Proje
   simp [LinearEquiv.conjRingEquiv_apply_apply, hE, qA]
 
 include hπ hf hfker in
-/-- **Indecomposability is detected by reduction.** A finitely generated projective `A`-module `P`
-is indecomposable exactly when its reduction `Y` is an indecomposable `B`-module. For
-`A = O[G]` and `B = k[G]`, the reduction of a projective indecomposable `O[G]`-module is a
-projective indecomposable `k[G]`-module. -/
+/-- *Indecomposability is detected by reduction.* A finitely generated projective {lean}`A`-module
+{lean}`P` is indecomposable exactly when its reduction {lean}`Y` is an indecomposable
+{lean}`B`-module. For $`A = O[G]` and $`B = k[G]`, the reduction of a projective indecomposable
+$`O[G]`-module is a projective indecomposable $`k[G]`-module. -/
 theorem isIndecomposableModule_iff_of_reduction [Module.Finite A P] [Module.Projective A P]
     (hker : RingHom.ker π = Ideal.span {algebraMap O A ϖ}) :
     IsIndecomposableModule A P ↔ IsIndecomposableModule B Y := by
@@ -234,9 +240,10 @@ theorem isIndecomposableModule_iff_of_reduction [Module.Finite A P] [Module.Proj
         sub_self]
 
 include hπ hf hfker in
-/-- **Projective indecomposable modules and simple modules.** When `B` is semiprimary, for
-instance `B = k[G]` for a field `k` and a finite group `G`, a finitely generated projective
-`A`-module is indecomposable exactly when the top `Y ⧸ J(B) Y` of its reduction `Y` is simple. -/
+/-- *Projective indecomposable modules and simple modules.* When {lean}`B` is semiprimary, for
+instance $`B = k[G]` for a field $`k` and a finite group $`G`, a finitely generated projective
+{lean}`A`-module is indecomposable exactly when the top $`Y / J(B) Y` of its reduction {lean}`Y` is
+simple. -/
 theorem isIndecomposableModule_iff_isSimpleModule_quotient_jacobson_smul_top_of_reduction
     [IsSemiprimaryRing B]
     [Module.Finite A P] [Module.Projective A P]
@@ -248,13 +255,13 @@ theorem isIndecomposableModule_iff_isSimpleModule_quotient_jacobson_smul_top_of_
     isIndecomposableModule_iff_isSimpleModule_quotient_jacobson_smul_top]
 
 include hπ in
-/-- **Projective `B`-modules lift.** For a surjection `π : A →+* B` with kernel `ϖ A`, every
-finitely generated projective `B`-module `Y` is the reduction of a finitely generated projective
-`A`-module `X`, realised as a submodule of some `Aⁿ`: there is a surjection `X → Y`, semilinear
-along `π`, with kernel `ϖ X`. For `A = O[G]` and `B = k[G]`, every projective indecomposable
-`k[G]`-module is the reduction of a projective indecomposable `O[G]`-module, by
-`TauCeti.isIndecomposableModule_iff_of_reduction`, unique up to isomorphism by
-`TauCeti.nonempty_linearEquiv_of_reduction`. -/
+/-- *Projective {lean}`B`-modules lift.* For a surjection {lean}`π : A →+* B` with kernel
+$`\varpi A`, every finitely generated projective {lean}`B`-module {lean}`Y` is the reduction of a
+finitely generated projective {lean}`A`-module $`X`, realised as a submodule of some $`A^n`: there
+is a surjection $`X \to Y`, semilinear along {lean}`π`, with kernel $`\varpi X`. For $`A = O[G]` and
+$`B = k[G]`, every projective indecomposable $`k[G]`-module is the reduction of a projective
+indecomposable $`O[G]`-module, by {name}`TauCeti.isIndecomposableModule_iff_of_reduction`, unique up
+to isomorphism by {name}`TauCeti.nonempty_linearEquiv_of_reduction`. -/
 theorem exists_projective_reduction_of_projective
     (hker : RingHom.ker π = Ideal.span {algebraMap O A ϖ}) [Module.Finite B Y]
     [Module.Projective B Y] :

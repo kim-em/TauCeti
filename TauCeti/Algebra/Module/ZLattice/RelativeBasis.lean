@@ -10,13 +10,15 @@ public import TauCeti.Analysis.InnerProductSpace.Projection.Interval
 public import TauCeti.LinearAlgebra.Matrix.Minor
 import TauCeti.Analysis.InnerProductSpace.Gram.Projection
 
+set_option doc.verso true
+
 /-!
 # Covolumes of relative bases
 
-Given a real basis and finite sets of indices `I ⊆ J`, project the new vectors orthogonally
-off the span of `I`. The square of the covolume of their integer span is a principal minor
-of the Gram matrix of the projected family. Equivalently, it is the ratio of the original
-Gram minors on `J` and `I`. In particular, the covolumes multiply along a flag `I ⊆ M ⊆ J`.
+Given a real basis and finite sets of indices $`I \subseteq J`, project the new vectors orthogonally
+off the span of $`I`. The square of the covolume of their integer span is a principal minor of the
+Gram matrix of the projected family. Equivalently, it is the ratio of the original Gram minors on
+$`J` and $`I`. In particular, the covolumes multiply along a flag $`I \subseteq M \subseteq J`.
 -/
 
 public section

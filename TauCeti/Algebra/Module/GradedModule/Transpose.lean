@@ -8,44 +8,50 @@ module
 public import TauCeti.Algebra.Module.GradedModule.Dual.Pairing
 public import TauCeti.Algebra.Module.GradedModule.Finsupp
 import TauCeti.LinearAlgebra.Finsupp.LSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded homology of complexes with transposed matrices
 
-Let `I` be a finite set of generators graded by `g : I → ι`, and let `d` be an endomorphism of the
-free module `I →₀ K` over a field `K` which is homogeneous of degree `r` for the grading
-`TauCeti.InternalGrading.finsupp K g`. Let `d'` be an endomorphism of `I' →₀ K` whose matrix is the
-transpose of that of `d`, after relabelling the generators along an equivalence `e : I' ≃ I`: the
-coefficient of `i'` in `d' j'` is the coefficient of `e j'` in `d (e i')`. Such pairs arise when
-every count from `x` to `y` is read as a count from `y` to `x`, as for the Heegaard Floer complexes
-of a three-manifold and of the same manifold with the reversed orientation.
+Let $`I` be a finite set of generators graded by $`g : I \to \iota`, and let $`d` be an endomorphism
+of the free module $`I \to_0 K` over a field $`K` which is homogeneous of degree $`r` for the
+grading {name}`TauCeti.InternalGrading.finsupp` applied to $`K` and $`g`. Let $`d'` be an
+endomorphism of $`I' \to_0 K` whose matrix is the transpose of that of $`d`, after relabelling the
+generators along an equivalence $`e : I' \simeq I`: the coefficient of $`i'` in $`d'(j')` is the
+coefficient of $`e(j')` in $`d(e(i'))`. Such pairs arise when every count from $`x` to $`y` is read
+as a count from $`y` to $`x`, as for the Heegaard Floer complexes of a three-manifold and of the
+same manifold with the reversed orientation.
 
-Grade `I'` by the negated degrees `i' ↦ -g (e i')`. Then `d'` is homogeneous of the same degree
-`r` (`TauCeti.InternalGrading.isHomogeneous_finsupp_neg_of_transpose`), and when both maps square
-to zero, the homology of `d'` in degree `q` has the dimension of the homology of `d` in degree `-q`
-(`TauCeti.InternalGrading.finrank_homology_finsupp_piece_neg_eq_of_transpose`). This is the
-dimension count behind the duality between the homology of the transposed complex and the
-cohomology of the original one, degree by degree: over a field the cohomology of a complex of
-finite-dimensional spaces in degree `-q` has the dimension of its homology in degree `-q`.
+Grade $`I'` by the negated degrees $`i' \mapsto -g(e(i'))`. Then $`d'` is homogeneous of the same
+degree $`r` ({forward}`TauCeti.InternalGrading.isHomogeneous_finsupp_neg_of_transpose`), and when
+both maps square to zero, the homology of $`d'` in degree $`q` has the dimension of the homology of
+$`d` in degree $`-q`
+({forward}`TauCeti.InternalGrading.finrank_homology_finsupp_piece_neg_eq_of_transpose`). This is the
+dimension count behind the duality between the homology of the transposed complex and the cohomology
+of the original one, degree by degree: over a field the cohomology of a complex of
+finite-dimensional spaces in degree $`-q` has the dimension of its homology in degree $`-q`.
 
 The proof is the special case of complexes in duality
-(`TauCeti.Algebra.Module.GradedModule.Dual.Pairing`). The coordinate pairing
-`⟨v, w⟩ = ∑ i', v i' * w (e i')` of `I' →₀ K` with `I →₀ K` pairs the degree-`q` generators of
-`I'` for the negated grading with the degree-`(-q)` generators of `I` along `e`, so it is
-nondegenerate between those pieces, and a map and its transpose are adjoint for it. The rank of
-the blocks (`TauCeti.InternalGrading.finrank_map_finsupp_piece_neg_eq_of_transpose`) and the
-homology count then come from `TauCeti.InternalGrading.finrank_map_piece_eq_of_pairing` and
-`TauCeti.InternalGrading.finrank_homology_piece_eq_of_pairing` with the shift `c = 0`.
+({module}`TauCeti.Algebra.Module.GradedModule.Dual.Pairing`). The coordinate pairing
+$`\langle v, w\rangle = \sum_{i'} v(i') \cdot w(e(i'))` of $`I' \to_0 K` with $`I \to_0 K` pairs the
+degree-$`q` generators of $`I'` for the negated grading with the degree-$`(-q)` generators of $`I`
+along $`e`, so it is nondegenerate between those pieces, and a map and its transpose are adjoint for
+it. The rank of the blocks
+({forward}`TauCeti.InternalGrading.finrank_map_finsupp_piece_neg_eq_of_transpose`) and the homology
+count then come from {name}`TauCeti.InternalGrading.finrank_map_piece_eq_of_pairing` and
+{name}`TauCeti.InternalGrading.finrank_homology_piece_eq_of_pairing` with the shift $`c = 0`.
 
 ## Main results
 
-* `TauCeti.InternalGrading.isHomogeneous_finsupp_neg_of_transpose`: the transposed map is
+* {forward}`TauCeti.InternalGrading.isHomogeneous_finsupp_neg_of_transpose`: the transposed map is
   homogeneous of the same degree for the negated grading.
-* `TauCeti.InternalGrading.finrank_map_finsupp_piece_neg_eq_of_transpose`: the blocks of the two
-  maps between corresponding degrees have the same rank.
-* `TauCeti.InternalGrading.finrank_homology_finsupp_piece_neg_eq_of_transpose`: the homology of the
-  transposed complex in degree `q` has the dimension of the homology of the original complex in
-  degree `-q`.
+* {forward}`TauCeti.InternalGrading.finrank_map_finsupp_piece_neg_eq_of_transpose`: the blocks of
+  the two maps between corresponding degrees have the same rank.
+* {forward}`TauCeti.InternalGrading.finrank_homology_finsupp_piece_neg_eq_of_transpose`: the
+  homology of the transposed complex in degree $`q` has the dimension of the homology of the
+  original complex in degree $`-q`.
 -/
 
 public section
@@ -57,10 +63,10 @@ namespace TauCeti.InternalGrading
 variable {K ι I I' : Type*} [Field K] [AddCommGroup ι] [DecidableEq ι] {g : I → ι} (e : I' ≃ I)
   {r : ι} {d : (I →₀ K) →ₗ[K] I →₀ K} {d' : (I' →₀ K) →ₗ[K] I' →₀ K}
 
-/-- **The transposed map is homogeneous for the negated grading.** If `d` is homogeneous of degree
-`r` for the grading of `I →₀ K` by `g`, and the coefficient of `i'` in `d' j'` is the coefficient
-of `e j'` in `d (e i')`, then `d'` is homogeneous of degree `r` for the grading of `I' →₀ K` by
-`i' ↦ -g (e i')`. -/
+/-- *The transposed map is homogeneous for the negated grading.* If {lean}`d` is homogeneous of
+degree {lean}`r` for the grading of {lean}`I →₀ K` by {lean}`g`, and the coefficient of $`i'` in
+$`d'(j')` is the coefficient of $`e(j')` in $`d(e(i'))`, then {lean}`d'` is homogeneous of degree
+{lean}`r` for the grading of {lean}`I' →₀ K` by $`i' \mapsto -g(e(i'))`. -/
 theorem isHomogeneous_finsupp_neg_of_transpose
     (hhom : LinearMap.IsHomogeneous d (finsupp K g).piece (finsupp K g).piece r)
     (htr : ∀ i' j', d' (Finsupp.single j' 1) i' = d (Finsupp.single (e i') 1) (e j')) :
@@ -78,24 +84,25 @@ theorem isHomogeneous_finsupp_neg_of_transpose
   rw [← hc j' (left_ne_zero_of_mul hj'), hdeg]
   abel
 
-/-- The coordinate pairing `⟨v, w⟩ = ∑ i', v i' * w (e i')` of `I' →₀ K` with `I →₀ K`, for which
-a map and its transpose along `e` are adjoint. -/
+/-- The coordinate pairing $`\langle v, w\rangle = \sum_{i'} v(i') \cdot w(e(i'))` of
+{lean}`I' →₀ K` with {lean}`I →₀ K`, for which a map and its transpose along {lean}`e` are adjoint.
+-/
 private noncomputable def transposePairing : (I' →₀ K) →ₗ[K] (I →₀ K) →ₗ[K] K :=
   Finsupp.linearCombination K fun i' => FunLike.evalLinearMap K (I →₀ K) (e i')
 
-/-- The coordinate pairing with a basis vector of `I →₀ K` reads off a coordinate. -/
+/-- The coordinate pairing with a basis vector of {lean}`I →₀ K` reads off a coordinate. -/
 private theorem transposePairing_single_right (v : I' →₀ K) (i' : I') :
     transposePairing e v (Finsupp.single (e i') 1) = v i' := by
   classical
   simp [transposePairing, Finsupp.linearCombination_apply, Finsupp.single_apply_left e.injective,
     Finsupp.single_apply, eq_comm]
 
-/-- The coordinate pairing of a basis vector of `I' →₀ K` reads off a coordinate. -/
+/-- The coordinate pairing of a basis vector of {lean}`I' →₀ K` reads off a coordinate. -/
 private theorem transposePairing_single_left (i' : I') (w : I →₀ K) :
     transposePairing e (Finsupp.single i' 1) w = w (e i') := by
   simp [transposePairing]
 
-/-- A map and its transpose along `e` are adjoint for the coordinate pairing. -/
+/-- A map and its transpose along {lean}`e` are adjoint for the coordinate pairing. -/
 private theorem transposePairing_map
     (htr : ∀ i' j', d' (Finsupp.single j' 1) i' = d (Finsupp.single (e i') 1) (e j'))
     (v : I' →₀ K) (w : I →₀ K) : transposePairing e (d' v) w = transposePairing e v (d w) := by
@@ -106,8 +113,9 @@ private theorem transposePairing_map
   simp only [LinearMap.comp_apply, LinearMap.compl₂_apply, Finsupp.lsingle_apply,
     transposePairing_single_left, transposePairing_single_right, htr]
 
-/-- The coordinate pairing is nondegenerate on the degree-`q` piece of `I' →₀ K` for the negated
-grading: a vector of that piece is detected by the basis vectors of degree `-q` of `I →₀ K`. -/
+/-- The coordinate pairing is nondegenerate on the degree-{lean}`q` piece of {lean}`I' →₀ K` for the
+negated grading: a vector of that piece is detected by the basis vectors of degree $`-q` of
+{lean}`I →₀ K`. -/
 private theorem eq_zero_of_forall_transposePairing_eq_zero_left {q : ι} {v : I' →₀ K}
     (hv : v ∈ (finsupp K fun i' => -g (e i')).piece q)
     (h : ∀ w ∈ (finsupp K g).piece (0 - q), transposePairing e v w = 0) : v = 0 := by
@@ -119,8 +127,9 @@ private theorem eq_zero_of_forall_transposePairing_eq_zero_left {q : ι} {v : I'
   rw [transposePairing_single_right] at h₀
   exact hi' h₀
 
-/-- The coordinate pairing is nondegenerate on the degree-`(-q)` piece of `I →₀ K`: a vector of
-that piece is detected by the basis vectors of degree `q` of `I' →₀ K` for the negated grading. -/
+/-- The coordinate pairing is nondegenerate on the degree-$`(-q)` piece of {lean}`I →₀ K`: a vector
+of that piece is detected by the basis vectors of degree {lean}`q` of {lean}`I' →₀ K` for the
+negated grading. -/
 private theorem eq_zero_of_forall_transposePairing_eq_zero_right {q : ι} {w : I →₀ K}
     (hw : w ∈ (finsupp K g).piece (0 - q))
     (h : ∀ v ∈ (finsupp K fun i' => -g (e i')).piece q, transposePairing e v w = 0) :
@@ -133,11 +142,12 @@ private theorem eq_zero_of_forall_transposePairing_eq_zero_right {q : ι} {w : I
   rw [transposePairing_single_left, e.apply_symm_apply] at h₀
   exact hi h₀
 
-/-- **Transposed blocks have the same rank.** If `d` is homogeneous of degree `r` for the grading
-by `g` and `d'` is its transpose along `e`, then the image under `d'` of the generators of degree
-`-(p + r)` for the negated grading has the dimension of the image under `d` of the generators of
-degree `p`: the two blocks, from degree `p` to degree `p + r` and from the generators of degree
-`p + r` back to those of degree `p`, are adjoint for the coordinate pairing. -/
+/-- *Transposed blocks have the same rank.* If {lean}`d` is homogeneous of degree {lean}`r` for the
+grading by {lean}`g` and {lean}`d'` is its transpose along {lean}`e`, then the image under
+{lean}`d'` of the generators of degree $`-(p + r)` for the negated grading has the dimension of the
+image under {lean}`d` of the generators of degree {lean}`p`: the two blocks, from degree {lean}`p`
+to degree $`p + r` and from the generators of degree $`p + r` back to those of degree {lean}`p`, are
+adjoint for the coordinate pairing. -/
 theorem finrank_map_finsupp_piece_neg_eq_of_transpose [Finite I]
     (hhom : LinearMap.IsHomogeneous d (finsupp K g).piece (finsupp K g).piece r)
     (htr : ∀ i' j', d' (Finsupp.single j' 1) i' = d (Finsupp.single (e i') 1) (e j')) (p : ι) :
@@ -150,11 +160,12 @@ theorem finrank_map_finsupp_piece_neg_eq_of_transpose [Finite I]
     (transposePairing_map e htr) (-(p + r))
   rwa [show (0 : ι) - (-(p + r) + r) = p by abel] at h
 
-/-- **The graded homology of the transposed complex.** Let `d` be a square-zero endomorphism of
-`I →₀ K`, homogeneous of degree `r` for the grading by `g`, and let `d'` be its transpose along
-`e : I' ≃ I`, also squaring to zero. Grading `I'` by `i' ↦ -g (e i')`, for which `d'` is
-homogeneous of degree `r` (`TauCeti.InternalGrading.isHomogeneous_finsupp_neg_of_transpose`), the
-homology of `d'` in degree `q` has the dimension of the homology of `d` in degree `-q`. -/
+/-- *The graded homology of the transposed complex.* Let {lean}`d` be a square-zero endomorphism of
+{lean}`I →₀ K`, homogeneous of degree {lean}`r` for the grading by {lean}`g`, and let {lean}`d'` be
+its transpose along $`e : I' \simeq I`, also squaring to zero. Grading {lean}`I'` by
+$`i' \mapsto -g(e(i'))`, for which {lean}`d'` is homogeneous of degree {lean}`r`
+({name}`TauCeti.InternalGrading.isHomogeneous_finsupp_neg_of_transpose`), the homology of {lean}`d'`
+in degree {lean}`q` has the dimension of the homology of {lean}`d` in degree $`-q`. -/
 theorem finrank_homology_finsupp_piece_neg_eq_of_transpose [Finite I]
     (hhom : LinearMap.IsHomogeneous d (finsupp K g).piece (finsupp K g).piece r)
     (hd : d ∘ₗ d = 0)

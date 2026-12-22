@@ -7,15 +7,17 @@ module
 
 public import TauCeti.Algebra.Module.ZLattice.Basic
 
+set_option doc.verso true
+
 /-!
 # Integral coordinates for discrete subgroups
 
 A discrete subgroup of a finite-dimensional real vector space can have smaller rank
 than the ambient dimension. Choose a lattice basis in its real span and extend
 the inverse coordinate map to the ambient space. We use Mathlib's
-`Module.Basis.ofZLatticeBasis`, its coordinate formula
-`Module.Basis.ofZLatticeBasis_repr_apply` and
-`LinearMap.exists_leftInverse_of_injective` for this construction.
+{name}`Module.Basis.ofZLatticeBasis`, its coordinate formula
+{name}`Module.Basis.ofZLatticeBasis_repr_apply` and
+{name}`LinearMap.exists_leftInverse_of_injective` for this construction.
 -/
 
 public section

@@ -8,31 +8,34 @@ module
 public import Mathlib.Algebra.CharP.Frobenius
 public import Mathlib.Algebra.MonoidAlgebra.MapDomain
 import Mathlib.Algebra.CharP.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius on monoid algebras
 
-Let `R` be a commutative semiring of exponential characteristic `p` and `M` a commutative monoid.
-The `p`-th power map of the monoid algebra `R[M]` raises both the coefficients and the monomials
-to the `p`-th power: `(∑ aₘ m) ^ p = ∑ aₘ ^ p m ^ p`. Hence it is injective as soon as the `p`-th
-power maps of `R` and of `M` are injective.
+Let $`R` be a commutative semiring of exponential characteristic $`p` and $`M` a commutative monoid.
+The $`p`-th power map of the monoid algebra $`R[M]` raises both the coefficients and the monomials
+to the $`p`-th power: $`\left(\sum a_m m\right)^p = \sum a_m^p m^p`. Hence it is injective as soon
+as the $`p`-th power maps of $`R` and of $`M` are injective.
 
-Each statement has an additive form for `AddMonoidAlgebra`, where the `p`-th power map of the
-monoid becomes multiplication by `p`.
+Each statement has an additive form for {name}`AddMonoidAlgebra`, where the $`p`-th power map of the
+monoid becomes multiplication by $`p`.
 
 ## Main declarations
 
-* `MonoidAlgebra.expChar`: a monoid algebra has the exponential characteristic of its
+* {forward}`MonoidAlgebra.expChar`: a monoid algebra has the exponential characteristic of its
   coefficients.
-* `MonoidAlgebra.mapRingHom_frobenius_mapDomainRingHom_powMonoidHom`: the `p`-th power map of
-  `R[M]` in terms of the Frobenius of `R` and the `p`-th power map of `M`.
-* `MonoidAlgebra.pow_expChar_injective`: the `p`-th power map of `R[M]` is injective when the
-  `p`-th power maps of `R` and of `M` are injective.
+* {forward}`MonoidAlgebra.mapRingHom_frobenius_mapDomainRingHom_powMonoidHom`: the $`p`-th power map
+  of $`R[M]` in terms of the Frobenius of $`R` and the $`p`-th power map of $`M`.
+* {forward}`MonoidAlgebra.pow_expChar_injective`: the $`p`-th power map of $`R[M]` is injective when
+  the $`p`-th power maps of $`R` and of $`M` are injective.
 
 ## References
 
-The formula for the `p`-th power map is the monoid-algebra form of Mathlib's
-`Polynomial.map_frobenius_expand`.
+The formula for the $`p`-th power map is the monoid-algebra form of Mathlib's
+{name (scope := "Mathlib.Algebra.Polynomial.Expand")}`Polynomial.map_frobenius_expand`.
 -/
 
 public section
@@ -50,8 +53,9 @@ instance expChar {R M : Type*} [Semiring R] [MulOneClass M] (p : ℕ) [ExpChar R
 
 variable {R M : Type*} [CommSemiring R] [CommMonoid M] (p : ℕ) [ExpChar R p]
 
-/-- In exponential characteristic `p`, the `p`-th power of an element of a commutative monoid
-algebra is obtained by raising its coefficients and its monomials to the `p`-th power. -/
+/-- In exponential characteristic {lean}`p`, the {lean}`p`-th power of an element of a commutative
+monoid algebra is obtained by raising its coefficients and its monomials to the {lean}`p`-th power.
+-/
 @[to_additive (dont_translate := R)
 /-- In exponential characteristic `p`, the `p`-th power of an element of a commutative additive
 monoid algebra is obtained by raising its coefficients to the `p`-th power and multiplying its
@@ -63,9 +67,9 @@ theorem mapRingHom_frobenius_mapDomainRingHom_powMonoidHom (x : R[M]) :
   | add x y hx hy => rw [map_add, map_add, hx, hy, add_pow_expChar]
   | single m a => simp [frobenius_def]
 
-/-- In exponential characteristic `p`, the `p`-th power map of a commutative monoid algebra is
-injective when the `p`-th power maps of the coefficient semiring and of the monoid are
-injective. -/
+/-- In exponential characteristic {lean}`p`, the {lean}`p`-th power map of a commutative monoid
+algebra is injective when the {lean}`p`-th power maps of the coefficient semiring and of the monoid
+are injective. -/
 @[to_additive (dont_translate := R) pow_expChar_injective
 /-- In exponential characteristic `p`, the `p`-th power map of a commutative additive monoid
 algebra is injective when the `p`-th power map of the coefficient semiring and multiplication by

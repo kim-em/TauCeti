@@ -8,53 +8,61 @@ module
 public import Mathlib.Algebra.Module.LinearMap.FiniteRange
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import Mathlib.RingTheory.Noetherian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear maps with range in a finitely generated submodule
 
-A linear map `f : M →ₗ[R] N` is of *finite rank* (`LinearMap.IsFiniteRank`) if its range is
-contained in a finitely generated submodule of `N`. This is the notion of finite image used for
-operators on Banach modules over a coefficient ring: the completely continuous operators
-(`ContinuousLinearMap.IsCompletelyContinuous`) are those that, for every `ε > 0`, are uniformly
-within `ε * ‖x‖` of a continuous map of finite rank; over Tate scalars this is approximation in
-the operator norm.
+A linear map $`f` from $`M` to $`N`, linear over $`R`, is of _finite rank_
+({forward}`LinearMap.IsFiniteRank`) if its range is contained in a finitely generated submodule of
+$`N`. This is the notion of finite image used for operators on Banach modules over a coefficient
+ring: the completely continuous operators
+({name (scope := "TauCeti.Analysis.Normed.Operator.CompletelyContinuous")}`ContinuousLinearMap.IsCompletelyContinuous`)
+are those that, for every $`\varepsilon > 0`, are uniformly within $`\varepsilon \cdot \|x\|` of a
+continuous map of finite rank; over Tate scalars this is approximation in the operator norm.
 
-Mathlib's `LinearMap.HasFiniteRange` asks the range itself to be finitely generated. Over a
+Mathlib's {name}`LinearMap.HasFiniteRange` asks the range itself to be finitely generated. Over a
 general ring a submodule of a finitely generated module need not be finitely generated, so that
 predicate is not stable under addition or under precomposition. Asking only for a finitely
 generated submodule containing the range repairs this: maps of finite rank are closed under
 addition, negation, scalar multiplication and composition on either side by arbitrary linear maps,
 over any ring. Over a Noetherian ring the two notions coincide
-(`LinearMap.isFiniteRank_iff_hasFiniteRange`).
+({forward}`LinearMap.isFiniteRank_iff_hasFiniteRange`).
 
 Over a division ring, a finite-rank perturbation of the identity, or more generally of a linear
 equivalence, is injective if and only if it is surjective: it restricts to an endomorphism of the
 finite-dimensional range of the perturbation. This algebraic Fredholm alternative gives the
-equivalence of injectivity, surjectivity and invertibility for `1 - u` with `u` completely
-continuous (`ContinuousLinearMap.IsCompletelyContinuous.injective_one_sub_iff_surjective`).
+equivalence of injectivity, surjectivity and invertibility for $`1 - u` with $`u` completely
+continuous
+({name (scope := "TauCeti.Analysis.Fredholm.CompletelyContinuous")}`ContinuousLinearMap.IsCompletelyContinuous.injective_one_sub_iff_surjective`).
 
 ## Main definitions
 
-* `LinearMap.IsFiniteRank`: the range of `f` is contained in a finitely generated submodule.
+* {forward}`LinearMap.IsFiniteRank`: the range of $`f` is contained in a finitely generated
+  submodule.
 
 ## Main results
 
-* `LinearMap.HasFiniteRange.isFiniteRank`: a map with finitely generated range has finite rank.
-* `LinearMap.isFiniteRank_iff_exists_fg_range_le_span`: in a scalar tower, the finitely generated
-  submodule witnessing finite rank can be taken over the smaller ring and then spanned over the
-  larger ring.
-* `LinearMap.isFiniteRank_iff_hasFiniteRange`: over a Noetherian ring, finite rank is equivalent to
-  finitely generated range.
-* `LinearMap.IsFiniteRank.add`, `LinearMap.IsFiniteRank.smul`, `LinearMap.IsFiniteRank.comp_left`,
-  `LinearMap.IsFiniteRank.comp_right`: the closure properties, with no Noetherian hypothesis.
-* `LinearMap.HasFiniteRange.injective_one_add_iff_surjective`: over a division ring, `1 + F` is
-  injective if and only if it is surjective when `F` has finitely generated range.
-* `LinearMap.HasFiniteRange.injective_equiv_add_iff_surjective`: the same for `e + w` with `e` a
-  linear equivalence and `w` of finitely generated range.
+* {forward}`LinearMap.HasFiniteRange.isFiniteRank`: a map with finitely generated range has finite
+  rank.
+* {forward}`LinearMap.isFiniteRank_iff_exists_fg_range_le_span`: in a scalar tower, the finitely
+  generated submodule witnessing finite rank can be taken over the smaller ring and then spanned
+  over the larger ring.
+* {forward}`LinearMap.isFiniteRank_iff_hasFiniteRange`: over a Noetherian ring, finite rank is
+  equivalent to finitely generated range.
+* {forward}`LinearMap.IsFiniteRank.add`, {forward}`LinearMap.IsFiniteRank.smul`,
+  {forward}`LinearMap.IsFiniteRank.comp_left`, {forward}`LinearMap.IsFiniteRank.comp_right`: the
+  closure properties, with no Noetherian hypothesis.
+* {forward}`LinearMap.HasFiniteRange.injective_one_add_iff_surjective`: over a division ring,
+  $`1 + F` is injective if and only if it is surjective when $`F` has finitely generated range.
+* {forward}`LinearMap.HasFiniteRange.injective_equiv_add_iff_surjective`: the same for $`e + w` with
+  $`e` a linear equivalence and $`w` of finitely generated range.
 
 ## References
 
-* C. Johansson and J. Newton, *Extended eigenvarieties for overconvergent cohomology*,
+* C. Johansson and J. Newton, _Extended eigenvarieties for overconvergent cohomology_,
   arXiv:1604.07739, §2.1.
 -/
 
@@ -71,9 +79,9 @@ section Semiring
 variable [Semiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
   [AddCommMonoid P] [Module R P]
 
-/-- A linear map is of **finite rank** if its range is contained in a finitely generated
-submodule of its codomain. Over a Noetherian ring this is `LinearMap.HasFiniteRange`
-(`LinearMap.isFiniteRank_iff_hasFiniteRange`); in general it is weaker. -/
+/-- A linear map is of *finite rank* if its range is contained in a finitely generated
+submodule of its codomain. Over a Noetherian ring this is {name}`LinearMap.HasFiniteRange`
+({forward}`LinearMap.isFiniteRank_iff_hasFiniteRange`); in general it is weaker. -/
 def IsFiniteRank (f : M →ₗ[R] N) : Prop :=
   ∃ Q : Submodule R N, Q.FG ∧ range f ≤ Q
 
@@ -89,7 +97,7 @@ theorem isFiniteRank_iff_forall_mem {f : M →ₗ[R] N} :
     fun h ↦ by rintro _ ⟨x, rfl⟩; exact h x⟩
 
 /-- In a scalar tower, a linear map has finite rank if and only if its range lies in the
-`R`-span of a finitely generated submodule over the smaller scalar ring `S`. -/
+{lean}`R`-span of a finitely generated submodule over the smaller scalar ring {lean}`S`. -/
 theorem isFiniteRank_iff_exists_fg_range_le_span (S : Type*) [Semiring S] [SMul S R]
     [Module S N] [IsScalarTower S R N] {f : M →ₗ[R] N} :
     f.IsFiniteRank ↔ ∃ L : Submodule S N, L.FG ∧ range f ≤ span R (L : Set N) := by
@@ -134,7 +142,7 @@ theorem IsFiniteRank.comp_left {f : M →ₗ[R] N} (hf : f.IsFiniteRank) (g : N 
   exact ⟨Q.map g, hQ.map g, by rw [range_comp]; exact map_mono hf⟩
 
 /-- Precomposing a map of finite rank with any linear map gives a map of finite rank. Unlike
-`LinearMap.HasFiniteRange.comp_right`, this needs no Noetherian hypothesis. -/
+{name}`LinearMap.HasFiniteRange.comp_right`, this needs no Noetherian hypothesis. -/
 theorem IsFiniteRank.comp_right {g : N →ₗ[R] P} (hg : g.IsFiniteRank) (f : M →ₗ[R] N) :
     (g ∘ₗ f).IsFiniteRank := by
   obtain ⟨Q, hQ, hg⟩ := hg
@@ -147,7 +155,7 @@ theorem IsFiniteRank.smul {S : Type*} [Monoid S] [DistribMulAction S N] [SMulCom
 
 end Semiring
 
-/-- If two endomorphisms differ by a map of finite rank, so do their `n`-th powers. -/
+/-- If two endomorphisms differ by a map of finite rank, so do their {lean}`n`-th powers. -/
 theorem IsFiniteRank.pow_sub_pow [Semiring R] [AddCommGroup M] [Module R M]
     {f g : Module.End R M} (h : (f - g).IsFiniteRank) (n : ℕ) :
     (f ^ n - g ^ n).IsFiniteRank := by
@@ -192,8 +200,8 @@ section DivisionRing
 
 variable {K V : Type*} [DivisionRing K] [AddCommGroup V] [Module K V]
 
-/-- For a linear map `F` with finitely generated range, `1 + F` is injective if and only if it is
-surjective (the Fredholm alternative for finite-rank perturbations of the identity). -/
+/-- For a linear map {lean}`F` with finitely generated range, $`1 + F` is injective if and only if
+it is surjective (the Fredholm alternative for finite-rank perturbations of the identity). -/
 theorem HasFiniteRange.injective_one_add_iff_surjective {F : V →ₗ[K] V} (hF : F.HasFiniteRange) :
     Function.Injective (1 + F : V →ₗ[K] V) ↔ Function.Surjective (1 + F : V →ₗ[K] V) := by
   have : Module.Finite K (range F) := Module.Finite.iff_fg.mpr hF
@@ -219,8 +227,8 @@ theorem HasFiniteRange.injective_one_add_iff_surjective {F : V →ₗ[K] V} (hF 
     refine (injective_iff_map_eq_zero _).mpr fun x hx ↦ ?_
     exact key.mpr hsurjOn (hmem x (hx ▸ zero_mem _)) (zero_mem _) (by simpa using hx)
 
-/-- For a linear equivalence `e` and a linear map `w` with finitely generated range, `e + w` is
-injective if and only if it is surjective. -/
+/-- For a linear equivalence {lean}`e` and a linear map {lean}`w` with finitely generated range,
+$`e + w` is injective if and only if it is surjective. -/
 theorem HasFiniteRange.injective_equiv_add_iff_surjective {W : Type*} [AddCommGroup W] [Module K W]
     {e : V ≃ₗ[K] W} {w : V →ₗ[K] W}
     (hw : w.HasFiniteRange) :

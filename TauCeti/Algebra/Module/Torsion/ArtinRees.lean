@@ -10,24 +10,29 @@ public import TauCeti.Algebra.Module.Torsion.PrimaryComponent
 
 import Mathlib.RingTheory.Filtration
 import TauCeti.RingTheory.Ideal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending linear maps into primary components via Artin–Rees
 
-Over a Noetherian commutative ring `R`, a linear map from a submodule `N` of a finitely generated
-module `P` into the `𝔞`-primary component `Γ_𝔞(M)` of an `R`-module `M` factors through a
-quotient by a power of `𝔞`: by Artin–Rees (`Ideal.exists_pow_inf_eq_pow_smul`), it vanishes on
-`N ⊓ 𝔞 ^ m • ⊤` for sufficiently large `m`, so it extends by zero on `𝔞 ^ m • ⊤` to a linear
-map on `N ⊔ 𝔞 ^ m • ⊤`.
+Over a Noetherian commutative ring $`R`, a linear map from a submodule $`N` of a finitely generated
+module $`P` into the $`\mathfrak{a}`-primary component $`\Gamma_{\mathfrak{a}}(M)` of an $`R`-module
+$`M` factors through a quotient by a power of $`\mathfrak{a}`: by Artin–Rees
+({name}`Ideal.exists_pow_inf_eq_pow_smul`), it vanishes on $`N \sqcap \mathfrak{a}^m \cdot \top` for
+sufficiently large $`m`, so it extends by zero on $`\mathfrak{a}^m \cdot \top` to a linear map on
+$`N \sqcup \mathfrak{a}^m \cdot \top`.
 
 ## Main results
 
-* `Ideal.exists_pow_smul_sup_linearMap_of_mem_primaryComponent`: extension by zero on `𝔞 ^ m • ⊤`
-  for linear maps from submodules of finite modules into `𝔞`-primary components.
+* {forward}`Ideal.exists_pow_smul_sup_linearMap_of_mem_primaryComponent`: extension by zero on
+  $`\mathfrak{a}^m \cdot \top` for linear maps from submodules of finite modules into
+  $`\mathfrak{a}`-primary components.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter III, Lemma 3.2.
+* R. Hartshorne, _Algebraic Geometry_, Chapter III, Lemma 3.2.
 * The Stacks Project, Section 47.7, Remark 47.7.9, Tag 0EGL.
 -/
 
@@ -35,9 +40,9 @@ public section
 
 namespace Ideal
 
-/-- Over a Noetherian commutative ring, any linear map `g : N →ₗ[R] M` from a submodule of a finite
-module `P` whose values lie in `𝔞.primaryComponent M` extends to `N ⊔ 𝔞 ^ m • ⊤` (for some `m`)
-vanishing on `𝔞 ^ m • ⊤`. -/
+/-- Over a Noetherian commutative ring, any linear map {lean}`g : N →ₗ[R] M` from a submodule of a
+finite module {lean}`P` whose values lie in {lean}`𝔞.primaryComponent M` extends to
+$`N \sqcup \mathfrak{a}^m \cdot \top` (for some $`m`) vanishing on $`\mathfrak{a}^m \cdot \top`. -/
 theorem exists_pow_smul_sup_linearMap_of_mem_primaryComponent {R P M : Type*} [CommRing R]
     [IsNoetherianRing R] [AddCommGroup P] [Module R P] [Module.Finite R P]
     [AddCommGroup M] [Module R M] (𝔞 : Ideal R) (N : Submodule R P) (g : N →ₗ[R] M)

@@ -7,30 +7,35 @@ module
 
 public import Mathlib.Algebra.Module.Torsion.PrimaryComponent
 public import TauCeti.Algebra.Module.Filtration.Factors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primary components of modules with finite filtrations
 
-Let `A` be a ring and `Z` a commutative ring acting on `A`-modules compatibly with `A`, for instance
-a central subring of `A`. For an ideal `q` of `Z`, the `q`-primary component of an `A`-module `M` is
-the set of its elements killed by a power of `q` (`Ideal.primaryComponent`). Let `N` be a submodule
-of `M` with a finite filtration whose factors are the modules `V i`, for `i` in a multiset `s`. If
-each factor is killed by a power of `q` or by an ideal coprime to `q`, then the part of `N` in the
-`q`-primary component has a filtration whose factors are the `V i` of the first kind.
+Let $`A` be a ring and $`Z` a commutative ring acting on $`A`-modules compatibly with $`A`, for
+instance a central subring of $`A`. For an ideal $`q` of $`Z`, the $`q`-primary component of an
+$`A`-module $`M` is the set of its elements killed by a power of $`q`
+({name}`Ideal.primaryComponent`). Let $`N` be a submodule of $`M` with a finite filtration whose
+factors are the modules $`V(i)`, for $`i` in a multiset $`s`. If each factor is killed by a power of
+$`q` or by an ideal coprime to $`q`, then the part of $`N` in the $`q`-primary component has a
+filtration whose factors are the $`V(i)` of the first kind.
 
 The filtration is the intersection of the given one with the primary component. A factor killed by
-an ideal coprime to `q` has no nonzero element killed by a power of `q`, so it disappears. The
-others are unchanged: by induction `N` is killed by `q ^ k * r` for an ideal `r` coprime to `q`, and
-writing `1 = u + v` with `u` in a power of `q` and `v` in `r` splits an element of `N` into a part
-in the previous step of the filtration and a part in the primary component.
+an ideal coprime to $`q` has no nonzero element killed by a power of $`q`, so it disappears. The
+others are unchanged: by induction $`N` is killed by $`q^k \cdot r` for an ideal $`r` coprime to
+$`q`, and writing $`1 = u + v` with $`u` in a power of $`q` and $`v` in $`r` splits an element of
+$`N` into a part in the previous step of the filtration and a part in the primary component.
 
 This is how the generalized eigenspaces of the centre of a universal enveloping algebra inherit
-Verma flags (`TauCeti.HasVermaFlag.hasFiltrationFactors_generalizedCharacter`).
+Verma flags
+({name (scope := "TauCeti.Algebra.Lie.HighestWeight.Verma.Flag")}`TauCeti.HasVermaFlag.hasFiltrationFactors_generalizedCharacter`).
 
 ## Main results
 
-* `Submodule.HasFiltrationFactors.inf_primaryComponent`: the factors of the induced filtration of
-  the part of `N` in the `q`-primary component.
+* {forward}`Submodule.HasFiltrationFactors.inf_primaryComponent`: the factors of the induced
+  filtration of the part of $`N` in the $`q`-primary component.
 -/
 
 public section
@@ -42,10 +47,11 @@ variable {Z A ι M : Type*} [CommRing Z] [Ring A] [SMul Z A]
   {V : ι → Type*} [∀ i, AddCommGroup (V i)] [∀ i, Module Z (V i)] [∀ i, Module A (V i)]
   [∀ i, IsScalarTower Z A (V i)]
 
-/-- **The primary component of a module with a finite filtration.** Let `N` have a filtration with
-factors `V i`, `i ∈ s`, and let `T` be the `q`-primary component of `M`, for an ideal `q` of `Z`.
-If every factor `V i` with `p i` is killed by a power of `q`, and every other factor by an ideal
-coprime to `q`, then `N ⊓ T` has a filtration with factors the `V i` with `p i`. -/
+/-- *The primary component of a module with a finite filtration.* Let {lean}`N` have a filtration
+with factors $`V(i)`, $`i \in s`, and let {lean}`T` be the {lean}`q`-primary component of {lean}`M`,
+for an ideal {lean}`q` of {lean}`Z`. If every factor $`V(i)` with $`p(i)` is killed by a power of
+{lean}`q`, and every other factor by an ideal coprime to {lean}`q`, then $`N \sqcap T` has a
+filtration with factors the $`V(i)` with $`p(i)`. -/
 theorem HasFiltrationFactors.inf_primaryComponent {N T : Submodule A M} {s : Multiset ι}
     (hN : N.HasFiltrationFactors V s) {q : Ideal Z}
     (hT : T.restrictScalars Z = q.primaryComponent M) (p : ι → Prop) [DecidablePred p]

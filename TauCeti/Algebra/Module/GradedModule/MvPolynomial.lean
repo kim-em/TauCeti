@@ -8,36 +8,43 @@ module
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 public import TauCeti.Algebra.Module.GradedModule.Quotient
 import TauCeti.Algebra.Module.GradedModule.HomogeneousGenerators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integer-graded modules over a polynomial ring
 
-Let `A` be a commutative semiring and `M` a module over the polynomial ring `A[X_σ]`, with an
-integer grading `ℳ : ℤ → Submodule A M` by `A`-submodules on which a homogeneous polynomial of
-degree `i` raises degrees by `i`. This is a graded module over the standard graded polynomial
-ring; when finitely generated, its generators may sit in negative degrees.
+Let $`A` be a commutative semiring and $`M` a module over the polynomial ring $`A[X_{\sigma}]`, with
+an integer grading $`\mathcal{M} : \mathbb{Z} \to \operatorname{Submodule}(A, M)` by $`A`-submodules
+on which a homogeneous polynomial of degree $`i` raises degrees by $`i`. This is a graded module
+over the standard graded polynomial ring; when finitely generated, its generators may sit in
+negative degrees.
 
 This file provides polynomial-ring specializations used in the proof of the Hilbert–Serre theorem:
-* every sufficiently high graded piece generates the subsequent tail over `A[X_σ]`
-  (`TauCeti.MvPolynomial.exists_degree_ge_le_span_piece`), using the finite homogeneous generation
-  results in `TauCeti.Algebra.Module.GradedModule.HomogeneousGenerators`;
+* every sufficiently high graded piece generates the subsequent tail over $`A[X_{\sigma}]`
+  ({forward}`TauCeti.MvPolynomial.exists_degree_ge_le_span_piece`), using the finite homogeneous
+  generation results in {module}`TauCeti.Algebra.Module.GradedModule.HomogeneousGenerators`;
 * multiplication by a variable is homogeneous of degree one
-  (`TauCeti.MvPolynomial.isHomogeneous_lsmul_X`), and the gradings on the kernel and quotient of a
-  homogeneous map remain compatible with `A[X_σ]`.
+  ({forward}`TauCeti.MvPolynomial.isHomogeneous_lsmul_X`), and the gradings on the kernel and
+  quotient of a homogeneous map remain compatible with $`A[X_{\sigma}]`.
 
 ## Main results
 
-* `TauCeti.MvPolynomial.exists_degree_ge_le_span_piece`: for a finitely generated `ℤ`-graded
-  `MvPolynomial σ A`-module, every sufficiently high graded piece generates the subsequent tail.
-* `TauCeti.MvPolynomial.isHomogeneous_lsmul_X`: multiplication by a variable has degree one.
-* `TauCeti.MvPolynomial.smul_mem_ker_piece`, `TauCeti.MvPolynomial.smul_mem_quotient_piece`: the
-  gradings of the kernel of a homogeneous map and of the quotient by a homogeneous submodule are
-  again compatible with the grading of the polynomial ring.
+* {forward}`TauCeti.MvPolynomial.exists_degree_ge_le_span_piece`: for a finitely generated
+  $`\mathbb{Z}`-graded $`\operatorname{MvPolynomial}(\sigma, A)`-module, every sufficiently high
+  graded piece generates the subsequent tail.
+* {forward}`TauCeti.MvPolynomial.isHomogeneous_lsmul_X`: multiplication by a variable has degree
+  one.
+* {forward}`TauCeti.MvPolynomial.smul_mem_ker_piece`,
+  {forward}`TauCeti.MvPolynomial.smul_mem_quotient_piece`: the gradings of the kernel of a
+  homogeneous map and of the quotient by a homogeneous submodule are again compatible with the
+  grading of the polynomial ring.
 
 ## References
 
 * The Stacks Project, Commutative Algebra, Section 10.58, Lemmas 10.58.5 and 10.58.6.
-* M. F. Atiyah and I. G. Macdonald, *Introduction to Commutative Algebra*, Chapter 11, proof of
+* M. F. Atiyah and I. G. Macdonald, _Introduction to Commutative Algebra_, Chapter 11, proof of
   Theorem 11.1.
 -/
 
@@ -52,8 +59,9 @@ section Pieces
 variable {σ A M : Type*} [CommSemiring A] [AddCommMonoid M] [Module A M]
   [Module (MvPolynomial σ A) M] {ℳ : ℤ → Submodule A M} [Decomposition ℳ]
 
-/-- For a finitely generated `ℤ`-graded `MvPolynomial σ A`-module, there is `N₀` such that for
-every `N₁ ≥ N₀`, each piece `ℳ d` with `d ≥ N₁` lies in the `MvPolynomial σ A`-span of `ℳ N₁`. -/
+/-- For a finitely generated $`\mathbb{Z}`-graded {lean}`MvPolynomial σ A`-module, there is $`N_0`
+such that for every $`N_1 \ge N_0`, each piece $`\mathcal{M} d` with $`d \ge N_1` lies in the
+{lean}`MvPolynomial σ A`-span of $`\mathcal{M} N_1`. -/
 theorem exists_degree_ge_le_span_piece [IsScalarTower A (MvPolynomial σ A) M]
     [Module.Finite (MvPolynomial σ A) M]
     (hℳ : ∀ (i : ℕ) (j : ℤ) (p : MvPolynomial σ A),

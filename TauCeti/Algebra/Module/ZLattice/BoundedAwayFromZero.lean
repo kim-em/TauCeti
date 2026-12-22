@@ -7,41 +7,49 @@ module
 
 public import Mathlib.Algebra.Module.ZLattice.Basic
 public import Mathlib.Topology.Algebra.MvPolynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integer submodules bounded away from zero are finitely generated
 
-Let `N` be an additive subgroup of an abelian group `V`, viewed as a `ℤ`-submodule, and let
-`φ : V →+ E` be an additive map into a finite-dimensional real normed space. If the nonzero
-points of `N` are mapped uniformly away from zero, `ε ≤ ‖φ x‖`, then `φ` embeds `N` as a discrete
-subgroup of `E`, so `N` is finitely generated (Mathlib's `instModuleFinite_of_discrete_submodule`).
-When `V` is moreover a `ℚ`-vector space, `Submodule.IsLattice.of_fg` makes `N` a lattice in the
-sense of `Submodule.IsLattice` over the field of fractions `ℚ` of `ℤ`, hence a free `ℤ`-module
-whose rank is the dimension of its rational span.
+Let $`N` be an additive subgroup of an abelian group $`V`, viewed as a $`\mathbb{Z}`-submodule, and
+let $`\varphi \colon V \to E` be an additive map into a finite-dimensional real normed space. If the
+nonzero points of $`N` are mapped uniformly away from zero, $`\varepsilon \le \|\varphi x\|`, then
+$`\varphi` embeds $`N` as a discrete subgroup of $`E`, so $`N` is finitely generated (Mathlib's
+{name}`instModuleFinite_of_discrete_submodule`). When $`V` is moreover a $`\mathbb{Q}`-vector space,
+{name (scope := "Mathlib.Algebra.Module.Lattice.Basic")}`Submodule.IsLattice.of_fg` makes $`N` a
+lattice in the sense of
+{name (scope := "Mathlib.Algebra.Module.Lattice.Basic")}`Submodule.IsLattice` over the field of
+fractions $`\mathbb{Q}` of $`\mathbb{Z}`, hence a free $`\mathbb{Z}`-module whose rank is the
+dimension of its rational span.
 
-The bound away from zero is usually obtained from a function `g` that is continuous at zero and
-whose values at the images of the nonzero points of `N` stay away from `g 0`. The main instance is
-a polynomial with rational coefficients in rational coordinates. This is the lattice step in the
-proof that `Hom(A, B)` is a free `ℤ`-module of finite rank for abelian varieties `A` and `B` over a
-field: for a finite-dimensional subspace `W` of `End(A) ⊗ ℚ`, the degree is a polynomial function
-on `W` vanishing at zero and at least one on the nonzero points of `W ∩ End(A)`, so `W ∩ End(A)`
-is finitely generated.
+The bound away from zero is usually obtained from a function $`g` that is continuous at zero and
+whose values at the images of the nonzero points of $`N` stay away from $`g(0)`. The main instance
+is a polynomial with rational coefficients in rational coordinates. This is the lattice step in the
+proof that $`\operatorname{Hom}(A, B)` is a free $`\mathbb{Z}`-module of finite rank for abelian
+varieties $`A` and $`B` over a field: for a finite-dimensional subspace $`W` of
+$`\operatorname{End}(A) \otimes \mathbb{Q}`, the degree is a polynomial function on $`W` vanishing
+at zero and at least one on the nonzero points of $`W \cap \operatorname{End}(A)`, so
+$`W \cap \operatorname{End}(A)` is finitely generated.
 
 ## Main results
 
-* `Submodule.fg_of_forall_le_norm`: a submodule whose nonzero points have images of norm at least
-  a fixed `ε > 0` is finitely generated.
-* `Submodule.fg_of_continuousAt_of_forall_le_dist`: the same conclusion when a function `g`
-  continuous at zero satisfies `δ ≤ dist (g (φ x)) (g 0)` on the nonzero points `x` of `N`, for a
-  fixed `δ > 0`.
-* `Submodule.fg_of_forall_le_abs_eval_sub_eval_zero`: the same conclusion for a polynomial `p`
-  with rational coefficients in rational coordinates `φ : V →+ (ι → ℚ)`, with
-  `δ ≤ |p (φ x) - p 0|` on the nonzero points `x` of `N`.
+* {forward}`Submodule.fg_of_forall_le_norm`: a submodule whose nonzero points have images of norm at
+  least a fixed $`\varepsilon > 0` is finitely generated.
+* {forward}`Submodule.fg_of_continuousAt_of_forall_le_dist`: the same conclusion when a function
+  $`g` continuous at zero satisfies $`\delta \le \operatorname{dist}(g(\varphi(x)), g(0))` on the
+  nonzero points $`x` of $`N`, for a fixed $`\delta > 0`.
+* {forward}`Submodule.fg_of_forall_le_abs_eval_sub_eval_zero`: the same conclusion for a polynomial
+  $`p` with rational coefficients in rational coordinates given by an additive map
+  $`\varphi \colon V \to (\iota \to \mathbb{Q})`, with $`\delta \le |p (\varphi x) - p 0|` on the
+  nonzero points $`x` of $`N`.
 
 ## References
 
-* J. S. Milne, *Abelian Varieties* (course notes, version 2.0, 2008), proof of Theorem 10.15.
-* D. Mumford, *Abelian Varieties*, §19, proof of Theorem 3.
+* J. S. Milne, _Abelian Varieties_ (course notes, version 2.0, 2008), proof of Theorem 10.15.
+* D. Mumford, _Abelian Varieties_, §19, proof of Theorem 3.
 -/
 
 public section
@@ -51,9 +59,10 @@ namespace Submodule
 variable {V E : Type*} [AddCommGroup V] [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
 
-/-- An integer submodule `N` of `V` is finitely generated if some additive map `φ` into a
-finite-dimensional real normed space sends every nonzero point of `N` to a vector of norm at
-least a fixed `ε > 0`. No injectivity of `φ` is assumed: the bound forces it on `N`. -/
+/-- An integer submodule {lean}`N` of {lean}`V` is finitely generated if some additive map {lean}`φ`
+into a finite-dimensional real normed space sends every nonzero point of {lean}`N` to a vector of
+norm at least a fixed $`\varepsilon > 0`. No injectivity of {lean}`φ` is assumed: the bound forces
+it on {lean}`N`. -/
 theorem fg_of_forall_le_norm (N : Submodule ℤ V) (φ : V →+ E) {ε : ℝ} (hε : 0 < ε)
     (h : ∀ x ∈ N, x ≠ 0 → ε ≤ ‖φ x‖) : N.FG := by
   -- `φ` restricted to `N` is injective, so `N` is isomorphic to its image, which is discrete.
@@ -71,9 +80,10 @@ theorem fg_of_forall_le_norm (N : Submodule ℤ V) (φ : V →+ E) {ε : ℝ} (h
   have : Module.Finite ℤ N := Module.Finite.equiv (LinearEquiv.ofInjective f hf).symm
   exact Module.Finite.iff_fg.mp this
 
-/-- An integer submodule `N` of `V` is finitely generated if, for an additive map `φ` into a
-finite-dimensional real normed space and a function `g` continuous at zero, the values of `g` at the
-images of the nonzero points of `N` stay at distance at least a fixed `δ > 0` from `g 0`. -/
+/-- An integer submodule {lean}`N` of {lean}`V` is finitely generated if, for an additive map
+{lean}`φ` into a finite-dimensional real normed space and a function {lean}`g` continuous at zero,
+the values of {lean}`g` at the images of the nonzero points of {lean}`N` stay at distance at least a
+fixed $`\delta > 0` from {lean}`g 0`. -/
 theorem fg_of_continuousAt_of_forall_le_dist (N : Submodule ℤ V) (φ : V →+ E) {F : Type*}
     [PseudoMetricSpace F] {g : E → F} (hg : ContinuousAt g 0) {δ : ℝ} (hδ : 0 < δ)
     (h : ∀ x ∈ N, x ≠ 0 → δ ≤ dist (g (φ x)) (g 0)) : N.FG := by
@@ -81,12 +91,12 @@ theorem fg_of_continuousAt_of_forall_le_dist (N : Submodule ℤ V) (φ : V →+ 
   refine N.fg_of_forall_le_norm φ hε fun x hx hx0 ↦ le_of_not_gt fun hlt ↦ ?_
   exact (h x hx hx0).not_gt (hball (by rwa [dist_zero_right]))
 
-/-- An integer submodule `N` of `V` is finitely generated if, for rational coordinates
-`φ : V →+ (ι → ℚ)` and a polynomial `p` with rational coefficients, the values of `p` at the
-coordinates of the nonzero points of `N` differ from its value at zero by at least a fixed
-`δ > 0`. For instance, `p` may vanish at zero and be at least one in absolute value at the
-coordinates of every nonzero point of `N`. The index type `ι` may be infinite: only the finitely
-many variables of `p` matter. -/
+/-- An integer submodule {lean}`N` of {lean}`V` is finitely generated if, for rational coordinates
+{lean}`φ : V →+ (ι → ℚ)` and a polynomial {lean}`p` with rational coefficients, the values of
+{lean}`p` at the coordinates of the nonzero points of {lean}`N` differ from its value at zero by at
+least a fixed $`\delta > 0`. For instance, {lean}`p` may vanish at zero and be at least one in
+absolute value at the coordinates of every nonzero point of {lean}`N`. The index type {lean}`ι` may
+be infinite: only the finitely many variables of {lean}`p` matter. -/
 theorem fg_of_forall_le_abs_eval_sub_eval_zero {ι : Type*} (N : Submodule ℤ V)
     (φ : V →+ (ι → ℚ)) (p : MvPolynomial ι ℚ) {δ : ℚ} (hδ : 0 < δ)
     (h : ∀ x ∈ N, x ≠ 0 → δ ≤ |MvPolynomial.eval (φ x) p - MvPolynomial.eval 0 p|) : N.FG := by

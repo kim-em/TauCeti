@@ -7,19 +7,23 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.Algebra.Module.FinitePresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite projective presentations
 
-A finite projective presentation of a module is a right exact diagram
-`P₁ → P₀ → M → 0` with both `P₀` and `P₁` finitely generated projective.
-Every finitely presented module admits such a diagram, even over a non-Noetherian ring.
-Keeping the diagram explicit allows constructions such as the Auslander–Bridger transpose
-to compare different choices of presentation.
+A finite projective presentation of a module is a right exact diagram $`P_1 \to P_0 \to M \to 0`
+with both {forward (full := TauCeti.FiniteProjectivePresentation.P₀)}`P₀` and
+{forward (full := TauCeti.FiniteProjectivePresentation.P₁)}`P₁` finitely generated projective. Every
+finitely presented module admits such a diagram, even over a non-Noetherian ring. Keeping the
+diagram explicit allows constructions such as the Auslander–Bridger transpose to compare different
+choices of presentation.
 
 ## References
 
-* M. Auslander, M. Bridger, *Stable module theory*, Section 2.1.
+* M. Auslander, M. Bridger, _Stable module theory_, Section 2.1.
 -/
 
 public section
@@ -85,8 +89,9 @@ universe u v
 
 variable {A : Type u} [Ring A] (M : ModuleCat.{v} A) [Module.Finite A M] [Module.Projective A M]
 
-/-- The presentation `0 → M → M` of a finitely generated projective module `M`: its generators
-are `M` itself, its relation module is zero, and its augmentation is the identity. -/
+/-- The presentation $`0 \to M \to M` of a finitely generated projective module {lean}`M`: its
+generators are {lean}`M` itself, its relation module is zero, and its augmentation is the identity.
+-/
 def finiteProjectivePresentationOfProjective : FiniteProjectivePresentation M where
   P₀ := M
   P₁ := ModuleCat.of A PUnit
@@ -95,32 +100,32 @@ def finiteProjectivePresentationOfProjective : FiniteProjectivePresentation M wh
   exact := (LinearMap.exact_zero_iff_injective _ LinearMap.id).2 Function.injective_id
   surjective := Function.surjective_id
 
-/-- The generators of `M.finiteProjectivePresentationOfProjective` are `M`. -/
+/-- The generators of {lean}`M.finiteProjectivePresentationOfProjective` are {lean}`M`. -/
 @[simp]
 theorem finiteProjectivePresentationOfProjective_P₀ :
     M.finiteProjectivePresentationOfProjective.P₀ = M :=
   (rfl)
 
-/-- The presenting map of `M.finiteProjectivePresentationOfProjective` is zero. -/
+/-- The presenting map of {lean}`M.finiteProjectivePresentationOfProjective` is zero. -/
 @[simp]
 theorem finiteProjectivePresentationOfProjective_p :
     M.finiteProjectivePresentationOfProjective.p = 0 :=
   (rfl)
 
-/-- The augmentation of `M.finiteProjectivePresentationOfProjective` is the identity of `M`, along
-`finiteProjectivePresentationOfProjective_P₀`. -/
+/-- The augmentation of {lean}`M.finiteProjectivePresentationOfProjective` is the identity of
+{lean}`M`, along {name}`finiteProjectivePresentationOfProjective_P₀`. -/
 @[simp]
 theorem finiteProjectivePresentationOfProjective_π :
     M.finiteProjectivePresentationOfProjective.π =
       (CategoryTheory.eqToHom M.finiteProjectivePresentationOfProjective_P₀).hom :=
   (rfl)
 
-/-- The augmentation of `M.finiteProjectivePresentationOfProjective` is bijective. -/
+/-- The augmentation of {lean}`M.finiteProjectivePresentationOfProjective` is bijective. -/
 theorem finiteProjectivePresentationOfProjective_π_bijective :
     Function.Bijective M.finiteProjectivePresentationOfProjective.π :=
   Function.bijective_id
 
-/-- The presentation `0 → M → M` of a finitely generated projective module has zero relation
+/-- The presentation $`0 \to M \to M` of a finitely generated projective module has zero relation
 module. -/
 instance : Subsingleton M.finiteProjectivePresentationOfProjective.P₁ := by
   simpa only [finiteProjectivePresentationOfProjective, ModuleCat.coe_of] using

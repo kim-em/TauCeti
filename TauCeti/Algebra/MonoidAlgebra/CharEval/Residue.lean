@@ -7,21 +7,25 @@ module
 
 public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 public import TauCeti.Algebra.MonoidAlgebra.CharEval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Congruences of character evaluations modulo the maximal ideal
 
-Let `O` be a commutative local ring with residue field `κ` and `G` a commutative group. Two
-characters `ψ₁, ψ₂ : G →* Oˣ` whose values at every group element are congruent modulo the maximal
-ideal of `O` induce identical `O[G] →ₐ[O] κ` homomorphisms
-(`TauCeti.ofId_comp_charEval_eq_of_residue_eq`) and identical evaluations modulo `𝔪_O`
-(`TauCeti.residue_charEval_eq_of_residue_eq`).
+Let $`O` be a commutative local ring with residue field $`\kappa` and $`G` a commutative group. Two
+characters $`\psi_1, \psi_2`, monoid homomorphisms from $`G` to $`O^\times`, whose values at every
+group element are congruent modulo the maximal ideal of $`O` induce identical $`O`-algebra (from
+$`O[G]` to $`\kappa`) homomorphisms ({forward}`TauCeti.ofId_comp_charEval_eq_of_residue_eq`) and
+identical evaluations modulo $`\mathfrak{m}_O`
+({forward}`TauCeti.residue_charEval_eq_of_residue_eq`).
 
 ## Main results
 
-* `TauCeti.ofId_comp_charEval_eq_of_residue_eq` and
-  `TauCeti.residue_charEval_eq_of_residue_eq`: characters agreeing modulo `𝔪_O` induce equal
-  evaluations on `O[G]` modulo `𝔪_O`.
+* {forward}`TauCeti.ofId_comp_charEval_eq_of_residue_eq` and
+  {forward}`TauCeti.residue_charEval_eq_of_residue_eq`: characters agreeing modulo $`\mathfrak{m}_O`
+  induce equal evaluations on $`O[G]` modulo $`\mathfrak{m}_O`.
 -/
 
 public section
@@ -32,8 +36,9 @@ section ResidueEq
 
 variable {O G : Type*} [CommRing O] [IsLocalRing O] [CommGroup G]
 
-/-- Two characters whose values at every element of `G` agree modulo the maximal ideal of `O`
-induce identical `O`-algebra homomorphisms `O[G] →ₐ[O] ResidueField O`. -/
+/-- Two characters whose values at every element of {lean}`G` agree modulo the maximal ideal of
+{lean}`O` induce identical {lean}`O`-algebra homomorphisms
+{lean}`MonoidAlgebra O G →ₐ[O] IsLocalRing.ResidueField O`. -/
 theorem ofId_comp_charEval_eq_of_residue_eq {ψ₁ ψ₂ : G →* Oˣ}
     (h : ∀ g : G, IsLocalRing.residue O (ψ₁ g) = IsLocalRing.residue O (ψ₂ g)) :
     (Algebra.ofId O (IsLocalRing.ResidueField O)).comp ψ₁.charEval =
@@ -43,8 +48,8 @@ theorem ofId_comp_charEval_eq_of_residue_eq {ψ₁ ψ₂ : G →* Oˣ}
     simpa [IsLocalRing.ResidueField.algebraMap_eq] using h g
   · apply AlgHom.ext; intro a; simp
 
-/-- Two characters whose values at every element of `G` agree modulo the maximal ideal of `O`
-induce identical evaluations on `O[G]` modulo the maximal ideal of `O`. -/
+/-- Two characters whose values at every element of {lean}`G` agree modulo the maximal ideal of
+{lean}`O` induce identical evaluations on $`O[G]` modulo the maximal ideal of {lean}`O`. -/
 theorem residue_charEval_eq_of_residue_eq {ψ₁ ψ₂ : G →* Oˣ}
     (h : ∀ g : G, IsLocalRing.residue O (ψ₁ g) = IsLocalRing.residue O (ψ₂ g))
     (x : MonoidAlgebra O G) :

@@ -11,6 +11,9 @@ public import TauCeti.Algebra.Module.GradedModule.GradedObject
 public import TauCeti.Algebra.Module.GradedModule.TensorProduct.Basic
 public import TauCeti.Algebra.Module.GradedModule.TensorProduct.KoszulComm
 import Mathlib.Algebra.Category.ModuleCat.EpiMono
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing internal and native graded tensor products
@@ -21,11 +24,14 @@ homogeneous pure tensor to the tensor of its underlying elements. Thus equality 
 graded tensor can be checked in the underlying ungraded tensor product, over any commutative
 ring, without flatness assumptions on the modules.
 
-The inverse uses the internal decompositions and Mathlib's `TensorProduct.directSum`.
-The square `tensorProductGradedObjectIso_natural` relates `tensorHom` to the restriction of
-`TensorProduct.map` for degree-zero maps.
-The degreewise `tensorProductKoszulSymmetry` is the restriction of `koszulComm`; the comparison
-identifies it with `TensorProduct.gradedComm` in decomposition coordinates.
+The inverse uses the internal decompositions and Mathlib's {name}`TensorProduct.directSum`. The
+square
+{forward (full := TauCeti.InternalGrading.tensorProductGradedObjectIso_natural)}`tensorProductGradedObjectIso_natural`
+relates {name (full := CategoryTheory.GradedObject.Monoidal.tensorHom)}`tensorHom` to the
+restriction of {name}`TensorProduct.map` for degree-zero maps. The degreewise
+{forward (full := TauCeti.InternalGrading.tensorProductKoszulSymmetry)}`tensorProductKoszulSymmetry`
+is the restriction of {name (full := TauCeti.InternalGrading.koszulComm)}`koszulComm`; the
+comparison identifies it with {name}`TensorProduct.gradedComm` in decomposition coordinates.
 -/
 
 public section
@@ -165,8 +171,8 @@ theorem tensorProductGradedObjectIso_inv_tmul (G : InternalGrading R M ℤ)
   simpa only [Iso.toLinearEquiv_apply, e, Functor.mapIso_hom, Functor.mapIso_inv,
     GradedObject.eval_map] using (ModuleCat.hom_inv_apply e _).trans hforward.symm
 
-/-- The comparison `tensorProductGradedObjectIso` intertwines the native tensor of two
-degree-zero maps with the degreewise restriction of `TensorProduct.map`. -/
+/-- The comparison {name}`tensorProductGradedObjectIso` intertwines the native tensor of two
+degree-zero maps with the degreewise restriction of {name}`TensorProduct.map`. -/
 @[reassoc]
 theorem tensorProductGradedObjectIso_natural {M' N' : Type u}
     [AddCommGroup M'] [Module R M'] [AddCommGroup N'] [Module R N']
@@ -197,13 +203,13 @@ theorem tensorProductGradedObjectIso_natural {M' N' : Type u}
     tensorProductGradedObjectIso_hom_tmul]
   simp only [TensorProduct.map_tmul, LinearMap.IsHomogeneous.coe_restrict_apply]
 
-/-- The degreewise Koszul symmetry restricts `koszulComm` to each total-degree piece. -/
+/-- The degreewise Koszul symmetry restricts {name}`koszulComm` to each total-degree piece. -/
 noncomputable def tensorProductKoszulSymmetry (G : InternalGrading R M ℤ)
     (H : InternalGrading R N ℤ) :
     (G.tensorProduct H).toGradedObject ≅ (H.tensorProduct G).toGradedObject :=
   GradedObject.isoMk _ _ fun n ↦ ((G.isHomogeneous_koszulComm H).pieceEquiv n).toModuleIso
 
-/-- On underlying tensors the degreewise symmetry is the ambient `koszulComm`. -/
+/-- On underlying tensors the degreewise symmetry is the ambient {name}`koszulComm`. -/
 @[simp]
 theorem coe_tensorProductKoszulSymmetry_hom_apply (G : InternalGrading R M ℤ)
     (H : InternalGrading R N ℤ) (n : ℤ) (z : (G.tensorProduct H).piece n) :
@@ -212,7 +218,7 @@ theorem coe_tensorProductKoszulSymmetry_hom_apply (G : InternalGrading R M ℤ)
     ModuleCat.ofHom_apply, LinearEquiv.coe_toLinearMap]
   rw [LinearMap.IsHomogeneous.coe_pieceEquiv_apply]
 
-/-- On underlying tensors the inverse degreewise symmetry is the inverse of `koszulComm`. -/
+/-- On underlying tensors the inverse degreewise symmetry is the inverse of {name}`koszulComm`. -/
 @[simp]
 theorem coe_tensorProductKoszulSymmetry_inv_apply (G : InternalGrading R M ℤ)
     (H : InternalGrading R N ℤ) (n : ℤ) (z : (H.tensorProduct G).piece n) :
@@ -221,8 +227,8 @@ theorem coe_tensorProductKoszulSymmetry_inv_apply (G : InternalGrading R M ℤ)
     ModuleCat.ofHom_apply, LinearEquiv.coe_toLinearMap]
   rw [LinearMap.IsHomogeneous.coe_pieceEquiv_symm_apply]
 
-/-- Via the tensor comparison, the degreewise symmetry sends a pure tensor in the `(p, q)`
-summand to its signed swap in the `(q, p)` summand. -/
+/-- Via the tensor comparison, the degreewise symmetry sends a pure tensor in the $`(p, q)`
+summand to its signed swap in the $`(q, p)` summand. -/
 @[simp]
 theorem tensorProductKoszulSymmetry_hom_tmul (G : InternalGrading R M ℤ)
     (H : InternalGrading R N ℤ) {p q n : ℤ} (h : p + q = n)
@@ -281,8 +287,8 @@ theorem tensorProductKoszulSymmetry_natural (G : InternalGrading R M ℤ)
   simpa only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap] using
     LinearMap.congr_fun (G.koszulComm_natural H hf hg) z
 
-/-- Via the tensor comparison and the decompositions of the factors, the degreewise Koszul
-symmetry agrees with Mathlib's `TensorProduct.gradedComm` on each native graded tensor piece. -/
+/-- Via the tensor comparison and the decompositions of the factors, the degreewise Koszul symmetry
+agrees with Mathlib's {name}`TensorProduct.gradedComm` on each native graded tensor piece. -/
 theorem tensorProductKoszulSymmetry_hom_gradedComm (G : InternalGrading R M ℤ)
     (H : InternalGrading R N ℤ) (n : ℤ)
     (z : (tensorObj G.toGradedObject H.toGradedObject n : ModuleCat R)) :

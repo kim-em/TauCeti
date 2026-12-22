@@ -14,76 +14,86 @@ import Mathlib.LinearAlgebra.StdBasis
 import Mathlib.RingTheory.Finiteness.Cardinality
 -- Private: a finitely generated projective module is a direct summand of some `Rⁿ`.
 import Mathlib.RingTheory.Finiteness.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generators of a module category and the double centralizer
 
-An `R`-module `M` is a **generator** (`TauCeti.Module.IsGenerator`) when finitely many linear forms
-`φᵢ : M →ₗ[R] R` and vectors `mᵢ : M` satisfy `∑ᵢ φᵢ(mᵢ) = 1`. Equivalently, the images of the
-linear forms on `M` span `R`, that is, the trace ideal of `M` is `R`
-(`TauCeti.Module.isGenerator_iff_iSup_range_eq_top`), and `R` is a quotient of a finite power
-`Mⁿ` (`TauCeti.Module.isGenerator_iff_exists_surjective`). Then every `R`-module is the sum of the
-images of the linear maps out of `M` (`TauCeti.Module.IsGenerator.iSup_range_eq_top`), which is the
-categorical meaning of the word.
+An $`R`-module $`M` is a *generator* ({forward}`TauCeti.Module.IsGenerator`) when finitely many
+linear forms $`\varphi_i \colon M \to R` and vectors $`m_i : M` satisfy
+$`\sum_i \varphi_i(m_i) = 1`. Equivalently, the images of the linear forms on $`M` span $`R`, that
+is, the trace ideal of $`M` is $`R` ({forward}`TauCeti.Module.isGenerator_iff_iSup_range_eq_top`),
+and $`R` is a quotient of a finite power $`M^n`
+({forward}`TauCeti.Module.isGenerator_iff_exists_surjective`). Then every $`R`-module is the sum of
+the images of the linear maps out of $`M` ({forward}`TauCeti.Module.IsGenerator.iSup_range_eq_top`),
+which is the categorical meaning of the word.
 
-Let `Γ = Module.End R M`, acting on `M` by evaluation. For a generator, `M` is a finitely generated
-projective `Γ`-module, being a direct summand of `Γⁿ`, and the action map `R → Module.End Γ M` is
-bijective (`TauCeti.toModuleEnd_moduleEnd_bijective_of_isGenerator`): `R` is recovered as the ring
-of `Γ`-linear endomorphisms of `M`. This is the **double centralizer property of a generator**.
-It is the step of Morita theory that recovers a ring from a progenerator of its module category,
-and the step of the Morita-Tachikawa correspondence that recovers an algebra from a
+Let $`\Gamma = \operatorname{End}_R(M)`, acting on $`M` by evaluation. For a generator, $`M` is a
+finitely generated projective $`\Gamma`-module, being a direct summand of $`\Gamma^n`, and the
+action map $`R \to \operatorname{End}_\Gamma(M)` is bijective
+({forward}`TauCeti.toModuleEnd_moduleEnd_bijective_of_isGenerator`): $`R` is recovered as the ring
+of $`\Gamma`-linear endomorphisms of $`M`. This is the *double centralizer property of a generator*.
+It is the step of Morita theory that recovers a ring from a progenerator of its module category, and
+the step of the Morita-Tachikawa correspondence that recovers an algebra from a
 generator-cogenerator.
 
-In the other direction, a finitely generated projective module is a generator for modules over
-its endomorphism ring (`TauCeti.Module.isGenerator_end_of_projective`), through a dual basis. This
-is the generator half of the converse of the Morita-Tachikawa correspondence.
+In the other direction, a finitely generated projective module is a generator for modules over its
+endomorphism ring ({forward}`TauCeti.Module.isGenerator_end_of_projective`), through a dual basis.
+This is the generator half of the converse of the Morita-Tachikawa correspondence.
 
-Unlike `TauCeti.toModuleEnd_moduleEnd_bijective` of
-`TauCeti.RingTheory.Semisimple.DoubleCentralizer`, which rests on the Jacobson density theorem,
-nothing is assumed of `R` or of `M` beyond being a
-generator: `R` is any semiring, and `M` need not be semisimple or finitely generated over `R`. For
-instance `R` itself is a generator over every ring, and it is semisimple only over a semisimple
-ring.
+Unlike
+{name (scope := "TauCeti.RingTheory.Semisimple.DoubleCentralizer")}`TauCeti.toModuleEnd_moduleEnd_bijective`
+of {module -checked}`TauCeti.RingTheory.Semisimple.DoubleCentralizer`, which rests on the Jacobson
+density theorem, nothing is assumed of $`R` or of $`M` beyond being a generator: $`R` is any
+semiring, and $`M` need not be semisimple or finitely generated over $`R`. For instance $`R` itself
+is a generator over every ring, and it is semisimple only over a semisimple ring.
 
 ## Implementation notes
 
-Both results come from one family of endomorphisms. For `x : M`, the map `y ↦ φᵢ(y) • x` lies in
-`Γ`, so a `Γ`-linear `f` commutes with it; applied to `∑ᵢ φᵢ(mᵢ) • x = x` this gives
-`f x = (∑ᵢ φᵢ(f mᵢ)) • x`. The same maps give the splitting `x ↦ (y ↦ φᵢ(y) • x)ᵢ` of the
-evaluation `Γⁿ → M`, `(gᵢ) ↦ ∑ᵢ gᵢ(mᵢ)`.
+Both results come from one family of endomorphisms. For $`x : M`, the map
+$`y \mapsto \varphi_i(y) \cdot x` lies in $`\Gamma`, so a $`\Gamma`-linear $`f` commutes with it;
+applied to $`\sum_i \varphi_i(m_i) \cdot x = x` this gives
+$`f(x) = \left(\sum_i \varphi_i(f(m_i))\right) \cdot x`. The same maps give the splitting
+$`x \mapsto (y \mapsto \varphi_i(y) \cdot x)_i` of the evaluation $`\Gamma^n \to M`,
+$`(g_i) \mapsto \sum_i g_i(m_i)`.
 
 ## Main definitions
 
-* `TauCeti.Module.IsGenerator R M`: `M` is a generator of the category of `R`-modules.
-* `TauCeti.ringEquivEndEndOfIsGenerator`: the double centralizer isomorphism
-  `R ≃+* Module.End (Module.End R M) M` of a generator, and
-  `TauCeti.algEquivEndEndOfIsGenerator` its form as an isomorphism of algebras over a compatible
-  commutative base ring.
+* {forward}`TauCeti.Module.IsGenerator` $`R` $`M`: $`M` is a generator of the category of
+  $`R`-modules.
+* {forward}`TauCeti.ringEquivEndEndOfIsGenerator`: the double centralizer isomorphism
+  $`R \simeq_{+*} \operatorname{End}_{\operatorname{End}_R(M)}(M)` of a generator, and
+  {forward}`TauCeti.algEquivEndEndOfIsGenerator` its form as an isomorphism of algebras over a
+  compatible commutative base ring.
 
 ## Main results
 
-* `TauCeti.Module.isGenerator_iff_iSup_range_eq_top` and
-  `TauCeti.Module.isGenerator_iff_exists_surjective`: the trace-ideal and finite-power
+* {forward}`TauCeti.Module.isGenerator_iff_iSup_range_eq_top` and
+  {forward}`TauCeti.Module.isGenerator_iff_exists_surjective`: the trace-ideal and finite-power
   characterizations.
-* `TauCeti.Module.IsGenerator.iSup_range_eq_top`: every module is generated by images of `M`.
-* `TauCeti.Module.IsGenerator.of_surjective`: a module mapping onto a generator is a generator; so
-  `R`, nonzero free modules and products with a generator factor are generators.
-* `TauCeti.Module.IsGenerator.exists_surjective_of_finite` and
-  `TauCeti.Module.IsGenerator.exists_comp_eq_id_of_projective`: a finitely generated module is a
-  quotient, and a finitely generated projective module a direct summand, of a finite power of a
+* {forward}`TauCeti.Module.IsGenerator.iSup_range_eq_top`: every module is generated by images of
+  $`M`.
+* {forward}`TauCeti.Module.IsGenerator.of_surjective`: a module mapping onto a generator is a
+  generator; so $`R`, nonzero free modules and products with a generator factor are generators.
+* {forward}`TauCeti.Module.IsGenerator.exists_surjective_of_finite` and
+  {forward}`TauCeti.Module.IsGenerator.exists_comp_eq_id_of_projective`: a finitely generated module
+  is a quotient, and a finitely generated projective module a direct summand, of a finite power of a
   generator.
-* `TauCeti.Module.IsGenerator.finite_end` and `TauCeti.Module.IsGenerator.projective_end`: a
-  generator is finitely generated and projective over its endomorphism ring.
-* `TauCeti.Module.isGenerator_end_of_projective`: dually, a finitely generated projective module
-  is a generator over its endomorphism ring.
-* `TauCeti.toModuleEnd_moduleEnd_bijective_of_isGenerator`: **the double centralizer property of a
-  generator**.
+* {forward}`TauCeti.Module.IsGenerator.finite_end` and
+  {forward}`TauCeti.Module.IsGenerator.projective_end`: a generator is finitely generated and
+  projective over its endomorphism ring.
+* {forward}`TauCeti.Module.isGenerator_end_of_projective`: dually, a finitely generated projective
+  module is a generator over its endomorphism ring.
+* {forward}`TauCeti.toModuleEnd_moduleEnd_bijective_of_isGenerator`: *the double centralizer
+  property of a generator*.
 
 ## References
 
-* T. Y. Lam, *Lectures on Modules and Rings*, GTM 189, §18 (generators, the trace ideal, and the
+* T. Y. Lam, _Lectures on Modules and Rings_, GTM 189, §18 (generators, the trace ideal, and the
   balance of a generator over its endomorphism ring).
-* F. W. Anderson and K. R. Fuller, *Rings and Categories of Modules*, GTM 13, §§8 and 17.
+* F. W. Anderson and K. R. Fuller, _Rings and Categories of Modules_, GTM 13, §§8 and 17.
 -/
 
 public section
@@ -94,13 +104,14 @@ open Module
 
 variable (R : Type*) [Semiring R] (M : Type*) [AddCommMonoid M] [Module R M]
 
-/-- An `R`-module `M` is a **generator** of the category of `R`-modules when finitely many linear
-forms `φᵢ` on `M` and vectors `mᵢ` of `M` satisfy `∑ᵢ φᵢ(mᵢ) = 1`; that is, the trace ideal of `M`,
-spanned by the images of all linear forms on `M`, is all of `R`
-(`TauCeti.Module.isGenerator_iff_iSup_range_eq_top`). Equivalently, `R` is a quotient of a finite
-power of `M` (`TauCeti.Module.isGenerator_iff_exists_surjective`), and then every `R`-module is
-the sum of the images of the linear maps out of `M`
-(`TauCeti.Module.IsGenerator.iSup_range_eq_top`). -/
+/-- An {lean}`R`-module {lean}`M` is a *generator* of the category of {lean}`R`-modules when
+finitely many linear forms $`\varphi_i` on {lean}`M` and vectors $`m_i` of {lean}`M` satisfy
+$`\sum_i \varphi_i(m_i) = 1`; that is, the trace ideal of {lean}`M`, spanned by the images of all
+linear forms on {lean}`M`, is all of {lean}`R`
+({forward}`TauCeti.Module.isGenerator_iff_iSup_range_eq_top`). Equivalently, {lean}`R` is a quotient
+of a finite power of {lean}`M` ({forward}`TauCeti.Module.isGenerator_iff_exists_surjective`), and
+then every {lean}`R`-module is the sum of the images of the linear maps out of {lean}`M`
+({forward}`TauCeti.Module.IsGenerator.iSup_range_eq_top`). -/
 class Module.IsGenerator : Prop where
   exists_sum_eq_one : ∃ (n : ℕ) (φ : Fin n → M →ₗ[R] R) (m : Fin n → M), ∑ i, φ i (m i) = 1
 
@@ -108,15 +119,15 @@ namespace Module
 
 variable {R M}
 
-/-- The defining property of a generator: finitely many linear forms `φᵢ` and vectors `mᵢ` with
-`∑ᵢ φᵢ(mᵢ) = 1`. -/
+/-- The defining property of a generator: finitely many linear forms $`\varphi_i` and vectors $`m_i`
+with $`\sum_i \varphi_i(m_i) = 1`. -/
 theorem isGenerator_iff_exists_sum_eq_one :
     IsGenerator R M ↔
       ∃ (n : ℕ) (φ : Fin n → M →ₗ[R] R) (m : Fin n → M), ∑ i, φ i (m i) = 1 :=
   ⟨fun h ↦ h.exists_sum_eq_one, fun h ↦ ⟨h⟩⟩
 
-/-- **Every module is generated by a generator**: for a generator `M`, every `R`-module `N` is the
-sum of the images of the linear maps `M →ₗ[R] N`. -/
+/-- *Every module is generated by a generator*: for a generator {lean}`M`, every {lean}`R`-module
+{lean}`N` is the sum of the images of the linear maps {lean}`M →ₗ[R] N`. -/
 theorem IsGenerator.iSup_range_eq_top [IsGenerator R M] (N : Type*) [AddCommMonoid N]
     [Module R N] : ⨆ f : M →ₗ[R] N, LinearMap.range f = ⊤ := by
   obtain ⟨n, φ, m, h⟩ := IsGenerator.exists_sum_eq_one (R := R) (M := M)
@@ -127,8 +138,8 @@ theorem IsGenerator.iSup_range_eq_top [IsGenerator R M] (N : Type*) [AddCommMono
   exact Submodule.sum_mem _ fun i _ ↦
     Submodule.mem_iSup_of_mem ((φ i).smulRight x) (LinearMap.mem_range_self _ _)
 
-/-- **The trace-ideal characterization**: `M` is a generator exactly when the images of the linear
-forms on `M` span `R`. -/
+/-- *The trace-ideal characterization*: {lean}`M` is a generator exactly when the images of the
+linear forms on {lean}`M` span {lean}`R`. -/
 theorem isGenerator_iff_iSup_range_eq_top :
     IsGenerator R M ↔ ⨆ φ : M →ₗ[R] R, LinearMap.range φ = ⊤ := by
   refine ⟨fun _ ↦ IsGenerator.iSup_range_eq_top R, fun h ↦ ⟨?_⟩⟩
@@ -141,8 +152,8 @@ theorem isGenerator_iff_iSup_range_eq_top :
   · rintro _ _ ⟨n, φ, m, rfl⟩ ⟨k, ψ, m', rfl⟩
     exact ⟨n + k, Fin.append φ ψ, Fin.append m m', by simp [Fin.sum_univ_add]⟩
 
-/-- **The finite-power characterization**: `M` is a generator exactly when `R` is a quotient of a
-finite power of `M`. -/
+/-- *The finite-power characterization*: {lean}`M` is a generator exactly when {lean}`R` is a
+quotient of a finite power of {lean}`M`. -/
 theorem isGenerator_iff_exists_surjective :
     IsGenerator R M ↔ ∃ (n : ℕ) (f : (Fin n → M) →ₗ[R] R), Function.Surjective f := by
   refine ⟨fun ⟨n, φ, m, h⟩ ↦ ⟨n, ∑ i, φ i ∘ₗ LinearMap.proj i, fun r ↦ ⟨fun i ↦ r • m i, ?_⟩⟩,
@@ -162,7 +173,7 @@ theorem of_surjective {N : Type*} [AddCommMonoid N] [Module R N] [IsGenerator R 
   choose m' hm' using fun i ↦ hf (m i)
   exact ⟨n, fun i ↦ φ i ∘ₗ f, m', by simpa [hm'] using h⟩
 
-/-- An `R`-module isomorphic to a generator is a generator. -/
+/-- An {lean}`R`-module isomorphic to a generator is a generator. -/
 theorem of_linearEquiv {N : Type*} [AddCommMonoid N] [Module R N] [IsGenerator R N]
     (e : M ≃ₗ[R] N) : IsGenerator R M :=
   of_surjective e.toLinearMap e.surjective
@@ -171,7 +182,7 @@ theorem of_linearEquiv {N : Type*} [AddCommMonoid N] [Module R N] [IsGenerator R
 instance self : IsGenerator R R :=
   ⟨1, fun _ ↦ LinearMap.id, fun _ ↦ 1, by simp⟩
 
-/-- A nonzero free module is a generator: a coordinate form takes the value `1` on its basis
+/-- A nonzero free module is a generator: a coordinate form takes the value $`1` on its basis
 vector. -/
 instance of_free [Module.Free R M] [Nontrivial M] : IsGenerator R M :=
   let b := Module.Free.chooseBasis R M
@@ -189,7 +200,9 @@ instance prod_right {N : Type*} [AddCommMonoid N] [Module R N] [IsGenerator R N]
     IsGenerator R (M × N) :=
   of_surjective (LinearMap.snd R M N) LinearMap.snd_surjective
 
-/-- A generator is faithful: `r = ∑ᵢ φᵢ(r • mᵢ)` is determined by the action of `r` on `M`. -/
+/-- A generator is faithful: $`r = \sum_i \varphi_i(r \cdot m_i)` is determined by the action of
+$`r` on {lean}`M`.
+-/
 instance faithfulSMul [IsGenerator R M] : FaithfulSMul R M where
   eq_of_smul_eq_smul {r s} h := by
     obtain ⟨n, φ, m, h1⟩ := IsGenerator.exists_sum_eq_one (R := R) (M := M)
@@ -197,8 +210,9 @@ instance faithfulSMul [IsGenerator R M] : FaithfulSMul R M where
     rw [key r, key s]
     simp only [h]
 
-/-- **Every finitely generated module is a quotient of a finite power of a generator**: `Q` is a
-quotient of some `Rᵏ`, and `R` is a quotient of some `Mⁿ`, so `Q` is a quotient of `Mᵏⁿ`. -/
+/-- *Every finitely generated module is a quotient of a finite power of a generator*: {lean}`Q` is a
+quotient of some $`R^k`, and {lean}`R` is a quotient of some $`M^n`, so {lean}`Q` is a quotient of
+$`M^{kn}`. -/
 theorem exists_surjective_of_finite [IsGenerator R M] (Q : Type*) [AddCommMonoid Q] [Module R Q]
     [Module.Finite R Q] : ∃ (n : ℕ) (f : (Fin n → M) →ₗ[R] Q), Function.Surjective f := by
   obtain ⟨k, q, hq⟩ := Module.Finite.exists_fin' R Q
@@ -211,8 +225,8 @@ theorem exists_surjective_of_finite [IsGenerator R M] (Q : Type*) [AddCommMonoid
   exact ⟨k * n, q ∘ₗ LinearMap.pi (fun i ↦ p ∘ₗ LinearMap.proj i) ∘ₗ e.toLinearMap,
     hq.comp (hpi.comp e.surjective)⟩
 
-/-- **A finitely generated projective module is a direct summand of a finite power of a
-generator.** This generalizes `Module.Finite.exists_comp_eq_id_of_projective`, the case `M = R`. -/
+/-- *A finitely generated projective module is a direct summand of a finite power of a generator.*
+This generalizes {name}`Module.Finite.exists_comp_eq_id_of_projective`, the case $`M = R`. -/
 theorem exists_comp_eq_id_of_projective [IsGenerator R M] (Q : Type*) [AddCommMonoid Q]
     [Module R Q] [Module.Finite R Q] [Module.Projective R Q] :
     ∃ (n : ℕ) (f : (Fin n → M) →ₗ[R] Q) (g : Q →ₗ[R] Fin n → M),
@@ -229,8 +243,9 @@ namespace IsGenerator
 
 variable [IsGenerator R M]
 
-/-- A generator `M` is a direct summand of a finite free module over `Γ = Module.End R M`: the
-evaluation `Γⁿ → M`, `(gᵢ) ↦ ∑ᵢ gᵢ(mᵢ)`, is split by `x ↦ (y ↦ φᵢ(y) • x)ᵢ`. -/
+/-- A generator {lean}`M` is a direct summand of a finite free module over
+$`\Gamma = \operatorname{End}_R(M)`: the evaluation $`\Gamma^n \to M`,
+$`(g_i) \mapsto \sum_i g_i(m_i)`, is split by $`x \mapsto (y \mapsto \varphi_i(y) \cdot x)_i`. -/
 private theorem exists_comp_eq_id :
     ∃ (n : ℕ) (p : (Fin n → Module.End R M) →ₗ[Module.End R M] M)
       (s : M →ₗ[Module.End R M] Fin n → Module.End R M), p ∘ₗ s = LinearMap.id := by
@@ -258,9 +273,9 @@ end IsGenerator
 
 /-! ### A finitely generated projective module over its endomorphism ring -/
 
-/-- **A finitely generated projective module is a generator over its endomorphism ring.** A
-finitely generated projective `R`-module `M` is a generator for modules over `Module.End R M`, which
-acts on `M` by evaluation. -/
+/-- *A finitely generated projective module is a generator over its endomorphism ring.* A finitely
+generated projective {lean}`R`-module {lean}`M` is a generator for modules over
+{lean}`Module.End R M`, which acts on {lean}`M` by evaluation. -/
 instance isGenerator_end_of_projective [Module.Finite R M] [Module.Projective R M] :
     IsGenerator (Module.End R M) M := by
   -- A dual basis `x = ∑ᵢ gᵢ(x) • xᵢ` of `M` gives the linear forms `sᵢ : y ↦ (x ↦ gᵢ(x) • y)`
@@ -282,9 +297,10 @@ end Module
 
 open Module
 
-/-- **The double centralizer property of a generator.** For a generator `M` of the category of
-`R`-modules, the action map `R → Module.End Γ M`, for `Γ = Module.End R M`, is bijective: `R` is
-exactly the ring of `Γ`-linear endomorphisms of `M`. -/
+/-- *The double centralizer property of a generator.* For a generator {lean}`M` of the category of
+{lean}`R`-modules, the action map $`R \to \operatorname{End}_\Gamma(M)`, for
+$`\Gamma = \operatorname{End}_R(M)`, is bijective: {lean}`R` is exactly the ring of $`\Gamma`-linear
+endomorphisms of {lean}`M`. -/
 theorem toModuleEnd_moduleEnd_bijective_of_isGenerator [IsGenerator R M] :
     Function.Bijective (Module.toModuleEnd (Module.End R M) M (S := R)) := by
   refine ⟨fun _ _ h ↦ eq_of_smul_eq_smul (α := M) fun m ↦ LinearMap.congr_fun h m, fun f ↦ ?_⟩
@@ -298,7 +314,7 @@ theorem toModuleEnd_moduleEnd_bijective_of_isGenerator [IsGenerator R M] :
   simp [Module.End.smul_def]
 
 /-- The double centralizer property of a generator as a ring isomorphism
-`R ≃+* Module.End (Module.End R M) M`. -/
+{lean}`R ≃+* Module.End (Module.End R M) M`. -/
 noncomputable def ringEquivEndEndOfIsGenerator [IsGenerator R M] :
     R ≃+* Module.End (Module.End R M) M :=
   RingEquiv.ofBijective _ (toModuleEnd_moduleEnd_bijective_of_isGenerator R M)
@@ -318,8 +334,8 @@ theorem ringEquivEndEndOfIsGenerator_symm_smul [IsGenerator R M]
 
 variable (R M)
 
-/-- The double centralizer property of a generator as an isomorphism of `K`-algebras, for a
-commutative base ring `K` acting on `M` compatibly with `R`. -/
+/-- The double centralizer property of a generator as an isomorphism of {lean}`K`-algebras, for a
+commutative base ring {lean}`K` acting on {lean}`M` compatibly with {lean}`R`. -/
 noncomputable def algEquivEndEndOfIsGenerator (K : Type*) [CommSemiring K] [Algebra K R]
     [Module K M] [IsScalarTower K R M] [IsGenerator R M] :
     R ≃ₐ[K] Module.End (Module.End R M) M :=

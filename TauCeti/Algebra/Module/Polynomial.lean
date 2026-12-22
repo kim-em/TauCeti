@@ -7,18 +7,21 @@ module
 
 public import Mathlib.Algebra.Polynomial.Degree.Support
 public import Mathlib.RingTheory.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial modules
 
-Elementary facts about modules over a polynomial ring `k[X]`.
+Elementary facts about modules over a polynomial ring $`k[X]`.
 
 ## Main results
 
-* `LinearMap.map_smul_eq_sum_support_coeff_smul`: a `k`-linear map on a `k[X]`-module
-  evaluates on `a • z` as a coefficient-weighted sum of the values on `X ^ n • z`.
-* `LinearMap.map_X_pow_smul_smul_eq`: the values of such a functional on `X ^ j • a • t`, when it
-  is `1` on `X ^ n • t` and `0` on the other `X ^ l • t`.
+* {forward}`LinearMap.map_smul_eq_sum_support_coeff_smul`: a $`k`-linear map on a $`k[X]`-module
+  evaluates on $`a \cdot z` as a coefficient-weighted sum of the values on $`X^n \cdot z`.
+* {forward}`LinearMap.map_X_pow_smul_smul_eq`: the values of such a functional on
+  $`X^j \cdot a \cdot t`, when it is $`1` on $`X^n \cdot t` and $`0` on the other $`X^l \cdot t`.
 -/
 
 public section
@@ -32,8 +35,8 @@ variable {k M N : Type*} [CommSemiring k] [AddCommMonoid M] [Module k M] [Module
 
 namespace LinearMap
 
-/-- A `k`-linear map on a `k[X]`-module evaluates on `a • z` as the sum of the values on
-`X ^ n • z`, weighted by the coefficients of `a`. -/
+/-- A {lean}`k`-linear map on a $`k[X]`-module evaluates on $`a \cdot z` as the sum of the values on
+$`X^n \cdot z`, weighted by the coefficients of {lean}`a`. -/
 theorem map_smul_eq_sum_support_coeff_smul [AddCommMonoid N] [Module k N] (φ : M →ₗ[k] N)
     (a : k[X]) (z : M) :
     φ (a • z) = ∑ n ∈ a.support, a.coeff n • φ ((X ^ n : k[X]) • z) := by
@@ -42,8 +45,9 @@ theorem map_smul_eq_sum_support_coeff_smul [AddCommMonoid N] [Module k N] (φ : 
   refine Finset.sum_congr rfl fun n _ ↦ ?_
   rw [mul_smul, ← algebraMap_eq, algebraMap_smul, map_smul]
 
-/-- If `φ` is `1` on `X ^ n • t` and `0` on the other `X ^ l • t`, then on `X ^ j • a • t` it
-reads off the coefficient `a.coeff (n - j)` when `j ≤ n`, and is `0` otherwise. -/
+/-- If {lean}`φ` is $`1` on $`X^n \cdot t` and $`0` on the other $`X^l \cdot t`, then on
+$`X^j \cdot a \cdot t` it reads off the coefficient {lean}`a.coeff (n - j)` when $`j \le n`, and is
+$`0` otherwise. -/
 theorem map_X_pow_smul_smul_eq (φ : M →ₗ[k] k) {n : ℕ} {t : M}
     (hφt : ∀ l : ℕ, φ ((X ^ l : k[X]) • t) = if l = n then 1 else 0) (a : k[X]) (j : ℕ) :
     φ ((X ^ j : k[X]) • a • t) = if j ≤ n then a.coeff (n - j) else 0 := by

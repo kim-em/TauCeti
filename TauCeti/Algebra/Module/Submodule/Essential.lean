@@ -8,58 +8,65 @@ module
 public import Mathlib.LinearAlgebra.Quotient.Basic
 public import TauCeti.Order.Essential
 import TauCeti.Order.MaximalDisjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Essential submodules
 
-A submodule `N` of `M` is **essential** (also called *large*) when it is indispensable for
-separating points of `M`: whenever `N ⊓ K = ⊥` for a submodule `K`, already `K = ⊥`. Essential
-submodules are the notion dual to the superfluous submodules of
-`TauCeti/Algebra/Module/Submodule/Superfluous.lean`, and a monomorphism `M ↪ Q` is an injective
-envelope exactly when `Q` is injective and the image is essential in `Q`.
+A submodule $`N` of $`M` is *essential* (also called _large_) when it is indispensable for
+separating points of $`M`: whenever $`N \sqcap K = \bot` for a submodule $`K`, already $`K = \bot`.
+Essential submodules are the notion dual to the superfluous submodules of
+{module -checked}`TauCeti.Algebra.Module.Submodule.Superfluous`, and a monomorphism
+$`M \hookrightarrow Q` is an injective envelope exactly when $`Q` is injective and the image is
+essential in $`Q`.
 
 Mathlib has neither this predicate nor injective envelopes. The predicate is
-`TauCeti.IsEssential` from `TauCeti.Order.Essential`, read in the submodule lattice, and its lattice
-API lives there: essential submodules are closed upwards and under binary infima, `⊥` is essential
-exactly for the zero module (`TauCeti.isEssential_bot_iff` with `Submodule.subsingleton_iff`), and
-over an atomic submodule lattice they are exactly the submodules containing every simple submodule
-(`TauCeti.isEssential_iff_forall_atom_le`). This file adds the module-theoretic part: the pointwise
-criterion and transport along semilinear maps.
+{name}`TauCeti.IsEssential` from {module}`TauCeti.Order.Essential`, read in the submodule lattice,
+and its lattice API lives there: essential submodules are closed upwards and under binary infima,
+$`\bot` is essential exactly for the zero module ({name}`TauCeti.isEssential_bot_iff` with
+{name}`Submodule.subsingleton_iff`), and over an atomic submodule lattice they are exactly the
+submodules containing every simple submodule ({name}`TauCeti.isEssential_iff_forall_atom_le`). This
+file adds the module-theoretic part: the pointwise criterion and transport along semilinear maps.
 
 The duality with superfluity is not formal — there is no order isomorphism between the submodule
 lattices of a module and of a dual object — so the statements are proved, not transported. Two of
 them are genuinely less symmetric than their superfluous counterparts: the image of an essential
 submodule is essential only along an embedding whose own image is essential
-(`TauCeti.IsEssential.map`, the analogue of `TauCeti.IsSuperfluous.comap`), while the preimage is
-essential along **any** semilinear map with surjective ring homomorphism
-(`TauCeti.IsEssential.comap`, the analogue of `TauCeti.IsSuperfluous.map`).
+({forward}`TauCeti.IsEssential.map`, the analogue of
+{name (scope := "TauCeti.Algebra.Module.Submodule.Superfluous")}`TauCeti.IsSuperfluous.comap`),
+while the preimage is essential along *any* semilinear map with surjective ring homomorphism
+({forward}`TauCeti.IsEssential.comap`, the analogue of
+{name (scope := "TauCeti.Algebra.Module.Submodule.Superfluous")}`TauCeti.IsSuperfluous.map`).
 
 ## Main results
 
-* `TauCeti.isEssential_iff_forall_exists_smul`: a submodule is essential exactly when every nonzero
-  element has a nonzero multiple in it.
-* `TauCeti.isEssential_comap_subtype_iff` and `TauCeti.isEssential_comap_subtype_sSup`: the same
-  criterion for the trace of `N` on a submodule `P`, and the union of a directed family of
-  essential extensions of `N` inside `M` is again one.
-* `TauCeti.IsEssential.comap`: the preimage of an essential submodule under any semilinear map
-  (along a surjective ring homomorphism) is essential.
-* `TauCeti.IsEssential.map`: the image of an essential submodule under an embedding whose range is
-  itself essential is essential; `TauCeti.isEssential_map_equiv_iff` records that along an
-  equivalence this is an equivalence. This is what makes injective envelopes compose.
-* `TauCeti.IsEssential.injective_of_injective_comp` and
-  `TauCeti.isEssential_range_iff_forall_injective`: an embedding has essential range exactly when
-  it is an *essential monomorphism*, that is, when every map out of its target whose composite with
-  it is injective is itself injective. This is the minimality that makes an injective envelope an
-  injective envelope.
-* `TauCeti.isEssential_range_mkQ_comp_subtype`: if `K` is maximal among the submodules disjoint from
-  `E`, then `E` has essential image in `M ⧸ K`.
-* `LinearMap.exists_injective_and_isEssential_range_mkQ_comp` makes an embedding essential by
-  passing to a quotient of its target.
+* {forward}`TauCeti.isEssential_iff_forall_exists_smul`: a submodule is essential exactly when every
+  nonzero element has a nonzero multiple in it.
+* {forward}`TauCeti.isEssential_comap_subtype_iff` and
+  {forward}`TauCeti.isEssential_comap_subtype_sSup`: the same criterion for the trace of $`N` on a
+  submodule $`P`, and the union of a directed family of essential extensions of $`N` inside $`M` is
+  again one.
+* {forward}`TauCeti.IsEssential.comap`: the preimage of an essential submodule under any semilinear
+  map (along a surjective ring homomorphism) is essential.
+* {forward}`TauCeti.IsEssential.map`: the image of an essential submodule under an embedding whose
+  range is itself essential is essential; {forward}`TauCeti.isEssential_map_equiv_iff` records that
+  along an equivalence this is an equivalence. This is what makes injective envelopes compose.
+* {forward}`TauCeti.IsEssential.injective_of_injective_comp` and
+  {forward}`TauCeti.isEssential_range_iff_forall_injective`: an embedding has essential range
+  exactly when it is an _essential monomorphism_, that is, when every map out of its target whose
+  composite with it is injective is itself injective. This is the minimality that makes an injective
+  envelope an injective envelope.
+* {forward}`TauCeti.isEssential_range_mkQ_comp_subtype`: if $`K` is maximal among the submodules
+  disjoint from $`E`, then $`E` has essential image in $`M / K`.
+* {forward}`LinearMap.exists_injective_and_isEssential_range_mkQ_comp` makes an embedding essential
+  by passing to a quotient of its target.
 
 ## References
 
 See I. Assem, D. Simson, A. Skowroński, *Elements of the Representation Theory of Associative
-Algebras, Vol. 1*, Section I.4, and T. Y. Lam, *Lectures on Modules and Rings*, §3.
+Algebras, Vol. 1*, Section I.4, and T. Y. Lam, _Lectures on Modules and Rings_, §3.
 -/
 
 public section
@@ -74,7 +81,7 @@ variable {R : Type u} {R₂ : Type*} {M : Type v} {M₂ : Type w}
   [Semiring R] [Semiring R₂] [AddCommMonoid M] [Module R M] [AddCommMonoid M₂] [Module R₂ M₂]
   {σ : R →+* R₂}
 
-/-- **Essentiality, pointwise.** A submodule is essential exactly when every nonzero element has a
+/-- *Essentiality, pointwise.* A submodule is essential exactly when every nonzero element has a
 nonzero multiple in it, that is, when it meets every nonzero cyclic submodule. -/
 theorem isEssential_iff_forall_exists_smul {N : Submodule R M} :
     IsEssential N ↔ ∀ x : M, x ≠ 0 → ∃ r : R, r • x ∈ N ∧ r • x ≠ 0 := by
@@ -90,8 +97,9 @@ theorem isEssential_iff_forall_exists_smul {N : Submodule R M} :
     obtain ⟨r, hrN, hr0⟩ := H x hx0
     exact hr0 ((Submodule.eq_bot_iff _).mp hK _ ⟨hrN, K.smul_mem r hx⟩)
 
-/-- **Essential extensions inside an ambient module, pointwise.** The trace of `N` on a submodule
-`P` is essential in `P` exactly when every nonzero element of `P` has a nonzero multiple in `N`. -/
+/-- *Essential extensions inside an ambient module, pointwise.* The trace of {lean}`N` on a
+submodule {lean}`P` is essential in {lean}`P` exactly when every nonzero element of {lean}`P` has a
+nonzero multiple in {lean}`N`. -/
 theorem isEssential_comap_subtype_iff {N P : Submodule R M} :
     IsEssential (N.comap P.subtype) ↔ ∀ x ∈ P, x ≠ 0 → ∃ r : R, r • x ∈ N ∧ r • x ≠ 0 := by
   rw [isEssential_iff_forall_exists_smul]
@@ -101,9 +109,9 @@ theorem isEssential_comap_subtype_iff {N P : Submodule R M} :
   · obtain ⟨r, hrN, hr0⟩ := h x x.property fun h0 => hx0 (Subtype.ext h0)
     exact ⟨r, hrN, fun h0 => hr0 (congrArg Subtype.val h0)⟩
 
-/-- **Directed unions of essential extensions.** If the trace of `N` is essential in every member
-of a directed family of submodules, it is essential in their supremum. This is the chain condition
-for Zorn's lemma in the construction of maximal essential extensions. -/
+/-- *Directed unions of essential extensions.* If the trace of {lean}`N` is essential in every
+member of a directed family of submodules, it is essential in their supremum. This is the chain
+condition for Zorn's lemma in the construction of maximal essential extensions. -/
 theorem isEssential_comap_subtype_sSup {N : Submodule R M} {c : Set (Submodule R M)}
     (hc : DirectedOn (· ≤ ·) c) (h : ∀ P ∈ c, IsEssential (N.comap P.subtype)) :
     IsEssential (N.comap (sSup c).subtype) := by
@@ -132,8 +140,9 @@ theorem IsEssential.comap [RingHomSurjective σ] {N : Submodule R₂ M₂} (hN :
 
 /-- The image of an essential submodule under an embedding whose range is itself essential is
 essential. This is what makes injective envelopes compose; unlike the preimage
-(`TauCeti.IsEssential.comap`), the image needs both hypotheses on the map: the image of `⊤` under
-the inclusion of a non-essential submodule is that submodule, which is not essential. -/
+({name}`TauCeti.IsEssential.comap`), the image needs both hypotheses on the map: the image of
+{lean}`(⊤ : Submodule R M)` under the inclusion of a non-essential submodule is that submodule,
+which is not essential. -/
 theorem IsEssential.map [RingHomSurjective σ] {N : Submodule R M} (hN : IsEssential N)
     {f : M →ₛₗ[σ] M₂} (hf : Function.Injective f) (hrange : IsEssential (LinearMap.range f)) :
     IsEssential (N.map f) := by
@@ -164,9 +173,9 @@ section AddCommGroup
 variable {R : Type u} {M : Type v} {M₂ : Type w}
   [Semiring R] [AddCommMonoid M] [Module R M] [AddCommGroup M₂] [Module R M₂]
 
-/-- **An essential range is a minimality condition.** If `f : M →ₗ[R] M₂` has essential range and
-`h : M₂ →ₗ[R] M₃` is such that `h ∘ₗ f` is injective, then `h` is already injective. This is what
-makes an injective envelope minimal. -/
+/-- *An essential range is a minimality condition.* If {lean}`f : M →ₗ[R] M₂` has essential range
+and {lean}`h : M₂ →ₗ[R] M₃` is such that {lean}`h ∘ₗ f` is injective, then {lean}`h` is already
+injective. This is what makes an injective envelope minimal. -/
 theorem IsEssential.injective_of_injective_comp {M₃ : Type*} [AddCommMonoid M₃] [Module R M₃]
     {f : M →ₗ[R] M₂} (hf : IsEssential (LinearMap.range f)) {h : M₂ →ₗ[R] M₃}
     (hhf : Function.Injective (h ∘ₗ f)) : Function.Injective h := by
@@ -185,10 +194,10 @@ section Ring
 variable {R : Type u} {M : Type v} {M₂ : Type w}
   [Ring R] [AddCommMonoid M] [Module R M] [AddCommGroup M₂] [Module R M₂]
 
-/-- **Essential ranges are exactly the essential monomorphisms.** An embedding `f : M →ₗ[R] M₂` has
-essential range precisely when no map out of `M₂` can precompose to an embedding without already
-being one. It suffices to quantify over targets in the universe of `M₂`; for arbitrary targets the
-forward implication is `TauCeti.IsEssential.injective_of_injective_comp`. -/
+/-- *Essential ranges are exactly the essential monomorphisms.* An embedding {lean}`f : M →ₗ[R] M₂`
+has essential range precisely when no map out of {lean}`M₂` can precompose to an embedding without
+already being one. It suffices to quantify over targets in the universe of {lean}`M₂`; for arbitrary
+targets the forward implication is {name}`TauCeti.IsEssential.injective_of_injective_comp`. -/
 theorem isEssential_range_iff_forall_injective {f : M →ₗ[R] M₂} (hf : Function.Injective f) :
     IsEssential (LinearMap.range f) ↔
       ∀ {M₃ : Type w} [AddCommMonoid M₃] [Module R M₃] (h : M₂ →ₗ[R] M₃),
@@ -206,9 +215,9 @@ theorem isEssential_range_iff_forall_injective {f : M →ₗ[R] M₂} (hf : Func
     have hmk := H K.mkQ hinj
     rwa [← LinearMap.ker_eq_bot, Submodule.ker_mkQ] at hmk
 
-/-- **Maximal complements give essential embeddings.** If `K` is maximal among the submodules
-disjoint from `E`, then the image of `E` in `M₂ ⧸ K` is essential. (The map `E → M₂ ⧸ K` is
-injective already because `E` and `K` are disjoint.) -/
+/-- *Maximal complements give essential embeddings.* If {lean}`K` is maximal among the submodules
+disjoint from {lean}`E`, then the image of {lean}`E` in $`M_2 / K` is essential. (The map
+$`E \to M_2 / K` is injective already because {lean}`E` and {lean}`K` are disjoint.) -/
 theorem isEssential_range_mkQ_comp_subtype {E K : Submodule R M₂} (hK : Maximal (Disjoint E) K) :
     IsEssential (LinearMap.range (K.mkQ ∘ₗ E.subtype)) := by
   refine isEssential_iff.mpr fun L hL => ?_

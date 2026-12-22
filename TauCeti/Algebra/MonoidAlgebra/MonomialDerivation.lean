@@ -9,18 +9,23 @@ public import Mathlib.RingTheory.Derivation.Lie
 public import TauCeti.Algebra.Lie.CharacterBracket
 public import TauCeti.Algebra.MonoidAlgebra.WeightDerivation
 
+set_option doc.verso true
+
 /-!
 # Monomial logarithmic derivations
 
 Multiplying the weight derivation of an additive character by a monomial gives a homogeneous
 logarithmic derivation. The commutator is again a monomial derivation, of degree the sum of the
 input degrees. This is the bracket of logarithmic vector fields used by Mandel,
-*Scattering diagrams, theta functions, and refined tropical curve counts*, Example 2.1(i).
+_Scattering diagrams, theta functions, and refined tropical curve counts_, Example 2.1(i).
 
 Adapted from [Mei](https://github.com/yuma-mizuno-lean/Mei),
-`Mei/Algebra/MonoidAlgebra/Derivation.lean` at commit `b8e87a259d4a511370e5f8365cc9bc604614d979`
-(Apache 2.0). Original notice: Copyright (c) 2026 Mei contributors. All rights reserved.
-Authors: Codex.
+[Mei/Algebra/MonoidAlgebra/Derivation.lean][Derivation] at commit
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0). Original notice: Copyright (c)
+2026 Mei contributors. All rights reserved. Authors: Codex.
+
+[Derivation]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Algebra/MonoidAlgebra/Derivation.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -31,7 +36,7 @@ open AddMonoidAlgebra
 
 variable {R M : Type*} [CommSemiring R] [AddCommMonoid M]
 
-/-- The weight derivation associated to `m`, multiplied by the monomial of degree `n`. -/
+/-- The weight derivation associated to $`m`, multiplied by the monomial of degree {lean}`n`. -/
 noncomputable def monomialDerivation (n : M) : (M →+ R) →ₗ[R] Derivation R R[M] R[M] where
   toFun m := (single n 1 : R[M]) • weightDerivation m
   map_add' m m' := by rw [weightDerivation_add, smul_add]

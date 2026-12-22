@@ -7,29 +7,37 @@ module
 
 public import Mathlib.Algebra.Module.ZLattice.Basic
 public import TauCeti.Algebra.Module.Torsion.Int
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Density of torsion points modulo a full lattice
 
-Let `L` be a full lattice in a finite-dimensional real normed space `V`. Any continuous function
-into a `T1` space with zero vanishing on the torsion points modulo `L` (`Submodule.torsionPoints`),
-i.e. the vectors with a positive natural multiple in `L`, is identically zero
-(`Continuous.eq_zero_of_vanishes_on_torsionPoints`).
+Let $`L` be a full lattice in a finite-dimensional real normed space $`V`. Any continuous function
+into a $`T_1` space with zero vanishing on the torsion points modulo $`L`
+({name}`Submodule.torsionPoints`), i.e. the vectors with a positive natural multiple in $`L`, is
+identically zero ({forward}`Continuous.eq_zero_of_vanishes_on_torsionPoints`).
 
 ## Main results
 
-* `Continuous.eq_zero_of_vanishes_on_lattices_of_small_mesh`: a continuous function vanishing on
-  lattices of arbitrarily small mesh is zero.
-* `Continuous.eq_zero_of_vanishes_on_torsionPoints`: a continuous function vanishing on all torsion
-  points modulo a full lattice is zero.
+* {forward}`Continuous.eq_zero_of_vanishes_on_lattices_of_small_mesh`: a continuous function
+  vanishing on lattices of arbitrarily small mesh is zero.
+* {forward}`Continuous.eq_zero_of_vanishes_on_torsionPoints`: a continuous function vanishing on all
+  torsion points modulo a full lattice is zero.
 
 ## Provenance
 
-Adapted from `New.ThetaTori.eq_zero_of_small_mesh` and `New.ThetaTori.eq_zero_of_torsionPoints`
-(file `src/Lib/Shimura/GoodReduction/TorsionSizes.lean`) in grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0, Copyright 2026
-Anthropic, PBC). `Continuous.eq_zero_of_vanishes_on_torsionPoints` is stated for continuous
+Adapted from the source's lemma on functions vanishing on a lattice of small mesh (New.ThetaTori,
+"eq-zero-of-small-mesh") and the source's lemma on functions vanishing on torsion points
+(New.ThetaTori, "eq-zero-of-torsionPoints") (file
+[src/Lib/Shimura/GoodReduction/TorsionSizes.lean][TorsionSizes]) in grh-lean
+(https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC). {forward}`Continuous.eq_zero_of_vanishes_on_torsionPoints` is stated for continuous
 functions.
+
+[TorsionSizes]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/GoodReduction/TorsionSizes.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -44,9 +52,9 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {L : Submodule ℤ V} [DiscreteTopology L] [IsZLattice ℝ L]
   {M : Type*} [TopologicalSpace M] [T1Space M] [Zero M]
 
-/-- A continuous function on `V` that vanishes on lattices of arbitrarily small mesh is zero: if
-for continuous `ℝ`-linear maps `d` arbitrarily close to `0` there is a left inverse `c` of `d`
-such that `f` vanishes on `c ⁻¹' L`, then `f = 0`. -/
+/-- A continuous function on {lean}`V` that vanishes on lattices of arbitrarily small mesh is zero:
+if for continuous $`\mathbb{R}`-linear maps $`d` arbitrarily close to $`0` there is a left inverse
+$`c` of $`d` such that {lean}`f` vanishes on {forward_lean}`c ⁻¹' L`, then $`f = 0`. -/
 theorem eq_zero_of_vanishes_on_lattices_of_small_mesh {f : V → M} (hf : Continuous f)
     (h_small : ∃ᶠ d : V →L[ℝ] V in nhds 0, ∃ c : V →L[ℝ] V,
       (∀ y : V, c (d y) = y) ∧ ∀ y : V, c y ∈ L → f y = 0) :
@@ -82,7 +90,7 @@ theorem eq_zero_of_vanishes_on_lattices_of_small_mesh {f : V → M} (hf : Contin
     exact neg_mem hl
   exact hd _ hu (h_zero _ hcz)
 
-/-- A continuous function on `V` that vanishes at all torsion points of `V ⧸ L` is zero. -/
+/-- A continuous function on {lean}`V` that vanishes at all torsion points of $`V / L` is zero. -/
 theorem eq_zero_of_vanishes_on_torsionPoints {f : V → M} (hf : Continuous f)
     (h_zero : ∀ x : L.torsionPoints, f x = 0) : f = 0 := by
   have h_mesh : Tendsto (fun n : ℕ ↦ (n : ℝ)⁻¹ • (1 : V →L[ℝ] V)) atTop (nhds 0) :=

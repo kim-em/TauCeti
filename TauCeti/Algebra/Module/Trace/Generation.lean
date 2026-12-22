@@ -9,6 +9,8 @@ public import Mathlib.RingTheory.Finiteness.Defs
 public import TauCeti.Algebra.Module.Trace.Basic
 import Mathlib.RingTheory.Finiteness.Basic
 
+set_option doc.verso true
+
 /-!
 # Generation by a module and its trace
 
@@ -17,8 +19,9 @@ the source has full trace in it.
 
 ## References
 
-* R. Wisbauer, [*Foundations of Module and Ring Theory*](
-  https://www.math.uni-duesseldorf.de/~wisbauer/book.pdf#page=117), §§13.4–13.5.
+* R. Wisbauer, [_Foundations of Module and Ring Theory_][Wisbauer], §§13.4–13.5.
+
+[Wisbauer]: https://www.math.uni-duesseldorf.de/~wisbauer/book.pdf#page=117
 -/
 
 public section

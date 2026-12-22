@@ -8,29 +8,35 @@ module
 public import Mathlib.Algebra.Module.SpanRank
 public import Mathlib.LinearAlgebra.Quotient.Basic
 import Mathlib.Data.Fintype.EquivFin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generating families and the least number of generators
 
-For a finitely generated submodule, its least number of generators is at most `n` exactly
-when it has a generating family indexed by `Fin n`; a shorter family can be padded with
-zeros.
+For a finitely generated submodule, its least number of generators is at most $`n` exactly when it
+has a generating family indexed by {forward_lean}`Fin n`; a shorter family can be padded with zeros.
 
-If `p ≤ q` are submodules with `p` finitely generated, the `spanFinrank` of `q` is bounded by
-those of `p` and the image of `q` in `M ⧸ p`. When `q` is finitely generated, this bounds its
-least number of generators: generators of `p` together with lifts of generators of the image
-generate `q`. For a non-finitely-generated submodule, `spanFinrank` is defined to be `0`.
+If $`p \le q` are submodules with $`p` finitely generated, the
+{name (full := Submodule.spanFinrank)}`spanFinrank` of $`q` is bounded by those of $`p` and the
+image of $`q` in $`M / p`. When $`q` is finitely generated, this bounds its least number of
+generators: generators of $`p` together with lifts of generators of the image generate $`q`. For a
+non-finitely-generated submodule, {name (full := Submodule.spanFinrank)}`spanFinrank` is defined to
+be $`0`.
 
 ## Main results
 
-* `Submodule.FG.spanFinrank_le_iff_exists_fin_generating_family`: `p.spanFinrank ≤ n` exactly
-  when `p` is spanned by a family indexed by `Fin n`.
-* `Submodule.spanFinrank_span_list_le_length`: the span of a list needs at most as many
+* {forward}`Submodule.FG.spanFinrank_le_iff_exists_fin_generating_family`:
+  {lean}`∀ {R M : Type} [Semiring R] [AddCommMonoid M] [Module R M] (p : Submodule R M) (n : ℕ), p.spanFinrank ≤ n`
+  exactly when $`p` is spanned by a family indexed by {forward_lean}`Fin n`.
+* {forward}`Submodule.spanFinrank_span_list_le_length`: the span of a list needs at most as many
   generators as the list's length.
-* `Submodule.spanFinrank_restrictScalars_eq`: restricting scalars along a surjective
-  `algebraMap` preserves `spanFinrank`.
-* `Submodule.spanFinrank_le_spanFinrank_map_mkQ_add_spanFinrank`: for `p ≤ q` with `p`
-  finitely generated, `q.spanFinrank ≤ (q.map p.mkQ).spanFinrank + p.spanFinrank`.
+* {forward}`Submodule.spanFinrank_restrictScalars_eq`: restricting scalars along a surjective
+  {name}`algebraMap` preserves {name (full := Submodule.spanFinrank)}`spanFinrank`.
+* {forward}`Submodule.spanFinrank_le_spanFinrank_map_mkQ_add_spanFinrank`: for $`p \le q` with $`p`
+  finitely generated,
+  {lean}`∀ {R M : Type} [Ring R] [AddCommGroup M] [Module R M] (p q : Submodule R M), q.spanFinrank ≤ (q.map p.mkQ).spanFinrank + p.spanFinrank`.
 
 ## References
 
@@ -38,10 +44,15 @@ generate `q`. For a non-finitely-generated submodule, `spanFinrank` is defined t
   [Stacks Project, Lemma 10.106.7](https://stacks.math.columbia.edu/tag/00NU). It is ported from
   T. Dupuy, T. Tucker and Z. Wang,
   [pcfawd-formalization](https://github.com/tdupu/pcfawd-formalization) at commit
-  `9a20b3f351446d64e6015d704198bc71c7002008` (Apache-2.0),
-  `lean/Pcf/Bounding/PrincipalQuotientRegular.lean`, and generalizes its
-  `Pcf.spanFinrank_maximalIdeal_le_add_one_of_principal_kernel` from a principal kernel and the
-  maximal ideal of a local ring to any submodules `p ≤ q` with `p` finitely generated.
+  [9a20b3f351446d64e6015d704198bc71c7002008][pcfawdformalization-9a20b3f] (Apache-2.0),
+  [lean/Pcf/Bounding/PrincipalQuotientRegular.lean][PrincipalQuotientRegular], and generalizes its
+  [`Pcf.spanFinrank_maximalIdeal_le_add_one_of_principal_kernel`][PrincipalQuotientRegular-58] from
+  a principal kernel and the maximal ideal of a local ring to any submodules $`p \le q` with $`p`
+  finitely generated.
+
+[pcfawdformalization-9a20b3f]: https://github.com/tdupu/pcfawd-formalization/tree/9a20b3f351446d64e6015d704198bc71c7002008
+[PrincipalQuotientRegular]: https://github.com/tdupu/pcfawd-formalization/blob/9a20b3f351446d64e6015d704198bc71c7002008/lean/Pcf/Bounding/PrincipalQuotientRegular.lean
+[PrincipalQuotientRegular-58]: https://github.com/tdupu/pcfawd-formalization/blob/9a20b3f351446d64e6015d704198bc71c7002008/lean/Pcf/Bounding/PrincipalQuotientRegular.lean#L58
 -/
 
 public section
@@ -50,8 +61,8 @@ namespace Submodule
 
 variable {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
 
-/-- A finitely generated submodule has at most `n` generators exactly when it is spanned
-by a family of length `n`. Zero entries may pad a shorter generating family. -/
+/-- A finitely generated submodule has at most {lean}`n` generators exactly when it is spanned
+by a family of length {lean}`n`. Zero entries may pad a shorter generating family. -/
 theorem FG.spanFinrank_le_iff_exists_fin_generating_family {p : Submodule R M}
     (hp : p.FG) (n : ℕ) :
     p.spanFinrank ≤ n ↔ ∃ f : Fin n → M, span R (Set.range f) = p := by
@@ -85,8 +96,8 @@ section RestrictScalars
 variable {R S : Type*} {M : Type u} [CommSemiring R] [Semiring S] [AddCommMonoid M]
   [Algebra R S] [Module R M] [Module S M] [IsScalarTower R S M]
 
-/-- Along a surjective `algebraMap R S`, restricting scalars does not change the least number of
-generators of an `S`-submodule. -/
+/-- Along a surjective {lean}`algebraMap R S`, restricting scalars does not change the least number
+of generators of an {lean}`S`-submodule. -/
 theorem spanFinrank_restrictScalars_eq (H : Function.Surjective (algebraMap R S))
     (N : Submodule S M) : (N.restrictScalars R).spanFinrank = N.spanFinrank := by
   rw [spanFinrank, spanFinrank, spanRank_restrictScalars_eq H]
@@ -99,10 +110,11 @@ namespace Submodule
 
 variable {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
 
-/-- If `p ≤ q` are submodules with `p` finitely generated, then `q.spanFinrank` is at most the
-sum of the `spanFinrank`s of `p` and of the image of `q` in `M ⧸ p`. When `q` is finitely
-generated, this is a generator bound: generators of `p` and lifts of generators of the image
-generate `q`. For non-finitely-generated `q`, `q.spanFinrank` is defined to be `0`. -/
+/-- If $`p \le q` are submodules with {lean}`p` finitely generated, then {lean}`q.spanFinrank` is at
+most the sum of the {name}`spanFinrank`s of {lean}`p` and of the image of {lean}`q` in $`M / p`.
+When {lean}`q` is finitely generated, this is a generator bound: generators of {lean}`p` and lifts
+of generators of the image generate {lean}`q`. For non-finitely-generated {lean}`q`,
+{lean}`q.spanFinrank` is defined to be $`0`. -/
 theorem spanFinrank_le_spanFinrank_map_mkQ_add_spanFinrank {p q : Submodule R M} (hpq : p ≤ q)
     (hp : p.FG) : q.spanFinrank ≤ (q.map p.mkQ).spanFinrank + p.spanFinrank := by
   classical

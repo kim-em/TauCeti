@@ -16,47 +16,58 @@ import Mathlib.LinearAlgebra.Dimension.DivisionRing
 import Mathlib.LinearAlgebra.Dimension.Finite
 import Mathlib.LinearAlgebra.Dimension.LinearMap
 import TauCeti.Algebra.Module.Submodule.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotient dimensions of decreasing filtrations
 
-Let `K` be a division ring, `M` a finite-dimensional `K`-vector space, and
-`Fil : ℤ → Submodule K M` a decreasing (`Antitone`) filtration. This file computes the dimension
-of the quotient `M ⧸ Fil m` in terms of the dimensions of the graded pieces
-`Fil u ⧸ (Fil (u + 1)).comap (Fil u).subtype` for `u < m`, and identifies the count of elements
-less than `m` in a multiset `J : Multiset ℤ` whose multiplicities match the graded-piece
+Let $`K` be a division ring, $`M` a finite-dimensional $`K`-vector space, and
+$`\operatorname{Fil} : \mathbb{Z} \to \operatorname{Submodule}(K, M)` a decreasing
+({name}`Antitone`) filtration. This file computes the dimension of the quotient
+$`M / \operatorname{Fil}(m)` in terms of the dimensions of the graded pieces
+$`\operatorname{Fil}(u) / (\operatorname{Fil}(u + 1) \cap \operatorname{Fil}(u))` for $`u < m`, and
+identifies the count of elements less than $`m` in a multiset
+{forward_lean (ns := TauCeti)}`(J : Multiset ℤ)` whose multiplicities match the graded-piece
 dimensions.
 
-For the Hodge filtration on Fontaine's de Rham functor `D_dR(V)`, `J` plays the role of the
-multiset of Hodge–Tate jumps (whose multiplicity at `u` is `dim_K gr^u D_dR(V)`), and
-`finrank K (M ⧸ Fil 0)` is the tangent-space dimension `dim_K (D_dR(V) / Fil⁰)` appearing in the
-Bloch–Kato dimension formula.
+For the Hodge filtration on Fontaine's de Rham functor $`D_{\mathrm{dR}}(V)`, $`J` plays the role of
+the multiset of Hodge–Tate jumps (whose multiplicity at $`u` is
+$`\dim_K \operatorname{gr}^u D_{\mathrm{dR}}(V)`), and
+$`\operatorname{finrank}(K, M / \operatorname{Fil}(0))` is the tangent-space dimension
+$`\dim_K (D_{\mathrm{dR}}(V) / \operatorname{Fil}^0)` appearing in the Bloch–Kato dimension formula.
 
 ## Main results
 
-* `TauCeti.exists_eq_top_of_antitone_iSup_eq_top`: an exhaustive decreasing `ℤ`-indexed filtration
-  on a finitely generated module over a semiring reaches `⊤` at some finite index `a : ℤ`.
-* `TauCeti.finrank_quotient_filtration_Ico`: for a decreasing filtration `Fil` on a
-  finite-dimensional vector space and any `a, b : ℤ`,
-  `finrank K (Fil a ⧸ (Fil b).comap (Fil a).subtype)` is the sum over `u ∈ Finset.Ico a b` of
-  `finrank K (Fil u ⧸ (Fil (u + 1)).comap (Fil u).subtype)`.
-* `TauCeti.finrank_quotient_filtration_of_eq_top`: when `Fil a = ⊤`,
-  `finrank K (M ⧸ Fil m)` is the sum over `u ∈ Finset.Ico a m` of the graded-piece dimensions.
-* `TauCeti.card_filter_lt_eq_finrank_quotient_of_antitone`: for an exhaustive decreasing
-  filtration on a finite-dimensional vector space and a multiset `J : Multiset ℤ` with
-  `J.count u = finrank K (Fil u ⧸ (Fil (u + 1)).comap (Fil u).subtype)` for all `u`,
-  `(J.filter (· < m)).card = finrank K (M ⧸ Fil m)`.
+* {forward}`TauCeti.exists_eq_top_of_antitone_iSup_eq_top`: an exhaustive decreasing
+  $`\mathbb{Z}`-indexed filtration on a finitely generated module over a semiring reaches $`\top` at
+  some finite index $`a : \mathbb{Z}`.
+* {forward}`TauCeti.finrank_quotient_filtration_Ico`: for a decreasing filtration
+  $`\operatorname{Fil}` on a finite-dimensional vector space and any $`a, b : \mathbb{Z}`,
+  $`\operatorname{finrank}(K, \operatorname{Fil}(a) / (\operatorname{Fil}(b) \cap \operatorname{Fil}(a)))`
+  is the sum over {forward_lean (ns := TauCeti)}`u ∈ Finset.Ico (a : ℤ) b` of
+  $`\operatorname{finrank}(K, \operatorname{Fil}(u) / (\operatorname{Fil}(u + 1) \cap \operatorname{Fil}(u)))`.
+* {forward}`TauCeti.finrank_quotient_filtration_of_eq_top`: when $`\operatorname{Fil}(a) = \top`,
+  $`\operatorname{finrank}(K, M / \operatorname{Fil}(m))` is the sum over
+  {forward_lean (ns := TauCeti)}`u ∈ Finset.Ico (a : ℤ) m` of the graded-piece dimensions.
+* {forward}`TauCeti.card_filter_lt_eq_finrank_quotient_of_antitone`: for an exhaustive decreasing
+  filtration on a finite-dimensional vector space and a multiset
+  {forward_lean (ns := TauCeti)}`(J : Multiset ℤ)` with
+  $`\operatorname{count}(J, u) = \operatorname{finrank}(K, \operatorname{Fil}(u) / (\operatorname{Fil}(u + 1) \cap \operatorname{Fil}(u)))`
+  for all $`u`,
+  $`\operatorname{card}(\operatorname{filter}(\cdot < m, J)) = \operatorname{finrank}(K, M / \operatorname{Fil}(m))`.
 
 ## Provenance
 
-Original formalization with no external formal source; written directly in Mathlib's `Submodule`
-and `Module.finrank` framework.
+Original formalization with no external formal source; written directly in Mathlib's
+{name}`Submodule` and {name}`Module.finrank` framework.
 
 ## References
 
-* S. Bloch and K. Kato, *L-functions and Tamagawa numbers of motives*, in *The Grothendieck
-  Festschrift*, Vol. I, Progr. Math. **86** (1990), 333–400.
-* O. Brinon and B. Conrad, *CMI Summer School notes on p-adic Hodge theory* (2009), Chapter 5.
+* S. Bloch and K. Kato, _L-functions and Tamagawa numbers of motives_, in *The Grothendieck
+  Festschrift*, Vol. I, Progr. Math. *86* (1990), 333–400.
+* O. Brinon and B. Conrad, _CMI Summer School notes on p-adic Hodge theory_ (2009), Chapter 5.
 -/
 
 public section
@@ -67,8 +78,8 @@ section Finite
 
 variable {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M] [Module.Finite R M]
 
-/-- An exhaustive decreasing `ℤ`-indexed filtration on a finitely generated module reaches `⊤` at
-some finite index `a : ℤ`. -/
+/-- An exhaustive decreasing $`\mathbb{Z}`-indexed filtration on a finitely generated module reaches
+$`\top` at some finite index $`a : \mathbb{Z}`. -/
 theorem exists_eq_top_of_antitone_iSup_eq_top {Fil : ℤ → Submodule R M}
     (hFil : Antitone Fil) (htop : ⨆ i, Fil i = ⊤) : ∃ a : ℤ, Fil a = ⊤ :=
   (Submodule.FG.exists_le_of_le_iSup hFil.directed_le Module.Finite.fg_top htop.ge).imp fun _ h ↦
@@ -80,8 +91,9 @@ section Finrank
 
 variable {K M : Type*} [DivisionRing K] [AddCommGroup M] [Module K M] [Module.Finite K M]
 
-/-- The dimension of `Fil a ⧸ Fil b` for a decreasing filtration `Fil` on a finite-dimensional
-vector space is the sum of the graded-piece dimensions over `Finset.Ico a b`. -/
+/-- The dimension of {lean}`Fil a ⧸ (Fil b).comap (Fil a).subtype` for a decreasing filtration
+{lean}`Fil` on a finite-dimensional vector space is the sum of the graded-piece dimensions over
+{lean}`Finset.Ico a b`. -/
 theorem finrank_quotient_filtration_Ico {Fil : ℤ → Submodule K M} (hFil : Antitone Fil)
     (a b : ℤ) :
     Module.finrank K (Fil a ⧸ (Fil b).comap (Fil a).subtype) =
@@ -107,8 +119,8 @@ theorem finrank_quotient_filtration_Ico {Fil : ℤ → Submodule K M} (hFil : An
     rw [htop, Finset.Ico_eq_empty (by omega), Finset.sum_empty]
     exact Module.finrank_zero_of_subsingleton
 
-/-- When `Fil a = ⊤`, the dimension of `M ⧸ Fil m` equals the sum of the graded-piece dimensions
-over `Finset.Ico a m`. -/
+/-- When {lean}`Fil a = ⊤`, the dimension of {lean}`M ⧸ Fil m` equals the sum of the graded-piece
+dimensions over {lean}`Finset.Ico a m`. -/
 theorem finrank_quotient_filtration_of_eq_top {Fil : ℤ → Submodule K M} (hFil : Antitone Fil)
     {a : ℤ} (ha : Fil a = ⊤) (m : ℤ) :
     Module.finrank K (M ⧸ Fil m) =
@@ -123,9 +135,10 @@ theorem finrank_quotient_filtration_of_eq_top {Fil : ℤ → Submodule K M} (hFi
     (le_top.trans ha.symm.le)).finrank_eq
   omega
 
-/-- For an exhaustive decreasing filtration `Fil` on a finite-dimensional vector space `M` and a
-multiset `J : Multiset ℤ` whose multiplicities match the graded-piece dimensions, the number of
-elements of `J` strictly less than `m` (counted with multiplicity) equals `finrank K (M ⧸ Fil m)`.
+/-- For an exhaustive decreasing filtration {lean}`Fil` on a finite-dimensional vector space
+{lean}`M` and a multiset {lean}`J : Multiset ℤ` whose multiplicities match the graded-piece
+dimensions, the number of elements of {lean}`J` strictly less than {lean}`m` (counted with
+multiplicity) equals $`\operatorname{finrank}(K, M / \operatorname{Fil}(m))`.
 -/
 theorem card_filter_lt_eq_finrank_quotient_of_antitone {Fil : ℤ → Submodule K M}
     (hFil : Antitone Fil) (htop : ⨆ i, Fil i = ⊤) {J : Multiset ℤ}

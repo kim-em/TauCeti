@@ -13,19 +13,23 @@ import TauCeti.Algebra.Module.ZLattice.AddChar
 import TauCeti.Algebra.Module.ZLattice.Basic
 import TauCeti.LinearAlgebra.BilinearForm.Dual.Character
 
+set_option doc.verso true
+
 /-!
 # Characters of a lattice quotient
 
-For `M ≤ L` and a real bilinear form `B`, exponentiating the form gives a pairing between
-`B.dualSubmodule M / B.dualSubmodule L` and `L / M`. It identifies the former quotient with
-the circle-valued character group of `L / M` if `L` is discrete and `B` is nondegenerate on a
-finite-dimensional space. No spanning condition on `L` is needed.
+For $`M \le L` and a real bilinear form $`B`, exponentiating the form gives a pairing between the
+quotient of the dual {name}`LinearMap.BilinForm.dualSubmodule` of $`M` with respect to $`B` by the
+dual of $`L` and $`L / M`. It identifies the former quotient with the circle-valued character group
+of $`L / M` if $`L` is discrete and $`B` is nondegenerate on a finite-dimensional space. No spanning
+condition on $`L` is needed.
 
-For a self-dual period lattice `L`, the characters of the smaller-period quotient `L / M`
-are thus indexed by translations in `B.dualSubmodule M` modulo `L`. This is the pairing used
-in finite theta inversion; see
-`New.IsThetaFunction.sum_ratShift_sum_signedShift` in `Lib/Weil/Construction/FourierInversion.lean`
-of lsernau/grh-lean (`72fead102f663d5c7a407964a13dc0cf9d977207`).
+For a self-dual period lattice $`L`, the characters of the smaller-period quotient $`L / M` are thus
+indexed by translations in the dual {name}`LinearMap.BilinForm.dualSubmodule` of $`M` with respect
+to $`B` modulo $`L`. This is the pairing used in finite theta inversion; see the source's theorem
+summing rational shifts against signed shifts of a theta function in
+[Lib/Weil/Construction/FourierInversion.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/Lib/Weil/Construction/FourierInversion.lean)
+of lsernau/grh-lean (at commit 72fead1).
 -/
 
 public section
@@ -35,7 +39,8 @@ namespace LinearMap.BilinForm
 variable {V : Type*} [AddCommGroup V] [Module ℝ V]
   (B : LinearMap.BilinForm ℝ V) {M L : Submodule ℤ V}
 
-/-- The character of `L / (M ∩ L)` given by `y ↦ exp(2πi B(x,y))`, for `x` in the dual of `M`. -/
+/-- The character of $`L / (M \cap L)` given by $`y \mapsto \exp(2\pi i B(x,y))`, for {lean}`x` in
+the dual of {lean}`M`. -/
 private noncomputable def dualAddChar (x : B.dualSubmodule M) :
     AddChar (L ⧸ (M.submoduleOf L).toAddSubgroup) Circle :=
   AddChar.quotientLift
@@ -52,8 +57,8 @@ private theorem dualAddChar_mk (x : B.dualSubmodule M) (y : L) :
     B.dualAddChar x (QuotientAddGroup.mk y) = Real.fourierChar (B x y) := by
   simp [dualAddChar]
 
-/-- The class of `x` in the dual of `M` modulo its intersection with the dual of `L` gives the
-character `y ↦ exp(2πi B(x,y))` on `L / (M ∩ L)`. -/
+/-- The class of $`x` in the dual of {lean}`M` modulo its intersection with the dual of {lean}`L`
+gives the character $`y \mapsto \exp(2\pi i B(x,y))` on $`L / (M \cap L)`. -/
 noncomputable def dualQuotientAddChar (M L : Submodule ℤ V) :
     B.dualSubmodule M ⧸ ((B.dualSubmodule L).submoduleOf (B.dualSubmodule M)).toAddSubgroup →+
       AddChar (L ⧸ (M.submoduleOf L).toAddSubgroup) Circle :=
@@ -79,7 +84,7 @@ noncomputable def dualQuotientAddChar (M L : Submodule ℤ V) :
       rw [AddChar.zero_apply]
       exact (B.mem_dualSubmodule_iff_forall_fourierChar_eq_one.mp hx) y y.property)
 
-/-- The pairing on representatives is the real Fourier character evaluated at `B x y`. -/
+/-- The pairing on representatives is the real Fourier character evaluated at {lean}`B x y`. -/
 @[simp]
 theorem dualQuotientAddChar_mk_mk (x : B.dualSubmodule M) (y : L) :
     B.dualQuotientAddChar M L (QuotientAddGroup.mk x) (QuotientAddGroup.mk y) =
@@ -87,7 +92,7 @@ theorem dualQuotientAddChar_mk_mk (x : B.dualSubmodule M) (y : L) :
   rw [dualQuotientAddChar, QuotientAddGroup.lift_mk]
   exact dualAddChar_mk B x y
 
-/-- The classes in the quotient of the duals give distinct characters of `L / (M ∩ L)`. -/
+/-- The classes in the quotient of the duals give distinct characters of $`L / (M \cap L)`. -/
 theorem dualQuotientAddChar_injective (M L : Submodule ℤ V) :
     Function.Injective (B.dualQuotientAddChar M L) := by
   apply (AddMonoidHom.ker_eq_bot_iff _).mp
@@ -148,8 +153,8 @@ theorem dualQuotientAddChar_surjective (hML : M ≤ L) (hB : B.Nondegenerate) :
   obtain ⟨y, rfl⟩ := QuotientAddGroup.mk_surjective q
   rw [dualQuotientAddChar_mk_mk, hval]
 
-/-- The quotient of the duals of `M ≤ L` is canonically the circle-valued character group of
-`L / M`. The lattice `L` need not span the ambient space. -/
+/-- The quotient of the duals of $`M \le L` is canonically the circle-valued character group of
+$`L / M`. The lattice {lean}`L` need not span the ambient space. -/
 noncomputable def dualQuotientAddCharEquiv (hML : M ≤ L) (hB : B.Nondegenerate) :
     B.dualSubmodule M ⧸ ((B.dualSubmodule L).submoduleOf (B.dualSubmodule M)).toAddSubgroup ≃+
       AddChar (L ⧸ (M.submoduleOf L).toAddSubgroup) Circle :=

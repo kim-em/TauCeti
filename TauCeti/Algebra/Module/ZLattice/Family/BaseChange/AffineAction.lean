@@ -10,82 +10,93 @@ public import TauCeti.Algebra.Module.ZLattice.Family.BaseChange.LinearAction
 public import TauCeti.Algebra.Module.ZLattice.Family.Stabilizer
 public import TauCeti.Topology.Algebra.GroupAction.FreeLocus
 public import TauCeti.Topology.Algebra.GroupAction.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariant base change of affine actions on families of tori
 
-Let a monoid `Γ` act on `Y` and act on the family of tori `(Y × E)/Λ` of a period family
-`P : Y → (Λ →ₗ[ℤ] E)` by the affine action `g • [y, v] = R g y v +ᵥ b g y`
-(`TauCeti.torusFamilyAffineMulAction`), where `b g y` is a point of `(Y × E)/Λ` lying over
-`g • y`. Given a monoid homomorphism `σ : Γ' →* Γ`, an action of `Γ'` on `Z`, and a
-`σ`-equivariant map `f : Z → Y` (`f (g • z) = σ g • f z`), this file pulls the affine action back
-to the period family `P ∘ f` over `Z`.
+Let a monoid $`\Gamma` act on $`Y` and act on the family of tori $`(Y \times E)/\Lambda` of a period
+family $`P`, which assigns to each point of $`Y` a $`\mathbb{Z}`-linear map from $`\Lambda` to $`E`
+by the affine action $`g \cdot [y, v] = R(g, y, v) +_{\mathrm{v}} b(g, y)`
+({name}`TauCeti.torusFamilyAffineMulAction`), where $`b(g, y)` is a point of $`(Y \times E)/\Lambda`
+lying over $`g \cdot y`. Given a monoid homomorphism $`\sigma` from $`\Gamma'` to $`\Gamma`, an
+action of $`\Gamma'` on $`Z`, and a $`\sigma`-equivariant map $`f : Z \to Y`
+($`f (g \cdot z) = \sigma g \cdot f z`), this file pulls the affine action back to the period family
+$`P \circ f` over $`Z`.
 
-Because the translation section `b g` takes values in the torus family `(Y × E)/Λ` rather than in
-the covering vector space `E`, pulling `b` back cannot be written by composing a vector lift with
-`f`. Instead, for each `g : Γ'` and `z : Z`, the point `b (σ g) (f z)` lies over
-`σ g • f z = f (g • z)`, so the algebraic pullback equivalence `TauCeti.torusFamilyBaseChangeEquiv`
-lifts `(g • z, b (σ g) (f z))` to a unique point
-`TauCeti.torusFamilyBaseChangeTranslation P f σ hf b hb g z` of `(Z × E)/Λ` lying over `g • z` and
-mapping to `b (σ g) (f z)` in `(Y × E)/Λ`. No vector-space lift is chosen.
+Because the translation section $`b(g)` takes values in the torus family $`(Y \times E)/\Lambda`
+rather than in the covering vector space $`E`, pulling $`b` back cannot be written by composing a
+vector lift with $`f`. Instead, for each $`g : \Gamma'` and $`z : Z`, the point
+$`b(\sigma(g), f(z))` lies over $`\sigma g \cdot f z = f (g \cdot z)`, so the algebraic pullback
+equivalence {name}`TauCeti.torusFamilyBaseChangeEquiv` lifts $`(g \cdot z, b(\sigma(g), f(z)))` to a
+unique point {forward}`TauCeti.torusFamilyBaseChangeTranslation` applied to P, f, σ, hf, b, hb, g
+and z of $`(Z \times E)/\Lambda` lying over $`g \cdot z` and mapping to $`b(\sigma(g), f(z))` in
+$`(Y \times E)/\Lambda`. No vector-space lift is chosen.
 
 With this pulled-back translation section:
 
-* `TauCeti.torusFamilyBaseChangeMap_affineMap` shows that `torusFamilyBaseChangeMap P f`
-  intertwines the affine maps of `g` and `σ g`;
-* `TauCeti.torusFamilyBaseChangeTranslation_one` and
-  `TauCeti.torusFamilyBaseChangeTranslation_mul` verify the unit and multiplication cocycle laws on
-  `(Z × E)/Λ` from those on `(Y × E)/Λ`, and the multiplication law equips `(Z × E)/Λ` with
-  `TauCeti.torusFamilyAffineMulAction` and gives the `σ`-equivariant map
-  `TauCeti.torusFamilyAffineBaseChangeHom`;
-* `TauCeti.continuous_torusFamilyBaseChangeTranslation` and
-  `TauCeti.continuousConstSMul_torusFamilyBaseChangeAffineMulAction` transfer continuity through
-  the topological pullback homeomorphism `TauCeti.torusFamilyBaseChangeHomeomorph`;
-* over a base fixed point `g • z = z`, `TauCeti.torusFamilyFiberLinearPart_baseChange` and
-  `TauCeti.torusFamilyFiberTranslationPart_baseChange` identify the fibrewise linear and
-  translation parts on the fibre over `z` with those of `σ g` on the fibre over `f z`, so freeness
-  of the total-space action transfers whenever `σ` has trivial kernel on base stabilizers
-  (`TauCeti.isCancelSMul_torusFamilyBaseChangeAffineMulAction`);
-* on the second quotients `((Z × E)/Λ)/Γ' → ((Y × E)/Λ)/Γ`, the induced map commutes with the
-  descended projections (`TauCeti.orbitRelQuotientMap_torusFamilyAffineProjection_comp_baseChange`),
-  is injective for injective `f` satisfying the orbit-slice condition
-  (`TauCeti.orbitRelQuotientMap_torusFamilyAffineBaseChangeHom_injective`), and is an open
-  embedding when `f` is an open embedding
-  (`TauCeti.isOpenEmbedding_orbitRelQuotientMap_torusFamilyAffineBaseChangeHom`), in particular for
-  restriction to `TauCeti.freeLocus Γ Y`
-  (`TauCeti.isOpenEmbedding_orbitRelQuotientMap_torusFamilyAffineBaseChangeHom_freeLocus`).
+* {forward}`TauCeti.torusFamilyBaseChangeMap_affineMap` shows that
+  $`\operatorname{torusFamilyBaseChangeMap}(P, f)` intertwines the affine maps of $`g` and
+  $`\sigma g`;
+* {forward}`TauCeti.torusFamilyBaseChangeTranslation_one` and
+  {forward}`TauCeti.torusFamilyBaseChangeTranslation_mul` verify the unit and multiplication cocycle
+  laws on $`(Z \times E)/\Lambda` from those on $`(Y \times E)/\Lambda`, and the multiplication law
+  equips $`(Z \times E)/\Lambda` with {name}`TauCeti.torusFamilyAffineMulAction` and gives the
+  $`\sigma`-equivariant map {forward}`TauCeti.torusFamilyAffineBaseChangeHom`;
+* {forward}`TauCeti.continuous_torusFamilyBaseChangeTranslation` and
+  {forward}`TauCeti.continuousConstSMul_torusFamilyBaseChangeAffineMulAction` transfer continuity
+  through the topological pullback homeomorphism {name}`TauCeti.torusFamilyBaseChangeHomeomorph`;
+* over a base fixed point $`g \cdot z = z`, {forward}`TauCeti.torusFamilyFiberLinearPart_baseChange`
+  and {forward}`TauCeti.torusFamilyFiberTranslationPart_baseChange` identify the fibrewise linear
+  and translation parts on the fibre over $`z` with those of $`\sigma g` on the fibre over $`f(z)`,
+  so freeness of the total-space action transfers whenever $`\sigma` has trivial kernel on base
+  stabilizers ({forward}`TauCeti.isCancelSMul_torusFamilyBaseChangeAffineMulAction`);
+* on the second quotients $`((Z \times E)/\Lambda)/\Gamma' \to ((Y \times E)/\Lambda)/\Gamma`, the
+  induced map commutes with the descended projections
+  ({forward}`TauCeti.orbitRelQuotientMap_torusFamilyAffineProjection_comp_baseChange`), is injective
+  for injective $`f` satisfying the orbit-slice condition
+  ({forward}`TauCeti.orbitRelQuotientMap_torusFamilyAffineBaseChangeHom_injective`), and is an open
+  embedding when $`f` is an open embedding
+  ({forward}`TauCeti.isOpenEmbedding_orbitRelQuotientMap_torusFamilyAffineBaseChangeHom`), in
+  particular for restriction to {name}`TauCeti.freeLocus` of Γ acting on Y
+  ({forward}`TauCeti.isOpenEmbedding_orbitRelQuotientMap_torusFamilyAffineBaseChangeHom_freeLocus`).
 
 ## Main definitions
 
-* `TauCeti.torusFamilyBaseChangeTranslation`: pullback of a torus-valued translation section along
-  an equivariant base map, defined without vector lifts.
-* `TauCeti.torusFamilyAffineBaseChangeHom`: the `σ`-equivariant base-change map
-  `(Z × E)/Λ →ₑ[σ] (Y × E)/Λ` for affine actions on families of tori.
+* {forward}`TauCeti.torusFamilyBaseChangeTranslation`: pullback of a torus-valued translation
+  section along an equivariant base map, defined without vector lifts.
+* {forward}`TauCeti.torusFamilyAffineBaseChangeHom`: the $`\sigma`-equivariant base-change map
+  from $`(Z \times E)/\Lambda` to $`(Y \times E)/\Lambda` for affine actions on families of tori.
 
 ## Main results
 
-* `TauCeti.torusFamilyBaseChangeTranslation_one`, `TauCeti.torusFamilyBaseChangeTranslation_mul`:
-  the pulled-back translation section satisfies the affine cocycle laws.
-* `TauCeti.torusFamilyBaseChangeMap_affineMap`, `TauCeti.torusFamilyBaseChangeMap_affineSMul`,
-  `TauCeti.torusFamilyBaseChangeAffineMap_id`, `TauCeti.torusFamilyBaseChangeAffineMap_comp`:
-  equivariance and functoriality of base change for affine actions.
-* `TauCeti.continuous_torusFamilyBaseChangeTranslation`,
-  `TauCeti.continuousConstSMul_torusFamilyBaseChangeAffineMulAction`: continuity of the pulled-back
-  translation section and affine action.
-* `TauCeti.torusFamilyFiberLinearPart_baseChange`,
-  `TauCeti.torusFamilyFiberTranslationPart_baseChange`,
-  `TauCeti.isCancelSMul_torusFamilyBaseChangeAffineMulAction`: compatibility with fibrewise
+* {forward}`TauCeti.torusFamilyBaseChangeTranslation_one`,
+  {forward}`TauCeti.torusFamilyBaseChangeTranslation_mul`: the pulled-back translation section
+  satisfies the affine cocycle laws.
+* {forward}`TauCeti.torusFamilyBaseChangeMap_affineMap`,
+  {forward}`TauCeti.torusFamilyBaseChangeMap_affineSMul`,
+  {forward}`TauCeti.torusFamilyBaseChangeAffineMap_id`,
+  {forward}`TauCeti.torusFamilyBaseChangeAffineMap_comp`: equivariance and functoriality of base
+  change for affine actions.
+* {forward}`TauCeti.continuous_torusFamilyBaseChangeTranslation`,
+  {forward}`TauCeti.continuousConstSMul_torusFamilyBaseChangeAffineMulAction`: continuity of the
+  pulled-back translation section and affine action.
+* {forward}`TauCeti.torusFamilyFiberLinearPart_baseChange`,
+  {forward}`TauCeti.torusFamilyFiberTranslationPart_baseChange`,
+  {forward}`TauCeti.isCancelSMul_torusFamilyBaseChangeAffineMulAction`: compatibility with fibrewise
   stabilizer data and transfer of total-space freeness.
-* `TauCeti.orbitRelQuotientMap_torusFamilyAffineProjection_comp_baseChange`,
-  `TauCeti.orbitRelQuotientMap_torusFamilyAffineBaseChangeHom_injective`,
-  `TauCeti.isOpenEmbedding_orbitRelQuotientMap_torusFamilyAffineBaseChangeHom`,
-  `TauCeti.isOpenEmbedding_orbitRelQuotientMap_torusFamilyAffineBaseChangeHom_freeLocus`: descent
-  to the second quotients, open embeddings of equivariant open slices, and restriction to the free
-  locus.
+* {forward}`TauCeti.orbitRelQuotientMap_torusFamilyAffineProjection_comp_baseChange`,
+  {forward}`TauCeti.orbitRelQuotientMap_torusFamilyAffineBaseChangeHom_injective`,
+  {forward}`TauCeti.isOpenEmbedding_orbitRelQuotientMap_torusFamilyAffineBaseChangeHom`,
+  {forward}`TauCeti.isOpenEmbedding_orbitRelQuotientMap_torusFamilyAffineBaseChangeHom_freeLocus`:
+  descent to the second quotients, open embeddings of equivariant open slices, and restriction to
+  the free locus.
 
 ## References
 
-* Christina Birkenhake and Herbert Lange, *Complex Abelian Varieties*, second edition,
+* Christina Birkenhake and Herbert Lange, _Complex Abelian Varieties_, second edition,
   Grundlehren der mathematischen Wissenschaften 302, Springer, 2004, Chapter 8 (families of
   complex tori given by period matrices, and the actions of discrete groups on them).
 -/
@@ -104,12 +115,13 @@ section Translation
 
 variable {Γ Γ' : Type*} [SMul Γ Y] [SMul Γ' Z] (P : Y → Λ →ₗ[ℤ] E)
 
-/-- **Pullback of a torus-valued translation section.** Given a map `f : Z → Y` intertwining
-actions along `σ : Γ' → Γ` (`f (g • z) = σ g • f z`) and a family of sections `b g` of
-`(Y × E)/Λ → Y` with `b g y` lying over `g • y`, the point `b (σ g) (f z)` lies over
-`σ g • f z = f (g • z)`. The algebraic pullback equivalence `TauCeti.torusFamilyBaseChangeEquiv`
-therefore lifts `(g • z, b (σ g) (f z))` to a unique point of `(Z × E)/Λ` over `g • z`, without
-choosing vector representatives in `E`. -/
+/-- *Pullback of a torus-valued translation section.* Given a map $`f : Z \to Y` intertwining
+actions along $`\sigma : \Gamma' \to \Gamma` ({lean}`f (g • z) = σ g • f z`) and a family of
+sections $`b(g)` of $`(Y \times E)/\Lambda \to Y` with $`b(g, y)` lying over $`g \cdot y`, the point
+{lean}`b (σ g) (f z)` lies over {lean}`σ g • f z = f (g • z)`. The algebraic pullback equivalence
+{name}`TauCeti.torusFamilyBaseChangeEquiv` therefore lifts {lean}`(g • z, b (σ g) (f z))` to a
+unique point of $`(Z \times E)/\Lambda` over $`g \cdot z`, without choosing vector representatives
+in {lean}`E`. -/
 def torusFamilyBaseChangeTranslation (f : Z → Y) (σ : Γ' → Γ)
     (hf : ∀ (g : Γ') (z : Z), f (g • z) = σ g • f z)
     (b : Γ → Y → letI := periodAddAction P; AddAction.orbitRel.Quotient Λ (Y × E))
@@ -120,7 +132,7 @@ def torusFamilyBaseChangeTranslation (f : Z → Y) (σ : Γ' → Γ)
   (torusFamilyBaseChangeEquiv P f).symm
     ⟨(g • z, b (σ g) (f z)), (hb (σ g) (f z)).trans (hf g z).symm⟩
 
-/-- The pulled-back translation section at `(g, z)` lies in the fibre over `g • z`. -/
+/-- The pulled-back translation section at $`(g, z)` lies in the fibre over $`g \cdot z`. -/
 @[simp] theorem torusFamilyProjection_baseChangeTranslation (f : Z → Y) (σ : Γ' → Γ)
     (hf : ∀ (g : Γ') (z : Z), f (g • z) = σ g • f z)
     (b : Γ → Y → letI := periodAddAction P; AddAction.orbitRel.Quotient Λ (Y × E))
@@ -129,8 +141,8 @@ def torusFamilyBaseChangeTranslation (f : Z → Y) (σ : Γ' → Γ)
     torusFamilyProjection (P ∘ f) (torusFamilyBaseChangeTranslation P f σ hf b hb g z) = g • z :=
   torusFamilyProjection_baseChangeEquiv_symm P f _
 
-/-- Applying `torusFamilyBaseChangeMap P f` to the pulled-back translation section at `(g, z)`
-recovers `b (σ g) (f z)`. -/
+/-- Applying {lean}`torusFamilyBaseChangeMap P f` to the pulled-back translation section at
+$`(g, z)` recovers {lean}`b (σ g) (f z)`. -/
 @[simp] theorem torusFamilyBaseChangeMap_baseChangeTranslation (f : Z → Y) (σ : Γ' → Γ)
     (hf : ∀ (g : Γ') (z : Z), f (g • z) = σ g • f z)
     (b : Γ → Y → letI := periodAddAction P; AddAction.orbitRel.Quotient Λ (Y × E))
@@ -140,8 +152,9 @@ recovers `b (σ g) (f z)`. -/
       b (σ g) (f z) :=
   torusFamilyBaseChangeMap_baseChangeEquiv_symm P f _
 
-/-- A point of `(Z × E)/Λ` equals `torusFamilyBaseChangeTranslation P f σ hf b hb g z` if and only
-if it lies over `g • z` and maps to `b (σ g) (f z)` in `(Y × E)/Λ`. -/
+/-- A point of $`(Z \times E)/\Lambda` equals
+{lean}`torusFamilyBaseChangeTranslation P f σ hf b hb g z` if and only if it lies over $`g \cdot z`
+and maps to {lean}`b (σ g) (f z)` in $`(Y \times E)/\Lambda`. -/
 theorem eq_torusFamilyBaseChangeTranslation_iff (f : Z → Y) (σ : Γ' → Γ)
     (hf : ∀ (g : Γ') (z : Z), f (g • z) = σ g • f z)
     (b : Γ → Y → letI := periodAddAction P; AddAction.orbitRel.Quotient Λ (Y × E))
@@ -153,8 +166,8 @@ theorem eq_torusFamilyBaseChangeTranslation_iff (f : Z → Y) (σ : Γ' → Γ)
         torusFamilyBaseChangeMap P f x = b (σ g) (f z) :=
   eq_torusFamilyBaseChangeEquiv_symm_iff P f _
 
-/-- If `β` represents `b (σ g) (f z)` over `σ g • f z`, then `β` also represents the pulled-back
-translation section at `(g, z)` over `g • z`. -/
+/-- If {lean}`β` represents {lean}`b (σ g) (f z)` over {lean}`σ g • f z`, then {lean}`β` also
+represents the pulled-back translation section at $`(g, z)` over $`g \cdot z`. -/
 theorem torusFamilyBaseChangeTranslation_eq_mk_of_eq (f : Z → Y) (σ : Γ' → Γ)
     (hf : ∀ (g : Γ') (z : Z), f (g • z) = σ g • f z)
     (b : Γ → Y → letI := periodAddAction P; AddAction.orbitRel.Quotient Λ (Y × E))
@@ -218,8 +231,8 @@ variable {Γ Γ' : Type*} [Monoid Γ] [Monoid Γ'] [MulAction Γ Y] [MulAction �
   (b : Γ → Y → letI := periodAddAction P; AddAction.orbitRel.Quotient Λ (Y × E))
   (hb : ∀ (g : Γ) (y : Y), torusFamilyProjection P (b g y) = g • y)
 
-/-- If `b 1 y` is the zero `[y, 0]` of the fibre over `y`, then the pulled-back translation section
-at `1` is the zero `[z, 0]` of the fibre over `z`. -/
+/-- If $`b(1, y)` is the zero $`[y, 0]` of the fibre over $`y`, then the pulled-back translation
+section at $`1` is the zero $`[z, 0]` of the fibre over {lean}`z`. -/
 theorem torusFamilyBaseChangeTranslation_one (σ : Γ' →* Γ) {f : Z → Y}
     (hf : ∀ (g : Γ') (z : Z), f (g • z) = σ g • f z)
     (hbone : ∀ y : Y, b 1 y = Quotient.mk _ (y, 0)) (z : Z) :
@@ -232,9 +245,10 @@ theorem torusFamilyBaseChangeTranslation_one (σ : Γ' →* Γ) {f : Z → Y}
 variable (R : Γ → Y → E →+ E) (ρ : Representation ℤ Γ Λ)
   (hP : ∀ (g : Γ) (y : Y) (l : Λ), P (g • y) (ρ g l) = R g y (P y l))
 
-/-- **Equivariance of base change for affine maps.** For a `σ`-equivariant base map `f : Z → Y`,
-`torusFamilyBaseChangeMap P f` intertwines the pulled-back affine map of `g` on `(Z × E)/Λ` with
-the affine map of `σ g` on `(Y × E)/Λ`. -/
+/-- *Equivariance of base change for affine maps.* For a {lean}`σ`-equivariant base map
+$`f : Z \to Y`, {lean}`torusFamilyBaseChangeMap P f` intertwines the pulled-back affine map of
+{lean}`g` on $`(Z \times E)/\Lambda` with the affine map of {lean}`σ g` on $`(Y \times E)/\Lambda`.
+-/
 @[simp] theorem torusFamilyBaseChangeMap_affineMap (σ : Γ' →* Γ) {f : Z → Y}
     (hf : ∀ (g : Γ') (z : Z), f (g • z) = σ g • f z) (g : Γ')
     (x : letI := periodAddAction (P ∘ f); AddAction.orbitRel.Quotient Λ (Z × E)) :
@@ -255,7 +269,8 @@ the affine map of `σ g` on `(Y × E)/Λ`. -/
       torusFamilyAffineMap_mk]
 
 omit [Monoid Γ'] [MulAction Γ' Z] in
-/-- Pulling the affine maps back along `(MonoidHom.id Γ, id)` recovers the original affine maps. -/
+/-- Pulling the affine maps back along {lean}`(MonoidHom.id Γ, id)` recovers the original affine
+maps. -/
 theorem torusFamilyBaseChangeAffineMap_id (g : Γ)
     (x : letI := periodAddAction P; AddAction.orbitRel.Quotient Λ (Y × E)) :
     torusFamilyAffineMap (fun g y ↦ R (MonoidHom.id Γ g) (id y)) (P ∘ id) (ρ.comp (MonoidHom.id Γ))
@@ -270,7 +285,8 @@ theorem torusFamilyBaseChangeAffineMap_id (g : Γ)
     rw [torusFamilyAffineMap_mk, torusFamilyAffineMap_mk]
     exact congrArg (R g y v +ᵥ ·) (torusFamilyBaseChangeTranslation_id P b hb g y)
 
-/-- Pulling the affine maps back along `f'` after `f` agrees with pulling them back along `f ∘ f'`.
+/-- Pulling the affine maps back along {lean}`f'` after {lean}`f` agrees with pulling them back
+along $`f \circ f'`.
 -/
 theorem torusFamilyBaseChangeAffineMap_comp {Γ'' : Type*} [Monoid Γ''] [MulAction Γ'' W]
     (σ : Γ' →* Γ) {f : Z → Y} (hf : ∀ (g : Γ') (z : Z), f (g • z) = σ g • f z)
@@ -299,8 +315,9 @@ theorem torusFamilyBaseChangeAffineMap_comp {Γ'' : Type*} [Monoid Γ''] [MulAct
     exact congrArg (R (σ (τ g)) (f (f' w)) v +ᵥ ·)
       (torusFamilyBaseChangeTranslation_comp P f σ hf f' τ hf' b hb g w)
 
-/-- Pulling an affine translation cocycle `b` back along `σ : Γ' →* Γ` and a `σ`-equivariant map
-`f : Z → Y` preserves the multiplication cocycle law `b' (g * h) z = g · b' h z`. -/
+/-- Pulling an affine translation cocycle {lean}`b` back along {lean}`σ : Γ' →* Γ` and a
+{lean}`σ`-equivariant map $`f : Z \to Y` preserves the multiplication cocycle law
+$`b'(g \cdot h, z) = g \cdot b'(h, z)`. -/
 theorem torusFamilyBaseChangeTranslation_mul (σ : Γ' →* Γ) {f : Z → Y}
     (hf : ∀ (g : Γ') (z : Z), f (g • z) = σ g • f z)
     (hbmul : ∀ (g h : Γ) (y : Y), b (g * h) y = torusFamilyAffineMap R P ρ hP b hb g (b h y))
@@ -334,9 +351,10 @@ private def baseChangeAffineMulAction (σ : Γ' →* Γ) {f : Z → Y}
     (torusFamilyProjection_baseChangeTranslation P f σ hf b hb)
     (torusFamilyBaseChangeTranslation_mul P b hb R ρ hP σ hf hbmul)
 
-/-- **Equivariance of base change for affine actions.** For a `σ`-equivariant map `f : Z → Y`,
-`torusFamilyBaseChangeMap P f` intertwines the pulled-back affine action of `Γ'` on `(Z × E)/Λ`
-with the affine action of `Γ` on `(Y × E)/Λ`. -/
+/-- *Equivariance of base change for affine actions.* For a {lean}`σ`-equivariant map
+$`f : Z \to Y`, {lean}`torusFamilyBaseChangeMap P f` intertwines the pulled-back affine action of
+{lean}`Γ'` on $`(Z \times E)/\Lambda` with the affine action of {lean}`Γ` on
+$`(Y \times E)/\Lambda`. -/
 theorem torusFamilyBaseChangeMap_affineSMul (σ : Γ' →* Γ) {f : Z → Y}
     (hf : ∀ (g : Γ') (z : Z), f (g • z) = σ g • f z) (g : Γ')
     (x : letI := periodAddAction (P ∘ f); AddAction.orbitRel.Quotient Λ (Z × E)) :
@@ -358,8 +376,8 @@ theorem torusFamilyBaseChangeMap_affineSMul (σ : Γ' →* Γ) {f : Z → Y}
   rw [torusFamilyAffineMulAction_smul, torusFamilyAffineMulAction_smul,
     torusFamilyBaseChangeMap_affineMap]
 
-/-- The `σ`-equivariant base-change map `(Z × E)/Λ →ₑ[σ] (Y × E)/Λ` between families of tori
-carrying affine actions. -/
+/-- The {lean}`σ`-equivariant base-change map from $`(Z \times E)/\Lambda` to
+$`(Y \times E)/\Lambda` between families of tori carrying affine actions. -/
 def torusFamilyAffineBaseChangeHom (σ : Γ' →* Γ) (f : Z → Y)
     (hf : ∀ (g : Γ') (z : Z), f (g • z) = σ g • f z) :
     letI := periodAddAction P
@@ -386,7 +404,8 @@ def torusFamilyAffineBaseChangeHom (σ : Γ' →* Γ) (f : Z → Y)
   { toFun := torusFamilyBaseChangeMap P f
     map_smul' := torusFamilyBaseChangeMap_affineSMul P b hb R ρ hP hone hmul hbmul σ hf }
 
-/-- The underlying function of `torusFamilyAffineBaseChangeHom` is `torusFamilyBaseChangeMap`. -/
+/-- The underlying function of {name}`torusFamilyAffineBaseChangeHom` is
+{name}`torusFamilyBaseChangeMap`. -/
 @[simp] theorem coe_torusFamilyAffineBaseChangeHom (σ : Γ' →* Γ) (f : Z → Y)
     (hf : ∀ (g : Γ') (z : Z), f (g • z) = σ g • f z) :
     letI := periodAddAction P
@@ -402,7 +421,7 @@ def torusFamilyAffineBaseChangeHom (σ : Γ' →* Γ) (f : Z → Y)
     ⇑(torusFamilyAffineBaseChangeHom P b hb R ρ hP hone hmul hbmul σ f hf) =
       torusFamilyBaseChangeMap P f := (rfl)
 
-/-- Applying `torusFamilyAffineBaseChangeHom` applies `torusFamilyBaseChangeMap`. -/
+/-- Applying {name}`torusFamilyAffineBaseChangeHom` applies {name}`torusFamilyBaseChangeMap`. -/
 @[simp] theorem torusFamilyAffineBaseChangeHom_apply (σ : Γ' →* Γ) (f : Z → Y)
     (hf : ∀ (g : Γ') (z : Z), f (g • z) = σ g • f z)
     (x : letI := periodAddAction (P ∘ f); AddAction.orbitRel.Quotient Λ (Z × E)) :
@@ -427,10 +446,11 @@ section Topology
 
 variable [TopologicalSpace Y] [TopologicalSpace Z] [TopologicalSpace E] [ContinuousAdd E]
 
-/-- **Continuity of the pulled-back translation section.** When the period family `P`, the base map
-`f`, the action of `g` on `Z`, and the translation section `b (σ g)` are continuous, the
-pulled-back translation section `torusFamilyBaseChangeTranslation P f σ hf b hb g` is continuous.
-No vector lift of `b` is needed. -/
+/-- *Continuity of the pulled-back translation section.* When the period family {lean}`P`, the base
+map {lean}`f`, the action of {lean}`g` on {lean}`Z`, and the translation section {lean}`b (σ g)` are
+continuous, the pulled-back translation section
+{lean}`torusFamilyBaseChangeTranslation P f σ hf b hb g` is continuous. No vector lift of {lean}`b`
+is needed. -/
 theorem continuous_torusFamilyBaseChangeTranslation {Γ Γ' : Type*} [SMul Γ Y] [SMul Γ' Z]
     (P : Y → Λ →ₗ[ℤ] E) (hcont : ∀ l, Continuous fun y ↦ P y l) {f : Z → Y}
     (hf_cont : Continuous f) (σ : Γ' → Γ)
@@ -451,10 +471,11 @@ theorem continuous_torusFamilyBaseChangeTranslation {Γ Γ' : Type*} [SMul Γ Y]
       simp [torusFamilyBaseChangeTranslation,
         coe_torusFamilyBaseChangeHomeomorph_symm P f hcont hf_cont]
 
-/-- **Continuity of the pulled-back affine action.** If `Γ'` acts continuously on `Z`, `f : Z → Y`
-is continuous and `σ`-equivariant, and the period family `P`, linear evaluations `R`, and
-translation sections `b` on `Y` are continuous, then the pulled-back affine action of `Γ'` on
-`(Z × E)/Λ` is continuous in the family point. -/
+/-- *Continuity of the pulled-back affine action.* If {lean}`Γ'` acts continuously on {lean}`Z`,
+$`f : Z \to Y` is continuous and {lean}`σ`-equivariant, and the period family {lean}`P`, linear
+evaluations {lean}`R`, and translation sections {lean}`b` on {lean}`Y` are continuous, then the
+pulled-back affine action of {lean}`Γ'` on $`(Z \times E)/\Lambda` is continuous in the family
+point. -/
 theorem continuousConstSMul_torusFamilyBaseChangeAffineMulAction
     {Γ Γ' : Type*} [Monoid Γ] [Monoid Γ'] [MulAction Γ Y] [MulAction Γ' Z]
     [ContinuousConstSMul Γ' Z]
@@ -499,8 +520,8 @@ section Group
 
 variable {Γ Γ' : Type*} [Group Γ] [Group Γ'] [MulAction Γ Y] [MulAction Γ' Z]
 
-/-- Over a fixed point `g • z = z`, the fibrewise translation part of the pulled-back section at
-`z` equals the fibrewise translation part of `b` for `σ g` at `f z`. -/
+/-- Over a fixed point $`g \cdot z = z`, the fibrewise translation part of the pulled-back section
+at {lean}`z` equals the fibrewise translation part of {lean}`b` for {lean}`σ g` at {lean}`f z`. -/
 @[simp] theorem torusFamilyFiberTranslationPart_baseChange (P : Y → Λ →ₗ[ℤ] E)
     (b : Γ → Y → letI := periodAddAction P; AddAction.orbitRel.Quotient Λ (Y × E))
     (hb : ∀ (g : Γ) (y : Y), torusFamilyProjection P (b g y) = g • y)
@@ -522,8 +543,9 @@ variable (R : Γ → Y → E →+ E)
   (P : Y → Λ →ₗ[ℤ] E) (ρ : Representation ℤ Γ Λ)
   (hP : ∀ (g : Γ) (y : Y) (l : Λ), P (g • y) (ρ g l) = R g y (P y l))
 
-/-- Over a fixed point `g • z = z`, the fibrewise linear part of the pulled-back cocycle on the
-fibre over `z` equals the fibrewise linear part of `R` for `σ g` on the fibre over `f z`. -/
+/-- Over a fixed point $`g \cdot z = z`, the fibrewise linear part of the pulled-back cocycle on the
+fibre over {lean}`z` equals the fibrewise linear part of {lean}`R` for {lean}`σ g` on the fibre over
+{lean}`f z`. -/
 @[simp] theorem torusFamilyFiberLinearPart_baseChange
     (σ : Γ' →* Γ) {f : Z → Y} (hf : ∀ (g : Γ') (z : Z), f (g • z) = σ g • f z)
     {g : Γ'} {z : Z} (hz : g • z = z) :
@@ -542,11 +564,11 @@ variable (b : Γ → Y → letI := periodAddAction P; AddAction.orbitRel.Quotien
   (hb : ∀ (g : Γ) (y : Y), torusFamilyProjection P (b g y) = g • y)
   (hbmul : ∀ (g h : Γ) (y : Y), b (g * h) y = torusFamilyAffineMap R P ρ hP b hb g (b h y))
 
-/-- **Transfer of total-space freeness under equivariant base change.** If the affine action of
-`Γ` on `(Y × E)/Λ` is free (`IsCancelSMul`) and `σ : Γ' →* Γ` has trivial kernel on every base
-stabilizer in `Z` (for instance when `σ` is injective, or when `Γ'` acts freely on `Z`), then the
-pulled-back affine action of `Γ'` on `(Z × E)/Λ` is also free, even when the base actions have
-fixed points. -/
+/-- *Transfer of total-space freeness under equivariant base change.* If the affine action of
+{lean}`Γ` on $`(Y \times E)/\Lambda` is free ({name}`IsCancelSMul`) and {lean}`σ : Γ' →* Γ` has
+trivial kernel on every base stabilizer in {lean}`Z` (for instance when {lean}`σ` is injective, or
+when {lean}`Γ'` acts freely on {lean}`Z`), then the pulled-back affine action of {lean}`Γ'` on
+$`(Z \times E)/\Lambda` is also free, even when the base actions have fixed points. -/
 theorem isCancelSMul_torusFamilyBaseChangeAffineMulAction
     (σ : Γ' →* Γ) {f : Z → Y} (hf : ∀ (g : Γ') (z : Z), f (g • z) = σ g • f z)
     (hfree : letI := periodAddAction P
@@ -573,10 +595,11 @@ theorem isCancelSMul_torusFamilyBaseChangeAffineMulAction
     rw [← torusFamilyBaseChangeMap_affineSMul P b hb R ρ hP hone hmul hbmul σ hf, hx]
   exact hker _ g hz (isCancelSMul_iff_eq_one_of_smul_eq.1 hfree (σ g) _ hmap)
 
-/-- **Naturality of the descended projection for affine actions.** For group actions and a
-`σ`-equivariant base map `f : Z → Y`, the map of second quotients
-`((Z × E)/Λ)/Γ' → ((Y × E)/Λ)/Γ` induced by `torusFamilyAffineBaseChangeHom` forms a commutative
-square with the descended family projections to `Z/Γ'` and `Y/Γ`. -/
+/-- *Naturality of the descended projection for affine actions.* For group actions and a
+{lean}`σ`-equivariant base map $`f : Z \to Y`, the map of second quotients
+$`((Z \times E)/\Lambda)/\Gamma' \to ((Y \times E)/\Lambda)/\Gamma` induced by
+{name}`torusFamilyAffineBaseChangeHom` forms a commutative square with the descended family
+projections to $`Z/\Gamma'` and $`Y/\Gamma`. -/
 theorem orbitRelQuotientMap_torusFamilyAffineProjection_comp_baseChange
     (σ : Γ' →* Γ) (f : Z → Y) (hf : ∀ (g : Γ') (z : Z), f (g • z) = σ g • f z) :
     letI := periodAddAction P
@@ -612,11 +635,12 @@ theorem orbitRelQuotientMap_torusFamilyAffineProjection_comp_baseChange
       torusFamilyAffineBaseChangeHom_apply, coe_torusFamilyAffineProjectionHom]
     exact congrArg (Quotient.mk _) (torusFamilyProjection_baseChangeMap P f x)
 
-/-- **Injectivity on second quotients for equivariant slices.** If `f : Z → Y` is injective and
-`σ`-equivariant, and every `g : Γ` relating two points in `f '' univ` lies in `range σ` (which
-holds automatically when `σ` is surjective, e.g. for a `Γ`-invariant subset, or when `Z` is a
-slice for a subgroup `Γ' ≤ Γ`), then the induced map of second quotients
-`((Z × E)/Λ)/Γ' → ((Y × E)/Λ)/Γ` is injective. -/
+/-- *Injectivity on second quotients for equivariant slices.* If $`f : Z \to Y` is injective and
+{lean}`σ`-equivariant, and every $`g : \Gamma` relating two points in {lean}`f '' univ` lies in
+{lean}`range σ` (which holds automatically when {lean}`σ` is surjective, e.g. for a
+{lean}`Γ`-invariant subset, or when {lean}`Z` is a slice for a subgroup $`\Gamma' \le \Gamma`), then
+the induced map of second quotients
+$`((Z \times E)/\Lambda)/\Gamma' \to ((Y \times E)/\Lambda)/\Gamma` is injective. -/
 theorem orbitRelQuotientMap_torusFamilyAffineBaseChangeHom_injective
     (σ : Γ' →* Γ) {f : Z → Y} (hf : ∀ (g : Γ') (z : Z), f (g • z) = σ g • f z)
     (hf_inj : Injective f)
@@ -650,10 +674,11 @@ theorem orbitRelQuotientMap_torusFamilyAffineBaseChangeHom_injective
     rwa [torusFamilyBaseChangeMap_affineSMul P b hb R ρ hP hone hmul hbmul σ hf]
   exact Quotient.sound (MulAction.orbitRel_apply.2 (MulAction.mem_orbit_iff.2 ⟨g', hx⟩))
 
-/-- **Open embeddings on second quotients for equivariant open slices.** For a continuous period
-family `P` whose affine `Γ`-action acts by continuous maps on `(Y × E)/Λ`, a `σ`-equivariant open
-embedding `f : Z → Y` satisfying the orbit-slice condition induces an open embedding
-`((Z × E)/Λ)/Γ' → ((Y × E)/Λ)/Γ` of the second quotients. -/
+/-- *Open embeddings on second quotients for equivariant open slices.* For a continuous period
+family {lean}`P` whose affine {lean}`Γ`-action acts by continuous maps on $`(Y \times E)/\Lambda`, a
+{lean}`σ`-equivariant open embedding $`f : Z \to Y` satisfying the orbit-slice condition induces an
+open embedding $`((Z \times E)/\Lambda)/\Gamma' \to ((Y \times E)/\Lambda)/\Gamma` of the second
+quotients. -/
 theorem isOpenEmbedding_orbitRelQuotientMap_torusFamilyAffineBaseChangeHom
     [TopologicalSpace Y] [TopologicalSpace Z] [TopologicalSpace E] [ContinuousAdd E]
     (hcont : ∀ l, Continuous fun y ↦ P y l)
@@ -695,11 +720,13 @@ theorem isOpenEmbedding_orbitRelQuotientMap_torusFamilyAffineBaseChangeHom
       (hU.preimage continuous_quot_mk))
 
 omit [Group Γ'] [MulAction Γ' Z] in
-/-- **Open embedding of the unramified second quotient into the full second quotient.** For a
-properly discontinuous continuous action of `Γ` on a locally compact Hausdorff space `Y` and a
-continuous period family `P` whose affine `Γ`-action acts by continuous maps on `(Y × E)/Λ`, the
-second quotient `((freeLocus Γ Y × E)/Λ)/Γ` over the free locus embeds as an open subset into
-`((Y × E)/Λ)/Γ`. Neither manifold structure nor freeness on `Y` or `(Y × E)/Λ` is required. -/
+/-- *Open embedding of the unramified second quotient into the full second quotient.* For a properly
+discontinuous continuous action of {lean}`Γ` on a locally compact Hausdorff space {lean}`Y` and a
+continuous period family {lean}`P` whose affine {lean}`Γ`-action acts by continuous maps on
+$`(Y \times E)/\Lambda`, the second quotient
+$`((\operatorname{freeLocus}(\Gamma, Y) \times E)/\Lambda)/\Gamma` over the free locus embeds as an
+open subset into $`((Y \times E)/\Lambda)/\Gamma`. Neither manifold structure nor freeness on
+{lean}`Y` or $`(Y \times E)/\Lambda` is required. -/
 theorem isOpenEmbedding_orbitRelQuotientMap_torusFamilyAffineBaseChangeHom_freeLocus
     [TopologicalSpace Y] [T2Space Y] [LocallyCompactSpace Y]
     [ProperlyDiscontinuousSMul Γ Y] [ContinuousConstSMul Γ Y]

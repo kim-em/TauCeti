@@ -9,81 +9,87 @@ public import TauCeti.Algebra.Homology.SquareZero.Quotient
 public import TauCeti.Algebra.Module.GradedModule.Prod
 public import TauCeti.Algebra.Module.GradedModule.Quotient
 public import TauCeti.Algebra.Module.GradedModule.Shift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The grading of the homology of a homogeneous endomorphism
 
-Let `G` be an internal grading of a module `M` over a ring `R`,
-indexed by an additive monoid with right cancellation.
-Let `d` be a square-zero endomorphism of `M`, linear over a ring `S` acting compatibly with `R`,
-which is homogeneous of some degree `r` for `G`. Then its homology `ker d ⧸ im d` inherits an
-internal grading over `R`: the kernel of `d` carries the grading `TauCeti.InternalGrading.ker`,
-and the image of `d` is homogeneous (`LinearMap.IsHomogeneous.isHomogeneous_range`), so
-the grading descends to the quotient of the kernel by the image.
+Let $`G` be an internal grading of a module $`M` over a ring $`R`, indexed by an additive monoid
+with right cancellation. Let $`d` be a square-zero endomorphism of $`M`, linear over a ring $`S`
+acting compatibly with $`R`, which is homogeneous of some degree $`r` for $`G`. Then its homology
+$`\ker d / im d` inherits an internal grading over $`R`: the kernel of $`d` carries the grading
+{name}`TauCeti.InternalGrading.ker`, and the image of $`d` is homogeneous
+({name}`LinearMap.IsHomogeneous.isHomogeneous_range`), so the grading descends to the quotient of
+the kernel by the image.
 
-The ring `S` of `d` may be larger than the ring `R` of the grading. This is the situation of a
+The ring $`S` of $`d` may be larger than the ring $`R` of the grading. This is the situation of a
 complex over a polynomial ring whose variables move the degree: the homogeneous pieces are then
-submodules over the coefficients only, while `d` and its homology are modules over the whole
-polynomial ring. An element of `S` which moves every homogeneous piece of `M` by a fixed degree
+submodules over the coefficients only, while $`d` and its homology are modules over the whole
+polynomial ring. An element of $`S` which moves every homogeneous piece of $`M` by a fixed degree
 moves every homogeneous piece of the homology by the same degree
-(`TauCeti.InternalGrading.smul_mem_homology_piece`).
+({forward}`TauCeti.InternalGrading.smul_mem_homology_piece`).
 
-The same applies to the homology `d.quotientHomology hd N hN` of the endomorphism induced on a
-quotient `M ⧸ N` by a homogeneous `d`-stable submodule `N`
-(`TauCeti.InternalGrading.quotientHomology`): its classes of degree `p` are the classes of the
-elements `m` of degree `p` with `d m ∈ N`. Passing to a larger quotient `M ⧸ N'` along a
+The same applies to the homology {name}`LinearMap.quotientHomology` of the endomorphism induced on a
+quotient $`M / N` by a homogeneous $`d`-stable submodule $`N`
+({forward}`TauCeti.InternalGrading.quotientHomology`): its classes of degree $`p` are the classes of
+the elements $`m` of degree $`p` with $`d m \in N`. Passing to a larger quotient $`M / N'` along a
 null-homotopic regular endomorphism splits the homology as two copies of the smaller one
-(`LinearMap.quotientHomologyProdEquiv`). When the homotopy `h` is homogeneous of degree `s`, the
-second copy is shifted by `s`: the splitting has degree zero from the product of the grading with
-its shift by `-s` (`TauCeti.InternalGrading.isHomogeneous_quotientHomologyProdEquiv`), and the
-degree-`p` piece of the larger quotient is the product of the degree-`p` and degree-`(p - s)`
-pieces of the smaller one (`TauCeti.InternalGrading.quotientHomologyProdPieceEquiv`).
+({name}`LinearMap.quotientHomologyProdEquiv`). When the homotopy $`h` is homogeneous of degree $`s`,
+the second copy is shifted by $`s`: the splitting has degree zero from the product of the grading
+with its shift by $`-s`
+({forward}`TauCeti.InternalGrading.isHomogeneous_quotientHomologyProdEquiv`), and the degree-$`p`
+piece of the larger quotient is the product of the degree-$`p` and degree-$`(p - s)` pieces of the
+smaller one ({forward}`TauCeti.InternalGrading.quotientHomologyProdPieceEquiv`).
 
 The grading of homology is compatible with the operations on graded complexes: a homogeneous chain
 isomorphism induces a homogeneous isomorphism on homology
-(`TauCeti.InternalGrading.isHomogeneous_homologyEquiv`), the homology of a product `d × e` is
-graded componentwise (`TauCeti.InternalGrading.isHomogeneous_homologyProdEquiv`), so that its
-degree-`p` piece is the product of the degree-`p` pieces of the homologies of `d` and `e`
-(`TauCeti.InternalGrading.homologyProdPieceEquiv`), and shifting the grading of a complex shifts
-that of its homology (`TauCeti.InternalGrading.homology_shift`). When `d = 0`, the identification
-`LinearMap.homologyEquivOfEqZero` of the homology with `M` preserves degrees
-(`TauCeti.InternalGrading.homologyEquivOfEqZero_mem_piece_iff`).
+({forward}`TauCeti.InternalGrading.isHomogeneous_homologyEquiv`), the homology of a product
+$`d \times e` is graded componentwise
+({forward}`TauCeti.InternalGrading.isHomogeneous_homologyProdEquiv`), so that its degree-$`p` piece
+is the product of the degree-$`p` pieces of the homologies of $`d` and $`e`
+({forward}`TauCeti.InternalGrading.homologyProdPieceEquiv`), and shifting the grading of a complex
+shifts that of its homology ({forward}`TauCeti.InternalGrading.homology_shift`). When $`d = 0`, the
+identification {name}`LinearMap.homologyEquivOfEqZero` of the homology with $`M` preserves degrees
+({forward}`TauCeti.InternalGrading.homologyEquivOfEqZero_mem_piece_iff`).
 
 ## Main definitions
 
-* `TauCeti.InternalGrading.homology`: the grading of the homology of a homogeneous endomorphism.
-* `TauCeti.InternalGrading.quotientHomology`: the grading of the homology of the endomorphism
-  induced on a quotient by a homogeneous stable submodule.
-* `TauCeti.InternalGrading.quotientHomologyProdPieceEquiv`: the splitting along a homogeneous
-  homotopy of degree `s`, restricted to the pieces `H_p × H_(p - s) ≃ H'_p`.
-* `TauCeti.InternalGrading.homologyProdPieceEquiv`: the degree-`p` piece of the homology of a
-  product as the product of the degree-`p` pieces.
+* {forward}`TauCeti.InternalGrading.homology`: the grading of the homology of a homogeneous
+  endomorphism.
+* {forward}`TauCeti.InternalGrading.quotientHomology`: the grading of the homology of the
+  endomorphism induced on a quotient by a homogeneous stable submodule.
+* {forward}`TauCeti.InternalGrading.quotientHomologyProdPieceEquiv`: the splitting along a
+  homogeneous homotopy of degree $`s`, restricted to the pieces $`H_p \times H_{p - s} \simeq H'_p`.
+* {forward}`TauCeti.InternalGrading.homologyProdPieceEquiv`: the degree-$`p` piece of the homology
+  of a product as the product of the degree-$`p` pieces.
 
 ## Main results
 
-* `TauCeti.InternalGrading.mem_homology_piece_iff`: a homology class is homogeneous of degree `p`
-  exactly when it is the class of a cycle of degree `p`, and
-  `TauCeti.InternalGrading.homologyπ_mem_homology_piece`: the class of a homogeneous cycle is
-  homogeneous of the same degree, so the quotient map from the cycles has degree zero
-  (`TauCeti.InternalGrading.isHomogeneous_homologyπ`).
-* `TauCeti.InternalGrading.smul_mem_homology_piece`: a scalar moving the degree of `M` by `q`
-  moves the degree of the homology by `q`.
-* `TauCeti.InternalGrading.map_homology_restrictScalars_piece`: restricting the scalars of `d` to
-  `R` does not change the graded homology.
-* `TauCeti.InternalGrading.homologyMap_mem_homology_piece` and
-  `TauCeti.InternalGrading.isHomogeneous_homologyMap`: a chain map moving degrees by `a` induces a
-  map on homology moving degrees by `a`.
-* `TauCeti.InternalGrading.mem_quotientHomology_piece_iff`: a class of quotient homology is
-  homogeneous of degree `p` exactly when it is the class of an element of degree `p`.
-* `TauCeti.InternalGrading.isHomogeneous_quotientHomologyProdEquiv`: the splitting along a
-  homogeneous homotopy of degree `s` has degree zero from the product of the grading with its
-  shift by `-s`.
-* `TauCeti.InternalGrading.isHomogeneous_homologyEquiv`: a homogeneous chain isomorphism induces a
-  homogeneous isomorphism on homology, of the same degree.
-* `TauCeti.InternalGrading.isHomogeneous_homologyProdEquiv`: the homology of a product is graded
-  componentwise.
-* `TauCeti.InternalGrading.homology_shift`: the homology of a shifted grading is the shifted
-  homology.
+* {forward}`TauCeti.InternalGrading.mem_homology_piece_iff`: a homology class is homogeneous of
+  degree $`p` exactly when it is the class of a cycle of degree $`p`, and
+  {forward}`TauCeti.InternalGrading.homologyπ_mem_homology_piece`: the class of a homogeneous cycle
+  is homogeneous of the same degree, so the quotient map from the cycles has degree zero
+  ({forward}`TauCeti.InternalGrading.isHomogeneous_homologyπ`).
+* {forward}`TauCeti.InternalGrading.smul_mem_homology_piece`: a scalar moving the degree of $`M` by
+  $`q` moves the degree of the homology by $`q`.
+* {forward}`TauCeti.InternalGrading.map_homology_restrictScalars_piece`: restricting the scalars of
+  $`d` to $`R` does not change the graded homology.
+* {forward}`TauCeti.InternalGrading.homologyMap_mem_homology_piece` and
+  {forward}`TauCeti.InternalGrading.isHomogeneous_homologyMap`: a chain map moving degrees by $`a`
+  induces a map on homology moving degrees by $`a`.
+* {forward}`TauCeti.InternalGrading.mem_quotientHomology_piece_iff`: a class of quotient homology is
+  homogeneous of degree $`p` exactly when it is the class of an element of degree $`p`.
+* {forward}`TauCeti.InternalGrading.isHomogeneous_quotientHomologyProdEquiv`: the splitting along a
+  homogeneous homotopy of degree $`s` has degree zero from the product of the grading with its
+  shift by $`-s`.
+* {forward}`TauCeti.InternalGrading.isHomogeneous_homologyEquiv`: a homogeneous chain isomorphism
+  induces a homogeneous isomorphism on homology, of the same degree.
+* {forward}`TauCeti.InternalGrading.isHomogeneous_homologyProdEquiv`: the homology of a product is
+  graded componentwise.
+* {forward}`TauCeti.InternalGrading.homology_shift`: the homology of a shifted grading is the
+  shifted homology.
 -/
 
 public section
@@ -102,7 +108,7 @@ variable [Semiring R] [Semiring S] [SMul R S]
   {d : M →ₗ[S] M} (hhom : LinearMap.IsHomogeneous d G.piece G.piece r)
 
 include hhom in
-/-- The intersection of the image and kernel of `d`, viewed inside the kernel, is homogeneous
+/-- The intersection of the image and kernel of {lean}`d`, viewed inside the kernel, is homogeneous
 for the grading of the kernel. No square-zero assumption is needed. -/
 theorem isHomogeneous_boundariesInKer :
     SetLike.IsHomogeneous (G.ker hhom).piece d.boundariesInKer := by
@@ -120,32 +126,32 @@ variable [Ring R] [Ring S] [SMul R S]
   {d : M →ₗ[S] M} (hhom : LinearMap.IsHomogeneous d G.piece G.piece r)
   (hd : d ∘ₗ d = 0)
 
-/-- The internal grading of the homology `ker d ⧸ im d` of a homogeneous endomorphism: its
-degree-`p` piece consists of the classes of the cycles of degree `p`. -/
+/-- The internal grading of the homology $`\ker d / im d` of a homogeneous endomorphism: its
+degree-$`p` piece consists of the classes of the cycles of degree $`p`. -/
 noncomputable def homology : InternalGrading R (d.homology hd) ι :=
   (G.ker hhom).quotient d.boundariesInKer (G.isHomogeneous_boundariesInKer hhom)
 
-/-- When the degree-`p` cycle piece is finitely generated over `R`, so is the degree-`p`
-homology piece. -/
+/-- When the degree-{lean}`p` cycle piece is finitely generated over {lean}`R`, so is the
+degree-{lean}`p` homology piece. -/
 instance finite_homology_piece (p : ι) [Module.Finite R ((G.ker hhom).piece p)] :
     Module.Finite R ((G.homology hhom hd).piece p) := by
   rw [homology]
   infer_instance
 
-/-- A homology class is homogeneous of degree `p` exactly when it is the class of a cycle of
-degree `p`. -/
+/-- A homology class is homogeneous of degree {lean}`p` exactly when it is the class of a cycle of
+degree {lean}`p`. -/
 theorem mem_homology_piece_iff {p : ι} {y : d.homology hd} :
     y ∈ (G.homology hhom hd).piece p ↔
       ∃ z : _root_.LinearMap.ker d, (z : M) ∈ G.piece p ∧ d.homologyπ hd z = y := by
   simp only [homology, mem_quotient_piece_iff, mem_ker_piece, LinearMap.homologyπ_apply]
 
-/-- The class of a cycle of degree `p` is a homology class of degree `p`. -/
+/-- The class of a cycle of degree {lean}`p` is a homology class of degree {lean}`p`. -/
 theorem homologyπ_mem_homology_piece {p : ι} {z : _root_.LinearMap.ker d}
     (hz : (z : M) ∈ G.piece p) : d.homologyπ hd z ∈ (G.homology hhom hd).piece p :=
   (G.mem_homology_piece_iff hhom hd).mpr ⟨z, hz, rfl⟩
 
-/-- **The homology of the zero endomorphism, with its grading.** When `d = 0`, the
-identification `LinearMap.homologyEquivOfEqZero` of the homology with `M` preserves degrees. -/
+/-- *The homology of the zero endomorphism, with its grading.* When $`d = 0`, the identification
+{name}`LinearMap.homologyEquivOfEqZero` of the homology with {lean}`M` preserves degrees. -/
 theorem homologyEquivOfEqZero_mem_piece_iff (h : d = 0) {p : ι} {y : d.homology hd} :
     d.homologyEquivOfEqZero hd h y ∈ G.piece p ↔ y ∈ (G.homology hhom hd).piece p := by
   obtain ⟨z, rfl⟩ := d.homologyπ_surjective hd y
@@ -165,8 +171,8 @@ theorem isHomogeneous_homologyπ :
     rw [add_zero]
     exact G.homologyπ_mem_homology_piece hhom hd ((G.mem_ker_piece hhom).1 hz)
 
-/-- An element of the ring of `d` which moves every homogeneous piece of `M` up by `q` moves every
-homogeneous piece of the homology of `d` up by `q`. -/
+/-- An element of the ring of {lean}`d` which moves every homogeneous piece of {lean}`M` up by
+{lean}`q` moves every homogeneous piece of the homology of {lean}`d` up by {lean}`q`. -/
 theorem smul_mem_homology_piece {s : S} {q : ι}
     (hs : ∀ ⦃p : ι⦄ ⦃x : M⦄, x ∈ G.piece p → s • x ∈ G.piece (p + q)) {p : ι}
     {y : d.homology hd} (hy : y ∈ (G.homology hhom hd).piece p) :
@@ -175,9 +181,10 @@ theorem smul_mem_homology_piece {s : S} {q : ι}
   rw [← map_smul]
   exact G.homologyπ_mem_homology_piece hhom hd (z := s • z) (hs hz)
 
-/-- **Restricting the scalars of `d` does not change the graded homology.** The identification
-`LinearMap.homologyRestrictScalarsEquiv` of the homology of `d`, viewed as an `R`-linear map, with
-the homology of `d` carries the degree-`p` piece of one homology grading onto that of the other. -/
+/-- *Restricting the scalars of {lean}`d` does not change the graded homology.* The identification
+{name}`LinearMap.homologyRestrictScalarsEquiv` of the homology of {lean}`d`, viewed as an
+{lean}`R`-linear map, with the homology of {lean}`d` carries the degree-{lean}`p` piece of one
+homology grading onto that of the other. -/
 theorem map_homology_restrictScalars_piece
     (hd' : d.restrictScalars R ∘ₗ d.restrictScalars R = 0) (p : ι) :
     ((G.homology (hhom.restrictScalars R) hd').piece p).map
@@ -207,10 +214,11 @@ variable {N T : Type*} [Ring R] [Ring S] [Ring T] [SMul R S] [SMul R T] {σ : S 
   {d : M →ₗ[S] M} {e : N →ₗ[T] N} (hdG : LinearMap.IsHomogeneous d GM.piece GM.piece r)
   (heG : LinearMap.IsHomogeneous e GN.piece GN.piece r') (hd : d ∘ₗ d = 0) (he : e ∘ₗ e = 0)
 
-/-- **A chain map moving degrees by `a` moves the degrees of homology by `a`.** If `f` commutes
-with the differentials and sends the degree-`p` piece of `M` into the degree-`(p + a)` piece of
-`N`, then the induced map on homology sends classes of degree `p` to classes of degree `p + a`.
-This is stated on elements, since `f` may be semilinear. -/
+/-- *A chain map moving degrees by {lean}`a` moves the degrees of homology by {lean}`a`.* If
+{lean}`f` commutes with the differentials and sends the degree-{lean}`p` piece of {lean}`M` into the
+degree-$`(p + a)` piece of {lean}`N`, then the induced map on homology sends classes of degree
+{lean}`p` to classes of degree $`p + a`. This is stated on elements, since {lean}`f` may be
+semilinear. -/
 theorem homologyMap_mem_homology_piece {f : M →ₛₗ[σ] N} (hf : f ∘ₛₗ d = e ∘ₛₗ f) {a : ι}
     (hfG : ∀ ⦃p : ι⦄ ⦃x : M⦄, x ∈ GM.piece p → f x ∈ GN.piece (p + a)) {p : ι}
     {y : d.homology hd} (hy : y ∈ (GM.homology hdG hd).piece p) :
@@ -219,7 +227,7 @@ theorem homologyMap_mem_homology_piece {f : M →ₛₗ[σ] N} (hf : f ∘ₛₗ
   rw [LinearMap.homologyMap_homologyπ]
   exact GN.homologyπ_mem_homology_piece heG he (hfG hzp)
 
-/-- **A homogeneous chain map induces a homogeneous map on homology**, of the same degree. -/
+/-- *A homogeneous chain map induces a homogeneous map on homology*, of the same degree. -/
 theorem isHomogeneous_homologyMap [Module S N] [IsScalarTower R S N] {e : N →ₗ[S] N}
     (heG : LinearMap.IsHomogeneous e GN.piece GN.piece r') (he : e ∘ₗ e = 0) {f : M →ₗ[S] N}
     (hf : f ∘ₗ d = e ∘ₗ f) {a : ι}
@@ -240,7 +248,7 @@ variable {N : Type*} [Ring R] [Ring S] [SMul R S]
   {d : M →ₗ[S] M} {e : N →ₗ[S] N} (hdG : LinearMap.IsHomogeneous d GM.piece GM.piece r)
   (heG : LinearMap.IsHomogeneous e GN.piece GN.piece r') (hd : d ∘ₗ d = 0) (he : e ∘ₗ e = 0)
 
-/-- **A homogeneous chain isomorphism induces a homogeneous isomorphism on homology**, of the same
+/-- *A homogeneous chain isomorphism induces a homogeneous isomorphism on homology*, of the same
 degree. -/
 theorem isHomogeneous_homologyEquiv {f : M ≃ₗ[S] N}
     (hf : f.toLinearMap ∘ₗ d = e ∘ₗ f.toLinearMap) {a : ι}
@@ -262,9 +270,9 @@ variable {N : Type*} [Ring R] [Ring S] [SMul R S]
   {d : M →ₗ[S] M} {e : N →ₗ[S] N} (hdG : LinearMap.IsHomogeneous d GM.piece GM.piece r)
   (heG : LinearMap.IsHomogeneous e GN.piece GN.piece r) (hd : d ∘ₗ d = 0) (he : e ∘ₗ e = 0)
 
-/-- **The homology of a product is graded componentwise.** The identification
-`LinearMap.homologyProdEquiv` of the homology of `d × e` with the product of the homologies of `d`
-and `e` has degree zero, for the product gradings. -/
+/-- *The homology of a product is graded componentwise.* The identification
+{name}`LinearMap.homologyProdEquiv` of the homology of $`d \times e` with the product of the
+homologies of {lean}`d` and {lean}`e` has degree zero, for the product gradings. -/
 theorem isHomogeneous_homologyProdEquiv :
     LinearMap.IsHomogeneous ((d.homologyProdEquiv e hd he).restrictScalars R).toLinearMap
       ((GM.prod GN).homology (prod_piece_eq GM GN ▸ hdG.prodMap heG)
@@ -282,9 +290,9 @@ theorem isHomogeneous_homologyProdEquiv :
     · simpa only [LinearMap.homologyπ_apply] using GN.homologyπ_mem_homology_piece heG he
         (z := ⟨(z : M × N).2, congrArg Prod.snd (LinearMap.mem_ker.mp z.property)⟩) hzp.2
 
-/-- **The pieces of the homology of a product.** The degree-`p` piece of the homology of `d × e`
-is the product of the degree-`p` pieces of the homologies of `d` and `e`, by
-`LinearMap.homologyProdEquiv`. -/
+/-- *The pieces of the homology of a product.* The degree-{lean}`p` piece of the homology of
+$`d \times e` is the product of the degree-{lean}`p` pieces of the homologies of {lean}`d` and
+{lean}`e`, by {name}`LinearMap.homologyProdEquiv`. -/
 noncomputable def homologyProdPieceEquiv (p : ι) :
     ((GM.prod GN).homology (prod_piece_eq GM GN ▸ hdG.prodMap heG)
         (LinearMap.prodMap_comp_prodMap_eq_zero hd he)).piece p ≃ₗ[R]
@@ -292,8 +300,8 @@ noncomputable def homologyProdPieceEquiv (p : ι) :
   (GM.isHomogeneous_homologyProdEquiv GN hdG heG hd he).pieceEquiv p ≪≫ₗ
     LinearEquiv.ofEq _ _ (prod_piece _ _ p) ≪≫ₗ Submodule.prodEquiv _ _
 
-/-- The first component of `TauCeti.InternalGrading.homologyProdPieceEquiv` is that of
-`LinearMap.homologyProdEquiv`. -/
+/-- The first component of {name}`TauCeti.InternalGrading.homologyProdPieceEquiv` is that of
+{name}`LinearMap.homologyProdEquiv`. -/
 @[simp]
 theorem coe_homologyProdPieceEquiv_apply_fst (p : ι)
     (y : ((GM.prod GN).homology (prod_piece_eq GM GN ▸ hdG.prodMap heG)
@@ -302,8 +310,8 @@ theorem coe_homologyProdPieceEquiv_apply_fst (p : ι)
       (d.homologyProdEquiv e hd he y).1 := by
   simp [homologyProdPieceEquiv]
 
-/-- The second component of `TauCeti.InternalGrading.homologyProdPieceEquiv` is that of
-`LinearMap.homologyProdEquiv`. -/
+/-- The second component of {name}`TauCeti.InternalGrading.homologyProdPieceEquiv` is that of
+{name}`LinearMap.homologyProdEquiv`. -/
 @[simp]
 theorem coe_homologyProdPieceEquiv_apply_snd (p : ι)
     (y : ((GM.prod GN).homology (prod_piece_eq GM GN ▸ hdG.prodMap heG)
@@ -321,8 +329,8 @@ variable {ι : Type*} [DecidableEq ι] [AddCommGroup ι] [Ring R] [Ring S]
   {G : InternalGrading R M ι} {r : ι} {d : M →ₗ[S] M}
 
 variable [SMul R S] [IsScalarTower R S M] in
-/-- **Homology commutes with shifts**: the homology of `d` for the grading shifted by `c` is the
-shift by `c` of its homology for the original grading. -/
+/-- *Homology commutes with shifts*: the homology of {lean}`d` for the grading shifted by {lean}`c`
+is the shift by {lean}`c` of its homology for the original grading. -/
 theorem homology_shift (hdG : LinearMap.IsHomogeneous d G.piece G.piece r) (hd : d ∘ₗ d = 0)
     (c : ι) :
     (G.shift c).homology (LinearMap.isHomogeneous_shift_piece_iff.2 hdG) hd =
@@ -341,14 +349,15 @@ variable [Ring R] [Ring S] [SMul R S]
   (hd : d ∘ₗ d = 0) {N : Submodule S M} (hN : N ≤ N.comap d)
   (hNG : SetLike.IsHomogeneous G.piece N)
 
-/-- The internal grading of the homology of the endomorphism induced by `d` on `M ⧸ N`, for a
-homogeneous `d` and a homogeneous `d`-stable submodule `N`: its degree-`p` piece consists of the
-classes of the elements of degree `p` whose image under `d` lies in `N`. -/
+/-- The internal grading of the homology of the endomorphism induced by {lean}`d` on $`M / N`, for a
+homogeneous {lean}`d` and a homogeneous {lean}`d`-stable submodule {lean}`N`: its degree-$`p` piece
+consists of the classes of the elements of degree $`p` whose image under {lean}`d` lies in
+{lean}`N`. -/
 noncomputable def quotientHomology : InternalGrading R (d.quotientHomology hd N hN) ι :=
   (G.quotient N hNG).homology (G.isHomogeneous_mapQ N hNG hdG hN) (d.mapQ_comp_mapQ_eq_zero hd N hN)
 
-/-- A class of quotient homology is homogeneous of degree `p` exactly when it is the class of an
-element `m` of degree `p` with `d m ∈ N`. -/
+/-- A class of quotient homology is homogeneous of degree {lean}`p` exactly when it is the class of
+an element $`m` of degree {lean}`p` with $`d m \in N`. -/
 theorem mem_quotientHomology_piece_iff {p : ι} {y : d.quotientHomology hd N hN} :
     y ∈ (G.quotientHomology hdG hd hN hNG).piece p ↔
       ∃ m ∈ G.piece p, ∃ hm : d m ∈ N, LinearMap.quotientHomologyClass hd hN m hm = y := by
@@ -362,14 +371,16 @@ theorem mem_quotientHomology_piece_iff {p : ι} {y : d.quotientHomology hd N hN}
     exact ⟨⟨_, (Submodule.mk_mem_ker_mapQ_iff m).2 hdm⟩, G.mk_mem_quotient_piece N hNG hm, by
       rw [LinearMap.quotientHomologyClass_def, LinearMap.homologyπ_apply]⟩
 
-/-- The class of an element of degree `p` is a class of quotient homology of degree `p`. -/
+/-- The class of an element of degree {lean}`p` is a class of quotient homology of degree {lean}`p`.
+-/
 theorem quotientHomologyClass_mem_quotientHomology_piece {p : ι} {m : M} (hmp : m ∈ G.piece p)
     (hm : d m ∈ N) :
     LinearMap.quotientHomologyClass hd hN m hm ∈ (G.quotientHomology hdG hd hN hNG).piece p :=
   (G.mem_quotientHomology_piece_iff hdG hd hN hNG).2 ⟨m, hmp, hm, rfl⟩
 
-/-- A linear map out of quotient homology is homogeneous of degree `q` as soon as it sends the
-class of every element `m` of degree `p` with `d m ∈ N` into the degree-`(p + q)` piece. -/
+/-- A linear map out of quotient homology is homogeneous of degree {lean}`q` as soon as it sends the
+class of every element $`m` of degree {lean}`p` with $`d m \in N` into the degree-$`(p + q)` piece.
+-/
 theorem isHomogeneous_of_quotientHomologyClass {P σ : Type*} [AddCommMonoid P] [Module R P]
     [SetLike σ P] {ℬ : ι → σ} {q : ι} {f : d.quotientHomology hd N hN →ₗ[R] P}
     (hf : ∀ (p : ι) (m : M), m ∈ G.piece p → ∀ hm : d m ∈ N,
@@ -401,10 +412,10 @@ variable {ι : Type*} [DecidableEq ι] [AddCommGroup ι] {R S M : Type*}
   (hhG : LinearMap.IsHomogeneous h G.piece G.piece s)
 
 include hhG in
-/-- **The splitting along a homogeneous homotopy is homogeneous.** If the homotopy `h` in
-`LinearMap.quotientHomologyProdEquiv` is homogeneous of degree `s`, then the splitting
-`H(M ⧸ N) × H(M ⧸ N) ≃ H(M ⧸ N')`, `(a, b) ↦ a + h b`, has degree zero when its second factor is
-graded by the shift by `-s`. -/
+/-- *The splitting along a homogeneous homotopy is homogeneous.* If the homotopy {lean}`h` in
+{name}`LinearMap.quotientHomologyProdEquiv` is homogeneous of degree {lean}`s`, then the splitting
+$`H(M / N) \times H(M / N) \simeq H(M / N')`, $`(a, b) \mapsto a + h b`, has degree zero when its
+second factor is graded by the shift by $`-s`. -/
 theorem isHomogeneous_quotientHomologyProdEquiv :
     LinearMap.IsHomogeneous
       ((LinearMap.quotientHomologyProdEquiv hd hN hN' hNN' hvN' hN'N hh hreg
@@ -429,10 +440,10 @@ theorem isHomogeneous_quotientHomologyProdEquiv :
     G.quotientHomologyClass_mem_quotientHomology_piece hdG hd hN' hN'G (add_mem hap hhb) hab
 
 include hhG in
-/-- **Graded doubling of quotient homology.** If the homotopy `h` in
-`LinearMap.quotientHomologyProdEquiv` is homogeneous of degree `s`, its splitting restricts to an
-equivalence from the product of the degree-`p` and degree-`(p - s)` pieces of `H(M ⧸ N)` onto the
-degree-`p` piece of `H(M ⧸ N')`. -/
+/-- *Graded doubling of quotient homology.* If the homotopy {lean}`h` in
+{name}`LinearMap.quotientHomologyProdEquiv` is homogeneous of degree {lean}`s`, its splitting
+restricts to an equivalence from the product of the degree-{lean}`p` and degree-$`(p - s)` pieces of
+$`H(M / N)` onto the degree-{lean}`p` piece of $`H(M / N')`. -/
 noncomputable def quotientHomologyProdPieceEquiv (p : ι) :
     ((G.quotientHomology hdG hd hN hNG).piece p ×
         (G.quotientHomology hdG hd hN hNG).piece (p - s)) ≃ₗ[R]
@@ -442,7 +453,7 @@ noncomputable def quotientHomologyProdPieceEquiv (p : ι) :
     (G.isHomogeneous_quotientHomologyProdEquiv hdG hd hN hNG hN' hN'G hNN' hvN' hN'N hh hreg
       hhom hhG).pieceEquiv p
 
-/-- The graded splitting is the splitting `LinearMap.quotientHomologyProdEquiv` on underlying
+/-- The graded splitting is the splitting {name}`LinearMap.quotientHomologyProdEquiv` on underlying
 classes. -/
 @[simp]
 theorem coe_quotientHomologyProdPieceEquiv_apply (p : ι)

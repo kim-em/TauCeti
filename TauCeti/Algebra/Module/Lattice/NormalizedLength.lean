@@ -8,56 +8,76 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 public import TauCeti.Algebra.Module.Lattice
 public import TauCeti.Analysis.Normed.Ring.Ultra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalized length of two lattices at a place
 
-Let `place : K →+* F` be a ring homomorphism into an ultrametric seminormed ring with `‖1‖ = 1`,
-and `𝔬 = place.integralScalarSubring` the subring of the `x ∈ K` with `‖place x‖ ≤ 1`. For two
-free full `𝔬`-lattices `N`, `M` in a `K`-module `V`, every `𝔬`-linear equivalence `e : N ≃ M`
-extends to a `K`-linear automorphism `ê` of `V`, and `‖place (det ê)‖` does not depend on `e`.
-This is `Submodule.latticeDetNorm place N M`; in bases of `N` and `M` it is the norm at `place`
-of the determinant of the matrix expressing the basis of `M` in the basis of `N`. For a natural
-number `ℓ` (a prime in applications), the *normalized length* is
-`len(N/M) = -log_ℓ ‖place (det ê)‖` (`Submodule.normalizedLength`).
+Let $`\operatorname{place}` from $`K` to $`F` be a ring homomorphism into an ultrametric seminormed
+ring with $`\|1\| = 1`, and $`\mathfrak{o}` ({name}`RingHom.integralScalarSubring` of
+$`\operatorname{place}`) the subring of the $`x \in K` with $`\|\operatorname{place}(x)\| \le 1`.
+For two free full $`\mathfrak{o}`-lattices $`N`, $`M` in a
+$`K`-module $`V`, every $`\mathfrak{o}`-linear equivalence $`e : N \simeq M` extends to a
+$`K`-linear automorphism {forward_lean}`ê` of $`V`, and $`\|\operatorname{place}(\det \hat{e})\|`
+does not depend on $`e`. This is {forward}`Submodule.latticeDetNorm` of $`\operatorname{place}`,
+$`N` and $`M`; in bases of $`N` and $`M` it is the norm at $`\operatorname{place}` of the
+determinant of the matrix expressing the basis of $`M` in the basis of $`N`. For a natural number
+$`\mathcal{l}` (a prime in applications), the _normalized length_ is
+$`\operatorname{len}(N/M) = -\log_{\mathcal{l}} \|\operatorname{place}(\det \hat{e})\|`
+({forward}`Submodule.normalizedLength`).
 
-When `𝔬` is a valuation ring that is not discrete (for instance for a place of `ℂ` above `ℓ`),
-the quotient `N / M` of lattices `M ≤ N` usually has infinite length as an `𝔬`-module, so the
-module-length index `Submodule.lengthIndex`, which is meant for Noetherian rings of dimension at
-most one, does not measure it; the normalized length does.
+When $`\mathfrak{o}` is a valuation ring that is not discrete (for instance for a place of
+$`\mathbb{C}` above $`\mathcal{l}`), the quotient $`N / M` of lattices $`M \le N` usually has
+infinite length as an $`\mathfrak{o}`-module, so the module-length index
+{name (scope := "TauCeti.Algebra.Module.Lattice.LengthIndex")}`Submodule.lengthIndex`, which is
+meant for Noetherian rings of dimension at most one, does not measure it; the normalized length
+does.
 
-Everything rests on one comparison: if a `K`-linear endomorphism `Λ` of `V` maps `N` into `M`,
-then `det Λ = det ê · r` with `r ∈ 𝔬` (`LinearEquiv.exists_det_eq_det_extendOfIsFullLattice_mul`
-in `TauCeti.Algebra.Module.Lattice`), so `‖place (det Λ)‖ ≤ ‖place (det ê)‖`, and `Λ = ê`
-attains the bound.
+Everything rests on one comparison: if a $`K`-linear endomorphism $`\Lambda` of $`V` maps $`N` into
+$`M`, then $`\det \Lambda = \det \hat{e} \cdot r` with $`r \in \mathfrak{o}`
+({name}`LinearEquiv.exists_det_eq_det_extendOfIsFullLattice_mul` in
+{module}`TauCeti.Algebra.Module.Lattice`), so
+$`\|\operatorname{place}(\det \Lambda)\| \le \|\operatorname{place}(\det \hat{e})\|`, and
+{forward_lean}`Λ = ê` attains the bound.
 
 ## Main definitions
 
-* `Submodule.latticeDetNorm`: the norm at `place` of the determinant of the change of lattices.
-* `Submodule.normalizedLength`: the normalized length `len(N/M) = -log_ℓ` of that norm.
+* {forward}`Submodule.latticeDetNorm`: the norm at $`\operatorname{place}` of the determinant of the
+  change of lattices.
+* {forward}`Submodule.normalizedLength`: the normalized length
+  $`\operatorname{len}(N/M) = -\log_{\mathcal{l}}` of that norm.
 
 ## Main statements
 
-* `Submodule.latticeDetNorm_eq`: the norm may be computed with any equivalence `N ≃ M`, and
-  `Submodule.latticeDetNorm_eq_norm_det_toMatrix` with any bases of `N` and `M`.
-* `Submodule.latticeDetNorm_mul_latticeDetNorm`, `Submodule.normalizedLength_add_normalizedLength`:
-  for a multiplicative norm,
-  multiplicativity of the norm and additivity of the length along three lattices, with no
-  inclusion among them.
-* `Submodule.latticeDetNorm_anti_left`, `Submodule.normalizedLength_mono_left`: for `N ≤ P`,
-  `latticeDetNorm place P M ≤ latticeDetNorm place N M` and `len(N/M) ≤ len(P/M)`; with
-  `Submodule.normalizedLength_nonneg`, `len(N/M) ≥ 0` for `M ≤ N`.
-* `Submodule.exists_le_norm_det_iff_le_latticeDetNorm`: some `Λ` mapping `N` into `M` has
-  `c ≤ ‖place (det Λ)‖` if and only if `c ≤ latticeDetNorm place N M`;
-  `Submodule.exists_exp_neg_le_norm_det_iff`: for `1 < ℓ` and real `t`, some `Λ` mapping `N`
-  into `M` has `exp(-t) ≤ ‖place (det Λ)‖` if and only if `len(N/M) · log ℓ ≤ t`.
+* {forward}`Submodule.latticeDetNorm_eq`: the norm may be computed with any equivalence
+  $`N \simeq M`, and {forward}`Submodule.latticeDetNorm_eq_norm_det_toMatrix` with any bases of $`N`
+  and $`M`.
+* {forward}`Submodule.latticeDetNorm_mul_latticeDetNorm`,
+  {forward}`Submodule.normalizedLength_add_normalizedLength`: for a multiplicative norm,
+  multiplicativity of the norm and additivity of the length along three lattices, with no inclusion
+  among them.
+* {forward}`Submodule.latticeDetNorm_anti_left`, {forward}`Submodule.normalizedLength_mono_left`:
+  for $`N \le P`,
+  $`\operatorname{latticeDetNorm}(\operatorname{place}, P, M) \le \operatorname{latticeDetNorm}(\operatorname{place}, N, M)`
+  and $`\operatorname{len}(N/M) \le \operatorname{len}(P/M)`; with
+  {forward}`Submodule.normalizedLength_nonneg`, $`\operatorname{len}(N/M) \ge 0` for $`M \le N`.
+* {forward}`Submodule.exists_le_norm_det_iff_le_latticeDetNorm`: some $`\Lambda` mapping $`N` into
+  $`M` has $`c \le \|\operatorname{place}(\det \Lambda)\|` if and only if
+  $`c \le \operatorname{latticeDetNorm}(\operatorname{place}, N, M)`;
+  {forward}`Submodule.exists_exp_neg_le_norm_det_iff`: for $`1 < \mathcal{l}` and real $`t`, some
+  $`\Lambda` mapping $`N` into $`M` has $`\exp(-t) \le \|\operatorname{place}(\det \Lambda)\|` if
+  and only if $`\operatorname{len}(N/M) \cdot \log \mathcal{l} \le t`.
 
 ## References
 
-The determinant condition `exp(-t) ≤ ‖place (det Λ)‖` on an endomorphism `Λ` clearing
-denominators is the one of the denominator bound `TauCeti.ThetaLift.DenominatorLe` of a
-projection, from the folder `grh` of https://github.com/lsernau/grh-lean at commit
-72fead102f663d5c7a407964a13dc0cf9d977207.
+The determinant condition $`\exp(-t) \le \|\operatorname{place}(\det \Lambda)\|` on an endomorphism
+$`\Lambda` clearing denominators is the one of the denominator bound
+{name (scope := "TauCeti.NumberTheory.ModularForms.ThetaLift.ProjectionDenominator")}`TauCeti.ThetaLift.DenominatorLe`
+of a projection, from the folder
+[grh](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh) of
+https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207.
 -/
 
 public section
@@ -73,8 +93,9 @@ variable {K F V : Type*} [CommRing K] [SeminormedRing F] [NormOneClass F] [IsUlt
   [Module.Free place.integralScalarSubring M] [Module.Free place.integralScalarSubring P]
 
 omit [Module.Free place.integralScalarSubring M] in
-/-- If `Λ` maps `N` into `M`, then `‖place (det Λ)‖ ≤ ‖place (det ê)‖` for the extension `ê` of
-any equivalence `N ≃ M`. -/
+/-- If {lean}`Λ` maps {lean}`N` into {lean}`M`, then
+$`\|\operatorname{place}(\det \Lambda)\| \le \|\operatorname{place}(\det \hat{e})\|` for the
+extension {forward_lean}`ê` of any equivalence $`N \simeq M`. -/
 private theorem norm_det_le_norm_det_extendOfIsFullLattice
     (e : N ≃ₗ[place.integralScalarSubring] M) {Λ : V →ₗ[K] V} (hΛ : ∀ x ∈ N, Λ x ∈ M) :
     ‖place (LinearMap.det Λ)‖ ≤
@@ -85,17 +106,19 @@ private theorem norm_det_le_norm_det_extendOfIsFullLattice
   exact RingHom.mem_integralScalarSubring.mp r.property
 
 variable (place N M) in
-/-- The **determinant norm** of two free full lattices `N`, `M` over the integral scalars
-`𝔬 = place.integralScalarSubring`: the norm `‖place (det ê)‖` of the determinant of the
-extension `ê` of an `𝔬`-linear equivalence `N ≃ M` to a `K`-linear automorphism of `V`. It does
-not depend on the equivalence (`Submodule.latticeDetNorm_eq`), and is the norm of the determinant
-of the matrix expressing a basis of `M` in a basis of `N`
-(`Submodule.latticeDetNorm_eq_norm_det_toMatrix`). -/
+/-- The *determinant norm* of two free full lattices {lean}`N`, {lean}`M` over the integral scalars
+$`\mathfrak{o}` = {lean}`place.integralScalarSubring`: the norm
+$`\|\operatorname{place}(\det \hat{e})\|` of the determinant of the extension
+{forward_lean}`ê` of an $`\mathfrak{o}`-linear equivalence $`N \simeq M` to a
+{lean}`K`-linear automorphism of {lean}`V`. It does not depend on the equivalence
+({forward}`Submodule.latticeDetNorm_eq`), and is the norm of the determinant of the matrix
+expressing a basis of {lean}`M` in a basis of {lean}`N`
+({forward}`Submodule.latticeDetNorm_eq_norm_det_toMatrix`). -/
 noncomputable def latticeDetNorm : ℝ :=
   ‖place (LinearMap.det ((nonempty_linearEquiv_of_isFullLattice K N M).some.extendOfIsFullLattice
     (K := K) : V →ₗ[K] V))‖
 
-/-- The determinant norm may be computed with any equivalence `e : N ≃ M`. -/
+/-- The determinant norm may be computed with any equivalence $`e : N \simeq M`. -/
 theorem latticeDetNorm_eq (e : N ≃ₗ[place.integralScalarSubring] M) :
     latticeDetNorm place N M =
       ‖place (LinearMap.det (e.extendOfIsFullLattice (K := K) : V →ₗ[K] V))‖ := by
@@ -104,8 +127,8 @@ theorem latticeDetNorm_eq (e : N ≃ₗ[place.integralScalarSubring] M) :
     (norm_det_le_norm_det_extendOfIsFullLattice e fun _ ↦ e'.extendOfIsFullLattice_apply_mem)
     (norm_det_le_norm_det_extendOfIsFullLattice e' fun _ ↦ e.extendOfIsFullLattice_apply_mem)
 
-/-- In bases `bN` of `N` and `bM` of `M`, the determinant norm is the norm at `place` of the
-determinant of the matrix expressing `bM` in `bN`. -/
+/-- In bases {lean}`bN` of {lean}`N` and {lean}`bM` of {lean}`M`, the determinant norm is the norm
+at {lean}`place` of the determinant of the matrix expressing {lean}`bM` in {lean}`bN`. -/
 theorem latticeDetNorm_eq_norm_det_toMatrix {ι : Type*} [Fintype ι] [DecidableEq ι]
     (bN : Basis ι place.integralScalarSubring N) (bM : Basis ι place.integralScalarSubring M) :
     latticeDetNorm place N M =
@@ -117,27 +140,28 @@ theorem latticeDetNorm_eq_norm_det_toMatrix {ι : Type*} [Fintype ι] [Decidable
     simp [e, Basis.extendOfIsFullLattice_apply]
   rw [latticeDetNorm_eq e, ← Basis.det_apply, h, Basis.det_comp, Basis.det_self, mul_one]
 
-/-- The determinant norm of a lattice with itself is `1`. -/
+/-- The determinant norm of a lattice with itself is $`1`. -/
 @[simp]
 theorem latticeDetNorm_self : latticeDetNorm place N N = 1 := by
   simp [latticeDetNorm_eq (LinearEquiv.refl _ N)]
 
-/-- In the zero module the determinant norm is `1`. -/
+/-- In the zero module the determinant norm is $`1`. -/
 @[simp]
 theorem latticeDetNorm_eq_one_of_subsingleton [Subsingleton V] :
     latticeDetNorm place N M = 1 := by
   simp [latticeDetNorm_eq (nonempty_linearEquiv_of_isFullLattice K N M).some,
     LinearMap.det_eq_one_of_subsingleton]
 
-/-- **Clearing bound.** A `K`-linear endomorphism `Λ` of `V` mapping `N` into `M` has
-`‖place (det Λ)‖ ≤ latticeDetNorm place N M`. -/
+/-- *Clearing bound.* A {lean}`K`-linear endomorphism {lean}`Λ` of {lean}`V` mapping {lean}`N` into
+{lean}`M` has {lean}`‖place (LinearMap.det Λ)‖ ≤ latticeDetNorm place N M`. -/
 theorem norm_det_le_latticeDetNorm {Λ : V →ₗ[K] V} (hΛ : ∀ x ∈ N, Λ x ∈ M) :
     ‖place (LinearMap.det Λ)‖ ≤ latticeDetNorm place N M := by
   rw [latticeDetNorm_eq (nonempty_linearEquiv_of_isFullLattice K N M).some]
   exact norm_det_le_norm_det_extendOfIsFullLattice _ hΛ
 
-/-- **Clearing denominators, attained.** Some `K`-linear endomorphism `Λ` of `V` maps `N` into `M`
-with `c ≤ ‖place (det Λ)‖` if and only if `c ≤ latticeDetNorm place N M`. -/
+/-- *Clearing denominators, attained.* Some {lean}`K`-linear endomorphism $`\Lambda` of {lean}`V`
+maps {lean}`N` into {lean}`M` with $`c \le \|\operatorname{place}(\det \Lambda)\|` if and only if
+{lean}`c ≤ latticeDetNorm place N M`. -/
 theorem exists_le_norm_det_iff_le_latticeDetNorm {c : ℝ} :
     (∃ Λ : V →ₗ[K] V, (∀ x ∈ N, Λ x ∈ M) ∧ c ≤ ‖place (LinearMap.det Λ)‖) ↔
       c ≤ latticeDetNorm place N M := by
@@ -146,23 +170,23 @@ theorem exists_le_norm_det_iff_le_latticeDetNorm {c : ℝ} :
   exact ⟨e.extendOfIsFullLattice (K := K), fun _ ↦ e.extendOfIsFullLattice_apply_mem,
     (latticeDetNorm_eq e).ge.trans' hc⟩
 
-/-- Enlarging the first lattice decreases the determinant norm: for `N ≤ P`,
-`latticeDetNorm place P M ≤ latticeDetNorm place N M`. -/
+/-- Enlarging the first lattice decreases the determinant norm: for $`N \le P`,
+{lean}`latticeDetNorm place P M ≤ latticeDetNorm place N M`. -/
 theorem latticeDetNorm_anti_left (h : N ≤ P) :
     latticeDetNorm place P M ≤ latticeDetNorm place N M := by
   set e := (nonempty_linearEquiv_of_isFullLattice K P M).some
   rw [latticeDetNorm_eq e]
   exact norm_det_le_latticeDetNorm fun _ hx ↦ e.extendOfIsFullLattice_apply_mem (h hx)
 
-/-- Enlarging the second lattice increases the determinant norm: for `M ≤ P`,
-`latticeDetNorm place N M ≤ latticeDetNorm place N P`. -/
+/-- Enlarging the second lattice increases the determinant norm: for $`M \le P`,
+{lean}`latticeDetNorm place N M ≤ latticeDetNorm place N P`. -/
 theorem latticeDetNorm_mono_right (h : M ≤ P) :
     latticeDetNorm place N M ≤ latticeDetNorm place N P := by
   set e := (nonempty_linearEquiv_of_isFullLattice K N M).some
   rw [latticeDetNorm_eq e]
   exact norm_det_le_latticeDetNorm fun _ hx ↦ h (e.extendOfIsFullLattice_apply_mem hx)
 
-/-- For `M ≤ N`, the determinant norm of `N` and `M` is at most `1`. -/
+/-- For $`M \le N`, the determinant norm of {lean}`N` and {lean}`M` is at most $`1`. -/
 theorem latticeDetNorm_le_one (h : M ≤ N) : latticeDetNorm place N M ≤ 1 :=
   (latticeDetNorm_anti_left h).trans_eq latticeDetNorm_self
 
@@ -179,25 +203,27 @@ theorem latticeDetNorm_pos : 0 < latticeDetNorm place N M := by
   exact one_pos.not_ge h
 
 variable (place N M) in
-/-- The **normalized length** `len(N/M) = -log_ℓ (latticeDetNorm place N M)` of two free full
-lattices over the integral scalars of `place`, for a base `ℓ` (a prime in applications). For
-`M ≤ N` it is nonnegative (`Submodule.normalizedLength_nonneg`). -/
+/-- The *normalized length*
+$`\operatorname{len}(N/M) = -\log_{\mathcal{l}}(\operatorname{latticeDetNorm}(\operatorname{place}, N, M))`
+of two free full lattices over the integral scalars of {lean}`place`, for a base {lean}`ℓ` (a prime
+in applications). For $`M \le N` it is nonnegative ({forward}`Submodule.normalizedLength_nonneg`).
+-/
 noncomputable def normalizedLength (ℓ : ℕ) : ℝ :=
   -Real.logb ℓ (latticeDetNorm place N M)
 
-/-- The defining formula of `Submodule.normalizedLength`. -/
+/-- The defining formula of {name}`Submodule.normalizedLength`. -/
 theorem normalizedLength_def (ℓ : ℕ) :
     normalizedLength place N M ℓ = -Real.logb ℓ (latticeDetNorm place N M) := by
   rw [normalizedLength]
 
-/-- The normalized length of a lattice in itself is `0`. -/
+/-- The normalized length of a lattice in itself is $`0`. -/
 @[simp]
 theorem normalizedLength_self (ℓ : ℕ) : normalizedLength place N N ℓ = 0 := by
   simp [normalizedLength_def]
 
 /-- A smaller determinant norm gives a larger normalized length: if
-`latticeDetNorm place N' M' ≤ latticeDetNorm place N M`, then `len(N/M) ≤ len(N'/M')`, for every
-`ℓ : ℕ`. -/
+{lean}`latticeDetNorm place N' M' ≤ latticeDetNorm place N M`, then
+$`\operatorname{len}(N/M) \le \operatorname{len}(N'/M')`, for every $`\mathcal{l} : \mathbb{N}`. -/
 theorem normalizedLength_le_of_latticeDetNorm_le {N' M' : Submodule place.integralScalarSubring V}
     [N'.IsFullLattice K] [M'.IsFullLattice K] [Module.Free place.integralScalarSubring N']
     [Module.Free place.integralScalarSubring M'] (ℓ : ℕ)
@@ -206,30 +232,36 @@ theorem normalizedLength_le_of_latticeDetNorm_le {N' M' : Submodule place.integr
   simpa only [normalizedLength_def, neg_le_neg_iff, Real.logb] using
     div_le_div_of_nonneg_right (Real.log_le_log latticeDetNorm_pos h) (Real.log_natCast_nonneg ℓ)
 
-/-- **Monotonicity.** For full lattices `N ≤ P` and any `M`, `len(N/M) ≤ len(P/M)`; for
-`M ≤ N ≤ P` this compares the lengths of `N / M ⊆ P / M`. -/
+/-- *Monotonicity.* For full lattices $`N \le P` and any {lean}`M`,
+$`\operatorname{len}(N/M) \le \operatorname{len}(P/M)`; for $`M \le N \le P` this compares the
+lengths of $`N / M \subseteq P / M`. -/
 theorem normalizedLength_mono_left (ℓ : ℕ) (h : N ≤ P) :
     normalizedLength place N M ℓ ≤ normalizedLength place P M ℓ :=
   normalizedLength_le_of_latticeDetNorm_le ℓ (latticeDetNorm_anti_left h)
 
-/-- **Antitonicity.** For full lattices `M ≤ P` and any `N`, `len(N/P) ≤ len(N/M)`. -/
+/-- *Antitonicity.* For full lattices $`M \le P` and any {lean}`N`,
+$`\operatorname{len}(N/P) \le \operatorname{len}(N/M)`. -/
 theorem normalizedLength_anti_right (ℓ : ℕ) (h : M ≤ P) :
     normalizedLength place N P ℓ ≤ normalizedLength place N M ℓ :=
   normalizedLength_le_of_latticeDetNorm_le ℓ (latticeDetNorm_mono_right h)
 
-/-- For `M ≤ N`, the normalized length `len(N/M)` is nonnegative. -/
+/-- For $`M \le N`, the normalized length $`\operatorname{len}(N/M)` is nonnegative. -/
 theorem normalizedLength_nonneg (ℓ : ℕ) (h : M ≤ N) : 0 ≤ normalizedLength place N M ℓ :=
   (normalizedLength_self (N := M) ℓ).symm.trans_le (normalizedLength_mono_left ℓ h)
 
-/-- For `1 < ℓ`, `len(N/M) · log ℓ = -log (latticeDetNorm place N M)`. -/
+/-- For $`1 < \mathcal{l}`,
+$`\operatorname{len}(N/M) \cdot \log \mathcal{l} = -\log(\operatorname{latticeDetNorm}(\operatorname{place}, N, M))`.
+-/
 theorem normalizedLength_mul_log {ℓ : ℕ} (hℓ : 1 < ℓ) :
     normalizedLength place N M ℓ * Real.log ℓ = -Real.log (latticeDetNorm place N M) := by
   have hlog : Real.log ℓ ≠ 0 := (Real.log_pos (by exact_mod_cast hℓ)).ne'
   rw [normalizedLength_def, ← Real.log_div_log, neg_mul, div_mul_cancel₀ _ hlog]
 
-/-- **Clearing denominators, in lengths.** For `1 < ℓ` and a real `t`, some `K`-linear
-endomorphism `Λ` of `V` maps `N` into `M` with `exp(-t) ≤ ‖place (det Λ)‖` if and only if
-`len(N/M) · log ℓ ≤ t`. -/
+/-- *Clearing denominators, in lengths.* For $`1 < \mathcal{l}` and a real {lean}`t`, some
+{lean}`K`-linear endomorphism $`\Lambda` of {lean}`V` maps {lean}`N` into {lean}`M` with
+$`\exp(-t) \le \|\operatorname{place}(\det \Lambda)\|` if and only if
+$`\operatorname{len}(N/M) \cdot \log \mathcal{l} \le t`.
+-/
 theorem exists_exp_neg_le_norm_det_iff {ℓ : ℕ} (hℓ : 1 < ℓ) {t : ℝ} :
     (∃ Λ : V →ₗ[K] V, (∀ x ∈ N, Λ x ∈ M) ∧ Real.exp (-t) ≤ ‖place (LinearMap.det Λ)‖) ↔
       normalizedLength place N M ℓ * Real.log ℓ ≤ t := by
@@ -239,9 +271,9 @@ theorem exists_exp_neg_le_norm_det_iff {ℓ : ℕ} (hℓ : 1 < ℓ) {t : ℝ} :
 
 variable [NormMulClass F]
 
-/-- **Multiplicativity.** For a multiplicative norm and free full lattices `N`, `M`, `P`, with no
-inclusion among them,
-`latticeDetNorm place N M * latticeDetNorm place M P = latticeDetNorm place N P`. -/
+/-- *Multiplicativity.* For a multiplicative norm and free full lattices {lean}`N`, {lean}`M`,
+{lean}`P`, with no inclusion among them,
+{lean}`latticeDetNorm place N M * latticeDetNorm place M P = latticeDetNorm place N P`. -/
 theorem latticeDetNorm_mul_latticeDetNorm :
     latticeDetNorm place N M * latticeDetNorm place M P = latticeDetNorm place N P := by
   set e₁ := (nonempty_linearEquiv_of_isFullLattice K N M).some
@@ -250,8 +282,9 @@ theorem latticeDetNorm_mul_latticeDetNorm :
     LinearEquiv.extendOfIsFullLattice_trans]
   simp only [LinearEquiv.coe_trans, LinearMap.det_comp, map_mul, norm_mul, mul_comm]
 
-/-- **Additivity.** For a multiplicative norm and free full lattices `N`, `M`, `P`, with no
-inclusion among them, `len(N/M) + len(M/P) = len(N/P)`. -/
+/-- *Additivity.* For a multiplicative norm and free full lattices {lean}`N`, {lean}`M`, {lean}`P`,
+with no inclusion among them,
+$`\operatorname{len}(N/M) + \operatorname{len}(M/P) = \operatorname{len}(N/P)`. -/
 theorem normalizedLength_add_normalizedLength (ℓ : ℕ) :
     normalizedLength place N M ℓ + normalizedLength place M P ℓ = normalizedLength place N P ℓ := by
   simp only [normalizedLength_def]

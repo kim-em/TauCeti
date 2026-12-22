@@ -7,18 +7,24 @@ module
 
 public import Mathlib.Algebra.Algebra.Basic
 
+set_option doc.verso true
+
 /-!
 # Scalar differences acting on modules
 
-The commutation equation `u + Φ • v = v + Γ • u` gives an equality of scalar differences.
-When the actions on `v` have compatible slopes, the same equality annihilates `u - s • v`.
+The commutation equation $`u + \Phi \cdot v = v + \Gamma \cdot u` gives an equality of scalar
+differences. When the actions on $`v` have compatible slopes, the same equality annihilates
+$`u - s \cdot v`.
 
 ## Provenance
 
-Adapted from `src/New/Congruences/Selmer/Untied.lean` of https://github.com/lsernau/grh-lean
-(commit `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC):
-`New.Selmer.sub_one_smul_eq_of_commute` and
-`New.Selmer.IsTiedPrimes.frob_sub_one_smul_tie_eq_zero_of_selmerOnLine`.
+Adapted from [src/New/Congruences/Selmer/Untied.lean][Untied] of https://github.com/lsernau/grh-lean
+(commit [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC): the source's lemma on $`(g - 1) \cdot v` for commuting elements and
+the source's lemma that $`(\operatorname{Frob} - 1)` kills the tie of tied primes on a Selmer line.
+
+[Untied]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/Selmer/Untied.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -27,15 +33,16 @@ namespace TauCeti
 
 variable {A V : Type*} [Ring A] [AddCommGroup V] [Module A V]
 
-/-- From the cocycle commutation identity `u + Φ • v = v + Γ • u`, deduce
-`(Φ - 1) • v = (Γ - 1) • u`. -/
+/-- From the cocycle commutation identity $`u + \Phi \cdot v = v + \Gamma \cdot u`, deduce
+$`(\Phi - 1) \cdot v = (\Gamma - 1) \cdot u`. -/
 theorem sub_one_smul_eq_of_cocycle_comm {Φ Γ : A} {u v : V} (h : u + Φ • v = v + Γ • u) :
     (Φ - 1) • v = (Γ - 1) • u := by
   rw [sub_smul, sub_smul, one_smul, one_smul]
   exact sub_eq_sub_iff_add_eq_add.2 (by rw [add_comm _ u, h, add_comm])
 
-/-- If `(Φ - 1) • u = (Γ - 1) • v`, `Γ • v = (1 + s * y) • v`, and either `s = 0` or
-`Φ • v = (1 + y) • v`, then `(Φ - 1) • (u - s • v) = 0`. -/
+/-- If $`(\Phi - 1) \cdot u = (\Gamma - 1) \cdot v`, $`\Gamma \cdot v = (1 + s \cdot y) \cdot v`,
+and either $`s = 0` or $`\Phi \cdot v = (1 + y) \cdot v`, then
+$`(\Phi - 1) \cdot (u - s \cdot v) = 0`. -/
 theorem sub_one_smul_sub_smul_eq_zero {O : Type*} [CommSemiring O] [Algebra O A] [Module O V]
     [IsScalarTower O A V] {Φ Γ : A} {u v : V} {s y : O}
     (hrel : (Φ - 1) • u = (Γ - 1) • v) (hΓ : Γ • v = (1 + s * y) • v)

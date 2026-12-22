@@ -6,33 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Module.Torsion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torsion in additive subgroups
 
-Every additive subgroup `H` of a `ℤ`-torsion-free abelian group `G` inherits
-`ℤ`-torsion-freeness along `H.subtype` (`AddSubgroup.instIsTorsionFree`), matching
-`Submodule.instIsTorsionFree`.
+Every additive subgroup $`H` of a $`\mathbb{Z}`-torsion-free abelian group $`G` inherits
+$`\mathbb{Z}`-torsion-freeness along {name}`AddSubgroup.subtype` of $`H`
+({forward}`AddSubgroup.instIsTorsionFree`), matching {name}`Submodule.instIsTorsionFree`.
 
-If an additive subgroup `D` contains all the `n`-torsion of `A`, then its own `n`-torsion is
-linearly equivalent to the ambient `n`-torsion over `ZMod n`, for any module structures on
-these groups (`AddSubgroup.torsionByEquivOfLE`). This includes `n = 0`.
+If an additive subgroup $`D` contains all the $`n`-torsion of $`A`, then its own $`n`-torsion is
+linearly equivalent to the ambient $`n`-torsion over {forward_lean}`ZMod n`, for any module
+structures on these groups ({forward}`AddSubgroup.torsionByEquivOfLE`). This includes $`n = 0`.
 
-Every homomorphism from an additive monoid killed by `n` to an abelian group factors uniquely
-through the `n`-torsion subgroup of the target (`AddMonoidHom.torsionByEquiv`).
+Every homomorphism from an additive monoid killed by $`n` to an abelian group factors uniquely
+through the $`n`-torsion subgroup of the target ({forward}`AddMonoidHom.torsionByEquiv`).
 -/
 
 public section
 
 namespace AddSubgroup
 
-/-- An additive subgroup of a torsion-free abelian group is torsion-free over `ℤ`. -/
+/-- An additive subgroup of a torsion-free abelian group is torsion-free over $`\mathbb{Z}`. -/
 instance instIsTorsionFree {G : Type*} [AddCommGroup G] [Module.IsTorsionFree ℤ G]
     (H : AddSubgroup G) : Module.IsTorsionFree ℤ H :=
   H.subtype_injective.moduleIsTorsionFree H.subtype fun _ _ ↦ rfl
 
-/-- If `D` contains the ambient `n`-torsion, it has the same `n`-torsion as the ambient group.
-The equivalence respects any supplied `ZMod n`-module structures, including when `n = 0`. -/
+/-- If {lean}`D` contains the ambient {lean}`n`-torsion, it has the same {lean}`n`-torsion as the
+ambient group. The equivalence respects any supplied {lean}`ZMod n`-module structures, including
+when $`n = 0`. -/
 noncomputable def torsionByEquivOfLE {A : Type*} [AddCommGroup A] (D : AddSubgroup A)
     (n : ℕ) [Module (ZMod n) A[n]] [Module (ZMod n) D[n]]
     (hD : A[n] ≤ D) : A[n] ≃ₗ[ZMod n] D[n] :=
@@ -70,7 +74,8 @@ open scoped AddSubgroup
 
 variable {A B : Type*} [AddMonoid A] [AddCommGroup B] {n : ℕ}
 
-/-- Homomorphisms from a monoid killed by `n` take values in the `n`-torsion of the target. -/
+/-- Homomorphisms from a monoid killed by {lean}`n` take values in the {lean}`n`-torsion of the
+target. -/
 def torsionByEquiv (h : ∀ x : A, n • x = 0) : (A →+ B[n]) ≃ (A →+ B) where
   toFun f := (AddSubgroup.torsionBy B (n : ℤ)).subtype.comp f
   invFun f := f.codRestrict _ fun x ↦ AddSubgroup.torsionBy.nsmul_iff.mpr

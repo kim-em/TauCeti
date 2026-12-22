@@ -14,33 +14,40 @@ import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 import Mathlib.LinearAlgebra.Isomorphisms
 import Mathlib.RingTheory.Finiteness.Projective
 import TauCeti.RingTheory.Ideal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hom spaces out of a projective module
 
-Let `k` be a field and `A` a `k`-algebra. For a projective `A`-module `P` the functor
-`Hom_A(P, -)` is exact, so when `Hom_A(P, M)` is finite-dimensional over `k` its dimension
-is the sum of the dimensions of the hom spaces into a submodule of `M` and its quotient.
+Let $`k` be a field and $`A` a $`k`-algebra. For a projective $`A`-module $`P` the functor
+$`\operatorname{Hom}_A(P, -)` is exact, so when $`\operatorname{Hom}_A(P, M)` is finite-dimensional
+over $`k` its dimension is the sum of the dimensions of the hom spaces into a submodule of $`M` and
+its quotient.
 
-Exactness of `Hom_A(P, -)` also computes the maps from `P` into a reduction `V ⧸ x • V`, for `A`
-an algebra over a commutative ring `R` and any `x : R`: they are the reductions modulo `x` of
-the maps `P → V`. Over `R = ℤ_p` and `x = p`, this makes the number of maps from a projective
-`ℤ_p[G]`-lattice into the reduction of another lattice a function of the
-`ℤ_p`-module of maps between the lattices.
+Exactness of $`\operatorname{Hom}_A(P, -)` also computes the maps from $`P` into a reduction
+$`V / x \cdot V`, for $`A` an algebra over a commutative ring $`R` and any $`x : R`: they are the
+reductions modulo $`x` of the maps $`P \to V`. Over $`R = \mathbb{Z}_p` and $`x = p`, this makes the
+number of maps from a projective $`\mathbb{Z}_p[G]`-lattice into the reduction of another lattice a
+function of the $`\mathbb{Z}_p`-module of maps between the lattices.
 
 ## Main results
 
-* `TauCeti.finrank_linearMap_quotient_add_finrank_linearMap`: additivity of `dim_k Hom_A(P, -)`
-  for a projective `P`.
-* `TauCeti.compRight_mkQ_surjective`: every map from a projective `P` into `V ⧸ N` lifts to `V`.
-* `TauCeti.ker_compRight_mkQ_eq_smul_top`: a map `P → V` vanishes modulo a non-zero-divisor `x`
-  exactly when it is `x` times a map.
-* `TauCeti.ker_compRight_mkQ_eq_smul_top_of_projective`: the same kernel computation for
-  a projective `P` and any scalar `x`.
-* `TauCeti.quotientSMulTopLinearMapEquiv`: `Hom_A(P, V) ⧸ x • Hom_A(P, V) ≃ Hom_A(P, V ⧸ x • V)`
-  for a projective `P` and any scalar `x`.
-* `Module.Finite.linearMap_of_projective`: `Hom_A(P, V)` is finitely generated over `S` when `P`
-  is finitely generated and projective over `A` and `V` is finitely generated over `S`.
+* {forward}`TauCeti.finrank_linearMap_quotient_add_finrank_linearMap`: additivity of
+  $`\dim_k \operatorname{Hom}_A(P, -)` for a projective $`P`.
+* {forward}`TauCeti.compRight_mkQ_surjective`: every map from a projective $`P` into $`V / N` lifts
+  to $`V`.
+* {forward}`TauCeti.ker_compRight_mkQ_eq_smul_top`: a map $`P \to V` vanishes modulo a
+  non-zero-divisor $`x` exactly when it is $`x` times a map.
+* {forward}`TauCeti.ker_compRight_mkQ_eq_smul_top_of_projective`: the same kernel computation for
+  a projective $`P` and any scalar $`x`.
+* {forward}`TauCeti.quotientSMulTopLinearMapEquiv`:
+  $`\operatorname{Hom}_A(P, V) / x \cdot \operatorname{Hom}_A(P, V) \simeq \operatorname{Hom}_A(P, V / x \cdot V)`
+  for a projective $`P` and any scalar $`x`.
+* {forward}`Module.Finite.linearMap_of_projective`: $`\operatorname{Hom}_A(P, V)` is finitely
+  generated over $`S` when $`P` is finitely generated and projective over $`A` and $`V` is finitely
+  generated over $`S`.
 -/
 
 public section
@@ -53,8 +60,8 @@ variable {R A P V : Type*} [CommSemiring R] [Ring A] [Algebra R A] [AddCommGroup
   [Module A P] [AddCommGroup V] [Module R V] [Module A V] [IsScalarTower R A V]
 
 variable (R P) [Module.Projective A P] in
-/-- **Maps from a projective module into a quotient lift.** For `P` projective, every map
-`P → V ⧸ N` is the reduction of a map `P → V`. -/
+/-- *Maps from a projective module into a quotient lift.* For {lean}`P` projective, every map
+$`P \to V / N` is the reduction of a map $`P \to V`. -/
 theorem compRight_mkQ_surjective (N : Submodule A V) :
     Function.Surjective (LinearMap.compRight (M := P) R N.mkQ) := fun g ↦
   Module.projective_lifting_property N.mkQ g N.mkQ_surjective
@@ -67,9 +74,10 @@ variable {k A P M : Type*} [Field k] [Ring A] [Algebra k A]
   [FiniteDimensional k (P →ₗ[A] M)]
 
 variable (k P) in
-/-- **`dim_k Hom_A(P, -)` is additive**, for `P` projective and `Hom_A(P, M)` finite-dimensional
-over `k`: a submodule and its quotient split the dimension of the hom space out of `P`. Neither
-`P` nor `M` needs to be finite-dimensional over `k`. -/
+/-- *$`\dim_k \operatorname{Hom}_A(P, -)` is additive*, for {lean}`P` projective and
+$`\operatorname{Hom}_A(P, M)` finite-dimensional over {lean}`k`: a submodule and its quotient split
+the dimension of the hom space out of {lean}`P`. Neither {lean}`P` nor {lean}`M` needs to be
+finite-dimensional over {lean}`k`. -/
 theorem finrank_linearMap_quotient_add_finrank_linearMap (N : Submodule A M) :
     Module.finrank k (P →ₗ[A] M ⧸ N) + Module.finrank k (P →ₗ[A] N)
       = Module.finrank k (P →ₗ[A] M) := by
@@ -103,8 +111,9 @@ section CommSemiring
 variable [CommSemiring R] [Algebra R A] [Module R V] [IsScalarTower R A V]
 
 variable (P) in
-/-- **Maps into `x • V` are multiples of `x`.** For `x : R` a non-zero-divisor on the `A`-module
-`V`, a map `P → V` reduces to zero in `V ⧸ x • V` exactly when it is `x` times a map `P → V`. -/
+/-- *Maps into $`x \cdot V` are multiples of {lean}`x`.* For $`x : R` a non-zero-divisor on the
+{lean}`A`-module {lean}`V`, a map $`P \to V` reduces to zero in $`V / x \cdot V` exactly when it is
+{lean}`x` times a map $`P \to V`. -/
 theorem ker_compRight_mkQ_eq_smul_top (hx : IsSMulRegular V x) :
     LinearMap.ker (LinearMap.compRight (M := P) R
       (Ideal.span {algebraMap R A x} • (⊤ : Submodule A V)).mkQ) = x • ⊤ := by
@@ -131,8 +140,8 @@ theorem ker_compRight_mkQ_eq_smul_top (hx : IsSMulRegular V x) :
     exact (Submodule.mem_span_algebraMap_smul_iff ⊤ x).mpr ⟨g p, Submodule.mem_top, rfl⟩
 
 variable (P) [Module.Projective A P] in
-/-- For `P` projective, a map `P → V` vanishes modulo `x` exactly when it is `x` times a map,
-without any regularity assumption on `x`. -/
+/-- For {lean}`P` projective, a map $`P \to V` vanishes modulo {lean}`x` exactly when it is
+{lean}`x` times a map, without any regularity assumption on {lean}`x`. -/
 @[simp]
 theorem ker_compRight_mkQ_eq_smul_top_of_projective :
     LinearMap.ker (LinearMap.compRight (M := P) R
@@ -170,10 +179,11 @@ variable [CommRing R] [Algebra R A] [Module R V] [IsScalarTower R A V]
   [Module.Projective A P]
 
 variable (P x) in
-/-- **Maps from a projective module into a reduction.** Let `A` be an algebra over a commutative
-ring `R`, let `P` be a projective `A`-module, and let `x : R`. Composition with `V → V ⧸ x • V`
-identifies the maps `P → V ⧸ x • V` with the reductions modulo `x` of the maps `P → V`: every
-map lifts because `P` is projective, and a map with values in `x • V` is `x` times a map. -/
+/-- *Maps from a projective module into a reduction.* Let {lean}`A` be an algebra over a commutative
+ring {lean}`R`, let {lean}`P` be a projective {lean}`A`-module, and let $`x : R`. Composition with
+$`V \to V / x \cdot V` identifies the maps $`P \to V / x \cdot V` with the reductions modulo
+{lean}`x` of the maps $`P \to V`: every map lifts because {lean}`P` is projective, and a map with
+values in $`x \cdot V` is {lean}`x` times a map. -/
 noncomputable def quotientSMulTopLinearMapEquiv :
     ((P →ₗ[A] V) ⧸ x • (⊤ : Submodule R (P →ₗ[A] V))) ≃ₗ[R]
       (P →ₗ[A] V ⧸ Ideal.span {algebraMap R A x} • (⊤ : Submodule A V)) :=
@@ -197,11 +207,12 @@ section Finite
 variable {A S P V : Type*} [Ring A] [Ring S] [AddCommGroup P] [Module A P] [AddCommGroup V]
   [Module A V] [Module S V] [SMulCommClass A S V]
 
-/-- **Maps out of a finitely generated projective module form a finitely generated module.** If
-`P` is finitely generated and projective over `A` and `V` is finitely generated over `S`, then
-`Hom_A(P, V)` is finitely generated over `S`: `P` is a retract of some `Aⁿ`, so `Hom_A(P, V)` is a
-quotient of `Hom_A(Aⁿ, V) ≅ Vⁿ`. This extends `Module.Finite.linearMap` from free to projective
-`P`. -/
+/-- *Maps out of a finitely generated projective module form a finitely generated module.* If
+{lean}`P` is finitely generated and projective over {lean}`A` and {lean}`V` is finitely generated
+over {lean}`S`, then $`\operatorname{Hom}_A(P, V)` is finitely generated over {lean}`S`: {lean}`P`
+is a retract of some $`A^n`, so $`\operatorname{Hom}_A(P, V)` is a quotient of
+$`\operatorname{Hom}_A(A^n, V) \cong V^n`. This extends {name}`Module.Finite.linearMap` from free to
+projective {lean}`P`. -/
 instance Module.Finite.linearMap_of_projective [Module.Finite A P] [Module.Projective A P]
     [Module.Finite S V] : Module.Finite S (P →ₗ[A] V) := by
   obtain ⟨n, f, g, -, -, hfg⟩ := Module.Finite.exists_comp_eq_id_of_projective A P

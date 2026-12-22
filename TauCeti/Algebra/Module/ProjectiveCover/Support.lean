@@ -15,6 +15,8 @@ import Mathlib.Order.Preorder.Finite
 import TauCeti.CategoryTheory.Abelian.Injective.Envelope
 import TauCeti.CategoryTheory.Abelian.SimpleDetection
 
+set_option doc.verso true
+
 /-!
 # Support on a set of simple labels
 
@@ -35,20 +37,20 @@ variable {R : Type u} [Ring R] {I : Type w} (D : LabelledCovers.{u, v} R I)
 
 namespace LabelledCovers
 
-/-- The Serre class of modules supported on `s`, tested by maps from the projective covers
-outside `s`. This definition also applies to modules without a composition series. -/
+/-- The Serre class of modules supported on {lean}`s`, tested by maps from the projective covers
+outside {lean}`s`. This definition also applies to modules without a composition series. -/
 abbrev supportedOn (s : Set I) : ObjectProperty (ModuleCat.{v} R) :=
   (ObjectProperty.ofObj fun j : {j // j ∉ s} ↦ D.P j).rightOrthogonal
 
-/-- A module is supported on `s` if and only if the excluded projectives have no nonzero
+/-- A module is supported on {lean}`s` if and only if the excluded projectives have no nonzero
 maps to it. -/
 theorem supportedOn_iff (s : Set I) (M : ModuleCat.{v} R) :
     D.supportedOn s M ↔ ∀ j, j ∉ s → ∀ f : D.P j ⟶ M, f = 0 := by
   rw [supportedOn, rightOrthogonal_ofObj_iff]
   exact ⟨fun h j hj ↦ h ⟨j, hj⟩, fun h j ↦ h j j.property⟩
 
-/-- A label in the image of `f` lies below a maximal label there. A map from the
-corresponding projective lifts to the source with nonzero composite through `f`. -/
+/-- A label in the image of {lean}`f` lies below a maximal label there. A map from the
+corresponding projective lifts to the source with nonzero composite through {lean}`f`. -/
 theorem exists_maximal_ne_zero_to_image [Preorder I] {j : I} {M N : ModuleCat.{v} R}
     (f : M ⟶ N)
     (hj : ∃ g : D.P j ⟶ image f, g ≠ 0) :
@@ -71,8 +73,8 @@ theorem mem_of_supportedOn_of_ne_zero {s : Set I} {M : ModuleCat.{v} R} {k : I}
   by_contra hk
   exact hf ((D.supportedOn_iff s M).mp hM k hk f)
 
-/-- A module supported on `s` has no nonzero map to an essential extension of
-a simple object with label outside `s`. -/
+/-- A module supported on {lean}`s` has no nonzero map to an essential extension of
+a simple object with label outside {lean}`s`. -/
 theorem hom_eq_zero_of_supportedOn {s : Set I} {M E : ModuleCat.{v} R} {j : I}
     {ι : D.L j ⟶ E} (hι : IsEssentialMono ι) (hM : D.supportedOn s M)
     (hj : j ∉ s) (f : M ⟶ E) : f = 0 := by
@@ -169,7 +171,7 @@ theorem supportedOn_simple_iff (s : Set I) (i : I) : D.supportedOn s (D.L i) ↔
   have hji := D.distinct j i ((D.nonempty_iso_simple_iff_exists_ne_zero j _).2 ⟨f, hf⟩)
   exact hj (hji.symm ▸ hi)
 
-/-- If the image of a nonzero morphism is supported on `s`, then `s` contains the label
+/-- If the image of a nonzero morphism is supported on {lean}`s`, then {lean}`s` contains the label
 of any essential simple socle of its target. -/
 theorem mem_of_supportedOn_range {M X : ModuleCat.{v} R} {i : I} {s : Set I}
     {ι : D.L i ⟶ M} (hι : IsEssentialMono ι) {f : X ⟶ M} (hf : f ≠ 0)

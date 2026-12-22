@@ -7,65 +7,81 @@ module
 
 public import TauCeti.Algebra.Module.Submodule.Pointwise
 public import TauCeti.Algebra.Module.ZLattice.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scaling a lattice
 
-For a `ℤ`-submodule `L` of a real vector space `E` and `c : ℝ`, the *scaled lattice* `c • L` is the
-image of `L` under multiplication by `c`, Mathlib's pointwise action of `ℝ` on `Submodule ℤ E`.
-This file records how the dual, the covolume, the determinant and the integrality, evenness and
-unimodularity of a lattice in a real inner product space behave under scaling.
+For a $`\mathbb{Z}`-submodule $`L` of a real vector space $`E` and $`c : \mathbb{R}`, the _scaled
+lattice_ $`c \cdot L` is the image of $`L` under multiplication by $`c`, Mathlib's pointwise action
+of $`\mathbb{R}` on the $`\mathbb{Z}`-submodules of $`E` ({name}`Submodule`). This file records how
+the dual, the covolume, the determinant and the integrality, evenness and unimodularity of a lattice
+in a real inner product space behave under scaling.
 
-For `c ≠ 0` the lattice `c • L` is the pullback of `L` along the linear automorphism `c⁻¹ • ·`
-(`ZLattice.smul_eq_comap`), so a full lattice scales to a full lattice (and a discrete lattice
-scales to a discrete lattice for every `c`), with dual `(c • L)^∨ = c⁻¹ • L^∨`, covolume
-`|c|ⁿ covolume L` and determinant `c²ⁿ det L` in dimension `n`. A negative scalar gives the same
-lattice as its absolute value (`Submodule.neg_smul_eq_smul`).
+For $`c \ne 0` the lattice $`c \cdot L` is the pullback of $`L` along the linear automorphism
+$`c^{-1} \cdot \cdot` ({forward}`ZLattice.smul_eq_comap`), so a full lattice scales to a full
+lattice (and a discrete lattice scales to a discrete lattice for every $`c`), with dual
+$`(c \cdot L)^\vee = c^{-1} \cdot L^\vee`, covolume $`|c|^n \operatorname{covolume}(L)` and
+determinant $`c^{2n} \det L` in dimension $`n`. A negative scalar gives the same lattice as its
+absolute value ({name}`Submodule.neg_smul_eq_smul`).
 
-Scaling is not an invariance of any of the three predicates. The lattice `c • L` is integral
-exactly when `c² ⟪x, y⟫ ∈ ℤ` for all `x, y ∈ L` (`ZLattice.isIntegral_smul_iff`), and even exactly
-when `c² ‖x‖² ∈ 2ℤ` for all `x ∈ L` (`ZLattice.isEven_smul_iff`). In particular, scaling by `√m`
-for a natural number `m` preserves integrality: `√m • L` is integral when `L` is, and even when `L`
-is even or when `L` is integral and `m` is even, with `det (√m • L) = mⁿ det L` (and `√m • L` is a
-full lattice whenever `L` is full and `m ≠ 0`). Thus `√2 • E₈` is even and integral.
+Scaling is not an invariance of any of the three predicates. The lattice $`c \cdot L` is integral
+exactly when $`c^2 \langle x, y \rangle \in \mathbb{Z}` for all $`x, y \in L`
+({forward}`ZLattice.isIntegral_smul_iff`), and even exactly when $`c^2 \|x\|^2 \in 2\mathbb{Z}` for
+all $`x \in L` ({forward}`ZLattice.isEven_smul_iff`). In particular, scaling by $`\sqrt{m}` for a
+natural number $`m` preserves integrality: $`\sqrt{m} \cdot L` is integral when $`L` is, and even
+when $`L` is even or when $`L` is integral and $`m` is even, with
+$`\det (\sqrt{m} \cdot L) = m^n \det L` (and $`\sqrt{m} \cdot L` is a full lattice whenever $`L` is
+full and $`m \ne 0`). Thus $`\sqrt{2} \cdot E_8` is even and integral.
 
-In positive dimension, scaling an integral lattice by `|c| > 1` never produces a unimodular
-lattice, since its determinant is `c²ⁿ det L ≥ c²ⁿ > 1`; in particular `√m • L` is not unimodular
-for `m > 1`, so `√2 • E₈` is not unimodular. A unimodular lattice scaled by `|c| ≠ 1` is never
-unimodular. Positive dimension is needed: the zero lattice of the zero space is even, unimodular
-and fixed by every scaling. Scaling *down* can create unimodularity, `(1/√2) • (√2 ℤ) = ℤ`, so the
-first statement does not extend to `|c| < 1`.
+In positive dimension, scaling an integral lattice by $`|c| > 1` never produces a unimodular
+lattice, since its determinant is $`c^{2n} \det L \ge c^{2n} > 1`; in particular $`\sqrt{m} \cdot L`
+is not unimodular for $`m > 1`, so $`\sqrt{2} \cdot E_8` is not unimodular. A unimodular lattice
+scaled by $`|c| \ne 1` is never unimodular. Positive dimension is needed: the zero lattice of the
+zero space is even, unimodular and fixed by every scaling. Scaling _down_ can create unimodularity,
+$`(1/\sqrt{2}) \cdot (\sqrt{2} \mathbb{Z}) = \mathbb{Z}`, so the first statement does not extend to
+$`|c| < 1`.
 
 ## Main statements
 
-* `ZLattice.smul_eq_comap`: for `c ≠ 0`, `c • L` is the pullback of `L` along `c⁻¹ • ·`, for real
-  scalars and for any division ring of scalars commuting with them, such as `ℂ`.
-* `ZLattice.basisSmul`: for `c ≠ 0`, a `ℤ`-basis `b` of `L` gives the `ℤ`-basis `c • b` of `c • L`.
-* `ZLattice.exists_forall_ne_zero_lt_norm`: scaling up the integer span of a basis gives full
-  lattices all of whose nonzero vectors are longer than a prescribed bound.
-* `ZLattice.exists_forall_add_mem_eq_zero_of_isBounded`: a bounded set meets none of its
+* {forward}`ZLattice.smul_eq_comap`: for $`c \ne 0`, $`c \cdot L` is the pullback of $`L` along
+  $`c^{-1} \cdot \cdot`, for real scalars and for any division ring of scalars commuting with them,
+  such as $`\mathbb{C}`.
+* {forward}`ZLattice.basisSmul`: for $`c \ne 0`, a $`\mathbb{Z}`-basis $`b` of $`L` gives the
+  $`\mathbb{Z}`-basis $`c \cdot b` of $`c \cdot L`.
+* {forward}`ZLattice.exists_forall_ne_zero_lt_norm`: scaling up the integer span of a basis gives
+  full lattices all of whose nonzero vectors are longer than a prescribed bound.
+* {forward}`ZLattice.exists_forall_add_mem_eq_zero_of_isBounded`: a bounded set meets none of its
   translates by the nonzero vectors of such a lattice.
-* `ZLattice.dual_smul`: `(c • L)^∨ = c⁻¹ • L^∨` for `c ≠ 0`.
-* `ZLattice.covolume_smul`, `ZLattice.det_smul`: `covolume (c • L) = |c|ⁿ covolume L` and
-  `det (c • L) = c²ⁿ det L` (for `c = 0` in positive dimension both sides vanish).
-* `ZLattice.covolume_natCast_smul`: `covolume (c • L) = cⁿ covolume L` for a natural number `c`.
-* `ZLattice.isIntegral_smul_iff`, `ZLattice.isEven_smul_iff`: the exact criteria for `c • L` to be
-  integral or even.
-* `ZLattice.IsIntegral.sqrt_smul`, `ZLattice.IsEven.sqrt_smul`,
-  `ZLattice.IsIntegral.isEven_sqrt_smul`: `√m • L` is integral when `L` is, and even when `L` is
-  even or when `L` is integral and `m` is even.
-* `ZLattice.det_sqrt_smul`, `ZLattice.IsIntegral.card_discriminantGroup_sqrt_smul`:
-  `det (√m • L) = mⁿ det L` (and `|A_{√m • L}| = mⁿ |A_L|` for any integral submodule `L`, where
-  `Nat.card` is `0` for an infinite group), and
-  `ZLattice.det_sqrt_smul_span_orthonormalBasis`: `det (√m • ℤⁿ) = mⁿ`.
-* `ZLattice.IsIntegral.not_isUnimodular_smul`, `ZLattice.IsIntegral.not_isUnimodular_sqrt_smul`,
-  `ZLattice.IsUnimodular.not_isUnimodular_smul`: in positive dimension, scaling an integral lattice
-  by `|c| > 1`, or a unimodular lattice by `|c| ≠ 1`, does not give a unimodular lattice.
+* {forward}`ZLattice.dual_smul`: $`(c \cdot L)^\vee = c^{-1} \cdot L^\vee` for $`c \ne 0`.
+* {forward}`ZLattice.covolume_smul`, {forward}`ZLattice.det_smul`:
+  $`\operatorname{covolume}(c \cdot L) = |c|^n \operatorname{covolume}(L)` and
+  $`\det (c \cdot L) = c^{2n} \det L` (for $`c = 0` in positive dimension both sides vanish).
+* {forward}`ZLattice.covolume_natCast_smul`:
+  $`\operatorname{covolume}(c \cdot L) = c^n \operatorname{covolume}(L)` for a natural number $`c`.
+* {forward}`ZLattice.isIntegral_smul_iff`, {forward}`ZLattice.isEven_smul_iff`: the exact criteria
+  for $`c \cdot L` to be integral or even.
+* {forward}`ZLattice.IsIntegral.sqrt_smul`, {forward}`ZLattice.IsEven.sqrt_smul`,
+  {forward}`ZLattice.IsIntegral.isEven_sqrt_smul`: $`\sqrt{m} \cdot L` is integral when $`L` is, and
+  even when $`L` is even or when $`L` is integral and $`m` is even.
+* {forward}`ZLattice.det_sqrt_smul`,
+  {forward}`ZLattice.IsIntegral.card_discriminantGroup_sqrt_smul`:
+  $`\det (\sqrt{m} \cdot L) = m^n \det L` (and $`|A_{\sqrt{m} \cdot L}| = m^n |A_L|` for any
+  integral submodule $`L`, where {name}`Nat.card` is $`0` for an infinite group), and
+  {forward}`ZLattice.det_sqrt_smul_span_orthonormalBasis`:
+  $`\det (\sqrt{m} \cdot \mathbb{Z}^n) = m^n`.
+* {forward}`ZLattice.IsIntegral.not_isUnimodular_smul`,
+  {forward}`ZLattice.IsIntegral.not_isUnimodular_sqrt_smul`,
+  {forward}`ZLattice.IsUnimodular.not_isUnimodular_smul`: in positive dimension, scaling an integral
+  lattice by $`|c| > 1`, or a unimodular lattice by $`|c| \ne 1`, does not give a unimodular
+  lattice.
 
 ## References
 
-* W. Ebeling, *Lattices and Codes*, 3rd ed., Springer, 2013, Chapter 1.
-* J. H. Conway, N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, 3rd ed., Springer, 1999,
+* W. Ebeling, _Lattices and Codes_, 3rd ed., Springer, 2013, Chapter 1.
+* J. H. Conway, N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, 3rd ed., Springer, 1999,
   Chapter 2, §2.
 
 ## Source note
@@ -88,7 +104,8 @@ section Seminormed
 
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E] (L : Submodule ℤ E)
 
-/-- The scaled lattice `c • L` is even exactly when `c² ‖x‖² ∈ 2ℤ` for every `x ∈ L`. -/
+/-- The scaled lattice $`c \cdot L` is even exactly when $`c^2 \|x\|^2 \in 2\mathbb{Z}` for every
+$`x \in L`. -/
 theorem isEven_smul_iff (c : ℝ) :
     IsEven (c • L) ↔ ∀ x ∈ L, ∃ m : ℤ, c ^ 2 * ‖x‖ ^ 2 = 2 * m := by
   simp only [isEven_iff, mem_smul_pointwise_iff_exists, forall_exists_index, and_imp,
@@ -114,9 +131,10 @@ section Scalar
 
 variable {𝕜 : Type*} [DivisionRing 𝕜] [Module 𝕜 E] [ContinuousConstSMul 𝕜 E] [SMulCommClass 𝕜 ℝ E]
 
-/-- For `c ≠ 0`, the scaled lattice `c • L` is the pullback of `L` along the real-linear
-automorphism `x ↦ c⁻¹ • x`. The scalar `c` may lie in any division ring acting continuously on `E`
-and commuting with the real scalars, such as `ℝ` itself or `ℂ` acting on a complex space. -/
+/-- For $`c \ne 0`, the scaled lattice $`c \cdot L` is the pullback of {lean}`L` along the
+real-linear automorphism $`x \mapsto c^{-1} \cdot x`. The scalar {lean}`c` may lie in any division
+ring acting continuously on {lean}`E` and commuting with the real scalars, such as $`\mathbb{R}`
+itself or $`\mathbb{C}` acting on a complex space. -/
 theorem smul_eq_comap {c : 𝕜} (hc : c ≠ 0) :
     c • L = ZLattice.comap ℝ L
       (ContinuousLinearEquiv.smulLeft (Units.mk0 c hc)⁻¹ : E ≃L[ℝ] E).toLinearMap := by
@@ -142,7 +160,8 @@ instance [DiscreteTopology L] [IsZLattice ℝ L] (c : 𝕜) [NeZero c] :
 
 end Scalar
 
-/-- Scaling a full lattice by `√m`, for a nonzero natural number `m`, gives a full lattice. -/
+/-- Scaling a full lattice by $`\sqrt{m}`, for a nonzero natural number {lean}`m`, gives a full
+lattice. -/
 instance [DiscreteTopology L] [IsZLattice ℝ L] (m : ℕ) [NeZero m] :
     IsZLattice ℝ (√(m : ℝ) • L : Submodule ℤ E) :=
   have : NeZero √(m : ℝ) := ⟨Real.sqrt_ne_zero'.mpr (Nat.cast_pos.mpr (NeZero.pos m))⟩
@@ -152,13 +171,14 @@ section Basis
 
 variable {L} {ι : Type*}
 
-/-- For `c ≠ 0`, a `ℤ`-basis `b` of `L` scales to the `ℤ`-basis `c • b` of `c • L`. -/
+/-- For $`c \ne 0`, a $`\mathbb{Z}`-basis {lean}`b` of {lean}`L` scales to the $`\mathbb{Z}`-basis
+$`c \cdot b` of $`c \cdot L`. -/
 noncomputable def basisSmul (b : Basis ι ℤ L) {c : ℝ} (hc : c ≠ 0) :
     Basis ι ℤ (c • L : Submodule ℤ E) :=
   b.map ((L.equivMapOfInjective _ (smul_right_injective E hc)).trans
     (LinearEquiv.ofEq _ _ pointwise_smul_def.symm))
 
-/-- The `i`-th vector of the scaled basis `basisSmul b hc` is `c • b i`. -/
+/-- The {lean}`i`-th vector of the scaled basis {lean}`basisSmul b hc` is $`c \cdot b i`. -/
 @[simp]
 theorem coe_basisSmul_apply (b : Basis ι ℤ L) {c : ℝ} (hc : c ≠ 0) (i : ι) :
     (basisSmul b hc i : E) = c • (b i : E) := by
@@ -171,7 +191,7 @@ end Basis
 /-! ### Lattices with long nonzero vectors -/
 
 /-- A finite-dimensional real normed space has full lattices whose nonzero vectors are all longer
-than any prescribed `R`. -/
+than any prescribed {lean}`R`. -/
 theorem exists_forall_ne_zero_lt_norm [FiniteDimensional ℝ E] (R : ℝ) :
     ∃ (L : Submodule ℤ E) (_ : DiscreteTopology L) (_ : IsZLattice ℝ L),
       ∀ ℓ ∈ L, ℓ ≠ 0 → R < ‖ℓ‖ := by
@@ -192,8 +212,8 @@ theorem exists_forall_ne_zero_lt_norm [FiniteDimensional ℝ E] (R : ℝ) :
     _ = c * δ := (div_mul_cancel₀ _ hδ.ne').symm
     _ ≤ c * ‖y‖ := by gcongr
 
-/-- A bounded subset `s` of a finite-dimensional real normed space meets none of its translates by
-the nonzero vectors of some full lattice `L`. -/
+/-- A bounded subset {lean}`s` of a finite-dimensional real normed space meets none of its
+translates by the nonzero vectors of some full lattice $`L`. -/
 theorem exists_forall_add_mem_eq_zero_of_isBounded [FiniteDimensional ℝ E] {s : Set E}
     (hs : Bornology.IsBounded s) :
     ∃ (L : Submodule ℤ E) (_ : DiscreteTopology L) (_ : IsZLattice ℝ L),
@@ -210,9 +230,9 @@ theorem exists_forall_add_mem_eq_zero_of_isBounded [FiniteDimensional ℝ E] {s 
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [DiscreteTopology L]
   [IsZLattice ℝ L]
 
-/-- Scaling a full lattice by `c` multiplies its covolume by `|c|ⁿ`, where `n` is the dimension of
-the space, for any Haar measure. For `c = 0` in positive dimension both sides vanish: the zero
-lattice has the whole space as a fundamental domain, of infinite measure. -/
+/-- Scaling a full lattice by {lean}`c` multiplies its covolume by $`|c|^n`, where $`n` is the
+dimension of the space, for any Haar measure. For $`c = 0` in positive dimension both sides vanish:
+the zero lattice has the whole space as a fundamental domain, of infinite measure. -/
 @[simp]
 theorem covolume_smul {c : ℝ} (μ : Measure E := by volume_tac) [μ.IsAddHaarMeasure] :
     covolume (c • L) μ = |c| ^ finrank ℝ E * covolume L μ := by
@@ -237,8 +257,8 @@ theorem covolume_smul {c : ℝ} (μ : Measure E := by volume_tac) [μ.IsAddHaarM
   rw [smul_eq_comap L hc, covolume_comap_continuousLinearEquiv L _ μ, hA, LinearMap.det_smul,
     LinearMap.det_id, mul_one, abs_pow, abs_inv, inv_pow, inv_inv]
 
-/-- Scaling a full lattice by a natural number `c` multiplies its covolume by `cⁿ`, where `n` is
-the dimension of the space, for any Haar measure. -/
+/-- Scaling a full lattice by a natural number {lean}`c` multiplies its covolume by $`c^n`, where
+$`n` is the dimension of the space, for any Haar measure. -/
 theorem covolume_natCast_smul (c : ℕ) (μ : Measure E := by volume_tac) [μ.IsAddHaarMeasure] :
     covolume ((c : ℝ) • L) μ = (c : ℝ) ^ finrank ℝ E * covolume L μ := by
   rw [covolume_smul L μ, Nat.abs_cast]
@@ -251,7 +271,7 @@ section InnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (L : Submodule ℤ E)
 
-/-- The dual of the scaled lattice `c • L` is `c⁻¹ • L^∨`, for `c ≠ 0`. -/
+/-- The dual of the scaled lattice $`c \cdot L` is {lean}`c⁻¹ • L^∨`, for $`c \ne 0`. -/
 @[simp]
 theorem dual_smul {c : ℝ} (hc : c ≠ 0) : dual (c • L) = c⁻¹ • dual L := by
   ext x
@@ -260,7 +280,9 @@ theorem dual_smul {c : ℝ} (hc : c ≠ 0) : dual (c • L) = c⁻¹ • dual L 
   simp only [mem_dual, mem_smul_pointwise_iff_exists, forall_exists_index, and_imp,
     forall_apply_eq_imp_iff₂, real_inner_smul_left, real_inner_smul_right]
 
-/-- The scaled lattice `c • L` is integral exactly when `c² ⟪x, y⟫ ∈ ℤ` for all `x, y ∈ L`. -/
+/-- The scaled lattice $`c \cdot L` is integral exactly when
+$`c^2 \langle x, y \rangle \in \mathbb{Z}` for all $`x, y \in L`.
+-/
 theorem isIntegral_smul_iff (c : ℝ) :
     IsIntegral (c • L) ↔ ∀ x ∈ L, ∀ y ∈ L, ∃ m : ℤ, c ^ 2 * ⟪x, y⟫ = m := by
   simp only [isIntegral_iff, mem_smul_pointwise_iff_exists, forall_exists_index, and_imp,
@@ -288,22 +310,22 @@ theorem IsIntegral.isEven_sqrt_smul (h : IsIntegral L) {m : ℕ} (hm : Even m) :
 variable (L) [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [DiscreteTopology L]
   [IsZLattice ℝ L]
 
-/-- Scaling a full lattice by `c` multiplies its determinant by `c²ⁿ`, where `n` is the dimension
-of the space. -/
+/-- Scaling a full lattice by {lean}`c` multiplies its determinant by $`c^{2n}`, where $`n` is the
+dimension of the space. -/
 @[simp]
 theorem det_smul {c : ℝ} : det (c • L) = c ^ (2 * finrank ℝ E) * det L := by
   rw [det_def, det_def, covolume_smul L volume, mul_pow, ← pow_mul, mul_comm (finrank ℝ E),
     pow_mul, pow_mul, sq_abs]
 
-/-- Scaling a full lattice by `√m`, for a natural number `m`, multiplies its determinant by `mⁿ`,
-where `n` is the dimension of the space. -/
+/-- Scaling a full lattice by $`\sqrt{m}`, for a natural number {lean}`m`, multiplies its
+determinant by $`m^n`, where $`n` is the dimension of the space. -/
 theorem det_sqrt_smul {m : ℕ} : det (√(m : ℝ) • L) = m ^ finrank ℝ E * det L := by
   rw [det_smul L, pow_mul, Real.sq_sqrt m.cast_nonneg]
 
 omit [DiscreteTopology L] [IsZLattice ℝ L] in
-/-- For an orthonormal basis `b` and a natural number `m`, the scaled cubic lattice `√m • ℤ b` has
-determinant `mⁿ`, where `n` is the dimension of the space. For instance `√2 ℤ²` has determinant
-`4`. -/
+/-- For an orthonormal basis {lean}`b` and a natural number {lean}`m`, the scaled cubic lattice
+$`\sqrt{m} \cdot \mathbb{Z} b` has determinant $`m^n`, where $`n` is the dimension of the space. For
+instance $`\sqrt{2} \mathbb{Z}^2` has determinant $`4`. -/
 theorem det_sqrt_smul_span_orthonormalBasis {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E)
     {m : ℕ} : det (√(m : ℝ) • span ℤ (Set.range b)) = m ^ finrank ℝ E := by
   have hu := isUnimodular_span_orthonormalBasis b
@@ -314,10 +336,10 @@ theorem det_sqrt_smul_span_orthonormalBasis {ι : Type*} [Fintype ι] (b : Ortho
 variable {L}
 
 omit [MeasurableSpace E] [BorelSpace E] [DiscreteTopology L] [IsZLattice ℝ L] in
-/-- Scaling an integral lattice `L` in a space of dimension `n` by `√m` multiplies the order of its
-discriminant group by `mⁿ`, where the order is the junk value `0` if the group is infinite. For
-`m = 0` both sides vanish when the space is nontrivial, and equal `1` otherwise; if `L` does not
-span the space, both sides vanish. -/
+/-- Scaling an integral lattice {lean}`L` in a space of dimension $`n` by $`\sqrt{m}` multiplies the
+order of its discriminant group by $`m^n`, where the order is the junk value $`0` if the group is
+infinite. For $`m = 0` both sides vanish when the space is nontrivial, and equal $`1` otherwise; if
+{lean}`L` does not span the space, both sides vanish. -/
 theorem IsIntegral.card_discriminantGroup_sqrt_smul (h : IsIntegral L) {m : ℕ} :
     Nat.card (DiscriminantGroup (√(m : ℝ) • L)) =
       m ^ finrank ℝ E * Nat.card (DiscriminantGroup L) := by
@@ -344,12 +366,13 @@ theorem IsIntegral.card_discriminantGroup_sqrt_smul (h : IsIntegral L) {m : ℕ}
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [DiscreteTopology L]
   [IsZLattice ℝ L] in
-/-- For an orthonormal basis `b` and a natural number `m`, the discriminant group of the scaled
-cubic lattice `√m • ℤ b` has `Nat.card` equal to `mⁿ`, where `n` is the dimension of the space,
-which for `m ≠ 0` is `det (√m • ℤ b)`. For `m = 0` the lattice is `0` and its discriminant group is
-the whole space: for `n > 0` it is infinite, so `Nat.card` returns the junk value `0 = 0 ^ n`, and
-for `n = 0` it is trivial and `Nat.card` returns `1 = 0 ^ 0`. For instance the discriminant group
-`(ℤ/2)²` of `√2 ℤ²` has order `4`. -/
+/-- For an orthonormal basis {lean}`b` and a natural number {lean}`m`, the discriminant group of the
+scaled cubic lattice $`\sqrt{m} \cdot \mathbb{Z} b` has {name}`Nat.card` equal to $`m^n`, where $`n`
+is the dimension of the space, which for $`m \ne 0` is $`\det(\sqrt{m} \cdot \mathbb{Z}(b))`. For
+$`m = 0` the lattice is $`0` and its discriminant group is the whole space: for $`n > 0` it is
+infinite, so {name}`Nat.card` returns the junk value $`0 = 0^n`, and for $`n = 0` it is trivial and
+{name}`Nat.card` returns $`1 = 0^0`. For instance the discriminant group $`(\mathbb{Z}/2)^2` of
+$`\sqrt{2} \mathbb{Z}^2` has order $`4`. -/
 theorem natCard_discriminantGroup_sqrt_smul_span_orthonormalBasis {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ E) {m : ℕ} :
     Nat.card (DiscriminantGroup (√(m : ℝ) • span ℤ (Set.range b))) = m ^ finrank ℝ E := by
@@ -358,9 +381,9 @@ theorem natCard_discriminantGroup_sqrt_smul_span_orthonormalBasis {ι : Type*} [
   rw [hu.isIntegral.card_discriminantGroup_sqrt_smul, hu.card_discriminantGroup_eq_one, mul_one]
 
 omit [MeasurableSpace E] [BorelSpace E] [DiscreteTopology L] [IsZLattice ℝ L] in
-/-- In positive dimension, scaling an integral lattice by `c` with `1 < |c|` never gives a
-unimodular lattice: if `c • L` is unimodular then `L` is full, and the determinant becomes
-`c²ⁿ det L > 1`. -/
+/-- In positive dimension, scaling an integral lattice by {lean}`c` with $`1 < |c|` never gives a
+unimodular lattice: if $`c \cdot L` is unimodular then {lean}`L` is full, and the determinant
+becomes $`c^{2n} \det L > 1`. -/
 theorem IsIntegral.not_isUnimodular_smul [Nontrivial E] (h : IsIntegral L) {c : ℝ}
     (hc : 1 < |c|) : ¬ IsUnimodular (c • L) := by
   borelize E
@@ -379,8 +402,8 @@ theorem IsIntegral.not_isUnimodular_smul [Nontrivial E] (h : IsIntegral L) {c : 
   nlinarith [h.one_le_det]
 
 omit [MeasurableSpace E] [BorelSpace E] [DiscreteTopology L] [IsZLattice ℝ L] in
-/-- In positive dimension, scaling an integral lattice by `√m` for a natural number `m > 1`
-never gives a unimodular lattice. For instance `√2 • E₈` is even and integral but not
+/-- In positive dimension, scaling an integral lattice by $`\sqrt{m}` for a natural number $`m > 1`
+never gives a unimodular lattice. For instance $`\sqrt{2} \cdot E_8` is even and integral but not
 unimodular. -/
 theorem IsIntegral.not_isUnimodular_sqrt_smul [Nontrivial E] (h : IsIntegral L) {m : ℕ}
     (hm : 1 < m) : ¬ IsUnimodular (√(m : ℝ) • L) :=
@@ -389,9 +412,9 @@ theorem IsIntegral.not_isUnimodular_sqrt_smul [Nontrivial E] (h : IsIntegral L) 
     exact_mod_cast hm
 
 omit [MeasurableSpace E] [BorelSpace E] [DiscreteTopology L] [IsZLattice ℝ L] in
-/-- In positive dimension, scaling a unimodular lattice by `c` with `|c| ≠ 1` never gives a
+/-- In positive dimension, scaling a unimodular lattice by {lean}`c` with $`|c| \ne 1` never gives a
 unimodular lattice. In the zero space every lattice is unimodular
-(`ZLattice.isUnimodular_of_subsingleton`). -/
+({name}`ZLattice.isUnimodular_of_subsingleton`). -/
 theorem IsUnimodular.not_isUnimodular_smul [Nontrivial E] (h : IsUnimodular L) {c : ℝ}
     (hc : |c| ≠ 1) : ¬ IsUnimodular (c • L) := by
   borelize E

@@ -15,53 +15,64 @@ import TauCeti.Algebra.Module.ZLattice.Basic
 import TauCeti.LinearAlgebra.Basis.Triangular
 import TauCeti.LinearAlgebra.Quotient.Basic
 import TauCeti.LinearAlgebra.Submodule.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lattice bases adapted to a flag
 
-Let `L` be a discrete subgroup of a finite-dimensional real normed space `E`, and let
-`a 0, …, a (n - 1)` be lattice vectors forming an `ℝ`-basis of `E`. They need not span `L`: they
-span a sublattice of finite index. This file constructs a `ℤ`-basis `b` of `L` adapted to the
-flag of subspaces `span ℝ {a i | i ≤ j}`: each `b j` is a combination of `a 0, …, a j`, and it is
-reduced, being either `a j` itself or a combination all of whose coefficients have absolute value
-at most `1 / 2` (`ZLattice.exists_basis_triangular`). In particular `b` and `a` define the same
-flag: for every `k`, the first `k` vectors of `b` span over `ℝ` the same subspace as
-`a 0, …, a (k - 1)` (`ZLattice.exists_basis_span_image_eq_flag`).
+Let $`L` be a discrete subgroup of a finite-dimensional real normed space $`E`, and let
+$`a 0, \ldots, a (n - 1)` be lattice vectors forming an $`\mathbb{R}`-basis of $`E`. They need not
+span $`L`: they span a sublattice of finite index. This file constructs a $`\mathbb{Z}`-basis $`b`
+of $`L` adapted to the flag of subspaces $`\operatorname{span}_{\mathbb{R}} \{a(i) \mid i \le j\}`:
+each $`b(j)` is a combination of $`a 0, \ldots, a j`, and it is reduced, being either $`a(j)` itself
+or a combination all of whose coefficients have absolute value at most $`1 / 2`
+({forward}`ZLattice.exists_basis_triangular`). In particular $`b` and $`a` define the same flag: for
+every $`k`, the first $`k` vectors of $`b` span over $`\mathbb{R}` the same subspace as
+$`a 0, \ldots, a (k - 1)` ({forward}`ZLattice.exists_basis_span_image_eq_flag`).
 
 The coordinate-level triangular basis is used by
-`TauCeti.Algebra.Module.ZLattice.GaugeBasis` to prove the canonical gauge estimate.
+{module -checked}`TauCeti.Algebra.Module.ZLattice.GaugeBasis` to prove the canonical gauge estimate.
 The lattice is not assumed to be full: this follows from the given basis.
 
-For a real subspace `W` of `E`, the intersection `Δ ∩ W` of a finitely generated subgroup `Δ`
-with `W` is recorded as the lattice `ZLattice.comap ℝ Δ W.subtype` in `W`. Since `W` is a real
-subspace, the quotient `Δ ⧸ (Δ ∩ W)` is torsion-free, hence free, so every `ℤ`-basis of `Δ ∩ W`
-extends to a `ℤ`-basis of `Δ` (`ZLattice.exists_basis_sum_inl_eq`). When `Δ` is a discrete full
-lattice in a finite-dimensional `E` and `Δ ∩ W` spans `W`, this gives a basis of `Δ` whose first
-`dim W` vectors form a basis of `Δ ∩ W` (`ZLattice.exists_basis_sum_finrank`), and the first
-block of such a basis spans `W` over `ℝ` (`ZLattice.span_range_ofZLatticeBasis_inl`).
+For a real subspace $`W` of $`E`, the intersection $`\Delta \cap W` of a finitely generated subgroup
+$`\Delta` with $`W` is recorded as the lattice {name}`ZLattice.comap` of $`\Delta` along the
+inclusion {name}`Submodule.subtype` of $`W`, a lattice in $`W`. Since $`W` is a real subspace, the
+quotient $`\Delta / (\Delta \cap W)` is torsion-free, hence free, so every
+$`\mathbb{Z}`-basis of $`\Delta \cap W` extends to a $`\mathbb{Z}`-basis of $`\Delta`
+({forward}`ZLattice.exists_basis_sum_inl_eq`). When $`\Delta` is a discrete full lattice in a
+finite-dimensional $`E` and $`\Delta \cap W` spans $`W`, this gives a basis of $`\Delta` whose first
+$`\dim W` vectors form a basis of $`\Delta \cap W` ({forward}`ZLattice.exists_basis_sum_finrank`),
+and the first block of such a basis spans $`W` over $`\mathbb{R}`
+({forward}`ZLattice.span_range_ofZLatticeBasis_inl`).
 
 ## Main results
 
-* `ZLattice.exists_basis_triangular`: a reduced basis of `L` that is triangular with respect to an
-  `ℝ`-basis of `E` consisting of lattice vectors.
-* `ZLattice.exists_basis_span_image_eq_flag`: a basis of `L` with the same real flag as an
-  `ℝ`-basis of `E` consisting of lattice vectors.
-* `ZLattice.equivFun_ofZLatticeBasis_apply_eq_zero`: coordinates past an adapted flag vanish.
-* `ZLattice.exists_basis_sum_inl_eq`: for a finitely generated subgroup `Δ` and a real subspace
-  `W`, a `ℤ`-basis of `Δ ∩ W` extends to a `ℤ`-basis of `Δ`.
-* `ZLattice.exists_basis_sum_finrank`: if `Δ` is a discrete full lattice in a finite-dimensional
-  `E` and `Δ ∩ W` spans `W`, then `Δ` has a basis indexed by `Fin (dim W) ⊕ Fin s`, with
-  `dim W + s = dim E`, whose first block is a basis of `Δ ∩ W`.
-* `ZLattice.span_range_ofZLatticeBasis_inl`: if `Δ ∩ W` spans `W`, the first block of a basis of
-  `Δ` that extends a basis of `Δ ∩ W` spans `W` over `ℝ`.
+* {forward}`ZLattice.exists_basis_triangular`: a reduced basis of $`L` that is triangular with
+  respect to an $`\mathbb{R}`-basis of $`E` consisting of lattice vectors.
+* {forward}`ZLattice.exists_basis_span_image_eq_flag`: a basis of $`L` with the same real flag as an
+  $`\mathbb{R}`-basis of $`E` consisting of lattice vectors.
+* {forward}`ZLattice.equivFun_ofZLatticeBasis_apply_eq_zero`: coordinates past an adapted flag
+  vanish.
+* {forward}`ZLattice.exists_basis_sum_inl_eq`: for a finitely generated subgroup $`\Delta` and a
+  real subspace $`W`, a $`\mathbb{Z}`-basis of $`\Delta \cap W` extends to a $`\mathbb{Z}`-basis of
+  $`\Delta`.
+* {forward}`ZLattice.exists_basis_sum_finrank`: if $`\Delta` is a discrete full lattice in a
+  finite-dimensional $`E` and $`\Delta \cap W` spans $`W`, then $`\Delta` has a basis indexed by
+  $`\operatorname{Fin}(\dim W) \oplus \operatorname{Fin}(s)`, with $`\dim W + s = \dim E`, whose
+  first block is a basis of $`\Delta \cap W`.
+* {forward}`ZLattice.span_range_ofZLatticeBasis_inl`: if $`\Delta \cap W` spans $`W`, the first
+  block of a basis of $`\Delta` that extends a basis of $`\Delta \cap W` spans $`W` over
+  $`\mathbb{R}`.
 
 ## References
 
-* J. W. S. Cassels, *An Introduction to the Geometry of Numbers*, Springer, 1959, Chapter I,
+* J. W. S. Cassels, _An Introduction to the Geometry of Numbers_, Springer, 1959, Chapter I,
   Theorem I and Corollary 1, and Chapter V, Lemma 8.
-* T. Horesh and Y. Karasik, *Equidistribution of primitive lattices in ℝⁿ*, Q. J. Math. 74
+* T. Horesh and Y. Karasik, _Equidistribution of primitive lattices in ℝⁿ_, Q. J. Math. 74
   (2023), 1253–1294, Proposition B.4, p. 1290.
-* M. Henk, *Successive minima and lattice points*, Rend. Circ. Mat. Palermo (2) Suppl. 70 (2002),
+* M. Henk, _Successive minima and lattice points_, Rend. Circ. Mat. Palermo (2) Suppl. 70 (2002),
   377–384, p. 3 of arXiv:math/0204158.
 -/
 
@@ -75,7 +86,7 @@ section Algebraic
 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] {L : Submodule ℤ E} {n : ℕ}
 
-/-- A family of lattice vectors, triangular with respect to `e`, whose diagonal coordinates
+/-- A family of lattice vectors, triangular with respect to {lean}`e`, whose diagonal coordinates
 generate the corresponding coordinates of the lattice, spans the lattice. -/
 theorem le_span_of_triangular (e : Basis (Fin n) ℝ E) {v : Fin n → E}
     (hv : ∀ j, v j ∈ L) (htri : ∀ j i, j < i → e.repr (v j) i = 0)
@@ -109,8 +120,9 @@ end Algebraic
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {L : Submodule ℤ E}
   [DiscreteTopology L] {n : ℕ}
 
-/-- Among the lattice vectors in `span ℝ {e i | i ≤ j}`, some vector has the least positive
-`j`-th coordinate, and the `j`-th coordinate of every such vector is an integer multiple of it. -/
+/-- Among the lattice vectors in {lean}`span ℝ {e i | i ≤ j}`, some vector has the least positive
+{lean}`j`-th coordinate, and the {lean}`j`-th coordinate of every such vector is an integer multiple
+of it. -/
 private theorem exists_repr_generator (e : Basis (Fin n) ℝ E) (he : ∀ i, e i ∈ L) (j : Fin n) :
     ∃ y ∈ L, (∀ i, j < i → e.repr y i = 0) ∧ 0 < e.repr y j ∧ e.repr y j ≤ 1 ∧
       ∀ x ∈ L, (∀ i, j < i → e.repr x i = 0) → ∃ m : ℤ, e.repr x j = m * e.repr y j := by
@@ -151,9 +163,9 @@ private theorem exists_repr_generator (e : Basis (Fin n) ℝ E) (he : ∀ i, e i
   simp only [id] at this
   linarith
 
-/-- For each `j`, a lattice vector in `span ℝ {e i | i ≤ j}` whose `j`-th coordinate generates
-the `j`-th coordinates of all such lattice vectors, and which is either `e j` or has all its
-coordinates of absolute value at most `1 / 2`. -/
+/-- For each {lean}`j`, a lattice vector in {lean}`span ℝ {e i | i ≤ j}` whose {lean}`j`-th
+coordinate generates the {lean}`j`-th coordinates of all such lattice vectors, and which is either
+{lean}`e j` or has all its coordinates of absolute value at most $`1 / 2`. -/
 private theorem exists_reduced (e : Basis (Fin n) ℝ E) (he : ∀ i, e i ∈ L) (j : Fin n) :
     ∃ v ∈ L, (∀ i, j < i → e.repr v i = 0) ∧
       (∀ x ∈ L, (∀ i, j < i → e.repr x i = 0) → ∃ m : ℤ, e.repr x j = m * e.repr v j) ∧
@@ -183,10 +195,11 @@ private theorem exists_reduced (e : Basis (Fin n) ℝ E) (he : ∀ i, e i ∈ L)
     · simpa [abs_of_pos hy0] using hd
     · simp [hyj i hij, hij.not_gt]
 
-/-- **Adapted basis.** Let `e` be an `ℝ`-basis of `E` consisting of vectors of a discrete
-subgroup `L`. Then `L` has a `ℤ`-basis `b` that is triangular with respect to `e`, in that
-`b j ∈ span ℝ {e i | i ≤ j}`, and reduced: each `b j` is either `e j` or has all its
-coordinates with respect to `e` of absolute value at most `1 / 2`. -/
+/-- *Adapted basis.* Let {lean}`e` be an $`\mathbb{R}`-basis of {lean}`E` consisting of vectors of a
+discrete subgroup {lean}`L`. Then {lean}`L` has a $`\mathbb{Z}`-basis $`b` that is triangular with
+respect to {lean}`e`, in that $`b(j) \in \operatorname{span}_{\mathbb{R}} \{e(i) \mid i \le j\}`,
+and reduced: each $`b(j)` is either $`e(j)` or has all its coordinates with respect to {lean}`e` of
+absolute value at most $`1 / 2`. -/
 theorem exists_basis_triangular (e : Basis (Fin n) ℝ E) (he : ∀ i, e i ∈ L) :
     ∃ b : Basis (Fin n) ℤ L, ∀ j, (∀ i, j < i → e.repr (b j) i = 0) ∧
       ((b j : E) = e j ∨ ∀ i, |e.repr (b j) i| ≤ 1 / 2) := by
@@ -205,11 +218,12 @@ theorem exists_basis_triangular (e : Basis (Fin n) ℝ E) (he : ∀ i, e i ∈ L
     simp
   exact hb ▸ ⟨htri j, hred j⟩
 
-/-- **Lattice basis with a prescribed flag.** Let `e` be an `ℝ`-basis of `E` consisting of vectors
-of a discrete subgroup `L`. Then `L` has a `ℤ`-basis `b` with the same real flag as `e`: for every
-`k`, the vectors `b 0, …, b (k - 1)` span over `ℝ` the subspace `e.flag k` spanned by
-`e 0, …, e (k - 1)`. The vectors `b j` and `e j` differ in general, since the `e j` need not span
-`L` over `ℤ`. -/
+/-- *Lattice basis with a prescribed flag.* Let {lean}`e` be an $`\mathbb{R}`-basis of {lean}`E`
+consisting of vectors of a discrete subgroup {lean}`L`. Then {lean}`L` has a $`\mathbb{Z}`-basis
+$`b` with the same real flag as {lean}`e`: for every $`k`, the vectors $`b 0, \ldots, b (k - 1)`
+span over $`\mathbb{R}` the subspace {name}`Module.Basis.flag` of $`e` at $`k` spanned by
+$`e 0, \ldots, e (k - 1)`. The vectors $`b(j)` and $`e(j)` differ in general, since the $`e(j)` need
+not span {lean}`L` over $`\mathbb{Z}`. -/
 theorem exists_basis_span_image_eq_flag (e : Basis (Fin n) ℝ E) (he : ∀ i, e i ∈ L) :
     ∃ b : Basis (Fin n) ℤ L, ∀ k : Fin (n + 1),
       span ℝ ((fun j ↦ (b j : E)) '' {j | j.castSucc < k}) = e.flag k := by
@@ -224,8 +238,8 @@ theorem exists_basis_span_image_eq_flag (e : Basis (Fin n) ℝ E) (he : ∀ i, e
   rw [← (b.ofZLatticeBasis ℝ L).flag_eq_of_triangular htri k, Basis.flag]
   simp only [Basis.ofZLatticeBasis_apply]
 
-/-- In coordinates of a lattice basis adapted to the flag of `e`, the `j`-th coordinate
-vanishes on the span of the first `j` basis vectors of `e`. -/
+/-- In coordinates of a lattice basis adapted to the flag of {lean}`e`, the {lean}`j`-th coordinate
+vanishes on the span of the first {lean}`j` basis vectors of {lean}`e`. -/
 theorem equivFun_ofZLatticeBasis_apply_eq_zero [FiniteDimensional ℝ E] [IsZLattice ℝ L]
     {e : Basis (Fin n) ℝ E} {b : Basis (Fin n) ℤ L}
     (hb : ∀ k : Fin (n + 1), span ℝ ((fun j ↦ (b j : E)) '' {j | j.castSucc < k}) = e.flag k)
@@ -239,8 +253,8 @@ theorem equivFun_ofZLatticeBasis_apply_eq_zero [FiniteDimensional ℝ E] [IsZLat
 
 section Saturated
 
-/-- The intersection `Δ ∩ W`, seen as a submodule of `Δ`, is linearly equivalent to the lattice
-`ZLattice.comap ℝ Δ W.subtype` in `W`. -/
+/-- The intersection $`\Delta \cap W`, seen as a submodule of {lean}`Δ`, is linearly equivalent to
+the lattice {lean}`ZLattice.comap ℝ Δ W.subtype` in {lean}`W`. -/
 private def comapSubtypeEquiv (Δ : Submodule ℤ E) (W : Submodule ℝ E) :
     (W.restrictScalars ℤ).comap Δ.subtype ≃ₗ[ℤ] ZLattice.comap ℝ Δ W.subtype where
   toFun x := ⟨⟨x.val, x.property⟩, x.val.property⟩
@@ -250,9 +264,10 @@ private def comapSubtypeEquiv (Δ : Submodule ℤ E) (W : Submodule ℝ E) :
   left_inv _ := rfl
   right_inv _ := rfl
 
-/-- **Extending a basis of `Δ ∩ W` to a basis of `Δ`.** For a finitely generated subgroup `Δ` of a
-real normed space and a real subspace `W`, every `ℤ`-basis `c` of `Δ ∩ W` extends to a `ℤ`-basis
-`b` of `Δ` indexed by `ι ⊕ Fin s`, with `b (inl i) = c i`. -/
+/-- *Extending a basis of $`\Delta \cap W` to a basis of {lean}`Δ`.* For a finitely generated
+subgroup {lean}`Δ` of a real normed space and a real subspace {lean}`W`, every $`\mathbb{Z}`-basis
+{lean}`c` of $`\Delta \cap W` extends to a $`\mathbb{Z}`-basis $`b` of {lean}`Δ` indexed by
+{forward_lean}`ι ⊕ Fin s`, with $`b(\operatorname{inl}(i)) = c(i)`. -/
 theorem exists_basis_sum_inl_eq (Δ : Submodule ℤ E) [Module.Finite ℤ Δ] (W : Submodule ℝ E)
     {ι : Type*} (c : Basis ι ℤ (ZLattice.comap ℝ Δ W.subtype)) :
     ∃ (s : ℕ) (b : Basis (ι ⊕ Fin s) ℤ Δ),
@@ -267,10 +282,11 @@ theorem exists_basis_sum_inl_eq (Δ : Submodule ℤ E) [Module.Finite ℤ Δ] (W
     Δ.subtype))) Sum.inl Sum.inl_injective
   rw [Module.finrank_eq_nat_card_basis b, Nat.card_sum, Nat.card_fin]
 
-/-- **A basis adapted to a rational subspace.** If the intersection of a full lattice `Δ` with a
-real subspace `W` spans `W`, then `Δ` has a `ℤ`-basis `b` indexed by `Fin (dim W) ⊕ Fin s`, with
-`dim W + s = dim E`, whose first block is a `ℤ`-basis `c` of `Δ ∩ W`. No orthogonality of the
-second block to `W` is asserted. -/
+/-- *A basis adapted to a rational subspace.* If the intersection of a full lattice {lean}`Δ` with a
+real subspace {lean}`W` spans {lean}`W`, then {lean}`Δ` has a $`\mathbb{Z}`-basis $`b` indexed by
+$`\operatorname{Fin}(\dim W) \oplus \operatorname{Fin}(s)`, with $`\dim W + s = \dim E`, whose first
+block is a $`\mathbb{Z}`-basis $`c` of $`\Delta \cap W`. No orthogonality of the second block to
+{lean}`W` is asserted. -/
 theorem exists_basis_sum_finrank [FiniteDimensional ℝ E] (Δ : Submodule ℤ E) [DiscreteTopology Δ]
     [IsZLattice ℝ Δ] {W : Submodule ℝ E}
     (hW : span ℝ (ZLattice.comap ℝ Δ W.subtype : Set W) = ⊤) :
@@ -282,8 +298,9 @@ theorem exists_basis_sum_finrank [FiniteDimensional ℝ E] (Δ : Submodule ℤ E
   obtain ⟨s, b, hs, hb⟩ := exists_basis_sum_inl_eq Δ W c
   exact ⟨s, b, c, by rwa [Nat.card_fin, ZLattice.rank ℝ Δ] at hs, hb⟩
 
-/-- If the first block of a basis `b` of `Δ` is a basis `c` of `Δ ∩ W`, and `Δ ∩ W` spans `W`, then
-the first block of `b` spans `W` over `ℝ`. -/
+/-- If the first block of a basis {lean}`b` of {lean}`Δ` is a basis {lean}`c` of $`\Delta \cap W`,
+and $`\Delta \cap W` spans {lean}`W`, then the first block of {lean}`b` spans {lean}`W` over
+$`\mathbb{R}`. -/
 theorem span_range_ofZLatticeBasis_inl [FiniteDimensional ℝ E] {Δ : Submodule ℤ E}
     [DiscreteTopology Δ] [IsZLattice ℝ Δ] {W : Submodule ℝ E} {ι κ : Type*}
     (hL : span ℝ (ZLattice.comap ℝ Δ W.subtype : Set W) = ⊤) (b : Basis (ι ⊕ κ) ℤ Δ)

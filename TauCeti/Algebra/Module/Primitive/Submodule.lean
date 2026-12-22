@@ -8,25 +8,29 @@ module
 public import TauCeti.Algebra.Module.Primitive.Basic
 import TauCeti.LinearAlgebra.Basis.Diagonal
 import TauCeti.LinearAlgebra.FreeModule.PID
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitive vectors in submodules and images of integer linear maps
 
-A submodule `N` of a free integer module `M` contains a primitive vector of `M` if and only if no
-prime `p` divides every element of `N` in `M`. Applied to `LinearMap.range f`, an integer-linear
-map `f : L →ₗ[ℤ] M` into a free integer module hits a primitive vector if and only if no prime
-divides every value of `f` in `M`.
+A submodule $`N` of a free integer module $`M` contains a primitive vector of $`M` if and only if no
+prime $`p` divides every element of $`N` in $`M`. Applied to {name}`LinearMap.range` of $`f`, an
+integer-linear map $`f` from $`L` to $`M` into a free integer module hits a primitive vector if and
+only if no prime divides every value of $`f` in $`M`.
 
 Both characterizations hold at arbitrary (possibly infinite) rank without any finite-generation
-hypothesis. Freeness of `M` is essential: the torsion group `⨁_{p prime} ZMod p` is nonzero and not
-globally divisible by any single prime, yet admits no nonzero homomorphism to `ℤ`.
+hypothesis. Freeness of $`M` is essential: the torsion group
+$`\bigoplus_{p \text{ prime}} \operatorname{ZMod}(p)` is nonzero and not globally divisible by any
+single prime, yet admits no nonzero homomorphism to $`\mathbb{Z}`.
 
 ## Main results
 
-* `Submodule.exists_isPrimitive_iff`: characterization of submodules of a free `ℤ`-module
-  containing a primitive ambient vector.
-* `LinearMap.exists_isPrimitive_apply_iff`: characterization of `ℤ`-linear maps into a free
-  `ℤ`-module whose image contains a primitive vector.
+* {forward}`Submodule.exists_isPrimitive_iff`: characterization of submodules of a free
+  $`\mathbb{Z}`-module containing a primitive ambient vector.
+* {forward}`LinearMap.exists_isPrimitive_apply_iff`: characterization of $`\mathbb{Z}`-linear maps
+  into a free $`\mathbb{Z}`-module whose image contains a primitive vector.
 -/
 
 public section

@@ -12,50 +12,56 @@ public import TauCeti.RingTheory.CompositionSeries.Additivity
 import TauCeti.Algebra.Module.Projective.LinearMap
 import TauCeti.RingTheory.Noetherian.LinearMap
 import TauCeti.RingTheory.Semisimple.Schur
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hom out of a projective cover counts composition factors
 
-Let `k` be a field, `A` a `k`-algebra, `S` a simple `A`-module and `f : P →ₗ[A] S` a projective
-cover of `S`. This file proves the multiplicity formula
+Let $`k` be a field, $`A` a $`k`-algebra, $`S` a simple $`A`-module and an $`A`-linear map
+$`f \colon P \to S` a projective cover of $`S`. This file proves the multiplicity formula
 
-`dim_k Hom_A(P, M) = [M : S] · dim_k End_A(S)`,
+$`\dim_k \operatorname{Hom}_A(P, M) = [M : S] \cdot \dim_k \operatorname{End}_A(S)`,
 
-for every `A`-module `M` that is finite-dimensional over `k`, where `[M : S]` is the
-Jordan--Hölder multiplicity `TauCeti.jordanHolderMultiplicity`. The covering module `P` need not
-be finite-dimensional over `k`: it is finitely generated over `A`, which makes its hom spaces into
-finite-dimensional modules finite-dimensional. It is the integral pairing between
-projectives and modules made explicit: reading `dim_k Hom_A(P, -)` off a finite-dimensional module
-returns its `S`-multiplicity, scaled by the dimension of the division algebra `D = End_A(S)`. Over
-a splitting field `D` is `k` and the scale disappears, so the hom dimension *is* the multiplicity;
-over a general field the scale is genuinely there, which is why the raw hom dimension is not the
-multiplicity coordinate.
+for every $`A`-module $`M` that is finite-dimensional over $`k`, where $`[M : S]` is the
+Jordan--Hölder multiplicity {name}`TauCeti.jordanHolderMultiplicity`. The covering module $`P` need
+not be finite-dimensional over $`k`: it is finitely generated over $`A`, which makes its hom spaces
+into finite-dimensional modules finite-dimensional. It is the integral pairing between projectives
+and modules made explicit: reading $`\dim_k \operatorname{Hom}_A(P, -)` off a finite-dimensional
+module returns its $`S`-multiplicity, scaled by the dimension of the division algebra
+$`D = \operatorname{End}_A(S)`. Over a splitting field $`D` is $`k` and the scale disappears, so the
+hom dimension _is_ the multiplicity; over a general field the scale is genuinely there, which is why
+the raw hom dimension is not the multiplicity coordinate.
 
-Two facts drive the proof. Since `P` is projective, `Hom_A(P, -)` is exact, so `dim_k Hom_A(P, -)`
-is additive in short exact sequences. Since the kernel of a projective cover is superfluous, it
-lies in the radical of `P`, which every map into a simple module annihilates; precomposition with
-`f` therefore identifies `Hom_A(S, T)` with `Hom_A(P, T)` for every simple `T`, and Schur's lemma
-evaluates the latter. Induction along a composition series of `M` adds up the factors.
+Two facts drive the proof. Since $`P` is projective, $`\operatorname{Hom}_A(P, -)` is exact, so
+$`\dim_k \operatorname{Hom}_A(P, -)` is additive in short exact sequences. Since the kernel of a
+projective cover is superfluous, it lies in the radical of $`P`, which every map into a simple
+module annihilates; precomposition with $`f` therefore identifies $`\operatorname{Hom}_A(S, T)` with
+$`\operatorname{Hom}_A(P, T)` for every simple $`T`, and Schur's lemma evaluates the latter.
+Induction along a composition series of $`M` adds up the factors.
 
-The identification is `TauCeti.IsProjectiveCover.homEquivOfIsSemisimpleModule` in
-`TauCeti/Algebra/Module/ProjectiveCover/Basic.lean`, and the additivity is
-`TauCeti.finrank_linearMap_quotient_add_finrank_linearMap` in
-`TauCeti/Algebra/Module/Projective/LinearMap.lean`.
+The identification is {name}`TauCeti.IsProjectiveCover.homEquivOfIsSemisimpleModule` in
+{module}`TauCeti.Algebra.Module.ProjectiveCover.Basic`, and the additivity is
+{name}`TauCeti.finrank_linearMap_quotient_add_finrank_linearMap` in
+{module}`TauCeti.Algebra.Module.Projective.LinearMap`.
 
 ## Main results
 
-* `TauCeti.IsProjectiveCover.finrank_linearMap_eq_finrank_end` and
-  `TauCeti.IsProjectiveCover.finrank_linearMap_eq_zero`: the diagonal evaluation
-  `dim_k Hom_A(Pᵢ, Sⱼ) = δᵢⱼ · dim_k Dᵢ`.
-* `TauCeti.IsProjectiveCover.finrank_linearMap_eq_jordanHolderMultiplicity_mul_finrank_end`: **the
-  multiplicity formula** `dim_k Hom_A(P, M) = [M : S] · dim_k End_A(S)`.
-* `TauCeti.IsProjectiveCover.finrank_linearMap_eq_jordanHolderMultiplicity`: its split form, and
-  `TauCeti.IsProjectiveCover.finrank_linearMap_eq_jordanHolderMultiplicity_of_isAlgClosed` over an
-  algebraically closed field.
+* {forward}`TauCeti.IsProjectiveCover.finrank_linearMap_eq_finrank_end` and
+  {forward}`TauCeti.IsProjectiveCover.finrank_linearMap_eq_zero`: the diagonal evaluation
+  $`\dim_k \operatorname{Hom}_A(P_i, S_j) = \delta_{ij} \cdot \dim_k D_i`.
+* {forward}`TauCeti.IsProjectiveCover.finrank_linearMap_eq_jordanHolderMultiplicity_mul_finrank_end`:
+  *the multiplicity formula*
+  $`\dim_k \operatorname{Hom}_A(P, M) = [M : S] \cdot \dim_k \operatorname{End}_A(S)`.
+* {forward}`TauCeti.IsProjectiveCover.finrank_linearMap_eq_jordanHolderMultiplicity`: its split
+  form, and
+  {forward}`TauCeti.IsProjectiveCover.finrank_linearMap_eq_jordanHolderMultiplicity_of_isAlgClosed`
+  over an algebraically closed field.
 
 ## References
 
-* Peter Webb, *A Course in Finite Group Representation Theory*, Chapter 7, Section 7.4,
+* Peter Webb, _A Course in Finite Group Representation Theory_, Chapter 7, Section 7.4,
   Proposition 7.4.1 and Corollary 7.4.2, for the division-endomorphism form over an arbitrary
   field.
 * Ibrahim Assem, Daniel Simson and Andrzej Skowroński, *Elements of the Representation Theory of
@@ -76,17 +82,19 @@ variable {k A P S : Type*} [CommSemiring k] [Ring A] [Algebra k A]
   [AddCommGroup P] [Module A P] [AddCommGroup S] [Module A S]
   {T : Type*} [AddCommGroup T] [Module k T] [Module A T] [IsScalarTower k A T]
 
-/-- For a semisimple module `T` isomorphic to `S`, the hom space out of a projective cover of `S`
-has the same finrank as `End_A(S)`, over any commutative semiring of scalars. When `S` is simple
-and the scalars form a field, this is the diagonal value of the projective/simple pairing. -/
+/-- For a semisimple module {lean}`T` isomorphic to {lean}`S`, the hom space out of a projective
+cover of {lean}`S` has the same finrank as $`\operatorname{End}_A(S)`, over any commutative semiring
+of scalars. When {lean}`S` is simple and the scalars form a field, this is the diagonal value of the
+projective/simple pairing. -/
 theorem IsProjectiveCover.finrank_linearMap_eq_finrank_end [Module k S] [IsScalarTower k A S]
     [IsSemisimpleModule A T] {f : P →ₗ[A] S} (hf : IsProjectiveCover f) (e : T ≃ₗ[A] S) :
     Module.finrank k (P →ₗ[A] T) = Module.finrank k (Module.End A S) := by
   rw [← (hf.homEquivOfIsSemisimpleModule k (T := T)).finrank_eq,
     ← (LinearEquiv.homCongrRight k (S := S) e).finrank_eq]
 
-/-- **The off-diagonal value of the projective/simple pairing.** Between a projective cover of `S`
-and a simple module not isomorphic to `S` the hom space vanishes, by Schur's lemma. -/
+/-- *The off-diagonal value of the projective/simple pairing.* Between a projective cover of
+{lean}`S` and a simple module not isomorphic to {lean}`S` the hom space vanishes, by Schur's lemma.
+-/
 theorem IsProjectiveCover.finrank_linearMap_eq_zero [IsSimpleModule A S] [IsSimpleModule A T]
     {f : P →ₗ[A] S} (hf : IsProjectiveCover f) (he : IsEmpty (T ≃ₗ[A] S)) :
     Module.finrank k (P →ₗ[A] T) = 0 := by
@@ -114,16 +122,16 @@ variable {k A P S : Type*} [Field k] [Ring A] [Algebra k A]
   [AddCommGroup P] [Module A P]
   [AddCommGroup S] [Module k S] [Module A S] [IsScalarTower k A S] [IsSimpleModule A S]
 
-/-- **The multiplicity formula.** For a projective cover `f : P →ₗ[A] S` of a simple module `S`
-and an `A`-module `M` that is finite-dimensional over `k`, the dimension of `Hom_A(P, M)` is the
-Jordan--Hölder multiplicity of `S` in `M`, scaled by the dimension of the division algebra
-`End_A(S)`.
+/-- *The multiplicity formula.* For a projective cover {lean}`f : P →ₗ[A] S` of a simple module
+{lean}`S` and an {lean}`A`-module {lean}`M` that is finite-dimensional over {lean}`k`, the dimension
+of $`\operatorname{Hom}_A(P, M)` is the Jordan--Hölder multiplicity of {lean}`S` in {lean}`M`,
+scaled by the dimension of the division algebra $`\operatorname{End}_A(S)`.
 
-No scalar structure or finite-dimensionality assumption on `P` is needed.
+No scalar structure or finite-dimensionality assumption on {lean}`P` is needed.
 
-The Noetherian and Artinian hypotheses on `M` follow from `FiniteDimensional k M`, but are binders
-here because `TauCeti.jordanHolderMultiplicity A M S` does not elaborate without them, so a caller
-holds them already in order to state the conclusion. -/
+The Noetherian and Artinian hypotheses on {lean}`M` follow from {lean}`FiniteDimensional k M`, but
+are binders here because {lean}`TauCeti.jordanHolderMultiplicity A M S` does not elaborate without
+them, so a caller holds them already in order to state the conclusion. -/
 theorem IsProjectiveCover.finrank_linearMap_eq_jordanHolderMultiplicity_mul_finrank_end
     {f : P →ₗ[A] S} (hf : IsProjectiveCover f) (M : Type w) [AddCommGroup M] [Module k M]
     [Module A M] [IsScalarTower k A M] [FiniteDimensional k M] [IsNoetherian A M]
@@ -151,9 +159,10 @@ theorem IsProjectiveCover.finrank_linearMap_eq_jordanHolderMultiplicity_mul_finr
       finrank_linearMap_simple_eq hf, jordanHolderMultiplicity_eq_submodule_add_quotient (S := S) N]
     ring
 
-/-- **The split form of the multiplicity formula.** When the simple module `S` is absolutely
-simple -- its endomorphism algebra is one-dimensional -- the dimension of `Hom_A(P, M)` is the
-Jordan--Hölder multiplicity of `S` in `M` on the nose. -/
+/-- *The split form of the multiplicity formula.* When the simple module {lean}`S` is absolutely
+simple -- its endomorphism algebra is one-dimensional -- the dimension of
+$`\operatorname{Hom}_A(P, M)` is the Jordan--Hölder multiplicity of {lean}`S` in {lean}`M` on the
+nose. -/
 theorem IsProjectiveCover.finrank_linearMap_eq_jordanHolderMultiplicity {f : P →ₗ[A] S}
     (hf : IsProjectiveCover f) (hend : Module.finrank k (Module.End A S) = 1) (M : Type w)
     [AddCommGroup M] [Module k M] [Module A M] [IsScalarTower k A M] [FiniteDimensional k M]
@@ -162,7 +171,8 @@ theorem IsProjectiveCover.finrank_linearMap_eq_jordanHolderMultiplicity {f : P �
   rw [hf.finrank_linearMap_eq_jordanHolderMultiplicity_mul_finrank_end M, hend, mul_one]
 
 /-- Over an algebraically closed field a finite-dimensional simple module is absolutely simple, so
-the dimension of `Hom_A(P, M)` is the Jordan--Hölder multiplicity of `S` in `M`. -/
+the dimension of $`\operatorname{Hom}_A(P, M)` is the Jordan--Hölder multiplicity of {lean}`S` in
+{lean}`M`. -/
 theorem IsProjectiveCover.finrank_linearMap_eq_jordanHolderMultiplicity_of_isAlgClosed
     [IsAlgClosed k] [FiniteDimensional k S] {f : P →ₗ[A] S} (hf : IsProjectiveCover f)
     (M : Type w) [AddCommGroup M] [Module k M] [Module A M] [IsScalarTower k A M]

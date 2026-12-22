@@ -10,22 +10,25 @@ public import Mathlib.Algebra.Module.Equiv.Basic
 public import Mathlib.Algebra.Module.LinearMap.End
 public import Mathlib.LinearAlgebra.Prod
 import Mathlib.Algebra.Ring.GeomSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Module endomorphisms
 
-Supplements to `Mathlib.Algebra.Module.LinearMap.End`.
+Supplements to {module}`Mathlib.Algebra.Module.LinearMap.End`.
 
 ## Main results
 
-* `DistribSMul.coe_toLinearMap`: the linear map `DistribSMul.toLinearMap R M s` is, as a
-  function, multiplication by `s`.
-* `DistribSMul.toLinearMap_prod`: the scalar action on `M × N` is the product of the scalar
-  actions on `M` and `N`.
-* `LinearEquiv.isUnit_apply_one`: a linear automorphism of the free module `A` of rank one sends
-  `1` to a unit.
-* `Module.End.sub_one_bijective_of_pow_sub_one_bijective`: bijectivity of `T ^ n - 1`
-  implies bijectivity of `T - 1`.
+* {forward}`DistribSMul.coe_toLinearMap`: the linear map {forward}`DistribSMul.toLinearMap` applied
+  to $`R`, $`M` and $`s` is, as a function, multiplication by $`s`.
+* {forward}`DistribSMul.toLinearMap_prod`: the scalar action on $`M \times N` is the product of the
+  scalar actions on $`M` and $`N`.
+* {forward}`LinearEquiv.isUnit_apply_one`: a linear automorphism of the free module $`A` of rank one
+  sends $`1` to a unit.
+* {forward}`Module.End.sub_one_bijective_of_pow_sub_one_bijective`: bijectivity of $`T^n - 1`
+  implies bijectivity of $`T - 1`.
 -/
 
 public section
@@ -35,8 +38,8 @@ namespace DistribSMul
 variable (R M : Type*) {S : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
   [DistribSMul S M] [SMulCommClass S R M]
 
-/-- As a function, `DistribSMul.toLinearMap R M s` is multiplication by `s`. This is the
-unapplied form of `DistribSMul.toLinearMap_apply`. -/
+/-- As a function, {lean}`DistribSMul.toLinearMap R M s` is multiplication by {lean}`s`. This is the
+unapplied form of {name}`DistribSMul.toLinearMap_apply`. -/
 theorem coe_toLinearMap (s : S) : ⇑(toLinearMap R M s) = fun m : M ↦ s • m :=
   funext (toLinearMap_apply R M s)
 
@@ -52,7 +55,7 @@ namespace LinearEquiv
 
 variable {A : Type*} [Semiring A]
 
-/-- A linear automorphism of the free module `A` of rank one sends `1` to a unit. -/
+/-- A linear automorphism of the free module {lean}`A` of rank one sends $`1` to a unit. -/
 theorem isUnit_apply_one (φ : A ≃ₗ[A] A) : IsUnit (φ 1) :=
   -- `Module.End A A ≃+* Aᵐᵒᵖ` sends an endomorphism to its value at `1`.
   (((Module.End.isUnit_iff φ.toLinearMap).2 φ.bijective).map (RingEquiv.moduleEndSelf A).symm).unop

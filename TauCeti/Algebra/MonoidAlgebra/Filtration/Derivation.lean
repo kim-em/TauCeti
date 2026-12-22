@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.MonoidAlgebra.Filtration.Basic
 public import TauCeti.Algebra.MonoidAlgebra.MonomialDerivation
 
+set_option doc.verso true
+
 /-!
 # Logarithmic derivations and monomial filtrations
 
@@ -16,10 +18,14 @@ order by any nonnegative lower bound on the degree of that shift. This bound is
 used for the tropical vertex Lie action.
 
 Adapted from [Mei](https://github.com/yuma-mizuno-lean/Mei),
-`Mei/Algebra/MonoidAlgebra/Filtration.lean` at commit `b8e87a259d4a511370e5f8365cc9bc604614d979`
-(Apache 2.0). Original notice: Copyright (c) 2026 Mei contributors. All rights reserved.
-Authors: Codex. See T. Mandel, *Scattering diagrams, theta functions, and refined tropical
-curve counts*, Example 2.1(i), for the application to logarithmic fields.
+[Mei/Algebra/MonoidAlgebra/Filtration.lean][Filtration] at commit
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0). Original notice: Copyright (c)
+2026 Mei contributors. All rights reserved. Authors: Codex. See T. Mandel, *Scattering diagrams,
+theta functions, and refined tropical curve counts*, Example 2.1(i), for the application to
+logarithmic fields.
+
+[Filtration]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Algebra/MonoidAlgebra/Filtration.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section

@@ -11,29 +11,32 @@ import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.RingTheory.Ideal.Int
 import TauCeti.Algebra.Module.Rat
 import TauCeti.Algebra.Module.Torsion.EulerQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The number of torsion points of a quotient by a full lattice
 
-Let `L` be a full lattice in a finite-dimensional real vector space `E` and `f : E →+ G` a
-surjective homomorphism of abelian groups with kernel `L`, so that `G` is a copy of the torus
-`E ⧸ L`. For every integer `m`, the elements of `G` killed by `m` number `|m| ^ dim E`:
-multiplication by `m ≠ 0` is bijective on `E`, so the connecting map of the snake lemma identifies
-them with `L ⧸ mL`, and `L` is free of rank `dim E`. For `m = 0` both sides are `0`, unless
-`E = 0`, when both are `1`.
+Let $`L` be a full lattice in a finite-dimensional real vector space $`E` and $`f : E \to G` (an
+additive homomorphism) a surjective homomorphism of abelian groups with kernel $`L`, so that $`G` is
+a copy of the torus $`E / L`. For every integer $`m`, the elements of $`G` killed by $`m` number
+$`|m|^{\dim E}`: multiplication by $`m \ne 0` is bijective on $`E`, so the connecting map of the
+snake lemma identifies them with $`L / mL`, and $`L` is free of rank $`\dim E`. For $`m = 0` both
+sides are $`0`, unless $`E = 0`, when both are $`1`.
 
 ## Main results
 
-* `ZLattice.natCard_torsionBy_of_surjective_of_ker_eq`: if `f : E →+ G` is surjective with kernel a
-  full lattice of a finite-dimensional real vector space `E`, then `|m| ^ dim E` elements of `G`
-  are killed by `m`, for every integer `m`.
-* `ZLattice.natCard_torsionBy_of_surjective_of_ker_eq_of_complex`: for a finite-dimensional complex
-  vector space `V` the count is `|m| ^ (2 * dim_ℂ V)`.
+* {forward}`ZLattice.natCard_torsionBy_of_surjective_of_ker_eq`: if $`f : E \to G` (an additive
+  homomorphism) is surjective with kernel a full lattice of a finite-dimensional real vector space
+  $`E`, then $`|m|^{\dim E}` elements of $`G` are killed by $`m`, for every integer $`m`.
+* {forward}`ZLattice.natCard_torsionBy_of_surjective_of_ker_eq_of_complex`: for a finite-dimensional
+  complex vector space $`V` the count is $`|m|^{2 \cdot \dim_{\mathbb{C}} V}`.
 
 ## References
 
-* Compare `New.Uniformisation.card_torsion` (`Lib/Shimura/Uniformisation/HolomorphicFamilies`, in
-  the folder `grh` of https://github.com/lsernau/grh-lean, commit
+* Compare the source's torsion-count lemma (file Lib/Shimura/Uniformisation/HolomorphicFamilies, in
+  the folder grh of https://github.com/lsernau/grh-lean, commit
   72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
@@ -45,10 +48,10 @@ namespace ZLattice
 
 variable {G : Type*} [AddCommGroup G]
 
-/-- **The torsion count of a torus.** If `f : E →+ G` is a surjective homomorphism from a
-finite-dimensional real vector space whose kernel is a full lattice `L`, then for every integer
-`m` exactly `|m| ^ dim E` elements of `G` are killed by `m`. For `m = 0` this says that `G` is
-infinite unless `E = 0`. -/
+/-- *The torsion count of a torus.* If {lean}`f : E →+ G` is a surjective homomorphism from a
+finite-dimensional real vector space whose kernel is a full lattice {lean}`L`, then for every
+integer {lean}`m` exactly $`|m|^{\dim E}` elements of {lean}`G` are killed by {lean}`m`. For
+$`m = 0` this says that {lean}`G` is infinite unless $`E = 0`. -/
 theorem natCard_torsionBy_of_surjective_of_ker_eq {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] (L : Submodule ℤ E) [DiscreteTopology L]
     [IsZLattice ℝ L] {f : E →+ G} (hf : Surjective f) (hker : f.ker = L.toAddSubgroup) (m : ℤ) :
@@ -79,9 +82,10 @@ theorem natCard_torsionBy_of_surjective_of_ker_eq {E : Type*} [NormedAddCommGrou
       simp [hpos.ne']
   · exact key m hm
 
-/-- **The torsion count of a complex torus.** If `f : V →+ G` is a surjective homomorphism from a
-finite-dimensional complex vector space whose kernel is a full lattice `L`, then for every
-integer `m` exactly `|m| ^ (2 * dim_ℂ V)` elements of `G` are killed by `m`. -/
+/-- *The torsion count of a complex torus.* If {lean}`f : V →+ G` is a surjective homomorphism from
+a finite-dimensional complex vector space whose kernel is a full lattice {lean}`L`, then for every
+integer {lean}`m` exactly $`|m|^{2 \cdot \dim_{\mathbb{C}} V}` elements of {lean}`G` are killed by
+{lean}`m`. -/
 theorem natCard_torsionBy_of_surjective_of_ker_eq_of_complex {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℂ V] [FiniteDimensional ℂ V] (L : Submodule ℤ V) [DiscreteTopology L]
     [IsZLattice ℝ L] {f : V →+ G} (hf : Surjective f) (hker : f.ker = L.toAddSubgroup) (m : ℤ) :

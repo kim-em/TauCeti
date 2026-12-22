@@ -24,62 +24,67 @@ import Mathlib.RingTheory.SimpleModule.Basic
 import TauCeti.RepresentationTheory.OfModule
 import TauCeti.RepresentationTheory.PGroupInvariants
 import TauCeti.RingTheory.LocalRing.Retraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monoid algebras over a local ring
 
-For a finite monoid `G` (for instance a finite group) and a local ring `R` with residue field `k`,
-the free module `R[G]^ι` of finite rank is a finitely generated `R`-module, so Nakayama's lemma
-over `R` detects surjectivity of its endomorphisms after reduction to `k[G]^ι`.
-The Orzech property then upgrades surjectivity to bijectivity.
+For a finite monoid $`G` (for instance a finite group) and a local ring $`R` with residue field
+$`k`, the free module $`R[G]^{\iota}` of finite rank is a finitely generated $`R`-module, so
+Nakayama's lemma over $`R` detects surjectivity of its endomorphisms after reduction to
+$`k[G]^{\iota}`. The Orzech property then upgrades surjectivity to bijectivity.
 
-For a commutative `p`-group `Q` and a local ring `R` in which `p` is not a unit, the group
-algebra `R[Q]` is itself local, and the augmentation `R[Q] → R` is a local homomorphism: an element
-of `R[Q]` is a unit as soon as its augmentation is. Indeed every maximal ideal of `R[Q]` lies over
-the maximal ideal of `R`, because `R[Q]` is integral over `R`, so its residue field has
-characteristic `p`; there `q - 1` is nilpotent, as `(q - 1) ^ (p ^ k) = q ^ (p ^ k) - 1 = 0`, and
+For a commutative $`p`-group $`Q` and a local ring $`R` in which $`p` is not a unit, the group
+algebra $`R[Q]` is itself local, and the augmentation $`R[Q] \to R` is a local homomorphism: an
+element of $`R[Q]` is a unit as soon as its augmentation is. Indeed every maximal ideal of $`R[Q]`
+lies over the maximal ideal of $`R`, because $`R[Q]` is integral over $`R`, so its residue field has
+characteristic $`p`; there $`q - 1` is nilpotent, as $`(q - 1)^{p^k} = q^{p^k} - 1 = 0`, and
 therefore zero. So every maximal ideal contains the augmentation ideal.
 
-For a finite `p`-group `G`, not necessarily commutative, the same holds: an element of `R[G]` is
-a unit as soon as its augmentation is, so `R[G]` is local. Over the residue field `k` of `R`, which
-has characteristic `p`, every simple `k[G]`-module has a nonzero vector fixed by `G`, so a proper
-left ideal of `k[G]` lies in the augmentation ideal; Nakayama's lemma over `R` lifts invertibility
-from `k[G]` to `R[G]`. Conversely, if `R[G]` is local for a finite group `G`, then `G` is a
-`p`-group: an element of prime order `q ≠ p` would give, `q` being a unit of `R`, the average of
-the cyclic subgroup it generates, which is neither a unit nor one minus a unit.
+For a finite $`p`-group $`G`, not necessarily commutative, the same holds: an element of $`R[G]` is
+a unit as soon as its augmentation is, so $`R[G]` is local. Over the residue field $`k` of $`R`,
+which has characteristic $`p`, every simple $`k[G]`-module has a nonzero vector fixed by $`G`, so a
+proper left ideal of $`k[G]` lies in the augmentation ideal; Nakayama's lemma over $`R` lifts
+invertibility from $`k[G]` to $`R[G]`. Conversely, if $`R[G]` is local for a finite group $`G`, then
+$`G` is a $`p`-group: an element of prime order $`q \ne p` would give, $`q` being a unit of $`R`,
+the average of the cyclic subgroup it generates, which is neither a unit nor one minus a unit.
 
-When `R` is moreover Artinian, `R[Q]` is an Artinian local ring, being finite over `R`, so every
-flat `R[Q]`-module is free, without any finiteness assumption on the module. For a cyclic group of
-order `p` over a field `k` of characteristic `p` this is the statement that flat modules over
-`k[C_p] ≅ k[u] ⧸ (u ^ p)` are free; there the maximal ideal is `(σ - 1)`, with `(σ - 1) ^ p = 0`.
+When $`R` is moreover Artinian, $`R[Q]` is an Artinian local ring, being finite over $`R`, so every
+flat $`R[Q]`-module is free, without any finiteness assumption on the module. For a cyclic group of
+order $`p` over a field $`k` of characteristic $`p` this is the statement that flat modules over
+$`k[C_p] \cong k[u] / (u^p)` are free; there the maximal ideal is $`(\sigma - 1)`, with
+$`(\sigma - 1)^p = 0`.
 
 ## Main results
 
-* `TauCeti.MonoidAlgebra.bijective_of_forall_exists_mapRingHom_residue_eq`: an `R[G]`-linear
-  endomorphism of `R[G]^ι` that is onto modulo the maximal ideal is bijective.
-* `TauCeti.MonoidAlgebra.isLocalHom_mapRingHom_residue`: for a finite monoid `G`, an element of
-  `R[G]` whose image in `k[G]` is a unit is a unit.
-* `TauCeti.MonoidAlgebra.isLocalHom_lift_one_of_isPGroup`: for a commutative `p`-group `Q`
-  the augmentation `R[Q] → R` is a local homomorphism.
-* `TauCeti.MonoidAlgebra.isLocalRing_of_isPGroup`: `R[Q]` is a local ring.
-* `TauCeti.MonoidAlgebra.isLocalHom_augmentation_of_isPGroup`: for a finite `p`-group `G`, not
-  necessarily commutative, the augmentation `R[G] → R` is a local homomorphism.
-* `TauCeti.MonoidAlgebra.isLocalRing_iff_isPGroup`: for a finite group `G`, the group algebra
-  `R[G]` is local if and only if `G` is a `p`-group.
-* `TauCeti.MonoidAlgebra.maximalIdeal_eq_map_sup_ker_augmentation`: when `R[G]` is local, its
-  maximal ideal is generated by the maximal ideal of `R` and the augmentation ideal.
-* `TauCeti.MonoidAlgebra.free_of_flat_of_isPGroup`: over an Artinian local ring `R` in which `p` is
-  not a unit, every flat module over the group algebra `R[Q]` of a finite commutative `p`-group is
-  free, of arbitrary rank.
-* `TauCeti.MonoidAlgebra.maximalIdeal_eq_ker_augmentation`,
-  `TauCeti.MonoidAlgebra.maximalIdeal_eq_span_of_sub_one`,
-  `TauCeti.MonoidAlgebra.maximalIdeal_pow_card_eq_bot`: over a field `k`, the maximal ideal of a
-  local group algebra `k[G]` is the augmentation ideal; for a cyclic group `C` with generator `σ`
-  it is `(σ - 1)`, and in characteristic `p` its `|C|`-th power vanishes.
+* {forward}`TauCeti.MonoidAlgebra.bijective_of_forall_exists_mapRingHom_residue_eq`: an
+  $`R[G]`-linear endomorphism of $`R[G]^{\iota}` that is onto modulo the maximal ideal is bijective.
+* {forward}`TauCeti.MonoidAlgebra.isLocalHom_mapRingHom_residue`: for a finite monoid $`G`, an
+  element of $`R[G]` whose image in $`k[G]` is a unit is a unit.
+* {forward}`TauCeti.MonoidAlgebra.isLocalHom_lift_one_of_isPGroup`: for a commutative $`p`-group
+  $`Q` the augmentation $`R[Q] \to R` is a local homomorphism.
+* {forward}`TauCeti.MonoidAlgebra.isLocalRing_of_isPGroup`: $`R[Q]` is a local ring.
+* {forward}`TauCeti.MonoidAlgebra.isLocalHom_augmentation_of_isPGroup`: for a finite $`p`-group
+  $`G`, not necessarily commutative, the augmentation $`R[G] \to R` is a local homomorphism.
+* {forward}`TauCeti.MonoidAlgebra.isLocalRing_iff_isPGroup`: for a finite group $`G`, the group
+  algebra $`R[G]` is local if and only if $`G` is a $`p`-group.
+* {forward}`TauCeti.MonoidAlgebra.maximalIdeal_eq_map_sup_ker_augmentation`: when $`R[G]` is local,
+  its maximal ideal is generated by the maximal ideal of $`R` and the augmentation ideal.
+* {forward}`TauCeti.MonoidAlgebra.free_of_flat_of_isPGroup`: over an Artinian local ring $`R` in
+  which $`p` is not a unit, every flat module over the group algebra $`R[Q]` of a finite commutative
+  $`p`-group is free, of arbitrary rank.
+* {forward}`TauCeti.MonoidAlgebra.maximalIdeal_eq_ker_augmentation`,
+  {forward}`TauCeti.MonoidAlgebra.maximalIdeal_eq_span_of_sub_one`,
+  {forward}`TauCeti.MonoidAlgebra.maximalIdeal_pow_card_eq_bot`: over a field $`k`, the maximal
+  ideal of a local group algebra $`k[G]` is the augmentation ideal; for a cyclic group $`C` with
+  generator $`\sigma` it is $`(\sigma - 1)`, and in characteristic $`p` its $`|C|`-th power
+  vanishes.
 
 ## References
 
-* T. Feng, *Smith theory and cyclic base change functoriality*, Forum Math. Pi **12** (2024),
+* T. Feng, _Smith theory and cyclic base change functoriality_, Forum Math. Pi *12* (2024),
   e1, §3.4.1 and the proof of Lemma 3.2.
 -/
 
@@ -92,8 +97,8 @@ namespace TauCeti.MonoidAlgebra
 variable {R : Type*} [CommRing R] [IsLocalRing R] {G : Type*} [Monoid G] [Finite G] {ι : Type*}
   [Finite ι]
 
-/-- **Nakayama's lemma for `R[G]^ι`.** An `R[G]`-linear endomorphism of `R[G]^ι` that is onto
-modulo the maximal ideal is bijective. -/
+/-- *Nakayama's lemma for $`R[G]^{\iota}`.* An $`R[G]`-linear endomorphism of $`R[G]^{\iota}` that
+is onto modulo the maximal ideal is bijective. -/
 theorem bijective_of_forall_exists_mapRingHom_residue_eq
     (θ : (ι → MonoidAlgebra R G) →ₗ[MonoidAlgebra R G] (ι → MonoidAlgebra R G))
     (h : ∀ y : ι → MonoidAlgebra R G, ∃ x, ∀ i,
@@ -116,8 +121,9 @@ theorem bijective_of_forall_exists_mapRingHom_residue_eq
       hle))
   exact ⟨OrzechProperty.injective_of_surjective_endomorphism (θ.restrictScalars R) hsurj, hsurj⟩
 
-/-- **Units of `R[G]` are detected modulo the maximal ideal.** For a finite monoid `G` and a local
-ring `R` with residue field `k`, an element of `R[G]` whose image in `k[G]` is a unit is a unit. -/
+/-- *Units of $`R[G]` are detected modulo the maximal ideal.* For a finite monoid {lean}`G` and a
+local ring {lean}`R` with residue field $`k`, an element of $`R[G]` whose image in $`k[G]` is a unit
+is a unit. -/
 instance isLocalHom_mapRingHom_residue : IsLocalHom (mapRingHom G (residue R)) := by
   have hsurj : Function.Surjective (mapRingHom G (residue R)) := by
     rw [coe_mapRingHom]
@@ -139,7 +145,8 @@ section PGroup
 
 variable {R : Type*} [CommRing R] [IsLocalRing R] {p : ℕ} [Fact p.Prime] {Q : Type*} [CommGroup Q]
 
-/-- Every maximal ideal of `R[Q]` contains `q - 1` for each `q` in the `p`-group `Q`. -/
+/-- Every maximal ideal of $`R[Q]` contains $`q - 1` for each {lean}`q` in the {lean}`p`-group
+{lean}`Q`. -/
 private theorem single_sub_one_mem_of_isMaximal (hp : ¬IsUnit (p : R)) (hQ : IsPGroup p Q)
     (𝔐 : Ideal (MonoidAlgebra R Q)) [𝔐.IsMaximal] (q : Q) : single q (1 : R) - 1 ∈ 𝔐 := by
   -- `R[Q]` is integral over `R`: each group element has order a power of `p`.
@@ -163,9 +170,10 @@ private theorem single_sub_one_mem_of_isMaximal (hp : ¬IsUnit (p : R)) (hQ : Is
     ← pow_eq_zero_iff (pow_ne_zero k (Fact.out : p.Prime).ne_zero)]
   simp [sub_pow_char_pow, ← map_pow, single_pow, hk, ← one_def]
 
-/-- **The augmentation of the group algebra of a `p`-group is local.** For a commutative `p`-group
-`Q` and a local ring `R` in which `p` is not a unit, the augmentation `R[Q] → R` is a local
-homomorphism: an element of `R[Q]` whose augmentation is a unit is a unit. -/
+/-- *The augmentation of the group algebra of a {lean}`p`-group is local.* For a commutative
+{lean}`p`-group {lean}`Q` and a local ring {lean}`R` in which {lean}`p` is not a unit, the
+augmentation $`R[Q] \to R` is a local homomorphism: an element of $`R[Q]` whose augmentation is a
+unit is a unit. -/
 theorem isLocalHom_lift_one_of_isPGroup (hp : ¬IsUnit (p : R)) (hQ : IsPGroup p Q) :
     IsLocalHom (MonoidAlgebra.lift R R Q 1) := by
   refine ⟨fun x hx ↦ ?_⟩
@@ -188,17 +196,19 @@ theorem isLocalHom_lift_one_of_isPGroup (hp : ¬IsUnit (p : R)) (hQ : IsPGroup p
   rw [sub_add_cancel] at hmem
   exact h𝔐.ne_top (𝔐.eq_top_of_isUnit_mem hmem (hx.map _))
 
-/-- **The group algebra of a `p`-group is local.** For a commutative `p`-group `Q` and a local
-ring `R` in which `p` is not a unit, the group algebra `R[Q]` is a local ring. -/
+/-- *The group algebra of a {lean}`p`-group is local.* For a commutative {lean}`p`-group {lean}`Q`
+and a local ring {lean}`R` in which {lean}`p` is not a unit, the group algebra $`R[Q]` is a local
+ring. -/
 theorem isLocalRing_of_isPGroup (hp : ¬IsUnit (p : R)) (hQ : IsPGroup p Q) :
     IsLocalRing (MonoidAlgebra R Q) :=
   have := isLocalHom_lift_one_of_isPGroup hp hQ
   (MonoidAlgebra.lift R R Q 1 : MonoidAlgebra R Q →+* R).domain_isLocalRing
 
-/-- **Flat modules over the group algebra of a finite `p`-group are free.** For a finite
-commutative `p`-group `Q` and an Artinian local ring `R` in which `p` is not a unit, for instance a
-field of characteristic `p`, every flat `R[Q]`-module is free, of arbitrary rank: `R[Q]` is local
-(`TauCeti.MonoidAlgebra.isLocalRing_of_isPGroup`) and Artinian, being finite over `R`. -/
+/-- *Flat modules over the group algebra of a finite {lean}`p`-group are free.* For a finite
+commutative {lean}`p`-group {lean}`Q` and an Artinian local ring {lean}`R` in which {lean}`p` is not
+a unit, for instance a field of characteristic {lean}`p`, every flat $`R[Q]`-module is free, of
+arbitrary rank: $`R[Q]` is local ({name}`TauCeti.MonoidAlgebra.isLocalRing_of_isPGroup`) and
+Artinian, being finite over {lean}`R`. -/
 theorem free_of_flat_of_isPGroup [IsArtinianRing R] [Finite Q] (hp : ¬IsUnit (p : R))
     (hQ : IsPGroup p Q) {M : Type*} [AddCommGroup M] [Module (MonoidAlgebra R Q) M]
     [Module.Flat (MonoidAlgebra R Q) M] : Module.Free (MonoidAlgebra R Q) M :=
@@ -212,8 +222,8 @@ section FinitePGroup
 
 variable {p : ℕ} [Fact p.Prime] {G : Type*} [Group G] [Finite G]
 
-/-- Over a field of characteristic `p`, an element of the group algebra of a finite `p`-group with
-nonzero augmentation has a left inverse. -/
+/-- Over a field of characteristic {lean}`p`, an element of the group algebra of a finite
+{lean}`p`-group with nonzero augmentation has a left inverse. -/
 private theorem exists_mul_eq_one_of_augmentation_ne_zero {k : Type*} [Field k] [CharP k p]
     (hG : IsPGroup p G) {x : MonoidAlgebra k G} (hx : augmentation k G x ≠ 0) :
     ∃ y, y * x = 1 := by
@@ -258,9 +268,9 @@ private theorem exists_mul_eq_one_of_augmentation_ne_zero {k : Type*} [Field k] 
 
 variable {R : Type*} [CommRing R] [IsLocalRing R]
 
-/-- **The augmentation of the group algebra of a finite `p`-group is local.** For a finite
-`p`-group `G`, not necessarily commutative, and a local ring `R` in which `p` is not a unit, an
-element of `R[G]` whose augmentation is a unit is a unit. -/
+/-- *The augmentation of the group algebra of a finite {lean}`p`-group is local.* For a finite
+{lean}`p`-group {lean}`G`, not necessarily commutative, and a local ring {lean}`R` in which
+{lean}`p` is not a unit, an element of $`R[G]` whose augmentation is a unit is a unit. -/
 theorem isLocalHom_augmentation_of_isPGroup (hp : ¬IsUnit (p : R)) (hG : IsPGroup p G) :
     IsLocalHom (augmentation R G) := by
   refine ⟨fun x hx ↦ ?_⟩
@@ -277,10 +287,10 @@ theorem isLocalHom_augmentation_of_isPGroup (hp : ¬IsUnit (p : R)) (hG : IsPGro
   exact (isUnit_map_iff (mapRingHom G (residue R)) x).mp (isUnit_iff_exists_inv'.mpr ⟨ū, hū⟩)
 
 omit [IsLocalRing R] in
-/-- **A finite group with local group algebra is a `p`-group.** If `R` is a local ring in which
-the prime `p` is not a unit and the group algebra `R[G]` of a finite group is local, then `G` is a
-`p`-group. The ring `R` need not be assumed local: it is the image of `R[G]` under the
-augmentation. -/
+/-- *A finite group with local group algebra is a {lean}`p`-group.* If {lean}`R` is a local ring in
+which the prime {lean}`p` is not a unit and the group algebra $`R[G]` of a finite group is local,
+then {lean}`G` is a {lean}`p`-group. The ring {lean}`R` need not be assumed local: it is the image
+of $`R[G]` under the augmentation. -/
 theorem isPGroup_of_isLocalRing (hp : ¬IsUnit (p : R)) [IsLocalRing (MonoidAlgebra R G)] :
     IsPGroup p G := by
   classical
@@ -330,9 +340,10 @@ theorem isPGroup_of_isLocalRing (hp : ¬IsUnit (p : R)) [IsLocalRing (MonoidAlge
     exact hqprime.one_lt.ne horder
   · simpa [haug] using he'.map (augmentation R G)
 
-/-- **The group algebra of a finite group is local exactly over a `p`-group.** For a finite group
-`G`, not necessarily commutative, and a local ring `R` in which the prime `p` is not a unit, the
-group algebra `R[G]` is a local ring if and only if `G` is a `p`-group. -/
+/-- *The group algebra of a finite group is local exactly over a {lean}`p`-group.* For a finite
+group {lean}`G`, not necessarily commutative, and a local ring {lean}`R` in which the prime
+{lean}`p` is not a unit, the group algebra $`R[G]` is a local ring if and only if {lean}`G` is a
+{lean}`p`-group. -/
 theorem isLocalRing_iff_isPGroup (hp : ¬IsUnit (p : R)) :
     IsLocalRing (MonoidAlgebra R G) ↔ IsPGroup p G :=
   ⟨fun _ ↦ isPGroup_of_isLocalRing hp, fun hG ↦
@@ -345,10 +356,10 @@ section MaximalIdeal
 
 variable {R : Type*} [CommRing R] [IsLocalRing R] {G : Type*} [CommMonoid G]
 
-/-- **The maximal ideal of a local group algebra.** If the monoid algebra `R[G]` over a local ring
-`R` is local, for instance for a `p`-group `G` with `p` not a unit of `R`
-(`TauCeti.MonoidAlgebra.isLocalRing_of_isPGroup`), its maximal ideal is generated by the maximal
-ideal of `R` and the augmentation ideal. -/
+/-- *The maximal ideal of a local group algebra.* If the monoid algebra $`R[G]` over a local ring
+{lean}`R` is local, for instance for a $`p`-group {lean}`G` with $`p` not a unit of {lean}`R`
+({name}`TauCeti.MonoidAlgebra.isLocalRing_of_isPGroup`), its maximal ideal is generated by the
+maximal ideal of {lean}`R` and the augmentation ideal. -/
 theorem maximalIdeal_eq_map_sup_ker_augmentation [IsLocalRing (MonoidAlgebra R G)] :
     maximalIdeal (MonoidAlgebra R G) =
       (maximalIdeal R).map (algebraMap R (MonoidAlgebra R G)) ⊔ RingHom.ker (augmentation R G) := by
@@ -361,8 +372,8 @@ section Field
 
 variable {k : Type*} [Field k]
 
-/-- Over a field `k`, the maximal ideal of a local monoid algebra `k[G]` is the augmentation ideal,
-so the augmentation identifies the residue field of `k[G]` with `k`. -/
+/-- Over a field {lean}`k`, the maximal ideal of a local monoid algebra $`k[G]` is the augmentation
+ideal, so the augmentation identifies the residue field of $`k[G]` with {lean}`k`. -/
 theorem maximalIdeal_eq_ker_augmentation {G : Type*} [CommMonoid G]
     [IsLocalRing (MonoidAlgebra k G)] :
     maximalIdeal (MonoidAlgebra k G) = RingHom.ker (augmentation k G) := by
@@ -370,19 +381,20 @@ theorem maximalIdeal_eq_ker_augmentation {G : Type*} [CommMonoid G]
 
 variable {C : Type*} [CommGroup C] [IsLocalRing (MonoidAlgebra k C)] {σ : C}
 
-/-- **The maximal ideal of the group algebra of a cyclic group.** If the group algebra `k[C]` of a
-cyclic group `C` with generator `σ` over a field `k` is local, for instance for a `p`-group `C` in
-characteristic `p` (`TauCeti.MonoidAlgebra.isLocalRing_of_isPGroup`), its maximal ideal is
-generated by `σ - 1`. -/
+/-- *The maximal ideal of the group algebra of a cyclic group.* If the group algebra $`k[C]` of a
+cyclic group {lean}`C` with generator {lean}`σ` over a field {lean}`k` is local, for instance for a
+$`p`-group {lean}`C` in characteristic $`p` ({name}`TauCeti.MonoidAlgebra.isLocalRing_of_isPGroup`),
+its maximal ideal is generated by $`\sigma - 1`. -/
 theorem maximalIdeal_eq_span_of_sub_one (hσ : ∀ x, x ∈ Subgroup.zpowers σ) :
     maximalIdeal (MonoidAlgebra k C) = Ideal.span {MonoidAlgebra.of k C σ - 1} := by
   rw [maximalIdeal_eq_ker_augmentation, MonoidAlgebra.of_apply,
     ker_augmentation_eq_span_single_sub_one k (eq_top_iff.mpr fun x _ ↦ hσ x)]
 
-/-- **The maximal ideal of a local cyclic group algebra is nilpotent.** Over a field `k` of
-characteristic `p`, if the group algebra `k[C]` of a finite cyclic group `C` is local, then `C` is a
-`p`-group (`TauCeti.MonoidAlgebra.isPGroup_of_isLocalRing`) and the `|C|`-th power of the maximal
-ideal, generated by `σ - 1` for any generator `σ`, vanishes. -/
+/-- *The maximal ideal of a local cyclic group algebra is nilpotent.* Over a field {lean}`k` of
+characteristic {lean}`p`, if the group algebra $`k[C]` of a finite cyclic group {lean}`C` is local,
+then {lean}`C` is a {lean}`p`-group ({name}`TauCeti.MonoidAlgebra.isPGroup_of_isLocalRing`) and the
+$`|C|`-th power of the maximal ideal, generated by $`\sigma - 1` for any generator $`\sigma`,
+vanishes. -/
 theorem maximalIdeal_pow_card_eq_bot (p : ℕ) [Fact p.Prime] [CharP k p] [Finite C] [IsCyclic C] :
     maximalIdeal (MonoidAlgebra k C) ^ Nat.card C = ⊥ := by
   obtain ⟨σ, hσ⟩ := IsCyclic.exists_generator (α := C)

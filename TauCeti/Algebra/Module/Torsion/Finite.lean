@@ -8,34 +8,39 @@ module
 public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.RingTheory.Finiteness.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness for modules killed by a scalar
 
-If an `S`-module is killed by `f`, its scalar action factors through `S ⧸ (f)`. Thus a finite
-`S`-module killed by `f` is finite over a coefficient semiring `A` whenever `S ⧸ (f)` is finite
-over `A`. This transfers quotient-finiteness results to modules annihilated by distinguished
+If an $`S`-module is killed by $`f`, its scalar action factors through $`S / (f)`. Thus a finite
+$`S`-module killed by $`f` is finite over a coefficient semiring $`A` whenever $`S / (f)` is finite
+over $`A`. This transfers quotient-finiteness results to modules annihilated by distinguished
 power series.
 
-In addition, any finitely generated `S`-torsion module over a commutative semiring is uniformly
-annihilated by a single element of `S` (`Module.IsTorsion'.exists_isTorsionBy_of_finite`),
+In addition, any finitely generated $`S`-torsion module over a commutative semiring is uniformly
+annihilated by a single element of $`S` ({forward}`Module.IsTorsion'.exists_isTorsionBy_of_finite`),
 obtained as the product of annihilators of a finite generating set.
 
-Over a ring with finite quotients by nonzero ideals, such as the ring of integers of a number
-field, a finitely generated torsion module is killed by a nonzero divisor, hence is a finitely
-generated module over a finite ring, so it is a finite set (`Module.IsTorsion.finite`). This
-generalizes Mathlib's `Module.finite_of_fg_torsion` over `ℤ`. Conversely, a finite module over an
-infinite domain is torsion (`Module.isTorsion_of_finite`), so over an infinite domain with finite
-quotients, such as `ℤ` or `𝔽_q⟦X⟧`, a finitely generated module is torsion exactly when it is a
-finite set (`Module.isTorsion_iff_finite`).
+Over a ring with finite quotients by nonzero ideals, such as the ring of integers of a number field,
+a finitely generated torsion module is killed by a nonzero divisor, hence is a finitely generated
+module over a finite ring, so it is a finite set ({forward}`Module.IsTorsion.finite`). This
+generalizes Mathlib's
+{name (scope := "Mathlib.GroupTheory.FiniteAbelian.Basic")}`Module.finite_of_fg_torsion` over
+$`\mathbb{Z}`. Conversely, a finite module over an infinite domain is torsion
+({forward}`Module.isTorsion_of_finite`), so over an infinite domain with finite quotients, such as
+$`\mathbb{Z}` or $`\mathbb{F}_q[[X]]`, a finitely generated module is torsion exactly when it is a
+finite set ({forward}`Module.isTorsion_iff_finite`).
 -/
 
 public section
 
 namespace Module.IsTorsionBy
 
-/-- A finite `S`-module killed by `f` is finite over `S ⧸ (f)`, for the `S ⧸ (f)`-module structure
-given by `Module.IsTorsionBySet.module`. -/
+/-- A finite {lean}`S`-module killed by {lean}`f` is finite over $`S / (f)`, for the
+$`S / (f)`-module structure given by {name}`Module.IsTorsionBySet.module`. -/
 theorem finite_quotient {S M : Type*} [CommRing S] [AddCommGroup M] [Module S M]
     [Module.Finite S M] {f : S} (h : Module.IsTorsionBy S M f) :
     letI := ((Module.isTorsionBySet_span_singleton_iff f).mpr h).module
@@ -43,7 +48,8 @@ theorem finite_quotient {S M : Type*} [CommRing S] [AddCommGroup M] [Module S M]
   letI := ((Module.isTorsionBySet_span_singleton_iff f).mpr h).module
   .of_restrictScalars_finite S _ M
 
-/-- A finite `S`-module killed by `f` is finite over `A` if `S ⧸ (f)` is finite over `A`. -/
+/-- A finite {lean}`S`-module killed by {lean}`f` is finite over {lean}`A` if $`S / (f)` is finite
+over {lean}`A`. -/
 theorem finite_of_finite_quotient {A S M : Type*} [CommSemiring A] [CommRing S] [Algebra A S]
     [AddCommGroup M] [Module S M] [Module A M] [IsScalarTower A S M] [Module.Finite S M]
     {f : S} (h : Module.IsTorsionBy S M f) [Module.Finite A (S ⧸ Ideal.span {f})] :
@@ -58,8 +64,9 @@ end Module.IsTorsionBy
 
 namespace Module.IsTorsion'
 
-/-- A finitely generated `S`-torsion module over a commutative semiring is uniformly annihilated by
-a single element of `S`, namely the product of annihilators of a finite generating set. -/
+/-- A finitely generated {lean}`S`-torsion module over a commutative semiring is uniformly
+annihilated by a single element of {lean}`S`, namely the product of annihilators of a finite
+generating set. -/
 theorem exists_isTorsionBy_of_finite {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
     {S : Submonoid R} [Module.Finite R M] (hM : Module.IsTorsion' M S) :
     ∃ s ∈ S, Module.IsTorsionBy R M s := by
@@ -83,9 +90,9 @@ end Module.IsTorsion'
 
 namespace Module.IsTorsion
 
-/-- **A finitely generated torsion module over a ring with finite quotients is finite.** A nonzero
-divisor `d` annihilates the module, which is then a finitely generated module over the finite ring
-`R ⧸ (d)`. -/
+/-- *A finitely generated torsion module over a ring with finite quotients is finite.* A nonzero
+divisor $`d` annihilates the module, which is then a finitely generated module over the finite ring
+$`R / (d)`. -/
 theorem finite {R M : Type*} [CommRing R] [Ring.HasFiniteQuotients R] [AddCommGroup M]
     [Module R M] [Module.Finite R M] (hM : Module.IsTorsion R M) : Finite M := by
   obtain _ | _ := subsingleton_or_nontrivial R
@@ -103,7 +110,7 @@ end Module.IsTorsion
 
 namespace Module
 
-/-- **A finite module over an infinite domain is torsion.** -/
+/-- *A finite module over an infinite domain is torsion.* -/
 theorem isTorsion_of_finite {R M : Type*} [Ring R] [IsDomain R] [Infinite R]
     [AddCommGroup M] [Module R M] [Finite M] : Module.IsTorsion R M := by
   intro m
@@ -111,8 +118,9 @@ theorem isTorsion_of_finite {R M : Type*} [Ring R] [IsDomain R] [Infinite R]
   exact ⟨⟨r - s, mem_nonZeroDivisors_of_ne_zero (sub_ne_zero.mpr hrs)⟩, by
     rw [Submonoid.mk_smul, sub_smul, h, sub_self]⟩
 
-/-- **Finitely generated torsion modules are the finite ones** over an infinite domain with finite
-quotients, such as `ℤ` or the power series ring `𝔽_q⟦X⟧` over a finite field. -/
+/-- *Finitely generated torsion modules are the finite ones* over an infinite domain with finite
+quotients, such as $`\mathbb{Z}` or the power series ring $`\mathbb{F}_q[[X]]` over a finite field.
+-/
 theorem isTorsion_iff_finite {R M : Type*} [CommRing R] [IsDomain R] [Infinite R]
     [Ring.HasFiniteQuotients R] [AddCommGroup M] [Module R M] [Module.Finite R M] :
     Module.IsTorsion R M ↔ Finite M :=

@@ -11,32 +11,50 @@ public import TauCeti.Algebra.DirectSum.Internal
 public import TauCeti.Algebra.Group.UniqueProds.TorsionFree
 public import TauCeti.Algebra.MonoidAlgebra.Twisted.NoZeroDivisors
 public import TauCeti.RingTheory.GradedAlgebra.Degree.Width
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weight gradings on twisted monoid algebras
 
-Every function `w : G → ι` decomposes `TauCeti.twistedMonoidAlgebra k G α` as the internal direct
-sum of the fiber submodules `TauCeti.TwistedMonoidAlgebra.gradeBy k G α w i`, each free over `k` on
-`{g : G // w g = i}`. When `w : Additive G →+ ι` is additive, `gradeByHom k G α w` is an internal
-`GradedAlgebra` structure; specializing to `w = id` gives `grade k G α` and specializing to
-`G = Multiplicative L` gives `gradeByAddHom` for twisted lattice algebras. Over `[NoZeroDivisors k]`
-and `[AddCancelCommMonoid L] [IsAddTorsionFree L]`, `TauCeti.Algebra.Group.UniqueProds.TorsionFree`
-and `TauCeti.Algebra.MonoidAlgebra.Twisted.NoZeroDivisors` supply `NoZeroDivisors` (and `IsDomain`
-over a domain `k`), making `minHomogPart` and `maxHomogPart` nonzero and multiplicative and
-`minDeg`, `maxDeg`, `degWidth` additive on nonzero products. For `α = 1`, `addMonoidAlgebraEquiv`
-identifies the algebra with `AddMonoidAlgebra k L`.
+Every function $`w : G \to \iota` decomposes $`k_{\alpha}[G]` as the internal direct sum of the
+fiber submodules $`\operatorname{gradeBy}(k, G, \alpha, w, i)`, each free over $`k` on
+$`\{g : G \mid w(g) = i\}`. When $`w`, an additive monoid homomorphism from {name}`Additive` $`G` to
+$`\iota`, is additive, $`\operatorname{gradeByHom}(k, G, \alpha, w)` is an internal
+{name}`GradedAlgebra` structure; specializing to $`w = \operatorname{id}` gives
+$`\operatorname{grade}(k, G, \alpha)` and specializing to {forward_lean}`G = Multiplicative L` gives
+{forward (full := TauCeti.TwistedMonoidAlgebra.gradeByAddHom)}`gradeByAddHom` for twisted lattice
+algebras. Over {name}`NoZeroDivisors` $`k` and {name}`AddCancelCommMonoid` $`L` with
+{name}`IsAddTorsionFree` $`L`, {module}`TauCeti.Algebra.Group.UniqueProds.TorsionFree` and
+{module}`TauCeti.Algebra.MonoidAlgebra.Twisted.NoZeroDivisors` supply {name}`NoZeroDivisors` (and
+{name}`IsDomain` over a domain $`k`), making
+{name (full := TauCeti.GradedAlgebra.minHomogPart)}`minHomogPart` and
+{name (full := TauCeti.GradedAlgebra.maxHomogPart)}`maxHomogPart` nonzero and multiplicative and
+{name (full := TauCeti.GradedAlgebra.minDeg)}`minDeg`,
+{name (full := TauCeti.GradedAlgebra.maxDeg)}`maxDeg`,
+{name (full := TauCeti.GradedAlgebra.degWidth)}`degWidth` additive on nonzero products. For
+$`\alpha = 1`, {forward_lean (ns := TauCeti.TwistedMonoidAlgebra)}`addMonoidAlgebraEquiv` identifies
+the algebra with {name}`AddMonoidAlgebra` over $`k` and $`L`.
 
 ## Main definitions and results
 
-* `TauCeti.TwistedMonoidAlgebra.gradeBy`, `basisGradeBy`, `gradeBy_isInternal`, `finrank_gradeBy`,
-  `repr_decompose_gradeBy`: fiber submodules, bases, direct-sum decomposition, ranks, and
-  projections.
-* `TauCeti.TwistedMonoidAlgebra.gradeByHom`, `grade`, `gradeByAddHom`, `degWidth_of_mul`,
-  `degWidth_mul_of`: additive weight `GradedAlgebra` structures and basis-unit width invariance.
-* `TauCeti.TwistedMonoidAlgebra.map_gradeBy_addMonoidAlgebraEquiv`,
-  `TauCeti.TwistedMonoidAlgebra.map_gradeByAddHom_addMonoidAlgebraEquiv`: compatibility of the
-  trivial-twist fiber and additive-weight gradings with `AddMonoidAlgebra.gradeBy` under
-  `addMonoidAlgebraEquiv`.
+* {forward}`TauCeti.TwistedMonoidAlgebra.gradeBy`,
+  {forward (full := TauCeti.TwistedMonoidAlgebra.basisGradeBy)}`basisGradeBy`,
+  {forward (full := TauCeti.TwistedMonoidAlgebra.gradeBy_isInternal)}`gradeBy_isInternal`,
+  {forward (full := TauCeti.TwistedMonoidAlgebra.finrank_gradeBy)}`finrank_gradeBy`,
+  {forward (full := TauCeti.TwistedMonoidAlgebra.repr_decompose_gradeBy)}`repr_decompose_gradeBy`:
+  fiber submodules, bases, direct-sum decomposition, ranks, and projections.
+* {forward}`TauCeti.TwistedMonoidAlgebra.gradeByHom`,
+  {forward (full := TauCeti.TwistedMonoidAlgebra.grade)}`grade`,
+  {forward (full := TauCeti.TwistedMonoidAlgebra.gradeByAddHom)}`gradeByAddHom`,
+  {forward (full := TauCeti.TwistedMonoidAlgebra.degWidth_of_mul)}`degWidth_of_mul`,
+  {forward (full := TauCeti.TwistedMonoidAlgebra.degWidth_mul_of)}`degWidth_mul_of`: additive weight
+  {name}`GradedAlgebra` structures and basis-unit width invariance.
+* {forward}`TauCeti.TwistedMonoidAlgebra.map_gradeBy_addMonoidAlgebraEquiv`,
+  {forward}`TauCeti.TwistedMonoidAlgebra.map_gradeByAddHom_addMonoidAlgebraEquiv`: compatibility of
+  the trivial-twist fiber and additive-weight gradings with {name}`AddMonoidAlgebra.gradeBy` under
+  {forward_lean (ns := TauCeti.TwistedMonoidAlgebra)}`addMonoidAlgebraEquiv`.
 -/
 
 public section
@@ -49,8 +67,9 @@ section GradeBy
 
 variable (k G : Type*) [CommSemiring k] [Monoid G] (α : G → G → kˣ) [IsFactorSet α]
 
-/-- The `i`-th piece of `k_α[G]` for a weight function `w : G → ι`: the `k`-span of the basis
-elements `of g` with `w g = i`. -/
+/-- The {lean}`i`-th piece of $`k_{\alpha}[G]` for a weight function $`w : G \to \iota`: the
+{lean}`k`-span of the basis elements {name (full := TauCeti.TwistedMonoidAlgebra.of)}`of` $`g` with
+$`w(g) = i`. -/
 noncomputable def gradeBy {ι : Type*} (w : G → ι) (i : ι) :
     Submodule k (twistedMonoidAlgebra k G α) :=
   Submodule.span k (of '' {g : G | w g = i})
@@ -63,8 +82,8 @@ theorem gradeBy_eq_span_basis {ι : Type*} (w : G → ι) (i : ι) :
     funext fun g ↦ (basis_apply k G α g).symm
   rw [gradeBy, hof]
 
-/-- An element of `k_α[G]` lies in the piece of grade `i` if and only if every `g` in its basis
-support has weight `i`. -/
+/-- An element of $`k_{\alpha}[G]` lies in the piece of grade {lean}`i` if and only if every $`g` in
+its basis support has weight {lean}`i`. -/
 theorem mem_gradeBy_iff {ι : Type*} (w : G → ι) (i : ι) (x : twistedMonoidAlgebra k G α) :
     x ∈ gradeBy k G α w i ↔ ∀ g ∈ ((basis k G α).repr x).support, w g = i := by
   rw [gradeBy_eq_span_basis, Basis.mem_span_image]
@@ -80,7 +99,8 @@ theorem smul_of_mem_gradeBy {ι : Type*} (w : G → ι) (c : k) (g : G) :
 
 variable (k G α)
 
-/-- The fibers of any map `w : G → ι` decompose `k_α[G]` as an internal direct sum. -/
+/-- The fibers of any map $`w : G \to \iota` decompose $`k_{\alpha}[G]` as an internal direct sum.
+-/
 theorem gradeBy_isInternal {ι : Type*} [DecidableEq ι] (w : G → ι) :
     DirectSum.IsInternal (gradeBy k G α w) := by
   have h : gradeBy k G α w = fun c ↦ Submodule.span k (basis k G α '' {g : G | w g = c}) :=
@@ -92,7 +112,8 @@ noncomputable instance instDecompositionGradeBy {ι : Type*} [DecidableEq ι] (w
     DirectSum.Decomposition (gradeBy k G α w) :=
   (gradeBy_isInternal k G α w).chooseDecomposition
 
-/-- The basis of `gradeBy k G α w i` formed by the elements `of g` with `w g = i`. -/
+/-- The basis of {lean}`gradeBy k G α w i` formed by the elements
+{name (full := TauCeti.TwistedMonoidAlgebra.of)}`of` $`g` with $`w(g) = i`. -/
 noncomputable def basisGradeBy {ι : Type*} (w : G → ι) (i : ι) :
     Basis {g : G // w g = i} k (gradeBy k G α w i) :=
   ((basis k G α).spanImageFiber w i).map (LinearEquiv.ofEq _ _ (gradeBy_eq_span_basis w i).symm)
@@ -105,15 +126,16 @@ theorem coe_basisGradeBy {ι : Type*} (w : G → ι) (i : ι) (g : {g : G // w g
 instance {ι : Type*} (w : G → ι) (i : ι) : Module.Free k (gradeBy k G α w i) :=
   Module.Free.of_basis (basisGradeBy k G α w i)
 
-/-- The dimension of the `i`-th graded piece of `k_α[G]` is the cardinality of the fiber
-`w ⁻¹' {i}`. -/
+/-- The dimension of the {lean}`i`-th graded piece of $`k_{\alpha}[G]` is the cardinality of the
+fiber {lean}`w ⁻¹' {i}`. -/
 theorem finrank_gradeBy [StrongRankCondition k] {ι : Type*} (w : G → ι) (i : ι) :
     finrank k (gradeBy k G α w i) = Nat.card {g : G // w g = i} :=
   finrank_eq_nat_card_basis (basisGradeBy k G α w i)
 
 variable {k G α}
 
-/-- Homogeneous projection onto grade `i` restricts the basis coordinates to the fiber `w g = i`. -/
+/-- Homogeneous projection onto grade {lean}`i` restricts the basis coordinates to the fiber
+{lean}`w g = i`. -/
 @[simp]
 theorem repr_decompose_gradeBy {ι : Type*} [DecidableEq ι] (w : G → ι)
     (x : twistedMonoidAlgebra k G α) (i : ι) (g : G) :
@@ -151,12 +173,14 @@ section GradeByHom
 
 variable (k G : Type*) [CommSemiring k] [Monoid G] (α : G → G → kˣ) [IsFactorSet α]
 
-/-- Grading of `k_α[G]` by an additive homomorphism `w : Additive G →+ ι`. -/
+/-- Grading of $`k_{\alpha}[G]` by an additive homomorphism {lean}`w : Additive G →+ ι`. -/
 noncomputable def gradeByHom {ι : Type*} [AddMonoid ι] (w : Additive G →+ ι) (i : ι) :
     Submodule k (twistedMonoidAlgebra k G α) :=
   gradeBy k G α (fun g ↦ w (Additive.ofMul g)) i
 
-/-- The fine `Additive G`-grading of `k_α[G]`, in which `of g` has degree `Additive.ofMul g`. -/
+/-- The fine {lean}`Additive G`-grading of $`k_{\alpha}[G]`, in which
+{name (full := TauCeti.TwistedMonoidAlgebra.of)}`of` $`g` has degree
+{forward_lean}`Additive.ofMul g`. -/
 noncomputable abbrev grade : Additive G → Submodule k (twistedMonoidAlgebra k G α) :=
   gradeByHom k G α (AddMonoidHom.id (Additive G))
 
@@ -203,8 +227,8 @@ noncomputable instance instDecompositionGradeByHom {ι : Type*} [DecidableEq ι]
     (w : Additive G →+ ι) : DirectSum.Decomposition (gradeByHom k G α w) :=
   inferInstanceAs <| DirectSum.Decomposition (gradeBy k G α fun g ↦ w (Additive.ofMul g))
 
-/-- `twistedMonoidAlgebra k G α` is internally graded by any additive homomorphism
-`w : Additive G →+ ι`. -/
+/-- {lean}`twistedMonoidAlgebra k G α` is internally graded by any additive homomorphism
+{lean}`w : Additive G →+ ι`. -/
 noncomputable instance instGradedAlgebraGradeByHom {ι : Type*} [DecidableEq ι] [AddMonoid ι]
     (w : Additive G →+ ι) : GradedAlgebra (gradeByHom k G α w) :=
   { instGradedMonoidGradeByHom k G α w, instDecompositionGradeByHom k G α w with }
@@ -238,16 +262,16 @@ theorem degWidth_of (w : Additive G →+ ι) (g : G) :
     GradedAlgebra.degWidth (gradeByHom k G α w) (of g : twistedMonoidAlgebra k G α) = 0 :=
   GradedAlgebra.degWidth_of_mem _ (of_mem_gradeByHom k G α w g)
 
-/-- In a twisted group algebra, multiplying on the left by any twisted basis unit `of g` preserves
-the degree width. -/
+/-- In a twisted group algebra, multiplying on the left by any twisted basis unit
+{name (full := TauCeti.TwistedMonoidAlgebra.of)}`of` $`g` preserves the degree width. -/
 theorem degWidth_of_mul [IsOrderedAddMonoid ι] (w : Additive G →+ ι)
     (g : G) (x : twistedMonoidAlgebra k G α) :
     GradedAlgebra.degWidth (gradeByHom k G α w) (of g * x) =
       GradedAlgebra.degWidth (gradeByHom k G α w) x :=
   GradedAlgebra.degWidth_mul_of_isUnit_of_mem_left _ (isUnit_of g) (of_mem_gradeByHom k G α w g) x
 
-/-- In a twisted group algebra, multiplying on the right by any twisted basis unit `of g` preserves
-the degree width. -/
+/-- In a twisted group algebra, multiplying on the right by any twisted basis unit
+{name (full := TauCeti.TwistedMonoidAlgebra.of)}`of` $`g` preserves the degree width. -/
 theorem degWidth_mul_of [IsOrderedAddMonoid ι] (w : Additive G →+ ι)
     (x : twistedMonoidAlgebra k G α) (g : G) :
     GradedAlgebra.degWidth (gradeByHom k G α w) (x * of g) =
@@ -263,7 +287,7 @@ section Lattice
 variable (k L : Type*) [CommSemiring k] [AddMonoid L]
 
 /-- Grading of a twisted additive-monoid (or lattice) algebra
-`twistedMonoidAlgebra k (Multiplicative L) α` by an additive weight `w : L →+ ι`. -/
+{lean}`twistedMonoidAlgebra k (Multiplicative L) α` by an additive weight {lean}`w : L →+ ι`. -/
 noncomputable abbrev gradeByAddHom {ι : Type*} [AddMonoid ι]
     (α : Multiplicative L → Multiplicative L → kˣ) [IsFactorSet α] (w : L →+ ι) :
     ι → Submodule k (twistedMonoidAlgebra k (Multiplicative L) α) :=
@@ -294,8 +318,8 @@ theorem repr_decompose_gradeByAddHom {ι : Type*} [DecidableEq ι] [AddMonoid ι
   rw [hproj]
   exact repr_decompose_gradeBy (w ∘ Multiplicative.toAdd) x i (Multiplicative.ofAdd a)
 
-/-- Under `addMonoidAlgebraEquiv`, the fiber grading of the trivial-twist algebra matches
-`AddMonoidAlgebra.gradeBy`. -/
+/-- Under {name}`addMonoidAlgebraEquiv`, the fiber grading of the trivial-twist algebra matches
+{name}`AddMonoidAlgebra.gradeBy`. -/
 @[simp]
 theorem map_gradeBy_addMonoidAlgebraEquiv {ι : Type*} (w : L → ι) (i : ι) :
     (gradeBy k (Multiplicative L) 1 (w ∘ Multiplicative.toAdd) i).map
@@ -316,8 +340,8 @@ theorem map_gradeBy_addMonoidAlgebraEquiv {ι : Type*} (w : L → ι) (i : ι) :
     exact Submodule.smul_mem _ _
       (Submodule.subset_span ⟨_, ⟨Multiplicative.ofAdd m, hwm, rfl⟩, rfl⟩)
 
-/-- Under `addMonoidAlgebraEquiv`, `gradeByAddHom` for the trivial factor set matches
-`AddMonoidAlgebra.gradeBy`. -/
+/-- Under {name}`addMonoidAlgebraEquiv`, {name}`gradeByAddHom` for the trivial factor set matches
+{name}`AddMonoidAlgebra.gradeBy`. -/
 @[simp]
 theorem map_gradeByAddHom_addMonoidAlgebraEquiv {ι : Type*} [AddMonoid ι]
     (w : L →+ ι) (i : ι) :

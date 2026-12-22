@@ -59,9 +59,9 @@ variable {A : Type u} [Ring A]
 variable {M : Type v} [AddCommGroup M] [Module A M] {N : Type w} [AddCommGroup N] [Module A N]
 
 /-- The character module $`\operatorname{Hom}_{\mathbb{Z}}(M, \mathbb{Q} / \mathbb{Z})` of a left
-{lean}`A`-module {lean}`M` is a right {lean}`A`-module, by `(χ · a) m = χ (a m)`. This instance is
-scoped: over a commutative ring it would compete with Mathlib's action on the character module of an
-$`A^{mop}`-module. -/
+{lean}`A`-module {lean}`M` is a right {lean}`A`-module, by $`(\chi \cdot a)(m) = \chi(a m)`. This
+instance is scoped: over a commutative ring it would compete with Mathlib's action on the character
+module of an $`A^{mop}`-module. -/
 scoped instance instModuleMulOpposite : Module Aᵐᵒᵖ (CharacterModule M) :=
   inferInstanceAs (Module Aᵈᵐᵃ (M →+ AddCircle (1 : ℚ)))
 

@@ -8,28 +8,31 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Injective
 public import TauCeti.Algebra.Module.Injective.Envelope.Existence
 public import TauCeti.CategoryTheory.Injective.Envelope
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Injective envelopes in `ModuleCat`
+# Injective envelopes in {name}`ModuleCat`
 
-A morphism of modules is an essential monomorphism in `ModuleCat` exactly when it is injective
-with essential range (`ModuleCat.isEssentialMono_iff`). Hence an injective envelope of modules
-(`TauCeti.IsInjectiveEnvelope`: an embedding into an injective module with essential range) is the
-same as an essential monomorphism into an injective object of `ModuleCat`
-(`TauCeti.isInjectiveEnvelope_iff_injective_and_isEssentialMono`). Since every module has an
-injective envelope, every object of `ModuleCat` has one in the categorical sense
-(`ModuleCat.exists_injective_and_isEssentialMono`), so the categorical theory of minimal injective
-coresolutions applies to modules. This is the injective counterpart of
-`TauCeti/Algebra/Module/ProjectiveCover/ModuleCat.lean`.
+A morphism of modules is an essential monomorphism in {name}`ModuleCat` exactly when it is injective
+with essential range ({forward}`ModuleCat.isEssentialMono_iff`). Hence an injective envelope of
+modules ({name}`TauCeti.IsInjectiveEnvelope`: an embedding into an injective module with essential
+range) is the same as an essential monomorphism into an injective object of {name}`ModuleCat`
+({forward}`TauCeti.isInjectiveEnvelope_iff_injective_and_isEssentialMono`). Since every module has
+an injective envelope, every object of {name}`ModuleCat` has one in the categorical sense
+({forward}`ModuleCat.exists_injective_and_isEssentialMono`), so the categorical theory of minimal
+injective coresolutions applies to modules. This is the injective counterpart of
+{module -checked}`TauCeti.Algebra.Module.ProjectiveCover.ModuleCat`.
 
 ## Main results
 
-* `ModuleCat.isEssentialMono_iff`: essential monomorphisms of modules are the injective maps with
-  essential range.
-* `TauCeti.isInjectiveEnvelope_iff_injective_and_isEssentialMono`: injective envelopes of modules
-  are the essential monomorphisms into injective objects of `ModuleCat`.
-* `ModuleCat.exists_injective_and_isEssentialMono`: every object of `ModuleCat` has an injective
-  envelope.
+* {forward}`ModuleCat.isEssentialMono_iff`: essential monomorphisms of modules are the injective
+  maps with essential range.
+* {forward}`TauCeti.isInjectiveEnvelope_iff_injective_and_isEssentialMono`: injective envelopes of
+  modules are the essential monomorphisms into injective objects of {name}`ModuleCat`.
+* {forward}`ModuleCat.exists_injective_and_isEssentialMono`: every object of {name}`ModuleCat` has
+  an injective envelope.
 -/
 
 public section
@@ -40,7 +43,7 @@ universe u v
 
 variable {R : Type u} [Ring R]
 
-/-- **Essential monomorphisms of modules** are the injective maps with essential range. -/
+/-- *Essential monomorphisms of modules* are the injective maps with essential range. -/
 theorem ModuleCat.isEssentialMono_iff {M Q : ModuleCat.{v} R} (f : M ⟶ Q) :
     IsEssentialMono f ↔ Function.Injective f.hom ∧ IsEssential (LinearMap.range f.hom) := by
   constructor
@@ -67,19 +70,19 @@ theorem ModuleCat.isEssentialMono_iff {M Q : ModuleCat.{v} R} (f : M ⟶ Q) :
 
 namespace TauCeti
 
-/-- **An injective envelope of modules is an essential monomorphism.** -/
+/-- *An injective envelope of modules is an essential monomorphism.* -/
 theorem IsInjectiveEnvelope.isEssentialMono {M Q : ModuleCat.{v} R} {f : M ⟶ Q}
     (h : IsInjectiveEnvelope f.hom) : IsEssentialMono f :=
   (ModuleCat.isEssentialMono_iff f).2 ⟨h.injective, h.isEssential_range⟩
 
-/-- The target of an injective envelope of modules is an injective object of `ModuleCat`. -/
+/-- The target of an injective envelope of modules is an injective object of {name}`ModuleCat`. -/
 theorem IsInjectiveEnvelope.injective_obj {M Q : ModuleCat.{v} R} {f : M ⟶ Q}
     (h : IsInjectiveEnvelope f.hom) : Injective Q :=
   have := h.moduleInjective
   Module.injective_object_of_injective_module R Q
 
-/-- **Injective envelopes of modules are the essential monomorphisms into injective objects** of
-`ModuleCat`. -/
+/-- *Injective envelopes of modules are the essential monomorphisms into injective objects* of
+{name}`ModuleCat`. -/
 theorem isInjectiveEnvelope_iff_injective_and_isEssentialMono {M Q : ModuleCat.{v} R}
     (f : M ⟶ Q) : IsInjectiveEnvelope f.hom ↔ Injective Q ∧ IsEssentialMono f := by
   refine ⟨fun h ↦ ⟨h.injective_obj, h.isEssentialMono⟩, fun ⟨hQ, hf⟩ ↦ ?_⟩
@@ -88,7 +91,7 @@ theorem isInjectiveEnvelope_iff_injective_and_isEssentialMono {M Q : ModuleCat.{
 
 end TauCeti
 
-/-- **Every module has an injective envelope in `ModuleCat`**, in the categorical sense of an
+/-- *Every module has an injective envelope in {name}`ModuleCat`*, in the categorical sense of an
 essential monomorphism into an injective object. -/
 theorem ModuleCat.exists_injective_and_isEssentialMono [Small.{v} R] (M : ModuleCat.{v} R) :
     ∃ (I : ModuleCat.{v} R) (ι : M ⟶ I), Injective I ∧ IsEssentialMono ι := by

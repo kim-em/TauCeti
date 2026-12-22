@@ -7,14 +7,17 @@ module
 
 public import TauCeti.Algebra.MonoidAlgebra.Star
 public import Mathlib.Analysis.RCLike.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Proper involution on real and complex group algebras
 
-The coefficient at the group identity of `star a * a` is the sum of the squared norms of
-the coefficients of `a`. Consequently the involution is proper, also for infinite groups:
-each group-algebra element has finite support. In particular a central idempotent is fixed
-by the involution, so it acts as an orthogonal projector in unitary representations.
+The coefficient at the group identity of $`\operatorname{star}(a) \cdot a` is the sum of the squared
+norms of the coefficients of $`a`. Consequently the involution is proper, also for infinite groups:
+each group-algebra element has finite support. In particular a central idempotent is fixed by the
+involution, so it acts as an orthogonal projector in unitary representations.
 -/
 
 public section
@@ -23,14 +26,15 @@ namespace MonoidAlgebra
 
 variable {𝕜 G : Type*} [RCLike 𝕜] [Group G]
 
-/-- The real part of the identity coefficient of `star a * a` is the squared coefficient norm. -/
+/-- The real part of the identity coefficient of {lean}`star a * a` is the squared coefficient norm.
+-/
 theorem re_coeff_star_mul_self_one (a : MonoidAlgebra 𝕜 G) :
     RCLike.re ((star a * a).coeff 1) = ∑ g ∈ a.coeff.support, ‖a.coeff g‖ ^ 2 := by
   rw [coeff_mul_apply_right]
   simp only [Finsupp.sum, one_mul, coeff_star, inv_inv, RCLike.star_def, map_sum,
     RCLike.conj_mul, ← RCLike.ofReal_pow, RCLike.ofReal_re]
 
-/-- The group algebra involution is proper: `star a * a = 0` forces `a = 0`. -/
+/-- The group algebra involution is proper: {forward_lean}`star a * a = 0` forces $`a = 0`. -/
 instance : IsProperStar (MonoidAlgebra 𝕜 G) where
   eq_zero_of_star_mul_self_eq_zero {a} ha := by
     have h : (∑ g ∈ a.coeff.support, ‖a.coeff g‖ ^ 2) = 0 := by

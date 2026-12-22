@@ -7,73 +7,79 @@ module
 
 public import Mathlib.Algebra.Module.Injective
 public import TauCeti.Algebra.Module.Submodule.Essential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injective envelopes
 
-An **injective envelope** of a module `M` is an embedding `f : M →ₗ[R] Q` into an injective module
-whose image is essential in `Q` (`TauCeti.IsEssential`). This is the notion dual to the projective
-cover of `TauCeti/Algebra/Module/ProjectiveCover/Basic.lean`; Mathlib has injective objects but no
-injective envelopes, and this file supplies the predicate together with the two facts everything
+An *injective envelope* of a module $`M` is an embedding $`f`, an $`R`-linear map from $`M` to $`Q`,
+into an injective module whose image is essential in $`Q` ({name}`TauCeti.IsEssential`). This is the
+notion dual to the projective cover of
+{module -checked}`TauCeti.Algebra.Module.ProjectiveCover.Basic`; Mathlib has injective objects but
+no injective envelopes, and this file supplies the predicate together with the two facts everything
 downstream rests on.
 
-Both rest on the minimality packaged in `TauCeti.IsEssential.injective_of_injective_comp`: a map
-out of the target of an envelope whose composite with the envelope is injective is itself
+Both rest on the minimality packaged in {name}`TauCeti.IsEssential.injective_of_injective_comp`: a
+map out of the target of an envelope whose composite with the envelope is injective is itself
 injective, the image of an envelope being too large for the kernel of such a map to avoid it. This
-is the sense in which the essential-image condition makes an envelope *minimal*, and read backwards
-it is `TauCeti.isInjectiveEnvelope_iff_forall_injective`: the envelopes of `M` are exactly the
-essential monomorphisms from `M` into an injective module.
+is the sense in which the essential-image condition makes an envelope _minimal_, and read backwards
+it is {forward}`TauCeti.isInjectiveEnvelope_iff_forall_injective`: the envelopes of $`M` are exactly
+the essential monomorphisms from $`M` into an injective module.
 
-The first fact is that an essential extension maps into every embedding into an injective module:
-if `Q'` is injective and `g : M →ₗ[R] Q'` is injective, then `g` factors as `h ∘ₗ f` with
-`h : Q →ₗ[R] Q'` **injective** (`TauCeti.IsEssential.exists_injective`, stated at the
-essential-monomorphism level its proof uses and specialized to an envelope through
-`TauCeti.IsInjectiveEnvelope.isEssential_range`). The second is that an injective envelope is
-unique: any two injective envelopes of `M` differ by a linear equivalence commuting with the
-structure maps (`TauCeti.IsInjectiveEnvelope.exists_linearEquiv`). Uniqueness is what makes "the"
-injective envelope a well-defined object.
+The first fact is that an essential extension maps into every embedding into an injective module: if
+$`Q'` is injective and $`g`, an $`R`-linear map from $`M` to $`Q'`, is injective, then $`g` factors
+as $`h \circ f` with $`h`, an $`R`-linear map from $`Q` to $`Q'`, *injective*
+({forward}`TauCeti.IsEssential.exists_injective`, stated at the essential-monomorphism level its
+proof uses and specialized to an envelope through
+{forward}`TauCeti.IsInjectiveEnvelope.isEssential_range`). The second is that an injective envelope
+is unique: any two injective envelopes of $`M` differ by a linear equivalence commuting with the
+structure maps ({forward}`TauCeti.IsInjectiveEnvelope.exists_linearEquiv`). Uniqueness is what makes
+"the" injective envelope a well-defined object.
 
-*Existence* of injective envelopes is a separate matter, proved in
-`TauCeti/Algebra/Module/Injective/Envelope/Existence.lean`; nothing below assumes it, every
-statement being conditional on an envelope being given. Over a finite-dimensional algebra the
+_Existence_ of injective envelopes is a separate matter, proved in
+{module -checked}`TauCeti.Algebra.Module.Injective.Envelope.Existence`; nothing below assumes it,
+every statement being conditional on an envelope being given. Over a finite-dimensional algebra the
 indecomposable injectives arise as the envelopes of the simple modules.
 
 ## Universes
 
-Mathlib's `Module.Injective` states its extension property only for source and target in the
+Mathlib's {name}`Module.Injective` states its extension property only for source and target in the
 universe of the injective module, and the universe-polymorphic form
-`Module.Injective.extension_property` costs a `Small.{·} R` hypothesis on the ring. That hypothesis
-is carried here on exactly the results that extend a map along an embedding, once per module used
-as an extension target; it is automatic whenever `R` and that module live in the same universe.
+{name}`Module.Injective.extension_property` costs a {name}`Small` $`R` hypothesis on the ring. That
+hypothesis is carried here on exactly the results that extend a map along an embedding, once per
+module used as an extension target; it is automatic whenever $`R` and that module live in the same
+universe.
 
 ## Main definitions
 
-* `TauCeti.IsInjectiveEnvelope`: `f : M →ₗ[R] Q` is injective, `Q` is an injective module, and the
-  range of `f` is essential.
+* {forward}`TauCeti.IsInjectiveEnvelope`: $`f`, an $`R`-linear map from $`M` to $`Q`, is injective,
+  $`Q` is an injective module, and the range of $`f` is essential.
 
 ## Main results
 
-* `TauCeti.isInjectiveEnvelope_id`: an injective module is its own injective envelope.
-* `TauCeti.isInjectiveEnvelope_iff_forall_injective`: an embedding into an injective module is an
-  injective envelope exactly when it is an essential monomorphism.
-* `TauCeti.IsEssential.exists_injective`: a given embedding of `M` with essential range maps, by an
-  embedding, into every embedding of `M` into an injective module. When its own target is moreover
-  injective — that is, when the given embedding is an injective envelope — this is the universal
-  property of the envelope.
-* `TauCeti.IsInjectiveEnvelope.bijective_of_comp_eq` and
-  `TauCeti.IsInjectiveEnvelope.exists_linearEquiv`: **uniqueness**, first as bijectivity of any
-  comparison map between two envelopes and then as the existence of an isomorphism under `M`.
-* `TauCeti.IsInjectiveEnvelope.comp`: precomposing an injective envelope with an embedding that
-  itself has essential range again gives an injective envelope.
-* `TauCeti.isInjectiveEnvelope_subtype_iff`: the concrete family of envelopes, `N ↪ Q` is an
-  injective envelope of a submodule `N` of an injective `Q` exactly when `N` is essential; over an
-  atomic submodule lattice `TauCeti.isEssential_iff_forall_atom_le` reads this off the simple
-  submodules.
+* {forward}`TauCeti.isInjectiveEnvelope_id`: an injective module is its own injective envelope.
+* {forward}`TauCeti.isInjectiveEnvelope_iff_forall_injective`: an embedding into an injective module
+  is an injective envelope exactly when it is an essential monomorphism.
+* {forward}`TauCeti.IsEssential.exists_injective`: a given embedding of $`M` with essential range
+  maps, by an embedding, into every embedding of $`M` into an injective module. When its own target
+  is moreover injective — that is, when the given embedding is an injective envelope — this is the
+  universal property of the envelope.
+* {forward}`TauCeti.IsInjectiveEnvelope.bijective_of_comp_eq` and
+  {forward}`TauCeti.IsInjectiveEnvelope.exists_linearEquiv`: *uniqueness*, first as bijectivity of
+  any comparison map between two envelopes and then as the existence of an isomorphism under $`M`.
+* {forward}`TauCeti.IsInjectiveEnvelope.comp`: precomposing an injective envelope with an embedding
+  that itself has essential range again gives an injective envelope.
+* {forward}`TauCeti.isInjectiveEnvelope_subtype_iff`: the concrete family of envelopes,
+  $`N \hookrightarrow Q` is an injective envelope of a submodule $`N` of an injective $`Q` exactly
+  when $`N` is essential; over an atomic submodule lattice
+  {name}`TauCeti.isEssential_iff_forall_atom_le` reads this off the simple submodules.
 
 ## References
 
 See I. Assem, D. Simson, A. Skowroński, *Elements of the Representation Theory of Associative
-Algebras, Vol. 1*, Section I.5, and T. Y. Lam, *Lectures on Modules and Rings*, §3.
+Algebras, Vol. 1*, Section I.5, and T. Y. Lam, _Lectures on Modules and Rings_, §3.
 -/
 
 public section
@@ -87,11 +93,11 @@ section Basic
 variable {R : Type u} {M : Type v} {Q : Type w}
   [Ring R] [AddCommGroup M] [Module R M] [AddCommGroup Q] [Module R Q]
 
-/-- An **injective envelope** of `M`: an embedding into an injective module whose range is
+/-- An *injective envelope* of {lean}`M`: an embedding into an injective module whose range is
 essential. The essential range is the minimality of the envelope: it says exactly that no proper
-submodule of `Q` containing the image can be split off, equivalently that every map out of `Q`
-whose composite with `f` is injective is injective already
-(`TauCeti.isInjectiveEnvelope_iff_forall_injective`). -/
+submodule of {lean}`Q` containing the image can be split off, equivalently that every map out of
+{lean}`Q` whose composite with {lean}`f` is injective is injective already
+({forward}`TauCeti.isInjectiveEnvelope_iff_forall_injective`). -/
 structure IsInjectiveEnvelope (f : M →ₗ[R] Q) : Prop where
   /-- The ambient module is injective. -/
   moduleInjective : Module.Injective R Q
@@ -109,9 +115,9 @@ theorem isInjectiveEnvelope_id [Module.Injective R M] :
     rw [LinearMap.range_id]
     exact isEssential_top
 
-/-- **Injective envelopes are the essential monomorphisms into an injective module.** An embedding
-`f : M →ₗ[R] Q` into an injective module is an injective envelope exactly when every map out of `Q`
-whose composite with `f` is injective is itself injective. -/
+/-- *Injective envelopes are the essential monomorphisms into an injective module.* An embedding
+{lean}`f : M →ₗ[R] Q` into an injective module is an injective envelope exactly when every map out
+of {lean}`Q` whose composite with {lean}`f` is injective is itself injective. -/
 theorem isInjectiveEnvelope_iff_forall_injective [Module.Injective R Q] {f : M →ₗ[R] Q}
     (hf : Function.Injective f) :
     IsInjectiveEnvelope f ↔
@@ -120,11 +126,11 @@ theorem isInjectiveEnvelope_iff_forall_injective [Module.Injective R Q] {f : M �
   rw [← isEssential_range_iff_forall_injective hf]
   exact ⟨fun henv => henv.isEssential_range, fun hess => ⟨‹_›, hf, hess⟩⟩
 
-/-- **An essential embedding maps into every embedding into an injective module.** An embedding
-`f : M →ₗ[R] Q` with essential range receives every embedding of `M` into an injective module, by
-an embedding. Injectivity of `Q` plays no part, so this holds of any essential extension of `M`;
-applied through `TauCeti.IsInjectiveEnvelope.isEssential_range` it is the universal property of the
-injective envelope. -/
+/-- *An essential embedding maps into every embedding into an injective module.* An embedding
+{lean}`f : M →ₗ[R] Q` with essential range receives every embedding of {lean}`M` into an injective
+module, by an embedding. Injectivity of {lean}`Q` plays no part, so this holds of any essential
+extension of {lean}`M`; applied through {name}`TauCeti.IsInjectiveEnvelope.isEssential_range` it is
+the universal property of the injective envelope. -/
 theorem IsEssential.exists_injective [Small.{w'} R] {Q' : Type w'} [AddCommGroup Q']
     [Module R Q'] [Module.Injective R Q'] {f : M →ₗ[R] Q}
     (hrange : IsEssential (LinearMap.range f)) (hf : Function.Injective f)
@@ -133,10 +139,10 @@ theorem IsEssential.exists_injective [Small.{w'} R] {Q' : Type w'} [AddCommGroup
   obtain ⟨h, hh⟩ := Module.Injective.extension_property R Q' M Q f hf g
   exact ⟨h, hh, hrange.injective_of_injective_comp (by rw [hh]; exact hg)⟩
 
-/-- **Uniqueness of the injective envelope, in comparison-map form.** A map from the target of an
-injective envelope of `M` to an essential extension of `M` that commutes with the structure maps is
-automatically an isomorphism; the target need only be an essential extension, not itself an
-envelope. -/
+/-- *Uniqueness of the injective envelope, in comparison-map form.* A map from the target of an
+injective envelope of {lean}`M` to an essential extension of {lean}`M` that commutes with the
+structure maps is automatically an isomorphism; the target need only be an essential extension, not
+itself an envelope. -/
 theorem IsInjectiveEnvelope.bijective_of_comp_eq [Small.{w} R] {Q' : Type*} [AddCommGroup Q']
     [Module R Q'] {f : M →ₗ[R] Q} {f' : M →ₗ[R] Q'} (hf : IsInjectiveEnvelope f)
     (hf'inj : Function.Injective f') (hf'range : IsEssential (LinearMap.range f'))
@@ -160,7 +166,7 @@ theorem IsInjectiveEnvelope.bijective_of_comp_eq [Small.{w} R] {Q' : Type*} [Add
   intro y
   exact ⟨σ y, hσinj (by simpa using LinearMap.congr_fun hσ (σ y))⟩
 
-/-- **Uniqueness of the injective envelope.** Two injective envelopes of the same module are
+/-- *Uniqueness of the injective envelope.* Two injective envelopes of the same module are
 related by a linear equivalence commuting with the structure maps; in particular the ambient module
 of an injective envelope is well defined up to isomorphism. -/
 theorem IsInjectiveEnvelope.exists_linearEquiv [Small.{w} R] [Small.{w'} R] {Q' : Type w'}
@@ -205,9 +211,9 @@ theorem IsInjectiveEnvelope.linearEquiv_comp [Small.{w} R]
 The inclusions of an injective module are the source of concrete injective envelopes: a submodule
 of an injective module is enveloped by it exactly when it is essential. -/
 
-/-- **When the inclusion of a submodule of an injective module is an injective envelope.** The
-inclusion `N →ₗ[R] Q` of a submodule of an injective module is an injective envelope precisely when
-`N` is essential. -/
+/-- *When the inclusion of a submodule of an injective module is an injective envelope.* The
+inclusion {lean}`N →ₗ[R] Q` of a submodule of an injective module is an injective envelope precisely
+when {lean}`N` is essential. -/
 @[simp]
 theorem isInjectiveEnvelope_subtype_iff [Module.Injective R Q] {N : Submodule R Q} :
     IsInjectiveEnvelope N.subtype ↔ IsEssential N := by

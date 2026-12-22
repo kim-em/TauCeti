@@ -17,53 +17,57 @@ import Mathlib.RingTheory.Finiteness.Projective
 import TauCeti.RingTheory.AdicCompletion.Finite
 import TauCeti.RingTheory.AdicCompletion.Idempotent
 import TauCeti.RingTheory.Ideal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting projective modules from a reduction
 
-Let `R` be a commutative Noetherian ring, complete with respect to a principal ideal `(r)`, and
-`A` an `R`-algebra, possibly noncommutative, such as the group algebra `ℤ_p[G]` of a finite group
-over `R = ℤ_p` with `r = p`. Let `N` be a projective `A`-module which is finitely generated over
-`R`, for instance a finitely generated free `A`-module when `A` is finite over `R`. This file
-proves that every direct summand of the reduction `N ⧸ r • N` is the reduction of a direct summand
-of `N`. When `A` is finite over `R`, a finitely generated projective module over `A ⧸ r A` is a
-direct summand of the reduction of a finitely generated free `A`-module, and is therefore the
-reduction of a finitely generated projective `A`-module.
+Let $`R` be a commutative Noetherian ring, complete with respect to a principal ideal $`(r)`, and
+$`A` an $`R`-algebra, possibly noncommutative, such as the group algebra $`\mathbb{Z}_p[G]` of a
+finite group over $`R = \mathbb{Z}_p` with $`r = p`. Let $`N` be a projective $`A`-module which is
+finitely generated over $`R`, for instance a finitely generated free $`A`-module when $`A` is finite
+over $`R`. This file proves that every direct summand of the reduction $`N / r \cdot N` is the
+reduction of a direct summand of $`N`. When $`A` is finite over $`R`, a finitely generated
+projective module over $`A / r A` is a direct summand of the reduction of a finitely generated free
+$`A`-module, and is therefore the reduction of a finitely generated projective $`A`-module.
 
-The summand of `N ⧸ r • N` is cut out by an idempotent endomorphism, which lifts to an idempotent
-endomorphism of `N`. Reduction of endomorphisms is onto because `N` is projective
-(`Ideal.endMapQ_surjective`), and its kernel is `r • End_A(N)`
-(`Ideal.endMapQ_span_algebraMap_eq_zero_iff`). The results only assume that the ring
-`End_A(N)` is `(r)`-adically complete, which holds in the setting above because `End_A(N)` is
-then finite over `R`; `IsAdicComplete.exists_isIdempotentElem_eq` then lifts the
-idempotent. Over a semiprimary ring the same lifting needs no completeness, the kernel being nil;
-that case is used in `TauCeti/Algebra/Module/ProjectiveCover/Existence.lean`.
+The summand of $`N / r \cdot N` is cut out by an idempotent endomorphism, which lifts to an
+idempotent endomorphism of $`N`. Reduction of endomorphisms is onto because $`N` is projective
+({name}`Ideal.endMapQ_surjective`), and its kernel is $`r \cdot \operatorname{End}_A(N)`
+({name}`Ideal.endMapQ_span_algebraMap_eq_zero_iff`). The results only assume that the ring
+$`\operatorname{End}_A(N)` is $`(r)`-adically complete, which holds in the setting above because
+$`\operatorname{End}_A(N)` is then finite over $`R`;
+{name}`IsAdicComplete.exists_isIdempotentElem_eq` then lifts the idempotent. Over a semiprimary ring
+the same lifting needs no completeness, the kernel being nil; that case is used in
+{module -checked}`TauCeti.Algebra.Module.ProjectiveCover.Existence`.
 
-When `r` lies in the Jacobson radical of `A`, the lift is unique up to isomorphism by
-`Ideal.nonempty_linearEquiv_of_quotient_smul_top`.
+When $`r` lies in the Jacobson radical of $`A`, the lift is unique up to isomorphism by
+{name (scope := "TauCeti.Algebra.Module.Projective.Reduction.Basic")}`Ideal.nonempty_linearEquiv_of_quotient_smul_top`.
 
-Over a commutative ring complete for any ideal `I`, finite projective modules over `R ⧸ I`
-lift to finite projective `R`-modules without a Noetherian hypothesis. The proof uses a finite
+Over a commutative ring complete for any ideal $`I`, finite projective modules over $`R / I`
+lift to finite projective $`R`-modules without a Noetherian hypothesis. The proof uses a finite
 free presentation and lifts its splitting idempotent; its endomorphism ring is complete because
-it is finite free over `R`, by `IsAdicComplete.of_finite_projective`.
+it is finite free over $`R`, by {name}`IsAdicComplete.of_finite_projective`.
 
 ## Main results
 
-* `TauCeti.exists_isIdempotentElem_endMapQ_eq`: idempotent endomorphisms of `N ⧸ r • N` lift to
-  idempotent endomorphisms of `N`.
-* `TauCeti.exists_projective_quotient_smul_top_linearEquiv`: every direct summand of
-  `N ⧸ r • N` is the reduction of a projective submodule of `N`.
-* `TauCeti.exists_isIdempotentElem_endMapQ_eq_of_finite_free`: idempotents lift on reductions
-  of finite free modules over an adically complete commutative ring.
-* `TauCeti.exists_projective_lift_of_finite_free`: direct summands lift on reductions of finite
-  free modules over an adically complete commutative ring.
-* `TauCeti.exists_finite_projective_lift`: finite projective modules over `R ⧸ I` lift over an
-  `I`-adically complete commutative ring.
+* {forward}`TauCeti.exists_isIdempotentElem_endMapQ_eq`: idempotent endomorphisms of
+  $`N / r \cdot N` lift to idempotent endomorphisms of $`N`.
+* {forward}`TauCeti.exists_projective_quotient_smul_top_linearEquiv`: every direct summand of
+  $`N / r \cdot N` is the reduction of a projective submodule of $`N`.
+* {forward}`TauCeti.exists_isIdempotentElem_endMapQ_eq_of_finite_free`: idempotents lift on
+  reductions of finite free modules over an adically complete commutative ring.
+* {forward}`TauCeti.exists_projective_lift_of_finite_free`: direct summands lift on reductions of
+  finite free modules over an adically complete commutative ring.
+* {forward}`TauCeti.exists_finite_projective_lift`: finite projective modules over $`R / I` lift
+  over an $`I`-adically complete commutative ring.
 
 ## References
 
-* C. W. Curtis, I. Reiner, *Methods of Representation Theory, Vol. I*, §6.
-* T. Y. Lam, *A First Course in Noncommutative Rings*, §21 and §24.
+* C. W. Curtis, I. Reiner, _Methods of Representation Theory, Vol. I_, §6.
+* T. Y. Lam, _A First Course in Noncommutative Rings_, §21 and §24.
 * [Stacks Project, Lemma 15.13.1](https://stacks.math.columbia.edu/tag/0D4A).
 -/
 
@@ -75,13 +79,14 @@ variable {R : Type*} [CommRing R] (r : R) {A : Type*} [Ring A] [Algebra R A]
   {N : Type*} [AddCommGroup N] [Module A N] [Module R N] [IsScalarTower R A N]
   [Module.Projective A N] [IsAdicComplete (Ideal.span {r}) (Module.End A N)]
 
-/-- **Idempotents lift from the reduction modulo `r`.** For a projective `A`-module `N` whose
-endomorphism ring is `(r)`-adically complete, every idempotent endomorphism of `N ⧸ r • N` is the
-reduction of an idempotent endomorphism of `N`.
+/-- *Idempotents lift from the reduction modulo {lean}`r`.* For a projective {lean}`A`-module
+{lean}`N` whose endomorphism ring is $`(r)`-adically complete, every idempotent endomorphism of
+$`N / r \cdot N` is the reduction of an idempotent endomorphism of {lean}`N`.
 
-The completeness hypothesis holds when `R` is Noetherian and `(r)`-adically complete and `N` is
-finitely generated over `R`, by `TauCeti.isNoetherian_linearMap_of_finite` and
-`IsAdicComplete.of_finite`. -/
+The completeness hypothesis holds when {lean}`R` is Noetherian and $`(r)`-adically complete and
+{lean}`N` is finitely generated over {lean}`R`, by
+{name (scope := "TauCeti.RingTheory.Noetherian.LinearMap")}`TauCeti.isNoetherian_linearMap_of_finite`
+and {name}`IsAdicComplete.of_finite`. -/
 theorem exists_isIdempotentElem_endMapQ_eq
     {e : Module.End A (N ⧸ Ideal.span {algebraMap R A r} • (⊤ : Submodule A N))}
     (he : IsIdempotentElem e) :
@@ -129,15 +134,16 @@ private theorem exists_surjective_range_endMapQ {B N : Type*} [Ring B] [AddCommG
   refine ⟨⟨e n, LinearMap.mem_range_self e n⟩, ?_⟩
   simp [f, ← hred, hn, hqi']
 
-/-- **Direct summands lift from the reduction modulo `r`.** Let `N` be a projective `A`-module
-whose endomorphism ring is `(r)`-adically complete, and let `Y` be a direct summand of
-`N ⧸ r • N`, given by maps `i : Y → N ⧸ r • N` and `q : N ⧸ r • N → Y` with `q ∘ i = id`. Then
-`Y ≃ X ⧸ r • X` for a projective submodule `X` of `N`, namely the range of an idempotent lifting
-`i ∘ q`.
+/-- *Direct summands lift from the reduction modulo {lean}`r`.* Let {lean}`N` be a projective
+{lean}`A`-module whose endomorphism ring is $`(r)`-adically complete, and let {lean}`Y` be a direct
+summand of $`N / r \cdot N`, given by maps $`i : Y \to N / r \cdot N` and $`q : N / r \cdot N \to Y`
+with $`q \circ i = id`. Then $`Y \simeq X / r \cdot X` for a projective submodule $`X` of {lean}`N`,
+namely the range of an idempotent lifting $`i \circ q`.
 
-In particular, when `A` is finite over `R`, a finitely generated projective module over `A ⧸ r A`,
-which is a direct summand of the reduction of a finitely generated free `A`-module, is the reduction
-of a projective `A`-module, finitely generated when `R` is Noetherian. -/
+In particular, when {lean}`A` is finite over {lean}`R`, a finitely generated projective module over
+$`A / r A`, which is a direct summand of the reduction of a finitely generated free
+{lean}`A`-module, is the reduction of a projective {lean}`A`-module, finitely generated when
+{lean}`R` is Noetherian. -/
 theorem exists_projective_quotient_smul_top_linearEquiv {Y : Type*}
     [AddCommGroup Y] [Module A Y]
     (i : Y →ₗ[A] N ⧸ Ideal.span {algebraMap R A r} • (⊤ : Submodule A N))
@@ -181,7 +187,7 @@ theorem exists_isIdempotentElem_endMapQ_eq_of_finite_free
 
 /-- A direct summand of the reduction of a finite free module over an adically complete
 commutative ring lifts to a finite projective submodule. The lift map is surjective with kernel
-`I • X`. -/
+$`I \cdot X`. -/
 theorem exists_projective_lift_of_finite_free {Y : Type*} [AddCommGroup Y] [Module S Y]
     (i : Y →ₗ[S] M ⧸ I • (⊤ : Submodule S M))
     (q : (M ⧸ I • (⊤ : Submodule S M)) →ₗ[S] Y) (hqi : q ∘ₗ i = LinearMap.id) :
@@ -199,7 +205,7 @@ theorem exists_projective_lift_of_finite_free {Y : Type*} [AddCommGroup Y] [Modu
 end ArbitraryIdeal
 
 /-- A finite projective module modulo an ideal of an adically complete ring lifts to a finite
-projective module. The lift map is onto and has kernel `I • P`.
+projective module. The lift map is onto and has kernel $`I \cdot P`.
 
 This is the existence part of Stacks Project, Lemma 15.13.1 (Tag 0D4A). -/
 theorem exists_finite_projective_lift {S : Type u} [CommRing S] (I : Ideal S)

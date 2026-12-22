@@ -10,47 +10,56 @@ public import TauCeti.Analysis.Complex.UpperHalfPlane.PeriodPair
 
 import Mathlib.Topology.Separation.CompletelyRegular
 import TauCeti.Analysis.Complex.RiemannSurface.ComplexTorus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Families of elliptic curves with varying periods are not isotrivial
 
-Let `P : Y → (Λ →ₗ[ℤ] ℂ)` be a holomorphic family of full period lattices in `ℂ` over a complex
-manifold `Y`, with family of one-dimensional complex tori `(Y × ℂ)/Λ → Y`. Suppose the family maps
-holomorphically and injectively over `Y` into a product `Y × ℂ / L` with one fixed torus; a
-biholomorphic product trivialization is such a map. On the fibre over `y` this gives an injective
-holomorphic map `ℂ / LinearMap.range (P y) → ℂ / L`, so `LinearMap.range (P y)` is carried onto
-`L` by a homothety `z ↦ u z` (`TauCeti.exists_units_smul_range_eq_of_injective`).
+Let $`P`, a map from $`Y` to the $`\mathbb{Z}`-linear maps from $`\Lambda` to $`\mathbb{C}`, be a
+holomorphic family of full period lattices in $`\mathbb{C}` over a complex manifold $`Y`, with
+family of one-dimensional complex tori $`(Y \times \mathbb{C})/\Lambda \to Y`. Suppose the family
+maps holomorphically and injectively over $`Y` into a product $`Y \times \mathbb{C} / L` with one
+fixed torus; a biholomorphic product trivialization is such a map. On the fibre over $`y` this gives
+an injective holomorphic map $`\mathbb{C} / \operatorname{range}(P(y)) \to \mathbb{C} / L`, so the
+range ({name}`LinearMap.range`) of $`P(y)` is carried onto $`L` by a homothety $`z \mapsto u z`
+({forward}`TauCeti.exists_units_smul_range_eq_of_injective`).
 
-Over a preconnected base this pins down the periods up to a common scalar: for any two points `y`
-and `y'` there is `c ≠ 0` with `P y' l = c * P y l` for every mark `l`
-(`TauCeti.exists_units_forall_apply_eq_mul_of_injective`). Indeed a ratio of two periods
-`P y l₂ / P y l₁` is continuous in `y`, and by the homothety it is a ratio of two vectors of `L`.
-It therefore takes values in a countable set, and a continuous function on a preconnected space
-with countable range is constant.
+Over a preconnected base this pins down the periods up to a common scalar: for any two points $`y`
+and $`y'` there is $`c \ne 0` with $`P(y', l) = c \cdot P(y, l)` for every mark $`l`
+({forward}`TauCeti.exists_units_forall_apply_eq_mul_of_injective`). Indeed a ratio of two periods
+$`P y l_2 / P y l_1` is continuous in $`y`, and by the homothety it is a ratio of two vectors of
+$`L`. It therefore takes values in a countable set, and a continuous function on a preconnected
+space with countable range is constant.
 
-For the family `ℂ / (ℤ ω₁(y) + ℤ ω₂(y))` of a holomorphically varying period pair, the period
-ratio `ω₁(y) / ω₂(y)` is therefore constant (`TauCeti.periodPair_ω₁_div_ω₂_eq_of_injective`). In
-particular the family `ℂ / (ℤ τ(y) + ℤ)` of a nonconstant holomorphic `τ : Y → ℍ` admits no
-biholomorphism over `Y` onto a product `Y × ℂ / L`
-(`TauCeti.exists_fst_ne_torusFamilyProjection_periodPair`). So the real-linear smooth
-trivialization `TauCeti.torusFamilyDiffeomorphProd` of a family of tori is not holomorphic in
-general, and a holomorphic trivialization such as `TauCeti.torusFamilyLinearDiffeomorphProd` needs
-an isotriviality hypothesis.
+For the family $`\mathbb{C} / (\mathbb{Z} \omega_1(y) + \mathbb{Z} \omega_2(y))` of a
+holomorphically varying period pair, the period ratio $`\omega_1(y) / \omega_2(y)` is therefore
+constant ({forward}`TauCeti.periodPair_ω₁_div_ω₂_eq_of_injective`). In particular the family
+$`\mathbb{C} / (\mathbb{Z} \tau(y) + \mathbb{Z})` of a nonconstant holomorphic
+$`\tau : Y \to \mathbb{H}` admits no biholomorphism over $`Y` onto a product
+$`Y \times \mathbb{C} / L` ({forward}`TauCeti.exists_fst_ne_torusFamilyProjection_periodPair`). So
+the real-linear smooth trivialization
+{name (scope := "TauCeti.Algebra.Module.ZLattice.Family.DiffeomorphProd")}`TauCeti.torusFamilyDiffeomorphProd`
+of a family of tori is not holomorphic in general, and a holomorphic trivialization such as
+{name (scope := "TauCeti.Algebra.Module.ZLattice.Family.Isotrivial")}`TauCeti.torusFamilyLinearDiffeomorphProd`
+needs an isotriviality hypothesis.
 
 ## Main results
 
-* `TauCeti.exists_units_smul_range_eq_of_injective`: an injective holomorphic map over `Y` into
-  `Y × ℂ / L` makes every period lattice homothetic to `L`.
-* `TauCeti.exists_units_forall_apply_eq_mul_of_injective`: over a preconnected base, the periods at
-  any two points then differ by a common nonzero scalar.
-* `TauCeti.periodPair_ω₁_div_ω₂_eq_of_injective`: the same for a varying period pair, in terms of
-  the period ratio `ω₁ / ω₂`.
-* `TauCeti.exists_fst_ne_torusFamilyProjection_periodPair`: the family `ℂ / (ℤ τ(y) + ℤ)` with
-  nonconstant `τ` is not biholomorphic over `Y` to a product with a fixed torus.
+* {forward}`TauCeti.exists_units_smul_range_eq_of_injective`: an injective holomorphic map over $`Y`
+  into $`Y \times \mathbb{C} / L` makes every period lattice homothetic to $`L`.
+* {forward}`TauCeti.exists_units_forall_apply_eq_mul_of_injective`: over a preconnected base, the
+  periods at any two points then differ by a common nonzero scalar.
+* {forward}`TauCeti.periodPair_ω₁_div_ω₂_eq_of_injective`: the same for a varying period pair, in
+  terms of the period ratio $`\omega_1 / \omega_2`.
+* {forward}`TauCeti.exists_fst_ne_torusFamilyProjection_periodPair`: the family
+  $`\mathbb{C} / (\mathbb{Z} \tau(y) + \mathbb{Z})` with nonconstant $`\tau` is not biholomorphic
+  over $`Y` to a product with a fixed torus.
 
 ## References
 
-* Christina Birkenhake and Herbert Lange, *Complex Abelian Varieties*, second edition,
+* Christina Birkenhake and Herbert Lange, _Complex Abelian Varieties_, second edition,
   Grundlehren der mathematischen Wissenschaften 302, Springer, 2004, Proposition 1.2.1 and
   Chapter 8 (families of complex tori and period data).
 -/
@@ -75,9 +84,10 @@ variable {EY : Type*} [NormedAddCommGroup EY] [NormedSpace ℂ EY] {H : Type*} [
     AddAction.orbitRel.Quotient Λ (Y × ℂ) → Y × AddAction.orbitRel.Quotient L ℂ}
 
 include hinj hP in
-/-- **Fibrewise homothety.** If a holomorphic family of one-dimensional complex tori maps
-holomorphically and injectively over `Y` into the product `Y × ℂ / L` with one fixed torus, then
-every period lattice `LinearMap.range (P y)` is carried onto `L` by multiplication by a unit. -/
+/-- *Fibrewise homothety.* If a holomorphic family of one-dimensional complex tori maps
+holomorphically and injectively over {lean}`Y` into the product $`Y \times \mathbb{C} / L` with one
+fixed torus, then every period lattice {lean}`LinearMap.range (P y)` is carried onto {lean}`L` by
+multiplication by a unit. -/
 theorem exists_units_smul_range_eq_of_injective (hn : n ≠ 0)
     (hΦ : letI := periodAddAction P
       letI := torusFamilyChartedSpace (H := H) P (fun l ↦ (hP l).continuous) hinj
@@ -97,11 +107,11 @@ theorem exists_units_smul_range_eq_of_injective (hn : n ≠ 0)
   exact ⟨u, hu⟩
 
 include hinj hP in
-/-- **Holomorphic maps to a product force constant periods.** If a holomorphic family of
-one-dimensional complex tori over a preconnected base maps holomorphically and injectively over `Y`
-into the product `Y × ℂ / L` with one fixed torus, then the periods at any two points differ by a
-common nonzero scalar: `P y' l = c * P y l` for every mark `l`. In particular every ratio of two
-periods is independent of the point. -/
+/-- *Holomorphic maps to a product force constant periods.* If a holomorphic family of
+one-dimensional complex tori over a preconnected base maps holomorphically and injectively over
+{lean}`Y` into the product $`Y \times \mathbb{C} / L` with one fixed torus, then the periods at any
+two points differ by a common nonzero scalar: $`P(y', l) = c \cdot P(y, l)` for every mark $`l`. In
+particular every ratio of two periods is independent of the point. -/
 theorem exists_units_forall_apply_eq_mul_of_injective [PreconnectedSpace Y] (hn : n ≠ 0)
     (hΦ : letI := periodAddAction P
       letI := torusFamilyChartedSpace (H := H) P (fun l ↦ (hP l).continuous) hinj
@@ -147,10 +157,11 @@ variable {EY : Type*} [NormedAddCommGroup EY] [NormedSpace ℂ EY] {H : Type*} [
 variable [T2Space Y] [LocallyCompactSpace Y] [PreconnectedSpace Y] [IsManifold I n Y]
   {L : Submodule ℤ ℂ} [DiscreteTopology L]
 
-/-- **Holomorphic maps to a product fix the period ratio.** For a period pair `ω y`
-varying holomorphically over a preconnected complex manifold `Y`, if the family of tori
-`ℂ / (ℤ ω₁(y) + ℤ ω₂(y))` maps holomorphically and injectively over `Y` into the product
-`Y × ℂ / L` with one fixed torus, then the period ratio `ω₁(y) / ω₂(y)` does not depend on `y`. -/
+/-- *Holomorphic maps to a product fix the period ratio.* For a period pair {lean}`ω y` varying
+holomorphically over a preconnected complex manifold {lean}`Y`, if the family of tori
+$`\mathbb{C} / (\mathbb{Z} \omega_1(y) + \mathbb{Z} \omega_2(y))` maps holomorphically and
+injectively over {lean}`Y` into the product $`Y \times \mathbb{C} / L` with one fixed torus, then
+the period ratio $`\omega_1(y) / \omega_2(y)` does not depend on {lean}`y`. -/
 theorem periodPair_ω₁_div_ω₂_eq_of_injective {ω : Y → PeriodPair}
     (hω₁ : ContMDiff I 𝓘(ℂ) n fun y ↦ (ω y).ω₁) (hω₂ : ContMDiff I 𝓘(ℂ) n fun y ↦ (ω y).ω₂)
     (hn : n ≠ 0)
@@ -169,11 +180,12 @@ theorem periodPair_ω₁_div_ω₂_eq_of_injective {ω : Y → PeriodPair}
   rw [← PeriodPair.periodMap_one_zero, ← PeriodPair.periodMap_zero_one, hc, hc,
     PeriodPair.periodMap_one_zero, PeriodPair.periodMap_zero_one, mul_div_mul_left _ _ c.ne_zero]
 
-/-- **A family of elliptic curves with varying modulus is not isotrivial.** Let `τ : Y → ℍ` be
-holomorphic on a preconnected complex manifold, with `τ y₁ ≠ τ y₂` for two points. Then no
-biholomorphism from the family of tori `ℂ / (ℤ τ(y) + ℤ)` onto a product `Y × ℂ / L` with one fixed
-torus lies over `Y`: for some point `x` of the family, the base coordinate of `Φ x` differs from
-the base point `TauCeti.torusFamilyProjection _ x` of `x`. -/
+/-- *A family of elliptic curves with varying modulus is not isotrivial.* Let
+$`\tau : Y \to \mathbb{H}` be holomorphic on a preconnected complex manifold, with
+{lean}`τ y₁ ≠ τ y₂` for two points. Then no biholomorphism from the family of tori
+$`\mathbb{C} / (\mathbb{Z} \tau(y) + \mathbb{Z})` onto a product $`Y \times \mathbb{C} / L` with one
+fixed torus lies over {lean}`Y`: for some point $`x` of the family, the base coordinate of $`\Phi x`
+differs from the base point $`\operatorname{torusFamilyProjection}(x)` of $`x`. -/
 theorem exists_fst_ne_torusFamilyProjection_periodPair {τ : Y → ℍ}
     (hτ : ContMDiff I 𝓘(ℂ) n fun y ↦ (τ y : ℂ)) (hn : n ≠ 0) {y₁ y₂ : Y} (hne : τ y₁ ≠ τ y₂)
     (Φ : letI := periodAddAction fun y ↦ (τ y).periodPair.periodMap

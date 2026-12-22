@@ -13,33 +13,37 @@ import Mathlib.Algebra.MonoidAlgebra.Basic
 import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 import Mathlib.RingTheory.Finiteness.Projective
 import TauCeti.Algebra.Regular.SMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coset bases of group algebras
 
-An injective group homomorphism `p : M →* N` makes `R[N]` free as a left `R[M]`-module, with
-scalars acting through `mapDomainRingHom R p`. The basis consists of the inverses of chosen
-left-coset representatives of `p.range`, which represent its right cosets.
+An injective group homomorphism $`p` from $`M` to $`N` makes $`R[N]` free as a left $`R[M]`-module,
+with scalars acting through $`\operatorname{mapDomainRingHom}(R, p)`. The basis consists of the
+inverses of chosen left-coset representatives of $`\operatorname{range}(p)`, which represent its
+right cosets.
 
 ## Main definitions and results
 
-* `TauCeti.MonoidAlgebra.basisCosets`: the coset basis of `R[N]` over `R[M]`.
-* `TauCeti.MonoidAlgebra.coeff_basisCosets_repr`: evaluates arbitrary `m : M` coefficients of the
-  `q`-th coordinate in `basisCosets`.
-* `TauCeti.MonoidAlgebra.bijective_mapDomain_add_mapDomain_mul_single`: when `p.range` has the
-  two right cosets `p.range` and `p.range * g`, every element of `R[N]` is uniquely
-  `p(a) + p(b) * g`.
-* `Subgroup.restrictSubgroup_finite_free`: `R[G]` is a finite free module over the group algebra
-  of a finite-index subgroup.
-* `Subgroup.restrictSubgroup_compHom_finite_projective` and
-  `Subgroup.restrictSubgroup_compHom_isScalarTower_finite_projective`: restricting a finitely
-  generated projective `R[G]`-module to the group algebra of a finite-index subgroup along the
-  canonical `RingHom.toModule` and `Module.compHom` actions keeps it finitely generated and
-  projective, with the corresponding scalar towers.
-* `Subgroup.subsingleton_of_infinite_quotient` and
-  `TauCeti.MonoidAlgebra.subsingleton_of_infinite_group`: a finite projective `R[G]`-module that
-  is finitely generated over an infinite-index subgroup algebra `R[H]` (or over `R` when `G` is
-  infinite) is trivial.
+* {forward}`TauCeti.MonoidAlgebra.basisCosets`: the coset basis of $`R[N]` over $`R[M]`.
+* {forward}`TauCeti.MonoidAlgebra.coeff_basisCosets_repr`: evaluates arbitrary $`m : M` coefficients
+  of the $`q`-th coordinate in {forward (full := TauCeti.MonoidAlgebra.basisCosets)}`basisCosets`.
+* {forward}`TauCeti.MonoidAlgebra.bijective_mapDomain_add_mapDomain_mul_single`: when
+  {name}`MonoidHom.range` of $`p` has the two right cosets {name}`MonoidHom.range` of $`p` and
+  $`\operatorname{range}(p) \cdot g`, every element of $`R[N]` is uniquely $`p(a) + p(b) \cdot g`.
+* {forward}`Subgroup.restrictSubgroup_finite_free`: $`R[G]` is a finite free module over the group
+  algebra of a finite-index subgroup.
+* {forward}`Subgroup.restrictSubgroup_compHom_finite_projective` and
+  {forward}`Subgroup.restrictSubgroup_compHom_isScalarTower_finite_projective`: restricting a
+  finitely generated projective $`R[G]`-module to the group algebra of a finite-index subgroup along
+  the canonical {name}`RingHom.toModule` and {name}`Module.compHom` actions keeps it finitely
+  generated and projective, with the corresponding scalar towers.
+* {forward}`Subgroup.subsingleton_of_infinite_quotient` and
+  {forward}`TauCeti.MonoidAlgebra.subsingleton_of_infinite_group`: a finite projective
+  $`R[G]`-module that is finitely generated over an infinite-index subgroup algebra $`R[H]` (or over
+  $`R` when $`G` is infinite) is trivial.
 -/
 
 public section
@@ -52,8 +56,9 @@ namespace TauCeti.MonoidAlgebra
 
 variable {R M N : Type*} [Semiring R] [Group M] [Group N]
 
-/-- Regroup coefficients using `(q, m) ↦ p m * q.out⁻¹` (`MonoidHom.quotientRangeProdEquiv`),
-obtained by inverting the usual left-coset decomposition. -/
+/-- Regroup coefficients using {lean}`fun ((q, m) : (N ⧸ p.range) × M) ↦ p m * q.out⁻¹`
+({name}`MonoidHom.quotientRangeProdEquiv`), obtained by inverting the usual left-coset
+decomposition. -/
 private def cosetAddEquiv (p : M →* N) (hp : Function.Injective p) :
     ((N ⧸ p.range) →₀ R[M]) ≃+ R[N] :=
   (Finsupp.mapRange.addEquiv coeffAddEquiv).trans <|
@@ -93,7 +98,7 @@ variable (R)
 
 /-- Inverses of left-coset representatives form a basis of the target group algebra over the
 source of an injective group-algebra map. These inverses represent the right cosets, as required
-for the left scalar action through `mapDomainRingHom R p`. -/
+for the left scalar action through {lean}`mapDomainRingHom R p`. -/
 def basisCosets (p : M →* N) (hp : Function.Injective p) :
     letI := (mapDomainRingHom R p).toModule
     Module.Basis (N ⧸ p.range) R[M] R[N] := by
@@ -106,8 +111,8 @@ theorem basisCosets_apply (p : M →* N) (hp : Function.Injective p) (q : N ⧸ 
     basisCosets R p hp q = single q.out⁻¹ (1 : R) := by
   simp [basisCosets, Module.Basis.coe_ofRepr, cosetLinearEquiv, cosetAddEquiv_single]
 
-/-- In `basisCosets R p hp`, the `R[M]`-coordinates of `single (p m * q.out⁻¹) r` are supported at
-`q` with value `single m r`. -/
+/-- In {lean}`basisCosets R p hp`, the $`R[M]`-coordinates of {lean}`single (p m * q.out⁻¹) r` are
+supported at {lean}`q` with value {lean}`single m r`. -/
 @[simp]
 theorem basisCosets_repr_single (p : M →* N) (hp : Function.Injective p)
     (q : N ⧸ p.range) (m : M) (r : R) :
@@ -119,8 +124,8 @@ theorem basisCosets_repr_single (p : M →* N) (hp : Function.Injective p)
       single_mul_single, mul_one]
   rw [h, LinearEquiv.map_smul, Module.Basis.repr_self, Finsupp.smul_single, smul_eq_mul, mul_one]
 
-/-- In `basisCosets R p hp`, the `m`-th coefficient of the `q`-th `R[M]`-coordinate of `x : R[N]`
-is `x.coeff (p m * q.out⁻¹)`. -/
+/-- In {lean}`basisCosets R p hp`, the {lean}`m`-th coefficient of the {lean}`q`-th
+$`R[M]`-coordinate of $`x : R[N]` is {lean}`x.coeff (p m * q.out⁻¹)`. -/
 @[simp]
 theorem coeff_basisCosets_repr (p : M →* N) (hp : Function.Injective p) (x : R[N])
     (q : N ⧸ p.range) (m : M) :
@@ -192,10 +197,10 @@ theorem _root_.AddMonoidAlgebra.isRegular_mapDomainRingHom_iff
     _root_.MonoidAlgebra.isRegular_mapDomainRingHom_iff p.toMultiplicative hp,
     TauCeti.isRegular_map_iff eG]
 
-/-- **Finiteness over the algebra of a finite-index subgroup.** For a subgroup `S` of finite
-index in `G`, `R[G]` is a finitely generated `R[S]`-module through
-`mapDomainRingHom R S.subtype`: the coset basis (`TauCeti.MonoidAlgebra.basisCosets`) exhibits
-it as a free module of finite rank. -/
+/-- *Finiteness over the algebra of a finite-index subgroup.* For a subgroup {lean}`S` of finite
+index in {lean}`G`, $`R[G]` is a finitely generated $`R[S]`-module through
+{lean}`mapDomainRingHom R S.subtype`: the coset basis ({name}`TauCeti.MonoidAlgebra.basisCosets`)
+exhibits it as a free module of finite rank. -/
 theorem _root_.Subgroup.mapDomainRingHom_moduleFinite_of_finiteIndex {R : Type*}
     [Semiring R] {G : Type*} [Group G] (S : Subgroup G) [S.FiniteIndex] :
     letI := (mapDomainRingHom R S.subtype).toModule
@@ -205,8 +210,9 @@ theorem _root_.Subgroup.mapDomainRingHom_moduleFinite_of_finiteIndex {R : Type*}
     rw [Subgroup.range_subtype]; infer_instance
   exact Module.Finite.of_basis (basisCosets R S.subtype S.subtype_injective)
 
-/-- Every coset `H g⁻¹` arising from the support of `f x`, for `x` in the `R[H]`-span of `s`,
-already appears in the finite set of cosets coming from the generators `m ∈ s`. -/
+/-- Every coset $`H g^{-1}` arising from the support of {lean}`f x`, for {lean}`x` in the
+$`R[H]`-span of {lean}`s`, already appears in the finite set of cosets coming from the generators
+$`m \in s`. -/
 private theorem quotient_inv_mem_biUnion_support_of_mem_span {G : Type*} [Group G]
     (H : Subgroup G) [DecidableEq (G ⧸ H)] {P : Type*} [AddCommMonoid P] [Module R[G] P]
     [Module R[H] P] (hP : ∀ (r : R[H]) (p : P), r • p = mapDomainRingHom R H.subtype r • p)
@@ -238,8 +244,8 @@ private theorem quotient_inv_mem_biUnion_support_of_mem_span {G : Type*} [Group 
 section
 variable {R}
 
-/-- If `G ⧸ H` is infinite, any finite projective `R[G]`-module that is finitely generated over
-`R[H]` is trivial. -/
+/-- If $`G / H` is infinite, any finite projective $`R[G]`-module that is finitely generated over
+$`R[H]` is trivial. -/
 theorem _root_.Subgroup.subsingleton_of_infinite_quotient {G : Type*} [Group G] (H : Subgroup G)
     [Infinite (G ⧸ H)] (P : Type*) [AddCommMonoid P] [Module R[G] P] [Module R[H] P]
     [Module.Finite R[G] P] [Module.Projective R[G] P] [Module.Finite R[H] P]
@@ -270,8 +276,8 @@ theorem _root_.Subgroup.subsingleton_of_infinite_quotient {G : Type*} [Group G] 
 
 end
 
-/-- If `G` is infinite, any finite projective `R[G]`-module that is finitely generated over `R` is
-trivial. -/
+/-- If {lean}`G` is infinite, any finite projective $`R[G]`-module that is finitely generated over
+{lean}`R` is trivial. -/
 theorem subsingleton_of_infinite_group (G : Type*) [Group G] [Infinite G]
     (P : Type*) [AddCommMonoid P] [Module R P] [Module R[G] P] [IsScalarTower R R[G] P]
     [Module.Finite R[G] P] [Module.Projective R[G] P] [Module.Finite R P] :
@@ -287,11 +293,11 @@ theorem subsingleton_of_infinite_group (G : Type*) [Group G] [Infinite G]
 
 variable {R}
 
-/-- **A group algebra over a subgroup with two right cosets.** Let `p : M →* N` be injective and
-let `g ∉ p.range` be such that every element of `N` lies in `p.range` or in `p.range * g`, so that
-these are the two right cosets of `p.range`. Then every element of `R[N]` is uniquely
-`p(a) + p(b) * g` with `a, b ∈ R[M]`: as a module over `R[M]` through `mapDomain p`, `R[N]` is
-free with basis `1, g`. -/
+/-- *A group algebra over a subgroup with two right cosets.* Let {lean}`p : M →* N` be injective and
+let {lean}`g ∉ p.range` be such that every element of {lean}`N` lies in {lean}`p.range` or in
+$`\operatorname{range}(p) \cdot g`, so that these are the two right cosets of {lean}`p.range`. Then
+every element of $`R[N]` is uniquely $`p(a) + p(b) \cdot g` with $`a, b \in R[M]`: as a module over
+$`R[M]` through $`\operatorname{mapDomain}(p)`, $`R[N]` is free with basis $`1, g`. -/
 theorem bijective_mapDomain_add_mapDomain_mul_single (p : M →* N) (hp : Function.Injective p)
     {g : N} (hg : g ∉ p.range) (h : ∀ x, x ∈ p.range ∨ x * g⁻¹ ∈ p.range) :
     Function.Bijective fun ab : R[M] × R[M] ↦
@@ -331,10 +337,10 @@ end TauCeti.MonoidAlgebra
 
 namespace MonoidHom
 
-/-- **Projectivity over the algebra of an injective group homomorphism.** For an injective
-homomorphism `p : M →* N` of groups, `R[N]` is a projective `R[M]`-module through
-`MonoidAlgebra.mapDomainRingHom R p`: the coset basis
-(`TauCeti.MonoidAlgebra.basisCosets`) exhibits it as a free module. -/
+/-- *Projectivity over the algebra of an injective group homomorphism.* For an injective
+homomorphism {lean}`p : M →* N` of groups, $`R[N]` is a projective $`R[M]`-module through
+{lean}`MonoidAlgebra.mapDomainRingHom R p`: the coset basis
+({name}`TauCeti.MonoidAlgebra.basisCosets`) exhibits it as a free module. -/
 theorem mapDomainRingHom_moduleProjective_of_injective {R : Type*} [Semiring R] {M N : Type*}
     [Group M] [Group N] (p : M →* N) (hp : Function.Injective p) :
     letI := (MonoidAlgebra.mapDomainRingHom R p).toModule
@@ -348,9 +354,10 @@ namespace MonoidAlgebra
 
 variable {R : Type*} [Semiring R] {G : Type*} [Group G]
 
-/-- For a finite-index subgroup `C`, the group algebra `R[G]` is a finite free `R[C]`-module along
-the canonical `RingHom.toModule` action, with basis `TauCeti.MonoidAlgebra.basisCosets`, and this
-action makes `R[C]`, `R[G]`, `R[G]` a scalar tower. -/
+/-- For a finite-index subgroup {lean}`C`, the group algebra $`R[G]` is a finite free $`R[C]`-module
+along the canonical {name}`RingHom.toModule` action, with basis
+{name}`TauCeti.MonoidAlgebra.basisCosets`, and this action makes $`R[C]`, $`R[G]`, $`R[G]` a scalar
+tower. -/
 theorem _root_.Subgroup.restrictSubgroup_finite_free (C : Subgroup G) [C.FiniteIndex] :
     letI : Module R[C] R[G] := (mapDomainRingHom R C.subtype).toModule
     IsScalarTower R[C] R[G] R[G] ∧ Module.Finite R[C] R[G] ∧ Module.Free R[C] R[G] := by
@@ -358,9 +365,10 @@ theorem _root_.Subgroup.restrictSubgroup_finite_free (C : Subgroup G) [C.FiniteI
   exact ⟨⟨fun _ s t ↦ mul_assoc _ s t⟩, C.mapDomainRingHom_moduleFinite_of_finiteIndex,
     .of_basis (TauCeti.MonoidAlgebra.basisCosets R C.subtype C.subtype_injective)⟩
 
-/-- Restricting a finitely generated projective `R[G]`-module `X` to the group algebra of a
-finite-index subgroup `C` along the canonical `RingHom.toModule` and `Module.compHom` actions
-gives a finitely generated projective `R[C]`-module, with compatible `R[C]`-`R[G]` scalar towers. -/
+/-- Restricting a finitely generated projective $`R[G]`-module {lean}`X` to the group algebra of a
+finite-index subgroup {lean}`C` along the canonical {name}`RingHom.toModule` and
+{name}`Module.compHom` actions gives a finitely generated projective $`R[C]`-module, with compatible
+$`R[C]`-$`R[G]` scalar towers. -/
 theorem _root_.Subgroup.restrictSubgroup_compHom_finite_projective (C : Subgroup G)
     [C.FiniteIndex] (X : Type*) [AddCommMonoid X] [Module R[G] X]
     [Module.Finite R[G] X] [Module.Projective R[G] X] :
@@ -375,9 +383,10 @@ theorem _root_.Subgroup.restrictSubgroup_compHom_finite_projective (C : Subgroup
   have hAX : IsScalarTower R[C] R[G] X := ⟨fun r s x ↦ mul_smul (φ r) s x⟩
   exact ⟨hAA, hAX, .trans R[G] X, .trans R[C] R[G] X⟩
 
-/-- Restricting a finitely generated projective `R[G]`-module `X` to the group algebra of a
-finite-index subgroup `C` along the canonical `RingHom.toModule` and `Module.compHom` actions
-gives a finitely generated projective `R[C]`-module on which `R` and `R[G]` act compatibly. -/
+/-- Restricting a finitely generated projective $`R[G]`-module {lean}`X` to the group algebra of a
+finite-index subgroup {lean}`C` along the canonical {name}`RingHom.toModule` and
+{name}`Module.compHom` actions gives a finitely generated projective $`R[C]`-module on which
+{lean}`R` and $`R[G]` act compatibly. -/
 theorem _root_.Subgroup.restrictSubgroup_compHom_isScalarTower_finite_projective (C : Subgroup G)
     [C.FiniteIndex] (X : Type*) [AddCommMonoid X] [Module R X] [Module R[G] X]
     [IsScalarTower R R[G] X] [Module.Finite R[G] X] [Module.Projective R[G] X] :

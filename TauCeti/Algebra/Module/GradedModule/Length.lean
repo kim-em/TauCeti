@@ -10,39 +10,46 @@ public import Mathlib.RingTheory.Length
 public import TauCeti.Algebra.Module.GradedModule.Quotient
 import TauCeti.Algebra.Polynomial.Eval.IntCast
 import TauCeti.RingTheory.Length
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lengths of graded pieces and eventual length polynomials
 
-This file records basic properties of `Module.length` on internally graded modules and of
-polynomials that eventually agree with the `ENat.toNat` lengths of graded pieces:
+This file records basic properties of {name}`Module.length` on internally graded modules and of
+polynomials that eventually agree with the {name}`ENat.toNat` lengths of graded pieces:
 
-* For a homogeneous linear map `f : M → N` of degree `r` between internally `ι`-graded modules,
-  the exact sequences `0 → K_p → M_p → N_{p+r} → C_{p+r} → 0` give
-  `ℓ(K_p) + ℓ(N_{p+r}) = ℓ(M_p) + ℓ(C_{p+r})`
-  (`TauCeti.InternalGrading.length_ker_piece_add_length_piece_add`).
-* In a short exact sequence of internally `ι`-graded `S`-modules (over any cancellative additive
-  monoid `ι`), homogeneous maps of degrees `r₁` and `r₂` induce short exact sequences on each
-  graded piece, giving `ℓ((ℳ₂)_{d + r₁}) = ℓ((ℳ₁)_d) + ℓ((ℳ₃)_{d + r₁ + r₂})`
-  (`TauCeti.GradedModule.length_piece_eq_add_of_exact`).
-* Over any ring `R` with unique additive division (`HasUniqueDiv R`), polynomials eventually
-  agreeing with `(Module.length A (ℳᵢ d)).toNat` add across degree-zero short exact sequences
-  (`TauCeti.GradedModule.eq_add_of_exact_of_eventually_eval_length`) and shift by `X + C a` under
-  degree shifts (`TauCeti.GradedModule.eq_comp_X_add_C_of_eventually_eval_length`).
+* For a homogeneous linear map $`f : M \to N` of degree $`r` between internally $`\iota`-graded
+  modules, the exact sequences $`0 \to K_p \to M_p \to N_{p+r} \to C_{p+r} \to 0` give
+  $`\mathcal{l}(K_p) + \mathcal{l}(N_{p+r}) = \mathcal{l}(M_p) + \mathcal{l}(C_{p+r})`
+  ({forward}`TauCeti.InternalGrading.length_ker_piece_add_length_piece_add`).
+* In a short exact sequence of internally $`\iota`-graded $`S`-modules (over any cancellative
+  additive monoid $`\iota`), homogeneous maps of degrees $`r_1` and $`r_2` induce short exact
+  sequences on each graded piece, giving
+  $`\mathcal{l}((\mathcal{M}_2)_{d + r_1}) = \mathcal{l}((\mathcal{M}_1)_d) + \mathcal{l}((\mathcal{M}_3)_{d + r_1 + r_2})`
+  ({forward}`TauCeti.GradedModule.length_piece_eq_add_of_exact`).
+* Over any ring $`R` with unique additive division ({name}`HasUniqueDiv` $`R`), polynomials
+  eventually agreeing with $`\operatorname{toNat}(\operatorname{length}_A(\mathcal{M}_i(d)))` add
+  across degree-zero short exact sequences
+  ({forward}`TauCeti.GradedModule.eq_add_of_exact_of_eventually_eval_length`) and shift by
+  $`X + C(a)` under degree shifts
+  ({forward}`TauCeti.GradedModule.eq_comp_X_add_C_of_eventually_eval_length`).
 
 ## Main results
 
-* `TauCeti.InternalGrading.length_ker_piece_add_length_piece_add`: the lengths of the graded
-  pieces of the kernel, source, target and cokernel of a homogeneous map satisfy
-  `ℓ(K_p) + ℓ(N_{p+r}) = ℓ(M_p) + ℓ(C_{p+r})`.
-* `TauCeti.GradedModule.length_piece_eq_add_of_exact`: additivity of piece lengths in a homogeneous
-  short exact sequence over any cancellative grading monoid.
-* `TauCeti.GradedModule.length_ker_piece_le` and `TauCeti.GradedModule.length_quotient_piece_le`:
-  length bounds on graded pieces of kernels and quotients.
-* `TauCeti.GradedModule.eq_add_of_exact_of_eventually_eval_length`: additivity of eventual length
-  polynomials in degree-zero short exact sequences.
-* `TauCeti.GradedModule.eq_comp_X_add_C_of_eventually_eval_length`: behavior of eventual length
-  polynomials under degree shifts.
+* {forward}`TauCeti.InternalGrading.length_ker_piece_add_length_piece_add`: the lengths of the
+  graded pieces of the kernel, source, target and cokernel of a homogeneous map satisfy
+  $`\mathcal{l}(K_p) + \mathcal{l}(N_{p+r}) = \mathcal{l}(M_p) + \mathcal{l}(C_{p+r})`.
+* {forward}`TauCeti.GradedModule.length_piece_eq_add_of_exact`: additivity of piece lengths in a
+  homogeneous short exact sequence over any cancellative grading monoid.
+* {forward}`TauCeti.GradedModule.length_ker_piece_le` and
+  {forward}`TauCeti.GradedModule.length_quotient_piece_le`: length bounds on graded pieces of
+  kernels and quotients.
+* {forward}`TauCeti.GradedModule.eq_add_of_exact_of_eventually_eval_length`: additivity of eventual
+  length polynomials in degree-zero short exact sequences.
+* {forward}`TauCeti.GradedModule.eq_comp_X_add_C_of_eventually_eval_length`: behavior of eventual
+  length polynomials under degree shifts.
 -/
 
 public section
@@ -55,8 +62,8 @@ variable {ι R S M N : Type*} [DecidableEq ι] [AddRightCancelMonoid ι] [Ring R
   [AddCommGroup M] [Module R M] [Module S M] [IsScalarTower R S M]
   [AddCommGroup N] [Module R N] [Module S N] [IsScalarTower R S N]
 
-/-- A homogeneous map `f` of degree `r`, with kernel `K` and cokernel `C`, gives exact sequences
-`0 → K_p → M_p → N_{p+r} → C_{p+r} → 0`, hence this identity of lengths. -/
+/-- A homogeneous map {lean}`f` of degree {lean}`r`, with kernel $`K` and cokernel $`C`, gives exact
+sequences $`0 \to K_p \to M_p \to N_{p+r} \to C_{p+r} \to 0`, hence this identity of lengths. -/
 theorem length_ker_piece_add_length_piece_add (G : InternalGrading R M ι)
     {H : InternalGrading R N ι} {f : M →ₗ[S] N} {r : ι}
     (hf : LinearMap.IsHomogeneous f G.piece H.piece r) (p : ι) :
@@ -108,9 +115,11 @@ namespace TauCeti.GradedModule
 
 section ExactLength
 
-/-- In a short exact sequence of internally `ι`-graded `S`-modules where `f` has degree `r₁` and
-`g` has degree `r₂` (over any cancellative additive monoid `ι`), the `A`-lengths of the pieces
-satisfy `ℓ((ℳ₂)_{d + r₁}) = ℓ((ℳ₁)_d) + ℓ((ℳ₃)_{d + r₁ + r₂})`. -/
+/-- In a short exact sequence of internally {lean}`ι`-graded {lean}`S`-modules where {lean}`f` has
+degree {lean}`r₁` and {lean}`g` has degree {lean}`r₂` (over any cancellative additive monoid
+{lean}`ι`), the {lean}`A`-lengths of the pieces satisfy
+$`\mathcal{l}((\mathcal{M}_2)_{d + r_1}) = \mathcal{l}((\mathcal{M}_1)_d) + \mathcal{l}((\mathcal{M}_3)_{d + r_1 + r_2})`.
+-/
 theorem length_piece_eq_add_of_exact {A S ι M₁ M₂ M₃ : Type*} [Ring A] [Semiring S] [SMul A S]
     [DecidableEq ι] [AddRightCancelMonoid ι]
     [AddCommGroup M₁] [AddCommGroup M₂] [AddCommGroup M₃]
@@ -149,8 +158,8 @@ theorem length_piece_eq_add_of_exact {A S ι M₁ M₂ M₃ : Type*} [Ring A] [S
     · rintro ⟨x, rfl⟩
       exact Subtype.ext ((hex (f x)).mpr ⟨x, rfl⟩)
 
-/-- The `A`-length of each graded piece of the kernel of a homogeneous map is at most that of the
-source piece. -/
+/-- The {lean}`A`-length of each graded piece of the kernel of a homogeneous map is at most that of
+the source piece. -/
 theorem length_ker_piece_le {A S ι M N : Type*} [Ring A] [Ring S] [SMul A S]
     [DecidableEq ι] [AddRightCancelMonoid ι]
     [AddCommGroup M] [Module A M] [Module S M] [IsScalarTower A S M]
@@ -163,8 +172,8 @@ theorem length_ker_piece_le {A S ι M N : Type*} [Ring A] [Ring S] [SMul A S]
       (G.piece d) fun x ↦ (G.mem_ker_piece hf).mp x.property)
     fun _ _ h ↦ Subtype.ext (Subtype.ext (congrArg (Subtype.val : G.piece d → M) h))
 
-/-- The `A`-length of each graded piece of a homogeneous quotient is at most that of the ambient
-piece. -/
+/-- The {lean}`A`-length of each graded piece of a homogeneous quotient is at most that of the
+ambient piece. -/
 theorem length_quotient_piece_le {A S ι M : Type*} [Ring A] [Ring S] [SMul A S]
     [DecidableEq ι] [AddCommGroup M] [Module A M] [Module S M] [IsScalarTower A S M]
     (G : InternalGrading A M ι) (U : Submodule S M) (hU : SetLike.IsHomogeneous G.piece U)
@@ -181,10 +190,11 @@ end ExactLength
 
 section EventualLength
 
-/-- **Additivity of eventual length polynomials.** In a degree-zero short exact sequence of
-internally `ℤ`-graded `S`-modules (where `S` acts compatibly with `A`) whose middle pieces have
-finite `A`-length for sufficiently large degrees, any polynomials over a ring with unique additive
-division eventually agreeing with the `ENat.toNat` piece lengths satisfy `P₂ = P₁ + P₃`. -/
+/-- *Additivity of eventual length polynomials.* In a degree-zero short exact sequence of internally
+$`\mathbb{Z}`-graded {lean}`S`-modules (where {lean}`S` acts compatibly with {lean}`A`) whose middle
+pieces have finite {lean}`A`-length for sufficiently large degrees, any polynomials over a ring with
+unique additive division eventually agreeing with the {name}`ENat.toNat` piece lengths satisfy
+$`P_2 = P_1 + P_3`. -/
 theorem eq_add_of_exact_of_eventually_eval_length {A S M₁ M₂ M₃ R : Type*} [Ring A] [Semiring S]
     [SMul A S] [AddCommGroup M₁] [AddCommGroup M₂] [AddCommGroup M₃]
     [Module A M₁] [Module A M₂] [Module A M₃]
@@ -219,10 +229,11 @@ theorem eq_add_of_exact_of_eventually_eval_length {A S M₁ M₂ M₃ R : Type*}
   rw [Polynomial.eval_add, hP₁ d hd1, hP₂ d hd2, hP₃ d hd3, hadd,
     ENat.toNat_add hfin1 hfin3, Nat.cast_add]
 
-/-- **Degree shifts of eventual length polynomials.** If `ℳ' d` has the same `A`-length as
-`ℳ (d + a)` for all sufficiently large degrees `d`, then any polynomials over a ring with unique
-additive division eventually agreeing with their `ENat.toNat` piece lengths satisfy
-`P' = P.comp (X + C a)`. -/
+/-- *Degree shifts of eventual length polynomials.* If $`\mathcal{M}' d` has the same
+{lean}`A`-length as $`\mathcal{M} (d + a)` for all sufficiently large degrees $`d`, then any
+polynomials over a ring with unique additive division eventually agreeing with their
+{name}`ENat.toNat` piece lengths satisfy {lean}`P' = P.comp (Polynomial.X + Polynomial.C (a : R))`.
+-/
 theorem eq_comp_X_add_C_of_eventually_eval_length {A M M' R : Type*} [Ring A]
     [AddCommGroup M] [AddCommGroup M'] [Module A M] [Module A M']
     (ℳ : ℤ → Submodule A M) (ℳ' : ℤ → Submodule A M') (a : ℤ)

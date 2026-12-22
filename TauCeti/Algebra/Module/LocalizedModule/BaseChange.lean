@@ -8,51 +8,60 @@ module
 public import Mathlib.RingTheory.Flat.Basic
 public import Mathlib.RingTheory.Localization.BaseChange
 import Mathlib.LinearAlgebra.TensorProduct.RightExactness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change and scalar restriction for localized modules
 
-Let `R → A` be a homomorphism of commutative semirings and `T ⊆ R` a multiplicative submonoid
-with image `Algebra.algebraMapSubmonoid A T` in `A`.
+Let $`R \to A` be a homomorphism of commutative semirings and $`T \subseteq R` a multiplicative
+submonoid with image {name}`Algebra.algebraMapSubmonoid` of $`A` and $`T` in $`A`.
 
-First, base change along `R → A` preserves module localization: if `f : M →ₗ[R] M'` localizes `M`
-at `T`, then `f.baseChange A : A ⊗[R] M →ₗ[A] A ⊗[R] M'` localizes `A ⊗[R] M` at the image of
-`T` (`IsLocalizedModule.baseChange`). Applying this to `LocalizedModule.mkLinearMap T M` identifies
-`A ⊗[R] LocalizedModule T M` with `LocalizedModule (Algebra.algebraMapSubmonoid A T) (A ⊗[R] M)`
-naturally in `M` (`LocalizedModule.baseChangeEquiv`). Consequently, surjectivity and bijectivity
-of `LocalizedModule.map T f` pass to
-`LocalizedModule.map (Algebra.algebraMapSubmonoid A T) (f.baseChange A)` without flatness
-assumptions on `A`, while injectivity passes when `A` is flat over `R`. When `A` is itself a
-localization of `R` at `T`, these properties hold for `f.baseChange A` itself if and only if they
-hold for `LocalizedModule.map T f`.
+First, base change along $`R \to A` preserves module localization: if $`f : M \to M'` (an
+$`R`-linear map) localizes $`M` at $`T`, then $`f_A : A \otimes_{R} M \to A \otimes_{R} M'` (the
+$`A`-linear base change of $`f`) localizes $`A \otimes_{R} M` at the image of $`T`
+({forward}`IsLocalizedModule.baseChange`). Applying this to {name}`LocalizedModule.mkLinearMap` for
+$`T` and $`M` identifies $`A \otimes_{R} \operatorname{LocalizedModule}(T, M)` with
+$`\operatorname{LocalizedModule}(\operatorname{algebraMapSubmonoid}(A, T), A \otimes_{R} M)`
+naturally in $`M` ({forward}`LocalizedModule.baseChangeEquiv`). Consequently, surjectivity and
+bijectivity of {name}`LocalizedModule.map` at $`T` of $`f` pass to {name}`LocalizedModule.map` at
+{name}`Algebra.algebraMapSubmonoid` $`A` $`T` of {name}`LinearMap.baseChange` $`A` of $`f` without
+flatness assumptions on $`A`, while injectivity passes when $`A` is flat over $`R`. When $`A` is
+itself a localization of $`R` at $`T`, these properties hold for {name}`LinearMap.baseChange` $`A`
+of $`f` itself if and only if they hold for {name}`LocalizedModule.map` at $`T` of $`f`.
 
-Second, for an `A`-linear map `g : P₁ →ₗ[A] P₂`, localizing at `Algebra.algebraMapSubmonoid A T`
-agrees with localizing `g.restrictScalars R` at `T`, so injectivity, surjectivity, and bijectivity
-of the two localized maps are equivalent, and the underlying localized modules are canonically
-`R`-linearly isomorphic (`LocalizedModule.restrictScalarsEquiv`, naturally via
-`LocalizedModule.restrictScalarsEquiv_map_apply`).
+Second, for an $`A`-linear map $`g : P_1 \to P_2`, localizing at {name}`Algebra.algebraMapSubmonoid`
+of $`A` and $`T` agrees with localizing {name}`LinearMap.restrictScalars` $`R` of $`g` at $`T`, so
+injectivity, surjectivity, and bijectivity of the two localized maps are equivalent, and the
+underlying localized modules are canonically $`R`-linearly isomorphic
+({forward}`LocalizedModule.restrictScalarsEquiv`, naturally via
+{forward}`LocalizedModule.restrictScalarsEquiv_map_apply`).
 
 ## Main declarations
 
-* `IsLocalizedModule.baseChange`: scalar extension of a localization map is a localization map at
-  the image submonoid.
-* `LocalizedModule.baseChangeEquiv`: the natural `A`-linear equivalence
-  `A ⊗[R] LocalizedModule T M ≃ₗ[A] LocalizedModule (Algebra.algebraMapSubmonoid A T) (A ⊗[R] M)`.
-* `LocalizedModule.map_baseChange_surjective`, `LocalizedModule.map_baseChange_bijective`,
-  `LocalizedModule.map_baseChange_injective`: preservation of surjectivity, bijectivity, and
-  (under flatness) injectivity of localized maps under base change.
-* `LocalizedModule.restrictScalarsEquiv`, `LocalizedModule.restrictScalarsEquiv_map_apply`: the
-  natural `R`-linear equivalence
-  `LocalizedModule T P ≃ₗ[R] LocalizedModule (Algebra.algebraMapSubmonoid A T) P` for an
-  `A`-module `P`, together with equivalences for injectivity, surjectivity, and bijectivity of
-  localized maps.
-* `LocalizedModule.tensorProductEquivOfEquiv`, `LocalizedModule.tensorProductEquivOfEquiv_apply`:
-  an equivalence `T⁻¹M ≃ T⁻¹N` of localized modules
-  as the corresponding equivalence `T⁻¹R ⊗[R] M ≃ T⁻¹R ⊗[R] N` of scalar extensions.
-* `IsLocalization.baseChange_injective_iff`, `IsLocalization.baseChange_surjective_iff`,
-  `IsLocalization.baseChange_bijective_iff`: when `A` is a localization of `R` at `T`,
-  injectivity, surjectivity, and bijectivity of `f.baseChange A` coincide with those of
-  `LocalizedModule.map T f`.
+* {forward}`IsLocalizedModule.baseChange`: scalar extension of a localization map is a localization
+  map at the image submonoid.
+* {forward}`LocalizedModule.baseChangeEquiv`: the natural $`A`-linear equivalence
+  $`A \otimes_{R} \operatorname{LocalizedModule}(T, M) \simeq_{A} \operatorname{LocalizedModule}(\operatorname{algebraMapSubmonoid}(A, T), A \otimes_{R} M)`.
+* {forward}`LocalizedModule.map_baseChange_surjective`,
+  {forward}`LocalizedModule.map_baseChange_bijective`,
+  {forward}`LocalizedModule.map_baseChange_injective`: preservation of surjectivity, bijectivity,
+  and (under flatness) injectivity of localized maps under base change.
+* {forward}`LocalizedModule.restrictScalarsEquiv`,
+  {forward}`LocalizedModule.restrictScalarsEquiv_map_apply`: the natural $`R`-linear equivalence
+  $`\operatorname{LocalizedModule}(T, P) \simeq_{R} \operatorname{LocalizedModule}(\operatorname{algebraMapSubmonoid}(A, T), P)`
+  for an $`A`-module $`P`, together with equivalences for injectivity, surjectivity, and bijectivity
+  of localized maps.
+* {forward}`LocalizedModule.tensorProductEquivOfEquiv`,
+  {forward}`LocalizedModule.tensorProductEquivOfEquiv_apply`: an equivalence
+  $`T^{-1}M \simeq T^{-1}N` of localized modules as the corresponding equivalence
+  $`T^{-1}R \otimes_{R} M \simeq T^{-1}R \otimes_{R} N` of scalar extensions.
+* {forward}`IsLocalization.baseChange_injective_iff`,
+  {forward}`IsLocalization.baseChange_surjective_iff`,
+  {forward}`IsLocalization.baseChange_bijective_iff`: when $`A` is a localization of $`R` at $`T`,
+  injectivity, surjectivity, and bijectivity of $`\operatorname{baseChange}(A, f)` coincide with
+  those of {name}`LocalizedModule.map` at $`T` of $`f`.
 -/
 
 public section
@@ -65,8 +74,8 @@ variable {R : Type*} [CommSemiring R] (T : Submonoid R)
   (A : Type*) [CommSemiring A] [Algebra R A]
   {M M' : Type*} [AddCommMonoid M] [Module R M] [AddCommMonoid M'] [Module R M']
 
-/-- Base change along `R → A` sends a localization map at `T` to a localization map at the image
-submonoid `Algebra.algebraMapSubmonoid A T`. -/
+/-- Base change along $`R \to A` sends a localization map at {lean}`T` to a localization map at the
+image submonoid {lean}`Algebra.algebraMapSubmonoid A T`. -/
 instance IsLocalizedModule.baseChange (f : M →ₗ[R] M') [IsLocalizedModule T f] :
     IsLocalizedModule (Algebra.algebraMapSubmonoid A T) (f.baseChange A) := by
   rw [IsLocalizedModule.restrictScalars_iff]
@@ -89,8 +98,9 @@ variable {R : Type*} [CommSemiring R] (T : Submonoid R)
   (A : Type*) [CommSemiring A] [Algebra R A]
   (M : Type*) [AddCommMonoid M] [Module R M]
 
-/-- Base change commutes with `LocalizedModule`: extending scalars of `LocalizedModule T M` along
-`R → A` is naturally isomorphic to localizing `A ⊗[R] M` at `Algebra.algebraMapSubmonoid A T`. -/
+/-- Base change commutes with {name}`LocalizedModule`: extending scalars of
+{lean}`LocalizedModule T M` along $`R \to A` is naturally isomorphic to localizing
+$`A \otimes_{R} M` at {lean}`Algebra.algebraMapSubmonoid A T`. -/
 noncomputable def baseChangeEquiv :
     A ⊗[R] LocalizedModule T M ≃ₗ[A]
       LocalizedModule (Algebra.algebraMapSubmonoid A T) (A ⊗[R] M) :=
@@ -116,7 +126,7 @@ theorem baseChangeEquiv_symm_mk_tmul (a : A) (m : M) (t : T) :
 variable {T A M}
 variable {N : Type*} [AddCommMonoid N] [Module R N]
 
-/-- Naturality of `LocalizedModule.baseChangeEquiv` with respect to `R`-linear maps. -/
+/-- Naturality of {name}`LocalizedModule.baseChangeEquiv` with respect to {lean}`R`-linear maps. -/
 theorem baseChangeEquiv_map_apply (f : M →ₗ[R] N) (x : A ⊗[R] LocalizedModule T M) :
     baseChangeEquiv T A N (((LocalizedModule.map T f).restrictScalars R).baseChange A x) =
       LocalizedModule.map (Algebra.algebraMapSubmonoid A T) (f.baseChange A)
@@ -181,8 +191,9 @@ variable {R : Type*} [CommSemiring R] (T : Submonoid R)
   (A : Type*) [CommSemiring A] [Algebra R A]
   (P : Type*) [AddCommMonoid P] [Module R P] [Module A P] [IsScalarTower R A P]
 
-/-- For an `A`-module `P`, localizing `P` as an `R`-module at `T` is canonically `R`-linearly
-isomorphic to localizing `P` as an `A`-module at `Algebra.algebraMapSubmonoid A T`. -/
+/-- For an {lean}`A`-module {lean}`P`, localizing {lean}`P` as an {lean}`R`-module at {lean}`T` is
+canonically {lean}`R`-linearly isomorphic to localizing {lean}`P` as an {lean}`A`-module at
+{lean}`Algebra.algebraMapSubmonoid A T`. -/
 noncomputable def restrictScalarsEquiv :
     LocalizedModule T P ≃ₗ[R] LocalizedModule (Algebra.algebraMapSubmonoid A T) P :=
   have := IsLocalizedModule.restrictScalars T
@@ -211,7 +222,8 @@ variable {T A P}
 variable {P₁ P₂ : Type*} [AddCommMonoid P₁] [Module R P₁] [Module A P₁] [IsScalarTower R A P₁]
   [AddCommMonoid P₂] [Module R P₂] [Module A P₂] [IsScalarTower R A P₂]
 
-/-- Naturality of `LocalizedModule.restrictScalarsEquiv` with respect to `A`-linear maps. -/
+/-- Naturality of {name}`LocalizedModule.restrictScalarsEquiv` with respect to {lean}`A`-linear
+maps. -/
 theorem restrictScalarsEquiv_map_apply (g : P₁ →ₗ[A] P₂) (x : LocalizedModule T P₁) :
     restrictScalarsEquiv T A P₂ (LocalizedModule.map T (g.restrictScalars R) x) =
       LocalizedModule.map (Algebra.algebraMapSubmonoid A T) g
@@ -219,8 +231,9 @@ theorem restrictScalarsEquiv_map_apply (g : P₁ →ₗ[A] P₂) (x : LocalizedM
   induction x using LocalizedModule.induction_on with
   | h p t => simp
 
-/-- Injectivity of `LocalizedModule.map` at `Algebra.algebraMapSubmonoid A T` is equivalent to
-injectivity of `LocalizedModule.map` at `T` after restricting scalars to `R`. -/
+/-- Injectivity of {name}`LocalizedModule.map` at {lean}`Algebra.algebraMapSubmonoid A T` is
+equivalent to injectivity of {name}`LocalizedModule.map` at {lean}`T` after restricting scalars to
+{lean}`R`. -/
 theorem map_algebraMapSubmonoid_injective_iff (g : P₁ →ₗ[A] P₂) :
     Injective (LocalizedModule.map (Algebra.algebraMapSubmonoid A T) g) ↔
       Injective (LocalizedModule.map T (g.restrictScalars R)) := by
@@ -231,8 +244,9 @@ theorem map_algebraMapSubmonoid_injective_iff (g : P₁ →ₗ[A] P₂) :
   rw [← (restrictScalarsEquiv T A P₁).toEquiv.injective_comp, LinearEquiv.coe_toEquiv, hcomm,
     ← LinearEquiv.coe_toEquiv, (restrictScalarsEquiv T A P₂).toEquiv.comp_injective]
 
-/-- Surjectivity of `LocalizedModule.map` at `Algebra.algebraMapSubmonoid A T` is equivalent to
-surjectivity of `LocalizedModule.map` at `T` after restricting scalars to `R`. -/
+/-- Surjectivity of {name}`LocalizedModule.map` at {lean}`Algebra.algebraMapSubmonoid A T` is
+equivalent to surjectivity of {name}`LocalizedModule.map` at {lean}`T` after restricting scalars to
+{lean}`R`. -/
 theorem map_algebraMapSubmonoid_surjective_iff (g : P₁ →ₗ[A] P₂) :
     Surjective (LocalizedModule.map (Algebra.algebraMapSubmonoid A T) g) ↔
       Surjective (LocalizedModule.map T (g.restrictScalars R)) := by
@@ -243,8 +257,9 @@ theorem map_algebraMapSubmonoid_surjective_iff (g : P₁ →ₗ[A] P₂) :
   rw [← (restrictScalarsEquiv T A P₁).toEquiv.surjective_comp, LinearEquiv.coe_toEquiv, hcomm,
     ← LinearEquiv.coe_toEquiv, (restrictScalarsEquiv T A P₂).toEquiv.comp_surjective]
 
-/-- Bijectivity of `LocalizedModule.map` at `Algebra.algebraMapSubmonoid A T` is equivalent to
-bijectivity of `LocalizedModule.map` at `T` after restricting scalars to `R`. -/
+/-- Bijectivity of {name}`LocalizedModule.map` at {lean}`Algebra.algebraMapSubmonoid A T` is
+equivalent to bijectivity of {name}`LocalizedModule.map` at {lean}`T` after restricting scalars to
+{lean}`R`. -/
 theorem map_algebraMapSubmonoid_bijective_iff (g : P₁ →ₗ[A] P₂) :
     Bijective (LocalizedModule.map (Algebra.algebraMapSubmonoid A T) g) ↔
       Bijective (LocalizedModule.map T (g.restrictScalars R)) := by
@@ -258,15 +273,16 @@ section TensorProduct
 variable {R : Type*} [CommSemiring R] {T : Submonoid R}
   {M N : Type*} [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
 
-/-- An equivalence of localized modules `T⁻¹M ≃ T⁻¹N`, transported along
-`LocalizedModule.equivTensorProduct` to an equivalence of the scalar extensions
-`T⁻¹R ⊗[R] M ≃ T⁻¹R ⊗[R] N`. -/
+/-- An equivalence of localized modules $`T^{-1}M \simeq T^{-1}N`, transported along
+{name}`LocalizedModule.equivTensorProduct` to an equivalence of the scalar extensions
+$`T^{-1}R \otimes_{R} M \simeq T^{-1}R \otimes_{R} N`. -/
 noncomputable def tensorProductEquivOfEquiv
     (e : LocalizedModule T M ≃ₗ[Localization T] LocalizedModule T N) :
     Localization T ⊗[R] M ≃ₗ[Localization T] Localization T ⊗[R] N :=
   (equivTensorProduct T M).symm ≪≫ₗ e ≪≫ₗ equivTensorProduct T N
 
-/-- `tensorProductEquivOfEquiv e` is `e` conjugated by `LocalizedModule.equivTensorProduct`. -/
+/-- {lean}`tensorProductEquivOfEquiv e` is {lean}`e` conjugated by
+{name}`LocalizedModule.equivTensorProduct`. -/
 @[simp]
 theorem tensorProductEquivOfEquiv_apply
     (e : LocalizedModule T M ≃ₗ[Localization T] LocalizedModule T N)
@@ -275,8 +291,8 @@ theorem tensorProductEquivOfEquiv_apply
       equivTensorProduct T N (e ((equivTensorProduct T M).symm x)) := by
   simp [tensorProductEquivOfEquiv]
 
-/-- The inverse of `tensorProductEquivOfEquiv e` is `e.symm` conjugated by
-`LocalizedModule.equivTensorProduct`. -/
+/-- The inverse of {lean}`tensorProductEquivOfEquiv e` is {lean}`e.symm` conjugated by
+{name}`LocalizedModule.equivTensorProduct`. -/
 @[simp]
 theorem tensorProductEquivOfEquiv_symm_apply
     (e : LocalizedModule T M ≃ₗ[Localization T] LocalizedModule T N)
@@ -285,7 +301,8 @@ theorem tensorProductEquivOfEquiv_symm_apply
       equivTensorProduct T M (e.symm ((equivTensorProduct T N).symm x)) := by
   simp [tensorProductEquivOfEquiv]
 
-/-- On a pure tensor `1 ⊗ₜ m`, `tensorProductEquivOfEquiv e` applies `e` to `m / 1`. -/
+/-- On a pure tensor {lean}`(1 : Localization T) ⊗ₜ[R] m`, {lean}`tensorProductEquivOfEquiv e`
+applies {lean}`e` to $`m / 1`. -/
 theorem tensorProductEquivOfEquiv_one_tmul
     (e : LocalizedModule T M ≃ₗ[Localization T] LocalizedModule T N) (m : M) :
     tensorProductEquivOfEquiv e (1 ⊗ₜ m) =
@@ -302,8 +319,9 @@ variable {R : Type*} [CommSemiring R] (T : Submonoid R)
   (A : Type*) [CommSemiring A] [Algebra R A] [IsLocalization T A]
   {M N : Type*} [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
 
-/-- Extending an `R`-linear map along a localization `R → A` at `T` equals `IsLocalizedModule.map`
-along the scalar-unit maps `TensorProduct.mk R A _ 1`. -/
+/-- Extending an {lean}`R`-linear map along a localization $`R \to A` at {lean}`T` equals
+{name}`IsLocalizedModule.map` along the scalar-unit maps {name}`TensorProduct.mk` $`R` $`A` $`\_`
+$`1`. -/
 theorem restrictScalars_baseChange_eq_map (f : M →ₗ[R] N) :
     (f.baseChange A).restrictScalars R =
       IsLocalizedModule.map T (TensorProduct.mk R A M 1) (TensorProduct.mk R A N 1) f := by
@@ -313,22 +331,22 @@ theorem restrictScalars_baseChange_eq_map (f : M →ₗ[R] N) :
   ext m
   rfl
 
-/-- Base change of `f` along a localization of `R` at `T` is injective if and only if
-`LocalizedModule.map T f` is injective. -/
+/-- Base change of {lean}`f` along a localization of {lean}`R` at {lean}`T` is injective if and only
+if {lean}`LocalizedModule.map T f` is injective. -/
 theorem baseChange_injective_iff (f : M →ₗ[R] N) :
     Injective (f.baseChange A) ↔ Injective (LocalizedModule.map T f) := by
   rw [← LinearMap.coe_restrictScalars R, restrictScalars_baseChange_eq_map T A f,
     IsLocalizedModule.map_injective_iff_localizedModuleMap_injective]
 
-/-- Base change of `f` along a localization of `R` at `T` is surjective if and only if
-`LocalizedModule.map T f` is surjective. -/
+/-- Base change of {lean}`f` along a localization of {lean}`R` at {lean}`T` is surjective if and
+only if {lean}`LocalizedModule.map T f` is surjective. -/
 theorem baseChange_surjective_iff (f : M →ₗ[R] N) :
     Surjective (f.baseChange A) ↔ Surjective (LocalizedModule.map T f) := by
   rw [← LinearMap.coe_restrictScalars R, restrictScalars_baseChange_eq_map T A f,
     IsLocalizedModule.map_surjective_iff_localizedModuleMap_surjective]
 
-/-- Base change of `f` along a localization of `R` at `T` is bijective if and only if
-`LocalizedModule.map T f` is bijective. -/
+/-- Base change of {lean}`f` along a localization of {lean}`R` at {lean}`T` is bijective if and only
+if {lean}`LocalizedModule.map T f` is bijective. -/
 theorem baseChange_bijective_iff (f : M →ₗ[R] N) :
     Bijective (f.baseChange A) ↔ Bijective (LocalizedModule.map T f) := by
   rw [← LinearMap.coe_restrictScalars R, restrictScalars_baseChange_eq_map T A f,

@@ -8,21 +8,23 @@ module
 public import TauCeti.Algebra.Module.Injective.Copresentation.Basic
 public import TauCeti.Algebra.Module.Injective.Envelope.FiniteDimensional
 
+set_option doc.verso true
+
 /-!
 # Finite-dimensional minimal injective copresentations
 
 Every finite-dimensional module over a finite-dimensional algebra admits a minimal injective
-copresentation `0 → M → Q₀ → Q₁` with finite-dimensional injective terms. The first term is an
-injective envelope of `M`, and the second is an injective envelope of its cokernel. Together with
-uniqueness of minimal copresentations, this provides the first two terms of a minimal injective
-resolution, as needed for the inverse Auslander–Reiten construction `Tr D`.
+copresentation $`0 \to M \to Q_0 \to Q_1` with finite-dimensional injective terms. The first term is
+an injective envelope of $`M`, and the second is an injective envelope of its cokernel. Together
+with uniqueness of minimal copresentations, this provides the first two terms of a minimal injective
+resolution, as needed for the inverse Auslander–Reiten construction $`\operatorname{Tr} D`.
 
 Both injective terms can be taken in the universe of the field and algebra, independently of
-the universe of `M`. No algebraic closedness or self-injectivity assumption is required.
+the universe of $`M`. No algebraic closedness or self-injectivity assumption is required.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Sections I.5 and IV.1.
 -/
 

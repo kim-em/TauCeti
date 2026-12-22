@@ -13,56 +13,63 @@ public import TauCeti.Algebra.Module.GradedModule.Shift
 public import TauCeti.LinearAlgebra.Graded.LinearMap
 public import TauCeti.LinearAlgebra.TensorProduct.Decomposition
 import TauCeti.Algebra.Module.GradedModule.HomogeneousGenerators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of internally graded modules
 
-The tensor product of internally `ι`-graded modules is graded by total degree whenever `ι` has
-addition (`[DecidableEq ι] [Add ι]`). Its degree-`n` piece is the sum of the images of
+The tensor product of internally $`\iota`-graded modules is graded by total degree whenever $`\iota`
+has decidable equality and addition ({name}`DecidableEq` and {name}`Add`).
+Its degree-$`n` piece is the sum of the images of
 
-`G.piece p ⊗ H.piece q`
+$`\operatorname{piece}_G(p) \otimes \operatorname{piece}_H(q)`
 
-over all pairs `(p, q)` with `p + q = n` (which, when `ι` is an additive commutative group such as
-`ℤ`, simplifies to the sum over `p` of `G.piece p ⊗ H.piece (n - p)`). These pieces form an
-internal direct sum: first use `DirectSum.IsInternal.tensorProduct` for the bidegree decomposition,
+over all pairs $`(p, q)` with $`p + q = n` (which, when $`\iota` is an additive commutative group
+such as $`\mathbb{Z}`, simplifies to the sum over $`p` of
+$`\operatorname{piece}_G(p) \otimes \operatorname{piece}_H(n - p)`). These pieces form an internal
+direct sum: first use {name}`DirectSum.IsInternal.tensorProduct` for the bidegree decomposition,
 then collect bidegrees with the same sum.
 
 The resulting grading has the expected API on pure tensors. In particular, a tensor of elements
-of degrees `p` and `q` has degree `p + q`, and tensoring homogeneous linear maps adds their
+of degrees $`p` and $`q` has degree $`p + q`, and tensoring homogeneous linear maps adds their
 degrees. This grading is used by tensor products of differential graded objects and graded algebras.
 
 ## Main definitions
 
-* `TauCeti.InternalGrading.tensorProduct`: the internal total-degree grading.
+* {forward}`TauCeti.InternalGrading.tensorProduct`: the internal total-degree grading.
 
 ## Main results
 
-* `TauCeti.InternalGrading.tmul_mem_tensorProduct` and
-  `TauCeti.InternalGrading.tmul_mem_tensorProduct_ofDecomposition`: degrees add on pure tensors.
-* `TauCeti.InternalGrading.tensorProduct_piece_le_of_add_eq`: a submodule containing every
-  homogeneous pure tensor `x ⊗ₜ y` with `p + q = n` contains the degree-`n` piece.
-* `TauCeti.InternalGrading.tensorProduct_piece_eq_iSup` and
-  `TauCeti.InternalGrading.tensorProduct_piece_le`: for an additive commutative group `ι`, the
-  degree-`n` piece is the sum over `G.piece p ⊗ H.piece (n - p)`.
-* `TauCeti.InternalGrading.shift_tensorProduct_piece`: shifting the first factor shifts the total
-  grading.
-* `TauCeti.InternalGrading.span_range_tmul_piece_eq_top`: pure tensors of homogeneous elements
-  span the tensor product.
-* `TauCeti.InternalGrading.piTensorProduct_ext`: linear maps from a finite tensor product agree
-  when they agree on pure tensors of homogeneous elements.
-* `LinearMap.IsHomogeneous.tensorProduct`: tensoring homogeneous maps adds their degrees.
-* `TauCeti.InternalGrading.isHomogeneous_assoc`,
-  `TauCeti.InternalGrading.isHomogeneous_assoc_symm`, and
-  `TauCeti.InternalGrading.isHomogeneous_tensorTensorTensorComm`: reassociating and interchanging
-  tensor factors preserve total degree.
-* `TauCeti.InternalGrading.koszulTwist_tensorProduct`: the Koszul twist of the total grading is
-  the tensor product of the Koszul twists of the factors.
-* `TauCeti.parityGrading_tensorProduct_one_eq_bot` and
-  `TauCeti.parityGrading_baseChange_one_eq_bot`: tensor products and base change preserve even
-  support.
+* {forward}`TauCeti.InternalGrading.tmul_mem_tensorProduct` and
+  {forward}`TauCeti.InternalGrading.tmul_mem_tensorProduct_ofDecomposition`: degrees add on pure
+  tensors.
+* {forward}`TauCeti.InternalGrading.tensorProduct_piece_le_of_add_eq`: a submodule containing every
+  homogeneous pure tensor $`x \otimes y` with $`p + q = n` contains the degree-$`n` piece.
+* {forward}`TauCeti.InternalGrading.tensorProduct_piece_eq_iSup` and
+  {forward}`TauCeti.InternalGrading.tensorProduct_piece_le`: for an additive commutative group
+  $`\iota`, the degree-$`n` piece is the sum over
+  $`\operatorname{piece}_G(p) \otimes \operatorname{piece}_H(n - p)`.
+* {forward}`TauCeti.InternalGrading.shift_tensorProduct_piece`: shifting the first factor shifts the
+  total grading.
+* {forward}`TauCeti.InternalGrading.span_range_tmul_piece_eq_top`: pure tensors of homogeneous
+  elements span the tensor product.
+* {forward}`TauCeti.InternalGrading.piTensorProduct_ext`: linear maps from a finite tensor product
+  agree when they agree on pure tensors of homogeneous elements.
+* {forward}`LinearMap.IsHomogeneous.tensorProduct`: tensoring homogeneous maps adds their degrees.
+* {forward}`TauCeti.InternalGrading.isHomogeneous_assoc`,
+  {forward}`TauCeti.InternalGrading.isHomogeneous_assoc_symm`, and
+  {forward}`TauCeti.InternalGrading.isHomogeneous_tensorTensorTensorComm`: reassociating and
+  interchanging tensor factors preserve total degree.
+* {forward}`TauCeti.InternalGrading.koszulTwist_tensorProduct`: the Koszul twist of the total
+  grading is the tensor product of the Koszul twists of the factors.
+* {forward}`TauCeti.parityGrading_tensorProduct_one_eq_bot` and
+  {forward}`TauCeti.parityGrading_baseChange_one_eq_bot`: tensor products and base change preserve
+  even support.
 
-The construction reuses `DirectSum.IsInternal.tensorProduct` for the bidegree decomposition
-and `DirectSum.IsInternal.iSup_fiber` to collect equal total degrees.
+The construction reuses {name}`DirectSum.IsInternal.tensorProduct` for the bidegree decomposition
+and {name}`DirectSum.IsInternal.iSup_fiber` to collect equal total degrees.
 -/
 
 public section
@@ -104,7 +111,7 @@ variable {R : Type u} [CommSemiring R]
 variable {M : Type v} {N : Type w}
 variable [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
 
-/-- The bidegree-`(p, q)` submodule in a tensor product of internally graded modules. -/
+/-- The bidegree-$`(p, q)` submodule in a tensor product of internally graded modules. -/
 private def tensorProductBidegreePiece {ι : Type*} [DecidableEq ι]
     (G : InternalGrading R M ι) (H : InternalGrading R N ι)
     (d : ι × ι) : Submodule R (M ⊗[R] N) :=
@@ -150,8 +157,8 @@ noncomputable def tensorProduct {ι : Type*} [DecidableEq ι] [Add ι]
     (DirectSum.IsInternal.tensorProduct G.piece H.piece G.isInternal H.isInternal).iSup_fiber
       fun d ↦ d.1 + d.2
 
-/-- A pure tensor of elements of degrees `p` and `q` is homogeneous of degree `p + q` in the
-tensor-product grading. -/
+/-- A pure tensor of elements of degrees {lean}`p` and {lean}`q` is homogeneous of degree $`p + q`
+in the tensor-product grading. -/
 theorem tmul_mem_tensorProduct {ι : Type*} [DecidableEq ι] [Add ι]
     (G : InternalGrading R M ι) (H : InternalGrading R N ι)
     {p q : ι} {x : M} {y : N} (hx : x ∈ G.piece p) (hy : y ∈ H.piece q) :
@@ -160,16 +167,16 @@ theorem tmul_mem_tensorProduct {ι : Type*} [DecidableEq ι] [Add ι]
     simpa only [tensorProductBidegreePiece, TensorProduct.mk_apply] using
       Submodule.apply_mem_map₂ (TensorProduct.mk R M N) hx hy
 
-/-- For gradings given by decompositions `ℳ` and `𝒩`, a pure tensor of elements of `ℳ p` and
-`𝒩 q` is homogeneous of degree `p + q` in the tensor-product grading. -/
+/-- For gradings given by decompositions {lean}`ℳ` and {lean}`𝒩`, a pure tensor of elements of
+{lean}`ℳ p` and {lean}`𝒩 q` is homogeneous of degree $`p + q` in the tensor-product grading. -/
 theorem tmul_mem_tensorProduct_ofDecomposition {ι : Type*} [DecidableEq ι] [Add ι]
     (ℳ : ι → Submodule R M) (𝒩 : ι → Submodule R N) [DirectSum.Decomposition ℳ]
     [DirectSum.Decomposition 𝒩] {p q : ι} {x : M} {y : N} (hx : x ∈ ℳ p) (hy : y ∈ 𝒩 q) :
     x ⊗ₜ[R] y ∈ ((ofDecomposition ℳ).tensorProduct (ofDecomposition 𝒩)).piece (p + q) :=
   tmul_mem_tensorProduct _ _ (by rwa [ofDecomposition_piece]) (by rwa [ofDecomposition_piece])
 
-/-- A submodule containing every pure tensor of homogeneous elements whose degrees sum to `n`
-contains the whole degree-`n` piece of the tensor-product grading. -/
+/-- A submodule containing every pure tensor of homogeneous elements whose degrees sum to {lean}`n`
+contains the whole degree-{lean}`n` piece of the tensor-product grading. -/
 theorem tensorProduct_piece_le_of_add_eq {ι : Type*} [DecidableEq ι] [Add ι]
     (G : InternalGrading R M ι) (H : InternalGrading R N ι) {n : ι}
     {C : Submodule R (M ⊗[R] N)}
@@ -177,16 +184,16 @@ theorem tensorProduct_piece_le_of_add_eq {ι : Type*} [DecidableEq ι] [Add ι]
     (G.tensorProduct H).piece n ≤ C :=
   iSup_le fun d ↦ iSup_le fun hd ↦ Submodule.map₂_le.2 fun x hx y hy ↦ h d.1 d.2 hd x hx y hy
 
-/-- The degree-`n` piece of the tensor-product grading is the sum of the tensor-product images
-whose first degree is `p` and whose second degree is `n - p`. -/
+/-- The degree-{lean}`n` piece of the tensor-product grading is the sum of the tensor-product images
+whose first degree is $`p` and whose second degree is $`n - p`. -/
 theorem tensorProduct_piece_eq_iSup {ι : Type*} [DecidableEq ι] [AddCommGroup ι]
     (G : InternalGrading R M ι) (H : InternalGrading R N ι) (n : ι) :
     (G.tensorProduct H).piece n =
       ⨆ p : ι, Submodule.map₂ (TensorProduct.mk R M N) (G.piece p) (H.piece (n - p)) :=
   tensorProductPiece_eq_iSup G H n
 
-/-- A submodule containing every pure tensor of homogeneous elements of total degree `n` contains
-the whole degree-`n` piece of the tensor-product grading. -/
+/-- A submodule containing every pure tensor of homogeneous elements of total degree {lean}`n`
+contains the whole degree-{lean}`n` piece of the tensor-product grading. -/
 theorem tensorProduct_piece_le {ι : Type*} [DecidableEq ι] [AddCommGroup ι]
     (G : InternalGrading R M ι) (H : InternalGrading R N ι) {n : ι}
     {C : Submodule R (M ⊗[R] N)}
@@ -228,8 +235,8 @@ theorem shift_tensorProduct_shift_piece {ι : Type*} [DecidableEq ι] [AddCommGr
       rwa [InternalGrading.shift_piece, hdeg]
     simpa using (G.shift c).tmul_mem_tensorProduct (H.shift d) hx' hy'
 
-/-- Shifting the grading of the first factor by `c` shifts the total grading of the tensor product
-by `c`. -/
+/-- Shifting the grading of the first factor by {lean}`c` shifts the total grading of the tensor
+product by {lean}`c`. -/
 theorem shift_tensorProduct_piece {ι : Type*} [DecidableEq ι] [AddCommGroup ι]
     (G : InternalGrading R M ι) (H : InternalGrading R N ι) (c : ι) :
     ((G.shift c).tensorProduct H).piece = ((G.tensorProduct H).shift c).piece := by
@@ -279,7 +286,9 @@ theorem isHomogeneous_assoc {ι : Type*} [DecidableEq ι] [AddMonoid ι]
       0 := by
   exact (isHomogeneous_assoc_symm G H K).linearEquiv_symm
 
-/-- The fourfold tensor-product interchange `tensorTensorTensorComm` preserves total degree. -/
+/-- The fourfold tensor-product interchange
+{name (full := TensorProduct.tensorTensorTensorComm)}`tensorTensorTensorComm` preserves total
+degree. -/
 theorem isHomogeneous_tensorTensorTensorComm {M' : Type v'} {N' : Type w'}
     [AddCommMonoid M'] [Module R M'] [AddCommMonoid N'] [Module R N']
     (G : InternalGrading R M ℤ) (G' : InternalGrading R M' ℤ)
@@ -372,7 +381,8 @@ end LinearMap.IsHomogeneous
 
 namespace TauCeti
 
-/-- The tensor product of two even-supported internally `ℤ`-graded modules is even-supported. -/
+/-- The tensor product of two even-supported internally $`\mathbb{Z}`-graded modules is
+even-supported. -/
 theorem parityGrading_tensorProduct_one_eq_bot {R : Type u} {M : Type v} {N : Type w}
     [CommSemiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
     {G : InternalGrading R M ℤ} {H : InternalGrading R N ℤ}

@@ -9,45 +9,54 @@ public import Mathlib.Algebra.Module.ZLattice.Basic
 public import Mathlib.Analysis.Complex.Basic
 import Mathlib.GroupTheory.Archimedean
 import TauCeti.Topology.Algebra.Order.Archimedean
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real periods of lattices in the complex plane
 
-The real periods of a lattice `Λ ⊆ ℂ` are the real numbers in `Λ`. When `Λ` is discrete and has a
-nonzero real element, they form the multiples of the **least positive real period**
-`Λ.leastPositiveRealPeriod`, the infimum of the positive real elements of `Λ`
-(`Submodule.ofReal_mem_iff_exists_intCast_mul`). This holds for every lattice stable under complex
-conjugation: for `z ∈ Λ` the real number `z + conj z = 2 Re z` lies in `Λ`
-(`Submodule.ofReal_two_mul_re_mem`), and it cannot vanish for all `z` since `Λ` spans `ℂ` over `ℝ`.
-Such a lattice has one of exactly two shapes (`Submodule.exists_eq_span_rectangular_or_rhombic`):
-with `x` its least positive real period and some `y > 0`, it is either **rectangular**,
-`Λ = ℤ x ⊕ ℤ y i`, or **rhombic**, `Λ = ℤ x ⊕ ℤ (x / 2 + y i)`.
+The real periods of a lattice $`\Lambda \subseteq \mathbb{C}` are the real numbers in $`\Lambda`.
+When $`\Lambda` is discrete and has a nonzero real element, they form the multiples of the *least
+positive real period* {forward_lean (ns := Submodule)}`(Λ : Submodule ℤ ℂ).leastPositiveRealPeriod`,
+the infimum of the positive real elements of $`\Lambda`
+({forward}`Submodule.ofReal_mem_iff_exists_intCast_mul`). This holds for every lattice stable under
+complex conjugation: for $`z \in \Lambda` the real number
+$`z + \operatorname{conj}(z) = 2 \operatorname{Re}(z)` lies in $`\Lambda`
+({forward}`Submodule.ofReal_two_mul_re_mem`), and it cannot vanish for all $`z` since $`\Lambda`
+spans $`\mathbb{C}` over $`\mathbb{R}`. Such a lattice has one of exactly two shapes
+({forward}`Submodule.exists_eq_span_rectangular_or_rhombic`): with $`x` its least positive real
+period and some $`y > 0`, it is either *rectangular*,
+$`\Lambda = \mathbb{Z} x \oplus \mathbb{Z} y i`, or *rhombic*,
+$`\Lambda = \mathbb{Z} x \oplus \mathbb{Z} (x / 2 + y i)`.
 
-These are the shapes of the period lattice of an elliptic curve over `ℝ`, which is stable under
-complex conjugation.
+These are the shapes of the period lattice of an elliptic curve over $`\mathbb{R}`, which is stable
+under complex conjugation.
 
 ## Main definitions
 
-* `Submodule.leastPositiveRealPeriod`: the least positive real element of a lattice in `ℂ`.
+* {forward}`Submodule.leastPositiveRealPeriod`: the least positive real element of a lattice in
+  $`\mathbb{C}`.
 
 ## Main results
 
-* `Submodule.isLeast_leastPositiveRealPeriod`, `Submodule.ofReal_mem_iff_exists_intCast_mul`: for a
-  discrete `Λ` with a nonzero real element, the least positive real period is attained and the real
-  elements of `Λ` are its integer multiples.
-* `Submodule.ofReal_notMem_of_lt_leastPositiveRealPeriod`: no real number strictly between `0`
-  and the least positive real period lies in `Λ`.
-* `Submodule.exists_ofReal_mem_ne_zero_of_conj_mem`: a subgroup of `ℂ` that is stable under complex
-  conjugation and spans `ℂ` over `ℝ` has a nonzero real element;
-  `Submodule.leastPositiveRealPeriod_pos_of_conj_mem` and
-  `Submodule.ofReal_leastPositiveRealPeriod_mem_of_conj_mem`: if it is discrete, its least positive
-  real period is a positive element.
-* `Submodule.exists_eq_span_rectangular_or_rhombic`: a full lattice stable under complex conjugation
-  is rectangular or rhombic.
+* {forward}`Submodule.isLeast_leastPositiveRealPeriod`,
+  {forward}`Submodule.ofReal_mem_iff_exists_intCast_mul`: for a discrete $`\Lambda` with a nonzero
+  real element, the least positive real period is attained and the real elements of $`\Lambda` are
+  its integer multiples.
+* {forward}`Submodule.ofReal_notMem_of_lt_leastPositiveRealPeriod`: no real number strictly between
+  $`0` and the least positive real period lies in $`\Lambda`.
+* {forward}`Submodule.exists_ofReal_mem_ne_zero_of_conj_mem`: a subgroup of $`\mathbb{C}` that is
+  stable under complex conjugation and spans $`\mathbb{C}` over $`\mathbb{R}` has a nonzero real
+  element; {forward}`Submodule.leastPositiveRealPeriod_pos_of_conj_mem` and
+  {forward}`Submodule.ofReal_leastPositiveRealPeriod_mem_of_conj_mem`: if it is discrete, its least
+  positive real period is a positive element.
+* {forward}`Submodule.exists_eq_span_rectangular_or_rhombic`: a full lattice stable under complex
+  conjugation is rectangular or rhombic.
 
 ## References
 
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, Graduate Texts in
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, Graduate Texts in
   Mathematics 151, Springer, 1994, §V.2.
 -/
 
@@ -62,33 +71,34 @@ namespace Submodule
 
 variable (Λ : Submodule ℤ ℂ)
 
-/-- The **least positive real period** of a subgroup `Λ` of `ℂ`: the infimum of the positive real
-numbers in `Λ`. It is attained, and the real elements of `Λ` are its integer multiples, when `Λ` is
-discrete with a nonzero real element (`Submodule.isLeast_leastPositiveRealPeriod`,
-`Submodule.ofReal_mem_iff_exists_intCast_mul`); otherwise it is the junk value `0` or need not be
-attained. -/
+/-- The *least positive real period* of a subgroup {lean}`Λ` of $`\mathbb{C}`: the infimum of the
+positive real numbers in {lean}`Λ`. It is attained, and the real elements of {lean}`Λ` are its
+integer multiples, when {lean}`Λ` is discrete with a nonzero real element
+({forward}`Submodule.isLeast_leastPositiveRealPeriod`,
+{forward}`Submodule.ofReal_mem_iff_exists_intCast_mul`); otherwise it is the junk value $`0` or need
+not be attained. -/
 def leastPositiveRealPeriod : ℝ :=
   sInf {x : ℝ | 0 < x ∧ (x : ℂ) ∈ Λ}
 
-/-- The least positive real period is the infimum of the positive real elements of `Λ`. -/
+/-- The least positive real period is the infimum of the positive real elements of {lean}`Λ`. -/
 theorem leastPositiveRealPeriod_def :
     Λ.leastPositiveRealPeriod = sInf {x : ℝ | 0 < x ∧ (x : ℂ) ∈ Λ} := (rfl)
 
-/-- The real periods of `Λ`, as an additive subgroup of `ℝ`. -/
+/-- The real periods of {lean}`Λ`, as an additive subgroup of $`\mathbb{R}`. -/
 private def realPeriods : AddSubgroup ℝ := Λ.toAddSubgroup.comap ofRealHom.toAddMonoidHom
 
 variable {Λ}
 
 @[simp] private lemma mem_realPeriods {x : ℝ} : x ∈ realPeriods Λ ↔ (x : ℂ) ∈ Λ := Iff.rfl
 
-/-- The positive real periods of `Λ`, as a subset of the subgroup of real periods. -/
+/-- The positive real periods of {lean}`Λ`, as a subset of the subgroup of real periods. -/
 private lemma setOf_mem_realPeriods_and_pos :
     {x : ℝ | x ∈ realPeriods Λ ∧ 0 < x} = {x : ℝ | 0 < x ∧ (x : ℂ) ∈ Λ} := by
   ext
   simp [and_comm]
 
 /-- The least positive real period is the least positive element of the subgroup of real periods
-when `Λ` is discrete with a nonzero real element. -/
+when {lean}`Λ` is discrete with a nonzero real element. -/
 private theorem isLeast_realPeriods [DiscreteTopology Λ] (h : ∃ x : ℝ, x ≠ 0 ∧ (x : ℂ) ∈ Λ) :
     IsLeast {x : ℝ | x ∈ realPeriods Λ ∧ 0 < x} Λ.leastPositiveRealPeriod := by
   -- The real periods form a discrete subgroup of `ℝ`, which embeds continuously and injectively
@@ -110,43 +120,47 @@ theorem leastPositiveRealPeriod_le {x : ℝ} (hx : 0 < x) (hxΛ : (x : ℂ) ∈ 
     Λ.leastPositiveRealPeriod ≤ x :=
   csInf_le ⟨0, fun _ hy ↦ hy.1.le⟩ ⟨hx, hxΛ⟩
 
-/-- A real number strictly between `0` and the least positive real period does not lie in `Λ`. -/
+/-- A real number strictly between $`0` and the least positive real period does not lie in
+{lean}`Λ`. -/
 theorem ofReal_notMem_of_lt_leastPositiveRealPeriod {x : ℝ} (hx : 0 < x)
     (hxΛ : x < Λ.leastPositiveRealPeriod) : (x : ℂ) ∉ Λ :=
   fun h ↦ (leastPositiveRealPeriod_le hx h).not_gt hxΛ
 
-/-- A lower bound for the positive real elements of `Λ`, when there is one, is at most the least
-positive real period. -/
+/-- A lower bound for the positive real elements of {lean}`Λ`, when there is one, is at most the
+least positive real period. -/
 theorem le_leastPositiveRealPeriod {a : ℝ} (h : ∃ x : ℝ, 0 < x ∧ (x : ℂ) ∈ Λ)
     (ha : ∀ x : ℝ, 0 < x → (x : ℂ) ∈ Λ → a ≤ x) : a ≤ Λ.leastPositiveRealPeriod :=
   le_csInf h fun x hx ↦ ha x hx.1 hx.2
 
 /-- The trivial subgroup has no positive real element, so its least positive real period is the
-junk value `0`. -/
+junk value $`0`. -/
 @[simp] theorem leastPositiveRealPeriod_bot : (⊥ : Submodule ℤ ℂ).leastPositiveRealPeriod = 0 := by
   rw [leastPositiveRealPeriod_def, ← Real.sInf_empty]
   congr 1
   ext x
   simpa using fun hx ↦ hx.ne'
 
-/-- **The least positive real period is attained**: for a discrete `Λ` with a nonzero real element,
-it is the least positive real element of `Λ`. -/
+/-- *The least positive real period is attained*: for a discrete {lean}`Λ` with a nonzero real
+element, it is the least positive real element of {lean}`Λ`. -/
 theorem isLeast_leastPositiveRealPeriod [DiscreteTopology Λ] (h : ∃ x : ℝ, x ≠ 0 ∧ (x : ℂ) ∈ Λ) :
     IsLeast {x : ℝ | 0 < x ∧ (x : ℂ) ∈ Λ} Λ.leastPositiveRealPeriod :=
   setOf_mem_realPeriods_and_pos ▸ isLeast_realPeriods h
 
-/-- The least positive real period of a discrete `Λ` with a nonzero real element is positive. -/
+/-- The least positive real period of a discrete {lean}`Λ` with a nonzero real element is positive.
+-/
 theorem leastPositiveRealPeriod_pos [DiscreteTopology Λ] (h : ∃ x : ℝ, x ≠ 0 ∧ (x : ℂ) ∈ Λ) :
     0 < Λ.leastPositiveRealPeriod :=
   (isLeast_leastPositiveRealPeriod h).1.1
 
-/-- The least positive real period of a discrete `Λ` with a nonzero real element lies in `Λ`. -/
+/-- The least positive real period of a discrete {lean}`Λ` with a nonzero real element lies in
+{lean}`Λ`. -/
 theorem ofReal_leastPositiveRealPeriod_mem [DiscreteTopology Λ]
     (h : ∃ x : ℝ, x ≠ 0 ∧ (x : ℂ) ∈ Λ) : (Λ.leastPositiveRealPeriod : ℂ) ∈ Λ :=
   (isLeast_leastPositiveRealPeriod h).1.2
 
-/-- **The real periods are the multiples of the least positive one**: for a discrete `Λ` with a
-nonzero real element, `Λ ∩ ℝ = ℤ · Λ.leastPositiveRealPeriod`. -/
+/-- *The real periods are the multiples of the least positive one*: for a discrete {lean}`Λ` with a
+nonzero real element, $`\Lambda \cap \mathbb{R} = \mathbb{Z} \cdot`
+{lean}`Λ.leastPositiveRealPeriod`. -/
 theorem ofReal_mem_iff_exists_intCast_mul [DiscreteTopology Λ]
     (h : ∃ x : ℝ, x ≠ 0 ∧ (x : ℂ) ∈ Λ) {x : ℝ} :
     (x : ℂ) ∈ Λ ↔ ∃ n : ℤ, n * Λ.leastPositiveRealPeriod = x := by
@@ -155,15 +169,15 @@ theorem ofReal_mem_iff_exists_intCast_mul [DiscreteTopology Λ]
     AddSubgroup.mem_zmultiples_iff]
   simp_rw [zsmul_eq_mul]
 
-/-- If `Λ` is stable under complex conjugation, then it contains `2 Re z = z + conj z` for every
-`z ∈ Λ`. -/
+/-- If {lean}`Λ` is stable under complex conjugation, then it contains
+$`2 \operatorname{Re}(z) = z + \operatorname{conj}(z)` for every $`z \in \Lambda`. -/
 theorem ofReal_two_mul_re_mem (hΛ : ∀ z ∈ Λ, conj z ∈ Λ) {z : ℂ} (hz : z ∈ Λ) :
     ((2 * z.re : ℝ) : ℂ) ∈ Λ := by
   rw [← add_conj]
   exact add_mem hz (hΛ z hz)
 
-/-- **A conjugation-stable subgroup spanning `ℂ` over `ℝ` has a nonzero real element**; this
-applies to every full lattice stable under complex conjugation. -/
+/-- *A conjugation-stable subgroup spanning $`\mathbb{C}` over $`\mathbb{R}` has a nonzero real
+element*; this applies to every full lattice stable under complex conjugation. -/
 theorem exists_ofReal_mem_ne_zero_of_conj_mem (hspan : span ℝ (Λ : Set ℂ) = ⊤)
     (hΛ : ∀ z ∈ Λ, conj z ∈ Λ) :
     ∃ x : ℝ, x ≠ 0 ∧ (x : ℂ) ∈ Λ := by
@@ -174,14 +188,14 @@ theorem exists_ofReal_mem_ne_zero_of_conj_mem (hspan : span ℝ (Λ : Set ℂ) =
     exact h _ (by simpa using hz0) (ofReal_two_mul_re_mem hΛ hz)
   simpa using LinearMap.congr_fun hre 1
 
-/-- The least positive real period of a discrete conjugation-stable subgroup spanning `ℂ` over `ℝ`
-is positive. -/
+/-- The least positive real period of a discrete conjugation-stable subgroup spanning $`\mathbb{C}`
+over $`\mathbb{R}` is positive. -/
 theorem leastPositiveRealPeriod_pos_of_conj_mem [DiscreteTopology Λ]
     (hspan : span ℝ (Λ : Set ℂ) = ⊤) (hΛ : ∀ z ∈ Λ, conj z ∈ Λ) : 0 < Λ.leastPositiveRealPeriod :=
   leastPositiveRealPeriod_pos (exists_ofReal_mem_ne_zero_of_conj_mem hspan hΛ)
 
-/-- The least positive real period of a discrete conjugation-stable subgroup spanning `ℂ` over `ℝ`
-lies in it. -/
+/-- The least positive real period of a discrete conjugation-stable subgroup spanning $`\mathbb{C}`
+over $`\mathbb{R}` lies in it. -/
 theorem ofReal_leastPositiveRealPeriod_mem_of_conj_mem [DiscreteTopology Λ]
     (hspan : span ℝ (Λ : Set ℂ) = ⊤) (hΛ : ∀ z ∈ Λ, conj z ∈ Λ) :
     (Λ.leastPositiveRealPeriod : ℂ) ∈ Λ :=
@@ -189,8 +203,8 @@ theorem ofReal_leastPositiveRealPeriod_mem_of_conj_mem [DiscreteTopology Λ]
 
 /-! ### Rectangular and rhombic lattices -/
 
-/-- The imaginary parts of the elements of a conjugation-stable full lattice `Λ` are the multiples
-of the imaginary part `y > 0` of some `z₀ ∈ Λ`. -/
+/-- The imaginary parts of the elements of a conjugation-stable full lattice {lean}`Λ` are the
+multiples of the imaginary part $`y > 0` of some $`z_0 \in \Lambda`. -/
 private theorem exists_im_mem_forall_im_eq_intCast_mul [DiscreteTopology Λ] [IsZLattice ℝ Λ]
     (hΛ : ∀ z ∈ Λ, conj z ∈ Λ) :
     ∃ y : ℝ, 0 < y ∧ (∃ z₀ ∈ Λ, z₀.im = y) ∧ ∀ z ∈ Λ, ∃ n : ℤ, n * y = z.im := by
@@ -217,8 +231,9 @@ private theorem exists_im_mem_forall_im_eq_intCast_mul [DiscreteTopology Λ] [Is
   obtain ⟨n, hn⟩ := AddSubgroup.mem_zmultiples_iff.mp (hTy ▸ (hT z.im).mpr ⟨z, hz, rfl⟩)
   exact ⟨n, by rw [← hn, zsmul_eq_mul]⟩
 
-/-- If the imaginary parts of the elements of `Λ` are the multiples of `Im z₁` for some `z₁ ∈ Λ`,
-then `Λ` is spanned by `z₁` and its least positive real period. -/
+/-- If the imaginary parts of the elements of {lean}`Λ` are the multiples of
+$`\operatorname{Im} z_1` for some $`z_1 \in \Lambda`, then {lean}`Λ` is spanned by {lean}`z₁` and
+its least positive real period. -/
 private theorem eq_span_leastPositiveRealPeriod [DiscreteTopology Λ]
     (h : ∃ x : ℝ, x ≠ 0 ∧ (x : ℂ) ∈ Λ) {z₁ : ℂ} (hz₁ : z₁ ∈ Λ)
     (him : ∀ z ∈ Λ, ∃ n : ℤ, n * z₁.im = z.im) :
@@ -236,8 +251,9 @@ private theorem eq_span_leastPositiveRealPeriod [DiscreteTopology Λ]
   rw [zsmul_eq_mul, zsmul_eq_mul, ← eq_sub_iff_add_eq, ← hre, ← hm]
   norm_cast
 
-/-- **A conjugation-stable full lattice is rectangular or rhombic**: with `x` its least positive
-real period, there is `y > 0` with `Λ = ℤ x ⊕ ℤ y i` or `Λ = ℤ x ⊕ ℤ (x / 2 + y i)`. -/
+/-- *A conjugation-stable full lattice is rectangular or rhombic*: with $`x` its least positive real
+period, there is $`y > 0` with $`\Lambda = \mathbb{Z} x \oplus \mathbb{Z} y i` or
+$`\Lambda = \mathbb{Z} x \oplus \mathbb{Z} (x / 2 + y i)`. -/
 theorem exists_eq_span_rectangular_or_rhombic [DiscreteTopology Λ] [IsZLattice ℝ Λ]
     (hΛ : ∀ z ∈ Λ, conj z ∈ Λ) :
     ∃ y : ℝ, 0 < y ∧

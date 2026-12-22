@@ -12,6 +12,8 @@ public import Mathlib.Algebra.Module.LocalizedModule.Basic
 import Mathlib.RingTheory.Flat.Localization
 import Mathlib.RingTheory.Localization.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Flat base change of pseudocoherent modules
 
@@ -21,9 +23,9 @@ pseudocoherent. This supplies the module-theoretic stability needed for flat pul
 of locally pseudocoherent sheaves. No Noetherian or finite-presentation hypothesis is imposed
 on the algebra.
 
-The proof tensors the finite free resolution defining `TauCeti.Huber.IsPseudoCoherentOver`.
-It uses Mathlib's `Module.Flat.lTensor_exact` for exactness and
-`TensorProduct.piScalarRight` to put the resulting free modules in coordinate form.
+The proof tensors the finite free resolution defining {name}`TauCeti.Huber.IsPseudoCoherentOver`.
+It uses Mathlib's {name}`Module.Flat.lTensor_exact` for exactness and
+{name}`TensorProduct.piScalarRight` to put the resulting free modules in coordinate form.
 
 ## References
 
@@ -38,7 +40,7 @@ open LinearMap TensorProduct
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] {m : ℕ∞}
 
-/-- Flat extension of scalars preserves `m`-pseudocoherence, including `m = ⊤`. -/
+/-- Flat extension of scalars preserves {lean}`m`-pseudocoherence, including $`m = \top`. -/
 theorem baseChange (h : IsPseudoCoherentOver R M m) (S : Type*) [CommRing S] [Algebra R S]
     [Module.Flat R S] : IsPseudoCoherentOver S (S ⊗[R] M) m := by
   classical
@@ -59,9 +61,10 @@ theorem baseChange (h : IsPseudoCoherentOver R M m) (S : Type*) [CommRing S] [Al
       LinearEquiv.postcomp_exact_iff_exact, LinearEquiv.conj_exact_iff_exact]
     simpa only [LinearMap.baseChange_eq_lTensor] using Module.Flat.lTensor_exact S (hd i hi)
 
-/-- **Localizations of pseudocoherent modules are pseudocoherent.** If `M` is `m`-pseudocoherent
-over `R` and `f : M → Mₚ` is a localization of `M` at a submonoid `p`, then `Mₚ` is
-`m`-pseudocoherent over the corresponding localization `Rₚ` of `R`. -/
+/-- *Localizations of pseudocoherent modules are pseudocoherent.* If {lean}`M` is
+{lean}`m`-pseudocoherent over {lean}`R` and $`f : M \to M_p` is a localization of {lean}`M` at a
+submonoid {lean}`p`, then {lean}`Mₚ` is {lean}`m`-pseudocoherent over the corresponding localization
+{lean}`Rₚ` of {lean}`R`. -/
 theorem of_isLocalizedModule (h : IsPseudoCoherentOver R M m) (p : Submonoid R) {Rₚ : Type*}
     [CommRing Rₚ] [Algebra R Rₚ] [IsLocalization p Rₚ] {Mₚ : Type*} [AddCommGroup Mₚ]
     [Module R Mₚ] [Module Rₚ Mₚ] [IsScalarTower R Rₚ Mₚ] (f : M →ₗ[R] Mₚ)

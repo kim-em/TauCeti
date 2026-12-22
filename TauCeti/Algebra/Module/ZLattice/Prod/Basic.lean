@@ -7,22 +7,25 @@ module
 
 public import Mathlib.Algebra.Module.ZLattice.Basic
 public import TauCeti.Topology.Algebra.Module.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of lattices
 
-The product of two full lattices in normed spaces over a normed field `K` is a full lattice in the
-product space; it is discrete by `Submodule.instDiscreteTopologyProd`. For complex tori, this makes
-the quotient of `E × E'` by `L.prod L'` the complex torus of the product lattice, which is the
-product of the complex tori `E / L` and `E' / L'`.
+The product of two full lattices in normed spaces over a normed field $`K` is a full lattice in the
+product space; it is discrete by {name}`Submodule.instDiscreteTopologyProd`. For complex tori, this
+makes the quotient of $`E \times E'` by {name}`Submodule.prod` of $`L` and $`L'` the complex torus
+of the product lattice, which is the product of the complex tori $`E / L` and $`E' / L'`.
 
 ## Main results
 
-* `Submodule.instIsZLatticeProd`: the product of two full lattices is a full lattice.
+* {forward}`Submodule.instIsZLatticeProd`: the product of two full lattices is a full lattice.
 
 ## References
 
-* Christina Birkenhake and Herbert Lange, *Complex Abelian Varieties*, second edition,
+* Christina Birkenhake and Herbert Lange, _Complex Abelian Varieties_, second edition,
   Grundlehren der mathematischen Wissenschaften 302, Springer, 2004, Chapter 1.
 -/
 

@@ -7,38 +7,43 @@ module
 
 public import TauCeti.Algebra.Module.GradedModule.Internal
 import TauCeti.Algebra.DirectSum.Internal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous data for the connecting map of a graded short exact sequence
 
-Let `0 → M --f--> N --π--> P → 0` be a short exact sequence of modules with square-zero
-endomorphisms `d`, `e` and `q` intertwined by `f` and `π`, as in
-`TauCeti.Algebra.Homology.SquareZero.Bockstein.Basic`, and suppose that `M`, `N` and `P` carry
-internal gradings for which `f`, `π` and `e` are homogeneous of degrees `a`, `b` and `c`. The
-connecting map `δ : H(q) → H(d)` (`LinearMap.homologyδ`) sends the class of a cycle `π n` with
-`e n = f m` to the class of `m`. A cycle `z` of `P` of degree `p` is `π n` for some `n` of degree
-`p - b`, since the component of degree `p - b` of any lift is again a lift; then `e n = f m` has
-degree `p - b + c`, and since `f` is injective and homogeneous, the component of degree
-`p - b + c - a` of `m` is again a preimage, and a cycle
-(`TauCeti.InternalGrading.exists_homogeneous_connecting_lift`). So `δ` is homogeneous of degree
-`c - a - b`.
+Let $`0 \to M --f-\to N --\pi-\to P \to 0` be a short exact sequence of modules with square-zero
+endomorphisms $`d`, $`e` and $`q` intertwined by $`f` and $`\pi`, as in
+{module -checked}`TauCeti.Algebra.Homology.SquareZero.Bockstein.Basic`, and suppose that $`M`, $`N`
+and $`P` carry internal gradings for which $`f`, $`\pi` and $`e` are homogeneous of degrees $`a`,
+$`b` and $`c`. The connecting map $`\delta : H(q) \to H(d)`
+({name (scope := "TauCeti.Algebra.Homology.SquareZero.Bockstein.Basic")}`LinearMap.homologyδ`) sends
+the class of a cycle $`\pi n` with $`e(n) = f(m)` to the class of $`m`. A cycle $`z` of $`P` of
+degree $`p` is $`\pi n` for some $`n` of degree $`p - b`, since the component of degree $`p - b` of
+any lift is again a lift; then $`e(n) = f(m)` has degree $`p - b + c`, and since $`f` is injective
+and homogeneous, the component of degree $`p - b + c - a` of $`m` is again a preimage, and a cycle
+({forward}`TauCeti.InternalGrading.exists_homogeneous_connecting_lift`). So $`\delta` is homogeneous
+of degree $`c - a - b`.
 
-For complexes with differentials of degree `-1` and maps `f`, `π` of degree `0` this is the usual
-statement that the connecting map lowers degrees by one. Allowing `f` and `π` to have nonzero
-degrees covers the Bockstein sequence of multiplication by a homogeneous element of nonzero degree,
-in which the connecting map moves degrees by minus one minus the degree of that element. The lift is
-stated on elements, so that it also applies to connecting maps characterized only by their values
-on classes, such as those of `TauCeti.LowDimTopology.Heegaard.Flavor.LongExactSequence`.
+For complexes with differentials of degree $`-1` and maps $`f`, $`\pi` of degree $`0` this is the
+usual statement that the connecting map lowers degrees by one. Allowing $`f` and $`\pi` to have
+nonzero degrees covers the Bockstein sequence of multiplication by a homogeneous element of nonzero
+degree, in which the connecting map moves degrees by minus one minus the degree of that element. The
+lift is stated on elements, so that it also applies to connecting maps characterized only by their
+values on classes, such as those of
+{module -checked}`TauCeti.LowDimTopology.Heegaard.Flavor.LongExactSequence`.
 
 ## Main results
 
-* `TauCeti.InternalGrading.exists_homogeneous_connecting_lift`: a cycle of `P` of degree `p` is
-  `π n` with `n` of degree `p - b` and `e n = f m` for a cycle `m` of degree `p + k`, where
-  `a + k + b = c`.
+* {forward}`TauCeti.InternalGrading.exists_homogeneous_connecting_lift`: a cycle of $`P` of degree
+  $`p` is $`\pi n` with $`n` of degree $`p - b` and $`e(n) = f(m)` for a cycle $`m` of degree
+  $`p + k`, where $`a + k + b = c`.
 
 ## References
 
-* C. Weibel, *An Introduction to Homological Algebra*, Cambridge Studies in Advanced Mathematics
+* C. Weibel, _An Introduction to Homological Algebra_, Cambridge Studies in Advanced Mathematics
   38, Cambridge University Press, 1994, Theorem 1.3.1 (the long exact homology sequence).
 -/
 
@@ -59,11 +64,12 @@ variable {ι : Type*} [DecidableEq ι] [AddCommGroup ι] {R S T M N P : Type*}
   (heG : LinearMap.IsHomogeneous e GN.piece GN.piece c) (hk : a + k + b = c)
 
 include hfG hπG heG hk in
-/-- **Homogeneous data for the connecting map.** For a short exact sequence
-`0 → M --f--> N --π--> P → 0` of graded differential modules in which `f`, `π` and `e` are
-homogeneous of degrees `a`, `b` and `c`, a cycle `z` of `P` of degree `p` is `π n` for some `n` of
-degree `p - b` with `e n = f m` for a cycle `m` of `M` of degree `p + k`, where `a + k + b = c`. The
-connecting map sends the class of `z` to the class of `m`. -/
+/-- *Homogeneous data for the connecting map.* For a short exact sequence
+$`0 \to M --f-\to N --\pi-\to P \to 0` of graded differential modules in which {lean}`f`, {lean}`π`
+and {lean}`e` are homogeneous of degrees {lean}`a`, {lean}`b` and {lean}`c`, a cycle {lean}`z` of
+{lean}`P` of degree {lean}`p` is $`\pi n` for some $`n` of degree $`p - b` with $`e(n) = f(m)` for a
+cycle $`m` of {lean}`M` of degree $`p + k`, where $`a + k + b = c`. The connecting map sends the
+class of {lean}`z` to the class of $`m`. -/
 theorem exists_homogeneous_connecting_lift (he : e ∘ₗ e = 0) (hf : f ∘ₗ d = e ∘ₗ f)
     (hinj : Function.Injective f) (hπ : Function.Surjective π) (hexact : Function.Exact f π)
     (hπe : π ∘ₛₗ e = q ∘ₛₗ π) {p : ι} {z : P} (hz : z ∈ GP.piece p) (hqz : q z = 0) :

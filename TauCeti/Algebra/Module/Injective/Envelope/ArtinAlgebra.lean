@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Module.Injective.Envelope.Basic
 import TauCeti.RingTheory.Artinian.FiniteLength
 import TauCeti.RingTheory.MatlisDuality.ArtinAlgebra
 
+set_option doc.verso true
+
 /-!
 # Finite length of essential extensions over Artin algebras
 

@@ -11,34 +11,40 @@ public import Mathlib.LinearAlgebra.Quotient.Basic
 public import Mathlib.Algebra.Order.Group.Int
 public import Mathlib.Order.Directed
 public import TauCeti.LinearAlgebra.Quotient.Subquotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded pieces and strict maps of filtered modules
 
-Let `F : ℤ → Submodule R M` and `G : ℤ → Submodule R N` be increasing filtrations by submodules.
-This file records two basic notions of the theory of filtered modules, in the conventions of
-Deligne and Saito.
+Let $`F : \mathbb{Z} \to \operatorname{Submodule}(R, M)` and
+$`G : \mathbb{Z} \to \operatorname{Submodule}(R, N)` be increasing filtrations by submodules. This
+file records two basic notions of the theory of filtered modules, in the conventions of Deligne and
+Saito.
 
-* `TauCeti.GradedPiece F p` is the graded piece `gr^F_p M = F_p M / F_{p-1} M`, the subquotient
-  `Submodule.Subquotient (F p) (F (p - 1))`, and
-  `TauCeti.GradedPiece.mapOfLE u h h'` is the map `gr^F_p M → gr^G_q N` induced by a linear map
-  `u` sending `F_p M` into `G_q N` and `F_{p-1} M` into `G_{q-1} N`, with its injectivity and
-  surjectivity criteria; `TauCeti.GradedPiece.map u hu p` is its special case
-  `gr^F_p M → gr^G_p N` for a filtered linear map `u`.
-* `LinearMap.IsStrict u F G` says that a linear map `u : M → N` is *strict*:
-  `u (F_p M) = u M ∩ G_p N` for every `p`. This is the image condition of Deligne
-  (*Théorie de Hodge II*, §1.1.5) and Saito (*Modules de Hodge polarisables*, §1.1), used in
-  Tau Ceti for mixed Hodge structures in
-  `TauCeti.Hodge.MixedHodgeStructure.Hom.range_inf_F_eq_map_F`.
-  It differs from Mathlib's `CategoryTheory.FilteredObject.IsStrictHom`, which asks for
-  `F_p M = u⁻¹ (G_p N)`; that condition implies this one, but the zero map `M → 0` is strict
-  in the present sense for every filtration of `M`, and satisfies the preimage condition only
-  when every `F_p M` is all of `M`.
+* {forward}`TauCeti.GradedPiece` of $`F` and $`p` is the graded piece
+  $`gr^F_p M = F_p M / F_{p-1} M`, the {name}`Submodule.Subquotient` of $`F_p M` by
+  $`F_{p-1} M`, and {forward}`TauCeti.GradedPiece.mapOfLE` applied to $`u`, $`h` and $`h'` is the
+  map $`gr^F_p M \to gr^G_q N` induced by a linear map $`u` sending $`F_p M` into $`G_q N` and
+  $`F_{p-1} M` into $`G_{q-1} N`, with its injectivity and surjectivity criteria;
+  {forward}`TauCeti.GradedPiece.map` applied to $`u`, $`hu` and $`p` is its special case
+  $`gr^F_p M \to gr^G_p N` for a filtered linear map $`u`.
+* {forward}`LinearMap.IsStrict` for $`u`, $`F` and $`G` says that a linear map $`u : M \to N` is
+  _strict_: $`u(F_p M) = u(M) \cap G_p N` for every $`p`. This is the image condition of Deligne
+  (_Théorie de Hodge II_, §1.1.5) and Saito (_Modules de Hodge polarisables_, §1.1), used in Tau
+  Ceti for mixed Hodge structures in
+  {name (scope := "TauCeti.Geometry.Hodge.Mixed.Strictness")}`TauCeti.Hodge.MixedHodgeStructure.Hom.range_inf_F_eq_map_F`.
+  It differs from Mathlib's
+  {name (scope := "Mathlib.CategoryTheory.Filtration.Basic")}`CategoryTheory.FilteredObject.IsStrictHom`,
+  which asks for $`F_p M = u^{-1}(G_p N)`; that condition implies this one, but the zero map
+  $`M \to 0` is strict in the present sense for every filtration of $`M`, and satisfies the preimage
+  condition only when every $`F_p M` is all of $`M`.
 
-The main result, `LinearMap.isStrict_iff_forall_map_add_one_inf_le`, reduces strictness of a
-filtered map, for an exhaustive source filtration, to the one-step condition
-`u (F_{p+1} M) ∩ G_p N ⊆ u (F_p M)`. This is the form in which strictness is detected by the
-Rees module in `TauCeti.Algebra.Module.Filtration.Rees`.
+The main result, {forward}`LinearMap.isStrict_iff_forall_map_add_one_inf_le`, reduces strictness of
+a filtered map, for an exhaustive source filtration, to the one-step condition
+$`u(F_{p+1} M) \cap G_p N \subseteq u(F_p M)`. This is the form in which strictness is detected by
+the Rees module in {module -checked}`TauCeti.Algebra.Module.Filtration.Rees`.
 -/
 
 public section
@@ -47,10 +53,10 @@ namespace TauCeti
 
 variable {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
 
-/-- The graded piece `gr^F_p M = F_p M / F_{p-1} M` of an increasing filtration by
-submodules, the subquotient of `F_p M` by `F_{p-1} M`. Whether a class vanishes, or two classes
-agree, is read off with `Submodule.Subquotient.mk_eq_zero_iff` and
-`Submodule.Subquotient.mk_eq_mk_iff`. -/
+/-- The graded piece $`gr^F_p M = F_p M / F_{p-1} M` of an increasing filtration by
+submodules, the subquotient of $`F_p M` by $`F_{p-1} M`. Whether a class vanishes, or two classes
+agree, is read off with {name}`Submodule.Subquotient.mk_eq_zero_iff` and
+{name}`Submodule.Subquotient.mk_eq_mk_iff`. -/
 abbrev GradedPiece (F : ℤ → Submodule R M) (p : ℤ) : Type _ :=
   (F p).Subquotient (F (p - 1))
 
@@ -61,23 +67,23 @@ section mapOfLE
 
 variable (u : M →ₗ[R] N) {p q : ℤ}
 
-/-- The map `gr^F_p M → gr^G_q N` induced by a linear map `u` sending `F_p M` into `G_q N` and
-`F_{p-1} M` into `G_{q-1} N`. -/
+/-- The map $`gr^F_p M \to gr^G_q N` induced by a linear map {lean}`u` sending $`F_p M` into
+$`G_q N` and $`F_{p-1} M` into $`G_{q-1} N`. -/
 noncomputable def GradedPiece.mapOfLE (h : F p ≤ (G q).comap u)
     (h' : F (p - 1) ≤ (G (q - 1)).comap u) : GradedPiece F p →ₗ[R] GradedPiece G q :=
   Submodule.mapQ _ _ (u.restrict fun _ hx ↦ h hx) fun _ hx ↦ h' hx
 
 variable (h : F p ≤ (G q).comap u) (h' : F (p - 1) ≤ (G (q - 1)).comap u)
 
-/-- The induced map sends the class of `x` to the class of `u x`. -/
+/-- The induced map sends the class of {lean}`x` to the class of {lean}`u x`. -/
 @[simp]
 theorem GradedPiece.mapOfLE_mk (x : F p) :
     GradedPiece.mapOfLE u h h' (Submodule.Quotient.mk x) =
       Submodule.Quotient.mk ⟨u x, h x.property⟩ :=
   (rfl)
 
-/-- The induced map on graded pieces is injective exactly when every element of `F_p M` sent by
-`u` into `G_{q-1} N` already lies in `F_{p-1} M`. -/
+/-- The induced map on graded pieces is injective exactly when every element of $`F_p M` sent by
+{lean}`u` into $`G_{q-1} N` already lies in $`F_{p-1} M`. -/
 theorem GradedPiece.mapOfLE_injective_iff :
     Function.Injective (GradedPiece.mapOfLE u h h') ↔ F p ⊓ (G (q - 1)).comap u ≤ F (p - 1) := by
   rw [← LinearMap.ker_eq_bot, Submodule.eq_bot_iff]
@@ -92,8 +98,8 @@ theorem GradedPiece.mapOfLE_injective_iff :
     rw [LinearMap.mem_ker, mapOfLE_mk, Submodule.Subquotient.mk_eq_zero_iff] at hz
     exact (Submodule.Subquotient.mk_eq_zero_iff x).2 (hle ⟨x.property, hz⟩)
 
-/-- The induced map on graded pieces is surjective exactly when `G_q N` is contained in the image
-of `F_p M` plus `G_{q-1} N`. -/
+/-- The induced map on graded pieces is surjective exactly when $`G_q N` is contained in the image
+of $`F_p M` plus $`G_{q-1} N`. -/
 theorem GradedPiece.mapOfLE_surjective_iff :
     Function.Surjective (GradedPiece.mapOfLE u h h') ↔ G q ≤ (F p).map u ⊔ G (q - 1) := by
   constructor
@@ -112,8 +118,8 @@ theorem GradedPiece.mapOfLE_surjective_iff :
 
 end mapOfLE
 
-/-- The map `gr^F_p M → gr^G_p N` induced on graded pieces by a linear map `u` sending each
-`F_p M` into `G_p N`. -/
+/-- The map $`gr^F_p M \to gr^G_p N` induced on graded pieces by a linear map {lean}`u` sending each
+$`F_p M` into $`G_p N`. -/
 noncomputable def GradedPiece.map (u : M →ₗ[R] N) (hu : ∀ p, F p ≤ (G p).comap u) (p : ℤ) :
     GradedPiece F p →ₗ[R] GradedPiece G p :=
   GradedPiece.mapOfLE u (hu p) (hu (p - 1))
@@ -173,9 +179,9 @@ namespace LinearMap
 variable {R M N ι : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
   [AddCommMonoid N] [Module R N]
 
-/-- A linear map `u : M → N` is *strict* for filtrations `F` of `M` and `G` of `N` when
-`u (F_p M) = u M ∩ G_p N` for every index `p`. In particular a strict map sends `F_p M`
-into `G_p N`. -/
+/-- A linear map $`u : M \to N` is _strict_ for filtrations {lean}`F` of {lean}`M` and {lean}`G` of
+{lean}`N` when $`u(F_p M) = u(M) \cap G_p N` for every index $`p`. In particular a strict map sends
+$`F_p M` into $`G_p N`. -/
 def IsStrict (u : M →ₗ[R] N) (F : ι → Submodule R M) (G : ι → Submodule R N) : Prop :=
   ∀ p, (F p).map u = range u ⊓ G p
 
@@ -187,8 +193,8 @@ theorem isStrict_iff : u.IsStrict F G ↔ ∀ p, (F p).map u = range u ⊓ G p :
 theorem IsStrict.le_comap (h : u.IsStrict F G) (p : ι) : F p ≤ (G p).comap u :=
   Submodule.map_le_iff_le_comap.mp ((h p).le.trans inf_le_right)
 
-/-- A filtered map is strict exactly when every element of `G_p N` in its range is the image of
-an element of `F_p M`. -/
+/-- A filtered map is strict exactly when every element of $`G_p N` in its range is the image of
+an element of $`F_p M`. -/
 theorem isStrict_iff_range_inf_le (hu : ∀ p, F p ≤ (G p).comap u) :
     u.IsStrict F G ↔ ∀ p, range u ⊓ G p ≤ (F p).map u := by
   refine ⟨fun h p ↦ (h p).ge, fun h p ↦ le_antisymm ?_ (h p)⟩
@@ -199,9 +205,10 @@ theorem isStrict_iff_range_inf_le (hu : ∀ p, F p ≤ (G p).comap u) :
 theorem isStrict_id : (LinearMap.id : M →ₗ[R] M).IsStrict F F := fun p ↦ by
   simp
 
-/-- For `ℤ`-indexed filtrations with `F` exhaustive, strictness of a filtered map `u` can be
-checked one step at a time: `u` is strict exactly when every element of `G_p N` that is the image
-of an element of `F_{p+1} M` is already the image of an element of `F_p M`. -/
+/-- For $`\mathbb{Z}`-indexed filtrations with {lean}`F` exhaustive, strictness of a filtered map
+{lean}`u` can be checked one step at a time: {lean}`u` is strict exactly when every element of
+$`G_p N` that is the image of an element of $`F_{p+1} M` is already the image of an element of
+$`F_p M`. -/
 theorem isStrict_iff_forall_map_add_one_inf_le {F : ℤ → Submodule R M} {G : ℤ → Submodule R N}
     (hF : Monotone F) (hG : Monotone G) (hu : ∀ p, F p ≤ (G p).comap u)
     (hex : ⨆ p, F p = ⊤) :

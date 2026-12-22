@@ -8,32 +8,36 @@ module
 public import Mathlib.LinearAlgebra.TensorProduct.Tower
 public import Mathlib.RingTheory.Finiteness.Nakayama
 public import TauCeti.Algebra.Module.Generator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Faithful finite projective modules are generators
 
-Let `M` be a finitely generated projective module over a commutative ring `R`, and `T` the ideal of
-`R` spanned by the values of linear forms on `M` (the trace ideal). By the dual basis lemma every
-element of `M` is a combination `∑ fᵢ(m) xᵢ`, so `M = T • M`. If `M` is faithful, Nakayama's lemma
-forces `T = R`: otherwise `T` lies in a maximal ideal `m` with `M = m • M`, and some `r ≡ 1 mod m`
-kills `M`, so `r = 0` and `1 ∈ m`. Hence `M` is a generator
-(`TauCeti.Module.IsGenerator.of_faithfulSMul`).
+Let $`M` be a finitely generated projective module over a commutative ring $`R`, and $`T` the ideal
+of $`R` spanned by the values of linear forms on $`M` (the trace ideal). By the dual basis lemma
+every element of $`M` is a combination $`\sum_i f_i(m) x_i`, so $`M = T \cdot M`. If $`M` is
+faithful, Nakayama's lemma forces $`T = R`: otherwise $`T` lies in a maximal ideal $`m` with
+$`M = m \cdot M`, and some $`r \equiv 1 \bmod m` kills $`M`, so $`r = 0` and $`1 \in m`. Hence $`M`
+is a generator ({forward}`TauCeti.Module.IsGenerator.of_faithfulSMul`).
 
-Being a generator, `∑ φᵢ(mᵢ) = 1`, is preserved by base change to any `R`-algebra `S`
-(`TauCeti.Module.IsGenerator.baseChange`), and a generator is faithful. So faithfulness of finite
-projective modules is stable under base change (`TauCeti.Module.faithfulSMul_baseChange`).
+Being a generator, $`\sum_i \varphi_i(m_i) = 1`, is preserved by base change to any $`R`-algebra
+$`S` ({forward}`TauCeti.Module.IsGenerator.baseChange`), and a generator is faithful. So
+faithfulness of finite projective modules is stable under base change
+({forward}`TauCeti.Module.faithfulSMul_baseChange`).
 
 ## Main results
 
-* `TauCeti.Module.IsGenerator.of_faithfulSMul`: a faithful finite projective module over a
+* {forward}`TauCeti.Module.IsGenerator.of_faithfulSMul`: a faithful finite projective module over a
   commutative ring is a generator.
-* `TauCeti.Module.IsGenerator.baseChange`: generators are stable under base change.
-* `TauCeti.Module.faithfulSMul_baseChange`: for faithful finite projective `M`, the `S`-module
-  `S ⊗[R] M` is faithful.
+* {forward}`TauCeti.Module.IsGenerator.baseChange`: generators are stable under base change.
+* {forward}`TauCeti.Module.faithfulSMul_baseChange`: for faithful finite projective $`M`, the
+  $`S`-module $`S \otimes_{R} M` is faithful.
 
 ## References
 
-* T. Y. Lam, *Lectures on Modules and Rings*, GTM 189, §18.
+* T. Y. Lam, _Lectures on Modules and Rings_, GTM 189, §18.
 -/
 
 public section
@@ -64,8 +68,9 @@ theorem top_le_iSup_range_smul_top [Projective R M] :
       (LinearMap.mem_range_self _ m))
     Submodule.mem_top
 
-/-- **Generators are stable under base change**: if `∑ φᵢ(mᵢ) = 1` in `R`, then the base changes
-of the `φᵢ` and the vectors `1 ⊗ mᵢ` give `∑ = 1` in `S`. -/
+/-- *Generators are stable under base change*: if $`\sum_i \varphi_i(m_i) = 1` in {lean}`R`, then
+the base changes of the $`\varphi_i` and the vectors $`1 \otimes m_i` give $`\sum = 1` in {lean}`S`.
+-/
 instance IsGenerator.baseChange (S : Type w) [Semiring S] [Algebra R S] [IsGenerator R M] :
     IsGenerator S (S ⊗[R] M) := by
   obtain ⟨n, φ, m, h⟩ := isGenerator_iff_exists_sum_eq_one.mp (inferInstance : IsGenerator R M)
@@ -82,7 +87,7 @@ section CommRing
 
 variable {R : Type u} {M : Type v} [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- **A faithful finite projective module is a generator**: the values of linear forms span the
+/-- *A faithful finite projective module is a generator*: the values of linear forms span the
 ring, by the dual basis lemma and Nakayama's lemma. -/
 theorem IsGenerator.of_faithfulSMul [Module.Finite R M] [Projective R M] [FaithfulSMul R M] :
     IsGenerator R M := by
@@ -95,8 +100,9 @@ theorem IsGenerator.of_faithfulSMul [Module.Finite R M] [Projective R M] [Faithf
     rw [hr0 x Submodule.mem_top, zero_smul]
   exact hm.ne_top ((Ideal.eq_top_iff_one _).mpr (by simpa [this] using m.neg_mem hr))
 
-/-- **Faithfulness of finite projective modules is stable under base change.** For a faithful
-finite projective `R`-module `M` and an `R`-algebra `S`, the `S`-module `S ⊗[R] M` is faithful. -/
+/-- *Faithfulness of finite projective modules is stable under base change.* For a faithful finite
+projective {lean}`R`-module {lean}`M` and an {lean}`R`-algebra {lean}`S`, the {lean}`S`-module
+$`S \otimes_{R} M` is faithful. -/
 instance faithfulSMul_baseChange (S : Type w) [Semiring S] [Algebra R S] [Module.Finite R M]
     [Projective R M] [FaithfulSMul R M] : FaithfulSMul S (S ⊗[R] M) :=
   have := IsGenerator.of_faithfulSMul (R := R) (M := M)

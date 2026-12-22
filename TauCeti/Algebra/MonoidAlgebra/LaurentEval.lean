@@ -9,19 +9,24 @@ public import TauCeti.Algebra.Polynomial.Laurent.Basic
 public import TauCeti.Algebra.MonoidAlgebra.Units
 public import Mathlib.Algebra.MonoidAlgebra.MapDomain
 public import TauCeti.Algebra.MonoidAlgebra.CharEval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laurent evaluation into group algebras
 
-For a commutative semiring `R` and an additive commutative group `Y`, every `y ∈ Y` gives a unit
-`e_y` of the group algebra `R[Y]`, and so an evaluation `R[T;T⁻¹] → R[Y]` at `T = e_y`. Composed
-with the basis character `Module.Basis.addMonoidAlgebraLift b t`, evaluation at `e_(b_j)` becomes
-evaluation at the unit `t_j` (`Module.Basis.addMonoidAlgebraLift_groupAlgebraEval`).
+For a commutative semiring $`R` and an additive commutative group $`Y`, every $`y \in Y` gives a
+unit $`e_y` of the group algebra $`R[Y]`, and so an evaluation $`R[T;T^{-1}] \to R[Y]` at
+$`T = e_y`. Composed with the basis character {name}`Module.Basis.addMonoidAlgebraLift` applied to
+$`b` and $`t`, evaluation at $`e_{b_j}` becomes evaluation at the unit $`t_j`
+({forward}`Module.Basis.addMonoidAlgebraLift_groupAlgebraEval`).
 
 ## Main definitions
 
-* `TauCeti.groupAlgebraEval R y`: evaluation `R[T;T⁻¹] → R[Y]` at `T = e_y`; along an additive
-  map `s : Y → ℤ` it becomes evaluation at `T^(s y)` (`mapDomainAlgHom_groupAlgebraEval`).
+* {forward}`TauCeti.groupAlgebraEval` applied to $`R` and $`y`: evaluation $`R[T;T^{-1}] \to R[Y]`
+  at $`T = e_y`; along an additive map $`s : Y \to \mathbb{Z}` it becomes evaluation at $`T^{s y}`
+  ({forward (full := TauCeti.mapDomainAlgHom_groupAlgebraEval)}`mapDomainAlgHom_groupAlgebraEval`).
 -/
 
 public section
@@ -32,11 +37,11 @@ namespace TauCeti
 
 variable (R : Type*) [CommSemiring R] {Y : Type*} [AddCommGroup Y]
 
-/-- Evaluation `R[T;T⁻¹] → R[Y]` at `T = e_y`. -/
+/-- Evaluation $`R[T;T^{-1}] \to R[Y]` at $`T = e_y`. -/
 noncomputable abbrev groupAlgebraEval (y : Y) : R[T;T⁻¹] →ₐ[R] AddMonoidAlgebra R Y :=
   laurentEval (groupAlgebraUnit R y)
 
-/-- Evaluation at `e_0 = 1` is evaluation at `1 ∈ R`, followed by `R → R[Y]`. -/
+/-- Evaluation at $`e_0 = 1` is evaluation at $`1 \in R`, followed by $`R \to R[Y]`. -/
 theorem groupAlgebraEval_zero (x : R[T;T⁻¹]) :
     groupAlgebraEval R (0 : Y) x = algebraMap R (AddMonoidAlgebra R Y) (laurentEval 1 x) := by
   have h : Units.map ((Algebra.ofId R (AddMonoidAlgebra R Y) : R →ₐ[R] AddMonoidAlgebra R Y) :
@@ -56,8 +61,8 @@ theorem mapDomainAlgHom_single_one (s : Y →+ ℤ) (y : Y) :
     AddMonoidAlgebra.mapDomainAlgHom R R s (AddMonoidAlgebra.single y 1) = T (s y) := by
   simp [single_eq_C_mul_T]
 
-/-- Sending `e_y` to `T^(s y)` along an additive map `s : Y → ℤ` turns evaluation at `T = e_y` into
-evaluation at `T = T^(s y)`. -/
+/-- Sending $`e_y` to $`T^{s y}` along an additive map $`s : Y \to \mathbb{Z}` turns evaluation at
+$`T = e_y` into evaluation at $`T = T^{s y}`. -/
 theorem mapDomainAlgHom_groupAlgebraEval (s : Y →+ ℤ) (y : Y) (p : R[T;T⁻¹]) :
     AddMonoidAlgebra.mapDomainAlgHom R R s (groupAlgebraEval R y p) =
       laurentEval (genericUnit R ^ s y) p := by

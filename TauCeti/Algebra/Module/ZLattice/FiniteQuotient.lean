@@ -7,32 +7,36 @@ module
 
 public import TauCeti.Algebra.Module.ZLattice.Quotient
 public import TauCeti.Topology.Algebra.Group.Quotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite quotients of tori
 
-Let `L` be a full lattice in a finite-dimensional real normed space `E`, so that `E ⧸ L` is a
-compact torus, and let `F` be a finite subgroup of `E ⧸ L`. Its preimage
-`L' = F.comap (QuotientAddGroup.mk' L)` in `E` contains `L` with `L' / L ≅ F`. It is again a full
-lattice: it is discrete because `L` and `F` are, and it spans `E` because `L` does. The third
-isomorphism theorem (`AddSubgroup.quotientComapMk'ContinuousAddEquiv`) identifies `(E ⧸ L) ⧸ F`
-with `E ⧸ L'` as topological groups. So a finite quotient of a torus is a torus of the same
-dimension; in circle coordinates for a basis of `L'` it is a product of `dim E` additive circles.
+Let $`L` be a full lattice in a finite-dimensional real normed space $`E`, so that $`E / L` is a
+compact torus, and let $`F` be a finite subgroup of $`E / L`. Its preimage $`L'`, the pullback
+{name}`AddSubgroup.comap` of $`F` along {name}`QuotientAddGroup.mk'` $`L`, in $`E` contains $`L`
+with $`L' / L \cong F`. It is again a full lattice: it is discrete because $`L` and $`F` are, and it
+spans $`E` because $`L` does. The third isomorphism theorem
+({name}`AddSubgroup.quotientComapMk'ContinuousAddEquiv`) identifies $`(E / L) / F` with $`E / L'` as
+topological groups. So a finite quotient of a torus is a torus of the same dimension; in circle
+coordinates for a basis of $`L'` it is a product of $`\dim E` additive circles.
 
 This is the statement used for compact connected Lie groups with trivial semisimple part: such a
-group is the quotient of a torus `ℝʳ / Λ` by the finite group `Γ / Λ`, and is therefore itself a
-torus.
+group is the quotient of a torus $`\mathbb{R}^r / \Lambda` by the finite group $`\Gamma / \Lambda`,
+and is therefore itself a torus.
 
 ## Main results
 
-* `AddSubgroup.instIsZLatticeComapMk'`: the preimage `L'` in `E` of a finite subgroup of `E ⧸ L`
-  is a full lattice. It is discrete by `AddSubgroup.instDiscreteTopologyComapMk'`.
-* `AddSubgroup.nonempty_quotient_continuousAddEquiv_unitAddTorus`: `(E ⧸ L) ⧸ F` is a product
-  of additive circles, indexed by any finite type of cardinality `dim E`.
+* {forward}`AddSubgroup.instIsZLatticeComapMk'`: the preimage $`L'` in $`E` of a finite subgroup of
+  $`E / L` is a full lattice. It is discrete by {name}`AddSubgroup.instDiscreteTopologyComapMk'`.
+* {forward}`AddSubgroup.nonempty_quotient_continuousAddEquiv_unitAddTorus`: $`(E / L) / F` is a
+  product of additive circles, indexed by any finite type of cardinality $`\dim E`.
 
 ## References
 
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98 (1985),
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Springer GTM 98 (1985),
   Chapter I, § 3, and Chapter V, Theorem (8.1).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, Proposition 6.31.
@@ -46,7 +50,7 @@ open Module QuotientAddGroup
 
 namespace AddSubgroup
 
-/-- The preimage in `E` of a finite subgroup of the torus `E ⧸ L` is a full lattice. -/
+/-- The preimage in {lean}`E` of a finite subgroup of the torus $`E / L` is a full lattice. -/
 instance instIsZLatticeComapMk' {K : Type*} [NormedField K] {E : Type*} [NormedAddCommGroup E]
     [NormedSpace K E] (L : AddSubgroup E) [DiscreteTopology L] [IsZLattice K L.toIntSubmodule]
     (F : AddSubgroup (E ⧸ L)) [Finite F] : IsZLattice K (F.comap (mk' L)).toIntSubmodule :=
@@ -56,9 +60,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   (L : AddSubgroup E) [DiscreteTopology L] [IsZLattice ℝ L.toIntSubmodule]
   (F : AddSubgroup (E ⧸ L)) [Finite F]
 
-/-- **A finite quotient of a torus is a product of circles.** For a finite subgroup `F` of the
-torus `E ⧸ L`, the quotient `(E ⧸ L) ⧸ F` is isomorphic as a topological group to the product of
-`dim E` additive circles, indexed by any finite type `ι` of that cardinality. -/
+/-- *A finite quotient of a torus is a product of circles.* For a finite subgroup {lean}`F` of the
+torus $`E / L`, the quotient $`(E / L) / F` is isomorphic as a topological group to the product of
+$`\dim E` additive circles, indexed by any finite type {lean}`ι` of that cardinality. -/
 theorem nonempty_quotient_continuousAddEquiv_unitAddTorus {ι : Type*} [Fintype ι]
     (hι : Fintype.card ι = finrank ℝ E) :
     Nonempty ((E ⧸ L) ⧸ F ≃ₜ+ UnitAddTorus ι) := by

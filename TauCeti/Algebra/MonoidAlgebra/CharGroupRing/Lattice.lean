@@ -12,21 +12,24 @@ import Mathlib.RingTheory.Ideal.Quotient.Index
 import Mathlib.Algebra.Regular.Pi
 import TauCeti.Algebra.MonoidAlgebra.SubgroupCharSum
 
+set_option doc.verso true
+
 /-!
 # Character group rings as lattices
 
-For a finite commutative group `G` and a domain `O`, the character group ring `R_Ψ` contains
-`#G • (Ψ → O)`. The integral character sums give this containment without dividing by `#G`
-or assuming that `O` contains every root of unity. Consequently, if `#G` is nonzero in `O`,
-the rank of `R_Ψ` is `#Ψ`. Over a principal ideal domain it is a finite free module.
+For a finite commutative group $`G` and a domain $`O`, the character group ring $`R_{\Psi}` contains
+$`\#G \cdot (\Psi \to O)`. The integral character sums give this containment without dividing by
+$`\#G` or assuming that $`O` contains every root of unity. Consequently, if $`\#G` is nonzero in
+$`O`, the rank of $`R_{\Psi}` is $`\#\Psi`. Over a principal ideal domain it is a finite free
+module.
 
-The additive quotient of the product by `R_Ψ` is finite when `O/(#G)` is finite. This sufficient
-coefficient hypothesis is not necessary for every `Ψ`, but cannot be omitted in general:
-a principal ideal domain can have infinite residue fields.
+The additive quotient of the product by $`R_{\Psi}` is finite when $`O/(\#G)` is finite. This
+sufficient coefficient hypothesis is not necessary for every $`\Psi`, but cannot be omitted in
+general: a principal ideal domain can have infinite residue fields.
 
 ## References
 
-* S. Dasgupta, M. Kakde, *On the Brumer–Stark conjecture*, Ann. of Math. 197 (2023), §2.2.
+* S. Dasgupta, M. Kakde, _On the Brumer–Stark conjecture_, Ann. of Math. 197 (2023), §2.2.
 -/
 
 public section
@@ -36,8 +39,8 @@ namespace Set.charGroupRing
 variable {O G : Type*} [CommRing O] [IsDomain O] [CommGroup G] [Finite G]
 variable (Ψ : Set (G →* Oˣ))
 
-/-- Every function on `Ψ`, multiplied by the group order, lies in the character group ring.
-Thus `R_Ψ` is a full lattice when the group order is nonzero in `O`. -/
+/-- Every function on {lean}`Ψ`, multiplied by the group order, lies in the character group ring.
+Thus $`R_{\Psi}` is a full lattice when the group order is nonzero in {lean}`O`. -/
 theorem card_smul_mem (y : Ψ → O) :
     (Nat.card G : O) • y ∈ charGroupRing Ψ := by
   classical
@@ -84,7 +87,7 @@ theorem finite_quotient [Finite (O ⧸ Ideal.span {(Nat.card G : O)})] :
   exact Finite.of_surjective (Submodule.factor hle) (Submodule.factor_surjective hle)
 
 /-- When the coefficient ring modulo the group order is finite, the character group ring has finite
-additive index inside `Ψ → O`. -/
+additive index inside $`\Psi \to O`. -/
 instance instFiniteIndex [Finite (O ⧸ Ideal.span {(Nat.card G : O)})] :
     (charGroupRing Ψ).toSubring.toAddSubgroup.FiniteIndex :=
   @AddSubgroup.finiteIndex_of_finite_quotient _ _

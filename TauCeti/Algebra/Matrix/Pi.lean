@@ -57,8 +57,8 @@ presentation to come from Artin--Wedderburn, nor the coefficients to be division
   {forward}`TauCeti.card_le_finrank_of_algEquiv_pi_matrix`: the bounds
   $`n_i^2 \le \operatorname{finrank}(k, A)` on the degree of a single block with nontrivial
   coefficients — no other block plays any part, so the index need not even be finite — and, when
-  every block is nonzero over nontrivial coefficients, `Nat.card ι ≤ finrank k A` on the number of
-  blocks;
+  every block is nonzero over nontrivial coefficients,
+  $`\operatorname{Nat.card}(\iota) \le \operatorname{finrank}(k, A)` on the number of blocks;
 * {forward}`TauCeti.isSeparable_center_of_algEquiv_pi_matrix`: if the center of $`A` is a separable
   $`k`-algebra, then the center of the coefficient algebra $`D_i` of every nonzero block is
   separable over $`k`; no other block plays any part.
@@ -100,7 +100,7 @@ intertwiner by the image of a block matrix unit on the right, the source's lemma
 image of a block matrix unit by the intertwiner, and the source's intertwining lemma in
 [src/Lib/GaloisRep/Pseudocharacter/SemisimpleRepresentations.lean](https://github.com/lsernau/grh-lean/blob/cf8d57980d503952316f62ee86a46790e7d60e8c/src/Lib/GaloisRep/Pseudocharacter/SemisimpleRepresentations.lean)
 of [grh-lean](https://github.com/lsernau/grh-lean) (commit
-`cf8d57980d503952316f62ee86a46790e7d60e8c`, Apache 2.0, Copyright 2026 Anthropic, PBC).
+[cf8d57980d503952316f62ee86a46790e7d60e8c](https://github.com/lsernau/grh-lean/commit/cf8d57980d503952316f62ee86a46790e7d60e8c), Apache 2.0, Copyright 2026 Anthropic, PBC).
 
 ## References
 

@@ -11,25 +11,32 @@ public import TauCeti.Algebra.MvPolynomial.Laurent.Polynomial
 public import TauCeti.Algebra.MvPolynomial.Laurent.Sum
 
 import Mathlib.Algebra.MonoidAlgebra.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Denominator vectors and reduced numerators of Laurent polynomials
 
 Every nonzero multivariable Laurent polynomial `p : LaurentRing R K` factors uniquely as
-`MvPolynomial.toLaurent N * AddMonoidAlgebra.single (-d) 1`, where `d : K →₀ ℤ` is the
-coordinatewise denominator vector of `p` (`denominatorVector p`, taking `i ↦ -min_{m ∈ supp p} m i`)
-and `N : MvPolynomial K R` is the reduced numerator (`reducedNumerator p`), a nonzero multivariate
-polynomial divisible by no variable `X i`. Over a commutative semiring without zero divisors,
-`denominatorVector` is additive on products of nonzero elements and `reducedNumerator` is
-multiplicative.
+{forward_lean}`MvPolynomial.toLaurent N * AddMonoidAlgebra.single (-d) 1`, where `d : K →₀ ℤ` is the
+coordinatewise denominator vector of $`p` (`denominatorVector p`, taking
+`i ↦ -min_{m ∈ supp p} m i`) and `N : MvPolynomial K R` is the reduced numerator
+(`reducedNumerator p`), a nonzero multivariate polynomial divisible by no variable `X i`. Over a
+commutative semiring without zero divisors,
+{forward (full := TauCeti.LaurentRing.denominatorVector)}`denominatorVector` is additive on products
+of nonzero elements and {forward (full := TauCeti.LaurentRing.reducedNumerator)}`reducedNumerator`
+is multiplicative.
 
-We also compare `denominatorVector` with `LaurentRing.variableOrder` over a domain, with variable
-reindexing (`LaurentRing.renameEquiv`), with injective coefficient changes
-(`AddMonoidAlgebra.mapRingHom`), and with variable regrouping (`LaurentRing.sumAlgEquiv`).
+We also compare {forward (full := TauCeti.LaurentRing.denominatorVector)}`denominatorVector` with
+{name (full := TauCeti.LaurentRing.variableOrder)}`LaurentRing.variableOrder` over a domain, with
+variable reindexing ({name (full := TauCeti.LaurentRing.renameEquiv)}`LaurentRing.renameEquiv`),
+with injective coefficient changes ({name}`AddMonoidAlgebra.mapRingHom`), and with variable
+regrouping ({name (full := TauCeti.LaurentRing.sumAlgEquiv)}`LaurentRing.sumAlgEquiv`).
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras II: Finite type classification*,
+* S. Fomin and A. Zelevinsky, _Cluster algebras II: Finite type classification_,
   Inventiones Mathematicae 154 (2003), §1 and §5.
 -/
 
@@ -51,9 +58,9 @@ private theorem coeff_support_nonempty_iff {p : LaurentRing R K} :
     p.coeff.support.Nonempty ↔ p ≠ 0 := by
   rw [Finsupp.support_nonempty_iff, ne_eq, coeff_eq_zero]
 
-/-- The denominator vector `d : K →₀ ℤ` of a Laurent polynomial `p`, defined as `0` for `p = 0`
-and as the negated coordinatewise infimum `-inf_{a ∈ supp p} a` for `p ≠ 0`, so that
-`d i = -min_{a ∈ supp p} a i`. -/
+/-- The denominator vector `d : K →₀ ℤ` of a Laurent polynomial {lean}`p`, defined as $`0` for
+$`p = 0` and as the negated coordinatewise infimum $`-\inf_{a \in \operatorname{supp}(p)} a` for
+$`p \ne 0`, so that `d i = -min_{a ∈ supp p} a i`. -/
 def denominatorVector (p : LaurentRing R K) : K →₀ ℤ :=
   open scoped Classical in
   if hp : p = 0 then 0
@@ -64,8 +71,8 @@ theorem denominatorVector_zero : denominatorVector (0 : LaurentRing R K) = 0 := 
   classical
   simp [denominatorVector]
 
-/-- At each variable `i`, the denominator vector of a nonzero Laurent polynomial is the negation
-of the minimum exponent of `i` in its support. -/
+/-- At each variable {lean}`i`, the denominator vector of a nonzero Laurent polynomial is the
+negation of the minimum exponent of {lean}`i` in its support. -/
 theorem denominatorVector_apply {p : LaurentRing R K} (hp : p ≠ 0) (i : K) :
     denominatorVector p i =
       -p.coeff.support.inf' (Finsupp.support_nonempty_iff.mpr (mt coeff_eq_zero.mp hp))
@@ -75,8 +82,8 @@ theorem denominatorVector_apply {p : LaurentRing R K} (hp : p ≠ 0) (i : K) :
     Finset.apply_inf'_eq_inf'_comp _ (fun v : K →₀ ℤ ↦ v i) fun _ _ ↦ Finsupp.inf_apply _ _ _]
   rfl
 
-/-- Every exponent vector in the support of `p` is bounded below coordinatewise by
-`-denominatorVector p`. -/
+/-- Every exponent vector in the support of {lean}`p` is bounded below coordinatewise by
+{lean}`-denominatorVector p`. -/
 theorem neg_denominatorVector_le_of_mem_support {p : LaurentRing R K} {a : K →₀ ℤ}
     (ha : a ∈ p.coeff.support) (i : K) :
     -denominatorVector p i ≤ a i := by
@@ -84,8 +91,8 @@ theorem neg_denominatorVector_le_of_mem_support {p : LaurentRing R K} {a : K →
   rw [denominatorVector_apply hp, neg_neg]
   exact Finset.inf'_le (fun b ↦ b i) ha
 
-/-- Every variable attains `-denominatorVector p i` at some exponent vector in the support of a
-nonzero Laurent polynomial `p`. -/
+/-- Every variable attains {lean}`-denominatorVector p i` at some exponent vector in the support of
+a nonzero Laurent polynomial {lean}`p`. -/
 theorem exists_mem_support_eq_neg_denominatorVector {p : LaurentRing R K} (hp : p ≠ 0) (i : K) :
     ∃ a ∈ p.coeff.support, a i = -denominatorVector p i := by
   rw [denominatorVector_apply hp, neg_neg]
@@ -196,8 +203,8 @@ private theorem mul_single_denominatorVector_mem_range_toLaurent (p : LaurentRin
     simp only [addRightEmbedding_apply, add_apply]
     omega
 
-/-- The reduced polynomial numerator `N : MvPolynomial K R` of `p : LaurentRing R K`, satisfying
-`toLaurent N = p * single (denominatorVector p) 1`. -/
+/-- The reduced polynomial numerator `N : MvPolynomial K R` of {lean}`p : LaurentRing R K`,
+satisfying `toLaurent N = p * single (denominatorVector p) 1`. -/
 def reducedNumerator (p : LaurentRing R K) : MvPolynomial K R :=
   ((AlgHom.mem_range _).mp (mul_single_denominatorVector_mem_range_toLaurent p)).choose
 
@@ -206,8 +213,9 @@ theorem toLaurent_reducedNumerator (p : LaurentRing R K) :
     MvPolynomial.toLaurent (reducedNumerator p) = p * single (denominatorVector p) (1 : R) :=
   ((AlgHom.mem_range _).mp (mul_single_denominatorVector_mem_range_toLaurent p)).choose_spec
 
-/-- Every Laurent polynomial factors as `toLaurent (reducedNumerator p)` times the monomial
-`single (-denominatorVector p) 1`. -/
+/-- Every Laurent polynomial factors as
+$`\operatorname{toLaurent}(\operatorname{reducedNumerator}(p))` times the monomial
+{lean}`single (-denominatorVector p) 1`. -/
 theorem eq_toLaurent_reducedNumerator_mul_single (p : LaurentRing R K) :
     p = MvPolynomial.toLaurent (reducedNumerator p) * single (-denominatorVector p) (1 : R) := by
   rw [toLaurent_reducedNumerator, mul_assoc, single_mul_single, add_neg_cancel, mul_one, ← one_def,
@@ -283,8 +291,8 @@ theorem reducedNumerator_toLaurent_of_forall_not_X_dvd {q : MvPolynomial K R} (h
     mul_one]
 
 /-- Uniqueness of the reduced numerator and denominator vector: any factorization
-`p = toLaurent N * single (-d) 1` with `N ≠ 0` divisible by no variable recovers
-`d = denominatorVector p` and `N = reducedNumerator p`. -/
+`p = toLaurent N * single (-d) 1` with $`N \ne 0` divisible by no variable recovers
+{lean}`d = denominatorVector p` and {lean}`N = reducedNumerator p`. -/
 theorem eq_denominatorVector_and_reducedNumerator_of_eq_toLaurent_mul_single
     {p : LaurentRing R K} {d : K →₀ ℤ} {N : MvPolynomial K R} (hN : N ≠ 0)
     (hX : ∀ i, ¬ MvPolynomial.X i ∣ N)
@@ -329,13 +337,14 @@ private theorem denominatorVector_and_reducedNumerator_mul
     rw [mul_mul_mul_comm, ← map_mul, single_mul_single, mul_one, ← neg_add]
   exact eq_denominatorVector_and_reducedNumerator_of_eq_toLaurent_mul_single hpqN hX hfac
 
-/-- Over a commutative semiring without zero divisors, `denominatorVector` is additive on
+/-- Over a commutative semiring without zero divisors, {name}`denominatorVector` is additive on
 nonzero products. -/
 theorem denominatorVector_mul {p q : LaurentRing R K} (hp : p ≠ 0) (hq : q ≠ 0) :
     denominatorVector (p * q) = denominatorVector p + denominatorVector q :=
   (denominatorVector_and_reducedNumerator_mul hp hq).1.symm
 
-/-- Over a commutative semiring without zero divisors, `reducedNumerator` is multiplicative. -/
+/-- Over a commutative semiring without zero divisors, {name}`reducedNumerator` is multiplicative.
+-/
 theorem reducedNumerator_mul (p q : LaurentRing R K) :
     reducedNumerator (p * q) = reducedNumerator p * reducedNumerator q := by
   rcases eq_or_ne p 0 with rfl | hp
@@ -344,8 +353,8 @@ theorem reducedNumerator_mul (p q : LaurentRing R K) :
   · simp
   exact (denominatorVector_and_reducedNumerator_mul hp hq).2.symm
 
-/-- Over a nontrivial commutative semiring without zero divisors, `denominatorVector` scales by
-the exponent on powers of nonzero Laurent polynomials. -/
+/-- Over a nontrivial commutative semiring without zero divisors, {name}`denominatorVector` scales
+by the exponent on powers of nonzero Laurent polynomials. -/
 theorem denominatorVector_pow [Nontrivial R] {p : LaurentRing R K} (hp : p ≠ 0) (n : ℕ) :
     denominatorVector (p ^ n) = n • denominatorVector p := by
   induction n with
@@ -353,8 +362,8 @@ theorem denominatorVector_pow [Nontrivial R] {p : LaurentRing R K} (hp : p ≠ 0
   | succ n ih =>
     rw [pow_succ, denominatorVector_mul (pow_ne_zero n hp) hp, ih, succ_nsmul]
 
-/-- Over a nontrivial commutative semiring without zero divisors, `reducedNumerator` commutes with
-natural powers. -/
+/-- Over a nontrivial commutative semiring without zero divisors, {name}`reducedNumerator` commutes
+with natural powers. -/
 theorem reducedNumerator_pow [Nontrivial R] (p : LaurentRing R K) (n : ℕ) :
     reducedNumerator (p ^ n) = reducedNumerator p ^ n := by
   induction n with

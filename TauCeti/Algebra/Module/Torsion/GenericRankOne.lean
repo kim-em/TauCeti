@@ -12,23 +12,27 @@ public import Mathlib.RingTheory.Localization.FractionRing
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import Mathlib.RingTheory.Localization.Module
 import TauCeti.Algebra.Module.Torsion.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torsion-free modules of generic rank one
 
-Let `R` be a domain with fraction field `F`, and `M` a torsion-free `R`-module whose generic fibre
-`F ⊗[R] M` is a line. Then `M` embeds in that line, so any two elements of `M` are commensurable:
-for `s ≠ 0`, every `t` satisfies `a • t = b • s` with `a ≠ 0`. Hence `M ⧸ R • s` is a torsion
-module, and when `M` is finitely generated and `R` has finite quotients by nonzero ideals, such as
-the ring of integers of a number field, the multiples of `s` have finite index in `M`. This is the
-finiteness of the index `#(L / 𝓞 K • s)` of a section `s` of a line bundle `L` over `Spec 𝓞 K`.
+Let $`R` be a domain with fraction field $`F`, and $`M` a torsion-free $`R`-module whose generic
+fibre $`F \otimes_{R} M` is a line. Then $`M` embeds in that line, so any two elements of $`M` are
+commensurable: for $`s \ne 0`, every $`t` satisfies $`a \cdot t = b \cdot s` with $`a \ne 0`. Hence
+$`M / R \cdot s` is a torsion module, and when $`M` is finitely generated and $`R` has finite
+quotients by nonzero ideals, such as the ring of integers of a number field, the multiples of $`s`
+have finite index in $`M`. This is the finiteness of the index $`\#(L / \mathcal{O} K \cdot s)` of a
+section $`s` of a line bundle $`L` over $`\operatorname{Spec} \mathcal{O} K`.
 
 ## Main results
 
-* `Module.exists_smul_eq_smul_of_finrank_eq_one`: elements of a torsion-free module of generic
-  rank one are commensurable.
-* `Module.finite_quotient_span_singleton_of_finrank_eq_one`: a nonzero element of a finitely
-  generated torsion-free module of generic rank one over a ring with finite quotients has
+* {forward}`Module.exists_smul_eq_smul_of_finrank_eq_one`: elements of a torsion-free module of
+  generic rank one are commensurable.
+* {forward}`Module.finite_quotient_span_singleton_of_finrank_eq_one`: a nonzero element of a
+  finitely generated torsion-free module of generic rank one over a ring with finite quotients has
   multiples of finite index.
 -/
 
@@ -41,9 +45,10 @@ namespace Module
 variable {R F M : Type*} [CommRing R] [Field F] [Algebra R F] [IsFractionRing R F]
   [AddCommGroup M] [Module R M] [Module.IsTorsionFree R M]
 
-/-- **Elements of a module of generic rank one are commensurable.** If `M` is a torsion-free
-module over a domain `R` with fraction field `F` and `F ⊗[R] M` is a line, then for `s ≠ 0` every
-`t : M` satisfies `a • t = b • s` for some `a ≠ 0` and `b` in `R`. -/
+/-- *Elements of a module of generic rank one are commensurable.* If {lean}`M` is a torsion-free
+module over a domain {lean}`R` with fraction field {lean}`F` and $`F \otimes_{R} M` is a line, then
+for $`s \ne 0` every $`t : M` satisfies $`a \cdot t = b \cdot s` for some $`a \ne 0` and $`b` in
+{lean}`R`. -/
 theorem exists_smul_eq_smul_of_finrank_eq_one (h : finrank F (F ⊗[R] M) = 1) {s : M}
     (hs : s ≠ 0) (t : M) : ∃ a b : R, a ≠ 0 ∧ a • t = b • s := by
   -- `R` is a domain, since its fraction ring `F` is a field.
@@ -61,9 +66,10 @@ theorem exists_smul_eq_smul_of_finrank_eq_one (h : finrank F (F ⊗[R] M) = 1) {
   refine ⟨a, b, nonZeroDivisors.ne_zero ha, hinj ?_⟩
   simp [← hc, ← smul_assoc, Algebra.smul_def, mul_div_cancel₀ _ ha']
 
-/-- **Multiples of an element of a module of generic rank one have finite index.** If `M` is a
-finitely generated torsion-free module over a domain `R` with finite quotients and fraction field
-`F`, and `F ⊗[R] M` is a line, then `M ⧸ R • s` is finite for every `s ≠ 0`. -/
+/-- *Multiples of an element of a module of generic rank one have finite index.* If {lean}`M` is a
+finitely generated torsion-free module over a domain {lean}`R` with finite quotients and fraction
+field {lean}`F`, and $`F \otimes_{R} M` is a line, then $`M / R \cdot s` is finite for every
+$`s \ne 0`. -/
 theorem finite_quotient_span_singleton_of_finrank_eq_one [Ring.HasFiniteQuotients R]
     [Module.Finite R M] (h : finrank F (F ⊗[R] M) = 1) {s : M} (hs : s ≠ 0) :
     Finite (M ⧸ Submodule.span R {s}) := by

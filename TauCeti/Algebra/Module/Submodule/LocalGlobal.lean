@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Span.Basic
 public import Mathlib.RingTheory.Ideal.Maximal
 
+set_option doc.verso true
+
 /-!
 # A local criterion for submodule membership
 
@@ -17,7 +19,8 @@ The ideal of scalars sending the element into the submodule must then be the uni
 
 public section
 
-/-- If every maximal ideal avoids some scalar sending `x` into `N`, then `x` belongs to `N`. -/
+/-- If every maximal ideal avoids some scalar sending {lean}`x` into {lean}`N`, then {lean}`x`
+belongs to {lean}`N`. -/
 lemma Submodule.mem_of_forall_maximal_exists_smul_mem {R M : Type*} [CommSemiring R]
     [AddCommMonoid M] [Module R M] (N : Submodule R M) (x : M)
     (h : ∀ q : Ideal R, q.IsMaximal → ∃ e : R, e ∉ q ∧ e • x ∈ N) : x ∈ N := by

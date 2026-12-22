@@ -19,75 +19,87 @@ public import TauCeti.Algebra.Module.LocalizedModule.Submodule
 import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 import TauCeti.Algebra.Module.Lattice
 import TauCeti.LinearAlgebra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite projective lattices
 
-Let `K` be a commutative `B`-algebra and `V` a `K`-module. A *finite projective lattice* in `V`
-is a finitely generated projective `B`-submodule `Λ` of `V` whose `K`-span is all of `V`.
+Let $`K` be a commutative $`B`-algebra and $`V` a $`K`-module. A _finite projective lattice_ in $`V`
+is a finitely generated projective $`B`-submodule $`\Lambda` of $`V` whose $`K`-span is all of $`V`.
 
-For `B = W(R)` the Witt vectors of a perfect `𝔽_p`-algebra `R`, `K = W(R)[1/p]` and `V = K ^ n`,
-these are the `R`-points of the Witt vector affine Grassmannian of `GL_n`; for `B = R⟦t⟧` and
-`K = R((t))` they are the `R`-points of the classical affine Grassmannian of `GL_n`. This file
-develops the algebraic carrier over an arbitrary coefficient algebra:
+For $`B = W(R)` the Witt vectors of a perfect $`\mathbb{F}_p`-algebra $`R`, $`K = W(R)[1/p]` and
+$`V = K^n`, these are the $`R`-points of the Witt vector affine Grassmannian of
+$`\operatorname{GL}_n`; for $`B = R[[t]]` and $`K = R((t))` they are the $`R`-points of the
+classical affine Grassmannian of $`\operatorname{GL}_n`. This file develops the algebraic carrier
+over an arbitrary coefficient algebra:
 
 * lattices are determined by their underlying submodules, and finite projectivity carries no
-  further data (`TauCeti.ProjectiveLattice.ext`);
-* when `B → K` is injective and `ι` is finite, the image of `ι → B` in `ι → K` is a lattice, the
-  *standard lattice* (`TauCeti.ProjectiveLattice.standard`);
+  further data ({forward}`TauCeti.ProjectiveLattice.ext`);
+* when $`B \to K` is injective and $`\iota` is finite, the image of $`\iota \to B` in $`\iota \to K`
+  is a lattice, the _standard lattice_ ({forward}`TauCeti.ProjectiveLattice.standard`);
 * the zero module has exactly one lattice, its zero submodule, while in a nonzero module no
   lattice is zero;
-* `K`-linear automorphisms of `V`, such as the elements of `GL_n(K)` acting on `K ^ n`, act on
-  lattices (`TauCeti.ProjectiveLattice.map`);
-* when `K` is a localization of `B` at `S`, every lattice is a full lattice in the sense of
-  `Submodule.IsFullLattice`, and any two lattices are commensurable: an element of `S` multiplies
-  one into the other (`TauCeti.ProjectiveLattice.exists_smul_mem`). For `S` the powers of `p`
-  these are the two pole bounds `p ^ a • Λ' ⊆ Λ ⊆ p ^ (-b) • Λ'`;
-* lattices base change along coefficient maps `B → B'` whenever `K' = B'[S⁻¹]` and `B' → K'` is
-  injective (as for `W(R) → W(R')`): the `B'`-span of the image of `Λ` is a lattice isomorphic to
-  `B' ⊗[B] Λ` (`TauCeti.ProjectiveLattice.baseChange`). This gives the base change map on lattices
-  along `B → B'`, and it carries the standard lattice to the standard lattice;
-* `GL ι K` acts on lattices in `ι → K`, and when `B → K` is injective the stabilizer of the
-  standard lattice is the image of `GL ι B` (`TauCeti.ProjectiveLattice.stabilizer_standard`), so
-  `g • standard` depends exactly on the left coset of `g` modulo this image.
-  When moreover `K` is a localization of `B`, the orbit of the standard lattice consists of the
-  lattices that are free over `B`, and the cosets are in bijection with the free lattices
-  (`TauCeti.ProjectiveLattice.quotientEquivFree`), so for a local ring `B`, such as `R⟦t⟧` for a
-  field `R` or the valuation ring of a discretely valued field, `GL ι K` acts transitively on
-  lattices (`TauCeti.ProjectiveLattice.isPretransitive`).
+* $`K`-linear automorphisms of $`V`, such as the elements of $`\operatorname{GL}_n(K)` acting on
+  $`K^n`, act on lattices ({forward}`TauCeti.ProjectiveLattice.map`);
+* when $`K` is a localization of $`B` at $`S`, every lattice is a full lattice in the sense of
+  {name}`Submodule.IsFullLattice`, and any two lattices are commensurable: an element of $`S`
+  multiplies one into the other ({forward}`TauCeti.ProjectiveLattice.exists_smul_mem`). For $`S` the
+  powers of $`p` these are the two pole bounds
+  $`p^a \cdot \Lambda' \subseteq \Lambda \subseteq p^{-b} \cdot \Lambda'`;
+* lattices base change along coefficient maps $`B \to B'` whenever $`K' = B'[S^{-1}]` and
+  $`B' \to K'` is injective (as for $`W(R) \to W(R')`): the $`B'`-span of the image of $`\Lambda` is
+  a lattice isomorphic to $`B' \otimes_{B} \Lambda`
+  ({forward}`TauCeti.ProjectiveLattice.baseChange`). This gives the base change map on lattices
+  along $`B \to B'`, and it carries the standard lattice to the standard lattice;
+* $`\operatorname{GL} \iota K` acts on lattices in $`\iota \to K`, and when $`B \to K` is injective
+  the stabilizer of the standard lattice is the image of $`\operatorname{GL} \iota B`
+  ({forward}`TauCeti.ProjectiveLattice.stabilizer_standard`), so $`g \cdot \operatorname{standard}`
+  depends exactly on the left coset of $`g` modulo this image. When moreover $`K` is a localization
+  of $`B`, the orbit of the standard lattice consists of the lattices that are free over $`B`, and
+  the cosets are in bijection with the free lattices
+  ({forward}`TauCeti.ProjectiveLattice.quotientEquivFree`), so for a local ring $`B`, such as
+  $`R[[t]]` for a field $`R` or the valuation ring of a discretely valued field,
+  $`\operatorname{GL} \iota K` acts transitively on lattices
+  ({forward}`TauCeti.ProjectiveLattice.isPretransitive`).
 
 ## Main declarations
 
-* `TauCeti.ProjectiveLattice B K V`: finitely generated projective `B`-submodules of `V` spanning
-  `V` over `K`.
-* `TauCeti.ProjectiveLattice.standard`: the image of `ι → B` in `ι → K`.
-* `TauCeti.ProjectiveLattice.mem_standard`: a vector lies in the standard lattice exactly when all
-  its coordinates come from `B`.
-* `TauCeti.ProjectiveLattice.map`: the image of a lattice under a `K`-linear equivalence, giving
-  the action of `V ≃ₗ[K] V` on lattices in `V`.
-* `TauCeti.ProjectiveLattice.isFullLattice`: over a localization, a lattice is a full lattice.
-* `TauCeti.ProjectiveLattice.exists_smul_mem`: commensurability of lattices over a localization.
-* `TauCeti.ProjectiveLattice.baseChange` and `TauCeti.ProjectiveLattice.baseChangeEquiv`: base
-  change of lattices along `B → B'`, and its identification with `B' ⊗[B] Λ`.
-* `TauCeti.ProjectiveLattice.baseChange_standard`: base change preserves the standard lattice.
-* `TauCeti.ProjectiveLattice.baseChange_map` and `TauCeti.ProjectiveLattice.baseChange_GL_smul`:
-  base change commutes with compatible linear equivalences, such as the action of the general
-  linear group.
-* `TauCeti.ProjectiveLattice.stabilizer_standard`: the stabilizer of the standard lattice in
-  `GL ι K` is the image of `GL ι B`.
-* `TauCeti.ProjectiveLattice.smul_standard_eq_smul_standard_iff`: two elements of `GL ι K` send
-  the standard lattice to the same lattice exactly when they lie in the same left coset of the
-  image of `GL ι B`.
-* `TauCeti.ProjectiveLattice.exists_GL_smul_standard_eq_iff`: over a localization, a lattice is
-  a translate of the standard lattice exactly when it is free.
-* `TauCeti.ProjectiveLattice.quotientEquivFree`: over a localization, the left cosets of the
-  image of `GL ι B` in `GL ι K` are the free lattices.
-* `TauCeti.ProjectiveLattice.isPretransitive`: over a local ring, `GL ι K` acts transitively on
-  lattices.
+* {forward}`TauCeti.ProjectiveLattice` $`B` $`K` $`V`: finitely generated projective $`B`-submodules
+  of $`V` spanning $`V` over $`K`.
+* {forward}`TauCeti.ProjectiveLattice.standard`: the image of $`\iota \to B` in $`\iota \to K`.
+* {forward}`TauCeti.ProjectiveLattice.mem_standard`: a vector lies in the standard lattice exactly
+  when all its coordinates come from $`B`.
+* {forward}`TauCeti.ProjectiveLattice.map`: the image of a lattice under a $`K`-linear equivalence,
+  giving the action of the $`K`-linear automorphisms of $`V` on lattices in $`V`.
+* {forward}`TauCeti.ProjectiveLattice.isFullLattice`: over a localization, a lattice is a full
+  lattice.
+* {forward}`TauCeti.ProjectiveLattice.exists_smul_mem`: commensurability of lattices over a
+  localization.
+* {forward}`TauCeti.ProjectiveLattice.baseChange` and
+  {forward}`TauCeti.ProjectiveLattice.baseChangeEquiv`: base change of lattices along $`B \to B'`,
+  and its identification with $`B' \otimes_{B} \Lambda`.
+* {forward}`TauCeti.ProjectiveLattice.baseChange_standard`: base change preserves the standard
+  lattice.
+* {forward}`TauCeti.ProjectiveLattice.baseChange_map` and
+  {forward}`TauCeti.ProjectiveLattice.baseChange_GL_smul`: base change commutes with compatible
+  linear equivalences, such as the action of the general linear group.
+* {forward}`TauCeti.ProjectiveLattice.stabilizer_standard`: the stabilizer of the standard lattice
+  in $`\operatorname{GL} \iota K` is the image of $`\operatorname{GL} \iota B`.
+* {forward}`TauCeti.ProjectiveLattice.smul_standard_eq_smul_standard_iff`: two elements of
+  $`\operatorname{GL} \iota K` send the standard lattice to the same lattice exactly when they lie
+  in the same left coset of the image of $`\operatorname{GL} \iota B`.
+* {forward}`TauCeti.ProjectiveLattice.exists_GL_smul_standard_eq_iff`: over a localization, a
+  lattice is a translate of the standard lattice exactly when it is free.
+* {forward}`TauCeti.ProjectiveLattice.quotientEquivFree`: over a localization, the left cosets of
+  the image of $`\operatorname{GL} \iota B` in $`\operatorname{GL} \iota K` are the free lattices.
+* {forward}`TauCeti.ProjectiveLattice.isPretransitive`: over a local ring,
+  $`\operatorname{GL} \iota K` acts transitively on lattices.
 
 ## References
 
-* B. Bhatt and P. Scholze, *Projectivity of the Witt vector affine Grassmannian*, Invent. Math.
+* B. Bhatt and P. Scholze, _Projectivity of the Witt vector affine Grassmannian_, Invent. Math.
   209 (2017), §§8–9.
 -/
 
@@ -95,17 +107,18 @@ public section
 
 namespace TauCeti
 
-/-- A *finite projective lattice* in a `K`-module `V`, for a commutative `B`-algebra `K`: a
-finitely generated projective `B`-submodule of `V` whose `K`-span is `V`. -/
+/-- A _finite projective lattice_ in a {lean}`K`-module {lean}`V`, for a commutative
+{lean}`B`-algebra {lean}`K`: a finitely generated projective {lean}`B`-submodule of {lean}`V` whose
+{lean}`K`-span is {lean}`V`. -/
 structure ProjectiveLattice (B K V : Type*) [CommRing B] [CommRing K] [Algebra B K]
     [AddCommGroup V] [Module B V] [Module K V] [IsScalarTower B K V] where
-  /-- The underlying `B`-submodule of the lattice. -/
+  /-- The underlying {lean}`B`-submodule of the lattice. -/
   toSubmodule : Submodule B V
-  /-- A lattice is finitely generated over `B`. -/
+  /-- A lattice is finitely generated over {lean}`B`. -/
   fg : toSubmodule.FG
-  /-- A lattice is projective over `B`. -/
+  /-- A lattice is projective over {lean}`B`. -/
   projective : Module.Projective B toSubmodule
-  /-- A lattice spans the ambient module over `K`. -/
+  /-- A lattice spans the ambient module over {lean}`K`. -/
   span_eq_top : Submodule.span K (toSubmodule : Set V) = ⊤
 
 namespace ProjectiveLattice
@@ -166,7 +179,7 @@ instance (Λ : ProjectiveLattice B K V) : Module.Finite B Λ.toSubmodule :=
 instance (Λ : ProjectiveLattice B K V) : Module.Projective B Λ.toSubmodule :=
   Λ.projective
 
-/-- The `K`-span of a lattice is the whole ambient module. -/
+/-- The {lean}`K`-span of a lattice is the whole ambient module. -/
 @[simp]
 theorem span_coe_eq_top (Λ : ProjectiveLattice B K V) : Submodule.span K (Λ : Set V) = ⊤ :=
   Λ.span_eq_top
@@ -201,8 +214,8 @@ section Standard
 
 variable (B K) (ι : Type*) [Finite ι] [FaithfulSMul B K]
 
-/-- The *standard lattice* in `ι → K`: the image of `ι → B` under the coordinatewise map
-`B → K`, which is assumed injective. -/
+/-- The _standard lattice_ in $`\iota \to K`: the image of $`\iota \to B` under the coordinatewise
+map $`B \to K`, which is assumed injective. -/
 noncomputable def standard : ProjectiveLattice B K (ι → K) where
   toSubmodule := LinearMap.range ((Algebra.linearMap B K).compLeft ι)
   fg := by
@@ -224,7 +237,7 @@ theorem toSubmodule_standard :
     (standard B K ι).toSubmodule = LinearMap.range ((Algebra.linearMap B K).compLeft ι) :=
   (rfl)
 
-/-- A vector lies in the standard lattice exactly when all its coordinates come from `B`. -/
+/-- A vector lies in the standard lattice exactly when all its coordinates come from {lean}`B`. -/
 @[simp]
 theorem mem_standard {x : ι → K} :
     x ∈ standard B K ι ↔ ∀ i, x i ∈ Set.range (algebraMap B K) := by
@@ -235,7 +248,7 @@ theorem mem_standard {x : ι → K} :
 theorem single_one_mem_standard [DecidableEq ι] (i : ι) : Pi.single i (1 : K) ∈ standard B K ι :=
   mem_toSubmodule.mp (LinearMap.mem_range.mpr ⟨Pi.single i 1, by simp⟩)
 
-/-- The `B`-span of the standard basis vectors is the standard lattice. -/
+/-- The {lean}`B`-span of the standard basis vectors is the standard lattice. -/
 theorem toSubmodule_standard_eq_span [DecidableEq ι] :
     (standard B K ι).toSubmodule = Submodule.span B (Set.range fun i ↦ Pi.single i (1 : K)) := by
   rw [toSubmodule_standard, LinearMap.range_eq_map, ← (Pi.basisFun B ι).span_eq,
@@ -245,7 +258,7 @@ theorem toSubmodule_standard_eq_span [DecidableEq ι] :
   by_cases h : j = i <;> simp [h]
 
 variable (K ι) in
-/-- When `B = K`, the standard lattice is the whole space. -/
+/-- When $`B = K`, the standard lattice is the whole space. -/
 @[simp]
 theorem toSubmodule_standard_self : (standard K K ι).toSubmodule = ⊤ :=
   eq_top_iff.mpr fun x _ ↦ mem_standard.mpr fun i ↦ ⟨x i, rfl⟩
@@ -256,7 +269,7 @@ section Map
 
 variable {W : Type*} [AddCommGroup W] [Module B W] [Module K W] [IsScalarTower B K W]
 
-/-- The image of a lattice under a `K`-linear equivalence. -/
+/-- The image of a lattice under a {lean}`K`-linear equivalence. -/
 noncomputable def map (e : V ≃ₗ[K] W) (Λ : ProjectiveLattice B K V) : ProjectiveLattice B K W where
   toSubmodule := Λ.toSubmodule.map (e.restrictScalars B : V →ₗ[B] W)
   fg := Λ.fg.map _
@@ -291,7 +304,8 @@ theorem map_trans {U : Type*} [AddCommGroup U] [Module B U] [Module K U] [IsScal
     Λ.map (e.trans f) = (Λ.map e).map f :=
   ext fun _ ↦ by simp
 
-/-- The group of `K`-linear automorphisms of `V` acts on lattices in `V` by taking images. -/
+/-- The group of {lean}`K`-linear automorphisms of {lean}`V` acts on lattices in {lean}`V` by taking
+images. -/
 noncomputable instance : MulAction (V ≃ₗ[K] V) (ProjectiveLattice B K V) where
   smul e Λ := Λ.map e
   one_smul := map_refl
@@ -309,16 +323,18 @@ end Map
 
 section Localization
 
-/-- When `K` is a localization of `B`, every finite projective lattice is a full lattice. -/
+/-- When {lean}`K` is a localization of {lean}`B`, every finite projective lattice is a full
+lattice. -/
 theorem isFullLattice (S : Submonoid B) [IsLocalization S K] (Λ : ProjectiveLattice B K V) :
     Λ.toSubmodule.IsFullLattice K where
   fg := Λ.fg
   linearIndepOn _ _ h := h.localization (Rₛ := K) S
   span_eq_top := Λ.span_eq_top
 
-/-- **Commensurability.** When `K` is a localization of `B` at `S`, a single element of `S`
-multiplies a lattice into any other lattice. For `ι → K` and the standard lattice this bounds the
-denominators of a lattice, and the poles of the standard lattice with respect to it. -/
+/-- *Commensurability.* When {lean}`K` is a localization of {lean}`B` at {lean}`S`, a single element
+of {lean}`S` multiplies a lattice into any other lattice. For $`\iota \to K` and the standard
+lattice this bounds the denominators of a lattice, and the poles of the standard lattice with
+respect to it. -/
 theorem exists_smul_mem (S : Submonoid B) [IsLocalization S K] (Λ Λ' : ProjectiveLattice B K V) :
     ∃ s ∈ S, ∀ x ∈ Λ, s • x ∈ Λ' :=
   Λ.fg.exists_smul_mem_of_le_span (F := K) S (M := Λ'.toSubmodule) (by simp)
@@ -336,8 +352,8 @@ variable [Algebra B B'] [Algebra K K'] [Algebra B K'] [IsScalarTower B K K']
 variable [Module B V'] [Module K V'] [IsScalarTower K K' V'] [IsScalarTower B K V']
   [IsScalarTower B B' V'] [IsScalarTower B K' V']
 
-/-- The `B'`-linear map `B' ⊗[B] Λ → V'` induced by a `K`-linear map `f : V → V'`; its image is
-the base change of `Λ` along `f`. -/
+/-- The {lean}`B'`-linear map $`B' \otimes_{B} \Lambda \to V'` induced by a {lean}`K`-linear map
+$`f : V \to V'`; its image is the base change of {lean}`Λ` along {lean}`f`. -/
 noncomputable def baseChangeMap (f : V →ₗ[K] V') (Λ : ProjectiveLattice B K V) :
     B' ⊗[B] Λ.toSubmodule →ₗ[B'] V' :=
   ((f.restrictScalars B) ∘ₗ Λ.toSubmodule.subtype).liftBaseChange B'
@@ -355,9 +371,9 @@ variable (S : Submonoid B) [IsLocalization S K]
   [IsLocalization (Algebra.algebraMapSubmonoid B' S) K']
 include S
 
-/-- If `K` is a localization of `B` at `S`, `K'` the corresponding localization of `B'`, and
-`V'` the base change of `V` along `K → K'`, then `B' ⊗[B] Λ → V'` is a localization at the image
-of `S`. -/
+/-- If {lean}`K` is a localization of {lean}`B` at {lean}`S`, {lean}`K'` the corresponding
+localization of {lean}`B'`, and {lean}`V'` the base change of {lean}`V` along $`K \to K'`, then
+$`B' \otimes_{B} \Lambda \to V'` is a localization at the image of {lean}`S`. -/
 theorem isLocalizedModule_baseChangeMap {f : V →ₗ[K] V'} (hf : IsBaseChange K' f)
     (Λ : ProjectiveLattice B K V) :
     IsLocalizedModule (Algebra.algebraMapSubmonoid B' S) (baseChangeMap f Λ) := by
@@ -372,7 +388,7 @@ theorem isLocalizedModule_baseChangeMap {f : V →ₗ[K] V'} (hf : IsBaseChange 
 
 variable [FaithfulSMul B' K']
 
-/-- If moreover `B' → K'` is injective, then `B' ⊗[B] Λ → V'` is injective. -/
+/-- If moreover $`B' \to K'` is injective, then $`B' \otimes_{B} \Lambda \to V'` is injective. -/
 theorem baseChangeMap_injective {f : V →ₗ[K] V'} (hf : IsBaseChange K' f)
     (Λ : ProjectiveLattice B K V) : Function.Injective (baseChangeMap (B' := B') f Λ) := by
   have := Λ.isLocalizedModule_baseChangeMap (B' := B') S hf
@@ -384,9 +400,10 @@ theorem baseChangeMap_injective {f : V →ₗ[K] V'} (hf : IsBaseChange K' f)
   exact Module.Flat.isSMulRegular_of_nonZeroDivisors (M := B' ⊗[B] Λ.toSubmodule) hc0
 
 variable (B') in
-/-- The *base change* of a lattice along a base change `f : V → V'` of `K`-modules to `K'`, where
-`K'` is the localization of `B'` at the image of `S`: the `B'`-span of the image of the lattice.
-It is isomorphic to `B' ⊗[B] Λ` (`TauCeti.ProjectiveLattice.baseChangeEquiv`). -/
+/-- The _base change_ of a lattice along a base change $`f : V \to V'` of {lean}`K`-modules to
+{lean}`K'`, where {lean}`K'` is the localization of {lean}`B'` at the image of {lean}`S`: the
+{lean}`B'`-span of the image of the lattice. It is isomorphic to $`B' \otimes_{B} \Lambda`
+({forward}`TauCeti.ProjectiveLattice.baseChangeEquiv`). -/
 noncomputable def baseChange {f : V →ₗ[K] V'} (hf : IsBaseChange K' f)
     (Λ : ProjectiveLattice B K V) : ProjectiveLattice B' K' V' where
   toSubmodule := Submodule.span B' (f '' Λ)
@@ -414,7 +431,8 @@ theorem apply_mem_baseChange {f : V →ₗ[K] V'} (hf : IsBaseChange K' f)
   Submodule.subset_span ⟨x, hx, rfl⟩
 
 variable (B') in
-/-- The base change of a lattice `Λ` is isomorphic to the scalar extension `B' ⊗[B] Λ`. -/
+/-- The base change of a lattice {lean}`Λ` is isomorphic to the scalar extension
+$`B' \otimes_{B} \Lambda`. -/
 noncomputable def baseChangeEquiv {f : V →ₗ[K] V'} (hf : IsBaseChange K' f)
     (Λ : ProjectiveLattice B K V) :
     B' ⊗[B] Λ.toSubmodule ≃ₗ[B'] (Λ.baseChange B' S hf).toSubmodule :=
@@ -427,8 +445,8 @@ theorem baseChangeEquiv_tmul {f : V →ₗ[K] V'} (hf : IsBaseChange K' f)
     (Λ.baseChangeEquiv B' S hf (b ⊗ₜ x) : V') = b • f x := by
   simp [baseChangeEquiv]
 
-/-- The base change of the standard lattice in `ι → K` along the coordinatewise map
-`ι → K → ι → K'` is the standard lattice in `ι → K'`. -/
+/-- The base change of the standard lattice in $`\iota \to K` along the coordinatewise map
+$`\iota \to K \to \iota \to K'` is the standard lattice in $`\iota \to K'`. -/
 theorem baseChange_standard [FaithfulSMul B K] (ι : Type*) [Finite ι] :
     (standard B K ι).baseChange B' S (.finitePow ι (.linearMap K K')) =
       standard B' K' ι := by
@@ -457,9 +475,10 @@ variable {W W' : Type*} [AddCommGroup W] [Module B W] [Module K W] [IsScalarTowe
   [Module K W'] [IsScalarTower K K' W'] [IsScalarTower B K W'] [IsScalarTower B B' W']
   [IsScalarTower B K' W']
 
-/-- Base change of lattices commutes with linear equivalences: if `e : V ≃ W` and
-`e' : V' ≃ W'` are compatible with the base changes `f : V → V'` and `g : W → W'`, then the base
-change of the image of `Λ` under `e` is the image under `e'` of the base change of `Λ`. -/
+/-- Base change of lattices commutes with linear equivalences: if $`e : V \simeq W` and
+$`e' : V' \simeq W'` are compatible with the base changes $`f : V \to V'` and $`g : W \to W'`, then
+the base change of the image of {lean}`Λ` under {lean}`e` is the image under {lean}`e'` of the base
+change of {lean}`Λ`. -/
 theorem baseChange_map {f : V →ₗ[K] V'} (hf : IsBaseChange K' f) {g : W →ₗ[K] W'}
     (hg : IsBaseChange K' g) (e : V ≃ₗ[K] W) (e' : V' ≃ₗ[K'] W')
     (he : ∀ v, g (e v) = e' (f v)) (Λ : ProjectiveLattice B K V) :
@@ -481,13 +500,14 @@ open Matrix
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The general linear group `GL ι K` acts on lattices in `ι → K`: a matrix `g` sends `Λ` to its
-image under multiplication by `g`. -/
+/-- The general linear group {lean}`GL ι K` acts on lattices in $`\iota \to K`: a matrix $`g` sends
+$`\Lambda` to its image under multiplication by $`g`. -/
 noncomputable instance : MulAction (GL ι K) (ProjectiveLattice B K (ι → K)) :=
   MulAction.compHom _ ((LinearMap.GeneralLinearGroup.generalLinearEquiv K (ι → K)).toMonoidHom.comp
     GeneralLinearGroup.toLin.toMonoidHom)
 
-/-- The action of `g ∈ GL ι K` on lattices is the action of the linear equivalence of `g`. -/
+/-- The action of $`g \in \operatorname{GL} \iota K` on lattices is the action of the linear
+equivalence of {lean}`g`. -/
 theorem GL_smul_def (g : GL ι K) (Λ : ProjectiveLattice B K (ι → K)) :
     g • Λ = Λ.map (LinearMap.GeneralLinearGroup.generalLinearEquiv K (ι → K)
       (GeneralLinearGroup.toLin g)) :=
@@ -503,7 +523,7 @@ theorem toSubmodule_GL_smul (g : GL ι K) (Λ : ProjectiveLattice B K (ι → K)
     (g • Λ).toSubmodule = Λ.toSubmodule.map ((g : Matrix ι ι K).mulVecLin.restrictScalars B) :=
   (rfl)
 
-/-- The action of `GL ι K` on lattices preserves inclusions. -/
+/-- The action of {lean}`GL ι K` on lattices preserves inclusions. -/
 @[simp]
 protected theorem smul_le_smul_iff (g : GL ι K) {Λ Λ' : ProjectiveLattice B K (ι → K)} :
     g • Λ ≤ g • Λ' ↔ Λ ≤ Λ' :=
@@ -520,7 +540,7 @@ private theorem map_mulVec_mem_standard (M : Matrix ι ι B) {y : ι → K}
   exact mem_standard.mpr fun i ↦ ⟨_, RingHom.map_mulVec _ M x i⟩
 
 omit [DecidableEq ι] in
-/-- A matrix over `K` preserving the standard lattice has entries in `B`. -/
+/-- A matrix over {lean}`K` preserving the standard lattice has entries in {lean}`B`. -/
 private theorem exists_map_eq_of_forall_mulVec_mem_standard {M : Matrix ι ι K}
     (hM : ∀ y ∈ standard B K ι, M *ᵥ y ∈ standard B K ι) :
     ∃ A : Matrix ι ι B, A.map (algebraMap B K) = M := by
@@ -529,7 +549,7 @@ private theorem exists_map_eq_of_forall_mulVec_mem_standard {M : Matrix ι ι K}
   exact ⟨Matrix.of A, Matrix.ext fun i j ↦ by
     rw [Matrix.map_apply, Matrix.of_apply]; simpa [mulVec_single_one] using hA i j⟩
 
-/-- The image of `GL ι B` in `GL ι K` fixes the standard lattice. -/
+/-- The image of {lean}`GL ι B` in {lean}`GL ι K` fixes the standard lattice. -/
 @[simp]
 theorem map_smul_standard (A : GL ι B) :
     GeneralLinearGroup.map (algebraMap B K) A • standard B K ι = standard B K ι := by
@@ -541,8 +561,8 @@ theorem map_smul_standard (A : GL ι B) :
   · rw [mem_GL_smul, ← map_inv, GeneralLinearGroup.val_map_apply]
     exact map_mulVec_mem_standard _ hy
 
-/-- **The stabilizer of the standard lattice.** If `B → K` is injective, the elements of `GL ι K`
-fixing the standard lattice are exactly those of `GL ι B`. -/
+/-- *The stabilizer of the standard lattice.* If $`B \to K` is injective, the elements of
+{lean}`GL ι K` fixing the standard lattice are exactly those of {lean}`GL ι B`. -/
 theorem stabilizer_standard :
     MulAction.stabilizer (GL ι K) (standard B K ι) =
       (GeneralLinearGroup.map (algebraMap B K)).range := by
@@ -565,15 +585,15 @@ theorem stabilizer_standard :
   · rintro _ ⟨A, rfl⟩
     exact map_smul_standard A
 
-/-- The image of the standard lattice under `g ∈ GL ι K` depends only on the left coset of `g`
-modulo the image of `GL ι B`. -/
+/-- The image of the standard lattice under $`g \in \operatorname{GL} \iota K` depends only on the
+left coset of {lean}`g` modulo the image of {lean}`GL ι B`. -/
 @[simp]
 theorem mul_map_smul_standard (g : GL ι K) (A : GL ι B) :
     (g * GeneralLinearGroup.map (algebraMap B K) A) • standard B K ι = g • standard B K ι := by
   rw [mul_smul, map_smul_standard]
 
-/-- If `B → K` is injective, two elements of `GL ι K` send the standard lattice to the same
-lattice exactly when they lie in the same left coset of the image of `GL ι B`. -/
+/-- If $`B \to K` is injective, two elements of {lean}`GL ι K` send the standard lattice to the same
+lattice exactly when they lie in the same left coset of the image of {lean}`GL ι B`. -/
 theorem smul_standard_eq_smul_standard_iff {g g' : GL ι K} :
     g • standard B K ι = g' • standard B K ι ↔
       g⁻¹ * g' ∈ (GeneralLinearGroup.map (algebraMap B K)).range := by
@@ -582,9 +602,9 @@ theorem smul_standard_eq_smul_standard_iff {g g' : GL ι K} :
 variable (S : Submonoid B) [IsLocalization S K]
 include S
 
-/-- **Free lattices form one orbit.** When `K` is a localization of `B` and `B → K` is injective,
-a lattice in `ι → K` is the image of the standard lattice under some element of `GL ι K` exactly
-when it is free over `B`. -/
+/-- *Free lattices form one orbit.* When {lean}`K` is a localization of {lean}`B` and $`B \to K` is
+injective, a lattice in $`\iota \to K` is the image of the standard lattice under some element of
+{lean}`GL ι K` exactly when it is free over {lean}`B`. -/
 theorem exists_GL_smul_standard_eq_iff (Λ : ProjectiveLattice B K (ι → K)) :
     (∃ g : GL ι K, g • standard B K ι = Λ) ↔ Module.Free B Λ.toSubmodule := by
   constructor
@@ -611,9 +631,10 @@ theorem exists_GL_smul_standard_eq_iff (Λ : ProjectiveLattice B K (ι → K)) :
     rw [toSubmodule_map, toSubmodule_standard_eq_span, Submodule.map_span, ← Set.range_comp, hf,
       e.symm.surjective.range_comp, Module.Basis.span_range_extendOfIsFullLattice]
 
-/-- **The free lattices are the cosets.** When `K` is a localization of `B` and `B → K` is
-injective, `g ↦ g • standard` identifies the left cosets of the image of `GL ι B` in `GL ι K` with
-the lattices in `ι → K` that are free over `B`. -/
+/-- *The free lattices are the cosets.* When {lean}`K` is a localization of {lean}`B` and $`B \to K`
+is injective, {lean}`fun g : GL ι K => g • standard B K ι` identifies the left cosets of the image
+of {lean}`GL ι B` in {lean}`GL ι K` with the lattices in $`\iota \to K` that are free over
+{lean}`B`. -/
 noncomputable def quotientEquivFree :
     GL ι K ⧸ (GeneralLinearGroup.map (algebraMap B K)).range ≃
       {Λ : ProjectiveLattice B K (ι → K) // Module.Free B Λ.toSubmodule} :=
@@ -621,22 +642,22 @@ noncomputable def quotientEquivFree :
     ((MulAction.orbitEquivQuotientStabilizer _ (standard B K ι)).symm.trans
       (Equiv.subtypeEquivRight fun Λ ↦ exists_GL_smul_standard_eq_iff S Λ))
 
-/-- The free lattice of the coset of `g` is `g • standard`. -/
+/-- The free lattice of the coset of {lean}`g` is $`g \cdot \operatorname{standard}`. -/
 @[simp]
 theorem coe_quotientEquivFree_mk (g : GL ι K) :
     (quotientEquivFree S (g : GL ι K ⧸ (GeneralLinearGroup.map (algebraMap B K)).range) :
       ProjectiveLattice B K (ι → K)) = g • standard B K ι :=
   MulAction.orbitEquivQuotientStabilizer_symm_apply _ _ g
 
-/-- **Transitivity on lattices over a local ring.** When `B` is local, `K` a localization of `B`
-and `B → K` injective, every lattice in `ι → K` is the image of the standard lattice under some
-element of `GL ι K`. -/
+/-- *Transitivity on lattices over a local ring.* When {lean}`B` is local, {lean}`K` a localization
+of {lean}`B` and $`B \to K` injective, every lattice in $`\iota \to K` is the image of the standard
+lattice under some element of {lean}`GL ι K`. -/
 theorem exists_GL_smul_standard_eq [IsLocalRing B] (Λ : ProjectiveLattice B K (ι → K)) :
     ∃ g : GL ι K, g • standard B K ι = Λ :=
   (exists_GL_smul_standard_eq_iff S Λ).mpr Module.free_of_flat_of_isLocalRing
 
-/-- When `B` is local, `K` a localization of `B` and `B → K` injective, `GL ι K` acts
-transitively on the lattices in `ι → K`. -/
+/-- When {lean}`B` is local, {lean}`K` a localization of {lean}`B` and $`B \to K` injective,
+{lean}`GL ι K` acts transitively on the lattices in $`\iota \to K`. -/
 theorem isPretransitive [IsLocalRing B] :
     MulAction.IsPretransitive (GL ι K) (ProjectiveLattice B K (ι → K)) where
   exists_smul_eq Λ Λ' := by
@@ -657,9 +678,9 @@ variable [Algebra B B'] [Algebra K K'] [Algebra B K'] [IsScalarTower B K K']
 variable (S : Submonoid B) [IsLocalization S K]
   [IsLocalization (Algebra.algebraMapSubmonoid B' S) K'] [FaithfulSMul B' K']
 
-/-- Base change of lattices in `ι → K` along `K → K'` commutes with the action of the general
-linear group: the base change of `g • Λ` is the image of `g` in `GL ι K'` applied to the base
-change of `Λ`. -/
+/-- Base change of lattices in $`\iota \to K` along $`K \to K'` commutes with the action of the
+general linear group: the base change of $`g \cdot \Lambda` is the image of {lean}`g` in
+{lean}`GL ι K'` applied to the base change of {lean}`Λ`. -/
 theorem baseChange_GL_smul (g : GL ι K) (Λ : ProjectiveLattice B K (ι → K)) :
     (g • Λ).baseChange B' S (.finitePow ι (.linearMap K K')) =
       GeneralLinearGroup.map (algebraMap K K') g •

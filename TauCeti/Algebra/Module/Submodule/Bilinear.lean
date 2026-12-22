@@ -6,20 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Module.Submodule.Bilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Associativity of images of submodules under bilinear maps
 
-Mathlib's `Submodule.map₂ f p q` is the submodule spanned by the values `f m n` for `m ∈ p` and
-`n ∈ q`. This file proves that iterated images are associative whenever the bilinear maps are,
-in the form of `Set.image2_assoc`: if `f (g m n) q = f' m (g' n q)` for all `m`, `n` and `q`, then
-`map₂ f (map₂ g p q) r = map₂ f' p (map₂ g' q r)`. For example, the product of submodules of an
-algebra is associative, and so is the tensor product of lattices in scalar extensions.
+Mathlib's {name}`Submodule.map₂` applied to $`f`, $`p` and $`q` is the submodule spanned by the
+values $`f(m, n)` for $`m \in p` and $`n \in q`. This file proves that iterated images are
+associative whenever the bilinear maps are, in the form of {name}`Set.image2_assoc`: if
+$`f(g(m, n), q) = f'(m, g'(n, q))` for all $`m`, $`n` and $`q`, then
+$`\operatorname{map}_2(f, \operatorname{map}_2(g, p, q), r) = \operatorname{map}_2(f', p, \operatorname{map}_2(g', q, r))`.
+For example, the product of submodules of an algebra is associative, and so is the tensor product of
+lattices in scalar extensions.
 
 ## Main results
 
-* `Submodule.map₂_assoc`: the images of three submodules under two associative pairs of bilinear
-  maps agree.
+* {forward}`Submodule.map₂_assoc`: the images of three submodules under two associative pairs of
+  bilinear maps agree.
 -/
 
 public section
@@ -33,9 +38,9 @@ variable {R M N P Q S T : Type*} [CommSemiring R]
   [AddCommMonoid Q] [Module R Q] [AddCommMonoid S] [Module R S] [AddCommMonoid T] [Module R T]
 
 /-- Images of submodules under bilinear maps are associative when the bilinear maps are: if
-`f (g m n) q = f' m (g' n q)` for all `m`, `n` and `q`, then
-`map₂ f (map₂ g p q) r = map₂ f' p (map₂ g' q r)`. This is the submodule version of
-`Set.image2_assoc`. -/
+$`f(g(m, n), q) = f'(m, g'(n, q))` for all $`m`, $`n` and {lean}`q`, then
+{lean}`map₂ f (map₂ g p q) r = map₂ f' p (map₂ g' q r)`. This is the submodule version of
+{name}`Set.image2_assoc`. -/
 theorem map₂_assoc {f : P →ₗ[R] Q →ₗ[R] T} {g : M →ₗ[R] N →ₗ[R] P}
     {f' : M →ₗ[R] S →ₗ[R] T} {g' : N →ₗ[R] Q →ₗ[R] S}
     (h : ∀ m n q, f (g m n) q = f' m (g' n q)) (p : Submodule R M) (q : Submodule R N)

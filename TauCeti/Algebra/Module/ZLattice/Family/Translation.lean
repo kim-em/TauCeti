@@ -6,36 +6,41 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Module.ZLattice.Family.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibrewise translation on a family of tori
 
-For a period family `P : Y → (Λ →ₗ[ℤ] E)`, the vector space `E` acts on the total space
-`(Y × E)/Λ` of the family of tori by translation along the fibres, `v +ᵥ [y, w] = [y, v + w]`
-(`TauCeti.torusFamilyTranslationAddAction`). The action is well defined because translations
-of the vector coordinate commute with the period translations. Its orbits are the fibres of the
-projection to `Y` (`TauCeti.torusFamilyTranslationAddAction_mem_orbit_iff`), and the stabilizer of
-a point is the period lattice `LinearMap.range (P y)` at its base point `y`
-(`TauCeti.torusFamilyTranslationAddAction_stabilizer`). Thus on the fibre over `y` this is the
-translation action of `E` on the torus `E / LinearMap.range (P y)`, and the fibrewise translation
-is how a vector of `E` is added to a point of the family; affine maps of the family are built from
-it in `TauCeti.Algebra.Module.ZLattice.Family.AffineAction`.
+For a period family $`P`, a map sending each point of $`Y` to a $`\mathbb{Z}`-linear map from
+$`\Lambda` to $`E`, the vector space $`E` acts on the total space $`(Y \times E)/\Lambda` of the
+family of tori by translation along the fibres, $`v +_{v} [y, w] = [y, v + w]`
+({forward}`TauCeti.torusFamilyTranslationAddAction`). The action is well defined because
+translations of the vector coordinate commute with the period translations. Its orbits are the
+fibres of the projection to $`Y` ({forward}`TauCeti.torusFamilyTranslationAddAction_mem_orbit_iff`),
+and the stabilizer of a point is the period lattice {name}`LinearMap.range` of $`P(y)` at its base
+point $`y` ({forward}`TauCeti.torusFamilyTranslationAddAction_stabilizer`). Thus on the fibre over
+$`y` this is the translation action of $`E` on the torus $`E / \operatorname{range}(P(y))`, and the
+fibrewise translation is how a vector of $`E` is added to a point of the family; affine maps of the
+family are built from it in {module -checked}`TauCeti.Algebra.Module.ZLattice.Family.AffineAction`.
 
 ## Main definitions
 
-* `TauCeti.torusFamilyTranslationAddAction`: the action of `E` on the family by fibrewise
+* {forward}`TauCeti.torusFamilyTranslationAddAction`: the action of $`E` on the family by fibrewise
   translation.
 
 ## Main results
 
-* `TauCeti.torusFamilyTranslationAddAction_mem_orbit_iff`: the orbits are the fibres.
-* `TauCeti.torusFamilyTranslationAddAction_stabilizer`: the stabilizers are the period lattices.
-* `TauCeti.continuousVAdd_torusFamilyTranslationAddAction`: the action is jointly continuous for a
-  continuous family of periods.
+* {forward}`TauCeti.torusFamilyTranslationAddAction_mem_orbit_iff`: the orbits are the fibres.
+* {forward}`TauCeti.torusFamilyTranslationAddAction_stabilizer`: the stabilizers are the period
+  lattices.
+* {forward}`TauCeti.continuousVAdd_torusFamilyTranslationAddAction`: the action is jointly
+  continuous for a continuous family of periods.
 
 ## References
 
-* Christina Birkenhake and Herbert Lange, *Complex Abelian Varieties*, second edition,
+* Christina Birkenhake and Herbert Lange, _Complex Abelian Varieties_, second edition,
   Grundlehren der mathematischen Wissenschaften 302, Springer, 2004, Chapter 8 (families of
   complex tori given by period matrices).
 -/
@@ -57,9 +62,9 @@ private theorem orbitRel_translate (v : E) (p q : Y × E) :
   rw [AddAction.orbitRel_apply, AddAction.mem_orbit_iff]
   exact ⟨l, by simp [add_assoc]⟩
 
-/-- The action of `E` on the family of tori `(Y × E)/Λ` by fibrewise translation,
-`v +ᵥ [y, w] = [y, v + w]`. It preserves each fibre, and on the fibre over `y` it is the
-translation action of `E` on the torus `E / LinearMap.range (P y)`. -/
+/-- The action of {lean}`E` on the family of tori $`(Y \times E)/\Lambda` by fibrewise translation,
+$`v +_{v} [y, w] = [y, v + w]`. It preserves each fibre, and on the fibre over $`y` it is the
+translation action of {lean}`E` on the torus $`E / \operatorname{range}(P(y))`. -/
 @[instance_reducible]
 def torusFamilyTranslationAddAction :
     letI := periodAddAction P
@@ -73,7 +78,8 @@ def torusFamilyTranslationAddAction :
       induction x using Quotient.inductionOn with
       | h p => exact congrArg (Quotient.mk _) (by simp [add_assoc]) }
 
-/-- Fibrewise translation by `v` sends the class of `(y, w)` to the class of `(y, v + w)`. -/
+/-- Fibrewise translation by {lean}`v` sends the class of $`(y, w)` to the class of $`(y, v + w)`.
+-/
 @[simp] theorem torusFamilyTranslationAddAction_vadd_mk (v : E) (p : Y × E) :
     letI := periodAddAction P
     letI := torusFamilyTranslationAddAction P
@@ -88,7 +94,7 @@ def torusFamilyTranslationAddAction :
   induction x using Quotient.inductionOn with
   | h p => simp
 
-/-- **The orbits of fibrewise translation are the fibres** of the family of tori. -/
+/-- *The orbits of fibrewise translation are the fibres* of the family of tori. -/
 theorem torusFamilyTranslationAddAction_mem_orbit_iff
     {x x' : letI := periodAddAction P; AddAction.orbitRel.Quotient Λ (Y × E)} :
     letI := torusFamilyTranslationAddAction P
@@ -101,7 +107,7 @@ theorem torusFamilyTranslationAddAction_mem_orbit_iff
       refine ⟨q.2 - p.2, congrArg (Quotient.mk _) (Prod.ext ?_ (sub_add_cancel q.2 p.2))⟩
       simpa using h.symm
 
-/-- **The stabilizer of fibrewise translation is the period lattice** at the base point. -/
+/-- *The stabilizer of fibrewise translation is the period lattice* at the base point. -/
 theorem torusFamilyTranslationAddAction_stabilizer
     (x : letI := periodAddAction P; AddAction.orbitRel.Quotient Λ (Y × E)) :
     letI := torusFamilyTranslationAddAction P

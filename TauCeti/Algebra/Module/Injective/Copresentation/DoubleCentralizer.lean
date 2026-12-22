@@ -7,39 +7,46 @@ module
 
 public import Mathlib.Algebra.Exact.Basic
 public import Mathlib.Algebra.Module.Injective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The double centralizer property from an injective copresentation
 
-Let `Q` be an injective module over a ring `Γ`, with endomorphism ring `B = Module.End Γ Q`
-acting on `Q` by evaluation. Suppose that `Γ` has an exact sequence `0 → Γ → Q → Qᶥ`, that is,
-an injective map `f : Γ → Q` whose range is the kernel of a map `g : Q → Qᶥ`. Then the action map
-`Γ → Module.End B Q` is bijective (`TauCeti.toModuleEnd_moduleEnd_bijective_of_exact`): `Γ` is
-recovered as the ring of `B`-linear endomorphisms of `Q`. This is the **double centralizer
-property** of `Q`.
+Let $`Q` be an injective module over a ring $`\Gamma`, with endomorphism ring
+$`B = \operatorname{End}_{\Gamma}(Q)` acting on $`Q` by evaluation. Suppose that $`\Gamma` has an
+exact sequence $`0 \to \Gamma \to Q \to Q^{\iota}`, that is, an injective map $`f : \Gamma \to Q`
+whose range is the kernel of a map $`g : Q \to Q^{\iota}`. Then the action map
+$`\Gamma \to \operatorname{End}_{B}(Q)` is bijective
+({forward}`TauCeti.toModuleEnd_moduleEnd_bijective_of_exact`): $`\Gamma` is recovered as the ring of
+$`B`-linear endomorphisms of $`Q`. This is the *double centralizer property* of $`Q`.
 
-For an Artin algebra `Γ` of dominant dimension at least two, the two terms of the copresentation
-`0 → Γ → I₀ → I₁` by projective-injective modules give such a sequence for `Q = I₀ × I₁`. This is
-the step of the converse of the Morita-Tachikawa correspondence that recovers `Γ` as an
-endomorphism ring (`TauCeti.exists_algEquiv_end_of_two_le_dominantDimension`).
+For an Artin algebra $`\Gamma` of dominant dimension at least two, the two terms of the
+copresentation $`0 \to \Gamma \to I_0 \to I_1` by projective-injective modules give such a sequence
+for $`Q = I_0 \times I_1`. This is the step of the converse of the Morita-Tachikawa correspondence
+that recovers $`\Gamma` as an endomorphism ring
+({name (scope := "TauCeti.RingTheory.Morita.Tachikawa.Basic")}`TauCeti.exists_algEquiv_end_of_two_le_dominantDimension`).
 
 ## Implementation notes
 
-Let `φ` be `B`-linear. The coordinates of `g` lie in `B`, so `φ` commutes with them and maps
-`f 1` into `ker g = range f`, say `φ (f 1) = f γ = γ • f 1`. For `x : Q`, injectivity of `Q`
-extends `1 ↦ x` along `f` to an endomorphism `k` of `Q` with `k (f 1) = x`; since `φ` commutes
-with `k`, this gives `φ x = γ • x`. Injectivity of the action map is injectivity of `f`.
+Let $`\varphi` be $`B`-linear. The coordinates of $`g` lie in $`B`, so $`\varphi` commutes with them
+and maps $`f(1)` into $`\ker g = \operatorname{range} f`, say
+$`\varphi (f 1) = f \gamma = \gamma \cdot f 1`. For $`x : Q`, injectivity of $`Q` extends
+$`1 \mapsto x` along $`f` to an endomorphism $`k` of $`Q` with $`k(f(1)) = x`; since $`\varphi`
+commutes with $`k`, this gives $`\varphi x = \gamma \cdot x`. Injectivity of the action map is
+injectivity of $`f`.
 
 ## Main results
 
-* `TauCeti.toModuleEnd_moduleEnd_bijective_of_exact`: **the double centralizer property of an
-  injective copresentation**.
+* {forward}`TauCeti.toModuleEnd_moduleEnd_bijective_of_exact`: *the double centralizer property of
+  an injective copresentation*.
 
 ## References
 
-* B. J. Müller, *The classification of algebras by dominant dimension*, Canad. J. Math. 20 (1968),
+* B. J. Müller, _The classification of algebras by dominant dimension_, Canad. J. Math. 20 (1968),
   398–409, Theorem 2.
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   Studies in Advanced Mathematics 36, CUP (1995), §VI.5.
 -/
 
@@ -49,10 +56,10 @@ namespace TauCeti
 
 universe u v
 
-/-- **The double centralizer property of an injective copresentation.** Let `Q` be an injective
-`Γ`-module with an exact sequence `0 → Γ → Q → Qᶥ`, given by an injective `f` and a `g` with
-`range f = ker g`. Then the action map `Γ → Module.End B Q`, for `B = Module.End Γ Q`, is
-bijective. -/
+/-- *The double centralizer property of an injective copresentation.* Let {lean}`Q` be an injective
+{lean}`Γ`-module with an exact sequence $`0 \to \Gamma \to Q \to Q^{\iota}`, given by an injective
+{lean}`f` and a {lean}`g` with {lean}`LinearMap.range f = LinearMap.ker g`. Then the action map
+$`\Gamma \to \operatorname{End}_{B}(Q)`, for $`B = \operatorname{End}_{\Gamma}(Q)`, is bijective. -/
 theorem toModuleEnd_moduleEnd_bijective_of_exact {Γ : Type u} [Ring Γ] {Q : Type v}
     [AddCommGroup Q] [Module Γ Q] [Module.Injective Γ Q] {ι : Type*} {f : Γ →ₗ[Γ] Q}
     {g : Q →ₗ[Γ] ι → Q} (hf : Function.Injective f) (hfg : Function.Exact f g) :

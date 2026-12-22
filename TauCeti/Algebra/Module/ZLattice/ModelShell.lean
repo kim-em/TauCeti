@@ -8,16 +8,19 @@ module
 public import TauCeti.Algebra.Module.ZLattice.RealModel
 public import TauCeti.Algebra.Module.ZLattice.Shell
 public import TauCeti.LinearAlgebra.IntegralLattice.PosDef.RepresentationNumber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shells under rationalization and real scalar extension
 
-The rational norm of an integral lattice is its self-pairing, so it becomes the squared real
-norm under the comparison maps `ZLattice.ratModelMap` and
-`TauCeti.IntegralLattice.realModelMap`. These maps therefore identify the rational norm shells
-`IntegralLattice.vectorsOfNorm` with the real shells `ZLattice.shell`, and preserve their
-cardinalities. The comparisons hold at every rational norm, including zero and negative norms,
-in arbitrary rank.
+The rational norm of an integral lattice is its self-pairing, so it becomes the squared real norm
+under the comparison maps {name}`ZLattice.ratModelMap` and
+{name}`TauCeti.IntegralLattice.realModelMap`. These maps therefore identify the rational norm shells
+{name (full := TauCeti.IntegralLattice.vectorsOfNorm)}`IntegralLattice.vectorsOfNorm` with the real
+shells {name}`ZLattice.shell`, and preserve their cardinalities. The comparisons hold at every
+rational norm, including zero and negative norms, in arbitrary rank.
 
 The image descriptions retain the vectors themselves, while the representation-number
 equalities allow counts computed in a rational lattice to be used as coefficients of the theta
@@ -25,15 +28,15 @@ series of its real model.
 
 ## Main results
 
-* `ZLattice.shell_eq_image_vectorsOfNorm_ratModel`: rationalization identifies shells.
-* `ZLattice.ncard_vectorsOfNorm_ratModel`: rational and real shell counts agree.
-* `TauCeti.IntegralLattice.shell_realModel`: real scalar extension identifies shells.
-* `TauCeti.IntegralLattice.representationNumber_realModel`: real scalar extension preserves
+* {forward}`ZLattice.shell_eq_image_vectorsOfNorm_ratModel`: rationalization identifies shells.
+* {forward}`ZLattice.ncard_vectorsOfNorm_ratModel`: rational and real shell counts agree.
+* {forward}`TauCeti.IntegralLattice.shell_realModel`: real scalar extension identifies shells.
+* {forward}`TauCeti.IntegralLattice.representationNumber_realModel`: real scalar extension preserves
   representation numbers.
 
 ## References
 
-* W. Ebeling, *Lattices and Codes*, Chapters 1–2.
+* W. Ebeling, _Lattices and Codes_, Chapters 1–2.
 -/
 
 public section

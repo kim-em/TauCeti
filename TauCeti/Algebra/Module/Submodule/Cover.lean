@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.Ideal.Maximal
 
+set_option doc.verso true
+
 /-!
 # Submodule enlargements by a simple quotient
 
@@ -19,7 +21,8 @@ public section
 
 namespace Submodule
 
-/-- Adjoining a vector killed modulo `L` by a maximal left ideal gives at most a cover of `L`. -/
+/-- Adjoining a vector killed modulo {lean}`L` by a maximal left ideal gives at most a cover of
+{lean}`L`. -/
 theorem wcovBy_sup_span_singleton_of_isMaximal {R V : Type*} [Ring R]
     [AddCommMonoid V] [Module R V] (L : Submodule R V) {I : Ideal R} (hI : I.IsMaximal)
     (v : V) (hv : ∀ r ∈ I, r • v ∈ L) : L ⩿ L ⊔ R ∙ v := by

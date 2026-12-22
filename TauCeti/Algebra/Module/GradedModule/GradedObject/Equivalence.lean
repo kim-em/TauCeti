@@ -7,14 +7,20 @@ module
 
 public import TauCeti.Algebra.Category.InternalGradedModule.Basic
 public import TauCeti.Algebra.Module.GradedModule.GradedObject
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Internal gradings and graded objects
 
-The category `InternalGradedModule` of modules with an `InternalGrading` is equivalent to
-Mathlib’s `GradedObject` category via `InternalGradedModule.toGradedObjectEquivalence`.
-The functors use the object comparisons from `InternalGrading.toGradedObject` and
-`InternalGrading.ofGradedObjectToGradedObjectIso`.
+The category {forward_lean (ns := TauCeti.InternalGradedModule)}`InternalGradedModule` of modules
+with an {forward_lean (ns := TauCeti.InternalGradedModule)}`InternalGrading` is equivalent to
+Mathlib’s {forward_lean (ns := CategoryTheory.GradedObject)}`GradedObject` category via
+{forward (full := TauCeti.InternalGradedModule.toGradedObjectEquivalence)}`InternalGradedModule.toGradedObjectEquivalence`.
+The functors use the object comparisons from
+{name (full := TauCeti.InternalGrading.toGradedObject)}`InternalGrading.toGradedObject` and
+{name (full := TauCeti.InternalGrading.ofGradedObjectToGradedObjectIso)}`InternalGrading.ofGradedObjectToGradedObjectIso`.
 -/
 
 public section
@@ -42,30 +48,34 @@ abbrev toGradedObjectFunctor :
   map_id _ := rfl
   map_comp _ _ := rfl
 
-/-- The object part of `toGradedObjectFunctor` is the family of homogeneous pieces. -/
+/-- The object part of {name}`toGradedObjectFunctor` is the family of homogeneous pieces. -/
 @[simp] theorem toGradedObjectFunctor_obj (X : InternalGradedModule.{u, v, w} R ι) :
     (toGradedObjectFunctor R ι).obj X = X.grading.toGradedObject := (rfl)
 
-/-- On degree `i`, the forward functor restricts the linear map to the `i`th piece. -/
+/-- On degree {lean}`i`, the forward functor restricts the linear map to the {lean}`i`th piece. -/
 @[simp] theorem toGradedObjectFunctor_map
     {X Y : InternalGradedModule.{u, v, w} R ι} (f : X ⟶ Y) (i : ι) :
     (toGradedObjectFunctor R ι).map f i =
       ModuleCat.ofHom (f.hom.restrict fun _ hx ↦ f.map_mem i hx) := (rfl)
 
-/-- Bundle the external direct sum of `X` with its canonical internal grading. -/
+/-- Bundle the external direct sum of {lean}`X` with its canonical internal grading. -/
 noncomputable abbrev _root_.CategoryTheory.GradedObject.toInternalGradedModule
     {R : Type u} [Ring R] {ι : Type w} [DecidableEq ι]
     (X : GradedObject ι (ModuleCat.{max v w} R)) :
     InternalGradedModule.{u, max v w, w} R ι :=
   ⟨ModuleCat.of R (⨁ i : ι, X i), ofGradedObject R X⟩
 
-/-- The total module of `toInternalGradedModule` is the external direct sum. -/
+/-- The total module of
+{name (full := CategoryTheory.GradedObject.toInternalGradedModule)}`toInternalGradedModule` is the
+external direct sum. -/
 @[simp] theorem _root_.CategoryTheory.GradedObject.toInternalGradedModule_toModuleCat
     {R : Type u} [Ring R] {ι : Type w} [DecidableEq ι]
     (X : GradedObject ι (ModuleCat.{max v w} R)) :
     X.toInternalGradedModule.toModuleCat = ModuleCat.of R (⨁ i : ι, X i) := (rfl)
 
-/-- The grading of `toInternalGradedModule` is the canonical grading on the direct sum. -/
+/-- The grading of
+{name (full := CategoryTheory.GradedObject.toInternalGradedModule)}`toInternalGradedModule` is the
+canonical grading on the direct sum. -/
 @[simp] theorem _root_.CategoryTheory.GradedObject.toInternalGradedModule_grading
     {R : Type u} [Ring R] {ι : Type w} [DecidableEq ι]
     (X : GradedObject ι (ModuleCat.{max v w} R)) :
@@ -84,7 +94,7 @@ noncomputable abbrev ofGradedObjectFunctor :
   map_id _ := hom_ext DirectSum.lmap_id
   map_comp f g := hom_ext (DirectSum.lmap_comp (fun i ↦ (f i).hom) (fun i ↦ (g i).hom))
 
-/-- The object part of `ofGradedObjectFunctor` is the canonically graded direct sum. -/
+/-- The object part of {name}`ofGradedObjectFunctor` is the canonically graded direct sum. -/
 @[simp] theorem ofGradedObjectFunctor_obj
     (X : GradedObject ι (ModuleCat.{max v w} R)) :
     (ofGradedObjectFunctor R ι).obj X = X.toInternalGradedModule := (rfl)
@@ -117,14 +127,15 @@ noncomputable def recomposeIso
     inv_hom_id := hom_ext (LinearMap.ext e.symm_apply_apply) }
 
 variable {R ι} in
-/-- The underlying linear map of `recomposeIso` is recomposition in the internal direct sum. -/
+/-- The underlying linear map of {name}`recomposeIso` is recomposition in the internal direct sum.
+-/
 @[simp] theorem recomposeIso_hom_hom
     (X : InternalGradedModule.{u, max v w, w} R ι) :
     X.recomposeIso.hom.hom =
       (DirectSum.decomposeLinearEquiv X.grading.piece).symm.toLinearMap := by rfl
 
 variable {R ι} in
-/-- The inverse of `recomposeIso` decomposes an element into its homogeneous pieces. -/
+/-- The inverse of {name}`recomposeIso` decomposes an element into its homogeneous pieces. -/
 @[simp] theorem recomposeIso_inv_hom (X : InternalGradedModule.{u, max v w, w} R ι) :
     X.recomposeIso.inv.hom = (DirectSum.decomposeLinearEquiv X.grading.piece).toLinearMap := (rfl)
 
@@ -156,11 +167,11 @@ noncomputable abbrev toGradedObjectEquivalence :
     simp only [Iso.symm_hom, Iso.symm_inv, NatIso.ofComponents_inv_app]
     exact (congrArg (· ≫ e.hom) h).trans e.inv_hom_id
 
-/-- The forward functor of `toGradedObjectEquivalence` takes homogeneous pieces. -/
+/-- The forward functor of {name}`toGradedObjectEquivalence` takes homogeneous pieces. -/
 @[simp] theorem toGradedObjectEquivalence_functor :
     (toGradedObjectEquivalence.{u, v, w} R ι).functor = toGradedObjectFunctor R ι := (rfl)
 
-/-- The inverse functor of `toGradedObjectEquivalence` takes the external direct sum. -/
+/-- The inverse functor of {name}`toGradedObjectEquivalence` takes the external direct sum. -/
 @[simp] theorem toGradedObjectEquivalence_inverse :
     (toGradedObjectEquivalence.{u, v, w} R ι).inverse = ofGradedObjectFunctor R ι := (rfl)
 

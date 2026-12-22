@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Module.Torsion.Essential
 public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 
+set_option doc.verso true
+
 /-!
 # Ideal-power torsion in essential extensions of a residue field
 
@@ -16,9 +18,9 @@ the union of its submodules annihilated by powers of the maximal ideal. In parti
 holds for the injective hull. This lets the adic completion act through its residues, without
 requiring completeness of the ring or finiteness of the residue field.
 
-The proof applies `TauCeti.IsEssential.primaryComponent_eq_top` to the image of the residue
-field. For an injective envelope, its `isEssential_range` field supplies the hypothesis;
-injectivity of the ambient module is not needed.
+The proof applies {name}`TauCeti.IsEssential.primaryComponent_eq_top` to the image of the residue
+field. For an injective envelope, the essentiality of its range (part of the definition) supplies
+the hypothesis; injectivity of the ambient module is not needed.
 
 ## References
 

@@ -8,37 +8,43 @@ module
 public import TauCeti.Algebra.MonoidAlgebra.Twisted.NoZeroDivisors
 public import TauCeti.GroupTheory.Amenable.Abelian
 public import Mathlib.RingTheory.OreLocalization.OreSet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Ore condition for twisted group algebras of amenable groups
 
-Let `k` be a commutative ring and `α` a factor set on a group `G`. If `G` has Følner sets and the
-twisted group algebra `k_α[G]` has no zero divisors, then `k_α[G]` satisfies the left and the
-right Ore conditions (`TauCeti.TwistedMonoidAlgebra.exists_mul_eq_mul_of_hasFoelnerSets` and
-`TauCeti.TwistedMonoidAlgebra.exists_mul_eq_mul_of_hasFoelnerSets'`), so its submonoid of
-non-zero-divisors, which consists of the nonzero elements when `k_α[G]` is nontrivial, is a left
-Ore set (`TauCeti.TwistedMonoidAlgebra.oreSetNonZeroDivisors`). Every commutative group has
-Følner sets, so for commutative `G` this is an instance, and when `k_α[G]` is moreover nontrivial,
-Mathlib's `OreLocalization` of `k_α[G]` at its non-zero-divisors is a division ring. This
-applies to the based quantum torus `TauCeti.QuantumTorus R L u Λ` of a torsion-free lattice `L`
-over a domain `R`, which is a domain by the unique-product argument of
-`TauCeti.Algebra.MonoidAlgebra.Twisted.NoZeroDivisors`: its Ore localization is its skew field of
-fractions.
+Let $`k` be a commutative ring and $`\alpha` a factor set on a group $`G`. If $`G` has Følner sets
+and the twisted group algebra $`k_{\alpha}[G]` has no zero divisors, then $`k_{\alpha}[G]` satisfies
+the left and the right Ore conditions
+({forward}`TauCeti.TwistedMonoidAlgebra.exists_mul_eq_mul_of_hasFoelnerSets` and
+{forward}`TauCeti.TwistedMonoidAlgebra.exists_mul_eq_mul_of_hasFoelnerSets'`), so its submonoid of
+non-zero-divisors, which consists of the nonzero elements when $`k_{\alpha}[G]` is nontrivial, is a
+left Ore set ({forward}`TauCeti.TwistedMonoidAlgebra.oreSetNonZeroDivisors`). Every commutative
+group has Følner sets, so for commutative $`G` this is an instance, and when $`k_{\alpha}[G]` is
+moreover nontrivial, Mathlib's {name}`OreLocalization` of $`k_{\alpha}[G]` at its non-zero-divisors
+is a division ring. This applies to the based quantum torus
+$`\operatorname{QuantumTorus}(R, L, u, \Lambda)` of a torsion-free lattice $`L` over a domain $`R`,
+which is a domain by the unique-product argument of
+{module}`TauCeti.Algebra.MonoidAlgebra.Twisted.NoZeroDivisors`: its Ore localization is its skew
+field of fractions.
 
-The argument is a dimension count over a nontrivial `k`. Multiplication of supports satisfies
-`supp (f g) ⊆ supp f · supp g` (`TauCeti.TwistedMonoidAlgebra.support_repr_mul_subset`). If a
-finite `S ⊆ G` satisfies `|S A| < 2 |S|` for `A = supp r ∪ supp s`, the `k`-linear map
-`(x, y) ↦ x r - y s` from pairs supported in `S` (a free module of rank `2 |S|`) to elements
-supported in `S A` (rank `|S A|`) has a nonzero kernel
-(`TauCeti.TwistedMonoidAlgebra.exists_mul_eq_mul_of_card_lt`), and without zero divisors a kernel
-element `(x, y)` has `x ≠ 0` once `s ≠ 0`. Følner sets provide such `S`
-(`TauCeti.HasFoelnerSets.exists_card_mul_lt'`).
+The argument is a dimension count over a nontrivial $`k`. Multiplication of supports satisfies
+$`\operatorname{supp}(f(g)) \subseteq \operatorname{supp}(f) \cdot \operatorname{supp}(g)`
+({name}`TauCeti.TwistedMonoidAlgebra.support_repr_mul_subset`). If a finite $`S \subseteq G`
+satisfies $`|S A| < 2 |S|` for $`A = \operatorname{supp}(r) \cup \operatorname{supp}(s)`, the
+$`k`-linear map $`(x, y) \mapsto x r - y s` from pairs supported in $`S` (a free module of rank
+$`2 |S|`) to elements supported in $`S A` (rank $`|S A|`) has a nonzero kernel
+({forward}`TauCeti.TwistedMonoidAlgebra.exists_mul_eq_mul_of_card_lt`), and without zero divisors a
+kernel element $`(x, y)` has $`x \ne 0` once $`s \ne 0`. Følner sets provide such $`S`
+({name}`TauCeti.HasFoelnerSets.exists_card_mul_lt'`).
 
 ## References
 
 * D. Tamari, *A refined classification of semi-groups leading to generalized polynomial rings with
   a generalized degree concept*, Proc. ICM 1954, vol. 3, 439–440.
-* A. Berenstein and A. Zelevinsky, *Quantum cluster algebras*, Advances in Mathematics 195
+* A. Berenstein and A. Zelevinsky, _Quantum cluster algebras_, Advances in Mathematics 195
   (2005), §4, for the skew field of fractions of a based quantum torus.
 -/
 
@@ -53,8 +59,8 @@ section Ring
 
 variable {k G : Type*} [CommRing k] [Monoid G] {α : G → G → kˣ} [IsFactorSet α]
 
-/-- Over a nontrivial `k`, if a linear map sends pairs from the span of `S` into the span of `T`
-and `|T| < 2|S|`, it kills a nonzero pair from the span of `S`. -/
+/-- Over a nontrivial {lean}`k`, if a linear map sends pairs from the span of {lean}`S` into the
+span of {lean}`T` and $`|T| < 2|S|`, it kills a nonzero pair from the span of {lean}`S`. -/
 private theorem exists_ne_zero_map_eq_zero [Nontrivial k] {S T : Finset G}
     (φ : twistedMonoidAlgebra k G α × twistedMonoidAlgebra k G α →ₗ[k] twistedMonoidAlgebra k G α)
     (hφ : ∀ x ∈ span k (basis k G α '' S), ∀ y ∈ span k (basis k G α '' S),
@@ -87,8 +93,9 @@ private theorem exists_ne_zero_map_eq_zero [Nontrivial k] {S T : Finset G}
   rw [finrank_prod, finrank_finsupp_self, Fintype.card_coe] at this
   omega
 
-/-- **Counting form of the left Ore condition.** Over a nontrivial `k`, if
-`|S (supp f ∪ supp g)| < 2|S|` for a finite `S ⊆ G`, then `x f = y g` for some pair `(x, y) ≠ 0`. -/
+/-- *Counting form of the left Ore condition.* Over a nontrivial {lean}`k`, if
+$`|S (\operatorname{supp}(f) \cup \operatorname{supp}(g))| < 2|S|` for a finite $`S \subseteq G`,
+then $`x f = y g` for some pair $`(x, y) \ne 0`. -/
 theorem exists_mul_eq_mul_of_card_lt [Nontrivial k] [DecidableEq G]
     (f g : twistedMonoidAlgebra k G α) {S : Finset G}
     (hS : #(S * (((basis k G α).repr f).support ∪ ((basis k G α).repr g).support)) < 2 * #S) :
@@ -106,8 +113,9 @@ theorem exists_mul_eq_mul_of_card_lt [Nontrivial k] [DecidableEq G]
     (fun x hx y hy ↦ sub_mem (hmul hx f subset_union_left) (hmul hy g subset_union_right)) hS
   exact ⟨x, y, hxy, sub_eq_zero.1 h⟩
 
-/-- **Counting form of the right Ore condition.** Over a nontrivial `k`, if
-`|(supp f ∪ supp g) S| < 2|S|` for a finite `S ⊆ G`, then `f x = g y` for some pair `(x, y) ≠ 0`. -/
+/-- *Counting form of the right Ore condition.* Over a nontrivial {lean}`k`, if
+$`|(\operatorname{supp}(f) \cup \operatorname{supp}(g)) S| < 2|S|` for a finite $`S \subseteq G`,
+then $`f x = g y` for some pair $`(x, y) \ne 0`. -/
 theorem exists_mul_eq_mul_of_card_lt' [Nontrivial k] [DecidableEq G]
     (f g : twistedMonoidAlgebra k G α) {S : Finset G}
     (hS : #((((basis k G α).repr f).support ∪ ((basis k G α).repr g).support) * S) < 2 * #S) :
@@ -132,8 +140,9 @@ section Group
 variable {k G : Type*} [CommRing k] [Group G] {α : G → G → kˣ} [IsFactorSet α]
   [NoZeroDivisors (twistedMonoidAlgebra k G α)]
 
-/-- **Tamari's left Ore condition.** If `G` has Følner sets and `k_α[G]` has no zero divisors,
-then for every `r` and every `s ≠ 0` there are `s' ≠ 0` and `r'` with `s' r = r' s`. -/
+/-- *Tamari's left Ore condition.* If {lean}`G` has Følner sets and $`k_{\alpha}[G]` has no zero
+divisors, then for every {lean}`r` and every $`s \ne 0` there are $`s' \ne 0` and $`r'` with
+$`s' r = r' s`. -/
 theorem exists_mul_eq_mul_of_hasFoelnerSets (hG : HasFoelnerSets G)
     (r : twistedMonoidAlgebra k G α) {s : twistedMonoidAlgebra k G α} (hs : s ≠ 0) :
     ∃ s' r' : twistedMonoidAlgebra k G α, s' ≠ 0 ∧ s' * r = r' * s := by
@@ -149,8 +158,9 @@ theorem exists_mul_eq_mul_of_hasFoelnerSets (hG : HasFoelnerSets G)
   rw [hx, zero_mul, eq_comm, mul_eq_zero, or_iff_left hs] at h
   rw [hx, h, Prod.mk_zero_zero]
 
-/-- **Tamari's right Ore condition.** If `G` has Følner sets and `k_α[G]` has no zero divisors,
-then for every `r` and every `s ≠ 0` there are `s' ≠ 0` and `r'` with `r s' = s r'`. -/
+/-- *Tamari's right Ore condition.* If {lean}`G` has Følner sets and $`k_{\alpha}[G]` has no zero
+divisors, then for every {lean}`r` and every $`s \ne 0` there are $`s' \ne 0` and $`r'` with
+$`r s' = s r'`. -/
 theorem exists_mul_eq_mul_of_hasFoelnerSets' (hG : HasFoelnerSets G)
     (r : twistedMonoidAlgebra k G α) {s : twistedMonoidAlgebra k G α} (hs : s ≠ 0) :
     ∃ s' r' : twistedMonoidAlgebra k G α, s' ≠ 0 ∧ r * s' = s * r' := by

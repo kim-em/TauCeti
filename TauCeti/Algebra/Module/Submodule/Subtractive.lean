@@ -6,22 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Module.Submodule.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subtractive submodules
 
-A submodule of a semimodule is `Submodule.IsSubtractive` if `a + b ∈ I` and `b ∈ I`
-force `a ∈ I`. Using the semiring submodule API, `Submodule.subtractiveClosure` constructs
-the least subtractive submodule containing `I`, as characterized by
-`Submodule.subtractiveClosure_le_iff`. Over a ring every submodule is subtractive
-(`Submodule.isSubtractive_of_ring`), so the notion only matters over semirings. For left
-ideals of semirings, subtractive ideals are also called `k`-ideals, and their subtractive
-closure is called the `k`-closure.
+A submodule of a semimodule is {forward}`Submodule.IsSubtractive` if $`a + b \in I` and $`b \in I`
+force $`a \in I`. Using the semiring submodule API, {forward}`Submodule.subtractiveClosure`
+constructs the least subtractive submodule containing $`I`, as characterized by
+{forward}`Submodule.subtractiveClosure_le_iff`. Over a ring every submodule is subtractive
+({forward}`Submodule.isSubtractive_of_ring`), so the notion only matters over semirings. For left
+ideals of semirings, subtractive ideals are also called $`k`-ideals, and their subtractive closure
+is called the $`k`-closure.
 
 ## References
 
-* J. S. Golan, *Semirings and their Applications*, Kluwer, 1999, chapter 6,
-  *Ideals in Semirings*, pp. 65–83 (subtractive ideals and their closure).
+* J. S. Golan, _Semirings and their Applications_, Kluwer, 1999, chapter 6,
+  _Ideals in Semirings_, pp. 65–83 (subtractive ideals and their closure).
 -/
 
 public section
@@ -30,7 +33,7 @@ namespace Submodule
 
 variable {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
 
-/-- A submodule `I` is subtractive if `a + b ∈ I` and `b ∈ I` imply `a ∈ I`. -/
+/-- A submodule {lean}`I` is subtractive if $`a + b \in I` and $`b \in I` imply $`a \in I`. -/
 def IsSubtractive (I : Submodule R M) : Prop :=
   ∀ ⦃a b : M⦄, b ∈ I → a + b ∈ I → a ∈ I
 
@@ -40,8 +43,8 @@ that already belongs to the submodule. -/
 theorem isSubtractive_iff (I : Submodule R M) :
     I.IsSubtractive ↔ ∀ ⦃a b : M⦄, b ∈ I → a + b ∈ I → a ∈ I := Iff.rfl
 
-/-- The subtractive closure of `I` consists of the elements `a` such that `a + b ∈ I`
-for some `b ∈ I`. -/
+/-- The subtractive closure of {lean}`I` consists of the elements $`a` such that $`a + b \in I`
+for some $`b \in I`. -/
 def subtractiveClosure (I : Submodule R M) : Submodule R M where
   carrier := {a | ∃ b ∈ I, a + b ∈ I}
   zero_mem' := ⟨0, I.zero_mem, by simpa only [zero_add] using I.zero_mem⟩
@@ -53,8 +56,8 @@ def subtractiveClosure (I : Submodule R M) : Submodule R M where
     have hsmul : r • (a + b) ∈ I := I.smul_mem r hab
     ⟨r • b, I.smul_mem r hb, by simpa only [smul_add] using hsmul⟩
 
-/-- Membership in the subtractive closure of `I` is witnessed by an element `b ∈ I`
-whose sum with the given element belongs to `I`. -/
+/-- Membership in the subtractive closure of {lean}`I` is witnessed by an element $`b \in I`
+whose sum with the given element belongs to {lean}`I`. -/
 @[simp] theorem mem_subtractiveClosure_iff {I : Submodule R M} {a : M} :
     a ∈ I.subtractiveClosure ↔ ∃ b ∈ I, a + b ∈ I := Iff.rfl
 
@@ -76,8 +79,8 @@ theorem isSubtractive_subtractiveClosure (I : Submodule R M) :
   exact mem_subtractiveClosure_iff.mpr ⟨b + c + d, hw, by
     simpa only [add_assoc, add_left_comm, add_comm] using haw⟩
 
-/-- The subtractive closure of `I` is contained in a subtractive submodule `J`
-if and only if `I` is contained in `J`. -/
+/-- The subtractive closure of {lean}`I` is contained in a subtractive submodule {lean}`J`
+if and only if {lean}`I` is contained in {lean}`J`. -/
 @[simp] theorem subtractiveClosure_le_iff (I : Submodule R M) {J : Submodule R M}
     (hJ : J.IsSubtractive) : I.subtractiveClosure ≤ J ↔ I ≤ J := by
   refine ⟨fun h ↦ le_trans I.le_subtractiveClosure h, fun h a ha ↦ ?_⟩
@@ -111,9 +114,10 @@ namespace Submodule
 
 variable {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
 
-/-- Every submodule of a module over a ring is subtractive, since `a = (a + b) - b`. In particular
-every ideal of a ring is subtractive. Over a semiring this fails even for an additive group `M`:
-`ℕ` is an `ℕ`-submodule of `ℤ` containing `1` and `-1 + 1` but not `-1`. -/
+/-- Every submodule of a module over a ring is subtractive, since $`a = (a + b) - b`. In particular
+every ideal of a ring is subtractive. Over a semiring this fails even for an additive group
+{lean}`M`: $`\mathbb{N}` is an $`\mathbb{N}`-submodule of $`\mathbb{Z}` containing $`1` and
+$`-1 + 1` but not $`-1`. -/
 @[simp]
 theorem isSubtractive_of_ring (I : Submodule R M) : I.IsSubtractive :=
   fun _ _ hb hab ↦ (I.add_mem_iff_left hb).mp hab

@@ -7,61 +7,76 @@ module
 
 public import TauCeti.Algebra.Module.ZLattice.Level
 public import TauCeti.Analysis.SpecialFunctions.Complex.Circle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex characters of the discriminant form
 
-For an integral full lattice `L`, this file transports `IntegralLattice.discriminantPairing`
-through `ZLattice.ratModelDiscriminantGroupEquiv` and composes it with `TauCeti.expCircle`. The
-resulting `ZLattice.IsIntegral.discriminantPairingChar` is the complex additive character
-`δ ↦ e(b_L(γ, δ))` of the discriminant group `A_L = L^∨ ⧸ L`. On representatives `x, y ∈ L^∨`,
-its value is `exp (2πi ⟪x, y⟫)`. It is symmetric and additive in the two classes and has norm one.
+For an integral full lattice $`L`, this file transports
+{name (full := TauCeti.IntegralLattice.discriminantPairing)}`IntegralLattice.discriminantPairing`
+through {name}`ZLattice.ratModelDiscriminantGroupEquiv` and composes it with
+{name}`TauCeti.expCircle`. The resulting {forward}`ZLattice.IsIntegral.discriminantPairingChar` is
+the complex additive character $`\delta \mapsto e(b_L(\gamma, \delta))` of the discriminant group
+$`A_L = L^\vee / L`. On representatives $`x, y \in L^\vee`, its value is
+$`\exp(2\pi i \langle x, y \rangle)`. It is symmetric and additive in the two classes and has norm
+one.
 
-When `L` is moreover even, transporting `IntegralLattice.discriminantQuadraticMap` through the same
-equivalence and composing with `TauCeti.expCircle` gives
-`ZLattice.IsEven.discriminantQuadraticChar`, the complex quadratic phase `γ ↦ e(q_L(γ))` on `A_L`.
-On a representative `x ∈ L^∨`, its value is `exp (πi ‖x‖²)`. It satisfies the quadratic refinement
-law `e(q_L(γ + δ)) = e(q_L(γ)) e(q_L(δ)) e(b_L(γ, δ))`, is even (`e(q_L(-γ)) = e(q_L(γ))`), scales
-by `n²` in the exponent on scalar multiples `n • γ`, has `level L` as the least positive exponent
-killing all of its values, and gives the eigenvalue by which the modular translation `T : τ ↦ τ + 1`
-acts on the coset theta series `θ_γ`.
+When $`L` is moreover even, transporting
+{name (full := TauCeti.IntegralLattice.discriminantQuadraticMap)}`IntegralLattice.discriminantQuadraticMap`
+through the same equivalence and composing with {name}`TauCeti.expCircle` gives
+{forward}`ZLattice.IsEven.discriminantQuadraticChar`, the complex quadratic phase
+$`\gamma \mapsto e(q_L(\gamma))` on $`A_L`. On a representative $`x \in L^\vee`, its value is
+$`\exp(\pi i \|x\|^2)`. It satisfies the quadratic refinement law
+$`e(q_L(\gamma + \delta)) = e(q_L(\gamma)) e(q_L(\delta)) e(b_L(\gamma, \delta))`, is even
+($`e(q_L(-\gamma)) = e(q_L(\gamma))`), scales by $`n^2` in the exponent on scalar multiples
+$`n \cdot \gamma`, has $`\operatorname{level}(L)` as the least positive exponent killing all of its
+values, and gives the eigenvalue by which the modular translation $`T : \tau \mapsto \tau + 1` acts
+on the coset theta series $`\theta_{\gamma}`.
 
 ## Main definitions
 
-* `ZLattice.IsIntegral.discriminantPairingChar`: the additive character `δ ↦ e(b_L(γ, δ))` of
-  `DiscriminantGroup L` for an integral full lattice `L`.
-* `ZLattice.IsEven.discriminantQuadraticChar`: the quadratic phase `γ ↦ e(q_L(γ))` on
-  `DiscriminantGroup L` for an even full lattice `L`.
+* {forward}`ZLattice.IsIntegral.discriminantPairingChar`: the additive character
+  $`\delta \mapsto e(b_L(\gamma, \delta))` of $`A_L` for an integral full lattice
+  $`L`.
+* {forward}`ZLattice.IsEven.discriminantQuadraticChar`: the quadratic phase
+  $`\gamma \mapsto e(q_L(\gamma))` on {name}`ZLattice.DiscriminantGroup` of $`L` for an even full
+  lattice $`L`.
 
 ## Main statements
 
-* `ZLattice.IsIntegral.discriminantPairingChar_mk_mk`: on `x, y ∈ L^∨`,
-  `e(b_L(x, y)) = exp (2πi ⟪x, y⟫)`.
-* `ZLattice.IsEven.discriminantQuadraticChar_mk`: on `x ∈ L^∨`, `e(q_L(x)) = exp (πi ‖x‖²)`.
-* `ZLattice.IsIntegral.discriminantPairingChar_orthSum` and
-  `ZLattice.IsEven.discriminantQuadraticChar_orthSum`: the pairing and quadratic phases of an
-  orthogonal sum factor under `ZLattice.discriminantGroupOrthSumEquiv`, using the product inner
-  product and squared norm formulas for `WithLp 2`.
-* `ZLattice.IsEven.sum_discriminantQuadraticChar_orthSum`: the Gauss sum
-  `∑_γ e(q(γ))` of the discriminant form of an orthogonal sum is the product of the Gauss sums of
-  the two summands; `ZLattice.IsEven.finsum_discriminantQuadraticChar_orthSum` is its `finsum`
-  form, which needs no `Fintype` instances.
-* `ZLattice.IsEven.discriminantQuadraticChar_add`:
-  `e(q_L(γ + δ)) = e(q_L(γ)) e(q_L(δ)) e(b_L(γ, δ))`.
-* `ZLattice.IsEven.discriminantQuadraticChar_nsmul`,
-  `ZLattice.IsEven.discriminantQuadraticChar_zsmul`: `e(q_L(n • γ)) = e(q_L(γ))^(n²)`.
-* `ZLattice.IsEven.discriminantQuadraticChar_pow_eq_one_iff`: `e(q_L(γ))^n = 1` if and only if
-  `n • q_L(γ) = 0`.
-* `ZLattice.IsEven.level_dvd_iff_discriminantQuadraticChar_pow_eq_one`,
-  `ZLattice.IsEven.discriminantQuadraticChar_pow_level`: `level L ∣ N` if and only if
-  `e(q_L(γ))^N = 1` for every `γ : DiscriminantGroup L`.
-* `ZLattice.IsEven.cexp_two_pi_mul_I_div_eq_discriminantQuadraticChar_iff`:
-  `exp (2πi m / N) = e(q_L(γ))` if and only if `m mod N` maps to `q_L(γ)` under
-  `ZMod.toRatAddCircle N`.
+* {forward}`ZLattice.IsIntegral.discriminantPairingChar_mk_mk`: on $`x, y \in L^\vee`,
+  $`e(b_L(x, y)) = \exp(2\pi i \langle x, y \rangle)`.
+* {forward}`ZLattice.IsEven.discriminantQuadraticChar_mk`: on $`x \in L^\vee`,
+  $`e(q_L(x)) = \exp(\pi i \|x\|^2)`.
+* {forward}`ZLattice.IsIntegral.discriminantPairingChar_orthSum` and
+  {forward}`ZLattice.IsEven.discriminantQuadraticChar_orthSum`: the pairing and quadratic phases of
+  an orthogonal sum factor under {name}`ZLattice.discriminantGroupOrthSumEquiv`, using the product
+  inner product and squared norm formulas for {lean}`WithLp 2`.
+* {forward}`ZLattice.IsEven.sum_discriminantQuadraticChar_orthSum`: the Gauss sum
+  $`\sum_{\gamma} e(q(\gamma))` of the discriminant form of an orthogonal sum is the product of the
+  Gauss sums of the two summands;
+  {forward}`ZLattice.IsEven.finsum_discriminantQuadraticChar_orthSum` is its {name}`finsum` form,
+  which needs no {name}`Fintype` instances.
+* {forward}`ZLattice.IsEven.discriminantQuadraticChar_add`:
+  $`e(q_L(\gamma + \delta)) = e(q_L(\gamma)) e(q_L(\delta)) e(b_L(\gamma, \delta))`.
+* {forward}`ZLattice.IsEven.discriminantQuadraticChar_nsmul`,
+  {forward}`ZLattice.IsEven.discriminantQuadraticChar_zsmul`:
+  $`e(q_L(n \cdot \gamma)) = e(q_L(\gamma))^{n^2}`.
+* {forward}`ZLattice.IsEven.discriminantQuadraticChar_pow_eq_one_iff`: $`e(q_L(\gamma))^n = 1` if
+  and only if $`n \cdot q_L(\gamma) = 0`.
+* {forward}`ZLattice.IsEven.level_dvd_iff_discriminantQuadraticChar_pow_eq_one`,
+  {forward}`ZLattice.IsEven.discriminantQuadraticChar_pow_level`: $`\operatorname{level}(L) \mid N`
+  if and only if $`e(q_L(\gamma))^N = 1` for every $`\gamma` in {name}`ZLattice.DiscriminantGroup`
+  of $`L`.
+* {forward}`ZLattice.IsEven.cexp_two_pi_mul_I_div_eq_discriminantQuadraticChar_iff`:
+  $`\exp(2\pi i m / N) = e(q_L(\gamma))` if and only if $`m \bmod N` maps to $`q_L(\gamma)` under
+  {forward_lean}`ZMod.toRatAddCircle N`.
 
 ## References
 
-* W. Ebeling, *Lattices and Codes*, 3rd ed., Chapter 2.
+* W. Ebeling, _Lattices and Codes_, 3rd ed., Chapter 2.
 -/
 
 public section
@@ -79,8 +94,8 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
 namespace IsIntegral
 
-/-- The complex additive character `δ ↦ e(b_L(γ, δ))` of the discriminant group, obtained from
-its rational-model discriminant pairing. -/
+/-- The complex additive character $`\delta \mapsto e(b_L(\gamma, \delta))` of the discriminant
+group, obtained from its rational-model discriminant pairing. -/
 noncomputable def discriminantPairingChar (hL : IsIntegral L) (γ : DiscriminantGroup L) :
     AddChar (DiscriminantGroup L) ℂ :=
   TauCeti.expCircle.compAddMonoidHom
@@ -94,7 +109,7 @@ theorem discriminantPairingChar_apply (hL : IsIntegral L) (γ δ : DiscriminantG
       ((ratModel hL).discriminantPairing (ratModelDiscriminantGroupEquiv hL γ)
         (ratModelDiscriminantGroupEquiv hL δ)) := (rfl)
 
-/-- On representatives in the dual lattice the character is `exp (2πi ⟪x, y⟫)`. -/
+/-- On representatives in the dual lattice the character is $`\exp(2\pi i \langle x, y \rangle)`. -/
 @[simp]
 theorem discriminantPairingChar_mk_mk (hL : IsIntegral L) (x y : dual L) :
     hL.discriminantPairingChar (Submodule.Quotient.mk x) (Submodule.Quotient.mk y) =
@@ -103,9 +118,10 @@ theorem discriminantPairingChar_mk_mk (hL : IsIntegral L) (x y : dual L) :
     ratModelDiscriminantGroupEquiv_mk, TauCeti.IntegralLattice.discriminantPairing_mk,
     TauCeti.expCircle_coe, ← ratModel_form_ratModelDualEquiv_cast hL x y, Complex.ofReal_ratCast]
 
-/-- For integral full lattices, the pairing phase at `(γ, δ)` on the discriminant group of the
-orthogonal sum is the product of the phases at `(γ₁, δ₁)` and `(γ₂, δ₂)`, where the subscripts
-denote the projections under `discriminantGroupOrthSumEquiv`. -/
+/-- For integral full lattices, the pairing phase at $`(\gamma, \delta)` on the discriminant group
+of the orthogonal sum is the product of the phases at $`(\gamma_1, \delta_1)` and
+$`(\gamma_2, \delta_2)`, where the subscripts denote the projections under
+{name}`discriminantGroupOrthSumEquiv`. -/
 theorem discriminantPairingChar_orthSum (h : IsIntegral (orthSum L M))
     (γ δ : DiscriminantGroup (orthSum L M)) :
     h.discriminantPairingChar γ δ =
@@ -158,23 +174,24 @@ end IsIntegral
 
 namespace IsEven
 
-/-- The complex quadratic phase `γ ↦ e(q_L(γ))` on the discriminant group of an even full lattice,
-obtained by composing `TauCeti.expCircle` with the discriminant quadratic map of its rational
-model. -/
+/-- The complex quadratic phase $`\gamma \mapsto e(q_L(\gamma))` on the discriminant group of an
+even full lattice, obtained by composing {name}`TauCeti.expCircle` with the discriminant quadratic
+map of its rational model. -/
 noncomputable def discriminantQuadraticChar (hL : IsEven L) (γ : DiscriminantGroup L) : ℂ :=
   TauCeti.expCircle ((ratModel hL.isIntegral).discriminantQuadraticMap
     ((isEven_ratModel_iff hL.isIntegral).mpr hL)
     (ratModelDiscriminantGroupEquiv hL.isIntegral γ))
 
-/-- `discriminantQuadraticChar` is the exponential of the rational-model discriminant quadratic map,
-transported across `ratModelDiscriminantGroupEquiv`. -/
+/-- {name}`discriminantQuadraticChar` is the exponential of the rational-model discriminant
+quadratic map, transported across {name}`ratModelDiscriminantGroupEquiv`. -/
 theorem discriminantQuadraticChar_apply (hL : IsEven L) (γ : DiscriminantGroup L) :
     hL.discriminantQuadraticChar γ = TauCeti.expCircle
       ((ratModel hL.isIntegral).discriminantQuadraticMap
         ((isEven_ratModel_iff hL.isIntegral).mpr hL)
         (ratModelDiscriminantGroupEquiv hL.isIntegral γ)) := (rfl)
 
-/-- On a representative `x ∈ L^∨`, the quadratic phase `e(q_L(x + L))` is `exp (πi ‖x‖²)`. -/
+/-- On a representative $`x \in L^\vee`, the quadratic phase $`e(q_L(x + L))` is
+$`\exp(\pi i \|x\|^2)`. -/
 @[simp]
 theorem discriminantQuadraticChar_mk (hL : IsEven L) (x : dual L) :
     hL.discriminantQuadraticChar (Submodule.Quotient.mk x) =
@@ -200,8 +217,10 @@ theorem discriminantQuadraticChar_orthSum (h : IsEven (orthSum L M))
     coe_dualOrthSumEquiv_apply_fst, coe_dualOrthSumEquiv_apply_snd]
   rw [WithLp.prod_norm_sq_eq_of_L2, ofReal_add, mul_add, exp_add]
 
-/-- **The Gauss sum of the discriminant form of an orthogonal sum.** For even full lattices `L` and
-`M`, `∑_{γ ∈ A_{L ⊕ M}} e(q_{L ⊕ M}(γ)) = (∑_{γ ∈ A_L} e(q_L(γ))) · (∑_{δ ∈ A_M} e(q_M(δ)))`. -/
+/-- *The Gauss sum of the discriminant form of an orthogonal sum.* For even full lattices {lean}`L`
+and {lean}`M`,
+$`\sum_{\gamma \in A_{L \oplus M}} e(q_{L \oplus M}(\gamma)) = \left(\sum_{\gamma \in A_L} e(q_L(\gamma))\right) \cdot \left(\sum_{\delta \in A_M} e(q_M(\delta))\right)`.
+-/
 theorem sum_discriminantQuadraticChar_orthSum (h : IsEven (orthSum L M))
     [Fintype (DiscriminantGroup (orthSum L M))] [Fintype (DiscriminantGroup L)]
     [Fintype (DiscriminantGroup M)] :
@@ -212,8 +231,8 @@ theorem sum_discriminantQuadraticChar_orthSum (h : IsEven (orthSum L M))
   exact Fintype.sum_equiv (discriminantGroupOrthSumEquiv L M).toEquiv _ _
     (discriminantQuadraticChar_orthSum h)
 
-/-- The `finsum` form of `ZLattice.IsEven.sum_discriminantQuadraticChar_orthSum`, which needs no
-`Fintype` instances: the discriminant groups of even lattices are finite. -/
+/-- The {name}`finsum` form of {name}`ZLattice.IsEven.sum_discriminantQuadraticChar_orthSum`, which
+needs no {name}`Fintype` instances: the discriminant groups of even lattices are finite. -/
 theorem finsum_discriminantQuadraticChar_orthSum (h : IsEven (orthSum L M)) :
     ∑ᶠ γ, h.discriminantQuadraticChar γ =
       (∑ᶠ γ, (isEven_orthSum_iff.mp h).1.discriminantQuadraticChar γ) *
@@ -227,20 +246,20 @@ theorem finsum_discriminantQuadraticChar_orthSum (h : IsEven (orthSum L M)) :
   simp only [finsum_eq_sum_of_fintype]
   exact sum_discriminantQuadraticChar_orthSum h
 
-/-- At the zero class of `L^∨ ⧸ L`, the quadratic phase is `1`. -/
+/-- At the zero class of $`L^\vee / L`, the quadratic phase is $`1`. -/
 @[simp]
 theorem discriminantQuadraticChar_zero (hL : IsEven L) :
     hL.discriminantQuadraticChar 0 = 1 := by
   simp [discriminantQuadraticChar_apply]
 
-/-- The quadratic phase is even on the discriminant group: `e(q_L(-γ)) = e(q_L(γ))`. -/
+/-- The quadratic phase is even on the discriminant group: $`e(q_L(-\gamma)) = e(q_L(\gamma))`. -/
 @[simp]
 theorem discriminantQuadraticChar_neg (hL : IsEven L) (γ : DiscriminantGroup L) :
     hL.discriminantQuadraticChar (-γ) = hL.discriminantQuadraticChar γ := by
   simp [discriminantQuadraticChar_apply]
 
-/-- **Quadratic refinement.** On the discriminant group of an even full lattice,
-`e(q_L(γ + δ)) = e(q_L(γ)) e(q_L(δ)) e(b_L(γ, δ))`. -/
+/-- *Quadratic refinement.* On the discriminant group of an even full lattice,
+$`e(q_L(\gamma + \delta)) = e(q_L(\gamma)) e(q_L(\delta)) e(b_L(\gamma, \delta))`. -/
 theorem discriminantQuadraticChar_add (hL : IsEven L) (γ δ : DiscriminantGroup L) :
     hL.discriminantQuadraticChar (γ + δ) =
       hL.discriminantQuadraticChar γ * hL.discriminantQuadraticChar δ *
@@ -253,20 +272,22 @@ theorem discriminantQuadraticChar_add (hL : IsEven L) (γ δ : DiscriminantGroup
     ← IsIntegral.discriminantPairingChar_apply]
 
 /-- On differences in the discriminant group,
-`e(q_L(γ - δ)) = e(q_L(γ)) e(q_L(δ)) e(b_L(γ, -δ))`. -/
+$`e(q_L(\gamma - \delta)) = e(q_L(\gamma)) e(q_L(\delta)) e(b_L(\gamma, -\delta))`. -/
 theorem discriminantQuadraticChar_sub (hL : IsEven L) (γ δ : DiscriminantGroup L) :
     hL.discriminantQuadraticChar (γ - δ) =
       hL.discriminantQuadraticChar γ * hL.discriminantQuadraticChar δ *
         hL.isIntegral.discriminantPairingChar γ (-δ) := by
   rw [sub_eq_add_neg, discriminantQuadraticChar_add, discriminantQuadraticChar_neg]
 
-/-- Scaling a discriminant class by `n : ℕ` raises its quadratic phase to the `n²`-th power. -/
+/-- Scaling a discriminant class by $`n : \mathbb{N}` raises its quadratic phase to the $`n^2`-th
+power. -/
 theorem discriminantQuadraticChar_nsmul (hL : IsEven L) (n : ℕ) (γ : DiscriminantGroup L) :
     hL.discriminantQuadraticChar (n • γ) = hL.discriminantQuadraticChar γ ^ (n ^ 2) := by
   rw [discriminantQuadraticChar_apply, map_nsmul, QuadraticMap.map_smul_of_tower, ← sq,
     AddChar.map_nsmul_eq_pow, ← discriminantQuadraticChar_apply]
 
-/-- Scaling a discriminant class by `n : ℤ` raises its quadratic phase to the `n²`-th power. -/
+/-- Scaling a discriminant class by $`n : \mathbb{Z}` raises its quadratic phase to the $`n^2`-th
+power. -/
 theorem discriminantQuadraticChar_zsmul (hL : IsEven L) (n : ℤ) (γ : DiscriminantGroup L) :
     hL.discriminantQuadraticChar (n • γ) = hL.discriminantQuadraticChar γ ^ (n ^ 2) := by
   rcases Int.natAbs_eq n with h | h <;>
@@ -293,7 +314,7 @@ theorem conj_discriminantQuadraticChar (hL : IsEven L) (γ : DiscriminantGroup L
   rw [discriminantQuadraticChar_apply, ← TauCeti.expCircle_neg, ← AddChar.map_add_eq_mul,
     add_neg_cancel, AddChar.map_zero_eq_one]
 
-/-- `e(q_L(γ)) = 1` if and only if `q_L(γ) = 0` in `ℚ/ℤ`. -/
+/-- $`e(q_L(\gamma)) = 1` if and only if $`q_L(\gamma) = 0` in $`\mathbb{Q}/\mathbb{Z}`. -/
 theorem discriminantQuadraticChar_eq_one_iff (hL : IsEven L) (γ : DiscriminantGroup L) :
     hL.discriminantQuadraticChar γ = 1 ↔
       (ratModel hL.isIntegral).discriminantQuadraticMap
@@ -301,7 +322,8 @@ theorem discriminantQuadraticChar_eq_one_iff (hL : IsEven L) (γ : DiscriminantG
         (ratModelDiscriminantGroupEquiv hL.isIntegral γ) = 0 :=
   TauCeti.expCircle_eq_one_iff
 
-/-- `e(q_L(γ))^n = 1` if and only if `n` annihilates `q_L(γ)` in `ℚ/ℤ`. -/
+/-- $`e(q_L(\gamma))^n = 1` if and only if {lean}`n` annihilates $`q_L(\gamma)` in
+$`\mathbb{Q}/\mathbb{Z}`. -/
 theorem discriminantQuadraticChar_pow_eq_one_iff (hL : IsEven L) (γ : DiscriminantGroup L)
     (n : ℕ) :
     hL.discriminantQuadraticChar γ ^ n = 1 ↔
@@ -310,20 +332,20 @@ theorem discriminantQuadraticChar_pow_eq_one_iff (hL : IsEven L) (γ : Discrimin
         (ratModelDiscriminantGroupEquiv hL.isIntegral γ) = 0 := by
   rw [discriminantQuadraticChar_apply, ← AddChar.map_nsmul_eq_pow, TauCeti.expCircle_eq_one_iff]
 
-/-- For an even full lattice `L`, `level L ∣ N` if and only if `e(q_L(γ)) ^ N = 1` for every
-`γ : DiscriminantGroup L`. -/
+/-- For an even full lattice {lean}`L`, {lean}`level L ∣ N` if and only if $`e(q_L(\gamma))^N = 1`
+for every $`\gamma` in {name}`ZLattice.DiscriminantGroup` of $`L`. -/
 theorem level_dvd_iff_discriminantQuadraticChar_pow_eq_one (hL : IsEven L) {N : ℕ} :
     level L ∣ N ↔ ∀ γ : DiscriminantGroup L, hL.discriminantQuadraticChar γ ^ N = 1 := by
   simp_rw [hL.level_dvd_iff_discriminantQuadraticMap, hL.discriminantQuadraticChar_pow_eq_one_iff]
 
-/-- The `level L`-th power of every discriminant quadratic phase `e(q_L(γ))` is `1`. -/
+/-- The {lean}`level L`-th power of every discriminant quadratic phase $`e(q_L(\gamma))` is $`1`. -/
 @[simp]
 theorem discriminantQuadraticChar_pow_level (hL : IsEven L) (γ : DiscriminantGroup L) :
     hL.discriminantQuadraticChar γ ^ level L = 1 :=
   hL.level_dvd_iff_discriminantQuadraticChar_pow_eq_one.mp dvd_rfl γ
 
-/-- The complex phase `exp (2πi m / N)` agrees with `e(q_L(γ))` exactly when the residue of `m`
-modulo `N` maps to `q_L(γ)` under `ZMod.toRatAddCircle N`. -/
+/-- The complex phase $`\exp(2\pi i m / N)` agrees with $`e(q_L(\gamma))` exactly when the residue
+of {lean}`m` modulo {lean}`N` maps to $`q_L(\gamma)` under {lean}`ZMod.toRatAddCircle N`. -/
 theorem cexp_two_pi_mul_I_div_eq_discriminantQuadraticChar_iff (hL : IsEven L)
     (γ : DiscriminantGroup L) (N : ℕ) (m : ℤ) :
     cexp (2 * π * I * ((m : ℝ) / N)) = hL.discriminantQuadraticChar γ ↔

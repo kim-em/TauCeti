@@ -9,25 +9,30 @@ public import Mathlib.Algebra.Field.Defs
 public import Mathlib.Algebra.Module.LinearMap.Defs
 public import Mathlib.Algebra.Regular.SMul
 import Mathlib.Algebra.GroupWithZero.Units.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar-eigenvalue transport and cross-eigenvalue vanishing for linear maps
 
-Let `A` act on two `k`-modules `S` and `M` compatibly with `k`. An `A`-linear map `f : S →ₗ[A] M`
-transports any scalar action `z • s = μ • s` of an element `z ∈ A` on `S` to the image `f s`
-(`LinearMap.smul_apply_of_smul_eq`). Consequently, if `z` acts on `S` by `μ : k` and on `M` by
-`ν : k` with `μ - ν` acting regularly on `M` (in particular whenever `k` is a division ring and
-`μ ≠ ν`), every `A`-linear map `S →ₗ[A] M` vanishes.
+Let $`A` act on two $`k`-modules $`S` and $`M` compatibly with $`k`. An $`A`-linear map $`f` from
+$`S` to $`M` transports any scalar action $`z \cdot s = \mu \cdot s` of an element $`z \in A` on
+$`S` to the image $`f(s)` ({forward}`LinearMap.smul_apply_of_smul_eq`). Consequently, if $`z` acts
+on $`S` by $`\mu : k` and on $`M` by $`\nu : k` with $`\mu - \nu` acting regularly on $`M` (in
+particular whenever $`k` is a division ring and $`\mu \ne \nu`), every $`A`-linear map
+$`\operatorname{Hom}_A(S, M)` vanishes.
 
 ## Main results
 
-* `LinearMap.smul_apply_of_smul_eq`: an `A`-linear map carries a `μ`-eigenvector of `z ∈ A` to a
-  `μ`-eigenvector of `z`.
-* `LinearMap.eq_zero_of_smul_eq_of_isSMulRegular`: cross-eigenvalue vanishing when `μ - ν` is
-  `IsSMulRegular` on `M`.
-* `TauCeti.subsingleton_linearMap_of_smul_eq_of_isSMulRegular` and
-  `TauCeti.subsingleton_linearMap_of_smul_eq_of_ne`: the space `S →ₗ[A] M` is a subsingleton under
-  the same condition, and in particular for `μ ≠ ν` over a division ring.
+* {forward}`LinearMap.smul_apply_of_smul_eq`: an $`A`-linear map carries a $`\mu`-eigenvector of
+  $`z \in A` to a $`\mu`-eigenvector of $`z`.
+* {forward}`LinearMap.eq_zero_of_smul_eq_of_isSMulRegular`: cross-eigenvalue vanishing when
+  $`\mu - \nu` is {name}`IsSMulRegular` on $`M`.
+* {forward}`TauCeti.subsingleton_linearMap_of_smul_eq_of_isSMulRegular` and
+  {forward}`TauCeti.subsingleton_linearMap_of_smul_eq_of_ne`: the space
+  $`\operatorname{Hom}_A(S, M)` is a subsingleton under the same condition, and in particular for
+  $`\mu \ne \nu` over a division ring.
 -/
 
 public section
@@ -40,7 +45,8 @@ variable {k A S M : Type*} [Semiring k] [Semiring A] [SMul k A]
   [AddCommMonoid S] [Module k S] [Module A S] [IsScalarTower k A S]
   [AddCommMonoid M] [Module k M] [Module A M] [IsScalarTower k A M]
 
-/-- An `A`-linear map carries a `μ`-eigenvector of `z ∈ A` to a `μ`-eigenvector of `z`. -/
+/-- An {lean}`A`-linear map carries a {lean}`μ`-eigenvector of $`z \in A` to a {lean}`μ`-eigenvector
+of {lean}`z`. -/
 theorem smul_apply_of_smul_eq (f : S →ₗ[A] M) {z : A} {μ : k} {s : S}
     (hz : z • s = μ • s) :
     z • f s = μ • f s := by
@@ -54,8 +60,9 @@ variable {k A S M : Type*} [Ring k] [Semiring A] [SMul k A]
   [AddCommMonoid S] [Module k S] [Module A S] [IsScalarTower k A S]
   [AddCommGroup M] [Module k M] [Module A M] [IsScalarTower k A M]
 
-/-- **Cross-eigenvalue vanishing.** If `z ∈ A` acts on `S` by `μ : k` and on `M` by `ν : k`, and
-`μ - ν` acts regularly on `M`, then every `A`-linear map `S →ₗ[A] M` is zero. -/
+/-- *Cross-eigenvalue vanishing.* If $`z \in A` acts on {lean}`S` by $`\mu : k` and on {lean}`M` by
+$`\nu : k`, and $`\mu - \nu` acts regularly on {lean}`M`, then every {lean}`A`-linear map
+{lean}`S →ₗ[A] M` is zero. -/
 theorem eq_zero_of_smul_eq_of_isSMulRegular (f : S →ₗ[A] M) {z : A} {μ ν : k}
     (hzS : ∀ s : S, z • s = μ • s) (hzM : ∀ x : M, z • x = ν • x)
     (hreg : IsSMulRegular M (μ - ν)) :
@@ -70,8 +77,8 @@ end LinearMap
 
 namespace TauCeti
 
-/-- The space of `A`-linear maps `S →ₗ[A] M` is a subsingleton when `z ∈ A` acts by scalars `μ` and
-`ν` whose difference `μ - ν` is regular on `M`. -/
+/-- The space of {lean}`A`-linear maps {lean}`S →ₗ[A] M` is a subsingleton when $`z \in A` acts by
+scalars {lean}`μ` and {lean}`ν` whose difference $`\mu - \nu` is regular on {lean}`M`. -/
 theorem subsingleton_linearMap_of_smul_eq_of_isSMulRegular
     {k A S M : Type*} [Ring k] [Semiring A] [SMul k A]
     [AddCommMonoid S] [Module k S] [Module A S] [IsScalarTower k A S]
@@ -81,8 +88,8 @@ theorem subsingleton_linearMap_of_smul_eq_of_isSMulRegular
     Subsingleton (S →ₗ[A] M) :=
   subsingleton_of_forall_eq 0 fun f ↦ f.eq_zero_of_smul_eq_of_isSMulRegular hzS hzM hreg
 
-/-- Over a division ring, `S →ₗ[A] M` is trivial whenever `z ∈ A` acts on `S` and `M` by distinct
-scalars `μ ≠ ν`. -/
+/-- Over a division ring, {lean}`S →ₗ[A] M` is trivial whenever $`z \in A` acts on {lean}`S` and
+{lean}`M` by distinct scalars $`\mu \ne \nu`. -/
 theorem subsingleton_linearMap_of_smul_eq_of_ne
     {k A S M : Type*} [DivisionRing k] [Semiring A] [SMul k A]
     [AddCommMonoid S] [Module k S] [Module A S] [IsScalarTower k A S]

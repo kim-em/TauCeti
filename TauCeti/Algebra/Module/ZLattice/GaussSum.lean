@@ -13,100 +13,117 @@ import TauCeti.Data.Matrix.DotProduct
 import TauCeti.GroupTheory.Coset.Fiber
 import TauCeti.NumberTheory.LegendreSymbol.JacobiSymbol
 import TauCeti.NumberTheory.QuadraticForm.GaussSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gauss sums of an even lattice
 
-Let `L` be an even lattice in a real inner product space `E`, write `e(x) = exp (2 π i x)`, and
-let `c` be a natural number. For `a : ℤ` the *Gauss sum* of `L` is the finite sum
+Let $`L` be an even lattice in a real inner product space $`E`, write $`e(x) = \exp(2 \pi i x)`, and
+let $`c` be a natural number. For $`a : \mathbb{Z}` the _Gauss sum_ of $`L` is the finite sum
 
-`G_L(a, c) = ∑_{y ∈ L / cL} e(a ‖y‖² / (2c))`,
+$`G_L(a, c) = \sum_{y \in L / cL} e(a \|y\|^2 / (2c))`,
 
-and for `m` in the dual lattice `L^∨` the *twisted Gauss sum* is
+and for $`m` in the dual lattice $`L^\vee` the _twisted Gauss sum_ is
 
-`G_L(a, c; m) = ∑_{y ∈ L / cL} e(a ‖y‖² / (2c) + ⟪y, m⟫ / c)`.
+$`G_L(a, c; m) = \sum_{y \in L / cL} e(a \|y\|^2 / (2c) + \langle y, m \rangle / c)`.
 
-The summand is a function on the quotient `L / cL` because `L` is even and `m ∈ L^∨`: replacing
-`y` by `y + c w` with `w ∈ L` changes the argument of `e` by
-`a ⟪y, w⟫ + a c ‖w‖² / 2 + ⟪w, m⟫ ∈ ℤ`. Both hypotheses are needed: on the odd lattice `ℤ ⊆ ℝ`,
-with `a = c = 1` and `m = 0`, the representatives `0` and `1` of the single class of `ℤ / ℤ` give
-`e(0) = 1` and `e(1/2) = -1`. They are therefore arguments of the summand `ZLattice.gaussTerm`:
-the evenness of `L` as a proof, and `m` as an element of `L^∨` rather than of `E`. Here `cL` is
-the lattice `(c : ℝ) • L`, read in `L` through `Submodule.submoduleOf`, so that the classes of
-`L / cL` are those used to split a theta series of `L` into theta series of translates of `cL`.
-For a full lattice of rank `n` and `c ≠ 0` the quotient is finite of order `c ^ n`
-(`ZLattice.card_quotient_smul_submoduleOf`).
+The summand is a function on the quotient $`L / cL` because $`L` is even and $`m \in L^\vee`:
+replacing $`y` by $`y + c w` with $`w \in L` changes the argument of $`e` by
+$`a \langle y, w \rangle + a c \|w\|^2 / 2 + \langle w, m \rangle \in \mathbb{Z}`. Both hypotheses
+are needed: on the odd lattice $`\mathbb{Z} \subseteq \mathbb{R}`, with $`a = c = 1` and $`m = 0`,
+the representatives $`0` and $`1` of the single class of $`\mathbb{Z} / \mathbb{Z}` give $`e(0) = 1`
+and $`e(1/2) = -1`. They are therefore arguments of the summand {forward}`ZLattice.gaussTerm`: the
+evenness of $`L` as a proof, and $`m` as an element of $`L^\vee` rather than of $`E`. Here $`cL` is
+the lattice $`(c : \mathbb{R}) \cdot L`, read in $`L` through {name}`Submodule.submoduleOf`, so that
+the classes of $`L / cL` are those used to split a theta series of $`L` into theta series of
+translates of $`cL`. For a full lattice of rank $`n` and $`c \ne 0` the quotient is finite of order
+$`c^n` ({name}`ZLattice.card_quotient_smul_submoduleOf`).
 
-These sums are the arithmetic input to the transformation law of the theta series of an even
-lattice under `Γ₀(N)`, where `N = ZLattice.level L` is the level of `L`: the least `N > 0` with
-`N ‖x‖² ∈ 2ℤ` for every `x ∈ L^∨`. Splitting `L` into classes modulo `c` expresses the theta series
-at a cusp `a / c` through the twisted Gauss sums, and two facts proved here reduce them to the
-untwisted sum. For a multiple `c` of the level, `G_L(a, c; m)` vanishes unless `m ∈ L`, by the
-shift `y ↦ y + c w`, `w ∈ L^∨`, which multiplies the sum by `e(⟪w, m⟫)`; and for `m ∈ L` and
-`a d ≡ 1 (mod c)`, completing the square gives `G_L(a, c; m) = e(-a d² ‖m‖² / (2c)) G_L(a, c)`.
+These sums are the arithmetic input to the transformation law of the theta series of an even lattice
+under $`\Gamma_0(N)`, where $`N` equal to {name}`ZLattice.level` of $`L` is the level of $`L`: the
+least $`N > 0` with $`N \|x\|^2 \in 2\mathbb{Z}` for every $`x \in L^\vee`. Splitting $`L` into
+classes modulo $`c` expresses the theta series at a cusp $`a / c` through the twisted Gauss sums,
+and two facts proved here reduce them to the untwisted sum. For a multiple $`c` of the level,
+$`G_L(a, c; m)` vanishes unless $`m \in L`, by the shift $`y \mapsto y + c w`, $`w \in L^\vee`,
+which multiplies the sum by $`e(\langle w, m \rangle)`; and for $`m \in L` and
+$`a(d) \equiv 1 (\operatorname{mod}(c))`, completing the square gives
+$`G_L(a, c; m) = e(-a d^2 \|m\|^2 / (2c)) G_L(a, c)`.
 
 The reciprocity law for these sums exchanges the modulus and the coefficient and passes to the
 dual lattice: its other side is the sum
 
-`∑_{y ∈ L^∨ / cL} e(a ‖y‖² / (2c))`
+$`\sum_{y \in L^\vee / cL} e(a \|y\|^2 / (2c))`
 
-over the classes of `L^∨` modulo `cL`, again well defined because `L` is even. For an integral
-full lattice of rank `n` and `c ≠ 0` the quotient `L^∨ / cL` is finite with
-`cⁿ |L^∨ / L| = cⁿ det L` elements (`ZLattice.IsIntegral.card_quotient_smul_submoduleOf_dual`).
-When the coefficient is a multiple `N b` of the level, the summand is invariant under the larger
-lattice `c L^∨`, and the scaling `y ↦ √N • y` turns the sum into `|L^∨ / L|` times the Gauss sum
-`G_{√N • L^∨}(b, c)` of the Fricke partner `√N • L^∨`, which is again an even lattice.
+over the classes of $`L^\vee` modulo $`cL`, again well defined because $`L` is even. For an integral
+full lattice of rank $`n` and $`c \ne 0` the quotient $`L^\vee / cL` is finite with
+$`c^n |L^\vee / L| = c^n \det L` elements
+({name}`ZLattice.IsIntegral.card_quotient_smul_submoduleOf_dual`). When the coefficient is a
+multiple $`N b` of the level, the summand is invariant under the larger lattice $`c L^\vee`, and the
+scaling $`y \mapsto \sqrt{N} \cdot y` turns the sum into $`|L^\vee / L|` times the Gauss sum
+$`G_{\sqrt{N} \cdot L^\vee}(b, c)` of the Fricke partner $`\sqrt{N} \cdot L^\vee`, which is again an
+even lattice.
 
 At an odd modulus both sums are evaluated by the Jacobi symbol of the signed discriminant
-`D_L = (-1)^k det L` of an even lattice of rank `2k`, where `det L = |L^∨ / L|`. In a `ℤ`-basis of
-`L` with Gram matrix `B`, the quotient `L / cL` is `(ℤ / c)^{2k}`
-(`Module.Basis.quotientSmulEquivPiZMod`) and `a ‖y‖² / 2` is the quadratic form `xᵀ (a B / 2) x`.
-Since `2` is invertible modulo an odd `c`, `G_L(a, c)` is the Gauss sum of a quadratic form modulo
-`c` (`Matrix.IsSymm.sum_stdAddChar_dotProduct_mulVec_eq_jacobiSym`), and
-`G_L(a, c) = (D_L / c) c^k` when `c` is prime to `a` and to `det L`. The Fricke partner has
-determinant `N^{2k} / det L`, which differs from `det L` by the square `(N^k / det L)²`, so the
-descent gives `∑_{y ∈ L^∨ / aL} e(t ‖y‖² / (2a)) = det L · (D_L / a) · a^k` for an odd `a` and a
-multiple `t` of the level prime to `a`.
+$`D_L = (-1)^k \det L` of an even lattice of rank $`2k`, where $`\det L = |L^\vee / L|`. In a
+$`\mathbb{Z}`-basis of $`L` with Gram matrix $`B`, the quotient $`L / cL` is
+$`(\mathbb{Z} / c)^{2k}` ({name}`Module.Basis.quotientSmulEquivPiZMod`) and $`a \|y\|^2 / 2` is the
+quadratic form $`x^T (a B / 2) x`. Since $`2` is invertible modulo an odd $`c`, $`G_L(a, c)` is the
+Gauss sum of a quadratic form modulo $`c`
+({name}`Matrix.IsSymm.sum_stdAddChar_dotProduct_mulVec_eq_jacobiSym`), and
+$`G_L(a, c) = (D_L / c) c^k` when $`c` is prime to $`a` and to $`\det L`. The Fricke partner has
+determinant $`N^{2k} / \det L`, which differs from $`\det L` by the square $`(N^k / \det L)^2`, so
+the descent gives $`\sum_{y \in L^\vee / aL} e(t \|y\|^2 / (2a)) = \det L \cdot (D_L / a) \cdot a^k`
+for an odd $`a` and a multiple $`t` of the level prime to $`a`.
 
 ## Main definitions
 
-* `ZLattice.gaussTerm L hL a c m`: the summand `e(a ‖y‖² / (2c) + ⟪y, m⟫ / c)` on `L / cL`.
-* `ZLattice.gaussSumTwisted L hL a c m`: the twisted Gauss sum `G_L(a, c; m)`.
-* `ZLattice.gaussSum L hL a c`: the Gauss sum `G_L(a, c)`.
-* `ZLattice.dualGaussTerm L hL a c`: the summand `e(a ‖y‖² / (2c))` on `L^∨ / cL`.
-* `ZLattice.dualGaussSum L hL a c`: the Gauss sum `∑_{y ∈ L^∨ / cL} e(a ‖y‖² / (2c))`.
+* {forward}`ZLattice.gaussTerm` with arguments $`L`, hL, $`a`, $`c`, $`m`: the summand
+  $`e(a \|y\|^2 / (2c) + \langle y, m \rangle / c)` on $`L / cL`.
+* {forward}`ZLattice.gaussSumTwisted` with arguments $`L`, hL, $`a`, $`c`, $`m`: the twisted Gauss
+  sum $`G_L(a, c; m)`.
+* {forward}`ZLattice.gaussSum` with arguments $`L`, hL, $`a`, $`c`: the Gauss sum $`G_L(a, c)`.
+* {forward}`ZLattice.dualGaussTerm` with arguments $`L`, hL, $`a`, $`c`: the summand
+  $`e(a \|y\|^2 / (2c))` on $`L^\vee / cL`.
+* {forward}`ZLattice.dualGaussSum` with arguments $`L`, hL, $`a`, $`c`: the Gauss sum
+  $`\sum_{y \in L^\vee / cL} e(a \|y\|^2 / (2c))`.
 
 ## Main statements
 
-* `ZLattice.norm_gaussSumTwisted_le`: `‖G_L(a, c; m)‖ ≤ |L / cL|`.
-* `ZLattice.gaussSumTwisted_eq_of_modEq`, `ZLattice.gaussSum_eq_of_modEq`: the Gauss sums depend
-  on `a` only modulo `c`.
-* `ZLattice.gaussSumTwisted_one`, `ZLattice.gaussSum_one`: `G_L(a, 1; m) = G_L(a, 1) = 1`.
-* `ZLattice.gaussSum_comap`: the Gauss sums are invariant under linear isometry equivalences.
-* `ZLattice.gaussSumTwisted_orthSum`, `ZLattice.gaussSum_orthSum`: the Gauss sums are
-  multiplicative under orthogonal direct sums, `G_{L ⊕ M}(a, c) = G_L(a, c) G_M(a, c)`.
-* `ZLattice.gaussSumTwisted_eq_zero`: if the level of `L` divides `c`, then `G_L(a, c; m) = 0`
-  for `m ∈ L^∨ \ L`.
-* `ZLattice.gaussSumTwisted_eq_of_mem`: for `m ∈ L` and `a d ≡ 1 (mod c)`,
-  `G_L(a, c; m) = e(-a d² ‖m‖² / (2c)) G_L(a, c)`.
-* `ZLattice.dualGaussSum_one`: for `c = 1` the Gauss sum over `L^∨ / cL` is the sum
-  `∑_{γ ∈ L^∨ / L} e(a ‖γ‖² / 2)` over the discriminant group.
-* `ZLattice.conj_dualGaussSum`: complex conjugation negates the coefficient of the Gauss sum over
-  `L^∨ / cL`.
-* `ZLattice.dualGaussSum_level_mul`: for an even lattice of level `N` in a finite-dimensional space
-  with `L^∨ / cL` finite,
-  `∑_{y ∈ L^∨ / cL} e(N b ‖y‖² / (2c)) = |L^∨ / L| · G_{√N • L^∨}(b, c)`.
-* `ZLattice.dualGaussSum_eq_pow_mul_card_of_dvd`: for an even full lattice of rank `n` and level
-  `N`, if `a N ∣ t` then `∑_{y ∈ L^∨ / aL} e(t ‖y‖² / (2a)) = aⁿ |L^∨ / L|`.
-* `ZLattice.IsEven.gaussSum_eq_jacobiSym`: for odd `c` prime to `a` and to `det L`,
-  `G_L(a, c) = (D_L / c) c^k`.
-* `ZLattice.IsEven.dualGaussSum_eq_jacobiSym`: for odd `a` and a multiple `t` of the level prime
-  to `a`, `∑_{y ∈ L^∨ / aL} e(t ‖y‖² / (2a)) = det L · (D_L / a) · a^k`.
+* {forward}`ZLattice.norm_gaussSumTwisted_le`: $`\|G_L(a, c; m)\| \le |L / cL|`.
+* {forward}`ZLattice.gaussSumTwisted_eq_of_modEq`, {forward}`ZLattice.gaussSum_eq_of_modEq`: the
+  Gauss sums depend on $`a` only modulo $`c`.
+* {forward}`ZLattice.gaussSumTwisted_one`, {forward}`ZLattice.gaussSum_one`:
+  $`G_L(a, 1; m) = G_L(a, 1) = 1`.
+* {forward}`ZLattice.gaussSum_comap`: the Gauss sums are invariant under linear isometry
+  equivalences.
+* {forward}`ZLattice.gaussSumTwisted_orthSum`, {forward}`ZLattice.gaussSum_orthSum`: the Gauss sums
+  are multiplicative under orthogonal direct sums, $`G_{L \oplus M}(a, c) = G_L(a, c) G_M(a, c)`.
+* {forward}`ZLattice.gaussSumTwisted_eq_zero`: if the level of $`L` divides $`c`, then
+  $`G_L(a, c; m) = 0` for $`m \in L^\vee \setminus L`.
+* {forward}`ZLattice.gaussSumTwisted_eq_of_mem`: for $`m \in L` and
+  $`a(d) \equiv 1 (\operatorname{mod}(c))`, $`G_L(a, c; m) = e(-a d^2 \|m\|^2 / (2c)) G_L(a, c)`.
+* {forward}`ZLattice.dualGaussSum_one`: for $`c = 1` the Gauss sum over $`L^\vee / cL` is the sum
+  $`\sum_{\gamma \in L^\vee / L} e(a \|\gamma\|^2 / 2)` over the discriminant group.
+* {forward}`ZLattice.conj_dualGaussSum`: complex conjugation negates the coefficient of the Gauss
+  sum over $`L^\vee / cL`.
+* {forward}`ZLattice.dualGaussSum_level_mul`: for an even lattice of level $`N` in a
+  finite-dimensional space with $`L^\vee / cL` finite,
+  $`\sum_{y \in L^\vee / cL} e(N b \|y\|^2 / (2c)) = |L^\vee / L| \cdot G_{\sqrt{N} \cdot L^\vee}(b, c)`.
+* {forward}`ZLattice.dualGaussSum_eq_pow_mul_card_of_dvd`: for an even full lattice of rank $`n` and
+  level $`N`, if $`a N \mid t` then
+  $`\sum_{y \in L^\vee / aL} e(t \|y\|^2 / (2a)) = a^n |L^\vee / L|`.
+* {forward}`ZLattice.IsEven.gaussSum_eq_jacobiSym`: for odd $`c` prime to $`a` and to $`\det L`,
+  $`G_L(a, c) = (D_L / c) c^k`.
+* {forward}`ZLattice.IsEven.dualGaussSum_eq_jacobiSym`: for odd $`a` and a multiple $`t` of the
+  level prime to $`a`,
+  $`\sum_{y \in L^\vee / aL} e(t \|y\|^2 / (2a)) = \det L \cdot (D_L / a) \cdot a^k`.
 
 ## References
 
-* B. Schoeneberg, *Elliptic Modular Functions*, Springer, 1974, Chapter IX.
-* J. Milnor and D. Husemoller, *Symmetric Bilinear Forms*, Springer, 1973, Appendix 4.
+* B. Schoeneberg, _Elliptic Modular Functions_, Springer, 1974, Chapter IX.
+* J. Milnor and D. Husemoller, _Symmetric Bilinear Forms_, Springer, 1973, Appendix 4.
 -/
 
 public section
@@ -123,8 +140,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 section GaussTerm
 
-/-- The argument of `e` in the twisted Gauss summand, at `v + c w`: the change from `v` is
-`a ⟪v, w⟫ + a c ‖w‖² / 2 + ⟪w, m⟫`. -/
+/-- The argument of $`e` in the twisted Gauss summand, at $`v + c w`: the change from {lean}`v` is
+$`a \langle v, w \rangle + a c \|w\|^2 / 2 + \langle w, m \rangle`. -/
 private theorem gaussArg_add_smul (a : ℝ) {c : ℝ} (hc : c ≠ 0) (m v w : E) :
     (a * ‖v + c • w‖ ^ 2 / 2 + ⟪v + c • w, m⟫) / c =
       (a * ‖v‖ ^ 2 / 2 + ⟪v, m⟫) / c + (a * ⟪v, w⟫ + a * (c * ‖w‖ ^ 2) / 2 + ⟪w, m⟫) := by
@@ -135,9 +152,9 @@ private theorem gaussArg_add_smul (a : ℝ) {c : ℝ} (hc : c ≠ 0) (m v w : E)
 
 variable (L : Submodule ℤ E)
 
-/-- The summand `e(a ‖y‖² / (2c) + ⟪y, m⟫ / c)` of the twisted Gauss sums of an even lattice `L`,
-as a function of the class `y ∈ L / cL`. It is well defined because `L` is even and `m ∈ L^∨`;
-both are therefore arguments. -/
+/-- The summand $`e(a \|y\|^2 / (2c) + \langle y, m \rangle / c)` of the twisted Gauss sums of an
+even lattice {lean}`L`, as a function of the class $`y \in L / cL`. It is well defined because
+{lean}`L` is even and $`m \in L^\vee`; both are therefore arguments. -/
 noncomputable def gaussTerm (hL : IsEven L) (a : ℤ) (c : ℕ) (m : dual L)
     (y : L ⧸ ((c : ℝ) • L).submoduleOf L) : ℂ :=
   Quotient.liftOn' y
@@ -161,14 +178,15 @@ noncomputable def gaussTerm (hL : IsEven L) (a : ℤ) (c : ℕ) (m : dual L)
 
 variable {L}
 
-/-- The Gauss summand of the class of `v ∈ L` is `e((a ‖v‖² / 2 + ⟪v, m⟫) / c)`. -/
+/-- The Gauss summand of the class of $`v \in L` is
+$`e((a \|v\|^2 / 2 + \langle v, m \rangle) / c)`. -/
 @[simp]
 theorem gaussTerm_mk (hL : IsEven L) (a : ℤ) (c : ℕ) (m : dual L) (v : L) :
     gaussTerm L hL a c m (Submodule.Quotient.mk v) =
       cexp (2 * π * I * (((a * ‖(v : E)‖ ^ 2 / 2 + ⟪(v : E), (m : E)⟫) / c : ℝ) : ℂ)) :=
   (rfl)
 
-/-- The Gauss summand has absolute value `1`. -/
+/-- The Gauss summand has absolute value $`1`. -/
 @[simp]
 theorem norm_gaussTerm (hL : IsEven L) (a : ℤ) (c : ℕ) (m : dual L)
     (y : L ⧸ ((c : ℝ) • L).submoduleOf L) : ‖gaussTerm L hL a c m y‖ = 1 := by
@@ -181,13 +199,17 @@ end GaussTerm
 
 variable (L : Submodule ℤ E)
 
-/-- The twisted Gauss sum `G_L(a, c; m) = ∑_{y ∈ L / cL} e(a ‖y‖² / (2c) + ⟪y, m⟫ / c)` of an even
-lattice `L`, for `m ∈ L^∨`. The quotient `L / cL` is finite for a full lattice and `c ≠ 0`. -/
+/-- The twisted Gauss sum
+$`G_L(a, c; m) = \sum_{y \in L / cL} e(a \|y\|^2 / (2c) + \langle y, m \rangle / c)` of an even
+lattice {lean}`L`, for $`m \in L^\vee`. The quotient $`L / cL` is finite for a full lattice and
+$`c \ne 0`.
+-/
 noncomputable def gaussSumTwisted (hL : IsEven L) (a : ℤ) (c : ℕ)
     [Fintype (L ⧸ ((c : ℝ) • L).submoduleOf L)] (m : dual L) : ℂ :=
   ∑ y, gaussTerm L hL a c m y
 
-/-- The Gauss sum `G_L(a, c) = ∑_{y ∈ L / cL} e(a ‖y‖² / (2c))` of an even lattice `L`. -/
+/-- The Gauss sum $`G_L(a, c) = \sum_{y \in L / cL} e(a \|y\|^2 / (2c))` of an even lattice
+{lean}`L`. -/
 noncomputable def gaussSum (hL : IsEven L) (a : ℤ) (c : ℕ)
     [Fintype (L ⧸ ((c : ℝ) • L).submoduleOf L)] : ℂ :=
   ∑ y, gaussTerm L hL a c 0 y
@@ -202,19 +224,19 @@ theorem gaussSum_def (a : ℤ) (c : ℕ) [Fintype (L ⧸ ((c : ℝ) • L).submo
     gaussSum L hL a c = ∑ y, gaussTerm L hL a c 0 y :=
   (rfl)
 
-/-- The twisted Gauss sum is bounded by the number of classes of `L / cL`. -/
+/-- The twisted Gauss sum is bounded by the number of classes of $`L / cL`. -/
 theorem norm_gaussSumTwisted_le (a : ℤ) (c : ℕ) [Fintype (L ⧸ ((c : ℝ) • L).submoduleOf L)]
     (m : dual L) : ‖gaussSumTwisted L hL a c m‖ ≤ Fintype.card (L ⧸ ((c : ℝ) • L).submoduleOf L) :=
   (norm_sum_le _ _).trans_eq <| by simp
 
-/-- The twisted Gauss sum at `m = 0` is the Gauss sum. -/
+/-- The twisted Gauss sum at $`m = 0` is the Gauss sum. -/
 @[simp]
 theorem gaussSumTwisted_zero (a : ℤ) (c : ℕ) [Fintype (L ⧸ ((c : ℝ) • L).submoduleOf L)] :
     gaussSumTwisted L hL a c 0 = gaussSum L hL a c :=
   (rfl)
 
-/-- The Gauss summand depends on `a` only modulo `c`, because `‖y‖² / 2 ∈ ℤ` on the even
-lattice `L`. -/
+/-- The Gauss summand depends on {lean}`a` only modulo {lean}`c`, because
+$`\|y\|^2 / 2 \in \mathbb{Z}` on the even lattice {lean}`L`. -/
 theorem gaussTerm_eq_of_modEq {a a' : ℤ} {c : ℕ} (h : a ≡ a' [ZMOD c]) (m : dual L)
     (y : L ⧸ ((c : ℝ) • L).submoduleOf L) : gaussTerm L hL a c m y = gaussTerm L hL a' c m y := by
   induction y using Submodule.Quotient.induction_on with | H v
@@ -230,18 +252,18 @@ theorem gaussTerm_eq_of_modEq {a a' : ℤ} {c : ℕ} (h : a ≡ a' [ZMOD c]) (m 
   rw [gaussTerm_mk, gaussTerm_mk, ht, harg, ofReal_add _ ((t * j : ℤ) : ℝ), ofReal_intCast,
     exp_two_pi_mul_I_mul_add_intCast]
 
-/-- The twisted Gauss sums depend on `a` only modulo `c`. -/
+/-- The twisted Gauss sums depend on {lean}`a` only modulo {lean}`c`. -/
 theorem gaussSumTwisted_eq_of_modEq {a a' : ℤ} {c : ℕ} (h : a ≡ a' [ZMOD c])
     [Fintype (L ⧸ ((c : ℝ) • L).submoduleOf L)] (m : dual L) :
     gaussSumTwisted L hL a c m = gaussSumTwisted L hL a' c m :=
   Finset.sum_congr rfl fun y _ => gaussTerm_eq_of_modEq hL h m y
 
-/-- The Gauss sums depend on `a` only modulo `c`. -/
+/-- The Gauss sums depend on {lean}`a` only modulo {lean}`c`. -/
 theorem gaussSum_eq_of_modEq {a a' : ℤ} {c : ℕ} (h : a ≡ a' [ZMOD c])
     [Fintype (L ⧸ ((c : ℝ) • L).submoduleOf L)] : gaussSum L hL a c = gaussSum L hL a' c :=
   gaussSumTwisted_eq_of_modEq hL h 0
 
-/-- For `c = 1` the quotient `L / cL` is trivial and the twisted Gauss sum is `1`. -/
+/-- For $`c = 1` the quotient $`L / cL` is trivial and the twisted Gauss sum is $`1`. -/
 @[simp]
 theorem gaussSumTwisted_one (a : ℤ) [Fintype (L ⧸ (((1 : ℕ) : ℝ) • L).submoduleOf L)]
     (m : dual L) : gaussSumTwisted L hL a 1 m = 1 := by
@@ -251,7 +273,7 @@ theorem gaussSumTwisted_one (a : ℤ) [Fintype (L ⧸ (((1 : ℕ) : ℝ) • L).
   rw [gaussSumTwisted_def, Fintype.sum_subsingleton _ (Submodule.Quotient.mk 0), gaussTerm_mk]
   simp
 
-/-- For `c = 1` the Gauss sum is `1`. -/
+/-- For $`c = 1` the Gauss sum is $`1`. -/
 @[simp]
 theorem gaussSum_one (a : ℤ) [Fintype (L ⧸ (((1 : ℕ) : ℝ) • L).submoduleOf L)] :
     gaussSum L hL a 1 = 1 :=
@@ -267,8 +289,8 @@ variable (e : F ≃ₗᵢ[ℝ] E) (hL' : IsEven (ZLattice.comap ℝ L e.toLinear
     ((c : ℝ) • ZLattice.comap ℝ L e.toLinearEquiv.toLinearMap).submoduleOf
       (ZLattice.comap ℝ L e.toLinearEquiv.toLinearMap))]
 
-/-- The twisted Gauss sums are invariant under linear isometry equivalences: pulling `L` back
-along `e` and the twisting vector along with it does not change `G_L(a, c; m)`. -/
+/-- The twisted Gauss sums are invariant under linear isometry equivalences: pulling {lean}`L` back
+along {lean}`e` and the twisting vector along with it does not change $`G_L(a, c; m)`. -/
 theorem gaussSumTwisted_comap {m' : dual (ZLattice.comap ℝ L e.toLinearEquiv.toLinearMap)}
     {m : dual L} (hm : (m : E) = e m') :
     gaussSumTwisted (ZLattice.comap ℝ L e.toLinearEquiv.toLinearMap) hL' a c m' =
@@ -307,8 +329,9 @@ variable {M : Submodule ℤ F} (hM : IsEven M) (a : ℤ) (c : ℕ)
 variable [Fintype (L ⧸ ((c : ℝ) • L).submoduleOf L)] [Fintype (M ⧸ ((c : ℝ) • M).submoduleOf M)]
   [Fintype (orthSum L M ⧸ ((c : ℝ) • orthSum L M).submoduleOf (orthSum L M))]
 
-/-- The twisted Gauss sums are multiplicative under orthogonal direct sums: for `m ∈ (L ⊕ M)^∨`
-with components `m₁ ∈ L^∨` and `m₂ ∈ M^∨`, `G_{L ⊕ M}(a, c; m) = G_L(a, c; m₁) G_M(a, c; m₂)`. -/
+/-- The twisted Gauss sums are multiplicative under orthogonal direct sums: for
+$`m \in (L \oplus M)^\vee` with components $`m_1 \in L^\vee` and $`m_2 \in M^\vee`,
+$`G_{L \oplus M}(a, c; m) = G_L(a, c; m_1) G_M(a, c; m_2)`. -/
 theorem gaussSumTwisted_orthSum {m : dual (orthSum L M)} {m₁ : dual L} {m₂ : dual M}
     (hm : (m : WithLp 2 (E × F)) = WithLp.toLp 2 ((m₁ : E), (m₂ : F))) :
     gaussSumTwisted (orthSum L M) (isEven_orthSum_iff.mpr ⟨hL, hM⟩) a c m =
@@ -326,7 +349,7 @@ theorem gaussSumTwisted_orthSum {m : dual (orthSum L M)} {m₁ : dual L} {m₂ :
   ring
 
 /-- The Gauss sums are multiplicative under orthogonal direct sums:
-`G_{L ⊕ M}(a, c) = G_L(a, c) G_M(a, c)`. -/
+$`G_{L \oplus M}(a, c) = G_L(a, c) G_M(a, c)`. -/
 theorem gaussSum_orthSum :
     gaussSum (orthSum L M) (isEven_orthSum_iff.mpr ⟨hL, hM⟩) a c =
       gaussSum L hL a c * gaussSum M hM a c :=
@@ -336,10 +359,11 @@ end OrthSum
 
 /-! ### Vanishing and completing the square -/
 
-/-- For a multiple `c` of the level of `L`, that is, `c ‖x‖² ∈ 2ℤ` for every `x ∈ L^∨`, the
-twisted Gauss sum `G_L(a, c; m)` vanishes unless `m ∈ L`. Indeed `c • L^∨ ≤ L`, and shifting
-the summation variable by `c w`, `w ∈ L^∨`, multiplies the sum by `e(⟪w, m⟫)`; as `L = (L^∨)^∨`,
-some `w ∈ L^∨` has `⟪w, m⟫ ∉ ℤ` when `m ∉ L`. -/
+/-- For a multiple {lean}`c` of the level of {lean}`L`, that is, $`c \|x\|^2 \in 2\mathbb{Z}` for
+every $`x \in L^\vee`, the twisted Gauss sum $`G_L(a, c; m)` vanishes unless $`m \in L`. Indeed
+{lean}`c • L^∨ ≤ L`, and shifting the summation variable by $`c w`, $`w \in L^\vee`, multiplies the
+sum by $`e(\langle w, m \rangle)`; as {lean}`L = (L^∨)^∨`, some $`w \in L^\vee` has
+$`\langle w, m \rangle \notin \mathbb{Z}` when $`m \notin L`. -/
 theorem gaussSumTwisted_eq_zero [FiniteDimensional ℝ E] [DiscreteTopology L] [IsZLattice ℝ L]
     (a : ℤ) {c : ℕ} [Fintype (L ⧸ ((c : ℝ) • L).submoduleOf L)]
     (hc : level L ∣ c) {m : dual L} (hm : (m : E) ∉ L) :
@@ -399,9 +423,10 @@ theorem gaussSumTwisted_eq_zero [FiniteDimensional ℝ E] [DiscreteTopology L] [
   by_contra h0
   exact hne (mul_eq_right₀ h0 |>.mp h.symm)
 
-/-- **Completing the square.** For `m ∈ L` and `a d ≡ 1 (mod c)`, the twisted Gauss sum is a
-multiple of the untwisted one: `G_L(a, c; m) = e(-a d² ‖m‖² / (2c)) G_L(a, c)`. The shift
-`y ↦ y + d m` turns `e(a ‖y‖² / (2c))` into `e(a d² ‖m‖² / (2c))` times the twisted summand. -/
+/-- *Completing the square.* For $`m \in L` and $`a(d) \equiv 1 (\operatorname{mod}(c))`, the
+twisted Gauss sum is a multiple of the untwisted one:
+$`G_L(a, c; m) = e(-a d^2 \|m\|^2 / (2c)) G_L(a, c)`. The shift $`y \mapsto y + d m` turns
+$`e(a \|y\|^2 / (2c))` into $`e(a d^2 \|m\|^2 / (2c))` times the twisted summand. -/
 theorem gaussSumTwisted_eq_of_mem {a d : ℤ} {c : ℕ} [Fintype (L ⧸ ((c : ℝ) • L).submoduleOf L)]
     (had : a * d ≡ 1 [ZMOD c]) {m : dual L} (hm : (m : E) ∈ L) :
     gaussSumTwisted L hL a c m =
@@ -441,14 +466,15 @@ theorem gaussSumTwisted_eq_of_mem {a d : ℤ} {c : ℕ} [Fintype (L ⧸ ((c : �
     exact Finset.sum_congr rfl fun y _ => hterm y
   rw [h, ← mul_assoc, ← exp_add, neg_add_cancel, exp_zero, one_mul]
 
-/-! ### Gauss sums over `L^∨ / cL` -/
+/-! ### Gauss sums over $`L^\vee / cL` -/
 
 section DualGaussSum
 
 variable (L) in
-/-- The summand `e(a ‖y‖² / (2c))` of the Gauss sums of an even lattice `L` over `L^∨ / cL`, as a
-function of the class `y`. It is well defined because `L` is even: replacing `y ∈ L^∨` by
-`y + c w` with `w ∈ L` changes the argument of `e` by the integer `a ⟪y, w⟫ + a c ‖w‖² / 2`. -/
+/-- The summand $`e(a \|y\|^2 / (2c))` of the Gauss sums of an even lattice {lean}`L` over
+$`L^\vee / cL`, as a function of the class {lean}`y`. It is well defined because {lean}`L` is even:
+replacing $`y \in L^\vee` by $`y + c w` with $`w \in L` changes the argument of $`e` by the integer
+$`a \langle y, w \rangle + a c \|w\|^2 / 2`. -/
 noncomputable def dualGaussTerm (hL : IsEven L) (a : ℤ) (c : ℕ)
     (y : dual L ⧸ ((c : ℝ) • L).submoduleOf (dual L)) : ℂ :=
   Quotient.liftOn' y (fun v : dual L => cexp (2 * π * I * ((a * ‖(v : E)‖ ^ 2 / (2 * c) : ℝ) : ℂ)))
@@ -472,7 +498,7 @@ noncomputable def dualGaussTerm (hL : IsEven L) (a : ℤ) (c : ℕ)
       rw [hv, harg, ofReal_add _ ((a * k + a * c * j : ℤ) : ℝ), ofReal_intCast,
         exp_two_pi_mul_I_mul_add_intCast]
 
-/-- The dual Gauss summand of the class of `v ∈ L^∨` is `e(a ‖v‖² / (2c))`. -/
+/-- The dual Gauss summand of the class of $`v \in L^\vee` is $`e(a \|v\|^2 / (2c))`. -/
 @[simp]
 theorem dualGaussTerm_mk (a : ℤ) (c : ℕ) (v : dual L) :
     dualGaussTerm L hL a c (Submodule.Quotient.mk v) =
@@ -480,9 +506,10 @@ theorem dualGaussTerm_mk (a : ℤ) (c : ℕ) (v : dual L) :
   (rfl)
 
 variable (L) in
-/-- The Gauss sum `∑_{y ∈ L^∨ / cL} e(a ‖y‖² / (2c))` of an even lattice `L` over the classes of
-its dual lattice modulo `cL`. For a full lattice of rank `n` and `c ≠ 0` the quotient is finite
-of order `cⁿ |L^∨ / L|` (`ZLattice.IsIntegral.card_quotient_smul_submoduleOf_dual`). -/
+/-- The Gauss sum $`\sum_{y \in L^\vee / cL} e(a \|y\|^2 / (2c))` of an even lattice {lean}`L` over
+the classes of its dual lattice modulo $`cL`. For a full lattice of rank $`n` and $`c \ne 0` the
+quotient is finite of order $`c^n |L^\vee / L|`
+({name}`ZLattice.IsIntegral.card_quotient_smul_submoduleOf_dual`). -/
 noncomputable def dualGaussSum (hL : IsEven L) (a : ℤ) (c : ℕ)
     [Fintype (dual L ⧸ ((c : ℝ) • L).submoduleOf (dual L))] : ℂ :=
   ∑ y, dualGaussTerm L hL a c y
@@ -491,9 +518,10 @@ theorem dualGaussSum_def (a : ℤ) (c : ℕ) [Fintype (dual L ⧸ ((c : ℝ) •
     dualGaussSum L hL a c = ∑ y, dualGaussTerm L hL a c y :=
   (rfl)
 
-/-- For `c = 1` the Gauss sum over `L^∨ / cL` is the sum `∑_{γ ∈ L^∨ / L} e(a ‖γ‖² / 2)` over the
-discriminant group, computed with any function `f` on `L^∨ / L` taking the value
-`e(a ‖v‖² / 2)` at the class of each `v ∈ L^∨`. -/
+/-- For $`c = 1` the Gauss sum over $`L^\vee / cL` is the sum
+$`\sum_{\gamma \in L^\vee / L} e(a \|\gamma\|^2 / 2)` over the discriminant group, computed with any
+function {lean}`f` on $`L^\vee / L` taking the value $`e(a \|v\|^2 / 2)` at the class of each
+$`v \in L^\vee`. -/
 theorem dualGaussSum_one (a : ℤ) [Fintype (dual L ⧸ (((1 : ℕ) : ℝ) • L).submoduleOf (dual L))]
     [Fintype (DiscriminantGroup L)] (f : DiscriminantGroup L → ℂ)
     (hf : ∀ v : dual L,
@@ -507,8 +535,8 @@ theorem dualGaussSum_one (a : ℤ) [Fintype (dual L ⧸ (((1 : ℕ) : ℝ) • L
   rw [LinearEquiv.coe_toEquiv, Submodule.quotEquivOfEq_mk, hf, dualGaussTerm_mk, Nat.cast_one,
     mul_one]
 
-/-- Complex conjugation negates the coefficient of the Gauss sum over `L^∨ / cL`:
-`conj (∑_y e(a ‖y‖² / (2c))) = ∑_y e(-a ‖y‖² / (2c))`. -/
+/-- Complex conjugation negates the coefficient of the Gauss sum over $`L^\vee / cL`:
+$`\operatorname{conj}(\sum_y e(a \|y\|^2 / (2c))) = \sum_y e(-a \|y\|^2 / (2c))`. -/
 @[simp]
 theorem conj_dualGaussSum (a : ℤ) (c : ℕ)
     [Fintype (dual L ⧸ ((c : ℝ) • L).submoduleOf (dual L))] :
@@ -524,10 +552,10 @@ theorem conj_dualGaussSum (a : ℤ) (c : ℕ)
 
 variable [FiniteDimensional ℝ E] [DiscreteTopology L] [IsZLattice ℝ L]
 
-/-- The descent to the Fricke partner `M = √N • L^∨`, with `M` kept abstract. The summand
-`e(N b ‖y‖² / (2c))` is invariant under translation by `c L^∨`, the scaling `x ↦ √N • x` induces
-a surjection `L^∨ / cL → M / cM` under which the summands correspond, and its fibres are copies
-of `c L^∨ / cL ≅ L^∨ / L`. -/
+/-- The descent to the Fricke partner $`M = \sqrt{N} \cdot L^\vee`, with {lean}`M` kept abstract.
+The summand $`e(N b \|y\|^2 / (2c))` is invariant under translation by $`c L^\vee`, the scaling
+$`x \mapsto \sqrt{N} \cdot x` induces a surjection $`L^\vee / cL \to M / cM` under which the
+summands correspond, and its fibres are copies of $`c L^\vee / cL \cong L^\vee / L`. -/
 private theorem dualGaussSum_level_mul_aux (b : ℤ) (c : ℕ)
     [Fintype (dual L ⧸ ((c : ℝ) • L).submoduleOf (dual L))] {M : Submodule ℤ E}
     (hM : M = √(level L : ℝ) • dual L) (hMe : IsEven M)
@@ -577,14 +605,16 @@ private theorem dualGaussSum_level_mul_aux (b : ℤ) (c : ℕ)
     AddMonoidHom.sum_comp_of_surjective f.toAddMonoidHom hf, hker, nsmul_eq_mul]
 
 omit [DiscreteTopology L] [IsZLattice ℝ L] in
-/-- **Descent to the Fricke partner.** Let `L` be an even lattice of level `N` in a
-finite-dimensional space `E`, with `L^∨ / cL` finite, which forces `L` to span `E`
-(`ZLattice.span_eq_top_of_finite_quotient_smul_submoduleOf_dual`), so that `L` is an even full
-lattice. For a coefficient `N b` divisible by the level, the Gauss sum over `L^∨ / cL` is
-`|L^∨ / L|` times the Gauss sum of the Fricke partner `√N • L^∨`:
-`∑_{y ∈ L^∨ / cL} e(N b ‖y‖² / (2c)) = |L^∨ / L| · G_{√N • L^∨}(b, c)`.
-Here `|L^∨ / L| = det L` (`ZLattice.IsIntegral.det_eq_card_discriminantGroup`), and the right
-side is a sum over `L^∨ / c L^∨`, read on the scaled lattice `√N • L^∨`. -/
+/-- *Descent to the Fricke partner.* Let {lean}`L` be an even lattice of level $`N` in a
+finite-dimensional space {lean}`E`, with $`L^\vee / cL` finite, which forces {lean}`L` to span
+{lean}`E` ({name}`ZLattice.span_eq_top_of_finite_quotient_smul_submoduleOf_dual`), so that {lean}`L`
+is an even full lattice. For a coefficient $`N b` divisible by the level, the Gauss sum over
+$`L^\vee / cL` is $`|L^\vee / L|` times the Gauss sum of the Fricke partner
+$`\sqrt{N} \cdot L^\vee`:
+$`\sum_{y \in L^\vee / cL} e(N b \|y\|^2 / (2c)) = |L^\vee / L| \cdot G_{\sqrt{N} \cdot L^\vee}(b, c)`.
+Here $`|L^\vee / L| = \det L` ({name}`ZLattice.IsIntegral.det_eq_card_discriminantGroup`), and the
+right side is a sum over $`L^\vee / c L^\vee`, read on the scaled lattice $`\sqrt{N} \cdot L^\vee`.
+-/
 theorem dualGaussSum_level_mul (b : ℤ) (c : ℕ)
     [Fintype (dual L ⧸ ((c : ℝ) • L).submoduleOf (dual L))]
     [Fintype ((√(level L : ℝ) • dual L : Submodule ℤ E) ⧸
@@ -596,10 +626,10 @@ theorem dualGaussSum_level_mul (b : ℤ) (c : ℕ)
   have : IsZLattice ℝ L := ⟨span_eq_top_of_finite_quotient_smul_submoduleOf_dual (c : ℝ)⟩
   exact dualGaussSum_level_mul_aux hL b c rfl _
 
-/-- **The trivial dual Gauss sum.** Let `L` be an even full lattice of rank `n` and level `N`. If
-`a N` divides `t`, then every summand `e(t ‖y‖² / (2a))` is `1`, since `N ‖y‖² / 2 ∈ ℤ` for
-`y ∈ L^∨`, and the Gauss sum over `L^∨ / aL` is its number of classes:
-`∑_{y ∈ L^∨ / aL} e(t ‖y‖² / (2a)) = aⁿ |L^∨ / L|`. -/
+/-- *The trivial dual Gauss sum.* Let {lean}`L` be an even full lattice of rank $`n` and level $`N`.
+If $`a N` divides {lean}`t`, then every summand $`e(t \|y\|^2 / (2a))` is $`1`, since
+$`N \|y\|^2 / 2 \in \mathbb{Z}` for $`y \in L^\vee`, and the Gauss sum over $`L^\vee / aL` is its
+number of classes: $`\sum_{y \in L^\vee / aL} e(t \|y\|^2 / (2a)) = a^n |L^\vee / L|`. -/
 theorem dualGaussSum_eq_pow_mul_card_of_dvd {t : ℤ} {a : ℕ}
     [Fintype (dual L ⧸ ((a : ℝ) • L).submoduleOf (dual L))] (h : (a * level L : ℤ) ∣ t) :
     dualGaussSum L hL t a = a ^ finrank ℝ E * Nat.card (DiscriminantGroup L) := by
@@ -630,8 +660,9 @@ section OddModulus
 
 open Matrix
 
-/-- If `2 u = (c + 1) a`, the Gauss summand of `v ∈ L` is `e(u ⟪v, v⟫ / c)`: as `‖v‖² = ⟪v, v⟫`
-is even, `u ⟪v, v⟫ / c - a ‖v‖² / (2c) = a ‖v‖² / 2 ∈ ℤ`. -/
+/-- If $`2 u = (c + 1) a`, the Gauss summand of $`v \in L` is $`e(u \langle v, v \rangle / c)`: as
+$`\|v\|^2 = \langle v, v \rangle` is even,
+$`u \langle v, v \rangle / c - a \|v\|^2 / (2c) = a \|v\|^2 / 2 \in \mathbb{Z}`. -/
 private theorem gaussTerm_mk_eq_stdAddChar {a u : ℤ} {c : ℕ} [NeZero c]
     (hu : 2 * u = (c + 1) * a) (v : L) :
     gaussTerm L hL a c 0 (Submodule.Quotient.mk v) =
@@ -654,10 +685,10 @@ private theorem gaussTerm_mk_eq_stdAddChar {a u : ℤ} {c : ℕ} [NeZero c]
 
 variable [FiniteDimensional ℝ E] [DiscreteTopology L] [IsZLattice ℝ L]
 
-/-- **Gauss sums of an even lattice at an odd modulus.** Let `L` be an even full lattice of even
-rank `2k`, and `c` an odd modulus prime to `a` and to `det L = |L^∨ / L|`. With the Jacobi symbol
-`(· / c)`,
-`G_L(a, c) = ∑_{y ∈ L / cL} e(a ‖y‖² / (2c)) = ((-1)^k det L / c) c^k`. -/
+/-- *Gauss sums of an even lattice at an odd modulus.* Let {lean}`L` be an even full lattice of even
+rank $`2k`, and {lean}`c` an odd modulus prime to {lean}`a` and to $`\det L = |L^\vee / L|`. With
+the Jacobi symbol $`(\cdot / c)`,
+$`G_L(a, c) = \sum_{y \in L / cL} e(a \|y\|^2 / (2c)) = ((-1)^k \det L / c) c^k`. -/
 theorem IsEven.gaussSum_eq_jacobiSym {k : ℕ} (hk : finrank ℝ E = 2 * k) {a : ℤ} {c : ℕ}
     [Fintype (L ⧸ ((c : ℝ) • L).submoduleOf L)] (hc : Odd c) (ha : IsCoprime a c)
     (hdet : IsCoprime (Nat.card (DiscriminantGroup L) : ℤ) c) :
@@ -704,14 +735,16 @@ theorem IsEven.gaussSum_eq_jacobiSym {k : ℕ} (hk : finrank ℝ E = 2 * k) {a :
     TauCeti.jacobiSym_mul_pow_two_mul_mul_of_isCoprime hu]
 
 omit [DiscreteTopology L] [IsZLattice ℝ L] in
-/-- **The dual Gauss sum at an odd modulus.** Let `L` be an even lattice of level `N` in a
-finite-dimensional space of even dimension `finrank ℝ E = 2k`, with `L^∨ / aL` finite, which forces
-`L` to span `E` (`ZLattice.span_eq_top_of_finite_quotient_smul_submoduleOf_dual`), so that `L` is an
-even full lattice of rank `2k`. Let `a` be an odd modulus and `t` a multiple of `N` prime to `a`.
-With the Jacobi symbol `(· / a)` and the signed discriminant `D_L = (-1)^k det L`, where
-`det L = |L^∨ / L|`, `∑_{y ∈ L^∨ / aL} e(t ‖y‖² / (2a)) = det L · (D_L / a) · a^k`.
-At `t = -c`, for a multiple `c` of the level prime to `a`, this evaluates the side over
-`L^∨ / aL` of the reciprocity law for the Gauss sums `G_L(a, c)`. -/
+/-- *The dual Gauss sum at an odd modulus.* Let {lean}`L` be an even lattice of level $`N` in a
+finite-dimensional space of even dimension $`\operatorname{finrank}(\mathbb{R}, E) = 2k`, with
+$`L^\vee / aL` finite, which forces {lean}`L` to span {lean}`E`
+({name}`ZLattice.span_eq_top_of_finite_quotient_smul_submoduleOf_dual`), so that {lean}`L` is an
+even full lattice of rank $`2k`. Let {lean}`a` be an odd modulus and {lean}`t` a multiple of $`N`
+prime to {lean}`a`. With the Jacobi symbol $`(\cdot / a)` and the signed discriminant
+$`D_L = (-1)^k \det L`, where $`\det L = |L^\vee / L|`,
+$`\sum_{y \in L^\vee / aL} e(t \|y\|^2 / (2a)) = \det L \cdot (D_L / a) \cdot a^k`. At $`t = -c`,
+for a multiple $`c` of the level prime to {lean}`a`, this evaluates the side over $`L^\vee / aL` of
+the reciprocity law for the Gauss sums $`G_L(a, c)`. -/
 theorem IsEven.dualGaussSum_eq_jacobiSym {k : ℕ} (hk : finrank ℝ E = 2 * k) {t : ℤ} {a : ℕ}
     [Fintype (dual L ⧸ ((a : ℝ) • L).submoduleOf (dual L))] (ha : Odd a)
     (hN : (level L : ℤ) ∣ t) (ht : IsCoprime t a) :

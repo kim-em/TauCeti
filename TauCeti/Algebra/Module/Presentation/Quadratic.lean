@@ -12,71 +12,81 @@ public import TauCeti.RingTheory.Spectrum.Prime.FreeLocus
 
 import TauCeti.Algebra.Module.Projective.Schanuel
 import TauCeti.RingTheory.Ideal.RegularPrincipal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic presentations
 
-Let `R` be a commutative ring. A *quadratic presentation* of an `R`-module `N` is a presentation
-with as many relations as generators: a square matrix `φ` of size `m ≥ 1` and a surjection
-`π : R^m → N` whose kernel is the image of `φ : R^m → R^m`, so that `N ≅ coker φ`. The size
-`m ≥ 1` is part of the data: the zero module is presented by `R →(1) R`, not by the empty
-matrix.
+Let $`R` be a commutative ring. A _quadratic presentation_ of an $`R`-module $`N` is a presentation
+with as many relations as generators: a square matrix $`\varphi` of size $`m \ge 1` and a surjection
+$`\pi : R^m \to N` whose kernel is the image of $`\varphi : R^m \to R^m`, so that
+$`N \cong \operatorname{coker}(\varphi)`. The size $`m \ge 1` is part of the data: the zero module
+is presented by $`R \to(1) R`, not by the empty matrix.
 
-The zeroth Fitting ideal of a quadratically presented module is computed by a single
-determinant, `Fitt₀(N) = (det φ)`, so it is principal. Dasgupta and Kakde state their
+The zeroth Fitting ideal of a quadratically presented module is computed by a single determinant,
+$`\operatorname{Fitt}_0(N) = (\det \varphi)`, so it is principal. Dasgupta and Kakde state their
 Fitting-ideal comparisons for quadratically presented modules over the coefficient orders of the
 Brumer–Stark conjecture. Base change preserves quadratic presentations, with the relation matrix
-mapped entrywise. A quotient `R ⧸ I` is quadratically presented exactly when `I` is principal,
-since its zeroth Fitting ideal is `I`.
+mapped entrywise. A quotient $`R / I` is quadratically presented exactly when $`I` is principal,
+since its zeroth Fitting ideal is $`I`.
 
-Over a ring with finitely many maximal ideals, a presentation `P₁ → P₀ → N → 0` by finite flat
-(for instance finite projective) modules of the same constant rank is quadratic: such modules
-are free (Mathlib's `Module.nonempty_basis_of_flat_of_finrank_eq`), and a choice of bases turns
-the presentation into a square matrix. This applies to `ℤ_p[G]` for a finite abelian group `G`,
-a finite algebra over the local ring `ℤ_p`. Over a general ring it fails: for a non-principal
-ideal `I` of a Dedekind domain, `I → R → R ⧸ I → 0` is such a presentation of rank one, but
-`R ⧸ I` is not quadratically presented.
+Over a ring with finitely many maximal ideals, a presentation $`P_1 \to P_0 \to N \to 0` by finite
+flat (for instance finite projective) modules of the same constant rank is quadratic: such modules
+are free (Mathlib's {name}`Module.nonempty_basis_of_flat_of_finrank_eq`), and a choice of bases
+turns the presentation into a square matrix. This applies to $`\mathbb{Z}_p[G]` for a finite abelian
+group $`G`, a finite algebra over the local ring $`\mathbb{Z}_p`. Over a general ring it fails: for
+a non-principal ideal $`I` of a Dedekind domain, $`I \to R \to R / I \to 0` is such a presentation
+of rank one, but $`R / I` is not quadratically presented.
 
 ## Main definitions
 
-* `TauCeti.QuadraticPresentation R N`: a quadratic presentation of `N`, with its size
-  `P.size ≥ 1`, its relation matrix `P.rel` and its surjection `P.gen : R^m → N`.
-* `TauCeti.IsQuadraticallyPresented R N`: `N` has a quadratic presentation.
-* `TauCeti.QuadraticPresentation.ofExact`: the quadratic presentation read off an exact sequence
-  `P₁ → P₀ → N → 0` from bases of `P₀` and `P₁` of the same size.
-* `TauCeti.QuadraticPresentation.cokernel`, `TauCeti.QuadraticPresentation.quotientSpanSingleton`,
-  `TauCeti.QuadraticPresentation.ofSubsingleton`, `TauCeti.QuadraticPresentation.ofBasis`: the
-  presentations of the cokernel of a square matrix, of `R ⧸ (a)`, of the zero module, and of a
-  free module of positive finite rank with zero relation matrix.
-* `TauCeti.QuadraticPresentation.map`, `TauCeti.QuadraticPresentation.baseChange`: transport
-  along a linear equivalence and base change along an algebra `R → S`.
-* `TauCeti.QuadraticPresentation.extension`: the presentation of an extension `0 → A → B → C → 0`
-  of quadratically presented modules by the block upper triangular matrix `[[ψ, -X], [0, φ]]`.
+* {forward}`TauCeti.QuadraticPresentation` of $`N` over $`R` (written with $`R` and $`N`): a
+  quadratic presentation of $`N`, with its size {forward}`TauCeti.QuadraticPresentation.size` of
+  $`P`, at least $`1`, its relation matrix {forward}`TauCeti.QuadraticPresentation.rel` of $`P` and
+  its surjection {forward}`TauCeti.QuadraticPresentation.gen` of $`P`, a map $`R^m \to N`.
+* {forward}`TauCeti.IsQuadraticallyPresented` $`R`, $`N`: $`N` has a quadratic presentation.
+* {forward}`TauCeti.QuadraticPresentation.ofExact`: the quadratic presentation read off an exact
+  sequence $`P_1 \to P_0 \to N \to 0` from bases of $`P_0` and $`P_1` of the same size.
+* {forward}`TauCeti.QuadraticPresentation.cokernel`,
+  {forward}`TauCeti.QuadraticPresentation.quotientSpanSingleton`,
+  {forward}`TauCeti.QuadraticPresentation.ofSubsingleton`,
+  {forward}`TauCeti.QuadraticPresentation.ofBasis`: the presentations of the cokernel of a square
+  matrix, of $`R / (a)`, of the zero module, and of a free module of positive finite rank with zero
+  relation matrix.
+* {forward}`TauCeti.QuadraticPresentation.map`, {forward}`TauCeti.QuadraticPresentation.baseChange`:
+  transport along a linear equivalence and base change along an algebra $`R \to S`.
+* {forward}`TauCeti.QuadraticPresentation.extension`: the presentation of an extension
+  $`0 \to A \to B \to C \to 0` of quadratically presented modules by the block upper triangular
+  matrix $`[[\psi, -X], [0, \varphi]]`.
 
 ## Main results
 
-* `TauCeti.QuadraticPresentation.fittingIdeal_eq`: `Fitt₀(N) = (det φ)`.
-* `TauCeti.QuadraticPresentation.det_mem_nonZeroDivisors_of_fittingIdeal_eq_span`: if
-  `Fitt₀(N) = (x)` with `x ∈ nonZeroDivisors R`, then `det φ ∈ nonZeroDivisors R`.
-* `TauCeti.QuadraticPresentation.baseChange_rel`: the base change of a presentation by `φ` is
-  presented by the image of `φ`.
-* `TauCeti.isQuadraticallyPresented_iff_exists_linearEquiv`: `N` is quadratically presented iff
-  it is isomorphic to the cokernel of a square matrix of positive size.
-* `TauCeti.isQuadraticallyPresented_quotient_iff`: `R ⧸ I` is quadratically presented iff `I` is
-  principal.
-* `TauCeti.isQuadraticallyPresented_of_finite_maximalSpectrum`: over a ring with finitely many
-  maximal ideals, a presentation by finite flat modules of the same constant rank yields a
+* {forward}`TauCeti.QuadraticPresentation.fittingIdeal_eq`:
+  $`\operatorname{Fitt}_0(N) = (\det \varphi)`.
+* {forward}`TauCeti.QuadraticPresentation.det_mem_nonZeroDivisors_of_fittingIdeal_eq_span`: if
+  $`\operatorname{Fitt}_0(N) = (x)` with $`x \in \operatorname{nonZeroDivisors}(R)`, then
+  $`\det \varphi \in \operatorname{nonZeroDivisors}(R)`.
+* {forward}`TauCeti.QuadraticPresentation.baseChange_rel`: the base change of a presentation by
+  $`\varphi` is presented by the image of $`\varphi`.
+* {forward}`TauCeti.isQuadraticallyPresented_iff_exists_linearEquiv`: $`N` is quadratically
+  presented iff it is isomorphic to the cokernel of a square matrix of positive size.
+* {forward}`TauCeti.isQuadraticallyPresented_quotient_iff`: $`R / I` is quadratically presented iff
+  $`I` is principal.
+* {forward}`TauCeti.isQuadraticallyPresented_of_finite_maximalSpectrum`: over a ring with finitely
+  many maximal ideals, a presentation by finite flat modules of the same constant rank yields a
   quadratic presentation.
-* `TauCeti.QuadraticPresentation.det_extension_rel`,
-  `TauCeti.QuadraticPresentation.exists_extension`: an extension of quadratically presented
-  modules of sizes `n` and `m` is quadratically presented, with size `n + m` and relation
-  determinant `det ψ * det φ`.
+* {forward}`TauCeti.QuadraticPresentation.det_extension_rel`,
+  {forward}`TauCeti.QuadraticPresentation.exists_extension`: an extension of quadratically presented
+  modules of sizes $`n` and $`m` is quadratically presented, with size $`n + m` and relation
+  determinant $`\det \psi \cdot \det \varphi`.
 
 ## References
 
-* S. Dasgupta, M. Kakde, *On the Brumer–Stark conjecture*, Ann. of Math. (2) 197 (2023),
+* S. Dasgupta, M. Kakde, _On the Brumer–Stark conjecture_, Ann. of Math. (2) 197 (2023),
   §2.3 (quadratically presented modules and their Fitting ideals), Lemma 2.6 (extensions) and
-  Remark A.7 (locally quadratic presentations over `ℤ_p[G]`).
+  Remark A.7 (locally quadratic presentations over $`\mathbb{Z}_p[G]`).
 -/
 
 public section
@@ -93,22 +103,23 @@ variable {R N N' : Type*} [CommRing R] [AddCommGroup N] [Module R N] [AddCommGro
   [Module R N']
 
 variable (R N) in
-/-- A quadratic presentation `R^m →φ R^m →π N → 0` of an `R`-module `N`: a square matrix `φ` of
-size `m ≥ 1` and a surjection `π : R^m → N` whose kernel is the image of `φ`. -/
+/-- A quadratic presentation $`R^m \to\varphi R^m \to\pi N \to 0` of an {lean}`R`-module {lean}`N`:
+a square matrix $`\varphi` of size $`m \ge 1` and a surjection $`\pi : R^m \to N` whose kernel is
+the image of $`\varphi`. -/
 @[ext]
 structure QuadraticPresentation where
-  /-- The number `m ≥ 1` of generators, which is also the number of relations. -/
+  /-- The number $`m \ge 1` of generators, which is also the number of relations. -/
   size : ℕ
   size_pos : 0 < size
-  /-- The square relation matrix `φ`; its columns span the relations among the generators. -/
+  /-- The square relation matrix $`\varphi`; its columns span the relations among the generators. -/
   rel : Matrix (Fin size) (Fin size) R
-  /-- The surjection `π : R^m → N` sending the standard basis vectors to the generators. -/
+  /-- The surjection $`\pi : R^m \to N` sending the standard basis vectors to the generators. -/
   gen : (Fin size → R) →ₗ[R] N
   gen_surjective : Function.Surjective gen
   range_rel_eq_ker : LinearMap.range (Matrix.toLin' rel) = LinearMap.ker gen
 
 variable (R N) in
-/-- `N` is quadratically presented over `R`: it has a quadratic presentation. -/
+/-- {lean}`N` is quadratically presented over {lean}`R`: it has a quadratic presentation. -/
 def IsQuadraticallyPresented : Prop :=
   Nonempty (QuadraticPresentation R N)
 
@@ -116,7 +127,7 @@ namespace QuadraticPresentation
 
 variable (P : QuadraticPresentation R N)
 
-/-- The presentation `R^m →φ R^m →π N` is exact at the middle term. -/
+/-- The presentation $`R^m \to\varphi R^m \to\pi N` is exact at the middle term. -/
 theorem exact : Function.Exact (Matrix.toLin' P.rel) P.gen :=
   LinearMap.exact_iff.2 P.range_rel_eq_ker.symm
 
@@ -147,8 +158,9 @@ theorem fittingIdeal_eq (P : QuadraticPresentation R N) [Module.Finite R N] :
   P.rel.fittingIdeal_zero_eq_span_det_of_ker_eq_range P.gen_surjective <| by
     rw [← P.range_rel_eq_ker, Matrix.toLin'_apply']
 
-/-- If the zeroth Fitting ideal of `N` equals `Ideal.span {x}` for a non-zero-divisor `x`, then the
-determinant of the relation matrix of any quadratic presentation of `N` is also a non-zero-divisor.
+/-- If the zeroth Fitting ideal of {lean}`N` equals {lean}`Ideal.span {x}` for a non-zero-divisor
+{lean}`x`, then the determinant of the relation matrix of any quadratic presentation of {lean}`N` is
+also a non-zero-divisor.
 -/
 theorem det_mem_nonZeroDivisors_of_fittingIdeal_eq_span [Module.Finite R N] {x : R}
     (hx : x ∈ nonZeroDivisors R) (hfitt : fittingIdeal R N 0 = Ideal.span {x}) :
@@ -161,7 +173,8 @@ def cokernelEquiv : ((Fin P.size → R) ⧸ LinearMap.range (Matrix.toLin' P.rel
   (Submodule.quotEquivOfEq _ _ P.range_rel_eq_ker).trans
     (P.gen.quotKerEquivOfSurjective P.gen_surjective)
 
-/-- The identification of the cokernel of `P.rel` with `N` sends the class of `v` to `P.gen v`. -/
+/-- The identification of the cokernel of {lean}`P.rel` with {lean}`N` sends the class of {lean}`v`
+to {lean}`P.gen v`. -/
 -- Not `@[simp]`: `Matrix.toLin'_apply'` rewrites the quotient by `range (toLin' P.rel)`
 -- in the type of `P.cokernelEquiv`, so tagging this theorem is a `simpNF` violation.
 theorem cokernelEquiv_mk (v : Fin P.size → R) :
@@ -190,7 +203,7 @@ def map (e : N ≃ₗ[R] N') : QuadraticPresentation R N' where
   gen_surjective := e.surjective.comp P.gen_surjective
   range_rel_eq_ker := by rw [LinearEquiv.ker_comp, P.range_rel_eq_ker]
 
-/-- The quadratic presentation `R →(1) R → N → 0` of a zero module. -/
+/-- The quadratic presentation $`R \to(1) R \to N \to 0` of a zero module. -/
 @[expose, simps]
 def ofSubsingleton [Subsingleton N] : QuadraticPresentation R N where
   size := 1
@@ -201,8 +214,8 @@ def ofSubsingleton [Subsingleton N] : QuadraticPresentation R N where
   range_rel_eq_ker := by
     rw [Matrix.toLin'_apply', Matrix.mulVecLin_one, LinearMap.range_id, LinearMap.ker_zero]
 
-/-- The quadratic presentation `R^m →(0) R^m → N → 0` of a free module with a basis of positive
-size `m`. -/
+/-- The quadratic presentation $`R^m \to(0) R^m \to N \to 0` of a free module with a basis of
+positive size {lean}`m`. -/
 @[expose, simps]
 def ofBasis {m : ℕ} (hm : 0 < m) (b : Basis (Fin m) R N) : QuadraticPresentation R N where
   size := m
@@ -212,7 +225,7 @@ def ofBasis {m : ℕ} (hm : 0 < m) (b : Basis (Fin m) R N) : QuadraticPresentati
   gen_surjective := b.equivFun.symm.surjective
   range_rel_eq_ker := by rw [map_zero, LinearMap.range_zero, LinearEquiv.ker]
 
-/-- The quadratic presentation `R →(a) R → R ⧸ (a) → 0` of size one. -/
+/-- The quadratic presentation $`R \to(a) R \to R / (a) \to 0` of size one. -/
 @[expose, simps]
 def quotientSpanSingleton (a : R) : QuadraticPresentation R (R ⧸ Ideal.span {a}) where
   size := 1
@@ -236,14 +249,15 @@ def quotientSpanSingleton (a : R) : QuadraticPresentation R (R ⧸ Ideal.span {a
       rw [Subsingleton.elim i 0]
       simp [Matrix.mulVec, dotProduct, ← hc, mul_comm]
 
-/-- The presentation of `R ⧸ (a)` has determinant `a`. -/
+/-- The presentation of $`R / (a)` has determinant {lean}`a`. -/
 theorem det_quotientSpanSingleton_rel (a : R) : (quotientSpanSingleton a).rel.det = a :=
   Matrix.det_fin_one_of a
 
 variable {P₀ P₁ : Type*} [AddCommGroup P₀] [Module R P₀] [AddCommGroup P₁] [Module R P₁]
 
-/-- The quadratic presentation read off an exact sequence `P₁ →f P₀ →π N → 0` from bases of `P₁`
-and `P₀` of the same positive size: the relation matrix is the matrix of `f` in these bases. -/
+/-- The quadratic presentation read off an exact sequence $`P_1 \to f P_0 \to\pi N \to 0` from bases
+of {lean}`P₁` and {lean}`P₀` of the same positive size: the relation matrix is the matrix of
+{lean}`f` in these bases. -/
 @[expose, simps]
 def ofExact {m : ℕ} (hm : 0 < m) (b₁ : Basis (Fin m) R P₁) (b₀ : Basis (Fin m) R P₀)
     {f : P₁ →ₗ[R] P₀} {π : P₀ →ₗ[R] N} (hf : Function.Exact f π) (hπ : Function.Surjective π) :
@@ -268,8 +282,9 @@ def ofExact {m : ℕ} (hm : 0 < m) (b₁ : Basis (Fin m) R P₁) (b₀ : Basis (
 
 variable (S : Type*) [CommRing S] [Algebra R S]
 
-/-- The base change `S ⊗ R^m → S ⊗ R^m → S ⊗ N → 0` of a quadratic presentation, in the bases
-`1 ⊗ eᵢ`; its relation matrix is the image of the original one (`baseChange_rel`). -/
+/-- The base change $`S \otimes R^m \to S \otimes R^m \to S \otimes N \to 0` of a quadratic
+presentation, in the bases $`1 \otimes e_i`; its relation matrix is the image of the original one
+({forward}`baseChange_rel`). -/
 @[expose]
 def baseChange : QuadraticPresentation S (S ⊗[R] N) :=
   ofExact P.size_pos (Algebra.TensorProduct.basis S (Pi.basisFun R (Fin P.size)))
@@ -284,7 +299,7 @@ theorem baseChange_size : (P.baseChange S).size = P.size :=
   rfl
 
 /-- The relation matrix of the base change is the original relation matrix mapped entrywise along
-`algebraMap R S`. -/
+{lean}`algebraMap R S`. -/
 @[simp]
 theorem baseChange_rel : (P.baseChange S).rel = P.rel.map (algebraMap R S) :=
   -- The relation matrix of `P.baseChange S` is by definition (`ofExact_rel`) the matrix of the
@@ -292,9 +307,9 @@ theorem baseChange_rel : (P.baseChange S).rel = P.rel.map (algebraMap R S) :=
   (LinearMap.toMatrix_baseChange S (Matrix.toLin' P.rel) _ _).trans <| by
     rw [LinearMap.toMatrix_eq_toMatrix', Matrix.toLin'_apply', Matrix.toMatrix'_mulVecLin]
 
-/-- The generator map of the base change sends `v` to `∑ᵢ vᵢ ⊗ xᵢ`, where the `xᵢ` are the
-original generators. This is not a simp lemma: `baseChange_size` rewrites the index type
-`Fin (P.baseChange S).size` in its left-hand side. -/
+/-- The generator map of the base change sends {lean}`v` to $`\sum_i v_i \otimes x_i`, where the
+$`x_i` are the original generators. This is not a simp lemma: {name}`baseChange_size` rewrites the
+index type {lean}`Fin (P.baseChange S).size` in its left-hand side. -/
 theorem baseChange_gen_apply (v : Fin (P.baseChange S).size → S) :
     (P.baseChange S).gen v = ∑ i : Fin P.size, v i ⊗ₜ P.gen (Pi.single i 1) := by
   -- The generator map of `P.baseChange S` is by definition (`ofExact_gen`) the base change of
@@ -323,7 +338,7 @@ theorem of_equiv (h : IsQuadraticallyPresented R N) (e : N ≃ₗ[R] N') :
     IsQuadraticallyPresented R N' :=
   (h.some.map e).isQuadraticallyPresented
 
-/-- The zero module is quadratically presented, by `R →(1) R`. -/
+/-- The zero module is quadratically presented, by $`R \to(1) R`. -/
 theorem of_subsingleton [Subsingleton N] : IsQuadraticallyPresented R N :=
   QuadraticPresentation.ofSubsingleton.isQuadraticallyPresented
 
@@ -334,8 +349,8 @@ theorem baseChange (h : IsQuadraticallyPresented R N) (S : Type*) [CommRing S] [
 
 variable {P₀ P₁ : Type*} [AddCommGroup P₀] [Module R P₀] [AddCommGroup P₁] [Module R P₁]
 
-/-- A module presented by an exact sequence `P₁ → P₀ → N → 0` of free modules with bases of the
-same size is quadratically presented; for the empty basis, `N` is zero. -/
+/-- A module presented by an exact sequence $`P_1 \to P_0 \to N \to 0` of free modules with bases of
+the same size is quadratically presented; for the empty basis, {lean}`N` is zero. -/
 theorem of_exact {m : ℕ} (b₁ : Basis (Fin m) R P₁) (b₀ : Basis (Fin m) R P₀)
     {f : P₁ →ₗ[R] P₀} {π : P₀ →ₗ[R] N} (hf : Function.Exact f π) (hπ : Function.Surjective π) :
     IsQuadraticallyPresented R N := by
@@ -346,7 +361,7 @@ theorem of_exact {m : ℕ} (b₁ : Basis (Fin m) R P₁) (b₀ : Basis (Fin m) R
   · exact (QuadraticPresentation.ofExact hm b₁ b₀ hf hπ).isQuadraticallyPresented
 
 /-- A finite free module is quadratically presented: by the zero relation matrix of
-`QuadraticPresentation.ofBasis` in positive rank, and by `R →(1) R` in rank zero. -/
+{name}`QuadraticPresentation.ofBasis` in positive rank, and by $`R \to(1) R` in rank zero. -/
 theorem of_free [Module.Free R N] [Module.Finite R N] : IsQuadraticallyPresented R N := by
   cases subsingleton_or_nontrivial R
   · have := Module.subsingleton R N
@@ -368,8 +383,8 @@ theorem isQuadraticallyPresented_iff_exists_linearEquiv :
   rintro ⟨m, hm, A, ⟨e⟩⟩
   exact ((QuadraticPresentation.cokernel hm A).map e).isQuadraticallyPresented
 
-/-- A quotient `R ⧸ I` is quadratically presented iff `I` is principal: its zeroth Fitting ideal
-is `I`. -/
+/-- A quotient $`R / I` is quadratically presented iff {lean}`I` is principal: its zeroth Fitting
+ideal is {lean}`I`. -/
 theorem isQuadraticallyPresented_quotient_iff (I : Ideal R) :
     IsQuadraticallyPresented R (R ⧸ I) ↔ I.IsPrincipal := by
   refine ⟨fun h ↦ fittingIdeal_quotient_zero I ▸ h.isPrincipal_fittingIdeal, fun hI ↦ ?_⟩
@@ -377,9 +392,9 @@ theorem isQuadraticallyPresented_quotient_iff (I : Ideal R) :
   exact (QuadraticPresentation.quotientSpanSingleton a).isQuadraticallyPresented
 
 /-- Over a ring with finitely many maximal ideals, a module presented by an exact sequence
-`P₁ → P₀ → N → 0` of finite flat modules (for instance finite projective modules) whose ranks
-at every maximal ideal are all equal to the same `r` is quadratically presented: `P₀` and `P₁`
-are free of rank `r`. -/
+$`P_1 \to P_0 \to N \to 0` of finite flat modules (for instance finite projective modules) whose
+ranks at every maximal ideal are all equal to the same {lean}`r` is quadratically presented:
+{lean}`P₀` and {lean}`P₁` are free of rank {lean}`r`. -/
 theorem isQuadraticallyPresented_of_finite_maximalSpectrum [Finite (MaximalSpectrum R)]
     {P₀ P₁ : Type*} [AddCommGroup P₀] [Module R P₀] [AddCommGroup P₁] [Module R P₁]
     [Module.Finite R P₀] [Module.Flat R P₀] [Module.Finite R P₁] [Module.Flat R P₁]
@@ -407,16 +422,18 @@ variable (PA : QuadraticPresentation R A) (PC : QuadraticPresentation R C)
   (hc : q ∘ₗ c = PC.gen) {X : Matrix (Fin PA.size) (Fin PC.size) R}
   (hX : (i ∘ₗ PA.gen) ∘ₗ Matrix.toLin' X = c ∘ₗ Matrix.toLin' PC.rel)
 
-/-- **The quadratic presentation of an extension.** Let `0 → A →i B →q C` be exact with `i`
-injective, and let `A` and `C` have quadratic presentations by `ψ` and `φ`, of sizes `n` and `m`,
-with generators `aₖ` and `γⱼ`. Let `c : R^m → B` lift the generator map of `C` through `q`, so
-that `cⱼ = c eⱼ` lifts `γⱼ`, and let `X` be an `n × m` matrix expressing the lifted relations
-through the generators of `A`: `∑ⱼ φⱼₗ cⱼ = ∑ₖ Xₖₗ i(aₖ)`. Then `B` is presented, with size
-`n + m`, by the generators `i(a₁), …, i(aₙ), c₁, …, cₘ` (`extension_gen_castAdd`,
-`extension_gen_natAdd`) and the block upper triangular matrix `[[ψ, -X], [0, φ]]`
-(`extension_rel`), of determinant `det ψ * det φ` (`det_extension_rel`). The presentation depends
-on the choice of `c` and `X`; suitable choices exist when `q` is surjective
-(`exists_extension`). -/
+/-- *The quadratic presentation of an extension.* Let $`0 \to A \to i B \to q C` be exact with
+{lean}`i` injective, and let {lean}`A` and {lean}`C` have quadratic presentations by $`\psi` and
+$`\varphi`, of sizes $`n` and $`m`, with generators $`a_k` and $`\gamma_j`. Let $`c : R^m \to B`
+lift the generator map of {lean}`C` through {lean}`q`, so that $`c_j = c e_j` lifts $`\gamma_j`, and
+let {lean}`X` be an $`n \times m` matrix expressing the lifted relations through the generators of
+{lean}`A`: $`\sum_j \varphi_{jl} c_j = \sum_k X_{kl}\, i(a_k)`. Then {lean}`B` is presented, with
+size $`n + m`, by the generators $`i(a_1), \ldots, i(a_n), c_1, \ldots, c_m`
+({forward}`extension_gen_castAdd`, {forward}`extension_gen_natAdd`) and the block upper triangular
+matrix $`[[\psi, -X], [0, \varphi]]` ({forward}`extension_rel`), of determinant
+$`\det \psi \cdot \det \varphi` ({forward}`det_extension_rel`). The presentation depends on the
+choice of {lean}`c` and {lean}`X`; suitable choices exist when {lean}`q` is surjective
+({forward}`exists_extension`). -/
 @[expose]
 def extension : QuadraticPresentation R B :=
   ofExact (m := PA.size + PC.size) (by have := PA.size_pos; omega)
@@ -430,13 +447,13 @@ def extension : QuadraticPresentation R B :=
         hX, ← PA.range_rel_eq_ker, ← range_id, ← range_prodMap, range_comp])
     (Function.Exact.surjective_coprod hiq PA.gen_surjective PC.gen_surjective hc)
 
-/-- The presentation of an extension has size `n + m`. -/
+/-- The presentation of an extension has size $`n + m`. -/
 @[simp]
 theorem extension_size : (PA.extension PC hi hiq hc hX).size = PA.size + PC.size :=
   rfl
 
 /-- The relation matrix of the presentation of an extension is the block upper triangular matrix
-`[[ψ, -X], [0, φ]]`, indexed through `Fin n ⊕ Fin m ≃ Fin (n + m)`. -/
+$`[[\psi, -X], [0, \varphi]]`, indexed through {forward_lean}`Fin n ⊕ Fin m ≃ Fin (n + m)`. -/
 @[simp]
 theorem extension_rel : (PA.extension PC hi hiq hc hX).rel =
     Matrix.reindex finSumFinEquiv finSumFinEquiv (Matrix.fromBlocks PA.rel (-X) 0 PC.rel) := by
@@ -447,15 +464,16 @@ theorem extension_rel : (PA.extension PC hi hiq hc hX).rel =
   rcases k with k | k <;> rcases l with l | l <;>
     simp [LinearMap.toMatrix_apply, Matrix.toLin'_apply']
 
-/-- The relation matrix of the presentation of an extension has determinant `det ψ * det φ`. -/
+/-- The relation matrix of the presentation of an extension has determinant
+$`\det \psi \cdot \det \varphi`. -/
 theorem det_extension_rel :
     (PA.extension PC hi hiq hc hX).rel.det = PA.rel.det * PC.rel.det := by
   have h := Matrix.det_fromBlocks_zero₂₁ PA.rel (-X) PC.rel
   rw [← Matrix.det_reindex_self finSumFinEquiv] at h
   exact (congrArg Matrix.det (PA.extension_rel PC hi hiq hc hX)).trans h
 
-/-- The first `n` generators of the presentation of an extension are the images of the generators
-of `A`. -/
+/-- The first $`n` generators of the presentation of an extension are the images of the generators
+of {lean}`A`. -/
 theorem extension_gen_castAdd (k : Fin PA.size) :
     (PA.extension PC hi hiq hc hX).gen (Pi.single (Fin.castAdd PC.size k) 1) =
       i (PA.gen (Pi.single k 1)) := by
@@ -465,8 +483,8 @@ theorem extension_gen_castAdd (k : Fin PA.size) :
   erw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, Basis.equivFun_symm_single]
   simp
 
-/-- The last `m` generators of the presentation of an extension are the chosen lifts of the
-generators of `C`. -/
+/-- The last $`m` generators of the presentation of an extension are the chosen lifts of the
+generators of {lean}`C`. -/
 theorem extension_gen_natAdd (j : Fin PC.size) :
     (PA.extension PC hi hiq hc hX).gen (Pi.single (Fin.natAdd PA.size j) 1) =
       c (Pi.single j 1) := by
@@ -477,10 +495,10 @@ theorem extension_gen_natAdd (j : Fin PC.size) :
   simp
 
 include hi hiq in
-/-- **An extension of quadratically presented modules is quadratically presented**
-(Dasgupta–Kakde, Lemma 2.6). For a short exact sequence `0 → A → B → C → 0` and quadratic
-presentations of `A` and `C` of sizes `n` and `m`, the module `B` has a quadratic presentation of
-size `n + m` whose relation matrix has determinant `det ψ * det φ`. -/
+/-- *An extension of quadratically presented modules is quadratically presented* (Dasgupta–Kakde,
+Lemma 2.6). For a short exact sequence $`0 \to A \to B \to C \to 0` and quadratic presentations of
+{lean}`A` and {lean}`C` of sizes $`n` and $`m`, the module {lean}`B` has a quadratic presentation of
+size $`n + m` whose relation matrix has determinant $`\det \psi \cdot \det \varphi`. -/
 theorem exists_extension (hq : Function.Surjective q) :
     ∃ P : QuadraticPresentation R B,
       P.size = PA.size + PC.size ∧ P.rel.det = PA.rel.det * PC.rel.det := by

@@ -8,51 +8,56 @@ module
 public import TauCeti.Algebra.Module.GradedModule.Coarsen
 public import TauCeti.Algebra.Module.GradedModule.NonTorsionDegree
 import TauCeti.Algebra.Module.Torsion.Domain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The towers of a graded `k[X]`-module and its maximal non-torsion degree
+# The towers of a graded $`k[X]`-module and its maximal non-torsion degree
 
-Let `k` be a domain and `M` a `ℤ`-graded `k[X]`-module on which `X` lowers degree by `d`, spanned
-by cyclic submodules `k[X] ∙ t a` with homogeneous generators `t a` of degrees `deg a`. A generator
-with zero annihilator spans a *tower* `k[X] ∙ t a ≅ k[X]`, with nonzero elements `X ^ n • t a` in
-the degrees `deg a - n * d`; a generator with nonzero annihilator is torsion. This file shows that
-the towers alone determine the degrees of the homogeneous non-torsion elements:
+Let $`k` be a domain and $`M` a $`\mathbb{Z}`-graded $`k[X]`-module on which $`X` lowers degree by
+$`d`, spanned by cyclic submodules $`k[X] \cdot t a` with homogeneous generators $`t a` of degrees
+$`\deg a`. A generator with zero annihilator spans a _tower_ $`k[X] \cdot t a \cong k[X]`, with
+nonzero elements $`X^n \cdot t a` in the degrees $`\deg a - n \cdot d`; a generator with nonzero
+annihilator is torsion. This file shows that the towers alone determine the degrees of the
+homogeneous non-torsion elements:
 
-* a degree `p` carries a homogeneous non-torsion element exactly when `p = deg a - n * d` for a
-  tower generator `t a` and some `n`
-  (`TauCeti.InternalGrading.mem_nonTorsionDegrees_iff_of_iSup_span_singleton_eq_top`);
-* hence the maximal non-torsion degree `G.supNonTorsionDegree` is the largest degree of a tower
-  generator, both sides being `sSup ∅ = 0` when there is no tower
-  (`TauCeti.InternalGrading.supNonTorsionDegree_eq_sSup_image_of_iSup_span_singleton_eq_top`).
+* a degree $`p` carries a homogeneous non-torsion element exactly when $`p = \deg a - n \cdot d` for
+  a tower generator $`t a` and some $`n`
+  ({forward}`TauCeti.InternalGrading.mem_nonTorsionDegrees_iff_of_iSup_span_singleton_eq_top`);
+* hence the maximal non-torsion degree {name}`TauCeti.InternalGrading.supNonTorsionDegree` of the
+  grading $`G` is the largest degree of a tower generator, both sides being {lean}`sSup ∅ = 0` when
+  there is no tower
+  ({forward}`TauCeti.InternalGrading.supNonTorsionDegree_eq_sSup_image_of_iSup_span_singleton_eq_top`).
 
 The decompositions of the structure theorem
-(`TauCeti.InternalGrading.exists_isInternal_span_singleton_of_not_isOfFinAddOrder`) are of this
-kind, and there the number of towers is the rank of `M` over `k[X]`
-(`TauCeti.finrank_eq_natCard_of_isInternal_span_singleton`).
+({name (scope := "TauCeti.Algebra.Module.GradedModule.CyclicDecomposition.Group")}`TauCeti.InternalGrading.exists_isInternal_span_singleton_of_not_isOfFinAddOrder`)
+are of this kind, and there the number of towers is the rank of $`M` over $`k[X]`
+({name (scope := "TauCeti.LinearAlgebra.Dimension.Torsion")}`TauCeti.finrank_eq_natCard_of_isInternal_span_singleton`).
 
-For a bigraded `𝔽[U]`-module, with `U` of bidegree `(-2, -1)`, the Alexander grading is the
-coarsening of the bigrading along the second projection, on which `U` lowers degree by one. The
+For a bigraded $`\mathbb{F}[U]`-module, with $`U` of bidegree $`(-2, -1)`, the Alexander grading is
+the coarsening of the bigrading along the second projection, on which $`U` lowers degree by one. The
 largest Alexander degree of a tower generator is then the maximal non-torsion Alexander degree
-(`TauCeti.InternalGrading.supNonTorsionDegree_coarsen_eq_sSup_image`, for the coarsening along any
-additive map to `ℤ`). The unblocked grid homology `GH⁻(K)` of a knot has a single tower
-(Ozsváth–Stipsicz–Szabó, Proposition 6.1.4); once that is known, this identifies `τ(K)`, defined as
-minus the maximal non-torsion Alexander degree, with minus the Alexander degree of the tower
-generator.
+({forward}`TauCeti.InternalGrading.supNonTorsionDegree_coarsen_eq_sSup_image`, for the coarsening
+along any additive map to $`\mathbb{Z}`). The unblocked grid homology $`\mathit{GH}^-(K)` of a knot
+has a single tower (Ozsváth–Stipsicz–Szabó, Proposition 6.1.4); once that is known, this identifies
+$`\tau(K)`, defined as minus the maximal non-torsion Alexander degree, with minus the Alexander
+degree of the tower generator.
 
 ## Main results
 
-* `TauCeti.InternalGrading.mem_nonTorsionDegrees_iff_of_iSup_span_singleton_eq_top`: the
+* {forward}`TauCeti.InternalGrading.mem_nonTorsionDegrees_iff_of_iSup_span_singleton_eq_top`: the
   non-torsion degrees are the degrees below tower generators.
-* `TauCeti.InternalGrading.supNonTorsionDegree_eq_sSup_image_of_iSup_span_singleton_eq_top`: the
-  maximal non-torsion degree is the largest degree of a tower generator.
-* `TauCeti.InternalGrading.supNonTorsionDegree_coarsen_eq_sSup_image`: the same for the coarsening
-  of a grading by an abelian group along an additive map to `ℤ`.
+* {forward}`TauCeti.InternalGrading.supNonTorsionDegree_eq_sSup_image_of_iSup_span_singleton_eq_top`:
+  the maximal non-torsion degree is the largest degree of a tower generator.
+* {forward}`TauCeti.InternalGrading.supNonTorsionDegree_coarsen_eq_sSup_image`: the same for the
+  coarsening of a grading by an abelian group along an additive map to $`\mathbb{Z}`.
 
 ## References
 
-* P. Ozsváth, A. Stipsicz, Z. Szabó, *Grid Homology for Knots and Links*, AMS Mathematical Surveys
+* P. Ozsváth, A. Stipsicz, Z. Szabó, _Grid Homology for Knots and Links_, AMS Mathematical Surveys
   and Monographs 208, 2015, Appendix A.4 (Proposition A.4.3) and Section 6.1 (the definition of
-  `τ` through the tower of `GH⁻`).
+  $`\tau` through the tower of $`\mathit{GH}^-`).
 -/
 
 public section
@@ -68,11 +73,11 @@ section Integer
 
 variable {G : InternalGrading k M ℤ} {d : ℕ} {deg : α → ℤ}
 
-/-- **The non-torsion degrees of a graded `k[X]`-module are those below its towers.** Let `X`
-lower degree by `d` in a graded `k[X]`-module over a domain, spanned by cyclic submodules
-`k[X] ∙ t a` with `t a` homogeneous of degree `deg a`. Then `M` has a homogeneous non-torsion
-element of degree `p` exactly when `p = deg a - n * d` for some `n` and some generator `t a` with
-zero annihilator. -/
+/-- *The non-torsion degrees of a graded $`k[X]`-module are those below its towers.* Let {name}`X`
+lower degree by {lean}`d` in a graded $`k[X]`-module over a domain, spanned by cyclic submodules
+$`k[X] \cdot t a` with $`t a` homogeneous of degree $`\deg a`. Then {lean}`M` has a homogeneous
+non-torsion element of degree {lean}`p` exactly when $`p = \deg a - n \cdot d` for some $`n` and
+some generator $`t a` with zero annihilator. -/
 theorem mem_nonTorsionDegrees_iff_of_iSup_span_singleton_eq_top
     (hX : ∀ ⦃p : ℤ⦄ ⦃x : M⦄, x ∈ G.piece p → (X : k[X]) • x ∈ G.piece (p - d))
     (ht : ∀ a, t a ∈ G.piece (deg a)) (hspan : ⨆ a, k[X] ∙ t a = ⊤) {p : ℤ} :
@@ -106,11 +111,12 @@ theorem mem_nonTorsionDegrees_iff_of_iSup_span_singleton_eq_top
     rw [ha, Ideal.mem_bot] at hmem
     exact (mul_ne_zero (nonZeroDivisors.ne_zero hr) (pow_ne_zero n X_ne_zero)) hmem
 
-/-- **The maximal non-torsion degree is the top of the towers.** Let `X` lower degree in a graded
-`k[X]`-module over a domain, spanned by cyclic submodules `k[X] ∙ t a` with `t a` homogeneous of
-degree `deg a`. Then the maximal degree of a homogeneous non-torsion element is the largest degree
-of a generator with zero annihilator. Both sides are `sSup ∅ = 0` when there is no such generator,
-and both are `0` as suprema of unbounded sets when the degrees of such generators are unbounded. -/
+/-- *The maximal non-torsion degree is the top of the towers.* Let {name}`X` lower degree in a
+graded $`k[X]`-module over a domain, spanned by cyclic submodules $`k[X] \cdot t a` with $`t a`
+homogeneous of degree $`\deg a`. Then the maximal degree of a homogeneous non-torsion element is the
+largest degree of a generator with zero annihilator. Both sides are {lean}`sSup ∅ = 0` when there is
+no such generator, and both are $`0` as suprema of unbounded sets when the degrees of such
+generators are unbounded. -/
 theorem supNonTorsionDegree_eq_sSup_image_of_iSup_span_singleton_eq_top
     (hX : ∀ ⦃p : ℤ⦄ ⦃x : M⦄, x ∈ G.piece p → (X : k[X]) • x ∈ G.piece (p - d))
     (ht : ∀ a, t a ∈ G.piece (deg a)) (hspan : ⨆ a, k[X] ∙ t a = ⊤) :
@@ -131,13 +137,13 @@ section Coarsen
 variable {ι : Type*} [AddCommGroup ι] [DecidableEq ι] {G : InternalGrading k M ι} {δ : ι}
   {deg : α → ι}
 
-/-- **The maximal non-torsion degree of a coarsened grading.** Let `X` lower degree by `δ` in a
-`k[X]`-module over a domain graded by an abelian group `ι`, spanned by cyclic submodules
-`k[X] ∙ t a` with `t a` homogeneous of degree `deg a`, and let `f : ι →+ ℤ` send `δ` to a natural
-number `d`. Then the maximal non-torsion degree of the coarsened grading `G.coarsen f` is the
-largest value of `f` on the degrees of the generators with zero annihilator. For a bigraded
-`𝔽[U]`-module, `U` of bidegree `(-2, -1)`, and `f` the second projection, this is the statement for
-the Alexander grading. -/
+/-- *The maximal non-torsion degree of a coarsened grading.* Let {name}`X` lower degree by {lean}`δ`
+in a $`k[X]`-module over a domain graded by an abelian group {lean}`ι`, spanned by cyclic submodules
+$`k[X] \cdot t a` with $`t a` homogeneous of degree $`\deg a`, and let {lean}`f : ι →+ ℤ` send
+{lean}`δ` to a natural number {lean}`d`. Then the maximal non-torsion degree of the coarsened
+grading {lean}`G.coarsen f` is the largest value of {lean}`f` on the degrees of the generators with
+zero annihilator. For a bigraded $`\mathbb{F}[U]`-module, $`U` of bidegree $`(-2, -1)`, and
+{lean}`f` the second projection, this is the statement for the Alexander grading. -/
 theorem supNonTorsionDegree_coarsen_eq_sSup_image (f : ι →+ ℤ) {d : ℕ} (hfδ : f δ = d)
     (hX : ∀ ⦃p : ι⦄ ⦃x : M⦄, x ∈ G.piece p → (X : k[X]) • x ∈ G.piece (p - δ))
     (ht : ∀ a, t a ∈ G.piece (deg a)) (hspan : ⨆ a, k[X] ∙ t a = ⊤) :

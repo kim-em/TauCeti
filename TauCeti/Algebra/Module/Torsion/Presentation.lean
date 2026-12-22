@@ -7,13 +7,15 @@ module
 
 public import TauCeti.Algebra.Module.Torsion.PrimaryComponent
 
+set_option doc.verso true
+
 /-!
 # Cyclic presentations of ideal-power torsion modules
 
-An `I`-power torsion module is precisely a quotient of a direct sum of modules `R / Iⁿ`.
+An $`I`-power torsion module is precisely a quotient of a direct sum of modules $`R / I^n`.
 No finite generation or Noetherianity is required. Such a presentation reduces extension
 problems for arbitrary torsion modules to extension problems for the cyclic quotients.
-The module of relations is again `I`-power torsion: the presenting direct sum is torsion,
+The module of relations is again $`I`-power torsion: the presenting direct sum is torsion,
 and primary components commute with restriction to submodules.
 
 ## References
@@ -33,8 +35,8 @@ namespace Ideal
 
 variable {R : Type u} [CommRing R] (I : Ideal R)
 
-/-- A module is `I`-power torsion if and only if it is a quotient of a direct sum of cyclic
-modules `R / Iⁿ`. The summands may have different exponents, and no finiteness assumptions on
+/-- A module is {lean}`I`-power torsion if and only if it is a quotient of a direct sum of cyclic
+modules $`R / I^n`. The summands may have different exponents, and no finiteness assumptions on
 the ring, ideal, or module are needed. -/
 @[stacks 05E8 "the cyclic-quotient presentation, with its converse"]
 theorem primaryComponent_eq_top_iff_exists_surjective_directSum_quotient_pow

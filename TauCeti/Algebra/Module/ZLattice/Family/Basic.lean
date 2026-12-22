@@ -11,77 +11,89 @@ public import Mathlib.Topology.Covering.Quotient
 
 import TauCeti.Algebra.Module.ZLattice.Basic
 import TauCeti.Analysis.Normed.Group.Int
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous families of full lattices
 
-Let `Λ` be a finite free `ℤ`-module, `E` a finite-dimensional real normed space and `Y` a
-topological space. A *period family* is a map `P : Y → (Λ →ₗ[ℤ] E)` such that each period
-`y ↦ P y l` is continuous and each `P y` is injective with discrete, full range: that is,
-`LinearMap.range (P y)` is a full lattice of `E` in the sense of `IsZLattice ℝ`. A
-holomorphic family of complex tori `E ⧸ LinearMap.range (P y)` is described by such data.
+Let $`\Lambda` be a finite free $`\mathbb{Z}`-module, $`E` a finite-dimensional real normed space
+and $`Y` a topological space. A _period family_ is a map $`P` from $`Y` to the $`\mathbb{Z}`-linear
+maps from $`\Lambda` to $`E` such that each period $`y \mapsto P y l` is continuous and each $`P(y)`
+is injective with discrete, full range: that is, $`\operatorname{range}(P(y))` is a full lattice of
+$`E` in the sense of {name}`IsZLattice` over $`\mathbb{R}`. A holomorphic family of complex tori
+$`E / \operatorname{range}(P(y))` is described by such data.
 
-Pointwise discreteness says that each lattice `LinearMap.range (P y)` has nonzero vectors of
-norm bounded below. This file proves the bound is locally uniform in `y`: on every compact
-`K ⊆ Y` there is one `c > 0` with `c ≤ ‖P y l‖` for all `y ∈ K` and all `l ≠ 0`
-(`TauCeti.exists_pos_le_norm_period_of_isCompact`). After choosing a `ℤ`-basis `b` of `Λ` the
-statement is a uniform bound for the inverses of the real linear isomorphisms
-`x ↦ ∑ i, x i • P y (b i)` (`TauCeti.exists_pos_mul_norm_le_norm_sum_smul_period_of_isCompact`).
-The proof is compactness of `K` times the unit sphere of `ι → ℝ`, on which the norm of this
-combination is continuous and positive, a `ℤ`-basis of a full lattice being an `ℝ`-basis of `E`
-(`Module.Basis.ofZLatticeBasis`).
+Pointwise discreteness says that each lattice $`\operatorname{range}(P(y))` has nonzero vectors of
+norm bounded below. This file proves the bound is locally uniform in $`y`: on every compact
+$`K \subseteq Y` there is one $`c > 0` with $`c \le \|P y l\|` for all $`y \in K` and all $`l \ne 0`
+({forward}`TauCeti.exists_pos_le_norm_period_of_isCompact`). After choosing a $`\mathbb{Z}`-basis
+$`b` of $`\Lambda` the statement is a uniform bound for the inverses of the real linear isomorphisms
+$`x \mapsto \sum_i x(i) \cdot P(y)(b(i))`
+({forward}`TauCeti.exists_pos_mul_norm_le_norm_sum_smul_period_of_isCompact`). The proof is
+compactness of $`K` times the unit sphere of $`\iota \to \mathbb{R}`, on which the norm of this
+combination is continuous and positive, a $`\mathbb{Z}`-basis of a full lattice being an
+$`\mathbb{R}`-basis of $`E` ({name}`Module.Basis.ofZLatticeBasis`).
 
-Consequently only finitely many `l` have `‖P y l‖ ≤ R` for some `y ∈ K`
-(`TauCeti.finite_setOf_exists_norm_period_le`). This is exactly what makes the period
-translation action `l +ᵥ (y, v) = (y, v + P y l)` of `Λ` on `Y × E`
-(`TauCeti.periodAddAction`) properly discontinuous, whose orbit space is the total space of the
-family of tori. The action is free and acts by homeomorphisms. The first projection descends to
+Consequently only finitely many $`l` have $`\|P y l\| \le R` for some $`y \in K`
+({forward}`TauCeti.finite_setOf_exists_norm_period_le`). This is exactly what makes the period
+translation action $`l +_{v} (y, v) = (y, v + P(y)(l))` of $`\Lambda` on $`Y \times E`
+({forward}`TauCeti.periodAddAction`) properly discontinuous, whose orbit space is the total space of
+the family of tori. The action is free and acts by homeomorphisms. The first projection descends to
 the projection of the family of tori to its parameter space
-(`TauCeti.torusFamilyProjection`), a continuous open surjection. The orbit map
-`Y × E → (Y × E)/Λ` is a covering map, so by uniqueness of lifts a continuous family of periods
-over a preconnected space is a single period (`TauCeti.exists_eq_period_of_mem_range`).
+({forward}`TauCeti.torusFamilyProjection`), a continuous open surjection. The orbit map
+$`Y \times E \to (Y \times E)/\Lambda` is a covering map, so by uniqueness of lifts a continuous
+family of periods over a preconnected space is a single period
+({forward}`TauCeti.exists_eq_period_of_mem_range`).
 
-The `ℤ`-basis of the full lattice `LinearMap.range (P y)` given by the periods of a `ℤ`-basis `b`
-of `Λ` is packaged as the real basis `TauCeti.periodBasis P b hinj y` of `E`. The global
-trivialization of the family built from it is in
-`TauCeti.Algebra.Module.ZLattice.Family.HomeomorphProd`.
+The $`\mathbb{Z}`-basis of the full lattice $`\operatorname{range}(P(y))` given by the periods of a
+$`\mathbb{Z}`-basis $`b` of $`\Lambda` is packaged as the real basis {forward}`TauCeti.periodBasis`
+applied to $`P`, $`b`, $`hinj` and $`y` of $`E`. The global trivialization of the family built from
+it is in {module -checked}`TauCeti.Algebra.Module.ZLattice.Family.HomeomorphProd`.
 
 ## Main definitions
 
-* `TauCeti.periodBasis`: the periods at `y` of a `ℤ`-basis of `Λ`, as a real basis of `E`.
-* `TauCeti.periodAddAction`: the period translation action of `Λ` on `Y × E`.
-* `TauCeti.torusFamilyProjection`: the projection `(Y × E)/Λ → Y` descended from `Prod.fst`.
+* {forward}`TauCeti.periodBasis`: the periods at $`y` of a $`\mathbb{Z}`-basis of $`\Lambda`, as a
+  real basis of $`E`.
+* {forward}`TauCeti.periodAddAction`: the period translation action of $`\Lambda` on $`Y \times E`.
+* {forward}`TauCeti.torusFamilyProjection`: the projection $`(Y \times E)/\Lambda \to Y` descended
+  from {name}`Prod.fst`.
 
 ## Main results
 
-* `TauCeti.exists_pos_mul_norm_le_norm_sum_smul_period_of_isCompact`: on a compact set of
-  parameters, the real linear maps `x ↦ ∑ i, x i • P y (b i)` are uniformly bounded below.
-* `TauCeti.exists_pos_le_norm_period_of_isCompact`: uniform separation of nonzero periods on a
-  compact set of parameters.
-* `TauCeti.finite_setOf_exists_norm_period_le`: on a compact set of parameters, only finitely
-  many periods have norm at most `R`.
-* `TauCeti.properlyDiscontinuousVAdd_periodAddAction`, `TauCeti.isCancelVAdd_periodAddAction`,
-  `TauCeti.continuousConstVAdd_periodAddAction`: the period translation action on `Y × E` is
-  properly discontinuous, free, and continuous.
-* `TauCeti.isAddQuotientCoveringMap_torusFamily_mk`: the orbit map `Y × E → (Y × E)/Λ` is a
-  covering map, the quotient map of the period translation action.
-* `TauCeti.mem_orbit_periodAddAction_iff`: two points lie in one orbit exactly when they have the
-  same parameter `y` and differ by a period at `y`.
-* `TauCeti.exists_eq_period_of_mem_range`: a continuous family of periods over a preconnected
-  space is a single period, by uniqueness of lifts through the orbit map.
-* `TauCeti.continuous_torusFamilyProjection`, `TauCeti.isOpenMap_torusFamilyProjection`: the
-  projection of the family of tori is continuous and open.
-* `TauCeti.secondCountableTopology_torusFamily`: the total space is second countable over a
+* {forward}`TauCeti.exists_pos_mul_norm_le_norm_sum_smul_period_of_isCompact`: on a compact set of
+  parameters, the real linear maps $`x \mapsto \sum_i x(i) \cdot P(y)(b(i))` are uniformly bounded
+  below.
+* {forward}`TauCeti.exists_pos_le_norm_period_of_isCompact`: uniform separation of nonzero periods
+  on a compact set of parameters.
+* {forward}`TauCeti.finite_setOf_exists_norm_period_le`: on a compact set of parameters, only
+  finitely many periods have norm at most $`R`.
+* {forward}`TauCeti.properlyDiscontinuousVAdd_periodAddAction`,
+  {forward}`TauCeti.isCancelVAdd_periodAddAction`,
+  {forward}`TauCeti.continuousConstVAdd_periodAddAction`: the period translation action on
+  $`Y \times E` is properly discontinuous, free, and continuous.
+* {forward}`TauCeti.isAddQuotientCoveringMap_torusFamily_mk`: the orbit map
+  $`Y \times E \to (Y \times E)/\Lambda` is a covering map, the quotient map of the period
+  translation action.
+* {forward}`TauCeti.mem_orbit_periodAddAction_iff`: two points lie in one orbit exactly when they
+  have the same parameter $`y` and differ by a period at $`y`.
+* {forward}`TauCeti.exists_eq_period_of_mem_range`: a continuous family of periods over a
+  preconnected space is a single period, by uniqueness of lifts through the orbit map.
+* {forward}`TauCeti.continuous_torusFamilyProjection`,
+  {forward}`TauCeti.isOpenMap_torusFamilyProjection`: the projection of the family of tori is
+  continuous and open.
+* {forward}`TauCeti.secondCountableTopology_torusFamily`: the total space is second countable over a
   second-countable base.
 
 ## References
 
-* Christina Birkenhake and Herbert Lange, *Complex Abelian Varieties*, second edition,
+* Christina Birkenhake and Herbert Lange, _Complex Abelian Varieties_, second edition,
   Grundlehren der mathematischen Wissenschaften 302, Springer, 2004, Chapter 8 (families of
   complex tori given by period matrices).
 * Tau Ceti PR [#20968](https://github.com/TauCetiProject/TauCeti/pull/20968) (closed, unmerged)
   proved that the orbit map is a covering map along the lines of
-  `TauCeti.isAddQuotientCoveringMap_torusFamily_mk`.
+  {forward}`TauCeti.isAddQuotientCoveringMap_torusFamily_mk`.
 -/
 
 public section
@@ -98,30 +110,32 @@ section Separation
 variable [FiniteDimensional ℝ E] [∀ y, DiscreteTopology (LinearMap.range (P y))]
   [∀ y, IsZLattice ℝ (LinearMap.range (P y))] {K : Set Y}
 
-/-- The **period basis** at `y`: the periods `P y (b i)` of a `ℤ`-basis `b` of `Λ`, viewed as a
-real basis of `E`. They form a `ℤ`-basis of the full lattice `LinearMap.range (P y)`, hence a real
-basis of `E`. Its inverse coordinate map `x ↦ ∑ i, x i • P y (b i)` is the real linear
-isomorphism `ℝ^ι ≃ E` carrying the standard lattice `ℤ^ι` onto the periods at `y`. -/
+/-- The *period basis* at {lean}`y`: the periods {lean}`fun i ↦ P y (b i)` of a $`\mathbb{Z}`-basis
+{lean}`b` of {lean}`Λ`, viewed as a real basis of {lean}`E`. They form a $`\mathbb{Z}`-basis of the
+full lattice {lean}`LinearMap.range (P y)`, hence a real basis of {lean}`E`. Its inverse coordinate
+map $`x \mapsto \sum_i x(i) \cdot P(y)(b(i))` is the real linear isomorphism
+$`\mathbb{R}^{\iota} \simeq E` carrying the standard lattice $`\mathbb{Z}^{\iota}` onto the periods
+at {lean}`y`. -/
 noncomputable def periodBasis {ι : Type*} (b : Basis ι ℤ Λ)
     (hinj : ∀ y, Injective (P y)) (y : Y) : Basis ι ℝ E :=
   (b.map (LinearEquiv.ofInjective (P y) (hinj y))).ofZLatticeBasis ℝ (LinearMap.range (P y))
 
 omit [TopologicalSpace Y] in
-/-- The `i`-th vector of the period basis at `y` is the period `P y (b i)`. -/
+/-- The {lean}`i`-th vector of the period basis at {lean}`y` is the period {lean}`P y (b i)`. -/
 @[simp] theorem periodBasis_apply {ι : Type*} (b : Basis ι ℤ Λ)
     (hinj : ∀ y, Injective (P y)) (y : Y) (i : ι) : periodBasis P b hinj y i = P y (b i) := by
   simp [periodBasis]
 
 omit [TopologicalSpace Y] in
-/-- The period basis at `y` spans the lattice of periods at `y` over `ℤ`. -/
+/-- The period basis at {lean}`y` spans the lattice of periods at {lean}`y` over $`\mathbb{Z}`. -/
 theorem span_range_periodBasis {ι : Type*} (b : Basis ι ℤ Λ)
     (hinj : ∀ y, Injective (P y)) (y : Y) :
     Submodule.span ℤ (range (periodBasis P b hinj y)) = LinearMap.range (P y) :=
   Basis.ofZLatticeBasis_span ..
 
 omit [TopologicalSpace Y] in
-/-- The coordinates of a period `P y l` in the period basis at `y` are the integer coordinates of
-`l` in `b`. -/
+/-- The coordinates of a period {lean}`P y l` in the period basis at {lean}`y` are the integer
+coordinates of {lean}`l` in {lean}`b`. -/
 @[simp] theorem periodBasis_repr_period {ι : Type*} (b : Basis ι ℤ Λ)
     (hinj : ∀ y, Injective (P y)) (y : Y) (l : Λ) (i : ι) :
     (periodBasis P b hinj y).repr (P y l) i = b.repr l i := by
@@ -130,17 +144,17 @@ omit [TopologicalSpace Y] in
   rwa [Basis.map_repr, LinearEquiv.trans_apply, LinearEquiv.symm_apply_apply] at h
 
 omit [TopologicalSpace Y] in
-/-- The coordinate vector of a period `P y l` in the period basis at `y` is the integer coordinate
-vector of `l` in `b`. -/
+/-- The coordinate vector of a period {lean}`P y l` in the period basis at {lean}`y` is the integer
+coordinate vector of {lean}`l` in {lean}`b`. -/
 theorem periodBasis_equivFun_period {ι : Type*} [Finite ι] (b : Basis ι ℤ Λ)
     (hinj : ∀ y, Injective (P y)) (y : Y) (l : Λ) :
     (periodBasis P b hinj y).equivFun (P y l) = fun i ↦ (b.repr l i : ℝ) :=
   funext fun i ↦ by simp
 
 omit [FiniteDimensional ℝ E] in
-/-- **Uniform bound for inverse period maps.** For a basis `b` of `Λ`, the real linear maps
-`x ↦ ∑ i, x i • P y (b i)` are bounded below by one constant `c > 0` as `y` ranges over a
-compact set: `c * ‖x‖ ≤ ‖∑ i, x i • P y (b i)‖`. -/
+/-- *Uniform bound for inverse period maps.* For a basis {lean}`b` of {lean}`Λ`, the real linear
+maps $`x \mapsto \sum_i x(i) \cdot P(y)(b(i))` are bounded below by one constant $`c > 0` as $`y`
+ranges over a compact set: $`c \cdot \|x\| \le \left\|\sum_i x(i) \cdot P(y)(b(i))\right\|`. -/
 theorem exists_pos_mul_norm_le_norm_sum_smul_period_of_isCompact {ι : Type*} [Fintype ι]
     (b : Basis ι ℤ Λ) (hcont : ∀ l, Continuous fun y ↦ P y l) (hinj : ∀ y, Injective (P y))
     (hK : IsCompact K) :
@@ -175,9 +189,9 @@ theorem exists_pos_mul_norm_le_norm_sum_smul_period_of_isCompact {ι : Type*} [F
   rwa [le_inv_mul_iff₀ hxn, mul_comm] at h
 
 omit [FiniteDimensional ℝ E] in
-/-- **Uniform bound for lattice coordinates.** For a basis `b` of `Λ`, on a compact set of
-parameters the coordinates of `l` are bounded by a fixed multiple of the norm of its period:
-`c * ‖b.equivFun l‖ ≤ ‖P y l‖`. -/
+/-- *Uniform bound for lattice coordinates.* For a basis {lean}`b` of {lean}`Λ`, on a compact set of
+parameters the coordinates of $`l` are bounded by a fixed multiple of the norm of its period:
+{lean}`∀ (c : ℝ) (y : Y) (l : Λ), c * ‖b.equivFun l‖ ≤ ‖P y l‖`. -/
 theorem exists_pos_mul_norm_equivFun_le_norm_period_of_isCompact {ι : Type*} [Fintype ι]
     (b : Basis ι ℤ Λ) (hcont : ∀ l, Continuous fun y ↦ P y l) (hinj : ∀ y, Injective (P y))
     (hK : IsCompact K) :
@@ -191,8 +205,8 @@ theorem exists_pos_mul_norm_equivFun_le_norm_period_of_isCompact {ι : Type*} [F
   have := h y hy fun i ↦ (b.equivFun l i : ℝ)
   rwa [hn, ← hl] at this
 
-/-- **Uniform period separation on compact sets.** On a compact set `K` of parameters there is
-a single `c > 0` bounding below the norm of every nonzero period at every point of `K`. -/
+/-- *Uniform period separation on compact sets.* On a compact set {lean}`K` of parameters there is
+a single $`c > 0` bounding below the norm of every nonzero period at every point of {lean}`K`. -/
 theorem exists_pos_le_norm_period_of_isCompact (hcont : ∀ l, Continuous fun y ↦ P y l)
     (hinj : ∀ y, Injective (P y)) (hK : IsCompact K) :
     ∃ c > 0, ∀ y ∈ K, ∀ l ≠ 0, c ≤ ‖P y l‖ := by
@@ -214,8 +228,8 @@ theorem exists_pos_le_norm_period_of_isCompact (hcont : ∀ l, Continuous fun y 
         exact_mod_cast Int.one_le_abs hi
     _ ≤ ‖b.equivFun l‖ := norm_le_pi_norm _ i
 
-/-- On a compact set `K` of parameters, only finitely many `l` have a period `P y l` of norm at
-most `R` at some point `y ∈ K`. -/
+/-- On a compact set {lean}`K` of parameters, only finitely many $`l` have a period $`P(y)(l)` of
+norm at most {lean}`R` at some point $`y \in K`. -/
 theorem finite_setOf_exists_norm_period_le (hcont : ∀ l, Continuous fun y ↦ P y l)
     (hinj : ∀ y, Injective (P y)) (hK : IsCompact K) (R : ℝ) :
     {l : Λ | ∃ y ∈ K, ‖P y l‖ ≤ R}.Finite := by
@@ -243,8 +257,10 @@ section Action
 variable {Y : Type*} {Λ : Type*} [AddCommGroup Λ] {E : Type*} [AddCommGroup E]
   (P : Y → Λ →ₗ[ℤ] E)
 
-/-- The translation action of `Λ` on `Y × E` by periods, `l +ᵥ (y, v) = (y, v + P y l)`. Its
-orbit space is the total space of the family of tori `E ⧸ LinearMap.range (P y)` over `Y`. -/
+/-- The translation action of {lean}`Λ` on $`Y \times E` by periods,
+$`l +_{v} (y, v) = (y, v + P(y)(l))`. Its orbit space is the total space of the family of tori
+$`E / \operatorname{range}(P(y))` over {lean}`Y`.
+-/
 @[instance_reducible]
 def periodAddAction : AddAction Λ (Y × E) where
   vadd l p := (p.1, p.2 + P p.1 l)
@@ -262,8 +278,8 @@ def periodAddAction : AddAction Λ (Y × E) where
     letI := periodAddAction P
     l +ᵥ p = (p.1, p.2 + P p.1 l) := (rfl)
 
-/-- Two points of `Y × E` lie in one period orbit exactly when they have the same parameter `y`
-and their difference is a period at `y`. -/
+/-- Two points of $`Y \times E` lie in one period orbit exactly when they have the same parameter
+$`y` and their difference is a period at $`y`. -/
 theorem mem_orbit_periodAddAction_iff {p q : Y × E} :
     letI := periodAddAction P
     q ∈ AddAction.orbit Λ p ↔ q.1 = p.1 ∧ q.2 - p.2 ∈ LinearMap.range (P p.1) := by
@@ -294,20 +310,20 @@ theorem continuousConstVAdd_periodAddAction [TopologicalSpace Y] [TopologicalSpa
   simp only [periodAddAction_vadd]
   exact continuous_fst.prodMk (continuous_snd.add ((hcont l).comp continuous_fst))
 
-/-- The projection `(Y × E)/Λ → Y` of the family of tori to its parameter space, descended from
-`Prod.fst` along the period translation action. -/
+/-- The projection $`(Y \times E)/\Lambda \to Y` of the family of tori to its parameter space,
+descended from {name}`Prod.fst` along the period translation action. -/
 def torusFamilyProjection :
     letI := periodAddAction P
     AddAction.orbitRel.Quotient Λ (Y × E) → Y :=
   letI := periodAddAction P
   Quotient.lift Prod.fst fun _ _ h ↦ ((mem_orbit_periodAddAction_iff P).1 h).1
 
-/-- The projection of the family of tori sends the class of `(y, v)` to `y`. -/
+/-- The projection of the family of tori sends the class of $`(y, v)` to $`y`. -/
 @[simp] theorem torusFamilyProjection_mk (p : Y × E) :
     letI := periodAddAction P
     torusFamilyProjection P (Quotient.mk _ p) = p.1 := (rfl)
 
-/-- The projection of the family of tori is surjective: the class of `(y, 0)` lies over `y`. -/
+/-- The projection of the family of tori is surjective: the class of $`(y, 0)` lies over $`y`. -/
 theorem torusFamilyProjection_surjective : Surjective (torusFamilyProjection P) :=
   fun y ↦ ⟨Quotient.mk _ (y, 0), rfl⟩
 
@@ -318,16 +334,16 @@ theorem continuous_torusFamilyProjection [TopologicalSpace Y] [TopologicalSpace 
   continuous_fst.quotient_lift _
 
 /-- The projection of the family of tori is open, since it is descended from the open map
-`Prod.fst` along the quotient map. -/
+{name}`Prod.fst` along the quotient map. -/
 theorem isOpenMap_torusFamilyProjection [TopologicalSpace Y] [TopologicalSpace E] :
     IsOpenMap (torusFamilyProjection P) :=
   let _ := periodAddAction P
   IsOpenMap.of_comp continuous_quot_mk Quotient.mk_surjective isOpenMap_fst
 
-/-- **A family of tori over a second-countable base is second countable.** If the periods depend
-continuously on the parameter, the orbit space `(Y × E)/Λ` of the period translation action is
-second countable whenever `Y` and `E` are, since its orbit map is open. No lattice hypothesis on
-the periods is needed. -/
+/-- *A family of tori over a second-countable base is second countable.* If the periods depend
+continuously on the parameter, the orbit space $`(Y \times E)/\Lambda` of the period translation
+action is second countable whenever {lean}`Y` and {lean}`E` are, since its orbit map is open. No
+lattice hypothesis on the periods is needed. -/
 theorem secondCountableTopology_torusFamily [TopologicalSpace Y] [SecondCountableTopology Y]
     [TopologicalSpace E] [ContinuousAdd E] [SecondCountableTopology E]
     (hcont : ∀ l, Continuous fun y ↦ P y l) :
@@ -339,7 +355,7 @@ theorem secondCountableTopology_torusFamily [TopologicalSpace Y] [SecondCountabl
 
 end Action
 
-/-- **Orbit-local finiteness.** The period translation action of a continuous family of full
+/-- *Orbit-local finiteness.* The period translation action of a continuous family of full
 lattices is properly discontinuous. -/
 theorem properlyDiscontinuousVAdd_periodAddAction [FiniteDimensional ℝ E]
     [∀ y, DiscreteTopology (LinearMap.range (P y))] [∀ y, IsZLattice ℝ (LinearMap.range (P y))]
@@ -362,9 +378,9 @@ theorem properlyDiscontinuousVAdd_periodAddAction [FiniteDimensional ℝ E]
     _ ≤ ‖p.2 + P p.1 l‖ + ‖p.2‖ := norm_sub_le _ _
     _ ≤ R₁ + R₂ := by linarith
 
-/-- **The orbit map is a covering map.** For a continuous family of full lattices, the orbit map
-`Y × E → (Y × E)/Λ` of the period translation action is a covering map, and `(Y × E)/Λ` is its
-quotient by the free action of `Λ`. -/
+/-- *The orbit map is a covering map.* For a continuous family of full lattices, the orbit map
+$`Y \times E \to (Y \times E)/\Lambda` of the period translation action is a covering map, and
+$`(Y \times E)/\Lambda` is its quotient by the free action of {lean}`Λ`. -/
 theorem isAddQuotientCoveringMap_torusFamily_mk [FiniteDimensional ℝ E]
     [∀ y, DiscreteTopology (LinearMap.range (P y))] [∀ y, IsZLattice ℝ (LinearMap.range (P y))]
     [T2Space Y] [LocallyCompactSpace Y]
@@ -377,9 +393,9 @@ theorem isAddQuotientCoveringMap_torusFamily_mk [FiniteDimensional ℝ E]
   have := isCancelVAdd_periodAddAction P hinj
   exact isAddQuotientCoveringMap_quotientMk_of_properlyDiscontinuousVAdd
 
-/-- **A continuous family of periods is a single period.** Over a preconnected space `Z`, let
-`f : Z → Y` and `S : Z → E` be continuous with `S z` a period at `f z` for every `z`. Then there
-is one `l : Λ` with `S z = P (f z) l` for every `z`. -/
+/-- *A continuous family of periods is a single period.* Over a preconnected space {lean}`Z`, let
+$`f : Z \to Y` and $`S : Z \to E` be continuous with $`S(z)` a period at $`f(z)` for every $`z`.
+Then there is one $`l : \Lambda` with $`S(z) = P(f(z))(l)` for every $`z`. -/
 theorem exists_eq_period_of_mem_range [FiniteDimensional ℝ E]
     [∀ y, DiscreteTopology (LinearMap.range (P y))] [∀ y, IsZLattice ℝ (LinearMap.range (P y))]
     [T2Space Y] [LocallyCompactSpace Y]

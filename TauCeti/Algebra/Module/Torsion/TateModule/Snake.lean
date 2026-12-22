@@ -9,47 +9,57 @@ public import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
 public import TauCeti.Algebra.Module.Torsion.Snake
 public import TauCeti.Algebra.Module.Torsion.TateModule
 public import TauCeti.NumberTheory.Padics.PadicInt.AdicCompletion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Tate module of the cokernel of a short exact sequence
 
-Let `0 → M₁ → M₂ → M₃ → 0` be a short exact sequence of abelian groups. The connecting maps
-`M₃[pⁿ] → M₁ ⧸ pⁿM₁` of the snake lemma (`TauCeti.torsionByδ`) are compatible with the transition
-maps: multiplication by `p` on `M₃[pⁿ⁺¹] → M₃[pⁿ]` corresponds to reduction
-`M₁ ⧸ pⁿ⁺¹M₁ → M₁ ⧸ pⁿM₁` (`TauCeti.tateModuleLevelδ_transition`). Passing to the inverse limit
-gives a map from the `p`-adic Tate module `TauCeti.TateModule p M₃` to the `p`-adic completion of
-`M₁`. If multiplication by `p` is bijective on `M₂`, every level map is bijective, and the Tate
-module of `M₃` is the `p`-adic completion of `M₁` (`TauCeti.tateModuleδEquiv`), and for finitely
-generated `M₁` it is `ℤ^_p ⊗ M₁`, `ℤ^_p` the `p`-adic completion of `ℤ`
-(`TauCeti.tateModuleδEquivTensor`). For a lattice `M₁` in a real vector space `M₂` this computes
-the Tate module of the torus `M₃`.
+Let $`0 \to M_1 \to M_2 \to M_3 \to 0` be a short exact sequence of abelian groups. The connecting
+maps $`M_3[p^n] \to M_1 / p^nM_1` of the snake lemma ({name}`TauCeti.torsionByδ`) are compatible
+with the transition maps: multiplication by $`p` on $`M_3[p^{n+1}] \to M_3[p^n]` corresponds to
+reduction $`M_1 / p^{n+1}M_1 \to M_1 / p^nM_1` ({forward}`TauCeti.tateModuleLevelδ_transition`).
+Passing to the inverse limit gives a map from the $`p`-adic Tate module $`T_p(M_3)`
+({name}`TauCeti.TateModule`) to the $`p`-adic completion of $`M_1`. If multiplication by
+$`p` is bijective on $`M_2`, every level map is bijective, and the Tate module of
+$`M_3` is the $`p`-adic completion of $`M_1`
+({forward}`TauCeti.tateModuleδEquiv`), and for finitely generated $`M_1` it is
+$`\widehat{\mathbb{Z}}_p \otimes M_1`, $`\widehat{\mathbb{Z}}_p` the $`p`-adic completion of
+$`\mathbb{Z}` ({forward}`TauCeti.tateModuleδEquivTensor`). For a lattice $`M_1` in a real vector
+space $`M_2` this computes the Tate module of the torus $`M_3`.
 
-Both identifications are additive equivalences, with targets Mathlib's `AdicCompletion` for the
-ideal `(p)` of `ℤ`. For prime `p` the map to the completion is semilinear along
-`ℤ_[p] ≃ ℤ^_p` (`TauCeti.tateModuleδ_smul`), and for finitely generated `M₁` the Tate module of
-`M₃` is `ℤ_[p] ⊗ M₁` as a `ℤ_[p]`-module (`TauCeti.tateModuleδPadicEquiv`).
+Both identifications are additive equivalences, with targets Mathlib's {name}`AdicCompletion` for
+the ideal $`(p)` of $`\mathbb{Z}`. For prime $`p` the map to the completion is semilinear along
+$`\mathbb{Z}_p \simeq_{+*} \widehat{\mathbb{Z}}_p` ({forward}`TauCeti.tateModuleδ_smul`), and for
+finitely generated $`M_1` the Tate module of $`M_3` is $`\mathbb{Z}_p \otimes M_1` as a
+$`\mathbb{Z}_p`-module ({forward}`TauCeti.tateModuleδPadicEquiv`).
 
 ## Main definitions
 
-* `TauCeti.tateModuleLevelδ`: the connecting map `M₃[pⁿ] → M₁ ⧸ (p)ⁿM₁`.
-* `TauCeti.tateModuleδ`: the map `T_p M₃ → lim M₁ ⧸ pⁿM₁` assembled from the level maps by
-  `AdicCompletion.lift`.
-* `TauCeti.tateModuleδEquiv`: `T_p M₃ ≃ lim M₁ ⧸ pⁿM₁`, the `p`-adic completion, when
-  multiplication by `p` is bijective on `M₂`.
-* `TauCeti.tateModuleδEquivTensor`: `T_p M₃ ≃ ℤ^_p ⊗ M₁` for finitely generated `M₁`, when
-  multiplication by `p` is bijective on `M₂`.
-* `TauCeti.tateModuleδPadicEquiv`: `T_p M₃ ≃ₗ[ℤ_[p]] ℤ_[p] ⊗ M₁` for prime `p` and finitely
-  generated `M₁`, when multiplication by `p` is bijective on `M₂`.
+* {forward}`TauCeti.tateModuleLevelδ`: the connecting map $`M_3[p^n] \to M_1 / (p)^nM_1`.
+* {forward}`TauCeti.tateModuleδ`: the map $`T_p M_3 \to \lim M_1 / p^nM_1` assembled from the level
+  maps by {name}`AdicCompletion.lift`.
+* {forward}`TauCeti.tateModuleδEquiv`: $`T_p M_3 \simeq \lim M_1 / p^nM_1`, the $`p`-adic
+  completion, when multiplication by $`p` is bijective on $`M_2`.
+* {forward}`TauCeti.tateModuleδEquivTensor`:
+  $`T_p M_3 \simeq_{+} \widehat{\mathbb{Z}}_p \otimes M_1` for finitely generated $`M_1`, when
+  multiplication by $`p` is bijective on $`M_2`.
+* {forward}`TauCeti.tateModuleδPadicEquiv`:
+  $`T_p M_3 \simeq_{\mathbb{Z}_p} \mathbb{Z}_p \otimes M_1` for prime $`p` and finitely generated
+  $`M_1`, when multiplication by $`p` is bijective on $`M_2`.
 
 ## Main statements
 
-* `TauCeti.tateModuleLevelδ_eq`: if `g y = x` and `f z = pⁿ y`, the class of `x` goes to the class
-  of `z`.
-* `TauCeti.tateModuleLevelδ_transition`: multiplication by `p` on torsion corresponds to reduction.
-* `TauCeti.bijective_tateModuleLevelδ`: each level map is bijective when multiplication by `p` is
-  bijective on `M₂`.
-* `TauCeti.tateModuleδ_smul`: for prime `p`, the map to the completion sends `a • x` to
-  `a • δ x`, with `a ∈ ℤ_[p]` acting on the completion through `ℤ_[p] ≃ ℤ^_p`.
+* {forward}`TauCeti.tateModuleLevelδ_eq`: if $`g(y) = x` and $`f z = p^n y`, the class of $`x` goes
+  to the class of $`z`.
+* {forward}`TauCeti.tateModuleLevelδ_transition`: multiplication by $`p` on torsion corresponds to
+  reduction.
+* {forward}`TauCeti.bijective_tateModuleLevelδ`: each level map is bijective when multiplication by
+  $`p` is bijective on $`M_2`.
+* {forward}`TauCeti.tateModuleδ_smul`: for prime $`p`, the map to the completion sends $`a \cdot x`
+  to $`a \cdot \delta x`, with $`a \in \mathbb{Z}_p` acting on the completion through
+  $`\mathbb{Z}_p \simeq_{+*} \widehat{\mathbb{Z}}_p`.
 -/
 
 public noncomputable section
@@ -65,8 +75,9 @@ section Level
 variable (p : ℕ) {M₁ M₂ M₃ : Type*} [AddCommGroup M₁] [AddCommGroup M₂] [AddCommGroup M₃]
   {f : M₁ →ₗ[ℤ] M₂} {g : M₂ →ₗ[ℤ] M₃} (hfg : Exact f g) (hf : Injective f) (hg : Surjective g)
 
-/-- The connecting map `M₃[pⁿ] → M₁ ⧸ (p)ⁿM₁` of a short exact sequence `0 → M₁ → M₂ → M₃ → 0`,
-with the target written as the `n`-th level of the `p`-adic completion of `M₁`. -/
+/-- The connecting map $`M_3[p^n] \to M_1 / (p)^nM_1` of a short exact sequence
+$`0 \to M_1 \to M_2 \to M_3 \to 0`, with the target written as the {lean}`n`-th level of the
+{lean}`p`-adic completion of {lean}`M₁`. -/
 def tateModuleLevelδ (n : ℕ) :
     TateModuleLevel p M₃ n →+ M₁ ⧸ (Ideal.span {(p : ℤ)} ^ n • ⊤ : Submodule ℤ M₁) :=
   -- `(p)ⁿ M₁ = pⁿ M₁`
@@ -75,15 +86,15 @@ def tateModuleLevelδ (n : ℕ) :
         Nat.cast_pow])).toAddMonoidHom.comp
     (torsionByδ ((p ^ n : ℕ) : ℤ) hfg hf hg).toAddMonoidHom
 
-/-- The level map sends `g y` with `pⁿ y = f z` to the class of `z`. -/
+/-- The level map sends {lean}`g y` with $`p^n y = f z` to the class of {lean}`z`. -/
 theorem tateModuleLevelδ_eq {n : ℕ} (x : TateModuleLevel p M₃ n) {y : M₂} (hy : g y = x)
     {z : M₁} (hz : f z = ((p ^ n : ℕ) : ℤ) • y) :
     tateModuleLevelδ p hfg hf hg n x = Submodule.Quotient.mk z := by
   simp only [tateModuleLevelδ, AddMonoidHom.comp_apply, LinearMap.toAddMonoidHom_coe,
     torsionByδ_eq hfg hf hg x hy hz, LinearEquiv.coe_toLinearMap, Submodule.quotEquivOfEq_mk]
 
-/-- **Compatibility with the transition maps.** Multiplication by `p` on `M₃[pⁿ⁺¹] → M₃[pⁿ]`
-corresponds to reduction `M₁ ⧸ (p)ⁿ⁺¹M₁ → M₁ ⧸ (p)ⁿM₁`. -/
+/-- *Compatibility with the transition maps.* Multiplication by {lean}`p` on
+$`M_3[p^{n+1}] \to M_3[p^n]` corresponds to reduction $`M_1 / (p)^{n+1}M_1 \to M_1 / (p)^nM_1`. -/
 theorem tateModuleLevelδ_transition (n : ℕ) (x : TateModuleLevel p M₃ (n + 1)) :
     tateModuleLevelδ p hfg hf hg n (tateModuleTransition p M₃ n x) =
       factorPow (Ideal.span {(p : ℤ)}) M₁ n.le_succ (tateModuleLevelδ p hfg hf hg (n + 1) x) := by
@@ -98,8 +109,8 @@ theorem tateModuleLevelδ_transition (n : ℕ) (x : TateModuleLevel p M₃ (n + 
     tateModuleLevelδ_eq p hfg hf hg _ (by simp [hy]) hz']
   simp [factorPow]
 
-/-- When multiplication by `p` is bijective on `M₂`, each level map `M₃[pⁿ] → M₁ ⧸ (p)ⁿM₁` is
-bijective. -/
+/-- When multiplication by {lean}`p` is bijective on {lean}`M₂`, each level map
+$`M_3[p^n] \to M_1 / (p)^nM_1` is bijective. -/
 theorem bijective_tateModuleLevelδ (hp : Bijective fun x : M₂ ↦ (p : ℤ) • x) (n : ℕ) :
     Bijective (tateModuleLevelδ p hfg hf hg n) := by
   have hn : Bijective fun x : M₂ ↦ ((p ^ n : ℕ) : ℤ) • x := by
@@ -111,8 +122,8 @@ theorem bijective_tateModuleLevelδ (hp : Bijective fun x : M₂ ↦ (p : ℤ) �
   simp only [tateModuleLevelδ, AddMonoidHom.coe_comp, LinearMap.toAddMonoidHom_coe, he]
   exact (LinearEquiv.bijective _).comp (LinearEquiv.bijective _)
 
-/-- The map from the `p`-adic Tate module of `M₃` to the `p`-adic completion of `M₁`, assembled
-from the level maps. -/
+/-- The map from the {lean}`p`-adic Tate module of {lean}`M₃` to the {lean}`p`-adic completion of
+{lean}`M₁`, assembled from the level maps. -/
 def tateModuleδ : TateModule p M₃ →+ AdicCompletion (Ideal.span {(p : ℤ)}) M₁ :=
   (AdicCompletion.lift (Ideal.span {(p : ℤ)})
     (fun n ↦ ((tateModuleLevelδ p hfg hf hg n).comp (TateModule.proj n)).toIntLinearMap)
@@ -124,15 +135,16 @@ def tateModuleδ : TateModule p M₃ →+ AdicCompletion (Ideal.span {(p : ℤ)}
         (fun k ↦ by rw [← TateModule.proj_succ, tateModuleLevelδ_transition])
         hmn).symm).toAddMonoidHom
 
-/-- The `n`-th component of the image of a Tate-module point is the image of its `n`-th level. -/
+/-- The {lean}`n`-th component of the image of a Tate-module point is the image of its {lean}`n`-th
+level. -/
 @[simp]
 theorem tateModuleδ_apply_val (x : TateModule p M₃) (n : ℕ) :
     (tateModuleδ p hfg hf hg x).val n = tateModuleLevelδ p hfg hf hg n (TateModule.proj n x) :=
   -- `AdicCompletion.eval_lift_apply`, through the definition by `AdicCompletion.lift`
   (rfl)
 
-/-- When multiplication by `p` is bijective on `M₂`, the map from the Tate module of `M₃` to the
-`p`-adic completion of `M₁` is bijective. -/
+/-- When multiplication by {lean}`p` is bijective on {lean}`M₂`, the map from the Tate module of
+{lean}`M₃` to the {lean}`p`-adic completion of {lean}`M₁` is bijective. -/
 theorem bijective_tateModuleδ (hp : Bijective fun x : M₂ ↦ (p : ℤ) • x) :
     Bijective (tateModuleδ p hfg hf hg) := by
   have hb := bijective_tateModuleLevelδ p hfg hf hg hp
@@ -144,9 +156,10 @@ theorem bijective_tateModuleδ (hp : Bijective fun x : M₂ ↦ (p : ℤ) • x)
       exact c.property n.le_succ
     · rw [tateModuleδ_apply_val, TateModule.proj_mk, hu]
 
-/-- **The Tate module of a cokernel.** When multiplication by `p` is bijective on `M₂`, the
-`p`-adic Tate module of `M₃` is the `p`-adic completion `lim M₁ ⧸ pⁿM₁` of `M₁`: a compatible
-family of torsion points `g yₙ` with `pⁿ yₙ = f zₙ` goes to the family of classes of the `zₙ`. -/
+/-- *The Tate module of a cokernel.* When multiplication by {lean}`p` is bijective on {lean}`M₂`,
+the {lean}`p`-adic Tate module of {lean}`M₃` is the {lean}`p`-adic completion $`\lim M_1 / p^nM_1`
+of {lean}`M₁`: a compatible family of torsion points $`g y_n` with $`p^n y_n = f z_n` goes to the
+family of classes of the $`z_n`. -/
 def tateModuleδEquiv (hp : Bijective fun x : M₂ ↦ (p : ℤ) • x) :
     TateModule p M₃ ≃+ AdicCompletion (Ideal.span {(p : ℤ)}) M₁ :=
   AddEquiv.ofBijective (tateModuleδ p hfg hf hg) (bijective_tateModuleδ p hfg hf hg hp)
@@ -158,7 +171,7 @@ theorem tateModuleδEquiv_apply (hp : Bijective fun x : M₂ ↦ (p : ℤ) • x
   (rfl)
 
 /-- The inverse equivalence sends a compatible family of classes to the Tate-module point whose
-`n`-th level is sent to the `n`-th class. -/
+{lean}`n`-th level is sent to the {lean}`n`-th class. -/
 @[simp]
 theorem tateModuleLevelδ_proj_tateModuleδEquiv_symm (hp : Bijective fun x : M₂ ↦ (p : ℤ) • x)
     (c : AdicCompletion (Ideal.span {(p : ℤ)}) M₁) (n : ℕ) :
@@ -166,8 +179,8 @@ theorem tateModuleLevelδ_proj_tateModuleδEquiv_symm (hp : Bijective fun x : M�
       c.val n := by
   rw [← tateModuleδ_apply_val, ← tateModuleδEquiv_apply p hfg hf hg hp, AddEquiv.apply_symm_apply]
 
-/-- The `n`-th level of the inverse image of `c` is the torsion point that the level map sends to
-the `n`-th class of `c`. -/
+/-- The {lean}`n`-th level of the inverse image of {lean}`c` is the torsion point that the level map
+sends to the {lean}`n`-th class of {lean}`c`. -/
 theorem proj_tateModuleδEquiv_symm_eq_of_tateModuleLevelδ_eq
     (hp : Bijective fun x : M₂ ↦ (p : ℤ) • x) (c : AdicCompletion (Ideal.span {(p : ℤ)}) M₁)
     {n : ℕ} {y : TateModuleLevel p M₃ n} (hy : tateModuleLevelδ p hfg hf hg n y = c.val n) :
@@ -183,18 +196,19 @@ variable (p : ℕ) {M₁ : Type} {M₂ M₃ : Type*} [AddCommGroup M₁] [Module
   [AddCommGroup M₂] [AddCommGroup M₃] {f : M₁ →ₗ[ℤ] M₂} {g : M₂ →ₗ[ℤ] M₃} (hfg : Exact f g)
   (hf : Injective f) (hg : Surjective g)
 
-/-- **The Tate module of a cokernel as `ℤ^_p ⊗ M₁`.** For finitely generated `M₁`, when
-multiplication by `p` is bijective on `M₂`, the `p`-adic Tate module of `M₃` is `ℤ^_p ⊗ M₁`, with
-`ℤ^_p` the `p`-adic completion of `ℤ`, through Mathlib's
-`AdicCompletion.ofTensorProductEquivOfFiniteNoetherian`. -/
+/-- *The Tate module of a cokernel as $`\widehat{\mathbb{Z}}_p \otimes M_1`.* For finitely generated
+{lean}`M₁`, when multiplication by {lean}`p` is bijective on {lean}`M₂`, the {lean}`p`-adic Tate
+module of {lean}`M₃` is $`\widehat{\mathbb{Z}}_p \otimes M_1`, with $`\widehat{\mathbb{Z}}_p` the
+{lean}`p`-adic completion of $`\mathbb{Z}`, through Mathlib's
+{name}`AdicCompletion.ofTensorProductEquivOfFiniteNoetherian`. -/
 def tateModuleδEquivTensor (hp : Bijective fun x : M₂ ↦ (p : ℤ) • x) :
     TateModule p M₃ ≃+ AdicCompletion (Ideal.span {(p : ℤ)}) ℤ ⊗[ℤ] M₁ :=
   (tateModuleδEquiv p hfg hf hg hp).trans
     (AdicCompletion.ofTensorProductEquivOfFiniteNoetherian (Ideal.span {(p : ℤ)})
       M₁).toAddEquiv.symm
 
-/-- Mathlib's `AdicCompletion.ofTensorProduct` turns the tensor form back into the `p`-adic
-completion form of the equivalence. -/
+/-- Mathlib's {name}`AdicCompletion.ofTensorProduct` turns the tensor form back into the
+{lean}`p`-adic completion form of the equivalence. -/
 @[simp]
 theorem ofTensorProduct_tateModuleδEquivTensor (hp : Bijective fun x : M₂ ↦ (p : ℤ) • x)
     (x : TateModule p M₃) :
@@ -212,9 +226,10 @@ variable (p : ℕ) [Fact p.Prime] {M₁ M₂ M₃ : Type*} [AddCommGroup M₁] [
   [AddCommGroup M₃] {f : M₁ →ₗ[ℤ] M₂} {g : M₂ →ₗ[ℤ] M₃} (hfg : Exact f g) (hf : Injective f)
   (hg : Surjective g)
 
-/-- **The map to the completion is `ℤ_[p]`-semilinear.** It sends `a • x` to `a • δ x`, where
-`a ∈ ℤ_[p]` acts on the `p`-adic completion of `M₁` through `ℤ_[p] ≃ ℤ^_p`
-(`PadicInt.adicCompletionRingEquiv`). -/
+/-- *The map to the completion is $`\mathbb{Z}_p`-semilinear.* It sends $`a \cdot x` to
+$`a \cdot \delta x`, where $`a \in \mathbb{Z}_p` acts on the {lean}`p`-adic completion of {lean}`M₁`
+through $`\mathbb{Z}_p \simeq_{+*} \widehat{\mathbb{Z}}_p`
+({name}`PadicInt.adicCompletionRingEquiv`). -/
 @[simp]
 theorem tateModuleδ_smul (a : ℤ_[p]) (x : TateModule p M₃) :
     tateModuleδ p hfg hf hg (a • x) =
@@ -238,10 +253,11 @@ variable (p : ℕ) [Fact p.Prime] {M₁ : Type} {M₂ M₃ : Type*} [AddCommGrou
   [Module.Finite ℤ M₁] [AddCommGroup M₂] [AddCommGroup M₃] {f : M₁ →ₗ[ℤ] M₂} {g : M₂ →ₗ[ℤ] M₃}
   (hfg : Exact f g) (hf : Injective f) (hg : Surjective g)
 
-/-- **The Tate module of a cokernel as `ℤ_[p] ⊗ M₁`, `ℤ_[p]`-linearly.** For prime `p` and
-finitely generated `M₁`, when multiplication by `p` is bijective on `M₂`, the `p`-adic Tate module
-of `M₃` is `ℤ_[p] ⊗ M₁` as a `ℤ_[p]`-module: `TauCeti.tateModuleδEquiv` followed by the inverse of
-`PadicInt.tensorAdicCompletionEquiv`. -/
+/-- *The Tate module of a cokernel as $`\mathbb{Z}_p \otimes M_1`, $`\mathbb{Z}_p`-linearly.* For
+prime {lean}`p` and finitely generated {lean}`M₁`, when multiplication by {lean}`p` is bijective on
+{lean}`M₂`, the {lean}`p`-adic Tate module of {lean}`M₃` is $`\mathbb{Z}_p \otimes M_1` as a
+$`\mathbb{Z}_p`-module: {name}`TauCeti.tateModuleδEquiv` followed by the inverse of
+{name}`PadicInt.tensorAdicCompletionEquiv`. -/
 def tateModuleδPadicEquiv (hp : Bijective fun x : M₂ ↦ (p : ℤ) • x) :
     TateModule p M₃ ≃ₗ[ℤ_[p]] ℤ_[p] ⊗[ℤ] M₁ :=
   ((tateModuleδEquiv p hfg hf hg hp).trans
@@ -249,8 +265,8 @@ def tateModuleδPadicEquiv (hp : Bijective fun x : M₂ ↦ (p : ℤ) • x) :
     fun a x ↦ (PadicInt.tensorAdicCompletionEquiv p M₁).injective <| by
       simp
 
-/-- `PadicInt.tensorAdicCompletionEquiv` turns the tensor form back into the `p`-adic completion
-form of the equivalence. -/
+/-- {name}`PadicInt.tensorAdicCompletionEquiv` turns the tensor form back into the {lean}`p`-adic
+completion form of the equivalence. -/
 @[simp]
 theorem tensorAdicCompletionEquiv_tateModuleδPadicEquiv (hp : Bijective fun x : M₂ ↦ (p : ℤ) • x)
     (x : TateModule p M₃) :
@@ -258,8 +274,8 @@ theorem tensorAdicCompletionEquiv_tateModuleδPadicEquiv (hp : Bijective fun x :
       tateModuleδEquiv p hfg hf hg hp x :=
   (PadicInt.tensorAdicCompletionEquiv p M₁).apply_symm_apply _
 
-/-- The inverse equivalence is `PadicInt.tensorAdicCompletionEquiv` followed by the inverse of
-`TauCeti.tateModuleδEquiv`. -/
+/-- The inverse equivalence is {name}`PadicInt.tensorAdicCompletionEquiv` followed by the inverse of
+{name}`TauCeti.tateModuleδEquiv`. -/
 theorem tateModuleδPadicEquiv_symm_apply (hp : Bijective fun x : M₂ ↦ (p : ℤ) • x)
     (t : ℤ_[p] ⊗[ℤ] M₁) :
     (tateModuleδPadicEquiv p hfg hf hg hp).symm t =

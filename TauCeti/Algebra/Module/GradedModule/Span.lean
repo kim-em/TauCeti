@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Module.GradedModule.Internal
 import TauCeti.Algebra.DirectSum.Internal
 
+set_option doc.verso true
+
 /-!
 # Spans of homogeneous elements over graded scalars
 

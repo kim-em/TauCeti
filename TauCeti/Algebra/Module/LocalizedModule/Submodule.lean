@@ -11,40 +11,44 @@ public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.RingTheory.Localization.Basic
 public import Mathlib.RingTheory.Localization.Finiteness
 public import Mathlib.RingTheory.Ideal.Colon
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Submodules over a localization
 
 This file proves the following facts about submodules and localized modules:
 
-* `IsLocalizedModule.mk'_mem_iff`: a fraction `f x / s` lies in a submodule over the localization
-  exactly when `f x` does.
-* `Submodule.localized'_one`: the localization of the image of `A` in an algebra `B` is the image
-  of the localized base ring `A'` in the localized algebra `B'`.
-* `Submodule.isTorsion'_quotient_iff_localized'_eq_top`: a submodule spans after localization
-  exactly when its quotient is torsion for the denominators.
-* `Submodule.isTorsion'_quotient_sup_iff`: the corresponding criterion for the sum of two
+* {forward}`IsLocalizedModule.mk'_mem_iff`: a fraction $`f(x) / s` lies in a submodule over the
+  localization exactly when $`f(x)` does.
+* {forward}`Submodule.localized'_one`: the localization of the image of $`A` in an algebra $`B` is
+  the image of the localized base ring $`A'` in the localized algebra $`B'`.
+* {forward}`Submodule.isTorsion'_quotient_iff_localized'_eq_top`: a submodule spans after
+  localization exactly when its quotient is torsion for the denominators.
+* {forward}`Submodule.isTorsion'_quotient_sup_iff`: the corresponding criterion for the sum of two
   submodules, as used for the integral old/new index in level change.
-* `Submodule.isTorsion'_quotient_comap_sup_comap_iff`,
-  `Submodule.isTorsion_quotient_comap_sup_comap_iff`: for the preimages of two submodules of the
-  localized module, the quotient is torsion exactly when those two submodules span. Over a domain
-  this is the finite torsion of the quotient of a lattice by the sum of its intersections with two
-  complementary subspaces.
-* `LinearMap.localizedMap_injective_iff_subsingleton_localized_ker`: a localized linear map is
-  injective exactly when the localization of its kernel vanishes, the companion of Mathlib's
-  `LinearMap.localizedMap_surjective_iff_subsingleton_localized_coker`.
-* `Submodule.FG.exists_smul_mem_of_le_span`: clearing denominators uniformly. When `F` is the
-  localization of `R` at `S`, every finitely generated `R`-submodule of the `F`-span of an
-  `R`-submodule `M` is carried into `M` by a single element of `S`. This is the uniform version of
-  Mathlib's `multiple_mem_span_of_mem_localization_span`.
-* `Submodule.span_inf_restrictScalars_of_isLocalization`: over a localization `F` of `R`, taking
-  `F`-spans of `R`-submodules commutes with intersecting with an `F`-submodule.
-* `Submodule.localized'_fg_iff`: the localization of a submodule `N` is finitely generated exactly
-  when it is the localization of a finitely generated submodule of `N`.
-* `Submodule.isLocalizedModule_subtype_of_span_eq_top`: when `F` is the localization of `R` at
-  `S`, the inclusion of an `R`-submodule spanning an `F`-module is a localization at `S`.
-* `Submodule.isBaseChange_subtype_of_span_eq_top`: the same inclusion exhibits the ambient
-  module as the scalar extension of the submodule to `F`.
+* {forward}`Submodule.isTorsion'_quotient_comap_sup_comap_iff`,
+  {forward}`Submodule.isTorsion_quotient_comap_sup_comap_iff`: for the preimages of two submodules
+  of the localized module, the quotient is torsion exactly when those two submodules span. Over a
+  domain this is the finite torsion of the quotient of a lattice by the sum of its intersections
+  with two complementary subspaces.
+* {forward}`LinearMap.localizedMap_injective_iff_subsingleton_localized_ker`: a localized linear map
+  is injective exactly when the localization of its kernel vanishes, the companion of Mathlib's
+  {name}`LinearMap.localizedMap_surjective_iff_subsingleton_localized_coker`.
+* {forward}`Submodule.FG.exists_smul_mem_of_le_span`: clearing denominators uniformly. When $`F` is
+  the localization of $`R` at $`S`, every finitely generated $`R`-submodule of the $`F`-span of an
+  $`R`-submodule $`M` is carried into $`M` by a single element of $`S`. This is the uniform version
+  of Mathlib's {name}`multiple_mem_span_of_mem_localization_span`.
+* {forward}`Submodule.span_inf_restrictScalars_of_isLocalization`: over a localization $`F` of $`R`,
+  taking $`F`-spans of $`R`-submodules commutes with intersecting with an $`F`-submodule.
+* {forward}`Submodule.localized'_fg_iff`: the localization of a submodule $`N` is finitely generated
+  exactly when it is the localization of a finitely generated submodule of $`N`.
+* {forward}`Submodule.isLocalizedModule_subtype_of_span_eq_top`: when $`F` is the localization of
+  $`R` at $`S`, the inclusion of an $`R`-submodule spanning an $`F`-module is a localization at
+  $`S`.
+* {forward}`Submodule.isBaseChange_subtype_of_span_eq_top`: the same inclusion exhibits the ambient
+  module as the scalar extension of the submodule to $`F`.
 -/
 
 public section
@@ -66,8 +70,9 @@ theorem LinearMap.ker_localizedMap_le_ker_localizedMap {R M M' N N' P P' : Type*
   simpa only [Submodule.IsLocalizedModule.localized₀FrameHom_apply] using
     OrderHomClass.monotone (Submodule.localized₀FrameHom T l) h
 
-/-- Let `A` be the localization of `R` at `S`, and `f : M → M'` a localization map at `S` into an
-`A`-module. Then `f x / s` lies in an `A`-submodule `L` of `M'` exactly when `f x` does. -/
+/-- Let {lean}`A` be the localization of {lean}`R` at {lean}`S`, and $`f : M \to M'` a localization
+map at {lean}`S` into an {lean}`A`-module. Then $`f(x) / s` lies in an {lean}`A`-submodule {lean}`L`
+of {lean}`M'` exactly when {lean}`f x` does. -/
 @[simp]
 theorem IsLocalizedModule.mk'_mem_iff {R : Type*} [CommSemiring R] {S : Submonoid R}
     {A : Type*} [CommSemiring A] [Algebra R A] [IsLocalization S A]
@@ -83,8 +88,9 @@ variable {A B : Type*} [CommSemiring A] [CommSemiring B] [Algebra A B] (S : Subm
   [Algebra B B'] [IsLocalization (Algebra.algebraMapSubmonoid B S) B'] [Algebra A' B']
   [Algebra A B'] [IsScalarTower A A' B'] [IsScalarTower A B B']
 
-/-- The localization of the image `(1 : Submodule A B)` of `A` in `B` is the image of `A'` in
-`B'`, where `A'` and `B'` are the localizations of `A` at `S` and of `B` at the image of `S`. -/
+/-- The localization of the image {lean}`(1 : Submodule A B)` of {lean}`A` in {lean}`B` is the image
+of {lean}`A'` in {lean}`B'`, where {lean}`A'` and {lean}`B'` are the localizations of {lean}`A` at
+{lean}`S` and of {lean}`B` at the image of {lean}`S`. -/
 @[simp]
 theorem localized'_one :
     (1 : Submodule A B).localized' A' S (IsScalarTower.toAlgHom A B B').toLinearMap =
@@ -104,9 +110,10 @@ variable {R F E : Type*} [CommSemiring R] [CommSemiring F] [AddCommMonoid E] [Al
   (S : Submonoid R) [IsLocalization S F] [Module F E] [Module R E] [IsScalarTower R F E]
   {M : Submodule R E}
 
-/-- **Clearing denominators uniformly.** If `F` is the localization of `R` at `S`, a finitely
-generated `R`-submodule `N` contained in the `F`-span of an `R`-submodule `M` is carried into `M` by
-multiplication by a single element of `S`. -/
+/-- *Clearing denominators uniformly.* If {lean}`F` is the localization of {lean}`R` at {lean}`S`, a
+finitely generated {lean}`R`-submodule {lean}`N` contained in the {lean}`F`-span of an
+{lean}`R`-submodule {lean}`M` is carried into {lean}`M` by multiplication by a single element of
+{lean}`S`. -/
 theorem FG.exists_smul_mem_of_le_span {N : Submodule R E} (hN : N.FG)
     (hle : (N : Set E) ⊆ span F (M : Set E)) : ∃ r ∈ S, ∀ v ∈ N, r • v ∈ M := by
   induction N, hN using fg_induction with
@@ -127,9 +134,10 @@ theorem FG.exists_smul_mem_of_le_span {N : Submodule R E} (hN : N.FG)
     exact add_mem (smul_mem _ r₂ (h₁ v₁ hv₁)) (smul_mem _ r₁ (h₂ v₂ hv₂))
 
 variable (M) in
-/-- **Spans and intersections with a submodule.** If `F` is the localization of `R` at `S`, the
-`F`-span of the intersection of an `R`-submodule `M` with an `F`-submodule `P` is the intersection
-of the `F`-span of `M` with `P`. -/
+/-- *Spans and intersections with a submodule.* If {lean}`F` is the localization of {lean}`R` at
+{lean}`S`, the {lean}`F`-span of the intersection of an {lean}`R`-submodule {lean}`M` with an
+{lean}`F`-submodule {lean}`P` is the intersection of the {lean}`F`-span of {lean}`M` with {lean}`P`.
+-/
 theorem span_inf_restrictScalars_of_isLocalization (S : Submonoid R) [IsLocalization S F]
     (P : Submodule F E) :
     span F ((M ⊓ P.restrictScalars R : Submodule R E) : Set E) = span F (M : Set E) ⊓ P := by
@@ -139,8 +147,9 @@ theorem span_inf_restrictScalars_of_isLocalization (S : Submonoid R) [IsLocaliza
   rw [h, localized'_inf, ← h, ← h, coe_restrictScalars, span_eq]
 
 variable (M) in
-/-- If `F` is the localization of `R` at `S`, the inclusion of an `R`-submodule spanning the
-ambient `F`-module, such as a full lattice, is a localization of `R`-modules at `S`. -/
+/-- If {lean}`F` is the localization of {lean}`R` at {lean}`S`, the inclusion of an
+{lean}`R`-submodule spanning the ambient {lean}`F`-module, such as a full lattice, is a localization
+of {lean}`R`-modules at {lean}`S`. -/
 theorem isLocalizedModule_subtype_of_span_eq_top (hM : span F (M : Set E) = ⊤) :
     IsLocalizedModule S M.subtype := by
   have := isLocalizedModule_id S E F
@@ -150,8 +159,8 @@ theorem isLocalizedModule_subtype_of_span_eq_top (hM : span F (M : Set E) = ⊤)
   exact h ▸ IsLocalizedModule.of_linearEquiv S _ e
 
 variable (M) in
-/-- Over a localization `F` of `R`, a spanning submodule exhibits the ambient module
-as its scalar extension to `F`. -/
+/-- Over a localization {lean}`F` of {lean}`R`, a spanning submodule exhibits the ambient module
+as its scalar extension to {lean}`F`. -/
 theorem isBaseChange_subtype_of_span_eq_top (S : Submonoid R) [IsLocalization S F]
     (hM : span F (M : Set E) = ⊤) :
     IsBaseChange F M.subtype :=
@@ -187,14 +196,15 @@ theorem Submodule.isTorsion'_quotient_sup_iff (P Q : Submodule R M) (S : Submono
   rw [(P ⊔ Q).isTorsion'_quotient_iff_localized'_eq_top (A := A) S f,
     (Submodule.localized'gi A S f).gc.l_sup]
 
-/-- **Gluing quotients of saturated submodules.** Let `f : M → N` be a localization at `S`. For
-`A`-submodules `P` and `Q` of `N`, the quotient of `M` by the sum of the preimages `f⁻¹(P)` and
-`f⁻¹(Q)` is `S`-torsion exactly when `P ⊔ Q = ⊤`.
+/-- *Gluing quotients of saturated submodules.* Let $`f : M \to N` be a localization at {lean}`S`.
+For {lean}`A`-submodules {lean}`P` and {lean}`Q` of {lean}`N`, the quotient of {lean}`M` by the sum
+of the preimages $`f^{-1}(P)` and $`f^{-1}(Q)` is {lean}`S`-torsion exactly when
+$`P \sqcup Q = \top`.
 
-When `M` is a lattice in `N`, these preimages are the saturated intersections `M ∩ P` and `M ∩ Q`,
-and the quotient measures the failure of `M` to split along a decomposition `N = P ⊕ Q`
-(Ribet, *Report on mod ℓ representations of Gal(Qbar/Q)*, §5). See
-`Submodule.isTorsion_quotient_comap_sup_comap_iff` for the nonzerodivisors of `R`. -/
+When {lean}`M` is a lattice in {lean}`N`, these preimages are the saturated intersections
+$`M \cap P` and $`M \cap Q`, and the quotient measures the failure of {lean}`M` to split along a
+decomposition $`N = P \oplus Q` (Ribet, _Report on mod ℓ representations of Gal(Qbar/Q)_, §5). See
+{forward}`Submodule.isTorsion_quotient_comap_sup_comap_iff` for the nonzerodivisors of {lean}`R`. -/
 theorem Submodule.isTorsion'_quotient_comap_sup_comap_iff (P Q : Submodule A N) (S : Submonoid R)
     [IsLocalization S A] (f : M →ₗ[R] N) [IsLocalizedModule S f] :
     Module.IsTorsion' (M ⧸ ((P.restrictScalars R).comap f ⊔ (Q.restrictScalars R).comap f)) S ↔
@@ -202,12 +212,13 @@ theorem Submodule.isTorsion'_quotient_comap_sup_comap_iff (P Q : Submodule A N) 
   rw [isTorsion'_quotient_sup_iff (A := A) _ _ S f, (localized'gi A S f).l_u_eq,
     (localized'gi A S f).l_u_eq]
 
-/-- **The gluing quotient of saturated submodules is torsion.** Let `f : M → N` be a localization at
-the nonzerodivisors of `R`, such as the inclusion of a finite free module over a domain into its
-extension to the fraction field. For `A`-submodules `P` and `Q` of `N`, the quotient of `M` by the
-sum of the preimages `f⁻¹(P)` and `f⁻¹(Q)` is a torsion `R`-module exactly when `P ⊔ Q = ⊤`, in
-particular when `P` and `Q` are complementary. By `Module.Finite.quotient` it is finitely
-generated when `M` is. -/
+/-- *The gluing quotient of saturated submodules is torsion.* Let $`f : M \to N` be a localization
+at the nonzerodivisors of {lean}`R`, such as the inclusion of a finite free module over a domain
+into its extension to the fraction field. For {lean}`A`-submodules {lean}`P` and {lean}`Q` of
+{lean}`N`, the quotient of {lean}`M` by the sum of the preimages $`f^{-1}(P)` and $`f^{-1}(Q)` is a
+torsion {lean}`R`-module exactly when $`P \sqcup Q = \top`, in particular when {lean}`P` and
+{lean}`Q` are complementary. By {name}`Module.Finite.quotient` it is finitely generated when
+{lean}`M` is. -/
 theorem Submodule.isTorsion_quotient_comap_sup_comap_iff (P Q : Submodule A N)
     [IsLocalization R⁰ A] (f : M →ₗ[R] N) [IsLocalizedModule R⁰ f] :
     Module.IsTorsion R (M ⧸ ((P.restrictScalars R).comap f ⊔ (Q.restrictScalars R).comap f)) ↔
@@ -217,7 +228,7 @@ theorem Submodule.isTorsion_quotient_comap_sup_comap_iff (P Q : Submodule A N)
 end QuotientTorsion
 
 /-- A localized linear map is injective iff the localization of its kernel vanishes. This is the
-kernel counterpart of `LinearMap.localizedMap_surjective_iff_subsingleton_localized_coker`. -/
+kernel counterpart of {name}`LinearMap.localizedMap_surjective_iff_subsingleton_localized_coker`. -/
 theorem LinearMap.localizedMap_injective_iff_subsingleton_localized_ker {R M N : Type*}
     [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] (S : Submonoid R)
     (φ : M →ₗ[R] N) :
@@ -304,10 +315,10 @@ variable {R M M' : Type*} [CommSemiring R]
   [AddCommMonoid M] [Module R M] [AddCommMonoid M'] [Module R M']
   (S : Type*) [CommSemiring S] [Algebra R S] [Module S M'] [IsScalarTower R S M']
 
-/-- The localization of a submodule `N` is finitely generated exactly when it is the localization
-of a finitely generated submodule of `N`. Together with `Submodule.map_mem_localized'_iff`, the
-forward direction finds a finitely generated `N₀ ≤ N` such that every element of `N` has a
-denominator multiple in `N₀`. -/
+/-- The localization of a submodule {lean}`N` is finitely generated exactly when it is the
+localization of a finitely generated submodule of {lean}`N`. Together with
+{name}`Submodule.map_mem_localized'_iff`, the forward direction finds a finitely generated
+$`N_0 \le N` such that every element of {lean}`N` has a denominator multiple in $`N_0`. -/
 theorem localized'_fg_iff (N : Submodule R M) (p : Submonoid R) [IsLocalization p S]
     (f : M →ₗ[R] M') [IsLocalizedModule p f] :
     (N.localized' S p f).FG ↔

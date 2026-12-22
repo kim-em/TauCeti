@@ -12,23 +12,26 @@ public import Mathlib.Algebra.Module.Defs
 public import Mathlib.Algebra.Ring.Hom.Defs
 import Mathlib.Algebra.Module.LinearMap.Defs
 import Mathlib.Algebra.Module.Torsion.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unique division from a homomorphism of a characteristic-zero division semiring
 
 Any module over a semiring receiving a ring homomorphism from a characteristic-zero division
-semiring has unique division (`HasUniqueDiv.of_ringHom`).
+semiring has unique division ({forward}`HasUniqueDiv.of_ringHom`).
 
 ## Main results
 
-* `HasUniqueDiv.of_ringHom`: a module over a semiring `R` with a ring homomorphism `k →+* R` from
-  a characteristic-zero division semiring `k` has unique division.
+* {forward}`HasUniqueDiv.of_ringHom`: a module over a semiring $`R` with a ring homomorphism
+  $`k \to_{+*} R` from a characteristic-zero division semiring $`k` has unique division.
 -/
 
 public section
 
-/-- If a characteristic-zero division semiring maps into a semiring `R` acting on an additive
-commutative monoid `M`, then `M` has unique division. -/
+/-- If a characteristic-zero division semiring maps into a semiring {lean}`R` acting on an additive
+commutative monoid {lean}`M`, then {lean}`M` has unique division. -/
 lemma HasUniqueDiv.of_ringHom {k R M : Type*} [DivisionSemiring k] [CharZero k] [Semiring R]
     [AddCommMonoid M] [Module R M] (ρ : k →+* R) : HasUniqueDiv M := by
   let := Module.compHom M ρ

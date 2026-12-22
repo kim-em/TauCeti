@@ -10,18 +10,21 @@ public import TauCeti.MeasureTheory.Measure.Haar.Prod.Splitting
 import TauCeti.Algebra.Module.ZLattice.Basic
 import TauCeti.LinearAlgebra.Determinant.Basic
 import TauCeti.LinearAlgebra.Matrix.ToLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covolumes and the determinant of a splitting
 
 Concatenate bases of two complementary subspaces by transporting their product basis
 along addition. The covolume of the resulting lattice is the product of the two covolumes
-times the splitting coefficient (`ZLattice.covolume_span_prodEquivOfIsCompl`). This applies
+times the splitting coefficient ({forward}`ZLattice.covolume_span_prodEquivOfIsCompl`). This applies
 in particular to coroot bases in Arthur's splitting formula.
 
 In arbitrary bases the coefficient is the absolute determinant of the matrix of addition,
 multiplied by the ambient basis covolume and divided by the two source basis covolumes
-(`Submodule.addHaarSplittingCoeff_eq_abs_det_mul_div`). This calculation also works for
+({forward}`Submodule.addHaarSplittingCoeff_eq_abs_det_mul_div`). This calculation also works for
 singular square matrices, with no direct sum hypothesis.
 -/
 

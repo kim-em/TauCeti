@@ -8,22 +8,24 @@ module
 public import Mathlib.LinearAlgebra.Quotient.Basic
 public import Mathlib.LinearAlgebra.BilinearMap
 
+set_option doc.verso true
+
 /-!
 # Hom cocycles modulo coboundaries
 
-For an arrow `f : P₁ → P₀`, Hom cocycles with coefficients in `N` are the maps
-`P₁ → N` vanishing on `ker f`. Coboundaries are the maps obtained by precomposition
-with `f`. Postcomposition induces a covariant map on their quotient.
-The quotient map, induction principle and universal property are those of `Submodule`.
+For an arrow $`f : P_1 \to P_0`, Hom cocycles with coefficients in $`N` are the maps
+$`P_1 \to N` vanishing on $`\ker f`. Coboundaries are the maps obtained by precomposition
+with $`f`. Postcomposition induces a covariant map on their quotient.
+The quotient map, induction principle and universal property are those of {name}`Submodule`.
 
 For a projective presentation, the cocycle condition distinguishes the quotient
-computing `Ext¹` from the full Hom cokernel. Its scalar dual is the coefficient
+computing $`\operatorname{Ext}^1` from the full Hom cokernel. Its scalar dual is the coefficient
 side of the Auslander–Reiten pairing. The construction itself needs neither
 projectivity nor an exactness or finiteness hypothesis.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Section IV.2.
 -/
 
@@ -37,7 +39,7 @@ variable {k A P₀ P₁ N N' N'' : Type*} [CommRing k] [Ring A] [Algebra k A]
   [AddCommGroup N'] [Module A N'] [Module k N'] [IsScalarTower k A N']
   [AddCommGroup N''] [Module A N''] [Module k N''] [IsScalarTower k A N'']
 
-/-- Maps vanishing on the kernel of `f`, modulo maps extending across `f`. -/
+/-- Maps vanishing on the kernel of {lean}`f`, modulo maps extending across {lean}`f`. -/
 abbrev HomCocycleQuotient (f : P₁ →ₗ[A] P₀) (N : Type*)
     [AddCommGroup N] [Module A N] [Module k N] [IsScalarTower k A N] :=
   ker ((ker f).subtype.lcomp k N) ⧸

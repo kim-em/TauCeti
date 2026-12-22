@@ -10,55 +10,64 @@ public import Mathlib.Algebra.Star.BigOperators
 public import Mathlib.Algebra.Star.Module
 public import Mathlib.Algebra.Star.Unitary
 public import TauCeti.Algebra.MonoidAlgebra.Twisted.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adjoint on a twisted group algebra
 
-Let `G` be a group, `k` a commutative semiring with an involution `star`, and `α` a factor set on
-`G` with `star (α g h) = α h⁻¹ g⁻¹`, a **star factor set** (`TauCeti.IsStarFactorSet`). Then the
-twisted group algebra `k_α[G]` carries the conjugate-linear *adjoint*
-`(Σ z_g e g)⋆ = Σ star (z_g) e g⁻¹`. It reverses products because conjugating the multiplication
-table `e g * e h = α g h • e (g * h)` gives `e h⁻¹ * e g⁻¹ = α h⁻¹ g⁻¹ • e (h⁻¹ * g⁻¹)`. So
-`k_α[G]` is a star algebra in which `e g⋆ = e g⁻¹`.
+Let $`G` be a group, $`k` a commutative semiring with an involution {name}`star`, and $`\alpha` a
+factor set on $`G` with $`\operatorname{star}(\alpha(g, h)) = \alpha(h^{-1}, g^{-1})`, a *star
+factor set* ({forward}`TauCeti.IsStarFactorSet`). Then the twisted group algebra $`k_{\alpha}[G]`
+carries the conjugate-linear _adjoint_
+$`\left(\sum_g z_g e(g)\right)^{\star} = \sum_g \operatorname{star}(z_g) e(g^{-1})`. It reverses
+products because conjugating the multiplication table
+$`e(g) \cdot e(h) = \alpha(g, h) \cdot e(g \cdot h)` gives
+$`e(h^{-1}) \cdot e(g^{-1}) = \alpha(h^{-1}, g^{-1}) \cdot e(h^{-1} \cdot g^{-1})`. So
+$`k_{\alpha}[G]` is a star algebra in which $`e(g)^{\star} = e(g^{-1})`.
 
-If moreover `α g⁻¹ g = 1` for every `g`, the basis elements are unitary and the coefficient at the
-identity satisfies the **Parseval identity** `(x⋆ x)_1 = Σ_g star (x_g) x_g`. Over a star-ordered
-ring without zero divisors, for instance `ℂ`, the coefficient at the identity is therefore a
-faithful positive functional; over `ℂ` it is packaged as one in
-`TauCeti.Algebra.MonoidAlgebra.Twisted.Positive`.
+If moreover $`\alpha g^{-1} g = 1` for every $`g`, the basis elements are unitary and the
+coefficient at the identity satisfies the *Parseval identity*
+$`(x^{\star} x)_1 = \sum_g \operatorname{star}(x_g) x_g`. Over a star-ordered ring without zero
+divisors, for instance $`\mathbb{C}`, the coefficient at the identity is therefore a faithful
+positive functional; over $`\mathbb{C}` it is packaged as one in
+{module -checked}`TauCeti.Algebra.MonoidAlgebra.Twisted.Positive`.
 
 ## Main definitions
 
-* `TauCeti.IsStarFactorSet`: a factor set compatible with the involution on the scalars.
-* `TauCeti.TwistedMonoidAlgebra.instStarRing` and `TauCeti.TwistedMonoidAlgebra.instStarModule`:
-  the conjugate-linear adjoint on `k_α[G]`.
+* {forward}`TauCeti.IsStarFactorSet`: a factor set compatible with the involution on the scalars.
+* {forward}`TauCeti.TwistedMonoidAlgebra.instStarRing` and
+  {forward}`TauCeti.TwistedMonoidAlgebra.instStarModule`: the conjugate-linear adjoint on
+  $`k_{\alpha}[G]`.
 
 ## Main results
 
-* `TauCeti.TwistedMonoidAlgebra.star_of` and `TauCeti.TwistedMonoidAlgebra.repr_star`: the adjoint
-  on the basis and on coefficients.
-* `TauCeti.TwistedMonoidAlgebra.map_star_of_map_of_inv`: a linear map out of `k_α[G]` commutes
-  with the adjoints once it does so on the basis.
-* `TauCeti.TwistedMonoidAlgebra.of_mem_unitary`: the basis elements are unitary.
-* `TauCeti.TwistedMonoidAlgebra.map_star_iff`: when the basis elements are unitary, an algebra
-  map into a star algebra preserves the adjoint exactly when it sends them to unitaries.
-* `TauCeti.TwistedMonoidAlgebra.repr_star_mul_self_apply_one` and
-  `TauCeti.TwistedMonoidAlgebra.repr_star_mul_self_apply_one_eq_zero_iff`: the Parseval identity
-  and faithfulness of the coefficient at the identity.
+* {forward}`TauCeti.TwistedMonoidAlgebra.star_of` and
+  {forward}`TauCeti.TwistedMonoidAlgebra.repr_star`: the adjoint on the basis and on coefficients.
+* {forward}`TauCeti.TwistedMonoidAlgebra.map_star_of_map_of_inv`: a linear map out of
+  $`k_{\alpha}[G]` commutes with the adjoints once it does so on the basis.
+* {forward}`TauCeti.TwistedMonoidAlgebra.of_mem_unitary`: the basis elements are unitary.
+* {forward}`TauCeti.TwistedMonoidAlgebra.map_star_iff`: when the basis elements are unitary, an
+  algebra map into a star algebra preserves the adjoint exactly when it sends them to unitaries.
+* {forward}`TauCeti.TwistedMonoidAlgebra.repr_star_mul_self_apply_one` and
+  {forward}`TauCeti.TwistedMonoidAlgebra.repr_star_mul_self_apply_one_eq_zero_iff`: the Parseval
+  identity and faithfulness of the coefficient at the identity.
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups* (1985).
+* G. Karpilovsky, _Projective Representations of Finite Groups_ (1985).
 -/
 
 public section
 
 namespace TauCeti
 
-/-- A factor set `α` on a group with values in a star ring is a **star factor set** if
-conjugating it reverses and inverts its arguments: `star (α g h) = α h⁻¹ g⁻¹`. This is what makes
-`e g ↦ e g⁻¹` extend to a conjugate-linear anti-multiplicative involution of the twisted group
-algebra. -/
+/-- A factor set {lean}`α` on a group with values in a star ring is a *star factor set* if
+conjugating it reverses and inverts its arguments:
+$`\operatorname{star}(\alpha(g, h)) = \alpha(h^{-1}, g^{-1})`. This is what makes
+$`e g \mapsto e g^{-1}` extend to a conjugate-linear anti-multiplicative involution of the twisted
+group algebra. -/
 class IsStarFactorSet {k G : Type*} [CommSemiring k] [StarRing k] [Group G] (α : G → G → kˣ) :
     Prop where
   /-- Conjugating the factor set reverses and inverts its arguments. -/
@@ -73,7 +82,8 @@ variable {k G : Type*} [CommSemiring k] [StarRing k] [Group G] {α : G → G →
 section Adjoint
 
 variable (k G α) in
-/-- The conjugate-linear map `Σ z_g e g ↦ Σ star (z_g) e g⁻¹` underlying the adjoint. -/
+/-- The conjugate-linear map $`\sum_g z_g e(g) \mapsto \sum_g \operatorname{star}(z_g) e(g^{-1})`
+underlying the adjoint. -/
 private noncomputable def starₗ : twistedMonoidAlgebra k G α →ₗ⋆[k] twistedMonoidAlgebra k G α where
   toFun x := ((basis k G α).repr x).sum fun g c ↦ star c • of g⁻¹
   map_add' x y := by
@@ -108,8 +118,9 @@ private theorem starₗ_mul (x y : twistedMonoidAlgebra k G α) :
       simpa [starₗ_of] using LinearMap.congr_fun (hof g) y
   simpa using LinearMap.congr_fun key x
 
-/-- The **adjoint** on a twisted group algebra of a star factor set: the conjugate-linear,
-product-reversing involution `(Σ z_g e g)⋆ = Σ star (z_g) e g⁻¹`. -/
+/-- The *adjoint* on a twisted group algebra of a star factor set: the conjugate-linear,
+product-reversing involution
+$`\left(\sum_g z_g e(g)\right)^{\star} = \sum_g \operatorname{star}(z_g) e(g^{-1})`. -/
 @[no_expose]
 noncomputable instance instStarRing : StarRing (twistedMonoidAlgebra k G α) where
   star := starₗ k G α
@@ -117,10 +128,11 @@ noncomputable instance instStarRing : StarRing (twistedMonoidAlgebra k G α) whe
   star_mul := starₗ_mul
   star_add := map_add (starₗ k G α)
 
-/-- A shortcut to the `Star` of `instStarRing`. Instance search tries it before the `StarMemClass`
-star of the ambient `Module.End k (G →₀ k)`, whose search through the inner-product adjoint
-instances can exhaust the instance-synthesis budget, for instance at `CubicTorus (m - 1)` in
-`TauCeti.Algebra.TemperleyLieb.CubicTorus.Quotient`. -/
+/-- A shortcut to the {name}`Star` of {name}`instStarRing`. Instance search tries it before the
+{name}`StarMemClass` star of the ambient {lean}`Module.End k (G →₀ k)`, whose search through the
+inner-product adjoint instances can exhaust the instance-synthesis budget, for instance at
+$`\operatorname{CubicTorus}(m - 1)` in
+{module -checked}`TauCeti.Algebra.TemperleyLieb.CubicTorus.Quotient`. -/
 noncomputable instance instStar : Star (twistedMonoidAlgebra k G α) :=
   inferInstance
 
@@ -132,7 +144,7 @@ instance instStarModule : StarModule k (twistedMonoidAlgebra k G α) where
   star_smul c x := by
     simpa only [star_eq_starₗ, starRingEnd_apply] using map_smulₛₗ (starₗ k G α) c x
 
-/-- The adjoint on the basis: `e g⋆ = e g⁻¹`. -/
+/-- The adjoint on the basis: $`e(g)^{\star} = e(g^{-1})`. -/
 @[simp]
 theorem star_of (g : G) : star (of g : twistedMonoidAlgebra k G α) = of g⁻¹ :=
   starₗ_of g
@@ -148,8 +160,8 @@ theorem map_star_of_map_of_inv {A : Type*} [AddCommMonoid A] [Module k A] [StarA
     (basis k G α).ext fun g ↦ by simp [hf]
   simpa using LinearMap.congr_fun key x
 
-/-- The coefficients of the adjoint: the coefficient of `x⋆` at `g` is the conjugate of the
-coefficient of `x` at `g⁻¹`. -/
+/-- The coefficients of the adjoint: the coefficient of $`x^{\star}` at {lean}`g` is the conjugate
+of the coefficient of {lean}`x` at $`g^{-1}`. -/
 @[simp]
 theorem repr_star (x : twistedMonoidAlgebra k G α) (g : G) :
     (basis k G α).repr (star x) g = star ((basis k G α).repr x g⁻¹) := by
@@ -162,16 +174,16 @@ theorem repr_star (x : twistedMonoidAlgebra k G α) (g : G) :
       simp [Finsupp.single_apply, inv_eq_iff_eq_inv]
   simpa using LinearMap.congr_fun key x
 
-/-- A basis element `e g` is unitary when `α g⁻¹ g = 1`. -/
+/-- A basis element $`e(g)` is unitary when {lean}`α g⁻¹ g = 1`. -/
 theorem of_mem_unitary {g : G} (hg : (α g⁻¹ g : k) = 1) :
     (of g : twistedMonoidAlgebra k G α) ∈ unitary (twistedMonoidAlgebra k G α) := by
   have hg' : (α g g⁻¹ : k) = 1 := by rw [IsFactorSet.apply_inv_eq_inv_apply α g, hg]
   rw [Unitary.mem_iff, star_of]
   constructor <;> simp [hg, hg']
 
-/-- **The universal property as a star algebra**: when `α g⁻¹ g = 1` for every `g`, an algebra
-map from a twisted group algebra into a star algebra preserves the adjoint exactly when it sends
-every basis element to a unitary. -/
+/-- *The universal property as a star algebra*: when $`\alpha g^{-1} g = 1` for every $`g`, an
+algebra map from a twisted group algebra into a star algebra preserves the adjoint exactly when it
+sends every basis element to a unitary. -/
 theorem map_star_iff {A : Type*} [Semiring A] [StarRing A] [Algebra k A] [StarModule k A]
     (hα : ∀ g, (α g⁻¹ g : k) = 1) {φ : twistedMonoidAlgebra k G α →ₐ[k] A} :
     (∀ x, φ (star x) = star (φ x)) ↔ ∀ g, φ (of g) ∈ unitary A := by
@@ -197,8 +209,9 @@ section CoeffOne
 
 variable [IsStarFactorSet α]
 
-/-- **The Parseval identity**: when `α g⁻¹ g = 1` for every `g`, the coefficient of `x⋆ x` at the
-identity is the sum of the products `star (x_g) x_g` of the coefficients of `x`. -/
+/-- *The Parseval identity*: when $`\alpha g^{-1} g = 1` for every $`g`, the coefficient of
+$`x^{\star} x` at the identity is the sum of the products $`\operatorname{star}(x_g, x_g)` of the
+coefficients of {lean}`x`. -/
 theorem repr_star_mul_self_apply_one (hα : ∀ g, (α g⁻¹ g : k) = 1)
     (x : twistedMonoidAlgebra k G α) :
     (basis k G α).repr (star x * x) 1 =
@@ -211,15 +224,15 @@ theorem repr_star_mul_self_apply_one (hα : ∀ g, (α g⁻¹ g : k) = 1)
     eq_comm (a := (1 : G)), inv_mul_eq_one, smul_eq_mul, mul_ite, mul_one, mul_zero]
   exact Finset.sum_congr rfl fun g hg ↦ by simp [hg, hα]
 
-/-- Over a star-ordered ring, the coefficient of `x⋆ x` at the identity is nonnegative. -/
+/-- Over a star-ordered ring, the coefficient of $`x^{\star} x` at the identity is nonnegative. -/
 theorem repr_star_mul_self_apply_one_nonneg [PartialOrder k] [StarOrderedRing k]
     (hα : ∀ g, (α g⁻¹ g : k) = 1) (x : twistedMonoidAlgebra k G α) :
     0 ≤ (basis k G α).repr (star x * x) 1 := by
   rw [repr_star_mul_self_apply_one hα]
   exact Finset.sum_nonneg fun g _ ↦ star_mul_self_nonneg _
 
-/-- **The coefficient at the identity is faithful**: over a star-ordered ring without zero
-divisors, the coefficient of `x⋆ x` at the identity vanishes only for `x = 0`. -/
+/-- *The coefficient at the identity is faithful*: over a star-ordered ring without zero
+divisors, the coefficient of $`x^{\star} x` at the identity vanishes only for $`x = 0`. -/
 theorem repr_star_mul_self_apply_one_eq_zero_iff [PartialOrder k] [StarOrderedRing k]
     [NoZeroDivisors k] (hα : ∀ g, (α g⁻¹ g : k) = 1) (x : twistedMonoidAlgebra k G α) :
     (basis k G α).repr (star x * x) 1 = 0 ↔ x = 0 := by

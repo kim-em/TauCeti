@@ -9,23 +9,27 @@ public import Mathlib.Algebra.Module.Projective
 public import Mathlib.RingTheory.Finiteness.Basic
 public import TauCeti.Algebra.Module.Injective.Envelope.Basic
 public import TauCeti.LinearAlgebra.Finsupp.Supported
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective injective envelopes of finitely generated modules
 
-If an injective envelope `f : M → Q` of a finitely generated module is projective, then `Q` is
-finitely generated (`TauCeti.IsInjectiveEnvelope.finite_of_projective`), over any ring. Indeed `Q`
-is a direct summand of a free module, through a section `s : Q → R^(Q)` of the linear combination
-map; the image of `M` lies in finitely many coordinates `T`, so the projection `Q → R^T` is
-injective on `M`, hence injective on `Q` by essentiality, and it splits because `Q` is injective.
+If an injective envelope $`f : M \to Q` of a finitely generated module is projective, then $`Q` is
+finitely generated ({forward}`TauCeti.IsInjectiveEnvelope.finite_of_projective`), over any ring.
+Indeed $`Q` is a direct summand of a free module, through a section $`s : Q \to R^Q` of the linear
+combination map; the image of $`M` lies in finitely many coordinates $`T`, so the projection
+$`Q \to R^T` is injective on $`M`, hence injective on $`Q` by essentiality, and it splits because
+$`Q` is injective.
 
 This is what makes a projective-injective coresolution of a finitely generated module by injective
 envelopes consist of finitely generated modules.
 
 ## Main results
 
-* `TauCeti.IsInjectiveEnvelope.finite_of_projective`: a projective injective envelope of a finitely
-  generated module is finitely generated.
+* {forward}`TauCeti.IsInjectiveEnvelope.finite_of_projective`: a projective injective envelope of a
+  finitely generated module is finitely generated.
 -/
 
 public section
@@ -37,7 +41,7 @@ namespace TauCeti
 variable {R : Type*} [Ring R] {M : Type*} {Q : Type w} [AddCommGroup M] [Module R M]
   [AddCommGroup Q] [Module R Q]
 
-/-- **A projective injective envelope of a finitely generated module is finitely generated.** -/
+/-- *A projective injective envelope of a finitely generated module is finitely generated.* -/
 theorem IsInjectiveEnvelope.finite_of_projective [Small.{w} R] [Module.Finite R M]
     [Module.Projective R Q] {f : M →ₗ[R] Q} (hf : IsInjectiveEnvelope f) : Module.Finite R Q := by
   have := hf.moduleInjective

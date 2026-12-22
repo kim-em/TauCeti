@@ -23,8 +23,8 @@ $`\operatorname{Hom}_A(P_1, A) / \operatorname{range}(\operatorname{Hom}_A(P_0, 
 is the *Auslander--Reiten transpose* of the presentation. It is naturally a left module over the
 opposite ring $`A^{mop}`: an element $`\operatorname{op} a` acts on a functional by multiplication
 by $`a` on the right. Mathlib already supplies this opposite-ring module structure on
-`Module.Dual A P` and the precomposition map as $`\operatorname{lcomp}(p, A^{mop}, A)`; this file forms its cokernel
-rather than rebuilding either.
+the dual $`\operatorname{Hom}_A(P, A)` ({name}`Module.Dual`) and the precomposition map as
+$`\operatorname{lcomp}(p, A^{mop}, A)`; this file forms its cokernel rather than rebuilding either.
 
 The transpose is independent, up to linear equivalence, of the chosen minimal projective
 presentation. More precisely, an isomorphism of presentation diagrams induces an equivalence of the

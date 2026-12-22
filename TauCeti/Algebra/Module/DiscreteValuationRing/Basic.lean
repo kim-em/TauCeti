@@ -27,8 +27,8 @@ torsion part.
 ## Main result
 
 * {forward}`TauCeti.Module.equiv_pi_prod_pi_quotient_span_pow`: a finitely generated module over a
-  discrete valuation ring with uniformizer $`\varpi` is `R ^ n × ∏ i, R ⧸ (ϖ ^ e i)` with all
-  $`e i \ge 1`.
+  discrete valuation ring with uniformizer $`\varpi` is $`R^n \times \prod_i R / (\varpi^{e(i)})`
+  with all $`e i \ge 1`.
 * {forward}`TauCeti.Module.isTorsionFree_iff_isSMulRegular_of_irreducible`: torsion-freeness is
   detected by multiplication by the uniformizer.
 -/
@@ -41,7 +41,8 @@ universe u v
 
 /-- *Structure theorem for finitely generated modules over a discrete valuation ring.* A finitely
 generated module over a discrete valuation ring {lean}`R` with uniformizer {lean}`ϖ` is isomorphic
-to `R ^ n × ∏ i : Fin m, R ⧸ (ϖ ^ e i)` with every exponent `e i` positive. -/
+to $`R^n \times \prod_{i : \operatorname{Fin}(m)} R / (\varpi^{e(i)})` with every exponent $`e(i)`
+positive. -/
 theorem Module.equiv_pi_prod_pi_quotient_span_pow (R : Type u) (M : Type v) [CommRing R]
     [IsDomain R] [IsDiscreteValuationRing R] [AddCommGroup M] [Module R M] [Module.Finite R M]
     {ϖ : R} (hϖ : Irreducible ϖ) :

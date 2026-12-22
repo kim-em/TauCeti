@@ -8,61 +8,71 @@ module
 public import TauCeti.Algebra.Module.ZLattice.OrthSum
 public import TauCeti.Algebra.Module.ZLattice.RationalModel
 public import TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rational model of an orthogonal direct sum
 
-For integral full lattices `L ⊆ E` and `M ⊆ F` in finite-dimensional real inner product spaces,
-the orthogonal direct sum `L ⊕ M ⊆ WithLp 2 (E × F)` (`ZLattice.orthSum`) is again an integral
-full lattice, so it has a rational model `ZLattice.ratModel` in `ℚ ⊗[ℤ] (L ⊕ M)`. This file
-identifies that rational model with the orthogonal sum
-`TauCeti.IntegralLattice.orthogonalSum` of the rational models of `L` and `M`.
+For integral full lattices $`L \subseteq E` and $`M \subseteq F` in finite-dimensional real inner
+product spaces, the orthogonal direct sum
+$`L \oplus M \subseteq \operatorname{WithLp}(2, E \times F)` ({name}`ZLattice.orthSum`) is again an
+integral full lattice, so it has a rational model {name}`ZLattice.ratModel` in
+$`\mathbb{Q} \otimes_{\mathbb{Z}} (L \oplus M)`. This file identifies that rational model with the
+orthogonal sum {name}`TauCeti.IntegralLattice.orthogonalSum` of the rational models of $`L` and
+$`M`.
 
-The identification is the scalar extension `ℚ ⊗[ℤ] (L ⊕ M) ≃ (ℚ ⊗[ℤ] L) × (ℚ ⊗[ℤ] M)` of the
-splitting `L ⊕ M ≃ L × M` (`ZLattice.ratModelOrthSumEquiv`). Read through the maps
-`ZLattice.ratModelMap` into the real spaces, it takes the two components of a vector of
-`WithLp 2 (E × F)`, so it maps the carrier of the rational model of `L ⊕ M` onto the product of
-the two carriers and carries the rational form to the block-diagonal one, since
-`⟪(x, y), (x', y')⟫ = ⟪x, x'⟫ + ⟪y, y'⟫`. It is therefore an isometry of integral lattices
-(`ZLattice.ratModelOrthSumIsometry`).
+The identification is the scalar extension
+$`\mathbb{Q} \otimes_{\mathbb{Z}} (L \oplus M) \simeq (\mathbb{Q} \otimes_{\mathbb{Z}} L) \times (\mathbb{Q} \otimes_{\mathbb{Z}} M)`
+of the splitting $`L \oplus M \simeq L \times M` ({forward}`ZLattice.ratModelOrthSumEquiv`). Read
+through the maps {name}`ZLattice.ratModelMap` into the real spaces, it takes the two components of a
+vector of {forward_lean}`WithLp 2 (E × F)`, so it maps the carrier of the rational model of
+$`L \oplus M` onto the product of the two carriers and carries the rational form to the
+block-diagonal one, since
+$`\langle (x, y), (x', y') \rangle = \langle x, x' \rangle + \langle y, y' \rangle`. It is therefore
+an isometry of integral lattices ({forward}`ZLattice.ratModelOrthSumIsometry`).
 
 On discriminant groups this isometry turns the real-model splitting
-`A_{L ⊕ M} ≃ A_L × A_M` (`ZLattice.discriminantGroupOrthSumEquiv`) into the rational-model
-splitting `TauCeti.IntegralLattice.discriminantGroupOrthogonalSumEquiv`, through the comparison
-`ZLattice.ratModelDiscriminantGroupEquiv` of the discriminant groups of the two models
-(`ZLattice.discriminantGroupOrthogonalSumEquiv_ratModelOrthSumIsometry`). For even `L` and `M`,
-the rational model of `L ⊕ M` therefore has discriminant quadratic module isometric to the
-orthogonal product of those of the rational models of `L` and `M`, by an isometry that acts on the
-classes of `L^∨ ⊕ M^∨` as the real-model splitting does
-(`ZLattice.ratModelOrthSumDiscriminantQuadraticIsometry`). This is the form in which the
-product formulas for discriminant forms of orthogonal sums of rational lattices apply to
-lattices in Euclidean space.
+$`A_{L \oplus M} \simeq A_L \times A_M` ({name}`ZLattice.discriminantGroupOrthSumEquiv`) into the
+rational-model splitting {name}`TauCeti.IntegralLattice.discriminantGroupOrthogonalSumEquiv`,
+through the comparison {name}`ZLattice.ratModelDiscriminantGroupEquiv` of the discriminant groups of
+the two models ({forward}`ZLattice.discriminantGroupOrthogonalSumEquiv_ratModelOrthSumIsometry`).
+For even $`L` and $`M`, the rational model of $`L \oplus M` therefore has discriminant quadratic
+module isometric to the orthogonal product of those of the rational models of $`L` and $`M`, by an
+isometry that acts on the classes of $`L^\vee \oplus M^\vee` as the real-model splitting does
+({forward}`ZLattice.ratModelOrthSumDiscriminantQuadraticIsometry`). This is the form in which the
+product formulas for discriminant forms of orthogonal sums of rational lattices apply to lattices in
+Euclidean space.
 
 ## Main definitions
 
-* `ZLattice.ratModelOrthSumEquiv L M`: the `ℚ`-linear splitting
-  `ℚ ⊗[ℤ] (L ⊕ M) ≃ (ℚ ⊗[ℤ] L) × (ℚ ⊗[ℤ] M)`.
-* `ZLattice.ratModelOrthSumIsometry hL hM`: the isometry from the rational model of `L ⊕ M` to
-  the orthogonal sum of the rational models of `L` and `M`.
-* `ZLattice.ratModelOrthSumDiscriminantQuadraticIsometry hL hM`: for even `L` and `M`,
-  the induced isometry of discriminant quadratic modules.
+* {forward}`ZLattice.ratModelOrthSumEquiv` applied to $`L` and $`M`: the $`\mathbb{Q}`-linear
+  splitting
+  $`\mathbb{Q} \otimes_{\mathbb{Z}} (L \oplus M) \simeq (\mathbb{Q} \otimes_{\mathbb{Z}} L) \times (\mathbb{Q} \otimes_{\mathbb{Z}} M)`.
+* {forward}`ZLattice.ratModelOrthSumIsometry` applied to proofs that $`L` and $`M` are integral:
+  the isometry from the rational model of $`L \oplus M` to the orthogonal sum of the rational models
+  of $`L` and $`M`.
+* {forward}`ZLattice.ratModelOrthSumDiscriminantQuadraticIsometry` applied to proofs that $`L` and
+  $`M` are even: the induced isometry of discriminant quadratic modules.
 
 ## Main results
 
-* `ZLattice.ratModelMap_ratModelOrthSumEquiv_fst`, `ZLattice.ratModelMap_ratModelOrthSumEquiv_snd`:
-  read in the real spaces, the splitting takes the two components.
-* `ZLattice.ratModelMap_ratModelOrthSumEquiv_symm`: read in `WithLp 2 (E × F)`, its inverse pairs
-  the two components.
-* `ZLattice.discriminantGroupOrthogonalSumEquiv_ratModelOrthSumIsometry`: the comparison of the
-  two models intertwines the real-model and rational-model splittings of the discriminant group of
-  an orthogonal sum.
-* `ZLattice.ratModelOrthSumDiscriminantQuadraticIsometry_ratModelDiscriminantGroupEquiv`: the
-  discriminant quadratic isometry acts on classes as the real-model splitting.
+* {forward}`ZLattice.ratModelMap_ratModelOrthSumEquiv_fst`,
+  {forward}`ZLattice.ratModelMap_ratModelOrthSumEquiv_snd`: read in the real spaces, the splitting
+  takes the two components.
+* {forward}`ZLattice.ratModelMap_ratModelOrthSumEquiv_symm`: read in
+  {forward_lean}`WithLp 2 (E × F)`, its inverse pairs the two components.
+* {forward}`ZLattice.discriminantGroupOrthogonalSumEquiv_ratModelOrthSumIsometry`: the comparison of
+  the two models intertwines the real-model and rational-model splittings of the discriminant group
+  of an orthogonal sum.
+* {forward}`ZLattice.ratModelOrthSumDiscriminantQuadraticIsometry_ratModelDiscriminantGroupEquiv`:
+  the discriminant quadratic isometry acts on classes as the real-model splitting.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.1.
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.1.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 -/
 
 public section
@@ -78,9 +88,11 @@ section Splitting
 
 variable {E F : Type*} [AddCommGroup E] [AddCommGroup F]
 
-/-- The splitting `ℚ ⊗[ℤ] (L ⊕ M) ≃ (ℚ ⊗[ℤ] L) × (ℚ ⊗[ℤ] M)` of the scalar extension of an
-orthogonal direct sum: the scalar extension of `ZLattice.orthSumEquivProd`, followed by the
-distributivity of `ℚ ⊗[ℤ] -` over products. -/
+/-- The splitting
+$`\mathbb{Q} \otimes_{\mathbb{Z}} (L \oplus M) \simeq (\mathbb{Q} \otimes_{\mathbb{Z}} L) \times (\mathbb{Q} \otimes_{\mathbb{Z}} M)`
+of the scalar extension of an orthogonal direct sum: the scalar extension of
+{name}`ZLattice.orthSumEquivProd`, followed by the distributivity of
+$`\mathbb{Q} \otimes_{\mathbb{Z}} -` over products. -/
 noncomputable def ratModelOrthSumEquiv (L : Submodule ℤ E) (M : Submodule ℤ F) :
     ℚ ⊗[ℤ] orthSum L M ≃ₗ[ℚ] (ℚ ⊗[ℤ] L) × (ℚ ⊗[ℤ] M) :=
   ((orthSumEquivProd L M).baseChange ℤ ℚ _ _).trans (prodRight ℤ ℚ ℚ L M)
@@ -98,8 +110,8 @@ end Splitting
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- Read in `E`, the first component of the splitting is the first component in
-`WithLp 2 (E × F)`. -/
+/-- Read in {lean}`E`, the first component of the splitting is the first component in
+{lean}`WithLp 2 (E × F)`. -/
 @[simp]
 theorem ratModelMap_ratModelOrthSumEquiv_fst (L : Submodule ℤ E) (M : Submodule ℤ F)
     (x : ℚ ⊗[ℤ] orthSum L M) :
@@ -108,8 +120,8 @@ theorem ratModelMap_ratModelOrthSumEquiv_fst (L : Submodule ℤ E) (M : Submodul
   | tmul q v => simp
   | add x y hx hy => simp only [map_add, Prod.fst_add, hx, hy, add_fst]
 
-/-- Read in `F`, the second component of the splitting is the second component in
-`WithLp 2 (E × F)`. -/
+/-- Read in {lean}`F`, the second component of the splitting is the second component in
+{lean}`WithLp 2 (E × F)`. -/
 @[simp]
 theorem ratModelMap_ratModelOrthSumEquiv_snd (L : Submodule ℤ E) (M : Submodule ℤ F)
     (x : ℚ ⊗[ℤ] orthSum L M) :
@@ -118,8 +130,8 @@ theorem ratModelMap_ratModelOrthSumEquiv_snd (L : Submodule ℤ E) (M : Submodul
   | tmul q v => simp
   | add x y hx hy => simp only [map_add, Prod.snd_add, hx, hy, add_snd]
 
-/-- Read in `WithLp 2 (E × F)`, the inverse of the splitting pairs the two components read in `E`
-and `F`. -/
+/-- Read in {lean}`WithLp 2 (E × F)`, the inverse of the splitting pairs the two components read in
+{lean}`E` and {lean}`F`. -/
 @[simp]
 theorem ratModelMap_ratModelOrthSumEquiv_symm (L : Submodule ℤ E) (M : Submodule ℤ F)
     (p : (ℚ ⊗[ℤ] L) × (ℚ ⊗[ℤ] M)) :
@@ -135,7 +147,7 @@ variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
   {L : Submodule ℤ E} {M : Submodule ℤ F} [DiscreteTopology L] [IsZLattice ℝ L]
   [DiscreteTopology M] [IsZLattice ℝ M]
 
-/-- The splitting carries the form of the rational model of `L ⊕ M` to the block-diagonal form
+/-- The splitting carries the form of the rational model of $`L \oplus M` to the block-diagonal form
 of the orthogonal sum of the rational models. -/
 private theorem form_ratModelOrthSumEquiv (hL : IsIntegral L) (hM : IsIntegral M)
     (x y : ℚ ⊗[ℤ] orthSum L M) :
@@ -148,7 +160,7 @@ private theorem form_ratModelOrthSumEquiv (hL : IsIntegral L) (hM : IsIntegral M
     ratModelMap_ratModelOrthSumEquiv_snd, prod_inner_apply, ofLp_fst, ofLp_snd]
 
 /-- The splitting maps a vector into the carrier of the orthogonal sum of the rational models
-exactly when the vector lies in the carrier of the rational model of `L ⊕ M`. -/
+exactly when the vector lies in the carrier of the rational model of $`L \oplus M`. -/
 private theorem ratModelOrthSumEquiv_mem_carrier_iff (hL : IsIntegral L) (hM : IsIntegral M)
     (x : ℚ ⊗[ℤ] orthSum L M) :
     ratModelOrthSumEquiv L M x ∈ ((ratModel hL).orthogonalSum (ratModel hM)).carrier ↔
@@ -156,9 +168,11 @@ private theorem ratModelOrthSumEquiv_mem_carrier_iff (hL : IsIntegral L) (hM : I
   simp [TauCeti.IntegralLattice.orthogonalSum_carrier, Submodule.mem_prod, mem_ratModel_carrier_iff,
     mem_orthSum]
 
-/-- **The rational model of an orthogonal direct sum is the orthogonal sum of the rational
-models.** The splitting `ℚ ⊗[ℤ] (L ⊕ M) ≃ (ℚ ⊗[ℤ] L) × (ℚ ⊗[ℤ] M)` is an isometry from the
-rational model of `L ⊕ M` to the orthogonal sum of the rational models of `L` and `M`. -/
+/-- *The rational model of an orthogonal direct sum is the orthogonal sum of the rational models.*
+The splitting
+$`\mathbb{Q} \otimes_{\mathbb{Z}} (L \oplus M) \simeq (\mathbb{Q} \otimes_{\mathbb{Z}} L) \times (\mathbb{Q} \otimes_{\mathbb{Z}} M)`
+is an isometry from the rational model of $`L \oplus M` to the orthogonal sum of the rational models
+of {lean}`L` and {lean}`M`. -/
 noncomputable def ratModelOrthSumIsometry (hL : IsIntegral L) (hM : IsIntegral M) :
     TauCeti.IntegralLattice.Isometry (ratModel (isIntegral_orthSum_iff.mpr ⟨hL, hM⟩))
       ((ratModel hL).orthogonalSum (ratModel hM)) where
@@ -169,7 +183,7 @@ noncomputable def ratModelOrthSumIsometry (hL : IsIntegral L) (hM : IsIntegral M
     rw [Submodule.mem_map_equiv, LinearEquiv.restrictScalars_symm_apply,
       ← ratModelOrthSumEquiv_mem_carrier_iff, LinearEquiv.apply_symm_apply]
 
-/-- The isometry of rational models acts as the splitting `ZLattice.ratModelOrthSumEquiv`. -/
+/-- The isometry of rational models acts as the splitting {name}`ZLattice.ratModelOrthSumEquiv`. -/
 @[simp]
 theorem coe_ratModelOrthSumIsometry (hL : IsIntegral L) (hM : IsIntegral M) :
     ⇑(ratModelOrthSumIsometry hL hM) = ratModelOrthSumEquiv L M :=
@@ -182,12 +196,12 @@ open TauCeti.IntegralLattice (discriminantGroupOrthogonalSumEquiv_mk
 open TauCeti.IntegralLattice.Isometry (discriminantGroupEquiv_mk
   discriminantQuadraticIsometry_apply)
 
-/-- **The comparison of the two models intertwines the splittings of the discriminant group of an
-orthogonal sum.** Transport a class of `A_{L ⊕ M} = (L ⊕ M)^∨ ⧸ (L ⊕ M)` to the rational model of
-`L ⊕ M`, along the isometry `ZLattice.ratModelOrthSumIsometry` to the orthogonal sum of the
-rational models, and split it there; the result is the pair of the transports to the rational
-models of `L` and `M` of its two components under the real-model splitting
-`ZLattice.discriminantGroupOrthSumEquiv`. -/
+/-- *The comparison of the two models intertwines the splittings of the discriminant group of an
+orthogonal sum.* Transport a class of $`A_{L \oplus M} = (L \oplus M)^\vee / (L \oplus M)` to the
+rational model of $`L \oplus M`, along the isometry {name}`ZLattice.ratModelOrthSumIsometry` to the
+orthogonal sum of the rational models, and split it there; the result is the pair of the transports
+to the rational models of {lean}`L` and {lean}`M` of its two components under the real-model
+splitting {name}`ZLattice.discriminantGroupOrthSumEquiv`. -/
 @[simp]
 theorem discriminantGroupOrthogonalSumEquiv_ratModelOrthSumIsometry (hL : IsIntegral L)
     (hM : IsIntegral M) (c : DiscriminantGroup (orthSum L M)) :
@@ -204,11 +218,11 @@ theorem discriminantGroupOrthogonalSumEquiv_ratModelOrthSumIsometry (hL : IsInte
       congrArg _ (Subtype.ext (ratModelMap_injective ?_))⟩ <;>
     simp
 
-/-- **The discriminant quadratic module of the rational model of an orthogonal direct sum.** For
-even `L` and `M`, the discriminant quadratic module of the rational model of `L ⊕ M` is isometric
-to the orthogonal product of the discriminant quadratic modules of the rational models of `L` and
-`M`: the isometry induced by `ZLattice.ratModelOrthSumIsometry`, followed by the splitting
-`TauCeti.IntegralLattice.discriminantQuadraticIsometryOrthogonalSum`. -/
+/-- *The discriminant quadratic module of the rational model of an orthogonal direct sum.* For even
+{lean}`L` and {lean}`M`, the discriminant quadratic module of the rational model of $`L \oplus M` is
+isometric to the orthogonal product of the discriminant quadratic modules of the rational models of
+{lean}`L` and {lean}`M`: the isometry induced by {name}`ZLattice.ratModelOrthSumIsometry`, followed
+by the splitting {name}`TauCeti.IntegralLattice.discriminantQuadraticIsometryOrthogonalSum`. -/
 noncomputable def ratModelOrthSumDiscriminantQuadraticIsometry (hL : IsEven L) (hM : IsEven M) :
     TauCeti.FiniteQuadraticModule.Isometry
       ((ratModel (isIntegral_orthSum_iff.mpr ⟨hL.isIntegral, hM.isIntegral⟩)
@@ -221,10 +235,10 @@ noncomputable def ratModelOrthSumDiscriminantQuadraticIsometry (hL : IsEven L) (
   ((ratModelOrthSumIsometry hL.isIntegral hM.isIntegral).discriminantQuadraticIsometry _).trans
     (discriminantQuadraticIsometryOrthogonalSum _ _ _ _)
 
-/-- On a class of `A_{L ⊕ M}`, transported to the rational model of `L ⊕ M`, the discriminant
-quadratic isometry `ZLattice.ratModelOrthSumDiscriminantQuadraticIsometry` is the real-model
-splitting `ZLattice.discriminantGroupOrthSumEquiv`, transported to the rational models of `L` and
-`M`. -/
+/-- On a class of $`A_{L \oplus M}`, transported to the rational model of $`L \oplus M`, the
+discriminant quadratic isometry {name}`ZLattice.ratModelOrthSumDiscriminantQuadraticIsometry` is the
+real-model splitting {name}`ZLattice.discriminantGroupOrthSumEquiv`, transported to the rational
+models of {lean}`L` and {lean}`M`. -/
 @[simp]
 theorem ratModelOrthSumDiscriminantQuadraticIsometry_ratModelDiscriminantGroupEquiv
     (hL : IsEven L) (hM : IsEven M) (c : DiscriminantGroup (orthSum L M)) :

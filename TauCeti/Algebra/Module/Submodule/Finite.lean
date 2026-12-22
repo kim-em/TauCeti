@@ -11,50 +11,58 @@ public import Mathlib.RingTheory.Finiteness.Basic
 public import Mathlib.LinearAlgebra.Projection
 public import Mathlib.LinearAlgebra.Quotient.Basic
 import TauCeti.Order.CompactlyGenerated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness for submodules and quotients
 
 An independent family of submodules whose supremum is finitely generated has only finitely
-many nonzero members. This specializes `iSupIndep.finite_ne_bot_of_isCompactElement` using the
+many nonzero members. This specializes {name}`iSupIndep.finite_ne_bot_of_isCompactElement` using the
 equivalence between finite generation and compactness in the lattice of submodules.
 
-`Submodule.toAddSubgroup` is reducible and keeps the carrier set, so `p` and `p.toAddSubgroup`
-have the same elements and the same `ℤ`-module structure. Instance search is nevertheless keyed
-on the head symbol, so a `Module.Finite ℤ p` instance is never tried against the goal
-`Module.Finite ℤ p.toAddSubgroup`. This file records that transfer once, for every `ℤ`-submodule,
-rather than at each lattice presented to an API that reads additive subgroups.
+{name}`Submodule.toAddSubgroup` is reducible and keeps the carrier set, so $`p` and
+{name}`Submodule.toAddSubgroup` of $`p` have the same elements and the same $`\mathbb{Z}`-module
+structure. Instance search is nevertheless keyed on the head symbol, so a
+{lean}`∀ (M : Type) [AddCommGroup M] (p : Submodule ℤ M), Module.Finite ℤ p` instance is never tried
+against the goal
+{lean}`∀ (M : Type) [AddCommGroup M] (p : Submodule ℤ M), Module.Finite ℤ p.toAddSubgroup`. This
+file records that transfer once, for every $`\mathbb{Z}`-submodule, rather than at each lattice
+presented to an API that reads additive subgroups.
 
-For compatible actions of a semiring `A` and a ring `R`, an `R`-submodule `N` and its
-quotient being finite over `A` implies that the ambient module is finite over `A`. The
-quotient is formed over `R`; the scalar semiring `A` need not be a ring. This is the
-scalar-restriction version of Mathlib's `Module.Finite.of_submodule_quotient`.
+For compatible actions of a semiring $`A` and a ring $`R`, an $`R`-submodule $`N` and its quotient
+being finite over $`A` implies that the ambient module is finite over $`A`. The quotient is formed
+over $`R`; the scalar semiring $`A` need not be a ring. This is the scalar-restriction version of
+Mathlib's
+{name (scope := "Mathlib.RingTheory.Finiteness.Finsupp")}`Module.Finite.of_submodule_quotient`.
 
-Finitely generated submodules can be lifted and split: one inside the range of a linear map is
-the image of a finitely generated submodule, one inside `B ⊔ C` lies in `B ⊔ C'` for a finitely
-generated `C' ≤ C`, and one inside `I • N` lies in `I • W` for a finitely generated `W ≤ N`.
-One below the supremum of a directed family of submodules lies below a single member.
+Finitely generated submodules can be lifted and split: one inside the range of a linear map is the
+image of a finitely generated submodule, one inside $`B \sqcup C` lies in $`B \sqcup C'` for a
+finitely generated $`C' \le C`, and one inside $`I \cdot N` lies in $`I \cdot W` for a finitely
+generated $`W \le N`. One below the supremum of a directed family of submodules lies below a single
+member.
 
 ## Main declarations
 
-* `Submodule.finite_iff_fg_restrictScalars`: an `R`-submodule is finite over a compatible scalar
-  semiring `A` exactly when its restriction of scalars to `A` is finitely generated.
-* `Module.Finite.of_restrictScalars_submodule_quotient`: finiteness of a submodule and quotient
-  over a compatible semiring implies finiteness of the ambient module.
-* `Module.Finite.of_isCompl`: a complement of a submodule of a finitely generated module is
+* {forward}`Submodule.finite_iff_fg_restrictScalars`: an $`R`-submodule is finite over a compatible
+  scalar semiring $`A` exactly when its restriction of scalars to $`A` is finitely generated.
+* {forward}`Module.Finite.of_restrictScalars_submodule_quotient`: finiteness of a submodule and
+  quotient over a compatible semiring implies finiteness of the ambient module.
+* {forward}`Module.Finite.of_isCompl`: a complement of a submodule of a finitely generated module is
   finitely generated.
-* `Module.Finite.span_image`: the span of the image of a finite set is finitely generated.
-* `iSupIndep.finite_ne_bot_of_fg`: an independent family of submodules with finitely generated
-  supremum has finite support.
-* `Submodule.FG.exists_fg_map_eq_of_le_range`, `Submodule.FG.exists_fg_le_sup`,
-  `Submodule.FG.exists_fg_le_smul`: a finitely generated submodule of a range, a supremum or an
-  ideal multiple is controlled by a finitely generated submodule of the relevant piece.
-* `Submodule.FG.exists_le_of_le_iSup`: a finitely generated submodule below a directed supremum
-  lies below one member.
-* `Submodule.fg_comap_subtype_iff`: the pullback of `N` into a submodule `P` is finitely
-  generated exactly when `P ⊓ N` is.
-* `TauCeti.instModuleFiniteToAddSubgroup`: a finitely generated `ℤ`-submodule stays finitely
-  generated when read as an additive subgroup.
+* {forward}`Module.Finite.span_image`: the span of the image of a finite set is finitely generated.
+* {forward}`iSupIndep.finite_ne_bot_of_fg`: an independent family of submodules with finitely
+  generated supremum has finite support.
+* {forward}`Submodule.FG.exists_fg_map_eq_of_le_range`, {forward}`Submodule.FG.exists_fg_le_sup`,
+  {forward}`Submodule.FG.exists_fg_le_smul`: a finitely generated submodule of a range, a supremum
+  or an ideal multiple is controlled by a finitely generated submodule of the relevant piece.
+* {forward}`Submodule.FG.exists_le_of_le_iSup`: a finitely generated submodule below a directed
+  supremum lies below one member.
+* {forward}`Submodule.fg_comap_subtype_iff`: the pullback of $`N` into a submodule $`P` is finitely
+  generated exactly when $`P \sqcap N` is.
+* {forward}`TauCeti.instModuleFiniteToAddSubgroup`: a finitely generated $`\mathbb{Z}`-submodule
+  stays finitely generated when read as an additive subgroup.
 -/
 
 public section
@@ -68,22 +76,22 @@ theorem iSupIndep.finite_ne_bot_of_fg {R ι M : Type*} [Semiring R] [AddCommMono
 
 namespace TauCeti
 
-/-- A finitely generated `ℤ`-submodule is still finitely generated when read as an additive
-subgroup, the two being the same type. -/
+/-- A finitely generated $`\mathbb{Z}`-submodule is still finitely generated when read as an
+additive subgroup, the two being the same type. -/
 instance instModuleFiniteToAddSubgroup {M : Type*} [AddCommGroup M] (p : Submodule ℤ M)
     [Module.Finite ℤ p] : Module.Finite ℤ p.toAddSubgroup :=
   inferInstanceAs (Module.Finite ℤ p)
 
 end TauCeti
 
-/-- If the relative index of `L` in `N` is finite, then so is `N / (L ∩ N)`. -/
+/-- If the relative index of {lean}`L` in {lean}`N` is finite, then so is $`N / (L \cap N)`. -/
 instance Submodule.finite_quotient_submoduleOf {R V : Type*} [Ring R] [AddCommGroup V]
     [Module R V] (L N : Submodule R V) [L.toAddSubgroup.IsFiniteRelIndex N.toAddSubgroup] :
     Finite (N ⧸ (L.submoduleOf N).toAddSubgroup) :=
   inferInstanceAs (Finite (N.toAddSubgroup ⧸ L.toAddSubgroup.addSubgroupOf N.toAddSubgroup))
 
-/-- An `R`-submodule is a finite module over a compatible scalar semiring `A` exactly when its
-restriction of scalars to `A` is finitely generated. -/
+/-- An {lean}`R`-submodule is a finite module over a compatible scalar semiring {lean}`A` exactly
+when its restriction of scalars to {lean}`A` is finitely generated. -/
 theorem Submodule.finite_iff_fg_restrictScalars {A R M : Type*} [Semiring A] [Semiring R]
     [AddCommMonoid M] [Module A M] [Module R M] [SMul A R] [IsScalarTower A R M]
     (N : Submodule R M) : Module.Finite A N ↔ (N.restrictScalars A).FG := by
@@ -91,9 +99,9 @@ theorem Submodule.finite_iff_fg_restrictScalars {A R M : Type*} [Semiring A] [Se
   let e := (N.restrictScalarsEquiv A).restrictScalars A
   exact ⟨fun _ ↦ .equiv e.symm, fun _ ↦ .equiv e⟩
 
-/-- If an `R`-submodule and its quotient are finite over a compatible scalar semiring `A`,
-then so is the ambient module. The quotient is formed over the ring `R`, so `A` need not
-be a ring or commutative. -/
+/-- If an {lean}`R`-submodule and its quotient are finite over a compatible scalar semiring
+{lean}`A`, then so is the ambient module. The quotient is formed over the ring {lean}`R`, so
+{lean}`A` need not be a ring or commutative. -/
 theorem Module.Finite.of_restrictScalars_submodule_quotient
     {A R M : Type*} [Semiring A] [Ring R] [AddCommGroup M]
     [Module A M] [Module R M] [SMul A R] [IsScalarTower A R M]
@@ -130,7 +138,7 @@ theorem Module.Finite.of_isCompl {R M : Type*} [Ring R] [AddCommGroup M] [Module
     [Module.Finite R M] {T T' : Submodule R M} (hcompl : IsCompl T T') : Module.Finite R T :=
   Module.Finite.of_surjective (T.projectionOnto T' hcompl) (T.projectionOnto_surjective hcompl)
 
-/-- The vectors `f i` with `i` in a finite set `s` span a finitely generated submodule. -/
+/-- The vectors $`f(i)` with $`i` in a finite set {lean}`s` span a finitely generated submodule. -/
 instance Module.Finite.span_image {ι R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
     (f : ι → M) (s : Set ι) [Finite s] : Module.Finite R (Submodule.span R (f '' s)) :=
   Module.Finite.span_of_finite R ((Set.toFinite s).image f)
@@ -156,8 +164,8 @@ theorem FG.exists_fg_map_eq_of_le_range {f : M →ₗ[R] M'} {N' : Submodule R M
     obtain ⟨P₂, hP₂, rfl⟩ := ih₂ (le_sup_right.trans h)
     exact ⟨P₁ ⊔ P₂, hP₁.sup hP₂, Submodule.map_sup _ _ _⟩
 
-/-- A finitely generated submodule of `B ⊔ C` lies in `B ⊔ C'` for some finitely generated
-`C' ≤ C`. -/
+/-- A finitely generated submodule of $`B \sqcup C` lies in $`B \sqcup C'` for some finitely
+generated $`C' \le C`. -/
 theorem FG.exists_fg_le_sup {A B C : Submodule R M} (hA : A.FG) (h : A ≤ B ⊔ C) :
     ∃ C' : Submodule R M, C'.FG ∧ C' ≤ C ∧ A ≤ B ⊔ C' := by
   induction A, hA using Submodule.fg_induction with
@@ -183,7 +191,8 @@ theorem FG.exists_le_of_le_iSup {ι : Type*} [Nonempty ι] {N : ι → Submodule
     (by rwa [sSup_range])
   exact ⟨i, hi⟩
 
-/-- The pullback of `N` into a submodule `P` is finitely generated exactly when `P ⊓ N` is. -/
+/-- The pullback of {lean}`N` into a submodule {lean}`P` is finitely generated exactly when
+$`P \sqcap N` is. -/
 theorem fg_comap_subtype_iff {P N : Submodule R M} : (N.comap P.subtype).FG ↔ (P ⊓ N).FG := by
   rw [← fg_map_iff P.subtype P.injective_subtype, map_comap_subtype]
 
@@ -191,8 +200,8 @@ end Semiring
 
 variable [CommSemiring R] [Module R M]
 
-/-- A finitely generated submodule of `I • N` lies in `I • W` for some finitely generated
-`W ≤ N`. -/
+/-- A finitely generated submodule of $`I \cdot N` lies in $`I \cdot W` for some finitely generated
+$`W \le N`. -/
 theorem FG.exists_fg_le_smul {I : Ideal R} {N C : Submodule R M} (hC : C.FG) (h : C ≤ I • N) :
     ∃ W : Submodule R M, W.FG ∧ W ≤ N ∧ C ≤ I • W := by
   induction C, hC using Submodule.fg_induction with

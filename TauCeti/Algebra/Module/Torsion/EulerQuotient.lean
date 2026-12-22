@@ -12,64 +12,69 @@ import TauCeti.GroupTheory.Index.Exact
 import TauCeti.LinearAlgebra.Exact
 import TauCeti.LinearAlgebra.LinearMap.Cardinality
 import TauCeti.RingTheory.QuotSMulTop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orders of the kernel and cokernel of multiplication by a scalar
 
-Let `r` be an element of a commutative ring `R`. For an `R`-module `M` write `M[r]` for the
-`r`-torsion `Submodule.torsionBy R M r` and `M ⧸ rM` for `QuotSMulTop r M`, the kernel and the
-cokernel of multiplication by `r`. When both are finite, the *Euler quotient*
+Let $`r` be an element of a commutative ring $`R`. For an $`R`-module $`M` write $`M[r]` for the
+$`r`-torsion $`M[r]` and $`M / rM` for {name}`QuotSMulTop` applied to $`r` and $`M`, the kernel and
+the cokernel of multiplication by $`r`. When both are finite, the _Euler quotient_
 
-`χ_r(M) = #(M ⧸ rM) / #M[r]`
+$`\chi_r(M) = \#(M / rM) / \#M[r]`
 
-is the Herbrand quotient of the pair of commuting endomorphisms `(0, r)` of `M`. This file proves
+is the Herbrand quotient of the pair of commuting endomorphisms $`(0, r)` of $`M`. This file proves
 its basic properties:
 
-* it is `1` on a finite module: `#(M ⧸ rM) = #M[r]` when `M` is finite;
-* the cokernel `M ⧸ rM` of a finite product is the product of the cokernels;
-* it is multiplicative along a short exact sequence `0 → M₁ → M₂ → M₃ → 0`, by counting along the
-  six-term kernel–cokernel sequence `TauCeti.torsionByδ` of the snake lemma;
+* it is $`1` on a finite module: $`\#(M / rM) = \#M[r]` when $`M` is finite;
+* the cokernel $`M / rM` of a finite product is the product of the cokernels;
+* it is multiplicative along a short exact sequence $`0 \to M_1 \to M_2 \to M_3 \to 0`, by counting
+  along the six-term kernel–cokernel sequence {name}`TauCeti.torsionByδ` of the snake lemma;
 * hence it is unchanged by a linear map with finite kernel and cokernel, which factors through its
   image as a surjection with finite kernel followed by an injection with finite cokernel.
 
-The counting statements are stated for `Nat.card` with no finiteness hypothesis beyond the one
-that makes them true, so an infinite kernel or cokernel contributes the factor `0`; the rational
+The counting statements are stated for {name}`Nat.card` with no finiteness hypothesis beyond the one
+that makes them true, so an infinite kernel or cokernel contributes the factor $`0`; the rational
 forms divide them out. A map with finite kernel and cokernel moreover preserves the finiteness of
-the kernel and of the cokernel of multiplication by `r`.
+the kernel and of the cokernel of multiplication by $`r`.
 
-Over the Iwasawa algebra `Λ = O⟦T⟧` the maps with finite kernel and cokernel are the
-pseudo-isomorphisms, and `r` is typically `ω_n = (1 + T) ^ pⁿ - 1`, for which `M ⧸ ω_n M` and
-`M[ω_n]` are the coinvariants and the invariants of the subgroup of index `pⁿ` of `Γ ≅ ℤ_p`. The
-invariance is what lets the Euler quotient `#(M ⧸ ω_n M) / #M[ω_n]` be computed on an elementary
-module, and the finiteness of `M ⧸ ω_n M` and of `M[ω_n]` be read off there; the individual orders
-need not agree.
+Over the Iwasawa algebra $`\Lambda = O[[T]]` the maps with finite kernel and cokernel are the
+pseudo-isomorphisms, and $`r` is typically $`\omega_n = (1 + T)^{p^n} - 1`, for which
+$`M / \omega_n M` and $`M[\omega_n]` are the coinvariants and the invariants of the subgroup of
+index $`p^n` of $`\Gamma \cong \mathbb{Z}_p`. The invariance is what lets the Euler quotient
+$`\#(M / \omega_n M) / \#M[\omega_n]` be computed on an elementary module, and the finiteness of
+$`M / \omega_n M` and of $`M[\omega_n]` be read off there; the individual orders need not agree.
 
 ## Main results
 
-* `TauCeti.natCard_quotSMulTop_eq_natCard_torsionBy`: `#(M ⧸ rM) = #M[r]` for finite `M`.
-* `TauCeti.natCard_quotSMulTop_prod`, `TauCeti.natCard_quotSMulTop_pi`: the order of the cokernel
-  of multiplication by `r` on a finite product is the product of the orders.
-* `TauCeti.natCard_torsionBy_mul_natCard_quotSMulTop_of_exact`: the count along the six-term
-  sequence of a short exact sequence, `#M₁[r] #M₃[r] #(M₂ ⧸ rM₂) = #M₂[r] #(M₁ ⧸ rM₁) #(M₃ ⧸ rM₃)`.
-* `TauCeti.natCard_quotSMulTop_div_natCard_torsionBy_of_exact`: multiplicativity of the Euler
-  quotient, when the outer torsion groups are finite.
-* `TauCeti.natCard_quotSMulTop_mul_natCard_torsionBy_of_exact_of_finite_left` and
-  `TauCeti.natCard_quotSMulTop_mul_natCard_torsionBy_of_exact_of_finite_right`: a finite outer
-  term of a short exact sequence may be discarded.
-* `TauCeti.natCard_torsionBy_eq_pow_finrank_of_exact`: for a short exact sequence
-  `0 → M₁ → M₂ → M₃ → 0` with `M₁` finite free and multiplication by `r` bijective on `M₂`,
-  `#M₃[r] = #(R ⧸ (r)) ^ rank M₁`.
-* `TauCeti.finite_torsionBy_iff_of_finite_ker_of_finite_coker`,
-  `TauCeti.finite_quotSMulTop_iff_of_finite_ker_of_finite_coker` and
-  `TauCeti.natCard_quotSMulTop_div_natCard_torsionBy_eq_of_finite_ker_of_finite_coker`: a linear
-  map with finite kernel and cokernel preserves the finiteness of `M[r]` and of `M ⧸ rM`, and the
-  Euler quotient.
+* {forward}`TauCeti.natCard_quotSMulTop_eq_natCard_torsionBy`: $`\#(M / rM) = \#M[r]` for finite
+  $`M`.
+* {forward}`TauCeti.natCard_quotSMulTop_prod`, {forward}`TauCeti.natCard_quotSMulTop_pi`: the order
+  of the cokernel of multiplication by $`r` on a finite product is the product of the orders.
+* {forward}`TauCeti.natCard_torsionBy_mul_natCard_quotSMulTop_of_exact`: the count along the
+  six-term sequence of a short exact sequence,
+  $`\#M_1[r] \, \#M_3[r] \, \#(M_2 / rM_2) = \#M_2[r] \, \#(M_1 / rM_1) \, \#(M_3 / rM_3)`.
+* {forward}`TauCeti.natCard_quotSMulTop_div_natCard_torsionBy_of_exact`: multiplicativity of the
+  Euler quotient, when the outer torsion groups are finite.
+* {forward}`TauCeti.natCard_quotSMulTop_mul_natCard_torsionBy_of_exact_of_finite_left` and
+  {forward}`TauCeti.natCard_quotSMulTop_mul_natCard_torsionBy_of_exact_of_finite_right`: a finite
+  outer term of a short exact sequence may be discarded.
+* {forward}`TauCeti.natCard_torsionBy_eq_pow_finrank_of_exact`: for a short exact sequence
+  $`0 \to M_1 \to M_2 \to M_3 \to 0` with $`M_1` finite free and multiplication by $`r` bijective on
+  $`M_2`, $`\#M_3[r] = \#(R / (r))^{\operatorname{rank} M_1}`.
+* {forward}`TauCeti.finite_torsionBy_iff_of_finite_ker_of_finite_coker`,
+  {forward}`TauCeti.finite_quotSMulTop_iff_of_finite_ker_of_finite_coker` and
+  {forward}`TauCeti.natCard_quotSMulTop_div_natCard_torsionBy_eq_of_finite_ker_of_finite_coker`: a
+  linear map with finite kernel and cokernel preserves the finiteness of $`M[r]` and of $`M / rM`,
+  and the Euler quotient.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter VIII, §4, for the Herbrand quotient and its
+* J.-P. Serre, _Local Fields_, Chapter VIII, §4, for the Herbrand quotient and its
   multiplicativity and invariance.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, second edition,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, second edition,
   Chapter V, §3, (5.3.11)–(5.3.16), for the invariants and coinvariants of Iwasawa modules.
 -/
 
@@ -87,8 +92,8 @@ section Finite
 
 variable {M : Type*} [AddCommGroup M] [Module R M]
 
-/-- **The Euler quotient of a finite module is `1`**: for a finite module `M`, the cokernel and the
-kernel of multiplication by `r` have the same order, `#(M ⧸ rM) = #M[r]`. -/
+/-- *The Euler quotient of a finite module is $`1`*: for a finite module {lean}`M`, the cokernel and
+the kernel of multiplication by {lean}`r` have the same order, $`\#(M / rM) = \#M[r]`. -/
 theorem natCard_quotSMulTop_eq_natCard_torsionBy [Finite M] :
     Nat.card (QuotSMulTop r M) = Nat.card (torsionBy R M r) := by
   -- count `M` once along `rM ⊆ M` and once along the map `x ↦ r • x`, whose range is `rM`
@@ -104,8 +109,8 @@ end Finite
 
 section Product
 
-/-- The cokernel of multiplication by `r` on a product is the product of the cokernels:
-`#((M × N) ⧸ r(M × N)) = #(M ⧸ rM) #(N ⧸ rN)`. -/
+/-- The cokernel of multiplication by {lean}`r` on a product is the product of the cokernels:
+$`\#((M \times N) / r(M \times N)) = \#(M / rM) \, \#(N / rN)`. -/
 theorem natCard_quotSMulTop_prod (M N : Type*) [AddCommGroup M] [Module R M] [AddCommGroup N]
     [Module R N] :
     Nat.card (QuotSMulTop r (M × N)) = Nat.card (QuotSMulTop r M) * Nat.card (QuotSMulTop r N) := by
@@ -115,8 +120,8 @@ theorem natCard_quotSMulTop_prod (M N : Type*) [AddCommGroup M] [Module R M] [Ad
     Nat.card_congr (QuotSMulTop.equivQuotTensor r M).toEquiv,
     Nat.card_congr (QuotSMulTop.equivQuotTensor r N).toEquiv]
 
-/-- The cokernel of multiplication by `r` on a finite product is the product of the cokernels:
-`#((∏ᵢ Mᵢ) ⧸ r(∏ᵢ Mᵢ)) = ∏ᵢ #(Mᵢ ⧸ rMᵢ)`. -/
+/-- The cokernel of multiplication by {lean}`r` on a finite product is the product of the cokernels:
+$`\#\bigl((\prod_i M_i) / r(\prod_i M_i)\bigr) = \prod_i \#(M_i / rM_i)`. -/
 theorem natCard_quotSMulTop_pi {ι : Type*} [Fintype ι] (M : ι → Type*) [∀ i, AddCommGroup (M i)]
     [∀ i, Module R (M i)] :
     Nat.card (QuotSMulTop r (∀ i, M i)) = ∏ i, Nat.card (QuotSMulTop r (M i)) := by
@@ -134,11 +139,11 @@ section Exact
 variable {M₁ M₂ M₃ : Type*} [AddCommGroup M₁] [Module R M₁] [AddCommGroup M₂] [Module R M₂]
   [AddCommGroup M₃] [Module R M₃] {f : M₁ →ₗ[R] M₂} {g : M₂ →ₗ[R] M₃}
 
-/-- **The count along the kernel–cokernel sequence.** For a short exact sequence
-`0 → M₁ → M₂ → M₃ → 0`, the six-term sequence
-`0 → M₁[r] → M₂[r] → M₃[r] → M₁ ⧸ rM₁ → M₂ ⧸ rM₂ → M₃ ⧸ rM₃ → 0` gives
-`#M₁[r] #M₃[r] #(M₂ ⧸ rM₂) = #M₂[r] #(M₁ ⧸ rM₁) #(M₃ ⧸ rM₃)`. No finiteness is assumed: an infinite
-group contributes the factor `0` to both sides. -/
+/-- *The count along the kernel–cokernel sequence.* For a short exact sequence
+$`0 \to M_1 \to M_2 \to M_3 \to 0`, the six-term sequence
+$`0 \to M_1[r] \to M_2[r] \to M_3[r] \to M_1 / rM_1 \to M_2 / rM_2 \to M_3 / rM_3 \to 0` gives
+$`\#M_1[r] \, \#M_3[r] \, \#(M_2 / rM_2) = \#M_2[r] \, \#(M_1 / rM_1) \, \#(M_3 / rM_3)`. No
+finiteness is assumed: an infinite group contributes the factor $`0` to both sides. -/
 theorem natCard_torsionBy_mul_natCard_quotSMulTop_of_exact (hfg : Exact f g) (hf : Injective f)
     (hg : Surjective g) :
     Nat.card (torsionBy R M₁ r) * Nat.card (torsionBy R M₃ r) * Nat.card (QuotSMulTop r M₂) =
@@ -151,10 +156,10 @@ theorem natCard_torsionBy_mul_natCard_quotSMulTop_of_exact (hfg : Exact f g) (hf
     (exact_torsionByδ_quotSMulTop_map hfg hf hg).addMonoidHom_ker_eq.symm
     (QuotSMulTop.map_exact r hfg hg).addMonoidHom_ker_eq.symm (QuotSMulTop.map_surjective r hg)
 
-/-- **Multiplicativity of the Euler quotient** along a short exact sequence
-`0 → M₁ → M₂ → M₃ → 0` whose outer terms have finite `r`-torsion:
-`χ_r(M₂) = χ_r(M₁) χ_r(M₃)`. The cokernels are unconstrained: if one of them is infinite, both
-sides are `0`. -/
+/-- *Multiplicativity of the Euler quotient* along a short exact sequence
+$`0 \to M_1 \to M_2 \to M_3 \to 0` whose outer terms have finite {lean}`r`-torsion:
+$`\chi_r(M_2) = \chi_r(M_1) \chi_r(M_3)`. The cokernels are unconstrained: if one of them is
+infinite, both sides are $`0`. -/
 theorem natCard_quotSMulTop_div_natCard_torsionBy_of_exact (hfg : Exact f g) (hf : Injective f)
     (hg : Surjective g) [Finite (torsionBy R M₁ r)] [Finite (torsionBy R M₃ r)] :
     (Nat.card (QuotSMulTop r M₂) : ℚ) / Nat.card (torsionBy R M₂ r) =
@@ -168,8 +173,8 @@ theorem natCard_quotSMulTop_div_natCard_torsionBy_of_exact (hfg : Exact f g) (hf
   rw [div_mul_div_comm, div_eq_div_iff h₂ (mul_ne_zero h₁ h₃)]
   exact_mod_cast by linarith
 
-/-- If `M₁` is finite in a short exact sequence `0 → M₁ → M₂ → M₃ → 0`, then `M₂[r]` is finite iff
-`M₃[r]` is. -/
+/-- If {lean}`M₁` is finite in a short exact sequence $`0 \to M_1 \to M_2 \to M_3 \to 0`, then
+$`M_2[r]` is finite iff $`M_3[r]` is. -/
 theorem finite_torsionBy_iff_of_exact_of_finite_left [Finite M₁] (hfg : Exact f g)
     (hf : Injective f) (hg : Surjective g) :
     Finite (torsionBy R M₂ r) ↔ Finite (torsionBy R M₃ r) := by
@@ -177,8 +182,8 @@ theorem finite_torsionBy_iff_of_exact_of_finite_left [Finite M₁] (hfg : Exact 
   exact ⟨fun _ ↦ (exact_torsionByMap_torsionByδ (r := r) hfg hf hg).finite,
     fun _ ↦ (exact_torsionByMap (r := r) hfg hf).finite⟩
 
-/-- If `M₁` is finite in a short exact sequence `0 → M₁ → M₂ → M₃ → 0`, then `M₂ ⧸ rM₂` is finite
-iff `M₃ ⧸ rM₃` is. -/
+/-- If {lean}`M₁` is finite in a short exact sequence $`0 \to M_1 \to M_2 \to M_3 \to 0`, then
+$`M_2 / rM_2` is finite iff $`M_3 / rM_3` is. -/
 theorem finite_quotSMulTop_iff_of_exact_of_finite_left [Finite M₁] (hfg : Exact f g)
     (hg : Surjective g) :
     Finite (QuotSMulTop r M₂) ↔ Finite (QuotSMulTop r M₃) := by
@@ -186,16 +191,16 @@ theorem finite_quotSMulTop_iff_of_exact_of_finite_left [Finite M₁] (hfg : Exac
   exact ⟨fun _ ↦ Finite.of_surjective _ (QuotSMulTop.map_surjective r hg),
     fun _ ↦ (QuotSMulTop.map_exact r hfg hg).finite⟩
 
-/-- If `M₃` is finite in a short exact sequence `0 → M₁ → M₂ → M₃ → 0`, then `M₁[r]` is finite iff
-`M₂[r]` is. -/
+/-- If {lean}`M₃` is finite in a short exact sequence $`0 \to M_1 \to M_2 \to M_3 \to 0`, then
+$`M_1[r]` is finite iff $`M_2[r]` is. -/
 theorem finite_torsionBy_iff_of_exact_of_finite_right [Finite M₃] (hfg : Exact f g)
     (hf : Injective f) :
     Finite (torsionBy R M₁ r) ↔ Finite (torsionBy R M₂ r) :=
   ⟨fun _ ↦ (exact_torsionByMap (r := r) hfg hf).finite,
     fun _ ↦ Finite.of_injective _ (injective_torsionByMap (r := r) hf)⟩
 
-/-- If `M₃` is finite in a short exact sequence `0 → M₁ → M₂ → M₃ → 0`, then `M₁ ⧸ rM₁` is finite
-iff `M₂ ⧸ rM₂` is. -/
+/-- If {lean}`M₃` is finite in a short exact sequence $`0 \to M_1 \to M_2 \to M_3 \to 0`, then
+$`M_1 / rM_1` is finite iff $`M_2 / rM_2` is. -/
 theorem finite_quotSMulTop_iff_of_exact_of_finite_right [Finite M₃] (hfg : Exact f g)
     (hf : Injective f) (hg : Surjective g) :
     Finite (QuotSMulTop r M₁) ↔ Finite (QuotSMulTop r M₂) := by
@@ -203,9 +208,9 @@ theorem finite_quotSMulTop_iff_of_exact_of_finite_right [Finite M₃] (hfg : Exa
   exact ⟨fun _ ↦ (QuotSMulTop.map_exact r hfg hg).finite,
     fun _ ↦ (exact_torsionByδ_quotSMulTop_map (r := r) hfg hf hg).finite⟩
 
-/-- **A finite first term may be discarded**: if `M₁` is finite in a short exact sequence
-`0 → M₁ → M₂ → M₃ → 0`, then `#(M₂ ⧸ rM₂) #M₃[r] = #(M₃ ⧸ rM₃) #M₂[r]`, that is
-`χ_r(M₂) = χ_r(M₃)` once the torsion groups are finite. -/
+/-- *A finite first term may be discarded*: if {lean}`M₁` is finite in a short exact sequence
+$`0 \to M_1 \to M_2 \to M_3 \to 0`, then $`\#(M_2 / rM_2) \, \#M_3[r] = \#(M_3 / rM_3) \, \#M_2[r]`,
+that is $`\chi_r(M_2) = \chi_r(M_3)` once the torsion groups are finite. -/
 theorem natCard_quotSMulTop_mul_natCard_torsionBy_of_exact_of_finite_left [Finite M₁]
     (hfg : Exact f g) (hf : Injective f) (hg : Surjective g) :
     Nat.card (QuotSMulTop r M₂) * Nat.card (torsionBy R M₃ r) =
@@ -215,9 +220,9 @@ theorem natCard_quotSMulTop_mul_natCard_torsionBy_of_exact_of_finite_left [Finit
   rw [← natCard_quotSMulTop_eq_natCard_torsionBy r (M := M₁)] at h
   exact Nat.eq_of_mul_eq_mul_left (Nat.card_pos (α := QuotSMulTop r M₁)) (by linarith)
 
-/-- **A finite last term may be discarded**: if `M₃` is finite in a short exact sequence
-`0 → M₁ → M₂ → M₃ → 0`, then `#(M₁ ⧸ rM₁) #M₂[r] = #(M₂ ⧸ rM₂) #M₁[r]`, that is
-`χ_r(M₁) = χ_r(M₂)` once the torsion groups are finite. -/
+/-- *A finite last term may be discarded*: if {lean}`M₃` is finite in a short exact sequence
+$`0 \to M_1 \to M_2 \to M_3 \to 0`, then $`\#(M_1 / rM_1) \, \#M_2[r] = \#(M_2 / rM_2) \, \#M_1[r]`,
+that is $`\chi_r(M_1) = \chi_r(M_2)` once the torsion groups are finite. -/
 theorem natCard_quotSMulTop_mul_natCard_torsionBy_of_exact_of_finite_right [Finite M₃]
     (hfg : Exact f g) (hf : Injective f) (hg : Surjective g) :
     Nat.card (QuotSMulTop r M₁) * Nat.card (torsionBy R M₂ r) =
@@ -227,9 +232,10 @@ theorem natCard_quotSMulTop_mul_natCard_torsionBy_of_exact_of_finite_right [Fini
   rw [← natCard_quotSMulTop_eq_natCard_torsionBy r (M := M₃)] at h
   exact Nat.eq_of_mul_eq_mul_left (Nat.card_pos (α := QuotSMulTop r M₃)) (by linarith)
 
-/-- **The `r`-torsion of the cokernel of a finite free submodule.** For a short exact sequence
-`0 → M₁ → M₂ → M₃ → 0` with `M₁` finite free and multiplication by `r` bijective on `M₂`, the
-connecting isomorphism `M₃[r] ≃ M₁ ⧸ rM₁` gives `#M₃[r] = #(R ⧸ (r)) ^ rank M₁`. -/
+/-- *The {lean}`r`-torsion of the cokernel of a finite free submodule.* For a short exact sequence
+$`0 \to M_1 \to M_2 \to M_3 \to 0` with {lean}`M₁` finite free and multiplication by {lean}`r`
+bijective on {lean}`M₂`, the connecting isomorphism $`M_3[r] \simeq M_1 / rM_1` gives
+$`\#M_3[r] = \#(R / (r))^{\operatorname{rank} M_1}`. -/
 theorem natCard_torsionBy_eq_pow_finrank_of_exact [Module.Free R M₁] [Module.Finite R M₁]
     (hfg : Exact f g) (hf : Injective f) (hg : Surjective g)
     (hr : Bijective fun x : M₂ ↦ r • x) :
@@ -246,8 +252,8 @@ variable {M N : Type*} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R 
 variable [Finite (LinearMap.ker φ)] [Finite (N ⧸ LinearMap.range φ)]
 include φ
 
-/-- A linear map with finite kernel and cokernel preserves the finiteness of the `r`-torsion:
-`M[r]` is finite iff `N[r]` is. -/
+/-- A linear map with finite kernel and cokernel preserves the finiteness of the {lean}`r`-torsion:
+$`M[r]` is finite iff $`N[r]` is. -/
 theorem finite_torsionBy_iff_of_finite_ker_of_finite_coker :
     Finite (torsionBy R M r) ↔ Finite (torsionBy R N r) :=
   (finite_torsionBy_iff_of_exact_of_finite_left r φ.exact_subtype_rangeRestrict
@@ -256,7 +262,7 @@ theorem finite_torsionBy_iff_of_finite_ker_of_finite_coker :
       (LinearMap.exact_subtype_mkQ (LinearMap.range φ)) (LinearMap.range φ).injective_subtype)
 
 /-- A linear map with finite kernel and cokernel preserves the finiteness of the cokernel of
-multiplication by `r`: `M ⧸ rM` is finite iff `N ⧸ rN` is. -/
+multiplication by {lean}`r`: $`M / rM` is finite iff $`N / rN` is. -/
 theorem finite_quotSMulTop_iff_of_finite_ker_of_finite_coker :
     Finite (QuotSMulTop r M) ↔ Finite (QuotSMulTop r N) :=
   (finite_quotSMulTop_iff_of_exact_of_finite_left r φ.exact_subtype_rangeRestrict
@@ -265,10 +271,10 @@ theorem finite_quotSMulTop_iff_of_finite_ker_of_finite_coker :
       (LinearMap.exact_subtype_mkQ (LinearMap.range φ)) (LinearMap.range φ).injective_subtype
       (LinearMap.range φ).mkQ_surjective)
 
-/-- **Invariance of the Euler quotient, counted.** For a linear map `φ : M → N` with finite kernel
-and cokernel, `#(M ⧸ rM) #N[r] = #(N ⧸ rN) #M[r]`. No finiteness of the torsion groups is
-assumed: `M[r]` and `N[r]` are finite or infinite together, and in the infinite case both sides
-are `0`. -/
+/-- *Invariance of the Euler quotient, counted.* For a linear map $`\varphi : M \to N` with finite
+kernel and cokernel, $`\#(M / rM) \, \#N[r] = \#(N / rN) \, \#M[r]`. No finiteness of the torsion
+groups is assumed: $`M[r]` and $`N[r]` are finite or infinite together, and in the infinite case
+both sides are $`0`. -/
 theorem natCard_quotSMulTop_mul_natCard_torsionBy_of_finite_ker_of_finite_coker :
     Nat.card (QuotSMulTop r M) * Nat.card (torsionBy R N r) =
       Nat.card (QuotSMulTop r N) * Nat.card (torsionBy R M r) := by
@@ -297,9 +303,9 @@ theorem natCard_quotSMulTop_mul_natCard_torsionBy_of_finite_ker_of_finite_coker 
     rw [Nat.card_eq_zero_of_infinite (α := torsionBy R M r),
       Nat.card_eq_zero_of_infinite (α := torsionBy R N r), mul_zero, mul_zero]
 
-/-- **Invariance of the Euler quotient**: a linear map `φ : M → N` with finite kernel and cokernel
-satisfies `χ_r(M) = χ_r(N)`, that is `#(M ⧸ rM) / #M[r] = #(N ⧸ rN) / #N[r]`. No finiteness is
-assumed: when the torsion groups are infinite, both sides are `0`. -/
+/-- *Invariance of the Euler quotient*: a linear map $`\varphi : M \to N` with finite kernel and
+cokernel satisfies $`\chi_r(M) = \chi_r(N)`, that is $`\#(M / rM) / \#M[r] = \#(N / rN) / \#N[r]`.
+No finiteness is assumed: when the torsion groups are infinite, both sides are $`0`. -/
 theorem natCard_quotSMulTop_div_natCard_torsionBy_eq_of_finite_ker_of_finite_coker :
     (Nat.card (QuotSMulTop r M) : ℚ) / Nat.card (torsionBy R M r) =
       Nat.card (QuotSMulTop r N) / Nat.card (torsionBy R N r) := by

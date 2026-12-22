@@ -9,32 +9,38 @@ public import Mathlib.Algebra.Module.ZLattice.Basic
 public import TauCeti.Algebra.Module.ZLattice.Basic
 import Mathlib.LinearAlgebra.Dimension.Localization
 import TauCeti.Algebra.Module.ZLattice.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The lattice induced on the kernel of a lattice-preserving map
 
-Let `L` be a full lattice in a finite-dimensional real normed space `E`, and let `f : E → E'` be a
-linear map, over a normed field `K` such as `ℝ` or `ℂ`, which carries `L` into a discrete subgroup
-`L'` of `E'`. Then `L ∩ ker f` is a full lattice in the subspace `ker f`.
+Let $`L` be a full lattice in a finite-dimensional real normed space $`E`, and let $`f : E \to E'`
+be a linear map, over a normed field $`K` such as $`\mathbb{R}` or $`\mathbb{C}`, which carries $`L`
+into a discrete subgroup $`L'` of $`E'`. Then $`L \cap \ker f` is a full lattice in the subspace
+$`\ker f`.
 
-For complex tori this is the lattice of the identity component of the kernel: when `f` is
-complex linear, the kernel `f⁻¹(L') / L` of the induced homomorphism `E / L → E' / L'` has
-identity component the complex torus `ker f / (L ∩ ker f)`, and this file supplies its full
-lattice. That identity component is the image of `ker f / (L ∩ ker f) → E / L`
-(`Submodule.range_orbitRelQuotientMap_ker_subtype`), and this map is a closed embedding
-(`Submodule.isClosedEmbedding_orbitRelQuotientMap_subtype`) once `L ∩ ker f` is a full lattice.
+For complex tori this is the lattice of the identity component of the kernel: when $`f` is complex
+linear, the kernel $`f^{-1}(L') / L` of the induced homomorphism $`E / L \to E' / L'` has identity
+component the complex torus $`\ker f / (L \cap \ker f)`, and this file supplies its full lattice.
+That identity component is the image of $`\ker f / (L \cap \ker f) \to E / L`
+({name (scope := "TauCeti.Topology.Algebra.Module.DiscretePreimage")}`Submodule.range_orbitRelQuotientMap_ker_subtype`),
+and this map is a closed embedding
+({name (scope := "TauCeti.Algebra.Module.ZLattice.Quotient")}`Submodule.isClosedEmbedding_orbitRelQuotientMap_subtype`)
+once $`L \cap \ker f` is a full lattice.
 
-The hypothesis on `f` cannot be dropped: an irrational line through the lattice `ℤ²` in `ℝ²` is
-the kernel of a linear form, and it meets the lattice only in `0`.
+The hypothesis on $`f` cannot be dropped: an irrational line through the lattice $`\mathbb{Z}^2` in
+$`\mathbb{R}^2` is the kernel of a linear form, and it meets the lattice only in $`0`.
 
 ## Main results
 
-* `ZLattice.isZLattice_comap_ker_subtype`: if `f(L) ⊆ L'` with `L'` discrete, then `L ∩ ker f`
-  is a full lattice in `ker f`.
+* {forward}`ZLattice.isZLattice_comap_ker_subtype`: if $`f(L) \subseteq L'` with $`L'` discrete,
+  then $`L \cap \ker f` is a full lattice in $`\ker f`.
 
 ## References
 
-* Christina Birkenhake and Herbert Lange, *Complex Abelian Varieties*, second edition,
+* Christina Birkenhake and Herbert Lange, _Complex Abelian Varieties_, second edition,
   Grundlehren der mathematischen Wissenschaften 302, Springer, 2004, Chapter 1.
 -/
 
@@ -51,10 +57,10 @@ variable {K : Type*} [NormedField K] [NormedSpace ℝ K]
   [IsScalarTower ℝ K E']
   (L : Submodule ℤ E) [DiscreteTopology L] [IsZLattice ℝ L]
 
-/-- If a linear map `f` carries a full lattice `L` into a discrete subgroup `L'`, then
-`L ∩ ker f` is a full lattice in the subspace `ker f`. Taking `L' = f(L)`, it suffices that
-`f(L)` be discrete. For complex linear `f` this is the lattice of the complex torus
-`ker f / (L ∩ ker f)`. -/
+/-- If a linear map {lean}`f` carries a full lattice {lean}`L` into a discrete subgroup {lean}`L'`,
+then $`L \cap \ker f` is a full lattice in the subspace $`\ker f`. Taking $`L' = f(L)`, it suffices
+that $`f(L)` be discrete. For complex linear {lean}`f` this is the lattice of the complex torus
+$`\ker f / (L \cap \ker f)`. -/
 theorem isZLattice_comap_ker_subtype {L' : Submodule ℤ E'} [DiscreteTopology L'] (f : E →ₗ[K] E')
     (hf : L.map (f.restrictScalars ℤ) ≤ L') :
     IsZLattice ℝ (ZLattice.comap K L (LinearMap.ker f).subtype) where

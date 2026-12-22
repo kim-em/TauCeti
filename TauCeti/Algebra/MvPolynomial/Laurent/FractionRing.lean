@@ -9,6 +9,8 @@ public import Mathlib.RingTheory.Localization.FractionRing
 public import TauCeti.Algebra.MvPolynomial.Laurent.Polynomial
 import Mathlib.RingTheory.Localization.LocalizationLocalization
 
+set_option doc.verso true
+
 /-!
 # Laurent polynomials inside the polynomial fraction field
 

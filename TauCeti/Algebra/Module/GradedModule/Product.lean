@@ -9,11 +9,13 @@ public import TauCeti.Algebra.Module.GradedModule.Internal
 public import TauCeti.Algebra.DirectSum.Internal
 public import Mathlib.Algebra.GradedMulAction
 
+set_option doc.verso true
+
 /-!
 # Degreewise products of internally graded modules
 
 The product of graded modules consists of families with a common finite set of possible degrees.
-Its degree-`p` piece is the product of the degree-`p` pieces of the factors. The total module is
+Its degree-$`p` piece is the product of the degree-$`p` pieces of the factors. The total module is
 the range of the canonical map from the direct sum of these degreewise products to the product
 of the total modules. An arbitrary family of inhomogeneous elements need not belong to it.
 
@@ -24,7 +26,7 @@ differentials and degree-minus-one homotopies, as well as degree-zero graded mor
 ## References
 
 * Mathlib's direct-sum decomposition and module APIs.
-* `DirectSum.summand` and its decomposition from `TauCeti.Algebra.DirectSum.Internal`.
+* {name}`DirectSum.summand` and its decomposition from {module}`TauCeti.Algebra.DirectSum.Internal`.
 -/
 
 public section
@@ -41,7 +43,7 @@ variable {R : Type u} [Semiring R] {J : Type v} {M : J → Type w}
   [∀ j, AddCommMonoid (M j)] [∀ j, Module R (M j)]
   (G : ∀ j, InternalGrading R (M j) ℤ)
 
-/-- Families all of whose components have degree `p`. -/
+/-- Families all of whose components have degree {lean}`p`. -/
 def productPiece (p : ℤ) : Submodule R (∀ j, M j) :=
   Submodule.pi Set.univ fun j ↦ (G j).piece p
 
@@ -157,7 +159,7 @@ theorem productEquiv_apply (x : ⨁ p, productPiece G p) :
 noncomputable def product : InternalGrading R (productCarrier G) ℤ :=
   ofRangeCoe (productPiece G) (product_recompose_injective G)
 
-/-- An element of the graded product has degree `p` exactly when each component does. -/
+/-- An element of the graded product has degree {lean}`p` exactly when each component does. -/
 @[simp]
 theorem mem_product_piece_iff (p : ℤ) (x : productCarrier G) :
     x ∈ (product G).piece p ↔ ∀ j, x.val j ∈ (G j).piece p :=

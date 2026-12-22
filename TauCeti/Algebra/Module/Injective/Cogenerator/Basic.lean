@@ -9,41 +9,49 @@ public import Mathlib.LinearAlgebra.LeftExact
 public import TauCeti.Algebra.Module.Injective.Hom
 public import TauCeti.Algebra.Module.Torsion.QuotientLinearMap
 public import TauCeti.RingTheory.Length
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injective cogenerators over a commutative ring
 
-Let `R` be a commutative ring and `E` an injective `R`-module, with dual `D(M) = Hom_R(M, E)`.
-This file isolates what `E` must satisfy for `D` to behave like Matlis duality. If `E` receives a
-nonzero map from `R ⧸ 𝔪` for every maximal ideal `𝔪`, then `E` is a cogenerator. If moreover each
-`Hom_R(R ⧸ 𝔪, E)` has length one, then `D` preserves length, by induction on a composition series
-and exactness of `Hom_R(-, E)`, and the evaluation map `M → D(D(M))` is bijective for every module
-of finite length, an injective map between modules of the same finite length being bijective.
+Let $`R` be a commutative ring and $`E` an injective $`R`-module, with dual
+$`D(M) = \operatorname{Hom}_R(M, E)`. This file isolates what $`E` must satisfy for $`D` to behave
+like Matlis duality. If $`E` receives a nonzero map from $`R / \mathfrak{m}` for every maximal ideal
+$`\mathfrak{m}`, then $`E` is a cogenerator. If moreover each
+$`\operatorname{Hom}_R(R / \mathfrak{m}, E)` has length one, then $`D` preserves length, by
+induction on a composition series and exactness of $`\operatorname{Hom}_R(-, E)`, and the evaluation
+map $`M \to D(D(M))` is bijective for every module of finite length, an injective map between
+modules of the same finite length being bijective.
 
 ## Main results
 
-* `TauCeti.injective_applyₗ_of_forall_isMaximal`: an injective module receiving a nonzero map from
-  every `R ⧸ 𝔪` is a cogenerator.
-* `TauCeti.length_linearMap_of_isSimpleModule`: if each `Hom_R(R ⧸ 𝔪, E)` has length one, then so
-  does `Hom_R(S, E)` for every simple module `S`; injectivity of `E` is not needed.
-* `TauCeti.length_linearMap_of_forall_isMaximal` and `TauCeti.bijective_applyₗ_of_forall_isMaximal`:
-  if moreover `E` is injective, then `D` preserves length and biduality holds for modules of finite
-  length.
-* `TauCeti.exists_apply_ne_zero_of_forall_isMaximal` and `TauCeti.exists_apply_ne_zero_of_notMem`:
-  under the cogenerator hypothesis, `E` separates points, and points from submodules.
-* `TauCeti.injective_flip_of_surjective`: a surjective pairing into `E` is non-degenerate in the
-  other variable.
-* `TauCeti.bijective_of_injective_of_injective_flip`: a pairing into `E` that is non-degenerate in
-  both variables, one of which has finite length, identifies each side with the dual of the other.
-* `TauCeti.dualAnnihilatorOrderEmbedding`,
-  `TauCeti.isArtinian_of_isNoetherian_linearMap_of_forall_isMaximal`, and
-  `TauCeti.isNoetherian_of_isArtinian_linearMap_of_forall_isMaximal`: annihilation embeds the
-  submodule lattice into the opposite submodule lattice of the dual over any commuting scalar
+* {forward}`TauCeti.injective_applyₗ_of_forall_isMaximal`: an injective module receiving a nonzero
+  map from every $`R / \mathfrak{m}` is a cogenerator.
+* {forward}`TauCeti.length_linearMap_of_isSimpleModule`: if each
+  $`\operatorname{Hom}_R(R / \mathfrak{m}, E)` has length one, then so does
+  $`\operatorname{Hom}_R(S, E)` for every simple module $`S`; injectivity of $`E` is not needed.
+* {forward}`TauCeti.length_linearMap_of_forall_isMaximal` and
+  {forward}`TauCeti.bijective_applyₗ_of_forall_isMaximal`: if moreover $`E` is injective, then $`D`
+  preserves length and biduality holds for modules of finite length.
+* {forward}`TauCeti.exists_apply_ne_zero_of_forall_isMaximal` and
+  {forward}`TauCeti.exists_apply_ne_zero_of_notMem`: under the cogenerator hypothesis, $`E`
+  separates points, and points from submodules.
+* {forward}`TauCeti.injective_flip_of_surjective`: a surjective pairing into $`E` is non-degenerate
+  in the other variable.
+* {forward}`TauCeti.bijective_of_injective_of_injective_flip`: a pairing into $`E` that is
+  non-degenerate in both variables, one of which has finite length, identifies each side with the
+  dual of the other.
+* {forward}`TauCeti.dualAnnihilatorOrderEmbedding`,
+  {forward}`TauCeti.isArtinian_of_isNoetherian_linearMap_of_forall_isMaximal`, and
+  {forward}`TauCeti.isNoetherian_of_isArtinian_linearMap_of_forall_isMaximal`: annihilation embeds
+  the submodule lattice into the opposite submodule lattice of the dual over any commuting scalar
   semiring, so chain conditions transfer contravariantly.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Section II.3,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Section II.3,
   Theorem 3.3.
 * The Stacks Project, Section 47.7, Matlis duality, Tag 08Z1.
 -/
@@ -63,9 +71,10 @@ section Cogenerator
 variable {R : Type u} [CommRing R] {E : Type v} [AddCommGroup E] [Module R E]
   [Module.Injective R E] [Small.{v} R]
 
-/-- **A cogenerator test.** An injective module `E` that receives a nonzero map from `R ⧸ 𝔪` for
-every maximal ideal `𝔪` is a cogenerator: the evaluation map `M → Hom_R(Hom_R(M, E), E)` is
-injective for every module `M`. -/
+/-- *A cogenerator test.* An injective module {lean}`E` that receives a nonzero map from
+$`R / \mathfrak{m}` for every maximal ideal $`\mathfrak{m}` is a cogenerator: the evaluation map
+$`M \to \operatorname{Hom}_R(\operatorname{Hom}_R(M, E), E)` is injective for every module
+{lean}`M`. -/
 theorem injective_applyₗ_of_forall_isMaximal
     (hE : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Nontrivial (R ⧸ 𝔪 →ₗ[R] E))
     {M : Type w} [AddCommGroup M] [Module R M] :
@@ -86,8 +95,9 @@ theorem injective_applyₗ_of_forall_isMaximal
       (Submodule.mem_torsionBySet_iff _ _).mp x.prop ⟨r, hle (by simpa using hr)⟩
   exact hx (hg ▸ LinearMap.congr_fun hm g)
 
-/-- **`E` separates points.** If `E` is injective and receives a nonzero map from `R ⧸ 𝔪` for every
-maximal ideal `𝔪`, then every nonzero element of a module is detected by a linear map to `E`. -/
+/-- *{lean}`E` separates points.* If {lean}`E` is injective and receives a nonzero map from
+$`R / \mathfrak{m}` for every maximal ideal $`\mathfrak{m}`, then every nonzero element of a module
+is detected by a linear map to {lean}`E`. -/
 theorem exists_apply_ne_zero_of_forall_isMaximal
     (hE : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Nontrivial (R ⧸ 𝔪 →ₗ[R] E))
     {M : Type w} [AddCommGroup M] [Module R M] {m : M} (hm : m ≠ 0) :
@@ -97,9 +107,9 @@ theorem exists_apply_ne_zero_of_forall_isMaximal
   ext ψ
   simp [h ψ]
 
-/-- **`E` separates points from submodules.** Under the hypotheses of
-`TauCeti.exists_apply_ne_zero_of_forall_isMaximal`, an element outside a submodule `N` is detected
-by a linear map to `E` that vanishes on `N`. -/
+/-- *{lean}`E` separates points from submodules.* Under the hypotheses of
+{name}`TauCeti.exists_apply_ne_zero_of_forall_isMaximal`, an element outside a submodule {lean}`N`
+is detected by a linear map to {lean}`E` that vanishes on {lean}`N`. -/
 theorem exists_apply_ne_zero_of_notMem
     (hE : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Nontrivial (R ⧸ 𝔪 →ₗ[R] E))
     {M : Type w} [AddCommGroup M] [Module R M] {N : Submodule R M} {m : M} (hm : m ∉ N) :
@@ -109,9 +119,10 @@ theorem exists_apply_ne_zero_of_notMem
   exact ⟨ψ ∘ₗ N.mkQ, hψ, fun x hx ↦ by
     simp [(Submodule.Quotient.mk_eq_zero N).mpr hx]⟩
 
-/-- **A surjective pairing is non-degenerate in the other variable.** Under the hypotheses of
-`TauCeti.exists_apply_ne_zero_of_forall_isMaximal`, if every linear form on `N` is of the form
-`f m`, then `f.flip : N → Hom_R(M, E)` is injective. -/
+/-- *A surjective pairing is non-degenerate in the other variable.* Under the hypotheses of
+{name}`TauCeti.exists_apply_ne_zero_of_forall_isMaximal`, if every linear form on {lean}`N` is of
+the form $`f(m)`, then the flipped pairing $`N \to \operatorname{Hom}_R(M, E)` of $`f` is injective.
+-/
 theorem injective_flip_of_surjective
     (hE : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Nontrivial (R ⧸ 𝔪 →ₗ[R] E)) {M N : Type*}
     [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] {f : M →ₗ[R] N →ₗ[R] E}
@@ -128,8 +139,8 @@ variable (hE : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Nontrivial (R ⧸ 𝔪 →
   (S : Type*) [Semiring S] [Module S E] [SMulCommClass R S E]
 include hE
 
-/-- Restriction kernels in the `E`-dual reverse and reflect inclusion of submodules when `E`
-is an injective cogenerator. -/
+/-- Restriction kernels in the {lean}`E`-dual reverse and reflect inclusion of submodules when
+{lean}`E` is an injective cogenerator. -/
 theorem ker_lcomp_subtype_le_iff_ge_of_forall_isMaximal
     {M : Type w} [AddCommGroup M] [Module R M] (N P : Submodule R M) :
     ker (N.subtype.lcomp S E) ≤ ker (P.subtype.lcomp S E) ↔ P ≤ N := by
@@ -146,13 +157,14 @@ theorem ker_lcomp_subtype_le_iff_ge_of_forall_isMaximal
     exact LinearMap.congr_fun hf ⟨x, h x.property⟩
 
 /-- Dual annihilation embeds the submodule lattice into the opposite lattice of submodules of the
-`E`-dual. The dual scalars act on the target `E` and need only commute with `R`. -/
+{lean}`E`-dual. The dual scalars act on the target {lean}`E` and need only commute with {lean}`R`.
+-/
 def dualAnnihilatorOrderEmbedding {M : Type w} [AddCommGroup M] [Module R M] :
     Submodule R M ↪o (Submodule S (M →ₗ[R] E))ᵒᵈ :=
   OrderEmbedding.ofMapLEIff (fun N ↦ OrderDual.toDual (ker (N.subtype.lcomp S E)))
     (fun _ _ ↦ ker_lcomp_subtype_le_iff_ge_of_forall_isMaximal hE S _ _)
 
-/-- The dual annihilator embedding assigns to `N` the maps vanishing on `N`. -/
+/-- The dual annihilator embedding assigns to {lean}`N` the maps vanishing on {lean}`N`. -/
 @[simp]
 theorem dualAnnihilatorOrderEmbedding_apply {M : Type w} [AddCommGroup M] [Module R M]
     (N : Submodule R M) :
@@ -181,8 +193,9 @@ variable (hE : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Module.length R (R ⧸ �
 include hE
 
 omit [Module.Injective R E] [Small.{v} R] in
-/-- If `Hom_R(R ⧸ 𝔪, E)` has length one for every maximal ideal `𝔪`, then `Hom_R(S, E)` has
-length one for every simple module `S`. -/
+/-- If $`\operatorname{Hom}_R(R / \mathfrak{m}, E)` has length one for every maximal ideal
+$`\mathfrak{m}`, then $`\operatorname{Hom}_R(S, E)` has length one for every simple module
+{lean}`S`. -/
 theorem length_linearMap_of_isSimpleModule {S : Type w} [AddCommGroup S] [Module R S]
     [IsSimpleModule R S] : Module.length R (S →ₗ[R] E) = 1 := by
   obtain ⟨𝔪, h𝔪, ⟨e⟩⟩ := isSimpleModule_iff_quot_maximal.mp ‹IsSimpleModule R S›
@@ -190,8 +203,8 @@ theorem length_linearMap_of_isSimpleModule {S : Type w} [AddCommGroup S] [Module
   exact hE 𝔪 h𝔪
 
 omit [Module.Injective R E] [Small.{v} R] in
-/-- If `Hom_R(R ⧸ 𝔪, E)` has length one, it is nontrivial: the cogenerator hypothesis of
-`TauCeti.injective_applyₗ_of_forall_isMaximal`. -/
+/-- If $`\operatorname{Hom}_R(R / \mathfrak{m}, E)` has length one, it is nontrivial: the
+cogenerator hypothesis of {name}`TauCeti.injective_applyₗ_of_forall_isMaximal`. -/
 theorem nontrivial_linearMap_of_isMaximal (𝔪 : Ideal R) (h𝔪 : 𝔪.IsMaximal) :
     Nontrivial (R ⧸ 𝔪 →ₗ[R] E) :=
   Module.length_pos_iff.mp (by rw [hE 𝔪 h𝔪]; exact zero_lt_one)
@@ -212,9 +225,10 @@ private theorem length_linearMap_of_isFiniteLength {M : Type w} [AddCommGroup M]
       ih, length_linearMap_of_isSimpleModule hE (S := M ⧸ N), Module.length_eq_one R (M ⧸ N),
       add_comm]
 
-/-- **The dual preserves length.** If `E` is injective and `Hom_R(R ⧸ 𝔪, E)` has length one for
-every maximal ideal `𝔪`, then `Hom_R(M, E)` has the same length as `M`, for every module `M`. In
-particular `M` has finite length exactly when its dual does. -/
+/-- *The dual preserves length.* If {lean}`E` is injective and
+$`\operatorname{Hom}_R(R / \mathfrak{m}, E)` has length one for every maximal ideal $`\mathfrak{m}`,
+then $`\operatorname{Hom}_R(M, E)` has the same length as {lean}`M`, for every module {lean}`M`. In
+particular {lean}`M` has finite length exactly when its dual does. -/
 theorem length_linearMap_of_forall_isMaximal (M : Type w) [AddCommGroup M] [Module R M] :
     Module.length R (M →ₗ[R] E) = Module.length R M := by
   by_cases hM : IsFiniteLength R M
@@ -228,9 +242,10 @@ theorem length_linearMap_of_forall_isMaximal (M : Type w) [AddCommGroup M] [Modu
   rw [← Module.length_ne_top_iff, not_not] at hM hD
   rw [hM, hD]
 
-/-- **Biduality for modules of finite length.** If `E` is injective and `Hom_R(R ⧸ 𝔪, E)` has
-length one for every maximal ideal `𝔪`, then the evaluation map `M → Hom_R(Hom_R(M, E), E)` is
-bijective for every module `M` of finite length. -/
+/-- *Biduality for modules of finite length.* If {lean}`E` is injective and
+$`\operatorname{Hom}_R(R / \mathfrak{m}, E)` has length one for every maximal ideal $`\mathfrak{m}`,
+then the evaluation map $`M \to \operatorname{Hom}_R(\operatorname{Hom}_R(M, E), E)` is bijective
+for every module {lean}`M` of finite length. -/
 theorem bijective_applyₗ_of_forall_isMaximal {M : Type w} [AddCommGroup M] [Module R M]
     (hM : IsFiniteLength R M) :
     Function.Bijective (LinearMap.applyₗ : M →ₗ[R] (M →ₗ[R] E) →ₗ[R] E) := by
@@ -239,10 +254,11 @@ theorem bijective_applyₗ_of_forall_isMaximal {M : Type w} [AddCommGroup M] [Mo
   refine ⟨hinj, surjective_of_injective_of_length_eq hinj (Module.length_ne_top_iff.mpr hM) ?_⟩
   rw [length_linearMap_of_forall_isMaximal hE, length_linearMap_of_forall_isMaximal hE]
 
-/-- **A pairing that is non-degenerate in both variables is perfect** once one side has finite
-length. If `E` is injective and `Hom_R(R ⧸ 𝔪, E)` has length one for every maximal ideal `𝔪`, and
-`f : M → Hom_R(N, E)` and its flip `N → Hom_R(M, E)` are injective with `N` of finite length, then
-`M` has finite length and both maps are bijective. -/
+/-- *A pairing that is non-degenerate in both variables is perfect* once one side has finite length.
+If {lean}`E` is injective and $`\operatorname{Hom}_R(R / \mathfrak{m}, E)` has length one for every
+maximal ideal $`\mathfrak{m}`, and $`f : M \to \operatorname{Hom}_R(N, E)` and its flip
+$`N \to \operatorname{Hom}_R(M, E)` are injective with {lean}`N` of finite length, then {lean}`M`
+has finite length and both maps are bijective. -/
 theorem bijective_of_injective_of_injective_flip {M N : Type*} [AddCommGroup M] [Module R M]
     [AddCommGroup N] [Module R N] {f : M →ₗ[R] N →ₗ[R] E} (hf : Function.Injective f)
     (hf' : Function.Injective f.flip) (hN : IsFiniteLength R N) :

@@ -6,14 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Module.Submodule.Quotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Submodules strictly between two submodules
 
-For submodules `p ≤ q` of a module `M` and a copy `r` of `p` inside `q`, the interval
-correspondence `Submodule.iccOrderIsoQuotientOfMapEq` sends `p` to `⊥` and `q` to `⊤`. It
-therefore restricts to an order isomorphism `Submodule.iooOrderIsoQuotientOfMapEq` between the
-submodules strictly between `p` and `q` and the proper nonzero submodules of `q ⧸ r`.
+For submodules $`p \le q` of a module $`M` and a copy $`r` of $`p` inside $`q`, the interval
+correspondence {name}`Submodule.iccOrderIsoQuotientOfMapEq` sends $`p` to $`\bot` and $`q` to
+$`\top`. It therefore restricts to an order isomorphism
+{forward}`Submodule.iooOrderIsoQuotientOfMapEq` between the submodules strictly between $`p` and
+$`q` and the proper nonzero submodules of $`q / r`.
 -/
 
 public section
@@ -22,9 +26,9 @@ namespace Submodule
 
 variable {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
 
-/-- The submodules strictly between `p` and `q` correspond to the proper nonzero submodules of
-`q ⧸ r`, for a copy `r` of `p` inside `q`: this is the interval correspondence
-`Submodule.iccOrderIsoQuotientOfMapEq` restricted to the open interval. -/
+/-- The submodules strictly between {lean}`p` and {lean}`q` correspond to the proper nonzero
+submodules of $`q / r`, for a copy {lean}`r` of {lean}`p` inside {lean}`q`: this is the interval
+correspondence {name}`Submodule.iccOrderIsoQuotientOfMapEq` restricted to the open interval. -/
 def iooOrderIsoQuotientOfMapEq {p q : Submodule R M} (r : Submodule R q)
     (hr : r.map q.subtype = p) :
     Set.Ioo p q ≃o {W : Submodule R (q ⧸ r) // W ≠ ⊥ ∧ W ≠ ⊤} :=
@@ -58,8 +62,8 @@ theorem mk_mem_iooOrderIsoQuotientOfMapEq_iff {p q : Submodule R M} (r : Submodu
   rw [iooOrderIsoQuotientOfMapEq]
   exact mk_mem_iccOrderIsoQuotientOfMapEq_iff r hr _ x
 
-/-- An ambient representative belongs to the submodule corresponding to `W` in the open-interval
-correspondence exactly when its quotient class belongs to `W`. -/
+/-- An ambient representative belongs to the submodule corresponding to {lean}`W` in the
+open-interval correspondence exactly when its quotient class belongs to {lean}`W`. -/
 @[simp]
 theorem mem_iooOrderIsoQuotientOfMapEq_symm_apply_iff {p q : Submodule R M} (r : Submodule R q)
     (hr : r.map q.subtype = p) (W : {W : Submodule R (q ⧸ r) // W ≠ ⊥ ∧ W ≠ ⊤}) (x : q) :

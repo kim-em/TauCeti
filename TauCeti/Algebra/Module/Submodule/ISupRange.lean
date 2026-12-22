@@ -8,20 +8,24 @@ module
 public import Mathlib.Algebra.Module.Submodule.Range
 import Mathlib.LinearAlgebra.Span.Basic
 import TauCeti.Algebra.Group.Action.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Modules spanned by the ranges of a family of linear maps
 
-Let `g a : P a →ₗ[R] M` be linear maps whose ranges span `M`. A property of vectors of `M` that
-holds on every `g a x` and is closed under `0` and `+` holds on all of `M`. In particular, if an
-element `u` of `R` acts locally nilpotently on every `P a`, then it acts locally nilpotently on
-`M`.
+Let $`g(a) \colon P(a) \to M` ($`R`-linear) be linear maps whose ranges span $`M`. A property of
+vectors of $`M` that holds on every $`g(a)(x)` and is closed under $`0` and $`+` holds on all of
+$`M`. In particular, if an element $`u` of $`R` acts locally nilpotently on every $`P(a)`, then it
+acts locally nilpotently on $`M`.
 
 ## Main results
 
-* `TauCeti.iSup_range_induction`: induction over a module spanned by the ranges of linear maps.
-* `TauCeti.exists_pow_smul_eq_zero_of_iSup_range`: local nilpotence of the action of `u : R`
-  passes to a module spanned by the ranges of linear maps.
+* {forward}`TauCeti.iSup_range_induction`: induction over a module spanned by the ranges of linear
+  maps.
+* {forward}`TauCeti.exists_pow_smul_eq_zero_of_iSup_range`: local nilpotence of the action of
+  $`u : R` passes to a module spanned by the ranges of linear maps.
 -/
 
 public section
@@ -31,8 +35,8 @@ namespace TauCeti
 variable {R M α : Type*} {P : α → Type*} [Semiring R] [AddCommMonoid M] [Module R M]
   [∀ a, AddCommMonoid (P a)] [∀ a, Module R (P a)] (g : ∀ a, P a →ₗ[R] M)
 
-/-- Induction over a module spanned by the ranges of linear maps `g a`: a property holding on
-every `g a x` and closed under `0` and `+` holds on every vector. -/
+/-- Induction over a module spanned by the ranges of linear maps $`g(a)`: a property holding on
+every $`g(a)(x)` and closed under $`0` and $`+` holds on every vector. -/
 @[elab_as_elim]
 theorem iSup_range_induction (hg : ⨆ a, LinearMap.range (g a) = ⊤) {p : M → Prop}
     (image : ∀ a x, p (g a x)) (zero : p 0) (add : ∀ x y, p x → p y → p (x + y)) (m : M) :
@@ -42,8 +46,8 @@ theorem iSup_range_induction (hg : ⨆ a, LinearMap.range (g a) = ⊤) {p : M �
   obtain ⟨x, rfl⟩ := hx
   exact image a x
 
-/-- If `u` acts locally nilpotently on each `P a`, it acts locally nilpotently on a module spanned
-by the ranges of linear maps `g a : P a →ₗ[R] M`. -/
+/-- If {lean}`u` acts locally nilpotently on each $`P(a)`, it acts locally nilpotently on a module
+spanned by the ranges of linear maps $`g(a) \colon P(a) \to M` ($`R`-linear). -/
 theorem exists_pow_smul_eq_zero_of_iSup_range (hg : ⨆ a, LinearMap.range (g a) = ⊤) {u : R}
     (hP : ∀ a (x : P a), ∃ n : ℕ, u ^ n • x = 0) (m : M) : ∃ n : ℕ, u ^ n • m = 0 := by
   induction m using iSup_range_induction g hg with

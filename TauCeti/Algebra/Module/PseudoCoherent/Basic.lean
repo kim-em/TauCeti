@@ -19,62 +19,69 @@ import Mathlib.RingTheory.Finiteness.Projective
 import TauCeti.Algebra.Exact.Basic
 import TauCeti.Algebra.Module.Equiv.Basic
 import TauCeti.LinearAlgebra.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudocoherent modules
 
-A module `M` over a ring `R` is *`m`-pseudocoherent*, for `m ∈ ℕ ∪ {∞}`, when it has a resolution
-`⋯ → F₁ → F₀ → M → 0` by finite free modules that is exact at `M, F₀, …, F_{m-1}`: only the terms
-`F₀, …, F_m` of the resolution matter. It is *pseudocoherent* when it is `∞`-pseudocoherent. The
-notion is a property of the module alone. A module is `0`-pseudocoherent exactly when it is finitely
-generated and `1`-pseudocoherent exactly when it is finitely presented. Over a coherent ring, for
-instance a noetherian ring, every finitely presented module is pseudocoherent, but in general
-`m`-pseudocoherence becomes strictly stronger as `m` grows. Pseudocoherent modules replace finitely
-presented ones in the module theory of sheafy rings that are not noetherian.
+A module $`M` over a ring $`R` is _$`m`-pseudocoherent_, for $`m \in \mathbb{N} \cup \{\infty\}`,
+when it has a resolution $`\cdots \to F_1 \to F_0 \to M \to 0` by finite free modules that is exact
+at $`M, F_0, \ldots, F_{m-1}`: only the terms $`F_0, \ldots, F_m` of the resolution matter. It is
+_pseudocoherent_ when it is $`\infty`-pseudocoherent. The notion is a property of the module alone.
+A module is $`0`-pseudocoherent exactly when it is finitely generated and $`1`-pseudocoherent
+exactly when it is finitely presented. Over a coherent ring, for instance a noetherian ring, every
+finitely presented module is pseudocoherent, but in general $`m`-pseudocoherence becomes strictly
+stronger as $`m` grows. Pseudocoherent modules replace finitely presented ones in the module theory
+of sheafy rings that are not noetherian.
 
-The predicate `TauCeti.Huber.IsPseudoCoherentOver R M m` uses coordinate resolutions: the terms are
-the modules `Fin k → R`, and exactness is `Function.Exact`.
+The predicate {forward}`TauCeti.Huber.IsPseudoCoherentOver` applied to $`R`, $`M` and $`m` uses
+coordinate resolutions: the terms are the modules {forward_lean}`Fin k → R`, and exactness is
+{name}`Function.Exact`.
 
-The main results describe pseudocoherence one degree at a time. `M` is `(m + 1)`-pseudocoherent
-exactly when the kernel of a surjection onto `M` from a finite free module is `m`-pseudocoherent,
+The main results describe pseudocoherence one degree at a time. $`M` is $`(m + 1)`-pseudocoherent
+exactly when the kernel of a surjection onto $`M` from a finite free module is $`m`-pseudocoherent,
 and then the kernel of every surjection from a finitely generated projective module is
-`m`-pseudocoherent. The second statement rests on Schanuel's lemma
-(`TauCeti.exists_linearEquiv_comp_fst_eq_comp_snd_comp`). It allows a resolution to be extended one
-step at a time, which shows that pseudocoherence is pseudocoherence in every finite degree.
+$`m`-pseudocoherent. The second statement rests on Schanuel's lemma
+({name}`TauCeti.exists_linearEquiv_comp_fst_eq_comp_snd_comp`). It allows a resolution to be
+extended one step at a time, which shows that pseudocoherence is pseudocoherence in every finite
+degree.
 
 ## Main definitions
 
-* `TauCeti.Huber.IsPseudoCoherentOver R M m`: `M` has a finite free resolution exact at
-  `M, F₀, …, F_{m-1}`.
+* {forward}`TauCeti.Huber.IsPseudoCoherentOver` applied to $`R`, $`M` and $`m`: $`M` has a finite
+  free resolution exact at $`M, F_0, \ldots, F_{m-1}`.
 
 ## Main results
 
-* `TauCeti.Huber.IsPseudoCoherentOver.of_ringEquiv`: pseudocoherence transports along a semilinear
-  equivalence over a ring isomorphism.
-* `TauCeti.Huber.IsPseudoCoherentOver.zero_iff`, `TauCeti.Huber.IsPseudoCoherentOver.one_iff`:
-  `0`-pseudocoherent means finitely generated, and `1`-pseudocoherent means finitely presented.
-* `TauCeti.Huber.IsPseudoCoherentOver.succ_iff_ker`: for a surjection `f` from a finite free
-  module, `M` is `(m + 1)`-pseudocoherent exactly when `ker f` is `m`-pseudocoherent.
-* `TauCeti.Huber.IsPseudoCoherentOver.ker_of_projective`: the kernel of a surjection from a
-  finitely generated projective module onto an `(m + 1)`-pseudocoherent module is
-  `m`-pseudocoherent.
-* `TauCeti.Huber.IsPseudoCoherentOver.top_iff`: a module is pseudocoherent exactly when it is
-  `m`-pseudocoherent for every natural number `m`.
-* `TauCeti.Huber.IsPseudoCoherentOver.of_projective`: finitely generated projective modules are
-  pseudocoherent.
-* `TauCeti.Huber.IsPseudoCoherentOver.prod`: products of `m`-pseudocoherent modules are
-  `m`-pseudocoherent.
-* `TauCeti.Huber.IsPseudoCoherentOver.pi`: finite products of `m`-pseudocoherent modules are
-  `m`-pseudocoherent.
-* `TauCeti.Huber.IsPseudoCoherentOver.of_isCoherentRing`,
-  `TauCeti.Huber.IsPseudoCoherentOver.top_iff_finitePresentation`: over a coherent ring, a module
-  is pseudocoherent exactly when it is finitely presented.
-* `TauCeti.Huber.IsPseudoCoherentOver.of_isNoetherianRing`: over a noetherian ring, finitely
-  generated modules are pseudocoherent.
+* {forward}`TauCeti.Huber.IsPseudoCoherentOver.of_ringEquiv`: pseudocoherence transports along a
+  semilinear equivalence over a ring isomorphism.
+* {forward}`TauCeti.Huber.IsPseudoCoherentOver.zero_iff`,
+  {forward}`TauCeti.Huber.IsPseudoCoherentOver.one_iff`: $`0`-pseudocoherent means finitely
+  generated, and $`1`-pseudocoherent means finitely presented.
+* {forward}`TauCeti.Huber.IsPseudoCoherentOver.succ_iff_ker`: for a surjection $`f` from a finite
+  free module, $`M` is $`(m + 1)`-pseudocoherent exactly when $`\ker f` is $`m`-pseudocoherent.
+* {forward}`TauCeti.Huber.IsPseudoCoherentOver.ker_of_projective`: the kernel of a surjection from a
+  finitely generated projective module onto an $`(m + 1)`-pseudocoherent module is
+  $`m`-pseudocoherent.
+* {forward}`TauCeti.Huber.IsPseudoCoherentOver.top_iff`: a module is pseudocoherent exactly when it
+  is $`m`-pseudocoherent for every natural number $`m`.
+* {forward}`TauCeti.Huber.IsPseudoCoherentOver.of_projective`: finitely generated projective modules
+  are pseudocoherent.
+* {forward}`TauCeti.Huber.IsPseudoCoherentOver.prod`: products of $`m`-pseudocoherent modules are
+  $`m`-pseudocoherent.
+* {forward}`TauCeti.Huber.IsPseudoCoherentOver.pi`: finite products of $`m`-pseudocoherent modules
+  are $`m`-pseudocoherent.
+* {forward}`TauCeti.Huber.IsPseudoCoherentOver.of_isCoherentRing`,
+  {forward}`TauCeti.Huber.IsPseudoCoherentOver.top_iff_finitePresentation`: over a coherent ring, a
+  module is pseudocoherent exactly when it is finitely presented.
+* {forward}`TauCeti.Huber.IsPseudoCoherentOver.of_isNoetherianRing`: over a noetherian ring,
+  finitely generated modules are pseudocoherent.
 
 ## References
 
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory, II: Imperfect period rings*, §1.1,
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory, II: Imperfect period rings_, §1.1,
   Definition 1.1.1 and Remark 1.1.6.
 * The Stacks Project, Tags 064Q, 064T, 064U and 066E (with the index negated).
 -/
@@ -91,20 +98,23 @@ section Definition
 
 variable (R : Type u) (M : Type v) [Ring R] [AddCommGroup M] [Module R M]
 
-/-- `M` is *`m`-pseudocoherent* over `R`: it has a resolution `⋯ → F₁ → F₀ → M → 0` by finite free
-modules `Fᵢ = Fin (n i) → R`, with augmentation `ε` and differentials `d i : Fᵢ₊₁ → Fᵢ`, which is
-exact at `M, F₀, …, F_{m-1}`. Thus `0`-pseudocoherent means finitely generated,
-`1`-pseudocoherent means finitely presented, and for `m = ⊤` the whole resolution is exact
-(Kedlaya–Liu II, Definition 1.1.1; Stacks, Tag 064T, with the index negated). -/
+/-- {lean}`M` is _{lean}`m`-pseudocoherent_ over {lean}`R`: it has a resolution
+$`\cdots \to F_1 \to F_0 \to M \to 0` by finite free modules
+$`F_i = \operatorname{Fin}(n(i)) \to R`, with augmentation $`\varepsilon` and differentials
+$`d i : F_{i+1} \to F_i`, which is exact at $`M, F_0, \ldots, F_{m-1}`. Thus $`0`-pseudocoherent
+means finitely generated, $`1`-pseudocoherent means finitely presented, and for $`m = \top` the
+whole resolution is exact (Kedlaya–Liu II, Definition 1.1.1; Stacks, Tag 064T, with the index
+negated). -/
 def IsPseudoCoherentOver (m : ℕ∞) : Prop :=
   ∃ (n : ℕ → ℕ) (d : ∀ i, (Fin (n (i + 1)) → R) →ₗ[R] (Fin (n i) → R))
     (ε : (Fin (n 0) → R) →ₗ[R] M),
     Function.Surjective ε ∧ (1 ≤ m → Function.Exact (d 0) ε) ∧
       ∀ i : ℕ, ((i + 2 : ℕ) : ℕ∞) ≤ m → Function.Exact (d (i + 1)) (d i)
 
-/-- `M` is `m`-pseudocoherent over `R` if and only if it has a resolution
-`⋯ → Fin (n 1) → R → Fin (n 0) → R → M → 0`, with augmentation `ε` and differentials `d i`, that is
-exact at `M, F₀, …, F_{m-1}`. -/
+/-- {lean}`M` is {lean}`m`-pseudocoherent over {lean}`R` if and only if it has a resolution
+$`\cdots \to (\operatorname{Fin}(n(1)) \to R) \to (\operatorname{Fin}(n(0)) \to R) \to M \to 0`,
+with augmentation $`\varepsilon` and differentials $`d(i)`, that is exact at
+$`M, F_0, \ldots, F_{m-1}`. -/
 theorem isPseudoCoherentOver_iff (m : ℕ∞) :
     IsPseudoCoherentOver R M m ↔
       ∃ (n : ℕ → ℕ) (d : ∀ i, (Fin (n (i + 1)) → R) →ₗ[R] (Fin (n i) → R))
@@ -120,7 +130,7 @@ namespace IsPseudoCoherentOver
 variable {R : Type u} {M : Type v} {N : Type w} [Ring R] [AddCommGroup M] [Module R M]
   [AddCommGroup N] [Module R N] {m : ℕ∞}
 
-/-- An `m`-pseudocoherent module is `m'`-pseudocoherent for every `m' ≤ m`. -/
+/-- An {lean}`m`-pseudocoherent module is {lean}`m'`-pseudocoherent for every $`m' \le m`. -/
 theorem mono {m' : ℕ∞} (h : IsPseudoCoherentOver R M m) (hm : m' ≤ m) :
     IsPseudoCoherentOver R M m' := by
   obtain ⟨n, d, ε, hε, h₀, hd⟩ := h
@@ -128,8 +138,9 @@ theorem mono {m' : ℕ∞} (h : IsPseudoCoherentOver R M m) (hm : m' ≤ m) :
 
 omit [Module R N] in
 attribute [local instance] RingHomInvPair.of_ringEquiv RingHomInvPair.of_ringEquiv_symm in
-/-- **Pseudocoherence transports along ring isomorphisms.** If `σ : R ≃+* S` and `e : M → N` is a
-`σ`-semilinear equivalence, then `N` is `m`-pseudocoherent over `S` when `M` is over `R`. -/
+/-- *Pseudocoherence transports along ring isomorphisms.* If {lean}`σ : R ≃+* S` and $`e : M \to N`
+is a {lean}`σ`-semilinear equivalence, then {lean}`N` is {lean}`m`-pseudocoherent over {lean}`S`
+when {lean}`M` is over {lean}`R`. -/
 theorem of_ringEquiv {S : Type*} [Ring S] [Module S N] (σ : R ≃+* S)
     (e : M ≃ₛₗ[(σ : R →+* S)] N) (h : IsPseudoCoherentOver R M m) :
     IsPseudoCoherentOver S N m := by
@@ -152,15 +163,16 @@ theorem finite (h : IsPseudoCoherentOver R M m) : Module.Finite R M := by
   obtain ⟨_, _, ε, hε, _⟩ := h
   exact .of_surjective ε hε
 
-/-- `0`-pseudocoherent means finitely generated. -/
+/-- $`0`-pseudocoherent means finitely generated. -/
 @[simp]
 theorem zero_iff : IsPseudoCoherentOver R M 0 ↔ Module.Finite R M := by
   refine ⟨finite, fun _ ↦ ?_⟩
   obtain ⟨k, ε, hε⟩ := Module.Finite.exists_fin' R M
   exact ⟨fun _ ↦ k, fun _ ↦ 0, ε, hε, fun h ↦ absurd h (by simp), fun i hi ↦ absurd hi (by simp)⟩
 
-/-- **Pseudocoherence one degree at a time.** `M` is `(m + 1)`-pseudocoherent exactly when there is
-a surjection onto `M` from a finite free module whose kernel is `m`-pseudocoherent. -/
+/-- *Pseudocoherence one degree at a time.* {lean}`M` is $`(m + 1)`-pseudocoherent exactly when
+there is a surjection onto {lean}`M` from a finite free module whose kernel is
+{lean}`m`-pseudocoherent. -/
 theorem succ_iff :
     IsPseudoCoherentOver R M (m + 1) ↔ ∃ (k : ℕ) (f : (Fin k → R) →ₗ[R] M),
       Function.Surjective f ∧ IsPseudoCoherentOver R (ker f) m := by
@@ -185,7 +197,8 @@ theorem succ_iff :
     · rw [Nat.cast_add_one, ENat.add_le_add_iff_right ENat.one_ne_top] at hi
       exact hd i hi
 
-/-- The kernel of `g ∘ e` for a linear equivalence `e` is equivalent to the kernel of `g`. -/
+/-- The kernel of $`g \circ e` for a linear equivalence {lean}`e` is equivalent to the kernel of
+{lean}`g`. -/
 private theorem ker_comp_equiv_iff {F F' : Type*} [AddCommGroup F] [Module R F] [AddCommGroup F']
     [Module R F'] (g : F' →ₗ[R] M) (e : F ≃ₗ[R] F') :
     IsPseudoCoherentOver R (ker (g ∘ₗ e.toLinearMap)) m ↔ IsPseudoCoherentOver R (ker g) m := by
@@ -193,8 +206,8 @@ private theorem ker_comp_equiv_iff {F F' : Type*} [AddCommGroup F] [Module R F] 
     rw [ker_comp, Submodule.map_comap_eq_of_surjective e.surjective]
   exact ⟨of_equiv (e.ofSubmodules _ _ h), of_equiv (e.ofSubmodules _ _ h).symm⟩
 
-/-- A surjection from a finite free module with `m`-pseudocoherent kernel makes the target
-`(m + 1)`-pseudocoherent. -/
+/-- A surjection from a finite free module with {lean}`m`-pseudocoherent kernel makes the target
+$`(m + 1)`-pseudocoherent. -/
 private theorem succ_of_ker {F : Type*} [AddCommGroup F] [Module R F] [Module.Free R F]
     [Module.Finite R F] {f : F →ₗ[R] M} (hf : Function.Surjective f)
     (h : IsPseudoCoherentOver R (ker f) m) : IsPseudoCoherentOver R M (m + 1) := by
@@ -203,7 +216,7 @@ private theorem succ_of_ker {F : Type*} [AddCommGroup F] [Module R F] [Module.Fr
   exact succ_iff.mpr ⟨_, f ∘ₗ e.symm.toLinearMap, hf.comp e.symm.surjective,
     (ker_comp_equiv_iff f e.symm).mpr h⟩
 
-/-- **Finitely generated projective modules are `⊤`-pseudocoherent.** -/
+/-- *Finitely generated projective modules are {lean}`(⊤ : ℕ∞)`-pseudocoherent.* -/
 theorem of_projective [Module.Finite R M] [Module.Projective R M] :
     IsPseudoCoherentOver R M ⊤ := by
   -- For a splitting `π ∘ s = id` of a surjection `π : Rᵏ → M`, the idempotent `e = s ∘ π` gives
@@ -224,7 +237,7 @@ theorem of_projective [Module.Finite R M] [Module.Projective R M] :
     · simpa [Nat.not_even_iff_odd.mpr hi, Nat.even_add_one, Nat.not_even_iff_odd]
         using he.ker_eq_range_one_sub
 
-/-- `1`-pseudocoherent means finitely presented. -/
+/-- $`1`-pseudocoherent means finitely presented. -/
 @[simp]
 theorem one_iff : IsPseudoCoherentOver R M 1 ↔ Module.FinitePresentation R M := by
   rw [← zero_add (1 : ℕ∞), succ_iff]
@@ -245,7 +258,7 @@ theorem finitePresentation (h : IsPseudoCoherentOver R M m) (hm : 1 ≤ m) :
 /-! ### Products, and cancellation of free summands, in finite degrees
 
 Kernels of maps between finite free modules lie in the universe of the ring, so the inductions on
-the degree run there. A finitely generated module `M` is equivalent to a quotient of some `Rᵏ`,
+the degree run there. A finitely generated module $`M` is equivalent to a quotient of some $`R^k`,
 which lies in that universe. -/
 
 private theorem prod_nat_aux : ∀ (n : ℕ) {N₁ N₂ : Type u} [AddCommGroup N₁] [Module R N₁]
@@ -273,11 +286,11 @@ private theorem prod_nat {n : ℕ} (h₁ : IsPseudoCoherentOver R M n)
   let e₂ := f₂.quotKerEquivOfSurjective hf₂
   exact (prod_nat_aux n (h₁.of_equiv e₁.symm) (h₂.of_equiv e₂.symm)).of_equiv (e₁.prodCongr e₂)
 
-/-- **The Schanuel step.** If free summands can be cancelled in degree `n`, then the kernel of a
-surjection `f` from a finitely generated projective module `P` onto an `(n + 1)`-pseudocoherent
-module `M` is `n`-pseudocoherent. Compare `f` with a surjection `g : Rᵃ → M` whose kernel is
-`n`-pseudocoherent: by Schanuel's lemma `ker f × Rᵃ ≃ P × ker g`, and the right-hand side is
-`n`-pseudocoherent. -/
+/-- *The Schanuel step.* If free summands can be cancelled in degree {lean}`n`, then the kernel of a
+surjection {lean}`f` from a finitely generated projective module {lean}`P` onto an
+$`(n + 1)`-pseudocoherent module {lean}`M` is {lean}`n`-pseudocoherent. Compare {lean}`f` with a
+surjection $`g : R^a \to M` whose kernel is {lean}`n`-pseudocoherent: by Schanuel's lemma
+$`\ker f \times R^a \simeq P \times \ker g`, and the right-hand side is {lean}`n`-pseudocoherent. -/
 private theorem ker_nat_of_cancel {n : ℕ} {P : Type w} [AddCommGroup P] [Module R P]
     [Module.Finite R P] [Module.Projective R P]
     (hcancel : ∀ (K : Type w) [AddCommGroup K] [Module R K] (a : ℕ),
@@ -303,8 +316,8 @@ private theorem ker_nat_of_cancel {n : ℕ} {P : Type w} [AddCommGroup P] [Modul
     ((Submodule.prodEquiv _ _).trans ((LinearEquiv.refl R _).prodCongr Submodule.topEquiv))))
 
 /-- Cancellation of free summands in the universe of the ring, by induction on the degree: for a
-surjection `g : Rᵇ → K`, the kernel of `g × id : Rᵇ × Rᵃ → K × Rᵃ` is `ker g`, and it is
-`n`-pseudocoherent by the Schanuel step. -/
+surjection $`g : R^b \to K`, the kernel of $`g \times id : R^b \times R^a \to K \times R^a` is
+$`\ker g`, and it is {lean}`n`-pseudocoherent by the Schanuel step. -/
 private theorem cancel_nat_aux : ∀ (n : ℕ) (K : Type u) [AddCommGroup K] [Module R K] (a : ℕ),
     IsPseudoCoherentOver R (K × (Fin a → R)) n → IsPseudoCoherentOver R K n
   | 0, _, _, _, a, h =>
@@ -323,7 +336,8 @@ private theorem cancel_nat_aux : ∀ (n : ℕ) (K : Type u) [AddCommGroup K] [Mo
     exact ⟨b, g, hg, hk.of_equiv ((LinearEquiv.ofEq _ _ hker).trans
       ((Submodule.prodEquiv _ _).trans LinearEquiv.prodUnique))⟩
 
-/-- **Cancellation of free summands**: if `M × Rᵃ` is `n`-pseudocoherent, so is `M`. -/
+/-- *Cancellation of free summands*: if $`M \times R^a` is {lean}`n`-pseudocoherent, so is
+{lean}`M`. -/
 private theorem cancel_nat {n a : ℕ} (h : IsPseudoCoherentOver R (M × (Fin a → R)) n) :
     IsPseudoCoherentOver R M n := by
   have := h.finite
@@ -339,8 +353,9 @@ private theorem ker_nat {n : ℕ} {P : Type w} [AddCommGroup P] [Module R P]
 
 /-! ### Pseudocoherence in every finite degree -/
 
-/-- **Pseudocoherence is pseudocoherence in every finite degree.** `M` is `⊤`-pseudocoherent
-exactly when it is `m`-pseudocoherent for every natural number `m` (Stacks, Tag 064U). -/
+/-- *Pseudocoherence is pseudocoherence in every finite degree.* {lean}`M` is
+{lean}`(⊤ : ℕ∞)`-pseudocoherent exactly when it is $`m`-pseudocoherent for every natural number $`m`
+(Stacks, Tag 064U). -/
 theorem top_iff : IsPseudoCoherentOver R M ⊤ ↔ ∀ m : ℕ, IsPseudoCoherentOver R M m := by
   refine ⟨fun h m ↦ h.mono le_top, fun h ↦ ?_⟩
   -- A resolution is built one step at a time: the kernel of each chosen surjection from a finite
@@ -367,14 +382,14 @@ theorem top_iff : IsPseudoCoherentOver R M ⊤ ↔ ∀ m : ℕ, IsPseudoCoherent
     fun _ ↦ exact_iff.mpr (hrange (stage 0)).symm,
     fun i _ ↦ exact_iff.mpr (hrange (stage (i + 1))).symm⟩
 
-/-- **Products of `m`-pseudocoherent modules are `m`-pseudocoherent.** -/
+/-- *Products of {lean}`m`-pseudocoherent modules are {lean}`m`-pseudocoherent.* -/
 theorem prod (h₁ : IsPseudoCoherentOver R M m) (h₂ : IsPseudoCoherentOver R N m) :
     IsPseudoCoherentOver R (M × N) m := by
   induction m using ENat.recTopCoe with
   | top => exact top_iff.mpr fun n ↦ prod_nat (top_iff.mp h₁ n) (top_iff.mp h₂ n)
   | coe n => exact prod_nat h₁ h₂
 
-/-- **Finite products of `m`-pseudocoherent modules are `m`-pseudocoherent.** -/
+/-- *Finite products of {lean}`m`-pseudocoherent modules are {lean}`m`-pseudocoherent.* -/
 theorem pi {ι : Type*} [Finite ι] {M : ι → Type*} [∀ i, AddCommGroup (M i)]
     [∀ i, Module R (M i)] (h : ∀ i, IsPseudoCoherentOver R (M i) m) :
     IsPseudoCoherentOver R (∀ i, M i) m :=
@@ -382,9 +397,9 @@ theorem pi {ι : Type*} [Finite ι] {M : ι → Type*} [∀ i, AddCommGroup (M i
     (fun N _ _ ↦ IsPseudoCoherentOver R N m) (fun e h ↦ h.of_equiv e) (fun e h ↦ h.of_equiv e)
     (of_projective.mono le_top) (fun h₁ h₂ ↦ h₁.prod h₂) M h
 
-/-- **Kernels of surjections from projective modules.** If `M` is `(m + 1)`-pseudocoherent, the
-kernel of every surjection onto `M` from a finitely generated projective module is
-`m`-pseudocoherent. -/
+/-- *Kernels of surjections from projective modules.* If {lean}`M` is $`(m + 1)`-pseudocoherent, the
+kernel of every surjection onto {lean}`M` from a finitely generated projective module is
+{lean}`m`-pseudocoherent. -/
 theorem ker_of_projective {P : Type*} [AddCommGroup P] [Module R P] [Module.Finite R P]
     [Module.Projective R P] (h : IsPseudoCoherentOver R M (m + 1)) {f : P →ₗ[R] M}
     (hf : Function.Surjective f) : IsPseudoCoherentOver R (ker f) m := by
@@ -394,8 +409,9 @@ theorem ker_of_projective {P : Type*} [AddCommGroup P] [Module R P] [Module.Fini
     exact top_iff.mpr fun n ↦ ker_nat (top_iff.mp h (n + 1)) hf
   | coe n => exact ker_nat (by rwa [Nat.cast_succ]) hf
 
-/-- For a surjection `f` onto `M` from a finite free module, `M` is `(m + 1)`-pseudocoherent
-exactly when `ker f` is `m`-pseudocoherent (Stacks, Tag 064T, with the index negated). -/
+/-- For a surjection {lean}`f` onto {lean}`M` from a finite free module, {lean}`M` is
+$`(m + 1)`-pseudocoherent exactly when {lean}`ker f` is {lean}`m`-pseudocoherent (Stacks, Tag 064T,
+with the index negated). -/
 theorem succ_iff_ker {F : Type*} [AddCommGroup F] [Module R F] [Module.Free R F]
     [Module.Finite R F] {f : F →ₗ[R] M} (hf : Function.Surjective f) :
     IsPseudoCoherentOver R M (m + 1) ↔ IsPseudoCoherentOver R (ker f) m :=
@@ -409,7 +425,7 @@ private theorem of_isCoherent_aux [IsCoherentRing R] : ∀ (n : ℕ) (K : Type u
     rw [Nat.cast_succ]
     exact succ_iff.mpr ⟨k, f, hf, of_isCoherent_aux n _⟩
 
-/-- **Over a coherent ring, finitely presented modules are pseudocoherent.** The kernel of a
+/-- *Over a coherent ring, finitely presented modules are pseudocoherent.* The kernel of a
 surjection onto a finitely presented module from a finite free module is again finitely presented,
 being a finitely generated submodule of a coherent module, so a finite free resolution can be
 continued indefinitely. -/
@@ -419,12 +435,12 @@ theorem of_isCoherentRing [IsCoherentRing R] [Module.FinitePresentation R M] :
   obtain ⟨_, f, hf⟩ := Module.Finite.exists_fin' R M
   exact top_iff.mpr fun n ↦ (of_isCoherent_aux n _).of_equiv (f.quotKerEquivOfSurjective hf)
 
-/-- **Over a coherent ring, pseudocoherence is finite presentation.** -/
+/-- *Over a coherent ring, pseudocoherence is finite presentation.* -/
 theorem top_iff_finitePresentation [IsCoherentRing R] :
     IsPseudoCoherentOver R M ⊤ ↔ Module.FinitePresentation R M :=
   ⟨fun h ↦ h.finitePresentation le_top, fun _ ↦ of_isCoherentRing⟩
 
-/-- **Over a noetherian ring, finitely generated modules are pseudocoherent** (Stacks,
+/-- *Over a noetherian ring, finitely generated modules are pseudocoherent* (Stacks,
 Tag 066E). -/
 theorem of_isNoetherianRing [IsNoetherianRing R] [Module.Finite R M] :
     IsPseudoCoherentOver R M ⊤ :=

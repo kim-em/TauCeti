@@ -7,26 +7,30 @@ module
 
 public import Mathlib.Algebra.Module.Projective
 import TauCeti.Algebra.Module.LinearMap.CompHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting semilinear maps out of a projective module
 
-Let `σ : R →+* S` be a ring homomorphism, `P` a projective `R`-module and `F : M → N` a
-surjective `S`-linear map. Then every `σ`-semilinear map `P → N` lifts through `F` to a
-`σ`-semilinear map `P → M`. This is Mathlib's lifting property
-`Module.projective_lifting_property` applied to `M` and `N` with scalars restricted along `σ`,
-since a `σ`-semilinear map out of `P` is an `R`-linear map into the restricted module.
+Let $`\sigma` from $`R` to $`S` be a ring homomorphism, $`P` a projective $`R`-module and
+$`F : M \to N` a surjective $`S`-linear map. Then every $`\sigma`-semilinear map $`P \to N` lifts
+through $`F` to a $`\sigma`-semilinear map $`P \to M`. This is Mathlib's lifting property
+{name}`Module.projective_lifting_property` applied to $`M` and $`N` with scalars restricted along
+$`\sigma`, since a $`\sigma`-semilinear map out of $`P` is an $`R`-linear map into the restricted
+module.
 
 It is the form of the lifting property used to show that extension of scalars along a ring
-homomorphism of possibly noncommutative rings preserves projectivity: an `S`-linear map out of
-`S ⊗_R P` is the same as a `σ`-semilinear map out of `P`.
+homomorphism of possibly noncommutative rings preserves projectivity: an $`S`-linear map out of
+$`S \otimes_R P` is the same as a $`\sigma`-semilinear map out of $`P`.
 
 ## Main results
 
-* `Module.projective_lifting_property_semilinear`: semilinear maps out of a projective module lift
-  along surjective linear maps.
-* `Module.exists_surjective_projective_ker_of_semilinearEquiv`: a presentation with projective
-  kernel transports along a semilinear equivalence.
+* {forward}`Module.projective_lifting_property_semilinear`: semilinear maps out of a projective
+  module lift along surjective linear maps.
+* {forward}`Module.exists_surjective_projective_ker_of_semilinearEquiv`: a presentation with
+  projective kernel transports along a semilinear equivalence.
 -/
 
 public section
@@ -37,9 +41,9 @@ variable {R S : Type*} [Semiring R] [Semiring S] {σ : R →+* S}
   {P : Type*} [AddCommMonoid P] [Module R P]
   {M N : Type*} [AddCommMonoid M] [Module S M] [AddCommMonoid N] [Module S N]
 
-/-- **The lifting property of a projective module, for semilinear maps.** If `P` is a projective
-`R`-module and `F : M →ₗ[S] N` is surjective, then every `σ`-semilinear map `g : P → N` factors
-as `F ∘ h` for a `σ`-semilinear map `h : P → M`. -/
+/-- *The lifting property of a projective module, for semilinear maps.* If {lean}`P` is a projective
+{lean}`R`-module and {lean}`F : M →ₗ[S] N` is surjective, then every {lean}`σ`-semilinear map
+$`g : P \to N` factors as $`F \circ h` for a {lean}`σ`-semilinear map $`h : P \to M`. -/
 theorem projective_lifting_property_semilinear [Module.Projective R P] (F : M →ₗ[S] N)
     (hF : Function.Surjective F) (g : P →ₛₗ[σ] N) : ∃ h : P →ₛₗ[σ] M, F.comp h = g := by
   -- Restrict the scalars of `M` and `N` along `σ`, so that `F` and `g` become `R`-linear.
@@ -52,10 +56,10 @@ theorem projective_lifting_property_semilinear [Module.Projective R P] (F : M �
   exact ⟨{ h.toAddMonoidHom with map_smul' := h.map_smul },
     LinearMap.ext fun p ↦ by simpa using LinearMap.congr_fun hh p⟩
 
-/-- **A presentation with projective kernel transports along a semilinear equivalence.** Let
-`Φ : R ≃+* R'` be a ring isomorphism and `e : M ≃ₛₗ[Φ] M'` a `Φ`-semilinear equivalence. If `M'` is
-a quotient `(ι → R') → M'` by a projective kernel, then so is `M` as a quotient of
-`ι → R`. -/
+/-- *A presentation with projective kernel transports along a semilinear equivalence.* Let
+{lean}`Φ : R ≃+* R'` be a ring isomorphism and {lean}`e : M ≃ₛₗ[Φ] M'` a {lean}`Φ`-semilinear
+equivalence. If {lean}`M'` is a quotient $`(\iota \to R') \to M'` by a projective kernel, then so is
+{lean}`M` as a quotient of $`\iota \to R`. -/
 theorem exists_surjective_projective_ker_of_semilinearEquiv {R R' : Type*} [Semiring R]
     [Semiring R'] {M M' : Type*} [AddCommMonoid M] [Module R M] [AddCommMonoid M']
     [Module R' M'] (Φ : R ≃+* R') [RingHomInvPair (Φ : R →+* R') (Φ.symm : R' →+* R)]

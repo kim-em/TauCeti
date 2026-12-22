@@ -10,25 +10,32 @@ public import TauCeti.Algebra.Module.ZLattice.Family.Fiber
 public import TauCeti.Topology.Algebra.Module.Quotient
 public import TauCeti.Topology.Category.TopCat.Fiber
 import Mathlib.Topology.Homeomorph.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lattice re-marking of period quotients
 
-Precomposing a period family `P : Y → Λ →ₗ[ℤ] E` with a `ℤ`-linear equivalence `α : Λ' ≃ₗ[ℤ] Λ`
-leaves `LinearMap.range (P y)` and the orbits on `Y × E` unchanged, without requiring any basis,
-injectivity, discreteness, or fullness hypothesis:
+Precomposing a period family $`P`, which assigns to each $`y \in Y` a $`\mathbb{Z}`-linear map from
+$`\Lambda` to $`E`, with a $`\mathbb{Z}`-linear equivalence $`\alpha` from $`\Lambda'` to $`\Lambda`
+leaves {name}`LinearMap.range` of $`P(y)` and the orbits on $`Y \times E` unchanged, without
+requiring any basis, injectivity, discreteness, or fullness hypothesis:
 
-* `TauCeti.torusFamilyRemarkHomeomorph`: the homeomorphism `(Y × E)/Λ' ≃ₜ (Y × E)/Λ` over `Y`.
-* `TauCeti.torusFamilyProjection_remarkHomeomorph`, `TauCeti.torusFamilyRemarkCommSq`:
-  compatibility with `torusFamilyProjection` and commutative square over `𝟙 (TopCat.of Y)`.
-* `TauCeti.torusFamilyRemarkCommSq_fiberMap_fiberHomeomorph`,
-  `TauCeti.torusFamilyRemarkCommSq_fiberMap_comp_fiberHomeomorph`,
-  `TauCeti.isIso_torusFamilyRemarkCommSq_fiberMap`: compatibility with
-  `TauCeti.torusFamilyFiberHomeomorph` and fiber isomorphism in `TopCat`.
+* {forward}`TauCeti.torusFamilyRemarkHomeomorph`: the homeomorphism from $`(Y \times E)/\Lambda'` to
+  $`(Y \times E)/\Lambda` over $`Y`.
+* {forward}`TauCeti.torusFamilyProjection_remarkHomeomorph`,
+  {forward}`TauCeti.torusFamilyRemarkCommSq`: compatibility with
+  {name (full := TauCeti.torusFamilyProjection)}`torusFamilyProjection` and commutative square over
+  the identity morphism of {name}`TopCat.of` $`Y`.
+* {forward}`TauCeti.torusFamilyRemarkCommSq_fiberMap_fiberHomeomorph`,
+  {forward}`TauCeti.torusFamilyRemarkCommSq_fiberMap_comp_fiberHomeomorph`,
+  {forward}`TauCeti.isIso_torusFamilyRemarkCommSq_fiberMap`: compatibility with
+  {name}`TauCeti.torusFamilyFiberHomeomorph` and fiber isomorphism in {name}`TopCat`.
 
 ## References
 
-* C. Birkenhake and H. Lange, *Complex Abelian Varieties*, 2nd ed., Springer, 2004, Chapter 8.
+* C. Birkenhake and H. Lange, _Complex Abelian Varieties_, 2nd ed., Springer, 2004, Chapter 8.
 -/
 
 public section
@@ -51,9 +58,9 @@ private theorem mem_orbit_period_comp_equiv_iff {p q : Y × E} :
       (letI := periodAddAction P; q ∈ AddAction.orbit Λ p) := by
   rw [mem_orbit_periodAddAction_iff, mem_orbit_periodAddAction_iff, LinearEquiv.range_comp]
 
-/-- **Re-marking homeomorphism.** Precomposing every period map with a `ℤ`-linear equivalence
-`α : Λ' ≃ₗ[ℤ] Λ` leaves the orbits on `Y × E` unchanged, inducing the identity homeomorphism
-`[y, v] ↦ [y, v]` between the period quotients over `Y`. -/
+/-- *Re-marking homeomorphism.* Precomposing every period map with a $`\mathbb{Z}`-linear
+equivalence {lean}`α : Λ' ≃ₗ[ℤ] Λ` leaves the orbits on $`Y \times E` unchanged, inducing the
+identity homeomorphism $`[y, v] \mapsto [y, v]` between the period quotients over {lean}`Y`. -/
 def torusFamilyRemarkHomeomorph [TopologicalSpace Y] [TopologicalSpace E] :
     letI := periodAddAction fun y ↦ (P y).comp α.toLinearMap
     letI := periodAddAction P
@@ -88,8 +95,8 @@ section RemarkSquare
 variable {Y E : Type u} {Λ Λ' : Type*} [TopologicalSpace Y] [AddCommGroup Λ] [AddCommGroup Λ']
   [AddCommGroup E] [TopologicalSpace E] (P : Y → Λ →ₗ[ℤ] E) (α : Λ' ≃ₗ[ℤ] Λ)
 
-/-- The commutative square in `TopCat` over `𝟙 (TopCat.of Y)` induced by re-marking the lattice by
-`α : Λ' ≃ₗ[ℤ] Λ`. -/
+/-- The commutative square in {name}`TopCat` over {lean}`𝟙 (TopCat.of Y)` induced by re-marking the
+lattice by {lean}`α : Λ' ≃ₗ[ℤ] Λ`. -/
 theorem torusFamilyRemarkCommSq :
     letI := periodAddAction fun y ↦ (P y).comp α.toLinearMap
     letI := periodAddAction P
@@ -105,8 +112,8 @@ theorem torusFamilyRemarkCommSq :
     ext x
     exact torusFamilyProjection_remarkHomeomorph P α x
 
-/-- On the fiber over `y`, `torusFamilyRemarkCommSq` intertwines the canonical fiber homeomorphisms
-via the identity map of `E` between the equal period lattices. -/
+/-- On the fiber over {lean}`y`, {name}`torusFamilyRemarkCommSq` intertwines the canonical fiber
+homeomorphisms via the identity map of {lean}`E` between the equal period lattices. -/
 theorem torusFamilyRemarkCommSq_fiberMap_fiberHomeomorph [ContinuousAdd E]
     (hcont : ∀ l, Continuous fun y ↦ P y l) (y : Y)
     (x : AddAction.orbitRel.Quotient (LinearMap.range ((P y).comp α.toLinearMap)) E) :
@@ -128,9 +135,9 @@ theorem torusFamilyRemarkCommSq_fiberMap_fiberHomeomorph [ContinuousAdd E]
     (torusFamilyFiberHomeomorph P y hcont _).val
   simp
 
-/-- Read through `TauCeti.torusFamilyFiberHomeomorph`, the fiber map of `torusFamilyRemarkCommSq`
-over `y` is the `Submodule.orbitRelQuotientMap` induced by `LinearMap.id` between the equal period
-lattices. -/
+/-- Read through {name}`TauCeti.torusFamilyFiberHomeomorph`, the fiber map of
+{name}`torusFamilyRemarkCommSq` over {lean}`y` is the {name}`Submodule.orbitRelQuotientMap` induced
+by {name}`LinearMap.id` between the equal period lattices. -/
 theorem torusFamilyRemarkCommSq_fiberMap_comp_fiberHomeomorph [ContinuousAdd E]
     (hcont : ∀ l, Continuous fun y ↦ P y l) (y : Y) :
     (ContinuousMap.mk (fun x ↦ (torusFamilyFiberHomeomorph P y hcont).symm x)
@@ -148,7 +155,7 @@ theorem torusFamilyRemarkCommSq_fiberMap_comp_fiberHomeomorph [ContinuousAdd E]
   exact (Homeomorph.symm_apply_eq (torusFamilyFiberHomeomorph P y hcont)).mpr
     (torusFamilyRemarkCommSq_fiberMap_fiberHomeomorph P α hcont y x)
 
-/-- Re-marking the lattice induces an isomorphism on every fiber in `TopCat`. -/
+/-- Re-marking the lattice induces an isomorphism on every fiber in {name}`TopCat`. -/
 instance isIso_torusFamilyRemarkCommSq_fiberMap (y : Y) :
     IsIso ((torusFamilyRemarkCommSq P α).fiberMap y) := by
   let _ := periodAddAction fun y ↦ (P y).comp α.toLinearMap

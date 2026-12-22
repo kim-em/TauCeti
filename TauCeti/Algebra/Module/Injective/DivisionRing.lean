@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Module.Injective
 public import Mathlib.RingTheory.SimpleModule.Basic
 
+set_option doc.verso true
+
 /-!
 # Modules over a division ring are injective
 
@@ -19,7 +21,7 @@ public section
 
 universe u v
 
-/-- **Every module over a division ring is injective.** -/
+/-- *Every module over a division ring is injective.* -/
 instance Module.Injective.of_divisionRing (D : Type u) [DivisionRing D] (M : Type v)
     [AddCommGroup M] [Module D M] : Module.Injective D M :=
   Module.Baer.injective fun I g ↦ by

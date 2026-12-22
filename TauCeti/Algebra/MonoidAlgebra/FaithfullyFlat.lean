@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.RingHom.FaithfullyFlat
 public import TauCeti.Algebra.MonoidAlgebra.CosetBasis
 
+set_option doc.verso true
+
 /-!
 # Faithful flatness of maps of group algebras
 

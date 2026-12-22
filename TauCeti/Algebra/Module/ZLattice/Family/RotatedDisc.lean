@@ -10,99 +10,110 @@ public import TauCeti.Algebra.Module.Torsion.Snake
 public import TauCeti.Algebra.Module.ZLattice.Family.AffineQuotient
 public import TauCeti.Algebra.Module.ZLattice.Family.Stabilizer
 public import TauCeti.Analysis.Complex.RootsOfUnity.Manifold
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclic affine actions on families of tori over a rotated disc
 
-Let `D = TauCeti.rootsOfUnityBall m r` be the open disc of radius `r` about `0` in `ℂ`, on which
-the group `C_m = rootsOfUnity m ℂ` of `m`-th roots of unity acts by the rotations `z ↦ ζ z`. Let
-`P : D → (Λ →ₗ[ℤ] E)` be a period family over the disc, and let `C_m` act on the family of tori
-`X = (D × E)/Λ → D` by an affine cocycle, `ζ • [z, v] = R ζ z v +ᵥ b ζ z`
-(`TauCeti.torusFamilyAffineMulAction`), lifting the rotations. This is the setting of the local
-construction of multiple fibres, in which the quotient `X / C_m` lies over the quotient of the
-disc by the rotations, itself a disc with coordinate `t = z ^ m`
-(`TauCeti.rootsOfUnityBallQuotientHomeomorph`). Forming `X / C_m` as a manifold requires the
-action on `X` to be free, which is what this file characterizes.
+Let $`D =` {forward_lean (ns := TauCeti)}`TauCeti.rootsOfUnityBall m r` be the open disc of radius
+$`r` about $`0` in $`\mathbb{C}`, on which the group
+$`C_m = \operatorname{rootsOfUnity}(m, \mathbb{C})` of $`m`-th roots of unity acts by the rotations
+$`z \mapsto \zeta z`. Let $`P`, a map from $`D` to the $`\mathbb{Z}`-linear maps from $`\Lambda` to
+$`E`, be a period family over the disc, and let $`C_m` act on the family of tori
+$`X = (D \times E)/\Lambda \to D` by an affine cocycle,
+$`\zeta \cdot [z, v] = R(\zeta, z, v) +_v b(\zeta, z)` ({name}`TauCeti.torusFamilyAffineMulAction`),
+lifting the rotations. This is the setting of the local construction of multiple fibres, in which
+the quotient $`X / C_m` lies over the quotient of the disc by the rotations, itself a disc with
+coordinate $`t = z^m` ({name}`TauCeti.rootsOfUnityBallQuotientHomeomorph`). Forming $`X / C_m` as a
+manifold requires the action on $`X` to be free, which is what this file characterizes.
 
 Away from the centre the rotations act freely on the disc
-(`TauCeti.stabilizer_rootsOfUnityBall_of_coe_ne_zero`), while the centre `u₀` is fixed by every
-rotation. So the affine action on the total space `X` is free exactly when the generator acts
-without fixed points on the central torus `T₀ = E / LinearMap.range (P u₀)` in every nonidentity
-power: if a primitive `m`-th root of unity `ζ` acts on `T₀` by `x ↦ A x + t`, the condition is
-that for every `0 < k < m` the partial norm `N_{A,k}(t) = ∑ i < k, A^i t` does not lie in the
-image of `1 - A^k` (`TauCeti.isCancelSMul_torusFamilyAffineMulAction_rootsOfUnityBall_iff`). For
-composite `m` every such `k` must be checked. The total action also has exact order `m`: a
-primitive `m`-th root of unity acts on `X` by a permutation of order exactly `m`
-(`TauCeti.orderOf_toPerm_torusFamilyAffineMulAction_rootsOfUnityBall`), because the rotations act
-faithfully on a disc of positive radius and the affine action lifts them.
+({name}`TauCeti.stabilizer_rootsOfUnityBall_of_coe_ne_zero`), while the centre $`u_0` is fixed by
+every rotation. So the affine action on the total space $`X` is free exactly when the generator acts
+without fixed points on the central torus $`T_0 = E / \operatorname{range}(P(u_0))` in every
+nonidentity power: if a primitive $`m`-th root of unity $`\zeta` acts on $`T_0` by
+$`x \mapsto A x + t`, the condition is that for every $`0 < k < m` the partial norm
+$`N_{A,k}(t) = \sum_{i < k} A^i t` does not lie in the image of $`1 - A^k`
+({forward}`TauCeti.isCancelSMul_torusFamilyAffineMulAction_rootsOfUnityBall_iff`). For composite
+$`m` every such $`k` must be checked. The total action also has exact order $`m`: a primitive
+$`m`-th root of unity acts on $`X` by a permutation of order exactly $`m`
+({forward}`TauCeti.orderOf_toPerm_torusFamilyAffineMulAction_rootsOfUnityBall`), because the
+rotations act faithfully on a disc of positive radius and the affine action lifts them.
 
 The fixed-point condition concerns only the action on the central fibre, so it is the cyclic
-fixed-point criterion for the affine automorphism `x ↦ A x + t` of the additive group `T₀`
-(`AddEquiv.exists_affineEquiv_iterate_apply_eq_self_iff`).
+fixed-point criterion for the affine automorphism $`x \mapsto A x + t` of the additive group $`T_0`
+({name}`AddEquiv.exists_affineEquiv_iterate_apply_eq_self_iff`).
 
-When the linear part of `ζ` at the centre is the identity, `ζ` acts on `T₀` by the translation by
-an `m`-torsion point `t`, and the action is free exactly when `t` has exact order `m`
-(`TauCeti.isCancelSMul_torusFamilyAffineMulAction_rootsOfUnityBall_iff_addOrderOf_eq`). Write
-`t = [β]` with `m • β = P u₀ l` for a lattice vector `l : Λ`. The class of `l` in `Λ ⧸ mΛ` is the
-image of `t` under the connecting map `T₀[m] → Λ ⧸ mΛ` of `0 → Λ → E → T₀ → 0`
-(`LinearMap.orbitRelQuotientTorsionByδ`), so it does not depend on `β`. When multiplication by `m`
-is injective on `E`, freeness means that this class has exact order `m`
-(`TauCeti.isCancelSMul_torusFamilyAffineMulAction_rootsOfUnityBall_iff_addOrderOf_mk_eq`). For the
-trivial action of the cyclic group of order `m`, `T₀[m]` is its first cohomology with coefficients
-in `T₀` and `Λ ⧸ mΛ` its second cohomology with coefficients in `Λ`
-(`TauCeti.groupCohomologyOddEquivTorsionBy`, `TauCeti.groupCohomologyEvenEquivQuotSMulTop`), and
-the connecting map is the connecting homomorphism of group cohomology
-(`TauCeti.groupCohomologyEvenEquivQuotSMulTop_δ`).
+When the linear part of $`\zeta` at the centre is the identity, $`\zeta` acts on $`T_0` by the
+translation by an $`m`-torsion point $`t`, and the action is free exactly when $`t` has exact order
+$`m`
+({forward}`TauCeti.isCancelSMul_torusFamilyAffineMulAction_rootsOfUnityBall_iff_addOrderOf_eq`).
+Write $`t = [\beta]` with $`m \cdot \beta = P u_0 l` for a lattice vector $`l : \Lambda`. The class
+of $`l` in $`\Lambda / m\Lambda` is the image of $`t` under the connecting map
+$`T_0[m] \to \Lambda / m\Lambda` of $`0 \to \Lambda \to E \to T_0 \to 0`
+({name}`LinearMap.orbitRelQuotientTorsionByδ`), so it does not depend on $`\beta`. When
+multiplication by $`m` is injective on $`E`, freeness means that this class has exact order $`m`
+({forward}`TauCeti.isCancelSMul_torusFamilyAffineMulAction_rootsOfUnityBall_iff_addOrderOf_mk_eq`).
+For the trivial action of the cyclic group of order $`m`, $`T_0[m]` is its first cohomology with
+coefficients in $`T_0` and $`\Lambda / m\Lambda` its second cohomology with coefficients in
+$`\Lambda`
+({name (scope := "TauCeti.RepresentationTheory.Homological.GroupCohomology.CyclicAutomorphism")}`TauCeti.groupCohomologyOddEquivTorsionBy`,
+{name (scope := "TauCeti.RepresentationTheory.Homological.GroupCohomology.CyclicAutomorphism")}`TauCeti.groupCohomologyEvenEquivQuotSMulTop`),
+and the connecting map is the connecting homomorphism of group cohomology
+({name (scope := "TauCeti.RepresentationTheory.Homological.GroupCohomology.CyclicAutomorphism")}`TauCeti.groupCohomologyEvenEquivQuotSMulTop_δ`).
 
-When the action on `X` is free, the orbit space `X / C_m` is a complex manifold
-(`TauCeti.isManifold_torusFamilyAffineQuotient`), and `z ↦ z ^ m` induces the map
-`p_Q : X / C_m → ℂ` (`TauCeti.torusFamilyAffineQuotientLift`), the projection of the cyclic
-quotient onto the quotient disc, of radius `r ^ m` when `D` has radius `r`. It is a holomorphic
-submersion off its fibre over `0`, which is the image of the central torus. This is the local
-construction of multiple fibres in the reference below.
+When the action on $`X` is free, the orbit space $`X / C_m` is a complex manifold
+({name}`TauCeti.isManifold_torusFamilyAffineQuotient`), and $`z \mapsto z^m` induces the map
+$`p_Q : X / C_m \to \mathbb{C}` ({name}`TauCeti.torusFamilyAffineQuotientLift`), the projection of
+the cyclic quotient onto the quotient disc, of radius $`r^m` when $`D` has radius $`r`. It is a
+holomorphic submersion off its fibre over $`0`, which is the image of the central torus. This is the
+local construction of multiple fibres in the reference below.
 
-The charts of the quotient atlas of `X / C_m` are local sections of the orbit map followed by
-charts of `X`, whose first coordinate is the coordinate `z` of the disc. So in every chart the map
-`p_Q` is `(u, v) ↦ u ^ m`, with no unit factor
-(`TauCeti.torusFamilyAffineQuotientLift_rootsOfUnityBall_eq_pow`). Its fibre over `0`, the
+The charts of the quotient atlas of $`X / C_m` are local sections of the orbit map followed by
+charts of $`X`, whose first coordinate is the coordinate $`z` of the disc. So in every chart the map
+$`p_Q` is $`(u, v) \mapsto u^m`, with no unit factor
+({forward}`TauCeti.torusFamilyAffineQuotientLift_rootsOfUnityBall_eq_pow`). Its fibre over $`0`, the
 central fibre, is therefore cut out in each chart by the first coordinate: it is an embedded
-hypersurface of `X / C_m`, with the charts of the quotient atlas as slice charts. Along the
-first coordinate line of such a chart, transverse to it, `p_Q` vanishes to order exactly `m`: the
-central fibre has multiplicity `m`.
-With holomorphic data these charts are holomorphic charts of the complex manifold `X / C_m`.
+hypersurface of $`X / C_m`, with the charts of the quotient atlas as slice charts. Along the
+first coordinate line of such a chart, transverse to it, $`p_Q` vanishes to order exactly $`m`: the
+central fibre has multiplicity $`m`.
+With holomorphic data these charts are holomorphic charts of the complex manifold $`X / C_m`.
 
 ## Main results
 
-* `TauCeti.isCancelSMul_torusFamilyAffineMulAction_rootsOfUnityBall_iff`: the affine action on the
-  total space is free exactly when no nonidentity power of a primitive root of unity has a fixed
-  point on the central torus.
-* `TauCeti.isCancelSMul_torusFamilyAffineMulAction_rootsOfUnityBall_iff_addOrderOf_eq`: when the
-  linear part at the centre is the identity, the action is free exactly when its translation part
-  on the central torus has exact order `m`.
-* `TauCeti.isCancelSMul_torusFamilyAffineMulAction_rootsOfUnityBall_iff_addOrderOf_mk_eq`: the
-  same criterion read on a lattice vector `l` with `m • β = P u₀ l` for a representative `β` of the
-  translation part: the class of `l` in `Λ ⧸ mΛ` has exact order `m`.
-* `TauCeti.orderOf_toPerm_torusFamilyAffineMulAction_rootsOfUnityBall`: a primitive `m`-th root of
-  unity acts on the total space with exact order `m`.
-* `TauCeti.isSubmersionAtOfComplement_torusFamilyAffineQuotientLift_rootsOfUnityBall`: over the
-  rotated disc, the map `X / C_m → ℂ` induced by `z ↦ z ^ m` is a holomorphic submersion off its
-  fibre over `0`.
-* `TauCeti.range_torusFamilyAffineQuotientLift_rootsOfUnityBall`,
-  `TauCeti.preimage_torusFamilyAffineQuotientLift_rootsOfUnityBall_zero`: its image is the disc of
-  radius `r ^ m`, and its fibre over `0` is the image of the central torus.
-* `TauCeti.torusFamilyAffineQuotientLift_rootsOfUnityBall_eq_pow`,
-  `TauCeti.torusFamilyAffineQuotientLift_rootsOfUnityBall_symm_eq_pow`: in every chart of the
-  quotient atlas, this map is `(u, v) ↦ u ^ m`.
-* `TauCeti.image_source_inter_preimage_torusFamilyAffineQuotientLift_rootsOfUnityBall_zero`: in
-  every chart of the quotient atlas, its fibre over `0` is the slice where the first coordinate
+* {forward}`TauCeti.isCancelSMul_torusFamilyAffineMulAction_rootsOfUnityBall_iff`: the affine action
+  on the total space is free exactly when no nonidentity power of a primitive root of unity has a
+  fixed point on the central torus.
+* {forward}`TauCeti.isCancelSMul_torusFamilyAffineMulAction_rootsOfUnityBall_iff_addOrderOf_eq`:
+  when the linear part at the centre is the identity, the action is free exactly when its
+  translation part on the central torus has exact order $`m`.
+* {forward}`TauCeti.isCancelSMul_torusFamilyAffineMulAction_rootsOfUnityBall_iff_addOrderOf_mk_eq`:
+  the same criterion read on a lattice vector $`l` with $`m \cdot \beta = P u_0 l` for a
+  representative $`\beta` of the translation part: the class of $`l` in $`\Lambda / m\Lambda` has
+  exact order $`m`.
+* {forward}`TauCeti.orderOf_toPerm_torusFamilyAffineMulAction_rootsOfUnityBall`: a primitive $`m`-th
+  root of unity acts on the total space with exact order $`m`.
+* {forward}`TauCeti.isSubmersionAtOfComplement_torusFamilyAffineQuotientLift_rootsOfUnityBall`: over
+  the rotated disc, the map $`X / C_m \to \mathbb{C}` induced by $`z \mapsto z^m` is a holomorphic
+  submersion off its fibre over $`0`.
+* {forward}`TauCeti.range_torusFamilyAffineQuotientLift_rootsOfUnityBall`,
+  {forward}`TauCeti.preimage_torusFamilyAffineQuotientLift_rootsOfUnityBall_zero`: its image is the
+  disc of radius $`r^m`, and its fibre over $`0` is the image of the central torus.
+* {forward}`TauCeti.torusFamilyAffineQuotientLift_rootsOfUnityBall_eq_pow`,
+  {forward}`TauCeti.torusFamilyAffineQuotientLift_rootsOfUnityBall_symm_eq_pow`: in every chart of
+  the quotient atlas, this map is $`(u, v) \mapsto u^m`.
+* {forward}`TauCeti.image_source_inter_preimage_torusFamilyAffineQuotientLift_rootsOfUnityBall_zero`:
+  in every chart of the quotient atlas, its fibre over $`0` is the slice where the first coordinate
   vanishes.
-* `TauCeti.analyticOrderAt_torusFamilyAffineQuotientLift_rootsOfUnityBall`: along a transverse
-  line through a point of the central fibre, it vanishes to order exactly `m`.
+* {forward}`TauCeti.analyticOrderAt_torusFamilyAffineQuotientLift_rootsOfUnityBall`: along a
+  transverse line through a point of the central fibre, it vanishes to order exactly $`m`.
 
 ## References
 
-* W. P. Barth, K. Hulek, C. A. M. Peters, A. Van de Ven, *Compact Complex Surfaces*, second
-  edition, Springer (2004), Chapter V, section *Logarithmic transformations*, for the cyclic
+* W. P. Barth, K. Hulek, C. A. M. Peters, A. Van de Ven, _Compact Complex Surfaces_, second
+  edition, Springer (2004), Chapter V, section _Logarithmic transformations_, for the cyclic
   quotients of families of tori over a disc.
 -/
 
@@ -132,11 +143,11 @@ variable {Λ E : Type*} [AddCommGroup Λ] [AddCommGroup E]
   (hbmul : ∀ (g h : rootsOfUnity m ℂ) (z : rootsOfUnityBall m r),
     b (g * h) z = torusFamilyAffineMap R P ρ hP b hb g (b h z))
 
-/-- **Freeness of a cyclic affine action over the rotated disc.** Let `ζ` be a primitive `m`-th
-root of unity and `u₀` the centre of the disc. The affine action of the rotations on the total
-space of the family of tori is free exactly when, for every `0 < k < m`, the `k`-th partial norm
-`N_{A,k}(t)` of the translation part `t` of `ζ` on the central torus does not lie in the image of
-`1 - A^k`, where `A` is the linear part of `ζ` there. -/
+/-- *Freeness of a cyclic affine action over the rotated disc.* Let {lean}`ζ` be a primitive
+{lean}`m`-th root of unity and {lean}`u₀` the centre of the disc. The affine action of the rotations
+on the total space of the family of tori is free exactly when, for every $`0 < k < m`, the $`k`-th
+partial norm $`N_{A,k}(t)` of the translation part $`t` of {lean}`ζ` on the central torus does not
+lie in the image of $`1 - A^k`, where $`A` is the linear part of {lean}`ζ` there. -/
 theorem isCancelSMul_torusFamilyAffineMulAction_rootsOfUnityBall_iff
     {u₀ : rootsOfUnityBall m r} (hu₀ : (u₀ : ℂ) = 0) {ζ : rootsOfUnity m ℂ}
     (hζ : IsPrimitiveRoot ζ m) :
@@ -159,12 +170,13 @@ theorem isCancelSMul_torusFamilyAffineMulAction_rootsOfUnityBall_iff
       stabilizer_rootsOfUnityBall_of_coe_ne_zero fun h ↦ hu (Subtype.ext (h.trans hu₀.symm))
   rwa [← hζ.eq_orderOf] at h
 
-/-- **Freeness of a translation over the rotated disc.** Let `ζ` be a primitive `m`-th root of
-unity whose linear part `R ζ u₀` at the centre `u₀` of the disc is the identity, so that `ζ` acts on
-the central torus `T₀` by the translation by a point `t`. The affine action of the rotations on the
-total space is free exactly when `t` has exact additive order `m`. That `t` is `m`-torsion holds
-for every such action (`TauCeti.nsmul_torusFamilyFiberTranslationPart_eq_zero`); freeness excludes
-each smaller order. -/
+/-- *Freeness of a translation over the rotated disc.* Let {lean}`ζ` be a primitive {lean}`m`-th
+root of unity whose linear part {lean}`R ζ u₀` at the centre {lean}`u₀` of the disc is the identity,
+so that {lean}`ζ` acts on the central torus $`T_0` by the translation by a point $`t`. The affine
+action of the rotations on the total space is free exactly when $`t` has exact additive order
+{lean}`m`. That $`t` is {lean}`m`-torsion holds for every such action
+({name}`TauCeti.nsmul_torusFamilyFiberTranslationPart_eq_zero`); freeness excludes each smaller
+order. -/
 theorem isCancelSMul_torusFamilyAffineMulAction_rootsOfUnityBall_iff_addOrderOf_eq
     {u₀ : rootsOfUnityBall m r} (hu₀ : (u₀ : ℂ) = 0) {ζ : rootsOfUnity m ℂ}
     (hζ : IsPrimitiveRoot ζ m) (hR : ∀ v, R ζ u₀ v = v) :
@@ -181,16 +193,18 @@ theorem isCancelSMul_torusFamilyAffineMulAction_rootsOfUnityBall_iff_addOrderOf_
   exact ⟨fun h ↦ ⟨nsmul_torusFamilyFiberTranslationPart_eq_zero R P ρ hP b hb hbmul
     _ hR hζ.pow_eq_one, fun k hk hk₀ ↦ (h k hk₀ hk 0).symm⟩, fun h k hk₀ hk _ ↦ (h.2 k hk hk₀).symm⟩
 
-/-- **Freeness of a translation over the rotated disc, through its lattice class.** Let `ζ` be a
-primitive `m`-th root of unity whose linear part `R ζ u₀` at the centre `u₀` of the disc is the
-identity, and let `P u₀` be injective. Write the value of the translation section at the centre as
-`b ζ u₀ = [u₀, β]` and let `m • β = P u₀ l`; for instance, if `β` is the value at `u₀` of a lift
-`β'` of `b ζ`, the orbit sum `∑ j < m, β' (ζ ^ j • u₀)` is `m • β` because the centre is fixed
-(`Function.IsFixedPt.birkhoffSum_eq`). If multiplication by `m` is injective on `E`, as for a real
-vector space, then the affine action on the total space is free exactly when the class of `l` in
-`Λ ⧸ mΛ` has exact additive order `m`. That class does not depend on the choice of `β`
-(`LinearMap.quotSMulTop_mk_eq_mk_of_smul_eq`): it is the image of the translation part on the
-central torus under the connecting map `LinearMap.orbitRelQuotientTorsionByδ`. -/
+/-- *Freeness of a translation over the rotated disc, through its lattice class.* Let {lean}`ζ` be a
+primitive {lean}`m`-th root of unity whose linear part {lean}`R ζ u₀` at the centre {lean}`u₀` of
+the disc is the identity, and let {lean}`P u₀` be injective. Write the value of the translation
+section at the centre as $`b \zeta u_0 = [u_0, \beta]` and let {lean}`m • β = P u₀ l`; for instance,
+if {lean}`β` is the value at {lean}`u₀` of a lift $`\beta'` of {lean}`b ζ`, the orbit sum
+$`\sum_{j < m} \beta'(\zeta^j \cdot u_0)` is $`m \cdot \beta` because the centre is fixed
+({name}`Function.IsFixedPt.birkhoffSum_eq`). If multiplication by {lean}`m` is injective on
+{lean}`E`, as for a real vector space, then the affine action on the total space is free exactly
+when the class of {lean}`l` in $`\Lambda / m\Lambda` has exact additive order {lean}`m`. That class
+does not depend on the choice of {lean}`β` ({name}`LinearMap.quotSMulTop_mk_eq_mk_of_smul_eq`): it
+is the image of the translation part on the central torus under the connecting map
+{name}`LinearMap.orbitRelQuotientTorsionByδ`. -/
 theorem isCancelSMul_torusFamilyAffineMulAction_rootsOfUnityBall_iff_addOrderOf_mk_eq
     {u₀ : rootsOfUnityBall m r} (hu₀ : (u₀ : ℂ) = 0) {ζ : rootsOfUnity m ℂ}
     (hζ : IsPrimitiveRoot ζ m) (hR : ∀ v, R ζ u₀ v = v) (hinj : Function.Injective (P u₀))
@@ -220,9 +234,9 @@ theorem isCancelSMul_torusFamilyAffineMulAction_rootsOfUnityBall_iff_addOrderOf_
   rw [isCancelSMul_torusFamilyAffineMulAction_rootsOfUnityBall_iff_addOrderOf_eq R hone hmul P ρ hP
       b hb hbmul hu₀ hζ hR, ← hδ, hδx, hx]
 
-/-- **Exact order of a cyclic affine action over the rotated disc.** Over a disc of positive
-radius, a primitive `m`-th root of unity acts on the total space of the family of tori by a
-permutation of exact order `m`: the affine action lifts the rotations, which act faithfully. -/
+/-- *Exact order of a cyclic affine action over the rotated disc.* Over a disc of positive radius, a
+primitive {lean}`m`-th root of unity acts on the total space of the family of tori by a permutation
+of exact order {lean}`m`: the affine action lifts the rotations, which act faithfully. -/
 theorem orderOf_toPerm_torusFamilyAffineMulAction_rootsOfUnityBall (hr : 0 < r)
     {ζ : rootsOfUnity m ℂ} (hζ : IsPrimitiveRoot ζ m) :
     letI := periodAddAction P
@@ -254,10 +268,11 @@ variable {m : ℕ} [NeZero m] {r : ℝ} {Λ : Type*} [AddCommGroup Λ] {E : Type
   (hbmul : ∀ (g h : rootsOfUnity m ℂ) (z : rootsOfUnityBall m r),
     b (g * h) z = torusFamilyAffineMap R P ρ hequiv b hb g (b h z))
 
-/-- **The cyclic quotient lies over the quotient disc.** For a family of tori `X → D` over the
-disc `D` of radius `r ≥ 0` and an affine action of the `m`-th roots of unity lifting the
-rotations, the map `p_Q : X / C_m → ℂ` induced by `z ↦ z ^ m` has image the disc of radius
-`r ^ m`, the quotient of `D` by the rotations (`TauCeti.rootsOfUnityBallQuotientHomeomorph`). -/
+/-- *The cyclic quotient lies over the quotient disc.* For a family of tori $`X \to D` over the disc
+$`D` of radius $`r \ge 0` and an affine action of the {lean}`m`-th roots of unity lifting the
+rotations, the map $`p_Q : X / C_m \to \mathbb{C}` induced by $`z \mapsto z^m` has image the disc of
+radius $`r^m`, the quotient of $`D` by the rotations
+({name}`TauCeti.rootsOfUnityBallQuotientHomeomorph`). -/
 theorem range_torusFamilyAffineQuotientLift_rootsOfUnityBall (hr : 0 ≤ r) :
     letI := periodAddAction P
     letI := torusFamilyAffineMulAction R hone hmul P ρ hequiv b hb hbmul
@@ -279,10 +294,11 @@ theorem range_torusFamilyAffineQuotientLift_rootsOfUnityBall (hr : 0 ≤ r) :
       (⟨u, mem_rootsOfUnityBall.2 (mem_ball_zero_iff.1 hu)⟩, 0)), ?_⟩
     rw [torusFamilyAffineQuotientLift_mk, torusFamilyProjection_mk]
 
-/-- **The central fibre of the cyclic quotient.** For a family of tori `X → D` over the disc and
-an affine action of the `m`-th roots of unity lifting the rotations, the fibre over `0` of the map
-`p_Q : X / C_m → ℂ` induced by `z ↦ z ^ m` is the image in `X / C_m` of the fibre of `X` over the
-centre `u₀` of the disc, the central torus `T₀ = E / LinearMap.range (P u₀)`. -/
+/-- *The central fibre of the cyclic quotient.* For a family of tori $`X \to D` over the disc and an
+affine action of the {lean}`m`-th roots of unity lifting the rotations, the fibre over $`0` of the
+map $`p_Q : X / C_m \to \mathbb{C}` induced by $`z \mapsto z^m` is the image in $`X / C_m` of the
+fibre of $`X` over the centre {lean}`u₀` of the disc, the central torus
+$`T_0 = E / \operatorname{range}(P(u_0))`. -/
 theorem preimage_torusFamilyAffineQuotientLift_rootsOfUnityBall_zero {u₀ : rootsOfUnityBall m r}
     (hu₀ : (u₀ : ℂ) = 0) :
     letI := periodAddAction P
@@ -350,10 +366,10 @@ variable {m : ℕ} [NeZero m] {r : ℝ}
 
 include he
 
-/-- **The local equation of the cyclic quotient.** Let the `m`-th roots of unity act freely on a
-family of tori `X → D` over the disc by an affine action lifting the rotations. In every chart
-`e` of the quotient atlas of `Q = X / C_m`, the map `p_Q : Q → ℂ` induced by `z ↦ z ^ m` is
-`(u, v) ↦ u ^ m`. -/
+/-- *The local equation of the cyclic quotient.* Let the {lean}`m`-th roots of unity act freely on a
+family of tori $`X \to D` over the disc by an affine action lifting the rotations. In every chart
+{lean}`e` of the quotient atlas of $`Q = X / C_m`, the map $`p_Q : Q \to \mathbb{C}` induced by
+$`z \mapsto z^m` is $`(u, v) \mapsto u^m`. -/
 theorem torusFamilyAffineQuotientLift_rootsOfUnityBall_symm_eq_pow {w : ModelProd ℂ E}
     (hw : w ∈ e.target) :
     torusFamilyAffineQuotientLift P R ρ hequiv b hb hone hmul hbmul
@@ -365,9 +381,9 @@ theorem torusFamilyAffineQuotientLift_rootsOfUnityBall_symm_eq_pow {w : ModelPro
   obtain ⟨hwz, hw⟩ := hz w hw
   rw [hw, rootsOfUnityBall.coe_chartAt_symm z hwz]
 
-/-- **The local equation of the cyclic quotient, on its source.** In every chart `e` of the
-quotient atlas of `Q = X / C_m`, the map `p_Q : Q → ℂ` induced by `z ↦ z ^ m` is the `m`-th power
-of the first coordinate `u` of `e`: `p_Q = u ^ m`. -/
+/-- *The local equation of the cyclic quotient, on its source.* In every chart {lean}`e` of the
+quotient atlas of $`Q = X / C_m`, the map $`p_Q : Q \to \mathbb{C}` induced by $`z \mapsto z^m` is
+the {lean}`m`-th power of the first coordinate $`u` of {lean}`e`: $`p_Q = u^m`. -/
 theorem torusFamilyAffineQuotientLift_rootsOfUnityBall_eq_pow
     {x : letI := periodAddAction P
       letI := torusFamilyAffineMulAction R hone hmul P ρ hequiv b hb hbmul
@@ -380,12 +396,12 @@ theorem torusFamilyAffineQuotientLift_rootsOfUnityBall_eq_pow
   rw [← torusFamilyAffineQuotientLift_rootsOfUnityBall_symm_eq_pow P hcont hinj R ρ hequiv b hb
     hone hmul hbmul hRc hbc hfree he (e.map_source hx), e.left_inv hx]
 
-/-- **The central fibre in a chart of the cyclic quotient.** In every chart `e` of the quotient
-atlas of `Q = X / C_m`, the fibre over `0` of the map `p_Q : Q → ℂ` induced by `z ↦ z ^ m`, which
-is the image of the central torus
-(`TauCeti.preimage_torusFamilyAffineQuotientLift_rootsOfUnityBall_zero`), is the slice of the
-target of `e` on which the first coordinate vanishes. So it is an embedded hypersurface of `Q`,
-cut out in each chart by the first coordinate. -/
+/-- *The central fibre in a chart of the cyclic quotient.* In every chart {lean}`e` of the quotient
+atlas of $`Q = X / C_m`, the fibre over $`0` of the map $`p_Q : Q \to \mathbb{C}` induced by
+$`z \mapsto z^m`, which is the image of the central torus
+({name}`TauCeti.preimage_torusFamilyAffineQuotientLift_rootsOfUnityBall_zero`), is the slice of the
+target of {lean}`e` on which the first coordinate vanishes. So it is an embedded hypersurface of
+$`Q`, cut out in each chart by the first coordinate. -/
 theorem image_source_inter_preimage_torusFamilyAffineQuotientLift_rootsOfUnityBall_zero :
     e '' (e.source ∩ torusFamilyAffineQuotientLift P R ρ hequiv b hb hone hmul hbmul
       (fun z : rootsOfUnityBall m r ↦ (z : ℂ) ^ m)
@@ -398,11 +414,11 @@ theorem image_source_inter_preimage_torusFamilyAffineQuotientLift_rootsOfUnityBa
   rw [torusFamilyAffineQuotientLift_rootsOfUnityBall_symm_eq_pow P hcont hinj R ρ hequiv b hb hone
       hmul hbmul hRc hbc hfree he hw, pow_eq_zero_iff (NeZero.ne m)]
 
-/-- **The central fibre has multiplicity `m`.** Let `x` be a point of the central fibre of the
-cyclic quotient `Q = X / C_m`, the fibre over `0` of the map `p_Q : Q → ℂ` induced by
-`z ↦ z ^ m`, and let `e` be a chart of the quotient atlas at `x`. Along the transverse line
-`u ↦ e.symm (u, v₀)` through `x`, where `v₀` is the fibre coordinate of `x`, the function `p_Q`
-vanishes at `u = 0` to order exactly `m`. -/
+/-- *The central fibre has multiplicity {lean}`m`.* Let {lean}`x` be a point of the central fibre of
+the cyclic quotient $`Q = X / C_m`, the fibre over $`0` of the map $`p_Q : Q \to \mathbb{C}` induced
+by $`z \mapsto z^m`, and let {lean}`e` be a chart of the quotient atlas at {lean}`x`. Along the
+transverse line $`u \mapsto e^{-1}(u, v_0)` through {lean}`x`, where $`v_0` is the fibre coordinate
+of {lean}`x`, the function $`p_Q` vanishes at $`u = 0` to order exactly {lean}`m`. -/
 theorem analyticOrderAt_torusFamilyAffineQuotientLift_rootsOfUnityBall
     {x : letI := periodAddAction P
       letI := torusFamilyAffineMulAction R hone hmul P ρ hequiv b hb hbmul
@@ -460,12 +476,12 @@ variable {m : ℕ} [NeZero m] {r : ℝ}
     letI := torusFamilyAffineMulAction R hone hmul P ρ hequiv b hb hbmul
     IsCancelSMul (rootsOfUnity m ℂ) (AddAction.orbitRel.Quotient Λ (rootsOfUnityBall m r × E)))
 
-/-- **The cyclic quotient is a holomorphic submersion off the central fibre.** For a holomorphic
-family of tori `X → D` over the disc `D` and a free holomorphic affine action of the `m`-th roots of
-unity lifting the rotations, the map `p_Q : X / C_m → ℂ` induced by `z ↦ z ^ m` is a holomorphic
-submersion, with complement `E`, at every point of `X / C_m` that it does not send to `0`. Freeness
-of the action is characterized by
-`TauCeti.isCancelSMul_torusFamilyAffineMulAction_rootsOfUnityBall_iff`. -/
+/-- *The cyclic quotient is a holomorphic submersion off the central fibre.* For a holomorphic
+family of tori $`X \to D` over the disc $`D` and a free holomorphic affine action of the
+{lean}`m`-th roots of unity lifting the rotations, the map $`p_Q : X / C_m \to \mathbb{C}` induced
+by $`z \mapsto z^m` is a holomorphic submersion, with complement {lean}`E`, at every point of
+$`X / C_m` that it does not send to $`0`. Freeness of the action is characterized by
+{name}`TauCeti.isCancelSMul_torusFamilyAffineMulAction_rootsOfUnityBall_iff`. -/
 theorem isSubmersionAtOfComplement_torusFamilyAffineQuotientLift_rootsOfUnityBall
     (y : letI := periodAddAction P
       letI := torusFamilyAffineMulAction R hone hmul P ρ hequiv b hb hbmul

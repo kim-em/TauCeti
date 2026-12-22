@@ -10,53 +10,58 @@ public import TauCeti.Algebra.Module.ZLattice.Family.CyclicQuotient
 public import TauCeti.Algebra.Module.ZLattice.Family.Gauge
 public import TauCeti.Analysis.SpecialFunctions.Exp.Periodic
 import TauCeti.Analysis.SpecialFunctions.Complex.Log.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithmic gauge of a cyclic quotient of a family of tori
 
-Let `D_t` be the disc of radius `r ^ m` about `0` and `P : D_t → (Λ →ₗ[ℤ] E)` a family of
-periods, with family of tori `Y = (D_t × E)/Λ`. Its pullback along the power map
-`β_m : D_z → D_t`, `z ↦ z ^ m`, from the disc `D_z` of radius `r` is the family
-`X = (D_z × E)/Λ` with periods `P (z ^ m)` (`TauCeti.powPullbackPeriod`). Fix `l : Λ`. The
-rotation by an `m`-th root of unity `ζ` acts on `X` by
-`ζ • [z, e] = [ζ z, e + (log ζ / 2πi) • P (z ^ m) l]`
-(`TauCeti.logTranslationMulAction`): the linear part is trivial and the translation part is the
-normalized pure translation. Any logarithm of `ζ` may be used in this formula, since two of them
-change the translation by a period (`TauCeti.logTranslationMulAction_smul_mk_of_exp_eq`); for the
-generator `ζ = exp (2πi / m)` the translation is `(1 / m) • P (z ^ m) l`. Let
-`Q = X / C_m` be the orbit space, with its coordinate `t = z ^ m`
-(`TauCeti.torusFamilyCyclicQuotientProjection`).
+Let $`D_t` be the disc of radius $`r^m` about $`0` and $`P` from $`D_t` to the $`\mathbb{Z}`-linear
+maps from $`\Lambda` to $`E` a family of periods, with family of tori $`Y = (D_t \times E)/\Lambda`.
+Its pullback along the power map $`\beta_m : D_z \to D_t`, $`z \mapsto z^m`, from the disc $`D_z` of
+radius $`r` is the family $`X = (D_z \times E)/\Lambda` with periods $`P (z^m)`
+({forward}`TauCeti.powPullbackPeriod`). Fix $`l : \Lambda`. The rotation by an $`m`-th root of unity
+$`\zeta` acts on $`X` by
+$`\zeta \cdot [z, e] = [\zeta z, e + (\log \zeta / 2\pi i) \cdot P (z^m) l]`
+({forward}`TauCeti.logTranslationMulAction`): the linear part is trivial and the translation part is
+the normalized pure translation. Any logarithm of $`\zeta` may be used in this formula, since two of
+them change the translation by a period
+({forward}`TauCeti.logTranslationMulAction_smul_mk_of_exp_eq`); for the generator
+$`\zeta = \exp(2\pi i / m)` the translation is $`(1 / m) \cdot P (z^m) l`. Let $`Q = X / C_m` be the
+orbit space, with its coordinate $`t = z^m` ({name}`TauCeti.torusFamilyCyclicQuotientProjection`).
 
-Over the punctured disc `D_t*` the cyclic quotient is canonically the family `Y` itself, by the
-*logarithmic gauge*
-`G [z, e] = [z ^ m, e - (log z / 2πi) • P (z ^ m) l]`.
-Here too the logarithm of `z` is any branch: a change of branch by `2πi k` changes the
-representative of `G` by the period `-k • P (z ^ m) l`
-(`TauCeti.torusFamilyLogGauge_mk_of_exp_eq`), so the local formulas patch to a single map
-`X* → Y*`. Replacing `z` by `ζ z` adds `log ζ` to the logarithm, which
-cancels the translation of the action, so `G` is invariant under the rotations
-(`TauCeti.torusFamilyLogGauge_smul`) and descends to `Q* → Y*`. Its inverse sends `[t, e]` to the
-class of `[z, e + (log z / 2πi) • P t l]` for any `m`-th root `z` of `t` and any logarithm of `z`
-(`TauCeti.torusFamilyLogGaugeEquiv_symm_mk`). The result is an equivalence over `D_t*`
-(`TauCeti.torusFamilyLogGaugeEquiv`), and for continuous periods a homeomorphism
-(`TauCeti.torusFamilyLogGaugeHomeomorph`). The period family `P` remains varying throughout.
+Over the punctured disc $`D_t^*` the cyclic quotient is canonically the family $`Y` itself, by the
+_logarithmic gauge_ $`G [z, e] = [z^m, e - (\log z / 2\pi i) \cdot P (z^m) l]`. Here too the
+logarithm of $`z` is any branch: a change of branch by $`2\pi i k` changes the representative of
+$`G` by the period $`-k \cdot P (z^m) l` ({forward}`TauCeti.torusFamilyLogGauge_mk_of_exp_eq`), so
+the local formulas patch to a single map $`X^* \to Y^*`. Replacing $`z` by $`\zeta z` adds
+$`\log \zeta` to the logarithm, which cancels the translation of the action, so $`G` is invariant
+under the rotations ({forward}`TauCeti.torusFamilyLogGauge_smul`) and descends to $`Q^* \to Y^*`.
+Its inverse sends $`[t, e]` to the class of $`[z, e + (\log z / 2\pi i) \cdot P (t) l]` for any
+$`m`-th root $`z` of $`t` and any logarithm of $`z`
+({forward}`TauCeti.torusFamilyLogGaugeEquiv_symm_mk`). The result is an equivalence over $`D_t^*`
+({forward}`TauCeti.torusFamilyLogGaugeEquiv`), and for continuous periods a homeomorphism
+({forward}`TauCeti.torusFamilyLogGaugeHomeomorph`). The period family $`P` remains varying
+throughout.
 
-Over the centre the gauge has no meaning: the logarithm has no limit at `0`, and the cyclic
+Over the centre the gauge has no meaning: the logarithm has no limit at $`0`, and the cyclic
 quotient need not be locally a family of tori there.
 
 ## Main definitions
 
-* `TauCeti.powPullbackPeriod`: the pullback of a family of periods along `z ↦ z ^ m`.
-* `TauCeti.logTranslationMulAction`: the action of the `m`-th roots of unity on the pulled-back
-  family by rotation and normalized translation.
-* `TauCeti.torusFamilyLogGauge`: the logarithmic gauge `X → Y`, meaningful over `z ≠ 0`.
-* `TauCeti.torusFamilyLogGaugeEquiv`: the equivalence `Q* ≃ Y*` over `D_t*`.
-* `TauCeti.torusFamilyLogGaugeHomeomorph`: the same equivalence as a homeomorphism.
+* {forward}`TauCeti.powPullbackPeriod`: the pullback of a family of periods along $`z \mapsto z^m`.
+* {forward}`TauCeti.logTranslationMulAction`: the action of the $`m`-th roots of unity on the
+  pulled-back family by rotation and normalized translation.
+* {forward}`TauCeti.torusFamilyLogGauge`: the logarithmic gauge $`X \to Y`, meaningful over
+  $`z \ne 0`.
+* {forward}`TauCeti.torusFamilyLogGaugeEquiv`: the equivalence $`Q^* \simeq Y^*` over $`D_t^*`.
+* {forward}`TauCeti.torusFamilyLogGaugeHomeomorph`: the same equivalence as a homeomorphism.
 
 ## References
 
-* W. P. Barth, K. Hulek, C. A. M. Peters, A. Van de Ven, *Compact Complex Surfaces*, second
-  edition, Springer (2004), Chapter V, section *Logarithmic transformations*.
+* W. P. Barth, K. Hulek, C. A. M. Peters, A. Van de Ven, _Compact Complex Surfaces_, second
+  edition, Springer (2004), Chapter V, section _Logarithmic transformations_.
 -/
 
 public section
@@ -72,12 +77,13 @@ variable {m : ℕ} [NeZero m] {r : ℝ} {Λ : Type*} [AddCommGroup Λ] {E : Type
 /-! ### The pulled-back family and its normalized translation action -/
 
 variable (m r) in
-/-- The pullback of a family of periods over the disc of radius `r ^ m` along the power map
-`z ↦ z ^ m` from the disc of radius `r`: the periods at `z` are those of `P` at `z ^ m`. -/
+/-- The pullback of a family of periods over the disc of radius $`r^m` along the power map
+$`z \mapsto z^m` from the disc of radius {lean}`r`: the periods at $`z` are those of {lean}`P` at
+$`z^m`. -/
 noncomputable def powPullbackPeriod : rootsOfUnityBall m r → Λ →ₗ[ℤ] E :=
   fun z ↦ P (rootsOfUnityBall.powMap m r z)
 
-/-- The periods of the pullback at `z` are those of `P` at `z ^ m`. -/
+/-- The periods of the pullback at {lean}`z` are those of {lean}`P` at $`z^m`. -/
 @[simp] theorem powPullbackPeriod_apply (z : rootsOfUnityBall m r) :
     powPullbackPeriod m r P z = P (rootsOfUnityBall.powMap m r z) := (rfl)
 
@@ -112,8 +118,8 @@ instance {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (inferInstance : IsZLattice ℝ (LinearMap.range (P (rootsOfUnityBall.powMap m r z))))
 
 /-- The pulled-back periods are invariant under the rotations. This is the period-equivariance
-law of `TauCeti.torusFamilyAffineMulAction` for the trivial linear part and the trivial
-representation on `Λ`. -/
+law of {name}`TauCeti.torusFamilyAffineMulAction` for the trivial linear part and the trivial
+representation on {lean}`Λ`. -/
 theorem powPullbackPeriod_smul_apply (ζ : rootsOfUnity m ℂ) (z : rootsOfUnityBall m r) (l : Λ) :
     powPullbackPeriod m r P (ζ • z) (Representation.trivial ℤ (rootsOfUnity m ℂ) Λ ζ l) =
       AddMonoidHom.id E (powPullbackPeriod m r P z l) := by
@@ -121,14 +127,16 @@ theorem powPullbackPeriod_smul_apply (ζ : rootsOfUnity m ℂ) (z : rootsOfUnity
 
 variable [Module ℂ E] (l : Λ)
 
-/-- The translation part of the normalized pure translation action: the rotation by `ζ` sends
-the fibre over `z` to the fibre over `ζ z`, translating by `(log ζ / 2πi) • P (z ^ m) l`. -/
+/-- The translation part of the normalized pure translation action: the rotation by {lean}`ζ` sends
+the fibre over {lean}`z` to the fibre over $`\zeta z`, translating by
+$`(\log \zeta / 2\pi i) \cdot P (z^m) l`.
+-/
 noncomputable def logTranslationSection (ζ : rootsOfUnity m ℂ) (z : rootsOfUnityBall m r) :
     letI := periodAddAction (powPullbackPeriod m r P)
     AddAction.orbitRel.Quotient Λ (rootsOfUnityBall m r × E) :=
   Quotient.mk _ (ζ • z, (log ((ζ : ℂˣ) : ℂ) / (2 * π * I)) • powPullbackPeriod m r P z l)
 
-/-- The translation section of `ζ` at `z` lies over `ζ z`. -/
+/-- The translation section of {lean}`ζ` at {lean}`z` lies over $`\zeta z`. -/
 @[simp] theorem torusFamilyProjection_logTranslationSection (ζ : rootsOfUnity m ℂ)
     (z : rootsOfUnityBall m r) :
     torusFamilyProjection (powPullbackPeriod m r P) (logTranslationSection P l ζ z) = ζ • z :=
@@ -139,8 +147,8 @@ noncomputable def logTranslationSection (ζ : rootsOfUnity m ℂ) (z : rootsOfUn
     logTranslationSection P l 1 z = Quotient.mk _ (z, 0) := by
   simp [logTranslationSection]
 
-/-- **Changing the logarithm.** The class of the translation section does not depend on the
-logarithm of `ζ`: any `L` with `exp L = ζ` gives the same point. -/
+/-- *Changing the logarithm.* The class of the translation section does not depend on the
+logarithm of {lean}`ζ`: any {lean}`L` with $`\exp L = \zeta` gives the same point. -/
 theorem logTranslationSection_eq_mk_of_exp_eq {ζ : rootsOfUnity m ℂ} {L : ℂ}
     (hL : exp L = ((ζ : ℂˣ) : ℂ)) (z : rootsOfUnityBall m r) :
     logTranslationSection P l ζ z =
@@ -154,9 +162,9 @@ theorem logTranslationSection_eq_mk_of_exp_eq {ζ : rootsOfUnity m ℂ} {L : ℂ
   rw [hk, sub_add_cancel_left, map_zsmul, neg_zsmul, powPullbackPeriod_apply,
     powPullbackPeriod_apply, rootsOfUnityBall.powMap_smul]
 
-/-- **The cocycle law** of the translation section: translating by the section of `g * h` is
-translating by the section of `h` and then applying the affine map of `g`. Both sides differ by
-`(log (g h) - log g - log h) / 2πi`, an integer, times a period. -/
+/-- *The cocycle law* of the translation section: translating by the section of $`g \cdot h` is
+translating by the section of {lean}`h` and then applying the affine map of {lean}`g`. Both sides
+differ by $`(\log(g h) - \log g - \log h) / 2\pi i`, an integer, times a period. -/
 theorem logTranslationSection_mul (g h : rootsOfUnity m ℂ) (z : rootsOfUnityBall m r) :
     logTranslationSection P l (g * h) z =
       torusFamilyAffineMap (fun _ _ ↦ AddMonoidHom.id E) (powPullbackPeriod m r P)
@@ -174,11 +182,11 @@ theorem logTranslationSection_mul (g h : rootsOfUnity m ℂ) (z : rootsOfUnityBa
     mul_smul, add_div, add_smul]
   rw [add_comm]
 
-/-- **The normalized pure translation action** of the `m`-th roots of unity on the family of
-tori pulled back along `z ↦ z ^ m`: the rotation by `ζ` sends `[z, e]` to
-`[ζ z, e + (log ζ / 2πi) • P (z ^ m) l]`. It is the affine action
-`TauCeti.torusFamilyAffineMulAction` with trivial linear part and translation section
-`TauCeti.logTranslationSection`. -/
+/-- *The normalized pure translation action* of the {lean}`m`-th roots of unity on the family of
+tori pulled back along $`z \mapsto z^m`: the rotation by $`\zeta` sends $`[z, e]` to
+$`[\zeta z, e + (\log \zeta / 2\pi i) \cdot P (z^m) l]`. It is the affine action
+{name}`TauCeti.torusFamilyAffineMulAction` with trivial linear part and translation section
+{name}`TauCeti.logTranslationSection`. -/
 @[expose, instance_reducible]
 noncomputable def logTranslationMulAction :
     letI := periodAddAction (powPullbackPeriod m r P)
@@ -189,7 +197,7 @@ noncomputable def logTranslationMulAction :
     (torusFamilyProjection_logTranslationSection P l)
     (logTranslationSection_mul P l)
 
-/-- The normalized action on representatives, with any logarithm `L` of `ζ`. -/
+/-- The normalized action on representatives, with any logarithm {lean}`L` of {lean}`ζ`. -/
 theorem logTranslationMulAction_smul_mk_of_exp_eq {ζ : rootsOfUnity m ℂ} {L : ℂ}
     (hL : exp L = ((ζ : ℂˣ) : ℂ)) (z : rootsOfUnityBall m r) (e : E) :
     letI := periodAddAction (powPullbackPeriod m r P)
@@ -200,7 +208,7 @@ theorem logTranslationMulAction_smul_mk_of_exp_eq {ζ : rootsOfUnity m ℂ} {L :
     torusFamilyAffineMap_mk_of_eq _ _ _ _ _ _ (logTranslationSection_eq_mk_of_exp_eq P l hL z),
     AddMonoidHom.id_apply, powPullbackPeriod_apply]
 
-/-- The normalized action on representatives, with the principal logarithm of `ζ`. -/
+/-- The normalized action on representatives, with the principal logarithm of {lean}`ζ`. -/
 theorem logTranslationMulAction_smul_mk (ζ : rootsOfUnity m ℂ) (z : rootsOfUnityBall m r)
     (e : E) :
     letI := periodAddAction (powPullbackPeriod m r P)
@@ -210,9 +218,9 @@ theorem logTranslationMulAction_smul_mk (ζ : rootsOfUnity m ℂ) (z : rootsOfUn
         P (rootsOfUnityBall.powMap m r z) l) :=
   logTranslationMulAction_smul_mk_of_exp_eq P l (exp_log (ζ : ℂˣ).ne_zero) z e
 
-/-- **The generator.** The rotation by `ζ = exp (2πi / m)` acts by the normalized translation
-`[z, e] ↦ [ζ z, e + (1 / m) • P (z ^ m) l]`, the normal form produced by cyclic averaging
-(`TauCeti.exists_torusFamilyGaugeDiffeomorph_cyclic_normalization`). -/
+/-- *The generator.* The rotation by $`\zeta = \exp(2\pi i / m)` acts by the normalized translation
+$`[z, e] \mapsto [\zeta z, e + (1 / m) \cdot P (z^m) l]`, the normal form produced by cyclic
+averaging ({name}`TauCeti.exists_torusFamilyGaugeDiffeomorph_cyclic_normalization`). -/
 theorem logTranslationMulAction_smul_mk_of_exp_two_pi_I_div_eq {ζ : rootsOfUnity m ℂ}
     (hζ : exp (2 * π * I / m) = ((ζ : ℂˣ) : ℂ)) (z : rootsOfUnityBall m r) (e : E) :
     letI := periodAddAction (powPullbackPeriod m r P)
@@ -223,13 +231,13 @@ theorem logTranslationMulAction_smul_mk_of_exp_two_pi_I_div_eq {ζ : rootsOfUnit
 
 /-! ### The logarithmic gauge -/
 
-/-- **The logarithmic gauge** `[z, e] ↦ [z ^ m, e - (log z / 2πi) • P (z ^ m) l]` from the
-pulled-back family `X` to the family `Y`. It is meaningful over `z ≠ 0`, where it does not depend
-on the branch of the logarithm (`TauCeti.torusFamilyLogGauge_mk_of_exp_eq`) and is invariant
-under the normalized action (`TauCeti.torusFamilyLogGauge_smul`); over `z = 0` it uses
-`log 0 = 0`. It is the translation gauge `TauCeti.torusFamilyGauge` by
-`-(log z / 2πi) • P (z ^ m) l`, followed by the base change `TauCeti.torusFamilyBaseChangeMap`
-along the power map. -/
+/-- *The logarithmic gauge* $`[z, e] \mapsto [z^m, e - (\log z / 2\pi i) \cdot P (z^m) l]` from the
+pulled-back family $`X` to the family $`Y`. It is meaningful over $`z \ne 0`, where it does not
+depend on the branch of the logarithm ({forward}`TauCeti.torusFamilyLogGauge_mk_of_exp_eq`) and is
+invariant under the normalized action ({forward}`TauCeti.torusFamilyLogGauge_smul`); over $`z = 0`
+it uses {lean}`log 0 = 0`. It is the translation gauge {name}`TauCeti.torusFamilyGauge` by
+$`-(\log z / 2\pi i) \cdot P (z^m) l`, followed by the base change
+{name}`TauCeti.torusFamilyBaseChangeMap` along the power map. -/
 noncomputable def torusFamilyLogGauge :
     letI := periodAddAction (powPullbackPeriod m r P)
     letI := periodAddAction P
@@ -249,7 +257,7 @@ noncomputable def torusFamilyLogGauge :
   exact (congrArg (torusFamilyBaseChangeMap P (rootsOfUnityBall.powMap m r))
     (torusFamilyGauge_mk _ _ z e)).trans (torusFamilyBaseChangeMap_mk _ _ _ _)
 
-/-- The logarithmic gauge lies over the power map `z ↦ z ^ m`. -/
+/-- The logarithmic gauge lies over the power map $`z \mapsto z^m`. -/
 @[simp] theorem torusFamilyProjection_torusFamilyLogGauge
     (x : letI := periodAddAction (powPullbackPeriod m r P)
       AddAction.orbitRel.Quotient Λ (rootsOfUnityBall m r × E)) :
@@ -257,9 +265,10 @@ noncomputable def torusFamilyLogGauge :
       rootsOfUnityBall.powMap m r (torusFamilyProjection (powPullbackPeriod m r P) x) :=
   (torusFamilyProjection_baseChangeMap P _ _).trans (congrArg _ (torusFamilyProjection_gauge _ _ x))
 
-/-- **Changing the branch of a logarithmic coefficient.** In a family of tori `(Y × E)/Λ`, two
-logarithms `a`, `b` of the same number give the same point when used, divided by `2πi`, as
-translation coefficients of a period `P' y l`, since they differ by `2πi k`. -/
+/-- *Changing the branch of a logarithmic coefficient.* In a family of tori $`(Y \times E)/\Lambda`,
+two logarithms {lean}`a`, {lean}`b` of the same number give the same point when used, divided by
+$`2\pi i`, as translation coefficients of a period {lean}`P' y l`, since they differ by $`2\pi i k`.
+-/
 theorem torusFamily_mk_add_smul_eq_of_exp_eq {Y : Type*} (P' : Y → Λ →ₗ[ℤ] E) {a b : ℂ}
     (h : exp a = exp b) (y : Y) (e : E) :
     letI := periodAddAction P'
@@ -272,7 +281,7 @@ theorem torusFamily_mk_add_smul_eq_of_exp_eq {Y : Type*} (P' : Y → Λ →ₗ[�
   refine ⟨rfl, k • l, ?_⟩
   rw [hk, map_zsmul, ← add_assoc, add_sub_cancel_left]
 
-/-- The subtractive form of `TauCeti.torusFamily_mk_add_smul_eq_of_exp_eq`. -/
+/-- The subtractive form of {name}`TauCeti.torusFamily_mk_add_smul_eq_of_exp_eq`. -/
 theorem torusFamily_mk_sub_smul_eq_of_exp_eq {Y : Type*} (P' : Y → Λ →ₗ[ℤ] E) {a b : ℂ}
     (h : exp a = exp b) (y : Y) (e : E) :
     letI := periodAddAction P'
@@ -282,9 +291,9 @@ theorem torusFamily_mk_sub_smul_eq_of_exp_eq {Y : Type*} (P' : Y → Λ →ₗ[�
   simp only [sub_eq_add_neg, ← neg_smul, ← neg_div]
   exact torusFamily_mk_add_smul_eq_of_exp_eq l P' (by rw [exp_neg, exp_neg, h]) y e
 
-/-- **Independence of the branch.** Over `z ≠ 0`, the logarithmic gauge may be computed with any
-logarithm `L` of `z`: replacing `L` by `L + 2πi k` changes the representative by the period
-`-k • P (z ^ m) l`. -/
+/-- *Independence of the branch.* Over $`z \ne 0`, the logarithmic gauge may be computed with any
+logarithm {lean}`L` of {lean}`z`: replacing {lean}`L` by $`L + 2\pi i k` changes the representative
+by the period $`-k \cdot P (z^m) l`. -/
 theorem torusFamilyLogGauge_mk_of_exp_eq {z : rootsOfUnityBall m r} {L : ℂ}
     (hL : exp L = (z : ℂ)) (e : E) :
     letI := periodAddAction (powPullbackPeriod m r P)
@@ -295,8 +304,9 @@ theorem torusFamilyLogGauge_mk_of_exp_eq {z : rootsOfUnityBall m r} {L : ℂ}
   exact torusFamily_mk_sub_smul_eq_of_exp_eq l P
     ((exp_log (hL ▸ exp_ne_zero L)).trans hL.symm) _ e
 
-/-- **Cyclic invariance.** Over `z ≠ 0` the logarithmic gauge is invariant under the normalized
-action: rotating `z` by `ζ` adds `log ζ` to a logarithm of `z`, which cancels the translation. -/
+/-- *Cyclic invariance.* Over $`z \ne 0` the logarithmic gauge is invariant under the normalized
+action: rotating $`z` by {lean}`ζ` adds $`\log \zeta` to a logarithm of $`z`, which cancels the
+translation. -/
 theorem torusFamilyLogGauge_smul (ζ : rootsOfUnity m ℂ)
     {x : letI := periodAddAction (powPullbackPeriod m r P)
       AddAction.orbitRel.Quotient Λ (rootsOfUnityBall m r × E)}
@@ -338,9 +348,10 @@ private theorem torusFamilyLogGauge_out
 
 variable (hr : 0 ≤ r)
 
-/-- The inverse of the logarithmic gauge on representatives, `[t, e] ↦ [[z, e + (log z / 2πi) •
-P t l]]` with `z` the principal `m`-th root of `t`. Over `t ≠ 0` any root and any logarithm may
-be used instead (`TauCeti.torusFamilyLogGaugeEquiv_symm_mk`). -/
+/-- The inverse of the logarithmic gauge on representatives,
+$`[t, e] \mapsto [[z, e + (\log z / 2\pi i) \cdot P (t) l]]` with $`z` the principal {lean}`m`-th
+root of $`t`. Over $`t \ne 0` any root and any logarithm may be used instead
+({forward}`TauCeti.torusFamilyLogGaugeEquiv_symm_mk`). -/
 private noncomputable def torusFamilyLogGaugeInv :
     letI := periodAddAction P
     letI := periodAddAction (powPullbackPeriod m r P)
@@ -372,8 +383,8 @@ private theorem torusFamilyLogGaugeInv_mk (t : Metric.ball (0 : ℂ) (r ^ m)) (e
       Quotient.mk _ (Quotient.mk _ (rootsOfUnityBall.rootMap hr t,
         e + (log (rootsOfUnityBall.rootMap hr t : ℂ) / (2 * π * I)) • P t l)) := (rfl)
 
-/-- **Independence of root and branch.** The inverse formula may use any `m`-th root `z` of
-`t ≠ 0` and any logarithm `L` of `z`. -/
+/-- *Independence of root and branch.* The inverse formula may use any {lean}`m`-th root {lean}`z`
+of $`t \ne 0` and any logarithm {lean}`L` of {lean}`z`. -/
 private theorem torusFamilyLogGaugeInv_mk_of_exp_eq {t : Metric.ball (0 : ℂ) (r ^ m)}
     {z : rootsOfUnityBall m r} (hz : rootsOfUnityBall.powMap m r z = t) {L : ℂ}
     (hL : exp L = (z : ℂ)) (e : E) :
@@ -421,14 +432,15 @@ private theorem torusFamilyCyclicQuotientProjection_torusFamilyLogGaugeInv
       torusFamilyProjection_mk, torusFamilyProjection_mk, ← rootsOfUnityBall.coe_powMap,
       rootsOfUnityBall.powMap_rootMap]
 
-/-- **The logarithmic gauge** of the cyclic quotient. Let `Q = X / C_m` be the orbit space of the
-normalized pure translation action `TauCeti.logTranslationMulAction` on the family `X` pulled back
-along `z ↦ z ^ m`, with coordinate `t = z ^ m`. Over the punctured disc `t ≠ 0`, the map
-`[[z, e]] ↦ [z ^ m, e - (log z / 2πi) • P (z ^ m) l]` is an equivalence onto the punctured
-family `Y* = {t ≠ 0}` (`TauCeti.torusFamilyLogGaugeEquiv_mk`); it lies over the identity of the
-punctured disc (`TauCeti.coe_torusFamilyProjection_torusFamilyLogGaugeEquiv`), and its inverse
-sends `[t, e]` to `[[z, e + (log z / 2πi) • P t l]]` for any root `z ^ m = t` and any branch of
-the logarithm (`TauCeti.torusFamilyLogGaugeEquiv_symm_mk`). -/
+/-- *The logarithmic gauge* of the cyclic quotient. Let $`Q = X / C_m` be the orbit space of the
+normalized pure translation action {name}`TauCeti.logTranslationMulAction` on the family $`X` pulled
+back along $`z \mapsto z^m`, with coordinate $`t = z^m`. Over the punctured disc $`t \ne 0`, the map
+$`[[z, e]] \mapsto [z^m, e - (\log z / 2\pi i) \cdot P (z^m) l]` is an equivalence onto the
+punctured family $`Y^* = \{t \ne 0\}` ({forward}`TauCeti.torusFamilyLogGaugeEquiv_mk`); it lies over
+the identity of the punctured disc
+({forward}`TauCeti.coe_torusFamilyProjection_torusFamilyLogGaugeEquiv`), and its inverse sends
+$`[t, e]` to $`[[z, e + (\log z / 2\pi i) \cdot P (t) l]]` for any root $`z^m = t` and any branch of
+the logarithm ({forward}`TauCeti.torusFamilyLogGaugeEquiv_symm_mk`). -/
 noncomputable def torusFamilyLogGaugeEquiv :
     letI := periodAddAction P
     letI := periodAddAction (powPullbackPeriod m r P)
@@ -484,7 +496,7 @@ noncomputable def torusFamilyLogGaugeEquiv :
             (exp_log hz), torusFamilyLogGauge_out (by rwa [torusFamilyProjection_mk]),
           torusFamilyLogGauge_mk, rootsOfUnityBall.powMap_rootMap, add_sub_cancel_right] }
 
-/-- The logarithmic gauge on the class of a point over `z ≠ 0`. -/
+/-- The logarithmic gauge on the class of a point over $`z \ne 0`. -/
 @[simp] theorem torusFamilyLogGaugeEquiv_mk
     (x : letI := periodAddAction (powPullbackPeriod m r P)
       AddAction.orbitRel.Quotient Λ (rootsOfUnityBall m r × E)) (hx) :
@@ -499,8 +511,8 @@ noncomputable def torusFamilyLogGaugeEquiv :
   refine torusFamilyLogGauge_out fun h ↦ hx ?_
   rw [torusFamilyCyclicQuotientProjection_mk, h, zero_pow (NeZero.ne m)]
 
-/-- **The inverse of the logarithmic gauge**, with any root and branch: if `z ^ m = t` and
-`exp L = z`, it sends `[t, e]` to the class of `[z, e + (L / 2πi) • P t l]`. -/
+/-- *The inverse of the logarithmic gauge*, with any root and branch: if $`z^m = t` and
+{lean}`exp L = z`, it sends $`[t, e]` to the class of $`[z, e + (L / 2\pi i) \cdot P (t) l]`. -/
 theorem torusFamilyLogGaugeEquiv_symm_mk {t : Metric.ball (0 : ℂ) (r ^ m)}
     {z : rootsOfUnityBall m r} (hz : rootsOfUnityBall.powMap m r z = t) {L : ℂ}
     (hL : exp L = (z : ℂ)) (e : E) (ht) :
@@ -514,7 +526,7 @@ theorem torusFamilyLogGaugeEquiv_symm_mk {t : Metric.ball (0 : ℂ) (r ^ m)}
   torusFamilyLogGaugeInv_mk_of_exp_eq P l hr hz hL e
 
 /-- The logarithmic gauge lies over the identity of the punctured disc: the image of a point of
-`Q` with coordinate `t` lies over `t`. -/
+$`Q` with coordinate $`t` lies over $`t`. -/
 @[simp] theorem coe_torusFamilyProjection_torusFamilyLogGaugeEquiv (q) :
     letI := periodAddAction P
     letI := periodAddAction (powPullbackPeriod m r P)
@@ -538,7 +550,7 @@ variable [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul ℂ E]
   (hcont : ∀ l', Continuous fun t ↦ P t l')
 
 include hcont in
-/-- The orbit map `D_z × E → Q` of the cyclic quotient is an open quotient map. -/
+/-- The orbit map $`D_z \times E \to Q` of the cyclic quotient is an open quotient map. -/
 private theorem isOpenQuotientMap_logTranslationQuotient_mk :
     letI := periodAddAction (powPullbackPeriod m r P)
     letI := logTranslationMulAction P l
@@ -564,7 +576,7 @@ private theorem isOpenQuotientMap_logTranslationQuotient_mk :
 
 include hcont in
 /-- The logarithmic gauge is continuous on the punctured part of the cyclic quotient. Near a
-point over `z₀ ≠ 0` it is computed with the continuous branch `log z₀ + log (z / z₀)`. -/
+point over $`z_0 \ne 0` it is computed with the continuous branch $`\log z_0 + \log (z / z_0)`. -/
 private theorem continuousAt_torusFamilyLogGauge_out
     {q₀ : letI := periodAddAction (powPullbackPeriod m r P)
       letI := logTranslationMulAction P l
@@ -672,9 +684,9 @@ private theorem continuous_torusFamilyLogGaugeEquiv_symm :
   exact (continuousAt_torusFamilyLogGaugeInv P l hr hcont y.property).comp continuousAt_subtypeVal
 
 include hcont in
-/-- **The logarithmic gauge as a homeomorphism.** For continuous periods, the equivalence
-`TauCeti.torusFamilyLogGaugeEquiv` between the punctured cyclic quotient `Q*` and the punctured
-family `Y*` is a homeomorphism. -/
+/-- *The logarithmic gauge as a homeomorphism.* For continuous periods, the equivalence
+{name}`TauCeti.torusFamilyLogGaugeEquiv` between the punctured cyclic quotient $`Q^*` and the
+punctured family $`Y^*` is a homeomorphism. -/
 noncomputable def torusFamilyLogGaugeHomeomorph :
     letI := periodAddAction P
     letI := periodAddAction (powPullbackPeriod m r P)
@@ -695,7 +707,7 @@ noncomputable def torusFamilyLogGaugeHomeomorph :
     continuous_toFun := continuous_torusFamilyLogGaugeEquiv P l hr hcont
     continuous_invFun := continuous_torusFamilyLogGaugeEquiv_symm P l hr hcont }
 
-/-- The homeomorphism has the underlying equivalence `TauCeti.torusFamilyLogGaugeEquiv`. -/
+/-- The homeomorphism has the underlying equivalence {name}`TauCeti.torusFamilyLogGaugeEquiv`. -/
 @[simp] theorem torusFamilyLogGaugeHomeomorph_toEquiv :
     (torusFamilyLogGaugeHomeomorph P l hr hcont).toEquiv = torusFamilyLogGaugeEquiv P l hr :=
   (rfl)

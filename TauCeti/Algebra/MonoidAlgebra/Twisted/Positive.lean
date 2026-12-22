@@ -7,29 +7,33 @@ module
 
 public import TauCeti.Algebra.MonoidAlgebra.Twisted.Star
 public import TauCeti.Analysis.StarAlgebra.GNS.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The identity coefficient of a complex twisted group algebra as a positive functional
 
-Over `ℂ`, for a group `G` and a star factor set `α` (`TauCeti.IsStarFactorSet`) with
-`α g⁻¹ g = 1` for every `g`, the coefficient at the identity of the star algebra `ℂ_α[G]`
-satisfies `(star x * x)_1 = Σ_g |x_g|²`
-(`TauCeti.TwistedMonoidAlgebra.repr_star_mul_self_apply_one`). It is therefore a positive
+Over $`\mathbb{C}`, for a group $`G` and a star factor set $`\alpha`
+({name}`TauCeti.IsStarFactorSet`) with $`\alpha g^{-1} g = 1` for every $`g`, the coefficient at the
+identity of the star algebra $`\mathbb{C}_{\alpha}[G]` satisfies
+$`(\operatorname{star}(x) \cdot x)_1 = \sum_g |x_g|^2`
+({name}`TauCeti.TwistedMonoidAlgebra.repr_star_mul_self_apply_one`). It is therefore a positive
 functional, with trivial GNS null space since it is faithful.
 
 ## Main definitions
 
-* `TauCeti.TwistedMonoidAlgebra.identityCoefficient`: the coefficient at the identity as a
+* {forward}`TauCeti.TwistedMonoidAlgebra.identityCoefficient`: the coefficient at the identity as a
   positive functional.
 
 ## Main results
 
-* `TauCeti.TwistedMonoidAlgebra.nullSubmodule_identityCoefficient`: the coefficient at the
+* {forward}`TauCeti.TwistedMonoidAlgebra.nullSubmodule_identityCoefficient`: the coefficient at the
   identity has trivial GNS null space.
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups*, Marcel Dekker (1985), Ch. 3.
+* G. Karpilovsky, _Projective Representations of Finite Groups_, Marcel Dekker (1985), Ch. 3.
 -/
 
 public section
@@ -41,13 +45,13 @@ open scoped ComplexOrder
 variable {G : Type*} [Group G] {α : G → G → ℂˣ} [IsFactorSet α] [IsStarFactorSet α]
   (hα : ∀ g, (α g⁻¹ g : ℂ) = 1)
 
-/-- Over `ℂ`, **the coefficient at the identity** as a positive functional on `ℂ_α[G]`, when
-`α g⁻¹ g = 1` for every `g`. -/
+/-- Over $`\mathbb{C}`, *the coefficient at the identity* as a positive functional on
+$`\mathbb{C}_{\alpha}[G]`, when $`\alpha g^{-1} g = 1` for every $`g`. -/
 noncomputable def identityCoefficient : StarPositiveFunctional (twistedMonoidAlgebra ℂ G α) where
   toLinearMap := (basis ℂ G α).coord 1
   square_nonneg := repr_star_mul_self_apply_one_nonneg hα
 
-/-- `identityCoefficient` evaluates as the coefficient at the identity. -/
+/-- {name}`identityCoefficient` evaluates as the coefficient at the identity. -/
 @[simp]
 theorem identityCoefficient_apply (x : twistedMonoidAlgebra ℂ G α) :
     identityCoefficient hα x = (basis ℂ G α).repr x 1 :=

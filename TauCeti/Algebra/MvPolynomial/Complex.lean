@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.MvPolynomial.Eval
 public import Mathlib.Basic.Complex.BigOperators
 
+set_option doc.verso true
+
 /-!
 # Real and imaginary parts of complex polynomials at real points
 

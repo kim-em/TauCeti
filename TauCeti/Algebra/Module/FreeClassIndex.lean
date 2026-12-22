@@ -15,6 +15,9 @@ import TauCeti.Algebra.Module.Equiv.Basic
 import TauCeti.Algebra.Module.LinearMap.Defs
 import TauCeti.GroupTheory.Index.Map
 import TauCeti.LinearAlgebra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Least free indices of modules
@@ -24,11 +27,11 @@ map from a free module of the specified rank. It is infinite when no such map ex
 construction only uses the module and its underlying additive group, independently of orders
 and lattices.
 
-`Module.freeClassIndex_def` gives its infimum formula, while
-`Module.freeClassIndex_le_natCast_iff` characterizes finite bounds by embeddings.
-`Module.freeClassIndex_equiv` transports the index across semilinear equivalences, and
-`Module.freeClassIndex_add_le_mul_of_exact` bounds the index of the middle term of a short exact
-sequence by the product of the indices of its outer terms.
+{forward}`Module.freeClassIndex_def` gives its infimum formula, while
+{forward}`Module.freeClassIndex_le_natCast_iff` characterizes finite bounds by embeddings.
+{forward}`Module.freeClassIndex_equiv` transports the index across semilinear equivalences, and
+{forward}`Module.freeClassIndex_add_le_mul_of_exact` bounds the index of the middle term of a short
+exact sequence by the product of the indices of its outer terms.
 -/
 
 public section
@@ -37,7 +40,7 @@ namespace Module
 
 variable (R : Type*) [Ring R] (e : ℕ) (M : Type*) [AddCommGroup M] [Module R M]
 
-/-- The least positive finite additive index of a free submodule of rank `e`, or infinity if
+/-- The least positive finite additive index of a free submodule of rank {lean}`e`, or infinity if
 there is no such free submodule. -/
 noncomputable def freeClassIndex : ℕ∞ :=
   ⨅ f : {f : (Fin e → R) →ₗ[R] M //
@@ -168,8 +171,9 @@ section Exact
 variable {N P : Type*} [AddCommGroup N] [Module R N] [AddCommGroup P] [Module R P]
   {a b : ℕ} {i : N →ₗ[R] M} {p : M →ₗ[R] P}
 
-/-- In a short exact sequence `0 → N → M → P → 0`, free submodules of finite index in `N` and
-in `P` combine to a free submodule of `M` whose index is the product of their indices. -/
+/-- In a short exact sequence $`0 \to N \to M \to P \to 0`, free submodules of finite index in
+{lean}`N` and in {lean}`P` combine to a free submodule of {lean}`M` whose index is the product of
+their indices. -/
 theorem exists_index_eq_mul_of_exact (hi : Function.Injective i) (hp : Function.Surjective p)
     (hexact : Function.Exact i p) {f₁ : (Fin a → R) →ₗ[R] N} (hf₁ : Function.Injective f₁)
     {f₂ : (Fin b → R) →ₗ[R] P} (hf₂ : Function.Injective f₂) :
@@ -220,8 +224,8 @@ theorem exists_index_eq_mul_of_exact (hi : Function.Injective i) (hp : Function.
     ← LinearMap.exact_iff.1 hexact, LinearMap.ker_toAddSubgroup, mul_comm]
   exact (H.index_map_mul_relIndex_ker p.toAddMonoidHom hp).symm
 
-/-- The least free index of the middle term of a short exact sequence `0 → N → M → P → 0` is at
-most the product of the least free indices of its outer terms, in the added rank. -/
+/-- The least free index of the middle term of a short exact sequence $`0 \to N \to M \to P \to 0`
+is at most the product of the least free indices of its outer terms, in the added rank. -/
 theorem freeClassIndex_add_le_mul_of_exact (hi : Function.Injective i)
     (hp : Function.Surjective p) (hexact : Function.Exact i p) :
     freeClassIndex R (a + b) M ≤ freeClassIndex R a N * freeClassIndex R b P := by

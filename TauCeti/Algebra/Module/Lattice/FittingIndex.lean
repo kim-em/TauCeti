@@ -10,65 +10,76 @@ public import TauCeti.Algebra.Module.Lattice.ValuationRing
 public import TauCeti.RingTheory.FittingIdeal.Degree
 import TauCeti.RingTheory.FittingIdeal.Determinant
 import TauCeti.RingTheory.Valuation.ValuationRing.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fargues's index of two lattices over a valuation ring
 
-Let `R` be a valuation ring with fraction field `K`, with an additive valuation `v` with values in
-`WithTop Γ` for an ordered additive group `Γ`, for instance the ring of integers `O_C` of a complete
-algebraically closed nonarchimedean field with `v(p) = 1` and `Γ = ℝ`. For full lattices `A` and `B`
-in a finite-dimensional `K`-vector space `V`, Fargues defines their index `χ(A, B) ∈ Γ`, the
-difference of the degrees (`AddValuation.fittingDegree`) of the finitely presented torsion modules
-`A ⧸ (A ⊓ B)` and `B ⧸ (A ⊓ B)`. When `B ≤ A` it is the degree of `A ⧸ B`, and if `φ` is an
-injective endomorphism of `A` with image `B` it is the valuation of `det φ`, so
-`χ(A, a A) = v(a) · dim V` for `a ≠ 0`. (In the formal statements these valuations are read in `Γ`
-through `WithTop.untop₀`, which sends `⊤` to `0`, so they also hold when `det φ = 0` or `a = 0`.)
-Like the degree, the index is not a length: over `O_C` the index of `p^{1/2} A` in `A` is
-`(dim V) / 2`, although `A ⧸ p^{1/2} A` has no finite composition series. This is why the
-length-based `Submodule.lengthIndex`, which serves over a discrete valuation ring, cannot be used
-over a non-Noetherian valuation ring such as `O_C`.
+Let $`R` be a valuation ring with fraction field $`K`, with an additive valuation $`v` with values
+in {forward_lean}`WithTop Γ` for an ordered additive group $`\Gamma`, for instance the ring of
+integers $`O_C` of a complete algebraically closed nonarchimedean field with $`v(p) = 1` and
+$`\Gamma = \mathbb{R}`. For full lattices $`A` and $`B` in a finite-dimensional $`K`-vector space
+$`V`, Fargues defines their index $`\chi(A, B) \in \Gamma`, the difference of the degrees
+({name}`AddValuation.fittingDegree`) of the finitely presented torsion modules $`A / (A \sqcap B)`
+and $`B / (A \sqcap B)`. When $`B \le A` it is the degree of $`A / B`, and if $`\varphi` is an
+injective endomorphism of $`A` with image $`B` it is the valuation of $`\det \varphi`, so
+$`\chi(A, a A) = v(a) \cdot \dim V` for $`a \ne 0`. (In the formal statements these valuations are
+read in $`\Gamma` through {name}`WithTop.untop₀`, which sends $`\top` to $`0`, so they also hold
+when $`\det \varphi = 0` or $`a = 0`.) Like the degree, the index is not a length: over $`O_C` the
+index of $`p^{1/2} A` in $`A` is $`(\dim V) / 2`, although $`A / p^{1/2} A` has no finite
+composition series. This is why the length-based
+{name (scope := "TauCeti.Algebra.Module.Lattice.LengthIndex")}`Submodule.lengthIndex`, which serves
+over a discrete valuation ring, cannot be used over a non-Noetherian valuation ring such as $`O_C`.
 
 A valuation ring need not be Noetherian, but over it a finitely generated torsion-free module is
 free and the intersection of two lattices is again a lattice
-(`Submodule.IsFullLattice.inf_of_valuationRing`), so all the quotients above are finitely presented
-and torsion, of finite degree. The index may be computed with any full lattice `D ≤ A ⊓ B` in place
-of `A ⊓ B`, and it is additive with no inclusion among the lattices.
+({name}`Submodule.IsFullLattice.inf_of_valuationRing`), so all the quotients above are finitely
+presented and torsion, of finite degree. The index may be computed with any full lattice
+$`D \le A \sqcap B` in place of $`A \sqcap B`, and it is additive with no inclusion among the
+lattices.
 
 This is the index in which Fargues measures the growth of the degree of a finite flat group scheme
-along a generic isomorphism: for a generic isomorphism `f : G → G'` over `O_K` with coordinate
-algebras `A` and `A'`, `deg G' - deg G = (2 / |G|) χ(A, f^* A')`, where `f^* A'` is the image of
-`A'` under the pullback by `f`, compared with `A` inside `A ⊗ K`.
+along a generic isomorphism: for a generic isomorphism $`f : G \to G'` over $`O_K` with coordinate
+algebras $`A` and $`A'`, $`\deg G' - \deg G = (2 / |G|) \chi(A, f^* A')`, where $`f^* A'` is the
+image of $`A'` under the pullback by $`f`, compared with $`A` inside $`A \otimes K`.
 
 ## Main definitions
 
-* `AddValuation.fittingIndex v A B`: the index `χ(A, B) ∈ Γ`, written with Fargues's degree.
-  `AddValuation.fittingIndex_def` computes it for finitely generated `A` and `B`, and
-  `AddValuation.fittingIndex_of_not_fg` gives the value `0` otherwise.
+* {forward}`AddValuation.fittingIndex` applied to $`v`, $`A` and $`B`: the index
+  $`\chi(A, B) \in \Gamma`, written with Fargues's degree. {forward}`AddValuation.fittingIndex_def`
+  computes it for finitely generated $`A` and $`B`, and
+  {forward}`AddValuation.fittingIndex_of_not_fg` gives the value $`0` otherwise.
 
 ## Main statements
 
-* `AddValuation.fittingDegree_quotient_comap_eq_add`: `deg (A ⧸ D) = deg (A ⧸ C) + deg (C ⧸ D)`
-  for finitely generated `D ≤ C ≤ A`, and `AddValuation.fittingDegree_quotient_comap_ne_top`: these
-  degrees are finite when `D` is a full lattice.
-* `AddValuation.fittingIndex_eq_sub`: `χ(A, B) = deg (A ⧸ D) - deg (B ⧸ D)` for every full lattice
-  `D ≤ A ⊓ B`.
-* `AddValuation.fittingIndex_add_fittingIndex`: `χ(A, B) + χ(B, C) = χ(A, C)`.
-* `AddValuation.neg_fittingIndex`, `AddValuation.fittingIndex_self`: `χ(B, A) = -χ(A, B)` and
-  `χ(A, A) = 0`.
-* `AddValuation.coe_fittingIndex_of_le`: `χ(A, B) = deg (A ⧸ B)` for `B ≤ A`.
-* `AddValuation.fittingIndex_nonneg_of_le`, `AddValuation.fittingIndex_eq_zero_iff_of_le`,
-  `AddValuation.fittingIndex_pos_of_lt`: for `B ≤ A` the index is nonnegative, and it vanishes
-  only when `B = A`, if `v` vanishes only at units.
-* `AddValuation.fittingIndex_map_subtype_range`: if `φ` is an endomorphism of a finite free `A`
-  with image `B`, then `χ(A, B) = v(det φ)`, with `v(det φ)` read in `Γ` through `WithTop.untop₀`;
-  this holds over any commutative ring.
-* `AddValuation.fittingIndex_smul_right_self`: `χ(A, a A) = (rank A) • v(a)` for a finite free `A`,
-  and `AddValuation.fittingIndex_smul_right_self_of_isFullLattice`: `χ(A, a A) = (dim V) • v(a)`
-  for a full lattice `A`, with `v(a)` read in `Γ` through `WithTop.untop₀`.
+* {forward}`AddValuation.fittingDegree_quotient_comap_eq_add`:
+  $`\deg (A / D) = \deg (A / C) + \deg (C / D)` for finitely generated $`D \le C \le A`, and
+  {forward}`AddValuation.fittingDegree_quotient_comap_ne_top`: these degrees are finite when $`D` is
+  a full lattice.
+* {forward}`AddValuation.fittingIndex_eq_sub`: $`\chi(A, B) = \deg (A / D) - \deg (B / D)` for every
+  full lattice $`D \le A \sqcap B`.
+* {forward}`AddValuation.fittingIndex_add_fittingIndex`: $`\chi(A, B) + \chi(B, C) = \chi(A, C)`.
+* {forward}`AddValuation.neg_fittingIndex`, {forward}`AddValuation.fittingIndex_self`:
+  $`\chi(B, A) = -\chi(A, B)` and $`\chi(A, A) = 0`.
+* {forward}`AddValuation.coe_fittingIndex_of_le`: $`\chi(A, B) = \deg (A / B)` for $`B \le A`.
+* {forward}`AddValuation.fittingIndex_nonneg_of_le`,
+  {forward}`AddValuation.fittingIndex_eq_zero_iff_of_le`,
+  {forward}`AddValuation.fittingIndex_pos_of_lt`: for $`B \le A` the index is nonnegative, and it
+  vanishes only when $`B = A`, if $`v` vanishes only at units.
+* {forward}`AddValuation.fittingIndex_map_subtype_range`: if $`\varphi` is an endomorphism of a
+  finite free $`A` with image $`B`, then $`\chi(A, B) = v(\det \varphi)`, with $`v(\det \varphi)`
+  read in $`\Gamma` through {name}`WithTop.untop₀`; this holds over any commutative ring.
+* {forward}`AddValuation.fittingIndex_smul_right_self`:
+  $`\chi(A, a A) = (\operatorname{rank} A) \cdot v(a)` for a finite free $`A`, and
+  {forward}`AddValuation.fittingIndex_smul_right_self_of_isFullLattice`:
+  $`\chi(A, a A) = (\dim V) \cdot v(a)` for a full lattice $`A`, with $`v(a)` read in $`\Gamma`
+  through {name}`WithTop.untop₀`.
 
 ## References
 
-* L. Fargues, *La filtration de Harder–Narasimhan pour les schémas en groupes finis et plats*,
+* L. Fargues, _La filtration de Harder–Narasimhan pour les schémas en groupes finis et plats_,
   J. reine angew. Math. 645 (2010), 1–39, §2 and §3, Définitions 4 and 5.
 -/
 
@@ -86,10 +97,11 @@ variable {R V Γ : Type*} [CommRing R] [AddCommGroup V] [Module R V] [AddCommGro
   [LinearOrder Γ] [IsOrderedAddMonoid Γ] (v : AddValuation R (WithTop Γ))
 
 open Classical in
-/-- **Fargues's index** `χ(A, B)` of two submodules: the degree (`AddValuation.fittingDegree`) of
-`A ⧸ (A ⊓ B)` minus that of `B ⧸ (A ⊓ B)`, each read in `Γ` through `WithTop.untop₀`, and `0` if
-`A` or `B` is not finitely generated. For full lattices over a valuation ring both degrees are
-finite, and this is Fargues's index of the lattices (`AddValuation.fittingIndex_eq_sub`). -/
+/-- *Fargues's index* $`\chi(A, B)` of two submodules: the degree
+({name}`AddValuation.fittingDegree`) of $`A / (A \sqcap B)` minus that of $`B / (A \sqcap B)`, each
+read in {lean}`Γ` through {name}`WithTop.untop₀`, and $`0` if {lean}`A` or {lean}`B` is not finitely
+generated. For full lattices over a valuation ring both degrees are finite, and this is Fargues's
+index of the lattices ({forward}`AddValuation.fittingIndex_eq_sub`). -/
 noncomputable def fittingIndex (A B : Submodule R V) : Γ :=
   if h : A.FG ∧ B.FG then
     haveI : Module.Finite R A := .of_fg h.1
@@ -98,8 +110,8 @@ noncomputable def fittingIndex (A B : Submodule R V) : Γ :=
       (v.fittingDegree (B ⧸ A.comap B.subtype)).untop₀
   else 0
 
-/-- For finitely generated `A` and `B`, `χ(A, B)` is the degree of `A ⧸ (A ⊓ B)` minus that of
-`B ⧸ (A ⊓ B)`. -/
+/-- For finitely generated {lean}`A` and {lean}`B`, $`\chi(A, B)` is the degree of
+$`A / (A \sqcap B)` minus that of $`B / (A \sqcap B)`. -/
 theorem fittingIndex_def (A B : Submodule R V) [Module.Finite R A] [Module.Finite R B] :
     v.fittingIndex A B = (v.fittingDegree (A ⧸ B.comap A.subtype)).untop₀ -
       (v.fittingDegree (B ⧸ A.comap B.subtype)).untop₀ := by
@@ -107,12 +119,13 @@ theorem fittingIndex_def (A B : Submodule R V) [Module.Finite R A] [Module.Finit
   have hB : B.FG := Module.Finite.iff_fg.1 ‹_›
   simp only [fittingIndex, hA, hB, and_self, ↓reduceDIte]
 
-/-- If `A` or `B` is not finitely generated, the index `χ(A, B)` is `0` by convention. -/
+/-- If {lean}`A` or {lean}`B` is not finitely generated, the index $`\chi(A, B)` is $`0` by
+convention. -/
 theorem fittingIndex_of_not_fg {A B : Submodule R V} (h : ¬(A.FG ∧ B.FG)) :
     v.fittingIndex A B = 0 :=
   dite_eq_right h
 
-/-- Exchanging the two submodules negates the index: `χ(B, A) = -χ(A, B)`. -/
+/-- Exchanging the two submodules negates the index: $`\chi(B, A) = -\chi(A, B)`. -/
 theorem neg_fittingIndex (A B : Submodule R V) : -v.fittingIndex A B = v.fittingIndex B A := by
   by_cases hA : A.FG <;> by_cases hB : B.FG <;> simp [fittingIndex, hA, hB]
 
@@ -122,7 +135,8 @@ theorem fittingIndex_self (A : Submodule R V) : v.fittingIndex A A = 0 := by
   unfold fittingIndex
   split_ifs <;> simp
 
-/-- For finitely generated `B ≤ A`, `χ(A, B)` is the degree of `A ⧸ B`, read in `Γ`. -/
+/-- For finitely generated $`B \le A`, $`\chi(A, B)` is the degree of $`A / B`, read in {lean}`Γ`.
+-/
 theorem fittingIndex_of_le (hv : ∀ x, 0 ≤ v x) {A B : Submodule R V} [Module.Finite R A]
     [Module.Finite R B] (h : B ≤ A) :
     v.fittingIndex A B = (v.fittingDegree (A ⧸ B.comap A.subtype)).untop₀ := by
@@ -132,16 +146,16 @@ theorem fittingIndex_of_le (hv : ∀ x, 0 ≤ v x) {A B : Submodule R V} [Module
   rw [fittingIndex_def, v.fittingDegree_eq_zero_of_subsingleton hv (M := B ⧸ A.comap B.subtype),
     WithTop.untop₀_zero, sub_zero]
 
-/-- For finitely generated `B ≤ A`, the index `χ(A, B)` is nonnegative. -/
+/-- For finitely generated $`B \le A`, the index $`\chi(A, B)` is nonnegative. -/
 theorem fittingIndex_nonneg_of_le (hv : ∀ x, 0 ≤ v x) {A B : Submodule R V} [Module.Finite R A]
     [Module.Finite R B] (h : B ≤ A) : 0 ≤ v.fittingIndex A B := by
   rw [v.fittingIndex_of_le hv h, WithTop.untop₀_nonneg]
   exact v.fittingDegree_nonneg hv
 
-/-- **Fargues's index is a determinant.** If `φ` is an endomorphism of a finite free submodule
-`A` with image `B`, then `χ(A, B) = v(det φ)`, with `v(det φ)` read in `Γ` through
-`WithTop.untop₀`. When `det φ ≠ 0` this is the valuation of `det φ`; otherwise both sides are
-`0`. -/
+/-- *Fargues's index is a determinant.* If {lean}`φ` is an endomorphism of a finite free submodule
+{lean}`A` with image $`B`, then $`\chi(A, B) = v(\det \varphi)`, with $`v(\det \varphi)` read in
+{lean}`Γ` through {name}`WithTop.untop₀`. When $`\det \varphi \ne 0` this is the valuation of
+$`\det \varphi`; otherwise both sides are $`0`. -/
 theorem fittingIndex_map_subtype_range (hv : ∀ x, 0 ≤ v x) {A : Submodule R V} [Module.Free R A]
     [Module.Finite R A] (φ : Module.End R A) :
     v.fittingIndex A ((LinearMap.range φ).map A.subtype) = (v (LinearMap.det φ)).untop₀ := by
@@ -152,9 +166,9 @@ theorem fittingIndex_map_subtype_range (hv : ∀ x, 0 ≤ v x) {A : Submodule R 
       (Submodule.comap_map_eq_of_injective A.injective_subtype _)),
     v.fittingDegree_eq_of_fittingIdeal_eq_span hv φ.fittingIdeal_coker_zero_eq_span_det]
 
-/-- **The index of a homothety.** For a finite free submodule `A` and `a ∈ R`,
-`χ(A, a A) = (rank A) • v(a)`, with `v(a)` read in `Γ` through `WithTop.untop₀`, so that both
-sides are `0` when `a = 0`. -/
+/-- *The index of a homothety.* For a finite free submodule {lean}`A` and $`a \in R`,
+$`\chi(A, a A) = (\operatorname{rank} A) \cdot v(a)`, with $`v(a)` read in {lean}`Γ` through
+{name}`WithTop.untop₀`, so that both sides are $`0` when $`a = 0`. -/
 theorem fittingIndex_smul_right_self (hv : ∀ x, 0 ≤ v x) {A : Submodule R V} [Module.Free R A]
     [Module.Finite R A] (a : R) :
     v.fittingIndex A (a • A) = Module.finrank R A • (v a).untop₀ := by
@@ -182,8 +196,8 @@ variable {R K V Γ : Type*} [CommRing R] [IsDomain R] [ValuationRing R] [Field K
   {A B C D : Submodule R V}
 
 variable (K) in
-/-- The quotient of a finitely generated submodule `A` of `V` by its intersection with a full
-lattice `D` has finite degree. -/
+/-- The quotient of a finitely generated submodule {lean}`A` of {lean}`V` by its intersection with a
+full lattice {lean}`D` has finite degree. -/
 theorem fittingDegree_quotient_comap_ne_top (hsupp : ∀ x, v x = ⊤ → x = 0)
     [Module.Finite R A] [D.IsFullLattice K] :
     v.fittingDegree (A ⧸ D.comap A.subtype) ≠ ⊤ := by
@@ -198,8 +212,8 @@ theorem fittingDegree_quotient_comap_ne_top (hsupp : ∀ x, v x = ⊤ → x = 0)
   rw [Submonoid.mk_smul, ← map_smul, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
   exact hrx
 
-/-- **The degree is additive along a chain of submodules.** For finitely generated submodules
-`D ≤ C ≤ A` of a torsion-free module, `deg (A ⧸ D) = deg (A ⧸ C) + deg (C ⧸ D)`. -/
+/-- *The degree is additive along a chain of submodules.* For finitely generated submodules
+$`D \le C \le A` of a torsion-free module, $`\deg (A / D) = \deg (A / C) + \deg (C / D)`. -/
 theorem fittingDegree_quotient_comap_eq_add (hv : ∀ x, 0 ≤ v x)
     [Module.IsTorsionFree R V] [Module.Finite R A] [Module.Finite R C] (hD : D.FG) (hDC : D ≤ C)
     (hCA : C ≤ A) :
@@ -226,8 +240,9 @@ theorem fittingDegree_quotient_comap_eq_add (hv : ∀ x, 0 ≤ v x)
     (f.cokerToCokerComp_injective g (Submodule.inclusion_injective hCA))
     (Submodule.factor_surjective _) (f.exact_cokerToCokerComp_factor g)).trans (add_comm _ _)
 
-/-- **Fargues's index may be computed with any common full sublattice.** For finitely generated
-`A` and `B` and a full lattice `D ≤ A ⊓ B`, `χ(A, B) = deg (A ⧸ D) - deg (B ⧸ D)`. -/
+/-- *Fargues's index may be computed with any common full sublattice.* For finitely generated
+{lean}`A` and {lean}`B` and a full lattice $`D \le A \sqcap B`,
+$`\chi(A, B) = \deg (A / D) - \deg (B / D)`. -/
 theorem fittingIndex_eq_sub (hv : ∀ x, 0 ≤ v x) (hsupp : ∀ x, v x = ⊤ → x = 0)
     [Module.Finite R A] [Module.Finite R B] [D.IsFullLattice K] (hDA : D ≤ A) (hDB : D ≤ B) :
     v.fittingIndex A B = (v.fittingDegree (A ⧸ D.comap A.subtype)).untop₀ -
@@ -252,8 +267,8 @@ theorem fittingIndex_eq_sub (hv : ∀ x, 0 ≤ v x) (hsupp : ∀ x, v x = ⊤ �
       (fittingDegree_quotient_comap_ne_top K v hsupp), fittingIndex_def]
   abel
 
-/-- **Fargues's index is additive.** For full lattices `A`, `B` and `C`,
-`χ(A, B) + χ(B, C) = χ(A, C)`. -/
+/-- *Fargues's index is additive.* For full lattices {lean}`A`, {lean}`B` and {lean}`C`,
+$`\chi(A, B) + \chi(B, C) = \chi(A, C)`. -/
 theorem fittingIndex_add_fittingIndex (hv : ∀ x, 0 ≤ v x) (hsupp : ∀ x, v x = ⊤ → x = 0)
     [A.IsFullLattice K] [B.IsFullLattice K] [C.IsFullLattice K] :
     v.fittingIndex A B + v.fittingIndex B C = v.fittingIndex A C := by
@@ -268,7 +283,7 @@ theorem fittingIndex_add_fittingIndex (hv : ∀ x, 0 ≤ v x) (hsupp : ∀ x, v 
     fittingIndex_eq_sub (K := K) v hv hsupp hDA hDC]
   abel
 
-/-- For a full lattice `B ≤ A`, Fargues's index `χ(A, B)` is the degree of `A ⧸ B`. -/
+/-- For a full lattice $`B \le A`, Fargues's index $`\chi(A, B)` is the degree of $`A / B`. -/
 theorem coe_fittingIndex_of_le (hv : ∀ x, 0 ≤ v x) (hsupp : ∀ x, v x = ⊤ → x = 0)
     [Module.Finite R A] [B.IsFullLattice K] (h : B ≤ A) :
     (v.fittingIndex A B : WithTop Γ) = v.fittingDegree (A ⧸ B.comap A.subtype) := by
@@ -276,8 +291,8 @@ theorem coe_fittingIndex_of_le (hv : ∀ x, 0 ≤ v x) (hsupp : ∀ x, v x = ⊤
   rw [v.fittingIndex_of_le hv h,
     WithTop.coe_untop₀_of_ne_top (fittingDegree_quotient_comap_ne_top K v hsupp)]
 
-/-- For a full lattice `B ≤ A`, the index `χ(A, B)` vanishes only when `B = A`, if `v` vanishes
-only at units. -/
+/-- For a full lattice $`B \le A`, the index $`\chi(A, B)` vanishes only when $`B = A`, if {lean}`v`
+vanishes only at units. -/
 theorem fittingIndex_eq_zero_iff_of_le (hv : ∀ x, 0 ≤ v x) (hsupp : ∀ x, v x = ⊤ → x = 0)
     (hunit : ∀ x, v x = 0 → IsUnit x) [Module.Finite R A] [B.IsFullLattice K] (h : B ≤ A) :
     v.fittingIndex A B = 0 ↔ B = A := by
@@ -286,7 +301,8 @@ theorem fittingIndex_eq_zero_iff_of_le (hv : ∀ x, 0 ≤ v x) (hsupp : ∀ x, v
     Submodule.comap_subtype_eq_top]
   exact ⟨fun h' ↦ le_antisymm h h', fun h' ↦ h'.ge⟩
 
-/-- For a full lattice `B < A`, the index `χ(A, B)` is positive, if `v` vanishes only at units. -/
+/-- For a full lattice $`B < A`, the index $`\chi(A, B)` is positive, if {lean}`v` vanishes only at
+units. -/
 theorem fittingIndex_pos_of_lt (hv : ∀ x, 0 ≤ v x) (hsupp : ∀ x, v x = ⊤ → x = 0)
     (hunit : ∀ x, v x = 0 → IsUnit x) [Module.Finite R A] [B.IsFullLattice K] (h : B < A) :
     0 < v.fittingIndex A B := by
@@ -294,9 +310,10 @@ theorem fittingIndex_pos_of_lt (hv : ∀ x, 0 ≤ v x) (hsupp : ∀ x, v x = ⊤
   refine (v.fittingIndex_nonneg_of_le hv h.le).lt_of_ne fun h0 ↦ h.ne ?_
   exact (v.fittingIndex_eq_zero_iff_of_le (K := K) hv hsupp hunit h.le).1 h0.symm
 
-/-- **The index of a homothety of a full lattice.** For a full lattice `A` and `a ∈ R`,
-`χ(A, a A) = (dim V) • v(a)`, with `v(a)` read in `Γ` through `WithTop.untop₀`, so that both sides
-are `0` when `a = 0`; with `v(p) = 1`, `χ(A, p^k A) = k · dim V`. -/
+/-- *The index of a homothety of a full lattice.* For a full lattice {lean}`A` and $`a \in R`,
+$`\chi(A, a A) = (\dim V) \cdot v(a)`, with $`v(a)` read in {lean}`Γ` through
+{name}`WithTop.untop₀`, so that both sides are $`0` when $`a = 0`; with $`v(p) = 1`,
+$`\chi(A, p^k A) = k \cdot \dim V`. -/
 theorem fittingIndex_smul_right_self_of_isFullLattice (hv : ∀ x, 0 ≤ v x) [A.IsFullLattice K]
     (a : R) : v.fittingIndex A (a • A) = Module.finrank K V • (v a).untop₀ := by
   have := Submodule.IsLattice.free_of_valuationRing K A

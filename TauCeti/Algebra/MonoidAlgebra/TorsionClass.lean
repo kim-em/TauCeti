@@ -7,18 +7,21 @@ module
 
 public import Mathlib.Algebra.MonoidAlgebra.Basic
 public import TauCeti.Algebra.Homology.ReidemeisterTorsion.Ambiguity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torsion classes over group rings
 
 The group-ring deck monomials give units under every ring homomorphism from the group ring.
-`AddMonoidAlgebra.deckUnitsHom` supplies these units for the whole-ring torsion
+{forward}`AddMonoidAlgebra.deckUnitsHom` supplies these units for the whole-ring torsion
 quotient, independently of any Novikov completion. Equality of classes is precisely
 multiplication by a signed group-ring monomial.
 
 ## References
 
-* V. Turaev, *Introduction to Combinatorial Torsions*, Birkhäuser 2001, Chapter I.
+* V. Turaev, _Introduction to Combinatorial Torsions_, Birkhäuser 2001, Chapter I.
 -/
 
 public section
@@ -41,7 +44,7 @@ theorem coe_deckUnitsHom {Q₀ : Type*} [CommRing Q₀]
     (deckUnitsHom R φ h : Q₀) = φ (AddMonoidAlgebra.single h.toAdd 1) := by
   simp [deckUnitsHom, AddMonoidAlgebra.of_apply]
 
-/-- A ring homomorphism `f` sends the deck units of `φ` to those of `f.comp φ`. -/
+/-- A ring homomorphism {lean}`f` sends the deck units of {lean}`φ` to those of {lean}`f.comp φ`. -/
 @[simp]
 theorem units_map_deckUnitsHom {Q₀ Q₁ : Type*} [CommRing Q₀] [CommRing Q₁]
     (f : Q₀ →+* Q₁) (φ : AddMonoidAlgebra R H →+* Q₀) (h : Multiplicative H) :

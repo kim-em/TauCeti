@@ -9,53 +9,59 @@ public import Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors
 public import Mathlib.Algebra.Order.AbsoluteValue.Basic
 public import Mathlib.Algebra.Order.Ring.IsNonarchimedean
 public import Mathlib.RingTheory.Polynomial.GaussNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gauss norm on a monoid algebra
 
-For a function `v : R → ℝ`, the *Gauss norm* of `f ∈ R[M]` is the largest value of `v` on the
-coefficients of `f`. For `v` a nonarchimedean absolute value on a field `K` and `M` the character
-lattice of a torus, or the character monoid `σ^∨ ∩ M` of a toric cone, this is the coefficient
-norm whose completion is the algebra of functions on the unit polydisc, the unit torus, or the
-affinoid toric chart; with `M ⊆ ℚ ⊗ M` a monoid of `p`-power-divisible characters it is the norm
-of the perfected charts.
+For a function $`v : R \to \mathbb{R}`, the _Gauss norm_ of $`f \in R[M]` is the largest value of
+$`v` on the coefficients of $`f`. For $`v` a nonarchimedean absolute value on a field $`K` and $`M`
+the character lattice of a torus, or the character monoid $`\sigma^\vee \cap M` of a toric cone,
+this is the coefficient norm whose completion is the algebra of functions on the unit polydisc, the
+unit torus, or the affinoid toric chart; with $`M \subseteq \mathbb{Q} \otimes M` a monoid of
+$`p`-power-divisible characters it is the norm of the perfected charts.
 
-The norm is ultrametric when `v` is, and submultiplicative when `v` is ultrametric and
-submultiplicative, for an arbitrary exponent magma `M`. When `v` is a nonarchimedean absolute value
-and `M` has unique sums (for instance a torsion-free cancellative commutative monoid, a submonoid
-of one, or a linearly ordered cancellative monoid), it is multiplicative: the largest
-coefficients of `f` and `g` sit on finite sets `A` and `B`, a sum `a₀ + b₀` with `a₀ ∈ A`,
-`b₀ ∈ B` that arises in only one way from `A` and `B` has coefficient `f a₀ * g b₀` up to
-strictly smaller terms, and the ultrametric inequality keeps those terms from cancelling it.
-Without unique sums multiplicativity fails: in `R[ℤ/2]`, `(1 + χ) * (1 - χ) = 0`.
+The norm is ultrametric when $`v` is, and submultiplicative when $`v` is ultrametric and
+submultiplicative, for an arbitrary exponent magma $`M`. When $`v` is a nonarchimedean absolute
+value and $`M` has unique sums (for instance a torsion-free cancellative commutative monoid, a
+submonoid of one, or a linearly ordered cancellative monoid), it is multiplicative: the largest
+coefficients of $`f` and $`g` sit on finite sets $`A` and $`B`, a sum $`a_0 + b_0` with
+$`a_0 \in A`, $`b_0 \in B` that arises in only one way from $`A` and $`B` has coefficient
+$`f(a_0) \cdot g(b_0)` up to strictly smaller terms, and the ultrametric inequality keeps those
+terms from cancelling it. Without unique sums multiplicativity fails: in $`R[\mathbb{Z}/2]`,
+$`(1 + \chi) \cdot (1 - \chi) = 0`.
 
 Reindexing the exponents along an injective map, and changing coefficients along a map that
-preserves `v`, preserve the Gauss norm. For `M = ℕ` this is the Gauss norm of radius one of
-Mathlib's `Polynomial.gaussNorm`, and for `M = σ →₀ ℕ` it is the Gauss norm of multivariate
-polynomials. The definition and the layout of its API follow Mathlib's `Polynomial.gaussNorm`
-(`Mathlib/RingTheory/Polynomial/GaussNorm.lean`).
+preserves $`v`, preserve the Gauss norm. For $`M = \mathbb{N}` this is the Gauss norm of radius one
+of Mathlib's {name}`Polynomial.gaussNorm`, and for $`M` the monoid of finitely supported functions
+$`\sigma \to \mathbb{N}` it is the Gauss norm of multivariate polynomials. The definition and the
+layout of its API follow Mathlib's {name}`Polynomial.gaussNorm`
+({module}`Mathlib.RingTheory.Polynomial.GaussNorm`).
 
 ## Main declarations
 
-* `AddMonoidAlgebra.gaussNorm`: the largest value of `v` on the coefficients.
-* `AddMonoidAlgebra.gaussNorm_le_iff`, `AddMonoidAlgebra.gaussNorm_lt_iff`: comparison with a
-  bound is coefficientwise.
-* `AddMonoidAlgebra.isNonarchimedean_gaussNorm`: the Gauss norm is ultrametric.
-* `AddMonoidAlgebra.gaussNorm_mul_le`: the Gauss norm is submultiplicative.
-* `AddMonoidAlgebra.gaussNorm_mul`: for a nonarchimedean absolute value `v` and exponents with
-  unique sums, the Gauss norm is multiplicative.
-* `AddMonoidAlgebra.gaussNorm_isAbsoluteValue`: for a nonarchimedean absolute value `v` and
-  exponents with unique sums, the Gauss norm is an absolute value.
-* `AddMonoidAlgebra.gaussNorm_mapDomain`, `AddMonoidAlgebra.gaussNorm_map`: invariance under
-  injective reindexing of exponents and isometric coefficient change.
-* `Polynomial.gaussNorm_one_right`: agreement with `Polynomial.gaussNorm` at radius one.
+* {forward}`AddMonoidAlgebra.gaussNorm`: the largest value of $`v` on the coefficients.
+* {forward}`AddMonoidAlgebra.gaussNorm_le_iff`, {forward}`AddMonoidAlgebra.gaussNorm_lt_iff`:
+  comparison with a bound is coefficientwise.
+* {forward}`AddMonoidAlgebra.isNonarchimedean_gaussNorm`: the Gauss norm is ultrametric.
+* {forward}`AddMonoidAlgebra.gaussNorm_mul_le`: the Gauss norm is submultiplicative.
+* {forward}`AddMonoidAlgebra.gaussNorm_mul`: for a nonarchimedean absolute value $`v` and exponents
+  with unique sums, the Gauss norm is multiplicative.
+* {forward}`AddMonoidAlgebra.gaussNorm_isAbsoluteValue`: for a nonarchimedean absolute value $`v`
+  and exponents with unique sums, the Gauss norm is an absolute value.
+* {forward}`AddMonoidAlgebra.gaussNorm_mapDomain`, {forward}`AddMonoidAlgebra.gaussNorm_map`:
+  invariance under injective reindexing of exponents and isometric coefficient change.
+* {forward}`Polynomial.gaussNorm_one_right`: agreement with {name}`Polynomial.gaussNorm` at radius
+  one.
 
 ## References
 
-* S. Bosch, U. Güntzer and R. Remmert, *Non-Archimedean Analysis*, §5.1.2 (Gauss's lemma for
+* S. Bosch, U. Güntzer and R. Remmert, _Non-Archimedean Analysis_, §5.1.2 (Gauss's lemma for
   the Gauss norm on polynomial rings).
-* P. Scholze, *Perfectoid spaces*, Publ. Math. IHÉS 116 (2012), §8 (the toric charts
-  `K⟨σ^∨ ∩ M⟩` with their coefficient norm).
+* P. Scholze, _Perfectoid spaces_, Publ. Math. IHÉS 116 (2012), §8 (the toric charts
+  $`K\langle \sigma^\vee \cap M \rangle` with their coefficient norm).
 -/
 
 public section
@@ -70,8 +76,8 @@ section Semiring
 
 variable [Semiring R] [FunLike F R ℝ] (v : F)
 
-/-- The *Gauss norm* of `f ∈ R[M]` with respect to `v : R → ℝ`: the largest value of `v` on the
-coefficients of `f`, and `0` for `f = 0`. -/
+/-- The _Gauss norm_ of $`f \in R[M]` with respect to $`v : R \to \mathbb{R}`: the largest value of
+{lean}`v` on the coefficients of {lean}`f`, and $`0` for $`f = 0`. -/
 noncomputable def gaussNorm (f : R[M]) : ℝ :=
   if h : f.coeff.support.Nonempty then f.coeff.support.sup' h fun m ↦ v (f.coeff m) else 0
 
@@ -125,7 +131,7 @@ theorem le_gaussNorm (f : R[M]) (m : M) : v (f.coeff m) ≤ gaussNorm v f := by
   · rw [Finsupp.notMem_support_iff.1 hm, map_zero]
     exact gaussNorm_nonneg v f
 
-/-- The Gauss norm is the least common bound of the values of `v` on the coefficients. -/
+/-- The Gauss norm is the least common bound of the values of {lean}`v` on the coefficients. -/
 theorem gaussNorm_le_iff {f : R[M]} {r : ℝ} (hr : 0 ≤ r) :
     gaussNorm v f ≤ r ↔ ∀ m, v (f.coeff m) ≤ r := by
   refine ⟨fun h m ↦ (le_gaussNorm v f m).trans h, fun h ↦ ?_⟩
@@ -152,7 +158,7 @@ theorem gaussNorm_ofCoeff_filter_le (f : R[M]) (p : M → Prop) [DecidablePred p
     · exact le_gaussNorm v f m
     · simpa using gaussNorm_nonneg v f
 
-/-- If `v` vanishes only at `0`, so does the Gauss norm. -/
+/-- If {lean}`v` vanishes only at $`0`, so does the Gauss norm. -/
 @[simp]
 theorem gaussNorm_eq_zero_iff (h : ∀ x : R, v x = 0 → x = 0) {f : R[M]} :
     gaussNorm v f = 0 ↔ f = 0 := by
@@ -161,14 +167,14 @@ theorem gaussNorm_eq_zero_iff (h : ∀ x : R, v x = 0 → x = 0) {f : R[M]} :
   ext m
   exact h _ <| le_antisymm (hf ▸ le_gaussNorm v f m) (apply_nonneg v _)
 
-/-- The Gauss norm is ultrametric when `v` is. -/
+/-- The Gauss norm is ultrametric when {lean}`v` is. -/
 theorem isNonarchimedean_gaussNorm (hna : IsNonarchimedean v) :
     IsNonarchimedean (gaussNorm v : R[M] → ℝ) := fun f g ↦
   (gaussNorm_le_iff v (le_max_of_le_left (gaussNorm_nonneg v f))).2 fun m ↦ by
     rw [coeff_add, add_apply]
     exact (hna _ _).trans (max_le_max (le_gaussNorm v f m) (le_gaussNorm v g m))
 
-/-- The Gauss norm is submultiplicative when `v` is ultrametric and submultiplicative. -/
+/-- The Gauss norm is submultiplicative when {lean}`v` is ultrametric and submultiplicative. -/
 theorem gaussNorm_mul_le [Add M] (hna : IsNonarchimedean v)
     (hmul : ∀ x y, v (x * y) ≤ v x * v y) (f g : R[M]) :
     gaussNorm v (f * g) ≤ gaussNorm v f * gaussNorm v g := by
@@ -196,7 +202,7 @@ section Multiplicative
 
 variable [Ring R] {v : AbsoluteValue R ℝ}
 
-/-- Discarding the coefficients at which `v` attains the Gauss norm lowers the Gauss norm. -/
+/-- Discarding the coefficients at which {lean}`v` attains the Gauss norm lowers the Gauss norm. -/
 private theorem gaussNorm_filter_lt (f : R[M]) (hf : 0 < gaussNorm v f) :
     gaussNorm v (ofCoeff (f.coeff.filter fun m ↦ v (f.coeff m) ≠ gaussNorm v f)) <
       gaussNorm v f :=
@@ -206,7 +212,7 @@ private theorem gaussNorm_filter_lt (f : R[M]) (hf : 0 < gaussNorm v f) :
     · exact lt_of_le_of_ne (le_gaussNorm v f m) h
     · simpa using hf
 
-/-- If `f` has positive Gauss norm, some coefficient of `f` attains it. -/
+/-- If {lean}`f` has positive Gauss norm, some coefficient of {lean}`f` attains it. -/
 private theorem nonempty_support_filter_eq_gaussNorm (f : R[M]) (hf : 0 < gaussNorm v f) :
     (f.coeff.filter fun m ↦ v (f.coeff m) = gaussNorm v f).support.Nonempty := by
   obtain ⟨m, -, hm⟩ := exists_mem_support_eq_gaussNorm v (fun h ↦ hf.ne' (by simp [h]) : f ≠ 0)
@@ -214,7 +220,7 @@ private theorem nonempty_support_filter_eq_gaussNorm (f : R[M]) (hf : 0 < gaussN
   simp only [Finsupp.support_filter, mem_filter, Finsupp.mem_support_iff]
   exact ⟨fun h ↦ hf.ne' (by rw [hm, h, map_zero]), hm.symm⟩
 
-/-- For a nonarchimedean absolute value `v` and exponents with unique sums, the Gauss norm is
+/-- For a nonarchimedean absolute value {lean}`v` and exponents with unique sums, the Gauss norm is
 multiplicative. -/
 theorem gaussNorm_mul [Add M] [UniqueSums M] (hna : IsNonarchimedean v) (f g : R[M]) :
     gaussNorm v (f * g) = gaussNorm v f * gaussNorm v g := by
@@ -263,8 +269,8 @@ theorem gaussNorm_mul [Add M] [UniqueSums M] (hna : IsNonarchimedean v) (f g : R
             (lt_of_le_of_lt (le_gaussNorm v _ _) (hmain ▸ hrest)), hmain]
     _ ≤ gaussNorm v (f * g) := le_gaussNorm v _ _
 
-/-- For a nonarchimedean absolute value `v` and exponents with unique sums, the Gauss norm is an
-absolute value on `R[M]`. -/
+/-- For a nonarchimedean absolute value {lean}`v` and exponents with unique sums, the Gauss norm is
+an absolute value on $`R[M]`. -/
 theorem gaussNorm_isAbsoluteValue [AddMonoid M] [UniqueSums M]
     (hna : IsNonarchimedean v) : IsAbsoluteValue (gaussNorm v : R[M] → ℝ) where
   abv_nonneg' := gaussNorm_nonneg v
@@ -298,7 +304,8 @@ theorem gaussNorm_mapDomain {e : M → N} (he : e.Injective) (f : R[M]) :
 
 variable [FunLike G S ℝ] [ZeroHomClass G S ℝ] [NonnegHomClass G S ℝ] {v}
 
-/-- Changing coefficients along an additive map `φ` with `w ∘ φ = v` preserves the Gauss norm. -/
+/-- Changing coefficients along an additive map {lean}`φ` with $`w \circ \varphi = v` preserves the
+Gauss norm. -/
 theorem gaussNorm_map {w : G} {φ : R →+ S} (h : ∀ x, w (φ x) = v x) (f : R[M]) :
     gaussNorm w (map φ f) = gaussNorm v f := by
   refine le_antisymm ((gaussNorm_le_iff w (gaussNorm_nonneg v f)).2 fun m ↦ ?_)
@@ -314,7 +321,8 @@ end AddMonoidAlgebra
 
 namespace Polynomial
 
-/-- The Gauss norm of radius one of a polynomial is its Gauss norm as an element of `R[ℕ]`. -/
+/-- The Gauss norm of radius one of a polynomial is its Gauss norm as an element of
+$`R[\mathbb{N}]`. -/
 theorem gaussNorm_one_right {R F : Type*} [Semiring R] [FunLike F R ℝ] (v : F) (p : R[X]) :
     p.gaussNorm v 1 = AddMonoidAlgebra.gaussNorm v p := by
   simp [AddMonoidAlgebra.gaussNorm, gaussNorm, support]

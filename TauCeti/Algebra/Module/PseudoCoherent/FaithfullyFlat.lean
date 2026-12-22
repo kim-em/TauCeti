@@ -11,39 +11,43 @@ import Mathlib.RingTheory.Flat.Equalizer
 import Mathlib.RingTheory.Finiteness.Descent
 import Mathlib.RingTheory.Flat.EquationalCriterion
 import TauCeti.Algebra.Module.PseudoCoherent.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite projective dimension under flat base change and faithfully flat descent
 
-Let `S` be an `R`-algebra. Extension of scalars along `S` preserves finite projective dimension
-when `S` is flat, and reflects it when `S` is faithfully flat: for every `R`-module `M`,
+Let $`S` be an $`R`-algebra. Extension of scalars along $`S` preserves finite projective dimension
+when $`S` is flat, and reflects it when $`S` is faithfully flat: for every $`R`-module $`M`,
 
-```text
+```
 M is m-fpd over R  ↔  S ⊗[R] M is m-fpd over S.
 ```
 
 For a pseudocoherent module, for instance a finite module over a noetherian ring, this says that
-`M` and `S ⊗[R] M` have the same projective dimension. Consequently a noetherian ring has global
-dimension at most that of any faithfully flat algebra over it; see
-`TauCeti.globalDimension_le_of_faithfullyFlat`.
+$`M` and $`S \otimes_{R} M` have the same projective dimension. Consequently a noetherian ring has
+global dimension at most that of any faithfully flat algebra over it; see
+{name (scope := "TauCeti.RingTheory.GlobalDimension")}`TauCeti.globalDimension_le_of_faithfullyFlat`.
 
 This is the homological half of the descent of regularity along faithfully flat homomorphisms of
-noetherian local rings: if `R → S` is such a homomorphism and `S` is regular, then the residue
-field of `R` has finite projective dimension over `R`, which by Serre's criterion makes `R`
+noetherian local rings: if $`R \to S` is such a homomorphism and $`S` is regular, then the residue
+field of $`R` has finite projective dimension over $`R`, which by Serre's criterion makes $`R`
 regular.
 
 ## Main results
 
-* `TauCeti.Module.IsFPD.baseChange`: flat base change preserves finite projective dimension.
-* `TauCeti.Module.IsFPD.of_baseChange`: faithfully flat base change reflects finite projective
+* {forward}`TauCeti.Module.IsFPD.baseChange`: flat base change preserves finite projective
   dimension.
-* `TauCeti.Module.isFPD_baseChange_iff`: the two combined.
-* `ModuleCat.hasProjectiveDimensionLE_baseChange_iff`: a pseudocoherent module has projective
-  dimension at most `n` exactly when its faithfully flat base change does.
+* {forward}`TauCeti.Module.IsFPD.of_baseChange`: faithfully flat base change reflects finite
+  projective dimension.
+* {forward}`TauCeti.Module.isFPD_baseChange_iff`: the two combined.
+* {forward}`ModuleCat.hasProjectiveDimensionLE_baseChange_iff`: a pseudocoherent module has
+  projective dimension at most $`n` exactly when its faithfully flat base change does.
 
 ## References
 
-* H. Matsumura, *Commutative Ring Theory*, Theorem 23.7, for the descent of regularity along flat
+* H. Matsumura, _Commutative Ring Theory_, Theorem 23.7, for the descent of regularity along flat
   local homomorphisms, which this descent of projective dimension feeds.
 -/
 
@@ -65,8 +69,9 @@ degree zero of the descent, finite generation of `M` and of `ker f` descends alo
 flat `S`, so `M` is finitely presented; as `S ⊗[R] M` is projective, Mathlib's
 `Module.Flat.of_flat_tensorProduct` makes `M` flat, hence projective. -/
 
-/-- Along a surjection `f : P → M` from a finitely generated projective module, `S ⊗[R] M` is
-`(m + 1)`-fpd over a flat `R`-algebra `S` exactly when `S ⊗[R] ker f` is `m`-fpd. -/
+/-- Along a surjection $`f : P \to M` from a finitely generated projective module,
+$`S \otimes_{R} M` is $`(m + 1)`-fpd over a flat {lean}`R`-algebra {lean}`S` exactly when
+$`S \otimes_{R} \ker f` is {lean}`m`-fpd. -/
 private theorem isFPD_succ_baseChange_iff_ker [Module.Flat R S] {m : ℕ} {P : Type*}
     [AddCommGroup P] [Module R P] [Module.Finite R P] [Module.Projective R P] {f : P →ₗ[R] M}
     (hf : Function.Surjective f) :
@@ -76,7 +81,8 @@ private theorem isFPD_succ_baseChange_iff_ker [Module.Flat R S] {m : ℕ} {P : T
   rw [IsFPD.succ_iff_ker hf']
   exact ⟨IsFPD.of_equiv (tensorKerEquiv S S f).symm, IsFPD.of_equiv (tensorKerEquiv S S f)⟩
 
-/-- `IsFPD.baseChange` for modules in the universe of `R`, where the syzygies live. -/
+/-- {forward}`IsFPD.baseChange` for modules in the universe of {lean}`R`, where the syzygies live.
+-/
 private theorem IsFPD.baseChange_aux [Module.Flat R S] :
     ∀ (m : ℕ) (N : Type u) [AddCommGroup N] [Module R N], IsFPD R N m → IsFPD S (S ⊗[R] N) m
   | 0, N, _, _, h => by
@@ -88,7 +94,8 @@ private theorem IsFPD.baseChange_aux [Module.Flat R S] :
     exact (isFPD_succ_baseChange_iff_ker S hf).mpr
       (IsFPD.baseChange_aux m _ ((IsFPD.succ_iff_ker hf).mp h))
 
-/-- `IsFPD.of_baseChange` for modules in the universe of `R`, where the syzygies live. -/
+/-- {forward}`IsFPD.of_baseChange` for modules in the universe of {lean}`R`, where the syzygies
+live. -/
 private theorem IsFPD.of_baseChange_aux [Module.FaithfullyFlat R S] :
     ∀ (m : ℕ) (N : Type u) [AddCommGroup N] [Module R N], IsFPD S (S ⊗[R] N) m → IsFPD R N m
   | 0, N, _, _, h => by
@@ -113,8 +120,9 @@ private theorem IsFPD.of_baseChange_aux [Module.FaithfullyFlat R S] :
     exact (IsFPD.succ_iff_ker hf).mpr
       (IsFPD.of_baseChange_aux m _ ((isFPD_succ_baseChange_iff_ker S hf).mp h))
 
-/-- **Flat base change preserves finite projective dimension.** If `M` is `m`-fpd over `R` and `S`
-is a flat `R`-algebra, then `S ⊗[R] M` is `m`-fpd over `S`. -/
+/-- *Flat base change preserves finite projective dimension.* If {lean}`M` is {lean}`m`-fpd over
+{lean}`R` and {lean}`S` is a flat {lean}`R`-algebra, then $`S \otimes_{R} M` is {lean}`m`-fpd over
+{lean}`S`. -/
 theorem IsFPD.baseChange [Module.Flat R S] {m : ℕ} (h : IsFPD R M m) :
     IsFPD S (S ⊗[R] M) m := by
   -- Replace `M` by an equivalent quotient of `Rᵏ`, which lies in the universe of `R`.
@@ -124,8 +132,9 @@ theorem IsFPD.baseChange [Module.Flat R S] {m : ℕ} (h : IsFPD R M m) :
   exact (IsFPD.baseChange_aux S m _ (h.of_equiv e.symm)).of_equiv
     (LinearEquiv.baseChange R S _ _ e)
 
-/-- **Faithfully flat base change reflects finite projective dimension.** If `S` is a faithfully
-flat `R`-algebra and `S ⊗[R] M` is `m`-fpd over `S`, then `M` is `m`-fpd over `R`. -/
+/-- *Faithfully flat base change reflects finite projective dimension.* If {lean}`S` is a faithfully
+flat {lean}`R`-algebra and $`S \otimes_{R} M` is {lean}`m`-fpd over {lean}`S`, then {lean}`M` is
+{lean}`m`-fpd over {lean}`R`. -/
 theorem IsFPD.of_baseChange [Module.FaithfullyFlat R S] {m : ℕ} (h : IsFPD S (S ⊗[R] M) m) :
     IsFPD R M m := by
   -- Replace `M` by an equivalent quotient of `Rᵏ`, which lies in the universe of `R`.
@@ -136,8 +145,9 @@ theorem IsFPD.of_baseChange [Module.FaithfullyFlat R S] {m : ℕ} (h : IsFPD S (
   exact (IsFPD.of_baseChange_aux S m _
     (h.of_equiv (LinearEquiv.baseChange R S _ _ e.symm))).of_equiv e
 
-/-- **Faithfully flat base change detects finite projective dimension.** An `R`-module `M` is
-`m`-fpd exactly when `S ⊗[R] M` is `m`-fpd over a faithfully flat `R`-algebra `S`. -/
+/-- *Faithfully flat base change detects finite projective dimension.* An {lean}`R`-module {lean}`M`
+is {lean}`m`-fpd exactly when $`S \otimes_{R} M` is {lean}`m`-fpd over a faithfully flat
+{lean}`R`-algebra {lean}`S`. -/
 theorem isFPD_baseChange_iff [Module.FaithfullyFlat R S] {m : ℕ} :
     IsFPD S (S ⊗[R] M) m ↔ IsFPD R M m :=
   ⟨IsFPD.of_baseChange S, IsFPD.baseChange S⟩
@@ -152,10 +162,10 @@ universe u
 
 variable {R S M : Type u} [CommRing R] [CommRing S] [Algebra R S] [AddCommGroup M] [Module R M]
 
-/-- **Faithfully flat base change preserves and detects projective dimension.** A pseudocoherent
-`R`-module `M`, for instance a finite module over a noetherian ring, has projective dimension at
-most `n` exactly when `S ⊗[R] M` has projective dimension at most `n` over a faithfully flat
-`R`-algebra `S`. -/
+/-- *Faithfully flat base change preserves and detects projective dimension.* A pseudocoherent
+{lean}`R`-module {lean}`M`, for instance a finite module over a noetherian ring, has projective
+dimension at most {lean}`n` exactly when $`S \otimes_{R} M` has projective dimension at most
+{lean}`n` over a faithfully flat {lean}`R`-algebra {lean}`S`. -/
 theorem hasProjectiveDimensionLE_baseChange_iff [Module.FaithfullyFlat R S]
     (hM : Huber.IsPseudoCoherentOver R M ⊤) {n : ℕ} :
     HasProjectiveDimensionLE (ModuleCat.of S (S ⊗[R] M)) n ↔

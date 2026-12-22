@@ -11,28 +11,35 @@ import TauCeti.Algebra.Algebra.Operations
 import TauCeti.Algebra.Module.Torsion.Basic
 import TauCeti.Algebra.Module.Torsion.Snake
 import TauCeti.NumberTheory.Padics.RingHoms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Tate module of `ℚ_p / ℤ_p`
+# The Tate module of $`\mathbb{Q}_p / \mathbb{Z}_p`
 
-The `p ^ n`-torsion of `ℚ_p / ℤ_p` is a cyclic group of order `p ^ n`: since multiplication by
-`p ^ n` is bijective on `ℚ_p`, the connecting isomorphism `TauCeti.torsionByδEquiv` of
-`0 → ℤ_p → ℚ_p → ℚ_p / ℤ_p → 0` identifies it with `ℤ_p / p ^ n ℤ_p`. So for a finite index type
-`ι` the `p ^ n`-torsion of `(ℚ_p / ℤ_p) ^ ι` has `(p ^ n) ^ #ι` elements, and the finite-rank
-criterion `TauCeti.TateModule.nonempty_linearEquiv_of_natCard` identifies the `p`-adic Tate module
-of `(ℚ_p / ℤ_p) ^ ι` with `ℤ_p ^ ι`. This is the model computation for the Tate term of the
-completion exact sequence of a group whose `p`-primary torsion is divisible of finite corank.
+The $`p^n`-torsion of $`\mathbb{Q}_p / \mathbb{Z}_p` is a cyclic group of order $`p^n`: since
+multiplication by $`p^n` is bijective on $`\mathbb{Q}_p`, the connecting isomorphism
+{name}`TauCeti.torsionByδEquiv` of
+$`0 \to \mathbb{Z}_p \to \mathbb{Q}_p \to \mathbb{Q}_p / \mathbb{Z}_p \to 0` identifies it with
+$`\mathbb{Z}_p / p^n \mathbb{Z}_p`. So for a finite index type $`\iota` the $`p^n`-torsion of
+$`(\mathbb{Q}_p / \mathbb{Z}_p)^{\iota}` has $`(p^n)^{\#\iota}` elements, and the finite-rank
+criterion {name}`TauCeti.TateModule.nonempty_linearEquiv_of_natCard` identifies the $`p`-adic Tate
+module of $`(\mathbb{Q}_p / \mathbb{Z}_p)^{\iota}` with $`\mathbb{Z}_p^{\iota}`. This is the model
+computation for the Tate term of the completion exact sequence of a group whose $`p`-primary torsion
+is divisible of finite corank.
 
-Throughout, `ℚ_p / ℤ_p` is the quotient `ℚ_[p] ⧸ (1 : Submodule ℤ_[p] ℚ_[p])` of `ℚ_p` by the
-image of `ℤ_p`.
+Throughout, $`\mathbb{Q}_p / \mathbb{Z}_p` is the quotient of $`\mathbb{Q}_p` by its unit
+$`\mathbb{Z}_p`-submodule $`1`, the image of $`\mathbb{Z}_p`.
 
 ## Main results
 
-* `TauCeti.TateModule.natCard_tateModuleLevel_padicQuotient`: `(ℚ_p / ℤ_p)[p ^ n]` has `p ^ n`
-  elements.
-* `TauCeti.TateModule.nonempty_linearEquiv_pi_padicQuotient`: `T_p ((ℚ_p / ℤ_p) ^ ι) ≃ ℤ_p ^ ι`
-  for finite `ι`.
-* `TauCeti.TateModule.nonempty_linearEquiv_padicQuotient`: `T_p (ℚ_p / ℤ_p) ≃ ℤ_p`.
+* {forward}`TauCeti.TateModule.natCard_tateModuleLevel_padicQuotient`:
+  $`(\mathbb{Q}_p / \mathbb{Z}_p)[p^n]` has $`p^n` elements.
+* {forward}`TauCeti.TateModule.nonempty_linearEquiv_pi_padicQuotient`:
+  $`T_p ((\mathbb{Q}_p / \mathbb{Z}_p)^{\iota}) \simeq \mathbb{Z}_p^{\iota}` for finite $`\iota`.
+* {forward}`TauCeti.TateModule.nonempty_linearEquiv_padicQuotient`:
+  $`T_p (\mathbb{Q}_p / \mathbb{Z}_p) \simeq \mathbb{Z}_p`.
 -/
 
 public section
@@ -47,8 +54,9 @@ namespace TateModule
 
 variable (p : ℕ) [hp : Fact p.Prime]
 
-/-- **The `p ^ n`-torsion of `ℚ_p / ℤ_p` has `p ^ n` elements.** It is `ℤ_p / p ^ n ℤ_p` by the
-connecting isomorphism of `0 → ℤ_p → ℚ_p → ℚ_p / ℤ_p → 0`. -/
+/-- *The $`p^n`-torsion of $`\mathbb{Q}_p / \mathbb{Z}_p` has $`p^n` elements.* It is
+$`\mathbb{Z}_p / p^n \mathbb{Z}_p` by the connecting isomorphism of
+$`0 \to \mathbb{Z}_p \to \mathbb{Q}_p \to \mathbb{Q}_p / \mathbb{Z}_p \to 0`. -/
 theorem natCard_tateModuleLevel_padicQuotient (n : ℕ) :
     Nat.card (TateModuleLevel p (ℚ_[p] ⧸ (1 : Submodule ℤ_[p] ℚ_[p])) n) = p ^ n := by
   -- multiplication by `p ^ n` is bijective on `ℚ_p`
@@ -69,8 +77,8 @@ theorem natCard_tateModuleLevel_padicQuotient (n : ℕ) :
   rw [AddSubgroup.torsionBy.nsmul_iff, Submodule.mem_torsionBy_iff, ← Nat.cast_smul_eq_nsmul ℤ_[p],
     Nat.cast_pow]
 
-/-- **`T_p ((ℚ_p / ℤ_p) ^ ι) ≃ ℤ_p ^ ι`** for a finite index type `ι`.
-This result only asserts that an isomorphism exists. -/
+/-- *$`T_p ((\mathbb{Q}_p / \mathbb{Z}_p)^{\iota}) \simeq \mathbb{Z}_p^{\iota}`* for a finite index
+type {lean}`ι`. This result only asserts that an isomorphism exists. -/
 theorem nonempty_linearEquiv_pi_padicQuotient (ι : Type*) [Finite ι] :
     Nonempty (TateModule p (ι → ℚ_[p] ⧸ (1 : Submodule ℤ_[p] ℚ_[p])) ≃ₗ[ℤ_[p]] (ι → ℤ_[p])) := by
   obtain ⟨e⟩ := nonempty_linearEquiv_of_natCard (p := p) (r := Nat.card ι) fun n ↦ by
@@ -79,7 +87,8 @@ theorem nonempty_linearEquiv_pi_padicQuotient (ι : Type*) [Finite ι] :
       natCard_tateModuleLevel_padicQuotient]
   exact ⟨e.trans (LinearEquiv.funCongrLeft ℤ_[p] ℤ_[p] (Finite.equivFin ι))⟩
 
-/-- **`T_p (ℚ_p / ℤ_p) ≃ ℤ_p`.** This result only asserts that an isomorphism exists. -/
+/-- *$`T_p (\mathbb{Q}_p / \mathbb{Z}_p) \simeq \mathbb{Z}_p`.* This result only asserts that an
+isomorphism exists. -/
 theorem nonempty_linearEquiv_padicQuotient :
     Nonempty (TateModule p (ℚ_[p] ⧸ (1 : Submodule ℤ_[p] ℚ_[p])) ≃ₗ[ℤ_[p]] ℤ_[p]) := by
   obtain ⟨e⟩ := nonempty_linearEquiv_of_natCard (p := p) (r := 1) fun n ↦ by

@@ -7,29 +7,32 @@ module
 
 public import Mathlib.Algebra.Algebra.Opposite
 public import Mathlib.Algebra.Algebra.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Modules over opposite algebras
 
-For an `R`-algebra `A`, a module over `Aᵐᵒᵖ` is a right `A`-module. Inverse right
-multiplication gives a homomorphism from `Aˣ` to its `R`-linear endomorphisms. This turns
+For an $`R`-algebra $`A`, a module over $`A^{mop}` is a right $`A`-module. Inverse right
+multiplication gives a homomorphism from $`A^x` to its $`R`-linear endomorphisms. This turns
 the right action into a left action of units, as used in balanced tensor constructions.
 
-A left `A`-module is also a module over the double opposite `Aᵐᵒᵖᵐᵒᵖ`, by `TauCeti.opOpModule`. This
-is the form in which results about right modules, applied with `Aᵐᵒᵖ` in place of `A`, reach left
-`A`-modules. It is not a global instance, and `TauCeti.opOpSemilinearEquiv` transports module
-properties along the identity map.
+A left $`A`-module is also a module over the double opposite $`A^{mopmop}`, by
+{forward}`TauCeti.opOpModule`. This is the form in which results about right modules, applied with
+$`A^{mop}` in place of $`A`, reach left $`A`-modules. It is not a global instance, and
+{forward}`TauCeti.opOpSemilinearEquiv` transports module properties along the identity map.
 
-`TauCeti.OppositeBimodule` interchanges the left and right actions over the opposite base.
+{forward}`TauCeti.OppositeBimodule` interchanges the left and right actions over the opposite base.
 Its left action is the original right action, and its right action is the original left
 action transported through the double-opposite equivalence.
 
 ## Source
 
 The opposite bimodule construction is adapted from the unpublished
-`DGAInfinity-11.1-remaining-milestones` formalisation by The Tau Ceti contributors,
-stage 07 (`07-opposite-and-handedness.patch`, Git tree
-`ad7fc35852ca0d6fa68f4434d8340adbded12535`).
+DGAInfinity-11.1-remaining-milestones formalisation by The Tau Ceti contributors,
+stage 07 (07-opposite-and-handedness.patch, Git tree
+ad7fc35852ca0d6fa68f4434d8340adbded12535).
 -/
 
 public section
@@ -57,19 +60,21 @@ theorem inverseRightAction_apply (d : Aˣ) (m : M) :
 
 section OpOp
 
-/-- A left `A`-module, seen as a module over the double opposite `Aᵐᵒᵖᵐᵒᵖ`. -/
+/-- A left {lean}`A`-module, seen as a module over the double opposite $`A^{mopmop}`. -/
 abbrev opOpModule (A N : Type*) [Semiring A] [AddCommMonoid N] [Module A N] : Module Aᵐᵒᵖᵐᵒᵖ N :=
   Module.compHom N (RingEquiv.opOp A).symm.toRingHom
 
 attribute [local instance] opOpModule RingHomInvPair.of_ringEquiv
 
-/-- The action of `Aᵐᵒᵖᵐᵒᵖ` on a left `A`-module is compatible with the action of the base. -/
+/-- The action of $`A^{mopmop}` on a left {lean}`A`-module is compatible with the action of the
+base. -/
 theorem isScalarTower_opOpModule {R A N : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
     [AddCommMonoid N] [Module R N] [Module A N] [IsScalarTower R A N] :
     IsScalarTower R Aᵐᵒᵖᵐᵒᵖ N :=
   IsScalarTower.of_algebraMap_smul fun r x => algebraMap_smul A r x
 
-/-- A left `A`-module is semilinearly identified with itself over the double opposite `Aᵐᵒᵖᵐᵒᵖ`. -/
+/-- A left {lean}`A`-module is semilinearly identified with itself over the double opposite
+$`A^{mopmop}`. -/
 def opOpSemilinearEquiv {A N : Type*} [Semiring A] [AddCommMonoid N] [Module A N] :
     N ≃ₛₗ[RingHomClass.toRingHom (RingEquiv.opOp A)] N :=
   { Equiv.refl N with
@@ -120,7 +125,7 @@ theorem carrierAddEquiv_smul (r : k) (v : O V) :
 /-- The identity on underlying vectors, bundled over the ground semiring. -/
 def of : V ≃ₗ[k] O V := LinearEquiv.refl k V
 
-/-- Applying the additive carrier equivalence after `of` recovers the original vector. -/
+/-- Applying the additive carrier equivalence after {name}`of` recovers the original vector. -/
 @[simp]
 theorem carrierAddEquiv_of (v : V) : carrierAddEquiv k S V (of k S V v) = v := (rfl)
 

@@ -11,95 +11,108 @@ public import Mathlib.Algebra.MonoidAlgebra.Basic
 public import Mathlib.GroupTheory.QuotientGroup.Defs
 public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 public import Mathlib.LinearAlgebra.FreeModule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The twisted monoid algebra of a factor set
 
-A **factor set** on a monoid `G` with values in the units of a commutative semiring `k` is a
-normalized multiplicative `2`-cocycle `α : G → G → kˣ`. The **twisted monoid algebra** `k_α[G]` is
-the `k`-algebra with a basis `e g` indexed by `G` and multiplication
-`e g * e h = α g h • e (g * h)`; for the trivial factor set it is the ordinary monoid algebra
-`MonoidAlgebra k G`. When `G` is a group it is the twisted group algebra, the module-theoretic home
-of projective representation theory: a projective representation of `G` with factor set `α` is
-exactly a `k_α[G]`-module.
+A *factor set* on a monoid $`G` with values in the units of a commutative semiring $`k` is a
+normalized multiplicative $`2`-cocycle $`\alpha : G \to G \to k^x`. The *twisted monoid algebra*
+$`k_{\alpha}[G]` is the $`k`-algebra with a basis $`e(g)` indexed by $`G` and multiplication
+$`e(g) \cdot e(h) = \alpha(g, h) \cdot e(g \cdot h)`; for the trivial factor set it is the ordinary
+monoid algebra {name}`MonoidAlgebra` of $`k` and $`G`. When $`G` is a group it is the twisted group
+algebra, the module-theoretic home of projective representation theory: a projective representation
+of $`G` with factor set $`\alpha` is exactly a $`k_{\alpha}[G]`-module.
 
-This file constructs the algebra as the image of the **twisted regular representation**. The
-operator `TauCeti.twistedTranslation k α g` on `G →₀ k` sends the basis vector at `h` to `α g h`
-times the basis vector at `g * h`, and the cocycle identity says exactly that
-`twistedTranslation k α g * twistedTranslation k α h = α g h • twistedTranslation k α (g * h)`.
-So the `k`-span of these operators is a subalgebra of `Module.End k (G →₀ k)`, and that subalgebra
-is `TauCeti.twistedMonoidAlgebra k G α`. Associativity and unitality of the twisted product are
-inherited from composition of linear maps rather than re-proved by hand, and the operators are
-linearly independent -- each is recovered from its value at the basis vector of `1` -- so they form
-a basis and the multiplication table above holds on the nose.
+This file constructs the algebra as the image of the *twisted regular representation*. The operator
+$`\operatorname{twistedTranslation}(k, \alpha, g)` on the finitely supported functions $`G \to k`
+sends the basis vector at $`h` to $`\alpha g h` times the basis vector at $`g \cdot h`, and the
+cocycle identity says exactly that
+$`\operatorname{twistedTranslation}(k, \alpha, g) \cdot \operatorname{twistedTranslation}(k, \alpha, h) = \alpha(g, h) \cdot \operatorname{twistedTranslation}(k, \alpha, g \cdot h)`.
+So the $`k`-span of these operators is a subalgebra of $`\operatorname{End}_k(G \to_0 k)`, and that
+subalgebra is $`k_{\alpha}[G]`. Associativity and unitality of the twisted product are inherited
+from composition of linear maps rather than re-proved by hand, and the operators are linearly
+independent -- each is recovered from its value at the basis vector of $`1` -- so they form a
+basis and the multiplication table above holds on the nose.
 
 ## Main definitions and results
 
-* `TauCeti.IsFactorSet`: a normalized factor set, that is, a normalized multiplicative `2`-cocycle
-  `α : G → G → kˣ`, with the pointwise product and inverse of factor sets again factor sets
-  (`TauCeti.IsFactorSet.mul`, `TauCeti.IsFactorSet.inv`);
-* `TauCeti.IsFactorSet.exists_eq_apply_mk`: a factor set on a group `G` that is trivial whenever
-  one of its arguments lies in a normal subgroup `N` is pulled back from a factor set on `G ⧸ N`;
-* `TauCeti.twistedMonoidAlgebra k G α`: the twisted monoid algebra `k_α[G]`;
-* `TauCeti.TwistedMonoidAlgebra.of`: its basis elements, with the multiplication table
-  `TauCeti.TwistedMonoidAlgebra.of_mul_of`, the basis `TauCeti.TwistedMonoidAlgebra.basis`, the
-  dimension count `TauCeti.TwistedMonoidAlgebra.finrank_eq_natCard`, and the embedding of
-  scalars `TauCeti.TwistedMonoidAlgebra.algebraMap_injective`;
-* `TauCeti.TwistedMonoidAlgebra.repr_mul_of_apply` and
-  `TauCeti.TwistedMonoidAlgebra.repr_of_mul_apply`: shifted coefficients after right or left
-  multiplication by a basis element, under the corresponding cancellation hypothesis;
+* {forward}`TauCeti.IsFactorSet`: a normalized factor set, that is, a normalized multiplicative
+  $`2`-cocycle $`\alpha : G \to G \to k^x`, with the pointwise product and inverse of factor sets
+  again factor sets ({forward}`TauCeti.IsFactorSet.mul`, {forward}`TauCeti.IsFactorSet.inv`);
+* {forward}`TauCeti.IsFactorSet.exists_eq_apply_mk`: a factor set on a group $`G` that is trivial
+  whenever one of its arguments lies in a normal subgroup $`N` is pulled back from a factor set on
+  $`G / N`;
+* $`k_{\alpha}[G]`: the twisted monoid algebra $`k_{\alpha}[G]`;
+* {forward}`TauCeti.TwistedMonoidAlgebra.of`: its basis elements, with the multiplication table
+  {forward}`TauCeti.TwistedMonoidAlgebra.of_mul_of`, the basis
+  {forward}`TauCeti.TwistedMonoidAlgebra.basis`, the dimension count
+  {forward}`TauCeti.TwistedMonoidAlgebra.finrank_eq_natCard`, and the embedding of scalars
+  {forward}`TauCeti.TwistedMonoidAlgebra.algebraMap_injective`;
+* {forward}`TauCeti.TwistedMonoidAlgebra.repr_mul_of_apply` and
+  {forward}`TauCeti.TwistedMonoidAlgebra.repr_of_mul_apply`: shifted coefficients after right or
+  left multiplication by a basis element, under the corresponding cancellation hypothesis;
   support-local variants only require uniqueness on the actual coefficient support;
-* `TauCeti.TwistedMonoidAlgebra.domCongr`: twist-preserving monoid equivalences reindex the
+* {forward}`TauCeti.TwistedMonoidAlgebra.domCongr`: twist-preserving monoid equivalences reindex the
   algebra, with forward and inverse basis and coefficient laws;
-* `TauCeti.TwistedMonoidAlgebra.lift`: the universal property. A family `u : G → A` in a
-  `k`-algebra `A` with `u 1 = 1` and `u g * u h = α g h • u (g * h)` -- that is, a projective
-  representation with factor set `α` -- extends uniquely to an algebra map `k_α[G] →ₐ[k] A`.
-  For a group `G`, such a map is already determined on a generating set
-  (`TauCeti.TwistedMonoidAlgebra.algHom_ext_of_closure_eq_top`);
-* `TauCeti.TwistedMonoidAlgebra.repr_mul_apply_one_comm`: for a group `G`, the coefficient at the
-  identity is a trace on `k_α[G]`;
-* `TauCeti.TwistedMonoidAlgebra.monoidAlgebraEquiv`,
-  `TauCeti.TwistedMonoidAlgebra.addMonoidAlgebraEquiv`: for the trivial factor set, `k_α[G]` is
-  the monoid algebra `MonoidAlgebra k G`, and `k_1[Multiplicative L]` is `AddMonoidAlgebra k L`;
-* `TauCeti.TwistedMonoidAlgebra.equivOfCoboundary`: two factor sets related by
-  `β g h * c (g * h) = α g h * (c g * c h)` for some `c : G → kˣ` have isomorphic twisted monoid
-  algebras. For a group `G` that relation is exactly the statement that `α` and `β` are
-  cohomologous, so there `k_α[G]` depends up to isomorphism only on the class of `α` in
-  `H²(G, kˣ)`.
+* {forward}`TauCeti.TwistedMonoidAlgebra.lift`: the universal property. A family $`u : G \to A` in a
+  $`k`-algebra $`A` with $`u(1) = 1` and $`u(g) \cdot u(h) = \alpha(g, h) \cdot u(g \cdot h)` --
+  that is, a projective representation with factor set $`\alpha` -- extends uniquely to a
+  $`k`-algebra map $`k_{\alpha}[G] \to A`. For a group $`G`, such a map is already determined on a
+  generating set ({forward}`TauCeti.TwistedMonoidAlgebra.algHom_ext_of_closure_eq_top`);
+* {forward}`TauCeti.TwistedMonoidAlgebra.repr_mul_apply_one_comm`: for a group $`G`, the coefficient
+  at the identity is a trace on $`k_{\alpha}[G]`;
+* {forward}`TauCeti.TwistedMonoidAlgebra.monoidAlgebraEquiv`,
+  {forward}`TauCeti.TwistedMonoidAlgebra.addMonoidAlgebraEquiv`: for the trivial factor set,
+  $`k_{\alpha}[G]` is the monoid algebra $`k[G]`, and $`k_1[\operatorname{Multiplicative}(L)]` is
+  {name}`AddMonoidAlgebra` of $`k` and $`L`;
+* {forward}`TauCeti.TwistedMonoidAlgebra.equivOfCoboundary`: two factor sets related by
+  $`\beta(g, h) \cdot c(g \cdot h) = \alpha(g, h) \cdot (c(g) \cdot c(h))` for some $`c : G \to k^x`
+  have isomorphic twisted monoid algebras. For a group $`G` that relation is exactly the statement
+  that $`\alpha` and $`\beta` are cohomologous, so there $`k_{\alpha}[G]` depends up to isomorphism
+  only on the class of $`\alpha` in $`H^2(G, k^x)`.
 
 ## Implementation notes
 
-`IsFactorSet` is a `Prop`-valued class on the raw function `α`, spelled out as the multiplicative
-`2`-cocycle identity `α (g * h) j * α g h = α h j * α g (h * j)` together with the normalization
-`α 1 g = 1`, rather than as `groupCohomology.IsMulCocycle₂` for the trivial action of `G` on `kˣ`:
-the twisted algebra wants `α` curried, and wants the normalization, which the cocycle identity
-alone gives only up to the constant `α 1 1`. The other normalization `α g 1 = 1` follows from these
-two (`TauCeti.IsFactorSet.one_right`). Carrying the hypotheses in a class keeps the type
-`twistedMonoidAlgebra k G α` free of proof arguments.
+{forward (full := TauCeti.IsFactorSet)}`IsFactorSet` is a {lean}`Prop`-valued class on the raw
+function $`\alpha`, spelled out as the multiplicative $`2`-cocycle identity
+$`\alpha(g \cdot h, j) \cdot \alpha(g, h) = \alpha(h, j) \cdot \alpha(g, h \cdot j)` together with
+the normalization $`\alpha 1 g = 1`, rather than as
+{name (scope := "Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree")}`groupCohomology.IsMulCocycle₂`
+for the trivial action of $`G` on $`k^x`: the twisted algebra wants $`\alpha` curried, and wants the
+normalization, which the cocycle identity alone gives only up to the constant $`\alpha 1 1`. The
+other normalization $`\alpha g 1 = 1` follows from these two
+({forward}`TauCeti.IsFactorSet.one_right`). Carrying the hypotheses in a class keeps the type
+$`k_{\alpha}[G]` free of proof arguments.
 
-`α g h` is the value of the factor set at the ordered pair `(g, h)`. The multiplication
-`e g * e h = (α g h : k) • e (g * h)` follows the left-action convention used for projective
-representations.
+$`\alpha g h` is the value of the factor set at the ordered pair $`(g, h)`. The multiplication
+$`e(g) \cdot e(h) = (\alpha(g, h) : k) \cdot e(g \cdot h)` follows the left-action convention used
+for projective representations.
 
-Nothing in the construction uses inverses in `G`, so `IsFactorSet`, the twisted algebra, its basis,
-the universal property and the comparison isomorphisms, including `domCongr`, use monoids. A group
-is assumed for descent to a quotient group and where an inverse appears, in
-`TauCeti.IsFactorSet.apply_inv_eq_inv_apply`, `TauCeti.TwistedMonoidAlgebra.isUnit_of`,
-`TauCeti.TwistedMonoidAlgebra.algHom_ext_of_closure_eq_top` and
-`TauCeti.TwistedMonoidAlgebra.repr_mul_apply_one_comm`.
-The twisted translations themselves need only a multiplication on `G`; they are linearly
-independent whenever `G` has a two-sided identity, without any factor-set identities on `α`.
+Nothing in the construction uses inverses in $`G`, so
+{forward (full := TauCeti.IsFactorSet)}`IsFactorSet`, the twisted algebra, its basis, the universal
+property and the comparison isomorphisms, including
+{forward (full := TauCeti.TwistedMonoidAlgebra.domCongr)}`domCongr`, use monoids. A group is assumed
+for descent to a quotient group and where an inverse appears, in
+{forward}`TauCeti.IsFactorSet.apply_inv_eq_inv_apply`,
+{forward}`TauCeti.TwistedMonoidAlgebra.isUnit_of`,
+{forward}`TauCeti.TwistedMonoidAlgebra.algHom_ext_of_closure_eq_top` and
+{forward}`TauCeti.TwistedMonoidAlgebra.repr_mul_apply_one_comm`. The twisted translations themselves
+need only a multiplication on $`G`; they are linearly independent whenever $`G` has a two-sided
+identity, without any factor-set identities on $`\alpha`.
 
-`twistedMonoidAlgebra k G α` is a `Subalgebra k (Module.End k (G →₀ k))` rather than a fresh type
-carrying a hand-built ring structure on `G →₀ k`. The two are the same algebra:
-`TauCeti.TwistedMonoidAlgebra.basis` exhibits `G` as a basis and
-`TauCeti.TwistedMonoidAlgebra.of_mul_of` is the intended multiplication table, while
-`TauCeti.TwistedMonoidAlgebra.lift` and `TauCeti.TwistedMonoidAlgebra.algHom_ext` say it has the
-expected universal property.
+$`k_{\alpha}[G]` is a a $`k`-subalgebra of the $`k`-linear endomorphisms of the finitely supported
+functions $`G \to k` rather than a fresh type carrying a hand-built ring structure on $`G \to_0 k`.
+The two are the same algebra: {forward}`TauCeti.TwistedMonoidAlgebra.basis` exhibits $`G` as a
+basis and {forward}`TauCeti.TwistedMonoidAlgebra.of_mul_of` is the intended multiplication table,
+while {forward}`TauCeti.TwistedMonoidAlgebra.lift` and
+{forward}`TauCeti.TwistedMonoidAlgebra.algHom_ext` say it has the expected universal property.
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups*, Marcel Dekker (1985), Ch. 3.
+* G. Karpilovsky, _Projective Representations of Finite Groups_, Marcel Dekker (1985), Ch. 3.
 -/
 
 public section
@@ -109,16 +122,17 @@ namespace TauCeti
 open Module Finset
 open scoped Pointwise
 
-/-- A **normalized factor set** on a monoid `G` with values in the units of a commutative semiring
-`k`: a function `α : G → G → kˣ` satisfying the multiplicative `2`-cocycle identity and normalized
-at `1`. For a group `G` these are exactly the factor sets arising from projective representations
-of `G` over `k`. -/
+/-- A *normalized factor set* on a monoid {lean}`G` with values in the units of a commutative
+semiring {lean}`k`: a function $`\alpha : G \to G \to k^x` satisfying the multiplicative
+$`2`-cocycle identity and normalized at $`1`. For a group {lean}`G` these are exactly the factor
+sets arising from projective representations of {lean}`G` over {lean}`k`. -/
 class IsFactorSet {k G : Type*} [CommSemiring k] [Monoid G] (α : G → G → kˣ) : Prop where
-  /-- The multiplicative `2`-cocycle identity, the associativity constraint of the twisted
+  /-- The multiplicative $`2`-cocycle identity, the associativity constraint of the twisted
   product. -/
   cocycle (g h j : G) : α (g * h) j * α g h = α h j * α g (h * j)
   /-- Normalization on the left, half of the unitality of the twisted product. The other half,
-  `α g 1 = 1`, follows from the cocycle identity (`TauCeti.IsFactorSet.one_right`). -/
+  {lean}`α g 1 = 1`, follows from the cocycle identity ({forward}`TauCeti.IsFactorSet.one_right`).
+-/
   one_left (g : G) : α 1 g = 1
 
 namespace IsFactorSet
@@ -127,8 +141,8 @@ section Monoid
 
 variable {k G : Type*} [CommSemiring k] [Monoid G]
 
-/-- Normalization on the right, the other half of the unitality of the twisted product: the
-cocycle identity at `(g, 1, 1)` reads `α g 1 * α g 1 = α 1 1 * α g 1`, and `α 1 1 = 1`. -/
+/-- Normalization on the right, the other half of the unitality of the twisted product: the cocycle
+identity at $`(g, 1, 1)` reads {lean}`α g 1 * α g 1 = α 1 1 * α g 1`, and {lean}`α 1 1 = 1`. -/
 theorem one_right {α : G → G → kˣ} [self : IsFactorSet α] (g : G) : α g 1 = 1 := by
   have h := cocycle (α := α) g 1 1
   rwa [mul_one, mul_one, one_left (α := α), one_mul, mul_eq_right] at h
@@ -139,7 +153,9 @@ instance : IsFactorSet (1 : G → G → kˣ) where
   one_left _ := rfl
 
 /-- The pointwise product of two factor sets is a factor set. It is the factor set of a tensor
-product of projective representations (`TauCeti.IsProjectiveRep.tensorProduct`). -/
+product of projective representations
+({name (scope := "TauCeti.RepresentationTheory.ProjectiveRepresentation.Basic")}`TauCeti.IsProjectiveRep.tensorProduct`).
+-/
 instance mul (α β : G → G → kˣ) [IsFactorSet α] [IsFactorSet β] : IsFactorSet (α * β) where
   cocycle g h j := by
     simp only [Pi.mul_apply]
@@ -159,9 +175,9 @@ section Group
 
 variable {k G : Type*} [CommSemiring k] [Group G] (α : G → G → kˣ) [IsFactorSet α]
 
-/-- A factor set is symmetric on an inverse pair: it takes the same value at `(g, g⁻¹)` as at
-`(g⁻¹, g)`. This is the cocycle identity at `(g, g⁻¹, g)`, and it is the coherence making the
-twisted basis elements two-sided units. -/
+/-- A factor set is symmetric on an inverse pair: it takes the same value at $`(g, g^{-1})` as at
+$`(g^{-1}, g)`. This is the cocycle identity at $`(g, g^{-1}, g)`, and it is the coherence making
+the twisted basis elements two-sided units. -/
 theorem apply_inv_eq_inv_apply (g : G) : α g g⁻¹ = α g⁻¹ g := by
   simpa [one_left (α := α), one_right (α := α)] using cocycle (α := α) g g⁻¹ g
 
@@ -171,15 +187,15 @@ section Comp
 
 variable {k G H : Type*} [CommSemiring k] [Monoid G] [Monoid H]
 
-/-- The pullback of a normalized factor set along a homomorphism `f : G →* H` is a normalized
+/-- The pullback of a normalized factor set along a homomorphism {lean}`f : G →* H` is a normalized
 factor set. -/
 theorem comp (f : G →* H) (β : H → H → kˣ) [IsFactorSet β] :
     IsFactorSet fun g₁ g₂ ↦ β (f g₁) (f g₂) where
   cocycle g₁ g₂ g₃ := by simpa only [map_mul] using cocycle (α := β) (f g₁) (f g₂) (f g₃)
   one_left g := by simpa only [map_one] using one_left (α := β) (f g)
 
-/-- A function on `H` whose pullback along a surjective homomorphism `f : G →* H` is a normalized
-factor set is itself a normalized factor set. -/
+/-- A function on {lean}`H` whose pullback along a surjective homomorphism {lean}`f : G →* H` is a
+normalized factor set is itself a normalized factor set. -/
 theorem of_comp {β : H → H → kˣ} (f : G →* H) (hf : Function.Surjective f)
     (h : IsFactorSet fun g₁ g₂ ↦ β (f g₁) (f g₂)) : IsFactorSet β where
   -- Each instance of the axioms on `H` is the image under `f` of one on `G`.
@@ -198,21 +214,21 @@ section Quotient
 
 /-! ### Descent to a quotient group
 
-A factor set that is trivial whenever one of its arguments lies in a normal subgroup `N` is
-constant on the cosets of `N` in each argument, so it is pulled back from a factor set on `G ⧸ N`.
+A factor set that is trivial whenever one of its arguments lies in a normal subgroup $`N` is
+constant on the cosets of $`N` in each argument, so it is pulled back from a factor set on $`G / N`.
 -/
 
 variable {k G : Type*} [CommSemiring k] [Group G] {α : G → G → kˣ} [IsFactorSet α]
   {N : Subgroup G}
 
-/-- A factor set that is trivial whenever its second argument lies in `N` does not change when its
-second argument is multiplied on the right by an element of `N`. -/
+/-- A factor set that is trivial whenever its second argument lies in {lean}`N` does not change when
+its second argument is multiplied on the right by an element of {lean}`N`. -/
 theorem apply_mul_right_of_mem (hr : ∀ g, ∀ n ∈ N, α g n = 1) (g h : G) {n : G} (hn : n ∈ N) :
     α g (h * n) = α g h := by
   simpa [hr _ _ hn] using (cocycle (α := α) g h n).symm
 
-/-- A factor set that is trivial whenever one of its arguments lies in the normal subgroup `N` does
-not change when its first argument is multiplied on the right by an element of `N`. -/
+/-- A factor set that is trivial whenever one of its arguments lies in the normal subgroup {lean}`N`
+does not change when its first argument is multiplied on the right by an element of {lean}`N`. -/
 theorem apply_mul_left_of_mem [N.Normal] (hr : ∀ g, ∀ n ∈ N, α g n = 1)
     (hl : ∀ g, ∀ n ∈ N, α n g = 1) (g h : G) {n : G} (hn : n ∈ N) :
     α (g * n) h = α g h := by
@@ -221,8 +237,9 @@ theorem apply_mul_left_of_mem [N.Normal] (hr : ∀ g, ∀ n ∈ N, α g n = 1)
   have hconj : n * h = h * (h⁻¹ * n * h) := by simp [mul_assoc]
   rw [hc, hconj, apply_mul_right_of_mem hr g h (Subgroup.Normal.conj_mem' ‹_› n hn h)]
 
-/-- **A factor set that is trivial whenever one of its arguments lies in the normal subgroup `N` is
-inflated from `G ⧸ N`**: it is the pullback of a normalized factor set on the quotient. -/
+/-- *A factor set that is trivial whenever one of its arguments lies in the normal subgroup
+{lean}`N` is inflated from $`G / N`*: it is the pullback of a normalized factor set on the quotient.
+-/
 theorem exists_eq_apply_mk [N.Normal] (hr : ∀ g, ∀ n ∈ N, α g n = 1)
     (hl : ∀ g, ∀ n ∈ N, α n g = 1) :
     ∃ β : G ⧸ N → G ⧸ N → kˣ, IsFactorSet β ∧ ∀ g h : G, α g h = β g h := by
@@ -247,9 +264,9 @@ section Mul
 
 variable [Mul G] (α : G → G → kˣ)
 
-/-- The `α`-twisted translation by `g` on `G →₀ k`: it sends the basis vector at `h` to `α g h`
-times the basis vector at `g * h`. For the trivial factor set this is the regular representation
-of `G` on its monoid algebra. -/
+/-- The {lean}`α`-twisted translation by {lean}`g` on {lean}`G →₀ k`: it sends the basis vector at
+$`h` to $`\alpha g h` times the basis vector at $`g \cdot h`. For the trivial factor set this is the
+regular representation of {lean}`G` on its monoid algebra. -/
 noncomputable def twistedTranslation (g : G) : (G →₀ k) →ₗ[k] (G →₀ k) :=
   Finsupp.lsum k fun h ↦ (α g h : k) • Finsupp.lsingle (g * h)
 
@@ -261,7 +278,7 @@ theorem twistedTranslation_single (g h : G) (b : k) :
 end Mul
 
 /-- Twisted translations are linearly independent even without the factor-set identities:
-evaluation at the basis vector of `1` gives the standard basis rescaled by units. -/
+evaluation at the basis vector of $`1` gives the standard basis rescaled by units. -/
 theorem linearIndependent_twistedTranslation [MulOneClass G] (α : G → G → kˣ) :
     LinearIndependent k (twistedTranslation k α) := by
   refine LinearIndependent.of_comp (LinearMap.applyₗ (Finsupp.single (1 : G) (1 : k))) ?_
@@ -277,7 +294,7 @@ theorem twistedTranslation_one : twistedTranslation k α 1 = 1 := by
   refine Finsupp.lhom_ext fun a b ↦ ?_
   simp [IsFactorSet.one_left]
 
-/-- **The twisted composition law.** The composite of two twisted translations is the twisted
+/-- *The twisted composition law.* The composite of two twisted translations is the twisted
 translation of the product, scaled by the factor set; this is the cocycle identity, restated. -/
 theorem twistedTranslation_mul (g h : G) :
     twistedTranslation k α g * twistedTranslation k α h
@@ -296,10 +313,11 @@ section Algebra
 
 variable (k G : Type*) [CommSemiring k] [Monoid G] (α : G → G → kˣ) [IsFactorSet α]
 
-/-- **The twisted monoid algebra** `k_α[G]` of a factor set `α`, realized as the `k`-span of the
-twisted translations inside `Module.End k (G →₀ k)`. It is a subalgebra because the cocycle
-identity makes the span closed under composition (`TauCeti.twistedTranslation_mul`) and the
-normalization puts the identity operator into it (`TauCeti.twistedTranslation_one`). -/
+/-- *The twisted monoid algebra* $`k_{\alpha}[G]` of a factor set {lean}`α`, realized as the
+{lean}`k`-span of the twisted translations inside {lean}`Module.End k (G →₀ k)`. It is a subalgebra
+because the cocycle identity makes the span closed under composition
+({name}`TauCeti.twistedTranslation_mul`) and the normalization puts the identity operator into it
+({name}`TauCeti.twistedTranslation_one`). -/
 noncomputable def twistedMonoidAlgebra : Subalgebra k (Module.End k (G →₀ k)) :=
   Submodule.toSubalgebra (Submodule.span k (Set.range (twistedTranslation k α)))
     (by
@@ -330,7 +348,8 @@ namespace TwistedMonoidAlgebra
 
 variable {k G α}
 
-/-- The basis element of `k_α[G]` at `g : G`, namely the `α`-twisted translation by `g`. -/
+/-- The basis element of $`k_{\alpha}[G]` at $`g : G`, namely the {lean}`α`-twisted translation by
+{lean}`g`. -/
 noncomputable def of (g : G) : twistedMonoidAlgebra k G α :=
   ⟨twistedTranslation k α g, twistedTranslation_mem_twistedMonoidAlgebra k G α g⟩
 
@@ -343,7 +362,8 @@ theorem coe_of (g : G) :
 theorem of_one : (of 1 : twistedMonoidAlgebra k G α) = 1 :=
   Subtype.ext <| by simp
 
-/-- **The multiplication table of the twisted monoid algebra**: `e g * e h = α g h • e (g * h)`. -/
+/-- *The multiplication table of the twisted monoid algebra*:
+$`e(g) \cdot e(h) = \alpha(g, h) \cdot e(g \cdot h)`. -/
 @[simp]
 theorem of_mul_of (g h : G) :
     (of g : twistedMonoidAlgebra k G α) * of h = (α g h : k) • of (g * h) :=
@@ -353,7 +373,8 @@ section Group
 
 variable {k G : Type*} [CommSemiring k] [Group G] {α : G → G → kˣ} [IsFactorSet α]
 
-/-- The basis elements are units, with `(α g g⁻¹)⁻¹ • e g⁻¹` as a two-sided inverse. -/
+/-- The basis elements are units, with $`(\alpha g g^{-1})^{-1} \cdot e g^{-1}` as a two-sided
+inverse. -/
 theorem isUnit_of (g : G) : IsUnit (of g : twistedMonoidAlgebra k G α) := by
   refine ⟨⟨of g, (((α g g⁻¹)⁻¹ : kˣ) : k) • of g⁻¹, ?_, ?_⟩, rfl⟩
   · simp [smul_smul, ← Units.val_mul]
@@ -374,8 +395,8 @@ end Ring
 
 variable (k G α)
 
-/-- The twisted translations form a basis of `k_α[G]` indexed by `G`: the twisted monoid algebra is
-free with basis the elements `TauCeti.TwistedMonoidAlgebra.of`. -/
+/-- The twisted translations form a basis of $`k_{\alpha}[G]` indexed by {lean}`G`: the twisted
+monoid algebra is free with basis the elements {name}`TauCeti.TwistedMonoidAlgebra.of`. -/
 noncomputable def basis : Basis G k (twistedMonoidAlgebra k G α) :=
   Basis.span (linearIndependent_twistedTranslation k α)
 
@@ -386,8 +407,8 @@ theorem basis_apply (g : G) : basis k G α g = of g :=
 instance : Module.Free k (twistedMonoidAlgebra k G α) :=
   Module.Free.of_basis (basis k G α)
 
-/-- The twisted monoid algebra has dimension `#G`, as the ordinary monoid algebra does. For an
-infinite `G` both sides are `0`. -/
+/-- The twisted monoid algebra has dimension {forward_lean}`#G`, as the ordinary monoid algebra
+does. For an infinite {lean}`G` both sides are $`0`. -/
 theorem finrank_eq_natCard [StrongRankCondition k] :
     finrank k (twistedMonoidAlgebra k G α) = Nat.card G :=
   finrank_eq_nat_card_basis (basis k G α)
@@ -427,11 +448,11 @@ theorem support_repr_mul_subset [DecidableEq G] (f g : twistedMonoidAlgebra k G 
   refine Finsupp.support_sum.trans <| biUnion_subset.2 fun b hb ↦ ?_
   exact Finsupp.support_single_subset.trans (singleton_subset_iff.2 (mul_mem_mul ha hb))
 
-/-- If no pair in the supports of `f` and `g` other than `(a, b)` has product `a * b`, the
-coefficient of `f * g` at `a * b` is
-`(basis k G α).repr f a * (basis k G α).repr g b * α a b`.
-The unique-product argument adapts `MonoidAlgebra.coeff_mul_mul_of_uniqueMul` from
-`Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors`. -/
+/-- If no pair in the supports of {lean}`f` and {lean}`g` other than $`(a, b)` has product
+$`a \cdot b`, the coefficient of $`f \cdot g` at $`a \cdot b` is
+{lean}`(basis k G α).repr f a * (basis k G α).repr g b * α a b`. The unique-product argument adapts
+{name (scope := "Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors")}`MonoidAlgebra.coeff_mul_mul_of_uniqueMul`
+from {module -checked}`Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors`. -/
 theorem repr_mul_apply_of_uniqueMul {f g : twistedMonoidAlgebra k G α} {a b : G}
     (h : UniqueMul ((basis k G α).repr f).support ((basis k G α).repr g).support a b) :
     (basis k G α).repr (f * g) (a * b) =
@@ -470,8 +491,8 @@ theorem repr_of_mul (f : twistedMonoidAlgebra R H β) (b : H) :
   simp only [Finsupp.sum_single_index, zero_mul, Finsupp.single_zero,
     Finsupp.sum_fun_zero, one_mul]
 
-/-- The coefficient at `a * b` when no support index other than `a` maps there under right
-multiplication by `b`; the coefficient at `a` is allowed to be zero. -/
+/-- The coefficient at $`a \cdot b` when no support index other than {lean}`a` maps there under
+right multiplication by {lean}`b`; the coefficient at {lean}`a` is allowed to be zero. -/
 theorem repr_mul_of_apply_of_unique (f : twistedMonoidAlgebra R H β) (a b : H)
     (h : ∀ x ∈ ((basis R H β).repr f).support, x * b = a * b → x = a) :
     (basis R H β).repr (f * of b) (a * b) =
@@ -486,8 +507,8 @@ theorem repr_mul_of_apply_of_unique (f : twistedMonoidAlgebra R H β) (a b : H)
     exact ⟨h x hx hxy, rfl⟩
   simpa only [repr_of, Finsupp.single_eq_same, mul_one] using repr_mul_apply_of_uniqueMul h'
 
-/-- The coefficient at `b * a` when no support index other than `a` maps there under left
-multiplication by `b`; the coefficient at `a` is allowed to be zero. -/
+/-- The coefficient at $`b \cdot a` when no support index other than {lean}`a` maps there under left
+multiplication by {lean}`b`; the coefficient at {lean}`a` is allowed to be zero. -/
 theorem repr_of_mul_apply_of_unique (f : twistedMonoidAlgebra R H β) (a b : H)
     (h : ∀ x ∈ ((basis R H β).repr f).support, b * x = b * a → x = a) :
     (basis R H β).repr (of b * f) (b * a) =
@@ -601,13 +622,13 @@ theorem repr_of_mul_apply_inv_mul (f : twistedMonoidAlgebra R H β) (b c : H) :
 
 end GroupCoefficients
 
-/-- An algebra map out of `k_α[G]` is determined by its values on the basis elements. -/
+/-- An algebra map out of $`k_{\alpha}[G]` is determined by its values on the basis elements. -/
 @[ext]
 theorem algHom_ext {A : Type*} [Semiring A] [Algebra k A]
     {f g : twistedMonoidAlgebra k G α →ₐ[k] A} (h : ∀ x : G, f (of x) = g (of x)) : f = g :=
   AlgHom.toLinearMap_injective <| (basis k G α).ext fun x ↦ by simpa using h x
 
-/-- The scalar semiring embeds in `k_α[G]`, as the coefficients at the identity. -/
+/-- The scalar semiring embeds in $`k_{\alpha}[G]`, as the coefficients at the identity. -/
 theorem algebraMap_injective :
     Function.Injective (algebraMap k (twistedMonoidAlgebra k G α)) := by
   have key (r : k) : (basis k G α).repr (algebraMap k _ r) 1 = r := by
@@ -623,7 +644,7 @@ section Group
 
 variable {k G : Type*} [CommSemiring k] [Group G] {α : G → G → kˣ} [IsFactorSet α]
 
-/-- An algebra map out of `k_α[G]` is determined by its values on the basis elements at a
+/-- An algebra map out of $`k_{\alpha}[G]` is determined by its values on the basis elements at a
 generating set of the group. -/
 theorem algHom_ext_of_closure_eq_top {A : Type*} [Semiring A] [Algebra k A]
     {f g : twistedMonoidAlgebra k G α →ₐ[k] A} {s : Set G} (hs : Subgroup.closure s = ⊤)
@@ -650,8 +671,8 @@ theorem algHom_ext_of_closure_eq_top {A : Type*} [Semiring A] [Algebra k A]
     congr 1
     simpa using congrArg (fun v : Aˣ ↦ ((v⁻¹ : Aˣ) : A)) hfg
 
-/-- **The coefficient at the identity is a trace** on a twisted group algebra: `f * g` and `g * f`
-have the same coefficient at `1`. -/
+/-- *The coefficient at the identity is a trace* on a twisted group algebra: $`f \cdot g` and
+$`g \cdot f` have the same coefficient at $`1`. -/
 theorem repr_mul_apply_one_comm (f g : twistedMonoidAlgebra k G α) :
     (basis k G α).repr (f * g) 1 = (basis k G α).repr (g * f) 1 := by
   classical
@@ -673,8 +694,8 @@ section Lift
 
 variable {A : Type*}
 
-/-- The linear extension of a family `u : G → A` along the basis takes the value `u g` at the
-basis element `TauCeti.TwistedMonoidAlgebra.of g`. -/
+/-- The linear extension of a family $`u : G \to A` along the basis takes the value {lean}`u g` at
+the basis element {lean}`(TauCeti.TwistedMonoidAlgebra.of g : twistedMonoidAlgebra k G α)`. -/
 theorem constr_of [AddCommMonoid A] [Module k A] (u : G → A) (g : G) :
     (basis k G α).constr k u (of g) = u g := by
   rw [← basis_apply k G α g]
@@ -682,10 +703,11 @@ theorem constr_of [AddCommMonoid A] [Module k A] (u : G → A) (g : G) :
 
 variable [Semiring A] [Algebra k A]
 
-/-- **The universal property of the twisted monoid algebra.** A projective representation of `G`
-with factor set `α` in a `k`-algebra `A` -- a family `u : G → A` with `u 1 = 1` and
-`u g * u h = α g h • u (g * h)` -- extends to an algebra map `k_α[G] →ₐ[k] A`. Uniqueness is
-`TauCeti.TwistedMonoidAlgebra.algHom_ext`. -/
+/-- *The universal property of the twisted monoid algebra.* A projective representation of {lean}`G`
+with factor set {lean}`α` in a {lean}`k`-algebra {lean}`A` -- a family $`u : G \to A` with
+{lean}`u 1 = 1` and $`u(g) \cdot u(h) = \alpha(g, h) \cdot u(g \cdot h)` -- extends to an algebra
+map {lean}`twistedMonoidAlgebra k G α →ₐ[k] A`. Uniqueness is
+{name}`TauCeti.TwistedMonoidAlgebra.algHom_ext`. -/
 noncomputable def lift (u : G → A) (hu₁ : u 1 = 1)
     (hu : ∀ g h : G, u g * u h = (α g h : k) • u (g * h)) :
     twistedMonoidAlgebra k G α →ₐ[k] A :=
@@ -797,8 +819,8 @@ theorem toMonoidAlgebra_of (g : G) :
     toMonoidAlgebra k G (of g) = MonoidAlgebra.single g (1 : k) :=
   lift_of ..
 
-/-- For the trivial factor set the basis elements form a copy of `G` inside `k_1[G]`, giving an
-algebra map from the monoid algebra by its universal property. -/
+/-- For the trivial factor set the basis elements form a copy of {lean}`G` inside $`k_1[G]`, giving
+an algebra map from the monoid algebra by its universal property. -/
 noncomputable def fromMonoidAlgebra :
     MonoidAlgebra k G →ₐ[k] twistedMonoidAlgebra k G (1 : G → G → kˣ) :=
   MonoidAlgebra.lift k _ G ⟨⟨of, of_one⟩, fun g h ↦ by simp [of_mul_of]⟩
@@ -808,7 +830,7 @@ theorem fromMonoidAlgebra_single (g : G) :
     fromMonoidAlgebra k G (MonoidAlgebra.single g (1 : k)) = of g := by
   simp [fromMonoidAlgebra]
 
-/-- **The twisted monoid algebra of the trivial factor set is the monoid algebra.** -/
+/-- *The twisted monoid algebra of the trivial factor set is the monoid algebra.* -/
 noncomputable def monoidAlgebraEquiv :
     twistedMonoidAlgebra k G (1 : G → G → kˣ) ≃ₐ[k] MonoidAlgebra k G :=
   AlgEquiv.ofAlgHom (toMonoidAlgebra k G) (fromMonoidAlgebra k G) (by ext g; simp) (by ext g; simp)
@@ -822,8 +844,8 @@ section AddMonoid
 
 variable (L : Type*) [AddMonoid L]
 
-/-- For the trivial factor set `1`, `twistedMonoidAlgebra k (Multiplicative L) 1` is canonically
-isomorphic as a `k`-algebra to `AddMonoidAlgebra k L`. -/
+/-- For the trivial factor set $`1`, {lean}`twistedMonoidAlgebra k (Multiplicative L) 1` is
+canonically isomorphic as a {lean}`k`-algebra to {lean}`AddMonoidAlgebra k L`. -/
 noncomputable def addMonoidAlgebraEquiv :
     twistedMonoidAlgebra k (Multiplicative L) (1 : Multiplicative L → Multiplicative L → kˣ) ≃ₐ[k]
       AddMonoidAlgebra k L :=
@@ -853,13 +875,14 @@ section Coboundary
 variable (α) (β : G → G → kˣ) [IsFactorSet β]
 
 /-- A function exhibiting two factor sets as differing by a coboundary is automatically normalized
-at `1`. -/
+at $`1`. -/
 theorem eq_one_of_coboundary (c : G → kˣ)
     (hc : ∀ g h : G, β g h * c (g * h) = α g h * (c g * c h)) : c 1 = 1 := by
   simpa [IsFactorSet.one_left (α := α), IsFactorSet.one_left (α := β)] using hc 1 1
 
-/-- Rescaling the basis elements by `c` carries the multiplication table of `β` to that of `α`,
-giving an algebra map `k_β[G] →ₐ[k] k_α[G]`. -/
+/-- Rescaling the basis elements by {lean}`c` carries the multiplication table of {lean}`β` to that
+of {lean}`α`, giving an algebra map
+{lean}`twistedMonoidAlgebra k G β →ₐ[k] twistedMonoidAlgebra k G α`. -/
 noncomputable def homOfCoboundary (c : G → kˣ)
     (hc : ∀ g h : G, β g h * c (g * h) = α g h * (c g * c h)) :
     twistedMonoidAlgebra k G β →ₐ[k] twistedMonoidAlgebra k G α :=
@@ -873,10 +896,10 @@ theorem homOfCoboundary_of (c : G → kˣ)
     homOfCoboundary α β c hc (of g) = (c g : k) • of g :=
   lift_of ..
 
-/-- **Factor sets differing by a coboundary have isomorphic twisted monoid algebras.** The
-isomorphism rescales the basis element at `g` by `c g`. When `G` is a group, the hypothesis says
-exactly that `α` and `β` are cohomologous, so there `k_α[G]` depends up to isomorphism only on the
-class of `α` in `H²(G, kˣ)`. -/
+/-- *Factor sets differing by a coboundary have isomorphic twisted monoid algebras.* The isomorphism
+rescales the basis element at $`g` by $`c(g)`. When {lean}`G` is a group, the hypothesis says
+exactly that {lean}`α` and {lean}`β` are cohomologous, so there $`k_{\alpha}[G]` depends up to
+isomorphism only on the class of {lean}`α` in $`H^2(G, k^x)`. -/
 noncomputable def equivOfCoboundary (c : G → kˣ)
     (hc : ∀ g h : G, β g h * c (g * h) = α g h * (c g * c h)) :
     twistedMonoidAlgebra k G β ≃ₐ[k] twistedMonoidAlgebra k G α :=

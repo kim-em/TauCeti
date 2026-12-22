@@ -8,25 +8,29 @@ module
 public import Mathlib.RingTheory.Flat.Basic
 public import TauCeti.Algebra.Module.FiniteFreeResolution.Basic
 import TauCeti.LinearAlgebra.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flat base change of finite free resolutions
 
-If `A` is a flat `R`-algebra, tensoring a finite free resolution `0 → Fₙ → ⋯ → F₀ → M → 0` with
-`A` gives a finite free resolution of `A ⊗[R] M` over `A` of the same length: the terms
-`A ⊗[R] Fᵢ` are finite free over `A`, and flatness keeps the sequence exact. This is how finite
-free resolutions are moved from a ring to its localizations and to polynomial rings over it.
+If $`A` is a flat $`R`-algebra, tensoring a finite free resolution
+$`0 \to F_n \to \cdots \to F_0 \to M \to 0` with $`A` gives a finite free resolution of
+$`A \otimes_{R} M` over $`A` of the same length: the terms $`A \otimes_{R} F_i` are finite free over
+$`A`, and flatness keeps the sequence exact. This is how finite free resolutions are moved from a
+ring to its localizations and to polynomial rings over it.
 
 ## Main results
 
-* `TauCeti.Module.HasFiniteFreeResolutionLE.baseChange`: flat base change of a finite free
-  resolution of length at most `n`.
-* `TauCeti.Module.HasFiniteFreeResolution.baseChange`: flat base change of a finite free
+* {forward}`TauCeti.Module.HasFiniteFreeResolutionLE.baseChange`: flat base change of a finite free
+  resolution of length at most $`n`.
+* {forward}`TauCeti.Module.HasFiniteFreeResolution.baseChange`: flat base change of a finite free
   resolution.
 
 ## References
 
-* S. Lang, *Algebra*, third edition, Graduate Texts in Mathematics 211, Springer (2002),
+* S. Lang, _Algebra_, third edition, Graduate Texts in Mathematics 211, Springer (2002),
   Chapter XXI, §2.
 -/
 
@@ -41,8 +45,9 @@ universe u
 variable {R : Type u} [CommRing R] {M : Type u} [AddCommGroup M] [Module R M]
   (A : Type u) [Ring A] [Algebra R A] [Module.Flat R A]
 
-/-- **Flat base change.** If `A` is a flat `R`-algebra and `M` has a finite free resolution of
-length at most `n` over `R`, then `A ⊗[R] M` has one of length at most `n` over `A`. -/
+/-- *Flat base change.* If {lean}`A` is a flat {lean}`R`-algebra and {lean}`M` has a finite free
+resolution of length at most {lean}`n` over {lean}`R`, then $`A \otimes_{R} M` has one of length at
+most {lean}`n` over {lean}`A`. -/
 theorem HasFiniteFreeResolutionLE.baseChange {n : ℕ}
     (h : HasFiniteFreeResolutionLE R n M) : HasFiniteFreeResolutionLE A n (A ⊗[R] M) := by
   induction n generalizing M with
@@ -64,8 +69,8 @@ theorem HasFiniteFreeResolutionLE.baseChange {n : ℕ}
       exact lTensor_surjective A hf
     exact succ_of_surjective hsurj ((ih hK).of_equiv (hexact.linearEquivOfInjective hinj))
 
-/-- **Flat base change.** If `A` is a flat `R`-algebra and `M` has a finite free resolution over
-`R`, then `A ⊗[R] M` has one over `A`. -/
+/-- *Flat base change.* If {lean}`A` is a flat {lean}`R`-algebra and {lean}`M` has a finite free
+resolution over {lean}`R`, then $`A \otimes_{R} M` has one over {lean}`A`. -/
 theorem HasFiniteFreeResolution.baseChange (h : HasFiniteFreeResolution R M) :
     HasFiniteFreeResolution A (A ⊗[R] M) :=
   let ⟨n, h⟩ := hasFiniteFreeResolution_iff.mp h

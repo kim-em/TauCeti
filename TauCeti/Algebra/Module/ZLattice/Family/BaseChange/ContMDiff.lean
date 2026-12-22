@@ -8,17 +8,18 @@ module
 public import TauCeti.Algebra.Module.ZLattice.Family.BaseChange.Basic
 public import TauCeti.Algebra.Module.ZLattice.Family.Manifold
 
+set_option doc.verso true
+
 /-!
 # Smooth base change of period quotients
 
-For a `C^n` family of full period lattices `P` over `Y` and a `C^n` map `f : Z → Y`,
-the canonical map from the period quotient for `P ∘ f` to that for `P` is `C^n`.
-Moreover, a map into the pulled-back family is `C^n` exactly when its projection to `Z`
-and its composite with this canonical map are `C^n`. Thus the topological pullback
-comparison has the smooth universal property, with the existing quotient atlases.
-For `𝕜 = ℂ` and `1 ≤ n`, with compatible complex manifold structures, these statements
-give holomorphic base change for varying period lattices; they do not assert holomorphic
-local triviality with a fixed fibre.
+For a $`C^n` family of full period lattices $`P` over $`Y` and a $`C^n` map $`f : Z \to Y`, the
+canonical map from the period quotient for $`P \circ f` to that for $`P` is $`C^n`. Moreover, a map
+into the pulled-back family is $`C^n` exactly when its projection to $`Z` and its composite with
+this canonical map are $`C^n`. Thus the topological pullback comparison has the smooth universal
+property, with the existing quotient atlases. For $`\mathbb{k} = \mathbb{C}` and $`1 \le n`, with
+compatible complex manifold structures, these statements give holomorphic base change for varying
+period lattices; they do not assert holomorphic local triviality with a fixed fibre.
 
 The universal property requires no continuity hypothesis on the map being tested.
 Local inverses of the period covering in the original family recover smooth vector
@@ -27,7 +28,7 @@ give local smooth representatives in the pulled-back family.
 
 ## References
 
-* Christina Birkenhake and Herbert Lange, *Complex Abelian Varieties*, second edition,
+* Christina Birkenhake and Herbert Lange, _Complex Abelian Varieties_, second edition,
   Chapter 8 (families of complex tori given by period matrices).
 -/
 
@@ -54,9 +55,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 include hf
 
-/-- A `C^n` map of bases induces a `C^n` map of period quotients. For `𝕜 = ℂ` and
-`1 ≤ n`, with complex manifold structures on `Y` and `Z` modeled by `I` and `J`,
-this is the holomorphic map `[z, v] ↦ [f z, v]` for the pulled-back period family. -/
+/-- A $`C^n` map of bases induces a $`C^n` map of period quotients. For $`\mathbb{k} = \mathbb{C}`
+and $`1 \le n`, with complex manifold structures on {lean}`Y` and {lean}`Z` modeled by {lean}`I` and
+{lean}`J`, this is the holomorphic map $`[z, v] \mapsto [f z, v]` for the pulled-back period family.
+-/
 theorem contMDiff_torusFamilyBaseChangeMap :
     letI := periodAddAction P
     letI := periodAddAction (P ∘ f)
@@ -84,8 +86,8 @@ variable {EW : Type*} [NormedAddCommGroup EW] [NormedSpace 𝕜 EW]
   {W : Type*} [TopologicalSpace W] [ChartedSpace HW W]
 
 /-- The pointwise smooth universal property of base change: a map into the pulled-back
-period quotient is `C^n` at a point exactly when both its base component and its map to
-the original family are `C^n` there. Continuity of the tested map is not assumed. -/
+period quotient is $`C^n` at a point exactly when both its base component and its map to
+the original family are $`C^n` there. Continuity of the tested map is not assumed. -/
 theorem contMDiffAt_torusFamilyBaseChange_iff
     (u : letI := periodAddAction (P ∘ f); W → AddAction.orbitRel.Quotient Λ (Z × E)) (x : W) :
     letI := periodAddAction P
@@ -137,9 +139,10 @@ theorem contMDiffAt_torusFamilyBaseChange_iff
       (fun l ↦ (hP l).comp hf)).contMDiff.contMDiffAt.comp x
         (ha.prodMk hs.snd)).congr_of_eventuallyEq heq
 
-/-- The smooth universal property of base change for period quotients. For `𝕜 = ℂ` and
-`1 ≤ n`, with compatible complex manifold structures on `W`, `Y`, and `Z`, this
-characterizes holomorphic maps into the pulled-back family by their two components. -/
+/-- The smooth universal property of base change for period quotients. For
+$`\mathbb{k} = \mathbb{C}` and $`1 \le n`, with compatible complex manifold structures on {lean}`W`,
+{lean}`Y`, and {lean}`Z`, this characterizes holomorphic maps into the pulled-back family by their
+two components. -/
 theorem contMDiff_torusFamilyBaseChange_iff
     (u : letI := periodAddAction (P ∘ f); W → AddAction.orbitRel.Quotient Λ (Z × E)) :
     letI := periodAddAction P
@@ -154,8 +157,8 @@ theorem contMDiff_torusFamilyBaseChange_iff
     (hu x)).1, fun x ↦ ((contMDiffAt_torusFamilyBaseChange_iff P hinj hP f hf u x).1 (hu x)).2⟩,
     fun ⟨ha, hb⟩ x ↦ (contMDiffAt_torusFamilyBaseChange_iff P hinj hP f hf u x).2 ⟨ha x, hb x⟩⟩
 
-/-- A compatible pair of `C^n` maps to the new base and the original family lifts to a
-`C^n` map into the pulled-back family through the canonical pullback homeomorphism.
+/-- A compatible pair of $`C^n` maps to the new base and the original family lifts to a
+$`C^n` map into the pulled-back family through the canonical pullback homeomorphism.
 The literal pullback needs no independently supplied manifold structure. -/
 theorem contMDiff_torusFamilyBaseChangeHomeomorph_symm
     (a : W → Z)

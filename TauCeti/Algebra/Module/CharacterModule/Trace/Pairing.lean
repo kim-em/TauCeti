@@ -16,9 +16,9 @@ set_option doc.verso true
 /-!
 # Lifting additive pairings through a Matlis trace
 
-Let $`R` be a finite commutative ring and `χ : CharacterModule R` a Matlis generator.
-{forward}`CharacterModule.IsMatlisGenerator.liftPairing` recovers an $`R`-valued bilinear pairing
-from an $`R`-linear pairing into additive characters using the trace comparison from
+Let $`R` be a finite commutative ring and $`\chi` in {name}`CharacterModule` $`R` a Matlis
+generator. {forward}`CharacterModule.IsMatlisGenerator.liftPairing` recovers an $`R`-valued bilinear
+pairing from an $`R`-linear pairing into additive characters using the trace comparison from
 {module}`TauCeti.Algebra.Module.CharacterModule.Trace.Dual`. Its trace determines it uniquely.
 Scaling both the trace and the additive pairing by the same unit leaves it unchanged. If the
 additive pairing identifies one module with the character module of a finitely generated module, the

@@ -7,29 +7,35 @@ module
 
 public import Mathlib.Algebra.Exact.Basic
 public import Mathlib.RingTheory.Finiteness.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite projective modules have finite free complements
 
-A finitely generated projective left module `P` over a ring `R` is a direct summand of a finite
-free module: there are a finitely generated projective module `N` and a natural number `n` with
-`P × N ≃ₗ[R] (Fin n → R)`. The complement is the kernel of a surjection `Rⁿ → P`, which splits
-because `P` is projective; it is finitely generated as a quotient of `Rⁿ`, so no noetherian
-hypothesis on `R` is needed, and `R` need not be commutative.
+A finitely generated projective left module $`P` over a ring $`R` is a direct summand of a finite
+free module: there are a finitely generated projective module $`N` and a natural number $`n` with
+$`P \times N \simeq_{R} (\operatorname{Fin}(n) \to R)` (an $`R`-linear equivalence). The complement
+is the kernel of a surjection $`R^n \to P`, which splits because $`P` is projective; it is finitely
+generated as a quotient of $`R^n`, so no noetherian hypothesis on $`R` is needed, and $`R` need not
+be commutative.
 
 This is the step that lets a stabilisation witness in the split Grothendieck group of finitely
-generated projective modules be replaced by a finite free module: if `P × T ≃ₗ[R] Q × T` with
-`T` finite projective, then adding a complement of `T` gives `P × Rⁿ ≃ₗ[R] Q × Rⁿ`.
+generated projective modules be replaced by a finite free module: if
+$`P \times T \simeq_{R} Q \times T` (an $`R`-linear equivalence) with $`T` finite projective, then
+adding a complement of $`T` gives $`P \times R^n \simeq_{R} Q \times R^n` (an $`R`-linear
+equivalence).
 
 ## Main results
 
-* `Module.Projective.exists_prod_linearEquiv_fin`: a finitely generated projective module `P` has
-  a finitely generated projective complement `N`, in the universe of `R`, with
-  `P × N ≃ₗ[R] (Fin n → R)` for some `n`.
+* {forward}`Module.Projective.exists_prod_linearEquiv_fin`: a finitely generated projective module
+  $`P` has a finitely generated projective complement $`N`, in the universe of $`R`, with
+  $`P \times N \simeq_{R} (\operatorname{Fin}(n) \to R)` (an $`R`-linear equivalence) for some $`n`.
 
 ## References
 
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter I, Section 2,
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter I, Section 2,
   pp. 6–7: a finitely generated projective module is a direct summand of a finite free module.
 -/
 
@@ -43,9 +49,10 @@ open LinearMap
 
 variable (R : Type u) [Ring R] (P : Type v) [AddCommGroup P] [Module R P]
 
-/-- A finitely generated projective module `P` over a ring `R` has a finitely generated projective
-complement `N` in a finite free module: `P × N ≃ₗ[R] (Fin n → R)` for some `n`. The complement
-lives in the universe of `R`, whatever the universe of `P`. -/
+/-- A finitely generated projective module {lean}`P` over a ring {lean}`R` has a finitely generated
+projective complement $`N` in a finite free module:
+$`P \times N \simeq_{R} (\operatorname{Fin}(n) \to R)` (an $`R`-linear equivalence) for some $`n`.
+The complement lives in the universe of {lean}`R`, whatever the universe of {lean}`P`. -/
 theorem exists_prod_linearEquiv_fin [Module.Finite R P] [Module.Projective R P] :
     ∃ (N : Type u) (_ : AddCommGroup N) (_ : Module R N) (_ : Module.Finite R N)
       (_ : Module.Projective R N) (n : ℕ), Nonempty ((P × N) ≃ₗ[R] (Fin n → R)) := by

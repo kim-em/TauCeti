@@ -13,23 +13,26 @@ import Mathlib.Algebra.Category.ModuleCat.Abelian
 import Mathlib.Algebra.Category.ModuleCat.Simple
 import Mathlib.Algebra.Module.ULift
 import TauCeti.CategoryTheory.Abelian.Projective.Cover
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Projective covers in `ModuleCat`
+# Projective covers in {name}`ModuleCat`
 
-`TauCeti.IsProjectiveCover` is the module-level predicate — a surjection from a projective module
-with superfluous kernel — and `TauCeti.IsEssentialEpi` is its categorical counterpart, an
-epimorphism `π` such that every morphism `g` into its source with `g ≫ π` an epimorphism is itself
-one. This file is the bridge between the two over `ModuleCat`: a linear map that is a projective
-cover is an essential epimorphism of `ModuleCat` from a projective object, and conversely
-(`TauCeti.isProjectiveCover_iff_projective_and_isEssentialEpi`), so the existence theorem of
-`TauCeti/Algebra/Module/ProjectiveCover/Existence.lean` reads as a statement about objects of
-`ModuleCat`.
+{name}`TauCeti.IsProjectiveCover` is the module-level predicate — a surjection from a projective
+module with superfluous kernel — and {name}`TauCeti.IsEssentialEpi` is its categorical counterpart,
+an epimorphism $`\pi` such that every morphism $`g` into its source with $`g \gg \pi` an epimorphism
+is itself one. This file is the bridge between the two over {name}`ModuleCat`: a linear map that is
+a projective cover is an essential epimorphism of {name}`ModuleCat` from a projective object, and
+conversely ({forward}`TauCeti.isProjectiveCover_iff_projective_and_isEssentialEpi`), so the
+existence theorem of {module}`TauCeti.Algebra.Module.ProjectiveCover.Existence` reads as a statement
+about objects of {name}`ModuleCat`.
 
-The two translations used are Mathlib's: an epimorphism of `ModuleCat` is a surjection
-(`ModuleCat.epi_iff_surjective`), and a projective object of `ModuleCat` is a projective module
-(`IsProjective.iff_projective`). The module-level content of essentiality is
-`TauCeti.isProjectiveCover_iff_forall_surjective`.
+The two translations used are Mathlib's: an epimorphism of {name}`ModuleCat` is a surjection
+({name}`ModuleCat.epi_iff_surjective`), and a projective object of {name}`ModuleCat` is a projective
+module ({name}`IsProjective.iff_projective`). The module-level content of essentiality is
+{name}`TauCeti.isProjectiveCover_iff_forall_surjective`.
 
 The existence results use a free module on the underlying set of the module covered. For these
 results the ring must be small in the module universe. The simple subquotient test allows the
@@ -37,21 +40,22 @@ covering, simple and ambient modules to live in three independent universes.
 
 ## Main results
 
-* `TauCeti.IsProjectiveCover.isEssentialEpi`: a module-level projective cover is an essential
-  epimorphism of `ModuleCat`.
-* `TauCeti.isProjectiveCover_iff_projective_and_isEssentialEpi`: the two readings agree — a
-  morphism of `ModuleCat` is a projective cover of modules exactly when its source is a projective
-  object and it is an essential epimorphism.
-* `TauCeti.IsProjectiveCover.exists_surjective_from_submodule_iff_exists_ne_zero` detects a simple
-  subquotient by the existence of a nonzero map from its projective cover to the ambient module.
-* `TauCeti.hasProjectiveCover_iff_exists_isProjectiveCover`: an object of `ModuleCat` has a
-  projective cover exactly when its underlying module has one, carried by a submodule of the free
-  module on its underlying set.
-* `TauCeti.exists_essentialEpi_projective`: **every object of `ModuleCat R` over a semiprimary ring
-  receives an essential epimorphism from a projective object.**
-* `TauCeti.exists_projectiveCover`: the same for a module over a ring finite over an Artinian ring,
-  such as a finite-dimensional algebra over a field, with the two clauses of essentiality written
-  out.
+* {forward}`TauCeti.IsProjectiveCover.isEssentialEpi`: a module-level projective cover is an
+  essential epimorphism of {name}`ModuleCat`.
+* {forward}`TauCeti.isProjectiveCover_iff_projective_and_isEssentialEpi`: the two readings agree — a
+  morphism of {name}`ModuleCat` is a projective cover of modules exactly when its source is a
+  projective object and it is an essential epimorphism.
+* {forward}`TauCeti.IsProjectiveCover.exists_surjective_from_submodule_iff_exists_ne_zero` detects a
+  simple subquotient by the existence of a nonzero map from its projective cover to the ambient
+  module.
+* {forward}`TauCeti.hasProjectiveCover_iff_exists_isProjectiveCover`: an object of {name}`ModuleCat`
+  has a projective cover exactly when its underlying module has one, carried by a submodule of the
+  free module on its underlying set.
+* {forward}`TauCeti.exists_essentialEpi_projective`: *every object of {name}`ModuleCat` $`R` over a
+  semiprimary ring receives an essential epimorphism from a projective object.*
+* {forward}`TauCeti.exists_projectiveCover`: the same for a module over a ring finite over an
+  Artinian ring, such as a finite-dimensional algebra over a field, with the two clauses of
+  essentiality written out.
 
 ## References
 
@@ -71,9 +75,9 @@ section Bridge
 
 variable {R : Type u} [Ring R] {P M : ModuleCat.{v} R}
 
-/-- **A projective cover of modules is an essential epimorphism.** The two conditions agree over
-`ModuleCat`: surjectivity is `Epi` and the minimality of a superfluous kernel is exactly the
-essentiality clause, by `TauCeti.isProjectiveCover_iff_forall_surjective`. -/
+/-- *A projective cover of modules is an essential epimorphism.* The two conditions agree over
+{name}`ModuleCat`: surjectivity is {name}`Epi` and the minimality of a superfluous kernel is exactly
+the essentiality clause, by {name}`TauCeti.isProjectiveCover_iff_forall_surjective`. -/
 theorem IsProjectiveCover.isEssentialEpi {π : P ⟶ M} (h : IsProjectiveCover π.hom) :
     IsEssentialEpi π where
   epi := (ModuleCat.epi_iff_surjective π).mpr h.surjective
@@ -83,17 +87,17 @@ theorem IsProjectiveCover.isEssentialEpi {π : P ⟶ M} (h : IsProjectiveCover �
     refine (isProjectiveCover_iff_forall_surjective h.surjective).mp h g.hom ?_
     simpa [ModuleCat.hom_comp] using hg
 
-/-- A projective cover of modules has a projective source, read in `ModuleCat`. -/
+/-- A projective cover of modules has a projective source, read in {name}`ModuleCat`. -/
 theorem IsProjectiveCover.projective_obj {π : P ⟶ M} (h : IsProjectiveCover π.hom) :
     Projective P :=
   have : Module.Projective R P := h.projective
   inferInstance
 
-/-- **The two readings of a projective cover agree.** A morphism of `ModuleCat` is a projective
+/-- *The two readings of a projective cover agree.* A morphism of {name}`ModuleCat` is a projective
 cover of modules exactly when its source is a projective object and it is an essential
 epimorphism. The backward direction recovers the module-level API — surjectivity and a superfluous
 kernel — from the categorical data: a map into the source is tested through its range, a submodule
-of the source and so again an object of `ModuleCat`. -/
+of the source and so again an object of {name}`ModuleCat`. -/
 theorem isProjectiveCover_iff_projective_and_isEssentialEpi [Small.{v} R] {π : P ⟶ M} :
     IsProjectiveCover π.hom ↔ Projective P ∧ IsEssentialEpi π := by
   refine ⟨fun h => ⟨h.projective_obj, h.isEssentialEpi⟩, fun ⟨hP, hπ⟩ => ?_⟩
@@ -112,8 +116,8 @@ theorem isProjectiveCover_iff_projective_and_isEssentialEpi [Small.{v} R] {π : 
   rw [← LinearMap.range_eq_top]
   exact (Submodule.range_subtype _).symm.trans (LinearMap.range_eq_top.mpr hsub)
 
-/-- **The two readings of the existence of a projective cover agree.** An object of
-`ModuleCat.{v} R` has a projective cover in the categorical sense exactly when its underlying
+/-- *The two readings of the existence of a projective cover agree.* An object of
+{lean}`ModuleCat.{v} R` has a projective cover in the categorical sense exactly when its underlying
 module has a projective cover of modules, and the covering module may then be taken to be a
 submodule of the free module on the underlying set. -/
 theorem hasProjectiveCover_iff_exists_isProjectiveCover [Small.{v} R] (M : ModuleCat.{v} R) :
@@ -140,9 +144,9 @@ end Bridge
 
 universe w w'
 
-/-- Given a projective cover of a simple module `S`, a submodule of `X` surjects onto `S`
-exactly when there is a nonzero map from the covering module to `X`. The equivalence holds for
-arbitrary `X`, with no finite-length assumption. -/
+/-- Given a projective cover of a simple module {lean}`S`, a submodule of {lean}`X` surjects onto
+{lean}`S` exactly when there is a nonzero map from the covering module to {lean}`X`. The equivalence
+holds for arbitrary {lean}`X`, with no finite-length assumption. -/
 theorem IsProjectiveCover.exists_surjective_from_submodule_iff_exists_ne_zero
     {R : Type u} [Ring R] {P : Type v} [AddCommGroup P] [Module R P]
     {S : Type w} [AddCommGroup S] [Module R S] [IsSimpleModule R S] {p : P →ₗ[R] S}
@@ -182,20 +186,22 @@ theorem IsProjectiveCover.exists_surjective_from_submodule_iff_exists_ne_zero
 
 section Existence
 
-/-- **Every object of `ModuleCat R` over a semiprimary ring has a projective cover**: it receives
-an essential epimorphism from a projective object. Unfolding `TauCeti.IsEssentialEpi`, this says
-that `π` is an epimorphism and that every `i : X ⟶ P` with `i ≫ π` an epimorphism is one. -/
+/-- *Every object of {lean}`ModuleCat R` over a semiprimary ring has a projective cover*: it
+receives an essential epimorphism from a projective object. Unfolding
+{name}`TauCeti.IsEssentialEpi`, this says that $`\pi` is an epimorphism and that every
+$`i : X \longrightarrow P` with $`i \gg \pi` an epimorphism is one. -/
 theorem exists_essentialEpi_projective (R : Type u) [Ring R] [IsSemiprimaryRing R]
     (M : ModuleCat.{u} R) :
     ∃ (P : ModuleCat.{u} R) (π : P ⟶ M), Projective P ∧ IsEssentialEpi π :=
   (hasProjectiveCover_iff M).1 <|
     (hasProjectiveCover_iff_exists_isProjectiveCover M).2 (exists_isProjectiveCover R M)
 
-/-- **Every object of `ModuleCat A` over a ring `A` finite over an Artinian ring has a projective
-cover.** Here `K` is an Artinian ring acting on `A` compatibly with its multiplication, with `A`
-finite as a `K`-module; for instance, `A` may be a finite-dimensional algebra over a field. No
-finiteness is required of the module. Essentiality is spelled out here as its two clauses, so that
-the statement is usable without unfolding `TauCeti.IsEssentialEpi`. -/
+/-- *Every object of {lean}`ModuleCat A` over a ring {lean}`A` finite over an Artinian ring has a
+projective cover.* Here {lean}`K` is an Artinian ring acting on {lean}`A` compatibly with its
+multiplication, with {lean}`A` finite as a {lean}`K`-module; for instance, {lean}`A` may be a
+finite-dimensional algebra over a field. No finiteness is required of the module. Essentiality is
+spelled out here as its two clauses, so that the statement is usable without unfolding
+{name}`TauCeti.IsEssentialEpi`. -/
 theorem exists_projectiveCover (K : Type v) [Ring K] [IsArtinianRing K] {A : Type u} [Ring A]
     [Module K A] [IsScalarTower K A A] [Module.Finite K A] (M : ModuleCat.{u} A) :
     ∃ (P : ModuleCat.{u} A) (π : P ⟶ M), Projective P ∧ Epi π ∧

@@ -9,16 +9,19 @@ public import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
 public import Mathlib.Algebra.MonoidAlgebra.Basic
 public import TauCeti.Algebra.Group.Finsupp
 
+set_option doc.verso true
+
 /-!
 # Additive units of monoid algebras
 
 A monoid algebra is additively its coefficient function, by the additive equivalence
-`MonoidAlgebra.coeffAddEquiv`. It therefore has trivial additive units whenever its coefficient
-semiring does; for commutative coefficient semirings this says that a sum in the monoid algebra
-vanishes only when every summand does. The same holds for additive monoid algebras, and so for
-multivariate polynomials `MvPolynomial σ R = AddMonoidAlgebra R (σ →₀ ℕ)`. When mapping a
-monoid algebra into a semiring with trivial additive units, evaluation at non-zero-divisors
-reflects zero if the coefficient map does.
+{name}`MonoidAlgebra.coeffAddEquiv`. It therefore has trivial additive units whenever its
+coefficient semiring does; for commutative coefficient semirings this says that a sum in the monoid
+algebra vanishes only when every summand does. The same holds for additive monoid algebras, and so
+for multivariate polynomials
+$`\operatorname{MvPolynomial}(\sigma, R) = \operatorname{AddMonoidAlgebra}(R, \sigma \to_0 \mathbb{N})`.
+When mapping a monoid algebra into a semiring with trivial additive units, evaluation at
+non-zero-divisors reflects zero if the coefficient map does.
 -/
 
 public section

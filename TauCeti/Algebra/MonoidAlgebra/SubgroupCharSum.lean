@@ -10,61 +10,70 @@ public import Mathlib.Algebra.MonoidAlgebra.Basic
 public import Mathlib.Algebra.MonoidAlgebra.MapDomain
 public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.RingTheory.Ideal.Span
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Character sums over a subgroup
 
-For a finite subgroup `H` of a group `G` and a multiplicative character `χ : G →* k`, this file
-studies the element `∑_{h ∈ H} χ(h) h` of the group algebra `k[G]`, here
-`TauCeti.subgroupCharSum χ H`.
+For a finite subgroup $`H` of a group $`G` and a multiplicative character $`\chi`, a monoid
+homomorphism from $`G` to $`k`, this file studies the element $`\sum_{h \in H} \chi(h) h` of the
+group algebra $`k[G]`, here {forward}`TauCeti.subgroupCharSum` applied to $`\chi` and $`H`.
 
-Two instances of it occur throughout representation theory, and are what this file exists to
-share: the **norm element** `∑_{h ∈ H} h` of a subgroup, which is `χ = 1`, and the **signed sum**
-`∑_{h ∈ H} sgn(h) h` of a subgroup of a permutation group, which is `χ = sgn`.  The row
-symmetrizer and the column antisymmetrizer of a Young tableau are exactly these two.
+Two instances of it occur throughout representation theory, and are what this file exists to share:
+the *norm element* $`\sum_{h \in H} h` of a subgroup, which is $`\chi = 1`, and the *signed sum*
+$`\sum_{h \in H} \operatorname{sgn}(h) h` of a subgroup of a permutation group, which is
+$`\chi = \operatorname{sgn}`. The row symmetrizer and the column antisymmetrizer of a Young tableau
+are exactly these two.
 
-Everything here follows from `χ` being multiplicative; no assumption that `χ` takes values in
-square roots of `1` is needed, even for the square.  The translation laws say that left or right
-multiplication by `p ∈ H` rescales the sum by `χ(p⁻¹)`, which is proved by reindexing the sum
-along the bijection `h ↦ p * h` or `h ↦ h * p` of `H`; the square is then obtained by summing the
-left translation law over `H`, where the scalars `χ(h) χ(h⁻¹) = χ(1) = 1` collapse and leave the
-order of `H`.  For the trivial character `χ = 1`, the left multiples of the norm element are
-characterized without dividing by `#H`: `x` is of the form `y * ∑_{h ∈ H} h` if and only if right
-multiplication by every `h ∈ H` fixes `x`, because its coefficients are then constant on each left
-coset `gH`.
+Everything here follows from $`\chi` being multiplicative; no assumption that $`\chi` takes values
+in square roots of $`1` is needed, even for the square. The translation laws say that left or right
+multiplication by $`p \in H` rescales the sum by $`\chi(p^{-1})`, which is proved by reindexing the
+sum along the bijection $`h \mapsto p \cdot h` or $`h \mapsto h \cdot p` of $`H`; the square is then
+obtained by summing the left translation law over $`H`, where the scalars
+$`\chi(h) \chi(h^{-1}) = \chi(1) = 1` collapse and leave the order of $`H`. For the trivial
+character $`\chi = 1`, the left multiples of the norm element are characterized without dividing by
+$`\#H`: $`x` is of the form $`y \cdot \sum_{h \in H} h` if and only if right multiplication by every
+$`h \in H` fixes $`x`, because its coefficients are then constant on each left coset $`gH`.
 
-The coefficients `k` form an arbitrary semiring, except in the general right translation law
-(where the scalar `χ(p⁻¹)` has to move past the values of `χ`) and when normalizing the sum to an
-idempotent via `Ring.inverse (Nat.card H : k)`, where `k` is taken to be commutative (and a field
-for the `(Nat.card H : k)⁻¹` specialization).
+The coefficients $`k` form an arbitrary semiring, except in the general right translation law (where
+the scalar $`\chi(p^{-1})` has to move past the values of $`\chi`) and when normalizing the sum to
+an idempotent via {name}`Ring.inverse` of {name}`Nat.card` $`H` cast to $`k`, where $`k` is taken to
+be commutative (and a field for the $`|H|^{-1} \in k` specialization).
 
-The trivial character sum scaled by `Ring.inverse` of the subgroup order is the subgroup average,
-over any commutative semiring `k`. When the subgroup order is a unit of `k`, for instance for a
-`p`-group and `k = ℤ[1/p]`, it is the averaging idempotent `|H|⁻¹ ∑_{h ∈ H} h`, and its left ideal
-consists of the elements with coefficients constant on left cosets.
+The trivial character sum scaled by {name}`Ring.inverse` of the subgroup order is the subgroup
+average, over any commutative semiring $`k`. When the subgroup order is a unit of $`k`, for instance
+for a $`p`-group and $`k = \mathbb{Z}[1/p]`, it is the averaging idempotent
+$`|H|^{-1} \sum_{h \in H} h`, and its left ideal consists of the elements with coefficients constant
+on left cosets.
 
 ## Main definitions and results
 
-* `TauCeti.groupAlgebraSubgroupAverage`: the normalized sum of a finite subgroup;
-* `TauCeti.isIdempotentElem_groupAlgebraSubgroupAverage`: the subgroup average is idempotent;
-* `TauCeti.mem_span_groupAlgebraSubgroupAverage_iff`: the left ideal generated by the average is
-  characterized by its coefficients;
-* `TauCeti.subgroupCharSum`: the character sum `∑_{h ∈ H} χ(h) h` in `k[G]`;
-* `TauCeti.subgroupCharSum_coeff`: its coefficients are `χ` on `H` and zero off `H`;
-* `TauCeti.single_mul_subgroupCharSum` and `TauCeti.subgroupCharSum_mul_single`: the two
-  translation laws, scaling by `χ(p⁻¹)` for `p ∈ H`;
-* `TauCeti.subgroupCharSum_mul_self`: the character sum squares to `Nat.card H` times itself;
-* `TauCeti.isIdempotentElem_ringInverse_natCard_smul_subgroupCharSum`: scaling by
-  `Ring.inverse |H|` over a commutative semiring yields an idempotent element of `k[G]`;
-* `TauCeti.isIdempotentElem_inv_natCard_smul_subgroupCharSum`: dividing by `|H|` over a field yields
-  an idempotent element of `k[G]`;
-* `TauCeti.subgroupCharSum_eq_one` and `TauCeti.subgroupCharSum_eq_sum_of_eq_top`: its values on
-  the two extreme subgroups, `⊥` and `⊤`;
-* `TauCeti.exists_mul_subgroupCharSum_one_eq_iff` and `TauCeti.mem_span_subgroupCharSum_one_iff`:
-  multiples of the norm element `∑_{h ∈ H} h` are the elements fixed by `H`;
-* `TauCeti.mul_single_eq_self_of_mem_zpowers`: for `H = ⟨a⟩` it suffices that `a` fixes `x`;
-* `TauCeti.subgroupCharSum_one_zpowers`: the norm element of a finite `⟨a⟩` is
-  `∑_{i < ord a} aⁱ`.
+* {forward}`TauCeti.groupAlgebraSubgroupAverage`: the normalized sum of a finite subgroup;
+* {forward}`TauCeti.isIdempotentElem_groupAlgebraSubgroupAverage`: the subgroup average is
+  idempotent;
+* {forward}`TauCeti.mem_span_groupAlgebraSubgroupAverage_iff`: the left ideal generated by the
+  average is characterized by its coefficients;
+* {forward}`TauCeti.subgroupCharSum`: the character sum $`\sum_{h \in H} \chi(h) h` in $`k[G]`;
+* {forward}`TauCeti.subgroupCharSum_coeff`: its coefficients are $`\chi` on $`H` and zero off $`H`;
+* {forward}`TauCeti.single_mul_subgroupCharSum` and {forward}`TauCeti.subgroupCharSum_mul_single`:
+  the two translation laws, scaling by $`\chi(p^{-1})` for $`p \in H`;
+* {forward}`TauCeti.subgroupCharSum_mul_self`: the character sum squares to
+  {forward_lean}`Nat.card H` times itself;
+* {forward}`TauCeti.isIdempotentElem_ringInverse_natCard_smul_subgroupCharSum`: scaling by
+  {name}`Ring.inverse` $`|H|` over a commutative semiring yields an idempotent element of $`k[G]`;
+* {forward}`TauCeti.isIdempotentElem_inv_natCard_smul_subgroupCharSum`: dividing by $`|H|` over a
+  field yields an idempotent element of $`k[G]`;
+* {forward}`TauCeti.subgroupCharSum_eq_one` and {forward}`TauCeti.subgroupCharSum_eq_sum_of_eq_top`:
+  its values on the two extreme subgroups, $`\bot` and $`\top`;
+* {forward}`TauCeti.exists_mul_subgroupCharSum_one_eq_iff` and
+  {forward}`TauCeti.mem_span_subgroupCharSum_one_iff`: multiples of the norm element
+  $`\sum_{h \in H} h` are the elements fixed by $`H`;
+* {forward}`TauCeti.mul_single_eq_self_of_mem_zpowers`: for $`H = \langle a\rangle` it suffices that
+  $`a` fixes $`x`;
+* {forward}`TauCeti.subgroupCharSum_one_zpowers`: the norm element of a finite $`\langle a\rangle`
+  is $`\sum_{i < \operatorname{ord} a} a^i`.
 -/
 
 public section
@@ -75,17 +84,18 @@ section Semiring
 
 variable {k G : Type*} [Semiring k] [Group G] (χ : G →* k) (H : Subgroup G) [Fintype H]
 
-/-- The **character sum** `∑_{h ∈ H} χ(h) h` of a multiplicative character `χ` over a finite
-subgroup `H`, as an element of the group algebra `k[G]`. -/
+/-- The *character sum* $`\sum_{h \in H} \chi(h) h` of a multiplicative character {lean}`χ` over a
+finite subgroup {lean}`H`, as an element of the group algebra $`k[G]`. -/
 noncomputable def subgroupCharSum : MonoidAlgebra k G :=
   ∑ h : H, χ (h : G) • MonoidAlgebra.of k G (h : G)
 
-/-- The character sum is the `χ`-weighted sum of the basis elements indexed by `H`. -/
+/-- The character sum is the {lean}`χ`-weighted sum of the basis elements indexed by {lean}`H`. -/
 theorem subgroupCharSum_def :
     subgroupCharSum χ H = ∑ h : H, χ (h : G) • MonoidAlgebra.of k G (h : G) :=
   (rfl)
 
-/-- The coefficient of a group element in the character sum is `χ` on `H` and zero off `H`. -/
+/-- The coefficient of a group element in the character sum is {lean}`χ` on {lean}`H` and zero off
+{lean}`H`. -/
 @[simp]
 theorem subgroupCharSum_coeff [DecidablePred (· ∈ H)] (g : G) :
     (subgroupCharSum χ H).coeff g = if g ∈ H then χ g else 0 := by
@@ -105,7 +115,8 @@ theorem mapRingHom_subgroupCharSum {k' : Type*} [Semiring k'] (f : k →+* k') :
   ext g
   simp [apply_ite f]
 
-/-- Left multiplication by a member of `H` scales the character sum by `χ` of its inverse. -/
+/-- Left multiplication by a member of {lean}`H` scales the character sum by {lean}`χ` of its
+inverse. -/
 @[simp]
 theorem single_mul_subgroupCharSum (p : H) :
     MonoidAlgebra.single (p : G) 1 * subgroupCharSum χ H =
@@ -114,7 +125,7 @@ theorem single_mul_subgroupCharSum (p : H) :
   refine Fintype.sum_equiv (Equiv.mulLeft p) _ _ fun h => ?_
   simp [MonoidAlgebra.smul_single, ← mul_assoc, ← map_mul]
 
-/-- The character sum squares to the order of `H` times itself. -/
+/-- The character sum squares to the order of {lean}`H` times itself. -/
 @[simp]
 theorem subgroupCharSum_mul_self :
     subgroupCharSum χ H * subgroupCharSum χ H = Nat.card H • subgroupCharSum χ H := by
@@ -123,20 +134,21 @@ theorem subgroupCharSum_mul_self :
     smul_smul, ← map_mul, mul_inv_cancel, map_one, one_smul, Finset.sum_const, Finset.card_univ,
     Nat.card_eq_fintype_card]
 
-/-- Over the trivial subgroup the character sum has the single term `χ 1 • 1`, so it is `1`. -/
+/-- Over the trivial subgroup the character sum has the single term $`\chi 1 \cdot 1`, so it is
+$`1`. -/
 theorem subgroupCharSum_eq_one (h : H = ⊥) : subgroupCharSum χ H = 1 := by
   subst h
   simp [subgroupCharSum_def, MonoidAlgebra.one_def,
     Subsingleton.elim (default : (⊥ : Subgroup G)) 1]
 
-/-- The character sum over the whole group is the `χ`-weighted sum over the group. -/
+/-- The character sum over the whole group is the {lean}`χ`-weighted sum over the group. -/
 theorem subgroupCharSum_eq_sum_of_eq_top [Fintype G] (h : H = ⊤) :
     subgroupCharSum χ H = ∑ g : G, χ g • MonoidAlgebra.of k G g := by
   subst h
   exact Fintype.sum_equiv Subgroup.topEquiv.toEquiv _ _ fun _ => rfl
 
-/-- Right multiplication by a member of `H` fixes the norm element `∑_{h ∈ H} h`, even when the
-coefficient semiring is noncommutative. -/
+/-- Right multiplication by a member of {lean}`H` fixes the norm element $`\sum_{h \in H} h`, even
+when the coefficient semiring is noncommutative. -/
 @[simp]
 theorem subgroupCharSum_one_mul_single (p : H) :
     subgroupCharSum (1 : G →* k) H * MonoidAlgebra.single (p : G) 1 =
@@ -145,8 +157,8 @@ theorem subgroupCharSum_one_mul_single (p : H) :
   refine Fintype.sum_equiv (Equiv.mulRight p) _ _ fun h => ?_
   simp [MonoidAlgebra.of_apply]
 
-/-- An element `x` of `k[G]` is a left multiple `y * ∑_{h ∈ H} h` of the subgroup norm element if
-and only if right multiplication by every element of `H` fixes `x`. -/
+/-- An element {lean}`x` of $`k[G]` is a left multiple $`y \cdot \sum_{h \in H} h` of the subgroup
+norm element if and only if right multiplication by every element of {lean}`H` fixes {lean}`x`. -/
 theorem exists_mul_subgroupCharSum_one_eq_iff (x : MonoidAlgebra k G) :
     (∃ y, y * subgroupCharSum (1 : G →* k) H = x) ↔
       ∀ h : H, x * MonoidAlgebra.single (h : G) 1 = x := by
@@ -179,15 +191,16 @@ theorem exists_mul_subgroupCharSum_one_eq_iff (x : MonoidAlgebra k G) :
       Finsupp.notMem_support_iff.mp fun hg ↦ hgS (Finset.mem_image_of_mem QuotientGroup.mk hg)
     simp +contextual [Finset.sum_mul, MonoidAlgebra.coeff_sum, hterm, hzero]
 
-/-- An element `x` of `k[G]` lies in the left principal ideal generated by the subgroup norm
-`∑_{h ∈ H} h` if and only if right multiplication by every element of `H` fixes `x`. -/
+/-- An element {lean}`x` of $`k[G]` lies in the left principal ideal generated by the subgroup norm
+$`\sum_{h \in H} h` if and only if right multiplication by every element of {lean}`H` fixes
+{lean}`x`. -/
 theorem mem_span_subgroupCharSum_one_iff (x : MonoidAlgebra k G) :
     x ∈ Ideal.span {subgroupCharSum (1 : G →* k) H} ↔
       ∀ h : H, x * MonoidAlgebra.single (h : G) 1 = x :=
   (Ideal.mem_span_singleton').trans (exists_mul_subgroupCharSum_one_eq_iff H x)
 
-/-- An element of `k[G]` fixed by right multiplication by `a` is fixed by every element of
-`⟨a⟩`. -/
+/-- An element of $`k[G]` fixed by right multiplication by {lean}`a` is fixed by every element of
+$`\langle a\rangle`. -/
 theorem mul_single_eq_self_of_mem_zpowers {a : G} {x : MonoidAlgebra k G}
     (hx : x * MonoidAlgebra.single a 1 = x) {g : G} (hg : g ∈ Subgroup.zpowers a) :
     x * MonoidAlgebra.single g 1 = x := by
@@ -203,7 +216,8 @@ theorem mul_single_eq_self_of_mem_zpowers {a : G} {x : MonoidAlgebra k G}
   | pred n ih =>
     rw [zpow_sub_one, ← mul_one 1, ← MonoidAlgebra.single_mul_single, ← mul_assoc, ih, hinv]
 
-/-- The norm element `∑_{h ∈ ⟨a⟩} h` of a finite cyclic subgroup is `∑_{i < ord a} aⁱ`. -/
+/-- The norm element $`\sum_{h \in \langle a\rangle} h` of a finite cyclic subgroup is
+$`\sum_{i < \operatorname{ord} a} a^i`. -/
 theorem subgroupCharSum_one_zpowers (a : G) [Fintype (Subgroup.zpowers a)] :
     subgroupCharSum (1 : G →* k) (Subgroup.zpowers a) =
       ∑ i ∈ Finset.range (orderOf a), MonoidAlgebra.single (a ^ i) 1 := by
@@ -219,7 +233,8 @@ section CommSemiring
 
 variable {k G : Type*} [CommSemiring k] [Group G] (χ : G →* k) (H : Subgroup G) [Fintype H]
 
-/-- Right multiplication by a member of `H` scales the character sum by `χ` of its inverse. -/
+/-- Right multiplication by a member of {lean}`H` scales the character sum by {lean}`χ` of its
+inverse. -/
 @[simp]
 theorem subgroupCharSum_mul_single (p : H) :
     subgroupCharSum χ H * MonoidAlgebra.single (p : G) 1 =
@@ -228,8 +243,9 @@ theorem subgroupCharSum_mul_single (p : H) :
   refine Fintype.sum_equiv (Equiv.mulRight p) _ _ fun h => ?_
   simp [MonoidAlgebra.smul_single, mul_comm (χ (p : G)⁻¹), mul_assoc, ← map_mul]
 
-/-- Scaling `subgroupCharSum χ H` by `Ring.inverse (Nat.card H : k)` yields an idempotent element
-of `k[G]` (when `Nat.card H` is not a unit in `k`, the scalar is `0`, which is also idempotent). -/
+/-- Scaling {lean}`subgroupCharSum χ H` by {lean}`Ring.inverse (Nat.card H : k)` yields an
+idempotent element of $`k[G]` (when {lean}`Nat.card H` is not a unit in {lean}`k`, the scalar is
+$`0`, which is also idempotent). -/
 theorem isIdempotentElem_ringInverse_natCard_smul_subgroupCharSum :
     IsIdempotentElem (Ring.inverse (Nat.card H : k) • subgroupCharSum χ H) := by
   by_cases hH : IsUnit (Nat.card H : k)
@@ -244,8 +260,8 @@ section Field
 
 variable {k G : Type*} [Field k] [Group G] (χ : G →* k) (H : Subgroup G) [Fintype H]
 
-/-- Dividing `subgroupCharSum χ H` by `|H|` yields an idempotent element of `k[G]` (when
-`|H| = 0` in `k`, the scalar is `0⁻¹ = 0`, which is also idempotent). -/
+/-- Dividing {lean}`subgroupCharSum χ H` by $`|H|` yields an idempotent element of $`k[G]` (when
+$`|H| = 0` in {lean}`k`, the scalar is $`0^{-1} = 0`, which is also idempotent). -/
 theorem isIdempotentElem_inv_natCard_smul_subgroupCharSum :
     IsIdempotentElem ((Nat.card H : k)⁻¹ • subgroupCharSum χ H) := by
   simpa only [Ring.inverse_eq_inv'] using
@@ -261,13 +277,14 @@ variable {G : Type*} [Group G]
 
 variable (k : Type*) [CommSemiring k]
 
-/-- The normalized sum of a finite subgroup: the character sum of the trivial character,
-scaled by `Ring.inverse` of the subgroup order. When the order of `P` is a unit of `k` this is
-the average `|P|⁻¹ ∑_{p ∈ P} p`; otherwise it is `0`. -/
+/-- The normalized sum of a finite subgroup: the character sum of the trivial character, scaled by
+{name}`Ring.inverse` of the subgroup order. When the order of {lean}`P` is a unit of {lean}`k` this
+is the average $`|P|^{-1} \sum_{p \in P} p`; otherwise it is $`0`. -/
 noncomputable def groupAlgebraSubgroupAverage (P : Subgroup G) [Fintype P] : k[G] :=
   Ring.inverse (Nat.card P : k) • subgroupCharSum (1 : G →* k) P
 
-/-- The subgroup average is the subgroup norm scaled by `Ring.inverse` of the subgroup order. -/
+/-- The subgroup average is the subgroup norm scaled by {name}`Ring.inverse` of the subgroup order.
+-/
 theorem groupAlgebraSubgroupAverage_eq_ringInverse_natCard_smul_subgroupCharSum
     (P : Subgroup G) [Fintype P] :
     groupAlgebraSubgroupAverage k P =
@@ -283,7 +300,7 @@ theorem natCard_smul_groupAlgebraSubgroupAverage {P : Subgroup G} [Fintype P]
   rw [groupAlgebraSubgroupAverage_eq_ringInverse_natCard_smul_subgroupCharSum,
     ← Nat.cast_smul_eq_nsmul k, smul_smul, Ring.mul_inverse_cancel _ hP, one_smul]
 
-/-- The subgroup average has coefficient `Ring.inverse` of the subgroup order on the subgroup
+/-- The subgroup average has coefficient {name}`Ring.inverse` of the subgroup order on the subgroup
 and zero elsewhere. -/
 @[simp]
 theorem groupAlgebraSubgroupAverage_coeff (P : Subgroup G) [Fintype P]
@@ -312,7 +329,7 @@ theorem groupAlgebraSubgroupAverage_mul_single (P : Subgroup G) [Fintype P] (x :
     subgroupCharSum_one_mul_single]
 
 /-- The normalized sum of a finite subgroup is idempotent. When its cardinality is not a unit of
-the coefficient semiring the average is `0`, since `Ring.inverse` vanishes on non-units. -/
+the coefficient semiring the average is $`0`, since {name}`Ring.inverse` vanishes on non-units. -/
 theorem isIdempotentElem_groupAlgebraSubgroupAverage (P : Subgroup G) [Fintype P] :
     IsIdempotentElem (groupAlgebraSubgroupAverage k P) := by
   rw [groupAlgebraSubgroupAverage_eq_ringInverse_natCard_smul_subgroupCharSum]

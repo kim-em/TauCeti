@@ -13,23 +13,29 @@ public import Mathlib.SetTheory.Cardinal.Order
 public import Mathlib.Algebra.MvPolynomial.Degrees
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.Combinatorics.Nullstellensatz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial nonvanishing and polynomial maps with vector coefficients
 
-Over an infinite integral domain `R`, a nonzero multivariate polynomial takes a nonzero value at
-some assignment of the variables (`MvPolynomial.exists_eval_ne_zero`), the contrapositive of
-Mathlib's `MvPolynomial.funext`. Over any integral domain with more elements than the total degree
-of the polynomial, in finitely many variables, the same holds
-(`MvPolynomial.exists_eval_ne_zero_of_totalDegree_lt_card`). In characteristic zero, a nonzero
-polynomial whose degree in each variable `i` is at most `B i` takes a nonzero value at a natural
-point of the box `∏ᵢ {0, …, B i}` (`MvPolynomial.exists_natCast_eval_ne_zero_of_degreeOf_le`).
+Over an infinite integral domain $`R`, a nonzero multivariate polynomial takes a nonzero value at
+some assignment of the variables ({forward}`MvPolynomial.exists_eval_ne_zero`), the contrapositive
+of Mathlib's {name}`MvPolynomial.funext`. Over any integral domain with more elements than the total
+degree of the polynomial, in finitely many variables, the same holds
+({forward}`MvPolynomial.exists_eval_ne_zero_of_totalDegree_lt_card`). In characteristic zero, a
+nonzero polynomial whose degree in each variable $`i` is at most $`B(i)` takes a nonzero value at a
+natural point of the box $`\prod_i \{0, \ldots, B(i)\}`
+({forward}`MvPolynomial.exists_natCast_eval_ne_zero_of_degreeOf_le`).
 
-A polynomial map `z ↦ ∑ α ∈ s, (∏ i, z i ^ α i) • c α` from `ι → K` to a `K`-vector space `V`,
-over an infinite field `K`, determines its coefficients: if it vanishes everywhere, every
-`c α` with `α ∈ s` is zero. This is Mathlib's `MvPolynomial.funext` with coefficients in a vector
-space rather than in `K`, deduced from it by composing with the linear functionals on `V`. It is
-the algebraic half of the identity theorem for power series in several variables.
+A polynomial map
+$`z \mapsto \sum_{\alpha \in s} \left(\prod_i z(i)^{\alpha(i)}\right) \bullet c(\alpha)` from
+$`\iota \to K` to a $`K`-vector space $`V`, over an infinite field $`K`, determines its
+coefficients: if it vanishes everywhere, every $`c \alpha` with $`\alpha \in s` is zero. This is
+Mathlib's {name}`MvPolynomial.funext` with coefficients in a vector space rather than in $`K`,
+deduced from it by composing with the linear functionals on $`V`. It is the algebraic half of the
+identity theorem for power series in several variables.
 -/
 
 public section
@@ -43,9 +49,9 @@ theorem exists_eval_ne_zero {σ R : Type*} [CommRing R] [IsDomain R] [Infinite R
   contrapose! hp
   exact funext fun x ↦ by simp [hp x]
 
-/-- Over an integral domain with more elements than the total degree of a nonzero polynomial `P`
-in finitely many variables, `P` takes a nonzero value: a monomial of top degree, by the
-combinatorial Nullstellensatz. -/
+/-- Over an integral domain with more elements than the total degree of a nonzero polynomial
+{lean}`P` in finitely many variables, {lean}`P` takes a nonzero value: a monomial of top degree, by
+the combinatorial Nullstellensatz. -/
 theorem exists_eval_ne_zero_of_totalDegree_lt_card {k σ : Type*} [Finite σ] [CommRing k]
     [IsDomain k] {P : MvPolynomial σ k} (hP : P ≠ 0)
     (hdeg : (P.totalDegree : Cardinal) < Cardinal.mk k) : ∃ a : σ → k, eval a P ≠ 0 := by
@@ -66,9 +72,9 @@ theorem exists_eval_ne_zero_of_totalDegree_lt_card {k σ : Type*} [Finite σ] [C
   exact ⟨a, ha⟩
 
 /-- Over an integral domain of characteristic zero, a nonzero polynomial in finitely many variables
-whose degree in each variable `i` is at most `B i` takes a nonzero value at some natural point
-`x` with `x i ≤ B i` for every `i`, by the combinatorial Nullstellensatz on the box
-`∏ᵢ {0, …, B i}`. -/
+whose degree in each variable $`i` is at most $`B(i)` takes a nonzero value at some natural point
+$`x` with $`x i \le B i` for every $`i`, by the combinatorial Nullstellensatz on the box
+$`\prod_i \{0, \ldots, B(i)\}`. -/
 theorem exists_natCast_eval_ne_zero_of_degreeOf_le {R σ : Type*} [CommRing R] [IsDomain R]
     [CharZero R] [Finite σ] {p : MvPolynomial σ R} (hp : p ≠ 0) {B : σ → ℕ}
     (hB : ∀ i, p.degreeOf i ≤ B i) :
@@ -91,9 +97,10 @@ open Finset
 
 variable {K ι V : Type*} [Field K] [Infinite K] [Fintype ι] [AddCommGroup V] [Module K V]
 
-/-- Over an infinite field, a polynomial map `z ↦ ∑ α ∈ s, (∏ i, z i ^ α i) • c α` with
-coefficients in a vector space vanishes identically only if all its coefficients `c α`,
-`α ∈ s`, vanish. -/
+/-- Over an infinite field, a polynomial map
+$`z \mapsto \sum_{\alpha \in s} \left(\prod_i z(i)^{\alpha(i)}\right) \bullet c(\alpha)` with
+coefficients in a vector space vanishes identically only if all its coefficients {lean}`c α`,
+$`\alpha \in s`, vanish. -/
 theorem eq_zero_of_forall_sum_prod_pow_smul_eq_zero {s : Finset (ι → ℕ)} {c : (ι → ℕ) → V}
     (h : ∀ z : ι → K, ∑ α ∈ s, (∏ i, z i ^ α i) • c α = 0) {α : ι → ℕ} (hα : α ∈ s) :
     c α = 0 := by

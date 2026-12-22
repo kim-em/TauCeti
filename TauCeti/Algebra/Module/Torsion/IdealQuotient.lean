@@ -8,21 +8,25 @@ module
 public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.GroupTheory.Index
 import TauCeti.RingTheory.Ideal.Norm.AbsNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Torsion of `A ⧸ N` by an ideal and ideal quotients
+# Torsion of $`A / N` by an ideal and ideal quotients
 
-Let `A` be an algebra over a commutative ring `R`, `N` an `R`-submodule of `A` and `I` an ideal of
-`R`. The class of `x ∈ A` in `A ⧸ N` is killed by `I` exactly when `x a ∈ N` for every `a ∈ I`,
-that is when `x` lies in the ideal quotient `N / I` (with `I` carried into `A` by `algebraMap`).
-So the `I`-torsion of `A ⧸ N` is the image of `N / I`, and its size is the index of `N` in
-`N / I`.
+Let $`A` be an algebra over a commutative ring $`R`, $`N` an $`R`-submodule of $`A` and $`I` an
+ideal of $`R`. The class of $`x \in A` in $`A / N` is killed by $`I` exactly when $`x a \in N` for
+every $`a \in I`, that is when $`x` lies in the ideal quotient $`N / I` (with $`I` carried into $`A`
+by {name}`algebraMap`). So the $`I`-torsion of $`A / N` is the image of $`N / I`, and its size is
+the index of $`N` in $`N / I`.
 
 ## Main results
 
-* `Submodule.comap_mkQ_torsionBySet`: the classes in `A ⧸ N` killed by `I` are those of `N / I`.
-* `Submodule.natCard_torsionBySet_quotient`: the `I`-torsion of `A ⧸ N` has `[N / I : N]`
-  elements.
+* {forward}`Submodule.comap_mkQ_torsionBySet`: the classes in $`A / N` killed by $`I` are those of
+  $`N / I`.
+* {forward}`Submodule.natCard_torsionBySet_quotient`: the $`I`-torsion of $`A / N` has
+  $`[N / I : N]` elements.
 -/
 
 public section
@@ -31,9 +35,10 @@ namespace Submodule
 
 variable {R A : Type*} [CommRing R] [CommRing A] [Algebra R A]
 
-/-- **The `I`-torsion of `A ⧸ N`.** For an `R`-algebra `A`, a submodule `N` of `A` and an ideal
-`I` of `R`, the class of `x` in `A ⧸ N` is killed by `I` exactly when `x` lies in the ideal
-quotient `N / I`, with `I` carried into `A` by `algebraMap`. -/
+/-- *The {lean}`I`-torsion of $`A / N`.* For an {lean}`R`-algebra {lean}`A`, a submodule {lean}`N`
+of {lean}`A` and an ideal {lean}`I` of {lean}`R`, the class of $`x` in $`A / N` is killed by
+{lean}`I` exactly when $`x` lies in the ideal quotient $`N / I`, with {lean}`I` carried into
+{lean}`A` by {name}`algebraMap`. -/
 theorem comap_mkQ_torsionBySet (N : Submodule R A) (I : Ideal R) :
     (torsionBySet R (A ⧸ N) I).comap N.mkQ = N / Submodule.map (Algebra.linearMap R A) I := by
   ext x
@@ -47,8 +52,9 @@ theorem comap_mkQ_torsionBySet (N : Submodule R A) (I : Ideal R) :
     rw [← Quotient.mk_smul, Quotient.mk_eq_zero, Algebra.smul_def, mul_comm]
     exact h _ ⟨a, ha, rfl⟩
 
-/-- **The size of the `I`-torsion of `A ⧸ N`**: for an `R`-algebra `A`, a submodule `N` of `A`
-and an ideal `I` of `R`, it is the index of `N` in the ideal quotient `N / I`. -/
+/-- *The size of the {lean}`I`-torsion of $`A / N`*: for an {lean}`R`-algebra {lean}`A`, a submodule
+{lean}`N` of {lean}`A` and an ideal {lean}`I` of {lean}`R`, it is the index of {lean}`N` in the
+ideal quotient $`N / I`. -/
 theorem natCard_torsionBySet_quotient (N : Submodule R A) (I : Ideal R) :
     Nat.card (torsionBySet R (A ⧸ N) I) =
       N.toAddSubgroup.relIndex (N / Submodule.map (Algebra.linearMap R A) I).toAddSubgroup := by

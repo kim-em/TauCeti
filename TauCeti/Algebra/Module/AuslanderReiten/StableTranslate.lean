@@ -30,8 +30,9 @@ maps through injectives:
 
 Defining $`\tau` as the composite of these functors makes it a functor without choices beyond the
 presentations defining $`\operatorname{Tr}`; changing them gives an isomorphic functor. On objects
-it is the class of the presentation-level translate $`\operatorname{AuslanderReitenTranslate}(R, E, p_1)`, which
-is by definition the Matlis dual $`\operatorname{MatlisDual}(R, E, \operatorname{Tr}(p_1))`.
+it is the class of the presentation-level translate
+$`\operatorname{AuslanderReitenTranslate}(R, E, p_1)`, which is by definition the Matlis dual
+$`\operatorname{MatlisDual}(R, E, \operatorname{Tr}(p_1))`.
 
 ## Main definitions
 
@@ -136,8 +137,8 @@ theorem stableTranslateFunctorIso_def (P Q : ∀ M : FinitelyPresentedStableModu
   erw [eqToHom_refl, eqToHom_refl, Category.id_comp, Category.comp_id]
 
 variable (R E) in
-/-- On objects, the translate is the class of $`D \operatorname{Tr}(M)`, the Matlis dual of the transpose of the
-chosen presentation of {lean}`M`. -/
+/-- On objects, the translate is the class of $`D \operatorname{Tr}(M)`, the Matlis dual of the
+transpose of the chosen presentation of {lean}`M`. -/
 def stableTranslateFunctorObjIso (P : ∀ M : FinitelyPresentedStableModule.{u, max u v} A,
     FiniteProjectivePresentation M.obj.as) (M : FinitelyPresentedStableModule.{u, max u v} A) :
     (stableTranslateFunctor R E P).obj M ≅

@@ -8,18 +8,22 @@ module
 public import Mathlib.Algebra.Group.EvenFunction
 public import Mathlib.Algebra.Module.Equiv.Basic
 public import TauCeti.RingTheory.Idempotents.SquareRootOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The even-function parity projector
 
-`TauCeti.evenPart` uses `TauCeti.halfOneAdd` to average a function with its pullback by
-negation. The fixed functions are exactly the even functions (`TauCeti.evenPart_eq_self_iff`),
-and the functions sent to zero are exactly the odd functions (`TauCeti.evenPart_eq_zero_iff`).
-When negation is involutive, the average is idempotent and its outputs are even functions
-(`TauCeti.isIdempotentElem_evenPart`, `TauCeti.even_evenPart`).
+{forward}`TauCeti.evenPart` uses {name}`TauCeti.halfOneAdd` to average a function with its pullback
+by negation. The fixed functions are exactly the even functions
+({forward}`TauCeti.evenPart_eq_self_iff`), and the functions sent to zero are exactly the odd
+functions ({forward}`TauCeti.evenPart_eq_zero_iff`). When negation is involutive, the average is
+idempotent and its outputs are even functions ({forward}`TauCeti.isIdempotentElem_evenPart`,
+{forward}`TauCeti.even_evenPart`).
 
 The construction is motivated by the even–odd splitting of the finite Weil representation;
-see Neuhauser, *An explicit construction of the metaplectic representation over a finite field*,
+see Neuhauser, _An explicit construction of the metaplectic representation over a finite field_,
 Theorem 4.2. No compatibility with a Weil action is proved here.
 -/
 
@@ -27,7 +31,7 @@ public section
 
 namespace TauCeti
 
-/-- The `K`-linear average of an `M`-valued function and its pullback by negation. -/
+/-- The {lean}`K`-linear average of an {lean}`M`-valued function and its pullback by negation. -/
 noncomputable def evenPart (K X M : Type*) [CommRing K] [Invertible (2 : K)]
     [AddCommGroup M] [Module K M] [Neg X] : Module.End K (X → M) :=
   halfOneAdd K (LinearMap.funLeft K M (fun x : X ↦ -x))
@@ -38,7 +42,7 @@ theorem evenPart_def (K X M : Type*) [CommRing K] [Invertible (2 : K)]
     evenPart K X M = halfOneAdd K (LinearMap.funLeft K M (fun x : X ↦ -x)) := by
   rfl
 
-/-- The even part at `x` is the mean of the values at `x` and `-x`. -/
+/-- The even part at {lean}`x` is the mean of the values at {lean}`x` and $`-x`. -/
 @[simp]
 theorem evenPart_apply {K X M : Type*} [CommRing K] [Invertible (2 : K)]
     [AddCommGroup M] [Module K M] [Neg X] (f : X → M) (x : X) :
@@ -47,7 +51,7 @@ theorem evenPart_apply {K X M : Type*} [CommRing K] [Invertible (2 : K)]
   simp only [LinearMap.smul_apply, Pi.smul_apply, LinearMap.add_apply, Pi.add_apply,
     one_apply_eq_self, LinearMap.funLeft_apply]
 
-/-- A function is fixed by `evenPart` exactly when it is even. -/
+/-- A function is fixed by {name}`evenPart` exactly when it is even. -/
 @[simp]
 theorem evenPart_eq_self_iff {K X M : Type*} [CommRing K] [Invertible (2 : K)]
     [AddCommGroup M] [Module K M] [Neg X] {f : X → M} :
@@ -58,7 +62,7 @@ theorem evenPart_eq_self_iff {K X M : Type*} [CommRing K] [Invertible (2 : K)]
       (halfOneAdd_smul_eq_self_iff K (ω := LinearMap.funLeft K M (fun x : X ↦ -x)) (m := f))
   simp only [hfixed, funext_iff, LinearMap.funLeft_apply, Function.Even]
 
-/-- A function is sent to zero by `evenPart` exactly when it is odd. -/
+/-- A function is sent to zero by {name}`evenPart` exactly when it is odd. -/
 @[simp]
 theorem evenPart_eq_zero_iff {K X M : Type*} [CommRing K] [Invertible (2 : K)]
     [AddCommGroup M] [Module K M] [Neg X] {f : X → M} :
@@ -69,7 +73,7 @@ theorem evenPart_eq_zero_iff {K X M : Type*} [CommRing K] [Invertible (2 : K)]
       (halfOneAdd_smul_eq_zero_iff K (ω := LinearMap.funLeft K M (fun x : X ↦ -x)) (m := f))
   simp only [hzero, funext_iff, LinearMap.funLeft_apply, Pi.neg_apply, Function.Odd]
 
-/-- The endomorphism `evenPart` is idempotent when negation is involutive. -/
+/-- The endomorphism {name}`evenPart` is idempotent when negation is involutive. -/
 theorem isIdempotentElem_evenPart {K X M : Type*} [CommRing K] [Invertible (2 : K)]
     [AddCommGroup M] [Module K M] [InvolutiveNeg X] :
     IsIdempotentElem (evenPart K X M) := by
@@ -80,14 +84,14 @@ theorem isIdempotentElem_evenPart {K X M : Type*} [CommRing K] [Invertible (2 : 
   rw [evenPart_def]
   exact isIdempotentElem_halfOneAdd K hsq
 
-/-- Applying `evenPart` twice is the same as applying it once when negation is involutive. -/
+/-- Applying {name}`evenPart` twice is the same as applying it once when negation is involutive. -/
 @[simp]
 theorem evenPart_evenPart {K X M : Type*} [CommRing K] [Invertible (2 : K)]
     [AddCommGroup M] [Module K M] [InvolutiveNeg X] (f : X → M) :
     evenPart K X M (evenPart K X M f) = evenPart K X M f :=
   LinearMap.congr_fun (isIdempotentElem_evenPart (K := K) (X := X) (M := M)).eq f
 
-/-- The image of any function under `evenPart` is even when negation is involutive. -/
+/-- The image of any function under {name}`evenPart` is even when negation is involutive. -/
 theorem even_evenPart {K X M : Type*} [CommRing K] [Invertible (2 : K)]
     [AddCommGroup M] [Module K M] [InvolutiveNeg X] (f : X → M) : (evenPart K X M f).Even :=
   evenPart_eq_self_iff.mp (evenPart_evenPart f)

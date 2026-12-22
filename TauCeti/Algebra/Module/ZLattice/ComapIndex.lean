@@ -13,59 +13,74 @@ import TauCeti.Algebra.Module.Lattice
 import TauCeti.LinearAlgebra.Complex.Determinant
 import TauCeti.LinearAlgebra.FreeModule.Int
 import Mathlib.LinearAlgebra.Countable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of a lattice in its preimage under a linear map
 
-Let `L` be a full lattice in a finite-dimensional real normed space `E` and `f` a linear
-endomorphism of `E` with `f L ⊆ L`. Then `L` lies in its preimage `f⁻¹ L = ZLattice.comap ℝ L f`,
-and the index of `L` in `f⁻¹ L`, in the sense of `Nat.card`, is `|det f|`
-(`ZLattice.natCard_quotient_comap_eq_abs_det`). When `det f ≠ 0`, `f` is bijective, as `E` is
-finite-dimensional, so it maps `f⁻¹ L` onto `L` and `L` onto `f L`; the relative index of `L` in
-`f⁻¹ L` is then that of `f L` in `L`, the absolute value of the determinant of the integer matrix of
-`f` on a `ℤ`-basis of `L` (`LinearMap.index_range_eq_natAbs_det_toMatrix`), which is `det f`
-(`ZLattice.det_eq_intCast_det_restrict`). More generally, over any normed field `K` and with no
-finite-dimensionality assumption on `E`, if `f` is injective and `f L ⊆ L` for a finitely generated
-subgroup `L`, then `f⁻¹ L / L` is finite (`ZLattice.finite_quotient_comap_of_injective`): `f` embeds
-`f⁻¹ L / L` into `L / f L`. In finite dimension this gives the product equivalence
-`L × (f⁻¹ L / L) ≃ L` (`ZLattice.comapProdEquiv`). When `det f = 0`, the quotient
-`f⁻¹ L / (f⁻¹ L ∩ L)` is infinite
-(`ZLattice.infinite_quotient_comap_of_det_eq_zero`, for any countable subgroup `L` and without
-assuming `f L ⊆ L`): the preimage contains the uncountable kernel of `f` while `L` is countable.
-When `f L ⊆ L`, this quotient is `f⁻¹ L / L` and its `Nat.card` is `0`, which is `|det f|`.
-Hence an injective `f` with `f L ⊆ L` reflects torsion points modulo `L`: if `f x` is one, so is
-`x` (`ZLattice.mem_torsionPoints_of_map_mem`), as `#(f⁻¹ L / L)` kills `f⁻¹ L` modulo `L`.
+Let $`L` be a full lattice in a finite-dimensional real normed space $`E` and $`f` a linear
+endomorphism of $`E` with $`f L \subseteq L`. Then $`L` lies in its preimage
+$`f^{-1} L` ({name}`ZLattice.comap` over $`\mathbb{R}`), and the index of $`L` in $`f^{-1} L`, in
+the sense of {name}`Nat.card`, is $`|\det f|`
+({forward}`ZLattice.natCard_quotient_comap_eq_abs_det`). When $`\det f \ne 0`, $`f` is bijective,
+as $`E` is finite-dimensional, so it maps $`f^{-1} L` onto $`L` and $`L` onto $`f L`; the
+relative index of $`L` in $`f^{-1} L` is then that of $`f L` in $`L`, the absolute value of the
+determinant of the integer matrix of $`f` on a $`\mathbb{Z}`-basis of $`L`
+({name}`LinearMap.index_range_eq_natAbs_det_toMatrix`), which is $`\det f`
+({name}`ZLattice.det_eq_intCast_det_restrict`). More generally, over any normed field $`K` and with
+no finite-dimensionality assumption on $`E`, if $`f` is injective and $`f L \subseteq L` for a
+finitely generated subgroup $`L`, then $`f^{-1} L / L` is finite
+({forward}`ZLattice.finite_quotient_comap_of_injective`): $`f` embeds $`f^{-1} L / L` into
+$`L / f L`. In finite dimension this gives the product equivalence
+$`L \times (f^{-1} L / L) \simeq L` ({forward}`ZLattice.comapProdEquiv`). When $`\det f = 0`, the
+quotient $`f^{-1} L / (f^{-1} L \cap L)` is infinite
+({forward}`ZLattice.infinite_quotient_comap_of_det_eq_zero`, for any countable subgroup $`L` and
+without assuming $`f L \subseteq L`): the preimage contains the uncountable kernel of $`f` while
+$`L` is countable. When $`f L \subseteq L`, this quotient is $`f^{-1} L / L` and its
+{name}`Nat.card` is $`0`, which is $`|\det f|`. Hence an injective $`f` with $`f L \subseteq L`
+reflects torsion points modulo $`L`: if $`f(x)` is one, so is $`x`
+({forward}`ZLattice.mem_torsionPoints_of_map_mem`), as $`\#(f^{-1} L / L)` kills $`f^{-1} L` modulo
+$`L`.
 
-Let now `E` be a finite-dimensional complex normed space, `L` a full lattice in `E` and `f` a
-complex linear endomorphism, and assume `f L ⊆ L`. The real determinant of `f` is `|det f|²`, so
-`Nat.card (f⁻¹ L / L) = normSq (det f)` (`ZLattice.natCard_quotient_comap_eq_normSq_det`), while
-finiteness for injective `f` is already given by `ZLattice.finite_quotient_comap_of_injective`. As
-`f L ⊆ L`, `f` induces an endomorphism of the complex torus `E / L`, whose kernel is `f⁻¹ L / L`:
-when `det f ≠ 0`, the formula gives its order; when `det f = 0`, that kernel is infinite and both
-sides are `0`.
+Let now $`E` be a finite-dimensional complex normed space, $`L` a full lattice in $`E` and $`f` a
+complex linear endomorphism, and assume $`f L \subseteq L`. The real determinant of $`f` is
+$`|\det f|^2`, so $`\#(f^{-1} L / L) = \operatorname{normSq}(\det f)`
+({forward}`ZLattice.natCard_quotient_comap_eq_normSq_det`), while finiteness for injective $`f` is
+already given by {forward}`ZLattice.finite_quotient_comap_of_injective`. As $`f L \subseteq L`, $`f`
+induces an endomorphism of the complex torus $`E / L`, whose kernel is $`f^{-1} L / L`: when
+$`\det f \ne 0`, the formula gives its order; when $`\det f = 0`, that kernel is infinite and both
+sides are $`0`.
 
 ## Main results
 
-* `ZLattice.finite_quotient_comap_of_injective`: `f⁻¹ L / L` is finite for any injective `f` with
-  `f L ⊆ L` and finitely generated `L` (without finite-dimensionality).
-* `ZLattice.infinite_quotient_comap_of_det_eq_zero`: `f⁻¹ L / (f⁻¹ L ∩ L)` is infinite when
-  `det f = 0`, for a countable subgroup `L`.
-* `ZLattice.natCard_quotient_comap_eq_abs_det`: `Nat.card (f⁻¹ L / L) = |det f|` for a full
-  lattice `L` in finite dimension with `f L ⊆ L`.
-* `ZLattice.mem_torsionPoints_of_map_mem`: an injective `f` with `f L ⊆ L` reflects torsion points
-  modulo `L`.
-* `ZLattice.natCard_quotient_comap_eq_normSq_det`: `Nat.card (f⁻¹ L / L) = |det f|²` for a full
-  lattice `L` in a finite-dimensional complex space and a complex linear `f` with `f L ⊆ L`.
-* `ZLattice.comapProdEquiv`: product equivalence `L × (f⁻¹ L / L) ≃ L`, `(m, z) ↦ f (z.out + m)`,
-  for an injective `f` in finite dimension with `f L ⊆ L`.
+* {forward}`ZLattice.finite_quotient_comap_of_injective`: $`f^{-1} L / L` is finite for any
+  injective $`f` with $`f L \subseteq L` and finitely generated $`L` (without
+  finite-dimensionality).
+* {forward}`ZLattice.infinite_quotient_comap_of_det_eq_zero`: $`f^{-1} L / (f^{-1} L \cap L)` is
+  infinite when $`\det f = 0`, for a countable subgroup $`L`.
+* {forward}`ZLattice.natCard_quotient_comap_eq_abs_det`: $`\#(f^{-1} L / L) = |\det f|` for a full
+  lattice $`L` in finite dimension with $`f L \subseteq L`.
+* {forward}`ZLattice.mem_torsionPoints_of_map_mem`: an injective $`f` with $`f L \subseteq L`
+  reflects torsion points modulo $`L`.
+* {forward}`ZLattice.natCard_quotient_comap_eq_normSq_det`: $`\#(f^{-1} L / L) = |\det f|^2` for a
+  full lattice $`L` in a finite-dimensional complex space and a complex linear $`f` with
+  $`f L \subseteq L`.
+* {forward}`ZLattice.comapProdEquiv`: product equivalence $`L \times (f^{-1} L / L) \simeq L`,
+  $`(m, z) \mapsto f(\operatorname{out}(z) + m)`, with {name}`Quotient.out` choosing a
+  representative of $`z`, for an injective $`f` in finite dimension with $`f L \subseteq L`.
 
 ## Provenance
 
-`ZLattice.mem_torsionPoints_of_map_mem` is adapted from the private `mem_torsionPoints` (file
-`src/Lib/Shimura/GoodReduction/MultiplicativeNorm.lean`) in grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-stated here for any injective real linear `f` with `f L ⊆ L` instead of a multiplication `F c` with
-`c ≠ 0`.
+{forward}`ZLattice.mem_torsionPoints_of_map_mem` is adapted from the private lemma about torsion
+points (file [src/Lib/Shimura/GoodReduction/MultiplicativeNorm.lean][MultiplicativeNorm]) in
+grh-lean (https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0,
+Copyright 2026 Anthropic, PBC), stated here for any injective real linear $`f` with
+$`f L \subseteq L` instead of a multiplication $`F(c)` with $`c \ne 0`.
+
+[MultiplicativeNorm]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/GoodReduction/MultiplicativeNorm.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -76,10 +91,11 @@ namespace ZLattice
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (L : Submodule ℤ E) {f : E →ₗ[ℝ] E}
 
-/-- **A singular map has a preimage of infinite index.** If `det f = 0` and `L` is a countable
-subgroup, the quotient `f⁻¹ L / (f⁻¹ L ∩ L)` is infinite: `f⁻¹ L` contains the kernel of `f`, a
-nonzero real vector space, hence is uncountable, while `L` is countable. When `f L ⊆ L`, so that
-`L ⊆ f⁻¹ L`, this quotient is `f⁻¹ L / L`. (In infinite dimension `det f = 1` by convention.) -/
+/-- *A singular map has a preimage of infinite index.* If $`\det f = 0` and {lean}`L` is a countable
+subgroup, the quotient $`f^{-1} L / (f^{-1} L \cap L)` is infinite: $`f^{-1} L` contains the kernel
+of {lean}`f`, a nonzero real vector space, hence is uncountable, while {lean}`L` is countable. When
+$`f L \subseteq L`, so that $`L \subseteq f^{-1} L`, this quotient is $`f^{-1} L / L`. (In infinite
+dimension $`\det f = 1` by convention.) -/
 theorem infinite_quotient_comap_of_det_eq_zero [Countable L] (hdet : LinearMap.det f = 0) :
     Infinite (ZLattice.comap ℝ L f ⧸ L.submoduleOf (ZLattice.comap ℝ L f)) := by
   have : FiniteDimensional ℝ E := by
@@ -106,9 +122,10 @@ theorem infinite_quotient_comap_of_det_eq_zero [Countable L] (hdet : LinearMap.d
     fun s t h ↦ smul_left_injective ℝ hv0 (congrArg Subtype.val h)
   exact Cardinal.not_countable_real Set.countable_univ
 
-/-- **The index of a lattice in its preimage.** If `f L ⊆ L` for a full lattice `L` in a
-finite-dimensional real normed space `E`, then `L` has index `|det f|` in its preimage `f⁻¹ L`,
-in the sense of `Nat.card`: when `det f = 0` the quotient is infinite and both sides are `0`. -/
+/-- *The index of a lattice in its preimage.* If $`f L \subseteq L` for a full lattice {lean}`L` in
+a finite-dimensional real normed space {lean}`E`, then {lean}`L` has index $`|\det f|` in its
+preimage $`f^{-1} L`, in the sense of {name}`Nat.card`: when $`\det f = 0` the quotient is infinite
+and both sides are $`0`. -/
 theorem natCard_quotient_comap_eq_abs_det [FiniteDimensional ℝ E] [DiscreteTopology L]
     [IsZLattice ℝ L] (hf : ∀ l ∈ L, f l ∈ L) :
     (Nat.card (ZLattice.comap ℝ L f ⧸ L.submoduleOf (ZLattice.comap ℝ L f)) : ℝ) =
@@ -124,10 +141,11 @@ theorem natCard_quotient_comap_eq_abs_det [FiniteDimensional ℝ E] [DiscreteTop
     LinearMap.index_range_eq_natAbs_det_toMatrix b b, Nat.cast_natAbs, Int.cast_abs,
     LinearMap.det_toMatrix, ← det_eq_intCast_det_restrict L hf]
 
-/-- **An injective map has a preimage of finite index.** If `f L ⊆ L` for a finitely generated
-`ℤ`-submodule `L` of a normed `K`-vector space and an injective `K`-linear endomorphism `f` (with
-no finite-dimensionality assumption on `E`), then `f⁻¹ L ⧸ L` is finite: `f` embeds `f⁻¹ L ⧸ L`
-into `L ⧸ f L`, which is finite in both zero and positive characteristic. -/
+/-- *An injective map has a preimage of finite index.* If $`f L \subseteq L` for a finitely
+generated $`\mathbb{Z}`-submodule {lean}`L` of a normed {lean}`K`-vector space and an injective
+{lean}`K`-linear endomorphism {lean}`f` (with no finite-dimensionality assumption on {lean}`E`),
+then $`f^{-1} L / L` is finite: {lean}`f` embeds $`f^{-1} L / L` into $`L / f L`, which is finite in
+both zero and positive characteristic. -/
 theorem finite_quotient_comap_of_injective (K : Type*) [NormedField K] {E : Type*}
     [NormedAddCommGroup E] [NormedSpace K E] (L : Submodule ℤ E) [Module.Finite ℤ L]
     {f : E →ₗ[K] E} (hf : ∀ l ∈ L, f l ∈ L) (hinj : Function.Injective f) :
@@ -167,9 +185,10 @@ theorem finite_quotient_comap_of_injective (K : Type*) [NormedField K] {E : Type
     simp [Submodule.submoduleOf, hxl]
   exact Finite.of_injective φ hφ_inj
 
-/-- **Injective maps reflect torsion points.** If an injective endomorphism `f` of a normed
-`K`-vector space maps a finitely generated subgroup `L` into itself and `f x` is a torsion point
-modulo `L`, then so is `x`: `#(f⁻¹ L / L)` maps `f⁻¹ L` into `L`. -/
+/-- *Injective maps reflect torsion points.* If an injective endomorphism {lean}`f` of a normed
+{lean}`K`-vector space maps a finitely generated subgroup {lean}`L` into itself and {lean}`f x` is a
+torsion point modulo {lean}`L`, then so is {lean}`x`: $`\#(f^{-1} L / L)` maps $`f^{-1} L` into
+{lean}`L`. -/
 theorem mem_torsionPoints_of_map_mem (K : Type*) [NormedField K] {E : Type*}
     [NormedAddCommGroup E] [NormedSpace K E] (L : Submodule ℤ E) [Module.Finite ℤ L]
     {f : E →ₗ[K] E} (hf : ∀ l ∈ L, f l ∈ L) (hinj : Function.Injective f) {x : E}
@@ -190,10 +209,10 @@ section Complex
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
   (L : Submodule ℤ E) {f : E →ₗ[ℂ] E}
 
-/-- **The index of a lattice in its preimage, complex case.** If `f L ⊆ L` for a full lattice `L`
-in a finite-dimensional complex normed space `E` and a complex linear `f`, then `L` has index
-`|det f|² = normSq (det f)` in its preimage `f⁻¹ L`, in the sense of `Nat.card`: both sides are
-`0` when `det f = 0`. -/
+/-- *The index of a lattice in its preimage, complex case.* If $`f L \subseteq L` for a full lattice
+{lean}`L` in a finite-dimensional complex normed space {lean}`E` and a complex linear {lean}`f`,
+then {lean}`L` has index $`|\det f|^2`, that is {name}`Complex.normSq` of $`\det f`, in its preimage
+$`f^{-1} L`, in the sense of {name}`Nat.card`: both sides are $`0` when $`\det f = 0`. -/
 theorem natCard_quotient_comap_eq_normSq_det [DiscreteTopology L] [IsZLattice ℝ L]
     (hf : ∀ l ∈ L, f l ∈ L) :
     (Nat.card (ZLattice.comap ℂ L f ⧸ L.submoduleOf (ZLattice.comap ℂ L f)) : ℝ) =
@@ -244,14 +263,16 @@ private noncomputable def cosetEquiv (hf : ∀ l ∈ L, f l ∈ L) :
   right_inv x := Subtype.ext <| by
     simp
 
-/-- **Product decomposition of `L` along `f⁻¹ L ⧸ L`.** For an injective linear endomorphism `f` of
-a finite-dimensional `K`-vector space `E` with `f L ⊆ L`, sending `(m, z)` to `f (z.out + m)`
-gives an equivalence `L × (f⁻¹ L ⧸ L) ≃ L`. -/
+/-- *Product decomposition of {lean}`L` along $`f^{-1} L / L`.* For an injective linear endomorphism
+{lean}`f` of a finite-dimensional {lean}`K`-vector space {lean}`E` with $`f L \subseteq L`, sending
+$`(m, z)` to $`f(\operatorname{out}(z) + m)` (with {name}`Quotient.out` choosing a representative of
+$`z`) gives an equivalence $`L \times (f^{-1} L / L) \simeq L`. -/
 noncomputable def comapProdEquiv (hf : ∀ l ∈ L, f l ∈ L) (hinj : Function.Injective f) :
     L × (ZLattice.comap K L f ⧸ L.submoduleOf (ZLattice.comap K L f)) ≃ L :=
   (cosetEquiv K L f hf).trans (comapEquiv K L f hinj)
 
-/-- Evaluation of `ZLattice.comapProdEquiv`: `(m, z) ↦ f (z.out + m)`. -/
+/-- Evaluation of {name}`ZLattice.comapProdEquiv`: $`(m, z) \mapsto f(\operatorname{out}(z) + m)`.
+-/
 @[simp]
 theorem comapProdEquiv_apply (hf : ∀ l ∈ L, f l ∈ L) (hinj : Function.Injective f)
     (m : L) (z : ZLattice.comap K L f ⧸ L.submoduleOf (ZLattice.comap K L f)) :

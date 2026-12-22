@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Module.Cotrace.Support
 public import TauCeti.Algebra.Module.Injective.Envelope.CompositionFactor
 public import TauCeti.Algebra.Module.Injective.Envelope.ModuleCat
 
+set_option doc.verso true
+
 /-!
 # Support detected by injective envelopes
 

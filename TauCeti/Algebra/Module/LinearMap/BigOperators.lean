@@ -6,17 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Module.Submodule.LinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition with a finite sum of linear maps
 
 Composition of linear maps is additive in each argument, so it distributes over finite sums:
-`(∑ i ∈ s, f i) ∘ₗ g = ∑ i ∈ s, f i ∘ₗ g` and `g ∘ₗ ∑ i ∈ s, f i = ∑ i ∈ s, g ∘ₗ f i`.
+{lean}`∀ {R M N P ι : Type} [Semiring R] [AddCommMonoid M] [AddCommMonoid N] [AddCommMonoid P] [Module R M] [Module R N] [Module R P] (s : Finset ι) (f : ι → N →ₗ[R] P) (g : M →ₗ[R] N), (∑ i ∈ s, f i) ∘ₗ g = ∑ i ∈ s, f i ∘ₗ g`
+and
+{lean}`∀ {R M N P ι : Type} [Semiring R] [AddCommMonoid M] [AddCommMonoid N] [AddCommMonoid P] [Module R M] [Module R N] [Module R P] (s : Finset ι) (f : ι → M →ₗ[R] N) (g : N →ₗ[R] P), g ∘ₗ ∑ i ∈ s, f i = ∑ i ∈ s, g ∘ₗ f i`.
 
 ## Main results
 
-* `LinearMap.finsetSum_comp`: composition on the right distributes over a finite sum.
-* `LinearMap.comp_finsetSum`: composition on the left distributes over a finite sum.
+* {forward}`LinearMap.finsetSum_comp`: composition on the right distributes over a finite sum.
+* {forward}`LinearMap.comp_finsetSum`: composition on the left distributes over a finite sum.
 -/
 
 public section

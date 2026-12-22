@@ -12,15 +12,16 @@ import TauCeti.Algebra.MvPolynomial.Eval
 import TauCeti.RingTheory.AlgebraicIndependent.TranscendenceBasis
 import TauCeti.RingTheory.Localization.Defs
 
+set_option doc.verso true
+
 /-!
 # Laurent charts in rational function fields
 
-A Laurent chart in a field `F` generates the same subfield as its polynomial restriction. If the
-chart is faithful and the coordinates and the image of the coefficients generate `F`, then `F`
-is the fraction field of both the Laurent and ordinary polynomial rings via evaluation. The
-coordinates then form a transcendence basis and identify `F` with `FractionRing (MvPolynomial K R)`.
-This is the coordinate presentation used in Fomin and Zelevinsky, *Cluster algebras IV:
-Coefficients*, §2.
+A Laurent chart in a field $`F` generates the same subfield as its polynomial restriction. If the
+chart is faithful and the coordinates and the image of the coefficients generate $`F`, then $`F` is
+the fraction field of both the Laurent and ordinary polynomial rings via evaluation. The coordinates
+then form a transcendence basis and identify $`F` with `FractionRing (MvPolynomial K R)`. This is
+the coordinate presentation used in Fomin and Zelevinsky, *Cluster algebras IV: Coefficients*, §2.
 -/
 
 public section
@@ -92,8 +93,8 @@ theorem fractionRingAlgEquiv_algebraMap (f : LaurentRing R K →ₐ[R] F)
     AlgebraicIndependent.fractionRingAlgEquivOfClosureEqTop_algebraMap,
     ← comp_toLaurent, AlgHom.comp_apply]
 
-/-- The fraction-field comparison is the unique `R`-algebra equivalence that evaluates polynomials
-in the chart. -/
+/-- The fraction-field comparison is the unique {lean}`R`-algebra equivalence that evaluates
+polynomials in the chart. -/
 theorem fractionRingAlgEquiv_unique (f : LaurentRing R K →ₐ[R] F)
     (hf : Function.Injective f) (hgen : Subfield.closure (Set.range f) = ⊤)
     (e : FractionRing (MvPolynomial K R) ≃ₐ[R] F)

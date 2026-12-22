@@ -11,36 +11,40 @@ public import TauCeti.RingTheory.Derivation.LogDeriv
 public import TauCeti.RingTheory.KoszulComplex.ExteriorAlgebra
 
 import TauCeti.RingTheory.Derivation.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kähler differentials of a Laurent ring and the twisted de Rham complex of a torus
 
-The variables `x_i` of the Laurent ring `L = R[x_i^{±1} : i ∈ K]`, the coordinate ring of the split
-torus `T = G_m^K`, are units, so they have logarithmic differentials
-`dlog x_i = x_i⁻¹ dx_i ∈ Ω[L⁄R]` (`TauCeti.LaurentRing.dlog`). A derivation `δ` of `L` is
-determined by its values on the variables: on a monomial it is
-`δ(x^m) = x^m ∑_i m_i x_i⁻¹ δ(x_i)` (`TauCeti.LaurentRing.derivation_single`), because
-the logarithmic derivative `u ↦ u⁻¹ δ(u)` of units (`Derivation.logDeriv`) is additive. For the
-universal derivation this says `d(x^m) = x^m ∑_i m_i dlog x_i`, and the module of Kähler
-differentials `Ω[L⁄R]` is free on the `dlog x_i` (`TauCeti.LaurentRing.dlogBasis`), the
-coordinates of `d f` being the Euler derivatives `θ_i f = x_i ∂f/∂x_i`:
-`d f = ∑_i θ_i(f) dlog x_i` (`TauCeti.LaurentRing.D_eq_sum_eulerDerivation_smul_dlog`). This is
-the polynomial-ring statement `KaehlerDifferential.mvPolynomialBasis` with `dx_i` replaced by
-`dlog x_i`.
+The variables $`x_i` of the Laurent ring $`L = R[x_i^{\pm1} : i \in K]`, the coordinate ring of the
+split torus $`T = G_m^K`, are units, so they have logarithmic differentials
+`dlog x_i = x_i⁻¹ dx_i ∈ Ω[L⁄R]` ({forward}`TauCeti.LaurentRing.dlog`). A derivation $`\delta` of
+$`L` is determined by its values on the variables: on a monomial it is
+$`\delta(x^m) = x^m \sum_i m_i x_i^{-1} \delta(x_i)`
+({forward}`TauCeti.LaurentRing.derivation_single`), because the logarithmic derivative
+$`u \mapsto u^{-1} \delta(u)` of units ({name}`Derivation.logDeriv`) is additive. For the universal
+derivation this says `d(x^m) = x^m ∑_i m_i dlog x_i`, and the module of Kähler differentials
+`Ω[L⁄R]` is free on the `dlog x_i` ({forward}`TauCeti.LaurentRing.dlogBasis`), the coordinates of
+`d f` being the Euler derivatives $`\theta_i f = x_i \partial f/\partial x_i`:
+`d f = ∑_i θ_i(f) dlog x_i` ({forward}`TauCeti.LaurentRing.D_eq_sum_eulerDerivation_smul_dlog`).
+This is the polynomial-ring statement `KaehlerDifferential.mvPolynomialBasis` with $`dx_i` replaced
+by `dlog x_i`.
 
-Consequently, for finitely many variables, the exterior algebra of `Ω[L⁄R]` over `L`, the
-algebraic differential forms on `T`, has the basis
-`dlog x_J = dlog x_{j₁} ∧ ⋯ ∧ dlog x_{j_q}` (`j₁ < ⋯ < j_q`), and the forms of degree `q` are the
-families `ω : Finset K → L` supported on index sets of cardinality `q`
-(`Module.Basis.sum_smul_exteriorAlgebra_mem_exteriorPower_iff`). In this basis the Koszul
-differential of the twisted Euler operators `θ_i + θ_i(φ)`, by which the twisted de Rham complex
-is represented in `TauCeti.Algebra.MvPolynomial.Laurent.EulerDerivation`, is
+Consequently, for finitely many variables, the exterior algebra of `Ω[L⁄R]` over $`L`, the algebraic
+differential forms on $`T`, has the basis `dlog x_J = dlog x_{j₁} ∧ ⋯ ∧ dlog x_{j_q}`
+($`j_1 < \cdots < j_q`), and the forms of degree $`q` are the families `ω : Finset K → L` supported
+on index sets of cardinality $`q`
+({name}`Module.Basis.sum_smul_exteriorAlgebra_mem_exteriorPower_iff`). In this basis the Koszul
+differential of the twisted Euler operators $`\theta_i + \theta_i(\varphi)`, by which the twisted de
+Rham complex is represented in {module}`TauCeti.Algebra.MvPolynomial.Laurent.EulerDerivation`, is
 `f dlog x_J ↦ (d f + f d φ) ∧ dlog x_J`
-(`TauCeti.LaurentRing.sum_koszulCochainDifferential_twistedEuler_smul_dlog`). The forms `dlog x_J`
-are closed, so this is the differential `d + dφ ∧` of the algebraic de Rham complex
-`(Ω^•(T), d + dφ ∧)` of the exponential connection `E^φ`: the Koszul complex of the twisted Euler
-operators is that complex, written in the basis `dlog x_J`, and its cohomology is the twisted de
-Rham cohomology `H^•_dR(T, E^φ)`.
+({forward}`TauCeti.LaurentRing.sum_koszulCochainDifferential_twistedEuler_smul_dlog`). The forms
+`dlog x_J` are closed, so this is the differential `d + dφ ∧` of the algebraic de Rham complex
+`(Ω^•(T), d + dφ ∧)` of the exponential connection $`E^{\varphi}`: the Koszul complex of the twisted
+Euler operators is that complex, written in the basis `dlog x_J`, and its cohomology is the twisted
+de Rham cohomology `H^•_dR(T, E^φ)`.
 
 ## Main definitions
 
@@ -49,20 +53,20 @@ Rham cohomology `H^•_dR(T, E^φ)`.
 
 ## Main results
 
-* `TauCeti.LaurentRing.derivation_single`: a derivation on a monomial `x^m`.
-* `TauCeti.LaurentRing.derivation_ext`: derivations of a Laurent ring agreeing on the variables
-  are equal.
-* `TauCeti.LaurentRing.dlogBasis_repr_D`: the coordinates of `d f` in the basis `dlog x_i` are
-  the Euler derivatives `θ_i f`.
-* `TauCeti.LaurentRing.D_eq_sum_eulerDerivation_smul_dlog`: `d f = ∑_i θ_i(f) dlog x_i`.
-* `TauCeti.LaurentRing.sum_koszulCochainDifferential_twistedEuler_smul_dlog`: in the basis
+* {forward}`TauCeti.LaurentRing.derivation_single`: a derivation on a monomial $`x^m`.
+* {forward}`TauCeti.LaurentRing.derivation_ext`: derivations of a Laurent ring agreeing on the
+  variables are equal.
+* {forward}`TauCeti.LaurentRing.dlogBasis_repr_D`: the coordinates of `d f` in the basis `dlog x_i`
+  are the Euler derivatives $`\theta_i f`.
+* {forward}`TauCeti.LaurentRing.D_eq_sum_eulerDerivation_smul_dlog`: `d f = ∑_i θ_i(f) dlog x_i`.
+* {forward}`TauCeti.LaurentRing.sum_koszulCochainDifferential_twistedEuler_smul_dlog`: in the basis
   `dlog x_J`, the Koszul differential of the twisted Euler operators is `d + dφ ∧`.
 
 ## References
 
-* A. Adolphson and S. Sperber, *On twisted de Rham cohomology*, Nagoya Math. J. 146 (1997),
+* A. Adolphson and S. Sperber, _On twisted de Rham cohomology_, Nagoya Math. J. 146 (1997),
   for the twisted de Rham complex of a torus in the basis `dlog x_J`.
-* J.-D. Yu, *Irregular Hodge filtration on twisted de Rham cohomology*, Manuscripta Math. 144
+* J.-D. Yu, _Irregular Hodge filtration on twisted de Rham cohomology_, Manuscripta Math. 144
   (2014), §4.
 -/
 
@@ -81,8 +85,8 @@ section Derivation
 variable [CommSemiring R] {M : Type*} [AddCommGroup M] [Module (LaurentRing R K) M] [Module R M]
   [IsScalarTower R (LaurentRing R K) M]
 
-/-- **A derivation on a monomial.** For a derivation `δ` of the Laurent ring,
-`δ(r x^m) = r x^m ∑_i m_i x_i⁻¹ δ(x_i)`. -/
+/-- *A derivation on a monomial.* For a derivation {lean}`δ` of the Laurent ring,
+$`\delta(r x^m) = r x^m \sum_i m_i x_i^{-1} \delta(x_i)`. -/
 theorem derivation_single (δ : Derivation R (LaurentRing R K) M) (m : K →₀ ℤ) (r : R) :
     δ (single m r) =
       single m r • m.sum fun i k ↦
@@ -95,7 +99,7 @@ theorem derivation_single (δ : Derivation R (LaurentRing R K) M) (m : K →₀ 
     simp [u, Finsupp.prod, Finsupp.sum, ofMul_prod, ofMul_zpow]
   rw [← hu, single_eq_smul_prod, δ.map_smul, ← δ.val_smul_logDeriv, smul_assoc]
 
-/-- **Derivations of a Laurent ring are determined by their values on the variables.** -/
+/-- *Derivations of a Laurent ring are determined by their values on the variables.* -/
 @[ext]
 theorem derivation_ext {δ₁ δ₂ : Derivation R (LaurentRing R K) M}
     (h : ∀ i, δ₁ (X i) = δ₂ (X i)) : δ₁ = δ₂ := by
@@ -111,14 +115,14 @@ end Derivation
 
 variable [CommRing R]
 
-/-- The **logarithmic differential** `dlog x_i = x_i⁻¹ dx_i` of the variable `x_i`, a Kähler
-differential of the Laurent ring: the logarithmic derivative `Derivation.logDeriv` of the
-universal derivation at the unit `x_i`. The `dlog x_i` form a basis of the Kähler differentials
-(`TauCeti.LaurentRing.dlogBasis`). -/
+/-- The *logarithmic differential* `dlog x_i = x_i⁻¹ dx_i` of the variable $`x_i`, a Kähler
+differential of the Laurent ring: the logarithmic derivative {name}`Derivation.logDeriv` of the
+universal derivation at the unit $`x_i`. The `dlog x_i` form a basis of the Kähler differentials
+({forward}`TauCeti.LaurentRing.dlogBasis`). -/
 noncomputable def dlog (i : K) : Ω[LaurentRing R K⁄R] :=
   (D R (LaurentRing R K)).logDeriv (.ofMul (unitX i))
 
-/-- `dlog x_i` is the logarithmic derivative of the universal derivation at the unit `x_i`. -/
+/-- `dlog x_i` is the logarithmic derivative of the universal derivation at the unit $`x_i`. -/
 theorem dlog_eq_logDeriv (i : K) :
     (dlog i : Ω[LaurentRing R K⁄R]) = (D R (LaurentRing R K)).logDeriv (.ofMul (unitX i)) :=
   (rfl)
@@ -134,7 +138,7 @@ theorem X_smul_dlog (i : K) : (X i : LaurentRing R K) • (dlog i : Ω[LaurentRi
     D R (LaurentRing R K) (X i) := by
   rw [dlog_eq_logDeriv, ← val_unitX, Derivation.val_smul_logDeriv]
 
-/-- **The differential of a monomial**: `d(r x^m) = r x^m ∑_i m_i dlog x_i`. -/
+/-- *The differential of a monomial*: `d(r x^m) = r x^m ∑_i m_i dlog x_i`. -/
 theorem D_single (m : K →₀ ℤ) (r : R) :
     D R (LaurentRing R K) (single m r) = single m r • m.sum fun i k ↦ k • dlog i := by
   simp only [derivation_single, dlog_def]
@@ -170,8 +174,8 @@ private theorem top_le_span_range_dlog :
       (Submodule.sum_mem _ fun i _ ↦ zsmul_mem (Submodule.subset_span (Set.mem_range_self i)) _)
 
 variable (R K) in
-/-- **The Kähler differentials of a Laurent ring are free on the logarithmic differentials**:
-`(dlog x_i)_i` is a basis of `Ω[L⁄R]` over `L = R[x_i^{±1} : i ∈ K]`. -/
+/-- *The Kähler differentials of a Laurent ring are free on the logarithmic differentials*:
+`(dlog x_i)_i` is a basis of `Ω[L⁄R]` over $`L = R[x_i^{\pm1} : i \in K]`. -/
 noncomputable def dlogBasis : Module.Basis K (LaurentRing R K) Ω[LaurentRing R K⁄R] :=
   .mk linearIndependent_dlog top_le_span_range_dlog
 
@@ -179,7 +183,7 @@ noncomputable def dlogBasis : Module.Basis K (LaurentRing R K) Ω[LaurentRing R 
 theorem dlogBasis_apply (i : K) : dlogBasis R K i = dlog i :=
   Module.Basis.mk_apply _ _ _
 
-/-- **The coordinates of `d f` in the basis `dlog x_i` are the Euler derivatives** `θ_i f`. -/
+/-- *The coordinates of `d f` in the basis `dlog x_i` are the Euler derivatives* $`\theta_i f`. -/
 @[simp]
 theorem dlogBasis_repr_D (f : LaurentRing R K) (i : K) :
     (dlogBasis R K).repr (D R (LaurentRing R K) f) i = eulerDerivation i f := by
@@ -193,8 +197,8 @@ theorem dlogBasis_repr_D (f : LaurentRing R K) (i : K) :
   have := congr($h (D R (LaurentRing R K) f) i)
   rwa [Derivation.liftKaehlerDifferential_comp_D, Derivation.pi_apply] at this
 
-/-- **The differential of a Laurent polynomial in the basis `dlog x_i`**:
-`d f = ∑_i θ_i(f) dlog x_i`, where `θ_i = x_i ∂/∂x_i` is the Euler derivation. -/
+/-- *The differential of a Laurent polynomial in the basis `dlog x_i`*: `d f = ∑_i θ_i(f) dlog x_i`,
+where $`\theta_i = x_i \partial/\partial x_i` is the Euler derivation. -/
 theorem D_eq_sum_eulerDerivation_smul_dlog [Fintype K] (f : LaurentRing R K) :
     D R (LaurentRing R K) f = ∑ i, eulerDerivation i f • dlog i := by
   conv_lhs => rw [← (dlogBasis R K).sum_repr (D R (LaurentRing R K) f)]
@@ -202,12 +206,12 @@ theorem D_eq_sum_eulerDerivation_smul_dlog [Fintype K] (f : LaurentRing R K) :
 
 /-! ### The twisted de Rham complex of the torus -/
 
-/-- **The Koszul complex of the twisted Euler operators is the twisted de Rham complex.** Write
-the differential forms on the torus in the basis `dlog x_J` of the exterior algebra of
-`Ω[L⁄R]`. The Koszul differential of the twisted Euler operators `θ_i + θ_i(φ)` sends the form
+/-- *The Koszul complex of the twisted Euler operators is the twisted de Rham complex.* Write the
+differential forms on the torus in the basis `dlog x_J` of the exterior algebra of `Ω[L⁄R]`. The
+Koszul differential of the twisted Euler operators $`\theta_i + \theta_i(\varphi)` sends the form
 `∑_J ω_J dlog x_J` to `∑_J (d ω_J + ω_J dφ) ∧ dlog x_J`: since the `dlog x_J` are closed, this is
 the differential `d + dφ ∧` of the algebraic de Rham complex of the exponential connection
-`E^φ`. -/
+$`E^{\varphi}`. -/
 theorem sum_koszulCochainDifferential_twistedEuler_smul_dlog [Fintype K] [LinearOrder K]
     (φ : LaurentRing R K) (ω : Finset K → LaurentRing R K) :
     ∑ J, koszulCochainDifferential (twistedEuler φ) ω J • (dlogBasis R K).ExteriorAlgebra J =

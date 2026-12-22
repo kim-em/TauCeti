@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Module.LinearMap.Precomp
 public import Mathlib.Algebra.Module.Torsion.Free
 public import Mathlib.RingTheory.Ideal.GoingUp
 
+set_option doc.verso true
+
 /-!
 # Torsion-freeness for the precomposition action
 

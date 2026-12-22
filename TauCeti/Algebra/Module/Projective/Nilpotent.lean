@@ -13,30 +13,37 @@ import Mathlib.LinearAlgebra.Isomorphisms
 import Mathlib.RingTheory.Ideal.Quotient.Operations
 import TauCeti.Algebra.Module.LinearMap.EndQuotient
 import TauCeti.RingTheory.Ideal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting projectivity along a nilpotent element
 
-Let `ϖ` be a nilpotent element of a commutative ring `A` and `M` an `A`-module. If the reduction
-`M ⧸ ϖ M` is projective over `A ⧸ ϖ A` and `M` has no `ϖ`-torsion beyond the forced one, that is,
-every `x` with `ϖ x = 0` lies in `ann(ϖ) • M`, then `M` is projective over `A`. The torsion
-condition says that `Tor₁^A(A ⧸ ϖ A, M)` vanishes, and it holds when `M` is flat over `A`, or, as
-for modules over truncated Witt vectors, when `M` is flat over a subring `ℤ ⧸ pⁿ` containing `ϖ`.
+Let $`\varpi` be a nilpotent element of a commutative ring $`A` and $`M` an $`A`-module. If the
+reduction $`M / \varpi M` is projective over $`A / \varpi A` and $`M` has no $`\varpi`-torsion
+beyond the forced one, that is, every $`x` with $`\varpi x = 0` lies in
+$`\operatorname{ann}(\varpi) \cdot M`, then $`M` is projective over $`A`. The torsion condition says
+that $`\operatorname{Tor}_1^A(A / \varpi A, M)` vanishes, and it holds when $`M` is flat over $`A`,
+or, as for modules over truncated Witt vectors, when $`M` is flat over a subring $`\mathbb{Z} / p^n`
+containing $`\varpi`.
 
-No finiteness is assumed. Write `M` as a quotient of a free module `F` with kernel `K`. The
-torsion condition gives `K ∩ ϖ F = ϖ K`, so that a splitting of the reduction
-`F ⧸ ϖ F → M ⧸ ϖ M` yields a map `r₀ : F → K` that restricts to the identity of `K` modulo `ϖ K`.
-Then `r₀|_K` differs from the identity by a nilpotent endomorphism of `K`, so it is invertible,
-and composing `r₀` with its inverse retracts `F` onto `K`. Hence `M` is a direct summand of `F`.
+No finiteness is assumed. Write $`M` as a quotient of a free module $`F` with kernel $`K`. The
+torsion condition gives $`K \cap \varpi F = \varpi K`, so that a splitting of the reduction
+$`F / \varpi F \to M / \varpi M` yields a map $`r_0 : F \to K` that restricts to the identity of
+$`K` modulo $`\varpi K`. Then $`r_0|_K` differs from the identity by a nilpotent endomorphism of
+$`K`, so it is invertible, and composing $`r_0` with its inverse retracts $`F` onto $`K`. Hence $`M`
+is a direct summand of $`F`.
 
 ## Main results
 
-* `Module.Projective.of_quotient_smul_top`: a module whose reduction modulo a nilpotent element
-  `ϖ` is projective and whose `ϖ`-torsion lies in `ann(ϖ) • M` is projective.
+* {forward}`Module.Projective.of_quotient_smul_top`: a module whose reduction modulo a nilpotent
+  element $`\varpi` is projective and whose $`\varpi`-torsion lies in
+  $`\operatorname{ann}(\varpi) \cdot M` is projective.
 
 ## References
 
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371 (2015),
   proof of Proposition 3.2.13.
 -/
 
@@ -50,8 +57,8 @@ variable {A M : Type*} [CommRing A] [AddCommGroup M] [Module A M] {ϖ : A}
 
 variable {ι F : Type*} [AddCommGroup F] [Module A F] {π : F →ₗ[A] M}
 
-/-- For a cover `π : F → M`, the torsion condition on `M` gives `K ∩ ϖ F = ϖ K`, where `K` is the
-kernel of `π`. -/
+/-- For a cover $`\pi : F \to M`, the torsion condition on {lean}`M` gives
+$`K \cap \varpi F = \varpi K`, where $`K` is the kernel of {lean}`π`. -/
 private theorem exists_mem_ker_smul_eq (hπ : Function.Surjective π)
     (hM : ∀ x : M, ϖ • x = 0 → x ∈ (Ideal.span {ϖ}).annihilator • (⊤ : Submodule A M))
     (c : F) (hc : π (ϖ • c) = 0) : ∃ k ∈ LinearMap.ker π, ϖ • k = ϖ • c := by
@@ -66,8 +73,8 @@ private theorem exists_mem_ker_smul_eq (hπ : Function.Surjective π)
     rw [LinearMap.mem_ker, LinearMap.lsmul_apply, smul_smul, mul_comm, hrϖ, zero_smul]
   exact ⟨c - d, by simp [hdc], by rw [smul_sub, hϖd, sub_zero]⟩
 
-/-- If `M ⧸ ϖ M` is projective, the kernel `K` of a free cover `π : F → M` admits a map
-`F → K` that restricts to the identity of `K` modulo `ϖ F`. -/
+/-- If $`M / \varpi M` is projective, the kernel $`K` of a free cover $`\pi : F \to M` admits a map
+$`F \to K` that restricts to the identity of $`K` modulo $`\varpi F`. -/
 private theorem exists_linearMap_ker_sub_mem (b : Basis ι A F) (hπ : Function.Surjective π)
     [Projective (A ⧸ Ideal.span {ϖ}) (M ⧸ Ideal.span {ϖ} • (⊤ : Submodule A M))] :
     ∃ r₀ : F →ₗ[A] LinearMap.ker π, ∀ x : LinearMap.ker π,
@@ -111,9 +118,9 @@ private theorem exists_linearMap_ker_sub_mem (b : Basis ι A F) (hπ : Function.
     Submodule.subtype_apply] at this
   rw [this, LinearMap.mem_ker.mp x.property, Submodule.Quotient.mk_zero, map_zero]
 
-/-- The main argument, for a cover `π : F → M` by a free module `F` with basis `b`. It is stated
-for an abstract `F`, rather than for `M →₀ A`, because instance search does not find the ring
-structure on the endomorphisms of a submodule of `M →₀ A`. -/
+/-- The main argument, for a cover $`\pi : F \to M` by a free module {lean}`F` with basis {lean}`b`.
+It is stated for an abstract {lean}`F`, rather than for {lean}`M →₀ A`, because instance search does
+not find the ring structure on the endomorphisms of a submodule of {lean}`M →₀ A`. -/
 private theorem of_quotient_smul_top_of_surjective (b : Basis ι A F) (hπ : Function.Surjective π)
     (hϖ : IsNilpotent ϖ)
     [Projective (A ⧸ Ideal.span {ϖ}) (M ⧸ Ideal.span {ϖ} • (⊤ : Submodule A M))]
@@ -151,9 +158,10 @@ private theorem of_quotient_smul_top_of_surjective (b : Basis ι A F) (hπ : Fun
     rw [LinearEquiv.symm_apply_eq, mkQ_apply, LinearMap.quotKerEquivOfSurjective_apply_mk]
   simp [hsymm, t, LinearMap.mem_ker.mp (r c).property]
 
-/-- **Projectivity lifts along a nilpotent element.** Let `ϖ` be nilpotent in `A`. If
-`M ⧸ ϖ M` is projective over `A ⧸ ϖ A` and every element of `M` killed by `ϖ` lies in
-`ann(ϖ) • M`, then `M` is projective over `A`. -/
+/-- *Projectivity lifts along a nilpotent element.* Let {lean}`ϖ` be nilpotent in {lean}`A`. If
+$`M / \varpi M` is projective over $`A / \varpi A` and every element of {lean}`M` killed by
+{lean}`ϖ` lies in $`\operatorname{ann}(\varpi) \cdot M`, then {lean}`M` is projective over
+{lean}`A`. -/
 theorem of_quotient_smul_top (hϖ : IsNilpotent ϖ)
     [Projective (A ⧸ Ideal.span {ϖ}) (M ⧸ Ideal.span {ϖ} • (⊤ : Submodule A M))]
     (hM : ∀ x : M, ϖ • x = 0 → x ∈ (Ideal.span {ϖ}).annihilator • (⊤ : Submodule A M)) :

@@ -15,59 +15,67 @@ import TauCeti.Algebra.Module.Equiv.Basic
 import TauCeti.Algebra.Module.StablyFree.Prod
 import TauCeti.LinearAlgebra.Exact
 import TauCeti.LinearAlgebra.LinearEquiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite free resolutions
 
-A module `M` over a ring `R` has a *finite free resolution of length at most `n`* when there is an
-exact sequence `0 → Fₙ → ⋯ → F₁ → F₀ → M → 0` of finite free `R`-modules. This file defines the
-notion recursively, as in Lang's *Algebra*: `M` is finite free when `n = 0`, and for `n = m + 1`
-some surjection `Rᵏ → M` has a kernel with a finite free resolution of length at most `m`.
+A module $`M` over a ring $`R` has a _finite free resolution of length at most $`n`_ when there is
+an exact sequence $`0 \to F_n \to \cdots \to F_1 \to F_0 \to M \to 0` of finite free $`R`-modules.
+This file defines the notion recursively, as in Lang's _Algebra_: $`M` is finite free when $`n = 0`,
+and for $`n = m + 1` some surjection $`R^k \to M` has a kernel with a finite free resolution of
+length at most $`m`.
 
 Finite free resolutions are the algebraic input of the Quillen–Suslin type theorems: a finite
 projective module with a finite free resolution is stably free, and a finite free resolution
 survives a change of rings that is exact enough. This file proves the first fact and the
-*two out of three* property for short exact sequences, from which a module built by finitely many
+_two out of three_ property for short exact sequences, from which a module built by finitely many
 extensions out of pieces with finite free resolutions has one itself.
 
-All modules live in the universe of `R`, as do the kernels of maps out of `Fin k → R`.
+All modules live in the universe of $`R`, as do the kernels of maps out of
+{forward_lean}`Fin k → R`.
 
 ## Main definitions
 
-* `TauCeti.Module.HasFiniteFreeResolutionLE R n M`: `M` has a finite free resolution of length at
-  most `n`.
-* `TauCeti.Module.HasFiniteFreeResolution R M`: `M` has a finite free resolution of some length.
+* {forward}`TauCeti.Module.HasFiniteFreeResolutionLE` of $`R`, $`n` and $`M`: $`M` has a finite free
+  resolution of length at most $`n`.
+* {forward}`TauCeti.Module.HasFiniteFreeResolution` of $`R` and $`M`: $`M` has a finite free
+  resolution of some length.
 
 ## Main results
 
-* `TauCeti.Module.HasFiniteFreeResolutionLE.mono`: the length can always be increased.
-* `TauCeti.Module.HasFiniteFreeResolutionLE.of_ringEquiv`: finite free resolutions transport
-  along a semilinear equivalence over a ring isomorphism.
-* `TauCeti.Module.HasFiniteFreeResolutionLE.isFPD`: a finite free resolution of length at most
-  `n` is a finite projective resolution of length at most `n`; in particular the module is
-  finitely presented (`TauCeti.Module.HasFiniteFreeResolution.finitePresentation`).
-* `TauCeti.Module.HasFiniteFreeResolutionLE.extension`: an extension of two modules with finite
-  free resolutions of length at most `n` has one (the horseshoe lemma).
-* `TauCeti.Module.HasFiniteFreeResolutionLE.ker_of_surjective`: Schanuel's lemma for finite free
-  resolutions; if `M` has one of length at most `n + 1`, the kernel of every surjection onto `M`
-  from a finite free module has one of length at most `max n 1`
-  (`TauCeti.Module.HasFiniteFreeResolution.ker_of_surjective` without the bound).
-* `TauCeti.Module.HasFiniteFreeResolution.extension`, `.cokernel`, `.kernel`: two out of three for
-  a short exact sequence `0 → M₁ → M → M₂ → 0`.
-* `TauCeti.Module.HasFiniteFreeResolutionLE.trans`: when `S` is a finite free `R`-module, a
-  finite free resolution over `S` is one over `R`.
-* `TauCeti.Module.HasFiniteFreeResolution.isStablyFree`: a projective module with a finite free
-  resolution is stably free.
-* `TauCeti.Module.hasFiniteFreeResolutionLE_one_of_isStablyFree`: a finite stably free module has
-  a finite free resolution of length at most one.
-* `TauCeti.Module.hasFiniteFreeResolution_iff_isStablyFree`: a finite projective module has a
-  finite free resolution if and only if it is stably free.
+* {forward}`TauCeti.Module.HasFiniteFreeResolutionLE.mono`: the length can always be increased.
+* {forward}`TauCeti.Module.HasFiniteFreeResolutionLE.of_ringEquiv`: finite free resolutions
+  transport along a semilinear equivalence over a ring isomorphism.
+* {forward}`TauCeti.Module.HasFiniteFreeResolutionLE.isFPD`: a finite free resolution of length at
+  most $`n` is a finite projective resolution of length at most $`n`; in particular the module is
+  finitely presented ({forward}`TauCeti.Module.HasFiniteFreeResolution.finitePresentation`).
+* {forward}`TauCeti.Module.HasFiniteFreeResolutionLE.extension`: an extension of two modules with
+  finite free resolutions of length at most $`n` has one (the horseshoe lemma).
+* {forward}`TauCeti.Module.HasFiniteFreeResolutionLE.ker_of_surjective`: Schanuel's lemma for finite
+  free resolutions; if $`M` has one of length at most $`n + 1`, the kernel of every surjection onto
+  $`M` from a finite free module has one of length at most {forward_lean}`max n 1`
+  ({forward}`TauCeti.Module.HasFiniteFreeResolution.ker_of_surjective` without the bound).
+* {forward}`TauCeti.Module.HasFiniteFreeResolution.extension`,
+  {forward}`TauCeti.Module.HasFiniteFreeResolution.cokernel`,
+  {forward}`TauCeti.Module.HasFiniteFreeResolution.kernel`: two out of three for a short exact
+  sequence $`0 \to M_1 \to M \to M_2 \to 0`.
+* {forward}`TauCeti.Module.HasFiniteFreeResolutionLE.trans`: when $`S` is a finite free $`R`-module,
+  a finite free resolution over $`S` is one over $`R`.
+* {forward}`TauCeti.Module.HasFiniteFreeResolution.isStablyFree`: a projective module with a finite
+  free resolution is stably free.
+* {forward}`TauCeti.Module.hasFiniteFreeResolutionLE_one_of_isStablyFree`: a finite stably free
+  module has a finite free resolution of length at most one.
+* {forward}`TauCeti.Module.hasFiniteFreeResolution_iff_isStablyFree`: a finite projective module has
+  a finite free resolution if and only if it is stably free.
 
 ## References
 
-* S. Lang, *Algebra*, third edition, Graduate Texts in Mathematics 211, Springer (2002),
+* S. Lang, _Algebra_, third edition, Graduate Texts in Mathematics 211, Springer (2002),
   Chapter XXI, §2, Theorem 2.1 and Lemma 2.7.
-* K. S. Kedlaya, *Full faithfulness for overconvergent F-isocrystals*, §6, Propositions 6.5
+* K. S. Kedlaya, _Full faithfulness for overconvergent F-isocrystals_, §6, Propositions 6.5
   and 6.6, which apply them.
 -/
 
@@ -83,35 +91,36 @@ section Definition
 
 variable (R : Type u) [Ring R]
 
-/-- `M` has a finite free resolution of length at most `n`: for `n = 0`, `M` is finite and free;
-for `n = m + 1`, some surjection `(Fin k → R) → M` has a kernel with a finite free resolution of
-length at most `m`. Unwound, this is an exact sequence `0 → Fₙ → ⋯ → F₀ → M → 0` of finite free
-`R`-modules. -/
+/-- {lean}`M` has a finite free resolution of length at most $`n`: for $`n = 0`, {lean}`M` is finite
+and free; for $`n = m + 1`, some surjection {forward_lean}`(Fin k → R) → M` has a kernel with a
+finite free resolution of length at most $`m`. Unwound, this is an exact sequence
+$`0 \to F_n \to \cdots \to F_0 \to M \to 0` of finite free {lean}`R`-modules. -/
 def HasFiniteFreeResolutionLE : ℕ → (M : Type u) → [AddCommGroup M] → [Module R M] → Prop
   | 0, M, _, _ => Module.Finite R M ∧ Module.Free R M
   | n + 1, M, _, _ => ∃ (k : ℕ) (f : (Fin k → R) →ₗ[R] M),
       Function.Surjective f ∧ HasFiniteFreeResolutionLE n (ker f)
 
-/-- `M` has a finite free resolution `0 → Fₙ → ⋯ → F₀ → M → 0` of some length `n`. -/
+/-- {lean}`M` has a finite free resolution $`0 \to F_n \to \cdots \to F_0 \to M \to 0` of some
+length $`n`. -/
 def HasFiniteFreeResolution (M : Type u) [AddCommGroup M] [Module R M] : Prop :=
   ∃ n, HasFiniteFreeResolutionLE R n M
 
 variable {R} {M : Type u} [AddCommGroup M] [Module R M] {n : ℕ}
 
-/-- A finite free resolution of length at most `0` is a finite free module. -/
+/-- A finite free resolution of length at most $`0` is a finite free module. -/
 @[simp]
 theorem hasFiniteFreeResolutionLE_zero_iff :
     HasFiniteFreeResolutionLE R 0 M ↔ Module.Finite R M ∧ Module.Free R M :=
   Iff.rfl
 
-/-- A finite free resolution of length at most `n + 1` is a surjection from `Fin k → R` whose kernel
-has a finite free resolution of length at most `n`. -/
+/-- A finite free resolution of length at most $`n + 1` is a surjection from
+{forward_lean}`Fin k → R` whose kernel has a finite free resolution of length at most {lean}`n`. -/
 theorem hasFiniteFreeResolutionLE_succ_iff :
     HasFiniteFreeResolutionLE R (n + 1) M ↔ ∃ (k : ℕ) (f : (Fin k → R) →ₗ[R] M),
       Function.Surjective f ∧ HasFiniteFreeResolutionLE R n (ker f) :=
   Iff.rfl
 
-/-- A finite free resolution is a finite free resolution of length at most `n` for some `n`. -/
+/-- A finite free resolution is a finite free resolution of length at most $`n` for some $`n`. -/
 theorem hasFiniteFreeResolution_iff :
     HasFiniteFreeResolution R M ↔ ∃ n, HasFiniteFreeResolutionLE R n M :=
   Iff.rfl
@@ -129,9 +138,9 @@ theorem hasFiniteFreeResolutionLE_zero [Module.Finite R M] [Module.Free R M] :
 namespace HasFiniteFreeResolutionLE
 
 attribute [local instance] RingHomInvPair.of_ringEquiv RingHomInvPair.of_ringEquiv_symm in
-/-- **Finite free resolutions transport along ring isomorphisms.** If `σ : R ≃+* S` and `e : M → N`
-is a `σ`-semilinear equivalence, then `N` has a finite free resolution of length at most `n` over
-`S` when `M` has one over `R`. -/
+/-- *Finite free resolutions transport along ring isomorphisms.* If {lean}`σ : R ≃+* S` and
+$`e : M \to N` is a {lean}`σ`-semilinear equivalence, then {lean}`N` has a finite free resolution of
+length at most {lean}`n` over {lean}`S` when {lean}`M` has one over {lean}`R`. -/
 theorem of_ringEquiv {S N : Type u} [Ring S] [AddCommGroup N] [Module S N] (σ : R ≃+* S)
     (e : M ≃ₛₗ[(σ : R →+* S)] N) (h : HasFiniteFreeResolutionLE R n M) :
     HasFiniteFreeResolutionLE S n N := by
@@ -157,8 +166,9 @@ theorem of_equiv (e : M ≃ₗ[R] N) (h : HasFiniteFreeResolutionLE R n M) :
     HasFiniteFreeResolutionLE R n N :=
   of_ringEquiv (.refl R) e h
 
-/-- A surjection onto `M` from any finite free module, whose kernel has a finite free resolution of
-length at most `n`, gives a finite free resolution of `M` of length at most `n + 1`. -/
+/-- A surjection onto {lean}`M` from any finite free module, whose kernel has a finite free
+resolution of length at most {lean}`n`, gives a finite free resolution of {lean}`M` of length at
+most $`n + 1`. -/
 theorem succ_of_surjective {F : Type u} [AddCommGroup F] [Module R F] [Module.Finite R F]
     [Module.Free R F] {f : F →ₗ[R] M} (hf : Function.Surjective f)
     (h : HasFiniteFreeResolutionLE R n (ker f)) : HasFiniteFreeResolutionLE R (n + 1) M := by
@@ -169,7 +179,7 @@ theorem succ_of_surjective {F : Type u} [AddCommGroup F] [Module R F] [Module.Fi
   exact hasFiniteFreeResolutionLE_succ_iff.mpr ⟨_, f ∘ₗ e.toLinearMap, hf.comp e.surjective,
     h.of_equiv (kerEquivOfComp e (.refl R M) (by rw [LinearEquiv.refl_toLinearMap, id_comp])).symm⟩
 
-/-- A finite free resolution of length at most `n` is one of length at most `n + 1`. -/
+/-- A finite free resolution of length at most {lean}`n` is one of length at most $`n + 1`. -/
 theorem succ (h : HasFiniteFreeResolutionLE R n M) : HasFiniteFreeResolutionLE R (n + 1) M := by
   induction n generalizing M with
   | zero =>
@@ -184,15 +194,15 @@ theorem succ (h : HasFiniteFreeResolutionLE R n M) : HasFiniteFreeResolutionLE R
     obtain ⟨k, f, hf, hK⟩ := hasFiniteFreeResolutionLE_succ_iff.mp h
     exact hasFiniteFreeResolutionLE_succ_iff.mpr ⟨k, f, hf, ih hK⟩
 
-/-- **The length of a finite free resolution can be increased.** -/
+/-- *The length of a finite free resolution can be increased.* -/
 theorem mono {m : ℕ} (h : HasFiniteFreeResolutionLE R n M) (hnm : n ≤ m) :
     HasFiniteFreeResolutionLE R m M := by
   induction m, hnm using Nat.le_induction with
   | base => exact h
   | succ _ _ ih => exact ih.succ
 
-/-- A finite free resolution of length at most `n` is a resolution of length at most `n` by
-finitely generated projective modules. -/
+/-- A finite free resolution of length at most {lean}`n` is a resolution of length at most {lean}`n`
+by finitely generated projective modules. -/
 theorem isFPD (h : HasFiniteFreeResolutionLE R n M) : IsFPD R M n := by
   induction n generalizing M with
   | zero =>
@@ -206,8 +216,8 @@ theorem isFPD (h : HasFiniteFreeResolutionLE R n M) : IsFPD R M n := by
 theorem finite (h : HasFiniteFreeResolutionLE R n M) : Module.Finite R M :=
   h.isFPD.isPseudoCoherentOver.finite
 
-/-- **Horseshoe lemma.** In a short exact sequence `0 → M₁ → M → M₂ → 0`, if `M₁` and `M₂` have
-finite free resolutions of length at most `n`, so does `M`. -/
+/-- *Horseshoe lemma.* In a short exact sequence $`0 \to M_1 \to M \to M_2 \to 0`, if {lean}`M₁` and
+{lean}`M₂` have finite free resolutions of length at most {lean}`n`, so does {lean}`M`. -/
 theorem extension {M₁ M₂ : Type u} [AddCommGroup M₁] [Module R M₁] [AddCommGroup M₂]
     [Module R M₂] {f : M₁ →ₗ[R] M} {g : M →ₗ[R] M₂} (hf : Function.Injective f)
     (hg : Function.Surjective g) (hfg : Function.Exact f g)
@@ -230,14 +240,14 @@ theorem extension {M₁ M₂ : Type u} [AddCommGroup M₁] [Module R M₁] [AddC
       hf₁ hf₂
     exact succ_of_surjective hF (ih hi hp hip hK₁ hK₂)
 
-/-- Resolutions of `M` and `N` of length at most `n` give one of `M × N`. -/
+/-- Resolutions of {lean}`M` and {lean}`N` of length at most {lean}`n` give one of $`M \times N`. -/
 theorem prod (h : HasFiniteFreeResolutionLE R n M) (h' : HasFiniteFreeResolutionLE R n N) :
     HasFiniteFreeResolutionLE R n (M × N) :=
   extension LinearMap.inl_injective LinearMap.snd_surjective Function.Exact.inl_snd h h'
 
-/-- **Cokernels.** In a short exact sequence `0 → M₁ → M → M₂ → 0`, if `M₁` has a finite free
-resolution of length at most `n` and `M` one of length at most `n + 1`, then `M₂` has one of length
-at most `n + 1`. -/
+/-- *Cokernels.* In a short exact sequence $`0 \to M_1 \to M \to M_2 \to 0`, if {lean}`M₁` has a
+finite free resolution of length at most {lean}`n` and {lean}`M` one of length at most $`n + 1`,
+then {lean}`M₂` has one of length at most $`n + 1`. -/
 theorem cokernel {M₁ M₂ : Type u} [AddCommGroup M₁] [Module R M₁] [AddCommGroup M₂]
     [Module R M₂] {f : M₁ →ₗ[R] M} {g : M →ₗ[R] M₂} (hf : Function.Injective f)
     (hg : Function.Surjective g) (hfg : Function.Exact f g)
@@ -250,9 +260,10 @@ theorem cokernel {M₁ M₂ : Type u} [AddCommGroup M₁] [Module R M₁] [AddCo
   exact hasFiniteFreeResolutionLE_succ_iff.mpr ⟨k, g ∘ₗ F, hg.comp hF,
     extension hi hp hip hK (h₁.of_equiv (hfg.linearEquivOfInjective hf))⟩
 
-/-- **Removing a finite free summand.** If `M × F` has a finite free resolution of length at most
-`n` and `F` is finite free, then `M` has one of length at most `max n 1`. The length can grow from
-`0` to `1`: a stably free module that is not free is a summand of a free module. -/
+/-- *Removing a finite free summand.* If $`M \times F` has a finite free resolution of length at
+most {lean}`n` and {lean}`F` is finite free, then {lean}`M` has one of length at most
+{lean}`max n 1`. The length can grow from $`0` to $`1`: a stably free module that is not free is a
+summand of a free module. -/
 theorem of_prod {F : Type u} [AddCommGroup F] [Module R F] [Module.Finite R F] [Module.Free R F]
     (h : HasFiniteFreeResolutionLE R n (M × F)) : HasFiniteFreeResolutionLE R (max n 1) M := by
   -- `M` is the cokernel of `inr : F → M × F`.
@@ -260,9 +271,9 @@ theorem of_prod {F : Type u} [AddCommGroup F] [Module R F] [Module.Finite R F] [
   exact cokernel inr_injective fst_surjective Function.Exact.inr_fst
     (hasFiniteFreeResolutionLE_zero.mono (Nat.zero_le _)) (h.mono (by omega))
 
-/-- **Schanuel's lemma for finite free resolutions.** If `M` has a finite free resolution of length
-at most `n + 1`, then the kernel of every surjection onto `M` from a finite free module has one of
-length at most `max n 1`. -/
+/-- *Schanuel's lemma for finite free resolutions.* If {lean}`M` has a finite free resolution of
+length at most $`n + 1`, then the kernel of every surjection onto {lean}`M` from a finite free
+module has one of length at most {lean}`max n 1`. -/
 theorem ker_of_surjective {P : Type u} [AddCommGroup P] [Module R P] [Module.Finite R P]
     [Module.Free R P] {f : P →ₗ[R] M} (hf : Function.Surjective f)
     (h : HasFiniteFreeResolutionLE R (n + 1) M) :
@@ -282,9 +293,9 @@ theorem ker_of_surjective {P : Type u} [AddCommGroup P] [Module R P] [Module.Fin
     ((exact_subtype_ker_map f).prodMap_id_comp_fst.linearEquivOfInjective
       (Function.Injective.prodMap (ker f).injective_subtype Function.injective_id)).symm))
 
-/-- **Kernels.** In a short exact sequence `0 → M₁ → M → M₂ → 0`, if `M` has a finite free
-resolution of length at most `n + 1` and `M₂` one of length at most `n + 2`, then `M₁` has one of
-length at most `n + 1`. -/
+/-- *Kernels.* In a short exact sequence $`0 \to M_1 \to M \to M_2 \to 0`, if {lean}`M` has a finite
+free resolution of length at most $`n + 1` and {lean}`M₂` one of length at most $`n + 2`, then
+{lean}`M₁` has one of length at most $`n + 1`. -/
 theorem kernel {M₁ M₂ : Type u} [AddCommGroup M₁] [Module R M₁] [AddCommGroup M₂]
     [Module R M₂] {f : M₁ →ₗ[R] M} {g : M →ₗ[R] M₂} (hf : Function.Injective f)
     (hg : Function.Surjective g) (hfg : Function.Exact f g)
@@ -297,7 +308,7 @@ theorem kernel {M₁ M₂ : Type u} [AddCommGroup M₁] [Module R M₁] [AddComm
   exact (cokernel hi hp hip hK ((h₂.ker_of_surjective (f := g ∘ₗ F) (hg.comp hF)).mono
     (by omega))).of_equiv (hfg.linearEquivOfInjective hf).symm
 
-/-- **A projective module with a finite free resolution is stably free** (Lang XXI.2.1). -/
+/-- *A projective module with a finite free resolution is stably free* (Lang XXI.2.1). -/
 theorem isStablyFree [Module.Projective R M] (h : HasFiniteFreeResolutionLE R n M) :
     Module.IsStablyFree R M := by
   induction n generalizing M with
@@ -317,8 +328,9 @@ section RestrictScalars
 variable {S : Type u} [Ring S] [Module R S] [IsScalarTower R S S] [Module.Finite R S]
   [Module.Free R S] [Module S M] [IsScalarTower R S M]
 
-/-- **Finite free resolutions descend along a finite free ring map.** If `S` is a finite free
-`R`-module, a finite free resolution of length at most `n` over `S` is one over `R`. -/
+/-- *Finite free resolutions descend along a finite free ring map.* If {lean}`S` is a finite free
+{lean}`R`-module, a finite free resolution of length at most {lean}`n` over {lean}`S` is one over
+{lean}`R`. -/
 theorem trans (h : HasFiniteFreeResolutionLE S n M) : HasFiniteFreeResolutionLE R n M := by
   induction n generalizing M with
   | zero =>
@@ -339,7 +351,7 @@ end RestrictScalars
 end HasFiniteFreeResolutionLE
 
 /-- A finite stably free module has a finite free resolution of length at most one: if
-`M × N ≃ Rᵐ` with `N` finite free, then `0 → N → Rᵐ → M → 0` is one. -/
+$`M \times N \simeq R^m` with $`N` finite free, then $`0 \to N \to R^m \to M \to 0` is one. -/
 theorem hasFiniteFreeResolutionLE_one_of_isStablyFree [Module.Finite R M]
     [Module.IsStablyFree R M] : HasFiniteFreeResolutionLE R 1 M := by
   obtain ⟨N, _, _, _, _, _⟩ := Module.IsStablyFree.exist_free_prod R M
@@ -368,23 +380,24 @@ theorem finitePresentation (h : HasFiniteFreeResolution R M) : Module.FinitePres
   let ⟨_, h⟩ := hasFiniteFreeResolution_iff.mp h
   h.isFPD.isPseudoCoherentOver.finitePresentation le_top
 
-/-- Resolutions of `M` and `N` give one of `M × N`. -/
+/-- Resolutions of {lean}`M` and {lean}`N` give one of $`M \times N`. -/
 theorem prod (h : HasFiniteFreeResolution R M) (h' : HasFiniteFreeResolution R N) :
     HasFiniteFreeResolution R (M × N) :=
   let ⟨a, h⟩ := hasFiniteFreeResolution_iff.mp h
   let ⟨b, h'⟩ := hasFiniteFreeResolution_iff.mp h'
   ((h.mono (le_max_left a b)).prod (h'.mono (le_max_right a b))).hasFiniteFreeResolution
 
-/-- **Schanuel's lemma.** If `M` has a finite free resolution, so does the kernel of every
-surjection onto `M` from a finite free module. -/
+/-- *Schanuel's lemma.* If {lean}`M` has a finite free resolution, so does the kernel of every
+surjection onto {lean}`M` from a finite free module. -/
 theorem ker_of_surjective {P : Type u} [AddCommGroup P] [Module R P] [Module.Finite R P]
     [Module.Free R P] {f : P →ₗ[R] M} (hf : Function.Surjective f)
     (h : HasFiniteFreeResolution R M) : HasFiniteFreeResolution R (ker f) :=
   let ⟨n, h⟩ := hasFiniteFreeResolution_iff.mp h
   ((h.mono n.le_succ).ker_of_surjective hf).hasFiniteFreeResolution
 
-/-- **Finite free resolutions descend along a finite free ring map.** If `S` is a finite free
-`R`-module, an `S`-module with a finite free resolution over `S` has one over `R`. -/
+/-- *Finite free resolutions descend along a finite free ring map.* If {lean}`S` is a finite free
+{lean}`R`-module, an {lean}`S`-module with a finite free resolution over {lean}`S` has one over
+{lean}`R`. -/
 theorem trans {S : Type u} [Ring S] [Module R S] [IsScalarTower R S S] [Module.Finite R S]
     [Module.Free R S] [Module S M] [IsScalarTower R S M] (h : HasFiniteFreeResolution S M) :
     HasFiniteFreeResolution R M :=
@@ -396,8 +409,9 @@ section TwoOutOfThree
 variable {M₁ M₂ : Type u} [AddCommGroup M₁] [Module R M₁] [AddCommGroup M₂] [Module R M₂]
   {f : M₁ →ₗ[R] M} {g : M →ₗ[R] M₂}
 
-/-- **Two out of three, extensions** (Lang XXI.2.7). In a short exact sequence
-`0 → M₁ → M → M₂ → 0`, if `M₁` and `M₂` have finite free resolutions, so does `M`. -/
+/-- *Two out of three, extensions* (Lang XXI.2.7). In a short exact sequence
+$`0 \to M_1 \to M \to M_2 \to 0`, if {lean}`M₁` and {lean}`M₂` have finite free resolutions, so does
+{lean}`M`. -/
 theorem extension (hf : Function.Injective f) (hg : Function.Surjective g)
     (hfg : Function.Exact f g) (h₁ : HasFiniteFreeResolution R M₁)
     (h₂ : HasFiniteFreeResolution R M₂) : HasFiniteFreeResolution R M :=
@@ -406,8 +420,9 @@ theorem extension (hf : Function.Injective f) (hg : Function.Surjective g)
   (HasFiniteFreeResolutionLE.extension hf hg hfg (h₁.mono (le_max_left a b))
     (h₂.mono (le_max_right a b))).hasFiniteFreeResolution
 
-/-- **Two out of three, cokernels** (Lang XXI.2.7). In a short exact sequence
-`0 → M₁ → M → M₂ → 0`, if `M₁` and `M` have finite free resolutions, so does `M₂`. -/
+/-- *Two out of three, cokernels* (Lang XXI.2.7). In a short exact sequence
+$`0 \to M_1 \to M \to M_2 \to 0`, if {lean}`M₁` and {lean}`M` have finite free resolutions, so does
+{lean}`M₂`. -/
 theorem cokernel (hf : Function.Injective f) (hg : Function.Surjective g)
     (hfg : Function.Exact f g) (h₁ : HasFiniteFreeResolution R M₁)
     (h : HasFiniteFreeResolution R M) : HasFiniteFreeResolution R M₂ :=
@@ -416,8 +431,9 @@ theorem cokernel (hf : Function.Injective f) (hg : Function.Surjective g)
   (HasFiniteFreeResolutionLE.cokernel hf hg hfg (h₁.mono (le_max_left a b))
     (h.mono (by omega))).hasFiniteFreeResolution
 
-/-- **Two out of three, kernels** (Lang XXI.2.7). In a short exact sequence
-`0 → M₁ → M → M₂ → 0`, if `M` and `M₂` have finite free resolutions, so does `M₁`. -/
+/-- *Two out of three, kernels* (Lang XXI.2.7). In a short exact sequence
+$`0 \to M_1 \to M \to M_2 \to 0`, if {lean}`M` and {lean}`M₂` have finite free resolutions, so does
+{lean}`M₁`. -/
 theorem kernel (hf : Function.Injective f) (hg : Function.Surjective g)
     (hfg : Function.Exact f g) (h : HasFiniteFreeResolution R M)
     (h₂ : HasFiniteFreeResolution R M₂) : HasFiniteFreeResolution R M₁ :=
@@ -428,7 +444,7 @@ theorem kernel (hf : Function.Injective f) (hg : Function.Surjective g)
 
 end TwoOutOfThree
 
-/-- **A projective module with a finite free resolution is stably free** (Lang XXI.2.1). -/
+/-- *A projective module with a finite free resolution is stably free* (Lang XXI.2.1). -/
 theorem isStablyFree [Module.Projective R M] (h : HasFiniteFreeResolution R M) :
     Module.IsStablyFree R M :=
   let ⟨_, h⟩ := hasFiniteFreeResolution_iff.mp h
@@ -436,9 +452,9 @@ theorem isStablyFree [Module.Projective R M] (h : HasFiniteFreeResolution R M) :
 
 end HasFiniteFreeResolution
 
-/-- **A finite projective module has a finite free resolution if and only if it is stably free**
+/-- *A finite projective module has a finite free resolution if and only if it is stably free*
 (Lang XXI.2.1). It then has one of length at most one, by
-`TauCeti.Module.hasFiniteFreeResolutionLE_one_of_isStablyFree`. -/
+{name}`TauCeti.Module.hasFiniteFreeResolutionLE_one_of_isStablyFree`. -/
 theorem hasFiniteFreeResolution_iff_isStablyFree [Module.Finite R M] [Module.Projective R M] :
     HasFiniteFreeResolution R M ↔ Module.IsStablyFree R M :=
   ⟨HasFiniteFreeResolution.isStablyFree,

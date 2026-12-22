@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Module.Projective
 public import Mathlib.Algebra.Regular.SMul
 
+set_option doc.verso true
+
 /-!
 # Regular scalars on projective modules
 

@@ -13,10 +13,12 @@ import Mathlib.Algebra.Algebra.Bilinear
 import TauCeti.Algebra.MonoidAlgebra.MapDomain
 import TauCeti.Algebra.MonoidAlgebra.Units
 
+set_option doc.verso true
+
 /-!
 # Support submodules of additive monoid algebras
 
-Mathlib's `AddMonoidAlgebra.supported` fixes the set of allowed exponents in a monoid algebra.
+Mathlib's {name}`AddMonoidAlgebra.supported` fixes the set of allowed exponents in a monoid algebra.
 The supported characters form a basis, so extending scalars changes only their coefficients.
 Convolution restricts to a bilinear map whenever addition of exponents lands in the target
 support set. An additive submonoid acts on a support submodule when its exponents preserve
@@ -47,7 +49,8 @@ section Basis
 
 variable [Semiring R] (s : Set M)
 
-/-- The monomial basis of the submodule supported on `s`, indexed by the elements of `s`. -/
+/-- The monomial basis of the submodule supported on {lean}`s`, indexed by the elements of
+{lean}`s`. -/
 noncomputable def basisSupported : Module.Basis s R (supported R R s) :=
   Module.Basis.ofRepr (supportedEquivFinsupp s)
 
@@ -216,8 +219,8 @@ section Translate
 
 variable [Semiring R] [AddGroup M] (P : AddSubmonoid M) {s : Set M} {m : M}
 
-/-- Multiplying by the monomial at `m` identifies the submonoid algebra with the module
-supported on its right translate by `m`. -/
+/-- Multiplying by the monomial at {lean}`m` identifies the submonoid algebra with the module
+supported on its right translate by {lean}`m`. -/
 noncomputable def supportedAddSingletonEquiv (hs : s = (P : Set M) + {m}) :
     letI := supportedModule (R := R) P (P.add_subset_of_eq_add_singleton hs)
     AddMonoidAlgebra R P ≃ₗ[AddMonoidAlgebra R P] supported R R s := by

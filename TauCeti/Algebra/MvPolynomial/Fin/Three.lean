@@ -10,27 +10,31 @@ public import Mathlib.Data.Fin.VecNotation
 -- Proof-only: evaluating a two-variable monomial, and exponents in three variables.
 import TauCeti.Algebra.MvPolynomial.Fin.Two
 import TauCeti.Data.Finsupp.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two-variable polynomials substituted into three variables
 
-For a polynomial `g(X, Y)` in two variables, this file computes the coefficient of `XⁱYʲZᵏ` in the
-four three-variable polynomials `g(X + Y, Z)`, `g(X, Y + Z)`, `g(X, Y)` and `g(Y, Z)` in terms of
-the coefficients of `g`. These are the four terms of the additive 2-cocycle identity
-`g(X, Y) + g(X + Y, Z) = g(X, Y + Z) + g(Y, Z)`, so these formulas turn that identity into linear
-equations on the coefficients of `g`.
+For a polynomial $`g(X, Y)` in two variables, this file computes the coefficient of $`X^iY^jZ^k` in
+the four three-variable polynomials $`g(X + Y, Z)`, $`g(X, Y + Z)`, $`g(X, Y)` and $`g(Y, Z)` in
+terms of the coefficients of $`g`. These are the four terms of the additive 2-cocycle identity
+$`g(X, Y) + g(X + Y, Z) = g(X, Y + Z) + g(Y, Z)`, so these formulas turn that identity into linear
+equations on the coefficients of $`g`.
 
 ## Main results
 
-* `MvPolynomial.coeff_add_pow_mul_X_pow_fin_three`,
-  `MvPolynomial.coeff_X_pow_mul_X_pow_fin_three`: the coefficients of `(X a + X b) ^ m * X c ^ k`
-  and `X a ^ m * X c ^ k` for distinct `a, b, c : Fin 3`.
-* `MvPolynomial.coeff_aeval_X_add_X_X`: the coefficient of `XⁱYʲZᵏ` in `g(X + Y, Z)` is
-  `(i + j).choose i` times that of `Xⁱ⁺ʲYᵏ` in `g`.
-* `MvPolynomial.coeff_aeval_X_X_add_X`: the coefficient of `XⁱYʲZᵏ` in `g(X, Y + Z)` is
-  `(j + k).choose j` times that of `XⁱYʲ⁺ᵏ` in `g`.
-* `MvPolynomial.coeff_aeval_X_zero_X_one`, `MvPolynomial.coeff_aeval_X_one_X_two`: the
-  coefficients of `g(X, Y)` and `g(Y, Z)`.
+* {forward}`MvPolynomial.coeff_add_pow_mul_X_pow_fin_three`,
+  {forward}`MvPolynomial.coeff_X_pow_mul_X_pow_fin_three`: the coefficients of
+  $`(X(a) + X(b))^m \cdot X(c)^k` and $`X(a)^m \cdot X(c)^k` for distinct $`a, b, c` in
+  {lean}`Fin 3`.
+* {forward}`MvPolynomial.coeff_aeval_X_add_X_X`: the coefficient of $`X^iY^jZ^k` in $`g(X + Y, Z)`
+  is $`\binom{i+j}{i}` times that of $`X^{i+j}Y^k` in $`g`.
+* {forward}`MvPolynomial.coeff_aeval_X_X_add_X`: the coefficient of $`X^iY^jZ^k` in $`g(X, Y + Z)`
+  is $`\binom{j+k}{j}` times that of $`X^iY^{j+k}` in $`g`.
+* {forward}`MvPolynomial.coeff_aeval_X_zero_X_one`, {forward}`MvPolynomial.coeff_aeval_X_one_X_two`:
+  the coefficients of $`g(X, Y)` and $`g(Y, Z)`.
 -/
 
 public section
@@ -39,7 +43,7 @@ namespace MvPolynomial
 
 variable {R : Type*} [CommSemiring R]
 
-/-- The coefficients of `(X a + X b) ^ m * X c ^ k` in three variables `a, b, c`. -/
+/-- The coefficients of $`(X(a) + X(b))^m \cdot X(c)^k` in three variables $`a, b, c`. -/
 theorem coeff_add_pow_mul_X_pow_fin_three {a b c : Fin 3} (hab : a ≠ b) (hac : a ≠ c)
     (hbc : b ≠ c) (m k : ℕ) (d : Fin 3 →₀ ℕ) :
     ((X a + X b) ^ m * X c ^ k : MvPolynomial (Fin 3) R).coeff d =
@@ -66,7 +70,7 @@ theorem coeff_add_pow_mul_X_pow_fin_three {a b c : Fin 3} (hab : a ≠ b) (hac :
     rw [Finset.mem_range] at hl
     rw [ite_eq_right (by omega)]
 
-/-- The coefficients of `X a ^ m * X c ^ k` in three variables `a, b, c`. -/
+/-- The coefficients of $`X(a)^m \cdot X(c)^k` in three variables $`a, b, c`. -/
 theorem coeff_X_pow_mul_X_pow_fin_three {a b c : Fin 3} (hab : a ≠ b) (hac : a ≠ c)
     (hbc : b ≠ c) (m k : ℕ) (d : Fin 3 →₀ ℕ) :
     (X a ^ m * X c ^ k : MvPolynomial (Fin 3) R).coeff d =
@@ -76,8 +80,8 @@ theorem coeff_X_pow_mul_X_pow_fin_three {a b c : Fin 3} (hab : a ≠ b) (hac : a
   simp only [Finsupp.ext_iff_of_fin_three hab hac hbc]
   simp [hac, hbc, hab.symm, hac.symm, eq_comm]
 
-/-- The coefficient of `XⁱYʲZᵏ` in `g(X + Y, Z)` is `(i + j).choose i` times that of `Xⁱ⁺ʲYᵏ`
-in `g`. -/
+/-- The coefficient of $`X^iY^jZ^k` in $`g(X + Y, Z)` is $`\binom{i+j}{i}` times that of
+$`X^{i+j}Y^k` in {lean}`g`. -/
 theorem coeff_aeval_X_add_X_X (g : MvPolynomial (Fin 2) R) (d : Fin 3 →₀ ℕ) :
     (aeval ![X 0 + X 1, X 2] g).coeff d =
       (d 0 + d 1).choose (d 0) *
@@ -91,8 +95,8 @@ theorem coeff_aeval_X_add_X_X (g : MvPolynomial (Fin 2) R) (d : Fin 3 →₀ ℕ
     split_ifs <;> simp_all [mul_comm]
   | add p q hp hq => simp [hp, hq, mul_add]
 
-/-- The coefficient of `XⁱYʲZᵏ` in `g(X, Y + Z)` is `(j + k).choose j` times that of `XⁱYʲ⁺ᵏ`
-in `g`. -/
+/-- The coefficient of $`X^iY^jZ^k` in $`g(X, Y + Z)` is $`\binom{j+k}{j}` times that of
+$`X^iY^{j+k}` in {lean}`g`. -/
 theorem coeff_aeval_X_X_add_X (g : MvPolynomial (Fin 2) R) (d : Fin 3 →₀ ℕ) :
     (aeval ![X 0, X 1 + X 2] g).coeff d =
       (d 1 + d 2).choose (d 1) *
@@ -106,8 +110,8 @@ theorem coeff_aeval_X_X_add_X (g : MvPolynomial (Fin 2) R) (d : Fin 3 →₀ ℕ
     split_ifs <;> simp_all [mul_comm]
   | add p q hp hq => simp [hp, hq, mul_add]
 
-/-- The coefficient of `XⁱYʲZᵏ` in `g(X, Y)` is that of `XⁱYʲ` in `g` if `k = 0`, and `0`
-otherwise. -/
+/-- The coefficient of $`X^iY^jZ^k` in $`g(X, Y)` is that of $`X^iY^j` in {lean}`g` if $`k = 0`, and
+$`0` otherwise. -/
 theorem coeff_aeval_X_zero_X_one (g : MvPolynomial (Fin 2) R) (d : Fin 3 →₀ ℕ) :
     (aeval ![X 0, X 1] g).coeff d =
       if d 2 = 0 then g.coeff (Finsupp.single 0 (d 0) + Finsupp.single 1 (d 1)) else 0 := by
@@ -120,8 +124,8 @@ theorem coeff_aeval_X_zero_X_one (g : MvPolynomial (Fin 2) R) (d : Fin 3 →₀ 
     split_ifs <;> simp_all
   | add p q hp hq => simp [hp, hq, ite_add_ite]
 
-/-- The coefficient of `XⁱYʲZᵏ` in `g(Y, Z)` is that of `XʲYᵏ` in `g` if `i = 0`, and `0`
-otherwise. -/
+/-- The coefficient of $`X^iY^jZ^k` in $`g(Y, Z)` is that of $`X^jY^k` in {lean}`g` if $`i = 0`, and
+$`0` otherwise. -/
 theorem coeff_aeval_X_one_X_two (g : MvPolynomial (Fin 2) R) (d : Fin 3 →₀ ℕ) :
     (aeval ![X 1, X 2] g).coeff d =
       if d 0 = 0 then g.coeff (Finsupp.single 0 (d 1) + Finsupp.single 1 (d 2)) else 0 := by

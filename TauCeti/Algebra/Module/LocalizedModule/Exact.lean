@@ -7,11 +7,14 @@ module
 
 public import Mathlib.Algebra.FiveLemma
 public import Mathlib.Algebra.Module.LocalizedModule.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The five lemma for localizations of modules
 
-Consider a commutative ladder of `R`-modules with exact rows
+Consider a commutative ladder of $`R`-modules with exact rows
 
 ```
 M₁ --f₁--> M₂ --f₂--> M₃ --f₃--> M₄ --f₄--> M₅
@@ -21,18 +24,18 @@ v          v          v          v          v
 N₁ --g₁--> N₂ --g₂--> N₃ --g₃--> N₄ --g₄--> N₅
 ```
 
-If the four outer vertical maps are localizations at a submonoid `S`, then so is the middle one
-(`IsLocalizedModule.of_exact`). Localization is exact, so the localized top row maps to the bottom
-row by a ladder whose outer maps are isomorphisms, and the five lemma applies; the elements of `S`
-act invertibly on `N₃` by the five lemma for the ladder given by multiplication by `s` on the
-bottom row.
+If the four outer vertical maps are localizations at a submonoid $`S`, then so is the middle one
+({forward}`IsLocalizedModule.of_exact`). Localization is exact, so the localized top row maps to the
+bottom row by a ladder whose outer maps are isomorphisms, and the five lemma applies; the elements
+of $`S` act invertibly on $`N_3` by the five lemma for the ladder given by multiplication by $`s` on
+the bottom row.
 
 This is how the localization property of a long exact sequence of cohomology groups propagates
 from the outer terms to the middle one: for instance, for a quasi-coherent sheaf on a
 quasi-compact quasi-separated scheme it propagates along the Mayer–Vietoris sequence.
 
 The degenerate case of a map between zero modules is recorded as
-`IsLocalizedModule.of_subsingleton`.
+{forward}`IsLocalizedModule.of_subsingleton`.
 -/
 
 public section
@@ -64,9 +67,9 @@ variable {M₁ M₂ M₃ M₄ M₅ N₁ N₂ N₃ N₄ N₅ : Type*}
   {i₁ : M₁ →ₗ[R] N₁} {i₂ : M₂ →ₗ[R] N₂} {i₃ : M₃ →ₗ[R] N₃} {i₄ : M₄ →ₗ[R] N₄}
   {i₅ : M₅ →ₗ[R] N₅}
 
-/-- **The five lemma for localizations.** In a commutative ladder of modules with exact rows
-`M₁ → M₂ → M₃ → M₄ → M₅` and `N₁ → N₂ → N₃ → N₄ → N₅`, if the four outer vertical maps are
-localizations at `S`, then so is the middle one `i₃ : M₃ → N₃`. -/
+/-- *The five lemma for localizations.* In a commutative ladder of modules with exact rows
+$`M_1 \to M_2 \to M_3 \to M_4 \to M_5` and $`N_1 \to N_2 \to N_3 \to N_4 \to N_5`, if the four outer
+vertical maps are localizations at {lean}`S`, then so is the middle one $`i_3 : M_3 \to N_3`. -/
 theorem of_exact (hc₁ : g₁ ∘ₗ i₁ = i₂ ∘ₗ f₁) (hc₂ : g₂ ∘ₗ i₂ = i₃ ∘ₗ f₂)
     (hc₃ : g₃ ∘ₗ i₃ = i₄ ∘ₗ f₃) (hc₄ : g₄ ∘ₗ i₄ = i₅ ∘ₗ f₄)
     (hf₁ : Function.Exact f₁ f₂) (hf₂ : Function.Exact f₂ f₃) (hf₃ : Function.Exact f₃ f₄)

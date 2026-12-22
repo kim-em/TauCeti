@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Module.GradedModule.Internal
 public import TauCeti.LinearAlgebra.Graded.Multilinear
 public import Mathlib.LinearAlgebra.Multilinear.DFinsupp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degreewise multilinear operations
@@ -17,18 +20,19 @@ multilinear maps on their homogeneous pieces, with output degree the sum of the 
 plus the degree of the operation. The input modules may differ from slot to slot, as happens
 for composable morphisms in a graded linear quiver.
 
-`InternalGrading.homogeneousMultilinearEquiv` gives this equivalence without degree casts in its
-interface. Its inverse extends a degreewise family uniquely to the total modules. The extension
-uses Mathlib's `MultilinearMap.dfinsuppFamily`, `DFinsupp.lsum`, and
-`DirectSum.decomposeLinearEquiv`, so it works over an arbitrary semiring.
+{forward (full := TauCeti.InternalGrading.homogeneousMultilinearEquiv)}`InternalGrading.homogeneousMultilinearEquiv`
+gives this equivalence without degree casts in its interface. Its inverse extends a degreewise
+family uniquely to the total modules. The extension uses Mathlib's
+{name}`MultilinearMap.dfinsuppFamily`, {name}`DFinsupp.lsum`, and
+{name}`DirectSum.decomposeLinearEquiv`, so it works over an arbitrary semiring.
 
 The degreewise presentation also allows changes of coordinates using Mathlib's
-`LinearEquiv.multilinearMapCongrLeft` and `LinearEquiv.multilinearMapCongrRight` on the relevant
-pieces, rather than transports of dependent functions.
+{name}`LinearEquiv.multilinearMapCongrLeft` and {name}`LinearEquiv.multilinearMapCongrRight` on the
+relevant pieces, rather than transports of dependent functions.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.1 and 7.1.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.1 and 7.1.
 -/
 
 public section
@@ -81,7 +85,7 @@ theorem multilinearMap_ext {f g : MultilinearMap (RingHom.id R) M N}
 
 /-- Multilinear maps in finitely many slots of one graded module are determined by their values
 on homogeneous tuples whose degrees are recorded by a family indexed by the naturals, as for
-operations whose inputs are indexed by `ℕ`. -/
+operations whose inputs are indexed by $`\mathbb{N}`. -/
 theorem multilinearMap_ext_nat {n : ℕ} {P : Type*} [AddCommMonoid P] [Module R P]
     (G : InternalGrading R P ℤ) {f g : MultilinearMap (RingHom.id R) (fun _ : Fin n ↦ P) N}
     (h : ∀ (d : ℕ → ℤ) (x : Fin n → P), (∀ i : Fin n, x i ∈ G.piece (d i)) → f x = g x) :
@@ -150,8 +154,8 @@ variable (G : ∀ i, InternalGrading R (M i) ℤ) (ℬ : ℤ → Submodule R N)
 
 variable [Fintype ι]
 
-/-- Degree-`q` homogeneous multilinear maps on the total modules are equivalent to arbitrary
-families of multilinear maps on the homogeneous pieces with output degree `∑ i, d i + q`.
+/-- Degree-{lean}`q` homogeneous multilinear maps on the total modules are equivalent to arbitrary
+families of multilinear maps on the homogeneous pieces with output degree $`\sum_i d(i) + q`.
 The target needs only a family of submodules, and no compatibility condition between distinct
 degree tuples is needed. -/
 noncomputable def homogeneousMultilinearEquiv (q : ℤ) :

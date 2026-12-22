@@ -10,33 +10,46 @@ public import TauCeti.Algebra.MonoidAlgebra.Basis
 public import Mathlib.Algebra.MonoidAlgebra.MapDomain
 public import Mathlib.RingTheory.Localization.Basic
 public import Mathlib.Logic.Equiv.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partially Laurent coefficient rings
 
 Partially Laurent rings allow a chosen subset of variables to be inverted while the other
 variables remain polynomial. They serve as ground rings for cluster algebras when only some
-frozen variables are inverted. The scalar coefficient semiring is denoted by `R`.
+frozen variables are inverted. The scalar coefficient semiring is denoted by $`R`.
 
 `partiallyLaurent R S` is the subalgebra of the full Laurent ring spanned by monomials whose
-exponents outside `S` are nonnegative. `partiallyLaurentBasis` gives unique coordinates in
-these monomials. `toPartiallyLaurent` embeds polynomials, and `partiallyLaurentEmptyEquiv`
-identifies the case `S = ∅` with the polynomial ring. `isLocalization_partiallyLaurent` and
-`isLocalization_partiallyLaurent_of_subset` invert the selected variables and then any newly
-selected variables. `partialCoeffMap` transports these constructions along coefficient maps,
-including noninjective maps. `partialAeval` evaluates in a commutative algebra with units
-required only for selected variables. `partiallyLaurent_eq_adjoin` and
-`partiallyLaurent_le_iff` characterize generation by the
-variables and selected inverse variables. Algebra maps to arbitrary, possibly noncommutative,
-semiring targets are determined by the polynomial variables. Variable maps preserving the
-selected sets give `partialRename`, and bijections reindex the selected sets by their images.
+exponents outside $`S` are nonnegative.
+{forward (full := TauCeti.LaurentRing.partiallyLaurentBasis)}`partiallyLaurentBasis` gives unique
+coordinates in these monomials.
+{forward (full := TauCeti.LaurentRing.toPartiallyLaurent)}`toPartiallyLaurent` embeds polynomials,
+and {forward (full := TauCeti.LaurentRing.partiallyLaurentEmptyEquiv)}`partiallyLaurentEmptyEquiv`
+identifies the case $`S = \emptyset` with the polynomial ring.
+{forward (full := TauCeti.LaurentRing.isLocalization_partiallyLaurent)}`isLocalization_partiallyLaurent`
+and
+{forward (full := TauCeti.LaurentRing.isLocalization_partiallyLaurent_of_subset)}`isLocalization_partiallyLaurent_of_subset`
+invert the selected variables and then any newly selected variables.
+{forward (full := TauCeti.LaurentRing.partialCoeffMap)}`partialCoeffMap` transports these
+constructions along coefficient maps, including noninjective maps.
+{forward (full := TauCeti.LaurentRing.partialAeval)}`partialAeval` evaluates in a commutative
+algebra with units required only for selected variables.
+{forward (full := TauCeti.LaurentRing.partiallyLaurent_eq_adjoin)}`partiallyLaurent_eq_adjoin` and
+{forward (full := TauCeti.LaurentRing.partiallyLaurent_le_iff)}`partiallyLaurent_le_iff`
+characterize generation by the variables and selected inverse variables. Algebra maps to arbitrary,
+possibly noncommutative, semiring targets are determined by the polynomial variables. Variable maps
+preserving the selected sets give
+{forward (full := TauCeti.LaurentRing.partialRename)}`partialRename`, and bijections reindex the
+selected sets by their images.
 
 The variable and inverted sets may both be infinite: each element has finite support. The
 construction and localization theorems work over any commutative coefficient semiring.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras IV: Coefficients*, §2.
+* S. Fomin and A. Zelevinsky, _Cluster algebras IV: Coefficients_, §2.
 -/
 
 public section
@@ -45,7 +58,7 @@ namespace TauCeti.LaurentRing
 
 variable {K : Type*}
 
-/-- Exponents of monomials whose negative powers use only variables in `S`. -/
+/-- Exponents of monomials whose negative powers use only variables in {lean}`S`. -/
 def nonnegOutside (S : Set K) : AddSubmonoid (K →₀ ℤ) where
   carrier := {m | ∀ i ∉ S, 0 ≤ m i}
   zero_mem' := by simp
@@ -57,8 +70,8 @@ theorem mem_nonnegOutside {S : Set K} {m : K →₀ ℤ} :
 
 variable (R : Type*) [CommSemiring R] (S : Set K)
 
-/-- The injective `R`-algebra map from the monoid algebra of `nonnegOutside S` to
-`LaurentRing R K`, induced by the inclusion of the permitted exponents. -/
+/-- The injective {lean}`R`-algebra map from the monoid algebra of {lean}`nonnegOutside S` to
+{lean}`LaurentRing R K`, induced by the inclusion of the permitted exponents. -/
 noncomputable def partialInclusion :
     AddMonoidAlgebra R (nonnegOutside S) →ₐ[R] LaurentRing R K :=
   AddMonoidAlgebra.mapDomainAlgHom R R (nonnegOutside S).subtype
@@ -67,7 +80,8 @@ theorem partialInclusion_apply (p : AddMonoidAlgebra R (nonnegOutside S)) :
     partialInclusion R S p = AddMonoidAlgebra.mapDomain Subtype.val p := by
   simp [partialInclusion]
 
-/-- The partially Laurent subalgebra permits negative powers exactly in the variables in `S`. -/
+/-- The partially Laurent subalgebra permits negative powers exactly in the variables in {lean}`S`.
+-/
 noncomputable def partiallyLaurent : Subalgebra R (LaurentRing R K) :=
   (partialInclusion R S).range
 
@@ -300,7 +314,7 @@ theorem exists_coe_mul_toLaurent_monomial (f : partiallyLaurent R S) :
   exact ⟨n, fun i hi ↦ hn i (fun m hm ↦ mem_partiallyLaurent_iff.1 f.property m hm i hi),
     p, hp⟩
 
-/-- The multiplicative submonoid of polynomials generated by the variables indexed by `S`. -/
+/-- The multiplicative submonoid of polynomials generated by the variables indexed by {lean}`S`. -/
 noncomputable def partialDenominators (R : Type*) [CommSemiring R] (S : Set K) :
     Submonoid (MvPolynomial K R) :=
   Submonoid.closure (MvPolynomial.X '' S)

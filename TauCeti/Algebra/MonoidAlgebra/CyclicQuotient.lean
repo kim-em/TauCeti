@@ -8,30 +8,38 @@ module
 public import Mathlib.Algebra.MonoidAlgebra.MapDomain
 public import Mathlib.Algebra.MonoidAlgebra.Module
 public import TauCeti.Algebra.Algebra.CyclicQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclic quotient of a group ring: the identity-coefficient functional
 
-For a group `G` and an arbitrary ring `Λ`, the identity-coefficient map `x ↦ x.coeff 1` on the
-group ring `Λ[G]` is symmetric on products modulo the commutator subgroup `[Λ, Λ]`, so it kills
-`[Λ[G], Λ[G]]` and descends to an additive linear functional
-`TauCeti.MonoidAlgebra.cyclicCoeffOne Λ G : Λ[G] / [Λ[G], Λ[G]] →ₗ[ℤ] Λ / [Λ, Λ]`.
+For a group $`G` and an arbitrary ring $`\Lambda`, the identity-coefficient map
+$`x \mapsto \operatorname{coeff}(x, 1)` on the group ring $`\Lambda[G]` is symmetric on products
+modulo the commutator subgroup $`[\Lambda, \Lambda]`, so it kills $`[\Lambda[G], \Lambda[G]]` and
+descends to an additive linear functional
+{forward}`TauCeti.MonoidAlgebra.cyclicCoeffOne`
+$`\Lambda[G] / [\Lambda[G], \Lambda[G]] \to_{\mathbb{Z}} \Lambda / [\Lambda, \Lambda]`.
 
 ## Main definitions
 
-* `TauCeti.MonoidAlgebra.cyclicCoeffOne`: the identity-coefficient map
-  `Λ[G] / [Λ[G], Λ[G]] →ₗ[ℤ] Λ / [Λ, Λ]`.
+* {forward}`TauCeti.MonoidAlgebra.cyclicCoeffOne`: the identity-coefficient map
+  $`\Lambda[G] / [\Lambda[G], \Lambda[G]] \to_{\mathbb{Z}} \Lambda / [\Lambda, \Lambda]`.
 
 ## Main results
 
-* `MonoidAlgebra.commutatorSubmodule_mkQ_coeff_one_mul_comm`: modulo `[Λ, Λ]`, `(x * y).coeff 1`
-  equals `(y * x).coeff 1`.
-* `MonoidAlgebra.coeff_one_mem_commutatorSubmodule`: elements of `[Λ[G], Λ[G]]` have identity
-  coefficient in `[Λ, Λ]`.
-* `TauCeti.MonoidAlgebra.cyclicCoeffOne_mk`: evaluation of `cyclicCoeffOne` on quotient classes.
-* `TauCeti.MonoidAlgebra.cyclicCoeffOne_mapRingHom`: naturality in ring homomorphisms `Λ →+* Λ'`.
-* `TauCeti.MonoidAlgebra.cyclicCoeffOne_mapDomainRingHom_of_injective`: pushing forward along an
-  injective group homomorphism `H →* G` preserves `cyclicCoeffOne`.
+* {forward}`MonoidAlgebra.commutatorSubmodule_mkQ_coeff_one_mul_comm`: modulo $`[\Lambda, \Lambda]`,
+  $`\operatorname{coeff}(x y, 1)` equals $`\operatorname{coeff}(y x, 1)`.
+* {forward}`MonoidAlgebra.coeff_one_mem_commutatorSubmodule`: elements of
+  $`[\Lambda[G], \Lambda[G]]` have identity coefficient in $`[\Lambda, \Lambda]`.
+* {forward}`TauCeti.MonoidAlgebra.cyclicCoeffOne_mk`: evaluation of
+  {forward (full := TauCeti.MonoidAlgebra.cyclicCoeffOne)}`cyclicCoeffOne` on quotient classes.
+* {forward}`TauCeti.MonoidAlgebra.cyclicCoeffOne_mapRingHom`: naturality in ring homomorphisms
+  $`\Lambda \to \Lambda'`.
+* {forward}`TauCeti.MonoidAlgebra.cyclicCoeffOne_mapDomainRingHom_of_injective`: pushing forward
+  along an injective group homomorphism $`H \to G` preserves
+  {forward (full := TauCeti.MonoidAlgebra.cyclicCoeffOne)}`cyclicCoeffOne`.
 
 ## References
 
@@ -48,7 +56,8 @@ section CyclicCoeffOne
 
 variable {Λ G : Type*} [Ring Λ] [Group G]
 
-/-- Modulo `[Λ, Λ]`, the identity coefficient of a product in `Λ[G]` is symmetric. -/
+/-- Modulo $`[\Lambda, \Lambda]`, the identity coefficient of a product in $`\Lambda[G]` is
+symmetric. -/
 theorem commutatorSubmodule_mkQ_coeff_one_mul_comm (x y : Λ[G]) :
     (TauCeti.commutatorSubmodule ℤ Λ).mkQ ((x * y).coeff 1) =
       (TauCeti.commutatorSubmodule ℤ Λ).mkQ ((y * x).coeff 1) := by
@@ -69,7 +78,8 @@ theorem commutatorSubmodule_mkQ_coeff_one_mul_comm (x y : Λ[G]) :
       · simp [Finsupp.single_eq_of_ne (Ne.symm hgh),
           Finsupp.single_eq_of_ne (Ne.symm (mt mul_eq_one_comm.1 hgh))]
 
-/-- The identity coefficient of any element in `[Λ[G], Λ[G]]` belongs to `[Λ, Λ]`. -/
+/-- The identity coefficient of any element in $`[\Lambda[G], \Lambda[G]]` belongs to
+$`[\Lambda, \Lambda]`. -/
 theorem coeff_one_mem_commutatorSubmodule {x : Λ[G]}
     (hx : x ∈ TauCeti.commutatorSubmodule ℤ Λ[G]) :
     x.coeff 1 ∈ TauCeti.commutatorSubmodule ℤ Λ := by
@@ -92,8 +102,9 @@ section CyclicCoeffOne
 
 variable (Λ G : Type*) [Ring Λ] [Group G]
 
-/-- **The identity-coefficient map on cyclic quotients**
-`ε : Λ[G] / [Λ[G], Λ[G]] →ₗ[ℤ] Λ / [Λ, Λ]` (Stacks Project, Section 64.15, Lemma 64.15.1). -/
+/-- *The identity-coefficient map on cyclic quotients* $`\varepsilon`, a $`\mathbb{Z}`-linear map
+from $`\Lambda[G] / [\Lambda[G], \Lambda[G]]` to $`\Lambda / [\Lambda, \Lambda]` (Stacks Project,
+Section 64.15, Lemma 64.15.1). -/
 def cyclicCoeffOne : TauCeti.cyclicQuotient ℤ Λ[G] →ₗ[ℤ] TauCeti.cyclicQuotient ℤ Λ :=
   Submodule.mapQ (TauCeti.commutatorSubmodule ℤ Λ[G]) (TauCeti.commutatorSubmodule ℤ Λ)
     ((FunLike.evalLinearMap ℤ (G →₀ Λ) (1 : G)).comp (coeffLinearEquiv ℤ).toLinearMap)
@@ -104,15 +115,15 @@ def cyclicCoeffOne : TauCeti.cyclicQuotient ℤ Λ[G] →ₗ[ℤ] TauCeti.cyclic
 
 variable {Λ G}
 
-/-- Naturality of `cyclicCoeffOne` in ring homomorphisms `φ : Λ →+* Λ'`. -/
+/-- Naturality of {name}`cyclicCoeffOne` in ring homomorphisms {lean}`φ : Λ →+* Λ'`. -/
 @[simp] theorem cyclicCoeffOne_mapRingHom {Λ' : Type*} [Ring Λ'] (φ : Λ →+* Λ')
     (c : TauCeti.cyclicQuotient ℤ Λ[G]) :
     cyclicCoeffOne Λ' G (TauCeti.cyclicQuotientRingHomMap (mapRingHom G φ) c) =
       TauCeti.cyclicQuotientRingHomMap φ (cyclicCoeffOne Λ G c) := by
   obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective _ c; simp
 
-/-- Pushing forward along an injective group homomorphism `p : H →* G` preserves `cyclicCoeffOne`
-(Stacks Project, Section 64.15, Lemma 64.15.3). -/
+/-- Pushing forward along an injective group homomorphism {lean}`p : H →* G` preserves
+{name}`cyclicCoeffOne` (Stacks Project, Section 64.15, Lemma 64.15.3). -/
 @[simp] theorem cyclicCoeffOne_mapDomainRingHom_of_injective {H : Type*} [Group H] {p : H →* G}
     (hp : Function.Injective p) (c : TauCeti.cyclicQuotient ℤ Λ[H]) :
     cyclicCoeffOne Λ G (TauCeti.cyclicQuotientRingHomMap (mapDomainRingHom Λ p) c) =

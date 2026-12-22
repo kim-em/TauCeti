@@ -9,70 +9,73 @@ public import TauCeti.Algebra.Module.ProjectiveCover.Simple
 public import TauCeti.Order.CompactlyGenerated
 public import TauCeti.RingTheory.Idempotents.Primitive.Decomposition
 public import TauCeti.RingTheory.Idempotents.Semiperfect
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective covers of finitely generated modules over semiperfect rings
 
-A finitely generated module `M` whose simple quotients all have projective covers has a projective
-cover itself, whose source is a finite product of covers of simple quotients of `M`
-(`TauCeti.exists_isProjectiveCover_pi_of_forall_isCoatom_exists_isProjectiveCover`). Over a
-semiperfect ring every simple module has a projective cover, by a left ideal `Reᵢ` for an
-idempotent with local corner
-(`CompleteOrthogonalIdempotents.exists_isProjectiveCover_of_isLocalRing_corner`), so every finitely
-generated module does (`TauCeti.exists_isProjectiveCover_of_isSemiperfectRing`). Semiprimary rings,
-in particular Artinian rings and Artin algebras, are semiperfect. Minimal projective presentations
-of finitely presented modules over a semiperfect ring are built from these covers in
-`TauCeti/Algebra/Module/MinimalProjectivePresentation/Finite.lean`.
+A finitely generated module $`M` whose simple quotients all have projective covers has a projective
+cover itself, whose source is a finite product of covers of simple quotients of $`M`
+({forward}`TauCeti.exists_isProjectiveCover_pi_of_forall_isCoatom_exists_isProjectiveCover`). Over a
+semiperfect ring every simple module has a projective cover, by a left ideal $`\operatorname{Re}_i`
+for an idempotent with local corner
+({forward}`CompleteOrthogonalIdempotents.exists_isProjectiveCover_of_isLocalRing_corner`), so every
+finitely generated module does ({forward}`TauCeti.exists_isProjectiveCover_of_isSemiperfectRing`).
+Semiprimary rings, in particular Artinian rings and Artin algebras, are semiperfect. Minimal
+projective presentations of finitely presented modules over a semiperfect ring are built from these
+covers in {module -checked}`TauCeti.Algebra.Module.MinimalProjectivePresentation.Finite`.
 
 Conversely, a cover of a simple module has a local endomorphism ring
-(`TauCeti.IsProjectiveCover.isLocalRing_end`), and a projective cover of a projective module is an
-isomorphism (`TauCeti.IsProjectiveCover.bijective_of_projective`). So if every simple module has a
-projective cover, the cover of `R` from the first result is an isomorphism, and `R` is a finite
-product of projectives with local endomorphism rings
-(`TauCeti.exists_isLocalRing_end_linearEquiv_pi_of_forall_exists_isProjectiveCover`), which makes
-`R` semiperfect
-(`TauCeti.IsSemiperfectRing.of_linearEquiv_pi`). This gives the characterization of semiperfect
-rings by projective covers (`TauCeti.isSemiperfectRing_tfae`).
+({name}`TauCeti.IsProjectiveCover.isLocalRing_end`), and a projective cover of a projective module
+is an isomorphism ({name}`TauCeti.IsProjectiveCover.bijective_of_projective`). So if every simple
+module has a projective cover, the cover of $`R` from the first result is an isomorphism, and $`R`
+is a finite product of projectives with local endomorphism rings
+({forward}`TauCeti.exists_isLocalRing_end_linearEquiv_pi_of_forall_exists_isProjectiveCover`), which
+makes $`R` semiperfect ({name}`TauCeti.IsSemiperfectRing.of_linearEquiv_pi`). This gives the
+characterization of semiperfect rings by projective covers
+({forward}`TauCeti.isSemiperfectRing_tfae`).
 
 ## The construction
 
-* **Covers of simple modules.** If `p : P → S` is a projective cover of a simple module, every
-  proper submodule of `P` lies in `ker p` (`TauCeti.IsProjectiveCover.le_ker_of_ne_top`).
-* **Generation.** The images of maps `P → M` lifting covers `P → M ⧸ N` of simple quotients
-  generate `M`: otherwise they lie in a maximal submodule `L`, and the lift of the cover of `M ⧸ L`
-  would vanish. As `M` is finitely generated, `⊤` is compact, so an irredundant finite family of
-  these images generates `M` (`IsCompactElement.exists_fin_iSup_eq_of_sSup_eq`).
-* **The kernel.** Let `e : P₁ × ⋯ × Pₙ → M` be the sum of the lifts `fᵢ`, and `Vᵢ` the sum of the
-  images of the `fⱼ` with `j ≠ i`. By minimality `M ⧸ Vᵢ ≠ 0`, so the induced map `Pᵢ → M ⧸ Vᵢ`,
-  which is onto, has a proper kernel, contained in the kernel of the cover `Pᵢ → M ⧸ Nᵢ`. The
-  `i`-th component of an element of `ker e` lies in that kernel, so `ker e` lies in the product of
-  the superfluous kernels of the covers, which is superfluous.
+* *Covers of simple modules.* If $`p : P \to S` is a projective cover of a simple module, every
+  proper submodule of $`P` lies in $`\ker p` ({name}`TauCeti.IsProjectiveCover.le_ker_of_ne_top`).
+* *Generation.* The images of maps $`P \to M` lifting covers $`P \to M / N` of simple quotients
+  generate $`M`: otherwise they lie in a maximal submodule $`L`, and the lift of the cover of
+  $`M / L` would vanish. As $`M` is finitely generated, $`\top` is compact, so an irredundant finite
+  family of these images generates $`M` ({name}`IsCompactElement.exists_fin_iSup_eq_of_sSup_eq`).
+* *The kernel.* Let $`e : P_1 \times \cdots \times P_n \to M` be the sum of the lifts $`f_i`, and
+  $`V_i` the sum of the images of the $`f_j` with $`j \ne i`. By minimality $`M / V_i \ne 0`, so the
+  induced map $`P_i \to M / V_i`, which is onto, has a proper kernel, contained in the kernel of the
+  cover $`P_i \to M / N_i`. The $`i`-th component of an element of $`\ker e` lies in that kernel, so
+  $`\ker e` lies in the product of the superfluous kernels of the covers, which is superfluous.
 
 ## Main results
 
-* `TauCeti.exists_isProjectiveCover_pi_of_forall_isCoatom_exists_isProjectiveCover`: a finitely
-  generated module whose simple quotients have projective covers has a projective cover by a
-  finite product of them.
-* `CompleteOrthogonalIdempotents.exists_isProjectiveCover_of_isLocalRing_corner`: for a complete
-  family of orthogonal idempotents with local corners, every simple module is covered by some
-  `Reᵢ`.
-* `TauCeti.exists_isProjectiveCover_of_isSemiperfectRing`: over a semiperfect ring, every finitely
-  generated module has a projective cover.
-* `TauCeti.isSemiperfectRing_tfae`: `R` is semiperfect exactly when it is a finite product of
-  projectives with local endomorphism rings, exactly when every finitely generated module has a
+* {forward}`TauCeti.exists_isProjectiveCover_pi_of_forall_isCoatom_exists_isProjectiveCover`: a
+  finitely generated module whose simple quotients have projective covers has a projective cover by
+  a finite product of them.
+* {forward}`CompleteOrthogonalIdempotents.exists_isProjectiveCover_of_isLocalRing_corner`: for a
+  complete family of orthogonal idempotents with local corners, every simple module is covered by
+  some $`\operatorname{Re}_i`.
+* {forward}`TauCeti.exists_isProjectiveCover_of_isSemiperfectRing`: over a semiperfect ring, every
+  finitely generated module has a projective cover.
+* {forward}`TauCeti.isSemiperfectRing_tfae`: $`R` is semiperfect exactly when it is a finite product
+  of projectives with local endomorphism rings, exactly when every finitely generated module has a
   projective cover, exactly when every simple module has one.
 
 ## References
 
-* R. Wisbauer, *Foundations of Module and Ring Theory*, Gordon and Breach (1991), 18.5 (the
+* R. Wisbauer, _Foundations of Module and Ring Theory_, Gordon and Breach (1991), 18.5 (the
   generation argument).
-* R. Wisbauer, *Coalgebras and Bialgebras*, lecture notes, Cairo (2004), 3.12 (applied to covers
+* R. Wisbauer, _Coalgebras and Bialgebras_, lecture notes, Cairo (2004), 3.12 (applied to covers
   of simple modules).
-* F. L. Sandomierski, *On semiperfect and perfect rings*, Proc. Amer. Math. Soc. **21** (1969),
+* F. L. Sandomierski, _On semiperfect and perfect rings_, Proc. Amer. Math. Soc. *21* (1969),
   205–207, Theorem 4 (semiperfect rings are those whose simple modules have projective covers).
-* H. Krause, *Krull-Schmidt categories and projective covers*, Expo. Math. **33** (2015), 535–549,
+* H. Krause, _Krull-Schmidt categories and projective covers_, Expo. Math. *33* (2015), 535–549,
   Lemma 3.6 and Proposition 4.1.
-* R. Wisbauer, *Foundations of Module and Ring Theory*, 19.7 (covers of simple modules are
+* R. Wisbauer, _Foundations of Module and Ring Theory_, 19.7 (covers of simple modules are
   local).
 -/
 
@@ -89,14 +92,15 @@ section Generation
 variable {M : Type v} [AddCommGroup M] [Module R M]
 
 variable (R M) in
-/-- The images of maps into `M` lifting projective covers of simple quotients of `M`, with sources
-in `Type w`. -/
+/-- The images of maps into {lean}`M` lifting projective covers of simple quotients of {lean}`M`,
+with sources in {lean}`Type w`. -/
 private def coverImages : Set (Submodule R M) :=
   {U | ∃ (N : Submodule R M) (_ : IsCoatom N) (P : Type w) (_ : AddCommGroup P) (_ : Module R P)
     (p : P →ₗ[R] M ⧸ N) (_ : IsProjectiveCover p) (f : P →ₗ[R] M),
       N.mkQ ∘ₗ f = p ∧ LinearMap.range f = U}
 
-/-- If the simple quotients of `M` have projective covers, the images of their lifts generate `M`.
+/-- If the simple quotients of {lean}`M` have projective covers, the images of their lifts generate
+{lean}`M`.
 -/
 private theorem sSup_coverImages [Module.Finite R M]
     (h : ∀ N : Submodule R M, IsCoatom N → ∃ (P : Type w) (_ : AddCommGroup P) (_ : Module R P)
@@ -119,10 +123,10 @@ private theorem sSup_coverImages [Module.Finite R M]
   exact LinearMap.ne_zero_of_surjective hp.surjective
     (hf.symm.trans (LinearMap.range_le_ker_iff.1 hfL))
 
-/-- **Covers from covers of simple quotients.** If every simple quotient of a finitely generated
-module `M` has a projective cover, then `M` has a projective cover whose source is a finite product
-of projective covers `pᵢ : Pᵢ → M ⧸ Nᵢ` of simple quotients of `M`, the `i`-th component of the
-cover lifting `pᵢ`. -/
+/-- *Covers from covers of simple quotients.* If every simple quotient of a finitely generated
+module {lean}`M` has a projective cover, then {lean}`M` has a projective cover whose source is a
+finite product of projective covers $`p_i : P_i \to M / N_i` of simple quotients of {lean}`M`, the
+$`i`-th component of the cover lifting $`p_i`. -/
 theorem exists_isProjectiveCover_pi_of_forall_isCoatom_exists_isProjectiveCover [Module.Finite R M]
     (h : ∀ N : Submodule R M, IsCoatom N → ∃ (P : Type w) (_ : AddCommGroup P) (_ : Module R P)
       (p : P →ₗ[R] M ⧸ N), IsProjectiveCover p) :
@@ -176,9 +180,9 @@ end Generation
 
 section Semiperfect
 
-/-- **A local idempotent gives a projective cover**: if the corner `eRe` is local, every surjection
-from `Re` onto a nonzero module is a projective cover, as `Re` is projective with local
-endomorphism ring. -/
+/-- *A local idempotent gives a projective cover*: if the corner $`eRe` is local, every surjection
+from $`\operatorname{Re}` onto a nonzero module is a projective cover, as $`\operatorname{Re}` is
+projective with local endomorphism ring. -/
 theorem _root_.IsIdempotentElem.isProjectiveCover_of_isLocalRing_corner {e : R}
     (he : IsIdempotentElem e) [IsLocalRing he.Corner] {S : Type*} [AddCommMonoid S] [Module R S]
     [Nontrivial S] {f : (Ideal.span {e} : Ideal R) →ₗ[R] S} (hf : Function.Surjective f) :
@@ -187,9 +191,9 @@ theorem _root_.IsIdempotentElem.isProjectiveCover_of_isLocalRing_corner {e : R}
   have := he.projective_span_singleton
   isProjectiveCover_of_isLocalRing_end hf
 
-/-- **Covers of simple modules from local idempotents.** For a complete family of orthogonal
-idempotents `eᵢ` with local corners `eᵢReᵢ`, every simple module is covered by one of the left
-ideals `Reᵢ`. -/
+/-- *Covers of simple modules from local idempotents.* For a complete family of orthogonal
+idempotents $`e_i` with local corners $`e_i\operatorname{Re}_i`, every simple module is covered by
+one of the left ideals $`\operatorname{Re}_i`. -/
 theorem _root_.CompleteOrthogonalIdempotents.exists_isProjectiveCover_of_isLocalRing_corner
     {ι : Type*} [Fintype ι] {e : ι → R} (he : CompleteOrthogonalIdempotents e)
     (hloc : ∀ i, IsLocalRing (he.idem i).Corner) (S : Type v) [AddCommGroup S] [Module R S]
@@ -211,7 +215,7 @@ theorem exists_isProjectiveCover_of_isSimpleModule_of_isSemiperfectRing (S : Typ
   obtain ⟨i, f, hf⟩ := he.exists_isProjectiveCover_of_isLocalRing_corner hloc S
   exact ⟨_, _, _, f, hf⟩
 
-/-- **Projective covers over a semiperfect ring.** Every finitely generated module over a
+/-- *Projective covers over a semiperfect ring.* Every finitely generated module over a
 semiperfect ring has a projective cover. -/
 theorem exists_isProjectiveCover_of_isSemiperfectRing (M : Type v) [AddCommGroup M] [Module R M]
     [Module.Finite R M] :
@@ -226,9 +230,9 @@ end Semiperfect
 
 section Decomposition
 
-/-- **Covers of simple modules decompose the ring.** If every simple left `R`-module has a
-projective cover, then `R` is, as a left module over itself, a finite product of projective modules
-with local endomorphism rings. -/
+/-- *Covers of simple modules decompose the ring.* If every simple left {lean}`R`-module has a
+projective cover, then {lean}`R` is, as a left module over itself, a finite product of projective
+modules with local endomorphism rings. -/
 theorem exists_isLocalRing_end_linearEquiv_pi_of_forall_exists_isProjectiveCover
     (h : ∀ (S : Type u) [AddCommGroup S] [Module R S] [IsSimpleModule R S], ∃ (P : Type u)
       (_ : AddCommGroup P) (_ : Module R P) (p : P →ₗ[R] S), IsProjectiveCover p) :
@@ -243,13 +247,13 @@ theorem exists_isLocalRing_end_linearEquiv_pi_of_forall_exists_isProjectiveCover
   exact ⟨n, P, _, _, fun i ↦ (hp i).projective, fun i ↦ (hp i).isLocalRing_end,
     ⟨(LinearEquiv.ofBijective f hf.bijective_of_projective).symm⟩⟩
 
-/-- **Semiperfect rings by projective covers** (Sandomierski; Krause, Proposition 4.1). For a ring
-`R`, the following are equivalent:
-1. `R` is semiperfect;
-2. `R` is, as a left module over itself, a finite product of projective modules with local
+/-- *Semiperfect rings by projective covers* (Sandomierski; Krause, Proposition 4.1). For a ring
+{lean}`R`, the following are equivalent:
+1. {lean}`R` is semiperfect;
+2. {lean}`R` is, as a left module over itself, a finite product of projective modules with local
    endomorphism rings;
-3. every finitely generated left `R`-module has a projective cover;
-4. every simple left `R`-module has a projective cover. -/
+3. every finitely generated left {lean}`R`-module has a projective cover;
+4. every simple left {lean}`R`-module has a projective cover. -/
 theorem isSemiperfectRing_tfae : List.TFAE
     [IsSemiperfectRing R,
       ∃ (n : ℕ) (P : Fin n → Type u) (_ : ∀ i, AddCommGroup (P i)) (_ : ∀ i, Module R (P i)),

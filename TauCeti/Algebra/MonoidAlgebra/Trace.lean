@@ -10,41 +10,47 @@ public import TauCeti.Algebra.MonoidAlgebra.Basis
 public import TauCeti.RingTheory.Trace.Regular
 
 import TauCeti.LinearAlgebra.Trace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace of multiplication by an element of a finite monoid algebra
 
-For a finite monoid `G` the monoid algebra `k[G]` is free on the monoid elements, so multiplication
-by a fixed element `x` is an endomorphism of a finite free module and has a trace. In the basis of
-monoid elements the matrix of *right* multiplication by `x` has `g`-th diagonal entry `x_1`,
-because `g * h = g` forces `h = 1` as soon as `G` cancels on the left; the trace is therefore
-`|G| * x_1`, and it sees nothing of `x` beyond its coefficient at the identity. The same count on
-the left needs cancellation on the right and gives the same answer, in the matrix form
-`MonoidAlgebra.trace_leftMulMatrix` that the character-table files consume. A group cancels
-on both sides, so all three statements apply to a finite group algebra.
+For a finite monoid $`G` the monoid algebra $`k[G]` is free on the monoid elements, so
+multiplication by a fixed element $`x` is an endomorphism of a finite free module and has a trace.
+In the basis of monoid elements the matrix of _right_ multiplication by $`x` has $`g`-th diagonal
+entry $`x_1`, because $`g \cdot h = g` forces $`h = 1` as soon as $`G` cancels on the left; the
+trace is therefore $`|G| \cdot x_1`, and it sees nothing of $`x` beyond its coefficient at the
+identity. The same count on the left needs cancellation on the right and gives the same answer, in
+the matrix form {forward}`MonoidAlgebra.trace_leftMulMatrix` that the character-table files consume.
+A group cancels on both sides, so all three statements apply to a finite group algebra.
 
-The special case `x = g` recovers the character of the regular representation, but the general
-statement is what identifies the scalar in an essential idempotence `c * c = a • c`, by pairing
-with `TauCeti.LinearMap.trace_eq_mul_finrank_range`.
+The special case $`x = g` recovers the character of the regular representation, but the general
+statement is what identifies the scalar in an essential idempotence $`c \cdot c = a \cdot c`, by
+pairing with
+{name (scope := "TauCeti.LinearAlgebra.Trace.Idempotent")}`TauCeti.LinearMap.trace_eq_mul_finrank_range`.
 
-Multiplying on both sides at once, the endomorphism `x ↦ g * x * y` of a finite group algebra has
-`σ`-th diagonal entry `y_{σ⁻¹ g⁻¹ σ}`, so its trace is the sum of the coefficients of `y` along the
-conjugates of `g⁻¹`, each conjugate counted once for every element conjugating `g⁻¹` to it. Over
-a field `k`, if `y * y = κ • y`, this trace is `κ` times the character of the left ideal `k[G] y`.
+Multiplying on both sides at once, the endomorphism $`x \mapsto g \cdot x \cdot y` of a finite group
+algebra has $`\sigma`-th diagonal entry $`y_{\sigma^{-1} g^{-1} \sigma}`, so its trace is the sum of
+the coefficients of $`y` along the conjugates of $`g^{-1}`, each conjugate counted once for every
+element conjugating $`g^{-1}` to it. Over a field $`k`, if $`y \cdot y = \kappa \cdot y`, this trace
+is $`\kappa` times the character of the left ideal $`k[G] y`.
 
 ## Main statements
 
-* `MonoidAlgebra.trace_leftMulMatrix`: the matrix form, the trace of the left regular
-  matrix of `x` is `|G| * x_1`.
-* `MonoidAlgebra.trace_mulRight`: the trace of right multiplication by `x` on `k[G]` is
-  `|G| * x_1`.
-* `MonoidAlgebra.trace_mulLeft`: the same for left multiplication.
-* `MonoidAlgebra.regularTraceForm_apply`: the regular trace form of `k[G]` is
-  `(x, y) ↦ |G| * (x * y)_1`.
-* `MonoidAlgebra.nondegenerate_regularTraceForm`: for a finite group whose order is nonzero in `k`,
-  the regular trace form of `k[G]` is nondegenerate.
-* `MonoidAlgebra.trace_mulLeft_single_mul_mulRight`: the trace of `x ↦ g * x * y` on a
-  finite group algebra is `∑ σ, y_{σ⁻¹ g⁻¹ σ}`.
+* {forward}`MonoidAlgebra.trace_leftMulMatrix`: the matrix form, the trace of the left regular
+  matrix of $`x` is $`|G| \cdot x_1`.
+* {forward}`MonoidAlgebra.trace_mulRight`: the trace of right multiplication by $`x` on $`k[G]` is
+  $`|G| \cdot x_1`.
+* {forward}`MonoidAlgebra.trace_mulLeft`: the same for left multiplication.
+* {forward}`MonoidAlgebra.regularTraceForm_apply`: the regular trace form of $`k[G]` is
+  $`(x, y) \mapsto |G| \cdot (x \cdot y)_1`.
+* {forward}`MonoidAlgebra.nondegenerate_regularTraceForm`: for a finite group whose order is nonzero
+  in $`k`, the regular trace form of $`k[G]` is nondegenerate.
+* {forward}`MonoidAlgebra.trace_mulLeft_single_mul_mulRight`: the trace of
+  $`x \mapsto g \cdot x \cdot y` on a finite group algebra is
+  $`\sum_{\sigma} y_{\sigma^{-1} g^{-1} \sigma}`.
 -/
 
 public section
@@ -53,8 +59,9 @@ open MonoidAlgebra
 
 namespace MonoidAlgebra
 
-/-- **The regular trace reads off the coefficient at the identity.** Every diagonal entry of the
-left regular matrix of `x` is the coefficient of `x` at `1`, so the trace is `|G|` times it. -/
+/-- *The regular trace reads off the coefficient at the identity.* Every diagonal entry of the left
+regular matrix of {lean}`x` is the coefficient of {lean}`x` at $`1`, so the trace is $`|G|` times
+it. -/
 @[simp]
 theorem trace_leftMulMatrix {k G : Type*} [CommSemiring k] [Monoid G]
     [IsRightCancelMul G] [Fintype G] [DecidableEq G] (x : MonoidAlgebra k G) :
@@ -64,10 +71,10 @@ theorem trace_leftMulMatrix {k G : Type*} [CommSemiring k] [Monoid G]
     simpa using x.coeff_mul_single_eq_coeff_mul (m₁ := g) (r := 1) 1 (by simp)
   simp [Matrix.trace, Matrix.diag, Algebra.leftMulMatrix_eq_repr_mul, hdiag, Finset.card_univ]
 
-/-- **The trace on an infinite monoid algebra vanishes.** If `k` is nontrivial and `G` is
-infinite, the basis of monoid elements is infinite, so `k[G]` is not a finite `k`-module and
-`LinearMap.trace` is the zero map by convention. If `k` is trivial, every linear map on `k[G]` is
-zero, so the trace vanishes trivially. -/
+/-- *The trace on an infinite monoid algebra vanishes.* If {lean}`k` is nontrivial and {lean}`G` is
+infinite, the basis of monoid elements is infinite, so $`k[G]` is not a finite {lean}`k`-module and
+{name}`LinearMap.trace` is the zero map by convention. If {lean}`k` is trivial, every linear map on
+$`k[G]` is zero, so the trace vanishes trivially. -/
 @[simp]
 theorem trace_eq_zero_of_infinite {k G : Type*} [CommSemiring k] [Infinite G] :
     LinearMap.trace k (MonoidAlgebra k G) = 0 := by
@@ -76,8 +83,9 @@ theorem trace_eq_zero_of_infinite {k G : Type*} [CommSemiring k] [Infinite G] :
   exact TauCeti.LinearMap.trace_eq_zero_of_not_finite
     (Module.not_finite_of_infinite_basis (MonoidAlgebra.basis G k))
 
-/-- **The trace of right multiplication on a monoid algebra.** Multiplication on the right
-by `x` has trace `|G| * x_1`, where `|G|` is `Nat.card G`, so both sides vanish for infinite `G`. -/
+/-- *The trace of right multiplication on a monoid algebra.* Multiplication on the right by
+{lean}`x` has trace $`|G| \cdot x_1`, where $`|G|` is {lean}`Nat.card G`, so both sides vanish for
+infinite {lean}`G`. -/
 @[simp]
 theorem trace_mulRight {k G : Type*} [CommSemiring k] [Monoid G]
     [IsLeftCancelMul G] (x : MonoidAlgebra k G) :
@@ -96,8 +104,8 @@ theorem trace_mulRight {k G : Type*} [CommSemiring k] [Monoid G]
     Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
   rw [Nat.card_eq_fintype_card]
 
-/-- **The trace of left multiplication on a monoid algebra.** Multiplication on the left by
-`x` has trace `|G| * x_1`, the same as multiplication on the right. -/
+/-- *The trace of left multiplication on a monoid algebra.* Multiplication on the left by
+{lean}`x` has trace $`|G| \cdot x_1`, the same as multiplication on the right. -/
 @[simp]
 theorem trace_mulLeft {k G : Type*} [CommSemiring k] [Monoid G]
     [IsRightCancelMul G] (x : MonoidAlgebra k G) :
@@ -111,16 +119,17 @@ theorem trace_mulLeft {k G : Type*} [CommSemiring k] [Monoid G]
   rw [LinearMap.trace_eq_matrix_trace k (MonoidAlgebra.basis G k), Algebra.toMatrix_lmul_eq,
     trace_leftMulMatrix, Nat.card_eq_fintype_card]
 
-/-- The regular trace form of a monoid algebra is `(x, y) ↦ |G| * (x * y)_1`. -/
+/-- The regular trace form of a monoid algebra is $`(x, y) \mapsto |G| \cdot (x \cdot y)_1`. -/
 theorem regularTraceForm_apply {k G : Type*} [CommRing k] [Monoid G] [IsRightCancelMul G]
     (x y : MonoidAlgebra k G) :
     Algebra.regularTraceForm k (MonoidAlgebra k G) x y = (Nat.card G : k) * (x * y).coeff 1 := by
   rw [Algebra.regularTraceForm_apply, ← trace_mulLeft]
   exact congrArg _ (LinearMap.ext fun z => by simp [mul_assoc])
 
-/-- **The regular trace form of a group algebra is nondegenerate when `|G| ≠ 0`.** For a group `G`
-whose order is nonzero in the ring `k` without zero divisors (so `G` is finite), the regular trace
-form `(x, y) ↦ |G| * (x * y)_1` of `k[G]` is nondegenerate. -/
+/-- *The regular trace form of a group algebra is nondegenerate when $`|G| \ne 0`.* For a group
+{lean}`G` whose order is nonzero in the ring {lean}`k` without zero divisors (so {lean}`G` is
+finite), the regular trace form $`(x, y) \mapsto |G| \cdot (x \cdot y)_1` of $`k[G]` is
+nondegenerate. -/
 theorem nondegenerate_regularTraceForm {k G : Type*} [CommRing k] [NoZeroDivisors k] [Group G]
     [NeZero (Nat.card G : k)] :
     (Algebra.regularTraceForm k (MonoidAlgebra k G)).Nondegenerate := by
@@ -135,9 +144,9 @@ theorem nondegenerate_regularTraceForm {k G : Type*} [CommRing k] [NoZeroDivisor
 
 end MonoidAlgebra
 
-/-- **The trace of a two-sided multiplication on a finite group algebra.** The endomorphism
-`x ↦ g * x * y` of `k[G]` has trace `∑ σ, y_{σ⁻¹ g⁻¹ σ}`: its diagonal entry at `σ` is the
-coefficient of `σ` in `g σ y`. -/
+/-- *The trace of a two-sided multiplication on a finite group algebra.* The endomorphism
+$`x \mapsto g \cdot x \cdot y` of $`k[G]` has trace $`\sum_{\sigma} y_{\sigma^{-1} g^{-1} \sigma}`:
+its diagonal entry at $`\sigma` is the coefficient of $`\sigma` in $`g \sigma y`. -/
 @[simp]
 theorem MonoidAlgebra.trace_mulLeft_single_mul_mulRight {k G : Type*} [CommSemiring k] [Group G]
     [Fintype G] (g : G) (y : MonoidAlgebra k G) :

@@ -6,26 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Module.LocalizedModule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localizations restricted to the images of compatible idempotents
 
-Let `f : M → M'` be a localization of modules at a submonoid `S`, and let `p` and `p'` be
-endomorphisms of `M` and `M'` with `f ∘ p = p' ∘ f`. Let `P` be a submodule of `M` containing the
-image of `p`, and `P'` a submodule of `M'` containing the image of `p'` and fixed pointwise by `p'`
-(so `P'` is the image of `p'`, which is then idempotent), such that `f` maps `P` into `P'`. Then
-the restriction `P → P'` of `f` is again a localization at `S` (`IsLocalizedModule.restrict`).
+Let $`f : M \to M'` be a localization of modules at a submonoid $`S`, and let $`p` and $`p'` be
+endomorphisms of $`M` and $`M'` with $`f \circ p = p' \circ f`. Let $`P` be a submodule of $`M`
+containing the image of $`p`, and $`P'` a submodule of $`M'` containing the image of $`p'` and fixed
+pointwise by $`p'` (so $`P'` is the image of $`p'`, which is then idempotent), such that $`f` maps
+$`P` into $`P'`. Then the restriction $`P \to P'` of $`f` is again a localization at $`S`
+({forward}`IsLocalizedModule.restrict`).
 
-The typical case is a splitting `M = ⨁ i, Mᵢ` given by orthogonal idempotents `pᵢ` and a compatible
-splitting of `M'` by idempotents `p'ᵢ`: each summand `M'ᵢ` of the localization is then the
-localization of the corresponding summand `Mᵢ`. For instance, the homology of a complex split by
-idempotent chain maps splits accordingly, and the splitting is compatible with localizing the
-complex.
+The typical case is a splitting $`M = \bigoplus i, M_i` given by orthogonal idempotents $`p_i` and a
+compatible splitting of $`M'` by idempotents $`p'_i`: each summand $`M'_i` of the localization is
+then the localization of the corresponding summand $`M_i`. For instance, the homology of a complex
+split by idempotent chain maps splits accordingly, and the splitting is compatible with localizing
+the complex.
 
 ## Main statements
 
-* `IsLocalizedModule.restrict`: the restriction of a localization to the images of compatible
-  idempotents is a localization.
+* {forward}`IsLocalizedModule.restrict`: the restriction of a localization to the images of
+  compatible idempotents is a localization.
 -/
 
 public section
@@ -37,10 +41,11 @@ variable {R : Type*} [CommSemiring R] (S : Submonoid R)
   {f : M →ₗ[R] M'} {p : Module.End R M} {p' : Module.End R M'}
   {P : Submodule R M} {P' : Submodule R M'}
 
-/-- **A localization restricts to the images of compatible idempotents.** Let `f : M → M'` be a
-localization at `S` with `f ∘ p = p' ∘ f`. If `P` contains the image of `p`, `P'` contains the
-image of `p'` and is fixed pointwise by `p'`, and `f` maps `P` into `P'`, then the restriction
-`P → P'` of `f` is a localization at `S`. -/
+/-- *A localization restricts to the images of compatible idempotents.* Let $`f : M \to M'` be a
+localization at {lean}`S` with $`f \circ p = p' \circ f`. If {lean}`P` contains the image of
+{lean}`p`, {lean}`P'` contains the image of {lean}`p'` and is fixed pointwise by {lean}`p'`, and
+{lean}`f` maps {lean}`P` into {lean}`P'`, then the restriction $`P \to P'` of {lean}`f` is a
+localization at {lean}`S`. -/
 theorem restrict [IsLocalizedModule S f] (hp : ∀ x, p x ∈ P) (hp' : ∀ y, p' y ∈ P')
     (hfix : ∀ y ∈ P', p' y = y) (hf : ∀ x ∈ P, f x ∈ P') (h : f ∘ₗ p = p' ∘ₗ f) :
     IsLocalizedModule S (f.restrict hf) := by

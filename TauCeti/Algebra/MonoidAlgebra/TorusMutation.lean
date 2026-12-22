@@ -12,18 +12,20 @@ public import TauCeti.Algebra.MonoidAlgebra.Units
 import TauCeti.Algebra.MonoidAlgebra.Basic
 import TauCeti.Algebra.MonoidAlgebra.Localization
 
+set_option doc.verso true
+
 /-!
 # Localized torus mutation
 
-An exponent `v` and an integer weight `w` with `w v = 0` give the
-character substitution `z^a ↦ z^a (1 + z^v)^(w a)` after inverting
-`1 + z^v`. The two binomials at `v` and `-v` differ by a monomial
+An exponent $`v` and an integer weight $`w` with $`w(v) = 0` give the
+character substitution $`z^a \mapsto z^a (1 + z^v)^{w a}` after inverting
+$`1 + z^v`. The two binomials at $`v` and $`-v` differ by a monomial
 unit, so the substitution and its inverse identify the two localizations.
 The construction works over a commutative semiring, including when a binomial
 vanishes.
 
 This is the localized algebra underlying the character formulas of Gross,
-Hacking and Keel, [*Birational geometry of cluster algebras*](https://arxiv.org/abs/1309.2573),
+Hacking and Keel, [_Birational geometry of cluster algebras_](https://arxiv.org/abs/1309.2573),
 (2.5) and (2.6).
 -/
 
@@ -36,7 +38,7 @@ namespace TauCeti
 
 variable (R : Type*) [CommSemiring R] {L : Type*} [AddCommGroup L]
 
-/-- The exchange binomial for an exponent `v` in the group algebra. -/
+/-- The exchange binomial for an exponent {lean}`v` in the group algebra. -/
 noncomputable def torusExchangeFactor (v : L) : AddMonoidAlgebra R L :=
   1 + single v 1
 
@@ -66,7 +68,7 @@ theorem torusExchangeFactor_neg_ne_zero {v : L} (hfactor : torusExchangeFactor R
   simpa only [zero_mul] using
     (groupAlgebraUnit R (-v)).isUnit.mul_left_injective.ne hfactor
 
-/-- The zero exponent gives the constant exchange binomial `2`. -/
+/-- The zero exponent gives the constant exchange binomial $`2`. -/
 @[simp]
 theorem torusExchangeFactor_zero : torusExchangeFactor R (0 : L) = 2 := by
   rw [torusExchangeFactor_def, ← one_def, one_add_one_eq_two]
@@ -172,7 +174,7 @@ private theorem torusMutationHom_eq_id {w : L →+ ℤ} (hv : w v = 0) (hw : w =
   simp [torusMutationHom_single]
 
 /-- For two realizations of localization at the exchange binomial, the weight gives the
-algebra isomorphism taking each monomial `z^a` to `z^a (1 + z^v)^(w a)`. -/
+algebra isomorphism taking each monomial $`z^a` to $`z^a (1 + z^v)^{w a}`. -/
 noncomputable def torusMutationEquiv (w : L →+ ℤ) (hv : w v = 0) : S ≃ₐ[R] T :=
   AlgEquiv.ofAlgHom (torusMutationHom (R := R) w hv)
     (torusMutationHom (R := R) (v := v) (-w) (by simp [hv]))
@@ -236,8 +238,8 @@ theorem isLocalizationAway_torusExchangeFactor_localizationAway_neg (v : L) :
     rw [torusExchangeFactor_neg, ← val_groupAlgebraUnit, mul_assoc, Units.mul_inv, mul_one]⟩
 
 variable (R) in
-/-- The mutation pullback from the overlap with exponent `-v` to the overlap with exponent
-`v`. Both sides invert the same binomial up to a monomial unit. -/
+/-- The mutation pullback from the overlap with exponent $`-v` to the overlap with exponent
+{lean}`v`. Both sides invert the same binomial up to a monomial unit. -/
 noncomputable def torusMutationPullback (v : L) (w : L →+ ℤ) (hv : w v = 0) :
     Localization.Away (torusExchangeFactor R (-v)) ≃ₐ[R]
       Localization.Away (torusExchangeFactor R v) :=

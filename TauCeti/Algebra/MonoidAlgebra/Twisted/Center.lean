@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.MonoidAlgebra.Twisted.Basic
 
 import TauCeti.Data.Finsupp.MapDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Centers of twisted monoid algebras
@@ -18,17 +21,24 @@ opposite factor-set value gives the same result. The factors themselves may diff
 coefficient cannot be cancelled. With cancellation away from zero, the center is the span
 of the basis elements at which the factor set is symmetric against every monoid element.
 
-For a commutative index monoid, `centralIndices` is the submonoid of central basis indices and
-`centerOf` bundles its basis elements into the center. The injective map `centerHom` from the
-restricted twisted algebra has image exactly the central elements supported on this submonoid,
-with no cancellation needed. When the index monoid is cancellative and nonzero scalar
-coefficients cancel, `centerEquiv` identifies the restricted algebra with the whole center.
+For a commutative index monoid,
+{forward (full := TauCeti.TwistedMonoidAlgebra.centralIndices)}`centralIndices` is the submonoid of
+central basis indices and {forward (full := TauCeti.TwistedMonoidAlgebra.centerOf)}`centerOf`
+bundles its basis elements into the center. The injective map
+{forward (full := TauCeti.TwistedMonoidAlgebra.centerHom)}`centerHom` from the restricted twisted
+algebra has image exactly the central elements supported on this submonoid, with no cancellation
+needed. When the index monoid is cancellative and nonzero scalar coefficients cancel,
+{forward (full := TauCeti.TwistedMonoidAlgebra.centerEquiv)}`centerEquiv` identifies the restricted
+algebra with the whole center.
 
-A monoid homomorphism `p : H →* G` whose image has trivial mixed twists maps
-`MonoidAlgebra R H` into the center via `centralMonoidAlgHom` (injectively when `p` is
-injective, `centralMonoidAlgHom_injective`), and when `H` is commutative equips
-`twistedMonoidAlgebra R G α` with the `MonoidAlgebra R H`-algebra structure
-`centralMonoidAlgebra`.
+A monoid homomorphism $`p : H \to G` whose image has trivial mixed twists maps {name}`MonoidAlgebra`
+$`R` $`H` into the center via
+{forward (full := TauCeti.TwistedMonoidAlgebra.centralMonoidAlgHom)}`centralMonoidAlgHom`
+(injectively when $`p` is injective,
+{forward (full := TauCeti.TwistedMonoidAlgebra.centralMonoidAlgHom_injective)}`centralMonoidAlgHom_injective`),
+and when $`H` is commutative equips $`\operatorname{twistedMonoidAlgebra}(R, G, \alpha)` with the
+{name}`MonoidAlgebra` $`R` $`H`-algebra structure
+{forward (full := TauCeti.TwistedMonoidAlgebra.centralMonoidAlgebra)}`centralMonoidAlgebra`.
 -/
 
 public section
@@ -258,7 +268,7 @@ theorem mem_range_centerHom_iff (f : Subalgebra.center R (twistedMonoidAlgebra R
     apply (basis R G α).repr.injective
     rw [repr_centerHom, LinearEquiv.apply_symm_apply, hv]
 
-/-- The algebra map into the center induced by `p`, sending ordinary monomials to normalized
+/-- The algebra map into the center induced by {lean}`p`, sending ordinary monomials to normalized
 monomials when both mixed twists are trivial. -/
 noncomputable def centralMonoidAlgHom {H : Type*} [Monoid H] (p : H →* G)
     (hl : ∀ a b, α (p a) b = 1) (hr : ∀ a b, α b (p a) = 1) :
@@ -300,8 +310,8 @@ theorem centralMonoidAlgHom_injective {H : Type*} [Monoid H] (p : H →* G)
     (basis R G α).repr (x : twistedMonoidAlgebra R G α)) hab
   simpa only [repr_centralMonoidAlgHom] using he
 
-/-- A bundled central element lies in the image of `centralMonoidAlgHom` exactly when its
-ambient coefficients vanish outside `Set.range p`. -/
+/-- A bundled central element lies in the image of {name}`centralMonoidAlgHom` exactly when its
+ambient coefficients vanish outside {lean}`Set.range p`. -/
 theorem mem_range_centralMonoidAlgHom_iff {H : Type*} [Monoid H] (p : H →* G)
     (hl : ∀ a b, α (p a) b = 1) (hr : ∀ a b, α b (p a) = 1)
     (f : Subalgebra.center R (twistedMonoidAlgebra R G α)) :
@@ -315,8 +325,8 @@ theorem mem_range_centralMonoidAlgHom_iff {H : Type*} [Monoid H] (p : H →* G)
     refine ⟨MonoidAlgebra.ofCoeff v, Subtype.ext ((basis R G α).repr.injective ?_)⟩
     rwa [repr_centralMonoidAlgHom, MonoidAlgebra.coeff_ofCoeff]
 
-/-- The central algebra map induced by `p` equips the twisted algebra with an algebra structure
-over `MonoidAlgebra R H`. -/
+/-- The central algebra map induced by {lean}`p` equips the twisted algebra with an algebra
+structure over {lean}`MonoidAlgebra R H`. -/
 @[instance_reducible]
 noncomputable def centralMonoidAlgebra {H : Type*} [CommMonoid H] (p : H →* G)
     (hl : ∀ a b, α (p a) b = 1) (hr : ∀ a b, α b (p a) = 1) :
@@ -325,7 +335,7 @@ noncomputable def centralMonoidAlgebra {H : Type*} [CommMonoid H] (p : H →* G)
   ((Subalgebra.center R _).val.comp f).toRingHom.toAlgebra' fun a b ↦
     ((Subalgebra.mem_center_iff.mp (f a).property) b).symm
 
-/-- The scalar map is the ambient value of the central algebra map induced by `p`. -/
+/-- The scalar map is the ambient value of the central algebra map induced by {lean}`p`. -/
 theorem algebraMap_centralMonoidAlgebra {H : Type*} [CommMonoid H] (p : H →* G)
     (hl : ∀ a b, α (p a) b = 1) (hr : ∀ a b, α b (p a) = 1) (x : MonoidAlgebra R H) :
     letI := centralMonoidAlgebra p hl hr
@@ -343,7 +353,7 @@ theorem algebraMap_centralMonoidAlgebra_single {H : Type*} [CommMonoid H] (p : H
       r • of (p a) :=
   coe_centralMonoidAlgHom_single p hl hr a r
 
-/-- The central scalar map is injective whenever the exponent map `p` is injective. -/
+/-- The central scalar map is injective whenever the exponent map {lean}`p` is injective. -/
 theorem algebraMap_centralMonoidAlgebra_injective {H : Type*} [CommMonoid H] (p : H →* G)
     (hp : Function.Injective p) (hl : ∀ a b, α (p a) b = 1) (hr : ∀ a b, α b (p a) = 1) :
     letI := centralMonoidAlgebra p hl hr

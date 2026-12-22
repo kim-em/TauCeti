@@ -8,20 +8,23 @@ module
 public import Mathlib.Algebra.Module.Injective
 public import Mathlib.LinearAlgebra.Isomorphisms
 import Mathlib.Algebra.Module.Shrink
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exactness of Hom into an injective module
 
-A map into an injective module factors through `f` exactly when it vanishes on
-`ker f`. In particular, precomposition with `f` has image the kernel of restriction
-to `ker f`, so restriction identifies its cokernel with `Hom(ker f, I)`
-(`LinearMap.cokernelEquivDualKer`). This applies to presenting maps that are not monomorphisms,
-as occur in projective presentations over non-hereditary algebras. As a further consequence, an
-annihilator inclusion characterizes the existence of a linear map with one prescribed value.
-The identification is natural in commutative squares of kernels
-(`LinearMap.cokernelEquivDualKer_symm_arrowCongr_comp`).
-A nonzero map from a submodule into an injective module also yields a nonzero map from
-the ambient module (`TauCeti.exists_ne_zero_of_submodule`).
+A map into an injective module factors through $`f` exactly when it vanishes on $`\ker f`. In
+particular, precomposition with $`f` has image the kernel of restriction to $`\ker f`, so
+restriction identifies its cokernel with $`\operatorname{Hom}(\ker f, I)`
+({forward}`LinearMap.cokernelEquivDualKer`). This applies to presenting maps that are not
+monomorphisms, as occur in projective presentations over non-hereditary algebras. As a further
+consequence, an annihilator inclusion characterizes the existence of a linear map with one
+prescribed value. The identification is natural in commutative squares of kernels
+({forward}`LinearMap.cokernelEquivDualKer_symm_arrowCongr_comp`). A nonzero map from a submodule
+into an injective module also yields a nonzero map from the ambient module
+({forward}`TauCeti.exists_ne_zero_of_submodule`).
 -/
 
 public section
@@ -34,7 +37,7 @@ variable {R : Type u} [Ring R] {P : Type v} {Q : Type w} {I : Type t}
   [AddCommGroup P] [Module R P] [AddCommGroup Q] [Module R Q]
   [AddCommGroup I] [Module R I] [Small.{t} R] [Module.Injective R I]
 
-/-- A map into an injective module factors through `f` exactly when it kills `ker f`. -/
+/-- A map into an injective module factors through {lean}`f` exactly when it kills {lean}`ker f`. -/
 theorem exists_comp_eq_iff_ker_le (f : P →ₗ[R] Q) (g : P →ₗ[R] I) :
     (∃ h : Q →ₗ[R] I, h.comp f = g) ↔ ker f ≤ ker g := by
   constructor
@@ -59,9 +62,10 @@ theorem range_lcomp_eq_ker_lcomp_ker_subtype (f : P →ₗ[R] Q) :
   simp only [mem_range, mem_ker, lcomp_apply', exists_comp_eq_iff_ker_le,
     le_ker_iff_comp_subtype_eq_zero]
 
-/-- **`Hom` into an injective module turns kernels into cokernels.** Restriction to `ker f`
-identifies the cokernel of precomposition with `f` with `Hom_R(ker f, I)`. It is surjective
-since `I` is injective, and its kernel is the image of precomposition with `f`. -/
+/-- *$`\operatorname{Hom}` into an injective module turns kernels into cokernels.* Restriction to
+{lean}`ker f` identifies the cokernel of precomposition with {lean}`f` with
+$`\operatorname{Hom}_R(\ker f, I)`. It is surjective since {lean}`I` is injective, and its kernel is
+the image of precomposition with {lean}`f`. -/
 noncomputable def cokernelEquivDualKer {S : Type*} [Ring S] [Module S I] [SMulCommClass R S I]
     (f : P →ₗ[R] Q) : ((P →ₗ[R] I) ⧸ range (f.lcomp S I)) ≃ₗ[S] (ker f →ₗ[R] I) :=
   Submodule.quotEquivOfEq _ _ (range_lcomp_eq_ker_lcomp_ker_subtype f) ≪≫ₗ
@@ -96,8 +100,9 @@ section Naturality
 variable {k : Type u} [CommRing k] {E : Type t} [AddCommGroup E] [Module k E] [Small.{t} k]
   [Module.Injective k E]
 
-/-- Transport of functionals along `cokernelEquivDualKer`: if `κ₂ ∘ c = h ∘ κ₁` on the kernels
-and `v` represents the functional `χ` through `κ₂`, then `v ∘ h` represents `χ ∘ c` through `κ₁`. -/
+/-- Transport of functionals along {name}`cokernelEquivDualKer`: if
+$`\kappa_2 \circ c = h \circ \kappa_1` on the kernels and {lean}`v` represents the functional
+{lean}`χ` through {lean}`κ₂`, then $`v \circ h` represents $`\chi \circ c` through {lean}`κ₁`. -/
 theorem cokernelEquivDualKer_symm_arrowCongr_comp {D₁ D₂ H₁ H₂ G₁ G₂ : Type*}
     [AddCommGroup D₁] [Module k D₁] [AddCommGroup D₂] [Module k D₂] [AddCommGroup H₁]
     [Module k H₁] [AddCommGroup H₂] [Module k H₂] [AddCommGroup G₁] [Module k G₁]
@@ -125,8 +130,8 @@ namespace TauCeti
 
 universe u v w
 
-/-- A linear map into an injective module can send `a` to `x` exactly when every scalar
-killing `a` also kills `x`. -/
+/-- A linear map into an injective module can send {lean}`a` to {lean}`x` exactly when every scalar
+killing {lean}`a` also kills {lean}`x`. -/
 theorem exists_linearMap_apply_eq_iff_forall_smul_eq_zero {S : Type u} [Ring S]
     {M : Type w} [AddCommGroup M] [Module S M] {Q : Type v}
     [AddCommGroup Q] [Module S Q] [Small.{v} S] [Module.Injective S Q]

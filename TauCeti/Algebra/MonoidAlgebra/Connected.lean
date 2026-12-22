@@ -12,30 +12,33 @@ import Mathlib.RingTheory.Idempotents
 import TauCeti.Algebra.MonoidAlgebra.Frobenius
 import TauCeti.Algebra.MonoidAlgebra.SubgroupCharSum
 public import TauCeti.RingTheory.Idempotents.Connected.Spectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connected spectra of group algebras in positive characteristic
 
-For an abelian `p`-group, every element of its group algebra in exponential
-characteristic `p` differs from its augmentation by a nilpotent. Thus the group
+For an abelian $`p`-group, every element of its group algebra in exponential
+characteristic $`p` differs from its augmentation by a nilpotent. Thus the group
 algebra has connected spectrum whenever the coefficient ring does. In prime
-characteristic `p`, the converse holds for finite abelian groups.
+characteristic $`p`, the converse holds for finite abelian groups.
 
 This detects connected finite diagonalizable group schemes, including the
 nonreduced groups of roots of unity of prime-power order.
 
 ## Main results
 
-* `TauCeti.isNilpotent_sub_algebraMap_counit_of_isPGroup`: for an abelian `p`-group, every
+* {forward}`TauCeti.isNilpotent_sub_algebraMap_counit_of_isPGroup`: for an abelian $`p`-group, every
   element differs from its augmentation by a nilpotent.
-* `TauCeti.connectedSpace_primeSpectrum_monoidAlgebra_iff_isPGroup`: over a commutative ring with
-  connected spectrum and of prime characteristic `p`, a finite abelian group has connected
-  group-algebra spectrum exactly when it is a `p`-group.
+* {forward}`TauCeti.connectedSpace_primeSpectrum_monoidAlgebra_iff_isPGroup`: over a commutative
+  ring with connected spectrum and of prime characteristic $`p`, a finite abelian group has
+  connected group-algebra spectrum exactly when it is a $`p`-group.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapter 2.
-* J. S. Milne, *Algebraic Groups* (2017), §12.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapter 2.
+* J. S. Milne, _Algebraic Groups_ (2017), §12.
 -/
 
 public section
@@ -47,7 +50,7 @@ namespace TauCeti
 variable (R : Type*) [CommRing R] {G : Type*} [CommGroup G]
 variable (p : ℕ) [ExpChar R p]
 
-/-- In the group algebra of an abelian `p`-group in exponential characteristic `p`,
+/-- In the group algebra of an abelian {lean}`p`-group in exponential characteristic {lean}`p`,
 every element differs from its augmentation by a nilpotent. No finiteness assumption
 on the group is needed. -/
 theorem isNilpotent_sub_algebraMap_counit_of_isPGroup (hG : IsPGroup p G) (x : R[G]) :
@@ -63,8 +66,8 @@ theorem isNilpotent_sub_algebraMap_counit_of_isPGroup (hG : IsPGroup p G) (x : R
         MonoidAlgebra.counit_single, ← map_pow]
       simp [MonoidAlgebra.coe_algebraMap]
 
-/-- An abelian `p`-group has connected group-algebra spectrum over a connected
-commutative ring of exponential characteristic `p`. -/
+/-- An abelian {lean}`p`-group has connected group-algebra spectrum over a connected
+commutative ring of exponential characteristic {lean}`p`. -/
 theorem connectedSpace_primeSpectrum_monoidAlgebra_of_isPGroup
     [ConnectedSpace (PrimeSpectrum R)] (hG : IsPGroup p G) :
     ConnectedSpace (PrimeSpectrum R[G]) := by
@@ -83,9 +86,9 @@ variable [ConnectedSpace (PrimeSpectrum R)] (G : Type*) [CommGroup G] [Finite G]
 variable (p : ℕ) [Fact p.Prime] [CharP R p]
 
 /-- A finite abelian group has connected group-algebra spectrum over a connected
-commutative ring of prime characteristic `p` if and only if it is a `p`-group.
+commutative ring of prime characteristic {lean}`p` if and only if it is a {lean}`p`-group.
 
-Use `rw [connectedSpace_primeSpectrum_monoidAlgebra_iff_isPGroup R G p]` to supply
+Use {tactic}`rw [connectedSpace_primeSpectrum_monoidAlgebra_iff_isPGroup R G p]` to supply
 the characteristic explicitly when rewriting a connectedness goal. -/
 theorem connectedSpace_primeSpectrum_monoidAlgebra_iff_isPGroup :
     ConnectedSpace (PrimeSpectrum R[G]) ↔ IsPGroup p G := by

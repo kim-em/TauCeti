@@ -7,30 +7,35 @@ module
 
 public import TauCeti.Algebra.Module.Nakayama.Basic
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.DualHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hom duality for the Nakayama construction
 
-For a finite projective left module `P` over a possibly noncommutative algebra `A`,
-the Nakayama module `ν(P) = D Hom_A(P,A)` represents the scalar dual of `Hom_A(P,-)`:
+For a finite projective left module $`P` over a possibly noncommutative algebra $`A`, the Nakayama
+module $`\nu(P) = D \operatorname{Hom}_A(P,A)` represents the scalar dual of
+$`\operatorname{Hom}_A(P,-)`:
 
-`D Hom_A(P,N) ≃ Hom_A(N,ν(P))`.
+$`D \operatorname{Hom}_A(P,N) \simeq \operatorname{Hom}_A(N,\nu(P))`.
 
 The equivalence is linear over any commutative ground ring and natural in both modules.
 Neither the algebra nor the coefficient module needs to be finite-dimensional. Evaluation
-on the elementary map `x ↦ ψ(x) • n` characterizes both directions of the equivalence.
+on the elementary map $`x \mapsto \psi(x) \cdot n` characterizes both directions of the equivalence.
 
 Applied to the terms of a projective presentation, naturality identifies the dual Hom
 complex with the Hom complex into the Nakayama terms. Together with the kernel description
-of `D Tr`, this is the termwise comparison used in Auslander–Reiten duality.
+of $`D \operatorname{Tr}`, this is the termwise comparison used in Auslander–Reiten duality.
 
-The construction uses `balancedDualTensorHomEquiv` for finite projective modules and the
-universal property of `BalancedTensorProduct` to curry its scalar dual. The Nakayama action
+The construction uses {forward_lean (ns := TauCeti)}`balancedDualTensorHomEquiv` for finite
+projective modules and the universal property of
+{forward_lean (ns := TauCeti)}`BalancedTensorProduct` to curry its scalar dual. The Nakayama action
 is the domain action on functionals, rather than codomain scaling.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Section IV.2.
 -/
 
@@ -75,13 +80,13 @@ private def nakayamaTensorDualEquiv :
 variable [Module.Finite A P] [Module.Projective A P]
 
 /-- Scalar duality of Hom from a finite projective module is represented by its Nakayama
-module: `D Hom_A(P,N) ≃ Hom_A(N,ν(P))`. -/
+module: $`D \operatorname{Hom}_A(P,N) \simeq \operatorname{Hom}_A(N,\nu(P))`. -/
 noncomputable def nakayamaHomEquiv :
     Module.Dual k (P →ₗ[A] N) ≃ₗ[k] (N →ₗ[A] NakayamaModule k A P) :=
   (balancedDualTensorHomEquiv k A P N).dualMap.trans (nakayamaTensorDualEquiv k A P N)
 
-/-- The functional corresponding to `χ` evaluates on `ψ` at `n` by applying `χ` to the
-elementary map `x ↦ ψ(x) • n`. -/
+/-- The functional corresponding to {lean}`χ` evaluates on {lean}`ψ` at {lean}`n` by applying
+{lean}`χ` to the elementary map $`x \mapsto \psi(x) \cdot n`. -/
 @[simp]
 theorem nakayamaHomEquiv_apply (χ : Module.Dual k (P →ₗ[A] N))
     (n : N) (ψ : Module.Dual A P) :
@@ -107,7 +112,7 @@ variable {P N} {Q N' : Type*}
   [AddCommGroup N'] [Module A N'] [Module k N'] [IsScalarTower k A N']
 
 /-- Nakayama Hom duality is covariantly natural in the projective module: dualizing
-precomposition by `f` corresponds to postcomposition by `ν(f)`. -/
+precomposition by {lean}`f` corresponds to postcomposition by $`\nu(f)`. -/
 @[simp]
 theorem nakayamaHomEquiv_dualMap_lcomp (f : P →ₗ[A] Q)
     (χ : Module.Dual k (P →ₗ[A] N)) :
@@ -121,7 +126,7 @@ theorem nakayamaHomEquiv_dualMap_lcomp (f : P →ₗ[A] Q)
   simp
 
 /-- Nakayama Hom duality is contravariantly natural in the coefficient module: dualizing
-postcomposition by `g` corresponds to precomposition by `g`. -/
+postcomposition by {lean}`g` corresponds to precomposition by {lean}`g`. -/
 @[simp]
 theorem nakayamaHomEquiv_dualMap_compRight (g : N' →ₗ[A] N)
     (χ : Module.Dual k (P →ₗ[A] N)) :

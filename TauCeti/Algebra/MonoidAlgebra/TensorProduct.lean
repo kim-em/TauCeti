@@ -10,6 +10,9 @@ public import Mathlib.RingTheory.TensorProduct.MonoidAlgebra
 public import Mathlib.RingTheory.TensorProduct.Quotient
 public import TauCeti.Algebra.MonoidAlgebra.Ideal
 public import TauCeti.Algebra.MonoidAlgebra.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products with monoid algebras
@@ -18,44 +21,45 @@ This file records the standard linear identification of a tensor product with a 
 as a space of finitely supported functions.
 
 It also shows that the formation of the quotient of an additive monoid algebra by a monomial ideal
-commutes with base change. For a commutative ring `R`, a commutative additive monoid `M`, every set
-`D ⊆ M` (translation-stable or not) and every `R`-algebra `S`, the scalar extension
-`S ⊗[R] (R[M] ⧸ (D))` is the quotient `S[M] ⧸ (D)` by the ideal spanned by the same monomials over
-`S`.
+commutes with base change. For a commutative ring $`R`, a commutative additive monoid $`M`, every
+set $`D \subseteq M` (translation-stable or not) and every $`R`-algebra $`S`, the scalar extension
+$`S \otimes_{R} (R[M] / (D))` is the quotient $`S[M] / (D)` by the ideal spanned by the same
+monomials over $`S`.
 
 ## Main definitions
 
-* `TauCeti.MonoidAlgebra.tensorEquivFinsupp`: the equivalence
-  `k[G] ⊗ W ≃ₗ G →₀ W`.
-* `MonoidAlgebra.piTensorEquiv`: the equivalence
-  `(P → R[M]) ⊗[R] (Q → R[N]) ≃ₗ[R] (P × Q → R[M × N])` built from `MonoidAlgebra.tensorEquiv`,
-  sending `v ⊗ w` to `(x, y) ↦ v x ⊗ w y` (`MonoidAlgebra.piTensorEquiv_tmul`); the
-  augmentation of its `(q, q')`-component is computed by
-  `MonoidAlgebra.augmentation_piTensorEquiv_apply`.
-* `AddMonoidAlgebra.quotientSpanOf'ImageTensorEquiv`: the base change of the quotient by a monomial
-  ideal is the quotient by the same monomial ideal over the new coefficients.
+* {forward}`TauCeti.MonoidAlgebra.tensorEquivFinsupp`: the linear equivalence
+  $`k[G] \otimes W \simeq_{k} (G \to_0 W)`.
+* {forward}`MonoidAlgebra.piTensorEquiv`: the $`R`-linear equivalence
+  $`(P \to R[M]) \otimes_{R} (Q \to R[N]) \simeq_{R} (P \times Q \to R[M \times N])` built from
+  {name}`MonoidAlgebra.tensorEquiv`, sending $`v \otimes w` to $`(x, y) \mapsto v x \otimes w y`
+  ({forward}`MonoidAlgebra.piTensorEquiv_tmul`); the augmentation of its $`(q, q')`-component is
+  computed by {forward}`MonoidAlgebra.augmentation_piTensorEquiv_apply`.
+* {forward}`AddMonoidAlgebra.quotientSpanOf'ImageTensorEquiv`: the base change of the quotient by a
+  monomial ideal is the quotient by the same monomial ideal over the new coefficients.
 
 ## Main results
 
-* `TauCeti.MonoidAlgebra.tensorEquivFinsupp_single_tmul` and
-  `TauCeti.MonoidAlgebra.tensorEquivFinsupp_symm_single`: the equivalence and its inverse on
-  generators.
-* `MonoidAlgebra.coeff_tensorEquiv_tmul`, with its additive version: under Mathlib's
-  `MonoidAlgebra.tensorEquiv R : R[M] ⊗[R] R[N] ≃ₗ[R] R[M × N]`, the coefficient of `x ⊗ y` at
-  `(m, n)` is `x(m) y(n)`.
-* `MonoidAlgebra.tensorEquiv_tmul`: for monoids `M` and `N`, `x ⊗ y` is the product of the images
-  of `x` and `y` under `M → M × N` and `N → M × N`.
-* `MonoidAlgebra.augmentation_tensorEquiv_tmul`: the augmentation of `x ⊗ y ∈ R[M × N]` is the
-  product of the augmentations of `x` and `y`.
-* `MonoidAlgebra.scalarTensorEquiv_one_tmul` and
-  `MonoidAlgebra.scalarTensorEquiv_comp_includeRight`, with their additive versions: Mathlib's
-  base change `S ⊗[R] R[M] ≃ₐ[S] S[M]`, restricted to `1 ⊗ R[M]`, is the coefficient change
-  `R → S`.
-* `AddMonoidAlgebra.ext_threefold'`: linear maps out of `M ⊗ (R[G] ⊗ N)` are determined by
-  their values on `m ⊗ (single g 1 ⊗ n)`.
-* `AddMonoidAlgebra.quotientSpanOf'ImageTensorEquiv_tmul` and
-  `AddMonoidAlgebra.quotientSpanOf'ImageTensorEquiv_symm_mk_single`: the base-change equivalence
-  of monomial quotients on pure tensors, and its inverse on classes of monomials.
+* {forward}`TauCeti.MonoidAlgebra.tensorEquivFinsupp_single_tmul` and
+  {forward}`TauCeti.MonoidAlgebra.tensorEquivFinsupp_symm_single`: the equivalence and its inverse
+  on generators.
+* {forward}`MonoidAlgebra.coeff_tensorEquiv_tmul`, with its additive version: under Mathlib's
+  {name}`MonoidAlgebra.tensorEquiv`, the $`R`-linear equivalence
+  $`R[M] \otimes_{R} R[N] \simeq_{R} R[M \times N]`, the coefficient of $`x \otimes y`
+  at $`(m, n)` is $`x(m) y(n)`.
+* {forward}`MonoidAlgebra.tensorEquiv_tmul`: for monoids $`M` and $`N`, $`x \otimes y` is the
+  product of the images of $`x` and $`y` under $`M \to M \times N` and $`N \to M \times N`.
+* {forward}`MonoidAlgebra.augmentation_tensorEquiv_tmul`: the augmentation of
+  $`x \otimes y \in R[M \times N]` is the product of the augmentations of $`x` and $`y`.
+* {forward}`MonoidAlgebra.scalarTensorEquiv_one_tmul` and
+  {forward}`MonoidAlgebra.scalarTensorEquiv_comp_includeRight`, with their additive versions:
+  Mathlib's base change $`S \otimes_R R[M] \simeq_{S} S[M]` (an isomorphism of $`S`-algebras),
+  restricted to $`1 \otimes R[M]`, is the coefficient change $`R \to S`.
+* {forward}`AddMonoidAlgebra.ext_threefold'`: linear maps out of $`M \otimes (R[G] \otimes N)` are
+  determined by their values on $`m \otimes (\operatorname{single}(g, 1) \otimes n)`.
+* {forward}`AddMonoidAlgebra.quotientSpanOf'ImageTensorEquiv_tmul` and
+  {forward}`AddMonoidAlgebra.quotientSpanOf'ImageTensorEquiv_symm_mk_single`: the base-change
+  equivalence of monomial quotients on pure tensors, and its inverse on classes of monomials.
 -/
 
 public section
@@ -69,23 +73,24 @@ namespace TauCeti.MonoidAlgebra
 variable {k G W : Type*} [CommSemiring k] [AddCommMonoid W] [Module k W]
 
 variable (k G W) in
-/-- The standard identification `k[G] ⊗ W ≃ₗ G →₀ W`, sending `single g r ⊗ₜ w` to
-`Finsupp.single g (r • w)`. -/
+/-- The standard identification $`k[G] \otimes W \simeq_{k} (G \to_0 W)` (a $`k`-linear
+equivalence), sending $`\operatorname{single}(g, r) \otimes w` to
+$`\operatorname{single}(g, r \cdot w)`. -/
 def tensorEquivFinsupp : _root_.MonoidAlgebra k G ⊗[k] W ≃ₗ[k] G →₀ W := by
   classical
   exact TensorProduct.congr (_root_.MonoidAlgebra.coeffLinearEquiv k) (.refl k W) ≪≫ₗ
     TensorProduct.finsuppScalarLeft k W G
 
-/-- The tensor/Finsupp equivalence sends a pure tensor supported at `g` to a Finsupp supported
-at `g`. -/
+/-- The tensor/Finsupp equivalence sends a pure tensor supported at {lean}`g` to a Finsupp supported
+at {lean}`g`. -/
 @[simp]
 theorem tensorEquivFinsupp_single_tmul (g : G) (r : k) (w : W) :
     tensorEquivFinsupp k G W (_root_.MonoidAlgebra.single g r ⊗ₜ[k] w) =
       Finsupp.single g (r • w) := by
   simp [tensorEquivFinsupp, TensorProduct.finsuppScalarLeft_apply_tmul]
 
-/-- The inverse of the tensor/Finsupp equivalence sends a Finsupp supported at `g` to a pure
-tensor supported at `g`. -/
+/-- The inverse of the tensor/Finsupp equivalence sends a Finsupp supported at {lean}`g` to a pure
+tensor supported at {lean}`g`. -/
 @[simp]
 theorem tensorEquivFinsupp_symm_single (g : G) (w : W) :
     (tensorEquivFinsupp k G W).symm (Finsupp.single g w) =
@@ -98,7 +103,7 @@ namespace MonoidAlgebra
 
 open TensorProduct
 
-/-- The coefficient of `x ⊗ y ∈ R[M × N]` at `(m, n)` is `x(m) y(n)`. -/
+/-- The coefficient of $`x \otimes y \in R[M \times N]` at $`(m, n)` is $`x(m) y(n)`. -/
 @[to_additive (dont_translate := R)
 /-- The coefficient of `x ⊗ y ∈ R[M × N]` at `(m, n)` is `x(m) y(n)`. -/]
 theorem coeff_tensorEquiv_tmul {R M N : Type*} [CommSemiring R] (x : MonoidAlgebra R M)
@@ -111,8 +116,8 @@ section Mul
 
 variable {R M N : Type*} [CommSemiring R] [Monoid M] [Monoid N]
 
-/-- Under `MonoidAlgebra.tensorEquiv`, `x ⊗ y ∈ R[M × N]` is the product of the images of `x` under
-`M → M × N` and of `y` under `N → M × N`. -/
+/-- Under {name}`MonoidAlgebra.tensorEquiv`, $`x \otimes y \in R[M \times N]` is the product of the
+images of {lean}`x` under $`M \to M \times N` and of {lean}`y` under $`N \to M \times N`. -/
 theorem tensorEquiv_tmul (x : MonoidAlgebra R M) (y : MonoidAlgebra R N) :
     tensorEquiv R (x ⊗ₜ y) =
       mapDomainRingHom R (MonoidHom.inl M N) x * mapDomainRingHom R (MonoidHom.inr M N) y := by
@@ -125,8 +130,8 @@ theorem tensorEquiv_tmul (x : MonoidAlgebra R M) (y : MonoidAlgebra R N) :
     | add y₁ y₂ h₁ h₂ => rw [tmul_add, map_add, h₁, h₂, map_add, mul_add]
     | single n s => simp
 
-/-- Under `MonoidAlgebra.tensorEquiv`, the augmentation of `x ⊗ y ∈ R[M × N]` is the product of the
-augmentations of `x` and `y`. -/
+/-- Under {name}`MonoidAlgebra.tensorEquiv`, the augmentation of $`x \otimes y \in R[M \times N]` is
+the product of the augmentations of {lean}`x` and {lean}`y`. -/
 @[simp]
 theorem augmentation_tensorEquiv_tmul (x : MonoidAlgebra R M) (y : MonoidAlgebra R N) :
     augmentation R (M × N) (tensorEquiv R (x ⊗ₜ y)) = augmentation R M x * augmentation R N y := by
@@ -140,9 +145,10 @@ section Pi
 variable (R M N P Q : Type*) [CommSemiring R] [Fintype P] [DecidableEq P] [Fintype Q]
   [DecidableEq Q]
 
-/-- Families of elements of `R[M]` on `P` tensored with families of elements of `R[N]` on `Q` are
-the families of elements of `R[M × N]` on `P × Q`: `v ⊗ w ↦ ((x, y) ↦ v x ⊗ w y)`, through
-Mathlib's `MonoidAlgebra.tensorEquiv`. -/
+/-- Families of elements of $`R[M]` on {lean}`P` tensored with families of elements of $`R[N]` on
+{lean}`Q` are the families of elements of $`R[M \times N]` on $`P \times Q`:
+$`v \otimes w \mapsto ((x, y) \mapsto v x \otimes w y)`, through Mathlib's
+{name}`MonoidAlgebra.tensorEquiv`. -/
 def piTensorEquiv :
     (P → MonoidAlgebra R M) ⊗[R] (Q → MonoidAlgebra R N) ≃ₗ[R] (P × Q → MonoidAlgebra R (M × N)) :=
   TensorProduct.piLeft R _ (fun _ : P ↦ MonoidAlgebra R M) ≪≫ₗ
@@ -152,16 +158,17 @@ def piTensorEquiv :
 
 variable {R M N P Q}
 
-/-- `piTensorEquiv` sends `v ⊗ w` to `(x, y) ↦ v x ⊗ w y`, read through `tensorEquiv`. -/
+/-- {name}`piTensorEquiv` sends $`v \otimes w` to $`(x, y) \mapsto v x \otimes w y`, read through
+{name}`tensorEquiv`. -/
 @[simp]
 theorem piTensorEquiv_tmul (v : P → MonoidAlgebra R M) (w : Q → MonoidAlgebra R N) (x : P × Q) :
     piTensorEquiv R M N P Q (v ⊗ₜ w) x = tensorEquiv R (v x.1 ⊗ₜ w x.2) := by
   obtain ⟨x, y⟩ := x
   simp [piTensorEquiv, Function.uncurry, TensorProduct.piRightHom_tmul]
 
-/-- Under `piTensorEquiv`, the augmentation of the `(q, q')`-component is the augmentation of the
-`q`-component after the augmentation of the `q'`-component of the second factor: on `v ⊗ w` both
-are the product of the augmentations of `v q` and `w q'`. -/
+/-- Under {name}`piTensorEquiv`, the augmentation of the $`(q, q')`-component is the augmentation of
+the {lean}`q`-component after the augmentation of the {lean}`q'`-component of the second factor: on
+$`v \otimes w` both are the product of the augmentations of $`v(q)` and $`w(q')`. -/
 theorem augmentation_piTensorEquiv_apply [Monoid M] [Monoid N] (q : P) (q' : Q)
     (z : (P → MonoidAlgebra R M) ⊗[R] (Q → MonoidAlgebra R N)) :
     augmentation R (M × N) (piTensorEquiv R M N P Q z (q, q')) =
@@ -183,8 +190,8 @@ end Pi
 
 variable {R M : Type*} [CommSemiring R] [CommMonoid M] (S : Type*) [CommSemiring S] [Algebra R S]
 
-/-- Base change of `R[M]` to `S` sends `1 ⊗ p` to the image of `p` under the coefficient change
-`R → S`. -/
+/-- Base change of $`R[M]` to {lean}`S` sends $`1 \otimes p` to the image of {lean}`p` under the
+coefficient change $`R \to S`. -/
 @[to_additive (dont_translate := R S) scalarTensorEquiv_one_tmul
 /-- Base change of `R[M]` to `S` sends `1 ⊗ p` to the image of `p` under the coefficient change
 `R → S`. -/]
@@ -193,8 +200,8 @@ theorem scalarTensorEquiv_one_tmul (p : MonoidAlgebra R M) :
   ext m
   simp
 
-/-- Including `R[M]` into `S ⊗[R] R[M]` and then identifying the result with `S[M]` is the
-coefficient change `R → S`. -/
+/-- Including $`R[M]` into $`S \otimes_{R} R[M]` and then identifying the result with $`S[M]` is the
+coefficient change $`R \to S`. -/
 @[to_additive (dont_translate := R S)
 /-- Including `R[M]` into `S ⊗[R] R[M]` and then identifying the result with `S[M]` is the
 coefficient change `R → S`. -/]
@@ -214,8 +221,8 @@ variable {R M : Type*} [CommRing R] [AddCommMonoid M] (S : Type*) [CommRing S] [
   (D : Set M)
 
 /-- The formation of the quotient by a monomial ideal commutes with base change: for every
-`R`-algebra `S`, the scalar extension `S ⊗[R] (R[M] ⧸ (D))` is the quotient `S[M] ⧸ (D)` by the
-ideal spanned by the same monomials over `S`. -/
+{lean}`R`-algebra {lean}`S`, the scalar extension $`S \otimes_{R} (R[M] / (D))` is the quotient
+$`S[M] / (D)` by the ideal spanned by the same monomials over {lean}`S`. -/
 def quotientSpanOf'ImageTensorEquiv :
     S ⊗[R] (AddMonoidAlgebra R M ⧸ Ideal.span (of' R M '' D)) ≃ₐ[S]
       AddMonoidAlgebra S M ⧸ Ideal.span (of' S M '' D) :=
@@ -225,8 +232,8 @@ def quotientSpanOf'ImageTensorEquiv :
         ← scalarTensorEquiv_comp_includeRight]
       rfl
 
-/-- The base-change equivalence of monomial quotients sends `s ⊗ [p]` to the class of `s` times
-the image of `p` under the coefficient change `R → S`. -/
+/-- The base-change equivalence of monomial quotients sends $`s \otimes [p]` to the class of
+{lean}`s` times the image of {lean}`p` under the coefficient change $`R \to S`. -/
 @[simp]
 theorem quotientSpanOf'ImageTensorEquiv_tmul (s : S) (p : AddMonoidAlgebra R M) :
     quotientSpanOf'ImageTensorEquiv S D (s ⊗ₜ Ideal.Quotient.mk _ p) =
@@ -234,8 +241,9 @@ theorem quotientSpanOf'ImageTensorEquiv_tmul (s : S) (p : AddMonoidAlgebra R M) 
   rw [← scalarTensorEquiv_one_tmul]
   simp [quotientSpanOf'ImageTensorEquiv]
 
-/-- The inverse of the base-change equivalence of monomial quotients sends the class of the
-monomial `single m s` over `S` to `s ⊗` the class of the monomial `single m 1` over `R`. -/
+/-- The inverse of the base-change equivalence of monomial quotients sends the class of the monomial
+{lean}`single m s` over {lean}`S` to $`s \otimes` the class of the monomial {lean}`single m 1` over
+{lean}`R`. -/
 @[simp]
 theorem quotientSpanOf'ImageTensorEquiv_symm_mk_single (m : M) (s : S) :
     (quotientSpanOf'ImageTensorEquiv (R := R) S D).symm (Ideal.Quotient.mk _ (single m s)) =
@@ -248,8 +256,8 @@ end AddMonoidAlgebra
 namespace AddMonoidAlgebra
 
 open TensorProduct in
-/-- Linear maps out of `M ⊗ (R[G] ⊗ N)` agreeing on the vectors `m ⊗ (single g 1 ⊗ n)` are
-equal. -/
+/-- Linear maps out of $`M \otimes (R[G] \otimes N)` agreeing on the vectors
+$`m \otimes (\operatorname{single}(g, 1) \otimes n)` are equal. -/
 theorem ext_threefold' {R G M N P : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
     [AddCommMonoid N] [Module R N] [AddCommMonoid P] [Module R P]
     {φ ψ : M ⊗[R] (AddMonoidAlgebra R G ⊗[R] N) →ₗ[R] P}

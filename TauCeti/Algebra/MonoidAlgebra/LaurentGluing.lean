@@ -14,36 +14,46 @@ import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import Mathlib.LinearAlgebra.Prod
 import TauCeti.Algebra.MonoidAlgebra.Units
 import TauCeti.Algebra.Order.Monoid.Submonoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laurent gluing of positive cones in additive monoid algebras
 
-For a linearly ordered additive commutative group `G` and `G₊ = AddSubmonoid.nonneg G`, gluing two
-copies of `R[G₊]` along `R[G]` via `Tᵃ ↦ T⁻ᵃ` and `Tᵃ ↦ Tᵃ` gives an `R`-linear equivalence
-`R[G₊] × R[G₊] ≃ₗ[R] R × R[G]` sending `(y₀, y₁)` to `(y₀.coeff 0, y₀(T⁻¹) - y₁(T))`. We prove
-evaluation formulas for both `laurentGluing` and its inverse, show that `laurentGluing` is
-equivariant for the character-twist endomorphism `AddMonoidAlgebra.charTwistAlgHom`, and prove that
-`R[G₊] → R[G]` is an epimorphism of rings and algebras.
+For a linearly ordered additive commutative group $`G` and $`G_+ =` {name}`AddSubmonoid.nonneg`
+$`G`, gluing two copies of $`R[G_+]` along $`R[G]` via $`T^a \mapsto T^{-a}` and $`T^a \mapsto T^a`
+gives an $`R`-linear equivalence $`R[G_+] \times R[G_+] \simeq_{R} R \times R[G]` sending
+$`(y_0, y_1)` to $`(\operatorname{coeff}_0(y_0), y_0(T^{-1}) - y_1(T))`. We prove evaluation
+formulas for both {forward (full := AddMonoidAlgebra.laurentGluing)}`laurentGluing` and its inverse,
+show that {forward (full := AddMonoidAlgebra.laurentGluing)}`laurentGluing` is equivariant for the
+character-twist endomorphism {name}`AddMonoidAlgebra.charTwistAlgHom`, and prove that
+$`R[G_+] \to R[G]` is an epimorphism of rings and algebras.
 
 ## Main definitions and results
 
-* `AddMonoidAlgebra.ringHom_ext_of_comp_nonneg`, `algHom_ext_of_comp_nonneg`: ring and algebra
-  homomorphisms out of `R[G]` are determined by their restriction to `R[G₊]`.
-* `AddMonoidAlgebra.evalZeroNonneg`, `evalZeroNonneg_single`,
-  `comp_evalZeroNonneg`,
-  `evalZeroNonneg_comp_charTwistAlgHom`: evaluation at `0` as an `R`-algebra homomorphism
-  `R[G₊] →ₐ[R] B`, its naturality, and its invariance under `charTwistAlgHom`.
-* `AddMonoidAlgebra.laurentGluing`, `laurentGluing_apply`, `laurentGluing_symm_apply_inl`,
-  `laurentGluing_symm_apply_single`, `laurentGluing_charTwistAlgHom`:
-  the gluing equivalence `R[G₊] × R[G₊] ≃ₗ[R] R × R[G]`, its forward and inverse formulas, and
-  its twist equivariance.
+* {forward}`AddMonoidAlgebra.ringHom_ext_of_comp_nonneg`,
+  {forward (full := AddMonoidAlgebra.algHom_ext_of_comp_nonneg)}`algHom_ext_of_comp_nonneg`: ring
+  and algebra homomorphisms out of $`R[G]` are determined by their restriction to $`R[G_+]`.
+* {forward}`AddMonoidAlgebra.evalZeroNonneg`,
+  {forward (full := AddMonoidAlgebra.evalZeroNonneg_single)}`evalZeroNonneg_single`,
+  {forward (full := AddMonoidAlgebra.comp_evalZeroNonneg)}`comp_evalZeroNonneg`,
+  {forward (full := AddMonoidAlgebra.evalZeroNonneg_comp_charTwistAlgHom)}`evalZeroNonneg_comp_charTwistAlgHom`:
+  evaluation at $`0` as an $`R`-algebra homomorphism from $`R[G_+]` to $`B`, its naturality, and its
+  invariance under {name (full := AddMonoidAlgebra.charTwistAlgHom)}`charTwistAlgHom`.
+* {forward}`AddMonoidAlgebra.laurentGluing`,
+  {forward (full := AddMonoidAlgebra.laurentGluing_apply)}`laurentGluing_apply`,
+  {forward (full := AddMonoidAlgebra.laurentGluing_symm_apply_inl)}`laurentGluing_symm_apply_inl`,
+  {forward (full := AddMonoidAlgebra.laurentGluing_symm_apply_single)}`laurentGluing_symm_apply_single`,
+  {forward (full := AddMonoidAlgebra.laurentGluing_charTwistAlgHom)}`laurentGluing_charTwistAlgHom`:
+  the gluing equivalence $`R[G_+] \times R[G_+] \simeq_{R} R \times R[G]`, its forward and inverse
+  formulas, and its twist equivariance.
 
 ## Provenance
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`647eeedb4f`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/Cohomology/ProjectiveLine/PerfectLine.lean` (`New.Variety.PerfectLine.bijective_glueLinear`
-and `instMonoGluing`).
+Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean at commit 647eeedb4f,
+Apache 2.0, Copyright 2026 Anthropic, PBC), file src/Lib/Cohomology/ProjectiveLine/PerfectLine.lean
+(the source's bijectivity lemma for the linear gluing map and instMonoGluing).
 -/
 
 public section
@@ -52,7 +62,8 @@ namespace AddMonoidAlgebra
 
 variable {G : Type*} [AddCommGroup G] [LinearOrder G] [IsOrderedAddMonoid G]
 
-/-- Two ring homomorphisms out of `R[G]` that agree on `R[AddSubmonoid.nonneg G]` are equal. -/
+/-- Two ring homomorphisms out of $`R[G]` that agree on {lean}`R[AddSubmonoid.nonneg G]` are equal.
+-/
 theorem ringHom_ext_of_comp_nonneg {R B : Type*} [Semiring R] [Semiring B]
     {f g : AddMonoidAlgebra R G →+* B}
     (h : f.comp (mapDomainRingHom R (AddSubmonoid.nonneg G).subtype) =
@@ -70,7 +81,8 @@ theorem ringHom_ext_of_comp_nonneg {R B : Type*} [Semiring R] [Semiring B]
       (by rw [← map_mul, single_mul_single_neg, map_one])
       (hns ▸ hmulR)
 
-/-- Two `R`-algebra homomorphisms out of `R[G]` agreeing on `R[AddSubmonoid.nonneg G]` are equal. -/
+/-- Two {lean}`R`-algebra homomorphisms out of $`R[G]` agreeing on {lean}`R[AddSubmonoid.nonneg G]`
+are equal. -/
 theorem algHom_ext_of_comp_nonneg {R B : Type*} [CommSemiring R] [Semiring B] [Algebra R B]
     {f g : AddMonoidAlgebra R G →ₐ[R] B}
     (h : f.comp (mapDomainAlgHom R R (AddSubmonoid.nonneg G).subtype) =
@@ -79,8 +91,8 @@ theorem algHom_ext_of_comp_nonneg {R B : Type*} [CommSemiring R] [Semiring B] [A
     RingHom.ext fun x ↦ AlgHom.congr_fun h x
 
 variable (G) in
-/-- The Laurent gluing `R`-linear equivalence `R[G₊] × R[G₊] ≃ₗ[R] R × R[G]` sending
-`(y₀, y₁)` to `(y₀.coeff 0, y₀(T⁻¹) - y₁(T))`. -/
+/-- The Laurent gluing {lean}`R`-linear equivalence $`R[G_+] \times R[G_+] \simeq_{R} R \times R[G]`
+sending $`(y_0, y_1)` to $`(\operatorname{coeff}_0(y_0), y_0(T^{-1}) - y_1(T))`. -/
 noncomputable def laurentGluing (R : Type*) [Ring R] :
     (AddMonoidAlgebra R (AddSubmonoid.nonneg G) ×
       AddMonoidAlgebra R (AddSubmonoid.nonneg G)) ≃ₗ[R] R × AddMonoidAlgebra R G :=
@@ -113,7 +125,7 @@ noncomputable def laurentGluing (R : Type*) [Ring R] :
           simp [mapDomainLinearMap_single, ha, hlt]
       · have ha : 0 ≤ (a : G) := a.property; simp [mapDomainLinearMap_single, ha])
 
-/-- Evaluation formula for `laurentGluing`. -/
+/-- Evaluation formula for {name}`laurentGluing`. -/
 @[simp]
 theorem laurentGluing_apply {R : Type*} [Ring R]
     (y : AddMonoidAlgebra R (AddSubmonoid.nonneg G) × AddMonoidAlgebra R (AddSubmonoid.nonneg G)) :
@@ -122,16 +134,16 @@ theorem laurentGluing_apply {R : Type*} [Ring R]
         mapDomain (AddSubmonoid.nonneg G).subtype y.snd) := by
   ext <;> simp [laurentGluing]
 
-/-- The inverse of `laurentGluing` sends `(r, 0)` to `(single 0 r, single 0 r)`. -/
+/-- The inverse of {name}`laurentGluing` sends $`(r, 0)` to {lean}`(single 0 r, single 0 r)`. -/
 @[simp]
 theorem laurentGluing_symm_apply_inl {R : Type*} [Ring R] (r : R) :
     (laurentGluing G R).symm (r, 0) = (single 0 r, single 0 r) := by
   rw [LinearEquiv.symm_apply_eq]
   simp [mapDomain_single]
 
-/-- The inverse of `laurentGluing` on `(0, single t r)` sends nonnegative exponents `t ≥ 0` to the
-second copy `(0, -single ⟨t, h⟩ r)` and negative exponents `t < 0` to the first copy
-`(single ⟨-t, _⟩ r, 0)`. -/
+/-- The inverse of {name}`laurentGluing` on {lean}`(0, single t r)` sends nonnegative exponents
+$`t \ge 0` to the second copy $`(0, -\operatorname{single}(\langle t, h\rangle, r))` and negative
+exponents $`t < 0` to the first copy $`(\operatorname{single}(\langle -t, \_\rangle, r), 0)`. -/
 @[simp]
 theorem laurentGluing_symm_apply_single {R : Type*} [Ring R] (t : G) (r : R) :
     (laurentGluing G R).symm (0, single t r) =
@@ -144,8 +156,9 @@ theorem laurentGluing_symm_apply_single {R : Type*} [Ring R] (t : G) (r : R) :
       Subtype.coe_ne_coe.mp (neg_ne_zero.mpr (ne_of_lt (lt_of_not_ge h)))
     simp [mapDomain_single, Finsupp.single_eq_of_ne ht.symm]
 
-/-- `laurentGluing` intertwines the twisted actions by `χ ∘ (-subtype)` and `χ ∘ subtype` on
-`R[G₊] × R[G₊]` with `(id, charTwistAlgHom χ)` on `R × R[G]`. -/
+/-- {name}`laurentGluing` intertwines the twisted actions by $`\chi \circ (-\operatorname{subtype})`
+and $`\chi \circ \operatorname{subtype}` on $`R[G_+] \times R[G_+]` with
+{lean}`(id, charTwistAlgHom χ)` on $`R \times R[G]`. -/
 theorem laurentGluing_charTwistAlgHom {R : Type*} [CommRing R] (χ : Multiplicative G →* R)
     (y₀ y₁ : AddMonoidAlgebra R (AddSubmonoid.nonneg G)) :
     laurentGluing G R
@@ -165,8 +178,9 @@ section EvalZero
 
 variable {M : Type*} [AddCommMonoid M] [PartialOrder M] [IsOrderedAddMonoid M]
 
-/-- Evaluation at `0`: the `R`-algebra homomorphism `R[M₊] →ₐ[R] B` sending `T⁰` to `1` and `Tᵃ`
-to `0` for `a ≠ 0`. -/
+/-- Evaluation at $`0`: the {lean}`R`-algebra homomorphism
+{lean}`AddMonoidAlgebra R (AddSubmonoid.nonneg M) →ₐ[R] B` sending $`T^0` to $`1` and $`T^a` to $`0`
+for $`a \ne 0`. -/
 noncomputable def evalZeroNonneg (R B : Type*) [CommSemiring R] [Semiring B] [Algebra R B] :
     AddMonoidAlgebra R (AddSubmonoid.nonneg M) →ₐ[R] B := by
   classical
@@ -181,7 +195,7 @@ noncomputable def evalZeroNonneg (R B : Type*) [CommSemiring R] [Semiring B] [Al
         by_cases hx : x = 1 <;> by_cases hy : y = 1 <;> simp [hmul, hx, hy] }
 
 open Classical in
-/-- Evaluation of `evalZeroNonneg` on a monomial `single a r`. -/
+/-- Evaluation of {name}`evalZeroNonneg` on a monomial {lean}`single a r`. -/
 @[simp]
 theorem evalZeroNonneg_single {R B : Type*} [CommSemiring R] [Semiring B] [Algebra R B]
     (a : AddSubmonoid.nonneg M) (r : R) :
@@ -190,8 +204,8 @@ theorem evalZeroNonneg_single {R B : Type*} [CommSemiring R] [Semiring B] [Algeb
     ofAdd_eq_one]
   split_ifs <;> simp [Algebra.algebraMap_eq_smul_one]
 
-/-- Postcomposing `evalZeroNonneg` with an `R`-algebra map gives `evalZeroNonneg` into the
-target. -/
+/-- Postcomposing {name}`evalZeroNonneg` with an {lean}`R`-algebra map gives {name}`evalZeroNonneg`
+into the target. -/
 @[simp]
 theorem comp_evalZeroNonneg {R B B' : Type*} [CommSemiring R] [Semiring B] [Algebra R B]
     [Semiring B'] [Algebra R B'] (g : B →ₐ[R] B') :
@@ -201,7 +215,8 @@ theorem comp_evalZeroNonneg {R B B' : Type*} [CommSemiring R] [Semiring B] [Alge
   simp only [AlgHom.comp_apply, evalZeroNonneg_single]
   split_ifs <;> simp
 
-/-- Evaluation at `0` on `R[M₊]` is invariant under any character twist `charTwistAlgHom χ`. -/
+/-- Evaluation at $`0` on $`R[M_+]` is invariant under any character twist
+{lean}`charTwistAlgHom χ`. -/
 @[simp]
 theorem evalZeroNonneg_comp_charTwistAlgHom {R B : Type*} [CommSemiring R] [Semiring B]
     [Algebra R B] (χ : Multiplicative (AddSubmonoid.nonneg M) →* R) :

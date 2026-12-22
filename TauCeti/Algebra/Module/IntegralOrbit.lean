@@ -7,17 +7,20 @@ module
 
 public import Mathlib.Algebra.Algebra.Tower
 
+set_option doc.verso true
+
 /-!
 # Integral orbits through algebra representations
 
-For a subring `S` of an `R`-algebra `A`, a representation `ρ : A →ₐ[R] Module.End R V`,
-and a set of vectors `X`, `Subring.orbitOfRep S ρ X` is the `ℤ`-span of all `ρ a x`
-with `a ∈ S` and `x ∈ X`. It contains `X` and is stable under the represented action of `S`.
-This construction lets an integral form act without installing a global `A`-module instance.
+For a subring $`S` of an $`R`-algebra $`A`, a representation $`\rho`, an $`R`-algebra homomorphism
+from $`A` to {name}`Module.End` $`R` $`V`, and a set of vectors $`X`,
+$`\operatorname{orbitOfRep}(S, \rho, X)` is the $`\mathbb{Z}`-span of all $`\rho a x` with
+$`a \in S` and $`x \in X`. It contains $`X` and is stable under the represented action of $`S`. This
+construction lets an integral form act without installing a global $`A`-module instance.
 
-If `X` spans `V` over `R`, its integral orbit also spans `V`. When `S` spans `A` over `R`, the
-`R`-span of the integral orbit agrees with the span of all translates through `A`. Everything
-only needs a commutative scalar semiring `R`; the vectors form an additive commutative group so
+If $`X` spans $`V` over $`R`, its integral orbit also spans $`V`. When $`S` spans $`A` over $`R`,
+the $`R`-span of the integral orbit agrees with the span of all translates through $`A`. Everything
+only needs a commutative scalar semiring $`R`; the vectors form an additive commutative group so
 that integral spans are defined. No finite-generation property is asserted.
 -/
 
@@ -32,8 +35,8 @@ variable {A : Type u} [Ring A] [Algebra R A]
 variable {V : Type v} [AddCommGroup V] [Module R V]
 variable (S : Subring A) (ρ : A →ₐ[R] Module.End R V) (X : Set V)
 
-/-- The integral orbit of a set through an algebra representation: the `ℤ`-span of all `ρ a x`
-with `a ∈ S` and `x ∈ X`. -/
+/-- The integral orbit of a set through an algebra representation: the $`\mathbb{Z}`-span of all
+$`\rho a x` with $`a \in S` and $`x \in X`. -/
 def orbitOfRep : Submodule ℤ V :=
   Submodule.span ℤ {v | ∃ a ∈ S, ∃ x ∈ X, ρ a x = v}
 
@@ -69,13 +72,13 @@ theorem apply_mem_orbitOfRep_of_mem {a : A} (ha : a ∈ S) {v : V}
   simpa only [Submodule.mem_comap, AddMonoidHom.coe_toIntLinearMap,
     LinearMap.toAddMonoidHom_coe] using hle hv
 
-/-- If the supplied vectors span over `R`, their represented integral orbit is full. -/
+/-- If the supplied vectors span over {lean}`R`, their represented integral orbit is full. -/
 theorem span_orbitOfRep_eq_top (hX : Submodule.span R X = ⊤) :
     Submodule.span R (orbitOfRep S ρ X : Set V) = ⊤ :=
   eq_top_mono (Submodule.span_mono (subset_orbitOfRep S ρ X)) hX
 
-/-- If `S` spans `A` over `R`, the `R`-span of the represented integral orbit is the span of
-all translates through the full algebra. -/
+/-- If {lean}`S` spans {lean}`A` over {lean}`R`, the {lean}`R`-span of the represented integral
+orbit is the span of all translates through the full algebra. -/
 theorem span_orbitOfRep_eq_span (hS : Submodule.span R (S : Set A) = ⊤) :
     Submodule.span R (orbitOfRep S ρ X : Set V) =
       Submodule.span R {v | ∃ a : A, ∃ x ∈ X, ρ a x = v} := by

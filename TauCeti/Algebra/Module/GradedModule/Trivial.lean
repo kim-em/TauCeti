@@ -9,33 +9,38 @@ public import Mathlib.Algebra.GradedMulAction
 public import Mathlib.Algebra.Module.Submodule.Lattice
 public import Mathlib.Algebra.DirectSum.Decomposition
 public import TauCeti.Algebra.Module.GradedModule.Internal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trivial grading of a module
 
-Every module has an integer grading concentrated in degree zero: the whole module in degree `0`
+Every module has an integer grading concentrated in degree zero: the whole module in degree $`0`
 and the zero submodule in every other degree.  This file packages that family of submodules,
 records its membership API, and proves that it is an internal direct-sum decomposition, computing
 its projections.  Scalar multiplication by a trivially graded base ring preserves every
 homogeneous piece of any family closed under scalar multiplication, and every Koszul twist of the
 trivial grading is the identity.  For an algebra,
-`TauCeti.RingTheory.GradedAlgebra.Trivial` makes it a `GradedAlgebra`.
+{module -checked}`TauCeti.RingTheory.GradedAlgebra.Trivial` makes it a a graded algebra.
 
 ## Main definitions
 
-* `TauCeti.trivialGrading`: the integer grading with the whole module in degree zero.
-* `TauCeti.toTrivialGradingZero`: the module viewed as the degree-zero piece of that grading.
+* {forward}`TauCeti.trivialGrading`: the integer grading with the whole module in degree zero.
+* {forward}`TauCeti.toTrivialGradingZero`: the module viewed as the degree-zero piece of that
+  grading.
 
 ## Main results
 
-* `TauCeti.mem_trivialGrading_iff`: an element has degree `p` exactly when `p = 0` or it is zero.
-* `TauCeti.instDecompositionTrivialGrading`: the trivial grading is an internal grading.
-* `TauCeti.instGradedSMulTrivialGrading`: the trivially graded base ring acts compatibly with any
-  family of scalar-stable sets containing zero.
-* `TauCeti.proj_trivialGrading`: its degree projection is the identity in degree zero and zero in
-  every other degree.
-* `TauCeti.InternalGrading.koszulTwist_ofDecomposition_trivialGrading`: every Koszul twist of the
-  trivial grading is the identity.
+* {forward}`TauCeti.mem_trivialGrading_iff`: an element has degree $`p` exactly when $`p = 0` or it
+  is zero.
+* {forward}`TauCeti.instDecompositionTrivialGrading`: the trivial grading is an internal grading.
+* {forward}`TauCeti.instGradedSMulTrivialGrading`: the trivially graded base ring acts compatibly
+  with any family of scalar-stable sets containing zero.
+* {forward}`TauCeti.proj_trivialGrading`: its degree projection is the identity in degree zero and
+  zero in every other degree.
+* {forward}`TauCeti.InternalGrading.koszulTwist_ofDecomposition_trivialGrading`: every Koszul twist
+  of the trivial grading is the identity.
 -/
 
 public section
@@ -44,8 +49,8 @@ namespace TauCeti
 
 variable (R A : Type*) [Semiring R] [AddCommMonoid A] [Module R A]
 
-/-- The trivial integer grading of an `R`-module: all elements have degree zero and every other
-homogeneous piece is zero. -/
+/-- The trivial integer grading of an {lean}`R`-module: all elements have degree zero and every
+other homogeneous piece is zero. -/
 def trivialGrading (p : ℤ) : Submodule R A :=
   if p = 0 then ⊤ else ⊥
 
@@ -58,8 +63,8 @@ theorem trivialGrading_zero : trivialGrading R A 0 = ⊤ := by
 theorem trivialGrading_eq_bot {p : ℤ} (hp : p ≠ 0) : trivialGrading R A p = ⊥ := by
   simp [trivialGrading, hp]
 
-/-- An element belongs to degree `p` of the trivial grading exactly when `p = 0` or the element
-itself is zero. -/
+/-- An element belongs to degree {lean}`p` of the trivial grading exactly when $`p = 0` or the
+element itself is zero. -/
 @[simp]
 theorem mem_trivialGrading_iff {p : ℤ} {a : A} :
     a ∈ trivialGrading R A p ↔ p = 0 ∨ a = 0 := by

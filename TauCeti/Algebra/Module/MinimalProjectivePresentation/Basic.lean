@@ -8,97 +8,103 @@ module
 public import Mathlib.Algebra.Exact.Basic
 public import Mathlib.RingTheory.Noetherian.Basic
 public import TauCeti.Algebra.Module.ProjectiveCover.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimal projective presentations
 
-A **projective presentation** of a module `M` is an exact sequence `P₁ → P₀ → M → 0` with `P₀` and
-`P₁` projective. It is **minimal** when both of its maps are as small as they can be: `P₀ → M` is a
-projective cover (`TauCeti.IsProjectiveCover`) and `P₁` covers the syzygy `ker (P₀ → M)`, again as
-a projective cover. This file supplies the predicate `TauCeti.IsMinimalProjectivePresentation` and
-the comparison theorem that makes it useful. The dual notion of a minimal injective copresentation
-is in `TauCeti/Algebra/Module/Injective/Copresentation/Basic.lean`.
+A *projective presentation* of a module $`M` is an exact sequence $`P_1 \to P_0 \to M \to 0` with
+$`P_0` and $`P_1` projective. It is *minimal* when both of its maps are as small as they can be:
+$`P_0 \to M` is a projective cover ({name}`TauCeti.IsProjectiveCover`) and $`P_1` covers the syzygy
+$`\ker (P_0 \to M)`, again as a projective cover. This file supplies the predicate
+{forward}`TauCeti.IsMinimalProjectivePresentation` and the comparison theorem that makes it useful.
+The dual notion of a minimal injective copresentation is in
+{module -checked}`TauCeti.Algebra.Module.Injective.Copresentation.Basic`.
 
 The minimality is packaged as two superfluous kernels rather than as a nested
-`TauCeti.IsProjectiveCover`, because the second cover is a map into the submodule `ker p₀` and
-carrying its corestriction around in the definition would make every consumer corestrict as well.
-`TauCeti.IsMinimalProjectivePresentation.isProjectiveCover_codRestrict` reads the definition back
-in the corestricted form, and `TauCeti.IsProjectiveCover.isMinimalProjectivePresentation` builds a
-minimal presentation from a pair of covers, so the two readings are interchangeable.
+{name}`TauCeti.IsProjectiveCover`, because the second cover is a map into the submodule $`\ker p_0`
+and carrying its corestriction around in the definition would make every consumer corestrict as
+well. {forward}`TauCeti.IsMinimalProjectivePresentation.isProjectiveCover_codRestrict` reads the
+definition back in the corestricted form, and
+{forward}`TauCeti.IsProjectiveCover.isMinimalProjectivePresentation` builds a minimal presentation
+from a pair of covers, so the two readings are interchangeable.
 
-The theorem the notion exists for is that a minimal projective presentation is a *quotient* of every
+The theorem the notion exists for is that a minimal projective presentation is a _quotient_ of every
 projective presentation: given any projective presentation of the same module there are
-**surjections** from it onto the minimal one commuting with both maps
-(`TauCeti.IsMinimalProjectivePresentation.exists_surjective`). Applying that to a second minimal
-presentation and reading the surjections back through the uniqueness of projective covers makes
-them isomorphisms, so a minimal projective presentation is unique up to isomorphism of the whole
-diagram (`TauCeti.IsMinimalProjectivePresentation.exists_linearEquiv`). That uniqueness is what
-lets a construction be made *from* a minimal presentation: the Auslander-Reiten transpose `Tr M`,
-the cokernel of `Hom(−, A)` applied to a minimal projective presentation of `M`, is well defined
-because of it.
+*surjections* from it onto the minimal one commuting with both maps
+({forward}`TauCeti.IsMinimalProjectivePresentation.exists_surjective`). Applying that to a second
+minimal presentation and reading the surjections back through the uniqueness of projective covers
+makes them isomorphisms, so a minimal projective presentation is unique up to isomorphism of the
+whole diagram ({forward}`TauCeti.IsMinimalProjectivePresentation.exists_linearEquiv`). That
+uniqueness is what lets a construction be made _from_ a minimal presentation: the Auslander-Reiten
+transpose $`\operatorname{Tr} M`, the cokernel of $`\operatorname{Hom}(-, A)` applied to a minimal
+projective presentation of $`M`, is well defined because of it.
 
-*Existence* is a separate matter, exactly as for projective covers: it is a condition on the ring,
+_Existence_ is a separate matter, exactly as for projective covers: it is a condition on the ring,
 discharged over a semiprimary ring in
-`TauCeti/Algebra/Module/MinimalProjectivePresentation/Existence.lean` by covering `M` and then
-covering its syzygy. Nothing here assumes it; every statement is conditional on a presentation being
-given, and `TauCeti.IsProjectiveCover.isMinimalProjectivePresentation` is the step that turns two
-covers into one presentation.
+{module -checked}`TauCeti.Algebra.Module.MinimalProjectivePresentation.Existence` by covering $`M`
+and then covering its syzygy. Nothing here assumes it; every statement is conditional on a
+presentation being given, and {forward}`TauCeti.IsProjectiveCover.isMinimalProjectivePresentation`
+is the step that turns two covers into one presentation.
 
-What *is* proved here about the size of a presentation is that a noetherian middle term forces a
-finitely generated left-hand source (`TauCeti.IsMinimalProjectivePresentation.finite`): the syzygy
-cut out of a noetherian module is finitely generated, and the left-hand source covers that. Neither
-the ring nor the presented module is constrained; over a noetherian ring presenting a finitely
-generated module the middle term is finitely generated, hence noetherian, which is how a consumer
-gets there. This is the finiteness a construction made from a presentation needs — the
-Auslander-Reiten transpose is the cokernel of `Hom(−, A)` applied to one, and its vanishing
-criterion asks for a finitely generated `P₁`.
+What _is_ proved here about the size of a presentation is that a noetherian middle term forces a
+finitely generated left-hand source ({forward}`TauCeti.IsMinimalProjectivePresentation.finite`): the
+syzygy cut out of a noetherian module is finitely generated, and the left-hand source covers that.
+Neither the ring nor the presented module is constrained; over a noetherian ring presenting a
+finitely generated module the middle term is finitely generated, hence noetherian, which is how a
+consumer gets there. This is the finiteness a construction made from a presentation needs — the
+Auslander-Reiten transpose is the cokernel of $`\operatorname{Hom}(-, A)` applied to one, and its
+vanishing criterion asks for a finitely generated $`P_1`.
 
 The file is layered by the coefficients each part needs, as
-`TauCeti/Algebra/Module/ProjectiveCover/Basic.lean` is. The predicate itself and the two cover-form
-readings of it need only a semiring and additive monoids. The degeneration over a projective
-module needs the presented module to be an additive group, that being what uniqueness of covers
-needs. The comparison and uniqueness theorems need a ring, which the syzygy forces rather than the
-proofs choosing it: they apply the cover statements of
-`TauCeti/Algebra/Module/ProjectiveCover/Basic.lean` to the syzygy `ker p₀` as the *covered* module,
-and those are stated for a covered module that is
-an additive group. A submodule of an additive group is itself an additive group only once the
-scalars form a ring — `Submodule.addCommGroup` is a `[Ring R]` instance, and over a semiring a
-submodule need not be closed under negation, as `ℕ ⊆ ℤ` shows — so over a semiring
-`↥(LinearMap.ker p₀)` carries no `AddCommGroup` structure at all.
+{module}`TauCeti.Algebra.Module.ProjectiveCover.Basic` is. The predicate itself and the two
+cover-form readings of it need only a semiring and additive monoids. The degeneration over a
+projective module needs the presented module to be an additive group, that being what uniqueness of
+covers needs. The comparison and uniqueness theorems need a ring, which the syzygy forces rather
+than the proofs choosing it: they apply the cover statements of
+{module}`TauCeti.Algebra.Module.ProjectiveCover.Basic` to the syzygy $`\ker p_0` as the _covered_
+module, and those are stated for a covered module that is an additive group. A submodule of an
+additive group is itself an additive group only once the scalars form a ring —
+{name}`Submodule.addCommGroup` is a {forward_lean}`[Ring R]` instance, and over a semiring a
+submodule need not be closed under negation, as $`\mathbb{N} \subseteq \mathbb{Z}` shows — so over a
+semiring the subtype $`\ker p_0` carries no {name}`AddCommGroup` structure at all.
 
 ## Main definitions
 
-* `TauCeti.IsMinimalProjectivePresentation p₁ p₀`: `p₀` is a projective cover of `M`, the source of
-  `p₁` is projective, `range p₁ = ker p₀`, and `ker p₁` is superfluous.
+* {forward_lean (ns := TauCeti)}`IsMinimalProjectivePresentation p₁ p₀`: $`p_0` is a projective
+  cover of $`M`, the source of $`p_1` is projective, $`\operatorname{range} p_1 = \ker p_0`, and
+  $`\ker p_1` is superfluous.
 
 ## Main results
 
-* `TauCeti.IsMinimalProjectivePresentation.exact`: the two maps do form a presentation.
-* `TauCeti.IsMinimalProjectivePresentation.isProjectiveCover_codRestrict` and
-  `TauCeti.IsProjectiveCover.isMinimalProjectivePresentation`: minimality read as `p₁` being a
-  projective cover of the syzygy, in both directions.
-* `TauCeti.IsMinimalProjectivePresentation.exists_surjective`: **a minimal projective presentation
-  is a quotient of every projective presentation**, by a pair of surjections commuting with the
-  maps.
-* `TauCeti.IsMinimalProjectivePresentation.bijective_of_comp_eq` and
-  `TauCeti.IsMinimalProjectivePresentation.exists_linearEquiv`: **uniqueness**, first as
+* {forward}`TauCeti.IsMinimalProjectivePresentation.exact`: the two maps do form a presentation.
+* {forward}`TauCeti.IsMinimalProjectivePresentation.isProjectiveCover_codRestrict` and
+  {forward}`TauCeti.IsProjectiveCover.isMinimalProjectivePresentation`: minimality read as $`p_1`
+  being a projective cover of the syzygy, in both directions.
+* {forward}`TauCeti.IsMinimalProjectivePresentation.exists_surjective`: *a minimal projective
+  presentation is a quotient of every projective presentation*, by a pair of surjections commuting
+  with the maps.
+* {forward}`TauCeti.IsMinimalProjectivePresentation.bijective_of_comp_eq` and
+  {forward}`TauCeti.IsMinimalProjectivePresentation.exists_linearEquiv`: *uniqueness*, first as
   bijectivity of any pair of comparison maps between two minimal presentations and then as an
   isomorphism of the whole diagram. The accompanying isomorphism of syzygies needs neither
   left-hand map and so is stated one layer down, as
-  `TauCeti.IsProjectiveCover.nonempty_linearEquiv_ker` for the two right-hand covers.
-* `TauCeti.IsMinimalProjectivePresentation.bijective_of_projective`,
-  `TauCeti.IsMinimalProjectivePresentation.eq_zero_of_projective` and
-  `TauCeti.IsMinimalProjectivePresentation.subsingleton_of_projective`: over a projective module
-  the presentation degenerates, `P₀ ≅ M` and `P₁ = 0`.
-* `TauCeti.IsMinimalProjectivePresentation.range_le_jacobson` and
-  `TauCeti.IsMinimalProjectivePresentation.ker_le_jacobson`: both kernels sit inside the radical,
-  the standard quantitative form of minimality.
-* `TauCeti.IsMinimalProjectivePresentation.finite`: a minimal projective presentation whose middle
-  term is noetherian has a finitely generated left-hand source.
+  {name}`TauCeti.IsProjectiveCover.nonempty_linearEquiv_ker` for the two right-hand covers.
+* {forward}`TauCeti.IsMinimalProjectivePresentation.bijective_of_projective`,
+  {forward}`TauCeti.IsMinimalProjectivePresentation.eq_zero_of_projective` and
+  {forward}`TauCeti.IsMinimalProjectivePresentation.subsingleton_of_projective`: over a projective
+  module the presentation degenerates, $`P_0 \cong M` and $`P_1 = 0`.
+* {forward}`TauCeti.IsMinimalProjectivePresentation.range_le_jacobson` and
+  {forward}`TauCeti.IsMinimalProjectivePresentation.ker_le_jacobson`: both kernels sit inside the
+  radical, the standard quantitative form of minimality.
+* {forward}`TauCeti.IsMinimalProjectivePresentation.finite`: a minimal projective presentation whose
+  middle term is noetherian has a finitely generated left-hand source.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   University Press (1995), Section I.2 and Section IV.1.
 * I. Assem, D. Simson, A. Skowroński, *Elements of the Representation Theory of Associative
   Algebras, Vol. 1*, Cambridge University Press (2006), Section I.5 and Section IV.2.
@@ -116,19 +122,20 @@ variable {R : Type u} {M : Type v} {P₀ : Type w} {P₁ : Type w'}
   [Semiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid P₀] [Module R P₀]
   [AddCommMonoid P₁] [Module R P₁]
 
-/-- A **minimal projective presentation** `P₁ → P₀ → M → 0` of `M`: the sequence is exact at `P₀`
-and at `M`, both sources are projective, and both maps are minimal — `p₀` is a projective cover of
-`M`, and `p₁` has superfluous kernel, so that it is a projective cover of the syzygy `ker p₀`
-(`TauCeti.IsMinimalProjectivePresentation.isProjectiveCover_codRestrict`).
+/-- A *minimal projective presentation* $`P_1 \to P_0 \to M \to 0` of {lean}`M`: the sequence is
+exact at {lean}`P₀` and at {lean}`M`, both sources are projective, and both maps are minimal —
+{lean}`p₀` is a projective cover of {lean}`M`, and {lean}`p₁` has superfluous kernel, so that it is
+a projective cover of the syzygy $`\ker p_0`
+({forward}`TauCeti.IsMinimalProjectivePresentation.isProjectiveCover_codRestrict`).
 
-Only the exactness at `P₀`, `range p₁ = ker p₀`, is recorded: exactness at `M` is the surjectivity
-of `p₀`, which the projective cover already carries. -/
+Only the exactness at {lean}`P₀`, $`\operatorname{range} p_1 = \ker p_0`, is recorded: exactness at
+{lean}`M` is the surjectivity of {lean}`p₀`, which the projective cover already carries. -/
 structure IsMinimalProjectivePresentation (p₁ : P₁ →ₗ[R] P₀) (p₀ : P₀ →ₗ[R] M) : Prop where
   /-- The right-hand map is a projective cover of the presented module. -/
   isProjectiveCover : IsProjectiveCover p₀
   /-- The left-hand source is projective. -/
   projective : Module.Projective R P₁
-  /-- Exactness at `P₀`. -/
+  /-- Exactness at {lean}`P₀`. -/
   range_eq_ker : LinearMap.range p₁ = LinearMap.ker p₀
   /-- Minimality of the left-hand map: it covers the syzygy without slack. -/
   isSuperfluous_ker : IsSuperfluous (LinearMap.ker p₁)
@@ -141,8 +148,8 @@ variable {p₁ : P₁ →ₗ[R] P₀} {p₀ : P₀ →ₗ[R] M}
 theorem surjective (h : IsMinimalProjectivePresentation p₁ p₀) : Function.Surjective p₀ :=
   h.isProjectiveCover.surjective
 
-/-- **A minimal projective presentation is a presentation**: the sequence `P₁ → P₀ → M` is exact at
-`P₀`. -/
+/-- *A minimal projective presentation is a presentation*: the sequence $`P_1 \to P_0 \to M` is
+exact at {lean}`P₀`. -/
 theorem exact (h : IsMinimalProjectivePresentation p₁ p₀) : Function.Exact p₁ p₀ :=
   LinearMap.exact_iff.mpr h.range_eq_ker.symm
 
@@ -163,9 +170,9 @@ theorem apply_mem_ker (h : IsMinimalProjectivePresentation p₁ p₀) (x : P₁)
     p₁ x ∈ LinearMap.ker p₀ := by
   simpa using LinearMap.congr_fun h.exact.linearMap_comp_eq_zero x
 
-/-- **Minimality of the left-hand map, in cover form**: corestricted to the syzygy `ker p₀`, the
-map `p₁` is a projective cover of it. This is the reading of the definition that
-`TauCeti.IsProjectiveCover.isMinimalProjectivePresentation` inverts. -/
+/-- *Minimality of the left-hand map, in cover form*: corestricted to the syzygy $`\ker p_0`, the
+map {lean}`p₁` is a projective cover of it. This is the reading of the definition that
+{forward}`TauCeti.IsProjectiveCover.isMinimalProjectivePresentation` inverts. -/
 theorem isProjectiveCover_codRestrict (h : IsMinimalProjectivePresentation p₁ p₀) :
     IsProjectiveCover (LinearMap.codRestrict (LinearMap.ker p₀) p₁ h.apply_mem_ker) where
   projective := h.projective
@@ -178,10 +185,11 @@ theorem isProjectiveCover_codRestrict (h : IsMinimalProjectivePresentation p₁ 
 
 end IsMinimalProjectivePresentation
 
-/-- **Two projective covers make a minimal projective presentation.** Given a projective cover `p₀`
-of `M` and a projective cover `c` of its syzygy `ker p₀`, following `c` by the inclusion of the
-syzygy presents `M` minimally. This is the only way a minimal presentation is ever built, so
-existence of minimal presentations is exactly existence of the two covers. -/
+/-- *Two projective covers make a minimal projective presentation.* Given a projective cover
+{lean}`p₀` of {lean}`M` and a projective cover {lean}`c` of its syzygy $`\ker p_0`, following
+{lean}`c` by the inclusion of the syzygy presents {lean}`M` minimally. This is the only way a
+minimal presentation is ever built, so existence of minimal presentations is exactly existence of
+the two covers. -/
 theorem IsProjectiveCover.isMinimalProjectivePresentation {p₀ : P₀ →ₗ[R] M}
     (h₀ : IsProjectiveCover p₀) {c : P₁ →ₗ[R] LinearMap.ker p₀} (h₁ : IsProjectiveCover c) :
     IsMinimalProjectivePresentation ((LinearMap.ker p₀).subtype ∘ₗ c) p₀ where
@@ -197,10 +205,11 @@ theorem IsProjectiveCover.isMinimalProjectivePresentation {p₀ : P₀ →ₗ[R]
     rw [hker]
     exact h₁.isSuperfluous_ker
 
-/-- **A comparison of presentations descends to the syzygies.** If `f` is a surjection between the
-middle terms of two presentations of `M` commuting with the two presenting maps `a₀` and `b₀`, then
-the induced map `A₁ → ker b₀` on syzygies is again onto: a syzygy of the target is hit in the middle
-term, and exactness of the source sequence lifts it back along `a₁`.
+/-- *A comparison of presentations descends to the syzygies.* If {lean}`f` is a surjection between
+the middle terms of two presentations of {lean}`M` commuting with the two presenting maps {lean}`a₀`
+and {lean}`b₀`, then the induced map $`A_1 \to \ker b_0` on syzygies is again onto: a syzygy of the
+target is hit in the middle term, and exactness of the source sequence lifts it back along
+{lean}`a₁`.
 
 This is the step both comparison theorems below rest on, once for the presentation being compared
 and once for the second minimal presentation. -/
@@ -250,7 +259,7 @@ theorem p₁_injective_iff_projective_ker {S U V W : Type*} [Ring S]
 
 variable {p₁ : P₁ →ₗ[R] P₀} {p₀ : P₀ →ₗ[R] M} [Module.Projective R M]
 
-/-- **A projective module presents itself.** In a minimal projective presentation of a projective
+/-- *A projective module presents itself.* In a minimal projective presentation of a projective
 module the presenting map is already an isomorphism, being a projective cover of a module that
 covers itself. -/
 theorem bijective_of_projective (h : IsMinimalProjectivePresentation p₁ p₀) :
@@ -294,10 +303,11 @@ section Comparison
 
 variable {Q₀ : Type x} {Q₁ : Type x'}
 
-/-- **A minimal projective presentation is a quotient of every projective presentation.** If
-`Q₁ →ₗ Q₀ ↠ M` is any projective presentation of `M` — projective sources, exact at `Q₀`, onto `M`
-— then it maps onto a minimal projective presentation of `M` by a pair of **surjections**
-commuting with both maps.
+/-- *A minimal projective presentation is a quotient of every projective presentation.* If a linear
+map $`Q_1 \to Q_0` followed by a surjection $`Q_0 \twoheadrightarrow M` is any projective
+presentation of {lean}`M` — projective sources, exact at {lean}`Q₀`, onto {lean}`M` — then it maps
+onto a minimal projective presentation of {lean}`M` by a pair of *surjections* commuting with both
+maps.
 
 Both surjectivities are the minimality of the target: the first is that a projective cover receives
 every projective presentation by a surjection, and the second is the same statement for the induced
@@ -324,12 +334,12 @@ theorem exists_surjective [AddCommMonoid Q₀] [Module R Q₀] [Module.Projectiv
 
 variable [AddCommGroup Q₀] [Module R Q₀] [AddCommGroup Q₁] [Module R Q₁]
 
-/-- **Uniqueness of the minimal projective presentation, in comparison-map form.** A pair of maps
-between the sources of two minimal projective presentations of `M` that commutes with the presenting
-maps and with the two left-hand maps consists of two isomorphisms; no further hypothesis on the pair
-is needed.
+/-- *Uniqueness of the minimal projective presentation, in comparison-map form.* A pair of maps
+between the sources of two minimal projective presentations of {lean}`M` that commutes with the
+presenting maps and with the two left-hand maps consists of two isomorphisms; no further hypothesis
+on the pair is needed.
 
-Each is bijective because it compares two projective covers of the same module — of `M` on the
+Each is bijective because it compares two projective covers of the same module — of {lean}`M` on the
 right, and of the syzygy on the left, the two syzygies being identified by the right-hand map. -/
 theorem bijective_of_comp_eq {q₁ : Q₁ →ₗ[R] Q₀} {q₀ : Q₀ →ₗ[R] M}
     (h : IsMinimalProjectivePresentation p₁ p₀)
@@ -354,13 +364,14 @@ theorem bijective_of_comp_eq {q₁ : Q₁ →ₗ[R] Q₀} {q₀ : Q₀ →ₗ[R]
   refine LinearMap.ext fun z => Subtype.ext ?_
   simpa using (LinearMap.congr_fun hsquare z).symm
 
-/-- **Uniqueness of the minimal projective presentation.** Two minimal projective presentations of
+/-- *Uniqueness of the minimal projective presentation.* Two minimal projective presentations of
 the same module are isomorphic as diagrams: there are linear equivalences of both sources
 commuting with the presenting map and with the two syzygy maps.
 
 The comparison surjections come from
-`TauCeti.IsMinimalProjectivePresentation.exists_surjective`, and
-`TauCeti.IsMinimalProjectivePresentation.bijective_of_comp_eq` turns them into isomorphisms. -/
+{name}`TauCeti.IsMinimalProjectivePresentation.exists_surjective`, and
+{name}`TauCeti.IsMinimalProjectivePresentation.bijective_of_comp_eq` turns them into isomorphisms.
+-/
 theorem exists_linearEquiv {q₁ : Q₁ →ₗ[R] Q₀} {q₀ : Q₀ →ₗ[R] M}
     (h : IsMinimalProjectivePresentation p₁ p₀)
     (h' : IsMinimalProjectivePresentation q₁ q₀) :
@@ -377,15 +388,15 @@ end Comparison
 
 section Radical
 
-/-- **Minimality, quantitatively, on the right**: the image of the left-hand map — equivalently the
-syzygy — lies in the radical of `P₀`. A presentation whose image escaped the radical could be
+/-- *Minimality, quantitatively, on the right*: the image of the left-hand map — equivalently the
+syzygy — lies in the radical of {lean}`P₀`. A presentation whose image escaped the radical could be
 shrunk. -/
 theorem range_le_jacobson (h : IsMinimalProjectivePresentation p₁ p₀) :
     LinearMap.range p₁ ≤ Module.jacobson R P₀ :=
   h.range_eq_ker ▸ h.isProjectiveCover.ker_le_jacobson
 
-/-- **Minimality, quantitatively, on the left**: the kernel of the left-hand map lies in the
-radical of `P₁`. -/
+/-- *Minimality, quantitatively, on the left*: the kernel of the left-hand map lies in the
+radical of {lean}`P₁`. -/
 theorem ker_le_jacobson (h : IsMinimalProjectivePresentation p₁ p₀) :
     LinearMap.ker p₁ ≤ Module.jacobson R P₁ :=
   h.isSuperfluous_ker.le_jacobson
@@ -394,16 +405,16 @@ end Radical
 
 section Finite
 
-/-- **A minimal projective presentation over a noetherian middle term is finitely generated on the
-left.** If `P₀` is a noetherian module then the left-hand source `P₁` of a minimal projective
-presentation with middle term `P₀` is finitely generated: noetherianity of `P₀` is exactly what
-makes the syzygy `ker p₀` finitely generated, and `P₁` covers that syzygy
-(`TauCeti.IsProjectiveCover.finite`).
+/-- *A minimal projective presentation over a noetherian middle term is finitely generated on the
+left.* If {lean}`P₀` is a noetherian module then the left-hand source {lean}`P₁` of a minimal
+projective presentation with middle term {lean}`P₀` is finitely generated: noetherianity of
+{lean}`P₀` is exactly what makes the syzygy $`\ker p_0` finitely generated, and {lean}`P₁` covers
+that syzygy ({name}`TauCeti.IsProjectiveCover.finite`).
 
 Nothing is assumed of the ring or of the presented module. A consumer over a noetherian ring
-presenting a finitely generated `M` supplies `IsNoetherian R P₀` from
-`have : Module.Finite R P₀ := h.isProjectiveCover.finite`, the middle term being finitely generated
-over any ring. -/
+presenting a finitely generated {lean}`M` supplies {lean}`IsNoetherian R P₀` from
+{tactic}`have : Module.Finite R P₀ := h.isProjectiveCover.finite`, the middle term being finitely
+generated over any ring. -/
 theorem finite [IsNoetherian R P₀] (h : IsMinimalProjectivePresentation p₁ p₀) :
     Module.Finite R P₁ :=
   h.isProjectiveCover_codRestrict.finite

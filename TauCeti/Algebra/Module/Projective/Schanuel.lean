@@ -7,47 +7,52 @@ module
 
 public import Mathlib.Algebra.Exact.Basic
 public import Mathlib.Algebra.Module.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schanuel's lemma for projective presentations
 
-Schanuel's lemma compares two surjections `π : P → M` and `ρ : Q → M` from projective modules: their
-kernels agree after adding `Q` and `P`. This file proves it in the stronger *automorphism form*
-that also records the maps: `π ∘ fst` and `ρ ∘ snd` are two maps `P × Q → M` which differ by an
-automorphism of `P × Q`. The argument is that of Schanuel's lemma — lift each map through the other
-and shear — and it needs no surjectivity, only that the two maps have the same range
-(`TauCeti.exists_linearEquiv_comp_fst_eq_comp_snd_comp`).
+Schanuel's lemma compares two surjections $`\pi : P \to M` and $`\rho : Q \to M` from projective
+modules: their kernels agree after adding $`Q` and $`P`. This file proves it in the stronger
+_automorphism form_ that also records the maps: $`\pi \circ \operatorname{fst}` and
+$`\rho \circ \operatorname{snd}` are two maps $`P \times Q \to M` which differ by an automorphism of
+$`P \times Q`. The argument is that of Schanuel's lemma — lift each map through the other and shear
+— and it needs no surjectivity, only that the two maps have the same range
+({forward}`TauCeti.exists_linearEquiv_comp_fst_eq_comp_snd_comp`).
 
-The second shear follows the shear argument in the proof of `Submodule.minorsIdeal_ker_eq_prod_top`
-in `TauCeti/RingTheory/FittingIdeal/Basic.lean`.
+The second shear follows the shear argument in the proof of
+{name (scope := "TauCeti.RingTheory.FittingIdeal.Basic")}`Submodule.minorsIdeal_ker_eq_prod_top` in
+{module -checked}`TauCeti.RingTheory.FittingIdeal.Basic`.
 
-Applied twice, once to the surjections `P₀ → M` and `Q₀ → M` and once to the first maps of two
-projective presentations `P₁ → P₀ → M → 0` and `Q₁ → Q₀ → M → 0`, it shows that any two
-projective presentations of the same module become isomorphic as arrows once each is enlarged by
-the identity of the other's middle term and by a zero map out of the remaining projectives
-(`TauCeti.exists_linearEquiv_comp_prodMap_comp_fst_eq`). This is what makes a construction from a
-projective presentation that is additive in the arrow — the Auslander–Bridger transpose, for
-instance — independent of the presentation up to summands built from projectives.
+Applied twice, once to the surjections $`P_0 \to M` and $`Q_0 \to M` and once to the first maps of
+two projective presentations $`P_1 \to P_0 \to M \to 0` and $`Q_1 \to Q_0 \to M \to 0`, it shows
+that any two projective presentations of the same module become isomorphic as arrows once each is
+enlarged by the identity of the other's middle term and by a zero map out of the remaining
+projectives ({forward}`TauCeti.exists_linearEquiv_comp_prodMap_comp_fst_eq`). This is what makes a
+construction from a projective presentation that is additive in the arrow — the Auslander–Bridger
+transpose, for instance — independent of the presentation up to summands built from projectives.
 
 ## Main results
 
-* `TauCeti.exists_comp_eq_of_range_le`: a map from a projective module factors through any map
-  whose range contains its range.
-* `TauCeti.exists_lift_projective_presentation`: module maps lift to commutative squares between
-  projective presentations.
-* `TauCeti.exists_linearEquiv_comp_fst_eq_comp_snd_comp`: two maps from projective modules with
-  equal ranges differ, after stabilisation, by an automorphism.
-* `TauCeti.exists_linearEquiv_comp_prodMap_comp_fst_eq`: two projective presentations of the same
-  module are stably isomorphic as arrows.
-* `LinearMap.projective_ker_of_projective_ker`: whether the kernel of a surjection from a
+* {forward}`TauCeti.exists_comp_eq_of_range_le`: a map from a projective module factors through any
+  map whose range contains its range.
+* {forward}`TauCeti.exists_lift_projective_presentation`: module maps lift to commutative squares
+  between projective presentations.
+* {forward}`TauCeti.exists_linearEquiv_comp_fst_eq_comp_snd_comp`: two maps from projective modules
+  with equal ranges differ, after stabilisation, by an automorphism.
+* {forward}`TauCeti.exists_linearEquiv_comp_prodMap_comp_fst_eq`: two projective presentations of
+  the same module are stably isomorphic as arrows.
+* {forward}`LinearMap.projective_ker_of_projective_ker`: whether the kernel of a surjection from a
   projective module is projective does not depend on the surjection.
-* `LinearMap.projective_ker_of_surjective`: the kernel of a surjection between projective modules
-  is projective.
+* {forward}`LinearMap.projective_ker_of_surjective`: the kernel of a surjection between projective
+  modules is projective.
 
 ## References
 
-* M. Auslander, M. Bridger, *Stable module theory*, Mem. Amer. Math. Soc. 94 (1969), Section 2.1.
-* T. Y. Lam, *Lectures on Modules and Rings*, Graduate Texts in Mathematics 189, Springer (1999),
+* M. Auslander, M. Bridger, _Stable module theory_, Mem. Amer. Math. Soc. 94 (1969), Section 2.1.
+* T. Y. Lam, _Lectures on Modules and Rings_, Graduate Texts in Mathematics 189, Springer (1999),
   (5.1) (Schanuel's lemma).
 -/
 
@@ -73,12 +78,13 @@ theorem exists_comp_eq_of_range_le [AddCommMonoid A] [Module R A] [AddCommMonoid
   refine ⟨α, LinearMap.ext fun x => ?_⟩
   simpa using congrArg Subtype.val (LinearMap.congr_fun hα x)
 
-/-- **Schanuel's lemma in automorphism form.** If `a : A → E` and `b : B → E` are maps from
-projective modules with the same range, then `a ∘ fst` and `b ∘ snd`, as maps `A × B → E`, differ by
-an automorphism of `A × B`.
+/-- *Schanuel's lemma in automorphism form.* If $`a : A \to E` and $`b : B \to E` are maps from
+projective modules with the same range, then {lean}`a ∘ₗ fst R A B` and {lean}`b ∘ₗ snd R A B`, as
+maps $`A \times B \to E`, differ by an automorphism of $`A \times B`.
 
-For surjective `a` and `b` this is Schanuel's lemma: the automorphism carries
-`ker (a ∘ fst) = ker a × B` onto `ker (b ∘ snd) = A × ker b`. -/
+For surjective {lean}`a` and {lean}`b` this is Schanuel's lemma: the automorphism carries
+$`\ker(a \circ \operatorname{fst}) = \ker a \times B` onto
+$`\ker(b \circ \operatorname{snd}) = A \times \ker b`. -/
 theorem exists_linearEquiv_comp_fst_eq_comp_snd_comp [AddCommGroup A] [Module R A] [AddCommGroup B]
     [Module R B] [Module.Projective R A]
     [Module.Projective R B] {a : A →ₗ[R] E} {b : B →ₗ[R] E} (h : range a = range b) :
@@ -137,12 +143,14 @@ variable {M P₀ P₁ Q₀ Q₁ : Type*} [AddCommMonoid M] [Module R M]
   [Module.Projective R P₀] [Module.Projective R P₁]
   [Module.Projective R Q₀] [Module.Projective R Q₁]
 
-/-- **Two projective presentations are stably isomorphic arrows.** Let `P₁ → P₀ → M → 0` and
-`Q₁ → Q₀ → M → 0` be projective presentations of the same module, with first maps `f` and `g`.
-Enlarge `f` to `(f ⊕ id_{Q₀}) ∘ fst : (P₁ × Q₀) × (P₀ × Q₁) → P₀ × Q₀` and `g` to
-`(id_{P₀} ⊕ g) ∘ snd`, on the same source and target. These two arrows are isomorphic: there are
-automorphisms `e₀` of the target and `e₁` of the source with `e₀ ∘ (f ⊕ id) ∘ fst =
-(id ⊕ g) ∘ snd ∘ e₁`.
+/-- *Two projective presentations are stably isomorphic arrows.* Let $`P_1 \to P_0 \to M \to 0` and
+$`Q_1 \to Q_0 \to M \to 0` be projective presentations of the same module, with first maps {lean}`f`
+and {lean}`g`. Enlarge {lean}`f` to
+$`(f \oplus \operatorname{id}_{Q_0}) \circ \operatorname{fst} : (P_1 \times Q_0) \times (P_0 \times Q_1) \to P_0 \times Q_0`
+and {lean}`g` to $`(\operatorname{id}_{P_0} \oplus g) \circ \operatorname{snd}`, on the same source
+and target. These two arrows are isomorphic: there are automorphisms $`e_0` of the target and $`e_1`
+of the source with
+$`e_0 \circ (f \oplus \operatorname{id}) \circ \operatorname{fst} = (\operatorname{id} \oplus g) \circ \operatorname{snd} \circ e_1`.
 
 The presentations need not be finite, and the presented module is arbitrary. -/
 theorem exists_linearEquiv_comp_prodMap_comp_fst_eq {f : P₁ →ₗ[R] P₀} {π : P₀ →ₗ[R] M}
@@ -184,9 +192,10 @@ variable {R : Type*} [Semiring R] {M P Q : Type*} [AddCommMonoid M] [Module R M]
   [AddCommGroup P] [Module R P] [AddCommGroup Q] [Module R Q]
   [Module.Projective R P] [Module.Projective R Q]
 
-/-- **Projectivity of the kernel does not depend on the projective presentation.** If `f : P → M`
-and `g : Q → M` are surjections from projective modules and `ker g` is projective, then so is
-`ker f`: by Schanuel's lemma `ker f × Q ≃ P × ker g`, of which `ker f` is a direct summand. -/
+/-- *Projectivity of the kernel does not depend on the projective presentation.* If $`f : P \to M`
+and $`g : Q \to M` are surjections from projective modules and {lean}`ker g` is projective, then so
+is {lean}`ker f`: by Schanuel's lemma {lean}`ker f × Q ≃ P × ker g`, of which {lean}`ker f` is a
+direct summand. -/
 theorem _root_.LinearMap.projective_ker_of_projective_ker (f : P →ₗ[R] M)
     (hf : Function.Surjective f) (g : Q →ₗ[R] M) (hg : Function.Surjective g)
     [Module.Projective R (ker g)] : Module.Projective R (ker f) := by
@@ -202,8 +211,9 @@ theorem _root_.LinearMap.projective_ker_of_projective_ker (f : P →ₗ[R] M)
   refine .of_split i (b.codRestrict _ hb) (LinearMap.ext fun x ↦ Subtype.ext ?_)
   simp [i, a, b]
 
-/-- **The kernel of a surjection between projective modules is projective.** This is the case
-`g = id` of `LinearMap.projective_ker_of_projective_ker`, since `ker id` is zero. -/
+/-- *The kernel of a surjection between projective modules is projective.* This is the case
+$`g = \operatorname{id}` of {name}`LinearMap.projective_ker_of_projective_ker`, since
+$`\ker \operatorname{id}` is zero. -/
 theorem _root_.LinearMap.projective_ker_of_surjective {N : Type*} [AddCommGroup N] [Module R N]
     [Module.Projective R N] (f : P →ₗ[R] N) (hf : Function.Surjective f) :
     Module.Projective R (ker f) :=

@@ -7,21 +7,24 @@ module
 
 public import Mathlib.RingTheory.Finiteness.Defs
 public import Mathlib.RingTheory.MvPolynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Modules over a polynomial ring on which the variables act by zero
 
-Elementary facts about modules over a polynomial ring `A[X_σ]` on which every variable acts by
-zero: a polynomial then acts through its constant coefficient, so a finitely generated module over
-`A[X_σ]` is finitely generated over `A`. Such modules are the base case of inductions on the
-number of variables, as in the proof of the Hilbert–Serre theorem.
+Elementary facts about modules over a polynomial ring $`A[X_{\sigma}]` on which every variable acts
+by zero: a polynomial then acts through its constant coefficient, so a finitely generated module
+over $`A[X_{\sigma}]` is finitely generated over $`A`. Such modules are the base case of inductions
+on the number of variables, as in the proof of the Hilbert–Serre theorem.
 
 ## Main results
 
-* `TauCeti.MvPolynomial.smul_eq_constantCoeff_smul`: a polynomial acts through its constant
+* {forward}`TauCeti.MvPolynomial.smul_eq_constantCoeff_smul`: a polynomial acts through its constant
   coefficient.
-* `TauCeti.MvPolynomial.finite_of_forall_X_smul_eq_zero`: a finitely generated module on which
-  all variables act by zero is finitely generated over the coefficients.
+* {forward}`TauCeti.MvPolynomial.finite_of_forall_X_smul_eq_zero`: a finitely generated module on
+  which all variables act by zero is finitely generated over the coefficients.
 -/
 
 public section

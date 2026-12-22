@@ -9,6 +9,8 @@ public import TauCeti.Algebra.MonoidAlgebra.NotReduced
 public import Mathlib.RingTheory.Smooth.Fiber
 import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 
+set_option doc.verso true
+
 /-!
 # Étaleness of commutative group algebras
 
@@ -21,9 +23,9 @@ structure of finite diagonalizable groups.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §12, diagonalizable groups.
+* J. S. Milne, _Algebraic Groups_ (2017), §12, diagonalizable groups.
 
-The converse uses `TauCeti.not_isReduced_monoidAlgebra` and Mathlib's Cauchy theorem.
+The converse uses {name}`TauCeti.not_isReduced_monoidAlgebra` and Mathlib's Cauchy theorem.
 -/
 
 public section
@@ -64,7 +66,7 @@ theorem formallyUnramified_of_isUnit_card (h : IsUnit (Nat.card G : R)) :
 
 /-- A commutative group algebra is étale if its group order is invertible in the base ring. This
 includes arbitrary, possibly non-Noetherian, base rings. For an infinite group the order
-`Nat.card G` is `0`, so the hypothesis forces the base ring to be trivial. -/
+{lean}`Nat.card G` is $`0`, so the hypothesis forces the base ring to be trivial. -/
 theorem etale_of_isUnit_card (h : IsUnit (Nat.card G : R)) :
     Algebra.Etale R (MonoidAlgebra R G) := by
   let := formallyUnramified_of_isUnit_card R G h

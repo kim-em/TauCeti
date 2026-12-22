@@ -17,19 +17,22 @@ import TauCeti.Algebra.DirectSum.Internal
 import TauCeti.Algebra.Module.GradedModule.HomogeneousGenerators
 import TauCeti.Algebra.Module.NatInt
 import TauCeti.Algebra.Module.Submodule.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Internally graded modules
 
 This file packages an indexed graded module as a total module together with an internal direct-sum
-decomposition. The total-module presentation is convenient for DG and `A∞` operations, while
-`DirectSum.IsInternal` ensures that every element is a finite, uniquely determined sum of
+decomposition. The total-module presentation is convenient for DG and $`A_\infty` operations, while
+{name}`DirectSum.IsInternal` ensures that every element is a finite, uniquely determined sum of
 homogeneous elements.
 
 Mathlib already provides the direct-sum equivalence and its induction principle through
-`DirectSum.Decomposition`.  An `InternalGrading` retains the family of homogeneous submodules and
-the proof that it is internal; the instance below makes Mathlib's decomposition API available
-without duplicating it.
+{name}`DirectSum.Decomposition`. An {forward (full := TauCeti.InternalGrading)}`InternalGrading`
+retains the family of homogeneous submodules and the proof that it is internal; the instance below
+makes Mathlib's decomposition API available without duplicating it.
 
 The file also records that a finitely generated internally graded module has only finitely many
 nonzero pieces, the Koszul twist operator used to encode Koszul signs on homogeneous elements, and
@@ -39,88 +42,101 @@ Koszul twist and its tuple operation work over any ring: their integer signs are
 
 ## Main definitions
 
-* `InternalGrading`: an internal grading of a module.
-* `InternalGrading.ofDecomposition`: the internal grading carried by a family of submodules with a
-  `DirectSum.Decomposition`, as graded algebras store it.
-* `InternalGrading.ofRangeCoe`: the internal grading on the range of `DirectSum.coeLinearMap` for
-  a family with injective recomposition (generalized from Wentao Li's
-  `TauCeti.Algebra.Module.GradedModule.Product`).
-* `InternalGrading.map`: transport an internal grading across a linear equivalence.
-* `InternalGrading.koszulTwist`: the operator scaling degree-`e` elements by `(-1)^(q * e)`.
-* `InternalGrading.quadraticExponent`: the exponent `p choose 2` of the quadratic sign in
-  degree `p`.
-* `InternalGrading.quadraticTwist`: multiplication of degree `p` by
-  `(-1)^(p choose 2)`.
-* `InternalGrading.quadraticTwistEquiv`: the quadratic twist as a linear involution.
-* `InternalGrading.twistedTuple`: a tuple with a consecutive block of letters Koszul-twisted.
+* {forward (full := TauCeti.InternalGrading)}`InternalGrading`: an internal grading of a module.
+* {forward (full := TauCeti.InternalGrading.ofDecomposition)}`InternalGrading.ofDecomposition`: the
+  internal grading carried by a family of submodules with a {name}`DirectSum.Decomposition`, as
+  graded algebras store it.
+* {forward (full := TauCeti.InternalGrading.ofRangeCoe)}`InternalGrading.ofRangeCoe`: the internal
+  grading on the range of {name}`DirectSum.coeLinearMap` for a family with injective recomposition
+  (generalized from Wentao Li's {module -checked}`TauCeti.Algebra.Module.GradedModule.Product`).
+* {forward (full := TauCeti.InternalGrading.map)}`InternalGrading.map`: transport an internal
+  grading across a linear equivalence.
+* {forward (full := TauCeti.InternalGrading.koszulTwist)}`InternalGrading.koszulTwist`: the operator
+  scaling degree-$`e` elements by $`(-1)^{q \cdot e}`.
+* {forward (full := TauCeti.InternalGrading.quadraticExponent)}`InternalGrading.quadraticExponent`:
+  the exponent $`\binom{p}{2}` of the quadratic sign in degree $`p`.
+* {forward (full := TauCeti.InternalGrading.quadraticTwist)}`InternalGrading.quadraticTwist`:
+  multiplication of degree $`p` by $`(-1)^{\binom{p}{2}}`.
+* {forward (full := TauCeti.InternalGrading.quadraticTwistEquiv)}`InternalGrading.quadraticTwistEquiv`:
+  the quadratic twist as a linear involution.
+* {forward (full := TauCeti.InternalGrading.twistedTuple)}`InternalGrading.twistedTuple`: a tuple
+  with a consecutive block of letters Koszul-twisted.
 
 ## Main results
 
-* `TauCeti.InternalGrading.ext`: internal gradings are determined by their homogeneous pieces.
-* `TauCeti.InternalGrading.coe_decompose_ofDecomposition_piece_apply`: the decomposition carried by
-  `ofDecomposition ℳ` is the given decomposition of `ℳ`, componentwise.
-* `TauCeti.InternalGrading.mem_ofRangeCoe_piece_iff`: piece membership for `ofRangeCoe`.
-* `TauCeti.InternalGrading.instGradedMonoidOfDecompositionPiece`: the pieces of
-  `ofDecomposition 𝒜` inherit the graded-monoid structure of `𝒜`.
-* `TauCeti.InternalGrading.instGradedSMulOfDecompositionSelf`: left multiplication respects the
-  grading of a graded algebra.
-* `TauCeti.InternalGrading.instGradedSMulOfDecompositionPiece`: the pieces of
-  `ofDecomposition ℳ` inherit any graded action on `ℳ`.
-* `TauCeti.InternalGrading.gradedSMul_ofDecomposition_of_algebraMap_mem`: `A` acts homogeneously
-  on the regular grading of an `A`-algebra `B` when `A → B` preserves degrees.
-* `TauCeti.InternalGrading.linearMap_ext`: linear maps agree when they agree on homogeneous
+* {forward}`TauCeti.InternalGrading.ext`: internal gradings are determined by their homogeneous
+  pieces.
+* {forward}`TauCeti.InternalGrading.coe_decompose_ofDecomposition_piece_apply`: the decomposition
+  carried by $`\operatorname{ofDecomposition}(\mathcal{M})` is the given decomposition of
+  $`\mathcal{M}`, componentwise.
+* {forward}`TauCeti.InternalGrading.mem_ofRangeCoe_piece_iff`: piece membership for
+  {forward (full := TauCeti.InternalGrading.ofRangeCoe)}`ofRangeCoe`.
+* {forward}`TauCeti.InternalGrading.instGradedMonoidOfDecompositionPiece`: the pieces of
+  $`\operatorname{ofDecomposition}(\mathcal{A})` inherit the graded-monoid structure of
+  $`\mathcal{A}`.
+* {forward}`TauCeti.InternalGrading.instGradedSMulOfDecompositionSelf`: left multiplication respects
+  the grading of a graded algebra.
+* {forward}`TauCeti.InternalGrading.instGradedSMulOfDecompositionPiece`: the pieces of
+  $`\operatorname{ofDecomposition}(\mathcal{M})` inherit any graded action on $`\mathcal{M}`.
+* {forward}`TauCeti.InternalGrading.gradedSMul_ofDecomposition_of_algebraMap_mem`: $`A` acts
+  homogeneously on the regular grading of an $`A`-algebra $`B` when $`A \to B` preserves degrees.
+* {forward}`TauCeti.InternalGrading.linearMap_ext`: linear maps agree when they agree on homogeneous
   elements.
-* `TauCeti.InternalGrading.induction_on_nonneg`: when negative pieces vanish, an additive
+* {forward}`TauCeti.InternalGrading.induction_on_nonneg`: when negative pieces vanish, an additive
   predicate follows from its values on homogeneous elements of natural-number degree.
-* `TauCeti.InternalGrading.decompose_mem_of_mem_span_sigma`: the components of an element in the
-  span of homogeneous families `s p ⊆ C p` lie in the matching `C p`.
-* `TauCeti.InternalGrading.finite_piece_ne_bot`: a finitely generated internally graded module has
-  only finitely many nonzero homogeneous pieces.
-* `TauCeti.InternalGrading.koszulTwist_apply_of_mem`,
-  `TauCeti.InternalGrading.koszulTwist_eq_negOnePow_smul`,
-  `TauCeti.InternalGrading.koszulTwist_one_eq_negOnePow_smul`, and
-  `TauCeti.InternalGrading.koszulTwist_one_smul_eq_negOnePow_smul`: the twist acts by the Koszul
-  scalar (or unit sign on an additive group or module action) on each homogeneous piece.
-* `TauCeti.InternalGrading.koszulTwist_comp`: twists compose by adding the twist parameters.
-* `TauCeti.InternalGrading.koszulTwist_ofDecomposition_mul` and
-  `TauCeti.InternalGrading.koszulTwist_ofDecomposition_one`: the Koszul twist of a graded algebra
-  is multiplicative and fixes the unit, so it may be applied factorwise to products.
-* `TauCeti.InternalGrading.quadraticTwist_involutive`: the quadratic twist is an involution.
-* `TauCeti.InternalGrading.negOnePow_quadraticExponent_add`,
-  `TauCeti.InternalGrading.negOnePow_quadraticExponent_cancel` and
-  `TauCeti.InternalGrading.negOnePow_quadraticExponent_neg_add`: the quadratic signs differ under
-  addition by the Koszul sign.
-* `LinearMap.IsHomogeneous.linearEquiv_symm`: the inverse of a degree-zero homogeneous
+* {forward}`TauCeti.InternalGrading.decompose_mem_of_mem_span_sigma`: the components of an element
+  in the span of homogeneous families $`s p \subseteq C p` lie in the matching $`C p`.
+* {forward}`TauCeti.InternalGrading.finite_piece_ne_bot`: a finitely generated internally graded
+  module has only finitely many nonzero homogeneous pieces.
+* {forward}`TauCeti.InternalGrading.koszulTwist_apply_of_mem`,
+  {forward}`TauCeti.InternalGrading.koszulTwist_eq_negOnePow_smul`,
+  {forward}`TauCeti.InternalGrading.koszulTwist_one_eq_negOnePow_smul`, and
+  {forward}`TauCeti.InternalGrading.koszulTwist_one_smul_eq_negOnePow_smul`: the twist acts by the
+  Koszul scalar (or unit sign on an additive group or module action) on each homogeneous piece.
+* {forward}`TauCeti.InternalGrading.koszulTwist_comp`: twists compose by adding the twist
+  parameters.
+* {forward}`TauCeti.InternalGrading.koszulTwist_ofDecomposition_mul` and
+  {forward}`TauCeti.InternalGrading.koszulTwist_ofDecomposition_one`: the Koszul twist of a graded
+  algebra is multiplicative and fixes the unit, so it may be applied factorwise to products.
+* {forward}`TauCeti.InternalGrading.quadraticTwist_involutive`: the quadratic twist is an
+  involution.
+* {forward}`TauCeti.InternalGrading.negOnePow_quadraticExponent_add`,
+  {forward}`TauCeti.InternalGrading.negOnePow_quadraticExponent_cancel` and
+  {forward}`TauCeti.InternalGrading.negOnePow_quadraticExponent_neg_add`: the quadratic signs differ
+  under addition by the Koszul sign.
+* {forward}`LinearMap.IsHomogeneous.linearEquiv_symm`: the inverse of a degree-zero homogeneous
   linear equivalence is homogeneous.
-* `LinearMap.IsHomogeneous.linearEquiv_mem_piece_iff`: a degree-zero homogeneous
+* {forward}`LinearMap.IsHomogeneous.linearEquiv_mem_piece_iff`: a degree-zero homogeneous
   equivalence preserves and reflects membership in each piece.
-* `LinearMap.IsHomogeneous.pieceEquiv`: restriction of a degree-zero homogeneous
+* {forward}`LinearMap.IsHomogeneous.pieceEquiv`: restriction of a degree-zero homogeneous
   equivalence to one piece.
-* `LinearMap.IsHomogeneous.map_decompose` and
-  `LinearMap.IsHomogeneous.restrict_decompose`: a homogeneous map commutes with homogeneous
+* {forward}`LinearMap.IsHomogeneous.map_decompose` and
+  {forward}`LinearMap.IsHomogeneous.restrict_decompose`: a homogeneous map commutes with homogeneous
   projection, up to the shift of degree.
-* `TauCeti.InternalGrading.mem_piece_of_piece_eq_bot`: when all pieces outside one degree vanish,
-  every element lies in that piece.
-* `LinearMap.IsHomogeneous.isHomogeneous_ker` and
-  `LinearMap.IsHomogeneous.isHomogeneous_range`: the kernel and the image of a homogeneous
+* {forward}`TauCeti.InternalGrading.mem_piece_of_piece_eq_bot`: when all pieces outside one degree
+  vanish, every element lies in that piece.
+* {forward}`LinearMap.IsHomogeneous.isHomogeneous_ker` and
+  {forward}`LinearMap.IsHomogeneous.isHomogeneous_range`: the kernel and the image of a homogeneous
   map are homogeneous submodules.
-* `LinearMap.IsHomogeneous.map_piece_eq_inf_range`: a homogeneous map of degree `r` carries the
-  degree-`p` piece onto the degree-`(p + r)` part of its image.
-* `LinearMap.IsHomogeneous.exists_mem_range_eq_of_comp_eq`: a homogeneous element of the image of
-  a homogeneous map, fixed by a projection compatible with the map, lifts to a homogeneous element
-  of the image of the matching projection.
-* `TauCeti.exists_relative_boundary_of_comp`: relative cycles of a map factoring through a relative
-  quasi-isomorphism, along a map inducing an isomorphism on homology, are relative boundaries.
-* `TauCeti.exists_relative_boundary_of_forall_homogeneous`: for maps of graded modules with
+* {forward}`LinearMap.IsHomogeneous.map_piece_eq_inf_range`: a homogeneous map of degree $`r`
+  carries the degree-$`p` piece onto the degree-$`(p + r)` part of its image.
+* {forward}`LinearMap.IsHomogeneous.exists_mem_range_eq_of_comp_eq`: a homogeneous element of the
+  image of a homogeneous map, fixed by a projection compatible with the map, lifts to a homogeneous
+  element of the image of the matching projection.
+* {forward}`TauCeti.exists_relative_boundary_of_comp`: relative cycles of a map factoring through a
+  relative quasi-isomorphism, along a map inducing an isomorphism on homology, are relative
+  boundaries.
+* {forward}`TauCeti.exists_relative_boundary_of_forall_homogeneous`: for maps of graded modules with
   homogeneous differentials, relative cycles modulo homogeneous submodules are relative boundaries
   once the homogeneous ones are.
-* `TauCeti.exists_differential_eq_and_add_eq_of_forall_homogeneous`: its absolute case, without
-  submodules, and conversely `TauCeti.exists_mem_relative_boundary_of_forall_exists` takes
-  homogeneous components of a relative boundary.
-* `LinearMap.IsHomogeneous.koszulTwist_apply` and
-  `LinearMap.IsHomogeneous.koszulTwist_comp`: pointwise and operator forms of commuting a
+* {forward}`TauCeti.exists_differential_eq_and_add_eq_of_forall_homogeneous`: its absolute case,
+  without submodules, and conversely
+  {forward}`TauCeti.exists_mem_relative_boundary_of_forall_exists` takes homogeneous components of a
+  relative boundary.
+* {forward}`LinearMap.IsHomogeneous.koszulTwist_apply` and
+  {forward}`LinearMap.IsHomogeneous.koszulTwist_comp`: pointwise and operator forms of commuting a
   homogeneous linear map with Koszul twists up to the sign determined by its degree.
-* `LinearMap.IsHomogeneous.twistedTuple_map`: a degree-zero homogeneous map commutes with
+* {forward}`LinearMap.IsHomogeneous.twistedTuple_map`: a degree-zero homogeneous map commutes with
   twisting a block of a tuple.
 
 Later files use Mathlib's decomposition API to define maps of nonzero degree, shifts,
@@ -137,16 +153,18 @@ universe u v w uι
 
 variable (R : Type u) (M : Type v) [Semiring R] [AddCommMonoid M] [Module R M]
 
-/-- An internal grading of an `R`-module `M` indexed by `ι`.
+/-- An internal grading of an {lean}`R`-module {lean}`M` indexed by {lean}`ι`.
 
-The `isInternal` field says that the canonical map from the external direct sum of the `piece p`
-to `M` is bijective.  Thus elements of `M` have unique finite homogeneous decompositions.
+The {forward (full := TauCeti.InternalGrading.isInternal)}`isInternal` field says that the canonical
+map from the external direct sum of the $`\operatorname{piece}(p)` to {lean}`M` is bijective. Thus
+elements of {lean}`M` have unique finite homogeneous decompositions.
 
-The index equality instance is required by Mathlib's `DirectSum.IsInternal` and
-`DirectSum.Decomposition`. For an index type without a computable equality instance, use
-`classical` locally to supply it; no computability assumption on the index type is needed. -/
+The index equality instance is required by Mathlib's {name}`DirectSum.IsInternal` and
+{name}`DirectSum.Decomposition`. For an index type without a computable equality instance, use
+{tactic}`classical` locally to supply it; no computability assumption on the index type is needed.
+-/
 structure InternalGrading (ι : Type uι) [DecidableEq ι] where
-  /-- The submodule of elements of degree `p`. -/
+  /-- The submodule of elements of degree $`p`. -/
   piece : ι → Submodule R M
   /-- The homogeneous pieces form an internal direct sum. -/
   isInternal : DirectSum.IsInternal piece
@@ -167,20 +185,20 @@ theorem ext : ∀ {G H : InternalGrading R M ι}, (∀ p, G.piece p = H.piece p)
 noncomputable instance (G : InternalGrading R M ι) : DirectSum.Decomposition G.piece :=
   G.isInternal.chooseDecomposition
 
-/-- The internal grading carried by a family of submodules with a `DirectSum.Decomposition`.  This
-is the bridge from Mathlib's decomposition typeclass, under which graded algebras are stated, to
-the bundled internal grading of this file. -/
+/-- The internal grading carried by a family of submodules with a {name}`DirectSum.Decomposition`.
+This is the bridge from Mathlib's decomposition typeclass, under which graded algebras are stated,
+to the bundled internal grading of this file. -/
 noncomputable def ofDecomposition (ℳ : ι → Submodule R M) [DirectSum.Decomposition ℳ] :
     InternalGrading R M ι :=
   ⟨ℳ, DirectSum.Decomposition.isInternal ℳ⟩
 
-/-- The pieces of `ofDecomposition ℳ` are the given submodules `ℳ`. -/
+/-- The pieces of {lean}`ofDecomposition ℳ` are the given submodules {lean}`ℳ`. -/
 @[simp]
 theorem ofDecomposition_piece (ℳ : ι → Submodule R M) [DirectSum.Decomposition ℳ] :
     (ofDecomposition ℳ).piece = ℳ := (rfl)
 
-/-- The pieces of `ofDecomposition 𝒜` are those of `𝒜`, so they inherit its graded-monoid
-structure. -/
+/-- The pieces of {lean}`ofDecomposition 𝒜` are those of {lean}`𝒜`, so they inherit its
+graded-monoid structure. -/
 instance instGradedMonoidOfDecompositionPiece {A : Type*} [Semiring A] [Module R A]
     [AddMonoid ι] (𝒜 : ι → Submodule R A) [DirectSum.Decomposition 𝒜]
     [SetLike.GradedMonoid 𝒜] : SetLike.GradedMonoid (ofDecomposition 𝒜).piece := by
@@ -192,9 +210,9 @@ instance instGradedMonoidOfDecompositionPiece {A : Type*} [Semiring A] [Module R
 theorem ofDecomposition_piece_eq (G : InternalGrading R M ι) [DirectSum.Decomposition G.piece] :
     ofDecomposition G.piece = G := (rfl)
 
-/-- The decomposition carried by `ofDecomposition ℳ` is the given one, on every component. The two
-instances are not definitionally equal (the one on `(ofDecomposition ℳ).piece` is chosen from
-internality), but decompositions are unique. -/
+/-- The decomposition carried by {lean}`ofDecomposition ℳ` is the given one, on every component. The
+two instances are not definitionally equal (the one on {lean}`(ofDecomposition ℳ).piece` is chosen
+from internality), but decompositions are unique. -/
 @[simp]
 theorem coe_decompose_ofDecomposition_piece_apply (ℳ : ι → Submodule R M)
     [DirectSum.Decomposition ℳ] (x : M) (i : ι) :
@@ -203,9 +221,9 @@ theorem coe_decompose_ofDecomposition_piece_apply (ℳ : ι → Submodule R M)
   exact congrArg (fun d ↦ ((@DirectSum.decompose _ _ _ _ _ _ _ ℳ d x i : M)))
     (Subsingleton.elim _ _)
 
-/-- A submodule is homogeneous for the internal grading `ofDecomposition ℳ` exactly when it is
-homogeneous for `ℳ`: the decomposition carried by `ofDecomposition ℳ` is the given one, as
-decompositions are unique. -/
+/-- A submodule is homogeneous for the internal grading {lean}`ofDecomposition ℳ` exactly when it is
+homogeneous for {lean}`ℳ`: the decomposition carried by {lean}`ofDecomposition ℳ` is the given one,
+as decompositions are unique. -/
 @[simp]
 theorem isHomogeneous_ofDecomposition_piece_iff (ℳ : ι → Submodule R M)
     [DirectSum.Decomposition ℳ] (U : Submodule R M) :
@@ -214,9 +232,10 @@ theorem isHomogeneous_ofDecomposition_piece_iff (ℳ : ι → Submodule R M)
   Iff.of_eq (congrArg (fun d ↦ @DirectSum.SetLike.IsHomogeneous _ _ _ _ _ _ _ ℳ d _ _ U)
     (Subsingleton.elim _ _))
 
-/-- Left multiplication respects the grading of a graded algebra, viewed as the internal grading
-of its regular module. This is the counterpart of `TauCeti.instGradedSMulOppositeSelf` for the
-left action; multiplication need not be unital or associative. -/
+/-- Left multiplication respects the grading of a graded algebra, viewed as the internal grading of
+its regular module. This is the counterpart of
+{name (scope := "TauCeti.Algebra.Module.GradedModule.Opposite")}`TauCeti.instGradedSMulOppositeSelf`
+for the left action; multiplication need not be unital or associative. -/
 instance instGradedSMulOfDecompositionSelf {A : Type*} [AddCommMonoid A] [Module R A] [Mul A]
     [Add ι] (𝒜 : ι → Submodule R A) [DirectSum.Decomposition 𝒜] [SetLike.GradedMul 𝒜] :
     SetLike.GradedSMul 𝒜 (ofDecomposition 𝒜).piece where
@@ -224,16 +243,16 @@ instance instGradedSMulOfDecompositionSelf {A : Type*} [AddCommMonoid A] [Module
     rw [ofDecomposition_piece] at hb ⊢
     exact SetLike.GradedMul.mul_mem ha hb
 
-/-- The pieces of `ofDecomposition ℳ` are those of `ℳ`, so they inherit any graded action
-on `ℳ`. -/
+/-- The pieces of {lean}`ofDecomposition ℳ` are those of {lean}`ℳ`, so they inherit any graded
+action on {lean}`ℳ`. -/
 instance instGradedSMulOfDecompositionPiece {ιA S A : Type*} [SetLike S A] [SMul A M] [VAdd ιA ι]
     (𝒜 : ιA → S) (ℳ : ι → Submodule R M) [DirectSum.Decomposition ℳ] [SetLike.GradedSMul 𝒜 ℳ] :
     SetLike.GradedSMul 𝒜 (ofDecomposition ℳ).piece := by
   rw [ofDecomposition_piece]
   infer_instance
 
-/-- When an algebra map `A → B` sends each `𝒜ᵢ` into `ℬᵢ`, `𝒜` acts homogeneously on the regular
-grading of `B`. -/
+/-- When an algebra map $`A \to B` sends each $`\mathcal{A}_i` into $`\mathcal{B}_i`, {lean}`𝒜` acts
+homogeneously on the regular grading of {lean}`B`. -/
 theorem gradedSMul_ofDecomposition_of_algebraMap_mem {A B : Type*} [CommSemiring A] [Module R A]
     [Semiring B] [Module R B] [Algebra A B] [Add ι] {𝒜 : ι → Submodule R A}
     {ℬ : ι → Submodule R B} [DirectSum.Decomposition ℬ] [SetLike.GradedMul ℬ]
@@ -276,8 +295,8 @@ theorem linearMap_ext {S : Type*} [Semiring S] [Module S M]
   rintro ⟨x, p, hx⟩
   exact h p x hx
 
-/-- The components of an element in the span of a family `s p ⊆ C p` of homogeneous elements of
-degree `p` lie in the matching `C p`. -/
+/-- The components of an element in the span of a family {lean}`s p ⊆ C p` of homogeneous elements
+of degree {lean}`p` lie in the matching {lean}`C p`. -/
 theorem decompose_mem_of_mem_span_sigma (G : InternalGrading R M ι) (C : ι → Submodule R M)
     (s : ι → Set M) (hsC : ∀ p, s p ⊆ C p) (hCG : ∀ p, C p ≤ G.piece p) {z : M}
     (hz : z ∈ Submodule.span R (Set.range fun i : (Σ p : ι, s p) ↦ (i.2 : M))) (p : ι) :
@@ -342,8 +361,8 @@ private theorem coeLinearMap_comp_mapPiecesEquiv (G : InternalGrading R M ι)
       rw [DirectSum.coeLinearMap_lof]
       rfl
 
-/-- Transport an internal grading across a linear equivalence. The degree-`p` piece of the target
-is the image of the degree-`p` piece of the source. -/
+/-- Transport an internal grading across a linear equivalence. The degree-$`p` piece of the target
+is the image of the degree-$`p` piece of the source. -/
 noncomputable def map (G : InternalGrading R M ι) (e : M ≃ₗ[R] N) : InternalGrading R N ι where
   piece p := (G.piece p).map e.toLinearMap
   isInternal := by
@@ -367,7 +386,7 @@ noncomputable def map (G : InternalGrading R M ι) (e : M ≃ₗ[R] N) : Interna
       exact ⟨E x, by
         simpa only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap] using hx⟩
 
-/-- The degree-`p` piece of a transported grading is the image of the original piece. -/
+/-- The degree-{lean}`p` piece of a transported grading is the image of the original piece. -/
 @[simp]
 theorem map_piece (G : InternalGrading R M ι) (e : M ≃ₗ[R] N) (p : ι) :
     (G.map e).piece p = (G.piece p).map e.toLinearMap :=
@@ -375,14 +394,15 @@ theorem map_piece (G : InternalGrading R M ι) (e : M ≃ₗ[R] N) (p : ι) :
 
 /-- Membership in a transported piece can be checked after applying the inverse equivalence.
 
-This is not a `simp` lemma: `map_piece` already rewrites the left-hand side to a `Submodule.map`,
-on which the `simp` set fires `Submodule.mem_map_equiv` to reach the same right-hand side. -/
+This is not a {tactic}`simp` lemma: {name}`map_piece` already rewrites the left-hand side to a
+{name}`Submodule.map`, on which the {tactic}`simp` set fires {name}`Submodule.mem_map_equiv` to
+reach the same right-hand side. -/
 theorem mem_map_piece_iff (G : InternalGrading R M ι) (e : M ≃ₗ[R] N) (p : ι) (y : N) :
     y ∈ (G.map e).piece p ↔ e.symm y ∈ G.piece p := by
   exact Submodule.mem_map_equiv (p := G.piece p) (e := e)
 
-/-- A linear equivalence maps a homogeneous element into the transported piece of the same
-degree. This is the special case of `mem_map_piece_iff` that `simp` already reaches. -/
+/-- A linear equivalence maps a homogeneous element into the transported piece of the same degree.
+This is the special case of {name}`mem_map_piece_iff` that {tactic}`simp` already reaches. -/
 theorem apply_mem_map_piece_iff (G : InternalGrading R M ι) (e : M ≃ₗ[R] N) (p : ι) (x : M) :
     e x ∈ (G.map e).piece p ↔ x ∈ G.piece p := by
   simp
@@ -437,16 +457,16 @@ end Map
 
 section RangeCoe
 
-/-- The internal grading on the range of an injective `DirectSum.coeLinearMap C`, transported from
-the summands of `⨁ p, C p`. -/
+/-- The internal grading on the range of an injective {lean}`DirectSum.coeLinearMap C`, transported
+from the summands of {lean}`⨁ p, C p`. -/
 noncomputable def ofRangeCoe (C : ι → Submodule R M)
     (hinj : Function.Injective (DirectSum.coeLinearMap C)) :
     InternalGrading R (LinearMap.range (DirectSum.coeLinearMap C)) ι :=
   (ofDecomposition (DirectSum.summand R (fun p ↦ C p))).map
     (LinearEquiv.ofInjective (DirectSum.coeLinearMap C) hinj)
 
-/-- An element of `LinearMap.range (DirectSum.coeLinearMap C)` lies in the degree-`p` piece of
-`ofRangeCoe C hinj` iff its underlying value in `M` lies in `C p`. -/
+/-- An element of {lean}`LinearMap.range (DirectSum.coeLinearMap C)` lies in the degree-{lean}`p`
+piece of {lean}`ofRangeCoe C hinj` iff its underlying value in {lean}`M` lies in {lean}`C p`. -/
 @[simp]
 theorem mem_ofRangeCoe_piece_iff (C : ι → Submodule R M)
     (hinj : Function.Injective (DirectSum.coeLinearMap C))
@@ -464,8 +484,8 @@ theorem mem_ofRangeCoe_piece_iff (C : ι → Submodule R M)
 
 end RangeCoe
 
-/-- An additive map that vanishes on every homogeneous piece except degree `i` sees only the
-degree-`i` component of each argument. -/
+/-- An additive map that vanishes on every homogeneous piece except degree {lean}`i` sees only the
+degree-{lean}`i` component of each argument. -/
 theorem map_eq_map_decompose {N : Type w} [AddCommMonoid N] (G : InternalGrading R M ι)
     (f : M →+ N) {i : ι}
     (hf : ∀ j (x : M), x ∈ G.piece j → j ≠ i → f x = 0) (x : M) :
@@ -479,7 +499,8 @@ theorem map_eq_map_decompose {N : Type w} [AddCommMonoid N] (G : InternalGrading
 
 end InternalGrading
 
-/-- When all homogeneous pieces outside degree `i` vanish, every element has degree `i`. -/
+/-- When all homogeneous pieces outside degree {lean}`i` vanish, every element has degree {lean}`i`.
+-/
 theorem InternalGrading.mem_piece_of_piece_eq_bot {R M : Type*} [Semiring R] [AddCommMonoid M]
     [Module R M] {ι : Type*} [DecidableEq ι] (G : InternalGrading R M ι) {i : ι}
     (hG : ∀ j, j ≠ i → G.piece j = ⊥) (x : M) : x ∈ G.piece i :=
@@ -585,10 +606,10 @@ variable {ι : Type*} [DecidableEq ι] [AddRightCancelMonoid ι]
   [AddCommMonoid N] [Module R N] [Module S N]
   {f : M →ₗ[S] N} {r : ι}
 
-/-- A homogeneous linear map of degree `r` carries the degree-`p` component of an element to the
-degree-`(p + r)` component of its image.  The gradings are any families of submodules with
-`DirectSum.Decomposition` instances, so this applies to the pieces of internal gradings and to
-Mathlib's graded algebras alike. -/
+/-- A homogeneous linear map of degree {lean}`r` carries the degree-{lean}`p` component of an
+element to the degree-$`(p + r)` component of its image. The gradings are any families of submodules
+with {name}`DirectSum.Decomposition` instances, so this applies to the pieces of internal gradings
+and to Mathlib's graded algebras alike. -/
 theorem _root_.LinearMap.IsHomogeneous.map_decompose
     {ℳ : ι → Submodule R M} [DirectSum.Decomposition ℳ]
     {𝓝 : ι → Submodule R N} [DirectSum.Decomposition 𝓝] (hf : LinearMap.IsHomogeneous f ℳ 𝓝 r)
@@ -597,8 +618,8 @@ theorem _root_.LinearMap.IsHomogeneous.map_decompose
   DirectSum.map_decompose_shift ℳ 𝓝 f.toAddMonoidHom (· + r)
     (add_left_injective r) (fun _ _ hx ↦ hf.map_mem hx) p x
 
-/-- An injective homogeneous linear map of degree `r` reflects degrees: an element whose image has
-degree `p + r` has degree `p`. -/
+/-- An injective homogeneous linear map of degree {lean}`r` reflects degrees: an element whose image
+has degree $`p + r` has degree {lean}`p`. -/
 theorem _root_.LinearMap.IsHomogeneous.mem_of_injective
     {ℳ : ι → Submodule R M} [DirectSum.Decomposition ℳ]
     {𝓝 : ι → Submodule R N} [DirectSum.Decomposition 𝓝] (hf : LinearMap.IsHomogeneous f ℳ 𝓝 r)
@@ -609,9 +630,9 @@ theorem _root_.LinearMap.IsHomogeneous.mem_of_injective
     hinj (by rw [hf.map_decompose, DirectSum.decompose_of_mem_same 𝓝 hx])
   exact hxp ▸ SetLike.coe_mem _
 
-/-- A homogeneous linear map of degree `r` carries the degree-`p` piece onto the elements of its
-image of degree `p + r`. The gradings are any families of submodules with
-`DirectSum.Decomposition` instances, such as the pieces of internal gradings. -/
+/-- A homogeneous linear map of degree {lean}`r` carries the degree-{lean}`p` piece onto the
+elements of its image of degree $`p + r`. The gradings are any families of submodules with
+{name}`DirectSum.Decomposition` instances, such as the pieces of internal gradings. -/
 theorem _root_.LinearMap.IsHomogeneous.map_piece_eq_inf_range {g : M →ₗ[R] N}
     {ℳ : ι → Submodule R M} [DirectSum.Decomposition ℳ]
     {𝓝 : ι → Submodule R N} [DirectSum.Decomposition 𝓝]
@@ -622,11 +643,12 @@ theorem _root_.LinearMap.IsHomogeneous.map_piece_eq_inf_range {g : M →ₗ[R] N
   exact ⟨DirectSum.decompose ℳ x p, SetLike.coe_mem _, by
     rw [hg.map_decompose, DirectSum.decompose_of_mem_same 𝓝 hy]⟩
 
-/-- **Homogeneous lifts through a map compatible with projections.** Let `f` be homogeneous of
-degree `r`, and let `P` and `Q` be degree-zero homogeneous endomorphisms with
-`f ∘ P = Q ∘ f`, such as projections onto matching summands. An element `y` of the image of `f`
-of degree `p + r` fixed by `Q` is the image of an element of degree `p` in the image of `P`: the
-image under `P` of the degree-`p` component of any preimage of `y`. -/
+/-- *Homogeneous lifts through a map compatible with projections.* Let {lean}`f` be homogeneous of
+degree {lean}`r`, and let {lean}`P` and {lean}`Q` be degree-zero homogeneous endomorphisms with
+$`f \circ P = Q \circ f`, such as projections onto matching summands. An element {lean}`y` of the
+image of {lean}`f` of degree $`p + r` fixed by {lean}`Q` is the image of an element of degree
+{lean}`p` in the image of {lean}`P`: the image under {lean}`P` of the degree-{lean}`p` component of
+any preimage of {lean}`y`. -/
 theorem _root_.LinearMap.IsHomogeneous.exists_mem_range_eq_of_comp_eq
     {ℳ : ι → Submodule R M} [DirectSum.Decomposition ℳ]
     {𝓝 : ι → Submodule R N} [DirectSum.Decomposition 𝓝] (hf : LinearMap.IsHomogeneous f ℳ 𝓝 r)
@@ -693,8 +715,8 @@ variable {R : Type*} [Ring R] {M N : Type*} [AddCommGroup M] [Module R M]
   [AddCommGroup N] [Module R N] {𝒢 : ℤ → Submodule R M} {𝒩 : ℤ → Submodule R N}
   [DirectSum.Decomposition 𝒢] [DirectSum.Decomposition 𝒩]
 
-/-- Summing the components of `y` of degrees `i - 1`, over a set of degrees `i` containing the
-support of `y` shifted up by one, recovers `y`. -/
+/-- Summing the components of {lean}`y` of degrees $`i - 1`, over a set of degrees $`i` containing
+the support of {lean}`y` shifted up by one, recovers {lean}`y`. -/
 private theorem sum_decompose_sub_one [∀ (i) (x : 𝒩 i), Decidable (x ≠ 0)] {F : Finset ℤ}
     (y : N) (hF : (decompose 𝒩 y).support.image (· + 1) ⊆ F) :
     ∑ i ∈ F, (decompose 𝒩 y (i - 1) : N) = y := by
@@ -705,11 +727,12 @@ private theorem sum_decompose_sub_one [∀ (i) (x : 𝒩 i), Decidable (x ≠ 0)
   exact (Finset.sum_congr rfl fun i _ ↦ by rw [add_sub_cancel_right]).trans
     (sum_support_decompose 𝒩 y)
 
-/-- **Relative cycles are relative boundaries once homogeneous ones are.** For maps of graded
-modules `Φ : M → N`, of degree `0`, and differentials `dM`, `dN` of degree `1`, and homogeneous
-submodules `A` of `M` and `S`, `T` of `N`: if every homogeneous pair `(x, y)` with `dM x ∈ A`,
-`y ∈ T` and `Φ x - dN y ∈ S` is `(dM u, Φ u + dN v)` modulo `A` and `S`, with `v ∈ T`, then so is
-every pair. -/
+/-- *Relative cycles are relative boundaries once homogeneous ones are.* For maps of graded modules
+$`\Phi : M \to N`, of degree $`0`, and differentials {lean}`dM`, {lean}`dN` of degree $`1`, and
+homogeneous submodules {lean}`A` of {lean}`M` and {lean}`S`, {lean}`T` of {lean}`N`: if every
+homogeneous pair $`(x, y)` with {lean}`dM x ∈ A`, $`y \in T` and {lean}`Φ x - dN y ∈ S` is
+$`(\operatorname{dM}(u), \Phi(u) + \operatorname{dN}(v))` modulo {lean}`A` and {lean}`S`, with
+$`v \in T`, then so is every pair. -/
 theorem exists_relative_boundary_of_forall_homogeneous {dM : M →ₗ[R] M} {dN : N →ₗ[R] N}
     {Φ : M →ₗ[R] N} (hdM : LinearMap.IsHomogeneous dM 𝒢 𝒢 1)
     (hdN : LinearMap.IsHomogeneous dN 𝒩 𝒩 1) (hΦ : LinearMap.IsHomogeneous Φ 𝒢 𝒩 0)
@@ -741,10 +764,10 @@ theorem exists_relative_boundary_of_forall_homogeneous {dM : M →ₗ[R] M} {dN 
   · rw [map_sum, map_sum, ← Finset.sum_add_distrib, ← hy', ← Finset.sum_sub_distrib]
     exact sum_mem fun i _ ↦ huv i
 
-/-- **Relative cycles are relative boundaries once homogeneous ones are**, the absolute case of
-`TauCeti.exists_relative_boundary_of_forall_homogeneous`: if every homogeneous relative cycle
-`(x, y)` of `Φ`, with `dM x = 0` and `Φ x = dN y`, is a relative boundary `(dM u, Φ u + dN v)`,
-then so is every relative cycle. -/
+/-- *Relative cycles are relative boundaries once homogeneous ones are*, the absolute case of
+{name}`TauCeti.exists_relative_boundary_of_forall_homogeneous`: if every homogeneous relative cycle
+$`(x, y)` of {lean}`Φ`, with {lean}`dM x = 0` and {lean}`Φ x = dN y`, is a relative boundary
+$`(\operatorname{dM}(u), \Phi(u) + \operatorname{dN}(v))`, then so is every relative cycle. -/
 theorem exists_differential_eq_and_add_eq_of_forall_homogeneous {dM : M →ₗ[R] M}
     {dN : N →ₗ[R] N} {Φ : M →ₗ[R] N} (hdM : LinearMap.IsHomogeneous dM 𝒢 𝒢 1)
     (hdN : LinearMap.IsHomogeneous dN 𝒩 𝒩 1) (hΦ : LinearMap.IsHomogeneous Φ 𝒢 𝒩 0)
@@ -763,10 +786,11 @@ theorem exists_differential_eq_and_add_eq_of_forall_homogeneous {dM : M →ₗ[R
   exact ⟨u, v, sub_eq_zero.1 ((Submodule.mem_bot R).1 hu),
     sub_eq_zero.1 ((Submodule.mem_bot R).1 huv)⟩
 
-/-- **The homogeneous components of a relative boundary.** For a map `Φ : M → N` of graded modules
-of degree `0` and differentials `dM`, `dN` of degree `1`, let `(dM u, Φ u + dN v) = (x, y)` with
-`x` of degree `n + 1` and `y` of degree `n`. Then the components of `u` in degree `n` and of `v` in
-degree `n - 1` bound the same relative cycle `(x, y)`. -/
+/-- *The homogeneous components of a relative boundary.* For a map $`\Phi : M \to N` of graded
+modules of degree $`0` and differentials {lean}`dM`, {lean}`dN` of degree $`1`, let
+{lean}`(dM u, Φ u + dN v) = (x, y)` with {lean}`x` of degree $`n + 1` and {lean}`y` of degree
+{lean}`n`. Then the components of {lean}`u` in degree {lean}`n` and of {lean}`v` in degree $`n - 1`
+bound the same relative cycle $`(x, y)`. -/
 theorem map_decompose_eq_and_add_map_decompose_eq {dM : M →ₗ[R] M} {dN : N →ₗ[R] N}
     {Φ : M →ₗ[R] N} (hdM : LinearMap.IsHomogeneous dM 𝒢 𝒢 1)
     (hdN : LinearMap.IsHomogeneous dN 𝒩 𝒩 1) (hΦ : LinearMap.IsHomogeneous Φ 𝒢 𝒩 0)
@@ -778,11 +802,12 @@ theorem map_decompose_eq_and_add_map_decompose_eq {dM : M →ₗ[R] M} {dN : N �
   · rw [hΦ.map_decompose, hdN.map_decompose, add_zero, sub_add_cancel, ← Submodule.coe_add,
       ← DirectSum.add_apply, ← decompose_add, huv, decompose_of_mem_same _ hy]
 
-/-- **Homogeneous relative boundaries.** For a map `Φ : M → N` of graded modules of degree `0` and
-differentials `dM`, `dN` of degree `1`: if every relative cycle `(x, y)`, with `dM x = 0` and
-`Φ x = dN y`, is a relative boundary `(dM u, Φ u + dN v)`, then a homogeneous relative cycle, with
-`x` of degree `n + 1` and `y` of degree `n`, is the relative boundary of homogeneous elements of
-degrees `n` and `n - 1`: take homogeneous components. -/
+/-- *Homogeneous relative boundaries.* For a map $`\Phi : M \to N` of graded modules of degree $`0`
+and differentials {lean}`dM`, {lean}`dN` of degree $`1`: if every relative cycle $`(x, y)`, with
+{lean}`dM x = 0` and {lean}`Φ x = dN y`, is a relative boundary
+$`(\operatorname{dM}(u), \Phi(u) + \operatorname{dN}(v))`, then a homogeneous relative cycle, with
+{lean}`x` of degree $`n + 1` and {lean}`y` of degree {lean}`n`, is the relative boundary of
+homogeneous elements of degrees {lean}`n` and $`n - 1`: take homogeneous components. -/
 theorem exists_mem_relative_boundary_of_forall_exists {dM : M →ₗ[R] M} {dN : N →ₗ[R] N}
     {Φ : M →ₗ[R] N} (hdM : LinearMap.IsHomogeneous dM 𝒢 𝒢 1)
     (hdN : LinearMap.IsHomogeneous dN 𝒩 𝒩 1) (hΦ : LinearMap.IsHomogeneous Φ 𝒢 𝒩 0)
@@ -794,19 +819,22 @@ theorem exists_mem_relative_boundary_of_forall_exists {dM : M →ₗ[R] M} {dN :
   exact ⟨_, SetLike.coe_mem (decompose 𝒢 u n), _, SetLike.coe_mem (decompose 𝒩 v (n - 1)),
     map_decompose_eq_and_add_map_decompose_eq hdM hdN hΦ hx hy hu huv⟩
 
-/-- **Relative cycles of a map factoring through a relative quasi-isomorphism are relative
-boundaries.** Let `Φ = π ∘ Ψ` for maps `Ψ : M → P` and `π : P → N` of graded modules of degree `0`,
-where `π` commutes with differentials `dP`, `dN` of degree `1`. Let `Z` be a homogeneous submodule
-of `P` and `S`, `T` homogeneous submodules of `N`, with `π` sending `P` into `T` and `Z` into `S`.
-Assume that
+/-- *Relative cycles of a map factoring through a relative quasi-isomorphism are relative
+boundaries.* Let $`\Phi = \pi \circ \Psi` for maps $`\Psi : M \to P` and $`\pi : P \to N` of graded
+modules of degree $`0`, where {lean}`π` commutes with differentials {lean}`dP`, {lean}`dN` of degree
+$`1`. Let {lean}`Z` be a homogeneous submodule of {lean}`P` and {lean}`S`, {lean}`T` homogeneous
+submodules of {lean}`N`, with {lean}`π` sending {lean}`P` into {lean}`T` and {lean}`Z` into
+{lean}`S`. Assume that
 
-* `Ψ` commutes with the differentials modulo `Z` on homogeneous elements (`hΨd`);
-* `π` induces a quasi-isomorphism from `P / Z` to `T / S`, written on relative cycles (`hπq`);
-* `Ψ` induces, in every degree, an injection (`hinj`) and a surjection (`hsurj`) from the homology
-  of `(M, dM)` to that of `P / Z`, written on cycles.
+* {lean}`Ψ` commutes with the differentials modulo {lean}`Z` on homogeneous elements ({lean}`hΨd`);
+* {lean}`π` induces a quasi-isomorphism from $`P / Z` to $`T / S`, written on relative cycles
+  ({lean}`hπq`);
+* {lean}`Ψ` induces, in every degree, an injection ({lean}`hinj`) and a surjection ({lean}`hsurj`)
+  from the homology of {lean}`(M, dM)` to that of $`P / Z`, written on cycles.
 
-Then every relative cycle `(x, y)` of `Φ`, with `dM x = 0`, `y ∈ T` and `Φ x - dN y ∈ S`, is a
-relative boundary `(dM x', Φ x' + dN y')` with `y' ∈ T`, modulo `S`. -/
+Then every relative cycle $`(x, y)` of {lean}`Φ`, with {lean}`dM x = 0`, $`y \in T` and
+{lean}`Φ x - dN y ∈ S`, is a relative boundary
+$`(\operatorname{dM}(x'), \Phi(x') + \operatorname{dN}(y'))` with $`y' \in T`, modulo {lean}`S`. -/
 theorem exists_relative_boundary_of_comp {P : Type*} [AddCommGroup P] [Module R P]
     {𝒦 : ℤ → Submodule R P} [DirectSum.Decomposition 𝒦] {dM : M →ₗ[R] M} {dP : P →ₗ[R] P}
     {dN : N →ₗ[R] N} {Ψ : M →ₗ[R] P} {π : P →ₗ[R] N} {Φ : M →ₗ[R] N}
@@ -909,7 +937,7 @@ theorem InternalGrading.sum_decompose_toFinset (G : InternalGrading R M ι)
     simp
 
 /-- A nonzero finitely generated internally graded module over a linearly ordered index has a top
-degree `p`: all pieces above `p` vanish and the piece at `p` does not. -/
+degree $`p`: all pieces above $`p` vanish and the piece at $`p` does not. -/
 theorem InternalGrading.exists_top_piece [LinearOrder ι] (G : InternalGrading R M ι)
     [Module.Finite R M] [Nontrivial M] :
     ∃ p, (∀ q, p < q → G.piece q = ⊥) ∧ G.piece p ≠ ⊥ := by
@@ -931,13 +959,16 @@ section KoszulTwist
 
 variable {R : Type u} {M : Type v} [Ring R] [AddCommMonoid M] [Module R M]
 
-/-- The Koszul twist of parameter `q`: on the homogeneous piece of degree `e` it acts as the
-scalar `(-1)^(q * e)`.
+/-- The Koszul twist of parameter {lean}`q`: on the homogeneous piece of degree $`e` it acts as the
+scalar $`(-1)^{q \cdot e}`.
 
-This is multiplication by the same coefficient that `MultilinearMap.koszulSign` records for a
-single homogeneous input of degree `e`.  Downstream modules express their Koszul signs through this
-operator: the sign acquired by moving an operation of degree `q` past homogeneous inputs of total
-degree `D` is the scalar by which `koszulTwist G q` scales those inputs. -/
+This is multiplication by the same coefficient that
+{name (scope := "TauCeti.LinearAlgebra.Graded.Insertion")}`MultilinearMap.koszulSign` records for a
+single homogeneous input of degree $`e`. Downstream modules express their Koszul signs through this
+operator: the sign acquired by moving an operation of degree {lean}`q` past homogeneous inputs of
+total degree $`D` is the scalar by which
+{forward (full := TauCeti.InternalGrading.koszulTwist)}`koszulTwist` applied to {lean}`G` and
+{lean}`q` scales those inputs. -/
 noncomputable def InternalGrading.koszulTwist (G : InternalGrading R M ℤ) (q : ℤ) : M →ₗ[R] M :=
   DirectSum.coeLinearMap (fun e => G.piece e) ∘ₗ
     DirectSum.toModule R ℤ (⨁ e : ℤ, G.piece e)
@@ -945,10 +976,10 @@ noncomputable def InternalGrading.koszulTwist (G : InternalGrading R M ℤ) (q :
         Module.End.smulLeft (((q * e).negOnePow : ℤ) : R) (Set.intCast_mem_center R _)) ∘ₗ
     (DirectSum.decomposeLinearEquiv (ℳ := G.piece)).toLinearMap
 
-/-- The tuple `x` with exactly the letters at positions in the half-open interval `[a, a + p)`
-Koszul-twisted.  Downstream, the Taylor summand collapsing the block of length `d` starting at
-`a + p` is supported on this tuple: the collapse carries the Koszul sign of moving the operation
-past those preceding letters, and twisting them is how that sign is encoded. -/
+/-- The tuple {lean}`x` with exactly the letters at positions in the half-open interval
+$`[a, a + p)` Koszul-twisted. Downstream, the Taylor summand collapsing the block of length $`d`
+starting at $`a + p` is supported on this tuple: the collapse carries the Koszul sign of moving the
+operation past those preceding letters, and twisting them is how that sign is encoded. -/
 noncomputable def InternalGrading.twistedTuple (G : InternalGrading R M ℤ) (q : ℤ) {n : ℕ}
     (x : Fin n → M) (a p : ℕ) : Fin n → M :=
   fun i => if a ≤ i.val ∧ i.val < a + p then koszulTwist G q (x i) else x i
@@ -959,8 +990,8 @@ section KoszulTwistLemmas
 
 variable {R : Type u} {M : Type v} [Ring R] [AddCommMonoid M] [Module R M]
 
-/-- On a homogeneous element of degree `e`, the Koszul twist of parameter `q` acts as the scalar
-`(-1)^(q * e)`. -/
+/-- On a homogeneous element of degree {lean}`e`, the Koszul twist of parameter {lean}`q` acts as
+the scalar $`(-1)^{q \cdot e}`. -/
 theorem InternalGrading.koszulTwist_apply_of_mem (G : InternalGrading R M ℤ) {x : M} {e : ℤ}
     (hx : x ∈ G.piece e) (q : ℤ) :
     koszulTwist G q x = (((q * e).negOnePow : ℤ) : R) • x := by
@@ -977,7 +1008,8 @@ theorem InternalGrading.koszulTwist_apply_of_mem_zero (G : InternalGrading R M �
   rw [InternalGrading.koszulTwist_apply_of_mem G hx q, mul_zero, Int.negOnePow_zero,
     Units.val_one, Int.cast_one, one_smul]
 
-/-- The Koszul twist of parameter one acts on an element of degree `e` as the sign `(-1)^e`. -/
+/-- The Koszul twist of parameter one acts on an element of degree {lean}`e` as the sign $`(-1)^e`.
+-/
 theorem InternalGrading.koszulTwist_one_apply_of_mem (G : InternalGrading R M ℤ) {x : M} {e : ℤ}
     (hx : x ∈ G.piece e) : koszulTwist G 1 x = ((e.negOnePow : ℤ) : R) • x := by
   rw [InternalGrading.koszulTwist_apply_of_mem G hx 1, one_mul]
@@ -989,7 +1021,8 @@ theorem InternalGrading.koszulTwist_mem_piece (G : InternalGrading R M ℤ) {x :
   rw [InternalGrading.koszulTwist_apply_of_mem G hx q]
   exact Submodule.smul_mem _ _ hx
 
-/-- The Koszul twist of the grading of a decomposition `ℳ` preserves each piece `ℳ k`. -/
+/-- The Koszul twist of the grading of a decomposition {lean}`ℳ` preserves each piece {lean}`ℳ k`.
+-/
 theorem InternalGrading.koszulTwist_mem_ofDecomposition (ℳ : ℤ → Submodule R M)
     [DirectSum.Decomposition ℳ] {x : M} {k : ℤ} (hx : x ∈ ℳ k) (q : ℤ) :
     koszulTwist (InternalGrading.ofDecomposition ℳ) q x ∈ ℳ k := by
@@ -1004,15 +1037,15 @@ theorem InternalGrading.isHomogeneous_koszulTwist (G : InternalGrading R M ℤ) 
   LinearMap.isHomogeneous_def.mpr fun _ _ hx ↦ by
     simpa only [add_zero] using G.koszulTwist_mem_piece hx q
 
-/-- The Koszul twist of a decomposition `ℳ` is homogeneous of degree zero. -/
+/-- The Koszul twist of a decomposition {lean}`ℳ` is homogeneous of degree zero. -/
 theorem InternalGrading.isHomogeneous_koszulTwist_ofDecomposition (ℳ : ℤ → Submodule R M)
     [DirectSum.Decomposition ℳ] (q : ℤ) :
     LinearMap.IsHomogeneous ((InternalGrading.ofDecomposition ℳ).koszulTwist q) ℳ ℳ 0 := by
   simpa only [InternalGrading.ofDecomposition_piece] using
     (InternalGrading.ofDecomposition ℳ).isHomogeneous_koszulTwist q
 
-/-- On an element of degree `e` of a decomposition `ℳ`, the Koszul twist of parameter `q` of the
-grading of `ℳ` acts as the scalar `(-1)^(q * e)`. -/
+/-- On an element of degree {lean}`e` of a decomposition {lean}`ℳ`, the Koszul twist of parameter
+{lean}`q` of the grading of {lean}`ℳ` acts as the scalar $`(-1)^{q \cdot e}`. -/
 theorem InternalGrading.koszulTwist_ofDecomposition_apply_of_mem (ℳ : ℤ → Submodule R M)
     [DirectSum.Decomposition ℳ] {x : M} {e : ℤ} (hx : x ∈ ℳ e) (q : ℤ) :
     koszulTwist (InternalGrading.ofDecomposition ℳ) q x = (((q * e).negOnePow : ℤ) : R) • x :=
@@ -1103,8 +1136,8 @@ section LinearMapIsHomogeneous
 
 variable {N : Type w} [AddCommMonoid N] [Module R N]
 
-/-- A homogeneous linear map of degree `r` commutes pointwise with the Koszul twist of
-parameter `q` up to the scalar `(-1)^(q * r)`. -/
+/-- A homogeneous linear map of degree {lean}`r` commutes pointwise with the Koszul twist of
+parameter {lean}`q` up to the scalar $`(-1)^{q \cdot r}`. -/
 theorem _root_.LinearMap.IsHomogeneous.koszulTwist_apply
     {G : InternalGrading R M ℤ} {H : InternalGrading R N ℤ}
     {f : M →ₗ[R] N} {r : ℤ} (hf : LinearMap.IsHomogeneous f G.piece H.piece r) (q : ℤ) (x : M) :
@@ -1128,10 +1161,10 @@ theorem _root_.LinearMap.IsHomogeneous.koszulTwist_apply_zero
   simpa only [mul_zero, Int.negOnePow_zero, Units.val_one, Int.cast_one, one_smul] using
     hf.koszulTwist_apply q x
 
-/-- A homogeneous linear map of degree `r` commutes with the Koszul twist of parameter `q` up to
-the scalar `(-1)^(q * r)`. This is the operator form of the sign acquired by moving a degree-`r`
-map past a homogeneous input. The sign acts through its central scalar endomorphism, so this
-formula also applies over a noncommutative ring. -/
+/-- A homogeneous linear map of degree {lean}`r` commutes with the Koszul twist of parameter
+{lean}`q` up to the scalar $`(-1)^{q \cdot r}`. This is the operator form of the sign acquired by
+moving a degree-{lean}`r` map past a homogeneous input. The sign acts through its central scalar
+endomorphism, so this formula also applies over a noncommutative ring. -/
 theorem _root_.LinearMap.IsHomogeneous.koszulTwist_comp
     {G : InternalGrading R M ℤ} {H : InternalGrading R N ℤ}
     {f : M →ₗ[R] N} {r : ℤ} (hf : LinearMap.IsHomogeneous f G.piece H.piece r) (q : ℤ) :
@@ -1154,21 +1187,24 @@ theorem _root_.LinearMap.IsHomogeneous.koszulTwist_comp_eq_smul
 
 end LinearMapIsHomogeneous
 
-/-- Evaluation of `twistedTuple` on an index inside the twisted interval `[a, a + p)`. -/
+/-- Evaluation of {name (full := TauCeti.InternalGrading.twistedTuple)}`twistedTuple` on an index
+inside the twisted interval $`[a, a + p)`. -/
 @[simp]
 theorem InternalGrading.twistedTuple_apply_of_mem_Ico (G : InternalGrading R M ℤ) (q : ℤ)
     {n : ℕ} (x : Fin n → M) (a p : ℕ) (i : Fin n) (hi : a ≤ i.val ∧ i.val < a + p) :
     twistedTuple G q x a p i = koszulTwist G q (x i) :=
   ite_eq_left hi
 
-/-- Evaluation of `twistedTuple` on an index outside the twisted interval `[a, a + p)`. -/
+/-- Evaluation of {name (full := TauCeti.InternalGrading.twistedTuple)}`twistedTuple` on an index
+outside the twisted interval $`[a, a + p)`. -/
 @[simp]
 theorem InternalGrading.twistedTuple_apply_of_not_mem_Ico (G : InternalGrading R M ℤ) (q : ℤ)
     {n : ℕ} (x : Fin n → M) (a p : ℕ) (i : Fin n) (hi : ¬(a ≤ i.val ∧ i.val < a + p)) :
     twistedTuple G q x a p i = x i :=
   ite_eq_right hi
 
-/-- Unfolding of `twistedTuple` as a branch on membership in `[a, a + p)`. -/
+/-- Unfolding of {name (full := TauCeti.InternalGrading.twistedTuple)}`twistedTuple` as a branch on
+membership in $`[a, a + p)`. -/
 @[simp]
 theorem InternalGrading.twistedTuple_apply (G : InternalGrading R M ℤ) (q : ℤ) {n : ℕ}
     (x : Fin n → M) (a p : ℕ) (i : Fin n) :
@@ -1222,22 +1258,23 @@ section KoszulTwistNegOnePow
 
 variable {R : Type u} {M : Type v} [Ring R] [AddCommGroup M] [Module R M]
 
-/-- On a homogeneous element of degree `e` in an additive group, the Koszul twist of parameter `q`
-acts as the unit sign `(-1)^(q * e)`. -/
+/-- On a homogeneous element of degree {lean}`e` in an additive group, the Koszul twist of parameter
+{lean}`q` acts as the unit sign $`(-1)^{q \cdot e}`. -/
 theorem InternalGrading.koszulTwist_eq_negOnePow_smul (G : InternalGrading R M ℤ) {x : M} {e : ℤ}
     (hx : x ∈ G.piece e) (q : ℤ) :
     koszulTwist G q x = (q * e).negOnePow • x := by
   rw [InternalGrading.koszulTwist_apply_of_mem G hx q, Int.cast_smul_eq_zsmul, Units.smul_def]
 
-/-- On a homogeneous element of degree `e` in an additive group, the Koszul twist of parameter one
-acts as the unit sign `(-1)^e`. -/
+/-- On a homogeneous element of degree {lean}`e` in an additive group, the Koszul twist of parameter
+one acts as the unit sign $`(-1)^e`. -/
 theorem InternalGrading.koszulTwist_one_eq_negOnePow_smul (G : InternalGrading R M ℤ) {x : M}
     {e : ℤ} (hx : x ∈ G.piece e) :
     koszulTwist G 1 x = e.negOnePow • x := by
   rw [InternalGrading.koszulTwist_eq_negOnePow_smul G hx 1, one_mul]
 
-/-- Acting by the Koszul twist of parameter one of a homogeneous element of degree `e` multiplies
-by the unit sign `(-1)^e`, even when the graded acting module `A` is only an `AddCommMonoid`. -/
+/-- Acting by the Koszul twist of parameter one of a homogeneous element of degree {lean}`e`
+multiplies by the unit sign $`(-1)^e`, even when the graded acting module {lean}`A` is only an
+{name}`AddCommMonoid`. -/
 theorem InternalGrading.koszulTwist_one_smul_eq_negOnePow_smul {A : Type*} [AddCommMonoid A]
     [Module R A] [SMul A M] [IsScalarTower R A M] (G : InternalGrading R A ℤ) {a : A} {e : ℤ}
     (ha : a ∈ G.piece e) (y : M) :
@@ -1253,8 +1290,8 @@ section KoszulTwistMul
 
 variable {R : Type u} {A : Type v} [Ring R]
 
-/-- **The Koszul twist of a graded algebra is multiplicative**: degrees add under multiplication,
-so the signs `(-1) ^ (q |a|)` multiply. -/
+/-- *The Koszul twist of a graded algebra is multiplicative*: degrees add under multiplication,
+so the signs $`(-1)^{q |a|}` multiply. -/
 theorem koszulTwist_ofDecomposition_mul [NonUnitalNonAssocSemiring A] [Module R A]
     {𝒜 : ℤ → Submodule R A} [SetLike.GradedMul 𝒜]
     [DirectSum.Decomposition 𝒜] (q : ℤ) (a b : A) :
@@ -1289,8 +1326,8 @@ section QuadraticTwist
 
 variable {R : Type u} {M : Type v} [Ring R] [AddCommMonoid M] [Module R M]
 
-/-- The quadratic sign exponent attached to degree `p`, namely the generalized binomial
-coefficient `p choose 2`. -/
+/-- The quadratic sign exponent attached to degree {lean}`p`, namely the generalized binomial
+coefficient $`\binom{p}{2}`. -/
 def quadraticExponent (p : ℤ) : ℤ := Ring.choose p 2
 
 /-- The quadratic exponent vanishes in degree zero. -/
@@ -1344,7 +1381,7 @@ theorem negOnePow_quadraticExponent_neg_add (s t : ℤ) :
     mul_comm t s]
   rw [← mul_assoc, ← mul_assoc, Int.units_mul_self, one_mul]
 
-/-- The quadratic twist multiplies the degree-`p` component by `(-1) ^ (p choose 2)`.
+/-- The quadratic twist multiplies the degree-$`p` component by $`(-1)^{\binom{p}{2}}`.
 
 Transporting the ordinary opposite multiplication through this involution produces the
 Koszul-signed opposite multiplication. -/
@@ -1356,8 +1393,8 @@ noncomputable def quadraticTwist (G : InternalGrading R M ℤ) : M →ₗ[R] M :
           (Set.intCast_mem_center R _)) ∘ₗ
     (DirectSum.decomposeLinearEquiv (ℳ := G.piece)).toLinearMap
 
-/-- On a homogeneous element of degree `p`, the quadratic twist is multiplication by
-`(-1) ^ (p choose 2)`. -/
+/-- On a homogeneous element of degree {lean}`p`, the quadratic twist is multiplication by
+$`(-1)^{\binom{p}{2}}`. -/
 theorem quadraticTwist_apply_of_mem (G : InternalGrading R M ℤ) {x : M} {p : ℤ}
     (hx : x ∈ G.piece p) :
     G.quadraticTwist x = (((quadraticExponent p).negOnePow : ℤ) : R) • x := by

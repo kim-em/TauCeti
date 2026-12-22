@@ -11,6 +11,9 @@ public import Mathlib.RingTheory.Smooth.StandardSmooth
 public import TauCeti.Algebra.MonoidAlgebra.Etale
 public import TauCeti.Algebra.MonoidAlgebra.MixedPolynomial
 public import TauCeti.RingTheory.Smooth.GeometricallyReduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of monoid algebras
@@ -28,31 +31,37 @@ group schemes.
 
 ## Mixed polynomial and Laurent monoid algebras
 
-For types `α` and `β`, the monoid algebra `R[(α →₀ ℕ) × (β →₀ ℤ)]` is the mixed polynomial and
-Laurent-polynomial algebra `R[x_a, y_b^{±1}]`. Inverting the product `∏ b, y_b` in the polynomial
-algebra `R[x_a, y_b]` identifies `R[(α →₀ ℕ) × (β →₀ ℤ)]` as the localization away from that
-monomial when `β` is finite. Consequently:
+For types $`\alpha` and $`\beta`, the monoid algebra
+$`R[(\alpha \to_0 \mathbb{N}) \times (\beta \to_0 \mathbb{Z})]` is the mixed polynomial and
+Laurent-polynomial algebra $`R[x_a, y_b^{\pm1}]`. Inverting the product $`\prod_b y_b` in the
+polynomial algebra $`R[x_a, y_b]` identifies
+$`R[(\alpha \to_0 \mathbb{N}) \times (\beta \to_0 \mathbb{Z})]` as the localization away from that
+monomial when $`\beta` is finite. Consequently:
 
-* the coordinate map `MvPolynomial (α ⊕ β) R →+* R[(α →₀ ℕ) × (β →₀ ℤ)]` is étale whenever `β` is
+* the coordinate map (a ring homomorphism from
+  $`\operatorname{MvPolynomial}(\alpha \oplus \beta, R)` to
+  $`R[(\alpha \to_0 \mathbb{N}) \times (\beta \to_0 \mathbb{Z})]`) is étale whenever $`\beta` is
   finite;
-* `R[(α →₀ ℕ) × (β →₀ ℤ)]` is standard smooth of relative dimension `Nat.card α + Nat.card β`
-  over `R` whenever `α` and `β` are finite.
+* $`R[(\alpha \to_0 \mathbb{N}) \times (\beta \to_0 \mathbb{Z})]` is standard smooth of relative
+  dimension {forward_lean}`Nat.card α + Nat.card β` over $`R` whenever $`\alpha` and $`\beta` are
+  finite.
 
 These are the algebraic coordinates of the affine chart of a regular toric cone.
 
 ## Main declarations
 
-* `TauCeti.MonoidAlgebra.smooth_iff_isUnit_card`: a finite commutative group algebra over a
+* {forward}`TauCeti.MonoidAlgebra.smooth_iff_isUnit_card`: a finite commutative group algebra over a
   field is smooth if and only if the group order is invertible.
-* `TauCeti.AddMonoidAlgebra.etale_mvPolynomialToProdInt`: the coordinate map is étale when `β` is
+* {forward}`TauCeti.AddMonoidAlgebra.etale_mvPolynomialToProdInt`: the coordinate map is étale when
+  $`\beta` is finite.
+* {forward}`TauCeti.AddMonoidAlgebra.isStandardSmoothOfRelativeDimension_prod_nat_int`:
+  $`R[(\alpha \to_0 \mathbb{N}) \times (\beta \to_0 \mathbb{Z})]` is standard smooth of relative
+  dimension {forward_lean}`Nat.card α + Nat.card β` over $`R` when $`\alpha` and $`\beta` are
   finite.
-* `TauCeti.AddMonoidAlgebra.isStandardSmoothOfRelativeDimension_prod_nat_int`:
-  `R[(α →₀ ℕ) × (β →₀ ℤ)]` is standard smooth of relative dimension `Nat.card α + Nat.card β` over
-  `R` when `α` and `β` are finite.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §12.
+* J. S. Milne, _Algebraic Groups_ (2017), §12.
 -/
 
 public section
@@ -86,7 +95,9 @@ section Smooth
 
 variable (α β R : Type*) [CommRing R]
 
-/-- When `β` is finite, `mvPolynomialToProdInt` is an étale ring homomorphism. -/
+/-- When {lean}`β` is finite,
+{name (full := TauCeti.AddMonoidAlgebra.mvPolynomialToProdInt)}`mvPolynomialToProdInt` is an étale
+ring homomorphism. -/
 theorem AddMonoidAlgebra.etale_mvPolynomialToProdInt [Finite β] :
     (AddMonoidAlgebra.mvPolynomialToProdInt α β R).toRingHom.Etale := by
   have := Fintype.ofFinite β
@@ -100,8 +111,8 @@ theorem AddMonoidAlgebra.etale_mvPolynomialToProdInt [Finite β] :
   rw [AddMonoidAlgebra.mvPolynomialToProdInt_eq_comp]
   exact RingHom.Etale.stableUnderComposition _ _ he hloc
 
-/-- When `α` and `β` are finite, `R[(α →₀ ℕ) × (β →₀ ℤ)]` is standard smooth of relative dimension
-`Nat.card α + Nat.card β` over `R`. -/
+/-- When {lean}`α` and {lean}`β` are finite, {lean}`R[(α →₀ ℕ) × (β →₀ ℤ)]` is standard smooth of
+relative dimension {lean}`Nat.card α + Nat.card β` over {lean}`R`. -/
 theorem AddMonoidAlgebra.isStandardSmoothOfRelativeDimension_prod_nat_int [Finite α] [Finite β] :
     Algebra.IsStandardSmoothOfRelativeDimension (Nat.card α + Nat.card β) R
       (_root_.AddMonoidAlgebra R ((α →₀ ℕ) × (β →₀ ℤ))) := by

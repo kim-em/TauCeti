@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Module.Submodule.Lattice
 
+set_option doc.verso true
+
 /-!
 # Membership in the integer submodule of an additive subgroup
 

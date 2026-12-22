@@ -13,40 +13,46 @@ public import TauCeti.Algebra.MonoidAlgebra.Center
 import Mathlib.Algebra.BigOperators.Pi
 import Mathlib.Data.Fintype.BigOperators
 import TauCeti.RepresentationTheory.AsAlgebraHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # External tensor products in monoid algebras of finite products
 
-For a finite family of monoids `G : ι → Type*` and a commutative semiring `R`,
-`MonoidAlgebra.piTensor` sends `x : (i : ι) → MonoidAlgebra R (G i)` to the element of
-`MonoidAlgebra R ((i : ι) → G i)` with coefficient `∏ i, (x i).coeff (g i)` at `g`, without
-requiring the monoids `G i` to be finite.
+For a finite family of monoids $`G : \iota \to \mathrm{Type}^*` and a commutative semiring $`R`,
+{forward}`MonoidAlgebra.piTensor` sends $`x : (i : \iota) \to \operatorname{MonoidAlgebra}(R, G(i))`
+to the element of $`\operatorname{MonoidAlgebra}(R, (i : \iota) \to G(i))` with coefficient
+$`\prod_{i} \operatorname{coeff}(x(i))(g(i))` at $`g`, without requiring the monoids $`G(i)` to be
+finite.
 
 ## Main declarations
-* `MonoidAlgebra.piTensor`, `MonoidAlgebra.coeff_piTensor`, `MonoidAlgebra.piTensor_single`,
-  `MonoidAlgebra.piTensor_mul_eq_zero`, `MonoidAlgebra.coeff_piTensor_mulSingle`,
-  `MonoidAlgebra.piTensor_mulSingle`, `MonoidAlgebra.augmentation_piTensor`,
-  `MonoidAlgebra.piTensor_mem_center`,
-  `MonoidAlgebra.mapRingHom_piTensor`, `MonoidAlgebra.centerMapRingHom_piTensor`,
-  `MonoidAlgebra.orthogonalIdempotents_piTensor`.
-* `Representation.asAlgebraHom_piTensor_mulSingle`,
-  `Representation.asAlgebraHom_piTensor_apply_eq_zero`.
+* {forward}`MonoidAlgebra.piTensor`, {forward}`MonoidAlgebra.coeff_piTensor`,
+  {forward}`MonoidAlgebra.piTensor_single`, {forward}`MonoidAlgebra.piTensor_mul_eq_zero`,
+  {forward}`MonoidAlgebra.coeff_piTensor_mulSingle`, {forward}`MonoidAlgebra.piTensor_mulSingle`,
+  {forward}`MonoidAlgebra.augmentation_piTensor`, {forward}`MonoidAlgebra.piTensor_mem_center`,
+  {forward}`MonoidAlgebra.mapRingHom_piTensor`, {forward}`MonoidAlgebra.centerMapRingHom_piTensor`,
+  {forward}`MonoidAlgebra.orthogonalIdempotents_piTensor`.
+* {forward}`Representation.asAlgebraHom_piTensor_mulSingle`,
+  {forward}`Representation.asAlgebraHom_piTensor_apply_eq_zero`.
 
 ## References
-* Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-  `647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-  `src/Lib/General/Groups/CharacterTheory.lean` (`New.piTensorElem`,
-  `New.IsCentralProj.piTensorElem`, `New.asAlgebraHom_piTensorElem_mulSingle`,
-  `New.piTensorElem_apply_eq_zero`) and `src/Lib/LocalGL/Green/LabelCharacters.lean`
-  (`New.tupleIdem`, `New.tupleIdem_orthogonal`).
+* Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+  647eeedb4f0aad9f7b0068b7d46818b5e505f4fe, Apache 2.0, Copyright 2026 Anthropic, PBC),
+  [src/Lib/General/Groups/CharacterTheory.lean](https://github.com/lsernau/grh-lean/blob/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe/src/Lib/General/Groups/CharacterTheory.lean)
+  (the source's definition New.piTensorElem, the source's lemma New.IsCentralProj.piTensorElem, the
+  source's lemma New.asAlgebraHom\_piTensorElem\_mulSingle, the source's lemma
+  New.piTensorElem\_apply\_eq\_zero) and
+  [src/Lib/LocalGL/Green/LabelCharacters.lean](https://github.com/lsernau/grh-lean/blob/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe/src/Lib/LocalGL/Green/LabelCharacters.lean)
+  (the source's definition New.tupleIdem, the source's lemma New.tupleIdem\_orthogonal).
 -/
 public section
 open scoped BigOperators
 namespace MonoidAlgebra
 variable {ι R : Type*} [Finite ι] [CommSemiring R] {G : ι → Type*} [∀ i, Monoid (G i)]
 
-/-- The external tensor product sending `x : (i : ι) → R[G i]` to the element of `R[∀ i, G i]`
-whose coefficient at `g` is `∏ i, (x i).coeff (g i)`. -/
+/-- The external tensor product sending $`x : (i : \iota) \to R[G i]` to the element of
+{lean}`R[∀ i, G i]` whose coefficient at $`g` is $`\prod_{i} \operatorname{coeff}(x(i))(g(i))`. -/
 noncomputable def piTensor :
     ((i : ι) → MonoidAlgebra R (G i)) →* MonoidAlgebra R ((i : ι) → G i) where
   toFun x :=
@@ -71,7 +77,7 @@ noncomputable def piTensor :
     · obtain ⟨i, hi⟩ := Function.ne_iff.mp h
       simp only [h, ↓reduceIte]; exact Finset.prod_eq_zero (Finset.mem_univ i) (ite_eq_right hi)
 
-/-- The coefficient of `piTensor x` at `g` is `∏ i, (x i).coeff (g i)`. -/
+/-- The coefficient of {lean}`piTensor x` at {lean}`g` is {lean}`∏ i, (x i).coeff (g i)`. -/
 @[simp]
 theorem coeff_piTensor [Fintype ι] (x : (i : ι) → MonoidAlgebra R (G i)) (g : (i : ι) → G i) :
     (piTensor x).coeff g = ∏ i, (x i).coeff (g i) := by
@@ -96,8 +102,8 @@ theorem piTensor_mul_eq_zero {x y : (i : ι) → MonoidAlgebra R (G i)} (i : ι)
   rw [← map_mul, coeff_piTensor, coeff_zero]
   exact Finset.prod_eq_zero (Finset.mem_univ i) (by simp [h])
 
-/-- The coefficient of `piTensor (Pi.mulSingle i a)` at `g` is `a.coeff (g i)` if `g j = 1`
-for all `j ≠ i`, and `0` otherwise. -/
+/-- The coefficient of {lean}`piTensor (Pi.mulSingle i a)` at {lean}`g` is {lean}`a.coeff (g i)` if
+$`g(j) = 1` for all $`j \ne i`, and $`0` otherwise. -/
 theorem coeff_piTensor_mulSingle [DecidableEq ι] (i : ι) (a : MonoidAlgebra R (G i))
     (g : (j : ι) → G j) [Decidable (∀ j, j ≠ i → g j = 1)] :
     (piTensor (Pi.mulSingle i a)).coeff g = if ∀ j, j ≠ i → g j = 1 then a.coeff (g i) else 0 := by
@@ -113,7 +119,8 @@ theorem coeff_piTensor_mulSingle [DecidableEq ι] (i : ι) (a : MonoidAlgebra R 
     rw [Finset.prod_eq_zero (Finset.mem_compl.mpr (Finset.notMem_singleton.mpr hji)), mul_zero]
     simp [Pi.mulSingle_eq_of_ne hji, hgj, one_def]
 
-/-- Inserting `a ∈ R[G i]` into slot `i` of `piTensor` equals `mapDomain (Pi.mulSingle i) a`. -/
+/-- Inserting $`a \in R[G i]` into slot {lean}`i` of {name}`piTensor` equals
+{lean}`mapDomain (Pi.mulSingle i) a`. -/
 theorem piTensor_mulSingle [DecidableEq ι] (i : ι) (a : MonoidAlgebra R (G i)) :
     piTensor (Pi.mulSingle i a) = mapDomain (Pi.mulSingle i) a := by
   classical
@@ -144,7 +151,7 @@ theorem augmentation_piTensor [Fintype ι] (x : (i : ι) → MonoidAlgebra R (G 
   rw [coeff_piTensor]
   exact Finset.prod_eq_zero (Finset.mem_univ i) h0
 
-/-- The external tensor product of central elements is central in `R[∀ i, G i]`. -/
+/-- The external tensor product of central elements is central in {lean}`R[∀ i, G i]`. -/
 theorem piTensor_mem_center {x : (i : ι) → MonoidAlgebra R (G i)}
     (hx : ∀ i, x i ∈ Subalgebra.center R (MonoidAlgebra R (G i))) :
     piTensor x ∈ Subalgebra.center R (MonoidAlgebra R ((i : ι) → G i)) := by
@@ -158,14 +165,14 @@ theorem piTensor_mem_center {x : (i : ι) → MonoidAlgebra R (G i)}
     rw [hsingle, smul_mul_assoc, mul_smul_comm, ← map_mul, ← map_mul]
     congr 2; funext i; exact (Subalgebra.mem_center_iff.mp (hx i)) (single (g i) 1)
 
-/-- Coefficient base change (`mapRingHom`) commutes with `piTensor`. -/
+/-- Coefficient base change ({name}`mapRingHom`) commutes with {name}`piTensor`. -/
 theorem mapRingHom_piTensor {S : Type*} [CommSemiring S] (f : R →+* S)
     (x : (i : ι) → MonoidAlgebra R (G i)) :
     mapRingHom ((i : ι) → G i) f (piTensor x) =
       piTensor fun i ↦ mapRingHom (G i) f (x i) := by
   have := Fintype.ofFinite ι; ext g; simp [map_prod]
 
-/-- Coefficient base change on centers (`centerMapRingHom`) commutes with `piTensor`. -/
+/-- Coefficient base change on centers ({name}`centerMapRingHom`) commutes with {name}`piTensor`. -/
 theorem centerMapRingHom_piTensor {S : Type*} [CommSemiring S] (f : R →+* S)
     (x : (i : ι) → Subalgebra.center R (MonoidAlgebra R (G i))) :
     (centerMapRingHom ((i : ι) → G i) f ⟨piTensor fun i ↦ (x i : MonoidAlgebra R (G i)),
@@ -189,7 +196,8 @@ namespace Representation
 variable {ι R : Type*} [Finite ι] [DecidableEq ι] [CommSemiring R]
   {G : ι → Type*} [∀ i, Monoid (G i)] {V : Type*} [AddCommMonoid V] [Module R V]
 
-/-- `piTensor (Pi.mulSingle i a)` acts in `ρ` as `a` acts in `ρ` restricted to `G i`. -/
+/-- {lean}`MonoidAlgebra.piTensor (Pi.mulSingle i a)` acts in {lean}`ρ` as {lean}`a` acts in
+{lean}`ρ` restricted to {lean}`G i`. -/
 theorem asAlgebraHom_piTensor_mulSingle (ρ : Representation R ((i : ι) → G i) V) (i : ι)
     (a : MonoidAlgebra R (G i)) :
     ρ.asAlgebraHom (MonoidAlgebra.piTensor (Pi.mulSingle i a)) =
@@ -197,7 +205,8 @@ theorem asAlgebraHom_piTensor_mulSingle (ρ : Representation R ((i : ι) → G i
   rw [MonoidAlgebra.piTensor_mulSingle]
   exact Representation.asAlgebraHom_mapDomain ρ (MonoidHom.mulSingle G i) a
 
-/-- If `x i` annihilates `v` in `ρ` restricted to `G i`, then `piTensor x` annihilates `v`. -/
+/-- If {lean}`x i` annihilates {lean}`v` in {lean}`ρ` restricted to {lean}`G i`, then
+{lean}`MonoidAlgebra.piTensor x` annihilates {lean}`v`. -/
 theorem asAlgebraHom_piTensor_apply_eq_zero (ρ : Representation R ((i : ι) → G i) V)
     {x : (i : ι) → MonoidAlgebra R (G i)} {v : V} (i : ι)
     (hv : Representation.asAlgebraHom (ρ.comp (MonoidHom.mulSingle G i)) (x i) v = 0) :

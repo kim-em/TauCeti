@@ -7,23 +7,30 @@ module
 
 public import Mathlib.Algebra.MvPolynomial.Eval
 public import TauCeti.Algebra.MonoidAlgebra.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mixed polynomial and Laurent monoid algebras
 
-For types `α` and `β`, the monoid algebra `R[(α →₀ ℕ) × (β →₀ ℤ)]` is the mixed polynomial and
-Laurent-polynomial algebra `R[x_a, y_b^{±1}]`. Inverting the product `∏ b, y_b` in the polynomial
-algebra `R[x_a, y_b]` identifies `R[(α →₀ ℕ) × (β →₀ ℤ)]` as the localization away from that
-monomial when `β` is finite.
+For types $`\alpha` and $`\beta`, the monoid algebra
+$`R[(\alpha \to_0 \mathbb{N}) \times (\beta \to_0 \mathbb{Z})]` is the mixed polynomial and
+Laurent-polynomial algebra $`R[x_a, y_b^{\pm1}]`. Inverting the product $`\prod_b y_b` in the
+polynomial algebra $`R[x_a, y_b]` identifies
+$`R[(\alpha \to_0 \mathbb{N}) \times (\beta \to_0 \mathbb{Z})]` as the localization away from that
+monomial when $`\beta` is finite.
 
 ## Main declarations
 
-* `TauCeti.AddMonoidAlgebra.prodNatToInt`: the inclusion
-  `(α →₀ ℕ) × (β →₀ ℕ) →+ (α →₀ ℕ) × (β →₀ ℤ)`.
-* `TauCeti.AddMonoidAlgebra.mvPolynomialToProdInt`: the `R`-algebra map from
-  `MvPolynomial (α ⊕ β) R` to `R[(α →₀ ℕ) × (β →₀ ℤ)]`.
-* `TauCeti.AddMonoidAlgebra.isLocalization_away_mapDomainRingHom_prodNatToInt`:
-  `R[(α →₀ ℕ) × (β →₀ ℤ)]` is the localization of `R[(α →₀ ℕ) × (β →₀ ℕ)]` away from `∏ b, y_b`.
+* {forward}`TauCeti.AddMonoidAlgebra.prodNatToInt`: the inclusion
+  {forward_lean}`(α →₀ ℕ) × (β →₀ ℕ) →+ (α →₀ ℕ) × (β →₀ ℤ)`.
+* {forward}`TauCeti.AddMonoidAlgebra.mvPolynomialToProdInt`: the $`R`-algebra map from
+  $`\operatorname{MvPolynomial}(\alpha \oplus \beta, R)` to
+  $`R[(\alpha \to_0 \mathbb{N}) \times (\beta \to_0 \mathbb{Z})]`.
+* {forward}`TauCeti.AddMonoidAlgebra.isLocalization_away_mapDomainRingHom_prodNatToInt`:
+  $`R[(\alpha \to_0 \mathbb{N}) \times (\beta \to_0 \mathbb{Z})]` is the localization of
+  $`R[(\alpha \to_0 \mathbb{N}) \times (\beta \to_0 \mathbb{N})]` away from $`\prod_b y_b`.
 -/
 
 public section
@@ -36,7 +43,7 @@ open scoped BigOperators
 
 variable (α β : Type*)
 
-/-- The canonical additive monoid embedding `(α →₀ ℕ) × (β →₀ ℕ) →+ (α →₀ ℕ) × (β →₀ ℤ)`. -/
+/-- The canonical additive monoid embedding {lean}`(α →₀ ℕ) × (β →₀ ℕ) →+ (α →₀ ℕ) × (β →₀ ℤ)`. -/
 noncomputable def AddMonoidAlgebra.prodNatToInt : (α →₀ ℕ) × (β →₀ ℕ) →+ (α →₀ ℕ) × (β →₀ ℤ) :=
   AddMonoidHom.prodMap (AddMonoidHom.id _)
     (Finsupp.mapRange.addMonoidHom (Nat.castAddMonoidHom ℤ))
@@ -46,15 +53,16 @@ theorem AddMonoidAlgebra.prodNatToInt_apply (p : (α →₀ ℕ) × (β →₀ �
     AddMonoidAlgebra.prodNatToInt α β p = (p.1, p.2.mapRange Nat.cast rfl) :=
   (rfl)
 
-/-- The canonical embedding `(α →₀ ℕ) × (β →₀ ℕ) →+ (α →₀ ℕ) × (β →₀ ℤ)` is injective. -/
+/-- The canonical embedding {lean}`(α →₀ ℕ) × (β →₀ ℕ) →+ (α →₀ ℕ) × (β →₀ ℤ)` is injective. -/
 theorem AddMonoidAlgebra.prodNatToInt_injective :
     Function.Injective (AddMonoidAlgebra.prodNatToInt α β) :=
   Function.injective_id.prodMap (Finsupp.mapRange_injective _ Nat.cast_zero Nat.cast_injective)
 
 variable (R : Type*) [CommSemiring R]
 
-/-- The `R`-algebra map `MvPolynomial (α ⊕ β) R →ₐ[R] R[(α →₀ ℕ) × (β →₀ ℤ)]` sending
-`Sum.inl a` to the polynomial variable `x_a` and `Sum.inr b` to the Laurent variable `y_b`. -/
+/-- The {lean}`R`-algebra map {lean}`MvPolynomial (α ⊕ β) R →ₐ[R] R[(α →₀ ℕ) × (β →₀ ℤ)]` sending
+{forward_lean}`Sum.inl a` to the polynomial variable $`x_a` and {forward_lean}`Sum.inr b` to the
+Laurent variable $`y_b`. -/
 noncomputable def AddMonoidAlgebra.mvPolynomialToProdInt :
     MvPolynomial (α ⊕ β) R →ₐ[R] _root_.AddMonoidAlgebra R ((α →₀ ℕ) × (β →₀ ℤ)) :=
   MvPolynomial.aeval (Sum.elim (fun a ↦ single (Finsupp.single a 1, 0) 1)
@@ -72,8 +80,9 @@ theorem AddMonoidAlgebra.mvPolynomialToProdInt_X_inr (b : β) :
       single (0, Finsupp.single b 1) 1 := by
   simp [AddMonoidAlgebra.mvPolynomialToProdInt]
 
-/-- `mvPolynomialToProdInt` factors through `Finsupp.sumFinsuppAddEquivProdFinsupp` and
-`mapDomainAlgHom` along `prodNatToInt`. -/
+/-- {name (full := TauCeti.AddMonoidAlgebra.mvPolynomialToProdInt)}`mvPolynomialToProdInt` factors
+through {name}`Finsupp.sumFinsuppAddEquivProdFinsupp` and {name}`mapDomainAlgHom` along
+{name (full := TauCeti.AddMonoidAlgebra.prodNatToInt)}`prodNatToInt`. -/
 theorem AddMonoidAlgebra.mvPolynomialToProdInt_eq_comp :
     AddMonoidAlgebra.mvPolynomialToProdInt α β R =
       (mapDomainAlgHom R R (AddMonoidAlgebra.prodNatToInt α β)).comp
@@ -95,8 +104,9 @@ theorem AddMonoidAlgebra.mvPolynomialToProdInt_eq_comp :
     congr 1
     ext z <;> simp [AddMonoidAlgebra.prodNatToInt_apply]
 
-/-- When `β` is finite, `R[(α →₀ ℕ) × (β →₀ ℤ)]` is the localization of `R[(α →₀ ℕ) × (β →₀ ℕ)]`
-away from the monomial `(0, ∑ b, single b 1)`. -/
+/-- When {lean}`β` is finite, {lean}`R[(α →₀ ℕ) × (β →₀ ℤ)]` is the localization of
+{lean}`R[(α →₀ ℕ) × (β →₀ ℕ)]` away from the monomial
+{lean}`((0, ∑ b, Finsupp.single b 1) : (α →₀ ℕ) × (β →₀ ℕ))`. -/
 theorem AddMonoidAlgebra.isLocalization_away_mapDomainRingHom_prodNatToInt [Fintype β] :
     letI := (mapDomainRingHom R (AddMonoidAlgebra.prodNatToInt α β)).toAlgebra
     IsLocalization.Away (single (0, ∑ b : β, Finsupp.single b 1) (1 : R) :

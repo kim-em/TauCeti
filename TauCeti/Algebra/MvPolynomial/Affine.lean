@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.TensorProduct.Free
 public import TauCeti.Algebra.MvPolynomial.Lift
 
+set_option doc.verso true
+
 /-!
 # Affine coordinates after scalar extension
 
@@ -28,7 +30,7 @@ variable {R A ι : Type*} [CommSemiring R] [AddCommMonoid A] [Module R A]
     (b : Module.Basis ι R A)
 variable (S : Type*) [CommSemiring S] [Algebra R S]
 
-/-- Affine space in the basis `b`, written with the scalar extension on the left. -/
+/-- Affine space in the basis {lean}`b`, written with the scalar extension on the left. -/
 def affinePointsEquiv [Finite ι] : (MvPolynomial ι R →ₐ[R] S) ≃ S ⊗[R] A :=
   (aevalEquiv ι R S).symm.trans (Algebra.TensorProduct.basis S b).equivFun.symm.toEquiv
 

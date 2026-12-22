@@ -7,19 +7,22 @@ module
 
 public import Mathlib.Algebra.Exact.Basic
 public import TauCeti.Algebra.Module.Injective.Envelope.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimal injective copresentations
 
-A **minimal injective copresentation** of a module `M` is an exact sequence
+A *minimal injective copresentation* of a module $`M` is an exact sequence
 
-`0 → M → Q₀ → Q₁`
+$`0 \to M \to Q_0 \to Q_1`
 
-in which `Q₀` and `Q₁` are injective and both successive extensions are minimal. The first
-structure map is an injective envelope of `M`. Exactness makes the second map descend to an
-embedding
-`Q₀ / range(i₀) → Q₁`, and minimality says that this induced embedding is an injective envelope as
-well. Equivalently, the ranges of both displayed maps are essential submodules of their targets.
+in which $`Q_0` and $`Q_1` are injective and both successive extensions are minimal. The first
+structure map is an injective envelope of $`M`. Exactness makes the second map descend to an
+embedding $`Q_0 / \operatorname{range}(i_0) \to Q_1`, and minimality says that this induced
+embedding is an injective envelope as well. Equivalently, the ranges of both displayed maps are
+essential submodules of their targets.
 
 This file records both directions of that equivalence and proves uniqueness: two minimal injective
 copresentations of the same module are related by linear equivalences of both injective terms,
@@ -30,20 +33,20 @@ presentation theory used to define the Auslander--Reiten translate and its inver
 
 ## Main definitions and results
 
-* `TauCeti.IsMinimalInjectiveCopresentation`: exactness, an injective envelope in degree zero,
-  an injective module in degree one, and essential image in degree one.
-* `TauCeti.IsMinimalInjectiveCopresentation.cokernelMap`: the induced map
-  `Q₀ / range(i₀) → Q₁`.
-* `TauCeti.IsMinimalInjectiveCopresentation.isInjectiveEnvelope_cokernelMap`: the induced map is
-  the second injective envelope.
-* `TauCeti.IsInjectiveEnvelope.isMinimalInjectiveCopresentation`: the converse constructor from
-  two successive injective envelopes.
-* `TauCeti.IsMinimalInjectiveCopresentation.exists_linearEquiv`: uniqueness as an isomorphism of
-  the two copresentation diagrams.
+* {forward}`TauCeti.IsMinimalInjectiveCopresentation`: exactness, an injective envelope in degree
+  zero, an injective module in degree one, and essential image in degree one.
+* {forward}`TauCeti.IsMinimalInjectiveCopresentation.cokernelMap`: the induced map
+  $`Q_0 / \operatorname{range}(i_0) \to Q_1`.
+* {forward}`TauCeti.IsMinimalInjectiveCopresentation.isInjectiveEnvelope_cokernelMap`: the induced
+  map is the second injective envelope.
+* {forward}`TauCeti.IsInjectiveEnvelope.isMinimalInjectiveCopresentation`: the converse constructor
+  from two successive injective envelopes.
+* {forward}`TauCeti.IsMinimalInjectiveCopresentation.exists_linearEquiv`: uniqueness as an
+  isomorphism of the two copresentation diagrams.
 
 ## References
 
-See M. Auslander, I. Reiten, S. Smalø, *Representation Theory of Artin Algebras*, CUP (1995),
+See M. Auslander, I. Reiten, S. Smalø, _Representation Theory of Artin Algebras_, CUP (1995),
 Chapter IV, and I. Assem, D. Simson, A. Skowroński, *Elements of the Representation Theory of
 Associative Algebras, Vol. 1*, CUP (2006), Section IV.2.
 -/
@@ -58,30 +61,33 @@ variable {R : Type u} {M : Type v} {Q₀ : Type w₀} {Q₁ : Type w₁}
   [Ring R] [AddCommGroup M] [Module R M]
   [AddCommGroup Q₀] [Module R Q₀] [AddCommGroup Q₁] [Module R Q₁]
 
-/-- A **minimal injective copresentation** `0 → M → Q₀ → Q₁` consists of an injective envelope
-`i₀ : M →ₗ[R] Q₀`, an exact pair `i₀, i₁`, and an injective `Q₁` in which the range of `i₁` is
-essential. Exactness identifies `Q₀ / range(i₀)` with the source of the second embedding, so the
-last two fields say precisely that this induced embedding is another injective envelope. -/
+/-- A *minimal injective copresentation* $`0 \to M \to Q_0 \to Q_1` consists of an injective
+envelope {lean}`i₀ : M →ₗ[R] Q₀`, an exact pair $`i_0, i_1`, and an injective {lean}`Q₁` in which
+the range of {lean}`i₁` is essential. Exactness identifies {lean}`Q₀ ⧸ LinearMap.range i₀` with the
+source of the second embedding, so the last two fields say precisely that this induced embedding is
+another injective envelope. -/
 structure IsMinimalInjectiveCopresentation (i₀ : M →ₗ[R] Q₀) (i₁ : Q₀ →ₗ[R] Q₁) : Prop where
-  /-- The first map exhibits `Q₀` as the injective envelope of `M`. -/
+  /-- The first map exhibits {lean}`Q₀` as the injective envelope of {lean}`M`. -/
   isInjectiveEnvelope : IsInjectiveEnvelope i₀
-  /-- The image of `i₀` is the kernel of `i₁`. -/
+  /-- The image of {lean}`i₀` is the kernel of {lean}`i₁`. -/
   exact : Function.Exact i₀ i₁
   /-- The second ambient module is injective. -/
   moduleInjective : Module.Injective R Q₁
-  /-- The image of `i₁`, equivalently of the induced cokernel embedding, is essential in `Q₁`. -/
+  /-- The image of {lean}`i₁`, equivalently of the induced cokernel embedding, is essential in
+  {lean}`Q₁`. -/
   isEssential_range : IsEssential (LinearMap.range i₁)
 
 namespace IsMinimalInjectiveCopresentation
 
 variable {i₀ : M →ₗ[R] Q₀} {i₁ : Q₀ →ₗ[R] Q₁}
 
-/-- The map `Q₀ / range(i₀) → Q₁` induced by the second map of an injective copresentation. -/
+/-- The map $`Q_0 / \operatorname{range}(i_0) \to Q_1` induced by the second map of an injective
+copresentation. -/
 def cokernelMap (h : IsMinimalInjectiveCopresentation i₀ i₁) :
     Q₀ ⧸ LinearMap.range i₀ →ₗ[R] Q₁ :=
   (LinearMap.range i₀).liftQ i₁ (LinearMap.exact_iff.mp h.exact).ge
 
-/-- The induced cokernel map agrees with `i₁` on representatives. -/
+/-- The induced cokernel map agrees with {lean}`i₁` on representatives. -/
 @[simp]
 theorem cokernelMap_mk (h : IsMinimalInjectiveCopresentation i₀ i₁) (x : Q₀) :
     h.cokernelMap (Submodule.Quotient.mk x) = i₁ x :=
@@ -93,15 +99,15 @@ theorem range_cokernelMap (h : IsMinimalInjectiveCopresentation i₀ i₁) :
     LinearMap.range h.cokernelMap = LinearMap.range i₁ :=
   Submodule.range_liftQ _ _ _
 
-/-- The induced map `Q₀ / range(i₀) → Q₁` is the second injective envelope in a minimal
-injective copresentation. -/
+/-- The induced map $`Q_0 / \operatorname{range}(i_0) \to Q_1` is the second injective envelope in a
+minimal injective copresentation. -/
 theorem isInjectiveEnvelope_cokernelMap (h : IsMinimalInjectiveCopresentation i₀ i₁) :
     IsInjectiveEnvelope h.cokernelMap where
   moduleInjective := h.moduleInjective
   injective := LinearMap.injective_range_liftQ_of_exact h.exact
   isEssential_range := h.range_cokernelMap.symm ▸ h.isEssential_range
 
-/-- Construct a minimal injective copresentation from an injective envelope of `M`, an exact
+/-- Construct a minimal injective copresentation from an injective envelope of {lean}`M`, an exact
 continuation, and an injective envelope of the resulting cokernel. -/
 theorem _root_.TauCeti.IsInjectiveEnvelope.isMinimalInjectiveCopresentation
     (h₀ : IsInjectiveEnvelope i₀) (hexact : Function.Exact i₀ i₁)
@@ -146,7 +152,7 @@ variable {Q₀' : Type w₀'} {Q₁' : Type w₁'}
   [AddCommGroup Q₀'] [Module R Q₀'] [AddCommGroup Q₁'] [Module R Q₁']
   {i₀' : M →ₗ[R] Q₀'} {i₁' : Q₀' →ₗ[R] Q₁'}
 
-/-- **Uniqueness of minimal injective copresentations.** Two copresentations of the same module
+/-- *Uniqueness of minimal injective copresentations.* Two copresentations of the same module
 are isomorphic in both injective degrees, by equivalences commuting with both structure maps. -/
 theorem exists_linearEquiv [Small.{w₀} R] [Small.{w₀'} R]
     [Small.{w₁} R] [Small.{w₁'} R]

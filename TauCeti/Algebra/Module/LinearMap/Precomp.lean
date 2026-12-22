@@ -9,20 +9,24 @@ public import Mathlib.Algebra.Module.LinearMap.Basic
 public import Mathlib.Algebra.Algebra.Opposite
 public import Mathlib.Algebra.Module.TransferInstance
 
+set_option doc.verso true
+
 /-!
 # Linear maps with the precomposition scalar action
 
-`TauCeti.Algebra.PrecompLinearMap R B M` is `Hom_R(B,M)` with scalars acting on the domain.
-It uses Mathlib's `DomMulAct` action, restricted along `S → B → Bᵈᵐᵃ`.
-The wrapper keeps this action distinct from the usual action on the codomain, including when
-`M` itself is a `B`-module. Evaluation and conversion to ordinary linear maps are `R`-linear.
+{forward}`TauCeti.Algebra.PrecompLinearMap` applied to $`R`, $`B` and $`M` is
+$`\operatorname{Hom}_R(B,M)` with scalars acting on the domain. It uses Mathlib's {name}`DomMulAct`
+action, restricted along $`S \to B \to B^{dma}`. The wrapper keeps this action distinct from the
+usual action on the codomain, including when $`M` itself is a $`B`-module. Evaluation and conversion
+to ordinary linear maps are $`R`-linear.
 -/
 
 public section
 
 namespace TauCeti.Algebra
 
-/-- `R`-linear maps from `B` to `M`, with scalar multiplication by precomposition. -/
+/-- {lean}`R`-linear maps from {lean}`B` to {lean}`M`, with scalar multiplication by precomposition.
+-/
 structure PrecompLinearMap (R B M : Type*) [CommSemiring R] [CommSemiring B] [Algebra R B]
     [AddCommMonoid M] [Module R M] where
   /-- The underlying linear map. -/

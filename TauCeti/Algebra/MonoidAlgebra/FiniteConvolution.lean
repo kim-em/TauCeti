@@ -7,19 +7,23 @@ module
 
 public import Mathlib.Algebra.MonoidAlgebra.Defs
 public import TauCeti.Algebra.MonoidAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting and normalized convolution on a finite group
 
-Counting convolution sums over the group, and in a semiring it gives the coefficient formula
-for group-algebra multiplication; point masses multiply as in the group algebra
-(`TauCeti.countingConvolution_single_single`). Normalized convolution scales the counting sum by
-the inverse of the cast group order and is zero if that cast vanishes. Both products are
+Counting convolution sums over the group, and in a semiring it gives the coefficient formula for
+group-algebra multiplication; point masses multiply as in the group algebra
+({forward}`TauCeti.countingConvolution_single_single`). Normalized convolution scales the counting
+sum by the inverse of the cast group order and is zero if that cast vanishes. Both products are
 associative under the corresponding coefficient hypotheses.
 
-The elements of the monoid algebra `S[M]` of a finite type `M` are the functions on `M`, by the
-linear equivalence `MonoidAlgebra.coeffFunLinearEquiv`. For a finite group it carries the product
-of the group algebra to the counting convolution (`MonoidAlgebra.coeffFunLinearEquiv_mul`).
+The elements of the monoid algebra $`S[M]` of a finite type $`M` are the functions on $`M`, by the
+linear equivalence {name}`MonoidAlgebra.coeffFunLinearEquiv`. For a finite group it carries the
+product of the group algebra to the counting convolution
+({forward}`MonoidAlgebra.coeffFunLinearEquiv_mul`).
 -/
 
 public section

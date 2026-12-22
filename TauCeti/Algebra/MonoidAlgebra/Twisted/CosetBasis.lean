@@ -8,18 +8,21 @@ module
 public import TauCeti.Algebra.MonoidAlgebra.CosetBasis
 public import TauCeti.Algebra.MonoidAlgebra.Twisted.Center
 
+set_option doc.verso true
+
 /-!
 # Twisted group algebras over ordinary central subgroup algebras
 
 An injective group homomorphism whose image has trivial mixed twist embeds the ordinary
 group algebra of its source into the center of the target twisted group algebra (via
-`TauCeti.TwistedMonoidAlgebra.centralMonoidAlgebra`). The twisted algebra is free over this
+{name}`TauCeti.TwistedMonoidAlgebra.centralMonoidAlgebra`). The twisted algebra is free over this
 ordinary group algebra, with basis the monomials at coset representatives. The subgroup need
 not be a direct summand.
 
-The construction transports the ordinary coset basis `TauCeti.MonoidAlgebra.basisCosets`
-through the coefficient identification `cosetLinearEquiv`. The mixed-twist hypothesis makes
-this identification linear for the subgroup action even at the level of commutative monoids.
+The construction transports the ordinary coset basis {name}`TauCeti.MonoidAlgebra.basisCosets`
+through the coefficient identification {forward}`TauCeti.MonoidAlgebra.cosetLinearEquiv`. The
+mixed-twist hypothesis makes this identification linear for the subgroup action even at the level of
+commutative monoids.
 -/
 
 public section

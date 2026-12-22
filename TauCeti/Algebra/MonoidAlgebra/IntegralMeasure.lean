@@ -10,50 +10,57 @@ public import Mathlib.Analysis.Complex.Basic
 import TauCeti.Algebra.MonoidAlgebra.Star
 import TauCeti.Algebra.Star.Subring
 import TauCeti.Analysis.RCLike.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral measures on complex characters
 
 A function on a set of characters is an integral measure if one finitely supported element of
-`MonoidAlgebra R G` represents the function via `MonoidAlgebra.lift` at every character in the set.
-The integral measures on `S` form a subring of the character functions, so they are closed under
-the ring operations, finite sums and finite products by the `Subring` API. When the coefficient
-subring is closed under complex conjugation and the characters are unitary, conjugating
-coefficients and inverting basis elements represents complex conjugation, provided `G` is a group.
+{name}`MonoidAlgebra` over $`R` and $`G` represents the function via {name}`MonoidAlgebra.lift` at
+every character in the set. The integral measures on $`S` form a subring of the character functions,
+so they are closed under the ring operations, finite sums and finite products by the {name}`Subring`
+API. When the coefficient subring is closed under complex conjugation and the characters are
+unitary, conjugating coefficients and inverting basis elements represents complex conjugation,
+provided $`G` is a group.
 
 ## Main declarations
 
-* `Subring.integralMeasures R S` is the subring of integral measures on `S`, and
-  `Subring.mem_integralMeasures` unfolds its membership.
-* `Subring.single_mem_integralMeasures` represents a single coefficient times character
+* {forward}`Subring.integralMeasures` applied to $`R` and $`S` is the subring of integral measures
+  on $`S`, and {forward}`Subring.mem_integralMeasures` unfolds its membership.
+* {forward}`Subring.single_mem_integralMeasures` represents a single coefficient times character
   evaluation.
-* `Subring.integralMeasures_anti` and `Subring.mem_integralMeasures_of_eqOn` restrict the
-  character set and replace the function by an equal one on that set.
-* `Subring.star_mem_integralMeasures` and `Subring.norm_sq_mem_integralMeasures` give closure
-  under conjugation and squared modulus, when `G` is a group, `R` is closed under complex
-  conjugation and the characters in `S` are unitary.
+* {forward}`Subring.integralMeasures_anti` and {forward}`Subring.mem_integralMeasures_of_eqOn`
+  restrict the character set and replace the function by an equal one on that set.
+* {forward}`Subring.star_mem_integralMeasures` and {forward}`Subring.norm_sq_mem_integralMeasures`
+  give closure under conjugation and squared modulus, when $`G` is a group, $`R` is closed under
+  complex conjugation and the characters in $`S` are unitary.
 
 ## References
 
 The integral-measure argument follows [ShortProof](https://github.com/lsernau/grh-lean) at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, in
-`grh/src/New/OneLift/HeckeValues/AlgebraicPartIntegrality.lean`.
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], in
+[grh/src/New/OneLift/HeckeValues/AlgebraicPartIntegrality.lean][AlgebraicPartIntegrality].
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[AlgebraicPartIntegrality]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/OneLift/HeckeValues/AlgebraicPartIntegrality.lean
 -/
 
 public noncomputable section
 
 namespace Subring
 
-/-- The integral measures on `S`: the character functions that agree throughout `S` with the
-evaluation of one integral monoid-algebra element. This is the preimage, under restriction to
-`S`, of the range of evaluation at the characters in `S`. -/
+/-- The integral measures on {lean}`S`: the character functions that agree throughout {lean}`S` with
+the evaluation of one integral monoid-algebra element. This is the preimage, under restriction to
+{lean}`S`, of the range of evaluation at the characters in {lean}`S`. -/
 def integralMeasures (R : Subring ℂ) {G : Type*} [Monoid G] (S : Set (G →* ℂˣ)) :
     Subring ((G →* ℂˣ) → ℂ) :=
   (RingHom.pi fun ϑ : S ↦
       (MonoidAlgebra.lift R ℂ G ((Units.coeHom ℂ).comp ϑ.val)).toRingHom).range.comap
     (RingHom.pi fun ϑ : S ↦ Pi.evalRingHom (fun _ ↦ ℂ) ϑ.val)
 
-/-- An integral measure is represented by one monoid-algebra element on all of `S`. -/
+/-- An integral measure is represented by one monoid-algebra element on all of {lean}`S`. -/
 @[simp]
 theorem mem_integralMeasures {R : Subring ℂ} {G : Type*} [Monoid G]
     {S : Set (G →* ℂˣ)} {F : (G →* ℂˣ) → ℂ} :
@@ -72,23 +79,24 @@ theorem single_mem_integralMeasures {R : Subring ℂ} {G : Type*} [Monoid G]
     simp only [MonoidAlgebra.lift_single, MonoidHom.comp_apply, Units.coeHom_apply,
       Subring.smul_def, smul_eq_mul]⟩
 
-/-- An integral measure on `S` also represents the function on a smaller character set. -/
+/-- An integral measure on {lean}`S` also represents the function on a smaller character set. -/
 theorem integralMeasures_anti {R : Subring ℂ} {G : Type*} [Monoid G]
     {S T : Set (G →* ℂˣ)} (hTS : T ⊆ S) : R.integralMeasures S ≤ R.integralMeasures T :=
   fun _ hF ↦ by
     obtain ⟨μ, hμ⟩ := mem_integralMeasures.1 hF
     exact mem_integralMeasures.2 ⟨μ, fun ϑ hϑ ↦ hμ ϑ (hTS hϑ)⟩
 
-/-- Replacing a character function by an equal one on `S` preserves integral representability. -/
+/-- Replacing a character function by an equal one on {lean}`S` preserves integral representability.
+-/
 theorem mem_integralMeasures_of_eqOn {R : Subring ℂ} {G : Type*} [Monoid G]
     {S : Set (G →* ℂˣ)} {F F' : (G →* ℂˣ) → ℂ}
     (hF : F ∈ R.integralMeasures S) (h : Set.EqOn F F' S) : F' ∈ R.integralMeasures S := by
   obtain ⟨μ, hμ⟩ := mem_integralMeasures.1 hF
   exact mem_integralMeasures.2 ⟨μ, fun ϑ hϑ ↦ (h hϑ).symm.trans (hμ ϑ hϑ)⟩
 
-/-- Conjugation of an integral measure is an integral measure, when `G` is a group, the
-coefficient subring `R` is closed under complex conjugation and the characters in `S` are
-unitary. -/
+/-- Conjugation of an integral measure is an integral measure, when {lean}`G` is a group, the
+coefficient subring {lean}`R` is closed under complex conjugation and the characters in {lean}`S`
+are unitary. -/
 theorem star_mem_integralMeasures {R : Subring ℂ} {G : Type*} [Group G]
     {S : Set (G →* ℂˣ)} {F : (G →* ℂˣ) → ℂ}
     (hR : ∀ z ∈ R, Star.star z ∈ R) (hS : ∀ ϑ ∈ S, ∀ u, ‖(ϑ u : ℂ)‖ = 1)
@@ -111,9 +119,9 @@ theorem star_mem_integralMeasures {R : Subring ℂ} {G : Type*} [Group G]
   simpa only [← StarAlgHom.coe_toAlgHom, heval] using
     (map_star (MonoidAlgebra.starLift R G ℂ χu) μ).symm
 
-/-- Squared modulus of an integral measure is an integral measure, when `G` is a group, the
-coefficient subring `R` is closed under complex conjugation and the characters in `S` are
-unitary. -/
+/-- Squared modulus of an integral measure is an integral measure, when {lean}`G` is a group, the
+coefficient subring {lean}`R` is closed under complex conjugation and the characters in {lean}`S`
+are unitary. -/
 theorem norm_sq_mem_integralMeasures {R : Subring ℂ} {G : Type*} [Group G]
     {S : Set (G →* ℂˣ)} {F : (G →* ℂˣ) → ℂ}
     (hR : ∀ z ∈ R, Star.star z ∈ R) (hS : ∀ ϑ ∈ S, ∀ u, ‖(ϑ u : ℂ)‖ = 1)

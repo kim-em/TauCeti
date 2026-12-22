@@ -8,29 +8,34 @@ module
 public import Mathlib.Algebra.Module.ZLattice.Basic
 public import Mathlib.Analysis.Complex.Circle
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unitary characters of a full lattice
 
-Let `L` be a full lattice in a finite-dimensional real normed space `E`. Every unitary character
-`ψ : L → S¹` is the restriction of a character of `E` of the form `x ↦ exp (i ℓ(x))`, for a
-real-linear form `ℓ` on `E`
-(`AddChar.exists_continuousLinearMap_forall_apply_eq_circleExp`): choose a `ℤ`-basis of `L`,
-which is also an `ℝ`-basis of `E`, pick an argument of `ψ` on each basis vector, and extend these
-arguments linearly.
+Let $`L` be a full lattice in a finite-dimensional real normed space $`E`. Every unitary character
+$`\psi : L \to S^1` is the restriction of a character of $`E` of the form
+$`x \mapsto \exp (i \mathcal{l}(x))`, for a real-linear form $`\mathcal{l}` on $`E`
+({forward}`AddChar.exists_continuousLinearMap_forall_apply_eq_circleExp`): choose a
+$`\mathbb{Z}`-basis of $`L`, which is also an $`\mathbb{R}`-basis of $`E`, pick an argument of
+$`\psi` on each basis vector, and extend these arguments linearly.
 
-For a lattice `L` in `ℂ`, the character `ψ` is the holonomy of a flat unitary line over the torus
-`ℂ / L`, and `ℓ` is a constant flat connection form `d + i ℓ` on the trivial line with the same
-holonomy. So every flat unitary line over a torus is topologically trivial.
+For a lattice $`L` in $`\mathbb{C}`, the character $`\psi` is the holonomy of a flat unitary line
+over the torus $`\mathbb{C} / L`, and $`\mathcal{l}` is a constant flat connection form
+$`d + i \mathcal{l}` on the trivial line with the same holonomy. So every flat unitary line over a
+torus is topologically trivial.
 -/
 
 public section
 
 open Module
 
-/-- **Unitary characters of a full lattice are exponentials of linear forms.** For a full lattice
-`L` in a finite-dimensional real normed space `E`, every unitary character `ψ` of `L` is
-`γ ↦ exp (i ℓ(γ))` for some real-linear form `ℓ` on `E`. -/
+/-- *Unitary characters of a full lattice are exponentials of linear forms.* For a full lattice
+{lean}`L` in a finite-dimensional real normed space {lean}`E`, every unitary character {lean}`ψ` of
+{lean}`L` is $`\gamma \mapsto \exp (i \mathcal{l}(\gamma))` for some real-linear form $`\mathcal{l}`
+on {lean}`E`. -/
 theorem AddChar.exists_continuousLinearMap_forall_apply_eq_circleExp {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {L : Submodule ℤ E}
     [DiscreteTopology L] [IsZLattice ℝ L] (ψ : AddChar L Circle) :

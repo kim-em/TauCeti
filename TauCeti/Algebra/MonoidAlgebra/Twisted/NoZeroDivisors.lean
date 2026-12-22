@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.MonoidAlgebra.Twisted.Basic
 
+set_option doc.verso true
+
 /-!
 # Zero divisors in twisted monoid algebras
 
@@ -15,14 +17,15 @@ its scalar semiring has none. In particular, the based quantum torus of a free a
 lattice over a domain ring is a domain, including at finite-order parameters.
 This is the algebraic input to constructing its fraction division ring.
 
-The coefficient formula from `Twisted.Basic` uses the existing monomial basis. At a uniquely
-represented product of support elements, the coefficient is the product of the two
-coefficients times the factor-set unit. When the scalar semiring has no zero divisors, this
-coefficient cannot vanish.
+The coefficient formula from {module}`TauCeti.Algebra.MonoidAlgebra.Twisted.Basic` uses the existing
+monomial basis. At a uniquely represented product of support elements, the coefficient is the
+product of the two coefficients times the factor-set unit. When the scalar semiring has no zero
+divisors, this coefficient cannot vanish.
 
-The `NoZeroDivisors` and `IsCancelMulZero` instance arguments adapt the corresponding instances
-in `Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors` to the table of `TwistedMonoidAlgebra.of`.
-No ordering or finite generation of the monoid is required.
+The {name}`NoZeroDivisors` and {name}`IsCancelMulZero` instance arguments adapt the corresponding
+instances in {module -checked}`Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors` to the table of
+{name (full := TauCeti.TwistedMonoidAlgebra.of)}`TwistedMonoidAlgebra.of`. No ordering or finite
+generation of the monoid is required.
 -/
 
 public section
@@ -49,10 +52,10 @@ instance [NoZeroDivisors k] [UniqueProds G] :
     exact (mul_ne_zero (mul_ne_zero (Finsupp.mem_support_iff.mp ha)
       (Finsupp.mem_support_iff.mp hb)) (α a b).ne_zero) hc.symm
 
-/-- An additive self-map `φ` of a twisted monoid algebra over an additively cancellative
-semiring is injective if, whenever `φ g₁ = φ g₂` and `g₁` or `g₂` is nonzero, some monomial in
-the union of their supports has the same coefficient in `g₁` and `g₂`. Removing that monomial
-from both reduces the union of supports, which drives the induction. -/
+/-- An additive self-map {lean}`φ` of a twisted monoid algebra over an additively cancellative
+semiring is injective if, whenever $`\varphi g_1 = \varphi g_2` and $`g_1` or $`g_2` is nonzero,
+some monomial in the union of their supports has the same coefficient in $`g_1` and $`g_2`. Removing
+that monomial from both reduces the union of supports, which drives the induction. -/
 private theorem injective_of_exists_repr_eq [IsCancelAdd k] [DecidableEq G]
     {φ : twistedMonoidAlgebra k G α → twistedMonoidAlgebra k G α}
     (hφ : ∀ x y, φ (x + y) = φ x + φ y)

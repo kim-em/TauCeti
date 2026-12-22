@@ -10,74 +10,86 @@ public import TauCeti.Algebra.Module.ZLattice.Milgram
 public import TauCeti.LinearAlgebra.IntegralLattice.RationalInvariants
 public import TauCeti.NumberTheory.LegendreSymbol.KroneckerSymbol
 public import TauCeti.NumberTheory.Real.Irrational
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The signed discriminant of a lattice and its Kronecker character
 
-Let `L` be a `ℤ`-submodule of a real inner product space `E`, with discriminant group
-`A_L = L^∨ ⧸ (L ∩ L^∨)` (`ZLattice.DiscriminantGroup L`). The *signed discriminant* of `L` is
-```text
-D_L = (-1) ^ (finrank ℝ E / 2) * |A_L|
-```
-(`ZLattice.signedDiscr L`). The definition is unguarded: when `A_L` is infinite, `Nat.card A_L = 0`
-gives `D_L = 0`, and when `L` is an integral full lattice of rank `n = finrank ℝ E`, `|A_L|` is the
-positive integer `det L = covolume L ^ 2`, so `D_L = (-1) ^ ⌊n / 2⌋ det L` is nonzero with sign
-`(-1) ^ ⌊n / 2⌋`.
+Let $`L` be a $`\mathbb{Z}`-submodule of a real inner product space $`E`, with discriminant group
+$`A_L = L^\vee / (L \cap L^\vee)` ({name}`ZLattice.DiscriminantGroup` of $`L`). The _signed
+discriminant_ of $`L` is
+$$`D_L = (-1)^{\lfloor \operatorname{finrank}(\mathbb{R}, E) / 2 \rfloor} \cdot |A_L|`
+({forward}`ZLattice.signedDiscr` of $`L`). The definition is unguarded: when $`A_L` is infinite,
+{name}`Nat.card` $`(A_L) = 0` gives $`D_L = 0`, and when $`L` is an integral full lattice of rank
+$`n = \operatorname{finrank}(\mathbb{R}, E)`, $`|A_L|` is the positive integer
+$`\det L = \operatorname{covolume}(L)^2`, so $`D_L = (-1)^{\lfloor n / 2 \rfloor} \det L` is nonzero
+with sign $`(-1)^{\lfloor n / 2 \rfloor}`.
 
-In even rank `2k`, this is the signed determinant `D_L = (-1)^k det L` of Hecke and Schoeneberg.
-Because `⌊n / 2⌋` and `C(n, 2)` have the same parity in every rank `n` (`Nat.even_choose_two_iff`),
-`(-1) ^ ⌊n / 2⌋` also equals the quadratic-form sign `(-1) ^ (n (n - 1) / 2)` in all dimensions:
-for every integral full lattice `L`, the rational square class of `D_L` is the signed discriminant
-`RegularFormClass.signedDiscr` of the ambient rational quadratic form of `ratModel hL`
-(`ZLattice.IsIntegral.signedDiscr_rationalFormClass_ratModel`).
+In even rank $`2k`, this is the signed determinant $`D_L = (-1)^k \det L` of Hecke and Schoeneberg.
+Because $`\lfloor n / 2\rfloor` and $`C(n, 2)` have the same parity in every rank $`n`
+({name}`Nat.even_choose_two_iff`), $`(-1)^{\lfloor n / 2 \rfloor}` also equals the quadratic-form
+sign $`(-1)^{n (n - 1) / 2}` in all dimensions: for every integral full lattice $`L`, the rational
+square class of $`D_L` is the signed discriminant
+{name (full := TauCeti.RegularFormClass.signedDiscr)}`RegularFormClass.signedDiscr` of the ambient
+rational quadratic form of {name}`ZLattice.ratModel` of $`L`
+({forward}`ZLattice.IsIntegral.signedDiscr_rationalFormClass_ratModel`).
 
-For an even full lattice `L` of even rank `2k`, `D_L` is a nonzero discriminant congruent to `0` or
-`1` modulo `4` (`ZLattice.IsEven.signedDiscr_modEq_zero_or_one`), so it defines the quadratic
-Dirichlet character `TauCeti.kroneckerChar R (signedDiscr L) _ _` of modulus `|D_L| = det L`, whose
-value at `-1` is `(-1)^k` (`ZLattice.IsEven.kroneckerChar_signedDiscr_neg_one`). Every integer
-coprime to `level L` is coprime to `D_L` (`ZLattice.isCoprime_signedDiscr_of_isCoprime_level`).
-In even rank, scaling `L` by `√m` multiplies `D_L` by the square `(m^k)²`, and the product of `D_L`
-with the signed discriminant of its Fricke partner `√(level L) • L^∨` is the square
-`(level L ^ k)²`; consequently both operations preserve the conductor and primitive character of
-`(D_L / ·)`.
+For an even full lattice $`L` of even rank $`2k`, $`D_L` is a nonzero discriminant congruent to $`0`
+or $`1` modulo $`4` ({forward}`ZLattice.IsEven.signedDiscr_modEq_zero_or_one`), so it defines the
+quadratic Dirichlet character {name}`TauCeti.kroneckerChar` of $`D_L` (with values in a
+commutative ring $`R`) of modulus $`|D_L| = \det L`, whose value at $`-1` is $`(-1)^k`
+({forward}`ZLattice.IsEven.kroneckerChar_signedDiscr_neg_one`). Every integer coprime to
+$`\operatorname{level}(L)` is coprime to $`D_L`
+({forward}`ZLattice.isCoprime_signedDiscr_of_isCoprime_level`). In even rank, scaling $`L` by
+$`\sqrt{m}` multiplies $`D_L` by the square $`(m^k)^2`, and the product of $`D_L` with the signed
+discriminant of its Fricke partner $`\sqrt{\operatorname{level}(L)} \cdot L^\vee` is the square
+$`(\operatorname{level}(L)^k)^2`; consequently both operations preserve the conductor and primitive
+character of $`(D_L / \cdot)`.
 
-At the non-integral boundary, for any `c : ℝ` with `c²` irrational — in particular for
-`c = 2 ^ (1 / 4 : ℝ)` — the rank-one lattice `c ℤ ⊆ ℝ` has dual `c⁻¹ ℤ` meeting `c ℤ` only at `0`,
-so its discriminant group and every quotient `L^∨ ⧸ (L^∨ ∩ a L^∨ ∩ L)` are infinite and `D_L = 0`.
+At the non-integral boundary, for any $`c : \mathbb{R}` with $`c^2` irrational — in particular for
+$`c = 2^{1 / 4 : \mathbb{R}}` — the rank-one lattice $`c \mathbb{Z} \subseteq \mathbb{R}` has dual
+$`c^{-1} \mathbb{Z}` meeting $`c \mathbb{Z}` only at $`0`, so its discriminant group and every
+quotient $`L^\vee / (L^\vee \cap a L^\vee \cap L)` are infinite and $`D_L = 0`.
 
 ## Main definitions
 
-* `ZLattice.signedDiscr L`: the signed discriminant `(-1) ^ (finrank ℝ E / 2) * |A_L|`.
+* {forward}`ZLattice.signedDiscr` of $`L`: the signed discriminant
+  $`(-1)^{\operatorname{finrank}(\mathbb{R}, E) / 2} \cdot |A_L|`.
 
 ## Main statements
 
-* `ZLattice.signedDiscr_comap`, `ZLattice.signedDiscr_orthSum_of_even_left`: isometry invariance of
-  `D_L`, and multiplicativity `D_{L ⊕ M} = D_L * D_M` when at least one summand has even ambient
-  dimension.
-* `ZLattice.IsIntegral.signedDiscr_cast`, `ZLattice.IsIntegral.signedDiscr_ne_zero`,
-  `ZLattice.IsEven.signedDiscr_eq_one_of_isUnimodular`: for integral full lattices
-  `D_L = (-1) ^ ⌊n / 2⌋ det L ≠ 0`, and `D_L = 1` for every even unimodular lattice.
-* `ZLattice.IsIntegral.signedDiscr_sqrt_smul`,
-  `ZLattice.IsIntegral.mul_signedDiscr_sqrt_level_smul_dual`: for an integral full lattice of rank
-  `n` and `m ≠ 0`, `D_{√m • L} = mⁿ D_L`; for an integral lattice in a finite-dimensional space of
-  dimension `n`, `D_L * D_{√N • L^∨} = Nⁿ`.
-* `ZLattice.IsIntegral.signedDiscr_rationalFormClass_ratModel`,
-  `TauCeti.IntegralLattice.signedDiscr_realModel`: comparisons with the rational and real models.
-* `ZLattice.isCoprime_signedDiscr_of_isCoprime_level`,
-  `ZLattice.IsEven.signedDiscr_modEq_zero_or_one`,
-  `ZLattice.IsEven.kroneckerChar_signedDiscr_neg_one`,
-  `ZLattice.IsEven.conductor_kroneckerChar_signedDiscr_sqrt_level_smul_dual`: arithmetic properties
-  of `D_L` and its Kronecker character `(D_L / ·)`.
-* `ZLattice.inf_dual_span_two_rpow_one_quarter`,
-  `ZLattice.infinite_discriminantGroup_span_two_rpow_one_quarter`,
-  `ZLattice.signedDiscr_span_two_rpow_one_quarter`: the non-integral rank-one boundary example
-  `2 ^ (1 / 4 : ℝ) • ℤ ⊆ ℝ`.
+* {forward}`ZLattice.signedDiscr_comap`, {forward}`ZLattice.signedDiscr_orthSum_of_even_left`:
+  isometry invariance of $`D_L`, and multiplicativity $`D_{L \oplus M} = D_L \cdot D_M` when at
+  least one summand has even ambient dimension.
+* {forward}`ZLattice.IsIntegral.signedDiscr_cast`,
+  {forward}`ZLattice.IsIntegral.signedDiscr_ne_zero`,
+  {forward}`ZLattice.IsEven.signedDiscr_eq_one_of_isUnimodular`: for integral full lattices
+  $`D_L = (-1)^{\lfloor n / 2 \rfloor} \det L \ne 0`, and $`D_L = 1` for every even unimodular
+  lattice.
+* {forward}`ZLattice.IsIntegral.signedDiscr_sqrt_smul`,
+  {forward}`ZLattice.IsIntegral.mul_signedDiscr_sqrt_level_smul_dual`: for an integral full lattice
+  of rank $`n` and $`m \ne 0`, $`D_{\sqrt{m} \cdot L} = m^n D_L`; for an integral lattice in a
+  finite-dimensional space of dimension $`n`, $`D_L \cdot D_{\sqrt{N} \cdot L^\vee} = N^n`.
+* {forward}`ZLattice.IsIntegral.signedDiscr_rationalFormClass_ratModel`,
+  {forward}`TauCeti.IntegralLattice.signedDiscr_realModel`: comparisons with the rational and real
+  models.
+* {forward}`ZLattice.isCoprime_signedDiscr_of_isCoprime_level`,
+  {forward}`ZLattice.IsEven.signedDiscr_modEq_zero_or_one`,
+  {forward}`ZLattice.IsEven.kroneckerChar_signedDiscr_neg_one`,
+  {forward}`ZLattice.IsEven.conductor_kroneckerChar_signedDiscr_sqrt_level_smul_dual`: arithmetic
+  properties of $`D_L` and its Kronecker character $`(D_L / \cdot)`.
+* {forward}`ZLattice.inf_dual_span_two_rpow_one_quarter`,
+  {forward}`ZLattice.infinite_discriminantGroup_span_two_rpow_one_quarter`,
+  {forward}`ZLattice.signedDiscr_span_two_rpow_one_quarter`: the non-integral rank-one boundary
+  example $`2^{1 / 4 : \mathbb{R}} \cdot \mathbb{Z} \subseteq \mathbb{R}`.
 
 ## References
 
-* W. Ebeling, *Lattices and Codes*, 3rd ed., Springer, 2013, Chapter 3.
-* H. Iwaniec, *Topics in Classical Automorphic Forms*, AMS, 1997, Chapter 10.
-* B. Schoeneberg, *Das Verhalten von mehrfachen Thetareihen bei Modulsubstitutionen*, Math. Ann.
+* W. Ebeling, _Lattices and Codes_, 3rd ed., Springer, 2013, Chapter 3.
+* H. Iwaniec, _Topics in Classical Automorphic Forms_, AMS, 1997, Chapter 10.
+* B. Schoeneberg, _Das Verhalten von mehrfachen Thetareihen bei Modulsubstitutionen_, Math. Ann.
   116 (1939), 511–523.
 -/
 
@@ -93,9 +105,11 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-! ### Definition and general properties of the signed discriminant -/
 
-/-- The **signed discriminant** `D_L = (-1) ^ ⌊finrank ℝ E / 2⌋ * |L^∨ ⧸ (L ∩ L^∨)|` of a lattice
-`L` in a real inner product space `E`. For an integral full lattice of rank `2k`, this is
-`(-1)^k det L`; when `L^∨ ⧸ (L ∩ L^∨)` is infinite, `Nat.card` vanishes and `signedDiscr L = 0`. -/
+/-- The *signed discriminant*
+$`D_L = (-1)^{\lfloor \operatorname{finrank}(\mathbb{R}, E) / 2 \rfloor} \cdot |L^\vee / (L \cap L^\vee)|`
+of a lattice {lean}`L` in a real inner product space {lean}`E`. For an integral full lattice of rank
+$`2k`, this is $`(-1)^k \det L`; when $`L^\vee / (L \cap L^\vee)` is infinite, {name}`Nat.card`
+vanishes and {lean}`signedDiscr L = 0`. -/
 noncomputable def signedDiscr (L : Submodule ℤ E) : ℤ :=
   (-1) ^ (finrank ℝ E / 2) * Nat.card (DiscriminantGroup L)
 
@@ -103,7 +117,7 @@ theorem signedDiscr_def (L : Submodule ℤ E) :
     signedDiscr L = (-1) ^ (finrank ℝ E / 2) * Nat.card (DiscriminantGroup L) :=
   (rfl)
 
-/-- In an ambient space of even dimension `2k`, `signedDiscr L = (-1)^k * |A_L|`. -/
+/-- In an ambient space of even dimension $`2k`, {lean}`signedDiscr L` $`= (-1)^k \cdot |A_L|`. -/
 theorem signedDiscr_of_finrank_eq (L : Submodule ℤ E) {k : ℕ} (hk : finrank ℝ E = 2 * k) :
     signedDiscr L = (-1) ^ k * Nat.card (DiscriminantGroup L) := by
   rw [signedDiscr_def, hk, Nat.mul_div_right k two_pos]
@@ -128,19 +142,19 @@ theorem signedDiscr_eq_zero_iff {L : Submodule ℤ E} :
   rw [← Int.natAbs_eq_zero, natAbs_signedDiscr, Nat.card_eq_zero,
     or_iff_right (@not_isEmpty_of_nonempty (DiscriminantGroup L) ⟨0⟩)]
 
-/-- For a unimodular lattice, `signedDiscr L = (-1) ^ ⌊finrank ℝ E / 2⌋`. -/
+/-- For a unimodular lattice, {lean}`signedDiscr L = (-1) ^ (finrank ℝ E / 2)`. -/
 theorem IsUnimodular.signedDiscr_eq_neg_one_pow {L : Submodule ℤ E} (h : IsUnimodular L) :
     signedDiscr L = (-1) ^ (finrank ℝ E / 2) := by
   rw [signedDiscr_def, h.card_discriminantGroup_eq_one, Nat.cast_one, mul_one]
 
-/-- Every submodule of a zero-dimensional space has signed discriminant `1`. -/
+/-- Every submodule of a zero-dimensional space has signed discriminant $`1`. -/
 @[simp]
 theorem signedDiscr_of_subsingleton [Subsingleton E] (L : Submodule ℤ E) : signedDiscr L = 1 := by
   rw [(isUnimodular_of_subsingleton L).signedDiscr_eq_neg_one_pow,
     Module.finrank_zero_of_subsingleton, Nat.zero_div, pow_zero]
 
-/-- In a nontrivial space, the zero lattice `⊥` has signed discriminant `0`: its dual is the whole
-space, so its discriminant group is infinite. -/
+/-- In a nontrivial space, the zero lattice {lean}`(⊥ : Submodule ℤ E)` has signed discriminant
+$`0`: its dual is the whole space, so its discriminant group is infinite. -/
 @[simp]
 theorem signedDiscr_bot [Nontrivial E] : signedDiscr (⊥ : Submodule ℤ E) = 0 :=
   signedDiscr_eq_zero_iff.mpr inferInstance
@@ -152,9 +166,10 @@ theorem signedDiscr_comap (L : Submodule ℤ E) (e : F ≃ₗᵢ[ℝ] E) :
   rw [signedDiscr_def, signedDiscr_def, card_discriminantGroup_comap,
     e.toLinearEquiv.finrank_eq]
 
-/-- **Multiplicativity of the signed discriminant under orthogonal direct sums** when the first
-ambient space has even dimension. Some parity hypothesis is required: for `ℤ ⊕ ℤ ⊆ ℝ²`,
-`D_{ℤ ⊕ ℤ} = -1` while `D_ℤ * D_ℤ = 1 * 1 = 1`. -/
+/-- *Multiplicativity of the signed discriminant under orthogonal direct sums* when the first
+ambient space has even dimension. Some parity hypothesis is required: for
+$`\mathbb{Z} \oplus \mathbb{Z} \subseteq \mathbb{R}^2`, $`D_{\mathbb{Z} \oplus \mathbb{Z}} = -1`
+while $`D_{\mathbb{Z}} \cdot D_{\mathbb{Z}} = 1 \cdot 1 = 1`. -/
 theorem signedDiscr_orthSum_of_even_left [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
     (L : Submodule ℤ E) (M : Submodule ℤ F) (hE : Even (finrank ℝ E)) :
     signedDiscr (orthSum L M) = signedDiscr L * signedDiscr M := by
@@ -166,7 +181,7 @@ theorem signedDiscr_orthSum_of_even_left [FiniteDimensional ℝ E] [FiniteDimens
   push_cast
   ring
 
-/-- **Multiplicativity of the signed discriminant under orthogonal direct sums** when the second
+/-- *Multiplicativity of the signed discriminant under orthogonal direct sums* when the second
 ambient space has even dimension. -/
 theorem signedDiscr_orthSum_of_even_right [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
     (L : Submodule ℤ E) (M : Submodule ℤ F) (hF : Even (finrank ℝ F)) :
@@ -194,7 +209,7 @@ theorem IsIntegral.signedDiscr_ne_zero (h : IsIntegral L) : signedDiscr L ≠ 0 
   exact inferInstance
 
 /-- The sign of the signed discriminant of an integral full lattice is
-`(-1) ^ ⌊finrank ℝ E / 2⌋`. -/
+{lean}`(-1 : ℤ) ^ (finrank ℝ E / 2)`. -/
 theorem IsIntegral.sign_signedDiscr (h : IsIntegral L) :
     (signedDiscr L).sign = (-1) ^ (finrank ℝ E / 2) := by
   borelize E
@@ -204,8 +219,8 @@ theorem IsIntegral.sign_signedDiscr (h : IsIntegral L) :
   rcases Nat.even_or_odd' (finrank ℝ E / 2) with ⟨m, hm | hm⟩ <;>
     simp [hm, pow_add, pow_mul]
 
-/-- Cast to `ℝ`, the signed discriminant of an integral full lattice is
-`(-1) ^ ⌊finrank ℝ E / 2⌋ * det L`. -/
+/-- Cast to $`\mathbb{R}`, the signed discriminant of an integral full lattice is
+{lean}`(-1 : ℝ) ^ (finrank ℝ E / 2) * det L`. -/
 theorem IsIntegral.signedDiscr_cast [MeasurableSpace E] [BorelSpace E] (h : IsIntegral L) :
     (signedDiscr L : ℝ) = (-1) ^ (finrank ℝ E / 2) * det L := by
   rw [signedDiscr_def, h.det_eq_card_discriminantGroup]
@@ -213,8 +228,9 @@ theorem IsIntegral.signedDiscr_cast [MeasurableSpace E] [BorelSpace E] (h : IsIn
   rfl
 
 omit [FiniteDimensional ℝ E] in
-/-- In any `ℤ`-basis `b` of an integral full lattice `L`, the signed discriminant is
-`(-1) ^ ⌊finrank ℝ E / 2⌋` times the determinant of the integral Gram matrix of `b`. -/
+/-- In any $`\mathbb{Z}`-basis {lean}`b` of an integral full lattice {lean}`L`, the signed
+discriminant is {lean}`(-1 : ℤ) ^ (finrank ℝ E / 2)` times the determinant of the integral Gram
+matrix of {lean}`b`. -/
 theorem IsIntegral.signedDiscr_eq_neg_one_pow_mul_det_toMatrix (h : IsIntegral L)
     {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Basis ι ℤ L) :
     signedDiscr L =
@@ -222,9 +238,9 @@ theorem IsIntegral.signedDiscr_eq_neg_one_pow_mul_det_toMatrix (h : IsIntegral L
   rw [signedDiscr_def, h.det_toMatrix_integralForm b]
 
 omit [FiniteDimensional ℝ E] [DiscreteTopology L] [IsZLattice ℝ L] in
-/-- **An even unimodular lattice has signed discriminant `1`**: its discriminant group is trivial,
-and its level is `1` since `L^∨ = L` is even, so the ambient dimension `finrank ℝ E` is divisible
-by `4` (`ZLattice.IsEven.four_dvd_finrank_of_level_dvd_two`). -/
+/-- *An even unimodular lattice has signed discriminant $`1`*: its discriminant group is trivial,
+and its level is $`1` since {lean}`L^∨ = L` is even, so the ambient dimension {lean}`finrank ℝ E` is
+divisible by $`4` ({name}`ZLattice.IsEven.four_dvd_finrank_of_level_dvd_two`). -/
 theorem IsEven.signedDiscr_eq_one_of_isUnimodular (h : IsEven L) (hU : IsUnimodular L) :
     signedDiscr L = 1 := by
   obtain ⟨m, hm⟩ := h.four_dvd_finrank_of_level_dvd_two
@@ -233,9 +249,9 @@ theorem IsEven.signedDiscr_eq_one_of_isUnimodular (h : IsEven L) (hU : IsUnimodu
     one_pow]
 
 omit [DiscreteTopology L] [IsZLattice ℝ L] in
-/-- Scaling an integral lattice `L` in a space of dimension `n` by `√m` multiplies its signed
-discriminant by `mⁿ`. For `m = 0` both sides vanish when the space is nontrivial, and equal `1`
-otherwise; if `L` does not span the space, both sides vanish. -/
+/-- Scaling an integral lattice {lean}`L` in a space of dimension $`n` by $`\sqrt{m}` multiplies its
+signed discriminant by $`m^n`. For $`m = 0` both sides vanish when the space is nontrivial, and
+equal $`1` otherwise; if {lean}`L` does not span the space, both sides vanish. -/
 theorem IsIntegral.signedDiscr_sqrt_smul (h : IsIntegral L) {m : ℕ} :
     signedDiscr (√(m : ℝ) • L) = (m : ℤ) ^ finrank ℝ E * signedDiscr L := by
   rw [signedDiscr_def, signedDiscr_def, h.card_discriminantGroup_sqrt_smul]
@@ -243,16 +259,18 @@ theorem IsIntegral.signedDiscr_sqrt_smul (h : IsIntegral L) {m : ℕ} :
   ring
 
 omit [FiniteDimensional ℝ E] [DiscreteTopology L] [IsZLattice ℝ L] in
-/-- The `ℤ`-span of an orthonormal basis indexed by `ι` has signed discriminant
-`(-1) ^ ⌊|ι| / 2⌋`. -/
+/-- The $`\mathbb{Z}`-span of an orthonormal basis indexed by {lean}`ι` has signed discriminant
+$`(-1)^{\lfloor |\iota| / 2 \rfloor}`. -/
 theorem signedDiscr_span_orthonormalBasis {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E) :
     signedDiscr (span ℤ (Set.range b)) = (-1) ^ (Fintype.card ι / 2) := by
   rw [(isUnimodular_span_orthonormalBasis b).signedDiscr_eq_neg_one_pow,
     Module.finrank_eq_card_basis b.toBasis]
 
 omit [FiniteDimensional ℝ E] [DiscreteTopology L] [IsZLattice ℝ L] in
-/-- For an orthonormal basis `b` indexed by `ι`, the scaled cubic lattice `√m • ℤ b` has signed
-discriminant `(-1) ^ ⌊|ι| / 2⌋ * m ^ |ι|`. In particular `√2 • ℤ²` has signed discriminant `-4`. -/
+/-- For an orthonormal basis {lean}`b` indexed by {lean}`ι`, the scaled cubic lattice
+$`\sqrt{m} \cdot \mathbb{Z} b` has signed discriminant
+$`(-1)^{\lfloor |\iota| / 2 \rfloor} \cdot m^{|\iota|}`. In particular
+$`\sqrt{2} \cdot \mathbb{Z}^2` has signed discriminant $`-4`. -/
 theorem signedDiscr_sqrt_smul_span_orthonormalBasis {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ E) {m : ℕ} :
     signedDiscr (√(m : ℝ) • span ℤ (Set.range b)) =
@@ -262,9 +280,9 @@ theorem signedDiscr_sqrt_smul_span_orthonormalBasis {ι : Type*} [Fintype ι]
     signedDiscr_span_orthonormalBasis b, Module.finrank_eq_card_basis b.toBasis, mul_comm]
 
 omit [DiscreteTopology L] [IsZLattice ℝ L] in
-/-- **Fricke partner product identity.** For an integral lattice `L` in a finite-dimensional space
-of dimension `n` and level `N`, the signed discriminants of `L` and of its Fricke partner
-`√N • L^∨` multiply to `Nⁿ`. -/
+/-- *Fricke partner product identity.* For an integral lattice {lean}`L` in a finite-dimensional
+space of dimension $`n` and level $`N`, the signed discriminants of {lean}`L` and of its Fricke
+partner $`\sqrt{N} \cdot L^\vee` multiply to $`N^n`. -/
 theorem IsIntegral.mul_signedDiscr_sqrt_level_smul_dual (h : IsIntegral L) :
     signedDiscr L * signedDiscr (√(level L : ℝ) • dual L) = (level L : ℤ) ^ finrank ℝ E := by
   have hsign : ((-1 : ℤ) ^ (finrank ℝ E / 2)) * (-1) ^ (finrank ℝ E / 2) = 1 := by
@@ -296,9 +314,11 @@ theorem IsIntegral.signedDiscr_eq_ratModel (hL : IsIntegral L) :
     signedDiscr L = (-1) ^ (finrank ℤ (ratModel hL) / 2) * (ratModel hL).determinant := by
   rw [finrank_ratModel, hL.determinant_ratModel_eq_card_discriminantGroup, signedDiscr_def]
 
-/-- **Rational square-class bridge.** For any integral full lattice `L` (in even or odd dimension),
-the signed discriminant `RegularFormClass.signedDiscr` of the ambient rational quadratic form of
-`ratModel hL` is the square class of `signedDiscr L` in `ℚˣ`. -/
+/-- *Rational square-class bridge.* For any integral full lattice {lean}`L` (in even or odd
+dimension), the signed discriminant
+{name (full := TauCeti.RegularFormClass.signedDiscr)}`RegularFormClass.signedDiscr` of the ambient
+rational quadratic form of {lean}`ratModel hL` is the square class of {lean}`signedDiscr L` in
+$`\mathbb{Q}^x`. -/
 theorem IsIntegral.signedDiscr_rationalFormClass_ratModel (hL : IsIntegral L) :
     TauCeti.RegularFormClass.signedDiscr (ratModel hL).rationalFormClass =
       TauCeti.squareClass
@@ -316,13 +336,13 @@ theorem IsIntegral.signedDiscr_rationalFormClass_ratModel (hL : IsIntegral L) :
 
 /-! ### Level coprimality and the Kronecker character -/
 
-/-- Any natural number coprime to `level L` is coprime to `|signedDiscr L|`. -/
+/-- Any natural number coprime to {lean}`level L` is coprime to {lean}`|signedDiscr L|`. -/
 theorem coprime_natAbs_signedDiscr_of_coprime_level {a : ℕ} (ha : a.Coprime (level L)) :
     a.Coprime (signedDiscr L).natAbs := by
   rw [natAbs_signedDiscr]
   exact coprime_card_discriminantGroup_of_coprime_level ha
 
-/-- **Every integer coprime to `level L` is coprime to `signedDiscr L`.** -/
+/-- *Every integer coprime to {lean}`level L` is coprime to {lean}`signedDiscr L`.* -/
 theorem isCoprime_signedDiscr_of_isCoprime_level {d : ℤ} (hd : IsCoprime d (level L)) :
     IsCoprime d (signedDiscr L) := by
   rw [Int.isCoprime_iff_gcd_eq_one, Int.gcd_eq_natAbs_gcd_natAbs, natAbs_signedDiscr,
@@ -332,17 +352,17 @@ theorem isCoprime_signedDiscr_of_isCoprime_level {d : ℤ} (hd : IsCoprime d (le
   exact Int.isCoprime_iff_gcd_eq_one.mp hd
 
 omit [DiscreteTopology L] [IsZLattice ℝ L] in
-/-- **The signed discriminant of an even lattice in a space of even dimension is a discriminant**,
-congruent to `0` or `1` modulo `4`. For a lattice that does not span the space, the discriminant
-group is infinite, so `Nat.card` and the signed discriminant are `0`. -/
+/-- *The signed discriminant of an even lattice in a space of even dimension is a discriminant*,
+congruent to $`0` or $`1` modulo $`4`. For a lattice that does not span the space, the discriminant
+group is infinite, so {name}`Nat.card` and the signed discriminant are $`0`. -/
 theorem IsEven.signedDiscr_modEq_zero_or_one (hL : IsEven L) (hE : Even (finrank ℝ E)) :
     signedDiscr L ≡ 0 [ZMOD 4] ∨ signedDiscr L ≡ 1 [ZMOD 4] := by
   obtain ⟨k, hk⟩ := hE
   rw [signedDiscr_of_finrank_eq L (hk.trans (two_mul k).symm)]
   exact hL.neg_one_pow_mul_card_discriminantGroup_modEq_zero_or_one (hk.trans (two_mul k).symm)
 
-/-- **Parity of the Kronecker character of an even lattice.** For an even full lattice `L` of rank
-`2k`, the Kronecker character `(D_L / ·)` takes the value `(-1)^k` at `-1`. -/
+/-- *Parity of the Kronecker character of an even lattice.* For an even full lattice {lean}`L` of
+rank $`2k`, the Kronecker character $`(D_L / \cdot)` takes the value $`(-1)^k` at $`-1`. -/
 theorem IsEven.kroneckerChar_signedDiscr_neg_one (R : Type*) [CommRing R] (hL : IsEven L)
     {k : ℕ} (hk : finrank ℝ E = 2 * k) :
     TauCeti.kroneckerChar R (signedDiscr L)
@@ -351,22 +371,24 @@ theorem IsEven.kroneckerChar_signedDiscr_neg_one (R : Type*) [CommRing R] (hL : 
   rw [TauCeti.kroneckerChar_neg_one, hL.isIntegral.sign_signedDiscr, hk,
     Nat.mul_div_right k two_pos, Int.cast_pow, Int.cast_neg, Int.cast_one]
 
-/-- The signed discriminant of `√m • L` (`m ≠ 0`) for an integral full lattice `L` is nonzero. -/
+/-- The signed discriminant of $`\sqrt{m} \cdot L` ($`m \ne 0`) for an integral full lattice
+{lean}`L` is nonzero. -/
 theorem IsIntegral.signedDiscr_sqrt_smul_ne_zero (h : IsIntegral L) {m : ℕ} (hm : m ≠ 0) :
     signedDiscr (√(m : ℝ) • L) ≠ 0 := by
   have : NeZero √(m : ℝ) := ⟨Real.sqrt_ne_zero'.mpr (Nat.cast_pos.mpr (Nat.pos_of_ne_zero hm))⟩
   exact (h.sqrt_smul m).signedDiscr_ne_zero
 
 omit [DiscreteTopology L] [IsZLattice ℝ L] in
-/-- For an even lattice `L` in a space of even dimension, `signedDiscr (√m • L)` is congruent to
-`0` or `1` modulo `4`; if `L` does not span the space, the signed discriminant is `0`. -/
+/-- For an even lattice {lean}`L` in a space of even dimension, {lean}`signedDiscr (√m • L)` is
+congruent to $`0` or $`1` modulo $`4`; if {lean}`L` does not span the space, the signed discriminant
+is $`0`. -/
 theorem IsEven.signedDiscr_sqrt_smul_modEq_zero_or_one (hL : IsEven L) (hE : Even (finrank ℝ E))
     {m : ℕ} :
     signedDiscr (√(m : ℝ) • L) ≡ 0 [ZMOD 4] ∨ signedDiscr (√(m : ℝ) • L) ≡ 1 [ZMOD 4] :=
   (hL.sqrt_smul m).signedDiscr_modEq_zero_or_one hE
 
-/-- In even ambient dimension, scaling an even full lattice `L` by `√m` (`m ≠ 0`) preserves the
-conductor of its Kronecker character `(D_L / ·)`. -/
+/-- In even ambient dimension, scaling an even full lattice {lean}`L` by $`\sqrt{m}` ($`m \ne 0`)
+preserves the conductor of its Kronecker character $`(D_L / \cdot)`. -/
 theorem IsEven.conductor_kroneckerChar_signedDiscr_sqrt_smul (R : Type*) [CommRing R]
     (hL : IsEven L) (hE : Even (finrank ℝ E)) {m : ℕ} (hm : m ≠ 0) :
     (TauCeti.kroneckerChar R (signedDiscr (√(m : ℝ) • L))
@@ -380,8 +402,8 @@ theorem IsEven.conductor_kroneckerChar_signedDiscr_sqrt_smul (R : Type*) [CommRi
   rw [hL.isIntegral.signedDiscr_sqrt_smul, hk, pow_add]
   exact ⟨(m : ℤ) ^ k * signedDiscr L, by ring⟩
 
-/-- In even ambient dimension, scaling an even full lattice `L` by `√m` (`m ≠ 0`) preserves the
-primitive character values of `(D_L / ·)` at every integer `a`. -/
+/-- In even ambient dimension, scaling an even full lattice {lean}`L` by $`\sqrt{m}` ($`m \ne 0`)
+preserves the primitive character values of $`(D_L / \cdot)` at every integer {lean}`a`. -/
 theorem IsEven.primitiveCharacter_kroneckerChar_signedDiscr_sqrt_smul_apply
     (R : Type*) [CommRing R] (hL : IsEven L) (hE : Even (finrank ℝ E))
     {m : ℕ} (hm : m ≠ 0) (a : ℤ) :
@@ -396,24 +418,24 @@ theorem IsEven.primitiveCharacter_kroneckerChar_signedDiscr_sqrt_smul_apply
   rw [hL.isIntegral.signedDiscr_sqrt_smul, hk, pow_add]
   exact ⟨(m : ℤ) ^ k * signedDiscr L, by ring⟩
 
-/-- The signed discriminant of the Fricke partner `√(level L) • L^∨` of an integral full lattice is
-nonzero. -/
+/-- The signed discriminant of the Fricke partner {lean}`√(level L) • L^∨` of an integral full
+lattice is nonzero. -/
 theorem IsIntegral.signedDiscr_sqrt_level_smul_dual_ne_zero (h : IsIntegral L) :
     signedDiscr (√(level L : ℝ) • dual L) ≠ 0 := by
   have : NeZero √(level L : ℝ) := ⟨Real.sqrt_ne_zero'.mpr (Nat.cast_pos.mpr h.level_pos)⟩
   exact isIntegral_sqrt_level_smul_dual.signedDiscr_ne_zero
 
 omit [DiscreteTopology L] [IsZLattice ℝ L] in
-/-- In even ambient dimension, the signed discriminant of the Fricke partner `√(level L) • L^∨` of
-a lattice is congruent to `0` or `1` modulo `4`. -/
+/-- In even ambient dimension, the signed discriminant of the Fricke partner
+{lean}`√(level L) • L^∨` of a lattice is congruent to $`0` or $`1` modulo $`4`. -/
 theorem signedDiscr_sqrt_level_smul_dual_modEq_zero_or_one (hE : Even (finrank ℝ E)) :
     signedDiscr (√(level L : ℝ) • dual L) ≡ 0 [ZMOD 4] ∨
       signedDiscr (√(level L : ℝ) • dual L) ≡ 1 [ZMOD 4] :=
   (isEven_sqrt_level_smul_dual L).signedDiscr_modEq_zero_or_one hE
 
-/-- **Fricke invariance of the Kronecker conductor.** For an even full lattice `L` of even rank and
-level `N`, the Kronecker characters of `L` and of its Fricke partner `√N • L^∨` have the same
-conductor. -/
+/-- *Fricke invariance of the Kronecker conductor.* For an even full lattice {lean}`L` of even rank
+and level $`N`, the Kronecker characters of {lean}`L` and of its Fricke partner
+$`\sqrt{N} \cdot L^\vee` have the same conductor. -/
 theorem IsEven.conductor_kroneckerChar_signedDiscr_sqrt_level_smul_dual (R : Type*) [CommRing R]
     (hL : IsEven L) (hE : Even (finrank ℝ E)) :
     (TauCeti.kroneckerChar R (signedDiscr (√(level L : ℝ) • dual L))
@@ -425,9 +447,9 @@ theorem IsEven.conductor_kroneckerChar_signedDiscr_sqrt_level_smul_dual (R : Typ
   (TauCeti.conductor_kroneckerChar_eq_of_isSquare_mul _ _ _ _
     (hL.isIntegral.isSquare_mul_signedDiscr_sqrt_level_smul_dual hE)).symm
 
-/-- **Fricke invariance of the primitive Kronecker character.** For an even full lattice `L` of even
-rank and level `N`, the primitive Kronecker characters of `L` and of its Fricke partner `√N • L^∨`
-agree at every integer `a`. -/
+/-- *Fricke invariance of the primitive Kronecker character.* For an even full lattice {lean}`L` of
+even rank and level $`N`, the primitive Kronecker characters of {lean}`L` and of its Fricke partner
+$`\sqrt{N} \cdot L^\vee` agree at every integer {lean}`a`. -/
 theorem IsEven.primitiveCharacter_kroneckerChar_signedDiscr_sqrt_level_smul_dual_apply
     (R : Type*) [CommRing R] (hL : IsEven L) (hE : Even (finrank ℝ E)) (a : ℤ) :
     (TauCeti.kroneckerChar R (signedDiscr (√(level L : ℝ) • dual L))
@@ -445,26 +467,27 @@ end FullLattice
 
 section NonIntegralBoundary
 
-/-- When `c²` is irrational, `signedDiscr (c ℤ) = 0`. -/
+/-- When $`c^2` is irrational, $`\operatorname{signedDiscr}(c \mathbb{Z}) = 0`. -/
 theorem signedDiscr_span_singleton_of_irrational_sq {c : ℝ} (hc : Irrational (c ^ 2)) :
     signedDiscr (span ℤ {c} : Submodule ℤ ℝ) = 0 :=
   signedDiscr_eq_zero_iff.mpr (infinite_discriminantGroup_span_singleton_of_irrational_sq hc)
 
-/-- **Non-integral boundary check:** `L = 2 ^ (1 / 4) ℤ ⊆ ℝ` meets its dual `2 ^ (-1 / 4) ℤ` only
-at `0`. -/
+/-- *Non-integral boundary check:* $`L = 2^{1 / 4} \mathbb{Z} \subseteq \mathbb{R}` meets its dual
+$`2^{-1 / 4} \mathbb{Z}` only at $`0`. -/
 theorem inf_dual_span_two_rpow_one_quarter :
     (span ℤ {(2 : ℝ) ^ ((1 : ℝ) / 4)} : Submodule ℤ ℝ) ⊓
       dual (span ℤ {(2 : ℝ) ^ ((1 : ℝ) / 4)}) = ⊥ :=
   inf_dual_span_singleton_eq_bot_of_irrational_sq TauCeti.irrational_two_rpow_one_quarter_sq
 
-/-- **Non-integral boundary check:** `L = 2 ^ (1 / 4) ℤ ⊆ ℝ` has infinite discriminant group. -/
+/-- *Non-integral boundary check:* $`L = 2^{1 / 4} \mathbb{Z} \subseteq \mathbb{R}` has infinite
+discriminant group. -/
 theorem infinite_discriminantGroup_span_two_rpow_one_quarter :
     Infinite (DiscriminantGroup (span ℤ {(2 : ℝ) ^ ((1 : ℝ) / 4)} : Submodule ℤ ℝ)) :=
   infinite_discriminantGroup_span_singleton_of_irrational_sq
     TauCeti.irrational_two_rpow_one_quarter_sq
 
-/-- **Non-integral boundary check:** for `L = 2 ^ (1 / 4) ℤ ⊆ ℝ` and every `a : ℝ`, the quotient
-`L^∨ ⧸ (L^∨ ∩ a L^∨ ∩ L)` is infinite. -/
+/-- *Non-integral boundary check:* for $`L = 2^{1 / 4} \mathbb{Z} \subseteq \mathbb{R}` and every
+$`a : \mathbb{R}`, the quotient $`L^\vee / (L^\vee \cap a L^\vee \cap L)` is infinite. -/
 theorem infinite_quotient_smul_dual_inf_span_two_rpow_one_quarter (a : ℝ) :
     Infinite (dual (span ℤ {(2 : ℝ) ^ ((1 : ℝ) / 4)} : Submodule ℤ ℝ) ⧸
       ((a • dual (span ℤ {(2 : ℝ) ^ ((1 : ℝ) / 4)})) ⊓
@@ -472,7 +495,8 @@ theorem infinite_quotient_smul_dual_inf_span_two_rpow_one_quarter (a : ℝ) :
         (dual (span ℤ {(2 : ℝ) ^ ((1 : ℝ) / 4)}))) :=
   infinite_quotient_smul_dual_inf_of_irrational_sq TauCeti.irrational_two_rpow_one_quarter_sq a
 
-/-- **Non-integral boundary check:** `L = 2 ^ (1 / 4) ℤ ⊆ ℝ` has `signedDiscr L = 0`. -/
+/-- *Non-integral boundary check:* $`L = 2^{1 / 4} \mathbb{Z} \subseteq \mathbb{R}` has
+$`\operatorname{signedDiscr}(L) = 0`. -/
 theorem signedDiscr_span_two_rpow_one_quarter :
     signedDiscr (span ℤ {(2 : ℝ) ^ ((1 : ℝ) / 4)} : Submodule ℤ ℝ) = 0 :=
   signedDiscr_span_singleton_of_irrational_sq TauCeti.irrational_two_rpow_one_quarter_sq
@@ -485,8 +509,8 @@ namespace TauCeti.IntegralLattice
 
 variable {V : Type*} [AddCommGroup V] [Module ℚ V]
 
-/-- The signed discriminant of the real model of a positive definite rational lattice `M` is
-`(-1) ^ ⌊finrank ℤ M / 2⌋ * M.determinant`. -/
+/-- The signed discriminant of the real model of a positive definite rational lattice {lean}`M` is
+{lean}`(-1) ^ (finrank ℤ M / 2) * M.determinant`. -/
 @[simp]
 theorem signedDiscr_realModel (M : IntegralLattice V) (hM : M.IsPosDef) :
     ZLattice.signedDiscr (M.realModel hM) = (-1) ^ (Module.finrank ℤ M / 2) * M.determinant := by

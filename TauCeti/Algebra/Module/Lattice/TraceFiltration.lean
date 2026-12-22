@@ -10,57 +10,62 @@ public import TauCeti.Algebra.Module.Lattice.ElementaryDivisors
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import TauCeti.Algebra.Module.Submodule.Pointwise
 import TauCeti.LinearAlgebra.Basis.ExtendedIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace filtration of a pair of lattices
 
-Let `R` be a discrete valuation ring with maximal ideal `𝔪`, uniformizer `t` and fraction field
-`K`, and let `L₁`, `L₂` be full lattices in a `K`-vector space `V`. The *trace filtration* of the
-bilattice `(V, L₁, L₂)` is the decreasing `ℤ`-indexed filtration of the residue space `L₁ / 𝔪 L₁`
-by the subspaces
+Let $`R` be a discrete valuation ring with maximal ideal $`\mathfrak{m}`, uniformizer $`t` and
+fraction field $`K`, and let $`L_1`, $`L_2` be full lattices in a $`K`-vector space $`V`. The _trace
+filtration_ of the bilattice $`(V, L_1, L_2)` is the decreasing $`\mathbb{Z}`-indexed filtration of
+the residue space $`L_1 / \mathfrak{m} L_1` by the subspaces
 
-```text
-trFil^i = image ((t ^ i L₂) ∩ L₁ → L₁ / 𝔪 L₁).
-```
+$$`\operatorname{trFil}^i = \operatorname{image}\bigl((t^i L_2) \cap L_1 \to L_1 / \mathfrak{m} L_1\bigr).`
 
-The intersection is formed in `V` before reducing modulo `𝔪`: the image of `L₂` alone in a
-quotient does not see how the two lattices sit relative to each other. Replacing `t` by another
-uniformizer does not change the translate `t ^ i L₂`, so the filtration depends only on the two
-lattices (`Submodule.restrictScalars_traceFiltration`).
+The intersection is formed in $`V` before reducing modulo $`\mathfrak{m}`: the image of $`L_2` alone
+in a quotient does not see how the two lattices sit relative to each other. Replacing $`t` by
+another uniformizer does not change the translate $`t^i L_2`, so the filtration depends only on the
+two lattices ({forward}`Submodule.restrictScalars_traceFiltration`).
 
-If `b` is a basis of `L₁` such that the vectors `t ^ aⱼ • bⱼ` form a basis of `L₂`, then
-`trFil^i` is spanned by the classes of the `bⱼ` with `aⱼ ≤ -i`. Hence the jumps of the filtration
-are the negatives `-aⱼ` of the elementary divisors `Submodule.latticeElementaryDivisors`, and the
-dimension of `trFil^i` is the number of elementary divisors at most `-i`. For example, in `V = K`
-with `L₁ = R` and `L₂ = t ^ a R`, the space `trFil^i` is the whole residue field exactly when
-`i ≤ -a`, and zero otherwise. Exchanging the lattices gives the second trace filtration, on
-`L₂ / 𝔪 L₂`, whose jumps are the elementary divisors themselves
-(`Submodule.latticeElementaryDivisors_swap`).
+If $`b` is a basis of $`L_1` such that the vectors $`t^a_j \cdot b_j` form a basis of $`L_2`, then
+$`\operatorname{trFil}^i` is spanned by the classes of the $`b_j` with $`a_j \le -i`. Hence the
+jumps of the filtration are the negatives $`-a_j` of the elementary divisors
+{name}`Submodule.latticeElementaryDivisors`, and the dimension of $`\operatorname{trFil}^i` is the
+number of elementary divisors at most $`-i`. For example, in $`V = K` with $`L_1 = R` and
+$`L_2 = t^a R`, the space $`\operatorname{trFil}^i` is the whole residue field exactly when
+$`i \le -a`, and zero otherwise. Exchanging the lattices gives the second trace filtration, on
+$`L_2 / \mathfrak{m} L_2`, whose jumps are the elementary divisors themselves
+({name}`Submodule.latticeElementaryDivisors_swap`).
 
 ## Main definitions
 
-* `Submodule.traceFiltration`: the subspace `trFil^i` of `L₁ / 𝔪 L₁` over `R / 𝔪`.
+* {forward}`Submodule.traceFiltration`: the subspace $`\operatorname{trFil}^i` of
+  $`L_1 / \mathfrak{m} L_1` over $`R / \mathfrak{m}`.
 
 ## Main statements
 
-* `Submodule.mem_traceFiltration_iff`: `trFil^i` consists of the classes of the vectors of `L₁`
-  lying in `t ^ i L₂`, for any uniformizer `t`.
-* `Submodule.traceFiltration_antitone`: the filtration is decreasing.
-* `Submodule.traceFiltration_zpow_smul`: replacing `L₂` by `t ^ n L₂` shifts the index by `n`.
-* `Submodule.traceFiltration_eq_span_of_basis`: in adapted bases, `trFil^i` is spanned by the
-  classes of the `bⱼ` with `aⱼ ≤ -i`.
-* `Submodule.finrank_traceFiltration`: the dimension of `trFil^i` is the number of elementary
-  divisors at most `-i`.
-* `Submodule.traceFiltration_eq_top_of_forall_le`, `Submodule.traceFiltration_eq_bot_of_forall_lt`:
-  the filtration is exhaustive and separated, with all jumps in the interval spanned by the negated
-  elementary divisors.
-* `Submodule.traceFiltration_self_eq_top_of_nonpos`, `Submodule.traceFiltration_self_eq_bot_of_pos`:
-  for two equal lattices the only jump is at `0`.
+* {forward}`Submodule.mem_traceFiltration_iff`: $`\operatorname{trFil}^i` consists of the classes of
+  the vectors of $`L_1` lying in $`t^i L_2`, for any uniformizer $`t`.
+* {forward}`Submodule.traceFiltration_antitone`: the filtration is decreasing.
+* {forward}`Submodule.traceFiltration_zpow_smul`: replacing $`L_2` by $`t^n L_2` shifts the index by
+  $`n`.
+* {forward}`Submodule.traceFiltration_eq_span_of_basis`: in adapted bases, $`\operatorname{trFil}^i`
+  is spanned by the classes of the $`b_j` with $`a_j \le -i`.
+* {forward}`Submodule.finrank_traceFiltration`: the dimension of $`\operatorname{trFil}^i` is the
+  number of elementary divisors at most $`-i`.
+* {forward}`Submodule.traceFiltration_eq_top_of_forall_le`,
+  {forward}`Submodule.traceFiltration_eq_bot_of_forall_lt`: the filtration is exhaustive and
+  separated, with all jumps in the interval spanned by the negated elementary divisors.
+* {forward}`Submodule.traceFiltration_self_eq_top_of_nonpos`,
+  {forward}`Submodule.traceFiltration_self_eq_bot_of_pos`: for two equal lattices the only jump is
+  at $`0`.
 
 ## References
 
-* S. Howe and C. Klevdal, *Admissible pairs and p-adic Hodge structures I*, §3.2, Definition 3.2.1
-  and Lemma 3.2.3, <https://arxiv.org/abs/2308.11065>.
+* S. Howe and C. Klevdal, _Admissible pairs and p-adic Hodge structures I_, §3.2, Definition 3.2.1
+  and Lemma 3.2.3, {url}`https://arxiv.org/abs/2308.11065`.
 -/
 
 public section
@@ -76,9 +81,10 @@ variable {R : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
   (L M : Submodule R V)
 
 variable (K) in
-/-- The trace filtration `trFil^i` of a pair of lattices `L₁`, `L₂`: the image in the residue
-space `L₁ / 𝔪 L₁` of the vectors of `L₁` lying in `t ^ i L₂`, where `t` is a uniformizer of `R`.
-It does not depend on the uniformizer (`Submodule.restrictScalars_traceFiltration`). -/
+/-- The trace filtration $`\operatorname{trFil}^i` of a pair of lattices $`L_1`, $`L_2`: the image
+in the residue space $`L_1 / \mathfrak{m} L_1` of the vectors of $`L_1` lying in $`t^i L_2`, where
+$`t` is a uniformizer of {lean}`R`. It does not depend on the uniformizer
+({forward}`Submodule.restrictScalars_traceFiltration`). -/
 noncomputable def traceFiltration (i : ℤ) :
     Submodule (R ⧸ maximalIdeal R) (L ⧸ maximalIdeal R • (⊤ : Submodule R L)) :=
   span (R ⧸ maximalIdeal R)
@@ -87,8 +93,9 @@ noncomputable def traceFiltration (i : ℤ) :
 
 variable {L M}
 
-/-- **Change of uniformizer.** For every uniformizer `ϖ`, viewed as a unit `π` of `K`, the trace
-filtration `trFil^i` is, as an `R`-submodule, the image of `L₁ ∩ π ^ i L₂` in `L₁ / 𝔪 L₁`. -/
+/-- *Change of uniformizer.* For every uniformizer {lean}`ϖ`, viewed as a unit {lean}`π` of
+{lean}`K`, the trace filtration $`\operatorname{trFil}^i` is, as an {lean}`R`-submodule, the image
+of $`L_1 \cap \pi^i L_2` in $`L_1 / \mathfrak{m} L_1`. -/
 theorem restrictScalars_traceFiltration {ϖ : R} (hϖ : Irreducible ϖ) {π : Kˣ}
     (hπ : (π : K) = algebraMap R K ϖ) (i : ℤ) :
     (L.traceFiltration K M i).restrictScalars R =
@@ -97,8 +104,8 @@ theorem restrictScalars_traceFiltration {ϖ : R} (hϖ : Irreducible ϖ) {π : K�
   rw [traceFiltration, restrictScalars_span R _ Ideal.Quotient.mk_surjective, span_eq,
     zpow_smul_eq_zpow_smul_of_irreducible hϖ hϖ₀ hπ hπ₀]
 
-/-- A class lies in `trFil^i` exactly when it has a representative in `L₁ ∩ π ^ i L₂`, for any
-uniformizer `ϖ` viewed as a unit `π` of `K`. -/
+/-- A class lies in $`\operatorname{trFil}^i` exactly when it has a representative in
+$`L_1 \cap \pi^i L_2`, for any uniformizer {lean}`ϖ` viewed as a unit {lean}`π` of {lean}`K`. -/
 theorem mem_traceFiltration_iff {ϖ : R} (hϖ : Irreducible ϖ) {π : Kˣ}
     (hπ : (π : K) = algebraMap R K ϖ) {i : ℤ} {x : L ⧸ maximalIdeal R • (⊤ : Submodule R L)} :
     x ∈ L.traceFiltration K M i ↔
@@ -114,8 +121,8 @@ theorem traceFiltration_antitone : Antitone (L.traceFiltration K M) := by
     restrictScalars_traceFiltration hϖ hπ]
   exact map_mono (comap_mono (zpow_smul_le_zpow_smul hπ hij M))
 
-/-- **Tate twist.** Replacing the second lattice `L₂` by `t ^ n L₂` shifts the trace filtration
-by `n`. -/
+/-- *Tate twist.* Replacing the second lattice $`L_2` by $`t^n L_2` shifts the trace filtration
+by {lean}`n`. -/
 theorem traceFiltration_zpow_smul {ϖ : R} (hϖ : Irreducible ϖ) {π : Kˣ}
     (hπ : (π : K) = algebraMap R K ϖ) (n i : ℤ) :
     L.traceFiltration K (π ^ n • M) i = L.traceFiltration K M (i + n) := by
@@ -123,8 +130,8 @@ theorem traceFiltration_zpow_smul {ϖ : R} (hϖ : Irreducible ϖ) {π : Kˣ}
     restrictScalars_traceFiltration hϖ hπ, smul_smul, ← zpow_add]
 
 omit [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K] in
-/-- If `t ^ aⱼ • bⱼ` is a basis of `L₂` for a basis `b` of `L₁`, then `bⱼ` lies in `t ^ i L₂`
-whenever `aⱼ ≤ -i`. -/
+/-- If $`t^a_j \cdot b_j` is a basis of $`L_2` for a basis {lean}`b` of $`L_1`, then $`b_j` lies in
+$`t^i L_2` whenever $`a_j \le -i`. -/
 private theorem coe_mem_zpow_smul_of_le {ι : Type*} {ϖ : R} {π : Kˣ}
     (hπ : (π : K) = algebraMap R K ϖ) (b : Basis ι R L) (c : Basis ι R M) (a : ι → ℤ)
     (h : ∀ j, (c j : V) = algebraMap R K ϖ ^ a j • (b j : V)) {i : ℤ} {j : ι} (hj : a j ≤ -i) :
@@ -135,8 +142,8 @@ private theorem coe_mem_zpow_smul_of_le {ι : Type*} {ϖ : R} {π : Kˣ}
   exact zpow_smul_le_zpow_smul hπ (by omega) M hb
 
 variable (K) in
-/-- If `t ^ aⱼ • bⱼ` is a basis of `L₂` for a basis `b` of `L₁`, the coordinate along `bⱼ` of a
-vector of `L₁ ∩ t ^ i L₂` lies in `𝔪` whenever `aⱼ > -i`. -/
+/-- If $`t^a_j \cdot b_j` is a basis of $`L_2` for a basis {lean}`b` of $`L_1`, the coordinate along
+$`b_j` of a vector of $`L_1 \cap t^i L_2` lies in $`\mathfrak{m}` whenever $`a_j > -i`. -/
 private theorem repr_mem_maximalIdeal [L.IsFullLattice K] {ι : Type*} {ϖ : R}
     (hϖ : Irreducible ϖ) {π : Kˣ} (hπ : (π : K) = algebraMap R K ϖ) (b : Basis ι R L)
     (c : Basis ι R M) (a : ι → ℤ) (h : ∀ j, (c j : V) = algebraMap R K ϖ ^ a j • (b j : V))
@@ -165,8 +172,9 @@ private theorem repr_mem_maximalIdeal [L.IsFullLattice K] {ι : Type*} {ϖ : R}
   exact Ideal.mul_mem_right _ _ ((mem_maximalIdeal _).2 hϖ.not_isUnit)
 
 variable (K) in
-/-- **The trace filtration in adapted bases.** If `t ^ aⱼ • bⱼ` is a basis of `L₂` for a basis `b`
-of `L₁`, then `trFil^i` is spanned by the classes of the `bⱼ` with `aⱼ ≤ -i`. -/
+/-- *The trace filtration in adapted bases.* If $`t^a_j \cdot b_j` is a basis of $`L_2` for a basis
+{lean}`b` of $`L_1`, then $`\operatorname{trFil}^i` is spanned by the classes of the $`b_j` with
+$`a_j \le -i`. -/
 theorem traceFiltration_eq_span_of_basis [L.IsFullLattice K] {ι : Type*} {ϖ : R}
     (hϖ : Irreducible ϖ) (b : Basis ι R L) (c : Basis ι R M) (a : ι → ℤ)
     (h : ∀ j, (c j : V) = algebraMap R K ϖ ^ a j • (b j : V)) (i : ℤ) :
@@ -200,8 +208,8 @@ theorem traceFiltration_eq_span_of_basis [L.IsFullLattice K] {ι : Type*} {ϖ : 
 variable [L.IsFullLattice K] [M.IsFullLattice K]
 
 variable (K L M) in
-/-- For some basis `b` of `L₁` indexed by the elementary divisors `aⱼ`, every `trFil^i` is spanned
-by the classes of the `bⱼ` with `aⱼ ≤ -i`. -/
+/-- For some basis $`b` of $`L_1` indexed by the elementary divisors $`a_j`, every
+$`\operatorname{trFil}^i` is spanned by the classes of the $`b_j` with $`a_j \le -i`. -/
 private theorem exists_basis_traceFiltration_eq_span :
     ∃ (a : Fin (finrank K V) → ℤ) (b : Basis (Fin (finrank K V)) R L),
       L.latticeElementaryDivisors K M = Finset.univ.val.map a ∧
@@ -214,8 +222,8 @@ private theorem exists_basis_traceFiltration_eq_span :
   exact ⟨a, b, hD, fun j ↦ hD ▸ Multiset.mem_map_of_mem _ (Finset.mem_univ_val j),
     traceFiltration_eq_span_of_basis K ht b c a h⟩
 
-/-- **Jumps of the trace filtration.** The dimension of `trFil^i` over the residue field is the
-number of elementary divisors `aⱼ` of the two lattices with `aⱼ ≤ -i`. -/
+/-- *Jumps of the trace filtration.* The dimension of $`\operatorname{trFil}^i` over the residue
+field is the number of elementary divisors $`a_j` of the two lattices with $`a_j \le -i`. -/
 theorem finrank_traceFiltration (i : ℤ) :
     finrank (R ⧸ maximalIdeal R) (L.traceFiltration K M i) =
       ((L.latticeElementaryDivisors K M).filter (· ≤ -i)).card := by
@@ -225,16 +233,16 @@ theorem finrank_traceFiltration (i : ℤ) :
     Subtype.val_injective)).trans ?_
   simp [Multiset.filter_map, ← Finset.filter_val, Fintype.card_subtype, -Fin.univ_val_map]
 
-/-- The trace filtration is everything at indices `i` with every elementary divisor at most
-`-i`. -/
+/-- The trace filtration is everything at indices {lean}`i` with every elementary divisor at most
+$`-i`. -/
 theorem traceFiltration_eq_top_of_forall_le {i : ℤ}
     (h : ∀ a ∈ L.latticeElementaryDivisors K M, a ≤ -i) : L.traceFiltration K M i = ⊤ := by
   obtain ⟨a, b, -, ha, hspan⟩ := exists_basis_traceFiltration_eq_span K L M
   have huniv : {j | a j ≤ -i} = Set.univ := Set.eq_univ_of_forall fun j ↦ h _ (ha j)
   rw [hspan, huniv, Set.image_univ, b.span_mk_smul_top]
 
-/-- The trace filtration vanishes at indices `i` with every elementary divisor greater than
-`-i`. -/
+/-- The trace filtration vanishes at indices {lean}`i` with every elementary divisor greater than
+$`-i`. -/
 theorem traceFiltration_eq_bot_of_forall_lt {i : ℤ}
     (h : ∀ a ∈ L.latticeElementaryDivisors K M, -i < a) : L.traceFiltration K M i = ⊥ := by
   obtain ⟨a, b, -, ha, hspan⟩ := exists_basis_traceFiltration_eq_span K L M
@@ -251,7 +259,7 @@ theorem traceFiltration_self_eq_top_of_nonpos {i : ℤ} (hi : i ≤ 0) : L.trace
 
 variable (K L) in
 /-- For two equal lattices the trace filtration vanishes at positive indices, so its only jump
-is at `0`. -/
+is at $`0`. -/
 theorem traceFiltration_self_eq_bot_of_pos {i : ℤ} (hi : 0 < i) : L.traceFiltration K L i = ⊥ :=
   traceFiltration_eq_bot_of_forall_lt fun a ha ↦ by
     rw [latticeElementaryDivisors_self] at ha

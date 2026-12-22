@@ -22,10 +22,10 @@ set_option doc.verso true
 
 For a commutative ring $`R`, the character module
 $`E_R = \operatorname{Hom}_{\mathbb{Z}}(R, \mathbb{Q}/\mathbb{Z})` is an $`R`-module through
-`(r • χ) s = χ (r s)`. A character $`\chi` is a *Matlis generator* when its kernel contains no
-nonzero ideal of $`R`. Since the kernel of $`r \mapsto r \cdot \chi` is an ideal on which $`\chi`
-vanishes, and every ideal on which $`\chi` vanishes lies in that kernel, this says exactly that
-$`r \mapsto r \cdot \chi` is injective.
+$`(r \cdot \chi)(s) = \chi(r s)`. A character $`\chi` is a *Matlis generator* when its kernel
+contains no nonzero ideal of $`R`. Since the kernel of $`r \mapsto r \cdot \chi` is an ideal on
+which $`\chi` vanishes, and every ideal on which $`\chi` vanishes lies in that kernel, this says
+exactly that $`r \mapsto r \cdot \chi` is injective.
 
 When $`R` is finite, $`E_R` has as many elements as $`R`, so a Matlis generator makes
 $`r \mapsto r \cdot \chi` an isomorphism $`R \simeq E_R` of $`R`-modules, and any two Matlis
@@ -37,7 +37,7 @@ whole socle, so the proof that a Matlis generator exists takes a character that 
 nonzero socle element.
 
 For a finite self-injective coefficient ring $`R` of residue characteristic $`p`, the characters
-land in $`\mathbb{Q}_p/\mathbb{Z}_p`, and a Matlis generator `λ` is the trace that turns the
+land in $`\mathbb{Q}_p/\mathbb{Z}_p`, and a Matlis generator $`\lambda` is the trace that turns the
 additive Cartier dual $`\operatorname{Hom}_{\mathbb{Z}}(A, \mathbb{Q}_p/\mathbb{Z}_p)` of a finite
 $`R`-module $`A` into its $`R`-linear dual $`\operatorname{Hom}_R(A, R)`. This is the comparison
 through which Burns, Sakamoto and Sano state Poitou–Tate duality and Selmer sequences $`R`-linearly
@@ -47,8 +47,9 @@ over arbitrary finite self-injective coefficient rings.
 
 * {forward}`CharacterModule.IsMatlisGenerator`: no nonzero ideal lies in the kernel of the
   character.
-* {forward}`CharacterModule.IsMatlisGenerator.linearEquiv`: over a finite ring, the isomorphism
-  `R ≃ₗ[R] CharacterModule R`, $`r \mapsto r \cdot \chi`, given by a Matlis generator $`\chi`.
+* {forward}`CharacterModule.IsMatlisGenerator.linearEquiv`: over a finite ring, the $`R`-linear
+  isomorphism $`R \simeq \operatorname{CharacterModule}(R)`, $`r \mapsto r \cdot \chi`, given by a
+  Matlis generator $`\chi`.
 
 ## Main results
 

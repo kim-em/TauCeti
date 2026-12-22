@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Module.LinearMap.DivisionRing
 
+set_option doc.verso true
+
 /-!
 # Composition with linear functionals on division semirings
 

@@ -8,46 +8,53 @@ module
 public import Mathlib.Topology.Instances.AddCircle.Real
 public import TauCeti.Algebra.Module.ZLattice.Rank
 import TauCeti.LinearAlgebra.Basis.SumExtend
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Quotients by discrete subgroups are cylinders `Tʳ × ℝⁿ⁻ʳ`
+# Quotients by discrete subgroups are cylinders $`T^r \times \mathbb{R}^{n-r}`
 
-Let `L` be a discrete subgroup of a finite-dimensional real normed space `E` of dimension `n`.
-It need not span `E`. Then `L` is a free abelian group of some rank `r`, a `ℤ`-basis of `L` is
-linearly independent over `ℝ`, and completing it to a real basis of `E` gives coordinates in which
-`L` is the standard lattice `ℤʳ × 0`. Reducing the first `r` coordinates modulo one identifies
-the quotient with a cylinder:
+Let $`L` be a discrete subgroup of a finite-dimensional real normed space $`E` of dimension $`n`. It
+need not span $`E`. Then $`L` is a free abelian group of some rank $`r`, a $`\mathbb{Z}`-basis of
+$`L` is linearly independent over $`\mathbb{R}`, and completing it to a real basis of $`E` gives
+coordinates in which $`L` is the standard lattice $`\mathbb{Z}^r \times 0`. Reducing the first $`r`
+coordinates modulo one identifies the quotient with a cylinder:
 
-`E ⧸ L ≃ₜ+ (ℝ / ℤ)ʳ × ℝⁿ⁻ʳ`.
+$`E / L \simeq_{t+} (\mathbb{R} / \mathbb{Z})^r \times \mathbb{R}^{n-r}`.
 
-For a full lattice (`r = n`) this is the torus of `Module.Basis.quotientLatticeEquiv`. Unlike that
-case, the quotient need not be compact, so the inverse map is shown continuous by openness of the
-coordinate map rather than by compactness.
+For a full lattice ($`r = n`) this is the torus of
+{name (scope := "TauCeti.Algebra.Module.ZLattice.Quotient")}`Module.Basis.quotientLatticeEquiv`.
+Unlike that case, the quotient need not be compact, so the inverse map is shown continuous by
+openness of the coordinate map rather than by compactness.
 
 ## Main definitions
 
-* `Module.Basis.cylinderCoordinates B`: for a real basis `B` of `E` indexed by `ι ⊕ κ`, the
-  continuous homomorphism `E → (ℝ / ℤ)^ι × ℝ^κ` taking the `ι`-coordinates modulo one and keeping
-  the `κ`-coordinates.
-* `Module.Basis.quotientCylinderEquiv B hL`: if `L` is the integer span of the vectors `B (inl i)`,
-  the induced isomorphism of topological groups `E ⧸ L ≃ₜ+ (ℝ / ℤ)^ι × ℝ^κ`.
+* {forward}`Module.Basis.cylinderCoordinates` $`B`: for a real basis $`B` of $`E` indexed by
+  $`\iota \oplus \kappa`, the continuous homomorphism
+  $`E \to (\mathbb{R} / \mathbb{Z})^{\iota} \times \mathbb{R}^{\kappa}` taking the
+  $`\iota`-coordinates modulo one and keeping the $`\kappa`-coordinates.
+* {forward}`Module.Basis.quotientCylinderEquiv` applied to $`B` and $`hL`: if $`L` is the integer
+  span of the vectors $`B(\operatorname{inl}(i))`, the induced isomorphism of topological groups
+  $`E / L \simeq_{t+} (\mathbb{R} / \mathbb{Z})^{\iota} \times \mathbb{R}^{\kappa}`.
 
 ## Main results
 
-* `Module.Basis.ker_cylinderCoordinates`: the kernel of the cylinder coordinates is the integer
-  span of the vectors `B (inl i)`.
-* `AddSubgroup.exists_basis_span_range_comp_inl_eq`: a discrete subgroup of rank `r` is the integer
-  span of the first `r` vectors of a real basis of `E`.
-* `AddSubgroup.nonempty_quotient_continuousAddEquiv_unitAddTorus_prod`: the quotient by a discrete
-  subgroup of rank `r` is isomorphic, as a topological group, to `(ℝ / ℤ)ʳ × ℝⁿ⁻ʳ`.
+* {forward}`Module.Basis.ker_cylinderCoordinates`: the kernel of the cylinder coordinates is the
+  integer span of the vectors $`B(\operatorname{inl}(i))`.
+* {forward}`AddSubgroup.exists_basis_span_range_comp_inl_eq`: a discrete subgroup of rank $`r` is
+  the integer span of the first $`r` vectors of a real basis of $`E`.
+* {forward}`AddSubgroup.nonempty_quotient_continuousAddEquiv_unitAddTorus_prod`: the quotient by a
+  discrete subgroup of rank $`r` is isomorphic, as a topological group, to
+  $`(\mathbb{R} / \mathbb{Z})^r \times \mathbb{R}^{n-r}`.
 
 ## References
 
-* N. Bourbaki, *General Topology*, Chapter VII, § 1, no. 2, Theorem 2 (closed subgroups of `ℝⁿ`,
-  in particular discrete ones, and the corresponding quotients).
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
-  Mathematics 60, Springer, 1989, Section 49 (discrete subgroups of `ℝⁿ` and the quotients
-  `Tʳ × ℝⁿ⁻ʳ`).
+* N. Bourbaki, _General Topology_, Chapter VII, § 1, no. 2, Theorem 2 (closed subgroups of
+  $`\mathbb{R}^n`, in particular discrete ones, and the corresponding quotients).
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
+  Mathematics 60, Springer, 1989, Section 49 (discrete subgroups of $`\mathbb{R}^n` and the
+  quotients $`T^r \times \mathbb{R}^{n-r}`).
 -/
 
 public section
@@ -61,8 +68,8 @@ namespace Module.Basis
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {ι κ : Type*} (B : Basis (ι ⊕ κ) ℝ E)
 
-/-- Cylinder coordinates for a real basis indexed by `ι ⊕ κ`: the `ι`-coordinates reduced modulo
-one, and the `κ`-coordinates. -/
+/-- Cylinder coordinates for a real basis indexed by $`\iota \oplus \kappa`: the
+{lean}`ι`-coordinates reduced modulo one, and the {lean}`κ`-coordinates. -/
 def cylinderCoordinates : E →ₜ+ UnitAddTorus ι × (κ → ℝ) where
   toFun x := (fun i ↦ (B.repr x (.inl i) : UnitAddCircle), fun k ↦ B.repr x (.inr k))
   map_zero' := by ext <;> simp
@@ -83,8 +90,8 @@ theorem cylinderCoordinates_apply_snd (x : E) (k : κ) :
     (B.cylinderCoordinates x).2 k = B.repr x (.inr k) :=
   (rfl)
 
-/-- The vectors with integral `ι`-coordinates and vanishing `κ`-coordinates are exactly the
-integer combinations of the vectors `B (inl i)`. -/
+/-- The vectors with integral {lean}`ι`-coordinates and vanishing {lean}`κ`-coordinates are exactly
+the integer combinations of the vectors $`B(\operatorname{inl}(i))`. -/
 @[simp]
 theorem ker_cylinderCoordinates :
     (B.cylinderCoordinates : E →+ UnitAddTorus ι × (κ → ℝ)).ker =
@@ -151,8 +158,10 @@ theorem isOpenMap_cylinderCoordinates : IsOpenMap B.cylinderCoordinates := by
 
 variable {L : AddSubgroup E} (hL : L = (span ℤ (Set.range (B ∘ Sum.inl))).toAddSubgroup)
 
-/-- If `L` is the integer span of the vectors `B (inl i)`, cylinder coordinates identify `E ⧸ L`
-with `(ℝ / ℤ)^ι × ℝ^κ` as topological groups. -/
+/-- If {lean}`L` is the integer span of the vectors $`B(\operatorname{inl}(i))`, cylinder
+coordinates identify $`E / L` with $`(\mathbb{R} / \mathbb{Z})^{\iota} \times \mathbb{R}^{\kappa}`
+as topological groups.
+-/
 def quotientCylinderEquiv : (E ⧸ L) ≃ₜ+ UnitAddTorus ι × (κ → ℝ) :=
   let e := QuotientAddGroup.liftEquiv L B.cylinderCoordinates_surjective
     (hL.trans B.ker_cylinderCoordinates.symm)
@@ -173,8 +182,8 @@ theorem quotientCylinderEquiv_apply_mk (x : E) :
   QuotientAddGroup.liftEquiv_mk L B.cylinderCoordinates_surjective
     (hL.trans B.ker_cylinderCoordinates.symm) x
 
-/-- The inverse cylinder coordinates send reduced coordinates `x` and coordinates `y` to the class
-of the vector with real coordinates `x` and `y` in the basis `B`. -/
+/-- The inverse cylinder coordinates send reduced coordinates {lean}`x` and coordinates {lean}`y` to
+the class of the vector with real coordinates {lean}`x` and {lean}`y` in the basis {lean}`B`. -/
 @[simp]
 theorem quotientCylinderEquiv_symm_apply [Finite ι] [Finite κ] (x : ι → ℝ) (y : κ → ℝ) :
     (B.quotientCylinderEquiv hL).symm (fun i ↦ (x i : UnitAddCircle), y) =
@@ -194,9 +203,9 @@ namespace AddSubgroup
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   (L : AddSubgroup E) [DiscreteTopology L]
 
-/-- **Adapted bases of discrete subgroups.** A discrete subgroup `L` of rank `r` of a real space of
-dimension `n` is the integer span of the first `r` vectors of a real basis indexed by
-`Fin r ⊕ Fin (n - r)`. -/
+/-- *Adapted bases of discrete subgroups.* A discrete subgroup {lean}`L` of rank $`r` of a real
+space of dimension $`n` is the integer span of the first $`r` vectors of a real basis indexed by
+{forward_lean}`Fin r ⊕ Fin (n - r)`. -/
 theorem exists_basis_span_range_comp_inl_eq :
     ∃ B : Basis (Fin (finrank ℤ L.toIntSubmodule) ⊕
         Fin (finrank ℝ E - finrank ℤ L.toIntSubmodule)) ℝ E,
@@ -229,9 +238,9 @@ theorem exists_basis_span_range_comp_inl_eq :
     simp [B₀]
   rw [hB, hspan, AddSubgroup.toIntSubmodule_toAddSubgroup]
 
-/-- **The quotient by a discrete subgroup is a cylinder.** If `L` is a discrete subgroup of rank `r`
-of a real space `E` of dimension `n`, then `E ⧸ L` is isomorphic as a topological group to
-`(ℝ / ℤ)ʳ × ℝⁿ⁻ʳ`. -/
+/-- *The quotient by a discrete subgroup is a cylinder.* If {lean}`L` is a discrete subgroup of rank
+$`r` of a real space {lean}`E` of dimension $`n`, then $`E / L` is isomorphic as a topological group
+to $`(\mathbb{R} / \mathbb{Z})^r \times \mathbb{R}^{n-r}`. -/
 theorem nonempty_quotient_continuousAddEquiv_unitAddTorus_prod :
     Nonempty ((E ⧸ L) ≃ₜ+ UnitAddTorus (Fin (finrank ℤ L.toIntSubmodule)) ×
       (Fin (finrank ℝ E - finrank ℤ L.toIntSubmodule) → ℝ)) :=

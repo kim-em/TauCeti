@@ -10,11 +10,13 @@ public import Mathlib.LinearAlgebra.TensorProduct.Decomposition
 import TauCeti.Algebra.DirectSum.BaseChange
 import TauCeti.LinearAlgebra.TensorProduct.Submodule
 
+set_option doc.verso true
+
 /-!
 # Scalar extension of internal gradings
 
 An internal grading extends along any homomorphism of commutative semirings. Its pieces are
-Mathlib's scalar-extended submodules; their internality is `DirectSum.IsInternal.baseChange`.
+Mathlib's scalar-extended submodules; their internality is {name}`DirectSum.IsInternal.baseChange`.
 Thus no flatness hypothesis is needed.
 
 Homogeneous projections commute with pure tensors, and scalar extension preserves homogeneous

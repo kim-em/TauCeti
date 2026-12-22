@@ -10,30 +10,37 @@ public import TauCeti.Algebra.Module.GradedModule.Internal
 public import Mathlib.Algebra.BigOperators.Finprod
 public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 public import Mathlib.LinearAlgebra.Finsupp.Supported
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Grading finitely supported functions by assigned degrees
 
-For an arbitrary assignment `g : I → ι` of degrees in any type `ι`,
-`InternalGrading.finsupp A g` grades the free `A`-module on `I` by placing its `i`-th basis vector
-in degree `g i`. A homogeneous element has support in a single fibre of `g`. No finiteness or
-injectivity of `g` is required.
+For an arbitrary assignment $`g : I \to \iota` of degrees in any type $`\iota`,
+{forward}`TauCeti.InternalGrading.finsupp` applied to $`A` and $`g` grades the free $`A`-module on
+$`I` by placing its $`i`-th basis vector in degree $`g(i)`. A homogeneous element has support in a
+single fibre of $`g`. No finiteness or injectivity of $`g` is required.
 
 The internal direct sum gives every finitely supported function a unique finite homogeneous
-decomposition, including when several basis vectors have the same degree. This construction
-also applies after a linear change of coordinates, via `InternalGrading.map`.
+decomposition, including when several basis vectors have the same degree. This construction also
+applies after a linear change of coordinates, via
+{name (full := TauCeti.InternalGrading.map)}`InternalGrading.map`.
 
-Each piece is itself free: `InternalGrading.finsuppPieceBasis A g p` is its basis formed by the
-basis vectors of the indices of degree `p`. So its rank is the number of indices of degree `p`
-(`InternalGrading.finrank_finsupp_piece`), and for finitely many indices a sum of weights over the
-degrees, counted with the ranks of the pieces, is the sum of the weights of the degrees of the
-indices (`InternalGrading.finsum_finrank_finsupp_piece_smul`): this computes the Euler
-characteristic of a complex with a basis of homogeneous generators by counting generators.
-Coarsening the grading along a map `f` of index types gives the grading by `f ∘ g`
-(`InternalGrading.mem_coarsenGrading_finsupp_piece_iff`).
+Each piece is itself free: {forward}`TauCeti.InternalGrading.finsuppPieceBasis` applied to $`A`,
+$`g` and $`p` is its basis formed by the basis vectors of the indices of degree $`p`. So its rank is
+the number of indices of degree $`p`
+({forward (full := TauCeti.InternalGrading.finrank_finsupp_piece)}`InternalGrading.finrank_finsupp_piece`),
+and for finitely many indices a sum of weights over the degrees, counted with the ranks of the
+pieces, is the sum of the weights of the degrees of the indices
+({forward (full := TauCeti.InternalGrading.finsum_finrank_finsupp_piece_smul)}`InternalGrading.finsum_finrank_finsupp_piece_smul`):
+this computes the Euler characteristic of a complex with a basis of homogeneous generators by
+counting generators. Coarsening the grading along a map $`f` of index types gives the grading by
+$`f \circ g`
+({forward (full := TauCeti.InternalGrading.mem_coarsenGrading_finsupp_piece_iff)}`InternalGrading.mem_coarsenGrading_finsupp_piece_iff`).
 
-The construction uses Mathlib's `Finsupp.supported` submodules and
-`DirectSum.isInternal_submodule_of_iSupIndep_of_iSup_eq_top`.
+The construction uses Mathlib's {name}`Finsupp.supported` submodules and
+{name}`DirectSum.isInternal_submodule_of_iSupIndep_of_iSup_eq_top`.
 -/
 
 public section
@@ -42,8 +49,8 @@ namespace TauCeti.InternalGrading
 
 variable (A : Type*) [Ring A] {I ι : Type*} [DecidableEq ι] (g : I → ι)
 
-/-- The internal grading of the free module on `I` assigning its `i`-th basis vector
-degree `g i`. The degree-`p` piece consists of functions supported in the fibre of `p`. -/
+/-- The internal grading of the free module on {lean}`I` assigning its $`i`-th basis vector
+degree $`g(i)`. The degree-$`p` piece consists of functions supported in the fibre of $`p`. -/
 noncomputable def finsupp : InternalGrading A (I →₀ A) ι where
   piece p := Finsupp.supported A A {i | g i = p}
   isInternal := by
@@ -69,8 +76,8 @@ theorem finsupp_piece (p : ι) :
 
 variable {A g}
 
-/-- A finitely supported function has degree `p` exactly when every nonzero coordinate
-has assigned degree `p`. -/
+/-- A finitely supported function has degree {lean}`p` exactly when every nonzero coordinate
+has assigned degree {lean}`p`. -/
 @[simp]
 theorem mem_finsupp_piece_iff {p : ι} {c : I →₀ A} :
     c ∈ (finsupp A g).piece p ↔ ∀ i, c i ≠ 0 → g i = p := by
@@ -101,32 +108,33 @@ theorem single_mem_finsupp_piece_iff (i : I) (a : A) (p : ι) :
       · simp [hji] at hj
 
 variable (A g) in
-/-- The basis of the degree-`p` piece of `InternalGrading.finsupp A g` formed by the basis vectors
-`Finsupp.single i 1` of the indices `i` of degree `p`. -/
+/-- The basis of the degree-{lean}`p` piece of {lean}`InternalGrading.finsupp A g` formed by the
+basis vectors {forward_lean}`Finsupp.single i 1` of the indices $`i` of degree {lean}`p`. -/
 noncomputable def finsuppPieceBasis (p : ι) :
     Module.Basis {i // g i = p} A ((finsupp A g).piece p) :=
   .ofRepr (Finsupp.supportedEquivFinsupp {i | g i = p})
 
-/-- The basis vector of an index of degree `p` is its single coordinate. -/
+/-- The basis vector of an index of degree {lean}`p` is its single coordinate. -/
 @[simp]
 theorem coe_finsuppPieceBasis {p : ι} (i : {i // g i = p}) :
     (finsuppPieceBasis A g p i : I →₀ A) = Finsupp.single (i : I) 1 :=
   Finsupp.supportedEquivFinsupp_symm_single {i | g i = p} i 1
 
-/-- The coordinates of a homogeneous element in `finsuppPieceBasis` are its coefficients. -/
+/-- The coordinates of a homogeneous element in {name}`finsuppPieceBasis` are its coefficients. -/
 @[simp]
 theorem finsuppPieceBasis_repr_apply {p : ι} (x : (finsupp A g).piece p) (i : {i // g i = p}) :
     (finsuppPieceBasis A g p).repr x i = (x : I →₀ A) i :=
   (rfl)
 
-/-- The degree-`p` piece of the free module graded by `g` has rank the number of indices of degree
-`p`. -/
+/-- The degree-{lean}`p` piece of the free module graded by {lean}`g` has rank the number of indices
+of degree {lean}`p`. -/
 theorem finrank_finsupp_piece [StrongRankCondition A] (p : ι) :
     Module.finrank A ((finsupp A g).piece p) = Nat.card {i // g i = p} :=
   Module.finrank_eq_nat_card_basis (finsuppPieceBasis A g p)
 
-/-- For finitely many indices, a sum of weights `w` over the degrees, counted with the ranks of the
-pieces of the free module graded by `g`, is the sum of the weights of the degrees of the indices. -/
+/-- For finitely many indices, a sum of weights {lean}`w` over the degrees, counted with the ranks
+of the pieces of the free module graded by {lean}`g`, is the sum of the weights of the degrees of
+the indices. -/
 theorem finsum_finrank_finsupp_piece_smul [StrongRankCondition A] [Fintype I] {B : Type*}
     [AddCommMonoid B] (w : ι → B) :
     ∑ᶠ p, Module.finrank A ((finsupp A g).piece p) • w p = ∑ i, w (g i) := by
@@ -141,9 +149,9 @@ theorem finsum_finrank_finsupp_piece_smul [StrongRankCondition A] [Fintype I] {B
       simp [finrank_finsupp_piece] at hp
     simp
 
-/-- Coarsening the grading by `g` along a map `f : ι → κ` grades by `f ∘ g`: a finitely supported
-function lies in the coarsened piece of degree `k` exactly when every nonzero coordinate has an
-assigned degree in the fibre of `f` over `k`. -/
+/-- Coarsening the grading by {lean}`g` along a map $`f : \iota \to \kappa` grades by $`f \circ g`:
+a finitely supported function lies in the coarsened piece of degree {lean}`k` exactly when every
+nonzero coordinate has an assigned degree in the fibre of {lean}`f` over {lean}`k`. -/
 @[simp]
 theorem mem_coarsenGrading_finsupp_piece_iff {κ : Type*} {f : ι → κ} {k : κ} {c : I →₀ A} :
     c ∈ coarsenGrading (finsupp A g).piece f k ↔ ∀ i, c i ≠ 0 → f (g i) = k := by

@@ -11,6 +11,8 @@ public import TauCeti.RingTheory.TrivSqZeroExt
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import TauCeti.RingTheory.LocalRing.Socle
 
+set_option doc.verso true
+
 /-!
 # Socles of square-zero extensions of fields
 
@@ -20,7 +22,7 @@ to be self-injective because no single nonzero socle element generates the socle
 
 ## References
 
-* M. Auslander, I. Reiten and S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten and S. O. Smalø, _Representation Theory of Artin Algebras_,
   Proposition II.4.1, for the socle of an indecomposable injective module of finite length.
 -/
 

@@ -10,53 +10,58 @@ public import Mathlib.LinearAlgebra.FreeModule.Finite.Quotient
 public import Mathlib.LinearAlgebra.Quotient.Basic
 public import TauCeti.Algebra.Module.Submodule.Map
 import TauCeti.LinearAlgebra.Span.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Submodule intervals and quotients
 
 This file records the generic order correspondence between a submodule interval and submodules of
-the associated quotient, and the identifications of *subquotients* `↥B ⧸ A` that a linear map
-induces when it is injective or surjective.  The submodule-map facts behind these,
-`Submodule.mapIic_symm_apply` and `LinearMap.map_equivMapOfInjective_comap_subtype`, live in
-`TauCeti.Algebra.Module.Submodule.Map`.
+the associated quotient, and the identifications of _subquotients_ $`B / A` that a linear map
+induces when it is injective or surjective. The submodule-map facts behind these,
+{name}`Submodule.mapIic_symm_apply` and {name}`LinearMap.map_equivMapOfInjective_comap_subtype`,
+live in {module}`TauCeti.Algebra.Module.Submodule.Map`.
 
 ## Main declarations
 
-* `Submodule.subquotientEquivOfEqTop`: a subquotient `↥P ⧸ Q` with `P = ⊤` is `M ⧸ Q`.
-* `Submodule.iccOrderIsoQuotientOfMapEq`: the interval/quotient correspondence for a
+* {forward}`Submodule.subquotientEquivOfEqTop`: a subquotient $`P / Q` with $`P = \top` is $`M / Q`.
+* {forward}`Submodule.iccOrderIsoQuotientOfMapEq`: the interval/quotient correspondence for a
   specified copy of the lower endpoint inside the upper endpoint.
-* `LinearMap.mapSubquotientEquivOfInjective`: an injective linear map identifies the subquotient of
-  the images of two submodules with the subquotient of the two submodules themselves.
-* `LinearMap.comapSubquotientEquivOfSurjective`: a surjective linear map identifies the subquotient
-  of the preimages of two submodules with the subquotient of the two submodules themselves.
-* `LinearMap.quotientEquivRangeQuotientMap`: a linear map whose kernel lies below a submodule
-  identifies the quotient by that submodule with the corresponding quotient of its range, and
-  `LinearMap.ker_mkQ_comp_rangeRestrict` is the kernel computation behind it.
-* `Module.Basis.mem_span_range_smul_iff`: rescaling the vectors of a basis `b` by scalars `a i`,
-  a vector lies in the span of the `a i • b i` exactly when its `i`-th coordinate is divisible by
-  `a i`; `Module.Basis.mem_span_range_smul_comp_iff` is the same criterion for rescaled vectors
-  selected by an embedding `e`.
-* `Module.Basis.quotientSpanSMulEquiv`: the quotient by the span of the rescaled basis vectors
-  `a i • b i` is the product of the quotients of the ring by the principal ideals of the `a i`.
-  Unlike the diagonal-basis results below, the scalars may be zero divisors or zero.
-* `Submodule.eq_span_of_diagonal_basis`: a submodule with a basis diagonal relative to a family
-  of ambient vectors is the span of the rescaled vectors, so the results below are derived from
-  the rescaled-basis ones.
-* `Submodule.mem_iff_dvd_repr_of_diagonal_basis` and `Submodule.map_equivFun_eq_pi_span`:
-  a submodule with a specified diagonal basis consists of the vectors whose ambient coordinates
-  are divisible by the diagonal coefficients, so the ambient coordinate isomorphism carries it
-  onto the product of the principal ideals of those coefficients.
-* `Submodule.quotientEquivPiSpanOfBasis`: a quotient by a submodule with a specified diagonal
-  basis is a product of quotients of the ring by the principal ideals of the diagonal
+* {forward}`LinearMap.mapSubquotientEquivOfInjective`: an injective linear map identifies the
+  subquotient of the images of two submodules with the subquotient of the two submodules themselves.
+* {forward}`LinearMap.comapSubquotientEquivOfSurjective`: a surjective linear map identifies the
+  subquotient of the preimages of two submodules with the subquotient of the two submodules
+  themselves.
+* {forward}`LinearMap.quotientEquivRangeQuotientMap`: a linear map whose kernel lies below a
+  submodule identifies the quotient by that submodule with the corresponding quotient of its range,
+  and {forward}`LinearMap.ker_mkQ_comp_rangeRestrict` is the kernel computation behind it.
+* {forward}`Module.Basis.mem_span_range_smul_iff`: rescaling the vectors of a basis $`b` by scalars
+  $`a(i)`, a vector lies in the span of the $`a i \cdot b i` exactly when its $`i`-th coordinate is
+  divisible by $`a(i)`; {forward}`Module.Basis.mem_span_range_smul_comp_iff` is the same criterion
+  for rescaled vectors selected by an embedding $`e`.
+* {forward}`Module.Basis.quotientSpanSMulEquiv`: the quotient by the span of the rescaled basis
+  vectors $`a i \cdot b i` is the product of the quotients of the ring by the principal ideals of
+  the $`a(i)`. Unlike the diagonal-basis results below, the scalars may be zero divisors or zero.
+* {forward}`Submodule.eq_span_of_diagonal_basis`: a submodule with a basis diagonal relative to a
+  family of ambient vectors is the span of the rescaled vectors, so the results below are derived
+  from the rescaled-basis ones.
+* {forward}`Submodule.mem_iff_dvd_repr_of_diagonal_basis` and
+  {forward}`Submodule.map_equivFun_eq_pi_span`: a submodule with a specified diagonal basis consists
+  of the vectors whose ambient coordinates are divisible by the diagonal coefficients, so the
+  ambient coordinate isomorphism carries it onto the product of the principal ideals of those
   coefficients.
-* `Submodule.quotientEquivPiZModOfBasis`: over `ℤ`, such a quotient is a product of cyclic groups
-  with the specified diagonal orders.
+* {forward}`Submodule.quotientEquivPiSpanOfBasis`: a quotient by a submodule with a specified
+  diagonal basis is a product of quotients of the ring by the principal ideals of the diagonal
+  coefficients.
+* {forward}`Submodule.quotientEquivPiZModOfBasis`: over $`\mathbb{Z}`, such a quotient is a product
+  of cyclic groups with the specified diagonal orders.
 
 ## References
 
-The diagonal quotient construction follows Mathlib's
-`Submodule.quotientEquivPiSpan` and `Submodule.quotientEquivPiZMod`, with the bases and diagonal
-coefficients made explicit so an externally normalized Smith form can be retained.
+The diagonal quotient construction follows Mathlib's {name}`Submodule.quotientEquivPiSpan` and
+{name}`Submodule.quotientEquivPiZMod`, with the bases and diagonal coefficients made explicit so an
+externally normalized Smith form can be retained.
 -/
 
 public section
@@ -90,7 +95,8 @@ noncomputable def subquotientEquivOfEq
   subst hA hB
   rfl
 
-/-- A subquotient `↥P ⧸ Q` whose ambient submodule `P` is `⊤` is the quotient `M ⧸ Q`. -/
+/-- A subquotient $`P / Q` whose ambient submodule {lean}`P` is {lean}`(⊤ : Submodule R M)` is the
+quotient $`M / Q`. -/
 noncomputable def subquotientEquivOfEqTop
     {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
     {P : Submodule R M} (Q : Submodule R M) (hP : P = ⊤) :
@@ -98,7 +104,8 @@ noncomputable def subquotientEquivOfEqTop
   subst hP
   exact Submodule.Quotient.equiv _ _ Submodule.topEquiv (by ext; simp)
 
-/-- `Submodule.subquotientEquivOfEqTop` sends the class of `x` to the class of `x` in `M ⧸ Q`. -/
+/-- {name}`Submodule.subquotientEquivOfEqTop` sends the class of {lean}`x` to the class of {lean}`x`
+in $`M / Q`. -/
 @[simp] theorem subquotientEquivOfEqTop_mk
     {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
     {P : Submodule R M} (Q : Submodule R M) (hP : P = ⊤) (x : P) :
@@ -112,8 +119,8 @@ section Order
 
 variable {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
 
-/-- Submodules of `q` containing a submodule whose ambient image is `p` are the same as ambient
-submodules in the interval from `p` to `q`. -/
+/-- Submodules of {lean}`q` containing a submodule whose ambient image is {lean}`p` are the same as
+ambient submodules in the interval from {lean}`p` to {lean}`q`. -/
 private def iciSubmoduleOrderIsoIcc {p q : Submodule R M} (r : Submodule R q)
     (hr : r.map q.subtype = p) : Set.Ici r ≃o Set.Icc p q where
   toFun N := ⟨(q.mapIic N.val : Submodule R M), by
@@ -140,7 +147,8 @@ section Quotient
 
 variable {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
 
-/-- The interval correspondence for a specified copy `r` of the lower endpoint inside `q`. -/
+/-- The interval correspondence for a specified copy {lean}`r` of the lower endpoint inside
+{lean}`q`. -/
 def iccOrderIsoQuotientOfMapEq {p q : Submodule R M} (r : Submodule R q)
     (hr : r.map q.subtype = p) : Set.Icc p q ≃o Submodule R (q ⧸ r) :=
   (iciSubmoduleOrderIsoIcc r hr).symm.trans (comapMkQRelIso r).symm
@@ -160,8 +168,8 @@ theorem mk_mem_iccOrderIsoQuotientOfMapEq_iff {p q : Submodule R M} (r : Submodu
   rw [← r.mkQ_apply, ← mem_comap, hcomap, coe_iciSubmoduleOrderIsoIcc_symm_apply, mem_comap,
     subtype_apply]
 
-/-- An ambient representative belongs to the interval submodule corresponding to `Q` exactly
-when its quotient class belongs to `Q`. -/
+/-- An ambient representative belongs to the interval submodule corresponding to {lean}`Q` exactly
+when its quotient class belongs to {lean}`Q`. -/
 @[simp]
 theorem mem_iccOrderIsoQuotientOfMapEq_symm_apply_iff {p q : Submodule R M}
     (r : Submodule R q)
@@ -184,9 +192,10 @@ section Subquotient
 
 variable {R M N : Type*} [Ring R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 
-/-- **An injective linear map identifies subquotients.**  For arbitrary submodules `A`, `B` of `M`
-the subquotient cut out by the images `A.map f`, `B.map f` is the subquotient cut out by `A` and
-`B` themselves; for `A ≤ B` this reads `B.map f ⧸ A.map f ≃ₗ[R] B ⧸ A`. -/
+/-- *An injective linear map identifies subquotients.* For arbitrary submodules {lean}`A`, {lean}`B`
+of {lean}`M` the subquotient cut out by the images {lean}`A.map f`, {lean}`B.map f` is the
+subquotient cut out by {lean}`A` and {lean}`B` themselves; for $`A \le B` this reads
+an $`R`-linear equivalence between $`f(B) / f(A)` and $`B / A`. -/
 noncomputable def mapSubquotientEquivOfInjective (f : M →ₗ[R] N) (hf : Function.Injective f)
     (A B : Submodule R M) :
     (↥(B.map f) ⧸ Submodule.comap (B.map f).subtype (A.map f)) ≃ₗ[R]
@@ -194,8 +203,8 @@ noncomputable def mapSubquotientEquivOfInjective (f : M →ₗ[R] N) (hf : Funct
   (Submodule.Quotient.equiv _ _ (Submodule.equivMapOfInjective f hf B)
     (f.map_equivMapOfInjective_comap_subtype hf A B)).symm
 
-/-- `LinearMap.mapSubquotientEquivOfInjective` read on representatives: its inverse is induced by
-the restriction `Submodule.equivMapOfInjective` of `f` to `B`. -/
+/-- {name}`LinearMap.mapSubquotientEquivOfInjective` read on representatives: its inverse is induced
+by the restriction {name}`Submodule.equivMapOfInjective` of {lean}`f` to {lean}`B`. -/
 @[simp]
 theorem mapSubquotientEquivOfInjective_symm_apply (f : M →ₗ[R] N) (hf : Function.Injective f)
     (A B : Submodule R M) (x : ↥B) :
@@ -204,8 +213,9 @@ theorem mapSubquotientEquivOfInjective_symm_apply (f : M →ₗ[R] N) (hf : Func
   rw [mapSubquotientEquivOfInjective, LinearEquiv.symm_symm, Submodule.Quotient.equiv_apply,
     Submodule.mapQ_apply, LinearEquiv.coe_toLinearMap]
 
-/-- `LinearMap.mapSubquotientEquivOfInjective` read on representatives, in the forward direction:
-it undoes the restriction `Submodule.equivMapOfInjective` of `f` to `B`. -/
+/-- {name}`LinearMap.mapSubquotientEquivOfInjective` read on representatives, in the forward
+direction: it undoes the restriction {name}`Submodule.equivMapOfInjective` of {lean}`f` to
+{lean}`B`. -/
 @[simp]
 theorem mapSubquotientEquivOfInjective_apply (f : M →ₗ[R] N) (hf : Function.Injective f)
     (A B : Submodule R M) (x : ↥B) :
@@ -215,16 +225,18 @@ theorem mapSubquotientEquivOfInjective_apply (f : M →ₗ[R] N) (hf : Function.
   rw [← mapSubquotientEquivOfInjective_symm_apply f hf A B x,
     LinearEquiv.apply_symm_apply]
 
-/-- The kernel of `x ↦ f x mod A`, on the preimage of `B`, is the trace of the preimage of `A`. -/
+/-- The kernel of $`x \mapsto f(x) \bmod A`, on the preimage of {lean}`B`, is the trace of the
+preimage of {lean}`A`. -/
 theorem ker_mkQ_comp_submoduleComap (f : M →ₗ[R] N) (A B : Submodule R N) :
     LinearMap.ker ((Submodule.comap B.subtype A).mkQ ∘ₗ f.submoduleComap B)
       = Submodule.comap (B.comap f).subtype (A.comap f) := by
   ext x
   simp
 
-/-- **A surjective linear map identifies subquotients.**  For arbitrary submodules `A`, `B` of `N`
-the subquotient cut out by the preimages `A.comap f`, `B.comap f` is the subquotient cut out by `A`
-and `B` themselves; for `A ≤ B` this reads `B.comap f ⧸ A.comap f ≃ₗ[R] B ⧸ A`. -/
+/-- *A surjective linear map identifies subquotients.* For arbitrary submodules {lean}`A`, {lean}`B`
+of {lean}`N` the subquotient cut out by the preimages {lean}`A.comap f`, {lean}`B.comap f` is the
+subquotient cut out by {lean}`A` and {lean}`B` themselves; for $`A \le B` this reads
+an $`R`-linear equivalence between $`f^{-1}(B) / f^{-1}(A)` and $`B / A`. -/
 noncomputable def comapSubquotientEquivOfSurjective (f : M →ₗ[R] N) (hf : Function.Surjective f)
     (A B : Submodule R N) :
     (↥(B.comap f) ⧸ Submodule.comap (B.comap f).subtype (A.comap f)) ≃ₗ[R]
@@ -234,8 +246,8 @@ noncomputable def comapSubquotientEquivOfSurjective (f : M →ₗ[R] N) (hf : Fu
       ((Submodule.mkQ_surjective _).comp
         (LinearMap.submoduleComap_surjective_of_surjective f B hf)))
 
-/-- `LinearMap.comapSubquotientEquivOfSurjective` read on representatives: it is induced by the
-restriction `LinearMap.submoduleComap` of `f` to the preimage of `B`. -/
+/-- {name}`LinearMap.comapSubquotientEquivOfSurjective` read on representatives: it is induced by
+the restriction {name}`LinearMap.submoduleComap` of {lean}`f` to the preimage of {lean}`B`. -/
 @[simp]
 theorem comapSubquotientEquivOfSurjective_apply (f : M →ₗ[R] N) (hf : Function.Surjective f)
     (A B : Submodule R N) (x : ↥(B.comap f)) :
@@ -244,8 +256,9 @@ theorem comapSubquotientEquivOfSurjective_apply (f : M →ₗ[R] N) (hf : Functi
   rw [comapSubquotientEquivOfSurjective, LinearEquiv.trans_apply, Submodule.quotEquivOfEq_mk,
     LinearMap.quotKerEquivOfSurjective_apply_mk, LinearMap.comp_apply, Submodule.mkQ_apply]
 
-/-- `LinearMap.comapSubquotientEquivOfSurjective` read on representatives, in the inverse direction:
-it undoes the restriction `LinearMap.submoduleComap` of `f` to the preimage of `B`. -/
+/-- {name}`LinearMap.comapSubquotientEquivOfSurjective` read on representatives, in the inverse
+direction: it undoes the restriction {name}`LinearMap.submoduleComap` of {lean}`f` to the preimage
+of {lean}`B`. -/
 @[simp]
 theorem comapSubquotientEquivOfSurjective_symm_apply (f : M →ₗ[R] N) (hf : Function.Surjective f)
     (A B : Submodule R N) (x : ↥(B.comap f)) :
@@ -254,19 +267,19 @@ theorem comapSubquotientEquivOfSurjective_symm_apply (f : M →ₗ[R] N) (hf : F
   rw [← comapSubquotientEquivOfSurjective_apply f hf A B x,
     LinearEquiv.symm_apply_apply]
 
-/-- The kernel of the map from `M` to the quotient of the range of `f` by the image of `I` is
-exactly `I`, provided that `I` contains the kernel of `f`. -/
+/-- The kernel of the map from {lean}`M` to the quotient of the range of {lean}`f` by the image of
+{lean}`I` is exactly {lean}`I`, provided that {lean}`I` contains the kernel of {lean}`f`. -/
 theorem ker_mkQ_comp_rangeRestrict (f : M →ₗ[R] N) (I : Submodule R M)
     (hker : LinearMap.ker f ≤ I) :
     LinearMap.ker ((I.map f.rangeRestrict).mkQ.comp f.rangeRestrict) = I := by
   rw [LinearMap.ker_comp, Submodule.ker_mkQ]
   exact Submodule.comap_map_eq_self (by simpa using hker)
 
-/-- **A quotient above the kernel is the corresponding quotient of the range.**
+/-- *A quotient above the kernel is the corresponding quotient of the range.*
 
-If `ker f ≤ I`, the map `x ↦ f x` identifies `M / I` with the range of `f` modulo the
-image of `I`. This form of the first isomorphism theorem is useful when `f` is a representation
-with a controlled kernel. -/
+If {lean}`ker f ≤ I`, the map $`x \mapsto f x` identifies $`M / I` with the range of {lean}`f`
+modulo the image of {lean}`I`. This form of the first isomorphism theorem is useful when {lean}`f`
+is a representation with a controlled kernel. -/
 noncomputable def quotientEquivRangeQuotientMap (f : M →ₗ[R] N)
     (I : Submodule R M)
     (hker : LinearMap.ker f ≤ I) :
@@ -275,8 +288,8 @@ noncomputable def quotientEquivRangeQuotientMap (f : M →ₗ[R] N)
     (LinearMap.quotKerEquivOfSurjective _
       ((Submodule.mkQ_surjective _).comp f.surjective_rangeRestrict))
 
-/-- `LinearMap.quotientEquivRangeQuotientMap` sends the class of `x` to the class of `f x` in the
-range quotient. -/
+/-- {name}`LinearMap.quotientEquivRangeQuotientMap` sends the class of {lean}`x` to the class of
+{lean}`f x` in the range quotient. -/
 @[simp]
 theorem quotientEquivRangeQuotientMap_apply_mk (f : M →ₗ[R] N)
     (I : Submodule R M) (hker : LinearMap.ker f ≤ I) (x : M) :
@@ -286,8 +299,8 @@ theorem quotientEquivRangeQuotientMap_apply_mk (f : M →ₗ[R] N)
     Submodule.quotEquivOfEq_mk, LinearMap.quotKerEquivOfSurjective_apply_mk,
     LinearMap.comp_apply, Submodule.mkQ_apply]
 
-/-- `LinearMap.quotientEquivRangeQuotientMap` read in the inverse direction: the class of
-`f.rangeRestrict x` in the range quotient comes from the class of `x`. -/
+/-- {name}`LinearMap.quotientEquivRangeQuotientMap` read in the inverse direction: the class of
+{lean}`f.rangeRestrict x` in the range quotient comes from the class of {lean}`x`. -/
 @[simp]
 theorem quotientEquivRangeQuotientMap_symm_apply_mk (f : M →ₗ[R] N)
     (I : Submodule R M) (hker : LinearMap.ker f ≤ I) (x : M) :
@@ -310,8 +323,8 @@ section CommSemiring
 
 variable [CommSemiring R] [AddCommMonoid M] [Module R M]
 
-/-- A vector lies in the span of the rescaled basis vectors `a i • b i` exactly when, for every
-`i`, its `i`-th coordinate in `b` is divisible by `a i`. -/
+/-- A vector lies in the span of the rescaled basis vectors $`a i \cdot b i` exactly when, for every
+$`i`, its $`i`-th coordinate in {lean}`b` is divisible by $`a(i)`. -/
 theorem mem_span_range_smul_iff (b : Basis ι R M) (a : ι → R) {x : M} :
     x ∈ Submodule.span R (Set.range fun i ↦ a i • b i) ↔ ∀ i, a i ∣ b.repr x i := by
   constructor
@@ -335,9 +348,9 @@ theorem mem_span_range_smul_iff (b : Basis ι R M) (a : ι → R) {x : M} :
     rw [hq i, mul_comm, mul_smul]
     exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
 
-/-- **Membership in the span of rescaled selected basis vectors.** A vector lies in the span of
-the `a j • b (e j)` exactly when each coordinate along `e j` is divisible by `a j` and every
-coordinate off the range of `e` vanishes. -/
+/-- *Membership in the span of rescaled selected basis vectors.* A vector lies in the span of the
+$`a(j) \cdot b(e(j))` exactly when each coordinate along $`e(j)` is divisible by $`a(j)` and every
+coordinate off the range of {lean}`e` vanishes. -/
 theorem mem_span_range_smul_comp_iff {κ : Type*} (b : Basis ι R M) (e : κ ↪ ι) (a : κ → R)
     {x : M} :
     x ∈ Submodule.span R (Set.range fun j ↦ a j • b (e j)) ↔
@@ -358,8 +371,8 @@ theorem mem_span_range_smul_comp_iff {κ : Type*} (b : Basis ι R M) (e : κ ↪
       simpa [e.injective.extend_apply] using hdvd j
     · simp [Function.extend_apply' _ _ _ hi, hoff i fun ⟨j, hj⟩ ↦ hi ⟨j, hj⟩]
 
-/-- The coordinate isomorphism of a basis `b` carries the span of the rescaled basis vectors
-`a i • b i` onto the product of the principal ideals generated by the `a i`. -/
+/-- The coordinate isomorphism of a basis {lean}`b` carries the span of the rescaled basis vectors
+$`a i \cdot b i` onto the product of the principal ideals generated by the $`a(i)`. -/
 theorem map_equivFun_span_range_smul [Finite ι] (b : Basis ι R M) (a : ι → R) :
     Submodule.map (b.equivFun : M →ₗ[R] ι → R) (Submodule.span R (Set.range fun i ↦ a i • b i)) =
       Submodule.pi Set.univ fun i ↦ Ideal.span ({a i} : Set R) := by
@@ -377,9 +390,9 @@ end CommSemiring
 
 variable [CommRing R] [AddCommGroup M] [Module R M] [Finite ι]
 
-/-- **The quotient by a rescaled basis.** Reducing the `i`-th coordinate in `b` modulo `a i`
-identifies the quotient of `M` by the span of the vectors `a i • b i` with the product of the
-quotients of the ring by the principal ideals generated by the `a i`. -/
+/-- *The quotient by a rescaled basis.* Reducing the $`i`-th coordinate in {lean}`b` modulo $`a(i)`
+identifies the quotient of {lean}`M` by the span of the vectors $`a i \cdot b i` with the product of
+the quotients of the ring by the principal ideals generated by the $`a(i)`. -/
 noncomputable def quotientSpanSMulEquiv (b : Basis ι R M) (a : ι → R) :
     (M ⧸ Submodule.span R (Set.range fun i ↦ a i • b i)) ≃ₗ[R]
       ∀ i, R ⧸ Ideal.span ({a i} : Set R) :=
@@ -407,9 +420,9 @@ open Module
 
 variable {R M ι : Type*}
 
-/-- A submodule with a basis that is diagonal relative to a family `v` of ambient vectors, with
-diagonal coefficients `a i`, is the span of the rescaled vectors `a i • v i`. The family is usually
-an ambient basis, or the vectors of an ambient basis selected by an embedding. -/
+/-- A submodule with a basis that is diagonal relative to a family {lean}`v` of ambient vectors,
+with diagonal coefficients $`a(i)`, is the span of the rescaled vectors $`a i \cdot v i`. The family
+is usually an ambient basis, or the vectors of an ambient basis selected by an embedding. -/
 theorem eq_span_of_diagonal_basis [Semiring R] [AddCommMonoid M] [Module R M] (N : Submodule R M)
     (v : ι → M) (bN : Basis ι R N) {a : ι → R}
     (hdiag : ∀ i, (bN i : M) = a i • v i) :
@@ -445,7 +458,7 @@ variable [CommRing R] [AddCommGroup M] [Module R M] [Finite ι]
 /-- A quotient by a submodule with a specified diagonal basis is a product of quotients of the
 ring by the principal ideals generated by the diagonal coefficients.
 
-Unlike `Submodule.quotientEquivPiSpan`, this construction takes both bases and their diagonal
+Unlike {name}`Submodule.quotientEquivPiSpan`, this construction takes both bases and their diagonal
 coefficients as input. -/
 noncomputable def quotientEquivPiSpanOfBasis (N : Submodule R M)
     (b : Basis ι R M) (bN : Basis ι R N) (a : ι → R)
@@ -465,7 +478,7 @@ theorem quotientEquivPiSpanOfBasis_mk_apply (N : Submodule R M)
 
 /-- A quotient by a submodule with a specified diagonal basis is a product of cyclic groups.
 
-Unlike `Submodule.quotientEquivPiZMod`, this construction takes both bases and their diagonal
+Unlike {name}`Submodule.quotientEquivPiZMod`, this construction takes both bases and their diagonal
 coefficients as input. This lets a caller retain a normalized choice of Smith invariant factors
 rather than using the coefficients selected internally by Mathlib's basis-level Smith form. -/
 noncomputable def quotientEquivPiZModOfBasis (N : Submodule ℤ M)

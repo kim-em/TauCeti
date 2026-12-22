@@ -7,22 +7,26 @@ module
 
 public import Mathlib.RingTheory.MvPolynomial.Basic
 import Mathlib.Algebra.MvPolynomial.Coeff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ordered monomials in two variables
 
-The monomials `X 1 ^ a * X 0 ^ b` of `MvPolynomial (Fin 2) R`, with all powers of `X 1` to the left
-of all powers of `X 0`, are its monomial basis written in ordered form. This file records
-induction over ordered monomials and extensionality of linear and bilinear maps on ordered
-monomials. These are the forms in which ordered products, such as `TauCeti.affineStar`, are defined
-and compared.
+The monomials $`X(1)^a \cdot X(0)^b` of $`\operatorname{MvPolynomial}(\operatorname{Fin}(2), R)`,
+with all powers of $`X(1)` to the left of all powers of $`X(0)`, are its monomial basis written in
+ordered form. This file records induction over ordered monomials and extensionality of linear and
+bilinear maps on ordered monomials. These are the forms in which ordered products, such as
+{name (scope := "TauCeti.RingTheory.MvPolynomial.AffineStar")}`TauCeti.affineStar`, are defined and
+compared.
 
 ## Main results
 
-* `MvPolynomial.induction_on_X_one_pow_mul_X_zero_pow`: induction over ordered monomials.
-* `MvPolynomial.linearMap_ext_X_one_pow_mul_X_zero_pow`,
-  `MvPolynomial.linearMap_ext₂_X_one_pow_mul_X_zero_pow`: linear and bilinear maps agreeing on
-  ordered monomials are equal.
+* {forward}`MvPolynomial.induction_on_X_one_pow_mul_X_zero_pow`: induction over ordered monomials.
+* {forward}`MvPolynomial.linearMap_ext_X_one_pow_mul_X_zero_pow`,
+  {forward}`MvPolynomial.linearMap_ext₂_X_one_pow_mul_X_zero_pow`: linear and bilinear maps agreeing
+  on ordered monomials are equal.
 -/
 
 public section
@@ -32,7 +36,7 @@ namespace MvPolynomial
 variable {S : Type*} [CommSemiring S]
 
 /-- Induction on a polynomial in two variables through scalar multiples and sums of the ordered
-monomials `X 1 ^ a * X 0 ^ b`. -/
+monomials $`X(1)^a \cdot X(0)^b`. -/
 @[elab_as_elim]
 theorem induction_on_X_one_pow_mul_X_zero_pow {P : MvPolynomial (Fin 2) S → Prop}
     (p : MvPolynomial (Fin 2) S) (smul : ∀ (a : S) p, P p → P (a • p))
@@ -44,7 +48,7 @@ theorem induction_on_X_one_pow_mul_X_zero_pow {P : MvPolynomial (Fin 2) S → Pr
   | add p q hp hq => exact add p q hp hq
 
 /-- Two linear maps out of polynomials in two variables agree once they agree on the ordered
-monomials `X 1 ^ a * X 0 ^ b`. -/
+monomials $`X(1)^a \cdot X(0)^b`. -/
 theorem linearMap_ext_X_one_pow_mul_X_zero_pow {M : Type*} [AddCommMonoid M]
     [Module S M] {f g : MvPolynomial (Fin 2) S →ₗ[S] M}
     (h : ∀ a b : ℕ, f (X 1 ^ a * X 0 ^ b) = g (X 1 ^ a * X 0 ^ b)) : f = g :=
@@ -52,7 +56,7 @@ theorem linearMap_ext_X_one_pow_mul_X_zero_pow {M : Type*} [AddCommMonoid M]
     simpa [coe_basisMonomials, monomial_fin_two, mul_comm] using h (s 1) (s 0)
 
 /-- Two bilinear maps out of polynomials in two variables agree once they agree on pairs of
-ordered monomials `X 1 ^ a * X 0 ^ b`, `X 1 ^ c * X 0 ^ d`. -/
+ordered monomials $`X(1)^a \cdot X(0)^b`, $`X(1)^c \cdot X(0)^d`. -/
 theorem linearMap_ext₂_X_one_pow_mul_X_zero_pow {M : Type*} [AddCommMonoid M]
     [Module S M] {f g : MvPolynomial (Fin 2) S →ₗ[S] MvPolynomial (Fin 2) S →ₗ[S] M}
     (h : ∀ a b c d : ℕ, f (X 1 ^ a * X 0 ^ b) (X 1 ^ c * X 0 ^ d) =

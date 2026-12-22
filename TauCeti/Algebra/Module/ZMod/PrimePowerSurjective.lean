@@ -12,48 +12,61 @@ import Mathlib.Algebra.Field.ZMod
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import TauCeti.Algebra.Group.Submonoid.Membership
 import TauCeti.Data.ZMod.Cast
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Surjectivity onto `(ι → ZMod (p ^ ν))` from reduction modulo `p`
+# Surjectivity onto {forward_lean}`(ι → ZMod (p ^ ν))` from reduction modulo $`p`
 
-In `ZMod (p ^ ν)`, the element `(p : ZMod (p ^ ν))` is nilpotent (`p ^ ν = 0`). Consequently, for
-any index type `ι` (not necessarily finite) and any `p ν : ℕ`, if an additive submonoid `S` of
-`ι → ZMod (p ^ ν)` surjects onto `ι → ZMod p` under coordinatewise `ZMod.cast`, then every
-`v : ι → ZMod (p ^ ν)` is congruent modulo `p ^ k` to an element of `S` for all `k` by induction
-on `k`, and taking `k = ν` gives `S = ⊤` (`AddSubmonoid.eq_top_of_surjective_cast`, via the
-general nilpotent lifting lemma `AddSubmonoid.eq_top_of_forall_exists_add_nsmul`).
+In {forward_lean}`ZMod (p ^ ν)`, the element {forward_lean}`(p : ZMod (p ^ ν))` is nilpotent
+($`p^{\nu} = 0`). Consequently, for any index type $`\iota` (not necessarily finite) and any
+$`p \nu : \mathbb{N}`, if an additive submonoid $`S` of {forward_lean}`ι → ZMod (p ^ ν)` surjects
+onto {forward_lean}`ι → ZMod p` under coordinatewise {name}`ZMod.cast`, then every
+{forward_lean}`(v : ι → ZMod (p ^ ν))` is congruent modulo $`p^k` to an element of $`S` for all $`k`
+by induction on $`k`, and taking $`k = \nu` gives $`S = \top`
+({forward}`AddSubmonoid.eq_top_of_surjective_cast`, via the general nilpotent lifting lemma
+{name}`AddSubmonoid.eq_top_of_forall_exists_add_nsmul`).
 
-It follows immediately that an additive homomorphism `f : A →+ ι → ZMod (p ^ ν)` is surjective as
-soon as its reduction modulo `p` is surjective (`AddMonoidHom.surjective_of_surjective_cast`).
-When `p` is prime and `ι` is finite, a family `ψ : ι → A →+ ZMod (p ^ ν)` whose reductions modulo
-`p` are `ZMod p`-linearly independent induces a surjective map `fun a i ↦ ψ i a`
-(`LinearIndependent.surjective_pi_of_cast`).
+It follows immediately that an additive homomorphism $`f` from $`A` to
+{forward_lean}`ι → ZMod (p ^ ν)` is surjective as soon as its reduction modulo $`p` is surjective
+({forward}`AddMonoidHom.surjective_of_surjective_cast`). When $`p` is prime and $`\iota` is finite,
+a family $`(\psi_i)_{i \in \iota}`, additive maps from $`A` to {forward_lean}`ZMod (p ^ ν)`, whose
+reductions modulo $`p` are {forward_lean}`ZMod p`-linearly independent induces a surjective map
+$`a \mapsto (\psi_i(a))_{i \in \iota}` ({forward}`LinearIndependent.surjective_pi_of_cast`).
 
 ## Main results
 
-* `AddSubmonoid.eq_top_of_surjective_cast`: an additive submonoid of `ι → ZMod (p ^ ν)` surjecting
-  onto `ι → ZMod p` under coordinatewise `ZMod.cast` equals `⊤`.
-* `AddMonoidHom.surjective_of_surjective_cast`: an additive homomorphism `A →+ ι → ZMod (p ^ ν)`
-  is surjective if its reduction modulo `p` is surjective.
-* `LinearIndependent.surjective_pi_of_cast`: for prime `p` and finite `ι`, a family of additive
-  homomorphisms `ψ : ι → A →+ ZMod (p ^ ν)` whose reductions modulo `p` are `ZMod p`-linearly
-  independent gives a surjective map `A → (ι → ZMod (p ^ ν))`.
+* {forward}`AddSubmonoid.eq_top_of_surjective_cast`: an additive submonoid of
+  {forward_lean}`ι → ZMod (p ^ ν)` surjecting onto {forward_lean}`ι → ZMod p` under coordinatewise
+  {name}`ZMod.cast` equals $`\top`.
+* {forward}`AddMonoidHom.surjective_of_surjective_cast`: an additive homomorphism from $`A` to
+  {forward_lean}`ι → ZMod (p ^ ν)` is surjective if its reduction modulo $`p` is surjective.
+* {forward}`LinearIndependent.surjective_pi_of_cast`: for prime $`p` and finite $`\iota`, a family
+  of additive homomorphisms $`(\psi_i)_{i \in \iota}`, additive maps from $`A` to
+  {forward_lean}`ZMod (p ^ ν)`, whose reductions modulo $`p` are {forward_lean}`ZMod p`-linearly
+  independent gives a surjective map {forward_lean}`A → (ι → ZMod (p ^ ν))`.
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC), `grh/src/New/Congruences/FirstOrder/TrianglePrimes.lean`
-(`New.Selmer.surjective_of_linearIndependent_cast`), generalized by dropping `[Fact p.Prime]`,
-`0 < ν`, and `[Finite ι]` from the lifting criterion (replacing Nakayama's lemma by direct
-nilpotent induction on `p ^ k`), weakening `[Group A]` to `[AddZeroClass A]` (and `AddSubgroup` to
-`AddSubmonoid`), and dropping `0 < ν` and `[Fintype ι]` (to `[Finite ι]`) in the
-linear-independence corollary.
+Adapted from grh-lean (https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1],
+Apache 2.0, Copyright 2026 Anthropic, PBC),
+[grh/src/New/Congruences/FirstOrder/TrianglePrimes.lean][TrianglePrimes] (the source's surjectivity
+lemma for linearly independent reductions in its New.Selmer namespace), generalized by dropping
+{forward_lean}`[Fact (Nat.Prime p)]`, $`0 < \nu`, and {forward_lean}`[Finite ι]` from the lifting
+criterion (replacing Nakayama's lemma by direct nilpotent induction on $`p^k`), weakening
+{forward_lean}`[Group A]` to {forward_lean}`[AddZeroClass A]` (and {name}`AddSubgroup` to
+{name}`AddSubmonoid`), and dropping $`0 < \nu` and {forward_lean}`[Fintype ι]` (to
+{forward_lean}`[Finite ι]`) in the linear-independence corollary.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[TrianglePrimes]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FirstOrder/TrianglePrimes.lean
 -/
 
 public section
 
-/-- An additive submonoid `S` of `ι → ZMod (p ^ ν)` that surjects onto `ι → ZMod p` under
-coordinatewise `ZMod.cast` is all of `ι → ZMod (p ^ ν)`. -/
+/-- An additive submonoid {lean}`S` of {lean}`ι → ZMod (p ^ ν)` that surjects onto
+{lean}`ι → ZMod p` under coordinatewise {name}`ZMod.cast` is all of {lean}`ι → ZMod (p ^ ν)`. -/
 theorem AddSubmonoid.eq_top_of_surjective_cast {p ν : ℕ} {ι : Type*}
     (S : AddSubmonoid (ι → ZMod (p ^ ν)))
     (hsurj : Function.Surjective fun w : S ↦ fun i ↦ ((w.val i).cast : ZMod p)) :
@@ -78,8 +91,8 @@ theorem AddSubmonoid.eq_top_of_surjective_cast {p ν : ℕ} {ι : Type*}
   refine ⟨w, hw, t, funext fun i ↦ ?_⟩
   simp [nsmul_eq_mul, ← ht i]
 
-/-- An additive homomorphism `f : A →+ ι → ZMod (p ^ ν)` is surjective if its reduction modulo `p`
-is surjective. -/
+/-- An additive homomorphism {lean}`f : A →+ ι → ZMod (p ^ ν)` is surjective if its reduction modulo
+{lean}`p` is surjective. -/
 theorem AddMonoidHom.surjective_of_surjective_cast {p ν : ℕ} {A ι : Type*} [AddZeroClass A]
     (f : A →+ ι → ZMod (p ^ ν))
     (hsurj : Function.Surjective fun a i ↦ ((f a i).cast : ZMod p)) :
@@ -88,9 +101,9 @@ theorem AddMonoidHom.surjective_of_surjective_cast {p ν : ℕ} {A ι : Type*} [
     let ⟨a, ha⟩ := hsurj v
     ⟨⟨f a, AddMonoidHom.mem_mrange.mpr ⟨a, rfl⟩⟩, ha⟩
 
-/-- For a prime `p` and a finite family `ψ : ι → A →+ ZMod (p ^ ν)` of additive homomorphisms, if
-their reductions modulo `p` are `ZMod p`-linearly independent, then `fun a i ↦ ψ i a` is
-surjective onto `ι → ZMod (p ^ ν)`. -/
+/-- For a prime {lean}`p` and a finite family {lean}`ψ : ι → A →+ ZMod (p ^ ν)` of additive
+homomorphisms, if their reductions modulo {lean}`p` are {lean}`ZMod p`-linearly independent, then
+{lean}`fun a i ↦ ψ i a` is surjective onto {lean}`ι → ZMod (p ^ ν)`. -/
 theorem LinearIndependent.surjective_pi_of_cast {p ν : ℕ} [Fact p.Prime] {A ι : Type*}
     [AddZeroClass A] [Finite ι] {ψ : ι → A →+ ZMod (p ^ ν)}
     (h : LinearIndependent (ZMod p) fun i a ↦ ((ψ i a).cast : ZMod p)) :

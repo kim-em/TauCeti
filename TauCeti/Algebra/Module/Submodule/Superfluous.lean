@@ -11,50 +11,54 @@ public import TauCeti.Order.Superfluous
 public import TauCeti.RingTheory.Jacobson.Module
 
 import Mathlib.LinearAlgebra.Quotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Superfluous submodules
 
-A submodule `N` of `M` is **superfluous** (also called *small*) when it is dispensable for
-generating `M`: whenever `N ⊔ K = ⊤` for a submodule `K`, already `K = ⊤`. Superfluous submodules
-are the dual notion to essential submodules, and an epimorphism `P ↠ M` is a projective cover
-exactly when `P` is projective and its kernel is superfluous in `P`.
+A submodule $`N` of $`M` is *superfluous* (also called _small_) when it is dispensable for
+generating $`M`: whenever $`N \sqcup K = \top` for a submodule $`K`, already $`K = \top`.
+Superfluous submodules are the dual notion to essential submodules, and an epimorphism
+$`P \twoheadrightarrow M` is a projective cover exactly when $`P` is projective and its kernel is
+superfluous in $`P`.
 
 The lattice definition and its order-theoretic properties are in
-`TauCeti.Order.Superfluous`. Here superfluousness is transported along linear maps and
+{module}`TauCeti.Order.Superfluous`. Here superfluousness is transported along linear maps and
 characterized by containment in the radical when the submodule lattice is coatomic.
 
 ## Main results
 
-* `TauCeti.isSuperfluous_pi_univ_iff`: a finite product of submodules is superfluous exactly
-  when each factor is.
-* `TauCeti.IsSuperfluous.map`: the image of a superfluous submodule under any linear map is
-  superfluous; `TauCeti.isSuperfluous_map_equiv_iff` records that along an equivalence this is an
-  equivalence.
-* `TauCeti.IsSuperfluous.comap`: the preimage of a superfluous submodule under a surjection whose
-  kernel is superfluous is again superfluous. This is what makes projective covers compose.
-* `TauCeti.IsSuperfluous.surjective_of_surjective_comp` and
-  `TauCeti.isSuperfluous_ker_iff_forall_surjective`: a surjection has superfluous kernel exactly
-  when it is an *essential epimorphism*, that is, when every map into its source whose composite
-  with it is onto is itself onto. This is the minimality that makes a projective cover a
-  projective cover. Both directions need differences, so they are stated for modules over a
-  semiring that are additive groups.
-* `TauCeti.le_ker_of_ne_top_of_isSuperfluous_ker` places every proper submodule of the source
-  of a map to a simple module in its kernel when the kernel is superfluous.
-* `TauCeti.IsSuperfluous.le_jacobson` places every superfluous submodule in the radical
-  `Module.jacobson R M` by applying `TauCeti.IsSuperfluous.le_coatom` from
-  `TauCeti.Order.Superfluous`.
-* `TauCeti.isSuperfluous_iff_le_jacobson`: over a module whose submodule lattice is coatomic — in
-  particular over a finitely generated module — the converse holds, so the superfluous submodules
-  are exactly the submodules of the radical, and
-  `TauCeti.isSuperfluous_jacobson` records that the radical itself is then superfluous.
-* `TauCeti.IsSuperfluous.finite_of_finite_quotient`: a module is finitely generated when its
-  quotient by a superfluous submodule is.
+* {forward}`TauCeti.isSuperfluous_pi_univ_iff`: a finite product of submodules is superfluous
+  exactly when each factor is.
+* {forward}`TauCeti.IsSuperfluous.map`: the image of a superfluous submodule under any linear map is
+  superfluous; {forward}`TauCeti.isSuperfluous_map_equiv_iff` records that along an equivalence this
+  is an equivalence.
+* {forward}`TauCeti.IsSuperfluous.comap`: the preimage of a superfluous submodule under a surjection
+  whose kernel is superfluous is again superfluous. This is what makes projective covers compose.
+* {forward}`TauCeti.IsSuperfluous.surjective_of_surjective_comp` and
+  {forward}`TauCeti.isSuperfluous_ker_iff_forall_surjective`: a surjection has superfluous kernel
+  exactly when it is an _essential epimorphism_, that is, when every map into its source whose
+  composite with it is onto is itself onto. This is the minimality that makes a projective cover a
+  projective cover. Both directions need differences, so they are stated for modules over a semiring
+  that are additive groups.
+* {forward}`TauCeti.le_ker_of_ne_top_of_isSuperfluous_ker` places every proper submodule of the
+  source of a map to a simple module in its kernel when the kernel is superfluous.
+* {forward}`TauCeti.IsSuperfluous.le_jacobson` places every superfluous submodule in the radical
+  {name}`Module.jacobson` of the module by applying {name}`TauCeti.IsSuperfluous.le_coatom` from
+  {module}`TauCeti.Order.Superfluous`.
+* {forward}`TauCeti.isSuperfluous_iff_le_jacobson`: over a module whose submodule lattice is
+  coatomic — in particular over a finitely generated module — the converse holds, so the superfluous
+  submodules are exactly the submodules of the radical, and
+  {forward}`TauCeti.isSuperfluous_jacobson` records that the radical itself is then superfluous.
+* {forward}`TauCeti.IsSuperfluous.finite_of_finite_quotient`: a module is finitely generated when
+  its quotient by a superfluous submodule is.
 
 ## References
 
 See I. Assem, D. Simson, A. Skowroński, *Elements of the Representation Theory of Associative
-Algebras, Vol. 1*, Section I.4, and T. Y. Lam, *A First Course in Noncommutative Rings*, §24.
+Algebras, Vol. 1*, Section I.4, and T. Y. Lam, _A First Course in Noncommutative Rings_, §24.
 -/
 
 public section
@@ -113,11 +117,13 @@ theorem IsSuperfluous.comap {K : Submodule R M₂} (hK : IsSuperfluous K) {f : M
   exact hker.eq_top_of_sup_eq_top
     (by rw [sup_comm, ← Submodule.comap_map_eq, hmapL, Submodule.comap_top])
 
-/-- **A superfluous kernel is a minimality condition.** If `f : M →ₗ[R] M₂` has superfluous kernel
-and `h : M₃ →ₗ[R] M` is such that `f ∘ₗ h` is onto, then `h` is already onto.
+/-- *A superfluous kernel is a minimality condition.* If {lean}`f : M →ₗ[R] M₂` has superfluous
+kernel and {lean}`h : M₃ →ₗ[R] M` is such that {lean}`f ∘ₗ h` is onto, then {lean}`h` is already
+onto.
 
-This is what makes a projective cover minimal; it is `TauCeti.IsProjectiveCover`'s workhorse, and
-uses nothing about `f` beyond its kernel. -/
+This is what makes a projective cover minimal; it is
+{name (scope := "TauCeti.Algebra.Module.ProjectiveCover.Basic")}`TauCeti.IsProjectiveCover`'s
+workhorse, and uses nothing about {lean}`f` beyond its kernel. -/
 theorem IsSuperfluous.surjective_of_surjective_comp {M₃ : Type*} [AddCommMonoid M₃] [Module R M₃]
     {f : M →ₗ[R] M₂} (hf : IsSuperfluous (LinearMap.ker f)) {h : M₃ →ₗ[R] M}
     (hfh : Function.Surjective (f ∘ₗ h)) : Function.Surjective h := by
@@ -127,11 +133,11 @@ theorem IsSuperfluous.surjective_of_surjective_comp {M₃ : Type*} [AddCommMonoi
     rw [sup_comm, ← Submodule.comap_map_eq, ← LinearMap.range_comp,
       LinearMap.range_eq_top.mpr hfh, Submodule.comap_top])
 
-/-- **Superfluous kernels are exactly the essential epimorphisms.** A surjection `f : M →ₗ[R] M₂`
-has superfluous kernel precisely when no map into `M` can compose onto `M₂` without already being
-onto; the submodule inclusions of `M` witness the nontrivial direction, so it suffices to quantify
-over sources in the universe of `M` (over larger sources the implication is
-`TauCeti.IsSuperfluous.surjective_of_surjective_comp`). -/
+/-- *Superfluous kernels are exactly the essential epimorphisms.* A surjection
+{lean}`f : M →ₗ[R] M₂` has superfluous kernel precisely when no map into {lean}`M` can compose onto
+{lean}`M₂` without already being onto; the submodule inclusions of {lean}`M` witness the nontrivial
+direction, so it suffices to quantify over sources in the universe of {lean}`M` (over larger sources
+the implication is {name}`TauCeti.IsSuperfluous.surjective_of_surjective_comp`). -/
 theorem isSuperfluous_ker_iff_forall_surjective {f : M →ₗ[R] M₂} (hf : Function.Surjective f) :
     IsSuperfluous (LinearMap.ker f) ↔
       ∀ {M₃ : Type v} [AddCommMonoid M₃] [Module R M₃] (h : M₃ →ₗ[R] M),
@@ -190,8 +196,8 @@ theorem IsSuperfluous.le_jacobson {N : Submodule R M} (hN : IsSuperfluous N) :
   rw [Module.jacobson_eq_radical]
   exact le_iInf₂ fun _ hm => hN.le_coatom hm
 
-/-- Conversely, when every proper submodule of `M` sits under a maximal one, every submodule of the
-radical is superfluous. -/
+/-- Conversely, when every proper submodule of {lean}`M` sits under a maximal one, every submodule
+of the radical is superfluous. -/
 theorem isSuperfluous_of_le_jacobson [IsCoatomic (Submodule R M)] {N : Submodule R M}
     (h : N ≤ Module.jacobson R M) : IsSuperfluous N := by
   refine isSuperfluous_iff.mpr fun K hK ↦ ?_
@@ -204,9 +210,9 @@ theorem isSuperfluous_of_le_jacobson [IsCoatomic (Submodule R M)] {N : Submodule
 superfluous submodules are exactly the submodules of the radical.
 
 This is the simp normal form of superfluity wherever the comparison is available, at low priority
-so that the shape-specific lemmas above (`TauCeti.isSuperfluous_bot`,
-`TauCeti.isSuperfluous_sup_iff`, `TauCeti.isSuperfluous_top_iff`,
-`TauCeti.isSuperfluous_map_equiv_iff`) still fire first on the submodules they match. -/
+so that the shape-specific lemmas above ({name}`TauCeti.isSuperfluous_bot`,
+{name}`TauCeti.isSuperfluous_sup_iff`, {name}`TauCeti.isSuperfluous_top_iff`,
+{name}`TauCeti.isSuperfluous_map_equiv_iff`) still fire first on the submodules they match. -/
 @[simp low]
 theorem isSuperfluous_iff_le_jacobson [IsCoatomic (Submodule R M)] {N : Submodule R M} :
     IsSuperfluous N ↔ N ≤ Module.jacobson R M :=
@@ -219,11 +225,12 @@ theorem isSuperfluous_jacobson [IsCoatomic (Submodule R M)] :
     IsSuperfluous (Module.jacobson R M) :=
   isSuperfluous_of_le_jacobson le_rfl
 
-/-- **Finite generation lifts across a superfluous submodule.** If `N` is superfluous in `M` and
-`M ⧸ N` is finitely generated, then `M` is finitely generated. With
-`TauCeti.isSuperfluous_smul_top_of_isNilpotent` (in `TauCeti.RingTheory.Jacobson.TNilpotent`) this
-is Nakayama's lemma for a nilpotent ideal `I` in the form that needs no finiteness of `M`: `M` is
-finitely generated as soon as `M ⧸ I • M` is. -/
+/-- *Finite generation lifts across a superfluous submodule.* If {lean}`N` is superfluous in
+{lean}`M` and $`M / N` is finitely generated, then {lean}`M` is finitely generated. With
+{name (scope := "TauCeti.RingTheory.Jacobson.TNilpotent")}`TauCeti.isSuperfluous_smul_top_of_isNilpotent`
+(in {module -checked}`TauCeti.RingTheory.Jacobson.TNilpotent`) this is Nakayama's lemma for a
+nilpotent ideal $`I` in the form that needs no finiteness of {lean}`M`: {lean}`M` is finitely
+generated as soon as $`M / I \cdot M` is. -/
 theorem IsSuperfluous.finite_of_finite_quotient {N : Submodule R M} (hN : IsSuperfluous N)
     [Module.Finite R (M ⧸ N)] : Module.Finite R M := by
   classical

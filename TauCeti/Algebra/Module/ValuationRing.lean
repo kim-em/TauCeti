@@ -17,42 +17,47 @@ import Mathlib.LinearAlgebra.Dimension.Torsion.Finite
 import TauCeti.Algebra.Module.Torsion.Basic
 import TauCeti.LinearAlgebra.Submodule.Fin
 import TauCeti.RingTheory.Valuation.ValuationRing.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely presented modules over a valuation ring
 
-Over a valuation ring `V`, every finitely generated submodule `N` of `V^n` is carried by an
-automorphism of `V^n` onto a diagonal submodule `∏ i, (x i)` (the stacked bases theorem), so every
-finitely presented `V`-module is a finite product of cyclic modules `V ⧸ (x i)`; it is torsion
-exactly when all the `x i` are nonzero. No noetherian or discreteness hypothesis is needed, so
-this applies to the ring of integers `O_C` of a complete algebraically closed nonarchimedean field,
-where finitely generated ideals are principal although `O_C` is not noetherian.
+Over a valuation ring $`V`, every finitely generated submodule $`N` of $`V^n` is carried by an
+automorphism of $`V^n` onto a diagonal submodule $`\prod_i (x(i))` (the stacked bases theorem), so
+every finitely presented $`V`-module is a finite product of cyclic modules $`V / (x i)`; it is
+torsion exactly when all the $`x(i)` are nonzero. No noetherian or discreteness hypothesis is
+needed, so this applies to the ring of integers $`O_C` of a complete algebraically closed
+nonarchimedean field, where finitely generated ideals are principal although $`O_C` is not
+noetherian.
 
-The proof diagonalizes one row and column at a time. The coordinates of the elements of `N`
-generate finitely generated ideals of `V`, which are principal and totally ordered, so there is a
-pivot: an element `k₀ ∈ N` and a coordinate `j₀` with `a = k₀ j₀` dividing every coordinate of
-every element of `N`. Writing `k₀ = a • u` with `u j₀ = 1`, a transvection followed by a
-transposition of coordinates moves `u` to the first basis vector, and then `N` splits as
-`(a) × N₂` with `N₂` a finitely generated submodule of `V^(n-1)`.
+The proof diagonalizes one row and column at a time. The coordinates of the elements of $`N`
+generate finitely generated ideals of $`V`, which are principal and totally ordered, so there is a
+pivot: an element $`k_0 \in N` and a coordinate $`j_0` with $`a = k_0 j_0` dividing every coordinate
+of every element of $`N`. Writing $`k_0 = a \cdot u` with $`u j_0 = 1`, a transvection followed by a
+transposition of coordinates moves $`u` to the first basis vector, and then $`N` splits as
+$`(a) \times N_2` with $`N_2` a finitely generated submodule of $`V^{n-1}`.
 
-A finitely presented torsion module is moreover quadratically presented, by a direct argument:
-for a surjection `π : V^n → M`, the kernel of `π` is finitely generated and torsion-free, hence flat
-and free over the local Bézout domain `V`, and of rank `n` because `M` has rank zero.
+A finitely presented torsion module is moreover quadratically presented, by a direct argument: for a
+surjection $`\pi : V^n \to M`, the kernel of $`\pi` is finitely generated and torsion-free, hence
+flat and free over the local Bézout domain $`V`, and of rank $`n` because $`M` has rank zero.
 
 ## Main results
 
-* `TauCeti.IsQuadraticallyPresented.of_isTorsion`: a finitely presented torsion `V`-module is
-  quadratically presented.
-* `Submodule.exists_linearEquiv_map_eq_pi_span_singleton`: a finitely generated submodule of
-  `V^n` is diagonal after an automorphism of `V^n`.
-* `TauCeti.exists_linearEquiv_pi_quotient_span_singleton`: a finitely presented `V`-module is
-  isomorphic to `∏ i : Fin n, V ⧸ (x i)`.
-* `TauCeti.exists_linearEquiv_pi_quotient_span_singleton_of_isTorsion`: a finitely presented
-  torsion `V`-module is isomorphic to `∏ i : Fin n, V ⧸ (x i)` with all `x i ≠ 0`.
+* {forward}`TauCeti.IsQuadraticallyPresented.of_isTorsion`: a finitely presented torsion $`V`-module
+  is quadratically presented.
+* {forward}`Submodule.exists_linearEquiv_map_eq_pi_span_singleton`: a finitely generated submodule
+  of $`V^n` is diagonal after an automorphism of $`V^n`.
+* {forward}`TauCeti.exists_linearEquiv_pi_quotient_span_singleton`: a finitely presented $`V`-module
+  is isomorphic to $`\prod_{i : \operatorname{Fin}(n)} V / (x(i))`.
+* {forward}`TauCeti.exists_linearEquiv_pi_quotient_span_singleton_of_isTorsion`: a finitely
+  presented torsion $`V`-module is isomorphic to $`\prod_{i : \operatorname{Fin}(n)} V / (x(i))`
+  with all $`x i \ne 0`.
 
 ## References
 
-* R. B. Warfield, Jr., *Decomposability of finitely presented modules*, Proc. Amer. Math. Soc.
+* R. B. Warfield, Jr., _Decomposability of finitely presented modules_, Proc. Amer. Math. Soc.
   25 (1970), 167–172.
 * [Stacks Project, Tag 0539](https://stacks.math.columbia.edu/tag/0539): torsion-free modules over
   valuation rings are flat.
@@ -66,8 +71,8 @@ namespace TauCeti
 
 variable {V : Type*} [CommRing V] [IsDomain V] [ValuationRing V]
 
-/-- A pivot of a finitely generated submodule `N` of `V^(n+1)`: an element `k₀ ∈ N` and a
-coordinate `j₀` such that `k₀ j₀` divides every coordinate of every element of `N`. -/
+/-- A pivot of a finitely generated submodule {lean}`N` of $`V^{n+1}`: an element $`k_0 \in N` and a
+coordinate $`j_0` such that $`k_0 j_0` divides every coordinate of every element of {lean}`N`. -/
 private theorem exists_pivot {n : ℕ} {N : Submodule V (Fin (n + 1) → V)} (hN : N.FG) :
     ∃ j₀, ∃ k₀ ∈ N, ∀ k ∈ N, ∀ j, k₀ j₀ ∣ k j := by
   classical
@@ -83,9 +88,9 @@ private theorem exists_pivot {n : ℕ} {N : Submodule V (Fin (n + 1) → V)} (hN
   exact ⟨c, by simpa [mul_comm] using hc.symm⟩
 
 omit [ValuationRing V] in
-/-- Moving a pivot to the first coordinate: if `a = k₀ j₀ ≠ 0` divides every coordinate of every
-element of `N`, an automorphism of `V^(n+1)` sends `k₀` to `a` times the first basis vector and
-keeps the coordinates of the elements of `N` divisible by `a`. -/
+/-- Moving a pivot to the first coordinate: if $`a = k_0 j_0 \ne 0` divides every coordinate of
+every element of {lean}`N`, an automorphism of $`V^{n+1}` sends {lean}`k₀` to $`a` times the first
+basis vector and keeps the coordinates of the elements of {lean}`N` divisible by $`a`. -/
 private theorem exists_linearEquiv_pivot {n : ℕ} {N : Submodule V (Fin (n + 1) → V)}
     {j₀ : Fin (n + 1)} {k₀ : Fin (n + 1) → V} (ha : k₀ j₀ ≠ 0) (hdvd : ∀ k ∈ N, ∀ j, k₀ j₀ ∣ k j)
     (hk₀ : k₀ ∈ N) :
@@ -123,9 +128,9 @@ private theorem exists_linearEquiv_pivot {n : ℕ} {N : Submodule V (Fin (n + 1)
       funLeft_apply, hT]
     exact dvd_add (hdvd k hk _) (dvd_mul_of_dvd_left (hdvd k hk j₀) _)
 
-/-- **Stacked bases over a valuation ring.** A finitely generated submodule `N` of `V^n` over a
-valuation ring `V` is carried by an automorphism of `V^n` onto the diagonal submodule
-`∏ i, (x i)`. -/
+/-- *Stacked bases over a valuation ring.* A finitely generated submodule {lean}`N` of $`V^n` over a
+valuation ring {lean}`V` is carried by an automorphism of $`V^n` onto the diagonal submodule
+$`\prod_i (x(i))`. -/
 theorem _root_.Submodule.exists_linearEquiv_map_eq_pi_span_singleton {n : ℕ}
     (N : Submodule V (Fin n → V)) (hN : N.FG) :
     ∃ (E : (Fin n → V) ≃ₗ[V] (Fin n → V)) (x : Fin n → V),
@@ -169,7 +174,7 @@ theorem _root_.Submodule.exists_linearEquiv_map_eq_pi_span_singleton {n : ℕ}
 
 variable {M : Type*} [AddCommGroup M] [Module V M]
 
-/-- **Finitely presented torsion modules over a valuation ring are quadratically presented**: such
+/-- *Finitely presented torsion modules over a valuation ring are quadratically presented*: such
 a module is the cokernel of a square matrix. -/
 theorem IsQuadraticallyPresented.of_isTorsion [Module.FinitePresentation V M]
     (hM : Module.IsTorsion V M) : IsQuadraticallyPresented V M := by
@@ -189,9 +194,9 @@ theorem IsQuadraticallyPresented.of_isTorsion [Module.FinitePresentation V M]
   exact of_exact (Module.finBasisOfFinrankEq V (ker π) hrank) (Pi.basisFun V (Fin n))
     (exact_subtype_ker_map π) hπ
 
-/-- **Finitely presented modules over a valuation ring are products of cyclic modules**
-(Warfield). A finitely presented module `M` over a valuation ring `V` is isomorphic to
-`∏ i : Fin n, V ⧸ (x i)` for some `x : Fin n → V`. -/
+/-- *Finitely presented modules over a valuation ring are products of cyclic modules*
+(Warfield). A finitely presented module {lean}`M` over a valuation ring {lean}`V` is isomorphic to
+$`\prod_{i : \operatorname{Fin}(n)} V / (x(i))` for some $`x : \operatorname{Fin}(n) \to V`. -/
 theorem exists_linearEquiv_pi_quotient_span_singleton [Module.FinitePresentation V M] :
     ∃ (n : ℕ) (x : Fin n → V), Nonempty (M ≃ₗ[V] ((i : Fin n) → V ⧸ Ideal.span {x i})) := by
   classical
@@ -201,8 +206,9 @@ theorem exists_linearEquiv_pi_quotient_span_singleton [Module.FinitePresentation
   exact ⟨n, x, ⟨(π.quotKerEquivOfSurjective hπ).symm.trans <|
     (Submodule.Quotient.equiv _ _ E hE).trans (quotientPi _)⟩⟩
 
-/-- A finitely presented torsion module `M` over a valuation ring `V` is isomorphic to
-`∏ i : Fin n, V ⧸ (x i)` for some `x : Fin n → V` with all `x i ≠ 0`. -/
+/-- A finitely presented torsion module {lean}`M` over a valuation ring {lean}`V` is isomorphic to
+$`\prod_{i : \operatorname{Fin}(n)} V / (x(i))` for some $`x : \operatorname{Fin}(n) \to V` with all
+$`x i \ne 0`. -/
 theorem exists_linearEquiv_pi_quotient_span_singleton_of_isTorsion [Module.FinitePresentation V M]
     (hM : Module.IsTorsion V M) : ∃ (n : ℕ) (x : Fin n → V), (∀ i, x i ≠ 0) ∧
       Nonempty (M ≃ₗ[V] ((i : Fin n) → V ⧸ Ideal.span {x i})) := by

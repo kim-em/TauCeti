@@ -9,6 +9,8 @@ public import Mathlib.Algebra.BigOperators.Finprod
 public import Mathlib.Algebra.MonoidAlgebra.Defs
 import Mathlib.Algebra.Group.Pi.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Averaging tensor coefficients in one factor
 
@@ -22,8 +24,8 @@ public section
 
 namespace MonoidAlgebra
 
-/-- When the coefficients of `e` factor, summing over changes in coordinate `x` reduces to
-the sum for `c x`, scaled by the product of the other factors. -/
+/-- When the coefficients of {lean}`e` factor, summing over changes in coordinate {lean}`x` reduces
+to the sum for {lean}`c x`, scaled by the product of the other factors. -/
 theorem finsum_coeff_mul_mulSingle {R σ α : Type*} [CommSemiring R] [Fintype σ]
     [DecidableEq σ] [Finite α] {G : σ → Type*} [∀ j, Monoid (G j)]
     (e : R[(j : σ) → G j]) (c : (j : σ) → G j → R) (he : ∀ y, e.coeff y = ∏ j, c j (y j))
@@ -37,9 +39,9 @@ theorem finsum_coeff_mul_mulSingle {R σ α : Type*} [CommSemiring R] [Fintype �
   exact Finset.prod_congr rfl fun j hj ↦ by
     rw [Pi.mul_apply, Pi.mulSingle_eq_of_ne (Finset.ne_of_mem_erase hj), mul_one]
 
-/-- Suppose the coefficients of `e` are the products of functions `c j`. A finite sum over
-`d` in coordinate `x` vanishes on all translates of `e` when `c x` is cyclically invariant
-and its sum over `d` vanishes on all right translates. -/
+/-- Suppose the coefficients of {lean}`e` are the products of functions {lean}`c` $`j`. A finite sum
+over {lean}`d` in coordinate {lean}`x` vanishes on all translates of {lean}`e` when {lean}`c x` is
+cyclically invariant and its sum over {lean}`d` vanishes on all right translates. -/
 theorem finsum_coeff_mul_mulSingle_eq_zero {R σ α : Type*} [CommSemiring R] [Fintype σ]
     [DecidableEq σ] [Finite α] {G : σ → Type*} [∀ j, Monoid (G j)]
     (e : R[(j : σ) → G j]) (c : (j : σ) → G j → R) (he : ∀ y, e.coeff y = ∏ j, c j (y j))

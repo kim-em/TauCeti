@@ -15,55 +15,70 @@ import Mathlib.LinearAlgebra.FreeModule.PID
 import Mathlib.LinearAlgebra.LinearIndependent.BaseChange
 import Mathlib.RingTheory.Localization.Integer
 import TauCeti.LinearAlgebra.Matrix.MulVec.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The lattice of integral points of a rational subspace
 
-For a subspace `V` of `ℚ^ι`, the integral points `V ∩ ℤ^ι` form a full lattice in the real span
-of `V` inside the Euclidean space `ℝ^ι`. The lattice is the whole intersection `V ∩ ℤ^ι`, which
-is saturated in `ℤ^ι`, and a `ℤ`-basis of it is a `ℚ`-basis of `V` and an `ℝ`-basis of the real
-span.
+For a subspace $`V` of $`\mathbb{Q}^{\iota}`, the integral points $`V \cap \mathbb{Z}^{\iota}` form
+a full lattice in the real span of $`V` inside the Euclidean space $`\mathbb{R}^{\iota}`. The
+lattice is the whole intersection $`V \cap \mathbb{Z}^{\iota}`, which is saturated in
+$`\mathbb{Z}^{\iota}`, and a $`\mathbb{Z}`-basis of it is a $`\mathbb{Q}`-basis of $`V` and an
+$`\mathbb{R}`-basis of the real span.
 
 ## Main definitions
 
-* `Submodule.intPoints V`: the integral points `V ∩ ℤ^ι`, as a `ℤ`-submodule of `ℤ^ι`.
-* `Submodule.realSpan V`: the real span of `V` in the Euclidean space `ℝ^ι`.
-* `Submodule.intLattice V`: the points of `V.realSpan` with integral coordinates, as a
-  `ℤ`-submodule of `V.realSpan`.
-* `Submodule.intPointsEquivIntLattice V`: the identification of the integral points of `V` with
-  the points of `V.intLattice`.
+* {forward_lean}`Submodule.intPoints V`: the integral points $`V \cap \mathbb{Z}^{\iota}`, as a
+  $`\mathbb{Z}`-submodule of $`\mathbb{Z}^{\iota}`.
+* {forward_lean}`Submodule.realSpan V`: the real span of $`V` in the Euclidean space
+  $`\mathbb{R}^{\iota}`.
+* {forward_lean}`Submodule.intLattice V`: the points of {forward_lean}`Submodule.realSpan V` with
+  integral coordinates, as a $`\mathbb{Z}`-submodule of {forward_lean}`Submodule.realSpan V`.
+* {forward_lean}`Submodule.intPointsEquivIntLattice V`: the identification of the integral points
+  of $`V` with the points of {forward_lean}`Submodule.intLattice V`.
 
 ## Main results
 
-* `Matrix.intPoints_ker_mulVecLin`: the integral points of a rational matrix kernel are its
+* {forward}`Matrix.intPoints_ker_mulVecLin`: the integral points of a rational matrix kernel are its
   integral kernel.
-* `Submodule.toLp_mem_realSpan_iff`: the rational points of `V.realSpan` are the points of `V`.
-* `Submodule.mem_intPoints_of_smul_mem`: the integral points of `V` are saturated in `ℤ^ι`.
-* `Submodule.gcd_eq_one_of_mem_intPoints`: a primitive integral point of `V` has coprime
+* {forward}`Submodule.toLp_mem_realSpan_iff`: the rational points of
+  {forward_lean}`Submodule.realSpan V` are the points of $`V`.
+* {forward}`Submodule.mem_intPoints_of_smul_mem`: the integral points of $`V` are saturated in
+  $`\mathbb{Z}^{\iota}`.
+* {forward}`Submodule.gcd_eq_one_of_mem_intPoints`: a primitive integral point of $`V` has coprime
   coordinates.
-* `Submodule.gcd_intPointsEquivIntLattice_symm_eq_one`: a primitive vector of `V.intLattice`
-  corresponds to an integral point of `V` with coprime coordinates.
-* `Submodule.linearIndependent_intCast_basis_intPoints`,
-  `Submodule.span_intCast_basis_intPoints`: a `ℤ`-basis of the integral points of `V` is a
-  `ℚ`-basis of `V`.
-* `Submodule.finrank_intPoints`, `Submodule.finrank_realSpan`: the integral points form a free
-  `ℤ`-module of rank `dim V`, and the real span has dimension `dim V`.
-* The instances `DiscreteTopology V.intLattice` and `IsZLattice ℝ V.intLattice`: the integral
-  points form a full lattice in the real span.
+* {forward}`Submodule.gcd_intPointsEquivIntLattice_symm_eq_one`: a primitive vector of
+  {forward_lean}`Submodule.intLattice V` corresponds to an integral point of $`V` with coprime
+  coordinates.
+* {forward}`Submodule.linearIndependent_intCast_basis_intPoints`,
+  {forward}`Submodule.span_intCast_basis_intPoints`: a $`\mathbb{Z}`-basis of the integral points of
+  $`V` is a $`\mathbb{Q}`-basis of $`V`.
+* {forward}`Submodule.finrank_intPoints`, {forward}`Submodule.finrank_realSpan`: the integral points
+  form a free $`\mathbb{Z}`-module of rank $`\dim V`, and the real span has dimension $`\dim V`.
+* The instances {forward_lean}`DiscreteTopology (Submodule.intLattice V)` and
+  {forward}`Submodule.isZLattice_intLattice`: the integral points form a full lattice in the real
+  span.
 
 ## Implementation notes
 
-The real span lives in `EuclideanSpace ℝ ι` because a lattice of rank smaller than `#ι` has a
-covolume only in its own real span, measured by the volume of the inner product it inherits.
+The real span lives in {forward_lean}`EuclideanSpace ℝ ι` because a lattice of rank smaller than
+{forward_lean}`Nat.card ι` has a covolume only in its own real span, measured by the volume of the
+inner product it inherits.
 
 ## References
 
-* W. M. Schmidt, *On heights of algebraic subspaces and diophantine approximations*, Ann. of
-  Math. **85** (1967), 430–472, §3.
+* W. M. Schmidt, _On heights of algebraic subspaces and diophantine approximations_, Ann. of
+  Math. *85* (1967), 430–472, §3.
 
-The construction is adapted from Ralf Stephan's `ArithmeticHeights/RationalLattice.lean` in
-[`rwst/Subspace-Theorems`](https://github.com/rwst/Subspace-Theorems/blob/9894a1c4baf805296b249e95575f0e16e8e1afa3/ArithmeticHeights/RationalLattice.lean),
-commit `9894a1c4baf805296b249e95575f0e16e8e1afa3` (Apache 2.0).
+The construction is adapted from Ralf Stephan's
+[ArithmeticHeights/RationalLattice.lean][RationalLattice] in
+[rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems/blob/9894a1c4baf805296b249e95575f0e16e8e1afa3/ArithmeticHeights/RationalLattice.lean),
+commit [9894a1c4baf805296b249e95575f0e16e8e1afa3][SubspaceTheorems-9894a1c] (Apache 2.0).
+
+[RationalLattice]: https://github.com/rwst/Subspace-Theorems/blob/9894a1c4baf805296b249e95575f0e16e8e1afa3/ArithmeticHeights/RationalLattice.lean
+[SubspaceTheorems-9894a1c]: https://github.com/rwst/Subspace-Theorems/tree/9894a1c4baf805296b249e95575f0e16e8e1afa3
 -/
 
 public section
@@ -76,19 +91,20 @@ namespace Submodule
 
 variable {ι : Type*}
 
-/-- The integral points of a subspace `V` of `ℚ^ι`: the tuples `z : ι → ℤ` whose image in `ℚ^ι`
-lies in `V`. -/
+/-- The integral points of a subspace {lean}`V` of $`\mathbb{Q}^{\iota}`: the tuples
+$`z : \iota \to \mathbb{Z}` whose image in $`\mathbb{Q}^{\iota}` lies in {lean}`V`. -/
 def intPoints (V : Submodule ℚ (ι → ℚ)) : Submodule ℤ (ι → ℤ) :=
   (V.restrictScalars ℤ).comap ((Algebra.linearMap ℤ ℚ).compLeft ι)
 
-/-- An integral tuple is an integral point of `V` when its image in `ℚ^ι` lies in `V`. -/
+/-- An integral tuple is an integral point of {lean}`V` when its image in $`\mathbb{Q}^{\iota}` lies
+in {lean}`V`. -/
 @[simp]
 theorem mem_intPoints {V : Submodule ℚ (ι → ℚ)} {z : ι → ℤ} :
     z ∈ V.intPoints ↔ (fun i ↦ (z i : ℚ)) ∈ V :=
   Iff.rfl
 
-/-- The integral points of `V` form a saturated submodule of `ℤ^ι`: if a nonzero multiple of `z`
-is an integral point of `V`, so is `z`. -/
+/-- The integral points of {lean}`V` form a saturated submodule of $`\mathbb{Z}^{\iota}`: if a
+nonzero multiple of {lean}`z` is an integral point of {lean}`V`, so is {lean}`z`. -/
 theorem mem_intPoints_of_smul_mem {V : Submodule ℚ (ι → ℚ)} {c : ℤ} {z : ι → ℤ} (hc : c ≠ 0)
     (h : c • z ∈ V.intPoints) : z ∈ V.intPoints := by
   rw [mem_intPoints] at h ⊢
@@ -96,9 +112,10 @@ theorem mem_intPoints_of_smul_mem {V : Submodule ℚ (ι → ℚ)} {c : ℤ} {z 
   ext i
   simp [hc]
 
-/-- **A primitive integral point has coprime coordinates.** If an integral point `z` of `V` is not
-a proper integral multiple of another integral point of `V`, the gcd of its coordinates is `1`:
-dividing `z` by that gcd `g` gives an integral point `y` of `V` with `g • y = z`, by saturation. -/
+/-- *A primitive integral point has coprime coordinates.* If an integral point {lean}`z` of
+{lean}`V` is not a proper integral multiple of another integral point of {lean}`V`, the gcd of its
+coordinates is $`1`: dividing {lean}`z` by that gcd $`g` gives an integral point $`y` of {lean}`V`
+with $`g \cdot y = z`, by saturation. -/
 theorem gcd_eq_one_of_mem_intPoints [Fintype ι] {V : Submodule ℚ (ι → ℚ)} {z : ι → ℤ}
     (hz : z ∈ V.intPoints) (hprim : ∀ y ∈ V.intPoints, ∀ c : ℤ, c • y = z → IsUnit c) :
     Finset.univ.gcd z = 1 := by
@@ -111,7 +128,8 @@ theorem gcd_eq_one_of_mem_intPoints [Fintype ι] {V : Submodule ℚ (ι → ℚ)
   exact Finset.normalize_gcd.symm.trans
     (normalize_eq_one.2 (hprim y (mem_intPoints_of_smul_mem hg (hgy ▸ hz)) g hgy))
 
-/-- The coordinatewise inclusion of `ℚ^ι` in the Euclidean space `ℝ^ι`. -/
+/-- The coordinatewise inclusion of $`\mathbb{Q}^{\iota}` in the Euclidean space
+$`\mathbb{R}^{\iota}`. -/
 private def ratCastEuclidean (ι : Type*) : (ι → ℚ) →ₗ[ℚ] EuclideanSpace ℝ ι :=
   (WithLp.linearEquiv 2 ℚ (ι → ℝ)).symm.toLinearMap ∘ₗ (Algebra.linearMap ℚ ℝ).compLeft ι
 
@@ -119,7 +137,8 @@ private theorem ratCastEuclidean_apply (v : ι → ℚ) :
     ratCastEuclidean ι v = WithLp.toLp 2 fun i ↦ (v i : ℝ) :=
   rfl
 
-/-- The coordinatewise inclusion of `ℤ^ι` in the Euclidean space `ℝ^ι`. -/
+/-- The coordinatewise inclusion of $`\mathbb{Z}^{\iota}` in the Euclidean space
+$`\mathbb{R}^{\iota}`. -/
 private def intCastEuclidean (ι : Type*) : (ι → ℤ) →ₗ[ℤ] EuclideanSpace ℝ ι :=
   (WithLp.linearEquiv 2 ℤ (ι → ℝ)).symm.toLinearMap ∘ₗ (Algebra.linearMap ℤ ℝ).compLeft ι
 
@@ -127,18 +146,18 @@ private theorem intCastEuclidean_apply (z : ι → ℤ) :
     intCastEuclidean ι z = WithLp.toLp 2 fun i ↦ (z i : ℝ) :=
   rfl
 
-/-- The real span of a subspace `V` of `ℚ^ι`: the subspace of the Euclidean space `ℝ^ι` spanned
-by the points of `V`. -/
+/-- The real span of a subspace {lean}`V` of $`\mathbb{Q}^{\iota}`: the subspace of the Euclidean
+space $`\mathbb{R}^{\iota}` spanned by the points of {lean}`V`. -/
 def realSpan (V : Submodule ℚ (ι → ℚ)) : Submodule ℝ (EuclideanSpace ℝ ι) :=
   span ℝ ((fun v : ι → ℚ ↦ WithLp.toLp 2 fun i ↦ (v i : ℝ)) '' V)
 
-/-- The points of `V` lie in its real span. -/
+/-- The points of {lean}`V` lie in its real span. -/
 theorem toLp_mem_realSpan {V : Submodule ℚ (ι → ℚ)} {v : ι → ℚ} (hv : v ∈ V) :
     (WithLp.toLp 2 fun i ↦ (v i : ℝ)) ∈ V.realSpan :=
   subset_span ⟨v, hv, rfl⟩
 
-/-- The integral points of `V` as a lattice in the real span of `V`: the points of `V.realSpan`
-whose coordinates are integers. -/
+/-- The integral points of {lean}`V` as a lattice in the real span of {lean}`V`: the points of
+{lean}`V.realSpan` whose coordinates are integers. -/
 def intLattice (V : Submodule ℚ (ι → ℚ)) : Submodule ℤ V.realSpan where
   carrier := {w | ∀ i, ∃ z : ℤ, (w : EuclideanSpace ℝ ι) i = z}
   add_mem' := by
@@ -152,7 +171,8 @@ def intLattice (V : Submodule ℚ (ι → ℚ)) : Submodule ℤ V.realSpan where
     obtain ⟨z, hz⟩ := hw i
     exact ⟨c * z, by simp [hz]⟩
 
-/-- A point of the real span of `V` lies in `V.intLattice` when its coordinates are integers. -/
+/-- A point of the real span of {lean}`V` lies in {lean}`V.intLattice` when its coordinates are
+integers. -/
 @[simp]
 theorem mem_intLattice {V : Submodule ℚ (ι → ℚ)} {w : V.realSpan} :
     w ∈ V.intLattice ↔ ∀ i, ∃ z : ℤ, (w : EuclideanSpace ℝ ι) i = z :=
@@ -162,7 +182,7 @@ section FiniteIndex
 
 variable [Finite ι]
 
-/-- **The rational points of the real span of `V` are the points of `V`.** -/
+/-- *The rational points of the real span of {lean}`V` are the points of {lean}`V`.* -/
 @[simp]
 theorem toLp_mem_realSpan_iff {V : Submodule ℚ (ι → ℚ)} {v : ι → ℚ} :
     (WithLp.toLp 2 fun i ↦ (v i : ℝ)) ∈ V.realSpan ↔ v ∈ V := by
@@ -191,7 +211,8 @@ theorem toLp_mem_realSpan_iff {V : Submodule ℚ (ι → ℚ)} {v : ι → ℚ} 
     simp [hg, hfu]
   exact hfv (by exact_mod_cast (hg v).symm.trans (hle h))
 
-/-- A point of the lattice of integral points of `V` comes from an integral point of `V`. -/
+/-- A point of the lattice of integral points of {lean}`V` comes from an integral point of
+{lean}`V`. -/
 private theorem exists_mem_intPoints_of_mem_intLattice {V : Submodule ℚ (ι → ℚ)} {w : V.realSpan}
     (hw : w ∈ V.intLattice) :
     ∃ z ∈ V.intPoints, (w : EuclideanSpace ℝ ι) = intCastEuclidean ι z := by
@@ -208,7 +229,7 @@ section Basis
 variable {V : Submodule ℚ (ι → ℚ)} {κ : Type*} (b : Basis κ ℤ V.intPoints)
 
 omit [Finite ι] in
-/-- The image of an integral point of `V` under a linear map is an integral combination of the
+/-- The image of an integral point of {lean}`V` under a linear map is an integral combination of the
 images of the members of a basis. -/
 private theorem apply_mem_span_intCast_basis_intPoints {M : Type*} [AddCommGroup M] [Module ℤ M]
     (φ : (ι → ℤ) →ₗ[ℤ] M) {z : ι → ℤ} (hz : z ∈ V.intPoints) :
@@ -219,7 +240,7 @@ private theorem apply_mem_span_intCast_basis_intPoints {M : Type*} [AddCommGroup
   have h := apply_mem_span_image_of_mem_span φ (hspan.symm ▸ hz : z ∈ _)
   rwa [← range_comp'] at h
 
-/-- A basis of the integral points of `V` is linearly independent over every field of
+/-- A basis of the integral points of {lean}`V` is linearly independent over every field of
 characteristic zero. -/
 theorem linearIndependent_intCast_basis_intPoints (S : Type*) [Field S] [CharZero S] :
     LinearIndependent S fun i j ↦ ((b i : ι → ℤ) j : S) := by
@@ -228,7 +249,7 @@ theorem linearIndependent_intCast_basis_intPoints (S : Type*) [Field S] [CharZer
   have h' := (linearIndependent_algebraMap_comp_iff (S := S) (v := fun i ↦ (b i : ι → ℤ))).2 h
   simpa [Function.comp_def] using h'
 
-/-- A basis of the integral points of `V` spans `V` over `ℚ`. -/
+/-- A basis of the integral points of {lean}`V` spans {lean}`V` over $`\mathbb{Q}`. -/
 theorem span_intCast_basis_intPoints : span ℚ (range fun i j ↦ ((b i : ι → ℤ) j : ℚ)) = V := by
   cases nonempty_fintype ι
   refine le_antisymm (span_le.2 ?_) fun v hv ↦ ?_
@@ -252,7 +273,7 @@ theorem span_intCast_basis_intPoints : span ℚ (range fun i j ↦ ((b i : ι �
   rw [hv']
   exact smul_mem _ _ h
 
-/-- The real span of `V` is spanned by the members of a basis of its integral points. -/
+/-- The real span of {lean}`V` is spanned by the members of a basis of its integral points. -/
 private theorem realSpan_eq_span :
     V.realSpan = span ℝ (range fun i ↦ intCastEuclidean ι (b i)) := by
   refine le_antisymm (span_le.2 ?_) (span_le.2 ?_)
@@ -269,14 +290,15 @@ private theorem realSpan_eq_span :
   · rintro _ ⟨i, rfl⟩
     simpa [intCastEuclidean_apply] using toLp_mem_realSpan (b i).property
 
-/-- A basis of the integral points of `V` stays linearly independent in `ℝ^ι`. -/
+/-- A basis of the integral points of {lean}`V` stays linearly independent in $`\mathbb{R}^{\iota}`.
+-/
 private theorem linearIndependent_intCastEuclidean :
     LinearIndependent ℝ fun i ↦ intCastEuclidean ι (b i) := by
   have h := (linearIndependent_intCast_basis_intPoints b ℝ).map'
     (WithLp.linearEquiv 2 ℝ (ι → ℝ)).symm.toLinearMap (LinearEquiv.ker _)
   simpa [Function.comp_def, intCastEuclidean_apply] using h
 
-/-- The basis of the real span of `V` given by a basis of the integral points of `V`. -/
+/-- The basis of the real span of {lean}`V` given by a basis of the integral points of {lean}`V`. -/
 private def realSpanBasis : Basis κ ℝ V.realSpan :=
   (Basis.span (linearIndependent_intCastEuclidean b)).map
     (LinearEquiv.ofEq _ _ (realSpan_eq_span b).symm)
@@ -285,7 +307,7 @@ private theorem coe_realSpanBasis (i : κ) :
     (realSpanBasis b i : EuclideanSpace ℝ ι) = intCastEuclidean ι (b i) := by
   simp [realSpanBasis, Basis.span_apply]
 
-/-- The lattice of integral points of `V` is spanned by a basis of the integral points. -/
+/-- The lattice of integral points of {lean}`V` is spanned by a basis of the integral points. -/
 private theorem intLattice_eq_span : V.intLattice = span ℤ (range (realSpanBasis b)) := by
   refine le_antisymm (fun w hw ↦ ?_) (span_le.2 ?_)
   · obtain ⟨z, hzV, hwz⟩ := exists_mem_intPoints_of_mem_intLattice hw
@@ -301,32 +323,32 @@ private theorem intLattice_eq_span : V.intLattice = span ℤ (range (realSpanBas
 
 end Basis
 
-/-- The integral points of `V` form a discrete subgroup of its real span. -/
+/-- The integral points of {lean}`V` form a discrete subgroup of its real span. -/
 instance discreteTopology_intLattice (V : Submodule ℚ (ι → ℚ)) : DiscreteTopology V.intLattice := by
   cases nonempty_fintype ι
   rw [intLattice_eq_span (Module.finBasis ℤ V.intPoints)]
   infer_instance
 
-/-- The integral points of `V` span its real span: they form a full lattice in it. -/
+/-- The integral points of {lean}`V` span its real span: they form a full lattice in it. -/
 instance isZLattice_intLattice [Fintype ι] (V : Submodule ℚ (ι → ℚ)) :
     IsZLattice ℝ V.intLattice where
   span_top := by
     rw [intLattice_eq_span (Module.finBasis ℤ V.intPoints)]
     exact ZSpan.span_top _
 
-/-- The integral points of `V` form a free `ℤ`-module of rank `dim V`. -/
+/-- The integral points of {lean}`V` form a free $`\mathbb{Z}`-module of rank $`\dim V`. -/
 theorem finrank_intPoints (V : Submodule ℚ (ι → ℚ)) : finrank ℤ V.intPoints = finrank ℚ V := by
   set b := Module.finBasis ℤ V.intPoints
   conv_rhs => rw [← span_intCast_basis_intPoints b]
   rw [finrank_span_eq_card (linearIndependent_intCast_basis_intPoints b ℚ), Fintype.card_fin]
 
-/-- The real span of `V` has the dimension of `V`. -/
+/-- The real span of {lean}`V` has the dimension of {lean}`V`. -/
 theorem finrank_realSpan (V : Submodule ℚ (ι → ℚ)) : finrank ℝ V.realSpan = finrank ℚ V := by
   set b := Module.finBasis ℤ V.intPoints
   rw [realSpan_eq_span b, finrank_span_eq_card (linearIndependent_intCastEuclidean b),
     Fintype.card_fin, finrank_intPoints]
 
-/-- The map sending an integral point of `V` to the real point with the same coordinates. -/
+/-- The map sending an integral point of {lean}`V` to the real point with the same coordinates. -/
 private def intPointsToIntLattice (V : Submodule ℚ (ι → ℚ)) : V.intPoints →ₗ[ℤ] V.intLattice where
   toFun z := ⟨⟨intCastEuclidean ι z,
       by simpa [intCastEuclidean_apply] using toLp_mem_realSpan z.property⟩,
@@ -343,7 +365,7 @@ private theorem coe_intPointsToIntLattice_apply (V : Submodule ℚ (ι → ℚ))
     ((intPointsToIntLattice V z : V.realSpan) : EuclideanSpace ℝ ι) = intCastEuclidean ι z :=
   rfl
 
-/-- Every point of `V.intLattice` comes from exactly one integral point of `V`. -/
+/-- Every point of {lean}`V.intLattice` comes from exactly one integral point of {lean}`V`. -/
 private theorem bijective_intPointsToIntLattice (V : Submodule ℚ (ι → ℚ)) :
     Function.Bijective (intPointsToIntLattice V) := by
   refine ⟨fun z z' h ↦ ?_, fun w ↦ ?_⟩
@@ -354,13 +376,13 @@ private theorem bijective_intPointsToIntLattice (V : Submodule ℚ (ι → ℚ))
   · obtain ⟨z, hzV, hwz⟩ := exists_mem_intPoints_of_mem_intLattice w.property
     exact ⟨⟨z, hzV⟩, by ext : 2; exact hwz.symm⟩
 
-/-- The identification of the integral points of `V` with the points of the lattice
-`V.intLattice`, sending `z` to the real point with the same coordinates. It transports a
-`ℤ`-basis of the lattice to a `ℤ`-basis of `V ∩ ℤ^ι`. -/
+/-- The identification of the integral points of {lean}`V` with the points of the lattice
+{lean}`V.intLattice`, sending $`z` to the real point with the same coordinates. It transports a
+$`\mathbb{Z}`-basis of the lattice to a $`\mathbb{Z}`-basis of $`V \cap \mathbb{Z}^{\iota}`. -/
 def intPointsEquivIntLattice (V : Submodule ℚ (ι → ℚ)) : V.intPoints ≃ₗ[ℤ] V.intLattice :=
   LinearEquiv.ofBijective (intPointsToIntLattice V) (bijective_intPointsToIntLattice V)
 
-/-- The point of `V.intLattice` attached to an integral point has the same coordinates. -/
+/-- The point of {lean}`V.intLattice` attached to an integral point has the same coordinates. -/
 @[simp]
 theorem coe_intPointsEquivIntLattice_apply (V : Submodule ℚ (ι → ℚ)) (z : V.intPoints) :
     ((V.intPointsEquivIntLattice z : V.realSpan) : EuclideanSpace ℝ ι) =
@@ -368,7 +390,8 @@ theorem coe_intPointsEquivIntLattice_apply (V : Submodule ℚ (ι → ℚ)) (z :
   rw [intPointsEquivIntLattice, LinearEquiv.ofBijective_apply, coe_intPointsToIntLattice_apply,
     intCastEuclidean_apply]
 
-/-- The integral point of `V` attached to a point of `V.intLattice` has the same coordinates. -/
+/-- The integral point of {lean}`V` attached to a point of {lean}`V.intLattice` has the same
+coordinates. -/
 @[simp]
 theorem intCast_intPointsEquivIntLattice_symm_apply (V : Submodule ℚ (ι → ℚ)) (w : V.intLattice)
     (i : ι) :
@@ -379,10 +402,10 @@ theorem intCast_intPointsEquivIntLattice_symm_apply (V : Submodule ℚ (ι → �
 
 end FiniteIndex
 
-/-- **A primitive lattice vector has coprime coordinates.** If a point `x` of `V.intLattice` is not
-a proper integral multiple of another lattice point, the gcd of the coordinates of the
-corresponding integral point of `V` is `1`. This is `gcd_eq_one_of_mem_intPoints` transported
-along `V.intPointsEquivIntLattice`. -/
+/-- *A primitive lattice vector has coprime coordinates.* If a point {lean}`x` of
+{lean}`V.intLattice` is not a proper integral multiple of another lattice point, the gcd of the
+coordinates of the corresponding integral point of {lean}`V` is $`1`. This is
+{name}`gcd_eq_one_of_mem_intPoints` transported along {lean}`V.intPointsEquivIntLattice`. -/
 theorem gcd_intPointsEquivIntLattice_symm_eq_one [Fintype ι] (V : Submodule ℚ (ι → ℚ))
     {x : V.intLattice}
     (hprim : ∀ y ∈ V.intLattice, ∀ c : ℤ, c • y = (x : V.realSpan) → IsUnit c) :

@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.MonoidAlgebra.Valuation
 public import TauCeti.Algebra.MvPolynomial.Laurent.Partial
 
+set_option doc.verso true
+
 /-!
 # Order in a Laurent variable
 
@@ -27,7 +29,7 @@ variable {R K F : Type*} [CommRing R] [IsDomain R] [Field F]
   [Algebra (LaurentRing R K) F] [IsFractionRing (LaurentRing R K) F]
 
 variable (R) in
-/-- The order on the fraction field in the variable indexed by `i`. -/
+/-- The order on the fraction field in the variable indexed by {lean}`i`. -/
 def variableOrder (i : K) : AddValuation F (WithTop ℤ) :=
   AddMonoidAlgebra.fractionWeightValuation R (FunLike.evalAddMonoidHom (K →₀ ℤ) i)
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.Pi
 
+set_option doc.verso true
+
 /-!
 # Underlying additive subgroups of product submodules
 

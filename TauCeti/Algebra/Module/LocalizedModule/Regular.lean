@@ -9,21 +9,23 @@ public import Mathlib.Algebra.Module.LocalizedModule.Basic
 public import Mathlib.RingTheory.Regular.IsSMulRegular
 import TauCeti.RingTheory.QuotSMulTop
 
+set_option doc.verso true
+
 /-!
 # Regular elements on localization cokernels
 
-Let `f : M →ₗ[R] N` be localization at a submonoid `S`. If `r` is regular on `M`,
-and every denominator is regular on `M / rM`, then `r` is regular on `N / range f`.
-In particular, when `(r, s)` is a regular pair, the cokernel of `M → M[1/s]`
-has no `r`-torsion. This supplies the regular-cokernel hypothesis for exactness
-of principal-adic completion of localization sequences.
+Let $`f`, an $`R`-linear map from $`M` to $`N`, be localization at a submonoid $`S`. If $`r` is
+regular on $`M`, and every denominator is regular on $`M / rM`, then $`r` is regular on
+$`N / \operatorname{range}(f)`. In particular, when $`(r, s)` is a regular pair, the cokernel of
+$`M \to M[1/s]` has no $`r`-torsion. This supplies the regular-cokernel hypothesis for exactness of
+principal-adic completion of localization sequences.
 
 Neither finiteness nor Noetherianity is required. The localization map need not
-be injective: the quotient is by its image, not by an assumed embedded copy of `M`.
+be injective: the quotient is by its image, not by an assumed embedded copy of $`M`.
 
 ## References
 
-* Douglas–Francis–Henriques–Hill, *Topological Modular Forms*, Chapter 12, §8,
+* Douglas–Francis–Henriques–Hill, _Topological Modular Forms_, Chapter 12, §8,
   for the regular localization/completion comparison.
 -/
 
@@ -55,8 +57,8 @@ variable {R : Type*} [CommRing R] (S : Submonoid R)
   {M N : Type*} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
   (f : M →ₗ[R] N) [IsLocalizedModule S f] {r : R}
 
-/-- Divisibility by `r` descends through localization if all denominators act
-regularly modulo `r`. The scalar `r` itself need not be regular. -/
+/-- Divisibility by {lean}`r` descends through localization if all denominators act
+regularly modulo {lean}`r`. The scalar {lean}`r` itself need not be regular. -/
 theorem mem_smul_top_of_map_eq_smul
     (hS : ∀ s : S, IsSMulRegular (QuotSMulTop r M) (s : R))
     {m : M} {x : N} (hm : f m = r • x) : m ∈ r • (⊤ : Submodule R M) := by
@@ -72,8 +74,8 @@ theorem mem_smul_top_of_map_eq_smul
   rw [Submonoid.coe_mul, mul_smul, smul_comm r]
   exact ht
 
-/-- Reduction modulo `r` of a localization map is injective when its denominators
-are regular on `M / rM`, even if the original localization map is not injective. -/
+/-- Reduction modulo {lean}`r` of a localization map is injective when its denominators
+are regular on $`M / rM`, even if the original localization map is not injective. -/
 theorem quotSMulTop_map_injective
     (hS : ∀ s : S, IsSMulRegular (QuotSMulTop r M) (s : R)) :
     Function.Injective (QuotSMulTop.map r f) := by
@@ -88,16 +90,16 @@ theorem quotSMulTop_map_injective
   obtain ⟨x, -, hx⟩ := (Submodule.mem_smul_pointwise_iff_exists _ _ _).mp hfm
   exact mem_smul_top_of_map_eq_smul S f hS hx.symm
 
-/-- If `r` is regular on `M` and every denominator is regular modulo `r`, then
-`r` is regular on the cokernel of the localization map. -/
+/-- If {lean}`r` is regular on {lean}`M` and every denominator is regular modulo {lean}`r`, then
+{lean}`r` is regular on the cokernel of the localization map. -/
 theorem isSMulRegular_quotient_range (hr : IsSMulRegular M r)
     (hS : ∀ s : S, IsSMulRegular (QuotSMulTop r M) (s : R)) :
     IsSMulRegular (N ⧸ LinearMap.range f) r :=
   TauCeti.isSMulRegular_quotient_range_of_injective_quotSMulTop_map (isSMulRegular S f hr)
     (quotSMulTop_map_injective S f hS)
 
-/-- For a regular pair `(r, s)` on a module, the cokernel of localization away
-from `s` has no `r`-torsion. Regularity here does not require the quotient to be nonzero. -/
+/-- For a regular pair $`(r, s)` on a module, the cokernel of localization away from {lean}`s` has
+no {lean}`r`-torsion. Regularity here does not require the quotient to be nonzero. -/
 theorem isSMulRegular_quotient_range_away {s : R}
     [IsLocalizedModule.Away s f] (hr : IsSMulRegular M r)
     (hs : IsSMulRegular (QuotSMulTop r M) s) :

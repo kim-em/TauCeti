@@ -7,15 +7,18 @@ module
 
 public import Mathlib.Algebra.Module.Submodule.RestrictScalars
 public import Mathlib.Order.SupIndep
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Submodules under restriction of scalars
 
 When every scalar in the larger semiring acts as a scalar from the smaller semiring, restriction
-of scalars gives a bijection on submodules (`Submodule.equivOfScalarAction`).
+of scalars gives a bijection on submodules ({forward}`Submodule.equivOfScalarAction`).
 
 Restriction of scalars also preserves and reflects independence of families of submodules
-(`Submodule.iSupIndep_restrictScalars_iff`).
+({forward}`Submodule.iSupIndep_restrictScalars_iff`).
 -/
 
 public section
@@ -41,13 +44,13 @@ def equivOfScalarAction (h : ∀ a : A, ∃ r : R, ∀ x : X, r • x = a • x)
   left_inv N := by ext x; rfl
   right_inv N := by ext x; rfl
 
-/-- Extending scalar stability along `equivOfScalarAction` preserves membership. -/
+/-- Extending scalar stability along {name}`equivOfScalarAction` preserves membership. -/
 @[simp]
 theorem mem_equivOfScalarAction (h : ∀ a : A, ∃ r : R, ∀ x : X, r • x = a • x)
     (N : Submodule R X) {x : X} : x ∈ equivOfScalarAction h N ↔ x ∈ N :=
   (Iff.rfl)
 
-/-- The inverse of `equivOfScalarAction` restricts scalars. -/
+/-- The inverse of {name}`equivOfScalarAction` restricts scalars. -/
 @[simp]
 theorem equivOfScalarAction_symm_apply (h : ∀ a : A, ∃ r : R, ∀ x : X, r • x = a • x)
     (N : Submodule A X) : (equivOfScalarAction h).symm N = N.restrictScalars R :=
@@ -63,7 +66,7 @@ theorem iSupIndep_restrictScalars_iff {ι : Sort*} {p : ι → Submodule A X} :
 
 end Semiring
 
-/-- Extending scalar stability along `equivOfScalarAction` preserves the additive subgroup. -/
+/-- Extending scalar stability along {name}`equivOfScalarAction` preserves the additive subgroup. -/
 @[simp]
 theorem toAddSubgroup_equivOfScalarAction {R A X : Type*} [Ring R] [Ring A] [SMul R A]
     [AddCommGroup X] [Module R X] [Module A X] [IsScalarTower R A X]

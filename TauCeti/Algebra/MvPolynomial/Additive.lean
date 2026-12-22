@@ -9,55 +9,60 @@ public import Mathlib.RingTheory.MvPolynomial.Basic
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 public import TauCeti.Algebra.MvPolynomial.Eval
 public import TauCeti.Algebra.Polynomial.AdditivePolynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additive polynomials in several variables
 
-A polynomial `f` in a family of variables `(x_i)_(i ∈ σ)` over a commutative ring `R` is
-*additive* (`MvPolynomial.IsAdditive`) when `f(x + y) = f(x) + f(y)` in the polynomial ring on two
-copies `x_i`, `y_i` of the variables. It is then additive in every commutative `R`-algebra
-(`MvPolynomial.IsAdditive.aeval_add`). Additive polynomials in the variables `x_1, …, x_n`
-describe the homomorphisms `𝔾_aⁿ → 𝔾_a` of vector groups.
+A polynomial $`f` in a family of variables $`(x_i)_{i \in \sigma}` over a commutative ring $`R` is
+_additive_ ({forward}`MvPolynomial.IsAdditive`) when $`f(x + y) = f(x) + f(y)` in the polynomial
+ring on two copies $`x_i`, $`y_i` of the variables. It is then additive in every commutative
+$`R`-algebra ({forward}`MvPolynomial.IsAdditive.aeval_add`). Additive polynomials in the variables
+$`x_1, \ldots, x_n` describe the homomorphisms $`\mathbb{G}_a^n \to \mathbb{G}_a` of vector groups.
 
-For a prime `p`, a *p-polynomial* (`MvPolynomial.IsPPolynomial`) is an `R`-linear combination of
-the monomials `x_i ^ p ^ e`. The main theorem is that if `p = 0` in `R`, the additive polynomials
-are exactly the p-polynomials (`MvPolynomial.isAdditive_iff_isPPolynomial`). No other hypothesis on
-`R` is needed: it may have nilpotents, and `σ` may be infinite.
+For a prime $`p`, a _p-polynomial_ ({forward}`MvPolynomial.IsPPolynomial`) is an $`R`-linear
+combination of the monomials $`x_i^{p^e}`. The main theorem is that if $`p = 0` in $`R`, the
+additive polynomials are exactly the p-polynomials
+({forward}`MvPolynomial.isAdditive_iff_isPPolynomial`). No other hypothesis on $`R` is needed: it
+may have nilpotents, and $`\sigma` may be infinite.
 
-Additivity makes `f` the sum, over the variables `x_i` it involves, of its restriction
-`f(0, …, 0, x_i, 0, …, 0)` to the axis of `x_i` (`MvPolynomial.IsAdditive.sum_aeval_piSingle_X`).
-Each restriction is an additive polynomial in one variable
-(`MvPolynomial.IsAdditive.aeval_C_X_add_Y_aeval_piSingle`), so the classification of the additive
-polynomials in one variable (`Polynomial.aeval_C_X_add_Y_eq_iff_mem_span`) gives the
-classification in any number of variables. Conversely `(x_i + y_i) ^ p ^ e = x_i ^ p ^ e +
-y_i ^ p ^ e` when `p = 0`. The same reduction shows that over a cancellative semiring without
-additive torsion, such as `ℤ` or a `ℚ`-algebra, the additive polynomials are the linear forms
-`Σ cᵢ xᵢ`, that is, the polynomials homogeneous of degree `1`
-(`MvPolynomial.isAdditive_iff_isHomogeneous_one`, from
-`Polynomial.aeval_C_X_add_Y_eq_iff_eq_C_mul_X`).
+Additivity makes $`f` the sum, over the variables $`x_i` it involves, of its restriction
+$`f(0, \ldots, 0, x_i, 0, \ldots, 0)` to the axis of $`x_i`
+({forward}`MvPolynomial.IsAdditive.sum_aeval_piSingle_X`). Each restriction is an additive
+polynomial in one variable ({forward}`MvPolynomial.IsAdditive.aeval_C_X_add_Y_aeval_piSingle`), so
+the classification of the additive polynomials in one variable
+({name}`Polynomial.aeval_C_X_add_Y_eq_iff_mem_span`) gives the classification in any number of
+variables. Conversely $`(x_i + y_i)^{p^e} = x_i^{p^e} + y_i^{p^e}` when $`p = 0`. The same
+reduction shows that over a cancellative semiring without additive torsion, such as $`\mathbb{Z}` or
+a $`\mathbb{Q}`-algebra, the additive polynomials are the linear forms $`\Sigma c_i x_i`, that is,
+the polynomials homogeneous of degree $`1`
+({forward}`MvPolynomial.isAdditive_iff_isHomogeneous_one`, from
+{name}`Polynomial.aeval_C_X_add_Y_eq_iff_eq_C_mul_X`).
 
 ## Main definitions
 
-* `MvPolynomial.IsAdditive`: `f(x + y) = f(x) + f(y)` in `R[x_i, y_i : i ∈ σ]`.
-* `MvPolynomial.IsPPolynomial`: every monomial of `f` is some `x_i ^ p ^ e`.
+* {forward}`MvPolynomial.IsAdditive`: $`f(x + y) = f(x) + f(y)` in $`R[x_i, y_i : i \in \sigma]`.
+* {forward}`MvPolynomial.IsPPolynomial`: every monomial of $`f` is some $`x_i^{p^e}`.
 
 ## Main results
 
-* `MvPolynomial.IsAdditive.aeval_add`: an additive polynomial is additive in every commutative
-  `R`-algebra.
-* `MvPolynomial.IsAdditive.sum_aeval_piSingle_X`: an additive polynomial is the sum of its
+* {forward}`MvPolynomial.IsAdditive.aeval_add`: an additive polynomial is additive in every
+  commutative $`R`-algebra.
+* {forward}`MvPolynomial.IsAdditive.sum_aeval_piSingle_X`: an additive polynomial is the sum of its
   restrictions to the coordinate axes.
-* `MvPolynomial.isAdditive_iff_isPPolynomial`: if `p = 0` in `R`, a polynomial is additive exactly
-  when it is a p-polynomial.
-* `MvPolynomial.isAdditive_iff_isHomogeneous_one`: over a cancellative semiring without additive
-  torsion, a polynomial is additive exactly when it is a linear form.
+* {forward}`MvPolynomial.isAdditive_iff_isPPolynomial`: if $`p = 0` in $`R`, a polynomial is
+  additive exactly when it is a p-polynomial.
+* {forward}`MvPolynomial.isAdditive_iff_isHomogeneous_one`: over a cancellative semiring without
+  additive torsion, a polynomial is additive exactly when it is a linear form.
 
 ## References
 
-* B. Conrad, *The structure of solvable groups over general fields*, Autour des schémas en
+* B. Conrad, _The structure of solvable groups over general fields_, Autour des schémas en
   groupes II, Panoramas et Synthèses 46, Soc. Math. France (2015), 159–192, Definition 1.5,
   Proposition 1.6 and Exercise U.2.
-* D. Goss, *Basic Structures of Function Field Arithmetic*, Springer, 1996, Chapter 1.
+* D. Goss, _Basic Structures of Function Field Arithmetic_, Springer, 1996, Chapter 1.
 -/
 
 public section
@@ -72,15 +77,17 @@ section CommSemiring
 
 variable [CommSemiring R]
 
-/-- A polynomial `f` in the variables `(x_i)_(i ∈ σ)` is *additive* when `f(x + y) = f(x) + f(y)`
-in the polynomial ring on two copies `x_i = X (Sum.inl i)` and `y_i = X (Sum.inr i)` of the
-variables: substituting `x_i + y_i` for every `x_i` gives the sum of the two copies of `f`. -/
+/-- A polynomial {lean}`f` in the variables $`(x_i)_{i \in \sigma}` is _additive_ when
+$`f(x + y) = f(x) + f(y)` in the polynomial ring on two copies $`x_i` =
+{lean}`fun i : σ => (X (Sum.inl i) : MvPolynomial (σ ⊕ σ) R)` applied to $`i` and $`y_i` =
+{lean}`fun i : σ => (X (Sum.inr i) : MvPolynomial (σ ⊕ σ) R)` applied to $`i` of the variables:
+substituting $`x_i + y_i` for every $`x_i` gives the sum of the two copies of {lean}`f`. -/
 def IsAdditive (f : MvPolynomial σ R) : Prop :=
   aeval (fun i ↦ (X (Sum.inl i) + X (Sum.inr i) : MvPolynomial (σ ⊕ σ) R)) f =
     rename Sum.inl f + rename Sum.inr f
 
-/-- A *p-polynomial* is an `R`-linear combination of the monomials `x_i ^ p ^ e`, `e ≥ 0`: every
-monomial in its support is a single variable raised to a power of `p`. -/
+/-- A _p-polynomial_ is an {lean}`R`-linear combination of the monomials $`x_i^{p^e}`, $`e \ge 0`:
+every monomial in its support is a single variable raised to a power of {lean}`p`. -/
 def IsPPolynomial (p : ℕ) (f : MvPolynomial σ R) : Prop :=
   ∀ m ∈ f.support, ∃ (i : σ) (e : ℕ), m = Finsupp.single i (p ^ e)
 
@@ -93,8 +100,8 @@ theorem isPPolynomial_iff {p : ℕ} {f : MvPolynomial σ R} :
     f.IsPPolynomial p ↔ ∀ m ∈ f.support, ∃ (i : σ) (e : ℕ), m = Finsupp.single i (p ^ e) :=
   .rfl
 
-/-- An additive polynomial satisfies `f(u + v) = f(u) + f(v)` for all points `u`, `v` with values
-in any commutative `R`-algebra. -/
+/-- An additive polynomial satisfies $`f(u + v) = f(u) + f(v)` for all points {lean}`u`, {lean}`v`
+with values in any commutative {lean}`R`-algebra. -/
 theorem IsAdditive.aeval_add {f : MvPolynomial σ R} (hf : f.IsAdditive) {A : Type*}
     [CommSemiring A] [Algebra R A] (u v : σ → A) :
     aeval (u + v) f = aeval u f + aeval v f := by
@@ -134,7 +141,7 @@ theorem isPPolynomial_iff_mem_restrictSupport {p : ℕ} {f : MvPolynomial σ R} 
       f ∈ restrictSupport R (Set.range fun x : σ × ℕ ↦ Finsupp.single x.1 (p ^ x.2)) := by
   simp [IsPPolynomial, mem_restrictSupport_iff, Set.subset_def, eq_comm]
 
-/-- A p-polynomial is an `R`-linear combination of the powers `x_i ^ p ^ e`. -/
+/-- A p-polynomial is an {lean}`R`-linear combination of the powers $`x_i^{p^e}`. -/
 theorem isPPolynomial_iff_mem_span {p : ℕ} {f : MvPolynomial σ R} :
     f.IsPPolynomial p ↔ f ∈ Submodule.span R (Set.range fun x : σ × ℕ ↦ X x.1 ^ p ^ x.2) := by
   rw [isPPolynomial_iff_mem_restrictSupport, restrictSupport_eq_span, ← Set.range_comp]
@@ -192,8 +199,9 @@ section Restriction
 
 variable [DecidableEq σ]
 
-/-- The restriction `g(t) = f(0, …, 0, t, 0, …, 0)` of an additive polynomial `f` to the `i`-th
-coordinate axis is an additive polynomial in one variable: `g(X + Y) = g(X) + g(Y)`. -/
+/-- The restriction $`g(t) = f(0, \ldots, 0, t, 0, \ldots, 0)` of an additive polynomial {lean}`f`
+to the {lean}`i`-th coordinate axis is an additive polynomial in one variable:
+$`g(X + Y) = g(X) + g(Y)`. -/
 theorem IsAdditive.aeval_C_X_add_Y_aeval_piSingle {f : MvPolynomial σ R} (hf : f.IsAdditive)
     (i : σ) :
     Polynomial.aeval (Polynomial.C Polynomial.X + Y : R[X][Y])
@@ -210,7 +218,7 @@ theorem IsAdditive.aeval_C_X_add_Y_aeval_piSingle {f : MvPolynomial σ R} (hf : 
     Polynomial.aeval_X, Polynomial.aeval_X, Pi.single_add, hf.aeval_add]
 
 /-- An additive polynomial is the sum, over the variables it involves, of its restrictions
-`f(0, …, 0, x_i, 0, …, 0)` to the coordinate axes. -/
+$`f(0, \ldots, 0, x_i, 0, \ldots, 0)` to the coordinate axes. -/
 theorem IsAdditive.sum_aeval_piSingle_X [IsLeftCancelAdd R] {f : MvPolynomial σ R}
     (hf : f.IsAdditive) : ∑ i ∈ f.vars, aeval (Pi.single i (X i)) f = f := by
   rw [← hf.aeval_sum]
@@ -221,9 +229,9 @@ theorem IsAdditive.sum_aeval_piSingle_X [IsLeftCancelAdd R] {f : MvPolynomial σ
 
 end Restriction
 
-/-- Over a cancellative semiring without additive torsion, such as `ℤ` or a `ℚ`-algebra, a
-polynomial is additive exactly when it is a linear form `Σ cᵢ xᵢ`, that is, homogeneous of
-degree `1`. -/
+/-- Over a cancellative semiring without additive torsion, such as $`\mathbb{Z}` or a
+$`\mathbb{Q}`-algebra, a polynomial is additive exactly when it is a linear form $`\Sigma c_i x_i`,
+that is, homogeneous of degree $`1`. -/
 theorem isAdditive_iff_isHomogeneous_one [IsCancelAdd R] [HasUniqueDiv R]
     (f : MvPolynomial σ R) : f.IsAdditive ↔ f.IsHomogeneous 1 := by
   classical
@@ -248,9 +256,9 @@ section CommRing
 
 variable [CommRing R]
 
-/-- **The additive polynomials are the p-polynomials.** If `p = 0` in `R` for a prime `p`, a
-polynomial in any family of variables is additive exactly when it is an `R`-linear combination of
-the monomials `x_i ^ p ^ e`. -/
+/-- *The additive polynomials are the p-polynomials.* If $`p = 0` in {lean}`R` for a prime
+{lean}`p`, a polynomial in any family of variables is additive exactly when it is an
+{lean}`R`-linear combination of the monomials $`x_i^{p^e}`. -/
 theorem isAdditive_iff_isPPolynomial {p : ℕ} [Fact p.Prime] (hp : (p : R) = 0)
     (f : MvPolynomial σ R) : f.IsAdditive ↔ f.IsPPolynomial p := by
   classical

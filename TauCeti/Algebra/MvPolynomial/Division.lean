@@ -8,56 +8,71 @@ module
 public import Mathlib.Algebra.MvPolynomial.Division
 public import Mathlib.Algebra.MvPolynomial.Variables
 import TauCeti.Data.Finsupp.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Divisibility and remainder by powers of a variable
 
-A power `Xᵢ ^ k` of one variable of a multivariate polynomial ring divides `Xⱼ ^ l * p`, for a
-different variable `Xⱼ`, exactly when it divides `p`: multiplying by `Xⱼ ^ l` shifts every exponent
-vector in the support of `p` by `l` in the coordinate `j` only, which does not change the exponents
-of `Xᵢ`. No hypothesis on the coefficient semiring is needed.
+A power $`X_i^k` of one variable of a multivariate polynomial ring divides $`X_j^l \cdot p`, for a
+different variable $`X_j`, exactly when it divides $`p`: multiplying by $`X_j^l` shifts every
+exponent vector in the support of $`p` by $`l` in the coordinate $`j` only, which does not change
+the exponents of $`X_i`. No hypothesis on the coefficient semiring is needed.
 
-Dividing out or reducing modulo a monomial can only drop variables from `vars`, and reducing modulo
-`Xᵢ` evaluates `Xᵢ` to `0` (`MvPolynomial.aeval_update_X_zero_eq_modMonomial`) and eliminates `i`
-from `vars` (`MvPolynomial.notMem_vars_modMonomial_single`). Because evaluation at `Xᵢ = 0` is an
-algebra homomorphism, remainder modulo `Xᵢ` is multiplicative over any commutative semiring
-(`MvPolynomial.modMonomial_single_mul`), so `Xᵢ` is prime to products and monic monomial factors
-can be cancelled from divisibility relations over `[CommSemiring R] [NoZeroDivisors R]` without any
-additive cancellation or subtraction hypothesis.
+Dividing out or reducing modulo a monomial can only drop variables from
+{name (full := MvPolynomial.vars)}`vars`, and reducing modulo $`X_i` evaluates $`X_i` to $`0`
+({forward}`MvPolynomial.aeval_update_X_zero_eq_modMonomial`) and eliminates $`i` from
+{name (full := MvPolynomial.vars)}`vars` ({forward}`MvPolynomial.notMem_vars_modMonomial_single`).
+Because evaluation at $`X_i = 0` is an algebra homomorphism, remainder modulo $`X_i` is
+multiplicative over any commutative semiring ({forward}`MvPolynomial.modMonomial_single_mul`), so
+$`X_i` is prime to products and monic monomial factors can be cancelled from divisibility relations
+over a {name}`CommSemiring` $`R` with {name}`NoZeroDivisors` $`R` without any additive cancellation
+or subtraction hypothesis.
 
 This is the divisibility input to the computation of the global sections of the twisting sheaves
-`𝒪(n)` on projective space, where the two monomials are powers of two homogeneous coordinates, and
-to variable elimination by minimal-exponent slicing in multihomogeneous polynomials.
+$`\mathcal{O}(n)` on projective space, where the two monomials are powers of two homogeneous
+coordinates, and to variable elimination by minimal-exponent slicing in multihomogeneous
+polynomials.
 
 ## Main results
 
-* `MvPolynomial.monomial_one_dvd_iff`, `MvPolynomial.X_pow_dvd_iff`, `MvPolynomial.X_dvd_iff`:
-  divisibility by `monomial k 1`, `Xᵢ ^ n`, and `Xᵢ` in terms of the exponent support.
-* `MvPolynomial.prod_X_dvd_iff`: a product `∏ j ∈ t, Xⱼ` of variables divides `p` iff each `Xⱼ`
-  does.
-* `MvPolynomial.map_monomial_eq_zero_of_le`: a multiplicative map killing `Xⁿ` kills every
-  monomial `b Xᵐ` with `n ≤ m`, and `MvPolynomial.map_monomial_eq_zero_of_map_X_mul_X_eq_zero`: one
-  killing `Xᵢ Xⱼ` for `i ≠ j` kills every monomial in which both `Xᵢ` and `Xⱼ` occur.
-* `MvPolynomial.X_pow_dvd_X_pow_mul_iff`: for `i ≠ j`, `Xᵢ ^ k ∣ Xⱼ ^ l * p ↔ Xᵢ ^ k ∣ p`.
-* `MvPolynomial.X_dvd_prod_X_mul_iff`: for `i ∉ t`, `Xᵢ ∣ (∏ j ∈ t, Xⱼ) * p ↔ Xᵢ ∣ p`.
-* `MvPolynomial.not_X_dvd_of_constantCoeff_ne_zero`, `MvPolynomial.not_isUnit_X`,
-  `MvPolynomial.exists_eq_monomial_mul_and_forall_not_X_dvd`: no variable `Xᵢ` is a unit over a
-  nontrivial semiring, and every nonzero polynomial factors as `monomial k 1 * q` with `q`
-  divisible by no variable `Xᵢ`.
-* `MvPolynomial.aeval_update_X_zero_eq_modMonomial`, `MvPolynomial.modMonomial_single_mul`: setting
-  `X i` to `0` computes the remainder `p.modMonomial (Finsupp.single i 1)`, which is multiplicative.
-* `MvPolynomial.X_dvd_mul_iff_of_noZeroDivisors`, `MvPolynomial.dvd_X_mul_iff_of_not_X_dvd`,
-  `MvPolynomial.dvd_monomial_one_mul_iff_of_forall_not_X_dvd`: over `[CommSemiring R]
-  [NoZeroDivisors R]`, `Xᵢ` divides a product iff it divides a factor, and factors prime to all
-  variables cancel monic monomial multipliers.
-* `MvPolynomial.mem_support_modMonomial`, `MvPolynomial.support_modMonomial_subset`,
-  `MvPolynomial.coeff_modMonomial_of_mem_support`: support and coefficient characterization of
-  `modMonomial`.
-* `MvPolynomial.isUnit_of_subsingleton_support`: over a field, a nonzero polynomial with one
-  exponent that no variable divides is a unit.
-* `MvPolynomial.vars_divMonomial_subset`, `MvPolynomial.vars_modMonomial_subset`,
-  `MvPolynomial.notMem_vars_modMonomial_single`: variable-set bounds for monomial division and
-  remainder.
+* {forward}`MvPolynomial.monomial_one_dvd_iff`, {forward}`MvPolynomial.X_pow_dvd_iff`,
+  {forward}`MvPolynomial.X_dvd_iff`: divisibility by
+  {forward_lean (ns := MvPolynomial)}`monomial k 1`, $`X_i^n`, and $`X_i` in terms of the exponent
+  support.
+* {forward}`MvPolynomial.prod_X_dvd_iff`: a product $`\prod_{j \in t} X_j` of variables divides $`p`
+  iff each $`X_j` does.
+* {forward}`MvPolynomial.map_monomial_eq_zero_of_le`: a multiplicative map killing $`X^n` kills
+  every monomial $`b X^m` with $`n \le m`, and
+  {forward}`MvPolynomial.map_monomial_eq_zero_of_map_X_mul_X_eq_zero`: one killing $`X_i X_j` for
+  $`i \ne j` kills every monomial in which both $`X_i` and $`X_j` occur.
+* {forward}`MvPolynomial.X_pow_dvd_X_pow_mul_iff`: for $`i \ne j`,
+  $`X_i^k \mid X_j^l \cdot p \leftrightarrow X_i^k \mid p`.
+* {forward}`MvPolynomial.X_dvd_prod_X_mul_iff`: for $`i \notin t`,
+  $`X_i \mid \left(\prod_{j \in t} X_j\right) \cdot p \leftrightarrow X_i \mid p`.
+* {forward}`MvPolynomial.not_X_dvd_of_constantCoeff_ne_zero`, {forward}`MvPolynomial.not_isUnit_X`,
+  {forward}`MvPolynomial.exists_eq_monomial_mul_and_forall_not_X_dvd`: no variable $`X_i` is a unit
+  over a nontrivial semiring, and every nonzero polynomial factors as
+  {forward_lean (ns := MvPolynomial)}`monomial k 1 * q` with $`q` divisible by no variable $`X_i`.
+* {forward}`MvPolynomial.aeval_update_X_zero_eq_modMonomial`,
+  {forward}`MvPolynomial.modMonomial_single_mul`: setting $`X_i` to $`0` computes the remainder
+  {name}`MvPolynomial.modMonomial` of $`p` by {name}`Finsupp.single` with $`i` and $`1`, which is
+  multiplicative.
+* {forward}`MvPolynomial.X_dvd_mul_iff_of_noZeroDivisors`,
+  {forward}`MvPolynomial.dvd_X_mul_iff_of_not_X_dvd`,
+  {forward}`MvPolynomial.dvd_monomial_one_mul_iff_of_forall_not_X_dvd`: over a {name}`CommSemiring`
+  $`R` with {name}`NoZeroDivisors` $`R`, $`X_i` divides a product iff it divides a factor, and
+  factors prime to all variables cancel monic monomial multipliers.
+* {forward}`MvPolynomial.mem_support_modMonomial`,
+  {forward}`MvPolynomial.support_modMonomial_subset`,
+  {forward}`MvPolynomial.coeff_modMonomial_of_mem_support`: support and coefficient characterization
+  of {name (full := MvPolynomial.modMonomial)}`modMonomial`.
+* {forward}`MvPolynomial.isUnit_of_subsingleton_support`: over a field, a nonzero polynomial with
+  one exponent that no variable divides is a unit.
+* {forward}`MvPolynomial.vars_divMonomial_subset`, {forward}`MvPolynomial.vars_modMonomial_subset`,
+  {forward}`MvPolynomial.notMem_vars_modMonomial_single`: variable-set bounds for monomial division
+  and remainder.
 -/
 
 public section
@@ -66,8 +81,8 @@ namespace MvPolynomial
 
 variable {σ R : Type*} [CommSemiring R]
 
-/-- `monomial k 1` divides `p` if and only if every exponent vector in the support of `p` is
-coordinatewise at least `k`. -/
+/-- {lean}`monomial k 1` divides {lean}`p` if and only if every exponent vector in the support of
+{lean}`p` is coordinatewise at least {lean}`k`. -/
 theorem monomial_one_dvd_iff {k : σ →₀ ℕ} {p : MvPolynomial σ R} :
     monomial k (1 : R) ∣ p ↔ ∀ s ∈ p.support, k ≤ s := by
   rw [monomial_one_dvd_iff_modMonomial_eq_zero, MvPolynomial.ext_iff]
@@ -78,20 +93,20 @@ theorem monomial_one_dvd_iff {k : σ →₀ ℕ} {p : MvPolynomial σ R} :
     · simp only [coeff_modMonomial_of_not_le p hle]
       simpa using fun hs ↦ hle (h s (mem_support_iff.mpr hs))
 
-/-- A power `Xᵢ ^ n` divides `p` if and only if every supported exponent of `p` has `i`-th
-coordinate at least `n`. -/
+/-- A power $`X_i^n` divides {lean}`p` if and only if every supported exponent of {lean}`p` has
+{lean}`i`-th coordinate at least {lean}`n`. -/
 theorem X_pow_dvd_iff {i : σ} {n : ℕ} {p : MvPolynomial σ R} :
     X i ^ n ∣ p ↔ ∀ s ∈ p.support, n ≤ s i := by
   simp [X_pow_eq_monomial, monomial_one_dvd_iff, Finsupp.single_le_iff]
 
-/-- A variable `Xᵢ` divides `p` if and only if every supported exponent of `p` has nonzero `i`-th
-coordinate. -/
+/-- A variable $`X_i` divides {lean}`p` if and only if every supported exponent of {lean}`p` has
+nonzero {lean}`i`-th coordinate. -/
 theorem X_dvd_iff {i : σ} {p : MvPolynomial σ R} :
     X i ∣ p ↔ ∀ s ∈ p.support, s i ≠ 0 := by
   simpa [Nat.one_le_iff_ne_zero] using X_pow_dvd_iff (i := i) (n := 1) (p := p)
 
-/-- The product `∏ j ∈ t, Xⱼ` of the variables indexed by a finite set `t` divides `p` if and only
-if each of these variables divides `p`. -/
+/-- The product $`\prod_{j \in t} X_j` of the variables indexed by a finite set {lean}`t` divides
+{lean}`p` if and only if each of these variables divides {lean}`p`. -/
 theorem prod_X_dvd_iff {t : Finset σ} {p : MvPolynomial σ R} :
     ∏ j ∈ t, X j ∣ p ↔ ∀ j ∈ t, X j ∣ p := by
   classical
@@ -106,15 +121,15 @@ theorem prod_X_dvd_iff {t : Finset σ} {p : MvPolynomial σ R} :
   · exact Nat.one_le_iff_ne_zero.2 (X_dvd_iff.1 (h l hl) d hd)
   · exact Nat.zero_le _
 
-/-- A multiplicative map that kills the monomial `Xⁿ` kills every monomial `b Xᵐ` with `n ≤ m`:
-for instance the quotient map of an ideal containing `Xⁿ`. -/
+/-- A multiplicative map that kills the monomial $`X^n` kills every monomial $`b X^m` with
+$`n \le m`: for instance the quotient map of an ideal containing $`X^n`. -/
 theorem map_monomial_eq_zero_of_le {S F : Type*} [SemigroupWithZero S]
     [FunLike F (MvPolynomial σ R) S] [MulHomClass F (MvPolynomial σ R) S] (f : F)
     {n m : σ →₀ ℕ} {b : R} (h : n ≤ m) (hn : f (monomial n 1) = 0) : f (monomial m b) = 0 :=
   zero_dvd_iff.mp (hn ▸ map_dvd f (monomial_dvd_monomial.mpr ⟨Or.inr h, one_dvd b⟩))
 
-/-- A multiplicative map that kills `Xᵢ Xⱼ` for `i ≠ j` kills every monomial `b Xᵐ` in which both
-`Xᵢ` and `Xⱼ` occur. -/
+/-- A multiplicative map that kills $`X_i X_j` for $`i \ne j` kills every monomial $`b X^m` in which
+both $`X_i` and $`X_j` occur. -/
 theorem map_monomial_eq_zero_of_map_X_mul_X_eq_zero {S F : Type*} [SemigroupWithZero S]
     [FunLike F (MvPolynomial σ R) S] [MulHomClass F (MvPolynomial σ R) S] (f : F)
     {i j : σ} {m : σ →₀ ℕ} {b : R} (hij : i ≠ j) (hi : m i ≠ 0) (hj : m j ≠ 0)
@@ -123,19 +138,19 @@ theorem map_monomial_eq_zero_of_map_X_mul_X_eq_zero {S F : Type*} [SemigroupWith
     ⟨Finsupp.mem_support_iff.mpr hi, Finsupp.mem_support_iff.mpr hj⟩)
     (by rwa [X, X, monomial_mul_monomial, mul_one] at h)
 
-/-- A polynomial with nonzero constant term is divisible by no variable `Xᵢ`. -/
+/-- A polynomial with nonzero constant term is divisible by no variable $`X_i`. -/
 theorem not_X_dvd_of_constantCoeff_ne_zero {p : MvPolynomial σ R}
     (hp : constantCoeff p ≠ 0) (i : σ) : ¬ X i ∣ p := fun h ↦ by
   have h0 : (0 : σ →₀ ℕ) ∈ p.support := mem_support_iff.mpr (by simpa [constantCoeff_eq] using hp)
   exact X_dvd_iff.mp h 0 h0 rfl
 
-/-- Over a nontrivial commutative semiring, no variable `Xᵢ` is a unit. -/
+/-- Over a nontrivial commutative semiring, no variable $`X_i` is a unit. -/
 theorem not_isUnit_X [Nontrivial R] (i : σ) : ¬ IsUnit (X i : MvPolynomial σ R) :=
   fun h ↦ not_isUnit_zero (by simpa using h.map constantCoeff : IsUnit (0 : R))
 
-/-- **Factoring out the greatest common monic monomial.** Every nonzero multivariate polynomial `p`
-factors as `monomial k 1 * q` where `k` is the coordinatewise infimum of `p.support` and no
-variable `Xᵢ` divides `q`. -/
+/-- *Factoring out the greatest common monic monomial.* Every nonzero multivariate polynomial
+{lean}`p` factors as {forward_lean}`monomial k 1 * q` where $`k` is the coordinatewise infimum of
+{lean}`p.support` and no variable $`X_i` divides $`q`. -/
 theorem exists_eq_monomial_mul_and_forall_not_X_dvd {p : MvPolynomial σ R} (hp : p ≠ 0) :
     ∃ (k : σ →₀ ℕ) (q : MvPolynomial σ R), p = monomial k 1 * q ∧ ∀ i, ¬ X i ∣ q := by
   classical
@@ -165,8 +180,8 @@ theorem exists_eq_monomial_mul_and_forall_not_X_dvd {p : MvPolynomial σ R} (hp 
     simp only [add_apply, Finsupp.single_eq_same] at hi
     omega
 
-/-- **A power of a variable divides a polynomial times a power of another variable iff it divides
-the polynomial.** -/
+/-- *A power of a variable divides a polynomial times a power of another variable iff it divides
+the polynomial.* -/
 theorem X_pow_dvd_X_pow_mul_iff {i j : σ} (hij : i ≠ j) {k l : ℕ} {p : MvPolynomial σ R} :
     X i ^ k ∣ X j ^ l * p ↔ X i ^ k ∣ p := by
   refine ⟨fun h ↦ ?_, fun h ↦ dvd_mul_of_dvd_right h _⟩
@@ -184,7 +199,8 @@ theorem X_pow_dvd_X_pow_mul_iff {i j : σ} (hij : i ≠ j) {k l : ℕ} {p : MvPo
   rw [coeff_modMonomial_of_not_le _ hm, h']
   simp
 
-/-- A variable `Xᵢ` divides `p` times a product of other variables iff it divides `p`. -/
+/-- A variable $`X_i` divides {lean}`p` times a product of other variables iff it divides {lean}`p`.
+-/
 @[simp]
 theorem X_dvd_prod_X_mul_iff {i : σ} {t : Finset σ} (hi : i ∉ t) {p : MvPolynomial σ R} :
     X i ∣ (∏ j ∈ t, X j) * p ↔ X i ∣ p := by
@@ -199,8 +215,8 @@ theorem X_dvd_prod_X_mul_iff {i : σ} {t : Finset σ} (hi : i ∉ t) {p : MvPoly
       exact hi (Finset.mem_insert_self i t)
     simpa using X_pow_dvd_X_pow_mul_iff (k := 1) (l := 1) (p := (∏ j ∈ t, X j) * p) hia
 
-/-- An exponent vector lies in the support of `p.modMonomial s` if and only if it lies in the
-support of `p` and is not bounded below by `s`. -/
+/-- An exponent vector lies in the support of {lean}`p.modMonomial s` if and only if it lies in the
+support of {lean}`p` and is not bounded below by {lean}`s`. -/
 theorem mem_support_modMonomial {p : MvPolynomial σ R} {s m : σ →₀ ℕ} :
     m ∈ (p.modMonomial s).support ↔ m ∈ p.support ∧ ¬ s ≤ m := by
   by_cases h : s ≤ m <;> simp [h]
@@ -210,7 +226,8 @@ theorem support_modMonomial_subset (p : MvPolynomial σ R) (s : σ →₀ ℕ) :
     (p.modMonomial s).support ⊆ p.support :=
   fun _ hm ↦ (mem_support_modMonomial.mp hm).1
 
-/-- Every exponent in the support of `p.modMonomial s` has the same coefficient as in `p`. -/
+/-- Every exponent in the support of {lean}`p.modMonomial s` has the same coefficient as in
+{lean}`p`. -/
 theorem coeff_modMonomial_of_mem_support {p : MvPolynomial σ R} {s m : σ →₀ ℕ}
     (hm : m ∈ (p.modMonomial s).support) :
     (p.modMonomial s).coeff m = p.coeff m :=
@@ -235,7 +252,7 @@ theorem vars_modMonomial_subset (p : MvPolynomial σ R) (s : σ →₀ ℕ) :
   obtain ⟨m, hm, hmj⟩ := hj
   exact ⟨m, support_modMonomial_subset p s hm, hmj⟩
 
-/-- Taking the remainder modulo `X i` eliminates `i` from the variables of `p`. -/
+/-- Taking the remainder modulo $`X_i` eliminates {lean}`i` from the variables of {lean}`p`. -/
 @[simp]
 theorem notMem_vars_modMonomial_single (p : MvPolynomial σ R) (i : σ) :
     i ∉ (p.modMonomial (Finsupp.single i 1)).vars := by
@@ -246,8 +263,8 @@ theorem notMem_vars_modMonomial_single (p : MvPolynomial σ R) (i : σ) :
   rw [Finsupp.single_le_iff, Nat.one_le_iff_ne_zero]
   exact Finsupp.mem_support_iff.mp hmi
 
-/-- Evaluating `X i` to `0` and leaving every other variable unchanged computes the remainder
-modulo `X i`. -/
+/-- Evaluating $`X_i` to $`0` and leaving every other variable unchanged computes the remainder
+modulo $`X_i`. -/
 theorem aeval_update_X_zero_eq_modMonomial [DecidableEq σ] (i : σ) (p : MvPolynomial σ R) :
     aeval (Function.update X i (0 : MvPolynomial σ R)) p = p.modMonomial (Finsupp.single i 1) := by
   conv_lhs => rw [← p.modMonomial_add_divMonomial_single i]
@@ -259,7 +276,7 @@ theorem aeval_update_X_zero_eq_modMonomial [DecidableEq σ] (i : σ) (p : MvPoly
   exact eval₂Hom_congr' rfl
     (fun j _ hj ↦ Function.update_of_ne (ne_of_mem_of_not_mem hj (by simp)) _ _) rfl
 
-/-- Reducing a product modulo `X i` multiplies the remainders modulo `X i`. -/
+/-- Reducing a product modulo $`X_i` multiplies the remainders modulo $`X_i`. -/
 @[simp]
 theorem modMonomial_single_mul (i : σ) (p q : MvPolynomial σ R) :
     (p * q).modMonomial (Finsupp.single i 1) =
@@ -271,16 +288,16 @@ section NoZeroDivisors
 
 variable [NoZeroDivisors R]
 
-/-- Over a commutative semiring without zero divisors, a variable `X i` divides a product if and
-only if it divides one of the factors (extending `MvPolynomial.X_dvd_mul_iff`, which assumes
-`CommRing R` and `IsCancelMulZero R`). -/
+/-- Over a commutative semiring without zero divisors, a variable $`X_i` divides a product if and
+only if it divides one of the factors (extending {name}`MvPolynomial.X_dvd_mul_iff`, which assumes
+{lean}`CommRing R` and {lean}`IsCancelMulZero R`). -/
 theorem X_dvd_mul_iff_of_noZeroDivisors {i : σ} {p q : MvPolynomial σ R} :
     X i ∣ p * q ↔ X i ∣ p ∨ X i ∣ q := by
   rw [X_dvd_iff_modMonomial_eq_zero, X_dvd_iff_modMonomial_eq_zero,
     X_dvd_iff_modMonomial_eq_zero, modMonomial_single_mul, mul_eq_zero]
 
-/-- Over a commutative semiring without zero divisors, if `X i` does not divide `g`, then `g`
-divides `X i * q` if and only if `g` divides `q`. -/
+/-- Over a commutative semiring without zero divisors, if $`X_i` does not divide {lean}`g`, then
+{lean}`g` divides {lean}`X i * q` if and only if {lean}`g` divides {lean}`q`. -/
 theorem dvd_X_mul_iff_of_not_X_dvd {i : σ} {g q : MvPolynomial σ R}
     (hXg : ¬ X i ∣ g) : g ∣ X i * q ↔ g ∣ q := by
   refine ⟨fun ⟨u, hu⟩ ↦ ?_, fun h ↦ dvd_mul_of_dvd_right h (X i)⟩
@@ -288,8 +305,8 @@ theorem dvd_X_mul_iff_of_not_X_dvd {i : σ} {g q : MvPolynomial σ R}
   obtain ⟨u', rfl⟩ := hXu
   exact ⟨u', X_mul_cancel_left_iff.mp (by simpa only [mul_left_comm, mul_assoc] using hu)⟩
 
-/-- Over a commutative semiring without zero divisors, if no variable `X i` divides `g`, then `g`
-divides `monomial m 1 * q` if and only if `g` divides `q`. -/
+/-- Over a commutative semiring without zero divisors, if no variable $`X_i` divides {lean}`g`, then
+{lean}`g` divides {lean}`monomial m 1 * q` if and only if {lean}`g` divides {lean}`q`. -/
 theorem dvd_monomial_one_mul_iff_of_forall_not_X_dvd {m : σ →₀ ℕ} {g q : MvPolynomial σ R}
     (hX : ∀ i : σ, ¬ X i ∣ g) : g ∣ monomial m 1 * q ↔ g ∣ q := by
   induction m using Finsupp.induction_linear generalizing q with
@@ -310,7 +327,7 @@ theorem dvd_monomial_one_mul_iff_of_forall_not_X_dvd {m : σ →₀ ℕ} {g q : 
 
 end NoZeroDivisors
 
-/-- Over a field, a nonzero polynomial with only one exponent that no variable `Xᵢ` divides is a
+/-- Over a field, a nonzero polynomial with only one exponent that no variable $`X_i` divides is a
 unit: it is a nonzero constant. -/
 theorem isUnit_of_subsingleton_support {K : Type*} [Field K] {p : MvPolynomial σ K} (hp : p ≠ 0)
     (hp1 : (p.support : Set (σ →₀ ℕ)).Subsingleton) (hX : ∀ i, ¬ X i ∣ p) : IsUnit p := by

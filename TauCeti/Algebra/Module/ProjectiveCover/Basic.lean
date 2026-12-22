@@ -11,90 +11,100 @@ public import Mathlib.RingTheory.Jacobson.Semiprimary
 public import TauCeti.Algebra.Module.Submodule.Superfluous
 
 import TauCeti.RingTheory.Jacobson.TNilpotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective covers
 
-A **projective cover** of a module `M` is a surjection `f : P →ₗ[R] M` from a projective module
-whose kernel is superfluous in `P` (`TauCeti.IsSuperfluous`). Mathlib has projective objects but no
-projective covers; this file supplies the predicate and the two facts everything downstream rests
-on.
+A *projective cover* of a module $`M` is a surjection an $`R`-linear map $`f : P \to M` from a
+projective module whose kernel is superfluous in $`P` ({name}`TauCeti.IsSuperfluous`). Mathlib has
+projective objects but no projective covers; this file supplies the predicate and the two facts
+everything downstream rests on.
 
-Both rest on the minimality packaged in `TauCeti.IsSuperfluous.surjective_of_surjective_comp`: over
-a covering module that is an additive group, a map into the source of a cover whose composite with
-the cover is onto is itself onto, the kernel of a cover being too small for the image of such a map
-to miss it. This is the sense in which the superfluous-kernel condition makes a cover *minimal*,
-and read backwards it is `TauCeti.isProjectiveCover_iff_forall_surjective`: over an additive group
-the covers of `M` are exactly the essential epimorphisms onto `M` from a projective module. Both
-directions need differences, so neither is available for a covering module that is only a monoid.
+Both rest on the minimality packaged in {name}`TauCeti.IsSuperfluous.surjective_of_surjective_comp`:
+over a covering module that is an additive group, a map into the source of a cover whose composite
+with the cover is onto is itself onto, the kernel of a cover being too small for the image of such a
+map to miss it. This is the sense in which the superfluous-kernel condition makes a cover _minimal_,
+and read backwards it is {forward}`TauCeti.isProjectiveCover_iff_forall_surjective`: over an
+additive group the covers of $`M` are exactly the essential epimorphisms onto $`M` from a projective
+module. Both directions need differences, so neither is available for a covering module that is only
+a monoid.
 
-The first fact is that a projective cover receives every projective presentation: if `Q` is
-projective and `g : Q →ₗ[R] M` is surjective, then `g` factors as `f ∘ₗ h` with `h : Q →ₗ[R] P`
-**surjective** (`TauCeti.IsProjectiveCover.exists_surjective`); taking for `Q` the finite free
-module on a generating family, this reads off that a cover of a finitely generated module is itself
-finitely generated (`TauCeti.IsProjectiveCover.finite`). The second is that a projective cover is
-unique: any two projective covers of `M` differ by a linear equivalence commuting with the covering
-maps (`TauCeti.IsProjectiveCover.exists_linearEquiv`). Uniqueness is what makes "the"
-projective cover a well-defined object, and hence what makes the Cartan matrix `Cᵢⱼ = [Pᵢ : Sⱼ]` of
-a finite-dimensional algebra well defined.
+The first fact is that a projective cover receives every projective presentation: if $`Q` is
+projective and an $`R`-linear map $`g : Q \to M` is surjective, then $`g` factors as $`f \circ h`
+with an $`R`-linear map $`h : Q \to P` *surjective*
+({forward}`TauCeti.IsProjectiveCover.exists_surjective`); taking for $`Q` the finite free module on
+a generating family, this reads off that a cover of a finitely generated module is itself finitely
+generated ({forward}`TauCeti.IsProjectiveCover.finite`). The second is that a projective cover is
+unique: any two projective covers of $`M` differ by a linear equivalence commuting with the covering
+maps ({forward}`TauCeti.IsProjectiveCover.exists_linearEquiv`). Uniqueness is what makes "the"
+projective cover a well-defined object, and hence what makes the Cartan matrix
+$`C_{ij} = [P_i : S_j]` of a finite-dimensional algebra well defined.
 
-*Existence* of projective covers is a separate matter: over a semiperfect ring every *finitely
-generated* module has one, while existence for arbitrary modules is a strictly stronger condition
-on the ring, met for instance by a semiprimary ring — a finite-dimensional algebra among them.
-Nothing here proves or assumes it; every statement below is conditional on a cover being given, and
-`TauCeti/Algebra/Module/ProjectiveCover/Existence.lean` supplies covers over a semiprimary ring.
+_Existence_ of projective covers is a separate matter: over a semiperfect ring every *finitely
+generated* module has one, while existence for arbitrary modules is a strictly stronger condition on
+the ring, met for instance by a semiprimary ring — a finite-dimensional algebra among them. Nothing
+here proves or assumes it; every statement below is conditional on a cover being given, and
+{module -checked}`TauCeti.Algebra.Module.ProjectiveCover.Existence` supplies covers over a
+semiprimary ring.
 
 ## Main definitions
 
-* `TauCeti.IsProjectiveCover`: `f : P →ₗ[R] M` is surjective, `P` is projective, and `ker f` is
-  superfluous.
+* {forward}`TauCeti.IsProjectiveCover`: an $`R`-linear map $`f : P \to M` is surjective, $`P` is
+  projective, and $`\ker f` is superfluous.
 
 ## Main results
 
-* `TauCeti.isProjectiveCover_id`: a projective module is its own projective cover.
-* `TauCeti.IsProjectiveCover.comp_linearEquiv`: precomposing a projective cover with a linear
-  equivalence gives a projective cover.
-* `TauCeti.isProjectiveCover_iff_forall_surjective`: a surjection from a projective module that is
-  an additive group is a projective cover exactly when it is an essential epimorphism.
-* `TauCeti.IsProjectiveCover.exists_surjective`: every surjection onto `M` from a projective module
-  factors through a projective cover by a surjection.
-* `TauCeti.IsProjectiveCover.finite`: a projective cover of a finitely generated module is finitely
-  generated.
-* `TauCeti.IsProjectiveCover.bijective_of_comp_eq` and
-  `TauCeti.IsProjectiveCover.exists_linearEquiv`: **uniqueness**, first as bijectivity of any
-  comparison map between two covers and then as the existence of an isomorphism over `M`.
-* `TauCeti.IsProjectiveCover.bijective_of_projective`: a projective cover of a projective module is
-  an isomorphism.
-* `TauCeti.IsProjectiveCover.nonempty_linearEquiv_ker`: uniqueness read on the kernels — the syzygy
-  cut out by a projective cover of `M` is independent of the cover.
-* `TauCeti.IsProjectiveCover.comp`: composing a projective cover with a surjection that itself
-  has superfluous kernel again gives a projective cover.
-* `TauCeti.IsProjectiveCover.of_comp` shows that the surjective first factor of a composite
+* {forward}`TauCeti.isProjectiveCover_id`: a projective module is its own projective cover.
+* {forward}`TauCeti.IsProjectiveCover.comp_linearEquiv`: precomposing a projective cover with a
+  linear equivalence gives a projective cover.
+* {forward}`TauCeti.isProjectiveCover_iff_forall_surjective`: a surjection from a projective module
+  that is an additive group is a projective cover exactly when it is an essential epimorphism.
+* {forward}`TauCeti.IsProjectiveCover.exists_surjective`: every surjection onto $`M` from a
+  projective module factors through a projective cover by a surjection.
+* {forward}`TauCeti.IsProjectiveCover.finite`: a projective cover of a finitely generated module is
+  finitely generated.
+* {forward}`TauCeti.IsProjectiveCover.bijective_of_comp_eq` and
+  {forward}`TauCeti.IsProjectiveCover.exists_linearEquiv`: *uniqueness*, first as bijectivity of any
+  comparison map between two covers and then as the existence of an isomorphism over $`M`.
+* {forward}`TauCeti.IsProjectiveCover.bijective_of_projective`: a projective cover of a projective
+  module is an isomorphism.
+* {forward}`TauCeti.IsProjectiveCover.nonempty_linearEquiv_ker`: uniqueness read on the kernels —
+  the syzygy cut out by a projective cover of $`M` is independent of the cover.
+* {forward}`TauCeti.IsProjectiveCover.comp`: composing a projective cover with a surjection that
+  itself has superfluous kernel again gives a projective cover.
+* {forward}`TauCeti.IsProjectiveCover.of_comp` shows that the surjective first factor of a composite
   projective cover is a projective cover.
-* `TauCeti.IsProjectiveCover.exists_isProjectiveCover_comp_subtype`: if `M` has a projective
-  cover, every surjection onto `M` from a projective module restricts to a projective cover on a
-  submodule of its source.
-* `TauCeti.IsProjectiveCover.le_ker_of_ne_top`: every proper submodule of the source of a
+* {forward}`TauCeti.IsProjectiveCover.exists_isProjectiveCover_comp_subtype`: if $`M` has a
+  projective cover, every surjection onto $`M` from a projective module restricts to a projective
+  cover on a submodule of its source.
+* {forward}`TauCeti.IsProjectiveCover.le_ker_of_ne_top`: every proper submodule of the source of a
   projective cover of a simple module lies in its kernel.
-* `TauCeti.IsProjectiveCover.ker_le_jacobson`: the kernel of a projective cover lies in the radical
-  of the covering module.
-* `TauCeti.isProjectiveCover_mkQ_iff`: the concrete family of covers, `P ↠ P ⧸ N` is a projective
-  cover of a projective `P` exactly when `N` is superfluous; over a coatomic submodule lattice
-  `TauCeti.isProjectiveCover_mkQ_iff_le_jacobson` reads this off the radical, so that `R ↠ R ⧸ I`
-  is a projective cover exactly when `I ≤ Ring.jacobson R`. For a nilpotent ideal `I`,
-  `TauCeti.isProjectiveCover_mkQ_smul_top_of_isNilpotent` covers the top `P ⧸ I • P` by `P`.
-* `TauCeti.IsProjectiveCover.exists_comp_eq`: every map from a covering module into a semisimple
-  module factors through the cover, and `TauCeti.IsProjectiveCover.homEquivOfIsSemisimpleModule`:
-  precomposition with a projective cover `f : P →ₗ[R] M` is an isomorphism
-  `Hom_R(M, T) ≃ₗ[k] Hom_R(P, T)` for every semisimple `T`.
+* {forward}`TauCeti.IsProjectiveCover.ker_le_jacobson`: the kernel of a projective cover lies in the
+  radical of the covering module.
+* {forward}`TauCeti.isProjectiveCover_mkQ_iff`: the concrete family of covers,
+  $`P \twoheadrightarrow P / N` is a projective cover of a projective $`P` exactly when $`N` is
+  superfluous; over a coatomic submodule lattice
+  {forward}`TauCeti.isProjectiveCover_mkQ_iff_le_jacobson` reads this off the radical, so that
+  $`R \twoheadrightarrow R / I` is a projective cover exactly when $`I` lies in the Jacobson radical
+  {name}`Ring.jacobson` of $`R`. For a nilpotent ideal $`I`,
+  {forward}`TauCeti.isProjectiveCover_mkQ_smul_top_of_isNilpotent` covers the top $`P / I \cdot P`
+  by $`P`.
+* {forward}`TauCeti.IsProjectiveCover.exists_comp_eq`: every map from a covering module into a
+  semisimple module factors through the cover, and
+  {forward}`TauCeti.IsProjectiveCover.homEquivOfIsSemisimpleModule`: precomposition with a
+  projective cover an $`R`-linear map $`f : P \to M` is a $`k`-linear isomorphism
+  $`\operatorname{Hom}_R(M, T) \simeq \operatorname{Hom}_R(P, T)` for every semisimple $`T`.
 
 ## References
 
 Uniqueness, proved here, is what makes "the" projective cover of a module a well-defined object;
 that a cover exists at all is a condition on the ring, established for a semiprimary ring — a
 finite-dimensional algebra among them — in
-`TauCeti/Algebra/Module/ProjectiveCover/Existence.lean`. The dual notion, an injective envelope,
-is an essential monomorphism into an injective module; nothing here is used for it.
+{module -checked}`TauCeti.Algebra.Module.ProjectiveCover.Existence`. The dual notion, an injective
+envelope, is an essential monomorphism into an injective module; nothing here is used for it.
 
 See I. Assem, D. Simson, A. Skowroński, *Elements of the Representation Theory of Associative
 Algebras, Vol. 1*, Section I.5.
@@ -111,11 +121,11 @@ section Semiring
 variable {R : Type u} {M : Type v} {P : Type w}
   [Semiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid P] [Module R P]
 
-/-- A **projective cover** of `M`: a surjection from a projective module whose kernel is
-superfluous. The superfluous kernel is the minimality of the cover: when `P` is an additive group
-it says exactly that no proper submodule of `P` still surjects onto `M`, equivalently that every
-map into `P` whose composite with `f` is onto is onto already
-(`TauCeti.isProjectiveCover_iff_forall_surjective`). -/
+/-- A *projective cover* of {lean}`M`: a surjection from a projective module whose kernel is
+superfluous. The superfluous kernel is the minimality of the cover: when {lean}`P` is an additive
+group it says exactly that no proper submodule of {lean}`P` still surjects onto {lean}`M`,
+equivalently that every map into {lean}`P` whose composite with {lean}`f` is onto is onto already
+({forward}`TauCeti.isProjectiveCover_iff_forall_surjective`). -/
 structure IsProjectiveCover (f : P →ₗ[R] M) : Prop where
   /-- The covering module is projective. -/
   projective : Module.Projective R P
@@ -161,9 +171,9 @@ variable {R : Type u} {M : Type v} {P : Type w} {Q : Type w'}
   [Semiring R] [AddCommGroup M] [Module R M] [AddCommGroup P] [Module R P]
   [AddCommMonoid Q] [Module R Q]
 
-/-- **Projective covers are the essential epimorphisms from a projective module.** A surjection
-`f : P →ₗ[R] M` from a projective module is a projective cover exactly when every map into `P`
-whose composite with `f` is onto is itself onto. -/
+/-- *Projective covers are the essential epimorphisms from a projective module.* A surjection
+{lean}`f : P →ₗ[R] M` from a projective module is a projective cover exactly when every map into
+{lean}`P` whose composite with {lean}`f` is onto is itself onto. -/
 theorem isProjectiveCover_iff_forall_surjective [Module.Projective R P] {f : P →ₗ[R] M}
     (hf : Function.Surjective f) :
     IsProjectiveCover f ↔
@@ -172,26 +182,26 @@ theorem isProjectiveCover_iff_forall_surjective [Module.Projective R P] {f : P �
   rw [← isSuperfluous_ker_iff_forall_surjective hf]
   exact ⟨fun hcov => hcov.isSuperfluous_ker, fun hker => ⟨‹_›, hf, hker⟩⟩
 
-/-- **A projective cover receives every projective presentation.** A surjection onto `M` from a
-projective module factors through a projective cover of `M`, by a surjection. -/
+/-- *A projective cover receives every projective presentation.* A surjection onto {lean}`M` from a
+projective module factors through a projective cover of {lean}`M`, by a surjection. -/
 theorem IsProjectiveCover.exists_surjective [Module.Projective R Q] {f : P →ₗ[R] M}
     (hf : IsProjectiveCover f) {g : Q →ₗ[R] M} (hg : Function.Surjective g) :
     ∃ h : Q →ₗ[R] P, f ∘ₗ h = g ∧ Function.Surjective h := by
   obtain ⟨h, hh⟩ := Module.projective_lifting_property f g hf.surjective
   exact ⟨h, hh, hf.isSuperfluous_ker.surjective_of_surjective_comp (by rw [hh]; exact hg)⟩
 
-/-- **A projective cover of a finitely generated module is finitely generated.** If `M` is finitely
-generated, then so is the source of any projective cover of `M`. This holds over a semiring when
-the covering and covered modules are additive groups; no finiteness hypothesis beyond
-`Module.Finite R M` is needed. -/
+/-- *A projective cover of a finitely generated module is finitely generated.* If {lean}`M` is
+finitely generated, then so is the source of any projective cover of {lean}`M`. This holds over a
+semiring when the covering and covered modules are additive groups; no finiteness hypothesis beyond
+{lean}`Module.Finite R M` is needed. -/
 theorem IsProjectiveCover.finite [Module.Finite R M] {f : P →ₗ[R] M}
     (hf : IsProjectiveCover f) : Module.Finite R P := by
   obtain ⟨n, g, hg⟩ := Module.Finite.exists_fin' R M
   obtain ⟨h, -, hsurj⟩ := hf.exists_surjective (Q := Fin n → R) hg
   exact Module.Finite.of_surjective h hsurj
 
-/-- **Uniqueness of the projective cover, in comparison-map form.** A map between the sources of
-two projective covers of `M` that commutes with the covering maps is automatically an
+/-- *Uniqueness of the projective cover, in comparison-map form.* A map between the sources of
+two projective covers of {lean}`M` that commutes with the covering maps is automatically an
 isomorphism. -/
 theorem IsProjectiveCover.bijective_of_comp_eq {P' : Type*} [AddCommGroup P'] [Module R P']
     {f : P →ₗ[R] M} {f' : P' →ₗ[R] M} (hf : IsProjectiveCover f) (hf' : IsProjectiveCover f')
@@ -212,12 +222,12 @@ theorem IsProjectiveCover.bijective_of_comp_eq {P' : Type*} [AddCommGroup P'] [M
       (by rw [hσ]; exact Function.surjective_id)
   exact (hsplit.rightInverse_of_surjective hσsurj).injective
 
-/-- **A projective cover of a projective module is an isomorphism.** -/
+/-- *A projective cover of a projective module is an isomorphism.* -/
 theorem IsProjectiveCover.bijective_of_projective [Module.Projective R M] {f : P →ₗ[R] M}
     (hf : IsProjectiveCover f) : Function.Bijective f :=
   hf.bijective_of_comp_eq isProjectiveCover_id (LinearMap.id_comp f)
 
-/-- **Uniqueness of the projective cover.** Two projective covers of the same module are related by
+/-- *Uniqueness of the projective cover.* Two projective covers of the same module are related by
 a linear equivalence commuting with the covering maps; in particular the covering module of a
 projective cover is well defined up to isomorphism. -/
 theorem IsProjectiveCover.exists_linearEquiv {P' : Type*} [AddCommGroup P'] [Module R P']
@@ -229,9 +239,10 @@ theorem IsProjectiveCover.exists_linearEquiv {P' : Type*} [AddCommGroup P'] [Mod
   ext p
   simpa using LinearMap.congr_fun hh p
 
-/-- **The kernel of a projective cover is well defined.** The equivalence of covering modules of
-`TauCeti.IsProjectiveCover.exists_linearEquiv` carries the kernel of one cover onto the kernel of
-the other, so the syzygy that a projective cover of `M` cuts out does not depend on the cover. -/
+/-- *The kernel of a projective cover is well defined.* The equivalence of covering modules of
+{name}`TauCeti.IsProjectiveCover.exists_linearEquiv` carries the kernel of one cover onto the kernel
+of the other, so the syzygy that a projective cover of {lean}`M` cuts out does not depend on the
+cover. -/
 theorem IsProjectiveCover.nonempty_linearEquiv_ker {P' : Type*} [AddCommGroup P'] [Module R P']
     {f : P →ₗ[R] M} {f' : P' →ₗ[R] M} (hf : IsProjectiveCover f) (hf' : IsProjectiveCover f') :
     Nonempty (LinearMap.ker f ≃ₗ[R] LinearMap.ker f') := by
@@ -253,10 +264,10 @@ theorem IsProjectiveCover.comp {N : Type*} [AddCommMonoid N] [Module R N] {f : P
     rw [LinearMap.ker_comp]
     exact hgker.comap hf.surjective hf.isSuperfluous_ker
 
-/-- **A projective cover sits inside every surjection from a projective module.** If `f : P → M`
-is a projective cover and `g : Q' → M` a surjection from a projective module, then `g` restricted
-to a submodule `Q₀` of `Q'` is a projective cover of `M`. This moves a cover into the universe of
-`Q'`. -/
+/-- *A projective cover sits inside every surjection from a projective module.* If $`f : P \to M` is
+a projective cover and $`g : Q' \to M` a surjection from a projective module, then {lean}`g`
+restricted to a submodule $`Q_0` of {lean}`Q'` is a projective cover of {lean}`M`. This moves a
+cover into the universe of {lean}`Q'`. -/
 theorem IsProjectiveCover.exists_isProjectiveCover_comp_subtype {Q' : Type*} [AddCommGroup Q']
     [Module R Q'] [Module.Projective R Q'] {f : P →ₗ[R] M} (hf : IsProjectiveCover f)
     {g : Q' →ₗ[R] M} (hg : Function.Surjective g) :
@@ -299,13 +310,14 @@ theorem IsProjectiveCover.ker_le_jacobson {f : P →ₗ[R] M} (hf : IsProjective
 
 /-! ### Quotients
 
-The quotient maps of a projective module are the source of concrete projective covers. Since `R` is
-free, hence projective, `R ⧸ I` is covered by `R` exactly when the left ideal `I` is small in `R`,
-that is contained in the Jacobson radical; over a local ring this covers the residue field by
-`R`. -/
+The quotient maps of a projective module are the source of concrete projective covers. Since $`R` is
+free, hence projective, $`R / I` is covered by $`R` exactly when the left ideal $`I` is small in
+$`R`, that is contained in the Jacobson radical; over a local ring this covers the residue field by
+$`R`. -/
 
-/-- **When the quotient map of a projective module is a projective cover.** The quotient map
-`P →ₗ[R] P ⧸ N` of a projective module is a projective cover precisely when `N` is superfluous. -/
+/-- *When the quotient map of a projective module is a projective cover.* The quotient map
+{lean}`P →ₗ[R] P ⧸ N` of a projective module is a projective cover precisely when {lean}`N` is
+superfluous. -/
 @[simp]
 theorem isProjectiveCover_mkQ_iff [Module.Projective R P] {N : Submodule R P} :
     IsProjectiveCover N.mkQ ↔ IsSuperfluous N := by
@@ -317,15 +329,16 @@ theorem isProjectiveCover_mkQ_iff [Module.Projective R P] {N : Submodule R P} :
 
 /-- Over a module with coatomic submodule lattice the quotient map of a projective module is a
 projective cover precisely when the submodule divided out lies in the radical. For the regular
-module this says that `R →ₗ[R] R ⧸ I` is a projective cover precisely when `I ≤ Ring.jacobson R`. -/
+module this says that the $`R`-linear quotient map $`R \to R / I` is a projective cover precisely
+when $`I` lies in the Jacobson radical {name}`Ring.jacobson` of $`R`. -/
 theorem isProjectiveCover_mkQ_iff_le_jacobson [Module.Projective R P]
     [IsCoatomic (Submodule R P)] {N : Submodule R P} :
     IsProjectiveCover N.mkQ ↔ N ≤ Module.jacobson R P :=
   isProjectiveCover_mkQ_iff.trans isSuperfluous_iff_le_jacobson
 
-/-- **The top of a projective module modulo a nilpotent ideal.** If `I` is nilpotent, the quotient
-map `P →ₗ[R] P ⧸ I • P` of a projective module is a projective cover. Over a semiprimary ring this
-covers the radical top `P ⧸ J • P` by `P`. -/
+/-- *The top of a projective module modulo a nilpotent ideal.* If {lean}`I` is nilpotent, the
+quotient map $`P \to P / I \cdot P` ($`R`-linear) of a projective module is a projective cover. Over
+a semiprimary ring this covers the radical top $`P / J \cdot P` by {lean}`P`. -/
 theorem isProjectiveCover_mkQ_smul_top_of_isNilpotent [Module.Projective R P] {I : Ideal R}
     (hI : IsNilpotent I) : IsProjectiveCover (I • (⊤ : Submodule R P)).mkQ :=
   isProjectiveCover_mkQ_iff.mpr (isSuperfluous_smul_top_of_isNilpotent hI)
@@ -349,16 +362,16 @@ theorem IsProjectiveCover.exists_comp_eq {f : P →ₗ[R] M} (hf : IsProjectiveC
 
 variable (k : Type*) [Semiring k] [Module k T] [SMulCommClass R k T]
 
-/-- **A projective cover is invisible to a semisimple target.** Precomposition with a projective
-cover `f : P →ₗ[R] M` is a `k`-linear isomorphism from `Hom_R(M, T)` to `Hom_R(P, T)` for every
-semisimple `R`-module `T` with commuting `R`- and `k`-actions. In particular, `k` can be the
-endomorphism ring `Module.End R T`, acting by postcomposition. The map is injective because `f` is
-onto, and surjective by
-`TauCeti.IsProjectiveCover.exists_comp_eq`.
+/-- *A projective cover is invisible to a semisimple target.* Precomposition with a projective cover
+{lean}`f : P →ₗ[R] M` is a {lean}`k`-linear isomorphism from $`\operatorname{Hom}_R(M, T)` to
+$`\operatorname{Hom}_R(P, T)` for every semisimple {lean}`R`-module {lean}`T` with commuting
+{lean}`R`- and {lean}`k`-actions. In particular, {lean}`k` can be the endomorphism ring
+{lean}`Module.End R T`, acting by postcomposition. The map is injective because {lean}`f` is onto,
+and surjective by {name}`TauCeti.IsProjectiveCover.exists_comp_eq`.
 
-Compare `LinearEquiv.homCongrRight`, which transports a hom space along an isomorphism of its
-target: here the map on the source side is only a cover. The semisimplicity of `T` makes the
-induced map on hom spaces invertible. -/
+Compare {name (scope := "TauCeti.Algebra.Module.Equiv.Basic")}`LinearEquiv.homCongrRight`, which
+transports a hom space along an isomorphism of its target: here the map on the source side is only a
+cover. The semisimplicity of {lean}`T` makes the induced map on hom spaces invertible. -/
 noncomputable def IsProjectiveCover.homEquivOfIsSemisimpleModule {f : P →ₗ[R] M}
     (hf : IsProjectiveCover f) : (M →ₗ[R] T) ≃ₗ[k] (P →ₗ[R] T) :=
   LinearEquiv.ofBijective (LinearMap.lcomp k T f)
@@ -371,8 +384,8 @@ theorem IsProjectiveCover.homEquivOfIsSemisimpleModule_apply {f : P →ₗ[R] M}
     (hf : IsProjectiveCover f) (ψ : M →ₗ[R] T) : hf.homEquivOfIsSemisimpleModule k ψ = ψ ∘ₗ f :=
   (rfl)
 
-/-- The inverse of `TauCeti.IsProjectiveCover.homEquivOfIsSemisimpleModule` is the factorization
-through the cover. -/
+/-- The inverse of {name}`TauCeti.IsProjectiveCover.homEquivOfIsSemisimpleModule` is the
+factorization through the cover. -/
 @[simp]
 theorem IsProjectiveCover.homEquivOfIsSemisimpleModule_symm_comp {f : P →ₗ[R] M}
     (hf : IsProjectiveCover f) (φ : P →ₗ[R] T) :

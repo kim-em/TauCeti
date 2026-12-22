@@ -9,40 +9,46 @@ public import Mathlib.Algebra.Module.Injective
 public import Mathlib.Algebra.Module.LocalizedModule.IsLocalization
 public import TauCeti.Algebra.Module.Torsion.PrimaryComponent
 import TauCeti.Algebra.Module.Torsion.ArtinRees
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injective modules over a Noetherian ring
 
-Let `R` be a Noetherian commutative ring and `I` an injective `R`-module. This file proves the
-algebraic facts about `I` on which the flasqueness of the associated quasi-coherent sheaf `I^~` on
-`Spec R` rests.
+Let $`R` be a Noetherian commutative ring and $`I` an injective $`R`-module. This file proves the
+algebraic facts about $`I` on which the flasqueness of the associated quasi-coherent sheaf $`I^\sim`
+on $`\operatorname{Spec} R` rests.
 
-* For every ideal `𝔞`, the `𝔞`-primary component
-  `Γ_𝔞(I) = {x ∈ I | 𝔞ⁿ x = 0 for some n}` (Mathlib's `Ideal.primaryComponent`) is again an
-  injective module. The proof is Baer's criterion: a map from an ideal `𝔟` to `Γ_𝔞(I)` is killed
-  by a power `𝔞ⁿ`, because `𝔟` is finitely generated, and by the Artin–Rees lemma it therefore
-  vanishes on `𝔞ᵐ ∩ 𝔟` for `m` large. It extends by zero to `𝔟 + 𝔞ᵐ`, hence to `R`, and the
-  extension takes values in `Γ_𝔞(I)`.
-* For every multiplicative subset `S`, the localization map `I → S⁻¹I` is surjective. If
-  `ann(t)` is maximal among the annihilators of elements of `S`, then `ann(ts) = ann(t)` for all
-  `s ∈ S`, so the map `(ts) → I`, `tsr ↦ trx`, is well defined; extending it to `R` produces a
-  preimage of `x / s`.
-* Combining the two, the localization map `I → S⁻¹I` is also surjective on `𝔞`-primary
-  components: an element of `S⁻¹I` killed by a power of `𝔞` comes from an element of `I` killed
-  by a power of `𝔞`. On `Spec R` this says that a section of `I^~` over `D(f)` supported on `V(𝔞)`
-  extends to a global section supported on `V(𝔞)`.
+* For every ideal $`\mathfrak{a}`, the $`\mathfrak{a}`-primary component
+  $`\Gamma_{\mathfrak{a}}(I) = \{x \in I \mid \mathfrak{a}^n x = 0 \text{ for some } n\}` (Mathlib's
+  {name}`Ideal.primaryComponent`) is again an injective module. The proof is Baer's criterion: a map
+  from an ideal $`\mathfrak{b}` to $`\Gamma_{\mathfrak{a}}(I)` is killed by a power
+  $`\mathfrak{a}^n`, because $`\mathfrak{b}` is finitely generated, and by the Artin–Rees lemma it
+  therefore vanishes on $`\mathfrak{a}^m \cap \mathfrak{b}` for $`m` large. It extends by zero to
+  $`\mathfrak{b} + \mathfrak{a}^m`, hence to $`R`, and the extension takes values in
+  $`\Gamma_{\mathfrak{a}}(I)`.
+* For every multiplicative subset $`S`, the localization map $`I \to S^{-1}I` is surjective. If
+  $`\operatorname{ann}(t)` is maximal among the annihilators of elements of $`S`, then
+  $`\operatorname{ann}(ts) = \operatorname{ann}(t)` for all $`s \in S`, so the map $`(ts) \to I`,
+  $`tsr \mapsto trx`, is well defined; extending it to $`R` produces a preimage of $`x / s`.
+* Combining the two, the localization map $`I \to S^{-1}I` is also surjective on
+  $`\mathfrak{a}`-primary components: an element of $`S^{-1}I` killed by a power of $`\mathfrak{a}`
+  comes from an element of $`I` killed by a power of $`\mathfrak{a}`. On $`\operatorname{Spec} R`
+  this says that a section of $`I^\sim` over $`D(f)` supported on $`V(\mathfrak{a})` extends to a
+  global section supported on $`V(\mathfrak{a})`.
 
 ## Main declarations
 
-* `Ideal.injective_primaryComponent`: `Γ_𝔞(I)` is an injective module;
-* `Submonoid.surjective_of_isLocalizedModule`: every localization map out of `I` is
+* {forward}`Ideal.injective_primaryComponent`: $`\Gamma_{\mathfrak{a}}(I)` is an injective module;
+* {forward}`Submonoid.surjective_of_isLocalizedModule`: every localization map out of $`I` is
   surjective;
-* `Ideal.primaryComponent_map_surjective`: every localization map out of `I` is
-  surjective on `𝔞`-primary components.
+* {forward}`Ideal.primaryComponent_map_surjective`: every localization map out of $`I` is
+  surjective on $`\mathfrak{a}`-primary components.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter III, Lemma 3.2 and Proposition 3.3.
+* R. Hartshorne, _Algebraic Geometry_, Chapter III, Lemma 3.2 and Proposition 3.3.
 -/
 
 public section
@@ -56,8 +62,8 @@ namespace Ideal
 variable {R : Type u} [CommRing R] [IsNoetherianRing R] {M : Type v} [AddCommGroup M]
   [Module R M] [Small.{v} R] [Module.Injective R M]
 
-/-- **The `𝔞`-primary component of an injective module over a Noetherian ring is injective**
-(Hartshorne, *Algebraic Geometry*, Lemma III.3.2). -/
+/-- *The {lean}`𝔞`-primary component of an injective module over a Noetherian ring is injective*
+(Hartshorne, _Algebraic Geometry_, Lemma III.3.2). -/
 instance injective_primaryComponent (𝔞 : Ideal R) :
     Module.Injective R (𝔞.primaryComponent M) := by
   refine Module.Baer.injective fun 𝔟 g ↦ ?_
@@ -84,9 +90,9 @@ end Ideal
 variable {R : Type u} [CommRing R] [IsNoetherianRing R] {M : Type v} [AddCommGroup M]
   [Module R M] [Small.{v} R] [Module.Injective R M]
 
-/-- **A localization of an injective module over a Noetherian ring is a quotient of it**
-(Hartshorne, *Algebraic Geometry*, Proposition III.3.3): if `M` is injective and `f : M → M'` is a
-localization map at a multiplicative subset `S`, then `f` is surjective. -/
+/-- *A localization of an injective module over a Noetherian ring is a quotient of it* (Hartshorne,
+_Algebraic Geometry_, Proposition III.3.3): if {lean}`M` is injective and $`f : M \to M'` is a
+localization map at a multiplicative subset {lean}`S`, then {lean}`f` is surjective. -/
 theorem Submonoid.surjective_of_isLocalizedModule (S : Submonoid R)
     {M' : Type*} [AddCommMonoid M'] [Module R M'] (f : M →ₗ[R] M') [IsLocalizedModule S f] :
     Function.Surjective f := by
@@ -131,10 +137,10 @@ theorem Submonoid.surjective_of_isLocalizedModule (S : Submonoid R)
   rw [← map_smul, h₁]
   simp only [map_smul, ← hs, Submonoid.coe_mul, mul_smul, Submonoid.smul_def]
 
-/-- **Localization of an injective module is surjective on primary components.** Let `M` be an
-injective module over a Noetherian ring and `f : M → M'` a localization map at `S`. Every element
-of `M'` killed by a power of an ideal `𝔞` is the image of an element of `M` killed by a power of
-`𝔞`. -/
+/-- *Localization of an injective module is surjective on primary components.* Let {lean}`M` be an
+injective module over a Noetherian ring and $`f : M \to M'` a localization map at {lean}`S`. Every
+element of {lean}`M'` killed by a power of an ideal {lean}`𝔞` is the image of an element of
+{lean}`M` killed by a power of {lean}`𝔞`. -/
 theorem Ideal.primaryComponent_map_surjective (𝔞 : Ideal R) (S : Submonoid R)
     {M' : Type*} [AddCommMonoid M'] [Module R M'] (f : M →ₗ[R] M') [IsLocalizedModule S f] :
     Function.Surjective (Ideal.primaryComponent.map 𝔞 f) := by

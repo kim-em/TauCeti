@@ -15,46 +15,52 @@ import TauCeti.SetTheory.Cardinal.Finite
 import Mathlib.Algebra.GroupWithZero.Units.Fintype
 import Mathlib.Algebra.Regular.Pi
 import Mathlib.Data.ZMod.QuotientRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The order of principal quotients and quadratically presented modules over character group rings
 
-Let `G` be a finite commutative group, `O` an integral domain in which `#G ≠ 0`, and
-`Ψ : Set (G →* Oˣ)` a set of characters with character group ring `R_Ψ = Set.charGroupRing Ψ`.
-Following Dasgupta and Kakde (Lemma 2.5), for any `x ∈ nonZeroDivisors (charGroupRing Ψ)`, if
-`O ⧸ (#G)` is finite then `R_Ψ` has finite additive index in `Ψ → O`, `x` remains a non-zero-divisor
-in `Ψ → O` (`Set.charGroupRing.mem_nonZeroDivisors_iff`), and comparing principal quotients via
-`Subring.natCard_quotient_span_singleton`, `Ideal.quotientSpanSingletonPiEquiv`, and the
-multiplicativity of principal-quotient cardinalities (`Ideal.natCard_quotient_span_singleton_prod`)
-yields
-`Nat.card (charGroupRing Ψ ⧸ Ideal.span {x}) = Nat.card (O ⧸ Ideal.span {∏ ψ : Ψ, (x : Ψ → O) ψ})`
-(`Set.charGroupRing.card_quotient_span`).
+Let $`G` be a finite commutative group, $`O` an integral domain in which $`\#G \neq 0`, and
+$`\Psi \subseteq \operatorname{Hom}(G, O^{\times})` a set of characters with character group ring
+$`R_{\Psi}` (that is, {name}`Set.charGroupRing` applied to $`\Psi`). Following Dasgupta and Kakde
+(Lemma 2.5), for any $`x \in \operatorname{nonZeroDivisors}(\operatorname{charGroupRing}(\Psi))`, if
+$`O / (\#G)` is finite then $`R_{\Psi}` has finite additive index in $`\Psi \to O`, $`x` remains a
+non-zero-divisor in $`\Psi \to O` ({name}`Set.charGroupRing.mem_nonZeroDivisors_iff`), and comparing
+principal quotients via {name}`Subring.natCard_quotient_span_singleton`,
+{name}`Ideal.quotientSpanSingletonPiEquiv`, and the multiplicativity of principal-quotient
+cardinalities ({name}`Ideal.natCard_quotient_span_singleton_prod`) yields that $`R_{\Psi} / (x)`
+and $`O / (\prod_{\psi \in \Psi} x(\psi))` have the same {name}`Nat.card`
+({forward}`Set.charGroupRing.card_quotient_span`).
 
-Notice that neither `[IsDedekindDomain O]`, `[Infinite O]`, nor `[Ring.HasFiniteQuotients O]` is
-required for the cardinality equality once `[Finite (O ⧸ Ideal.span {(Nat.card G : O)})]` holds, so
-the theorem applies directly to orders in number fields (where `Ring.HasFiniteQuotients O` holds;
-see `Set.charGroupRing.finite_quotient_span_of_hasFiniteQuotients`) as well as to discrete valuation
-rings with finite residue field such as `ℤ_p` and its finite extensions.
+Notice that neither {name}`IsDedekindDomain` $`O`, {forward_lean}`[Infinite O]`, nor
+{name}`Ring.HasFiniteQuotients` $`O` is required for the cardinality equality once
+{name}`Finite` $`(O / (\#G))` holds, so the theorem applies directly to orders in
+number fields (where {name}`Ring.HasFiniteQuotients` $`O` holds; see
+{forward}`Set.charGroupRing.finite_quotient_span_of_hasFiniteQuotients`) as well as to discrete
+valuation rings with finite residue field such as $`\mathbb{Z}_p` and its finite extensions.
 
-When `O` is a principal ideal domain, combining Lemma 2.5 with Lemma 2.4
-(`TauCeti.IsQuadraticallyPresented.card_eq`) expresses the order of any quadratically presented
-`R_Ψ`-module `N` with `Fitt₀(N) = (x)` (`x ∈ R_Ψ⁰`) directly in `O` as
-`Nat.card N = Nat.card (O ⧸ Ideal.span {∏ ψ : Ψ, (x : Ψ → O) ψ})`
-(`Set.charGroupRing.card_module_of_fittingIdeal_eq_span`).
+When $`O` is a principal ideal domain, combining Lemma 2.5 with Lemma 2.4
+({name}`TauCeti.IsQuadraticallyPresented.card_eq`) expresses the order of any quadratically
+presented $`R_{\Psi}`-module $`N` with $`\operatorname{Fitt}_0(N) = (x)` ($`x \in R_{\Psi}^0`)
+directly in $`O`: $`N` and $`O / (\prod_{\psi \in \Psi} x(\psi))` have the same
+{name}`Nat.card` ({forward}`Set.charGroupRing.card_module_of_fittingIdeal_eq_span`).
 
 ## Main results
 
-* `Set.charGroupRing.card_quotient_span`: Dasgupta–Kakde Lemma 2.5,
-  `Nat.card (R_Ψ ⧸ (x)) = Nat.card (O ⧸ (∏ ψ : Ψ, x ψ))`.
-* `Set.charGroupRing.finite_quotient_span_iff`,
-  `Set.charGroupRing.finite_quotient_span_of_hasFiniteQuotients`: finiteness criteria for
-  `R_Ψ ⧸ Ideal.span {x}`.
-* `Set.charGroupRing.card_module_of_fittingIdeal_eq_span`: combined cardinality formula for a
-  quadratically presented `R_Ψ`-module with regular generator `x` of `Fitt₀(N)`.
+* {forward}`Set.charGroupRing.card_quotient_span`: Dasgupta–Kakde Lemma 2.5,
+  $`R_{\Psi} / (x)` and $`O / (\prod_{\psi \in \Psi} x(\psi))` have the same {name}`Nat.card`.
+* {forward}`Set.charGroupRing.finite_quotient_span_iff`,
+  {forward}`Set.charGroupRing.finite_quotient_span_of_hasFiniteQuotients`: finiteness criteria for
+  $`R_{\Psi} / (x)`.
+* {forward}`Set.charGroupRing.card_module_of_fittingIdeal_eq_span`: combined cardinality formula for
+  a quadratically presented $`R_{\Psi}`-module with regular generator $`x` of
+  $`\operatorname{Fitt}_0(N)`.
 
 ## References
 
-* S. Dasgupta, M. Kakde, *On the Brumer–Stark conjecture*, Ann. of Math. (2) 197 (2023),
+* S. Dasgupta, M. Kakde, _On the Brumer–Stark conjecture_, Ann. of Math. (2) 197 (2023),
   Lemmas 2.4 and 2.5.
 -/
 
@@ -66,10 +72,11 @@ section Domain
 
 variable {O G : Type*} [CommRing O] [IsDomain O] [CommGroup G] [Finite G]
 
-/-- **The order of a principal quotient of a character group ring** (Dasgupta–Kakde, Lemma 2.5).
-Let `O` be an integral domain in which `#G ≠ 0` and `O ⧸ (#G)` is finite. For any
-`x ∈ nonZeroDivisors (charGroupRing Ψ)`, the quotient `charGroupRing Ψ ⧸ Ideal.span {x}` has the
-same `Nat.card` as `O ⧸ Ideal.span {∏ ψ : Ψ, (x : Ψ → O) ψ}` (`0` when infinite). -/
+/-- *The order of a principal quotient of a character group ring* (Dasgupta–Kakde, Lemma 2.5). Let
+{lean}`O` be an integral domain in which $`\#G \neq 0` and $`O / (\#G)` is finite. For any
+{lean}`x ∈ nonZeroDivisors (charGroupRing Ψ)`, the quotient {lean}`charGroupRing Ψ ⧸ Ideal.span {x}`
+has the same {name}`Nat.card` as {lean}`O ⧸ Ideal.span {∏ ψ : Ψ, (x : Ψ → O) ψ}` ($`0` when
+infinite). -/
 theorem card_quotient_span [Finite (O ⧸ Ideal.span {(Nat.card G : O)})]
     (hG : (Nat.card G : O) ≠ 0) {Ψ : Set (G →* Oˣ)} [Fintype Ψ]
     {x : charGroupRing Ψ} (hx : x ∈ nonZeroDivisors (charGroupRing Ψ)) :
@@ -87,8 +94,8 @@ theorem card_quotient_span [Finite (O ⧸ Ideal.span {(Nat.card G : O)})]
         (Ideal.natCard_quotient_span_singleton_prod Finset.univ (x : Ψ → O) fun ψ _ ↦
           mem_nonZeroDivisors_of_ne_zero (hcoord ψ)).symm
 
-/-- Under the hypotheses of `card_quotient_span`, `charGroupRing Ψ ⧸ Ideal.span {x}` is finite if
-and only if `O ⧸ Ideal.span {∏ ψ : Ψ, (x : Ψ → O) ψ}` is finite. -/
+/-- Under the hypotheses of {name}`card_quotient_span`, {lean}`charGroupRing Ψ ⧸ Ideal.span {x}` is
+finite if and only if {lean}`O ⧸ Ideal.span {∏ ψ : Ψ, (x : Ψ → O) ψ}` is finite. -/
 theorem finite_quotient_span_iff [Finite (O ⧸ Ideal.span {(Nat.card G : O)})]
     (hG : (Nat.card G : O) ≠ 0) {Ψ : Set (G →* Oˣ)} [Fintype Ψ]
     {x : charGroupRing Ψ} (hx : x ∈ nonZeroDivisors (charGroupRing Ψ)) :
@@ -96,8 +103,9 @@ theorem finite_quotient_span_iff [Finite (O ⧸ Ideal.span {(Nat.card G : O)})]
       Finite (O ⧸ Ideal.span {∏ ψ : Ψ, (x : Ψ → O) ψ}) :=
   TauCeti.finite_iff_of_natCard_eq (card_quotient_span hG hx)
 
-/-- Over an integral domain with `Ring.HasFiniteQuotients O` in which `#G ≠ 0`, every principal
-quotient `charGroupRing Ψ ⧸ Ideal.span {x}` by a non-zero-divisor `x` is finite. -/
+/-- Over an integral domain with {lean}`Ring.HasFiniteQuotients O` in which $`\#G \neq 0`, every
+principal quotient {lean}`charGroupRing Ψ ⧸ Ideal.span {x}` by a non-zero-divisor {lean}`x` is
+finite. -/
 theorem finite_quotient_span_of_hasFiniteQuotients [Ring.HasFiniteQuotients O]
     (hG : (Nat.card G : O) ≠ 0) {Ψ : Set (G →* Oˣ)}
     {x : charGroupRing Ψ} (hx : x ∈ nonZeroDivisors (charGroupRing Ψ)) :
@@ -120,11 +128,12 @@ section PrincipalIdealRing
 variable {O G : Type*} [CommRing O] [IsDomain O] [IsPrincipalIdealRing O]
   [CommGroup G] [Finite G]
 
-/-- **Combined module-order formula over a character group ring** (Dasgupta–Kakde, Lemmas 2.4–2.5).
-Let `O` be a principal ideal domain in which `#G ≠ 0` and `O ⧸ (#G)` is finite. If `N` is a
-quadratically presented `charGroupRing Ψ`-module with `Fitt₀(N) = Ideal.span {x}` for
-`x ∈ nonZeroDivisors (charGroupRing Ψ)`, then
-`Nat.card N = Nat.card (O ⧸ Ideal.span {∏ ψ : Ψ, (x : Ψ → O) ψ})`. -/
+/-- *Combined module-order formula over a character group ring* (Dasgupta–Kakde, Lemmas 2.4–2.5).
+Let {lean}`O` be a principal ideal domain in which $`\#G \neq 0` and $`O / (\#G)` is finite. If
+{lean}`N` is a quadratically presented {lean}`charGroupRing Ψ`-module with
+{lean}`TauCeti.fittingIdeal (charGroupRing Ψ) N 0 = Ideal.span {x}` for
+{lean}`x ∈ nonZeroDivisors (charGroupRing Ψ)`, then
+{lean}`Nat.card N = Nat.card (O ⧸ Ideal.span {∏ ψ : Ψ, (x : Ψ → O) ψ})`. -/
 theorem card_module_of_fittingIdeal_eq_span [Finite (O ⧸ Ideal.span {(Nat.card G : O)})]
     (hG : (Nat.card G : O) ≠ 0) {Ψ : Set (G →* Oˣ)} [Fintype Ψ]
     {N : Type*} [AddCommGroup N] [Module (charGroupRing Ψ) N] [Module.Finite (charGroupRing Ψ) N]

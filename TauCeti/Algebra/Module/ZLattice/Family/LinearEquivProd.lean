@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Module.ZLattice.Family.Basic
 public import TauCeti.Algebra.Module.Submodule.OrbitRelQuotient
 
+set_option doc.verso true
+
 /-!
 # Algebraic trivialization of a torus family
 
@@ -17,7 +19,7 @@ No topology, fullness, or choice of lattice basis is required.
 
 ## References
 
-* Christina Birkenhake and Herbert Lange, *Complex Abelian Varieties*, second edition,
+* Christina Birkenhake and Herbert Lange, _Complex Abelian Varieties_, second edition,
   Chapter 8 (families of complex tori and period data).
 -/
 
@@ -29,8 +31,9 @@ variable {Y Λ E F : Type*} [AddCommGroup Λ] [AddCommGroup E] [AddCommGroup F]
   (P : Y → Λ →ₗ[ℤ] E) (L : Submodule ℤ F) (A : Y → E ≃ₗ[ℤ] F)
   (hL : ∀ y, (LinearMap.range (P y)).map (A y).toLinearMap = L)
 
-/-- A linear identification of each period lattice with `L` trivializes the underlying family
-of tori: `[y,v] ↦ (y,[A y v])`. No regularity or fullness is required for this equivalence. -/
+/-- A linear identification of each period lattice with {lean}`L` trivializes the underlying family
+of tori: $`[y,v] \mapsto (y,[A y v])`. No regularity or fullness is required for this equivalence.
+-/
 noncomputable def torusFamilyLinearEquivProd :
     letI := periodAddAction P
     AddAction.orbitRel.Quotient Λ (Y × E) ≃ Y × AddAction.orbitRel.Quotient L F := by

@@ -9,30 +9,33 @@ public import Mathlib.Algebra.MonoidAlgebra.Basic
 public import Mathlib.Algebra.MonoidAlgebra.Module
 public import Mathlib.Algebra.Module.Projective
 public import Mathlib.LinearAlgebra.Finsupp.LSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Freeness and projectivity of a monoid algebra under a coefficient extension
 
 For a coefficient extension, the monoid algebra over the larger ring is a
 module over the monoid algebra over the smaller ring through the
-coefficient-extension map `MonoidAlgebra.mapRingHom`. When the larger ring is
+coefficient-extension map {name}`MonoidAlgebra.mapRingHom`. When the larger ring is
 free over the smaller one, this module is free: placing a basis of the larger
 ring at the identity of the monoid gives a basis of the monoid algebra. When
 the larger ring is only projective over the smaller one, this module is
 projective: a coefficientwise splitting of the larger ring over the smaller
 one extends to a splitting of the monoid algebra, by
-`Module.Projective.of_split`.
+{name}`Module.Projective.of_split`.
 
 ## Main results
 
-* `Module.Basis.mapRingHomMonoidAlgebra`: the basis of the monoid algebra
+* {forward}`Module.Basis.mapRingHomMonoidAlgebra`: the basis of the monoid algebra
   over the smaller monoid algebra obtained from a basis of the coefficient
-  ring, with `Module.Basis.mapRingHomMonoidAlgebra_apply` for its vectors
-  and `Module.Basis.mapRingHomMonoidAlgebra_repr_apply` for its
+  ring, with {forward}`Module.Basis.mapRingHomMonoidAlgebra_apply` for its vectors
+  and {forward}`Module.Basis.mapRingHomMonoidAlgebra_repr_apply` for its
   coordinates.
-* `TauCeti.MonoidAlgebra.moduleFree_mapRingHom_monoidAlgebra`: freeness of
+* {forward}`TauCeti.MonoidAlgebra.moduleFree_mapRingHom_monoidAlgebra`: freeness of
   the monoid algebra under a coefficient extension with free coefficients.
-* `TauCeti.MonoidAlgebra.moduleProjective_mapRingHom_monoidAlgebra`:
+* {forward}`TauCeti.MonoidAlgebra.moduleProjective_mapRingHom_monoidAlgebra`:
   projectivity of the monoid algebra under a coefficient extension when the
   coefficients are projective.
 -/
@@ -47,9 +50,9 @@ variable {k K G ι : Type*} [CommSemiring k] [Semiring K] [Algebra k K] [Monoid 
 
 namespace MonoidAlgebra
 
-/-- The coefficient at `g` of a scalar multiple of `single 1 c` under the
+/-- The coefficient at {lean}`g` of a scalar multiple of {lean}`single 1 c` under the
 coefficient-extension module structure is the coefficient of the scalar at
-`g`, acting on `c` in `K`. -/
+{lean}`g`, acting on {lean}`c` in {lean}`K`. -/
 theorem coeff_smul_single_one (a : MonoidAlgebra k G) (c : K) (g : G) :
     letI := (MonoidAlgebra.mapRingHom G (algebraMap k K)).toModule
     ((a • MonoidAlgebra.single 1 c : MonoidAlgebra K G).coeff g)
@@ -59,9 +62,10 @@ theorem coeff_smul_single_one (a : MonoidAlgebra k G) (c : K) (g : G) :
   rw [RingHom.toModule_smul, MonoidAlgebra.coeff_mul_single_one,
     MonoidAlgebra.coeff_mapRingHom, Algebra.smul_def]
 
-/-- The coefficient at `g` of a finset sum of scalar multiples of elements
-`single 1 (b j)` under the coefficient-extension module structure is the sum
-of the coefficients of the scalars at `g`, acting on the `b j` in `K`. -/
+/-- The coefficient at {lean}`g` of a finset sum of scalar multiples of elements
+{name (full := MonoidAlgebra.single)}`single` applied to $`1` and $`b(j)` under the
+coefficient-extension module structure is the sum of the coefficients of the scalars at {lean}`g`,
+acting on the $`b(j)` in {lean}`K`. -/
 theorem coeff_sum_smul_single_one (s : Finset ι) (f : ι → MonoidAlgebra k G)
     (b : ι → K) (g : G) :
     letI := (MonoidAlgebra.mapRingHom G (algebraMap k K)).toModule
@@ -71,18 +75,19 @@ theorem coeff_sum_smul_single_one (s : Finset ι) (f : ι → MonoidAlgebra k G)
   simp [MonoidAlgebra.coeff_sum, sum_apply,
     MonoidAlgebra.coeff_smul_single_one]
 
-/-- The coefficientwise `k`-linear map underlying `coeffSplit`: an element
-of `K[G]` is sent to the finitely supported family whose `c`-component is
-the sum, over the group elements `g`, of the `c`-component of `s` applied
-to the `g`-coefficient, placed at `g` in `k[G]`. -/
+/-- The coefficientwise {lean}`k`-linear map underlying {forward}`TauCeti.MonoidAlgebra.coeffSplit`:
+an element of $`K[G]` is sent to the finitely supported family whose $`c`-component is the sum, over
+the group elements $`g`, of the $`c`-component of {lean}`s` applied to the $`g`-coefficient, placed
+at $`g` in $`k[G]`. -/
 private noncomputable def coeffSplitFun (s : K →ₗ[k] (K →₀ k)) :
     MonoidAlgebra K G →ₗ[k] (K →₀ MonoidAlgebra k G) :=
   ((Finsupp.lsum k) fun g ↦ (Finsupp.mapRange.linearMap
       (MonoidAlgebra.lsingle (R := k) (S := k) g)).comp s).comp
     (MonoidAlgebra.coeffLinearEquiv k).toLinearMap
 
-/-- The coefficientwise map `coeffSplitFun s` sends the monomial
-`single g c` to the image of `s c` under `single g` on coefficients. -/
+/-- The coefficientwise map {lean}`coeffSplitFun (G := G) s` sends the monomial
+{lean}`single g c` to the image of {lean}`s c` under
+{lean}`(MonoidAlgebra.single g : k → MonoidAlgebra k G)` on coefficients. -/
 private theorem coeffSplitFun_single (s : K →ₗ[k] (K →₀ k)) (g : G) (c : K) :
     coeffSplitFun s (MonoidAlgebra.single g c)
       = (s c).mapRange (MonoidAlgebra.lsingle (R := k) (S := k) g) (by simp) := by
@@ -93,9 +98,9 @@ end MonoidAlgebra
 
 namespace Module.Basis
 
-/-- The family obtained by placing a basis of `K` over `k` at the identity of
-`G` is linearly independent over `k[G]` under the coefficient-extension module
-structure on `K[G]`. -/
+/-- The family obtained by placing a basis of {lean}`K` over {lean}`k` at the identity of
+{lean}`G` is linearly independent over $`k[G]` under the coefficient-extension module
+structure on $`K[G]`. -/
 private theorem linearIndependent_single_one (b : Module.Basis ι k K) :
     letI := (MonoidAlgebra.mapRingHom G (algebraMap k K)).toModule
     LinearIndependent (MonoidAlgebra k G)
@@ -114,8 +119,8 @@ private theorem linearIndependent_single_one (b : Module.Basis ι k K) :
   ext g₀
   simp [hzero g₀]
 
-/-- Every element of `K` placed at the identity of `G` lies in the
-`k[G]`-span of the family obtained from a basis of `K` over `k`. -/
+/-- Every element of {lean}`K` placed at the identity of {lean}`G` lies in the
+$`k[G]`-span of the family obtained from a basis of {lean}`K` over {lean}`k`. -/
 private theorem single_one_mem_span_single_one (b : Module.Basis ι k K) (c : K) :
     letI := (MonoidAlgebra.mapRingHom G (algebraMap k K)).toModule
     (MonoidAlgebra.single 1 c : MonoidAlgebra K G) ∈ Submodule.span
@@ -140,8 +145,8 @@ private theorem single_one_mem_span_single_one (b : Module.Basis ι k K) (c : K)
     rw [hstep]
     exact Submodule.smul_mem _ _ hc
 
-/-- The family obtained by placing a basis of `K` over `k` at the identity of
-`G` spans `K[G]` over `k[G]` under the coefficient-extension module structure. -/
+/-- The family obtained by placing a basis of {lean}`K` over {lean}`k` at the identity of
+{lean}`G` spans $`K[G]` over $`k[G]` under the coefficient-extension module structure. -/
 private theorem span_single_one (b : Module.Basis ι k K) :
     letI := (MonoidAlgebra.mapRingHom G (algebraMap k K)).toModule
     Submodule.span (MonoidAlgebra k G)
@@ -161,18 +166,18 @@ private theorem span_single_one (b : Module.Basis ι k K) :
     rw [hstep]
     exact Submodule.smul_mem _ _ (b.single_one_mem_span_single_one c)
 
-/-- **The basis of a monoid algebra under a coefficient extension.** A basis
-of `K` over `k`, placed at the identity of `G`, is a basis of `K[G]` over
-`k[G]` for the module structure induced by the coefficient-extension map
-`MonoidAlgebra.mapRingHom G (algebraMap k K)`. -/
+/-- *The basis of a monoid algebra under a coefficient extension.* A basis
+of {lean}`K` over {lean}`k`, placed at the identity of {lean}`G`, is a basis of $`K[G]` over
+$`k[G]` for the module structure induced by the coefficient-extension map
+{lean}`MonoidAlgebra.mapRingHom G (algebraMap k K)`. -/
 noncomputable def mapRingHomMonoidAlgebra (b : Module.Basis ι k K) :
     letI := (MonoidAlgebra.mapRingHom G (algebraMap k K)).toModule
     Module.Basis ι (MonoidAlgebra k G) (MonoidAlgebra K G) :=
   letI := (MonoidAlgebra.mapRingHom G (algebraMap k K)).toModule
   Module.Basis.mk b.linearIndependent_single_one b.span_single_one.ge
 
-/-- The basis vectors of `Module.Basis.mapRingHomMonoidAlgebra` are the
-elements of the original basis placed at the identity of `G`. -/
+/-- The basis vectors of {name}`Module.Basis.mapRingHomMonoidAlgebra` are the
+elements of the original basis placed at the identity of {lean}`G`. -/
 @[simp]
 theorem mapRingHomMonoidAlgebra_apply (b : Module.Basis ι k K) (i : ι) :
     letI := (MonoidAlgebra.mapRingHom G (algebraMap k K)).toModule
@@ -181,10 +186,10 @@ theorem mapRingHomMonoidAlgebra_apply (b : Module.Basis ι k K) (i : ι) :
   letI := (MonoidAlgebra.mapRingHom G (algebraMap k K)).toModule
   Module.Basis.mk_apply _ _ _
 
-/-- The coordinates of an element of `K[G]` in
-`Module.Basis.mapRingHomMonoidAlgebra` are computed coefficientwise: the
-`g`-coefficient of the `i`-th coordinate is the `i`-th coordinate of the
-`g`-coefficient in `K`. -/
+/-- The coordinates of an element of $`K[G]` in
+{name}`Module.Basis.mapRingHomMonoidAlgebra` are computed coefficientwise: the
+{lean}`g`-coefficient of the {lean}`i`-th coordinate is the {lean}`i`-th coordinate of the
+{lean}`g`-coefficient in {lean}`K`. -/
 @[simp]
 theorem mapRingHomMonoidAlgebra_repr_apply (b : Module.Basis ι k K)
     (x : MonoidAlgebra K G) (i : ι) (g : G) :
@@ -212,9 +217,10 @@ end Module.Basis
 
 namespace TauCeti.MonoidAlgebra
 
-/-- The coefficient-extension linear combination of the coefficientwise
-image of a finitely supported function under `single g` is `single g` of the
-`k`-linear combination of the original function. -/
+/-- The coefficient-extension linear combination of the coefficientwise image of a finitely
+supported function under {lean}`(MonoidAlgebra.single g : k → MonoidAlgebra k G)` is
+{lean}`(MonoidAlgebra.single g : k → MonoidAlgebra k G)` of the {lean}`k`-linear combination of the
+original function. -/
 private theorem linearCombination_mapRange_lsingle (w : K →₀ k) (g : G) :
     letI := (MonoidAlgebra.mapRingHom G (algebraMap k K)).toModule
     Finsupp.linearCombination (MonoidAlgebra k G)
@@ -236,8 +242,8 @@ private theorem linearCombination_mapRange_lsingle (w : K →₀ k) (g : G) :
       MonoidAlgebra.single_mul_single, Algebra.smul_def,
       MonoidAlgebra.lsingle_apply]
 
-/-- **Freeness of a monoid algebra under a coefficient extension.** If `K` is
-free over `k`, then `K[G]` is free over `k[G]` for the module structure
+/-- *Freeness of a monoid algebra under a coefficient extension.* If {lean}`K` is
+free over {lean}`k`, then $`K[G]` is free over $`k[G]` for the module structure
 induced by the coefficient-extension map. -/
 theorem moduleFree_mapRingHom_monoidAlgebra [Module.Free k K] :
     letI := (MonoidAlgebra.mapRingHom G (algebraMap k K)).toModule
@@ -245,9 +251,9 @@ theorem moduleFree_mapRingHom_monoidAlgebra [Module.Free k K] :
   letI := (MonoidAlgebra.mapRingHom G (algebraMap k K)).toModule
   Module.Free.of_basis (Module.Free.chooseBasis k K).mapRingHomMonoidAlgebra
 
-/-- The coefficientwise splitting of `K[G]` over `k[G]` obtained from a
-`k`-linear splitting `s` of `K` over `k`: the `k`-linear map
-`MonoidAlgebra.coeffSplitFun s` with its `k[G]`-linearity, which is the
+/-- The coefficientwise splitting of $`K[G]` over $`k[G]` obtained from a
+{lean}`k`-linear splitting {lean}`s` of {lean}`K` over {lean}`k`: the {lean}`k`-linear map
+{lean}`MonoidAlgebra.coeffSplitFun (G := G) s` with its $`k[G]`-linearity, which is the
 coefficient computation for a product of two monomials. -/
 private noncomputable def coeffSplit (s : K →ₗ[k] (K →₀ k)) :
     letI := (MonoidAlgebra.mapRingHom G (algebraMap k K)).toModule
@@ -276,8 +282,9 @@ private noncomputable def coeffSplit (s : K →ₗ[k] (K →₀ k)) :
           simp [Finsupp.mapRange_apply, smul_apply, smul_eq_mul,
             MonoidAlgebra.single_mul_single, MonoidAlgebra.lsingle_apply] }
 
-/-- The coefficientwise splitting `coeffSplit s` sends the monomial
-`single g c` to the image of `s c` under `single g` on coefficients. -/
+/-- The coefficientwise splitting {lean}`coeffSplit (G := G) s` sends the monomial
+{lean}`MonoidAlgebra.single g c` to the image of {lean}`s c` under
+{lean}`(MonoidAlgebra.single g : k → MonoidAlgebra k G)` on coefficients. -/
 @[simp]
 private theorem coeffSplit_single (s : K →ₗ[k] (K →₀ k)) (g : G) (c : K) :
     letI := (MonoidAlgebra.mapRingHom G (algebraMap k K)).toModule
@@ -286,10 +293,10 @@ private theorem coeffSplit_single (s : K →ₗ[k] (K →₀ k)) (g : G) (c : K)
   letI := (MonoidAlgebra.mapRingHom G (algebraMap k K)).toModule
   MonoidAlgebra.coeffSplitFun_single s g c
 
-/-- **Projectivity of a monoid algebra under a coefficient extension.** If
-`K` is projective over `k`, then `K[G]` is projective over `k[G]` for the
+/-- *Projectivity of a monoid algebra under a coefficient extension.* If
+{lean}`K` is projective over {lean}`k`, then $`K[G]` is projective over $`k[G]` for the
 module structure induced by the coefficient-extension map
-`MonoidAlgebra.mapRingHom G (algebraMap k K)`. -/
+{lean}`MonoidAlgebra.mapRingHom G (algebraMap k K)`. -/
 theorem moduleProjective_mapRingHom_monoidAlgebra [Module.Projective k K] :
     letI := (MonoidAlgebra.mapRingHom G (algebraMap k K)).toModule
     Module.Projective (MonoidAlgebra k G) (MonoidAlgebra K G) :=

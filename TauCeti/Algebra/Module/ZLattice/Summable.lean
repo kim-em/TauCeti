@@ -11,49 +11,58 @@ import TauCeti.Algebra.Module.ZLattice.Basic
 import TauCeti.Analysis.Normed.Group.Int
 import TauCeti.Analysis.SpecialFunctions.Pow.Summable
 import TauCeti.Topology.DiscreteSubset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian and power sums over lattices converge
 
-Let `E` be a finite-dimensional real normed space and `L` a discrete `ℤ`-submodule of `E`. For
-`0 < c` and any `x : E`, the Gaussian `v ↦ exp (-c ‖x + v‖²)` is summable over `L`
-(`ZLattice.summable_exp_neg_mul_norm_add_sq`).
+Let $`E` be a finite-dimensional real normed space and $`L` a discrete $`\mathbb{Z}`-submodule of
+$`E`. For $`0 < c` and any $`x : E`, the Gaussian $`v \mapsto \exp(-c \|x + v\|^2)` is summable over
+$`L` ({forward}`ZLattice.summable_exp_neg_mul_norm_add_sq`).
 
-The proof compares the Gaussian with the power `‖x + v‖ ^ r` for `r < -rank L`, whose sum over `L`
-converges by Mathlib's `ZLattice.summable_norm_sub_rpow`: the Gaussian decays faster than every
-power, and `‖x + v‖ → ∞` along the cofinite filter of `L` because `L` is discrete and closed.
+The proof compares the Gaussian with the power $`\|x + v\|^r` for $`r < -\operatorname{rank} L`,
+whose sum over $`L` converges by Mathlib's {name}`ZLattice.summable_norm_sub_rpow`: the Gaussian
+decays faster than every power, and $`\|x + v\| \to \infty` along the cofinite filter of $`L`
+because $`L` is discrete and closed.
 
 This is the majorant behind the convergence of the theta series of a lattice, a sum of
-`exp (π i ‖x + v‖² τ)` over `L` whose terms have norm `exp (-π ‖x + v‖² im τ)`.
+$`\exp(\pi i \|x + v\|^2 \tau)` over $`L` whose terms have norm
+$`\exp(-\pi \|x + v\|^2 \operatorname{im} \tau)`.
 
-Mathlib's `ZLattice.summable_norm_rpow` (`∑ ℓ ∈ L, ‖ℓ‖ ^ r` converges for `r < -rank L`) is the
-common source of the power bounds below: shifting the base by one keeps the sum convergent
-(`ZLattice.summable_one_add_norm_rpow`), and the bounds over the integer vectors are read off the
-standard lattice.
+Mathlib's {name}`ZLattice.summable_norm_rpow` ($`\sum_{\ell \in L} \|\ell\|^r` converges for
+$`r < -\operatorname{rank} L`) is the common source of the power bounds below: shifting the base by
+one keeps the sum convergent ({forward}`ZLattice.summable_one_add_norm_rpow`), and the bounds over
+the integer vectors are read off the standard lattice.
 
-For a finite index type `d`, the integer vectors `d → ℤ` are the standard lattice
-`ℤ^d ⊆ ℝ^d`, so summability over them is summability over that lattice
-(`TauCeti.summable_pi_int_iff_summable_span`, in `TauCeti.Algebra.Module.ZLattice.Basic`). Read
-with the sup norm on `d → ℤ`, the power sum `∑ n, ‖n‖ ^ r` converges for `r < -card d`
-(`TauCeti.summable_pi_int_norm_rpow`). This is the majorant used to sum Fourier coefficients on
-the torus `(ℝ / ℤ)^d`.
+For a finite index type $`d`, the integer vectors $`d \to \mathbb{Z}` are the standard lattice
+$`\mathbb{Z}^d \subseteq \mathbb{R}^d`, so summability over them is summability over that lattice
+({name}`TauCeti.summable_pi_int_iff_summable_span`, in
+{module}`TauCeti.Algebra.Module.ZLattice.Basic`). Read with the sup norm on $`d \to \mathbb{Z}`, the
+power sum $`\sum_n \|n\|^r` converges for $`r < -\operatorname{card} d`
+({forward}`TauCeti.summable_pi_int_norm_rpow`). This is the majorant used to sum Fourier
+coefficients on the torus $`(\mathbb{R} / \mathbb{Z})^d`.
 
 ## Main statements
 
-* `ZLattice.summable_exp_neg_mul_norm_add_sq`: `∑ v ∈ L, exp (-c ‖x + v‖²)` converges for
-  `0 < c`.
-* `ZLattice.discreteTopology_of_summable_exp_neg_mul_norm_add_sq`: the converse, a subgroup `L`
-  of a normed group over which some function `v ↦ exp (-c ‖x + v‖²)`, `c : ℝ`, is summable is
-  discrete.
-* `ZLattice.summable_one_add_norm_rpow`: `∑ ℓ ∈ L, (1 + ‖ℓ‖) ^ r` converges for real
-  `r < -rank L`; `ZLattice.summable_one_add_norm_pow_inv` specialises it to `r = -k` for a natural
-  number `k` exceeding the rank, written `((1 + ‖ℓ‖) ^ k)⁻¹`.
-* `ZLattice.summable_one_add_norm_pow_mul_norm_of_decay`: a function decaying faster than every
-  power of `1 + ‖x‖` is summable along `L` against every power of `1 + ‖ℓ‖`.
-* `TauCeti.summable_pi_int_norm_rpow`: `∑ n : d → ℤ, ‖n‖ ^ r` converges for `r < -card d`.
-* `TauCeti.summable_pi_int_one_add_norm_rpow`: `∑ n : d → ℤ, (1 + ‖n‖) ^ r` converges for real
-  `r < -card d`; `TauCeti.summable_pi_int_one_add_norm_pow_inv` specialises it to `r = -k` for a
-  natural number `k` exceeding `card d`, written `((1 + ‖n‖) ^ k)⁻¹`.
+* {forward}`ZLattice.summable_exp_neg_mul_norm_add_sq`: $`\sum_{v \in L} \exp(-c \|x + v\|^2)`
+  converges for $`0 < c`.
+* {forward}`ZLattice.discreteTopology_of_summable_exp_neg_mul_norm_add_sq`: the converse, a subgroup
+  $`L` of a normed group over which some function $`v \mapsto \exp(-c \|x + v\|^2)`,
+  $`c : \mathbb{R}`, is summable is discrete.
+* {forward}`ZLattice.summable_one_add_norm_rpow`: $`\sum_{\ell \in L} (1 + \|\ell\|)^r` converges
+  for real $`r < -\operatorname{rank} L`; {forward}`ZLattice.summable_one_add_norm_pow_inv`
+  specialises it to $`r = -k` for a natural number $`k` exceeding the rank, written
+  $`((1 + \|\mathcal{l}\|)^k)^{-1}`.
+* {forward}`ZLattice.summable_one_add_norm_pow_mul_norm_of_decay`: a function decaying faster than
+  every power of $`1 + \|x\|` is summable along $`L` against every power of $`1 + \|\mathcal{l}\|`.
+* {forward}`TauCeti.summable_pi_int_norm_rpow`: $`\sum_{n : d \to \mathbb{Z}} \|n\|^r` converges for
+  $`r < -\operatorname{card} d`.
+* {forward}`TauCeti.summable_pi_int_one_add_norm_rpow`: $`\sum_{n : d \to \mathbb{Z}} (1 + \|n\|)^r`
+  converges for real $`r < -\operatorname{card} d`;
+  {forward}`TauCeti.summable_pi_int_one_add_norm_pow_inv` specialises it to $`r = -k` for a natural
+  number $`k` exceeding $`\operatorname{card} d`, written $`((1 + \|n\|)^k)^{-1}`.
 -/
 
 public section
@@ -66,9 +75,10 @@ section Discrete
 
 variable {E : Type*} [NormedAddCommGroup E] (L : Submodule ℤ E)
 
-/-- If `v ↦ exp (-c ‖γ + v‖²)` is summable over a subgroup `L` of a normed group for some
-`c : ℝ`, then `L` is discrete. The terms are continuous in `v`, positive at `0` and tend to `0`
-along the cofinite filter, so `0` is isolated (`Filter.Tendsto.isOpen_singleton_of_cofinite`). -/
+/-- If $`v \mapsto \exp(-c \|\gamma + v\|^2)` is summable over a subgroup {lean}`L` of a normed
+group for some $`c : \mathbb{R}`, then {lean}`L` is discrete. The terms are continuous in $`v`,
+positive at $`0` and tend to $`0` along the cofinite filter, so $`0` is isolated
+({name}`Filter.Tendsto.isOpen_singleton_of_cofinite`). -/
 theorem discreteTopology_of_summable_exp_neg_mul_norm_add_sq (γ : E) {c : ℝ}
     (h : Summable fun v : L => Real.exp (-c * ‖γ + (v : E)‖ ^ 2)) : DiscreteTopology L :=
   discreteTopology_of_isOpen_singleton_zero <|
@@ -79,8 +89,8 @@ end Discrete
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   (L : Submodule ℤ E) [DiscreteTopology L]
 
-/-- For `0 < c`, the Gaussian `v ↦ exp (-c ‖x + v‖²)` is summable over a discrete subgroup `L` of
-a finite-dimensional real normed space, for every centre `-x`. -/
+/-- For $`0 < c`, the Gaussian $`v \mapsto \exp(-c \|x + v\|^2)` is summable over a discrete
+subgroup {lean}`L` of a finite-dimensional real normed space, for every centre $`-x`. -/
 theorem summable_exp_neg_mul_norm_add_sq {c : ℝ} (hc : 0 < c) (x : E) :
     Summable fun v : L => Real.exp (-c * ‖x + (v : E)‖ ^ 2) := by
   -- Compare with `‖v - (-x)‖ ^ r` for an exponent `r` below `-rank L`.
@@ -96,9 +106,9 @@ theorem summable_exp_neg_mul_norm_add_sq {c : ℝ} (hc : 0 < c) (x : E) :
     |>.comp_tendsto htend)
   simpa [Function.comp_def, sub_neg_eq_add, add_comm] using key
 
-/-- On a discrete subgroup `L` of a finite-dimensional real normed space, `(1 + ‖ℓ‖) ^ r` is
-summable for every real `r < -rank L`. This shifts the base of Mathlib's
-`ZLattice.summable_norm_rpow` by one (`Summable.const_add_rpow`). -/
+/-- On a discrete subgroup {lean}`L` of a finite-dimensional real normed space,
+$`(1 + \|\mathcal{l}\|)^r` is summable for every real $`r < -\operatorname{rank} L`. This shifts the
+base of Mathlib's {name}`ZLattice.summable_norm_rpow` by one ({name}`Summable.const_add_rpow`). -/
 theorem summable_one_add_norm_rpow (r : ℝ) (hr : r < -Module.finrank ℤ L) :
     Summable fun ℓ : L ↦ (1 + ‖(ℓ : E)‖) ^ r := by
   have h := (summable_norm_rpow L r hr).const_add_rpow
@@ -106,15 +116,16 @@ theorem summable_one_add_norm_rpow (r : ℝ) (hr : r < -Module.finrank ℤ L) :
     ((eventually_cofinite_ne 0).mono fun ℓ hℓ ↦ norm_pos_iff.2 hℓ) 1
   simpa only [Submodule.norm_coe] using h
 
-/-- On a discrete subgroup `L` of a finite-dimensional real normed space, `((1 + ‖ℓ‖) ^ r)⁻¹` is
-summable as soon as the natural number `r` exceeds the rank of `L`. -/
+/-- On a discrete subgroup {lean}`L` of a finite-dimensional real normed space,
+$`((1 + \|\mathcal{l}\|)^r)^{-1}` is summable as soon as the natural number {lean}`r` exceeds the
+rank of {lean}`L`. -/
 theorem summable_one_add_norm_pow_inv {r : ℕ} (hr : Module.finrank ℤ L < r) :
     Summable fun ℓ : L ↦ ((1 + ‖(ℓ : E)‖) ^ r)⁻¹ :=
   (summable_one_add_norm_rpow L (-r) (neg_lt_neg (by exact_mod_cast hr))).congr fun ℓ ↦ by
     rw [Real.rpow_neg (by positivity), Real.rpow_natCast]
 
-/-- A function on `E` decaying faster than every power of `1 + ‖x‖` is summable along a discrete
-subgroup `L` against every power of `1 + ‖ℓ‖`. -/
+/-- A function on {lean}`E` decaying faster than every power of $`1 + \|x\|` is summable along a
+discrete subgroup {lean}`L` against every power of $`1 + \|\mathcal{l}\|`. -/
 theorem summable_one_add_norm_pow_mul_norm_of_decay {F : Type*} [SeminormedAddCommGroup F]
     {f : E → F} (hf : ∀ N : ℕ, ∃ C, ∀ x, (1 + ‖x‖) ^ N * ‖f x‖ ≤ C) (k : ℕ) :
     Summable fun ℓ : L ↦ (1 + ‖(ℓ : E)‖) ^ k * ‖f ℓ‖ := by
@@ -130,8 +141,8 @@ end ZLattice
 
 namespace TauCeti
 
-/-- The sup norms of the integer vectors `n : d → ℤ` satisfy `∑ n, ‖n‖ ^ r < ∞` when
-`r < -card d`. Here `‖0‖ ^ r = 0`. -/
+/-- The sup norms of the integer vectors $`n : d \to \mathbb{Z}` satisfy $`\sum_n \|n\|^r < \infty`
+when $`r < -\operatorname{card} d`. Here $`\|0\|^r = 0`. -/
 theorem summable_pi_int_norm_rpow {d : Type*} [Fintype d] (r : ℝ) (hr : r < -Fintype.card d) :
     Summable fun n : d → ℤ ↦ ‖n‖ ^ r := by
   have hL := ZLattice.summable_norm_rpow (Submodule.span ℤ (Set.range (Pi.basisFun ℝ d))) r
@@ -140,8 +151,8 @@ theorem summable_pi_int_norm_rpow {d : Type*} [Fintype d] (r : ℝ) (hr : r < -F
   simpa only [pi_norm_intCast] using
     (summable_pi_int_iff_summable_span (f := fun x ↦ ‖x‖ ^ r)).2 hL
 
-/-- The series `∑ n, (1 + ‖n‖) ^ r` over the integer vectors `n : d → ℤ`, with the sup norm,
-converges for every real `r < -card d`. -/
+/-- The series $`\sum_n (1 + \|n\|)^r` over the integer vectors $`n : d \to \mathbb{Z}`, with the
+sup norm, converges for every real $`r < -\operatorname{card} d`. -/
 theorem summable_pi_int_one_add_norm_rpow {d : Type*} [Fintype d] (r : ℝ)
     (hr : r < -Fintype.card d) : Summable fun n : d → ℤ ↦ (1 + ‖n‖) ^ r := by
   have hL := ZLattice.summable_one_add_norm_rpow
@@ -150,8 +161,8 @@ theorem summable_pi_int_one_add_norm_rpow {d : Type*} [Fintype d] (r : ℝ)
   simpa only [pi_norm_intCast] using
     (summable_pi_int_iff_summable_span (f := fun x ↦ (1 + ‖x‖) ^ r)).2 hL
 
-/-- The series `∑ n, ((1 + ‖n‖) ^ r)⁻¹` over the integer vectors `n : d → ℤ`, with the sup norm,
-converges once the natural number `r` exceeds `card d`. -/
+/-- The series $`\sum_n ((1 + \|n\|)^r)^{-1}` over the integer vectors $`n : d \to \mathbb{Z}`, with
+the sup norm, converges once the natural number {lean}`r` exceeds $`\operatorname{card} d`. -/
 theorem summable_pi_int_one_add_norm_pow_inv {d : Type*} [Fintype d] {r : ℕ}
     (hr : Fintype.card d < r) : Summable fun n : d → ℤ ↦ ((1 + ‖n‖) ^ r)⁻¹ := by
   have hL := ZLattice.summable_one_add_norm_pow_inv

@@ -7,40 +7,45 @@ module
 
 public import TauCeti.Algebra.Module.GradedModule.Torsion
 public import TauCeti.LinearAlgebra.LinearIndependent.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Homogeneous bases of the free part of a graded `k[X]`-module
+# Homogeneous bases of the free part of a graded $`k[X]`-module
 
-Let `k` be a field and `M` a finitely generated `k[X]`-module with an internal `ℤ`-grading on
-which `X` lowers degree by a fixed nonzero `d`. This file shows that the free part of `M` is
-graded free: every homogeneous `k[X]`-submodule meeting the torsion submodule trivially has a
-`k[X]`-basis of homogeneous elements. Together with the homogeneous complement to torsion of
-`TauCeti.Algebra.Module.GradedModule.Torsion`, this gives the "tower" half of the structure theorem
-for finitely generated graded `k[X]`-modules: `M` is the direct sum of its torsion submodule and a
-free module on homogeneous generators, one `X`-tower per generator. The decomposition of the
-torsion submodule into homogeneous cyclic summands, which completes the structure theorem, is in
-`TauCeti.Algebra.Module.GradedModule.CyclicDecomposition.Basic`.
+Let $`k` be a field and $`M` a finitely generated $`k[X]`-module with an internal
+$`\mathbb{Z}`-grading on which $`X` lowers degree by a fixed nonzero $`d`. This file shows that the
+free part of $`M` is graded free: every homogeneous $`k[X]`-submodule meeting the torsion submodule
+trivially has a $`k[X]`-basis of homogeneous elements. Together with the homogeneous complement to
+torsion of {module}`TauCeti.Algebra.Module.GradedModule.Torsion`, this gives the "tower" half of the
+structure theorem for finitely generated graded $`k[X]`-modules: $`M` is the direct sum of its
+torsion submodule and a free module on homogeneous generators, one $`X`-tower per generator. The
+decomposition of the torsion submodule into homogeneous cyclic summands, which completes the
+structure theorem, is in
+{module -checked}`TauCeti.Algebra.Module.GradedModule.CyclicDecomposition.Basic`.
 
-The basis is assembled degree by degree. In degree `p`, the degree-`p` part of the submodule
-contains `X` times its degree-`(p + d)` part, and a `k`-basis of a complement is chosen. Since
-degrees are bounded above, a form of graded Nakayama shows that these elements span. Since `X` is a
-nonzerodivisor on the submodule, a relation among them could be divided by `X` indefinitely, so
+The basis is assembled degree by degree. In degree $`p`, the degree-$`p` part of the submodule
+contains $`X` times its degree-$`(p + d)` part, and a $`k`-basis of a complement is chosen. Since
+degrees are bounded above, a form of graded Nakayama shows that these elements span. Since $`X` is a
+nonzerodivisor on the submodule, a relation among them could be divided by $`X` indefinitely, so
 they are linearly independent.
 
 ## Main results
 
-* `TauCeti.InternalGrading.exists_linearIndependent_span_eq_of_disjoint_torsion`: a homogeneous
-  submodule meeting torsion trivially is spanned by a linearly independent homogeneous family.
-* `TauCeti.InternalGrading.exists_homogeneous_basis`: a torsion-free module has a homogeneous
-  basis.
-* `TauCeti.InternalGrading.exists_linearIndependent_isCompl_torsion`: the torsion submodule has a
-  complement with a homogeneous basis.
+* {forward}`TauCeti.InternalGrading.exists_linearIndependent_span_eq_of_disjoint_torsion`: a
+  homogeneous submodule meeting torsion trivially is spanned by a linearly independent homogeneous
+  family.
+* {forward}`TauCeti.InternalGrading.exists_homogeneous_basis`: a torsion-free module has a
+  homogeneous basis.
+* {forward}`TauCeti.InternalGrading.exists_linearIndependent_isCompl_torsion`: the torsion submodule
+  has a complement with a homogeneous basis.
 
 ## References
 
-* P. Ozsváth, A. Stipsicz, Z. Szabó, *Grid Homology for Knots and Links*, AMS Mathematical Surveys
+* P. Ozsváth, A. Stipsicz, Z. Szabó, _Grid Homology for Knots and Links_, AMS Mathematical Surveys
   and Monographs 208, 2015, Appendix A: the structure of finitely generated graded modules over
-  `𝔽[U]`.
+  $`\mathbb{F}[U]`.
 -/
 
 public section
@@ -55,10 +60,10 @@ variable {k : Type*} {M : Type u} [Field k] [AddCommGroup M] [Module k M] [Modul
   [IsScalarTower k k[X] M] [Module.Finite k[X] M] {G : InternalGrading k M ℤ} {d : ℕ}
 
 omit [Module.Finite k[X] M] in
-/-- The union over all degrees `p` of `k`-bases `s p` of complements `C p` to `X` times the
-degree-`(p + d)` part of a homogeneous submodule `L` is `k[X]`-linearly independent: the `C p` are
-`k`-independent as they lie in distinct pieces, and a relation among them could be divided by `X`
-indefinitely. -/
+/-- The union over all degrees $`p` of {lean}`k`-bases $`s(p)` of complements $`C(p)` to {name}`X`
+times the degree-$`(p + d)` part of a homogeneous submodule {lean}`L` is $`k[X]`-linearly
+independent: the $`C(p)` are {lean}`k`-independent as they lie in distinct pieces, and a relation
+among them could be divided by {name}`X` indefinitely. -/
 private theorem linearIndependent_sigma_of_disjoint_torsion
     (hX : ∀ ⦃p : ℤ⦄ ⦃x : M⦄, x ∈ G.piece p → (X : k[X]) • x ∈ G.piece (p - d))
     (L : Submodule k[X] M) (hL : DirectSum.SetLike.IsHomogeneous G.piece L)
@@ -93,10 +98,10 @@ private theorem linearIndependent_sigma_of_disjoint_torsion
     rw [← DirectSum.sum_support_decompose G.piece z]
     exact Finset.sum_eq_zero fun p _ ↦ hzero p
 
-/-- **Homogeneous bases of the free part.** Let `X` lower degree by `d ≠ 0` in a finitely
-generated graded `k[X]`-module over a field. Then a homogeneous `k[X]`-submodule `L` meeting the
-torsion submodule trivially is the span of a `k[X]`-linearly independent family of homogeneous
-elements. That is, `L` is graded free. -/
+/-- *Homogeneous bases of the free part.* Let {name}`X` lower degree by $`d \ne 0` in a finitely
+generated graded $`k[X]`-module over a field. Then a homogeneous $`k[X]`-submodule {lean}`L` meeting
+the torsion submodule trivially is the span of a $`k[X]`-linearly independent family of homogeneous
+elements. That is, {lean}`L` is graded free. -/
 theorem exists_linearIndependent_span_eq_of_disjoint_torsion (hd : d ≠ 0)
     (hX : ∀ ⦃p : ℤ⦄ ⦃x : M⦄, x ∈ G.piece p → (X : k[X]) • x ∈ G.piece (p - d))
     (L : Submodule k[X] M) (hL : DirectSum.SetLike.IsHomogeneous G.piece L)
@@ -145,8 +150,8 @@ theorem exists_linearIndependent_span_eq_of_disjoint_torsion (hd : d ≠ 0)
         (Submodule.span_mono (fun x hx ↦ (⟨⟨p, ⟨x, hx⟩⟩, rfl⟩ : x ∈ Set.range b)) hc)
     simpa using hcN
 
-/-- **Graded freeness.** A finitely generated graded `k[X]`-module over a field that is torsion-free
-over `k[X]`, and on which `X` lowers degree by `d ≠ 0`, has a `k[X]`-basis of homogeneous
+/-- *Graded freeness.* A finitely generated graded $`k[X]`-module over a field that is torsion-free
+over $`k[X]`, and on which {name}`X` lowers degree by $`d \ne 0`, has a $`k[X]`-basis of homogeneous
 elements. -/
 theorem exists_homogeneous_basis [Module.IsTorsionFree k[X] M] (hd : d ≠ 0)
     (hX : ∀ ⦃p : ℤ⦄ ⦃x : M⦄, x ∈ G.piece p → (X : k[X]) • x ∈ G.piece (p - d)) :
@@ -156,10 +161,10 @@ theorem exists_homogeneous_basis [Module.IsTorsionFree k[X] M] (hd : d ≠ 0)
       (by simp [Submodule.isTorsionFree_iff_torsion_eq_bot.mp inferInstance])
   exact ⟨ι, Module.Basis.mk hli hspan.ge, deg, fun i ↦ by simpa using hb i⟩
 
-/-- **The free part of the structure theorem.** In a finitely generated graded `k[X]`-module over
-a field on which `X` lowers degree by `d ≠ 0`, the torsion submodule has a complement spanned by a
-`k[X]`-linearly independent family of homogeneous elements: `M` is its torsion submodule plus a
-graded free module, one `X`-tower for each element of the family. -/
+/-- *The free part of the structure theorem.* In a finitely generated graded $`k[X]`-module over a
+field on which {name}`X` lowers degree by $`d \ne 0`, the torsion submodule has a complement spanned
+by a $`k[X]`-linearly independent family of homogeneous elements: {lean}`M` is its torsion submodule
+plus a graded free module, one {name}`X`-tower for each element of the family. -/
 theorem exists_linearIndependent_isCompl_torsion (hd : d ≠ 0)
     (hX : ∀ ⦃p : ℤ⦄ ⦃x : M⦄, x ∈ G.piece p → (X : k[X]) • x ∈ G.piece (p - d)) :
     ∃ (ι : Type u) (b : ι → M) (deg : ι → ℤ), (∀ i, b i ∈ G.piece (deg i)) ∧

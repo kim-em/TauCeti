@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Algebra.Basic
 public import Mathlib.Algebra.Module.Submodule.Range
 
+set_option doc.verso true
+
 /-!
 # Vectors with coordinates in the image of the scalar semiring
 
@@ -17,11 +19,15 @@ all coordinates of several maps at once.
 
 ## References
 
-The intersection-of-pullbacks construction is adapted from `New.TwistedLattice.integralVectors`
-in `grh/src/New/Reduction/Lattices/TwistedLattice.lean` of lsernau/grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, commit `72fead102f663d5c7a407964a13dc0cf9d977207`).
-Here each test takes values in an algebra, with the image of the scalar semiring as the integrality
-condition.
+The intersection-of-pullbacks construction is adapted from the source's definition
+New.TwistedLattice.integralVectors in
+[grh/src/New/Reduction/Lattices/TwistedLattice.lean][TwistedLattice] of lsernau/grh-lean
+(https://github.com/lsernau/grh-lean, Apache 2.0, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1]). Here each test takes values in an
+algebra, with the image of the scalar semiring as the integrality condition.
+
+[TwistedLattice]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -31,7 +37,8 @@ namespace Submodule
 variable (A : Type*) {K V : Type*} [CommSemiring A] [Semiring K] [Algebra A K]
   [AddCommMonoid V] [Module A V] {I : Sort*}
 
-/-- The submodule of vectors whose coordinates in the family `a` lie in the image of `A`. -/
+/-- The submodule of vectors whose coordinates in the family {lean}`a` lie in the image of
+{lean}`A`. -/
 def integralVectors (a : I → V →ₗ[A] K) : Submodule A V :=
   ⨅ i, (LinearMap.range (Algebra.linearMap A K)).comap (a i)
 
@@ -46,7 +53,7 @@ scalar image. -/
     S ≤ integralVectors A a ↔ ∀ i, S ≤ (LinearMap.range (Algebra.linearMap A K)).comap (a i) := by
   rw [integralVectors_def, le_iInf_iff]
 
-/-- A vector belongs to `integralVectors A a` exactly when each test value lies in the image
+/-- A vector belongs to {lean}`integralVectors A a` exactly when each test value lies in the image
 of the algebra map. -/
 @[simp] theorem mem_integralVectors_iff (a : I → V →ₗ[A] K) {v : V} :
     v ∈ integralVectors A a ↔ ∀ i, a i v ∈ Set.range (algebraMap A K) := by

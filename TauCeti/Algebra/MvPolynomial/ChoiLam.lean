@@ -16,61 +16,69 @@ import TauCeti.Algebra.MvPolynomial.NewtonPolytope
 import TauCeti.Algebra.MvPolynomial.Support
 import TauCeti.Algebra.Ring.IsFormallyReal
 import TauCeti.Algebra.Ring.SumsOfSquares
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Choi–Lam forms `S` and `Q` are not sums of squares
+# The Choi–Lam forms $`S` and $`Q` are not sums of squares
 
-The Choi–Lam form `S(x, y, z) = x⁴y² + y⁴z² + z⁴x² − 3x²y²z²` (`TauCeti.choiLamS`) is a form of
-degree `6` in three variables, and the Choi–Lam quartic
-`Q(x, y, z, w) = x²y² + x²z² + y²z² + w⁴ − 4xyzw` (`TauCeti.choiLamQ`) is a form of degree `4` in
-four variables. Over every commutative ring with a compatible linear order, such as `ℝ`, both are
-nonnegative (`TauCeti.eval_choiLamS_nonneg`, `TauCeti.eval_choiLamQ_nonneg`), by the inequality of
-the arithmetic and geometric means: for `x⁴y²`, `y⁴z²` and `z⁴x²`, whose product is `(x²y²z²)³`,
-and for the four nonnegative terms of `Q`, whose product is `(xyzw)⁴`. Over every nontrivial
-formally real commutative ring, such as `ℚ` or `ℝ`, neither is a sum of squares of polynomials
-(`TauCeti.not_isSumSq_choiLamS`, `TauCeti.not_isSumSq_choiLamQ`). With the Motzkin polynomial and
-Robinson's form, `S` is one of the classical explicit nonnegative polynomials that are not sums of
-squares; `Q` is the base case in degree `4` of the negative half of Hilbert's 1888 theorem.
+The Choi–Lam form $`S(x, y, z) = x^4y^2 + y^4z^2 + z^4x^2 - 3x^2y^2z^2`
+({forward}`TauCeti.choiLamS`) is a form of degree $`6` in three variables, and the Choi–Lam quartic
+$`Q(x, y, z, w) = x^2y^2 + x^2z^2 + y^2z^2 + w^4 - 4xyzw` ({forward}`TauCeti.choiLamQ`) is a form of
+degree $`4` in four variables. Over every commutative ring with a compatible linear order, such as
+$`\mathbb{R}`, both are nonnegative ({forward}`TauCeti.eval_choiLamS_nonneg`,
+{forward}`TauCeti.eval_choiLamQ_nonneg`), by the inequality of the arithmetic and geometric means:
+for $`x^4y^2`, $`y^4z^2` and $`z^4x^2`, whose product is $`(x^2y^2z^2)^3`, and for the four
+nonnegative terms of $`Q`, whose product is $`(xyzw)^4`. Over every nontrivial formally real
+commutative ring, such as $`\mathbb{Q}` or $`\mathbb{R}`, neither is a sum of squares of polynomials
+({forward}`TauCeti.not_isSumSq_choiLamS`, {forward}`TauCeti.not_isSumSq_choiLamQ`). With the Motzkin
+polynomial and Robinson's form, $`S` is one of the classical explicit nonnegative polynomials that
+are not sums of squares; $`Q` is the base case in degree $`4` of the negative half of Hilbert's 1888
+theorem.
 
-Nonnegativity of `S` needs no cube roots: with `a = x²`, `b = y²`, `c = z²`,
-`S = c (a − b)² + a (a − c)(b − c)`, and the cyclic rotations of this identity, so `S ≥ 0` as soon
-as one of `a`, `b`, `c` is the smallest.
+Nonnegativity of $`S` needs no cube roots: with $`a = x^2`, $`b = y^2`, $`c = z^2`,
+$`S = c (a - b)^2 + a (a - c)(b - c)`, and the cyclic rotations of this identity, so $`S \ge 0` as
+soon as one of $`a`, $`b`, $`c` is the smallest.
 
-The other halves are proved by term inspection. The exponents of `S` span the triangle with
-vertices `(4, 2, 0)`, `(0, 4, 2)` and `(2, 0, 4)`, cut out in the plane of degree `6` by
-`4v₀ + v₁ − 2v₂ ≥ 0`, `4v₁ + v₂ − 2v₀ ≥ 0` and `4v₂ + v₀ − 2v₁ ≥ 0`. If `S = ∑ₖ qₖ²`, Reznick's
-theorem on Newton polytopes (`MvPolynomial.two_smul_exponentVector_mem_newtonPolytope`) puts twice
-every exponent of every `qₖ` in this triangle, so the exponents of the `qₖ` are among `(2, 1, 0)`,
-`(0, 2, 1)`, `(1, 0, 2)` and `(1, 1, 1)`. Among them only `(1, 1, 1) + (1, 1, 1)` adds up to
-`(2, 2, 2)`, so the coefficient of `x²y²z²` in `∑ₖ qₖ²` is the sum of the squares of the
-coefficients of `xyz` in the `qₖ`, while in `S` it is `−3`.
+The other halves are proved by term inspection. The exponents of $`S` span the triangle with
+vertices $`(4, 2, 0)`, $`(0, 4, 2)` and $`(2, 0, 4)`, cut out in the plane of degree $`6` by
+$`4v_0 + v_1 - 2v_2 \ge 0`, $`4v_1 + v_2 - 2v_0 \ge 0` and $`4v_2 + v_0 - 2v_1 \ge 0`. If
+$`S = \sum_k q_k^2`, Reznick's theorem on Newton polytopes
+({name}`MvPolynomial.two_smul_exponentVector_mem_newtonPolytope`) puts twice every exponent of every
+$`q_k` in this triangle, so the exponents of the $`q_k` are among $`(2, 1, 0)`, $`(0, 2, 1)`,
+$`(1, 0, 2)` and $`(1, 1, 1)`. Among them only $`(1, 1, 1) + (1, 1, 1)` adds up to $`(2, 2, 2)`, so
+the coefficient of $`x^2y^2z^2` in $`\sum_k q_k^2` is the sum of the squares of the coefficients of
+$`xyz` in the $`q_k`, while in $`S` it is $`-3`.
 
-The exponents of `Q` span the simplex with vertices `(2, 2, 0, 0)`, `(2, 0, 2, 0)`, `(0, 2, 2, 0)`
-and `(0, 0, 0, 4)`, cut out in the hyperplane of degree `4` by `v₃ ≥ 0` and the triangle
-inequalities `v₀ ≤ v₁ + v₂`, `v₁ ≤ v₀ + v₂` and `v₂ ≤ v₀ + v₁`. If `Q = ∑ₖ qₖ²`, Reznick's theorem
-puts twice every exponent of every `qₖ` in this simplex, so in particular in the region cut out by
-the triangle inequalities and the degree alone; hence the `qₖ` are combinations of `xy`, `xz`,
-`yz` and `w²`. No two of these multiply to `xyzw`, so `xyzw` has coefficient `0` in `∑ₖ qₖ²`,
-while in `Q` it is `−4`.
+The exponents of $`Q` span the simplex with vertices $`(2, 2, 0, 0)`, $`(2, 0, 2, 0)`,
+$`(0, 2, 2, 0)` and $`(0, 0, 0, 4)`, cut out in the hyperplane of degree $`4` by $`v_3 \ge 0` and
+the triangle inequalities $`v_0 \le v_1 + v_2`, $`v_1 \le v_0 + v_2` and $`v_2 \le v_0 + v_1`. If
+$`Q = \sum_k q_k^2`, Reznick's theorem puts twice every exponent of every $`q_k` in this simplex, so
+in particular in the region cut out by the triangle inequalities and the degree alone; hence the
+$`q_k` are combinations of $`xy`, $`xz`, $`yz` and $`w^2`. No two of these multiply to $`xyzw`, so
+$`xyzw` has coefficient $`0` in $`\sum_k q_k^2`, while in $`Q` it is $`-4`.
 
 ## Main definitions
 
-* `TauCeti.choiLamS R`: the Choi–Lam form `S` in `MvPolynomial (Fin 3) R`.
-* `TauCeti.choiLamQ R`: the Choi–Lam quartic in `MvPolynomial (Fin 4) R`.
+* {forward}`TauCeti.choiLamS` applied to $`R`: the Choi–Lam form $`S` in {name}`MvPolynomial`
+  indexed by {name}`Fin` $`3` over $`R`.
+* {forward}`TauCeti.choiLamQ` applied to $`R`: the Choi–Lam quartic in {name}`MvPolynomial` indexed
+  by {name}`Fin` $`4` over $`R`.
 
 ## Main results
 
-* `TauCeti.isHomogeneous_choiLamS`: `S` is a form of degree `6`.
-* `TauCeti.eval_choiLamS_nonneg`: `S` is nonnegative.
-* `TauCeti.not_isSumSq_choiLamS`: `S` is not a sum of squares.
-* `TauCeti.isHomogeneous_choiLamQ`: the Choi–Lam quartic is a form of degree `4`.
-* `TauCeti.eval_choiLamQ_nonneg`: the Choi–Lam quartic is nonnegative.
-* `TauCeti.not_isSumSq_choiLamQ`: the Choi–Lam quartic is not a sum of squares.
+* {forward}`TauCeti.isHomogeneous_choiLamS`: $`S` is a form of degree $`6`.
+* {forward}`TauCeti.eval_choiLamS_nonneg`: $`S` is nonnegative.
+* {forward}`TauCeti.not_isSumSq_choiLamS`: $`S` is not a sum of squares.
+* {forward}`TauCeti.isHomogeneous_choiLamQ`: the Choi–Lam quartic is a form of degree $`4`.
+* {forward}`TauCeti.eval_choiLamQ_nonneg`: the Choi–Lam quartic is nonnegative.
+* {forward}`TauCeti.not_isSumSq_choiLamQ`: the Choi–Lam quartic is not a sum of squares.
 
 ## References
 
-* M. D. Choi and T. Y. Lam, *Extremal positive semidefinite forms*, Math. Ann. 231 (1977), 1–18.
-* B. Reznick, *Some concrete aspects of Hilbert's 17th problem*, in *Real algebraic geometry and
+* M. D. Choi and T. Y. Lam, _Extremal positive semidefinite forms_, Math. Ann. 231 (1977), 1–18.
+* B. Reznick, _Some concrete aspects of Hilbert's 17th problem_, in *Real algebraic geometry and
   ordered structures*, Contemp. Math. 253 (2000), 251–272, §4c.
 -/
 
@@ -80,31 +88,31 @@ open MvPolynomial Finsupp
 
 namespace TauCeti
 
-/-! ### The Choi–Lam form `S` -/
+/-! ### The Choi–Lam form $`S` -/
 
 section ChoiLamS
 
 variable (R : Type*) [CommRing R]
 
-/-- The Choi–Lam form `S = x⁴y² + y⁴z² + z⁴x² − 3x²y²z²`, in the variables `x = X 0`, `y = X 1` and
-`z = X 2`. -/
+/-- The Choi–Lam form $`S = x^4y^2 + y^4z^2 + z^4x^2 - 3x^2y^2z^2`, in the variables $`x = X(0)`,
+$`y = X(1)` and $`z = X(2)`. -/
 noncomputable def choiLamS : MvPolynomial (Fin 3) R :=
   X 0 ^ 4 * X 1 ^ 2 + X 1 ^ 4 * X 2 ^ 2 + X 2 ^ 4 * X 0 ^ 2 - 3 * X 0 ^ 2 * X 1 ^ 2 * X 2 ^ 2
 
-/-- The defining expression `x⁴y² + y⁴z² + z⁴x² − 3x²y²z²` of the Choi–Lam form `S`. -/
+/-- The defining expression $`x^4y^2 + y^4z^2 + z^4x^2 - 3x^2y^2z^2` of the Choi–Lam form $`S`. -/
 theorem choiLamS_def :
     choiLamS R =
       X 0 ^ 4 * X 1 ^ 2 + X 1 ^ 4 * X 2 ^ 2 + X 2 ^ 4 * X 0 ^ 2 - 3 * X 0 ^ 2 * X 1 ^ 2 * X 2 ^ 2 :=
   (rfl)
 
-/-- The value of the Choi–Lam form `S` at a point `x`. -/
+/-- The value of the Choi–Lam form $`S` at a point {lean}`x`. -/
 @[simp]
 theorem eval_choiLamS (x : Fin 3 → R) :
     eval x (choiLamS R) = x 0 ^ 4 * x 1 ^ 2 + x 1 ^ 4 * x 2 ^ 2 + x 2 ^ 4 * x 0 ^ 2 -
       3 * x 0 ^ 2 * x 1 ^ 2 * x 2 ^ 2 := by
   simp [choiLamS_def]
 
-/-- The Choi–Lam form `S` is a form of degree `6`. -/
+/-- The Choi–Lam form $`S` is a form of degree $`6`. -/
 theorem isHomogeneous_choiLamS : (choiLamS R).IsHomogeneous 6 := by
   have h (a b c : ℕ) : (X 0 ^ a * X 1 ^ b * X 2 ^ c : MvPolynomial (Fin 3) R)
       |>.IsHomogeneous (a + b + c) :=
@@ -113,7 +121,7 @@ theorem isHomogeneous_choiLamS : (choiLamS R).IsHomogeneous 6 := by
   simp only [choiLamS_def, pow_zero, mul_one, one_mul, map_ofNat]
   ring
 
-/-- The Choi–Lam form `S` as a sum of its four monomials. -/
+/-- The Choi–Lam form $`S` as a sum of its four monomials. -/
 theorem choiLamS_eq_monomial_add :
     choiLamS R = monomial (single 0 4 + single 1 2) 1 + monomial (single 1 4 + single 2 2) 1 +
       monomial (single 0 2 + single 2 4) 1 +
@@ -122,8 +130,8 @@ theorem choiLamS_eq_monomial_add :
     map_ofNat]
   ring
 
-/-- The exponents of the Choi–Lam form `S` are among `(4, 2, 0)`, `(0, 4, 2)`, `(2, 0, 4)` and
-`(2, 2, 2)`. -/
+/-- The exponents of the Choi–Lam form $`S` are among $`(4, 2, 0)`, $`(0, 4, 2)`, $`(2, 0, 4)` and
+$`(2, 2, 2)`. -/
 theorem support_choiLamS_subset :
     (choiLamS R).support ⊆
       {single 0 4 + single 1 2, single 1 4 + single 2 2, single 0 2 + single 2 4,
@@ -135,7 +143,7 @@ theorem support_choiLamS_subset :
   by_contra! h
   simp [coeff_monomial, h.1, h.2.1, h.2.2.1, h.2.2.2] at hα
 
-/-- The coefficient of `x²y²z²` in the Choi–Lam form `S` is `−3`. -/
+/-- The coefficient of $`x^2y^2z^2` in the Choi–Lam form $`S` is $`-3`. -/
 theorem coeff_choiLamS_two_two_two :
     (choiLamS R).coeff (single 0 2 + single 1 2 + single 2 2) = -3 := by
   classical
@@ -144,8 +152,8 @@ theorem coeff_choiLamS_two_two_two :
 
 variable {R}
 
-/-- **The Choi–Lam form `S` is nonnegative** (Choi and Lam 1977), over any commutative ring with a
-compatible linear order, such as `ℝ`. -/
+/-- *The Choi–Lam form $`S` is nonnegative* (Choi and Lam 1977), over any commutative ring with a
+compatible linear order, such as $`\mathbb{R}`. -/
 theorem eval_choiLamS_nonneg [LinearOrder R] [IsOrderedRing R] (x : Fin 3 → R) :
     0 ≤ eval x (choiLamS R) := by
   -- With `a = x²`, `b = y²` and `c = z²`, `S = a²b + b²c + c²a − 3abc`. When `c` is the smallest
@@ -167,9 +175,10 @@ theorem eval_choiLamS_nonneg [LinearOrder R] [IsOrderedRing R] (x : Fin 3 → R)
     · linear_combination key (x 0 ^ 2) (x 1 ^ 2) (x 2 ^ 2) ha hc (hcb.trans hab) hcb
     · linear_combination key (x 2 ^ 2) (x 0 ^ 2) (x 1 ^ 2) hc hb hbc hab
 
-/-- If the Choi–Lam form `S` is `∑ i ∈ s, q i ^ 2`, every exponent `α` of every `q k` has degree
-`3` and satisfies `2α₂ ≤ 4α₀ + α₁`, `2α₀ ≤ 4α₁ + α₂` and `2α₁ ≤ 4α₂ + α₀`: twice these
-inequalities cut out a triangle containing the Newton polytope of `S`. -/
+/-- If the Choi–Lam form $`S` is {lean}`∑ i ∈ s, q i ^ 2`, every exponent {lean}`α` of every
+{lean}`q k` has degree $`3` and satisfies $`2\alpha_2 \le 4\alpha_0 + \alpha_1`,
+$`2\alpha_0 \le 4\alpha_1 + \alpha_2` and $`2\alpha_1 \le 4\alpha_2 + \alpha_0`: twice these
+inequalities cut out a triangle containing the Newton polytope of $`S`. -/
 private theorem mem_triangle_of_choiLamS_eq [IsFormallyReal R] {ι : Type*} {s : Finset ι}
     {q : ι → MvPolynomial (Fin 3) R} (h : choiLamS R = ∑ i ∈ s, q i ^ 2) {k : ι} (hk : k ∈ s)
     {α : Fin 3 →₀ ℕ} (hα : α ∈ (q k).support) :
@@ -199,8 +208,8 @@ private theorem mem_triangle_of_choiLamS_eq [IsFormallyReal R] {ι : Type*} {s :
   · exact_mod_cast (by linarith : 2 * (α 1 : ℝ) ≤ 4 * α 2 + α 0)
   · exact_mod_cast (by linarith : (α 0 : ℝ) + α 1 + α 2 = 3)
 
-/-- **The Choi–Lam form `S` is not a sum of squares** (Choi and Lam 1977; Reznick 2000, §4c), over
-any nontrivial formally real coefficient ring, such as `ℝ`. -/
+/-- *The Choi–Lam form $`S` is not a sum of squares* (Choi and Lam 1977; Reznick 2000, §4c), over
+any nontrivial formally real coefficient ring, such as $`\mathbb{R}`. -/
 theorem not_isSumSq_choiLamS [IsFormallyReal R] [Nontrivial R] : ¬ IsSumSq (choiLamS R) := by
   intro h
   obtain ⟨m, q, hq⟩ := isSumSq_iff_exists_eq_sum_sq.1 h
@@ -227,18 +236,18 @@ theorem not_isSumSq_choiLamS [IsFormallyReal R] [Nontrivial R] : ¬ IsSumSq (cho
 
 end ChoiLamS
 
-/-! ### The Choi–Lam quartic `Q` -/
+/-! ### The Choi–Lam quartic $`Q` -/
 
 section ChoiLamQ
 
 variable (R : Type*) [CommRing R]
 
-/-- The Choi–Lam quartic `x²y² + x²z² + y²z² + w⁴ − 4xyzw`, in the variables `x = X 0`, `y = X 1`,
-`z = X 2` and `w = X 3`. -/
+/-- The Choi–Lam quartic $`x^2y^2 + x^2z^2 + y^2z^2 + w^4 - 4xyzw`, in the variables $`x = X(0)`,
+$`y = X(1)`, $`z = X(2)` and $`w = X(3)`. -/
 noncomputable def choiLamQ : MvPolynomial (Fin 4) R :=
   X 0 ^ 2 * X 1 ^ 2 + X 0 ^ 2 * X 2 ^ 2 + X 1 ^ 2 * X 2 ^ 2 + X 3 ^ 4 - 4 * X 0 * X 1 * X 2 * X 3
 
-/-- The defining expression `x²y² + x²z² + y²z² + w⁴ − 4xyzw` of the Choi–Lam quartic. -/
+/-- The defining expression $`x^2y^2 + x^2z^2 + y^2z^2 + w^4 - 4xyzw` of the Choi–Lam quartic. -/
 theorem choiLamQ_def :
     choiLamQ R = X 0 ^ 2 * X 1 ^ 2 + X 0 ^ 2 * X 2 ^ 2 + X 1 ^ 2 * X 2 ^ 2 + X 3 ^ 4 -
       4 * X 0 * X 1 * X 2 * X 3 := by
@@ -250,7 +259,7 @@ theorem eval_choiLamQ (x : Fin 4 → R) :
       4 * x 0 * x 1 * x 2 * x 3 := by
   simp [choiLamQ_def]
 
-/-- The Choi–Lam quartic is a form of degree `4`. -/
+/-- The Choi–Lam quartic is a form of degree $`4`. -/
 theorem isHomogeneous_choiLamQ : (choiLamQ R).IsHomogeneous 4 := by
   have h (a b c d : ℕ) : (X 0 ^ a * X 1 ^ b * X 2 ^ c * X 3 ^ d : MvPolynomial (Fin 4) R)
       |>.IsHomogeneous (a + b + c + d) :=
@@ -270,8 +279,8 @@ theorem choiLamQ_eq_monomial_add :
     map_ofNat, pow_one]
   ring
 
-/-- The exponents of the Choi–Lam quartic are among `(2, 2, 0, 0)`, `(2, 0, 2, 0)`, `(0, 2, 2, 0)`,
-`(0, 0, 0, 4)` and `(1, 1, 1, 1)`. -/
+/-- The exponents of the Choi–Lam quartic are among $`(2, 2, 0, 0)`, $`(2, 0, 2, 0)`,
+$`(0, 2, 2, 0)`, $`(0, 0, 0, 4)` and $`(1, 1, 1, 1)`. -/
 theorem support_choiLamQ_subset :
     (choiLamQ R).support ⊆
       {single 0 2 + single 1 2, single 0 2 + single 2 2, single 1 2 + single 2 2, single 3 4,
@@ -285,7 +294,7 @@ theorem support_choiLamQ_subset :
   · simp [Fin.sum_univ_five]
   · simp [Fin.univ_succ]
 
-/-- The coefficient of `xyzw` in the Choi–Lam quartic is `−4`. -/
+/-- The coefficient of $`xyzw` in the Choi–Lam quartic is $`-4`. -/
 theorem coeff_choiLamQ_one_one_one_one :
     (choiLamQ R).coeff (single 0 1 + single 1 1 + single 2 1 + single 3 1) = -4 := by
   classical
@@ -294,8 +303,8 @@ theorem coeff_choiLamQ_one_one_one_one :
 
 variable {R}
 
-/-- **The Choi–Lam quartic is nonnegative**, over any commutative ring with a compatible linear
-order, such as `ℝ`. -/
+/-- *The Choi–Lam quartic is nonnegative*, over any commutative ring with a compatible linear
+order, such as $`\mathbb{R}`. -/
 theorem eval_choiLamQ_nonneg [LinearOrder R] [IsOrderedRing R] (x : Fin 4 → R) :
     0 ≤ eval x (choiLamQ R) := by
   -- By the inequality of the arithmetic and geometric means for `x²y²`, `x²z²`, `y²z²` and `w⁴`:
@@ -317,8 +326,8 @@ theorem eval_choiLamQ_nonneg [LinearOrder R] [IsOrderedRing R] (x : Fin 4 → R)
 
 variable [IsFormallyReal R]
 
-/-- If the Choi–Lam quartic is `∑ i ∈ s, q i ^ 2`, no two exponents of the same `q k` add up to
-the exponent of `xyzw`. -/
+/-- If the Choi–Lam quartic is {lean}`∑ i ∈ s, q i ^ 2`, no two exponents of the same {lean}`q k`
+add up to the exponent of $`xyzw`. -/
 private theorem add_ne_of_choiLamQ_eq_sum_sq {ι : Type*} {s : Finset ι}
     {q : ι → MvPolynomial (Fin 4) R} (h : choiLamQ R = ∑ i ∈ s, q i ^ 2) {k : ι} (hk : k ∈ s)
     {a b : Fin 4 →₀ ℕ} (ha : a ∈ (q k).support) (hb : b ∈ (q k).support) :
@@ -364,8 +373,8 @@ private theorem add_ne_of_choiLamQ_eq_sum_sq {ι : Type*} {s : Finset ι}
   norm_num at h₀ h₁ h₂ h₃
   omega
 
-/-- **The Choi–Lam quartic is not a sum of squares** (Choi and Lam 1977; Reznick 2000, §4c), over
-any nontrivial formally real coefficient ring, such as `ℝ`. -/
+/-- *The Choi–Lam quartic is not a sum of squares* (Choi and Lam 1977; Reznick 2000, §4c), over
+any nontrivial formally real coefficient ring, such as $`\mathbb{R}`. -/
 theorem not_isSumSq_choiLamQ [Nontrivial R] : ¬ IsSumSq (choiLamQ R) := by
   intro h
   obtain ⟨m, q, hq⟩ := isSumSq_iff_exists_eq_sum_sq.1 h

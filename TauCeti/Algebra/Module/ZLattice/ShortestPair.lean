@@ -11,61 +11,67 @@ public import TauCeti.Algebra.Module.ZLattice.SuccessiveMinima
 import Mathlib.Algebra.Order.Round
 import Mathlib.Analysis.Convex.Gauge
 import TauCeti.Topology.MetricSpace.DiscreteAddSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shortest pairs of a lattice
 
-Let `L` be a discrete `ℤ`-submodule of a real normed space `E`. A *shortest pair* of `L`
-(`ZLattice.IsShortestPair L v w`) is a shortest nonzero vector `v` of `L` together with a shortest
-vector `w` of `L` off the line `ℝ ∙ v`. Shortest pairs are not unique: the sign of either vector
-can be changed, and several vectors can tie for either minimum. The ties are all kept, as the set
-`{p | IsShortestPair L p.1 p.2}`. When `E` is finite-dimensional this set is finite
-(`ZLattice.finite_setOf_isShortestPair`) and, for a spanning lattice in dimension at least two,
-nonempty (`ZLattice.exists_isShortestPair`).
+Let $`L` be a discrete $`\mathbb{Z}`-submodule of a real normed space $`E`. A _shortest pair_ of
+$`L` ({forward}`ZLattice.IsShortestPair` applied to $`L`, $`v` and $`w`) is a shortest nonzero
+vector $`v` of $`L` together with a shortest vector $`w` of $`L` off the line $`\mathbb{R} \cdot v`.
+Shortest pairs are not unique: the sign of either vector can be changed, and several vectors can tie
+for either minimum. The ties are all kept, as the set
+$`\{p \mid \operatorname{IsShortestPair}(L, p_1, p_2)\}`. When $`E` is finite-dimensional this set
+is finite ({forward}`ZLattice.finite_setOf_isShortestPair`) and, for a spanning lattice in dimension
+at least two, nonempty ({forward}`ZLattice.exists_isShortestPair`).
 
-The lengths of a shortest pair are the first two successive minima of `L` for the closed unit
-ball, whichever of the tied pairs is chosen (`ZLattice.IsShortestPair.successiveMin_zero` and
-`ZLattice.IsShortestPair.successiveMin_one`). In a strictly convex space, such as a real inner
-product space, the two vectors of every shortest pair generate the lattice vectors of their plane
-(`ZLattice.IsShortestPair.mem_span_of_mem_span`). For a lattice in a plane, every shortest pair is
-therefore a `ℤ`-basis of the lattice (`ZLattice.IsShortestPair.span_eq`,
-`ZLattice.IsShortestPair.basis`). This is the classical fact behind Lagrange's and Gauss's
-reduction of binary quadratic forms: the lattice point `a • v + c • w` with `|a|, |c| ≤ 1 / 2`,
-not both zero, would be shorter than `v` or shorter than `w` and off the line `ℝ ∙ v`. Strict
-convexity is what makes the triangle inequality `‖a • v + c • w‖ ≤ |a| ‖v‖ + |c| ‖w‖` strict for
-independent `v`, `w`. Some lattice basis attaining the first two minima exists for every norm
-(`ZLattice.exists_basis_mem_smul_successiveMin`); the content here is that every shortest pair is
-such a basis.
+The lengths of a shortest pair are the first two successive minima of $`L` for the closed unit ball,
+whichever of the tied pairs is chosen ({forward}`ZLattice.IsShortestPair.successiveMin_zero` and
+{forward}`ZLattice.IsShortestPair.successiveMin_one`). In a strictly convex space, such as a real
+inner product space, the two vectors of every shortest pair generate the lattice vectors of their
+plane ({forward}`ZLattice.IsShortestPair.mem_span_of_mem_span`). For a lattice in a plane, every
+shortest pair is therefore a $`\mathbb{Z}`-basis of the lattice
+({forward}`ZLattice.IsShortestPair.span_eq`, {forward}`ZLattice.IsShortestPair.basis`). This is the
+classical fact behind Lagrange's and Gauss's reduction of binary quadratic forms: the lattice point
+$`a \cdot v + c \cdot w` with $`|a|, |c| \le 1 / 2`, not both zero, would be shorter than $`v` or
+shorter than $`w` and off the line $`\mathbb{R} \cdot v`. Strict convexity is what makes the
+triangle inequality $`\|a \cdot v + c \cdot w\| \le |a| \|v\| + |c| \|w\|` strict for independent
+$`v`, $`w`. Some lattice basis attaining the first two minima exists for every norm
+({name}`ZLattice.exists_basis_mem_smul_successiveMin`); the content here is that every shortest pair
+is such a basis.
 
-A linear map scaling all norms by the same factor `k > 0`, such as multiplication by a nonzero
-complex number on `ℂ`, carries the shortest pairs of `L` exactly onto those of the image lattice
-(`ZLattice.isShortestPair_map_iff`). For the lattice of parabolic translations of a cusp of a
-hyperbolic `3`-manifold, a shortest pair consists of a shortest translation and a shortest
-translation independent of it, and the pair does not depend on how the cusp is normalized.
+A linear map scaling all norms by the same factor $`k > 0`, such as multiplication by a nonzero
+complex number on $`\mathbb{C}`, carries the shortest pairs of $`L` exactly onto those of the image
+lattice ({forward}`ZLattice.isShortestPair_map_iff`). For the lattice of parabolic translations of a
+cusp of a hyperbolic $`3`-manifold, a shortest pair consists of a shortest translation and a
+shortest translation independent of it, and the pair does not depend on how the cusp is normalized.
 
 ## Main definitions
 
-* `ZLattice.IsShortestPair L v w`: `v` is a shortest nonzero vector of `L` and `w` a shortest
-  vector of `L` off the line `ℝ ∙ v`.
-* `ZLattice.IsShortestPair.basis`: in dimension two and a strictly convex space, the `ℤ`-basis
-  `v, w` of `L` given by a shortest pair.
+* {forward}`ZLattice.IsShortestPair` applied to $`L`, $`v` and $`w`: $`v` is a shortest nonzero
+  vector of $`L` and $`w` a shortest vector of $`L` off the line $`\mathbb{R} \cdot v`.
+* {forward}`ZLattice.IsShortestPair.basis`: in dimension two and a strictly convex space, the
+  $`\mathbb{Z}`-basis $`v, w` of $`L` given by a shortest pair.
 
 ## Main results
 
-* `ZLattice.exists_isShortestPair` and `ZLattice.finite_setOf_isShortestPair`: in a
-  finite-dimensional space, shortest pairs of a spanning lattice exist in dimension at least two,
+* {forward}`ZLattice.exists_isShortestPair` and {forward}`ZLattice.finite_setOf_isShortestPair`: in
+  a finite-dimensional space, shortest pairs of a spanning lattice exist in dimension at least two,
   and a discrete lattice has finitely many.
-* `ZLattice.IsShortestPair.successiveMin_zero`, `ZLattice.IsShortestPair.successiveMin_one`: the
-  lengths of every shortest pair are the first two successive minima for the closed unit ball.
-* `ZLattice.IsShortestPair.span_eq`: in a strictly convex plane, every shortest pair generates
-  the lattice.
-* `ZLattice.isShortestPair_map_iff`: shortest pairs are carried along similarities.
+* {forward}`ZLattice.IsShortestPair.successiveMin_zero`,
+  {forward}`ZLattice.IsShortestPair.successiveMin_one`: the lengths of every shortest pair are the
+  first two successive minima for the closed unit ball.
+* {forward}`ZLattice.IsShortestPair.span_eq`: in a strictly convex plane, every shortest pair
+  generates the lattice.
+* {forward}`ZLattice.isShortestPair_map_iff`: shortest pairs are carried along similarities.
 
 ## References
 
-* J. W. S. Cassels, *An Introduction to the Geometry of Numbers*, Springer, 1959, Chapter II,
+* J. W. S. Cassels, _An Introduction to the Geometry of Numbers_, Springer, 1959, Chapter II,
   §§1–2 (lattices in the plane, reduced bases and binary quadratic forms).
-* C. Adams, M. Hildebrand and J. Weeks, *Hyperbolic invariants of knots and links*, Trans. Amer.
+* C. Adams, M. Hildebrand and J. Weeks, _Hyperbolic invariants of knots and links_, Trans. Amer.
   Math. Soc. 326 (1991), §2 (shortest parabolic translations of a cusp).
 -/
 
@@ -78,8 +84,8 @@ namespace ZLattice
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- A **shortest pair** of `L`: `v` is a shortest nonzero vector of `L`, and `w` is a shortest
-vector of `L` among those off the line `ℝ ∙ v`. -/
+/-- A *shortest pair* of {lean}`L`: {lean}`v` is a shortest nonzero vector of {lean}`L`, and
+{lean}`w` is a shortest vector of {lean}`L` among those off the line $`\mathbb{R} \cdot v`. -/
 structure IsShortestPair (L : Submodule ℤ E) (v w : E) : Prop where
   left_mem : v ∈ L
   left_ne_zero : v ≠ 0
@@ -97,7 +103,7 @@ theorem right_ne_zero (h : IsShortestPair L v w) : w ≠ 0 := by
   rintro rfl
   exact h.right_notMem (zero_mem _)
 
-/-- The two vectors of a shortest pair are linearly independent over `ℝ`. -/
+/-- The two vectors of a shortest pair are linearly independent over $`\mathbb{R}`. -/
 theorem linearIndependent (h : IsShortestPair L v w) : LinearIndependent ℝ ![v, w] := by
   rw [LinearIndependent.pair_iff' h.left_ne_zero]
   exact fun a ha ↦ h.right_notMem (mem_span_singleton.2 ⟨a, ha⟩)
@@ -106,8 +112,8 @@ theorem linearIndependent (h : IsShortestPair L v w) : LinearIndependent ℝ ![v
 theorem norm_left_le_norm_right (h : IsShortestPair L v w) : ‖v‖ ≤ ‖w‖ :=
   h.norm_left_le w h.right_mem h.right_ne_zero
 
-/-- In a shortest pair, the second vector is no longer than any vector of `L` independent of the
-first one. -/
+/-- In a shortest pair, the second vector is no longer than any vector of {lean}`L` independent of
+the first one. -/
 theorem norm_right_le_of_linearIndependent (h : IsShortestPair L v w) {x : E} (hx : x ∈ L)
     (hvx : LinearIndependent ℝ ![v, x]) : ‖w‖ ≤ ‖x‖ :=
   h.norm_right_le x hx fun hxv ↦ by
@@ -174,7 +180,7 @@ theorem abs_real_inner_le_half_norm_left_sq {F : Type*} [NormedAddCommGroup F]
   exact abs_le.mpr ⟨by linarith, by linarith⟩
 
 /-- The component of the second vector perpendicular to the first in a shortest pair has
-length at least `√3 / 2` times the length of the second vector. -/
+length at least $`\sqrt{3} / 2` times the length of the second vector. -/
 theorem sqrt_three_mul_norm_right_le_two_mul_norm_orthogonal {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] {M : Submodule ℤ F} {x y : F} (h : IsShortestPair M x y) :
     √(3 : ℝ) * ‖y‖ ≤ 2 * ‖y - (⟪y, x⟫ / ‖x‖ ^ 2) • x‖ := by
@@ -203,8 +209,8 @@ section StrictConvex
 
 variable [StrictConvexSpace ℝ E]
 
-/-- In a strictly convex space, the only vector of `L` of the form `a • v + c • w` with
-`|a|, |c| ≤ 1 / 2`, for a shortest pair `v, w`, is zero. -/
+/-- In a strictly convex space, the only vector of {lean}`L` of the form $`a \cdot v + c \cdot w`
+with $`|a|, |c| \le 1 / 2`, for a shortest pair $`v, w`, is zero. -/
 theorem eq_zero_of_abs_le (h : IsShortestPair L v w) {a c : ℝ} (ha : |a| ≤ 1 / 2)
     (hc : |c| ≤ 1 / 2) (hy : a • v + c • w ∈ L) : a • v + c • w = 0 := by
   by_contra hy0
@@ -241,8 +247,8 @@ theorem eq_zero_of_abs_le (h : IsShortestPair L v w) {a c : ℝ} (ha : |a| ≤ 1
         nlinarith [abs_nonneg a, abs_nonneg c]
     exact hlt.not_ge hle
 
-/-- **The lattice vectors in the plane of a shortest pair are its integral combinations.** In a
-strictly convex space, a vector of `L` in the real span of a shortest pair `v, w` lies in its
+/-- *The lattice vectors in the plane of a shortest pair are its integral combinations.* In a
+strictly convex space, a vector of {lean}`L` in the real span of a shortest pair $`v, w` lies in its
 integral span. -/
 theorem mem_span_of_mem_span (h : IsShortestPair L v w) {x : E} (hx : x ∈ L)
     (hxvw : x ∈ span ℝ {v, w}) : x ∈ span ℤ {v, w} := by
@@ -259,9 +265,9 @@ theorem mem_span_of_mem_span (h : IsShortestPair L v w) {x : E} (hx : x ∈ L)
   rw [hrem, sub_eq_zero] at hzero
   exact mem_span_pair.2 ⟨round α, round β, hzero.symm⟩
 
-/-- **Every shortest pair of a lattice in a plane is a basis.** In a strictly convex
-two-dimensional real normed space, the two vectors of any shortest pair of `L` span `L` over
-`ℤ`. -/
+/-- *Every shortest pair of a lattice in a plane is a basis.* In a strictly convex two-dimensional
+real normed space, the two vectors of any shortest pair of {lean}`L` span {lean}`L` over
+$`\mathbb{Z}`. -/
 theorem span_eq (h : IsShortestPair L v w) (hE : finrank ℝ E = 2) : span ℤ {v, w} = L := by
   have : FiniteDimensional ℝ E := Module.finite_of_finrank_eq_succ hE
   have htop : span ℝ {v, w} = ⊤ := by
@@ -271,8 +277,8 @@ theorem span_eq (h : IsShortestPair L v w) (hE : finrank ℝ E = 2) : span ℤ {
   rintro x (rfl | rfl)
   exacts [h.left_mem, h.right_mem]
 
-/-- The `ℤ`-basis `v, w` of a lattice `L` in a strictly convex plane given by a shortest pair
-`v, w` of `L`. -/
+/-- The $`\mathbb{Z}`-basis $`v, w` of a lattice {lean}`L` in a strictly convex plane given by a
+shortest pair $`v, w` of {lean}`L`. -/
 noncomputable def basis (h : IsShortestPair L v w) (hE : finrank ℝ E = 2) : Basis (Fin 2) ℤ L :=
   (Basis.span (h.linearIndependent.restrict_scalars' ℤ)).map
     (LinearEquiv.ofEq _ _ (by rw [Matrix.range_cons_cons_empty, h.span_eq hE]))
@@ -292,7 +298,7 @@ section Minima
 
 variable {L : Submodule ℤ E} {K : ConvexBody E}
 
-/-- **Shortest pairs exist.** A discrete lattice spanning a real normed space of dimension at least
+/-- *Shortest pairs exist.* A discrete lattice spanning a real normed space of dimension at least
 two has a shortest pair. -/
 theorem exists_isShortestPair (L : Submodule ℤ E) [DiscreteTopology L] [IsZLattice ℝ L]
     (hE : 1 < finrank ℝ E) : ∃ v w, IsShortestPair L v w := by
@@ -316,7 +322,7 @@ theorem exists_isShortestPair (L : Submodule ℤ E) [DiscreteTopology L] [IsZLat
   simp only [hgauge, mem_bot] at hv hw
   exact ⟨v, w, ⟨hvL, hv0, hv, hwL, hwv, hw⟩⟩
 
-/-- **The ties are finite.** A discrete lattice in a finite-dimensional real normed space has
+/-- *The ties are finite.* A discrete lattice in a finite-dimensional real normed space has
 finitely many shortest pairs. -/
 theorem finite_setOf_isShortestPair [FiniteDimensional ℝ E] (L : Submodule ℤ E)
     [DiscreteTopology L] :
@@ -335,7 +341,7 @@ theorem finite_setOf_isShortestPair [FiniteDimensional ℝ E] (L : Submodule ℤ
 
 variable {v w : E}
 
-/-- **The first vector of a shortest pair has the length of the first successive minimum** for
+/-- *The first vector of a shortest pair has the length of the first successive minimum* for
 the closed unit ball. -/
 theorem IsShortestPair.successiveMin_zero [DiscreteTopology L] [IsZLattice ℝ L]
     (h : IsShortestPair L v w) (hK : (K : Set E) = closedBall 0 1) (hE : 0 < finrank ℝ E) :
@@ -352,7 +358,7 @@ theorem IsShortestPair.successiveMin_zero [DiscreteTopology L] [IsZLattice ℝ L
     exact (h.norm_left_le x hxL hx0).trans
       ((hball (successiveMin_nonneg L K _)).1 hx)
 
-/-- **The second vector of a shortest pair has the length of the second successive minimum** for
+/-- *The second vector of a shortest pair has the length of the second successive minimum* for
 the closed unit ball. This holds for every shortest pair, whichever of the tied shortest vectors
 is its first vector. -/
 theorem IsShortestPair.successiveMin_one [DiscreteTopology L] [IsZLattice ℝ L]
@@ -397,9 +403,9 @@ section Map
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **Shortest pairs are carried along similarities.** If the linear map `f` multiplies every norm
-by the same factor `k > 0`, then `f v, f w` is a shortest pair of the image lattice `f(L)` exactly
-when `v, w` is a shortest pair of `L`. -/
+/-- *Shortest pairs are carried along similarities.* If the linear map {lean}`f` multiplies every
+norm by the same factor $`k > 0`, then {lean}`f v`, {lean}`f w` is a shortest pair of the image
+lattice $`f(L)` exactly when $`v, w` is a shortest pair of {lean}`L`. -/
 theorem isShortestPair_map_iff {L : Submodule ℤ E} {v w : E} {f : E →ₗ[ℝ] F} {k : ℝ}
     (hk : 0 < k) (hf : ∀ x, ‖f x‖ = k * ‖x‖) :
     IsShortestPair (L.map (f.restrictScalars ℤ)) (f v) (f w) ↔ IsShortestPair L v w := by

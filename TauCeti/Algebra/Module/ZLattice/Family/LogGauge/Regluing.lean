@@ -7,59 +7,68 @@ module
 
 public import TauCeti.Algebra.Module.ZLattice.Family.LogGauge.Diffeomorph
 public import TauCeti.Geometry.Manifold.Gluing.Regluing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regluing a cyclic quotient: the logarithmic transform
 
-Let `P : D_t → (Λ →ₗ[ℤ] E)` be a `C^n` family of full lattices over the disc `D_t` of radius
-`r ^ m`, `r > 0`, with family of tori `Y = (D_t × E)/Λ` and central fibre `Y₀ = {t = 0}`. Fix
-`l : Λ` such that the normalized pure translation action of the `m`-th roots of unity on the
-pulled-back family `X = (D_z × E)/Λ` is free, and let `Q = X / C_m` be the cyclic quotient, with
-central fibre `F = {t = 0}`. The logarithmic gauge `G : Q* ≃ Y*`
-(`TauCeti.torusFamilyLogGaugeDiffeomorph`) identifies the punctured parts over `D_t*`.
+Let $`P`, a map from $`D_t` to the $`\mathbb{Z}`-linear maps from $`\Lambda` to $`E`, be a $`C^n`
+family of full lattices over the disc $`D_t` of radius $`r^m`, $`r > 0`, with family of tori
+$`Y = (D_t \times E)/\Lambda` and central fibre $`Y_0 = \{t = 0\}`. Fix $`l : \Lambda` such that the
+normalized pure translation action of the $`m`-th roots of unity on the pulled-back family
+$`X = (D_z \times E)/\Lambda` is free, and let $`Q = X / C_m` be the cyclic quotient, with central
+fibre $`F = \{t = 0\}`. The logarithmic gauge $`G : Q^* \simeq Y^*`
+({name}`TauCeti.torusFamilyLogGaugeDiffeomorph`) identifies the punctured parts over $`D_t^*`.
 
-Let `M` be a `C^n` manifold, modelled like `Y` on `ℂ × E`, containing `Y` as an open subset: an
-injective `C^n` local diffeomorphism `ι : Y → M`, an open embedding. The *logarithmic transform*
-of `M` along `Y₀` removes `ι(Y₀)` from `M` and glues in `Q`, identifying each `q ∈ Q*` with
-`ι (G q)`. It is the gluing (`OpenPartialHomeomorph.glueData`) of `M \ ι(Y₀)` and `Q` along the
-partial diffeomorphism `TauCeti.torusFamilyLogTransformPartialDiffeomorph`, the regluing map
-`TauCeti.regluingPartialDiffeomorph` of `ι` and `G`. The image `ι(Y₀)` is closed because `Y₀` is
-compact, a fibre of the proper projection (`TauCeti.isProperMap_torusFamilyProjection`).
+Let $`M` be a $`C^n` manifold, modelled like $`Y` on $`\mathbb{C} \times E`, containing $`Y` as an
+open subset: an injective $`C^n` local diffeomorphism $`\iota : Y \to M`, an open embedding. The
+_logarithmic transform_ of $`M` along $`Y_0` removes $`\iota(Y_0)` from $`M` and glues in $`Q`,
+identifying each $`q \in Q^*` with $`\iota(G(q))`. It is the gluing
+({name}`OpenPartialHomeomorph.glueData`) of $`M \setminus \iota(Y_0)` and $`Q` along the partial
+diffeomorphism {forward}`TauCeti.torusFamilyLogTransformPartialDiffeomorph`, the regluing map
+{name}`TauCeti.regluingPartialDiffeomorph` of $`\iota` and $`G`. The image $`\iota(Y_0)` is closed
+because $`Y_0` is compact, a fibre of the proper projection
+({name}`TauCeti.isProperMap_torusFamilyProjection`).
 
-The result is a `C^n` manifold for the glued atlas, with `M \ ι(Y₀)` and `Q` as open pieces
-(`TauCeti.isManifold_glueData_torusFamilyLogTransformPartialDiffeomorph`); for holomorphic
-periods and `n = ω` it is a complex manifold. It is Hausdorff when `M` is
-(`TauCeti.t2Space_glueData_torusFamilyLogTransformPartialDiffeomorph`): the projection of `Y` to
-the disc is proper, so points of `Q` near `F` are identified only with points of `M` near the
-compact set `ι(Y₀)`, which has been removed. Outside `M \ ι(Y₀)` the glued manifold is exactly
-the central fibre `F` of `Q` (`TauCeti.bijOn_glueInr_torusFamilyLogTransformPartialDiffeomorph`):
-the transform replaces `Y₀` by the multiple fibre `F`. The period family keeps varying throughout.
+The result is a $`C^n` manifold for the glued atlas, with $`M \setminus \iota(Y_0)` and $`Q` as open
+pieces ({forward}`TauCeti.isManifold_glueData_torusFamilyLogTransformPartialDiffeomorph`); for
+holomorphic periods and $`n = \omega` it is a complex manifold. It is Hausdorff when $`M` is
+({forward}`TauCeti.t2Space_glueData_torusFamilyLogTransformPartialDiffeomorph`): the projection of
+$`Y` to the disc is proper, so points of $`Q` near $`F` are identified only with points of $`M` near
+the compact set $`\iota(Y_0)`, which has been removed. Outside $`M \setminus \iota(Y_0)` the glued
+manifold is exactly the central fibre $`F` of $`Q`
+({forward}`TauCeti.bijOn_glueInr_torusFamilyLogTransformPartialDiffeomorph`): the transform replaces
+$`Y_0` by the multiple fibre $`F`. The period family keeps varying throughout.
 
 ## Main definitions
 
-* `TauCeti.torusFamilyLogTransformPartialDiffeomorph`: the regluing map `Q ⇀ M \ ι(Y₀)`,
-  `[[z, e]] ↦ ι [z ^ m, e - (log z / 2πi) • P (z ^ m) l]` on `Q*`; its glue data define the
-  logarithmic transform.
+* {forward}`TauCeti.torusFamilyLogTransformPartialDiffeomorph`: the regluing map
+  $`Q \rightharpoonup M \setminus \iota(Y_0)`,
+  $`[[z, e]] \mapsto \iota[z^m, e - (\log z / 2\pi i) \cdot P(z^m, l)]` on $`Q^*`; its glue data
+  define the logarithmic transform.
 
 ## Main results
 
-* `TauCeti.torusFamilyLogTransformPartialDiffeomorph_source`,
-  `TauCeti.torusFamilyLogTransformPartialDiffeomorph_target`,
-  `TauCeti.coe_torusFamilyLogTransformPartialDiffeomorph_mk`,
-  `TauCeti.coe_torusFamilyLogTransformPartialDiffeomorph_symm_mk`: the regluing map is defined on
-  `Q*`, by the logarithmic gauge, with values in `ι(Y*)`; its inverse is the inverse gauge.
-* `TauCeti.isManifold_glueData_torusFamilyLogTransformPartialDiffeomorph`: the logarithmic
-  transform is a `C^n` manifold.
-* `TauCeti.t2Space_glueData_torusFamilyLogTransformPartialDiffeomorph`: it is Hausdorff when `M`
-  is.
-* `TauCeti.bijOn_glueInr_torusFamilyLogTransformPartialDiffeomorph`: outside `M \ ι(Y₀)` it is
-  the central fibre of `Q`.
+* {forward}`TauCeti.torusFamilyLogTransformPartialDiffeomorph_source`,
+  {forward}`TauCeti.torusFamilyLogTransformPartialDiffeomorph_target`,
+  {forward}`TauCeti.coe_torusFamilyLogTransformPartialDiffeomorph_mk`,
+  {forward}`TauCeti.coe_torusFamilyLogTransformPartialDiffeomorph_symm_mk`: the regluing map is
+  defined on $`Q^*`, by the logarithmic gauge, with values in $`\iota(Y^*)`; its inverse is the
+  inverse gauge.
+* {forward}`TauCeti.isManifold_glueData_torusFamilyLogTransformPartialDiffeomorph`: the logarithmic
+  transform is a $`C^n` manifold.
+* {forward}`TauCeti.t2Space_glueData_torusFamilyLogTransformPartialDiffeomorph`: it is Hausdorff
+  when $`M` is.
+* {forward}`TauCeti.bijOn_glueInr_torusFamilyLogTransformPartialDiffeomorph`: outside
+  $`M \setminus \iota(Y_0)` it is the central fibre of $`Q`.
 
 ## References
 
-* W. P. Barth, K. Hulek, C. A. M. Peters, A. Van de Ven, *Compact Complex Surfaces*, second
-  edition, Springer (2004), Chapter V, section *Logarithmic transformations*.
-* F. Bogomolov, Yu. Tschinkel, *Special elliptic fibrations*, §3, arXiv:math/0303044, for the
+* W. P. Barth, K. Hulek, C. A. M. Peters, A. Van de Ven, _Compact Complex Surfaces_, second
+  edition, Springer (2004), Chapter V, section _Logarithmic transformations_.
+* F. Bogomolov, Yu. Tschinkel, _Special elliptic fibrations_, §3, arXiv:math/0303044, for the
   extension of the punctured quotient to the logarithmic transform of an elliptic fibration.
 -/
 
@@ -93,8 +102,8 @@ variable {m : ℕ} [NeZero m] {r : ℝ} {Λ : Type*} [AddCommGroup Λ]
 omit [FiniteDimensional ℂ E] [∀ t, DiscreteTopology (LinearMap.range (P t))]
   [∀ t, IsZLattice ℝ (LinearMap.range (P t))] in
 include hr in
-/-- The punctured part `Q* = {t ≠ 0}` of the cyclic quotient is nonempty over a disc of positive
-radius: it contains the class of `(r / 2, 0)`. -/
+/-- The punctured part $`Q^* = \{t \ne 0\}` of the cyclic quotient is nonempty over a disc of
+positive radius: it contains the class of $`(r / 2, 0)`. -/
 private theorem nonempty_torusFamilyCyclicQuotient_ne_zero :
     letI := periodAddAction (powPullbackPeriod m r P)
     letI := logTranslationMulAction P l
@@ -114,14 +123,15 @@ private theorem nonempty_torusFamilyCyclicQuotient_ne_zero :
   rw [torusFamilyCyclicQuotientProjection_mk, torusFamilyProjection_mk]
   exact pow_ne_zero m (by simp [hr.ne'])
 
-/-- **The regluing map of the logarithmic transform.** For a `C^n` family of full lattices `P` over
-the disc of radius `r ^ m`, `r > 0`, with family of tori `Y` and central fibre `Y₀ = {t = 0}`,
-`l : Λ` whose normalized pure translation action on the pulled-back family `X` is free, and an
-injective `C^n` local diffeomorphism `ι : Y → M`, this is the partial diffeomorphism from the cyclic
-quotient `Q = X / C_m` to `M \ ι(Y₀)` defined on `Q* = {t ≠ 0}` by the logarithmic gauge followed
-by `ι`. Gluing along it (`OpenPartialHomeomorph.glueData` of its underlying open partial
-homeomorphism) is the logarithmic transform of `M` along `Y₀`: `ι(Y₀)` is removed and `Q` glued in.
-For holomorphic periods and `n = ω` its pieces are glued biholomorphically. -/
+/-- *The regluing map of the logarithmic transform.* For a $`C^n` family of full lattices {lean}`P`
+over the disc of radius $`r^m`, $`r > 0`, with family of tori $`Y` and central fibre
+$`Y_0 = \{t = 0\}`, $`l : \Lambda` whose normalized pure translation action on the pulled-back
+family $`X` is free, and an injective $`C^n` local diffeomorphism $`\iota : Y \to M`, this is the
+partial diffeomorphism from the cyclic quotient $`Q = X / C_m` to $`M \setminus \iota(Y_0)` defined
+on $`Q^* = \{t \ne 0\}` by the logarithmic gauge followed by {lean}`ι`. Gluing along it
+({name}`OpenPartialHomeomorph.glueData` of its underlying open partial homeomorphism) is the
+logarithmic transform of {lean}`M` along $`Y_0`: $`\iota(Y_0)` is removed and $`Q` glued in. For
+holomorphic periods and $`n = \omega` its pieces are glued biholomorphically. -/
 noncomputable def torusFamilyLogTransformPartialDiffeomorph :
     letI := periodAddAction P
     letI := torusFamilyChartedSpace (H := ℂ) P (fun l ↦ (hP l).continuous) hinj
@@ -161,7 +171,7 @@ noncomputable def torusFamilyLogTransformPartialDiffeomorph :
     _ fun _ hy ⟨_, hy', hyy'⟩ ↦ hy (hιinj hyy' ▸ hy')
 
 /-- The regluing map of the logarithmic transform is defined exactly on the punctured part
-`Q* = {t ≠ 0}` of the cyclic quotient. -/
+$`Q^* = \{t \ne 0\}` of the cyclic quotient. -/
 @[simp]
 theorem torusFamilyLogTransformPartialDiffeomorph_source :
     letI := periodAddAction P
@@ -183,8 +193,8 @@ theorem torusFamilyLogTransformPartialDiffeomorph_source :
   haveI := nonempty_torusFamilyCyclicQuotient_ne_zero P l hr
   regluingPartialDiffeomorph_source _ _ _ _ _
 
-/-- The regluing map of the logarithmic transform takes values exactly in the image `ι(Y*)` of the
-punctured part `Y* = {t ≠ 0}` of the family of tori. -/
+/-- The regluing map of the logarithmic transform takes values exactly in the image $`\iota(Y^*)` of
+the punctured part $`Y^* = \{t \ne 0\}` of the family of tori. -/
 @[simp]
 theorem torusFamilyLogTransformPartialDiffeomorph_target :
     letI := periodAddAction P
@@ -203,9 +213,9 @@ theorem torusFamilyLogTransformPartialDiffeomorph_target :
   haveI := nonempty_torusFamilyCyclicQuotient_ne_zero P l hr
   regluingPartialDiffeomorph_target _ _ _ _ _
 
-/-- **The regluing map on representatives.** On the class of a point `(z, e)` with `z ≠ 0`, the
-regluing map of the logarithmic transform is the logarithmic gauge followed by `ι`: it sends
-`[[z, e]]` to `ι [z ^ m, e - (log z / 2πi) • P (z ^ m) l]`. -/
+/-- *The regluing map on representatives.* On the class of a point $`(z, e)` with $`z \ne 0`, the
+regluing map of the logarithmic transform is the logarithmic gauge followed by {lean}`ι`: it sends
+$`[[z, e]]` to $`\iota[z^m, e - (\log z / 2\pi i) \cdot P(z^m, l)]`. -/
 theorem coe_torusFamilyLogTransformPartialDiffeomorph_mk {z : rootsOfUnityBall m r}
     (hz : (z : ℂ) ≠ 0) (e : E) :
     letI := periodAddAction P
@@ -235,9 +245,10 @@ theorem coe_torusFamilyLogTransformPartialDiffeomorph_mk {z : rootsOfUnityBall m
     ((torusFamilyLogGaugeDiffeomorph_mk P l hr.le hP hinj hfree _ hq).trans
       (torusFamilyLogGauge_mk P l z e)))
 
-/-- **The inverse of the regluing map on representatives**, with any root and branch: if
-`z ^ m = t` and `exp L = z`, the inverse of the regluing map of the logarithmic transform sends
-`ι [t, e]` to `[[z, e + (L / 2πi) • P t l]]`, the inverse of the logarithmic gauge. -/
+/-- *The inverse of the regluing map on representatives*, with any root and branch: if $`z^m = t`
+and {lean}`exp L = z`, the inverse of the regluing map of the logarithmic transform sends
+$`\iota [t, e]` to $`[[z, e + (L / 2\pi i) \cdot P(t, l)]]`, the inverse of the logarithmic gauge.
+-/
 theorem coe_torusFamilyLogTransformPartialDiffeomorph_symm_mk {t : Metric.ball (0 : ℂ) (r ^ m)}
     {z : rootsOfUnityBall m r} (hz : rootsOfUnityBall.powMap m r z = t) {L : ℂ}
     (hL : exp L = (z : ℂ)) (e : E) (hy) :
@@ -264,10 +275,11 @@ theorem coe_torusFamilyLogTransformPartialDiffeomorph_symm_mk {t : Metric.ball (
   exact (coe_regluingPartialDiffeomorph_symm_apply _ _ _ _ _ ht).trans
     (torusFamilyLogGaugeDiffeomorph_symm_mk P l hr.le hP hinj hfree hz hL e ht)
 
-/-- **The logarithmic transform is a manifold.** If `M` is a `C^n` manifold, the logarithmic
-transform of `M` along the central fibre of `Y`, the gluing of `M \ ι(Y₀)` and the cyclic quotient
-`Q` along `TauCeti.torusFamilyLogTransformPartialDiffeomorph`, is a `C^n` manifold for the glued
-atlas. For holomorphic periods and `n = ω` it is a complex manifold. -/
+/-- *The logarithmic transform is a manifold.* If {lean}`M` is a $`C^n` manifold, the logarithmic
+transform of {lean}`M` along the central fibre of $`Y`, the gluing of $`M \setminus \iota(Y_0)` and
+the cyclic quotient $`Q` along {name}`TauCeti.torusFamilyLogTransformPartialDiffeomorph`, is a
+$`C^n` manifold for the glued atlas. For holomorphic periods and $`n = \omega` it is a complex
+manifold. -/
 theorem isManifold_glueData_torusFamilyLogTransformPartialDiffeomorph
     [IsManifold (𝓘(ℂ).prod 𝓘(ℂ, E)) n M] :
     letI := periodAddAction P
@@ -288,10 +300,10 @@ theorem isManifold_glueData_torusFamilyLogTransformPartialDiffeomorph
   have := isManifold_torusFamilyCyclicQuotient P hP hinj l hfree
   exact PartialDiffeomorph.isManifold_glueData _
 
-/-- **The logarithmic transform is Hausdorff.** If `M` is Hausdorff, so is the logarithmic
-transform of `M` along the central fibre of `Y`. The projection of `Y` to the disc is proper, so
-points of `Q` near its central fibre are identified only with points of `M` near the compact image
-`ι(Y₀)`, which has been removed. -/
+/-- *The logarithmic transform is Hausdorff.* If {lean}`M` is Hausdorff, so is the logarithmic
+transform of {lean}`M` along the central fibre of $`Y`. The projection of $`Y` to the disc is
+proper, so points of $`Q` near its central fibre are identified only with points of {lean}`M` near
+the compact image $`\iota(Y_0)`, which has been removed. -/
 theorem t2Space_glueData_torusFamilyLogTransformPartialDiffeomorph :
     letI := periodAddAction P
     letI := torusFamilyChartedSpace (H := ℂ) P (fun l ↦ (hP l).continuous) hinj
@@ -336,10 +348,10 @@ theorem t2Space_glueData_torusFamilyLogTransformPartialDiffeomorph :
     (fun y hy ↦ ⟨y, hy, rfl⟩) hε
     ((isProperMap_torusFamilyProjection P (fun l ↦ (hP l).continuous) hinj).isCompact_preimage hK)
 
-/-- **The logarithmic transform replaces the central fibre.** Outside the open piece
-`M \ ι(Y₀)`, the logarithmic transform consists exactly of the central fibre `{t = 0}` of the
-cyclic quotient `Q`: the canonical map of `Q` is a bijection from it onto the complement of the
-image of `M \ ι(Y₀)`. -/
+/-- *The logarithmic transform replaces the central fibre.* Outside the open piece
+$`M \setminus \iota(Y_0)`, the logarithmic transform consists exactly of the central fibre
+$`\{t = 0\}` of the cyclic quotient $`Q`: the canonical map of $`Q` is a bijection from it onto the
+complement of the image of $`M \setminus \iota(Y_0)`. -/
 theorem bijOn_glueInr_torusFamilyLogTransformPartialDiffeomorph :
     letI := periodAddAction P
     letI := torusFamilyChartedSpace (H := ℂ) P (fun l ↦ (hP l).continuous) hinj

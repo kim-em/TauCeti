@@ -12,56 +12,74 @@ import Mathlib.RingTheory.Localization.Finiteness
 import Mathlib.RingTheory.OrderOfVanishing.Noetherian
 import TauCeti.Algebra.Module.Submodule.Map
 import TauCeti.Algebra.Module.Submodule.Pointwise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The length index of two lattices
 
-For submodules `A`, `B` of a module over a ring `R`, `Submodule.lengthIndex A B` is the integer
-`length (A / (A ⊓ B)) - length (B / (A ⊓ B))`, each length read through `ENat.toNat`.
-For full lattices `A`, `B` in a vector space `V` over the fraction field `K` of a Noetherian domain
-`O` of dimension at most one (for instance a discrete valuation ring) both lengths are finite, and
-this is the index `idx(A, B)` of the lattices: it may be computed with any full lattice
-`D ≤ A ⊓ B` in place of `A ⊓ B`, it equals `length (A / B)` when `B ≤ A`, and it is additive with
-no inclusion among the lattices. Below `v(x)` is `WithZero.log (Ring.ordFrac O x)`; when `O` is a
-discrete valuation ring this is its normalized valuation, with `v(ϖ) = 1` for a uniformizer `ϖ`
-(`Ring.ordFrac_eq_valuation_inv`, `Ring.ordFrac_irreducible`), so the formulas read
-`idx(A, gA) = v(det g)` and `idx(A, aA) = v(a) · dim V`. For `ℤ`-lattices,
-`Submodule.IsFullLattice.isFiniteRelIndex` gives finiteness of the relative index measured by
-cardinality. Length also works over a discrete valuation ring with infinite residue field.
+For submodules $`A`, $`B` of a module over a ring $`R`, {forward}`Submodule.lengthIndex` $`A` $`B`
+is the integer $`\operatorname{length}(A / (A \sqcap B)) - \operatorname{length}(B / (A \sqcap B))`,
+each length read through {name}`ENat.toNat`. For full lattices $`A`, $`B` in a vector space $`V`
+over the fraction field $`K` of a Noetherian domain $`O` of dimension at most one (for instance a
+discrete valuation ring) both lengths are finite, and this is the index $`\operatorname{idx}(A, B)`
+of the lattices: it may be computed with any full lattice $`D \le A \sqcap B` in place of
+$`A \sqcap B`, it equals $`\operatorname{length}(A / B)` when $`B \le A`, and it is additive with no
+inclusion among the lattices. Below $`v(x)` is $`\log(\operatorname{ordFrac}_O(x))`
+({name}`WithZero.log` of {name}`Ring.ordFrac` at $`O` and $`x`); when $`O` is a discrete valuation
+ring this is its normalized valuation, with $`v(\varpi) = 1` for a uniformizer $`\varpi`
+({name}`Ring.ordFrac_eq_valuation_inv`, {name}`Ring.ordFrac_irreducible`), so the formulas read
+$`\operatorname{idx}(A, gA) = v(\det g)` and $`\operatorname{idx}(A, aA) = v(a) \cdot \dim V`. For
+$`\mathbb{Z}`-lattices, {name}`Submodule.IsFullLattice.isFiniteRelIndex` gives finiteness of the
+relative index measured by cardinality. Length also works over a discrete valuation ring with
+infinite residue field.
 
 ## Main definitions
 
-* `Submodule.lengthIndex`: the index `idx(A, B) ∈ ℤ`.
+* {forward}`Submodule.lengthIndex`: the index $`\operatorname{idx}(A, B) \in \mathbb{Z}`.
 
 ## Main statements
 
-* `Submodule.isFiniteLength_quotient_comap_subtype`: `A ⧸ (A ⊓ D)` has finite length for `A`
-  finitely generated and `D` a full lattice.
-* `Submodule.lengthIndex_eq_sub`: the index may be computed with any full lattice `D ≤ A ⊓ B`.
-* `Submodule.lengthIndex_of_le`, `Submodule.neg_lengthIndex`: `idx(A, B) = length (A / B)` for
-  `B ≤ A`, and `idx(B, A) = -idx(A, B)`.
-* `Submodule.lengthIndex_add_lengthIndex`: `idx(A, B) + idx(B, C) = idx(A, C)`.
-* `Submodule.lengthIndex_pos_of_lt`: the index of a proper full sublattice is positive.
-* `Submodule.lengthIndex_mono_left`, `Submodule.lengthIndex_anti_right`: the index increases in its
-  first argument and decreases in its second.
-* `Submodule.lengthIndex_map`: an injective linear map preserves the index.
-* `Submodule.lengthIndex_map_right_self_eq_log_ordFrac_det`: `idx(A, gA) = v(det g)`.
-* `Submodule.lengthIndex_smul_right_self`: `idx(A, aA) = v(a) · dim V` for `a ∈ Kˣ`.
-* `Submodule.length_quotient_le_of_smul_mem`: for full lattices `X ≤ A`, a submodule `Y` and a
-  nonzero `a ∈ O` with `a X ⊆ Y`, `length (A / (A ⊓ Y)) ≤ length (A / X) + v(a) · dim V`.
-* `Submodule.lengthIndex_inv_smul_inf`: `idx(t⁻¹B ⊓ W, B ⊓ W) = v(t) · dim W` for a subspace `W`.
-* `Submodule.lengthIndex_inf_mono`, `Submodule.lengthIndex_inf_le`: for `B ≤ A`, the index of
-  `B ⊓ P` in `A ⊓ P` increases with the submodule `P` and is at most `idx(A, B)`.
-* `Submodule.lengthIndex_inf_le_log_ordFrac_mul_finrank_add`: for every subspace `W` and `t ∈ Kˣ`,
-  `idx(A ⊓ W, B ⊓ W) ≤ v(t) · dim W + length ((tA + B) / B)`; with `t = ϖ ^ d` this is
-  `Submodule.lengthIndex_inf_le_mul_finrank_add`, the bound of the index on subspaces.
+* {forward}`Submodule.isFiniteLength_quotient_comap_subtype`: $`A / (A \sqcap D)` has finite length
+  for $`A` finitely generated and $`D` a full lattice.
+* {forward}`Submodule.lengthIndex_eq_sub`: the index may be computed with any full lattice
+  $`D \le A \sqcap B`.
+* {forward}`Submodule.lengthIndex_of_le`, {forward}`Submodule.neg_lengthIndex`:
+  $`\operatorname{idx}(A, B) = \operatorname{length}(A / B)` for $`B \le A`, and
+  $`\operatorname{idx}(B, A) = -\operatorname{idx}(A, B)`.
+* {forward}`Submodule.lengthIndex_add_lengthIndex`:
+  $`\operatorname{idx}(A, B) + \operatorname{idx}(B, C) = \operatorname{idx}(A, C)`.
+* {forward}`Submodule.lengthIndex_pos_of_lt`: the index of a proper full sublattice is positive.
+* {forward}`Submodule.lengthIndex_mono_left`, {forward}`Submodule.lengthIndex_anti_right`: the index
+  increases in its first argument and decreases in its second.
+* {forward}`Submodule.lengthIndex_map`: an injective linear map preserves the index.
+* {forward}`Submodule.lengthIndex_map_right_self_eq_log_ordFrac_det`:
+  $`\operatorname{idx}(A, gA) = v(\det g)`.
+* {forward}`Submodule.lengthIndex_smul_right_self`: $`\operatorname{idx}(A, aA) = v(a) \cdot \dim V`
+  for $`a \in K^x`.
+* {forward}`Submodule.length_quotient_le_of_smul_mem`: for full lattices $`X \le A`, a submodule
+  $`Y` and a nonzero $`a \in O` with $`a X \subseteq Y`,
+  $`\operatorname{length}(A / (A \sqcap Y)) \le \operatorname{length}(A / X) + v(a) \cdot \dim V`.
+* {forward}`Submodule.lengthIndex_inv_smul_inf`:
+  $`\operatorname{idx}(t^{-1}B \sqcap W, B \sqcap W) = v(t) \cdot \dim W` for a subspace $`W`.
+* {forward}`Submodule.lengthIndex_inf_mono`, {forward}`Submodule.lengthIndex_inf_le`: for
+  $`B \le A`, the index of $`B \sqcap P` in $`A \sqcap P` increases with the submodule $`P` and is
+  at most $`\operatorname{idx}(A, B)`.
+* {forward}`Submodule.lengthIndex_inf_le_log_ordFrac_mul_finrank_add`: for every subspace $`W` and
+  $`t \in K^x`,
+  $`\operatorname{idx}(A \sqcap W, B \sqcap W) \le v(t) \cdot \dim W + \operatorname{length}((tA + B) / B)`;
+  with $`t = \varpi^d` this is {forward}`Submodule.lengthIndex_inf_le_mul_finrank_add`, the bound of
+  the index on subspaces.
 
 ## References
 
-The bound `idx(A ⊓ W, B ⊓ W) ≤ d · dim W + length ((ϖ ^ d A + B) / B)` for every subspace `W` and
-every integer `d` is the form in which L. Alpöge's Lean formalization of the Riemann hypothesis for
-Dirichlet L-functions (https://github.com/leanprover-community/riemann-hypothesis) uses the index
-of two lattices over a discrete valuation ring.
+The bound
+$`\operatorname{idx}(A \sqcap W, B \sqcap W) \le d \cdot \dim W + \operatorname{length}((\varpi^d A + B) / B)`
+for every subspace $`W` and every integer $`d` is the form in which L. Alpöge's Lean formalization
+of the Riemann hypothesis for Dirichlet L-functions
+(https://github.com/leanprover-community/riemann-hypothesis) uses the index of two lattices over a
+discrete valuation ring.
 -/
 
 public section
@@ -75,46 +93,48 @@ section Ring
 
 variable {R M N : Type*} [Ring R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 
-/-- The **index** `idx(A, B)` of two submodules: the length of `A ⧸ (A ⊓ B)` minus the length of
-`B ⧸ (A ⊓ B)`, each length read in `ℕ` through `ENat.toNat` (so an infinite length counts as
-`0`). For full lattices over a Noetherian domain of dimension at most one both lengths are finite,
-and `Submodule.lengthIndex_eq_sub` computes the index with any full lattice `D ≤ A ⊓ B`. -/
+/-- The *index* $`\operatorname{idx}(A, B)` of two submodules: the length of $`A / (A \sqcap B)`
+minus the length of $`B / (A \sqcap B)`, each length read in $`\mathbb{N}` through
+{name}`ENat.toNat` (so an infinite length counts as $`0`). For full lattices over a Noetherian
+domain of dimension at most one both lengths are finite, and {forward}`Submodule.lengthIndex_eq_sub`
+computes the index with any full lattice $`D \le A \sqcap B`. -/
 noncomputable def lengthIndex (A B : Submodule R M) : ℤ :=
   (length R (A ⧸ B.comap A.subtype)).toNat - (length R (B ⧸ A.comap B.subtype)).toNat
 
-/-- The defining formula of `Submodule.lengthIndex`. -/
+/-- The defining formula of {name}`Submodule.lengthIndex`. -/
 theorem lengthIndex_def (A B : Submodule R M) :
     lengthIndex A B = ((length R (A ⧸ B.comap A.subtype)).toNat : ℤ) -
       (length R (B ⧸ A.comap B.subtype)).toNat := by
   rw [lengthIndex]
 
-/-- The index is antisymmetric: `idx(B, A) = -idx(A, B)`. -/
+/-- The index is antisymmetric: $`\operatorname{idx}(B, A) = -\operatorname{idx}(A, B)`. -/
 theorem neg_lengthIndex (A B : Submodule R M) : -lengthIndex A B = lengthIndex B A := by
   rw [lengthIndex_def, lengthIndex_def, neg_sub]
 
-/-- For `B ≤ A`, the index of `B` in `A` is the length of `A ⧸ B`. -/
+/-- For $`B \le A`, the index of {lean}`B` in {lean}`A` is the length of $`A / B`. -/
 theorem lengthIndex_of_le {A B : Submodule R M} (h : B ≤ A) :
     lengthIndex A B = (length R (A ⧸ B.comap A.subtype)).toNat := by
   rw [lengthIndex_def, comap_subtype_eq_top.2 h,
     length_eq_zero (M := ↥B ⧸ (⊤ : Submodule R B)), ENat.toNat_zero, Nat.cast_zero, sub_zero]
 
-/-- The index of a submodule in itself is `0`. -/
+/-- The index of a submodule in itself is $`0`. -/
 @[simp]
 theorem lengthIndex_self (A : Submodule R M) : lengthIndex A A = 0 := by
   rw [lengthIndex_def, sub_self]
 
-/-- The index of a submodule of `A` in `A` is nonnegative. -/
+/-- The index of a submodule of {lean}`A` in {lean}`A` is nonnegative. -/
 theorem lengthIndex_nonneg {A B : Submodule R M} (h : B ≤ A) : 0 ≤ lengthIndex A B := by
   rw [lengthIndex_of_le h]
   exact Nat.cast_nonneg _
 
-/-- The index of `B` in `A` is at most the length of `A ⧸ (A ⊓ B)`. -/
+/-- The index of {lean}`B` in {lean}`A` is at most the length of $`A / (A \sqcap B)`. -/
 theorem lengthIndex_le (A B : Submodule R M) :
     lengthIndex A B ≤ (length R (A ⧸ B.comap A.subtype)).toNat := by
   rw [lengthIndex_def]
   exact sub_le_self _ (Nat.cast_nonneg _)
 
-/-- An injective linear map preserves the index: `idx(f(A), f(B)) = idx(A, B)`. -/
+/-- An injective linear map preserves the index:
+$`\operatorname{idx}(f(A), f(B)) = \operatorname{idx}(A, B)`. -/
 theorem lengthIndex_map {f : M →ₗ[R] N} (hf : Function.Injective f) (A B : Submodule R M) :
     lengthIndex (A.map f) (B.map f) = lengthIndex A B := by
   rw [lengthIndex_def, lengthIndex_def, length_quotient_comap_subtype_map hf,
@@ -127,8 +147,8 @@ section Lattice
 variable {O : Type*} (K : Type*) {V : Type*} [CommRing O] [Field K] [Algebra O K]
   [IsFractionRing O K] [AddCommGroup V] [Module K V] [Module O V] [IsScalarTower O K V]
 
-/-- `gL` is a full lattice when `det g ≠ 0`, since `g` is then surjective
-(`Submodule.isFullLattice_map`). -/
+/-- $`gL` is a full lattice when $`\det g \ne 0`, since {lean}`g` is then surjective
+({name}`Submodule.isFullLattice_map`). -/
 private theorem isFullLattice_map_of_det_ne_zero (L : Submodule O V) [L.IsFullLattice K]
     {g : V →ₗ[K] V} (hg : LinearMap.det g ≠ 0) : (L.map (g.restrictScalars O)).IsFullLattice K :=
   have : Module.Finite K V := Module.Finite.of_isFullLattice L
@@ -137,8 +157,8 @@ private theorem isFullLattice_map_of_det_ne_zero (L : Submodule O V) [L.IsFullLa
 
 variable [IsNoetherianRing O] [Ring.KrullDimLE 1 O]
 
-/-- For a finitely generated `A` and a full lattice `D`, the quotient `A ⧸ (A ⊓ D)` has finite
-length. -/
+/-- For a finitely generated {lean}`A` and a full lattice {lean}`D`, the quotient
+$`A / (A \sqcap D)` has finite length. -/
 theorem isFiniteLength_quotient_comap_subtype {A : Submodule O V} (hA : A.FG) (D : Submodule O V)
     [D.IsFullLattice K] : IsFiniteLength O (A ⧸ D.comap A.subtype) := by
   have : IsDomain O := (IsFractionRing.injective O K).isDomain _
@@ -150,14 +170,15 @@ theorem isFiniteLength_quotient_comap_subtype {A : Submodule O V} (hA : A.FG) (D
   obtain ⟨⟨x, hx⟩, rfl⟩ := Quotient.mk_surjective _ y
   exact (Quotient.mk_eq_zero _).2 (hcD x hx)
 
-/-- For a finitely generated `A` and a full lattice `D`, the length of `A ⧸ (A ⊓ D)` is
-finite. -/
+/-- For a finitely generated {lean}`A` and a full lattice {lean}`D`, the length of
+$`A / (A \sqcap D)` is finite. -/
 theorem length_quotient_comap_subtype_ne_top {A : Submodule O V} (hA : A.FG) (D : Submodule O V)
     [D.IsFullLattice K] : length O (A ⧸ D.comap A.subtype) ≠ ⊤ :=
   length_ne_top_iff.2 (isFiniteLength_quotient_comap_subtype K hA D)
 
-/-- **The index does not depend on the auxiliary lattice.** For full lattices `A`, `B` and any full
-lattice `D ≤ A ⊓ B`, `idx(A, B) = length (A ⧸ D) - length (B ⧸ D)`. -/
+/-- *The index does not depend on the auxiliary lattice.* For full lattices {lean}`A`, {lean}`B` and
+any full lattice $`D \le A \sqcap B`,
+$`\operatorname{idx}(A, B) = \operatorname{length}(A / D) - \operatorname{length}(B / D)`. -/
 theorem lengthIndex_eq_sub {A B D : Submodule O V} [A.IsFullLattice K] [B.IsFullLattice K]
     [D.IsFullLattice K] (hDA : D ≤ A) (hDB : D ≤ B) :
     lengthIndex A B = ((length O (A ⧸ D.comap A.subtype)).toNat : ℤ) -
@@ -174,8 +195,8 @@ theorem lengthIndex_eq_sub {A B D : Submodule O V} [A.IsFullLattice K] [B.IsFull
   push_cast
   ring
 
-/-- **Additivity of the index**, with no inclusion among the three full lattices:
-`idx(A, B) + idx(B, C) = idx(A, C)`. -/
+/-- *Additivity of the index*, with no inclusion among the three full lattices:
+$`\operatorname{idx}(A, B) + \operatorname{idx}(B, C) = \operatorname{idx}(A, C)`. -/
 theorem lengthIndex_add_lengthIndex (A B C : Submodule O V) [A.IsFullLattice K]
     [B.IsFullLattice K] [C.IsFullLattice K] :
     lengthIndex A B + lengthIndex B C = lengthIndex A C := by
@@ -186,7 +207,7 @@ theorem lengthIndex_add_lengthIndex (A B C : Submodule O V) [A.IsFullLattice K]
     lengthIndex_eq_sub K hA inf_le_right]
   ring
 
-/-- The index of a proper full sublattice `B < A` is positive. -/
+/-- The index of a proper full sublattice $`B < A` is positive. -/
 theorem lengthIndex_pos_of_lt {A B : Submodule O V} (hA : A.FG) [B.IsFullLattice K] (h : B < A) :
     0 < lengthIndex A B := by
   rw [lengthIndex_of_le h.le]
@@ -196,14 +217,16 @@ theorem lengthIndex_pos_of_lt {A B : Submodule O V} (hA : A.FG) [B.IsFullLattice
     exact h.not_ge
   exact_mod_cast ENat.toNat_pos h0 (length_quotient_comap_subtype_ne_top K hA B)
 
-/-- Enlarging the first lattice from `A` to `A' ≥ A` adds `length (A' ⧸ A)` to the index. -/
+/-- Enlarging the first lattice from {lean}`A` to $`A' \ge A` adds $`\operatorname{length}(A' / A)`
+to the index.
+-/
 theorem lengthIndex_eq_lengthIndex_add {A A' : Submodule O V} (B : Submodule O V)
     [A.IsFullLattice K] [A'.IsFullLattice K] [B.IsFullLattice K] (h : A ≤ A') :
     lengthIndex A' B = lengthIndex A B + (length O (A' ⧸ A.comap A'.subtype)).toNat := by
   rw [← lengthIndex_add_lengthIndex K A' A B, lengthIndex_of_le h, add_comm]
 
-/-- The index increases in its first argument, for full lattices `A ≤ A'` and any submodule
-`B`. -/
+/-- The index increases in its first argument, for full lattices $`A \le A'` and any submodule
+{lean}`B`. -/
 theorem lengthIndex_mono_left {A A' : Submodule O V} (B : Submodule O V) [A.IsFullLattice K]
     [A'.IsFullLattice K] (h : A ≤ A') : lengthIndex A B ≤ lengthIndex A' B := by
   -- Filter `A' ⧸ (A ⊓ B)` through `A` and through `A' ⊓ B`, and `B ⧸ (A ⊓ B)` through `A' ⊓ B`.
@@ -240,15 +263,17 @@ theorem lengthIndex_mono_left {A A' : Submodule O V} (B : Submodule O V) [A.IsFu
     simp only [← ENat.natCast_add, top_add, add_top, ENat.toNat_top, ENat.toNat_natCast,
       ENat.natCast_inj, ENat.top_ne_natCast, ENat.natCast_ne_top] at hx' ⊢ <;> omega
 
-/-- The index decreases in its second argument, for any submodule `A` and full lattices
-`B ≤ B'`. -/
+/-- The index decreases in its second argument, for any submodule {lean}`A` and full lattices
+$`B \le B'`. -/
 theorem lengthIndex_anti_right (A : Submodule O V) {B B' : Submodule O V} [B.IsFullLattice K]
     [B'.IsFullLattice K] (h : B ≤ B') : lengthIndex A B' ≤ lengthIndex A B := by
   rw [← neg_lengthIndex B' A, ← neg_lengthIndex B A, neg_le_neg_iff]
   exact lengthIndex_mono_left K A h
 
-/-- For a `K`-linear `φ` with nonzero determinant mapping the full lattice `L` into itself,
-`idx(L, φL) = v(det φ)`, with `v = log ∘ Ring.ordFrac O`. -/
+/-- For a {lean}`K`-linear {lean}`φ` with nonzero determinant mapping the full lattice {lean}`L`
+into itself, $`\operatorname{idx}(L, \varphi L) = v(\det \varphi)`, with
+$`v = \log \circ \operatorname{ordFrac}_O`, where $`\operatorname{ordFrac}_O` is
+{name}`Ring.ordFrac` at $`O`. -/
 private theorem lengthIndex_map_right_self_eq_log_ordFrac_det_of_mapsTo [Nontrivial O]
     (L : Submodule O V) [L.IsFullLattice K] {φ : V →ₗ[K] V} (hφL : ∀ x ∈ L, φ x ∈ L)
     (hφ : LinearMap.det φ ≠ 0) :
@@ -268,9 +293,10 @@ private theorem lengthIndex_map_right_self_eq_log_ordFrac_det_of_mapsTo [Nontriv
     IsFullLattice.span_eq_top hφL hφ hn]
   exact (WithZero.log_exp _).symm
 
-/-- **The index of a translate is the valuation of the determinant.** For a full lattice `L` and
-a `K`-linear `g` with nonzero determinant, `idx(L, gL) = v(det g)`, with
-`v = log ∘ Ring.ordFrac O`. -/
+/-- *The index of a translate is the valuation of the determinant.* For a full lattice {lean}`L` and
+a {lean}`K`-linear {lean}`g` with nonzero determinant, $`\operatorname{idx}(L, gL) = v(\det g)`,
+with $`v = \log \circ \operatorname{ordFrac}_O`, where $`\operatorname{ordFrac}_O` is
+{name}`Ring.ordFrac` at $`O`. -/
 theorem lengthIndex_map_right_self_eq_log_ordFrac_det [Nontrivial O] (L : Submodule O V)
     [L.IsFullLattice K] {g : V →ₗ[K] V} (hg : LinearMap.det g ≠ 0) :
     lengthIndex L (L.map (g.restrictScalars O)) =
@@ -297,8 +323,9 @@ theorem lengthIndex_map_right_self_eq_log_ordFrac_det [Nontrivial O] (L : Submod
     LinearMap.det_comp, map_mul, WithZero.log_mul (by simpa using hψ) (by simpa using hg)] at h₁
   linarith
 
-/-- **The index of a homothety.** For a full lattice `L` and `a ∈ Kˣ`,
-`idx(L, aL) = v(a) · dim V`, with `v = log ∘ Ring.ordFrac O`. -/
+/-- *The index of a homothety.* For a full lattice {lean}`L` and $`a \in K^x`,
+$`\operatorname{idx}(L, aL) = v(a) \cdot \dim V`, with $`v = \log \circ \operatorname{ordFrac}_O`,
+where $`\operatorname{ordFrac}_O` is {name}`Ring.ordFrac` at $`O`. -/
 theorem lengthIndex_smul_right_self [Nontrivial O] (L : Submodule O V) [L.IsFullLattice K]
     (a : Kˣ) : lengthIndex L (a • L) = WithZero.log (Ring.ordFrac O (a : K)) * finrank K V := by
   have : Module.Finite K V := Module.Finite.of_isFullLattice L
@@ -309,9 +336,11 @@ theorem lengthIndex_smul_right_self [Nontrivial O] (L : Submodule O V) [L.IsFull
     LinearMap.det_smul, LinearMap.det_id, mul_one, map_pow, WithZero.log_pow, nsmul_eq_mul,
     mul_comm]
 
-/-- **Colength through a scaled sublattice.** Let `X ≤ A` be full lattices, `Y` a submodule and
-`a ∈ O` nonzero with `a X ⊆ Y`. Then the colength of `A ∩ Y` in `A` is at most
-`length (A / X) + v(a) · dim V`, with `v = log ∘ Ring.ordFrac O`. -/
+/-- *Colength through a scaled sublattice.* Let $`X \le A` be full lattices, {lean}`Y` a submodule
+and $`a \in O` nonzero with $`a X \subseteq Y`. Then the colength of $`A \cap Y` in {lean}`A` is at
+most $`\operatorname{length}(A / X) + v(a) \cdot \dim V`, with
+$`v = \log \circ \operatorname{ordFrac}_O`, where $`\operatorname{ordFrac}_O` is
+{name}`Ring.ordFrac` at $`O`. -/
 theorem length_quotient_le_of_smul_mem [Nontrivial O] {A X Y : Submodule O V} [A.IsFullLattice K]
     [X.IsFullLattice K] (hXA : X ≤ A) {a : O} (ha : a ≠ 0) (hY : ∀ x ∈ X, a • x ∈ Y) :
     ((length O (A ⧸ Y.comap A.subtype)).toNat : ℤ) ≤
@@ -336,8 +365,9 @@ theorem length_quotient_le_of_smul_mem [Nontrivial O] {A X Y : Submodule O V} [A
     lengthIndex_of_le (huA.trans inf_le_left), Units.val_mk0] at hidx
   omega
 
-/-- **Restriction to submodules.** For full lattices `B ≤ A`, the index of `B ⊓ P` in `A ⊓ P`
-increases with the submodule `P` (for instance a subspace of `V`, as an `O`-submodule). -/
+/-- *Restriction to submodules.* For full lattices $`B \le A`, the index of $`B \sqcap P` in
+$`A \sqcap P` increases with the submodule {lean}`P` (for instance a subspace of {lean}`V`, as an
+{lean}`O`-submodule). -/
 theorem lengthIndex_inf_mono {A B : Submodule O V} [A.IsFullLattice K] [B.IsFullLattice K]
     (hBA : B ≤ A) {P Q : Submodule O V} (hPQ : P ≤ Q) :
     lengthIndex (A ⊓ P) (B ⊓ P) ≤ lengthIndex (A ⊓ Q) (B ⊓ Q) := by
@@ -351,12 +381,14 @@ theorem lengthIndex_inf_mono {A B : Submodule O V} [A.IsFullLattice K] [B.IsFull
   exact_mod_cast ENat.toNat_le_toNat
     (length_quotient_comap_subtype_mono (inf_le_inf_left A hPQ) B) hfin
 
-/-- For full lattices `B ≤ A` and any submodule `P`, `idx(A ⊓ P, B ⊓ P) ≤ idx(A, B)`. -/
+/-- For full lattices $`B \le A` and any submodule {lean}`P`,
+$`\operatorname{idx}(A \sqcap P, B \sqcap P) \le \operatorname{idx}(A, B)`. -/
 theorem lengthIndex_inf_le {A B : Submodule O V} [A.IsFullLattice K] [B.IsFullLattice K]
     (hBA : B ≤ A) (P : Submodule O V) : lengthIndex (A ⊓ P) (B ⊓ P) ≤ lengthIndex A B := by
   simpa only [inf_top_eq] using lengthIndex_inf_mono K hBA (le_top : P ≤ ⊤)
 
-/-- The index of the pullbacks of `t⁻¹B` and `B` to a subspace `W` is `v(t) · dim W`. -/
+/-- The index of the pullbacks of $`t^{-1}B` and {lean}`B` to a subspace {lean}`W` is
+$`v(t) \cdot \dim W`. -/
 private theorem lengthIndex_comap_inv_smul [Nontrivial O] (B : Submodule O V) [B.IsFullLattice K]
     (W : Submodule K V) (t : Kˣ) :
     lengthIndex ((t⁻¹ • B).comap (W.subtype.restrictScalars O))
@@ -367,8 +399,10 @@ private theorem lengthIndex_comap_inv_smul [Nontrivial O] (B : Submodule O V) [B
   rw [← smul_inv_smul t B, comap_restrictScalars_units_smul W.subtype t (t⁻¹ • B),
     inv_smul_smul, lengthIndex_smul_right_self K]
 
-/-- **The index of a homothety on a subspace.** For a full lattice `B`, a subspace `W` of `V` and
-`t ∈ Kˣ`, `idx(t⁻¹B ⊓ W, B ⊓ W) = v(t) · dim W`, with `v = log ∘ Ring.ordFrac O`. -/
+/-- *The index of a homothety on a subspace.* For a full lattice {lean}`B`, a subspace {lean}`W` of
+{lean}`V` and $`t \in K^x`, $`\operatorname{idx}(t^{-1}B \sqcap W, B \sqcap W) = v(t) \cdot \dim W`,
+with $`v = \log \circ \operatorname{ordFrac}_O`, where $`\operatorname{ordFrac}_O` is
+{name}`Ring.ordFrac` at $`O`. -/
 theorem lengthIndex_inv_smul_inf [Nontrivial O] (B : Submodule O V) [B.IsFullLattice K]
     (W : Submodule K V) (t : Kˣ) :
     lengthIndex (t⁻¹ • B ⊓ W.restrictScalars O) (B ⊓ W.restrictScalars O) =
@@ -377,8 +411,11 @@ theorem lengthIndex_inv_smul_inf [Nontrivial O] (B : Submodule O V) [B.IsFullLat
     lengthIndex_map (f := W.subtype.restrictScalars O) W.injective_subtype,
     lengthIndex_comap_inv_smul K B W t]
 
-/-- **The index on subspaces.** For full lattices `A`, `B`, a subspace `W` of `V` and `t ∈ Kˣ`,
-`idx(A ⊓ W, B ⊓ W) ≤ v(t) · dim W + length ((tA + B) ⧸ B)`, with `v = log ∘ Ring.ordFrac O`. -/
+/-- *The index on subspaces.* For full lattices {lean}`A`, {lean}`B`, a subspace {lean}`W` of
+{lean}`V` and $`t \in K^x`,
+$`\operatorname{idx}(A \sqcap W, B \sqcap W) \le v(t) \cdot \dim W + \operatorname{length}((tA + B) / B)`,
+with $`v = \log \circ \operatorname{ordFrac}_O`, where $`\operatorname{ordFrac}_O` is
+{name}`Ring.ordFrac` at $`O`. -/
 theorem lengthIndex_inf_le_log_ordFrac_mul_finrank_add [Nontrivial O] {A B : Submodule O V}
     [A.IsFullLattice K] [B.IsFullLattice K] (W : Submodule K V) (t : Kˣ) :
     lengthIndex (A ⊓ W.restrictScalars O) (B ⊓ W.restrictScalars O) ≤
@@ -428,9 +465,11 @@ variable {O : Type*} (K : Type*) {V : Type*} [CommRing O] [IsDomain O]
   [IsDiscreteValuationRing O] [Field K] [Algebra O K] [IsFractionRing O K] [AddCommGroup V]
   [Module K V] [Module O V] [IsScalarTower O K V]
 
-/-- **The index on subspaces over a discrete valuation ring**: for a uniformizer `ϖ` of `O`, an
-integer `d` (of either sign), full lattices `A`, `B` and a subspace `W` of `V`,
-`idx(A ⊓ W, B ⊓ W) ≤ d · dim W + length ((ϖ ^ d A + B) ⧸ B)`, where `t ∈ Kˣ` is `ϖ ^ d`. -/
+/-- *The index on subspaces over a discrete valuation ring*: for a uniformizer {lean}`ϖ` of
+{lean}`O`, an integer {lean}`d` (of either sign), full lattices {lean}`A`, {lean}`B` and a subspace
+{lean}`W` of {lean}`V`,
+$`\operatorname{idx}(A \sqcap W, B \sqcap W) \le d \cdot \dim W + \operatorname{length}((\varpi^d A + B) / B)`,
+where $`t \in K^x` is $`\varpi^d`. -/
 theorem lengthIndex_inf_le_mul_finrank_add {A B : Submodule O V} [A.IsFullLattice K]
     [B.IsFullLattice K] (W : Submodule K V) {ϖ : O} (hϖ : Irreducible ϖ) (d : ℤ) {t : Kˣ}
     (ht : (t : K) = algebraMap O K ϖ ^ d) :

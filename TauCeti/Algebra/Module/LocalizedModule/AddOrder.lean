@@ -8,31 +8,35 @@ module
 public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.RingTheory.Localization.Away.Basic
 import Mathlib.RingTheory.Coprime.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Additive orders in modules over `ℤ[1/m]`
+# Additive orders in modules over $`\mathbb{Z}[1/m]`
 
-On a module over `ℤ[1/m] = Localization.Away m`, multiplication by `m` is injective, since `m` is
-a unit of `ℤ[1/m]`. So it preserves additive orders, and the additive order of an element of
-finite order is prime to `m`. An element killed by a nonzero scalar of `ℤ[1/m]` is killed by a
-nonzero integer, after clearing denominators, so it has finite order prime to `m`. Hence its order
-is invertible in every commutative ring in which `m = 0`. This is what makes the torsion part of a
-uniquely `m`-divisible abelian group invisible to homology with coefficients in which `m = 0`.
+On a module over $`\mathbb{Z}[1/m]`, that is {name}`Localization.Away` $`m`, multiplication by $`m`
+is injective, since $`m` is a unit of $`\mathbb{Z}[1/m]`. So it preserves additive orders, and the
+additive order of an element of finite order is prime to $`m`. An element killed by a nonzero scalar
+of $`\mathbb{Z}[1/m]` is killed by a nonzero integer, after clearing denominators, so it has finite
+order prime to $`m`. Hence its order is invertible in every commutative ring in which $`m = 0`. This
+is what makes the torsion part of a uniquely $`m`-divisible abelian group invisible to homology with
+coefficients in which $`m = 0`.
 
 ## Main results
 
-* `TauCeti.isUnit_addOrderOf_of_smul_eq_zero`: in a `ℤ[1/m]`-module, an element killed by a
-  nonzero scalar has finite additive order prime to `m`, hence a unit of any commutative ring in
-  which `m = 0`.
+* {forward}`TauCeti.isUnit_addOrderOf_of_smul_eq_zero`: in a $`\mathbb{Z}[1/m]`-module, an element
+  killed by a nonzero scalar has finite additive order prime to $`m`, hence a unit of any
+  commutative ring in which $`m = 0`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- **Orders of torsion elements of a `ℤ[1/m]`-module.** An element of a `ℤ[1/m]`-module killed by
-a nonzero scalar has finite additive order prime to `m`. So its order is a unit of every
-commutative ring `k` in which `m = 0`. -/
+/-- *Orders of torsion elements of a $`\mathbb{Z}[1/m]`-module.* An element of a
+$`\mathbb{Z}[1/m]`-module killed by a nonzero scalar has finite additive order prime to {lean}`m`.
+So its order is a unit of every commutative ring {lean}`k` in which $`m = 0`. -/
 theorem isUnit_addOrderOf_of_smul_eq_zero {k : Type*} [CommRing k] {m : ℤ} (hmk : (m : k) = 0)
     {M : Type*} [AddCommGroup M] [Module (Localization.Away m) M] {x : M}
     {r : Localization.Away m} (hr : r ≠ 0) (hx : r • x = 0) : IsUnit (addOrderOf x : k) := by

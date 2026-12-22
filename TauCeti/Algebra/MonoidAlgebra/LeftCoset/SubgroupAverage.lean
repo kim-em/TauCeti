@@ -9,6 +9,8 @@ public import TauCeti.Algebra.MonoidAlgebra.SubgroupCharSum
 import Mathlib.Data.Finsupp.Quotient
 import TauCeti.GroupTheory.Coset.Basic
 
+set_option doc.verso true
+
 /-!
 # Left coset coefficients for the subgroup-average ideal
 
@@ -65,7 +67,7 @@ noncomputable def cosetCoeffLift (hK : IsUnit (Nat.card K : A)) :
   map_smul' c v := Subtype.ext <| MonoidAlgebra.coeff_injective <| Finsupp.ext fun x ↦ by
     simp [coeff_cosetCoeffLiftEquiv]
 
-/-- The lift has at `x` the input coefficient at the left coset `xK`. -/
+/-- The lift has at {lean}`x` the input coefficient at the left coset $`xK`. -/
 @[simp] theorem coeff_cosetCoeffLift (hK : IsUnit (Nat.card K : A)) (v : A[G ⧸ K]) (x : G) :
     (K.cosetCoeffLift hK v : A[G]).coeff x = v.coeff (x : G ⧸ K) :=
   coeff_cosetCoeffLiftEquiv hK v x

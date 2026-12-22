@@ -10,16 +10,18 @@ public import TauCeti.Algebra.Module.GradedModule.Shift
 public import TauCeti.Algebra.Module.GradedModule.TensorProduct.Basic
 public import TauCeti.Algebra.Module.GradedModule.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Reversing internal degrees
 
-Degree reversal replaces the degree-`p` piece by the degree-`-p` piece, keeping the
+Degree reversal replaces the degree-$`p` piece by the degree-$`-p` piece, keeping the
 underlying module and its maps. It reverses shifts and degrees of homogeneous maps,
 commutes with the unsigned tensor product and scalar extension, and is involutive.
 This allows comparison of opposite grading conventions for Frobenius algebras.
 
-The construction uses `InternalGrading.coarsen` along negation, which is bijective:
-no homogeneous summands are merged.
+The construction uses {name (full := TauCeti.InternalGrading.coarsen)}`InternalGrading.coarsen`
+along negation, which is bijective: no homogeneous summands are merged.
 -/
 
 public section
@@ -32,7 +34,7 @@ variable {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
 noncomputable def reverse (G : InternalGrading R M ℤ) : InternalGrading R M ℤ :=
   G.coarsen (fun p ↦ -p)
 
-/-- The degree-`p` piece after reversal is the original degree-`-p` piece. -/
+/-- The degree-{lean}`p` piece after reversal is the original degree-$`-p` piece. -/
 @[simp] theorem reverse_piece (G : InternalGrading R M ℤ) (p : ℤ) :
     G.reverse.piece p = G.piece (-p) := by
   simpa only [reverse, coarsen_piece, neg_neg] using
@@ -100,7 +102,7 @@ open TauCeti
 variable {R M N : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
   [AddCommMonoid N] [Module R N]
 
-/-- Reversing source and target degrees changes degree `d` to degree `-d`. -/
+/-- Reversing source and target degrees changes degree {lean}`d` to degree $`-d`. -/
 theorem isHomogeneous_reverse_iff (f : M →ₗ[R] N)
     (G : InternalGrading R M ℤ) (H : InternalGrading R N ℤ) (d : ℤ) :
     IsHomogeneous f G.reverse.piece H.reverse.piece (-d) ↔

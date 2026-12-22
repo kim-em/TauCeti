@@ -9,13 +9,18 @@ public import Mathlib.Algebra.Category.ModuleCat.Products
 public import Mathlib.Algebra.Category.ModuleCat.Colimits
 public import Mathlib.CategoryTheory.GradedObject
 public import TauCeti.Algebra.Module.GradedModule.Internal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Internal gradings and graded objects
 
 This file compares two presentations of a graded module.
-An `InternalGrading R M ι` presents all degrees inside one total module `M`, while a
-`CategoryTheory.GradedObject ι (ModuleCat R)` presents the homogeneous modules separately.
+An {name (full := TauCeti.InternalGrading)}`InternalGrading` of an $`R`-module $`M` with degrees
+in $`ι` presents all degrees inside one total module $`M`, while a
+{name}`CategoryTheory.GradedObject` indexed by $`ι` with values in {name}`ModuleCat` $`R` presents
+the homogeneous modules separately.
 
 The categorical total of the graded-object presentation of an internal grading is
 canonically isomorphic to the original module. Conversely, a graded object has a canonical
@@ -24,13 +29,14 @@ presentation gives the original object degreewise.
 
 ## Main definitions
 
-* `InternalGrading.toGradedObject`: the family of homogeneous pieces as a Mathlib graded object.
-* `InternalGrading.totalIso`: the canonical isomorphism from its categorical total to the
-  original module.
-* `InternalGrading.ofGradedObject`: the canonical internal grading on the external direct sum of
-  a graded object.
-* `InternalGrading.ofGradedObjectToGradedObjectIso`: the degreewise comparison with the original
-  graded object.
+* {forward (full := TauCeti.InternalGrading.toGradedObject)}`InternalGrading.toGradedObject`: the
+  family of homogeneous pieces as a Mathlib graded object.
+* {forward (full := TauCeti.InternalGrading.totalIso)}`InternalGrading.totalIso`: the canonical
+  isomorphism from its categorical total to the original module.
+* {forward (full := TauCeti.InternalGrading.ofGradedObject)}`InternalGrading.ofGradedObject`: the
+  canonical internal grading on the external direct sum of a graded object.
+* {forward (full := TauCeti.InternalGrading.ofGradedObjectToGradedObjectIso)}`InternalGrading.ofGradedObjectToGradedObjectIso`:
+  the degreewise comparison with the original graded object.
 -/
 
 public section
@@ -78,7 +84,7 @@ section OfGradedObject
 
 variable (R : Type u) [Ring R] (X : GradedObject ι (ModuleCat.{v} R))
 
-/-- The copy of the degree-`p` component inside the external direct sum of a graded object. -/
+/-- The copy of the degree-{lean}`p` component inside the external direct sum of a graded object. -/
 abbrev gradedObjectPiece (p : ι) : Submodule R (⨁ q : ι, X q) :=
   LinearMap.range (DirectSum.lof R ι (fun q ↦ X q) p)
 
@@ -139,16 +145,16 @@ theorem ofGradedObject_piece (p : ι) :
     (ofGradedObject R X).piece p = gradedObjectPiece R X p :=
   (rfl)
 
-/-- Membership in a canonical homogeneous piece is membership in the image of its inclusion.
-This is not `@[simp]`: `simp` already normalizes it via `ofGradedObject_piece` and
-`LinearMap.mem_range`. -/
+/-- Membership in a canonical homogeneous piece is membership in the image of its inclusion. This is
+not {attr}`@[simp]`: {tactic}`simp` already normalizes it via {name}`ofGradedObject_piece` and
+{name}`LinearMap.mem_range`. -/
 theorem mem_ofGradedObject_piece_iff {p : ι} {x : ⨁ q : ι, X q} :
     x ∈ (ofGradedObject R X).piece p ↔ ∃ y, DirectSum.lof R ι (fun q ↦ X q) p y = x := by
   rw [ofGradedObject_piece, LinearMap.mem_range]
 
 /-- The canonical inclusion of a component lands in its homogeneous piece.
-For explicit use: `simp` already finds the inclusion witness after reducing membership to
-`LinearMap.mem_range`. -/
+For explicit use: {tactic}`simp` already finds the inclusion witness after reducing membership to
+{name}`LinearMap.mem_range`. -/
 theorem lof_mem_ofGradedObject_piece (p : ι) (y : X p) :
     DirectSum.lof R ι (fun q ↦ X q) p y ∈ (ofGradedObject R X).piece p :=
   (mem_ofGradedObject_piece_iff R X).2 ⟨y, rfl⟩

@@ -10,6 +10,9 @@ public import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Submodule
 public import Mathlib.RingTheory.Nakayama
 public import TauCeti.Algebra.Module.GradedModule.Generated
 import TauCeti.Algebra.Module.GradedModule.HomogeneousGenerators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded Nakayama and detection of generating degrees
@@ -17,34 +20,36 @@ import TauCeti.Algebra.Module.GradedModule.HomogeneousGenerators
 For a bounded-below internally graded module, the positive-degree part of the algebra cannot
 surject onto the whole module unless the module is zero. More generally, homogeneous generators
 modulo the positive-degree action generate the module itself. In particular, over a nonnegatively
-graded algebra, a bounded-below module is generated in degree `d` exactly when every homogeneous
-piece outside degree `d` lies in `A₊ M`.
+graded algebra, a bounded-below module is generated in degree $`d` exactly when every homogeneous
+piece outside degree $`d` lies in $`A_+ M`.
 
-The last criterion expresses concentration of `M / A₊ M` in degree `d` without choosing a
+The last criterion expresses concentration of $`M / A_+ M` in degree $`d` without choosing a
 presentation of that quotient. It detects the generating degrees of terms of minimal graded
-projective resolutions: maps to modules annihilated by `A₊` see precisely this quotient.
+projective resolutions: maps to modules annihilated by $`A_+` see precisely this quotient.
 Neither projectivity nor semisimplicity is needed for the generation criterion. Boundedness below
 is essential; no finite-generation hypothesis is required when a lower bound is supplied.
 
-The positive-degree action `A₊ M` is itself a homogeneous submodule, stable under degree-zero
-scalars: its degree-`p` components are sums of products `a • y` with `a` of positive degree `i`
-and `y` of degree `p - i`. Over a nonnegatively graded scalar semiring, every finitely generated
-graded `A`-module is automatically bounded below (`exists_piece_eq_bot_of_lt_of_moduleFinite`),
+The positive-degree action $`A_+ M` is itself a homogeneous submodule, stable under degree-zero
+scalars: its degree-$`p` components are sums of products $`a \cdot y` with $`a` of positive degree
+$`i` and $`y` of degree $`p - i`. Over a nonnegatively graded scalar semiring, every finitely
+generated graded $`A`-module is automatically bounded below
+({forward (full := TauCeti.InternalGrading.exists_piece_eq_bot_of_lt_of_moduleFinite)}`exists_piece_eq_bot_of_lt_of_moduleFinite`),
 giving the generating-degree criterion
-`isGeneratedInDegree_iff_piece_le_positive_smul_top_of_moduleFinite` without an explicit bound.
+{forward (full := TauCeti.InternalGrading.isGeneratedInDegree_iff_piece_le_positive_smul_top_of_moduleFinite)}`isGeneratedInDegree_iff_piece_le_positive_smul_top_of_moduleFinite`
+without an explicit bound.
 
 Nakayama's lemma also extends from finitely generated modules to graded modules with finitely
-generated graded pieces, over an arbitrary index set: a homogeneous submodule `N` of
-`M = ⨁ᵢ Mᵢ` with `N + I • M = M`, for `I` in the Jacobson radical, is all of `M`
-(`Submodule.IsHomogeneous.eq_top_of_sup_smul_eq_top`). Taking degree-`i` components gives
-`Mᵢ ≤ N + I • Mᵢ`, and Nakayama's lemma applies in each degree. This is the form used for crystal
-lattices, which are graded by weights with finitely generated weight spaces but are not finitely
-generated.
+generated graded pieces, over an arbitrary index set: a homogeneous submodule $`N` of
+$`M = \bigoplus_i M_i` with $`N + I \cdot M = M`, for $`I` in the Jacobson radical, is all of $`M`
+({forward}`Submodule.IsHomogeneous.eq_top_of_sup_smul_eq_top`). Taking degree-$`i` components gives
+$`M_i \le N + I \cdot M_i`, and Nakayama's lemma applies in each degree. This is the form used for
+crystal lattices, which are graded by weights with finitely generated weight spaces but are not
+finitely generated.
 
 ## References
 
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of graded rings*, Section 2.3, for graded modules.
-* A. Beilinson, V. Ginzburg and W. Soergel, *Koszul duality patterns in representation theory*,
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of graded rings_, Section 2.3, for graded modules.
+* A. Beilinson, V. Ginzburg and W. Soergel, _Koszul duality patterns in representation theory_,
   Section 1.2, for detection of linearity via the generating degrees of minimal resolutions.
 -/
 
@@ -63,8 +68,8 @@ variable {k : Type uk} [Semiring k] {A : Type uA} [Semiring A] [Module k A]
   (𝒜 : ℤ → Submodule k A) [DirectSum.Decomposition 𝒜]
   {G : InternalGrading k M ℤ} [SetLike.GradedSMul 𝒜 G.piece]
 
-/-- Over a nonnegatively graded scalar semiring, an internally graded module finitely generated
-over `A` has grading bounded below: all homogeneous pieces strictly below some degree vanish. -/
+/-- Over a nonnegatively graded scalar semiring, an internally graded module finitely generated over
+{lean}`A` has grading bounded below: all homogeneous pieces strictly below some degree vanish. -/
 theorem exists_piece_eq_bot_of_lt_of_moduleFinite [Module.Finite A M]
     (h𝒜 : ∀ i < 0, 𝒜 i = ⊥) :
     ∃ b : ℤ, ∀ p < b, G.piece p = ⊥ := by
@@ -80,8 +85,8 @@ variable {k : Type uk} [CommSemiring k] {A : Type uA} [Semiring A] [Algebra k A]
   {M : Type uM} [AddCommMonoid M] [Module k M] [Module A M] [IsScalarTower k A M]
   (𝒜 : ℤ → Submodule k A) {G : InternalGrading k M ℤ} [SetLike.GradedSMul 𝒜 G.piece]
 
-/-- The degree-`p` component of an element of `A₊ M` is a sum of products `a • y` with `a` of
-some positive degree `i` and `y` of degree `p - i`. -/
+/-- The degree-{lean}`p` component of an element of $`A_+ M` is a sum of products $`a \cdot y` with
+$`a` of some positive degree $`i` and $`y` of degree $`p - i`. -/
 theorem decompose_mem_span_of_mem_positive_smul_top {x : M}
     (hx : x ∈ (⨆ (i : ℤ) (_ : 0 < i), 𝒜 i) • (⊤ : Submodule k M)) (p : ℤ) :
     (decompose G.piece x p : M) ∈ Submodule.span k
@@ -111,8 +116,8 @@ theorem decompose_mem_span_of_mem_positive_smul_top {x : M}
         S.add_mem ha hb
   · simpa only [decompose_add, DirectSum.add_apply, Submodule.coe_add] using S.add_mem hx hy
 
-/-- A component of `A₊ M` lies in an `A`-submodule if all lower-degree pieces do. The positive
-scalar lowers the degree of the module component needed to compute that component. -/
+/-- A component of $`A_+ M` lies in an {lean}`A`-submodule if all lower-degree pieces do. The
+positive scalar lowers the degree of the module component needed to compute that component. -/
 theorem decompose_mem_of_mem_positive_smul_top (U : Submodule A M) {p : ℤ}
     (hU : ∀ q < p, ∀ x ∈ G.piece q, x ∈ U) {x : M}
     (hx : x ∈ (⨆ (i : ℤ) (_ : 0 < i), 𝒜 i) • (⊤ : Submodule k M)) :
@@ -122,9 +127,9 @@ theorem decompose_mem_of_mem_positive_smul_top (U : Submodule A M) {p : ℤ}
   rintro _ ⟨i, hi, a, -, y, hy, rfl⟩
   exact U.smul_mem a (hU (p - i) (by omega) y hy)
 
-/-- **Graded Nakayama for homogeneous generators.** In a bounded-below graded module, if each
-homogeneous piece lies in the sum of a homogeneous `A`-submodule and the positive-degree action
-on the module, then that submodule is the whole module. This is generation modulo `A₊`. -/
+/-- *Graded Nakayama for homogeneous generators.* In a bounded-below graded module, if each
+homogeneous piece lies in the sum of a homogeneous {lean}`A`-submodule and the positive-degree
+action on the module, then that submodule is the whole module. This is generation modulo $`A_+`. -/
 theorem eq_top_of_piece_le_sup_positive_smul_top (U : Submodule A M)
     (hhom : SetLike.IsHomogeneous G.piece U) (b : ℤ)
     (hbelow : ∀ p < b, G.piece p = ⊥)
@@ -161,7 +166,7 @@ theorem eq_top_of_piece_le_sup_positive_smul_top (U : Submodule A M)
   · have heq : b + (p - b).toNat = p := by omega
     exact pieces (p - b).toNat _ (heq.symm ▸ (decompose G.piece x p).property)
 
-/-- **Graded Nakayama.** A bounded-below graded module satisfying `A₊ M = M` is zero. -/
+/-- *Graded Nakayama.* A bounded-below graded module satisfying $`A_+ M = M` is zero. -/
 theorem subsingleton_of_positive_smul_top_eq_top (b : ℤ)
     (hbelow : ∀ p < b, G.piece p = ⊥)
     (h : (⨆ (i : ℤ) (_ : 0 < i), 𝒜 i) • (⊤ : Submodule k M) = ⊤) :
@@ -175,8 +180,8 @@ theorem subsingleton_of_positive_smul_top_eq_top (b : ℤ)
     have hx : x ∈ (⊥ : Submodule A M) := hbot.symm ▸ Submodule.mem_top
     simpa using hx
 
-/-- **Graded Nakayama below a degree.** In a bounded-below graded module, if every homogeneous
-piece below degree `e` lies in `A₊ M`, then all those pieces vanish. -/
+/-- *Graded Nakayama below a degree.* In a bounded-below graded module, if every homogeneous
+piece below degree {lean}`e` lies in $`A_+ M`, then all those pieces vanish. -/
 theorem piece_eq_bot_of_piece_le_positive_smul_top (b : ℤ) (hbelow : ∀ p < b, G.piece p = ⊥)
     {e : ℤ} (h : ∀ p < e, G.piece p ≤ (⨆ (i : ℤ) (_ : 0 < i), 𝒜 i) • (⊤ : Submodule k M))
     {p : ℤ} (hp : p < e) : G.piece p = ⊥ := by
@@ -193,7 +198,7 @@ theorem piece_eq_bot_of_piece_le_positive_smul_top (b : ℤ) (hbelow : ∀ p < b
         simpa using hy) (h p hp hx)
     rwa [decompose_of_mem_same G.piece hx, Submodule.mem_bot] at hU
 
-/-- The positive-degree action `A₊ M` is a homogeneous submodule. -/
+/-- The positive-degree action $`A_+ M` is a homogeneous submodule. -/
 theorem isHomogeneous_positive_smul_top :
     SetLike.IsHomogeneous G.piece ((⨆ (i : ℤ) (_ : 0 < i), 𝒜 i) • (⊤ : Submodule k M)) := by
   intro p x hx
@@ -203,7 +208,7 @@ theorem isHomogeneous_positive_smul_top :
     Submodule.mem_top
 
 variable {𝒜} in
-/-- Degree-zero scalars preserve the positive-degree action `A₊ M`. -/
+/-- Degree-zero scalars preserve the positive-degree action $`A_+ M`. -/
 theorem smul_mem_positive_smul_top [SetLike.GradedMul 𝒜] {a : A} (ha : a ∈ 𝒜 0) {x : M}
     (hx : x ∈ (⨆ (i : ℤ) (_ : 0 < i), 𝒜 i) • (⊤ : Submodule k M)) :
     a • x ∈ (⨆ (i : ℤ) (_ : 0 < i), 𝒜 i) • (⊤ : Submodule k M) := by
@@ -222,9 +227,9 @@ theorem smul_mem_positive_smul_top [SetLike.GradedMul 𝒜] {a : A} (ha : a ∈ 
 
 variable [DirectSum.Decomposition 𝒜]
 
-/-- A bounded-below module over a nonnegatively graded scalar semiring is generated in degree `d`
-exactly when its homogeneous pieces outside degree `d` lie in `A₊ M`. Equivalently, its quotient
-by the positive-degree action is concentrated in degree `d`. -/
+/-- A bounded-below module over a nonnegatively graded scalar semiring is generated in degree
+{lean}`d` exactly when its homogeneous pieces outside degree {lean}`d` lie in $`A_+ M`.
+Equivalently, its quotient by the positive-degree action is concentrated in degree {lean}`d`. -/
 theorem isGeneratedInDegree_iff_piece_le_positive_smul_top (h𝒜 : ∀ i < 0, 𝒜 i = ⊥)
     (b : ℤ) (hbelow : ∀ p < b, G.piece p = ⊥) (d : ℤ) :
     G.IsGeneratedInDegree A d ↔
@@ -255,7 +260,7 @@ theorem isGeneratedInDegree_iff_piece_le_positive_smul_top_of_finite [Module.Fin
   obtain ⟨b, hb⟩ := G.exists_piece_eq_bot_of_lt_of_finite
   exact isGeneratedInDegree_iff_piece_le_positive_smul_top 𝒜 h𝒜 b hb d
 
-/-- The generating-degree criterion for a module finitely generated over `A` when `𝒜` is
+/-- The generating-degree criterion for a module finitely generated over {lean}`A` when {lean}`𝒜` is
 nonnegatively graded. -/
 theorem isGeneratedInDegree_iff_piece_le_positive_smul_top_of_moduleFinite [Module.Finite A M]
     (h𝒜 : ∀ i < 0, 𝒜 i = ⊥) (d : ℤ) :
@@ -274,10 +279,11 @@ open DirectSum
 variable {R M ι : Type*} [CommRing R] [AddCommGroup M] [Module R M] [DecidableEq ι]
   {ℳ : ι → Submodule R M} [Decomposition ℳ]
 
-/-- **Graded Nakayama for submodules.** Let `M = ⨁ᵢ Mᵢ` be a graded module over a commutative ring
-whose graded pieces `Mᵢ` are finitely generated, and let `I` be an ideal in the Jacobson radical.
-A homogeneous submodule `N` with `N + I • M = M` is all of `M`. The pieces need not be finitely
-many, so `M` itself need not be finitely generated. -/
+/-- *Graded Nakayama for submodules.* Let $`M = \bigoplus_i M_i` be a graded module over a
+commutative ring whose graded pieces $`M_i` are finitely generated, and let {lean}`I` be an ideal in
+the Jacobson radical. A homogeneous submodule {lean}`N` with $`N + I \cdot M = M` is all of
+{lean}`M`. The pieces need not be finitely many, so {lean}`M` itself need not be finitely generated.
+-/
 theorem Submodule.IsHomogeneous.eq_top_of_sup_smul_eq_top {N : Submodule R M}
     (hN : N.IsHomogeneous ℳ) (hfg : ∀ i, (ℳ i).FG) {I : Ideal R} (hI : I ≤ Ring.jacobson R)
     (h : N ⊔ I • ⊤ = ⊤) : N = ⊤ := by

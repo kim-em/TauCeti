@@ -8,60 +8,67 @@ module
 public import Mathlib.GroupTheory.Divisible
 public import TauCeti.Algebra.MonoidAlgebra.Face
 import TauCeti.GroupTheory.Divisible.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points of a semigroup algebra and their decomposition into orbits of faces
 
-Let `M` be a commutative monoid, written additively, and `R[M]` its semigroup algebra over a
-commutative semiring `R`. A point of `Spec R[M]` with values in an `R`-algebra `K` is an
-`R`-algebra homomorphism `φ : R[M] →ₐ[R] K`, and it is determined by the values
-`φ (single a 1)` on the monomials. When `K` has no zero divisors, the exponents `a` whose monomial
-does not vanish at `φ` form a face of `M` (`AddMonoidAlgebra.supportFace φ`): a submonoid that
-contains `a + b` only if it contains `a` and `b`. A point lies on the zero locus of the face ideal
-of a submonoid `F` exactly when its support face is contained in `F`
-(`AddMonoidAlgebra.faceIdeal_le_ker_iff`); for a face `F`, this zero locus is the closed face
-subscheme of `F`.
+Let $`M` be a commutative monoid, written additively, and $`R[M]` its semigroup algebra over a
+commutative semiring $`R`. A point of $`\operatorname{Spec} R[M]` with values in an $`R`-algebra
+$`K` is an $`R`-algebra homomorphism $`\varphi` from $`R[M]` to $`K`, and it is determined by the
+values $`\varphi(\operatorname{single}(a, 1))` on the monomials. When $`K` has no zero divisors, the
+exponents $`a` whose monomial does not vanish at $`\varphi` form a face of $`M`
+($`\operatorname{supportFace}(\varphi)`): a submonoid that contains $`a + b` only if it contains
+$`a` and $`b`. A point lies on the zero locus of the face ideal of a submonoid $`F` exactly when its
+support face is contained in $`F` ({forward}`AddMonoidAlgebra.faceIdeal_le_ker_iff`); for a face
+$`F`, this zero locus is the closed face subscheme of $`F`.
 
-Over a semifield `K`, the points with a given support face `F` are the characters of `F`
-with values in the units of `K`: such a character `ψ` extends by zero outside `F` to the point
-`SaturatedAddSubmonoid.facePoint F ψ`, and every point is obtained in this way from its support
-face (`AddMonoidAlgebra.faceStratumEquiv`). So the points of `Spec R[M]` are the disjoint union over
-the faces `F` of `M` of the character groups of the faces (`AddMonoidAlgebra.pointEquivSigma`).
+Over a semifield $`K`, the points with a given support face $`F` are the characters of $`F` with
+values in the units of $`K`: such a character $`\psi` extends by zero outside $`F` to the point
+$`\operatorname{facePoint}(F, \psi)`, and every point is obtained in this way from its support face
+({forward}`AddMonoidAlgebra.faceStratumEquiv`). So the points of $`\operatorname{Spec} R[M]` are the
+disjoint union over the faces $`F` of $`M` of the character groups of the faces
+({forward}`AddMonoidAlgebra.pointEquivSigma`).
 
-The characters of `M` with values in `Kˣ`, the `K`-points of the torus `Spec R[gp M]`, act on the
-points by multiplying the values on monomials (`AddMonoidAlgebra.smul_algHom_apply_single`), and
-the action preserves support faces. When `M` is cancellative and `Kˣ` is a divisible group, for
-instance when `K` is an algebraically closed field, every character of a face extends to a
-character of `M`. So the torus acts transitively on the points with a given support face, and these
-are exactly the torus orbits (`AddMonoidAlgebra.orbit_eq_faceStratum`). This is the decomposition of
-the geometric points of an affine toric variety into torus orbits, one for each face, here with no
-normality or finite generation hypothesis.
+The characters of $`M` with values in $`K^x`, the $`K`-points of the torus
+$`\operatorname{Spec} R[\operatorname{gp} M]`, act on the points by multiplying the values on
+monomials ({forward}`AddMonoidAlgebra.smul_algHom_apply_single`), and the action preserves support
+faces. When $`M` is cancellative and $`K^x` is a divisible group, for instance when $`K` is an
+algebraically closed field, every character of a face extends to a character of $`M`. So the torus
+acts transitively on the points with a given support face, and these are exactly the torus orbits
+({forward}`AddMonoidAlgebra.orbit_eq_faceStratum`). This is the decomposition of the geometric
+points of an affine toric variety into torus orbits, one for each face, here with no normality or
+finite generation hypothesis.
 
 ## Main definitions
 
-* `AddMonoidAlgebra.supportFace φ`: the face of the exponents whose monomial does not vanish at `φ`.
-* `SaturatedAddSubmonoid.facePoint F ψ`: the point extending a unit-valued character `ψ` of the
-  face `F` by zero.
-* `AddMonoidAlgebra.faceStratum R K F`: the points with support face `F`.
-* `AddMonoidAlgebra.faceStratumEquiv R K F`: the points with support face `F` are the unit-valued
-  characters of `F`.
-* `AddMonoidAlgebra.pointEquivSigma R M K`: the points are the pairs of a face and a unit-valued
+* $`\operatorname{supportFace}(\varphi)`: the face of the exponents whose monomial does not vanish
+  at $`\varphi`.
+* $`\operatorname{facePoint}(F, \psi)`: the point extending a unit-valued character $`\psi` of the
+  face $`F` by zero.
+* {forward}`AddMonoidAlgebra.faceStratum` of $`R`, $`K` and $`F`: the points with support face $`F`.
+* {forward}`AddMonoidAlgebra.faceStratumEquiv` of $`R`, $`K` and $`F`: the points with support face
+  $`F` are the unit-valued characters of $`F`.
+* $`\operatorname{pointEquivSigma}(R, M, K)`: the points are the pairs of a face and a unit-valued
   character of it.
-* The action of the characters `Multiplicative M →* Kˣ` on the points.
+* The action of the characters (monoid homomorphisms from $`\operatorname{Multiplicative} M` to
+  $`K^x`) on the points.
 
 ## Main results
 
-* `AddMonoidAlgebra.faceIdeal_le_ker_iff`: a point lies on the zero locus of the face ideal of `F`
-  exactly when its support face is contained in `F`.
-* `AddMonoidAlgebra.supportFace_smul`: the torus action preserves support faces.
-* `AddMonoidAlgebra.exists_smul_eq_of_supportFace_eq` and `AddMonoidAlgebra.orbit_eq_faceStratum`:
-  for cancellative `M` and a semifield `K` with divisible unit group, the torus orbit of a point is
-  the set of points with the same support face.
+* {forward}`AddMonoidAlgebra.faceIdeal_le_ker_iff`: a point lies on the zero locus of the face ideal
+  of $`F` exactly when its support face is contained in $`F`.
+* {forward}`AddMonoidAlgebra.supportFace_smul`: the torus action preserves support faces.
+* {forward}`AddMonoidAlgebra.exists_smul_eq_of_supportFace_eq` and
+  {forward}`AddMonoidAlgebra.orbit_eq_faceStratum`: for cancellative $`M` and a semifield $`K` with
+  divisible unit group, the torus orbit of a point is the set of points with the same support face.
 
 ## References
 
-* B. Sturmfels, *Equations defining toric varieties*, Proposition 1.3.
-* W. Fulton, *Introduction to Toric Varieties*, §3.1.
+* B. Sturmfels, _Equations defining toric varieties_, Proposition 1.3.
+* W. Fulton, _Introduction to Toric Varieties_, §3.1.
 -/
 
 public section
@@ -78,9 +85,9 @@ section SupportFace
 
 variable [CommSemiring K] [Algebra R K] [NoZeroDivisors K] [Nontrivial K]
 
-/-- The **support face** of a point `φ` of `Spec R[M]` with values in a commutative semiring `K`
-without zero divisors: the face of `M` of the exponents `a` whose monomial `single a 1` does not
-vanish at `φ`. -/
+/-- The *support face* of a point {lean}`φ` of $`\operatorname{Spec} R[M]` with values in a
+commutative semiring {lean}`K` without zero divisors: the face of {lean}`M` of the exponents $`a`
+whose monomial {forward_lean}`single a 1` does not vanish at {lean}`φ`. -/
 def supportFace (φ : AddMonoidAlgebra R M →ₐ[R] K) : SaturatedAddSubmonoid M where
   carrier := {a | φ (single a 1) ≠ 0}
   zero_mem' := by simp [← one_def]
@@ -100,9 +107,9 @@ theorem apply_single_eq_zero_of_notMem {φ : AddMonoidAlgebra R M →ₐ[R] K} {
   have h0 : φ (single a 1) = 0 := by simpa using ha
   rw [← mul_one r, ← smul_single', map_smul, h0, smul_zero]
 
-/-- A point lies on the zero locus of the face ideal of a submonoid `F` exactly when its support
-face is contained in `F`: the closed face subscheme of a face `F` consists of the points whose
-support face is a face contained in `F`. -/
+/-- A point lies on the zero locus of the face ideal of a submonoid {lean}`F` exactly when its
+support face is contained in {lean}`F`: the closed face subscheme of a face {lean}`F` consists of
+the points whose support face is a face contained in {lean}`F`. -/
 theorem faceIdeal_le_ker_iff (φ : AddMonoidAlgebra R M →ₐ[R] K) (F : AddSubmonoid M) :
     F.faceIdeal R ≤ RingHom.ker (φ : _ →+* K) ↔ (supportFace φ).toAddSubmonoid ≤ F := by
   rw [AddSubmonoid.faceIdeal_le_iff]
@@ -122,22 +129,23 @@ open AddMonoidAlgebra Multiplicative
 
 variable {R M K : Type*} [CommSemiring R] [AddCommMonoid M] [CommSemiring K] [Algebra R K]
 
-/-- The point of `Spec R[M]` extending a unit-valued character `ψ` of a face `F` by zero: it sends
-`single a r` to `r • ψ a` for `a ∈ F` and to `0` otherwise. It is the restriction to the face
-followed by the point of `Spec R[F]` given by `ψ`. -/
+/-- The point of $`\operatorname{Spec} R[M]` extending a unit-valued character {lean}`ψ` of a face
+{lean}`F` by zero: it sends $`\operatorname{single}(a, r)` to $`r \cdot \psi a` for $`a \in F` and
+to $`0` otherwise. It is the restriction to the face followed by the point of
+$`\operatorname{Spec} R[F]` given by {lean}`ψ`. -/
 noncomputable def facePoint (F : SaturatedAddSubmonoid M) (ψ : Multiplicative F →* Kˣ) :
     AddMonoidAlgebra R M →ₐ[R] K :=
   (lift R K F ((Units.coeHom K).comp ψ)).comp (F.faceRestriction F.addSaturated R)
 
-/-- The point attached to a character `ψ` of a face takes the value `r • ψ a` at `single a r` for
-`a` in the face. -/
+/-- The point attached to a character {lean}`ψ` of a face takes the value $`r \cdot \psi a` at
+{lean}`single a r` for {lean}`a` in the face. -/
 @[simp]
 theorem facePoint_single_coe (F : SaturatedAddSubmonoid M) (ψ : Multiplicative F →* Kˣ) (a : F)
     (r : R) : F.facePoint ψ (single (a : M) r) = r • (ψ (ofAdd a) : K) := by
   simp [facePoint, F.faceRestriction_single_mem F.addSaturated a r, lift_single]
 
-/-- The form of `SaturatedAddSubmonoid.facePoint_single_coe` for an element `a` of `M` with a
-proof that it lies in the face. -/
+/-- The form of {name}`SaturatedAddSubmonoid.facePoint_single_coe` for an element {lean}`a` of
+{lean}`M` with a proof that it lies in the face. -/
 theorem facePoint_single_of_mem (F : SaturatedAddSubmonoid M) (ψ : Multiplicative F →* Kˣ)
     {a : M} (ha : a ∈ F) (r : R) :
     F.facePoint ψ (single a r) = r • (ψ (ofAdd ⟨a, ha⟩) : K) :=
@@ -175,9 +183,10 @@ section Stratum
 variable [Semifield K] [Algebra R K]
 
 variable (R K) in
-/-- The points of `Spec R[M]` with values in `K` whose support face is `F`. When `M` is
-cancellative and `K` is an algebraically closed field, this is the orbit of the face `F` under the
-torus (`AddMonoidAlgebra.orbit_eq_faceStratum`). -/
+/-- The points of $`\operatorname{Spec} R[M]` with values in {lean}`K` whose support face is
+{lean}`F`. When {lean}`M` is cancellative and {lean}`K` is an algebraically closed field, this is
+the orbit of the face {lean}`F` under the torus ({forward}`AddMonoidAlgebra.orbit_eq_faceStratum`).
+-/
 def faceStratum (F : SaturatedAddSubmonoid M) : Set (AddMonoidAlgebra R M →ₐ[R] K) :=
   {φ | supportFace φ = F}
 
@@ -187,8 +196,9 @@ theorem mem_faceStratum {F : SaturatedAddSubmonoid M} {φ : AddMonoidAlgebra R M
   Iff.rfl
 
 variable (R K) in
-/-- The points with support face `F` are the characters of `F` with values in `Kˣ`: a point is
-sent to its values on the monomials of `F`, and a character to the point extending it by zero. -/
+/-- The points with support face {lean}`F` are the characters of {lean}`F` with values in $`K^x`: a
+point is sent to its values on the monomials of {lean}`F`, and a character to the point extending it
+by zero. -/
 noncomputable def faceStratumEquiv (F : SaturatedAddSubmonoid M) :
     faceStratum R K F ≃ (Multiplicative F →* Kˣ) where
   toFun φ :=
@@ -208,14 +218,15 @@ noncomputable def faceStratumEquiv (F : SaturatedAddSubmonoid M) :
   right_inv ψ := MonoidHom.ext fun a ↦ Units.ext <| by
     simp
 
-/-- The character attached to a point with support face `F` is its value on the monomials of `F`. -/
+/-- The character attached to a point with support face {lean}`F` is its value on the monomials of
+{lean}`F`. -/
 @[simp]
 theorem coe_faceStratumEquiv_apply (F : SaturatedAddSubmonoid M) (φ : faceStratum R K F)
     (a : Multiplicative F) :
     (faceStratumEquiv R K F φ a : K) = φ.val (single (a.toAdd : M) 1) :=
   (rfl)
 
-/-- The point attached to a character of `F` is the point extending it by zero. -/
+/-- The point attached to a character of {lean}`F` is the point extending it by zero. -/
 @[simp]
 theorem coe_faceStratumEquiv_symm_apply (F : SaturatedAddSubmonoid M)
     (ψ : Multiplicative F →* Kˣ) :
@@ -223,9 +234,10 @@ theorem coe_faceStratumEquiv_symm_apply (F : SaturatedAddSubmonoid M)
   (rfl)
 
 variable (R M K) in
-/-- **The decomposition of the points of a semigroup algebra by faces.** The `K`-points of
-`Spec R[M]` are the disjoint union over the faces `F` of `M` of the characters of `F` with values in
-`Kˣ`: a point is sent to its support face and its values there. -/
+/-- *The decomposition of the points of a semigroup algebra by faces.* The {lean}`K`-points of
+$`\operatorname{Spec} R[M]` are the disjoint union over the faces $`F` of {lean}`M` of the
+characters of $`F` with values in $`K^x`: a point is sent to its support face and its values there.
+-/
 noncomputable def pointEquivSigma :
     (AddMonoidAlgebra R M →ₐ[R] K) ≃ Σ F : SaturatedAddSubmonoid M, (Multiplicative F →* Kˣ) :=
   (Equiv.sigmaFiberEquiv supportFace).symm.trans
@@ -251,8 +263,9 @@ section Torus
 
 variable [CommSemiring K] [Algebra R K]
 
-/-- The characters of `M` with values in `Kˣ`, the `K`-points of the torus, act on the `K`-points of
-`Spec R[M]` by multiplying the values on monomials: `(t • φ) (single a r) = t a * φ (single a r)`.
+/-- The characters of {lean}`M` with values in $`K^x`, the {lean}`K`-points of the torus, act on the
+{lean}`K`-points of $`\operatorname{Spec} R[M]` by multiplying the values on monomials:
+$`(t \cdot \varphi)(\operatorname{single}(a, r)) = t(a) \cdot \varphi(\operatorname{single}(a, r))`.
 -/
 noncomputable instance instSMulAlgHom :
     SMul (Multiplicative M →* Kˣ) (AddMonoidAlgebra R M →ₐ[R] K) where
@@ -287,10 +300,11 @@ section Orbit
 
 variable [IsCancelAdd M] [Semifield K] [IsRootableBy Kˣ ℕ] [Algebra R K]
 
-/-- When `M` is cancellative and the units of the semifield `K` form a divisible group, as for an
-algebraically closed field (`TauCeti.IsAlgClosed.unitsIsRootableByNat`), the torus acts transitively
-on the points with a given support face: every character of the face extends to a character of
-`M`. -/
+/-- When {lean}`M` is cancellative and the units of the semifield {lean}`K` form a divisible group,
+as for an algebraically closed field
+({name (scope := "TauCeti.FieldTheory.IsAlgClosed.Units")}`TauCeti.IsAlgClosed.unitsIsRootableByNat`),
+the torus acts transitively on the points with a given support face: every character of the face
+extends to a character of {lean}`M`. -/
 theorem exists_smul_eq_of_supportFace_eq {φ φ' : AddMonoidAlgebra R M →ₐ[R] K}
     (h : supportFace φ = supportFace φ') : ∃ t : Multiplicative M →* Kˣ, t • φ = φ' := by
   set F := supportFace φ
@@ -310,9 +324,10 @@ theorem exists_smul_eq_of_supportFace_eq {φ φ' : AddMonoidAlgebra R M →ₐ[R
   · rw [apply_single_eq_zero_of_notMem _ ha, apply_single_eq_zero_of_notMem _ (by rwa [← h]),
       mul_zero]
 
-/-- **The orbit decomposition.** When `M` is cancellative and the units of the semifield `K` form
-a divisible group, as for an algebraically closed field, the torus orbit of a point of `Spec R[M]`
-is the set of points with the same support face; so the orbits correspond to the faces of `M`. -/
+/-- *The orbit decomposition.* When {lean}`M` is cancellative and the units of the semifield
+{lean}`K` form a divisible group, as for an algebraically closed field, the torus orbit of a point
+of $`\operatorname{Spec} R[M]` is the set of points with the same support face; so the orbits
+correspond to the faces of {lean}`M`. -/
 theorem orbit_eq_faceStratum (φ : AddMonoidAlgebra R M →ₐ[R] K) :
     MulAction.orbit (Multiplicative M →* Kˣ) φ = faceStratum R K (supportFace φ) := by
   ext φ'

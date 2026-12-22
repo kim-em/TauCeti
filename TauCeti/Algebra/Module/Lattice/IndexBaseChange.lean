@@ -12,6 +12,8 @@ import Mathlib.LinearAlgebra.TensorProduct.Quotient
 import TauCeti.LinearAlgebra.TensorProduct.Kernel
 import TauCeti.LinearAlgebra.TensorProduct.Tower
 
+set_option doc.verso true
+
 /-!
 # Length indices under scalar extension
 
@@ -22,8 +24,11 @@ with the ramification index. Thus the signed index, not just the two containment
 of lattices, is compatible with extension of the field of definition.
 
 The lattice-index application is as in Levent Alpöge's formalization of the Riemann hypothesis
-for Dirichlet L-functions, `GlobalTheory.T.extendedData_nonzero_index_places_correspond_alt`
+for Dirichlet L-functions,
+[GlobalTheory.T.extendedData\_nonzero\_index\_places\_correspond\_alt][Alpoge-22]
 ([source](https://github.com/leanprover-community/riemann-hypothesis/tree/40e56ba)).
+
+[Alpoge-22]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AbelianVarietyTheory/Proofs/IwasawaDecomposition/ExtendedDataNonzeroIndexPlacesCorrespondStatement.lean#L22
 -/
 
 public section
@@ -39,8 +44,8 @@ section Local
 
 variable [Flat R S] [IsLocalRing R] [IsLocalRing S] [IsLocalHom (algebraMap R S)]
 
-/-- Scalar extension multiplies a relative quotient length by the `S`-length of `S / 𝔪_R S`.
-This includes infinite lengths. -/
+/-- Scalar extension multiplies a relative quotient length by the {lean}`S`-length of
+$`S / \mathfrak{m}_R S`. This includes infinite lengths. -/
 theorem length_quotient_comap_subtype_baseChange (P Q : Submodule R M) :
     -- Fix the tensor product additive structure before synthesizing the nested quotient.
     letI : AddCommGroup (S ⊗[R] M) := TensorProduct.addCommGroup
@@ -59,8 +64,9 @@ theorem length_quotient_comap_subtype_baseChange (P Q : Submodule R M) :
   exact (eT.trans eQ).length_eq.symm.trans
     (IsLocalRing.length_baseChange R S (P ⧸ Q.comap P.subtype))
 
-/-- The signed index scales by the `S`-length of `S / 𝔪_R S`. No containment between `P` and `Q`
-is required. Infinite lengths use the same `toNat` convention as `lengthIndex`. -/
+/-- The signed index scales by the {lean}`S`-length of $`S / \mathfrak{m}_R S`. No containment
+between {lean}`P` and {lean}`Q` is required. Infinite lengths use the same {name}`ENat.toNat`
+convention as {name}`lengthIndex`. -/
 theorem lengthIndex_baseChange (P Q : Submodule R M) :
     (P.baseChange S).lengthIndex (Q.baseChange S) =
       (length S (S ⧸ (maximalIdeal R).map (algebraMap R S))).toNat * P.lengthIndex Q := by
@@ -70,8 +76,9 @@ theorem lengthIndex_baseChange (P Q : Submodule R M) :
 
 end Local
 
-/-- At a prime `q` over `p` in a flat extension `S/R`, the signed index of the scalar-extended
-submodules is the signed index at `p` multiplied by the ramification index of `q` over `R`. -/
+/-- At a prime {lean}`q` over {lean}`p` in a flat extension $`S/R`, the signed index of the
+scalar-extended submodules is the signed index at {lean}`p` multiplied by the ramification index of
+{lean}`q` over {lean}`R`. -/
 theorem lengthIndex_baseChange_atPrime [Flat R S] (P Q : Submodule R M)
     (p : Ideal R) (q : Ideal S) [p.IsPrime] [q.IsPrime] [q.LiesOver p] :
     ((P.baseChange S).baseChange (Localization.AtPrime q)).lengthIndex

@@ -8,16 +8,20 @@ module
 public import TauCeti.Algebra.Group.Coprime
 public import TauCeti.Algebra.MonoidAlgebra.Twisted.Basic
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Factor sets of finite groups
 
-Multiplying the cocycle identity of a normalized factor set `α` of a finite group `G` over its
-last variable shows that `α ^ |G|` is the coboundary of the row products `g ↦ ∏ t, α g t`
-(`TauCeti.IsFactorSet.prod_mul_pow_card`). Two consequences follow.
+Multiplying the cocycle identity of a normalized factor set $`\alpha` of a finite group $`G` over
+its last variable shows that $`\alpha^{|G|}` is the coboundary of the row products
+$`g \mapsto \prod_t \alpha(g, t)` ({forward}`TauCeti.IsFactorSet.prod_mul_pow_card`). Two
+consequences follow.
 
-* If some power `α ^ m` with `m` coprime to `|G|` is a coboundary, then so is `α` itself
-  (`TauCeti.IsFactorSet.exists_rescale_eq_one_of_pow_eq_coboundary`). No hypothesis on the
+* If some power $`\alpha^m` with $`m` coprime to $`|G|` is a coboundary, then so is $`\alpha` itself
+  ({forward}`TauCeti.IsFactorSet.exists_rescale_eq_one_of_pow_eq_coboundary`). No hypothesis on the
   coefficients is needed: Bézout's identity combines the two coboundaries.
 * Over an algebraically closed field, every normalized factor set of a finite group can be
   rescaled to take values in the roots of unity of order dividing the group order. This gives a
@@ -27,7 +31,7 @@ last variable shows that `α ^ |G|` is the coboundary of the row products `g ↦
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups* (1985), Chapter 2.
+* G. Karpilovsky, _Projective Representations of Finite Groups_ (1985), Chapter 2.
 -/
 
 public section
@@ -38,19 +42,21 @@ section CommSemiring
 
 variable {k G : Type*} [CommSemiring k] [Group G] (α : G → G → kˣ) [IsFactorSet α]
 
-/-- **The row products of a factor set.** Multiplying the cocycle identity over its last variable
-shows that `α ^ |G|` is the coboundary of the row products `g ↦ ∏ t, α g t`. -/
+/-- *The row products of a factor set.* Multiplying the cocycle identity over its last variable
+shows that $`\alpha^{|G|}` is the coboundary of the row products $`g \mapsto \prod_t \alpha(g, t)`.
+-/
 theorem prod_mul_pow_card [Fintype G] (g h : G) :
     (∏ t, α (g * h) t) * α g h ^ Fintype.card G = (∏ t, α h t) * ∏ t, α g t := by
   have hc := congrArg (fun f : G → kˣ ↦ ∏ t, f t) (funext (IsFactorSet.cocycle (α := α) g h))
   have hshift : (∏ t, α g (h * t)) = ∏ t, α g t := Equiv.prod_comp (Equiv.mulLeft h) (α g)
   simpa only [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, hshift] using hc
 
-/-- **A coprime power detects coboundaries.** If a power `α ^ m` of a normalized factor set of a
-group `G` is the coboundary of some cochain `d`, and `m` is coprime to `Nat.card G`, then `α` is
-itself a coboundary: rescaling by a normalized cochain makes it trivial. For finite `G` the cochain
-is `(d ^ u * b ^ v)⁻¹`, where `b` is the row product of `TauCeti.IsFactorSet.prod_mul_pow_card` and
-`u * m + v * |G| = 1`. For infinite `G` we have `Nat.card G = 0`, so `m = 1`. -/
+/-- *A coprime power detects coboundaries.* If a power $`\alpha^m` of a normalized factor set of a
+group {lean}`G` is the coboundary of some cochain {lean}`d`, and {lean}`m` is coprime to
+{lean}`Nat.card G`, then {lean}`α` is itself a coboundary: rescaling by a normalized cochain makes
+it trivial. For finite {lean}`G` the cochain is $`(d^u \cdot b^v)^{-1}`, where $`b` is the row
+product of {name}`TauCeti.IsFactorSet.prod_mul_pow_card` and $`u \cdot m + v \cdot |G| = 1`. For
+infinite {lean}`G` we have {lean}`Nat.card G = 0`, so $`m = 1`. -/
 theorem exists_rescale_eq_one_of_pow_eq_coboundary {m : ℕ} (hm : m.Coprime (Nat.card G))
     (d : G → kˣ) (hd : ∀ g h, α g h ^ m = d g * d h * (d (g * h))⁻¹) :
     ∃ c : G → kˣ, c 1 = 1 ∧ ∀ g h, c g * c h * (c (g * h))⁻¹ * α g h = 1 := by
@@ -79,8 +85,8 @@ variable {k G : Type*} [Field k] [IsAlgClosed k] [Group G]
   (α : G → G → kˣ) [IsFactorSet α]
 
 /-- A normalized factor set of a group over an algebraically closed field can be rescaled by a
-normalized cochain so that every value has order dividing `Nat.card G`. For infinite `G` we have
-`Nat.card G = 0`, and the conclusion is trivial. -/
+normalized cochain so that every value has order dividing {lean}`Nat.card G`. For infinite {lean}`G`
+we have {lean}`Nat.card G = 0`, and the conclusion is trivial. -/
 theorem exists_rescale_pow_card_eq_one :
     ∃ c : G → kˣ, c 1 = 1 ∧ ∀ g h,
       (c g * c h * (c (g * h))⁻¹ * α g h) ^ Nat.card G = 1 := by

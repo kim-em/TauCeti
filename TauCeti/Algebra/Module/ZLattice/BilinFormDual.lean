@@ -12,40 +12,50 @@ import Mathlib.LinearAlgebra.FreeModule.Finite.Quotient
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.Module.Lattice
 import TauCeti.LinearAlgebra.Matrix.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dual lattices for a nondegenerate real bilinear form
 
-Let `B` be a nondegenerate real bilinear form on a finite-dimensional real normed space `V`, and
-let `L` be a full lattice in `V` (`[DiscreteTopology L] [IsZLattice ℝ L]`). The dual
-`L^⊥ = {v : B (v, l) ∈ ℤ for all l ∈ L}` of `L` for `B` is Mathlib's `B.dualSubmodule L`.
-This file records the facts about it that follow from Mathlib's dual-basis description
-(`LinearMap.BilinForm.dualSubmodule_span_of_basis`), since `L` is the `ℤ`-span of a real basis:
+Let $`B` be a nondegenerate real bilinear form on a finite-dimensional real normed space $`V`, and
+let $`L` be a full lattice in $`V` (instances {name}`DiscreteTopology` and {name}`IsZLattice` over
+$`\mathbb{R}` for $`L`). The dual
+$`L^\perp = \{v : B(v, l) \in \mathbb{Z} \text{ for all } l \in L\}` of $`L` for $`B` is Mathlib's
+{name}`LinearMap.BilinForm.dualSubmodule` applied to $`B` and $`L`. This file records the facts
+about it that follow from Mathlib's dual-basis description
+({name}`LinearMap.BilinForm.dualSubmodule_span_of_basis`), since $`L` is the $`\mathbb{Z}`-span of a
+real basis:
 
-* `L^⊥` is the `ℤ`-span of the basis dual, for `B`, to a basis of `L`
-  (`LinearMap.BilinForm.dualSubmodule_eq_span_dualBasis_ofZLatticeBasis`), hence a full lattice
-  (`LinearMap.BilinForm.discreteTopology_dualSubmodule`,
-  `LinearMap.BilinForm.isZLattice_dualSubmodule`). Discreteness only needs `L` to span `V` over
-  `ℝ`: the dual of any such subgroup lies in the dual of the `ℤ`-span of a real basis taken from
-  `L` (`LinearMap.BilinForm.discreteTopology_dualSubmodule_of_span_eq_top`);
-* **double duality**: `L` is the dual of `L^⊥` for the flipped form
-  (`LinearMap.BilinForm.dualSubmodule_flip_dualSubmodule_of_isZLattice`);
-* if `B` is integral on `L`, that is `L ≤ L^⊥`, then `L` has finite index in `L^⊥`
-  (`LinearMap.BilinForm.finite_quotient_dualSubmodule`,
-  `LinearMap.BilinForm.relIndex_dualSubmodule_ne_zero`), so `N L^⊥ ⊆ L` for `N = [L^⊥ : L]`;
-* **covolumes**: for every Haar measure `μ` and every real basis `b₀` of `V`, the product of the
-  covolumes of `L^⊥` and `L` is `μ(F₀)² / |det G₀|`, where `F₀` is the fundamental domain of `b₀`
-  and `G₀` the Gram matrix of `B` in `b₀`
-  (`LinearMap.BilinForm.covolume_dualSubmodule_mul_covolume`). For an inner product and an
-  orthonormal `b₀` this is `ZLattice.covolume_dual`.
+* $`L^\perp` is the $`\mathbb{Z}`-span of the basis dual, for $`B`, to a basis of $`L`
+  ({forward}`LinearMap.BilinForm.dualSubmodule_eq_span_dualBasis_ofZLatticeBasis`), hence a full
+  lattice ({forward}`LinearMap.BilinForm.discreteTopology_dualSubmodule`,
+  {forward}`LinearMap.BilinForm.isZLattice_dualSubmodule`). Discreteness only needs $`L` to span
+  $`V` over $`\mathbb{R}`: the dual of any such subgroup lies in the dual of the $`\mathbb{Z}`-span
+  of a real basis taken from $`L`
+  ({forward}`LinearMap.BilinForm.discreteTopology_dualSubmodule_of_span_eq_top`);
+* *double duality*: $`L` is the dual of $`L^\perp` for the flipped form
+  ({forward}`LinearMap.BilinForm.dualSubmodule_flip_dualSubmodule_of_isZLattice`);
+* if $`B` is integral on $`L`, that is $`L \le L^\perp`, then $`L` has finite index in $`L^\perp`
+  ({forward}`LinearMap.BilinForm.finite_quotient_dualSubmodule`,
+  {forward}`LinearMap.BilinForm.relIndex_dualSubmodule_ne_zero`), so $`N L^\perp \subseteq L` for
+  {forward_lean}`N = [L^⊥ : L]`;
+* *covolumes*: for every Haar measure $`\mu` and every real basis $`b_0` of $`V`, the product of the
+  covolumes of $`L^\perp` and $`L` is $`\mu(F_0)^2 / |\det G_0|`, where $`F_0` is the fundamental
+  domain of $`b_0` and $`G_0` the Gram matrix of $`B` in $`b_0`
+  ({forward}`LinearMap.BilinForm.covolume_dualSubmodule_mul_covolume`). For an inner product and an
+  orthonormal $`b_0` this is
+  {name (scope := "TauCeti.Algebra.Module.ZLattice.Covolume")}`ZLattice.covolume_dual`.
 
-The dual for `-B` is the dual for `B` (`LinearMap.BilinForm.dualSubmodule_neg`, in
-`TauCeti.LinearAlgebra.BilinearForm.Dual.Lattice`), so for an alternating form, whose flip is
-`-B`, double duality reads `(L^⊥)^⊥ = L`.
+The dual for $`-B` is the dual for $`B`
+({name (scope := "TauCeti.LinearAlgebra.BilinearForm.Dual.Lattice")}`LinearMap.BilinForm.dualSubmodule_neg`,
+in {module -checked}`TauCeti.LinearAlgebra.BilinearForm.Dual.Lattice`), so for an alternating form,
+whose flip is $`-B`, double duality reads $`(L^\perp)^\perp = L`.
 
 These are used for the Riemann form of an Appell–Humbert datum in
-`TauCeti.Analysis.Complex.AppellHumbert.Frobenius` and for the alternating dual lattice of
-`TauCeti.NumberTheory.EisensteinKronecker.Dual`.
+{module -checked}`TauCeti.Analysis.Complex.AppellHumbert.Frobenius` and for the alternating dual
+lattice of {module -checked}`TauCeti.NumberTheory.EisensteinKronecker.Dual`.
 -/
 
 public section
@@ -59,9 +69,10 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
 
 include hB
 
-/-- The dual `L^⊥` of a subgroup `L` spanning `V` over `ℝ`, for a nondegenerate form `B`, is
-discrete: it lies in the dual of the `ℤ`-span of a real basis of `V` taken from `L`, which is the
-`ℤ`-span of the basis dual to it for `B`. -/
+/-- The dual $`L^\perp` of a subgroup {lean}`L` spanning {lean}`V` over $`\mathbb{R}`, for a
+nondegenerate form {lean}`B`, is discrete: it lies in the dual of the $`\mathbb{Z}`-span of a real
+basis of {lean}`V` taken from {lean}`L`, which is the $`\mathbb{Z}`-span of the basis dual to it for
+{lean}`B`. -/
 theorem discreteTopology_dualSubmodule_of_span_eq_top
     (hL : Submodule.span ℝ (L : Set V) = ⊤) : DiscreteTopology (B.dualSubmodule L) := by
   classical
@@ -79,21 +90,21 @@ theorem discreteTopology_dualSubmodule_of_span_eq_top
 
 variable [DiscreteTopology L] [IsZLattice ℝ L]
 
-/-- The dual of a full lattice `L` for a nondegenerate form `B` is the `ℤ`-span of the basis dual,
-for `B`, to a basis of `L`. -/
+/-- The dual of a full lattice {lean}`L` for a nondegenerate form {lean}`B` is the
+$`\mathbb{Z}`-span of the basis dual, for {lean}`B`, to a basis of {lean}`L`. -/
 theorem dualSubmodule_eq_span_dualBasis_ofZLatticeBasis {ι : Type*} [Finite ι] [DecidableEq ι]
     (b : Basis ι ℤ L) :
     B.dualSubmodule L = Submodule.span ℤ (Set.range (B.dualBasis hB (b.ofZLatticeBasis ℝ L))) := by
   have h := B.dualSubmodule_span_of_basis (R := ℤ) hB (b.ofZLatticeBasis ℝ L)
   rwa [Basis.ofZLatticeBasis_span] at h
 
-/-- The dual `L^⊥` of a full lattice `L` for a nondegenerate form `B` is discrete, since `L` spans
-`V` over `ℝ`. -/
+/-- The dual $`L^\perp` of a full lattice {lean}`L` for a nondegenerate form {lean}`B` is discrete,
+since {lean}`L` spans {lean}`V` over $`\mathbb{R}`. -/
 theorem discreteTopology_dualSubmodule : DiscreteTopology (B.dualSubmodule L) :=
   B.discreteTopology_dualSubmodule_of_span_eq_top hB L IsZLattice.span_top
 
-/-- The dual `L^⊥` of a full lattice `L` for a nondegenerate form `B` is a full lattice; it is
-discrete by `LinearMap.BilinForm.discreteTopology_dualSubmodule`. -/
+/-- The dual $`L^\perp` of a full lattice {lean}`L` for a nondegenerate form {lean}`B` is a full
+lattice; it is discrete by {name}`LinearMap.BilinForm.discreteTopology_dualSubmodule`. -/
 theorem isZLattice_dualSubmodule [DiscreteTopology (B.dualSubmodule L)] :
     IsZLattice ℝ (B.dualSubmodule L) := by
   classical
@@ -101,8 +112,9 @@ theorem isZLattice_dualSubmodule [DiscreteTopology (B.dualSubmodule L)] :
   rw [B.dualSubmodule_eq_span_dualBasis_ofZLatticeBasis hB L (Free.chooseBasis ℤ L),
     Submodule.span_span_of_tower, Basis.span_eq]
 
-/-- **Double duality.** For a nondegenerate form `B`, a full lattice `L` is the dual of its dual
-`L^⊥` for the flipped form: a vector `v` with `B (a, v) ∈ ℤ` for every `a ∈ L^⊥` lies in `L`. -/
+/-- *Double duality.* For a nondegenerate form {lean}`B`, a full lattice {lean}`L` is the dual of
+its dual $`L^\perp` for the flipped form: a vector $`v` with $`B (a, v) \in \mathbb{Z}` for every
+$`a \in L^\perp` lies in {lean}`L`. -/
 theorem dualSubmodule_flip_dualSubmodule_of_isZLattice :
     B.flip.dualSubmodule (B.dualSubmodule L) = L := by
   classical
@@ -110,8 +122,8 @@ theorem dualSubmodule_flip_dualSubmodule_of_isZLattice :
     ((Free.chooseBasis ℤ L).ofZLatticeBasis ℝ L)
   rwa [Basis.ofZLatticeBasis_span] at h
 
-/-- For a nondegenerate form `B` integral on a full lattice `L`, that is `L ≤ L^⊥`, the lattice `L`
-has finite index in its dual `L^⊥`. -/
+/-- For a nondegenerate form {lean}`B` integral on a full lattice {lean}`L`, that is
+$`L \le L^\perp`, the lattice {lean}`L` has finite index in its dual $`L^\perp`. -/
 theorem finite_quotient_dualSubmodule (hL : L ≤ B.dualSubmodule L) :
     Finite (B.dualSubmodule L ⧸ (L.submoduleOf (B.dualSubmodule L)).toAddSubgroup) := by
   -- `L^⊥` is a full lattice of the same rank as `L`.
@@ -123,18 +135,19 @@ theorem finite_quotient_dualSubmodule (hL : L ≤ B.dualSubmodule L) :
   rw [(Submodule.submoduleOfEquivOfLe hL).finrank_eq, ZLattice.rank ℝ L,
     ZLattice.rank ℝ (B.dualSubmodule L)]
 
-/-- For a nondegenerate form `B` integral on a full lattice `L`, the index `N = [L^⊥ : L]` is not
-zero; Mathlib's `AddSubgroup.nsmul_relIndex_mem` then gives `N L^⊥ ⊆ L`. -/
+/-- For a nondegenerate form {lean}`B` integral on a full lattice {lean}`L`, the index
+{forward_lean}`N = [L^⊥ : L]` is not zero; Mathlib's {name}`AddSubgroup.nsmul_relIndex_mem` then
+gives $`N L^\perp \subseteq L`. -/
 theorem relIndex_dualSubmodule_ne_zero (hL : L ≤ B.dualSubmodule L) :
     L.toAddSubgroup.relIndex (B.dualSubmodule L).toAddSubgroup ≠ 0 := by
   have := B.finite_quotient_dualSubmodule hB L hL
   rw [← Submodule.natCard_quotient_submoduleOf]
   exact Nat.card_pos.ne'
 
-/-- **The covolume of the dual lattice.** For a nondegenerate form `B`, a full lattice `L`, a Haar
-measure `μ` and a real basis `b₀` of `V`, the covolumes of the dual `L^⊥` and of `L` multiply to
-`μ(F₀)² / |det G₀|`, where `F₀` is the fundamental domain of `b₀` and `G₀` the Gram matrix of `B`
-in `b₀`. -/
+/-- *The covolume of the dual lattice.* For a nondegenerate form {lean}`B`, a full lattice
+{lean}`L`, a Haar measure {lean}`μ` and a real basis {lean}`b₀` of {lean}`V`, the covolumes of the
+dual $`L^\perp` and of {lean}`L` multiply to $`\mu(F_0)^2 / |\det G_0|`, where $`F_0` is the
+fundamental domain of {lean}`b₀` and $`G_0` the Gram matrix of {lean}`B` in {lean}`b₀`. -/
 theorem covolume_dualSubmodule_mul_covolume [MeasurableSpace V] [BorelSpace V]
     (μ : Measure V := by volume_tac) [μ.IsAddHaarMeasure] {ι : Type*} [Fintype ι]
     [DecidableEq ι] (b₀ : Basis ι ℝ V) :

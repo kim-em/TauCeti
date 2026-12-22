@@ -9,35 +9,41 @@ public import TauCeti.LinearAlgebra.Quotient.Subquotient
 public import Mathlib.Algebra.Exact.Basic
 public import Mathlib.Data.Fintype.Basic
 import TauCeti.Algebra.Module.Submodule.Quotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite filtrations with prescribed factors
 
-Let `V i`, for `i : ι`, be modules over a ring `A`. A submodule `N` of an `A`-module has a
-filtration with factors `s`, for a multiset `s` of indices, if there is a finite chain of
-submodules `0 = F 0 ≤ F 1 ≤ ⋯ ≤ F n = N` with quotients `F (j + 1) / F j ≃ V (μ j)` such that `s`
-consists of the `μ j`, counted with multiplicity. For instance, the standard filtrations of
-highest weight theory are those whose factors are Verma modules.
+Let $`V(i)`, for $`i : \iota`, be modules over a ring $`A`. A submodule $`N` of an $`A`-module has a
+filtration with factors $`s`, for a multiset $`s` of indices, if there is a finite chain of
+submodules $`0 = F 0 \le F 1 \le \cdots \le F n = N` with quotients
+$`F(j + 1) / F(j) \simeq V(\mu(j))` such that $`s` consists of the $`\mu j`, counted with
+multiplicity. For instance, the standard filtrations of highest weight theory are those whose
+factors are Verma modules.
 
-For a module `M` itself, take the submodule `⊤` of `M`. The factors need not be determined by `N`:
-`0 ≤ ℤ` is a filtration of `ℤ` with the factor `ℤ`, and `0 ≤ 2ℤ ≤ ℤ` is one with the factors `ℤ` and
-`ℤ / 2`.
+For a module $`M` itself, take the submodule $`\top` of $`M`. The factors need not be determined by
+$`N`: $`0 \le \mathbb{Z}` is a filtration of $`\mathbb{Z}` with the factor $`\mathbb{Z}`, and
+$`0 \le 2\mathbb{Z} \le \mathbb{Z}` is one with the factors $`\mathbb{Z}` and $`\mathbb{Z} / 2`.
 
 ## Main definitions
 
-* `Submodule.HasFiltrationFactors`: the submodule `N` has a filtration with factors `s`. The
-  definition is inductive: each step adds one factor at the top.
+* {forward}`Submodule.HasFiltrationFactors`: the submodule $`N` has a filtration with factors $`s`.
+  The definition is inductive: each step adds one factor at the top.
 
 ## Main results
 
-* `Submodule.hasFiltrationFactors_iff_exists_chain`: the definition in terms of chains.
-* `Submodule.hasFiltrationFactors_zero_iff`, `Submodule.hasFiltrationFactors_singleton_iff` and
-  `Submodule.hasFiltrationFactors_top_singleton_iff`: filtrations with no factor and with one.
-* `Submodule.HasFiltrationFactors.map`, `Submodule.HasFiltrationFactors.comap` and
-  `LinearEquiv.hasFiltrationFactors_top_iff`: images under injective maps, preimages under
+* {forward}`Submodule.hasFiltrationFactors_iff_exists_chain`: the definition in terms of chains.
+* {forward}`Submodule.hasFiltrationFactors_zero_iff`,
+  {forward}`Submodule.hasFiltrationFactors_singleton_iff` and
+  {forward}`Submodule.hasFiltrationFactors_top_singleton_iff`: filtrations with no factor and with
+  one.
+* {forward}`Submodule.HasFiltrationFactors.map`, {forward}`Submodule.HasFiltrationFactors.comap` and
+  {forward}`LinearEquiv.hasFiltrationFactors_top_iff`: images under injective maps, preimages under
   surjective maps, and invariance under linear equivalences.
-* `Submodule.HasFiltrationFactors.add_of_exact`: in a short exact sequence, the factors of the two
-  ends are together the factors of a filtration of the middle term.
+* {forward}`Submodule.HasFiltrationFactors.add_of_exact`: in a short exact sequence, the factors of
+  the two ends are together the factors of a filtration of the middle term.
 -/
 
 public section
@@ -47,15 +53,16 @@ namespace Submodule
 variable {A : Type*} [Ring A] {ι : Type*} (V : ι → Type*) [∀ i, AddCommGroup (V i)]
   [∀ i, Module A (V i)]
 
-/-- `N.HasFiltrationFactors V s` means that the submodule `N` has a finite filtration with factors
-the modules `V i` for `i` in the multiset `s`, counted with multiplicity: a chain of submodules from
-`0` to `N` whose successive quotients are isomorphic to these modules, in some order. See
-`Submodule.hasFiltrationFactors_iff_exists_chain` for the chain. -/
+/-- {name}`Submodule.HasFiltrationFactors` applied to $`N`, {lean}`V` and $`s` means that the
+submodule $`N` has a finite filtration with factors the modules $`V(i)` for $`i` in the multiset
+$`s`, counted with multiplicity: a chain of submodules from $`0` to $`N` whose successive quotients
+are isomorphic to these modules, in some order. See
+{forward}`Submodule.hasFiltrationFactors_iff_exists_chain` for the chain. -/
 inductive HasFiltrationFactors {M : Type*} [AddCommGroup M] [Module A M] :
     Submodule A M → Multiset ι → Prop
   /-- The zero submodule has the filtration without factors. -/
   | bot : HasFiltrationFactors ⊥ 0
-  /-- A filtration of `P` extends by one step to every `Q ≥ P` with `Q / P ≃ V i`. -/
+  /-- A filtration of {lean}`P` extends by one step to every $`Q \ge P` with $`Q / P \simeq V i`. -/
   | step {P Q : Submodule A M} {s : Multiset ι} {i : ι} (hP : HasFiltrationFactors P s)
       (hPQ : P ≤ Q) (e : Q.Subquotient P ≃ₗ[A] V i) : HasFiltrationFactors Q (i ::ₘ s)
 
@@ -71,8 +78,8 @@ theorem hasFiltrationFactors_zero_iff : N.HasFiltrationFactors V 0 ↔ N = ⊥ :
   | bot => rfl
   | step => exact absurd hs (Multiset.zero_ne_cons)
 
-/-- A submodule has a filtration with the single factor `V i` if and only if it is isomorphic to
-`V i`. -/
+/-- A submodule has a filtration with the single factor {lean}`V i` if and only if it is isomorphic
+to {lean}`V i`. -/
 @[simp]
 theorem hasFiltrationFactors_singleton_iff {i : ι} :
     N.HasFiltrationFactors V {i} ↔ Nonempty (N ≃ₗ[A] V i) := by
@@ -91,8 +98,8 @@ theorem hasFiltrationFactors_singleton_iff {i : ι} :
   · rintro ⟨e⟩
     exact .step .bot bot_le (e₀.trans e)
 
-/-- A module has a filtration with the single factor `V i` if and only if it is isomorphic to
-`V i`. -/
+/-- A module has a filtration with the single factor {lean}`V i` if and only if it is isomorphic to
+{lean}`V i`. -/
 theorem hasFiltrationFactors_top_singleton_iff {i : ι} :
     (⊤ : Submodule A M).HasFiltrationFactors V {i} ↔ Nonempty (M ≃ₗ[A] V i) :=
   hasFiltrationFactors_singleton_iff.trans
@@ -107,8 +114,9 @@ theorem HasFiltrationFactors.map (h : N.HasFiltrationFactors V s) {f : M →ₗ[
   | step _ hPQ e ih =>
     exact .step ih (map_mono hPQ) ((f.mapSubquotientEquivOfInjective hf _ _).trans e)
 
-/-- If a submodule has a filtration with factors `s`, and the kernel of a surjective linear map has
-one with factors `t`, then the preimage of the submodule has one with factors `s + t`. -/
+/-- If a submodule has a filtration with factors {lean}`s`, and the kernel of a surjective linear
+map has one with factors {lean}`t`, then the preimage of the submodule has one with factors
+$`s + t`. -/
 theorem HasFiltrationFactors.comap {N : Submodule A M'} (h : N.HasFiltrationFactors V s)
     {f : M →ₗ[A] M'} (hf : Function.Surjective f)
     (hker : (LinearMap.ker f).HasFiltrationFactors V t) :
@@ -125,8 +133,9 @@ theorem _root_.LinearEquiv.hasFiltrationFactors_top_iff (e : M ≃ₗ[A] M') :
       (⊤ : Submodule A M').HasFiltrationFactors V s :=
   ⟨fun h ↦ by simpa using h.map e.injective, fun h ↦ by simpa using h.map e.symm.injective⟩
 
-/-- In a short exact sequence `0 → M' → M → M'' → 0`, filtrations of `M'` with factors `s` and of
-`M''` with factors `t` give a filtration of `M` with factors `s + t`. -/
+/-- In a short exact sequence $`0 \to M' \to M \to M'' \to 0`, filtrations of {lean}`M'` with
+factors {lean}`s` and of {lean}`M''` with factors {lean}`t` give a filtration of {lean}`M` with
+factors $`s + t`. -/
 theorem HasFiltrationFactors.add_of_exact {f : M' →ₗ[A] M} {g : M →ₗ[A] M''}
     (hf : Function.Injective f) (hg : Function.Surjective g) (hfg : Function.Exact f g)
     (hs : (⊤ : Submodule A M').HasFiltrationFactors V s)
@@ -137,9 +146,9 @@ theorem HasFiltrationFactors.add_of_exact {f : M' →ₗ[A] M} {g : M →ₗ[A] 
   rw [hfg.linearMap_ker_eq, ← map_top]
   exact hs.map hf
 
-/-- A submodule `N` has a filtration with factors `s` if and only if there is a chain of submodules
-`0 = F 0 ≤ F 1 ≤ ⋯ ≤ F n = N` with `F (j + 1) / F j ≃ V (μ j)` for every `j`, where `s` consists of
-the `μ j`, counted with multiplicity. -/
+/-- A submodule {lean}`N` has a filtration with factors {lean}`s` if and only if there is a chain of
+submodules $`0 = F 0 \le F 1 \le \cdots \le F n = N` with $`F(j + 1) / F(j) \simeq V(\mu(j))` for
+every $`j`, where {lean}`s` consists of the $`\mu j`, counted with multiplicity. -/
 theorem hasFiltrationFactors_iff_exists_chain :
     N.HasFiltrationFactors V s ↔
       ∃ (n : ℕ) (F : Fin (n + 1) → Submodule A M) (μ : Fin n → ι), F 0 = ⊥ ∧ F (Fin.last n) = N ∧

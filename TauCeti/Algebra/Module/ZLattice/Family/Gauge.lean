@@ -7,26 +7,31 @@ module
 
 public import TauCeti.Algebra.Module.ZLattice.Family.Action
 public import TauCeti.Geometry.Manifold.ContMDiff.CyclicCorrection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translation gauges and cyclic normalization on a family of tori
 
-A vector-valued section `c : Y → E` changes fibre coordinates on the period quotient by
-`[y, v] ↦ [y, v + c y]`. The equivalence `torusFamilyGauge` has inverse given by `-c`, preserves
-the projection, and depends only on `c` modulo periods. For a `C^n` family and section it is the
-`C^n` diffeomorphism `torusFamilyGaugeDiffeomorph`; over the complex numbers this includes
-biholomorphic coordinate changes.
+A vector-valued section $`c : Y \to E` changes fibre coordinates on the period quotient by
+$`[y, v] \mapsto [y, v + c y]`. The equivalence
+{forward (full := TauCeti.torusFamilyGauge)}`torusFamilyGauge` has inverse given by $`-c`, preserves
+the projection, and depends only on $`c` modulo periods. For a $`C^n` family and section it is the
+$`C^n` diffeomorphism
+{forward (full := TauCeti.torusFamilyGaugeDiffeomorph)}`torusFamilyGaugeDiffeomorph`; over the
+complex numbers this includes biholomorphic coordinate changes.
 
-If a map of the family is represented by `[y, v] ↦ [r y, v + β y]`, conjugating by this gauge
-replaces `β` by `β + c ∘ r - c`. When `r` is cyclic of period dividing `m` and the orbit sum of
-`β` is the period `P y λ`, finite cyclic averaging therefore conjugates the map to
-`[y, v] ↦ [r y, v + (1/m) • P y λ]`. The period family remains varying throughout. The theorem
-takes a vector lift and its orbit-sum equation as input; it does not assert existence of a lift
-for an arbitrary torus-valued section.
+If a map of the family is represented by $`[y, v] \mapsto [r y, v + \beta y]`, conjugating by this
+gauge replaces $`\beta` by $`\beta + c \circ r - c`. When $`r` is cyclic of period dividing $`m` and
+the orbit sum of $`\beta` is the period $`P(y, \lambda)`, finite cyclic averaging therefore
+conjugates the map to $`[y, v] \mapsto [r(y), v + (1/m) \cdot P(y, \lambda)]`. The period family
+remains varying throughout. The theorem takes a vector lift and its orbit-sum equation as input; it
+does not assert existence of a lift for an arbitrary torus-valued section.
 
 ## References
 
-* W. P. Barth, K. Hulek, C. A. M. Peters, A. Van de Ven, *Compact Complex Surfaces*, second
+* W. P. Barth, K. Hulek, C. A. M. Peters, A. Van de Ven, _Compact Complex Surfaces_, second
   edition, Chapter V, section on logarithmic transformations.
 -/
 
@@ -41,8 +46,8 @@ section Algebra
 variable {Y Λ E : Type*} [AddCommGroup Λ] [AddCommGroup E]
   (P : Y → Λ →ₗ[ℤ] E)
 
-/-- Changing fibre coordinates by a vector-valued section, `[y, v] ↦ [y, v + c y]`.
-Its inverse is the coordinate change by `-c`. -/
+/-- Changing fibre coordinates by a vector-valued section, $`[y, v] \mapsto [y, v + c y]`.
+Its inverse is the coordinate change by $`-c`. -/
 def torusFamilyGauge (c : Y → E) :
     letI := periodAddAction P
     AddAction.orbitRel.Quotient Λ (Y × E) ≃ AddAction.orbitRel.Quotient Λ (Y × E) :=
@@ -113,8 +118,8 @@ theorem torusFamilyGauge_eq_iff (c d : Y → E) :
         mem_orbit_periodAddAction_iff, true_and]
       simpa only [add_sub_add_left_eq_sub] using h y
 
-/-- Conjugating a lifted translation by a gauge replaces its section by `β + c ∘ r - c`.
-The map `F` is on the actual period quotient, and `hF` specifies its vector lift. -/
+/-- Conjugating a lifted translation by a gauge replaces its section by $`\beta + c \circ r - c`.
+The map {lean}`F` is on the actual period quotient, and {lean}`hF` specifies its vector lift. -/
 theorem torusFamilyGauge_conj_mk (c β : Y → E) (r : Y → Y)
     (F : letI := periodAddAction P
       AddAction.orbitRel.Quotient Λ (Y × E) → AddAction.orbitRel.Quotient Λ (Y × E))
@@ -141,7 +146,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {EY : Type*} [NormedAddCo
   (hinj : ∀ y, Function.Injective (P y)) {n : ℕ∞ω} [IsManifold I n Y]
   (hP : ∀ l, ContMDiff I 𝓘(𝕜, E) n fun y ↦ P y l)
 
-/-- A `C^n` vector-valued section gives a `C^n` change of coordinates on the torus family.
+/-- A $`C^n` vector-valued section gives a $`C^n` change of coordinates on the torus family.
 For holomorphic periods and section this is a biholomorphism. -/
 noncomputable def torusFamilyGaugeDiffeomorph (c : Y → E)
     (hc : ContMDiff I 𝓘(𝕜, E) n c) :
@@ -158,7 +163,7 @@ noncomputable def torusFamilyGaugeDiffeomorph (c : Y → E)
     contMDiff_invFun := (hc.neg.comp (contMDiff_torusFamilyProjection P hinj hP)).vadd
       contMDiff_id }
 
-/-- The differentiable gauge has the underlying equivalence `torusFamilyGauge`. -/
+/-- The differentiable gauge has the underlying equivalence {name}`torusFamilyGauge`. -/
 @[simp] theorem torusFamilyGaugeDiffeomorph_toEquiv (c : Y → E)
     (hc : ContMDiff I 𝓘(𝕜, E) n c) :
     letI := periodAddAction P
@@ -178,10 +183,10 @@ noncomputable def torusFamilyGaugeDiffeomorph (c : Y → E)
   simp only [Diffeomorph.symm_toEquiv, torusFamilyGaugeDiffeomorph_toEquiv,
     torusFamilyGauge_symm]
 
-/-- A cyclic lifted translation whose orbit sum is the period `P y λ` is conjugate, by a
-`C^n` fibre coordinate change, to translation by `(1/m) • P y λ` over the same base map.
-In particular holomorphic input gives a biholomorphic normalization, without making the period
-family constant. This asserts order dividing `m` for the base map, not exact order. -/
+/-- A cyclic lifted translation whose orbit sum is the period $`P(y, \lambda)` is conjugate, by a
+$`C^n` fibre coordinate change, to translation by $`(1/m) \cdot P(y, \lambda)` over the same base
+map. In particular holomorphic input gives a biholomorphic normalization, without making the period
+family constant. This asserts order dividing {lean}`m` for the base map, not exact order. -/
 theorem exists_torusFamilyGaugeDiffeomorph_cyclic_normalization
     (r : Y → Y) (β : Y → E) {m : ℕ} (l : Λ)
     (hr : ContMDiff I I n r) (hβ : ContMDiff I 𝓘(𝕜, E) n β)

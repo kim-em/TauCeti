@@ -10,36 +10,39 @@ public import Mathlib.LinearAlgebra.Finsupp.VectorSpace
 public import TauCeti.Algebra.DirectSum.Internal
 public import TauCeti.Algebra.Module.GradedModule.Internal
 public import TauCeti.LinearAlgebra.Graded.LinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monomial gradings of free polynomial modules
 
-For an index type `σ` and a degree `deg x k` of each chain `U ^ k x`, the free `R[U]`-module
-`σ →₀ R[U]` carries the internal grading over `R` in which `U ^ k x` has degree `deg x k`
-(`TauCeti.monomialGrading`): it is the grading of its `R`-basis of the chains `U ^ k x` by these
-degrees. Gradings of Floer-type chain complexes over `𝔽₂[U]` are of this form, for example the
-Maslov grading of `CF⁻`, the Alexander grading of the minus knot Floer complex, and the relative
-and absolute gradings of lattice chains.
+For an index type $`\sigma` and a degree $`\deg(x, k)` of each chain $`U^k x`, the free
+$`R[U]`-module $`\sigma \to_0 R[U]` carries the internal grading over $`R` in which $`U^k x` has
+degree $`\deg(x, k)` ({forward}`TauCeti.monomialGrading`): it is the grading of its $`R`-basis of
+the chains $`U^k x` by these degrees. Gradings of Floer-type chain complexes over $`\mathbb{F}_2[U]`
+are of this form, for example the Maslov grading of $`CF^-`, the Alexander grading of the minus knot
+Floer complex, and the relative and absolute gradings of lattice chains.
 
 ## Main definitions
 
-* `TauCeti.monomialGradedPiece`: the span of the chains `U ^ k x` of a given degree.
-* `TauCeti.monomialGrading`: the internal grading with these pieces.
+* {forward}`TauCeti.monomialGradedPiece`: the span of the chains $`U^k x` of a given degree.
+* {forward}`TauCeti.monomialGrading`: the internal grading with these pieces.
 
 ## Main results
 
-* `TauCeti.mem_monomialGradedPiece_iff`: a chain has degree `a` exactly when each of its terms
-  `U ^ k x` has degree `a`.
-* `TauCeti.finite_monomialGradedPiece`: a degree with finitely many chains `U ^ k x` has a finitely
-  generated piece.
-* `TauCeti.X_smul_mem_monomialGradedPiece`: `U` has degree `-d` when it lowers the degree of every
-  chain `U ^ k x` by `d`.
-* `TauCeti.isHomogeneous_monomialGradedPiece`: a map given by polynomial coefficients on the chains
-  `U ^ k x` is homogeneous.
-* `TauCeti.map_mem_of_forall_single_monomial_mem`: an additive map sends a homogeneous chain into a
-  family of submodules once it does so on each chain `a U ^ k x`.
-* `TauCeti.coeff_decompose_monomialGrading`: the degree-`a` component of a chain keeps its terms
-  `U ^ k x` of degree `a`.
+* {forward}`TauCeti.mem_monomialGradedPiece_iff`: a chain has degree $`a` exactly when each of its
+  terms $`U^k x` has degree $`a`.
+* {forward}`TauCeti.finite_monomialGradedPiece`: a degree with finitely many chains $`U^k x` has a
+  finitely generated piece.
+* {forward}`TauCeti.X_smul_mem_monomialGradedPiece`: $`U` has degree $`-d` when it lowers the degree
+  of every chain $`U^k x` by $`d`.
+* {forward}`TauCeti.isHomogeneous_monomialGradedPiece`: a map given by polynomial coefficients on
+  the chains $`U^k x` is homogeneous.
+* {forward}`TauCeti.map_mem_of_forall_single_monomial_mem`: an additive map sends a homogeneous
+  chain into a family of submodules once it does so on each chain $`a U^k x`.
+* {forward}`TauCeti.coeff_decompose_monomialGrading`: the degree-$`a` component of a chain keeps its
+  terms $`U^k x` of degree $`a`.
 -/
 
 public section
@@ -50,14 +53,14 @@ namespace TauCeti
 
 variable (R : Type*) [CommSemiring R] {σ ι : Type*} (deg : σ → ℕ → ι)
 
-/-- The degree-`a` piece of the free `R[U]`-module on `σ` for a degree `deg x k` of each chain
-`U ^ k x`: the `R`-span of the chains `U ^ k x` with `deg x k = a`. -/
+/-- The degree-{lean}`a` piece of the free $`R[U]`-module on {lean}`σ` for a degree $`\deg(x, k)` of
+each chain $`U^k x`: the {lean}`R`-span of the chains $`U^k x` with $`\deg(x, k) = a`. -/
 noncomputable def monomialGradedPiece (a : ι) : Submodule R (σ →₀ R[X]) :=
   Submodule.span R
     (Finsupp.basis (fun _ : σ => basisMonomials R) '' {i | deg i.1 i.2 = a})
 
-/-- The grading of the free `R[U]`-module on `σ` in which `U ^ k x` has degree `deg x k`: the
-grading of its `R`-basis of the chains `U ^ k x` by these degrees. -/
+/-- The grading of the free $`R[U]`-module on {lean}`σ` in which $`U^k x` has degree $`\deg(x, k)`:
+the grading of its {lean}`R`-basis of the chains $`U^k x` by these degrees. -/
 noncomputable def monomialGrading [DecidableEq ι] : InternalGrading R (σ →₀ R[X]) ι where
   piece := monomialGradedPiece R deg
   isInternal := (Finsupp.basis fun _ : σ => basisMonomials R)
@@ -65,7 +68,7 @@ noncomputable def monomialGrading [DecidableEq ι] : InternalGrading R (σ →�
 
 variable {R deg}
 
-/-- The pieces of the monomial grading are spanned by the chains `U ^ k x` of each degree. -/
+/-- The pieces of the monomial grading are spanned by the chains $`U^k x` of each degree. -/
 theorem monomialGradedPiece_eq_span :
     monomialGradedPiece R deg = fun a => Submodule.span R
       (Finsupp.basis (fun _ : σ => basisMonomials R) '' {i | deg i.1 i.2 = a}) :=
@@ -76,21 +79,22 @@ theorem monomialGrading_piece [DecidableEq ι] :
     (monomialGrading R deg).piece = monomialGradedPiece R deg :=
   (rfl)
 
-/-- A chain has degree `a` exactly when each of its terms `U ^ k x` has `deg x k = a`. -/
+/-- A chain has degree {lean}`a` exactly when each of its terms $`U^k x` has $`\deg(x, k) = a`. -/
 @[simp]
 theorem mem_monomialGradedPiece_iff {a : ι} {c : σ →₀ R[X]} :
     c ∈ monomialGradedPiece R deg a ↔ ∀ x (k : ℕ), (c x).coeff k ≠ 0 → deg x k = a := by
   rw [monomialGradedPiece, Module.Basis.mem_span_image]
   simp [Set.subset_def, basisMonomials, Sigma.forall]
 
-/-- **A degree with finitely many monomials has a finite piece.** If only finitely many chains
-`U ^ k x` have degree `a`, the degree-`a` piece is a finitely generated `R`-module. -/
+/-- *A degree with finitely many monomials has a finite piece.* If only finitely many chains
+$`U^k x` have degree {lean}`a`, the degree-{lean}`a` piece is a finitely generated {lean}`R`-module.
+-/
 theorem finite_monomialGradedPiece {a : ι} (hfin : {xk : σ × ℕ | deg xk.1 xk.2 = a}.Finite) :
     Module.Finite R (monomialGradedPiece R deg a) :=
   Module.Finite.span_of_finite R
     ((hfin.preimage (Equiv.sigmaEquivProd σ ℕ).injective.injOn).image _)
 
-/-- The chain `r U ^ k x` has degree `deg x k`. -/
+/-- The chain $`r U^k x` has degree {lean}`deg x k`. -/
 theorem single_monomial_mem_monomialGradedPiece (x : σ) (k : ℕ) (r : R) :
     Finsupp.single x (monomial k r) ∈ monomialGradedPiece R deg (deg x k) := by
   classical
@@ -104,13 +108,14 @@ theorem single_monomial_mem_monomialGradedPiece (x : σ) (k : ℕ) (r : R) :
     · exact (hj rfl).elim
   · simp [Finsupp.single_eq_of_ne hy] at hj
 
-/-- The chain `U ^ k x` has degree `deg x k`. -/
+/-- The chain $`U^k x` has degree {lean}`deg x k`. -/
 theorem single_X_pow_mem_monomialGradedPiece (x : σ) (k : ℕ) :
     Finsupp.single x (X ^ k : R[X]) ∈ monomialGradedPiece R deg (deg x k) := by
   rw [X_pow_eq_monomial]
   exact single_monomial_mem_monomialGradedPiece x k 1
 
-/-- **`U` has degree `-d`** when multiplying a monomial chain by `U` lowers its degree by `d`. -/
+/-- *$`U` has degree $`-d`* when multiplying a monomial chain by $`U` lowers its degree by
+{lean}`d`. -/
 theorem X_smul_mem_monomialGradedPiece [AddGroup ι] {d : ι}
     (hdeg : ∀ x k, deg x (k + 1) = deg x k - d) {a : ι} {c : σ →₀ R[X]}
     (hc : c ∈ monomialGradedPiece R deg a) :
@@ -124,8 +129,9 @@ theorem X_smul_mem_monomialGradedPiece [AddGroup ι] {d : ι}
     rw [hdeg, hc x j hk]
   · exact absurd rfl hk
 
-/-- **A map given by coefficients `coef x y` is homogeneous of degree `d`** when every term `U ^ j`
-of `coef x y` sends `U ^ k x` to `U ^ (k + j) y` of degree `deg x k + d`. -/
+/-- *A map given by coefficients $`\operatorname{coef}(x, y)` is homogeneous of degree {lean}`d`*
+when every term $`U^j` of $`\operatorname{coef}(x, y)` sends $`U^k x` to $`U^{k + j} y` of degree
+$`\deg(x, k) + d`. -/
 theorem isHomogeneous_monomialGradedPiece [Add ι] {d : ι}
     {f : (σ →₀ R[X]) →ₗ[R[X]] σ →₀ R[X]} (coef : σ → σ → R[X])
     (hf : ∀ x y a, f (Finsupp.single x a) y = a * coef x y)
@@ -146,9 +152,9 @@ theorem isHomogeneous_monomialGradedPiece [Add ι] {d : ι}
     rw [hcoef x y k i hj, hi]
   · exact absurd rfl hj
 
-/-- An additive map out of the chains `σ →₀ R[U]` sends a chain into `S a` when every term
-`U ^ k x` of the chain has degree `deg x k = a`, provided it sends each chain `r U ^ k x` into
-`S (deg x k)`. -/
+/-- An additive map out of the chains $`\sigma \to_0 R[U]` sends a chain into {lean}`S a` when every
+term $`U^k x` of the chain has degree $`\deg(x, k) = a`, provided it sends each chain $`r U^k x`
+into $`S(\deg(x, k))`. -/
 theorem map_mem_of_forall_single_monomial_mem {M : Type*} [AddCommMonoid M] [Module R M]
     (f : (σ →₀ R[X]) →+ M) (S : ι → Submodule R M)
     (hf : ∀ x k r, f (Finsupp.single x (monomial k r)) ∈ S (deg x k))
@@ -164,8 +170,9 @@ theorem map_mem_of_forall_single_monomial_mem {M : Type*} [AddCommMonoid M] [Mod
   rw [← hc x k (mem_support_iff.mp hk)]
   exact hf x k _
 
-/-- **The homogeneous components of a chain.** The degree-`a` component of a chain `c` for the
-monomial grading keeps the terms `U ^ k x` of `c` with `deg x k = a` and drops the others. -/
+/-- *The homogeneous components of a chain.* The degree-{lean}`a` component of a chain {lean}`c` for
+the monomial grading keeps the terms $`U^k x` of {lean}`c` with {lean}`deg x k = a` and drops the
+others. -/
 theorem coeff_decompose_monomialGrading [DecidableEq ι] (c : σ →₀ R[X]) (a : ι) (x : σ) (k : ℕ) :
     ((DirectSum.decompose (monomialGrading R deg).piece c a : σ →₀ R[X]) x).coeff k =
       if deg x k = a then (c x).coeff k else 0 := by

@@ -8,26 +8,29 @@ module
 public import Mathlib.Algebra.Module.StablyFree.Basic
 public import Mathlib.RingTheory.LocalRing.Module
 import Mathlib.LinearAlgebra.TensorProduct.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stably free modules over semilocal rings are free
 
-A module `M` over a commutative ring `R` is stably free (`Module.IsStablyFree`) when `M × N` is
-free for some finite free module `N`. Over a semilocal ring, a commutative ring with finitely many
-maximal ideals, every finitely generated stably free module is free. Such a module is projective,
-hence flat, and its rank at a maximal ideal `P`, the dimension of `(R ⧸ P) ⊗[R] M`, is the
-difference of the ranks of the free modules `M × N` and `N`, which does not depend on `P`; a finite
-flat module of constant rank over a semilocal ring is free (Mathlib's
-`Module.free_of_flat_of_finrank_eq`, Stacks 02M9).
+A module $`M` over a commutative ring $`R` is stably free ({name}`Module.IsStablyFree`) when
+$`M \times N` is free for some finite free module $`N`. Over a semilocal ring, a commutative ring
+with finitely many maximal ideals, every finitely generated stably free module is free. Such a
+module is projective, hence flat, and its rank at a maximal ideal $`P`, the dimension of
+$`(R / P) \otimes_{R} M`, is the difference of the ranks of the free modules $`M \times N` and $`N`,
+which does not depend on $`P`; a finite flat module of constant rank over a semilocal ring is free
+(Mathlib's {name}`Module.free_of_flat_of_finrank_eq`, Stacks 02M9).
 
-Over a semilocal ring this is the cancellation that turns a unimodular frame of `Rⁿ`, an `n × k`
-matrix with a left inverse, into the first `k` columns of an invertible matrix: the kernel of the
-left inverse is a complement of the frame, and it is stably free.
+Over a semilocal ring this is the cancellation that turns a unimodular frame of $`R^n`, an
+$`n \times k` matrix with a left inverse, into the first $`k` columns of an invertible matrix: the
+kernel of the left inverse is a complement of the frame, and it is stably free.
 
 ## Main results
 
-* `Module.free_of_isStablyFree_of_finite_maximalSpectrum`: over a commutative ring with finitely
-  many maximal ideals, a finitely generated stably free module is free.
+* {forward}`Module.free_of_isStablyFree_of_finite_maximalSpectrum`: over a commutative ring with
+  finitely many maximal ideals, a finitely generated stably free module is free.
 
 ## References
 

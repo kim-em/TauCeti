@@ -11,6 +11,9 @@ import Mathlib.RingTheory.TensorProduct.IsBaseChangeHom
 import TauCeti.Algebra.Module.ZLattice.BaseChange
 import TauCeti.MeasureTheory.Group.FundamentalDomain.Op
 import TauCeti.LinearAlgebra.Basis.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fundamental domains of integer spans
@@ -19,78 +22,89 @@ This file records geometric properties of the standard fundamental domain associ
 Its convexity makes lattice cells preconnected, so cells crossing the boundary of a set can be
 detected by their intersection with the frontier in lattice-point counting arguments.
 
-The coordinates of a real basis `b` carry any additive Haar measure `μ` to Lebesgue measure on
-`ι → ℝ`, scaled by the measure of the fundamental domain of `b`
-(`Module.Basis.addHaar_eq_measure_fundamentalDomain_mul_volume_image`). Scaling a basis scales
-its fundamental domain, so every nontrivial finite-dimensional real space is tiled by the lattice
-translates of a bounded convex cell of arbitrarily large measure
-(`TauCeti.exists_isAddFundamentalDomain_convex_le_measure`); such tilings turn estimates on one
-cell, with constants depending only on its measure and diameter, into estimates on the whole space.
+The coordinates of a real basis $`b` carry any additive Haar measure $`\mu` to Lebesgue measure on
+$`\iota \to \mathbb{R}`, scaled by the measure of the fundamental domain of $`b`
+({forward}`Module.Basis.addHaar_eq_measure_fundamentalDomain_mul_volume_image`). Scaling a basis
+scales its fundamental domain, so every nontrivial finite-dimensional real space is tiled by the
+lattice translates of a bounded convex cell of arbitrarily large measure
+({forward}`TauCeti.exists_isAddFundamentalDomain_convex_le_measure`); such tilings turn estimates on
+one cell, with constants depending only on its measure and diameter, into estimates on the whole
+space.
 
-It also records basic facts about lattices: a full lattice is the `ℤ`-span of a basis of
-the ambient space, and membership in the pull-back `ZLattice.comap` of a lattice is membership of
-the image. The pull-back `L ∩ V` of a discrete subgroup to a subspace `V` is again discrete, and
-so is the pull-back of a discrete subgroup or of a full lattice along a linear isometry
-equivalence; precomposing a linear map with a linear equivalence likewise preserves discreteness
-and fullness of its range. A discrete subgroup containing a full lattice is a full lattice, and so
-is a discrete subgroup of finite index in one (`IsZLattice.of_relIndex_ne_zero`); conversely, a
+It also records basic facts about lattices: a full lattice is the $`\mathbb{Z}`-span of a basis of
+the ambient space, and membership in the pull-back {name}`ZLattice.comap` of a lattice is membership
+of the image. The pull-back $`L \cap V` of a discrete subgroup to a subspace $`V` is again discrete,
+and so is the pull-back of a discrete subgroup or of a full lattice along a linear isometry
+equivalence; precomposing a linear map with a linear equivalence likewise preserves discreteness and
+fullness of its range. A discrete subgroup containing a full lattice is a full lattice, and so is a
+discrete subgroup of finite index in one ({forward}`IsZLattice.of_relIndex_ne_zero`); conversely, a
 full lattice has finite index in every discrete subgroup containing it
-(`IsZLattice.relIndex_ne_zero_of_le`). At most `dim E` vectors whose integer span contains a full
-lattice are linearly independent (`IsZLattice.linearIndependent_of_le_span`), and a full lattice
-is finite only in the zero space (`IsZLattice.finite_iff_subsingleton`).
+({forward}`IsZLattice.relIndex_ne_zero_of_le`). At most $`\dim E` vectors whose integer span
+contains a full lattice are linearly independent
+({forward}`IsZLattice.linearIndependent_of_le_span`), and a full lattice is finite only in the zero
+space ({forward}`IsZLattice.finite_iff_subsingleton`).
 
-For a finite index type `d`, the integer vectors `d → ℤ` are the standard lattice
-`ℤ^d ⊆ ℝ^d`, so sums over them can be read as sums over that lattice
-(`TauCeti.summable_pi_int_iff_summable_span`).
+For a finite index type $`d`, the integer vectors $`d \to \mathbb{Z}` are the standard lattice
+$`\mathbb{Z}^d \subseteq \mathbb{R}^d`, so sums over them can be read as sums over that lattice
+({forward}`TauCeti.summable_pi_int_iff_summable_span`).
 
 ## Main results
 
-* `ZLattice.isAddFundamentalDomain_op`: a lattice basis parallelepiped is a fundamental domain
-  for right translations.
-* `ZSpan.convex_fundamentalDomain`: the fundamental domain of a real basis is convex.
-* `ZSpan.eq_of_sub_mem_fundamentalDomain`: two integer-span translates placing a point in the
-  fundamental domain are equal.
-* `ZSpan.fundamentalDomain_prod`, `ZSpan.fundamentalDomain_pi_basis`: the fundamental domain of a
-  product basis is the product of the fundamental domains.
-* `Module.Basis.addHaar_eq_measure_fundamentalDomain_mul_volume_image`: `μ s` is the measure of
-  the fundamental domain of `b` times the Lebesgue measure of the coordinate image of `s`.
-* `TauCeti.exists_isAddFundamentalDomain_convex_le_measure`: a finite-dimensional real space is
-  tiled by the lattice translates of a bounded convex cell of arbitrarily large measure.
-* `Module.Basis.mem_span_basisFun_iff`: a point of `ℝ^ι` lies in the standard lattice `ℤ^ι`
-  exactly when it is the coordinate vector of an element of `Λ` in a `ℤ`-basis of `Λ`.
-* `Module.Basis.ofZLatticeBasis_restrictScalars`: the real basis of the lattice `span ℤ (range b)`
-  given by its `ℤ`-basis `b.restrictScalars ℤ` is `b`.
-* `TauCeti.summable_pi_int_iff_summable_span`: for a finite index type `d`, summability over
-  the integer vectors `d → ℤ` is summability over the standard lattice `ℤ^d ⊆ ℝ^d`.
-* `ZLattice.exists_basis_span_eq`: a full lattice is the `ℤ`-span of a basis of the ambient space.
-* `ZLattice.module_free_and_finite_of_injective`: the source of an injective linear map whose
-  range is a full lattice is a free `ℤ`-module of finite rank.
-* `ZLattice.mem_comap`: `x ∈ ZLattice.comap K L e` if and only if `e x ∈ L`.
-* `ZLattice.comap_restrictScalars`: the pull-back along `e` does not depend on the field of scalars.
-* `ZLattice.instDiscreteTopologyComapSubtype`: the restriction `L ∩ V` of a discrete subgroup `L`
-  to a subspace `V` is discrete.
-* `ZLattice.instIsZLatticeComapSpanSubtype`: a discrete subgroup is a full lattice in its span.
-* `ZLattice.instDiscreteTopologyComapLinearIsometryEquiv`,
-  `ZLattice.instIsZLatticeComapLinearIsometryEquiv`: the pull-back of a discrete subgroup, or of a
-  full lattice, along a linear isometry equivalence is again one.
-* `ZLattice.instDiscreteTopologyRangeCompEquiv`, `ZLattice.instIsZLatticeRangeCompEquiv`:
-  precomposing a linear map with a linear equivalence preserves discreteness and fullness of its
-  range.
-* `ZLattice.finiteDimensional_of_isZLattice`: a finitely generated full lattice in a normed
+* {forward}`ZLattice.isAddFundamentalDomain_op`: a lattice basis parallelepiped is a fundamental
+  domain for right translations.
+* {forward}`ZSpan.convex_fundamentalDomain`: the fundamental domain of a real basis is convex.
+* {forward}`ZSpan.eq_of_sub_mem_fundamentalDomain`: two integer-span translates placing a point in
+  the fundamental domain are equal.
+* {forward}`ZSpan.fundamentalDomain_prod`, {forward}`ZSpan.fundamentalDomain_pi_basis`: the
+  fundamental domain of a product basis is the product of the fundamental domains.
+* {forward}`Module.Basis.addHaar_eq_measure_fundamentalDomain_mul_volume_image`: $`\mu s` is the
+  measure of the fundamental domain of $`b` times the Lebesgue measure of the coordinate image of
+  $`s`.
+* {forward}`TauCeti.exists_isAddFundamentalDomain_convex_le_measure`: a finite-dimensional real
+  space is tiled by the lattice translates of a bounded convex cell of arbitrarily large measure.
+* {forward}`Module.Basis.mem_span_basisFun_iff`: a point of $`\mathbb{R}^{\iota}` lies in the
+  standard lattice $`\mathbb{Z}^{\iota}` exactly when it is the coordinate vector of an element of
+  $`\Lambda` in a $`\mathbb{Z}`-basis of $`\Lambda`.
+* {forward}`Module.Basis.ofZLatticeBasis_restrictScalars`: the real basis of the lattice
+  $`\operatorname{span}_{\mathbb{Z}}(\operatorname{range}(b))` given by its $`\mathbb{Z}`-basis $`b`
+  with scalars restricted to $`\mathbb{Z}` is $`b`.
+* {forward}`TauCeti.summable_pi_int_iff_summable_span`: for a finite index type $`d`, summability
+  over the integer vectors $`d \to \mathbb{Z}` is summability over the standard lattice
+  $`\mathbb{Z}^d \subseteq \mathbb{R}^d`.
+* {forward}`ZLattice.exists_basis_span_eq`: a full lattice is the $`\mathbb{Z}`-span of a basis of
+  the ambient space.
+* {forward}`ZLattice.module_free_and_finite_of_injective`: the source of an injective linear map
+  whose range is a full lattice is a free $`\mathbb{Z}`-module of finite rank.
+* {forward}`ZLattice.mem_comap`: $`x` lies in {name}`ZLattice.comap` of $`K`, $`L` and $`e` if and
+  only if $`e x \in L`.
+* {forward}`ZLattice.comap_restrictScalars`: the pull-back along $`e` does not depend on the field
+  of scalars.
+* {forward}`ZLattice.instDiscreteTopologyComapSubtype`: the restriction $`L \cap V` of a discrete
+  subgroup $`L` to a subspace $`V` is discrete.
+* {forward}`ZLattice.instIsZLatticeComapSpanSubtype`: a discrete subgroup is a full lattice in its
+  span.
+* {forward}`ZLattice.instDiscreteTopologyComapLinearIsometryEquiv`,
+  {forward}`ZLattice.instIsZLatticeComapLinearIsometryEquiv`: the pull-back of a discrete subgroup,
+  or of a full lattice, along a linear isometry equivalence is again one.
+* {forward}`ZLattice.instDiscreteTopologyRangeCompEquiv`,
+  {forward}`ZLattice.instIsZLatticeRangeCompEquiv`: precomposing a linear map with a linear
+  equivalence preserves discreteness and fullness of its range.
+* {forward}`ZLattice.finiteDimensional_of_isZLattice`: a finitely generated full lattice in a normed
   space over a normed field forces the space to be finite-dimensional.
-* `ZLattice.det_eq_intCast_det_restrict`: if a real linear map `f` maps a full lattice `L` into
-  itself, `det f` is the integer determinant of its restriction to `L`.
-* `ZLattice.discreteTopology_of_norm_sq_mem_int_mul`: a lattice whose squared norms are all
-  multiples of a positive constant `c` by integers is discrete.
-* `IsZLattice.of_le`: a discrete subgroup containing a full lattice is a full lattice.
-* `IsZLattice.relIndex_ne_zero_of_le`: a full lattice has finite index in every discrete subgroup
-  containing it.
-* `IsZLattice.linearIndependent_of_le_span`: at most `dim E` vectors whose integer span contains a
-  full lattice are linearly independent.
-* `ZLattice.instDiscreteTopologySpanSingleton`: the `ℤ`-span of a single vector in a real normed
-  space is discrete.
-* `AddMonoidHom.exists_continuousLinearMap_eq_on_lattice`: an additive homomorphism from a full
-  lattice into a real topological vector space extends to a continuous `ℝ`-linear map.
+* {forward}`ZLattice.det_eq_intCast_det_restrict`: if a real linear map $`f` maps a full lattice
+  $`L` into itself, $`\det f` is the integer determinant of its restriction to $`L`.
+* {forward}`ZLattice.discreteTopology_of_norm_sq_mem_int_mul`: a lattice whose squared norms are all
+  multiples of a positive constant $`c` by integers is discrete.
+* {forward}`IsZLattice.of_le`: a discrete subgroup containing a full lattice is a full lattice.
+* {forward}`IsZLattice.relIndex_ne_zero_of_le`: a full lattice has finite index in every discrete
+  subgroup containing it.
+* {forward}`IsZLattice.linearIndependent_of_le_span`: at most $`\dim E` vectors whose integer span
+  contains a full lattice are linearly independent.
+* {forward}`ZLattice.instDiscreteTopologySpanSingleton`: the $`\mathbb{Z}`-span of a single vector
+  in a real normed space is discrete.
+* {forward}`AddMonoidHom.exists_continuousLinearMap_eq_on_lattice`: an additive homomorphism from a
+  full lattice into a real topological vector space extends to a continuous $`\mathbb{R}`-linear
+  map.
 -/
 
 public section
@@ -102,7 +116,7 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {ι : Type*}
 
 /-- The fundamental domain of a basis is convex: it is cut out by the conditions
-`b.repr x i ∈ [0, 1)`, one convex condition per coordinate. -/
+$`\operatorname{repr}_b(x)(i) \in [0, 1)`, one convex condition per coordinate. -/
 theorem _root_.ZSpan.convex_fundamentalDomain (β : Basis ι ℝ E) :
     Convex ℝ (ZSpan.fundamentalDomain β) := by
   intro x hx y hy a t ha ht hat
@@ -129,9 +143,9 @@ theorem _root_.ZSpan.eq_of_sub_mem_fundamentalDomain (β : Basis ι ℝ E)
   have h₆ : b < a + 1 := by exact_mod_cast h₄
   rw [show a = b by omega]
 
-/-- The coordinates of a real basis `b` carry an additive Haar measure `μ` to Lebesgue measure on
-`ι → ℝ`, scaled by the measure of the fundamental domain of `b`: every set `s` has
-`μ s = μ (fundamentalDomain b) * volume (b.equivFun '' s)`. -/
+/-- The coordinates of a real basis {lean}`b` carry an additive Haar measure {lean}`μ` to Lebesgue
+measure on $`\iota \to \mathbb{R}`, scaled by the measure of the fundamental domain of {lean}`b`:
+every set {lean}`s` has {lean}`μ s = μ (ZSpan.fundamentalDomain b) * volume (b.equivFun '' s)`. -/
 theorem _root_.Module.Basis.addHaar_eq_measure_fundamentalDomain_mul_volume_image [Fintype ι]
     [MeasurableSpace E] [BorelSpace E] (b : Basis ι ℝ E) (μ : Measure E) [μ.IsAddHaarMeasure]
     (s : Set E) :
@@ -168,8 +182,8 @@ half-open fundamental domains. -/
   ext
   simp [Sum.forall]
 
-/-- The fundamental domain of a product basis `Pi.basis b` is the product of the fundamental
-domains of the factors `b i`. -/
+/-- The fundamental domain of a product basis {lean}`Pi.basis b` is the product of the fundamental
+domains of the factors $`b(i)`. -/
 theorem _root_.ZSpan.fundamentalDomain_pi_basis {η : Type*} [Fintype η] {F : η → Type*}
     [∀ i, NormedAddCommGroup (F i)] [∀ i, NormedSpace ℝ (F i)] {κ : η → Type*}
     (b : ∀ i, Basis (κ i) ℝ (F i)) :
@@ -178,10 +192,10 @@ theorem _root_.ZSpan.fundamentalDomain_pi_basis {η : Type*} [Fintype η] {F : �
   simp [ZSpan.mem_fundamentalDomain, Sigma.forall]
 
 open scoped ENNReal Pointwise in
-/-- **Lattice tilings with large cells.** A nontrivial finite-dimensional real normed space `E`
-is tiled by the translates of a bounded convex set `T` under a countable subgroup `G`, with `T` of
-measure at least any prescribed `M < ∞` for a given additive Haar measure `μ`. One may take for
-`T` the fundamental domain of a basis scaled by a large enough factor. -/
+/-- *Lattice tilings with large cells.* A nontrivial finite-dimensional real normed space {lean}`E`
+is tiled by the translates of a bounded convex set $`T` under a countable subgroup $`G`, with $`T`
+of measure at least any prescribed $`M < \infty` for a given additive Haar measure {lean}`μ`. One
+may take for $`T` the fundamental domain of a basis scaled by a large enough factor. -/
 theorem exists_isAddFundamentalDomain_convex_le_measure [FiniteDimensional ℝ E] [Nontrivial E]
     [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure] {M : ℝ≥0∞}
     (hM : M ≠ ∞) :
@@ -212,8 +226,9 @@ theorem exists_isAddFundamentalDomain_convex_le_measure [FiniteDimensional ℝ E
   simp only [ENNReal.toReal_mul, ← measureReal_def, abs_of_nonneg hLn₀, ENNReal.toReal_ofReal hLn₀]
   nlinarith
 
-/-- A point of `ℝ^ι` lies in the standard lattice `ℤ^ι` exactly when it is the vector of
-coordinates in the `ℤ`-basis `b` of some `l : Λ`, read in `ℝ`. -/
+/-- A point of $`\mathbb{R}^{\iota}` lies in the standard lattice $`\mathbb{Z}^{\iota}` exactly when
+it is the vector of coordinates in the $`\mathbb{Z}`-basis {lean}`b` of some $`l : \Lambda`, read in
+$`\mathbb{R}`. -/
 theorem _root_.Module.Basis.mem_span_basisFun_iff [Finite ι] {Λ : Type*} [AddCommGroup Λ]
     (b : Basis ι ℤ Λ) {x : ι → ℝ} :
     x ∈ Submodule.span ℤ (range (Pi.basisFun ℝ ι)) ↔ ∃ l : Λ, (fun i ↦ (b.repr l i : ℝ)) = x := by
@@ -227,9 +242,11 @@ theorem _root_.Module.Basis.mem_span_basisFun_iff [Finite ι] {Λ : Type*} [AddC
   · rintro ⟨l, rfl⟩ i
     simp
 
-/-- The real basis of the lattice `span ℤ (range b)` determined by its `ℤ`-basis
-`b.restrictScalars ℤ` is `b`; for `b = Pi.basisFun ℝ ι`, the real basis of the standard lattice
-`ℤ^ι` given by its standard `ℤ`-basis is the standard basis of `ι → ℝ`. -/
+/-- The real basis of the lattice $`\operatorname{span}_{\mathbb{Z}}(\operatorname{range}(b))`
+determined by its $`\mathbb{Z}`-basis {lean}`b.restrictScalars ℤ` is {lean}`b`; for
+{lean}`b` the standard basis {lean}`Pi.basisFun ℝ ι`, the real basis of the standard lattice
+$`\mathbb{Z}^{\iota}` given by its standard $`\mathbb{Z}`-basis is the standard basis of
+$`\iota \to \mathbb{R}`. -/
 @[simp]
 theorem _root_.Module.Basis.ofZLatticeBasis_restrictScalars [Finite ι] [FiniteDimensional ℝ E]
     (b : Basis ι ℝ E) :
@@ -237,11 +254,12 @@ theorem _root_.Module.Basis.ofZLatticeBasis_restrictScalars [Finite ι] [FiniteD
   Basis.eq_of_apply_eq fun i ↦ by
     rw [Basis.ofZLatticeBasis_apply, Basis.restrictScalars_apply]
 
-/-- For a finite index type `d`, through `n ↦ (fun i ↦ (n i : ℝ))`, the integer vectors `d → ℤ`
-are the standard lattice `ℤ^d ⊆ ℝ^d`, the `ℤ`-span of the standard basis. So a function on `d → ℝ`
-is summable over the integer vectors exactly when it is summable over that lattice. The
-equivalence is the coordinate map of the integral basis `Module.Basis.restrictScalars ℤ` of the
-standard basis (`Module.Basis.coe_restrictScalars_equivFun_symm`). -/
+/-- For a finite index type {lean}`d`, through {lean}`fun (n : d → ℤ) ↦ (fun i ↦ (n i : ℝ))`, the
+integer vectors $`d \to \mathbb{Z}` are the standard lattice $`\mathbb{Z}^d \subseteq \mathbb{R}^d`,
+the $`\mathbb{Z}`-span of the standard basis. So a function on $`d \to \mathbb{R}` is summable over
+the integer vectors exactly when it is summable over that lattice. The equivalence is the coordinate
+map of the integral basis of the standard basis given by {name}`Module.Basis.restrictScalars`
+with scalars $`\mathbb{Z}` ({name}`Module.Basis.coe_restrictScalars_equivFun_symm`). -/
 theorem summable_pi_int_iff_summable_span {d : Type*} [Finite d] {α : Type*} [AddCommMonoid α]
     [TopologicalSpace α] {f : (d → ℝ) → α} :
     (Summable fun n : d → ℤ ↦ f fun i ↦ (n i : ℝ)) ↔
@@ -269,8 +287,9 @@ theorem mem_comap (K : Type*) [NormedField K] {E F : Type*} [NormedAddCommGroup 
   Iff.rfl
 
 /-- The pull-back of a lattice along a linear map does not depend on the field of scalars: for a
-`K'`-linear map `e` and a field `K` acting compatibly on `K'`, `E` and `F` (for instance
-`ℝ ⊆ ℂ`), pulling back along `e` viewed as a `K`-linear map gives the same subgroup. -/
+{lean}`K'`-linear map {lean}`e` and a field {lean}`K` acting compatibly on {lean}`K'`, {lean}`E` and
+{lean}`F` (for instance $`\mathbb{R} \subseteq \mathbb{C}`), pulling back along {lean}`e` viewed as
+a {lean}`K`-linear map gives the same subgroup. -/
 @[simp]
 theorem comap_restrictScalars (K : Type*) {K' : Type*} [NormedField K] [NormedField K']
     [SMul K K'] {E F : Type*} [NormedAddCommGroup E] [NormedSpace K' E] [NormedSpace K E]
@@ -279,15 +298,15 @@ theorem comap_restrictScalars (K : Type*) {K' : Type*} [NormedField K] [NormedFi
     ZLattice.comap K L (e.restrictScalars K) = ZLattice.comap K' L e := by
   simp only [ZLattice.comap, LinearMap.restrictScalars_trans]
 
-/-- The restriction `L ∩ V` of a discrete subgroup `L` to a subspace `V`, viewed as a subgroup of
-`V`, is discrete. -/
+/-- The restriction $`L \cap V` of a discrete subgroup {lean}`L` to a subspace {lean}`V`, viewed as
+a subgroup of {lean}`V`, is discrete. -/
 instance instDiscreteTopologyComapSubtype {K : Type*} [NormedField K] {E : Type*}
     [NormedAddCommGroup E] [NormedSpace K E] (L : Submodule ℤ E) [DiscreteTopology L]
     (V : Submodule K E) : DiscreteTopology (ZLattice.comap K L V.subtype) :=
   comap_discreteTopology K L continuous_subtypeVal V.injective_subtype
 
-/-- A discrete subgroup `L` is a full lattice in its `K`-span: viewed as a subgroup of
-`span K L`, it spans that space. -/
+/-- A discrete subgroup {lean}`L` is a full lattice in its {lean}`K`-span: viewed as a subgroup of
+$`\operatorname{span}(K, L)`, it spans that space. -/
 instance instIsZLatticeComapSpanSubtype {K : Type*} [NormedField K] {E : Type*}
     [NormedAddCommGroup E] [NormedSpace K E] (L : Submodule ℤ E) [DiscreteTopology L] :
     IsZLattice K (ZLattice.comap K L (Submodule.span K (L : Set E)).subtype) :=
@@ -323,8 +342,8 @@ instance instDiscreteTopologyRangeCompEquiv {R Λ Λ' E : Type*} [Semiring R]
     DiscreteTopology (LinearMap.range (f.comp α.toLinearMap)) :=
   α.range_comp f ▸ inferInstance
 
-/-- Precomposing a `ℤ`-linear map with a `ℤ`-linear equivalence leaves its range unchanged, hence
-preserves `IsZLattice`. -/
+/-- Precomposing a $`\mathbb{Z}`-linear map with a $`\mathbb{Z}`-linear equivalence leaves its range
+unchanged, hence preserves {name}`IsZLattice`. -/
 instance instIsZLatticeRangeCompEquiv {K Λ Λ' E : Type*} [NormedField K]
     [AddCommMonoid Λ] [AddCommMonoid Λ'] [Module ℤ Λ] [Module ℤ Λ']
     [NormedAddCommGroup E] [NormedSpace K E]
@@ -333,18 +352,18 @@ instance instIsZLatticeRangeCompEquiv {K Λ Λ' E : Type*} [NormedField K]
     IsZLattice K (LinearMap.range (f.comp α.toLinearMap)) where
   span_top := by rw [α.range_comp f]; exact IsZLattice.span_top
 
-/-- A finitely generated full lattice in a normed space over a normed field `K` forces the space
-to be finite-dimensional over `K`: finitely many generators span it. -/
+/-- A finitely generated full lattice in a normed space over a normed field {lean}`K` forces the
+space to be finite-dimensional over {lean}`K`: finitely many generators span it. -/
 theorem finiteDimensional_of_isZLattice {K : Type*} [NormedField K] {E : Type*}
     [NormedAddCommGroup E] [NormedSpace K E] (L : Submodule ℤ E) [DiscreteTopology L]
     [IsZLattice K L] [Module.Finite ℤ L] : FiniteDimensional K E :=
   Module.finite_def.2 <| by
     simpa [IsZLattice.span_top] using (Module.Finite.iff_fg.1 ‹Module.Finite ℤ L›).span (A := K)
 
-/-- **The determinant of a lattice-preserving map is an integer.** If `f L ⊆ L` for a full lattice
-`L`, then `det f` is the determinant of the `ℤ`-linear restriction of `f` to `L`: `f` is the base
-change of that restriction (`ZLattice.isBaseChange_subtype`). In infinite dimension both sides are
-`1` by convention. -/
+/-- *The determinant of a lattice-preserving map is an integer.* If $`f L \subseteq L` for a full
+lattice {lean}`L`, then $`\det f` is the determinant of the $`\mathbb{Z}`-linear restriction of
+{lean}`f` to {lean}`L`: {lean}`f` is the base change of that restriction
+({name}`ZLattice.isBaseChange_subtype`). In infinite dimension both sides are $`1` by convention. -/
 theorem det_eq_intCast_det_restrict {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (L : Submodule ℤ E) [DiscreteTopology L] [IsZLattice ℝ L] {f : E →ₗ[ℝ] E}
     (hf : ∀ l ∈ L, f l ∈ L) :
@@ -363,8 +382,10 @@ theorem det_eq_intCast_det_restrict {E : Type*} [NormedAddCommGroup E] [NormedSp
   conv_lhs => rw [← hg]
   rw [IsBaseChange.det_endHom, eq_intCast]
 
-/-- A lattice whose squared norms are all multiples `c m` (`m : ℤ`) of a constant `c > 0` is
-discrete: a nonzero vector has squared norm at least `c`, hence norm at least `√c`. -/
+/-- A lattice whose squared norms are all multiples $`c m` ($`m : \mathbb{Z}`) of a constant
+$`c > 0` is discrete: a nonzero vector has squared norm at least {lean}`c`, hence norm at least
+$`\sqrt{c}`.
+-/
 theorem discreteTopology_of_norm_sq_mem_int_mul {E : Type*} [NormedAddCommGroup E]
     {L : Submodule ℤ E} {c : ℝ} (hc : 0 < c) (h : ∀ x ∈ L, ∃ m : ℤ, ‖x‖ ^ 2 = c * m) :
     DiscreteTopology L := by
@@ -379,7 +400,7 @@ theorem discreteTopology_of_norm_sq_mem_int_mul {E : Type*} [NormedAddCommGroup 
   have h1 : c ≤ ‖(y : E)‖ ^ 2 := by nlinarith
   exact (Real.sqrt_le_iff.2 ⟨hy0.le, h1⟩).trans_eq (Submodule.norm_coe y).symm
 
-/-- The `ℤ`-span of a single vector in a real normed space has the discrete topology. -/
+/-- The $`\mathbb{Z}`-span of a single vector in a real normed space has the discrete topology. -/
 instance instDiscreteTopologySpanSingleton {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (v : E) : DiscreteTopology (Submodule.span ℤ {v}) :=
   let _ : NormedSpace ℚ E := NormedSpace.restrictScalars ℚ ℝ E
@@ -407,8 +428,8 @@ theorem _root_.IsZLattice.of_relIndex_ne_zero {K : Type*} [NormedField K] [CharZ
   rw [hx']
   exact Submodule.smul_mem _ _ (Submodule.subset_span hmem.1)
 
-/-- **A full lattice has finite index in every discrete subgroup containing it.** Both are free of
-rank `dim E`, so the quotient is finite. -/
+/-- *A full lattice has finite index in every discrete subgroup containing it.* Both are free of
+rank $`\dim E`, so the quotient is finite. -/
 theorem _root_.IsZLattice.relIndex_ne_zero_of_le {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] {L₁ L₂ : Submodule ℤ E} [DiscreteTopology L₁]
     [IsZLattice ℝ L₁] [DiscreteTopology L₂] (h : L₁ ≤ L₂) :
@@ -424,9 +445,9 @@ theorem _root_.IsZLattice.relIndex_ne_zero_of_le {E : Type*} [NormedAddCommGroup
   have : Finite (L₂.toAddSubgroup ⧸ L₁.toAddSubgroup.addSubgroupOf L₂.toAddSubgroup) := hfin
   exact AddSubgroup.index_ne_zero_of_finite
 
-/-- **At most `dim E` vectors whose integer span contains a full lattice are independent.** If the
-integer span of a family of at most `dim E` vectors contains a full lattice `L`, the family spans
-`E` over `K`, as `L` does, so it is linearly independent over `K`. -/
+/-- *At most $`\dim E` vectors whose integer span contains a full lattice are independent.* If the
+integer span of a family of at most $`\dim E` vectors contains a full lattice {lean}`L`, the family
+spans {lean}`E` over {lean}`K`, as {lean}`L` does, so it is linearly independent over {lean}`K`. -/
 theorem _root_.IsZLattice.linearIndependent_of_le_span {K : Type*} [NormedField K] {E : Type*}
     [NormedAddCommGroup E] [NormedSpace K E] {L : Submodule ℤ E} [DiscreteTopology L]
     [IsZLattice K L] {ι : Type*} [Fintype ι] {v : ι → E} (hcard : Fintype.card ι ≤ finrank K E)
@@ -436,8 +457,8 @@ theorem _root_.IsZLattice.linearIndependent_of_le_span {K : Type*} [NormedField 
     exact fun x hx ↦ Submodule.span_le_restrictScalars ℤ K _ (hv hx)
   exact linearIndependent_of_top_le_span_of_card_le_finrank hspan hcard
 
-/-- **A full lattice over a field of characteristic zero is finite exactly when the space is
-zero.** -/
+/-- *A full lattice over a field of characteristic zero is finite exactly when the space is
+zero.* -/
 theorem _root_.IsZLattice.finite_iff_subsingleton {K : Type*} [NormedField K] [CharZero K]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace K E] (L : Submodule ℤ E) [DiscreteTopology L]
     [IsZLattice K L] : Finite L ↔ Subsingleton E := by
@@ -457,8 +478,8 @@ variable (K : Type*) [NormedField K] [LinearOrder K] [IsStrictOrderedRing K] [Ha
   [FloorRing K] {E : Type u} [NormedAddCommGroup E] [NormedSpace K E] [FiniteDimensional K E]
   [ProperSpace E]
 
-/-- A full lattice is the `ℤ`-span of a `K`-basis of the ambient space, indexed by a finite
-type. -/
+/-- A full lattice is the $`\mathbb{Z}`-span of a {lean}`K`-basis of the ambient space, indexed by a
+finite type. -/
 theorem exists_basis_span_eq (L : Submodule ℤ E) [DiscreteTopology L] [IsZLattice K L] :
     ∃ (ι : Type u) (_ : Fintype ι) (_ : DecidableEq ι) (b : Basis ι K E),
       Submodule.span ℤ (Set.range b) = L :=
@@ -467,8 +488,9 @@ theorem exists_basis_span_eq (L : Submodule ℤ E) [DiscreteTopology L] [IsZLatt
   ⟨_, inferInstance, Classical.decEq _, (Free.chooseBasis ℤ L).ofZLatticeBasis K L,
     (Free.chooseBasis ℤ L).ofZLatticeBasis_span K L⟩
 
-/-- An injective `ℤ`-linear map into a real vector space whose range is a full lattice makes its
-source a free `ℤ`-module of finite rank: the source is isomorphic to a lattice. -/
+/-- An injective $`\mathbb{Z}`-linear map into a real vector space whose range is a full lattice
+makes its source a free $`\mathbb{Z}`-module of finite rank: the source is isomorphic to a lattice.
+-/
 theorem module_free_and_finite_of_injective {Λ : Type*} [AddCommGroup Λ] (f : Λ →ₗ[ℤ] E)
     (hf : Function.Injective f) [DiscreteTopology (LinearMap.range f)]
     [IsZLattice K (LinearMap.range f)] : Module.Free ℤ Λ ∧ Module.Finite ℤ Λ :=
@@ -481,9 +503,10 @@ end ZLattice
 
 namespace AddMonoidHom
 
-/-- Every additive homomorphism `F : L →+ W` from a full lattice `L` of a finite-dimensional real
-normed space `E` into a real topological vector space `W` extends to a continuous `ℝ`-linear map
-`E →L[ℝ] W` via the base-change universal property of the lattice inclusion. -/
+/-- Every additive homomorphism {lean}`F : L →+ W` from a full lattice {lean}`L` of a
+finite-dimensional real normed space {lean}`E` into a real topological vector space {lean}`W`
+extends to a continuous $`\mathbb{R}`-linear map {lean}`E →L[ℝ] W` via the base-change universal
+property of the lattice inclusion. -/
 theorem exists_continuousLinearMap_eq_on_lattice {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] {L : Submodule ℤ E} [DiscreteTopology L]
     [IsZLattice ℝ L] {W : Type*} [AddCommGroup W] [Module ℝ W] [TopologicalSpace W]

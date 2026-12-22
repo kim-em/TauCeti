@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Module.GradedModule.Internal
 public import TauCeti.LinearAlgebra.DirectSum.Basis
 public import TauCeti.Algebra.Homology.EulerCharacteristic.GradedDimension
 
+set_option doc.verso true
+
 /-!
 # Counting homogeneous basis vectors
 

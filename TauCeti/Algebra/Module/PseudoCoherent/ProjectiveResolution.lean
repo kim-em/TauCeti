@@ -10,41 +10,45 @@ public import Mathlib.CategoryTheory.Preadditive.Projective.Resolution
 public import TauCeti.Algebra.Module.PseudoCoherent.TwoOutOfThree
 
 import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudocoherence from resolutions by finitely generated projective modules
 
-By definition, a module `M` over a ring `R` is `m`-pseudocoherent
-(`TauCeti.Huber.IsPseudoCoherentOver R M m`) when it has a resolution
-`⋯ → F₁ → F₀ → M → 0` by finite free modules that is exact at `M, F₀, …, F_{m-1}`. This file shows
-that finite free modules can be replaced by arbitrary finitely generated projective ones, and that
-the module in degree `m` need not even be projective: a resolution `⋯ → P₁ → P₀ → M → 0`, exact at
-`M, P₀, …, P_{m-1}`, in which `P₀, …, P_m` are finitely generated and `P₀, …, P_{m-1}` are
-projective, already makes `M` `m`-pseudocoherent
-(`TauCeti.Huber.IsPseudoCoherentOver.of_exact`). In particular a projective resolution of `M` whose
-terms in degrees at most `m` are finitely generated does
-(`CategoryTheory.ProjectiveResolution.isPseudoCoherentOver`).
+By definition, a module $`M` over a ring $`R` is $`m`-pseudocoherent
+({name}`TauCeti.Huber.IsPseudoCoherentOver` applied to $`R`, $`M` and $`m`) when it has a resolution
+$`\cdots \to F_1 \to F_0 \to M \to 0` by finite free modules that is exact at
+$`M, F_0, \ldots, F_{m-1}`. This file shows that finite free modules can be replaced by arbitrary
+finitely generated projective ones, and that the module in degree $`m` need not even be projective:
+a resolution $`\cdots \to P_1 \to P_0 \to M \to 0`, exact at $`M, P_0, \ldots, P_{m-1}`, in which
+$`P_0, \ldots, P_m` are finitely generated and $`P_0, \ldots, P_{m-1}` are projective, already makes
+$`M` $`m`-pseudocoherent ({forward}`TauCeti.Huber.IsPseudoCoherentOver.of_exact`). In particular a
+projective resolution of $`M` whose terms in degrees at most $`m` are finitely generated does
+({forward}`CategoryTheory.ProjectiveResolution.isPseudoCoherentOver`).
 
 This is how pseudocoherence is read off a resolution that arises naturally rather than from a
 choice of finite free covers: for instance the cellular chains of the universal cover of a
-`K(G, 1)` CW complex form a projective resolution of the trivial module over the group ring, with
+$`K(G, 1)` CW complex form a projective resolution of the trivial module over the group ring, with
 finitely generated terms in every degree in which the complex has finitely many cells.
 
-The proof runs along the syzygies: the kernel `Kᵢ` of the differential out of `Pᵢ` is the cokernel
-of the inclusion `Kᵢ₊₁ → Pᵢ₊₁`, so `TauCeti.Huber.IsPseudoCoherentOver.cokernel` raises the degree
-of pseudocoherence by one at each step down the resolution.
+The proof runs along the syzygies: the kernel $`K_i` of the differential out of $`P_i` is the
+cokernel of the inclusion $`K_{i+1} \to P_{i+1}`, so
+{name}`TauCeti.Huber.IsPseudoCoherentOver.cokernel` raises the degree of pseudocoherence by one at
+each step down the resolution.
 
 ## Main results
 
-* `TauCeti.Huber.IsPseudoCoherentOver.of_exact`: a partial resolution by finitely generated
-  projective modules, exact at `M, P₀, …, P_{m-1}`, makes `M` `m`-pseudocoherent.
-* `CategoryTheory.ProjectiveResolution.isPseudoCoherentOver`: a projective resolution whose terms in
-  degrees at most `m` are finitely generated makes `M` `m`-pseudocoherent.
+* {forward}`TauCeti.Huber.IsPseudoCoherentOver.of_exact`: a partial resolution by finitely generated
+  projective modules, exact at $`M, P_0, \ldots, P_{m-1}`, makes $`M` $`m`-pseudocoherent.
+* {forward}`CategoryTheory.ProjectiveResolution.isPseudoCoherentOver`: a projective resolution whose
+  terms in degrees at most $`m` are finitely generated makes $`M` $`m`-pseudocoherent.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, GTM 87, Springer, 1982, Section VIII.4, where modules of
-  type `FP_n` are defined by partial resolutions by finitely generated projective modules.
+* K. S. Brown, _Cohomology of Groups_, GTM 87, Springer, 1982, Section VIII.4, where modules of
+  type $`\mathrm{FP}_n` are defined by partial resolutions by finitely generated projective modules.
 -/
 
 public section
@@ -60,9 +64,9 @@ section Exact
 variable {R : Type u} [Ring R] {M : Type*} [AddCommGroup M] [Module R M]
   {P : ℕ → Type*} [∀ i, AddCommGroup (P i)] [∀ i, Module R (P i)]
 
-/-- The syzygies of a partial resolution `⋯ → P₁ → P₀ → M` with differentials `d i : Pᵢ₊₁ → Pᵢ`
-and augmentation `ε`: the kernel of `ε` in degree `0`, and the kernel of `d i` in degree
-`i + 1`. -/
+/-- The syzygies of a partial resolution $`\cdots \to P_1 \to P_0 \to M` with differentials
+$`d i : P_{i+1} \to P_i` and augmentation {lean}`ε`: the kernel of {lean}`ε` in degree $`0`, and the
+kernel of {lean}`d i` in degree $`i + 1`. -/
 private def syzygy (d : ∀ i, P (i + 1) →ₗ[R] P i) (ε : P 0 →ₗ[R] M) : ∀ i, Submodule R (P i)
   | 0 => ker ε
   | i + 1 => ker (d i)
@@ -75,9 +79,9 @@ private theorem syzygy_succ (d : ∀ i, P (i + 1) →ₗ[R] P i) (ε : P 0 →�
     syzygy d ε (i + 1) = ker (d i) :=
   rfl
 
-/-- Along a partial resolution that is exact at `P₀, …, P_{N-1}`, with `P₀, …, P_N` finitely
-generated and `P₀, …, P_{N-1}` projective, the syzygy in degree `i` is `n`-pseudocoherent whenever
-`i + n < N`. -/
+/-- Along a partial resolution that is exact at $`P_0, \ldots, P_{N-1}`, with $`P_0, \ldots, P_N`
+finitely generated and $`P_0, \ldots, P_{N-1}` projective, the syzygy in degree {lean}`i` is
+{lean}`n`-pseudocoherent whenever $`i + n < N`. -/
 private theorem syzygy_aux {d : ∀ i, P (i + 1) →ₗ[R] P i} {ε : P 0 →ₗ[R] M} {N : ℕ}
     (hex : ∀ j < N, range (d j) = syzygy d ε j) (hfin : ∀ j ≤ N, Module.Finite R (P j))
     (hproj : ∀ j < N, Module.Projective R (P j)) (n : ℕ) :
@@ -105,12 +109,13 @@ private theorem syzygy_aux {d : ∀ i, P (i + 1) →ₗ[R] P i} {ε : P 0 →ₗ
     exact cokernel (Submodule.injective_subtype _) hfg hg
       (fun _ ↦ by simpa using ih (i + 1) (by omega)) (of_projective.mono le_top)
 
-/-- **Pseudocoherence from a resolution by finitely generated projective modules.** Let
-`⋯ → P₁ → P₀ → M → 0` be a sequence of modules, with differentials `d i : Pᵢ₊₁ → Pᵢ` and
-augmentation `ε`, that is exact at `M, P₀, …, P_{m-1}`. If `P₀, …, P_m` are finitely generated and
-`P₀, …, P_{m-1}` are projective, then `M` is `m`-pseudocoherent. For finite free `Pᵢ` the
-hypotheses are those of the definition, `TauCeti.Huber.isPseudoCoherentOver_iff`
-(Brown, *Cohomology of Groups*, VIII.4). -/
+/-- *Pseudocoherence from a resolution by finitely generated projective modules.* Let
+$`\cdots \to P_1 \to P_0 \to M \to 0` be a sequence of modules, with differentials
+$`d i : P_{i+1} \to P_i` and augmentation {lean}`ε`, that is exact at $`M, P_0, \ldots, P_{m-1}`. If
+$`P_0, \ldots, P_m` are finitely generated and $`P_0, \ldots, P_{m-1}` are projective, then
+{lean}`M` is {lean}`m`-pseudocoherent. For finite free $`P_i` the hypotheses are those of the
+definition, {name}`TauCeti.Huber.isPseudoCoherentOver_iff` (Brown, _Cohomology of Groups_, VIII.4).
+-/
 theorem of_exact {m : ℕ∞} (d : ∀ i, P (i + 1) →ₗ[R] P i) (ε : P 0 →ₗ[R] M)
     (hfin : ∀ i : ℕ, (i : ℕ∞) ≤ m → Module.Finite R (P i))
     (hproj : ∀ i : ℕ, (i : ℕ∞) < m → Module.Projective R (P i)) (hε : Function.Surjective ε)
@@ -152,9 +157,10 @@ universe u v
 
 variable {R : Type u} [Ring R] [Small.{v} R] {M : ModuleCat.{v} R}
 
-/-- **Pseudocoherence from a projective resolution.** If `M` has a projective resolution `P` whose
-terms `P₀, …, P_m` are finitely generated, then `M` is `m`-pseudocoherent; for `m = ⊤` a projective
-resolution by finitely generated modules makes `M` pseudocoherent. -/
+/-- *Pseudocoherence from a projective resolution.* If {lean}`M` has a projective resolution
+{lean}`P` whose terms $`P_0, \ldots, P_m` are finitely generated, then {lean}`M` is
+{lean}`m`-pseudocoherent; for $`m = \top` a projective resolution by finitely generated modules
+makes {lean}`M` pseudocoherent. -/
 theorem isPseudoCoherentOver (P : ProjectiveResolution M) {m : ℕ∞}
     (hfin : ∀ i : ℕ, (i : ℕ∞) ≤ m → Module.Finite R (P.complex.X i)) :
     IsPseudoCoherentOver R M m := by

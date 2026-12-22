@@ -10,37 +10,52 @@ public import TauCeti.Algebra.Module.ZLattice.Family.Fiber
 public import TauCeti.Algebra.Module.ZLattice.Family.HomeomorphProd
 public import TauCeti.Topology.Algebra.Module.Quotient
 public import TauCeti.Topology.Homotopy.HurewiczFibration.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parallel transport and Hurewicz fibration structure of a family of tori
 
-Let `P : Y → (Λ →ₗ[ℤ] E)` be a continuous family of full lattices in a finite-dimensional real
-normed space `E`, with `Λ` finite free over `ℤ`. For any `ℤ`-basis `b` of `Λ`, composing the
-coordinate map of `TauCeti.periodBasis P b hinj y` with the inverse coordinate map at `y'` defines
-`TauCeti.torusFamilyParallelTransport P hinj y y' : E ≃L[ℝ] E`, the unique real-linear isomorphism
-carrying `P y l` to `P y' l` for all `l : Λ` (independent of `b`).
+Let $`P`, a map from $`Y` to the $`\mathbb{Z}`-linear maps from $`\Lambda` to $`E`, be a continuous
+family of full lattices in a finite-dimensional real normed space $`E`, with $`\Lambda` finite free
+over $`\mathbb{Z}`. For any $`\mathbb{Z}`-basis $`b` of $`\Lambda`, composing the coordinate map of
+{name}`TauCeti.periodBasis` applied to $`P`, $`b`, hinj and $`y` with the inverse coordinate map at
+$`y'` defines {forward}`TauCeti.torusFamilyParallelTransport` applied to $`P`, hinj, $`y` and
+$`y'`, a continuous real-linear equivalence from $`E` to $`E`: the unique real-linear isomorphism
+carrying $`P(y, l)` to $`P(y', l)` for all $`l : \Lambda` (independent of $`b`).
 
-Transferring `LiftingFunction.fst` along `TauCeti.torusFamilyHomeomorphProd` equips
-`(Y × E)/Λ → Y` with `TauCeti.torusFamilyLiftingFunction`, lifting `[y, v]` along `γ` with `γ 0 = y`
-to `t ↦ [γ t, torusFamilyParallelTransport P hinj y (γ t) v]`. Hence `TauCeti.torusFamilyProjection`
-is a Hurewicz and Serre fibration, and under `TauCeti.torusFamilyFiberHomeomorph` its fiber
-transport along any path is `Submodule.orbitRelQuotientMap` of `torusFamilyParallelTransport`.
+Transferring {name (full := TauCeti.LiftingFunction.fst)}`LiftingFunction.fst` along
+{name}`TauCeti.torusFamilyHomeomorphProd` equips $`(Y \times E)/\Lambda \to Y` with
+{forward}`TauCeti.torusFamilyLiftingFunction`, lifting $`[y, v]` along $`\gamma` with
+$`\gamma 0 = y` to
+$`t \mapsto [\gamma(t), \operatorname{torusFamilyParallelTransport}(P, \operatorname{hinj}, y, \gamma(t), v)]`.
+Hence {name}`TauCeti.torusFamilyProjection` is a Hurewicz and Serre fibration, and under
+{name}`TauCeti.torusFamilyFiberHomeomorph` its fiber transport along any path is
+{name}`Submodule.orbitRelQuotientMap` of
+{forward (full := TauCeti.torusFamilyParallelTransport)}`torusFamilyParallelTransport`.
 
 ## Main definitions
 
-* `TauCeti.torusFamilyParallelTransport`: the isomorphism `E ≃L[ℝ] E` sending `P y l` to `P y' l`.
-* `TauCeti.torusFamilyLiftingFunction`: canonical `LiftingFunction` for `torusFamilyProjection P`.
+* {forward}`TauCeti.torusFamilyParallelTransport`: the isomorphism (a continuous real-linear
+  equivalence from $`E` to $`E`) sending $`P(y, l)` to $`P(y', l)`.
+* {forward}`TauCeti.torusFamilyLiftingFunction`: canonical
+  {name (full := TauCeti.LiftingFunction)}`LiftingFunction` for
+  $`\operatorname{torusFamilyProjection}(P)`.
 
 ## Main results
 
-* `TauCeti.torusFamilyParallelTransport_period`, `TauCeti.eq_torusFamilyParallelTransport`,
-  `TauCeti.torusFamilyParallelTransport_eq_of_basis`: uniqueness and basis independence of
-  `torusFamilyParallelTransport`.
-* `TauCeti.torusFamilyLiftingFunction_transport_comp_fiberHomeomorph`,
-  `TauCeti.torusFamilyLiftingFunction_transport_fiberHomeomorph`: path transport acts on translation
-  quotients as `Submodule.orbitRelQuotientMap` of `torusFamilyParallelTransport`.
-* `TauCeti.isHurewiczFibration_torusFamilyProjection`,
-  `TauCeti.mem_serreFibrations_torusFamilyProjection`: Hurewicz and Serre fibration properties.
+* {forward}`TauCeti.torusFamilyParallelTransport_period`,
+  {forward}`TauCeti.eq_torusFamilyParallelTransport`,
+  {forward}`TauCeti.torusFamilyParallelTransport_eq_of_basis`: uniqueness and basis independence of
+  {forward (full := TauCeti.torusFamilyParallelTransport)}`torusFamilyParallelTransport`.
+* {forward}`TauCeti.torusFamilyLiftingFunction_transport_comp_fiberHomeomorph`,
+  {forward}`TauCeti.torusFamilyLiftingFunction_transport_fiberHomeomorph`: path transport acts on
+  translation quotients as {name}`Submodule.orbitRelQuotientMap` of
+  {forward (full := TauCeti.torusFamilyParallelTransport)}`torusFamilyParallelTransport`.
+* {forward}`TauCeti.isHurewiczFibration_torusFamilyProjection`,
+  {forward}`TauCeti.mem_serreFibrations_torusFamilyProjection`: Hurewicz and Serre fibration
+  properties.
 -/
 
 public section
@@ -62,10 +77,10 @@ variable {Y Λ E : Type*} [AddCommGroup Λ] [Module.Free ℤ Λ] [Module.Finite 
   (P : Y → Λ →ₗ[ℤ] E) [∀ y, DiscreteTopology (LinearMap.range (P y))]
   [∀ y, IsZLattice ℝ (LinearMap.range (P y))] (hinj : ∀ y, Injective (P y))
 
-/-- **Period parallel transport** between the covering vector spaces at `y` and `y'`: the unique
-continuous real-linear equivalence `E ≃L[ℝ] E` sending `P y l` to `P y' l` for all `l : Λ`. It is
-constructed using a chosen `ℤ`-basis of `Λ` and shown independent of that choice in
-`TauCeti.torusFamilyParallelTransport_eq_of_basis`. -/
+/-- *Period parallel transport* between the covering vector spaces at {lean}`y` and {lean}`y'`: the
+unique continuous real-linear equivalence {lean}`E ≃L[ℝ] E` sending $`P(y, l)` to $`P(y', l)` for
+all $`l : \Lambda`. It is constructed using a chosen $`\mathbb{Z}`-basis of {lean}`Λ` and shown
+independent of that choice in {forward}`TauCeti.torusFamilyParallelTransport_eq_of_basis`. -/
 def torusFamilyParallelTransport (y y' : Y) : E ≃L[ℝ] E :=
   let b := Module.Free.chooseBasis ℤ Λ
   (periodBasis P b hinj y).equivFunL.trans (periodBasis P b hinj y').equivFunL.symm
@@ -81,24 +96,25 @@ private theorem periodBasis_equivFunL_trans_symm_period {ι : Type*} [Finite ι]
   rw [periodBasis_equivFun_period P b hinj y l, ← periodBasis_equivFun_period P b hinj y' l,
     LinearEquiv.symm_apply_apply]
 
-/-- Period parallel transport carries each period `P y l` at `y` to the corresponding period
-`P y' l` at `y'`. -/
+/-- Period parallel transport carries each period {lean}`P y l` at {lean}`y` to the corresponding
+period {lean}`P y' l` at {lean}`y'`. -/
 @[simp]
 theorem torusFamilyParallelTransport_period (y y' : Y) (l : Λ) :
     torusFamilyParallelTransport P hinj y y' (P y l) = P y' l :=
   periodBasis_equivFunL_trans_symm_period P hinj (Module.Free.chooseBasis ℤ Λ) y y' l
 
-/-- Any real-linear map sending `P y l` to `P y' l` for all `l : Λ` agrees with
-`torusFamilyParallelTransport`. -/
+/-- Any real-linear map sending $`P(y, l)` to $`P(y', l)` for all $`l : \Lambda` agrees with
+{name}`torusFamilyParallelTransport`. -/
 theorem eq_torusFamilyParallelTransport {y y' : Y} (f : E →ₗ[ℝ] E)
     (hf : ∀ l, f (P y l) = P y' l) :
     f = (torusFamilyParallelTransport P hinj y y').toLinearMap := by
   refine (periodBasis P (Module.Free.chooseBasis ℤ Λ) hinj y).ext fun i ↦ ?_
   simp [hf]
 
-/-- **Basis independence of period parallel transport.** For any `ℤ`-basis `b` of `Λ`,
-`torusFamilyParallelTransport` agrees with `(periodBasis P b hinj y).equivFunL` followed by
-`(periodBasis P b hinj y').equivFunL.symm`. -/
+/-- *Basis independence of period parallel transport.* For any $`\mathbb{Z}`-basis {lean}`b` of
+{lean}`Λ`, {name}`torusFamilyParallelTransport` agrees with
+{lean}`(periodBasis P b hinj y).equivFunL` followed by
+{lean}`(periodBasis P b hinj y').equivFunL.symm`. -/
 theorem torusFamilyParallelTransport_eq_of_basis {ι : Type*} [Finite ι]
     (b : Basis ι ℤ Λ) (y y' : Y) :
     torusFamilyParallelTransport P hinj y y' =
@@ -129,7 +145,8 @@ theorem torusFamilyParallelTransport_trans (y y' y'' : Y) :
   ContinuousLinearEquiv.toLinearEquiv_injective <| LinearEquiv.toLinearMap_injective <|
     eq_torusFamilyParallelTransport P hinj _ fun l ↦ by simp
 
-/-- Period parallel transport maps the period lattice at `y` into the period lattice at `y'`. -/
+/-- Period parallel transport maps the period lattice at {lean}`y` into the period lattice at
+{lean}`y'`. -/
 theorem torusFamilyParallelTransport_le_comap_range (y y' : Y) :
     LinearMap.range (P y) ≤
       (LinearMap.range (P y')).comap
@@ -161,9 +178,11 @@ variable {Y Λ E : Type*} [TopologicalSpace Y] [AddCommGroup Λ] [Module.Free �
   [∀ y, IsZLattice ℝ (LinearMap.range (P y))]
   (hcont : ∀ l, Continuous fun y ↦ P y l) (hinj : ∀ y, Injective (P y))
 
-/-- The canonical Hurewicz **lifting function** of a continuous family of full lattices, obtained by
-transferring `LiftingFunction.fst` along `TauCeti.torusFamilyHomeomorphProd`. Lifting `[y, v]` along
-a path `γ` starting at `y` traces `t ↦ [γ t, torusFamilyParallelTransport P hinj y (γ t) v]`. -/
+/-- The canonical Hurewicz *lifting function* of a continuous family of full lattices, obtained by
+transferring {name}`LiftingFunction.fst` along {name}`TauCeti.torusFamilyHomeomorphProd`. Lifting
+$`[y, v]` along a path $`\gamma` starting at $`y` traces
+$`t \mapsto [\gamma(t), \operatorname{torusFamilyParallelTransport}(P, \operatorname{hinj}, y, \gamma(t), v)]`.
+-/
 def torusFamilyLiftingFunction :
     letI := periodAddAction P
     LiftingFunction ⟨torusFamilyProjection P, continuous_torusFamilyProjection P⟩ :=
@@ -172,8 +191,9 @@ def torusFamilyLiftingFunction :
   (LiftingFunction.fst Y _).ofHomeomorphOver (torusFamilyHomeomorphProd P b hinj hcont)
     fun z ↦ by simp
 
-/-- Lifting `[y, v]` along a path `γ` starting at `y` evaluates at `t` to
-`[γ t, torusFamilyParallelTransport P hinj y (γ t) v]`. -/
+/-- Lifting $`[y, v]` along a path {lean}`γ` starting at {lean}`y` evaluates at {lean}`t` to
+$`[\gamma(t), \operatorname{torusFamilyParallelTransport}(P, \operatorname{hinj}, y, \gamma(t), v)]`.
+-/
 @[simp]
 theorem torusFamilyLiftingFunction_lift_mk (y : Y) (v : E) (γ : C(I, Y))
     (h : letI := periodAddAction P
@@ -191,8 +211,10 @@ theorem torusFamilyLiftingFunction_lift_mk (y : Y) (v : E) (γ : C(I, Y))
     ContinuousLinearEquiv.trans_apply]
   simp [← ContinuousLinearEquiv.coe_toLinearEquiv]
 
-/-- Transport along a path `γ : Path y₀ y₁` carries `[y₀, v]` to
-`[y₁, torusFamilyParallelTransport P hinj y₀ y₁ v]`, depending only on the endpoints of `γ`. -/
+/-- Transport along a path {lean}`γ : Path y₀ y₁` carries $`[y_0, v]` to
+$`[y_1, \operatorname{torusFamilyParallelTransport}(P, \operatorname{hinj}, y_0, y_1, v)]`,
+depending only on the endpoints of {lean}`γ`.
+-/
 theorem torusFamilyLiftingFunction_transport_mk {y₀ y₁ : Y} (γ : Path y₀ y₁) (v : E) :
     letI := periodAddAction P
     ((torusFamilyLiftingFunction P hcont hinj).transport γ
@@ -203,9 +225,9 @@ theorem torusFamilyLiftingFunction_transport_mk {y₀ y₁ : Y} (γ : Path y₀ 
   rw [torusFamilyLiftingFunction_lift_mk]
   simp
 
-/-- Read through `TauCeti.torusFamilyFiberHomeomorph`, transport along any path `γ : Path y₀ y₁` is
-the continuous map `Submodule.orbitRelQuotientMap` induced on translation quotients by
-`TauCeti.torusFamilyParallelTransport P hinj y₀ y₁`. -/
+/-- Read through {name}`TauCeti.torusFamilyFiberHomeomorph`, transport along any path
+{lean}`γ : Path y₀ y₁` is the continuous map {name}`Submodule.orbitRelQuotientMap` induced on
+translation quotients by {lean}`TauCeti.torusFamilyParallelTransport P hinj y₀ y₁`. -/
 theorem torusFamilyLiftingFunction_transport_comp_fiberHomeomorph {y₀ y₁ : Y} (γ : Path y₀ y₁) :
     letI := periodAddAction P
     (ContinuousMap.mk (fun x ↦ (torusFamilyFiberHomeomorph P y₁ hcont).symm x)
@@ -240,7 +262,7 @@ theorem torusFamilyLiftingFunction_transport_comp_fiberHomeomorph {y₀ y₁ : Y
   change Quotient.mk _ _ = (torusFamilyFiberHomeomorph P y₁ hcont _).val
   simp
 
-/-- Pointwise form of `TauCeti.torusFamilyLiftingFunction_transport_comp_fiberHomeomorph`. -/
+/-- Pointwise form of {name}`TauCeti.torusFamilyLiftingFunction_transport_comp_fiberHomeomorph`. -/
 theorem torusFamilyLiftingFunction_transport_fiberHomeomorph {y₀ y₁ : Y} (γ : Path y₀ y₁)
     (z : AddAction.orbitRel.Quotient (LinearMap.range (P y₀)) E) :
     (torusFamilyFiberHomeomorph P y₁ hcont).symm
@@ -252,7 +274,7 @@ theorem torusFamilyLiftingFunction_transport_fiberHomeomorph {y₀ y₁ : Y} (γ
   DFunLike.congr_fun (torusFamilyLiftingFunction_transport_comp_fiberHomeomorph P hcont hinj γ) z
 
 include hcont hinj in
-/-- **A continuous family of full lattices is a Hurewicz fibration**, for test spaces in every
+/-- *A continuous family of full lattices is a Hurewicz fibration*, for test spaces in every
 universe. -/
 theorem isHurewiczFibration_torusFamilyProjection :
     letI := periodAddAction P
@@ -260,7 +282,7 @@ theorem isHurewiczFibration_torusFamilyProjection :
   letI := periodAddAction P
   (torusFamilyLiftingFunction P hcont hinj).isHurewiczFibration
 
-/-- **A continuous family of full lattices is a Serre fibration.** -/
+/-- *A continuous family of full lattices is a Serre fibration.* -/
 theorem mem_serreFibrations_torusFamilyProjection {Y E : Type u} {Λ : Type*} [TopologicalSpace Y]
     [AddCommGroup Λ] [Module.Free ℤ Λ] [Module.Finite ℤ Λ]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

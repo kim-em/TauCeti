@@ -11,64 +11,77 @@ public import TauCeti.Algebra.Module.ZLattice.Determinant
 public import TauCeti.Algebra.Module.ZLattice.Quotient
 public import TauCeti.Algebra.Module.ZLattice.Shell
 import Mathlib.Data.Set.Card.Arithmetic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orthogonal direct sum of two lattices
 
-For `ℤ`-submodules `L` of a real inner product space `E` and `M` of a real inner product space
-`F`, the *orthogonal direct sum* `L ⊕ M` is the submodule `L × M` of the `L²` product
-`WithLp 2 (E × F)`, whose inner product is `⟪(x, y), (x', y')⟫ = ⟪x, x'⟫ + ⟪y, y'⟫`
-(`ZLattice.orthSum`).
+For $`\mathbb{Z}`-submodules $`L` of a real inner product space $`E` and $`M` of a real inner
+product space $`F`, the _orthogonal direct sum_ $`L \oplus M` is the submodule $`L \times M` of the
+$`L^2` product {forward_lean}`WithLp 2 (E × F)`, whose inner product is
+$`\langle (x, y), (x', y') \rangle = \langle x, x' \rangle + \langle y, y' \rangle`
+({forward}`ZLattice.orthSum`).
 
 The dual of an orthogonal direct sum is the orthogonal direct sum of the duals
-(`ZLattice.dual_orthSum`). Consequently `L ⊕ M` is integral, even or unimodular exactly when both
-`L` and `M` are; in particular each of the three predicates is preserved by orthogonal direct sums.
+({forward}`ZLattice.dual_orthSum`). Consequently $`L \oplus M` is integral, even or unimodular
+exactly when both $`L` and $`M` are; in particular each of the three predicates is preserved by
+orthogonal direct sums.
 
-When `L` and `M` are full lattices in finite-dimensional spaces, so is `L ⊕ M`: the sum of the
-`ℤ`-spans of two `ℝ`-bases is the `ℤ`-span of the product basis (`ZLattice.orthSum_span_basis`).
-The Gram matrix of the product basis is block diagonal, so covolumes and determinants multiply:
-`covolume (L ⊕ M) = covolume L * covolume M` and `det (L ⊕ M) = det L * det M`.
+When $`L` and $`M` are full lattices in finite-dimensional spaces, so is $`L \oplus M`: the sum of
+the $`\mathbb{Z}`-spans of two $`\mathbb{R}`-bases is the $`\mathbb{Z}`-span of the product basis
+({forward}`ZLattice.orthSum_span_basis`). The Gram matrix of the product basis is block diagonal, so
+covolumes and determinants multiply:
+$`\operatorname{covolume}(L \oplus M) = \operatorname{covolume}(L) \cdot \operatorname{covolume}(M)`
+and $`\det (L \oplus M) = \det L \cdot \det M`.
 
-Since `‖(x, y)‖² = ‖x‖² + ‖y‖²`, a vector of `L ⊕ M` of squared norm `t` is a pair of vectors of
-`L` and `M` of squared norms `s` and `t - s`, where `s ≤ t` runs over the finitely many squared
-norms represented by `L`. The representation numbers of `L ⊕ M` are therefore the convolution
-`r_{L ⊕ M}(t) = ∑_s r_L(s) * r_M(t - s)` of those of the summands; for even `L` this is the finite
-sum `r_{L ⊕ M}(2m) = ∑_{i ≤ m} r_L(2i) * r_M(2(m - i))`, and for integral `L` the sum
-`r_{L ⊕ M}(n) = ∑_{i ≤ n} r_L(i) * r_M(n - i)`.
+Since $`\|(x, y)\|^2 = \|x\|^2 + \|y\|^2`, a vector of $`L \oplus M` of squared norm $`t` is a pair
+of vectors of $`L` and $`M` of squared norms $`s` and $`t - s`, where $`s \le t` runs over the
+finitely many squared norms represented by $`L`. The representation numbers of $`L \oplus M` are
+therefore the convolution $`r_{L \oplus M}(t) = \sum_s r_L(s) \cdot r_M(t - s)` of those of the
+summands; for even $`L` this is the finite sum
+$`r_{L \oplus M}(2m) = \sum_{i \le m} r_L(2i) \cdot r_M(2(m - i))`, and for integral $`L` the sum
+$`r_{L \oplus M}(n) = \sum_{i \le n} r_L(i) \cdot r_M(n - i)`.
 
 Orthogonal direct sums build integral, even or unimodular lattices of large rank from small ones,
-for instance the even unimodular lattice `E₈ ⊕ E₈` of rank `16`.
+for instance the even unimodular lattice $`E_8 \oplus E_8` of rank $`16`.
 
 ## Main definitions
 
-* `ZLattice.orthSum L M`: the orthogonal direct sum of `L` and `M`, in `WithLp 2 (E × F)`.
-* `ZLattice.orthSumEquivProd L M`: the identification of `L ⊕ M` with `L × M` as `ℤ`-modules.
-* `ZLattice.quotientSmulOrthSumEquiv L M c`: the identification of `(L ⊕ M) / c (L ⊕ M)` with
-  `(L / cL) × (M / cM)`.
-* `ZLattice.dualOrthSumEquiv L M`, `ZLattice.discriminantGroupOrthSumEquiv L M`: the `ℤ`-linear
-  identifications `(L ⊕ M)^∨ ≃ₗ[ℤ] L^∨ × M^∨` and `A_{L ⊕ M} ≃ₗ[ℤ] A_L × A_M`.
+* {forward}`ZLattice.orthSum` $`L` $`M`: the orthogonal direct sum of $`L` and $`M`, in
+  {forward_lean}`WithLp 2 (E × F)`.
+* {forward}`ZLattice.orthSumEquivProd` $`L` $`M`: the identification of $`L \oplus M` with
+  $`L \times M` as $`\mathbb{Z}`-modules.
+* {forward}`ZLattice.quotientSmulOrthSumEquiv` $`L` $`M` $`c`: the identification of
+  $`(L \oplus M) / c (L \oplus M)` with $`(L / cL) \times (M / cM)`.
+* {forward}`ZLattice.dualOrthSumEquiv` $`L` $`M`, {forward}`ZLattice.discriminantGroupOrthSumEquiv`
+  $`L` $`M`: the $`\mathbb{Z}`-linear identifications
+  $`(L \oplus M)^\vee \simeq_{\mathbb{Z}} L^\vee \times M^\vee` and
+  $`A_{L \oplus M} \simeq_{\mathbb{Z}} A_L \times A_M`.
 
 ## Main statements
 
-* `ZLattice.dual_orthSum`: `(L ⊕ M)^∨ = L^∨ ⊕ M^∨`.
-* `ZLattice.card_discriminantGroup_orthSum`: the order of the discriminant group of `L ⊕ M` is the
-  product of the orders of the discriminant groups of `L` and `M`.
-* `ZLattice.isIntegral_orthSum_iff`, `ZLattice.isEven_orthSum_iff`,
-  `ZLattice.isUnimodular_orthSum_iff`: `L ⊕ M` is integral, even or unimodular if and only if
-  both `L` and `M` are.
-* `ZLattice.representationNumber_orthSum`, `ZLattice.representationNumber_orthSum_eq_sum`: the
-  representation numbers of `L ⊕ M` are the convolution of those of `L` and `M`, summed over the
-  squared norms `s ≤ t` represented by `L`, or over any finite set containing them.
-* `ZLattice.IsEven.representationNumber_orthSum`,
-  `ZLattice.IsIntegral.representationNumber_orthSum`: the convolution as a sum over
-  `Finset.range` for even and for integral `L`.
-* `ZLattice.covolume_orthSum`, `ZLattice.det_orthSum`: covolumes and determinants of full lattices
-  multiply under orthogonal direct sums.
+* {forward}`ZLattice.dual_orthSum`: $`(L \oplus M)^\vee = L^\vee \oplus M^\vee`.
+* {forward}`ZLattice.card_discriminantGroup_orthSum`: the order of the discriminant group of
+  $`L \oplus M` is the product of the orders of the discriminant groups of $`L` and $`M`.
+* {forward}`ZLattice.isIntegral_orthSum_iff`, {forward}`ZLattice.isEven_orthSum_iff`,
+  {forward}`ZLattice.isUnimodular_orthSum_iff`: $`L \oplus M` is integral, even or unimodular if and
+  only if both $`L` and $`M` are.
+* {forward}`ZLattice.representationNumber_orthSum`,
+  {forward}`ZLattice.representationNumber_orthSum_eq_sum`: the representation numbers of
+  $`L \oplus M` are the convolution of those of $`L` and $`M`, summed over the squared norms
+  $`s \le t` represented by $`L`, or over any finite set containing them.
+* {forward}`ZLattice.IsEven.representationNumber_orthSum`,
+  {forward}`ZLattice.IsIntegral.representationNumber_orthSum`: the convolution as a sum over
+  {name}`Finset.range` for even and for integral $`L`.
+* {forward}`ZLattice.covolume_orthSum`, {forward}`ZLattice.det_orthSum`: covolumes and determinants
+  of full lattices multiply under orthogonal direct sums.
 
 ## References
 
-* W. Ebeling, *Lattices and Codes*, 3rd ed., Springer, 2013, Chapter 1.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 2, §2.3.
+* W. Ebeling, _Lattices and Codes_, 3rd ed., Springer, 2013, Chapter 1.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 2, §2.3.
 -/
 
 public section
@@ -82,8 +95,9 @@ section AddCommGroup
 
 variable {E F : Type*} [AddCommGroup E] [AddCommGroup F]
 
-/-- The orthogonal direct sum of lattices `L ⊆ E` and `M ⊆ F`: the vectors of the `L²` product
-`WithLp 2 (E × F)` whose components lie in `L` and in `M` (`mem_orthSum`). -/
+/-- The orthogonal direct sum of lattices $`L \subseteq E` and $`M \subseteq F`: the vectors of the
+$`L^2` product {lean}`WithLp 2 (E × F)` whose components lie in {lean}`L` and in {lean}`M`
+({forward}`mem_orthSum`). -/
 def orthSum (L : Submodule ℤ E) (M : Submodule ℤ F) : Submodule ℤ (WithLp 2 (E × F)) :=
   (L.prod M).comap (WithLp.linearEquiv 2 ℤ (E × F)).toLinearMap
 
@@ -114,8 +128,8 @@ theorem orthSum_inj : orthSum L M = orthSum L' M' ↔ L = L' ∧ M = M' := by
   tauto
 
 variable (L M) in
-/-- As a `ℤ`-module, the orthogonal direct sum `L ⊕ M` is the product `L × M`: a vector of `L ⊕ M`
-corresponds to the pair of its components. -/
+/-- As a $`\mathbb{Z}`-module, the orthogonal direct sum $`L \oplus M` is the product $`L \times M`:
+a vector of $`L \oplus M` corresponds to the pair of its components. -/
 def orthSumEquivProd : orthSum L M ≃ₗ[ℤ] L × M :=
   ((WithLp.linearEquiv 2 ℤ (E × F)).ofSubmodule' (L.prod M)).trans (L.prodEquiv M)
 
@@ -145,15 +159,15 @@ instance [TopologicalSpace E] [TopologicalSpace F] (L : Submodule ℤ E) (M : Su
 
 end AddCommGroup
 
-/-! ### The quotient `(L ⊕ M) / c (L ⊕ M)` -/
+/-! ### The quotient $`(L \oplus M) / c (L \oplus M)` -/
 
 section Quotient
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F] (L : Submodule ℤ E) (M : Submodule ℤ F) (c : ℕ)
 
-/-- The quotient `(L ⊕ M) / c (L ⊕ M)` is `(L / cL) × (M / cM)`: the class of a vector of `L ⊕ M`
-corresponds to the pair of classes of its components. -/
+/-- The quotient $`(L \oplus M) / c (L \oplus M)` is $`(L / cL) \times (M / cM)`: the class of a
+vector of $`L \oplus M` corresponds to the pair of classes of its components. -/
 noncomputable def quotientSmulOrthSumEquiv :
     (orthSum L M ⧸ ((c : ℝ) • orthSum L M).submoduleOf (orthSum L M)) ≃ₗ[ℤ]
       (L ⧸ ((c : ℝ) • L).submoduleOf L) × (M ⧸ ((c : ℝ) • M).submoduleOf M) :=
@@ -174,7 +188,8 @@ noncomputable def quotientSmulOrthSumEquiv :
       exact ⟨⟨(orthSumEquivProd L M w).1, by simp⟩, ⟨(orthSumEquivProd L M w).2, by simp⟩⟩
   (quotEquivOfEq _ _ hker.symm).trans (f.quotKerEquivOfSurjective hf)
 
-/-- The class of `x ∈ L ⊕ M` corresponds to the pair of classes of the components of `x`. -/
+/-- The class of $`x \in L \oplus M` corresponds to the pair of classes of the components of
+{lean}`x`. -/
 @[simp]
 theorem quotientSmulOrthSumEquiv_mk (x : orthSum L M) :
     quotientSmulOrthSumEquiv L M c (Submodule.Quotient.mk x) =
@@ -200,34 +215,35 @@ theorem dual_orthSum (L : Submodule ℤ E) (M : Submodule ℤ F) :
     obtain ⟨b, hb⟩ := hM _ hz
     exact ⟨a + b, by rw [ha, hb, Int.cast_add]⟩
 
-/-- As a `ℤ`-module, the dual of an orthogonal direct sum `L ⊕ M` is `L^∨ × M^∨`. -/
+/-- As a $`\mathbb{Z}`-module, the dual of an orthogonal direct sum $`L \oplus M` is
+{lean}`L^∨ × M^∨`. -/
 noncomputable def dualOrthSumEquiv (L : Submodule ℤ E) (M : Submodule ℤ F) :
     dual (orthSum L M) ≃ₗ[ℤ] dual L × dual M :=
   (LinearEquiv.ofEq _ _ (dual_orthSum L M)).trans (orthSumEquivProd (dual L) (dual M))
 
-/-- The first component of `dualOrthSumEquiv L M x` is the first component of `x`. -/
+/-- The first component of {lean}`dualOrthSumEquiv L M x` is the first component of {lean}`x`. -/
 @[simp]
 theorem coe_dualOrthSumEquiv_apply_fst (L : Submodule ℤ E) (M : Submodule ℤ F)
     (x : dual (orthSum L M)) :
     ((dualOrthSumEquiv L M x).1 : E) = (x : WithLp 2 (E × F)).fst := by
   simp [dualOrthSumEquiv]
 
-/-- The second component of `dualOrthSumEquiv L M x` is the second component of `x`. -/
+/-- The second component of {lean}`dualOrthSumEquiv L M x` is the second component of {lean}`x`. -/
 @[simp]
 theorem coe_dualOrthSumEquiv_apply_snd (L : Submodule ℤ E) (M : Submodule ℤ F)
     (x : dual (orthSum L M)) :
     ((dualOrthSumEquiv L M x).2 : F) = (x : WithLp 2 (E × F)).snd := by
   simp [dualOrthSumEquiv]
 
-/-- `(dualOrthSumEquiv L M).symm` embeds `(p.1, p.2)` into `WithLp 2 (E × F)`. -/
+/-- {lean}`(dualOrthSumEquiv L M).symm` embeds {lean}`(p.1, p.2)` into {lean}`WithLp 2 (E × F)`. -/
 @[simp]
 theorem coe_dualOrthSumEquiv_symm_apply (L : Submodule ℤ E) (M : Submodule ℤ F)
     (p : dual L × dual M) :
     ((dualOrthSumEquiv L M).symm p : WithLp 2 (E × F)) = toLp 2 ((p.1 : E), (p.2 : F)) := by
   simp [dualOrthSumEquiv]
 
-/-- The discriminant group of an orthogonal direct sum `L ⊕ M` is the product of the discriminant
-groups of `L` and `M`. -/
+/-- The discriminant group of an orthogonal direct sum $`L \oplus M` is the product of the
+discriminant groups of {lean}`L` and {lean}`M`. -/
 noncomputable def discriminantGroupOrthSumEquiv (L : Submodule ℤ E) (M : Submodule ℤ F) :
     DiscriminantGroup (orthSum L M) ≃ₗ[ℤ] DiscriminantGroup L × DiscriminantGroup M :=
   let f := ((L.submoduleOf (dual L)).mkQ.prodMap (M.submoduleOf (dual M)).mkQ) ∘ₗ
@@ -244,7 +260,7 @@ noncomputable def discriminantGroupOrthSumEquiv (L : Submodule ℤ E) (M : Submo
     simp [submoduleOf]
   (quotEquivOfEq _ _ hker.symm).trans (f.quotKerEquivOfSurjective hf)
 
-/-- The class of `x ∈ (L ⊕ M)^∨` corresponds to the pair of classes of its components. -/
+/-- The class of $`x \in (L \oplus M)^\vee` corresponds to the pair of classes of its components. -/
 @[simp]
 theorem discriminantGroupOrthSumEquiv_mk (L : Submodule ℤ E) (M : Submodule ℤ F)
     (x : dual (orthSum L M)) :
@@ -253,8 +269,8 @@ theorem discriminantGroupOrthSumEquiv_mk (L : Submodule ℤ E) (M : Submodule �
         Submodule.Quotient.mk (dualOrthSumEquiv L M x).2) :=
   (rfl)
 
-/-- The order of the discriminant group of `L ⊕ M` is the product of the orders of the discriminant
-groups of `L` and `M`. -/
+/-- The order of the discriminant group of $`L \oplus M` is the product of the orders of the
+discriminant groups of {lean}`L` and {lean}`M`. -/
 @[simp]
 theorem card_discriminantGroup_orthSum (L : Submodule ℤ E) (M : Submodule ℤ F) :
     Nat.card (DiscriminantGroup (orthSum L M)) =
@@ -301,9 +317,10 @@ omit [InnerProductSpace ℝ E] [InnerProductSpace ℝ F]
 
 variable {L : Submodule ℤ E} {M : Submodule ℤ F} {t : ℝ}
 
-/-- The shell of squared norm `t` of `L ⊕ M` is the union, over the squared norms `s ≤ t`
-represented by `L`, of the pairs of a vector of `L` of squared norm `s` and a vector of `M` of
-squared norm `t - s`. Any set `S` containing those squared norms may index the union. -/
+/-- The shell of squared norm {lean}`t` of $`L \oplus M` is the union, over the squared norms
+$`s \le t` represented by {lean}`L`, of the pairs of a vector of {lean}`L` of squared norm $`s` and
+a vector of {lean}`M` of squared norm $`t - s`. Any set {lean}`S` containing those squared norms may
+index the union. -/
 theorem shell_orthSum_eq_biUnion {S : Set ℝ} (hS : representedNormsLE L t ⊆ S) :
     shell (orthSum L M) t = ⋃ s ∈ S, ofLp ⁻¹' (shell L s ×ˢ shell M (t - s)) := by
   ext x
@@ -319,8 +336,8 @@ theorem shell_orthSum_eq_biUnion {S : Set ℝ} (hS : representedNormsLE L t ⊆ 
 variable [ProperSpace E] [ProperSpace F] [DiscreteTopology L] [DiscreteTopology M]
 
 /-- The representation numbers of an orthogonal direct sum are the convolution of those of the
-summands: `r_{L ⊕ M}(t) = ∑_{s ∈ S} r_L(s) * r_M(t - s)` for any finite set `S` of real numbers
-containing the squared norms `s ≤ t` represented by `L`. -/
+summands: $`r_{L \oplus M}(t) = \sum_{s \in S} r_L(s) \cdot r_M(t - s)` for any finite set {lean}`S`
+of real numbers containing the squared norms $`s \le t` represented by {lean}`L`. -/
 theorem representationNumber_orthSum_eq_sum {S : Finset ℝ} (hS : representedNormsLE L t ⊆ S) :
     representationNumber (orthSum L M) t =
       ∑ s ∈ S, representationNumber L s * representationNumber M (t - s) := by
@@ -339,16 +356,16 @@ theorem representationNumber_orthSum_eq_sum {S : Finset ℝ} (hS : representedNo
 
 variable (L M) in
 /-- The representation numbers of an orthogonal direct sum are the convolution of those of the
-summands, summed over the finite set of squared norms `s ≤ t` represented by `L`:
-`r_{L ⊕ M}(t) = ∑_{s ≤ t represented by L} r_L(s) * r_M(t - s)`. -/
+summands, summed over the finite set of squared norms $`s \le t` represented by {lean}`L`:
+$`r_{L \oplus M}(t) = \sum_{s \le t \text{ represented by } L} r_L(s) \cdot r_M(t - s)`. -/
 theorem representationNumber_orthSum (t : ℝ) :
     representationNumber (orthSum L M) t =
       ∑ s ∈ (finite_representedNormsLE L t).toFinset,
         representationNumber L s * representationNumber M (t - s) :=
   representationNumber_orthSum_eq_sum (by simp)
 
-/-- For an even lattice `L`, the representation numbers of `L ⊕ M` at even integers are the
-convolution `r_{L ⊕ M}(2m) = ∑_{i ≤ m} r_L(2i) * r_M(2(m - i))`. -/
+/-- For an even lattice {lean}`L`, the representation numbers of $`L \oplus M` at even integers are
+the convolution $`r_{L \oplus M}(2m) = \sum_{i \le m} r_L(2i) \cdot r_M(2(m - i))`. -/
 theorem IsEven.representationNumber_orthSum (hL : IsEven L) (m : ℕ) :
     representationNumber (orthSum L M) (2 * m) =
       ∑ i ∈ Finset.range (m + 1),
@@ -366,8 +383,8 @@ theorem IsEven.representationNumber_orthSum (hL : IsEven L) (m : ℕ) :
     exact Finset.mem_coe.mpr (Finset.mem_image_of_mem _ (Finset.mem_range_succ_iff.mpr hkm))
 
 variable [InnerProductSpace ℝ E] in
-/-- For an integral lattice `L`, the representation numbers of `L ⊕ M` at natural numbers are the
-convolution `r_{L ⊕ M}(n) = ∑_{i ≤ n} r_L(i) * r_M(n - i)`. -/
+/-- For an integral lattice {lean}`L`, the representation numbers of $`L \oplus M` at natural
+numbers are the convolution $`r_{L \oplus M}(n) = \sum_{i \le n} r_L(i) \cdot r_M(n - i)`. -/
 theorem IsIntegral.representationNumber_orthSum (hL : IsIntegral L) (n : ℕ) :
     representationNumber (orthSum L M) n =
       ∑ i ∈ Finset.range (n + 1),
@@ -392,8 +409,8 @@ section FiniteDimensional
 
 variable {ι κ : Type*}
 
-/-- The orthogonal direct sum of the `ℤ`-spans of two bases is the `ℤ`-span of their product
-basis of `WithLp 2 (E × F)`. -/
+/-- The orthogonal direct sum of the $`\mathbb{Z}`-spans of two bases is the $`\mathbb{Z}`-span of
+their product basis of {lean}`WithLp 2 (E × F)`. -/
 theorem orthSum_span_basis (b : Basis ι ℝ E) (c : Basis κ ℝ F) :
     orthSum (span ℤ (Set.range b)) (span ℤ (Set.range c)) =
       span ℤ (Set.range ((b.prod c).map (WithLp.linearEquiv 2 ℝ (E × F)).symm)) := by

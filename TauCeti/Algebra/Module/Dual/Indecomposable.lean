@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.Dual.End
 public import TauCeti.RingTheory.KrullSchmidt.Indecomposable
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Linear duality preserves indecomposability
 
@@ -22,7 +24,7 @@ algebra, algebraic closedness, or choice of a global module structure on scalar 
 
 ## References
 
-* M. Auslander, I. Reiten, S. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Section I.3.
 -/
 

@@ -10,48 +10,54 @@ public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 public import Mathlib.RingTheory.Finiteness.Prod
 public import TauCeti.LinearAlgebra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stable equivalence of modules
 
-Two modules `P` and `Q` over a semiring `R` are *stably equivalent* if `P × Rⁿ` and `Q × Rⁿ` are
-`R`-linearly isomorphic for some natural number `n`; the same finite free module is added on both
-sides. For finitely generated projective modules this is the relation identifying two modules in
-the split Grothendieck group `K₀(R)`: equality of classes in a group completion is witnessed by a
-common summand, and a finitely generated projective summand can be enlarged to a finite free one.
-Stable equivalence to `Rᵐ` is the stable freeness that measures the classes `[P] - m[R]` in
-locally free class groups of orders.
+Two modules $`P` and $`Q` over a semiring $`R` are _stably equivalent_ if $`P \times R^n` and
+$`Q \times R^n` are $`R`-linearly isomorphic for some natural number $`n`; the same finite free
+module is added on both sides. For finitely generated projective modules this is the relation
+identifying two modules in the split Grothendieck group $`K_0(R)`: equality of classes in a group
+completion is witnessed by a common summand, and a finitely generated projective summand can be
+enlarged to a finite free one. Stable equivalence to $`R^m` is the stable freeness that measures the
+classes $`[P] - m[R]` in locally free class groups of orders.
 
-This file develops the relation for an arbitrary semiring `R`, with no commutativity or finiteness
+This file develops the relation for an arbitrary semiring $`R`, with no commutativity or finiteness
 hypotheses: it is an equivalence relation, it is implied by linear isomorphism, it is compatible
 with binary products, and any finite free module can serve as the common summand. Over a ring with
 the strong rank condition, stably equivalent free modules have the same rank, so for instance the
-zero module and `ℤ` are not stably equivalent over `ℤ`.
+zero module and $`\mathbb{Z}` are not stably equivalent over $`\mathbb{Z}`.
 
 ## Main definitions
 
-* `TauCeti.StableEquivalent R P Q`: `P × (Fin n → R) ≃ₗ[R] Q × (Fin n → R)` for some `n : ℕ`.
+* {forward}`TauCeti.StableEquivalent` $`R` $`P` $`Q`:
+  $`P \times (\operatorname{Fin}(n) \to R) \simeq_{R} Q \times (\operatorname{Fin}(n) \to R)` for
+  some $`n : \mathbb{N}`.
 
 ## Main results
 
-* `TauCeti.StableEquivalent.refl`, `TauCeti.StableEquivalent.symm`,
-  `TauCeti.StableEquivalent.trans`: stable equivalence is an equivalence relation.
-* `TauCeti.StableEquivalent.of_equiv`: linearly isomorphic modules are stably equivalent.
-* `TauCeti.StableEquivalent.prod`: stable equivalence is compatible with binary products.
-* `TauCeti.StableEquivalent.of_prod_equiv_prod`: a linear isomorphism `P × F ≃ₗ[R] Q × F` with
-  `F` finite free shows that `P` and `Q` are stably equivalent.
-* `TauCeti.StableEquivalent.exists_forall_ge`: the common free summand may be taken arbitrarily
-  large.
-* `TauCeti.stableEquivalent_fin_fun_iff`: `P` is stably equivalent to `Rᵐ` if and only if
-  `P × Rᵏ ≃ₗ[R] Rᵐ⁺ᵏ` for some `k`.
-* `TauCeti.StableEquivalent.isStablyFree`: a module stably equivalent to a free module is stably
-  free.
-* `TauCeti.StableEquivalent.lift_rank_eq`, `TauCeti.StableEquivalent.finrank_eq`: over a ring
-  with the strong rank condition, stably equivalent free modules have the same rank.
+* {forward}`TauCeti.StableEquivalent.refl`, {forward}`TauCeti.StableEquivalent.symm`,
+  {forward}`TauCeti.StableEquivalent.trans`: stable equivalence is an equivalence relation.
+* {forward}`TauCeti.StableEquivalent.of_equiv`: linearly isomorphic modules are stably equivalent.
+* {forward}`TauCeti.StableEquivalent.prod`: stable equivalence is compatible with binary products.
+* {forward}`TauCeti.StableEquivalent.of_prod_equiv_prod`: a linear isomorphism
+  $`P \times F \simeq_{R} Q \times F` with $`F` finite free shows that $`P` and $`Q` are stably
+  equivalent.
+* {forward}`TauCeti.StableEquivalent.exists_forall_ge`: the common free summand may be taken
+  arbitrarily large.
+* {forward}`TauCeti.stableEquivalent_fin_fun_iff`: $`P` is stably equivalent to $`R^m` if and only
+  if $`P \times R^k \simeq_{R} R^{m+k}` for some $`k`.
+* {forward}`TauCeti.StableEquivalent.isStablyFree`: a module stably equivalent to a free module is
+  stably free.
+* {forward}`TauCeti.StableEquivalent.lift_rank_eq`, {forward}`TauCeti.StableEquivalent.finrank_eq`:
+  over a ring with the strong rank condition, stably equivalent free modules have the same rank.
 
 ## References
 
-* C. A. Weibel, *The K-book: an introduction to algebraic K-theory*, Graduate Studies in
+* C. A. Weibel, _The K-book: an introduction to algebraic K-theory_, Graduate Studies in
   Mathematics 145, American Mathematical Society (2013), Chapter II, §1, Proposition 1.1 and
   Corollary 1.3, and §2, p. 5.
 -/
@@ -69,16 +75,16 @@ section Semiring
 variable (R : Type u) [Semiring R] (P : Type v) (Q : Type w) (T : Type x)
   [AddCommMonoid P] [AddCommMonoid Q] [AddCommMonoid T] [Module R P] [Module R Q] [Module R T]
 
-/-- Two `R`-modules `P` and `Q` are *stably equivalent* if `P × Rⁿ` and `Q × Rⁿ` are
-`R`-linearly isomorphic for some natural number `n`. The same finite free module `Rⁿ` is added
-to both sides. -/
+/-- Two {lean}`R`-modules {lean}`P` and {lean}`Q` are _stably equivalent_ if $`P \times R^n` and
+$`Q \times R^n` are {lean}`R`-linearly isomorphic for some natural number $`n`. The same finite free
+module $`R^n` is added to both sides. -/
 def StableEquivalent : Prop :=
   ∃ n : ℕ, Nonempty ((P × (Fin n → R)) ≃ₗ[R] (Q × (Fin n → R)))
 
 variable {R P Q T}
 
-/-- Unfolding `StableEquivalent`: a natural number `n` and a linear isomorphism
-`P × Rⁿ ≃ₗ[R] Q × Rⁿ`. -/
+/-- Unfolding {name}`StableEquivalent`: a natural number $`n` and a linear isomorphism
+$`P \times R^n \simeq_{R} Q \times R^n`. -/
 theorem stableEquivalent_iff :
     StableEquivalent R P Q ↔ ∃ n : ℕ, Nonempty ((P × (Fin n → R)) ≃ₗ[R] (Q × (Fin n → R))) :=
   Iff.rfl
@@ -101,12 +107,12 @@ theorem symm (h : StableEquivalent R P Q) : StableEquivalent R Q P :=
   let ⟨n, ⟨e⟩⟩ := h
   ⟨n, ⟨e.symm⟩⟩
 
-/-- Stable equivalence is symmetric, stated as an `Iff`. -/
+/-- Stable equivalence is symmetric, stated as an {name}`Iff`. -/
 theorem comm : StableEquivalent R P Q ↔ StableEquivalent R Q P :=
   ⟨symm, symm⟩
 
-/-- A linear isomorphism `P × F ≃ₗ[R] Q × F` with `F` finite free shows that `P` and `Q` are
-stably equivalent: the common summand need only be isomorphic to some `Rⁿ`. -/
+/-- A linear isomorphism {lean}`P × F ≃ₗ[R] Q × F` with {lean}`F` finite free shows that {lean}`P`
+and {lean}`Q` are stably equivalent: the common summand need only be isomorphic to some $`R^n`. -/
 theorem of_prod_equiv_prod {F : Type*} [AddCommMonoid F] [Module R F] [Module.Free R F]
     [Module.Finite R F] (e : (P × F) ≃ₗ[R] (Q × F)) : StableEquivalent R P Q :=
   -- A finite basis of `F` identifies it with `Rᵏ`.
@@ -149,8 +155,8 @@ theorem prod {P' : Type*} {Q' : Type*} [AddCommMonoid P'] [Module R P'] [AddComm
 
 end StableEquivalent
 
-/-- A module `P` is stably equivalent to `Rᵐ` if and only if `P × Rᵏ ≃ₗ[R] Rᵐ⁺ᵏ` for some
-natural number `k`. -/
+/-- A module {lean}`P` is stably equivalent to $`R^m` if and only if
+$`P \times R^k \simeq_{R} R^{m+k}` for some natural number $`k`. -/
 theorem stableEquivalent_fin_fun_iff {m : ℕ} :
     StableEquivalent R P (Fin m → R) ↔
       ∃ k : ℕ, Nonempty ((P × (Fin k → R)) ≃ₗ[R] (Fin (m + k) → R)) :=
@@ -167,7 +173,7 @@ variable {R : Type u} [Ring R] {P : Type v} {Q : Type w} [AddCommGroup P] [Modul
 
 namespace StableEquivalent
 
-/-- A module that is stably equivalent to a free module, for instance to `Rᵐ`, is stably free
+/-- A module that is stably equivalent to a free module, for instance to $`R^m`, is stably free
 in Mathlib's sense. -/
 theorem isStablyFree [Module.Free R Q] (h : StableEquivalent R P Q) : IsStablyFree R P := by
   obtain ⟨k, ⟨e⟩⟩ := h
@@ -198,7 +204,7 @@ theorem lift_rank_eq (h : StableEquivalent R P Q) :
   exact Cardinal.lift_umax_eq.{v, w, u}.mp this
 
 /-- Over a ring with the strong rank condition, stably equivalent free modules have the same
-`finrank`. -/
+{name}`finrank`. -/
 theorem finrank_eq (h : StableEquivalent R P Q) : finrank R P = finrank R Q := by
   unfold finrank
   rw [← Cardinal.toNat_lift.{w}, h.lift_rank_eq, Cardinal.toNat_lift]

@@ -13,18 +13,20 @@ import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.Map
 import TauCeti.Geometry.Manifold.Submersion.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 
+set_option doc.verso true
+
 /-!
 # The normal character of a cyclic multiple fibre
 
 Let a cyclic group act freely on a family of tori over a disc, lifting the base rotations.
-At a lift `x` in the central torus, the differential of the family projection gives a
-coordinate on the normal space to the multiple fibre at `[x]`. In this coordinate the
-change of lift from `x` to `g • x` acts by multiplication by `g`.
+At a lift $`x` in the central torus, the differential of the family projection gives a
+coordinate on the normal space to the multiple fibre at $`[x]`. In this coordinate the
+change of lift from $`x` to $`g \cdot x` acts by multiplication by $`g`.
 
 ## References
 
-* W. P. Barth, K. Hulek, C. A. M. Peters, A. Van de Ven, *Compact Complex Surfaces*, second
-  edition, Chapter V, section *Logarithmic transformations*.
+* W. P. Barth, K. Hulek, C. A. M. Peters, A. Van de Ven, _Compact Complex Surfaces_, second
+  edition, Chapter V, section _Logarithmic transformations_.
 -/
 
 public section
@@ -373,10 +375,10 @@ private theorem torusFamilyMultipleFiberNormalCoord_symm_smul_mfderiv
   exact (congrArg (normalClass (Quotient.mk _ (g • x))) hdiff).trans
     (congrArg (fun z ↦ normalClass z (mfderiv A A q y w)) hqt)
 
-/-- **Normal character of the multiple fibre.** If a point of the central torus is replaced by its
-translate under `g`, its normal coordinate must be multiplied by `g` to represent the same normal
-vector downstairs. This is the defining representation of the roots of unity on the complex line
-with the diagonal action convention `(x, v) ↦ (g • x, g * v)`. -/
+/-- *Normal character of the multiple fibre.* If a point of the central torus is replaced by its
+translate under {lean}`g`, its normal coordinate must be multiplied by {lean}`g` to represent the
+same normal vector downstairs. This is the defining representation of the roots of unity on the
+complex line with the diagonal action convention $`(x, v) \mapsto (g \cdot x, g \cdot v)`. -/
 theorem torusFamilyMultipleFiberNormalCoord_symm_smul
     (g : rootsOfUnity m ℂ) (x : AddAction.orbitRel.Quotient (LinearMap.range (P u₀)) E) (v : ℂ) :
     letI := periodAddAction P

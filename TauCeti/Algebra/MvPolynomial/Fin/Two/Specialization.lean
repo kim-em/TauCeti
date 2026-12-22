@@ -11,26 +11,29 @@ public import Mathlib.Data.Fin.VecNotation
 import Mathlib.Algebra.CharZero.Infinite
 import Mathlib.Algebra.MvPolynomial.Funext
 import Mathlib.Data.Fin.Tuple.Reflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Specializations of polynomials in two variables
 
-Substituting a constant for one variable of `P ∈ R[X₀, X₁]` and the polynomial variable for the
-other gives a polynomial in one variable: `P(a, ·) = P(C a, X)` and `P(·, b) = P(X, C b)`. This
-file records that these specializations evaluate to the values of `P`.
+Substituting a constant for one variable of $`P \in R[X_0, X_1]` and the polynomial variable for the
+other gives a polynomial in one variable: $`P(a, \cdot) = P(C a, X)` and $`P(\cdot, b) = P(X, C b)`.
+This file records that these specializations evaluate to the values of $`P`.
 
 ## Main results
 
-* `MvPolynomial.eval_aeval_C_X`: `P(C a, X)` evaluated at `b` is `P(a, b)`.
-* `MvPolynomial.eval_aeval_X_C`: `P(X, C b)` evaluated at `a` is `P(a, b)`.
-* `MvPolynomial.mul_aeval_eq_of_eval_mul_eval_eq` lifts an identity at natural shifts of the
-  second coordinate to a polynomial identity involving a fixed specialization.
+* {forward}`MvPolynomial.eval_aeval_C_X`: $`P(C(a), X)` evaluated at $`b` is $`P(a, b)`.
+* {forward}`MvPolynomial.eval_aeval_X_C`: $`P(X, C(b))` evaluated at $`a` is $`P(a, b)`.
+* {forward}`MvPolynomial.mul_aeval_eq_of_eval_mul_eval_eq` lifts an identity at natural shifts of
+  the second coordinate to a polynomial identity involving a fixed specialization.
 
 ## References
 
-The evaluation lemmas `MvPolynomial.eval_aeval_C_X` and `MvPolynomial.eval_aeval_X_C` are adapted
-from B. Braams, `lean-COMB` (<https://github.com/bjbraams/lean-COMB>), file
-`COMB/Hypergeometric/ShiftInvariant.lean`.
+The evaluation lemmas {forward}`MvPolynomial.eval_aeval_C_X` and
+{forward}`MvPolynomial.eval_aeval_X_C` are adapted from B. Braams, lean-COMB
+({url}`https://github.com/bjbraams/lean-COMB`), file COMB/Hypergeometric/ShiftInvariant.lean.
 -/
 
 public section
@@ -39,16 +42,16 @@ namespace MvPolynomial
 
 variable {R : Type*} [CommSemiring R]
 
-/-- The specialization `P(a, ·)` of a polynomial in two variables, evaluated at `b`, is
-`P(a, b)`. -/
+/-- The specialization $`P(a, \cdot)` of a polynomial in two variables, evaluated at {lean}`b`, is
+$`P(a, b)`. -/
 @[simp] theorem eval_aeval_C_X (a b : R) (P : MvPolynomial (Fin 2) R) :
     (aeval ![Polynomial.C a, Polynomial.X] P).eval b = eval ![a, b] P := by
   rw [← Polynomial.coe_aeval_eq_eval, comp_aeval_apply, ← aeval_eq_eval]
   refine congrArg (fun v ↦ aeval v P) (_root_.funext fun i ↦ ?_)
   fin_cases i <;> simp
 
-/-- The specialization `P(·, b)` of a polynomial in two variables, evaluated at `a`, is
-`P(a, b)`. -/
+/-- The specialization $`P(\cdot, b)` of a polynomial in two variables, evaluated at {lean}`a`, is
+$`P(a, b)`. -/
 @[simp] theorem eval_aeval_X_C (a b : R) (P : MvPolynomial (Fin 2) R) :
     (aeval ![Polynomial.X, Polynomial.C b] P).eval a = eval ![a, b] P := by
   rw [← Polynomial.coe_aeval_eq_eval, comp_aeval_apply, ← aeval_eq_eval]
@@ -57,9 +60,9 @@ variable {R : Type*} [CommSemiring R]
 
 variable {K : Type*} [CommRing K] [IsDomain K]
 
-/-- Over an integral domain of characteristic zero: if `f(a, b + i) g(a, b) = f(a, b) g(a, b + i)`
-for all `a, b` and `i : ℕ`, then `f(n, k) g(n, m) = f(n, m) g(n, k)` as polynomials
-for every `m`. -/
+/-- Over an integral domain of characteristic zero: if $`f(a, b + i) g(a, b) = f(a, b) g(a, b + i)`
+for all $`a, b` and $`i : \mathbb{N}`, then $`f(n, k) g(n, m) = f(n, m) g(n, k)` as polynomials
+for every {lean}`m`. -/
 theorem mul_aeval_eq_of_eval_mul_eval_eq [CharZero K] {f g : MvPolynomial (Fin 2) K}
     (h : ∀ (i : ℕ) (a b : K),
       eval ![a, b + i] f * eval ![a, b] g = eval ![a, b] f * eval ![a, b + i] g) (m : K) :

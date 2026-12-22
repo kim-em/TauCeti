@@ -10,6 +10,9 @@ public import Mathlib.LinearAlgebra.Dual.Defs
 public import Mathlib.LinearAlgebra.Projection
 public import Mathlib.RingTheory.Finiteness.Defs
 import Mathlib.RingTheory.Finiteness.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complements of submodules of projective modules
@@ -22,28 +25,28 @@ complement, the image of a section. Hence a linear map into a projective module 
 cokernel has complemented range and kernel, and every linear map out of a submodule with projective
 quotient extends to the ambient module. In the other direction, a linear map out of a finitely
 generated projective module along which every linear form extends has a left inverse, found by
-writing the module as a retract of `Rⁿ` and extending the `n` coordinate forms.
+writing the module as a retract of $`R^n` and extending the $`n` coordinate forms.
 
 ## Main results
 
-* `Module.Projective.of_isCompl`: a submodule with a complement in a projective module is
+* {forward}`Module.Projective.of_isCompl`: a submodule with a complement in a projective module is
   projective.
-* `LinearMap.IsIdempotentElem.projective_range`: the range of an idempotent endomorphism of a
-  projective module is projective.
-* `Module.Projective.quotient_of_isCompl`: the quotient of a projective module by a submodule with
-  a complement is projective.
-* `LinearMap.isComplemented_ker_of_surjective`: the kernel of a surjection onto a projective
-  module is a direct summand.
-* `Submodule.isComplemented_of_projective_quotient`: a submodule with projective quotient is a
-  direct summand.
-* `LinearMap.isComplemented_range_of_projective_quotient`,
-  `LinearMap.isComplemented_ker_of_projective_quotient`: a map into a projective module with
-  projective cokernel has complemented range and kernel.
-* `LinearMap.surjective_comp_subtype_of_projective_quotient`: linear maps extend from a submodule
-  with projective quotient; `Submodule.dualRestrict_surjective_of_projective_quotient` is the case
-  of functionals.
-* `LinearMap.exists_leftInverse_of_surjective_comp`: a linear map out of a finitely generated
-  projective module along which every linear form extends has a left inverse.
+* {forward}`LinearMap.IsIdempotentElem.projective_range`: the range of an idempotent endomorphism of
+  a projective module is projective.
+* {forward}`Module.Projective.quotient_of_isCompl`: the quotient of a projective module by a
+  submodule with a complement is projective.
+* {forward}`LinearMap.isComplemented_ker_of_surjective`: the kernel of a surjection onto a
+  projective module is a direct summand.
+* {forward}`Submodule.isComplemented_of_projective_quotient`: a submodule with projective quotient
+  is a direct summand.
+* {forward}`LinearMap.isComplemented_range_of_projective_quotient`,
+  {forward}`LinearMap.isComplemented_ker_of_projective_quotient`: a map into a projective module
+  with projective cokernel has complemented range and kernel.
+* {forward}`LinearMap.surjective_comp_subtype_of_projective_quotient`: linear maps extend from a
+  submodule with projective quotient;
+  {forward}`Submodule.dualRestrict_surjective_of_projective_quotient` is the case of functionals.
+* {forward}`LinearMap.exists_leftInverse_of_surjective_comp`: a linear map out of a finitely
+  generated projective module along which every linear form extends has a left inverse.
 -/
 
 public section
@@ -55,8 +58,8 @@ theorem Module.Projective.of_isCompl {R M : Type*} [Ring R] [AddCommGroup M]
     Module.Projective R T :=
   Module.Projective.of_split T.subtype (T.projectionOnto T' hcompl) (by ext x; simp)
 
-/-- The range of an idempotent endomorphism `p` of a projective module is projective: the
-inclusion is split by `p` itself. -/
+/-- The range of an idempotent endomorphism {lean}`p` of a projective module is projective: the
+inclusion is split by {lean}`p` itself. -/
 theorem LinearMap.IsIdempotentElem.projective_range {R M : Type*} [Semiring R] [AddCommMonoid M]
     [Module R M] [Module.Projective R M] {p : M →ₗ[R] M} (hp : IsIdempotentElem p) :
     Module.Projective R (LinearMap.range p) :=
@@ -106,16 +109,17 @@ theorem isComplemented_ker_of_projective_quotient [Module.Projective R N]
   have := Module.Projective.of_isCompl hq
   simpa using isComplemented_ker_of_surjective f.rangeRestrict f.surjective_rangeRestrict
 
-/-- **Linear maps extend from a submodule with projective quotient**, which is a direct summand:
-every linear map `W → N` is the restriction of a linear map `M → N`. -/
+/-- *Linear maps extend from a submodule with projective quotient*, which is a direct summand:
+every linear map $`W \to N` is the restriction of a linear map $`M \to N`. -/
 theorem surjective_comp_subtype_of_projective_quotient {W : Submodule R M}
     [Module.Projective R (M ⧸ W)] : Function.Surjective fun φ : M →ₗ[R] N ↦ φ ∘ₗ W.subtype :=
   surjective_comp_subtype_of_isComplemented W.isComplemented_of_projective_quotient
 
 end LinearMap
 
-/-- **Functionals extend from a submodule with projective quotient**: restriction of functionals
-`M^∨ → W^∨` is surjective. This is the ring analogue of `Subspace.dualRestrict_surjective`. -/
+/-- *Functionals extend from a submodule with projective quotient*: restriction of functionals
+$`M^\vee \to W^\vee` is surjective. This is the ring analogue of
+{name (scope := "Mathlib.LinearAlgebra.Dual.Lemmas")}`Subspace.dualRestrict_surjective`. -/
 theorem Submodule.dualRestrict_surjective_of_projective_quotient {R M : Type*} [CommRing R]
     [AddCommGroup M] [Module R M] {W : Submodule R M} [Module.Projective R (M ⧸ W)] :
     Function.Surjective W.dualRestrict := fun ψ ↦ by
@@ -123,7 +127,7 @@ theorem Submodule.dualRestrict_surjective_of_projective_quotient {R M : Type*} [
   exact ⟨φ, LinearMap.ext fun x ↦ by
     rw [Submodule.dualRestrict_apply, ← hφ, LinearMap.comp_apply, Submodule.subtype_apply]⟩
 
-/-- **A linear map along which every linear form extends has a left inverse**, when its source is
+/-- *A linear map along which every linear form extends has a left inverse*, when its source is
 finitely generated projective. -/
 theorem LinearMap.exists_leftInverse_of_surjective_comp {R M N : Type*} [Semiring R]
     [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N] [Module.Finite R M]

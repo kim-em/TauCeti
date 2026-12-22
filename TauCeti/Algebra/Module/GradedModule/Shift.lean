@@ -7,33 +7,36 @@ module
 
 public import TauCeti.Algebra.DirectSum.Internal
 public import TauCeti.Algebra.Module.GradedModule.Internal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shifting an internal grading
 
-An internal grading may be regraded by a fixed shift `c`, so that the degree-`p` piece of the
-shifted grading is the degree-`(p + c)` piece of the original one. The underlying module is
-unchanged, and the shifted family is again an internal direct sum: reindexing the homogeneous
-pieces along an equivalence of degrees only permutes the summands of `⨁ p, G.piece p`.
-The degrees may form any additive group. Simultaneous shifts preserve the degree of a homogeneous
-map when the degree group is commutative.
+An internal grading may be regraded by a fixed shift $`c`, so that the degree-$`p` piece of the
+shifted grading is the degree-$`(p + c)` piece of the original one. The underlying module is
+unchanged, and the shifted family is again an internal direct sum: reindexing the homogeneous pieces
+along an equivalence of degrees only permutes the summands of
+$`\bigoplus_p \operatorname{piece}(G, p)`. The degrees may form any additive group. Simultaneous
+shifts preserve the degree of a homogeneous map when the degree group is commutative.
 
-For integer degrees, shifting by one is the suspension `sA` in the `A∞` conventions. The
+For integer degrees, shifting by one is the suspension $`sA` in the $`A_\infty` conventions. The
 suspension leaves the underlying module unchanged and reindexes its homogeneous pieces.
 
 ## Main definitions
 
-* `TauCeti.InternalGrading.shift`: the shift of an internal grading.
+* {forward}`TauCeti.InternalGrading.shift`: the shift of an internal grading.
 
 ## Main results
 
-* `TauCeti.InternalGrading.mem_shift_piece_neg_of_mem_zero`: a degree-zero element has degree `-c`
-  after shifting by `c`.
-* `LinearMap.isHomogeneous_shift_piece_iff`: shifting both gradings preserves degrees.
+* {forward}`TauCeti.InternalGrading.mem_shift_piece_neg_of_mem_zero`: a degree-zero element has
+  degree $`-c` after shifting by $`c`.
+* {forward}`LinearMap.isHomogeneous_shift_piece_iff`: shifting both gradings preserves degrees.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.6.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.6.
 -/
 
 public section
@@ -47,8 +50,8 @@ namespace InternalGrading
 variable {R : Type u} {M : Type v} [Semiring R] [AddCommMonoid M] [Module R M]
 variable {ι : Type*} [DecidableEq ι] [AddGroup ι]
 
-/-- The shift of an internal grading by `c`: its degree-`p` piece is the degree-`(p + c)` piece of
-the original grading. The underlying module is unchanged. -/
+/-- The shift of an internal grading by {lean}`c`: its degree-$`p` piece is the degree-$`(p + c)`
+piece of the original grading. The underlying module is unchanged. -/
 def shift (G : InternalGrading R M ι) (c : ι) : InternalGrading R M ι where
   piece := fun p ↦ G.piece (Equiv.addRight c p)
   isInternal := by
@@ -82,7 +85,7 @@ theorem shift_shift (G : InternalGrading R M ι) (c d : ι) :
   ext p
   simp [add_assoc]
 
-/-- An element of degree zero has degree `-c` after shifting the grading by `c`. -/
+/-- An element of degree zero has degree $`-c` after shifting the grading by {lean}`c`. -/
 theorem mem_shift_piece_neg_of_mem_zero (G : InternalGrading R M ι) (c : ι) {x : M}
     (hx : x ∈ G.piece 0) : x ∈ (G.shift c).piece (-c) := by
   rwa [shift_piece, neg_add_cancel]
@@ -95,9 +98,9 @@ theorem koszulTwist_mem_shift_piece {R : Type u} {M : Type v}
   rw [shift_piece, sub_add_cancel]
   exact G.koszulTwist_mem_piece hx q
 
-/-- The Koszul twist of parameter `q` for a grading shifted by `c` differs from the unshifted
-twist by the constant sign `(-1)^(q * c)`: a homogeneous element of degree `p` has degree `p - c`
-after the shift. -/
+/-- The Koszul twist of parameter {lean}`q` for a grading shifted by {lean}`c` differs from the
+unshifted twist by the constant sign $`(-1)^{q \cdot c}`: a homogeneous element of degree $`p` has
+degree $`p - c` after the shift. -/
 theorem koszulTwist_shift {R : Type u} {M : Type v} [CommRing R] [AddCommMonoid M] [Module R M]
     (G : InternalGrading R M ℤ) (c q : ℤ) :
     (G.shift c).koszulTwist q = (((q * c).negOnePow : ℤ) : R) • G.koszulTwist q := by
@@ -118,8 +121,8 @@ theorem koszulTwist_one_shift_one {R : Type u} {M : Type v} [CommRing R] [AddCom
 end InternalGrading
 
 /-- Shifting the source and the target internal grading by the same amount leaves the degree of a
-homogeneous linear map unchanged. The map may be linear over a ring `S` other than the ring `R` of
-the gradings. -/
+homogeneous linear map unchanged. The map may be linear over a ring {lean}`S` other than the ring
+{lean}`R` of the gradings. -/
 theorem _root_.LinearMap.isHomogeneous_shift_piece_iff {R S : Type*} {M N : Type*} [Semiring R]
     [Semiring S] {ι : Type*} [DecidableEq ι] [AddCommGroup ι]
     [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N] [Module S M] [Module S N]

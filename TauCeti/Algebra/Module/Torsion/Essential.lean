@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Module.Submodule.Essential
 public import TauCeti.Algebra.Module.Torsion.PrimaryComponent
 public import Mathlib.RingTheory.Filtration
 
+set_option doc.verso true
+
 /-!
 # Ideal-power torsion in essential extensions
 
@@ -18,16 +20,16 @@ submodule or its extension. When the ambient module is finitely generated, a sin
 annihilates the whole module.
 
 These results apply in particular to injective envelopes. The argument uses Mathlib's
-Artin–Rees lemma and `Ideal.exists_le_torsionBySet_pow_of_le_primaryComponent` to find a
+Artin–Rees lemma and {name}`Ideal.exists_le_torsionBySet_pow_of_le_primaryComponent` to find a
 power whose image misses the essential submodule, and hence vanishes.
 
-In the other direction, over any commutative ring the `I`-torsion `M[I]` of an
-`I`-power-torsion module `M` is essential in `M`: a nonzero element killed by `Iⁿ` has a nonzero
-multiple killed by `I`. Hence a linear map out of such a module is injective as soon as it is
-injective on `M[I]`, the criterion by which injectivity of maps of `𝔪`-power-torsion modules over
-a local ring is tested on `𝔪`-socles. The additive-group counterpart
-`IsAddPGroup.injective_of_eq_zero_of_nsmul_eq_zero_of_map_eq_zero` is in
-`TauCeti.GroupTheory.PGroup.Basic`.
+In the other direction, over any commutative ring the $`I`-torsion $`M[I]` of an $`I`-power-torsion
+module $`M` is essential in $`M`: a nonzero element killed by $`I^n` has a nonzero multiple killed
+by $`I`. Hence a linear map out of such a module is injective as soon as it is injective on $`M[I]`,
+the criterion by which injectivity of maps of $`\mathfrak{m}`-power-torsion modules over a local
+ring is tested on $`\mathfrak{m}`-socles. The additive-group counterpart
+{name (scope := "TauCeti.GroupTheory.PGroup.Basic")}`IsAddPGroup.injective_of_eq_zero_of_nsmul_eq_zero_of_map_eq_zero`
+is in {module -checked}`TauCeti.GroupTheory.PGroup.Basic`.
 
 ## References
 
@@ -44,9 +46,9 @@ section TorsionBySet
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] {I : Ideal R}
 
-/-- **The `I`-torsion of an `I`-power-torsion module is essential.** If every element of `M` is
-killed by a power of `I`, then every nonzero submodule of `M` contains a nonzero element killed
-by `I`. -/
+/-- *The {lean}`I`-torsion of an {lean}`I`-power-torsion module is essential.* If every element of
+{lean}`M` is killed by a power of {lean}`I`, then every nonzero submodule of {lean}`M` contains a
+nonzero element killed by {lean}`I`. -/
 theorem isEssential_torsionBySet_of_primaryComponent_eq_top (h : I.primaryComponent M = ⊤) :
     IsEssential (torsionBySet R M I) := by
   refine isEssential_iff_forall_exists_smul.mpr fun x hx ↦ ?_
@@ -64,8 +66,9 @@ theorem isEssential_torsionBySet_of_primaryComponent_eq_top (h : I.primaryCompon
       exact (mem_torsionBySet_iff _ _).mp hn ⟨_, pow_succ I n ▸ Ideal.mul_mem_mul a.property hb⟩
     exact ⟨r * b, by rwa [mul_smul], by rwa [mul_smul]⟩
 
-/-- **Injectivity is detected on the `I`-torsion.** A linear map out of an `I`-power-torsion
-module is injective exactly when its kernel meets the `I`-torsion `M[I]` only in `0`. -/
+/-- *Injectivity is detected on the {lean}`I`-torsion.* A linear map out of an
+{lean}`I`-power-torsion module is injective exactly when its kernel meets the {lean}`I`-torsion
+$`M[I]` only in $`0`. -/
 theorem injective_iff_disjoint_torsionBySet_ker {N : Type*} [AddCommGroup N] [Module R N]
     (h : I.primaryComponent M = ⊤) {g : M →ₗ[R] N} :
     Function.Injective g ↔ Disjoint (torsionBySet R M I) (LinearMap.ker g) := by

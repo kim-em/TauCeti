@@ -7,28 +7,30 @@ module
 
 public import TauCeti.Algebra.Module.ZLattice.GaussSum
 
+set_option doc.verso true
+
 /-!
 # Gauss sums over translates of an even lattice
 
-For an even lattice `L`, and `γ, m ∈ L^∨`, this file constructs the finite sum
+For an even lattice $`L`, and $`\gamma, m \in L^\vee`, this file constructs the finite sum
 
-`∑_{y ∈ L/cL} exp (2πi (a ‖γ + y‖² / 2 + ⟪γ + y, m⟫) / c)`.
+$`\sum_{y \in L/cL} \exp\left(2\pi i \left(a \lVert \gamma + y \rVert^2 / 2 + \langle \gamma + y, m \rangle\right) / c\right)`.
 
-The quotient is parametrized by `L/cL`, not by a choice of representatives in the affine
-coset. Expanding the square identifies the sum with a constant phase times the existing
-twisted Gauss sum with twisting vector `a • γ + m`. In particular, when the level divides
-`c`, it vanishes unless `a • γ + m ∈ L`. This is the finite-algebra input to splitting a
-coset theta series under a modular substitution; the surviving dual vectors lie in the
-class `-a • γ`, rather than in the zero class.
+The quotient is parametrized by $`L/cL`, not by a choice of representatives in the affine coset.
+Expanding the square identifies the sum with a constant phase times the existing twisted Gauss sum
+with twisting vector $`a \cdot \gamma + m`. In particular, when the level divides $`c`, it vanishes
+unless $`a \cdot \gamma + m \in L`. This is the finite-algebra input to splitting a coset theta
+series under a modular substitution; the surviving dual vectors lie in the class $`-a \cdot \gamma`,
+rather than in the zero class.
 
-Both the summand and the sum are independent of the representative of `γ` modulo `L`,
+Both the summand and the sum are independent of the representative of $`\gamma` modulo $`L`,
 the former after translating its quotient argument. Completing the square evaluates the
 surviving sum in terms of the untwisted Gauss sum.
 
 ## References
 
-* B. Schoeneberg, *Elliptic Modular Functions*, Chapter IX.
-* W. Ebeling, *Lattices and Codes*, Chapter 3.
+* B. Schoeneberg, _Elliptic Modular Functions_, Chapter IX.
+* W. Ebeling, _Lattices and Codes_, Chapter 3.
 -/
 
 public section
@@ -41,14 +43,14 @@ namespace ZLattice
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (L : Submodule ℤ E)
 
-/-- The Gauss summand over `γ + L`, indexed by `L/cL`. The offset and twisting vector
+/-- The Gauss summand over $`\gamma + L`, indexed by $`L/cL`. The offset and twisting vector
 belong to the dual lattice; evenness and these memberships ensure descent to the quotient. -/
 noncomputable def cosetGaussTerm (hL : IsEven L) (a : ℤ) (c : ℕ) (γ m : dual L)
     (y : L ⧸ ((c : ℝ) • L).submoduleOf L) : ℂ :=
   cexp (2 * π * I * (((a * ‖(γ : E)‖ ^ 2 / 2 + ⟪(γ : E), (m : E)⟫) / c : ℝ) : ℂ)) *
     gaussTerm L hL a c (a • γ + m) y
 
-/-- The Gauss sum over the translate `γ + L`, with twisting vector `m ∈ L^∨`. -/
+/-- The Gauss sum over the translate $`\gamma + L`, with twisting vector $`m \in L^\vee`. -/
 noncomputable def cosetGaussSum (hL : IsEven L) (a : ℤ) (c : ℕ)
     [Fintype (L ⧸ ((c : ℝ) • L).submoduleOf L)] (γ m : dual L) : ℂ :=
   ∑ y, cosetGaussTerm L hL a c γ m y
@@ -60,8 +62,9 @@ theorem cosetGaussSum_def (a : ℤ) (c : ℕ)
     cosetGaussSum L hL a c γ m = ∑ y, cosetGaussTerm L hL a c γ m y :=
   (rfl)
 
-/-- On a representative `v ∈ L`, the coset Gauss summand is
-`exp (2πi (a ‖γ + v‖² / 2 + ⟪γ + v, m⟫) / c)`. -/
+/-- On a representative $`v \in L`, the coset Gauss summand is
+$`\exp\left(2\pi i \left(a \lVert \gamma + v \rVert^2 / 2 + \langle \gamma + v, m \rangle\right) / c\right)`.
+-/
 @[simp]
 theorem cosetGaussTerm_mk (a : ℤ) (c : ℕ) (γ m : dual L) (v : L) :
     cosetGaussTerm L hL a c γ m (Submodule.Quotient.mk v) =
@@ -91,8 +94,8 @@ theorem cosetGaussTerm_eq_of_sub_mem (a : ℤ) (c : ℕ) (γ γ' m : dual L)
   have heq : (γ' : E) + v = (γ : E) + ((v : E) + ((γ' : E) - γ)) := by abel
   simp only [coe_add, heq]
 
-/-- Expanding the square reduces a coset Gauss sum to a twisted Gauss sum on `L`.
-The new twisting vector is `a • γ + m`. -/
+/-- Expanding the square reduces a coset Gauss sum to a twisted Gauss sum on {lean}`L`.
+The new twisting vector is $`a \cdot \gamma + m`. -/
 theorem cosetGaussSum_eq_mul (a : ℤ) (c : ℕ)
     [Fintype (L ⧸ ((c : ℝ) • L).submoduleOf L)] (γ m : dual L) :
     cosetGaussSum L hL a c γ m =
@@ -107,7 +110,7 @@ theorem cosetGaussSum_zero (a : ℤ) (c : ℕ)
     cosetGaussSum L hL a c 0 m = gaussSumTwisted L hL a c m := by
   simp [cosetGaussSum, gaussSumTwisted_def]
 
-/-- The sum over a coset is independent of its representative modulo `L`. -/
+/-- The sum over a coset is independent of its representative modulo {lean}`L`. -/
 theorem cosetGaussSum_eq_of_sub_mem (a : ℤ) (c : ℕ)
     [Fintype (L ⧸ ((c : ℝ) • L).submoduleOf L)] (γ γ' m : dual L)
     (h : (γ' : E) - γ ∈ L) :
@@ -115,15 +118,15 @@ theorem cosetGaussSum_eq_of_sub_mem (a : ℤ) (c : ℕ)
   simp only [cosetGaussSum, cosetGaussTerm_eq_of_sub_mem hL a c γ γ' m h]
   exact Equiv.sum_comp (Equiv.addRight (Submodule.Quotient.mk (⟨(γ' : E) - γ, h⟩ : L))) _
 
-/-- If the level divides `c`, the coset Gauss sum vanishes unless the twisting vector
-`m` lies in the class `-a • γ` modulo `L`. -/
+/-- If the level divides {lean}`c`, the coset Gauss sum vanishes unless the twisting vector
+{lean}`m` lies in the class $`-a \cdot \gamma` modulo {lean}`L`. -/
 theorem cosetGaussSum_eq_zero [FiniteDimensional ℝ E] [DiscreteTopology L] [IsZLattice ℝ L]
     (a : ℤ) {c : ℕ} [Fintype (L ⧸ ((c : ℝ) • L).submoduleOf L)]
     (hc : level L ∣ c) (γ m : dual L) (hm : ((a • γ + m : dual L) : E) ∉ L) :
     cosetGaussSum L hL a c γ m = 0 := by
   rw [cosetGaussSum_eq_mul, gaussSumTwisted_eq_zero hL a hc hm, mul_zero]
 
-/-- For `a ≡ 1` modulo the level, the surviving twisting vectors lie in the class `-γ`.
+/-- For $`a \equiv 1` modulo the level, the surviving twisting vectors lie in the class $`-\gamma`.
 This is the support condition for a principal-congruence modular substitution. -/
 theorem cosetGaussSum_eq_zero_of_modEq [FiniteDimensional ℝ E] [DiscreteTopology L]
     [IsZLattice ℝ L] {a : ℤ} {c : ℕ}
@@ -144,8 +147,9 @@ theorem cosetGaussSum_eq_zero_of_modEq [FiniteDimensional ℝ E] [DiscreteTopolo
   rw [heq]
   exact L.sub_mem hmem (L.smul_mem t hN)
 
-/-- Completing the square evaluates the coset Gauss sum when `a d ≡ 1 (mod c)` and
-`a • γ + m ∈ L`. No level hypothesis is needed for this identity. -/
+/-- Completing the square evaluates the coset Gauss sum when
+$`a(d) \equiv 1 (\operatorname{mod}(c))` and $`a \cdot \gamma + m \in L`. No level hypothesis is
+needed for this identity. -/
 theorem cosetGaussSum_eq_of_mem {a d : ℤ} {c : ℕ}
     [Fintype (L ⧸ ((c : ℝ) • L).submoduleOf L)] (had : a * d ≡ 1 [ZMOD c])
     (γ m : dual L) (hm : ((a • γ + m : dual L) : E) ∈ L) :

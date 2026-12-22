@@ -12,51 +12,58 @@ public import TauCeti.Algebra.Module.GradedModule.HomogeneousPart
 public import TauCeti.Algebra.MonoidAlgebra.Grading
 import Mathlib.RingTheory.Adjoin.Polynomial.Basic
 import TauCeti.Algebra.Algebra.Subalgebra.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded modules over a polynomial ring
 
-This file records the basic behavior of the action of `k[X]` on an internally `ℤ`-graded module on
-which `X` lowers degree by a fixed `d`, and equips `k[X]` itself with the internal grading that
-places `X ^ n` in degree `-n`, or, as a graded algebra, with the standard grading placing `X ^ n` in
-degree `n`. It also constructs polynomial-linear homogeneous parts of maps
-when `X` shifts both gradings by the same integer, without a sign condition on that shift.
+This file records the basic behavior of the action of $`k[X]` on an internally $`\mathbb{Z}`-graded
+module on which $`X` lowers degree by a fixed $`d`, and equips $`k[X]` itself with the internal
+grading that places $`X^n` in degree $`-n`, or, as a graded algebra, with the standard grading
+placing $`X^n` in degree $`n`. It also constructs polynomial-linear homogeneous parts of maps when
+$`X` shifts both gradings by the same integer, without a sign condition on that shift.
 
 ## Main definitions
 
-* `TauCeti.InternalGrading.homogeneousPartPolynomial`: polynomial-linear components of maps.
-* `TauCeti.Polynomial.negDegreeGrading`: the grading of `k[X]` placing `X ^ n` in degree `-n`.
-* `TauCeti.Polynomial.degreeGrade`: the grading of `k[X]` placing `X ^ n` in degree `n`, for
-  which `k[X]` is a graded algebra.
+* {forward}`TauCeti.InternalGrading.homogeneousPartPolynomial`: polynomial-linear components of
+  maps.
+* {forward}`TauCeti.Polynomial.negDegreeGrading`: the grading of $`k[X]` placing $`X^n` in degree
+  $`-n`.
+* {forward}`TauCeti.Polynomial.degreeGrade`: the grading of $`k[X]` placing $`X^n` in degree $`n`,
+  for which $`k[X]` is a graded algebra.
 
 ## Main results
 
-* `TauCeti.InternalGrading.X_pow_smul_mem_piece`: if `X` lowers degree by `d`, then `X ^ n` lowers
-  degree by `n • d`.
-* `TauCeti.InternalGrading.bddAbove_setOf_piece_ne_bot`: a finitely generated graded `k[X]`-module
-  on which `X` lowers degree has no nonzero homogeneous elements above some degree.
-* `TauCeti.InternalGrading.coe_decompose_smul_of_mem`: when `X` lowers degree by a nonzero `d`, the
-  homogeneous components of `a • x`, for `x` homogeneous, are the terms `a.coeff n • X ^ n • x`.
-* `TauCeti.InternalGrading.coe_decompose_smul_eq_sum_of_mem`: for any `d`, the component of
-  `a • x` in degree `q` is the sum of the terms `a.coeff n • X ^ n • x` lying in degree `q`.
-* `TauCeti.InternalGrading.coe_decompose_X_pow_smul`: multiplication by `X ^ n` shifts every
-  homogeneous component down by `n * d`.
-* `TauCeti.InternalGrading.coe_decompose_smul_of_support_le`: at an upper bound for the support,
-  polynomial multiplication acts on the component by the constant coefficient.
-* `TauCeti.InternalGrading.le_of_forall_mem_piece_exists_sub_X_smul_mem`: graded Nakayama for an
-  action lowering degree on a module with degrees bounded above.
-* `TauCeti.InternalGrading.isSMulRegular_of_coeff_zero`: a polynomial acts injectively when its
-  constant coefficient does.
-* `TauCeti.Polynomial.mem_negDegreeGrading_piece`: membership in a homogeneous piece is
+* {forward}`TauCeti.InternalGrading.X_pow_smul_mem_piece`: if $`X` lowers degree by $`d`, then
+  $`X^n` lowers degree by $`n \cdot d`.
+* {forward}`TauCeti.InternalGrading.bddAbove_setOf_piece_ne_bot`: a finitely generated graded
+  $`k[X]`-module on which $`X` lowers degree has no nonzero homogeneous elements above some degree.
+* {forward}`TauCeti.InternalGrading.coe_decompose_smul_of_mem`: when $`X` lowers degree by a nonzero
+  $`d`, the homogeneous components of $`a \cdot x`, for $`x` homogeneous, are the terms
+  $`\operatorname{coeff}(a, n) \cdot X^n \cdot x`.
+* {forward}`TauCeti.InternalGrading.coe_decompose_smul_eq_sum_of_mem`: for any $`d`, the component
+  of $`a \cdot x` in degree $`q` is the sum of the terms
+  $`\operatorname{coeff}(a, n) \cdot X^n \cdot x` lying in degree $`q`.
+* {forward}`TauCeti.InternalGrading.coe_decompose_X_pow_smul`: multiplication by $`X^n` shifts every
+  homogeneous component down by $`n \cdot d`.
+* {forward}`TauCeti.InternalGrading.coe_decompose_smul_of_support_le`: at an upper bound for the
+  support, polynomial multiplication acts on the component by the constant coefficient.
+* {forward}`TauCeti.InternalGrading.le_of_forall_mem_piece_exists_sub_X_smul_mem`: graded Nakayama
+  for an action lowering degree on a module with degrees bounded above.
+* {forward}`TauCeti.InternalGrading.isSMulRegular_of_coeff_zero`: a polynomial acts injectively when
+  its constant coefficient does.
+* {forward}`TauCeti.Polynomial.mem_negDegreeGrading_piece`: membership in a homogeneous piece is
   characterized coefficientwise.
-* `TauCeti.Polynomial.X_smul_mem_negDegreeGrading_piece`: multiplication by `X` lowers degree by
-  one.
-* `TauCeti.Polynomial.X_pow_mem_negDegreeGrading_piece`: `X ^ n` has degree `-n`.
-* `TauCeti.Polynomial.mem_degreeGrade_iff`: membership in a piece of `degreeGrade` is characterized
-  coefficientwise.
-* `TauCeti.Polynomial.degreeGrade_eq_bot_of_neg` and
-  `TauCeti.Polynomial.degreeGrade_zero_eq_span_one`: the standard grading is nonnegative, and its
-  degree-zero piece is the line of constants.
+* {forward}`TauCeti.Polynomial.X_smul_mem_negDegreeGrading_piece`: multiplication by $`X` lowers
+  degree by one.
+* {forward}`TauCeti.Polynomial.X_pow_mem_negDegreeGrading_piece`: $`X^n` has degree $`-n`.
+* {forward}`TauCeti.Polynomial.mem_degreeGrade_iff`: membership in a piece of
+  {forward (full := TauCeti.Polynomial.degreeGrade)}`degreeGrade` is characterized coefficientwise.
+* {forward}`TauCeti.Polynomial.degreeGrade_eq_bot_of_neg` and
+  {forward}`TauCeti.Polynomial.degreeGrade_zero_eq_span_one`: the standard grading is nonnegative,
+  and its degree-zero piece is the line of constants.
 -/
 
 public section
@@ -73,8 +80,8 @@ variable {k M ι : Type*} [Semiring k]
   [AddCommMonoid M] [Module k M] [MulAction k[X] M] [DecidableEq ι] [AddCommGroup ι]
   {G : InternalGrading k M ι} {d : ι}
 
-/-- If `X` lowers degree by `d`, then `X ^ n` lowers degree by `n • d`. The degrees lie in any
-additive commutative group, such as `ℤ` or `ℚ`. -/
+/-- If {name}`X` lowers degree by {lean}`d`, then $`X^n` lowers degree by $`n \cdot d`. The degrees
+lie in any additive commutative group, such as $`\mathbb{Z}` or $`\mathbb{Q}`. -/
 theorem X_pow_smul_mem_piece
     (hX : ∀ ⦃p : ι⦄ ⦃x : M⦄, x ∈ G.piece p → (X : k[X]) • x ∈ G.piece (p - d)) (n : ℕ)
     {p : ι} {x : M} (hx : x ∈ G.piece p) : (X ^ n : k[X]) • x ∈ G.piece (p - n • d) := by
@@ -91,9 +98,10 @@ variable {k M : Type*} [CommSemiring k]
   [AddCommMonoid M] [Module k M] [Module k[X] M] [IsScalarTower k k[X] M]
   {G : InternalGrading k M ℤ} {d : ℕ}
 
-/-- A finitely generated graded `k[X]`-module on which `X` lowers degree has no nonzero homogeneous
-elements above some degree: every element is a `k[X]`-combination of the finitely many homogeneous
-components of a finite generating set, and multiplication by a polynomial never raises degree. -/
+/-- A finitely generated graded $`k[X]`-module on which {name}`X` lowers degree has no nonzero
+homogeneous elements above some degree: every element is a $`k[X]`-combination of the finitely many
+homogeneous components of a finite generating set, and multiplication by a polynomial never raises
+degree. -/
 theorem bddAbove_setOf_piece_ne_bot [Module.Finite k[X] M]
     (hX : ∀ ⦃p : ℤ⦄ ⦃x : M⦄, x ∈ G.piece p → (X : k[X]) • x ∈ G.piece (p - d)) :
     BddAbove {p | G.piece p ≠ ⊥} := by
@@ -128,10 +136,11 @@ theorem bddAbove_setOf_piece_ne_bot [Module.Finite k[X] M]
   refine (iSup_le fun q ↦ ?_ : L ≤ ⨆ j, ⨆ (_ : j ≠ p), G.piece j) (hL x)
   exact le_iSup₂_of_le (q : ℤ) (q.property.trans_lt hDp).ne le_rfl
 
-/-- If `X` lowers degree by `d`, the component of `a • x` in degree `q`, for `x` homogeneous of
-degree `p`, is the sum of the terms `a.coeff n • X ^ n • x` with `p - n * d = q`. In particular it
-vanishes unless `q = p - n * d` for some `n`. When `d ≠ 0` at most one term survives
-(`coe_decompose_smul_of_mem`). -/
+/-- If {name}`X` lowers degree by {lean}`d`, the component of $`a \cdot x` in degree {lean}`q`, for
+{lean}`x` homogeneous of degree {lean}`p`, is the sum of the terms
+$`\operatorname{coeff}(a, n) \cdot X^n \cdot x` with $`p - n \cdot d = q`. In particular it vanishes
+unless $`q = p - n \cdot d` for some $`n`. When $`d \ne 0` at most one term survives
+({forward}`coe_decompose_smul_of_mem`). -/
 theorem coe_decompose_smul_eq_sum_of_mem
     (hX : ∀ ⦃p : ℤ⦄ ⦃x : M⦄, x ∈ G.piece p → (X : k[X]) • x ∈ G.piece (p - d))
     {p : ℤ} {x : M} (hx : x ∈ G.piece p) (a : k[X]) (q : ℤ) :
@@ -148,9 +157,10 @@ theorem coe_decompose_smul_eq_sum_of_mem
   · exact h ▸ DirectSum.decompose_of_mem_same _ (hmem l)
   · exact DirectSum.decompose_of_mem_ne _ (hmem l) h
 
-/-- If `X` lowers degree by `d ≠ 0`, the terms `a.coeff n • X ^ n • x` of `a • x`, for `x`
-homogeneous of degree `p`, lie in the pairwise distinct degrees `p - n * d`; so the component of
-`a • x` in degree `p - n * d` is the `n`-th of them. -/
+/-- If {name}`X` lowers degree by $`d \ne 0`, the terms
+$`\operatorname{coeff}(a, n) \cdot X^n \cdot x` of $`a \cdot x`, for {lean}`x` homogeneous of degree
+{lean}`p`, lie in the pairwise distinct degrees $`p - n \cdot d`; so the component of $`a \cdot x`
+in degree $`p - n \cdot d` is the {lean}`n`-th of them. -/
 theorem coe_decompose_smul_of_mem (hd : d ≠ 0)
     (hX : ∀ ⦃p : ℤ⦄ ⦃x : M⦄, x ∈ G.piece p → (X : k[X]) • x ∈ G.piece (p - d))
     {p : ℤ} {x : M} (hx : x ∈ G.piece p) (a : k[X]) (n : ℕ) :
@@ -166,8 +176,9 @@ theorem coe_decompose_smul_of_mem (hd : d ≠ 0)
   · rw [notMem_support_iff.mp h, zero_smul]
 
 omit [IsScalarTower k k[X] M] in
-/-- If `X` lowers degree by `d`, the component of `X ^ n • x` in degree `p` is `X ^ n` times the
-component of `x` in degree `p + n * d`. No homogeneity of `x` is assumed. -/
+/-- If {name}`X` lowers degree by {lean}`d`, the component of $`X^n \cdot x` in degree {lean}`p` is
+$`X^n` times the component of {lean}`x` in degree $`p + n \cdot d`. No homogeneity of {lean}`x` is
+assumed. -/
 theorem coe_decompose_X_pow_smul
     (hX : ∀ ⦃p : ℤ⦄ ⦃x : M⦄, x ∈ G.piece p → (X : k[X]) • x ∈ G.piece (p - d)) (n : ℕ)
     (p : ℤ) (x : M) :
@@ -185,8 +196,9 @@ theorem coe_decompose_X_pow_smul
   rw [hi] at key
   exact key.symm
 
-/-- At an upper bound for the degrees of the nonzero components of `x`, polynomial multiplication
-acts on the component by its constant coefficient, provided `X` strictly lowers degree. -/
+/-- At an upper bound for the degrees of the nonzero components of {lean}`x`, polynomial
+multiplication acts on the component by its constant coefficient, provided {name}`X` strictly lowers
+degree. -/
 theorem coe_decompose_smul_of_support_le (hd : d ≠ 0)
     (hX : ∀ ⦃p : ℤ⦄ ⦃x : M⦄, x ∈ G.piece p → (X : k[X]) • x ∈ G.piece (p - d))
     {p : ℤ} {x : M} (hx : ∀ q, p < q → (DirectSum.decompose G.piece x q : M) = 0)
@@ -239,7 +251,7 @@ private theorem homogeneousPart_map_polynomial_smul (f : M →ₗ[k[X]] N) (r : 
     rw [← C_mul_X_pow_eq_monomial, mul_smul, ← algebraMap_eq, algebraMap_smul,
       map_smul, hpow, mul_smul, algebraMap_smul]
 
-/-- The homogeneous part remains polynomial-linear when `X` shifts both gradings by the same
+/-- The homogeneous part remains polynomial-linear when {name}`X` shifts both gradings by the same
 integer. No injectivity or sign condition on that shift is required. -/
 noncomputable def homogeneousPartPolynomial (f : M →ₗ[k[X]] N) (r : ℤ) : M →ₗ[k[X]] N where
   toFun := G.homogeneousPart H (f.restrictScalars k) r
@@ -281,7 +293,8 @@ theorem homogeneousPartPolynomial_eq_self (f : M →ₗ[k[X]] N) (r : ℤ)
   intro p x hx
   simpa only [_root_.LinearMap.restrictScalars_apply] using hf.map_mem hx
 
-/-- A polynomial-linear map is fixed by its degree-`r` component exactly when it has degree `r`. -/
+/-- A polynomial-linear map is fixed by its degree-{lean}`r` component exactly when it has degree
+{lean}`r`. -/
 @[simp]
 theorem homogeneousPartPolynomial_eq_self_iff (f : M →ₗ[k[X]] N) (r : ℤ) :
     G.homogeneousPartPolynomial H hX hY f r = f ↔
@@ -293,7 +306,7 @@ theorem homogeneousPartPolynomial_eq_self_iff (f : M →ₗ[k[X]] N) (r : ℤ) :
   · exact G.homogeneousPartPolynomial_eq_self H hX hY f r
 
 /-- Every homogeneous part of the zero polynomial-linear map is zero. This also simplifies
-using `homogeneousPartPolynomial_eq_self`, since zero is homogeneous in every degree. -/
+using {name}`homogeneousPartPolynomial_eq_self`, since zero is homogeneous in every degree. -/
 theorem homogeneousPartPolynomial_zero (r : ℤ) :
     G.homogeneousPartPolynomial H hX hY 0 r = 0 := by
   apply _root_.LinearMap.restrictScalars_injective k
@@ -316,10 +329,10 @@ namespace InternalGrading
 variable {k M : Type*} [Semiring k] [AddCommGroup M] [Module k M] [Module k[X] M]
   {G : InternalGrading k M ℤ} {d : ℕ}
 
-/-- **Graded Nakayama for an action lowering degree.** Let the degrees of `M` be bounded above,
-and let `L` be a homogeneous `k[X]`-submodule. Suppose each homogeneous element of `L` of
-degree `p` is congruent modulo `N` to `X` times an element of `L` of degree `p + d`, where
-`d ≠ 0`. Then `L ≤ N`. -/
+/-- *Graded Nakayama for an action lowering degree.* Let the degrees of {lean}`M` be bounded above,
+and let {lean}`L` be a homogeneous $`k[X]`-submodule. Suppose each homogeneous element of {lean}`L`
+of degree $`p` is congruent modulo {lean}`N` to {name}`X` times an element of {lean}`L` of degree
+$`p + d`, where $`d \ne 0`. Then $`L \le N`. -/
 theorem le_of_forall_mem_piece_exists_sub_X_smul_mem (hd : d ≠ 0)
     (hbdd : BddAbove {p | G.piece p ≠ ⊥}) {L N : Submodule k[X] M}
     (hL : DirectSum.SetLike.IsHomogeneous G.piece L)
@@ -363,7 +376,7 @@ variable {k M : Type*} [CommSemiring k] [AddCommGroup M]
   [Module k M] [Module k[X] M] [IsScalarTower k k[X] M]
   {G : InternalGrading k M ℤ} {d : ℕ}
 
-/-- A polynomial acts injectively on a graded module if its constant coefficient does and `X`
+/-- A polynomial acts injectively on a graded module if its constant coefficient does and {name}`X`
 strictly lowers degree. The coefficients may have zero divisors, and the module may have torsion. -/
 theorem isSMulRegular_of_coeff_zero (hd : d ≠ 0)
     (hX : ∀ ⦃p : ℤ⦄ ⦃x : M⦄, x ∈ G.piece p → (X : k[X]) • x ∈ G.piece (p - d))
@@ -398,22 +411,22 @@ namespace Polynomial
 
 variable (k : Type*) [CommSemiring k]
 
-/-- The grading of the polynomial ring `k[X]` placing the monomial `X ^ n` in degree `-n`, so that
-multiplication by `X` lowers degree by one. -/
+/-- The grading of the polynomial ring $`k[X]` placing the monomial $`X^n` in degree $`-n`, so that
+multiplication by {name}`X` lowers degree by one. -/
 noncomputable def negDegreeGrading : InternalGrading k k[X] ℤ :=
   ⟨AddMonoidAlgebra.gradeBy k ⇑(-Nat.castAddMonoidHom ℤ), AddMonoidAlgebra.gradeBy.isInternal _⟩
 
 variable {k}
 
-/-- A polynomial has degree `p` in `negDegreeGrading` exactly when each of its monomials `X ^ n`
-has `-n = p`. -/
+/-- A polynomial has degree {lean}`p` in {name}`negDegreeGrading` exactly when each of its monomials
+$`X^n` has $`-n = p`. -/
 @[simp]
 theorem mem_negDegreeGrading_piece {p : ℤ} {x : k[X]} :
     x ∈ (negDegreeGrading k).piece p ↔ ∀ n, x.coeff n ≠ 0 → -(n : ℤ) = p := by
   rw [negDegreeGrading]
   simp
 
-/-- Multiplication by `X` lowers the degree of `negDegreeGrading` by one. -/
+/-- Multiplication by {name}`X` lowers the degree of {name}`negDegreeGrading` by one. -/
 theorem X_smul_mem_negDegreeGrading_piece {p : ℤ} {x : k[X]}
     (hx : x ∈ (negDegreeGrading k).piece p) :
     (X : k[X]) • x ∈ (negDegreeGrading k).piece (p - 1) := by
@@ -427,7 +440,7 @@ theorem X_smul_mem_negDegreeGrading_piece {p : ℤ} {x : k[X]}
     push_cast
     omega
 
-/-- The monomial `X ^ n` has degree `-n` in `negDegreeGrading`. -/
+/-- The monomial $`X^n` has degree $`-n` in {name}`negDegreeGrading`. -/
 theorem X_pow_mem_negDegreeGrading_piece (n : ℕ) :
     (X ^ n : k[X]) ∈ (negDegreeGrading k).piece (-n) := by
   rw [mem_negDegreeGrading_piece]
@@ -440,14 +453,15 @@ theorem X_pow_mem_negDegreeGrading_piece (n : ℕ) :
 /-! ### The standard grading -/
 
 variable (k) in
-/-- The standard grading of the polynomial ring `k[X]` by integer degrees: the degree-`p` piece
-consists of the polynomials all of whose monomials `X ^ n` have `n = p`, so pieces of negative
-degree vanish. It is the grading by `AddMonoidAlgebra.gradeBy` along `ℕ → ℤ`. -/
+/-- The standard grading of the polynomial ring $`k[X]` by integer degrees: the degree-$`p` piece
+consists of the polynomials all of whose monomials $`X^n` have $`n = p`, so pieces of negative
+degree vanish. It is the grading by {name}`AddMonoidAlgebra.gradeBy` along
+$`\mathbb{N} \to \mathbb{Z}`. -/
 noncomputable def degreeGrade : ℤ → Submodule k k[X] :=
   AddMonoidAlgebra.gradeBy k ⇑(Nat.castAddMonoidHom ℤ)
 
 variable (k) in
-/-- Multiplication adds degrees in the standard grading of `k[X]`. -/
+/-- Multiplication adds degrees in the standard grading of $`k[X]`. -/
 theorem gradedMonoid_degreeGrade : SetLike.GradedMonoid (degreeGrade k) := by
   rw [degreeGrade]
   infer_instance
@@ -463,27 +477,27 @@ noncomputable instance : GradedAlgebra (degreeGrade k) :=
   letI := gradedMonoid_degreeGrade k
   DirectSum.IsInternal.gradedAlgebra (isInternal_degreeGrade k)
 
-/-- A polynomial has degree `p` in `degreeGrade` exactly when each of its monomials `X ^ n` has
-`n = p`. -/
+/-- A polynomial has degree {lean}`p` in {name}`degreeGrade` exactly when each of its monomials
+$`X^n` has $`n = p`. -/
 @[simp]
 theorem mem_degreeGrade_iff {p : ℤ} {x : k[X]} :
     x ∈ degreeGrade k p ↔ ∀ n, x.coeff n ≠ 0 → (n : ℤ) = p := by
   rw [degreeGrade]
   simp
 
-/-- The monomial `X ^ n` has degree `n` in `degreeGrade`. -/
+/-- The monomial $`X^n` has degree {lean}`n` in {name}`degreeGrade`. -/
 theorem X_pow_mem_degreeGrade (n : ℕ) : (X ^ n : k[X]) ∈ degreeGrade k n := by
   rw [X_pow_eq_monomial]
   exact AddMonoidAlgebra.single_mem_gradeBy _ n 1
 
-/-- The standard grading of `k[X]` vanishes in negative degrees. -/
+/-- The standard grading of $`k[X]` vanishes in negative degrees. -/
 theorem degreeGrade_eq_bot_of_neg {p : ℤ} (hp : p < 0) : degreeGrade k p = ⊥ := by
   have : ⇑(Nat.castAddMonoidHom ℤ) ⁻¹' {p} = ∅ :=
     Set.eq_empty_iff_forall_notMem.2 fun n hn ↦ by simp at hn; omega
   rw [degreeGrade, AddMonoidAlgebra.gradeBy_eq_supported, this,
     AddMonoidAlgebra.supported_eq_span_single, Set.image_empty, Submodule.span_empty]
 
-/-- **The degree-zero piece of the standard grading is the line of constants.** -/
+/-- *The degree-zero piece of the standard grading is the line of constants.* -/
 theorem degreeGrade_zero_eq_span_one : degreeGrade k 0 = k ∙ (1 : k[X]) := by
   have : ⇑(Nat.castAddMonoidHom ℤ) ⁻¹' {0} = {0} := by ext; simp
   rw [degreeGrade, AddMonoidAlgebra.gradeBy_eq_supported, this,

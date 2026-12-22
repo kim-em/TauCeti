@@ -9,11 +9,13 @@ public import TauCeti.Algebra.Module.Trace.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Projective
 public import Mathlib.LinearAlgebra.Quotient.Basic
 
+set_option doc.verso true
+
 /-!
 # Quotients by traces of a family of modules
 
-The quotient of a left module `M` by the sum of the traces of a family `P` is
-functorial in `M`. A map factors uniquely through the projection exactly when its
+The quotient of a left module $`M` by the sum of the traces of a family $`P` is
+functorial in $`M`. A map factors uniquely through the projection exactly when its
 kernel contains the trace. This holds in particular for maps into a module receiving
 no nonzero maps from the family, without any projectivity assumption.
 

@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Module.Primitive.Basic
 public import Mathlib.LinearAlgebra.TensorProduct.Tower
 
+set_option doc.verso true
+
 /-!
 # Detecting scalars with primitive vectors after base change
 

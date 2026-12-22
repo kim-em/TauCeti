@@ -8,26 +8,31 @@ module
 public import Mathlib.Algebra.Module.Submodule.Ker
 
 import Mathlib.LinearAlgebra.Span.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernels of commuting endomorphisms
 
-Let `r₁` and `r₂` be endomorphisms of a module `M` with `ker r₁ ⊓ ker r₂ = ⊥`, let `l₁` and `l₂`
-be endomorphisms commuting with both, and let `Y ≤ ker r₁` and `Z ≤ ker r₂` be submodules. Then
-`ξ ∈ (Y ⊓ ker l₁) ⊔ (Z ⊓ ker l₂)` if and only if `ξ ∈ Y ⊔ Z`, `r₁ ξ ∈ ker l₂` and `r₂ ξ ∈ ker l₁`.
+Let $`r_1` and $`r_2` be endomorphisms of a module $`M` with $`\ker r_1 \sqcap \ker r_2 = \bot`, let
+$`l_1` and $`l_2` be endomorphisms commuting with both, and let $`Y \le \ker r_1` and
+$`Z \le \ker r_2` be submodules. Then $`\xi \in (Y \sqcap \ker l_1) \sqcup (Z \sqcap \ker l_2)` if
+and only if $`\xi \in Y \sqcup Z`, $`r_1 \xi \in \ker l_2` and $`r_2 \xi \in \ker l_1`.
 
-This is the exactness step in the proof of §3 Theorem 2 of Popa and Zagier, with `r₁`, `r₂` the
-right multiplications by `π_S`, `π_U` on their `ℛ` (whose kernels meet trivially by the
-right-action form of their Lemma 2), `l₁`, `l₂` the left multiplications by `1 - π_S`, `1 - π_U`,
-`Y = ℛ (1 - π_S)` and `Z = ℛ (1 - π_U)`: an element of `Y + Z` in their `ℬ` (6) is in their `𝒥` (7).
+This is the exactness step in the proof of §3 Theorem 2 of Popa and Zagier, with $`r_1`, $`r_2` the
+right multiplications by $`\pi_S`, $`\pi_U` on their $`\mathcal{R}` (whose kernels meet trivially by
+the right-action form of their Lemma 2), $`l_1`, $`l_2` the left multiplications by $`1 - \pi_S`,
+$`1 - \pi_U`, $`Y = \mathcal{R} (1 - \pi_S)` and $`Z = \mathcal{R} (1 - \pi_U)`: an element of
+$`Y + Z` in their $`\mathcal{B}` (6) is in their $`\mathcal{J}` (7).
 
 ## Main results
 
-* `TauCeti.End.mem_inf_ker_sup_inf_ker_iff`: the splitting statement above.
+* {forward}`TauCeti.End.mem_inf_ker_sup_inf_ker_iff`: the splitting statement above.
 
 ## References
 
-* A. Popa and D. Zagier, *An elementary proof of the Eichler–Selberg trace formula*,
+* A. Popa and D. Zagier, _An elementary proof of the Eichler–Selberg trace formula_,
   J. Reine Angew. Math. 762 (2020), 105–122, arXiv:1711.00327, Section 3, proof of Theorem 2.
 -/
 
@@ -37,10 +42,10 @@ namespace TauCeti.End
 
 open Module LinearMap
 
-/-- **Splitting along disjoint kernels of commuting endomorphisms**: let `r₁` and `r₂` have
-disjoint kernels, let `l₁`, `l₂` commute with both, and let `Y ≤ ker r₁` and `Z ≤ ker r₂` be
-submodules. Then `ξ ∈ Y ⊓ ker l₁ ⊔ Z ⊓ ker l₂` if and only if `ξ ∈ Y ⊔ Z`, `r₁ ξ ∈ ker l₂` and
-`r₂ ξ ∈ ker l₁`. -/
+/-- *Splitting along disjoint kernels of commuting endomorphisms*: let {lean}`r₁` and {lean}`r₂`
+have disjoint kernels, let {lean}`l₁`, {lean}`l₂` commute with both, and let {lean}`Y ≤ ker r₁` and
+{lean}`Z ≤ ker r₂` be submodules. Then {lean}`ξ ∈ Y ⊓ ker l₁ ⊔ Z ⊓ ker l₂` if and only if
+$`\xi \in Y \sqcup Z`, {lean}`r₁ ξ ∈ ker l₂` and {lean}`r₂ ξ ∈ ker l₁`. -/
 theorem mem_inf_ker_sup_inf_ker_iff {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
     {l₁ l₂ r₁ r₂ : End R M} (h₁₁ : Commute l₁ r₁) (h₁₂ : Commute l₁ r₂) (h₂₁ : Commute l₂ r₁)
     (h₂₂ : Commute l₂ r₂) (hr : Disjoint (ker r₁) (ker r₂)) {Y Z : Submodule R M} (hY : Y ≤ ker r₁)

@@ -21,56 +21,63 @@ set_option doc.verso true
 # Elementary divisors of torsion modules over a discrete valuation ring
 
 Let $`R` be a discrete valuation ring with maximal ideal $`\mathfrak{m}`. A finitely generated
-torsion $`R`-module is a finite product `∏ i, R ⧸ 𝔪 ^ e i`
-(`TauCeti.Module.equiv_pi_prod_pi_quotient_span_pow` with no free part). This file shows that the
-exponents `e i`, its _elementary divisors_ or _type_, are well defined, and computes the graded
-pieces of the $`\mathfrak{m}`-adic filtration in terms of them: for `M ≃ ∏ i, R ⧸ 𝔪 ^ e i`,
+torsion $`R`-module is a finite product $`\prod_i R / \mathfrak{m}^{e(i)}`
+({name (scope := "TauCeti.Algebra.Module.DiscreteValuationRing.Basic")}`TauCeti.Module.equiv_pi_prod_pi_quotient_span_pow`
+with no free part). This file shows that the exponents $`e(i)`, its _elementary divisors_ or _type_,
+are well defined, and computes the graded pieces of the $`\mathfrak{m}`-adic filtration in terms of
+them: for $`M \simeq \prod_i R / \mathfrak{m}^{e(i)}`,
 
-* $`M / \mathfrak{m}^k M` has length `∑ i, min k (e i)`, and
+* $`M / \mathfrak{m}^k M` has length $`\sum_i \min(k, e(i))`, and
 * the graded piece $`\mathfrak{m}^k M / \mathfrak{m}^{k + 1} M` is a vector space over
-  $`R / \mathfrak{m}` of dimension `#{i | k < e i}`, the number of exponents exceeding $`k`.
+  $`R / \mathfrak{m}` of dimension $`\#\{i \mid k < e(i)\}`, the number of exponents exceeding $`k`.
 
-The truncated sums `∑ i, min k (e i)` determine a family of positive exponents up to reindexing
+The truncated sums $`\sum_i \min(k, e(i))` determine a family of positive exponents up to reindexing
 ({name}`Fintype.exists_equiv_of_forall_sum_min_eq`), so the type of a module is an isomorphism
 invariant. For the ring of Witt vectors $`W(k)` of a perfect field, a discrete valuation ring with
-maximal ideal $`(p)`, this is the type `(λ₁ ≥ ⋯ ≥ λₙ)` of a finite $`p`-power torsion module
-`⊕ W(k) ⧸ p ^ λⱼ`, whose graded pieces $`p^i Q / p^{i + 1} Q` have the column lengths
-`#{j | i < λⱼ}` as dimensions. For $`\mathbb{Z}_p` this recovers the uniqueness of the elementary
-divisors of a finite abelian $`p`-group (`ZMod.exists_equiv_exponents_of_pi_pow_addEquiv`).
+maximal ideal $`(p)`, this is the type $`(\lambda_1 \ge \cdots \ge \lambda_n)` of a finite
+$`p`-power torsion module $`\bigoplus W(k) / p^{\lambda_j}`, whose graded pieces
+$`p^i Q / p^{i + 1} Q` have the column lengths $`\#\{j \mid i < \lambda_j\}` as dimensions. For
+$`\mathbb{Z}_p` this recovers the uniqueness of the elementary divisors of a finite abelian
+$`p`-group
+({name (scope := "TauCeti.GroupTheory.SpecificGroups.Cyclic.ElementaryDivisors")}`ZMod.exists_equiv_exponents_of_pi_pow_addEquiv`).
 
 The elementary divisors grow along injections. For a module $`X` of finite length,
 $`X / \mathfrak{m} X` and the socle $`X[\varpi]` have the same length, the kernel and the cokernel
 of multiplication by a uniformizer $`\varpi`. An injection $`N \to M` restricts to an injection
 $`(\mathfrak{m}^k N)[\varpi] \to (\mathfrak{m}^k M)[\varpi]`, so the graded pieces of $`N` are no
 longer than those of $`M`. In terms of the types $`e` of $`N` and $`e'` of $`M` this says
-`#{i | k < e i} ≤ #{j | k < e' j}` for every $`k`, and by Hall's marriage theorem the summands of
-$`N` then inject into those of $`M` with no smaller exponents. Sorted in decreasing order,
-$`d_1(N) \ge \cdots \ge d_s(N)` and $`d_1(M) \ge \cdots \ge d_t(M)`, this is $`s \le t` and
+$`\#\{i \mid k < e(i)\} \le \#\{j \mid k < e'(j)\}` for every $`k`, and by Hall's marriage theorem
+the summands of $`N` then inject into those of $`M` with no smaller exponents. Sorted in decreasing
+order, $`d_1(N) \ge \cdots \ge d_s(N)` and $`d_1(M) \ge \cdots \ge d_t(M)`, this is $`s \le t` and
 $`d_i(N) \le d_i(M)` for $`i \le s`. This monotonicity is the starting point of the module-theoretic
 induction in the self-dual Kolyvagin-system bounds of Castella, Grossi, Lee and Skinner.
 
 ## Main results
 
 * {forward}`TauCeti.IsDiscreteValuationRing.length_quotient_pi_pow_maximalIdeal_smul_top`: the
-  quotient of `∏ i, R ⧸ 𝔪 ^ e i` by `∏ i, 𝔪 ^ a i (R ⧸ 𝔪 ^ e i)` has length `∑ i, min (a i) (e i)`.
+  quotient of $`\prod_i R / \mathfrak{m}^{e(i)}` by
+  $`\prod_i \mathfrak{m}^{a(i)} (R / \mathfrak{m}^{e(i)})` has length $`\sum_i \min(a(i), e(i))`.
 * {forward}`TauCeti.IsDiscreteValuationRing.length_quotient_pow_maximalIdeal_smul_top`: for
-  `M ≃ ∏ i, R ⧸ 𝔪 ^ e i`, the length of $`M / \mathfrak{m}^k M` is `∑ i, min k (e i)`.
+  $`M \simeq \prod_i R / \mathfrak{m}^{e(i)}`, the length of $`M / \mathfrak{m}^k M` is
+  $`\sum_i \min(k, e(i))`.
 * {forward}`TauCeti.IsDiscreteValuationRing.length_pow_maximalIdeal_smul_top_quotient_smul_top`: the
-  graded piece $`\mathfrak{m}^k M / \mathfrak{m}^{k + 1} M` has length `#{i | k < e i}`.
+  graded piece $`\mathfrak{m}^k M / \mathfrak{m}^{k + 1} M` has length $`\#\{i \mid k < e(i)\}`.
 * {forward}`TauCeti.IsDiscreteValuationRing.finrank_pow_maximalIdeal_smul_top_quotient_smul_top`:
-  the same graded piece has dimension `#{i | k < e i}` over the residue field $`R / \mathfrak{m}`.
+  the same graded piece has dimension $`\#\{i \mid k < e(i)\}` over the residue field
+  $`R / \mathfrak{m}`.
 * {forward}`TauCeti.IsDiscreteValuationRing.exists_equiv_of_linearEquiv_pi_quotient_pow`: two
-  products `∏ i, R ⧸ 𝔪 ^ e i` and `∏ j, R ⧸ 𝔪 ^ e' j` with positive exponents are isomorphic only if
-  their exponents agree up to a bijection of the index types.
+  products $`\prod_i R / \mathfrak{m}^{e(i)}` and $`\prod_j R / \mathfrak{m}^{e'(j)}` with positive
+  exponents are isomorphic only if their exponents agree up to a bijection of the index types.
 * {forward}`TauCeti.IsDiscreteValuationRing.length_quotient_maximalIdeal_smul_top_eq_length_torsionBy`:
   for $`M` of finite length, $`M / \mathfrak{m} M` and $`M[\varpi]` have the same length.
 * {forward (full := TauCeti.IsDiscreteValuationRing.length_pow_maximalIdeal_smul_top_quotient_smul_top_le_of_injective)}`length_pow_maximalIdeal_smul_top_quotient_smul_top_le_of_injective`
   (same namespace): the graded pieces $`\mathfrak{m}^k N / \mathfrak{m}^{k + 1} N` grow along an
   injection $`N \to M`.
 * {forward}`TauCeti.IsDiscreteValuationRing.card_filter_lt_le_of_injective`: if $`N` embeds in $`M`,
-  then `#{i | k < e i} ≤ #{j | k < e' j}` for their types $`e` and $`e'` and every $`k`.
+  then $`\#\{i \mid k < e(i)\} \le \#\{j \mid k < e'(j)\}` for their types $`e` and $`e'` and every
+  $`k`.
 * {forward}`TauCeti.IsDiscreteValuationRing.exists_injective_forall_le_of_injective`: if $`N` embeds
-  in $`M`, there is an injection $`\sigma` of the summands with `e i ≤ e' (σ i)`.
+  in $`M`, there is an injection $`\sigma` of the summands with $`e(i) \le e'(\sigma(i))`.
 * {forward}`TauCeti.IsDiscreteValuationRing.exists_lt_and_le_of_injective`: the same for exponents
   sorted in decreasing order: $`s \le t` and $`d i \le d' i` for $`i < s`.
 
@@ -92,7 +99,7 @@ open Finset IsLocalRing Module Submodule
 variable {R : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
 
 /-- The quotient of the cyclic module $`R / \mathfrak{m}^e` by $`\mathfrak{m}^k` times itself is
-`R ⧸ 𝔪 ^ min k e`, so it has length {lean}`min k e`. -/
+$`R / \mathfrak{m}^{\min(k, e)}`, so it has length {lean}`min k e`. -/
 @[simp]
 theorem length_quotient_pow_maximalIdeal_quotient_smul_top (e k : ℕ) :
     length R ((R ⧸ maximalIdeal R ^ e) ⧸
@@ -107,15 +114,16 @@ theorem length_quotient_pow_maximalIdeal_quotient_smul_top (e k : ℕ) :
 variable {M : Type*} [AddCommGroup M] [Module R M] {ι : Type*} [Fintype ι] {e : ι → ℕ}
 
 variable (e) in
-/-- The product `∏ i, R ⧸ 𝔪 ^ e i` has length {lean}`∑ i, e i`. -/
+/-- The product $`\prod_i R / \mathfrak{m}^{e(i)}` has length {lean}`∑ i, e i`. -/
 theorem length_pi_quotient_pow_maximalIdeal :
     length R (∀ i, R ⧸ maximalIdeal R ^ e i) = (∑ i, e i : ℕ) := by
   rw [length_pi_of_fintype]
   simp [_root_.IsDiscreteValuationRing.length_quotient_pow_maximalIdeal]
 
 variable (e) in
-/-- *Quotients by products of powers of $`\mathfrak{m}`.* The quotient of `∏ i, R ⧸ 𝔪 ^ e i` by the
-product of the submodules `𝔪 ^ a i (R ⧸ 𝔪 ^ e i)` has length {lean}`∑ i, min (a i) (e i)`. -/
+/-- *Quotients by products of powers of $`\mathfrak{m}`.* The quotient of
+$`\prod_i R / \mathfrak{m}^{e(i)}` by the product of the submodules
+$`\mathfrak{m}^{a(i)} (R / \mathfrak{m}^{e(i)})` has length {lean}`∑ i, min (a i) (e i)`. -/
 theorem length_quotient_pi_pow_maximalIdeal_smul_top (a : ι → ℕ) :
     length R ((∀ i, R ⧸ maximalIdeal R ^ e i) ⧸ Submodule.pi Set.univ fun i ↦
       (maximalIdeal R ^ a i • ⊤ : Submodule R (R ⧸ maximalIdeal R ^ e i))) =
@@ -124,7 +132,8 @@ theorem length_quotient_pi_pow_maximalIdeal_smul_top (a : ι → ℕ) :
   simp [length_quotient_pow_maximalIdeal_quotient_smul_top]
 
 /-- *The length of $`M / \mathfrak{m}^k M` for a module of type {lean}`e`.* If
-`M ≃ ∏ i, R ⧸ 𝔪 ^ e i`, then $`M / \mathfrak{m}^k M` has length {lean}`∑ i, min k (e i)`. -/
+$`M \simeq \prod_i R / \mathfrak{m}^{e(i)}`, then $`M / \mathfrak{m}^k M` has length
+{lean}`∑ i, min k (e i)`. -/
 theorem length_quotient_pow_maximalIdeal_smul_top (f : M ≃ₗ[R] ∀ i, R ⧸ maximalIdeal R ^ e i)
     (k : ℕ) :
     length R (M ⧸ (maximalIdeal R ^ k • ⊤ : Submodule R M)) = ∑ i, min k (e i) := by
@@ -132,8 +141,8 @@ theorem length_quotient_pow_maximalIdeal_smul_top (f : M ≃ₗ[R] ∀ i, R ⧸ 
   simp [length_quotient_pow_maximalIdeal_quotient_smul_top]
 
 /-- *The graded pieces of the $`\mathfrak{m}`-adic filtration of a module of type {lean}`e`.* If
-`M ≃ ∏ i, R ⧸ 𝔪 ^ e i`, then $`\mathfrak{m}^k M / \mathfrak{m}^{k + 1} M` has length
-{lean}`#{i | k < e i}`, the number of exponents exceeding {lean}`k`. -/
+$`M \simeq \prod_i R / \mathfrak{m}^{e(i)}`, then $`\mathfrak{m}^k M / \mathfrak{m}^{k + 1} M` has
+length {lean}`#{i | k < e i}`, the number of exponents exceeding {lean}`k`. -/
 theorem length_pow_maximalIdeal_smul_top_quotient_smul_top
     (f : M ≃ₗ[R] ∀ i, R ⧸ maximalIdeal R ^ e i) (k : ℕ) :
     length R (↥(maximalIdeal R ^ k • ⊤ : Submodule R M) ⧸
@@ -147,10 +156,11 @@ theorem length_pow_maximalIdeal_smul_top_quotient_smul_top
   rw [Finset.sum_min_add_one, Nat.cast_add, add_comm] at h
   exact (WithTop.add_right_cancel (ENat.natCast_ne_top _) h).symm
 
-/-- *The graded ranks of a module of type {lean}`e`.* If `M ≃ ∏ i, R ⧸ 𝔪 ^ e i`, then the graded
-piece $`\mathfrak{m}^k M / \mathfrak{m}^{k + 1} M` of the $`\mathfrak{m}`-adic filtration is a
-vector space over the residue field $`R / \mathfrak{m}` of dimension {lean}`#{i | k < e i}`, the
-number of exponents exceeding {lean}`k`. -/
+/-- *The graded ranks of a module of type {lean}`e`.* If
+$`M \simeq \prod_i R / \mathfrak{m}^{e(i)}`, then the graded piece
+$`\mathfrak{m}^k M / \mathfrak{m}^{k + 1} M` of the $`\mathfrak{m}`-adic filtration is a vector
+space over the residue field $`R / \mathfrak{m}` of dimension {lean}`#{i | k < e i}`, the number of
+exponents exceeding {lean}`k`. -/
 theorem finrank_pow_maximalIdeal_smul_top_quotient_smul_top
     (f : M ≃ₗ[R] ∀ i, R ⧸ maximalIdeal R ^ e i) (k : ℕ) :
     finrank (R ⧸ maximalIdeal R) (↥(maximalIdeal R ^ k • ⊤ : Submodule R M) ⧸
@@ -169,7 +179,7 @@ theorem finrank_pow_maximalIdeal_smul_top_quotient_smul_top
 /-- *The socle and the top of a module of finite length have the same length.* Over a discrete
 valuation ring with uniformizer {lean}`ϖ`, a module {lean}`M` of finite length has
 $`M / \mathfrak{m} M` and the {lean}`ϖ`-torsion $`M[\varpi]` of the same length; for
-`M ≃ ∏ i, R ⧸ 𝔪 ^ e i` with positive exponents both count the summands. -/
+$`M \simeq \prod_i R / \mathfrak{m}^{e(i)}` with positive exponents both count the summands. -/
 theorem length_quotient_maximalIdeal_smul_top_eq_length_torsionBy {ϖ : R} (hϖ : Irreducible ϖ)
     (hM : length R M ≠ ⊤) :
     length R (M ⧸ (maximalIdeal R • ⊤ : Submodule R M)) = length R (torsionBy R M ϖ) := by
@@ -209,10 +219,10 @@ theorem length_pow_maximalIdeal_smul_top_quotient_smul_top_le_of_injective {N : 
   exact length_le_of_injective ((g.restrict hYX).restrict htors)
     ((LinearMap.injective_restrict_iff htors).mpr (by simp [LinearMap.ker_eq_bot.mpr hg']))
 
-/-- *Elementary divisors grow along injections: column counts.* Let `N ≃ ∏ i, R ⧸ 𝔪 ^ e i` and
-`M ≃ ∏ j, R ⧸ 𝔪 ^ e' j` be finitely generated torsion modules over a discrete valuation ring. If
-{lean}`N` embeds in {lean}`M`, then for every {lean}`k` at most as many exponents of {lean}`N` as of
-{lean}`M` exceed {lean}`k`. -/
+/-- *Elementary divisors grow along injections: column counts.* Let
+$`N \simeq \prod_i R / \mathfrak{m}^{e(i)}` and $`M \simeq \prod_j R / \mathfrak{m}^{e'(j)}` be
+finitely generated torsion modules over a discrete valuation ring. If {lean}`N` embeds in {lean}`M`,
+then for every {lean}`k` at most as many exponents of {lean}`N` as of {lean}`M` exceed {lean}`k`. -/
 theorem card_filter_lt_le_of_injective {N : Type*} [AddCommGroup N] [Module R N] {κ : Type*}
     [Fintype κ] {e' : κ → ℕ} (fN : N ≃ₗ[R] ∀ i, R ⧸ maximalIdeal R ^ e i)
     (fM : M ≃ₗ[R] ∀ j, R ⧸ maximalIdeal R ^ e' j) {g : N →ₗ[R] M} (hg : Function.Injective g)
@@ -240,11 +250,11 @@ private theorem card_filter_le_le_of_injective {N : Type*} [AddCommGroup N] [Mod
       _ ≤ #{j | 0 ≤ e' j} := card_le_card (monotone_filter_right _ fun _ _ ↦ le_of_lt)
   · simpa only [Nat.add_one_le_iff] using h k
 
-/-- *Elementary divisors grow along injections.* Let `N ≃ ∏ i, R ⧸ 𝔪 ^ e i` and
-`M ≃ ∏ j, R ⧸ 𝔪 ^ e' j` be finitely generated torsion modules over a discrete valuation ring, the
-exponents of {lean}`N` being positive. If {lean}`N` embeds in {lean}`M`, then the summands of
-{lean}`N` inject into those of {lean}`M` with no smaller exponents: there is an injection $`\sigma`
-with `e i ≤ e' (σ i)` for every $`i`. -/
+/-- *Elementary divisors grow along injections.* Let $`N \simeq \prod_i R / \mathfrak{m}^{e(i)}` and
+$`M \simeq \prod_j R / \mathfrak{m}^{e'(j)}` be finitely generated torsion modules over a discrete
+valuation ring, the exponents of {lean}`N` being positive. If {lean}`N` embeds in {lean}`M`, then
+the summands of {lean}`N` inject into those of {lean}`M` with no smaller exponents: there is an
+injection $`\sigma` with $`e(i) \le e'(\sigma(i))` for every $`i`. -/
 theorem exists_injective_forall_le_of_injective {N : Type*} [AddCommGroup N] [Module R N]
     {ι κ : Type*} [Finite ι] [Finite κ] {e : ι → ℕ} {e' : κ → ℕ} (he : ∀ i, 0 < e i)
     (fN : N ≃ₗ[R] ∀ i, R ⧸ maximalIdeal R ^ e i) (fM : M ≃ₗ[R] ∀ j, R ⧸ maximalIdeal R ^ e' j)
@@ -255,11 +265,12 @@ theorem exists_injective_forall_le_of_injective {N : Type*} [AddCommGroup N] [Mo
   exact (Fintype.exists_injective_forall_le_iff_forall_card_le e e').mpr
     (card_filter_le_le_of_injective he fN fM hg)
 
-/-- *Sorted elementary divisors grow along injections.* Let `N ≃ ∏ i < s, R ⧸ 𝔪 ^ d i` and
-`M ≃ ∏ j < t, R ⧸ 𝔪 ^ d' j` be finitely generated torsion modules over a discrete valuation ring,
-with {lean}`d` and {lean}`d'` decreasing and {lean}`d` positive. If {lean}`N` embeds in {lean}`M`,
-then $`s \le t` and $`d i \le d' i` for every $`i < s`: every index $`i < s` is $`< t` and the
-{lean}`i`-th exponents compare. -/
+/-- *Sorted elementary divisors grow along injections.* Let
+$`N \simeq \prod_{i < s} R / \mathfrak{m}^{d(i)}` and
+$`M \simeq \prod_{j < t} R / \mathfrak{m}^{d'(j)}` be finitely generated torsion modules over a
+discrete valuation ring, with {lean}`d` and {lean}`d'` decreasing and {lean}`d` positive. If
+{lean}`N` embeds in {lean}`M`, then $`s \le t` and $`d i \le d' i` for every $`i < s`: every index
+$`i < s` is $`< t` and the {lean}`i`-th exponents compare. -/
 theorem exists_lt_and_le_of_injective {N : Type*} [AddCommGroup N] [Module R N] {s t : ℕ}
     {d : Fin s → ℕ} {d' : Fin t → ℕ} (hd : Antitone d) (hd' : Antitone d') (hpos : ∀ i, 0 < d i)
     (fN : N ≃ₗ[R] ∀ i, R ⧸ maximalIdeal R ^ d i) (fM : M ≃ₗ[R] ∀ j, R ⧸ maximalIdeal R ^ d' j)
@@ -268,8 +279,9 @@ theorem exists_lt_and_le_of_injective {N : Type*} [AddCommGroup N] [Module R N] 
   Fin.exists_lt_and_le_of_forall_card_le hd hd' (card_filter_le_le_of_injective hpos fN fM hg) i
 
 /-- *Uniqueness of elementary divisors over a discrete valuation ring.* If the products
-`∏ i, R ⧸ 𝔪 ^ e i` and `∏ j, R ⧸ 𝔪 ^ e' j` are isomorphic, all exponents being positive and the
-first index type finite, then the exponents agree after a bijection of the index types. -/
+$`\prod_i R / \mathfrak{m}^{e(i)}` and $`\prod_j R / \mathfrak{m}^{e'(j)}` are isomorphic, all
+exponents being positive and the first index type finite, then the exponents agree after a bijection
+of the index types. -/
 theorem exists_equiv_of_linearEquiv_pi_quotient_pow {ι κ : Type*} [Finite ι] {e : ι → ℕ}
     {e' : κ → ℕ} (he : ∀ i, 0 < e i) (he' : ∀ j, 0 < e' j)
     (f : (∀ i, R ⧸ maximalIdeal R ^ e i) ≃ₗ[R] ∀ j, R ⧸ maximalIdeal R ^ e' j) :

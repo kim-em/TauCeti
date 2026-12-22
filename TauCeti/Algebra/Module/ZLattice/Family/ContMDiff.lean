@@ -7,36 +7,46 @@ module
 
 public import TauCeti.Algebra.Module.ZLattice.Family.Basic
 public import TauCeti.Geometry.Manifold.ContMDiff.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth dependence of the period frame
 
-Let `P : Y → (Λ →ₗ[ℤ] E)` be a family of full lattices in a finite-dimensional real normed space
-`E`, as in `TauCeti.Algebra.Module.ZLattice.Family.Basic`, now parametrized by a real manifold `Y`,
-and let `b` be a `ℤ`-basis of `Λ` indexed by `ι`. If every period `y ↦ P y l` is `C^n`, then so
-are the period frame `F_y : ℝ^ι → E`, `x ↦ ∑ i, x i • P y (b i)`, and its inverse, the coordinate
-map `F_y⁻¹ : E → ℝ^ι` of the period basis `TauCeti.periodBasis P b hinj y`, both in the operator
-norm. Consequently the maps `(y, v) ↦ (y, F_y⁻¹ v)` and `(y, x) ↦ (y, F_y x)`, which descend to
-the global trivialization `TauCeti.torusFamilyHomeomorphProd` of the family of tori and to its
-inverse, are `C^n` on `Y × E` and `Y × ℝ^ι`.
+Let $`P : Y \to \operatorname{Hom}_{\mathbb{Z}}(\Lambda, E)` be a family of full lattices in a
+finite-dimensional real normed space $`E`, as in
+{module}`TauCeti.Algebra.Module.ZLattice.Family.Basic`, now parametrized by a real manifold $`Y`,
+and let $`b` be a $`\mathbb{Z}`-basis of $`\Lambda` indexed by $`\iota`. If every period
+$`y \mapsto P y l` is $`C^n`, then so are the period frame $`F_y : \mathbb{R}^{\iota} \to E`,
+$`x \mapsto \sum_i x(i) \cdot P(y)(b(i))`, and its inverse, the coordinate map
+$`F_y^{-1} : E \to \mathbb{R}^{\iota}` of the period basis {name}`TauCeti.periodBasis` applied to
+$`P`, $`b`, the injectivity hypothesis hinj and $`y`, both in the operator norm. Consequently the
+maps $`(y, v) \mapsto (y, F_y^{-1} v)` and $`(y, x) \mapsto (y, F_y x)`, which descend to the global
+trivialization
+{name (scope := "TauCeti.Algebra.Module.ZLattice.Family.HomeomorphProd")}`TauCeti.torusFamilyHomeomorphProd`
+of the family of tori and to its inverse, are $`C^n` on $`Y \times E` and
+$`Y \times \mathbb{R}^{\iota}`.
 
-The frame is real-linear, so its smoothness is a statement about the real manifold `Y`. A complex
-manifold modelled on `𝓘(ℂ, F)` with holomorphic periods is covered through
-`ContMDiff.restrictScalars`, which makes the periods `C^n` for the real model `𝓘(ℝ, F)`. The
-inverse frame is in general not holomorphic in `y`, even when the periods are: for
-`E = ℂ` and periods `1, τ(y)` its coordinates involve `Im τ(y)`.
+The frame is real-linear, so its smoothness is a statement about the real manifold $`Y`. A complex
+manifold modelled on $`\mathcal{I}(\mathbb{C}, F)` with holomorphic periods is covered through
+{name (scope := "TauCeti.Geometry.Manifold.ContMDiff.RestrictScalars")}`ContMDiff.restrictScalars`,
+which makes the periods $`C^n` for the real model $`\mathcal{I}(\mathbb{R}, F)`. The inverse frame
+is in general not holomorphic in $`y`, even when the periods are: for $`E = \mathbb{C}` and periods
+$`1, \tau(y)` its coordinates involve $`\operatorname{Im} \tau(y)`.
 
 ## Main results
 
-* `TauCeti.contMDiff_periodBasis_equivFunL_symm`, `TauCeti.contMDiff_periodBasis_equivFunL`: the
-  period frame `F_y` and its inverse depend `C^n` on `y`.
-* `TauCeti.contMDiff_uncurry_periodBasis_equivFun`,
-  `TauCeti.contMDiff_uncurry_periodBasis_equivFun_symm`: the period coordinates `(y, v) ↦ F_y⁻¹ v`
-  and their inverse `(y, x) ↦ F_y x` are `C^n`.
+* {forward}`TauCeti.contMDiff_periodBasis_equivFunL_symm`,
+  {forward}`TauCeti.contMDiff_periodBasis_equivFunL`: the period frame $`F_y` and its inverse depend
+  $`C^n` on $`y`.
+* {forward}`TauCeti.contMDiff_uncurry_periodBasis_equivFun`,
+  {forward}`TauCeti.contMDiff_uncurry_periodBasis_equivFun_symm`: the period coordinates
+  $`(y, v) \mapsto F_y^{-1} v` and their inverse $`(y, x) \mapsto F_y x` are $`C^n`.
 
 ## References
 
-* Christina Birkenhake and Herbert Lange, *Complex Abelian Varieties*, second edition,
+* Christina Birkenhake and Herbert Lange, _Complex Abelian Varieties_, second edition,
   Grundlehren der mathematischen Wissenschaften 302, Springer, 2004, Chapter 8 (families of
   complex tori given by period matrices).
 -/
@@ -56,26 +66,29 @@ variable {EY : Type*} [NormedAddCommGroup EY] [NormedSpace ℝ EY] {H : Type*} [
   [∀ y, IsZLattice ℝ (LinearMap.range (P y))]
   {ι : Type*} [Fintype ι] (b : Basis ι ℤ Λ) (hinj : ∀ y, Injective (P y)) {n : WithTop ℕ∞}
 
-/-- **Smoothness of the period frame.** If every period depends `C^n` on the parameter, then so
-does the real linear isomorphism `F_y : ℝ^ι → E`, `x ↦ ∑ i, x i • P y (b i)`, in the operator
-norm. -/
+/-- *Smoothness of the period frame.* If every period depends $`C^n` on the parameter, then so does
+the real linear isomorphism $`F_y : \mathbb{R}^{\iota} \to E`,
+$`x \mapsto \sum_i x(i) \cdot P(y)(b(i))`, in the operator norm. -/
 theorem contMDiff_periodBasis_equivFunL_symm
     (hP : ∀ l, ContMDiff I 𝓘(ℝ, E) n fun y ↦ P y l) :
     ContMDiff I 𝓘(ℝ, (ι → ℝ) →L[ℝ] E) n
       fun y ↦ ((periodBasis P b hinj y).equivFunL.symm : (ι → ℝ) →L[ℝ] E) :=
   Basis.contMDiff_equivFunL_symm_of_contMDiff fun i ↦ by simpa using hP (b i)
 
-/-- **Smoothness of the inverse period frame.** If every period depends `C^n` on the parameter,
-then so does the coordinate map `F_y⁻¹ : E → ℝ^ι` of the period basis, in the operator norm. -/
+/-- *Smoothness of the inverse period frame.* If every period depends $`C^n` on the parameter, then
+so does the coordinate map $`F_y^{-1} : E \to \mathbb{R}^{\iota}` of the period basis, in the
+operator norm. -/
 theorem contMDiff_periodBasis_equivFunL
     (hP : ∀ l, ContMDiff I 𝓘(ℝ, E) n fun y ↦ P y l) :
     ContMDiff I 𝓘(ℝ, E →L[ℝ] ι → ℝ) n
       fun y ↦ ((periodBasis P b hinj y).equivFunL : E →L[ℝ] ι → ℝ) :=
   Basis.contMDiff_equivFunL_of_contMDiff fun i ↦ by simpa using hP (b i)
 
-/-- **Smoothness of the period coordinates.** If every period depends `C^n` on the parameter, then
-the coordinates `(y, v) ↦ F_y⁻¹ v` of `v` in the period basis at `y` are `C^n` on `Y × E`. They
-induce the global trivialization `TauCeti.torusFamilyHomeomorphProd` on orbit spaces. -/
+/-- *Smoothness of the period coordinates.* If every period depends $`C^n` on the parameter, then
+the coordinates $`(y, v) \mapsto F_y^{-1} v` of $`v` in the period basis at $`y` are $`C^n` on
+$`Y \times E`. They induce the global trivialization
+{name (scope := "TauCeti.Algebra.Module.ZLattice.Family.HomeomorphProd")}`TauCeti.torusFamilyHomeomorphProd`
+on orbit spaces. -/
 theorem contMDiff_uncurry_periodBasis_equivFun
     (hP : ∀ l, ContMDiff I 𝓘(ℝ, E) n fun y ↦ P y l) :
     ContMDiff (I.prod 𝓘(ℝ, E)) 𝓘(ℝ, ι → ℝ) n
@@ -87,9 +100,11 @@ theorem contMDiff_uncurry_periodBasis_equivFun
   rw [h]
   exact ((contMDiff_periodBasis_equivFunL P b hinj hP).comp contMDiff_fst).clm_apply contMDiff_snd
 
-/-- **Smoothness of the inverse period coordinates.** If every period depends `C^n` on the
-parameter, then `(y, x) ↦ F_y x = ∑ i, x i • P y (b i)` is `C^n` on `Y × ℝ^ι`. It induces the
-inverse of the global trivialization `TauCeti.torusFamilyHomeomorphProd` on orbit spaces. -/
+/-- *Smoothness of the inverse period coordinates.* If every period depends $`C^n` on the parameter,
+then $`(y, x) \mapsto F_y x = \sum_i x(i) \cdot P(y)(b(i))` is $`C^n` on
+$`Y \times \mathbb{R}^{\iota}`. It induces the inverse of the global trivialization
+{name (scope := "TauCeti.Algebra.Module.ZLattice.Family.HomeomorphProd")}`TauCeti.torusFamilyHomeomorphProd`
+on orbit spaces. -/
 theorem contMDiff_uncurry_periodBasis_equivFun_symm
     (hP : ∀ l, ContMDiff I 𝓘(ℝ, E) n fun y ↦ P y l) :
     ContMDiff (I.prod 𝓘(ℝ, ι → ℝ)) 𝓘(ℝ, E) n

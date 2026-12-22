@@ -9,57 +9,77 @@ public import Mathlib.LinearAlgebra.Dual.Defs
 public import TauCeti.Algebra.Module.GradedModule.Internal
 public import TauCeti.Algebra.Module.GradedModule.Trivial
 public import TauCeti.LinearAlgebra.Graded.LinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duals of internally graded modules
 
 This file gives the linear dual of an internally graded module its canonical grading. A functional
-has degree `p` when it is supported on the original degree `-p` piece, and restriction identifies
-that degree with the linear dual of `G.piece (-p)`. Consequently, evaluation can be nonzero only on
-degrees summing to zero.
+has degree $`p` when it is supported on the original degree $`-p` piece, and restriction identifies
+that degree with the linear dual of $`\operatorname{piece}(G, -p)`. Consequently, evaluation can be
+nonzero only on degrees summing to zero.
 
-The homogeneous pieces exhaust the dual as soon as only finitely many dual pieces are nonzero,
-and no projectivity is needed for that. This holds whenever the original grading has finitely many
-nonzero pieces, through `InternalGrading.finite_dualPiece_ne_bot`; finite generation of the module
-is one source of this stronger hypothesis, through `InternalGrading.finite_piece_ne_bot`.
-Tensor-duality comparisons use the finite-projectivity hypotheses needed to identify duals of
-tensor products.
+The homogeneous pieces exhaust the dual as soon as only finitely many dual pieces are nonzero, and
+no projectivity is needed for that. This holds whenever the original grading has finitely many
+nonzero pieces, through
+{forward (full := TauCeti.InternalGrading.finite_dualPiece_ne_bot)}`InternalGrading.finite_dualPiece_ne_bot`;
+finite generation of the module is one source of this stronger hypothesis, through
+{name (full := TauCeti.InternalGrading.finite_piece_ne_bot)}`InternalGrading.finite_piece_ne_bot`.
+Tensor-duality comparisons use the finite-projectivity hypotheses needed to identify duals of tensor
+products.
 
-The construction follows the graded-dual convention used for DG and `A∞` objects in B. Keller,
-*Introduction to A-infinity algebras and modules*, Sections 3 and 7.
+The construction follows the graded-dual convention used for DG and $`A_\infty` objects in B.
+Keller, _Introduction to A-infinity algebras and modules_, Sections 3 and 7.
 
 ## Main definitions
 
-* `InternalGrading.homPiece` and `InternalGrading.dualPiece`: the degree-`p` submodule of linear
-  maps `M →ₗ[R] V`, and its specialization to the linear dual `Module.Dual R M`.
-* `InternalGrading.homPieceEquiv` and `InternalGrading.dualPieceEquiv`: the identification of that
-  submodule with linear maps out of the original degree-`-p` piece, by restriction.
-* `InternalGrading.dual`: the internal grading of the linear dual when only finitely many dual
-  pieces are nonzero.
+* {forward (full := TauCeti.InternalGrading.homPiece)}`InternalGrading.homPiece` and
+  {forward (full := TauCeti.InternalGrading.dualPiece)}`InternalGrading.dualPiece`: the degree-$`p`
+  submodule of linear maps from $`M` to $`V` over $`R`, and its specialization to the linear dual
+  {name}`Module.Dual` of $`M` over $`R`.
+* {forward (full := TauCeti.InternalGrading.homPieceEquiv)}`InternalGrading.homPieceEquiv` and
+  {forward (full := TauCeti.InternalGrading.dualPieceEquiv)}`InternalGrading.dualPieceEquiv`: the
+  identification of that submodule with linear maps out of the original degree-$`-p` piece, by
+  restriction.
+* {forward (full := TauCeti.InternalGrading.dual)}`InternalGrading.dual`: the internal grading of
+  the linear dual when only finitely many dual pieces are nonzero.
 
 ## Main results
 
-* `InternalGrading.mem_homPiece_iff`, `InternalGrading.mem_dualPiece_iff`, and
-  `InternalGrading.mem_dualPiece_iff_isHomogeneous_trivialGrading`: a degree-`p` map vanishes
-  on every original degree other than `-p`, equivalently is homogeneous of degree `p` into
-  `trivialGrading R R` when `V = R`.
-* `InternalGrading.homPiece_apply_eq_zero_of_mem_piece_of_add_ne_zero` and
-  `InternalGrading.dualPiece_apply_eq_zero_of_mem_piece_of_add_ne_zero`: evaluation vanishes unless
-  the degrees of the map and vector sum to zero.
-* `InternalGrading.homPiece_apply_eq_apply_decompose` and
-  `InternalGrading.dualPiece_apply_eq_apply_decompose`: a degree-`p` map sees only the
-  degree-`-p` homogeneous component of its argument.
-* `InternalGrading.finite_homPiece_ne_bot` and `InternalGrading.finite_dualPiece_ne_bot`: the
-  graded hom space has finitely many nonzero pieces as soon as the original grading does.
-* `InternalGrading.coeLinearMap_homPiece_injective`, `InternalGrading.iSupIndep_homPiece`, and
-  `InternalGrading.iSupIndep_dualPiece`: the degreewise pieces are independent, without a
-  finiteness hypothesis.
-* `InternalGrading.mem_range_coeLinearMap_homPiece_iff`: a linear map lies in the direct sum of
-  the `homPiece` submodules iff it vanishes on all homogeneous pieces outside a finite set.
-* `InternalGrading.dual_decompose_apply`: the degree-`p` component of a functional evaluates an
-  arbitrary vector through its original degree-`-p` component.
-* `InternalGrading.dual_decompose_apply_of_mem_piece`: on the degree-`q` piece, a functional agrees
-  with its own degree-`-q` homogeneous component.
+* {forward (full := TauCeti.InternalGrading.mem_homPiece_iff)}`InternalGrading.mem_homPiece_iff`,
+  {forward (full := TauCeti.InternalGrading.mem_dualPiece_iff)}`InternalGrading.mem_dualPiece_iff`,
+  and
+  {forward (full := TauCeti.InternalGrading.mem_dualPiece_iff_isHomogeneous_trivialGrading)}`InternalGrading.mem_dualPiece_iff_isHomogeneous_trivialGrading`:
+  a degree-$`p` map vanishes on every original degree other than $`-p`, equivalently is homogeneous
+  of degree $`p` into $`\operatorname{trivialGrading}(R, R)` when $`V = R`.
+* {forward (full := TauCeti.InternalGrading.homPiece_apply_eq_zero_of_mem_piece_of_add_ne_zero)}`InternalGrading.homPiece_apply_eq_zero_of_mem_piece_of_add_ne_zero`
+  and
+  {forward (full := TauCeti.InternalGrading.dualPiece_apply_eq_zero_of_mem_piece_of_add_ne_zero)}`InternalGrading.dualPiece_apply_eq_zero_of_mem_piece_of_add_ne_zero`:
+  evaluation vanishes unless the degrees of the map and vector sum to zero.
+* {forward (full := TauCeti.InternalGrading.homPiece_apply_eq_apply_decompose)}`InternalGrading.homPiece_apply_eq_apply_decompose`
+  and
+  {forward (full := TauCeti.InternalGrading.dualPiece_apply_eq_apply_decompose)}`InternalGrading.dualPiece_apply_eq_apply_decompose`:
+  a degree-$`p` map sees only the degree-$`-p` homogeneous component of its argument.
+* {forward (full := TauCeti.InternalGrading.finite_homPiece_ne_bot)}`InternalGrading.finite_homPiece_ne_bot`
+  and
+  {forward (full := TauCeti.InternalGrading.finite_dualPiece_ne_bot)}`InternalGrading.finite_dualPiece_ne_bot`:
+  the graded hom space has finitely many nonzero pieces as soon as the original grading does.
+* {forward (full := TauCeti.InternalGrading.coeLinearMap_homPiece_injective)}`InternalGrading.coeLinearMap_homPiece_injective`,
+  {forward (full := TauCeti.InternalGrading.iSupIndep_homPiece)}`InternalGrading.iSupIndep_homPiece`,
+  and
+  {forward (full := TauCeti.InternalGrading.iSupIndep_dualPiece)}`InternalGrading.iSupIndep_dualPiece`:
+  the degreewise pieces are independent, without a finiteness hypothesis.
+* {forward (full := TauCeti.InternalGrading.mem_range_coeLinearMap_homPiece_iff)}`InternalGrading.mem_range_coeLinearMap_homPiece_iff`:
+  a linear map lies in the direct sum of the
+  {forward (full := TauCeti.InternalGrading.homPiece)}`homPiece` submodules iff it vanishes on all
+  homogeneous pieces outside a finite set.
+* {forward (full := TauCeti.InternalGrading.dual_decompose_apply)}`InternalGrading.dual_decompose_apply`:
+  the degree-$`p` component of a functional evaluates an arbitrary vector through its original
+  degree-$`-p` component.
+* {forward (full := TauCeti.InternalGrading.dual_decompose_apply_of_mem_piece)}`InternalGrading.dual_decompose_apply_of_mem_piece`:
+  on the degree-$`q` piece, a functional agrees with its own degree-$`-q` homogeneous component.
 
 ## Implementation notes
 
@@ -85,8 +105,8 @@ section HomPiece
 
 variable [CommSemiring R] [AddCommMonoid M] [Module R M]
 
-/-- The degree-`p` part of the graded `R`-linear maps `M →ₗ[R] V` consists of the linear maps
-vanishing on every homogeneous piece except degree `-p`. -/
+/-- The degree-{lean}`p` part of the graded {lean}`R`-linear maps {lean}`M →ₗ[R] V` consists of the
+linear maps vanishing on every homogeneous piece except degree $`-p`. -/
 def homPiece (G : InternalGrading R M ℤ) (V : Type w) [AddCommMonoid V] [Module R V] (p : ℤ) :
     Submodule R (M →ₗ[R] V) where
   carrier := {φ | ∀ q (x : M), x ∈ G.piece q → q ≠ -p → φ x = 0}
@@ -94,23 +114,23 @@ def homPiece (G : InternalGrading R M ℤ) (V : Type w) [AddCommMonoid V] [Modul
   add_mem' h₁ h₂ q x hx hq := by simp [h₁ q x hx hq, h₂ q x hx hq]
   smul_mem' c φ hφ q x hx hq := by simp [hφ q x hx hq]
 
-/-- A linear map belongs to degree `p` of `homPiece` exactly when it vanishes on every original
-degree other than `-p`. -/
+/-- A linear map belongs to degree {lean}`p` of {name}`homPiece` exactly when it vanishes on every
+original degree other than $`-p`. -/
 @[simp]
 theorem mem_homPiece_iff (G : InternalGrading R M ℤ) (V : Type w) [AddCommMonoid V] [Module R V]
     (p : ℤ) (φ : M →ₗ[R] V) :
     φ ∈ G.homPiece V p ↔ ∀ q (x : M), x ∈ G.piece q → q ≠ -p → φ x = 0 :=
   Iff.rfl
 
-/-- A linear map in `homPiece` degree `p` vanishes on an original homogeneous vector of degree `q`
-unless `p + q = 0`. -/
+/-- A linear map in {name}`homPiece` degree {lean}`p` vanishes on an original homogeneous vector of
+degree {lean}`q` unless $`p + q = 0`. -/
 @[grind →]
 theorem homPiece_apply_eq_zero_of_mem_piece_of_add_ne_zero (G : InternalGrading R M ℤ)
     (V : Type w) [AddCommMonoid V] [Module R V] {p q : ℤ} {φ : M →ₗ[R] V} {x : M}
     (hφ : φ ∈ G.homPiece V p) (hx : x ∈ G.piece q) (hpq : p + q ≠ 0) : φ x = 0 :=
   (mem_homPiece_iff G V p φ).mp hφ q x hx (by omega)
 
-/-- The homogeneous component of degree `p`, as a linear map to that piece. -/
+/-- The homogeneous component of degree {lean}`p`, as a linear map to that piece. -/
 private noncomputable def projection (G : InternalGrading R M ℤ) (p : ℤ) : M →ₗ[R] G.piece p :=
   DirectSum.component R ℤ (fun q ↦ G.piece q) p ∘ₗ
     (DirectSum.decomposeLinearEquiv G.piece).toLinearMap
@@ -120,17 +140,17 @@ private theorem projection_apply (G : InternalGrading R M ℤ) (p : ℤ) (x : M)
     projection G p x = DirectSum.decompose G.piece x p :=
   rfl
 
-/-- A linear map of `homPiece` degree `p` sees only the degree-`-p` homogeneous component of its
-argument: it annihilates every other component of the decomposition. -/
+/-- A linear map of {name}`homPiece` degree {lean}`p` sees only the degree-$`-p` homogeneous
+component of its argument: it annihilates every other component of the decomposition. -/
 theorem homPiece_apply_eq_apply_decompose (G : InternalGrading R M ℤ) (V : Type w)
     [AddCommMonoid V] [Module R V] {p : ℤ} {φ : M →ₗ[R] V} (hφ : φ ∈ G.homPiece V p) (x : M) :
     φ x = φ (DirectSum.decompose G.piece x (-p) : M) :=
   G.map_eq_map_decompose φ.toAddMonoidHom
     (fun q y hy hq ↦ (mem_homPiece_iff G V p φ).mp hφ q y hy hq) x
 
-/-- Restricting a linear map of `homPiece` degree `p` to the degree-`-p` piece identifies
-`G.homPiece V p` with `G.piece (-p) →ₗ[R] V`: the restriction determines the map, and every linear
-map on the piece extends along the homogeneous component of degree `-p`. -/
+/-- Restricting a linear map of {name}`homPiece` degree {lean}`p` to the degree-$`-p` piece
+identifies {lean}`G.homPiece V p` with {lean}`G.piece (-p) →ₗ[R] V`: the restriction determines the
+map, and every linear map on the piece extends along the homogeneous component of degree $`-p`. -/
 noncomputable def homPieceEquiv (G : InternalGrading R M ℤ) (V : Type w)
     [AddCommMonoid V] [Module R V] (p : ℤ) :
     G.homPiece V p ≃ₗ[R] (G.piece (-p) →ₗ[R] V) where
@@ -149,30 +169,31 @@ noncomputable def homPieceEquiv (G : InternalGrading R M ℤ) (V : Type w)
     rw [LinearMap.comp_apply, LinearMap.comp_apply, Submodule.subtype_apply, projection_apply,
       Subtype.ext (DirectSum.decompose_of_mem_same G.piece y.property)]
 
-/-- A linear map of `homPiece` degree `p` restricts to the degree-`-p` piece by evaluation. -/
+/-- A linear map of {name}`homPiece` degree {lean}`p` restricts to the degree-$`-p` piece by
+evaluation. -/
 @[simp]
 theorem homPieceEquiv_apply (G : InternalGrading R M ℤ) (V : Type w)
     [AddCommMonoid V] [Module R V] (p : ℤ) (φ : G.homPiece V p) (y : G.piece (-p)) :
     G.homPieceEquiv V p φ y = (φ : M →ₗ[R] V) y :=
   (rfl)
 
-/-- The linear map of `homPiece` degree `p` extending `ψ` evaluates an arbitrary vector on its
-degree-`-p` homogeneous component. -/
+/-- The linear map of {name}`homPiece` degree {lean}`p` extending {lean}`ψ` evaluates an arbitrary
+vector on its degree-$`-p` homogeneous component. -/
 theorem homPieceEquiv_symm_apply (G : InternalGrading R M ℤ) (V : Type w)
     [AddCommMonoid V] [Module R V] (p : ℤ) (ψ : G.piece (-p) →ₗ[R] V) (x : M) :
     ((G.homPieceEquiv V p).symm ψ : M →ₗ[R] V) x =
       ψ (DirectSum.decompose G.piece x (-p)) :=
   (rfl)
 
-/-- The linear map of `homPiece` degree `p` extending `ψ` restricts to `ψ` on the degree-`-p`
-piece. -/
+/-- The linear map of {name}`homPiece` degree {lean}`p` extending {lean}`ψ` restricts to {lean}`ψ`
+on the degree-$`-p` piece. -/
 @[simp]
 theorem homPieceEquiv_symm_apply_coe (G : InternalGrading R M ℤ) (V : Type w)
     [AddCommMonoid V] [Module R V] (p : ℤ) (ψ : G.piece (-p) →ₗ[R] V) (y : G.piece (-p)) :
     ((G.homPieceEquiv V p).symm ψ : M →ₗ[R] V) (y : M) = ψ y :=
   DFunLike.congr_fun ((G.homPieceEquiv V p).apply_symm_apply ψ) y
 
-/-- `homPiece` degree `p` is zero as soon as the original degree `-p` is. -/
+/-- {name}`homPiece` degree {lean}`p` is zero as soon as the original degree $`-p` is. -/
 theorem homPiece_eq_bot_of_piece_eq_bot (G : InternalGrading R M ℤ) (V : Type w)
     [AddCommMonoid V] [Module R V] {p : ℤ} (h : G.piece (-p) = ⊥) : G.homPiece V p = ⊥ := by
   refine (Submodule.eq_bot_iff _).mpr fun φ hφ ↦ LinearMap.ext fun x ↦ ?_
@@ -180,15 +201,16 @@ theorem homPiece_eq_bot_of_piece_eq_bot (G : InternalGrading R M ℤ) (V : Type 
     (Submodule.eq_bot_iff _).mp h _ (DirectSum.decompose G.piece x (-p)).property
   rw [homPiece_apply_eq_apply_decompose G V hφ x, hx, map_zero, LinearMap.zero_apply]
 
-/-- `homPiece` has only finitely many nonzero degrees as soon as the original grading does. -/
+/-- {name}`homPiece` has only finitely many nonzero degrees as soon as the original grading does. -/
 theorem finite_homPiece_ne_bot (G : InternalGrading R M ℤ) (V : Type w)
     [AddCommMonoid V] [Module R V] (hG : {p | G.piece p ≠ ⊥}.Finite) :
     {p | G.homPiece V p ≠ ⊥}.Finite :=
   (hG.image fun q ↦ -q).subset fun p hp ↦
     ⟨-p, fun h ↦ hp (G.homPiece_eq_bot_of_piece_eq_bot V h), neg_neg p⟩
 
-/-- A linear map `M →ₗ[R] V` lies in the range of `DirectSum.coeLinearMap (G.homPiece V)` iff it
-vanishes on all homogeneous pieces outside a finite set of degrees. -/
+/-- A linear map {lean}`M →ₗ[R] V` lies in the range of
+{lean}`DirectSum.coeLinearMap (G.homPiece V)` iff it vanishes on all homogeneous pieces outside a
+finite set of degrees. -/
 theorem mem_range_coeLinearMap_homPiece_iff (G : InternalGrading R M ℤ) (V : Type w)
     [AddCommMonoid V] [Module R V] (φ : M →ₗ[R] V) :
     φ ∈ LinearMap.range (DirectSum.coeLinearMap (G.homPiece V)) ↔
@@ -244,7 +266,7 @@ private theorem iSup_homPiece_eq_top (G : InternalGrading R M ℤ) (V : Type w)
   exact (G.homPieceEquiv_symm_apply_coe V (-q)
     (φ ∘ₗ (G.piece (- -q)).subtype) ⟨x, by rwa [neg_neg]⟩).symm.trans heval
 
-/-- The direct sum of `homPiece` submodules embeds in `M →ₗ[R] V` without a finiteness
+/-- The direct sum of {name}`homPiece` submodules embeds in {lean}`M →ₗ[R] V` without a finiteness
 hypothesis. -/
 theorem coeLinearMap_homPiece_injective (G : InternalGrading R M ℤ) (V : Type w)
     [AddCommMonoid V] [Module R V] :
@@ -271,8 +293,8 @@ theorem coeLinearMap_homPiece_injective (G : InternalGrading R M ℤ) (V : Type 
     | add c d hc hd => simp [hc, hd]
   rw [← hcomponent a, hab, hcomponent b]
 
-/-- The pieces of `homPiece` are independent, even when the original grading has infinitely many
-nonzero pieces. -/
+/-- The pieces of {name}`homPiece` are independent, even when the original grading has infinitely
+many nonzero pieces. -/
 theorem iSupIndep_homPiece (G : InternalGrading R M ℤ) (V : Type w)
     [AddCommMonoid V] [Module R V] :
     iSupIndep (G.homPiece V) :=
@@ -284,20 +306,21 @@ section DualPiece
 
 variable [CommSemiring R] [AddCommMonoid M] [Module R M]
 
-/-- The degree-`p` part of the graded dual consists of the functionals vanishing on every
-homogeneous piece except degree `-p`. -/
+/-- The degree-{lean}`p` part of the graded dual consists of the functionals vanishing on every
+homogeneous piece except degree $`-p`. -/
 def dualPiece (G : InternalGrading R M ℤ) (p : ℤ) : Submodule R (Module.Dual R M) :=
   G.homPiece R p
 
-/-- A functional belongs to degree `p` of the graded dual exactly when it vanishes on every
-original degree other than `-p`. -/
+/-- A functional belongs to degree {lean}`p` of the graded dual exactly when it vanishes on every
+original degree other than $`-p`. -/
 @[simp]
 theorem mem_dualPiece_iff (G : InternalGrading R M ℤ) (p : ℤ) (φ : Module.Dual R M) :
     φ ∈ G.dualPiece p ↔ ∀ q (x : M), x ∈ G.piece q → q ≠ -p → φ x = 0 :=
   Iff.rfl
 
-/-- Membership in `InternalGrading.dualPiece q` is equivalent to homogeneity of degree `q` into the
-trivial grading of the base ring. -/
+/-- Membership in {name (full := TauCeti.InternalGrading.dualPiece)}`InternalGrading.dualPiece`
+{lean}`q` is equivalent to homogeneity of degree {lean}`q` into the trivial grading of the base
+ring. -/
 theorem mem_dualPiece_iff_isHomogeneous_trivialGrading (G : InternalGrading R M ℤ) (q : ℤ)
     (φ : Module.Dual R M) :
     φ ∈ G.dualPiece q ↔ LinearMap.IsHomogeneous φ G.piece (trivialGrading R R) q := by
@@ -306,57 +329,58 @@ theorem mem_dualPiece_iff_isHomogeneous_trivialGrading (G : InternalGrading R M 
     ((mem_trivialGrading_iff R R).mp (hφ p x hx)).resolve_left (by omega)⟩
   exact if hp : p + q = 0 then Or.inl hp else Or.inr (hφ p x hx (by omega))
 
-/-- A functional in dual degree `p` vanishes on an original homogeneous vector of degree `q`
-unless `p + q = 0`. -/
+/-- A functional in dual degree {lean}`p` vanishes on an original homogeneous vector of degree
+{lean}`q` unless $`p + q = 0`. -/
 @[grind →]
 theorem dualPiece_apply_eq_zero_of_mem_piece_of_add_ne_zero (G : InternalGrading R M ℤ) {p q : ℤ}
     {φ : Module.Dual R M} {x : M} (hφ : φ ∈ G.dualPiece p) (hx : x ∈ G.piece q)
     (hpq : p + q ≠ 0) : φ x = 0 :=
   G.homPiece_apply_eq_zero_of_mem_piece_of_add_ne_zero R hφ hx hpq
 
-/-- A functional of dual degree `p` sees only the degree-`-p` homogeneous component of its
+/-- A functional of dual degree {lean}`p` sees only the degree-$`-p` homogeneous component of its
 argument: it annihilates every other component of the decomposition. -/
 theorem dualPiece_apply_eq_apply_decompose (G : InternalGrading R M ℤ) {p : ℤ}
     {φ : Module.Dual R M} (hφ : φ ∈ G.dualPiece p) (x : M) :
     φ x = φ (DirectSum.decompose G.piece x (-p) : M) :=
   G.homPiece_apply_eq_apply_decompose R hφ x
 
-/-- Restricting a functional of dual degree `p` to the degree-`-p` piece identifies `G.dualPiece p`
-with the linear dual of that piece: the restriction determines the functional, and every functional
-on the piece extends along the homogeneous component of degree `-p`. -/
+/-- Restricting a functional of dual degree {lean}`p` to the degree-$`-p` piece identifies
+{lean}`G.dualPiece p` with the linear dual of that piece: the restriction determines the functional,
+and every functional on the piece extends along the homogeneous component of degree $`-p`. -/
 noncomputable def dualPieceEquiv (G : InternalGrading R M ℤ) (p : ℤ) :
     G.dualPiece p ≃ₗ[R] Module.Dual R (G.piece (-p)) :=
   G.homPieceEquiv R p
 
-/-- A functional of dual degree `p` restricts to the degree-`-p` piece by evaluation. -/
+/-- A functional of dual degree {lean}`p` restricts to the degree-$`-p` piece by evaluation. -/
 @[simp]
 theorem dualPieceEquiv_apply (G : InternalGrading R M ℤ) (p : ℤ) (φ : G.dualPiece p)
     (y : G.piece (-p)) : G.dualPieceEquiv p φ y = (φ : Module.Dual R M) y :=
   (rfl)
 
-/-- The functional of dual degree `p` extending `ψ` evaluates an arbitrary vector on its degree-`-p`
-homogeneous component. -/
+/-- The functional of dual degree {lean}`p` extending {lean}`ψ` evaluates an arbitrary vector on its
+degree-$`-p` homogeneous component. -/
 theorem dualPieceEquiv_symm_apply (G : InternalGrading R M ℤ) (p : ℤ)
     (ψ : Module.Dual R (G.piece (-p))) (x : M) :
     ((G.dualPieceEquiv p).symm ψ : Module.Dual R M) x =
       ψ (DirectSum.decompose G.piece x (-p)) :=
   (rfl)
 
-/-- The functional of dual degree `p` extending `ψ` restricts to `ψ` on the degree-`-p` piece. -/
+/-- The functional of dual degree {lean}`p` extending {lean}`ψ` restricts to {lean}`ψ` on the
+degree-$`-p` piece. -/
 @[simp]
 theorem dualPieceEquiv_symm_apply_coe (G : InternalGrading R M ℤ) (p : ℤ)
     (ψ : Module.Dual R (G.piece (-p))) (y : G.piece (-p)) :
     ((G.dualPieceEquiv p).symm ψ : Module.Dual R M) (y : M) = ψ y :=
   G.homPieceEquiv_symm_apply_coe R p ψ y
 
-/-- Dual degree `p` is zero as soon as the original degree `-p` is: a functional of dual degree `p`
-sees only that piece of its argument. -/
+/-- Dual degree {lean}`p` is zero as soon as the original degree $`-p` is: a functional of dual
+degree {lean}`p` sees only that piece of its argument. -/
 theorem dualPiece_eq_bot_of_piece_eq_bot (G : InternalGrading R M ℤ) {p : ℤ}
     (h : G.piece (-p) = ⊥) : G.dualPiece p = ⊥ :=
   G.homPiece_eq_bot_of_piece_eq_bot R h
 
 /-- The dual grading has only finitely many nonzero pieces as soon as the original one does, the
-degree-`p` piece of the dual being carried by the original degree `-p`. -/
+degree-$`p` piece of the dual being carried by the original degree $`-p`. -/
 theorem finite_dualPiece_ne_bot (G : InternalGrading R M ℤ) (hG : {p | G.piece p ≠ ⊥}.Finite) :
     {p | G.dualPiece p ≠ ⊥}.Finite :=
   G.finite_homPiece_ne_bot R hG
@@ -369,7 +393,7 @@ theorem iSupIndep_dualPiece (G : InternalGrading R M ℤ) :
 
 /-- The internal grading on the linear dual when only finitely many dual pieces are nonzero.
 
-The degree is reversed: a functional of degree `p` is supported on the original degree `-p`
+The degree is reversed: a functional of degree $`p` is supported on the original degree $`-p`
 piece. -/
 noncomputable def dual (G : InternalGrading R M ℤ) (hD : {p | G.dualPiece p ≠ ⊥}.Finite) :
     InternalGrading R (Module.Dual R M) ℤ where
@@ -384,14 +408,14 @@ noncomputable def dual (G : InternalGrading R M ℤ) (hD : {p | G.dualPiece p �
         exact G.iSup_homPiece_eq_top R hD
       exact hsurj
 
-/-- The degree-`p` piece of the dual grading is `dualPiece G p`. -/
+/-- The degree-{lean}`p` piece of the dual grading is {lean}`dualPiece G p`. -/
 @[simp]
 theorem dual_piece (G : InternalGrading R M ℤ) (hD : {p | G.dualPiece p ≠ ⊥}.Finite) (p : ℤ) :
     (G.dual hD).piece p = G.dualPiece p :=
   (rfl)
 
-/-- On the degree-`q` piece a functional agrees with its own degree-`-q` homogeneous component for
-the dual grading: all the other components vanish there. -/
+/-- On the degree-{lean}`q` piece a functional agrees with its own degree-$`-q` homogeneous
+component for the dual grading: all the other components vanish there. -/
 theorem dual_decompose_apply_of_mem_piece (G : InternalGrading R M ℤ)
     (hD : {p | G.dualPiece p ≠ ⊥}.Finite) (φ : Module.Dual R M) {q : ℤ} {x : M}
     (hx : x ∈ G.piece q) :
@@ -402,8 +426,8 @@ theorem dual_decompose_apply_of_mem_piece (G : InternalGrading R M ℤ)
     (fun p ψ hψ hp ↦ dualPiece_apply_eq_zero_of_mem_piece_of_add_ne_zero G
       (by simpa only [dual_piece] using hψ) hx (by omega)) φ
 
-/-- The degree-`p` component of a functional evaluates an arbitrary vector by first taking its
-original degree-`-p` homogeneous component. -/
+/-- The degree-{lean}`p` component of a functional evaluates an arbitrary vector by first taking its
+original degree-$`-p` homogeneous component. -/
 @[simp]
 theorem dual_decompose_apply (G : InternalGrading R M ℤ)
     (hD : {p | G.dualPiece p ≠ ⊥}.Finite) (φ : Module.Dual R M) (p : ℤ) (x : M) :

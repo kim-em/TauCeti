@@ -9,16 +9,20 @@ public import Mathlib.Algebra.Homology.QuasiIso
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.Algebra.Homology.SingleHomology
 public import TauCeti.Algebra.Module.PseudoCoherent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudocoherent modules and chain complexes
 
-A pseudocoherent module `M` over a ring `R` (`TauCeti.Huber.IsPseudoCoherentOver R M ⊤`) is
-given by a coordinate resolution `⋯ → Rⁿ¹ → Rⁿ⁰ → M → 0`. This file repackages such a resolution
-as a chain complex `P` of `R`-modules in nonnegative degrees, each term the coordinate module
-`Fin k → R`, together with a quasi-isomorphism `P ⟶ M[0]` to `M` placed in degree zero. This is
-the shape in which resolutions are transported along exact functors, for instance to the sheaves
-associated with modules on an affine scheme.
+A pseudocoherent module $`M` over a ring $`R` ({name}`TauCeti.Huber.IsPseudoCoherentOver` with
+arguments $`R`, $`M` and $`\top`) is given by a coordinate resolution
+$`\cdots \to R^{n1} \to R^{n0} \to M \to 0`. This file repackages such a resolution as a chain
+complex $`P` of $`R`-modules in nonnegative degrees, each term the coordinate module
+{forward_lean}`Fin k → R`, together with a quasi-isomorphism $`P \longrightarrow M[0]` to $`M`
+placed in degree zero. This is the shape in which resolutions are transported along exact functors,
+for instance to the sheaves associated with modules on an affine scheme.
 
 ## References
 
@@ -35,9 +39,9 @@ universe u
 
 variable {R : Type u} [Ring R] {M : Type u} [AddCommGroup M] [Module R M]
 
-/-- A pseudocoherent module `M` has a resolution by a chain complex of coordinate modules
-`Fin k → R`: a chain complex `P` in nonnegative degrees whose terms are finite free, together with
-a quasi-isomorphism from `P` to `M` placed in degree zero. -/
+/-- A pseudocoherent module {lean}`M` has a resolution by a chain complex of coordinate modules
+{forward_lean}`Fin k → R`: a chain complex $`P` in nonnegative degrees whose terms are finite free,
+together with a quasi-isomorphism from $`P` to {lean}`M` placed in degree zero. -/
 theorem exists_quasiIso_single₀ (h : IsPseudoCoherentOver R M ⊤) :
     ∃ (P : ChainComplex (ModuleCat.{u} R) ℕ)
       (π : P ⟶ (ChainComplex.single₀ (ModuleCat.{u} R)).obj (ModuleCat.of R M)),

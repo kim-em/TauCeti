@@ -12,54 +12,62 @@ public import TauCeti.Algebra.Module.LocalizedModule.Map
 import Mathlib.Algebra.Module.LocalizedModule.Away
 import TauCeti.Algebra.Algebra.IsUnit
 import TauCeti.Algebra.BigOperators.Finset.OffDiagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Čech complex of localizations
 
-Let `R` be a commutative ring, `M` an `R`-module and `f : ι → R` a family indexed by a linearly
-ordered type. For a finite set `S ⊆ ι` write `f_S = ∏_{i ∈ S} f i` and `M_{f_S}` for the
-localization of `M` away from `f_S`. The (alternating, extended) Čech complex of localizations is
-`0 → M → ∏_{|S| = 1} M_{f_S} → ∏_{|S| = 2} M_{f_S} → ⋯`.
-Its augmentation sends `m` to `m / 1` in every factor. Its differential sends `x` to the family
-whose `S`-component is `∑_{a ∈ S} (-1)^k x_{S ∖ {a}}`, where `k` is the number of elements of `S`
-below `a` and `x_{S ∖ {a}}` is restricted along `M_{f_{S ∖ {a}}} → M_{f_S}`. Listing `S` as
-`i₀ < ⋯ < i_{p+1}`, this is the usual formula `∑_k (-1)^k x_{i₀ ⋯ î_k ⋯ i_{p+1}}`.
+Let $`R` be a commutative ring, $`M` an $`R`-module and $`f : \iota \to R` a family indexed by a
+linearly ordered type. For a finite set $`S \subseteq \iota` write $`f_S = \prod_{i \in S} f i` and
+$`M_{f_S}` for the localization of $`M` away from $`f_S`. The (alternating, extended) Čech complex
+of localizations is $`0 \to M \to \prod_{|S| = 1} M_{f_S} \to \prod_{|S| = 2} M_{f_S} \to \cdots`.
+Its augmentation sends $`m` to $`m / 1` in every factor. Its differential sends $`x` to the family
+whose $`S`-component is $`\sum_{a \in S} (-1)^k x_{S \setminus \{a\}}`, where $`k` is the number of
+elements of $`S` below $`a` and $`x_{S \setminus \{a\}}` is restricted along
+$`M_{f_{S \setminus \{a\}}} \to M_{f_S}`. Listing $`S` as $`i_0 < \cdots < i_{p+1}`, this is the
+usual formula $`\sum_k (-1)^k x_{i_0 \cdots \hat{i}_k \cdots i_{p+1}}`.
 
-When `ι` is finite and the `f i` generate the unit ideal, the complex is exact. This is the
+When $`\iota` is finite and the $`f(i)` generate the unit ideal, the complex is exact. This is the
 module-level form of the vanishing of the higher Čech cohomology of the quasi-coherent sheaf
-associated to `M` on the cover of `Spec R` by the basic opens `D(f i)`. It is the algebraic input
-to Huber's proof of sheafiness for Huber rings with a noetherian ring of definition, where this
-complex of localizations is topologized and completed.
+associated to $`M` on the cover of $`\operatorname{Spec} R` by the basic opens $`D(f(i))`. It is the
+algebraic input to Huber's proof of sheafiness for Huber rings with a noetherian ring of definition,
+where this complex of localizations is topologized and completed.
 
 ## Main definitions
 
-* `TauCeti.cechLocalizationTerm M f p`: the degree `p` term `∏_{|S| = p + 1} M_{f_S}`.
-* `TauCeti.cechLocalizationRestriction M f h`: the restriction `M_{f_T} → M_{f_S}` for `T ⊆ S`.
-* `TauCeti.cechLocalizationAugmentation M f`: the augmentation `M → ∏_{|S| = 1} M_{f_S}`.
-* `TauCeti.cechLocalizationDifferential M f p`: the differential in degree `p`.
+* {forward}`TauCeti.cechLocalizationTerm` applied to $`M`, $`f` and $`p`: the degree $`p` term
+  $`\prod_{|S| = p + 1} M_{f_S}`.
+* {forward}`TauCeti.cechLocalizationRestriction` applied to $`M`, $`f` and $`h`: the restriction
+  $`M_{f_T} \to M_{f_S}` for $`T \subseteq S`.
+* {forward}`TauCeti.cechLocalizationAugmentation` applied to $`M` and $`f`: the augmentation
+  $`M \to \prod_{|S| = 1} M_{f_S}`.
+* {forward}`TauCeti.cechLocalizationDifferential` applied to $`M`, $`f` and $`p`: the differential
+  in degree $`p`.
 
 ## Main results
 
-* `TauCeti.cechLocalizationDifferential_comp_augmentation` and
-  `TauCeti.cechLocalizationDifferential_comp_differential`: the maps form a complex.
-* `TauCeti.injective_cechLocalizationAugmentation`,
-  `TauCeti.exact_cechLocalizationAugmentation_differential` and
-  `TauCeti.cechComplexLocalization_exact`: the complex is exact if `ι` is finite and the `f i`
-  generate the unit ideal.
+* {forward}`TauCeti.cechLocalizationDifferential_comp_augmentation` and
+  {forward}`TauCeti.cechLocalizationDifferential_comp_differential`: the maps form a complex.
+* {forward}`TauCeti.injective_cechLocalizationAugmentation`,
+  {forward}`TauCeti.exact_cechLocalizationAugmentation_differential` and
+  {forward}`TauCeti.cechComplexLocalization_exact`: the complex is exact if $`\iota` is finite and
+  the $`f(i)` generate the unit ideal.
 
 ## Implementation notes
 
 Indexing by finite subsets rather than by increasing tuples turns deletion of a vertex into
-`Finset.erase`, and lets the contracting homotopy insert a vertex with `insert`. Exactness is
-local on `Spec R` (`exact_of_isLocalized_span`): after inverting `f j`, the localized complex is
-the Čech complex of `M_{f j}`, on which `f j` acts invertibly, and inserting `j` into each subset
-gives a contracting homotopy.
+{name}`Finset.erase`, and lets the contracting homotopy insert a vertex with {name}`insert`.
+Exactness is local on $`\operatorname{Spec} R` ({name}`exact_of_isLocalized_span`): after inverting
+$`f(j)`, the localized complex is the Čech complex of $`M_{f j}`, on which $`f(j)` acts invertibly,
+and inserting $`j` into each subset gives a contracting homotopy.
 
 ## References
 
 * The Stacks Project, [Tag 01X9](https://stacks.math.columbia.edu/tag/01X9) (Lemma 30.2.1,
   Čech cohomology of quasi-coherent sheaves on affine schemes).
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217
   (1994), §2, proof of (1.3).
 -/
 
@@ -75,7 +83,7 @@ section Restriction
 
 variable {M : Type*} [AddCommGroup M] [Module R M]
 
-/-- The canonical map `M_a → M_c`, defined when `a` acts invertibly on `M_c`. -/
+/-- The canonical map $`M_a \to M_c`, defined when {lean}`a` acts invertibly on $`M_c`. -/
 private noncomputable def restr {a c : R}
     (h : IsUnit (algebraMap R (Module.End R (LocalizedModule (.powers c) M)) a)) :
     LocalizedModule (.powers a) M →ₗ[R] LocalizedModule (.powers c) M :=
@@ -128,8 +136,8 @@ section Signs
 
 variable {ι : Type*} [LinearOrder ι]
 
-/-- The sign `(-1)^k` attached to deleting `a` from `S`, where `k` counts the elements of `S`
-below `a`. -/
+/-- The sign $`(-1)^k` attached to deleting {lean}`a` from {lean}`S`, where $`k` counts the elements
+of {lean}`S` below {lean}`a`. -/
 private def sgn (R : Type*) [CommRing R] (S : Finset ι) (a : ι) : R :=
   (-1) ^ (S.filter (· < a)).card
 
@@ -137,7 +145,8 @@ private theorem sgn_mul_self (S : Finset ι) (a : ι) : sgn R S a * sgn R S a = 
   rw [sgn, ← mul_pow]
   simp
 
-/-- Deleting `a` from `S` changes the sign of a vertex `b` exactly when `a < b`. -/
+/-- Deleting {lean}`a` from {lean}`S` changes the sign of a vertex {lean}`b` exactly when $`a < b`.
+-/
 private theorem sgn_erase {S : Finset ι} {a : ι} (ha : a ∈ S) (b : ι) :
     sgn R (S.erase a) b = if a < b then -sgn R S b else sgn R S b := by
   rw [sgn, sgn, Finset.filter_erase]
@@ -158,7 +167,7 @@ private theorem sgn_erase_add {S : Finset ι} {a b : ι} (ha : a ∈ S) (hb : b 
   · simp [h, h.not_gt]; ring
   · simp [h, h.not_gt]; ring
 
-/-- The sign identity behind the contracting homotopy that inserts a vertex `j ∉ S`. -/
+/-- The sign identity behind the contracting homotopy that inserts a vertex $`j \notin S`. -/
 private theorem sgn_insert_add {S : Finset ι} {a j : ι} (ha : a ∈ S) (hj : j ∉ S) :
     sgn R S a * sgn R (insert j (S.erase a)) j + sgn R (insert j S) j * sgn R (insert j S) a =
       0 := by
@@ -188,7 +197,7 @@ theorem cechLocalizationEraseRingHom_eq_awayLift [DecidableEq ι] (S : Finset ι
         ⟨f a.val, (Finset.prod_erase_mul S f a.property).symm⟩) :=
   (rfl)
 
-/-- Restricting the localized module action along `cechLocalizationEraseRingHom` respects the
+/-- Restricting the localized module action along {name}`cechLocalizationEraseRingHom` respects the
 original coefficient-ring action. -/
 theorem isScalarTower_compHom_cechLocalizationEraseRingHom [DecidableEq ι]
     (S : Finset ι) (a : S) :
@@ -206,20 +215,20 @@ theorem isScalarTower_compHom_cechLocalizationEraseRingHom [DecidableEq ι]
 
 /-! ### The complex -/
 
-/-- The degree `p` term of the Čech complex of localizations: the product of the localizations
-`M_{f_S}`, `f_S = ∏_{i ∈ S} f i`, over the subsets `S` with `p + 1` elements. -/
+/-- The degree {lean}`p` term of the Čech complex of localizations: the product of the localizations
+$`M_{f_S}`, $`f_S = \prod_{i \in S} f i`, over the subsets $`S` with $`p + 1` elements. -/
 abbrev cechLocalizationTerm (p : ℕ) : Type _ :=
   (S : {S : Finset ι // S.card = p + 1}) → LocalizedModule (.powers (∏ i ∈ S.val, f i)) M
 
-/-- The restriction `M_{f_T} → M_{f_S}` for `T ⊆ S`: the map out of `M_{f_T}` extending the
-canonical map `M → M_{f_S}`, which exists since `f_T` divides `f_S`. -/
+/-- The restriction $`M_{f_T} \to M_{f_S}` for $`T \subseteq S`: the map out of $`M_{f_T}` extending
+the canonical map $`M \to M_{f_S}`, which exists since $`f_T` divides $`f_S`. -/
 noncomputable def cechLocalizationRestriction {T S : Finset ι} (h : T ⊆ S) :
     LocalizedModule (.powers (∏ i ∈ T, f i)) M →ₗ[R]
       LocalizedModule (.powers (∏ i ∈ S, f i)) M :=
   restr <| (IsLocalizedModule.Away.isUnit_algebraMap (mkLinearMap _ M) _).algebraMap_of_dvd
     (Finset.prod_dvd_prod_of_subset T S f h)
 
-/-- The restriction maps extend the canonical maps from `M`. -/
+/-- The restriction maps extend the canonical maps from {lean}`M`. -/
 @[simp]
 theorem cechLocalizationRestriction_mk {T S : Finset ι} (h : T ⊆ S) (m : M) :
     cechLocalizationRestriction M f h (mk m 1) = mk m 1 := by
@@ -232,14 +241,14 @@ theorem cechLocalizationRestriction_restriction {T S U : Finset ι} (hTS : T ⊆
       cechLocalizationRestriction M f (hTS.trans hSU) x :=
   restr_restr _ _ _ x
 
-/-- The restriction maps are compatible with the canonical maps from `M`. -/
+/-- The restriction maps are compatible with the canonical maps from {lean}`M`. -/
 @[simp]
 theorem cechLocalizationRestriction_comp_mkLinearMap {T S : Finset ι} (h : T ⊆ S) :
     cechLocalizationRestriction M f h ∘ₗ mkLinearMap _ M = mkLinearMap _ M :=
   restr_comp_mkLinearMap _
 
-/-- The restriction `M_{f_T} → M_{f_S}` is the unique linear map extending the canonical map
-`M → M_{f_S}`. -/
+/-- The restriction $`M_{f_T} \to M_{f_S}` is the unique linear map extending the canonical map
+$`M \to M_{f_S}`. -/
 theorem eq_cechLocalizationRestriction {T S : Finset ι} (h : T ⊆ S)
     {g : LocalizedModule (.powers (∏ i ∈ T, f i)) M →ₗ[R]
       LocalizedModule (.powers (∏ i ∈ S, f i)) M}
@@ -248,14 +257,14 @@ theorem eq_cechLocalizationRestriction {T S : Finset ι} (h : T ⊆ S)
     (Finset.prod_dvd_prod_of_subset T S f h))
     (hg.trans (cechLocalizationRestriction_comp_mkLinearMap M f h).symm)
 
-/-- Restriction along `S ⊆ S` is the identity. -/
+/-- Restriction along $`S \subseteq S` is the identity. -/
 @[simp]
 theorem cechLocalizationRestriction_self {S : Finset ι} (h : S ⊆ S)
     (x : LocalizedModule (.powers (∏ i ∈ S, f i)) M) :
     cechLocalizationRestriction M f h x = x :=
   restr_self _ x
 
-/-- The augmentation `M → ∏_{|S| = 1} M_{f_S}`, sending `m` to `m / 1` in every factor. -/
+/-- The augmentation $`M \to \prod_{|S| = 1} M_{f_S}`, sending $`m` to $`m / 1` in every factor. -/
 noncomputable def cechLocalizationAugmentation : M →ₗ[R] cechLocalizationTerm M f 0 :=
   LinearMap.pi fun _ ↦ mkLinearMap _ M
 
@@ -264,15 +273,15 @@ theorem cechLocalizationAugmentation_apply (m : M) (S : {S : Finset ι // S.card
     cechLocalizationAugmentation M f m S = mk m 1 := by
   simp [cechLocalizationAugmentation]
 
-/-! The differential is defined uniformly on the products `∏_{|S| = q} M_{f_S}` for all `q`,
-including `q = 0`, where the only factor is `M_{f_∅} = M_1`. -/
+/-! The differential is defined uniformly on the products $`\prod_{|S| = q} M_{f_S}` for all $`q`,
+including $`q = 0`, where the only factor is $`M_{f_\emptyset} = M_1`. -/
 
-/-- The product of the localizations over the subsets with `q` elements. -/
+/-- The product of the localizations over the subsets with {lean}`q` elements. -/
 private abbrev Term (q : ℕ) : Type _ :=
   (S : {S : Finset ι // S.card = q}) → LocalizedModule (.powers (∏ i ∈ S.val, f i)) M
 
-/-- The `T`-component of an element of `Term M f q`, which is zero unless `T` has `q`
-elements. -/
+/-- The {lean}`T`-component of an element of {lean}`Term M f q`, which is zero unless {lean}`T` has
+{lean}`q` elements. -/
 private noncomputable def proj (q : ℕ) (T : Finset ι) :
     Term M f q →ₗ[R] LocalizedModule (.powers (∏ i ∈ T, f i)) M :=
   if h : T.card = q then
@@ -289,8 +298,8 @@ private theorem proj_of_card_ne {q : ℕ} {T : Finset ι} (h : T.card ≠ q) (x 
   simp [proj, h]
 
 open scoped Classical in
-/-- The `T`-component of an element of `Term M f q`, restricted to `M_{f_S}`; it is zero when
-`f_T` does not act invertibly on `M_{f_S}`. -/
+/-- The {lean}`T`-component of an element of {lean}`Term M f q`, restricted to $`M_{f_S}`; it is
+zero when $`f_T` does not act invertibly on $`M_{f_S}`. -/
 private noncomputable def rc (q : ℕ) (S T : Finset ι) :
     Term M f q →ₗ[R] LocalizedModule (.powers (∏ i ∈ S, f i)) M :=
   if h : IsUnit (algebraMap R (Module.End R (LocalizedModule (.powers (∏ i ∈ S, f i)) M))
@@ -322,7 +331,7 @@ private theorem restr_rc {q : ℕ} {S T U : Finset ι}
     restr h₂ (rc M f q T U x) = rc M f q S U x := by
   rw [rc_eq M f h₁, rc_eq M f h₃, restr_restr]
 
-/-- If `T ⊆ S` then `f_T` acts invertibly on `M_{f_S}`. -/
+/-- If $`T \subseteq S` then $`f_T` acts invertibly on $`M_{f_S}`. -/
 private theorem isUnit_of_subset {T S : Finset ι} (h : T ⊆ S) :
     IsUnit (algebraMap R (Module.End R (LocalizedModule (.powers (∏ i ∈ S, f i)) M))
       (∏ i ∈ T, f i)) :=
@@ -330,7 +339,7 @@ private theorem isUnit_of_subset {T S : Finset ι} (h : T ⊆ S) :
     (Finset.prod_dvd_prod_of_subset T S f h)
 
 variable {M f} in
-/-- The map induced on the products of localizations by a linear map `g : M → N`. -/
+/-- The map induced on the products of localizations by a linear map $`g : M \to N`. -/
 private noncomputable def termMap {N : Type*} [AddCommGroup N] [Module R N] (g : M →ₗ[R] N)
     (q : ℕ) : Term M f q →ₗ[R] Term N f q :=
   LinearMap.pi fun S ↦ IsLocalizedModule.map (.powers (∏ i ∈ S.val, f i)) (mkLinearMap _ M)
@@ -350,7 +359,7 @@ private theorem proj_termMap {N : Type*} [AddCommGroup N] [Module R N] (g : M �
   · rw [proj_of_card N f h, proj_of_card M f h, termMap_apply]
   · rw [proj_of_card_ne N f h, proj_of_card_ne M f h, map_zero]
 
-/-- The inclusion of `M` as the factor `M_{f_∅} = M_1`. -/
+/-- The inclusion of {lean}`M` as the factor $`M_{f_\emptyset} = M_1`. -/
 private noncomputable def incl : M →ₗ[R] Term M f 0 :=
   LinearMap.pi fun _ ↦ mkLinearMap _ M
 
@@ -381,7 +390,7 @@ private theorem incl_surjective : Function.Surjective (incl M f) := by
 
 variable [LinearOrder ι]
 
-/-- The differential `∏_{|T| = q} M_{f_T} → ∏_{|S| = q + 1} M_{f_S}`. -/
+/-- The differential $`\prod_{|T| = q} M_{f_T} \to \prod_{|S| = q + 1} M_{f_S}`. -/
 private noncomputable def D (q : ℕ) : Term M f q →ₗ[R] Term M f (q + 1) :=
   LinearMap.pi fun S ↦ ∑ a ∈ S.val, sgn R S.val a • rc M f q S.val (S.val.erase a)
 
@@ -389,7 +398,7 @@ private theorem D_apply (q : ℕ) (x : Term M f q) (S : {S : Finset ι // S.card
     D M f q x S = ∑ a ∈ S.val, sgn R S.val a • rc M f q S.val (S.val.erase a) x := by
   simp [D]
 
-/-- Restricting a component of `D x` to `M_{f_S}`. -/
+/-- Restricting a component of {lean}`D M f q x` to $`M_{f_S}`. -/
 private theorem rc_D {q : ℕ} {S T : Finset ι}
     (hTS : IsUnit (algebraMap R (Module.End R (LocalizedModule (.powers (∏ i ∈ S, f i)) M))
       (∏ i ∈ T, f i))) (hT : T.card = q + 1) (x : Term M f q) :
@@ -413,10 +422,10 @@ private theorem D_D (q : ℕ) (x : Term M f q) : D M f (q + 1) (D M f q x) = 0 :
   refine Finset.sum_sum_erase_eq_zero _ fun a ha b hb hab ↦ ?_
   rw [Finset.erase_right_comm (a := b), ← add_smul, sgn_erase_add ha hb hab, zero_smul]
 
-/-! ### The contracting homotopy after inverting `f j` -/
+/-! ### The contracting homotopy after inverting $`f(j)` -/
 
-/-- Inserting the vertex `j`: the candidate contracting homotopy, which is one when `f j` acts
-invertibly on `M`. -/
+/-- Inserting the vertex {lean}`j`: the candidate contracting homotopy, which is one when
+{lean}`f j` acts invertibly on {lean}`M`. -/
 private noncomputable def H (j : ι) (q : ℕ) : Term M f (q + 1) →ₗ[R] Term M f q :=
   LinearMap.pi fun T ↦ sgn R (insert j T.val) j • rc M f (q + 1) T.val (insert j T.val)
 
@@ -440,8 +449,8 @@ variable {j : ι} (hj : IsUnit (algebraMap R (Module.End R M) (f j)))
 include hj
 
 omit [LinearOrder ι] in
-/-- If `f j` acts invertibly on `M`, then `f_T` acts invertibly on `M_{f_S}` whenever `f_T`
-divides `f j * f_S`. -/
+/-- If {lean}`f j` acts invertibly on {lean}`M`, then $`f_T` acts invertibly on $`M_{f_S}` whenever
+$`f_T` divides $`f(j) \cdot f_S`. -/
 private theorem isUnit_of_dvd_mul {S T : Finset ι} (h : ∏ i ∈ T, f i ∣ f j * ∏ i ∈ S, f i) :
     IsUnit (algebraMap R (Module.End R (LocalizedModule (.powers (∏ i ∈ S, f i)) M))
       (∏ i ∈ T, f i)) := by
@@ -511,7 +520,7 @@ private theorem H_D_of_notMem {q : ℕ} (y : Term M f q) (S : {S : Finset ι // 
   have haj : a ≠ j := fun e ↦ h (e ▸ ha)
   rw [smul_smul, Finset.erase_insert_of_ne (Ne.symm haj)]
 
-/-- The homotopy identity `d h + h d = 1` in positive degrees. -/
+/-- The homotopy identity $`d h + h d = 1` in positive degrees. -/
 private theorem D_H_add_H_D {q : ℕ} (y : Term M f (q + 1)) :
     D M f q (H M f j q y) + H M f j (q + 1) (D M f (q + 1) y) = y := by
   funext S
@@ -524,7 +533,7 @@ private theorem D_H_add_H_D {q : ℕ} (y : Term M f (q + 1)) :
     refine Finset.sum_eq_zero fun a ha ↦ ?_
     rw [← add_smul, sgn_insert_add ha h, zero_smul]
 
-/-- The homotopy identity `h d = 1` in degree zero. -/
+/-- The homotopy identity $`h d = 1` in degree zero. -/
 private theorem H_D_zero (y : Term M f 0) : H M f j 0 (D M f 0 y) = y := by
   funext S
   have hS : S.val = ∅ := Finset.card_eq_zero.mp S.property
@@ -573,7 +582,7 @@ private theorem isLocalizedModule_termMap [Finite ι] (r : R) (q : ℕ) :
 
 attribute [local instance] isLocalizedModule_termMap
 
-/-- Localizing the complex away from `r` gives the complex of `M_r`. -/
+/-- Localizing the complex away from {name}`r` gives the complex of $`M_r`. -/
 private theorem map_D [Finite ι] (r : R) (q : ℕ) :
     IsLocalizedModule.map (.powers r) (termMap (f := f) (mkLinearMap (.powers r) M) q)
       (termMap (mkLinearMap (.powers r) M) (q + 1)) (D M f q) =
@@ -613,15 +622,17 @@ private theorem exact_D [Finite ι] (hf : Ideal.span (Set.range f) = ⊤) (q : �
 
 /-! ### The augmented complex -/
 
-/-- The differential of the Čech complex of localizations in degree `p`. The component of
-`cechLocalizationDifferential M f p x` at `S` is the alternating sum of the restrictions of the
-components of `x` at the subsets `S ∖ {a}` (`cechLocalizationDifferential_apply`). -/
+/-- The differential of the Čech complex of localizations in degree {lean}`p`. The component of
+{forward}`cechLocalizationDifferential` applied to $`M`, $`f`, $`p` and $`x` at $`S` is the
+alternating sum of the restrictions of the components of $`x` at the subsets $`S \setminus \{a\}`
+({forward}`cechLocalizationDifferential_apply`). -/
 noncomputable def cechLocalizationDifferential (p : ℕ) :
     cechLocalizationTerm M f p →ₗ[R] cechLocalizationTerm M f (p + 1) :=
   D M f (p + 1)
 
-/-- The differential of the Čech complex: the component at `S` is
-`∑_{a ∈ S} (-1)^k x_{S ∖ {a}}`, where `k` is the number of elements of `S` below `a`. -/
+/-- The differential of the Čech complex: the component at {lean}`S` is
+$`\sum_{a \in S} (-1)^k x_{S \setminus \{a\}}`, where $`k` is the number of elements of {lean}`S`
+below $`a`. -/
 theorem cechLocalizationDifferential_apply (p : ℕ) (x : cechLocalizationTerm M f p)
     (S : {S : Finset ι // S.card = p + 1 + 1}) :
     cechLocalizationDifferential M f p x S = ∑ a ∈ S.val.attach,
@@ -657,7 +668,7 @@ theorem cechLocalizationDifferential_comp_differential (p : ℕ) :
   LinearMap.ext (D_D M f (p + 1))
 
 omit [LinearOrder ι] in
-/-- If the `f i` generate the unit ideal, the augmentation of the Čech complex is injective. -/
+/-- If the $`f(i)` generate the unit ideal, the augmentation of the Čech complex is injective. -/
 theorem injective_cechLocalizationAugmentation
     (hf : Ideal.span (Set.range f) = ⊤) :
     Function.Injective (cechLocalizationAugmentation M f) := by
@@ -672,7 +683,7 @@ theorem injective_cechLocalizationAugmentation
   rw [Finset.prod_singleton] at h
   exact h
 
-/-- If the `f i` generate the unit ideal, the Čech complex is exact at its degree `0` term. -/
+/-- If the $`f(i)` generate the unit ideal, the Čech complex is exact at its degree $`0` term. -/
 theorem exact_cechLocalizationAugmentation_differential [Finite ι]
     (hf : Ideal.span (Set.range f) = ⊤) :
     Function.Exact (cechLocalizationAugmentation M f) (cechLocalizationDifferential M f 0) := by
@@ -680,8 +691,9 @@ theorem exact_cechLocalizationAugmentation_differential [Finite ι]
   rw [augmentation_eq, cechLocalizationDifferential, exact_D M f hf 0 y, LinearMap.coe_comp,
     (incl_surjective M f).range_comp]
 
-/-- **Exactness of the Čech complex of localizations.** If `ι` is finite and the `f i` generate
-the unit ideal, the Čech complex of localizations of `M` is exact in every positive degree. -/
+/-- *Exactness of the Čech complex of localizations.* If {lean}`ι` is finite and the $`f(i)`
+generate the unit ideal, the Čech complex of localizations of {lean}`M` is exact in every positive
+degree. -/
 theorem cechComplexLocalization_exact [Finite ι] (hf : Ideal.span (Set.range f) = ⊤) (p : ℕ) :
     Function.Exact (cechLocalizationDifferential M f p)
       (cechLocalizationDifferential M f (p + 1)) :=

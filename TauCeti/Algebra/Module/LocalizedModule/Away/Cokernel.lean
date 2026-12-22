@@ -10,50 +10,54 @@ public import Mathlib.LinearAlgebra.Dimension.Torsion.Basic
 public import Mathlib.RingTheory.TensorProduct.IsBaseChangePi
 public import TauCeti.LinearAlgebra.Pi.Map
 public import TauCeti.LinearAlgebra.Quotient.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cokernel of a localization away from an irreducible element
 
-Let `R` be a principal ideal domain, `p` an irreducible element of `R`, and `f : M → L` a
-localization of a finitely generated `R`-module `M` at the powers of `p`, so that `L` is
-`M[1/p]`. This file computes the cokernel `L ⧸ f(M)`: it is a direct sum of `r` copies of the
-cokernel `R[1/p] ⧸ R` of the localization of `R` itself, where `r` is the rank of `M`
-(`IsLocalizedModule.nonempty_quotient_range_linearEquiv_pi`).
+Let $`R` be a principal ideal domain, $`p` an irreducible element of $`R`, and $`f : M \to L` a
+localization of a finitely generated $`R`-module $`M` at the powers of $`p`, so that $`L` is
+$`M[1/p]`. This file computes the cokernel $`L / f(M)`: it is a direct sum of $`r` copies of the
+cokernel $`R[1/p] / R` of the localization of $`R` itself, where $`r` is the rank of $`M`
+({forward}`IsLocalizedModule.nonempty_quotient_range_linearEquiv_pi`).
 
-The torsion of `M` contributes nothing. By the structure theorem, `M` is a free module of rank `r`
-plus a finitely generated torsion module `N`, and the localization map of `N` is onto
-(`IsLocalizedModule.surjective_of_isTorsion`). Indeed, a nonzero element `a` killing `N` factors
-as `pᵏ b` with `b` prime to `p`. A class `y / pʲ` of `N[1/p]` is then the image of `v y`, for
-`u b + v pʲ = 1`, because `b y` dies in `N[1/p]`, being killed by `pᵏ`
-(`IsLocalizedModule.surjective_of_isTorsionBy_pow_mul`). The `p`-primary part of `N` dies in
-`N[1/p]`, and `p` already acts invertibly on the rest.
+The torsion of $`M` contributes nothing. By the structure theorem, $`M` is a free module of rank
+$`r` plus a finitely generated torsion module $`N`, and the localization map of $`N` is onto
+({forward}`IsLocalizedModule.surjective_of_isTorsion`). Indeed, a nonzero element $`a` killing $`N`
+factors as $`p^k b` with $`b` prime to $`p`. A class $`y / p^j` of $`N[1/p]` is then the image of
+$`v y`, for $`u b + v p^j = 1`, because $`b y` dies in $`N[1/p]`, being killed by $`p^k`
+({forward}`IsLocalizedModule.surjective_of_isTorsionBy_pow_mul`). The $`p`-primary part of $`N` dies
+in $`N[1/p]`, and $`p` already acts invertibly on the rest.
 
-The basic example is `R = K[X]` and `p = X`, for a field `K`. The cokernel of
-`K[X] → K[X, X⁻¹]` is the tower `K[X, X⁻¹] ⧸ K[X]`, with basis the classes of `X⁻¹, X⁻², …`;
-multiplication by `X` sends the class of `X⁻ᵏ⁻¹` to that of `X⁻ᵏ` and kills the class of `X⁻¹`.
-In Heegaard Floer theory, with `X` acting as `U`, the image of `HF^∞ = U⁻¹ HF⁻` in `HF⁺` is the
-cokernel of `HF⁻ → HF^∞`, so by this file it is a direct sum of such towers, one for each unit of
-rank of `HF⁻`.
+The basic example is $`R = K[X]` and $`p = X`, for a field $`K`. The cokernel of
+$`K[X] \to K[X, X^{-1}]` is the tower $`K[X, X^{-1}] / K[X]`, with basis the classes of
+$`X^{-1}, X^{-2}, \ldots`; multiplication by $`X` sends the class of $`X^{-k-1}` to that of
+$`X^{-k}` and kills the class of $`X^{-1}`. In Heegaard Floer theory, with $`X` acting as $`U`, the
+image of $`HF^\infty = U^{-1} HF^-` in $`HF^+` is the cokernel of $`HF^- \to HF^\infty`, so by this
+file it is a direct sum of such towers, one for each unit of rank of $`HF^-`.
 
 ## Main results
 
-* `IsLocalizedModule.surjective_of_isTorsionBy_pow_mul`: a localization at the powers of `p` is
-  onto when `M` is killed by `pᵏ b` with `b` prime to `p`.
-* `IsLocalizedModule.surjective_of_isTorsion`: over a principal ideal domain, a localization of a
-  finitely generated torsion module at the powers of an irreducible element is onto.
-* `IsLocalizedModule.nonempty_quotient_range_linearEquiv_pi`: over a principal ideal domain, the
-  cokernel of a localization of a finitely generated module of rank `r` at the powers of an
-  irreducible element `p` is isomorphic to the direct sum of `r` copies of `R[1/p] ⧸ R`.
-* `IsLocalizedModule.nonempty_range_linearEquiv_pi_of_exact`,
-  `IsLocalizedModule.range_eq_bot_iff_of_exact`: the same for the image of a map `h` with `f` and
-  `h` exact, which vanishes exactly when `M` has rank zero.
+* {forward}`IsLocalizedModule.surjective_of_isTorsionBy_pow_mul`: a localization at the powers of
+  $`p` is onto when $`M` is killed by $`p^k b` with $`b` prime to $`p`.
+* {forward}`IsLocalizedModule.surjective_of_isTorsion`: over a principal ideal domain, a
+  localization of a finitely generated torsion module at the powers of an irreducible element is
+  onto.
+* {forward}`IsLocalizedModule.nonempty_quotient_range_linearEquiv_pi`: over a principal ideal
+  domain, the cokernel of a localization of a finitely generated module of rank $`r` at the powers
+  of an irreducible element $`p` is isomorphic to the direct sum of $`r` copies of $`R[1/p] / R`.
+* {forward}`IsLocalizedModule.nonempty_range_linearEquiv_pi_of_exact`,
+  {forward}`IsLocalizedModule.range_eq_bot_iff_of_exact`: the same for the image of a map $`h` with
+  $`f` and $`h` exact, which vanishes exactly when $`M` has rank zero.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Absolutely graded Floer homologies and intersection forms for
-  four-manifolds with boundary*, Adv. Math. **173** (2003),
-  [arXiv:math/0110170](https://arxiv.org/abs/math/0110170), §4 (the tower `𝒯⁺` in `HF⁺` as the
-  image of `HF^∞`).
+  four-manifolds with boundary*, Adv. Math. *173* (2003),
+  [arXiv:math/0110170](https://arxiv.org/abs/math/0110170), §4 (the tower $`\mathcal{T}^+` in
+  $`HF^+` as the image of $`HF^\infty`).
 -/
 
 public section
@@ -65,8 +69,8 @@ namespace IsLocalizedModule
 variable {R : Type*} [CommRing R] {p : R}
   {M L : Type*} [AddCommGroup M] [Module R M] [AddCommGroup L] [Module R L]
 
-/-- A localization at the powers of `p` of a module killed by `pᵏ b`, with `b` prime to `p`, is
-onto. -/
+/-- A localization at the powers of {lean}`p` of a module killed by $`p^k b`, with {lean}`b` prime
+to {lean}`p`, is onto. -/
 theorem surjective_of_isTorsionBy_pow_mul (f : M →ₗ[R] L)
     [IsLocalizedModule (Submonoid.powers p) f] {k : ℕ} {b : R} (hb : IsCoprime b p)
     (hM : Module.IsTorsionBy R M (p ^ k * b)) : Function.Surjective f := by
@@ -86,7 +90,7 @@ theorem surjective_of_isTorsionBy_pow_mul (f : M →ₗ[R] L)
   simp [sub_smul, mul_smul, hbx]
 
 /-- Over a principal ideal domain, a localization of a finitely generated torsion module at the
-powers of an irreducible element `p` is onto. -/
+powers of an irreducible element {lean}`p` is onto. -/
 theorem surjective_of_isTorsion [IsDomain R] [IsPrincipalIdealRing R] (hp : Irreducible p)
     (f : M →ₗ[R] L) [IsLocalizedModule (Submonoid.powers p) f] [Module.Finite R M]
     (hM : Module.IsTorsion R M) : Function.Surjective f := by
@@ -95,11 +99,12 @@ theorem surjective_of_isTorsion [IsDomain R] [IsPrincipalIdealRing R] (hp : Irre
   exact surjective_of_isTorsionBy_pow_mul f ((hp.coprime_iff_not_dvd.mpr hpb).symm)
     fun x ↦ mem_annihilator.mp ha x mem_top
 
-/-- **The cokernel of a localization away from an irreducible element.** Over a principal ideal
-domain `R`, let `f : M → L` be a localization at the powers of an irreducible element `p` of a
-finitely generated module `M` of rank `r`, and `g : R → B` a localization of `R` itself at the
-powers of `p`. Then the cokernel `L ⧸ f(M)` is isomorphic to the direct sum of `r` copies of the
-cokernel `B ⧸ g(R)`, that is, of `R[1/p] ⧸ R`. The torsion of `M` does not contribute. -/
+/-- *The cokernel of a localization away from an irreducible element.* Over a principal ideal domain
+{lean}`R`, let $`f : M \to L` be a localization at the powers of an irreducible element {lean}`p` of
+a finitely generated module {lean}`M` of rank $`r`, and $`g : R \to B` a localization of {lean}`R`
+itself at the powers of {lean}`p`. Then the cokernel $`L / f(M)` is isomorphic to the direct sum of
+$`r` copies of the cokernel $`B / g(R)`, that is, of $`R[1/p] / R`. The torsion of {lean}`M` does
+not contribute. -/
 theorem nonempty_quotient_range_linearEquiv_pi [IsDomain R] [IsPrincipalIdealRing R]
     (hp : Irreducible p) (f : M →ₗ[R] L) [IsLocalizedModule (Submonoid.powers p) f]
     [Module.Finite R M] {B : Type*} [AddCommGroup B] [Module R B] (g : R →ₗ[R] B)
@@ -137,11 +142,12 @@ theorem nonempty_quotient_range_linearEquiv_pi [IsDomain R] [IsPrincipalIdealRin
   exact ⟨(Quotient.equiv _ _ φ hφ).trans ((LinearMap.cokerProdMapEquiv _ _).trans
     (LinearEquiv.uniqueProd.trans (LinearMap.cokerPiMapEquiv _)))⟩
 
-/-- **The image of a map whose kernel is the image of a localization away from an irreducible
-element.** Over a principal ideal domain `R`, let `f : M → L` be a localization at the powers of an
-irreducible element `p` of a finitely generated module `M` of rank `r`, `g : R → B` a localization
-of `R` itself at the powers of `p`, and `h : L → K` a map with `f` and `h` exact. Then the image of
-`h` is isomorphic to the direct sum of `r` copies of `B ⧸ g(R)`, that is, of `R[1/p] ⧸ R`. -/
+/-- *The image of a map whose kernel is the image of a localization away from an irreducible
+element.* Over a principal ideal domain {lean}`R`, let $`f : M \to L` be a localization at the
+powers of an irreducible element {lean}`p` of a finitely generated module {lean}`M` of rank $`r`,
+$`g : R \to B` a localization of {lean}`R` itself at the powers of {lean}`p`, and $`h : L \to K` a
+map with {lean}`f` and {lean}`h` exact. Then the image of {lean}`h` is isomorphic to the direct sum
+of $`r` copies of $`B / g(R)`, that is, of $`R[1/p] / R`. -/
 theorem nonempty_range_linearEquiv_pi_of_exact [IsDomain R] [IsPrincipalIdealRing R]
     (hp : Irreducible p) (f : M →ₗ[R] L) [IsLocalizedModule (Submonoid.powers p) f]
     [Module.Finite R M] {B : Type*} [AddCommGroup B] [Module R B] (g : R →ₗ[R] B)
@@ -152,8 +158,8 @@ theorem nonempty_range_linearEquiv_pi_of_exact [IsDomain R] [IsPrincipalIdealRin
   rw [← hfh.linearMap_ker_eq] at e
   exact ⟨h.quotKerEquivRange.symm.trans e⟩
 
-/-- In the situation of `IsLocalizedModule.nonempty_range_linearEquiv_pi_of_exact`, when
-`B ⧸ g(R)` is nontrivial, the image of `h` vanishes exactly when `M` has rank zero. -/
+/-- In the situation of {name}`IsLocalizedModule.nonempty_range_linearEquiv_pi_of_exact`, when
+$`B / g(R)` is nontrivial, the image of {lean}`h` vanishes exactly when {lean}`M` has rank zero. -/
 theorem range_eq_bot_iff_of_exact [IsDomain R] [IsPrincipalIdealRing R]
     (hp : Irreducible p) (f : M →ₗ[R] L) [IsLocalizedModule (Submonoid.powers p) f]
     [Module.Finite R M] {B : Type*} [AddCommGroup B] [Module R B] (g : R →ₗ[R] B)

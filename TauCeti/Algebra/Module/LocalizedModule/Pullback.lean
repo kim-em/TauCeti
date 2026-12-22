@@ -10,35 +10,40 @@ public import Mathlib.RingTheory.TensorProduct.IsBaseChangePi
 import TauCeti.Algebra.Module.LocalizedModule.BaseChange
 import TauCeti.RingTheory.Localization.Module
 import TauCeti.RingTheory.TensorProduct.IsBaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localization of compatible pairs
 
-For maps `f : M → P` and `g : N → P`, the module of compatible pairs is
-`ker (f.coprod (-g))`, a submodule of `M × N`. If localization makes `g` an
-isomorphism, projection from this module to `M` becomes an isomorphism after the
+For maps $`f : M \to P` and $`g : N \to P`, the module of compatible pairs is
+$`\ker(\operatorname{coprod}(f, -g))`, a submodule of $`M \times N`. If localization makes $`g` an
+isomorphism, projection from this module to $`M` becomes an isomorphism after the
 same localization. Thus compatible pairs recover the prescribed module on any
 principal open where the second map is an isomorphism.
 
 This is the principal-open comparison in the construction of a module by formal
-gluing: `N` is the module on the formal neighbourhood, `M` is the module of sections
-on the complementary open, and `P` is the module on their overlap. The comparison
+gluing: $`N` is the module on the formal neighbourhood, $`M` is the module of sections
+on the complementary open, and $`P` is the module on their overlap. The comparison
 requires neither finite generation nor any assumption on a completion map.
 
-When `N` and `P` are `S`-modules over `R → S` and `g : N →ₗ[S] P` becomes bijective at
-`Algebra.algebraMapSubmonoid S T`, `LinearMap.bijective_localizedMap_fst_ker_coprod` packages the
-resulting bijectivity of `LocalizedModule.map T` on the first projection, and
-`LinearMap.surjective_localizedMap_liftBaseChange_snd_ker_coprod` deduces surjectivity of the
-scalar-extension comparison `S ⊗[R] K →ₗ[S] N` at `Algebra.algebraMapSubmonoid S T` whenever
-`f.liftBaseChange S` is surjective there.
+When $`N` and $`P` are $`S`-modules over $`R \to S` and an $`S`-linear map $`g : N \to P` becomes
+bijective at the image {name}`Algebra.algebraMapSubmonoid` of $`T` in $`S`,
+{forward}`LinearMap.bijective_localizedMap_fst_ker_coprod` packages the resulting bijectivity of
+{name}`LocalizedModule.map` at $`T` on the first projection, and
+{forward}`LinearMap.surjective_localizedMap_liftBaseChange_snd_ker_coprod` deduces surjectivity of
+the scalar-extension comparison $`S`-linear map from $`S \otimes_R K` to $`N` at the image
+{name}`Algebra.algebraMapSubmonoid` of $`T` in $`S` whenever {name}`LinearMap.liftBaseChange` of
+$`f` to $`S` is surjective there.
 
-The proof uses Mathlib's `LinearMap.toKerLocalized_isLocalizedModule` (localization
-commutes with kernels) and `IsLocalizedModule.prodMap` (localization commutes with
+The proof uses Mathlib's {name}`LinearMap.toKerLocalized_isLocalizedModule` (localization
+commutes with kernels) and {name}`IsLocalizedModule.prodMap` (localization commutes with
 binary products).
 
-In formal gluing, `N` and `P` are modules over an `R`-algebra `S` and `g` is `S`-linear;
-`LinearMap.isLocalizedModule_fst_ker_coprod_restrictScalars` states the comparison when `g`
-becomes bijective after inverting the image of `r : R` in `S`.
+In formal gluing, $`N` and $`P` are modules over an $`R`-algebra $`S` and $`g` is $`S`-linear;
+{forward}`LinearMap.isLocalizedModule_fst_ker_coprod_restrictScalars` states the comparison when
+$`g` becomes bijective after inverting the image of $`r : R` in $`S`.
 
 ## References
 
@@ -56,9 +61,9 @@ variable {R M N P : Type*} [CommSemiring R]
   [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
   [AddCommGroup P] [Module R P]
 
-/-- **Localization of compatible pairs.** If localization at `S` makes `g : N → P`
-bijective, then the map from pairs `(x, y)` satisfying `f x = g y` to a localization
-of `M`, given by `(x, y) ↦ m x`, is a localization map. In particular, its target
+/-- *Localization of compatible pairs.* If localization at {lean}`S` makes $`g : N \to P`
+bijective, then the map from pairs $`(x, y)` satisfying $`f(x) = g(y)` to a localization
+of {lean}`M`, given by $`(x, y) \mapsto m x`, is a localization map. In particular, its target
 is canonically the localization of the module of compatible pairs. -/
 theorem isLocalizedModule_fst_ker_coprod (f : M →ₗ[R] P) (g : N →ₗ[R] P)
     (S : Submonoid R) {M' N' P' : Type*}
@@ -112,7 +117,7 @@ section BaseChange
 variable {S : Type*} [CommSemiring S] [Algebra R S]
   [Module S N] [IsScalarTower R S N] [Module S P] [IsScalarTower R S P]
 
-/-- Elements `(m, n)` in `ker (f.coprod (-g.restrictScalars R))` satisfy `f m = g n`. -/
+/-- Elements $`(m, n)` in {lean}`ker (f.coprod (-g.restrictScalars R))` satisfy $`f(m) = g(n)`. -/
 theorem apply_fst_ker_coprod_eq (f : M →ₗ[R] P) (g : N →ₗ[S] P)
     (k : (f.coprod (-g.restrictScalars R)).ker) :
     f (((LinearMap.fst R M N).domRestrict (f.coprod (-g.restrictScalars R)).ker) k) =
@@ -120,9 +125,9 @@ theorem apply_fst_ker_coprod_eq (f : M →ₗ[R] P) (g : N →ₗ[S] P)
   simpa only [mem_ker, coprod_apply, LinearMap.neg_apply, coe_restrictScalars, add_neg_eq_zero,
     domRestrict_apply, fst_apply, snd_apply] using k.property
 
-/-- If `g : N →ₗ[S] P` becomes bijective after localizing at `Algebra.algebraMapSubmonoid S T`,
-then the first projection from compatible pairs `ker (f.coprod (-g)) → M` becomes bijective after
-localizing at `T`. -/
+/-- If {lean}`g : N →ₗ[S] P` becomes bijective after localizing at
+{lean}`Algebra.algebraMapSubmonoid S T`, then the first projection from compatible pairs
+$`\ker(\operatorname{coprod}(f, -g)) \to M` becomes bijective after localizing at {lean}`T`. -/
 theorem bijective_localizedMap_fst_ker_coprod (f : M →ₗ[R] P) (g : N →ₗ[S] P) (T : Submonoid R)
     (hg : Bijective (LocalizedModule.map (Algebra.algebraMapSubmonoid S T) g)) :
     Bijective (LocalizedModule.map T
@@ -148,9 +153,10 @@ theorem bijective_localizedMap_fst_ker_coprod (f : M →ₗ[R] P) (g : N →ₗ[
   rw [hid]
   exact bijective_id
 
-/-- If `f.liftBaseChange S` becomes surjective and `g` becomes bijective at
-`Algebra.algebraMapSubmonoid S T`, then the scalar-extension comparison `S ⊗[R] K →ₗ[S] N` from
-compatible pairs becomes surjective at `Algebra.algebraMapSubmonoid S T`. -/
+/-- If {lean}`f.liftBaseChange S` becomes surjective and {lean}`g` becomes bijective at
+{lean}`Algebra.algebraMapSubmonoid S T`, then the scalar-extension comparison
+{lean}`TensorProduct R S (f.coprod (-g.restrictScalars R)).ker →ₗ[S] N` from compatible pairs
+becomes surjective at {lean}`Algebra.algebraMapSubmonoid S T`. -/
 theorem surjective_localizedMap_liftBaseChange_snd_ker_coprod
     (f : M →ₗ[R] P) (g : N →ₗ[S] P) (T : Submonoid R)
     (hf : Surjective (LocalizedModule.map (Algebra.algebraMapSubmonoid S T) (f.liftBaseChange S)))
@@ -175,10 +181,10 @@ theorem surjective_localizedMap_liftBaseChange_snd_ker_coprod
     exact hf.comp hb_bij.2
   exact (Surjective.of_comp_iff' hg _).mp hsurj
 
-/-- **Localization of compatible pairs, for a map of modules over an algebra.** If `g : N → P`
-is `S`-linear and becomes bijective after inverting the image of `r : R` in `S`, then the map
-from pairs `(x, y)` satisfying `f x = g y` to the localization of `M` at `r` is a localization
-map. -/
+/-- *Localization of compatible pairs, for a map of modules over an algebra.* If $`g : N \to P` is
+{lean}`S`-linear and becomes bijective after inverting the image of $`r : R` in {lean}`S`, then the
+map from pairs $`(x, y)` satisfying $`f(x) = g(y)` to the localization of {lean}`M` at {lean}`r` is
+a localization map. -/
 theorem isLocalizedModule_fst_ker_coprod_restrictScalars (f : M →ₗ[R] P) (g : N →ₗ[S] P) (r : R)
     (hg : Bijective (LocalizedModule.map (.powers (algebraMap R S r)) g)) :
     IsLocalizedModule (.powers r) (LocalizedModule.mkLinearMap (.powers r) M ∘ₗ
