@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Root.Subgroup
 import TauCeti.Algebra.Lie.Presentation.Serre.TripleBond
 import TauCeti.Algebra.AlgebraicGroup.Chevalley.Braid.Basic
 
+set_option doc.verso true
+
 /-!
 # The triple-bond braid relation in Chevalley data
 
@@ -18,17 +20,16 @@ not just in a Weyl quotient. With the orthogonal, single-bond and double-bond re
 it completes the braid relations between simple Weyl representatives in every type.
 
 The rational operator identity is
-`IsSerreSystem.weylUnit_braid_of_cartan_eq_neg_three`. Restrict it to the datum's
-Kostant-stable lattice and extend it to the value ring by
-`TauCeti.DynkinType.ChevalleyDatum.weylElement_prod_eq_of_weylUnit_prod_eq`. In
-particular the divisions by two and six in the rational calculation never take place in
-the value ring, so the relation also holds in characteristics two and three and over
-nonreduced rings.
+{name (full := TauCeti.IsSerreSystem.weylUnit_braid_of_cartan_eq_neg_three)}`IsSerreSystem.weylUnit_braid_of_cartan_eq_neg_three`.
+Restrict it to the datum's Kostant-stable lattice and extend it to the value ring by
+{name}`TauCeti.DynkinType.ChevalleyDatum.weylElement_prod_eq_of_weylUnit_prod_eq`. In particular the
+divisions by two and six in the rational calculation never take place in the value ring, so the
+relation also holds in characteristics two and three and over nonreduced rings.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 19 and Chapter 6.
-* R. W. Carter, *Simple Groups of Lie Type*, §6.4.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 19 and Chapter 6.
+* R. W. Carter, _Simple Groups of Lie Type_, §6.4.
 -/
 
 public section
@@ -44,7 +45,7 @@ variable {t : DynkinType} {ht : t.Valid} (D : ChevalleyDatum t ht)
 
 /-- Pinned simple Weyl representatives at a triple bond satisfy the length-six braid
 relation over every commutative value ring. The Cartan matrix is indexed by root, then coroot,
-so `j` is the long node and `i` the short node. -/
+so {lean}`j` is the long node and {lean}`i` the short node. -/
 theorem weylElement_braid_of_cartanMatrix_eq_neg_three (i j : Fin t.rank)
     (hji : t.cartanMatrix j i = -3)
     (A : Type*) [CommRing A] :

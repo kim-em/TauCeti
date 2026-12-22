@@ -7,41 +7,44 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Center.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Fppf.Quotient.Torsor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fppf quotient by the center
 
-Let `H` be the coordinate Hopf algebra of an affine group scheme over a commutative ring `k`,
-projective as a `k`-module. The center is a normal closed subgroup, so the general fppf quotient
-construction gives the center quotient `G / Z(G)` as a group object in fppf sheaves. This file
+Let $`H` be the coordinate Hopf algebra of an affine group scheme over a commutative ring $`k`,
+projective as a $`k`-module. The center is a normal closed subgroup, so the general fppf quotient
+construction gives the center quotient $`G / Z(G)` as a group object in fppf sheaves. This file
 names that quotient and its canonical projection.
 
 The projection is an epimorphism and is locally surjective for the fppf topology. Its kernel-pair
-square is the torsor square for the action of the center on `G`. The sheaf quotient is the correct
-first construction of `G / Z(G)`: no representability claim is made here. For a reductive group,
+square is the torsor square for the action of the center on $`G`. The sheaf quotient is the correct
+first construction of $`G / Z(G)`: no representability claim is made here. For a reductive group,
 representability and the proof that the represented quotient is the adjoint form remain separate.
 
-Before sheafification, the construction is the ordinary quotient `G(A) / Z(G)(A)` on every
-commutative value algebra `A`. Its projection has kernel exactly the universally central points.
+Before sheafification, the construction is the ordinary quotient $`G(A) / Z(G)(A)` on every
+commutative value algebra $`A`. Its projection has kernel exactly the universally central points.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.centerQuotientFppfSheaf`: the fppf sheaf quotient `G / Z(G)`.
-* `TauCeti.CommHopfAlgCat.centerQuotientFppfProjection`: the canonical projection to the center
-  quotient.
-* `TauCeti.CommHopfAlgCat.centerPointwiseQuotientMk_ker`: the pointwise projection has kernel
-  `Z(G)(A)`.
-* `TauCeti.CommHopfAlgCat.centerQuotientFppfHomEquiv`: the universal property inherited from
-  fppf sheafification.
-* `TauCeti.CommHopfAlgCat.isLocallySurjective_centerQuotientFppfProjection`: local surjectivity
-  of the projection.
-* `TauCeti.CommHopfAlgCat.isPullback_centerQuotientFppfTorsor`: the center-torsor kernel-pair
-  square.
+* {forward}`TauCeti.CommHopfAlgCat.centerQuotientFppfSheaf`: the fppf sheaf quotient $`G / Z(G)`.
+* {forward}`TauCeti.CommHopfAlgCat.centerQuotientFppfProjection`: the canonical projection to the
+  center quotient.
+* {forward}`TauCeti.CommHopfAlgCat.centerPointwiseQuotientMk_ker`: the pointwise projection has
+  kernel $`Z(G)(A)`.
+* {forward}`TauCeti.CommHopfAlgCat.centerQuotientFppfHomEquiv`: the universal property inherited
+  from fppf sheafification.
+* {forward}`TauCeti.CommHopfAlgCat.isLocallySurjective_centerQuotientFppfProjection`: local
+  surjectivity of the projection.
+* {forward}`TauCeti.CommHopfAlgCat.isPullback_centerQuotientFppfTorsor`: the center-torsor
+  kernel-pair square.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§5 and 19.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapter 14.
+* J. S. Milne, _Algebraic Groups_ (2017), §§5 and 19.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapter 14.
 -/
 
 public section
@@ -68,7 +71,7 @@ local instance centerPointsSubgroupNormal : (centerPointsSubgroup H A).Normal :=
   quotientPointsSubgroup_normal H (centerDefiningIdeal H)
     (isNormal_centerDefiningIdeal H) A
 
-/-- The pointwise center quotient `G(A) / Z(G)(A)`.
+/-- The pointwise center quotient $`G(A) / Z(G)(A)`.
 
 The fppf center quotient is obtained by assembling these groups into a presheaf and
 sheafifying. -/
@@ -80,7 +83,7 @@ noncomputable local instance centerPointwiseQuotientGroup :
     Group (centerPointwiseQuotient H A) :=
   (centerPointwiseQuotient H A).str
 
-/-- The quotient homomorphism from `G(A)` to `G(A) / Z(G)(A)`. -/
+/-- The quotient homomorphism from $`G(A)` to $`G(A) / Z(G)(A)`. -/
 noncomputable def centerPointwiseQuotientMk :
     HopfAlgebra.points (R := k) (H := H) A ⟶ centerPointwiseQuotient H A :=
   pointwiseQuotientMk H (centerDefiningIdeal H) (isNormal_centerDefiningIdeal H) A
@@ -94,14 +97,14 @@ theorem centerPointwiseQuotientMk_apply
   exact pointwiseQuotientMk_apply H (centerDefiningIdeal H)
     (isNormal_centerDefiningIdeal H) A g
 
-/-- The kernel of `G(A) ⟶ G(A) / Z(G)(A)` is exactly the `A`-points of the represented
-center. -/
+/-- The kernel of $`G(A) \longrightarrow G(A) / Z(G)(A)` is exactly the {lean}`A`-points of the
+represented center. -/
 theorem centerPointwiseQuotientMk_ker :
     (centerPointwiseQuotientMk H A).hom.ker = HopfAlgebra.center k H A := by
   exact (pointwiseQuotientMk_ker H (centerDefiningIdeal H)
     (isNormal_centerDefiningIdeal H) A).trans (centerPointsSubgroup_eq_center H A)
 
-/-- A point maps to the identity in `G(A) / Z(G)(A)` exactly when it is universally central. -/
+/-- A point maps to the identity in $`G(A) / Z(G)(A)` exactly when it is universally central. -/
 @[simp]
 theorem centerPointwiseQuotientMk_eq_one_iff_isCentralPoint
     (g : HopfAlgebra.points (R := k) (H := H) A) :
@@ -130,7 +133,7 @@ theorem mapPointwiseQuotient_centerPointwiseQuotientMk
 
 end Pointwise
 
-/-- The fppf sheaf quotient `G / Z(G)` of an affine group by its center.
+/-- The fppf sheaf quotient $`G / Z(G)` of an affine group by its center.
 
 This is the sheafification of the pointwise quotient presheaf. It does not assert that the
 quotient is represented by a scheme. -/
@@ -212,8 +215,9 @@ noncomputable abbrev centerQuotientFppfTorsorAction
     (H : _root_.CommHopfAlgCat.{u} k) [Module.Projective k H] :=
   fppfQuotientTorsorAction H (centerDefiningIdeal H)
 
-/-- The kernel pair of `G ⟶ G / Z(G)` is `G × Z(G)` via `(g, z) ↦ (g, gz)`. Together with
-local surjectivity, this exhibits the projection as an fppf torsor under the center. -/
+/-- The kernel pair of $`G \longrightarrow G / Z(G)` is $`G \times Z(G)` via
+$`(g, z) \mapsto (g, gz)`. Together with local surjectivity, this exhibits the projection as an fppf
+torsor under the center. -/
 theorem isPullback_centerQuotientFppfTorsor
     (H : _root_.CommHopfAlgCat.{u} k) [Module.Projective k H] :
     IsPullback

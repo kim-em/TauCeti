@@ -8,18 +8,21 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Center.BaseChange
 import Mathlib.RingTheory.Finiteness.Descent
 
+set_option doc.verso true
+
 /-!
 # Descent of finiteness of the center
 
-A faithfully flat base change `k → K` of commutative rings preserves and reflects finiteness of
+A faithfully flat base change $`k \to K` of commutative rings preserves and reflects finiteness of
 the scheme-theoretic center of an affine group scheme whose coordinate algebra is projective over
-`k`. Thus, over a field, finiteness may be proved over an algebraic closure and then descended to
+$`k`. Thus, over a field, finiteness may be proved over an algebraic closure and then descended to
 the original field, as in the finite-center theorem for semisimple groups. No smoothness,
 connectedness, or finite-type assumption on the ambient group is needed for this descent.
 
-The coordinate comparison is `CommHopfAlgCat.centerCoordinateBaseChangeIso`. Finiteness of
-its tensor-product side descends by Mathlib's
-`Module.Finite.of_finite_tensorProduct_of_faithfullyFlat`.
+The coordinate comparison is
+{name (full := TauCeti.CommHopfAlgCat.centerCoordinateBaseChangeIso)}`CommHopfAlgCat.centerCoordinateBaseChangeIso`.
+Finiteness of its tensor-product side descends by Mathlib's
+{name}`Module.Finite.of_finite_tensorProduct_of_faithfullyFlat`.
 -/
 
 public section

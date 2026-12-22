@@ -12,39 +12,45 @@ import TauCeti.Algebra.TensorProduct.BaseChange
 import TauCeti.LinearAlgebra.Dual.BaseChange
 import TauCeti.LinearAlgebra.End.Basic
 import TauCeti.LinearAlgebra.End.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Right translation commutes with base change
 
-Let `H` be a commutative Hopf algebra over `R`, the coordinate ring of an affine group `G`, and
-let `S` be a commutative `R`-algebra. A point `g : H →ₐ[R] R` of `G` has a base change
-`AlgHom.pointsBaseChange S g`, the point `s ⊗ h ↦ s * g h` of `G_S = Spec (S ⊗[R] H)`. Right
-translation by the base-changed point is the scalar extension of right translation by `g`:
+Let $`H` be a commutative Hopf algebra over $`R`, the coordinate ring of an affine group $`G`, and
+let $`S` be a commutative $`R`-algebra. A point $`g`, an $`R`-algebra homomorphism from $`H` to
+$`R`, of $`G` has a base change {forward}`AlgHom.pointsBaseChange` applied to $`S` and $`g`, the
+point $`s \otimes h \mapsto s \cdot g(h)` of $`G_S = \operatorname{Spec} (S \otimes_{R} H)`. Right
+translation by the base-changed point is the scalar extension of right translation by $`g`:
 
-```text
+```
 ρ_{g_S} (s ⊗ h) = s ⊗ ρ_g h.
 ```
 
-A point is *locally unipotent* when every function is killed by some power of `ρ_g - 1`; when `H`
-is a `ℚ`-algebra, these are the points that have a logarithm (`TauCeti.HopfAlgebra.logPoint`). By
-the formula above, the base change of a locally unipotent point is locally unipotent, and the
-converse holds whenever `h ↦ 1 ⊗ h` is injective: for instance when `S` is faithfully flat over
-`R`, or when `H` is flat over `R` and `R → S` is injective, so along every extension of fields.
+A point is _locally unipotent_ when every function is killed by some power of $`\rho_g - 1`; when
+$`H` is a $`\mathbb{Q}`-algebra, these are the points that have a logarithm
+({name (scope := "TauCeti.Algebra.AlgebraicGroup.Tangent.Exponential.Logarithm")}`TauCeti.HopfAlgebra.logPoint`).
+By the formula above, the base change of a locally unipotent point is locally unipotent, and the
+converse holds whenever $`h \mapsto 1 \otimes h` is injective: for instance when $`S` is faithfully
+flat over $`R`, or when $`H` is flat over $`R` and $`R \to S` is injective, so along every extension
+of fields.
 
 ## Main declarations
 
-* `TauCeti.HopfAlgebra.rightTranslationAlgHom_pointsBaseChange`: right translation by a
+* {forward}`TauCeti.HopfAlgebra.rightTranslationAlgHom_pointsBaseChange`: right translation by a
   base-changed point is the scalar extension of right translation by the point.
-* `WithConv.exists_pow_rightTranslationAlgHom_pointsBaseChange_sub_one_apply_eq_zero`:
+* {forward}`WithConv.exists_pow_rightTranslationAlgHom_pointsBaseChange_sub_one_apply_eq_zero`:
   the base change of a locally unipotent point is locally unipotent.
-* `WithConv.exists_pow_rightTranslationAlgHom_pointsBaseChange_sub_one_apply_eq_zero_iff`:
-  local unipotence of a point is invariant under a scalar extension along which `h ↦ 1 ⊗ h` is
-  injective.
+* {forward}`WithConv.exists_pow_rightTranslationAlgHom_pointsBaseChange_sub_one_apply_eq_zero_iff`:
+  local unipotence of a point is invariant under a scalar extension along which
+  $`h \mapsto 1 \otimes h` is injective.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 14.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Section 6.7.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 14.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Section 6.7.
 -/
 
 public section
@@ -58,9 +64,9 @@ section CommSemiring
 variable {R H : Type*} (S : Type*) [CommSemiring R] [CommSemiring S] [Algebra R S]
   [CommSemiring H] [_root_.HopfAlgebra R H]
 
-/-- **Right translation commutes with base change.** Right translation by the base change of a
-point `g` is the scalar extension of right translation by `g`: it sends `s ⊗ h` to
-`s ⊗ ρ_g h`. -/
+/-- *Right translation commutes with base change.* Right translation by the base change of a point
+{lean}`g` is the scalar extension of right translation by {lean}`g`: it sends $`s \otimes h` to
+$`s \otimes \rho_g h`. -/
 theorem rightTranslationAlgHom_pointsBaseChange (g : WithConv (H →ₐ[R] R)) :
     rightTranslationAlgHom (AlgHom.pointsBaseChange S g) =
       Algebra.TensorProduct.lTensor (S := S) S (rightTranslationAlgHom g) := by
@@ -75,7 +81,8 @@ theorem rightTranslationAlgHom_pointsBaseChange (g : WithConv (H →ₐ[R] R)) :
     rightTranslationAlgHom_apply_eq_tensorComponent, hg, TauCeti.Coalgebra.baseChange_comul_tmul,
     LinearMap.tensorComponent_distribBaseChange]
 
-/-- Right translation by the base change of a point `g` sends `s ⊗ h` to `s ⊗ ρ_g h`. -/
+/-- Right translation by the base change of a point {lean}`g` sends $`s \otimes h` to
+$`s \otimes \rho_g h`. -/
 @[simp]
 theorem rightTranslationAlgHom_pointsBaseChange_tmul (g : WithConv (H →ₐ[R] R)) (s : S) (h : H) :
     rightTranslationAlgHom (AlgHom.pointsBaseChange S g) (s ⊗ₜ[R] h) =
@@ -90,8 +97,8 @@ section CommRing
 variable {R S H : Type*} [CommRing R] [CommRing S] [Algebra R S] [CommRing H]
   [_root_.HopfAlgebra R H] (g : WithConv (H →ₐ[R] R))
 
-/-- **Base change preserves locally unipotent points.** If right translation by a point `g` is
-locally unipotent, so is right translation by the base change of `g`. -/
+/-- *Base change preserves locally unipotent points.* If right translation by a point {lean}`g` is
+locally unipotent, so is right translation by the base change of {lean}`g`. -/
 theorem _root_.WithConv.exists_pow_rightTranslationAlgHom_pointsBaseChange_sub_one_apply_eq_zero
     (hg : ∀ x, ∃ n : ℕ, (((rightTranslationAlgHom g).toLinearMap - 1) ^ n) x = 0)
     (z : S ⊗[R] H) :
@@ -108,9 +115,10 @@ theorem _root_.WithConv.exists_pow_rightTranslationAlgHom_pointsBaseChange_sub_o
   exact ⟨n, by rw [← AddMonoidHom.id_apply _ z, ← Module.End.map_pow_sub_one_apply _ hsemi, hn,
     map_zero]⟩
 
-/-- **Local unipotence of a point is invariant under scalar extension** along which
-`h ↦ 1 ⊗ h` is injective: for instance when `S` is faithfully flat over `R`, or when `H` is flat
-over `R` and `R → S` is injective, so along every extension of fields. -/
+/-- *Local unipotence of a point is invariant under scalar extension* along which
+$`h \mapsto 1 \otimes h` is injective: for instance when {lean}`S` is faithfully flat over
+{lean}`R`, or when {lean}`H` is flat over {lean}`R` and $`R \to S` is injective, so along every
+extension of fields. -/
 theorem _root_.WithConv.exists_pow_rightTranslationAlgHom_pointsBaseChange_sub_one_apply_eq_zero_iff
     (hinj : Function.Injective (TensorProduct.mk R S H 1)) :
     (∀ z : S ⊗[R] H, ∃ n : ℕ,

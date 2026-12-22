@@ -6,6 +6,9 @@ Authors: Codex
 module
 
 public import TauCeti.Algebra.AlgebraicGroup.Center.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Centers and isomorphisms of affine groups
@@ -14,25 +17,26 @@ An isomorphism of commutative Hopf algebras carries the ideal defining the cente
 defining the center. Equivalently, the induced isomorphism of affine group schemes restricts to
 an isomorphism of their centers.
 
-The proof uses the universal property of `centerDefiningIdeal`: the pullback of a central Hopf
-ideal along a bialgebra equivalence is central, so minimality gives both inclusions. The resulting
-coordinate isomorphism transports the general quotient-by-pullback isomorphism along this ideal
-equality and is then carried through `hopfSpec`.
+The proof uses the universal property of {name}`TauCeti.CommHopfAlgCat.centerDefiningIdeal`: the
+pullback of a central Hopf ideal along a bialgebra equivalence is central, so minimality gives both
+inclusions. The resulting coordinate isomorphism transports the general quotient-by-pullback
+isomorphism along this ideal equality and is then carried through
+{name}`AlgebraicGeometry.hopfSpec`.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.comapOfSurjective_centerDefiningIdeal`: center ideals are preserved by
-  isomorphisms.
-* `TauCeti.CommHopfAlgCat.centerCoordinateMap`: restriction of an isomorphism to the coordinate
-  Hopf algebras of the centers.
-* `TauCeti.CommHopfAlgCat.centerCoordinateIso`: the resulting coordinate isomorphism.
-* `TauCeti.CommHopfAlgCat.centerGroupSchemeIso`: the corresponding isomorphism of center group
-  schemes.
+* {forward}`TauCeti.CommHopfAlgCat.comapOfSurjective_centerDefiningIdeal`: center ideals are
+  preserved by isomorphisms.
+* {forward}`TauCeti.CommHopfAlgCat.centerCoordinateMap`: restriction of an isomorphism to the
+  coordinate Hopf algebras of the centers.
+* {forward}`TauCeti.CommHopfAlgCat.centerCoordinateIso`: the resulting coordinate isomorphism.
+* {forward}`TauCeti.CommHopfAlgCat.centerGroupSchemeIso`: the corresponding isomorphism of center
+  group schemes.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §1.k and §2.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapter 2.
+* J. S. Milne, _Algebraic Groups_ (2017), §1.k and §2.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapter 2.
 -/
 
 public section
@@ -51,7 +55,7 @@ section Coordinate
 
 variable {H K : _root_.CommHopfAlgCat.{v} k} [Module.Projective k H] [Module.Projective k K]
 
-/-- **An isomorphism of commutative Hopf algebras preserves the ideal defining the center.** -/
+/-- *An isomorphism of commutative Hopf algebras preserves the ideal defining the center.* -/
 @[simp]
 theorem comapOfSurjective_centerDefiningIdeal (e : H ≅ K) :
     (centerDefiningIdeal K).comapOfSurjective e.hom.hom

@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Borel.Conjugation
 public import TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.Solvability
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Borel conjugacy from a closed projective orbit
@@ -21,8 +24,10 @@ This separates the fixed-point argument from the construction of a closed orbit 
 solvable stabilizer. Closedness of the orbit is an explicit hypothesis; it does not hold
 for the orbit of an arbitrary Chevalley line.
 
-The proof combines `HopfIdeal.exists_conjugate_le_of_isClosed_projectiveOrbit` with
-`HopfIdeal.isBorelOverAlgClosed_iff_exists_eq_conjugate`.
+The proof combines
+{name (full := TauCeti.HopfIdeal.exists_conjugate_le_of_isClosed_projectiveOrbit)}`HopfIdeal.exists_conjugate_le_of_isClosed_projectiveOrbit`
+with
+{name (full := TauCeti.HopfIdeal.isBorelOverAlgClosed_iff_exists_eq_conjugate)}`HopfIdeal.isBorelOverAlgClosed_iff_exists_eq_conjugate`.
 
 Without a closed orbit with solvable stabilizer, a group that is not solvable still has a closed
 orbit with proper stabilizer. Every Borel candidate then lies in a conjugate of that proper
@@ -30,20 +35,20 @@ closed subgroup, which reduces the conjugacy of Borel subgroups to a group of sm
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.IsBorelCandidate.exists_conjugate_le`: a Borel candidate lies in a conjugate
-  of every closed subgroup whose conjugates contain all reduced connected solvable closed
+* {forward}`TauCeti.HopfIdeal.IsBorelCandidate.exists_conjugate_le`: a Borel candidate lies in a
+  conjugate of every closed subgroup whose conjugates contain all reduced connected solvable closed
   subgroups.
-* `TauCeti.HopfIdeal.isBorelOverAlgClosed_iff_exists_eq_conjugate_of_isClosed_projectiveOrbit`:
+* {forward}`TauCeti.HopfIdeal.isBorelOverAlgClosed_iff_exists_eq_conjugate_of_isClosed_projectiveOrbit`:
   the stabilizer of a point of a closed projective orbit, if it is a Borel candidate, is a Borel
   subgroup whose conjugates are all the Borel subgroups.
-* `TauCeti.HopfIdeal.exists_ne_bot_forall_isBorelCandidate_exists_conjugate_le_of_not_isSolvable`:
-  an affine group that is not solvable has a proper closed subgroup containing a conjugate of
-  every Borel candidate.
+* {forward}`TauCeti.HopfIdeal.exists_ne_bot_forall_isBorelCandidate_exists_conjugate_le_of_not_isSolvable`:
+  an affine group that is not solvable has a proper closed subgroup containing a conjugate of every
+  Borel candidate.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), §11.1.
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 17.6.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), §11.1.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 17.6.
 -/
 
 public section
@@ -59,7 +64,7 @@ variable {k H M : Type u} [Field k] [IsAlgClosed k]
   [AddCommGroup M] [Module k M] [Comodule k H M] [Module.Finite k M]
 
 omit [IsAlgClosed k] in
-/-- A Borel candidate lies in a conjugate of `D` as soon as every reduced connected closed
+/-- A Borel candidate lies in a conjugate of {lean}`D` as soon as every reduced connected closed
 subgroup with solvable rational points does. -/
 theorem IsBorelCandidate.exists_conjugate_le {D J : HopfIdeal k H}
     (hJ : IsBorelCandidate k (FiniteTypeCommHopfAlgCat.of k H) J)

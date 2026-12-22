@@ -6,43 +6,48 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.AlgebraicGroup.Borel.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Borel subgroups of affine group schemes over a ring
 
-Let `H` be the coordinate Hopf algebra of a finite-type affine group `G` over a commutative ring
-`R`, and let `I` be a Hopf ideal of `H`, cutting out a closed subgroup `B` of `G`. Then `B` is a
-**Borel subgroup** of `G` when it is smooth over `R` and every geometric fiber of `B` is a Borel
-subgroup of the corresponding geometric fiber of `G`: for every algebraically closed field `k`
-with an `R`-algebra structure, the base-changed ideal `I_k` is minimal among the defining ideals of
-smooth, connected, solvable closed subgroups of `G_k`.
+Let $`H` be the coordinate Hopf algebra of a finite-type affine group $`G` over a commutative ring
+$`R`, and let $`I` be a Hopf ideal of $`H`, cutting out a closed subgroup $`B` of $`G`. Then $`B` is
+a *Borel subgroup* of $`G` when it is smooth over $`R` and every geometric fiber of $`B` is a Borel
+subgroup of the corresponding geometric fiber of $`G`: for every algebraically closed field $`k`
+with an $`R`-algebra structure, the base-changed ideal $`I_k` is minimal among the defining ideals
+of smooth, connected, solvable closed subgroups of $`G_k`.
 
 This is the relative notion of Borel subgroup used for reductive group schemes, where a pinning
 consists of a split maximal torus, a Borel subgroup containing it, and root vectors for the
 simple roots. Smoothness over the base is imposed explicitly, as in the relative definition;
 the fiberwise condition alone only controls the geometric fibers.
 
-Over a field `k`, a Borel subgroup in this sense is in particular a Borel subgroup in the sense
-of `TauCeti.HopfIdeal.IsBorel`, which only tests the base change to `AlgebraicClosure k`.
+Over a field $`k`, a Borel subgroup in this sense is in particular a Borel subgroup in the sense
+of {name}`TauCeti.HopfIdeal.IsBorel`, which only tests the base change to the algebraic
+closure {name}`AlgebraicClosure` of $`k`.
 
-Borel subgroups over a ring are transported along isomorphisms of coordinate Hopf algebras and
-are stable under arbitrary base change `R → S`, so a Borel subgroup chosen over `ℤ` specializes
-to every commutative ring.
+Borel subgroups over a ring are transported along isomorphisms of coordinate Hopf algebras and are
+stable under arbitrary base change $`R \to S`, so a Borel subgroup chosen over $`\mathbb{Z}`
+specializes to every commutative ring.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.IsBorelOver`: the Hopf ideal of a Borel subgroup of an affine group over a
-  commutative ring.
-* `TauCeti.HopfIdeal.IsBorelOver.isBorel`: over a field, a Borel subgroup over the base is a
-  Borel subgroup.
-* `TauCeti.HopfIdeal.IsBorelOver.comapOfIso` and `TauCeti.HopfIdeal.IsBorelOver.comapOfIso_iff`:
-  invariance under isomorphisms of the ambient coordinate Hopf algebra.
-* `TauCeti.HopfIdeal.IsBorelOver.baseChange`: stability under base change along `R → S`.
+* {forward}`TauCeti.HopfIdeal.IsBorelOver`: the Hopf ideal of a Borel subgroup of an affine group
+  over a commutative ring.
+* {forward}`TauCeti.HopfIdeal.IsBorelOver.isBorel`: over a field, a Borel subgroup over the base is
+  a Borel subgroup.
+* {forward}`TauCeti.HopfIdeal.IsBorelOver.comapOfIso` and
+  {forward}`TauCeti.HopfIdeal.IsBorelOver.comapOfIso_iff`: invariance under isomorphisms of the
+  ambient coordinate Hopf algebra.
+* {forward}`TauCeti.HopfIdeal.IsBorelOver.baseChange`: stability under base change along $`R \to S`.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes* (2014), §5.2.
-* J. S. Milne, *Algebraic Groups* (2017), Section 17.a.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.2.
+* J. S. Milne, _Algebraic Groups_ (2017), Section 17.a.
 -/
 
 public section
@@ -53,9 +58,10 @@ namespace TauCeti.HopfIdeal
 
 universe u v
 
-/-- A Hopf ideal `I` of the coordinate Hopf algebra `H` of a finite-type affine group `G` over
-`R` cuts out a **Borel subgroup** of `G` when the closed subgroup it defines is smooth over `R`
-and, on every geometric fiber, is a Borel subgroup of the geometric fiber of `G`. -/
+/-- A Hopf ideal {lean}`I` of the coordinate Hopf algebra {lean}`H` of a finite-type affine group
+$`G` over {lean}`R` cuts out a *Borel subgroup* of $`G` when the closed subgroup it defines is
+smooth over {lean}`R` and, on every geometric fiber, is a Borel subgroup of the geometric fiber of
+$`G`. -/
 def IsBorelOver (R : Type u) [CommRing R] (H : _root_.CommHopfAlgCat.{v} R)
     [Algebra.FiniteType R H] (I : HopfIdeal R H) : Prop :=
   Algebra.Smooth R (CommHopfAlgCat.quotient H I) ∧
@@ -124,7 +130,7 @@ section ComapOfIso
 variable {R : Type u} [CommRing R] {H L : _root_.CommHopfAlgCat.{v} R} [Algebra.FiniteType R H]
     [Algebra.FiniteType R L] {J : HopfIdeal R L}
 
-/-- Pulling a Borel subgroup back across an isomorphism `e : H ≅ L` of coordinate Hopf algebras
+/-- Pulling a Borel subgroup back across an isomorphism $`e : H \cong L` of coordinate Hopf algebras
 gives a Borel subgroup of the source. -/
 theorem comapOfIso (hJ : IsBorelOver R L J) (e : H ≅ L) :
     IsBorelOver R H
@@ -159,7 +165,7 @@ section BaseChange
 variable {R : Type u} [CommRing R] {H : _root_.CommHopfAlgCat.{u} R} [Algebra.FiniteType R H]
     {I : HopfIdeal R H} (S : Type u) [CommRing S] [Algebra R S]
 
-/-- **Base change of a Borel subgroup** along `R → S`: the base-changed ideal cuts out a Borel
+/-- *Base change of a Borel subgroup* along $`R \to S`: the base-changed ideal cuts out a Borel
 subgroup of the base-changed affine group. Its geometric fibers are geometric fibers of the
 original Borel subgroup. -/
 theorem baseChange (hI : IsBorelOver R H I) :

@@ -11,6 +11,8 @@ import Mathlib.RingTheory.FiniteStability
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Central.Vanishing
 import TauCeti.RingTheory.FiniteType.PointSeparation
 
+set_option doc.verso true
+
 /-!
 # Detecting centrality on geometric points
 

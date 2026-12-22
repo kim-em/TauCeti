@@ -10,37 +10,40 @@ public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Nilpotent
 import TauCeti.Algebra.AlgebraicGroup.Hopf.Commutator
 import TauCeti.Algebra.AlgebraicGroup.Connected.Irreducible
 import TauCeti.RingTheory.Spectrum.Prime.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connected nilpotent groups have a positive-dimensional centre
 
-Let `G` be a nontrivial smooth connected affine group over an algebraically closed field whose
+Let $`G` be a nontrivial smooth connected affine group over an algebraically closed field whose
 group of rational points is nilpotent; for instance a nontrivial smooth connected unipotent group.
-Then `G` has a nontrivial central closed subgroup whose ideal is prime, that is, a nontrivial
+Then $`G` has a nontrivial central closed subgroup whose ideal is prime, that is, a nontrivial
 smooth connected central subgroup. This is the subgroup form of the classical statement that the
 centre of a nontrivial connected nilpotent group has positive dimension. It supplies the
 nontrivial connected central subgroups of the unipotent radical used in the structure theory of
 connected solvable groups.
 
-If the rational points form a commutative group, `G` itself is central. Otherwise there is a
-rational point `y` in the second centre but not in the centre. Then `g ↦ ⁅g, y⁆` is a
+If the rational points form a commutative group, $`G` itself is central. Otherwise there is a
+rational point $`y` in the second centre but not in the centre. Then $`g \mapsto [g, y]` is a
 homomorphism from the rational points to the centre, and it is a regular map. The closure of its
 image is central, nontrivial, and irreducible: its ideal is the kernel of the coordinate map of
-`g ↦ ⁅g, y⁆`, which is prime because `G` is irreducible.
+$`g \mapsto [g, y]`, which is prime because $`G` is irreducible.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.exists_isCentral_isPrime_ne_augmentation_of_isNilpotent`: a nontrivial
+* {forward}`TauCeti.HopfIdeal.exists_isCentral_isPrime_ne_augmentation_of_isNilpotent`: a nontrivial
   smooth connected group with nilpotent rational points has a nontrivial irreducible central
   closed subgroup.
-* `TauCeti.HopfIdeal.exists_isCentral_isPrime_ne_augmentation_of_forall_isUnipotentPoint`: the
-  same for a nontrivial smooth connected unipotent group.
+* {forward}`TauCeti.HopfIdeal.exists_isCentral_isPrime_ne_augmentation_of_forall_isUnipotentPoint`:
+  the same for a nontrivial smooth connected unipotent group.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 14.21, for nilpotence of unipotent groups,
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 14.21, for nilpotence of unipotent groups,
   and §16.d, for the structure of connected solvable groups.
-* A. Borel, *Linear Algebraic Groups*, Chapter I, §2, for closures of images of irreducible
+* A. Borel, _Linear Algebraic Groups_, Chapter I, §2, for closures of images of irreducible
   varieties and commutator maps.
 -/
 
@@ -55,9 +58,9 @@ variable {k H : Type*} [Field k] [CommRing H] [_root_.HopfAlgebra k H]
 variable [IsAlgClosed k] [Algebra.FiniteType k H] [IsReduced H]
   [ConnectedSpace (PrimeSpectrum H)]
 
-/-- The closure of the image of a regular endomorphism `ψ` of the rational points with central,
-nontrivial values is a nontrivial irreducible central closed subgroup. Here `φ` is the coordinate
-map realising `ψ` as a regular map. -/
+/-- The closure of the image of a regular endomorphism {lean}`ψ` of the rational points with
+central, nontrivial values is a nontrivial irreducible central closed subgroup. Here {lean}`φ` is
+the coordinate map realising {lean}`ψ` as a regular map. -/
 private theorem exists_isCentral_isPrime_ne_augmentation_of_monoidHom
     (ψ : WithConv (H →ₐ[k] k) →* WithConv (H →ₐ[k] k))
     (hcenter : ψ.range ≤ Subgroup.center _) (hne : ψ.range ≠ ⊥) (φ : H →ₐ[k] H)
@@ -79,8 +82,8 @@ private theorem exists_isCentral_isPrime_ne_augmentation_of_monoidHom
   have : IsDomain H := PrimeSpectrum.isDomain_of_isReduced_of_irreducibleSpace H
   exact RingHom.ker_isPrime (φ : H →+* H)
 
-/-- A rational point `y` in the second centre but not in the centre gives a nontrivial
-irreducible central closed subgroup: the closure of the commutators `⁅g, y⁆`. -/
+/-- A rational point {lean}`y` in the second centre but not in the centre gives a nontrivial
+irreducible central closed subgroup: the closure of the commutators $`[g, y]`. -/
 private theorem exists_isCentral_isPrime_ne_augmentation_of_mem_upperCentralSeries_two
     {y : WithConv (H →ₐ[k] k)} (hy : y ∈ Subgroup.upperCentralSeries _ 2)
     (hyc : y ∉ Subgroup.center _) :
@@ -116,7 +119,7 @@ private theorem exists_isCentral_isPrime_ne_augmentation_of_mem_upperCentralSeri
       toConv_ofConv]
     rfl
 
-/-- **A connected nilpotent group has a positive-dimensional centre.** A nontrivial reduced
+/-- *A connected nilpotent group has a positive-dimensional centre.* A nontrivial reduced
 connected finite-type affine group over an algebraically closed field whose group of rational
 points is nilpotent has a nontrivial central closed subgroup with prime ideal, that is, a
 nontrivial smooth connected central subgroup. -/
@@ -142,7 +145,7 @@ theorem exists_isCentral_isPrime_ne_augmentation_of_isNilpotent
     rw [Subgroup.upperCentralSeries_one] at hyc
     exact exists_isCentral_isPrime_ne_augmentation_of_mem_upperCentralSeries_two hy hyc
 
-/-- **A connected unipotent group has a positive-dimensional centre.** A nontrivial reduced
+/-- *A connected unipotent group has a positive-dimensional centre.* A nontrivial reduced
 connected finite-type affine group over an algebraically closed field whose rational points are
 all unipotent has a nontrivial central closed subgroup with prime ideal, that is, a nontrivial
 smooth connected central subgroup. -/

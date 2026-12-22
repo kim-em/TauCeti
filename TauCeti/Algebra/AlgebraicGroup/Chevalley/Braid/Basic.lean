@@ -9,16 +9,19 @@ public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Root.Subgroup
 public import TauCeti.Algebra.Lie.Presentation.Serre
 import TauCeti.Algebra.Lie.Presentation.Serre.SingleBond
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.SerrePresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting Weyl word relations to Chevalley data, and the single-bond braid relation
 
-A relation between two words in the rational Weyl units of the represented simple root
-generators gives the same relation between the pinned simple Weyl representatives over every
-commutative ring (`TauCeti.DynkinType.ChevalleyDatum.weylElement_prod_eq_of_weylUnit_prod_eq`).
-The rational relation is first restricted to the datum's integral Kostant-stable lattice and
-then extended to the value ring. This avoids imposing any restriction on weight multiplicities
-or choosing a signed permutation weight basis.
+A relation between two words in the rational Weyl units of the represented simple root generators
+gives the same relation between the pinned simple Weyl representatives over every commutative ring
+({forward}`TauCeti.DynkinType.ChevalleyDatum.weylElement_prod_eq_of_weylUnit_prod_eq`). The rational
+relation is first restricted to the datum's integral Kostant-stable lattice and then extended to the
+value ring. This avoids imposing any restriction on weight multiplicities or choosing a signed
+permutation weight basis.
 
 Applied to the rational Serre-operator braid relation, it shows that pinned simple Weyl
 representatives at a single bond satisfy the length-three braid relation over every
@@ -27,8 +30,8 @@ characteristic and over nonreduced rings, not just in a Weyl quotient.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 19 and Chapter 6.
-* R. W. Carter, *Simple Groups of Lie Type*, §6.4.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 19 and Chapter 6.
+* R. W. Carter, _Simple Groups of Lie Type_, §6.4.
 -/
 
 public section
@@ -45,7 +48,7 @@ variable {t : DynkinType} {ht : t.Valid} (D : ChevalleyDatum t ht)
 open scoped _root_.Matrix in
 /-- The represented pinned Chevalley generators form a Serre system for the transposed pinned
 Cartan matrix, as the pinned generators themselves do
-(`TauCeti.DynkinType.isSerreSystem_lieBasis`). The bond corollaries apply the rational
+({name}`TauCeti.DynkinType.isSerreSystem_lieBasis`). The bond corollaries apply the rational
 Serre-operator braid relations to this system. -/
 theorem isSerreSystem_representation :
     IsSerreSystem ℚ t.cartanMatrixᵀ
@@ -59,11 +62,11 @@ theorem isSerreSystem_representation :
     (t.isSerreSystem_lieBasis ht).map
       (D.representation.toLieHom.comp (_root_.UniversalEnvelopingAlgebra.ι ℚ))
 
-/-- **Transport of word relations to the points.** If two words in the rational Weyl units of
+/-- *Transport of word relations to the points.* If two words in the rational Weyl units of
 the represented simple root generators have equal products, then the same two words in the pinned
-simple Weyl representatives `nₖ(1)` have equal products over every commutative value ring. The
-rational relation is restricted to the Kostant-stable lattice and then extended to `A`, so no
-division takes place in `A`. -/
+simple Weyl representatives $`n_k(1)` have equal products over every commutative value ring. The
+rational relation is restricted to the Kostant-stable lattice and then extended to {name}`A`, so no
+division takes place in {name}`A`. -/
 theorem weylElement_prod_eq_of_weylUnit_prod_eq (w₁ w₂ : List (Fin t.rank))
     (h : ∀ (hE : ∀ k, IsNilpotent
         (D.representation (_root_.UniversalEnvelopingAlgebra.ι ℚ ((t.lieBasis ht).e k))))

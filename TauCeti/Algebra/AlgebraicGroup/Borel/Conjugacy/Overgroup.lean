@@ -9,6 +9,9 @@ public import TauCeti.Algebra.AlgebraicGroup.Borel.Conjugation
 import TauCeti.Algebra.AlgebraicGroup.Borel.Conjugacy.Existence
 import TauCeti.Algebra.AlgebraicGroup.Borel.Subgroup
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Borel conjugacy inside a closed overgroup
@@ -24,36 +27,45 @@ conjugation equalities are equalities of Hopf ideals, hence of subgroup schemes,
 rational-point subgroups. Neither the ambient group nor the overgroup needs to be connected,
 smooth, or reduced.
 
-The Borel-conjugacy result `exists_mem_quotientPointsSubgroup_conjugate_eq` uses
-`IsBorelOverAlgClosed.map_of_le` to restrict the ambient group,
-`IsBorelOverAlgClosed.exists_conjugate_eq` for conjugacy there, and
-`HopfIdeal.conjugate_comapOfSurjective` to transport the equality back to the ambient group.
+The Borel-conjugacy result
+{forward (full := TauCeti.HopfIdeal.IsBorelOverAlgClosed.exists_mem_quotientPointsSubgroup_conjugate_eq)}`exists_mem_quotientPointsSubgroup_conjugate_eq`
+uses
+{name (full := TauCeti.HopfIdeal.IsBorelOverAlgClosed.map_of_le)}`IsBorelOverAlgClosed.map_of_le` to
+restrict the ambient group,
+{name (full := TauCeti.HopfIdeal.IsBorelOverAlgClosed.exists_conjugate_eq)}`IsBorelOverAlgClosed.exists_conjugate_eq`
+for conjugacy there, and
+{name (full := TauCeti.HopfIdeal.conjugate_comapOfSurjective)}`HopfIdeal.conjugate_comapOfSurjective`
+to transport the equality back to the ambient group.
 
-When the Borel subgroup `B` is its own normalizer on rational points, the reduction completes:
-for closed subgroups `P` and `Q` containing `B`, a rational point `g` satisfies `g⁻¹ P g ⊆ Q`
-exactly when `P ⊆ Q` and `g ∈ Q(k)`, and `g P g⁻¹ = Q` exactly when `P = Q` and `g ∈ P(k)`.
-These are the scheme-theoretic forms of the corresponding facts about parabolic subgroups of a
-Tits system, `TauCeti.TitsSystem.conj_smul_le_iff_of_subgroupB_le` and
-`TauCeti.TitsSystem.conj_smul_eq_iff_of_subgroupB_le`, whose statements and proof plan these
-follow. The self-normalizing hypothesis holds for connected groups (Chevalley's normalizer
-theorem); for the upper-triangular subgroup of `GLₙ₊₁` it is
-`GeneralLinear.UpperTriangular.conjugate_eq_self_iff`.
+When the Borel subgroup $`B` is its own normalizer on rational points, the reduction completes: for
+closed subgroups $`P` and $`Q` containing $`B`, a rational point $`g` satisfies
+$`g^{-1} P g \subseteq Q` exactly when $`P \subseteq Q` and $`g \in Q(k)`, and $`g P g^{-1} = Q`
+exactly when $`P = Q` and $`g \in P(k)`. These are the scheme-theoretic forms of the corresponding
+facts about parabolic subgroups of a Tits system,
+{name (scope := "TauCeti.GroupTheory.TitsSystem.Parabolic.Conjugate")}`TauCeti.TitsSystem.conj_smul_le_iff_of_subgroupB_le`
+and
+{name (scope := "TauCeti.GroupTheory.TitsSystem.Parabolic.Conjugate")}`TauCeti.TitsSystem.conj_smul_eq_iff_of_subgroupB_le`,
+whose statements and proof plan these follow. The self-normalizing hypothesis holds for connected
+groups (Chevalley's normalizer theorem); for the upper-triangular subgroup of
+$`\operatorname{GL}_{n+1}` it is
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.GeneralLinear.UpperTriangular.Normalizer")}`TauCeti.GeneralLinear.UpperTriangular.conjugate_eq_self_iff`.
 
 ## Main declarations
 
-* `HopfIdeal.IsBorelOverAlgClosed.exists_mem_quotientPointsSubgroup_conjugate_eq`: two Borel
-  subgroups in a closed subgroup are conjugate by one of its rational points.
-* `HopfIdeal.IsBorelOverAlgClosed.mem_quotientPointsSubgroup_of_conjugate_le`: for a
-  self-normalizing Borel `B ⊆ Q`, `g⁻¹ B g ⊆ Q` forces `g ∈ Q(k)`.
-* `HopfIdeal.IsBorelOverAlgClosed.conjugate_le_iff` and
-  `HopfIdeal.IsBorelOverAlgClosed.conjugate_eq_iff`: conjugation between overgroups of a
-  self-normalizing Borel.
+* {forward (full := TauCeti.HopfIdeal.IsBorelOverAlgClosed.exists_mem_quotientPointsSubgroup_conjugate_eq)}`HopfIdeal.IsBorelOverAlgClosed.exists_mem_quotientPointsSubgroup_conjugate_eq`:
+  two Borel subgroups in a closed subgroup are conjugate by one of its rational points.
+* {forward (full := TauCeti.HopfIdeal.IsBorelOverAlgClosed.mem_quotientPointsSubgroup_of_conjugate_le)}`HopfIdeal.IsBorelOverAlgClosed.mem_quotientPointsSubgroup_of_conjugate_le`:
+  for a self-normalizing Borel $`B \subseteq Q`, $`g^{-1} B g \subseteq Q` forces $`g \in Q(k)`.
+* {forward (full := TauCeti.HopfIdeal.IsBorelOverAlgClosed.conjugate_le_iff)}`HopfIdeal.IsBorelOverAlgClosed.conjugate_le_iff`
+  and
+  {forward (full := TauCeti.HopfIdeal.IsBorelOverAlgClosed.conjugate_eq_iff)}`HopfIdeal.IsBorelOverAlgClosed.conjugate_eq_iff`:
+  conjugation between overgroups of a self-normalizing Borel.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 17.9(b), and the Borel-conjugacy argument
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 17.9(b), and the Borel-conjugacy argument
   in the proof of Theorem 21.91.
-* J. E. Humphreys, *Linear Algebraic Groups*, GTM 21, §23.1 (the normalizer theorem).
+* J. E. Humphreys, _Linear Algebraic Groups_, GTM 21, §23.1 (the normalizer theorem).
 -/
 
 public section
@@ -66,8 +78,8 @@ variable {k : Type u} [Field k]
 variable {H : FiniteTypeCommHopfAlgCat.{u, u} k} {B C P Q : HopfIdeal k H}
 
 /-- Two ambient Borel subgroups contained in a closed subgroup are conjugate by a rational
-point of that closed subgroup. In Hopf ideal order, `Q ≤ B` means that the subgroup defined
-by `Q` contains the subgroup defined by `B`. No reducedness of `Q` is required. -/
+point of that closed subgroup. In Hopf ideal order, $`Q \le B` means that the subgroup defined
+by {lean}`Q` contains the subgroup defined by {lean}`B`. No reducedness of {lean}`Q` is required. -/
 theorem IsBorelOverAlgClosed.exists_mem_quotientPointsSubgroup_conjugate_eq
     (hB : IsBorelOverAlgClosed k H B) (hC : IsBorelOverAlgClosed k H C)
     (hQB : Q ≤ B) (hQC : Q ≤ C) :
@@ -87,10 +99,10 @@ theorem IsBorelOverAlgClosed.exists_mem_quotientPointsSubgroup_conjugate_eq
   rw [CommHopfAlgCat.quotientPointsHom_apply H.obj Q (CommAlgCat.of k k) q]
   exact h
 
-/-- A conjugator between closed subgroups containing the same Borel can be adjusted by a
-point of the target subgroup to normalize that Borel. The adjusted point is `q * g`, not
-`g * q`: the convention is that `I.conjugate g` cuts out `g I g⁻¹`. The target subgroup is
-unchanged by this adjustment, including when it is nonreduced. -/
+/-- A conjugator between closed subgroups containing the same Borel can be adjusted by a point of
+the target subgroup to normalize that Borel. The adjusted point is $`q \cdot g`, not $`g \cdot q`:
+the convention is that {name}`TauCeti.HopfIdeal.conjugate` of $`I` by $`g` cuts out $`g I g^{-1}`.
+The target subgroup is unchanged by this adjustment, including when it is nonreduced. -/
 theorem IsBorelOverAlgClosed.exists_mem_quotientPointsSubgroup_conjugate_mul_eq
     (hB : IsBorelOverAlgClosed k H B) (hPB : P ≤ B) (hQB : Q ≤ B)
     (g : WithConv (H →ₐ[k] k)) (hg : P.conjugate g = Q) :
@@ -111,9 +123,10 @@ variable (hB : IsBorelOverAlgClosed k H B)
     g ∈ CommHopfAlgCat.quotientPointsSubgroup H.obj B (CommAlgCat.of k k))
 include hB hN
 
-/-- **Conjugating a self-normalizing Borel into an overgroup.** Let the Borel subgroup `B` be
-its own normalizer on rational points, and let the closed subgroup `Q` contain `B`. If a rational
-point `g` satisfies `g⁻¹ B g ⊆ Q`, that is `B ⊆ g Q g⁻¹`, then `g` is a rational point of `Q`. -/
+/-- *Conjugating a self-normalizing Borel into an overgroup.* Let the Borel subgroup {lean}`B` be
+its own normalizer on rational points, and let the closed subgroup {lean}`Q` contain {lean}`B`. If a
+rational point {lean}`g` satisfies $`g^{-1} B g \subseteq Q`, that is $`B \subseteq g Q g^{-1}`,
+then {lean}`g` is a rational point of {lean}`Q`. -/
 theorem IsBorelOverAlgClosed.mem_quotientPointsSubgroup_of_conjugate_le (hQB : Q ≤ B)
     {g : WithConv (H →ₐ[k] k)} (hg : Q.conjugate g ≤ B) :
     g ∈ CommHopfAlgCat.quotientPointsSubgroup H.obj Q (CommAlgCat.of k k) := by
@@ -128,11 +141,13 @@ theorem IsBorelOverAlgClosed.mem_quotientPointsSubgroup_of_conjugate_le (hQB : Q
       (hN _ (by rw [conjugate_mul, hBq, conjugate_conjugate_inv]))
   simpa only [mul_inv_cancel_right] using mul_mem hgq (inv_mem hq)
 
-/-- **Conjugation into an overgroup of a self-normalizing Borel.** Let the Borel subgroup `B` be
-its own normalizer on rational points, and let the closed subgroups `P` and `Q` contain `B`. Then
-`g⁻¹ P g ⊆ Q` exactly when `P ⊆ Q` and `g ∈ Q(k)`. In Hopf ideal order the inclusion
-`g⁻¹ P g ⊆ Q` is `Q.conjugate g ≤ P`. This is the scheme-theoretic form of
-`TauCeti.TitsSystem.conj_smul_le_iff_of_subgroupB_le`. -/
+/-- *Conjugation into an overgroup of a self-normalizing Borel.* Let the Borel subgroup {lean}`B` be
+its own normalizer on rational points, and let the closed subgroups {lean}`P` and {lean}`Q` contain
+{lean}`B`. Then $`g^{-1} P g \subseteq Q` exactly when $`P \subseteq Q` and $`g \in Q(k)`. In Hopf
+ideal order the inclusion $`g^{-1} P g \subseteq Q` is {lean}`Q.conjugate g ≤ P`. This is the
+scheme-theoretic form of
+{name (scope := "TauCeti.GroupTheory.TitsSystem.Parabolic.Conjugate")}`TauCeti.TitsSystem.conj_smul_le_iff_of_subgroupB_le`.
+-/
 theorem IsBorelOverAlgClosed.conjugate_le_iff (hPB : P ≤ B) (hQB : Q ≤ B)
     {g : WithConv (H →ₐ[k] k)} :
     Q.conjugate g ≤ P ↔
@@ -142,11 +157,12 @@ theorem IsBorelOverAlgClosed.conjugate_le_iff (hPB : P ≤ B) (hQB : Q ≤ B)
   rw [conjugate_eq_self_of_mem_quotientPointsSubgroup Q hg] at h
   exact ⟨h, hg⟩
 
-/-- **Conjugate overgroups of a self-normalizing Borel are equal.** Let the Borel subgroup `B` be
-its own normalizer on rational points, and let the closed subgroups `P` and `Q` contain `B`. Then
-`g P g⁻¹ = Q` exactly when `P = Q` and `g ∈ P(k)`. In particular `P` is its own normalizer on
-rational points. This is the scheme-theoretic form of
-`TauCeti.TitsSystem.conj_smul_eq_iff_of_subgroupB_le`. -/
+/-- *Conjugate overgroups of a self-normalizing Borel are equal.* Let the Borel subgroup {lean}`B`
+be its own normalizer on rational points, and let the closed subgroups {lean}`P` and {lean}`Q`
+contain {lean}`B`. Then $`g P g^{-1} = Q` exactly when $`P = Q` and $`g \in P(k)`. In particular
+{lean}`P` is its own normalizer on rational points. This is the scheme-theoretic form of
+{name (scope := "TauCeti.GroupTheory.TitsSystem.Parabolic.Conjugate")}`TauCeti.TitsSystem.conj_smul_eq_iff_of_subgroupB_le`.
+-/
 theorem IsBorelOverAlgClosed.conjugate_eq_iff (hPB : P ≤ B) (hQB : Q ≤ B)
     {g : WithConv (H →ₐ[k] k)} :
     P.conjugate g = Q ↔

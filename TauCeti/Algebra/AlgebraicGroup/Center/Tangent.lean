@@ -9,6 +9,9 @@ public import TauCeti.Algebra.AlgebraicGroup.Center.Basic
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Tangent
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Central
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Representation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tangent space of the scheme-theoretic center
@@ -21,16 +24,18 @@ cotangent space is finite-dimensional, the same subspace is the fixed subspace o
 adjoint comodule. In positive characteristic, the center of the tangent Lie algebra can
 be larger; universal adjoint invariance is the condition relevant to the group center. In
 particular a commutative group acts trivially on its Lie algebra
-(`CommHopfAlgCat.coact_adjointComodule_eq_tmul_one_of_isCocomm`).
+({forward}`CommHopfAlgCat.coact_adjointComodule_eq_tmul_one_of_isCocomm`).
 
-The comparison uses `HopfIdeal.mem_quotientPointsSubgroup_derivationMulEquivTangentKer_iff`
+The comparison uses
+{name (full := TauCeti.HopfIdeal.mem_quotientPointsSubgroup_derivationMulEquivTangentKer_iff)}`HopfIdeal.mem_quotientPointsSubgroup_derivationMulEquivTangentKer_iff`
 to pass between the tangent space of a closed subgroup and its dual-number points, and
-`CommHopfAlgCat.mem_centerPointsSubgroup_iff` to recognize universal centrality.
+{name (full := TauCeti.CommHopfAlgCat.mem_centerPointsSubgroup_iff)}`CommHopfAlgCat.mem_centerPointsSubgroup_iff`
+to recognize universal centrality.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §10, tangent spaces and the adjoint action.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.7.
+* J. S. Milne, _Algebraic Groups_ (2017), §10, tangent spaces and the adjoint action.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.7.
 -/
 
 public section
@@ -125,7 +130,7 @@ theorem coact_adjointComodule_eq_tmul_one_iff_mem_lieSubalgebra_centerDefiningId
       Derivation.adjointPointRepresentation_action, hact]
     simp
 
-/-- **A commutative group acts trivially on its Lie algebra.** If the coordinate Hopf algebra is
+/-- *A commutative group acts trivially on its Lie algebra.* If the coordinate Hopf algebra is
 cocommutative, every vector of the Lie algebra is fixed by the adjoint comodule: the center is the
 whole group, so its Lie algebra is everything. -/
 theorem coact_adjointComodule_eq_tmul_one_of_isCocomm [_root_.Coalgebra.IsCocomm k H]

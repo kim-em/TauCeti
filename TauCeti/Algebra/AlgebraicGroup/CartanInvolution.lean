@@ -8,64 +8,75 @@ module
 public import Mathlib.Analysis.Complex.Basic
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Product
 public import TauCeti.Topology.Algebra.PointTopology.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cartan involutions of real affine algebraic groups
 
-Let `H` be an affine group scheme over `ℝ`, given by its commutative coordinate Hopf algebra, so
-that its complex points are the `ℝ`-algebra homomorphisms `H →ₐ[ℝ] ℂ`. Complex conjugation acts on
-them by `g ↦ conj g`, postcomposition with `star`. An involution `θ` of `H`, that is a
-coordinate Hopf-algebra automorphism with `θ ∘ θ = 1`, twists this action to `g ↦ θ(conj g)`.
-Its fixed points
+Let $`H` be an affine group scheme over $`\mathbb{R}`, given by its commutative coordinate Hopf
+algebra, so that its complex points are the $`\mathbb{R}`-algebra homomorphisms from $`H` to
+$`\mathbb{C}`. Complex conjugation acts on them by $`g \mapsto \operatorname{conj}(g)`,
+postcomposition with {name}`star`. An involution $`\theta` of $`H`, that is a coordinate
+Hopf-algebra automorphism with $`\theta \circ \theta = 1`, twists this action to
+$`g \mapsto \theta(\operatorname{conj}(g))`. Its fixed points
 
-```text
+```
 H^(θ)(ℝ) = {g ∈ H(ℂ) : g = θ(conj g)}
 ```
 
-are the real points of the real form `H^(θ)` of `H` defined by `θ`. The involution `θ` is a
-**Cartan involution** when `H^(θ)(ℝ)` is compact, in the topology of the complex points. That
-topology is the point topology, induced from the product topology on `H → ℂ`; when `H` is of finite
-type it is the usual topology on the complex points of an affine variety.
+are the real points of the real form $`H^{\theta}` of $`H` defined by $`\theta`. The involution
+$`\theta` is a *Cartan involution* when $`H^{\theta}(\mathbb{R})` is compact, in the topology of the
+complex points. That topology is the point topology, induced from the product topology on
+$`H \to \mathbb{C}`; when $`H` is of finite type it is the usual topology on the complex points of
+an affine variety.
 
-For the identity involution the twisted real form is `H` itself, so the identity is a Cartan
-involution exactly when the real points of `H` are compact (`TauCeti.isCartanInvolution_refl_iff`).
-For `GLₙ` the standard example is inverse transpose, whose twisted real form is the unitary group
-(`TauCeti.GeneralLinear.isCartanInvolution_inverseTransposeCoordinateIso`).
+For the identity involution the twisted real form is $`H` itself, so the identity is a Cartan
+involution exactly when the real points of $`H` are compact
+({forward}`TauCeti.isCartanInvolution_refl_iff`). For $`\operatorname{GL}_n` the standard example is
+inverse transpose, whose twisted real form is the unitary group
+({name (scope := "TauCeti.Algebra.AlgebraicGroup.GeneralLinear.CartanInvolution")}`TauCeti.GeneralLinear.isCartanInvolution_inverseTransposeCoordinateIso`).
 
-For real affine group schemes `G₁ = Spec H₁` and `G₂ = Spec H₂`, the coordinate Hopf algebra of
-`G₁ × G₂` is `H₁ ⊗[ℝ] H₂`, and automorphisms `θ₁`, `θ₂` of the factors give the product
-automorphism `θ₁ × θ₂`, represented by `CommHopfAlgCat.tensorProductCongr θ₁ θ₂`. Its twisted
-real points are the products of the twisted real points of `θ₁` and `θ₂`
-(`TauCeti.twistedRealPoints_tensorProductCongr`), and these always contain the identity point.
-Hence `θ₁ × θ₂` is a Cartan involution exactly when `θ₁` and `θ₂` are
-(`TauCeti.isCartanInvolution_tensorProductCongr_iff`).
+For real affine group schemes $`G_1 = \operatorname{Spec} H_1` and $`G_2 = \operatorname{Spec} H_2`,
+the coordinate Hopf algebra of $`G_1 \times G_2` is $`H_1 \otimes_{\mathbb{R}} H_2`, and
+automorphisms $`\theta_1`, $`\theta_2` of the factors give the product automorphism
+$`\theta_1 \times \theta_2`, represented by {name}`CommHopfAlgCat.tensorProductCongr` applied to
+$`\theta_1` and $`\theta_2`. Its twisted real points are the products of the twisted real
+points of $`\theta_1` and $`\theta_2`
+({forward}`TauCeti.twistedRealPoints_tensorProductCongr`), and these always contain the identity
+point. Hence $`\theta_1 \times \theta_2` is a Cartan involution exactly when $`\theta_1` and
+$`\theta_2` are ({forward}`TauCeti.isCartanInvolution_tensorProductCongr_iff`).
 
 ## Main definitions
 
-* `TauCeti.twistedRealPoints`: the complex points `g` of `H` with `g = θ(conj g)`.
-* `TauCeti.IsCartanInvolution`: `θ` is an involution whose twisted real points are compact.
+* {forward}`TauCeti.twistedRealPoints`: the complex points $`g` of $`H` with
+  $`g = \theta(\operatorname{conj}(g))`.
+* {forward}`TauCeti.IsCartanInvolution`: $`\theta` is an involution whose twisted real points are
+  compact.
 
 ## Main results
 
-* `TauCeti.mem_twistedRealPoints_iff_comp_eq`: a complex point is twisted-real exactly when
-  precomposing it with `θ` is the same as postcomposing it with complex conjugation.
-* `TauCeti.isCartanInvolution_iff_isCompact`: the compactness condition, read in the point
+* {forward}`TauCeti.mem_twistedRealPoints_iff_comp_eq`: a complex point is twisted-real exactly when
+  precomposing it with $`\theta` is the same as postcomposing it with complex conjugation.
+* {forward}`TauCeti.isCartanInvolution_iff_isCompact`: the compactness condition, read in the point
   topology on the complex points.
-* `TauCeti.twistedRealPoints_conj`: precomposition identifies the twisted real points of
+* {forward}`TauCeti.twistedRealPoints_conj`: precomposition identifies the twisted real points of
   conjugate automorphisms.
-* `TauCeti.isCartanInvolution_conj_iff`: Cartan involutions transport across coordinate
-  isomorphisms using `AlgEquiv.pointComapHomeomorph`.
-* `TauCeti.isCartanInvolution_refl_iff`: the identity is a Cartan involution exactly when the real
-  points are compact.
-* `TauCeti.one_mem_twistedRealPoints`: the identity point is twisted-real for every automorphism.
-* `TauCeti.twistedRealPoints_tensorProductCongr`: the twisted real points of a product automorphism
-  are the pairs of twisted real points of the factors.
-* `TauCeti.isCartanInvolution_tensorProductCongr_iff`: a product automorphism `θ₁ × θ₂` is a
-  Cartan involution exactly when `θ₁` and `θ₂` are.
+* {forward}`TauCeti.isCartanInvolution_conj_iff`: Cartan involutions transport across coordinate
+  isomorphisms using {name}`AlgEquiv.pointComapHomeomorph`.
+* {forward}`TauCeti.isCartanInvolution_refl_iff`: the identity is a Cartan involution exactly when
+  the real points are compact.
+* {forward}`TauCeti.one_mem_twistedRealPoints`: the identity point is twisted-real for every
+  automorphism.
+* {forward}`TauCeti.twistedRealPoints_tensorProductCongr`: the twisted real points of a product
+  automorphism are the pairs of twisted real points of the factors.
+* {forward}`TauCeti.isCartanInvolution_tensorProductCongr_iff`: a product automorphism
+  $`\theta_1 \times \theta_2` is a Cartan involution exactly when $`\theta_1` and $`\theta_2` are.
 
 ## References
 
-* J. S. Milne, *Introduction to Shimura varieties*, notes, version of 16 September 2017, §1,
+* J. S. Milne, _Introduction to Shimura varieties_, notes, version of 16 September 2017, §1,
   definition (9) and Example 1.17(a), p. 15.
 -/
 
@@ -79,23 +90,25 @@ universe v
 
 variable {H K : CommHopfAlgCat.{v} ℝ}
 
-/-- **The twisted real points of an automorphism `θ` of a real affine group scheme**: the complex
-points `p` with `p = θ(conj p)`, where `conj p` is the complex conjugate of `p`. The point
-`θ(conj p)` is `h ↦ star (p (θ h))`, so `p = θ(conj p)` is the condition
-`p h = star (p (θ h))` for all `h`. When `θ` is an involution these are the real points of the
-real form of `H` twisted by `θ`. -/
+/-- *The twisted real points of an automorphism {lean}`θ` of a real affine group scheme*: the
+complex points $`p` with $`p = \theta(\operatorname{conj}(p))`, where $`\operatorname{conj}(p)` is
+the complex conjugate of $`p`. The point $`\theta(\operatorname{conj}(p))` is
+$`h \mapsto \operatorname{star}(p(\theta(h)))`, so $`p = \theta(\operatorname{conj}(p))` is the
+condition $`p(h) = \operatorname{star}(p(\theta(h)))` for all $`h`. When {lean}`θ` is an involution
+these are the real points of the real form of {lean}`H` twisted by {lean}`θ`. -/
 def twistedRealPoints (θ : H ≅ H) : Set (H →ₐ[ℝ] ℂ) :=
   {p | ∀ h : H, p h = star (p (θ.hom.hom h))}
 
-/-- A complex point `p` is twisted-real exactly when `p h = star (p (θ h))` for every `h`. -/
+/-- A complex point {lean}`p` is twisted-real exactly when
+$`p(h) = \operatorname{star}(p(\theta(h)))` for every $`h`. -/
 @[simp]
 theorem mem_twistedRealPoints_iff {θ : H ≅ H} {p : H →ₐ[ℝ] ℂ} :
     p ∈ twistedRealPoints θ ↔ ∀ h : H, p h = star (p (θ.hom.hom h)) :=
   Iff.rfl
 
-/-- A complex point is twisted-real exactly when precomposing it with `θ` is the same as
-postcomposing it with complex conjugation: this is `p = θ(conj p)` with complex conjugation applied
-to both sides. -/
+/-- A complex point is twisted-real exactly when precomposing it with {lean}`θ` is the same as
+postcomposing it with complex conjugation: this is $`p = \theta(\operatorname{conj}(p))` with
+complex conjugation applied to both sides. -/
 theorem mem_twistedRealPoints_iff_comp_eq {θ : H ≅ H} {p : H →ₐ[ℝ] ℂ} :
     p ∈ twistedRealPoints θ ↔
       p.comp (θ.hom.hom : H →ₐ[ℝ] H) = (Complex.conjAe : ℂ →ₐ[ℝ] ℂ).comp p := by
@@ -132,11 +145,11 @@ theorem twistedRealPoints_conj (e : H ≅ K) (θ : H ≅ H) :
       (fun p : K →ₐ[ℝ] ℂ ↦ p.comp e.hom.hom.toAlgHom) ⁻¹' twistedRealPoints θ :=
   Set.ext fun _ ↦ mem_twistedRealPoints_conj_iff
 
-/-- **Cartan involutions of a real affine algebraic group** (Milne, *Introduction to Shimura
-varieties*, §1, definition (9)). An automorphism `θ` of the coordinate Hopf algebra is a Cartan
-involution when it is an involution and its twisted real points `{g : g = θ(conj g)}` form a
-compact subset of the complex points, with the topology induced from the product topology on
-`H → ℂ`. -/
+/-- *Cartan involutions of a real affine algebraic group* (Milne, *Introduction to Shimura
+varieties*, §1, definition (9)). An automorphism {lean}`θ` of the coordinate Hopf algebra is a
+Cartan involution when it is an involution and its twisted real points
+$`\{g : g = \theta(\operatorname{conj}(g))\}` form a compact subset of the complex points, with the
+topology induced from the product topology on $`H \to \mathbb{C}`. -/
 structure IsCartanInvolution (θ : H ≅ H) : Prop where
   /-- A Cartan involution is an involution. -/
   hom_comp_self : θ.hom ≫ θ.hom = 𝟙 H
@@ -169,7 +182,7 @@ theorem isCartanInvolution_conj_iff (e : H ≅ K) {θ : H ≅ H} :
     ((CommHopfAlgCat.ofIso e).toAlgEquiv.pointComapHomeomorph (R := ℂ)).isCompact_preimage
       (s := twistedRealPoints θ)
 
-/-- **The twisted real points of the identity are the real points**, embedded in the complex
+/-- *The twisted real points of the identity are the real points*, embedded in the complex
 points. -/
 theorem twistedRealPoints_refl :
     twistedRealPoints (Iso.refl H) = Set.range fun q : H →ₐ[ℝ] ℝ ↦ (Algebra.ofId ℝ ℂ).comp q := by
@@ -191,8 +204,8 @@ theorem twistedRealPoints_refl :
   · rintro ⟨q, rfl⟩ h
     simp
 
-/-- **The identity is a Cartan involution exactly when the real points are compact**, in the
-topology induced from the product topology on `H → ℝ`. -/
+/-- *The identity is a Cartan involution exactly when the real points are compact*, in the
+topology induced from the product topology on $`H \to \mathbb{R}`. -/
 theorem isCartanInvolution_refl_iff :
     IsCartanInvolution (Iso.refl H) ↔
       IsCompact (Set.range fun q : H →ₐ[ℝ] ℝ ↦ (q : H → ℝ)) := by
@@ -209,9 +222,9 @@ section Product
 
 open TensorProduct
 
-/-- **The identity point is twisted-real for every automorphism**: an automorphism `θ` of the
-coordinate Hopf algebra preserves the counit, and the identity point `h ↦ ε(h)` takes real values,
-so it satisfies `1 = θ(conj 1)`. -/
+/-- *The identity point is twisted-real for every automorphism*: an automorphism {lean}`θ` of the
+coordinate Hopf algebra preserves the counit, and the identity point $`h \mapsto \varepsilon(h)`
+takes real values, so it satisfies $`1 = \theta(\operatorname{conj}(1))`. -/
 @[simp high]
 theorem one_mem_twistedRealPoints (θ : H ≅ H) :
     (1 : WithConv (H →ₐ[ℝ] ℂ)).ofConv ∈ twistedRealPoints θ := by
@@ -224,9 +237,10 @@ theorem twistedRealPoints_nonempty (θ : H ≅ H) : (twistedRealPoints θ).Nonem
 
 variable {H₁ H₂ : CommHopfAlgCat.{v} ℝ}
 
-/-- **Twisted real points of a product.** A complex point of `H₁ ⊗[ℝ] H₂`, that is a complex
-point of the product group, is twisted-real for the product automorphism `θ₁ ⊗ θ₂` exactly when
-its restrictions to the two factors are twisted-real for `θ₁` and for `θ₂`. -/
+/-- *Twisted real points of a product.* A complex point of $`H_1 \otimes_{\mathbb{R}} H_2`, that is
+a complex point of the product group, is twisted-real for the product automorphism
+$`\theta_1 \otimes \theta_2` exactly when its restrictions to the two factors are twisted-real for
+{lean}`θ₁` and for {lean}`θ₂`. -/
 @[simp high]
 theorem mem_twistedRealPoints_tensorProductCongr_iff {θ₁ : H₁ ≅ H₁} {θ₂ : H₂ ≅ H₂}
     {p : H₁ ⊗[ℝ] H₂ →ₐ[ℝ] ℂ} :
@@ -243,9 +257,9 @@ theorem mem_twistedRealPoints_tensorProductCongr_iff {θ₁ : H₁ ≅ H₁} {θ
     Algebra.TensorProduct.map_tmul, map_one]
 
 open scoped PointTopology in
-/-- Under the identification of the complex points of `H₁ ⊗[ℝ] H₂` with pairs of complex points
-(`TauCeti.PointTopology.tensorProductHomeomorph`), the twisted real points of `θ₁ ⊗ θ₂` are the
-pairs of twisted real points of `θ₁` and `θ₂`. -/
+/-- Under the identification of the complex points of $`H_1 \otimes_{\mathbb{R}} H_2` with pairs of
+complex points ({name}`TauCeti.PointTopology.tensorProductHomeomorph`), the twisted real points of
+$`\theta_1 \otimes \theta_2` are the pairs of twisted real points of {lean}`θ₁` and {lean}`θ₂`. -/
 theorem twistedRealPoints_tensorProductCongr (θ₁ : H₁ ≅ H₁) (θ₂ : H₂ ≅ H₂) :
     twistedRealPoints (CommHopfAlgCat.tensorProductCongr θ₁ θ₂) =
       PointTopology.tensorProductHomeomorph ℝ H₁ H₂ ℂ ⁻¹'
@@ -255,11 +269,12 @@ theorem twistedRealPoints_tensorProductCongr (θ₁ : H₁ ≅ H₁) (θ₂ : H�
     PointTopology.tensorProductHomeomorph_apply_snd, mem_twistedRealPoints_tensorProductCongr_iff]
 
 open scoped PointTopology in
-/-- **Cartan involutions of a product**: for real affine group schemes `G₁ = Spec H₁` and
-`G₂ = Spec H₂`, the product automorphism `θ₁ × θ₂` of `G₁ × G₂` is a Cartan involution exactly
-when `θ₁` and `θ₂` are. The twisted real points of `θ₁ × θ₂` are the product of the twisted real
-points of the factors, which is compact exactly when both factors are, since neither factor is
-empty. -/
+/-- *Cartan involutions of a product*: for real affine group schemes
+$`G_1 = \operatorname{Spec} H_1` and $`G_2 = \operatorname{Spec} H_2`, the product automorphism
+$`\theta_1 \times \theta_2` of $`G_1 \times G_2` is a Cartan involution exactly when {lean}`θ₁` and
+{lean}`θ₂` are. The twisted real points of $`\theta_1 \times \theta_2` are the product of the
+twisted real points of the factors, which is compact exactly when both factors are, since neither
+factor is empty. -/
 @[simp]
 theorem isCartanInvolution_tensorProductCongr_iff {θ₁ : H₁ ≅ H₁} {θ₂ : H₂ ≅ H₂} :
     IsCartanInvolution (CommHopfAlgCat.tensorProductCongr θ₁ θ₂) ↔

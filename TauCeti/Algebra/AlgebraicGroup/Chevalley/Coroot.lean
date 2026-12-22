@@ -8,23 +8,26 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Torus.Basic
 import TauCeti.LinearAlgebra.RootSystem.Weyl.Group
 
+set_option doc.verso true
+
 /-!
 # Coroots of a Chevalley datum
 
 The coroot of a numbered root restricts to a functional on the actual character lattice
-`D.weightLattice`. We use that functional in the chosen basis to parametrize the coroot in the
-actual torus. This is also the restriction of its full-weight torus parameter; no surjectivity
-of full-weight restriction is needed. At a simple root the functional is the corresponding
-node coordinate, and products of these simple coroots give all restricted full-weight parameters.
+{name (full := TauCeti.DynkinType.ChevalleyDatum.weightLattice)}`weightLattice` of $`D`. We use that
+functional in the chosen basis to parametrize the coroot in the actual torus. This is also the
+restriction of its full-weight torus parameter; no surjectivity of full-weight restriction is
+needed. At a simple root the functional is the corresponding node coordinate, and products of these
+simple coroots give all restricted full-weight parameters.
 
-The rank-one identification with Steinberg's words `n_α(s) n_α(1)⁻¹` is proved in
-`TauCeti.Algebra.AlgebraicGroup.Chevalley.Root.Weyl`.
+The rank-one identification with Steinberg's words $`n_{\alpha}(s) n_{\alpha}(1)^{-1}` is proved in
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Chevalley.Root.Weyl`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemmas 19 and 28(c), and Chapter 6.
-* R. W. Carter, *Simple Groups of Lie Type*, §§6.4 and 7.1.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemmas 19 and 28(c), and Chapter 6.
+* R. W. Carter, _Simple Groups of Lie Type_, §§6.4 and 7.1.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -43,13 +46,13 @@ section AllRoots
 
 variable (α : Fin t.numRoots) (A : Type v) [CommRing A]
 
-/-- The coroot of `α` restricted to the actual character lattice, in its chosen basis. -/
+/-- The coroot of {lean}`α` restricted to the actual character lattice, in its chosen basis. -/
 def corootParameter : Aˣ →* (Fin t.rank → Aˣ) :=
   GeneralLinear.weightDiagonalUnits fun j =>
     (t.simplyConnectedRootDatum ht).coroot' α (D.weightLatticeBasis j)
 
-/-- The `j`-th torus coordinate is `s` raised to the coroot pairing with the `j`-th basis
-character of the actual weight lattice. -/
+/-- The {lean}`j`-th torus coordinate is {lean}`s` raised to the coroot pairing with the
+{lean}`j`-th basis character of the actual weight lattice. -/
 @[simp]
 theorem corootParameter_apply (s : Aˣ) (j : Fin t.rank) :
     D.corootParameter α A s j =
@@ -64,7 +67,7 @@ theorem corootParameter_eq_fullWeightTorusRestriction (s : Aˣ) :
   simp only [corootParameter_apply, fullWeightTorusRestriction_apply,
     torusCharacter_zpow, t.coroot'_simplyConnectedRootDatum_apply ht, dotProduct, mul_comm]
 
-/-- Evaluating an actual lattice character on the coroot gives `s` raised to its native
+/-- Evaluating an actual lattice character on the coroot gives {lean}`s` raised to its native
 pairing with that coroot. -/
 @[simp]
 theorem torusCharacter_corootParameter (s : Aˣ) (μ : D.weightLattice) :
@@ -75,7 +78,7 @@ theorem torusCharacter_corootParameter (s : Aˣ) (μ : D.weightLattice) :
   simp only [torusCharacter_zpow, t.coroot'_simplyConnectedRootDatum_apply ht,
     dotProduct, mul_comm]
 
-/-- A weight-basis character on the coroot gives `s` raised to its native coroot pairing. -/
+/-- A weight-basis character on the coroot gives {lean}`s` raised to its native coroot pairing. -/
 @[simp]
 theorem torusCharacter_corootParameter_coordinateWeight (s : Aˣ) (j : Fin D.dim) :
     torusCharacter (D.corootParameter α A s) (D.coordinateWeight j) =
@@ -83,7 +86,7 @@ theorem torusCharacter_corootParameter_coordinateWeight (s : Aˣ) (j : Fin D.dim
   rw [coordinateWeight_def]
   exact D.torusCharacter_corootParameter α A s ⟨_, D.weight_mem_weightLattice j⟩
 
-/-- A root character on the coroot gives `s` raised to the corresponding Cartan integer. -/
+/-- A root character on the coroot gives {lean}`s` raised to the corresponding Cartan integer. -/
 @[simp]
 theorem torusCharacter_corootParameter_coordinateRoot (s : Aˣ) (β : Fin t.numRoots) :
     torusCharacter (D.corootParameter α A s) (D.coordinateRoot β) =
@@ -98,8 +101,8 @@ theorem corootParameter_reflectionPerm_self :
   ext s j
   simp [corootParameter_apply, RootPairing.coroot'_reflectionPerm_self]
 
-/-- The coroot of `α` as a homomorphism into the points of the datum, obtained by evaluating
-its actual torus at `corootParameter`. -/
+/-- The coroot of {lean}`α` as a homomorphism into the points of the datum, obtained by evaluating
+its actual torus at {name}`corootParameter`. -/
 def corootPoints : Aˣ →* D.points A :=
   (D.torusPoints A).comp (D.corootParameter α A)
 
@@ -114,8 +117,8 @@ theorem corootPoints_apply (s : Aˣ) :
       (fun i => s ^ (t.simplyConnectedRootDatum ht).coroot α i)) := by
   rw [corootPoints_eq_torusPoints, corootParameter_eq_fullWeightTorusRestriction]
 
-/-- In the weight basis the coroot is diagonal, with `j`-th entry `s` raised to the native
-pairing of `D.weight j` with the coroot. -/
+/-- In the weight basis the coroot is diagonal, with $`j`-th entry {lean}`s` raised to the native
+pairing of {lean}`D.weight` at $`j` with the coroot. -/
 @[simp]
 theorem coe_corootPoints (s : Aˣ) :
     (D.corootPoints α A s : Matrix.GeneralLinearGroup (Fin D.dim) A) =
@@ -144,7 +147,7 @@ theorem map_corootPoints {A : Type v} {B : Type w} [CommRing A] [CommRing B]
 
 end AllRoots
 
-/-- The parameter of the coroot at the `i`-th simple root. -/
+/-- The parameter of the coroot at the {lean}`i`-th simple root. -/
 def simpleCorootParameter (i : Fin t.rank) (A : Type v) [CommRing A] :
     Aˣ →* (Fin t.rank → Aˣ) :=
   D.corootParameter (t.simpleIndex ht i) A
@@ -164,7 +167,7 @@ theorem simpleCorootParameter_eq_fullWeightTorusRestriction (i : Fin t.rank)
   ext j
   simp
 
-/-- Evaluating a character on a simple coroot gives `s` raised to its node coordinate. -/
+/-- Evaluating a character on a simple coroot gives {lean}`s` raised to its node coordinate. -/
 @[simp]
 theorem torusCharacter_simpleCorootParameter (i : Fin t.rank) (A : Type v) [CommRing A]
     (s : Aˣ) (μ : D.weightLattice) :
@@ -172,7 +175,7 @@ theorem torusCharacter_simpleCorootParameter (i : Fin t.rank) (A : Type v) [Comm
       s ^ (μ : Fin t.rank → ℤ) i := by
   rw [simpleCorootParameter, torusCharacter_corootParameter, t.coroot'_simpleIndex_apply ht]
 
-/-- Each weight-basis character evaluates to `s` raised to the weight's node coordinate. -/
+/-- Each weight-basis character evaluates to {lean}`s` raised to the weight's node coordinate. -/
 @[simp]
 theorem torusCharacter_simpleCorootParameter_coordinateWeight (i : Fin t.rank)
     (A : Type v) [CommRing A] (s : Aˣ) (j : Fin D.dim) :
@@ -181,7 +184,7 @@ theorem torusCharacter_simpleCorootParameter_coordinateWeight (i : Fin t.rank)
   rw [simpleCorootParameter, torusCharacter_corootParameter_coordinateWeight,
     t.coroot'_simpleIndex_apply ht]
 
-/-- The coroot in the points of the datum at the `i`-th simple root. -/
+/-- The coroot in the points of the datum at the {lean}`i`-th simple root. -/
 def simpleCorootPoints (i : Fin t.rank) (A : Type v) [CommRing A] : Aˣ →* D.points A :=
   D.corootPoints (t.simpleIndex ht i) A
 
@@ -210,7 +213,8 @@ theorem torusPoints_fullWeightTorusRestriction_eq_prod_simpleCorootPoints
   rw [hp, map_list_prod]
   simp only [List.map_ofFn, Function.comp_def, simpleCorootPoints_eq_torusPoints]
 
-/-- The diagonal entries of the simple coroot are `s` raised to the weights' node coordinates. -/
+/-- The diagonal entries of the simple coroot are {lean}`s` raised to the weights' node coordinates.
+-/
 @[simp]
 theorem coe_simpleCorootPoints (i : Fin t.rank) (A : Type v) [CommRing A] (s : Aˣ) :
     (D.simpleCorootPoints i A s : Matrix.GeneralLinearGroup (Fin D.dim) A) =

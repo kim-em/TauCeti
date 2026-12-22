@@ -7,33 +7,39 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Center.Basic
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Scheme.Central
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The center is commutative
 
 The center of an affine group scheme is a commutative group scheme. On coordinate Hopf algebras,
-this says that the quotient by `centerDefiningIdeal` is cocommutative. The result follows from the
-more general fact that the coordinate Hopf algebra of every central closed subgroup is
-cocommutative.
+this says that the quotient by
+{name (full := TauCeti.CommHopfAlgCat.centerDefiningIdeal)}`centerDefiningIdeal` is cocommutative.
+The result follows from the more general fact that the coordinate Hopf algebra of every central
+closed subgroup is cocommutative.
 
 The cocommutativity result supplies the commutative-group-object structure on the Hopf spectrum,
-registered here on the canonical `centerGroupScheme` and bundled as `centerCommGroupScheme`.
+registered here on the canonical
+{name (full := TauCeti.CommHopfAlgCat.centerGroupScheme)}`centerGroupScheme` and bundled as
+{forward (full := TauCeti.CommHopfAlgCat.centerCommGroupScheme)}`centerCommGroupScheme`.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.isCocomm_quotient_centerDefiningIdeal`: the coordinate Hopf algebra of
-  the center is cocommutative.
-* `TauCeti.CommHopfAlgCat.isCommMonObj_centerGroupScheme`: the canonical center group scheme is a
-  commutative group object.
-* `TauCeti.CommHopfAlgCat.centerCommGroupScheme`: the center bundled as a commutative group
+* {forward}`TauCeti.CommHopfAlgCat.isCocomm_quotient_centerDefiningIdeal`: the coordinate Hopf
+  algebra of the center is cocommutative.
+* {forward}`TauCeti.CommHopfAlgCat.isCommMonObj_centerGroupScheme`: the canonical center group
+  scheme is a commutative group object.
+* {forward}`TauCeti.CommHopfAlgCat.centerCommGroupScheme`: the center bundled as a commutative group
   scheme.
-* `TauCeti.CommHopfAlgCat.centerCommGroupScheme_toGrp`: its underlying group scheme is the
+* {forward}`TauCeti.CommHopfAlgCat.centerCommGroupScheme_toGrp`: its underlying group scheme is the
   canonical center group scheme.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Sections 1.k and 2.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapter 2.
+* J. S. Milne, _Algebraic Groups_ (2017), Sections 1.k and 2.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapter 2.
 -/
 
 public section

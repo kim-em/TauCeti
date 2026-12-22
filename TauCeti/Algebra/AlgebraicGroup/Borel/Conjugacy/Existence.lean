@@ -12,6 +12,9 @@ import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Dimension
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Separation
 import TauCeti.Algebra.AlgebraicGroup.Solvable.Derived.Series
 import TauCeti.Algebra.AlgebraicGroup.Solvable.Radical.Characteristic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugacy of Borel subgroups
@@ -27,17 +30,20 @@ its reduction and identity component retains these containments and produces a s
 connected group of strictly smaller dimension. Conjugacy there transfers to the original
 group. Finally the reduced identity component handles an arbitrary ambient group.
 Consequently the Borel subgroups are exactly the conjugates of any one of them
-(`TauCeti.HopfIdeal.IsBorelOverAlgClosed.isBorelOverAlgClosed_iff_exists_eq_conjugate`).
+({forward}`TauCeti.HopfIdeal.IsBorelOverAlgClosed.isBorelOverAlgClosed_iff_exists_eq_conjugate`).
 
-The proof combines the proper-subgroup construction in `Borel.ProjectiveOrbit`,
-`HopfIdeal.finrank_quotientLie_lt`, and the closed-subgroup transfers in
-`Borel.Conjugacy.Basic`. The reduction is realized using `HopfIdeal.vanishingIdeal` and
-rational point separation.
+The proof combines the proper-subgroup construction in
+{module}`TauCeti.Algebra.AlgebraicGroup.Borel.ProjectiveOrbit`,
+{name (full := TauCeti.HopfIdeal.finrank_quotientLie_lt)}`HopfIdeal.finrank_quotientLie_lt`, and the
+closed-subgroup transfers in {module}`TauCeti.Algebra.AlgebraicGroup.Borel.Conjugacy.Basic`. The
+reduction is realized using
+{name (full := TauCeti.HopfIdeal.vanishingIdeal)}`HopfIdeal.vanishingIdeal` and rational point
+separation.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), §11.1.
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 17.6.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), §11.1.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 17.6.
 -/
 
 public section
@@ -130,7 +136,7 @@ private theorem exists_conjugate_eq_of_smooth_connected (n : ℕ) :
         simpa [conjugate_mul, mul_assoc] using heq⟩
 
 omit [IsAlgClosed k] in
-/-- **Borel conjugacy.** Any two Borel subgroups of a finite-type affine group over an
+/-- *Borel conjugacy.* Any two Borel subgroups of a finite-type affine group over an
 algebraically closed field are conjugate by a rational point. The ambient group need not
 be smooth, reduced, or connected. -/
 theorem IsBorelOverAlgClosed.exists_conjugate_eq
@@ -143,9 +149,9 @@ theorem IsBorelOverAlgClosed.exists_conjugate_eq
   exact exists_conjugate_eq_of_smooth_connected _ K hsm hconn le_rfl
 
 omit [IsAlgClosed k] in
-/-- **The Borel subgroups are exactly the conjugates of any one of them.** Over an
-algebraically closed field, once `B` is a Borel subgroup of a finite-type affine group, a closed
-subgroup is a Borel subgroup exactly when it is a conjugate of `B` by a rational point. -/
+/-- *The Borel subgroups are exactly the conjugates of any one of them.* Over an algebraically
+closed field, once {lean}`B` is a Borel subgroup of a finite-type affine group, a closed subgroup is
+a Borel subgroup exactly when it is a conjugate of {lean}`B` by a rational point. -/
 theorem IsBorelOverAlgClosed.isBorelOverAlgClosed_iff_exists_eq_conjugate
     {H : FiniteTypeCommHopfAlgCat.{u, u} k} {B : HopfIdeal k H}
     (hB : IsBorelOverAlgClosed k H B) (I : HopfIdeal k H) :

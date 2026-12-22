@@ -7,13 +7,16 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.BaseChange.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Hopf.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of base-changed points
 
 This file records the two naturality properties of
-`TauCeti.AlgHom.baseChangePointsMulEquiv`. Base-changing a bialgebra from `k` to `K`
-identifies `K`-algebra maps out of `K ⊗[k] A` with `k`-algebra maps out of `A`; this
+{name}`TauCeti.AlgHom.baseChangePointsMulEquiv`. Base-changing a bialgebra from $`k` to $`K`
+identifies $`K`-algebra maps out of $`K \otimes_{k} A` with $`k`-algebra maps out of $`A`; this
 identification is compatible with post-composition in the value algebra and with
 pre-composition by morphisms of coordinate bialgebras.
 
@@ -27,21 +30,21 @@ same base-change argument.
 
 ## Main declarations
 
-* `AlgHom.mapValue_baseChangePointsMulEquiv`: base change of points commutes with
+* {forward}`AlgHom.mapValue_baseChangePointsMulEquiv`: base change of points commutes with
   post-composition in the value algebra.
-* `BialgHom.baseChangePointsMulEquiv_mapDomain`: base change of points commutes with
+* {forward}`BialgHom.baseChangePointsMulEquiv_mapDomain`: base change of points commutes with
   pre-composition in the coordinate bialgebra.
-* `BialgHom.mapDomain_pointsBaseChange`: the same for base change of base-valued points.
-* `BialgHom.mapDomain_comp_pointsBaseChange_comp`: base change of base-valued points
+* {forward}`BialgHom.mapDomain_pointsBaseChange`: the same for base change of base-valued points.
+* {forward}`BialgHom.mapDomain_comp_pointsBaseChange_comp`: base change of base-valued points
   preserves a commuting square of monoid homomorphisms into points.
 
 ## See also
 
 This builds on Mathlib's tensor-product bialgebra map
-`Bialgebra.TensorProduct.map`, Mathlib's algebra base-change adjunction
-`AlgHom.liftEquiv`, and the Tau Ceti convolution-points API in
-`TauCeti.Algebra.AlgebraicGroup.BaseChange.Basic` and
-`TauCeti.Algebra.AlgebraicGroup.Hopf.Map`.
+{name}`Bialgebra.TensorProduct.map`, Mathlib's algebra base-change adjunction
+{name}`AlgHom.liftEquiv`, and the Tau Ceti convolution-points API in
+{module}`TauCeti.Algebra.AlgebraicGroup.BaseChange.Basic` and
+{module}`TauCeti.Algebra.AlgebraicGroup.Hopf.Map`.
 -/
 
 public section
@@ -61,8 +64,9 @@ variable [Algebra K S] [Algebra k S] [IsScalarTower k K S]
 
 /-- Base change of points is natural in the value algebra.
 
-Post-composing an `R`-valued point by a `K`-algebra homomorphism `φ : R →ₐ[K] S` and then
-base-changing agrees with first base-changing the point and then post-composing by `φ`. -/
+Post-composing an {lean}`R`-valued point by a {lean}`K`-algebra homomorphism {lean}`φ : R →ₐ[K] S`
+and then base-changing agrees with first base-changing the point and then post-composing by
+{lean}`φ`. -/
 lemma _root_.AlgHom.mapValue_baseChangePointsMulEquiv (φ : R →ₐ[K] S)
     (f : WithConv (A →ₐ[k] R)) :
     AlgHom.mapValue (H := K ⊗[k] A) φ
@@ -74,7 +78,7 @@ lemma _root_.AlgHom.mapValue_baseChangePointsMulEquiv (φ : R →ₐ[K] S)
 
 /-- The inverse direction of base change is natural in the value algebra.
 
-Restricting a post-composed base-changed point along `a ↦ 1 ⊗ a` agrees with
+Restricting a post-composed base-changed point along $`a \mapsto 1 \otimes a` agrees with
 post-composing the restricted point. -/
 lemma _root_.AlgHom.baseChangePointsMulEquiv_symm_mapValue (φ : R →ₐ[K] S)
     (f : WithConv (K ⊗[k] A →ₐ[K] R)) :
@@ -97,9 +101,9 @@ variable [CommSemiring R] [Algebra K R] [Algebra k R] [IsScalarTower k K R]
 
 /-- Base change of points is natural in the coordinate bialgebra.
 
-Pre-composing a `B`-point by a bialgebra morphism `φ : A →ₐc[k] B` and then base-changing
-agrees with first base-changing the point and then pre-composing by the scalar extension
-`K ⊗[k] A →ₐc[K] K ⊗[k] B`. -/
+Pre-composing a {lean}`B`-point by a bialgebra morphism {lean}`φ : A →ₐc[k] B` and then
+base-changing agrees with first base-changing the point and then pre-composing by the scalar
+extension {lean}`K ⊗[k] A →ₐc[K] K ⊗[k] B`. -/
 lemma _root_.BialgHom.baseChangePointsMulEquiv_mapDomain (φ : A →ₐc[k] B)
     (f : WithConv (B →ₐ[k] R)) :
     baseChangePointsMulEquiv (k := k) (K := K) (A := A) (R := R)
@@ -110,7 +114,7 @@ lemma _root_.BialgHom.baseChangePointsMulEquiv_mapDomain (φ : A →ₐc[k] B)
   ext a
   simp [BialgHom.mapDomain_apply]
 
-/-- Pointwise form of `BialgHom.baseChangePointsMulEquiv_mapDomain` on pure tensors. -/
+/-- Pointwise form of {name}`BialgHom.baseChangePointsMulEquiv_mapDomain` on pure tensors. -/
 lemma _root_.BialgHom.baseChangePointsMulEquiv_mapDomain_apply_tmul (φ : A →ₐc[k] B)
     (f : WithConv (B →ₐ[k] R)) (s : K) (a : A) :
     baseChangePointsMulEquiv (k := k) (K := K) (A := A) (R := R)
@@ -120,8 +124,8 @@ lemma _root_.BialgHom.baseChangePointsMulEquiv_mapDomain_apply_tmul (φ : A →�
 
 /-- The inverse direction of base change is natural in the coordinate bialgebra.
 
-Restricting along `a ↦ 1 ⊗ a` after pre-composing with the scalar extension of `φ` agrees
-with first restricting and then pre-composing by `φ`. -/
+Restricting along $`a \mapsto 1 \otimes a` after pre-composing with the scalar extension of
+{lean}`φ` agrees with first restricting and then pre-composing by {lean}`φ`. -/
 lemma _root_.BialgHom.baseChangePointsMulEquiv_symm_mapDomain (φ : A →ₐc[k] B)
     (f : WithConv (K ⊗[k] B →ₐ[K] R)) :
     (baseChangePointsMulEquiv (k := k) (K := K) (A := A) (R := R)).symm
@@ -133,7 +137,7 @@ lemma _root_.BialgHom.baseChangePointsMulEquiv_symm_mapDomain (φ : A →ₐc[k]
   simp only [baseChangePointsMulEquiv_symm_apply, BialgHom.mapDomain_apply_apply,
     _root_.Bialgebra.TensorProduct.map_tmul, _root_.BialgHom.id_apply]
 
-/-- Pointwise form of `BialgHom.baseChangePointsMulEquiv_symm_mapDomain`. -/
+/-- Pointwise form of {name}`BialgHom.baseChangePointsMulEquiv_symm_mapDomain`. -/
 lemma _root_.BialgHom.baseChangePointsMulEquiv_symm_mapDomain_apply (φ : A →ₐc[k] B)
     (f : WithConv (K ⊗[k] B →ₐ[K] R)) (a : A) :
     ((baseChangePointsMulEquiv (k := k) (K := K) (A := A) (R := R)).symm
@@ -144,9 +148,9 @@ lemma _root_.BialgHom.baseChangePointsMulEquiv_symm_mapDomain_apply (φ : A →�
     _root_.Bialgebra.TensorProduct.map_tmul, _root_.BialgHom.id_apply]
 
 variable (K) in
-/-- Base change of base-valued points is natural in the coordinate bialgebra: pre-composing the
-base change of a point `f` of `B` by the scalar extension of `φ : A →ₐc[k] B` gives the base change
-of `f ∘ φ`. -/
+/-- Base change of base-valued points is natural in the coordinate bialgebra: pre-composing the base
+change of a point {lean}`f` of {lean}`B` by the scalar extension of {lean}`φ : A →ₐc[k] B` gives the
+base change of $`f \circ \varphi`. -/
 lemma _root_.BialgHom.mapDomain_pointsBaseChange (φ : A →ₐc[k] B) (f : WithConv (B →ₐ[k] k)) :
     BialgHom.mapDomain (A := K) (_root_.Bialgebra.TensorProduct.map (_root_.BialgHom.id K K) φ)
         (pointsBaseChange K f) =
@@ -155,10 +159,11 @@ lemma _root_.BialgHom.mapDomain_pointsBaseChange (φ : A →ₐc[k] B) (f : With
   simp
 
 variable (K) in
-/-- Base change of base-valued points preserves a commuting square: if families of points
-`ψ : M →* B(k)` and `ψ' : N →* A(k)` satisfy `mapDomain φ ∘ ψ = ψ' ∘ g`, then so do their base
-changes along `k → K`, with `φ` replaced by its scalar extension. Only multiplication and a
-distinguished unit are required on the parameter types `M` and `N`. -/
+/-- Base change of base-valued points preserves a commuting square: if families of points {lean}`ψ`,
+a monoid hom from {lean}`M` to $`B(k)` and {lean}`ψ'`, a monoid hom from {lean}`N` to $`A(k)`
+satisfy {lean}`mapDomain φ ∘ ψ = ψ' ∘ g`, then so do their base changes along $`k \to K`, with
+{lean}`φ` replaced by its scalar extension. Only multiplication and a distinguished unit are
+required on the parameter types {lean}`M` and {lean}`N`. -/
 lemma _root_.BialgHom.mapDomain_comp_pointsBaseChange_comp {M N : Type*} [MulOne M] [MulOne N]
     (φ : A →ₐc[k] B) {ψ : M →* WithConv (B →ₐ[k] k)} {ψ' : N →* WithConv (A →ₐ[k] k)}
     {g : M →* N} (h : (BialgHom.mapDomain φ).comp ψ = ψ'.comp g) :

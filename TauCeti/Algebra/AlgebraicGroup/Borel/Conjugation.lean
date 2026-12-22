@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Borel.Basic
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Conjugation
 import TauCeti.Algebra.AlgebraicGroup.Borel.Existence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugation of Borel subgroups
@@ -25,24 +28,24 @@ supply that group-specific input, which Lie--Kolchin provides for the general li
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.IsBorel.conjugate`: the conjugate of a Borel subgroup is Borel.
-* `TauCeti.HopfIdeal.isBorel_conjugate_iff`: Borel status is invariant under conjugation.
-* `TauCeti.HopfIdeal.IsBorelOverAlgClosed.conjugate` and
-  `TauCeti.HopfIdeal.isBorelOverAlgClosed_conjugate_iff`: the same invariance for the
+* {forward}`TauCeti.HopfIdeal.IsBorel.conjugate`: the conjugate of a Borel subgroup is Borel.
+* {forward}`TauCeti.HopfIdeal.isBorel_conjugate_iff`: Borel status is invariant under conjugation.
+* {forward}`TauCeti.HopfIdeal.IsBorelOverAlgClosed.conjugate` and
+  {forward}`TauCeti.HopfIdeal.isBorelOverAlgClosed_conjugate_iff`: the same invariance for the
   algebraically closed Borel predicate.
-* `TauCeti.HopfIdeal.isBorelOverAlgClosed_of_forall_exists_conjugate_le`: a Borel candidate into
-  which every Borel subgroup can be conjugated is a Borel subgroup.
-* `TauCeti.HopfIdeal.isBorelOverAlgClosed_iff_exists_eq_conjugate`: the Borel subgroups are then
-  exactly its conjugates.
-* `TauCeti.HopfIdeal.exists_conjugate_eq_of_isBorelOverAlgClosed`: any two Borel subgroups are
-  then conjugate.
+* {forward}`TauCeti.HopfIdeal.isBorelOverAlgClosed_of_forall_exists_conjugate_le`: a Borel candidate
+  into which every Borel subgroup can be conjugated is a Borel subgroup.
+* {forward}`TauCeti.HopfIdeal.isBorelOverAlgClosed_iff_exists_eq_conjugate`: the Borel subgroups are
+  then exactly its conjugates.
+* {forward}`TauCeti.HopfIdeal.exists_conjugate_eq_of_isBorelOverAlgClosed`: any two Borel subgroups
+  are then conjugate.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Section 17.a.
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), Section 11.1.
-* `TauCeti/Algebra/AlgebraicGroup/Torus/Conjugation.lean`, for the analogous maximal-torus
-  conjugation lemmas.
+* J. S. Milne, _Algebraic Groups_ (2017), Section 17.a.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), Section 11.1.
+* {module -checked}`TauCeti.Algebra.AlgebraicGroup.Torus.Conjugation`, for the analogous
+  maximal-torus conjugation lemmas.
 -/
 
 public section
@@ -76,8 +79,8 @@ theorem IsBorel.conjugate {I : HopfIdeal k H}
 
 /-- Borel status is invariant under conjugation by a rational point.
 
-This is not a `simp` lemma: `isBorel_iff` unfolds `IsBorel` on the left-hand side, so the
-statement is never in `simp`-normal form. -/
+This is not a {tactic}`simp` lemma: {name}`isBorel_iff` unfolds {name}`IsBorel` on the left-hand
+side, so the statement is never in {tactic}`simp`-normal form. -/
 theorem isBorel_conjugate_iff (I : HopfIdeal k H) (g : WithConv (H →ₐ[k] k)) :
     IsBorel k (_root_.CommHopfAlgCat.of k H) (I.conjugate g) ↔
       IsBorel k (_root_.CommHopfAlgCat.of k H) I := by
@@ -99,8 +102,9 @@ theorem IsBorelOverAlgClosed.conjugate {I : HopfIdeal k H}
 
 /-- The algebraically closed Borel property is invariant under conjugation by a rational point.
 
-This is not a `simp` lemma: `isBorelOverAlgClosed_iff` unfolds `IsBorelOverAlgClosed` on the
-left-hand side, so the statement is never in `simp`-normal form. -/
+This is not a {tactic}`simp` lemma: {name}`isBorelOverAlgClosed_iff` unfolds
+{name}`IsBorelOverAlgClosed` on the left-hand side, so the statement is never in
+{tactic}`simp`-normal form. -/
 theorem isBorelOverAlgClosed_conjugate_iff (I : HopfIdeal k H) (g : WithConv (H →ₐ[k] k)) :
     IsBorelOverAlgClosed k (FiniteTypeCommHopfAlgCat.of k H) (I.conjugate g) ↔
       IsBorelOverAlgClosed k (FiniteTypeCommHopfAlgCat.of k H) I := by
@@ -117,9 +121,9 @@ section AlgClosed
 variable {k : Type u} [Field k] [IsAlgClosed k]
 variable {H : Type u} [CommRing H] [HopfAlgebra k H] [Algebra.FiniteType k H]
 
-/-- **A Borel candidate into which every Borel subgroup can be conjugated is a Borel
-subgroup.** Over an algebraically closed field, if `D` cuts out a smooth, connected, solvable
-closed subgroup and every Borel subgroup lies in a conjugate of it, then `D` is maximal
+/-- *A Borel candidate into which every Borel subgroup can be conjugated is a Borel
+subgroup.* Over an algebraically closed field, if {lean}`D` cuts out a smooth, connected, solvable
+closed subgroup and every Borel subgroup lies in a conjugate of it, then {lean}`D` is maximal
 among smooth, connected, solvable closed subgroups. -/
 theorem isBorelOverAlgClosed_of_forall_exists_conjugate_le (D : HopfIdeal k H)
     (hD : IsBorelCandidate k (FiniteTypeCommHopfAlgCat.of k H) D)
@@ -137,8 +141,8 @@ theorem isBorelOverAlgClosed_of_forall_exists_conjugate_le (D : HopfIdeal k H)
     simpa using conjugate_mono g⁻¹ hg
   rwa [le_antisymm hDB (((isBorelOverAlgClosed_iff _ _ _).mp hBg).2.2 hD hDB)]
 
-/-- **Over an algebraically closed field, the Borel subgroups are exactly the conjugates of a
-distinguished Borel candidate** into which every Borel subgroup can be conjugated. -/
+/-- *Over an algebraically closed field, the Borel subgroups are exactly the conjugates of a
+distinguished Borel candidate* into which every Borel subgroup can be conjugated. -/
 theorem isBorelOverAlgClosed_iff_exists_eq_conjugate (D : HopfIdeal k H)
     (hD : IsBorelCandidate k (FiniteTypeCommHopfAlgCat.of k H) D)
     (hcontain : ∀ I : HopfIdeal k H, IsBorelOverAlgClosed k
@@ -157,7 +161,7 @@ theorem isBorelOverAlgClosed_iff_exists_eq_conjugate (D : HopfIdeal k H)
     exact hDB.conjugate g
 
 omit [IsAlgClosed k] in
-/-- **Over an algebraically closed field, any two Borel subgroups are conjugate** by a rational
+/-- *Over an algebraically closed field, any two Borel subgroups are conjugate* by a rational
 point, provided every Borel subgroup can be conjugated into a distinguished Borel candidate. -/
 theorem exists_conjugate_eq_of_isBorelOverAlgClosed (D : HopfIdeal k H)
     (hD : IsBorelCandidate k (FiniteTypeCommHopfAlgCat.of k H) D)

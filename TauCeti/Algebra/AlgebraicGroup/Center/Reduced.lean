@@ -9,6 +9,9 @@ public import TauCeti.Algebra.AlgebraicGroup.Center.Basic
 public import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Reduction
 public import TauCeti.Algebra.AlgebraicGroup.Smooth.PerfectField
 public import TauCeti.RingTheory.TensorProduct.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reduced center of an affine group
@@ -18,10 +21,10 @@ constructs its reduction in Hopf coordinates. First quotient by the center ideal
 that coordinate algebra by its nilradical. Equivalently, the reduced center is cut out in the
 ambient coordinate algebra by the radical of the center ideal.
 
-Assuming the tensor square of the reduced center coordinate algebra is reduced, its nilradical
-forms a Hopf ideal; this sufficient commutative-algebra hypothesis is kept explicit by
-`TauCeti.HopfIdeal.reduction`. Over a perfect field it always holds, and the reduced center of a
-group of finite type is then smooth. The construction records both the nested quotient and the
+Assuming the tensor square of the reduced center coordinate algebra is reduced, its nilradical forms
+a Hopf ideal; this sufficient commutative-algebra hypothesis is kept explicit by
+{name}`TauCeti.HopfIdeal.reduction`. Over a perfect field it always holds, and the reduced center of
+a group of finite type is then smooth. The construction records both the nested quotient and the
 single ambient defining ideal, together with their canonical identification.
 
 This is the reduced-center input for proving that the center of a semisimple affine group is
@@ -31,22 +34,22 @@ thickening controls the original center.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.reducedCenterDefiningIdeal`: the ambient ideal cutting out the reduced
-  center.
-* `TauCeti.CommHopfAlgCat.reducedCenterCoordinateHopfAlgebra`: its coordinate Hopf algebra.
-* `TauCeti.CommHopfAlgCat.reducedCenterDefiningIdeal_toIdeal`: the ambient defining ideal is the
-  radical of the center ideal.
-* `TauCeti.CommHopfAlgCat.quotientReducedCenterIso`: the ambient and iterated quotient models
-  agree.
-* `CommHopfAlgCat.reducedCenterDefiningIdeal_eq_centerDefiningIdeal`: a center that is already
-  reduced is its own reduction.
-* `TauCeti.CommHopfAlgCat.smooth_reducedCenterCoordinateHopfAlgebra`: over a perfect field, a
-  finite-type reduced center is smooth.
+* {forward}`TauCeti.CommHopfAlgCat.reducedCenterDefiningIdeal`: the ambient ideal cutting out the
+  reduced center.
+* {forward}`TauCeti.CommHopfAlgCat.reducedCenterCoordinateHopfAlgebra`: its coordinate Hopf algebra.
+* {forward}`TauCeti.CommHopfAlgCat.reducedCenterDefiningIdeal_toIdeal`: the ambient defining ideal
+  is the radical of the center ideal.
+* {forward}`TauCeti.CommHopfAlgCat.quotientReducedCenterIso`: the ambient and iterated quotient
+  models agree.
+* {forward}`CommHopfAlgCat.reducedCenterDefiningIdeal_eq_centerDefiningIdeal`: a center that is
+  already reduced is its own reduction.
+* {forward}`TauCeti.CommHopfAlgCat.smooth_reducedCenterCoordinateHopfAlgebra`: over a perfect field,
+  a finite-type reduced center is smooth.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§1.f and 21.10.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §11.4.
+* J. S. Milne, _Algebraic Groups_ (2017), §§1.f and 21.10.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §11.4.
 -/
 
 public section

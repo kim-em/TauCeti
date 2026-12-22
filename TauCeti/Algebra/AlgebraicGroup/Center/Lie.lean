@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Center.Tangent
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Adjoint.Fixed
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Central.Tangent
 
+set_option doc.verso true
+
 /-!
 # The Lie algebra of the center in characteristic zero
 
@@ -17,13 +19,14 @@ characteristic zero, the Lie algebra of its scheme-theoretic center is the cente
 Lie algebra. Connectedness ensures that a Lie-central vector is fixed by the whole adjoint
 representation. This identifies the kernel of the differential of the center quotient.
 
-The two descriptions of adjoint invariants are those of `Center.Tangent` and
-`Tangent.Lie.Adjoint.Fixed`.
+The two descriptions of adjoint invariants are those of
+{module}`TauCeti.Algebra.AlgebraicGroup.Center.Tangent` and
+{module}`TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Adjoint.Fixed`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 10.
-* J. E. Humphreys, *Linear Algebraic Groups*, §13.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 10.
+* J. E. Humphreys, _Linear Algebraic Groups_, §13.
 -/
 
 public section

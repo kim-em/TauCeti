@@ -9,6 +9,9 @@ public import TauCeti.Algebra.AlgebraicGroup.Borel.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Solvable.Radical.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Torus.SmoothConnected
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Smooth.Dimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of Borel subgroups
@@ -20,10 +23,11 @@ Applying this on the geometric fibre of a group over an arbitrary field construc
 there.
 
 The identity subgroup makes the family of candidates nonempty. For the relative statement, a
-candidate containing a prescribed one is again a nonempty family. Lie dimensions of closed
-subgroups are bounded by the ambient Lie dimension, and equality of Lie dimensions detects
-equality for an inclusion of smooth connected closed subgroups. This is exactly the general
-maximal-dimension argument in `HopfIdeal.exists_minimal_of_smooth_of_connected`.
+candidate containing a prescribed one is again a nonempty family. Lie dimensions of closed subgroups
+are bounded by the ambient Lie dimension, and equality of Lie dimensions detects equality for an
+inclusion of smooth connected closed subgroups. This is exactly the general maximal-dimension
+argument in
+{name (full := TauCeti.HopfIdeal.exists_minimal_of_smooth_of_connected)}`HopfIdeal.exists_minimal_of_smooth_of_connected`.
 
 The resulting Borel lives over the algebraic closure. It need not descend to the original field:
 the existence of a Borel defined over a non-algebraically-closed field is an additional condition
@@ -31,19 +35,20 @@ on the group. No conjugacy statement is proved here.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.exists_minimal_isBorelCandidate_le`: every Borel candidate is contained in
-  a maximal Borel candidate.
-* `TauCeti.HopfIdeal.exists_minimal_isBorelCandidate`: every finite-type affine group over a
-  field has a maximal Borel candidate.
-* `TauCeti.HopfIdeal.exists_geometricBorel`: the geometric fibre of every finite-type affine
-  group has a Borel subgroup.
-* `TauCeti.HopfIdeal.torusCommHopfAlgProperty.isBorelCandidate`: every torus is a Borel candidate.
+* {forward}`TauCeti.HopfIdeal.exists_minimal_isBorelCandidate_le`: every Borel candidate is
+  contained in a maximal Borel candidate.
+* {forward}`TauCeti.HopfIdeal.exists_minimal_isBorelCandidate`: every finite-type affine group over
+  a field has a maximal Borel candidate.
+* {forward}`TauCeti.HopfIdeal.exists_geometricBorel`: the geometric fibre of every finite-type
+  affine group has a Borel subgroup.
+* {forward}`TauCeti.HopfIdeal.torusCommHopfAlgProperty.isBorelCandidate`: every torus is a Borel
+  candidate.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 17.6 and §17.a.
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), §11.1.
-* T. A. Springer, *Linear Algebraic Groups*, §6.2.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 17.6 and §17.a.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), §11.1.
+* T. A. Springer, _Linear Algebraic Groups_, §6.2.
 -/
 
 public section
@@ -71,11 +76,11 @@ theorem isBorelCandidate_augmentation (H : FiniteTypeCommHopfAlgCat.{u, u} k) :
     IsBorelCandidate k H (augmentation k H) :=
   (isSolvableRadicalCandidate_augmentation H).isBorelCandidate
 
-/-- **Every smooth, geometrically connected, geometrically solvable closed subgroup is contained
-in a maximal one.**
+/-- *Every smooth, geometrically connected, geometrically solvable closed subgroup is contained
+in a maximal one.*
 
-In Hopf-ideal order the inequality `J ≤ I` says that the closed subgroup cut out by `J` contains
-the one cut out by `I`. Thus the returned minimal Borel candidate is a maximal smooth,
+In Hopf-ideal order the inequality $`J \le I` says that the closed subgroup cut out by $`J` contains
+the one cut out by {lean}`I`. Thus the returned minimal Borel candidate is a maximal smooth,
 geometrically connected, geometrically solvable subgroup containing the prescribed candidate. -/
 theorem exists_minimal_isBorelCandidate_le
     (H : FiniteTypeCommHopfAlgCat.{u, u} k) {I : HopfIdeal k H}
@@ -91,11 +96,11 @@ theorem exists_minimal_isBorelCandidate_le
   refine ⟨J, hJI, hJ, fun K hK hKJ ↦ ?_⟩
   exact hJmin ⟨hK, hKJ.trans hJI⟩ hKJ
 
-/-- **Every finite-type affine group over a field has a maximal smooth geometrically connected
-geometrically solvable closed subgroup.**
+/-- *Every finite-type affine group over a field has a maximal smooth geometrically connected
+geometrically solvable closed subgroup.*
 
-Over an algebraically closed field this is a Borel subgroup. Over a general field it is only
-maximal among candidates defined over that field; `exists_geometricBorel` below applies the result
+Over an algebraically closed field this is a Borel subgroup. Over a general field it is only maximal
+among candidates defined over that field; {forward}`exists_geometricBorel` below applies the result
 after extension to an algebraic closure. -/
 theorem exists_minimal_isBorelCandidate
     (H : FiniteTypeCommHopfAlgCat.{u, u} k) :
@@ -104,10 +109,10 @@ theorem exists_minimal_isBorelCandidate
     (isBorelCandidate_augmentation H)
   exact ⟨I, hI⟩
 
-/-- **The geometric fibre of every finite-type affine group has a Borel subgroup.**
+/-- *The geometric fibre of every finite-type affine group has a Borel subgroup.*
 
-The conclusion is stated directly on the base-changed coordinate Hopf algebra. Since the base
-field there is algebraically closed, `IsBorelOverAlgClosed` is precisely minimality among smooth,
+The conclusion is stated directly on the base-changed coordinate Hopf algebra. Since the base field
+there is algebraically closed, {name}`IsBorelOverAlgClosed` is precisely minimality among smooth,
 geometrically connected, geometrically solvable closed subgroups. -/
 theorem exists_geometricBorel (H : FiniteTypeCommHopfAlgCat.{u, u} k) :
     let K := AlgebraicClosure k

@@ -10,29 +10,33 @@ public import TauCeti.Algebra.AlgebraicGroup.Chevalley.RankOne
 public import TauCeti.Algebra.Group.Subgroup.Map
 import TauCeti.Algebra.AlgebraicGroup.Chevalley.Root.ClosedImmersion
 
+set_option doc.verso true
+
 /-!
 # Uniqueness in a simple Bruhat cell
 
-For a Chevalley datum, a positive simple root subgroup `X`, its pinned Weyl representative
-`n`, and the positive Borel-type subgroup `B`, multiplication `X × B → X n B` is injective
+For a Chevalley datum, a positive simple root subgroup $`X`, its pinned Weyl representative
+$`n`, and the positive Borel-type subgroup $`B`, multiplication $`X \times B \to X n B` is injective
 over every commutative ring. Over a field, the existing rank-one collection theorem consequently
 has a unique open-cell factorization, with a root-group element and a Borel element, whenever
-a word in the opposite simple-root pair and the actual torus does not belong to `B`.
+a word in the opposite simple-root pair and the actual torus does not belong to $`B`.
 
 Since every root map is injective over arbitrary commutative rings
-(`ChevalleyDatum.rootSubgroupPoints_injective`), this also gives uniqueness of the additive
-parameter and the right Borel factor for any Chevalley datum, and over a field we obtain the
-corresponding unique existence statement. These are local normal-form results, not a Bruhat
-decomposition of the entire point group.
+({name (full := TauCeti.DynkinType.ChevalleyDatum.rootSubgroupPoints_injective)}`ChevalleyDatum.rootSubgroupPoints_injective`),
+this also gives uniqueness of the additive parameter and the right Borel factor for any Chevalley
+datum, and over a field we obtain the corresponding unique existence statement. These are local
+normal-form results, not a Bruhat decomposition of the entire point group.
 
-The central inputs are the native opposite-intersection theorem in `Chevalley.Borel`, the
-rank-one collection theorem `ChevalleyDatum.mem_sup_simpleRootPair_torus_iff`, and the
-integral root-map injectivity theorem `ChevalleyDatum.rootSubgroupPoints_injective`.
+The central inputs are the native opposite-intersection theorem in
+{module}`TauCeti.Algebra.AlgebraicGroup.Chevalley.Borel`, the rank-one collection theorem
+{name (full := TauCeti.DynkinType.ChevalleyDatum.mem_sup_simpleRootPair_torus_iff)}`ChevalleyDatum.mem_sup_simpleRootPair_torus_iff`,
+and the integral root-map injectivity theorem
+{name (full := TauCeti.DynkinType.ChevalleyDatum.rootSubgroupPoints_injective)}`ChevalleyDatum.rootSubgroupPoints_injective`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Theorems 4 and 4′.
-* R. W. Carter, *Simple Groups of Lie Type*, §8.3.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Theorems 4 and 4′.
+* R. W. Carter, _Simple Groups of Lie Type_, §8.3.
 -/
 
 public section

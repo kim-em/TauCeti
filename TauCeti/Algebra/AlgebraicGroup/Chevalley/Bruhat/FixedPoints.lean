@@ -7,54 +7,62 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Bruhat.Decomposition
 public import TauCeti.GroupTheory.TitsSystem.FixedPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bruhat decomposition of the fixed points of a field endomorphism on a Chevalley datum
 
-Let `D` be a Chevalley datum, `K` a field and `σ` a ring endomorphism of `K`. Then `σ` induces an
-endomorphism of `D.points K`, and its restriction `F = D.extendedElementaryMap σ` is an
-endomorphism of the extended elementary subgroup `E = D.extendedElementarySubgroup K`. This group
-carries the Tits system `D.titsSystem K`, with `B = D.borelSubgroup K` and
-`N = D.weylSubgroup K`. This file applies `TauCeti.GroupTheory.TitsSystem.FixedPoints` to it.
+Let $`D` be a Chevalley datum, $`K` a field and $`\sigma` a ring endomorphism of $`K`. Then
+$`\sigma` induces an endomorphism of $`\operatorname{points}(D, K)`, and its restriction $`F` =
+{name}`TauCeti.DynkinType.ChevalleyDatum.extendedElementaryMap` of $`D` and $`\sigma` is an
+endomorphism of the extended elementary subgroup $`E` =
+{name}`TauCeti.DynkinType.ChevalleyDatum.extendedElementarySubgroup` of $`D` over $`K`. This group
+carries the Tits system {name}`TauCeti.DynkinType.ChevalleyDatum.titsSystem` of $`D` over $`K`, with
+$`B` = {name}`TauCeti.DynkinType.ChevalleyDatum.borelSubgroup` of $`D` over $`K` and $`N` =
+{name}`TauCeti.DynkinType.ChevalleyDatum.weylSubgroup` of $`D` over $`K`. This file applies
+{module}`TauCeti.GroupTheory.TitsSystem.FixedPoints` to it.
 
-A homomorphism of fields `K →+* L` maps `B`, `N` and every inversion subgroup `U_w` over `K` into
-the corresponding subgroup over `L`, and it maps the pinned representatives `w_α(1)` of the simple
-reflections to the pinned representatives; these facts are stated beside the definitions, in
-`TauCeti.Algebra.AlgebraicGroup.Chevalley.TitsSystem.Basic` and
-`TauCeti.Algebra.AlgebraicGroup.Chevalley.Bruhat.Decomposition`. Hence `F` fixes the pinned
-representatives, every Weyl element has a representative fixed by `F`, and `F` induces the
-identity of the Weyl group. For a fixed representative `n` of `w`, the sharp normal form
-`B n B = U_w n B` of
-`TauCeti.DynkinType.ChevalleyDatum.existsUnique_mul_mul_eq_of_mem_bruhatCell` gives
+A homomorphism of fields from $`K` to $`L` maps $`B`, $`N` and every inversion subgroup $`U_w` over
+$`K` into the corresponding subgroup over $`L`, and it maps the pinned representatives
+$`w_{\alpha}(1)` of the simple reflections to the pinned representatives; these facts are stated
+beside the definitions, in {module}`TauCeti.Algebra.AlgebraicGroup.Chevalley.TitsSystem.Basic` and
+{module}`TauCeti.Algebra.AlgebraicGroup.Chevalley.Bruhat.Decomposition`. Hence $`F` fixes the pinned
+representatives, every Weyl element has a representative fixed by $`F`, and $`F` induces the
+identity of the Weyl group. For a fixed representative $`n` of $`w`, the sharp normal form
+$`B n B = U_w n B` of
+{name}`TauCeti.DynkinType.ChevalleyDatum.existsUnique_mul_mul_eq_of_mem_bruhatCell` gives
 
-```text
+```
 (B n B)^F = U_w^F n B^F = B^F n B^F,
 ```
 
-and the fixed points of `E` are the union of these double cosets, one for each Weyl element. For
+and the fixed points of $`E` are the union of these double cosets, one for each Weyl element. For
 the Frobenius endomorphism of a field of positive characteristic this is the split case of the
 Bruhat decomposition of the fixed points of a Steinberg endomorphism; it is stated for
-`D.frobenius` in `TauCeti.Algebra.AlgebraicGroup.Chevalley.Frobenius.Bruhat`. No perfectness,
-finiteness or surjectivity hypothesis is used.
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Chevalley.Frobenius.Bruhat")}`TauCeti.DynkinType.ChevalleyDatum.frobenius`
+of $`D` in {module -checked}`TauCeti.Algebra.AlgebraicGroup.Chevalley.Frobenius.Bruhat`. No
+perfectness, finiteness or surjectivity hypothesis is used.
 
 ## Main declarations
 
-* `TauCeti.DynkinType.ChevalleyDatum.exists_mk_eq_and_extendedElementaryMap_eq` and
-  `TauCeti.DynkinType.ChevalleyDatum.weylMap_extendedElementaryMap`: fixed representatives of all
-  Weyl elements, and triviality of the induced map of the Weyl group.
-* `TauCeti.DynkinType.ChevalleyDatum.titsSystem_bruhatCell_inter_fixedSubgroup_eq_mul` and
-  `TauCeti.DynkinType.ChevalleyDatum.titsSystem_bruhatCell_inter_fixedSubgroup_eq_doubleCoset`:
+* {forward}`TauCeti.DynkinType.ChevalleyDatum.exists_mk_eq_and_extendedElementaryMap_eq` and
+  {forward}`TauCeti.DynkinType.ChevalleyDatum.weylMap_extendedElementaryMap`: fixed representatives
+  of all Weyl elements, and triviality of the induced map of the Weyl group.
+* {forward}`TauCeti.DynkinType.ChevalleyDatum.titsSystem_bruhatCell_inter_fixedSubgroup_eq_mul` and
+  {forward}`TauCeti.DynkinType.ChevalleyDatum.titsSystem_bruhatCell_inter_fixedSubgroup_eq_doubleCoset`:
   the fixed points of one cell.
-* `TauCeti.DynkinType.ChevalleyDatum.exists_mem_doubleCoset_of_extendedElementaryMap_eq` and
-  `TauCeti.DynkinType.ChevalleyDatum.exists_mem_doubleCoset_of_map_eq`: the Bruhat decomposition
-  of the fixed points, in the extended elementary subgroup and in the point group.
-* `TauCeti.DynkinType.ChevalleyDatum.fixedSubgroup_extendedElementaryMap_eq_sup`: the fixed
-  points are generated by the fixed points of `B` and of `N`.
+* {forward}`TauCeti.DynkinType.ChevalleyDatum.exists_mem_doubleCoset_of_extendedElementaryMap_eq`
+  and {forward}`TauCeti.DynkinType.ChevalleyDatum.exists_mem_doubleCoset_of_map_eq`: the Bruhat
+  decomposition of the fixed points, in the extended elementary subgroup and in the point group.
+* {forward}`TauCeti.DynkinType.ChevalleyDatum.fixedSubgroup_extendedElementaryMap_eq_sup`: the fixed
+  points are generated by the fixed points of $`B` and of $`N`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 11, Theorem 33.
-* R. W. Carter, *Simple Groups of Lie Type*, §§8.4 and 13.5.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 11, Theorem 33.
+* R. W. Carter, _Simple Groups of Lie Type_, §§8.4 and 13.5.
 -/
 
 public section
@@ -101,9 +109,10 @@ section Cell
 
 variable {n : (D.titsSystem K).subgroupN}
 
-/-- **Fixed points of a Bruhat cell under a field endomorphism.** For a representative `n` fixed
-by the induced endomorphism, the fixed points of the cell of `n` are the products `u * n * b` of
-fixed points `u` of the inversion subgroup and `b` of the Borel subgroup. -/
+/-- *Fixed points of a Bruhat cell under a field endomorphism.* For a representative {lean}`n` fixed
+by the induced endomorphism, the fixed points of the cell of {lean}`n` are the products
+$`u \cdot n \cdot b` of fixed points $`u` of the inversion subgroup and $`b` of the Borel subgroup.
+-/
 theorem titsSystem_bruhatCell_inter_fixedSubgroup_eq_mul
     (hn : D.extendedElementaryMap σ n = n) :
     (D.titsSystem K).bruhatCell (QuotientGroup.mk n) ∩
@@ -122,9 +131,9 @@ theorem titsSystem_bruhatCell_inter_fixedSubgroup_eq_mul
     (D.titsSystem_bruhatCell_mk_eq_mul K n).subset
     (D.disjoint_inversionPoints_subgroupOf_map_subgroupB_conj K n)
 
-/-- **Fixed points of a Bruhat cell under a field endomorphism.** For a representative `n` fixed
-by the induced endomorphism, the fixed points of the cell of `n` form the double coset of `n` for
-the fixed points of the Borel subgroup. -/
+/-- *Fixed points of a Bruhat cell under a field endomorphism.* For a representative {lean}`n` fixed
+by the induced endomorphism, the fixed points of the cell of {lean}`n` form the double coset of
+{lean}`n` for the fixed points of the Borel subgroup. -/
 theorem titsSystem_bruhatCell_inter_fixedSubgroup_eq_doubleCoset
     (hn : D.extendedElementaryMap σ n = n) :
     (D.titsSystem K).bruhatCell (QuotientGroup.mk n) ∩
@@ -161,11 +170,11 @@ private theorem exists_fixed_rep_bruhatCell_inter_fixedSubgroup_subset
   obtain ⟨n, rfl, hn⟩ := D.exists_mk_eq_and_extendedElementaryMap_eq σ w
   exact ⟨n, rfl, hn, (D.titsSystem_bruhatCell_inter_fixedSubgroup_eq_doubleCoset σ hn).subset⟩
 
-/-- **Bruhat decomposition of the fixed points of a field endomorphism.** Every point of the
-extended elementary subgroup fixed by the induced endomorphism lies in the double coset, for the
-fixed points of the Borel subgroup, of a fixed element of `N`. By
-`TauCeti.TitsSystem.doubleCoset_inf_fixedSubgroup_eq_iff` the class of that element in the Weyl
-group is determined. -/
+/-- *Bruhat decomposition of the fixed points of a field endomorphism.* Every point of the extended
+elementary subgroup fixed by the induced endomorphism lies in the double coset, for the fixed points
+of the Borel subgroup, of a fixed element of $`N`. By
+{name}`TauCeti.TitsSystem.doubleCoset_inf_fixedSubgroup_eq_iff` the class of that element in the
+Weyl group is determined. -/
 theorem exists_mem_doubleCoset_of_extendedElementaryMap_eq
     {g : D.extendedElementarySubgroup K} (hg : D.extendedElementaryMap σ g = g) :
     ∃ n : (D.titsSystem K).subgroupN, D.extendedElementaryMap σ n = n ∧
@@ -182,7 +191,7 @@ theorem exists_mem_doubleCoset_of_extendedElementaryMap_eq
 
 /-- The fixed points of the extended elementary subgroup under the endomorphism induced by an
 endomorphism of the field are generated by the fixed points of the Borel subgroup and of the
-subgroup `N` of the Tits system. -/
+subgroup $`N` of the Tits system. -/
 theorem fixedSubgroup_extendedElementaryMap_eq_sup :
     fixedSubgroup (D.extendedElementaryMap σ) =
       (D.titsSystem K).subgroupB ⊓ fixedSubgroup (D.extendedElementaryMap σ) ⊔
@@ -192,10 +201,10 @@ theorem fixedSubgroup_extendedElementaryMap_eq_sup :
     (fun _ ↦ D.extendedElementaryMap_mem_subgroupN σ)
     (fun w _ ↦ D.exists_fixed_rep_bruhatCell_inter_fixedSubgroup_subset σ w)
 
-/-- **Bruhat decomposition of the fixed points of a field endomorphism**, in the point group: a
-point `g` of the extended elementary subgroup fixed by the induced endomorphism is a product
-`b₁ * n * b₂` of fixed points `b₁` and `b₂` of the Borel subgroup and a fixed point `n` of the
-Weyl subgroup. -/
+/-- *Bruhat decomposition of the fixed points of a field endomorphism*, in the point group: a point
+{lean}`g` of the extended elementary subgroup fixed by the induced endomorphism is a product
+$`b_1 \cdot n \cdot b_2` of fixed points $`b_1` and $`b_2` of the Borel subgroup and a fixed point
+$`n` of the Weyl subgroup. -/
 theorem exists_mem_doubleCoset_of_map_eq {g : D.points K}
     (hg : g ∈ D.extendedElementarySubgroup K)
     (hfix : (D.pointsPresentation K).map (D.pointsPresentation K) σ g = g) :

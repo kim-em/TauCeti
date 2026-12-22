@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Center.Basic
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.Basic
 
+set_option doc.verso true
+
 /-!
 # Centers under dominant affine-group homomorphisms
 
@@ -22,12 +24,12 @@ adjoint semisimple group is a quotient by the source center. The argument retain
 centers and kernels and does not require smoothness, connectedness, or finite type.
 
 The conjugation-defect argument follows the normal-image proof in
-`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.Image`, using triviality of the action rather
-than stability of an ideal.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.Image`, using triviality of the
+action rather than stability of an ideal.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§1.k and 21, centers and adjoint groups.
+* J. S. Milne, _Algebraic Groups_ (2017), §§1.k and 21, centers and adjoint groups.
 -/
 
 public section
@@ -42,8 +44,8 @@ universe u v
 
 variable {k : Type u} [Field k] {H K L : _root_.CommHopfAlgCat.{v} k}
 
-/-- A dominant affine-group homomorphism carries the source center into the target center.
-In coordinate rings, subgroup containment reverses and the center ideal pulls back along `f`. -/
+/-- A dominant affine-group homomorphism carries the source center into the target center. In
+coordinate rings, subgroup containment reverses and the center ideal pulls back along {lean}`f`. -/
 theorem centerDefiningIdeal_le_comap (f : H ⟶ K) (hf : Function.Injective f.hom) :
     centerDefiningIdeal H ≤ (centerDefiningIdeal K).comap f.hom :=
   (centerDefiningIdeal_le_iff H _).mpr

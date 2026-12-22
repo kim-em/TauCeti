@@ -12,30 +12,35 @@ import TauCeti.Algebra.AlgebraicGroup.Chevalley.Braid.Basic
 import TauCeti.Algebra.AlgebraicGroup.Chevalley.Braid.DoubleBond
 import TauCeti.Algebra.AlgebraicGroup.Chevalley.Braid.TripleBond
 import TauCeti.Algebra.AlgebraicGroup.Chevalley.Orthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Coxeter braid relations of Chevalley Weyl representatives
 
-For a Chevalley datum of type `t` and any two nodes `i, j`, the pinned simple Weyl
-representatives `nᵢ = nᵢ(1)` and `nⱼ = nⱼ(1)` satisfy the braid relation whose length is the
-entry of the Coxeter matrix `TauCeti.DynkinType.coxeterMatrix t` at `(i, j)`: the alternating
-products of that length starting with `nᵢ` and with `nⱼ` agree. Written with Mathlib's
-`CoxeterSystem.braidWord`, this is the form of the braid relations in the Coxeter
-presentation of the Weyl group. It holds in the actual point group over every commutative
-ring, not just in a Weyl quotient.
+For a Chevalley datum of type $`t` and any two nodes $`i, j`, the pinned simple Weyl representatives
+$`n_i = n_i(1)` and $`n_j = n_j(1)` satisfy the braid relation whose length is the entry of the
+Coxeter matrix {forward_lean}`TauCeti.DynkinType.coxeterMatrix t` at $`(i, j)`: the alternating
+products of that length starting with $`n_i` and with $`n_j` agree. Written with Mathlib's
+{name}`CoxeterSystem.braidWord`, this is the form of the braid relations in the Coxeter presentation
+of the Weyl group. It holds in the actual point group over every commutative ring, not just in a
+Weyl quotient.
 
-The braid relations are the lengths `2, 3, 4, 6` at the Cartan products `0, 1, 2, 3`, proved
-in `TauCeti.Algebra.AlgebraicGroup.Chevalley.Orthogonal` and the files
-`TauCeti.Algebra.AlgebraicGroup.Chevalley.Braid.Basic`, `Braid.DoubleBond` and
-`Braid.TripleBond`, and `TauCeti.DynkinType.coxeterMatrix_apply` matches each Coxeter entry to
-its bond. The squares `nᵢ(1)² = hᵢ(-1)` are in general nontrivial torus points, so these are the
-braid relations of the Coxeter presentation, not its relations `sᵢ² = 1`.
+The braid relations are the lengths $`2, 3, 4, 6` at the Cartan products $`0, 1, 2, 3`, proved in
+{module}`TauCeti.Algebra.AlgebraicGroup.Chevalley.Orthogonal` and the files
+{module}`TauCeti.Algebra.AlgebraicGroup.Chevalley.Braid.Basic`,
+{module}`TauCeti.Algebra.AlgebraicGroup.Chevalley.Braid.DoubleBond` and
+{module}`TauCeti.Algebra.AlgebraicGroup.Chevalley.Braid.TripleBond`, and
+{name}`TauCeti.DynkinType.coxeterMatrix_apply` matches each Coxeter entry to its bond. The squares
+$`n_i(1)^2 = h_i(-1)` are in general nontrivial torus points, so these are the braid relations of
+the Coxeter presentation, not its relations $`s_i^2 = 1`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 19 and Chapter 6.
-* R. W. Carter, *Simple Groups of Lie Type*, §6.4.
-* J. Tits, *Normalisateurs de tores I. Groupes de Coxeter étendus*, J. Algebra **4** (1966),
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 19 and Chapter 6.
+* R. W. Carter, _Simple Groups of Lie Type_, §6.4.
+* J. Tits, _Normalisateurs de tores I. Groupes de Coxeter étendus_, J. Algebra *4* (1966),
   96--116.
 -/
 
@@ -45,11 +50,11 @@ namespace TauCeti.DynkinType.ChevalleyDatum
 
 variable {t : DynkinType} {ht : t.Valid} (D : ChevalleyDatum t ht)
 
-/-- **The braid relations of the pinned Weyl representatives.** For any two nodes `i, j`, the
-Weyl words of the two braid words of the Coxeter matrix at `(i, j)`, that is the alternating
-products of `nᵢ(1)` and `nⱼ(1)` of length the Coxeter matrix entry, one ending with `nⱼ(1)` and
-the other with `nᵢ(1)`, are equal in the points of the datum over every commutative ring. This
-is the analogue of `CoxeterSystem.wordProd_braidWord_eq` for the Weyl representatives. -/
+/-- *The braid relations of the pinned Weyl representatives.* For any two nodes $`i, j`, the Weyl
+words of the two braid words of the Coxeter matrix at $`(i, j)`, that is the alternating products of
+$`n_i(1)` and $`n_j(1)` of length the Coxeter matrix entry, one ending with $`n_j(1)` and the other
+with $`n_i(1)`, are equal in the points of the datum over every commutative ring. This is the
+analogue of {name}`CoxeterSystem.wordProd_braidWord_eq` for the Weyl representatives. -/
 theorem weylWord_braidWord_eq (i j : Fin t.rank) (A : Type*) [CommRing A] :
     ((CoxeterSystem.braidWord t.coxeterMatrix i j).map
         fun k => D.weylElement (t.simpleIndex ht k) A 1).prod =

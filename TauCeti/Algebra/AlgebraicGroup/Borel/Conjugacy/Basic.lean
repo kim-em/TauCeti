@@ -10,6 +10,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Borel.Reduction
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Conjugation
 import TauCeti.Algebra.AlgebraicGroup.Smooth.PerfectField
 
+set_option doc.verso true
+
 /-!
 # Reducing Borel conjugacy to smooth connected affine groups
 
@@ -23,14 +25,17 @@ group is neither reduced nor connected. Consequently, to prove conjugacy of Bore
 of all finite-type affine groups, it suffices to prove it for smooth connected groups.
 The smooth connected conjugacy theorem is a hypothesis here, not a conclusion.
 
-The construction uses `HopfIdeal.identityComponent_le_of_le` and
-`HopfIdeal.reduction_le_of_isReduced_quotient`; transfer uses
-`HopfIdeal.exists_conjugate_eq_comapOfSurjective`.
+The construction uses
+{name (full := TauCeti.HopfIdeal.identityComponent_le_of_le)}`HopfIdeal.identityComponent_le_of_le`
+and
+{name (full := TauCeti.HopfIdeal.reduction_le_of_isReduced_quotient)}`HopfIdeal.reduction_le_of_isReduced_quotient`;
+transfer uses
+{name (full := TauCeti.HopfIdeal.exists_conjugate_eq_comapOfSurjective)}`HopfIdeal.exists_conjugate_eq_comapOfSurjective`.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), §11.1.
-* J. S. Milne, *Algebraic Groups* (2017), §17.a.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), §11.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §17.a.
 -/
 
 public section
@@ -61,7 +66,7 @@ theorem exists_conjugate_eq_of_isBorelOverAlgClosed_of_quotient
   simpa only [comapOfSurjective_map_mkBialgHom hPI,
     comapOfSurjective_map_mkBialgHom hPJ] using h
 
-/-- **Borel conjugacy reduces to smooth connected affine groups.** Over an algebraically
+/-- *Borel conjugacy reduces to smooth connected affine groups.* Over an algebraically
 closed field, a conjugacy theorem for all smooth geometrically connected finite-type affine
 groups implies conjugacy for every finite-type affine group, including nonreduced and
 disconnected ones. The conjugating point comes from the reduced identity component. -/

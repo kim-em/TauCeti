@@ -11,6 +11,9 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Coinvariants.ShortExact
 import TauCeti.Algebra.AlgebraicGroup.Center.Functoriality
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Coinvariants.Takeuchi.Kernel
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.Preimage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The represented center quotient of an affine group of finite type
@@ -28,31 +31,32 @@ canonically the represented quotient; the comparison commutes with the quotient 
 is unique with that property.
 
 The functor of points of the represented quotient is identified with the fppf center quotient of
-`TauCeti.CommHopfAlgCat.centerQuotientFppfSheaf`, compatibly with the quotient projections.
+{name}`TauCeti.CommHopfAlgCat.centerQuotientFppfSheaf`, compatibly with the quotient projections.
 
 ## Main declarations
 
-* `TauCeti.FiniteTypeCommHopfAlgCat.centerQuotient`: the finite-type coordinate Hopf
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.centerQuotient`: the finite-type coordinate Hopf
   algebra of the quotient by the center.
-* `TauCeti.FiniteTypeCommHopfAlgCat.centerQuotientι`: the coordinate inclusion representing
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.centerQuotientι`: the coordinate inclusion representing
   the center-quotient projection.
-* `TauCeti.FiniteTypeCommHopfAlgCat.kernelHopfIdeal_centerQuotientι_eq`: the kernel of the
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.kernelHopfIdeal_centerQuotientι_eq`: the kernel of the
   center-quotient projection is the scheme-theoretic center.
-* `TauCeti.FiniteTypeCommHopfAlgCat.isCentralIsogeny_centerQuotientι_of_moduleFinite`: the
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.isCentralIsogeny_centerQuotientι_of_moduleFinite`: the
   projection is a central isogeny when the center is finite.
-* `TauCeti.FiniteTypeCommHopfAlgCat.liftCenterQuotient`: the universal factorization through
-  the represented center quotient.
-* `TauCeti.FiniteTypeCommHopfAlgCat.isIso_liftCenterQuotient_of_faithfullyFlat`: recognition
-  of the quotient by its kernel and faithful flatness.
-* `TauCeti.FiniteTypeCommHopfAlgCat.centerQuotientIsoOfIsCentralIsogeny`: the target of a
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.liftCenterQuotient`: the universal factorization
+  through the represented center quotient.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.isIso_liftCenterQuotient_of_faithfullyFlat`:
+  recognition of the quotient by its kernel and faithful flatness.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.centerQuotientIsoOfIsCentralIsogeny`: the target of a
   central isogeny onto a group with trivial center is the represented center quotient.
-* `TauCeti.FiniteTypeCommHopfAlgCat.centerQuotientFppfIso`: representability of the fppf
-  center quotient by `centerQuotient`.
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.centerQuotientFppfIso`: representability of the fppf
+  center quotient by
+  {forward (full := TauCeti.FiniteTypeCommHopfAlgCat.centerQuotient)}`centerQuotient`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§5.c and 21.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §§15–16.
+* J. S. Milne, _Algebraic Groups_ (2017), §§5.c and 21.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §§15–16.
 -/
 
 public section
@@ -112,7 +116,7 @@ theorem isCentralIsogeny_centerQuotientι_of_moduleFinite
     (CommHopfAlgCat.isCentral_centerDefiningIdeal H.obj) hfin
 
 /-- The fppf quotient of a finite-type affine group over a field by its center is represented by
-`centerQuotient`. The group need not be reduced. -/
+{name}`centerQuotient`. The group need not be reduced. -/
 noncomputable def centerQuotientFppfIso :
     CommHopfAlgCat.centerQuotientFppfSheaf H.obj ≅
       CommHopfAlgCat.pointsFppfGroupObject H.centerQuotient.obj :=

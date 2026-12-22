@@ -14,6 +14,9 @@ import TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.Solvability
 import TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.StabilizerDimension
 import TauCeti.Algebra.AlgebraicGroup.Smooth.PerfectField
 import TauCeti.RingTheory.KrullDimension.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dimension bound for solvable closed subgroups
@@ -28,26 +31,26 @@ candidate into the prescribed Borel, and conjugation preserves dimension through
 Hopf-algebra isomorphism.
 
 Combined with the dimension formula for projective orbits, the bound gives a closedness criterion
-for orbits: if every line of a closed set `Z` of projective space has a stabilizer with solvable
-rational points, then the orbit in `Z` of a line whose stabilizer contains a Borel subgroup has
-minimal dimension among the orbits in `Z`, so it is closed and its orbit scheme is proper.
-Applied with `Z` the whole projective space, the criterion shows that for a group `G` with solvable
-rational points the quotient by a closed subgroup containing a Borel subgroup is proper. This is
-the solvable base case of the completeness of `G/B`
-(`TauCeti.HopfIdeal.IsBorelOverAlgClosed.isProper_hom`).
+for orbits: if every line of a closed set $`Z` of projective space has a stabilizer with solvable
+rational points, then the orbit in $`Z` of a line whose stabilizer contains a Borel subgroup has
+minimal dimension among the orbits in $`Z`, so it is closed and its orbit scheme is proper. Applied
+with $`Z` the whole projective space, the criterion shows that for a group $`G` with solvable
+rational points the quotient by a closed subgroup containing a Borel subgroup is proper. This is the
+solvable base case of the completeness of $`G/B`
+({name (scope := "TauCeti.Algebra.AlgebraicGroup.Borel.CompleteQuotient")}`TauCeti.HopfIdeal.IsBorelOverAlgClosed.isProper_hom`).
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.IsBorelOverAlgClosed.ringKrullDim_quotient_le`: the dimension bound for
-  arbitrary closed subgroups with solvable rational points.
-* `TauCeti.HopfIdeal.IsBorelOverAlgClosed.isProper_projectiveOrbitToSpec_of_forall_mem_isSolvable`:
+* {forward}`TauCeti.HopfIdeal.IsBorelOverAlgClosed.ringKrullDim_quotient_le`: the dimension bound
+  for arbitrary closed subgroups with solvable rational points.
+* {forward}`TauCeti.HopfIdeal.IsBorelOverAlgClosed.isProper_projectiveOrbitToSpec_of_forall_mem_isSolvable`:
   an orbit whose stabilizer contains a Borel subgroup, inside a closed set of lines with solvable
   stabilizers, is proper.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §21.3.
-* J. S. Milne, *Algebraic Groups* (2017), §17.a and Theorem 17.9.
+* J. E. Humphreys, _Linear Algebraic Groups_, §21.3.
+* J. S. Milne, _Algebraic Groups_ (2017), §17.a and Theorem 17.9.
 -/
 
 public section
@@ -107,12 +110,12 @@ theorem IsBorelOverAlgClosed.ringKrullDim_quotient_le {B : HopfIdeal k H}
         (CommHopfAlgCat.quotientMapOfLe H.obj hg).hom.toAlgHom.toRingHom
         (CommHopfAlgCat.quotientMapOfLe_surjective H.obj hg)
 
-/-- **An orbit with a Borel subgroup in its stabilizer is proper.** Let `B` be a Borel subgroup of
-a reduced affine group of finite type over an algebraically closed field, and let `D` cut out the
-stabilizer of a line `[m]`, with `D ≤ B` as Hopf ideals: the Borel subgroup cut out by `B` lies in
-the stabilizer, so `B` fixes `[m]`. If the orbit of `[m]` lies in a closed subset `Z` of
-projective space every line of which has a stabilizer with solvable rational points, then the
-orbit scheme of `[m]` is proper over the base field. -/
+/-- *An orbit with a Borel subgroup in its stabilizer is proper.* Let {lean}`B` be a Borel subgroup
+of a reduced affine group of finite type over an algebraically closed field, and let {lean}`D` cut
+out the stabilizer of a line $`[m]`, with $`D \le B` as Hopf ideals: the Borel subgroup cut out by
+{lean}`B` lies in the stabilizer, so {lean}`B` fixes $`[m]`. If the orbit of $`[m]` lies in a closed
+subset {lean}`Z` of projective space every line of which has a stabilizer with solvable rational
+points, then the orbit scheme of $`[m]` is proper over the base field. -/
 theorem IsBorelOverAlgClosed.isProper_projectiveOrbitToSpec_of_forall_mem_isSolvable
     [IsReduced H] {M : Type u} [AddCommGroup M] [Module k M] [Comodule k H M] [Module.Finite k M]
     {B : HopfIdeal k H} (hB : IsBorelOverAlgClosed k H B)

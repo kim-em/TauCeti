@@ -13,61 +13,76 @@ import TauCeti.Algebra.AlgebraicGroup.AntidiagonalSpecialOrthogonal.UpperTriangu
 import TauCeti.Algebra.AlgebraicGroup.AntidiagonalSpecialOrthogonal.UpperTriangular.Connected
 import TauCeti.Algebra.AlgebraicGroup.AntidiagonalSpecialOrthogonal.UpperTriangular.Smooth
 import TauCeti.Algebra.AlgebraicGroup.Smooth.GeometricallyReduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Borel subgroups of `SO_l^J`
+# Borel subgroups of $`\operatorname{SO}_l^J`
 
-Let `J_l` be the antidiagonal matrix and `SO_l^J = {g ∈ SL_l : g J_l gᵀ = J_l}`
-(`TauCeti.AntidiagonalSpecialOrthogonal`). This file shows that the upper triangular subgroup of
-`SO_l^J` is a Borel subgroup wherever `2` is invertible.
+Let $`J_l` be the antidiagonal matrix and
+$`\operatorname{SO}_l^J = \{g \in \operatorname{SL}_l : g J_l g^T = J_l\}`
+({forward}`TauCeti.AntidiagonalSpecialOrthogonal`). This file shows that the upper triangular
+subgroup of $`\operatorname{SO}_l^J` is a Borel subgroup wherever $`2` is invertible.
 
-The ambient group of the Borel statements is `SO_l^J` itself, so the upper triangular subgroup is
-described by a Hopf ideal of the coordinate Hopf algebra `O(SO_l^J)`:
-`TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular.orthogonalHopfIdeal`, the image of the
-upper triangular Hopf ideal of `GL_l` under restriction of functions `O(GL_l) → O(SO_l^J)`. Its
-inverse image in `O(GL_l)` is the defining Hopf ideal
-`TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular.definingHopfIdeal`, so its quotient is the
-coordinate Hopf algebra of the upper triangular subgroup, which is smooth, geometrically
-connected, and has solvable geometric points away from characteristic two. It is therefore a
-Borel candidate.
+The ambient group of the Borel statements is $`\operatorname{SO}_l^J` itself, so the upper
+triangular subgroup is described by a Hopf ideal of the coordinate Hopf algebra
+$`O(\operatorname{SO}_l^J)`:
+{name}`TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular.orthogonalHopfIdeal`, the image of the
+upper triangular Hopf ideal of $`\operatorname{GL}_l` under restriction of functions
+$`O(\operatorname{GL}_l) \to O(\operatorname{SO}_l^J)`. Its inverse image in
+$`O(\operatorname{GL}_l)` is the defining Hopf ideal
+{name}`TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular.definingHopfIdeal`, so its quotient is
+the coordinate Hopf algebra of the upper triangular subgroup, which is smooth, geometrically
+connected, and has solvable geometric points away from characteristic two. It is therefore a Borel
+candidate.
 
-Over an algebraically closed field in which `2` is invertible, every reduced, connected, solvable
-closed subgroup of `SO_l^J` is contained in a conjugate of the upper triangular subgroup by a
-rational point of `SO_l^J`: its inverse image in `GL_l` is such a subgroup contained in `SO_l^J`,
-and `TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular.exists_conjugate_definingHopfIdeal_le`
-conjugates it into the upper triangular subgroup by a point of `SO_l^J`. The general results of
-`TauCeti.Algebra.AlgebraicGroup.Borel.Conjugation` then make the upper triangular subgroup a Borel
-subgroup, identify the Borel subgroups with its conjugates, and show that any two of them are
-conjugate. The Hopf ideal commutes with base change, so the upper triangular subgroup is a Borel
-subgroup of `SO_l^J` over every commutative ring in which `2` is invertible, and in particular
-over every field of characteristic not two.
+Over an algebraically closed field in which $`2` is invertible, every reduced, connected, solvable
+closed subgroup of $`\operatorname{SO}_l^J` is contained in a conjugate of the upper triangular
+subgroup by a rational point of $`\operatorname{SO}_l^J`: its inverse image in
+$`\operatorname{GL}_l` is such a subgroup contained in $`\operatorname{SO}_l^J`, and
+{name}`TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular.exists_conjugate_definingHopfIdeal_le`
+conjugates it into the upper triangular subgroup by a point of $`\operatorname{SO}_l^J`. The general
+results of {module}`TauCeti.Algebra.AlgebraicGroup.Borel.Conjugation` then make the upper triangular
+subgroup a Borel subgroup, identify the Borel subgroups with its conjugates, and show that any two
+of them are conjugate. The Hopf ideal commutes with base change, so the upper triangular subgroup is
+a Borel subgroup of $`\operatorname{SO}_l^J` over every commutative ring in which $`2` is
+invertible, and in particular over every field of characteristic not two.
 
 ## Main declarations
 
-In the namespace `TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular`:
+In the namespace TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular:
 
-* `map_baseChangeHopfIdeal_orthogonalHopfIdeal`: the Hopf ideal `orthogonalHopfIdeal` of the upper
-  triangular subgroup commutes with base change along any `R → K`.
-* `exists_conjugate_orthogonalHopfIdeal_le`: a reduced, connected, solvable closed subgroup of
-  `SO_l^J` is contained in a conjugate of the upper triangular subgroup.
-* `isBorelCandidate_orthogonalHopfIdeal`: the upper triangular subgroup is smooth, geometrically
-  connected, and geometrically solvable.
-* `isBorelOverAlgClosed_iff_exists_eq_conjugate`: over an algebraically closed field, the Borel
-  subgroups of `SO_l^J` are exactly the conjugates of the upper triangular subgroup.
-* `exists_conjugate_eq_of_isBorelOverAlgClosed`: any two Borel subgroups of `SO_l^J` over an
-  algebraically closed field of characteristic not two are conjugate.
-* `isBorelOver_orthogonalHopfIdeal`: the upper triangular subgroup is a Borel subgroup of
-  `SO_l^J` over every commutative ring in which `2` is invertible.
-* `isBorel_orthogonalHopfIdeal`: the upper triangular subgroup is a Borel subgroup of `SO_l^J`
-  over every field of characteristic not two.
+* {forward (full := TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular.map_baseChangeHopfIdeal_orthogonalHopfIdeal)}`map_baseChangeHopfIdeal_orthogonalHopfIdeal`:
+  the Hopf ideal
+  {forward_lean (ns := TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular)}`orthogonalHopfIdeal`
+  of the upper triangular subgroup commutes with base change along any $`R \to K`.
+* {forward (full := TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular.exists_conjugate_orthogonalHopfIdeal_le)}`exists_conjugate_orthogonalHopfIdeal_le`:
+  a reduced, connected, solvable closed subgroup of $`\operatorname{SO}_l^J` is contained in a
+  conjugate of the upper triangular subgroup.
+* {forward (full := TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular.isBorelCandidate_orthogonalHopfIdeal)}`isBorelCandidate_orthogonalHopfIdeal`:
+  the upper triangular subgroup is smooth, geometrically connected, and geometrically solvable.
+* {forward (full := TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular.isBorelOverAlgClosed_iff_exists_eq_conjugate)}`isBorelOverAlgClosed_iff_exists_eq_conjugate`:
+  over an algebraically closed field, the Borel subgroups of $`\operatorname{SO}_l^J` are exactly
+  the conjugates of the upper triangular subgroup.
+* {forward (full := TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular.exists_conjugate_eq_of_isBorelOverAlgClosed)}`exists_conjugate_eq_of_isBorelOverAlgClosed`:
+  any two Borel subgroups of $`\operatorname{SO}_l^J` over an algebraically closed field of
+  characteristic not two are conjugate.
+* {forward (full := TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular.isBorelOver_orthogonalHopfIdeal)}`isBorelOver_orthogonalHopfIdeal`:
+  the upper triangular subgroup is a Borel subgroup of $`\operatorname{SO}_l^J` over every
+  commutative ring in which $`2` is invertible.
+* {forward (full := TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular.isBorel_orthogonalHopfIdeal)}`isBorel_orthogonalHopfIdeal`:
+  the upper triangular subgroup is a Borel subgroup of $`\operatorname{SO}_l^J` over every field of
+  characteristic not two.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), Theorem 11.1 and §23.
-* J. S. Milne, *Algebraic Groups* (2017), Section 17.a and §24.6.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), Theorem 11.1 and §23.
+* J. S. Milne, _Algebraic Groups_ (2017), Section 17.a and §24.6.
 * The argument follows the special-linear case in
-  `TauCeti.Algebra.AlgebraicGroup.SpecialLinear.UpperTriangular.Borel` and the symplectic case in
-  `TauCeti.Algebra.AlgebraicGroup.Symplectic.IsotropicFlag.Borel`.
+  {module -checked}`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.UpperTriangular.Borel` and the
+  symplectic case in
+  {module -checked}`TauCeti.Algebra.AlgebraicGroup.Symplectic.IsotropicFlag.Borel`.
 -/
 
 public section
@@ -88,8 +103,8 @@ section BaseChange
 
 variable (R : Type u) (K : Type max u v) [CommRing R] [CommRing K] [Algebra R K] (l : ℕ)
 
-/-- The base-change isomorphism of `O(SO_l^J)` carries the scalar extension of the Hopf ideal of
-the upper triangular subgroup to the corresponding Hopf ideal over the new base. -/
+/-- The base-change isomorphism of $`O(\operatorname{SO}_l^J)` carries the scalar extension of the
+Hopf ideal of the upper triangular subgroup to the corresponding Hopf ideal over the new base. -/
 @[simp]
 theorem map_baseChangeHopfIdeal_orthogonalHopfIdeal :
     (CommHopfAlgCat.baseChangeHopfIdeal (K := K) (orthogonalHopfIdeal R l)).map
@@ -116,9 +131,10 @@ section Triangularization
 
 variable {k : Type u} [Field k] [IsAlgClosed k] [Invertible (2 : k)] {l : ℕ}
 
-/-- **Every reduced, connected, solvable closed subgroup of `SO_l^J` is contained in a conjugate
-of the upper triangular subgroup** by a rational point of `SO_l^J`, over an algebraically closed
-field in which `2` is invertible. The inequality of Hopf ideals reverses subgroup containment. -/
+/-- *Every reduced, connected, solvable closed subgroup of $`\operatorname{SO}_l^J` is contained in
+a conjugate of the upper triangular subgroup* by a rational point of $`\operatorname{SO}_l^J`, over
+an algebraically closed field in which $`2` is invertible. The inequality of Hopf ideals reverses
+subgroup containment. -/
 theorem exists_conjugate_orthogonalHopfIdeal_le
     (I : HopfIdeal k (AntidiagonalSpecialOrthogonal.coordinateHopfAlgebra k l))
     [IsReduced
@@ -169,8 +185,8 @@ section Borel
 
 variable (k : Type u) [Field k] [Invertible (2 : k)] (l : ℕ)
 
-/-- The upper triangular subgroup of `SO_l^J` is a Borel candidate over every field of
-characteristic not two: it is smooth, geometrically connected, and geometrically solvable. -/
+/-- The upper triangular subgroup of $`\operatorname{SO}_l^J` is a Borel candidate over every field
+of characteristic not two: it is smooth, geometrically connected, and geometrically solvable. -/
 theorem isBorelCandidate_orthogonalHopfIdeal :
     HopfIdeal.IsBorelCandidate k
       (FiniteTypeCommHopfAlgCat.of k (AntidiagonalSpecialOrthogonal.coordinateHopfAlgebra k l))
@@ -191,7 +207,7 @@ theorem isBorelCandidate_orthogonalHopfIdeal :
 variable {k l}
 
 /-- Over an algebraically closed field of characteristic not two, every Borel subgroup of
-`SO_l^J` is contained in a conjugate of the upper triangular subgroup. -/
+$`\operatorname{SO}_l^J` is contained in a conjugate of the upper triangular subgroup. -/
 private theorem exists_conjugate_orthogonalHopfIdeal_le_of_isBorelOverAlgClosed [IsAlgClosed k]
     (I : HopfIdeal k (AntidiagonalSpecialOrthogonal.coordinateHopfAlgebra k l))
     (hI : HopfIdeal.IsBorelOverAlgClosed k
@@ -207,9 +223,9 @@ private theorem exists_conjugate_orthogonalHopfIdeal_le_of_isBorelOverAlgClosed 
     hIcandidate.geometricallySolvable
 
 variable (k l) in
-/-- **The upper triangular subgroup of `SO_l^J` is a Borel subgroup over an algebraically closed
-field of characteristic not two**: it is maximal among smooth, connected, solvable closed
-subgroups. -/
+/-- *The upper triangular subgroup of $`\operatorname{SO}_l^J` is a Borel subgroup over an
+algebraically closed field of characteristic not two*: it is maximal among smooth, connected,
+solvable closed subgroups. -/
 theorem isBorelOverAlgClosed_orthogonalHopfIdeal [IsAlgClosed k] :
     HopfIdeal.IsBorelOverAlgClosed k
       (FiniteTypeCommHopfAlgCat.of k (AntidiagonalSpecialOrthogonal.coordinateHopfAlgebra k l))
@@ -218,9 +234,10 @@ theorem isBorelOverAlgClosed_orthogonalHopfIdeal [IsAlgClosed k] :
     (isBorelCandidate_orthogonalHopfIdeal k l)
     exists_conjugate_orthogonalHopfIdeal_le_of_isBorelOverAlgClosed
 
-/-- **The Borel subgroups of `SO_l^J` over an algebraically closed field of characteristic not
-two are exactly the conjugates of the upper triangular subgroup.** The equality is an equality of
-Hopf ideals, hence of closed subgroup schemes, rather than only of their rational points. -/
+/-- *The Borel subgroups of $`\operatorname{SO}_l^J` over an algebraically closed field of
+characteristic not two are exactly the conjugates of the upper triangular subgroup.* The equality is
+an equality of Hopf ideals, hence of closed subgroup schemes, rather than only of their rational
+points. -/
 theorem isBorelOverAlgClosed_iff_exists_eq_conjugate [IsAlgClosed k]
     (I : HopfIdeal k (AntidiagonalSpecialOrthogonal.coordinateHopfAlgebra k l)) :
     HopfIdeal.IsBorelOverAlgClosed k
@@ -232,8 +249,8 @@ theorem isBorelOverAlgClosed_iff_exists_eq_conjugate [IsAlgClosed k]
     (isBorelCandidate_orthogonalHopfIdeal k l)
     exists_conjugate_orthogonalHopfIdeal_le_of_isBorelOverAlgClosed I
 
-/-- **Any two Borel subgroups of `SO_l^J` over an algebraically closed field of characteristic
-not two are conjugate** by a rational point of `SO_l^J`. -/
+/-- *Any two Borel subgroups of $`\operatorname{SO}_l^J` over an algebraically closed field of
+characteristic not two are conjugate* by a rational point of $`\operatorname{SO}_l^J`. -/
 theorem exists_conjugate_eq_of_isBorelOverAlgClosed
     {I J : HopfIdeal k (AntidiagonalSpecialOrthogonal.coordinateHopfAlgebra k l)}
     (hI : HopfIdeal.IsBorelOverAlgClosed k
@@ -252,9 +269,9 @@ theorem exists_conjugate_eq_of_isBorelOverAlgClosed
 end Borel
 
 variable (R : Type u) [CommRing R] [Invertible (2 : R)] (l : ℕ) in
-/-- **The upper triangular subgroup of `SO_l^J` is a Borel subgroup over every commutative ring in
-which `2` is invertible**: it is smooth over the base, and on every geometric fiber it is the
-upper triangular Borel subgroup of `SO_l^J`. -/
+/-- *The upper triangular subgroup of $`\operatorname{SO}_l^J` is a Borel subgroup over every
+commutative ring in which $`2` is invertible*: it is smooth over the base, and on every geometric
+fiber it is the upper triangular Borel subgroup of $`\operatorname{SO}_l^J`. -/
 theorem isBorelOver_orthogonalHopfIdeal :
     HopfIdeal.IsBorelOver R (AntidiagonalSpecialOrthogonal.coordinateHopfAlgebra R l)
       (orthogonalHopfIdeal R l) := by
@@ -280,8 +297,8 @@ theorem isBorelOver_orthogonalHopfIdeal :
     (isBorelOverAlgClosed_orthogonalHopfIdeal k l)
 
 variable (k : Type u) [Field k] [Invertible (2 : k)] (l : ℕ) in
-/-- **The upper triangular subgroup of `SO_l^J` is a Borel subgroup over every field of
-characteristic not two.** Its base change to an algebraic closure is smooth, connected, solvable,
+/-- *The upper triangular subgroup of $`\operatorname{SO}_l^J` is a Borel subgroup over every field
+of characteristic not two.* Its base change to an algebraic closure is smooth, connected, solvable,
 and maximal among closed subgroups with those properties. -/
 theorem isBorel_orthogonalHopfIdeal :
     HopfIdeal.IsBorel k (AntidiagonalSpecialOrthogonal.coordinateHopfAlgebra k l)

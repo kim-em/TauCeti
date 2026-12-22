@@ -16,56 +16,66 @@ import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.StandardComodule
 import TauCeti.Algebra.AlgebraicGroup.Solvable.MaximalIsotropic
 import TauCeti.Algebra.Coalgebra.Comodule.Flag.Extension
 import TauCeti.Data.Fin.Rev
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Conjugating connected solvable subgroups of `SO_l^J` into the upper triangular subgroup
+# Conjugating connected solvable subgroups of $`\operatorname{SO}_l^J` into the upper triangular
+subgroup
 
-Let `J_l` be the antidiagonal matrix and `SO_l^J = {g ∈ SL_l : g J_l gᵀ = J_l}`
-(`TauCeti.AntidiagonalSpecialOrthogonal`). Over an algebraically closed field in which `2` is
-invertible, every reduced, connected, solvable closed subgroup of `GL_l` contained in `SO_l^J` is
-contained in a conjugate, by a rational point of `SO_l^J`, of the upper triangular subgroup of
-`SO_l^J` (`TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular.definingHopfIdeal`). In Hopf
+Let $`J_l` be the antidiagonal matrix and
+$`\operatorname{SO}_l^J = \{g \in \operatorname{SL}_l : g J_l g^T = J_l\}`
+(TauCeti.AntidiagonalSpecialOrthogonal). Over an algebraically closed field in which $`2` is
+invertible, every reduced, connected, solvable closed subgroup of $`\operatorname{GL}_l` contained
+in $`\operatorname{SO}_l^J` is contained in a conjugate, by a rational point of
+$`\operatorname{SO}_l^J`, of the upper triangular subgroup of $`\operatorname{SO}_l^J`
+({name}`TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular.definingHopfIdeal`). In Hopf
 coordinates containment of closed subgroups is reversed, so the conclusion reads
-`(definingHopfIdeal k l).conjugate g ≤ I`. This is the conjugation step in the proof that the
-upper triangular subgroup is a Borel subgroup of `SO_l^J`.
+$`\operatorname{conjugate}(\operatorname{definingHopfIdeal}(k, l), g) \le I`. This is the
+conjugation step in the proof that the upper triangular subgroup is a Borel subgroup of
+$`\operatorname{SO}_l^J`.
 
-The proof restricts the standard representation `k^l` to the subgroup. The symmetric form
-`x ↦ y ↦ xᵀ J_l y` is invariant, so the subgroup preserves a totally isotropic subspace `N` of
-dimension `l / 2` (`LinearMap.BilinForm.IsRefl.exists_maximal_isotropic_subcomodule_of_isSolvable`),
-and the Lie--Kolchin theorem gives a basis of `N` in which the subgroup acts by upper triangular
-matrices. That basis extends to a basis of `k^l` in which the form has Gram matrix `J_l`
-(`TauCeti.AntidiagonalSpecialOrthogonal.exists_basis_toMatrix_eq_formMatrix_castLE_eq`). In the
-extended basis the generic point of the subgroup has upper triangular first `l / 2` columns, and
-a matrix of `O_l^J` of this shape is upper triangular
-(`TauCeti.AntidiagonalSpecialOrthogonal.isUpperTriangular_iff_of_mul_formMatrix_mul_transpose`).
+The proof restricts the standard representation $`k^l` to the subgroup. The symmetric form
+$`x \mapsto y \mapsto x^T J_l y` is invariant, so the subgroup preserves a totally isotropic
+subspace $`N` of dimension $`l / 2`
+({name}`LinearMap.BilinForm.IsRefl.exists_maximal_isotropic_subcomodule_of_isSolvable`), and the
+Lie--Kolchin theorem gives a basis of $`N` in which the subgroup acts by upper triangular matrices.
+That basis extends to a basis of $`k^l` in which the form has Gram matrix $`J_l`
+({name}`TauCeti.AntidiagonalSpecialOrthogonal.exists_basis_toMatrix_eq_formMatrix_castLE_eq`). In
+the extended basis the generic point of the subgroup has upper triangular first $`l / 2` columns,
+and a matrix of $`O_l^J` of this shape is upper triangular
+({name}`TauCeti.AntidiagonalSpecialOrthogonal.isUpperTriangular_iff_of_mul_formMatrix_mul_transpose`).
 
-The change of basis matrix `P` lies in `O_l^J`, so its determinant is `±1`. If it is `-1`, it is
-corrected to a point of `SO_l^J` without leaving the upper triangular subgroup: for odd `l`
-replace `P` by `-P`, which acts trivially by conjugation; for even `l ≥ 2` compose with the swap
-of the two middle basis vectors, which lies in `O_l^J`, has determinant `-1`, and normalizes the
-upper triangular subgroup of `SO_l^J`
-(`TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular.conj_swap_mem_pointsSubgroup`).
+The change of basis matrix $`P` lies in $`O_l^J`, so its determinant is $`\pm1`. If it is $`-1`, it
+is corrected to a point of $`\operatorname{SO}_l^J` without leaving the upper triangular subgroup:
+for odd $`l` replace $`P` by $`-P`, which acts trivially by conjugation; for even $`l \ge 2` compose
+with the swap of the two middle basis vectors, which lies in $`O_l^J`, has determinant $`-1`, and
+normalizes the upper triangular subgroup of $`\operatorname{SO}_l^J`
+({name}`TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular.conj_swap_mem_pointsSubgroup`).
 
 ## Main declarations
 
-In the namespace `TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular`:
+In the namespace TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular:
 
-* `exists_map_inv_mul_mul_map_mem_pointsSubgroup` (Lie--Kolchin for `SO_l^J`-valued points): a
-  point of `SO_l^J` with values in the coordinate algebra of a reduced connected solvable group is
-  conjugated into the upper triangular subgroup by a rational point of `SO_l^J`.
-* `exists_map_inv_mul_mul_map_mem_pointsSubgroup_of_mem_constantForm`: a conjugation by a point
-  of `O_l^J` into the upper triangular subgroup of `SO_l^J` can be replaced by one by a point of
-  `SO_l^J`.
-* `exists_conjugate_definingHopfIdeal_le`: a reduced, connected, solvable closed subgroup of
-  `GL_l` contained in `SO_l^J` is contained in a conjugate of the upper triangular subgroup of
-  `SO_l^J` by a rational point of `SO_l^J`.
+* {forward (full := TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular.exists_map_inv_mul_mul_map_mem_pointsSubgroup)}`exists_map_inv_mul_mul_map_mem_pointsSubgroup`
+  (Lie--Kolchin for $`\operatorname{SO}_l^J`-valued points): a point of $`\operatorname{SO}_l^J`
+  with values in the coordinate algebra of a reduced connected solvable group is conjugated into the
+  upper triangular subgroup by a rational point of $`\operatorname{SO}_l^J`.
+* {forward (full := TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular.exists_map_inv_mul_mul_map_mem_pointsSubgroup_of_mem_constantForm)}`exists_map_inv_mul_mul_map_mem_pointsSubgroup_of_mem_constantForm`:
+  a conjugation by a point of $`O_l^J` into the upper triangular subgroup of
+  $`\operatorname{SO}_l^J` can be replaced by one by a point of $`\operatorname{SO}_l^J`.
+* {forward (full := TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular.exists_conjugate_definingHopfIdeal_le)}`exists_conjugate_definingHopfIdeal_le`:
+  a reduced, connected, solvable closed subgroup of $`\operatorname{GL}_l` contained in
+  $`\operatorname{SO}_l^J` is contained in a conjugate of the upper triangular subgroup of
+  $`\operatorname{SO}_l^J` by a rational point of $`\operatorname{SO}_l^J`.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), Theorem 11.1 and §23.
-* J. S. Milne, *Algebraic Groups* (2017), Section 17.a and §24.6.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), Theorem 11.1 and §23.
+* J. S. Milne, _Algebraic Groups_ (2017), Section 17.a and §24.6.
 * The argument follows the symplectic case in
-  `TauCeti.Algebra.AlgebraicGroup.Symplectic.IsotropicFlag.Borel`.
+  {module -checked}`TauCeti.Algebra.AlgebraicGroup.Symplectic.IsotropicFlag.Borel`.
 -/
 
 public section
@@ -87,9 +97,9 @@ section Form
 
 variable {Q : Type v} [CommRing Q] [HopfAlgebra k Q]
 
-/-- If the `Q`-valued point `π` of `GL_l` lies in `SO_l^J`, the form `x ↦ y ↦ xᵀ J_l y` is
-invariant under the rational points of `Q` acting on the standard representation corestricted
-along `π`. -/
+/-- If the {lean}`Q`-valued point {lean}`π` of $`\operatorname{GL}_l` lies in
+$`\operatorname{SO}_l^J`, the form $`x \mapsto y \mapsto x^T J_l y` is invariant under the rational
+points of {lean}`Q` acting on the standard representation corestricted along {lean}`π`. -/
 private theorem isInvariantForm_toBilin'_formMatrix
     (π : GeneralLinear.coordinateHopfAlgebra k l →ₐc[k] Q)
     (hπ : GeneralLinear.pointsMulEquiv l
@@ -129,9 +139,10 @@ section Triangularization
 
 variable {Q : Type v} [CommRing Q] [HopfAlgebra k Q]
 
-/-- **Correcting the determinant.** Let `2` be invertible in `k`. If conjugation by a rational
-point `P₀` of `O_l^J` takes a matrix `x` with entries in a `k`-algebra `A` into the upper
-triangular subgroup of `SO_l^J`, so does conjugation by some rational point of `SO_l^J`. -/
+/-- *Correcting the determinant.* Let $`2` be invertible in {lean}`k`. If conjugation by a rational
+point {lean}`P₀` of $`O_l^J` takes a matrix {lean}`x` with entries in a {lean}`k`-algebra {lean}`A`
+into the upper triangular subgroup of $`\operatorname{SO}_l^J`, so does conjugation by some rational
+point of $`\operatorname{SO}_l^J`. -/
 theorem exists_map_inv_mul_mul_map_mem_pointsSubgroup_of_mem_constantForm [Invertible (2 : k)]
     {A : Type*} [CommRing A] [Algebra k A] {P₀ : GL (Fin l) k}
     (hP₀ : P₀ ∈ ConstantForm.pointsSubgroup (formMatrix k l)) {x : GL (Fin l) A}
@@ -188,11 +199,11 @@ theorem exists_map_inv_mul_mul_map_mem_pointsSubgroup_of_mem_constantForm [Inver
       simp only [neg_mul, mul_neg, neg_neg]
       exact hx
 
-/-- **Adapted bases.** Let `π` be a `Q`-valued point of `SO_l^J`, where `Q` is the coordinate
-algebra of a reduced, geometrically connected, geometrically solvable group over an algebraically
-closed field in which `2` is invertible. The standard representation corestricted along `π` has a
-basis `b` with Gram matrix `J_l` whose first `l / 2` vectors are a Lie--Kolchin basis `e` of an
-invariant totally isotropic subspace `N`. -/
+/-- *Adapted bases.* Let {lean}`π` be a {lean}`Q`-valued point of $`\operatorname{SO}_l^J`, where
+{lean}`Q` is the coordinate algebra of a reduced, geometrically connected, geometrically solvable
+group over an algebraically closed field in which $`2` is invertible. The standard representation
+corestricted along {lean}`π` has a basis $`b` with Gram matrix $`J_l` whose first $`l / 2` vectors
+are a Lie--Kolchin basis $`e` of an invariant totally isotropic subspace $`N`. -/
 private theorem exists_basis_castLE_eq [IsAlgClosed k] [Invertible (2 : k)]
     [Algebra.FiniteType k Q] [IsReduced Q]
     (hconn : geometricallyConnectedCommHopfAlgProperty k (_root_.CommHopfAlgCat.of k Q))
@@ -237,12 +248,14 @@ private theorem exists_basis_castLE_eq [IsAlgClosed k] [Invertible (2 : k)]
   rw [hbe, Basis.map_apply]
   exact N.coe_toSubmoduleEquiv_apply (e j)
 
-/-- **Lie--Kolchin for `SO_l^J`-valued points.**
+/-- *Lie--Kolchin for $`\operatorname{SO}_l^J`-valued points.*
 
-Let `Q` be the coordinate algebra of a reduced, geometrically connected, geometrically solvable
-affine group of finite type over an algebraically closed field `k` in which `2` is invertible. For
-every bialgebra morphism `π : O(GL_l) → Q` whose `Q`-valued point lies in `SO_l^J`, some rational
-point `P` of `SO_l^J` conjugates it into the upper triangular subgroup of `SO_l^J`. -/
+Let {lean}`Q` be the coordinate algebra of a reduced, geometrically connected, geometrically
+solvable affine group of finite type over an algebraically closed field {lean}`k` in which $`2` is
+invertible. For every bialgebra morphism $`\pi : O(\operatorname{GL}_l) \to Q` whose
+{lean}`Q`-valued point lies in $`\operatorname{SO}_l^J`, some rational point $`P` of
+$`\operatorname{SO}_l^J` conjugates it into the upper triangular subgroup of
+$`\operatorname{SO}_l^J`. -/
 theorem exists_map_inv_mul_mul_map_mem_pointsSubgroup [IsAlgClosed k] [Invertible (2 : k)]
     [Algebra.FiniteType k Q] [IsReduced Q]
     (hconn : geometricallyConnectedCommHopfAlgProperty k (_root_.CommHopfAlgCat.of k Q))
@@ -303,11 +316,12 @@ theorem exists_map_inv_mul_mul_map_mem_pointsSubgroup [IsAlgClosed k] [Invertibl
         (fun j₀ h ↦ hi (by rw [← h]; exact j₀.isLt)) j'
   exact exists_map_inv_mul_mul_map_mem_pointsSubgroup_of_mem_constantForm hP₀ (hU ▸ hUmem)
 
-/-- **Every reduced, connected, solvable closed subgroup of `SO_l^J` is contained in a conjugate
-of the upper triangular subgroup** by a rational point of `SO_l^J`, over an algebraically closed
-field in which `2` is invertible. Closed subgroups are given by Hopf ideals of `GL_l`: the
-hypothesis `definingHopfIdeal k l ≤ I` of `SO_l^J` says that the subgroup cut out by `I` lies in
-`SO_l^J`, and the conclusion reverses subgroup containment in the same way. -/
+/-- *Every reduced, connected, solvable closed subgroup of $`\operatorname{SO}_l^J` is contained in
+a conjugate of the upper triangular subgroup* by a rational point of $`\operatorname{SO}_l^J`, over
+an algebraically closed field in which $`2` is invertible. Closed subgroups are given by Hopf ideals
+of $`\operatorname{GL}_l`: the hypothesis {lean}`definingHopfIdeal k l ≤ I` of
+$`\operatorname{SO}_l^J` says that the subgroup cut out by {lean}`I` lies in
+$`\operatorname{SO}_l^J`, and the conclusion reverses subgroup containment in the same way. -/
 theorem exists_conjugate_definingHopfIdeal_le [IsAlgClosed k] [Invertible (2 : k)]
     (I : HopfIdeal k (GeneralLinear.coordinateHopfAlgebra k l))
     (hI : AntidiagonalSpecialOrthogonal.definingHopfIdeal k l ≤ I)

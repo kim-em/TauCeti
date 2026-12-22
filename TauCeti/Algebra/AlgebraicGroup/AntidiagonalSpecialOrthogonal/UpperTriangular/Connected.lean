@@ -14,46 +14,53 @@ import TauCeti.Algebra.Ring.Invertible
 import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Cayley
 import TauCeti.LinearAlgebra.Matrix.Triangular.Cayley
 import TauCeti.RingTheory.Spectrum.Prime.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Geometric connectedness of the upper triangular subgroup of `SO_l^J`
+# Geometric connectedness of the upper triangular subgroup of $`\operatorname{SO}_l^J`
 
-Let `J_l` be the antidiagonal matrix and `B ⊆ SO_l^J` the subgroup of upper triangular matrices
-`g` of determinant one with `g J_l gᵀ = J_l`
-(`TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular`). Over a field `k` of characteristic not
-two, `B` is geometrically connected.
+Let $`J_l` be the antidiagonal matrix and $`B \subseteq \operatorname{SO}_l^J` the subgroup of upper
+triangular matrices $`g` of determinant one with $`g J_l g^T = J_l`
+({forward}`TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular`). Over a field $`k` of
+characteristic not two, $`B` is geometrically connected.
 
-The proof writes the coordinate algebra of `B` over any field `K` with `2 ≠ 0` as a retract of a
-domain, a localized polynomial ring. A point `g` of `B` factors as `g = diag(t) · u` with `t` in
-the diagonal torus (`t_i t_{l-1-i} = 1`, and `1` in the middle: the entries are the characters
-`TauCeti.torusCharacter s (TauCeti.AntidiagonalSpecialOrthogonal.diagonalTorusWeight l i)` of
-units `s_k`, `k < l / 2`) and `u` upper unitriangular. The
-Cayley coordinate `TauCeti.cayleyCoord 1`, `x ↦ (1 - x)(1 + x)⁻¹`, is an involution when `2` is
-invertible, so the unipotent factor is `u = (1 - Y)(1 + Y)⁻¹` for the strictly upper triangular
-`Y = (1 - u)(1 + u)⁻¹`, which satisfies `J_l Yᵀ J_l = -Y`, that is `Yᴬ = -Y` for the
-antitranspose `Matrix.antitranspose`. With the trivial star, this is the Cayley transform of the
-unitary group of the form `J_l` (`Matrix.star_cayleyCoord_one_mul_add_mul_cayleyCoord_one` and
-`Matrix.star_cayleyCoord_one_mul_mul_cayleyCoord_one`); since `Y` is nilpotent, `u` is a
-polynomial in `Y` (`TauCeti.cayleyCoord_one_eq_mul_geom_sum`). The matrix `Y` is free in
-its entries `(i, j)` with `i < j` and `i + j < l - 1`; the others are determined by
-`Yᴬ = -Y`, which forces the antidiagonal entries to vanish when `2` is invertible.
-Polynomial coordinates for the torus units `s_k` and these entries of `Y`, with the `s_k`
-inverted, give the parameter ring; the universal point of `B` evaluates the coordinates and
+The proof writes the coordinate algebra of $`B` over any field $`K` with $`2 \ne 0` as a retract of
+a domain, a localized polynomial ring. A point $`g` of $`B` factors as
+$`g = \operatorname{diag}(t) \cdot u` with $`t` in the diagonal torus ($`t_i t_{l-1-i} = 1`, and
+$`1` in the middle: the entries are the characters {name}`TauCeti.torusCharacter` of units
+$`s_k`, $`k < l / 2`, with weights {name}`TauCeti.AntidiagonalSpecialOrthogonal.diagonalTorusWeight`
+at $`l` and $`i`) and $`u` upper unitriangular. The Cayley coordinate
+{name}`TauCeti.cayleyCoord` at $`1`, $`x \mapsto (1 - x)(1 + x)^{-1}`, is an involution when $`2` is
+invertible, so the unipotent factor is $`u = (1 - Y)(1 + Y)^{-1}` for the strictly upper triangular
+$`Y = (1 - u)(1 + u)^{-1}`, which satisfies $`J_l Y^T J_l = -Y`, that is $`Y^{\mathsf{A}} = -Y` for
+the antitranspose {name}`Matrix.antitranspose`. With the trivial star, this is the Cayley transform
+of the unitary group of the form $`J_l`
+({name}`Matrix.star_cayleyCoord_one_mul_add_mul_cayleyCoord_one` and
+{name}`Matrix.star_cayleyCoord_one_mul_mul_cayleyCoord_one`); since $`Y` is nilpotent, $`u` is a
+polynomial in $`Y` ({name}`TauCeti.cayleyCoord_one_eq_mul_geom_sum`). The matrix $`Y` is free in its
+entries $`(i, j)` with $`i < j` and $`i + j < l - 1`; the others are determined by
+$`Y^{\mathsf{A}} = -Y`, which forces the antidiagonal entries to vanish when $`2` is invertible.
+Polynomial coordinates for the torus units $`s_k` and these entries of $`Y`, with the $`s_k`
+inverted, give the parameter ring; the universal point of $`B` evaluates the coordinates and
 recovers itself, so the coordinate algebra embeds in the parameter ring, whose spectrum is
 irreducible.
 
-The argument follows `TauCeti.Algebra.AlgebraicGroup.Symplectic.IsotropicFlag.Connected`, with
-the Cayley coordinate of `TauCeti.Algebra.Ring.CayleyChart` in place of the symmetric block.
+The argument follows
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Symplectic.IsotropicFlag.Connected`, with the
+Cayley coordinate of {module}`TauCeti.Algebra.Ring.CayleyChart` in place of the symmetric block.
 
 ## Main declarations
 
-* `geometricallyConnectedCommHopfAlgProperty_coordinateHopfAlgebra` (in the namespace
-  `TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular`): the upper triangular subgroup of
-  `SO_l^J` is geometrically connected over a field of characteristic not two.
+* {forward (full := TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular.geometricallyConnectedCommHopfAlgProperty_coordinateHopfAlgebra)}`geometricallyConnectedCommHopfAlgProperty_coordinateHopfAlgebra`
+  (in the namespace {forward}`TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular`): the upper
+  triangular subgroup of $`\operatorname{SO}_l^J` is geometrically connected over a field of
+  characteristic not two.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 16.33, for the decomposition of a trigonalizable
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 16.33, for the decomposition of a trigonalizable
   group as its unipotent part and a torus.
 -/
 
@@ -69,8 +76,8 @@ section Parameters
 
 variable {l : ℕ} {A : Type*} [CommRing A]
 
-/-- The matrix with `x (i, j)` at `i < j`, `i + j < l - 1`, and the entries forced by
-`Yᴬ = -Y` elsewhere above the diagonal. -/
+/-- The matrix with $`x(i, j)` at $`i < j`, $`i + j < l - 1`, and the entries forced by
+$`Y^{\mathsf{A}} = -Y` elsewhere above the diagonal. -/
 private def nilMatrix (x : Fin l × Fin l → A) : Matrix (Fin l) (Fin l) A :=
   fun i j ↦ if i < j then
     if (i : ℕ) + j < l - 1 then x (i, j)
@@ -123,7 +130,7 @@ private theorem mul_apply_rev_eq_one (i : Fin l) : g i i * g (Fin.rev i) (Fin.re
   rw [← mul_formMatrix_mul_transpose_apply_rev hg, hform, formMatrix_apply]
   simp
 
-/-- The diagonal entries of an upper triangular point of `SO_l^J`, as units. -/
+/-- The diagonal entries of an upper triangular point of $`\operatorname{SO}_l^J`, as units. -/
 private def diagUnits (i : Fin l) : Aˣ :=
   Units.mkOfMulEqOne _ _ (mul_apply_rev_eq_one hg hform i)
 
@@ -134,7 +141,7 @@ private theorem val_inv_diagUnits (i : Fin l) :
     ((diagUnits hg hform i)⁻¹ : Aˣ) = g (Fin.rev i) (Fin.rev i) :=
   Units.inv_eq_of_mul_eq_one_right (by rw [val_diagUnits, mul_apply_rev_eq_one hg hform])
 
-/-- The diagonal-torus point of `g`: the units `g k k` for `k < l / 2`. -/
+/-- The diagonal-torus point of {lean}`g`: the units $`g_{kk}` for $`k < l / 2`. -/
 private def torusPoint (k : ULift.{0} (Fin (l / 2))) : Aˣ :=
   diagUnits hg hform (Fin.castLE (Nat.div_le_self l 2) k.down)
 
@@ -170,7 +177,8 @@ private theorem apply_self_eq_torusCharacter (hdet : g.det = 1) (i : Fin l) :
     rw [hmid, h1]
   · exact hoff i hi
 
-/-- The unipotent part `diag(t)⁻¹ g` of an upper triangular point `g` of `SO_l^J`. -/
+/-- The unipotent part $`\operatorname{diag}(t)^{-1} g` of an upper triangular point {lean}`g` of
+$`\operatorname{SO}_l^J`. -/
 private def unipotentPart : Matrix (Fin l) (Fin l) A :=
   diagonal (fun i ↦ (torusCharacter (torusPoint hg hform)⁻¹ (diagonalTorusWeight l i) : A)) * g
 
@@ -195,9 +203,10 @@ private theorem unipotentPart_mul_antitranspose :
   (mul_formMatrix_mul_transpose_eq_iff _).mp <| ConstantForm.mul_mul_mul_transpose_mul
     (diagonal_torusCharacter_mul_formMatrix_mul_transpose _) hform
 
-/-- **An upper triangular point of `SO_l^J` is `diag(t) · cayleyCoord 1 Y`** for the diagonal
-units `t` and the strictly upper triangular `Y = cayleyCoord 1 (diag(t)⁻¹ g)`, when `2` is
-invertible. -/
+/-- *An upper triangular point of $`\operatorname{SO}_l^J` is
+$`\operatorname{diag}(t) \cdot \operatorname{cayleyCoord}(1, Y)`* for the diagonal units $`t` and
+the strictly upper triangular $`Y = \operatorname{cayleyCoord}(1, \operatorname{diag}(t)^{-1} g)`,
+when $`2` is invertible. -/
 private theorem diagonal_mul_cayleyCoord_one_nilMatrix [Invertible (2 : A)] (hdet : g.det = 1) :
     diagonal (fun i ↦ (torusCharacter (torusPoint hg hform) (diagonalTorusWeight l i) : A)) *
         cayleyCoord 1 (nilMatrix fun p ↦ cayleyCoord 1 (unipotentPart hg hform) p.1 p.2) = g := by
@@ -246,8 +255,9 @@ private theorem isUpperUnitriangular_cayleyCoord_one_nilMatrix (x : Fin l × Fin
   isUpperUnitriangular_cayleyCoord_one_of_isUpperTriangular_of_diag_eq_zero
     (isUpperTriangular_nilMatrix x) (nilMatrix_apply_self x)
 
-/-- The matrix `diag(t) · cayleyCoord 1 Y` built from torus parameters `s`, with `t` the diagonal
-entries of the diagonal-torus point `s`, and nilpotent parameters `x`. -/
+/-- The matrix $`\operatorname{diag}(t) \cdot \operatorname{cayleyCoord}(1, Y)` built from torus
+parameters {lean}`s`, with $`t` the diagonal entries of the diagonal-torus point {lean}`s`, and
+nilpotent parameters {lean}`x`. -/
 private noncomputable def paramMatrix (s : ULift.{0} (Fin (l / 2)) → Aˣ)
     (x : Fin l × Fin l → A) : Matrix (Fin l) (Fin l) A :=
   diagonal (fun i ↦ (torusCharacter s (diagonalTorusWeight l i) : A)) *
@@ -285,7 +295,7 @@ universe u
 
 variable (K : Type u) [CommRing K] (l : ℕ)
 
-/-- Polynomial parameters: torus coordinates `s k` and nilpotent coordinates `x (i, j)`. -/
+/-- Polynomial parameters: torus coordinates $`s(k)` and nilpotent coordinates $`x(i, j)`. -/
 private abbrev Parameters := MvPolynomial (ULift.{0} (Fin (l / 2)) ⊕ Fin l × Fin l) K
 
 /-- The product of the torus coordinates. -/
@@ -310,7 +320,8 @@ private theorem val_paramUnit (k : ULift.{0} (Fin (l / 2))) :
 private noncomputable def paramNil (p : Fin l × Fin l) : ParameterRing K l :=
   algebraMap (Parameters K l) (ParameterRing K l) (MvPolynomial.X (Sum.inr p))
 
-/-- The universal parameter point `diag(t) · cayleyCoord 1 (Y(x))`. -/
+/-- The universal parameter point
+$`\operatorname{diag}(t) \cdot \operatorname{cayleyCoord}(1, Y(x))`. -/
 private noncomputable def parameterPoint : pointsSubgroup l (ParameterRing K l) :=
   ⟨Matrix.GeneralLinearGroup.mk'' (paramMatrix (paramUnit K l) (paramNil K l))
       (by rw [det_paramMatrix]; exact isUnit_one), by
@@ -321,7 +332,7 @@ private noncomputable def parameterPoint : pointsSubgroup l (ParameterRing K l) 
 private noncomputable def parameterAlgHom : coordinateHopfAlgebra K l →ₐ[K] ParameterRing K l :=
   ((pointsMulEquiv K l (A := ParameterRing K l)).symm (parameterPoint K l)).ofConv
 
-/-- The universal upper triangular point of `SO_l^J`. -/
+/-- The universal upper triangular point of $`\operatorname{SO}_l^J`. -/
 private noncomputable abbrev genericPoint : pointsSubgroup l (coordinateHopfAlgebra K l) :=
   pointsMulEquiv K l (A := coordinateHopfAlgebra K l)
     (toConv (AlgHom.id K (coordinateHopfAlgebra K l)))
@@ -339,7 +350,9 @@ private theorem genericMatrix_prop :
   rw [mem_pointsSubgroup_iff, AntidiagonalSpecialOrthogonal.mem_pointsSubgroup_iff] at h
   exact ⟨h.1.1, h.1.2, h.2⟩
 
-/-- Evaluate the parameters at the universal point: `s k ↦ g k k` and `x ↦ cayleyCoord 1 u`. -/
+/-- Evaluate the parameters at the universal point: $`s k \mapsto g k k` and
+$`x \mapsto \operatorname{cayleyCoord}(1, u)`.
+-/
 private noncomputable def evaluateParameters : Parameters K l →ₐ[K] coordinateHopfAlgebra K l :=
   MvPolynomial.aeval (Sum.elim
     (fun k ↦ (torusPoint (genericMatrix_prop K l).2.2 (genericMatrix_prop K l).2.1 k : _))
@@ -396,7 +409,7 @@ private theorem evaluateParameterRing_comp_paramNil :
 
 variable [Invertible (2 : K)]
 
-/-- `2` is invertible in the coordinate algebra when it is in `K`. -/
+/-- $`2` is invertible in the coordinate algebra when it is in {lean}`K`. -/
 @[instance_reducible]
 private noncomputable def invertibleTwo : Invertible (2 : coordinateHopfAlgebra K l) :=
   (Invertible.map (algebraMap K (coordinateHopfAlgebra K l)) 2).copy _
@@ -448,8 +461,8 @@ variable (l : ℕ)
 private theorem prodVars_ne_zero (K : Type u) [Field K] : prodVars K l ≠ 0 :=
   Finset.prod_ne_zero_iff.mpr fun _ _ ↦ MvPolynomial.X_ne_zero _
 
-/-- **The upper triangular subgroup of `SO_l^J` is geometrically connected** over every field of
-characteristic not two. -/
+/-- *The upper triangular subgroup of $`\operatorname{SO}_l^J` is geometrically connected* over
+every field of characteristic not two. -/
 theorem geometricallyConnectedCommHopfAlgProperty_coordinateHopfAlgebra
     (k : Type u) [Field k] (h2 : (2 : k) ≠ 0) :
     geometricallyConnectedCommHopfAlgProperty k (coordinateHopfAlgebra k l) := by

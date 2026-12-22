@@ -8,30 +8,36 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.CartanInvolution
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Basic
 import TauCeti.Topology.Algebra.PointTopology.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cartan involutions of stable closed subgroups
 
-Let `θ` be an automorphism of a real affine group scheme `H`, and let `G ⊆ H` be a closed subgroup,
-cut out by a Hopf ideal `I` of the coordinate Hopf algebra, which `θ` maps onto itself. Then `θ`
-restricts to an automorphism `θ_G` of `G`, given on coordinates by the automorphism of `H ⧸ I`
-induced by `θ` (`TauCeti.CommHopfAlgCat.quotientIsoOfComapEq`).
+Let $`\theta` be an automorphism of a real affine group scheme $`H`, and let $`G \subseteq H` be a
+closed subgroup, cut out by a Hopf ideal $`I` of the coordinate Hopf algebra, which $`\theta` maps
+onto itself. Then $`\theta` restricts to an automorphism $`\theta_G` of $`G`, given on coordinates
+by the automorphism of $`H / I` induced by $`\theta`
+({name}`TauCeti.CommHopfAlgCat.quotientIsoOfComapEq`).
 
-A complex point of `G` is twisted-real for `θ_G` exactly when, viewed as a complex point of `H`, it
-is twisted-real for `θ`. So the twisted real points of `θ_G` are those twisted real points of `θ`
-that vanish on `I`: a closed subset of the twisted real points of `θ`. Hence if `θ` is a Cartan
-involution of `H`, then `θ_G` is a Cartan involution of `G`.
+A complex point of $`G` is twisted-real for $`\theta_G` exactly when, viewed as a complex point of
+$`H`, it is twisted-real for $`\theta`. So the twisted real points of $`\theta_G` are those twisted
+real points of $`\theta` that vanish on $`I`: a closed subset of the twisted real points of
+$`\theta`. Hence if $`\theta` is a Cartan involution of $`H`, then $`\theta_G` is a Cartan
+involution of $`G`.
 
 ## Main results
 
-* `TauCeti.mem_twistedRealPoints_quotientIsoOfComapEq_iff`: a complex point of `G` is twisted-real
-  for `θ_G` exactly when its composite with the quotient map is twisted-real for `θ`.
-* `TauCeti.IsCartanInvolution.quotient`: a Cartan involution of `H` restricts to a Cartan
+* {forward}`TauCeti.mem_twistedRealPoints_quotientIsoOfComapEq_iff`: a complex point of $`G` is
+  twisted-real for $`\theta_G` exactly when its composite with the quotient map is twisted-real for
+  $`\theta`.
+* {forward}`TauCeti.IsCartanInvolution.quotient`: a Cartan involution of $`H` restricts to a Cartan
   involution of every closed subgroup that it maps onto itself.
 
 ## References
 
-* J. S. Milne, *Introduction to Shimura varieties*, notes, version of 16 September 2017, §1,
+* J. S. Milne, _Introduction to Shimura varieties_, notes, version of 16 September 2017, §1,
   definition (9) and Example 1.17(b), p. 15.
 -/
 
@@ -46,9 +52,10 @@ universe v
 
 variable {H : _root_.CommHopfAlgCat.{v} ℝ} {θ : H ≅ H} {I : HopfIdeal ℝ H}
 
-/-- **Twisted real points of a stable closed subgroup.** A complex point `p` of the closed subgroup
-cut out by a `θ`-stable Hopf ideal `I` is twisted-real for the restriction of `θ` exactly when,
-viewed as the complex point `p ∘ (H → H ⧸ I)` of `H`, it is twisted-real for `θ`. -/
+/-- *Twisted real points of a stable closed subgroup.* A complex point {lean}`p` of the closed
+subgroup cut out by a {lean}`θ`-stable Hopf ideal {lean}`I` is twisted-real for the restriction of
+{lean}`θ` exactly when, viewed as the complex point $`p \circ (H \to H / I)` of {lean}`H`, it is
+twisted-real for {lean}`θ`. -/
 theorem mem_twistedRealPoints_quotientIsoOfComapEq_iff
     (hI : I.comapOfSurjective θ.hom.hom (ConcreteCategory.bijective_of_isIso θ.hom).2 = I)
     (p : H ⧸ I.toIdeal →ₐ[ℝ] ℂ) :
@@ -60,11 +67,11 @@ theorem mem_twistedRealPoints_quotientIsoOfComapEq_iff
     CommHopfAlgCat.quotientIsoOfComapEq_hom_mk θ I hI x
 
 open scoped PointTopology in
-/-- **A Cartan involution restricts to a Cartan involution of every stable closed subgroup.** If
-`θ` is a Cartan involution of `H` and the closed subgroup `G` cut out by the Hopf ideal `I` is
-mapped onto itself by `θ`, then the automorphism of `G` induced by `θ` is a Cartan involution: its
-twisted real points are the twisted real points of `θ` lying in `G`, a closed subset of a compact
-set. -/
+/-- *A Cartan involution restricts to a Cartan involution of every stable closed subgroup.* If
+{lean}`θ` is a Cartan involution of {lean}`H` and the closed subgroup $`G` cut out by the Hopf ideal
+{lean}`I` is mapped onto itself by {lean}`θ`, then the automorphism of $`G` induced by {lean}`θ` is
+a Cartan involution: its twisted real points are the twisted real points of {lean}`θ` lying in $`G`,
+a closed subset of a compact set. -/
 theorem IsCartanInvolution.quotient (hθ : IsCartanInvolution θ)
     (hI : I.comapOfSurjective θ.hom.hom (ConcreteCategory.bijective_of_isIso θ.hom).2 = I) :
     IsCartanInvolution (CommHopfAlgCat.quotientIsoOfComapEq θ I hI) := by

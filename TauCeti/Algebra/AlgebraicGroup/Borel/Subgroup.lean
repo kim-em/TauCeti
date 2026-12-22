@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Borel.Basic
 
+set_option doc.verso true
+
 /-!
 # Borel subgroups inside closed subgroups
 
@@ -16,13 +18,13 @@ every smooth connected solvable subgroup has exactly the same Borel subgroups as
 ambient group. This allows maximality arguments to pass to smaller ambient groups.
 
 Coordinate morphisms of closed immersions are surjective. The candidate comparison uses
-`CommHopfAlgCat.Hom.quotientIsoOfSurjective`, and the maximality comparison uses the
+{name}`CommHopfAlgCat.Hom.quotientIsoOfSurjective`, and the maximality comparison uses the
 image/inverse-image correspondence for Hopf ideals.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), §11.1.
-* J. S. Milne, *Algebraic Groups* (2017), §17.a.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), §11.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §17.a.
 -/
 
 public section
@@ -63,7 +65,7 @@ theorem IsBorelOverAlgClosed.of_comapOfSurjective (f : H ⟶ K)
   exact hJ.2.le_of_le ((isBorelCandidate_comapOfSurjective_iff f hf I).mpr hI)
     (comapOfSurjective_mono _ hf hIJ)
 
-/-- A Borel subgroup contained in the subgroup cut out by `I` is Borel in that subgroup.
+/-- A Borel subgroup contained in the subgroup cut out by {lean}`I` is Borel in that subgroup.
 Hopf ideal order reverses inclusion of the represented subgroups. -/
 theorem IsBorelOverAlgClosed.map_of_le {I J : HopfIdeal k H}
     (hJ : IsBorelOverAlgClosed k H J) (hIJ : I ≤ J) :

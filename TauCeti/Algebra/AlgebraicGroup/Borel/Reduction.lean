@@ -10,6 +10,8 @@ public import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Reduction
 public import TauCeti.RingTheory.TensorProduct.Reduced
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
 
+set_option doc.verso true
+
 /-!
 # Borel subgroups and reduction
 
@@ -19,13 +21,14 @@ Consequently a finite-type affine group and its reduction have the same Borel su
 over an algebraically closed field. Combined with the identity-component comparison,
 this passes Borel subgroups to a reduced connected ambient group.
 
-The proof uses `HopfIdeal.reduction_le_of_isReduced_quotient` and the surjective-coordinate
-comparison in `Borel.Subgroup`.
+The proof uses
+{name (full := TauCeti.HopfIdeal.reduction_le_of_isReduced_quotient)}`HopfIdeal.reduction_le_of_isReduced_quotient`
+and the surjective-coordinate comparison in {module}`TauCeti.Algebra.AlgebraicGroup.Borel.Subgroup`.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §11.4.
-* J. S. Milne, *Algebraic Groups* (2017), §17.a.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §11.4.
+* J. S. Milne, _Algebraic Groups_ (2017), §17.a.
 -/
 
 public section

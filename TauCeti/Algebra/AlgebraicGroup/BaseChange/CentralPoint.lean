@@ -7,33 +7,36 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.Hopf.CentralPoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Central points under base change
 
-Let `H` be a bialgebra over `k`, let `K` be a commutative `k`-algebra, and let `A` be a
-commutative `K`-algebra. The standard equivalence
+Let $`H` be a bialgebra over $`k`, let $`K` be a commutative $`k`-algebra, and let $`A` be a
+commutative $`K`-algebra. The standard equivalence
 
-```text
+```
   (K ⊗[k] H →ₐ[K] A) ≃ (H →ₐ[k] A)
 ```
 
 identifies universally central points on the two sides. The reverse implication uses the full
-universal definition of centrality: a `k`-algebra map out of `A` gives its codomain the induced
-`K`-algebra structure, so every test point before base change is also a test point after base
+universal definition of centrality: a $`k`-algebra map out of $`A` gives its codomain the induced
+$`K`-algebra structure, so every test point before base change is also a test point after base
 change.
 
 ## Main results
 
-* `TauCeti.HopfAlgebra.isCentralPoint_baseChangePointsMulEquiv_symm_iff`: the unbundled
+* {forward}`TauCeti.HopfAlgebra.isCentralPoint_baseChangePointsMulEquiv_symm_iff`: the unbundled
   base-change equivalence preserves and reflects universal centrality.
-* `TauCeti.CommHopfAlgCat.isCentralPoint_baseChangePointsMulEquiv_iff`: the corresponding
+* {forward}`TauCeti.CommHopfAlgCat.isCentralPoint_baseChangePointsMulEquiv_iff`: the corresponding
   statement for bundled commutative Hopf algebras and their functors of points.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§1.d, 1.k, and 2.a.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapters 2 and 16.
+* J. S. Milne, _Algebraic Groups_ (2017), §§1.d, 1.k, and 2.a.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapters 2 and 16.
 -/
 
 public section
@@ -53,8 +56,8 @@ variable [Algebra K A] [Algebra k A] [IsScalarTower k K A]
 
 /-- Universal centrality is preserved and reflected by the base-change equivalence on points.
 
-The equivalence is written in the restriction direction, from a point of `K ⊗[k] H` to a
-point of `H`. -/
+The equivalence is written in the restriction direction, from a point of $`K \otimes_{k} H` to a
+point of {lean}`H`. -/
 @[simp]
 theorem isCentralPoint_baseChangePointsMulEquiv_symm_iff
     (g : WithConv (K ⊗[k] H →ₐ[K] A)) :

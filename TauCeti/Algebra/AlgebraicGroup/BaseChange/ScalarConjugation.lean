@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.HomConjugation
 public import TauCeti.Algebra.Bialgebra.ScalarConjugation
 
+set_option doc.verso true
+
 /-!
 # Scalar automorphisms and conjugacy after base change
 

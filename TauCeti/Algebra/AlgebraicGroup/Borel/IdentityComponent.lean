@@ -7,27 +7,35 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Borel.Subgroup
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.IdentityComponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Borel subgroups and the identity component
 
 An affine group of finite type over a field and its identity component have the same Borel
-subgroups, in the sense of the predicate `IsBorelOverAlgClosed`. More generally, a Borel subgroup
-contained in a closed subgroup is Borel in that subgroup's identity component. These comparisons
-allow conjugacy arguments to pass to connected ambient groups.
+subgroups, in the sense of the predicate
+{forward_lean (ns := TauCeti.HopfIdeal.IsBorelOverAlgClosed)}`IsBorelOverAlgClosed`. More generally,
+a Borel subgroup contained in a closed subgroup is Borel in that subgroup's identity component.
+These comparisons allow conjugacy arguments to pass to connected ambient groups.
 
-The base field is arbitrary. The predicate `IsBorelOverAlgClosed` includes the condition that the
-base field is algebraically closed, so the statements carry no separate hypothesis on the field.
+The base field is arbitrary. The predicate
+{forward_lean (ns := TauCeti.HopfIdeal.IsBorelOverAlgClosed)}`IsBorelOverAlgClosed` includes the
+condition that the base field is algebraically closed, so the statements carry no separate
+hypothesis on the field.
 
 Containment in the identity component follows from
-`CommHopfAlgCat.identityComponentHopfIdeal_toIdeal_le_ker_of_connected` and
-`HopfIdeal.identityComponent_le_of_le`. Borel maximality is transported by the
-closed-subgroup comparison in `Borel.Subgroup`.
+{name (full := TauCeti.CommHopfAlgCat.identityComponentHopfIdeal_toIdeal_le_ker_of_connected)}`CommHopfAlgCat.identityComponentHopfIdeal_toIdeal_le_ker_of_connected`
+and
+{name (full := TauCeti.HopfIdeal.identityComponent_le_of_le)}`HopfIdeal.identityComponent_le_of_le`.
+Borel maximality is transported by the closed-subgroup comparison in
+{module}`TauCeti.Algebra.AlgebraicGroup.Borel.Subgroup`.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), §11.1.
-* J. S. Milne, *Algebraic Groups* (2017), §§2.a and 17.a.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), §11.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §§2.a and 17.a.
 -/
 
 public section
@@ -65,8 +73,8 @@ theorem isBorelOverAlgClosed_comap_identityComponent_iff
     ((FiniteTypeCommHopfAlgCat.mkQuotient_ker _ _).le.trans
       ((toIdeal_le_toIdeal).mpr hCI))
 
-/-- A Borel subgroup contained in `P` remains Borel when the ambient group is restricted
-to the identity component of `P`. -/
+/-- A Borel subgroup contained in {lean}`P` remains Borel when the ambient group is restricted
+to the identity component of {lean}`P`. -/
 theorem IsBorelOverAlgClosed.map_identityComponent_of_le {P I : HopfIdeal k H}
     (hI : IsBorelOverAlgClosed k H I) (hPI : P ≤ I) :
     IsBorelOverAlgClosed k (FiniteTypeCommHopfAlgCat.quotient H P.identityComponent)

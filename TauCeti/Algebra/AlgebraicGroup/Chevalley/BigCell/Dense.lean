@@ -16,69 +16,82 @@ import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Representability
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.ConstantMultiplication
 import TauCeti.LinearAlgebra.Matrix.Block
 import TauCeti.RingTheory.MvPolynomial.AwayTensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The big cell is schematically dense in a Chevalley group scheme
 
-Let `D` be a Chevalley datum and `G_D ⊆ GLₙ` its group scheme over `ℤ`, cut out by the largest
-Hopf ideal `I` of `O(GLₙ)` killed by the numbered root subgroups and the torus. Its big cell is
-the image of `U⁻ × T × U`, whose coordinate ring `t.BigCellCoordinateRing` is polynomial in one
-variable for each root and Laurent in one variable for each torus coordinate. The generic point
-of the big cell, `ChevalleyDatum.genericBigCellPoint`, is the product
-`∏_{γ < 0} x_γ(X_γ) · T(X) · ∏_{γ > 0} x_γ(X_γ)` with these coordinates as parameters.
+Let $`D` be a Chevalley datum and $`G_D \subseteq \operatorname{GL}_n` its group scheme over
+$`\mathbb{Z}`, cut out by the largest Hopf ideal $`I` of $`O(\operatorname{GL}_n)` killed by the
+numbered root subgroups and the torus. Its big cell is the image of $`U^- \times T \times U`, whose
+coordinate ring {forward}`TauCeti.DynkinType.BigCellCoordinateRing` of $`t` is polynomial in one
+variable for each root and Laurent in one variable for each torus coordinate. The generic point of
+the big cell,
+{forward (full := TauCeti.DynkinType.ChevalleyDatum.genericBigCellPoint)}`ChevalleyDatum.genericBigCellPoint`,
+is the product
+$`\prod_{\gamma < 0} x_{\gamma}(X_{\gamma}) \cdot T(X) \cdot \prod_{\gamma > 0} x_{\gamma}(X_{\gamma})`
+with these coordinates as parameters.
 
-Every big-cell point `v t u`, over every commutative ring, is a specialization of the generic point
-(`ChevalleyDatum.exists_map_genericBigCellPoint_eq_bigCellMul`), and every specialization of it is
-a big-cell point (`ChevalleyDatum.map_genericBigCellPoint_mem_range_bigCellMul`). The main theorem,
-`ChevalleyDatum.ker_genericBigCellPoint`, says that `I` is exactly the ideal of regular functions
-on `GLₙ` vanishing at the generic point. Contravariantly, the big cell is
-schematically dense in `G_D` over `ℤ`, and the coordinate algebra `O(G_D)` embeds in the
-coordinate ring of `U⁻ × T × U`. In particular `O(G_D)` is an integral domain
-(`ChevalleyDatum.isDomain_coordinateHopfAlgebra`).
+Every big-cell point $`v t u`, over every commutative ring, is a specialization of the generic point
+({forward (full := TauCeti.DynkinType.ChevalleyDatum.exists_map_genericBigCellPoint_eq_bigCellMul)}`ChevalleyDatum.exists_map_genericBigCellPoint_eq_bigCellMul`),
+and every specialization of it is a big-cell point
+({forward (full := TauCeti.DynkinType.ChevalleyDatum.map_genericBigCellPoint_mem_range_bigCellMul)}`ChevalleyDatum.map_genericBigCellPoint_mem_range_bigCellMul`).
+The main theorem,
+{forward (full := TauCeti.DynkinType.ChevalleyDatum.ker_genericBigCellPoint)}`ChevalleyDatum.ker_genericBigCellPoint`,
+says that $`I` is exactly the ideal of regular functions on $`\operatorname{GL}_n` vanishing at the
+generic point. Contravariantly, the big cell is schematically dense in $`G_D` over $`\mathbb{Z}`,
+and the coordinate algebra $`O(G_D)` embeds in the coordinate ring of $`U^- \times T \times U`. In
+particular $`O(G_D)` is an integral domain
+({forward (full := TauCeti.DynkinType.ChevalleyDatum.isDomain_coordinateHopfAlgebra)}`ChevalleyDatum.isDomain_coordinateHopfAlgebra`).
 
-The proof shows that the kernel `J` of evaluation at the generic point is a Hopf ideal killed by
-the generators, so `J ≤ I` by maximality of `I`; the reverse inclusion holds because the generic
-point is a point of `G_D`. Specializing the coordinates shows that every root subgroup and the
-torus kill `J`. For the Hopf conditions, a point `g` of `G_D` over a field whose leading
+The proof shows that the kernel $`J` of evaluation at the generic point is a Hopf ideal killed by
+the generators, so $`J \le I` by maximality of $`I`; the reverse inclusion holds because the generic
+point is a point of $`G_D`. Specializing the coordinates shows that every root subgroup and the
+torus kill $`J`. For the Hopf conditions, a point $`g` of $`G_D` over a field whose leading
 weight-block minors are units lies in the big cell over that field
-(`ChevalleyDatum.mem_range_bigCellMul_iff_forall_isUnit_det_toSquareBlockProp`), so it is a
-specialization of the generic point and kills `J`. This applies to the inverse of the generic
-point, and to the product of two independent generic points, over the fraction fields of the
+({name (full := TauCeti.DynkinType.ChevalleyDatum.mem_range_bigCellMul_iff_forall_isUnit_det_toSquareBlockProp)}`ChevalleyDatum.mem_range_bigCellMul_iff_forall_isUnit_det_toSquareBlockProp`),
+so it is a specialization of the generic point and kills $`J`. This applies to the inverse of the
+generic point, and to the product of two independent generic points, over the fraction fields of the
 coordinate rings where they live: their minors specialize to those of the identity matrix, so they
 are nonzero. The product of two independent generic points tests the comultiplication
-(`TauCeti.HopfIdeal.comul_mem_of_convMul_comp_eq_zero`), because `(O(GLₙ) ⧸ J) ⊗ (O(GLₙ) ⧸ J)`
-embeds in the coordinate ring of two copies of `U⁻ × T × U`, which is the tensor square of that of
-`U⁻ × T × U` (`MvPolynomial.awayTensorEquiv`,
-`MvPolynomial.injective_lift_awayRenameInl_awayRenameInr`): both factors are torsion free, hence
-flat, over `ℤ`.
+({name}`TauCeti.HopfIdeal.comul_mem_of_convMul_comp_eq_zero`), because
+$`(O(\operatorname{GL}_n) / J) \otimes (O(\operatorname{GL}_n) / J)` embeds in the coordinate ring
+of two copies of $`U^- \times T \times U`, which is the tensor square of that of
+$`U^- \times T \times U` ({name}`MvPolynomial.awayTensorEquiv`,
+{name}`MvPolynomial.injective_lift_awayRenameInl_awayRenameInr`): both factors are torsion free,
+hence flat, over $`\mathbb{Z}`.
 
-What is not proved here is that the big cell is open in `G_D` with `U⁻ × T × U ≅ Ω`, that is, that
-the localization of `O(G_D)` at the leading weight-block minors is all of the coordinate ring of
-`U⁻ × T × U`.
+What is not proved here is that the big cell is open in $`G_D` with
+$`U^- \times T \times U \cong \Omega`, that is, that the localization of $`O(G_D)` at the leading
+weight-block minors is all of the coordinate ring of $`U^- \times T \times U`.
 
 ## Main definitions
 
-* `TauCeti.DynkinType.BigCellCoordinateRing`: the coordinate ring of `U⁻ × T × U`.
-* `TauCeti.DynkinType.bigCellCoordinateRingLift`: evaluation of its coordinates.
-* `TauCeti.DynkinType.ChevalleyDatum.genericBigCellPoint`: the generic point of the big cell.
+* {forward}`TauCeti.DynkinType.BigCellCoordinateRing`: the coordinate ring of
+  $`U^- \times T \times U`.
+* {forward}`TauCeti.DynkinType.bigCellCoordinateRingLift`: evaluation of its coordinates.
+* {forward}`TauCeti.DynkinType.ChevalleyDatum.genericBigCellPoint`: the generic point of the big
+  cell.
 
 ## Main results
 
-* `TauCeti.DynkinType.ChevalleyDatum.exists_map_genericBigCellPoint_eq_bigCellMul` and
-  `TauCeti.DynkinType.ChevalleyDatum.map_genericBigCellPoint_mem_range_bigCellMul`: the
+* {forward}`TauCeti.DynkinType.ChevalleyDatum.exists_map_genericBigCellPoint_eq_bigCellMul` and
+  {forward}`TauCeti.DynkinType.ChevalleyDatum.map_genericBigCellPoint_mem_range_bigCellMul`: the
   specializations of the generic point are exactly the points of the big cell.
-* `TauCeti.DynkinType.ChevalleyDatum.exists_list_prod_eq_genericBigCellPoint`: the generic point
-  and its specializations as ordered products of root subgroup elements and a torus point.
-* `TauCeti.DynkinType.ChevalleyDatum.ker_genericBigCellPoint`: the defining ideal of `G_D` is the
-  kernel of evaluation at the generic big-cell point.
-* `TauCeti.DynkinType.ChevalleyDatum.isDomain_coordinateHopfAlgebra`: the coordinate algebra of
-  `G_D` is an integral domain.
+* {forward}`TauCeti.DynkinType.ChevalleyDatum.exists_list_prod_eq_genericBigCellPoint`: the generic
+  point and its specializations as ordered products of root subgroup elements and a torus point.
+* {forward}`TauCeti.DynkinType.ChevalleyDatum.ker_genericBigCellPoint`: the defining ideal of $`G_D`
+  is the kernel of evaluation at the generic big-cell point.
+* {forward}`TauCeti.DynkinType.ChevalleyDatum.isDomain_coordinateHopfAlgebra`: the coordinate
+  algebra of $`G_D` is an integral domain.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 5, Theorem 7.
-* J. C. Jantzen, *Representations of Algebraic Groups*, second edition, Part II, 1.9–1.10.
-* B. Conrad, *Reductive group schemes*, Theorem 5.1.13.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 5, Theorem 7.
+* J. C. Jantzen, _Representations of Algebraic Groups_, second edition, Part II, 1.9–1.10.
+* B. Conrad, _Reductive group schemes_, Theorem 5.1.13.
 -/
 
 public section
@@ -101,10 +114,10 @@ local notation "𝐏" => MvPolynomial (Fin t.numRoots ⊕ Fin t.rank) ℤ
 local notation "𝐜" =>
   (∏ i : Fin t.rank, X (Sum.inr i) : MvPolynomial (Fin t.numRoots ⊕ Fin t.rank) ℤ)
 
-/-- **The coordinate ring of the big cell** `U⁻ × T × U` of a Chevalley datum of type `t`:
-polynomial in one variable for each root and Laurent in one variable for each coordinate of the
-torus. The variables of the negative roots are the coordinates of `U⁻`, those of the positive
-roots the coordinates of `U`. -/
+/-- *The coordinate ring of the big cell* $`U^- \times T \times U` of a Chevalley datum of type
+{lean}`t`: polynomial in one variable for each root and Laurent in one variable for each coordinate
+of the torus. The variables of the negative roots are the coordinates of $`U^-`, those of the
+positive roots the coordinates of $`U`. -/
 abbrev BigCellCoordinateRing : Type :=
   Localization.Away (∏ i : Fin t.rank, X (Sum.inr i) : MvPolynomial (Fin t.numRoots ⊕ Fin t.rank) ℤ)
 
@@ -131,8 +144,8 @@ theorem coe_bigCellTorusCoordinate (i : Fin t.rank) :
 
 variable {t}
 
-/-- **Evaluation of the big-cell coordinates**: the coordinate at the root `γ` goes to `a γ`, and
-the coordinate at the torus coordinate `i` goes to the unit `s i`. -/
+/-- *Evaluation of the big-cell coordinates*: the coordinate at the root $`\gamma` goes to
+$`a \gamma`, and the coordinate at the torus coordinate $`i` goes to the unit $`s(i)`. -/
 noncomputable def bigCellCoordinateRingLift {A : Type*} [CommRing A] (a : Fin t.numRoots → A)
     (s : Fin t.rank → Aˣ) : t.BigCellCoordinateRing →+* A :=
   IsLocalization.Away.lift 𝐜
@@ -231,19 +244,19 @@ namespace ChevalleyDatum
 
 variable (D : ChevalleyDatum t ht)
 
-/-- The ordered product of the root subgroups along a list of roots, with parameters `a`. -/
+/-- The ordered product of the root subgroups along a list of roots, with parameters {lean}`a`. -/
 private noncomputable def rootProd (l : List (Fin t.numRoots)) (A : Type v) [CommRing A]
     (a : Fin t.numRoots → A) : D.points A :=
   (l.map fun γ => D.rootSubgroupPoints γ A (ofAdd (a γ))).prod
 
-/-- The point of the big cell with root parameters `a` and torus parameter `s`. -/
+/-- The point of the big cell with root parameters {lean}`a` and torus parameter {lean}`s`. -/
 private noncomputable def bigCellPoint (A : Type v) [CommRing A] (a : Fin t.numRoots → A)
     (s : Fin t.rank → Aˣ) : D.points A :=
   D.rootProd (t.negRootList ht) A a * D.torusPoints A s * D.rootProd (t.posRootList ht) A a
 
-/-- **The generic point of the big cell** of a Chevalley datum: the product of the negative root
+/-- *The generic point of the big cell* of a Chevalley datum: the product of the negative root
 subgroups, the torus and the positive root subgroups, at the coordinates of
-`t.BigCellCoordinateRing`. -/
+{lean}`t.BigCellCoordinateRing`. -/
 noncomputable def genericBigCellPoint : D.points t.BigCellCoordinateRing :=
   D.bigCellPoint _ t.bigCellRootCoordinate t.bigCellTorusCoordinate
 
@@ -348,7 +361,7 @@ private theorem steinbergLift_list_prod (l : List (Fin t.numRoots)) (A : Type v)
   refine List.map_congr_left fun γ _ => ?_
   rw [Function.comp_apply, ← MonoidHom.comp_apply, steinbergLift_comp_steinbergRootSubgroup]
 
-/-- Every product `v t u` of the big cell is a big-cell point in root coordinates, over every
+/-- Every product $`v t u` of the big cell is a big-cell point in root coordinates, over every
 commutative ring. -/
 private theorem exists_bigCellPoint_eq_bigCellMul {K : Type v} [CommRing K]
     (x : D.negativePoints K × ((Fin t.rank → Kˣ) × D.positivePoints K)) :
@@ -386,9 +399,9 @@ private theorem exists_bigCellPoint_eq_bigCellMul {K : Type v} [CommRing K]
   rw [bigCellPoint, hneg, hpos, bigCellMul_apply, ← hxn, ← hyp, steinbergLift_list_prod,
     steinbergLift_list_prod]
 
-/-- **The generic big-cell point specializes into the big cell**: its image under every ring
-homomorphism out of `t.BigCellCoordinateRing` is a product `v t u` with `v ∈ U⁻`, `t` in the
-torus and `u ∈ U`. -/
+/-- *The generic big-cell point specializes into the big cell*: its image under every ring
+homomorphism out of {lean}`t.BigCellCoordinateRing` is a product $`v t u` with $`v \in U^-`,
+{lean}`t` in the torus and $`u \in U`. -/
 theorem map_genericBigCellPoint_mem_range_bigCellMul {A : Type v} [CommRing A]
     (f : t.BigCellCoordinateRing →+* A) :
     (D.pointsPresentation _).map (D.pointsPresentation A) f D.genericBigCellPoint ∈
@@ -396,7 +409,7 @@ theorem map_genericBigCellPoint_mem_range_bigCellMul {A : Type v} [CommRing A]
   rw [genericBigCellPoint, map_bigCellPoint, bigCellPoint_eq_bigCellMul]
   exact Set.mem_range_self _
 
-/-- **Every point of the big cell is a specialization of the generic big-cell point**, over every
+/-- *Every point of the big cell is a specialization of the generic big-cell point*, over every
 commutative ring: the specialization sends the torus coordinates to the torus factor of the
 point. -/
 theorem exists_map_genericBigCellPoint_eq_bigCellMul {A : Type v} [CommRing A]
@@ -407,7 +420,7 @@ theorem exists_map_genericBigCellPoint_eq_bigCellMul {A : Type v} [CommRing A]
   obtain ⟨a, h⟩ := D.exists_bigCellPoint_eq_bigCellMul x
   exact ⟨a, (D.map_genericBigCellPoint a x.2.1).trans h⟩
 
-/-- **The generic big-cell point factors through the big cell**, with the torus coordinates as its
+/-- *The generic big-cell point factors through the big cell*, with the torus coordinates as its
 torus factor. -/
 theorem exists_genericBigCellPoint_eq_bigCellMul :
     ∃ (v : D.negativePoints t.BigCellCoordinateRing) (u : D.positivePoints t.BigCellCoordinateRing),
@@ -415,11 +428,12 @@ theorem exists_genericBigCellPoint_eq_bigCellMul :
   rw [genericBigCellPoint]
   exact ⟨_, _, D.bigCellPoint_eq_bigCellMul _ _ _⟩
 
-/-- **The generic big-cell point as ordered products of root subgroup elements.** For some
-orderings `lₙ` of the negative roots and `lₚ` of the positive roots, each without repetitions, the
-generic big-cell point is `∏_{γ ∈ lₙ} x_γ(X_γ) · T(X) · ∏_{γ ∈ lₚ} x_γ(X_γ)`, and its image under
-every ring homomorphism `f` out of `t.BigCellCoordinateRing` is the same product with the
-coordinates replaced by their images under `f`. -/
+/-- *The generic big-cell point as ordered products of root subgroup elements.* For some orderings
+$`l_n` of the negative roots and $`l_p` of the positive roots, each without repetitions, the generic
+big-cell point is
+$`\prod_{\gamma \in l_n} x_{\gamma}(X_{\gamma}) \cdot T(X) \cdot \prod_{\gamma \in l_p} x_{\gamma}(X_{\gamma})`,
+and its image under every ring homomorphism $`f` out of {lean}`t.BigCellCoordinateRing` is the same
+product with the coordinates replaced by their images under $`f`. -/
 theorem exists_list_prod_eq_genericBigCellPoint :
     ∃ lₙ lₚ : List (Fin t.numRoots), lₙ.Nodup ∧
       (∀ γ, γ ∈ lₙ ↔ γ ∈ negRoots (t.rationalRootSystem ht) (t.rationalBase ht)) ∧ lₚ.Nodup ∧
@@ -440,16 +454,17 @@ theorem exists_list_prod_eq_genericBigCellPoint :
   rw [genericBigCellPoint, map_bigCellPoint, bigCellPoint, rootProd, rootProd]
   simp only [Function.comp_apply]
 
-/-- Specializing the root coordinates of the generic big-cell point to `0` and its torus
-coordinates to `s` gives the torus point `T(s)`. -/
+/-- Specializing the root coordinates of the generic big-cell point to $`0` and its torus
+coordinates to {lean}`s` gives the torus point $`T(s)`. -/
 theorem map_genericBigCellPoint_bigCellCoordinateRingLift_zero {A : Type v} [CommRing A]
     (s : Fin t.rank → Aˣ) :
     (D.pointsPresentation _).map (D.pointsPresentation A) (bigCellCoordinateRingLift 0 s)
       D.genericBigCellPoint = D.torusPoints A s := by
   rw [map_genericBigCellPoint, bigCellPoint_zero]
 
-/-- Specializing the root coordinates of the generic big-cell point to `Pi.single γ u` and its
-torus coordinates to `1` gives the root subgroup element `x_γ(u)`. -/
+/-- Specializing the root coordinates of the generic big-cell point to
+{lean}`(Pi.single γ u : Fin t.numRoots → A)` and its torus coordinates to $`1` gives the root
+subgroup element $`x_{\gamma}(u)`. -/
 theorem map_genericBigCellPoint_bigCellCoordinateRingLift_single {A : Type v} [CommRing A]
     (γ : Fin t.numRoots) (u : A) :
     (D.pointsPresentation _).map (D.pointsPresentation A)
@@ -459,7 +474,7 @@ theorem map_genericBigCellPoint_bigCellCoordinateRingLift_single {A : Type v} [C
 
 /-! ### Evaluation at points -/
 
-/-- Evaluation of the regular functions on `GLₙ` at a point of `D`. -/
+/-- Evaluation of the regular functions on $`\operatorname{GL}_n` at a point of {name}`D`. -/
 private noncomputable abbrev eval {A : Type v} [CommRing A] [Algebra ℤ A] (g : D.points A) :
     GeneralLinear.coordinateHopfAlgebra ℤ D.dim →ₐ[ℤ] A :=
   (GeneralLinear.generalLinearToPoint (R := ℤ) D.dim
@@ -513,7 +528,7 @@ private theorem eval_bigCellPoint_eq_zero {A : Type} [CommRing A] [Algebra ℤ A
   rw [← D.map_genericBigCellPoint]
   exact D.eval_map_genericBigCellPoint_eq_zero _ hx
 
-/-- Over a field, a point of `E(K)` with unit leading weight-block minors kills the kernel of
+/-- Over a field, a point of $`E(K)` with unit leading weight-block minors kills the kernel of
 evaluation at the generic big-cell point. -/
 private theorem eval_eq_zero_of_field {K : Type} [Field K] [Algebra ℤ K] {g : D.points K}
     (hg : g ∈ D.extendedElementarySubgroup K)
@@ -529,7 +544,7 @@ private theorem eval_eq_zero_of_field {K : Type} [Field K] [Algebra ℤ K] {g : 
   rw [← hf]
   exact D.eval_map_genericBigCellPoint_eq_zero _ hx
 
-/-- Over an integral domain, a point that specializes to the identity and lies in `E` over the
+/-- Over an integral domain, a point that specializes to the identity and lies in $`E` over the
 fraction field kills the kernel of evaluation at the generic big-cell point. -/
 private theorem eval_eq_zero_of_isDomain {A : Type} [CommRing A] [IsDomain A] [Algebra ℤ A]
     {B : Type}
@@ -739,11 +754,12 @@ local notation "I" => UniversalEnvelopingAlgebra.kostantToralDefiningIdeal
   D.representation D.lattice D.representation_mem_lattice
   D.isNilpotent_representation_rootGenerator D.basis D.coordinateWeight
 
-/-- **The big cell is schematically dense in the group scheme of a Chevalley datum.** A regular
-function on `GLₙ` over `ℤ` lies in the defining Hopf ideal of the group scheme of `D` exactly when
-it vanishes at the generic point `∏_{γ < 0} x_γ(X_γ) · T(X) · ∏_{γ > 0} x_γ(X_γ)` of its big cell.
-Equivalently, the coordinate algebra of the group scheme embeds in the coordinate ring
-`t.BigCellCoordinateRing` of `U⁻ × T × U`. -/
+/-- *The big cell is schematically dense in the group scheme of a Chevalley datum.* A regular
+function on $`\operatorname{GL}_n` over $`\mathbb{Z}` lies in the defining Hopf ideal of the group
+scheme of {name}`D` exactly when it vanishes at the generic point
+$`\prod_{\gamma < 0} x_{\gamma}(X_{\gamma}) \cdot T(X) \cdot \prod_{\gamma > 0} x_{\gamma}(X_{\gamma})`
+of its big cell. Equivalently, the coordinate algebra of the group scheme embeds in the coordinate
+ring {lean}`t.BigCellCoordinateRing` of $`U^- \times T \times U`. -/
 theorem ker_genericBigCellPoint :
     RingHom.ker ((GeneralLinear.pointsMulEquiv (R := ℤ) D.dim).symm (D.genericBigCellPoint :
       Matrix.GeneralLinearGroup (Fin D.dim) t.BigCellCoordinateRing)).ofConv.toRingHom =
@@ -767,8 +783,8 @@ theorem ker_genericBigCellPoint :
   rw [GeneralLinear.pointsMulEquiv_symm_apply] at hx
   exact hle hx
 
-/-- **The coordinate algebra of the group scheme of a Chevalley datum is an integral domain**: it
-embeds in the coordinate ring of the big cell `U⁻ × T × U`. -/
+/-- *The coordinate algebra of the group scheme of a Chevalley datum is an integral domain*: it
+embeds in the coordinate ring of the big cell $`U^- \times T \times U`. -/
 instance isDomain_coordinateHopfAlgebra : IsDomain D.coordinateHopfAlgebra := by
   have : (I).toIdeal.IsPrime := D.ker_genericBigCellPoint ▸ RingHom.ker_isPrime _
   exact Ideal.Quotient.isDomain _

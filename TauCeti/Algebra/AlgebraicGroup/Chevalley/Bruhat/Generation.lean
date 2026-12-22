@@ -10,6 +10,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Elementary
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Weyl.Basic
 import TauCeti.Algebra.AlgebraicGroup.Chevalley.RankOne
 
+set_option doc.verso true
+
 /-!
 # Generation by the Borel and Weyl subgroups
 
@@ -19,16 +21,17 @@ the actual torus. This is the generation assertion needed for a BN-pair on that 
 It holds over every commutative ring, independently of Bruhat decomposition or generation
 of all scheme-valued points.
 
-The rank-one identity `ChevalleyDatum.closure_simpleRootPair_eq` recovers each negative
-simple-root subgroup from the positive simple-root subgroup, its coroot and its Weyl
-representative. The existing signed-simple-root generation theorem then reaches every root.
-The torus is the one with character lattice equal to the datum's weight lattice; no
-surjectivity of restriction from the full weight lattice is assumed.
+The rank-one identity
+{name (full := TauCeti.DynkinType.ChevalleyDatum.closure_simpleRootPair_eq)}`ChevalleyDatum.closure_simpleRootPair_eq`
+recovers each negative simple-root subgroup from the positive simple-root subgroup, its coroot and
+its Weyl representative. The existing signed-simple-root generation theorem then reaches every root.
+The torus is the one with character lattice equal to the datum's weight lattice; no surjectivity of
+restriction from the full weight lattice is assumed.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemmas 19–20 and Theorem 4.
-* R. W. Carter, *Simple Groups of Lie Type*, §8.1.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemmas 19–20 and Theorem 4.
+* R. W. Carter, _Simple Groups of Lie Type_, §8.1.
 -/
 
 public section
@@ -110,8 +113,8 @@ theorem borelSubgroup_sup_weylSubgroup :
     rw [D.elementarySubgroup_eq_closure_simpleRootPair, Subgroup.closure_iUnion]
     exact iSup_le (D.closure_simpleRootPair_le_borelSubgroup_sup_weylSubgroup A)
 
-/-- Every Weyl-group element lifts to a Weyl subgroup element lying in `D.elementarySubgroup K`,
-over every field `K`. -/
+/-- Every Weyl-group element lifts to a Weyl subgroup element lying in
+{lean}`D.elementarySubgroup K`, over every field {lean}`K`. -/
 theorem exists_mem_elementarySubgroup_weylProjection_eq (K : Type v) [Field K]
     (w : (t.simplyConnectedRootDatum ht).weylGroup) :
     ∃ n : D.weylSubgroup K,

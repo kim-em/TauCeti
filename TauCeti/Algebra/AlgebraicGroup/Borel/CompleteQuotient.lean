@@ -16,21 +16,23 @@ import TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.ProperDesce
 import TauCeti.Algebra.AlgebraicGroup.Solvable.Basic
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
 
+set_option doc.verso true
+
 /-!
 # Completeness of the quotient by a Borel subgroup
 
 For a reduced affine group of finite type over an algebraically closed field, the homogeneous
 quotient by a Borel subgroup is proper. The proof uses Noetherian induction on reduced closed
-subgroups. In the nonsolvable case a closed projective orbit has a proper stabilizer `P`.
-The Borel fixed-point theorem puts a conjugate of the Borel in `P`, and thus in its reduction.
-Properness of the closed orbit and of the quotient of the reduction of `P` by the Borel gives
+subgroups. In the nonsolvable case a closed projective orbit has a proper stabilizer $`P`.
+The Borel fixed-point theorem puts a conjugate of the Borel in $`P`, and thus in its reduction.
+Properness of the closed orbit and of the quotient of the reduction of $`P` by the Borel gives
 properness in stages.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), §§10.4 and 11.1.
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 17.9.
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), §21.3.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), §§10.4 and 11.1.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 17.9.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), §21.3.
 -/
 
 public section
@@ -44,10 +46,10 @@ universe u
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {G : FiniteTypeCommHopfAlgCat.{u, u} k}
 
-/-- **The solvable base case.** Let `G` be a reduced affine group of finite type over an
-algebraically closed field whose rational points form a solvable group, and let `I` cut out a
-closed subgroup `H` containing the Borel subgroup cut out by `B`. Then every projective orbit
-scheme representing `G/H` is proper over the base field. -/
+/-- *The solvable base case.* Let {lean}`G` be a reduced affine group of finite type over an
+algebraically closed field whose rational points form a solvable group, and let {lean}`I` cut out a
+closed subgroup $`H` containing the Borel subgroup cut out by {lean}`B`. Then every projective orbit
+scheme representing $`G/H` is proper over the base field. -/
 private theorem IsBorelOverAlgClosed.isProper_projectiveOrbitToSpec_of_le_of_isSolvable
     {V : Type u} [AddCommGroup V] [Module k V] [Comodule k G V] [Module.Finite k V] [IsReduced G]
     [Group.IsSolvable (WithConv (G →ₐ[k] k))] {B I : HopfIdeal k G}

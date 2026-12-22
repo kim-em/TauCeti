@@ -9,21 +9,28 @@ public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Coroot
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Root.Subgroup
 import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Conjugation.Basic
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Conjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Central integral points of a Chevalley datum
 
-An integral point `c : D.points ℤ` whose base change centralizes all positive/negative simple root
-subgroups and the torus over every commutative ring centralizes `D.points A` over every ring `A`
-(`conj_eq_self_of_forall_conj_simpleRootSubgroup_and_torus`). In particular, integral torus points
-annihilating all simple coordinate roots are central (`torusPoints_map_algebraMap_conj_eq_self`),
-as is `D.simpleCorootPoints i A (-1)` whenever every simple root pairs evenly with `α_i^∨`
-(`simpleCorootPoints_neg_one_conj_eq_self`, and in rank one
-`simpleCorootPoints_neg_one_conj_eq_self_of_rank_eq_one`).
+An integral point $`c \in \operatorname{points}_D(\mathbb{Z})` whose base change centralizes all
+positive/negative simple root subgroups and the torus over every commutative ring centralizes
+$`\operatorname{points}_D(A)` over every ring $`A`
+({forward (full := TauCeti.DynkinType.ChevalleyDatum.conj_eq_self_of_forall_conj_simpleRootSubgroup_and_torus)}`conj_eq_self_of_forall_conj_simpleRootSubgroup_and_torus`).
+In particular, integral torus points annihilating all simple coordinate roots are central
+({forward (full := TauCeti.DynkinType.ChevalleyDatum.torusPoints_map_algebraMap_conj_eq_self)}`torusPoints_map_algebraMap_conj_eq_self`),
+as is $`\operatorname{simpleCorootPoints}_D(i, A, -1)` whenever every simple root pairs evenly with
+$`\alpha_i^\vee`
+({forward (full := TauCeti.DynkinType.ChevalleyDatum.simpleCorootPoints_neg_one_conj_eq_self)}`simpleCorootPoints_neg_one_conj_eq_self`,
+and in rank one
+{forward (full := TauCeti.DynkinType.ChevalleyDatum.simpleCorootPoints_neg_one_conj_eq_self_of_rank_eq_one)}`simpleCorootPoints_neg_one_conj_eq_self_of_rank_eq_one`).
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Ch. 3; J. C. Jantzen, *Representations of
+* R. Steinberg, _Lectures on Chevalley Groups_, Ch. 3; J. C. Jantzen, *Representations of
   Algebraic Groups*, II.1; G. Malle & D. Testerman, *Linear Algebraic Groups and Finite Groups of
   Lie Type*, Cambridge Univ. Press (2011), §9.2 and Example 22.3.
 -/
@@ -51,9 +58,10 @@ private theorem mem_equalizer_conj_iff (c : D.points ℤ) (B : Type*) [CommRing 
       (D.pointsPresentation B) (algebraMap ℤ B) c, ← Subgroup.coe_inv, ← Subgroup.coe_mul,
     Subtype.ext_iff]
 
-/-- **Centrality criterion for integral points of a Chevalley datum**: `c : D.points ℤ` centralizes
-`D.points A` over every commutative ring `A` if its base change centralizes all positive/negative
-simple root subgroups and torus points over every commutative ring `B : Type`. -/
+/-- *Centrality criterion for integral points of a Chevalley datum*: {lean}`c : D.points ℤ`
+centralizes {lean}`D.points A` over every commutative ring {name}`A` if its base change centralizes
+all positive/negative simple root subgroups and torus points over every commutative ring
+{lean}`B : Type`. -/
 theorem conj_eq_self_of_forall_conj_simpleRootSubgroup_and_torus (c : D.points ℤ)
     (hpos : ∀ (B : Type) [CommRing B] (m : Fin t.rank) (u : Multiplicative B),
       (D.pointsPresentation ℤ).map (D.pointsPresentation B) (algebraMap ℤ B) c *
@@ -91,8 +99,8 @@ theorem conj_eq_self_of_forall_conj_simpleRootSubgroup_and_torus (c : D.points �
         rw [← D.coe_torusPoints B s]; exact (D.mem_equalizer_conj_iff c B _).mpr (htorus B s))
       A (D.points_eq_kostantToralPointsSubgroup A ▸ g.property))
 
-/-- **Integral torus points annihilating all simple coordinate roots are central in `D.points A`
-over every commutative ring `A`.** -/
+/-- *Integral torus points annihilating all simple coordinate roots are central in
+{lean}`D.points A` over every commutative ring {name}`A`.* -/
 theorem torusPoints_map_algebraMap_conj_eq_self (s₀ : Fin t.rank → ℤˣ)
     (hs₀ : ∀ m : Fin t.rank, torusCharacter s₀ (D.coordinateRoot (t.simpleIndex ht m)) = 1)
     (A : Type v) [CommRing A] (g : D.points A) :
@@ -115,8 +123,9 @@ theorem torusPoints_map_algebraMap_conj_eq_self (s₀ : Fin t.rank → ℤˣ)
         rw [D.coordinateRoot_reflectionPerm_self, torusCharacter_neg, hs₀ m, inv_one]))
       (fun B _ s => by rw [D.map_torusPoints, D.torusPoints_conj_torusPoints]) A g
 
-/-- **If every simple root pairs evenly with `α_i^∨`, then `D.simpleCorootPoints i A (-1)` is
-central in `D.points A` over every commutative ring `A`.** -/
+/-- *If every simple root pairs evenly with $`\alpha_i^\vee`, then
+{lean}`D.simpleCorootPoints i A (-1)` is central in {lean}`D.points A` over every commutative ring
+{name}`A`.* -/
 theorem simpleCorootPoints_neg_one_conj_eq_self (i : Fin t.rank)
     (heven : ∀ m : Fin t.rank, Even ((t.simplyConnectedRootDatum ht).root (t.simpleIndex ht m) i))
     (A : Type v) [CommRing A] (g : D.points A) :
@@ -129,7 +138,8 @@ theorem simpleCorootPoints_neg_one_conj_eq_self (i : Fin t.rank)
       (D.simpleCorootParameter i ℤ (-1) j)) = D.simpleCorootParameter i A (-1) := by ext; simp
   rwa [hparam, ← D.simpleCorootPoints_eq_torusPoints] at h
 
-/-- **In rank one, `D.simpleCorootPoints i A (-1)` is central in `D.points A` over every ring.** -/
+/-- *In rank one, {lean}`D.simpleCorootPoints i A (-1)` is central in {lean}`D.points A` over every
+ring.* -/
 theorem simpleCorootPoints_neg_one_conj_eq_self_of_rank_eq_one (hr : t.rank = 1) (i : Fin t.rank)
     (A : Type v) [CommRing A] (g : D.points A) :
     D.simpleCorootPoints i A (-1) * g * (D.simpleCorootPoints i A (-1))⁻¹ = g :=

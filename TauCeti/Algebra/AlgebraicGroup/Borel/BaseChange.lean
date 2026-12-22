@@ -9,6 +9,9 @@ public import TauCeti.Algebra.AlgebraicGroup.Borel.Basic
 import TauCeti.Algebra.AlgebraicGroup.Connected.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.Smooth.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.Solvable.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Borel candidates under field extension
@@ -19,26 +22,27 @@ extensions. Consequently, a Borel subgroup over an arbitrary field, whose base c
 algebraic closure is a maximal Borel candidate, is in particular a Borel candidate over the ground
 field, and a Borel candidate over a field is one on every geometric fiber.
 
-Each of the three conditions descends by its own mechanism. Smoothness descends along the
-faithfully flat field extension `k → K`, by
-`TauCeti.smoothCommHopfAlgProperty_quotient_baseChange_iff`. Geometric connectedness and geometric
-solvability are stated in terms of geometric points, and are reflected by an arbitrary field
-extension. In all three cases the coordinate quotient of the base-changed ideal is identified with
-the base change of the coordinate quotient by `CommHopfAlgCat.quotientBaseChangeIso`.
+Each of the three conditions descends by its own mechanism. Smoothness descends along the faithfully
+flat field extension $`k \to K`, by
+{name}`TauCeti.smoothCommHopfAlgProperty_quotient_baseChange_iff`. Geometric connectedness and
+geometric solvability are stated in terms of geometric points, and are reflected by an arbitrary
+field extension. In all three cases the coordinate quotient of the base-changed ideal is identified
+with the base change of the coordinate quotient by
+{name (full := TauCeti.CommHopfAlgCat.quotientBaseChangeIso)}`CommHopfAlgCat.quotientBaseChangeIso`.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.IsBorelCandidate.baseChange`: Borel candidatehood is preserved by field
-  extension.
-* `TauCeti.HopfIdeal.IsBorelCandidate.of_baseChange`: Borel candidatehood descends along a field
-  extension.
-* `TauCeti.HopfIdeal.IsBorel.isBorelCandidate`: a Borel subgroup over an arbitrary field is a
-  Borel candidate over that field.
+* {forward}`TauCeti.HopfIdeal.IsBorelCandidate.baseChange`: Borel candidatehood is preserved by
+  field extension.
+* {forward}`TauCeti.HopfIdeal.IsBorelCandidate.of_baseChange`: Borel candidatehood descends along a
+  field extension.
+* {forward}`TauCeti.HopfIdeal.IsBorel.isBorelCandidate`: a Borel subgroup over an arbitrary field is
+  a Borel candidate over that field.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§17.a and 1.h.
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), §11.21.
+* J. S. Milne, _Algebraic Groups_ (2017), §§17.a and 1.h.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), §11.21.
 -/
 
 public section

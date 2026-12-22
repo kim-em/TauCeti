@@ -11,31 +11,34 @@ public import TauCeti.Algebra.CharP.Frobenius.Basic
 public import TauCeti.LinearAlgebra.Basis.DiagonalTorus.CharacterMap
 import TauCeti.Algebra.Group.End
 
+set_option doc.verso true
+
 /-!
 # Frobenius on the points of a Chevalley datum
 
-For a Chevalley datum `D` and a commutative ring `A` of exponential characteristic `p`,
+For a Chevalley datum $`D` and a commutative ring $`A` of exponential characteristic $`p`,
 `D.frobenius p k A` is the endomorphism of the entire point group induced by the
-`p ^ k`-power map of `A`. It raises matrix entries and every root parameter to their
-`p ^ k`-th powers, commutes with maps of value rings, and satisfies the usual iteration laws.
+$`p^k`-power map of $`A`. It raises matrix entries and every root parameter to their
+$`p^k`-th powers, commutes with maps of value rings, and satisfies the usual iteration laws.
 No generation theorem for field-valued points is needed.
 
-The torus equation uses the actual character lattice of `D`, in its chosen basis, not the
+The torus equation uses the actual character lattice of $`D`, in its chosen basis, not the
 possibly smaller image of the full-weight parametrization. Its character pullback is
-`p ^ k • 1`. In particular, applying this construction to
+$`p^k \cdot 1`. In particular, applying this construction to
 `TauCeti.DynkinType.scChevalleyDatum` gives Frobenius on the simply connected Chevalley
 point group, in fundamental-weight coordinates.
 
-The construction uses `GeneralLinear.IntegralPointsPresentation.map`, as in
-`TauCeti.TypeDSpinCarrier.frobenius`, with the datum's own integral defining ideal.
-The root equation uses the naturality of the all-root divided-power exponentials, so it
-includes negative and nonsimple roots over arbitrary, possibly nonreduced value rings.
+The construction uses
+{name (full := TauCeti.GeneralLinear.IntegralPointsPresentation.map)}`GeneralLinear.IntegralPointsPresentation.map`,
+as in `TauCeti.TypeDSpinCarrier.frobenius`, with the datum's own integral defining ideal. The root
+equation uses the naturality of the all-root divided-power exponentials, so it includes negative and
+nonsimple roots over arbitrary, possibly nonreduced value rings.
 
 ## References
 
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §1.17.
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 10.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §1.17.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 10.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -49,12 +52,12 @@ noncomputable section
 variable {t : DynkinType} {ht : t.Valid} (D : ChevalleyDatum t ht)
 variable (p k : ℕ) (A : Type v) [CommRing A] [ExpChar A p]
 
-/-- The `p ^ k`-power Frobenius on all points of a Chevalley datum, induced by the
+/-- The $`p^k`-power Frobenius on all points of a Chevalley datum, induced by the
 Frobenius of the value ring. -/
 def frobenius : D.points A →* D.points A :=
   (D.pointsPresentation A).map (D.pointsPresentation A) (iterateFrobenius A p k)
 
-/-- Frobenius is the point map induced by the `p ^ k`-power ring endomorphism. -/
+/-- Frobenius is the point map induced by the $`p^k`-power ring endomorphism. -/
 theorem frobenius_def :
     D.frobenius p k A =
       (D.pointsPresentation A).map (D.pointsPresentation A) (iterateFrobenius A p k) :=
@@ -67,7 +70,7 @@ theorem coe_frobenius (g : D.points A) :
       Matrix.GeneralLinearGroup.map (iterateFrobenius A p k) g := by
   rw [frobenius_def, GeneralLinear.IntegralPointsPresentation.coe_map]
 
-/-- Each matrix entry is raised to its `p ^ k`-th power. -/
+/-- Each matrix entry is raised to its $`p^k`-th power. -/
 theorem coe_frobenius_apply (g : D.points A) (i j : Fin D.dim) :
     ((D.frobenius p k A g : Matrix.GeneralLinearGroup (Fin D.dim) A) :
         Matrix (Fin D.dim) (Fin D.dim) A) i j =
@@ -75,7 +78,7 @@ theorem coe_frobenius_apply (g : D.points A) (i j : Fin D.dim) :
         Matrix (Fin D.dim) (Fin D.dim) A) i j) ^ p ^ k := by
   rw [coe_frobenius, Matrix.GeneralLinearGroup.map_apply, iterateFrobenius_def]
 
-/-- Frobenius raises the parameter of every numbered root subgroup to its `p ^ k`-th power. -/
+/-- Frobenius raises the parameter of every numbered root subgroup to its $`p^k`-th power. -/
 @[simp]
 theorem frobenius_rootSubgroupPoints (γ : Fin t.numRoots) (u : A) :
     D.frobenius p k A (D.rootSubgroupPoints γ A (Multiplicative.ofAdd u)) =
@@ -83,27 +86,27 @@ theorem frobenius_rootSubgroupPoints (γ : Fin t.numRoots) (u : A) :
   rw [frobenius_def, map_rootSubgroupPoints, toAdd_ofAdd, iterateFrobenius_def]
 
 /-- On the actual weight-lattice torus, Frobenius raises every coordinate to its
-`p ^ k`-th power. -/
+$`p^k`-th power. -/
 @[simp]
 theorem frobenius_torusPoints (s : Fin t.rank → Aˣ) :
     D.frobenius p k A (D.torusPoints A s) = D.torusPoints A (s ^ p ^ k) := by
   rw [frobenius_def, map_torusPoints]
   exact congrArg (D.torusPoints A) (map_iterateFrobenius_units_eq_pow A p k s)
 
-/-- The character pullback of Frobenius on the actual torus is multiplication by `p ^ k`. -/
+/-- The character pullback of Frobenius on the actual torus is multiplication by $`p^k`. -/
 theorem isCharacterMap_frobenius :
     IsCharacterMap (D.torusPoints A) (D.frobenius p k A) ((p ^ k : ℕ) • 1) := by
   refine isCharacterMap_iff.mpr fun s => ?_
   rw [frobenius_torusPoints, torusPointMap_nsmul, torusPointMap_one,
     MonoidHom.pow_apply, MonoidHom.id_apply]
 
-/-- Frobenius raises the unit parameter of `D.weylElement γ A s` to its `p ^ k`-th power. -/
+/-- Frobenius raises the unit parameter of {lean}`D.weylElement γ A s` to its $`p^k`-th power. -/
 @[simp] theorem frobenius_weylElement (γ : Fin t.numRoots) (s : Aˣ) :
     D.frobenius p k A (D.weylElement γ A s) = D.weylElement γ A (s ^ p ^ k) :=
   Subtype.ext (by rw [coe_frobenius, map_weylElement, map_iterateFrobenius_unit_eq_pow])
 
-/-- Over a perfect ring of exponential characteristic `p`, Frobenius maps each root subgroup onto
-itself. -/
+/-- Over a perfect ring of exponential characteristic {lean}`p`, Frobenius maps each root subgroup
+onto itself. -/
 @[simp] theorem map_range_rootSubgroupPoints_frobenius [PerfectRing A p] (γ : Fin t.numRoots) :
     (D.rootSubgroupPoints γ A).range.map (D.frobenius p k A) =
       (D.rootSubgroupPoints γ A).range :=

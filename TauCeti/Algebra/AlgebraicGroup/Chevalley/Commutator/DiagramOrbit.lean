@@ -9,44 +9,49 @@ public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Root.Subgroup
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.DiagramAutomorphism
 import TauCeti.Algebra.AlgebraicGroup.Chevalley.Orthogonal
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.DiagramAutomorphism.Orbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root subgroups of one orbit of a diagram symmetry commute
 
-Let `D` be a Chevalley datum of valid Dynkin type `t`, let `σ` be a symmetry of the Dynkin diagram
-and let `ρ = TauCeti.DynkinType.diagramRootPerm` be the permutation of the roots it induces. The
-twisted root group attached to an orbit of `ρ` is the group of fixed points of the Steinberg
-endomorphism on the product of the root subgroups `x_α` with `α` in the orbit. Its description as
-a group of norm-like products `x_α(u) x_{ρ α}(u^q) ⋯` rests on the root subgroups of the orbit
-commuting with each other.
+Let $`D` be a Chevalley datum of valid Dynkin type $`t`, let $`\sigma` be a symmetry of the Dynkin
+diagram and let {forward_lean}`ρ = TauCeti.DynkinType.diagramRootPerm` be the permutation of the
+roots it induces. The twisted root group attached to an orbit of $`\rho` is the group of fixed
+points of the Steinberg endomorphism on the product of the root subgroups $`x_{\alpha}` with
+$`\alpha` in the orbit. Its description as a group of norm-like products
+$`x_{\alpha}(u) x_{\rho \alpha}(u^q) \cdots` rests on the root subgroups of the orbit commuting with
+each other.
 
-This file proves that commutation on the points of `D` over every commutative ring, whenever the
-nodes of each cycle of `σ` are pairwise non-adjacent in the Dynkin diagram. That hypothesis holds
-for every diagram symmetry of a valid Dynkin type except the chain reversal of type `A₂ₙ`
-(`TauCeti.DynkinType.cartanMatrix_eq_zero_of_sameCycle_or_eq_A_even`), so the result covers the
-twisted families `²A₂ₙ₋₁`, `²Dₙ`, `³D₄` and `²E₆`. In type `²A₂ₙ` the orbits `{α, ρ α}` with
-`α + ρ α` a root do not commute; they are characterized by
-`TauCeti.DynkinType.root_add_root_mem_range_root_iff_of_sameCycle`.
+This file proves that commutation on the points of $`D` over every commutative ring, whenever the
+nodes of each cycle of $`\sigma` are pairwise non-adjacent in the Dynkin diagram. That hypothesis
+holds for every diagram symmetry of a valid Dynkin type except the chain reversal of type $`A_{2n}`
+({name (scope := "TauCeti.LinearAlgebra.RootSystem.DiagramPermutations.SimplyLaced")}`TauCeti.DynkinType.cartanMatrix_eq_zero_of_sameCycle_or_eq_A_even`),
+so the result covers the twisted families $`{}^2A_{2n-1}`, $`{}^2D_n`, $`{}^3D_4` and $`{}^2E_6`. In
+type $`{}^2A_{2n}` the orbits $`\{\alpha, \rho \alpha\}` with $`\alpha + \rho \alpha` a root do not
+commute; they are characterized by
+{name}`TauCeti.DynkinType.root_add_root_mem_range_root_iff_of_sameCycle`.
 
 The proof combines the root combinatorics of
-`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.DiagramAutomorphism.Orbit` (no sum of
-two roots of one orbit is a root or zero) with the commutation case of Chevalley's commutator
-formula, `TauCeti.DynkinType.ChevalleyDatum.commute_rootSubgroup`.
+{module}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.DiagramAutomorphism.Orbit` (no
+sum of two roots of one orbit is a root or zero) with the commutation case of Chevalley's commutator
+formula, {name}`TauCeti.DynkinType.ChevalleyDatum.commute_rootSubgroup`.
 
 ## Main results
 
-* `TauCeti.DynkinType.ChevalleyDatum.commute_rootSubgroup_of_sameCycle`: the root subgroups of two
-  roots of one orbit commute.
-* `TauCeti.DynkinType.ChevalleyDatum.closure_rootPair_le_centralizer_of_sameCycle`: the rank-one
-  subgroups of two distinct roots of one orbit centralize each other.
-* `closure_rootPair_le_centralizer_of_sameCycle_of_pairing_eq_zero`, in the same namespace: the
-  rank-one subgroups of two orthogonal roots of one orbit of an arbitrary diagram symmetry
-  centralize each other.
+* {forward}`TauCeti.DynkinType.ChevalleyDatum.commute_rootSubgroup_of_sameCycle`: the root subgroups
+  of two roots of one orbit commute.
+* {forward}`TauCeti.DynkinType.ChevalleyDatum.closure_rootPair_le_centralizer_of_sameCycle`: the
+  rank-one subgroups of two distinct roots of one orbit centralize each other.
+* {forward (full := TauCeti.DynkinType.ChevalleyDatum.closure_rootPair_le_centralizer_of_sameCycle_of_pairing_eq_zero)}`closure_rootPair_le_centralizer_of_sameCycle_of_pairing_eq_zero`,
+  in the same namespace: the rank-one subgroups of two orthogonal roots of one orbit of an arbitrary
+  diagram symmetry centralize each other.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 11.
-* R. W. Carter, *Simple Groups of Lie Type*, Chapter 13.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 11.
+* R. W. Carter, _Simple Groups of Lie Type_, Chapter 13.
 -/
 
 public section
@@ -58,10 +63,10 @@ universe v
 variable {t : DynkinType} {ht : t.Valid} (D : ChevalleyDatum t ht)
   {σ : Equiv.Perm (Fin t.rank)} (hσ : σ ∈ t.diagramSymmetry) {α β : Fin t.numRoots}
 
-/-- **Root subgroups of one orbit of a diagram symmetry commute.** If the nodes of each cycle of
-the diagram symmetry `σ` are pairwise non-adjacent, then `x_α(u)` and `x_β(v)` commute in the
-points of `D` over every commutative ring, for all roots `α` and `β` in one orbit of the induced
-permutation of the roots. -/
+/-- *Root subgroups of one orbit of a diagram symmetry commute.* If the nodes of each cycle of the
+diagram symmetry {lean}`σ` are pairwise non-adjacent, then $`x_{\alpha}(u)` and $`x_{\beta}(v)`
+commute in the points of {name}`D` over every commutative ring, for all roots {lean}`α` and
+{lean}`β` in one orbit of the induced permutation of the roots. -/
 theorem commute_rootSubgroup_of_sameCycle
     (horth : ∀ i j, σ.SameCycle i j → i ≠ j → t.cartanMatrix i j = 0)
     (h : (diagramRootPerm ht hσ).SameCycle α β) (A : Type v) [CommRing A] (u v : A) :
@@ -70,11 +75,12 @@ theorem commute_rootSubgroup_of_sameCycle
   D.commute_rootSubgroup (root_add_root_notMem_range_root_of_sameCycle ht hσ horth h)
     (root_add_root_ne_zero_of_sameCycle ht hσ h) A u v
 
-/-- **Rank-one subgroups of orthogonal roots of one orbit of a diagram symmetry centralize each
-other.** For distinct roots `α` and `β` in one orbit of the permutation of the roots induced by a
-diagram symmetry, with `⟨α, β^∨⟩ = 0`, the subgroups generated by the opposite root pairs
-`x_{±α}` and `x_{±β}` commute elementwise. No hypothesis is made on the other orbits, so this
-applies to the orbits `{α, ρ α}` of the chain reversal of type `A₂ₙ` with `α + ρ α` not a root. -/
+/-- *Rank-one subgroups of orthogonal roots of one orbit of a diagram symmetry centralize each
+other.* For distinct roots {lean}`α` and {lean}`β` in one orbit of the permutation of the roots
+induced by a diagram symmetry, with $`\langle \alpha, \beta^\vee \rangle = 0`, the subgroups
+generated by the opposite root pairs $`x_{\pm\alpha}` and $`x_{\pm\beta}` commute elementwise. No
+hypothesis is made on the other orbits, so this applies to the orbits $`\{\alpha, \rho \alpha\}` of
+the chain reversal of type $`A_{2n}` with $`\alpha + \rho \alpha` not a root. -/
 theorem closure_rootPair_le_centralizer_of_sameCycle_of_pairing_eq_zero
     (h : (diagramRootPerm ht hσ).SameCycle α β) (hne : α ≠ β)
     (hpair : (t.simplyConnectedRootDatum ht).pairing α β = 0) (A : Type v) [CommRing A] :
@@ -90,10 +96,11 @@ theorem closure_rootPair_le_centralizer_of_sameCycle_of_pairing_eq_zero
     (root_sub_root_notMem_range_root_of_sameCycle ht hσ h)
     (sub_ne_zero.mpr ((t.simplyConnectedRootDatum ht).root.injective.ne hne))
 
-/-- **Rank-one subgroups of distinct roots of one orbit of a diagram symmetry centralize each
-other.** If the nodes of each cycle of the diagram symmetry `σ` are pairwise non-adjacent, then
-the subgroups generated by the opposite root pairs `x_{±α}` and `x_{±β}` commute elementwise, for
-distinct roots `α` and `β` in one orbit of the induced permutation of the roots. -/
+/-- *Rank-one subgroups of distinct roots of one orbit of a diagram symmetry centralize each other.*
+If the nodes of each cycle of the diagram symmetry {lean}`σ` are pairwise non-adjacent, then the
+subgroups generated by the opposite root pairs $`x_{\pm\alpha}` and $`x_{\pm\beta}` commute
+elementwise, for distinct roots {lean}`α` and {lean}`β` in one orbit of the induced permutation of
+the roots. -/
 theorem closure_rootPair_le_centralizer_of_sameCycle
     (horth : ∀ i j, σ.SameCycle i j → i ≠ j → t.cartanMatrix i j = 0)
     (h : (diagramRootPerm ht hσ).SameCycle α β) (hne : α ≠ β) (A : Type v) [CommRing A] :

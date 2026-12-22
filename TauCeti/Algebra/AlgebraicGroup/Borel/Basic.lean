@@ -10,6 +10,9 @@ public import TauCeti.Algebra.AlgebraicGroup.FiniteType.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.Smooth.CommHopfAlgCat
 public import TauCeti.Algebra.AlgebraicGroup.Solvable.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Borel subgroups in Hopf coordinates
@@ -28,21 +31,21 @@ maximality only among subgroups defined over the ground field is not the Borel c
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.IsBorelCandidate`: a smooth, geometrically connected, geometrically
+* {forward}`TauCeti.HopfIdeal.IsBorelCandidate`: a smooth, geometrically connected, geometrically
   solvable closed subgroup, before imposing maximality.
-* `TauCeti.HopfIdeal.IsBorelOverAlgClosed`: the Borel-subgroup predicate over an algebraically
-  closed field.
-* `TauCeti.HopfIdeal.IsBorelOverAlgClosed.comapOfIso` and
-  `TauCeti.HopfIdeal.IsBorelOverAlgClosed.of_map_eq`: transport of the algebraically closed
+* {forward}`TauCeti.HopfIdeal.IsBorelOverAlgClosed`: the Borel-subgroup predicate over an
+  algebraically closed field.
+* {forward}`TauCeti.HopfIdeal.IsBorelOverAlgClosed.comapOfIso` and
+  {forward}`TauCeti.HopfIdeal.IsBorelOverAlgClosed.of_map_eq`: transport of the algebraically closed
   Borel property across an ambient Hopf-algebra isomorphism.
-* `TauCeti.HopfIdeal.IsBorel`: the Borel-subgroup predicate in Hopf coordinates.
-* `TauCeti.HopfIdeal.IsBorel.comapOfIso_iff`: Borel status is invariant under an ambient
+* {forward}`TauCeti.HopfIdeal.IsBorel`: the Borel-subgroup predicate in Hopf coordinates.
+* {forward}`TauCeti.HopfIdeal.IsBorel.comapOfIso_iff`: Borel status is invariant under an ambient
   Hopf-algebra isomorphism.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Section 17.a.
-* T. A. Springer, *Linear Algebraic Groups*, Sections 6.2--6.3.
+* J. S. Milne, _Algebraic Groups_ (2017), Section 17.a.
+* T. A. Springer, _Linear Algebraic Groups_, Sections 6.2--6.3.
 -/
 
 public section
@@ -71,14 +74,14 @@ private instance (k : Type u) [Field k] :
   unfold borelQuotientProperty
   infer_instance
 
-/-- A Hopf ideal is a **Borel candidate** when its quotient coordinate algebra represents a
+/-- A Hopf ideal is a *Borel candidate* when its quotient coordinate algebra represents a
 smooth, geometrically connected, geometrically solvable closed subgroup.
 
 Over an algebraically closed field, a Borel subgroup is a maximal such candidate. Over a general
-field, `IsBorel` instead requires maximality after base change to an algebraic closure. Keeping the
-non-maximal condition named is useful for constructing Borels by a maximal-dimension argument and
-for asking that a Borel contain a prescribed smooth, geometrically connected, geometrically
-solvable subgroup. -/
+field, {forward}`IsBorel` instead requires maximality after base change to an algebraic closure.
+Keeping the non-maximal condition named is useful for constructing Borels by a maximal-dimension
+argument and for asking that a Borel contain a prescribed smooth, geometrically connected,
+geometrically solvable subgroup. -/
 def IsBorelCandidate (k : Type u) [Field k]
     (H : FiniteTypeCommHopfAlgCat.{u, v} k) (I : HopfIdeal k H) : Prop :=
   borelQuotientProperty k (FiniteTypeCommHopfAlgCat.quotient H I)
@@ -191,8 +194,8 @@ end IsBorelOverAlgClosed
 quotient coordinate algebra is smooth, geometrically connected, and geometrically solvable, and
 no strictly larger closed subgroup has all three properties.
 
-The order is contravariant: `J ≤ I` says that the subgroup cut out by `I` is contained in the
-subgroup cut out by `J`. -/
+The order is contravariant: $`J \le I` says that the subgroup cut out by {lean}`I` is contained in
+the subgroup cut out by $`J`. -/
 def IsBorel (k : Type u) [Field k] (H : _root_.CommHopfAlgCat.{v} k)
     [Algebra.FiniteType k H] (I : HopfIdeal k H) : Prop :=
   let K := AlgebraicClosure k

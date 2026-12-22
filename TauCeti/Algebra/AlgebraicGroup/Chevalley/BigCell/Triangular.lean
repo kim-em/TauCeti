@@ -8,14 +8,16 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.BigCell.Weyl
 public import TauCeti.LinearAlgebra.Matrix.LDU
 
+set_option doc.verso true
+
 /-!
 # Triangular factors and the Weyl-representative big-cell test
 
-In a faithful Chevalley representation, a product `L * n_w * U`, with invertible block lower
-triangular `L` and block upper triangular `U`, has unit leading weight-block minors exactly
-when `w = 1`. Thus the matrix open set defined by these minors excludes every nonidentity
-Weyl cell, independently of the triangular factors. The blocks are the actual weight spaces,
-not individual basis vectors, and their order is arbitrary.
+In a faithful Chevalley representation, a product $`L \cdot n_w \cdot U`, with invertible block
+lower triangular $`L` and block upper triangular $`U`, has unit leading weight-block minors exactly
+when $`w = 1`. Thus the matrix open set defined by these minors excludes every nonidentity Weyl
+cell, independently of the triangular factors. The blocks are the actual weight spaces, not
+individual basis vectors, and their order is arbitrary.
 
 A Weyl word itself admits block LDU factorization exactly when its Weyl-group element is the
 identity. The middle factor in this matrix factorization is block diagonal; it is not asserted
@@ -23,14 +25,14 @@ to be a point of the weight torus. Likewise, no Bruhat decomposition or generati
 scheme points by root subgroups is assumed or proved here.
 
 The tests combine the weight-action criterion
-`ChevalleyDatum.isUnit_leading_weight_minors_weylWord_iff` with the matrix minor-invariance
-and block LDU theorems. They hold over every nontrivial commutative ring, including rings with
-nilpotents and fields of bad characteristic.
+{name (full := TauCeti.DynkinType.ChevalleyDatum.isUnit_leading_weight_minors_weylWord_iff)}`ChevalleyDatum.isUnit_leading_weight_minors_weylWord_iff`
+with the matrix minor-invariance and block LDU theorems. They hold over every nontrivial commutative
+ring, including rings with nilpotents and fields of bad characteristic.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 5, Theorem 7.
-* J. C. Jantzen, *Representations of Algebraic Groups*, Part II, Chapter 1.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 5, Theorem 7.
+* J. C. Jantzen, _Representations of Algebraic Groups_, Part II, Chapter 1.
 -/
 
 public section

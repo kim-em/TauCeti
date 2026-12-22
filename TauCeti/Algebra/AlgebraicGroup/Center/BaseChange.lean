@@ -9,46 +9,49 @@ public import TauCeti.Algebra.AlgebraicGroup.Center.Basic
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Scheme.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.BaseChange.CentralPoint
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the center of an affine group scheme
 
-For a homomorphism of commutative rings `k → K` and a commutative Hopf `k`-algebra `H` that is
-projective as a `k`-module, this file proves the coordinate identity
+For a homomorphism of commutative rings $`k \to K` and a commutative Hopf $`k`-algebra $`H` that is
+projective as a $`k`-module, this file proves the coordinate identity
 
-```text
-  baseChangeHopfIdeal (centerDefiningIdeal H) = centerDefiningIdeal (baseChange H).
-```
+$$`\operatorname{baseChangeHopfIdeal}(\operatorname{centerDefiningIdeal}(H))
+  = \operatorname{centerDefiningIdeal}(\operatorname{baseChange}(H)).`
 
-Geometrically, the pullback of the center of `G = Spec H` along `Spec K → Spec k` is the center of
-`G_K`, for every base change and not only a flat one. Together with
-`TauCeti.CommHopfAlgCat.quotientBaseChangeIso`, this identifies the quotient coordinate Hopf
-algebras of the base change of the center and the center after base change, compatibly with the
-quotient maps from the coordinate algebra of `G_K`. The two Hopf ideals cut out the same points
-over every `K`-algebra `A`: a point of `G_K(A)` is the same as a point of `G(A)`, and it is
-universally central for one group exactly when it is for the other.
+Geometrically, the pullback of the center of $`G = \operatorname{Spec} H` along
+$`\operatorname{Spec} K \to \operatorname{Spec} k` is the center of $`G_K`, for every base change
+and not only a flat one. Together with {name}`TauCeti.CommHopfAlgCat.quotientBaseChangeIso`, this
+identifies the quotient coordinate Hopf algebras of the base change of the center and the center
+after base change, compatibly with the quotient maps from the coordinate algebra of $`G_K`. The two
+Hopf ideals cut out the same points over every $`K`-algebra $`A`: a point of $`G_K(A)` is the same
+as a point of $`G(A)`, and it is universally central for one group exactly when it is for the other.
 
-For a faithfully flat base change, such as an extension of fields, triviality of the center can
-be tested after base change. Centrality of a closed subgroup scheme can be tested after such a
-base change as well, with no projectivity hypothesis
-(`TauCeti.CommHopfAlgCat.isCentral_baseChangeHopfIdeal_iff`).
+For a faithfully flat base change, such as an extension of fields, triviality of the center can be
+tested after base change. Centrality of a closed subgroup scheme can be tested after such a base
+change as well, with no projectivity hypothesis
+({name (scope := "TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Central.BaseChange")}`TauCeti.CommHopfAlgCat.isCentral_baseChangeHopfIdeal_iff`).
 
 ## Main results
 
-* `TauCeti.CommHopfAlgCat.baseChangeHopfIdeal_centerDefiningIdeal`: the defining ideal of the
-  center commutes with every base change.
-* `TauCeti.CommHopfAlgCat.centerDefiningIdeal_baseChange_eq_augmentation_iff`: a faithfully flat
-  base change preserves and reflects triviality of the center.
-* `TauCeti.CommHopfAlgCat.centerCoordinateBaseChangeIso`: the coordinate isomorphism between
-  the center after base change and the base change of the center.
-* `CommHopfAlgCat.mapIso_baseChange_quotientClosedSubgroup_centerDefiningIdeal`: the
-  pullback of the closed subgroup scheme `Z(G) ≤ G` along `Spec S ⟶ Spec R` is `Z(G_S) ≤ G_S`.
+* {forward}`TauCeti.CommHopfAlgCat.baseChangeHopfIdeal_centerDefiningIdeal`: the defining ideal of
+  the center commutes with every base change.
+* {forward}`TauCeti.CommHopfAlgCat.centerDefiningIdeal_baseChange_eq_augmentation_iff`: a faithfully
+  flat base change preserves and reflects triviality of the center.
+* {forward}`TauCeti.CommHopfAlgCat.centerCoordinateBaseChangeIso`: the coordinate isomorphism
+  between the center after base change and the base change of the center.
+* {forward}`CommHopfAlgCat.mapIso_baseChange_quotientClosedSubgroup_centerDefiningIdeal`: the
+  pullback of the closed subgroup scheme $`Z(G) \le G` along
+  $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R` is $`Z(G_S) \le G_S`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §1.k and §2.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapters 2 and 16.
-* B. Conrad, *Reductive group schemes*, §2.2, for centralizers over a base ring and their
+* J. S. Milne, _Algebraic Groups_ (2017), §1.k and §2.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapters 2 and 16.
+* B. Conrad, _Reductive group schemes_, §2.2, for centralizers over a base ring and their
   base change.
 -/
 
@@ -65,9 +68,9 @@ universe u v w
 
 variable {k : Type u} {K : Type w} [CommRing k] [CommRing K] [Algebra k K]
 
-/-- **Formation of the center commutes with base change.** For every homomorphism of commutative
-rings `k → K`, the ideal of `K ⊗[k] H` generated by the center equations of `H` is exactly the
-ideal defining the center after base change. -/
+/-- *Formation of the center commutes with base change.* For every homomorphism of commutative rings
+$`k \to K`, the ideal of $`K \otimes_{k} H` generated by the center equations of {lean}`H` is
+exactly the ideal defining the center after base change. -/
 @[simp]
 theorem baseChangeHopfIdeal_centerDefiningIdeal
     (H : _root_.CommHopfAlgCat.{v} k) [Module.Projective k H] :
@@ -127,9 +130,11 @@ section Scheme
 
 variable {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
 
-/-- **Scheme-level base change of the center.** For every homomorphism of commutative rings
-`R → S`, the base change of the closed subgroup scheme `Z(G) ≤ G = Spec H` along
-`Spec S ⟶ Spec R` agrees, under `hopfSpecBaseChangeGrpIso`, with `Z(G_S) ≤ G_S`. -/
+/-- *Scheme-level base change of the center.* For every homomorphism of commutative rings
+$`R \to S`, the base change of the closed subgroup scheme $`Z(G) \le G = \operatorname{Spec} H`
+along $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R` agrees, under
+{name (full := TauCeti.AffineGroupSchemeCat.hopfSpecBaseChangeGrpIso)}`hopfSpecBaseChangeGrpIso`,
+with $`Z(G_S) \le G_S`. -/
 theorem _root_.CommHopfAlgCat.mapIso_baseChange_quotientClosedSubgroup_centerDefiningIdeal
     (H : _root_.CommHopfAlgCat.{u} R) [Module.Projective R H] :
     ClosedSubgroupScheme.mapIso (AffineGroupSchemeCat.hopfSpecBaseChangeGrpIso (S := S) H)

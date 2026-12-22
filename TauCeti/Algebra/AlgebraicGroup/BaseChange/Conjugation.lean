@@ -8,23 +8,27 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.BaseChange.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Hopf.Conjugation.Basic
 public import TauCeti.Algebra.TensorProduct.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugation under base change
 
-Let `H` be a commutative Hopf algebra over `R` and `S` a commutative `R`-algebra. The coordinate
-map of left conjugation of the base-changed Hopf algebra `S ⊗[R] H` over `S` is the scalar
-extension of the coordinate map of conjugation of `H`, once the target
-`(S ⊗[R] H) ⊗[S] (S ⊗[R] H)` is identified with `S ⊗[R] (H ⊗[R] H)`. Geometrically, the
-conjugation action of `G_S` on itself is the base change of the conjugation action of `G`.
+Let $`H` be a commutative Hopf algebra over $`R` and $`S` a commutative $`R`-algebra. The coordinate
+map of left conjugation of the base-changed Hopf algebra $`S \otimes_{R} H` over $`S` is the scalar
+extension of the coordinate map of conjugation of $`H`, once the target
+$`(S \otimes_{R} H) \otimes_{S} (S \otimes_{R} H)` is identified with
+$`S \otimes_{R} (H \otimes_{R} H)`. Geometrically, the conjugation action of $`G_S` on itself is the
+base change of the conjugation action of $`G`.
 
-The comparison is made on points: `S`-algebra maps out of `S ⊗[R] H` are `R`-algebra maps out of
-`H`, compatibly with convolution (`TauCeti.AlgHom.baseChangePointsMulEquiv`), and both sides
-are the conjugate of the second universal tensor-factor point by the first.
+The comparison is made on points: $`S`-algebra maps out of $`S \otimes_{R} H` are $`R`-algebra maps
+out of $`H`, compatibly with convolution ({name}`TauCeti.AlgHom.baseChangePointsMulEquiv`), and both
+sides are the conjugate of the second universal tensor-factor point by the first.
 
 ## Main results
 
-* `TauCeti.HopfAlgebra.baseChangeTensorAlgEquiv_symm_comp_conjugationAlgHom`: conjugation
+* {forward}`TauCeti.HopfAlgebra.baseChangeTensorAlgEquiv_symm_comp_conjugationAlgHom`: conjugation
   commutes with base change.
 -/
 
@@ -42,9 +46,10 @@ universe u v w
 variable {R : Type u} {S : Type w} {H : Type v}
 variable [CommSemiring R] [CommSemiring S] [Algebra R S] [CommSemiring H] [_root_.HopfAlgebra R H]
 
-/-- **Conjugation commutes with base change.** Under the identification
-`(S ⊗[R] H) ⊗[S] (S ⊗[R] H) ≃ S ⊗[R] (H ⊗[R] H)`, the coordinate map of conjugation of the
-base-changed Hopf algebra `S ⊗[R] H` is the scalar extension of that of `H`. -/
+/-- *Conjugation commutes with base change.* Under the identification
+$`(S \otimes_{R} H) \otimes_{S} (S \otimes_{R} H) \simeq S \otimes_{R} (H \otimes_{R} H)`, the
+coordinate map of conjugation of the base-changed Hopf algebra $`S \otimes_{R} H` is the scalar
+extension of that of {lean}`H`. -/
 theorem baseChangeTensorAlgEquiv_symm_comp_conjugationAlgHom :
     (baseChangeTensorAlgEquiv R S H H).symm.toAlgHom.comp
         (conjugationAlgHom (R := S) (H := S ⊗[R] H)) =

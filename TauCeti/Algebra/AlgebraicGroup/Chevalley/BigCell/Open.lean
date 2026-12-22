@@ -10,10 +10,12 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.BigCell.Basic
 public import TauCeti.LinearAlgebra.Matrix.LDU.Coordinates
 import Mathlib.AlgebraicGeometry.OpenImmersion
 
+set_option doc.verso true
+
 /-!
 # The integral weight-block open of a Chevalley datum
 
-For a ranking `r` of the weights, invert the product of the leading weight-block minors
+For a ranking $`r` of the weights, invert the product of the leading weight-block minors
 in the datum's actual integral coordinate algebra. Weights with the same rank share a block.
 The resulting affine scheme is an open subscheme of the Chevalley group. Over every commutative
 value ring, its points are exactly the Chevalley points whose leading weight-block minors are
@@ -27,13 +29,13 @@ positive-root-generated subgroup: that is an additional group-theoretic assertio
 permits tied ranks; for the usual big cell one uses an injective ranking compatible with dominance.
 
 The matrix open and its localization API are those of
-`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.BigCell.Basic`. The denominator uses the
-leading-minor product from `TauCeti.LinearAlgebra.Matrix.LDU.Coordinates`.
+{module}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.BigCell.Basic`. The denominator uses the
+leading-minor product from {module}`TauCeti.LinearAlgebra.Matrix.LDU.Coordinates`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 5, Theorem 7.
-* J. C. Jantzen, *Representations of Algebraic Groups*, second edition, II.1.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 5, Theorem 7.
+* J. C. Jantzen, _Representations of Algebraic Groups_, second edition, II.1.
 -/
 
 public section
@@ -91,7 +93,8 @@ theorem blockBigCellι_comp_eqToHom :
         (D.BlockBigCellCoordinateAlgebra r))) := by
   simp [blockBigCellι_def]
 
-/-- The inclusion into the Chevalley group scheme respects the structure map to `Spec ℤ`. -/
+/-- The inclusion into the Chevalley group scheme respects the structure map to
+$`\operatorname{Spec} \mathbb{Z}`. -/
 @[reassoc (attr := simp↓)]
 theorem blockBigCellι_comp_groupScheme_X_hom :
     D.blockBigCellι r ≫ D.groupScheme.X.hom =

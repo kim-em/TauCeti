@@ -10,6 +10,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Torus.Conjugation
 import TauCeti.Algebra.AlgebraicGroup.Borel.Existence
 import TauCeti.Algebra.AlgebraicGroup.Torus.Existence
 
+set_option doc.verso true
+
 /-!
 # Conjugating solvable subgroups into a prescribed Borel
 
@@ -22,14 +24,16 @@ These results allow maximal-torus conjugacy to be studied inside a single connec
 group. They do not assert conjugacy of tori inside that group. The ambient affine group may be
 disconnected or nonreduced, and there is no restriction on the characteristic.
 
-The inputs are the extension of a Borel candidate to a Borel in `Borel.Existence`, general
-Borel conjugacy in `Borel.Conjugacy.Existence`, and existence and conjugation invariance of
-ambient maximal tori in `Torus.Existence` and `Torus.Conjugation`.
+The inputs are the extension of a Borel candidate to a Borel in
+{module}`TauCeti.Algebra.AlgebraicGroup.Borel.Existence`, general Borel conjugacy in
+{module}`TauCeti.Algebra.AlgebraicGroup.Borel.Conjugacy.Existence`, and existence and conjugation
+invariance of ambient maximal tori in {module}`TauCeti.Algebra.AlgebraicGroup.Torus.Existence` and
+{module}`TauCeti.Algebra.AlgebraicGroup.Torus.Conjugation`.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), §§11.1 and 11.3.
-* J. S. Milne, *Algebraic Groups* (2017), §17.a.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), §§11.1 and 11.3.
+* J. S. Milne, _Algebraic Groups_ (2017), §17.a.
 -/
 
 public section
@@ -42,8 +46,9 @@ variable {k : Type u} [Field k]
 variable {H : FiniteTypeCommHopfAlgCat.{u, u} k} {B I : HopfIdeal k H}
 
 /-- Every smooth geometrically connected solvable closed subgroup can be conjugated into a
-prescribed Borel subgroup. In defining-ideal order, `B ≤ I.conjugate g` says that the conjugate
-of the subgroup defined by `I` lies in the Borel defined by `B`. -/
+prescribed Borel subgroup. In defining-ideal order,
+{lean}`fun g : WithConv (H →ₐ[k] k) => B ≤ I.conjugate g` (at $`g`) says that the conjugate of the
+subgroup defined by {lean}`I` lies in the Borel defined by {lean}`B`. -/
 theorem IsBorelOverAlgClosed.exists_le_conjugate_of_isBorelCandidate
     (hB : IsBorelOverAlgClosed k H B) (hI : IsBorelCandidate k H I) :
     ∃ g : WithConv (H →ₐ[k] k), B ≤ I.conjugate g := by

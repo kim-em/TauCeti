@@ -14,30 +14,33 @@ import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.Product.Properties
 import TauCeti.Algebra.AlgebraicGroup.Smooth.Product
 import TauCeti.Algebra.AlgebraicGroup.Solvable.NormalProduct
 import TauCeti.Algebra.AlgebraicGroup.Solvable.Radical.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The radical is contained in every Borel subgroup
 
-Let `H` be the coordinate Hopf algebra of a finite-type affine group over a field. A Borel
+Let $`H` be the coordinate Hopf algebra of a finite-type affine group over a field. A Borel
 candidate is a smooth, geometrically connected, geometrically solvable closed subgroup. A maximal
-Borel candidate is a Borel subgroup over an algebraically closed field; over an arbitrary field,
-a Borel subgroup is one whose base change to an algebraic closure is such a subgroup. This file
-proves that every *normal* Borel candidate is contained in every maximal one; in particular the
-solvable radical `R(G)`, and hence the unipotent radical `R_u(G)`, lies inside every Borel subgroup.
+Borel candidate is a Borel subgroup over an algebraically closed field; over an arbitrary field, a
+Borel subgroup is one whose base change to an algebraic closure is such a subgroup. This file proves
+that every _normal_ Borel candidate is contained in every maximal one; in particular the solvable
+radical $`R(G)`, and hence the unipotent radical $`R_u(G)`, lies inside every Borel subgroup.
 
-The argument is the standard one and reuses the product machinery that built the two radicals.
-Let `B` be a Borel candidate and let `N` be a geometrically connected normal smooth geometrically
-solvable closed subgroup.
-Since `N` is normal, multiplication is a homomorphism from the conjugation semidirect product of
-`N` and `B` into the ambient group, and its scheme-theoretic image `N · B` contains both factors.
-That image is again smooth, geometrically connected and geometrically solvable, so it is a Borel
-candidate containing `B`. Maximality of `B` forces `N · B = B`, so `N` is contained in `B`.
-Normality of `N` is what makes `N · B` a subgroup at all; no hypothesis is needed on `B` beyond
-being a Borel candidate, and nothing here needs the ground field to be algebraically closed.
+The argument is the standard one and reuses the product machinery that built the two radicals. Let
+$`B` be a Borel candidate and let $`N` be a geometrically connected normal smooth geometrically
+solvable closed subgroup. Since $`N` is normal, multiplication is a homomorphism from the
+conjugation semidirect product of $`N` and $`B` into the ambient group, and its scheme-theoretic
+image $`N \cdot B` contains both factors. That image is again smooth, geometrically connected and
+geometrically solvable, so it is a Borel candidate containing $`B`. Maximality of $`B` forces
+$`N \cdot B = B`, so $`N` is contained in $`B`. Normality of $`N` is what makes $`N \cdot B` a
+subgroup at all; no hypothesis is needed on $`B` beyond being a Borel candidate, and nothing here
+needs the ground field to be algebraically closed.
 
 Contravariance is the only thing to keep in mind when reading the statements: Hopf ideals order
-oppositely to the closed subgroups they cut out, so `J ≤ I` says that the subgroup defined by `I`
-sits inside the subgroup defined by `J`.
+oppositely to the closed subgroups they cut out, so $`J \le I` says that the subgroup defined by
+$`I` sits inside the subgroup defined by $`J`.
 
 Two consequences are recorded. If the radical is the whole group — that is, if the group is
 itself smooth, geometrically connected and geometrically solvable — then its unique maximal Borel
@@ -48,45 +51,46 @@ and the identity subgroup.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.IsBorelCandidate.productOfNormal`: the multiplication image of a
+* {forward}`TauCeti.HopfIdeal.IsBorelCandidate.productOfNormal`: the multiplication image of a
   geometrically connected normal smooth geometrically solvable closed subgroup with a Borel
   candidate is a Borel candidate.
-* `TauCeti.HopfIdeal.IsBorelCandidate.isSolvableRadicalCandidate_of_isNormal`: a normal Borel
-  candidate is a solvable-radical candidate.
-* `TauCeti.HopfIdeal.IsSolvableRadicalCandidate.le_of_minimal_isBorelCandidate`: **every
+* {forward}`TauCeti.HopfIdeal.IsBorelCandidate.isSolvableRadicalCandidate_of_isNormal`: a normal
+  Borel candidate is a solvable-radical candidate.
+* {forward}`TauCeti.HopfIdeal.IsSolvableRadicalCandidate.le_of_minimal_isBorelCandidate`: *every
   geometrically connected normal smooth geometrically solvable closed subgroup is contained in
-  every maximal Borel candidate.**
-* `TauCeti.FiniteTypeCommHopfAlgCat.le_solvableRadicalDefiningIdeal_of_minimal_isBorelCandidate`:
-  **the solvable radical is contained in every maximal Borel candidate.**
-* `TauCeti.FiniteTypeCommHopfAlgCat.le_unipotentRadicalDefiningIdeal_of_minimal_isBorelCandidate`:
+  every maximal Borel candidate.*
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.le_solvableRadicalDefiningIdeal_of_minimal_isBorelCandidate`:
+  *the solvable radical is contained in every maximal Borel candidate.*
+* {forward}`TauCeti.FiniteTypeCommHopfAlgCat.le_unipotentRadicalDefiningIdeal_of_minimal_isBorelCandidate`:
   the unipotent radical is contained in every maximal Borel candidate.
-* `TauCeti.HopfIdeal.IsBorelOverAlgClosed.le_solvableRadicalDefiningIdeal` and
-  `TauCeti.HopfIdeal.IsBorelOverAlgClosed.le_unipotentRadicalDefiningIdeal`: the same two
+* {forward}`TauCeti.HopfIdeal.IsBorelOverAlgClosed.le_solvableRadicalDefiningIdeal` and
+  {forward}`TauCeti.HopfIdeal.IsBorelOverAlgClosed.le_unipotentRadicalDefiningIdeal`: the same two
   containments for the Borel-subgroup predicate over an algebraically closed field.
-* `TauCeti.HopfIdeal.isBorelOverAlgClosed_iff_eq_bot_of_solvableRadicalDefiningIdeal_eq_bot`:
-  over an algebraically closed field, if the solvable radical is the whole group, the whole group
-  is its only Borel subgroup.
-* `TauCeti.HopfIdeal.IsBorel.baseChangeHopfIdeal_le_solvableRadicalDefiningIdeal` and
-  `TauCeti.HopfIdeal.IsBorel.baseChangeHopfIdeal_le_unipotentRadicalDefiningIdeal`: over an
+* {forward}`TauCeti.HopfIdeal.isBorelOverAlgClosed_iff_eq_bot_of_solvableRadicalDefiningIdeal_eq_bot`:
+  over an algebraically closed field, if the solvable radical is the whole group, the whole group is
+  its only Borel subgroup.
+* {forward}`TauCeti.HopfIdeal.IsBorel.baseChangeHopfIdeal_le_solvableRadicalDefiningIdeal` and
+  {forward}`TauCeti.HopfIdeal.IsBorel.baseChangeHopfIdeal_le_unipotentRadicalDefiningIdeal`: over an
   arbitrary field, the base change of a Borel subgroup contains the two geometric radicals.
-* `TauCeti.HopfIdeal.IsBorel.le_solvableRadicalDefiningIdeal` and
-  `TauCeti.HopfIdeal.IsBorel.le_unipotentRadicalDefiningIdeal`: **over an arbitrary field, the
-  solvable radical, and hence the unipotent radical, is contained in every Borel subgroup.**
-* `TauCeti.HopfIdeal.IsBorel.eq_solvableRadicalDefiningIdeal_of_isNormal`: a normal Borel subgroup
-  over an arbitrary field is exactly the solvable radical.
-* `TauCeti.HopfIdeal.IsBorel.eq_bot_of_solvableRadicalDefiningIdeal_eq_bot`: if the solvable
-  radical is the whole group, every Borel subgroup over the ground field is the whole group.
-* `TauCeti.semisimpleCommHopfAlgProperty_of_isBorelOverAlgClosed_eq_augmentation`: a smooth
+* {forward}`TauCeti.HopfIdeal.IsBorel.le_solvableRadicalDefiningIdeal` and
+  {forward}`TauCeti.HopfIdeal.IsBorel.le_unipotentRadicalDefiningIdeal`: *over an arbitrary field,
+  the solvable radical, and hence the unipotent radical, is contained in every Borel subgroup.*
+* {forward}`TauCeti.HopfIdeal.IsBorel.eq_solvableRadicalDefiningIdeal_of_isNormal`: a normal Borel
+  subgroup over an arbitrary field is exactly the solvable radical.
+* {forward}`TauCeti.HopfIdeal.IsBorel.eq_bot_of_solvableRadicalDefiningIdeal_eq_bot`: if the
+  solvable radical is the whole group, every Borel subgroup over the ground field is the whole
+  group.
+* {forward}`TauCeti.semisimpleCommHopfAlgProperty_of_isBorelOverAlgClosed_eq_augmentation`: a smooth
   geometrically connected affine group with a trivial geometric Borel subgroup is semisimple.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§17.a and 19.b.
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), §11.21.
-* T. A. Springer, *Linear Algebraic Groups*, §6.2.
+* J. S. Milne, _Algebraic Groups_ (2017), §§17.a and 19.b.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), §11.21.
+* T. A. Springer, _Linear Algebraic Groups_, §6.2.
 
 The product-image bookkeeping follows the formal organization of
-`TauCeti.Algebra.AlgebraicGroup.Solvable.Radical.Product`, where the same three closure
+{module}`TauCeti.Algebra.AlgebraicGroup.Solvable.Radical.Product`, where the same three closure
 properties are proved for two normal factors.
 -/
 
@@ -123,11 +127,11 @@ theorem IsBorelCandidate.productOfNormal
       ((smoothCommHopfAlgProperty_iff _).mpr hI.smooth) hJ.smooth
       hI.geometricallySolvable hJ.geometricallySolvable
 
-/-- **Every geometrically connected normal smooth geometrically solvable closed subgroup is
-contained in every maximal Borel candidate.**
+/-- *Every geometrically connected normal smooth geometrically solvable closed subgroup is
+contained in every maximal Borel candidate.*
 
-In the contravariant Hopf-ideal order, `J ≤ I` says that the subgroup cut out by `I` is contained
-in the maximal Borel candidate cut out by `J`. -/
+In the contravariant Hopf-ideal order, $`J \le I` says that the subgroup cut out by {lean}`I` is
+contained in the maximal Borel candidate cut out by {lean}`J`. -/
 theorem IsSolvableRadicalCandidate.le_of_minimal_isBorelCandidate
     (hI : IsSolvableRadicalCandidate H I) (hJ : Minimal (IsBorelCandidate k H) J) :
     J ≤ I :=
@@ -149,7 +153,7 @@ namespace FiniteTypeCommHopfAlgCat
 
 variable {k : Type u} [Field k]
 
-/-- **The solvable radical is contained in every maximal Borel candidate.** -/
+/-- *The solvable radical is contained in every maximal Borel candidate.* -/
 theorem le_solvableRadicalDefiningIdeal_of_minimal_isBorelCandidate
     (H : FiniteTypeCommHopfAlgCat.{u, u} k) {J : HopfIdeal k H}
     (hJ : Minimal (HopfIdeal.IsBorelCandidate k H) J) :
@@ -165,7 +169,7 @@ theorem le_unipotentRadicalDefiningIdeal_of_minimal_isBorelCandidate
   (le_solvableRadicalDefiningIdeal_of_minimal_isBorelCandidate H hJ).trans
     (solvableRadicalDefiningIdeal_le_unipotentRadicalDefiningIdeal H)
 
-/-- **A normal maximal Borel candidate is exactly the solvable radical.**
+/-- *A normal maximal Borel candidate is exactly the solvable radical.*
 
 One containment is maximality of the Borel candidate, the other is the universal property of the
 radical applied to the candidate, which is a solvable-radical candidate once it is normal. -/
@@ -177,8 +181,8 @@ theorem eq_solvableRadicalDefiningIdeal_of_isNormal_of_minimal_isBorelCandidate
     (solvableRadicalDefiningIdeal_le H J
       (hJ.1.isSolvableRadicalCandidate_of_isNormal hnormal))
 
-/-- **A smooth geometrically connected and geometrically solvable affine group is its own unique
-maximal Borel candidate.**
+/-- *A smooth geometrically connected and geometrically solvable affine group is its own unique
+maximal Borel candidate.*
 
 The hypothesis says that the solvable radical is the whole group, the closed subgroup cut out by
 the zero Hopf ideal. -/
@@ -271,7 +275,7 @@ theorem baseChangeHopfIdeal_le_unipotentRadicalDefiningIdeal (hI : IsBorel k H I
   IsBorelOverAlgClosed.le_unipotentRadicalDefiningIdeal
     ((isBorel_iff_isBorelOverAlgClosed_baseChange k H I).mp hI)
 
-/-- **Over an arbitrary field, the solvable radical is contained in every Borel subgroup.**
+/-- *Over an arbitrary field, the solvable radical is contained in every Borel subgroup.*
 
 The containment is checked after base change to an algebraic closure, where it is the geometric
 statement, and descends because the base change of a Hopf ideal is faithfully flat. -/
@@ -314,8 +318,8 @@ end HopfIdeal.IsBorel
 
 variable {k : Type u} [Field k]
 
-/-- **A smooth geometrically connected affine group with a trivial geometric Borel subgroup is
-semisimple.**
+/-- *A smooth geometrically connected affine group with a trivial geometric Borel subgroup is
+semisimple.*
 
 The Borel subgroup is taken on the geometric fibre, and triviality means that its defining Hopf
 ideal is the augmentation ideal. The geometric solvable radical is then contained in the identity

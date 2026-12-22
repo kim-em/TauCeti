@@ -13,54 +13,67 @@ import TauCeti.Algebra.Group.AddChar.Equiv
 import TauCeti.GroupTheory.Subgroup.Centralizer
 import TauCeti.LinearAlgebra.RootSystem.LongestElement
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Centre of a Chevalley group
 
 Using the Bruhat decomposition, the opposite-unipotent intersection theorems, and the longest
-Weyl-element action on the positive unipotent subgroup, we determine over every field `K`
-(including finite fields such as `𝔽₂`) the full centre of any intermediate subgroup
-`D.elementarySubgroup K ≤ H ≤ D.extendedElementarySubgroup K`, and in particular of
-`D.extendedElementarySubgroup K`, `D.elementarySubgroup K`, and
-`(t.scChevalleyDatum ht).elementarySubgroup K`, together with the trivial-centre criterion when
-the coordinate roots span `Fin t.rank → ℤ`.
+Weyl-element action on the positive unipotent subgroup, we determine over every field $`K`
+(including finite fields such as $`\mathbb{F}_2`) the full centre of any intermediate subgroup
+$`E(K) \le H \le E_D(K)`, and in particular of $`E_D(K)`, $`E(K)`, and the elementary subgroup over
+$`K` of the simply connected datum {name}`TauCeti.DynkinType.scChevalleyDatum`, together with the
+trivial-centre criterion when the coordinate roots span
+{forward_lean (ns := TauCeti.DynkinType)}`Fin (TauCeti.DynkinType.rank t) → ℤ`.
 
 ## Main definitions
 
-* `ChevalleyDatum.centerEquivOfLe`: over every field `K`, for any intermediate subgroup
-  `D.elementarySubgroup K ≤ H ≤ D.extendedElementarySubgroup K` containing the toral centralizer,
-  `AddChar (Λ(D) / Q) Kˣ ≃* Subgroup.center H`.
-* `ChevalleyDatum.centerExtendedElementarySubgroupEquiv`: over every field `K` and for every
-  Chevalley datum `D`, the centre of `D.extendedElementarySubgroup K` is canonically
-  isomorphic to `AddChar (Λ(D) / Q) Kˣ`.
-* `DynkinType.scChevalleyDatumCenterElementarySubgroupEquiv`: for the simply connected datum
-  over every field `K`, the extended and elementary subgroups coincide and the centre of
-  `(t.scChevalleyDatum ht).elementarySubgroup K` is canonically isomorphic to
-  `AddChar (P / Q) Kˣ`.
+* {forward (full := TauCeti.DynkinType.ChevalleyDatum.centerEquivOfLe)}`ChevalleyDatum.centerEquivOfLe`:
+  over every field $`K`, for any intermediate subgroup $`E(K) \le H \le E_D(K)`, with $`E(K)` the
+  {name}`TauCeti.DynkinType.ChevalleyDatum.elementarySubgroup` and $`E_D(K)` the
+  {name}`TauCeti.DynkinType.ChevalleyDatum.extendedElementarySubgroup` of $`D` over $`K` containing
+  the toral centralizer,
+  $`\operatorname{AddChar}(\Lambda(D) / Q, K^\times) \simeq_{*} \operatorname{center}(H)`.
+* {forward (full := TauCeti.DynkinType.ChevalleyDatum.centerExtendedElementarySubgroupEquiv)}`ChevalleyDatum.centerExtendedElementarySubgroupEquiv`:
+  over every field $`K` and for every Chevalley datum $`D`, the centre of $`E_D(K)` is canonically
+  isomorphic to $`\operatorname{AddChar}(\Lambda(D) / Q, K^\times)`.
+* {forward (full := TauCeti.DynkinType.scChevalleyDatumCenterElementarySubgroupEquiv)}`DynkinType.scChevalleyDatumCenterElementarySubgroupEquiv`:
+  for the simply connected datum over every field $`K`, the extended and elementary subgroups
+  coincide and the centre of its elementary subgroup $`E(K)` is canonically
+  isomorphic to $`\operatorname{AddChar}(P / Q, K^\times)`.
 
 ## Main results
 
-* `ChevalleyDatum.extendedElementarySubgroup_inf_centralizer_elementarySubgroup`: over every
-  field `K`, every element of `D.extendedElementarySubgroup K` centralizing
-  `D.elementarySubgroup K` lies in the actual torus `T(K)` and centralizes
-  `D.rootTorusSubgroup K`.
-* `ChevalleyDatum.centralizer_elementarySubgroup_subgroupOf`: over every field `K`, the
-  centralizer of `D.elementarySubgroup K` in `D.extendedElementarySubgroup K` is the centre of
-  `D.extendedElementarySubgroup K`.
-* `ChevalleyDatum.center_eq_subgroupOf_of_le`, `ChevalleyDatum.mem_center_iff_of_le`, and
-  `ChevalleyDatum.center_eq_bot_of_le`: centre restriction, membership criterion, and
-  trivial-centre criterion for any intermediate subgroup `E(K) ≤ H ≤ E_D(K)`.
-* `ChevalleyDatum.mem_center_extendedElementarySubgroup_iff`,
-  `ChevalleyDatum.mem_center_elementarySubgroup_iff`,
-  `ChevalleyDatum.torusPoints_mem_center_extendedElementarySubgroup_iff`, and
-  `ChevalleyDatum.torusPoints_mem_center_elementarySubgroup_iff`: centre membership criteria for
-  arbitrary points and `@[simp]` criteria for torus points in terms of coordinate root characters.
+* {forward (full := TauCeti.DynkinType.ChevalleyDatum.extendedElementarySubgroup_inf_centralizer_elementarySubgroup)}`ChevalleyDatum.extendedElementarySubgroup_inf_centralizer_elementarySubgroup`:
+  over every field $`K`, every element of $`E_D(K)` centralizing
+  {name}`TauCeti.DynkinType.ChevalleyDatum.elementarySubgroup` of $`D` over $`K` lies in the actual
+  torus $`T(K)` and centralizes {name}`TauCeti.DynkinType.ChevalleyDatum.rootTorusSubgroup` of $`D`
+  over $`K`.
+* {forward (full := TauCeti.DynkinType.ChevalleyDatum.centralizer_elementarySubgroup_subgroupOf)}`ChevalleyDatum.centralizer_elementarySubgroup_subgroupOf`:
+  over every field $`K`, the centralizer of $`E(K)` in
+  {name}`TauCeti.DynkinType.ChevalleyDatum.extendedElementarySubgroup` of $`D` over $`K` is the
+  centre of $`E_D(K)`.
+* {forward (full := TauCeti.DynkinType.ChevalleyDatum.center_eq_subgroupOf_of_le)}`ChevalleyDatum.center_eq_subgroupOf_of_le`,
+  {forward (full := TauCeti.DynkinType.ChevalleyDatum.mem_center_iff_of_le)}`ChevalleyDatum.mem_center_iff_of_le`,
+  and
+  {forward (full := TauCeti.DynkinType.ChevalleyDatum.center_eq_bot_of_le)}`ChevalleyDatum.center_eq_bot_of_le`:
+  centre restriction, membership criterion, and trivial-centre criterion for any intermediate
+  subgroup $`E(K) \le H \le E_D(K)`.
+* {forward (full := TauCeti.DynkinType.ChevalleyDatum.mem_center_extendedElementarySubgroup_iff)}`ChevalleyDatum.mem_center_extendedElementarySubgroup_iff`,
+  {forward (full := TauCeti.DynkinType.ChevalleyDatum.mem_center_elementarySubgroup_iff)}`ChevalleyDatum.mem_center_elementarySubgroup_iff`,
+  {forward (full := TauCeti.DynkinType.ChevalleyDatum.torusPoints_mem_center_extendedElementarySubgroup_iff)}`ChevalleyDatum.torusPoints_mem_center_extendedElementarySubgroup_iff`,
+  and
+  {forward (full := TauCeti.DynkinType.ChevalleyDatum.torusPoints_mem_center_elementarySubgroup_iff)}`ChevalleyDatum.torusPoints_mem_center_elementarySubgroup_iff`:
+  centre membership criteria for arbitrary points and {attr}`@[simp]` criteria for torus points in
+  terms of coordinate root characters.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 28 and Corollary 1 to
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 28 and Corollary 1 to
   Theorem 4′.
-* R. W. Carter, *Simple Groups of Lie Type*, §§7.1–7.2 and §8.4.
+* R. W. Carter, _Simple Groups of Lie Type_, §§7.1–7.2 and §8.4.
 -/
 
 public section
@@ -80,8 +93,8 @@ namespace ChevalleyDatum
 variable (D : ChevalleyDatum t ht)
 variable (K : Type v) [Field K]
 
-/-- Over every field `K`, every element of `D.extendedElementarySubgroup K` centralizing
-`D.elementarySubgroup K` lies in the actual character-lattice torus and centralizes the full
+/-- Over every field {lean}`K`, every element of {lean}`D.extendedElementarySubgroup K` centralizing
+{lean}`D.elementarySubgroup K` lies in the actual character-lattice torus and centralizes the full
 root-and-torus subgroup. -/
 theorem extendedElementarySubgroup_inf_centralizer_elementarySubgroup :
     D.extendedElementarySubgroup K ⊓
@@ -118,9 +131,9 @@ theorem extendedElementarySubgroup_inf_centralizer_elementarySubgroup :
     · rw [← D.extendedElementarySubgroup_eq_rootTorusSubgroup K]
       exact D.elementarySubgroup_le_extendedElementarySubgroup K
 
-/-- Over every field `K`, the centralizer of `D.elementarySubgroup K` in
-`D.extendedElementarySubgroup K` is the centre of `D.extendedElementarySubgroup K`: an element
-centralizing the elementary subgroup centralizes the full root-and-torus subgroup. -/
+/-- Over every field {lean}`K`, the centralizer of {lean}`D.elementarySubgroup K` in
+{lean}`D.extendedElementarySubgroup K` is the centre of {lean}`D.extendedElementarySubgroup K`: an
+element centralizing the elementary subgroup centralizes the full root-and-torus subgroup. -/
 theorem centralizer_elementarySubgroup_subgroupOf :
     Subgroup.centralizer ((D.elementarySubgroup K).subgroupOf (D.extendedElementarySubgroup K) :
         Set (D.extendedElementarySubgroup K)) =
@@ -135,9 +148,9 @@ theorem centralizer_elementarySubgroup_subgroupOf :
     ← D.extendedElementarySubgroup_eq_rootTorusSubgroup K] at h
   exact Subgroup.mem_center_iff.mpr fun g ↦ Subtype.ext (h.2 g g.property)
 
-/-- Over any field, for any intermediate subgroup `D.elementarySubgroup K ≤ H ≤ E_D(K)`, the
-centralizer of `H` in itself equals its intersection with the toral centralizer of
-`D.rootTorusSubgroup K`. -/
+/-- Over any field, for any intermediate subgroup {lean}`D.elementarySubgroup K ≤ H` with
+$`H \le E_D(K)`, the centralizer of {lean}`H` in itself equals its intersection with the toral
+centralizer of {lean}`D.rootTorusSubgroup K`. -/
 theorem inf_centralizer_of_le {H : Subgroup (D.points K)}
     (hEH : D.elementarySubgroup K ≤ H) (hHE : H ≤ D.extendedElementarySubgroup K) :
     H ⊓ Subgroup.centralizer (H : Set (D.points K)) =
@@ -150,9 +163,9 @@ theorem inf_centralizer_of_le {H : Subgroup (D.points K)}
     rw [← D.extendedElementarySubgroup_eq_rootTorusSubgroup K]
     exact SetLike.coe_subset_coe.mpr hHE
 
-/-- Over any field, for any intermediate subgroup `D.elementarySubgroup K ≤ H ≤ E_D(K)`, the
-centre of `H` (viewed inside `D.points K`) is the part of the toral centralizer of
-`D.rootTorusSubgroup K` lying in `H`. -/
+/-- Over any field, for any intermediate subgroup {lean}`D.elementarySubgroup K ≤ H` with
+$`H \le E_D(K)`, the centre of {lean}`H` (viewed inside {lean}`D.points K`) is the part of the toral
+centralizer of {lean}`D.rootTorusSubgroup K` lying in {lean}`H`. -/
 theorem map_center_subtype_of_le {H : Subgroup (D.points K)}
     (hEH : D.elementarySubgroup K ≤ H) (hHE : H ≤ D.extendedElementarySubgroup K) :
     (Subgroup.center H).map H.subtype =
@@ -160,9 +173,9 @@ theorem map_center_subtype_of_le {H : Subgroup (D.points K)}
         Subgroup.centralizer (D.rootTorusSubgroup K : Set (D.points K))) := by
   rw [Subgroup.map_center_subtype, D.inf_centralizer_of_le K hEH hHE]
 
-/-- Over any field, for any intermediate subgroup `D.elementarySubgroup K ≤ H ≤ E_D(K)`,
-`Subgroup.center H` is the restriction of the toral centralizer of `D.rootTorusSubgroup K` to
-`H`. -/
+/-- Over any field, for any intermediate subgroup {lean}`D.elementarySubgroup K ≤ H` with
+$`H \le E_D(K)`, {lean}`Subgroup.center H` is the restriction of the toral centralizer of
+{lean}`D.rootTorusSubgroup K` to {lean}`H`. -/
 theorem center_eq_subgroupOf_of_le {H : Subgroup (D.points K)}
     (hEH : D.elementarySubgroup K ≤ H) (hHE : H ≤ D.extendedElementarySubgroup K) :
     Subgroup.center H =
@@ -171,8 +184,9 @@ theorem center_eq_subgroupOf_of_le {H : Subgroup (D.points K)}
   apply Subgroup.map_injective H.subtype_injective
   rw [D.map_center_subtype_of_le K hEH hHE, Subgroup.subgroupOf_map_subtype, inf_comm]
 
-/-- Over every field `K`, the centre of `D.extendedElementarySubgroup K` embeds into `D.points K`
-as the toral centralizer `T(K) ∩ C(D.rootTorusSubgroup K)`. -/
+/-- Over every field {lean}`K`, the centre of {lean}`D.extendedElementarySubgroup K` embeds into
+{lean}`D.points K` as the toral centralizer $`T(K) \cap C(\operatorname{rootTorusSubgroup}(D, K))`.
+-/
 theorem map_center_extendedElementarySubgroup :
     (Subgroup.center (D.extendedElementarySubgroup K)).map
         (D.extendedElementarySubgroup K).subtype =
@@ -182,8 +196,9 @@ theorem map_center_extendedElementarySubgroup :
     inf_eq_right]
   exact inf_le_left.trans (D.range_torusPoints_le_extendedElementarySubgroup K)
 
-/-- Over every field `K`, the centre of `D.elementarySubgroup K` consists of the elementary
-points lying in the toral centralizer `T(K) ∩ C(D.rootTorusSubgroup K)`. -/
+/-- Over every field {lean}`K`, the centre of {lean}`D.elementarySubgroup K` consists of the
+elementary points lying in the toral centralizer
+$`T(K) \cap C(\operatorname{rootTorusSubgroup}(D, K))`. -/
 theorem map_center_elementarySubgroup :
     (Subgroup.center (D.elementarySubgroup K)).map (D.elementarySubgroup K).subtype =
       D.elementarySubgroup K ⊓
@@ -191,9 +206,9 @@ theorem map_center_elementarySubgroup :
           Subgroup.centralizer (D.rootTorusSubgroup K : Set (D.points K))) :=
   D.map_center_subtype_of_le K le_rfl (D.elementarySubgroup_le_extendedElementarySubgroup K)
 
-/-- Over any field, an element of an intermediate subgroup `D.elementarySubgroup K ≤ H ≤ E_D(K)`
-belongs to `Subgroup.center H` if and only if it is a torus point on which every root character is
-trivial. -/
+/-- Over any field, an element of an intermediate subgroup {lean}`D.elementarySubgroup K ≤ H` with
+$`H \le E_D(K)` belongs to {lean}`Subgroup.center H` if and only if it is a torus point on which
+every root character is trivial. -/
 theorem mem_center_iff_of_le {H : Subgroup (D.points K)}
     (hEH : D.elementarySubgroup K ≤ H) (hHE : H ≤ D.extendedElementarySubgroup K) (g : H) :
     g ∈ Subgroup.center H ↔
@@ -202,9 +217,9 @@ theorem mem_center_iff_of_le {H : Subgroup (D.points K)}
   rw [D.center_eq_subgroupOf_of_le K hEH hHE, Subgroup.mem_subgroupOf]
   exact D.mem_range_torusPoints_inf_centralizer_rootTorusSubgroup_iff _
 
-/-- Over every field `K`, an arbitrary point of `D.extendedElementarySubgroup K` lies in the
-centre if and only if its ambient point is `D.torusPoints K s` for some parameter `s` on which
-every coordinate root character vanishes. -/
+/-- Over every field {lean}`K`, an arbitrary point of {lean}`D.extendedElementarySubgroup K` lies in
+the centre if and only if its ambient point is {lean}`D.torusPoints K` evaluated at $`s` for some
+parameter $`s` on which every coordinate root character vanishes. -/
 theorem mem_center_extendedElementarySubgroup_iff (g : D.extendedElementarySubgroup K) :
     g ∈ Subgroup.center (D.extendedElementarySubgroup K) ↔
       ∃ s : Fin t.rank → Kˣ,
@@ -212,9 +227,9 @@ theorem mem_center_extendedElementarySubgroup_iff (g : D.extendedElementarySubgr
           ∀ γ, torusCharacter s (D.coordinateRoot γ) = 1 :=
   D.mem_center_iff_of_le K (D.elementarySubgroup_le_extendedElementarySubgroup K) le_rfl g
 
-/-- Over every field `K`, an arbitrary point of `D.elementarySubgroup K` lies in the centre if and
-only if its ambient point is `D.torusPoints K s` for some parameter `s` on which every coordinate
-root character vanishes. -/
+/-- Over every field {lean}`K`, an arbitrary point of {lean}`D.elementarySubgroup K` lies in the
+centre if and only if its ambient point is {lean}`D.torusPoints K` evaluated at $`s` for some
+parameter $`s` on which every coordinate root character vanishes. -/
 theorem mem_center_elementarySubgroup_iff (g : D.elementarySubgroup K) :
     g ∈ Subgroup.center (D.elementarySubgroup K) ↔
       ∃ s : Fin t.rank → Kˣ,
@@ -222,8 +237,8 @@ theorem mem_center_elementarySubgroup_iff (g : D.elementarySubgroup K) :
           ∀ γ, torusCharacter s (D.coordinateRoot γ) = 1 :=
   D.mem_center_iff_of_le K le_rfl (D.elementarySubgroup_le_extendedElementarySubgroup K) g
 
-/-- Over every field `K`, a torus point of `D.extendedElementarySubgroup K` lies in the centre
-if and only if every coordinate root character vanishes on it. -/
+/-- Over every field {lean}`K`, a torus point of {lean}`D.extendedElementarySubgroup K` lies in the
+centre if and only if every coordinate root character vanishes on it. -/
 @[simp]
 theorem torusPoints_mem_center_extendedElementarySubgroup_iff (s : Fin t.rank → Kˣ) :
     (⟨D.torusPoints K s, D.torusPoints_mem_extendedElementarySubgroup K s⟩ :
@@ -233,8 +248,9 @@ theorem torusPoints_mem_center_extendedElementarySubgroup_iff (s : Fin t.rank �
   rw [D.mem_center_extendedElementarySubgroup_iff K]
   simp only [(D.torusPoints_injective K).eq_iff, exists_eq_left']
 
-/-- Over every field `K`, a torus point lying in `D.elementarySubgroup K` lies in the centre of
-`D.elementarySubgroup K` if and only if every coordinate root character vanishes on it. -/
+/-- Over every field {lean}`K`, a torus point lying in {lean}`D.elementarySubgroup K` lies in the
+centre of {lean}`D.elementarySubgroup K` if and only if every coordinate root character vanishes on
+it. -/
 @[simp]
 theorem torusPoints_mem_center_elementarySubgroup_iff (s : Fin t.rank → Kˣ)
     (hs : D.torusPoints K s ∈ D.elementarySubgroup K) :
@@ -253,9 +269,9 @@ private theorem map_center_subtype_eq_of_le {H : Subgroup (D.points K)}
         Subgroup.centralizer (D.rootTorusSubgroup K : Set (D.points K)) := by
   rw [D.map_center_subtype_of_le K hEH hHE, inf_eq_right.mpr hZ]
 
-/-- Over any field, for any intermediate subgroup `D.elementarySubgroup K ≤ H ≤ E_D(K)`
-containing the toral centralizer of `D.rootTorusSubgroup K`, `AddChar (Λ(D) / Q) Kˣ` identifies
-with `Subgroup.center H`. -/
+/-- Over any field, for any intermediate subgroup {lean}`D.elementarySubgroup K ≤ H` with
+$`H \le E_D(K)` containing the toral centralizer of {lean}`D.rootTorusSubgroup K`,
+$`\operatorname{AddChar}(\Lambda(D) / Q, K^\times)` identifies with {lean}`Subgroup.center H`. -/
 def centerEquivOfLe {H : Subgroup (D.points K)}
     (hEH : D.elementarySubgroup K ≤ H) (hHE : H ≤ D.extendedElementarySubgroup K)
     (hZ : (D.torusPoints K).range ⊓
@@ -267,7 +283,7 @@ def centerEquivOfLe {H : Subgroup (D.points K)}
     ((D.torusInfCentralizerRootTorusSubgroupEquiv K).trans
       (Subgroup.centerEquivOfMapSubtypeEq (D.map_center_subtype_eq_of_le K hEH hHE hZ)))
 
-/-- Evaluating `centerEquivOfLe` recovers the corresponding torus point inside `H`. -/
+/-- Evaluating {name}`centerEquivOfLe` recovers the corresponding torus point inside {lean}`H`. -/
 @[simp]
 theorem coe_centerEquivOfLe {H : Subgroup (D.points K)}
     (hEH : D.elementarySubgroup K ≤ H) (hHE : H ≤ D.extendedElementarySubgroup K)
@@ -282,8 +298,8 @@ theorem coe_centerEquivOfLe {H : Subgroup (D.points K)}
   refine congrArg (D.torusPoints K) (funext fun i => ?_)
   simp [quotientCharTorusPoint_apply]
 
-/-- The inverse equivalence `centerEquivOfLe` evaluates a quotient class on the torus parameter of
-the given central element. -/
+/-- The inverse equivalence {name}`centerEquivOfLe` evaluates a quotient class on the torus
+parameter of the given central element. -/
 @[simp]
 theorem centerEquivOfLe_symm_apply_mk {H : Subgroup (D.points K)}
     (hEH : D.elementarySubgroup K ≤ H) (hHE : H ≤ D.extendedElementarySubgroup K)
@@ -296,9 +312,9 @@ theorem centerEquivOfLe_symm_apply_mk {H : Subgroup (D.points K)}
       torusCharacter s (D.weightLatticeBasis.repr μ) := by
   simp [centerEquivOfLe]
 
-/-- **Centre of an extended elementary Chevalley group.** Over every field `K` and for every
-Chevalley datum `D`, unit-valued characters of `Λ(D) / Q` canonically identify with
-`Subgroup.center (D.extendedElementarySubgroup K)`. -/
+/-- *Centre of an extended elementary Chevalley group.* Over every field {lean}`K` and for every
+Chevalley datum {name}`D`, unit-valued characters of $`\Lambda(D) / Q` canonically identify with
+{lean}`Subgroup.center (D.extendedElementarySubgroup K)`. -/
 def centerExtendedElementarySubgroupEquiv :
     AddChar (D.weightLattice ⧸
         ((t.simplyConnectedRootDatum ht).rootSpan ℤ).comap D.weightLattice.subtype) Kˣ ≃*
@@ -306,8 +322,8 @@ def centerExtendedElementarySubgroupEquiv :
   D.centerEquivOfLe K (D.elementarySubgroup_le_extendedElementarySubgroup K) le_rfl
     (inf_le_left.trans (D.range_torusPoints_le_extendedElementarySubgroup K))
 
-/-- The forward equivalence sends a character of `Λ(D) / Q` to the torus point whose
-coordinates in `D.weightLatticeBasis` are its values on the basis classes. -/
+/-- The forward equivalence sends a character of $`\Lambda(D) / Q` to the torus point whose
+coordinates in {lean}`D.weightLatticeBasis` are its values on the basis classes. -/
 @[simp]
 theorem coe_centerExtendedElementarySubgroupEquiv
     (χ : AddChar (D.weightLattice ⧸
@@ -318,7 +334,7 @@ theorem coe_centerExtendedElementarySubgroupEquiv
   D.coe_centerEquivOfLe K (D.elementarySubgroup_le_extendedElementarySubgroup K) le_rfl
     (inf_le_left.trans (D.range_torusPoints_le_extendedElementarySubgroup K)) χ
 
-/-- The inverse equivalence recovers the character on a quotient class in `Λ(D) / Q` by
+/-- The inverse equivalence recovers the character on a quotient class in $`\Lambda(D) / Q` by
 evaluating the torus parameter in the chosen basis. -/
 @[simp]
 theorem centerExtendedElementarySubgroupEquiv_symm_apply_mk
@@ -333,9 +349,9 @@ theorem centerExtendedElementarySubgroupEquiv_symm_apply_mk
     (inf_le_left.trans (D.range_torusPoints_le_extendedElementarySubgroup K)) s
     (D.torusPoints_mem_extendedElementarySubgroup K s) hg μ
 
-/-- Over any field, if the coordinate roots span `Fin t.rank → ℤ` (for instance, for an adjoint
-Chevalley datum), any intermediate subgroup `D.elementarySubgroup K ≤ H ≤ E_D(K)` has trivial
-centre. -/
+/-- Over any field, if the coordinate roots span {lean}`Fin t.rank → ℤ` (for instance, for an
+adjoint Chevalley datum), any intermediate subgroup {lean}`D.elementarySubgroup K ≤ H` with
+$`H \le E_D(K)` has trivial centre. -/
 theorem center_eq_bot_of_le {H : Subgroup (D.points K)}
     (hEH : D.elementarySubgroup K ≤ H) (hHE : H ≤ D.extendedElementarySubgroup K)
     (hspan : Submodule.span ℤ (Set.range D.coordinateRoot) = ⊤) :
@@ -358,7 +374,7 @@ section SimplyConnected
 
 variable (t ht) (K : Type v) [Field K]
 
-/-- Over every field `K`, the centre of the simply connected elementary Chevalley group embeds
+/-- Over every field {lean}`K`, the centre of the simply connected elementary Chevalley group embeds
 into the ambient points as the toral centralizer. -/
 theorem map_center_scChevalleyDatum_elementarySubgroup :
     (Subgroup.center ((t.scChevalleyDatum ht).elementarySubgroup K)).map
@@ -369,9 +385,9 @@ theorem map_center_scChevalleyDatum_elementarySubgroup :
   rw [← t.scChevalleyDatum_extendedElementarySubgroup ht K]
   exact (t.scChevalleyDatum ht).map_center_extendedElementarySubgroup K
 
-/-- **Centre of the simply connected Chevalley group.** Over every field `K`, unit-valued
-characters of `P / Q` canonically identify with the centre of
-`(t.scChevalleyDatum ht).elementarySubgroup K`. -/
+/-- *Centre of the simply connected Chevalley group.* Over every field {lean}`K`, unit-valued
+characters of $`P / Q` canonically identify with the centre of
+{lean}`(t.scChevalleyDatum ht).elementarySubgroup K`. -/
 def scChevalleyDatumCenterElementarySubgroupEquiv :
     AddChar ((Fin t.rank → ℤ) ⧸ (t.simplyConnectedRootDatum ht).rootSpan ℤ) Kˣ ≃*
       Subgroup.center ((t.scChevalleyDatum ht).elementarySubgroup K) :=
@@ -380,7 +396,7 @@ def scChevalleyDatumCenterElementarySubgroupEquiv :
     (((t.scChevalleyDatum ht).torusInfCentralizerRootTorusSubgroupEquiv K).trans
       (Subgroup.centerEquivOfMapSubtypeEq (t.map_center_scChevalleyDatum_elementarySubgroup ht K)))
 
-/-- The simply connected centre equivalence sends a character of `P / Q` to the corresponding
+/-- The simply connected centre equivalence sends a character of $`P / Q` to the corresponding
 torus point. -/
 @[simp]
 theorem coe_scChevalleyDatumCenterElementarySubgroupEquiv

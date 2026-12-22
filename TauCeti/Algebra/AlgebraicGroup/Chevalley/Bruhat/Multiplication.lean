@@ -11,32 +11,39 @@ public import TauCeti.GroupTheory.DoubleCoset.Basic
 import TauCeti.Algebra.AlgebraicGroup.Chevalley.Positive.Parabolic
 import TauCeti.Algebra.AlgebraicGroup.Chevalley.RankOne
 import TauCeti.LinearAlgebra.RootSystem.Weyl.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rank-one double-coset multiplication for a Chevalley datum
 
-Over any field `K`, for a simple root `αᵢ` with pinned Weyl representative `nᵢ(1)` and any
-`n : D.weylSubgroup K` projecting to `w = D.weylProjection K n ∈ W`, left multiplication of the
-double coset `B(K) n B(K)` by the simple double coset `B(K) nᵢ(1) B(K)` inside `D.points K`
-satisfies:
-* if `w⁻¹(αᵢ)` is positive, `(B nᵢ(1) B)(B n B) = B (nᵢ(1) n) B`;
-* if `w⁻¹(αᵢ)` is negative, `(B nᵢ(1) B)(B n B) ⊆ B (nᵢ(1) n) B ∪ B n B`.
+Over any field $`K`, for a simple root $`\alpha_i` with pinned Weyl representative $`n_i(1)` and any
+$`n` in {name}`TauCeti.DynkinType.ChevalleyDatum.weylSubgroup` (for $`D` and $`K`) projecting to
+$`w \in W`, the image of $`n` under {name}`TauCeti.DynkinType.ChevalleyDatum.weylProjection` (for
+$`D` and $`K`), left multiplication of the double coset $`B(K) n B(K)` by the simple double coset
+$`B(K) n_i(1) B(K)` inside the group {name}`TauCeti.DynkinType.ChevalleyDatum.points` of $`K`-points
+of $`D` satisfies:
+* if $`w^{-1}(\alpha_i)` is positive, $`(B n_i(1) B)(B n B) = B (n_i(1) n) B`;
+* if $`w^{-1}(\alpha_i)` is negative, $`(B n_i(1) B)(B n B) \subseteq B (n_i(1) n) B \cup B n B`.
 
-These ambient rank-one double-coset reduction formulas do not depend on a Tits system; they are
-used both to construct `ChevalleyDatum.titsSystem` and to identify simple Bruhat-cell products
-in `Chevalley.Bruhat.Basic`.
+These ambient rank-one double-coset reduction formulas do not depend on a Tits system; they are used
+both to construct
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Chevalley.TitsSystem.Basic")}`TauCeti.DynkinType.ChevalleyDatum.titsSystem`
+and to identify simple Bruhat-cell products in the basic Bruhat module.
 
 ## Main results
 
-* `TauCeti.DynkinType.ChevalleyDatum.doubleCoset_weylElement_mul_eq_of_mem_posRoots`:
-  when `w⁻¹(αᵢ)` is positive, `(B nᵢ(1) B)(B n B) = B (nᵢ(1) n) B`.
-* `TauCeti.DynkinType.ChevalleyDatum.doubleCoset_weylElement_mul_subset_union`:
-  for every `n : D.weylSubgroup K`, `(B nᵢ(1) B)(B n B) ⊆ B (nᵢ(1) n) B ∪ B n B`.
+* {forward}`TauCeti.DynkinType.ChevalleyDatum.doubleCoset_weylElement_mul_eq_of_mem_posRoots`:
+  when $`w^{-1}(\alpha_i)` is positive, $`(B n_i(1) B)(B n B) = B (n_i(1) n) B`.
+* {forward}`TauCeti.DynkinType.ChevalleyDatum.doubleCoset_weylElement_mul_subset_union`: for every
+  $`n` in {name}`TauCeti.DynkinType.ChevalleyDatum.weylSubgroup` (for $`D` and $`K`),
+  $`(B n_i(1) B)(B n B) \subseteq B (n_i(1) n) B \cup B n B`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Theorem 4.
-* R. W. Carter, *Simple Groups of Lie Type*, §§8.2–8.3.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Theorem 4.
+* R. W. Carter, _Simple Groups of Lie Type_, §§8.2–8.3.
 -/
 
 public section
@@ -51,7 +58,8 @@ universe v
 variable {t : DynkinType} {ht : t.Valid} (D : ChevalleyDatum t ht)
 variable (K : Type v) [Field K]
 
-/-- When `w⁻¹(αᵢ)` is positive, `nᵢ(1) * x_{αᵢ}(a) * n` lies in `B (nᵢ(1) n) B`. -/
+/-- When $`w^{-1}(\alpha_i)` is positive, $`n_i(1) \cdot x_{\alpha_i}(a) \cdot n` lies in
+$`B (n_i(1) n) B`. -/
 private theorem weylElement_mul_rootSubgroup_mul_mem_doubleCoset_of_mem_posRoots
     (i : Fin t.rank) (n : D.weylSubgroup K) (a : K)
     (hpos : (t.simplyConnectedRootDatum ht).weylGroupToPerm (D.weylProjection K n)⁻¹
@@ -76,7 +84,8 @@ private theorem weylElement_mul_rootSubgroup_mul_mem_doubleCoset_of_mem_posRoots
   dsimp only [x]
   group
 
-/-- When `w⁻¹(αᵢ)` is negative and `a ≠ 0`, `nᵢ(1) * x_{αᵢ}(a) * n` lies in `B n B`. -/
+/-- When $`w^{-1}(\alpha_i)` is negative and $`a \ne 0`, $`n_i(1) \cdot x_{\alpha_i}(a) \cdot n`
+lies in $`B n B`. -/
 private theorem weylElement_mul_rootSubgroup_mul_mem_doubleCoset_of_mem_negRoots
     (i : Fin t.rank) (n : D.weylSubgroup K) {a : K} (ha : a ≠ 0)
     (hneg : (t.simplyConnectedRootDatum ht).weylGroupToPerm (D.weylProjection K n)⁻¹
@@ -122,7 +131,8 @@ private theorem weylElement_mul_rootSubgroup_mul_mem_doubleCoset_of_mem_negRoots
   rw [hrx]
   group
 
-/-- When `w⁻¹(αᵢ)` is negative, `nᵢ(1) * x_{αᵢ}(a) * n` lies in `B (nᵢ(1) n) B ∪ B n B`. -/
+/-- When $`w^{-1}(\alpha_i)` is negative, $`n_i(1) \cdot x_{\alpha_i}(a) \cdot n` lies in
+$`B (n_i(1) n) B \cup B n B`. -/
 private theorem weylElement_mul_rootSubgroup_mul_mem_union_of_mem_negRoots
     (i : Fin t.rank) (n : D.weylSubgroup K) (a : K)
     (hneg : (t.simplyConnectedRootDatum ht).weylGroupToPerm (D.weylProjection K n)⁻¹
@@ -138,8 +148,8 @@ private theorem weylElement_mul_rootSubgroup_mul_mem_union_of_mem_negRoots
     exact Or.inl (DoubleCoset.mem_doubleCoset_self _ _ _)
   · exact Or.inr (D.weylElement_mul_rootSubgroup_mul_mem_doubleCoset_of_mem_negRoots K i n ha hneg)
 
-/-- Factoring `b ∈ B(K)` across `U⁽ⁱ⁾`, `X_{αᵢ}`, and `T_D(K)` reduces `nᵢ(1) b n` to
-`b₁ * (nᵢ(1) x_{αᵢ}(a) n) * b₂` with `b₁, b₂ ∈ B(K)`. -/
+/-- Factoring $`b \in B(K)` across $`U^{(i)}`, $`X_{\alpha_i}`, and $`T_D(K)` reduces $`n_i(1) b n`
+to $`b_1 \cdot (n_i(1) x_{\alpha_i}(a) n) \cdot b_2` with $`b_1, b_2 \in B(K)`. -/
 private theorem exists_weylElement_mul_borelSubgroup_mul_eq
     (i : Fin t.rank) (n : D.weylSubgroup K) {b : D.points K} (hb : b ∈ D.borelSubgroup K) :
     ∃ b₁ ∈ D.borelSubgroup K, ∃ b₂ ∈ D.borelSubgroup K, ∃ a : K,
@@ -162,8 +172,8 @@ private theorem exists_weylElement_mul_borelSubgroup_mul_eq
   dsimp only [r]
   group
 
-/-- Every element of `(B nᵢ(1) B)(B n B)` reduces to `b₁ * (nᵢ(1) x_{αᵢ}(a) n) * b₂` with
-`b₁, b₂ ∈ B(K)`. -/
+/-- Every element of $`(B n_i(1) B)(B n B)` reduces to
+$`b_1 \cdot (n_i(1) x_{\alpha_i}(a) n) \cdot b_2` with $`b_1, b_2 \in B(K)`. -/
 private theorem exists_eq_borel_mul_weylElement_mul_rootSubgroup_mul_of_mem_mul
     (i : Fin t.rank) (n : D.weylSubgroup K) {z : D.points K}
     (hz : z ∈ DoubleCoset.doubleCoset (D.weylElement (t.simpleIndex ht i) K 1)
@@ -184,8 +194,8 @@ private theorem exists_eq_borel_mul_weylElement_mul_rootSubgroup_mul_of_mem_mul
           b₄ := by group
     _ = _ := by rw [hmid]; group
 
-/-- If `w⁻¹(αᵢ)` is positive for `w = D.weylProjection K n`, multiplying `B n B` on the left by
-`B nᵢ(1) B` gives the single double coset `B (nᵢ(1) n) B`. -/
+/-- If $`w^{-1}(\alpha_i)` is positive for $`w =` {lean}`D.weylProjection K n`, multiplying $`B n B`
+on the left by $`B n_i(1) B` gives the single double coset $`B (n_i(1) n) B`. -/
 theorem doubleCoset_weylElement_mul_eq_of_mem_posRoots
     (i : Fin t.rank) (n : D.weylSubgroup K)
     (hpos : (t.simplyConnectedRootDatum ht).weylGroupToPerm (D.weylProjection K n)⁻¹
@@ -205,8 +215,8 @@ theorem doubleCoset_weylElement_mul_eq_of_mem_posRoots
       (D.borelSubgroup K) (D.borelSubgroup K) (D.borelSubgroup K)
       (D.borelSubgroup K).one_mem _ _
 
-/-- For every simple root `αᵢ` and every `n : D.weylSubgroup K`, the product `(B nᵢ(1) B)(B n B)`
-is contained in `B (nᵢ(1) n) B ∪ B n B`. -/
+/-- For every simple root $`\alpha_i` and every {lean}`n : D.weylSubgroup K`, the product
+$`(B n_i(1) B)(B n B)` is contained in $`B (n_i(1) n) B \cup B n B`. -/
 theorem doubleCoset_weylElement_mul_subset_union (i : Fin t.rank) (n : D.weylSubgroup K) :
     DoubleCoset.doubleCoset (D.weylElement (t.simpleIndex ht i) K 1)
         (D.borelSubgroup K) (D.borelSubgroup K) *

@@ -12,46 +12,50 @@ import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.Reduction
 import TauCeti.Algebra.AlgebraicGroup.Parabolic.ProjectiveOrbit
 import TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.BaseChange
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Borel subgroups under an extension of algebraically closed fields
 
-Let `k ⊆ K` be algebraically closed fields, let `G` be an affine group of finite type over `k`
-and let `B` be a Borel subgroup of `G`. Then the base change `B_K` is a Borel subgroup of `G_K`.
-Consequently, over an arbitrary field the two notions of Borel subgroup in Tau Ceti agree: a
-Borel subgroup in the sense of `TauCeti.HopfIdeal.IsBorel`, which tests only the base change to
-an algebraic closure, is a Borel subgroup over the base in the sense of
-`TauCeti.HopfIdeal.IsBorelOver`, which tests every geometric fiber.
+Let $`k \subseteq K` be algebraically closed fields, let $`G` be an affine group of finite type over
+$`k` and let $`B` be a Borel subgroup of $`G`. Then the base change $`B_K` is a Borel subgroup of
+$`G_K`. Consequently, over an arbitrary field the two notions of Borel subgroup in Tau Ceti agree: a
+Borel subgroup in the sense of {name}`TauCeti.HopfIdeal.IsBorel`, which tests only the base change
+to an algebraic closure, is a Borel subgroup over the base in the sense of
+{name}`TauCeti.HopfIdeal.IsBorelOver`, which tests every geometric fiber.
 
-The proof uses the completeness of `G/B`. For reduced `G`, Chevalley's coset criterion gives a
-vector `m` of a finite-dimensional representation whose projective orbit scheme represents `G/B`
-(`TauCeti.Comodule.fppfHomogeneousQuotientIsoProjectiveOrbitPoints`). This orbit is proper, so
+The proof uses the completeness of $`G/B`. For reduced $`G`, Chevalley's coset criterion gives a
+vector $`m` of a finite-dimensional representation whose projective orbit scheme represents $`G/B`
+({name}`TauCeti.Comodule.fppfHomogeneousQuotientIsoProjectiveOrbitPoints`). This orbit is proper, so
 it is closed in projective space. The coset criterion survives extension of scalars
-(`TauCeti.Comodule.coset_baseChangeHopfIdeal_eq_iff_exists_units_matrixCoefficient`), so the orbit
-of `1 ⊗ m` represents `G_K/B_K`, and the orbit morphism of `1 ⊗ m` is the base change of that of
-`m` (`TauCeti.Comodule.isPullback_projectiveOrbitMap_baseChange`), so its image is closed as well.
-Hence `G_K/B_K` is proper, and `B_K` contains a Borel subgroup `B'` of `G_K`
-(`TauCeti.HopfIdeal.exists_le_isBorelOverAlgClosed_of_isProper_projectiveOrbitToSpec`). As `B_K`
-is smooth, connected and solvable (`TauCeti.HopfIdeal.IsBorelCandidate.baseChange`), the
-maximality of `B'` gives `B_K = B'`.
+({name}`TauCeti.Comodule.coset_baseChangeHopfIdeal_eq_iff_exists_units_matrixCoefficient`), so the
+orbit of $`1 \otimes m` represents $`G_K/B_K`, and the orbit morphism of $`1 \otimes m` is the base
+change of that of $`m` ({name}`TauCeti.Comodule.isPullback_projectiveOrbitMap_baseChange`), so its
+image is closed as well. Hence $`G_K/B_K` is proper, and $`B_K` contains a Borel subgroup $`B'` of
+$`G_K` ({name}`TauCeti.HopfIdeal.exists_le_isBorelOverAlgClosed_of_isProper_projectiveOrbitToSpec`).
+As $`B_K` is smooth, connected and solvable ({name}`TauCeti.HopfIdeal.IsBorelCandidate.baseChange`),
+the maximality of $`B'` gives $`B_K = B'`.
 
 A group that is not reduced has the same Borel subgroups as its reduction
-(`TauCeti.HopfIdeal.isBorelOverAlgClosed_comapOfSurjective_iff`), and over an algebraically
-closed field the reduction of `G` stays reduced after any extension of scalars.
+({name}`TauCeti.HopfIdeal.isBorelOverAlgClosed_comapOfSurjective_iff`), and over an algebraically
+closed field the reduction of $`G` stays reduced after any extension of scalars.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.IsBorelOverAlgClosed.baseChange`: a Borel subgroup over an algebraically
-  closed field stays a Borel subgroup over every algebraically closed extension.
-* `TauCeti.HopfIdeal.isBorelOverAlgClosed_baseChangeHopfIdeal_iff`: a closed subgroup over an
-  algebraically closed field is a Borel subgroup exactly when its base change is.
-* `TauCeti.HopfIdeal.IsBorel.isBorelOver` and `TauCeti.HopfIdeal.isBorelOver_iff_isBorel`: over a
-  field, the Borel subgroups over the base are the Borel subgroups.
+* {forward}`TauCeti.HopfIdeal.IsBorelOverAlgClosed.baseChange`: a Borel subgroup over an
+  algebraically closed field stays a Borel subgroup over every algebraically closed extension.
+* {forward}`TauCeti.HopfIdeal.isBorelOverAlgClosed_baseChangeHopfIdeal_iff`: a closed subgroup over
+  an algebraically closed field is a Borel subgroup exactly when its base change is.
+* {forward}`TauCeti.HopfIdeal.IsBorel.isBorelOver` and
+  {forward}`TauCeti.HopfIdeal.isBorelOver_iff_isBorel`: over a field, the Borel subgroups over the
+  base are the Borel subgroups.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Section 17.a and Theorem 17.16.
-* A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), Corollary 11.2.
+* J. S. Milne, _Algebraic Groups_ (2017), Section 17.a and Theorem 17.16.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed. (1991), Corollary 11.2.
 -/
 
 public section
@@ -105,10 +109,10 @@ private theorem IsBorelOverAlgClosed.baseChange_of_isReduced
     hmin.prop.baseChange
   rwa [((isBorelOverAlgClosed_iff _ _ _).mp hB).2.eq_of_le hcand hle]
 
-/-- **A Borel subgroup stays a Borel subgroup after an extension of algebraically closed
-fields.** If `I` cuts out a Borel subgroup `B` of a finite-type affine group `G` over an
-algebraically closed field `k`, and `K` is an algebraically closed field containing `k`, then
-the base change of `I` cuts out a Borel subgroup `B_K` of `G_K`. -/
+/-- *A Borel subgroup stays a Borel subgroup after an extension of algebraically closed fields.* If
+{lean}`I` cuts out a Borel subgroup $`B` of a finite-type affine group $`G` over an algebraically
+closed field {lean}`k`, and {lean}`K` is an algebraically closed field containing {lean}`k`, then
+the base change of {lean}`I` cuts out a Borel subgroup $`B_K` of $`G_K`. -/
 theorem IsBorelOverAlgClosed.baseChange {H : FiniteTypeCommHopfAlgCat.{u, u} k}
     {I : HopfIdeal k H} (hI : IsBorelOverAlgClosed k H I) :
     IsBorelOverAlgClosed K (FiniteTypeCommHopfAlgCat.baseChange (K := K) H)
@@ -151,9 +155,10 @@ theorem IsBorelOverAlgClosed.baseChange {H : FiniteTypeCommHopfAlgCat.{u, u} k}
 
 variable [IsAlgClosed k]
 
-/-- **Borel subgroups and extensions of algebraically closed fields.** For an extension `K` of an
-algebraically closed field `k` that is itself algebraically closed, a closed subgroup of a
-finite-type affine group over `k` is a Borel subgroup exactly when its base change to `K` is. -/
+/-- *Borel subgroups and extensions of algebraically closed fields.* For an extension {lean}`K` of
+an algebraically closed field {lean}`k` that is itself algebraically closed, a closed subgroup of a
+finite-type affine group over {lean}`k` is a Borel subgroup exactly when its base change to
+{lean}`K` is. -/
 theorem isBorelOverAlgClosed_baseChangeHopfIdeal_iff {H : FiniteTypeCommHopfAlgCat.{u, u} k}
     (I : HopfIdeal k H) :
     IsBorelOverAlgClosed K (FiniteTypeCommHopfAlgCat.baseChange (K := K) H)
@@ -173,10 +178,10 @@ section Field
 variable {k : Type u} [Field k] {H : _root_.CommHopfAlgCat.{u} k} [Algebra.FiniteType k H]
   {I : HopfIdeal k H}
 
-/-- **A Borel subgroup over a field is a Borel subgroup over the base.** If the base change of `I`
-to an algebraic closure of `k` is a Borel subgroup, then `I` cuts out a smooth closed subgroup
-whose base change to every algebraically closed field over `k` is a Borel subgroup. This is the
-converse of `TauCeti.HopfIdeal.IsBorelOver.isBorel`. -/
+/-- *A Borel subgroup over a field is a Borel subgroup over the base.* If the base change of
+{lean}`I` to an algebraic closure of {lean}`k` is a Borel subgroup, then {lean}`I` cuts out a smooth
+closed subgroup whose base change to every algebraically closed field over {lean}`k` is a Borel
+subgroup. This is the converse of {name}`TauCeti.HopfIdeal.IsBorelOver.isBorel`. -/
 theorem IsBorel.isBorelOver (hI : IsBorel k H I) : IsBorelOver k H I := by
   refine IsBorelOver.mk ((smoothCommHopfAlgProperty_iff _).mp hI.isBorelCandidate.smooth)
     fun K _ _ _ ↦ ?_

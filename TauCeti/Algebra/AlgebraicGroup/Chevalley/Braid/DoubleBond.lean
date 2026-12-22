@@ -9,27 +9,28 @@ public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Root.Subgroup
 import TauCeti.Algebra.Lie.Presentation.Serre.DoubleBond
 import TauCeti.Algebra.AlgebraicGroup.Chevalley.Braid.Basic
 
+set_option doc.verso true
+
 /-!
 # The double-bond braid relation in Chevalley data
 
-Pinned simple Weyl representatives at a double bond satisfy the length-four braid
-relation over every commutative ring. This is an equality in the actual point group,
-not just in a Weyl quotient. With the orthogonal, single-bond and triple-bond relations
-it feeds the Coxeter braid relations in
-`TauCeti.Algebra.AlgebraicGroup.Chevalley.Braid.Coxeter`
-(`ChevalleyDatum.weylWord_braidWord_eq`).
+Pinned simple Weyl representatives at a double bond satisfy the length-four braid relation over
+every commutative ring. This is an equality in the actual point group, not just in a Weyl quotient.
+With the orthogonal, single-bond and triple-bond relations it feeds the Coxeter braid relations in
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Chevalley.Braid.Coxeter`
+({name (scope := "TauCeti.Algebra.AlgebraicGroup.Chevalley.Braid.Coxeter")}`ChevalleyDatum.weylWord_braidWord_eq`).
 
 The rational operator identity is
-`IsSerreSystem.weylUnit_braid_of_cartan_eq_neg_two`. Restrict it to the datum's
-Kostant-stable lattice and extend it to the value ring by
-`TauCeti.DynkinType.ChevalleyDatum.weylElement_prod_eq_of_weylUnit_prod_eq`. In particular,
-no division takes place in the value ring, and no restriction on weight multiplicities,
-characteristic or reducedness is needed.
+{name (full := TauCeti.IsSerreSystem.weylUnit_braid_of_cartan_eq_neg_two)}`IsSerreSystem.weylUnit_braid_of_cartan_eq_neg_two`.
+Restrict it to the datum's Kostant-stable lattice and extend it to the value ring by
+{name}`TauCeti.DynkinType.ChevalleyDatum.weylElement_prod_eq_of_weylUnit_prod_eq`. In particular, no
+division takes place in the value ring, and no restriction on weight multiplicities, characteristic
+or reducedness is needed.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 19 and Chapter 6.
-* R. W. Carter, *Simple Groups of Lie Type*, §6.4.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 19 and Chapter 6.
+* R. W. Carter, _Simple Groups of Lie Type_, §6.4.
 -/
 
 public section
@@ -45,7 +46,7 @@ variable {t : DynkinType} {ht : t.Valid} (D : ChevalleyDatum t ht)
 
 /-- Pinned simple Weyl representatives at a double bond satisfy the length-four braid
 relation over every commutative value ring. The Cartan matrix is indexed by root, then coroot,
-so `j` is the long node and `i` the short node. -/
+so {lean}`j` is the long node and {lean}`i` the short node. -/
 theorem weylElement_braid_of_cartanMatrix_eq_neg_two (i j : Fin t.rank)
     (hji : t.cartanMatrix j i = -2)
     (A : Type*) [CommRing A] :

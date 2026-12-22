@@ -10,11 +10,14 @@ public import TauCeti.RingTheory.FiniteType.Tensor.Product
 public import TauCeti.Algebra.AlgebraicGroup.Connected.Comultiplication
 import Mathlib.RingTheory.Finiteness.NilpotentKer
 import TauCeti.Algebra.AlgebraicGroup.Connected.ComponentGroup.TrivialIdentity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness of a center from its reduction
 
-Let `H` be a finite-type commutative Hopf algebra over a field. Assuming
+Let $`H` be a finite-type commutative Hopf algebra over a field. Assuming
 that the tensor square of the reduced center coordinate algebra is reduced, this file shows that
 the center is finite once its reduction is finite. The quotient map from the center to its
 reduction has nilradical kernel; finite type makes that kernel finitely generated, so finiteness
@@ -27,16 +30,17 @@ that identity component.
 
 ## Main declarations
 
-* `moduleFinite_centerCoordinate_of_reducedCenter`: a center is finite when its reduction is
-  finite and the tensor square of the reduced center coordinate algebra is reduced.
-* `moduleFinite_centerCoordinate_of_reducedCenter_identityComponent_eq_augmentation`:
+* {forward (full := TauCeti.FiniteTypeCommHopfAlgCat.moduleFinite_centerCoordinate_of_reducedCenter)}`moduleFinite_centerCoordinate_of_reducedCenter`:
+  a center is finite when its reduction is finite and the tensor square of the reduced center
+  coordinate algebra is reduced.
+* {forward (full := TauCeti.FiniteTypeCommHopfAlgCat.moduleFinite_centerCoordinate_of_reducedCenter_identityComponent_eq_augmentation)}`moduleFinite_centerCoordinate_of_reducedCenter_identityComponent_eq_augmentation`:
   over an algebraically closed field, a center is finite when its reduction has trivial identity
   component; no tensor-reducedness hypothesis is needed.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§1.f and 21.10.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §11.4.
+* J. S. Milne, _Algebraic Groups_ (2017), §§1.f and 21.10.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §11.4.
 -/
 
 public section

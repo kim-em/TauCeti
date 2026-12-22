@@ -12,40 +12,47 @@ public import Mathlib.RingTheory.Ideal.Quotient.Nilpotent
 import TauCeti.LinearAlgebra.Matrix.IdealEntries
 import TauCeti.LinearAlgebra.Matrix.IsometryMatrices.Basic
 import TauCeti.RingTheory.Ideal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Smoothness of the upper triangular subgroup of `SO_l^J`
+# Smoothness of the upper triangular subgroup of $`\operatorname{SO}_l^J`
 
-Let `J_l` be the antidiagonal matrix and `B ⊆ SO_l^J` the subgroup of upper triangular matrices
-`g` of determinant one with `g J_l gᵀ = J_l`
-(`TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular`). When `2` is invertible, its coordinate
-algebra is smooth.
+Let $`J_l` be the antidiagonal matrix and $`B \subseteq \operatorname{SO}_l^J` the subgroup of upper
+triangular matrices $`g` of determinant one with $`g J_l g^T = J_l`
+({forward}`TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular`). When $`2` is invertible, its
+coordinate algebra is smooth.
 
-The infinitesimal lifting criterion reduces this to lifting matrices across a square-zero
-quotient `S → S / I`. Lift the entries of an upper triangular point `G` over `S / I` on and
-above the diagonal to an upper triangular `g₀`. The error `ε = g₀ J_l g₀ᵀ - J_l` is symmetric
-with entries in `I`, and it vanishes at `(i, k)` with `i + k ≥ l`, as `g₀ J_l g₀ᵀ` and `J_l` do for
-upper triangular `g₀`.
-Since `J_l` is symmetric with `J_l⁻¹ = J_l`, the square-zero correction of `g₀ᵀ`
-(`Matrix.mul_one_add_mem_isometryMatrices_of_sq_eq_bot`), transposed, is `g = (1 + δ) g₀` with
-`δ = -½ ε J_l`, whose entry at `(i, j)` is `-½ ε_{i, l - 1 - j}`. So `δ` is upper triangular, and
-`g` is upper triangular with `g J_l gᵀ = J_l`. Its determinant squares to one and is congruent to
-one modulo `I`, so it is one since `2` is invertible (`Ideal.eq_one_of_sq_eq_one_of_sub_one_mem`).
+The infinitesimal lifting criterion reduces this to lifting matrices across a square-zero quotient
+$`S \to S / I`. Lift the entries of an upper triangular point $`G` over $`S / I` on and above the
+diagonal to an upper triangular $`g_0`. The error $`\varepsilon = g_0 J_l g_0^T - J_l` is symmetric
+with entries in $`I`, and it vanishes at $`(i, k)` with $`i + k \ge l`, as $`g_0 J_l g_0^T` and
+$`J_l` do for upper triangular $`g_0`. Since $`J_l` is symmetric with $`J_l^{-1} = J_l`, the
+square-zero correction of $`g_0^T` ({name}`Matrix.mul_one_add_mem_isometryMatrices_of_sq_eq_bot`),
+transposed, is $`g = (1 + \delta) g_0` with $`\delta = -\tfrac{1}{2} \varepsilon J_l`, whose entry
+at $`(i, j)` is $`-\tfrac{1}{2} \varepsilon_{i, l - 1 - j}`. So $`\delta` is upper triangular, and
+$`g` is upper triangular with $`g J_l g^T = J_l`. Its determinant squares to one and is congruent to
+one modulo $`I`, so it is one since $`2` is invertible
+({name}`Ideal.eq_one_of_sq_eq_one_of_sub_one_mem`).
 
 ## Main declarations
 
-* `TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular.map_quotient_mk_surjective_of_sq_eq_bot`:
-  upper triangular points of `SO_l^J` lift across square-zero quotients when `2` is invertible.
-* `TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular.instSmoothCoordinateHopfAlgebra`,
-  `smoothCommHopfAlgProperty_coordinateHopfAlgebra`: the coordinate algebra of the upper
-  triangular subgroup of `SO_l^J` is smooth when `2` is invertible.
+* {forward}`TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular.map_quotient_mk_surjective_of_sq_eq_bot`:
+  upper triangular points of $`\operatorname{SO}_l^J` lift across square-zero quotients when $`2` is
+  invertible.
+* {forward}`TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular.instSmoothCoordinateHopfAlgebra`,
+  {forward (full := TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular.smoothCommHopfAlgProperty_coordinateHopfAlgebra)}`smoothCommHopfAlgProperty_coordinateHopfAlgebra`:
+  the coordinate algebra of the upper triangular subgroup of $`\operatorname{SO}_l^J` is smooth when
+  $`2` is invertible.
 
 ## References
 
 * The Stacks Project, Tags 00TH and 00TN, for formal smoothness and smooth algebras.
 
-The infinitesimal lifting follows `TauCeti.Algebra.AlgebraicGroup.SpecialOrthogonal.Smooth`, and
-the correction is `Matrix.mul_one_add_mem_isometryMatrices_of_sq_eq_bot`, kept upper triangular.
+The infinitesimal lifting follows
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.SpecialOrthogonal.Smooth`, and the correction is
+{name}`Matrix.mul_one_add_mem_isometryMatrices_of_sq_eq_bot`, kept upper triangular.
 -/
 
 public section
@@ -64,7 +71,8 @@ section Lift
 
 variable {l : ℕ} {S : Type*} [CommRing S]
 
-/-- For upper triangular `g`, the entry of `g J_l gᵀ` at `(i, k)` vanishes when `i + k ≥ l`. -/
+/-- For upper triangular {lean}`g`, the entry of $`g J_l g^T` at $`(i, k)` vanishes when
+$`i + k \ge l`. -/
 private theorem mul_formMatrix_mul_transpose_apply_eq_zero {g : Matrix (Fin l) (Fin l) S}
     (hg : g.IsUpperTriangular) {i k : Fin l} (hik : l ≤ (i : ℕ) + k) :
     (g * formMatrix S l * gᵀ) i k = 0 := by
@@ -79,10 +87,10 @@ private theorem mul_formMatrix_mul_transpose_apply_eq_zero {g : Matrix (Fin l) (
     rw [hg hkj, mul_zero]
   · rw [show g i j.rev = 0 from hg (not_le.mp hij), zero_mul]
 
-/-- **The upper triangular correction.** If `g₀` is upper triangular and `J_l - g₀ J_l g₀ᵀ` has
-entries in a square-zero ideal `I`, then the transpose of the square-zero correction of `g₀ᵀ`
-(`Matrix.mul_one_add_mem_isometryMatrices_of_sq_eq_bot`) is upper triangular, preserves `J_l` and
-is congruent to `g₀` modulo `I`. -/
+/-- *The upper triangular correction.* If {lean}`g₀` is upper triangular and $`J_l - g_0 J_l g_0^T`
+has entries in a square-zero ideal {lean}`I`, then the transpose of the square-zero correction of
+$`g_0^T` ({name}`Matrix.mul_one_add_mem_isometryMatrices_of_sq_eq_bot`) is upper triangular,
+preserves $`J_l` and is congruent to {lean}`g₀` modulo {lean}`I`. -/
 private theorem exists_correction [Invertible (2 : S)] {I : Ideal S} (hI : I ^ 2 = ⊥)
     {g₀ : Matrix (Fin l) (Fin l) S} (hg₀ : g₀.IsUpperTriangular)
     (hE : ∀ i j, (formMatrix S l - g₀ * formMatrix S l * g₀ᵀ) i j ∈ I) :
@@ -114,8 +122,8 @@ private theorem exists_correction [Invertible (2 : S)] {I : Ideal S} (hI : I ^ 2
       (forall_mem_ker_iff_map_eq_zero (f := Ideal.Quotient.mk I) (D := Z)).mp hZ, add_zero,
       mul_one, transpose_map, transpose_transpose]
 
-/-- **Upper triangular points of `SO_l^J` lift across square-zero quotients** when `2` is
-invertible. -/
+/-- *Upper triangular points of $`\operatorname{SO}_l^J` lift across square-zero quotients* when
+$`2` is invertible. -/
 theorem map_quotient_mk_surjective_of_sq_eq_bot [Invertible (2 : S)] (I : Ideal S)
     (hI : I ^ 2 = (⊥ : Ideal S)) :
     Function.Surjective (pointsSubgroupMap (l := l) (Ideal.Quotient.mk I)) := by
@@ -170,8 +178,8 @@ end Lift
 
 variable (R : Type u) [CommRing R] (l : ℕ)
 
-/-- The coordinate algebra of the upper triangular subgroup of `SO_l^J` is formally smooth when
-`2` is invertible. -/
+/-- The coordinate algebra of the upper triangular subgroup of $`\operatorname{SO}_l^J` is formally
+smooth when $`2` is invertible. -/
 private instance instFormallySmoothCoordinateHopfAlgebra [Invertible (2 : R)] :
     Algebra.FormallySmooth R (coordinateHopfAlgebra R l) := by
   apply Algebra.FormallySmooth.of_comp_surjective
@@ -193,16 +201,16 @@ private instance instFormallySmoothCoordinateHopfAlgebra [Invertible (2 : R)] :
   rw [hq]
   exact ht
 
-/-- **The upper triangular subgroup of `SO_l^J` is smooth** when `2` is invertible: its
-coordinate algebra is smooth. -/
+/-- *The upper triangular subgroup of $`\operatorname{SO}_l^J` is smooth* when $`2` is invertible:
+its coordinate algebra is smooth. -/
 instance instSmoothCoordinateHopfAlgebra [Invertible (2 : R)] :
     Algebra.Smooth R (coordinateHopfAlgebra R l) := by
   let _ : Algebra.FinitePresentation R (coordinateHopfAlgebra R l) :=
     Algebra.FinitePresentation.quotient (definingHopfIdeal_toIdeal_fg R l)
   exact ⟨inferInstance, inferInstance⟩
 
-/-- The coordinate Hopf algebra of the upper triangular subgroup of `SO_l^J` satisfies the
-smoothness object property when `2` is invertible. -/
+/-- The coordinate Hopf algebra of the upper triangular subgroup of $`\operatorname{SO}_l^J`
+satisfies the smoothness object property when $`2` is invertible. -/
 theorem smoothCommHopfAlgProperty_coordinateHopfAlgebra [Invertible (2 : R)] :
     smoothCommHopfAlgProperty R (coordinateHopfAlgebra R l) := by
   rw [smoothCommHopfAlgProperty_iff]

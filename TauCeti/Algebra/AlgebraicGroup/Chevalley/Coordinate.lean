@@ -8,19 +8,21 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Datum
 import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.MultiplicativeMatrix
 
+set_option doc.verso true
+
 /-!
 # The coordinate algebra and universal matrix of a Chevalley datum
 
-The integral coordinate Hopf algebra is the quotient defining the datum's toral closure.
-Its universal matrix evaluates to the matrix of a point under the existing
-`GeneralLinear.IntegralPointsPresentation.mulEquiv`. In particular, polynomial conditions on
-matrix entries can be imposed directly on the coordinate algebra, without replacing the
-scheme by its field-valued points.
+The integral coordinate Hopf algebra is the quotient defining the datum's toral closure. Its
+universal matrix evaluates to the matrix of a point under the existing
+{name (full := TauCeti.GeneralLinear.IntegralPointsPresentation.mulEquiv)}`GeneralLinear.IntegralPointsPresentation.mulEquiv`.
+In particular, polynomial conditions on matrix entries can be imposed directly on the coordinate
+algebra, without replacing the scheme by its field-valued points.
 
-The construction uses the quotient presentation of the Kostant toral closure and the
-matrix-point equivalence in
-`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.HopfIdealPoints.Presentation`.
-The Hopf-operation formulas use `TauCeti.Algebra.AlgebraicGroup.GeneralLinear.MultiplicativeMatrix`.
+The construction uses the quotient presentation of the Kostant toral closure and the matrix-point
+equivalence in {module}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.HopfIdealPoints.Presentation`.
+The Hopf-operation formulas use
+{module}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.MultiplicativeMatrix`.
 -/
 
 public section

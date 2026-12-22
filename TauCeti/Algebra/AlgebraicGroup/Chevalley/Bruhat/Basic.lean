@@ -9,44 +9,60 @@ public import TauCeti.Algebra.AlgebraicGroup.Chevalley.TitsSystem.Basic
 import TauCeti.Algebra.AlgebraicGroup.Chevalley.Bruhat.Multiplication
 import TauCeti.GroupTheory.DoubleCoset.Map
 import TauCeti.LinearAlgebra.RootSystem.Inversions.StrongExchange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bruhat cells and the Bruhat decomposition of a Chevalley datum
 
-Over any field `K`, transporting the Bruhat cells of `ChevalleyDatum.titsSystem` along
-`ChevalleyDatum.titsWeylGroupMulEquiv` defines the `W`-indexed Bruhat cells `D.bruhatCell K w`
-inside `D.points K`. For any lift `n : D.weylSubgroup K` projecting to `w ∈ W`, the cell
-`D.bruhatCell K w` is the double coset `B(K) n B(K)` (and equally `U(K) n B(K)` or `B(K) n U(K)`,
-since `N(K)` normalizes `T_D(K)` and `T_D(K)` normalizes `U(K)`).
+Over any field $`K`, transporting the Bruhat cells of
+{name (full := TauCeti.DynkinType.ChevalleyDatum.titsSystem)}`ChevalleyDatum.titsSystem` along
+{name (full := TauCeti.DynkinType.ChevalleyDatum.titsWeylGroupMulEquiv)}`ChevalleyDatum.titsWeylGroupMulEquiv`
+defines the $`W`-indexed Bruhat cells {forward}`TauCeti.DynkinType.ChevalleyDatum.bruhatCell` of
+$`D` at $`K` and $`w` inside {name}`TauCeti.DynkinType.ChevalleyDatum.points` of $`D` over $`K`. For
+any lift $`n` in {name}`TauCeti.DynkinType.ChevalleyDatum.weylSubgroup` of $`D` over $`K` projecting
+to $`w \in W`, the cell {forward}`TauCeti.DynkinType.ChevalleyDatum.bruhatCell` of $`D` at $`K` and
+$`w` is the double coset $`B(K)\, n\, B(K)` (and equally $`U(K)\, n\, B(K)` or $`B(K)\, n\, U(K)`,
+since $`N(K)` normalizes $`T_D(K)` and $`T_D(K)` normalizes $`U(K)`).
 
-Distinct elements of `W` index pairwise disjoint Bruhat cells whose union is the extended
-elementary subgroup `D.extendedElementarySubgroup K`. Left multiplication by a simple cell
-`B(K) sᵢ B(K)` either collapses to `B(K) (sᵢ w) B(K)` when `w⁻¹(αᵢ)` is positive or splits as
-`B(K) (sᵢ w) B(K) ∪ B(K) w B(K)` when `w⁻¹(αᵢ)` is negative.
+Distinct elements of $`W` index pairwise disjoint Bruhat cells whose union is the extended
+elementary subgroup {name}`TauCeti.DynkinType.ChevalleyDatum.extendedElementarySubgroup` of $`D`
+over $`K`. Left multiplication by a simple cell $`B(K) s_i B(K)` either collapses to
+$`B(K) (s_i w) B(K)` when $`w^{-1}(\alpha_i)` is positive or splits as
+$`B(K) (s_i w) B(K) \cup B(K) w B(K)` when $`w^{-1}(\alpha_i)` is negative.
 
 ## Main definitions and results
 
-* `ChevalleyDatum.bruhatCell`: the Bruhat cell in `D.points K` indexed by an element of the root
-  datum's Weyl group.
-* `ChevalleyDatum.bruhatCell_weylProjection`,
-  `ChevalleyDatum.bruhatCell_weylProjection_eq_doubleCoset_positivePoints_left`, and
-  `ChevalleyDatum.bruhatCell_weylProjection_eq_doubleCoset_positivePoints_right`: realization of
-  `D.bruhatCell K (D.weylProjection K n)` as `B n B`, `U n B`, and `B n U`.
-* `ChevalleyDatum.bruhatCell_injective`, `ChevalleyDatum.disjoint_bruhatCell_iff`,
-  `ChevalleyDatum.iUnion_bruhatCell_eq_extendedElementarySubgroup`, and
-  `ChevalleyDatum.existsUnique_mem_bruhatCell_of_mem_extendedElementarySubgroup`: the disjoint
-  `W`-indexed Bruhat decomposition of `D.extendedElementarySubgroup K`.
-* `ChevalleyDatum.bruhatCell_ofIdx_mul_eq_of_mem_posRoots` and
-  `ChevalleyDatum.bruhatCell_ofIdx_mul_eq_union_of_mem_negRoots`: root-positivity rules for
-  simple Bruhat-cell multiplication.
-* `ChevalleyDatum.extendedElementarySubgroup_inf_normalizer_positivePoints`: over every field,
-  the normalizer of `U(K)` in `D.extendedElementarySubgroup K` is `B(K)`.
+* {forward (full := TauCeti.DynkinType.ChevalleyDatum.bruhatCell)}`ChevalleyDatum.bruhatCell`: the
+  Bruhat cell in {name}`TauCeti.DynkinType.ChevalleyDatum.points` of $`D` over $`K` indexed by an
+  element of the root datum's Weyl group.
+* {forward (full := TauCeti.DynkinType.ChevalleyDatum.bruhatCell_weylProjection)}`ChevalleyDatum.bruhatCell_weylProjection`,
+  {forward (full := TauCeti.DynkinType.ChevalleyDatum.bruhatCell_weylProjection_eq_doubleCoset_positivePoints_left)}`ChevalleyDatum.bruhatCell_weylProjection_eq_doubleCoset_positivePoints_left`,
+  and
+  {forward (full := TauCeti.DynkinType.ChevalleyDatum.bruhatCell_weylProjection_eq_doubleCoset_positivePoints_right)}`ChevalleyDatum.bruhatCell_weylProjection_eq_doubleCoset_positivePoints_right`:
+  realization of $`\operatorname{bruhatCell}_D(K, \operatorname{weylProjection}_D(K, n))` as
+  $`B\, n\, B`, $`U\, n\, B`, and $`B\, n\, U`.
+* {forward (full := TauCeti.DynkinType.ChevalleyDatum.bruhatCell_injective)}`ChevalleyDatum.bruhatCell_injective`,
+  {forward (full := TauCeti.DynkinType.ChevalleyDatum.disjoint_bruhatCell_iff)}`ChevalleyDatum.disjoint_bruhatCell_iff`,
+  {forward (full := TauCeti.DynkinType.ChevalleyDatum.iUnion_bruhatCell_eq_extendedElementarySubgroup)}`ChevalleyDatum.iUnion_bruhatCell_eq_extendedElementarySubgroup`,
+  and
+  {forward (full := TauCeti.DynkinType.ChevalleyDatum.existsUnique_mem_bruhatCell_of_mem_extendedElementarySubgroup)}`ChevalleyDatum.existsUnique_mem_bruhatCell_of_mem_extendedElementarySubgroup`:
+  the disjoint $`W`-indexed Bruhat decomposition of
+  $`\operatorname{extendedElementarySubgroup}_D(K)`.
+* {forward (full := TauCeti.DynkinType.ChevalleyDatum.bruhatCell_ofIdx_mul_eq_of_mem_posRoots)}`ChevalleyDatum.bruhatCell_ofIdx_mul_eq_of_mem_posRoots`
+  and
+  {forward (full := TauCeti.DynkinType.ChevalleyDatum.bruhatCell_ofIdx_mul_eq_union_of_mem_negRoots)}`ChevalleyDatum.bruhatCell_ofIdx_mul_eq_union_of_mem_negRoots`:
+  root-positivity rules for simple Bruhat-cell multiplication.
+* {forward (full := TauCeti.DynkinType.ChevalleyDatum.extendedElementarySubgroup_inf_normalizer_positivePoints)}`ChevalleyDatum.extendedElementarySubgroup_inf_normalizer_positivePoints`:
+  over every field, the normalizer of $`U(K)` in
+  {name}`TauCeti.DynkinType.ChevalleyDatum.extendedElementarySubgroup` of $`D` over $`K` is $`B(K)`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Theorem 4 and Corollary 1.
-* R. W. Carter, *Simple Groups of Lie Type*, §§8.3–8.4.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Chapter IV, §2.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Theorem 4 and Corollary 1.
+* R. W. Carter, _Simple Groups of Lie Type_, §§8.3–8.4.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Chapter IV, §2.
 -/
 
 public section
@@ -60,14 +76,15 @@ universe v
 variable {t : DynkinType} {ht : t.Valid} (D : ChevalleyDatum t ht)
 variable (K : Type v) [Field K]
 
-/-- The Bruhat cell in `D.points K` indexed by an element `w` of the root datum's Weyl group. -/
+/-- The Bruhat cell in {lean}`D.points K` indexed by an element {lean}`w` of the root datum's Weyl
+group. -/
 noncomputable def bruhatCell (w : (t.simplyConnectedRootDatum ht).weylGroup) :
     Set (D.points K) :=
   (D.extendedElementarySubgroup K).subtype ''
     (D.titsSystem K).bruhatCell ((D.titsWeylGroupMulEquiv K).symm w)
 
-/-- For any lift `n : D.weylSubgroup K` with `D.weylProjection K n = w`, the Bruhat cell
-`D.bruhatCell K w` is the double coset `B n B` in `D.points K`. -/
+/-- For any lift {lean}`n : D.weylSubgroup K` with {lean}`D.weylProjection K n = w`, the Bruhat cell
+{lean}`D.bruhatCell K w` is the double coset $`B\, n\, B` in {lean}`D.points K`. -/
 theorem bruhatCell_eq_doubleCoset_of_weylProjection_eq
     {n : D.weylSubgroup K} {w : (t.simplyConnectedRootDatum ht).weylGroup}
     (hn : D.weylProjection K n = w) :
@@ -80,7 +97,8 @@ theorem bruhatCell_eq_doubleCoset_of_weylProjection_eq
     inf_of_le_left (D.borelSubgroup_le_extendedElementarySubgroup K),
     coe_titsSubgroupNMulEquiv_symm]
 
-/-- The Bruhat cell of `D.weylProjection K n` is the double coset `B n B` in `D.points K`. -/
+/-- The Bruhat cell of {lean}`D.weylProjection K n` is the double coset $`B\, n\, B` in
+{lean}`D.points K`. -/
 @[simp]
 theorem bruhatCell_weylProjection (n : D.weylSubgroup K) :
     D.bruhatCell K (D.weylProjection K n) =
@@ -98,14 +116,15 @@ theorem map_mem_bruhatCell {L : Type*} [Field L] (f : K →+* L) {g : D.points K
   have hB := Subgroup.map_le_iff_le_comap.mp (D.map_borelSubgroup_le K f)
   exact DoubleCoset.map_mem_doubleCoset _ (fun _ hx => hB hx) (fun _ hx => hB hx) hg
 
-/-- Every Weyl lift `n : D.weylSubgroup K` belongs to the Bruhat cell of `D.weylProjection K n`.
+/-- Every Weyl lift {lean}`n : D.weylSubgroup K` belongs to the Bruhat cell of
+{lean}`D.weylProjection K n`.
 -/
 theorem mem_bruhatCell_weylProjection (n : D.weylSubgroup K) :
     (n : D.points K) ∈ D.bruhatCell K (D.weylProjection K n) := by
   rw [D.bruhatCell_weylProjection]
   exact DoubleCoset.mem_doubleCoset_self _ _ _
 
-/-- The identity Bruhat cell is the Borel subgroup `D.borelSubgroup K`. -/
+/-- The identity Bruhat cell is the Borel subgroup {lean}`D.borelSubgroup K`. -/
 @[simp]
 theorem bruhatCell_one :
     D.bruhatCell K 1 = (D.borelSubgroup K : Set (D.points K)) := by
@@ -113,7 +132,7 @@ theorem bruhatCell_one :
     ← Subgroup.coe_map,
     Subgroup.map_subgroupOf_eq_of_le (D.borelSubgroup_le_extendedElementarySubgroup K)]
 
-/-- The Bruhat cell of the `i`-th simple reflection is the double coset `B nᵢ(1) B`. -/
+/-- The Bruhat cell of the {lean}`i`-th simple reflection is the double coset $`B n_i(1) B`. -/
 @[simp]
 theorem bruhatCell_ofIdx_simpleIndex (i : Fin t.rank) :
     D.bruhatCell K
@@ -123,8 +142,8 @@ theorem bruhatCell_ofIdx_simpleIndex (i : Fin t.rank) :
   simpa only [D.coe_simpleWeylLift] using
     D.bruhatCell_eq_doubleCoset_of_weylProjection_eq K (D.weylProjection_simpleWeylLift K i)
 
-/-- Every element of the Bruhat cell `B n B` factors as `u * n * b` with `u ∈ D.positivePoints K`
-and `b ∈ D.borelSubgroup K`. -/
+/-- Every element of the Bruhat cell $`B\, n\, B` factors as $`u \cdot n \cdot b` with
+$`u` in {lean}`D.positivePoints K` and $`b` in {lean}`D.borelSubgroup K`. -/
 theorem bruhatCell_weylProjection_eq_doubleCoset_positivePoints_left
     (n : D.weylSubgroup K) :
     D.bruhatCell K (D.weylProjection K n) =
@@ -145,8 +164,8 @@ theorem bruhatCell_weylProjection_eq_doubleCoset_positivePoints_left
     exact DoubleCoset.mem_doubleCoset.mpr
       ⟨u, D.positivePoints_le_borelSubgroup K hu, b, hb, rfl⟩
 
-/-- Every element of the Bruhat cell `B n B` factors as `b * n * u` with `b ∈ D.borelSubgroup K`
-and `u ∈ D.positivePoints K`. -/
+/-- Every element of the Bruhat cell $`B\, n\, B` factors as $`b \cdot n \cdot u` with
+$`b` in {lean}`D.borelSubgroup K` and $`u` in {lean}`D.positivePoints K`. -/
 theorem bruhatCell_weylProjection_eq_doubleCoset_positivePoints_right
     (n : D.weylSubgroup K) :
     D.bruhatCell K (D.weylProjection K n) =
@@ -172,14 +191,15 @@ theorem bruhatCell_weylProjection_eq_doubleCoset_positivePoints_right
     exact DoubleCoset.mem_doubleCoset.mpr
       ⟨b, hb, u, D.positivePoints_le_borelSubgroup K hu, rfl⟩
 
-/-- Every Bruhat cell lies inside `D.extendedElementarySubgroup K`. -/
+/-- Every Bruhat cell lies inside {lean}`D.extendedElementarySubgroup K`. -/
 theorem bruhatCell_subset_extendedElementarySubgroup
     (w : (t.simplyConnectedRootDatum ht).weylGroup) :
     D.bruhatCell K w ⊆ (D.extendedElementarySubgroup K : Set (D.points K)) := by
   rintro _ ⟨x, _, rfl⟩
   exact x.property
 
-/-- Distinct elements of the root datum's Weyl group index distinct Bruhat cells in `D.points K`. -/
+/-- Distinct elements of the root datum's Weyl group index distinct Bruhat cells in
+{lean}`D.points K`. -/
 theorem bruhatCell_injective : Function.Injective (D.bruhatCell K) := by
   intro w v h
   have hcell :
@@ -188,13 +208,15 @@ theorem bruhatCell_injective : Function.Injective (D.bruhatCell K) := by
     Set.image_injective.mpr (D.extendedElementarySubgroup K).subtype_injective h
   exact (D.titsWeylGroupMulEquiv K).symm.injective ((D.titsSystem K).bruhatCell_injective hcell)
 
-/-- Two Bruhat cells in `D.points K` are equal if and only if their Weyl-group indices are equal. -/
+/-- Two Bruhat cells in {lean}`D.points K` are equal if and only if their Weyl-group indices are
+equal. -/
 @[simp]
 theorem bruhatCell_inj {w v : (t.simplyConnectedRootDatum ht).weylGroup} :
     D.bruhatCell K w = D.bruhatCell K v ↔ w = v :=
   (D.bruhatCell_injective K).eq_iff
 
-/-- Two Bruhat cells in `D.points K` are disjoint if and only if their Weyl-group indices differ. -/
+/-- Two Bruhat cells in {lean}`D.points K` are disjoint if and only if their Weyl-group indices
+differ. -/
 @[simp]
 theorem disjoint_bruhatCell_iff {w v : (t.simplyConnectedRootDatum ht).weylGroup} :
     Disjoint (D.bruhatCell K w) (D.bruhatCell K v) ↔ w ≠ v := by
@@ -203,7 +225,8 @@ theorem disjoint_bruhatCell_iff {w v : (t.simplyConnectedRootDatum ht).weylGroup
     (D.titsSystem K).disjoint_bruhatCell_iff, ne_eq,
     (D.titsWeylGroupMulEquiv K).symm.injective.eq_iff]
 
-/-- The Bruhat cells indexed by the root datum's Weyl group cover `D.extendedElementarySubgroup K`.
+/-- The Bruhat cells indexed by the root datum's Weyl group cover
+{lean}`D.extendedElementarySubgroup K`.
 -/
 @[simp]
 theorem iUnion_bruhatCell_eq_extendedElementarySubgroup :
@@ -226,8 +249,9 @@ theorem iUnion_bruhatCell_eq_extendedElementarySubgroup :
       simp only [Set.mem_range, Subgroup.coe_subtype, SetLike.mem_coe]
       exact ⟨fun ⟨y, hy⟩ => hy ▸ y.property, fun hx => ⟨⟨x, hx⟩, rfl⟩⟩
 
-/-- **Bruhat decomposition of a Chevalley datum:** every point of `D.extendedElementarySubgroup K`
-belongs to a unique Bruhat cell indexed by the root datum's Weyl group. -/
+/-- *Bruhat decomposition of a Chevalley datum:* every point of
+{lean}`D.extendedElementarySubgroup K` belongs to a unique Bruhat cell indexed by the root datum's
+Weyl group. -/
 theorem existsUnique_mem_bruhatCell_of_mem_extendedElementarySubgroup
     {g : D.points K} (hg : g ∈ D.extendedElementarySubgroup K) :
     ∃! w : (t.simplyConnectedRootDatum ht).weylGroup, g ∈ D.bruhatCell K w := by
@@ -241,8 +265,8 @@ theorem existsUnique_mem_bruhatCell_of_mem_extendedElementarySubgroup
     have hq_eq := huniq ((D.titsWeylGroupMulEquiv K).symm w) hx
     simpa only [MulEquiv.apply_symm_apply] using congrArg (D.titsWeylGroupMulEquiv K) hq_eq
 
-/-- A point of `D.points K` lies in `D.extendedElementarySubgroup K` if and only if it belongs to a
-unique Bruhat cell. -/
+/-- A point of {lean}`D.points K` lies in {lean}`D.extendedElementarySubgroup K` if and only if it
+belongs to a unique Bruhat cell. -/
 theorem mem_extendedElementarySubgroup_iff_existsUnique_mem_bruhatCell {g : D.points K} :
     g ∈ D.extendedElementarySubgroup K ↔
       ∃! w : (t.simplyConnectedRootDatum ht).weylGroup, g ∈ D.bruhatCell K w := by
@@ -250,8 +274,8 @@ theorem mem_extendedElementarySubgroup_iff_existsUnique_mem_bruhatCell {g : D.po
   rintro ⟨w, hw, _⟩
   exact D.bruhatCell_subset_extendedElementarySubgroup K w hw
 
-/-- Positive root criterion for Bruhat-cell multiplication: if `w⁻¹(αᵢ)` is positive, left
-multiplication by the simple cell `B sᵢ B` gives the single cell `B (sᵢ w) B`. -/
+/-- Positive root criterion for Bruhat-cell multiplication: if $`w^{-1}(\alpha_i)` is positive, left
+multiplication by the simple cell $`B s_i B` gives the single cell $`B\, (s_i w)\, B`. -/
 theorem bruhatCell_ofIdx_mul_eq_of_mem_posRoots
     (i : Fin t.rank) {w : (t.simplyConnectedRootDatum ht).weylGroup}
     (hw : (t.simplyConnectedRootDatum ht).weylGroupToPerm w⁻¹ (t.simpleIndex ht i) ∈
@@ -269,8 +293,8 @@ theorem bruhatCell_ofIdx_mul_eq_of_mem_posRoots
     D.bruhatCell_weylProjection K, Subgroup.coe_mul, D.coe_simpleWeylLift]
   exact D.doubleCoset_weylElement_mul_eq_of_mem_posRoots K i n hw
 
-/-- Negative root criterion for Bruhat-cell multiplication: if `w⁻¹(αᵢ)` is negative, left
-multiplication by the simple cell `B sᵢ B` gives the union `B (sᵢ w) B ∪ B w B`. -/
+/-- Negative root criterion for Bruhat-cell multiplication: if $`w^{-1}(\alpha_i)` is negative, left
+multiplication by the simple cell $`B s_i B` gives the union $`B\, (s_i w)\, B \cup B\, w\, B`. -/
 theorem bruhatCell_ofIdx_mul_eq_union_of_mem_negRoots
     (i : Fin t.rank) {w : (t.simplyConnectedRootDatum ht).weylGroup}
     (hw : (t.simplyConnectedRootDatum ht).weylGroupToPerm w⁻¹ (t.simpleIndex ht i) ∈
@@ -316,8 +340,9 @@ theorem bruhatCell_ofIdx_mul_eq_union_of_mem_negRoots
     _ = D.bruhatCell K (s * w) ∪ D.bruhatCell K w := by
         rw [Set.union_mul, habsorb, hstep]
 
-/-- Any point in a Bruhat cell `B n B` whose conjugation preserves `D.positivePoints K` forces
-the Weyl projection `D.weylProjection K n` to be `1` (so the point lies in `D.borelSubgroup K`).
+/-- Any point in a Bruhat cell $`B\, n\, B` whose conjugation preserves {lean}`D.positivePoints K`
+forces the Weyl projection {lean}`D.weylProjection K n` to be $`1` (so the point lies in
+{lean}`D.borelSubgroup K`).
 -/
 private theorem weylProjection_eq_one_of_mem_bruhatCell_of_conj_positivePoints
     {g : D.points K} {n : D.weylSubgroup K}
@@ -362,8 +387,8 @@ private theorem weylProjection_eq_one_of_mem_bruhatCell_of_conj_positivePoints
     ((D.rootSubgroupPoints_mem_borelSubgroup_iff_of_mem_negRoots K hδneg _).mp
       (D.positivePoints_le_borelSubgroup K hδU))
 
-/-- Over any field, the elements of `D.extendedElementarySubgroup K` normalizing the positive
-unipotent subgroup `D.positivePoints K` form `D.borelSubgroup K`. -/
+/-- Over any field, the elements of {lean}`D.extendedElementarySubgroup K` normalizing the positive
+unipotent subgroup {lean}`D.positivePoints K` form {lean}`D.borelSubgroup K`. -/
 @[simp]
 theorem extendedElementarySubgroup_inf_normalizer_positivePoints :
     D.extendedElementarySubgroup K ⊓

@@ -11,52 +11,55 @@ import TauCeti.Algebra.TensorProduct.MapLinear
 import TauCeti.LinearAlgebra.TensorProduct.Basis
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Central.Basic
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Scheme.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The center of an affine group scheme
 
-Let `H` be a commutative Hopf algebra over a commutative ring `k` that is projective as a
-`k`-module. This file constructs the center of `Spec H` as a closed subgroup scheme over `Spec k`.
-The defining equations are the contractions, against the linear functionals on the second tensor
-factor, of the cocommutativity defect
+Let $`H` be a commutative Hopf algebra over a commutative ring $`k` that is projective as a
+$`k`-module. This file constructs the center of $`\operatorname{Spec} H` as a closed subgroup scheme
+over $`\operatorname{Spec} k`. The defining equations are the contractions, against the linear
+functionals on the second tensor factor, of the cocommutativity defect
 
-```text
+```
   Δ(x) - τ(Δ(x)).
 ```
 
-A point kills these contractions exactly when it commutes universally with every point of the
-group: contractions against the functionals on a projective module detect zero in a tensor
-product (`TensorProduct.tensor_eq_of_forall_tensorComponent_eq`). Since universally central points
-contain the identity and are closed under products and inverses, the ideal the contractions
-generate is a Hopf ideal. Its quotient therefore represents the center.
+A point kills these contractions exactly when it commutes universally with every point of the group:
+contractions against the functionals on a projective module detect zero in a tensor product
+({name}`TensorProduct.tensor_eq_of_forall_tensorComponent_eq`). Since universally central points
+contain the identity and are closed under products and inverses, the ideal the contractions generate
+is a Hopf ideal. Its quotient therefore represents the center.
 
 Projectivity is the hypothesis under which these equations cut out the center. It holds over a
-field, for the coordinate algebras `k[M]` of diagonalizable groups, and for every base change of a
-group whose coordinate algebra is free over `ℤ`. The public universal property characterizes the
-resulting Hopf ideal as the smallest central Hopf ideal, so the represented closed subgroup is
-canonical; its compatibility with base change is in
-`TauCeti.Algebra.AlgebraicGroup.Center.BaseChange`.
+field, for the coordinate algebras $`k[M]` of diagonalizable groups, and for every base change of a
+group whose coordinate algebra is free over $`\mathbb{Z}`. The public universal property
+characterizes the resulting Hopf ideal as the smallest central Hopf ideal, so the represented closed
+subgroup is canonical; its compatibility with base change is in
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Center.BaseChange`.
 
 ## Main declarations
 
-* `TauCeti.CommHopfAlgCat.centerDefiningIdeal`: the Hopf ideal cutting out the center.
-* `TauCeti.CommHopfAlgCat.centerCoordinateHopfAlgebra`: the coordinate Hopf algebra of the center.
-* `TauCeti.CommHopfAlgCat.centerGroupScheme`: the center as a closed affine group scheme.
-* `TauCeti.CommHopfAlgCat.mem_centerPointsSubgroup_iff`: its points are exactly the universally
-  central points.
-* `TauCeti.CommHopfAlgCat.mem_centerDefiningIdeal_iff`: the center ideal consists of the elements
-  at which every universally central algebra-valued point vanishes.
-* `TauCeti.CommHopfAlgCat.centerDefiningIdeal_eq_augmentation_iff_forall_isCentralPoint_eq_one`:
-  the center is trivial exactly when every universally central algebra-valued point is the
-  identity.
-* `TauCeti.CommHopfAlgCat.centerDefiningIdeal_le_iff`: the center contains every central closed
-  subgroup scheme.
+* {forward}`TauCeti.CommHopfAlgCat.centerDefiningIdeal`: the Hopf ideal cutting out the center.
+* {forward}`TauCeti.CommHopfAlgCat.centerCoordinateHopfAlgebra`: the coordinate Hopf algebra of the
+  center.
+* {forward}`TauCeti.CommHopfAlgCat.centerGroupScheme`: the center as a closed affine group scheme.
+* {forward}`TauCeti.CommHopfAlgCat.mem_centerPointsSubgroup_iff`: its points are exactly the
+  universally central points.
+* {forward}`TauCeti.CommHopfAlgCat.mem_centerDefiningIdeal_iff`: the center ideal consists of the
+  elements at which every universally central algebra-valued point vanishes.
+* {forward}`TauCeti.CommHopfAlgCat.centerDefiningIdeal_eq_augmentation_iff_forall_isCentralPoint_eq_one`:
+  the center is trivial exactly when every universally central algebra-valued point is the identity.
+* {forward}`TauCeti.CommHopfAlgCat.centerDefiningIdeal_le_iff`: the center contains every central
+  closed subgroup scheme.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §1.k and §2.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapter 2.
-* B. Conrad, *Reductive group schemes*, §2.2, for representability of centralizers over a
+* J. S. Milne, _Algebraic Groups_ (2017), §1.k and §2.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapter 2.
+* B. Conrad, _Reductive group schemes_, §2.2, for representability of centralizers over a
   base ring.
 -/
 
@@ -126,14 +129,14 @@ end Coefficients
 
 variable {k : Type u} [CommRing k]
 
-/-- The Hopf ideal cutting out the center of an affine group scheme over a commutative ring `k`
-whose coordinate algebra is a projective `k`-module.
+/-- The Hopf ideal cutting out the center of an affine group scheme over a commutative ring
+{lean}`k` whose coordinate algebra is a projective {lean}`k`-module.
 
 It is generated by the contractions of the cocommutativity defect, and it is a Hopf ideal because
-the points killing these contractions are the universally central points, which form a subgroup
-over every value algebra. Its quotient represents the universally central points of the group
-functor (`mem_centerPointsSubgroup_iff`), and `centerDefiningIdeal_le_iff` characterizes it as the
-smallest central Hopf ideal. -/
+the points killing these contractions are the universally central points, which form a subgroup over
+every value algebra. Its quotient represents the universally central points of the group functor
+({forward}`mem_centerPointsSubgroup_iff`), and {forward}`centerDefiningIdeal_le_iff` characterizes
+it as the smallest central Hopf ideal. -/
 noncomputable def centerDefiningIdeal (H : _root_.CommHopfAlgCat.{v} k) [Module.Projective k H] :
     HopfIdeal k H :=
   HopfIdeal.ofIdealOfPointsSubgroup (centerCoefficientIdeal (k := k) (H := H))
@@ -193,8 +196,8 @@ theorem isCentral_centerDefiningIdeal (H : _root_.CommHopfAlgCat.{v} k) [Module.
   rw [isCentral_iff_forall_isCentralPoint]
   exact fun A g hg ↦ (mem_centerPointsSubgroup_iff H A g).1 hg
 
-/-- **The center ideal is the smallest central Hopf ideal.** Equivalently, every central closed
-subgroup scheme of `Spec H` factors through the center. -/
+/-- *The center ideal is the smallest central Hopf ideal.* Equivalently, every central closed
+subgroup scheme of $`\operatorname{Spec} H` factors through the center. -/
 @[simp]
 theorem centerDefiningIdeal_le_iff (H : _root_.CommHopfAlgCat.{v} k) [Module.Projective k H]
     (I : HopfIdeal k H) : centerDefiningIdeal H ≤ I ↔ I.IsCentral := by
@@ -266,7 +269,7 @@ noncomputable abbrev centerGroupSchemeι (H : _root_.CommHopfAlgCat.{u} k) [Modu
       (AlgebraicGeometry.hopfSpec (CommRingCat.of k)).obj (Opposite.op H) :=
   quotientSpecι H (centerDefiningIdeal H)
 
-/-- A central closed subgroup scheme cut out by `I` includes canonically into the center. -/
+/-- A central closed subgroup scheme cut out by {lean}`I` includes canonically into the center. -/
 noncomputable def centralSubgroupToCenter (H : _root_.CommHopfAlgCat.{u} k) [Module.Projective k H]
     (I : HopfIdeal k H) (hI : I.IsCentral) :
     quotientSpec H I ⟶ centerGroupScheme H :=

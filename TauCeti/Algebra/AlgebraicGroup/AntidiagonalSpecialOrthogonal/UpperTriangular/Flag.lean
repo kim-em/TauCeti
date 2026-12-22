@@ -9,44 +9,53 @@ public import TauCeti.Algebra.AlgebraicGroup.AntidiagonalSpecialOrthogonal.Upper
 public import Mathlib.LinearAlgebra.Matrix.Block
 import TauCeti.Data.Fin.Rev
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Bruhat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The isotropic flag and the middle swap in `SO_l^J`
+# The isotropic flag and the middle swap in $`\operatorname{SO}_l^J`
 
-Let `J_l` be the antidiagonal matrix and `O_l^J = {g : g J_l gᵀ = J_l}`, so that
-`SO_l^J = O_l^J ∩ SL_l` (`TauCeti.AntidiagonalSpecialOrthogonal`). The subspaces
-`⟨e₁, …, e_k⟩` for `k ≤ l / 2` form an isotropic flag for the form of `J_l`. This file proves two
-matrix facts about the upper triangular subgroup of `SO_l^J`
-(`TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular.pointsSubgroup`), which are the
-matrix part of the conjugation step in the proof that it is a Borel subgroup.
+Let $`J_l` be the antidiagonal matrix and $`O_l^J = \{g : g J_l g^T = J_l\}`, so that
+$`\operatorname{SO}_l^J = O_l^J \cap \operatorname{SL}_l`
+({name}`TauCeti.AntidiagonalSpecialOrthogonal.groupScheme`).
+The subspaces $`\langle e_1, \ldots, e_k\rangle` for $`k \le l / 2` form an isotropic flag for the
+form of $`J_l`. This file proves two matrix facts about the upper triangular subgroup of
+$`\operatorname{SO}_l^J`
+({name}`TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular.pointsSubgroup`), which are the matrix
+part of the conjugation step in the proof that it is a Borel subgroup.
 
-* **The isotropic flag determines the complete flag.** A matrix of `O_l^J` over any commutative
-  ring whose first `l / 2` columns are upper triangular is upper triangular. Its inverse is its
-  antitranspose `gᴬ i j = g (rev j) (rev i)`, which is block upper triangular for the blocks
-  `{0}, …, {l / 2 - 1}` and the rest, and reflecting this through the antidiagonal covers the
-  remaining entries. No assumption on `2` is needed.
-* **The middle swap.** For the transposition `σ` of an index `a` and its mirror `rev a`, the
-  permutation matrix `TauCeti.permutationGL σ` lies in `O_l^J`
-  (`TauCeti.AntidiagonalSpecialOrthogonal.permutationGL_mem_constantForm_pointsSubgroup` with
-  `Fin.rev_swap_rev_apply`) and has determinant `-1` when `a ≠ rev a`
-  (`TauCeti.det_permutationGL` with `Equiv.Perm.sign_swap`). When `rev a = a + 1`, which for even
-  `l = 2n ≥ 2` is the case `a = n - 1`, conjugation by it maps the upper triangular subgroup of
-  `SO_l^J` to itself, provided `2` is a unit: the `(a, a)` entry of `g J_l gᵀ = J_l` reads
-  `2 g_{aa} g_{a, a+1} = 0`, so `g_{a, a+1} = 0`.
+* *The isotropic flag determines the complete flag.* A matrix of $`O_l^J` over any commutative ring
+  whose first $`l / 2` columns are upper triangular is upper triangular. Its inverse is its
+  antitranspose $`g^{A}(i, j) = g(\operatorname{rev}(j), \operatorname{rev}(i))`, which is block
+  upper triangular for the blocks $`\{0\}, \ldots, \{l / 2 - 1\}` and the rest, and reflecting this
+  through the antidiagonal covers the remaining entries. No assumption on $`2` is needed.
+* *The middle swap.* For the transposition $`\sigma` of an index $`a` and its mirror
+  $`\operatorname{rev}(a)`, the permutation matrix {name}`TauCeti.permutationGL` of σ lies in
+  $`O_l^J`
+  ({name}`TauCeti.AntidiagonalSpecialOrthogonal.permutationGL_mem_constantForm_pointsSubgroup` with
+  {name}`Fin.rev_swap_rev_apply`) and has determinant $`-1` when $`a \ne \operatorname{rev}(a)`
+  ({name}`TauCeti.det_permutationGL` with {name}`Equiv.Perm.sign_swap`). When
+  $`\operatorname{rev}(a) = a + 1`, which for even $`l = 2n \ge 2` is the case $`a = n - 1`,
+  conjugation by it maps the upper triangular subgroup of $`\operatorname{SO}_l^J` to itself,
+  provided $`2` is a unit: the $`(a, a)` entry of $`g J_l g^T = J_l` reads
+  $`2 g_{aa} g_{a, a+1} = 0`, so $`g_{a, a+1} = 0`.
 
-Together they let a change-of-basis matrix in `O_l^J` adapted to an isotropic flag be corrected to
-one in `SO_l^J`: for even `l`, compose with the middle swap when the determinant is `-1`.
+Together they let a change-of-basis matrix in $`O_l^J` adapted to an isotropic flag be corrected to
+one in $`\operatorname{SO}_l^J`: for even $`l`, compose with the middle swap when the determinant is
+$`-1`.
 
 ## Main declarations
 
-* `TauCeti.AntidiagonalSpecialOrthogonal.isUpperTriangular_iff_of_mul_formMatrix_mul_transpose`:
-  a matrix of `O_l^J` is upper triangular exactly when its first `l / 2` columns are.
-* `TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular.mem_pointsSubgroup_iff_of_mem`: the
-  same statement for the points of `SO_l^J`.
-* `TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular.apply_rev_eq_zero_of_mem`: an upper
-  triangular point of `SO_l^J` vanishes at `(a, a + 1)` when `rev a = a + 1` and `2` is a unit.
-* `TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular.conj_swap_mem_pointsSubgroup`:
-  conjugation by the middle swap preserves the upper triangular points of `SO_l^J`.
+* {forward}`TauCeti.AntidiagonalSpecialOrthogonal.isUpperTriangular_iff_of_mul_formMatrix_mul_transpose`:
+  a matrix of $`O_l^J` is upper triangular exactly when its first $`l / 2` columns are.
+* {forward}`TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular.mem_pointsSubgroup_iff_of_mem`:
+  the same statement for the points of $`\operatorname{SO}_l^J`.
+* {forward}`TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular.apply_rev_eq_zero_of_mem`: an
+  upper triangular point of $`\operatorname{SO}_l^J` vanishes at $`(a, a + 1)` when
+  $`\operatorname{rev}(a) = a + 1` and $`2` is a unit.
+* {forward}`TauCeti.AntidiagonalSpecialOrthogonal.UpperTriangular.conj_swap_mem_pointsSubgroup`:
+  conjugation by the middle swap preserves the upper triangular points of $`\operatorname{SO}_l^J`.
 -/
 
 public section
@@ -59,8 +68,8 @@ variable {A : Type*} [CommRing A] {l : ℕ}
 
 /-! ### The isotropic flag determines the complete flag -/
 
-/-- **The isotropic flag determines the complete flag.** A matrix with `g J_l gᵀ = J_l` is upper
-triangular exactly when its first `l / 2` columns are. -/
+/-- *The isotropic flag determines the complete flag.* A matrix with $`g J_l g^T = J_l` is upper
+triangular exactly when its first $`l / 2` columns are. -/
 theorem isUpperTriangular_iff_of_mul_formMatrix_mul_transpose {g : Matrix (Fin l) (Fin l) A}
     (hg : g * formMatrix A l * gᵀ = formMatrix A l) :
     g.IsUpperTriangular ↔ ∀ i j : Fin l, (j : ℕ) < l / 2 → j < i → g i j = 0 := by
@@ -84,8 +93,9 @@ theorem isUpperTriangular_iff_of_mul_formMatrix_mul_transpose {g : Matrix (Fin l
 
 namespace UpperTriangular
 
-/-- **The upper triangular points of `SO_l^J` are the stabilizer of the isotropic flag.** A point
-of `SO_l^J` is upper triangular exactly when its first `l / 2` columns are. -/
+/-- *The upper triangular points of $`\operatorname{SO}_l^J` are the stabilizer of the isotropic
+flag.* A point of $`\operatorname{SO}_l^J` is upper triangular exactly when its first $`l / 2`
+columns are. -/
 theorem mem_pointsSubgroup_iff_of_mem {g : GL (Fin l) A}
     (hg : g ∈ AntidiagonalSpecialOrthogonal.pointsSubgroup l A) :
     g ∈ pointsSubgroup l A ↔
@@ -96,9 +106,10 @@ theorem mem_pointsSubgroup_iff_of_mem {g : GL (Fin l) A}
 
 /-! ### The middle swap -/
 
-/-- **The entry next to the middle vanishes.** If `rev a = a + 1` and `2` is a unit, an upper
-triangular point `g` of `SO_l^J` has `g a (rev a) = 0`: the `(a, a)` entry of `g J_l gᵀ = J_l`
-is `2 g_{aa} g_{a, rev a} = 0`. -/
+/-- *The entry next to the middle vanishes.* If $`\operatorname{rev}(a) = a + 1` and $`2` is a unit,
+an upper triangular point {lean}`g` of $`\operatorname{SO}_l^J` has
+$`g(a, \operatorname{rev}(a)) = 0`: the $`(a, a)` entry of $`g J_l g^T = J_l` is
+$`2 g_{aa} g_{a, \operatorname{rev}(a)} = 0`. -/
 theorem apply_rev_eq_zero_of_mem (h2 : IsUnit (2 : A)) {a : Fin l}
     (ha : (Fin.rev a : ℕ) = a + 1) {g : GL (Fin l) A} (hg : g ∈ pointsSubgroup l A) :
     (g : Matrix (Fin l) (Fin l) A) a (Fin.rev a) = 0 := by
@@ -132,9 +143,9 @@ theorem apply_rev_eq_zero_of_mem (h2 : IsUnit (2 : A)) {a : Fin l}
         omega
       rw [show (g : Matrix (Fin l) (Fin l) A) a c.rev = 0 from hupper hlt, zero_mul]
 
-/-- **The middle swap normalizes the upper triangular subgroup.** If `rev a = a + 1` and `2` is a
-unit, conjugation by the permutation matrix of the transposition of `a` and `rev a` preserves the
-upper triangular points of `SO_l^J`. -/
+/-- *The middle swap normalizes the upper triangular subgroup.* If $`\operatorname{rev}(a) = a + 1`
+and $`2` is a unit, conjugation by the permutation matrix of the transposition of {lean}`a` and
+$`\operatorname{rev}(a)` preserves the upper triangular points of $`\operatorname{SO}_l^J`. -/
 theorem conj_swap_mem_pointsSubgroup (h2 : IsUnit (2 : A)) {a : Fin l}
     (ha : (Fin.rev a : ℕ) = a + 1) {g : GL (Fin l) A} (hg : g ∈ pointsSubgroup l A) :
     permutationGL (k := A) (Equiv.swap a (Fin.rev a)) * g *
