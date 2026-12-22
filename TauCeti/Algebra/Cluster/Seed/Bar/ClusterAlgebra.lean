@@ -10,21 +10,23 @@ public import TauCeti.Algebra.Cluster.Seed.Bar.Basic
 public import TauCeti.Algebra.Cluster.Seed.OreLocalization
 public import TauCeti.Algebra.Cluster.Seed.Quantum
 
+set_option doc.verso true
+
 /-!
 # Bar involutions on quantum cluster algebras in division rings
 
 In a division ring containing a seed, the canonical skew-field bar restricts to
 `s.clusterAlgebra S` when the scalar automorphism is bar-compatible and fixes the realized
 exchange coefficients along every mutation path. The restricted bar fixes every cluster
-monomial relative to `S` and is involutive when the scalar automorphism is involutive.
+monomial relative to $`S` and is involutive when the scalar automorphism is involutive.
 The realization homomorphism intertwines a supplied bar fixing the cluster algebra generators
 with a compatible anti-homomorphism fixing the initial coordinate preimages, under reachable
 coefficient fixedness. The upper cluster algebra and cluster algebra bars specialize to
-ordinary quantum seeds over `ℤ[v; v⁻¹]` with `σ(v) = v⁻¹`.
+ordinary quantum seeds over $`\mathbb{Z}[v; v^{-1}]` with $`\sigma(v) = v^{-1}`.
 
 ## References
 
-* A. Berenstein and A. Zelevinsky, *Quantum cluster algebras*, Advances in Mathematics
+* A. Berenstein and A. Zelevinsky, _Quantum cluster algebras_, Advances in Mathematics
   195 (2005), §6, especially (6.2) and Proposition 6.2.
 -/
 
@@ -78,9 +80,9 @@ private theorem IsMutation.unop_apply_eq_self_at_row [DecidableEq K]
   exact ⟨b, hb', hι ((t.chart.monomial (Finsupp.single (row k) 1)).isUnit.mul_left_cancel
     (hcoords_eq (row k) ▸ heq))⟩
 
-/-- If `j` fixes preimages of every coordinate of `t`, then after a mutation `t.IsMutation k t'`
-with `σ`-fixed coefficients at `k`, `j` fixes preimages of every coordinate of `t'`, provided
-the exchanged coordinate lies in `ι.range`. -/
+/-- If {lean}`j` fixes preimages of every coordinate of {lean}`t`, then after a mutation
+{lean}`t.IsMutation k t'` with {lean}`σ`-fixed coefficients at {lean}`k`, {lean}`j` fixes preimages
+of every coordinate of {lean}`t'`, provided the exchanged coordinate lies in {lean}`ι.range`. -/
 theorem IsMutation.exists_apply_eq_coordinate_and_unop_apply_eq_self [DecidableEq K]
     {t t' : Seed c row u B} {k : K} (h : t.IsMutation k t') (ι : A →ₐ[R] B)
     (hι : Function.Injective ι) {σ : R →+* R}
@@ -99,9 +101,9 @@ theorem IsMutation.exists_apply_eq_coordinate_and_unop_apply_eq_self [DecidableE
   · obtain ⟨a, ha, ha_fix⟩ := hcoords i
     exact ⟨a, by rw [h.coordinate_eq_of_ne i hi, ha], ha_fix⟩
 
-/-- Along any mutation path with `σ`-fixed coefficients, `j` fixes preimages of every reachable
-coordinate provided all cluster variables lie in `ι.range` and `j` fixes preimages of
-the initial coordinates. -/
+/-- Along any mutation path with {lean}`σ`-fixed coefficients, {lean}`j` fixes preimages of every
+reachable coordinate provided all cluster variables lie in {lean}`ι.range` and {lean}`j` fixes
+preimages of the initial coordinates. -/
 theorem Reachable.exists_apply_eq_coordinate_and_unop_apply_eq_self [DecidableEq K]
     {s t : Seed c row u B} (h : s.Reachable t) (ι : A →ₐ[R] B) (hι : Function.Injective ι)
     {σ : R →+* R} (hσu : QuantumTorus.BarCondition σ u s.form)
@@ -139,11 +141,13 @@ private noncomputable def realizeIntertwineSubalgebra [DecidableEq K] (s : Seed 
       AlgHom.coe_toRingHom, ρ.commutes, hj_alg, hbar_alg, MulOpposite.algebraMap_apply,
       MulOpposite.unop_op])).map U.val
 
-/-- Any realization homomorphism `s.realizeClusterAlgebra` intertwines any `σ`-semilinear
-anti-homomorphism `barCA` on `s.clusterAlgebra S` fixing reachable mutable and initial frozen
-coordinates with any `σ`-semilinear anti-homomorphism `j : A →+* Aᵐᵒᵖ` fixing the initial
-coordinate preimages, provided `σ` is bar-compatible and fixes the realized exchange
-coefficients of every reachable seed. -/
+/-- Any realization homomorphism
+{name (scope := "TauCeti.Algebra.Cluster.Seed.ClusterAlgebra")}`TauCeti.Seed.realizeClusterAlgebra`
+of $`s` intertwines any {lean}`σ`-semilinear anti-homomorphism {lean}`barCA` on
+{lean}`s.clusterAlgebra S` fixing reachable mutable and initial frozen coordinates with any
+{lean}`σ`-semilinear anti-homomorphism {lean}`j : A →+* Aᵐᵒᵖ` fixing the initial coordinate
+preimages, provided {lean}`σ` is bar-compatible and fixes the realized exchange coefficients of
+every reachable seed. -/
 theorem realizeClusterAlgebra_intertwine_bar [DecidableEq K] (s : Seed c row u B)
     (S : Set {i : I // i ∉ Set.range row}) (ι : A →ₐ[R] B) (hι : Function.Injective ι)
     (hvar : s.clusterVariables ⊆ ι.range)
@@ -267,8 +271,8 @@ variable [DecidableEq K] (s : Seed c row u D)
   (hfix : ∀ t, s.Reachable t → t.HasBarFixedScalarCoefficients σ.toRingHom)
 
 include hfix in
-/-- In a division ring, `skewFieldBar` preserves `s.clusterAlgebra S` when `σ` fixes all
-reachable realized exchange coefficients. -/
+/-- In a division ring, {name (full := TauCeti.BasedChart.skewFieldBar)}`skewFieldBar` preserves
+{lean}`s.clusterAlgebra S` when {lean}`σ` fixes all reachable realized exchange coefficients. -/
 theorem skewFieldBar_mem_clusterAlgebra {x : D} (hx : x ∈ s.clusterAlgebra S) :
     (s.chart.skewFieldBar σ hσu ⟨x, s.clusterAlgebra_le_liftOreLocalization_range S hx⟩ : D) ∈
       s.clusterAlgebra S := by
@@ -291,15 +295,15 @@ private theorem skewFieldBar_preserves_clusterAlgebra (x : s.clusterAlgebra S) :
   simpa only [Subalgebra.inclusion_mk, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe,
     ← BasedChart.skewFieldBar_def] using s.skewFieldBar_mem_clusterAlgebra S σ hσu hfix hx
 
-/-- The canonical `σ`-semilinear bar anti-homomorphism on `s.clusterAlgebra S` in a division
-ring `D`. -/
+/-- The canonical {lean}`σ`-semilinear bar anti-homomorphism on {lean}`s.clusterAlgebra S` in a
+division ring {lean}`D`. -/
 noncomputable def clusterAlgebraBarHom :
     s.clusterAlgebra S →+* (s.clusterAlgebra S)ᵐᵒᵖ :=
   Subalgebra.restrictOpHom (s.clusterAlgebra S) (s.clusterAlgebra_le_liftOreLocalization_range S)
     (s.chart.skewFieldBarRingEquiv σ hσu).toRingHom
     (skewFieldBar_preserves_clusterAlgebra s S σ hσu hfix)
 
-/-- The unopped canonical bar map on `s.clusterAlgebra S` in a division ring `D`. -/
+/-- The unopped canonical bar map on {lean}`s.clusterAlgebra S` in a division ring {lean}`D`. -/
 noncomputable def clusterAlgebraBar (x : s.clusterAlgebra S) : s.clusterAlgebra S :=
   MulOpposite.unop (s.clusterAlgebraBarHom S σ hσu hfix x)
 
@@ -386,7 +390,8 @@ variable [DecidableEq K] (s : Seed c row u D)
   (hσu : QuantumTorus.BarCondition σ u s.form)
   (hfix : ∀ t, s.Reachable t → t.HasBarFixedScalarCoefficients σ.toRingHom)
 
-/-- Whenever `σ` is involutive, `s.clusterAlgebraBar` is an involution on `s.clusterAlgebra S`. -/
+/-- Whenever {lean}`σ` is involutive, {lean}`s.clusterAlgebraBar` is an involution on
+{lean}`s.clusterAlgebra S`. -/
 @[simp]
 theorem clusterAlgebraBar_clusterAlgebraBar (hσ : Function.Involutive σ)
     (x : s.clusterAlgebra S) :
@@ -437,7 +442,8 @@ theorem clusterAlgebraBarRingEquiv_symm_apply (x : (s.clusterAlgebra S)ᵐᵒᵖ
 
 end ClusterAlgebraBarEquiv
 
-/-- Every cluster monomial relative to `S` is fixed by the bar on `s.clusterAlgebra S`. -/
+/-- Every cluster monomial relative to {lean}`S` is fixed by the bar on {lean}`s.clusterAlgebra S`.
+-/
 theorem val_clusterAlgebraBar_of_mem_clusterMonomials [DecidableEq K] (s : Seed c row u D)
     (S : Set {i : I // i ∉ Set.range row}) (σ : R ≃+* R)
     (hσu : QuantumTorus.BarCondition σ u s.form)
@@ -448,7 +454,8 @@ theorem val_clusterAlgebraBar_of_mem_clusterMonomials [DecidableEq K] (s : Seed 
   obtain ⟨t, ht, a, _, _, rfl⟩ := (s.mem_clusterMonomials_iff).mp hv
   exact ht.val_clusterAlgebraBar_monomial S σ hσu hfix _
 
-/-- On `s.chartAlgebra S`, `skewFieldBar` agrees with `s.chartBar`. -/
+/-- On {lean}`s.chartAlgebra S`, {name (full := TauCeti.BasedChart.skewFieldBar)}`skewFieldBar`
+agrees with {lean}`s.chartBar`. -/
 theorem val_skewFieldBar_eq_chartBar (s : Seed c row u D)
     (S : Set {i : I // i ∉ Set.range row}) (σ : R ≃+* R)
     (hσu : QuantumTorus.BarCondition σ u s.form)
@@ -512,22 +519,24 @@ section OrdinaryQuantum
 variable {I K D : Type*} [Fintype I] [DecidableEq I] [Semiring D]
   [Algebra (LaurentPolynomial ℤ) D] {row : K ↪ I}
 
-/-- Every ordinary quantum seed has `invert`-fixed binary exchange coefficients. -/
+/-- Every ordinary quantum seed has {name (full := LaurentPolynomial.invert)}`invert`-fixed binary
+exchange coefficients. -/
 theorem IsOrdinaryQuantum.hasBarFixedScalarCoefficients
     {s : Seed (CoefficientSystem.trivial (LaurentPolynomial ℤ))
       row (LaurentPolynomial.genericUnit ℤ) D} (hs : s.IsOrdinaryQuantum) :
     s.HasBarFixedScalarCoefficients (LaurentPolynomial.invert (R := ℤ)).toRingHom :=
   HasBarFixedScalarCoefficients.of_isBinary (isOrdinaryQuantum_iff.mp hs).1 _
 
-/-- Every seed reachable from an ordinary quantum seed has `invert`-fixed exchange coefficients. -/
+/-- Every seed reachable from an ordinary quantum seed has
+{name (full := LaurentPolynomial.invert)}`invert`-fixed exchange coefficients. -/
 theorem IsOrdinaryQuantum.reachable_hasBarFixedScalarCoefficients [DecidableEq K]
     {s t : Seed (CoefficientSystem.trivial (LaurentPolynomial ℤ)) row
       (LaurentPolynomial.genericUnit ℤ) D} (hs : s.IsOrdinaryQuantum) (ht : s.Reachable t) :
     t.HasBarFixedScalarCoefficients (LaurentPolynomial.invert (R := ℤ)).toRingHom :=
   ht.hasBarFixedScalarCoefficients_trivial hs.hasBarFixedScalarCoefficients
 
-/-- The canonical involutive `ℤ[v; v⁻¹]`-semilinear bar anti-automorphism on the upper cluster
-algebra of an ordinary quantum seed. -/
+/-- The canonical involutive $`\mathbb{Z}[v; v^{-1}]`-semilinear bar anti-automorphism on the upper
+cluster algebra of an ordinary quantum seed. -/
 noncomputable def IsOrdinaryQuantum.upperClusterAlgebraBarRingEquiv [DecidableEq K]
     {s : Seed (CoefficientSystem.trivial (LaurentPolynomial ℤ)) row
       (LaurentPolynomial.genericUnit ℤ) D} (hs : s.IsOrdinaryQuantum)
@@ -537,8 +546,9 @@ noncomputable def IsOrdinaryQuantum.upperClusterAlgebraBarRingEquiv [DecidableEq
     (QuantumTorus.barCondition_invert_genericUnit s.isAlt)
     (fun _ ht ↦ hs.reachable_hasBarFixedScalarCoefficients ht)
 
-/-- In a division ring `B`, an ordinary quantum seed carries a canonical involutive bar
-anti-automorphism on `s.clusterAlgebra S` fixing every cluster monomial relative to `S`. -/
+/-- In a division ring {lean}`B`, an ordinary quantum seed carries a canonical involutive bar
+anti-automorphism on {lean}`s.clusterAlgebra S` fixing every cluster monomial relative to {lean}`S`.
+-/
 noncomputable def IsOrdinaryQuantum.clusterAlgebraBarRingEquiv [DecidableEq K] {B : Type*}
     [DivisionRing B] [Algebra (LaurentPolynomial ℤ) B]
     {s : Seed (CoefficientSystem.trivial (LaurentPolynomial ℤ)) row

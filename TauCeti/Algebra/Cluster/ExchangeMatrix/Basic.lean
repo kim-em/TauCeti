@@ -10,17 +10,20 @@ public import Mathlib.Algebra.Order.Ring.Int
 public import Mathlib.Data.Matrix.ColumnRowPartitioned
 
 import Mathlib.LinearAlgebra.Matrix.Notation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exchange matrices
 
-The combinatorial datum of a cluster algebra is a *skew-symmetrizable* integer matrix: a square
-matrix `B` for which some positive integers `s i` make `(s i * B i j)` skew-symmetric. Such a
-family `s` is a *skew-symmetrizer* of `B`; the cluster literature calls it a symmetrizer of the
-exchange matrix. Cluster algebras with frozen variables use a rectangular *extended* matrix
-instead: its columns are indexed by the mutable indices `K`, its rows by all indices `I`, and an
-embedding `row : K ↪ I` singles out the mutable rows, which form the skew-symmetrizable
-*principal block*.
+The combinatorial datum of a cluster algebra is a _skew-symmetrizable_ integer matrix: a square
+matrix $`B` for which some positive integers $`s(i)` make $`(s(i) \cdot B(i, j))` skew-symmetric.
+Such a family $`s` is a _skew-symmetrizer_ of $`B`; the cluster literature calls it a symmetrizer of
+the exchange matrix. Cluster algebras with frozen variables use a rectangular _extended_ matrix
+instead: its columns are indexed by the mutable indices $`K`, its rows by all indices $`I`, and an
+embedding $`\operatorname{row} : K \hookrightarrow I` singles out the mutable rows, which form the
+skew-symmetrizable _principal block_.
 
 This file introduces skew-symmetrizers, over any linearly ordered ring so that rational
 matrices are covered too, and the type of extended exchange matrices with a chosen integer
@@ -30,49 +33,53 @@ entries in transposed positions have opposite signs.
 
 ## Main definitions
 
-* `Matrix.IsSkewSymmetrizer B s`: the positive family `s` skew-symmetrizes the square matrix `B`
-  over an ordered ring, that is, `s i * B i j = -(s j * B j i)`.
-* `TauCeti.ExchangeMatrix row`: an integer matrix with rows `I` and columns `K`, together with a
-  skew-symmetrizer of its principal block along `row : K ↪ I`. Square exchange matrices are the
-  case `row = Function.Embedding.refl K`.
-* `TauCeti.ExchangeMatrix.submatrix`: restriction and relabelling of rows and columns along maps
-  compatible with the mutable embeddings. It covers reindexing along equivalences, deleting
+* {forward}`Matrix.IsSkewSymmetrizer` of $`B` and $`s`: the positive family $`s` skew-symmetrizes
+  the square matrix $`B` over an ordered ring, that is,
+  $`s(i) \cdot B(i, j) = -(s(j) \cdot B(j, i))`.
+* {forward}`TauCeti.ExchangeMatrix` with embedding row: an integer matrix with rows $`I` and columns
+  $`K`, together with a skew-symmetrizer of its principal block along
+  $`\operatorname{row} : K \hookrightarrow I`. Square exchange matrices are the case
+  $`\operatorname{row}` equal to {name}`Function.Embedding.refl` of $`K`.
+* {forward}`TauCeti.ExchangeMatrix.submatrix`: restriction and relabelling of rows and columns along
+  maps compatible with the mutable embeddings. It covers reindexing along equivalences, deleting
   frozen rows, and freezing mutable indices.
-* `TauCeti.ExchangeMatrix.principal`: the principal block, as a square exchange matrix.
-* `TauCeti.ExchangeMatrix.reindex`: the bijection between exchange matrices induced by
+* {forward}`TauCeti.ExchangeMatrix.principal`: the principal block, as a square exchange matrix.
+* {forward}`TauCeti.ExchangeMatrix.reindex`: the bijection between exchange matrices induced by
   equivalences of the index types that commute with the mutable embeddings.
-* `TauCeti.ExchangeMatrix.sum`: the block diagonal sum of two exchange matrices.
-* `TauCeti.ExchangeMatrix.extendFrozen`: extension by zero along a frozen embedding.
-* `TauCeti.ExchangeMatrix.amalgamate`: block diagonal mutable factors sharing frozen vertices.
-  Local frozen boundaries embed in the common boundary; each common vertex has one row.
+* {forward}`TauCeti.ExchangeMatrix.sum`: the block diagonal sum of two exchange matrices.
+* {forward}`TauCeti.ExchangeMatrix.extendFrozen`: extension by zero along a frozen embedding.
+* {forward}`TauCeti.ExchangeMatrix.amalgamate`: block diagonal mutable factors sharing frozen
+  vertices. Local frozen boundaries embed in the common boundary; each common vertex has one row.
   This is the rectangular mutable-column projection, without a frozen-frozen block.
 
 ## Main results
 
-* `Matrix.IsSkewSymmetrizer.apply_self`: a skew-symmetrizable matrix has zero diagonal.
-* `Matrix.IsSkewSymmetrizer.ne_of_apply_ne_zero`: nonzero entries lie off the diagonal.
-* `Matrix.IsSkewSymmetrizer.apply_pos_iff`, `Matrix.IsSkewSymmetrizer.apply_eq_zero_iff`: entries
-  in transposed positions have opposite signs.
-* `Matrix.IsSkewSymmetrizer.mul_posPart`, `Matrix.IsSkewSymmetrizer.mul_negPart`: a
-  skew-symmetrizer exchanges the positive part of an entry with the negative part of the
+* {forward}`Matrix.IsSkewSymmetrizer.apply_self`: a skew-symmetrizable matrix has zero diagonal.
+* {forward}`Matrix.IsSkewSymmetrizer.ne_of_apply_ne_zero`: nonzero entries lie off the diagonal.
+* {forward}`Matrix.IsSkewSymmetrizer.apply_pos_iff`,
+  {forward}`Matrix.IsSkewSymmetrizer.apply_eq_zero_iff`: entries in transposed positions have
+  opposite signs.
+* {forward}`Matrix.IsSkewSymmetrizer.mul_posPart`, {forward}`Matrix.IsSkewSymmetrizer.mul_negPart`:
+  a skew-symmetrizer exchanges the positive part of an entry with the negative part of the
   transposed entry.
 
-* `TauCeti.ExchangeMatrix.eq_amalgamate_iff`: uniqueness from restrictions retaining the entire
-  common frozen boundary, each equal to its factor's zero extension, and zero mutable entries
+* {forward}`TauCeti.ExchangeMatrix.eq_amalgamate_iff`: uniqueness from restrictions retaining the
+  entire common frozen boundary, each equal to its factor's zero extension, and zero mutable entries
   between distinct factors.
-* `TauCeti.ExchangeMatrix.submatrix_amalgamate`: restriction recovers each extended factor.
-* `TauCeti.ExchangeMatrix.amalgamate_reindex`: assembly commutes with relabelling factors,
+* {forward}`TauCeti.ExchangeMatrix.submatrix_amalgamate`: restriction recovers each extended factor.
+* {forward}`TauCeti.ExchangeMatrix.amalgamate_reindex`: assembly commutes with relabelling factors,
   mutable indices and frozen boundaries.
-* `TauCeti.ExchangeMatrix.amalgamate_amalgamate`: staged assembly agrees with flattened assembly.
+* {forward}`TauCeti.ExchangeMatrix.amalgamate_amalgamate`: staged assembly agrees with flattened
+  assembly.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras I: Foundations*, J. Amer. Math. Soc. 15 (2002),
+* S. Fomin and A. Zelevinsky, _Cluster algebras I: Foundations_, J. Amer. Math. Soc. 15 (2002),
   §4, for skew-symmetrizable and sign-skew-symmetric matrices.
 * A. Berenstein, S. Fomin and A. Zelevinsky, *Cluster algebras III: Upper bounds and double
   Bruhat cells*, Duke Math. J. 126 (2005), §1, for extended exchange matrices and their
   principal parts.
-* V. Fock and A. Goncharov, *Cluster X-varieties, amalgamation, and Poisson–Lie groups*,
+* V. Fock and A. Goncharov, _Cluster X-varieties, amalgamation, and Poisson–Lie groups_,
   §2.2, for amalgamation along frozen vertices.
 -/
 
@@ -84,11 +91,11 @@ namespace Matrix
 
 variable {R : Type*}
 
-/-- The family `s` is a *skew-symmetrizer* of the square matrix `B` over an ordered ring: its
-entries are positive and `(s i * B i j)` is skew-symmetric. A matrix admitting one is called
-skew-symmetrizable. In the theory of cluster algebras, where `B` is an integer exchange matrix,
-`s` is called a symmetrizer of `B`; rational coefficients occur for the full matrices of weighted
-ice quivers. -/
+/-- The family {lean}`s` is a _skew-symmetrizer_ of the square matrix {lean}`B` over an ordered
+ring: its entries are positive and $`(s(i) \cdot B(i, j))` is skew-symmetric. A matrix admitting one
+is called skew-symmetrizable. In the theory of cluster algebras, where {lean}`B` is an integer
+exchange matrix, {lean}`s` is called a symmetrizer of {lean}`B`; rational coefficients occur for the
+full matrices of weighted ice quivers. -/
 @[mk_iff]
 structure IsSkewSymmetrizer [Ring R] [PartialOrder R] (B : Matrix K K R) (s : K → R) : Prop where
   /-- The entries of a skew-symmetrizer are positive. -/
@@ -102,7 +109,7 @@ section PartialOrder
 
 variable [Ring R] [PartialOrder R] {B : Matrix K K R} {s : K → R}
 
-/-- A skew-symmetrizer of `B` is a skew-symmetrizer of `-B`. -/
+/-- A skew-symmetrizer of {lean}`B` is a skew-symmetrizer of $`-B`. -/
 protected theorem neg (h : B.IsSkewSymmetrizer s) : (-B).IsSkewSymmetrizer s :=
   ⟨h.pos, fun i j ↦ by simp [h.mul_apply i j]⟩
 
@@ -221,16 +228,18 @@ namespace TauCeti
 
 open Matrix
 
-/-- An *exchange matrix* along the embedding `row : K ↪ I` of the mutable indices `K` into the
-index type `I`: an integer matrix with rows indexed by `I` and columns by `K`, together with a
-chosen symmetrizer of its *principal block*, the square matrix formed by the mutable rows.
+/-- An _exchange matrix_ along the embedding {lean}`row : K ↪ I` of the mutable indices {lean}`K`
+into the index type {lean}`I`: an integer matrix with rows indexed by {lean}`I` and columns by
+{lean}`K`, together with a chosen symmetrizer of its _principal block_, the square matrix formed by
+the mutable rows.
 
-The rows outside the range of `row` are the frozen rows; no condition is imposed on them. A
+The rows outside the range of {name}`row` are the frozen rows; no condition is imposed on them. A
 square exchange matrix, with no frozen rows, is an exchange matrix along
-`Function.Embedding.refl K`. -/
+{lean}`Function.Embedding.refl K`. -/
 @[ext]
 structure ExchangeMatrix (row : K ↪ I) where
-  /-- The underlying matrix, with rows indexed by `I` and columns by the mutable indices `K`. -/
+  /-- The underlying matrix, with rows indexed by {lean}`I` and columns by the mutable indices
+  {lean}`K`. -/
   matrix : Matrix I K ℤ
   /-- The chosen symmetrizer of the principal block. -/
   symmetrizer : K → ℤ
@@ -260,12 +269,12 @@ theorem ne_of_matrix_row_ne_zero {i j : K} (h : B.matrix (row i) j ≠ 0) : i �
   rintro rfl
   exact h (B.matrix_row_self i)
 
-/-- Restrict and relabel the rows and columns of an exchange matrix along maps `f` and `g` that
-are compatible with the mutable embeddings.
+/-- Restrict and relabel the rows and columns of an exchange matrix along maps {lean}`f` and
+{lean}`g` that are compatible with the mutable embeddings.
 
-For equivalences `f` and `g` this is reindexing. For `g = id` and `f` injective it deletes
-frozen rows. For `f = id` and `g` an embedding it freezes the mutable indices outside the range of
-`g`, by deleting their columns. -/
+For equivalences {lean}`f` and {lean}`g` this is reindexing. For $`g = \operatorname{id}` and
+{lean}`f` injective it deletes frozen rows. For $`f = \operatorname{id}` and {lean}`g` an embedding
+it freezes the mutable indices outside the range of {lean}`g`, by deleting their columns. -/
 def submatrix (f : I' → I) (g : K' → K) (h : ∀ k, f (row' k) = row (g k)) :
     ExchangeMatrix row' where
   matrix := B.matrix.submatrix f g
@@ -564,7 +573,7 @@ section Amalgamation
 variable {A F : Type*} {M L : A → Type*} [DecidableEq A]
 
 /-- Assemble factors whose local frozen vertices embed in a common boundary. Mathlib's
-`Matrix.blockDiagonal'` assembles the principal blocks; frozen rows are extended by zero
+{name}`Matrix.blockDiagonal'` assembles the principal blocks; frozen rows are extended by zero
 and share one row per boundary vertex. -/
 noncomputable def amalgamate (e : ∀ a, L a ↪ F)
     (Bs : ∀ a, ExchangeMatrix (Function.Embedding.inl : M a ↪ M a ⊕ L a)) :

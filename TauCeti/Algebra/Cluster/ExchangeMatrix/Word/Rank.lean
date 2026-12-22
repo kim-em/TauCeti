@@ -10,17 +10,21 @@ public import TauCeti.Algebra.Cluster.ExchangeMatrix.Divisibility
 public import Mathlib.LinearAlgebra.LinearIndependent.Basic
 import TauCeti.LinearAlgebra.LinearIndependent.Smul
 
+set_option doc.verso true
+
 /-!
 # Column rank and independence along mutation words
 
-Mutation words preserve the cardinal rank and column independence of extended exchange matrices
-over any ring, including for infinite row and column types. The chosen
-symmetrizer supplies the zero mutable diagonal needed by the one-step factorization.
-See `ExchangeMatrix.Factorization` for the one-step results and their references.
+Mutation words preserve the cardinal rank and column independence of extended exchange matrices over
+any ring, including for infinite row and column types. The chosen symmetrizer supplies the zero
+mutable diagonal needed by the one-step factorization. See
+{module}`TauCeti.Algebra.Cluster.ExchangeMatrix.Factorization` for the one-step results and their
+references.
 
-Each polynomial exchange column is its degree times the corresponding divided column.
-The theorem `dvd_matrixMutationWord_iff` propagates divisibility along the word, so the divided
-columns retain independence over any ring where the degrees are regular.
+Each polynomial exchange column is its degree times the corresponding divided column. The theorem
+{name (full := TauCeti.dvd_matrixMutationWord_iff)}`dvd_matrixMutationWord_iff` propagates
+divisibility along the word, so the divided columns retain independence over any ring where the
+degrees are regular.
 -/
 
 public noncomputable section
@@ -61,8 +65,8 @@ theorem linearIndependent_col_matrixMutationWord_iff (w : List K) :
     exact linearIndependent_col_matrixMutation_iff row B.matrix k (B.matrix_row_self k)
 
 /-- Exact division of polynomial exchange columns preserves independence along every mutation
-word, provided each degree acts injectively on the scalar ring. Each degree `r j` is assumed
-to divide every entry of column `j` of the initial matrix. Negative degrees and positive
+word, provided each degree acts injectively on the scalar ring. Each degree $`r(j)` is assumed
+to divide every entry of column $`j` of the initial matrix. Negative degrees and positive
 characteristic are allowed. -/
 theorem linearIndependent_col_ediv_matrixMutationWord_iff
     (r : K → ℤ) (hr : ∀ j, IsRightRegular (r j : R))

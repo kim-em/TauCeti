@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Cluster.ExchangeMatrix.CartanCompanion
 public import TauCeti.LinearAlgebra.RootSystem.FiniteType.Diagram
 
+set_option doc.verso true
+
 /-!
 # Bipartite exchange matrices from Cartan data
 
@@ -24,7 +26,7 @@ supply bipartite matrix representatives for finite-type classification.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras II: Finite type classification*,
+* S. Fomin and A. Zelevinsky, _Cluster algebras II: Finite type classification_,
   Inventiones Mathematicae 154 (2003), §§1 and 9.
 -/
 

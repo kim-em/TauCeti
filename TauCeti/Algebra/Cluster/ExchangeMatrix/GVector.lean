@@ -11,18 +11,20 @@ public import TauCeti.Algebra.Cluster.ExchangeMatrix.Word.Principal
 import TauCeti.LinearAlgebra.Matrix.PosPart
 import TauCeti.LinearAlgebra.Matrix.ToLin
 
+set_option doc.verso true
+
 /-!
 # Principal g-vectors
 
 The principal grading assigns the initial mutable variables the standard basis vectors and
 the frozen variables the negatives of the columns of the initial exchange matrix. Transporting
 these degrees along a mutation word gives the g-vectors as the mutable coordinate degrees.
-The matrix relation `Gₜ Bₜ = B₀ Cₜ` and the degree recurrence are valid before any
+The matrix relation $`G_t B_t = B_0 C_t` and the degree recurrence are valid before any
 sign-coherence assertion about the frozen columns.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras IV: Coefficients*, §6, Proposition 6.6.
+* S. Fomin and A. Zelevinsky, _Cluster algebras IV: Coefficients_, §6, Proposition 6.6.
 -/
 
 public section
@@ -35,13 +37,13 @@ variable {K : Type*} [Fintype K] [DecidableEq K]
   (B : ExchangeMatrix (Function.Embedding.refl K))
 
 /-- The grading map at a word in the principal pattern, initiated by the block row
-`(1 | -B)` on the mutable and frozen exponents. -/
+$`(1 \mid -B)` on the mutable and frozen exponents. -/
 noncomputable def principalDegree (w : List K) : (K ⊕ K →₀ ℤ) →ₗ[ℤ] (K → ℤ) :=
   B.principalExtension.degreeMutationWord
     (Matrix.toLin Finsupp.basisSingleOne (Pi.basisFun ℤ K)
       (fromCols (1 : Matrix K K ℤ) (-B.matrix))) w
 
-/-- The initial degree map is represented by the block row `(1 | -B)`. -/
+/-- The initial degree map is represented by the block row $`(1 \mid -B)`. -/
 @[simp]
 theorem principalDegree_nil :
     B.principalDegree [] = Matrix.toLin Finsupp.basisSingleOne (Pi.basisFun ℤ K)
@@ -72,8 +74,8 @@ theorem principalDegree_single_inr (w : List K) (j : K) :
   · rintro ⟨i, hi⟩
     exact Sum.inl_ne_inr hi
 
-/-- The matrix of principal g-vectors. Column `j` is the transported degree
-of the mutable variable at `j`. -/
+/-- The matrix of principal g-vectors. Column $`j` is the transported degree
+of the mutable variable at $`j`. -/
 noncomputable def gMatrix (w : List K) : Matrix K K ℤ :=
   Matrix.of fun i j ↦ B.principalDegree w (Finsupp.single (Sum.inl j) 1) i
 
@@ -131,7 +133,7 @@ theorem principalDegree_column_eq_zero (w : List K) (j : K) :
     B.principalExtension.degreeMutationWord_column_eq_zero (B.principalDegree []) hinit w j
 
 /-- The mutable exchange matrix and the principal c- and g-matrices satisfy
-`Gₜ Bₜ = B₀ Cₜ` along every word. -/
+$`G_t B_t = B_0 C_t` along every word. -/
 theorem gMatrix_mul_mutationWord_matrix_eq (w : List K) :
     B.gMatrix w * (B.mutationWord w).matrix = B.matrix * B.cMatrix w := by
   have hzero : fromCols (B.gMatrix w) (-B.matrix) *
@@ -144,7 +146,7 @@ theorem gMatrix_mul_mutationWord_matrix_eq (w : List K) :
     Matrix.neg_mul, ← sub_eq_add_neg, sub_eq_zero] at hzero
   exact hzero
 
-/-- Mutating in direction `k` leaves every other g-vector unchanged. -/
+/-- Mutating in direction {lean}`k` leaves every other g-vector unchanged. -/
 @[simp]
 theorem gMatrix_col_append_singleton_of_ne (w : List K) {j k : K} (h : j ≠ k) :
     (B.gMatrix (w ++ [k])).col j = (B.gMatrix w).col j := by
@@ -172,7 +174,7 @@ theorem gMatrix_col_append_singleton_self (w : List K) (k : K) :
   rw [B.principalDegree_apply_equivFunOnFinite_symm w a, Matrix.fromCols_mulVec, hs, hf,
     Matrix.neg_mulVec, ← sub_eq_add_neg]
 
-/-- The first mutation in direction `k` gives the g-vector `[-b_{•k}]_+ - e_k`. -/
+/-- The first mutation in direction {lean}`k` gives the g-vector $`[-b_{\bullet k}]_+ - e_k`. -/
 theorem gMatrix_col_singleton_self (k : K) :
     (B.gMatrix [k]).col k = (fun i ↦ (B.matrix i k)⁻) - Pi.single k 1 := by
   have h := B.gMatrix_col_append_singleton_self [] k

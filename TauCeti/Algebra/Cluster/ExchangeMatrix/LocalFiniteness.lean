@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Cluster.ExchangeMatrix.Word.Basic
 public import Mathlib.Data.Set.Finite.Lattice
 
+set_option doc.verso true
+
 /-!
 # Finite support windows for mutation words
 

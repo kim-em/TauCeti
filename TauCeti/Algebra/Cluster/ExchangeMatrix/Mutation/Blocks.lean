@@ -11,39 +11,45 @@ public import TauCeti.Data.List.Attach
 public import TauCeti.LinearAlgebra.RootSystem.FiniteType.Basic
 
 import TauCeti.LinearAlgebra.RootSystem.FiniteType.Components
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mutation of matrices that are block diagonal along a map
 
-Let `b : K → ι` and let `B : Matrix K K ℤ` vanish between distinct fibres of `b`, so that `B` is
-block diagonal with diagonal blocks `B.submatrix val val` on the fibres `{i // b i = c}`. Matrix
-mutation keeps `B` block diagonal along `b`, and each block mutates independently: restricting
-`matrixMutationWord B w` to a fibre is mutating the block along the letters of `w` in that fibre
-(`List.subtype`). Conversely, when only finitely many fibres are nonempty, mutation words on the
-blocks assemble into a single mutation word.
+Let $`b : K \to \iota` and let $`B \in \operatorname{Matrix}(K, K, \mathbb{Z})` vanish between
+distinct fibres of $`b`, so that $`B` is block diagonal with diagonal blocks
+{name}`Matrix.submatrix` of $`B` along {name}`Subtype.val` (rows and columns) on the fibres
+$`\{i \mid b(i) = c\}`. Matrix mutation keeps $`B` block diagonal along $`b`, and each block mutates
+independently: restricting $`\operatorname{matrixMutationWord}(B, w)` to a fibre is mutating the
+block along the letters of $`w` in that fibre ({name}`List.subtype`). Conversely, when only finitely
+many fibres are nonempty, mutation words on the blocks assemble into a single mutation word.
 
-Hence finite type reduces to the blocks: on a finite index type, `B.cartanCompanion` is of finite
-type if and only if the Cartan companion of every block is, and some matrix in the mutation class
-of `B` has a finite-type Cartan companion if and only if the index type is finite and the same
-holds for every block. Two block-diagonal matrices whose blocks are pairwise related by mutation
-and simultaneous relabelling, along an equivalence of the fibre indices, are themselves related by
-mutation and simultaneous relabelling.
+Hence finite type reduces to the blocks: on a finite index type,
+{name (scope := "TauCeti.Algebra.Cluster.ExchangeMatrix.CartanCompanion")}`TauCeti.Matrix.cartanCompanion`
+of $`B` is of finite type if and only if the Cartan companion of every block is, and some matrix in
+the mutation class of $`B` has a finite-type Cartan companion if and only if the index type is
+finite and the same holds for every block. Two block-diagonal matrices whose blocks are pairwise
+related by mutation and simultaneous relabelling, along an equivalence of the fibre indices, are
+themselves related by mutation and simultaneous relabelling.
 
 The connected components of the diagram of a skew-symmetrizable matrix are the motivating
-example of such a map `b`; nothing here uses skew-symmetrizability.
+example of such a map $`b`; nothing here uses skew-symmetrizability.
 
 ## Main results
 
-* `TauCeti.matrixMutationWord_apply_eq_zero_of_ne`: mutation keeps `B` block diagonal along `b`.
-* `TauCeti.submatrix_matrixMutationWord_fiber`: restricting a mutated matrix to a fibre is mutating
-  the block along the restricted word.
-* `TauCeti.exists_matrixMutationWord_forall_fiber`: mutation words on the blocks assemble into one
-  mutation word.
-* `TauCeti.isFiniteType_cartanCompanion_iff_forall_fiber` and
-  `TauCeti.exists_isFiniteType_cartanCompanion_iff_finite_and_forall_fiber`: finite type reduces to
-  the blocks.
-* `TauCeti.exists_equiv_matrixMutationWord_eq_of_forall_fiber`: blockwise relabelled mutation
-  equivalence gives relabelled mutation equivalence.
+* {forward}`TauCeti.matrixMutationWord_apply_eq_zero_of_ne`: mutation keeps $`B` block diagonal
+  along $`b`.
+* {forward}`TauCeti.submatrix_matrixMutationWord_fiber`: restricting a mutated matrix to a fibre is
+  mutating the block along the restricted word.
+* {forward}`TauCeti.exists_matrixMutationWord_forall_fiber`: mutation words on the blocks assemble
+  into one mutation word.
+* {forward}`TauCeti.isFiniteType_cartanCompanion_iff_forall_fiber` and
+  {forward}`TauCeti.exists_isFiniteType_cartanCompanion_iff_finite_and_forall_fiber`: finite type
+  reduces to the blocks.
+* {forward}`TauCeti.exists_equiv_matrixMutationWord_eq_of_forall_fiber`: blockwise relabelled
+  mutation equivalence gives relabelled mutation equivalence.
 -/
 
 public section
@@ -60,7 +66,7 @@ section
 
 variable {R : Type*} [Ring R] [LinearOrder R] {B : Matrix K K R}
 
-/-- Mutation keeps a matrix block diagonal along `b`. -/
+/-- Mutation keeps a matrix block diagonal along {lean}`b`. -/
 theorem matrixMutation_apply_eq_zero_of_ne (hB : ∀ i j, b i ≠ b j → B i j = 0) (k : K) {i j : K}
     (hij : b i ≠ b j) : matrixMutation (Function.Embedding.refl K) B k i j = 0 := by
   obtain rfl | hik := eq_or_ne i k
@@ -72,7 +78,7 @@ theorem matrixMutation_apply_eq_zero_of_ne (hB : ∀ i j, b i ≠ b j → B i j 
   · rw [matrixMutation_apply_of_apply_row_eq_zero hjk (hB _ _ (hbk ▸ hij)), hB _ _ hij]
   · rw [matrixMutation_apply_of_apply_col_eq_zero hik (hB _ _ hbk), hB _ _ hij]
 
-/-- Mutating at `k` outside the fibre `c` does not change the block on that fibre. -/
+/-- Mutating at {lean}`k` outside the fibre {lean}`c` does not change the block on that fibre. -/
 private theorem submatrix_matrixMutation_fiber_of_ne (hB : ∀ i j, b i ≠ b j → B i j = 0)
     {c : ι} {k : K} (hk : b k ≠ c) :
     (matrixMutation (Function.Embedding.refl K) B k).submatrix
@@ -87,7 +93,7 @@ end
 
 variable {B : Matrix K K ℤ}
 
-/-- Mutation words keep a matrix block diagonal along `b`. -/
+/-- Mutation words keep a matrix block diagonal along {lean}`b`. -/
 theorem matrixMutationWord_apply_eq_zero_of_ne (hB : ∀ i j, b i ≠ b j → B i j = 0) (w : List K)
     {i j : K} (hij : b i ≠ b j) : matrixMutationWord (Function.Embedding.refl K) B w i j = 0 := by
   induction w generalizing B with
@@ -96,9 +102,9 @@ theorem matrixMutationWord_apply_eq_zero_of_ne (hB : ∀ i j, b i ≠ b j → B 
     rw [matrixMutationWord_cons]
     exact ih fun _ _ ↦ matrixMutation_apply_eq_zero_of_ne hB k
 
-/-- **Mutating a block-diagonal matrix mutates each block.** Restricting
-`matrixMutationWord B w` to the fibre `c` is mutating the block on that fibre along the letters
-of `w` lying in it. -/
+/-- *Mutating a block-diagonal matrix mutates each block.* Restricting
+$`\operatorname{matrixMutationWord}(B, w)` to the fibre {lean}`c` is mutating the block on that
+fibre along the letters of {lean}`w` lying in it. -/
 theorem submatrix_matrixMutationWord_fiber [DecidableEq ι] (hB : ∀ i j, b i ≠ b j → B i j = 0)
     (c : ι) (w : List K) :
     (matrixMutationWord (Function.Embedding.refl K) B w).submatrix
@@ -116,9 +122,9 @@ theorem submatrix_matrixMutationWord_fiber [DecidableEq ι] (hB : ∀ i j, b i �
         Subtype.val_injective (fun _ ↦ rfl) B ⟨k, hk⟩]
     · rw [submatrix_matrixMutation_fiber_of_ne hB hk]
 
-/-- **Assembling mutation words on the blocks.** If only finitely many fibres of `b` are
-nonempty, then mutation words `wC j` on the blocks of `B` on distinct fibres `τ j` are realized
-simultaneously by a single mutation word on `K`. -/
+/-- *Assembling mutation words on the blocks.* If only finitely many fibres of {lean}`b` are
+nonempty, then mutation words $`\operatorname{wC}(j)` on the blocks of {lean}`B` on distinct fibres
+$`\tau j` are realized simultaneously by a single mutation word on {lean}`K`. -/
 theorem exists_matrixMutationWord_forall_fiber (hB : ∀ i j, b i ≠ b j → B i j = 0)
     (hb : (Set.range b).Finite) {J : Type*} {τ : J → ι} (hτ : Function.Injective τ)
     (wC : ∀ j, List {i // b i = τ j}) :
@@ -145,8 +151,8 @@ section FiniteType
 
 variable {B : Matrix K K ℤ}
 
-/-- On a finite index type, the Cartan companion of a matrix that is block diagonal along `b` is
-of finite type iff the Cartan companion of every block is. -/
+/-- On a finite index type, the Cartan companion of a matrix that is block diagonal along {lean}`b`
+is of finite type iff the Cartan companion of every block is. -/
 theorem isFiniteType_cartanCompanion_iff_forall_fiber [Finite K]
     (hB : ∀ i j, b i ≠ b j → B i j = 0) :
     IsFiniteType B.cartanCompanion ↔
@@ -159,7 +165,7 @@ theorem isFiniteType_cartanCompanion_iff_forall_fiber [Finite K]
   · rw [← cartanCompanion_submatrix _ Subtype.val_injective]
     exact hftC c
 
-/-- Some matrix in the mutation class of a matrix that is block diagonal along `b` has a
+/-- Some matrix in the mutation class of a matrix that is block diagonal along {lean}`b` has a
 finite-type Cartan companion iff the index type is finite and, for every block, some matrix in its
 mutation class has a finite-type Cartan companion. -/
 theorem exists_isFiniteType_cartanCompanion_iff_finite_and_forall_fiber
@@ -193,11 +199,12 @@ section Relabelling
 variable {K₂ ι₂ : Type*} [DecidableEq K₂] {b₂ : K₂ → ι₂} {B : Matrix K K ℤ} {B₂ : Matrix K₂ K₂ ℤ}
 
 omit [DecidableEq K] in
-/-- **Blockwise relabelled mutation equivalence.** Let `B` and `B₂` be block diagonal along `b`
-and `b₂`, with finitely many nonempty fibres of `b₂`. If an equivalence `σ` of the fibre indices,
-equivalences `e c` of the fibres and mutation words `wC c` relate every block of `B` to the
-corresponding block of `B₂` by mutation and simultaneous relabelling, then `B` is a simultaneous
-relabelling of a mutation of `B₂`. -/
+/-- *Blockwise relabelled mutation equivalence.* Let {lean}`B` and {lean}`B₂` be block diagonal
+along {lean}`b` and {lean}`b₂`, with finitely many nonempty fibres of {lean}`b₂`. If an equivalence
+{lean}`σ` of the fibre indices, equivalences $`e(c)` of the fibres and mutation words
+$`\operatorname{wC}(c)` relate every block of {lean}`B` to the corresponding block of {lean}`B₂` by
+mutation and simultaneous relabelling, then {lean}`B` is a simultaneous relabelling of a mutation of
+{lean}`B₂`. -/
 theorem exists_equiv_matrixMutationWord_eq_of_forall_fiber (hB : ∀ i j, b i ≠ b j → B i j = 0)
     (hB₂ : ∀ i j, b₂ i ≠ b₂ j → B₂ i j = 0) (hb₂ : (Set.range b₂).Finite) (σ : ι ≃ ι₂)
     (e : ∀ c, {i // b i = c} ≃ {j // b₂ j = σ c}) (wC : ∀ c, List {j // b₂ j = σ c})

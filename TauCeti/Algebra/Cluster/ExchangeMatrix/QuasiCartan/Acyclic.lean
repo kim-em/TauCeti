@@ -8,22 +8,29 @@ module
 public import TauCeti.Algebra.Cluster.ExchangeMatrix.QuasiCartan.Basic
 
 import TauCeti.Combinatorics.SimpleGraph.Cohomology.Holonomy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasi-Cartan companions on acyclic diagrams
 
-Let `A` be a quasi-Cartan companion of an integer matrix `B` with respect to positive weights `s`.
-When the diagram graph `diagramGraph B.cartanCompanion` is acyclic, the signs of the off-diagonal
-entries of `A` are a coboundary on that graph, so `A` is diagonally conjugate to `B.cartanCompanion`
-by a matrix of signs. In particular `A` and `B.cartanCompanion` have the same determinant.
+Let $`A` be a quasi-Cartan companion of an integer matrix $`B` with respect to positive weights
+$`s`. When the diagram graph $`\operatorname{diagramGraph}(\operatorname{cartanCompanion}(B))` is
+acyclic, the signs of the off-diagonal entries of $`A` are a coboundary on that graph, so $`A` is
+diagonally conjugate to
+{name (scope := "TauCeti.Algebra.Cluster.ExchangeMatrix.CartanCompanion")}`Matrix.cartanCompanion`
+of $`B` by a matrix of signs. In particular $`A` and
+{name (scope := "TauCeti.Algebra.Cluster.ExchangeMatrix.CartanCompanion")}`Matrix.cartanCompanion`
+of $`B` have the same determinant.
 
 ## Main results
 
-* `Matrix.IsQuasiCartanCompanion.exists_apply_eq_mul_cartanCompanion_mul_of_isAcyclic`: on an
-  acyclic diagram, every quasi-Cartan companion with positive weights is entrywise diagonally
+* {forward}`Matrix.IsQuasiCartanCompanion.exists_apply_eq_mul_cartanCompanion_mul_of_isAcyclic`: on
+  an acyclic diagram, every quasi-Cartan companion with positive weights is entrywise diagonally
   sign-conjugate to the Cartan companion.
-* `Matrix.IsQuasiCartanCompanion.det_eq_det_cartanCompanion_of_isAcyclic`: consequently, the two
-  have the same determinant.
+* {forward}`Matrix.IsQuasiCartanCompanion.det_eq_det_cartanCompanion_of_isAcyclic`: consequently,
+  the two have the same determinant.
 
 ## References
 
@@ -59,8 +66,9 @@ private theorem exists_sign_mul_eq_of_isAcyclic (hs : ∀ i, 0 < s i)
   have hcij : 0 < A i j ↔ c i ≠ c j := by rw [ne_eq, hc i j hadj, not_not]
   cases hi : c i <;> cases hj : c j <;> simp [hcij, hi, hj]
 
-/-- When the diagram of `B` is acyclic, every quasi-Cartan companion `A` of `B` with respect to
-positive weights `s` is entrywise diagonally sign-conjugate to `B.cartanCompanion`. -/
+/-- When the diagram of {lean}`B` is acyclic, every quasi-Cartan companion {lean}`A` of {lean}`B`
+with respect to positive weights {lean}`s` is entrywise diagonally sign-conjugate to
+{lean}`B.cartanCompanion`. -/
 theorem exists_apply_eq_mul_cartanCompanion_mul_of_isAcyclic (hs : ∀ i, 0 < s i)
     (hA : B.IsQuasiCartanCompanion s A)
     (hacyc : (diagramGraph B.cartanCompanion).IsAcyclic) :
@@ -87,8 +95,8 @@ theorem exists_apply_eq_mul_cartanCompanion_mul_of_isAcyclic (hs : ∀ i, 0 < s 
         _ = ((ε i : ℤ) * (ε j : ℤ)) * B.cartanCompanion i j := by rw [hprod, habs, neg_neg]
         _ = (ε i : ℤ) * B.cartanCompanion i j * (ε j : ℤ) := by ring
 
-/-- When the diagram of `B` is acyclic, every quasi-Cartan companion of `B` with respect to positive
-weights `s` has the same determinant as `B.cartanCompanion`. -/
+/-- When the diagram of {lean}`B` is acyclic, every quasi-Cartan companion of {lean}`B` with respect
+to positive weights {lean}`s` has the same determinant as {lean}`B.cartanCompanion`. -/
 theorem det_eq_det_cartanCompanion_of_isAcyclic [Fintype K] (hs : ∀ i, 0 < s i)
     (hA : B.IsQuasiCartanCompanion s A)
     (hacyc : (diagramGraph B.cartanCompanion).IsAcyclic) :

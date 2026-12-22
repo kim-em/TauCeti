@@ -10,36 +10,43 @@ public import Mathlib.RingTheory.Localization.FractionRing
 public import TauCeti.Algebra.Cluster.CoefficientSemifield.WithZero
 public import TauCeti.Algebra.MonoidAlgebra.ZeroSumFree
 import TauCeti.Data.Nat.Cast.ZeroSumFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The universal coefficient semifield
 
-`TauCeti.QsfZero K` is the total quotient of the semiring `MvPolynomial K ℕ` of
-natural-coefficient polynomials in variables `X i`, `i : K`. It is a semifield in which sums vanish
-only when every summand does, and its units form the coefficient semifield `TauCeti.Qsf K` of
-subtraction-free rational functions. These are the universal coefficients of Fomin and
-Zelevinsky: for every family `y` in a coefficient semifield `P` there is exactly one homomorphism
-`TauCeti.Qsf.eval y : Qsf K → P` sending `X i` to `y i` (`TauCeti.Qsf.eval_X`,
-`TauCeti.Qsf.hom_ext`). In categorical form, `Qsf` is the free coefficient semifield, left adjoint
-to the forgetful functor (`TauCeti.Algebra.Category.CoefficientSemifieldCat.Free`).
+{forward_lean}`TauCeti.QsfZero K` is the total quotient of the semiring
+{forward_lean}`MvPolynomial K ℕ` of natural-coefficient polynomials in variables
+{forward_lean (ns := TauCeti.Qsf)}`X i`, $`i : K`. It is a semifield in which sums vanish only when
+every summand does, and its units form the coefficient semifield {forward_lean}`TauCeti.Qsf K` of
+subtraction-free rational functions. These are the universal coefficients of Fomin and Zelevinsky:
+for every family $`y` in a coefficient semifield $`P` there is exactly one homomorphism
+{forward}`TauCeti.Qsf.eval` $`y : \operatorname{Qsf}(K) \to P` sending
+{forward_lean (ns := TauCeti.Qsf)}`X i` to $`y(i)` ({forward}`TauCeti.Qsf.eval_X`,
+{forward}`TauCeti.Qsf.hom_ext`). In categorical form, {forward (full := TauCeti.Qsf)}`Qsf` is the
+free coefficient semifield, left adjoint to the forgetful functor
+({module -checked}`TauCeti.Algebra.Category.CoefficientSemifieldCat.Free`).
 
-Evaluation is constructed on the semiring `QsfZero K`. A nonzero natural-coefficient polynomial,
-evaluated at units of a semifield in which sums vanish only when every summand does, is nonzero
-and hence a unit, so polynomial evaluation extends through the localization
-(`TauCeti.QsfZero.eval`, with universal property `TauCeti.QsfZero.evalEquiv`). Evaluation into a
-coefficient semifield `P` is the restriction to units of evaluation into `WithZero P`, and
-restricting evaluation into a semifield `S` to units is evaluation into `Sˣ`
-(`TauCeti.Qsf.mapUnits_eval`). Both evaluations commute with maps of the targets and with
-renaming the variables.
+Evaluation is constructed on the semiring {forward_lean (ns := TauCeti.Qsf)}`QsfZero K`. A nonzero
+natural-coefficient polynomial, evaluated at units of a semifield in which sums vanish only when
+every summand does, is nonzero and hence a unit, so polynomial evaluation extends through the
+localization ({forward}`TauCeti.QsfZero.eval`, with universal property
+{forward}`TauCeti.QsfZero.evalEquiv`). Evaluation into a coefficient semifield $`P` is the
+restriction to units of evaluation into {forward_lean}`WithZero P`, and restricting evaluation into
+a semifield $`S` to units is evaluation into $`S^x` ({forward}`TauCeti.Qsf.mapUnits_eval`). Both
+evaluations commute with maps of the targets and with renaming the variables.
 
-Mapping coefficients to `ℤ` embeds `QsfZero K` in the field of rational functions
-`FractionRing (MvPolynomial K ℤ)` (`TauCeti.QsfZero.toFractionRing_injective`). Its image consists
-of the ratios of natural-coefficient polynomials with nonzero denominator, and `Qsf K` corresponds
-to the ratios of nonzero ones.
+Mapping coefficients to $`\mathbb{Z}` embeds {forward_lean (ns := TauCeti.Qsf)}`QsfZero K` in the
+field of rational functions {forward_lean}`FractionRing (MvPolynomial K ℤ)`
+({forward}`TauCeti.QsfZero.toFractionRing_injective`). Its image consists of the ratios of
+natural-coefficient polynomials with nonzero denominator, and
+{forward_lean (ns := TauCeti.Qsf)}`Qsf K` corresponds to the ratios of nonzero ones.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras IV: Coefficients*, Compos. Math. 143 (2007),
+* S. Fomin and A. Zelevinsky, _Cluster algebras IV: Coefficients_, Compos. Math. 143 (2007),
   §2, Definitions 2.1 and 2.2.
 -/
 
@@ -51,19 +58,19 @@ namespace TauCeti
 
 open CoefficientSemifield
 
-/-- The semifield of subtraction-free rational functions in variables indexed by `K`, together
+/-- The semifield of subtraction-free rational functions in variables indexed by {lean}`K`, together
 with zero: the total quotient of the natural-coefficient polynomials. -/
 abbrev QsfZero (K : Type*) := TotalQuotient (MvPolynomial K ℕ)
 
-/-- The universal coefficient semifield in variables indexed by `K`: the nonzero subtraction-free
-rational functions, as the units of `QsfZero K`. -/
+/-- The universal coefficient semifield in variables indexed by {lean}`K`: the nonzero
+subtraction-free rational functions, as the units of {lean}`QsfZero K`. -/
 abbrev Qsf (K : Type*) := (QsfZero K)ˣ
 
 variable {K L M : Type*}
 
 namespace QsfZero
 
-/-- The variable indexed by `i`. -/
+/-- The variable indexed by {lean}`i`. -/
 def X (i : K) : QsfZero K :=
   algebraMap (MvPolynomial K ℕ) (QsfZero K) (MvPolynomial.X i)
 
@@ -81,7 +88,7 @@ end QsfZero
 
 namespace Qsf
 
-/-- The variable indexed by `i`, as a unit. -/
+/-- The variable indexed by {lean}`i`, as a unit. -/
 def X (i : K) : Qsf K :=
   TotalQuotient.polynomialX i
 
@@ -123,7 +130,7 @@ theorem eval_mk' (y : K → Sˣ) (p : MvPolynomial K ℕ) (q : regulars (MvPolyn
         MvPolynomial.aeval (fun i ↦ (y i : S)) (q : MvPolynomial K ℕ) := by
   rw [TotalQuotient.mk'_eq_div, map_div₀, eval_algebraMap, eval_algebraMap]
 
-/-- Semiring maps out of `QsfZero K` agree when they agree on the variables. -/
+/-- Semiring maps out of {lean}`QsfZero K` agree when they agree on the variables. -/
 @[ext]
 theorem hom_ext {A : Type*} [Semiring A] {f g : QsfZero K →+* A} (h : ∀ i, f (X i) = g (X i)) :
     f = g :=
@@ -147,8 +154,8 @@ theorem comp_eval (f : S →+* T) (y : K → Sˣ) :
     f.comp (eval y) = eval fun i ↦ Units.map f (y i) :=
   RingHom.ext (map_eval f y)
 
-/-- **Universal property of `QsfZero K`.** Semiring maps from `QsfZero K` to a semifield in
-which sums vanish only when every summand does correspond to families of units, by evaluation. -/
+/-- *Universal property of {lean}`QsfZero K`.* Semiring maps from {lean}`QsfZero K` to a semifield
+in which sums vanish only when every summand does correspond to families of units, by evaluation. -/
 def evalEquiv : (K → Sˣ) ≃ (QsfZero K →+* S) where
   toFun := eval
   invFun f i := Units.map f (Qsf.X i)
@@ -170,7 +177,7 @@ end Eval
 
 section Rename
 
-/-- Rename the variables along a function `r : K → L`. -/
+/-- Rename the variables along a function $`r : K \to L`. -/
 def rename (r : K → L) : QsfZero K →+* QsfZero L :=
   TotalQuotient.polynomialRename r
 
@@ -214,7 +221,7 @@ section FractionRing
 
 variable (K) in
 /-- The comparison of subtraction-free rational functions with the rational functions with
-integer coefficients, induced by mapping natural coefficients to `ℤ`. -/
+integer coefficients, induced by mapping natural coefficients to $`\mathbb{Z}`. -/
 def toFractionRing : QsfZero K →+* FractionRing (MvPolynomial K ℤ) :=
   TotalQuotient.liftToSemifield
     ((algebraMap (MvPolynomial K ℤ) (FractionRing (MvPolynomial K ℤ))).comp
@@ -278,7 +285,7 @@ namespace Qsf
 variable {P Q : Type*} [CoefficientSemifield P] [CoefficientSemifield Q]
 
 /-- Evaluation of subtraction-free rational functions in a coefficient semifield, sending the
-variable `X i` to `y i`. -/
+variable {forward_lean}`X i` to $`y(i)`. -/
 def eval (y : K → P) : CoefficientSemifieldHom (Qsf K) P :=
   (QsfZero.eval fun i ↦ unitsWithZeroRingEquiv.symm (y i)).mapUnitsWithZero
 
@@ -341,7 +348,7 @@ example (y : Fin 2 → P) : eval y ((X 0 ^ 2 + X 0 * X 1) / (X 0 + X 1)) = y 0 :
 
 /-! ### Renaming the variables -/
 
-/-- Rename the variables along a function `r : K → L`. -/
+/-- Rename the variables along a function $`r : K \to L`. -/
 def rename (r : K → L) : CoefficientSemifieldHom (Qsf K) (Qsf L) :=
   (QsfZero.rename r).mapUnits
 

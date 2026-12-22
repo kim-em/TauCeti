@@ -9,21 +9,24 @@ public import TauCeti.Algebra.Cluster.ExchangeMatrix.Compatibility
 public import TauCeti.LinearAlgebra.Matrix.BilinearForm
 public import TauCeti.LinearAlgebra.Matrix.Diagonal
 
+set_option doc.verso true
+
 /-!
 # Principal compatible pairs with exchange degrees
 
-For a square exchange matrix `B` and column degrees `r`, append the frozen block
-`diagonal r`. Unlike the identity frozen block, this extension retains divisibility
+For a square exchange matrix $`B` and column degrees $`r`, append the frozen block
+$`\operatorname{diagonal}(r)`. Unlike the identity frozen block, this extension retains divisibility
 of each column by its degree. If the degrees also divide the chosen symmetrizer,
 construct the integral alternating form with blocks
-`(0, -V; V, W)`, where `V = diagonal (d / r)` and
-`W i j = (B j i / r i) * (d j / r j)`.
-Its compatibility weights are the original positive symmetrizer `d`.
+$`\begin{pmatrix} 0 & -V \\ V & W \end{pmatrix}`, where $`V = \operatorname{diagonal}(d / r)` and
+$`W(i, j) = (B(j, i) / r(i)) \cdot (d(j) / r(j))`.
+Its compatibility weights are the original positive symmetrizer $`d`.
 
-The construction allows singular and zero mutable matrices and empty index sets.
-The extended columns are independent whenever the degrees are nonzero. Degree one
-recovers `ExchangeMatrix.principalExtension` and `ExchangeMatrix.principalForm`.
-These pairs provide initial data for polynomial exchanges of degrees greater than one.
+The construction allows singular and zero mutable matrices and empty index sets. The extended
+columns are independent whenever the degrees are nonzero. Degree one recovers
+{name (full := TauCeti.ExchangeMatrix.principalExtension)}`ExchangeMatrix.principalExtension` and
+{name (full := TauCeti.ExchangeMatrix.principalForm)}`ExchangeMatrix.principalForm`. These pairs
+provide initial data for polynomial exchanges of degrees greater than one.
 -/
 
 public section
@@ -35,7 +38,7 @@ open Matrix
 variable {K : Type*} [DecidableEq K]
   (B : ExchangeMatrix (Function.Embedding.refl K)) (r : K → ℤ)
 
-/-- The principal extension with frozen block `diagonal r`. Its symmetrizer is
+/-- The principal extension with frozen block {lean}`diagonal r`. Its symmetrizer is
 that of the original mutable matrix. -/
 def degreePrincipalExtension : ExchangeMatrix (Function.Embedding.inl : K ↪ K ⊕ K) where
   matrix := fromRows B.matrix (diagonal r)
@@ -134,8 +137,8 @@ theorem degreePrincipalForm_def :
         (of fun i j ↦ (B.matrix j i / r i) * (B.symmetrizer j / r j)) :=
   (rfl)
 
-/-- Multiplying the frozen-frozen entry by its two degrees recovers the
-corresponding entry of `Bᵀ * diagonal d`. This characterizes the integral divisions. -/
+/-- Multiplying the frozen-frozen entry by its two degrees recovers the corresponding entry of
+$`B^T \cdot \operatorname{diagonal}(d)`. This characterizes the integral divisions. -/
 theorem degreePrincipalForm_inr_inr_mul {i j : K}
     (hcol : r i ∣ B.matrix j i) (hd : r j ∣ B.symmetrizer j) :
     B.degreePrincipalForm r (Sum.inr i) (Sum.inr j) * (r i * r j) =
@@ -246,7 +249,7 @@ theorem rank_degreePrincipalExtension [Fintype K] {R : Type*} [CommRing R] [Stro
   rw [← Matrix.finrank_span_range_col,
     finrank_span_eq_card (B.linearIndependent_degreePrincipalExtension r hr)]
 
-/-! ### Relabelling and degree one -/
+/-! ## Relabelling and degree one -/
 
 /-- Relabelling the mutable coordinates and their frozen copies transports the degrees. -/
 @[simp]

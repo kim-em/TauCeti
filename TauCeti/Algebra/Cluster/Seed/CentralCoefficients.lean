@@ -8,16 +8,23 @@ module
 public import TauCeti.Algebra.Cluster.ExchangeData.CentralCoefficients
 public import TauCeti.Algebra.Cluster.BasedChart.CentralCoefficients
 public import TauCeti.Algebra.Cluster.Seed.Exchange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absorbing central frozen coordinates into a seed
 
-`Seed.absorbFrozen` combines the reduced exchange data, restricted form and absorbed
-chart from `BasedChart.absorbFrozen` into a seed over the Laurent ring of the frozen
-coordinates. The exchange element is unchanged in the common ambient algebra
-(`Seed.exchangeElement_absorbFrozen`). After one mutation the normalized chart monomials
-and the forms agree on the retained exponent lattice (`Seed.mutation_absorbFrozen_chart_monomial`
-and `Seed.mutation_absorbFrozen_form`).
+{forward (full := TauCeti.Seed.absorbFrozen)}`Seed.absorbFrozen` combines the reduced exchange data,
+restricted form and absorbed chart from
+{name (full := TauCeti.BasedChart.absorbFrozen)}`BasedChart.absorbFrozen` into a seed over the
+Laurent ring of the frozen coordinates. The exchange element is unchanged in the common ambient
+algebra
+({forward (full := TauCeti.Seed.exchangeElement_absorbFrozen)}`Seed.exchangeElement_absorbFrozen`).
+After one mutation the normalized chart monomials and the forms agree on the retained exponent
+lattice
+({forward (full := TauCeti.Seed.mutation_absorbFrozen_chart_monomial)}`Seed.mutation_absorbFrozen_chart_monomial`
+and {forward (full := TauCeti.Seed.mutation_absorbFrozen_form)}`Seed.mutation_absorbFrozen_form`).
 -/
 
 public section

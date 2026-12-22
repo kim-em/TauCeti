@@ -10,20 +10,23 @@ public import TauCeti.LinearAlgebra.Matrix.BilinearForm
 
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso true
+
 /-!
 # Mutation of compatible alternating forms
 
-An alternating integral form compatible with an extended exchange matrix mutates by the
-congruence `Eεᵀ * Λ * Eε`. Column compatibility means
-`(Bᵀ * Λ) i j = if j = row i then w i else 0`. The form records quasi-commutation
-exponents of quantum-torus monomials and is mutated with the exchange matrix in quantum and
-polynomial cluster seeds. For an alternating form and a skew-symmetrizable principal block,
-mutation preserves this equation with the same weights, which may be negative or zero.
-The positive skew-symmetrizer is separate data.
+An alternating integral form compatible with an extended exchange matrix mutates by the congruence
+$`E_\varepsilon^{T} \Lambda E_\varepsilon`. Column compatibility means
+$`(B^{T} \Lambda)_{i j} = \begin{cases} w(i) & \text{if } j = \operatorname{row}(i) \\ 0 & \text{otherwise} \end{cases}`.
+The form records quasi-commutation exponents of quantum-torus monomials and is mutated with the
+exchange matrix in quantum and polynomial cluster seeds. For an alternating form and a
+skew-symmetrizable principal block, mutation preserves this equation with the same weights, which
+may be negative or zero. The positive skew-symmetrizer is separate data.
 
-Sign-independence and double mutation need only alternation, `B (row k) k = 0`, and
-vanishing of row `k` of `Bᵀ * Λ` outside `row k`. The statements use raw compatibility
-equations and Mathlib's bilinear-form predicate, without imposing a bundled representation.
+Sign-independence and double mutation need only alternation, $`B(\operatorname{row}(k), k) = 0`, and
+vanishing of row $`k` of $`B^T \cdot \Lambda` outside $`\operatorname{row}(k)`. The statements use
+raw compatibility equations and Mathlib's bilinear-form predicate, without imposing a bundled
+representation.
 
 The integral mutation factor is its own inverse without hypotheses. Thus form mutation
 preserves exactly the bilinear form's evaluated values and preserves and reflects the full
@@ -31,7 +34,7 @@ scalar bar premise, including at finite-order parameters.
 
 ## References
 
-* A. Berenstein and A. Zelevinsky, *Quantum cluster algebras*, Advances in Mathematics 195
+* A. Berenstein and A. Zelevinsky, _Quantum cluster algebras_, Advances in Mathematics 195
   (2005), §3, Propositions 3.4 and 3.6.
 -/
 
@@ -43,9 +46,9 @@ open Matrix
 
 variable {I K I' K' : Type*} [DecidableEq I] [Fintype I]
 
-/-- Mutation of an integral form using the positive-sign left factor. If the form is
-alternating, `B (row k) k = 0`, and row `k` of `Bᵀ * Λ` vanishes outside `row k`, either
-choice of sign gives this form. -/
+/-- Mutation of an integral form using the positive-sign left factor. If the form is alternating,
+{lean}`B (row k) k = 0`, and row {lean}`k` of $`B^T \cdot \Lambda` vanishes outside {lean}`row k`,
+either choice of sign gives this form. -/
 def formMutation (row : K ↪ I) (B : Matrix I K ℤ) (Λ : Matrix I I ℤ) (k : K) :
     Matrix I I ℤ :=
   (matrixMutationLeft row B k 1)ᵀ * Λ * matrixMutationLeft row B k 1
@@ -230,7 +233,7 @@ private theorem transpose_mul_mul_sign (row : K ↪ I) (B : Matrix I K ℤ) {Λ 
         matrixMutationLeft_apply_of_ne row B k (-1) _ hi, Matrix.one_apply]
 
 /-- For an alternating form, either signed congruence computes form mutation when
-`B (row k) k = 0` and row `k` of `Bᵀ * Λ` vanishes outside `row k`. -/
+{lean}`B (row k) k = 0` and row {lean}`k` of $`B^T \cdot \Lambda` vanishes outside {lean}`row k`. -/
 theorem formMutation_eq_transpose_mul_mul (row : K ↪ I) (B : Matrix I K ℤ)
     {Λ : Matrix I I ℤ} (hΛ : Λ.toBilin'.IsAlt) (k : K)
     (hkk : B (row k) k = 0)
@@ -342,8 +345,9 @@ theorem transpose_matrixMutation_mul_formMutation (row : K ↪ I)
 
 end Compatibility
 
-/-- For an alternating form, mutating along `B` and its mutation in the same direction
-recovers the form if `B (row k) k = 0` and row `k` of `Bᵀ * Λ` vanishes outside `row k`. -/
+/-- For an alternating form, mutating along {lean}`B` and its mutation in the same direction
+recovers the form if {lean}`B (row k) k = 0` and row {lean}`k` of $`B^T \cdot \Lambda` vanishes
+outside {lean}`row k`. -/
 @[simp]
 theorem formMutation_formMutation [DecidableEq K]
     (row : K ↪ I) (B : Matrix I K ℤ)
@@ -402,7 +406,7 @@ theorem formMutation_neg (row : K ↪ I) (B : Matrix I K ℤ)
   simp [formMutation_def]
 
 /-- For an alternating form, negating the exchange matrix fixes its mutation when
-`B (row k) k = 0` and row `k` of `Bᵀ * Λ` vanishes outside `row k`. -/
+{lean}`B (row k) k = 0` and row {lean}`k` of $`B^T \cdot \Lambda` vanishes outside {lean}`row k`. -/
 @[simp]
 theorem formMutation_neg_left (row : K ↪ I) (B : Matrix I K ℤ)
     {Λ : Matrix I I ℤ} (hΛ : Λ.toBilin'.IsAlt) (k : K)

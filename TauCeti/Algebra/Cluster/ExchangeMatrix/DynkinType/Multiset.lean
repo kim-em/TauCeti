@@ -10,6 +10,8 @@ public import Mathlib.Data.Multiset.Basic
 import TauCeti.Data.Fintype.Fiber
 import TauCeti.Data.Multiset.Fintype
 
+set_option doc.verso true
+
 /-!
 # Classification of finite-type mutation classes by multisets of Dynkin types
 
@@ -21,7 +23,7 @@ the block decomposition along the connected component map.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras II: Finite type classification*,
+* S. Fomin and A. Zelevinsky, _Cluster algebras II: Finite type classification_,
   Inventiones Mathematicae 154 (2003), §1, Theorem 1.7.
 -/
 
@@ -50,7 +52,8 @@ noncomputable def dynkinTypeMultiset (h : B.IsSkewSymmetrizable)
       (connected_diagramGraph_cartanCompanion_component C)
       (h.exists_isFiniteType_component hft C)
 
-/-- Express `dynkinTypeMultiset` using any `Fintype` instance on the connected components. -/
+/-- Express {name}`dynkinTypeMultiset` using any {name}`Fintype` instance on the connected
+components. -/
 theorem dynkinTypeMultiset_eq_map_univ
     [Fintype (diagramGraph B.cartanCompanion).ConnectedComponent]
     (h : B.IsSkewSymmetrizable)
@@ -66,8 +69,8 @@ theorem dynkinTypeMultiset_eq_map_univ
     hft.elim fun _ hw ↦ hw.finite
   exact congrArg (fun inst ↦ (@Finset.univ _ inst).val.map _) (Subsingleton.elim _ _)
 
-/-- A Dynkin type occurs in `h.dynkinTypeMultiset hft` iff it is the Dynkin type of a connected
-component block of `B`. -/
+/-- A Dynkin type occurs in {lean}`h.dynkinTypeMultiset hft` iff it is the Dynkin type of a
+connected component block of {lean}`B`. -/
 theorem mem_dynkinTypeMultiset_iff (h : B.IsSkewSymmetrizable)
     (hft : ∃ w : List K, TauCeti.IsFiniteType
       (matrixMutationWord (Function.Embedding.refl K) B w).cartanCompanion) {t : DynkinType} :
@@ -83,7 +86,7 @@ theorem mem_dynkinTypeMultiset_iff (h : B.IsSkewSymmetrizable)
   rw [h.dynkinTypeMultiset_eq_map_univ hft, Multiset.mem_map]
   simp only [Finset.mem_val, Finset.mem_univ, true_and]
 
-/-- Every Dynkin type occurring in `h.dynkinTypeMultiset hft` is valid. -/
+/-- Every Dynkin type occurring in {lean}`h.dynkinTypeMultiset hft` is valid. -/
 theorem valid_of_mem_dynkinTypeMultiset (h : B.IsSkewSymmetrizable)
     (hft : ∃ w : List K, TauCeti.IsFiniteType
       (matrixMutationWord (Function.Embedding.refl K) B w).cartanCompanion)
@@ -101,7 +104,9 @@ private theorem dynkinTypeOfConnected_congr_matrix {I : Type*} [DecidableEq I]
   subst hM
   rfl
 
-/-- On a connected diagram, `dynkinTypeMultiset` is the singleton `{h.dynkinTypeOfConnected}`. -/
+/-- On a connected diagram, {name}`dynkinTypeMultiset` is the singleton
+{lean}`({h.dynkinTypeOfConnected hconn hft} : Multiset _)`.
+-/
 @[simp]
 theorem dynkinTypeMultiset_of_connected (h : B.IsSkewSymmetrizable)
     (hconn : (diagramGraph B.cartanCompanion).Connected)
@@ -128,7 +133,7 @@ theorem dynkinTypeMultiset_of_connected (h : B.IsSkewSymmetrizable)
   exact (dynkinTypeOfConnected_congr_matrix hB (h.submatrix Subtype.val) (h.submatrix eC) _ _).trans
     (h.dynkinTypeOfConnected_submatrix eC hconn hft)
 
-/-- On an empty index type, `dynkinTypeMultiset` is zero. -/
+/-- On an empty index type, {name}`dynkinTypeMultiset` is zero. -/
 @[simp]
 theorem dynkinTypeMultiset_of_isEmpty [IsEmpty K] (h : B.IsSkewSymmetrizable)
     (hft : ∃ w : List K, TauCeti.IsFiniteType
@@ -139,7 +144,7 @@ theorem dynkinTypeMultiset_of_isEmpty [IsEmpty K] (h : B.IsSkewSymmetrizable)
   rw [h.dynkinTypeMultiset_eq_map_univ hft]
   simp
 
-/-- Mutating a finite-type exchange matrix preserves `dynkinTypeMultiset`. -/
+/-- Mutating a finite-type exchange matrix preserves {name}`dynkinTypeMultiset`. -/
 @[simp]
 theorem dynkinTypeMultiset_matrixMutationWord (h : B.IsSkewSymmetrizable)
     (hft : ∃ w : List K, TauCeti.IsFiniteType
@@ -188,7 +193,7 @@ theorem dynkinTypeMultiset_matrixMutationWord (h : B.IsSkewSymmetrizable)
   rw [← h2, ← h1]
   exact dynkinTypeOfConnected_congr_matrix hB _ _ _ _
 
-/-- Simultaneous relabelling preserves `dynkinTypeMultiset`. -/
+/-- Simultaneous relabelling preserves {name}`dynkinTypeMultiset`. -/
 @[simp]
 theorem dynkinTypeMultiset_submatrix (e : K₁ ≃ K₂) (h : B₂.IsSkewSymmetrizable)
     (hft : ∃ w : List K₂, TauCeti.IsFiniteType
@@ -225,8 +230,8 @@ theorem dynkinTypeMultiset_submatrix (e : K₁ ≃ K₂) (h : B₂.IsSkewSymmetr
     (h.exists_isFiniteType_component hft (eC C))
   exact (dynkinTypeOfConnected_congr_matrix hB _ _ _ _).trans h1
 
-/-- The sum of the ranks of the Dynkin types in `h.dynkinTypeMultiset hft` equals the cardinality
-of `K`. -/
+/-- The sum of the ranks of the Dynkin types in {lean}`h.dynkinTypeMultiset hft` equals the
+cardinality of {lean}`K`. -/
 theorem sum_rank_dynkinTypeMultiset (h : B.IsSkewSymmetrizable)
     (hft : ∃ w : List K, TauCeti.IsFiniteType
       (matrixMutationWord (Function.Embedding.refl K) B w).cartanCompanion) :
@@ -289,7 +294,7 @@ private theorem exists_equiv_and_word_of_dynkinTypeMultiset_eq
     h₁.apply_eq_zero_of_connectedComponentMk_ne h₂.apply_eq_zero_of_connectedComponentMk_ne
     (Set.finite_range _) eC eBlk wC hwC
 
-/-- **General finite-type classification modulo mutation and relabelling.**
+/-- *General finite-type classification modulo mutation and relabelling.*
 Two finite-type skew-symmetrizable matrices are related by a mutation word and simultaneous
 relabelling iff their Dynkin-type multisets coincide. -/
 theorem exists_equiv_matrixMutationWord_eq_iff_dynkinTypeMultiset_eq

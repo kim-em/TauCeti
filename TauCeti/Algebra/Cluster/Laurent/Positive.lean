@@ -8,30 +8,33 @@ module
 public import TauCeti.Algebra.MvPolynomial.Laurent.Basic
 public import Mathlib.Algebra.MonoidAlgebra.MapDomain
 import TauCeti.Algebra.MonoidAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive Laurent polynomials with integral monoid-algebra coefficients
 
-For a monoid `P`, the natural-coefficient Laurent polynomials form a
-subsemiring of `LaurentRing (MonoidAlgebra ℤ P) K`. Its elements have nonnegative integer
-coefficients at every pair consisting of a Laurent exponent and a coefficient monomial.
-This is a condition on the unique finite expansion, rather than on an ambient field order.
+For a monoid $`P`, the natural-coefficient Laurent polynomials form a subsemiring of
+$`\operatorname{LaurentRing}(\operatorname{MonoidAlgebra}(\mathbb{Z}, P), K)`. Its elements have
+nonnegative integer coefficients at every pair consisting of a Laurent exponent and a coefficient
+monomial. This is a condition on the unique finite expansion, rather than on an ambient field order.
 
-`TauCeti.LaurentRing.natCoeffMap` includes natural-coefficient Laurent polynomials,
-`TauCeti.LaurentRing.positive` is its image subsemiring, and
-`TauCeti.LaurentRing.mem_positive_iff` characterizes membership by coefficient nonnegativity.
-Coefficient-monoid homomorphisms preserve positivity for arbitrary monoids and reflect it
-when injective. Variable renaming preserves positivity for commutative coefficient monoids,
-even when variables collide, and reflects it when the variable map is injective.
+{forward}`TauCeti.LaurentRing.natCoeffMap` includes natural-coefficient Laurent polynomials,
+{forward}`TauCeti.LaurentRing.positive` is its image subsemiring, and
+{forward}`TauCeti.LaurentRing.mem_positive_iff` characterizes membership by coefficient
+nonnegativity. Coefficient-monoid homomorphisms preserve positivity for arbitrary monoids and
+reflect it when injective. Variable renaming preserves positivity for commutative coefficient
+monoids, even when variables collide, and reflects it when the variable map is injective.
 
 This constructs the positive carrier and its transport; it asserts no positivity theorem
 for mutation-generated cluster variables.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras I: Foundations*, J. Amer. Math. Soc. 15
+* S. Fomin and A. Zelevinsky, _Cluster algebras I: Foundations_, J. Amer. Math. Soc. 15
   (2002), Introduction, for the group-ring Laurent setting and positivity conjecture.
-* K. Lee and R. Schiffler, *Positivity for cluster algebras*, Annals of Mathematics 182
+* K. Lee and R. Schiffler, _Positivity for cluster algebras_, Annals of Mathematics 182
   (2015), §2, Conjecture 2.6, for a later coefficientwise formulation.
 -/
 

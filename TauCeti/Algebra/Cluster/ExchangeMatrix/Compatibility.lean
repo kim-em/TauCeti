@@ -10,25 +10,28 @@ public import Mathlib.LinearAlgebra.Matrix.BilinearForm
 public import TauCeti.LinearAlgebra.Matrix.BilinearForm
 public import Mathlib.LinearAlgebra.Matrix.Rank
 import TauCeti.LinearAlgebra.Matrix.Dual.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Column compatibility and principal compatible pairs
 
-Column compatibility of an extended matrix `B` with a matrix `Λ` means that `BᵀΛ`
+Column compatibility of an extended matrix $`B` with a matrix $`\Lambda` means that $`B^T\Lambda`
 is diagonal on the mutable coordinates and vanishes on the frozen coordinates.
 The diagonal weights are separate from a positive skew-symmetrizer: they can vanish
-or be negative. For skew-symmetric `Λ` they satisfy the skew-symmetrizing identity
+or be negative. For skew-symmetric $`\Lambda` they satisfy the skew-symmetrizing identity
 on the principal block; over an integral domain, nonzero weights force the extended
 columns to be independent.
 
-Every square exchange matrix has a principal extension `(B; 1)` and a compatible
-integer alternating form with blocks `(0, -D; D, BᵀD)`, where `D` is its chosen
+Every square exchange matrix has a principal extension $`(B; 1)` and a compatible
+integer alternating form with blocks $`(0, -D; D, B^T D)`, where $`D` is its chosen
 positive symmetrizer. This construction does not require the original matrix to
 be invertible. It supplies the initial compatible pair for principal quantum seeds.
 
 ## References
 
-* A. Berenstein and A. Zelevinsky, *Quantum cluster algebras*, Advances in Mathematics
+* A. Berenstein and A. Zelevinsky, _Quantum cluster algebras_, Advances in Mathematics
   195 (2005), §3, Definition 3.1 and the principal-coefficient construction.
 -/
 
@@ -40,8 +43,9 @@ namespace Matrix
 
 variable {I K R : Type*} [Fintype I] [DecidableEq I] [CommRing R]
 
-/-- Column compatibility with weights `w`: `BᵀΛ` has entry `w k` at `(k, row k)`
-and zero elsewhere. The weights are not required to be positive or nonzero. -/
+/-- Column compatibility with weights {lean}`w`: $`B^T\Lambda` has entry $`w(k)` at
+{forward_lean}`(k, row k)` and zero elsewhere. The weights are not required to be positive or
+nonzero. -/
 def IsColumnCompatible (B : Matrix I K R) (row : K ↪ I) (Λ : Matrix I I R)
     (w : K → R) : Prop :=
   Bᵀ * Λ = of fun k i ↦ if row k = i then w k else 0
@@ -94,7 +98,7 @@ protected theorem reindex {I' K' : Type*} [Fintype I'] [DecidableEq I']
     simp [Equiv.eq_symm_apply, hr]
   simp [hr']
 
-/-- Contracting a compatible pair with `B` gives the weighted principal block. -/
+/-- Contracting a compatible pair with {lean}`B` gives the weighted principal block. -/
 theorem mul [Fintype K] [DecidableEq K] (h : B.IsColumnCompatible row Λ w) :
     (Bᵀ * Λ) * B = diagonal w * B.submatrix row id := by
   rw [h]
@@ -169,7 +173,7 @@ theorem principal_principalExtension : B.principalExtension.principal = B := by
   ext i j <;> simp
 
 /-- The canonical integral form for principal coefficients, with blocks
-`(0, -D; D, BᵀD)` for `D = diagonal B.symmetrizer`. -/
+$`(0, -D; D, B^T D)` for $`D` = {lean}`diagonal B.symmetrizer`. -/
 def principalForm : Matrix (K ⊕ K) (K ⊕ K) ℤ :=
   fromBlocks 0 (-diagonal B.symmetrizer) (diagonal B.symmetrizer)
     (of fun i j ↦ B.matrix j i * B.symmetrizer j)
@@ -191,7 +195,7 @@ theorem principalForm_inr_inl (i j : K) :
     B.principalForm (Sum.inr i) (Sum.inl j) = diagonal B.symmetrizer i j :=
   (rfl)
 
-/-- The frozen-frozen block has entries `b_{ji} d_j`. -/
+/-- The frozen-frozen block has entries $`b_{ji} d_j`. -/
 @[simp]
 theorem principalForm_inr_inr (i j : K) :
     B.principalForm (Sum.inr i) (Sum.inr j) = B.matrix j i * B.symmetrizer j :=
@@ -247,7 +251,7 @@ section Finite
 
 variable [Fintype K]
 
-/-- The lower-right block of the principal form is `BᵀD` in matrix notation. -/
+/-- The lower-right block of the principal form is $`B^TD` in matrix notation. -/
 theorem principalForm_eq_fromBlocks :
     B.principalForm = fromBlocks 0 (-diagonal B.symmetrizer) (diagonal B.symmetrizer)
       (B.matrixᵀ * diagonal B.symmetrizer) := by

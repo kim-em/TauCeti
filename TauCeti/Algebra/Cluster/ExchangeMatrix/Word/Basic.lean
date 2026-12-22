@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Cluster.ExchangeMatrix.Mutation.Basic
 public import TauCeti.Data.List.Involutive
 
+set_option doc.verso true
+
 /-!
 # Finite mutation words on exchange matrices
 
@@ -20,7 +22,7 @@ and block sums transport the whole pattern.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras IV: Coefficients*, Definition 2.4.
+* S. Fomin and A. Zelevinsky, _Cluster algebras IV: Coefficients_, Definition 2.4.
 -/
 
 public section
@@ -112,8 +114,8 @@ section ClassEquiv
 
 variable {K₁ K₂ : Type*} [DecidableEq K₁] [DecidableEq K₂]
 
-/-- Mutating the relabelled matrix `B.submatrix e e` along the relabelled word `w.map e.symm` is
-relabelling the mutation of `B` along `w`. -/
+/-- Mutating the relabelled matrix {lean}`B.submatrix e e` along the relabelled word
+{lean}`w.map e.symm` is relabelling the mutation of {lean}`B` along {lean}`w`. -/
 theorem matrixMutationWord_refl_submatrix_equiv_map_symm (e : K₁ ≃ K₂) (B : Matrix K₂ K₂ ℤ)
     (w : List K₂) :
     matrixMutationWord (Function.Embedding.refl K₁) (B.submatrix e e) (w.map e.symm) =

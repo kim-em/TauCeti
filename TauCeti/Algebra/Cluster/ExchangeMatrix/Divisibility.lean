@@ -13,6 +13,8 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.Order.Ring.PosPart.Int
 
+set_option doc.verso true
+
 /-!
 # Column divisibility under matrix mutation
 
@@ -30,7 +32,7 @@ index sets nor skew-symmetrizability, and apply to frozen rows as well as mutabl
 
 * Bai, Chen, Ding and Xu, *Generalized quantum cluster algebras: the Laurent
   phenomenon and upper bounds*, §2, for exchange degrees dividing integral columns.
-* T. Nakanishi and D. Rupel, *Companion cluster algebras to a generalized cluster algebra*, §3,
+* T. Nakanishi and D. Rupel, _Companion cluster algebras to a generalized cluster algebra_, §3,
   for degree-weighted matrix mutation.
 -/
 
@@ -93,8 +95,8 @@ theorem matrixMutationWord_column_eq_zero_iff (w : List K) :
     (∀ i, matrixMutationWord row B w i j = 0) ↔ ∀ i, B i j = 0 := by
   simpa using (dvd_matrixMutationWord_iff (row := row) (B := B) (d := 0) (j := j) w)
 
-/-- Exact mutation of divided columns. If each column `j` is divisible by its positive degree
-`r j`, then the divided matrix mutates with the factor `r k` in direction `k`.
+/-- Exact mutation of divided columns. If each column {lean}`j` is divisible by its positive degree
+{lean}`r j`, then the divided matrix mutates with the factor {lean}`r k` in direction {lean}`k`.
 
 Integer division here is exact, by the column divisibility hypotheses and their preservation
 under mutation. -/
@@ -149,7 +151,7 @@ theorem matrixMutationLeft_mulVec_dividedColumn [Fintype I] (r : K → ℤ)
 
 end
 
-/-! Unequal degrees `(3, 2)` and a frozen row give a nonzero correction, distinguishing the
+/-! Unequal degrees $`(3, 2)` and a frozen row give a nonzero correction, distinguishing the
 mutation degree from the degree of the output column. -/
 
 example :

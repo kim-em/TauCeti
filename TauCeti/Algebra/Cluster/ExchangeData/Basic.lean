@@ -16,27 +16,32 @@ import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 import TauCeti.Data.Fin.VecNotation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exchange data and polynomial state mutation
 
-*Exchange data* combine an extended exchange matrix `B` along `row : K ↪ I` with exchange
-polynomials `H_k` (`k ∈ K`) over `𝕂` whose positive degrees `r_k` divide the columns of `B`.
-Mutation in direction `k` with respect to a `CoefficientSystem` mutates `B`, reverses `H_k`, and
-dilates and normalizes every other `H_j` by `(H_k).dilationFactor (b_{kj} / r_j)`. On normalized
+_Exchange data_ combine an extended exchange matrix $`B` along
+$`\operatorname{row} : K \hookrightarrow I` with exchange polynomials $`H_k` ($`k \in K`) over
+$`\mathbb{K}` whose positive degrees $`r_k` divide the columns of $`B`. Mutation in direction $`k`
+with respect to a {forward_lean (ns := TauCeti.ExchangeData.IsNormalized)}`CoefficientSystem`
+mutates $`B`, reverses $`H_k`, and dilates and normalizes every other $`H_j` by
+{name}`TauCeti.ExchangePolynomial.dilationFactor` of $`H_k` at $`b_{kj} / r_j`. On normalized
 exchange data, state mutation is involutive and commutes with coefficient-system homomorphisms and
-index equivalences, with no finiteness assumption on `I` or `K`.
+index equivalences, with no finiteness assumption on $`I` or $`K`.
 
 Coefficient maps between different scalar rings commute with mutation and mutation words when they
 preserve normalization. This holds for every coefficient map between trivial coefficient systems.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras I: Foundations*, J. Amer. Math. Soc. 15 (2002),
+* S. Fomin and A. Zelevinsky, _Cluster algebras I: Foundations_, J. Amer. Math. Soc. 15 (2002),
   Definition 2.1 and §5.
 * L. Chekhov and M. Shapiro, *Teichmüller spaces of Riemann surfaces with orbifold points of
   arbitrary order and cluster variables*, Int. Math. Res. Not. 2014 (2014), (2.5).
-* T. Nakanishi, *Structure of seeds in generalized cluster algebras*, Pacific J. Math. 277 (2015),
+* T. Nakanishi, _Structure of seeds in generalized cluster algebras_, Pacific J. Math. 277 (2015),
   §2.
 -/
 
@@ -44,9 +49,9 @@ public section
 
 namespace TauCeti
 
-/-- *Exchange data* over `𝕂` along the mutable row embedding `row : K ↪ I`: an extended exchange
-matrix together with an exchange polynomial in each mutable direction whose formal degree divides
-every entry of its column. -/
+/-- _Exchange data_ over {lean}`𝕂` along the mutable row embedding {lean}`row : K ↪ I`: an extended
+exchange matrix together with an exchange polynomial in each mutable direction whose formal degree
+divides every entry of its column. -/
 @[ext]
 structure ExchangeData (𝕂 : Type*) [CommMonoidWithZero 𝕂] {I K : Type*} (row : K ↪ I) where
   /-- The extended exchange matrix with its principal-block symmetrizer. -/
@@ -89,15 +94,15 @@ theorem ofCoefficients_polynomial (B : ExchangeMatrix row) (r : K → ℕ) (hr :
       ExchangePolynomial.ofCoefficients (hr k) (a k) (hzero k) (hlast k) :=
   (rfl)
 
-/-- The divided column `β_k i = b_{ik} / r_k`, using exact integer division by
-`(polynomial k).degree`. -/
+/-- The divided column $`\beta_k i = b_{ik} / r_k`, using exact integer division by
+{lean}`(d.polynomial k).degree`. -/
 def dividedColumn (d : ExchangeData 𝕂 row) (k : K) (i : I) : ℤ :=
   d.exchange.matrix i k / ((d.polynomial k).degree : ℤ)
 
 theorem dividedColumn_def (d : ExchangeData 𝕂 row) (k : K) (i : I) :
     d.dividedColumn k i = d.exchange.matrix i k / ((d.polynomial k).degree : ℤ) := (rfl)
 
-/-- Equal exchange matrices and equal degrees in direction `k` give equal divided columns. -/
+/-- Equal exchange matrices and equal degrees in direction {lean}`k` give equal divided columns. -/
 theorem dividedColumn_congr {𝕂' : Type*} [CommMonoidWithZero 𝕂']
     (d : ExchangeData 𝕂 row) {d' : ExchangeData 𝕂' row} {k : K}
     (hm : d.exchange.matrix = d'.exchange.matrix)
@@ -174,20 +179,21 @@ theorem dividedColumn_neg_iff (d : ExchangeData 𝕂 row) (k : K) (i : I) :
   rw [← d.mul_dividedColumn k i, mul_neg_iff]
   simp [(d.degree_pos_int k).not_gt]
 
-/-- By skew-symmetrizability, a divided-column entry at `(row k, j)` is positive iff the
-transposed entry at `(row j, k)` is negative. -/
+/-- By skew-symmetrizability, a divided-column entry at {lean}`(row k, j)` is positive iff the
+transposed entry at {lean}`(row j, k)` is negative. -/
 theorem dividedColumn_row_pos_iff (d : ExchangeData 𝕂 row) (j k : K) :
     0 < d.dividedColumn j (row k) ↔ d.dividedColumn k (row j) < 0 := by
   rw [dividedColumn_pos_iff, dividedColumn_neg_iff]
   exact d.exchange.isSkewSymmetrizer.apply_pos_iff (i := k) (j := j)
 
-/-- A nonzero divided-column entry at `(row k, j)` forces the two mutable indices to differ. -/
+/-- A nonzero divided-column entry at {lean}`(row k, j)` forces the two mutable indices to differ.
+-/
 theorem ne_of_dividedColumn_row_ne_zero (d : ExchangeData 𝕂 row) {j k : K}
     (h : d.dividedColumn j (row k) ≠ 0) : j ≠ k := by
   rintro rfl
   exact h (d.dividedColumn_row_self j)
 
-/-- All exchange polynomials of `d` have normalizer `1` with respect to `c`. -/
+/-- All exchange polynomials of {lean}`d` have normalizer $`1` with respect to {lean}`c`. -/
 def IsNormalized (c : CoefficientSystem 𝕂 R) (d : ExchangeData 𝕂 row) : Prop :=
   ∀ k, c.normalizer (d.polynomial k) = 1
 
@@ -204,7 +210,7 @@ theorem isNormalized_trivial (d : ExchangeData R row) :
     d.IsNormalized (CoefficientSystem.trivial R) :=
   fun k ↦ CoefficientSystem.trivial_normalizer (d.polynomial k)
 
-/-- Canonical binary exchange data attached to `B`, carrying `1 + T` in every direction. -/
+/-- Canonical binary exchange data attached to {lean}`B`, carrying $`1 + T` in every direction. -/
 def binary (B : ExchangeMatrix row) : ExchangeData 𝕂 row where
   exchange := B
   polynomial _ := ExchangePolynomial.binary
@@ -224,7 +230,7 @@ theorem dividedColumn_binary (B : ExchangeMatrix row) (k : K) (i : I) :
   rw [dividedColumn_def, binary_exchange, binary_polynomial, ExchangePolynomial.degree_binary,
     Nat.cast_one, Int.ediv_one]
 
-/-- Binary exchange data: `H_k = 1 + T` (`ExchangePolynomial.binary`) in every direction. -/
+/-- Binary exchange data: $`H_k = 1 + T` ({name}`ExchangePolynomial.binary`) in every direction. -/
 def IsBinary (d : ExchangeData 𝕂 row) : Prop := ∀ k, d.polynomial k = ExchangePolynomial.binary
 
 theorem isBinary_iff {d : ExchangeData 𝕂 row} :
@@ -236,7 +242,8 @@ protected theorem IsBinary.apply {d : ExchangeData 𝕂 row} (hd : d.IsBinary) (
 @[simp]
 theorem isBinary_binary (B : ExchangeMatrix row) : (binary (𝕂 := 𝕂) B).IsBinary := fun _ ↦ rfl
 
-/-- The value `H_k(1) = ∑_{l=0}^{r_k} φ(h_{k,l})` of the `k`-th exchange polynomial in `R`. -/
+/-- The value $`H_k(1) = \sum_{l=0}^{r_k} \varphi(h_{k,l})` of the {lean}`k`-th exchange polynomial
+in {lean}`R`. -/
 def valueAtOne (c : CoefficientSystem 𝕂 R) (d : ExchangeData 𝕂 row) (k : K) : R :=
   ∑ l ∈ Finset.range ((d.polynomial k).degree + 1), c.toScalar ((d.polynomial k).coeff l)
 
@@ -245,8 +252,8 @@ theorem valueAtOne_def (c : CoefficientSystem 𝕂 R) (d : ExchangeData 𝕂 row
       ∑ l ∈ Finset.range ((d.polynomial k).degree + 1), c.toScalar ((d.polynomial k).coeff l) :=
   (rfl)
 
-/-- For a scaled binomial exchange polynomial `a (1 + y T)`, the value at one is
-`φ(a) * (1 + φ(y))`. -/
+/-- For a scaled binomial exchange polynomial $`a (1 + y T)`, the value at one is
+$`\varphi(a) \cdot (1 + \varphi(y))`. -/
 theorem valueAtOne_of_scale_binomial (c : CoefficientSystem 𝕂 R) (d : ExchangeData 𝕂 row)
     {k : K} (y a : 𝕂ˣ) (hk : d.polynomial k = (ExchangePolynomial.binomial y).scale a) :
     d.valueAtOne c k = c.toScalar (a : 𝕂) * (1 + c.toScalar (y : 𝕂)) := by
@@ -276,8 +283,9 @@ section MutatedPolynomial
 variable {𝕂 : Type*} [CommMonoidWithZero 𝕂] {R : Type*} [CommSemiring R]
   {I K : Type*} [DecidableEq K] {row : K ↪ I}
 
-/-- The exchange polynomials after mutation in direction `k`: reverse `H_k`, and for `j ≠ k` dilate
-`H_j` by `(H_k).dilationFactor (d.dividedColumn j (row k))` and normalize with `c`. -/
+/-- The exchange polynomials after mutation in direction {lean}`k`: reverse $`H_k`, and for
+$`j \ne k` dilate $`H_j` by {name}`TauCeti.ExchangePolynomial.dilationFactor` of $`H_k` at
+{lean}`d.dividedColumn j (row k)` and normalize with {lean}`c`. -/
 noncomputable def mutatedPolynomial (c : CoefficientSystem 𝕂 R) (d : ExchangeData 𝕂 row)
     (k j : K) : ExchangePolynomial 𝕂 :=
   if j = k then (d.polynomial k).reverse
@@ -316,7 +324,8 @@ theorem coeff_mutatedPolynomial_of_ne (c : CoefficientSystem 𝕂 R) (d : Exchan
   rw [mutatedPolynomial_of_ne c d hj]
   simp
 
-/-- Coordinate formula for mutated exchange polynomials in `CoefficientSystem.ofSemifield φ`. -/
+/-- Coordinate formula for mutated exchange polynomials in {lean}`CoefficientSystem.ofSemifield φ`.
+-/
 theorem coeff_mutatedPolynomial_ofSemifield_of_ne {F : Type*} [Semifield F]
     [Subsingleton (AddUnits F)] (φ : F →*₀ R) (d : ExchangeData F row) {k j : K} (hj : j ≠ k)
     (l : ℕ) :
@@ -341,7 +350,7 @@ section Mutation
 variable {𝕂 : Type*} [CommMonoidWithZero 𝕂] {R : Type*} [CommSemiring R]
   {I K : Type*} [DecidableEq I] [DecidableEq K] {row : K ↪ I}
 
-/-- Mutate exchange data in direction `k` with respect to the coefficient system `c`. -/
+/-- Mutate exchange data in direction {lean}`k` with respect to the coefficient system {lean}`c`. -/
 noncomputable def mutation (c : CoefficientSystem 𝕂 R) (d : ExchangeData 𝕂 row) (k : K) :
     ExchangeData 𝕂 row where
   exchange := d.exchange.mutation k
@@ -358,7 +367,7 @@ theorem mutation_exchange (c : CoefficientSystem 𝕂 R) (d : ExchangeData 𝕂 
 theorem mutation_polynomial (c : CoefficientSystem 𝕂 R) (d : ExchangeData 𝕂 row) (k : K) :
     (d.mutation c k).polynomial = d.mutatedPolynomial c k := (rfl)
 
-/-- Exact mutation formula for the divided columns `β_j i = b_{ij} / r_j`. -/
+/-- Exact mutation formula for the divided columns $`\beta_j i = b_{ij} / r_j`. -/
 theorem dividedColumn_mutation (c : CoefficientSystem 𝕂 R) (d : ExchangeData 𝕂 row)
     (k j : K) (i : I) :
     (d.mutation c k).dividedColumn j i =
@@ -386,7 +395,7 @@ protected theorem IsNormalized.mutation {c : CoefficientSystem 𝕂 R} {d : Exch
     (hd : d.IsNormalized c) (k : K) : (d.mutation c k).IsNormalized c := fun j ↦ by
   by_cases hj : j = k <;> simp [mutatedPolynomial, hj, hd k]
 
-/-- **Involutivity of state mutation**: mutating normalized exchange data twice in the same
+/-- *Involutivity of state mutation*: mutating normalized exchange data twice in the same
 direction recovers the original state. -/
 theorem mutation_mutation {c : CoefficientSystem 𝕂 R} {d : ExchangeData 𝕂 row}
     (hd : d.IsNormalized c) (k : K) : (d.mutation c k).mutation c k = d := by
@@ -422,7 +431,7 @@ theorem valueAtOne_mutation_of_matrix_row_eq_zero {c : CoefficientSystem 𝕂 R}
   · rw [valueAtOne_def, valueAtOne_def, mutation_polynomial,
       d.mutatedPolynomial_of_matrix_row_eq_zero c hj h0, hnorm.normalize_eq]
 
-/-- On normalized exchange data, every zero column keeps the same scalar value `H_j(1)` after any
+/-- On normalized exchange data, every zero column keeps the same scalar value $`H_j(1)` after any
 mutation. -/
 theorem valueAtOne_mutation_of_column_eq_zero {c : CoefficientSystem 𝕂 R}
     {d : ExchangeData 𝕂 row} (hd : d.IsNormalized c) {j : K}
@@ -534,7 +543,7 @@ variable {𝕂 𝕂' 𝕂'' : Type*} [CommMonoidWithZero 𝕂] [CommMonoidWithZe
   [CommMonoidWithZero 𝕂''] {R : Type*} [CommSemiring R]
   {I K : Type*} {row : K ↪ I}
 
-/-- Transport exchange data coefficientwise along `ψ : 𝕂 →*₀ 𝕂'`. -/
+/-- Transport exchange data coefficientwise along {lean}`ψ : 𝕂 →*₀ 𝕂'`. -/
 def map (ψ : 𝕂 →*₀ 𝕂') (d : ExchangeData 𝕂 row) : ExchangeData 𝕂' row where
   exchange := d.exchange
   polynomial k := (d.polynomial k).map ψ
@@ -607,9 +616,9 @@ theorem map_mutation_of_normalize [DecidableEq I] [DecidableEq K]
   · simp [mutatedPolynomial_self]
   · simp [mutatedPolynomial_of_ne _ _ hj, hf]
 
-/-- Mapping a mutated exchange polynomial in a different direction along `ψ : 𝕂 →*₀ 𝕂'` dilates
-`(d.polynomial j).map ψ` by the dilation factor of `(d.polynomial k).map ψ` and scales by the
-image of the normalizer. -/
+/-- Mapping a mutated exchange polynomial in a different direction along {lean}`ψ : 𝕂 →*₀ 𝕂'`
+dilates {lean}`(d.polynomial j).map ψ` by the dilation factor of {lean}`(d.polynomial k).map ψ` and
+scales by the image of the normalizer. -/
 theorem map_mutatedPolynomial_of_ne [DecidableEq K] (ψ : 𝕂 →*₀ 𝕂')
     (c : CoefficientSystem 𝕂 R) (d : ExchangeData 𝕂 row) {k j : K} (hj : j ≠ k) :
     (d.mutatedPolynomial c k j).map ψ =

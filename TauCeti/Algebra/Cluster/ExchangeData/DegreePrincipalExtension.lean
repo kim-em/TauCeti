@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Cluster.ExchangeData.Basic
 public import TauCeti.Algebra.Cluster.ExchangeMatrix.PrincipalDegrees
 public import TauCeti.Algebra.Cluster.ExchangeMatrix.Word.Rank
 
+set_option doc.verso true
+
 /-!
 # Degree-principal extensions of exchange data
 

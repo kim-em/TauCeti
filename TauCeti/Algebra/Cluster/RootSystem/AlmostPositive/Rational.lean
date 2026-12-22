@@ -7,19 +7,23 @@ module
 
 public import TauCeti.Algebra.Cluster.RootSystem.AlmostPositive
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Rational
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost-positive roots of the rational root system of a Dynkin type
 
-The rational root system of a valid Dynkin type `t` has `t.rank + t.numRoots / 2` almost-positive
-roots (`TauCeti.DynkinType.natCard_almostPosRoots_rationalBase`).
+The rational root system of a valid Dynkin type $`t` has
+{forward_lean (ns := TauCeti)}`(t : DynkinType).rank + t.numRoots / 2` almost-positive roots
+({forward}`TauCeti.DynkinType.natCard_almostPosRoots_rationalBase`).
 -/
 
 public section
 
 namespace TauCeti.DynkinType
 
-/-- The rational root system of a valid Dynkin type `t` has `t.rank + t.numRoots / 2`
+/-- The rational root system of a valid Dynkin type {lean}`t` has {lean}`t.rank + t.numRoots / 2`
 almost-positive roots. -/
 theorem natCard_almostPosRoots_rationalBase (t : DynkinType) (ht : t.Valid) :
     Nat.card (t.rationalBase ht).almostPosRoots = t.rank + t.numRoots / 2 := by

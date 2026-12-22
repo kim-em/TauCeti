@@ -10,23 +10,27 @@ public import TauCeti.LinearAlgebra.RootSystem.FiniteType.Diagram
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 
 import TauCeti.Algebra.Cluster.ExchangeMatrix.Symmetrizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The diagram graph of a skew-symmetrizable matrix
 
-For a skew-symmetrizable integer matrix `B`, the diagram graph `diagramGraph B.cartanCompanion`
-joins distinct `i` and `j` precisely when `B i j ≠ 0`: it is the support graph of `B`.
-Consequently every entry of `B` between vertices in distinct connected components vanishes.
+For a skew-symmetrizable integer matrix $`B`, the diagram graph
+$`\operatorname{diagramGraph}(\operatorname{cartanCompanion}(B))` joins distinct $`i` and $`j`
+precisely when $`B i j \ne 0`: it is the support graph of $`B`. Consequently every entry of $`B`
+between vertices in distinct connected components vanishes.
 
 ## Main results
 
-* `Matrix.IsSkewSymmetrizer.diagramGraph_cartanCompanion_adj_iff`: adjacency in
-  `diagramGraph B.cartanCompanion` is `B i j ≠ 0`.
-* `Matrix.IsSkewSymmetrizer.diagramGraph_cartanCompanion_eq_fromRel`:
-  `diagramGraph B.cartanCompanion = SimpleGraph.fromRel (fun i j ↦ B i j ≠ 0)`.
-* `Matrix.IsSkewSymmetrizer.apply_eq_zero_of_not_reachable` and
-  `Matrix.IsSkewSymmetrizer.apply_eq_zero_of_connectedComponentMk_ne`: entries between distinct
-  connected components vanish.
+* {forward}`Matrix.IsSkewSymmetrizer.diagramGraph_cartanCompanion_adj_iff`: adjacency in
+  $`\operatorname{diagramGraph}(\operatorname{cartanCompanion}(B))` is $`B i j \ne 0`.
+* {forward}`Matrix.IsSkewSymmetrizer.diagramGraph_cartanCompanion_eq_fromRel`:
+  $`\operatorname{diagramGraph}(\operatorname{cartanCompanion}(B)) = \operatorname{fromRel}(\lambda\, i\, j \mapsto B(i, j) \ne 0)`.
+* {forward}`Matrix.IsSkewSymmetrizer.apply_eq_zero_of_not_reachable` and
+  {forward}`Matrix.IsSkewSymmetrizer.apply_eq_zero_of_connectedComponentMk_ne`: entries between
+  distinct connected components vanish.
 -/
 
 public section
@@ -37,7 +41,7 @@ namespace Matrix.IsSkewSymmetrizer
 
 variable {K : Type*} [DecidableEq K] {B : Matrix K K ℤ} {s : K → ℤ}
 
-/-- Vertices are adjacent in `diagramGraph B.cartanCompanion` iff `B i j ≠ 0`. -/
+/-- Vertices are adjacent in {lean}`diagramGraph B.cartanCompanion` iff {lean}`B i j ≠ 0`. -/
 theorem diagramGraph_cartanCompanion_adj_iff (h : B.IsSkewSymmetrizer s) {i j : K} :
     (diagramGraph B.cartanCompanion).Adj i j ↔ B i j ≠ 0 := by
   rw [diagramGraph_adj]
@@ -47,20 +51,20 @@ theorem diagramGraph_cartanCompanion_adj_iff (h : B.IsSkewSymmetrizer s) {i j : 
     have hB' : B j i ≠ 0 := (h.apply_eq_zero_iff (i := i) (j := j)).not.mp hB
     simp [cartanCompanion_apply_of_ne _ (Ne.symm hij), hij, hB, hB']
 
-/-- The diagram graph of `B.cartanCompanion` is the nonzero-entry graph of `B`. -/
+/-- The diagram graph of {lean}`B.cartanCompanion` is the nonzero-entry graph of {lean}`B`. -/
 theorem diagramGraph_cartanCompanion_eq_fromRel (h : B.IsSkewSymmetrizer s) :
     diagramGraph B.cartanCompanion = SimpleGraph.fromRel (fun i j ↦ B i j ≠ 0) := by
   ext i j
   rw [h.diagramGraph_cartanCompanion_adj_iff, h.fromRel_adj_iff]
 
-/-- Entries of `B` between vertices that are not joined in `diagramGraph B.cartanCompanion`
-vanish. -/
+/-- Entries of {lean}`B` between vertices that are not joined in
+{lean}`diagramGraph B.cartanCompanion` vanish. -/
 theorem apply_eq_zero_of_not_reachable (h : B.IsSkewSymmetrizer s) {i j : K}
     (hnot : ¬(diagramGraph B.cartanCompanion).Reachable i j) : B i j = 0 :=
   by_contra fun hne ↦ hnot (h.diagramGraph_cartanCompanion_adj_iff.mpr hne).reachable
 
-/-- Entries of `B` between distinct connected components of `diagramGraph B.cartanCompanion`
-vanish. -/
+/-- Entries of {lean}`B` between distinct connected components of
+{lean}`diagramGraph B.cartanCompanion` vanish. -/
 theorem apply_eq_zero_of_connectedComponentMk_ne (h : B.IsSkewSymmetrizer s) {i j : K}
     (hij : (diagramGraph B.cartanCompanion).connectedComponentMk i ≠
       (diagramGraph B.cartanCompanion).connectedComponentMk j) : B i j = 0 :=

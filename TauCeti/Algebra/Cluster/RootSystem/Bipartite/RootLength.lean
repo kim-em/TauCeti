@@ -6,20 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Cluster.RootSystem.Bipartite.Orbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root lengths along bipartite orbits
 
-The bipartite reflections `τ_x` on the almost-positive roots of a base `b` preserve the canonical
-root form `P.RootForm` on each root, so the root length is constant along every
-`⟨τ_true, τ_false⟩`-orbit.
+The bipartite reflections $`\tau_x` on the almost-positive roots of a base $`b` preserve the
+canonical root form {name}`RootPairing.RootForm` of $`P` on each root, so the root length is
+constant along every $`\langle \tau_{\mathrm{true}}, \tau_{\mathrm{false}} \rangle`-orbit.
 
 ## Main results
 
-* `RootPairing.Base.rootForm_self_almostPosNegativeSimple`: `-α_i` has the length of `α_i`.
-* `RootPairing.Base.rootForm_self_bipartiteAlmostPosReflection`: `τ_x` preserves root lengths.
-* `RootPairing.Base.rootForm_self_apply_of_mem_closure_bipartiteAlmostPosReflection`: every
-  element of `⟨τ_true, τ_false⟩` preserves root lengths.
+* {forward}`RootPairing.Base.rootForm_self_almostPosNegativeSimple`: $`-\alpha_i` has the length of
+  $`\alpha_i`.
+* {forward}`RootPairing.Base.rootForm_self_bipartiteAlmostPosReflection`: $`\tau_x` preserves root
+  lengths.
+* {forward}`RootPairing.Base.rootForm_self_apply_of_mem_closure_bipartiteAlmostPosReflection`: every
+  element of $`\langle \tau_{\mathrm{true}}, \tau_{\mathrm{false}} \rangle` preserves root lengths.
 -/
 
 public noncomputable section
@@ -41,7 +46,7 @@ theorem rootForm_self_almostPosNegativeSimple (i : b.support) :
 
 variable [DecidableEq ι]
 
-/-- Each bipartite reflection `τ_x` preserves the root length of an almost-positive root. -/
+/-- Each bipartite reflection $`\tau_x` preserves the root length of an almost-positive root. -/
 @[simp]
 theorem rootForm_self_bipartiteAlmostPosReflection
     (c : (TauCeti.coxeterMatrixOfBase P b).graph.Coloring Bool) (x : Bool) (γ : b.almostPosRoots) :
@@ -57,7 +62,8 @@ theorem rootForm_self_bipartiteAlmostPosReflection
         rootForm_self_almostPosNegativeSimple, coe_almostPosSimple]
     · rw [b.bipartiteAlmostPosReflection_almostPosNegativeSimple_of_ne c hci]
 
-/-- Every element of `⟨τ_true, τ_false⟩` preserves the root length of an almost-positive root. -/
+/-- Every element of $`\langle \tau_{\mathrm{true}}, \tau_{\mathrm{false}} \rangle` preserves the
+root length of an almost-positive root. -/
 theorem rootForm_self_apply_of_mem_closure_bipartiteAlmostPosReflection
     (c : (TauCeti.coxeterMatrixOfBase P b).graph.Coloring Bool) {g : Equiv.Perm b.almostPosRoots}
     (hg : g ∈ Subgroup.closure

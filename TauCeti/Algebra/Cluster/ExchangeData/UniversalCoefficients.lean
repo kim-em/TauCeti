@@ -8,10 +8,12 @@ module
 public import TauCeti.Algebra.Cluster.ExchangeData.Basic
 public import TauCeti.Algebra.MvPolynomial.Laurent.Partial
 
+set_option doc.verso true
+
 /-!
 # Universal coefficients for polynomial exchange
 
-For prescribed degrees `r k`, take one integer polynomial variable for each coefficient
+For prescribed degrees $`r(k)`, take one integer polynomial variable for each coefficient
 of each exchange polynomial and invert the two endpoint variables in each direction.
 This partially Laurent ring is a domain. A family of exchange polynomials of those
 degrees over any commutative ring determines a unique specialization, since its endpoints
@@ -53,7 +55,7 @@ open LaurentRing
 
 variable {K : Type*} {r : K → ℕ}
 
-/-- The variable for a coefficient of the exchange polynomial in direction `k`. -/
+/-- The variable for a coefficient of the exchange polynomial in direction {lean}`k`. -/
 noncomputable def X (k : K) (l : Fin (r k + 1)) : UniversalCoefficientRing r :=
   toPartiallyLaurent (MvPolynomial.X ⟨k, l⟩)
 
@@ -73,7 +75,7 @@ theorem isUnit_X (k : K) (l : Fin (r k + 1))
     (hl : l.val = 0 ∨ l.val = r k) : IsUnit (X (r := r) k l) :=
   isUnit_toPartiallyLaurent_X ((mem_endpoints ⟨k, l⟩).2 hl)
 
-/-- The universal exchange polynomial of the prescribed degree in direction `k`. -/
+/-- The universal exchange polynomial of the prescribed degree in direction {lean}`k`. -/
 noncomputable def polynomial (r : K → ℕ) (hr : ∀ k, 0 < r k) (k : K) :
     ExchangePolynomial (UniversalCoefficientRing r) :=
   ExchangePolynomial.ofCoefficients (hr k) (X k)
@@ -105,7 +107,7 @@ theorem ringHom_ext {C : Type*} [Ring C] {f g : UniversalCoefficientRing r →+*
 variable {C D : Type*} [CommRing C] [CommRing D]
 
 /-- Send each universal coefficient to the corresponding coefficient in a family of the
-prescribed degrees over `C`. The two endpoint evaluations are units in `C`. -/
+prescribed degrees over {lean}`C`. The two endpoint evaluations are units in {lean}`C`. -/
 noncomputable def specialize (H : K → ExchangePolynomial C)
     (hH : ∀ k, (H k).degree = r k) : UniversalCoefficientRing r →+* C :=
   (partialAeval (R := ℤ) (fun i ↦ (H i.1).coeff i.2.val) (by
@@ -115,7 +117,7 @@ noncomputable def specialize (H : K → ExchangePolynomial C)
     · exact h.symm ▸ (H k).isUnit_coeff_zero
     · exact (h.trans (hH k).symm).symm ▸ (H k).isUnit_coeff_degree)).toRingHom
 
-/-- The scalar algebra on the coefficient ring `C` induced by coefficient specialization. -/
+/-- The scalar algebra on the coefficient ring {lean}`C` induced by coefficient specialization. -/
 noncomputable abbrev specializationAlgebra (H : K → ExchangePolynomial C)
     (hdeg : ∀ k, (H k).degree = r k) : Algebra (UniversalCoefficientRing r) C :=
   (specialize H hdeg).toAlgebra

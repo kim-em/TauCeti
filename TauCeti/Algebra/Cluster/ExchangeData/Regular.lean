@@ -14,13 +14,15 @@ import TauCeti.Algebra.MonoidAlgebra.Basic
 import TauCeti.Algebra.MonoidAlgebra.CosetBasis
 import TauCeti.Algebra.Polynomial.Laurent.Regular
 
+set_option doc.verso true
+
 /-!
 # Regular exchange numerators
 
-For a nonzero exchange column, the polynomial in the divided-column monomial is regular
-over any commutative ring, including rings with zero divisors. For a zero column the only
-condition is regularity of the polynomial's scalar value at one. Over the group ring `ℤ[P]`
-of a coefficient semifield, every exchange numerator is regular.
+For a nonzero exchange column, the polynomial in the divided-column monomial is regular over any
+commutative ring, including rings with zero divisors. For a zero column the only condition is
+regularity of the polynomial's scalar value at one. Over the group ring $`\mathbb{Z}[P]` of a
+coefficient semifield, every exchange numerator is regular.
 -/
 
 public section
@@ -95,8 +97,8 @@ section CoefficientSemifield
 
 variable {P I K : Type*} [CoefficientSemifield P] [Finite I] {row : K ↪ I}
 
-/-- Over the group ring `ℤ[P]` of a coefficient semifield `P`, every exchange numerator is
-regular. -/
+/-- Over the group ring $`\mathbb{Z}[P]` of a coefficient semifield {lean}`P`, every exchange
+numerator is regular. -/
 theorem isRegular_exchangeNumerator_ofCoefficientSemifield
     (d : ExchangeData (WithZero P) row) (k : K) :
     IsRegular (d.exchangeNumerator

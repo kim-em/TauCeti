@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Cluster.ExchangeMatrix.Compatibility
 public import TauCeti.Algebra.Cluster.ExchangeMatrix.Word.Basic
 
+set_option doc.verso true
+
 /-!
 # Principal exchange matrices along mutation words
 
@@ -16,7 +18,7 @@ columns mutate using the corresponding mutable row of the exchange matrix.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras IV: Coefficients*, §3.
+* S. Fomin and A. Zelevinsky, _Cluster algebras IV: Coefficients_, §3.
 -/
 
 public section
@@ -55,7 +57,7 @@ theorem principalExtension_mutationWord_matrix_eq_fromRows (w : List K) :
       congrArg (fun M : Matrix K K ℤ ↦ M i j) hm
   · simp [cMatrix_apply]
 
-/-- Mutating in direction `k` negates the corresponding c-vector. -/
+/-- Mutating in direction {lean}`k` negates the corresponding c-vector. -/
 @[simp]
 theorem cMatrix_col_append_singleton_self (w : List K) (k : K) :
     (B.cMatrix (w ++ [k])).col k = -(B.cMatrix w).col k := by
@@ -63,7 +65,7 @@ theorem cMatrix_col_append_singleton_self (w : List K) (k : K) :
   simp only [col_apply, Pi.neg_apply, cMatrix_apply, mutationWord_append, mutationWord_cons,
     mutationWord_nil, mutation_matrix, matrixMutation_apply_col]
 
-/-- The first mutation in direction `k` turns the `k`-th c-vector into `-e_k`. -/
+/-- The first mutation in direction {lean}`k` turns the {lean}`k`-th c-vector into $`-e_k`. -/
 theorem cMatrix_col_singleton_self (k : K) :
     (B.cMatrix [k]).col k = -Pi.single k 1 := by
   have h := B.cMatrix_col_append_singleton_self [] k

@@ -15,42 +15,50 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-type Cartan companions, 2-finiteness, and determinant invariance
 
 This file applies the mutation invariance of positive definite quasi-Cartan companions and
-chordless-cycle orientation from `TauCeti.Algebra.Cluster.ExchangeMatrix.QuasiCartan.Orientation`
-to deduce that every finite-rank skew-symmetrizable integer matrix whose mutation class contains a
-matrix with a finite-type Cartan companion is 2-finite. The same mutation induction also tracks
-the quasi-Cartan determinant, which together with sign-conjugacy on acyclic diagrams
-(`TauCeti.Algebra.Cluster.ExchangeMatrix.QuasiCartan.Acyclic`) gives determinant equality between
-a finite-type Cartan companion and any mutation-equivalent Cartan companion with an acyclic
+chordless-cycle orientation from
+{module}`TauCeti.Algebra.Cluster.ExchangeMatrix.QuasiCartan.Orientation` to deduce that every
+finite-rank skew-symmetrizable integer matrix whose mutation class contains a matrix with a
+finite-type Cartan companion is 2-finite. The same mutation induction also tracks the quasi-Cartan
+determinant, which together with sign-conjugacy on acyclic diagrams
+({module}`TauCeti.Algebra.Cluster.ExchangeMatrix.QuasiCartan.Acyclic`) gives determinant equality
+between a finite-type Cartan companion and any mutation-equivalent Cartan companion with an acyclic
 diagram.
 
 ## Main results
 
-* `Matrix.IsSkewSymmetrizer.posDef_symmetrization_cartanCompanion_of_isFiniteType`: a finite-type
-  Cartan companion `B.cartanCompanion` has positive definite symmetrization under any positive
-  skew-symmetrizer `s` of `B`.
-* `Matrix.IsSkewSymmetrizer.exists_posDef_isQuasiCartanCompanion_matrixMutationWord`: every matrix
-  in the mutation class of `B` admits a positive definite quasi-Cartan companion and has all
-  chordless cycles coherently oriented when `B.cartanCompanion` is of finite type.
-* `Matrix.IsSkewSymmetrizer.isTwoFinite_diagram_of_isFiniteType`: if `B.cartanCompanion` is of
-  finite type, then `h.diagram` is 2-finite.
-* `Matrix.IsSkewSymmetrizer.forall_abs_matrixMutationWord_mul_le_three_of_exists_isFiniteType` and
-  `TauCeti.ExchangeMatrix.forall_abs_matrixMutationWord_mul_le_three_of_exists_isFiniteType`:
-  if some matrix in the mutation class of `B` has a finite-type Cartan companion, then every matrix
-  in the mutation class satisfies `|B' i j * B' j i| ≤ 3` for all `i ≠ j`.
-* `Matrix.IsSkewSymmetrizer.det_cartanCompanion_matrixMutationWord_eq`: if `B.cartanCompanion` is
-  of finite type and a mutation word takes `B` to a matrix whose Cartan companion has an acyclic
-  diagram, then the two Cartan companions have the same determinant.
+* {forward}`Matrix.IsSkewSymmetrizer.posDef_symmetrization_cartanCompanion_of_isFiniteType`: a
+  finite-type Cartan companion {name}`Matrix.cartanCompanion` of $`B` has positive definite
+  symmetrization under any positive skew-symmetrizer $`s` of $`B`.
+* {forward}`Matrix.IsSkewSymmetrizer.exists_posDef_isQuasiCartanCompanion_matrixMutationWord`: every
+  matrix in the mutation class of $`B` admits a positive definite quasi-Cartan companion and has all
+  chordless cycles coherently oriented when {name}`Matrix.cartanCompanion` of $`B` is of finite
+  type.
+* {forward}`Matrix.IsSkewSymmetrizer.isTwoFinite_diagram_of_isFiniteType`: if
+  {name}`Matrix.cartanCompanion` of $`B` is of finite type, then
+  {name}`Matrix.IsSkewSymmetrizer.diagram` of $`h` is 2-finite.
+* {forward}`Matrix.IsSkewSymmetrizer.forall_abs_matrixMutationWord_mul_le_three_of_exists_isFiniteType`
+  and
+  {forward}`TauCeti.ExchangeMatrix.forall_abs_matrixMutationWord_mul_le_three_of_exists_isFiniteType`:
+  if some matrix in the mutation class of $`B` has a finite-type Cartan companion, then every matrix
+  in the mutation class satisfies $`|B'(i, j) \cdot B'(j, i)| \le 3` for all $`i \ne j`.
+* {forward}`Matrix.IsSkewSymmetrizer.det_cartanCompanion_matrixMutationWord_eq`: if
+  {name}`Matrix.cartanCompanion` of $`B` is of finite type and a mutation word takes $`B` to a
+  matrix whose Cartan companion has an acyclic diagram, then the two Cartan companions have the same
+  determinant.
 
 ## References
 
 * M. Barot, C. Geiss, and A. Zelevinsky, *Cluster algebras of finite type and positive
   symmetrizable matrices*, J. London Math. Soc. (2) 73 (2006), 545–564.
-* S. Fomin and A. Zelevinsky, *Cluster algebras II: Finite type classification*,
+* S. Fomin and A. Zelevinsky, _Cluster algebras II: Finite type classification_,
   Invent. Math. 154 (2003), 63–121, Theorem 1.8.
 -/
 
@@ -144,8 +152,9 @@ private theorem symmetrization_cartanCompanion_posDef_of_exists [Finite K] [Deci
     ⟨G.connectedComponentMk i₀, Finset.mem_univ _, mul_pos (hc_pos _) (hpd.dotProduct_mulVec_pos
       (Function.ne_iff.mpr ⟨i₀, by simpa [G] using hi₀⟩))⟩
 
-/-- If `B.cartanCompanion` is of finite type, then the symmetrization of `B.cartanCompanion` by
-any positive skew-symmetrizer `s` of `B` is positive definite. -/
+/-- If {lean}`B.cartanCompanion` is of finite type, then the symmetrization of
+{lean}`B.cartanCompanion` by any positive skew-symmetrizer {lean}`s` of {lean}`B` is positive
+definite. -/
 theorem posDef_symmetrization_cartanCompanion_of_isFiniteType [DecidableEq K]
     (h : B.IsSkewSymmetrizer s) (hft : TauCeti.IsFiniteType B.cartanCompanion) :
     (Matrix.of fun i j ↦ (s i : ℚ) * (B.cartanCompanion i j : ℚ)).PosDef := by
@@ -185,8 +194,8 @@ private theorem exists_posDef_isQuasiCartanCompanion_matrixMutationWord_aux [Fin
       ← h.diagram_matrixMutation k, ← (h.matrixMutation k).diagram_matrixMutationWord w]
     exact hori''
 
-/-- Start the mutation induction `exists_posDef_isQuasiCartanCompanion_matrixMutationWord_aux` at
-`B.cartanCompanion`, whose invariants hold when it is of finite type. -/
+/-- Start the mutation induction {name}`exists_posDef_isQuasiCartanCompanion_matrixMutationWord_aux`
+at {lean}`B.cartanCompanion`, whose invariants hold when it is of finite type. -/
 private theorem exists_posDef_isQuasiCartanCompanion_matrixMutationWord_of_isFiniteType
     [Fintype K] [DecidableEq K] (h : B.IsSkewSymmetrizer s)
     (hft : TauCeti.IsFiniteType B.cartanCompanion) (w : List K) :
@@ -200,8 +209,9 @@ private theorem exists_posDef_isQuasiCartanCompanion_matrixMutationWord_of_isFin
     (ExchangeDiagram.AllChordlessCyclesOriented.of_isAcyclic
       (h.diagram_graph ▸ hft.isAcyclic_diagramGraph))
 
-/-- If `B.cartanCompanion` is of finite type, every matrix in the mutation class of `B` admits a
-positive definite quasi-Cartan companion and has all chordless cycles coherently oriented. -/
+/-- If {lean}`B.cartanCompanion` is of finite type, every matrix in the mutation class of {lean}`B`
+admits a positive definite quasi-Cartan companion and has all chordless cycles coherently oriented.
+-/
 theorem exists_posDef_isQuasiCartanCompanion_matrixMutationWord [DecidableEq K]
     (h : B.IsSkewSymmetrizer s) (hft : TauCeti.IsFiniteType B.cartanCompanion) (w : List K) :
     ∃ A, (matrixMutationWord (Function.Embedding.refl K) B w).IsQuasiCartanCompanion s A ∧
@@ -222,8 +232,8 @@ theorem isTwoFinite_diagram_of_isFiniteType [DecidableEq K] (h : B.IsSkewSymmetr
   obtain ⟨A, hA, hpd, _⟩ := h.exists_posDef_isQuasiCartanCompanion_matrixMutationWord hft w
   exact hA.abs_mul_le_three_of_posDef (h.matrixMutationWord w) hpd hij
 
-/-- If some matrix in the mutation class of `B` has a finite-type Cartan companion, then every
-matrix in the mutation class satisfies `|B' i j * B' j i| ≤ 3` for all `i ≠ j`.
+/-- If some matrix in the mutation class of {lean}`B` has a finite-type Cartan companion, then every
+matrix in the mutation class satisfies $`|B'(i, j) \cdot B'(j, i)| \le 3` for all $`i \ne j`.
 This is the implication (2) ⇒ (3) of Barot–Geiss–Zelevinsky, Theorem 1.1. -/
 theorem forall_abs_matrixMutationWord_mul_le_three_of_exists_isFiniteType [DecidableEq K]
     (h : B.IsSkewSymmetrizer s)
@@ -249,9 +259,9 @@ section AcyclicMutationDeterminant
 
 variable {K : Type*} [Fintype K] [DecidableEq K] {B : Matrix K K ℤ} {s : K → ℤ}
 
-/-- If `B` has a finite-type Cartan companion and a mutation word `w` reaches a matrix whose
-Cartan companion has an acyclic diagram, then the mutated Cartan companion has the same determinant
-as `B.cartanCompanion`. -/
+/-- If {lean}`B` has a finite-type Cartan companion and a mutation word {lean}`w` reaches a matrix
+whose Cartan companion has an acyclic diagram, then the mutated Cartan companion has the same
+determinant as {lean}`B.cartanCompanion`. -/
 theorem det_cartanCompanion_matrixMutationWord_eq (h : B.IsSkewSymmetrizer s)
     (hft : TauCeti.IsFiniteType B.cartanCompanion) (w : List K)
     (hacyc : (diagramGraph
@@ -269,9 +279,9 @@ end Matrix.IsSkewSymmetrizer
 
 namespace TauCeti.ExchangeMatrix
 
-/-- If some matrix in the mutation class of a square exchange matrix `B` has a finite-type Cartan
-companion, then every matrix in the mutation class satisfies `|B' i j * B' j i| ≤ 3` for all
-`i ≠ j`. -/
+/-- If some matrix in the mutation class of a square exchange matrix {lean}`B` has a finite-type
+Cartan companion, then every matrix in the mutation class satisfies
+$`|B'(i, j) \cdot B'(j, i)| \le 3` for all $`i \ne j`. -/
 theorem forall_abs_matrixMutationWord_mul_le_three_of_exists_isFiniteType {K : Type*}
     [DecidableEq K] (B : ExchangeMatrix (Function.Embedding.refl K))
     (hft : ∃ w, TauCeti.IsFiniteType

@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Polynomial.OfFn
 public import Mathlib.Algebra.Polynomial.Reverse
 public import Mathlib.Algebra.Polynomial.Eval.Degree
 
+set_option doc.verso true
+
 /-!
 # Realizing exchange polynomials over semirings
 
@@ -20,8 +22,9 @@ ones, and over a nontrivial semiring its degree is exactly the specified degree.
 dilation and scaling agree with polynomial reflection, substitution and constant multiplication.
 Evaluation therefore uses Mathlib's polynomial evaluation, including its functoriality laws.
 
-The specified degree survives arbitrary coefficient maps, including maps to the zero semiring;
-the comparison with `natDegree` requires a nontrivial coefficient semiring.
+The specified degree survives arbitrary coefficient maps, including maps to the zero semiring; the
+comparison with {name (full := Polynomial.natDegree)}`natDegree` requires a nontrivial coefficient
+semiring.
 
 The exchange coefficient conventions follow Nakanishi, *Structure of seeds in generalized
 cluster algebras*, Definition 2.2 and (2.5)–(2.6).
@@ -147,7 +150,7 @@ def _root_.Polynomial.toExchangePolynomial (p : R[X]) (hpos : 0 < p.natDegree)
     rfl
 
 /-- Recover an exchange polynomial from its realization, given any proofs of positive degree
-`0 < H.toPolynomial.natDegree` and of the unit endpoint conditions. -/
+{lean}`0 < H.toPolynomial.natDegree` and of the unit endpoint conditions. -/
 @[simp↓] theorem toExchangePolynomial_toPolynomial (H : ExchangePolynomial R)
     (hpos : 0 < H.toPolynomial.natDegree) (h0 : IsUnit (H.toPolynomial.coeff 0))
     (hr : IsUnit H.toPolynomial.leadingCoeff) :
@@ -177,7 +180,7 @@ end Map
   · simp [coeff_reflect, revAt_eq_self_of_lt (by omega : H.degree < i), hi,
       H.coeff_eq_zero i (by omega)]
 
-/-- Realizing an exchange polynomial reversal agrees with `Polynomial.reverse`, including over
+/-- Realizing an exchange polynomial reversal agrees with {name}`Polynomial.reverse`, including over
  the zero semiring. -/
 theorem toPolynomial_reverse_eq_reverse (H : ExchangePolynomial R) :
     H.reverse.toPolynomial = H.toPolynomial.reverse := by
@@ -185,7 +188,7 @@ theorem toPolynomial_reverse_eq_reverse (H : ExchangePolynomial R) :
   · exact Subsingleton.elim _ _
   simp only [toPolynomial_reverse, Polynomial.reverse, natDegree_toPolynomial]
 
-/-- Unit dilation realizes substitution `T ↦ κ T`. -/
+/-- Unit dilation realizes substitution $`T \mapsto \kappa T`. -/
 @[simp] theorem toPolynomial_dilate (H : ExchangePolynomial R) (κ : Rˣ) :
     (H.dilate κ).toPolynomial = H.toPolynomial.comp (C (κ : R) * X) := by
   ext i

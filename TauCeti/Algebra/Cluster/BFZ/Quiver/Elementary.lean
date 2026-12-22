@@ -9,23 +9,27 @@ public import TauCeti.Algebra.Cluster.BFZ.Successor
 public import TauCeti.Algebra.Cluster.IceQuiver.Amalgamation
 
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary BFZ quivers and vertex embeddings
 
-For each signed letter `l : I ⊕ I` and symmetrizable integer matrix `A` with positive weights `s`
-satisfying `s i * A j i = s j * A i j`, Goncharov–Shen's all-frozen elementary quiver `J_∘(l)`
-has two vertices of colour `Sum.elim id id l` (at levels `0` and `1`, joined by an arrow of
-weight `±1`) and one level-zero vertex of every other colour. Half-arrows join a level-zero
-vertex of another colour to the two letter-colour vertices when the corresponding off-diagonal
-Cartan entries are nonzero.
+For each signed letter $`l : I \oplus I` and symmetrizable integer matrix $`A` with positive weights
+$`s` satisfying $`s(i) \cdot A(j, i) = s(j) \cdot A(i, j)`, Goncharov–Shen's all-frozen elementary
+quiver {forward_lean}`J_∘(l)` has two vertices of colour {forward_lean}`Sum.elim id id l` (at levels
+$`0` and $`1`, joined by an arrow of weight $`\pm1`) and one level-zero vertex of every other
+colour. Half-arrows join a level-zero vertex of another colour to the two letter-colour vertices
+when the corresponding off-diagonal Cartan entries are nonzero.
 
-Amalgamating `J_∘(w[a])` along a double word `w : List (I ⊕ I)` via `List.bfzLetterVertexEmb`
-identifies successive boundary vertices of each colour and yields `List.bfzFrozenQuiver`.
+Amalgamating $`J_\circ(w[a])` along a double word {forward_lean (ns := List)}`(w : List (I ⊕ I))`
+via {forward}`List.bfzLetterVertexEmb` identifies successive boundary vertices of each colour and
+yields {forward}`List.bfzFrozenQuiver`.
 
 ## References
 
-* V. Fock and A. Goncharov, *Cluster X-varieties, amalgamation, and Poisson–Lie groups*,
+* V. Fock and A. Goncharov, _Cluster X-varieties, amalgamation, and Poisson–Lie groups_,
   Algebra, Arithmetic, and Geometry (2009), §3.2.
 * A. Goncharov and L. Shen, *Quantum geometry of moduli spaces of local systems and
   representation theory*, §11.2.1.
@@ -41,9 +45,9 @@ variable {I : Type*} [DecidableEq I]
 
 /-! ### Elementary all-frozen quivers -/
 
-/-- The rational full matrix of the all-frozen elementary quiver `J_∘(l)` associated to a single
-signed letter `l : I ⊕ I` and integer matrix `A` (Goncharov–Shen, §11.2.1, transposed to the
-column convention). -/
+/-- The rational full matrix of the all-frozen elementary quiver {forward_lean}`J_∘(l)` associated
+to a single signed letter $`l : I \oplus I` and integer matrix {lean}`A` (Goncharov–Shen, §11.2.1,
+transposed to the column convention). -/
 def bfzElementaryFullMatrix (A : Matrix I I ℤ) (l : I ⊕ I) :
     Matrix [l].BfzVertex [l].BfzVertex ℚ :=
   fun u v ↦
@@ -107,8 +111,9 @@ private theorem bfzElementary_weight_mul_eq_ne (A : Matrix I I ℤ) (s : I → �
     _ = -((s v.color : ℚ) * ((if l.isLeft then (1 : ℚ) else -1) * ((u.level : ℚ) - 1 / 2) *
           (A k v.color : ℚ))) := by ring
 
-/-- The elementary full matrix satisfies weighted skew-symmetry for positive weights `s`
-symmetrizing `A`. Since there are no mutable vertices, row and column integrality are vacuous. -/
+/-- The elementary full matrix satisfies weighted skew-symmetry for positive weights {lean}`s`
+symmetrizing {lean}`A`. Since there are no mutable vertices, row and column integrality are vacuous.
+-/
 theorem isFullMatrix_bfzElementaryFullMatrix (A : Matrix I I ℤ) (s : I → ℤ)
     (hs : ∀ i, 0 < s i) (hAs : ∀ i j, s i * A j i = s j * A i j) (l : I ⊕ I) :
     WeightedIceQuiver.IsFullMatrix (Function.Embedding.ofIsEmpty : Empty ↪ [l].BfzVertex)
@@ -125,7 +130,8 @@ theorem isFullMatrix_bfzElementaryFullMatrix (A : Matrix I I ℤ) (s : I → ℤ
       bfzElementaryFullMatrix_apply_of_color_ne A l hv hu]
     simp
 
-/-- The all-frozen elementary weighted ice quiver `J_∘(l)` for a single signed letter `l`. -/
+/-- The all-frozen elementary weighted ice quiver {forward_lean}`J_∘(l)` for a single signed letter
+{lean}`l`. -/
 noncomputable def bfzElementaryQuiver (A : Matrix I I ℤ) (s : I → ℤ)
     (hs : ∀ i, 0 < s i) (hAs : ∀ i j, s i * A j i = s j * A i j) (l : I ⊕ I) :
     WeightedIceQuiver (Function.Embedding.ofIsEmpty : Empty ↪ [l].BfzVertex) :=
@@ -156,8 +162,9 @@ variable {I : Type*} [DecidableEq I]
 
 /-! ### Vertex embeddings and boundary identifications -/
 
-/-- Embed the vertices of the `a`-th elementary factor `[w[a]]` into the vertices of `w` by
-shifting levels by the number of occurrences of that colour to the left of `a`. -/
+/-- Embed the vertices of the {lean}`a`-th elementary factor $`[w[a]]` into the vertices of
+{lean}`w` by shifting levels by the number of occurrences of that colour to the left of {lean}`a`.
+-/
 def bfzLetterVertexEmb (w : List (I ⊕ I)) (a : Fin w.length) :
     [w[a.val]].BfzVertex ↪ w.BfzVertex where
   toFun u := ⟨u.color, (w.take a).bfzColorCount u.color + u.level, by
@@ -173,13 +180,14 @@ def bfzLetterVertexEmb (w : List (I ⊕ I)) (a : Fin w.length) :
     rw [hc] at hl
     exact ⟨hc, Nat.add_left_cancel hl⟩
 
-/-- Embedding a factor vertex into `w` preserves its colour. -/
+/-- Embedding a factor vertex into {lean}`w` preserves its colour. -/
 @[simp]
 theorem color_bfzLetterVertexEmb (w : List (I ⊕ I)) (a : Fin w.length)
     (u : [w[a.val]].BfzVertex) :
     (w.bfzLetterVertexEmb a u).color = u.color := (rfl)
 
-/-- Embedding a factor vertex into `w` shifts its level by the prefix colour count before `a`. -/
+/-- Embedding a factor vertex into {lean}`w` shifts its level by the prefix colour count before
+{lean}`a`. -/
 @[simp]
 theorem level_bfzLetterVertexEmb (w : List (I ⊕ I)) (a : Fin w.length)
     (u : [w[a.val]].BfzVertex) :
@@ -212,7 +220,7 @@ theorem bfzLetterVertexEmb_eq_iff (w : List (I ⊕ I)) (a : Fin w.length)
   · rintro ⟨hc, hl⟩; exact ⟨hc, by rw [← hc]; exact hl⟩
   · rintro ⟨hc, hl⟩; exact ⟨hc, by rw [hc]; exact hl⟩
 
-/-- The elementary factor at `a` covers the levels between the prefix colour counts
+/-- The elementary factor at {lean}`a` covers the levels between the prefix colour counts
 immediately before and after that letter, including both endpoints. -/
 theorem mem_range_bfzLetterVertexEmb_iff (w : List (I ⊕ I)) (a : Fin w.length)
     (u : w.BfzVertex) :
@@ -247,8 +255,8 @@ private theorem eq_ofPrefix_of_wordPrefix_length_eq (w : List (I ⊕ I)) {u : w.
   BfzVertex.eq_of_wordPrefix_length_eq hu
     (hlen.trans (ofPrefix_take_getElem_wordPrefix_length w a).symm)
 
-/-- The level-`1` vertex of the `a`-th elementary factor maps to the positive-level vertex of `w`
-whose prefix ends at index `a`. -/
+/-- The level-$`1` vertex of the {lean}`a`-th elementary factor maps to the positive-level vertex of
+{lean}`w` whose prefix ends at index {lean}`a`. -/
 theorem bfzLetterVertexEmb_level_one_eq_iff (w : List (I ⊕ I)) (a : Fin w.length)
     (x : [w[a]].BfzVertex) (hx : x.color = Sum.elim id id w[a] ∧ x.level = 1) (u : w.BfzVertex) :
     w.bfzLetterVertexEmb a x = u ↔ 0 < u.level ∧ u.wordPrefix.length = a.val + 1 := by
@@ -266,8 +274,8 @@ theorem bfzLetterVertexEmb_level_one_eq_iff (w : List (I ⊕ I)) (a : Fin w.leng
   · rintro ⟨hu, hlen⟩
     exact (eq_ofPrefix_of_wordPrefix_length_eq w hu hlen).symm
 
-/-- The level-`0` vertex of colour `w[a]` in the `a`-th elementary factor maps to the vertex of
-`w` whose successor has prefix ending at index `a`. -/
+/-- The level-$`0` vertex of colour $`w[a]` in the {lean}`a`-th elementary factor maps to the vertex
+of {lean}`w` whose successor has prefix ending at index {lean}`a`. -/
 theorem bfzLetterVertexEmb_level_zero_of_color_eq_iff (w : List (I ⊕ I)) (a : Fin w.length)
     (x : [w[a]].BfzVertex) (hx : x.color = Sum.elim id id w[a] ∧ x.level = 0) (u : w.BfzVertex) :
     w.bfzLetterVertexEmb a x = u ↔ u.successorPrefixLength = WithTop.some (a.val + 1) := by
@@ -302,8 +310,8 @@ theorem bfzLetterVertexEmb_level_zero_of_color_eq_iff (w : List (I ⊕ I)) (a : 
       rw [hc]
       omega
 
-/-- A positive-level vertex whose prefix ends at index `a` is the image of the right boundary
-of the letter at `a` in that letter's colour. -/
+/-- A positive-level vertex whose prefix ends at index {lean}`a` is the image of the right boundary
+of the letter at {lean}`a` in that letter's colour. -/
 theorem mem_range_bfzLetterVertexEmb_of_wordPrefix_length_eq (w : List (I ⊕ I))
     (a : Fin w.length) {v : w.BfzVertex} (hv : 0 < v.level)
     (h : v.wordPrefix.length = a.val + 1) :
@@ -311,8 +319,8 @@ theorem mem_range_bfzLetterVertexEmb_of_wordPrefix_length_eq (w : List (I ⊕ I)
   refine ⟨[w[a]].bfzRightBoundary (Sum.elim id id w[a]), ?_⟩
   exact (bfzLetterVertexEmb_level_one_eq_iff w a _ (by simp) v).2 ⟨hv, h⟩
 
-/-- A vertex whose successor's prefix ends at index `a` is the image of the left boundary
-of the letter at `a` in that letter's colour. -/
+/-- A vertex whose successor's prefix ends at index {lean}`a` is the image of the left boundary
+of the letter at {lean}`a` in that letter's colour. -/
 theorem mem_range_bfzLetterVertexEmb_of_successor_eq_some (w : List (I ⊕ I))
     (a : Fin w.length) {v v' : w.BfzVertex} (hs : v.successor = some v')
     (h : v'.wordPrefix.length = a.val + 1) :
@@ -348,9 +356,9 @@ private theorem bfzLetterVertexEmb_of_color_ne_mp (w : List (I ⊕ I)) (a : Fin 
     rw [hc, u'.bfzColorCount_wordPrefix, ← hc, hcnt] at hc'
     omega
 
-/-- A vertex `u` of colour distinct from `w[a]` lies in the range of the `a`-th elementary
-embedding iff index `a` falls strictly between the prefix of `u` and the prefix of its
-successor. -/
+/-- A vertex {lean}`u` of colour distinct from $`w[a]` lies in the range of the {lean}`a`-th
+elementary embedding iff index {lean}`a` falls strictly between the prefix of {lean}`u` and the
+prefix of its successor. -/
 theorem mem_range_bfzLetterVertexEmb_iff_of_color_ne (w : List (I ⊕ I)) (a : Fin w.length)
     {u : w.BfzVertex} (hu : u.color ≠ Sum.elim id id w[a]) :
     u ∈ Set.range (w.bfzLetterVertexEmb a) ↔
@@ -390,8 +398,9 @@ theorem mem_range_bfzLetterVertexEmb_iff_of_color_ne (w : List (I ⊕ I)) (a : F
 
 /-! ### Amalgamated all-frozen word quiver -/
 
-/-- The all-frozen weighted ice quiver obtained by amalgamating the elementary quivers `J_∘(w[a])`
-along `w` in word order, identifying successive boundary vertices of each colour. -/
+/-- The all-frozen weighted ice quiver obtained by amalgamating the elementary quivers
+$`J_\circ(w[a])` along {lean}`w` in word order, identifying successive boundary vertices of each
+colour. -/
 noncomputable def bfzFrozenQuiver (w : List (I ⊕ I)) (A : Matrix I I ℤ) (s : I → ℤ)
     (hs : ∀ i, 0 < s i) (hAs : ∀ i j, s i * A j i = s j * A i j) :
     WeightedIceQuiver (WeightedIceQuiver.amalgamateRow

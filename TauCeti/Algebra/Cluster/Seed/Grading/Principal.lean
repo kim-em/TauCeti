@@ -9,13 +9,15 @@ public import TauCeti.Algebra.Cluster.ExchangeMatrix.GVector
 public import TauCeti.Algebra.Cluster.Seed.Grading.Word
 public import TauCeti.Algebra.Cluster.Seed.Principal
 
+set_option doc.verso true
+
 /-!
 # Principal cluster gradings along mutation words
 
-For seeds with principal extension valued in a division ring, including `principalQuantum E`,
-the degrees of the mutable coordinates along any admitted mutation word are the corresponding
-g-vectors, as in Fomin and Zelevinsky, *Cluster algebras IV: Coefficients*, Compos. Math. 143
-(2007), §6, Proposition 6.6.
+For seeds with principal extension valued in a division ring, including
+$`\operatorname{principalQuantum}(E)`, the degrees of the mutable coordinates along any admitted
+mutation word are the corresponding g-vectors, as in Fomin and Zelevinsky, _Cluster algebras IV:
+Coefficients_, Compos. Math. 143 (2007), §6, Proposition 6.6.
 -/
 
 public section
@@ -25,7 +27,7 @@ namespace TauCeti.Seed
 variable {𝕂 R K B' D : Type*} [CommMonoidWithZero 𝕂] [Fintype K] [DecidableEq K]
 
 /-- The initial principal degree map is a cluster grading for every seed whose extended
-exchange matrix is `E.principalExtension`. -/
+exchange matrix is {lean}`E.principalExtension`. -/
 theorem isGrading_principalDegree [CommSemiring R] [Semiring B'] [Algebra R B']
     {c : CoefficientSystem 𝕂 R} {u : Rˣ} {E : ExchangeMatrix (Function.Embedding.refl K)}
     {s : Seed c (Function.Embedding.inl : K ↪ K ⊕ K) u B'}
@@ -36,7 +38,7 @@ theorem isGrading_principalDegree [CommSemiring R] [Semiring B'] [Algebra R B']
   simpa only [hE, ExchangeMatrix.mutationWord_nil] using E.principalDegree_column_eq_zero [] k
 
 /-- Over a division ring, every mutable coordinate reached from a seed with principal
-extension `E.principalExtension` is homogeneous of degree equal to its `g`-vector. -/
+extension {lean}`E.principalExtension` is homogeneous of degree equal to its $`g`-vector. -/
 theorem IsMutationWord.principal_coordinate_mem_grade [CommRing R] [DivisionRing D] [Algebra R D]
     {c : CoefficientSystem 𝕂 R} {u : Rˣ} {E : ExchangeMatrix (Function.Embedding.refl K)}
     {s t : Seed c (Function.Embedding.inl : K ↪ K ⊕ K) u D}
@@ -51,7 +53,7 @@ theorem IsMutationWord.principal_coordinate_mem_grade [CommRing R] [DivisionRing
   rwa [hdeg, ← E.gMatrix_col w j] at hmem
 
 /-- Over a division ring, the finite Laurent expansion of a mutable coordinate reached from a
-seed with principal extension is homogeneous of degree equal to its `g`-vector. -/
+seed with principal extension is homogeneous of degree equal to its $`g`-vector. -/
 theorem IsMutationWord.principal_laurentExpansion_mem_grade [CommRing R] [DivisionRing D]
     [Algebra R D] {c : CoefficientSystem 𝕂 R} {u : Rˣ}
     {E : ExchangeMatrix (Function.Embedding.refl K)}
@@ -66,13 +68,13 @@ theorem IsMutationWord.principal_laurentExpansion_mem_grade [CommRing R] [Divisi
   rw [← s.chart.mem_grade_iff_eval_mem, s.chart.eval_laurentExpansion]
   exact h.principal_coordinate_mem_grade hE j
 
-/-- The initial principal degree map is a cluster grading for `principalQuantum E`. -/
+/-- The initial principal degree map is a cluster grading for {lean}`principalQuantum E`. -/
 theorem isGrading_principalQuantum (E : ExchangeMatrix (Function.Embedding.refl K)) :
     (principalQuantum E).IsGrading (E.principalDegree []) :=
   isGrading_principalDegree (by simp)
 
-/-- Every mutable coordinate reached from `principalQuantum E` is homogeneous in the initial
-quantum chart of degree equal to its `g`-vector. -/
+/-- Every mutable coordinate reached from {lean}`principalQuantum E` is homogeneous in the initial
+quantum chart of degree equal to its $`g`-vector. -/
 theorem IsMutationWord.principalQuantum_coordinate_mem_grade
     {E : ExchangeMatrix (Function.Embedding.refl K)}
     {t} {w : List K} (h : (principalQuantum E).IsMutationWord w t) (j : K) :
@@ -81,8 +83,8 @@ theorem IsMutationWord.principalQuantum_coordinate_mem_grade
         ((E.gMatrix w).col j) :=
   h.principal_coordinate_mem_grade (by simp) j
 
-/-- Rank-one principal check: with initial degrees `deg(e₁) = 1` and `deg(e₂) = 0`, the mutated
-mutable coordinate `X₁'` is homogeneous of degree `-1` in the initial quantum chart. -/
+/-- Rank-one principal check: with initial degrees $`\deg(e_1) = 1` and $`\deg(e_2) = 0`, the
+mutated mutable coordinate $`X_1'` is homogeneous of degree $`-1` in the initial quantum chart. -/
 theorem principalQuantum_rankOne_coordinate_mem_grade
     (E : ExchangeMatrix (Function.Embedding.refl Unit)) {t}
     (h : (principalQuantum E).IsMutation () t) :

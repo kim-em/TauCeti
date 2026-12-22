@@ -7,14 +7,17 @@ module
 
 public import TauCeti.Algebra.Cluster.ExchangeMatrix.Grading
 public import TauCeti.Algebra.Cluster.Seed.Homogeneous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Seed gradings and homogeneous polynomial exchanges
 
-`Seed.IsGrading` means that the degree map vanishes on the divided exchange columns.
-Every summand of a polynomial exchange then has the degree assigned to the new coordinate
-by matrix mutation. Thus the new coordinate is homogeneous in the old chart. Scalars have
-degree zero.
+{forward (full := TauCeti.Seed.IsGrading)}`Seed.IsGrading` means that the degree map vanishes on the
+divided exchange columns. Every summand of a polynomial exchange then has the degree assigned to the
+new coordinate by matrix mutation. Thus the new coordinate is homogeneous in the old chart. Scalars
+have degree zero.
 
 On the intersection of two adjacent chart ranges, the homogeneous components computed in
 the two charts agree under the transported degree map. In particular, membership in a given
@@ -22,7 +25,7 @@ degree can be checked in either chart.
 
 This calculation applies to classical and quantum charts and uses the same degree transport
 as the principal g-vector recurrence. In the binomial case it is the one-step homogeneity
-calculation of Fomin and Zelevinsky, *Cluster algebras IV: Coefficients*, §6.
+calculation of Fomin and Zelevinsky, _Cluster algebras IV: Coefficients_, §6.
 -/
 
 public section
@@ -52,19 +55,19 @@ section IsGrading
 variable {H : Type*} [AddCommGroup H]
 
 omit [DecidableEq K] in
-/-- A linear degree map `g` on the exponent lattice is a grading of `s` when it annihilates
-every divided exchange column `β_k = b_{•k} / r_k`. -/
+/-- A linear degree map {lean}`g` on the exponent lattice is a grading of {lean}`s` when it
+annihilates every divided exchange column $`\beta_k = b_{\cdot k} / r_k`. -/
 def IsGrading (s : Seed c row u B) (g : (I →₀ ℤ) →ₗ[ℤ] H) : Prop :=
   ∀ k, g (s.state.dividedColumnVector k) = 0
 
 omit [DecidableEq K] in
-/-- A degree map is a grading of `s` iff it kills every divided exchange column. -/
+/-- A degree map is a grading of {lean}`s` iff it kills every divided exchange column. -/
 theorem isGrading_iff (s : Seed c row u B) (g : (I →₀ ℤ) →ₗ[ℤ] H) :
     s.IsGrading g ↔ ∀ k, g (s.state.dividedColumnVector k) = 0 :=
   (Iff.rfl)
 
 omit [DecidableEq K] in
-/-- A grading annihilates every exchange column of `s`. -/
+/-- A grading annihilates every exchange column of {lean}`s`. -/
 theorem IsGrading.column_eq_zero {s : Seed c row u B} {g : (I →₀ ℤ) →ₗ[ℤ] H}
     (hg : s.IsGrading g) (k : K) :
     g (Finsupp.equivFunOnFinite.symm (s.state.exchange.matrix.col k)) = 0 := by
@@ -90,7 +93,7 @@ theorem isGrading_iff_of_isAddTorsionFree [IsAddTorsionFree H] (s : Seed c row u
   rwa [s.state.column_eq_degree_smul_dividedColumnVector, map_smul,
     IsAddTorsionFree.zsmul_eq_zero_iff_right (s.state.degree_ne_zero_int k)] at hk
 
-/-- Mutating a seed transports every grading along `degreeMutation`. -/
+/-- Mutating a seed transports every grading along {name}`TauCeti.ExchangeMatrix.degreeMutation`. -/
 theorem IsGrading.mutation {s t : Seed c row u B} {k : K}
     (h : s.IsMutation k t) {g : (I →₀ ℤ) →ₗ[ℤ] H} (hg : s.IsGrading g) :
     t.IsGrading (s.state.exchange.degreeMutation k g) := by
@@ -111,8 +114,8 @@ theorem IsGrading.mutation {s t : Seed c row u B} {k : K}
   rw [← hd m, ← ExchangeData.dividedColumnVector_def]
   exact hg m
 
-/-- Every coordinate of an adjacent seed is homogeneous in `s.chart.grade`, with degree given
-by `degreeMutation`. -/
+/-- Every coordinate of an adjacent seed is homogeneous in {lean}`(s : Seed c row u B).chart.grade (G := H)`, with degree given
+by {name}`TauCeti.ExchangeMatrix.degreeMutation`. -/
 theorem IsMutation.coordinate_mem_grade {s t : Seed c row u B} {k : K}
     (h : s.IsMutation k t) (g : (I →₀ ℤ) →ₗ[ℤ] H) (i : I)
     (hg : g (s.state.dividedColumnVector k) = 0) :
@@ -134,7 +137,7 @@ section Overlap
 variable {H : Type*} [AddCommGroup H]
 
 /-- An adjacent monomial whose exponent at the mutated direction is nonnegative is homogeneous in
-the initial chart, with degree transported by `degreeMutation`. -/
+the initial chart, with degree transported by {name}`TauCeti.ExchangeMatrix.degreeMutation`. -/
 theorem IsMutation.monomial_mem_grade_of_nonneg {s t : Seed c row u B} {k : K}
     (h : s.IsMutation k t) (g : (I →₀ ℤ) →ₗ[ℤ] H)
     (hg : g (s.state.dividedColumnVector k) = 0) {a : I →₀ ℤ} (ha : 0 ≤ a (row k)) :
@@ -271,8 +274,8 @@ theorem IsMutation.mem_grade_iff {s t : Seed c row u B} {k : K} (h : s.IsMutatio
   rw [s.chart.mem_grade_iff_coe_decompose_eq _ ⟨x, hsx⟩ d,
     t.chart.mem_grade_iff_coe_decompose_eq _ ⟨x, htx⟩ d, h.coe_decompose_eq g hg hsx htx d]
 
-/-- An element of `s.chart.eval.range` that is homogeneous in an adjacent chart is homogeneous
-of the corresponding degree in `s`. -/
+/-- An element of {lean}`s.chart.eval.range` that is homogeneous in an adjacent chart is homogeneous
+of the corresponding degree in {lean}`s`. -/
 theorem IsMutation.mem_grade_of_mem_range {s t : Seed c row u B} {k : K} (h : s.IsMutation k t)
     (g : (I →₀ ℤ) →ₗ[ℤ] H) (hg : g (s.state.dividedColumnVector k) = 0)
     {x : B} (hsx : x ∈ s.chart.eval.range) {d : H}
@@ -280,8 +283,8 @@ theorem IsMutation.mem_grade_of_mem_range {s t : Seed c row u B} {k : K} (h : s.
     x ∈ s.chart.grade g.toAddMonoidHom d :=
   (h.mem_grade_iff g hg hsx (t.chart.grade_le_range _ d hx) d).mpr hx
 
-/-- An element of `t.chart.eval.range` that is homogeneous in `s` is homogeneous of the
-transported degree in the adjacent chart `t`. -/
+/-- An element of {lean}`(htx : Nat)` {lean}`(k : Nat)` {lean}`(s : Nat)` that is homogeneous in {lean}`s` is homogeneous of the
+transported degree in the adjacent chart {lean}`t`. -/
 theorem IsMutation.mem_grade_of_mem_range_target {s t : Seed c row u B} {k : K}
     (h : s.IsMutation k t) (g : (I →₀ ℤ) →ₗ[ℤ] H)
     (hg : g (s.state.dividedColumnVector k) = 0)

@@ -8,24 +8,30 @@ module
 public import TauCeti.Algebra.Cluster.Seed.ClusterAlgebra
 
 import TauCeti.Algebra.Cluster.Seed.Laurent.Word
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ambient specialization of classical cluster algebras
 
-When a classical seed cluster algebra `s.clusterAlgebra S` lies in its initial chart algebra
-`s.chartAlgebra S`, a coefficient ring homomorphism `ψ : R →+* R'` into the base of another
-classical seed `t` induces `Seed.specializeClusterAlgebraAmbient`: expand in the chart of `s`,
-map coefficients along `ψ`, and evaluate in the chart of `t`. It maps scalars via `ψ`, sends
-inverted frozen coordinates to inverted frozen coordinates, and is compatible with composition
-via `Seed.specializeChart_specializeClusterAlgebraAmbient`. When a coefficient-system map
-`μ : 𝕂 →*₀ 𝕂'` intertwines the scalar maps with `ψ` and carries the reached exchange states of
-`s` along matching mutation words to those of `t`, it maps each reached coordinate of `s` to the
-corresponding coordinate of `t`
-(`Seed.IsMutationWord.specializeClusterAlgebraAmbient_coordinate`).
+When a classical seed cluster algebra {name}`TauCeti.Seed.clusterAlgebra` of $`s` and $`S` lies in
+its initial chart algebra {name}`TauCeti.Seed.chartAlgebra` of $`s` and $`S`, a coefficient ring
+homomorphism $`\psi` from $`R` to $`R'` into the base of another classical seed $`t` induces
+{forward (full := TauCeti.Seed.specializeClusterAlgebraAmbient)}`Seed.specializeClusterAlgebraAmbient`:
+expand in the chart of $`s`, map coefficients along $`\psi`, and evaluate in the chart of $`t`. It
+maps scalars via $`\psi`, sends inverted frozen coordinates to inverted frozen coordinates, and is
+compatible with composition via
+{forward (full := TauCeti.Seed.specializeChart_specializeClusterAlgebraAmbient)}`Seed.specializeChart_specializeClusterAlgebraAmbient`.
+When a coefficient-system map $`\mu`, a monoid-with-zero homomorphism from $`\mathbb{K}` to
+$`\mathbb{K}'`, intertwines the scalar maps with $`\psi` and carries the reached exchange states of
+$`s` along matching mutation words to those of $`t`, it maps each reached coordinate of $`s` to the
+corresponding coordinate of $`t`
+({forward (full := TauCeti.Seed.IsMutationWord.specializeClusterAlgebraAmbient_coordinate)}`Seed.IsMutationWord.specializeClusterAlgebraAmbient_coordinate`).
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras IV: Coefficients*, Compos. Math. 143 (2007),
+* S. Fomin and A. Zelevinsky, _Cluster algebras IV: Coefficients_, Compos. Math. 143 (2007),
   §§2 and 12, for coefficient specialization of cluster algebras.
 -/
 
@@ -43,15 +49,16 @@ variable {𝕂 R I K B : Type*} [CommMonoidWithZero 𝕂] [CommSemiring R] [Fint
   {𝕂' R' D : Type*} [CommMonoidWithZero 𝕂'] [CommSemiring R'] [Semiring D] [Algebra R' D]
   {c' : CoefficientSystem 𝕂' R'}
 
-/-- Specialize elements of `s.clusterAlgebra S` along `ψ : R →+* R'` by expanding in the initial
-chart of `s`, mapping coefficients along `ψ`, and evaluating in the initial chart of `t`. -/
+/-- Specialize elements of {lean}`s.clusterAlgebra S` along {lean}`ψ : R →+* R'` by expanding in the
+initial chart of {lean}`s`, mapping coefficients along {lean}`ψ`, and evaluating in the initial
+chart of {lean}`t`. -/
 noncomputable def specializeClusterAlgebraAmbient (ψ : R →+* R') (s : Seed c row 1 B)
     (t : Seed c' row 1 D) (S : Set {i : I // i ∉ Set.range row})
     (hle : s.clusterAlgebra S ≤ s.chartAlgebra S) : s.clusterAlgebra S →+* D :=
   (specializeChart ψ s t S).comp (Subalgebra.inclusion hle).toRingHom
 
-/-- `specializeClusterAlgebraAmbient` is `specializeChart` after the inclusion into the chart
-algebra. -/
+/-- {name}`specializeClusterAlgebraAmbient` is {name}`specializeChart` after the inclusion into the
+chart algebra. -/
 theorem specializeClusterAlgebraAmbient_apply_eq_specializeChart (ψ : R →+* R')
     (s : Seed c row 1 B) (t : Seed c' row 1 D) (S : Set {i : I // i ∉ Set.range row})
     (hle : s.clusterAlgebra S ≤ s.chartAlgebra S) (x : s.clusterAlgebra S) :
@@ -60,7 +67,7 @@ theorem specializeClusterAlgebraAmbient_apply_eq_specializeChart (ψ : R →+* R
   rw [specializeClusterAlgebraAmbient, RingHom.comp_apply, AlgHom.toRingHom_eq_coe,
     RingHom.coe_coe]
 
-/-- Unfolding `specializeClusterAlgebraAmbient`. -/
+/-- Unfolding {name}`specializeClusterAlgebraAmbient`. -/
 theorem specializeClusterAlgebraAmbient_apply (ψ : R →+* R') (s : Seed c row 1 B)
     (t : Seed c' row 1 D) (S : Set {i : I // i ∉ Set.range row})
     (hle : s.clusterAlgebra S ≤ s.chartAlgebra S) (x : s.clusterAlgebra S) :
@@ -70,7 +77,7 @@ theorem specializeClusterAlgebraAmbient_apply (ψ : R →+* R') (s : Seed c row 
   (specializeClusterAlgebraAmbient_apply_eq_specializeChart ψ s t S hle x).trans
     (specializeChart_apply ψ s t S (Subalgebra.inclusion hle x))
 
-/-- `specializeClusterAlgebraAmbient` acts on ground scalars via `ψ`. -/
+/-- {name}`specializeClusterAlgebraAmbient` acts on ground scalars via {lean}`ψ`. -/
 @[simp]
 theorem specializeClusterAlgebraAmbient_algebraMap (ψ : R →+* R') (s : Seed c row 1 B)
     (t : Seed c' row 1 D) (S : Set {i : I // i ∉ Set.range row})
@@ -80,8 +87,8 @@ theorem specializeClusterAlgebraAmbient_algebraMap (ψ : R →+* R') (s : Seed c
   rw [specializeClusterAlgebraAmbient_apply_eq_specializeChart, AlgHom.commutes,
     specializeChart_algebraMap]
 
-/-- `specializeClusterAlgebraAmbient` sends the inverse of an initial frozen coordinate of `s` to
-the inverse of the corresponding initial frozen coordinate of `t`. -/
+/-- {name}`specializeClusterAlgebraAmbient` sends the inverse of an initial frozen coordinate of
+{lean}`s` to the inverse of the corresponding initial frozen coordinate of {lean}`t`. -/
 theorem specializeClusterAlgebraAmbient_inv_frozen (ψ : R →+* R') (s : Seed c row 1 B)
     (t : Seed c' row 1 D) (S : Set {i : I // i ∉ Set.range row})
     (hle : s.clusterAlgebra S ≤ s.chartAlgebra S)
@@ -91,7 +98,9 @@ theorem specializeClusterAlgebraAmbient_inv_frozen (ψ : R →+* R') (s : Seed c
   rw [specializeClusterAlgebraAmbient_apply_eq_specializeChart, Subalgebra.inclusion_mk]
   exact specializeChart_inv_coordinate ψ s t S j.val (hle (s.inv_frozen_mem_clusterAlgebra S hj))
 
-/-- `specializeClusterAlgebraAmbient` maps `s.clusterAlgebra S` into `t.chartAlgebra S`. -/
+/-- {name}`specializeClusterAlgebraAmbient` maps {lean}`s.clusterAlgebra S` into
+{name}`TauCeti.Seed.chartAlgebra` of {lean}`t` and {lean}`S`.
+-/
 theorem specializeClusterAlgebraAmbient_mem_chartAlgebra (ψ : R →+* R') (s : Seed c row 1 B)
     (t : Seed c' row 1 D) (S : Set {i : I // i ∉ Set.range row})
     (hle : s.clusterAlgebra S ≤ s.chartAlgebra S) (x : s.clusterAlgebra S) :
@@ -99,8 +108,8 @@ theorem specializeClusterAlgebraAmbient_mem_chartAlgebra (ψ : R →+* R') (s : 
   (specializeClusterAlgebraAmbient_apply_eq_specializeChart ψ s t S hle x).symm ▸
     specializeChart_mem_chartAlgebra ψ s t S (Subalgebra.inclusion hle x)
 
-/-- Expanding the image under `specializeClusterAlgebraAmbient` in the chart of `t` commutes with
-applying `AddMonoidAlgebra.mapRingHom ψ`. -/
+/-- Expanding the image under {name}`specializeClusterAlgebraAmbient` in the chart of {lean}`t`
+commutes with applying {name}`AddMonoidAlgebra.mapRingHom` applied to {lean}`ψ`. -/
 @[simp]
 theorem laurentChartExpansion_specializeClusterAlgebraAmbient (ψ : R →+* R') (s : Seed c row 1 B)
     (t : Seed c' row 1 D) (S : Set {i : I // i ∉ Set.range row})
@@ -112,8 +121,9 @@ theorem laurentChartExpansion_specializeClusterAlgebraAmbient (ψ : R →+* R') 
         (s.laurentChartExpansion S (Subalgebra.inclusion hle x)) :=
   (t.laurentChartExpansion_eq_iff S).2 (specializeClusterAlgebraAmbient_apply ψ s t S hle x).symm
 
-/-- Specializing an element of `s.clusterAlgebra S` along `ψ` into `t.chartAlgebra S` and
-then along `χ` into `u` agrees with specializing directly along `χ.comp ψ`. -/
+/-- Specializing an element of {lean}`s.clusterAlgebra S` along {lean}`ψ` into
+{lean}`t.chartAlgebra S` and then along {lean}`χ` into {lean}`u` agrees with specializing directly
+along {lean}`χ.comp ψ`. -/
 theorem specializeChart_specializeClusterAlgebraAmbient
     {𝕂'' R'' D' : Type*} [CommMonoidWithZero 𝕂''] [CommSemiring R''] [Semiring D']
     [Algebra R'' D'] {c'' : CoefficientSystem 𝕂'' R''}
@@ -132,9 +142,9 @@ theorem specializeChart_specializeClusterAlgebraAmbient
         specializeChart_mem_chartAlgebra ψ s t S (Subalgebra.inclusion hle x)⟩)).trans ?_
   rw [specializeChart_specializeChart, specializeClusterAlgebraAmbient_apply_eq_specializeChart]
 
-/-- Along matching mutation words, `specializeClusterAlgebraAmbient` maps each coordinate of `s₀`
-to the corresponding coordinate of `t₀` whenever the scalar maps commute and the reached states are
-preserved. -/
+/-- Along matching mutation words, {name}`specializeClusterAlgebraAmbient` maps each coordinate of
+{lean}`s₀` to the corresponding coordinate of {lean}`t₀` whenever the scalar maps commute and the
+reached states are preserved. -/
 theorem IsMutationWord.specializeClusterAlgebraAmbient_coordinate
     {s₀ : Seed c row 1 B} {t₀ : Seed c' row 1 D}
     (ψ : R →+* R') (μ : 𝕂 →*₀ 𝕂')

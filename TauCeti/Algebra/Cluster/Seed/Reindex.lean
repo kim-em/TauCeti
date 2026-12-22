@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Cluster.Seed.Exchange
 public import TauCeti.Algebra.Cluster.Seed.Word
 public import TauCeti.LinearAlgebra.Finsupp.LSum
 
+set_option doc.verso true
+
 /-!
 # Relabelling realized cluster seeds
 
@@ -19,8 +21,8 @@ the same ambient algebra. Relabelling preserves exchange elements, admitted muta
 reachability, and chart algebras with the corresponding choices of frozen inverses.
 
 Simultaneous relabelling of classical seeds is the operation in Fomin–Zelevinsky,
-*Cluster algebras IV: Coefficients*, Definition 4.1. The form and monomial transport use the
-quantum seed conventions of Berenstein–Zelevinsky, *Quantum cluster algebras*, §4.4.
+_Cluster algebras IV: Coefficients_, Definition 4.1. The form and monomial transport use the
+quantum seed conventions of Berenstein–Zelevinsky, _Quantum cluster algebras_, §4.4.
 -/
 
 public section
@@ -95,8 +97,8 @@ theorem domLCongr_apply_row (a : I →₀ ℤ) (k : K) :
     Finsupp.domLCongr (R := ℤ) eI a (row' (eK k)) = a (row k) := by
   rw [← hr, Finsupp.domLCongr_apply_apply]
 
-/-- Relabelling an exponent vector pulls back the frozen inverse set of `chartExponents` along
-`frozenEquiv`. -/
+/-- Relabelling an exponent vector pulls back the frozen inverse set of {name}`chartExponents` along
+{name}`frozenEquiv`. -/
 theorem domLCongr_mem_chartExponents_iff (S' : Set {i : I' // i ∉ Set.range row'})
     {a : I →₀ ℤ} :
     Finsupp.domLCongr (R := ℤ) eI a ∈ chartExponents row' S' ↔
@@ -311,9 +313,9 @@ theorem reachable_reindex_iff :
 
 end Mutation
 
-/-! ### The frozen inverse set -/
+/-! ## The frozen inverse set -/
 
-/-- Relabelling pulls back the frozen inverse set of a chart algebra along `frozenEquiv`. -/
+/-- Relabelling pulls back the frozen inverse set of a chart algebra along {name}`frozenEquiv`. -/
 @[simp]
 theorem chartAlgebra_reindex (s : Seed c row u B)
     (S' : Set {i : I' // i ∉ Set.range row'}) :

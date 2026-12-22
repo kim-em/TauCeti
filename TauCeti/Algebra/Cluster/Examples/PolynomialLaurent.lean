@@ -8,11 +8,13 @@ module
 public import TauCeti.Algebra.Cluster.Seed.Laurent.Classical
 public import TauCeti.Algebra.Cluster.Seed.Regular
 
-/-!
-# A classical polynomial seed over `ZMod 6`
+set_option doc.verso true
 
-In rank one with zero exchange matrix and exchange polynomial `1 + 3T + T²`,
-the value at one is the unit `5`. The generating seed is therefore admissible,
+/-!
+# A classical polynomial seed over {lean}`ZMod 6`
+
+In rank one with zero exchange matrix and exchange polynomial $`1 + 3T + T^2`,
+the value at one is the unit $`5`. The generating seed is therefore admissible,
 so every mutation word is defined and the cluster algebra lies in its upper algebra.
 -/
 
@@ -70,8 +72,8 @@ private theorem zmod6_valueAtOne_isRegular :
   rw [hval]
   exact (isUnit_iff_exists_inv.mpr ⟨5, by decide⟩).isRegular
 
-/-- The rank-one classical seed with zero exchange matrix and polynomial `1 + 3T + T²`
-over `ZMod 6`. -/
+/-- The rank-one classical seed with zero exchange matrix and polynomial $`1 + 3T + T^2`
+over {lean}`ZMod 6`. -/
 private def zmod6ZeroExchangeSeed :
     Seed (CoefficientSystem.trivial (ZMod 6)) (Function.Embedding.refl Unit) 1
       (TotalQuotient (LaurentRing (ZMod 6) Unit)) :=
@@ -86,7 +88,7 @@ private theorem zmod6_seed_generating_admissible :
   intro _ _
   simpa only [Seed.ofTotalQuotient_state] using zmod6_valueAtOne_isRegular
 
-/-- There is a generating zero-exchange seed over `ZMod 6` with polynomial `1 + 3T + T²`
+/-- There is a generating zero-exchange seed over {lean}`ZMod 6` with polynomial $`1 + 3T + T^2`
 that admits every mutation word and satisfies Laurent containment. -/
 public theorem exists_zmod6_zeroExchangeSeed :
     ∃ s : Seed (CoefficientSystem.trivial (ZMod 6)) (Function.Embedding.refl Unit) 1

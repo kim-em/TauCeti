@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Cluster.CoefficientSemifield.Subgroup.Basic
 public import TauCeti.Algebra.Cluster.CoefficientSemifield.Universal
 public import TauCeti.Algebra.MvPolynomial.Laurent.FractionRing
 
+set_option doc.verso true
+
 /-!
 # Specialization of subtraction-free Laurent expressions
 
@@ -62,7 +64,7 @@ theorem aeval_eq_of_toFractionRing_eq (φ : QsfZero K →+* R)
       rw [hclear, heval_apply]
     _ = φ a * φ (algebraMap (MvPolynomial K ℕ) _ den) := by rw [← map_mul, hfrac]
 
-/-- A ring homomorphism out of the integral Laurent ring that agrees with a specialization `φ`
+/-- A ring homomorphism out of the integral Laurent ring that agrees with a specialization {lean}`φ`
 on the variables sends every integral Laurent representative to the specialized value. -/
 theorem apply_eq_of_toFractionRing_eq (g : LaurentRing ℤ K →+* R) (φ : QsfZero K →+* R)
     (hg : ∀ i, g (LaurentRing.X i) = φ (X i)) {p : LaurentRing ℤ K} {a : QsfZero K}
@@ -72,8 +74,9 @@ theorem apply_eq_of_toFractionRing_eq (g : LaurentRing ℤ K →+* R) (φ : QsfZ
     LaurentRing.algHom_ext fun i ↦ (hg i).trans (by simp [Qsf.val_X])
   exact (DFunLike.congr_fun hcomp p).trans (aeval_eq_of_toFractionRing_eq φ h)
 
-/-- A ring homomorphism out of the integral polynomial ring that agrees with a specialization `φ`
-on the variables sends every integral polynomial representative to the specialized value. -/
+/-- A ring homomorphism out of the integral polynomial ring that agrees with a specialization
+{lean}`φ` on the variables sends every integral polynomial representative to the specialized value.
+-/
 theorem apply_eq_of_toFractionRing_toLaurent_eq (f : MvPolynomial K ℤ →+* R)
     (φ : QsfZero K →+* R) (hf : ∀ i, f (MvPolynomial.X i) = φ (X i)) {q : MvPolynomial K ℤ}
     {a : QsfZero K}

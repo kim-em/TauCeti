@@ -13,29 +13,38 @@ public import TauCeti.Algebra.MvPolynomial.Laurent.Polynomial
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.Order.Ring.PosPart.Int
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal exchange exponents and numerators
 
-From exchange data `d : ExchangeData 𝕂 row` and a coefficient system `c : CoefficientSystem 𝕂 R`,
-each mutable direction `k : K` determines formal Laurent exponents `d.exchangeExponent k l : I →₀ ℤ`
-(`0 ≤ l ≤ r_k`) and the formal exchange numerator
-$$P_k = \sum_{l = 0}^{r_k} \varphi(h_{k,l}) (M_k^+)^l (M_k^-)^{r_k - l}$$
-in `LaurentRing R {i : I // i ≠ row k}` prior to any choice of ambient field or cluster chart.
+From exchange data $`d : \operatorname{ExchangeData}(\mathbb{K}, \operatorname{row})` and a
+coefficient system $`c` of type {name}`TauCeti.CoefficientSystem` from $`\mathbb{K}` to $`R`, each
+mutable direction $`k : K` determines formal Laurent exponents
+$`\operatorname{exchangeExponent}(d, k, l)`, a finitely supported function $`I \to \mathbb{Z}`
+($`0 \le l \le r_k`) and the formal exchange numerator
+$$`P_k = \sum_{l = 0}^{r_k} \varphi(h_{k,l}) (M_k^+)^l (M_k^-)^{r_k - l}`
+in $`\operatorname{LaurentRing}(R, \{i : I \mid i \ne \operatorname{row}(k)\})` prior to any choice
+of ambient field or cluster chart.
 
-Under `d.mutation c k`, reversing `H_k` and negating `β_k` swaps `M_k^+` and `M_k^-`, leaving
-`d.exchangeNumerator c k` invariant (`exchangeNumerator_mutation_self`). On nonzero columns the
-exponents `d.exchangeExponent k l` for `l ≤ r_k` are pairwise distinct, so `P_k ≠ 0` over any
-nontrivial `R`; on zero columns `P_k` reduces to the scalar `d.valueAtOne c k`.
+Under {name}`TauCeti.ExchangeData.mutation` of $`d`, $`c`, $`k`, reversing $`H_k` and negating
+$`\beta_k` swaps $`M_k^+` and $`M_k^-`, leaving {forward}`TauCeti.ExchangeData.exchangeNumerator` of
+$`d`, $`c`, $`k` invariant
+({forward (full := TauCeti.ExchangeData.exchangeNumerator_mutation_self)}`exchangeNumerator_mutation_self`).
+On nonzero columns the exponents $`\operatorname{exchangeExponent}(d, k, l)` for $`l \le r_k` are
+pairwise distinct, so $`P_k \ne 0` over any nontrivial $`R`; on zero columns $`P_k` reduces to the
+scalar {name}`TauCeti.ExchangeData.valueAtOne` of $`d`, $`c`, $`k`.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras I: Foundations*, J. Amer. Math. Soc. 15 (2002),
+* S. Fomin and A. Zelevinsky, _Cluster algebras I: Foundations_, J. Amer. Math. Soc. 15 (2002),
   §2 and §4.
-* S. Fomin and A. Zelevinsky, *Cluster algebras IV: Coefficients*, Compos. Math. 143 (2007), §2.
+* S. Fomin and A. Zelevinsky, _Cluster algebras IV: Coefficients_, Compos. Math. 143 (2007), §2.
 * L. Chekhov and M. Shapiro, *Teichmüller spaces of Riemann surfaces with orbifold points of
   arbitrary order and cluster variables*, Int. Math. Res. Not. 2014 (2014), §2.1, (2.4).
-* T. Nakanishi, *Structure of seeds in generalized cluster algebras*, Pacific J. Math. 277 (2015),
+* T. Nakanishi, _Structure of seeds in generalized cluster algebras_, Pacific J. Math. 277 (2015),
   §2, (2.5).
 -/
 
@@ -50,8 +59,10 @@ section Exponents
 variable {𝕂 𝕂' : Type*} [CommMonoidWithZero 𝕂] [CommMonoidWithZero 𝕂']
   {I K : Type*} {row : K ↪ I}
 
-/-- The formal Laurent exponent `α_{k,l} ∈ I →₀ ℤ` of the `l`-th term of the exchange relation in
-direction `k`: `-1` at `row k`, and `l * (β_k i)⁺ + (r_k - l) * (β_k i)⁻` at every `i ≠ row k`. -/
+/-- The formal Laurent exponent $`\alpha_{k,l}` in {lean}`I →₀ ℤ` of the {lean}`l`-th term of the
+exchange relation in direction {lean}`k`: $`-1` at {lean}`row k`, and
+$`l \cdot (\beta_k(i))^+ + (r_k - l) \cdot (\beta_k(i))^-` at every $`i \ne \operatorname{row}(k)`.
+-/
 noncomputable def exchangeExponent [Finite I] (d : ExchangeData 𝕂 row)
     (k : K) (l : ℕ) : I →₀ ℤ :=
   Finsupp.equivFunOnFinite.symm (fun i ↦
@@ -165,7 +176,8 @@ theorem exchangeExponent_eq_matrixMutationLeft_col_add [Finite I] [DecidableEq I
       negPart_eq_mul_ediv (d.degree_pos_int k).le (d.degree_dvd i k), ← d.dividedColumn_def]
     linear_combination (l : ℤ) * posPart_sub_negPart (d.dividedColumn k i)
 
-/-- Equal exchange matrices and equal degrees in direction `k` give equal exchange exponents. -/
+/-- Equal exchange matrices and equal degrees in direction {lean}`k` give equal exchange exponents.
+-/
 theorem exchangeExponent_congr [Finite I] (d : ExchangeData 𝕂 row) {d' : ExchangeData 𝕂' row}
     {k : K} (hm : d.exchange.matrix = d'.exchange.matrix)
     (hd : (d.polynomial k).degree = (d'.polynomial k).degree) (l : ℕ) :
@@ -174,8 +186,8 @@ theorem exchangeExponent_congr [Finite I] (d : ExchangeData 𝕂 row) {d' : Exch
   ext i
   simp only [exchangeExponent_apply, hd, d.dividedColumn_congr hm hd]
 
-/-- The `l`-th exchange exponent plus the unit vector at `row k` equals `l` times the divided
-column plus the degree times its negative part. -/
+/-- The {lean}`l`-th exchange exponent plus the unit vector at {lean}`row k` equals {lean}`l` times
+the divided column plus the degree times its negative part. -/
 theorem exchangeExponent_add_single [Finite I] (d : ExchangeData 𝕂 row) (k : K) {l : ℕ}
     (hl : l ≤ (d.polynomial k).degree) :
     d.exchangeExponent k l + Finsupp.single (row k) 1 =
@@ -199,8 +211,8 @@ theorem exchangeExponent_degree_apply_of_ne [Finite I] (d : ExchangeData 𝕂 ro
   rw [d.exchangeExponent_apply_of_ne _ _ hi, ← d.mul_dividedColumn]
   simp [posPart_def, mul_max_of_nonneg _ _ (d.degree_pos_int k).le]
 
-/-- When column `k` has a nonzero entry, the formal Laurent exponents `d.exchangeExponent k l` for
-`0 ≤ l ≤ r_k` are pairwise distinct. -/
+/-- When column {lean}`k` has a nonzero entry, the formal Laurent exponents
+$`\operatorname{exchangeExponent}(d, k, l)` for $`0 \le l \le r_k` are pairwise distinct. -/
 theorem injOn_exchangeExponent_of_matrix_ne_zero [Finite I] (d : ExchangeData 𝕂 row)
     {k : K} {i : I} (hi : d.exchange.matrix i k ≠ 0) :
     Set.InjOn (d.exchangeExponent k) {l | l ≤ (d.polynomial k).degree} := by
@@ -231,7 +243,7 @@ theorem exchangeExponent_mutation_self {R : Type*} [CommSemiring R] [Finite I]
     simp [hi, exchangeExponent_apply_of_ne, posPart_neg, negPart_neg, Nat.sub_sub_self hl, add_comm]
 
 /-- Erasing the changed row from a different mutated divided column leaves the old column
-plus a shift along the constant-term exponent and the divided column of direction `k`. -/
+plus a shift along the constant-term exponent and the divided column of direction {lean}`k`. -/
 theorem dividedColumn_mutation_erase {R : Type*} [CommSemiring R] [Finite I]
     [DecidableEq I] [DecidableEq K] (d : ExchangeData 𝕂 row) (c : CoefficientSystem 𝕂 R)
     {k j : K} (hj : j ≠ k) :
@@ -271,7 +283,7 @@ theorem exchangeExponent_mutation_of_matrix_row_eq_zero {R : Type*} [CommSemirin
   · rw [exchangeExponent_apply_of_ne _ _ _ hi, exchangeExponent_apply_of_ne _ _ _ hi,
       hcol, mutation_polynomial, degree_mutatedPolynomial]
 
-/-- For distinct directions with a nonnegative interaction, the lattice map with sign `-1`
+/-- For distinct directions with a nonnegative interaction, the lattice map with sign $`-1`
 shifts all mutated exponents of the second exchange by the same vector. -/
 theorem latticeMutation_exchangeExponent_mutation_sub_eq {R : Type*} [CommSemiring R] [Finite I]
     [DecidableEq I] [DecidableEq K] {d : ExchangeData 𝕂 row} (c : CoefficientSystem 𝕂 R)
@@ -374,12 +386,14 @@ section Numerator
 variable {𝕂 𝕂' : Type*} [CommMonoidWithZero 𝕂] [CommMonoidWithZero 𝕂']
   {I K : Type*} {row : K ↪ I}
 
-/-- The positive-part divided-column exponent `i ↦ (β_k i)⁺` on `{i : I // i ≠ row k}`. -/
+/-- The positive-part divided-column exponent $`i \mapsto (\beta_k i)^+` on
+{lean}`{i : I // i ≠ row k}`. -/
 noncomputable def posExponent [Finite I] (d : ExchangeData 𝕂 row) (k : K) :
     {i : I // i ≠ row k} →₀ ℤ :=
   Finsupp.equivFunOnFinite.symm fun i ↦ (d.dividedColumn k i.val)⁺
 
-/-- The negative-part divided-column exponent `i ↦ (β_k i)⁻` on `{i : I // i ≠ row k}`. -/
+/-- The negative-part divided-column exponent $`i \mapsto (\beta_k i)^-` on
+{lean}`{i : I // i ≠ row k}`. -/
 noncomputable def negExponent [Finite I] (d : ExchangeData 𝕂 row) (k : K) :
     {i : I // i ≠ row k} →₀ ℤ :=
   Finsupp.equivFunOnFinite.symm fun i ↦ (d.dividedColumn k i.val)⁻
@@ -414,8 +428,9 @@ theorem negExponent_of_column_eq_zero [Finite I] (d : ExchangeData 𝕂 row) {k 
     (h0 : ∀ i, d.exchange.matrix i k = 0) : d.negExponent k = 0 := by
   ext i; simp [(d.dividedColumn_eq_zero_iff k i.val).mpr (h0 i.val)]
 
-/-- Pushing `l • posExponent + (r_k - l) • negExponent` forward to `I →₀ ℤ` and subtracting the
-`row k` basis vector recovers `d.exchangeExponent k l`. -/
+/-- Pushing $`l` times {name}`TauCeti.ExchangeData.posExponent` plus $`r_k - l` times
+{name}`TauCeti.ExchangeData.negExponent` forward to {lean}`I →₀ ℤ` and subtracting the {lean}`row k`
+basis vector recovers {lean}`d.exchangeExponent k l`. -/
 theorem mapDomain_posExponent_add_negExponent [Finite I]
     (d : ExchangeData 𝕂 row) (k : K) (l : ℕ) :
     Finsupp.mapDomain (Subtype.val : {i : I // i ≠ row k} → I)
@@ -429,14 +444,14 @@ theorem mapDomain_posExponent_add_negExponent [Finite I]
   · rw [add_apply, Finsupp.mapDomain_apply_of_injective Subtype.val_injective _ ⟨i, hi⟩]
     simp [exchangeExponent_apply_of_ne d k l hi, hi]
 
-/-- The positive-part monomial `M_k^+ = ∏_{i ≠ row k} X_i^{(β_k i)⁺}` in
-`LaurentRing R {i : I // i ≠ row k}`. -/
+/-- The positive-part monomial $`M_k^+ = \prod_{i \ne \operatorname{row}(k)} X_i^{(\beta_k(i))^+}`
+in {lean}`LaurentRing R {i : I // i ≠ row k}`. -/
 noncomputable def posMonomial (R : Type*) [Semiring R] [Finite I] (d : ExchangeData 𝕂 row)
     (k : K) : LaurentRing R {i : I // i ≠ row k} :=
   AddMonoidAlgebra.single (d.posExponent k) 1
 
-/-- The negative-part monomial `M_k^- = ∏_{i ≠ row k} X_i^{(β_k i)⁻}` in
-`LaurentRing R {i : I // i ≠ row k}`. -/
+/-- The negative-part monomial $`M_k^- = \prod_{i \ne \operatorname{row}(k)} X_i^{(\beta_k(i))^-}`
+in {lean}`LaurentRing R {i : I // i ≠ row k}`. -/
 noncomputable def negMonomial (R : Type*) [Semiring R] [Finite I] (d : ExchangeData 𝕂 row)
     (k : K) : LaurentRing R {i : I // i ≠ row k} :=
   AddMonoidAlgebra.single (d.negExponent k) 1
@@ -478,8 +493,8 @@ theorem negMonomial_of_column_eq_zero (R : Type*) [Semiring R] [Finite I]
   rw [negMonomial_def, negExponent_of_column_eq_zero d h0, ← AddMonoidAlgebra.one_def]
 
 /-- The formal exchange numerator
-`P_k = ∑_{l=0}^{r_k} φ(h_{k,l}) (M_k^+)^l (M_k^-)^{r_k - l}` in
-`LaurentRing R {i : I // i ≠ row k}`. -/
+$`P_k = \sum_{l=0}^{r_k} \varphi(h_{k,l}) (M_k^+)^l (M_k^-)^{r_k - l}` in
+{lean}`LaurentRing R {i : I // i ≠ row k}`. -/
 noncomputable def exchangeNumerator {R : Type*} [CommSemiring R] [Finite I]
     (c : CoefficientSystem 𝕂 R) (d : ExchangeData 𝕂 row) (k : K) :
     LaurentRing R {i : I // i ≠ row k} :=
@@ -504,7 +519,8 @@ theorem exchangeNumerator_eq_sum_single {R : Type*} [CommSemiring R] [Finite I]
           (c.toScalar ((d.polynomial k).coeff l)) :=
   Finset.sum_congr rfl fun _ _ ↦ by simp [posMonomial_def, negMonomial_def]
 
-/-- The formal exchange numerator in direction `k` is invariant under state mutation at `k`. -/
+/-- The formal exchange numerator in direction {lean}`k` is invariant under state mutation at
+{lean}`k`. -/
 @[simp]
 theorem exchangeNumerator_mutation_self {R : Type*} [CommSemiring R] [Finite I] [DecidableEq I]
     [DecidableEq K] (c : CoefficientSystem 𝕂 R) (d : ExchangeData 𝕂 row) (k : K) :
@@ -515,8 +531,10 @@ theorem exchangeNumerator_mutation_self {R : Type*} [CommSemiring R] [Finite I] 
   have hl : l ≤ (d.polynomial k).degree := Nat.lt_succ_iff.mp (Finset.mem_range.mp hl)
   simp [Nat.sub_sub_self hl, mul_comm]
 
-/-- Embedding the formal exchange numerator into `LaurentRing R I` and multiplying by
-`(unitX (row k))⁻¹` produces `∑_{l=0}^{r_k} single (d.exchangeExponent k l) (φ(h_{k,l}))`. -/
+/-- Embedding the formal exchange numerator into {lean}`LaurentRing R I` and multiplying by
+{lean}`((LaurentRing.unitX (row k))⁻¹ : (LaurentRing R I)ˣ)` produces
+$`\sum_{l=0}^{r_k} \operatorname{single}(\operatorname{exchangeExponent}(d, k, l), \varphi(h_{k,l}))`.
+-/
 theorem rename_exchangeNumerator_mul_inv_unitX {R : Type*} [CommSemiring R] [Finite I]
     (c : CoefficientSystem 𝕂 R) (d : ExchangeData 𝕂 row) (k : K) :
     LaurentRing.rename Subtype.val (d.exchangeNumerator c k) *
@@ -581,8 +599,8 @@ theorem map_exchangeNumeratorPolynomial {R R' : Type*} [CommSemiring R] [CommSem
   refine Finset.sum_congr rfl fun l _ ↦ ?_
   exact congrArg (MvPolynomial.monomial _) (DFunLike.congr_fun hψ ((d.polynomial k).coeff l))
 
-/-- When column `k` is nonzero, the `l`-th coefficient of the formal exchange right-hand side at
-`d.exchangeExponent k l` is `φ(h_{k,l})` with no cancellation between terms. -/
+/-- When column {lean}`k` is nonzero, the {lean}`l`-th coefficient of the formal exchange right-hand
+side at {lean}`d.exchangeExponent k l` is $`\varphi(h_{k,l})` with no cancellation between terms. -/
 theorem coeff_rename_exchangeNumerator_mul_inv_unitX_of_matrix_ne_zero {R : Type*} [CommSemiring R]
     [Finite I] (c : CoefficientSystem 𝕂 R) (d : ExchangeData 𝕂 row)
     {k : K} {i : I} (hi : d.exchange.matrix i k ≠ 0) {l : ℕ} (hl : l ≤ (d.polynomial k).degree) :
@@ -596,7 +614,7 @@ theorem coeff_rename_exchangeNumerator_mul_inv_unitX_of_matrix_ne_zero {R : Type
     have hm : m ≤ (d.polynomial k).degree := Nat.lt_succ_iff.mp (Finset.mem_range.mp hm)
     simp [(d.injOn_exchangeExponent_of_matrix_ne_zero hi).ne hm hl hml]
 
-/-- Over any nontrivial commutative semiring `R`, a nonzero column has nonzero formal exchange
+/-- Over any nontrivial commutative semiring {lean}`R`, a nonzero column has nonzero formal exchange
 numerator. -/
 theorem exchangeNumerator_ne_zero_of_matrix_ne_zero {R : Type*} [CommSemiring R] [Nontrivial R]
     [Finite I] (c : CoefficientSystem 𝕂 R) (d : ExchangeData 𝕂 row)
@@ -607,7 +625,7 @@ theorem exchangeNumerator_ne_zero_of_matrix_ne_zero {R : Type*} [CommSemiring R]
   simpa [hzero] using
     (d.coeff_rename_exchangeNumerator_mul_inv_unitX_of_matrix_ne_zero c hi (Nat.zero_le _)).symm
 
-/-- On a zero column, the formal exchange numerator collapses to the scalar `H_k(1)`. -/
+/-- On a zero column, the formal exchange numerator collapses to the scalar $`H_k(1)`. -/
 theorem exchangeNumerator_of_column_eq_zero {R : Type*} [CommSemiring R] [Finite I]
     (c : CoefficientSystem 𝕂 R) (d : ExchangeData 𝕂 row) {k : K}
     (h0 : ∀ i, d.exchange.matrix i k = 0) :
@@ -617,7 +635,7 @@ theorem exchangeNumerator_of_column_eq_zero {R : Type*} [CommSemiring R] [Finite
     negMonomial_of_column_eq_zero R d h0, ← Algebra.algebraMap_eq_smul_one, valueAtOne_def]
 
 /-- On a zero column, the formal exchange numerator is a unit in the Laurent ring if and only if
-`d.valueAtOne c k` is a unit in `R`. -/
+{lean}`d.valueAtOne c k` is a unit in {lean}`R`. -/
 theorem isUnit_exchangeNumerator_iff_of_column_eq_zero {R : Type*} [CommSemiring R] [Finite I]
     (c : CoefficientSystem 𝕂 R) (d : ExchangeData 𝕂 row) {k : K}
     (h0 : ∀ i, d.exchange.matrix i k = 0) :
@@ -627,8 +645,8 @@ theorem isUnit_exchangeNumerator_iff_of_column_eq_zero {R : Type*} [CommSemiring
     (AddMonoidAlgebra.singleZeroRingHom (R := R) (M := {i : I // i ≠ row k} →₀ ℤ))
     (d.valueAtOne c k)
 
-/-- For a scaled binomial exchange polynomial `a (1 + y T)`, the formal exchange numerator
-reduces to `φ(a) • (M_k^- + φ(y) • M_k^+)`. -/
+/-- For a scaled binomial exchange polynomial $`a(1 + yT)`, the formal exchange numerator
+reduces to $`\varphi(a) \cdot (M_k^- + \varphi(y) \cdot M_k^+)`. -/
 theorem exchangeNumerator_of_scale_binomial {R : Type*} [CommSemiring R] [Finite I]
     (c : CoefficientSystem 𝕂 R) (d : ExchangeData 𝕂 row) {k : K} (y a : 𝕂ˣ)
     (hk : d.polynomial k = (ExchangePolynomial.binomial y).scale a) :
@@ -637,15 +655,15 @@ theorem exchangeNumerator_of_scale_binomial {R : Type*} [CommSemiring R] [Finite
   rw [exchangeNumerator_def, hk]
   simp [Finset.sum_range_succ, smul_add, smul_smul]
 
-/-- For a binomial exchange polynomial `1 + y T`, the formal exchange numerator reduces to
-`M_k^- + φ(y) • M_k^+`. -/
+/-- For a binomial exchange polynomial $`1 + yT`, the formal exchange numerator reduces to
+$`M_k^- + \varphi(y) \cdot M_k^+`. -/
 theorem exchangeNumerator_of_binomial {R : Type*} [CommSemiring R] [Finite I]
     (c : CoefficientSystem 𝕂 R) (d : ExchangeData 𝕂 row) {k : K} (y : 𝕂ˣ)
     (hk : d.polynomial k = ExchangePolynomial.binomial y) :
     d.exchangeNumerator c k = d.negMonomial R k + c.toScalar (y : 𝕂) • d.posMonomial R k := by
   simpa using d.exchangeNumerator_of_scale_binomial c y 1 (by simpa using hk)
 
-/-- For a binary exchange polynomial `1 + T`, the formal exchange numerator is `M_k^- + M_k^+`. -/
+/-- For a binary exchange polynomial $`1 + T`, the formal exchange numerator is $`M_k^- + M_k^+`. -/
 theorem exchangeNumerator_of_binary {R : Type*} [CommSemiring R] [Finite I]
     (c : CoefficientSystem 𝕂 R) (d : ExchangeData 𝕂 row) {k : K}
     (hk : d.polynomial k = ExchangePolynomial.binary) :

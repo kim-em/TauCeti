@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.QuantumTorus.Basic
 public import Mathlib.GroupTheory.OrderOfElement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Faithful based charts
@@ -16,19 +19,25 @@ rule whose values are linearly independent over the scalar semiring. Its ambient
 algebra can be noncommutative and need not be a division ring. Faithfulness is
 separate from any requirement that the chart generate the ambient algebra.
 
-`BasedChart.eval` and `BasedChart.ofInjective` convert between charts and injective
-algebra maps from the based quantum torus, with `BasedChart.evalEquiv` identifying
-these two presentations. `BasedChart.map` transports charts along injective ambient
-algebra maps, and `BasedChart.comap` pulls them back along injective lattice maps
-preserving the integral form, and at an infinite-order parameter
-`BasedChart.form_eq_of_map_monomial` recovers preservation of the integral form from
-monomial transport along an algebra map. `BasedChart.ext_coordinate` shows that a chart is
-uniquely determined by its `BasedChart.coordinate` values in any lattice basis, and
-`BasedChart.untwistedEquiv` recovers ordinary Laurent charts when the twists are one.
+{forward (full := TauCeti.BasedChart.eval)}`BasedChart.eval` and
+{forward (full := TauCeti.BasedChart.ofInjective)}`BasedChart.ofInjective` convert between charts
+and injective algebra maps from the based quantum torus, with
+{forward (full := TauCeti.BasedChart.evalEquiv)}`BasedChart.evalEquiv` identifying these two
+presentations. {forward (full := TauCeti.BasedChart.map)}`BasedChart.map` transports charts along
+injective ambient algebra maps, and {forward (full := TauCeti.BasedChart.comap)}`BasedChart.comap`
+pulls them back along injective lattice maps preserving the integral form, and at an infinite-order
+parameter
+{forward (full := TauCeti.BasedChart.form_eq_of_map_monomial)}`BasedChart.form_eq_of_map_monomial`
+recovers preservation of the integral form from monomial transport along an algebra map.
+{forward (full := TauCeti.BasedChart.ext_coordinate)}`BasedChart.ext_coordinate` shows that a chart
+is uniquely determined by its
+{forward (full := TauCeti.BasedChart.coordinate)}`BasedChart.coordinate` values in any lattice
+basis, and {forward (full := TauCeti.BasedChart.untwistedEquiv)}`BasedChart.untwistedEquiv` recovers
+ordinary Laurent charts when the twists are one.
 
 ## References
 
-* A. Berenstein and A. Zelevinsky, *Quantum cluster algebras*, Advances in Mathematics
+* A. Berenstein and A. Zelevinsky, _Quantum cluster algebras_, Advances in Mathematics
   195 (2005), §4. A chart here need not generate its ambient algebra, unlike a
   toric frame in Definition 4.3.
 -/
@@ -86,7 +95,7 @@ theorem eval_monomial (M : BasedChart u Λ B) (a : L) :
     M.eval (QuantumTorus.monomial u Λ a) = M.monomial a :=
   QuantumTorus.lift_monomial ..
 
-/-- Every normalized monomial lies in the range of `M.eval`. -/
+/-- Every normalized monomial lies in the range of {lean}`M.eval`. -/
 theorem monomial_mem_range (M : BasedChart u Λ B) (a : L) :
     (M.monomial a : B) ∈ M.eval.range :=
   ⟨QuantumTorus.monomial u Λ a, M.eval_monomial a⟩
@@ -165,7 +174,7 @@ theorem map_map (M : BasedChart u Λ B) (f : B →ₐ[R] C) (hf : Function.Injec
   ext a
   simp [map]
 
-/-- Two chart monomials commute up to the scalar `u ^ (Λ(a, b) - Λ(b, a))`. -/
+/-- Two chart monomials commute up to the scalar $`u^{\Lambda(a, b) - \Lambda(b, a)}`. -/
 theorem val_monomial_mul_monomial_eq_smul_mul_sub (M : BasedChart u Λ B) (a b : L) :
     (M.monomial a : B) * M.monomial b =
       ((u ^ (Λ a b - Λ b a) : Rˣ) : R) • ((M.monomial b : B) * M.monomial a) := by
@@ -566,7 +575,7 @@ theorem form_eq_of_map_monomial (M : BasedChart u Λ D) (N : BasedChart u Λ' B)
 end Reindex
 
 /-- When all twist factors are one, based charts are exactly injective maps from the
-ordinary lattice algebra. For `L = I →₀ ℤ` this is the Laurent-chart presentation. -/
+ordinary lattice algebra. For $`L = I \to_0 \mathbb{Z}` this is the Laurent-chart presentation. -/
 noncomputable def untwistedEquiv (h : ∀ a b, u ^ (Λ a b) = 1) :
     BasedChart u Λ B ≃ {f : AddMonoidAlgebra R L →ₐ[R] B // Function.Injective f} := by
   let e := QuantumTorus.untwistedEquiv u Λ h

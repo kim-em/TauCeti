@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Cluster.BasedChart.Basic
 public import TauCeti.Algebra.MvPolynomial.Laurent.Basic
 
+set_option doc.verso true
+
 /-!
 # Central Laurent coefficients of a based chart
 

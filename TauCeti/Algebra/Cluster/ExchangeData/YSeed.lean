@@ -7,19 +7,25 @@ module
 
 public import TauCeti.Algebra.Cluster.ExchangeData.Normalized
 public import TauCeti.Algebra.Cluster.YSeed.Word
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized binomial mutation and Y-seeds
 
 Polynomial mutation and finite mutation words on normalized binomial exchange data
-(`ExchangeData.ofNormalizedBinomials`) transport to extended exchange matrix mutation together with
-principal-block `YSeed` mutation, both forward on `ofNormalizedBinomials` and backward through
-`ExchangeData.normalizedBinomialEquiv`.
+({name (full := TauCeti.ExchangeData.ofNormalizedBinomials)}`ExchangeData.ofNormalizedBinomials`)
+transport to extended exchange matrix mutation together with principal-block
+{forward_lean (ns := TauCeti.ExchangeData)}`YSeed` mutation, both forward on
+{name (full := TauCeti.ExchangeData.ofNormalizedBinomials)}`ofNormalizedBinomials` and backward
+through
+{name (full := TauCeti.ExchangeData.normalizedBinomialEquiv)}`ExchangeData.normalizedBinomialEquiv`.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras I: Foundations*, J. Amer. Math. Soc. 15 (2002), §5.
-* S. Fomin and A. Zelevinsky, *Cluster algebras IV: Coefficients*, Compos. Math. 143 (2007), §2.
+* S. Fomin and A. Zelevinsky, _Cluster algebras I: Foundations_, J. Amer. Math. Soc. 15 (2002), §5.
+* S. Fomin and A. Zelevinsky, _Cluster algebras IV: Coefficients_, Compos. Math. 143 (2007), §2.
 -/
 
 public section

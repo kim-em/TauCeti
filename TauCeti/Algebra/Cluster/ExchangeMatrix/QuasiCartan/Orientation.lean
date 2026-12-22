@@ -16,20 +16,25 @@ import Mathlib.Data.Finset.Sort
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Preservation of chordless-cycle orientation under mutation
 
 This module completes Barot–Geiss–Zelevinsky's orientation-preservation lemma for chordless cycles
-disjoint from the mutated vertex `k`, combining it with
-`Matrix.IsSkewSymmetrizer.oriented_of_isChordlessCycle_matrixMutation_of_mem_range` to obtain the
-full theorem `Matrix.IsSkewSymmetrizer.allChordlessCyclesOriented_matrixMutation`.
+disjoint from the mutated vertex $`k`, combining it with
+{name}`Matrix.IsSkewSymmetrizer.oriented_of_isChordlessCycle_matrixMutation_of_mem_range` to obtain
+the full theorem {forward}`Matrix.IsSkewSymmetrizer.allChordlessCyclesOriented_matrixMutation`.
 
 ## Main results
 
-* `Matrix.IsSkewSymmetrizer.allChordlessCyclesOriented_matrixMutation`: if `B` has a positive
-  definite quasi-Cartan companion `A` and every chordless cycle of `h.diagram` is coherently
-  oriented, then every chordless cycle of `(h.matrixMutation k).diagram` is coherently oriented.
+* {forward}`Matrix.IsSkewSymmetrizer.allChordlessCyclesOriented_matrixMutation`: if $`B` has a
+  positive definite quasi-Cartan companion $`A` and every chordless cycle of its exchange diagram
+  {name}`Matrix.IsSkewSymmetrizer.diagram` is coherently oriented, then for every $`k` every
+  chordless cycle of the exchange diagram of the mutation $`\mu_k(B)` (with the skew-symmetrizer
+  given by {name}`Matrix.IsSkewSymmetrizer.matrixMutation`) is coherently oriented.
 
 ## References
 
@@ -633,9 +638,9 @@ private theorem oriented_of_k_notMem_range [Finite K] (h : B.IsSkewSymmetrizer s
     exact ((h.matrixMutation k).diagram.oriented_rotate_iff v a₀).mp
       (oriented_of_k_notMem_range_rotated h hA hpd hori k hk' (hv.rotate a₀) h0pos hex_neg)
 
-/-- If `B` has a positive definite quasi-Cartan companion `A` and every chordless cycle in
-`h.diagram` is oriented, then every chordless cycle in `(h.matrixMutation k).diagram` is also
-oriented. -/
+/-- If {lean}`B` has a positive definite quasi-Cartan companion {lean}`A` and every chordless cycle
+in {lean}`h.diagram` is oriented, then every chordless cycle in {lean}`(h.matrixMutation k).diagram`
+is also oriented. -/
 theorem allChordlessCyclesOriented_matrixMutation [Finite K] (h : B.IsSkewSymmetrizer s)
     (hA : B.IsQuasiCartanCompanion s A)
     (hpd : (Matrix.of fun i j ↦ (s i : ℚ) * (A i j : ℚ)).PosDef)

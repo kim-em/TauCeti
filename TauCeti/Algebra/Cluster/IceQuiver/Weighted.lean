@@ -10,72 +10,83 @@ public import TauCeti.Logic.Equiv.Basic
 public import Mathlib.Algebra.Order.Field.Rat
 
 import Mathlib.Tactic.FieldSimp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted ice quivers and their full matrices
 
-A *weighted ice quiver* along `row : K ↪ I` is an exchange matrix `B` (rows `I`, mutable columns
-`K`, with a symmetrizer `s_k`) together with positive integer weights `s_f` on the frozen
-vertices `f ∉ Set.range row` and a rational block `C` of arrow weights between frozen vertices,
-such that `s_f C_fg = -s_g C_gf` and `s_k ∣ s_f B_fk`. Its *full matrix* `M : Matrix I I ℚ` is
+A _weighted ice quiver_ along $`\operatorname{row} \colon K \hookrightarrow I` is an exchange matrix
+$`B` (rows $`I`, mutable columns $`K`, with a symmetrizer $`s_k`) together with positive integer
+weights $`s_f` on the frozen vertices $`f \notin \operatorname{range}(\operatorname{row})` and a
+rational block $`C` of arrow weights between frozen vertices, such that $`s_f C_{fg} = -s_g C_{gf}`
+and $`s_k \mid s_f B_{fk}`. Its _full matrix_ $`M \colon \operatorname{Matrix}(I, I, \mathbb{Q})` is
 
-* `M i (row k) = B i k`,
-* `M (row k) f = -s_f B_fk / s_k` for frozen `f`,
-* `M f g = C f g` for frozen `f` and `g`.
+* $`M(i, \operatorname{row}(k)) = B(i, k)`,
+* $`M(\operatorname{row}(k), f) = -s_f B_{fk} / s_k` for frozen $`f`,
+* $`M(f, g) = C(f, g)` for frozen $`f` and $`g`.
 
-Every vertex now carries a positive weight `s_i`, these weights skew-symmetrize `M`, and every
-entry of `M` in a mutable row or column is an integer. Conversely, for a fixed mutable embedding
-`row`, a pair of positive integer weights `s` and a rational matrix `M` that `s` skew-symmetrizes
-and that is integral in the mutable rows and columns comes from exactly one weighted ice quiver,
-whose weights are `s` and whose full matrix is `M` (`WeightedIceQuiver.weightFullMatrixEquiv`).
-The matrix alone does not determine the weights. The entries between frozen vertices are
-arbitrary rationals, subject only to weighted skew-symmetry; the motivating special case is the
-half-arrows of Fock and Goncharov, which appear when quivers are glued along frozen vertices.
+Every vertex now carries a positive weight $`s_i`, these weights skew-symmetrize $`M`, and every
+entry of $`M` in a mutable row or column is an integer. Conversely, for a fixed mutable embedding
+$`\operatorname{row}`, a pair of positive integer weights $`s` and a rational matrix $`M` that $`s`
+skew-symmetrizes and that is integral in the mutable rows and columns comes from exactly one
+weighted ice quiver, whose weights are $`s` and whose full matrix is $`M`
+({forward (full := TauCeti.WeightedIceQuiver.weightFullMatrixEquiv)}`WeightedIceQuiver.weightFullMatrixEquiv`).
+The matrix alone does not determine the weights. The entries between frozen vertices are arbitrary
+rationals, subject only to weighted skew-symmetry; the motivating special case is the half-arrows of
+Fock and Goncharov, which appear when quivers are glued along frozen vertices.
 
-Mutation at a mutable vertex applies `TauCeti.matrixMutation` to the whole full matrix, keeps
+Mutation at a mutable vertex applies {name}`TauCeti.matrixMutation` to the whole full matrix, keeps
 the weights, and projects to mutation of the exchange matrix
-(`WeightedIceQuiver.toExchangeMatrix_mutation`). Freezing and defrosting change the mutable
-embedding and keep the full matrix and weights. A frozen vertex can be defrosted when its row and
-column in the full matrix are integral (`WeightedIceQuiver.IsIntegralAt`); mutation at a mutable
-vertex preserves this condition and commutes with defrosting and with freezing.
+({forward (full := TauCeti.WeightedIceQuiver.toExchangeMatrix_mutation)}`WeightedIceQuiver.toExchangeMatrix_mutation`).
+Freezing and defrosting change the mutable embedding and keep the full matrix and weights. A frozen
+vertex can be defrosted when its row and column in the full matrix are integral
+({forward (full := TauCeti.WeightedIceQuiver.IsIntegralAt)}`WeightedIceQuiver.IsIntegralAt`);
+mutation at a mutable vertex preserves this condition and commutes with defrosting and with
+freezing.
 
 ## Main definitions
 
-* `TauCeti.WeightedIceQuiver row`: an exchange matrix with frozen weights and a frozen block.
-* `TauCeti.WeightedIceQuiver.weight`, `TauCeti.WeightedIceQuiver.fullMatrix`: the weights of all
-  vertices and the full skew-symmetrizable rational matrix.
-* `TauCeti.WeightedIceQuiver.IsFullMatrix row s M`: the conditions characterizing full matrices.
-* `TauCeti.WeightedIceQuiver.weightFullMatrixEquiv`: weighted ice quivers are equivalent to their
-  weights together with their full matrices.
-* `TauCeti.WeightedIceQuiver.mutation`, `TauCeti.WeightedIceQuiver.freeze`,
-  `TauCeti.WeightedIceQuiver.defrost`: mutation, freezing and defrosting.
+* {forward}`TauCeti.WeightedIceQuiver` along $`\operatorname{row}`: an exchange matrix with frozen
+  weights and a frozen block.
+* {forward}`TauCeti.WeightedIceQuiver.weight`, {forward}`TauCeti.WeightedIceQuiver.fullMatrix`: the
+  weights of all vertices and the full skew-symmetrizable rational matrix.
+* {forward}`TauCeti.WeightedIceQuiver.IsFullMatrix` of $`\operatorname{row}`, $`s` and $`M`: the
+  conditions characterizing full matrices.
+* {forward}`TauCeti.WeightedIceQuiver.weightFullMatrixEquiv`: weighted ice quivers are equivalent to
+  their weights together with their full matrices.
+* {forward}`TauCeti.WeightedIceQuiver.mutation`, {forward}`TauCeti.WeightedIceQuiver.freeze`,
+  {forward}`TauCeti.WeightedIceQuiver.defrost`: mutation, freezing and defrosting.
 
 ## Main results
 
-* `TauCeti.WeightedIceQuiver.fullMatrix_mutation`: the full matrix of the mutation at `k` is the
-  matrix mutation of the full matrix at `row k`.
-* `TauCeti.WeightedIceQuiver.toExchangeMatrix_mutation`: full matrix mutation projects to
-  `TauCeti.ExchangeMatrix.mutation`.
-* `TauCeti.WeightedIceQuiver.mutation_mutation`: mutation is an involution.
-* `TauCeti.WeightedIceQuiver.isIntegralAt_mutation_iff`: mutation preserves integrality at every
-  vertex.
-* `TauCeti.WeightedIceQuiver.defrost_mutation`, `TauCeti.WeightedIceQuiver.freeze_mutation`:
-  mutation commutes with defrosting and with freezing.
+* {forward}`TauCeti.WeightedIceQuiver.fullMatrix_mutation`: the full matrix of the mutation at $`k`
+  is the matrix mutation of the full matrix at $`\operatorname{row}(k)`.
+* {forward}`TauCeti.WeightedIceQuiver.toExchangeMatrix_mutation`: full matrix mutation projects to
+  {name}`TauCeti.ExchangeMatrix.mutation`.
+* {forward}`TauCeti.WeightedIceQuiver.mutation_mutation`: mutation is an involution.
+* {forward}`TauCeti.WeightedIceQuiver.isIntegralAt_mutation_iff`: mutation preserves integrality at
+  every vertex.
+* {forward}`TauCeti.WeightedIceQuiver.defrost_mutation`,
+  {forward}`TauCeti.WeightedIceQuiver.freeze_mutation`: mutation commutes with defrosting and with
+  freezing.
 
 ## Implementation notes
 
-The rational full matrix reuses the matrix-level theory of `ExchangeMatrix/Basic.lean` and
-`ExchangeMatrix/Mutation/Basic.lean`, which is stated over any linearly ordered ring: the weights
-form a `Matrix.IsSkewSymmetrizer` of the full matrix, mutation is `TauCeti.matrixMutation` along
-`Function.Embedding.refl I`, its involutivity is `TauCeti.matrixMutation_matrixMutation`,
-preservation of the skew-symmetrizer is `Matrix.IsSkewSymmetrizer.matrixMutation`, and preservation
-of integrality at a vertex is `TauCeti.forall_matrixMutation_refl_mem_iff` for the subring of
-integers.
+The rational full matrix reuses the matrix-level theory of
+{module}`TauCeti.Algebra.Cluster.ExchangeMatrix.Basic` and
+{module}`TauCeti.Algebra.Cluster.ExchangeMatrix.Mutation.Basic`, which is stated over any linearly
+ordered ring: the weights form a {name}`Matrix.IsSkewSymmetrizer` of the full matrix, mutation is
+{name}`TauCeti.matrixMutation` along {forward_lean}`Function.Embedding.refl I`, its involutivity is
+{name}`TauCeti.matrixMutation_matrixMutation`, preservation of the skew-symmetrizer is
+{name}`Matrix.IsSkewSymmetrizer.matrixMutation`, and preservation of integrality at a vertex is
+{name}`TauCeti.forall_matrixMutation_refl_mem_iff` for the subring of integers.
 
 ## References
 
-* V. V. Fock and A. B. Goncharov, *Cluster X-varieties, amalgamation, and Poisson–Lie groups*,
-  in *Algebraic Geometry and Number Theory*, Progr. Math. 253, Birkhäuser (2006), §§2.1–2.2,
+* V. V. Fock and A. B. Goncharov, _Cluster X-varieties, amalgamation, and Poisson–Lie groups_,
+  in _Algebraic Geometry and Number Theory_, Progr. Math. 253, Birkhäuser (2006), §§2.1–2.2,
   for seeds with multipliers, rational exchange matrices between frozen vertices, mutation and
   defrosting.
 -/
@@ -88,11 +99,11 @@ namespace TauCeti
 
 variable {I K K' : Type*}
 
-/-- A *weighted ice quiver* along the embedding `row : K ↪ I` of the mutable vertices: an
+/-- A _weighted ice quiver_ along the embedding {lean}`row : K ↪ I` of the mutable vertices: an
 exchange matrix together with positive integer weights on the frozen vertices
-`f ∉ Set.range row` and a rational matrix of arrow weights between frozen vertices. The weights
-skew-symmetrize the frozen block, and the symmetrizer `s_k` of a mutable vertex divides the
-weighted entry `s_f B_fk`, so that the entries of the mutable rows of the full matrix are
+{forward_lean}`f ∉ Set.range row` and a rational matrix of arrow weights between frozen vertices.
+The weights skew-symmetrize the frozen block, and the symmetrizer $`s_k` of a mutable vertex divides
+the weighted entry $`s_f B_{fk}`, so that the entries of the mutable rows of the full matrix are
 integers. -/
 @[ext]
 structure WeightedIceQuiver (row : K ↪ I) extends ExchangeMatrix row where
@@ -143,9 +154,10 @@ private noncomputable def frozenColumn (j : I) : I → ℚ :=
     (Function.extend Subtype.val
       (fun f ↦ Function.extend Subtype.val (q.frozenBlock f) 0 j) 0)
 
-/-- The *full matrix* of a weighted ice quiver, a square rational matrix on all vertices. Its
-mutable columns are the columns of the exchange matrix, its entry in a mutable row `row k` and
-a frozen column `f` is `-s_f B_fk / s_k`, and its frozen entries form the frozen block. -/
+/-- The _full matrix_ of a weighted ice quiver, a square rational matrix on all vertices. Its
+mutable columns are the columns of the exchange matrix, its entry in a mutable row
+{forward_lean}`row k` and a frozen column $`f` is $`-s_f B_{fk} / s_k`, and its frozen entries form
+the frozen block. -/
 noncomputable def fullMatrix : Matrix I I ℚ :=
   of fun i j ↦ Function.extend row (fun k ↦ (q.matrix i k : ℚ)) (fun j ↦ q.frozenColumn j i) j
 
@@ -217,9 +229,9 @@ theorem exists_intCast_eq_fullMatrix_col (i : I) (k : K) :
 
 /-! ### Full matrices -/
 
-/-- The rational matrix `M` with vertex weights `s` is the *full matrix* of a weighted ice quiver
-along `row`: the weights form a skew-symmetrizer of `M`, and every entry of `M` in a mutable row
-or a mutable column is an integer. -/
+/-- The rational matrix {lean}`M` with vertex weights {lean}`s` is the _full matrix_ of a weighted
+ice quiver along {name}`row`: the weights form a skew-symmetrizer of {lean}`M`, and every entry of
+{lean}`M` in a mutable row or a mutable column is an integer. -/
 structure IsFullMatrix (row : K ↪ I) (s : I → ℤ) (M : Matrix I I ℚ) : Prop where
   /-- The weights skew-symmetrize the matrix. -/
   isSkewSymmetrizer : M.IsSkewSymmetrizer fun i ↦ (s i : ℚ)
@@ -331,8 +343,8 @@ theorem ofFullMatrix_frozenBlock (f g : ↥(Set.range row)ᶜ) :
 
 end ofFullMatrix
 
-/-- The weighted ice quiver built from the weights `s` and the full matrix `M` has the weights
-`s`. -/
+/-- The weighted ice quiver built from the weights {lean}`s` and the full matrix {lean}`M` has the
+weights {lean}`s`. -/
 @[simp]
 theorem weight_ofFullMatrix (s : I → ℤ) (M : Matrix I I ℚ) (h : IsFullMatrix row s M) :
     (ofFullMatrix s M h).weight = s := by
@@ -343,8 +355,8 @@ theorem weight_ofFullMatrix (s : I → ℤ) (M : Matrix I I ℚ) (h : IsFullMatr
   · lift i to ↥(Set.range row)ᶜ using hi
     simp
 
-/-- The weighted ice quiver built from the weights `s` and the full matrix `M` has the full
-matrix `M`. -/
+/-- The weighted ice quiver built from the weights {lean}`s` and the full matrix {lean}`M` has the
+full matrix {lean}`M`. -/
 @[simp]
 theorem fullMatrix_ofFullMatrix (s : I → ℤ) (M : Matrix I I ℚ) (h : IsFullMatrix row s M) :
     (ofFullMatrix s M h).fullMatrix = M := by
@@ -369,8 +381,8 @@ theorem ofFullMatrix_fullMatrix : ofFullMatrix q.weight q.fullMatrix q.isFullMat
   · rw [ofFullMatrix_matrix, fullMatrix_apply_col, Rat.num_intCast]
   all_goals simp
 
-/-- Weighted ice quivers along `row` correspond bijectively to pairs of positive integer vertex
-weights and rational matrices that these weights skew-symmetrize and that are integral in the
+/-- Weighted ice quivers along {name}`row` correspond bijectively to pairs of positive integer
+vertex weights and rational matrices that these weights skew-symmetrize and that are integral in the
 mutable rows and columns. -/
 noncomputable def weightFullMatrixEquiv :
     WeightedIceQuiver row ≃ {p : (I → ℤ) × Matrix I I ℚ // IsFullMatrix row p.1 p.2} where
@@ -397,7 +409,7 @@ theorem ext_weight_fullMatrix {q q' : WeightedIceQuiver row} (hs : q.weight = q'
 
 /-! ### Integrality at a vertex -/
 
-/-- The row and the column of the full matrix at the vertex `i` are integral. Mutable vertices
+/-- The row and the column of the full matrix at the vertex {lean}`i` are integral. Mutable vertices
 have this property, and a frozen vertex can be made mutable exactly when it has it. -/
 def IsIntegralAt (i : I) : Prop :=
   ∀ j, (∃ n : ℤ, (n : ℚ) = q.fullMatrix i j) ∧ ∃ n : ℤ, (n : ℚ) = q.fullMatrix j i
@@ -433,8 +445,8 @@ protected theorem matrixMutation (h : IsFullMatrix row s M) (k : K) :
 
 end IsFullMatrix
 
-/-- The *mutation* of a weighted ice quiver at a mutable vertex `k`: the full matrix is mutated
-at `row k` by the usual formula and the weights are kept. -/
+/-- The _mutation_ of a weighted ice quiver at a mutable vertex {lean}`k`: the full matrix is
+mutated at {lean}`row k` by the usual formula and the weights are kept. -/
 noncomputable def mutation (k : K) : WeightedIceQuiver row :=
   ofFullMatrix q.weight (matrixMutation (Function.Embedding.refl I) q.fullMatrix (row k))
     (q.isFullMatrix.matrixMutation k)
@@ -465,18 +477,18 @@ theorem fullMatrix_mutation_apply (k : K) (i j : I) :
         (q.fullMatrix i (row k))⁻ * (q.fullMatrix (row k) j)⁻ := by
   rw [fullMatrix_mutation, matrixMutation_apply, Function.Embedding.refl_apply]
 
-/-- Mutation at `k` negates the row of `row k`. -/
+/-- Mutation at {lean}`k` negates the row of {lean}`row k`. -/
 theorem fullMatrix_mutation_apply_row (k : K) (j : I) :
     (q.mutation k).fullMatrix (row k) j = -q.fullMatrix (row k) j := by
   simp [fullMatrix_mutation_apply]
 
-/-- Mutation at `k` negates the column of `row k`. This is not a `simp` lemma, since
-`fullMatrix_apply_col` already rewrites its left-hand side. -/
+/-- Mutation at {lean}`k` negates the column of {lean}`row k`. This is not a {tactic}`simp` lemma,
+since {name}`fullMatrix_apply_col` already rewrites its left-hand side. -/
 theorem fullMatrix_mutation_apply_col (k : K) (i : I) :
     (q.mutation k).fullMatrix i (row k) = -q.fullMatrix i (row k) := by
   rw [fullMatrix_mutation, matrixMutation_apply_col]
 
-/-- The entries of the mutated full matrix away from the row and the column of `row k`. -/
+/-- The entries of the mutated full matrix away from the row and the column of {lean}`row k`. -/
 theorem fullMatrix_mutation_apply_of_ne (k : K) {i j : I} (hi : i ≠ row k) (hj : j ≠ row k) :
     (q.mutation k).fullMatrix i j =
       q.fullMatrix i j + (q.fullMatrix i (row k))⁺ * (q.fullMatrix (row k) j)⁺ -
@@ -520,8 +532,8 @@ end Mutation
 
 /-! ### Freezing and defrosting -/
 
-/-- *Freeze* the mutable vertices outside the range of `ι : K' ↪ K`. The full matrix and the
-weights are kept. -/
+/-- _Freeze_ the mutable vertices outside the range of $`\iota : K' \hookrightarrow K`. The full
+matrix and the weights are kept. -/
 noncomputable def freeze (ι : K' ↪ K) : WeightedIceQuiver (ι.trans row) :=
   ofFullMatrix q.weight q.fullMatrix (q.isFullMatrix.of_range_subset (by
     rintro _ ⟨k, rfl⟩
@@ -555,9 +567,10 @@ theorem toExchangeMatrix_freeze (ι : K' ↪ K) :
   · rw [ExchangeMatrix.submatrix_symmetrizer, Function.comp_apply, ← weight_row (q.freeze ι),
       weight_freeze, Function.Embedding.trans_apply, weight_row]
 
-/-- *Defrost* along `ι : K ↪ K'`: the new mutable embedding `row'` extends `row` along `ι`, so
-every old mutable vertex stays mutable. The full matrix must be integral at each new mutable vertex
-outside the range of `ι`; the full matrix and the weights are kept. -/
+/-- _Defrost_ along $`\iota : K \hookrightarrow K'`: the new mutable embedding {lean}`row'` extends
+{name}`row` along {lean}`ι`, so every old mutable vertex stays mutable. The full matrix must be
+integral at each new mutable vertex outside the range of {lean}`ι`; the full matrix and the weights
+are kept. -/
 noncomputable def defrost (ι : K ↪ K') (row' : K' ↪ I) (hι : ∀ k, row' (ι k) = row k)
     (h : ∀ k, k ∉ Set.range ι → q.IsIntegralAt (row' k)) : WeightedIceQuiver row' :=
   ofFullMatrix q.weight q.fullMatrix <|

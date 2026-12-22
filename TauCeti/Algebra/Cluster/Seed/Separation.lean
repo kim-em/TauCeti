@@ -10,28 +10,35 @@ public import TauCeti.Algebra.Cluster.Seed.Positive
 public import TauCeti.Algebra.Cluster.YSeed.Separation
 public import TauCeti.Algebra.MvPolynomial.Laurent.Sum
 public import TauCeti.RingTheory.Localization.TotalQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive embeddings and separation for normalized cluster seeds
 
-A generating classical seed `s` over the group ring `ℤ[P]` induces an injective semiring
-homomorphism `IsGenerating.posZeroEmbedding : PosZero P I →+* F` and an injective group
-homomorphism `IsGenerating.posEmbedding : Pos P I →* Fˣ` whose image `IsGenerating.posSubgroup`
-is an addition-closed subgroup of units in `F`. Under mutation of normalized seeds over `ℤ[P]`,
-this image is invariant across all reachable seeds (`Reachable.posSubgroup_eq`), inducing canonical
-coefficient-semifield automorphisms `Reachable.posTransitionEquiv : Pos P I ≃+* Pos P I`.
+A generating classical seed $`s` over the group ring $`\mathbb{Z}[P]` induces an injective semiring
+homomorphism
+{forward (full := TauCeti.Seed.IsGenerating.posZeroEmbedding)}`IsGenerating.posZeroEmbedding` from
+$`\operatorname{PosZero}(P, I)` to $`F` and an injective group homomorphism
+`IsGenerating.posEmbedding : Pos P I →* Fˣ` whose image
+{forward (full := TauCeti.Seed.IsGenerating.posSubgroup)}`IsGenerating.posSubgroup` is an
+addition-closed subgroup of units in $`F`. Under mutation of normalized seeds over $`\mathbb{Z}[P]`,
+this image is invariant across all reachable seeds
+({forward (full := TauCeti.Seed.Reachable.posSubgroup_eq)}`Reachable.posSubgroup_eq`), inducing
+canonical coefficient-semifield automorphisms `Reachable.posTransitionEquiv : Pos P I ≃+* Pos P I`.
 
-For square normalized binomial seeds, this identifies every reachable mutable coordinate with
-Y-seed word transport in `Pos P K`. The separation formula
-`IsMutationWord.coordinate_eq_posEmbedding_principalPoint_div` expresses each reachable
-coordinate as the positive evaluation of a principal point divided by the realized
-F-polynomial. Given a Laurent representative of that principal point,
-`IsMutationWord.laurentChart_aeval_eq_coordinate_mul_principalFPolynomial` identifies the numerator
-with Laurent evaluation in the seed chart.
+For square normalized binomial seeds, this identifies every reachable mutable coordinate with Y-seed
+word transport in $`\operatorname{Pos}(P, K)`. The separation formula
+{forward (full := TauCeti.Seed.IsMutationWord.coordinate_eq_posEmbedding_principalPoint_div)}`IsMutationWord.coordinate_eq_posEmbedding_principalPoint_div`
+expresses each reachable coordinate as the positive evaluation of a principal point divided by the
+realized F-polynomial. Given a Laurent representative of that principal point,
+{forward (full := TauCeti.Seed.IsMutationWord.laurentChart_aeval_eq_coordinate_mul_principalFPolynomial)}`IsMutationWord.laurentChart_aeval_eq_coordinate_mul_principalFPolynomial`
+identifies the numerator with Laurent evaluation in the seed chart.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras IV: Coefficients*, Compos. Math. 143 (2007),
+* S. Fomin and A. Zelevinsky, _Cluster algebras IV: Coefficients_, Compos. Math. 143 (2007),
   §§2–3, Propositions 3.9, 3.12, and Theorem 3.7.
 -/
 
@@ -49,15 +56,16 @@ variable {𝕂 P I K F : Type*} [CommMonoidWithZero 𝕂] [CoefficientSemifield 
   [Fintype I] [DecidableEq I] {row : K ↪ I} [CommRing F] [Algebra (MonoidAlgebra ℤ P) F]
   {c : CoefficientSystem 𝕂 (MonoidAlgebra ℤ P)} {s : Seed c row 1 F}
 
-/-- The canonical embedding of `PosZero P I` into the ambient ring of a generating seed over
-`ℤ[P]`, obtained by composing `PosZero.toFractionRing` with `equivTotalQuotient`. -/
+/-- The canonical embedding of {lean}`PosZero P I` into the ambient ring of a generating seed over
+$`\mathbb{Z}[P]`, obtained by composing {name}`PosZero.toFractionRing` with
+{name (full := TauCeti.Seed.IsGenerating.equivTotalQuotient)}`equivTotalQuotient`. -/
 def IsGenerating.posZeroEmbedding (hs : s.IsGenerating) : PosZero P I →+* F :=
   let e := FractionRing.algEquiv (LaurentRing (MonoidAlgebra ℤ P) I)
     (TotalQuotient (LaurentRing (MonoidAlgebra ℤ P) I))
   hs.equivTotalQuotient.toRingEquiv.toRingHom.comp
     (e.toRingEquiv.toRingHom.comp (PosZero.toFractionRing P I))
 
-/-- The positive embedding of a generating seed over `ℤ[P]` is injective. -/
+/-- The positive embedding of a generating seed over $`\mathbb{Z}[P]` is injective. -/
 theorem IsGenerating.posZeroEmbedding_injective (hs : s.IsGenerating) :
     Function.Injective hs.posZeroEmbedding :=
   fun _ _ h ↦ PosZero.toFractionRing_injective
@@ -75,8 +83,9 @@ private theorem posZeroEmbedding_of_toFractionRing_eq_algebraMap (hs : s.IsGener
     (FractionRing.algEquiv L (TotalQuotient L)) p,
     hs.equivTotalQuotient_algebraMap]
 
-/-- On the initial positive Laurent chart, `posZeroEmbedding` restricts to the seed's Laurent
-chart on natural-coefficient polynomials. -/
+/-- On the initial positive Laurent chart,
+{name (full := TauCeti.Seed.IsGenerating.posZeroEmbedding)}`posZeroEmbedding` restricts to the
+seed's Laurent chart on natural-coefficient polynomials. -/
 @[simp]
 theorem IsGenerating.posZeroEmbedding_laurentChart (hs : s.IsGenerating)
     (p : LaurentRing (MonoidAlgebra ℕ P) I) :
@@ -91,15 +100,16 @@ theorem IsGenerating.posZeroEmbedding_chart_monomial (hs : s.IsGenerating) (a : 
   rw [hs.posZeroEmbedding_laurentChart, LaurentRing.natCoeffMap_single, map_one,
     laurentChart_single, one_smul]
 
-/-- `posZeroEmbedding` sends each positive variable to the corresponding coordinate of `s`. -/
+/-- {name (full := TauCeti.Seed.IsGenerating.posZeroEmbedding)}`posZeroEmbedding` sends each
+positive variable to the corresponding coordinate of {lean}`s`. -/
 @[simp]
 theorem IsGenerating.posZeroEmbedding_X (hs : s.IsGenerating) (i : I) :
     hs.posZeroEmbedding (PosZero.X (P := P) i) = (s.chart.monomial (Finsupp.single i 1) : F) := by
   rw [← PosZero.laurentChart_X, hs.posZeroEmbedding_laurentChart, LaurentRing.natCoeffMap_X,
     laurentChart_X]
 
-/-- `posZeroEmbedding` sends each formal coefficient unit to the corresponding group-ring
-element in `F`. -/
+/-- {name (full := TauCeti.Seed.IsGenerating.posZeroEmbedding)}`posZeroEmbedding` sends each formal
+coefficient unit to the corresponding group-ring element in {lean}`F`. -/
 @[simp]
 theorem IsGenerating.posZeroEmbedding_coefficient (hs : s.IsGenerating) (p : P) :
     hs.posZeroEmbedding (PosZero.coefficient I p) =
@@ -108,7 +118,8 @@ theorem IsGenerating.posZeroEmbedding_coefficient (hs : s.IsGenerating) (p : P) 
   apply posZeroEmbedding_of_toFractionRing_eq_algebraMap hs
   rw [PosZero.toFractionRing_coefficient, ← IsScalarTower.algebraMap_apply]
 
-/-- The group embedding `Pos P I →* Fˣ` induced by `posZeroEmbedding`. -/
+/-- The group embedding {lean}`Pos P I →* Fˣ` induced by
+{name (full := TauCeti.Seed.IsGenerating.posZeroEmbedding)}`posZeroEmbedding`. -/
 def IsGenerating.posEmbedding (hs : s.IsGenerating) : Pos P I →* Fˣ :=
   Units.map hs.posZeroEmbedding.toMonoidHom
 
@@ -134,26 +145,26 @@ theorem IsGenerating.posEmbedding_coefficient (hs : s.IsGenerating) (p : P) :
         ((MonoidAlgebra.of ℤ P).toHomUnits p) :=
   Units.ext (hs.posZeroEmbedding_coefficient p)
 
-/-- The unit-level positive embedding sends auxiliary addition in `Pos P I` to ambient
-addition in `F`. -/
+/-- The unit-level positive embedding sends auxiliary addition in {lean}`Pos P I` to ambient
+addition in {lean}`F`. -/
 theorem IsGenerating.val_posEmbedding_add (hs : s.IsGenerating) (a b : Pos P I) :
     (hs.posEmbedding (a + b) : F) = (hs.posEmbedding a : F) + (hs.posEmbedding b : F) := by
   rw [hs.val_posEmbedding, Units.val_add_of_subsingleton_addUnits, map_add,
     hs.val_posEmbedding, hs.val_posEmbedding]
 
-/-- The image subgroup `χ_s(Pos(P, I)) ≤ Fˣ`. -/
+/-- The image subgroup $`\chi_s(\operatorname{Pos}(P, I)) \le F^\times`. -/
 abbrev IsGenerating.posSubgroup (hs : s.IsGenerating) : Subgroup Fˣ :=
   hs.posEmbedding.range
 
-/-- The positive image subgroup is closed under ambient addition in `F`. -/
+/-- The positive image subgroup is closed under ambient addition in {lean}`F`. -/
 instance IsGenerating.isAddClosed_posSubgroup (hs : s.IsGenerating) :
     hs.posSubgroup.IsAddClosed where
   exists_add := by
     rintro ⟨_, a, rfl⟩ ⟨_, b, rfl⟩
     exact ⟨⟨hs.posEmbedding (a + b), a + b, rfl⟩, hs.val_posEmbedding_add a b⟩
 
-/-- The coefficient-semifield isomorphism between `Pos P I` and its realized image subgroup
-`hs.posSubgroup`. -/
+/-- The coefficient-semifield isomorphism between {lean}`Pos P I` and its realized image subgroup
+{lean}`hs.posSubgroup`. -/
 def IsGenerating.posEquivPosSubgroup (hs : s.IsGenerating) : Pos P I ≃+* hs.posSubgroup :=
   let e : Pos P I ≃* hs.posSubgroup := MonoidHom.ofInjective hs.posEmbedding_injective
   { e with
@@ -211,7 +222,7 @@ private theorem posZeroEmbedding_toScalar
     rw [← PosZero.val_coefficient, hs.posZeroEmbedding_coefficient]
 
 /-- The positive embedding carries the exchange element of the corresponding initial positive
-seed to `s.exchangeElement k`. -/
+seed to {lean}`s.exchangeElement k`. -/
 theorem IsGenerating.posZeroEmbedding_exchangeElement_positive
     {s : Seed (CoefficientSystem.ofCoefficientSemifield (MonoidAlgebra.of ℤ P).toHomUnits) row 1 F}
     (hs : s.IsGenerating)
@@ -335,8 +346,8 @@ private theorem isMutationWord_positive_exists
     isTotal_univ_of_subsingleton_addUnits.isMutationWord_mutationWord
       ⟨positive d hd, Set.mem_univ _⟩ w⟩
 
-/-- A single mutation of a generating seed over `ℤ[P]` factors its positive embedding through
-the polynomial total-quotient equivalence of the mutated positive seed. -/
+/-- A single mutation of a generating seed over $`\mathbb{Z}[P]` factors its positive embedding
+through the polynomial total-quotient equivalence of the mutated positive seed. -/
 theorem IsMutation.posZeroEmbedding_comp_positive
     {s t : Seed (CoefficientSystem.ofCoefficientSemifield
       (MonoidAlgebra.of ℤ P).toHomUnits) row 1 F}
@@ -354,7 +365,8 @@ theorem IsMutation.posZeroEmbedding_comp_positive
   exact (hs.posZeroEmbedding_posEmbedding_comp (isMutationWord_singleton_iff.mpr h) hd
     (isMutationWord_singleton_iff.mpr hPos)).1.symm
 
-/-- Every seed reachable from a generating seed over `ℤ[P]` has the same `PosZero` image. -/
+/-- Every seed reachable from a generating seed over $`\mathbb{Z}[P]` has the same {name}`PosZero`
+image. -/
 theorem Reachable.posZeroEmbedding_rangeS_eq
     {s t : Seed (CoefficientSystem.ofCoefficientSemifield
       (MonoidAlgebra.of ℤ P).toHomUnits) row 1 F}
@@ -369,7 +381,8 @@ theorem Reachable.posZeroEmbedding_rangeS_eq
     RingHom.rangeS_eq_top.mpr e.surjective
   rw [hcomp, ← RingHom.map_rangeS, he, ← RingHom.rangeS_eq_map]
 
-/-- Mutating a generating seed over `ℤ[P]` preserves the semiring image of `PosZero P I`. -/
+/-- Mutating a generating seed over $`\mathbb{Z}[P]` preserves the semiring image of
+{lean}`PosZero P I`. -/
 theorem IsMutation.posZeroEmbedding_rangeS_eq
     {s t : Seed (CoefficientSystem.ofCoefficientSemifield
       (MonoidAlgebra.of ℤ P).toHomUnits) row 1 F}
@@ -377,8 +390,8 @@ theorem IsMutation.posZeroEmbedding_rangeS_eq
     hs.posZeroEmbedding.rangeS = (h.isGenerating hs).posZeroEmbedding.rangeS :=
   h.step.reachable.posZeroEmbedding_rangeS_eq hs
 
-/-- The canonical semiring transition automorphism `PosZero P I ≃+* PosZero P I` identifying
-the positive embedding at `t` with that at `s`. -/
+/-- The canonical semiring transition automorphism {lean}`PosZero P I ≃+* PosZero P I` identifying
+the positive embedding at {lean}`t` with that at {lean}`s`. -/
 def Reachable.posZeroTransitionEquiv
     {s t : Seed (CoefficientSystem.ofCoefficientSemifield
       (MonoidAlgebra.of ℤ P).toHomUnits) row 1 F}
@@ -442,8 +455,8 @@ theorem Reachable.posZeroTransitionEquiv_symm
   refine h.symm.posZeroTransitionEquiv_unique (h.isGenerating hs) _ fun a ↦ ?_
   rw [← h.posZeroEmbedding_posZeroTransitionEquiv hs, RingEquiv.apply_symm_apply]
 
-/-- The canonical coefficient-semifield automorphism `Pos P I ≃+* Pos P I` induced by
-chart transition between reachable generating seeds over `ℤ[P]`. -/
+/-- The canonical coefficient-semifield automorphism {lean}`Pos P I ≃+* Pos P I` induced by
+chart transition between reachable generating seeds over $`\mathbb{Z}[P]`. -/
 def Reachable.posTransitionEquiv
     {s t : Seed (CoefficientSystem.ofCoefficientSemifield
       (MonoidAlgebra.of ℤ P).toHomUnits) row 1 F}
@@ -468,8 +481,8 @@ theorem Reachable.posEmbedding_posTransitionEquiv
     hs.posEmbedding (h.posTransitionEquiv hs a) = (h.isGenerating hs).posEmbedding a :=
   Units.ext (h.posZeroEmbedding_posZeroTransitionEquiv hs a)
 
-/-- Every seed reachable from a generating seed over `ℤ[P]` induces the same
-addition-closed subgroup of `Fˣ`. -/
+/-- Every seed reachable from a generating seed over $`\mathbb{Z}[P]` induces the same
+addition-closed subgroup of $`F^x`. -/
 theorem Reachable.posSubgroup_eq
     {s t : Seed (CoefficientSystem.ofCoefficientSemifield
       (MonoidAlgebra.of ℤ P).toHomUnits) row 1 F}
@@ -479,7 +492,9 @@ theorem Reachable.posSubgroup_eq
   exact ((h.posTransitionEquiv hs).surjective.range_comp hs.posEmbedding).symm.trans
     (congrArg Set.range (funext (h.posEmbedding_posTransitionEquiv hs)))
 
-/-- Mutating a generating seed over `ℤ[P]` preserves the unit subgroup `χ_s(Pos(P, I))`. -/
+/-- Mutating a generating seed over $`\mathbb{Z}[P]` preserves the unit subgroup
+$`\chi_s(\operatorname{Pos}(P, I))`.
+-/
 theorem IsMutation.posSubgroup_eq
     {s t : Seed (CoefficientSystem.ofCoefficientSemifield
       (MonoidAlgebra.of ℤ P).toHomUnits) row 1 F}
@@ -542,7 +557,7 @@ theorem Reachable.posTransitionEquiv_coefficient
   hs.posEmbedding_injective (by simp)
 
 /-- Along any admitted mutation word, the positive transition equivalence agrees with the
-polynomial total-quotient equivalence of the corresponding positive seed in `PosZero P I`. -/
+polynomial total-quotient equivalence of the corresponding positive seed in {lean}`PosZero P I`. -/
 theorem IsMutationWord.posZeroTransitionEquiv_eq_equivPolynomialTotalQuotient
     {s t : Seed (CoefficientSystem.ofCoefficientSemifield
       (MonoidAlgebra.of ℤ P).toHomUnits) row 1 F}
@@ -569,8 +584,8 @@ section Separation
 variable {P K F : Type*} [CoefficientSemifield P] [Fintype K] [DecidableEq K]
   [CommRing F] [Algebra (MonoidAlgebra ℤ P) F]
 
-/-- For a generating normalized binomial seed over `ℤ[P]`, the positive transition along a word
-sends `PosZero.X j` to the corresponding Y-seed coordinate transport in `Pos P K`. -/
+/-- For a generating normalized binomial seed over $`\mathbb{Z}[P]`, the positive transition along a
+word sends $`X_j` to the corresponding Y-seed coordinate transport in {lean}`Pos P K`. -/
 theorem IsMutationWord.posTransitionEquiv_X
     {B : ExchangeMatrix (Function.Embedding.refl K)} {y : K → P}
     {s t : Seed (CoefficientSystem.ofCoefficientSemifield
@@ -592,8 +607,8 @@ theorem IsMutationWord.posTransitionEquiv_X
     (hPos.isGenerating (isGenerating_positive _ _)).equivPolynomialTotalQuotient_posZero_X,
     positive_coordinate_eq_pointMutationWordEquiv (YSeed.mk y B) htPos j]
 
-/-- For a generating normalized binomial seed over `ℤ[P]`, the cluster coordinates reached along
-a mutation word equal the positive embedding of Y-seed word transport. -/
+/-- For a generating normalized binomial seed over $`\mathbb{Z}[P]`, the cluster coordinates reached
+along a mutation word equal the positive embedding of Y-seed word transport. -/
 theorem IsMutationWord.coordinate_eq_posEmbedding_pointMutationWordEquiv
     {B : ExchangeMatrix (Function.Embedding.refl K)} {y : K → P}
     {s t : Seed (CoefficientSystem.ofCoefficientSemifield
@@ -606,8 +621,8 @@ theorem IsMutationWord.coordinate_eq_posEmbedding_pointMutationWordEquiv
   rw [← h.posTransitionEquiv_X hs hstate j, h.reachable.posEmbedding_posTransitionEquiv hs,
     (h.isGenerating hs).posEmbedding_X]
 
-/-- Evaluating in a coefficient semifield `Q` along the positive transition automorphism equals
-evaluating at the transported variables. -/
+/-- Evaluating in a coefficient semifield {lean}`Q` along the positive transition automorphism
+equals evaluating at the transported variables. -/
 theorem IsMutationWord.posEval_comp_posTransitionEquiv
     {Q : Type*} [CoefficientSemifield Q]
     {B : ExchangeMatrix (Function.Embedding.refl K)} {y : K → P}
@@ -624,7 +639,7 @@ theorem IsMutationWord.posEval_comp_posTransitionEquiv
     rw [CoefficientSemifieldHom.comp_apply, RingEquiv.coe_toCoefficientSemifieldHom,
       h.posTransitionEquiv_X hs hstate j, Pos.eval_X, YSeed.posEval_pointMutationWordEquiv]
 
-/-- Evaluating a transported positive variable gives the Y-seed word transport in `Q`. -/
+/-- Evaluating a transported positive variable gives the Y-seed word transport in {lean}`Q`. -/
 theorem IsMutationWord.posEval_posTransitionEquiv_X
     {Q : Type*} [CoefficientSemifield Q]
     {B : ExchangeMatrix (Function.Embedding.refl K)} {y : K → P}
@@ -638,11 +653,12 @@ theorem IsMutationWord.posEval_posTransitionEquiv_X
     (h.posEval_comp_posTransitionEquiv hs hstate φ x) (PosZero.X j)
   simpa using hc
 
-/-- The hat Y-seed of `YSeed.mk y B` realized in `hs.posSubgroup` via
-`hs.posEquivPosSubgroup`, with initial coefficients given by `coe_hatYSeed_coefficient`.
-When `s.state = ExchangeData.ofNormalizedBinomials B y`, its coefficients after mutation along
+/-- The hat Y-seed of {lean}`YSeed.mk y B` realized in {lean}`hs.posSubgroup` via
+{lean}`hs.posEquivPosSubgroup`, with initial coefficients given by
+{forward (full := TauCeti.Seed.IsGenerating.coe_hatYSeed_coefficient)}`coe_hatYSeed_coefficient`.
+When {lean}`s.state = ExchangeData.ofNormalizedBinomials B y`, its coefficients after mutation along
 an admitted word are the hatted coefficients of the seed reached by that word, by
-`IsMutationWord.coe_hatYSeed_mutationWord_coefficient`. -/
+{forward}`IsMutationWord.coe_hatYSeed_mutationWord_coefficient`. -/
 noncomputable def IsGenerating.hatYSeed
     {s : Seed (CoefficientSystem.ofCoefficientSemifield
       (MonoidAlgebra.of ℤ P).toHomUnits) (Function.Embedding.refl K) 1 F}
@@ -680,7 +696,7 @@ theorem IsGenerating.coe_hatYSeed_coefficient
     IsGenerating.coe_posEquivPosSubgroup, IsGenerating.posEmbedding_coefficient,
     IsGenerating.posEmbedding_X]
 
-/-- The ambient unit in `Fˣ` of a mutated coefficient of `hs.hatYSeed B y` is the hatted
+/-- The ambient unit in $`F^x` of a mutated coefficient of {lean}`hs.hatYSeed B y` is the hatted
 Y-coefficient formed from the mutated Y-seed coefficients and the mutated cluster coordinates. -/
 theorem IsMutationWord.coe_hatYSeed_mutationWord_coefficient
     {B : ExchangeMatrix (Function.Embedding.refl K)} {y : K → P}
@@ -713,8 +729,9 @@ theorem IsMutationWord.coe_hatYSeed_mutationWord_coefficient
     CoefficientSemifieldHom.coe_toMonoidHom, RingEquiv.coe_toCoefficientSemifieldHom,
     IsGenerating.coe_posEquivPosSubgroup, IsGenerating.posEmbedding_coefficient, hpoint]
 
-/-- For a generating normalized binomial seed over `ℤ[P]`, every mutated cluster coordinate equals
-the positive embedding of the evaluated principal point divided by the evaluated F-polynomial. -/
+/-- For a generating normalized binomial seed over $`\mathbb{Z}[P]`, every mutated cluster
+coordinate equals the positive embedding of the evaluated principal point divided by the evaluated
+F-polynomial. -/
 theorem IsMutationWord.coordinate_eq_posEmbedding_principalPoint_div
     {B : ExchangeMatrix (Function.Embedding.refl K)} {y : K → P}
     {s t : Seed (CoefficientSystem.ofCoefficientSemifield
@@ -731,9 +748,9 @@ theorem IsMutationWord.coordinate_eq_posEmbedding_principalPoint_div
       (PosZero.coefficient K) PosZero.X w j,
     map_div, IsGenerating.posEmbedding_coefficient]
 
-/-- The normalization identity in `F`: multiplying a mutated cluster coordinate by the
-`ℤ[P]`-realization of its F-polynomial gives the positive embedding of the evaluated principal
-point. -/
+/-- The normalization identity in {lean}`F`: multiplying a mutated cluster coordinate by the
+$`\mathbb{Z}[P]`-realization of its F-polynomial gives the positive embedding of the evaluated
+principal point. -/
 theorem IsMutationWord.coordinate_mul_principalFPolynomial
     {B : ExchangeMatrix (Function.Embedding.refl K)} {y : K → P}
     {s t : Seed (CoefficientSystem.ofCoefficientSemifield
@@ -753,10 +770,10 @@ theorem IsMutationWord.coordinate_mul_principalFPolynomial
 
 namespace IsMutationWord
 
-/-- Given a Laurent representative `q` of a principal point, the product of the mutated
-coordinate and its realized F-polynomial equals the evaluation of `q` along `s.laurentChart`.
-The subtraction-free separation formula without a Laurentness hypothesis is
-`IsMutationWord.coordinate_eq_posEmbedding_principalPoint_div`. -/
+/-- Given a Laurent representative {lean}`q` of a principal point, the product of the mutated
+coordinate and its realized F-polynomial equals the evaluation of {lean}`q` along
+{lean}`s.laurentChart`. The subtraction-free separation formula without a Laurentness hypothesis is
+{name}`IsMutationWord.coordinate_eq_posEmbedding_principalPoint_div`. -/
 theorem laurentChart_aeval_eq_coordinate_mul_principalFPolynomial
     {B : ExchangeMatrix (Function.Embedding.refl K)} {y : K → P}
     {s t : Seed (CoefficientSystem.ofCoefficientSemifield
@@ -785,7 +802,7 @@ theorem laurentChart_aeval_eq_coordinate_mul_principalFPolynomial
   exact (h.coordinate_mul_principalFPolynomial hs hstate j).symm
 
 /-- Given principal Laurentness at this word and direction, the product of the mutated
-cluster coordinate and its realized F-polynomial lies in the range of `s.laurentChart`. -/
+cluster coordinate and its realized F-polynomial lies in the range of {lean}`s.laurentChart`. -/
 theorem coordinate_mul_principalFPolynomial_mem_range_laurentChart_of_principalPoint_laurent
     {B : ExchangeMatrix (Function.Embedding.refl K)} {y : K → P}
     {s t : Seed (CoefficientSystem.ofCoefficientSemifield

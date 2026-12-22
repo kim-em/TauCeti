@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Cluster.Seed.UniversalCoefficients.FrozenOrder
 public import TauCeti.Algebra.Cluster.Seed.UniversalCoefficients.WordSpecialization
 
+set_option doc.verso true
+
 /-!
 # Classical polynomial Laurent phenomenon over commutative rings
 
@@ -18,14 +20,14 @@ algebra and hence in the upper cluster algebra.
 
 ## References
 
-* L. Chekhov and M. Shapiro, [*Teichmüller spaces of Riemann surfaces with orbifold points of
-  arbitrary order and cluster variables*](https://arxiv.org/abs/1111.3963), Theorem 2.5,
+* L. Chekhov and M. Shapiro, [_Teichmüller spaces of Riemann surfaces with orbifold points of
+  arbitrary order and cluster variables_](https://arxiv.org/abs/1111.3963), Theorem 2.5,
   for the generalized Laurent phenomenon.
-* T. Nakanishi, [*Structure of seeds in generalized cluster
-  algebras*](https://arxiv.org/abs/1409.5967), §2, and T. Nakanishi and D. Rupel,
-  [*Companion cluster algebras to a generalized cluster algebra*](https://arxiv.org/abs/1504.06758),
+* T. Nakanishi, [_Structure of seeds in generalized cluster
+  algebras_](https://arxiv.org/abs/1409.5967), §2, and T. Nakanishi and D. Rupel,
+  [_Companion cluster algebras to a generalized cluster algebra_](https://arxiv.org/abs/1504.06758),
   §3, for the polynomial mutation framework, including reversal of the exchange polynomials.
-* S. Fomin and A. Zelevinsky, [*The Laurent phenomenon*](https://arxiv.org/abs/math/0104241),
+* S. Fomin and A. Zelevinsky, [_The Laurent phenomenon_](https://arxiv.org/abs/math/0104241),
   for the Laurent argument with formal exchange coefficients.
 -/
 
@@ -63,7 +65,8 @@ theorem Reachable.coordinate_mem_chartAlgebra_of_commRing {s t : Seed cC row 1 B
   s.chartAlgebra_mono (Set.empty_subset S) (ht.coordinate_mem_chartAlgebra_empty i)
 
 /-- Every monomial of a reachable seed over a commutative ring whose mutable exponents are
-nonnegative and whose negative frozen exponents lie in `S` belongs to `s.chartAlgebra S`. -/
+nonnegative and whose negative frozen exponents lie in {lean}`S` belongs to
+{lean}`s.chartAlgebra S`. -/
 theorem Reachable.monomial_mem_chartAlgebra_of_commRing {s t : Seed cC row 1 B}
     (ht : s.Reachable t) (S : Set {i : I // i ∉ Set.range row}) {a : I →₀ ℤ}
     (hmut : ∀ k, 0 ≤ a (row k))

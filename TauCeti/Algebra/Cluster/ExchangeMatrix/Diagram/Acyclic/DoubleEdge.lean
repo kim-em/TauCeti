@@ -15,29 +15,34 @@ import TauCeti.Combinatorics.SimpleGraph.Paths
 import TauCeti.Data.Int.MulEqTwo
 import TauCeti.LinearAlgebra.RootSystem.FiniteType.DoubleEdge.Classification
 import TauCeti.Logic.Equiv.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Double-edge trees with 2-finite exchange diagrams
 
 This file handles the double-edge branch of the Fomin--Zelevinsky classification of 2-finite tree
-diagrams: any finite tree exchange diagram that is 2-finite, has no edge of weight `3`, and has an
-edge of weight `2` has Cartan companion of finite type (`Bₙ`, `Cₙ`, or `F₄`).
+diagrams: any finite tree exchange diagram that is 2-finite, has no edge of weight $`3`, and has an
+edge of weight $`2` has Cartan companion of finite type ($`B_n`, $`C_n`, or $`F_4`).
 
-The obstructions from `TauCeti.Algebra.Cluster.ExchangeMatrix.Diagram.AffineObstructions` exclude
-having two weight-`2` edges (`twoDoubleEdgePathWeight`) or branching outside a double edge
-(`forkedDoubleEdgeWeight`), reducing the tree to a path graph with a single double edge. Finally
-`affineF4Weight` excludes a double edge with at least two vertices on each side and at least three
-vertices on one side, which leaves the paths of types `Bₙ`, `Cₙ` and `F₄`.
+The obstructions from {module}`TauCeti.Algebra.Cluster.ExchangeMatrix.Diagram.AffineObstructions`
+exclude having two weight-$`2` edges ({name}`TauCeti.ExchangeDiagram.twoDoubleEdgePathWeight`) or
+branching outside a double edge ({name}`TauCeti.ExchangeDiagram.forkedDoubleEdgeWeight`), reducing
+the tree to a path graph with a single double edge. Finally
+{name}`TauCeti.ExchangeDiagram.affineF4Weight` excludes a double edge with at least two vertices on
+each side and at least three vertices on one side, which leaves the paths of types $`B_n`, $`C_n`
+and $`F_4`.
 
 ## Main results
 
-* `Matrix.IsSkewSymmetrizer.isFiniteType_cartanCompanion_of_isTree_of_exists_weight_eq_two`: a
-  finite skew-symmetrizable integer matrix whose diagram is a 2-finite tree with no triple edge
+* {forward}`Matrix.IsSkewSymmetrizer.isFiniteType_cartanCompanion_of_isTree_of_exists_weight_eq_two`:
+  a finite skew-symmetrizable integer matrix whose diagram is a 2-finite tree with no triple edge
   and at least one double edge has a finite-type Cartan companion.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras II: Finite type classification*,
+* S. Fomin and A. Zelevinsky, _Cluster algebras II: Finite type classification_,
   Invent. Math. 154 (2003), 63–121, Proposition 9.3 (2-finite tree diagrams are of Dynkin type,
   proved by excluding the extended Dynkin trees of Figure 8).
 -/
@@ -729,8 +734,9 @@ private lemma abs_mul_doubleEdge_inl_inr {p q : ℕ} (a : Fin p) (b : Fin q) :
   rw [← Int.cast_abs, hz]
   split_ifs <;> simp
 
-/-- Exchanging the two chains of the double-edge matrix (`Sum.swap`) preserves the absolute entry
-products; this is `doubleEdgeCartanMatrix_transpose` evaluated at `(x, y)` and `(y, x)`. -/
+/-- Exchanging the two chains of the double-edge matrix ({name}`Sum.swap`) preserves the absolute
+entry products; this is {name}`doubleEdgeCartanMatrix_transpose` evaluated at $`(x, y)` and
+$`(y, x)`. -/
 private lemma doubleEdge_abs_mul_swap {p q : ℕ} (x y : Fin p ⊕ Fin q) :
     |((doubleEdgeCartanMatrix q p x.swap y.swap *
         doubleEdgeCartanMatrix q p y.swap x.swap : ℤ) : ℝ)| =
@@ -793,8 +799,8 @@ private theorem doubleEdge_side_lengths_eq_one_or_both_eq_two_of_isTwoFinite [De
       fun i j hij ↦ (hmul i j hij).trans ?_
     simpa [Equiv.sumComm] using (doubleEdge_abs_mul_swap (e i) (e j)).symm
 
-/-- If a finite skew-symmetrizable integer matrix has a 2-finite tree diagram with no weight-`3`
-edge and at least one weight-`2` edge, then its Cartan companion is of finite type. -/
+/-- If a finite skew-symmetrizable integer matrix has a 2-finite tree diagram with no weight-$`3`
+edge and at least one weight-$`2` edge, then its Cartan companion is of finite type. -/
 theorem isFiniteType_cartanCompanion_of_isTree_of_exists_weight_eq_two [DecidableEq K] [Finite K]
     (h : B.IsSkewSymmetrizer s) (htree : h.diagram.graph.IsTree) (htwo : h.diagram.IsTwoFinite)
     (hno3 : ∀ a b, h.diagram.weight a b ≠ 3) {u v : K} (huv : h.diagram.weight u v = 2) :

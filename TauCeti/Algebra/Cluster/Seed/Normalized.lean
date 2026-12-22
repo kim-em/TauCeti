@@ -13,23 +13,26 @@ import TauCeti.Algebra.Group.Units.Basic
 
 import TauCeti.Algebra.Cluster.Seed.Laurent.Chart
 
+set_option doc.verso true
+
 /-!
 # Exchange relations for normalized binomial seeds
 
 In a commutative ambient algebra at unit parameter, multiplying the exchange element
-`s.exchangeElement k` of a normalized binomial seed by the coordinate at `row k` yields the
-Fomin–Zelevinsky two-monomial exchange numerator (which equals the product of the old and new
-coordinates whenever a mutation target exists). The formal Laurent numerator evaluates at the
-unchanged coordinates via `Seed.exchangeElement_mul_coordinate`. The same coefficient data
-characterize admissibility in any ambient semiring algebra; over `ℤ[P]` in a division ring, every
-normalized binomial seed is admissible.
+$`\operatorname{exchangeElement}(s, k)` of a normalized binomial seed by the coordinate at
+$`\operatorname{row}(k)` yields the Fomin–Zelevinsky two-monomial exchange numerator (which equals
+the product of the old and new coordinates whenever a mutation target exists). The formal Laurent
+numerator evaluates at the unchanged coordinates via
+{name (full := TauCeti.Seed.exchangeElement_mul_coordinate)}`Seed.exchangeElement_mul_coordinate`.
+The same coefficient data characterize admissibility in any ambient semiring algebra; over
+$`\mathbb{Z}[P]` in a division ring, every normalized binomial seed is admissible.
 
 For normalized binomial seeds in zero-sum-free semifields, the same exchange relation
 identifies coordinate mutation and specialization along words with Y-seed point transport.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras IV: Coefficients*, Compos. Math. 143 (2007), §2.
+* S. Fomin and A. Zelevinsky, _Cluster algebras IV: Coefficients_, Compos. Math. 143 (2007), §2.
 -/
 
 public section
@@ -47,7 +50,7 @@ section Semiring
 variable [Semiring A] [Algebra R A] {u : Rˣ}
 
 /-- On zero columns, a normalized binomial seed is admissible exactly when the realized sums
-`φ(y_k) + 1` are units in its ambient algebra. -/
+$`\varphi(y_k) + 1` are units in its ambient algebra. -/
 theorem admissible_iff_isUnit_algebraMap_add_one_of_state_eq_ofNormalizedBinomials
     (s : Seed (ofCoefficientSemifield φ) row u A)
     (hs : s.state = ofNormalizedBinomials B y) :
@@ -60,8 +63,8 @@ theorem admissible_iff_isUnit_algebraMap_add_one_of_state_eq_ofNormalizedBinomia
 
 end Semiring
 
-/-- Every normalized binomial seed over `ℤ[P]` in a division ring (with the canonical group-ring
-unit map `(MonoidAlgebra.of ℤ P).toHomUnits`) is admissible. -/
+/-- Every normalized binomial seed over $`\mathbb{Z}[P]` in a division ring (with the canonical
+group-ring unit map {lean}`(MonoidAlgebra.of ℤ P).toHomUnits`) is admissible. -/
 theorem admissible_of_state_eq_ofNormalizedBinomials_intMonoidAlgebra {D : Type*}
     [DivisionRing D] [Algebra (MonoidAlgebra ℤ P) D] {u : (MonoidAlgebra ℤ P)ˣ}
     (s : Seed (ofCoefficientSemifield (MonoidAlgebra.of ℤ P).toHomUnits) row u D)
@@ -82,8 +85,8 @@ section CommSemiring
 
 variable [CommSemiring A] [Algebra R A]
 
-/-- At unit parameter, the product of the exchange element and the coordinate at `row k` is the
-usual two-monomial exchange numerator (so it equals the product of the old and new coordinates
+/-- At unit parameter, the product of the exchange element and the coordinate at {lean}`row k` is
+the usual two-monomial exchange numerator (so it equals the product of the old and new coordinates
 whenever a mutation target exists). The auxiliary sum in the denominator is formed in the
 coefficient semifield before its inverse is realized in the scalar semiring. -/
 theorem exchangeElement_mul_coordinate_ofNormalizedBinomials
@@ -116,7 +119,7 @@ variable {P R K F : Type*} [CoefficientSemifield P] [CommSemiring R] [Fintype K]
 omit [Fintype K] in
 /-- Along a mutation word from a normalized binomial seed with arbitrary frozen rows, the reached
 state is the normalized binomial state of the mutated matrix, with the coefficients evolving by
-Y-seed mutation using the mutable principal submatrix `B.principal`. -/
+Y-seed mutation using the mutable principal submatrix {lean}`B.principal`. -/
 theorem IsMutationWord.state_eq_ofNormalizedBinomials_principal {I : Type*} [Fintype I]
     [DecidableEq I] {row : K ↪ I} {u : Rˣ} [Semiring F] [Algebra R F]
     {s t : Seed (CoefficientSystem.ofCoefficientSemifield φ) row u F} {B : ExchangeMatrix row}
@@ -138,8 +141,8 @@ theorem IsMutationWord.state_eq_ofNormalizedBinomials {u : Rˣ} [Semiring F] [Al
 
 omit [Fintype K] in
 /-- Along a mutation word from a normalized binomial seed whose initial coefficients are the
-images `f ∘ y` under a coefficient-semifield homomorphism, the reached coefficients are the
-images of the coefficients reached from `y`. -/
+images $`f \circ y` under a coefficient-semifield homomorphism, the reached coefficients are the
+images of the coefficients reached from {lean}`y`. -/
 theorem IsMutationWord.state_eq_ofNormalizedBinomials_map {Q I : Type*} [CoefficientSemifield Q]
     [Fintype I] [DecidableEq I] {row : K ↪ I} {u : Rˣ} {ψ : Q →* Rˣ} [Semiring F] [Algebra R F]
     {s t : Seed (CoefficientSystem.ofCoefficientSemifield ψ) row u F} {B : ExchangeMatrix row}

@@ -15,31 +15,36 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mutation of quasi-Cartan companions and cycles through the mutated vertex
 
-This module defines the Barot–Geiss–Zelevinsky mutation `Matrix.quasiCartanMutation` of a
+This module defines the Barot–Geiss–Zelevinsky mutation {forward}`Matrix.quasiCartanMutation` of a
 quasi-Cartan companion and proves that an involutive congruence realizes it on symmetrizations.
 If the symmetrization is positive definite and all original chordless cycles are coherently
 oriented, chordless cycles through the mutated vertex remain coherently oriented.
 
 ## Main definitions
 
-* `Matrix.quasiCartanMutation`: the Barot–Geiss–Zelevinsky mutation of a quasi-Cartan companion.
+* {forward}`Matrix.quasiCartanMutation`: the Barot–Geiss–Zelevinsky mutation of a quasi-Cartan
+  companion.
 
 ## Main results
 
-* `Matrix.IsQuasiCartanCompanion.posDef_quasiCartanMutation`: mutation preserves positive
+* {forward}`Matrix.IsQuasiCartanCompanion.posDef_quasiCartanMutation`: mutation preserves positive
   definiteness of the symmetrization.
-* `Matrix.IsQuasiCartanCompanion.det_quasiCartanMutation`: mutation preserves the determinant of
-  a quasi-Cartan companion `A` of `B` with respect to a positive skew-symmetrizer `s` of `B`.
-* `Matrix.IsQuasiCartanCompanion.matrixMutation`: mutation produces a quasi-Cartan companion of
-  the mutated exchange matrix when the symmetrization is positive definite and the original
-  chordless 3-cycles are coherently oriented.
-* `Matrix.IsSkewSymmetrizer.oriented_of_isChordlessCycle_matrixMutation_of_mem_range`:
-  with a positive definite quasi-Cartan companion and coherent orientation of the original
-  chordless cycles, every chordless cycle through `k` in the mutated diagram is coherently oriented.
+* {forward}`Matrix.IsQuasiCartanCompanion.det_quasiCartanMutation`: mutation preserves the
+  determinant of a quasi-Cartan companion $`A` of $`B` with respect to a positive skew-symmetrizer
+  $`s` of $`B`.
+* {forward}`Matrix.IsQuasiCartanCompanion.matrixMutation`: mutation produces a quasi-Cartan
+  companion of the mutated exchange matrix when the symmetrization is positive definite and the
+  original chordless 3-cycles are coherently oriented.
+* {forward}`Matrix.IsSkewSymmetrizer.oriented_of_isChordlessCycle_matrixMutation_of_mem_range`: with
+  a positive definite quasi-Cartan companion and coherent orientation of the original chordless
+  cycles, every chordless cycle through $`k` in the mutated diagram is coherently oriented.
 
 ## References
 
@@ -59,8 +64,8 @@ section QuasiCartanMutation
 
 variable {K : Type*} [DecidableEq K]
 
-/-- Barot–Geiss–Zelevinsky mutation of a quasi-Cartan companion `A` at vertex `k` relative to the
-exchange matrix `B`. -/
+/-- Barot–Geiss–Zelevinsky mutation of a quasi-Cartan companion {lean}`A` at vertex {lean}`k`
+relative to the exchange matrix {lean}`B`. -/
 def quasiCartanMutation (B A : Matrix K K ℤ) (k : K) : Matrix K K ℤ :=
   Matrix.of fun i j ↦
     if i = k then
@@ -72,7 +77,7 @@ def quasiCartanMutation (B A : Matrix K K ℤ) (k : K) : Matrix K K ℤ :=
       A i j - A i k * A k j
     else A i j
 
-/-- The entries of a quasi-Cartan companion after mutation at `k` relative to `B`. -/
+/-- The entries of a quasi-Cartan companion after mutation at {lean}`k` relative to {lean}`B`. -/
 theorem quasiCartanMutation_apply (B A : Matrix K K ℤ) (k i j : K) :
     quasiCartanMutation B A k i j =
       if i = k then
@@ -107,14 +112,14 @@ theorem quasiCartanMutation_apply_of_ne (B A : Matrix K K ℤ) {k i j : K} (hi :
       else A i j := by
   simp [quasiCartanMutation, hi, hj]
 
-/-- Quasi-Cartan mutation at `k` fixes entries outside row and column `k` if either
+/-- Quasi-Cartan mutation at {lean}`k` fixes entries outside row and column {lean}`k` if either
 intermediate exchange entry is zero. -/
 theorem quasiCartanMutation_apply_of_eq_zero (B A : Matrix K K ℤ) {k i j : K}
     (hi : i ≠ k) (hj : j ≠ k) (hzero : B i k = 0 ∨ B k j = 0) :
     quasiCartanMutation B A k i j = A i j := by
   rcases hzero with hzero | hzero <;> simp [quasiCartanMutation_apply_of_ne B A hi hj, hzero]
 
-/-- The involutive congruence matrix `R` realizing `quasiCartanMutation`. -/
+/-- The involutive congruence matrix $`R` realizing {name}`quasiCartanMutation`. -/
 private def quasiCartanCongruence (B A : Matrix K K ℤ) (k : K) : Matrix K K ℤ :=
   Matrix.of fun i j ↦
     if i = k then (if j = k then -1 else if 0 < B k j then -A k j else 0)
@@ -270,8 +275,8 @@ theorem IsQuasiCartanCompanion.posDef_quasiCartanMutation [Finite K] {B : Matrix
     simpa only [Matrix.mulVec_mulVec, hRq_mul, Matrix.one_mulVec] using h1
   exact hpd.conjTranspose_mul_mul_same hRq_inj
 
-/-- Mutation of a quasi-Cartan companion `A` of `B`, with respect to a positive skew-symmetrizer
-`s` of `B`, preserves its determinant. -/
+/-- Mutation of a quasi-Cartan companion {lean}`A` of {lean}`B`, with respect to a positive
+skew-symmetrizer {lean}`s` of {lean}`B`, preserves its determinant. -/
 theorem IsQuasiCartanCompanion.det_quasiCartanMutation [Fintype K] {B : Matrix K K ℤ}
     {s : K → ℤ} {A : Matrix K K ℤ} (h : B.IsSkewSymmetrizer s)
     (hA : B.IsQuasiCartanCompanion s A) (k : K) :
@@ -425,8 +430,9 @@ private theorem symmetrizes_quasiCartanMutation {B : Matrix K K ℤ} {s : K → 
       simp only [h1, ite_false, h2]
       exact hA.symmetrizes i j
 
-/-- When `A` has positive definite symmetrization and every chordless 3-cycle in `h.diagram` is
-oriented, `quasiCartanMutation B A k` is a quasi-Cartan companion of `matrixMutation B k`. -/
+/-- When {lean}`A` has positive definite symmetrization and every chordless 3-cycle in
+{lean}`h.diagram` is oriented, {lean}`quasiCartanMutation B A k` is a quasi-Cartan companion of
+$`\operatorname{matrixMutation}(B, k)`. -/
 theorem IsQuasiCartanCompanion.matrixMutation {B : Matrix K K ℤ} {s : K → ℤ} {A : Matrix K K ℤ}
     (h : B.IsSkewSymmetrizer s) (hA : B.IsQuasiCartanCompanion s A)
     (hpd : (Matrix.of fun i j ↦ (s i : ℚ) * (A i j : ℚ)).PosDef)
@@ -672,9 +678,9 @@ private theorem oriented_of_k_zero_ge_four (h : B.IsSkewSymmetrizer s)
     simpa only [h.neg.diagram_matrixMutation k, h.diagram_matrixMutation k, h.diagram_neg,
       ExchangeDiagram.mutation_neg, ExchangeDiagram.neg_edge] using hres a
 
-/-- If `B` has a positive definite quasi-Cartan companion and every chordless cycle of
-`h.diagram` is coherently oriented, then every chordless cycle through `k` in the mutated
-diagram is coherently oriented. -/
+/-- If {lean}`B` has a positive definite quasi-Cartan companion and every chordless cycle of
+{lean}`h.diagram` is coherently oriented, then every chordless cycle through {lean}`k` in the
+mutated diagram is coherently oriented. -/
 theorem oriented_of_isChordlessCycle_matrixMutation_of_mem_range (h : B.IsSkewSymmetrizer s)
     (hA : B.IsQuasiCartanCompanion s A)
     (hpd : (Matrix.of fun i j ↦ (s i : ℚ) * (A i j : ℚ)).PosDef)

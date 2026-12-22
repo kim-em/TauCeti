@@ -10,14 +10,17 @@ public import TauCeti.Algebra.Cluster.CoefficientSystem.Basic
 
 import Mathlib.Algebra.GroupWithZero.Units.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Homomorphisms of coefficient systems
 
-A homomorphism `c.Hom c'` between coefficient systems over a common scalar semiring `R` is a
-morphism of monoids with zero `ψ : 𝕂 →*₀ 𝕂'` compatible with the scalar maps (`φ' ∘ ψ = φ`) and
-intertwining the normalizers (`ν'(H.map ψ) = ψ(ν(H))`). Such morphisms commute with polynomial
-normalization and therefore transport normalized states and mutations without changing realized
-scalars in `R`.
+A homomorphism {forward}`TauCeti.CoefficientSystem.Hom` from $`c` to $`c'` between coefficient
+systems over a common scalar semiring $`R` is a morphism of monoids with zero $`\psi` from
+$`\mathbb{K}` to $`\mathbb{K}'` compatible with the scalar maps ($`\varphi' \circ \psi = \varphi`)
+and intertwining the normalizers ($`\nu'(\operatorname{map}_\psi(H)) = \psi(\nu(H))`). Such
+morphisms commute with polynomial normalization and therefore transport normalized states and
+mutations without changing realized scalars in $`R`.
 -/
 
 public section
@@ -26,13 +29,13 @@ namespace TauCeti
 
 namespace CoefficientSystem
 
-/-- A homomorphism of coefficient systems over a common scalar semiring `R`: a morphism of monoids
-with zero `ψ : 𝕂 →*₀ 𝕂'` commuting with the scalar maps into `R` and intertwining the
-normalizers. -/
+/-- A homomorphism of coefficient systems over a common scalar semiring {lean}`R`: a morphism of
+monoids with zero $`\psi` of type {lean}`𝕂 →*₀ 𝕂'` commuting with the scalar maps into {lean}`R` and
+intertwining the normalizers. -/
 structure Hom {𝕂 𝕂' : Type*} [CommMonoidWithZero 𝕂] [CommMonoidWithZero 𝕂']
     {R : Type*} [CommSemiring R] (c : CoefficientSystem 𝕂 R) (c' : CoefficientSystem 𝕂' R)
     extends 𝕂 →*₀ 𝕂' where
-  /-- Compatibility with the scalar maps into `R`. -/
+  /-- Compatibility with the scalar maps into {lean}`R`. -/
   toScalar_comp : c'.toScalar.comp toMonoidWithZeroHom = c.toScalar
   /-- The underlying map intertwines the normalizers of exchange polynomials. -/
   normalizer_map : ∀ H : ExchangePolynomial 𝕂,
@@ -96,7 +99,7 @@ protected def id : c.Hom c where
 @[simp] theorem toMonoidWithZeroHom_id : (Hom.id c).toMonoidWithZeroHom = MonoidWithZeroHom.id 𝕂 :=
   (rfl)
 
-/-- Composition of homomorphisms of coefficient systems over `R`. -/
+/-- Composition of homomorphisms of coefficient systems over {lean}`R`. -/
 def comp (g : c'.Hom c'') (f : c.Hom c') : c.Hom c'' where
   toMonoidWithZeroHom := g.toMonoidWithZeroHom.comp f.toMonoidWithZeroHom
   toScalar_comp := by rw [← MonoidWithZeroHom.comp_assoc, g.toScalar_comp, f.toScalar_comp]
@@ -114,8 +117,8 @@ theorem toMonoidWithZeroHom_comp (g : c'.Hom c'') (f : c.Hom c') :
 theorem comp_assoc (h : c''.Hom c''') (g : c'.Hom c'') (f : c.Hom c') :
     (h.comp g).comp f = h.comp (g.comp f) := ext fun _ ↦ rfl
 
-/-- When `c.toScalar` sends every normalizer unit to `1`, `c.toScalar` defines a homomorphism from
-`c` into `CoefficientSystem.trivial R`. -/
+/-- When {lean}`c.toScalar` sends every normalizer unit to $`1`, {lean}`c.toScalar` defines a
+homomorphism from {lean}`c` into {lean}`CoefficientSystem.trivial R`. -/
 def toTrivial (c : CoefficientSystem 𝕂 R)
     (h : ∀ H, Units.map c.toScalar.toMonoidHom (c.normalizer H) = 1) :
     c.Hom (CoefficientSystem.trivial R) where
@@ -141,8 +144,9 @@ variable {F F' : Type*} [Semifield F] [Subsingleton (AddUnits F)]
   [Semifield F'] [Subsingleton (AddUnits F')]
   {R : Type*} [CommSemiring R] {φ : F →*₀ R} {φ' : F' →*₀ R}
 
-/-- An addition-preserving homomorphism `ψ : F →+* F'` between zero-sum-free semifields compatible
-with the scalar maps induces a homomorphism between their normalized coefficient systems. -/
+/-- An addition-preserving homomorphism {lean}`ψ : F →+* F'` between zero-sum-free semifields
+compatible with the scalar maps induces a homomorphism between their normalized coefficient systems.
+-/
 noncomputable def ofSemifield (ψ : F →+* F') (hφ : φ'.comp ψ.toMonoidWithZeroHom = φ) :
     (CoefficientSystem.ofSemifield φ).Hom (CoefficientSystem.ofSemifield φ') where
   toMonoidWithZeroHom := ψ.toMonoidWithZeroHom

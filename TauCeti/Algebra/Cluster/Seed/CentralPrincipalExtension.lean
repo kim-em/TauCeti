@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Cluster.BasedChart.OreLocalization
 public import TauCeti.Algebra.Cluster.ExchangeData.DegreePrincipalExtension
 public import TauCeti.Algebra.Cluster.Seed.CentralFrozenExtension
 
+set_option doc.verso true
+
 /-!
 # Central principal extensions of seeds
 

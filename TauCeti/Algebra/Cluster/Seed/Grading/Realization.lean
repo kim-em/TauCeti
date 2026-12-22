@@ -11,22 +11,26 @@ public import TauCeti.RingTheory.GradedAlgebra.Generators
 
 import TauCeti.RingTheory.GradedAlgebra.Homogeneous.Units
 
+set_option doc.verso true
+
 /-!
 # Homogeneous lifts along cluster realizations
 
-Let `ι : A →ₐ[R] B` be an injective algebra homomorphism from an algebra `A` graded by `𝒜`.
-Suppose that the initial coordinates of a seed `s` lift to homogeneous elements of the degrees
-assigned by a cluster grading `g`. If all cluster variables lie in `ι.range`, the coordinates
-along each admitted mutation word lift to homogeneous elements of the transported degrees.
-A selected frozen inverse in `ι.range` lifts in the negative of its coordinate's degree.
+Let $`\iota \colon A \to B` (an $`R`-algebra map) be an injective algebra homomorphism from an
+algebra $`A` graded by $`\mathcal{A}`. Suppose that the initial coordinates of a seed $`s` lift to
+homogeneous elements of the degrees assigned by a cluster grading $`g`. If all cluster variables lie
+in the range {name}`AlgHom.range` of $`\iota`, the coordinates along each admitted mutation word lift to homogeneous elements of the
+transported degrees. A selected frozen inverse in the range {name}`AlgHom.range` of $`\iota` lifts
+in the negative of its coordinate's degree.
 
-If all selected frozen inverses are in `ι.range` and the Laurent property holds (in particular
-over any division ring), the realization `Seed.realizeClusterAlgebra` defines a `GradedAlgHom`
-into `A`.
+If all selected frozen inverses are in the range {name}`AlgHom.range` of $`\iota` and the Laurent
+property holds (in particular over any division ring), the realization
+{name (full := TauCeti.Seed.realizeClusterAlgebra)}`Seed.realizeClusterAlgebra` defines a
+{name}`GradedAlgHom` into $`A`.
 
 ## References
 
-* A. Berenstein and A. Zelevinsky, *Quantum cluster algebras*, Advances in Mathematics
+* A. Berenstein and A. Zelevinsky, _Quantum cluster algebras_, Advances in Mathematics
   195 (2005), §§4–6.
 -/
 
@@ -74,9 +78,9 @@ theorem exists_mem_grade_mul_exchangeElement (s : Seed c row u B) (k : K)
   refine Finset.sum_congr rfl fun l _ ↦ ?_
   rw [map_smul, hz_eq, Algebra.mul_smul_comm, s.chart.val_monomial_mul, smul_smul]
 
-/-- Along a single seed mutation, if every initial coordinate of `s` lifts to a homogeneous element
-of `𝒜` and the new coordinate lies in `ι.range`, then every coordinate of `t` lifts to a
-homogeneous element of `𝒜` of its transported degree. -/
+/-- Along a single seed mutation, if every initial coordinate of {lean}`s` lifts to a homogeneous
+element of {lean}`𝒜` and the new coordinate lies in {lean}`ι.range`, then every coordinate of
+{lean}`t` lifts to a homogeneous element of {lean}`𝒜` of its transported degree. -/
 theorem IsMutation.exists_mem_grade_coordinate [DecidableEq K] {s t : Seed c row u B} {k : K}
     (h : s.IsMutation k t) {𝒜 : H → Submodule R A} [GradedAlgebra 𝒜]
     (ι : A →ₐ[R] B) (hι : Function.Injective ι) {g : (I →₀ ℤ) →ₗ[ℤ] H}
@@ -102,9 +106,11 @@ theorem IsMutation.exists_mem_grade_coordinate [DecidableEq K] {s t : Seed c row
   · rw [h.coordinate_eq_of_ne i hi, ExchangeMatrix.degreeMutation_single_of_ne _ _ _ hi]
     exact hcoord i
 
-/-- Along any admitted mutation word, if every initial coordinate of `s` lifts to a homogeneous
-element of `𝒜` and all cluster variables lie in `ι.range`, then every coordinate of `t` lifts to
-a homogeneous element of `𝒜` of degree `degreeMutationWord g w (Finsupp.single i 1)`. -/
+/-- Along any admitted mutation word, if every initial coordinate of {lean}`s` lifts to a
+homogeneous element of {lean}`𝒜` and all cluster variables lie in {lean}`ι.range`, then every
+coordinate of {lean}`t` lifts to a homogeneous element of {lean}`𝒜` whose degree is the image of
+its index's unit vector {name}`Finsupp.single` under {lean}`s.state.exchange.degreeMutationWord g w`.
+-/
 theorem IsMutationWord.exists_mem_grade_coordinate [DecidableEq K] {s t : Seed c row u B}
     {w : List K} (h : s.IsMutationWord w t) {𝒜 : H → Submodule R A} [GradedAlgebra 𝒜]
     (ι : A →ₐ[R] B) (hι : Function.Injective ι) {g : (I →₀ ℤ) →ₗ[ℤ] H} (hg : s.IsGrading g)
@@ -168,7 +174,8 @@ private theorem realizeClusterAlgebra_clusterGen_mem_grade {s : Seed c row u B}
         (𝒜 := 𝒜) ι hι (hcoord j.val.val) (hinv j.val j.property)
 
 /-- When every cluster variable lies in the upper cluster algebra and every initial coordinate lifts
-to a homogeneous element of `𝒜`, `s.realizeClusterAlgebra` upgrades to a `GradedAlgHom`. -/
+to a homogeneous element of {lean}`𝒜`, {lean}`s.realizeClusterAlgebra` upgrades to a {name}`GradedAlgHom`.
+-/
 noncomputable def realizeClusterAlgebraGradedOfSubset {s : Seed c row u B}
     (S : Set {i : I // i ∉ Set.range row}) {𝒜 : H → Submodule R A} [GradedAlgebra 𝒜]
     (ι : A →ₐ[R] B) (hι : Function.Injective ι) {g : (I →₀ ℤ) →ₗ[ℤ] H} (hg : s.IsGrading g)
@@ -186,8 +193,8 @@ noncomputable def realizeClusterAlgebraGradedOfSubset {s : Seed c row u B}
     (s.adjoin_clusterGen_eq_top S) (s.clusterGen_mem_grade hg hU S)
     (realizeClusterAlgebra_clusterGen_mem_grade S ι hι hg hvar hcoord hinv)
 
-/-- The underlying algebra homomorphism of `realizeClusterAlgebraGradedOfSubset` is
-`realizeClusterAlgebra`. -/
+/-- The underlying algebra homomorphism of {name}`realizeClusterAlgebraGradedOfSubset` is
+{name}`realizeClusterAlgebra`. -/
 @[simp]
 theorem toAlgHom_realizeClusterAlgebraGradedOfSubset {s : Seed c row u B}
     (S : Set {i : I // i ∉ Set.range row}) {𝒜 : H → Submodule R A} [GradedAlgebra 𝒜]
@@ -225,7 +232,8 @@ theorem realizeClusterAlgebraGradedOfSubset_apply {s : Seed c row u B}
     (s.toAlgHom_realizeClusterAlgebraGradedOfSubset S ι hι hg hU hvar hcoord hinv) x
 
 /-- When every cluster variable lies in the upper cluster algebra and every initial coordinate lifts
-to a homogeneous element of `𝒜`, the realization homomorphism `s.realizeClusterAlgebra` preserves
+to a homogeneous element of {lean}`𝒜`, the realization homomorphism
+{name (full := TauCeti.Seed.realizeClusterAlgebra)}`Seed.realizeClusterAlgebra` of $`s` preserves
 grades. -/
 theorem realizeClusterAlgebra_mem_grade_of_subset {s : Seed c row u B}
     (S : Set {i : I // i ∉ Set.range row}) {𝒜 : H → Submodule R A} [GradedAlgebra 𝒜]
@@ -252,8 +260,10 @@ variable {𝕂 R I K A D H : Type*} [CommMonoidWithZero 𝕂] [CommRing R] [Fint
   [DecidableEq I] [DecidableEq K] [Semiring A] [Algebra R A] [DivisionRing D] [Algebra R D]
   [AddCommGroup H] [DecidableEq H] {c : CoefficientSystem 𝕂 R} {row : K ↪ I} {u : Rˣ}
 
-/-- Over a division ring, if every initial coordinate lifts to a homogeneous element of `𝒜`, the
-realization homomorphism `s.realizeClusterAlgebra` preserves grades. -/
+/-- Over a division ring, if every initial coordinate lifts to a homogeneous element of {lean}`𝒜`,
+the realization homomorphism
+{name (full := TauCeti.Seed.realizeClusterAlgebra)}`Seed.realizeClusterAlgebra` of $`s` preserves
+grades. -/
 theorem realizeClusterAlgebra_mem_grade {s : Seed c row u D}
     (S : Set {i : I // i ∉ Set.range row}) {𝒜 : H → Submodule R A} [GradedAlgebra 𝒜]
     (ι : A →ₐ[R] D) (hι : Function.Injective ι) {g : (I →₀ ℤ) →ₗ[ℤ] H} (hg : s.IsGrading g)
@@ -268,8 +278,8 @@ theorem realizeClusterAlgebra_mem_grade {s : Seed c row u D}
   s.realizeClusterAlgebra_mem_grade_of_subset S ι hι hg
     s.clusterVariables_subset_upperClusterAlgebra_univ hvar hcoord hinv hx
 
-/-- Over a division ring, if every initial coordinate lifts to a homogeneous element of `𝒜`,
-`s.realizeClusterAlgebra` upgrades to a `GradedAlgHom`. -/
+/-- Over a division ring, if every initial coordinate lifts to a homogeneous element of {lean}`𝒜`,
+{lean}`s.realizeClusterAlgebra` upgrades to a {name}`GradedAlgHom`. -/
 noncomputable def realizeClusterAlgebraGraded {s : Seed c row u D}
     (S : Set {i : I // i ∉ Set.range row}) {𝒜 : H → Submodule R A} [GradedAlgebra 𝒜]
     (ι : A →ₐ[R] D) (hι : Function.Injective ι) {g : (I →₀ ℤ) →ₗ[ℤ] H} (hg : s.IsGrading g)
@@ -283,8 +293,8 @@ noncomputable def realizeClusterAlgebraGraded {s : Seed c row u D}
   s.realizeClusterAlgebraGradedOfSubset S ι hι hg
     s.clusterVariables_subset_upperClusterAlgebra_univ hvar hcoord hinv
 
-/-- Over a division ring, the underlying algebra homomorphism of `realizeClusterAlgebraGraded` is
-`realizeClusterAlgebra`. -/
+/-- Over a division ring, the underlying algebra homomorphism of {name}`realizeClusterAlgebraGraded`
+is {name}`realizeClusterAlgebra`. -/
 @[simp]
 theorem toAlgHom_realizeClusterAlgebraGraded {s : Seed c row u D}
     (S : Set {i : I // i ∉ Set.range row}) {𝒜 : H → Submodule R A} [GradedAlgebra 𝒜]

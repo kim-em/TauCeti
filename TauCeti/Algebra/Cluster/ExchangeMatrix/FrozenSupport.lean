@@ -7,20 +7,25 @@ module
 
 public import TauCeti.Algebra.Cluster.ExchangeMatrix.Mutation.Basic
 public import Mathlib.Data.Finsupp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite support of frozen exchange-matrix columns
 
-Extended matrices have rows `K ⊕ J` and mutable columns `K`, along
-`Function.Embedding.inl : K ↪ K ⊕ J`. The frozen column at `k : K` means the frozen-row
-entries `j ↦ B.matrix (Sum.inr j) k`. Columnwise finite support encodes tropical coefficients
-over a possibly infinite frozen set `J`. Mutation preserves this condition and the vanishing
-of each frozen row. With `HasFiniteFrozenColumnSupport` and finitely many mutable directions,
-some finite subset of `J` contains all nonzero frozen rows throughout any mutation sequence.
+Extended matrices have rows $`K \oplus J` and mutable columns $`K`, along
+{forward_lean}`(Function.Embedding.inl : K ↪ K ⊕ J)`. The frozen column at $`k : K` means the
+frozen-row entries $`j \mapsto B(\operatorname{inr}(j), k)` of the matrix of $`B` (via
+{name}`Sum.inr`). Columnwise finite support encodes tropical coefficients over a possibly infinite
+frozen set $`J`. Mutation preserves this condition and the vanishing of each frozen row. With
+{forward (full := TauCeti.ExchangeMatrix.HasFiniteFrozenColumnSupport)}`HasFiniteFrozenColumnSupport`
+and finitely many mutable directions, some finite subset of $`J` contains all nonzero frozen rows
+throughout any mutation sequence.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras IV: Coefficients*, Compos. Math. 143 (2007), §2.
+* S. Fomin and A. Zelevinsky, _Cluster algebras IV: Coefficients_, Compos. Math. 143 (2007), §2.
 -/
 
 public section

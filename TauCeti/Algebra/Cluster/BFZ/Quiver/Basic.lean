@@ -16,11 +16,13 @@ set_option doc.verso true
 /-!
 # The BFZ double-word quiver
 
-Amalgamating the elementary all-frozen quivers $`J_\circ(w[a])` along a double word {forward_lean (ns := List)}`(w : List (I ⊕ I))`
-gives {name}`List.bfzFrozenQuiver` of $`w`, whose rows and columns at exchangeable vertices have integer entries.
-Its exchangeable columns agree with {name}`List.bfzExchangeMatrix` of $`w` and $`A`. Defrosting all exchangeable vertices
-produces {forward}`List.bfzQuiver` of $`w`, $`A`, $`s` with the hypotheses hs and hAs, whose exchange matrix equals `w.bfzExchangeMatrix A` and
-therefore has full column rank over every nontrivial commutative ring.
+Amalgamating the elementary all-frozen quivers $`J_\circ(w[a])` along a double word
+{forward_lean (ns := List)}`(w : List (I ⊕ I))` gives {name}`List.bfzFrozenQuiver` of $`w`, whose
+rows and columns at exchangeable vertices have integer entries. Its exchangeable columns agree with
+{name}`List.bfzExchangeMatrix` of $`w` and $`A`. Defrosting all exchangeable vertices produces
+{forward}`List.bfzQuiver` of $`w`, $`A`, $`s` with the hypotheses hs and hAs, whose exchange matrix
+equals {name}`List.bfzExchangeMatrix` of $`w` and $`A` and therefore has full column rank over
+every nontrivial commutative ring.
 
 ## References
 

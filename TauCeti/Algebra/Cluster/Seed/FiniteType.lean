@@ -18,35 +18,40 @@ import TauCeti.Algebra.Cluster.ExchangeMatrix.RankTwo.Basic
 import TauCeti.Algebra.MvPolynomial.Laurent.RankTwoRecurrence
 import TauCeti.GroupTheory.Coxeter.Basic
 import TauCeti.Logic.Equiv.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-type cluster seeds have 2-finite exchange matrices
 
-For a degree-one cluster seed over a commutative ring in a field, if some reachable exchange
-matrix has an off-diagonal entry product `|b_{ij} b_{ji}| ≥ 4`, alternating mutations in the
-directions `i` and `j` produce a sequence of cluster variables whose denominator vectors, after
-regrouping the remaining variables into the coefficient ring, are given exactly by the recurrence
-`rankTwoDenom`, and whose reduced numerators have unit constant terms (by
-`TauCeti.LaurentRing.denominatorVector_and_isUnit_constantCoeff_of_rankTwoRecurrence`). The
+For a degree-one cluster seed over a commutative ring in a field, if some reachable exchange matrix
+has an off-diagonal entry product $`|b_{ij} b_{ji}| \ge 4`, alternating mutations in the directions
+$`i` and $`j` produce a sequence of cluster variables whose denominator vectors, after regrouping
+the remaining variables into the coefficient ring, are given exactly by the recurrence
+{forward_lean (ns := TauCeti.Seed.AltSeedData)}`rankTwoDenom`, and whose reduced numerators have
+unit constant terms (by
+{name}`TauCeti.LaurentRing.denominatorVector_and_isUnit_constantCoeff_of_rankTwoRecurrence`). The
 denominator vectors themselves need not increase, but along the odd-indexed terms the second
 denominator coordinate is strictly increasing, so these cluster variables are pairwise distinct.
-Consequently, every admissible degree-one seed with finitely many cluster variables — in
-particular every binary seed over `ℤ` and every normalized binomial seed over `ℤ[P]` — has a
-2-finite exchange matrix across its entire mutation class.
+Consequently, every admissible degree-one seed with finitely many cluster variables — in particular
+every binary seed over $`\mathbb{Z}` and every normalized binomial seed over $`\mathbb{Z}[P]` — has
+a 2-finite exchange matrix across its entire mutation class.
 
 ## Main results
 
-* `TauCeti.Seed.infinite_clusterVariables_of_four_le_abs_mul`: an entry product of absolute value
-  at least four forces infinitely many cluster variables.
-* `TauCeti.Seed.forall_abs_matrixMutationWord_mul_le_three_of_finite_clusterVariables` and
-  `TauCeti.Seed.isTwoFinite_diagram_of_finite_clusterVariables`: finite-type seeds are 2-finite.
-* `TauCeti.Seed.forall_abs_matrixMutationWord_mul_le_three_of_finite_clusterVariables_of_isBinary`
-  and `TauCeti.Seed.isTwoFinite_diagram_of_finite_clusterVariables_of_isBinary`: binary seeds over
-  `ℤ` with finitely many cluster variables are 2-finite.
+* {forward}`TauCeti.Seed.infinite_clusterVariables_of_four_le_abs_mul`: an entry product of absolute
+  value at least four forces infinitely many cluster variables.
+* {forward}`TauCeti.Seed.forall_abs_matrixMutationWord_mul_le_three_of_finite_clusterVariables` and
+  {forward}`TauCeti.Seed.isTwoFinite_diagram_of_finite_clusterVariables`: finite-type seeds are
+  2-finite.
+* {forward}`TauCeti.Seed.forall_abs_matrixMutationWord_mul_le_three_of_finite_clusterVariables_of_isBinary`
+  and {forward}`TauCeti.Seed.isTwoFinite_diagram_of_finite_clusterVariables_of_isBinary`: binary
+  seeds over $`\mathbb{Z}` with finitely many cluster variables are 2-finite.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras II: Finite type classification*,
+* S. Fomin and A. Zelevinsky, _Cluster algebras II: Finite type classification_,
   Inventiones Mathematicae 154 (2003), Theorem 1.4, Theorem 1.8, and §5.
 -/
 
@@ -77,8 +82,8 @@ private theorem altDir_add_two (i j : K) (m : ℕ) : altDir i j (m + 2) = altDir
   simp [altDir, Nat.even_add]
 
 omit [DecidableEq K] in
-/-- Reversing Mathlib's alternating word gives the alternating mutation sequence `[i, j, i, …]`,
-whose next letter is `altDir i j m`. -/
+/-- Reversing Mathlib's alternating word gives the alternating mutation sequence
+$`[i, j, i, \ldots]`, whose next letter is {lean}`altDir i j m`. -/
 private theorem reverse_alternatingWord_succ (i j : K) (m : ℕ) :
     (CoxeterSystem.alternatingWord j i (m + 1)).reverse =
       (CoxeterSystem.alternatingWord j i m).reverse ++ [altDir i j m] := by
@@ -96,7 +101,8 @@ private theorem AltSeedData.degree_polynomial {t : Seed c row 1 F} {i j : K} {m 
     (d.seed.state.polynomial k).degree = (t.state.polynomial k).degree := by
   rw [d.isWord.state_eq, ExchangeData.degree_mutationWord]
 
-/-- Along the alternating word, the rank-two submatrix at `i` and `j` changes sign at each step. -/
+/-- Along the alternating word, the rank-two submatrix at {lean}`i` and {lean}`j` changes sign at
+each step. -/
 private theorem AltSeedData.matrix_apply {t : Seed c row 1 F} {i j : K} (hij : i ≠ j) {m : ℕ}
     (d : AltSeedData t i j m) (x y : Fin 2) :
     d.seed.state.exchange.matrix (row (embFinTwo hij x)) (embFinTwo hij y) =
@@ -546,8 +552,8 @@ theorem isTwoFinite_diagram_of_finite_clusterVariables
     simpa [ExchangeMatrix.principal_matrix] using
       s.forall_abs_matrixMutationWord_mul_le_three_of_finite_clusterVariables hs hdeg hfin w i j hij
 
-/-- Every binary seed over `ℤ` in a field with finitely many cluster variables has a 2-finite
-principal exchange matrix. -/
+/-- Every binary seed over $`\mathbb{Z}` in a field with finitely many cluster variables has a
+2-finite principal exchange matrix. -/
 theorem forall_abs_matrixMutationWord_mul_le_three_of_finite_clusterVariables_of_isBinary
     (s : Seed (CoefficientSystem.trivial ℤ) row 1 F) (hs : s.state.IsBinary)
     (hfin : s.clusterVariables.Finite) (w : List K) (i j : K) (hij : i ≠ j) :
@@ -558,8 +564,8 @@ theorem forall_abs_matrixMutationWord_mul_le_three_of_finite_clusterVariables_of
     (s.admissible_of_isBinary_int hs) (fun k ↦ by rw [hs.apply k, ExchangePolynomial.degree_binary])
     hfin w i j hij
 
-/-- Every binary seed over `ℤ` in a field with finitely many cluster variables has a 2-finite
-exchange diagram. -/
+/-- Every binary seed over $`\mathbb{Z}` in a field with finitely many cluster variables has a
+2-finite exchange diagram. -/
 theorem isTwoFinite_diagram_of_finite_clusterVariables_of_isBinary
     (s : Seed (CoefficientSystem.trivial ℤ) row 1 F) (hs : s.state.IsBinary)
     (hfin : s.clusterVariables.Finite) :
@@ -568,8 +574,8 @@ theorem isTwoFinite_diagram_of_finite_clusterVariables_of_isBinary
     (s.admissible_of_isBinary_int hs) (fun k ↦ by rw [hs.apply k, ExchangePolynomial.degree_binary])
     hfin
 
-/-- Every normalized binomial seed over `ℤ[P]` in a field with finitely many cluster variables has
-a 2-finite exchange diagram. -/
+/-- Every normalized binomial seed over $`\mathbb{Z}[P]` in a field with finitely many cluster
+variables has a 2-finite exchange diagram. -/
 theorem isTwoFinite_diagram_of_finite_clusterVariables_of_state_eq_ofNormalizedBinomials
     {P : Type*} [CoefficientSemifield P] [Algebra (MonoidAlgebra ℤ P) F]
     {B : ExchangeMatrix row} {y : K → P}

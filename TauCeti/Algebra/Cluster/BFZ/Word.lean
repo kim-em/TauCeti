@@ -9,12 +9,15 @@ public import Mathlib.Data.Fintype.Sigma
 public import Mathlib.Data.Fintype.Basic
 import Mathlib.Data.List.TakeDrop
 
+set_option doc.verso true
+
 /-!
 # Vertices of a BFZ double word
 
-A double word is a list of letters in `I ⊕ I`, with `Sum.inl` positive and `Sum.inr` negative.
-A vertex of colour `i` and level `n` lies immediately after the `n`-th letter of colour `i`,
-counting both signs. The level-zero vertex of each colour is the initial boundary.
+A double word is a list of letters in $`I \oplus I`, with {name}`Sum.inl` positive and
+{name}`Sum.inr` negative. A vertex of colour $`i` and level $`n` lies immediately after the $`n`-th
+letter of colour $`i`, counting both signs. The level-zero vertex of each colour is the initial
+boundary.
 
 The prefix ending at a vertex recovers its order among the word letters and its signed
 letter. Each initial boundary has empty prefix and represents a negative letter of its
@@ -66,7 +69,7 @@ structure BfzVertex (w : List (I ⊕ I)) where
   /-- The word contains enough letters to reach this level. -/
   level_le : level ≤ w.bfzColorCount color
 
-/-- The initial (level-zero) boundary vertex of colour `i` in `w`. -/
+/-- The initial (level-zero) boundary vertex of colour {lean}`i` in {lean}`w`. -/
 def bfzLeftBoundary (w : List (I ⊕ I)) (i : I) : w.BfzVertex :=
   ⟨i, 0, Nat.zero_le _⟩
 
@@ -78,7 +81,7 @@ theorem color_bfzLeftBoundary (w : List (I ⊕ I)) (i : I) :
 theorem level_bfzLeftBoundary (w : List (I ⊕ I)) (i : I) :
     (w.bfzLeftBoundary i).level = 0 := (rfl)
 
-/-- The final boundary vertex of colour `i` in `w`. -/
+/-- The final boundary vertex of colour {lean}`i` in {lean}`w`. -/
 def bfzRightBoundary (w : List (I ⊕ I)) (i : I) : w.BfzVertex :=
   ⟨i, w.bfzColorCount i, le_rfl⟩
 
@@ -255,7 +258,7 @@ theorem color_letter (v : w.BfzVertex) : Sum.elim id id v.letter = v.color := by
   | none => simp [letter, h]
   | some l => simpa [letter, h] using v.color_eq_of_getLast?_wordPrefix h
 
-/-- A positive-level vertex with prefix length `a + 1` ends at letter `a` of the word. -/
+/-- A positive-level vertex with prefix length $`a + 1` ends at letter {lean}`a` of the word. -/
 theorem letter_of_wordPrefix_length_eq (v : w.BfzVertex) (hv : 0 < v.level)
     {a : Fin w.length} (hlen : v.wordPrefix.length = a.val + 1) :
     v.letter = w[a] := by
@@ -263,7 +266,7 @@ theorem letter_of_wordPrefix_length_eq (v : w.BfzVertex) (hv : 0 < v.level)
   have ha : v.wordPrefix.length - 1 < v.wordPrefix.length := by omega
   simpa only [hlen, Nat.add_sub_cancel] using v.wordPrefix_isPrefix.getElem ha
 
-/-- A positive-level vertex with prefix length `a + 1` has the colour of letter `a`. -/
+/-- A positive-level vertex with prefix length $`a + 1` has the colour of letter {lean}`a`. -/
 theorem color_of_wordPrefix_length_eq (v : w.BfzVertex) (hv : 0 < v.level)
     {a : Fin w.length} (hlen : v.wordPrefix.length = a.val + 1) :
     v.color = Sum.elim id id w[a] := by
@@ -297,7 +300,7 @@ theorem wordPrefix_length_ne_of_color_ne {u v : w.BfzVertex} (hv : 0 < v.level)
     (h : u.color ≠ v.color) : u.wordPrefix.length ≠ v.wordPrefix.length :=
   fun heq ↦ h (congrArg BfzVertex.color (eq_of_wordPrefix_length_eq hv heq.symm).symm)
 
-/-- A positive-level vertex is recovered by `ofPrefix` from its prefix and ending letter. -/
+/-- A positive-level vertex is recovered by {name}`ofPrefix` from its prefix and ending letter. -/
 @[simp]
 theorem ofPrefix_dropLast_wordPrefix (v : w.BfzVertex) (h : 0 < v.level) :
     ofPrefix v.wordPrefix.dropLast v.letter

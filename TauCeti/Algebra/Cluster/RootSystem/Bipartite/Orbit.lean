@@ -15,21 +15,25 @@ import TauCeti.GroupTheory.GroupAction.Closure
 import TauCeti.LinearAlgebra.RootSystem.Coxeter.Element.Orbit
 import TauCeti.LinearAlgebra.RootSystem.Coxeter.Bipartite.LongestElement
 
+set_option doc.verso true
+
 /-!
 # Bipartite almost-positive reflections and their alternating orbits
 
-Given a two-colouring `c` of the Dynkin diagram of a base `b` of a finite crystallographic reduced
+Given a two-colouring $`c` of the Dynkin diagram of a base $`b` of a finite crystallographic reduced
 root system, the simultaneous truncated reflections along the two colour classes give involutive
-permutations `b.bipartiteAlmostPosReflection c true` and `b.bipartiteAlmostPosReflection c false`
-of the almost-positive roots `b.almostPosRoots`.
+permutations
+{forward_lean (ns := RootPairing.Base)}`bipartiteAlmostPosReflection b c true` and
+{forward_lean (ns := RootPairing.Base)}`bipartiteAlmostPosReflection b c false`
+of the almost-positive roots {name}`RootPairing.Base.almostPosRoots` of $`b`.
 
-Following Fomin and Zelevinsky (*Cluster algebras II*, Theorem 3.1), for connected Dynkin diagrams
-this file classifies the negative simple roots in each `⟨τ_T, τ_F⟩`-orbit, computes the order of
-`τ_F * τ_T`, and shows that every orbit meets `-Δ`.
+Following Fomin and Zelevinsky (_Cluster algebras II_, Theorem 3.1), for connected Dynkin diagrams
+this file classifies the negative simple roots in each $`\langle\tau_T, \tau_F\rangle`-orbit,
+computes the order of $`\tau_F \cdot \tau_T`, and shows that every orbit meets $`-\Delta`.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras II: Finite type classification*,
+* S. Fomin and A. Zelevinsky, _Cluster algebras II: Finite type classification_,
   Inventiones Mathematicae 154 (2003), §3 (Theorem 3.1).
 -/
 
@@ -52,8 +56,8 @@ variable {ι R M N : Type*} [CommRing R] [CharZero R] [IsDomain R]
 
 variable [DecidableEq ι]
 
-/-- The involutive permutation `τ_x` on `b.almostPosRoots` acting simultaneously at all simple
-roots of colour `x` under a two-colouring `c` of the Dynkin diagram. -/
+/-- The involutive permutation $`\tau_x` on {lean}`b.almostPosRoots` acting simultaneously at all
+simple roots of colour {lean}`x` under a two-colouring {lean}`c` of the Dynkin diagram. -/
 def bipartiteAlmostPosReflection (c : (coxeterMatrixOfBase P b).graph.Coloring Bool)
     (x : Bool) : Equiv.Perm b.almostPosRoots :=
   b.almostPosRootReflection (Finset.univ.filter fun i : b.support ↦ c i = x)
@@ -75,8 +79,9 @@ theorem bipartiteAlmostPosReflection_involutive
     (b.bipartiteAlmostPosReflection c x).symm = b.bipartiteAlmostPosReflection c x :=
   b.almostPosRootReflection_symm _ _
 
-/-- A function invariant under both bipartite reflections `τ_true` and `τ_false` is invariant
-under every element of the subgroup `⟨τ_true, τ_false⟩` they generate. -/
+/-- A function invariant under both bipartite reflections $`\tau_{\mathrm{true}}` and
+$`\tau_{\mathrm{false}}` is invariant under every element of the subgroup
+$`\langle \tau_{\mathrm{true}}, \tau_{\mathrm{false}} \rangle` they generate. -/
 theorem apply_eq_of_mem_closure_bipartiteAlmostPosReflection {α : Type*} {β : Sort*}
     [MulAction (Equiv.Perm b.almostPosRoots) α]
     (c : (coxeterMatrixOfBase P b).graph.Coloring Bool) {f : α → β}
@@ -106,7 +111,7 @@ theorem apply_eq_of_mem_closure_bipartiteAlmostPosReflection {α : Type*} {β : 
     b.bipartiteAlmostPosReflection c x (b.almostPosSimple i) = b.almostPosNegativeSimple i :=
   b.almostPosRootReflection_almostPosSimple_of_mem _ (by simp [hi])
 
-/-- Reversing both colours swaps `τ_true` and `τ_false`. -/
+/-- Reversing both colours swaps $`\tau_{\mathrm{true}}` and $`\tau_{\mathrm{false}}`. -/
 lemma bipartiteAlmostPosReflection_recolorOfEquiv_boolNot
     (c : (coxeterMatrixOfBase P b).graph.Coloring Bool) (x : Bool) :
     b.bipartiteAlmostPosReflection ((coxeterMatrixOfBase P b).graph.recolorOfEquiv Equiv.boolNot c)
@@ -121,7 +126,8 @@ lemma bipartiteAlmostPosReflection_recolorOfEquiv_boolNot
     b.bipartiteAlmostPosReflection c x * b.bipartiteAlmostPosReflection c x = 1 :=
   Equiv.Perm.ext (b.bipartiteAlmostPosReflection_apply_apply c x)
 
-/-- A coordinate outside the active colour class is unchanged by `bipartiteAlmostPosReflection`. -/
+/-- A coordinate outside the active colour class is unchanged by
+{name}`bipartiteAlmostPosReflection`. -/
 theorem rootCoefficients_bipartiteAlmostPosReflection_of_ne
     (c : (coxeterMatrixOfBase P b).graph.Coloring Bool) {x : Bool} {i : b.support} (hi : c i ≠ x)
     (r : b.almostPosRoots) :
@@ -130,7 +136,8 @@ theorem rootCoefficients_bipartiteAlmostPosReflection_of_ne
   simp only [bipartiteAlmostPosReflection, rootCoefficients_almostPosRootReflection_apply]
   exact b.cartanMatrix.truncatedColumnReflections_apply_of_notMem (by simp [hi]) _
 
-/-- Coordinate formula for `bipartiteAlmostPosReflection` at a simple root of the active colour. -/
+/-- Coordinate formula for {name}`bipartiteAlmostPosReflection` at a simple root of the active
+colour. -/
 theorem rootCoefficients_bipartiteAlmostPosReflection_of_eq
     (c : (coxeterMatrixOfBase P b).graph.Coloring Bool) {x : Bool} {i : b.support} (hi : c i = x)
     (r : b.almostPosRoots) :
@@ -168,8 +175,8 @@ private lemma truncatedColumnReflections_rootCoefficients_eq
   · simp only [hci, ↓reduceIte, sub_zero]
     exact Matrix.truncatedColumnReflections_apply_of_notMem _ (by simp [hci]) _
 
-/-- On positive roots, `bipartiteAlmostPosReflection c x` agrees with the Weyl colour-class
-product `colorClassProd c x`. -/
+/-- On positive roots, {lean}`b.bipartiteAlmostPosReflection c x` agrees with the Weyl colour-class
+product $`\operatorname{colorClassProd}(c, x)`. -/
 theorem coe_bipartiteAlmostPosReflection_of_isPos
     (c : (coxeterMatrixOfBase P b).graph.Coloring Bool) (x : Bool) (r : b.almostPosRoots)
     (hr : b.IsPos (r : ι)) :
@@ -191,7 +198,9 @@ variable {ι R M N : Type*} [CommRing R] [CharZero R] [AddCommGroup M] [Module R
   [AddCommGroup N] [Module R N] {P : RootPairing ι R M N} [Finite ι] [IsDomain R]
   [P.IsCrystallographic] [P.IsReduced] [DecidableEq ι]
 
-/-- Alternating composition of `τ_true` and `τ_false` of length `n` starting with `τ_x`. -/
+/-- Alternating composition of $`\tau_{\mathrm{true}}` and $`\tau_{\mathrm{false}}` of length
+{lean}`n` starting with $`\tau_x`.
+-/
 def almostPosWalk (b : P.Base) (c : (coxeterMatrixOfBase P b).graph.Coloring Bool)
     (x : Bool) (n : ℕ) : Equiv.Perm b.almostPosRoots :=
   alternatingWordProd (b.bipartiteAlmostPosReflection c) x n
@@ -249,7 +258,7 @@ lemma almostPosWalk_recolorOfEquiv_boolNot (b : P.Base)
     ← b.bipartiteAlmostPosReflection_recolorOfEquiv_boolNot] using
     alternatingWordProd_comp_not (b.bipartiteAlmostPosReflection c) x n
 
-/-- The `m`-th term of the alternating chain starting at `-α_i`. -/
+/-- The {lean}`m`-th term of the alternating chain starting at $`-\alpha_i`. -/
 def almostPosChain (b : P.Base) (c : (coxeterMatrixOfBase P b).graph.Coloring Bool)
     (i : b.support) (m : ℕ) : b.almostPosRoots :=
   almostPosWalk b c (c i) m (b.almostPosNegativeSimple i)
@@ -275,9 +284,9 @@ lemma almostPosChain_recolorOfEquiv_boolNot (b : P.Base)
   have hc : ((coxeterMatrixOfBase P b).graph.recolorOfEquiv Equiv.boolNot c) i = !(c i) := rfl
   rw [almostPosChain, almostPosChain, hc, almostPosWalk_recolorOfEquiv_boolNot, Bool.not_not]
 
-/-- Inverting a nonempty alternating walk that starts in the colour of `j` sends `-α_i` into the
-alternating chain of `-α_i`: to its `m`-th term when the last step of the walk has the colour of
-`i`, and to its `(m - 1)`-th term otherwise. -/
+/-- Inverting a nonempty alternating walk that starts in the colour of {lean}`j` sends $`-\alpha_i`
+into the alternating chain of $`-\alpha_i`: to its {lean}`m`-th term when the last step of the walk
+has the colour of {lean}`i`, and to its $`(m - 1)`-th term otherwise. -/
 lemma almostPosWalk_inv_almostPosNegativeSimple (b : P.Base)
     (c : (coxeterMatrixOfBase P b).graph.Coloring Bool) (i j : b.support) {m : ℕ} (hm1 : 1 ≤ m) :
     (almostPosWalk b c (c j) m)⁻¹ (b.almostPosNegativeSimple i) =
@@ -324,7 +333,7 @@ private lemma isPos_almostPosChain_and_coe_eq_true (b : P.Base)
           ← Equiv.Perm.mul_apply, ← map_mul, weylWalk_succ_succ]
       exact ⟨hstep ▸ isPos_weylWalk_true b c hconn hi hm1 hmh, hstep⟩
 
-/-- From step `1` through the Coxeter order, the chain stays positive
+/-- From step $`1` through the Coxeter order, the chain stays positive
 and agrees with the alternating Weyl walk on the starting simple root. -/
 theorem isPos_almostPosChain_and_coe_eq (b : P.Base)
     (c : (coxeterMatrixOfBase P b).graph.Coloring Bool)
@@ -421,7 +430,7 @@ theorem almostPosChain_orderOf_add_one (b : P.Base)
     ← color_oppositionPerm_eq_altBool P b c hconn i,
     b.bipartiteAlmostPosReflection_almostPosSimple_of_eq _ rfl]
 
-/-- Periodic palindrome extension of `almostPosChain b c i` of period `2 * (h + 2)`. -/
+/-- Periodic palindrome extension of {lean}`almostPosChain b c i` of period $`2 \cdot (h + 2)`. -/
 def periodicAlmostPosChain (b : P.Base) (c : (coxeterMatrixOfBase P b).graph.Coloring Bool)
     (i : b.support)
     (t : Fin (2 * (orderOf ((weylCoxeterSystem P b).bipartiteCoxeterElement c) + 2))) :
@@ -569,7 +578,7 @@ private lemma periodicAlmostPosChain_altStep (b : P.Base)
         periodicAlmostPosChain_rev]
 
 /-- An alternating reflection walk on the periodic chain is the corresponding walk on its
-cyclic indices. Here `s` selects the starting colour relative to `c i`. -/
+cyclic indices. Here {lean}`s` selects the starting colour relative to {lean}`c i`. -/
 lemma almostPosWalk_periodicAlmostPosChain (b : P.Base)
     (c : (coxeterMatrixOfBase P b).graph.Coloring Bool)
     (hconn : (diagramGraph b.cartanMatrix).Connected) (i : b.support) (s : Bool) (m : ℕ)
@@ -595,7 +604,8 @@ lemma almostPosWalk_periodicAlmostPosChain (b : P.Base)
         simp only [↓reduceIte, hm, Bool.not_true, Bool.false_eq_true, hne]
     rw [hal, periodicAlmostPosChain_altStep b c hconn]
 
-/-- The walk starting at `-αᵢ` in colour `c i` follows the periodic chain from index zero. -/
+/-- The walk starting at $`-\alpha_i` in colour {lean}`c i` follows the periodic chain from index
+zero. -/
 lemma almostPosWalk_almostPosNegativeSimple_eq_periodicAlmostPosChain (b : P.Base)
     (c : (coxeterMatrixOfBase P b).graph.Coloring Bool)
     (hconn : (diagramGraph b.cartanMatrix).Connected) (i : b.support) (m : ℕ) :
@@ -643,8 +653,8 @@ private lemma exists_not_isPos_almostPosWalk_true (b : P.Base)
     ← almostPosWalk_two_mul_weyl_of_isPos b c β hpos (k + 1)] at hk
   exact hk.right (hpos (2 * (k + 1)))
 
-/-- Every almost-positive root lies on an alternating chain starting at `-αᵢ` of length at most
-`h + 1`, where `h` is the order of the bipartite Coxeter element. -/
+/-- Every almost-positive root lies on an alternating chain starting at $`-\alpha_i` of length at
+most $`h + 1`, where $`h` is the order of the bipartite Coxeter element. -/
 theorem exists_almostPosChain_eq (b : P.Base)
     (c : (coxeterMatrixOfBase P b).graph.Coloring Bool)
     (hconn : (diagramGraph b.cartanMatrix).Connected) (β : b.almostPosRoots) :
@@ -699,7 +709,8 @@ private lemma exists_periodicAlmostPosChain_eq (b : P.Base)
   refine ⟨i, ⟨m, by omega⟩, ?_⟩
   rw [periodicAlmostPosChain_def, Fin.val_mk, min_eq_left (by omega)]
 
-/-- `(τ_(!x) * τ_x) ^ (h + 2) = 1` on almost-positive roots when the Dynkin diagram is connected. -/
+/-- $`(\tau_{\lnot x} \cdot \tau_x)^{h + 2} = 1` on almost-positive roots when the Dynkin diagram is
+connected. -/
 theorem bipartiteAlmostPosReflection_mul_pow_orderOf_add_two_eq_one (b : P.Base)
     (c : (coxeterMatrixOfBase P b).graph.Coloring Bool)
     (hconn : (diagramGraph b.cartanMatrix).Connected) (x : Bool) :
@@ -842,8 +853,8 @@ private lemma bipartiteAlmostPosReflection_mul_pow_half_eq_one (b : P.Base)
     Equiv.Perm.mul_apply, hneg]
 
 open scoped Classical in
-/-- The product of the two bipartite reflections has order `(h + 2) / 2` when opposition
-fixes every simple root, and order `h + 2` otherwise. -/
+/-- The product of the two bipartite reflections has order $`(h + 2) / 2` when opposition
+fixes every simple root, and order $`h + 2` otherwise. -/
 theorem orderOf_bipartiteAlmostPosReflection_mul (b : P.Base)
     (c : (coxeterMatrixOfBase P b).graph.Coloring Bool)
     (hconn : (diagramGraph b.cartanMatrix).Connected) (x : Bool) :

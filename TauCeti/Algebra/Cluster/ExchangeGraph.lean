@@ -8,32 +8,34 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 public import TauCeti.Data.List.Involutive
 public import TauCeti.LinearAlgebra.FreeProduct.ReducedWords
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mutation tree and the exchange graph
 
-A mutation word is reduced when no two adjacent directions coincide. Reduced words over `K`
-are the vertices of the mutation tree: mutation in direction `k` cancels a final letter `k`
-and otherwise appends `k`. Each vertex therefore has exactly one edge with each label
-(`LinearAlgebra.FreeProduct.ReducedWord.neighborSetEquiv`), and the resulting graph is a tree
-(`TauCeti.Mutation.mutationTree_isTree`). It is the regular tree whose edges at each vertex
-are labelled by the mutation directions.
+A mutation word is reduced when no two adjacent directions coincide. Reduced words over $`K` are the
+vertices of the mutation tree: mutation in direction $`k` cancels a final letter $`k` and otherwise
+appends $`k`. Each vertex therefore has exactly one edge with each label
+({forward}`LinearAlgebra.FreeProduct.ReducedWord.neighborSetEquiv`), and the resulting graph is a
+tree ({forward}`TauCeti.Mutation.mutationTree_isTree`). It is the regular tree whose edges at each
+vertex are labelled by the mutation directions.
 
-Let `μ k` be a family of involutions, such as seed mutation in direction `k` on a total class
-of seeds. Words act in reading order, and every word acts as its free reduction
-(`LinearAlgebra.FreeProduct.ReducedWord.eval_reduce`). Given a class map `π`, for instance the
-quotient by simultaneous relabelling of the directions, the exchange graph has as vertices the
-classes of
-the states reachable from an initial state, two distinct classes being adjacent when they are
-represented by a state and one of its mutations. Evaluating reduced words realizes the exchange
-graph as the simple-graph quotient of the mutation tree
-(`TauCeti.Mutation.exchangeGraph_eq_map`).
+Let $`\mu k` be a family of involutions, such as seed mutation in direction $`k` on a total class of
+seeds. Words act in reading order, and every word acts as its free reduction
+({forward}`LinearAlgebra.FreeProduct.ReducedWord.eval_reduce`). Given a class map $`\pi`, for
+instance the quotient by simultaneous relabelling of the directions, the exchange graph has as
+vertices the classes of the states reachable from an initial state, two distinct classes being
+adjacent when they are represented by a state and one of its mutations. Evaluating reduced words
+realizes the exchange graph as the simple-graph quotient of the mutation tree
+({forward}`TauCeti.Mutation.exchangeGraph_eq_map`).
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras I: Foundations*, J. Amer. Math. Soc. 15 (2002),
+* S. Fomin and A. Zelevinsky, _Cluster algebras I: Foundations_, J. Amer. Math. Soc. 15 (2002),
   §2, for the regular tree with labelled edges indexing a cluster pattern.
-* S. Fomin and A. Zelevinsky, *Cluster algebras II: Finite type classification*, Invent. Math.
+* S. Fomin and A. Zelevinsky, _Cluster algebras II: Finite type classification_, Invent. Math.
   154 (2003), §1, for exchange graphs of seeds modulo simultaneous relabelling.
 -/
 
@@ -49,7 +51,8 @@ variable {K : Type*}
 section Tree
 
 variable (K) in
-/-- The mutation tree: reduced words, with `w` joined to `step k w` by an edge labelled `k`. -/
+/-- The mutation tree: reduced words, with $`w` joined to $`\operatorname{step}(k, w)` by an edge
+labelled $`k`. -/
 def mutationTree [DecidableEq K] : SimpleGraph (ReducedWord K) where
   Adj v w := ∃ k, step k v = w
   symm := ⟨fun v _ ⟨k, h⟩ ↦ ⟨k, h ▸ step_step k v⟩⟩
@@ -84,7 +87,7 @@ noncomputable def _root_.LinearAlgebra.FreeProduct.ReducedWord.neighborSetEquiv
   Equiv.ofBijective (fun k ↦ ⟨step k w, k, rfl⟩)
     ⟨fun _ _ h ↦ step_inj.1 (congrArg Subtype.val h), fun ⟨_, k, hk⟩ ↦ ⟨k, Subtype.ext hk⟩⟩
 
-/-- The neighbor with label `k` is the step in direction `k`. -/
+/-- The neighbor with label {lean}`k` is the step in direction {lean}`k`. -/
 @[simp]
 theorem _root_.LinearAlgebra.FreeProduct.ReducedWord.coe_neighborSetEquiv_apply
     (w : ReducedWord K) (k : K) :
@@ -150,7 +153,7 @@ section Pattern
 
 variable {V X : Type*} (μ : K → V → V) (s : V) (π : V → X)
 
-/-- The state reached from `s` along a reduced word, mutating in reading order. -/
+/-- The state reached from {lean}`s` along a reduced word, mutating in reading order. -/
 def _root_.LinearAlgebra.FreeProduct.ReducedWord.eval (w : ReducedWord K) : V :=
   w.toList.foldl (fun t k ↦ μ k t) s
 
@@ -168,15 +171,15 @@ theorem _root_.LinearAlgebra.FreeProduct.ReducedWord.foldReachable_eval (w : Red
     FoldReachable (fun t k ↦ μ k t) s (w.eval μ s) :=
   foldReachable_foldl _ s w.toList
 
-/-- The classes, under a class map `π`, of the states reachable from `s`. For the quotient by
-simultaneous relabelling these are the reachable seeds modulo relabelling. -/
+/-- The classes, under a class map {lean}`π`, of the states reachable from {lean}`s`. For the
+quotient by simultaneous relabelling these are the reachable seeds modulo relabelling. -/
 def reachableClasses : Set X :=
   π '' {t | FoldReachable (fun t k ↦ μ k t) s t}
 
-/-- The exchange graph of the states reachable from `s` modulo a class map `π`: two distinct
-classes are adjacent when they contain a reachable state and one of its mutations. With `π` the
-quotient by simultaneous relabelling of the directions, this is the exchange graph of a cluster
-pattern; with `π = id` it is the graph of the reachable states themselves. -/
+/-- The exchange graph of the states reachable from {lean}`s` modulo a class map {lean}`π`: two
+distinct classes are adjacent when they contain a reachable state and one of its mutations. With
+{lean}`π` the quotient by simultaneous relabelling of the directions, this is the exchange graph of
+a cluster pattern; with $`\pi = id` it is the graph of the reachable states themselves. -/
 def exchangeGraph : SimpleGraph (reachableClasses μ s π) :=
   SimpleGraph.fromRel fun x y ↦
     ∃ t, FoldReachable (fun t k ↦ μ k t) s t ∧ ∃ k, π t = x ∧ π (μ k t) = y
@@ -259,7 +262,7 @@ theorem _root_.LinearAlgebra.FreeProduct.ReducedWord.eval_reduce
     rw [reduce_append_singleton, eval_step hμ, ih, List.foldl_concat]
 
 omit [DecidableEq K] in
-/-- The states reachable from `s` are exactly the values of reduced words. -/
+/-- The states reachable from {lean}`s` are exactly the values of reduced words. -/
 theorem _root_.LinearAlgebra.FreeProduct.ReducedWord.foldReachable_iff_exists_eval
     (hμ : ∀ k, Function.Involutive (μ k))
     {t : V} : FoldReachable (fun t k ↦ μ k t) s t ↔ ∃ w : ReducedWord K, w.eval μ s = t := by

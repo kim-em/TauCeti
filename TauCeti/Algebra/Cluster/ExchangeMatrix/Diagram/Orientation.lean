@@ -17,6 +17,9 @@ import Mathlib.Data.ZMod.Defs
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chordless cycles and orientations of acyclic exchange diagrams
@@ -24,13 +27,13 @@ import Mathlib.Tactic.Ring
 This module develops two structural results for weighted exchange diagrams and skew-symmetrizable
 integer matrices from §§7 and 9 of Fomin–Zelevinsky II:
 
-* **Proposition 9.7 (cyclic orientation)**
-  (`TauCeti.ExchangeDiagram.IsTwoFinite.isChordlessCycle_oriented`): in a 2-finite exchange
-  diagram, every chordless cycle whose edges have weight at least `1` is coherently oriented.
-* **Forest corollary of Proposition 9.2**
-  (`TauCeti.ExchangeDiagram.exists_isSourceOrSinkWord_mutationWord_eq_of_isAcyclic`): on a finite
-  acyclic exchange diagram, any two orientations with the same edge weights are connected by a
-  sequence of source/sink mutations.
+* *Proposition 9.7 (cyclic orientation)*
+  ({forward}`TauCeti.ExchangeDiagram.IsTwoFinite.isChordlessCycle_oriented`): in a 2-finite exchange
+  diagram, every chordless cycle whose edges have weight at least $`1` is coherently oriented.
+* *Forest corollary of Proposition 9.2*
+  ({forward}`TauCeti.ExchangeDiagram.exists_isSourceOrSinkWord_mutationWord_eq_of_isAcyclic`): on a
+  finite acyclic exchange diagram, any two orientations with the same edge weights are connected by
+  a sequence of source/sink mutations.
 
 As a consequence, on a finite index type, any two skew-symmetrizable integer matrices sharing an
 acyclic (or finite-type) Cartan companion are connected by a source/sink mutation sequence, and
@@ -39,34 +42,37 @@ Cartan companion.
 
 ## Main definitions
 
-* `TauCeti.ExchangeDiagram.IsChordlessCycle`: an embedded cycle without chords in `Γ.graph`.
-* `TauCeti.ExchangeDiagram.AllChordlessCyclesOriented`:
+* {forward}`TauCeti.ExchangeDiagram.IsChordlessCycle`: an embedded cycle without chords in
+  the underlying graph of $`\Gamma`.
+* {forward}`TauCeti.ExchangeDiagram.AllChordlessCyclesOriented`:
   all chordless cycles are coherently oriented.
-* `TauCeti.ExchangeDiagram.reorientEdge`: orient a single edge in a prescribed direction without
-  changing any edge weight.
+* {forward}`TauCeti.ExchangeDiagram.reorientEdge`: orient a single edge in a prescribed direction
+  without changing any edge weight.
 
 ## Main results
 
-* `TauCeti.ExchangeDiagram.isChordlessCycle_iff_exists_embedding_cycleGraph`: equivalence between
-  `IsChordlessCycle` and induced graph embeddings of `SimpleGraph.cycleGraph m`.
-* `TauCeti.ExchangeDiagram.IsTwoFinite.isChordlessCycle_oriented`: chordless cycles in 2-finite
-  diagrams with cycle-edge weights at least `1` are coherently oriented.
-* `Matrix.IsSkewSymmetrizer.isChordlessCycle_oriented_of_isTwoFinite`: integer-matrix version.
-* `TauCeti.ExchangeDiagram.exists_isSourceOrSinkWord_mutationWord_eq_of_isAcyclic`: all
+* {forward}`TauCeti.ExchangeDiagram.isChordlessCycle_iff_exists_embedding_cycleGraph`: equivalence
+  between {forward (full := TauCeti.ExchangeDiagram.IsChordlessCycle)}`IsChordlessCycle` and induced
+  graph embeddings of {forward_lean}`SimpleGraph.cycleGraph m`.
+* {forward}`TauCeti.ExchangeDiagram.IsTwoFinite.isChordlessCycle_oriented`: chordless cycles in
+  2-finite diagrams with cycle-edge weights at least $`1` are coherently oriented.
+* {forward}`Matrix.IsSkewSymmetrizer.isChordlessCycle_oriented_of_isTwoFinite`: integer-matrix
+  version.
+* {forward}`TauCeti.ExchangeDiagram.exists_isSourceOrSinkWord_mutationWord_eq_of_isAcyclic`: all
   orientations of a finite acyclic diagram are source/sink-mutation equivalent.
-* `Matrix.IsSkewSymmetrizer.diagram_graph`: the underlying graph of `h.diagram` is
-  `diagramGraph B.cartanCompanion`.
-* `Matrix.IsSkewSymmetrizer.exists_matrixMutationWord_eq_of_isAcyclic` and
-  `Matrix.IsSkewSymmetrizer.exists_matrixMutationWord_eq_of_isFiniteType`: source/sink matrix
-  equivalence on a finite index type.
-* `Matrix.IsSkewSymmetrizer.exists_matrixMutationWord_isBipartite_of_isAcyclic` and
-  `Matrix.IsSkewSymmetrizer.exists_matrixMutationWord_isBipartite_of_isFiniteType`: on a finite
-  index type, every matrix with an acyclic or finite-type Cartan companion is connected by a
+* {forward}`Matrix.IsSkewSymmetrizer.diagram_graph`: the underlying graph of the diagram associated
+  to $`h` is $`\operatorname{diagramGraph}(\operatorname{cartanCompanion}(B))`.
+* {forward}`Matrix.IsSkewSymmetrizer.exists_matrixMutationWord_eq_of_isAcyclic` and
+  {forward}`Matrix.IsSkewSymmetrizer.exists_matrixMutationWord_eq_of_isFiniteType`: source/sink
+  matrix equivalence on a finite index type.
+* {forward}`Matrix.IsSkewSymmetrizer.exists_matrixMutationWord_isBipartite_of_isAcyclic` and
+  {forward}`Matrix.IsSkewSymmetrizer.exists_matrixMutationWord_isBipartite_of_isFiniteType`: on a
+  finite index type, every matrix with an acyclic or finite-type Cartan companion is connected by a
   source/sink mutation sequence to a bipartite matrix.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras II: Finite type classification*,
+* S. Fomin and A. Zelevinsky, _Cluster algebras II: Finite type classification_,
   Inventiones Mathematicae 154 (2003), §§7 and 9.
 -/
 
@@ -82,16 +88,16 @@ section ChordlessCycles
 
 variable {K L : Type*}
 
-/-- An embedded cycle `v : Fin m → K` (`3 ≤ m`) without chords in `Γ.graph`. -/
+/-- An embedded cycle {lean}`v : Fin m → K` ($`3 \le m`) without chords in {lean}`Γ.graph`. -/
 structure IsChordlessCycle (Γ : ExchangeDiagram K) {m : ℕ} [NeZero m] (v : Fin m → K) : Prop where
-  /-- The cycle has length at least `3`. -/
+  /-- The cycle has length at least $`3`. -/
   three_le : 3 ≤ m
   /-- The vertices along the cycle are pairwise distinct. -/
   injective : Function.Injective v
-  /-- Edges between cycle vertices connect precisely consecutive indices modulo `m`. -/
+  /-- Edges between cycle vertices connect precisely consecutive indices modulo {lean}`m`. -/
   adj_iff : ∀ a b : Fin m, Γ.graph.Adj (v a) (v b) ↔ b = a + 1 ∨ a = b + 1
 
-/-- Characterization of `IsChordlessCycle` in terms of length, injectivity, and adjacency. -/
+/-- Characterization of {name}`IsChordlessCycle` in terms of length, injectivity, and adjacency. -/
 theorem isChordlessCycle_iff {Γ : ExchangeDiagram K} {m : ℕ} [NeZero m] {v : Fin m → K} :
     Γ.IsChordlessCycle v ↔
       3 ≤ m ∧ Function.Injective v ∧
@@ -104,7 +110,7 @@ theorem isChordlessCycle_neg_iff (Γ : ExchangeDiagram K) {m : ℕ} [NeZero m] (
     (-Γ).IsChordlessCycle v ↔ Γ.IsChordlessCycle v := by
   simp only [isChordlessCycle_iff, neg_graph]
 
-/-- Every chordless cycle of `Γ` is coherently oriented. -/
+/-- Every chordless cycle of {lean}`Γ` is coherently oriented. -/
 def AllChordlessCyclesOriented {K : Type*} (Γ : ExchangeDiagram K) : Prop :=
   ∀ {m : ℕ} [NeZero m] {v : Fin m → K}, Γ.IsChordlessCycle v →
     (∀ a : Fin m, Γ.edge (v a) (v (a + 1))) ∨ (∀ a : Fin m, Γ.edge (v (a + 1)) (v a))
@@ -140,8 +146,9 @@ theorem oriented_rotate_iff (Γ : ExchangeDiagram K) {m : ℕ} [NeZero m]
       ((Equiv.addLeft r).surjective.forall (p := fun a ↦ R (v a) (v (a + 1)))).symm
   exact (rotate Γ.edge).or (rotate (fun x y ↦ Γ.edge y x))
 
-/-- A family `v : Fin m → K` is a chordless cycle in `Γ` if and only if `3 ≤ m` and `v` is the
-underlying map of an induced graph embedding `SimpleGraph.cycleGraph m ↪g Γ.graph`. -/
+/-- A family {lean}`v : Fin m → K` is a chordless cycle in {lean}`Γ` if and only if $`3 \le m` and
+{lean}`v` is the underlying map of an induced graph embedding
+{lean}`SimpleGraph.cycleGraph m ↪g Γ.graph`. -/
 theorem isChordlessCycle_iff_exists_embedding_cycleGraph {Γ : ExchangeDiagram K} {m : ℕ}
     [NeZero m] {v : Fin m → K} :
     Γ.IsChordlessCycle v ↔
@@ -182,7 +189,7 @@ theorem rotate {Γ : ExchangeDiagram K} {m : ℕ} [NeZero m] {v : Fin m → K}
     · left; exact (add_assoc _ _ _).symm
     · right; exact (add_assoc _ _ _).symm
 
-/-- Consecutive vertices along a chordless cycle are adjacent in `Γ.graph`. -/
+/-- Consecutive vertices along a chordless cycle are adjacent in {lean}`Γ.graph`. -/
 theorem adj_succ {Γ : ExchangeDiagram K} {m : ℕ} [NeZero m] {v : Fin m → K}
     (hv : Γ.IsChordlessCycle v) (a : Fin m) : Γ.graph.Adj (v a) (v (a + 1)) :=
   (hv.adj_iff a (a + 1)).mpr (Or.inl rfl)
@@ -530,8 +537,8 @@ private theorem isChordlessCycle_oriented_fin :
     exact not_forward_backward_forward_edges
       (fun hD hD1 hc hr' ↦ step hD hD1 hc hr') hΓ h1 hv hr1 hr2 hr3
 
-/-- **Cyclic-orientation part of Proposition 9.7 of Fomin–Zelevinsky II**: in a 2-finite exchange
-diagram, every chordless cycle whose edges have weight at least `1` is coherently oriented. -/
+/-- *Cyclic-orientation part of Proposition 9.7 of Fomin–Zelevinsky II*: in a 2-finite exchange
+diagram, every chordless cycle whose edges have weight at least $`1` is coherently oriented. -/
 theorem IsTwoFinite.isChordlessCycle_oriented {Γ : ExchangeDiagram K} (hΓ : Γ.IsTwoFinite)
     {m : ℕ} [NeZero m] {v : Fin m → K} (hv : Γ.IsChordlessCycle v)
     (h1 : ∀ a : Fin m, 1 ≤ Γ.weight (v a) (v (a + 1))) :
@@ -746,7 +753,7 @@ private theorem exists_sourceOrSinkWord_of_card :
       rw [mutationWord_append, mutationWord_cons, mutationWord_nil]
       exact mutation_eq_of_subdiagram_of_subsingleton_neighborSet hv3_sub hv3 hw3 hsub3 heq
 
-/-- **Forest corollary of Proposition 9.2 of Fomin–Zelevinsky II**: on a finite acyclic exchange
+/-- *Forest corollary of Proposition 9.2 of Fomin–Zelevinsky II*: on a finite acyclic exchange
 diagram, any two orientations with the same edge weights are connected by source/sink mutations. -/
 theorem exists_isSourceOrSinkWord_mutationWord_eq_of_isAcyclic {K : Type*} [Finite K]
     [DecidableEq K] {Γ₁ Γ₂ : ExchangeDiagram K} (hacyc : Γ₁.graph.IsAcyclic)
@@ -761,8 +768,9 @@ section ReorientEdge
 
 variable {K : Type*} [DecidableEq K]
 
-/-- The diagram obtained from `Γ` by orienting the edge between `u` and `v` as `u → v`, without
-changing any edge weight; when `u` and `v` are not adjacent, nothing changes. -/
+/-- The diagram obtained from {lean}`Γ` by orienting the edge between {lean}`u` and {lean}`v` as
+$`u \to v`, without changing any edge weight; when {lean}`u` and {lean}`v` are not adjacent, nothing
+changes. -/
 noncomputable def reorientEdge (Γ : ExchangeDiagram K) (u v : K) : ExchangeDiagram K where
   entry := Matrix.of fun i j ↦
     if i = u ∧ j = v then |Γ.entry i j|
@@ -797,15 +805,16 @@ theorem reorientEdge_graph (Γ : ExchangeDiagram K) (u v : K) :
   ext i j
   rw [graph_adj_iff_weight_pos, reorientEdge_weight, graph_adj_iff_weight_pos]
 
-/-- Reorienting the edge between `u` and `v` changes no entry outside the positions `(u, v)` and
-`(v, u)`. -/
+/-- Reorienting the edge between {lean}`u` and {lean}`v` changes no entry outside the positions
+$`(u, v)` and $`(v, u)`. -/
 theorem reorientEdge_entry_of_ne (Γ : ExchangeDiagram K) {u v i j : K}
     (h1 : ¬(i = u ∧ j = v)) (h2 : ¬(i = v ∧ j = u)) :
     (Γ.reorientEdge u v).entry i j = Γ.entry i j := by
   dsimp [reorientEdge]
   simp [h1, h2]
 
-/-- After reorienting the edge between adjacent vertices `u` and `v`, it points `u → v`. -/
+/-- After reorienting the edge between adjacent vertices {lean}`u` and {lean}`v`, it points
+$`u \to v`. -/
 theorem reorientEdge_edge (Γ : ExchangeDiagram K) {u v : K} (h : Γ.graph.Adj u v) :
     (Γ.reorientEdge u v).edge u v := by
   rw [edge_def]
@@ -825,7 +834,8 @@ section AcyclicCartan
 
 variable {K : Type*} [DecidableEq K]
 
-/-- The underlying simple graph of `h.diagram` is the diagram graph of `B.cartanCompanion`. -/
+/-- The underlying simple graph of {lean}`h.diagram` is the diagram graph of
+{lean}`B.cartanCompanion`. -/
 @[simp]
 theorem diagram_graph {B : Matrix K K ℤ} {s : K → ℤ} (h : B.IsSkewSymmetrizer s) :
     h.diagram.graph = diagramGraph B.cartanCompanion := by

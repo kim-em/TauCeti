@@ -17,36 +17,42 @@ import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasi-Cartan companions and positive definiteness obstructions
 
-A *quasi-Cartan companion* of a skew-symmetrizable integer matrix `B` with positive symmetrizer
-`s` is an integer matrix `A` with diagonal entries `2`, off-diagonal absolute values `|A i j| =
-|B i j|`, and `s i * A i j = s j * A j i`. Unlike the Cartan companion `B.cartanCompanion`, whose
-off-diagonal entries are all nonpositive, a quasi-Cartan companion may carry positive off-diagonal
-entries.
+A _quasi-Cartan companion_ of a skew-symmetrizable integer matrix $`B` with positive symmetrizer
+$`s` is an integer matrix $`A` with diagonal entries $`2`, off-diagonal absolute values
+$`|A(i, j)| = |B(i, j)|`, and $`s(i) \cdot A(i, j) = s(j) \cdot A(j, i)`. Unlike the Cartan
+companion
+{name (scope := "TauCeti.Algebra.Cluster.ExchangeMatrix.CartanCompanion")}`Matrix.cartanCompanion`
+of $`B`, whose off-diagonal entries are all nonpositive, a quasi-Cartan companion may carry positive
+off-diagonal entries.
 
-Following Barot, Geiss, and Zelevinsky, a quasi-Cartan companion `A` whose symmetrization
-`fun i j ↦ (s i : ℚ) * (A i j : ℚ)` is positive definite satisfies two fundamental obstructions:
-1. every off-diagonal entry product satisfies `|B i j * B j i| ≤ 3`;
-2. along every chordless cycle in `h.diagram`, the product of `-Int.sign (A (v a) (v (a + 1)))` is
-   `-1`.
+Following Barot, Geiss, and Zelevinsky, a quasi-Cartan companion $`A` whose symmetrization
+$`(i, j) \mapsto s(i) \cdot A(i, j) \in \mathbb{Q}` is positive definite satisfies two fundamental
+obstructions:
+1. every off-diagonal entry product satisfies $`|B(i, j) \cdot B(j, i)| \le 3`;
+2. along every chordless cycle in {forward}`Matrix.IsSkewSymmetrizer.diagram` of $`h`, the product
+   of $`-\operatorname{sign}(A(v(a), v(a + 1)))` is $`-1`.
 
 ## Main definitions
 
-* `Matrix.IsQuasiCartanCompanion`: a symmetrizable integer matrix matching `B` in off-diagonal
-  absolute values with diagonal `2`.
+* {forward}`Matrix.IsQuasiCartanCompanion`: a symmetrizable integer matrix matching $`B` in
+  off-diagonal absolute values with diagonal $`2`.
 
 ## Main results
 
-* `Matrix.IsSkewSymmetrizer.isQuasiCartanCompanion_cartanCompanion`: the Cartan companion is a
-  quasi-Cartan companion.
-* `Matrix.IsQuasiCartanCompanion.abs_mul_le_three_of_posDef`: positive definiteness forces
-  `|B i j * B j i| ≤ 3`.
-* `Matrix.IsQuasiCartanCompanion.prod_neg_sign_eq_neg_one_of_posDef`: positive definiteness
-  forces the sign condition `∏ -sign = -1` along every chordless cycle.
-* `Matrix.IsQuasiCartanCompanion.sign_eq_sign_mul_sign_of_posDef`: positive definiteness
+* {forward}`Matrix.IsSkewSymmetrizer.isQuasiCartanCompanion_cartanCompanion`: the Cartan companion
+  is a quasi-Cartan companion.
+* {forward}`Matrix.IsQuasiCartanCompanion.abs_mul_le_three_of_posDef`: positive definiteness forces
+  $`|B(i, j) \cdot B(j, i)| \le 3`.
+* {forward}`Matrix.IsQuasiCartanCompanion.prod_neg_sign_eq_neg_one_of_posDef`: positive definiteness
+  forces the sign condition $`\prod -\operatorname{sign} = -1` along every chordless cycle.
+* {forward}`Matrix.IsQuasiCartanCompanion.sign_eq_sign_mul_sign_of_posDef`: positive definiteness
   forces the sign consistency condition on every chordless 3-cycle.
 
 ## References
@@ -62,23 +68,24 @@ open Matrix TauCeti
 
 namespace Matrix
 
-/-- A matrix `A` is a *quasi-Cartan companion* of `B` with respect to `s` if it has diagonal `2`,
-matches `B` in off-diagonal absolute values, and is symmetrized by `s`. -/
+/-- A matrix {lean}`A` is a _quasi-Cartan companion_ of {lean}`B` with respect to {lean}`s` if it
+has diagonal $`2`, matches {lean}`B` in off-diagonal absolute values, and is symmetrized by
+{lean}`s`. -/
 @[mk_iff]
 structure IsQuasiCartanCompanion {K : Type*} (B : Matrix K K ℤ) (s : K → ℤ)
     (A : Matrix K K ℤ) : Prop where
-  /-- Diagonal entries are `2`. -/
+  /-- Diagonal entries are $`2`. -/
   diag : ∀ i, A i i = 2
-  /-- Off-diagonal entries agree in absolute value with `B`. -/
+  /-- Off-diagonal entries agree in absolute value with {lean}`B`. -/
   abs_offDiag : ∀ i j, i ≠ j → |A i j| = |B i j|
-  /-- The symmetrizer `s` symmetrizes `A`. -/
+  /-- The symmetrizer {lean}`s` symmetrizes {lean}`A`. -/
   symmetrizes : ∀ i j, s i * A i j = s j * A j i
 
 namespace IsQuasiCartanCompanion
 
 variable {K L : Type*} {B : Matrix K K ℤ} {s : K → ℤ} {A : Matrix K K ℤ}
 
-/-- Negating `B` preserves quasi-Cartan companions. -/
+/-- Negating {lean}`B` preserves quasi-Cartan companions. -/
 protected theorem neg (hA : B.IsQuasiCartanCompanion s A) :
     (-B).IsQuasiCartanCompanion s A where
   diag := hA.diag
@@ -93,19 +100,20 @@ theorem submatrix (hA : B.IsQuasiCartanCompanion s A) {f : L → K}
   abs_offDiag _ _ hij := hA.abs_offDiag _ _ (hf.ne hij)
   symmetrizes i j := hA.symmetrizes (f i) (f j)
 
-/-- An off-diagonal entry of a quasi-Cartan companion vanishes iff the entry of `B` does. -/
+/-- An off-diagonal entry of a quasi-Cartan companion vanishes iff the entry of {lean}`B` does. -/
 theorem apply_eq_zero_iff (hA : B.IsQuasiCartanCompanion s A) {i j : K} (hij : i ≠ j) :
     A i j = 0 ↔ B i j = 0 := by
   rw [← abs_eq_zero, hA.abs_offDiag i j hij, abs_eq_zero]
 
-/-- Under positive weights `s`, the vanishing pattern of a quasi-Cartan companion is symmetric. -/
+/-- Under positive weights {lean}`s`, the vanishing pattern of a quasi-Cartan companion is
+symmetric. -/
 theorem apply_eq_zero_iff_symm (hs : ∀ i, 0 < s i) (hA : B.IsQuasiCartanCompanion s A)
     {i j : K} : A i j = 0 ↔ A j i = 0 := by
   have hsi : s i ≠ 0 := (hs i).ne'
   have hsj : s j ≠ 0 := (hs j).ne'
   rw [← mul_right_inj' hsi, mul_zero, hA.symmetrizes i j, mul_eq_zero, or_iff_right hsj]
 
-/-- Under positive weights `s`, transposed entries of a quasi-Cartan companion share the same
+/-- Under positive weights {lean}`s`, transposed entries of a quasi-Cartan companion share the same
 sign. -/
 theorem sign_symm (hs : ∀ i, 0 < s i) (hA : B.IsQuasiCartanCompanion s A) (i j : K) :
     Int.sign (A j i) = Int.sign (A i j) := by
@@ -120,7 +128,7 @@ theorem sign_symm (hs : ∀ i, 0 < s i) (hA : B.IsQuasiCartanCompanion s A) (i j
   · have hpos' : 0 < A j i := by nlinarith
     simp [Int.sign_eq_one_of_pos hpos, Int.sign_eq_one_of_pos hpos']
 
-/-- For `i ≠ j`, `A i j * A j i = |B i j * B j i|`. -/
+/-- For $`i \ne j`, {lean}`A i j * A j i = |B i j * B j i|`. -/
 theorem apply_mul_apply_eq_abs_mul (h : B.IsSkewSymmetrizer s)
     (hA : B.IsQuasiCartanCompanion s A) {i j : K} (hij : i ≠ j) :
     A i j * A j i = |B i j * B j i| := by
@@ -136,7 +144,7 @@ theorem apply_mul_apply_eq_abs_mul (h : B.IsSkewSymmetrizer s)
   rw [← abs_of_nonneg hnonneg, abs_mul, hA.abs_offDiag i j hij, hA.abs_offDiag j i hij.symm,
     ← abs_mul]
 
-/-- The rational symmetrization `fun i j ↦ (s i : ℚ) * (A i j : ℚ)` is symmetric. -/
+/-- The rational symmetrization {lean}`fun i j ↦ (s i : ℚ) * (A i j : ℚ)` is symmetric. -/
 theorem isSymm_symmetrization (hA : B.IsQuasiCartanCompanion s A) :
     (Matrix.of fun i j ↦ (s i : ℚ) * (A i j : ℚ)).IsSymm := by
   ext i j
@@ -163,7 +171,8 @@ section PosDefObstructions
 
 variable {K : Type*} {B : Matrix K K ℤ} {s : K → ℤ} {A : Matrix K K ℤ}
 
-/-- If the symmetrization of `A` is positive definite, then `|B i j * B j i| ≤ 3` for `i ≠ j`. -/
+/-- If the symmetrization of {lean}`A` is positive definite, then {lean}`|B i j * B j i| ≤ 3` for
+$`i \ne j`. -/
 theorem IsQuasiCartanCompanion.abs_mul_le_three_of_posDef (h : B.IsSkewSymmetrizer s)
     (hA : B.IsQuasiCartanCompanion s A)
     (hpd : (Matrix.of fun i j ↦ (s i : ℚ) * (A i j : ℚ)).PosDef) {i j : K} (hij : i ≠ j) :
@@ -278,8 +287,8 @@ private theorem isFiniteType_signConjugate (h : B.IsSkewSymmetrizer s)
   simp only [id_eq] at ha
   linarith
 
-/-- If the symmetrization of `A` is positive definite, then along every chordless cycle in
-`h.diagram` the product of `-Int.sign (A (v a) (v (a + 1)))` is `-1`. -/
+/-- If the symmetrization of {lean}`A` is positive definite, then along every chordless cycle in
+{lean}`h.diagram` the product of $`-\operatorname{sign}(A(v(a), v(a + 1)))` is $`-1`. -/
 theorem IsQuasiCartanCompanion.prod_neg_sign_eq_neg_one_of_posDef (h : B.IsSkewSymmetrizer s)
     (hA : B.IsQuasiCartanCompanion s A)
     (hpd : (Matrix.of fun i j ↦ (s i : ℚ) * (A i j : ℚ)).PosDef)
@@ -290,8 +299,8 @@ theorem IsQuasiCartanCompanion.prod_neg_sign_eq_neg_one_of_posDef (h : B.IsSkewS
   · exact False.elim (isFiniteType_signConjugate h hA hpd hv h1)
   · exact hm1
 
-/-- On any chordless 3-cycle `{i, j, k}` of `h.diagram`, a positive definite quasi-Cartan
-companion satisfies `Int.sign (A i j) = Int.sign (A i k) * Int.sign (A k j)`. -/
+/-- On any chordless 3-cycle $`\{i, j, k\}` of {lean}`h.diagram`, a positive definite quasi-Cartan
+companion satisfies {lean}`Int.sign (A i j) = Int.sign (A i k) * Int.sign (A k j)`. -/
 theorem IsQuasiCartanCompanion.sign_eq_sign_mul_sign_of_posDef (h : B.IsSkewSymmetrizer s)
     (hA : B.IsQuasiCartanCompanion s A)
     (hpd : (Matrix.of fun i j ↦ (s i : ℚ) * (A i j : ℚ)).PosDef)

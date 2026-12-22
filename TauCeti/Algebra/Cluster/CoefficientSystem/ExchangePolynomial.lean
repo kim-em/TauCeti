@@ -9,22 +9,28 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import TauCeti.Algebra.Cluster.ExchangePolynomial.Basic
 
 import Mathlib.Algebra.BigOperators.Intervals
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Endpoint-one exchange polynomials and coefficient sums
 
-This file supplements `TauCeti.ExchangePolynomial` with the API used by coefficient systems and
-exchange data: free unit scaling (`scale_right_injective`), polynomials with both endpoint
-coefficients equal to `1` (`IsEndpointOne`), and sums of coefficients `∑_{l=0}^r g(h_l)` over the
-specified degree `r`. Such a sum is invariant under reversal (`sum_reverse_coeff`), and over a
-nontrivial commutative semiring with trivial additive units the plain coefficient sum `H(1)` is
-nonzero (`sum_coeff_ne_zero`).
+This file supplements {name}`TauCeti.ExchangePolynomial` with the API used by coefficient systems
+and exchange data: free unit scaling
+({forward (full := TauCeti.ExchangePolynomial.scale_right_injective)}`scale_right_injective`),
+polynomials with both endpoint coefficients equal to $`1`
+({forward (full := TauCeti.ExchangePolynomial.IsEndpointOne)}`IsEndpointOne`), and sums of
+coefficients $`\sum_{l=0}^r g(h_l)` over the specified degree $`r`. Such a sum is invariant under
+reversal ({forward (full := TauCeti.ExchangePolynomial.sum_reverse_coeff)}`sum_reverse_coeff`), and
+over a nontrivial commutative semiring with trivial additive units the plain coefficient sum $`H(1)`
+is nonzero ({forward (full := TauCeti.ExchangePolynomial.sum_coeff_ne_zero)}`sum_coeff_ne_zero`).
 
 ## References
 
 * L. Chekhov and M. Shapiro, *Teichmüller spaces of Riemann surfaces with orbifold points of
   arbitrary order and cluster variables*, Int. Math. Res. Not. 2014 (2014), §2.
-* T. Nakanishi, *Structure of seeds in generalized cluster algebras*, Pacific J. Math. 277 (2015),
+* T. Nakanishi, _Structure of seeds in generalized cluster algebras_, Pacific J. Math. 277 (2015),
   §2.
 -/
 
@@ -42,7 +48,8 @@ theorem scale_right_injective (H : ExchangePolynomial 𝕂) : Function.Injective
 
 /-! ### Endpoint-one polynomials -/
 
-/-- An exchange polynomial has endpoint coefficients equal to `1` when `h_0 = 1` and `h_r = 1`. -/
+/-- An exchange polynomial has endpoint coefficients equal to $`1` when $`h_0 = 1` and $`h_r = 1`.
+-/
 def IsEndpointOne (H : ExchangePolynomial 𝕂) : Prop :=
   H.coeff 0 = 1 ∧ H.coeff H.degree = 1
 
@@ -72,7 +79,8 @@ protected theorem IsEndpointOne.dilationFactor {H : ExchangePolynomial 𝕂} (h 
 
 /-! ### Coefficient sums -/
 
-/-- Reversal permutes the coefficients `h_0, …, h_r`, so it preserves every coefficient sum. -/
+/-- Reversal permutes the coefficients $`h_0, \ldots, h_r`, so it preserves every coefficient sum.
+-/
 theorem sum_reverse_coeff {M : Type*} [AddCommMonoid M] (H : ExchangePolynomial 𝕂) (g : 𝕂 → M) :
     ∑ l ∈ Finset.range (H.degree + 1), g (H.reverse.coeff l) =
       ∑ l ∈ Finset.range (H.degree + 1), g (H.coeff l) := by

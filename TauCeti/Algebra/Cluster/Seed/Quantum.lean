@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Cluster.Seed.Exchange
 public import TauCeti.Algebra.Polynomial.Laurent.Basic
 public import Mathlib.Data.Rat.Cast.CharZero
 
+set_option doc.verso true
+
 /-!
 # Ordinary quantum seeds
 
@@ -19,7 +21,7 @@ conditions under the same seed mutation used for polynomial exchanges.
 
 ## References
 
-* A. Berenstein and A. Zelevinsky, *Quantum cluster algebras*, Advances in Mathematics
+* A. Berenstein and A. Zelevinsky, _Quantum cluster algebras_, Advances in Mathematics
   195 (2005), Definitions 3.1 and 4.5, Propositions 3.3 and 4.7.
 -/
 

@@ -18,11 +18,12 @@ set_option doc.verso true
 /-!
 # Subtraction-free rational functions with formal coefficients
 
-The total quotient `{forward_lean}`PosZero P I`` uses polynomials in the coordinates with coefficients in the
-formal monoid semiring $`\mathbb{N}[P]`. For a commutative monoid $`P` with unique products, it is a
-zero-sum-free semifield and its unit group `{lean}`Pos P I`` is a coefficient semifield. The formal
-sum of two coefficient monomials remains a sum in $`\mathbb{N}[P]`, independently of the auxiliary
-addition on a coefficient semifield $`P`.
+The total quotient {forward_lean (ns := TauCeti)}`PosZero P I` uses polynomials in the
+coordinates with coefficients in the formal monoid semiring $`\mathbb{N}[P]`. For a commutative
+monoid $`P` with unique products, it is a zero-sum-free semifield and its unit group
+{forward_lean (ns := TauCeti)}`Pos P I` is a coefficient semifield. The formal sum of two
+coefficient monomials remains a sum in $`\mathbb{N}[P]`, independently of the auxiliary addition
+on a coefficient semifield $`P`.
 
 Evaluation sends the formal coefficient monomials and the variables to prescribed units in a
 zero-sum-free semifield and commutes with renaming on both

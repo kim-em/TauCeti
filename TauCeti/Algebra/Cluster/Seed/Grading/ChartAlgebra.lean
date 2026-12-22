@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Cluster.BasedChart.Grading
 public import TauCeti.Algebra.Cluster.Seed.ChartAlgebra
 
+set_option doc.verso true
+
 /-!
 # Gradings of seed chart algebras
 

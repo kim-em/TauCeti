@@ -16,44 +16,55 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted exchange diagrams and diagram mutation
 
 As a real generalization of the diagrams of Fomin and Zelevinsky, a real skew-symmetric matrix
-`Γ.entry` represents a weighted directed graph `ExchangeDiagram` whose directed edges `i → j`
-correspond to positive entries `0 < Γ.entry i j` with arbitrary nonnegative real edge weight
-`(Γ.entry i j) ^ 2`. Mutation of a diagram is matrix mutation on `Γ.entry` over `ℝ`. When `B` is
-an integer skew-symmetrizable exchange matrix, assigning entry `Real.sqrt (s i / s j) * B i j`
-defines the exchange diagram `h.diagram` of `B`, which recovers Fomin–Zelevinsky's integer edge
-weights `|B i j * B j i|` and satisfies `(h.matrixMutation k).diagram = h.diagram.mutation k`.
+{forward_lean (ns := TauCeti)}`(Γ : ExchangeDiagram K).entry` represents a weighted directed graph
+{forward (full := TauCeti.ExchangeDiagram)}`ExchangeDiagram` whose directed edges $`i \to j`
+correspond to positive entries {forward_lean (ns := TauCeti)}`0 < (Γ : ExchangeDiagram K).entry i j`
+with arbitrary nonnegative real edge weight
+{forward_lean (ns := TauCeti)}`((Γ : ExchangeDiagram K).entry i j) ^ 2`. Mutation of a diagram is
+matrix mutation on {forward_lean (ns := TauCeti)}`(Γ : ExchangeDiagram K).entry` over $`\mathbb{R}`.
+When $`B` is an integer skew-symmetrizable exchange matrix, assigning entry
+$`\sqrt{s(i) / s(j)} \cdot B(i, j)` defines the exchange diagram of $`B`,
+{forward}`Matrix.IsSkewSymmetrizer.diagram`, which recovers
+Fomin–Zelevinsky's integer edge weights $`|B(i, j) \cdot B(j, i)|` and satisfies
+{forward_lean (ns := TauCeti)}`∀ {K : Type} [DecidableEq K] {B : Matrix K K ℤ} {s : K → ℤ} (h : B.IsSkewSymmetrizer s) (k : K), (h.matrixMutation k).diagram = h.diagram.mutation k`.
 
 ## Main definitions
 
-* `TauCeti.ExchangeDiagram`: weighted exchange diagram given by a real skew-symmetric matrix.
-* `TauCeti.ExchangeDiagram.edge`, `TauCeti.ExchangeDiagram.weight`,
-  `TauCeti.ExchangeDiagram.graph`: directed edges, weights, and underlying simple graph.
-* `TauCeti.ExchangeDiagram.subdiagram`: pullback along a vertex map.
-* `TauCeti.ExchangeDiagram.IsSource`, `TauCeti.ExchangeDiagram.IsSink`: source and sink vertices.
-* `TauCeti.ExchangeDiagram.mutation`, `TauCeti.ExchangeDiagram.mutationWord`: one-step and
-  iterated diagram mutation.
-* `TauCeti.ExchangeDiagram.IsTwoFinite`: all mutated edge weights are at most `3`.
-* `Matrix.IsSkewSymmetrizer.diagram`: the weighted exchange diagram of a skew-symmetrizable
+* {forward}`TauCeti.ExchangeDiagram`: weighted exchange diagram given by a real skew-symmetric
+  matrix.
+* {forward}`TauCeti.ExchangeDiagram.edge`, {forward}`TauCeti.ExchangeDiagram.weight`,
+  {forward}`TauCeti.ExchangeDiagram.graph`: directed edges, weights, and underlying simple graph.
+* {forward}`TauCeti.ExchangeDiagram.subdiagram`: pullback along a vertex map.
+* {forward}`TauCeti.ExchangeDiagram.IsSource`, {forward}`TauCeti.ExchangeDiagram.IsSink`: source and
+  sink vertices.
+* {forward}`TauCeti.ExchangeDiagram.mutation`, {forward}`TauCeti.ExchangeDiagram.mutationWord`:
+  one-step and iterated diagram mutation.
+* {forward}`TauCeti.ExchangeDiagram.IsTwoFinite`: all mutated edge weights are at most $`3`.
+* {forward}`Matrix.IsSkewSymmetrizer.diagram`: the weighted exchange diagram of a skew-symmetrizable
   integer matrix.
 
 ## Main results
 
-* `Matrix.IsSkewSymmetrizer.diagram_matrixMutation`: `Γ(μ_k B) = μ_k Γ(B)`.
-* `TauCeti.ExchangeDiagram.IsTwoFinite.not_nonoriented_triangle`: a 2-finite diagram with edge
-  weights at least `1` contains no non-oriented triangle (FZ II, Lemma 7.5).
-* `TauCeti.ExchangeDiagram.IsTwoFinite.mul_weight_le_three_of_edge_edge_not_adj`: a directed path
-  `a → b → c` with non-adjacent ends in a 2-finite diagram has `w(a, b) * w(b, c) ≤ 3`.
-* `Matrix.IsSkewSymmetrizer.diagram_weight_mem_of_adj_of_isTwoFinite`: adjacent vertices of a
-  2-finite integer exchange diagram have weight `1`, `2`, or `3`.
+* {forward}`Matrix.IsSkewSymmetrizer.diagram_matrixMutation`: $`\Gamma(\mu_k B) = \mu_k \Gamma(B)`.
+* {forward}`TauCeti.ExchangeDiagram.IsTwoFinite.not_nonoriented_triangle`: a 2-finite diagram with
+  edge weights at least $`1` contains no non-oriented triangle (FZ II, Lemma 7.5).
+* {forward}`TauCeti.ExchangeDiagram.IsTwoFinite.mul_weight_le_three_of_edge_edge_not_adj`: a
+  directed path $`a \to b \to c` with non-adjacent ends in a 2-finite diagram has
+  $`w(a, b) \cdot w(b, c) \le 3`.
+* {forward}`Matrix.IsSkewSymmetrizer.diagram_weight_mem_of_adj_of_isTwoFinite`: adjacent vertices of
+  a 2-finite integer exchange diagram have weight $`1`, $`2`, or $`3`.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras II: Finite type classification*,
+* S. Fomin and A. Zelevinsky, _Cluster algebras II: Finite type classification_,
   Inventiones Mathematicae 154 (2003), §§7 and 9.
 -/
 
@@ -65,8 +76,10 @@ namespace TauCeti
 
 /-! ### Weighted exchange diagrams -/
 
-/-- A weighted exchange diagram on `K`, encoded by a skew-symmetric real matrix `entry` where
-`0 < entry i j` represents a directed edge `i → j` of weight `(entry i j) ^ 2`. -/
+/-- A weighted exchange diagram on {lean}`K`, encoded by a skew-symmetric real matrix
+{forward (full := TauCeti.ExchangeDiagram.entry)}`entry` where
+{forward_lean (ns := TauCeti.ExchangeDiagram.IsTwoFinite)}`0 < entry i j` represents a directed edge
+$`i \to j` of weight {forward_lean (ns := TauCeti.ExchangeDiagram.IsTwoFinite)}`(entry i j) ^ 2`. -/
 @[ext]
 structure ExchangeDiagram (K : Type*) where
   /-- The underlying real skew-symmetric weight matrix. -/
@@ -94,7 +107,7 @@ theorem entry_neg_iff (Γ : ExchangeDiagram K) (i j : K) :
     Γ.entry i j < 0 ↔ 0 < Γ.entry j i :=
   (Γ.entry_pos_iff j i).symm
 
-/-- Directed edge `i → j` in the exchange diagram `Γ`. -/
+/-- Directed edge $`i \to j` in the exchange diagram {lean}`Γ`. -/
 def edge (Γ : ExchangeDiagram K) (i j : K) : Prop :=
   0 < Γ.entry i j
 
@@ -112,7 +125,7 @@ theorem entry_neg_of_edge (Γ : ExchangeDiagram K) {i j : K} (h : Γ.edge j i) :
     Γ.entry i j < 0 :=
   (Γ.entry_neg_iff i j).mpr h
 
-/-- The nonnegative weight `(Γ.entry i j) ^ 2` of the edge between `i` and `j`. -/
+/-- The nonnegative weight {lean}`(Γ.entry i j) ^ 2` of the edge between {lean}`i` and {lean}`j`. -/
 def weight (Γ : ExchangeDiagram K) (i j : K) : ℝ :=
   (Γ.entry i j) ^ 2
 
@@ -153,7 +166,7 @@ theorem entry_eq_or_neg_of_weight_eq {Γ₁ Γ₂ : ExchangeDiagram K} {i j : K}
   rw [weight_def, weight_def] at hw
   exact sq_eq_sq_iff_eq_or_eq_neg.mp hw
 
-/-- A directed edge of weight at least `1` has diagram entry at least `1`. -/
+/-- A directed edge of weight at least $`1` has diagram entry at least $`1`. -/
 theorem one_le_entry_of_edge (Γ : ExchangeDiagram K) {i j : K} (h : Γ.edge i j)
     (hw : 1 ≤ Γ.weight i j) : 1 ≤ Γ.entry i j :=
   (one_le_sq_iff₀ ((Γ.edge_def i j).mp h).le).mp (by simpa only [weight_def] using hw)
@@ -187,8 +200,8 @@ theorem graph_adj_iff_weight_pos (Γ : ExchangeDiagram K) (i j : K) :
     Γ.graph.Adj i j ↔ 0 < Γ.weight i j := by
   rw [graph_adj, Γ.weight_pos_iff i j]
 
-/-- On a linearly ordered vertex type, the weights of a diagram equal a symmetric function `w`
-with zero diagonal as soon as they agree with it on all pairs `i < j`. -/
+/-- On a linearly ordered vertex type, the weights of a diagram equal a symmetric function {lean}`w`
+with zero diagonal as soon as they agree with it on all pairs $`i < j`. -/
 theorem weight_eq_of_forall_lt [LinearOrder K] (Γ : ExchangeDiagram K) {w : K → K → ℝ}
     (hsymm : ∀ i j, w j i = w i j) (hdiag : ∀ i, w i i = 0)
     (h : ∀ i j, i < j → Γ.weight i j = w i j) (i j : K) : Γ.weight i j = w i j := by
@@ -270,12 +283,12 @@ theorem subdiagram_id (Γ : ExchangeDiagram K) : Γ.subdiagram id = Γ := by
   ext i j
   simp
 
-/-- A vertex `k` is a source if every incident entry from `k` is nonnegative (no incoming
-edges). -/
+/-- A vertex {lean}`k` is a source if every incident entry from {lean}`k` is nonnegative (no
+incoming edges). -/
 def IsSource (Γ : ExchangeDiagram K) (k : K) : Prop :=
   ∀ j, 0 ≤ Γ.entry k j
 
-/-- A vertex `k` is a sink if every incident entry from `k` is nonpositive (no outgoing
+/-- A vertex {lean}`k` is a sink if every incident entry from {lean}`k` is nonpositive (no outgoing
 edges). -/
 def IsSink (Γ : ExchangeDiagram K) (k : K) : Prop :=
   ∀ j, Γ.entry k j ≤ 0
@@ -335,7 +348,8 @@ section Mutation
 
 variable [DecidableEq K]
 
-/-- Mutate an exchange diagram in direction `k` by applying matrix mutation to `Γ.entry`. -/
+/-- Mutate an exchange diagram in direction {lean}`k` by applying matrix mutation to
+{lean}`Γ.entry`. -/
 noncomputable def mutation (Γ : ExchangeDiagram K) (k : K) : ExchangeDiagram K where
   entry := matrixMutation (Function.Embedding.refl K) Γ.entry k
   skew i j := matrixMutation_skew (row := Function.Embedding.refl K) (fun a b ↦ Γ.skew b a) k j i
@@ -493,8 +507,8 @@ theorem mutationWord_subdiagram [DecidableEq L] (Γ : ExchangeDiagram K) {f : L 
   exact List.foldl_hom (fun D : ExchangeDiagram K ↦ D.subdiagram f)
     (fun D k ↦ D.mutation_subdiagram hf k)
 
-/-- A word `w` is an admissible source/sink mutation sequence for `Γ` if each letter mutates a
-vertex that is currently a source or a sink. -/
+/-- A word $`w` is an admissible source/sink mutation sequence for {lean}`Γ` if each letter mutates
+a vertex that is currently a source or a sink. -/
 def IsSourceOrSinkWord (Γ : ExchangeDiagram K) : List K → Prop
   | [] => True
   | k :: w => (Γ.IsSource k ∨ Γ.IsSink k) ∧ (Γ.mutation k).IsSourceOrSinkWord w
@@ -548,11 +562,11 @@ section TwoFinite
 
 variable {K L : Type*} [DecidableEq K]
 
-/-- An exchange diagram is 2-finite if every mutated diagram has all edge weights at most `3`. -/
+/-- An exchange diagram is 2-finite if every mutated diagram has all edge weights at most $`3`. -/
 def IsTwoFinite (Γ : ExchangeDiagram K) : Prop :=
   ∀ w : List K, ∀ i j : K, (Γ.mutationWord w).weight i j ≤ 3
 
-/-- Characterization of 2-finiteness: every mutated diagram has all edge weights at most `3`. -/
+/-- Characterization of 2-finiteness: every mutated diagram has all edge weights at most $`3`. -/
 theorem isTwoFinite_def (Γ : ExchangeDiagram K) :
     Γ.IsTwoFinite ↔ ∀ w : List K, ∀ i j : K, (Γ.mutationWord w).weight i j ≤ 3 := by
   rfl
@@ -587,7 +601,7 @@ theorem IsTwoFinite.neg {Γ : ExchangeDiagram K} (hΓ : Γ.IsTwoFinite) : (-Γ).
   exact hΓ w i j
 
 /-- Mutating the middle vertex of a non-oriented triangle whose edge weights are at least
-`1` raises the weight between its endpoints to at least `4`. -/
+$`1` raises the weight between its endpoints to at least $`4`. -/
 theorem four_le_mutation_weight_of_nonoriented_triangle (Γ : ExchangeDiagram K) {a b c : K}
     (hab : Γ.edge a b) (hbc : Γ.edge b c) (hac : Γ.edge a c)
     (wab : 1 ≤ Γ.weight a b) (wbc : 1 ≤ Γ.weight b c) (wac : 1 ≤ Γ.weight a c) :
@@ -601,8 +615,8 @@ theorem four_le_mutation_weight_of_nonoriented_triangle (Γ : ExchangeDiagram K)
   rw [weight_def]
   nlinarith
 
-/-- **Lemma 7.5 of Fomin–Zelevinsky II**: a 2-finite diagram with weights at least `1` cannot
-contain a non-oriented triangle `a → b → c` with `a → c`. -/
+/-- *Lemma 7.5 of Fomin–Zelevinsky II*: a 2-finite diagram with weights at least $`1` cannot
+contain a non-oriented triangle $`a \to b \to c` with $`a \to c`. -/
 theorem IsTwoFinite.not_nonoriented_triangle {Γ : ExchangeDiagram K} (hΓ : Γ.IsTwoFinite)
     {a b c : K} (hab : Γ.edge a b) (hbc : Γ.edge b c) (hac : Γ.edge a c)
     (wab : 1 ≤ Γ.weight a b) (wbc : 1 ≤ Γ.weight b c) (wac : 1 ≤ Γ.weight a c) : False :=
@@ -610,8 +624,9 @@ theorem IsTwoFinite.not_nonoriented_triangle {Γ : ExchangeDiagram K} (hΓ : Γ.
     ((Γ.four_le_mutation_weight_of_nonoriented_triangle hab hbc hac wab wbc wac).trans
       ((hΓ.mutation b).weight_le_three a c))
 
-/-- If `a → b → c` is a directed path of length two in a 2-finite diagram and `a` and `c` are not
-adjacent, then `w(a, b) * w(b, c) ≤ 3`: mutating at `b` creates an edge `a → c` of this weight. -/
+/-- If $`a \to b \to c` is a directed path of length two in a 2-finite diagram and {lean}`a` and
+{lean}`c` are not adjacent, then $`w(a, b) \cdot w(b, c) \le 3`: mutating at {lean}`b` creates an
+edge $`a \to c` of this weight. -/
 theorem IsTwoFinite.mul_weight_le_three_of_edge_edge_not_adj {Γ : ExchangeDiagram K}
     (hΓ : Γ.IsTwoFinite) {a b c : K} (hab : Γ.edge a b) (hbc : Γ.edge b c)
     (hnac : ¬Γ.graph.Adj a c) : Γ.weight a b * Γ.weight b c ≤ 3 := by
@@ -638,8 +653,8 @@ section Diagram
 
 variable {K L : Type*} {B : Matrix K K ℤ} {s : K → ℤ}
 
-/-- The weighted exchange diagram associated to a skew-symmetrizable integer matrix `B`:
-entry `(i, j)` has the sign of `B i j` and magnitude `Real.sqrt |B i j * B j i|`. -/
+/-- The weighted exchange diagram associated to a skew-symmetrizable integer matrix {lean}`B`:
+entry $`(i, j)` has the sign of $`B(i, j)` and magnitude $`\sqrt{|B(i, j) \cdot B(j, i)|}`. -/
 noncomputable def diagram (_h : B.IsSkewSymmetrizer s) : ExchangeDiagram K where
   entry := Matrix.of fun i j ↦
     if 0 < B i j then Real.sqrt |(B i j * B j i : ℝ)|
@@ -682,7 +697,8 @@ private theorem abs_mul_eq_div_mul_sq (h : B.IsSkewSymmetrizer s) (i j : K) :
     linarith [hprod]
   rw [abs_of_nonpos hnonpos, hprod]
 
-/-- In terms of any skew-symmetrizer `s`, the diagram matrix is `Real.sqrt (s i / s j) * B i j`. -/
+/-- In terms of any skew-symmetrizer {lean}`s`, the diagram matrix is
+{lean}`Real.sqrt (s i / s j) * B i j`. -/
 theorem diagram_entry_eq_sqrt_div_mul (h : B.IsSkewSymmetrizer s) (i j : K) :
     h.diagram.entry i j = Real.sqrt ((s i : ℝ) / (s j : ℝ)) * (B i j : ℝ) := by
   rw [h.diagram_entry_apply, h.abs_mul_eq_div_mul_sq i j]
@@ -749,7 +765,7 @@ theorem diagram_submatrix (h : B.IsSkewSymmetrizer s) (f : L → K) :
   ext i j
   simp [diagram_entry_apply]
 
-/-- Diagram construction commutes with matrix mutation: `Γ(μ_k B) = μ_k Γ(B)`. -/
+/-- Diagram construction commutes with matrix mutation: $`\Gamma(\mu_k B) = \mu_k \Gamma(B)`. -/
 @[simp]
 theorem diagram_matrixMutation [DecidableEq K] (h : B.IsSkewSymmetrizer s) (k : K) :
     (h.matrixMutation k).diagram = h.diagram.mutation k := by
@@ -796,7 +812,7 @@ theorem diagram_matrixMutationWord [DecidableEq K] (h : B.IsSkewSymmetrizer s) (
     rw [hcons, ExchangeDiagram.mutationWord_cons, ← h.diagram_matrixMutation k]
     exact ih (h.matrixMutation k)
 
-/-- A source/sink mutation sequence on `h.diagram` preserves `B.cartanCompanion`. -/
+/-- A source/sink mutation sequence on {lean}`h.diagram` preserves {lean}`B.cartanCompanion`. -/
 theorem cartanCompanion_matrixMutationWord_of_isSourceOrSinkWord [DecidableEq K]
     (h : B.IsSkewSymmetrizer s) {w : List K} (hw : h.diagram.IsSourceOrSinkWord w) :
     (matrixMutationWord (Function.Embedding.refl K) B w).cartanCompanion = B.cartanCompanion := by
@@ -816,7 +832,7 @@ theorem cartanCompanion_matrixMutationWord_of_isSourceOrSinkWord [DecidableEq K]
       h.cartanCompanion_matrixMutation_of_row_nonneg_or_nonpos k hk']
 
 /-- A skew-symmetrizable integer matrix yields a 2-finite diagram exactly when every matrix in
-its mutation class satisfies `|b'ᵢⱼ b'ⱼᵢ| ≤ 3`. -/
+its mutation class satisfies $`|b'_{ij} b'_{ji}| \le 3`. -/
 theorem isTwoFinite_diagram_iff [DecidableEq K] (h : B.IsSkewSymmetrizer s) :
     h.diagram.IsTwoFinite ↔
       ∀ w : List K, ∀ i j : K, i ≠ j →
@@ -837,8 +853,8 @@ theorem isTwoFinite_diagram_iff [DecidableEq K] (h : B.IsSkewSymmetrizer s) :
         exact_mod_cast hbound w i j hij
       simpa using hb
 
-/-- The diagram weight `h.diagram.weight i j` equals `B.cartanCompanion i j * B.cartanCompanion j i`
-for distinct indices `i ≠ j`. -/
+/-- The diagram weight {lean}`h.diagram.weight i j` equals
+{lean}`B.cartanCompanion i j * B.cartanCompanion j i` for distinct indices $`i \ne j`. -/
 theorem diagram_weight_eq_cartanCompanion_mul [DecidableEq K]
     (h : B.IsSkewSymmetrizer s) {i j : K} (hij : i ≠ j) :
     h.diagram.weight i j = ((B.cartanCompanion i j * B.cartanCompanion j i : ℤ) : ℝ) := by
@@ -846,7 +862,7 @@ theorem diagram_weight_eq_cartanCompanion_mul [DecidableEq K]
   exact_mod_cast (B.cartanCompanion_apply_mul_apply_of_ne hij).symm
 
 /-- In a 2-finite exchange diagram of a skew-symmetrizable integer matrix, every adjacent pair has
-weight `1`, `2`, or `3`. -/
+weight $`1`, $`2`, or $`3`. -/
 theorem diagram_weight_mem_of_adj_of_isTwoFinite [DecidableEq K] (h : B.IsSkewSymmetrizer s)
     (htwo : h.diagram.IsTwoFinite) {i j : K} (hadj : h.diagram.graph.Adj i j) :
     h.diagram.weight i j = 1 ∨ h.diagram.weight i j = 2 ∨ h.diagram.weight i j = 3 := by
@@ -864,8 +880,8 @@ theorem diagram_weight_mem_of_adj_of_isTwoFinite [DecidableEq K] (h : B.IsSkewSy
   · right; left; exact_mod_cast h2
   · right; right; exact_mod_cast h3
 
-/-- If two distinct vertices have diagram weight `1`, the off-diagonal Cartan companion entry
-equals `-1`. -/
+/-- If two distinct vertices have diagram weight $`1`, the off-diagonal Cartan companion entry
+equals $`-1`. -/
 theorem cartanCompanion_eq_neg_one_of_diagram_weight_eq_one [DecidableEq K]
     (h : B.IsSkewSymmetrizer s) {i j : K} (hij : i ≠ j) (hw : h.diagram.weight i j = 1) :
     B.cartanCompanion i j = -1 := by

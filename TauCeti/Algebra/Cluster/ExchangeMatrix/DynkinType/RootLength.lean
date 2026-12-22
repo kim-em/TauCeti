@@ -12,38 +12,42 @@ public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 
 import TauCeti.Algebra.Cluster.ExchangeMatrix.Symmetrizer
 import TauCeti.LinearAlgebra.RootSystem.FiniteType.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root lengths of exchange matrices of Dynkin type
 
-Let `B` be a skew-symmetrizable integer matrix whose Cartan companion is the transposed Cartan
-matrix `t.cartanMatrixᵀ` of a Dynkin type `t`, after a simultaneous relabelling `e`. Then the root
-lengths of `t`, pulled back along `e`, skew-symmetrize `B`. When the graph of the nonzero entries
-of `B` is connected, as it is when `t` is valid, all skew-symmetrizers of `B` are proportional, so
-the root lengths are determined by any skew-symmetrizer up to a positive scalar.
+Let $`B` be a skew-symmetrizable integer matrix whose Cartan companion is the transposed Cartan
+matrix $`\operatorname{cartanMatrix}(t)^{\top}` of a Dynkin type $`t`, after a simultaneous
+relabelling $`e`. Then the root lengths of $`t`, pulled back along $`e`, skew-symmetrize $`B`. When
+the graph of the nonzero entries of $`B` is connected, as it is when $`t` is valid, all
+skew-symmetrizers of $`B` are proportional, so the root lengths are determined by any
+skew-symmetrizer up to a positive scalar.
 
 Since mutation preserves skew-symmetrizers, this compares two matrices of the same mutation class
-whose Cartan companions are transposed Cartan matrices of valid Dynkin types `t₁` and `t₂`: the
-root lengths of `t₁` and `t₂` agree along the relabellings, so `t₁` and `t₂` have the same number
-of simple roots of each length. This is what separates `Bₙ` from `Cₙ` in the Dynkin-type
+whose Cartan companions are transposed Cartan matrices of valid Dynkin types $`t_1` and $`t_2`: the
+root lengths of $`t_1` and $`t_2` agree along the relabellings, so $`t_1` and $`t_2` have the same
+number of simple roots of each length. This is what separates $`B_n` from $`C_n` in the Dynkin-type
 classification of finite-type mutation classes.
 
 ## Main results
 
-* `Matrix.preconnected_fromRel_of_cartanCompanion_eq_cartanMatrix`: a valid Dynkin type for the
-  Cartan companion gives a preconnected support graph.
-* `Matrix.IsSkewSymmetrizer.rootLength_of_cartanCompanion_eq`: the pulled-back root lengths
-  skew-symmetrize `B`.
-* `Matrix.IsSkewSymmetrizer.exists_pos_rootLength_eq_mul`: on a connected matrix they are a
+* {forward}`Matrix.preconnected_fromRel_of_cartanCompanion_eq_cartanMatrix`: a valid Dynkin type for
+  the Cartan companion gives a preconnected support graph.
+* {forward}`Matrix.IsSkewSymmetrizer.rootLength_of_cartanCompanion_eq`: the pulled-back root lengths
+  skew-symmetrize $`B`.
+* {forward}`Matrix.IsSkewSymmetrizer.exists_pos_rootLength_eq_mul`: on a connected matrix they are a
   positive multiple of any skew-symmetrizer.
-* `Matrix.IsSkewSymmetrizer.rootLength_eq_rootLength_of_cartanCompanion_eq` and
-  `Matrix.IsSkewSymmetrizer.occCount_rootLength_eq_of_cartanCompanion_eq`: two matrices with a
-  common skew-symmetrizer and Cartan companions of valid Dynkin types `t₁` and `t₂` give the same
-  root lengths, hence the same number of simple roots of each length.
+* {forward}`Matrix.IsSkewSymmetrizer.rootLength_eq_rootLength_of_cartanCompanion_eq` and
+  {forward}`Matrix.IsSkewSymmetrizer.occCount_rootLength_eq_of_cartanCompanion_eq`: two matrices
+  with a common skew-symmetrizer and Cartan companions of valid Dynkin types $`t_1` and $`t_2` give
+  the same root lengths, hence the same number of simple roots of each length.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras II: Finite type classification*,
+* S. Fomin and A. Zelevinsky, _Cluster algebras II: Finite type classification_,
   Inventiones Mathematicae 154 (2003), §1.
 -/
 
@@ -57,8 +61,9 @@ namespace Matrix
 
 variable {K : Type*} [DecidableEq K] {t : DynkinType}
 
-/-- The graph of the nonzero entries of `B` is preconnected when the Cartan companion of `B` is the
-transposed Cartan matrix of a valid Dynkin type after the simultaneous relabelling `e`. -/
+/-- The graph of the nonzero entries of {lean}`B` is preconnected when the Cartan companion of
+{lean}`B` is the transposed Cartan matrix of a valid Dynkin type after the simultaneous relabelling
+{lean}`e`. -/
 theorem preconnected_fromRel_of_cartanCompanion_eq_cartanMatrix (B : Matrix K K ℤ) (ht : t.Valid)
     (e : K ≃ Fin t.rank) (hB : B.cartanCompanion = t.cartanMatrixᵀ.submatrix e e) :
     (SimpleGraph.fromRel fun i j ↦ B i j ≠ 0).Preconnected := by
@@ -81,9 +86,9 @@ namespace Matrix.IsSkewSymmetrizer
 
 variable {K : Type*} [DecidableEq K] {B : Matrix K K ℤ} {s : K → ℤ} {t : DynkinType}
 
-/-- If the Cartan companion of a skew-symmetrizable matrix `B` is `t.cartanMatrixᵀ` after the
-simultaneous relabelling `e`, then the root lengths of `t` pulled back along `e` skew-symmetrize
-`B`. -/
+/-- If the Cartan companion of a skew-symmetrizable matrix {lean}`B` is {lean}`t.cartanMatrixᵀ`
+after the simultaneous relabelling {lean}`e`, then the root lengths of {lean}`t` pulled back along
+{lean}`e` skew-symmetrize {lean}`B`. -/
 theorem rootLength_of_cartanCompanion_eq (h : B.IsSkewSymmetrizer s) (e : K ≃ Fin t.rank)
     (hB : B.cartanCompanion = t.cartanMatrixᵀ.submatrix e e) :
     B.IsSkewSymmetrizer fun i ↦ t.rootLength (e i) where
@@ -92,8 +97,8 @@ theorem rootLength_of_cartanCompanion_eq (h : B.IsSkewSymmetrizer s) (e : K ≃ 
     simp only [Int.cast_id, hB, Matrix.submatrix_apply, Matrix.transpose_apply]
     linarith [t.cartanMatrix_mul_rootLength (e j) (e i)]
 
-/-- If moreover the graph of the nonzero entries of `B` is connected, the pulled-back root lengths
-are a positive rational multiple of the skew-symmetrizer `s`. -/
+/-- If moreover the graph of the nonzero entries of {lean}`B` is connected, the pulled-back root
+lengths are a positive rational multiple of the skew-symmetrizer {lean}`s`. -/
 theorem exists_pos_rootLength_eq_mul (h : B.IsSkewSymmetrizer s)
     (hconn : (SimpleGraph.fromRel fun i j ↦ B i j ≠ 0).Preconnected) (e : K ≃ Fin t.rank)
     (hB : B.cartanCompanion = t.cartanMatrixᵀ.submatrix e e) :
@@ -107,7 +112,7 @@ theorem exists_pos_rootLength_eq_mul (h : B.IsSkewSymmetrizer s)
   rw [hc i, SimpleGraph.ConnectedComponent.eq.mpr (hconn i i₀)]
 
 omit [DecidableEq K] in
-/-- Comparing two proportionality constants at a simple root of length `1`. -/
+/-- Comparing two proportionality constants at a simple root of length $`1`. -/
 private theorem le_of_rootLength_eq_mul (hs : ∀ i, 0 < s i) {t₁ t₂ : DynkinType}
     (e₁ : K ≃ Fin t₁.rank) (e₂ : K ≃ Fin t₂.rank) {q₁ q₂ : ℚ}
     (hq₁ : ∀ i, (t₁.rootLength (e₁ i) : ℚ) = q₁ * s i)
@@ -122,10 +127,10 @@ private theorem le_of_rootLength_eq_mul (hs : ∀ i, 0 < s i) {t₁ t₂ : Dynki
 
 variable {B₁ B₂ : Matrix K K ℤ} {t₁ t₂ : DynkinType}
 
-/-- **Root lengths along a common skew-symmetrizer.** If `B₁` and `B₂` share the skew-symmetrizer
-`s`, and their Cartan companions are the transposed Cartan matrices of valid Dynkin types `t₁` and
-`t₂` after relabellings `e₁` and `e₂`, then the root lengths of `t₁` and `t₂` agree along these
-relabellings. -/
+/-- *Root lengths along a common skew-symmetrizer.* If {lean}`B₁` and {lean}`B₂` share the
+skew-symmetrizer {lean}`s`, and their Cartan companions are the transposed Cartan matrices of valid
+Dynkin types {lean}`t₁` and {lean}`t₂` after relabellings {lean}`e₁` and {lean}`e₂`, then the root
+lengths of {lean}`t₁` and {lean}`t₂` agree along these relabellings. -/
 theorem rootLength_eq_rootLength_of_cartanCompanion_eq (h₁ : B₁.IsSkewSymmetrizer s)
     (h₂ : B₂.IsSkewSymmetrizer s)
     (ht₁ : t₁.Valid) (ht₂ : t₂.Valid) (e₁ : K ≃ Fin t₁.rank) (e₂ : K ≃ Fin t₂.rank)
@@ -145,8 +150,8 @@ theorem rootLength_eq_rootLength_of_cartanCompanion_eq (h₁ : B₁.IsSkewSymmet
   exact Int.cast_injective (α := ℚ) (by rw [hq₁ i, hq₂ i, hq])
 
 /-- Under the hypotheses of
-`Matrix.IsSkewSymmetrizer.rootLength_eq_rootLength_of_cartanCompanion_eq`, the Dynkin types `t₁`
-and `t₂` have the same number of simple roots of each length `a`. -/
+{name}`Matrix.IsSkewSymmetrizer.rootLength_eq_rootLength_of_cartanCompanion_eq`, the Dynkin types
+{lean}`t₁` and {lean}`t₂` have the same number of simple roots of each length {lean}`a`. -/
 theorem occCount_rootLength_eq_of_cartanCompanion_eq (h₁ : B₁.IsSkewSymmetrizer s)
     (h₂ : B₂.IsSkewSymmetrizer s)
     (ht₁ : t₁.Valid) (ht₂ : t₂.Valid) (e₁ : K ≃ Fin t₁.rank) (e₂ : K ≃ Fin t₂.rank)

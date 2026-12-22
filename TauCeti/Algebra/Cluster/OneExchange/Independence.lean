@@ -10,24 +10,26 @@ public import TauCeti.Algebra.Ring.Subsemiring.Pointwise
 public import TauCeti.LinearAlgebra.LinearIndependent.Powers
 import Mathlib.Tactic.Group
 
+set_option doc.verso true
+
 /-!
 # Faithfulness under one skew exchange
 
-Let `C` be a subsemiring of `B`, let `x` be a unit whose inverse conjugation preserves
-`C`, and let `E` belong to `C` and be a unit of `B`. The exchange `y = E * x⁻¹`
-preserves linear independence of integer powers with left coefficients in `C`.
+Let $`C` be a subsemiring of $`B`, let $`x` be a unit whose inverse conjugation preserves
+$`C`, and let $`E` belong to $`C` and be a unit of $`B`. The exchange $`y = E \cdot x^{-1}`
+preserves linear independence of integer powers with left coefficients in $`C`.
 Thus a faithful skew Laurent coordinate remains faithful after exchange, even when
-`E` is not a unit of `C` and `B` has zero divisors.
+$`E` is not a unit of $`C` and $`B` has zero divisors.
 
-The ordered exchange products `P n` satisfy `y ^ n = P n * x ^ (-n)` and
-`P (n+1) = P n * x ^ (-n) * E * x ^ n`. They are units of the ambient semiring
-with values in `C`; their right cancellation transfers uniqueness of coefficients
-from powers of `x⁻¹` to powers of `y`. Shifting finite relations then gives
+The ordered exchange products $`P(n)` satisfy $`y^n = P(n) \cdot x^{-n}` and
+$`P(n+1) = P(n) \cdot x^{-n} \cdot E \cdot x^n`. They are units of the ambient semiring
+with values in $`C`; their right cancellation transfers uniqueness of coefficients
+from powers of $`x^{-1}` to powers of $`y`. Shifting finite relations then gives
 uniqueness for all integer powers.
 
 ## References
 
-* A. Berenstein and A. Zelevinsky, *Quantum cluster algebras*, Advances in Mathematics
+* A. Berenstein and A. Zelevinsky, _Quantum cluster algebras_, Advances in Mathematics
   195 (2005), Lemmas 5.5–5.6, for skew exchange and ordered exchange factors.
 * A. Berenstein, S. Fomin and A. Zelevinsky, *Cluster algebras III: Upper bounds and
   double Bruhat cells*, Duke Mathematical Journal 126 (2005), Lemmas 4.1–4.2,
@@ -42,7 +44,7 @@ section Group
 
 variable {G : Type*} [Group G]
 
-/-- The ordered coefficient in the `n`th power of the exchange `E * x⁻¹` in a group.
+/-- The ordered coefficient in the {lean}`n`th power of the exchange $`E \cdot x^{-1}` in a group.
 For units of a monoid, it is a unit of the ambient monoid, without asserting that it is a
 coefficient unit. -/
 def exchangeProduct (x E : G) (n : ℕ) : G :=
@@ -81,13 +83,14 @@ theorem exchangeProduct_succ' (x E : G) (n : ℕ) :
   unfold exchangeProduct
   group
 
-/-- Powers of an exchange have the ordered coefficient `exchangeProduct`. -/
+/-- Powers of an exchange have the ordered coefficient {name}`exchangeProduct`. -/
 theorem mul_inv_pow_eq_exchangeProduct_mul_inv_pow (x E : G) (n : ℕ) :
     (E * x⁻¹) ^ n = exchangeProduct x E n * x⁻¹ ^ n := by
   unfold exchangeProduct
   group
 
-/-- If `E` commutes with `x`, ordered exchange products are ordinary powers of `E`. -/
+/-- If {lean}`E` commutes with {lean}`x`, ordered exchange products are ordinary powers of
+{lean}`E`. -/
 theorem exchangeProduct_eq_pow_of_commute {x E : G} (h : Commute x E) (n : ℕ) :
     exchangeProduct x E n = E ^ n := by
   rw [exchangeProduct_def, (h.symm.inv_right).mul_pow]
@@ -141,8 +144,8 @@ theorem exchangeProduct_mem_of_toConjAct_smul_eq (hx : toConjAct x • C = C)
     (fun _ hb ↦ by
       simpa using C.zpow_mul_mul_zpow_neg_mem_of_toConjAct_smul_eq hx (-1) hb) hE n
 
-/-- If `x` normalizes `C` under conjugation and `y * x ∈ C`, then every ordered product
-`y ^ n * x ^ n` belongs to `C`. -/
+/-- If {lean}`x` normalizes {lean}`C` under conjugation and $`y \cdot x \in C`, then every ordered
+product $`y^n \cdot x^n` belongs to {lean}`C`. -/
 theorem pow_mul_pow_mem_of_mul_mem (hx : toConjAct x • C = C)
     (hE : ((y * x : Bˣ) : B) ∈ C) (n : ℕ) :
     (↑(y ^ n * x ^ n) : B) ∈ C := by
@@ -155,8 +158,8 @@ namespace TauCeti
 
 variable {B S : Type*} [Semiring B] [SetLike S B] [SubsemiringClass S B] (C : S) (x E : Bˣ)
 
-/-- Independence of natural powers of `x` implies independence of natural powers of
-`E * x⁻¹`, with left coefficients in `C`. The numerator need only be a unit in the
+/-- Independence of natural powers of {lean}`x` implies independence of natural powers of
+$`E \cdot x^{-1}`, with left coefficients in {lean}`C`. The numerator need only be a unit in the
 ambient semiring. -/
 theorem linearIndependent_mul_inv_pow
     (hx : ∀ c ∈ C, (↑x⁻¹ : B) * c * x ∈ C) (hE : (E : B) ∈ C)
@@ -181,7 +184,7 @@ theorem linearIndependent_mul_inv_pow
   simpa only [hfactor] using hi.smul_of_isRightRegular hp
 
 /-- A skew exchange preserves unique Laurent coefficients. No domain, centrality,
-additive cancellation, or invertibility of the numerator inside `C` is required. -/
+additive cancellation, or invertibility of the numerator inside {lean}`C` is required. -/
 theorem linearIndependent_mul_inv_zpow
     (hx : ∀ c ∈ C, (↑x⁻¹ : B) * c * x ∈ C) (hE : (E : B) ∈ C)
     (hli : LinearIndependent C (fun n : ℤ ↦ (↑(x ^ n) : B))) :

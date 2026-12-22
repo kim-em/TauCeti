@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Cluster.OneExchange.Intersection
 public import TauCeti.Algebra.Cluster.Seed.Laurent.Basic
 
+set_option doc.verso true
+
 /-!
 # Intersections of adjacent seed charts
 

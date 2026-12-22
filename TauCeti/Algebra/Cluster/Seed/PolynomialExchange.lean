@@ -14,6 +14,9 @@ import Mathlib.RingTheory.Adjoin.Polynomial.Basic
 import Mathlib.Tactic.Ring
 import TauCeti.Algebra.Group.Units.Basic
 import TauCeti.Algebra.Polynomial.Semiconj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Central factors of polynomial exchange powers
@@ -26,7 +29,7 @@ is central in any exponent subalgebra containing β and supported off the mutate
 
 ## References
 
-* A. Berenstein and A. Zelevinsky, *Quantum cluster algebras*, Advances in Mathematics
+* A. Berenstein and A. Zelevinsky, _Quantum cluster algebras_, Advances in Mathematics
   195 (2005), §5, for the binary quantum exchange power formula.
 * L. Bai, X. Chen, M. Ding and F. Xu, *Generalized quantum cluster algebras: the Laurent
   phenomenon and upper bounds*, §4, for polynomial exchange factors.
@@ -108,10 +111,10 @@ theorem exchangePowerPolynomial_succ (n : ℕ) :
       ((H).dilate (u ^ ((2 * (n : ℤ) + 1) * s.dividedColumnWeight k))).toPolynomial := by
   rw [exchangePowerPolynomial_def, Finset.prod_range_succ, ← exchangePowerPolynomial_def]
 
-/-- The polynomial factor of the `n`th exchange power evaluated in the chart; it commutes with
-coefficient subalgebras supported off the mutated row
-(see `exchangePowerFactor_mem_centralizer`), and is central in those whose exponent set also
-contains the divided column (see `exchangePowerFactor_mem_subalgebra`). -/
+/-- The polynomial factor of the {lean}`n`th exchange power evaluated in the chart; it commutes with
+coefficient subalgebras supported off the mutated row (see
+{forward}`exchangePowerFactor_mem_centralizer`), and is central in those whose exponent set also
+contains the divided column (see {forward}`exchangePowerFactor_mem_subalgebra`). -/
 noncomputable def exchangePowerFactor (n : ℕ) : B :=
   aeval (s.chart.monomial β : B) (s.exchangePowerPolynomial k n)
 
@@ -197,15 +200,15 @@ theorem exchangePowerFactor_mem_adjoin (n : ℕ) :
   rw [exchangePowerFactor_def]
   exact Polynomial.aeval_mem_adjoin_singleton R _
 
-/-- If the divided column lies in `N`, the exchange power factor lies in the associated chart
+/-- If the divided column lies in {lean}`N`, the exchange power factor lies in the associated chart
 subalgebra. -/
 theorem exchangePowerFactor_mem_subalgebra {S : Type*} [SetLike S (I →₀ ℤ)] (n : ℕ) (N : S)
     (hβ : β ∈ N) : s.exchangePowerFactor k n ∈ s.chart.subalgebra N :=
   Algebra.adjoin_le (Set.singleton_subset_iff.mpr (s.chart.monomial_mem_subalgebra hβ))
     (s.exchangePowerFactor_mem_adjoin k n)
 
-/-- The polynomial factor commutes with the coefficient subalgebra of `N` whenever every
-exponent in `N` vanishes at the mutated row. -/
+/-- The polynomial factor commutes with the coefficient subalgebra of {lean}`N` whenever every
+exponent in {lean}`N` vanishes at the mutated row. -/
 theorem exchangePowerFactor_mem_centralizer {S : Type*} [SetLike S (I →₀ ℤ)] (n : ℕ) (N : S)
     (hN : ∀ a ∈ N, a (row k) = 0) :
     s.exchangePowerFactor k n ∈
@@ -239,7 +242,7 @@ theorem exchangePowerMonomial_zero : s.exchangePowerMonomial k 0 = 1 := by
   simp [exchangePowerMonomial_def]
 
 /-- The exchange power monomial is a unit-power scalar multiple of the chart monomial at
-`n • (α + e_k)`. -/
+$`n \cdot (\alpha + e_k)`. -/
 theorem exchangePowerMonomial_eq_mul_monomial (n : ℕ) :
     s.exchangePowerMonomial k n =
       Units.map (algebraMap R B)
@@ -266,8 +269,8 @@ theorem exchangeProduct_eq_exchangePowerFactor_mul (h : IsUnit (s.exchangeElemen
   simpa only [exchangeProduct_def, Units.val_mul, Units.val_pow_eq_pow_val, IsUnit.unit_spec,
     mul_assoc, Units.mul_inv, mul_one] using s.exchangeElement_pow_mul_coordinate_pow k n
 
-/-- The exchange power monomial is a unit of the coefficient subalgebra of `N` whenever `N`
-contains the constant-term exponent with the mutated row removed. -/
+/-- The exchange power monomial is a unit of the coefficient subalgebra of {lean}`N` whenever
+{lean}`N` contains the constant-term exponent with the mutated row removed. -/
 theorem exchangePowerMonomial_mem_units {S : Type*} [SetLike S (I →₀ ℤ)]
     [AddSubgroupClass S (I →₀ ℤ)] (n : ℕ) (N : S)
     (hα : α + Finsupp.single (row k) 1 ∈ N) :
@@ -275,7 +278,7 @@ theorem exchangePowerMonomial_mem_units {S : Type*} [SetLike S (I →₀ ℤ)]
   rw [exchangePowerMonomial_eq_mul_monomial]
   exact s.chart.algebraMap_mul_monomial_mem_subalgebra_units _ (nsmul_mem hα n)
 
-/-- The exchange power monomial is a unit of the coordinate subalgebra on `S` if `S`
+/-- The exchange power monomial is a unit of the coordinate subalgebra on {lean}`S` if {lean}`S`
 contains the support of the divided column. -/
 theorem exchangePowerMonomial_mem_units_of_support_subset (n : ℕ) {S : Set I}
     (hS : ((s.state.dividedColumnVector k).support : Set I) ⊆ S) :
@@ -310,7 +313,7 @@ theorem isUnit_exchangePowerPolynomial_leadingCoeff (n : ℕ) :
   exact h
 
 /-- Over a nontrivial coefficient semiring, the exchange power polynomial has degree
-`n` times the degree of the exchange polynomial. -/
+{lean}`n` times the degree of the exchange polynomial. -/
 @[simp]
 theorem natDegree_exchangePowerPolynomial [Nontrivial R] (n : ℕ) :
     (s.exchangePowerPolynomial k n).natDegree = n * (s.state.polynomial k).degree := by

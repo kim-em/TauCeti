@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Group.Units.Hom
 public import Mathlib.Algebra.Order.Group.PosPart
 public import Mathlib.Algebra.Order.Ring.Int
 
+set_option doc.verso true
+
 /-!
 # Exchange polynomials
 
@@ -19,15 +21,16 @@ with unit endpoints. The coefficients need only form a commutative monoid with z
 unit dilation and unit scaling do not use addition. This allows the same data to describe both
 scalar exchange polynomials and coefficients realized by a merely multiplicative map.
 
-When mutating at the direction `k` whose exchange polynomial is `H`, the endpoint dilation factor
-`H.dilationFactor` is the unit by which the exchange polynomial of another direction `j`, of
-degree `r j`, is dilated. Its integer argument is the divided matrix entry `B (row k) j / r j`,
-not the undivided entry `B (row k) j`; this is the unscaled matrix entry of Chekhov–Shapiro and
-Nakanishi. Reversal and negation of the divided entry invert this factor.
+When mutating at the direction $`k` whose exchange polynomial is $`H`, the endpoint dilation factor
+{forward}`TauCeti.ExchangePolynomial.dilationFactor` of $`H` is the unit by which the exchange
+polynomial of another direction $`j`, of degree $`r(j)`, is dilated. Its integer argument is the
+divided matrix entry $`B(\operatorname{row}(k), j) / r(j)`, not the undivided entry
+$`B(\operatorname{row}(k), j)`; this is the unscaled matrix entry of Chekhov–Shapiro and Nakanishi.
+Reversal and negation of the divided entry invert this factor.
 
 The coefficient transformations follow Chekhov–Shapiro, *Teichmüller spaces of Riemann surfaces
 with orbifold points of arbitrary order and cluster variables*, §2.1, and Nakanishi,
-*Structure of seeds in generalized cluster algebras*, Definition 2.2 and (2.5)–(2.6).
+_Structure of seeds in generalized cluster algebras_, Definition 2.2 and (2.5)–(2.6).
 -/
 
 public section
@@ -131,7 +134,7 @@ def reverse (H : ExchangePolynomial K) : ExchangePolynomial K where
     simpa using congrArg reverse h
   · exact congrArg reverse
 
-/-- Dilating by `κ` replaces the formal variable `T` by `κ T`. -/
+/-- Dilating by {lean}`κ` replaces the formal variable $`T` by $`\kappa T`. -/
 def dilate (H : ExchangePolynomial K) (κ : Kˣ) : ExchangePolynomial K where
   degree := H.degree
   degree_pos := H.degree_pos
@@ -267,7 +270,7 @@ def map (H : ExchangePolynomial K) (f : K →*₀ L) : ExchangePolynomial L wher
   apply ext (by simp)
   simp
 
-/-- The binary exchange polynomial `1 + T`. -/
+/-- The binary exchange polynomial $`1 + T`. -/
 def binary : ExchangePolynomial K where
   degree := 1
   degree_pos := by decide
@@ -292,7 +295,7 @@ def binary : ExchangePolynomial K where
   intro i _hi
   by_cases hi : i ≤ 1 <;> simp [hi]
 
-/-- The binomial `1 + y T` with unit linear coefficient `y`. -/
+/-- The binomial $`1 + y T` with unit linear coefficient {lean}`y`. -/
 def binomial (y : Kˣ) : ExchangePolynomial K where
   degree := 1
   degree_pos := Nat.one_pos
@@ -324,13 +327,13 @@ theorem coeff_binomial_one (y : Kˣ) : (binomial y).coeff 1 = y := (rfl)
 theorem binomial_injective : Function.Injective (binomial : Kˣ → ExchangePolynomial K) :=
   fun _ _ ↦ binomial_inj.mp
 
-/-- Reversing `1 + y T` gives `y + T = y (1 + y⁻¹ T)`. -/
+/-- Reversing $`1 + y T` gives $`y + T = y (1 + y^{-1} T)`. -/
 theorem reverse_binomial (y : Kˣ) : (binomial y).reverse = (binomial y⁻¹).scale y := by
   apply ext (by simp)
   intro i hi
   obtain _ | _ | i := i <;> simp_all
 
-/-- Dilating `1 + y T` by `κ` gives `1 + κ y T`. -/
+/-- Dilating $`1 + y T` by {lean}`κ` gives $`1 + \kappa y T`. -/
 @[simp] theorem dilate_binomial (y κ : Kˣ) : (binomial y).dilate κ = binomial (κ * y) := by
   apply ext (by simp)
   intro i hi
@@ -402,7 +405,8 @@ noncomputable def leadingUnit (H : ExchangePolynomial K) : Kˣ := H.isUnit_coeff
   · rintro rfl
     exact H.scale_one
 
-/-- The symmetric form of `scale_eq_self`, reached after `scale_one` rewrites `H.scale 1`. -/
+/-- The symmetric form of {name}`scale_eq_self`, reached after {name}`scale_one` rewrites
+{lean}`H.scale 1`. -/
 @[simp] theorem self_eq_scale (H : ExchangePolynomial K) {e : Kˣ} :
     H = H.scale e ↔ e = 1 :=
   eq_comm.trans H.scale_eq_self
@@ -428,8 +432,8 @@ noncomputable def leadingUnit (H : ExchangePolynomial K) : Kˣ := H.isUnit_coeff
   ext
   simp
 
-/-- An exchange polynomial of degree one is the binomial `1 + (h₁ / h₀) T` scaled by its
-constant coefficient `h₀`. -/
+/-- An exchange polynomial of degree one is the binomial $`1 + (h_1 / h_0) T` scaled by its
+constant coefficient $`h_0`. -/
 theorem eq_scale_binomial_of_degree_eq_one {H : ExchangePolynomial K} (hH : H.degree = 1) :
     H = (binomial (H.leadingUnit / H.constantUnit)).scale H.constantUnit := by
   apply ext (by simp [hH])
@@ -445,11 +449,11 @@ theorem eq_scale_binomial_of_degree_eq_one {H : ExchangePolynomial K} (hH : H.de
   ext
   simp
 
-/-- The propagation factor `h_d^[b]₊ h_0^(-[-b]₊)`, where `H` is the exchange polynomial of the
-mutated direction `k`, of degree `d = H.degree` with endpoint coefficients `h_0` and `h_d`.
-The argument `b = B (row k) j / r j` is the divided matrix entry for another direction `j`, of
-degree `r j`, whose exchange polynomial is dilated by this unit; it is the unscaled matrix entry
-of Chekhov–Shapiro and Nakanishi. -/
+/-- The propagation factor $`h_d^{[b]_+} h_0^{-[-b]_+}`, where {lean}`H` is the exchange polynomial
+of the mutated direction $`k`, of degree $`d` = {lean}`H.degree` with endpoint coefficients $`h_0`
+and $`h_d`. The argument $`b = B(\operatorname{row}(k), j) / r(j)` is the divided matrix entry for
+another direction $`j`, of degree $`r(j)`, whose exchange polynomial is dilated by this unit; it is
+the unscaled matrix entry of Chekhov–Shapiro and Nakanishi. -/
 noncomputable def dilationFactor (H : ExchangePolynomial K) (b : ℤ) : Kˣ :=
   H.leadingUnit ^ (b⁺ : ℤ) * (H.constantUnit ^ (b⁻ : ℤ))⁻¹
 
@@ -461,7 +465,7 @@ theorem dilationFactor_def (H : ExchangePolynomial K) (b : ℤ) :
   simp [dilationFactor_def]
 
 /-- Reversal swaps the endpoint factors, inverting the factor at the negated divided matrix entry
-`B (row k) j / r j`. -/
+$`B(\operatorname{row}(k), j) / r(j)`. -/
 @[simp] theorem dilationFactor_reverse (H : ExchangePolynomial K) (b : ℤ) :
     H.reverse.dilationFactor b = (H.dilationFactor (-b))⁻¹ := by
   simp [dilationFactor, mul_comm]
@@ -478,14 +482,14 @@ theorem dilationFactor_def (H : ExchangePolynomial K) (b : ℤ) :
   simp only [dilationFactor, constantUnit_dilate, leadingUnit_dilate, mul_zpow]
   ac_rfl
 
-/-- For a nonnegative divided matrix entry `B (row k) j / r j`, the leading endpoint supplies the
-propagation factor. -/
+/-- For a nonnegative divided matrix entry $`B(\operatorname{row}(k), j) / r(j)`, the leading
+endpoint supplies the propagation factor. -/
 theorem dilationFactor_of_nonneg (H : ExchangePolynomial K) {b : ℤ} (hb : 0 ≤ b) :
     H.dilationFactor b = H.leadingUnit ^ b := by
   simp [dilationFactor, posPart_eq_self.mpr hb, negPart_eq_zero.mpr hb]
 
-/-- For a nonpositive divided entry `b = B (row k) j / r j`, the factor is
-`H.constantUnit ^ b = (H.constantUnit)⁻¹ ^ (-b)`. -/
+/-- For a nonpositive divided entry $`b = B(\operatorname{row}(k), j) / r(j)`, the factor is
+{lean}`H.constantUnit ^ b = (H.constantUnit)⁻¹ ^ (-b)`. -/
 theorem dilationFactor_of_nonpos (H : ExchangePolynomial K) {b : ℤ} (hb : b ≤ 0) :
     H.dilationFactor b = H.constantUnit ^ b := by
   simp [dilationFactor, posPart_eq_zero.mpr hb, negPart_eq_neg.mpr hb]
@@ -507,7 +511,7 @@ theorem dilationFactor_eq_one (H : ExchangePolynomial K)
     (binary : ExchangePolynomial K).dilationFactor b = 1 := by
   apply dilationFactor_eq_one <;> simp
 
-/-- Only the linear coefficient of `1 + y T` contributes to propagation. -/
+/-- Only the linear coefficient of $`1 + y T` contributes to propagation. -/
 @[simp] theorem dilationFactor_binomial (y : Kˣ) (b : ℤ) :
     (binomial y).dilationFactor b = y ^ (b⁺ : ℤ) := by
   simp [dilationFactor]

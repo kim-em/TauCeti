@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Cluster.ExchangeMatrix.PrincipalDegrees
 public import TauCeti.Algebra.Cluster.Seed.Quantum
 import Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors
 
+set_option doc.verso true
+
 /-!
 # Quantum seeds with principal coefficients
 
@@ -21,7 +23,7 @@ quantum seed.
 
 ## References
 
-* A. Berenstein and A. Zelevinsky, *Quantum cluster algebras*, Advances in Mathematics
+* A. Berenstein and A. Zelevinsky, _Quantum cluster algebras_, Advances in Mathematics
   195 (2005), §§3–4.
 * L. Bai, X. Chen, M. Ding and F. Xu, *Generalized quantum cluster algebras: the Laurent
   phenomenon and upper bounds*, §2, for polynomial mutation in a compatible quantum torus.
@@ -107,7 +109,7 @@ theorem principal_existsUnique_isMutation (k : K) :
   apply admissible_of_weights_eq_symmetrizer
   simp
 
-/-- The binary principal quantum seed with generic Laurent parameter `v`. -/
+/-- The binary principal quantum seed with generic Laurent parameter $`v`. -/
 noncomputable def principalQuantum (B : ExchangeMatrix (Function.Embedding.refl K)) :=
   principal B (LaurentPolynomial.genericUnit ℤ) (fun _ ↦ ExchangePolynomial.binary)
     (by simp) (by simp)

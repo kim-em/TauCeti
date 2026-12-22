@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Cluster.CoefficientSemifield.PositiveRational
 public import TauCeti.Algebra.Cluster.Seed.Normalized
 public import TauCeti.Algebra.Cluster.Seed.Regular
 
+set_option doc.verso true
+
 /-!
 # Seeds in the positive rational-function semifield
 
@@ -18,10 +20,11 @@ of the positive rational-function semifield. The formal coefficient monomials re
 multiplicative group of the coefficient semifield, so normalization still uses its own auxiliary
 addition.
 
-Because `PosZero P I` is a zero-sum-free semifield,
-`TauCeti.Seed.isUnit_exchangeElement_of_subsingleton_addUnits` and
-`TauCeti.Seed.existsUnique_isMutation_of_subsingleton_addUnits` apply to every seed in this
-ambient semifield. The unique-mutation theorem is in `TauCeti.Algebra.Cluster.Seed.Exchange`.
+Because $`\operatorname{PosZero}(P, I)` is a zero-sum-free semifield,
+{name}`TauCeti.Seed.isUnit_exchangeElement_of_subsingleton_addUnits` and
+{name}`TauCeti.Seed.existsUnique_isMutation_of_subsingleton_addUnits` apply to every seed in this
+ambient semifield. The unique-mutation theorem is in
+{module}`TauCeti.Algebra.Cluster.Seed.Exchange`.
 
 The initial positive seed generates the ambient positive semifield. Evaluating coordinates
 along mutation words recovers Y-seed point transport, and evaluating their Laurent charts
@@ -29,7 +32,7 @@ agrees with Laurent evaluation at the transported coordinates.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras I: Foundations*, §5, for normalized
+* S. Fomin and A. Zelevinsky, _Cluster algebras I: Foundations_, §5, for normalized
   coefficients and the exchange relation.
 -/
 
@@ -106,7 +109,7 @@ section PositiveProperties
 
 variable {P I K : Type*} [CoefficientSemifield P] [Fintype I] [DecidableEq I] {row : K ↪ I}
 
-/-- The Laurent chart of the initial positive seed is the canonical chart of `PosZero`. -/
+/-- The Laurent chart of the initial positive seed is the canonical chart of {name}`PosZero`. -/
 @[simp]
 theorem laurentChart_positive (d : ExchangeData (WithZero P) row)
     (hd : d.IsNormalized
@@ -116,7 +119,7 @@ theorem laurentChart_positive (d : ExchangeData (WithZero P) row)
   intro i
   simp
 
-/-- The initial positive seed generates its ambient semifield `PosZero P I`. -/
+/-- The initial positive seed generates its ambient semifield {lean}`PosZero P I`. -/
 theorem isGenerating_positive (d : ExchangeData (WithZero P) row)
     (hd : d.IsNormalized
       (CoefficientSystem.ofCoefficientSemifield (MonoidAlgebra.of ℕ P).toHomUnits)) :
@@ -135,8 +138,8 @@ theorem IsGenerating.equivPolynomialTotalQuotient_posZero_X
   rw [PosZero.val_X, ← TotalQuotient.val_polynomialX,
     hs.equivPolynomialTotalQuotient_polynomialX]
 
-/-- On `PosZero P I`, the polynomial total-quotient equivalence of any generating seed is
-`PosZero.eval` at its coordinates. -/
+/-- On {lean}`PosZero P I`, the polynomial total-quotient equivalence of any generating seed is
+{name}`PosZero.eval` at its coordinates. -/
 theorem IsGenerating.equivPolynomialTotalQuotient_eq_posZeroEval
     {c : CoefficientSystem (WithZero P) (MonoidAlgebra ℕ P)}
     {s : Seed c row 1 (PosZero P I)} (hs : s.IsGenerating) :
@@ -174,8 +177,8 @@ theorem positive_coordinate_eq_pointMutationWordEquiv (yseed : YSeed K P) {w : L
       (Finsupp.single j 1)) = PosZero.X := funext (positive_chart_monomial_single _ _)
   simpa only [hφ, hx, YSeed.mk] using h.coordinate_eq_pointMutationWordEquiv rfl i
 
-/-- Evaluating the coordinates of a reachable positive seed in a coefficient semifield `Q`
-recovers Y-seed word transport in `Q`. -/
+/-- Evaluating the coordinates of a reachable positive seed in a coefficient semifield {lean}`Q`
+recovers Y-seed word transport in {lean}`Q`. -/
 theorem posEval_coordinate_eq_pointMutationWordEquiv {Q : Type*} [CoefficientSemifield Q]
     (yseed : YSeed K P) (φ : P →* Q) (x : K → Q) {w : List K}
     {t : Seed (CoefficientSystem.ofCoefficientSemifield (MonoidAlgebra.of ℕ P).toHomUnits)
@@ -187,8 +190,8 @@ theorem posEval_coordinate_eq_pointMutationWordEquiv {Q : Type*} [CoefficientSem
   rw [positive_coordinate_eq_pointMutationWordEquiv yseed h i,
     yseed.posEval_pointMutationWordEquiv]
 
-/-- Evaluating the coordinates of a reachable positive seed in a zero-sum-free semifield `S`
-recovers Y-seed word transport in `Sˣ`. -/
+/-- Evaluating the coordinates of a reachable positive seed in a zero-sum-free semifield {lean}`S`
+recovers Y-seed word transport in $`S^x`. -/
 theorem posZeroEval_coordinate_eq_pointMutationWordEquiv {S : Type*} [Semifield S]
     [Subsingleton (AddUnits S)] (yseed : YSeed K P) (φ : P →* Sˣ) (x : K → Sˣ) {w : List K}
     {t : Seed (CoefficientSystem.ofCoefficientSemifield (MonoidAlgebra.of ℕ P).toHomUnits)
@@ -200,7 +203,7 @@ theorem posZeroEval_coordinate_eq_pointMutationWordEquiv {S : Type*} [Semifield 
   simpa only [← Pos.mapUnits_posZeroEval, RingHom.val_mapUnits] using
     congrArg Units.val (posEval_coordinate_eq_pointMutationWordEquiv yseed φ x h i)
 
-/-- Evaluating the Laurent chart of a reachable positive seed in a zero-sum-free semifield `S`
+/-- Evaluating the Laurent chart of a reachable positive seed in a zero-sum-free semifield {lean}`S`
 agrees with Laurent evaluation at the transported coordinates. -/
 theorem posZeroEval_laurentChart_eq {S : Type*} [Semifield S] [Subsingleton (AddUnits S)]
     (yseed : YSeed K P) (φ : P →* Sˣ) (x : K → Sˣ) {w : List K}

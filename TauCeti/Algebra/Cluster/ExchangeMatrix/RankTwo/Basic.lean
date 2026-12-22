@@ -11,23 +11,25 @@ public import TauCeti.SetTheory.Cardinal.Finite
 
 import Mathlib.Data.Set.Finite.Basic
 
+set_option doc.verso true
+
 /-!
 # Mutation classes with at most two indices
 
-Mutation of a skew-symmetrizable matrix on at most two indices negates it. A word acts
-by the sign `(-1)^length` and its full mutation class is `{B, -B}`. For arbitrary integer
+Mutation of a skew-symmetrizable matrix on at most two indices negates it. A word acts by the sign
+$`(-1)^{\operatorname{length}}` and its full mutation class is $`\{B, -B\}`. For arbitrary integer
 matrices on at most two indices, the Cartan companion and every off-diagonal product
-`bᵢⱼ bⱼᵢ` are still invariant. This includes empty and singleton index types.
-Any uniform off-diagonal bound `|b'ᵢⱼ b'ⱼᵢ| ≤ bound` over the mutation class is equivalent
-to the same bound on `|bᵢⱼ bⱼᵢ|` at the initial matrix. In particular, the Fomin–Zelevinsky
-two-finiteness condition uses `bound = 3`.
-These statements concern matrix mutation classes, not finiteness of cluster variables:
-skew-symmetrizable matrices with off-diagonal entry product of absolute value at least four
-also have finite matrix mutation classes on two indices.
+$`b_{ij} b_{ji}` are still invariant. This includes empty and singleton index types. Any uniform
+off-diagonal bound $`|b'_{ij} b'_{ji}| \le \operatorname{bound}` over the mutation class is
+equivalent to the same bound on $`|b_{ij} b_{ji}|` at the initial matrix. In particular, the
+Fomin–Zelevinsky two-finiteness condition uses $`\operatorname{bound} = 3`. These statements concern
+matrix mutation classes, not finiteness of cluster variables: skew-symmetrizable matrices with
+off-diagonal entry product of absolute value at least four also have finite matrix mutation classes
+on two indices.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras II: Finite type classification*,
+* S. Fomin and A. Zelevinsky, _Cluster algebras II: Finite type classification_,
   Inventiones Mathematicae 154 (2003), §1, Theorem 1.8 and the rank-two discussion.
 -/
 
@@ -105,8 +107,8 @@ theorem forall_abs_matrixMutationWord_mul_le_iff_of_card_le_two_of_ne
   rcases Finite.eq_or_eq_of_card_le_two hK hij₀ i with rfl | rfl <;>
     rcases Finite.eq_or_eq_of_card_le_two hK hij₀ j with rfl | rfl <;> simp_all [mul_comm]
 
-/-- On `Fin 2` the uniform bound for any integer matrix is the bound on entries `(0,1)` and
-`(1,0)`. -/
+/-- On {lean}`Fin 2` the uniform bound for any integer matrix is the bound on entries $`(0,1)` and
+$`(1,0)`. -/
 theorem forall_abs_matrixMutationWord_fin_two_mul_le_iff
     (B : Matrix (Fin 2) (Fin 2) ℤ) (bound : ℤ) :
     (∀ w : List (Fin 2), ∀ i j : Fin 2, i ≠ j →

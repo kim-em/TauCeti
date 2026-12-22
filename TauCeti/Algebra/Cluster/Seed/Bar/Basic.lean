@@ -10,24 +10,29 @@ public import TauCeti.Algebra.Cluster.BasedChart.Bar.Basic
 public import TauCeti.Algebra.Cluster.Seed.ClusterAlgebra
 public import TauCeti.Algebra.Cluster.Seed.OneExchange
 
+set_option doc.verso true
+
 /-!
 # Bar involutions on quantum cluster seeds and upper cluster algebras
 
-For an automorphism `σ : R ≃+* R` (or endomorphism `σ : R →+* R`) satisfying the bar
-compatibility condition `σ ↑(u ^ s.form a b) = ↑(u ^ s.form b a)` on a quantum cluster seed `s`,
-seed mutation preserves this compatibility condition. When the realized exchange polynomial
-coefficients of every reachable seed are fixed by `σ` (in particular for binary seeds), the chart
-bars agree on adjacent chart overlaps and descend to a canonical bar on
-`s.upperClusterAlgebra S`, preserving `s.clusterAlgebra S` whenever Laurentness holds.
-The bar is involutive when `σ` is involutive.
+For an automorphism $`\sigma : R \simeq_{+*} R` (or endomorphism
+$`\sigma : R \to_{+*} R`) satisfying the bar compatibility condition
+$`\sigma(\uparrow(u^{\operatorname{form}_s(a, b)})) = \uparrow(u^{\operatorname{form}_s(b, a)})` on
+a quantum cluster seed $`s`, seed mutation preserves this compatibility condition. When the realized
+exchange polynomial coefficients of every reachable seed are fixed by $`\sigma` (in particular for
+binary seeds), the chart bars agree on adjacent chart overlaps and descend to a canonical bar on
+{name}`TauCeti.Seed.upperClusterAlgebra` of $`s` and $`S`, preserving
+{name}`TauCeti.Seed.clusterAlgebra` of $`s` and $`S` whenever Laurentness holds. The bar is
+involutive when $`\sigma` is involutive.
 
-Without assuming fixed coefficients, an injective `σ`-semilinear anti-homomorphism transports a
-seed `s` to `s.barSeed` with exchange coefficients mapped by `ψ` in the coefficient system.
-When `ψ` is compatible with `σ`, their scalar images are transformed by `σ`.
+Without assuming fixed coefficients, an injective $`\sigma`-semilinear anti-homomorphism transports
+a seed $`s` to {forward}`TauCeti.Seed.barSeed` of $`s` with exchange coefficients mapped by $`\psi`
+in the coefficient system. When $`\psi` is compatible with $`\sigma`, their scalar images are
+transformed by $`\sigma`.
 
 ## References
 
-* A. Berenstein and A. Zelevinsky, *Quantum cluster algebras*, Advances in Mathematics
+* A. Berenstein and A. Zelevinsky, _Quantum cluster algebras_, Advances in Mathematics
   195 (2005), §6, especially (6.2) and Proposition 6.2.
 -/
 
@@ -62,8 +67,8 @@ variable {𝕂 R I K B : Type*} [CommMonoidWithZero 𝕂] [CommSemiring R] [Fint
   [DecidableEq I] [Semiring B] [Algebra R B]
   {c : CoefficientSystem 𝕂 R} {row : K ↪ I} {u : Rˣ}
 
-/-- A seed has `σ`-fixed exchange coefficients if `σ` fixes the scalar image of every
-coefficient of every exchange polynomial of `s`. -/
+/-- A seed has {lean}`σ`-fixed exchange coefficients if {lean}`σ` fixes the scalar image of every
+coefficient of every exchange polynomial of {lean}`s`. -/
 def HasBarFixedScalarCoefficients (s : Seed c row u B) (σ : R →+* R) : Prop :=
   ∀ k l, σ (c.toScalar ((s.state.polynomial k).coeff l)) =
     c.toScalar ((s.state.polynomial k).coeff l)
@@ -80,7 +85,8 @@ theorem HasBarFixedScalarCoefficients.symm {s : Seed c row u B} {σ : R ≃+* R}
     s.HasBarFixedScalarCoefficients σ.symm.toRingHom :=
   fun k l ↦ σ.symm_apply_eq.mpr ((h k l).symm)
 
-/-- Every binary seed has `σ`-fixed exchange coefficients for every ring endomorphism `σ`. -/
+/-- Every binary seed has {lean}`σ`-fixed exchange coefficients for every ring endomorphism
+{lean}`σ`. -/
 theorem HasBarFixedScalarCoefficients.of_isBinary {s : Seed c row u B}
     (hb : s.state.IsBinary) (σ : R →+* R) :
     s.HasBarFixedScalarCoefficients σ := by
@@ -97,7 +103,7 @@ private theorem barFixed_coeff_reverse {σ : R →+* R} (H : ExchangePolynomial 
   · simp
 
 /-- In the trivial coefficient system, fixed scalar coefficients mean the exchange data is fixed
-by `s.state.map σ`. -/
+by {lean}`s.state.map σ.toMonoidWithZeroHom`. -/
 theorem hasBarFixedScalarCoefficients_trivial_iff {s : Seed (CoefficientSystem.trivial R) row u B}
     (σ : R →+* R) :
     s.HasBarFixedScalarCoefficients σ ↔ s.state.map σ.toMonoidWithZeroHom = s.state := by
@@ -109,21 +115,22 @@ theorem hasBarFixedScalarCoefficients_trivial_iff {s : Seed (CoefficientSystem.t
     have hcoeff := congrArg (fun d : ExchangeData R row ↦ (d.polynomial k).coeff l) h
     simpa using hcoeff
 
-/-- In the trivial coefficient system, mutation preserves `σ`-fixed exchange coefficients. -/
+/-- In the trivial coefficient system, mutation preserves {lean}`σ`-fixed exchange coefficients. -/
 theorem IsMutation.hasBarFixedScalarCoefficients_trivial [DecidableEq K]
     {s t : Seed (CoefficientSystem.trivial R) row u B} {k : K} (h : s.IsMutation k t)
     {σ : R →+* R} (hs : s.HasBarFixedScalarCoefficients σ) : t.HasBarFixedScalarCoefficients σ := by
   rw [hasBarFixedScalarCoefficients_trivial_iff] at hs ⊢
   rw [h.state_eq, ExchangeData.map_mutation_trivial s.state σ.toMonoidWithZeroHom k, hs]
 
-/-- In the trivial coefficient system, reachability preserves `σ`-fixed exchange coefficients. -/
+/-- In the trivial coefficient system, reachability preserves {lean}`σ`-fixed exchange coefficients.
+-/
 theorem Reachable.hasBarFixedScalarCoefficients_trivial [DecidableEq K]
     {s t : Seed (CoefficientSystem.trivial R) row u B} (h : s.Reachable t) {σ : R →+* R}
     (hs : s.HasBarFixedScalarCoefficients σ) : t.HasBarFixedScalarCoefficients σ :=
   h.induction_on hs fun _ _ _ _ hab ih ↦ hab.hasBarFixedScalarCoefficients_trivial ih
 
-/-- When `σ` fixes the scalar coefficients of the `k`-th exchange polynomial, the chart bar
-fixes the `k`-th exchange element. -/
+/-- When {lean}`σ` fixes the scalar coefficients of the {lean}`k`-th exchange polynomial, the chart
+bar fixes the {lean}`k`-th exchange element. -/
 theorem val_bar_exchangeElement (s : Seed c row u B) {k : K} {σ : R →+* R}
     (hσu : QuantumTorus.BarCondition σ u s.form)
     (hfix : ∀ l, σ (c.toScalar ((s.state.polynomial k).coeff l)) =
@@ -160,7 +167,7 @@ section ChartBar
 
 variable (s : Seed c row u B) (S : Set {i : I // i ∉ Set.range row})
 
-/-- The `σ`-semilinear bar anti-homomorphism on `s.chartAlgebra S`. -/
+/-- The {lean}`σ`-semilinear bar anti-homomorphism on {lean}`s.chartAlgebra S`. -/
 noncomputable def chartBarHom (σ : R →+* R)
     (hσu : QuantumTorus.BarCondition σ u s.form) :
     s.chartAlgebra S →+* (s.chartAlgebra S)ᵐᵒᵖ :=
@@ -168,7 +175,7 @@ noncomputable def chartBarHom (σ : R →+* R)
   (RingEquiv.op e.symm.toRingEquiv).toRingHom.comp
     ((s.chart.subalgebraBarHom (chartExponents row S) σ hσu).comp e.toRingEquiv.toRingHom)
 
-/-- The unopped `σ`-semilinear bar map on `s.chartAlgebra S`. -/
+/-- The unopped {lean}`σ`-semilinear bar map on {lean}`s.chartAlgebra S`. -/
 noncomputable def chartBar (σ : R →+* R)
     (hσu : QuantumTorus.BarCondition σ u s.form)
     (x : s.chartAlgebra S) : s.chartAlgebra S :=
@@ -199,7 +206,7 @@ theorem chartBar_algebraMap {σ : R →+* R}
   rw [val_chartBar]
   exact congrArg Subtype.val (s.chart.bar_algebraMap hσu r)
 
-/-- The bundled chart bar applies `σ` to scalars. -/
+/-- The bundled chart bar applies {lean}`σ` to scalars. -/
 @[simp]
 theorem chartBarHom_algebraMap {σ : R →+* R}
     (hσu : QuantumTorus.BarCondition σ u s.form) (r : R) :
@@ -329,8 +336,8 @@ private theorem mem_infBarEqualizer_coordinate [DecidableEq K] {s t : Seed c row
   rw [val_chartBar, val_chartBar, hcoord, s.val_bar_exchangeElement hs hfix,
     BasedChart.val_bar_monomial, h.coordinate_eq]
 
-/-- Adjacent chart bars agree on the overlap `s.chartAlgebra S ⊓ t.chartAlgebra S` whenever `σ`
-fixes the scalar coefficients of the exchanged polynomial. -/
+/-- Adjacent chart bars agree on the overlap {lean}`s.chartAlgebra S ⊓ t.chartAlgebra S` whenever
+{lean}`σ` fixes the scalar coefficients of the exchanged polynomial. -/
 theorem IsMutation.chartBar_eq_of_mem_inf [DecidableEq K] {s t : Seed c row u B} {k : K}
     (h : s.IsMutation k t) (S : Set {i : I // i ∉ Set.range row}) {σ : R →+* R}
     (hσu : QuantumTorus.BarCondition σ u s.form)
@@ -355,8 +362,9 @@ theorem IsMutation.chartBar_eq_of_mem_inf [DecidableEq K] {s t : Seed c row u B}
   obtain ⟨_, h⟩ := (mem_infBarEqualizer ..).1 (hle hx)
   exact h
 
-/-- Along any mutation path from `s` with `σ`-fixed exchange coefficients, the transported chart
-bar at a reachable seed `t` agrees with the initial chart bar on `s.upperClusterAlgebra S`. -/
+/-- Along any mutation path from {lean}`s` with {lean}`σ`-fixed exchange coefficients, the
+transported chart bar at a reachable seed {lean}`t` agrees with the initial chart bar on
+{lean}`s.upperClusterAlgebra S`. -/
 theorem Reachable.chartBar_eq_of_mem_upperClusterAlgebra [DecidableEq K] {s t : Seed c row u B}
     (h : s.Reachable t) (S : Set {i : I // i ∉ Set.range row}) {σ : R →+* R}
     (hσu : QuantumTorus.BarCondition σ u s.form)
@@ -374,8 +382,8 @@ theorem Reachable.chartBar_eq_of_mem_upperClusterAlgebra [DecidableEq K] {s t : 
   have hinf := hab.chartBar_eq_of_mem_inf S (hsa.barCondition hσu) ((hfix a hsa) k) ⟨hxa, hxb⟩
   exact hinf.symm.trans (ih hsa)
 
-/-- When every reachable seed has `σ`-fixed exchange coefficients, the chart bar preserves
-`s.upperClusterAlgebra S`. -/
+/-- When every reachable seed has {lean}`σ`-fixed exchange coefficients, the chart bar preserves
+{lean}`s.upperClusterAlgebra S`. -/
 theorem chartBar_mem_upperClusterAlgebra [DecidableEq K] (s : Seed c row u B)
     (S : Set {i : I // i ∉ Set.range row}) {σ : R →+* R}
     (hσu : QuantumTorus.BarCondition σ u s.form)
@@ -393,7 +401,7 @@ section UpperClusterAlgebraBar
 
 variable [DecidableEq K] (s : Seed c row u B) (S : Set {i : I // i ∉ Set.range row})
 
-/-- The canonical `σ`-semilinear bar anti-homomorphism on `s.upperClusterAlgebra S`. -/
+/-- The canonical {lean}`σ`-semilinear bar anti-homomorphism on {lean}`s.upperClusterAlgebra S`. -/
 noncomputable def upperClusterAlgebraBarHom (σ : R →+* R)
     (hσu : QuantumTorus.BarCondition σ u s.form)
     (hfix : ∀ t, s.Reachable t → t.HasBarFixedScalarCoefficients σ) :
@@ -401,7 +409,7 @@ noncomputable def upperClusterAlgebraBarHom (σ : R →+* R)
   Subalgebra.restrictOpHom (s.upperClusterAlgebra S) (s.upperClusterAlgebra_le_chartAlgebra_self S)
     (s.chartBarHom S σ hσu) (fun x ↦ s.chartBar_mem_upperClusterAlgebra S hσu hfix x.property)
 
-/-- The unopped canonical bar map on `s.upperClusterAlgebra S`. -/
+/-- The unopped canonical bar map on {lean}`s.upperClusterAlgebra S`. -/
 noncomputable def upperClusterAlgebraBar (σ : R →+* R)
     (hσu : QuantumTorus.BarCondition σ u s.form)
     (hfix : ∀ t, s.Reachable t → t.HasBarFixedScalarCoefficients σ)
@@ -477,7 +485,7 @@ theorem upperClusterAlgebraBar_algebraMap {σ : R →+* R}
   rw [val_upperClusterAlgebraBar, hr, s.chartBar_algebraMap S hσu]
   simp only [Subalgebra.coe_algebraMap]
 
-/-- The bundled upper cluster bar applies `σ` to scalars. -/
+/-- The bundled upper cluster bar applies {lean}`σ` to scalars. -/
 @[simp]
 theorem upperClusterAlgebraBarHom_algebraMap {σ : R →+* R}
     (hσu : QuantumTorus.BarCondition σ u s.form)
@@ -639,8 +647,8 @@ theorem unop_apply_mem_clusterAlgebra_of_fixes_monomials [DecidableEq K] (s : Se
     rw [heq, hmon s (.refl s), ← hinv]
     exact h
 
-/-- Whenever Laurentness holds (`s.clusterAlgebra S ≤ s.upperClusterAlgebra S`), the canonical
-upper cluster bar preserves `s.clusterAlgebra S`. -/
+/-- Whenever Laurentness holds ({lean}`s.clusterAlgebra S ≤ s.upperClusterAlgebra S`), the canonical
+upper cluster bar preserves {lean}`s.clusterAlgebra S`. -/
 theorem upperClusterAlgebraBar_mem_clusterAlgebra_of_le_upperClusterAlgebra [DecidableEq K]
     (s : Seed c row u B)
     (S : Set {i : I // i ∉ Set.range row}) {σ : R →+* R}
@@ -702,9 +710,10 @@ variable {𝕂 R I K B : Type*} [CommMonoidWithZero 𝕂] [CommSemiring R] [Fint
   [DecidableEq I] [Semiring B] [Algebra R B]
   {c : CoefficientSystem 𝕂 R} {row : K ↪ I} {u : Rˣ}
 
-/-- Without assuming fixed exchange coefficients, transport a seed `s` along an injective
-`σ`-semilinear anti-homomorphism `j : B →+* Bᵐᵒᵖ` and a compatible coefficient map `ψ`,
-yielding a seed with `ψ`-mapped exchange polynomials on the same `(c, row, u)`. -/
+/-- Without assuming fixed exchange coefficients, transport a seed {lean}`s` along an injective
+{lean}`σ`-semilinear anti-homomorphism {lean}`j : B →+* Bᵐᵒᵖ` and a compatible coefficient map
+{lean}`ψ`, yielding a seed with {lean}`ψ`-mapped exchange polynomials on the same
+{lean}`(c, row, u)`. -/
 noncomputable def barSeed (s : Seed c row u B) (σ : R ≃+* R)
     (hσu : QuantumTorus.BarCondition σ u s.form) (ψ : 𝕂 →*₀ 𝕂)
     (hψ_norm : ∀ H, (c.normalize H).map ψ = c.normalize (H.map ψ)) (j : B →+* Bᵐᵒᵖ)
@@ -744,7 +753,7 @@ theorem barSeed_formMatrix (s : Seed c row u B) (σ : R ≃+* R)
     (s.barSeed σ hσu ψ hψ_norm j hj_inj hj_alg).formMatrix = s.formMatrix := by
   simp [formMatrix_def]
 
-/-- Each transported monomial is the unopped image of the original monomial under `j`. -/
+/-- Each transported monomial is the unopped image of the original monomial under {lean}`j`. -/
 @[simp]
 theorem val_barSeed_monomial (s : Seed c row u B) (σ : R ≃+* R)
     (hσu : QuantumTorus.BarCondition σ u s.form) (ψ : 𝕂 →*₀ 𝕂)
@@ -755,8 +764,9 @@ theorem val_barSeed_monomial (s : Seed c row u B) (σ : R ≃+* R)
       MulOpposite.unop (j (s.chart.monomial a)) :=
   s.chart.val_mapBar_monomial σ hσu j hj_inj hj_alg a
 
-/-- Every exchange element of `s.barSeed` is the image under `MulOpposite.unop ∘ j` of the
-corresponding exchange element of `s`, provided `ψ` intertwines `c.toScalar` with `σ`. -/
+/-- Every exchange element of {lean}`s.barSeed` is the image under {lean}`MulOpposite.unop ∘ j` of
+the corresponding exchange element of {lean}`s`, provided {lean}`ψ` intertwines {lean}`c.toScalar`
+with {lean}`σ`. -/
 @[simp]
 theorem exchangeElement_barSeed (s : Seed c row u B) (σ : R ≃+* R)
     (hσu : QuantumTorus.BarCondition σ u s.form)
@@ -773,8 +783,8 @@ theorem exchangeElement_barSeed (s : Seed c row u B) (σ : R ≃+* R)
   rw [Algebra.smul_def, Algebra.smul_def, map_mul, hj_alg, MulOpposite.algebraMap_apply,
     MulOpposite.unop_mul, MulOpposite.unop_op, val_barSeed_monomial, Algebra.commutes]
 
-/-- Bar transport to the `ψ`-mapped exchange pattern preserves one-step mutations when `ψ`
-commutes with normalization and induces `σ` on realized coefficients. -/
+/-- Bar transport to the {lean}`ψ`-mapped exchange pattern preserves one-step mutations when
+{lean}`ψ` commutes with normalization and induces {lean}`σ` on realized coefficients. -/
 theorem IsMutation.barSeed [DecidableEq K] {s t : Seed c row u B} {k : K}
     (h : s.IsMutation k t) (σ : R ≃+* R)
     (hσu : QuantumTorus.BarCondition σ u s.form)
@@ -798,8 +808,8 @@ theorem IsMutation.barSeed [DecidableEq K] {s t : Seed c row u B} {k : K}
     rw [val_barSeed_monomial t σ (h.barCondition hσu),
       val_barSeed_monomial s σ hσu, h.coordinate_eq_of_ne i hi]
 
-/-- Bar transport to the `ψ`-mapped exchange pattern preserves reachability when `ψ` commutes
-with normalization and induces `σ` on realized coefficients. -/
+/-- Bar transport to the {lean}`ψ`-mapped exchange pattern preserves reachability when {lean}`ψ`
+commutes with normalization and induces {lean}`σ` on realized coefficients. -/
 theorem Reachable.barSeed [DecidableEq K] {s t : Seed c row u B} (h : s.Reachable t)
     (σ : R ≃+* R)
     (hσu : QuantumTorus.BarCondition σ u s.form)
@@ -816,8 +826,8 @@ theorem Reachable.barSeed [DecidableEq K] {s t : Seed c row u B} (h : s.Reachabl
   exact (ih hsa).trans (hab.barSeed σ (hsa.barCondition hσu) ψ hψ_norm
     hψ_scalar j hj_inj hj_alg).step.reachable
 
-/-- If bar transport fixes `s`, it fixes every reachable seed `t`, provided the
-normalization-compatible `ψ` induces `σ` on realized coefficients. -/
+/-- If bar transport fixes {lean}`s`, it fixes every reachable seed {lean}`t`, provided the
+normalization-compatible {lean}`ψ` induces {lean}`σ` on realized coefficients. -/
 theorem Reachable.barSeed_eq_self [DecidableEq K] {s t : Seed c row u B} (h : s.Reachable t)
     (σ : R ≃+* R)
     (hσu : QuantumTorus.BarCondition σ u s.form)
@@ -834,9 +844,9 @@ theorem Reachable.barSeed_eq_self [DecidableEq K] {s t : Seed c row u B} (h : s.
   rw [ih hsa] at hm
   exact hm.eq hab
 
-/-- If `ψ` fixes the initial exchange data and the unopped `j` fixes the initial normalized
-monomials, then it fixes the normalized monomials of every reachable seed. Here `ψ` commutes
-with normalization and induces `σ` on realized coefficients. -/
+/-- If {lean}`ψ` fixes the initial exchange data and the unopped {lean}`j` fixes the initial
+normalized monomials, then it fixes the normalized monomials of every reachable seed. Here {lean}`ψ`
+commutes with normalization and induces {lean}`σ` on realized coefficients. -/
 theorem Reachable.unop_apply_monomial_eq_self [DecidableEq K] {s t : Seed c row u B}
     (h : s.Reachable t) (σ : R ≃+* R)
     (hσu : QuantumTorus.BarCondition σ u s.form)

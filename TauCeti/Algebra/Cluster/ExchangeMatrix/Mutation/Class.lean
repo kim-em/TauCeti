@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Cluster.ExchangeMatrix.Word.Basic
 public import Mathlib.Data.Set.Card
 public import TauCeti.Data.Matrix.Block
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mutation classes: block diagonal decomposition and relabelling
@@ -18,28 +21,29 @@ project to words in the two blocks; conversely any pair of block words can be re
 concatenating their inclusions. Consequently the full class is finite exactly when both
 component classes are finite, and its cardinality is their product.
 
-The projection and realization use `TauCeti.matrixMutationWord_fromBlocks` and its
-`_inl` and `_inr` specializations in `ExchangeMatrix.Word.Basic`. For rectangular matrices,
-a nonnegative uniform bound on absolute principal-entry products at distinct mutable indices
-holds exactly when it holds in each block.
-This reduces the product-bound part of two-finiteness to components; for skew-symmetrizable
-exchange matrices the sign condition is already ensured. These statements concern matrix
-mutation classes,
-not finiteness of the set of cluster variables. They allow empty and infinite index types
-and do not require skew-symmetrizability.
+The projection and realization use {name}`TauCeti.matrixMutationWord_fromBlocks` and its
+specializations {name}`TauCeti.matrixMutationWord_fromBlocks_inl` and
+{name}`TauCeti.matrixMutationWord_fromBlocks_inr` in
+{module}`TauCeti.Algebra.Cluster.ExchangeMatrix.Word.Basic`. For rectangular matrices, a nonnegative
+uniform bound on absolute principal-entry products at distinct
+mutable indices holds exactly when it holds in each block. This reduces the product-bound part of
+two-finiteness to components; for skew-symmetrizable exchange matrices the sign condition is already
+ensured. These statements concern matrix mutation classes, not finiteness of the set of cluster
+variables. They allow empty and infinite index types and do not require skew-symmetrizability.
 
 Applying a mutation word leaves a rectangular matrix mutation class unchanged
-(`TauCeti.range_matrixMutationWord_matrixMutationWord`), and simultaneous relabelling of a square
-integer matrix commutes with taking its mutation class
-(`TauCeti.range_matrixMutationWord_refl_submatrix_equiv`). Consequently, the mutation class of a
-square integer matrix equals the simultaneous relabelling of another along a fixed equivalence `e`
-exactly when the first matrix is the `e`-relabelling of some mutation of the second
-(`TauCeti.range_matrixMutationWord_eq_image_submatrix_iff`), and the two mutation classes agree up
-to simultaneous relabelling accordingly (`TauCeti.exists_equiv_range_matrixMutationWord_eq_iff`).
+({forward}`TauCeti.range_matrixMutationWord_matrixMutationWord`), and simultaneous relabelling of a
+square integer matrix commutes with taking its mutation class
+({forward}`TauCeti.range_matrixMutationWord_refl_submatrix_equiv`). Consequently, the mutation class
+of a square integer matrix equals the simultaneous relabelling of another along a fixed equivalence
+$`e` exactly when the first matrix is the $`e`-relabelling of some mutation of the second
+({forward}`TauCeti.range_matrixMutationWord_eq_image_submatrix_iff`), and the two mutation classes
+agree up to simultaneous relabelling accordingly
+({forward}`TauCeti.exists_equiv_range_matrixMutationWord_eq_iff`).
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras II: Finite type classification*,
+* S. Fomin and A. Zelevinsky, _Cluster algebras II: Finite type classification_,
   Inventiones Mathematicae 154 (2003), Theorems 1.8 and 7.1.
 -/
 
@@ -160,8 +164,9 @@ theorem range_matrixMutationWord_refl_submatrix_equiv (e : K₁ ≃ K₂) (B : M
   · rintro ⟨_, ⟨w, rfl⟩, rfl⟩
     exact ⟨w.map e.symm, matrixMutationWord_refl_submatrix_equiv_map_symm e B w⟩
 
-/-- The mutation class of `B₁` equals the simultaneous relabelling along `e` of the mutation class
-of `B₂` iff `B₁` equals the simultaneous relabelling along `e` of some mutation of `B₂`. -/
+/-- The mutation class of {lean}`B₁` equals the simultaneous relabelling along {lean}`e` of the
+mutation class of {lean}`B₂` iff {lean}`B₁` equals the simultaneous relabelling along {lean}`e` of
+some mutation of {lean}`B₂`. -/
 theorem range_matrixMutationWord_eq_image_submatrix_iff (e : K₁ ≃ K₂)
     (B₁ : Matrix K₁ K₁ ℤ) (B₂ : Matrix K₂ K₂ ℤ) :
     Set.range (matrixMutationWord (Function.Embedding.refl K₁) B₁) =
@@ -181,8 +186,8 @@ theorem range_matrixMutationWord_eq_image_submatrix_iff (e : K₁ ≃ K₂)
     rw [range_matrixMutationWord_refl_submatrix_equiv,
       range_matrixMutationWord_matrixMutationWord]
 
-/-- Two square integer matrix mutation classes agree up to simultaneous relabelling iff `B₁` equals
-a simultaneous relabelling of some mutation of `B₂`. -/
+/-- Two square integer matrix mutation classes agree up to simultaneous relabelling iff {lean}`B₁`
+equals a simultaneous relabelling of some mutation of {lean}`B₂`. -/
 theorem exists_equiv_range_matrixMutationWord_eq_iff (B₁ : Matrix K₁ K₁ ℤ) (B₂ : Matrix K₂ K₂ ℤ) :
     (∃ e : K₁ ≃ K₂, Set.range (matrixMutationWord (Function.Embedding.refl K₁) B₁) =
         (fun M : Matrix K₂ K₂ ℤ ↦ M.submatrix e e) ''

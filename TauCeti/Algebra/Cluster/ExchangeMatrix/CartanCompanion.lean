@@ -10,23 +10,26 @@ public import TauCeti.LinearAlgebra.Matrix.Cartan.Symmetrizable
 public import Mathlib.LinearAlgebra.Matrix.Symmetric
 
 import Mathlib.Algebra.Order.Ring.Abs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cartan companions of integer matrices
 
-The Cartan companion has diagonal entries two and off-diagonal entries `-|bᵢⱼ|`.
+The Cartan companion has diagonal entries two and off-diagonal entries $`-|b_{ij}|`.
 Every positive skew-symmetrizer of an exchange matrix symmetrizes its companion, and conversely
 weights symmetrizing the companion skew-symmetrize the matrix.
 The construction commutes with transposition and injective simultaneous restriction; its
 block formula applies even when the off-diagonal blocks are nonzero. Source or sink mutation
 preserves the companion. No finite-index
 hypothesis is needed except for the matrix product with a diagonal symmetrizer.
-`Matrix.IsSkewSymmetrizer.toSymmetrizableDatum` packages the Cartan companion and positive
-symmetrizer as a `TauCeti.SymmetrizableDatum`.
+{forward}`Matrix.IsSkewSymmetrizer.toSymmetrizableDatum` packages the Cartan companion and positive
+symmetrizer as a {name}`TauCeti.SymmetrizableDatum`.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras II: Finite type classification*,
+* S. Fomin and A. Zelevinsky, _Cluster algebras II: Finite type classification_,
   Inventiones Mathematicae 154 (2003), §1.
 -/
 
@@ -135,10 +138,10 @@ theorem mul_cartanCompanion_apply {B : Matrix K K ℤ} {s : K → ℤ}
     simp only [abs_mul, abs_of_pos (h.pos i), abs_of_pos (h.pos j), abs_neg] at habs
     simpa [hij, Ne.symm hij] using congrArg Neg.neg habs
 
-/-- Converse of `Matrix.IsSkewSymmetrizer.mul_cartanCompanion_apply`: for a skew-symmetrizable
-matrix `B`, weights `d` for which the weighted Cartan companion `d i * B.cartanCompanion i j` is
-symmetric make `d i * B i j` skew-symmetric. Skew-symmetrizability is what gives `B i j` and
-`B j i` opposite signs. -/
+/-- Converse of {name}`Matrix.IsSkewSymmetrizer.mul_cartanCompanion_apply`: for a skew-symmetrizable
+matrix {lean}`B`, weights {lean}`d` for which the weighted Cartan companion
+{lean}`d i * B.cartanCompanion i j` is symmetric make {lean}`d i * B i j` skew-symmetric.
+Skew-symmetrizability is what gives {lean}`B i j` and {lean}`B j i` opposite signs. -/
 theorem mul_apply_eq_neg_of_mul_cartanCompanion_eq {R : Type*} [Ring R] {B : Matrix K K ℤ}
     {s : K → ℤ} (h : B.IsSkewSymmetrizer s) {d : K → R}
     (hd : ∀ i j, d i * (B.cartanCompanion i j : R) = d j * (B.cartanCompanion j i : R))
@@ -165,7 +168,7 @@ theorem isSymm_diagonal_mul_cartanCompanion [Fintype K] {B : Matrix K K ℤ} {s 
   simpa only [transpose_apply, diagonal_mul] using h.mul_cartanCompanion_apply j i
 
 /-- Package the Cartan companion of a skew-symmetrizable integer matrix as a
-`TauCeti.SymmetrizableDatum`. -/
+{name}`TauCeti.SymmetrizableDatum`. -/
 def toSymmetrizableDatum {B : Matrix K K ℤ} {s : K → ℤ} (h : B.IsSkewSymmetrizer s) :
     TauCeti.SymmetrizableDatum K where
   cartan := B.cartanCompanion
@@ -183,19 +186,19 @@ def toSymmetrizableDatum {B : Matrix K K ℤ} {s : K → ℤ} (h : B.IsSkewSymme
     rw [Int.toNat_of_nonneg (h.pos i).le, Int.toNat_of_nonneg (h.pos j).le]
     exact h.mul_cartanCompanion_apply i j
 
-/-- The Cartan matrix of `h.toSymmetrizableDatum` is `B.cartanCompanion`. -/
+/-- The Cartan matrix of {lean}`h.toSymmetrizableDatum` is {lean}`B.cartanCompanion`. -/
 @[simp]
 theorem toSymmetrizableDatum_cartan {B : Matrix K K ℤ} {s : K → ℤ} (h : B.IsSkewSymmetrizer s) :
     h.toSymmetrizableDatum.cartan = B.cartanCompanion := by
   rfl
 
-/-- The symmetrizer of `h.toSymmetrizableDatum` at `i` is `(s i).toNat`. -/
+/-- The symmetrizer of {lean}`h.toSymmetrizableDatum` at {lean}`i` is {lean}`(s i).toNat`. -/
 theorem toSymmetrizableDatum_symmetrizer {B : Matrix K K ℤ} {s : K → ℤ}
     (h : B.IsSkewSymmetrizer s) (i : K) :
     h.toSymmetrizableDatum.symmetrizer i = (s i).toNat := by
   rfl
 
-/-- The symmetrizer of `h.toSymmetrizableDatum`, cast to `ℤ`, is `s`. -/
+/-- The symmetrizer of {lean}`h.toSymmetrizableDatum`, cast to $`\mathbb{Z}`, is {lean}`s`. -/
 @[simp]
 theorem natCast_toSymmetrizableDatum_symmetrizer {B : Matrix K K ℤ} {s : K → ℤ}
     (h : B.IsSkewSymmetrizer s) (i : K) :

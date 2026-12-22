@@ -7,28 +7,35 @@ module
 
 public import TauCeti.Algebra.Cluster.CoefficientSystem.Normalized
 public import TauCeti.Algebra.Cluster.ExchangeData.Numerator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized binomial exchange data
 
 Degree-one exchange data for the normalized coefficient system are equivalent to an extended
 exchange matrix and a coefficient in the semifield at each mutable index. The constructor
-`ofNormalizedBinomials` attaches the normalized binomial `(y_k + 1)⁻¹ (1 + y_k T)` to each
-mutable column over `WithZero P`, independently of any scalar realization `φ`. Conversely,
-`normalizedBinomialEquiv` identifies normalized degree-one exchange data with pairs `(B, y)`
-by applying `CoefficientSystem.ofSemifieldBinomialEquiv` (composed with
-`CoefficientSemifield.unitsWithZeroRingEquiv`) column by column, recovering each coefficient as
-the ratio of the linear and constant coefficients of the polynomial before applying `φ`.
+{forward (full := TauCeti.ExchangeData.ofNormalizedBinomials)}`ofNormalizedBinomials` attaches the
+normalized binomial $`(y_k + 1)^{-1} (1 + y_k T)` to each mutable column over
+{forward_lean}`WithZero P`, independently of any scalar realization $`\varphi`. Conversely,
+{forward (full := TauCeti.ExchangeData.normalizedBinomialEquiv)}`normalizedBinomialEquiv` identifies
+normalized degree-one exchange data with pairs $`(B, y)` by applying
+{name (full := TauCeti.CoefficientSystem.ofSemifieldBinomialEquiv)}`CoefficientSystem.ofSemifieldBinomialEquiv`
+(composed with
+{name (full := TauCeti.CoefficientSemifield.unitsWithZeroRingEquiv)}`CoefficientSemifield.unitsWithZeroRingEquiv`)
+column by column, recovering each coefficient as the ratio of the linear and constant coefficients
+of the polynomial before applying $`\varphi`.
 
-This identification intertwines compatible relabeling. The corresponding formal Laurent numerator
-is the sum of the negative-column monomial and the coefficient times the positive-column monomial,
-scaled by the realized inverse of the auxiliary sum of the coefficient and one, and `valueAtOne`
-is that realized inverse times `φ(y_k) + 1`.
+This identification intertwines compatible relabeling. The corresponding formal Laurent numerator is
+the sum of the negative-column monomial and the coefficient times the positive-column monomial,
+scaled by the realized inverse of the auxiliary sum of the coefficient and one, and
+{name}`TauCeti.ExchangeData.IsBinary.valueAtOne` is that realized inverse times $`\varphi(y_k) + 1`.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras I: Foundations*, J. Amer. Math. Soc. 15 (2002), §5.
-* S. Fomin and A. Zelevinsky, *Cluster algebras IV: Coefficients*, Compos. Math. 143 (2007), §2.
+* S. Fomin and A. Zelevinsky, _Cluster algebras I: Foundations_, J. Amer. Math. Soc. 15 (2002), §5.
+* S. Fomin and A. Zelevinsky, _Cluster algebras IV: Coefficients_, Compos. Math. 143 (2007), §2.
 -/
 
 public section
@@ -41,8 +48,9 @@ section Data
 
 variable {P I K : Type*} [CoefficientSemifield P] {row : K ↪ I}
 
-/-- Attach the normalized binomial `(y_k + 1)⁻¹ (1 + y_k T)` to each mutable column of `B`,
-with the auxiliary addition taken in `P`, independently of any scalar realization. -/
+/-- Attach the normalized binomial $`(y_k + 1)^{-1} (1 + y_k T)` to each mutable column of
+{lean}`B`, with the auxiliary addition taken in {lean}`P`, independently of any scalar realization.
+-/
 noncomputable def ofNormalizedBinomials (B : ExchangeMatrix row) (y : K → P) :
     ExchangeData (WithZero P) row where
   exchange := B
@@ -97,8 +105,8 @@ section Realization
 variable {P R I K : Type*} [CoefficientSemifield P] [CommSemiring R] {row : K ↪ I}
   (φ : P →* Rˣ)
 
-/-- Each polynomial of `ofNormalizedBinomials B y` is the normalization of `1 + y_k T` in
-`ofCoefficientSemifield φ`, independently of the scalar map `φ`. -/
+/-- Each polynomial of {lean}`ofNormalizedBinomials B y` is the normalization of $`1 + y_k T` in
+{lean}`ofCoefficientSemifield φ`, independently of the scalar map {lean}`φ`. -/
 theorem ofNormalizedBinomials_polynomial_eq_normalize (B : ExchangeMatrix row) (y : K → P)
     (k : K) :
     (ofNormalizedBinomials B y).polynomial k =
@@ -113,10 +121,11 @@ theorem ofNormalizedBinomials_polynomial_eq_normalize (B : ExchangeMatrix row) (
     rw [ofNormalizedBinomials_polynomial_eq_normalize φ]
     exact (ofCoefficientSemifield φ).isNormalized_normalize _
 
-/-- Every normalized degree-one state is uniquely specified by its extended exchange matrix and
-its coefficient family in `P`. The equivalence applies `CoefficientSystem.ofSemifieldBinomialEquiv`
-(composed with `CoefficientSemifield.unitsWithZeroRingEquiv`) column by column, recovering
-coefficients without applying `φ`. -/
+/-- Every normalized degree-one state is uniquely specified by its extended exchange matrix and its
+coefficient family in {lean}`P`. The equivalence applies
+{name}`CoefficientSystem.ofSemifieldBinomialEquiv` (composed with
+{name}`CoefficientSemifield.unitsWithZeroRingEquiv`) column by column, recovering coefficients
+without applying {lean}`φ`. -/
 noncomputable def normalizedBinomialEquiv :
     ExchangeMatrix row × (K → P) ≃
       {d : ExchangeData (WithZero P) row //
@@ -175,7 +184,7 @@ theorem normalizedBinomialEquiv_symm_reindex {I' K' : Type*} {row' : K' ↪ I'}
     ofNormalizedBinomials_exchange] using reindex_ofNormalizedBinomials B y eI eK h
 
 /-- The normalized binomial exchange numerator uses the realized coefficient and the realized
-inverse normalizer from `P`, with the two monomials of the extended column. -/
+inverse normalizer from {lean}`P`, with the two monomials of the extended column. -/
 theorem exchangeNumerator_ofNormalizedBinomials [Finite I] (B : ExchangeMatrix row) (y : K → P)
     (k : K) :
     (ofNormalizedBinomials B y).exchangeNumerator (ofCoefficientSemifield φ) k =
@@ -188,7 +197,8 @@ theorem exchangeNumerator_ofNormalizedBinomials [Finite I] (B : ExchangeMatrix r
     add_comm, smul_add]
 
 /-- On setting the two monomials to one, the numerator has scalar value
-`φ((y_k + 1)⁻¹) (φ(y_k) + 1)`, with the first sum taken in `P` and the second in `R`. -/
+$`\varphi((y_k + 1)^{-1}) (\varphi(y_k) + 1)`, with the first sum taken in {lean}`P` and the second
+in {lean}`R`. -/
 theorem valueAtOne_ofNormalizedBinomials (B : ExchangeMatrix row) (y : K → P) (k : K) :
     (ofNormalizedBinomials B y).valueAtOne (ofCoefficientSemifield φ) k =
       (φ (y k + 1)⁻¹ : R) * ((φ (y k) : R) + 1) := by

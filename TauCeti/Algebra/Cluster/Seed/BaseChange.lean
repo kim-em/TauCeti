@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Cluster.Seed.ClusterAlgebra
 
+set_option doc.verso true
+
 /-!
 # Base change of cluster algebras
 
@@ -54,10 +56,10 @@ theorem clusterAlgebra_baseChange_ext (s : Seed c row u B)
   · exact hf j
   · exact hi j hj
 
-/-- A `C`-algebra homomorphism out of a base-changed cluster algebra `C ⊗[R] s.clusterAlgebra S`
-into `t.clusterAlgebra S` is surjective once every mutation word from `t` exists from `s` and the
-images of pure tensors `1 ⊗ₜ x` hit all coordinates along matching words; the selected frozen
-inverses are then hit as well. -/
+/-- A {lean}`C`-algebra homomorphism out of a base-changed cluster algebra
+{lean}`C ⊗[R] s.clusterAlgebra S` into {lean}`t.clusterAlgebra S` is surjective once every mutation
+word from {lean}`t` exists from {lean}`s` and the images of pure tensors $`1 \otimes x` hit all
+coordinates along matching words; the selected frozen inverses are then hit as well. -/
 theorem clusterAlgebra_baseChange_surjective_of_words
     {𝕂' : Type*} [CommMonoidWithZero 𝕂'] {c' : CoefficientSystem 𝕂' C} {u' : Cˣ}
     (s : Seed c row u B) (t : Seed c' row u' D) (S : Set {i : I // i ∉ Set.range row})

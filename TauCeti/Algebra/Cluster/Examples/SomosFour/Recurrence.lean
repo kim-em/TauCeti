@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Order.Field.Rat
 
+set_option doc.verso true
+
 /-!
 # The positive rational Somos–4 recurrence
 
@@ -14,7 +16,7 @@ The four initial values are one. Each subsequent value is the sum of two product
 of preceding values, divided by the oldest value in the window. Positivity makes
 this division valid and gives uniqueness even in the multiplied form of the recurrence.
 
-See Fomin–Zelevinsky, *The Laurent Phenomenon*, Example 3.3, for the recurrence.
+See Fomin–Zelevinsky, _The Laurent Phenomenon_, Example 3.3, for the recurrence.
 -/
 
 namespace TauCeti.SomosFour

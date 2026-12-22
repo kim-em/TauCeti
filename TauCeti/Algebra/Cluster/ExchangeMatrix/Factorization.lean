@@ -11,12 +11,15 @@ public import Mathlib.LinearAlgebra.Matrix.RowCol
 
 import TauCeti.LinearAlgebra.Reflection
 
+set_option doc.verso true
+
 /-!
 # Signed factorization of matrix mutation
 
-An extended matrix with `B (row k) k = 0` admits the factorization
-`μₖ(B) = Eε * B * Fε` for either sign `ε = ±1`. Both factors are involutions for every
-integer parameter. The left factor also acts on the lattice of Laurent exponents.
+An extended matrix with $`B(\operatorname{row}(k), k) = 0` admits the factorization
+$`\mu_k(B) = E_\varepsilon \cdot B \cdot F_\varepsilon` for either sign $`\varepsilon = \pm1`. Both
+factors are involutions for every integer parameter. The left factor also acts on the lattice of
+Laurent exponents.
 
 Each matrix product requires only its contracted index to be finite. Even with infinitely
 many rows or columns, mutation preserves cardinal rank and column independence after
@@ -25,7 +28,7 @@ coefficients and arbitrary column vectors.
 
 ## References
 
-* A. Berenstein and A. Zelevinsky, *Quantum cluster algebras*, Advances in Mathematics 195
+* A. Berenstein and A. Zelevinsky, _Quantum cluster algebras_, Advances in Mathematics 195
   (2005), §3, equations (3.2)–(3.4).
 * A. Berenstein, S. Fomin and A. Zelevinsky, *Cluster algebras III: Upper bounds and double
   Bruhat cells*, Duke Mathematical Journal 126 (2005), §1.
@@ -43,8 +46,8 @@ section Left
 
 variable [DecidableEq I]
 
-/-- The left mutation factor `Eε`: the identity with column `row k` replaced by
-`-1` on its diagonal and `[-ε * B i k]₊` elsewhere. -/
+/-- The left mutation factor $`E_\varepsilon`: the identity with column {lean}`row k` replaced by
+$`-1` on its diagonal and $`[-\varepsilon \cdot B(i, k)]_+` elsewhere. -/
 def matrixMutationLeft : Matrix I I ℤ :=
   (1 : Matrix I I ℤ).updateCol (row k) fun i ↦
     if i = row k then -1 else (-ε * B i k)⁺
@@ -83,7 +86,7 @@ theorem matrixMutationLeft_neg :
 
 variable [Fintype I]
 
-/-- Left multiplication by `Eε` negates the selected row and adds a multiple of that row
+/-- Left multiplication by $`E_\varepsilon` negates the selected row and adds a multiple of that row
 to every other row. -/
 theorem matrixMutationLeft_mul_apply {J : Type*} (A : Matrix I J ℤ) (i : I) (j : J) :
     (matrixMutationLeft row B k ε * A) i j =
@@ -130,7 +133,7 @@ noncomputable def latticeMutation [Finite I] : (I →₀ ℤ) →ₗ[ℤ] (I →
   letI := Fintype.ofFinite I
   Matrix.toLin Finsupp.basisSingleOne Finsupp.basisSingleOne (matrixMutationLeft row B k ε)
 
-/-- In the standard basis, signed lattice mutation has matrix `matrixMutationLeft`. -/
+/-- In the standard basis, signed lattice mutation has matrix {name}`matrixMutationLeft`. -/
 theorem toMatrix_latticeMutation [Fintype I] [DecidableEq I] :
     LinearMap.toMatrix Finsupp.basisSingleOne Finsupp.basisSingleOne
         (latticeMutation row B k ε) = matrixMutationLeft row B k ε := by
@@ -177,8 +180,8 @@ section Right
 
 variable [DecidableEq K]
 
-/-- The right mutation factor `Fε`: the identity with row `k` replaced by `-1` on
-its diagonal and `[ε * B (row k) j]₊` elsewhere. -/
+/-- The right mutation factor $`F_\varepsilon`: the identity with row {lean}`k` replaced by $`-1` on
+its diagonal and $`[\varepsilon \cdot B(\operatorname{row}(k), j)]_+` elsewhere. -/
 def matrixMutationRight : Matrix K K ℤ :=
   (1 : Matrix K K ℤ).updateRow k fun j ↦
     if j = k then -1 else (ε * B (row k) j)⁺
@@ -224,7 +227,7 @@ theorem matrixMutationRight_eq_transpose :
 
 variable [Fintype K]
 
-/-- Right multiplication by `Fε` negates the selected column and adds a multiple of that
+/-- Right multiplication by $`F_\varepsilon` negates the selected column and adds a multiple of that
 column to every other column. -/
 theorem mul_matrixMutationRight_apply {J : Type*} (A : Matrix J K ℤ) (i : J) (j : K) :
     (A * matrixMutationRight row B k ε) i j =

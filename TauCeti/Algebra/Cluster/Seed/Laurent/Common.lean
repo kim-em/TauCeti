@@ -12,6 +12,8 @@ import Mathlib.Algebra.Ring.Hom.InjSurj
 import TauCeti.Algebra.Cluster.Seed.CentralPrincipalExtension
 import TauCeti.Algebra.Cluster.Seed.Specialization.Basic
 
+set_option doc.verso true
+
 /-!
 # The rank-free common Laurent phenomenon
 
@@ -22,14 +24,14 @@ of every reachable seed. The chart algebras here invert all frozen coordinates.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras I: Foundations*, Journal of the
+* S. Fomin and A. Zelevinsky, _Cluster algebras I: Foundations_, Journal of the
   American Mathematical Society 15 (2002), Theorem 3.1, for the classical statement.
 * A. Berenstein, S. Fomin and A. Zelevinsky, *Cluster algebras III: Upper bounds and double
   Bruhat cells*, Theorem 1.5 and Corollaries 1.9 and 1.12, for the classical upper-bound
   proof and the use of coefficient extension.
-* A. Berenstein and A. Zelevinsky, *Quantum cluster algebras*, Theorem 5.1 and Corollary 5.2,
+* A. Berenstein and A. Zelevinsky, _Quantum cluster algebras_, Theorem 5.1 and Corollary 5.2,
   for the passage from upper-bound invariance to Laurent membership in the quantum case.
-* S. Fomin and A. Zelevinsky, *Cluster algebras IV: Coefficients*, Remark 3.2, for the
+* S. Fomin and A. Zelevinsky, _Cluster algebras IV: Coefficients_, Remark 3.2, for the
   identity block that the central principal extension replaces by the degree diagonal.
 * L. Bai, X. Chen, M. Ding and F. Xu, *Generalized quantum cluster algebras: The Laurent
   phenomenon and upper bounds*, Theorems 3.1 and 4.9, for the polynomial exchange case.
@@ -73,7 +75,7 @@ private theorem exists_simultaneousPath_centralPrincipalExtension [IsDomain R] [
   exact ⟨b₀, ha₀.trans hb₀.step.reachable,
     .tail hpath (simultaneousMutationStepWithin_iff.mpr ⟨k, hb₀, hab, hmem⟩)⟩
 
-/-- **Common Laurent phenomenon** (rank-free): for any seed of any coefficient system in a
+/-- *Common Laurent phenomenon* (rank-free): for any seed of any coefficient system in a
 division ring, every coordinate of every reachable seed lies in the initial chart algebra
 with all frozen coordinates inverted. -/
 theorem Reachable.coordinate_mem_chartAlgebra {s t : Seed c row u D}
@@ -125,7 +127,7 @@ theorem existsUnique_monomial_laurentExpansion (s : Seed c row u D)
   rw [chartAlgebra_univ_eq_range] at hmem
   exact s.chart.eval_injective.existsUnique_of_mem_range hmem
 
-/-- **Common Laurent theorem**: every coordinate of a reachable seed has a finite Laurent
+/-- *Common Laurent theorem*: every coordinate of a reachable seed has a finite Laurent
 expansion in the initial based quantum torus. -/
 theorem exists_laurentExpansion (s : Seed c row u D)
     {t : Seed c row u D} (ht : s.Reachable t) (i : I) :

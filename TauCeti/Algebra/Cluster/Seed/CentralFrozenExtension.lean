@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Cluster.Seed.Mutation
 public import TauCeti.LinearAlgebra.Matrix.FinsuppBilinForm
 
+set_option doc.verso true
+
 /-!
 # Central frozen extensions of seeds
 

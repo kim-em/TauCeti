@@ -11,6 +11,9 @@ import Mathlib.Tactic.NoncommRing
 import TauCeti.Algebra.Cluster.OneExchange.Independence
 import TauCeti.Algebra.Cluster.Replacement
 import TauCeti.Algebra.Cluster.Seed.ChartAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Replacement in interacting polynomial seed exchanges
@@ -24,13 +27,13 @@ exchange powers and the powers of the leading term is divisible on the left by t
 coordinate after clearing the first coordinate's denominator.
 
 The resulting membership theorem is
-`Seed.IsMutation.exchangeElement_mem_of_matrix_row_pos`.
+{forward (full := TauCeti.Seed.IsMutation.exchangeElement_mem_of_matrix_row_pos)}`Seed.IsMutation.exchangeElement_mem_of_matrix_row_pos`.
 
 ## References
 
-* A. Berenstein and A. Zelevinsky, *Quantum cluster algebras*, Lemma 5.8, for binary
+* A. Berenstein and A. Zelevinsky, _Quantum cluster algebras_, Lemma 5.8, for binary
   exchange. The coefficient propagation for polynomial exchanges follows
-  T. Nakanishi, *Structure of seeds in generalized cluster algebras*, §2.
+  T. Nakanishi, _Structure of seeds in generalized cluster algebras_, §2.
 -/
 
 public section
@@ -383,8 +386,8 @@ private theorem exists_replacementMultiplier (h : p.IsMutation k q)
   rw [hφ]
   exact leading_substitution h hp hl
 
-/-- The coefficient and divisibility identities needed for polynomial replacement in direction `j`
-after mutating at `k`. -/
+/-- The coefficient and divisibility identities needed for polynomial replacement in direction
+{lean}`j` after mutating at {lean}`k`. -/
 private structure IsReplacementData
     (p q : Seed (CoefficientSystem.trivial R) row u D) (k j : K) (φ : D) (c d : ℕ → D) :
     Prop where
@@ -450,9 +453,9 @@ private theorem exists_replacementCoefficients (h : p.IsMutation k q)
           rw [← pow_sub_mul_pow g hN, mul_assoc (g ^ (N - n)) (g ^ n), mul_assoc (g ^ n), hex]
           simp only [mul_assoc]
 
-/-- When the matrix entry at `(row k, j)` is positive, the exchange in direction `j` after
-mutation at `k` belongs to every subalgebra containing `X'_k`, `X'_j`, `X_j` and the normalized
-monomials avoiding both mutable rows. Here the primed coordinates are the individual
+/-- When the matrix entry at {lean}`(row k, j)` is positive, the exchange in direction {lean}`j`
+after mutation at {lean}`k` belongs to every subalgebra containing $`X'_k`, $`X'_j`, $`X_j` and the
+normalized monomials avoiding both mutable rows. Here the primed coordinates are the individual
 exchanges of the original seed. -/
 theorem IsMutation.exchangeElement_mem_of_matrix_row_pos (h : p.IsMutation k q)
     (hp : 0 < p.state.exchange.matrix (row k) j) (H : Subalgebra R D)

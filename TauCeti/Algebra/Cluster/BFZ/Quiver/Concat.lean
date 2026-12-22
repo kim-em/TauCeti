@@ -14,9 +14,10 @@ set_option doc.verso true
 /-!
 # Concatenation and subword mutation localization for BFZ quivers
 
-Amalgamating the BFZ quivers $`Q(w_1)` and $`Q(w_2)` along the shared boundary
-`w₁.bfzRightBoundary i` and `w₂.bfzLeftBoundary i` and defrosting the internal boundary vertices
-yields $`Q(w_1 ++ w_2)`.
+Amalgamating the BFZ quivers $`Q(w_1)` and $`Q(w_2)` along the shared boundary, identifying
+the right boundary vertex {name}`List.bfzRightBoundary` of $`w_1` of each colour $`i` with the left
+boundary vertex {name}`List.bfzLeftBoundary` of $`w_2` of colour $`i`, and defrosting the internal
+boundary vertices yields $`Q(w_1 ++ w_2)`.
 
 Decomposing a word as $`u ++ v ++ t` identifies $`Q(u ++ v ++ t)` with the defrosting of the triple
 amalgamation of $`Q(u)`, $`Q(v)`, and $`Q(t)`. By
@@ -286,7 +287,7 @@ theorem mem_range_bfzAppendExchangeableEmb_iff (w₁ w₂ : List (I ⊕ I))
     · exact ⟨⟨true, k⟩, (bfzAppendExchangeableEmb_true w₁ w₂ k).trans hk⟩
 
 /-- Amalgamate weighted ice quivers on {lean}`w₁` and {lean}`w₂` along the shared boundary, keeping
-the colour-determined weights `fun v ↦ s v.color`. -/
+the colour-determined weights $`v \mapsto s(\operatorname{color}(v))`. -/
 noncomputable def bfzAppendAmalgamate (w₁ w₂ : List (I ⊕ I)) {s : I → ℤ} (hs : ∀ i, 0 < s i)
     (q₁ : WeightedIceQuiver w₁.bfzExchangeableEmb)
     (q₂ : WeightedIceQuiver w₂.bfzExchangeableEmb)

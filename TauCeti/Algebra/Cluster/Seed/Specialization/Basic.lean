@@ -12,15 +12,17 @@ public import TauCeti.Algebra.QuantumTorus.Specialization
 
 import TauCeti.Algebra.Cluster.BasedChart.Subalgebra
 
+set_option doc.verso true
+
 /-!
 # Specialization of seeds
 
-Given a central frozen extension `t` of `s` and algebra maps `f : A →ₐ[R] D` and `g : A →ₐ[R] B`
-from a common source algebra `A` with `f` injective, specialization transports paired
-representatives of the coordinates along simultaneous mutations whenever each new extended
-coordinate lies in `f.range`. In particular, finite Laurent representatives in the initial
-extended quantum torus specialize to the corresponding coordinates of the original seed along
-any such path via `TauCeti.BasedChart.specializeFrozen`.
+Given a central frozen extension $`t` of $`s` and $`R`-algebra maps $`f` and $`g` from a
+common source algebra $`A` to $`D` and to $`B` respectively, with $`f` injective, specialization
+transports paired representatives of the coordinates along simultaneous mutations whenever each new
+extended coordinate lies in {name}`AlgHom.range` of $`f`. In particular, finite Laurent
+representatives in the initial extended quantum torus specialize to the corresponding coordinates of
+the original seed along any such path via {name}`TauCeti.BasedChart.specializeFrozen`.
 
 Evaluating the Laurent parameter at one sends the finite Laurent representative of an
 exchange element to the classical exchange element in any chart of the specialized
@@ -41,14 +43,14 @@ local notation "π" => Finsupp.lcomapDomain (R := ℤ) Sum.inl Sum.inl_injective
 attribute [local simp] Finsupp.comapDomain_single Finsupp.comapDomain_single_of_notMem_range
 
 /-- One simultaneous mutation step of an extended seed and an original seed in the same
-mutable direction, with the new extended coordinate lying in `S`. -/
+mutable direction, with the new extended coordinate lying in {lean}`S`. -/
 def SimultaneousMutationStepWithin [DecidableEq K] (S : Set D)
     (p q : Seed c (row.trans (Function.Embedding.inl : I ↪ I ⊕ J)) u D × Seed c row u B) :
     Prop :=
   ∃ k : K, p.1.IsMutation k q.1 ∧ p.2.IsMutation k q.2 ∧ p.1.exchangeElement k ∈ S
 
 /-- A restricted simultaneous mutation step mutates both seeds in a common direction whose
-new extended coordinate lies in `S`. -/
+new extended coordinate lies in {lean}`S`. -/
 theorem simultaneousMutationStepWithin_iff [DecidableEq K] {S : Set D}
     {p q : Seed c (row.trans (Function.Embedding.inl : I ↪ I ⊕ J)) u D × Seed c row u B} :
     SimultaneousMutationStepWithin S p q ↔
@@ -108,9 +110,10 @@ private theorem IsCentralFrozenExtension.exchangeNumerator_mem_range
   intro i hi
   exact (not_lt_of_ge (t.state.exchangeExponent_add_single_nonneg k l i) hi).elim
 
-/-- Given algebra maps `f : A →ₐ[R] D` and `g : A →ₐ[R] B` from a common source algebra
-with `f` injective and paired representatives in `A` for all current coordinates of `t` and
-`s`, any `a : A` with `f a = t.exchangeElement k` satisfies `g a = s.exchangeElement k`. -/
+/-- Given algebra maps {lean}`f : A →ₐ[R] D` and {lean}`g : A →ₐ[R] B` from a common source algebra
+with {lean}`f` injective and paired representatives in {lean}`A` for all current coordinates of
+{lean}`t` and {lean}`s`, any $`a : A` with {lean}`f a = t.exchangeElement k` satisfies
+{lean}`g a = s.exchangeElement k`. -/
 theorem IsCentralFrozenExtension.specialize_exchangeElement
     (h : t.IsCentralFrozenExtension s) (hf : Function.Injective f) (k : K)
     (hcoord : ∀ i : I ⊕ J, ∃ a : A,
@@ -133,10 +136,10 @@ theorem IsCentralFrozenExtension.specialize_exchangeElement
   exact (s.chart.monomial (Finsupp.single (row k) 1)).isUnit.mul_right_cancel key
 
 variable [DecidableEq K] in
-/-- Given algebra maps `f : A →ₐ[R] D` and `g : A →ₐ[R] B` from a common source algebra
-with `f` injective, paired representatives in `A` for the current coordinates propagate
-across simultaneous mutation whenever the new extended coordinate `t.exchangeElement k`
-lies in `f.range`. -/
+/-- Given algebra maps {lean}`f : A →ₐ[R] D` and {lean}`g : A →ₐ[R] B` from a common source algebra
+with {lean}`f` injective, paired representatives in {lean}`A` for the current coordinates propagate
+across simultaneous mutation whenever the new extended coordinate {lean}`t.exchangeElement k`
+lies in {lean}`f.range`. -/
 theorem IsCentralFrozenExtension.specialize_coordinates_of_mutation
     (h : t.IsCentralFrozenExtension s) (hf : Function.Injective f) {k : K}
     (ht : t.IsMutation k t') (hs : s.IsMutation k s')
@@ -163,11 +166,12 @@ theorem IsCentralFrozenExtension.specialize_coordinates_of_mutation
     exact hcoord i
 
 variable [DecidableEq K] in
-/-- Given algebra maps `f : A →ₐ[R] D` and `g : A →ₐ[R] B` from a fixed source algebra `A`
-with `f` injective and paired representatives in `A` for the starting coordinates of `t` and
-`s`, along any simultaneous mutation path whose new extended coordinates at each step lie
-in `f.range`, every `a : A` with `f a` equal to an endpoint coordinate of `t'` maps under
-`g` to the corresponding endpoint coordinate of `s'`. -/
+/-- Given algebra maps {lean}`f : A →ₐ[R] D` and {lean}`g : A →ₐ[R] B` from a fixed source algebra
+{lean}`A` with {lean}`f` injective and paired representatives in {lean}`A` for the starting
+coordinates of {lean}`t` and {lean}`s`, along any simultaneous mutation path whose new extended
+coordinates at each step lie in {lean}`f.range`, every $`a : A` with {lean}`f a` equal to an
+endpoint coordinate of {lean}`t'` maps under {lean}`g` to the corresponding endpoint coordinate of
+{lean}`s'`. -/
 theorem IsCentralFrozenExtension.specialize_coordinates_of_path
     (h : t.IsCentralFrozenExtension s) (hf : Function.Injective f)
     (hcoord : ∀ i : I ⊕ J, ∃ a : A,
@@ -202,9 +206,9 @@ variable {s s' : Seed c row u B}
   [DecidableEq K]
 
 /-- Along a simultaneous mutation path whose new extended coordinates at each step lie in
-the range of `t.chart.eval`, specializing any element of the initial extended quantum torus
-representing an endpoint coordinate of `t'` via `s.chart.specializeFrozen h.form_eq`
-recovers the corresponding endpoint coordinate of `s'`. -/
+the range of {lean}`t.chart.eval`, specializing any element of the initial extended quantum torus
+representing an endpoint coordinate of {lean}`t'` via {lean}`s.chart.specializeFrozen h.form_eq`
+recovers the corresponding endpoint coordinate of {lean}`s'`. -/
 theorem IsCentralFrozenExtension.specializeFrozen_coordinates_of_path
     (h : t.IsCentralFrozenExtension s)
     (hw : Relation.ReflTransGen

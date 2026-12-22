@@ -7,41 +7,47 @@ module
 
 public import TauCeti.Algebra.Cluster.ExchangeMatrix.Mutation.Basic
 public import TauCeti.Geometry.ScatteringDiagram.SkewLattice.Transvection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lattice seeds and their signed mutation
 
-A *lattice seed* in a `TauCeti.SkewLatticeDatum` `(N, N_uf, N°, {-, -})` is an indexed family
-`e : K → N_uf` of mutable vectors together with positive integer weights `d_k` such that
-`d_k e_k ∈ N°`. The family may be linearly dependent, may contain repetitions and need not
-span `N_uf`. Its exchange matrix `ε_ij = {e_i, e_j} d_j` has integer entries, and the weights
-`(d_i)` are a skew-symmetrizer of it.
+A _lattice seed_ in a {name}`TauCeti.SkewLatticeDatum` $`(N, N_{\mathrm{uf}}, N^\circ, \{-, -\})` is
+an indexed family $`e : K \to N_{\mathrm{uf}}` of mutable vectors together with positive integer
+weights $`d_k` such that $`d_k e_k \in N^\circ`. The family may be linearly dependent, may contain
+repetitions and need not span $`N_{\mathrm{uf}}`. Its exchange matrix
+$`\varepsilon_{ij} = \{e_i, e_j\} d_j` has integer entries, and the weights $`(d_i)` are a
+skew-symmetrizer of it.
 
-For a direction `k` and a sign `σ = ±1`, the *signed mutation* `μ_k^σ` replaces `e_k` by `-e_k`
-and `e_i` by `e_i + [σ ε_ik]₊ e_k` for `i ≠ k`, keeping the weights. We prove that
+For a direction $`k` and a sign $`\sigma = \pm1`, the _signed mutation_ $`\mu_k^{\sigma}` replaces
+$`e_k` by $`-e_k` and $`e_i` by $`e_i + [\sigma \varepsilon_{ik}]_+ e_k` for $`i \ne k`, keeping the
+weights. We prove that
 
 * mutation preserves the lattice conditions (it is a lattice seed again);
-* the exchange matrix of `μ_k^σ s` is the matrix mutation of the exchange matrix of `s`, for
-  either sign (`TauCeti.SkewLatticeDatum.LatticeSeed.exchangeMatrix_mutation`);
-* `μ_k^{-σ}` is inverse to `μ_k^σ` (`TauCeti.SkewLatticeDatum.LatticeSeed.mutation_mutation_neg`);
+* the exchange matrix of $`\mu_k^{\sigma} s` is the matrix mutation of the exchange matrix of $`s`,
+  for either sign ({forward}`TauCeti.SkewLatticeDatum.LatticeSeed.exchangeMatrix_mutation`);
+* $`\mu_k^{-\sigma}` is inverse to $`\mu_k^{\sigma}`
+  ({forward}`TauCeti.SkewLatticeDatum.LatticeSeed.mutation_mutation_neg`);
 * mutating twice with the same sign is the image of the seed under the automorphism
-  `n ↦ n + σ {n, e_k} d_k e_k` of the fixed lattice datum, a transvection
-  (`TauCeti.SkewLatticeDatum.LatticeSeed.mutation_mutation_eq_map_transvection`).
+  $`n \mapsto n + \sigma \{n, e_k\} d_k e_k` of the fixed lattice datum, a transvection
+  ({forward}`TauCeti.SkewLatticeDatum.LatticeSeed.mutation_mutation_eq_map_transvection`).
 
-Seed isomorphisms (`TauCeti.SkewLatticeDatum.LatticeSeed.Iso`) are isomorphisms of skew lattice
-data together with a relabelling of the index type carrying the mutable family and its weights
-to their counterparts; they preserve exchange matrices and commute with mutation.
+Seed isomorphisms ({forward}`TauCeti.SkewLatticeDatum.LatticeSeed.Iso`) are isomorphisms of skew
+lattice data together with a relabelling of the index type carrying the mutable family and its
+weights to their counterparts; they preserve exchange matrices and commute with mutation.
 
 The lattice seeds of Gross, Hacking, Keel and Kontsevich are finite families. Nothing here
 uses finiteness of the index type, so it is not assumed.
 
 ## References
 
-* M. Gross, P. Hacking and S. Keel, *Birational geometry of cluster algebras*, Algebraic
+* M. Gross, P. Hacking and S. Keel, _Birational geometry of cluster algebras_, Algebraic
   Geometry 2 (2015), §2, (2.3)–(2.4).
-* M. Gross, P. Hacking, S. Keel and M. Kontsevich, *Canonical bases for cluster algebras*,
+* M. Gross, P. Hacking, S. Keel and M. Kontsevich, _Canonical bases for cluster algebras_,
   J. Amer. Math. Soc. 31 (2018), §1.3 and Appendix A.
-* V. V. Fock and A. B. Goncharov, *Cluster ensembles, quantization and the dilogarithm*,
+* V. V. Fock and A. B. Goncharov, _Cluster ensembles, quantization and the dilogarithm_,
   Ann. Sci. Éc. Norm. Supér. 42 (2009), §1.2.
 -/
 
@@ -53,17 +59,18 @@ namespace TauCeti.SkewLatticeDatum
 
 variable {N : Type*} [AddCommGroup N] [Module.Finite ℤ N] [Module.Free ℤ N]
 
-/-- A *lattice seed* of a skew lattice datum `d`, indexed by `K`: a family `e : K → N_uf` of
-mutable vectors with positive integer weights `d_k` such that `d_k e_k ∈ N°`. The family may be
-dependent, may repeat vectors and need not span `N_uf`. -/
+/-- A _lattice seed_ of a skew lattice datum {lean}`d`, indexed by {lean}`K`: a family
+$`e : K \to N_{\mathrm{uf}}` of mutable vectors with positive integer weights $`d_k` such that
+$`d_k e_k \in N^\circ`. The family may be dependent, may repeat vectors and need not span
+$`N_{\mathrm{uf}}`. -/
 structure LatticeSeed (d : SkewLatticeDatum N) (K : Type*) where
-  /-- The mutable vectors `e_k ∈ N_uf`. -/
+  /-- The mutable vectors $`e_k \in N_{\mathrm{uf}}`. -/
   vec : K → d.unfrozen
-  /-- The weights `d_k`. -/
+  /-- The weights $`d_k`. -/
   weight : K → ℕ
   /-- The weights are positive. -/
   weight_pos : ∀ k, 0 < weight k
-  /-- Each weighted vector `d_k e_k` lies in `N°`. -/
+  /-- Each weighted vector $`d_k e_k` lies in $`N^\circ`. -/
   weight_smul_mem : ∀ k, weight k • (vec k : N) ∈ d.dualSublattice
 
 namespace LatticeSeed
@@ -81,25 +88,25 @@ theorem ext {s t : d.LatticeSeed K} (hv : s.vec = t.vec) (hw : s.weight = t.weig
 
 variable (s : d.LatticeSeed K)
 
-/-- Each weighted vector `d_k e_k` lies in `N°`, with the weight acting as an integer. -/
+/-- Each weighted vector $`d_k e_k` lies in $`N^\circ`, with the weight acting as an integer. -/
 theorem intCast_weight_smul_mem (k : K) : (s.weight k : ℤ) • (s.vec k : N) ∈ d.dualSublattice := by
   simpa only [natCast_zsmul] using s.weight_smul_mem k
 
-/-- The weighted vector `d_k e_k` as an element of `N_uf ∩ N°`. -/
+/-- The weighted vector $`d_k e_k` as an element of $`N_{\mathrm{uf}} \cap N^\circ`. -/
 def weightedVec (k : K) : ↥(d.unfrozen ⊓ d.dualSublattice) :=
   ⟨s.weight k • (s.vec k : N), nsmul_mem (s.vec k).property _, s.weight_smul_mem k⟩
 
-/-- The underlying vector of `weightedVec`. -/
+/-- The underlying vector of {name}`weightedVec`. -/
 @[simp]
 theorem coe_weightedVec (k : K) : (s.weightedVec k : N) = s.weight k • (s.vec k : N) :=
   (rfl)
 
-/-- The *exchange matrix* `ε_ij = {e_i, e_j} d_j` of a lattice seed. Its entries are integers
-since `e_i ∈ N_uf` and `d_j e_j ∈ N°`. -/
+/-- The _exchange matrix_ $`\varepsilon_{ij} = \{e_i, e_j\} d_j` of a lattice seed. Its entries are
+integers since $`e_i \in N_{\mathrm{uf}}` and $`d_j e_j \in N^\circ`. -/
 def exchangeMatrix : Matrix K K ℤ :=
   Matrix.of fun i j ↦ d.integralFlip (s.weightedVec j) (s.vec i)
 
-/-- The entries of the exchange matrix are `ε_ij = {e_i, e_j} d_j`. -/
+/-- The entries of the exchange matrix are $`\varepsilon_{ij} = \{e_i, e_j\} d_j`. -/
 @[simp]
 theorem intCast_exchangeMatrix_apply (i j : K) :
     (s.exchangeMatrix i j : ℚ) = d.form (s.vec i) (s.vec j) * s.weight j := by
@@ -110,7 +117,8 @@ theorem intCast_exchangeMatrix_apply (i j : K) :
 theorem exchangeMatrix_apply_self (k : K) : s.exchangeMatrix k k = 0 :=
   Int.cast_injective (α := ℚ) (by simp)
 
-/-- The weights `(d_i)` skew-symmetrize the exchange matrix: `d_i ε_ij = -d_j ε_ji`. -/
+/-- The weights $`(d_i)` skew-symmetrize the exchange matrix:
+$`d_i \varepsilon_{ij} = -d_j \varepsilon_{ji}`. -/
 theorem isSkewSymmetrizer_exchangeMatrix :
     s.exchangeMatrix.IsSkewSymmetrizer fun k ↦ (s.weight k : ℤ) where
   pos k := Int.natCast_pos.mpr (s.weight_pos k)
@@ -120,7 +128,8 @@ theorem isSkewSymmetrizer_exchangeMatrix :
     rw [intCast_exchangeMatrix_apply, intCast_exchangeMatrix_apply, d.form_skew (s.vec i : N)]
     ring
 
-/-- `d_i [σ ε_ik]₊ = d_k [-σ ε_ki]₊`, which makes the mutated weighted vectors lie in `N°`. -/
+/-- $`d_i [\sigma \varepsilon_{ik}]_+ = d_k [-\sigma \varepsilon_{ki}]_+`, which makes the mutated
+weighted vectors lie in $`N^\circ`. -/
 private theorem weight_mul_posPart (σ : ℤˣ) (i k : K) :
     (s.weight i : ℤ) * ((σ : ℤ) * s.exchangeMatrix i k)⁺ =
       s.weight k * (-((σ : ℤ) * s.exchangeMatrix k i))⁺ := by
@@ -132,7 +141,8 @@ section Mutation
 
 variable [DecidableEq K]
 
-/-- The mutated vectors `e_k ↦ -e_k` and `e_i ↦ e_i + [σ ε_ik]₊ e_k` for `i ≠ k`. -/
+/-- The mutated vectors $`e_k \mapsto -e_k` and $`e_i \mapsto e_i + [\sigma \varepsilon_{ik}]_+ e_k`
+for $`i \ne k`. -/
 private def mutationVec (k : K) (σ : ℤˣ) (i : K) : d.unfrozen :=
   if i = k then -s.vec k else s.vec i + ((σ : ℤ) * s.exchangeMatrix i k)⁺ • s.vec k
 
@@ -150,8 +160,9 @@ private theorem weight_smul_mutationVec_mem (k : K) (σ : ℤˣ) (i : K) :
     rw [← natCast_zsmul, h']
     exact d.dualSublattice.smul_mem _ (s.intCast_weight_smul_mem k)
 
-/-- The *signed mutation* `μ_k^σ` of a lattice seed in direction `k` with sign `σ = ±1`:
-`e_k ↦ -e_k` and `e_i ↦ e_i + [σ ε_ik]₊ e_k` for `i ≠ k`, keeping the weights. -/
+/-- The _signed mutation_ $`\mu_k^{\sigma}` of a lattice seed in direction {lean}`k` with sign
+$`\sigma = \pm1`: $`e_k \mapsto -e_k` and $`e_i \mapsto e_i + [\sigma \varepsilon_{ik}]_+ e_k` for
+$`i \ne k`, keeping the weights. -/
 def mutation (k : K) (σ : ℤˣ) : d.LatticeSeed K where
   vec := s.mutationVec k σ
   weight := s.weight
@@ -160,12 +171,13 @@ def mutation (k : K) (σ : ℤˣ) : d.LatticeSeed K where
 
 variable (k : K) (σ : ℤˣ)
 
-/-- Mutation in direction `k` negates `e_k`. -/
+/-- Mutation in direction {lean}`k` negates $`e_k`. -/
 @[simp]
 theorem mutation_vec_self : (s.mutation k σ).vec k = -s.vec k := by
   simp [mutation, mutationVec]
 
-/-- Mutation in direction `k` sends `e_i` to `e_i + [σ ε_ik]₊ e_k` for `i ≠ k`. -/
+/-- Mutation in direction {lean}`k` sends $`e_i` to $`e_i + [\sigma \varepsilon_{ik}]_+ e_k` for
+$`i \ne k`. -/
 theorem mutation_vec_of_ne {i : K} (hi : i ≠ k) :
     (s.mutation k σ).vec i = s.vec i + ((σ : ℤ) * s.exchangeMatrix i k)⁺ • s.vec k := by
   simp [mutation, mutationVec, hi]
@@ -175,7 +187,7 @@ theorem mutation_vec_of_ne {i : K} (hi : i ≠ k) :
 theorem mutation_weight : (s.mutation k σ).weight = s.weight :=
   (rfl)
 
-/-- Mutation in direction `k` negates the column `k` of the exchange matrix. -/
+/-- Mutation in direction {lean}`k` negates the column {lean}`k` of the exchange matrix. -/
 @[simp]
 theorem exchangeMatrix_mutation_apply_right_self (i : K) :
     (s.mutation k σ).exchangeMatrix i k = -s.exchangeMatrix i k := by
@@ -184,7 +196,7 @@ theorem exchangeMatrix_mutation_apply_right_self (i : K) :
   · simp
   simp [mutation_vec_of_ne _ _ _ hi]
 
-/-- Mutation in direction `k` negates the row `k` of the exchange matrix. -/
+/-- Mutation in direction {lean}`k` negates the row {lean}`k` of the exchange matrix. -/
 @[simp]
 theorem exchangeMatrix_mutation_apply_left_self (j : K) :
     (s.mutation k σ).exchangeMatrix k j = -s.exchangeMatrix k j := by
@@ -292,14 +304,15 @@ theorem map_mutation [DecidableEq K] (k : K) (σ : ℤˣ) :
 
 end Map
 
-/-- An integer multiple of a weighted vector `d_k e_k` lies in `N°`. -/
+/-- An integer multiple of a weighted vector $`d_k e_k` lies in $`N^\circ`. -/
 theorem mul_weight_smul_mem (c : ℤ) (k : K) :
     (c * s.weight k) • (s.vec k : N) ∈ d.dualSublattice := by
   rw [mul_smul]
   exact d.dualSublattice.smul_mem c (s.intCast_weight_smul_mem k)
 
-/-- Mutating twice in direction `k` with the same sign `σ` is the image of the seed under the
-transvection `n ↦ n + σ {n, e_k} d_k e_k` of the fixed skew lattice datum. -/
+/-- Mutating twice in direction {lean}`k` with the same sign {lean}`σ` is the image of the seed
+under the transvection $`n \mapsto n + \sigma \{n, e_k\} d_k e_k` of the fixed skew lattice datum.
+-/
 theorem mutation_mutation_eq_map_transvection [DecidableEq K] (k : K) (σ : ℤˣ) :
     (s.mutation k σ).mutation k σ =
       s.map (d.transvection (s.vec k) (σ * s.weight k) (s.mul_weight_smul_mem σ k)).toHom := by
@@ -330,7 +343,7 @@ variable {N₁ N₂ N₃ : Type*}
   {d₁ : SkewLatticeDatum N₁} {d₂ : SkewLatticeDatum N₂} {d₃ : SkewLatticeDatum N₃}
   {K₁ K₂ K₃ : Type*}
 
-/-- An *isomorphism of lattice seeds*: an isomorphism of skew lattice data together with a
+/-- An _isomorphism of lattice seeds_: an isomorphism of skew lattice data together with a
 relabelling of the index types carrying the mutable vectors and their weights to their
 counterparts. -/
 structure Iso (s₁ : d₁.LatticeSeed K₁) (s₂ : d₂.LatticeSeed K₂) where
@@ -458,13 +471,13 @@ def isoMap (s : d₁.LatticeSeed K₁) (e : d₁.Equiv d₂) : s.Iso (s.map e.to
   apply_vec _ := (e.toHom_apply _).symm
   weight_relabel _ := rfl
 
-/-- The datum isomorphism of `isoMap` is the given datum isomorphism. -/
+/-- The datum isomorphism of {name}`isoMap` is the given datum isomorphism. -/
 @[simp]
 theorem isoMap_datumEquiv (s : d₁.LatticeSeed K₁) (e : d₁.Equiv d₂) :
     (s.isoMap e).datumEquiv = e :=
   (rfl)
 
-/-- The relabelling of `isoMap` is the identity. -/
+/-- The relabelling of {name}`isoMap` is the identity. -/
 @[simp]
 theorem isoMap_relabel (s : d₁.LatticeSeed K₁) (e : d₁.Equiv d₂) :
     (s.isoMap e).relabel = _root_.Equiv.refl K₁ :=

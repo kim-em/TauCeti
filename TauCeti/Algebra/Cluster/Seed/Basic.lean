@@ -9,29 +9,32 @@ public import TauCeti.Algebra.Cluster.BasedChart.Basic
 public import TauCeti.Algebra.Cluster.ExchangeData.Numerator
 public import TauCeti.Algebra.Cluster.ExchangeMatrix.Compatibility
 public import Mathlib.LinearAlgebra.Finsupp.VectorSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compatible seeds and exchange elements
 
-A `Seed` combines normalized exchange data, an alternating integral form compatible
-with its extended matrix, and a faithful based chart. The compatibility weights can
-vanish; they are separate from the positive symmetrizer of the exchange matrix.
-The ambient algebra is only a semiring algebra: invertibility of exchange elements
-is a further condition, rather than part of the chart or the seed data.
-The form matrix also defines an alternating form in the function-space presentation.
+A {forward (full := TauCeti.Seed)}`Seed` combines normalized exchange data, an alternating integral
+form compatible with its extended matrix, and a faithful based chart. The compatibility weights can
+vanish; they are separate from the positive symmetrizer of the exchange matrix. The ambient algebra
+is only a semiring algebra: invertibility of exchange elements is a further condition, rather than
+part of the chart or the seed data. The form matrix also defines an alternating form in the
+function-space presentation.
 
-`Seed.exchangeElement` is the finite sum of normalized monomials specified by the
-exchange polynomial. A nonzero extended column guarantees that this element is
-nonzero over any nontrivial scalar semiring. A zero column instead gives the scalar
+{forward (full := TauCeti.Seed.exchangeElement)}`Seed.exchangeElement` is the finite sum of
+normalized monomials specified by the exchange polynomial. A nonzero extended column guarantees that
+this element is nonzero over any nontrivial scalar semiring. A zero column instead gives the scalar
 value of the exchange polynomial at one times the inverse coordinate monomial.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras I: Foundations*, Journal of the
+* S. Fomin and A. Zelevinsky, _Cluster algebras I: Foundations_, Journal of the
   American Mathematical Society 15 (2002), §2.
-* A. Berenstein and A. Zelevinsky, *Quantum cluster algebras*, Advances in Mathematics
+* A. Berenstein and A. Zelevinsky, _Quantum cluster algebras_, Advances in Mathematics
   195 (2005), §4.
-* T. Nakanishi, *Structure of seeds in generalized cluster algebras*, Pacific Journal
+* T. Nakanishi, _Structure of seeds in generalized cluster algebras_, Pacific Journal
   of Mathematics 277 (2015), §2.
 -/
 
@@ -188,7 +191,7 @@ theorem ext_coordinate {s t : Seed c row u B} (hstate : s.state = t.state)
   apply BasedChart.ext_coordinate Finsupp.basisSingleOne
   simpa only [BasedChart.coordinate_def, Finsupp.coe_basisSingleOne] using hcoordinate
 
-/-- The exchange element in direction `k`, expressed in normalized chart monomials. -/
+/-- The exchange element in direction {lean}`k`, expressed in normalized chart monomials. -/
 noncomputable def exchangeElement (s : Seed c row u B) (k : K) : B :=
   ∑ l ∈ Finset.range ((s.state.polynomial k).degree + 1),
     c.toScalar ((s.state.polynomial k).coeff l) •

@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Cluster.ExchangeMatrix.RankTwo.Basic
 public import TauCeti.LinearAlgebra.RootSystem.FiniteType.Basic
 
+set_option doc.verso true
+
 /-!
 # Finite-type Cartan companions in rank at most two
 
@@ -19,7 +21,7 @@ exactly when every matrix in that class satisfies the bound.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras II: Finite type classification*,
+* S. Fomin and A. Zelevinsky, _Cluster algebras II: Finite type classification_,
   Inventiones Mathematicae 154 (2003), §1, Theorem 1.8.
 -/
 

@@ -10,17 +10,19 @@ public import Mathlib.LinearAlgebra.Matrix.Notation
 public import Mathlib.Algebra.Group.Fin.Basic
 import Mathlib.Tactic.FinCases
 
+set_option doc.verso true
+
 /-!
 # Periodic matrix mutation for Somos–4
 
-The mutable indices are cyclically ordered in `Fin 4`. Under successive mutations at
-`0, 1, 2, 3, …`, each exchange matrix is obtained from the initial one by rotating both
+The mutable indices are cyclically ordered in {lean}`Fin 4`. Under successive mutations at
+$`0, 1, 2, 3, \ldots`, each exchange matrix is obtained from the initial one by rotating both
 indices. In the next exchange column, the entry at the mutated index is zero, the two
 neighboring entries are one, and the opposite entry is minus two. The positive and negative
 parts of this column give natural exponents one and two in the two monomials of the
 Somos–4 exchange numerator.
 
-See Fomin and Zelevinsky, *The Laurent phenomenon*, Example 3.3, for the recurrence.
+See Fomin and Zelevinsky, _The Laurent phenomenon_, Example 3.3, for the recurrence.
 -/
 
 public section
@@ -62,7 +64,7 @@ private theorem mutation_initial (i j : Fin 4) :
   rw [matrixMutation_apply]
   fin_cases i <;> fin_cases j <;> decide
 
-/-- At time `n`, both indices of the initial matrix have advanced by `n` modulo four. -/
+/-- At time {lean}`n`, both indices of the initial matrix have advanced by {lean}`n` modulo four. -/
 theorem exchangeMatrix_eq_submatrix (n : ℕ) :
     exchangeMatrix n = initialMatrix.submatrix (· - (n : Fin 4)) (· - (n : Fin 4)) := by
   induction n with

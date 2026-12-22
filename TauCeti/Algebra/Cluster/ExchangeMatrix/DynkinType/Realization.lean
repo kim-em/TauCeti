@@ -12,28 +12,32 @@ import TauCeti.LinearAlgebra.RootSystem.FiniteType.Dynkin
 import TauCeti.LinearAlgebra.RootSystem.FiniteType.Irreducible
 import TauCeti.LinearAlgebra.RootSystem.RootLength
 import Mathlib.Combinatorics.SimpleGraph.Acyclic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exchange matrices realizing a Dynkin type
 
-Every valid `TauCeti.DynkinType` `t` is realized by an exchange matrix: there is a bipartite
-square exchange matrix whose Cartan companion is `t.cartanMatrixᵀ`, which is of finite type and
-has a connected diagram. Here `t.cartanMatrix` uses the Bourbaki `(αᵢ, αⱼ^∨)` convention, whereas
-the Cartan companion of an exchange matrix follows Fomin–Zelevinsky, whose Cartan matrix of
-type `t` is the transpose `t.cartanMatrixᵀ`.
+Every valid {name}`TauCeti.DynkinType` $`t` is realized by an exchange matrix: there is a bipartite
+square exchange matrix whose Cartan companion is $`t.cartanMatrix^T`, which is of finite type and
+has a connected diagram. Here {name}`TauCeti.DynkinType.cartanMatrix` of $`t` uses the Bourbaki
+$`(\alpha_i, \alpha_j^\vee)` convention, whereas the Cartan companion of an exchange matrix follows
+Fomin–Zelevinsky, whose Cartan matrix of type $`t` is the transpose $`t.cartanMatrix^T`.
 
 The matrix is the bipartite exchange matrix of the symmetrizable datum
-`t.toSymmetrizableDatumTranspose`, for a two-colouring of its diagram, which exists because the
-diagram of a finite-type matrix is acyclic.
+{name}`TauCeti.DynkinType.toSymmetrizableDatumTranspose` of $`t`, for a two-colouring of its
+diagram, which exists because the diagram of a finite-type matrix is acyclic.
 
 ## Main results
 
-* `TauCeti.DynkinType.exists_exchangeMatrix_cartanCompanion_eq_transpose`: every valid
-  `DynkinType` is realized by a bipartite connected finite-type exchange matrix.
+* {forward}`TauCeti.DynkinType.exists_exchangeMatrix_cartanCompanion_eq_transpose`: every valid
+  {forward_lean (ns := TauCeti.DynkinType)}`DynkinType` is realized by a bipartite connected
+  finite-type exchange matrix.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras II: Finite type classification*,
+* S. Fomin and A. Zelevinsky, _Cluster algebras II: Finite type classification_,
   Inventiones Mathematicae 154 (2003), §1.
 -/
 
@@ -43,9 +47,9 @@ open scoped Matrix
 
 namespace TauCeti.DynkinType
 
-/-- **Realization of every valid Dynkin type.** Each `t : DynkinType` with `t.Valid` admits a
-bipartite exchange matrix whose Cartan companion is `t.cartanMatrixᵀ`, which is of finite type
-and has a connected diagram. -/
+/-- *Realization of every valid Dynkin type.* Each {lean}`t : DynkinType` with {lean}`t.Valid`
+admits a bipartite exchange matrix whose Cartan companion is {lean}`t.cartanMatrixᵀ`, which is of
+finite type and has a connected diagram. -/
 theorem exists_exchangeMatrix_cartanCompanion_eq_transpose (t : DynkinType) (ht : t.Valid) :
     ∃ B : ExchangeMatrix (Function.Embedding.refl (Fin t.rank)),
       B.matrix.cartanCompanion = t.cartanMatrixᵀ ∧

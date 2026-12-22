@@ -13,6 +13,9 @@ import TauCeti.Algebra.Group.FreeAbelianCharacter
 import Mathlib.Tactic.Group
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gauge equivalence of polynomial cluster seeds
@@ -24,13 +27,15 @@ unit multiples. This compares seeds in the same ambient algebra even when their 
 systems use different normalizers.
 
 Gauge-equivalent seeds match reachable seeds step by step along mutation paths
-(`GaugeEquivalent.exists_reachable`), and therefore have the same one-step upper bound, frozen
-algebra, cluster algebra, and upper cluster algebra. In particular, realizing coefficients in the
-common scalar semiring (`toScalarSeed`) preserves all four algebras (`*_toScalarSeed`).
+({forward (full := TauCeti.Seed.GaugeEquivalent.exists_reachable)}`GaugeEquivalent.exists_reachable`),
+and therefore have the same one-step upper bound, frozen algebra, cluster algebra, and upper cluster
+algebra. In particular, realizing coefficients in the common scalar semiring
+({forward (full := TauCeti.Seed.toScalarSeed)}`toScalarSeed`) preserves all four algebras (the
+lemmas whose names end in toScalarSeed).
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras I: Foundations*, Definition 2.1, for
+* S. Fomin and A. Zelevinsky, _Cluster algebras I: Foundations_, Definition 2.1, for
   propagation of binomial exchange coefficients up to normalization.
 * L. Chekhov and M. Shapiro, *Teichmüller spaces of Riemann surfaces with orbifold points
   of arbitrary order and cluster variables*, equation (2.5), for polynomial propagation.
@@ -182,9 +187,9 @@ private theorem character_exchangeExponent (χ : Multiplicative (I →₀ ℤ) �
       linear_combination (l : ℤ) * h
   rw [ha, ofAdd_add, map_mul, ofAdd_nsmul, map_pow]
 
-/-- If the charts differ by the character `χ` and the realized exchange polynomials by
-the matching dilation and unit multiple `e`, the exchange element is scaled by
-`e` times the character of the exponent of the constant term. -/
+/-- If the charts differ by the character {lean}`χ` and the realized exchange polynomials by
+the matching dilation and unit multiple {lean}`e`, the exchange element is scaled by
+{lean}`e` times the character of the exponent of the constant term. -/
 theorem exchangeElement_eq_smul_of_rescaling
     (hm : t.state.exchange.matrix = s.state.exchange.matrix)
     {χ : Multiplicative (I →₀ ℤ) →* Rˣ} {e : Rˣ}
@@ -251,7 +256,7 @@ theorem GaugeEquivalent.exists_monomial_eq_smul (h : GaugeEquivalent s t) (a : I
   refine ⟨χ (ofAdd a), ?_⟩
   rw [hM, Units.val_mul, Units.coe_map, MonoidHom.coe_ofClass, ← Algebra.smul_def]
 
-/-- A subalgebra containing a monomial of `s` contains the corresponding monomial of any
+/-- A subalgebra containing a monomial of {lean}`s` contains the corresponding monomial of any
 gauge-equivalent seed. -/
 theorem GaugeEquivalent.monomial_mem_of_mem (h : GaugeEquivalent s t) {A : Subalgebra R B}
     {a : I →₀ ℤ} (ha : (s.chart.monomial a : B) ∈ A) :
@@ -260,7 +265,7 @@ theorem GaugeEquivalent.monomial_mem_of_mem (h : GaugeEquivalent s t) {A : Subal
   rw [hr]
   exact A.smul_mem ha _
 
-/-- A subalgebra containing the inverse of a monomial of `s` contains the inverse of the
+/-- A subalgebra containing the inverse of a monomial of {lean}`s` contains the inverse of the
 corresponding monomial of any gauge-equivalent seed. -/
 theorem GaugeEquivalent.inv_monomial_mem_of_mem (h : GaugeEquivalent s t) {A : Subalgebra R B}
     {a : I →₀ ℤ} (ha : (((s.chart.monomial a)⁻¹ : Bˣ) : B) ∈ A) :
@@ -299,8 +304,8 @@ section Mutation
 variable [DecidableEq K]
 
 /-- For two mutation steps with matching exchange matrices and the indicated gauge rescaling,
-the new coordinate at `row k` is scaled by `e` times the character of the constant-term
-exponent in direction `k`. -/
+the new coordinate at {lean}`row k` is scaled by {lean}`e` times the character of the constant-term
+exponent in direction {lean}`k`. -/
 theorem mutation_coordinate_eq_of_rescaling
     (hm : t.state.exchange.matrix = s.state.exchange.matrix)
     {χ : Multiplicative (I →₀ ℤ) →* Rˣ} {e : Rˣ}

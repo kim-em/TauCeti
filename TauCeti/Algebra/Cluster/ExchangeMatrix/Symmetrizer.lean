@@ -11,22 +11,24 @@ public import Mathlib.Data.Rat.Cast.Order
 
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso true
+
 /-!
 # Symmetrizers on connected components
 
-The support graph of an exchange matrix is Mathlib's `SimpleGraph.fromRel` applied to
+The support graph of an exchange matrix is Mathlib's {name}`SimpleGraph.fromRel` applied to
 its nonzero entries. A chosen positive skew-symmetrizer makes this relation symmetric and
 irreflexive. Every other skew-symmetrizing family is proportional to it on each connected
 component. For integral positive families the factors are positive rationals, independently
 on different components.
 
-If `d` satisfies the opposite weighted skew equations `B i j * d j = -B j i * d i`,
-then `s i * d i` is constant on connected components. This is the weight constraint used
+If $`d` satisfies the opposite weighted skew equations $`B(i, j) \cdot d(j) = -B(j, i) \cdot d(i)`,
+then $`s(i) \cdot d(i)` is constant on connected components. This is the weight constraint used
 to compare lattice and Fomin–Zelevinsky seed presentations.
 
 ## References
 
-* M. Gross, P. Hacking and S. Keel, *Birational geometry of cluster algebras*, §2.
+* M. Gross, P. Hacking and S. Keel, _Birational geometry of cluster algebras_, §2.
 -/
 
 public section
@@ -88,7 +90,7 @@ theorem mul_eq_mul_of_reachable (hs : B.IsSkewSymmetrizer s) {x : I → R}
     ((SimpleGraph.reachable_iff_reflTransGen i j).mp hij)
 
 /-- The products of a row symmetrizer and opposite column weights agree on each connected
-component. In lattice-seed notation these are the products `s i * d i`. -/
+component. In lattice-seed notation these are the products {lean}`s i * d i`. -/
 theorem intCast_mul_eq_intCast_mul_of_reachable (hs : B.IsSkewSymmetrizer s) {d : I → R}
     (hd : ∀ i j, (B i j : R) * d j = -((B j i : R) * d i)) {i j : I}
     (hij : (SimpleGraph.fromRel (fun i j ↦ B i j ≠ 0)).Reachable i j) :

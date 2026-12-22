@@ -12,6 +12,9 @@ public import TauCeti.LinearAlgebra.RootSystem.Flip
 import Mathlib.Data.Subtype
 import Mathlib.Logic.Equiv.Set
 import TauCeti.LinearAlgebra.RootSystem.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Colour-class actions on almost-positive roots
@@ -24,16 +27,17 @@ On a negative simple root it exchanges the root with its positive counterpart if
 and fixes it otherwise.
 On positive roots a singleton class acts by the ordinary simple reflection.
 
-There are `rank + |Φ| / 2` almost-positive roots
-(`RootPairing.Base.natCard_almostPosRoots_eq_card_support_add_div_two`). The almost-positive roots
-of an irreducible component `C` are those of the component base `b.componentBase C`
-(`RootPairing.Base.almostPosComponentEquiv`), and the almost-positive roots of `b` and of its
-coroot flip `b.flip` have the same indices (`RootPairing.Base.almostPosRoots_flip`,
-`RootPairing.Base.almostPosFlipEquiv`).
+There are $`\operatorname{rank} + |\Phi| / 2` almost-positive roots
+({forward}`RootPairing.Base.natCard_almostPosRoots_eq_card_support_add_div_two`). The
+almost-positive roots of an irreducible component $`C` are those of the component base
+{name}`RootPairing.Base.componentBase` of $`b` and $`C`
+({forward}`RootPairing.Base.almostPosComponentEquiv`), and the almost-positive
+roots of $`b` and of its coroot flip {name}`RootPairing.Base.flip` of $`b` have the same indices
+({forward}`RootPairing.Base.almostPosRoots_flip`, {forward}`RootPairing.Base.almostPosFlipEquiv`).
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras II: Finite type classification*,
+* S. Fomin and A. Zelevinsky, _Cluster algebras II: Finite type classification_,
   Inventiones Mathematicae 154 (2003), §3, equation (3.2).
 -/
 
@@ -106,7 +110,7 @@ lemma almostPosNegativeSimple_ne_almostPosSimple (k i : b.support) :
   b.almostPosNegativeSimple_ne_of_isPos k (b.isPos_of_mem_support i.property)
 
 /-- The simple-root coefficient columns of the almost-positive roots, written as an image so
-`Equiv.Set.image` can be used directly on the carrier. -/
+{name}`Equiv.Set.image` can be used directly on the carrier. -/
 abbrev almostPosCoefficients : Set (b.support → ℤ) := b.rootCoefficients '' b.almostPosRoots
 
 /-- The column of a given root lies in the coefficient image exactly when that root is positive
@@ -133,7 +137,8 @@ theorem natCard_almostPosRoots [Finite ι] :
   rw [Nat.card_coe_set_eq, almostPosRoots, Set.ncard_union_eq hdisj,
     Set.ncard_range_of_injective hinj, Nat.card_eq_fintype_card, Fintype.card_coe, add_comm]
 
-/-- For a base of a root pairing on a finite index set, `|Φ_{≥ -1}| = rank + |Φ| / 2`. -/
+/-- For a base of a root pairing on a finite index set,
+$`|\Phi_{\ge -1}| = \operatorname{rank} + |\Phi| / 2`. -/
 theorem natCard_almostPosRoots_eq_card_support_add_div_two [Finite ι] :
     Nat.card b.almostPosRoots = b.support.card + Nat.card ι / 2 := by
   rw [b.natCard_almostPosRoots, ncard_posRoots_eq_natCard_div_two P b]
@@ -299,8 +304,8 @@ variable {ι K M N : Type*} [Field K] [CharZero K] [AddCommGroup M] [Module K M]
   [AddCommGroup N] [Module K N] {P : RootPairing ι K M N} [Finite ι] [P.IsRootSystem]
   (b : P.Base)
 
-/-- Identification of the almost-positive roots lying in an irreducible component `C` with the
-almost-positive roots of `b.componentBase C`. -/
+/-- Identification of the almost-positive roots lying in an irreducible component {lean}`C` with the
+almost-positive roots of {lean}`b.componentBase C`. -/
 def almostPosComponentEquiv (C : P.Component) :
     {α : b.almostPosRoots // (α : ι) ∈ C.supp} ≃ (b.componentBase C).almostPosRoots where
   toFun α := ⟨⟨(α.val : ι), α.property⟩, by
@@ -335,8 +340,8 @@ theorem coe_almostPosComponentEquiv_symm (C : P.Component)
     ((b.almostPosComponentEquiv C).symm α : ι) = (α : ι) :=
   (rfl)
 
-/-- The identification `b.almostPosComponentEquiv C` matches the negative simple roots of the
-component base with those of `b`. -/
+/-- The identification {lean}`b.almostPosComponentEquiv C` matches the negative simple roots of the
+component base with those of {lean}`b`. -/
 @[simp]
 theorem almostPosComponentEquiv_symm_almostPosNegativeSimple (C : P.Component)
     (j : (b.componentBase C).support) :
@@ -359,7 +364,8 @@ theorem almostPosRoots_flip : b.flip.almostPosRoots = b.almostPosRoots := by
   simp only [mem_almostPosRoots, b.isPos_flip_iff, P.flip_reflectionPerm, Subtype.exists,
     flip_support]
 
-/-- Canonical identification between the almost-positive roots of `b` and of `b.flip`. -/
+/-- Canonical identification between the almost-positive roots of {lean}`b` and of {lean}`b.flip`.
+-/
 def almostPosFlipEquiv : b.almostPosRoots ≃ b.flip.almostPosRoots where
   toFun α := ⟨α.val, by rw [b.almostPosRoots_flip]; exact α.property⟩
   invFun α := ⟨α.val, by rw [← b.almostPosRoots_flip]; exact α.property⟩
@@ -376,8 +382,8 @@ theorem coe_almostPosFlipEquiv_symm (α : b.flip.almostPosRoots) :
     (b.almostPosFlipEquiv.symm α : ι) = (α : ι) :=
   (rfl)
 
-/-- The identification `b.almostPosFlipEquiv` matches the negative simple roots of `b` with those
-of `b.flip`. -/
+/-- The identification {lean}`b.almostPosFlipEquiv` matches the negative simple roots of {lean}`b`
+with those of {lean}`b.flip`. -/
 @[simp]
 theorem almostPosFlipEquiv_almostPosNegativeSimple (i : b.support) :
     b.almostPosFlipEquiv (b.almostPosNegativeSimple i) =

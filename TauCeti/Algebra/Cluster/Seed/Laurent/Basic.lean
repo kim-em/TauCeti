@@ -10,40 +10,42 @@ public import TauCeti.Algebra.Cluster.Seed.Expansion
 public import TauCeti.Algebra.Cluster.Seed.Exchange
 
 import TauCeti.Algebra.Ring.Subsemiring.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laurent membership for local seed exchanges
 
-The exchange in direction `k` uses the inverse of `row k` and only nonnegative exponents in all
-other coordinates. Thus the new coordinates lie in the initial chart algebra with any choice of
-frozen inverses. After a second exchange in a different direction, the inverse needed at that
-step is still one of the initial chart's mutable inverses. A repeated direction recovers the
-initial coordinates by involutivity. For an arbitrary element of the mutated chart, a power of
-the new coordinate clears every occurrence of its inverse into the initial chart.
-A Laurent expansion whose supported exponents are zero at `row k` keeps the same coefficients
-in the adjacent chart with the same frozen-inverse selection.
-For two charts obtained by one mutation each from the initial seed, their intersection lies
-in the initial chart if the first exchange element is prime there and does not divide the
-second. Each chart algebra is also a skew Laurent extension of its exchange coefficient algebra
-in any selected mutable coordinate.
+The exchange in direction $`k` uses the inverse of $`\operatorname{row}(k)` and only nonnegative
+exponents in all other coordinates. Thus the new coordinates lie in the initial chart algebra with
+any choice of frozen inverses. After a second exchange in a different direction, the inverse needed
+at that step is still one of the initial chart's mutable inverses. A repeated direction recovers the
+initial coordinates by involutivity. For an arbitrary element of the mutated chart, a power of the
+new coordinate clears every occurrence of its inverse into the initial chart. A Laurent expansion
+whose supported exponents are zero at $`\operatorname{row}(k)` keeps the same coefficients in the
+adjacent chart with the same frozen-inverse selection. For two charts obtained by one mutation each
+from the initial seed, their intersection lies in the initial chart if the first exchange element is
+prime there and does not divide the second. Each chart algebra is also a skew Laurent extension of
+its exchange coefficient algebra in any selected mutable coordinate.
 
 ## Main results
 
-* `IsMutation.exists_mul_exchangeElement_pow_mem_chartAlgebra` clears denominators after one
-  mutation.
-* `IsMutation.exists_repr_laurentExpansion_eq_of_support` transfers an expansion supported
-  away from the mutated coordinate to the adjacent chart.
-* `chartAlgebra_inf_le_of_prime_exchangeElement` gives the prime-factor case of the local
-  intersection criterion.
+* {forward (full := TauCeti.Seed.IsMutation.exists_mul_exchangeElement_pow_mem_chartAlgebra)}`IsMutation.exists_mul_exchangeElement_pow_mem_chartAlgebra`
+  clears denominators after one mutation.
+* {forward (full := TauCeti.Seed.IsMutation.exists_repr_laurentExpansion_eq_of_support)}`IsMutation.exists_repr_laurentExpansion_eq_of_support`
+  transfers an expansion supported away from the mutated coordinate to the adjacent chart.
+* {forward (full := TauCeti.Seed.chartAlgebra_inf_le_of_prime_exchangeElement)}`chartAlgebra_inf_le_of_prime_exchangeElement`
+  gives the prime-factor case of the local intersection criterion.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras I: Foundations*, J. Amer. Math. Soc. 15 (2002),
+* S. Fomin and A. Zelevinsky, _Cluster algebras I: Foundations_, J. Amer. Math. Soc. 15 (2002),
   §2, for the exchange relation.
-* S. Fomin, L. Williams and A. Zelevinsky, *Introduction to Cluster Algebras*, Chapter 3,
+* S. Fomin, L. Williams and A. Zelevinsky, _Introduction to Cluster Algebras_, Chapter 3,
   for the local denominator-clearing and intersection arguments.
-* AxiomMath, *ClusterAlgebras*, commit `c597eceb9b394614005208ea9c62fd4cfff7b589`,
-  `ClusterAlgebras/LaurentPhenomenon/ThreeMutations.lean` and `StepOne.lean`, for the local
+* AxiomMath, _ClusterAlgebras_, commit c597eceb9b394614005208ea9c62fd4cfff7b589,
+  the file ClusterAlgebras/LaurentPhenomenon/ThreeMutations.lean and StepOne.lean, for the local
   Laurent-membership and denominator-clearing arguments in the classical case.
 -/
 

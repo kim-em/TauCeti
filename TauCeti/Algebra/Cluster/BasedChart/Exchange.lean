@@ -10,60 +10,68 @@ public import TauCeti.Algebra.Cluster.BasedChart.Subalgebra
 public import TauCeti.Algebra.Cluster.OneExchange.Independence
 
 import TauCeti.Algebra.Group.Units.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One exchange of a based chart
 
-Let `M` be a based chart for `(R, u, Λ)` in an `R`-algebra `B`, with exponents `I →₀ ℤ`, and
-fix a direction `k`. The monomials whose exponent vanishes at `k` span a subalgebra `C`, and
-the coordinate `x = M(e_k)` has unique left coefficients in `C` for its integer powers. A unit
-`y` with `y * x ∈ C`, quasi-commuting with every monomial of `C` according to an alternating
-form `Λ'` that agrees with `Λ` off `k`, then defines a new based chart for `(R, u, Λ')`:
+Let $`M` be a based chart for $`(R, u, \Lambda)` in an $`R`-algebra $`B`, with exponents
+{forward_lean}`I →₀ ℤ`, and fix a direction $`k`. The monomials whose exponent vanishes at $`k` span
+a subalgebra $`C`, and the coordinate $`x = M(e_k)` has unique left coefficients in $`C` for its
+integer powers. A unit $`y` with $`y \cdot x \in C`, quasi-commuting with every monomial of $`C`
+according to an alternating form $`\Lambda'` that agrees with $`\Lambda` off $`k`, then defines a
+new based chart for $`(R, u, \Lambda')`:
 
-`M'(a) = u ^ (-(a_k * Λ'(e_k, a°))) * y ^ a_k * M(a°)`, where `a° = a - a_k e_k`.
+$`M'(a) = u^{-(a_k \cdot \Lambda'(e_k, a^\circ))} \cdot y^{a_k} \cdot M(a^\circ)`, where
+$`a^\circ = a - a_k e_k`.
 
-No hypothesis on the old form `Λ` is needed: it enters only through its values on exponents
-vanishing at `k`, where it agrees with `Λ'`. The new chart has coordinate `y` in direction `k`,
-keeps the other coordinates of `M`, and has the same subalgebra `C`. The exchange element
-`E = y * x` normalizes `C` by `TauCeti.BasedChart.mul_monomial_mul_mul_inv_mem_subalgebra_iff`,
-and `y = E * x⁻¹` is a skew exchange in the sense of `TauCeti.linearIndependent_mul_inv_zpow`.
-Neither the multiplication rule nor faithfulness of the new chart is assumed, and the ambient
-algebra need not be a division ring; this is the chart a seed mutation produces from an
-invertible exchange element.
+No hypothesis on the old form $`\Lambda` is needed: it enters only through its values on exponents
+vanishing at $`k`, where it agrees with $`\Lambda'`. The new chart has coordinate $`y` in direction
+$`k`, keeps the other coordinates of $`M`, and has the same subalgebra $`C`. The exchange element
+$`E = y \cdot x` normalizes $`C` by
+{name}`TauCeti.BasedChart.mul_monomial_mul_mul_inv_mem_subalgebra_iff`, and $`y = E \cdot x^{-1}` is
+a skew exchange in the sense of {name}`TauCeti.linearIndependent_mul_inv_zpow`. Neither the
+multiplication rule nor faithfulness of the new chart is assumed, and the ambient algebra need not
+be a division ring; this is the chart a seed mutation produces from an invertible exchange element.
 
-The new monomials are linearly independent over `R`, and the integer powers of the new
-coordinate `y` have unique left coefficients in `C`.
+The new monomials are linearly independent over $`R`, and the integer powers of the new
+coordinate $`y` have unique left coefficients in $`C`.
 
-When the cross terms are given as an additive map `l` on the exponents vanishing at `k` in
-place of `Λ'`, `LinearMap.BilinForm.exchange Λ k l` is the exchanged bilinear form
-`Λ'(a, b) = Λ(a°, b°) + a_k * l(b°) - b_k * l(a°)`. It is alternating when `Λ` vanishes on the
-diagonal of these exponents, in particular when `Λ` is alternating, and it is the only
-alternating form with this restriction and these cross terms. `BasedChart.exchangeOfDual` is
-the exchanged chart for it.
+When the cross terms are given as an additive map $`l` on the exponents vanishing at $`k` in place
+of $`\Lambda'`, {forward_lean}`LinearMap.BilinForm.exchange Λ k l` is the exchanged bilinear form
+$`\Lambda'(a, b) = \Lambda(a^\circ, b^\circ) + a_k \cdot l(b^\circ) - b_k \cdot l(a^\circ)`. It is
+alternating when $`\Lambda` vanishes on the diagonal of these exponents, in particular when
+$`\Lambda` is alternating, and it is the only alternating form with this restriction and these cross
+terms. {forward (full := TauCeti.BasedChart.exchangeOfDual)}`BasedChart.exchangeOfDual` is the
+exchanged chart for it.
 
 ## Main definitions
 
-* `TauCeti.BasedChart.exchange`: the based chart obtained by exchanging the `k`th coordinate.
-* `LinearMap.BilinForm.exchange`: the exchanged bilinear form, built from `Λ` and the cross
-  terms `l`; it is alternating when `Λ` is.
-* `TauCeti.BasedChart.exchangeOfDual`: the exchanged chart for this form.
+* {forward}`TauCeti.BasedChart.exchange`: the based chart obtained by exchanging the $`k`th
+  coordinate.
+* {name}`LinearMap.BilinForm.exchange`: the exchanged bilinear form, built from $`\Lambda` and the
+  cross terms $`l`; it is alternating when $`\Lambda` is.
+* {forward}`TauCeti.BasedChart.exchangeOfDual`: the exchanged chart for this form.
 
 ## Main results
 
-* `TauCeti.BasedChart.eq_exchange`: the exchanged chart is the only chart for `Λ'` with these
-  coordinates; `TauCeti.BasedChart.eq_exchangeOfDual` is the same for the chart built from `l`.
-* `TauCeti.BasedChart.subalgebra_exchange`: the exchanged chart keeps the subalgebra of every
-  set of exponents vanishing at `k`.
-* `LinearMap.BilinForm.IsAlt.apply_eq_erase`: an alternating form on `I →₀ R`, expanded along
-  the `k`th coordinate.
-* `LinearMap.BilinForm.IsAlt.eq_exchange`: an alternating form is determined by its
-  restriction to the exponents vanishing at `k` and its cross terms.
+* {forward}`TauCeti.BasedChart.eq_exchange`: the exchanged chart is the only chart for $`\Lambda'`
+  with these coordinates; {forward}`TauCeti.BasedChart.eq_exchangeOfDual` is the same for the chart
+  built from $`l`.
+* {forward}`TauCeti.BasedChart.subalgebra_exchange`: the exchanged chart keeps the subalgebra of
+  every set of exponents vanishing at $`k`.
+* {name}`LinearMap.BilinForm.IsAlt.apply_eq_erase`: an alternating form on the finitely supported
+  functions $`I \to R`, expanded along the $`k`th coordinate.
+* {name}`LinearMap.BilinForm.IsAlt.eq_exchange`: an alternating form is determined by its
+  restriction to the exponents vanishing at $`k` and its cross terms.
 
 ## References
 
-* Tau Ceti's `LinearIndependent.of_smul_of_span_eq_top` and Mathlib's
-  `linearIndependent_smul`, for scalar-tower linear independence.
-* A. Berenstein and A. Zelevinsky, *Quantum cluster algebras*, Advances in Mathematics
+* Tau Ceti's {name}`LinearIndependent.of_smul_of_span_eq_top` and Mathlib's
+  {name}`linearIndependent_smul`, for scalar-tower linear independence.
+* A. Berenstein and A. Zelevinsky, _Quantum cluster algebras_, Advances in Mathematics
   195 (2005), §4 and Lemmas 5.5–5.6, for toric frames and quantum exchange.
 * A. Berenstein, S. Fomin and A. Zelevinsky, *Cluster algebras III: Upper bounds and
   double Bruhat cells*, Duke Mathematical Journal 126 (2005), Lemmas 4.1–4.2,
@@ -81,7 +89,7 @@ section Exchange
 variable {R I B : Type*} [CommSemiring R] [Semiring B] [Algebra R B]
   {u : Rˣ} {Λ Λ' : LinearMap.BilinForm ℤ (I →₀ ℤ)}
 
-/-- The quasi-commutation of `y` with the other-coordinate monomials, for integer powers. -/
+/-- The quasi-commutation of {lean}`y` with the other-coordinate monomials, for integer powers. -/
 theorem val_zpow_mul_monomial (M : BasedChart u Λ B) (k : I) {y : Bˣ}
     (hy : ∀ a : I →₀ ℤ, a k = 0 → y * M.monomial a =
       Units.map (algebraMap R B) (u ^ (2 * Λ' (Finsupp.single k 1) a)) * (M.monomial a * y))
@@ -115,7 +123,7 @@ private theorem val_exchangeMonomial (M : BasedChart u Λ B) (k : I)
         (((y ^ a k : Bˣ) : B) * M.monomial (a.erase k)) := by
   simp [exchangeMonomial, Algebra.smul_def, mul_assoc, -map_zpow]
 
-/-- The exchanged monomials satisfy the normalized multiplication rule for `Λ'`. -/
+/-- The exchanged monomials satisfy the normalized multiplication rule for {lean}`Λ'`. -/
 private theorem exchangeMonomial_mul (M : BasedChart u Λ B) (k : I) (hΛ' : Λ'.IsAlt)
     (hΛΛ' : ∀ a b : I →₀ ℤ, a k = 0 → b k = 0 → Λ' a b = Λ a b) {y : Bˣ}
     (hy : ∀ a : I →₀ ℤ, a k = 0 → y * M.monomial a =
@@ -163,7 +171,7 @@ private theorem exchangeMonomial_mul (M : BasedChart u Λ B) (k : I) (hΛ' : Λ'
   simp only [Units.val_zpow_smul_val_zpow_smul]
   exact congrArg (fun n : ℤ ↦ ((u ^ n : Rˣ) : R) • _) hexp
 
-/-- The exchanged monomials are linearly independent over `R`. -/
+/-- The exchanged monomials are linearly independent over {lean}`R`. -/
 private theorem linearIndependent_exchangeMonomial (M : BasedChart u Λ B) (k : I) {y : Bˣ}
     (hy : ∀ a : I →₀ ℤ, a k = 0 → y * M.monomial a =
       Units.map (algebraMap R B) (u ^ (2 * Λ' (Finsupp.single k 1) a)) * (M.monomial a * y))
@@ -201,13 +209,16 @@ private theorem linearIndependent_exchangeMonomial (M : BasedChart u Λ B) (k : 
   simp only [Pi.smul_apply', Function.comp_apply, Units.smul_def, Subalgebra.smul_def,
     smul_eq_mul]
 
-/-- The exchanged chart for `Λ'`, in which `y` replaces the `k`th coordinate of `M`. Its
-monomials are `u ^ (-(a_k * Λ'(e_k, a°))) * y ^ a_k * M(a°)` with `a° = a - a_k e_k`.
+/-- The exchanged chart for {lean}`Λ'`, in which {lean}`y` replaces the {lean}`k`th coordinate of
+{lean}`M`. Its monomials are
+$`u^{-(a_k \cdot \Lambda'(e_k, a^\circ))} \cdot y^{a_k} \cdot M(a^\circ)` with
+$`a^\circ = a - a_k e_k`.
 
-The hypotheses ask that `Λ'` be alternating and agree with `Λ` on exponents vanishing at `k`,
-that `y` quasi-commute with these monomials as the new `k`th coordinate of a chart for `Λ'`
-would, and that the exchange element `y * M(e_k)` lie in their span. No hypothesis on `Λ`
-itself is needed; it is alternating on the exponents vanishing at `k` because `Λ'` is. -/
+The hypotheses ask that {lean}`Λ'` be alternating and agree with {lean}`Λ` on exponents vanishing at
+{lean}`k`, that {lean}`y` quasi-commute with these monomials as the new {lean}`k`th coordinate of a
+chart for {lean}`Λ'` would, and that the exchange element $`y \cdot M(e_k)` lie in their span. No
+hypothesis on {lean}`Λ` itself is needed; it is alternating on the exponents vanishing at {lean}`k`
+because {lean}`Λ'` is. -/
 noncomputable def exchange (M : BasedChart u Λ B) (k : I) (hΛ' : Λ'.IsAlt)
     (hΛΛ' : ∀ a b : I →₀ ℤ, a k = 0 → b k = 0 → Λ' a b = Λ a b) (y : Bˣ)
     (hy : ∀ a : I →₀ ℤ, a k = 0 → y * M.monomial a =
@@ -220,11 +231,12 @@ noncomputable def exchange (M : BasedChart u Λ B) (k : I) (hΛ' : Λ'.IsAlt)
   monomial_mul := exchangeMonomial_mul M k hΛ' hΛΛ' hy
   linearIndependent := linearIndependent_exchangeMonomial M k hy hyx
 
-/-- The exchanged chart built from cross terms: an additive map `l` on the exponents vanishing
-at `k` and a unit `y` with `y * M(a) = u ^ (2 * l(a)) * M(a) * y` for these exponents and
-`y * M(e_k)` in the span of their monomials. It is the chart for the exchanged form
-`Λ.exchange k l`, which agrees with `Λ` off `k`, pairs `e_k` with `a°` by `l(a°)`, and is
-alternating because `Λ` vanishes on the diagonal of the exponents vanishing at `k`. -/
+/-- The exchanged chart built from cross terms: an additive map {lean}`l` on the exponents vanishing
+at {lean}`k` and a unit {lean}`y` with $`y \cdot M(a) = u^{2 \cdot l(a)} \cdot M(a) \cdot y` for
+these exponents and $`y \cdot M(e_k)` in the span of their monomials. It is the chart for the
+exchanged form {lean}`Λ.exchange k l`, which agrees with {lean}`Λ` off {lean}`k`, pairs $`e_k` with
+$`a^\circ` by $`l(a^\circ)`, and is alternating because {lean}`Λ` vanishes on the diagonal of the
+exponents vanishing at {lean}`k`. -/
 noncomputable def exchangeOfDual (M : BasedChart u Λ B) (k : I)
     (hΛ : ∀ a : I →₀ ℤ, a k = 0 → Λ a a = 0)
     (l : Module.Dual ℤ (FunLike.evalLinearMap ℤ (_ →₀ ℤ) k).ker) (y : Bˣ)
@@ -243,8 +255,8 @@ noncomputable def exchangeOfDual (M : BasedChart u Λ B) (k : I)
       exact hy ⟨a, _⟩)
     hyx
 
-/-- The exchanged chart built from `l` is the exchanged chart for the form `Λ.exchange k l`,
-so the general `exchange` API applies to it. -/
+/-- The exchanged chart built from {lean}`l` is the exchanged chart for the form
+{lean}`Λ.exchange k l`, so the general {name}`exchange` API applies to it. -/
 theorem exchangeOfDual_eq_exchange (M : BasedChart u Λ B) (k : I)
     (hΛ : ∀ a : I →₀ ℤ, a k = 0 → Λ a a = 0)
     (l : Module.Dual ℤ (FunLike.evalLinearMap ℤ (_ →₀ ℤ) k).ker) (y : Bˣ)
@@ -260,7 +272,8 @@ theorem exchangeOfDual_eq_exchange (M : BasedChart u Λ B) (k : I)
     M.exchangeOfDual k hΛ l y hy hyx = M.exchange k hΛ' hΛΛ' y hy' hyx :=
   (rfl)
 
-/-- The monomials of the exchanged chart built from `l`: `u ^ (-(a_k * l(a°))) * y ^ a_k * M(a°)`.
+/-- The monomials of the exchanged chart built from {lean}`l`:
+$`u^{-(a_k \cdot l(a^\circ))} \cdot y^{a_k} \cdot M(a^\circ)`.
 -/
 @[simp low]
 theorem exchangeOfDual_monomial (M : BasedChart u Λ B) (k : I)
@@ -283,7 +296,8 @@ variable (M : BasedChart u Λ B) (k : I) (hΛ' : Λ'.IsAlt)
   (hyx : ((y * M.monomial (Finsupp.single k 1) : Bˣ) : B) ∈
     M.subalgebra (FunLike.evalAddMonoidHom _ k).ker)
 
-/-- The monomials of the exchanged chart: `u ^ (-(a_k * Λ'(e_k, a°))) * y ^ a_k * M(a°)`. -/
+/-- The monomials of the exchanged chart:
+$`u^{-(a_k \cdot \Lambda'(e_k, a^\circ))} \cdot y^{a_k} \cdot M(a^\circ)`. -/
 @[simp low]
 theorem exchange_monomial (a : I →₀ ℤ) :
     (M.exchange k hΛ' hΛΛ' y hy hyx).monomial a =
@@ -291,35 +305,35 @@ theorem exchange_monomial (a : I →₀ ℤ) :
         y ^ a k * M.monomial (a.erase k) :=
   (rfl)
 
-/-- The exchanged chart keeps every monomial whose exponent vanishes at `k`. -/
+/-- The exchanged chart keeps every monomial whose exponent vanishes at {lean}`k`. -/
 @[simp]
 theorem exchange_monomial_of_apply_eq_zero {a : I →₀ ℤ} (ha : a k = 0) :
     (M.exchange k hΛ' hΛΛ' y hy hyx).monomial a = M.monomial a := by
   rw [exchange_monomial, ha, Finsupp.erase_of_notMem_support (Finsupp.notMem_support_iff.mpr ha)]
   simp
 
-/-- The `k`th coordinate of the exchanged chart is `y`. -/
+/-- The {lean}`k`th coordinate of the exchanged chart is {lean}`y`. -/
 @[simp]
 theorem exchange_monomial_single_self :
     (M.exchange k hΛ' hΛΛ' y hy hyx).monomial (Finsupp.single k 1) = y := by
   simp [exchange_monomial]
 
-/-- The coordinates of the exchanged chart away from `k` are those of `M`. -/
+/-- The coordinates of the exchanged chart away from {lean}`k` are those of {lean}`M`. -/
 theorem exchange_monomial_single_of_ne {i : I} (hi : i ≠ k) :
     (M.exchange k hΛ' hΛΛ' y hy hyx).monomial (Finsupp.single i 1) =
       M.monomial (Finsupp.single i 1) :=
   M.exchange_monomial_of_apply_eq_zero k hΛ' hΛΛ' y hy hyx
     (Finsupp.single_eq_of_ne hi.symm)
 
-/-- The exchanged chart has the same subalgebra as `M` on every set of exponents vanishing at
-`k`, in particular on all of them. -/
+/-- The exchanged chart has the same subalgebra as {lean}`M` on every set of exponents vanishing at
+{lean}`k`, in particular on all of them. -/
 theorem subalgebra_exchange {S : Type*} [SetLike S (I →₀ ℤ)] {N : S} (hN : ∀ a ∈ N, a k = 0) :
     (M.exchange k hΛ' hΛΛ' y hy hyx).subalgebra N = M.subalgebra N := by
   rw [subalgebra_eq_adjoin, subalgebra_eq_adjoin, Set.image_congr fun a ha ↦ by
     rw [M.exchange_monomial_of_apply_eq_zero k hΛ' hΛΛ' y hy hyx (hN a ha)]]
 
-/-- The exchanged chart built from `l` has the same subalgebra as `M` on every set of exponents
-vanishing at `k`. -/
+/-- The exchanged chart built from {lean}`l` has the same subalgebra as {lean}`M` on every set of
+exponents vanishing at {lean}`k`. -/
 theorem subalgebra_exchangeOfDual (hΛ : ∀ a : I →₀ ℤ, a k = 0 → Λ a a = 0)
     (l : Module.Dual ℤ (FunLike.evalLinearMap ℤ (_ →₀ ℤ) k).ker)
     (hl : ∀ a : (FunLike.evalLinearMap ℤ (_ →₀ ℤ) k).ker, y * M.monomial a =
@@ -328,7 +342,8 @@ theorem subalgebra_exchangeOfDual (hΛ : ∀ a : I →₀ ℤ, a k = 0 → Λ a 
     (M.exchangeOfDual k hΛ l y hl hyx).subalgebra N = M.subalgebra N :=
   M.subalgebra_exchange k _ _ y _ hyx hN
 
-/-- The exchanged chart built from `l` keeps every monomial whose exponent vanishes at `k`. -/
+/-- The exchanged chart built from {lean}`l` keeps every monomial whose exponent vanishes at
+{lean}`k`. -/
 @[simp]
 theorem exchangeOfDual_monomial_of_apply_eq_zero (hΛ : ∀ a : I →₀ ℤ, a k = 0 → Λ a a = 0)
     (l : Module.Dual ℤ (FunLike.evalLinearMap ℤ (_ →₀ ℤ) k).ker)
@@ -338,7 +353,7 @@ theorem exchangeOfDual_monomial_of_apply_eq_zero (hΛ : ∀ a : I →₀ ℤ, a 
     (M.exchangeOfDual k hΛ l y hl hyx).monomial a = M.monomial a :=
   M.exchange_monomial_of_apply_eq_zero k _ _ y _ hyx ha
 
-/-- The `k`th coordinate of the exchanged chart built from `l` is `y`. -/
+/-- The {lean}`k`th coordinate of the exchanged chart built from {lean}`l` is {lean}`y`. -/
 @[simp]
 theorem exchangeOfDual_monomial_single_self (hΛ : ∀ a : I →₀ ℤ, a k = 0 → Λ a a = 0)
     (l : Module.Dual ℤ (FunLike.evalLinearMap ℤ (_ →₀ ℤ) k).ker)
@@ -347,7 +362,8 @@ theorem exchangeOfDual_monomial_single_self (hΛ : ∀ a : I →₀ ℤ, a k = 0
     (M.exchangeOfDual k hΛ l y hl hyx).monomial (Finsupp.single k 1) = y :=
   M.exchange_monomial_single_self k _ _ y _ hyx
 
-/-- The coordinates of the exchanged chart built from `l` away from `k` are those of `M`. -/
+/-- The coordinates of the exchanged chart built from {lean}`l` away from {lean}`k` are those of
+{lean}`M`. -/
 theorem exchangeOfDual_monomial_single_of_ne (hΛ : ∀ a : I →₀ ℤ, a k = 0 → Λ a a = 0)
     (l : Module.Dual ℤ (FunLike.evalLinearMap ℤ (_ →₀ ℤ) k).ker)
     (hl : ∀ a : (FunLike.evalLinearMap ℤ (_ →₀ ℤ) k).ker, y * M.monomial a =
@@ -357,8 +373,8 @@ theorem exchangeOfDual_monomial_single_of_ne (hΛ : ∀ a : I →₀ ℤ, a k = 
       M.monomial (Finsupp.single i 1) :=
   M.exchange_monomial_single_of_ne k _ _ y _ hyx hi
 
-/-- The exchanged chart is the only chart for `Λ'` whose `k`th coordinate is `y` and whose
-other coordinates are those of `M`. -/
+/-- The exchanged chart is the only chart for {lean}`Λ'` whose {lean}`k`th coordinate is {lean}`y`
+and whose other coordinates are those of {lean}`M`. -/
 theorem eq_exchange {M' : BasedChart u Λ' B} (hk : M'.monomial (Finsupp.single k 1) = y)
     (hi : ∀ i, i ≠ k → M'.monomial (Finsupp.single i 1) = M.monomial (Finsupp.single i 1)) :
     M' = M.exchange k hΛ' hΛΛ' y hy hyx := by
@@ -368,8 +384,8 @@ theorem eq_exchange {M' : BasedChart u Λ' B} (hk : M'.monomial (Finsupp.single 
   · rw [hk, exchange_monomial_single_self]
   · rw [hi i hik, M.exchange_monomial_single_of_ne k hΛ' hΛΛ' y hy hyx hik]
 
-/-- The exchanged chart built from `l` is the only chart for `Λ.exchange k l` whose `k`th
-coordinate is `y` and whose other coordinates are those of `M`. -/
+/-- The exchanged chart built from {lean}`l` is the only chart for {lean}`Λ.exchange k l` whose
+{lean}`k`th coordinate is {lean}`y` and whose other coordinates are those of {lean}`M`. -/
 theorem eq_exchangeOfDual (hΛ : ∀ a : I →₀ ℤ, a k = 0 → Λ a a = 0)
     (l : Module.Dual ℤ (FunLike.evalLinearMap ℤ (_ →₀ ℤ) k).ker)
     (hl : ∀ a : (FunLike.evalLinearMap ℤ (_ →₀ ℤ) k).ker, y * M.monomial a =

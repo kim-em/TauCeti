@@ -11,20 +11,25 @@ import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix mutation
 
-Mutation in direction `k` is the operation on exchange matrices that underlies every cluster
-exchange. For a matrix `B` over a linearly ordered ring, usually the integers, with rows `I` and
-columns `K`, and an embedding `row : K ↪ I` of the mutable indices, the mutated matrix `B'` has
-entries
+Mutation in direction $`k` is the operation on exchange matrices that underlies every cluster
+exchange. For a matrix $`B` over a linearly ordered ring, usually the integers, with rows $`I` and
+columns $`K`, and an embedding $`\operatorname{row} : K \hookrightarrow I` of the mutable indices,
+the mutated matrix $`B'` has entries
 
-* `B' i j = -B i j` if `i = row k` or `j = k`,
-* `B' i j = B i j + [B i k]₊ * [B (row k) j]₊ - [-B i k]₊ * [-B (row k) j]₊` otherwise,
+* $`B'(i, j) = -B(i, j)` if {forward_lean (ns := Matrix.IsSkewSymmetrizer)}`i = row k` or $`j = k`,
+* $`B'(i, j) = B(i, j) + [B(i, k)]_+ \cdot [B(\operatorname{row}(k), j)]_+ - [-B(i, k)]_+ \cdot [-B(\operatorname{row}(k), j)]_+`
+  otherwise,
 
-where `[a]₊ = max a 0`, written `a⁺` below, and `[-a]₊` is `a⁻`. The same formula is used on the
-mutable and on the frozen rows; a square matrix is mutated along `Function.Embedding.refl K`.
+where $`[a]_+ = \max a 0`, written $`a^+` below, and $`[-a]_+` is $`a^-`. The same formula is used
+on the mutable and on the frozen rows; a square matrix is mutated along
+{forward_lean}`Function.Embedding.refl K`.
 
 This file defines the operation on plain matrices, proves that it is an involution and that it
 commutes with negation, with passage to submatrices (in particular to the principal block and
@@ -35,41 +40,49 @@ square matrix is still one after mutation, so mutation acts on exchange matrices
 
 ## Main definitions
 
-* `TauCeti.matrixMutation row B k`: the mutation of the matrix `B` in direction `k`.
-* `TauCeti.ExchangeMatrix.mutation`: mutation of an exchange matrix, keeping its symmetrizer.
+* {forward}`TauCeti.matrixMutation` applied to $`\operatorname{row}`, $`B` and $`k` (written row, B,
+  k): the mutation of the matrix $`B` in direction $`k`.
+* {forward}`TauCeti.ExchangeMatrix.mutation`: mutation of an exchange matrix, keeping its
+  symmetrizer.
 
 ## Main results
 
-* `TauCeti.matrixMutation_matrixMutation`: mutating twice in the same direction is the
+* {forward}`TauCeti.matrixMutation_matrixMutation`: mutating twice in the same direction is the
   identity. No hypothesis on the matrix is needed.
-* `TauCeti.matrixMutation_submatrix`: mutation commutes with injective restriction and
+* {forward}`TauCeti.matrixMutation_submatrix`: mutation commutes with injective restriction and
   relabelling of rows and columns.
-* `TauCeti.matrixMutation_fromBlocks_inl`, `TauCeti.matrixMutation_fromBlocks_inr`: mutation
-  of a block diagonal matrix mutates one block and fixes the other.
-* `Matrix.IsSkewSymmetrizer.matrixMutation_apply_of_row_nonneg_or_nonpos`: source or sink
+* {forward}`TauCeti.matrixMutation_fromBlocks_inl`,
+  {forward}`TauCeti.matrixMutation_fromBlocks_inr`: mutation of a block diagonal matrix mutates one
+  block and fixes the other.
+* {forward}`Matrix.IsSkewSymmetrizer.matrixMutation_apply_of_row_nonneg_or_nonpos`: source or sink
   mutation reverses only incident entries.
-* `TauCeti.matrixMutation_map`: mutation commutes with order-preserving ring homomorphisms, such
-  as the cast from the integers to the rationals.
-* `TauCeti.matrixMutation_apply_mem`, `TauCeti.forall_matrixMutation_refl_mem_iff`: mutation
-  preserves membership of entries in a subring, such as integrality of rational entries, and in
-  particular of the row and the column at a vertex.
-* `Matrix.IsSkewSymmetrizer.matrixMutation`: a skew-symmetrizer of a square matrix is a
+* {forward}`TauCeti.matrixMutation_map`: mutation commutes with order-preserving ring homomorphisms,
+  such as the cast from the integers to the rationals.
+* {forward}`TauCeti.matrixMutation_apply_mem`,
+  {forward}`TauCeti.forall_matrixMutation_refl_mem_iff`: mutation preserves membership of entries in
+  a subring, such as integrality of rational entries, and in particular of the row and the column at
+  a vertex.
+* {forward}`Matrix.IsSkewSymmetrizer.matrixMutation`: a skew-symmetrizer of a square matrix is a
   skew-symmetrizer of each of its mutations.
-* `TauCeti.ExchangeMatrix.mutation_mutation`: mutation of exchange matrices is an involution.
-* `TauCeti.ExchangeMatrix.submatrix_mutation`, `TauCeti.ExchangeMatrix.principal_mutation`,
-  `TauCeti.ExchangeMatrix.mutation_reindex`, `TauCeti.ExchangeMatrix.mutation_sum_inl`,
-  `TauCeti.ExchangeMatrix.mutation_sum_inr`: the same compatibilities for exchange matrices.
+* {forward}`TauCeti.ExchangeMatrix.mutation_mutation`: mutation of exchange matrices is an
+  involution.
+* {forward}`TauCeti.ExchangeMatrix.submatrix_mutation`,
+  {forward}`TauCeti.ExchangeMatrix.principal_mutation`,
+  {forward}`TauCeti.ExchangeMatrix.mutation_reindex`,
+  {forward}`TauCeti.ExchangeMatrix.mutation_sum_inl`,
+  {forward}`TauCeti.ExchangeMatrix.mutation_sum_inr`: the same compatibilities for exchange
+  matrices.
 
-* `TauCeti.ExchangeMatrix.mutation_extendFrozen`: mutation commutes with zero extension
+* {forward}`TauCeti.ExchangeMatrix.mutation_extendFrozen`: mutation commutes with zero extension
   of the frozen boundary.
-* `TauCeti.ExchangeMatrix.mutation_amalgamate`: mutation acts in its selected amalgamated
+* {forward}`TauCeti.ExchangeMatrix.mutation_amalgamate`: mutation acts in its selected amalgamated
   factor and fixes the other factors.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras I: Foundations*, J. Amer. Math. Soc. 15 (2002),
+* S. Fomin and A. Zelevinsky, _Cluster algebras I: Foundations_, J. Amer. Math. Soc. 15 (2002),
   §4, for matrix mutation and its invariance properties.
-* S. Fomin and A. Zelevinsky, *Cluster algebras IV: Coefficients*, Compos. Math. 143 (2007), §2,
+* S. Fomin and A. Zelevinsky, _Cluster algebras IV: Coefficients_, Compos. Math. 143 (2007), §2,
   for the positive-part notation in the mutation formula.
 * A. Berenstein, S. Fomin and A. Zelevinsky, *Cluster algebras III: Upper bounds and double
   Bruhat cells*, Duke Math. J. 126 (2005), §1, for mutation of extended matrices.
@@ -88,11 +101,13 @@ section matrixMutation
 variable [Ring R] [LinearOrder R] [DecidableEq I] [DecidableEq K] {row : K ↪ I} {B : Matrix I K R}
   {k : K}
 
-/-- The *mutation* in direction `k` of a matrix `B` over a linearly ordered ring, whose columns
-are indexed by the mutable indices `K` and whose rows are indexed by `I`, along the embedding
-`row : K ↪ I` of the mutable indices: row `row k` and column `k` change sign, and every other
-entry `B i j` gains `(B i k)⁺ * (B (row k) j)⁺ - (B i k)⁻ * (B (row k) j)⁻`. Exchange matrices
-have integer entries; the full matrices of weighted ice quivers have rational ones. -/
+/-- The _mutation_ in direction {lean}`k` of a matrix {lean}`B` over a linearly ordered ring, whose
+columns are indexed by the mutable indices {lean}`K` and whose rows are indexed by {lean}`I`, along
+the embedding {lean}`row : K ↪ I` of the mutable indices: row {lean}`row k` and column {lean}`k`
+change sign, and every other entry $`B(i, j)` gains
+$`(B(i, k))^+ \cdot (B(\operatorname{row}(k), j))^+ - (B(i, k))^- \cdot (B(\operatorname{row}(k), j))^-`.
+Exchange matrices have integer entries; the full matrices of weighted ice quivers have rational
+ones. -/
 def matrixMutation (row : K ↪ I) (B : Matrix I K R) (k : K) : Matrix I K R :=
   of fun i j ↦ if i = row k ∨ j = k then -B i j
     else B i j + (B i k)⁺ * (B (row k) j)⁺ - (B i k)⁻ * (B (row k) j)⁻
@@ -103,12 +118,12 @@ theorem matrixMutation_apply (i : I) (j : K) :
       else B i j + (B i k)⁺ * (B (row k) j)⁺ - (B i k)⁻ * (B (row k) j)⁻ :=
   (rfl)
 
-/-- Mutation in direction `k` negates the row `row k`. -/
+/-- Mutation in direction {lean}`k` negates the row {lean}`row k`. -/
 @[simp]
 theorem matrixMutation_apply_row (j : K) : matrixMutation row B k (row k) j = -B (row k) j := by
   simp [matrixMutation_apply]
 
-/-- Mutation in direction `k` negates the column `k`. -/
+/-- Mutation in direction {lean}`k` negates the column {lean}`k`. -/
 @[simp]
 theorem matrixMutation_apply_col (i : I) : matrixMutation row B k i k = -B i k := by
   simp [matrixMutation_apply]
@@ -120,8 +135,8 @@ theorem matrixMutation_apply_of_ne {i : I} {j : K} (hi : i ≠ row k) (hj : j �
   simp [matrixMutation_apply, hi, hj]
 
 /-- The signed form of the entries of a mutated matrix away from the row and the column of the
-direction: for either sign `ε = ±1`, the entry `B i j` gains
-`(-ε * B i k)⁺ * B (row k) j + B i k * (ε * B (row k) j)⁺`. -/
+direction: for either sign $`\varepsilon = \pm1`, the entry {lean}`B i j` gains
+{lean}`(-ε * B i k)⁺ * B (row k) j + B i k * (ε * B (row k) j)⁺`. -/
 theorem matrixMutation_apply_of_ne_eq_signed [IsOrderedAddMonoid R] {i : I} {j : K}
     (hi : i ≠ row k) (hj : j ≠ k) {ε : R} (hε : ε = 1 ∨ ε = -1) :
     matrixMutation row B k i j =
@@ -139,16 +154,16 @@ theorem matrixMutation_apply_of_ne_eq_signed [IsOrderedAddMonoid R] {i : I} {j :
     rw [ha, hb]
     abel
 
-/-- Mutation in direction `k` fixes every row, other than `row k`, whose entry in column `k`
-vanishes. -/
+/-- Mutation in direction {lean}`k` fixes every row, other than {lean}`row k`, whose entry in column
+{lean}`k` vanishes. -/
 theorem matrixMutation_apply_of_apply_col_eq_zero {i : I} (hi : i ≠ row k) (h : B i k = 0)
     (j : K) : matrixMutation row B k i j = B i j := by
   obtain rfl | hj := eq_or_ne j k
   · simp [h]
   · simp [matrixMutation_apply_of_ne hi hj, h]
 
-/-- Mutation in direction `k` fixes every column, other than `k`, whose entry in row `row k`
-vanishes. -/
+/-- Mutation in direction {lean}`k` fixes every column, other than {lean}`k`, whose entry in row
+{lean}`row k` vanishes. -/
 theorem matrixMutation_apply_of_apply_row_eq_zero {j : K} (hj : j ≠ k) (h : B (row k) j = 0)
     (i : I) : matrixMutation row B k i j = B i j := by
   obtain rfl | hi := eq_or_ne i (row k)
@@ -273,9 +288,9 @@ theorem foldl_matrixMutation_row_eq_zero_iff (row : K ↪ I) (B : Matrix I K R)
     simpa only [List.foldl_cons] using
       (ih (matrixMutation row B k)).trans (matrixMutation_row_eq_zero_iff row B k i)
 
-/-- Mutation commutes with applying an order-preserving ring homomorphism to the entries. For
-the cast `ℤ → ℚ`, this says that mutating an integer matrix and then viewing it as a rational
-matrix is the same as mutating the rational matrix. -/
+/-- Mutation commutes with applying an order-preserving ring homomorphism to the entries. For the
+cast $`\mathbb{Z} \to \mathbb{Q}`, this says that mutating an integer matrix and then viewing it as
+a rational matrix is the same as mutating the rational matrix. -/
 theorem matrixMutation_map [Ring S] [LinearOrder S] (f : R →+* S) (hf : Monotone f)
     (B : Matrix I K R) (k : K) :
     matrixMutation row (B.map f) k = (matrixMutation row B k).map f := by
@@ -349,17 +364,18 @@ section square
 
 variable [Ring R] [LinearOrder R] [DecidableEq K] {B : Matrix K K R} {k : K}
 
-/-- Mutation of a square matrix in direction `k` negates the row `k`. This is
-`TauCeti.matrixMutation_apply_row` along `Function.Embedding.refl K`, in the form `simp` can
-use: there the row index is `k` itself and no longer has the shape `row k`. -/
+/-- Mutation of a square matrix in direction {lean}`k` negates the row {lean}`k`. This is
+{name}`TauCeti.matrixMutation_apply_row` along {lean}`Function.Embedding.refl K`, in the form
+{tactic}`simp` can use: there the row index is {lean}`k` itself and no longer has the shape
+{forward_lean}`row k`. -/
 @[simp]
 theorem matrixMutation_refl_apply_row (B : Matrix K K R) (k j : K) :
     matrixMutation (Function.Embedding.refl K) B k k j = -B k j :=
   matrixMutation_apply_row j
 
-/-- The entries of a mutated square matrix away from the row and the column of the direction.
-This is `TauCeti.matrixMutation_apply_of_ne` along `Function.Embedding.refl K`, stated with the
-row index `k` itself. -/
+/-- The entries of a mutated square matrix away from the row and the column of the direction. This
+is {name}`TauCeti.matrixMutation_apply_of_ne` along {lean}`Function.Embedding.refl K`, stated with
+the row index {lean}`k` itself. -/
 theorem matrixMutation_refl_apply_of_ne {i j : K} (hi : i ≠ k) (hj : j ≠ k) :
     matrixMutation (Function.Embedding.refl K) B k i j =
       B i j + (B i k)⁺ * (B k j)⁺ - (B i k)⁻ * (B k j)⁻ :=
@@ -403,9 +419,10 @@ section square
 
 variable [Ring R] [LinearOrder R] [DecidableEq K] {B : Matrix K K R} {k : K}
 
-/-- The row and the column of the mutation of a square matrix at a vertex `i` lie in a subring,
-provided those of the matrix at `i` and at the direction `k` do. Mutation reverses itself, so
-this is an equivalence once the row and the column at `k` lie in the subring. -/
+/-- The row and the column of the mutation of a square matrix at a vertex {lean}`i` lie in a
+subring, provided those of the matrix at {lean}`i` and at the direction {lean}`k` do. Mutation
+reverses itself, so this is an equivalence once the row and the column at {lean}`k` lie in the
+subring. -/
 theorem forall_matrixMutation_refl_mem_iff {T : Type*} [SetLike T R] [SubringClass T R] {t : T}
     (hk : ∀ j, B k j ∈ t ∧ B j k ∈ t) (i : K) :
     (∀ j, matrixMutation (Function.Embedding.refl K) B k i j ∈ t ∧
@@ -475,8 +492,8 @@ namespace ExchangeMatrix
 
 variable [DecidableEq I] [DecidableEq K] {row : K ↪ I} (B : ExchangeMatrix row)
 
-/-- The *mutation* of an exchange matrix in direction `k`: the underlying matrix is mutated and
-the symmetrizer is kept. -/
+/-- The _mutation_ of an exchange matrix in direction {lean}`k`: the underlying matrix is mutated
+and the symmetrizer is kept. -/
 def mutation (k : K) : ExchangeMatrix row where
   matrix := matrixMutation row B.matrix k
   symmetrizer := B.symmetrizer
@@ -512,8 +529,8 @@ theorem mutation_row_eq_zero_iff (k : K) (i : I) :
     (∀ l, (B.mutation k).matrix i l = 0) ↔ ∀ l, B.matrix i l = 0 := by
   simpa only [mutation_matrix] using matrixMutation_row_eq_zero_iff row B.matrix k i
 
-/-- Finite mutation sequences preserve and reflect zero rows of arbitrary exchange matrices.
-The simp normal form is supplied by `foldl_mutation_matrix` and the raw matrix row-zero law. -/
+/-- Finite mutation sequences preserve and reflect zero rows of arbitrary exchange matrices. The
+simp normal form is supplied by {name}`foldl_mutation_matrix` and the raw matrix row-zero law. -/
 theorem foldl_mutation_row_eq_zero_iff (w : List K) (i : I) :
     (∀ l, (w.foldl (fun C k ↦ C.mutation k) B).matrix i l = 0) ↔
       ∀ l, B.matrix i l = 0 := by

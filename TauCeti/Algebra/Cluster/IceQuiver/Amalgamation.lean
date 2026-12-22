@@ -9,6 +9,9 @@ public import TauCeti.Algebra.Cluster.IceQuiver.Weighted
 public import TauCeti.Data.Matrix.ExtendByZero
 
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Amalgamation of weighted ice quivers
@@ -20,12 +23,14 @@ several factors: their rational full-matrix entries add, rather than being disca
 
 The mutable vertices of the amalgamation are the disjoint union of the mutable vertices of the
 factors. Its full matrix is the sum of the whole factor matrices extended by zero. The resulting
-matrix is integral in every mutable row and column, so `WeightedIceQuiver.ofFullMatrix` gives a
-weighted ice quiver. Its extended exchange-matrix columns are precisely the corresponding
-factor columns extended by zero. Neither the vertex sets nor the mutable sets need be finite.
+matrix is integral in every mutable row and column, so
+{name (full := TauCeti.WeightedIceQuiver.ofFullMatrix)}`WeightedIceQuiver.ofFullMatrix` gives a
+weighted ice quiver. Its extended exchange-matrix columns are precisely the corresponding factor
+columns extended by zero. Neither the vertex sets nor the mutable sets need be finite.
 
-Mutation at a mutable vertex commutes with amalgamation of the family with the corresponding
-factor mutated (`WeightedIceQuiver.mutation_amalgamate`).
+Mutation at a mutable vertex commutes with amalgamation of the family with the corresponding factor
+mutated
+({forward (full := TauCeti.WeightedIceQuiver.mutation_amalgamate)}`WeightedIceQuiver.mutation_amalgamate`).
 
 This is the weighted quiver amalgamation of Fock and Goncharov, *Cluster X-varieties,
 amalgamation, and Poisson–Lie groups*, §2.2.

@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Cluster.CoefficientSemifield.Order
 public import TauCeti.Algebra.Cluster.YSeed.Geometric
 
+set_option doc.verso true
+
 /-!
 # Frozen orders in geometric cluster patterns
 
@@ -20,9 +22,9 @@ the coordinates.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras II: Finite type classification*,
+* S. Fomin and A. Zelevinsky, _Cluster algebras II: Finite type classification_,
   Proposition 11.2, for polynomial dependence on frozen variables.
-* S. Fomin and A. Zelevinsky, *Cluster algebras IV: Coefficients*, §2, for the
+* S. Fomin and A. Zelevinsky, _Cluster algebras IV: Coefficients_, §2, for the
   normalized geometric exchange and the subtraction-free semifield.
 -/
 

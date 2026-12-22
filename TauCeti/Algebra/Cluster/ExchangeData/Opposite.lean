@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Cluster.ExchangeData.Numerator
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.FinCases
 
+set_option doc.verso true
+
 /-!
 # Opposite exchange data
 
@@ -71,9 +73,9 @@ theorem exchangeExponent_opposite [Finite I] (d : ExchangeData 𝕂 row)
   by_cases hi : i = row k <;>
     simp [hi, exchangeExponent_apply_of_ne, posPart_neg, negPart_neg, Nat.sub_sub_self hl, add_comm]
 
-/-- The unit factor introduced in direction `j` when reversing exchange data before mutating
-at `k`: the inverse `(d.polynomial j).degree`-th power of the propagation factor from `k` to
-`j`. -/
+/-- The unit factor introduced in direction {lean}`j` when reversing exchange data before mutating
+at {lean}`k`: the inverse {lean}`(d.polynomial j).degree`-th power of the propagation factor from
+{lean}`k` to {lean}`j`. -/
 noncomputable def reversalUnit (d : ExchangeData 𝕂 row) (k j : K) : 𝕂ˣ :=
   ((d.polynomial k).dilationFactor (d.dividedColumn j (row k)) ^ (d.polynomial j).degree)⁻¹
 
@@ -116,15 +118,15 @@ theorem valueAtOne_opposite (d : ExchangeData 𝕂 row) (k : K) :
 variable [DecidableEq I] [DecidableEq K]
 
 /-- In the scalar system, reversing before mutating scales each unselected polynomial by
-`d.reversalUnit k j`, the inverse degree power of the original dilation factor. -/
+{lean}`d.reversalUnit k j`, the inverse degree power of the original dilation factor. -/
 theorem mutation_opposite_polynomial_of_ne (d : ExchangeData R row) {k j : K} (hj : j ≠ k) :
     (d.opposite.mutation (CoefficientSystem.trivial R) k).polynomial j =
       ((d.mutation (CoefficientSystem.trivial R) k).opposite.polynomial j).scale
         (d.reversalUnit k j) := by
   simp [reversalUnit_def, mutatedPolynomial_of_ne _ _ hj, ExchangePolynomial.reverse_dilate]
 
-/-- The two orders give equal scalar-system exchange data exactly when `d.reversalUnit k j = 1`
-for every `j ≠ k`. -/
+/-- The two orders give equal scalar-system exchange data exactly when {lean}`d.reversalUnit k`
+takes the value $`1` at $`j` for every $`j \ne k`. -/
 theorem mutation_opposite_eq_iff (d : ExchangeData R row) (k : K) :
     d.opposite.mutation (CoefficientSystem.trivial R) k =
       (d.mutation (CoefficientSystem.trivial R) k).opposite ↔
@@ -147,8 +149,8 @@ section Example
 
 open Matrix
 
-/-- Rank-two data with matrix entries $b_{01}=1$, $b_{10}=-1$ and polynomials
-$1-T$ and $1+T$. -/
+/-- Rank-two data with matrix entries $`b_{01}=1`, $`b_{10}=-1` and polynomials
+$`1-T` and $`1+T`. -/
 private def rankTwoData : ExchangeData ℤ (Function.Embedding.refl (Fin 2)) where
   exchange := ⟨!![0, 1; -1, 0], ![1, 1], ⟨by decide, by decide⟩⟩
   polynomial := ![ExchangePolynomial.binomial (-1), ExchangePolynomial.binary]

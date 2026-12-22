@@ -16,32 +16,37 @@ import TauCeti.LinearAlgebra.RootSystem.FiniteType.Components
 import TauCeti.LinearAlgebra.RootSystem.FiniteType.Dynkin
 import TauCeti.LinearAlgebra.RootSystem.FiniteType.Star.Reindex
 import Mathlib.Data.Fin.Tuple.Sort
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Acyclic 2-finite exchange diagrams are of finite type
 
 This file proves the acyclic direction of the Fomin--Zelevinsky finite-type classification for
 exchange matrices: every finite skew-symmetrizable integer matrix whose exchange diagram is
-acyclic and 2-finite has a Cartan companion of finite type (`TauCeti.IsFiniteType`).
+acyclic and 2-finite has a Cartan companion of finite type ({name}`TauCeti.IsFiniteType`).
 
-Combining this with `Matrix.IsSkewSymmetrizer.isTwoFinite_diagram_of_isFiniteType` yields the
-equivalence `h.diagram.IsTwoFinite ↔ TauCeti.IsFiniteType B.cartanCompanion` for acyclic
-diagrams.
+Combining this with {name}`Matrix.IsSkewSymmetrizer.isTwoFinite_diagram_of_isFiniteType` yields the
+equivalence
+$`\operatorname{IsTwoFinite}(\operatorname{diagram}(h)) \iff \operatorname{IsFiniteType}(\operatorname{cartanCompanion}(B))`
+for acyclic diagrams.
 
 ## Main results
 
-* `Matrix.IsSkewSymmetrizer.isFiniteType_cartanCompanion_of_isAcyclic_of_isTwoFinite`: an acyclic
-  2-finite skew-symmetrizable integer matrix over a finite index type has a finite-type Cartan
-  companion.
-* `Matrix.IsSkewSymmetrizer.isTwoFinite_diagram_iff_isFiniteType_of_isAcyclic`: an acyclic exchange
-  diagram is 2-finite if and only if its Cartan companion is of finite type.
-* `TauCeti.ExchangeMatrix.isFiniteType_cartanCompanion_of_isAcyclic_of_isTwoFinite` and
-  `TauCeti.ExchangeMatrix.isTwoFinite_iff_isFiniteType_of_isAcyclic`: the bundled `ExchangeMatrix`
-  counterparts for square exchange matrices.
+* {forward}`Matrix.IsSkewSymmetrizer.isFiniteType_cartanCompanion_of_isAcyclic_of_isTwoFinite`: an
+  acyclic 2-finite skew-symmetrizable integer matrix over a finite index type has a finite-type
+  Cartan companion.
+* {forward}`Matrix.IsSkewSymmetrizer.isTwoFinite_diagram_iff_isFiniteType_of_isAcyclic`: an acyclic
+  exchange diagram is 2-finite if and only if its Cartan companion is of finite type.
+* {forward}`TauCeti.ExchangeMatrix.isFiniteType_cartanCompanion_of_isAcyclic_of_isTwoFinite` and
+  {forward}`TauCeti.ExchangeMatrix.isTwoFinite_iff_isFiniteType_of_isAcyclic`: the bundled
+  {forward_lean (ns := TauCeti.ExchangeMatrix)}`ExchangeMatrix` counterparts for square exchange
+  matrices.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras II: Finite type classification*,
+* S. Fomin and A. Zelevinsky, _Cluster algebras II: Finite type classification_,
   Invent. Math. 154 (2003), 63–121. Proposition 9.3 (a 2-finite tree diagram is an orientation of
   a Dynkin diagram, proved by excluding the extended Dynkin trees of Figure 8) is the direct source
   for the connected case; Theorem 1.8 is the finite type classification it contributes to.
@@ -93,7 +98,7 @@ private theorem not_adj_of_weight_eq_three [DecidableEq K] (h : B.IsSkewSymmetri
     | exact h.diagram.weight_eq_zero_of_not_adj hvw_not
     | exact h.diagram.weight_eq_zero_of_not_adj (fun h' ↦ hvw_not h'.symm)
 
-/-- A 2-finite tree diagram with a triple edge `u - v` has no other vertices. -/
+/-- A 2-finite tree diagram with a triple edge $`u - v` has no other vertices. -/
 private theorem forall_eq_or_eq_of_weight_eq_three [DecidableEq K]
     (h : B.IsSkewSymmetrizer s) (htree : h.diagram.graph.IsTree) (htwo : h.diagram.IsTwoFinite)
     {u v : K} (huv : h.diagram.weight u v = 3) : ∀ k : K, k = u ∨ k = v := by
@@ -654,9 +659,9 @@ private theorem isFiniteType_cartanCompanion_of_isTree_of_isTwoFinite [Finite K]
         · rw [h.diagram.weight_eq_zero_of_not_adj hadj]; norm_num
       exact h.isFiniteType_of_isSimplyLaced htree htwo hle1
 
-/-- **Acyclic 2-finite exchange diagrams are of finite type.** If `B` is a skew-symmetrizable
+/-- *Acyclic 2-finite exchange diagrams are of finite type.* If {lean}`B` is a skew-symmetrizable
 integer matrix over a finite index type whose exchange diagram is acyclic and 2-finite, then its
-Cartan companion `B.cartanCompanion` is of finite type (`TauCeti.IsFiniteType`). -/
+Cartan companion {lean}`B.cartanCompanion` is of finite type ({name}`TauCeti.IsFiniteType`). -/
 theorem isFiniteType_cartanCompanion_of_isAcyclic_of_isTwoFinite [Finite K]
     (h : B.IsSkewSymmetrizer s) (hacyc : h.diagram.graph.IsAcyclic)
     (htwo : h.diagram.IsTwoFinite) :
@@ -701,8 +706,8 @@ namespace TauCeti.ExchangeMatrix
 
 variable {K : Type*} [DecidableEq K]
 
-/-- If the exchange diagram of a finite square exchange matrix `B` is acyclic and 2-finite, then its
-Cartan companion is of finite type. -/
+/-- If the exchange diagram of a finite square exchange matrix {lean}`B` is acyclic and 2-finite,
+then its Cartan companion is of finite type. -/
 theorem isFiniteType_cartanCompanion_of_isAcyclic_of_isTwoFinite [Finite K]
     (B : ExchangeMatrix (Function.Embedding.refl K))
     (hacyc : B.isSkewSymmetrizer.diagram.graph.IsAcyclic)

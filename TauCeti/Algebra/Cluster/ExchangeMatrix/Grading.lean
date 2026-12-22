@@ -11,6 +11,8 @@ public import TauCeti.Algebra.Cluster.ExchangeMatrix.Word.Basic
 import TauCeti.Algebra.Cluster.ExchangeMatrix.Divisibility
 import TauCeti.LinearAlgebra.Matrix.ToLin
 
+set_option doc.verso true
+
 /-!
 # Mutation of cluster degrees
 
@@ -19,13 +21,13 @@ on the divided exchange columns, pulling it back by the left mutation factor giv
 map vanishing on the next divided columns. The condition uses divided columns so it also
 works for polynomial exchanges with degrees in an abelian group with torsion.
 
-For principal coefficients the initial degree matrix is `(Id | -B₀)`. The mutable columns
-of the transported degree map are the g-vectors. The frozen columns stay fixed, so the
-vanishing on the principal extended columns gives `Gₜ Bₜ = B₀ Cₜ` for every word.
+For principal coefficients the initial degree matrix is $`(\operatorname{Id} \mid -B_0)`. The
+mutable columns of the transported degree map are the g-vectors. The frozen columns stay fixed, so
+the vanishing on the principal extended columns gives $`G_t B_t = B_0 C_t` for every word.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras IV: Coefficients*, §6, especially
+* S. Fomin and A. Zelevinsky, _Cluster algebras IV: Coefficients_, §6, especially
   Propositions 6.1 and 6.6.
 -/
 

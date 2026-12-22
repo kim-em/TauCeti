@@ -7,12 +7,14 @@ module
 
 public import TauCeti.Algebra.Cluster.Seed.Laurent.Semifield
 
+set_option doc.verso true
+
 /-!
 # Rank-one examples of normalized Laurent mutation and admissibility
 
 For the zero rank-one exchange matrix, the formal normalized Laurent representative after one
 mutation is computed from the normalized exchange relation, and a realization of the universal
-tropical coefficient sending the generator to `-1` over `ℚ` gives an inadmissible seed.
+tropical coefficient sending the generator to $`-1` over $`\mathbb{Q}` gives an inadmissible seed.
 -/
 
 public section

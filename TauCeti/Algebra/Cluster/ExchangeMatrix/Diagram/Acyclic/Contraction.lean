@@ -7,27 +7,33 @@ module
 
 public import TauCeti.Algebra.Cluster.ExchangeMatrix.Diagram.Orientation
 import Mathlib.Data.Fin.VecNotation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two-step bounds and degree-two contraction for 2-finite exchange diagrams
 
 On a finite acyclic exchange diagram, source/sink mutations reach every orientation with the same
-edge weights (`TauCeti.ExchangeDiagram.exists_isSourceOrSinkWord_mutationWord_eq_of_isAcyclic`),
-and they preserve 2-finiteness. Orienting two incident edges `a - b - c` as a directed path
-`a → b → c` therefore lets one mutate at the middle vertex `b`. This file proves:
+edge weights
+({name}`TauCeti.ExchangeDiagram.exists_isSourceOrSinkWord_mutationWord_eq_of_isAcyclic`), and they
+preserve 2-finiteness. Orienting two incident edges $`a - b - c` as a directed path $`a \to b \to c`
+therefore lets one mutate at the middle vertex $`b`. This file proves:
 
-* **Two-step product bound** (`TauCeti.ExchangeDiagram.IsTwoFinite.mul_weight_le_three_of_not_adj`):
-  in a 2-finite diagram, a path `a - b - c` with `a ≠ c` and `a`, `c` non-adjacent satisfies
-  `w(a, b) * w(b, c) ≤ 3`, whatever its orientation and with no finiteness assumption on the
-  vertex type. This rules out affine `C₂` and adjacent pairs of double or triple edges.
-* **Degree-two contraction** (`TauCeti.ExchangeDiagram.IsTwoFinite.exists_contract_degree_two`):
-  in an acyclic 2-finite diagram with finitely many vertices, reorienting and mutating at a
-  degree-two vertex `v` with neighbours `a, b` produces an acyclic 2-finite diagram on
-  `{x // x ≠ v}` in which `{a, b}` has weight `w(a, v) * w(v, b)`.
+* *Two-step product bound*
+  ({forward}`TauCeti.ExchangeDiagram.IsTwoFinite.mul_weight_le_three_of_not_adj`): in a 2-finite
+  diagram, a path $`a - b - c` with $`a \ne c` and $`a`, $`c` non-adjacent satisfies
+  $`w(a, b) \cdot w(b, c) \le 3`, whatever its orientation and with no finiteness assumption on the
+  vertex type. This rules out affine $`C_2` and adjacent pairs of double or triple edges.
+* *Degree-two contraction*
+  ({forward}`TauCeti.ExchangeDiagram.IsTwoFinite.exists_contract_degree_two`): in an acyclic
+  2-finite diagram with finitely many vertices, reorienting and mutating at a degree-two vertex $`v`
+  with neighbours $`a, b` produces an acyclic 2-finite diagram on {forward_lean}`{x // x ≠ v}` in
+  which the edge $`\{a, b\}` has weight $`w(a, v) \cdot w(v, b)`.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras II: Finite type classification*,
+* S. Fomin and A. Zelevinsky, _Cluster algebras II: Finite type classification_,
   Inventiones Mathematicae 154 (2003), §§7 and 9.
 -/
 
@@ -37,8 +43,8 @@ namespace TauCeti.ExchangeDiagram
 
 variable {K : Type*} [DecidableEq K]
 
-/-- In a finite acyclic 2-finite diagram, two incident edges `a - b - c` with `a ≠ c` can be
-oriented as the directed path `a → b → c` without changing 2-finiteness, the graph, or the
+/-- In a finite acyclic 2-finite diagram, two incident edges $`a - b - c` with $`a \ne c` can be
+oriented as the directed path $`a \to b \to c` without changing 2-finiteness, the graph, or the
 weights. -/
 private theorem IsTwoFinite.exists_edge_edge_of_isAcyclic [Finite K] {Γ : ExchangeDiagram K}
     (hΓ : Γ.IsTwoFinite) (hacyc : Γ.graph.IsAcyclic) {a b c : K} (hab : Γ.graph.Adj a b)
@@ -55,8 +61,9 @@ private theorem IsTwoFinite.exists_edge_edge_of_isAcyclic [Finite K] {Γ : Excha
     · rintro ⟨h1, _⟩; exact hac h1
   · exact reorientEdge_edge _ (by rwa [reorientEdge_graph])
 
-/-- **Two-step product bound.** In a 2-finite exchange diagram, two edges `a - b - c` with distinct
-ends `a ≠ c` that are not adjacent satisfy `w(a, b) * w(b, c) ≤ 3`, whatever their orientation. -/
+/-- *Two-step product bound.* In a 2-finite exchange diagram, two edges $`a - b - c` with distinct
+ends $`a \ne c` that are not adjacent satisfy $`w(a, b) \cdot w(b, c) \le 3`, whatever their
+orientation. -/
 theorem IsTwoFinite.mul_weight_le_three_of_not_adj {Γ : ExchangeDiagram K} (hΓ : Γ.IsTwoFinite)
     {a b c : K} (hab : Γ.graph.Adj a b) (hbc : Γ.graph.Adj b c) (hac : a ≠ c)
     (hnac : ¬Γ.graph.Adj a c) : Γ.weight a b * Γ.weight b c ≤ 3 := by
@@ -79,7 +86,7 @@ theorem IsTwoFinite.mul_weight_le_three_of_not_adj {Γ : ExchangeDiagram K} (hΓ
   rw [hw, hw, subdiagram_weight, subdiagram_weight] at hle
   exact hle
 
-/-- The weights of the diagram obtained by mutating a reoriented degree-two vertex `v` and
+/-- The weights of the diagram obtained by mutating a reoriented degree-two vertex {lean}`v` and
 deleting it. -/
 private theorem weight_contract_degree_two {Γ Γ₁ : ExchangeDiagram K} {v a b : K}
     (hnb : ∀ x, Γ.graph.Adj v x ↔ x = a ∨ x = b) (hw : ∀ i j, Γ₁.weight i j = Γ.weight i j)
@@ -112,10 +119,10 @@ private theorem weight_contract_degree_two {Γ Γ₁ : ExchangeDiagram K} {v a b
       · exact hxy (Or.inr ⟨hx', hy'⟩)
       · exact hxy_ne (Subtype.ext (hx'.trans hy'.symm))
 
-/-- **Degree-two contraction.** Contracting a degree-two vertex `v` (with neighbours `a ≠ b`) in an
-acyclic 2-finite exchange diagram with finitely many vertices yields an acyclic 2-finite diagram on
-`{x : K // x ≠ v}` in which the weight between `a` and `b` is `w(a, v) * w(v, b)` and all other
-weights are unchanged. -/
+/-- *Degree-two contraction.* Contracting a degree-two vertex {lean}`v` (with neighbours $`a \ne b`)
+in an acyclic 2-finite exchange diagram with finitely many vertices yields an acyclic 2-finite
+diagram on {lean}`{x : K // x ≠ v}` in which the weight between {lean}`a` and {lean}`b` is
+$`w(a, v) \cdot w(v, b)` and all other weights are unchanged. -/
 theorem IsTwoFinite.exists_contract_degree_two [Finite K]
     {Γ : ExchangeDiagram K} (hΓ : Γ.IsTwoFinite) (hacyc : Γ.graph.IsAcyclic)
     {v a b : K} (hab : a ≠ b) (hnb : ∀ x, Γ.graph.Adj v x ↔ x = a ∨ x = b) :

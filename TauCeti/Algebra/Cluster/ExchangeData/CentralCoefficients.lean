@@ -11,18 +11,20 @@ public import Mathlib.Order.Preorder.Finsupp
 
 import Mathlib.Data.Finsupp.Order
 
+set_option doc.verso true
+
 /-!
 # Absorbing frozen rows into exchange coefficients
 
-When a block of frozen coordinates is central, its Laurent monomials can be treated as
-scalars. Absorbing the block replaces an exchange polynomial `H(T)` by
-`z^(r • γ⁻) H(z^γ T)`, where `r` is the exchange degree and `γ` is the frozen part
-of the divided column. Reversal commutes with this substitution. In every other
-direction the propagation law differs by the scalar monomial determined by the
-change in the negative part of the frozen column.
+When a block of frozen coordinates is central, its Laurent monomials can be treated as scalars.
+Absorbing the block replaces an exchange polynomial $`H(T)` by
+$`z^{r \cdot \gamma^-} H(z^{\gamma} T)`, where $`r` is the exchange degree and $`\gamma` is the
+frozen part of the divided column. Reversal commutes with this substitution. In every other
+direction the propagation law differs by the scalar monomial determined by the change in the
+negative part of the frozen column.
 
 The dilation uses the polynomial exchange convention of Nakanishi,
-*Structure of seeds in generalized cluster algebras*, §2, (2.5)–(2.6).
+_Structure of seeds in generalized cluster algebras_, §2, (2.5)–(2.6).
 -/
 
 public section
@@ -140,7 +142,7 @@ theorem exchangeExponent_eq_sumElim_absorbFrozen [Finite I] (k : K) (l : ℕ) :
     simp [Finsupp.sumElim_inr, posPart_def, negPart_def, Finsupp.sup_apply]
 
 /-- With the degree diagonal in the additional frozen rows, the absorbed polynomial is
-`H_k(z_k T)`. -/
+$`H_k(z_k T)`. -/
 theorem absorbFrozen_polynomial_of_diagonal [Finite K] [DecidableEq K]
     (d : ExchangeData R (row.trans (Function.Embedding.inl : I ↪ I ⊕ K))) (k : K)
     (h : ∀ j, d.exchange.matrix (Sum.inr j) k =
@@ -174,8 +176,8 @@ theorem frozenDividedColumn_mutation_self (c : CoefficientSystem R S) (k : K) :
   ext i
   simp
 
-/-- The extra frozen exponent in direction `j` is the difference of the two propagation
-terms from the frozen part of column `k`. -/
+/-- The extra frozen exponent in direction {lean}`j` is the difference of the two propagation
+terms from the frozen part of column {lean}`k`. -/
 theorem frozenDividedColumn_mutation_of_ne (c : CoefficientSystem R S) {k j : K} (hj : j ≠ k) :
     (d.mutation c k).frozenDividedColumn j =
       d.frozenDividedColumn j +

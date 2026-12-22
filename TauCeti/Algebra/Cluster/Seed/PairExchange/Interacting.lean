@@ -11,6 +11,8 @@ import TauCeti.Algebra.Cluster.Seed.Homogeneous
 import TauCeti.Algebra.Cluster.Seed.Replacement
 import TauCeti.Algebra.Cluster.TwoExchange
 
+set_option doc.verso true
+
 /-!
 # The local chart intersection for interacting exchanges
 
@@ -22,7 +24,7 @@ directions. All the chart algebras here invert every frozen coordinate.
 In the positive-entry case, the first exchange product has a unit constant term in the
 skew polynomial ring of the second coordinate, and the second exchange product lies in the
 skew polynomial ring of the first coordinate. The subring intersection theorem
-`Subring.inf_closure_insert_inv_eq_of_interacting_exchange` then recovers the four-generator
+{name}`Subring.inf_closure_insert_inv_eq_of_interacting_exchange` then recovers the four-generator
 subalgebra, and the negative-entry case transports through the opposite seed.
 
 Over a division ring, polynomial replacement preserves this four-generator algebra under
@@ -30,11 +32,11 @@ mutation in either direction, giving the three-chart inclusion into the doubly m
 
 ## References
 
-* A. Berenstein and A. Zelevinsky, *Quantum cluster algebras*, Advances in Mathematics
+* A. Berenstein and A. Zelevinsky, _Quantum cluster algebras_, Advances in Mathematics
   195 (2005), Proposition 5.7 and Lemma 5.8.
 * A. Berenstein, S. Fomin and A. Zelevinsky, *Cluster algebras III: Upper bounds and
   double Bruhat cells*, Duke Mathematical Journal 126 (2005), Proposition 4.3.
-* T. Nakanishi, *Structure of seeds in generalized cluster algebras*, Pacific Journal
+* T. Nakanishi, _Structure of seeds in generalized cluster algebras_, Pacific Journal
   of Mathematics 277 (2015), §2.
 -/
 
@@ -327,8 +329,8 @@ private theorem pairExchange_sup_le_pairExchangeAlgebra (s : Seed c row u B) (i 
   · exact s.exchangeElement_mem_pairExchangeAlgebra i j (Or.inl rfl)
   · exact s.exchangeElement_mem_pairExchangeAlgebra i j (Or.inr rfl)
 
-/-- When the matrix entry at `(row i, j)` is positive, the intersection of the initial chart
-and its adjacent charts in directions `i` and `j`, all with frozen coordinates inverted,
+/-- When the matrix entry at {lean}`(row i, j)` is positive, the intersection of the initial chart
+and its adjacent charts in directions {lean}`i` and {lean}`j`, all with frozen coordinates inverted,
 is the two-exchange algebra. -/
 private theorem chartAlgebra_inf_inf_eq_pairExchangeAlgebra_of_matrix_row_pos [DecidableEq K]
     (hi : s.IsMutation i t) (hj : s.IsMutation j v)
@@ -378,8 +380,8 @@ private theorem chartAlgebra_inf_inf_eq_pairExchangeAlgebra_of_matrix_row_pos [D
   exact pairExchange_sup_le_pairExchangeAlgebra s i j
     (hring ▸ ⟨h1 ⟨hb.1.1, hb.1.2⟩, h2 ⟨hb.1.1, hb.2⟩⟩)
 
-/-- When the matrix entry at `(row i, j)` is negative, the intersection of the initial chart
-and its adjacent charts in directions `i` and `j`, all with frozen coordinates inverted,
+/-- When the matrix entry at {lean}`(row i, j)` is negative, the intersection of the initial chart
+and its adjacent charts in directions {lean}`i` and {lean}`j`, all with frozen coordinates inverted,
 is the two-exchange algebra. -/
 private theorem chartAlgebra_inf_inf_eq_pairExchangeAlgebra_of_matrix_row_neg [DecidableEq K]
     (hi : s.IsMutation i t) (hj : s.IsMutation j v)
@@ -394,8 +396,8 @@ private theorem chartAlgebra_inf_inf_eq_pairExchangeAlgebra_of_matrix_row_neg [D
   ext b
   simpa using SetLike.ext_iff.mp hop (MulOpposite.op b)
 
-/-- When the matrix entry at `(row i, j)` is nonzero, the intersection of the initial chart
-and its adjacent charts in directions `i` and `j`, all with frozen coordinates inverted,
+/-- When the matrix entry at {lean}`(row i, j)` is nonzero, the intersection of the initial chart
+and its adjacent charts in directions {lean}`i` and {lean}`j`, all with frozen coordinates inverted,
 is the two-exchange algebra. -/
 theorem chartAlgebra_inf_inf_eq_pairExchangeAlgebra_of_matrix_row_ne_zero [DecidableEq K]
     (hi : s.IsMutation i t) (hj : s.IsMutation j v)
@@ -479,7 +481,7 @@ private theorem IsMutation.pairExchangeAlgebra_eq_of_matrix_row_pos_trivial
     (hi.pairExchangeAlgebra_ge_of_matrix_row_pos_trivial hp)
 
 /-- Mutating in the first direction preserves the two-exchange algebra when the matrix
-entry at `(row i, j)` is nonzero. -/
+entry at {lean}`(row i, j)` is nonzero. -/
 theorem IsMutation.pairExchangeAlgebra_eq_of_matrix_row_ne_zero
     {s t : Seed c row u D} {i j : K} (hi : s.IsMutation i t)
     (hne : s.state.exchange.matrix (row i) j ≠ 0) :

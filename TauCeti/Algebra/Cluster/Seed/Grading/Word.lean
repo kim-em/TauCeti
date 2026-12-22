@@ -10,21 +10,24 @@ public import TauCeti.Algebra.Cluster.Seed.Laurent.Common
 public import TauCeti.Algebra.Cluster.Seed.Grading.Basic
 public import TauCeti.Algebra.Cluster.Seed.Grading.ChartAlgebra
 
+set_option doc.verso true
+
 /-!
 # Cluster gradings along mutation words and graded algebras
 
-A cluster grading `g` on a seed `s` transports along every finite admitted mutation word via
-`ExchangeMatrix.degreeMutationWord`. For an element of the upper cluster algebra with all frozen
-coordinates inverted, its homogeneous components coincide in all charts along any admitted word.
+A cluster grading $`g` on a seed $`s` transports along every finite admitted mutation word via
+{name (full := TauCeti.ExchangeMatrix.degreeMutationWord)}`ExchangeMatrix.degreeMutationWord`. For
+an element of the upper cluster algebra with all frozen coordinates inverted, its homogeneous
+components coincide in all charts along any admitted word.
 
-The upper cluster algebra inherits an internal graded-algebra structure from `g`, as does the
+The upper cluster algebra inherits an internal graded-algebra structure from $`g`, as does the
 cluster algebra under the Laurent property (in particular over a division ring).
 When the Laurent property holds, every reachable monomial with nonnegative mutable
 exponents is homogeneous of its transported degree in the initial chart and quantum torus.
 
 ## References
 
-* A. Berenstein and A. Zelevinsky, *Quantum cluster algebras*, Advances in Mathematics
+* A. Berenstein and A. Zelevinsky, _Quantum cluster algebras_, Advances in Mathematics
   195 (2005), §§4–6.
 * L. Bai, X. Chen, M. Ding and F. Xu, *Generalized quantum cluster algebras: the Laurent
   phenomenon and upper bounds*, §2, for polynomial gradings.
@@ -40,7 +43,8 @@ variable {𝕂 R I K B H : Type*} [CommMonoidWithZero 𝕂] [CommSemiring R] [Fi
   [DecidableEq I] [DecidableEq K] [Semiring B] [Algebra R B] [AddCommGroup H]
   {c : CoefficientSystem 𝕂 R} {row : K ↪ I} {u : Rˣ}
 
-/-- Iterated seed mutation transports every cluster grading along `degreeMutationWord`. -/
+/-- Iterated seed mutation transports every cluster grading along
+{name (full := TauCeti.ExchangeMatrix.degreeMutationWord)}`degreeMutationWord`. -/
 theorem IsGrading.mutationWord {s t : Seed c row u B} {w : List K}
     (h : s.IsMutationWord w t) {g : (I →₀ ℤ) →ₗ[ℤ] H} (hg : s.IsGrading g) :
     t.IsGrading (s.state.exchange.degreeMutationWord g w) := by
@@ -84,8 +88,9 @@ theorem IsMutationWord.coe_decompose_eq_of_mem_upperClusterAlgebra [DecidableEq 
     exact (hstep.trans hrest).trans (v.chart.coe_decompose_rangeGrading_congr
       (congrArg LinearMap.toAddMonoidHom hdeg) _ _ d)
 
-/-- An element of the upper cluster algebra with all frozen coordinates inverted is homogeneous
-in `s` iff it is homogeneous of the transported degree in any seed reached by an admitted word. -/
+/-- An element of the upper cluster algebra with all frozen coordinates inverted is homogeneous in
+{lean}`s` iff it is homogeneous of the transported degree in any seed reached by an admitted word.
+-/
 theorem IsMutationWord.mem_grade_iff_of_mem_upperClusterAlgebra
     {s t : Seed c row u B} {w : List K} (h : s.IsMutationWord w t)
     {g : (I →₀ ℤ) →ₗ[ℤ] H} (hg : s.IsGrading g)
@@ -102,7 +107,8 @@ theorem IsMutationWord.mem_grade_iff_of_mem_upperClusterAlgebra
     h.coe_decompose_eq_of_mem_upperClusterAlgebra hg hx d]
 
 /-- Under the Laurent property, a reachable monomial with nonnegative mutable exponents is
-homogeneous in the initial chart, with degree given by `degreeMutationWord`. -/
+homogeneous in the initial chart, with degree given by
+{name (full := TauCeti.ExchangeMatrix.degreeMutationWord)}`degreeMutationWord`. -/
 theorem IsMutationWord.monomial_mem_grade_of_subset {s t : Seed c row u B} {w : List K}
     (h : s.IsMutationWord w t) {g : (I →₀ ℤ) →ₗ[ℤ] H} (hg : s.IsGrading g)
     (hU : s.clusterVariables ⊆ s.upperClusterAlgebra Set.univ)
@@ -113,8 +119,8 @@ theorem IsMutationWord.monomial_mem_grade_of_subset {s t : Seed c row u B} {w : 
     (clusterAlgebra_le_upperClusterAlgebra_of_subset hU
       (h.reachable.monomial_mem_clusterAlgebra ha)) _).mpr (t.chart.monomial_mem_grade _ _)
 
-/-- Under the Laurent property, every reachable coordinate is homogeneous in the initial chart,
-with degree given by `degreeMutationWord`. -/
+/-- Under the Laurent property, every reachable coordinate is homogeneous in the initial chart, with
+degree given by {name (full := TauCeti.ExchangeMatrix.degreeMutationWord)}`degreeMutationWord`. -/
 theorem IsMutationWord.coordinate_mem_grade_of_subset {s t : Seed c row u B} {w : List K}
     (h : s.IsMutationWord w t) {g : (I →₀ ℤ) →ₗ[ℤ] H} (hg : s.IsGrading g)
     (hU : s.clusterVariables ⊆ s.upperClusterAlgebra Set.univ) (i : I) :
@@ -183,7 +189,8 @@ theorem isHomogeneous_upperClusterAlgebra [DecidableEq H] {s : Seed c row u B}
   simpa only [Subalgebra.mem_comap, Subalgebra.val_apply] using
     isHomogeneous_chartAlgebra t (s.state.exchange.degreeMutationWord g w) S d hxt
 
-/-- A cluster grading decomposes every upper cluster algebra of `s` as an internal direct sum. -/
+/-- A cluster grading decomposes every upper cluster algebra of {lean}`s` as an internal direct sum.
+-/
 theorem isInternal_upperClusterAlgebraGrading [DecidableEq H] {s : Seed c row u B}
     {g : (I →₀ ℤ) →ₗ[ℤ] H} (hg : s.IsGrading g) (S : Set {i : I // i ∉ Set.range row}) :
     DirectSum.IsInternal ((s.upperClusterAlgebra S).grading (s.chart.grade g.toAddMonoidHom)) :=
@@ -191,7 +198,8 @@ theorem isInternal_upperClusterAlgebraGrading [DecidableEq H] {s : Seed c row u 
     ((s.upperClusterAlgebra_le_chartAlgebra_self S).trans (s.chartAlgebra_le_range S))
     (isHomogeneous_upperClusterAlgebra hg S)
 
-/-- The `GradedAlgebra` structure on `s.upperClusterAlgebra S` induced by a cluster grading. -/
+/-- The {name}`GradedAlgebra` structure on {lean}`s.upperClusterAlgebra S` induced by a cluster
+grading. -/
 @[instance_reducible]
 noncomputable def upperClusterAlgebraGradedAlgebra [DecidableEq H] {s : Seed c row u B}
     {g : (I →₀ ℤ) →ₗ[ℤ] H} (hg : s.IsGrading g) (S : Set {i : I // i ∉ Set.range row}) :
@@ -271,7 +279,7 @@ theorem isHomogeneous_clusterAlgebra_of_subset [DecidableEq H] {s : Seed c row u
   exact (Subalgebra.mem_grading_iff _ _).mp (s.clusterGen_mem_grade hg hU S i)
 
 /-- Whenever every cluster variable lies in the upper cluster algebra, a cluster grading
-decomposes `s.clusterAlgebra S` as an internal direct sum. -/
+decomposes {lean}`s.clusterAlgebra S` as an internal direct sum. -/
 theorem isInternal_clusterAlgebraGrading_of_subset [DecidableEq H] {s : Seed c row u B}
     {g : (I →₀ ℤ) →ₗ[ℤ] H} (hg : s.IsGrading g)
     (hU : s.clusterVariables ⊆ s.upperClusterAlgebra Set.univ)
@@ -281,8 +289,8 @@ theorem isInternal_clusterAlgebraGrading_of_subset [DecidableEq H] {s : Seed c r
     (clusterAlgebra_le_range_of_clusterVariables_subset_upperClusterAlgebra hU S)
     (isHomogeneous_clusterAlgebra_of_subset hg hU S)
 
-/-- The `GradedAlgebra` structure on `s.clusterAlgebra S` induced by a cluster grading when
-the Laurent property holds. -/
+/-- The {name}`GradedAlgebra` structure on {lean}`s.clusterAlgebra S` induced by a cluster grading
+when the Laurent property holds. -/
 @[instance_reducible]
 noncomputable def clusterAlgebraGradedAlgebraOfSubset [DecidableEq H] {s : Seed c row u B}
     {g : (I →₀ ℤ) →ₗ[ℤ] H} (hg : s.IsGrading g)
@@ -299,8 +307,9 @@ variable {𝕂 R I K D H : Type*} [CommMonoidWithZero 𝕂] [CommRing R] [Fintyp
   [DecidableEq I] [DecidableEq K] [DivisionRing D] [Algebra R D] [AddCommGroup H]
   {c : CoefficientSystem 𝕂 R} {row : K ↪ I} {u : Rˣ}
 
-/-- Over a division ring, every reachable monomial with nonnegative mutable exponents is
-homogeneous in the initial chart, with degree given by `degreeMutationWord`. -/
+/-- Over a division ring, every reachable monomial with nonnegative mutable exponents is homogeneous
+in the initial chart, with degree given by
+{name (full := TauCeti.ExchangeMatrix.degreeMutationWord)}`degreeMutationWord`. -/
 theorem IsMutationWord.monomial_mem_grade {s t : Seed c row u D} {w : List K}
     (h : s.IsMutationWord w t) {g : (I →₀ ℤ) →ₗ[ℤ] H} (hg : s.IsGrading g)
     {a : I →₀ ℤ} (ha : ∀ k, 0 ≤ a (row k)) :
@@ -309,7 +318,7 @@ theorem IsMutationWord.monomial_mem_grade {s t : Seed c row u D} {w : List K}
   exact h.monomial_mem_grade_of_subset hg s.clusterVariables_subset_upperClusterAlgebra_univ ha
 
 /-- Over a division ring, every reachable coordinate is homogeneous in the initial chart, with
-degree given by `degreeMutationWord`. -/
+degree given by {name (full := TauCeti.ExchangeMatrix.degreeMutationWord)}`degreeMutationWord`. -/
 theorem IsMutationWord.coordinate_mem_grade {s t : Seed c row u D} {w : List K}
     (h : s.IsMutationWord w t) {g : (I →₀ ℤ) →ₗ[ℤ] H} (hg : s.IsGrading g) (i : I) :
     (t.chart.monomial (Finsupp.single i 1) : D) ∈
@@ -343,7 +352,7 @@ theorem IsMutationWord.laurentExpansion_coordinate_mem_grade {s t : Seed c row u
   exact h.laurentExpansion_coordinate_mem_grade_of_subset hg
     s.clusterVariables_subset_upperClusterAlgebra_univ i
 
-/-- Over a division ring, every cluster grading decomposes every cluster algebra of `s` as an
+/-- Over a division ring, every cluster grading decomposes every cluster algebra of {lean}`s` as an
 internal direct sum. -/
 theorem isInternal_clusterAlgebraGrading [DecidableEq H] {s : Seed c row u D}
     {g : (I →₀ ℤ) →ₗ[ℤ] H} (hg : s.IsGrading g) (S : Set {i : I // i ∉ Set.range row}) :

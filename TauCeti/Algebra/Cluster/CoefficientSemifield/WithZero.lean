@@ -8,30 +8,35 @@ module
 public import Mathlib.Algebra.Ring.WithZero
 public import TauCeti.Algebra.Cluster.CoefficientSemifield.Hom
 public import TauCeti.Algebra.Group.WithOne.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoining zero to a coefficient semifield
 
-Adjoining an absorbing zero to a coefficient semifield `P` gives a semifield `WithZero P` in which
-a sum vanishes only when every summand does. Conversely, the units `Sˣ` of such a semifield `S`
-form a coefficient semifield (`TauCeti.CoefficientSemifield.instUnits`). The two constructions are
-inverse: `TauCeti.CoefficientSemifield.unitsWithZeroRingEquiv` identifies `(WithZero P)ˣ` with
-`P`, and `TauCeti.CoefficientSemifield.withZeroUnitsRingEquiv` identifies `WithZero Sˣ` with `S`,
-both preserving multiplication and addition.
+Adjoining an absorbing zero to a coefficient semifield $`P` gives a semifield
+{forward_lean}`WithZero P` in which a sum vanishes only when every summand does. Conversely, the
+units $`S^x` of such a semifield $`S` form a coefficient semifield
+({name}`TauCeti.CoefficientSemifield.instUnits`). The two constructions are inverse:
+{forward}`TauCeti.CoefficientSemifield.unitsWithZeroRingEquiv` identifies
+$`(\operatorname{WithZero} P)^\times` with $`P`, and
+{forward}`TauCeti.CoefficientSemifield.withZeroUnitsRingEquiv` identifies
+$`\operatorname{WithZero} S^\times` with $`S`, both preserving multiplication and addition.
 
-They also identify the homomorphisms. A homomorphism of coefficient semifields extends by zero to
-a semiring map (`TauCeti.CoefficientSemifieldHom.withZeroMap`), and a semiring map restricts to
-the units (`RingHom.mapUnits`). Both operations respect identities and composition, they are
-compatible with the two comparisons, and each is a bijection on homomorphisms
-(`TauCeti.CoefficientSemifieldHom.withZeroMapEquiv` and
-`TauCeti.CoefficientSemifieldHom.mapUnitsEquiv`).
+They also identify the homomorphisms. A homomorphism of coefficient semifields extends by zero to a
+semiring map ({forward}`TauCeti.CoefficientSemifieldHom.withZeroMap`), and a semiring map restricts
+to the units ({forward}`RingHom.mapUnits`). Both operations respect identities and composition, they
+are compatible with the two comparisons, and each is a bijection on homomorphisms
+({forward}`TauCeti.CoefficientSemifieldHom.withZeroMapEquiv` and
+{forward}`TauCeti.CoefficientSemifieldHom.mapUnitsEquiv`).
 
 This is how semiring constructions, such as localization, produce coefficient semifields and
 their homomorphisms.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras IV: Coefficients*, Compos. Math. 143 (2007),
+* S. Fomin and A. Zelevinsky, _Cluster algebras IV: Coefficients_, Compos. Math. 143 (2007),
   §2.
 -/
 
@@ -46,12 +51,12 @@ namespace CoefficientSemifield
 variable {P : Type*} [CoefficientSemifield P]
 
 /-- Adjoining an absorbing zero to a coefficient semifield gives a semifield, whose addition
-extends the auxiliary addition with `0` as its identity. -/
+extends the auxiliary addition with $`0` as its identity. -/
 instance instSemifieldWithZero : Semifield (WithZero P) where
   nnqsmul := _
   nnqsmul_def := fun _ _ ↦ rfl
 
-/-- The units of `WithZero P` are identified with `P`, preserving multiplication and the
+/-- The units of {lean}`WithZero P` are identified with {lean}`P`, preserving multiplication and the
 auxiliary addition. -/
 def unitsWithZeroRingEquiv : (WithZero P)ˣ ≃+* P :=
   { WithZero.unitsWithZeroEquiv with
@@ -163,7 +168,7 @@ theorem mapUnits_comp (g : T →+* U) (f : S →+* T) :
   simp
 
 /-- Restricting a semiring map to the units and extending back by zero recovers the map, under
-the identifications `WithZero Sˣ ≃+* S` and `WithZero Tˣ ≃+* T`. -/
+the identifications {lean}`WithZero Sˣ ≃+* S` and {lean}`WithZero Tˣ ≃+* T`. -/
 @[simp]
 theorem withZeroUnitsRingEquiv_withZeroMap_mapUnits (f : S →+* T) (a : WithZero Sˣ) :
     withZeroUnitsRingEquiv T (f.mapUnits.withZeroMap a) = f (withZeroUnitsRingEquiv S a) := by
@@ -178,7 +183,7 @@ open CoefficientSemifield
 variable {P Q : Type*} [CoefficientSemifield P] [CoefficientSemifield Q]
 
 /-- Extending a homomorphism by zero and restricting to the units recovers it, under the
-identifications `(WithZero P)ˣ ≃+* P` and `(WithZero Q)ˣ ≃+* Q`. -/
+identifications {lean}`(WithZero P)ˣ ≃+* P` and {lean}`(WithZero Q)ˣ ≃+* Q`. -/
 @[simp]
 theorem unitsWithZeroRingEquiv_mapUnits_withZeroMap (f : CoefficientSemifieldHom P Q)
     (a : (WithZero P)ˣ) :
@@ -187,8 +192,8 @@ theorem unitsWithZeroRingEquiv_mapUnits_withZeroMap (f : CoefficientSemifieldHom
   apply WithZero.coe_injective
   simp
 
-/-- Homomorphisms of coefficient semifields `P → Q` correspond to semiring maps
-`WithZero P →+* WithZero Q`, by extension by zero. -/
+/-- Homomorphisms of coefficient semifields $`P \to Q` correspond to semiring maps
+{lean}`WithZero P →+* WithZero Q`, by extension by zero. -/
 def withZeroMapEquiv : CoefficientSemifieldHom P Q ≃ (WithZero P →+* WithZero Q) where
   toFun := withZeroMap
   invFun g := unitsWithZeroRingEquiv.toCoefficientSemifieldHom.comp

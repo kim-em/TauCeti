@@ -10,43 +10,54 @@ public import TauCeti.Algebra.Cluster.RootSystem.Bipartite.RootLength
 public import TauCeti.Algebra.Cluster.RootSystem.Compatibility.Basic
 public import TauCeti.LinearAlgebra.RootSystem.Component.InvariantForm
 public import TauCeti.LinearAlgebra.RootSystem.Coxeter.Bipartite.FundamentalWeight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root-length duality, symmetry, and coroot-flip duality for compatibility
 
-Given a base `b` of a finite crystallographic reduced root system over a field of characteristic
-zero, the compatibility degree `(α || β)` satisfies:
-* exact root-length duality `‖α‖² · (α || β) = ‖β‖² · (β || α)` for the invariant root form
-  `P.RootForm` (and its integral counterpart `P.RootFormIn ℤ`);
-* symmetry of vanishing `(α || β) = 0 ↔ (β || α) = 0`;
-* coroot-flip duality `(α^∨ || β^∨) = (β || α)` under passing from `b` to `b.flip`.
+Given a base $`b` of a finite crystallographic reduced root system over a field of characteristic
+zero, the compatibility degree $`(\alpha || \beta)` satisfies:
+* exact root-length duality
+  $`\|\alpha\|^2 \cdot (\alpha || \beta) = \|\beta\|^2 \cdot (\beta || \alpha)` for the invariant
+  root form {name}`RootPairing.RootForm` of $`P` (and its integral counterpart
+  {name}`RootPairing.RootFormIn` of $`P` over $`\mathbb{Z}`);
+* symmetry of vanishing $`(\alpha || \beta) = 0 \leftrightarrow (\beta || \alpha) = 0`;
+* coroot-flip duality $`(\alpha^\vee || \beta^\vee) = (\beta || \alpha)` under passing from $`b` to
+  {name}`RootPairing.Base.flip` of $`b`.
 
 ## Main results
 
-* `RootPairing.Base.rootForm_mul_compatibilityDegree_eq` and
-  `RootPairing.Base.rootFormIn_mul_compatibilityDegree_eq`: exact root-length duality.
-* `RootPairing.Base.compatibilityDegree_eq_zero_comm`: symmetry of vanishing of compatibility.
-* `RootPairing.Base.compatibilityDegree_comm_of_rootForm_eq`: symmetry of compatibility degrees
-  for roots of equal norm.
-* `RootPairing.Base.compatibilityDegree_flip`: reversal of compatibility degree under the coroot
-  flip.
-* `RootPairing.Base.compatibilityDegree_almostPosNegativeSimple_of_coe_eq_reflectionPerm` and
-  `RootPairing.Base.compatibilityDegree_almostPosNegativeSimple_right_of_coe_eq_reflectionPerm`:
-  the two degrees between `-α_j` and the reflection `s_j(α_i)` of a simple root, given by the
-  Cartan entry and its transpose.
+* {forward}`RootPairing.Base.rootForm_mul_compatibilityDegree_eq` and
+  {forward}`RootPairing.Base.rootFormIn_mul_compatibilityDegree_eq`: exact root-length duality.
+* {forward}`RootPairing.Base.compatibilityDegree_eq_zero_comm`: symmetry of vanishing of
+  compatibility.
+* {forward}`RootPairing.Base.compatibilityDegree_comm_of_rootForm_eq`: symmetry of compatibility
+  degrees for roots of equal norm.
+* {forward}`RootPairing.Base.compatibilityDegree_flip`: reversal of compatibility degree under the
+  coroot flip.
+* {forward}`RootPairing.Base.compatibilityDegree_almostPosNegativeSimple_of_coe_eq_reflectionPerm`
+  and
+  {forward}`RootPairing.Base.compatibilityDegree_almostPosNegativeSimple_right_of_coe_eq_reflectionPerm`:
+  the two degrees between $`-\alpha_j` and the reflection $`s_j(\alpha_i)` of a simple root, given
+  by the Cartan entry and its transpose.
 
 ## Convention note
 
-In `Mathlib` and `TauCeti`, `b.cartanMatrix i j = P.pairingIn ℤ i j = ⟨α_i, α_j^∨⟩`, whereas
-Fomin–Zelevinsky *Cluster algebras II* defines `a_{ij} = ⟨α_j, α_i^∨⟩ = b.cartanMatrixᵀ i j` so
-that `s_i(α_j) = α_j - a_{ij} α_i` by `RootPairing.reflection_apply_root' ℤ` and
-`RootPairing.Base.cartanMatrixIn_def`.
+In Mathlib and TauCeti,
+$`\operatorname{cartanMatrix}_b(i, j) = \operatorname{pairingIn}_{\mathbb{Z}}(i, j) = \langle \alpha_i, \alpha_j^\vee \rangle`,
+whereas Fomin–Zelevinsky _Cluster algebras II_ defines
+$`a_{ij} = \langle \alpha_j, \alpha_i^\vee \rangle = \operatorname{cartanMatrix}_b^{\mathsf{T}}(i, j)`
+so that $`s_i(\alpha_j) = \alpha_j - a_{ij} \alpha_i` by
+{name}`RootPairing.reflection_apply_root'` (over $`\mathbb{Z}`) and
+{name}`RootPairing.Base.cartanMatrixIn_def`.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Y-systems and generalized associahedra*,
+* S. Fomin and A. Zelevinsky, _Y-systems and generalized associahedra_,
   Annals of Mathematics 158 (2003), §3 (Proposition 3.3).
-* S. Fomin and A. Zelevinsky, *Cluster algebras II: Finite type classification*,
+* S. Fomin and A. Zelevinsky, _Cluster algebras II: Finite type classification_,
   Inventiones Mathematicae 154 (2003), §3.
 -/
 
@@ -159,9 +170,9 @@ private lemma rootForm_mul_compatibilityDegree_of_connected [Fintype ι]
   · simp only [compatibilityDegree_almostPosNegativeSimple_almostPosNegativeSimple,
       Nat.cast_zero, mul_zero]
 
-/-- **Exact root-length duality** for the compatibility degree:
-`‖α‖² · (α || β) = ‖β‖² · (β || α)` in `K`, for the canonical Weyl-invariant root form
-`P.RootForm`. -/
+/-- *Exact root-length duality* for the compatibility degree:
+$`\|\alpha\|^2 \cdot (\alpha || \beta) = \|\beta\|^2 \cdot (\beta || \alpha)` in {lean}`K`, for the
+canonical Weyl-invariant root form {lean}`P.RootForm`. -/
 theorem rootForm_mul_compatibilityDegree_eq [Fintype ι] (α β : b.almostPosRoots) :
     P.RootForm (P.root (α : ι)) (P.root (α : ι)) * (b.compatibilityDegree α β : K) =
       P.RootForm (P.root (β : ι)) (P.root (β : ι)) * (b.compatibilityDegree β α : K) := by
@@ -211,7 +222,8 @@ theorem rootForm_mul_compatibilityDegree_eq [Fintype ι] (α β : b.almostPosRoo
       Nat.cast_zero, mul_zero, mul_zero]
 
 /-- Integral form of root-length duality:
-`RootFormIn ℤ α α * (α || β) = RootFormIn ℤ β β * (β || α)`. -/
+$`\operatorname{RootFormIn}_{\mathbb{Z}}(\alpha, \alpha) \cdot (\alpha || \beta) = \operatorname{RootFormIn}_{\mathbb{Z}}(\beta, \beta) \cdot (\beta || \alpha)`.
+-/
 theorem rootFormIn_mul_compatibilityDegree_eq [Fintype ι] (α β : b.almostPosRoots) :
     P.RootFormIn ℤ (P.rootSpanMem ℤ (α : ι)) (P.rootSpanMem ℤ (α : ι)) *
         (b.compatibilityDegree α β : ℤ) =
@@ -227,8 +239,8 @@ theorem rootFormIn_mul_compatibilityDegree_eq [Fintype ι] (α β : b.almostPosR
     exact b.rootForm_mul_compatibilityDegree_eq α β
   exact FaithfulSMul.algebraMap_injective ℤ K h0
 
-/-- **Symmetry of compatibility** (Fomin–Zelevinsky, *Y-systems and generalized associahedra*,
-Proposition 3.3(2)): `(α || β) = 0 ↔ (β || α) = 0`. -/
+/-- *Symmetry of compatibility* (Fomin–Zelevinsky, _Y-systems and generalized associahedra_,
+Proposition 3.3(2)): $`(\alpha || \beta) = 0 \leftrightarrow (\beta || \alpha) = 0`. -/
 theorem compatibilityDegree_eq_zero_comm (α β : b.almostPosRoots) :
     b.compatibilityDegree α β = 0 ↔ b.compatibilityDegree β α = 0 := by
   let := Fintype.ofFinite ι
@@ -246,7 +258,7 @@ theorem compatibilityDegree_eq_zero_comm (α β : b.almostPosRoots) :
 /-- When two almost-positive roots have equal root-form norm, their compatibility degrees are
 equal. This applies, for instance, to two roots of the same simply-laced irreducible component;
 roots in different irreducible components have both degrees zero
-(`RootPairing.Base.compatibilityDegree_eq_zero_of_componentOf_ne`). -/
+({name}`RootPairing.Base.compatibilityDegree_eq_zero_of_componentOf_ne`). -/
 theorem compatibilityDegree_comm_of_rootForm_eq [Fintype ι] {α β : b.almostPosRoots}
     (h : P.RootForm (P.root (α : ι)) (P.root (α : ι)) =
       P.RootForm (P.root (β : ι)) (P.root (β : ι))) :
@@ -266,8 +278,8 @@ variable {ι K M N : Type*} [Field K] [CharZero K] [AddCommGroup M] [Module K M]
   [AddCommGroup N] [Module K N] {P : RootPairing ι K M N} [Finite ι]
   [P.IsCrystallographic] [P.IsReduced] [P.IsRootSystem] (b : P.Base)
 
-/-- The coroot-flipped degree satisfies the negative-simple axiom of `b.flip`: the degree of
-`β` against `-α_i` is the `i`-th simple-coroot coefficient of `β^∨`. -/
+/-- The coroot-flipped degree satisfies the negative-simple axiom of {lean}`b.flip`: the degree of
+$`\beta` against $`-\alpha_i` is the {lean}`i`-th simple-coroot coefficient of $`\beta^\vee`. -/
 private lemma compatibilityDegree_flip_negSimple (i : b.flip.support)
     (β' : b.flip.almostPosRoots) :
     b.compatibilityDegree (b.almostPosFlipEquiv.symm β')
@@ -303,8 +315,9 @@ private lemma compatibilityDegree_flip_negSimple (i : b.flip.support)
       ← b.flip.compatibilityDegree_almostPosNegativeSimple,
       b.flip.compatibilityDegree_almostPosNegativeSimple_almostPosNegativeSimple]
 
-/-- **Coroot-flip duality** (Fomin–Zelevinsky, *Y-systems and generalized associahedra*,
-Proposition 3.3): `(α^∨ || β^∨) = (β || α)` for all `α, β ∈ b.almostPosRoots`. -/
+/-- *Coroot-flip duality* (Fomin–Zelevinsky, _Y-systems and generalized associahedra_, Proposition
+3.3): $`(\alpha^\vee || \beta^\vee) = (\beta || \alpha)` for all $`\alpha, \beta` in
+{lean}`b.almostPosRoots`. -/
 @[simp]
 theorem compatibilityDegree_flip (α β : b.almostPosRoots) :
     b.flip.compatibilityDegree (b.almostPosFlipEquiv α) (b.almostPosFlipEquiv β) =
@@ -328,8 +341,9 @@ theorem compatibilityDegree_flip (α β : b.almostPosRoots) :
   rw [← hf_unique]
   simp only [f, Equiv.symm_apply_apply]
 
-/-- The compatibility degree of `-α_j` with an almost-positive root `β` whose index is the
-reflection `s_j(α_i) = α_i - ⟨α_i, α_j^∨⟩ α_j` of a simple root is `max (-⟨α_i, α_j^∨⟩) 0`. -/
+/-- The compatibility degree of $`-\alpha_j` with an almost-positive root {lean}`β` whose index is
+the reflection $`s_j(\alpha_i) = \alpha_i - \langle \alpha_i, \alpha_j^\vee \rangle \alpha_j` of a
+simple root is $`\max(-\langle \alpha_i, \alpha_j^\vee \rangle, 0)`. -/
 theorem compatibilityDegree_almostPosNegativeSimple_of_coe_eq_reflectionPerm {i j : b.support}
     {β : b.almostPosRoots} (hβ : (β : ι) = P.reflectionPerm j i) :
     b.compatibilityDegree (b.almostPosNegativeSimple j) β = (-b.cartanMatrix i j).toNat := by
@@ -341,10 +355,11 @@ theorem compatibilityDegree_almostPosNegativeSimple_of_coe_eq_reflectionPerm {i 
     rfl
   · rw [Pi.single_eq_of_ne (Ne.symm hij), zero_sub]
 
-/-- The compatibility degree of an almost-positive root `β` whose index is the reflection
-`s_j(α_i)` of a simple root with `-α_j` is `max (-⟨α_j, α_i^∨⟩) 0`, given by the transposed
-Cartan entry: by coroot-flip duality it is the degree of `-α_j^∨` with
-`s_j(α_i)^∨ = α_i^∨ - ⟨α_j, α_i^∨⟩ α_j^∨`. -/
+/-- The compatibility degree of an almost-positive root {lean}`β` whose index is the reflection
+$`s_j(\alpha_i)` of a simple root with $`-\alpha_j` is
+$`\max(-\langle \alpha_j, \alpha_i^\vee \rangle, 0)`, given by the transposed Cartan entry: by
+coroot-flip duality it is the degree of $`-\alpha_j^\vee` with
+$`s_j(\alpha_i)^\vee = \alpha_i^\vee - \langle \alpha_j, \alpha_i^\vee \rangle \alpha_j^\vee`. -/
 theorem compatibilityDegree_almostPosNegativeSimple_right_of_coe_eq_reflectionPerm
     {i j : b.support} {β : b.almostPosRoots} (hβ : (β : ι) = P.reflectionPerm j i) :
     b.compatibilityDegree β (b.almostPosNegativeSimple j) = (-b.cartanMatrix j i).toNat := by

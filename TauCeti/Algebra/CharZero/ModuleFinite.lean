@@ -20,9 +20,11 @@ set_option doc.verso true
 A ring that is finitely generated as a $`\mathbb{Z}`-module and has positive characteristic $`q` is
 a finitely generated module over the finite ring {forward_lean}`ZMod q`, hence finite. So an
 infinite ring that is a finite $`\mathbb{Z}`-module has characteristic zero. This is how the
-hypotheses {forward_lean}`[Infinite S]` and `[Module.Finite ℤ S]`, under which Mathlib states
-results on absolute norms such as {name (scope := "Mathlib.RingTheory.RamificationInertia.Inertia")}`Ideal.pow_inertiaDeg`, give the injectivity of
-$`\mathbb{Z} \to S`.
+hypotheses {forward_lean}`[Infinite S]` and
+{forward_lean}`[Module.Finite ℤ S]`, under which Mathlib states
+results on absolute norms such as
+{name (scope := "Mathlib.RingTheory.RamificationInertia.Inertia")}`Ideal.pow_inertiaDeg`, give the
+injectivity of $`\mathbb{Z} \to S`.
 
 ## Main results
 

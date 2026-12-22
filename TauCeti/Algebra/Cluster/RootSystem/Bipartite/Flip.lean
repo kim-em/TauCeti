@@ -8,12 +8,15 @@ module
 public import TauCeti.Algebra.Cluster.RootSystem.Bipartite.Orbit
 public import TauCeti.LinearAlgebra.RootSystem.Coxeter.Bipartite.Coloring
 
+set_option doc.verso true
+
 /-!
 # Bipartite reflections and the coroot flip
 
-The identification `b.almostPosFlipEquiv` of the almost-positive roots of a base `b` with those of
-its coroot flip `b.flip` intertwines the bipartite reflections `τ_x` for a two-colouring `c` of the
-Dynkin diagram of `b` with those for the transported colouring `b.coloringFlip c`.
+The identification {name}`RootPairing.Base.almostPosFlipEquiv` of the almost-positive roots of a
+base $`b` with those of its coroot flip {name}`RootPairing.Base.flip` of $`b` intertwines the bipartite reflections
+$`\tau_x` for a two-colouring $`c` of the Dynkin diagram of $`b` with those for the transported
+colouring {forward}`RootPairing.Base.coloringFlip` of $`b` applied to $`c`.
 -/
 
 public noncomputable section
@@ -26,8 +29,9 @@ variable {ι K M N : Type*} [Field K] [CharZero K] [AddCommGroup M] [Module K M]
   [AddCommGroup N] [Module K N] {P : RootPairing ι K M N} [Finite ι] [P.IsCrystallographic]
   [P.IsReduced] [DecidableEq ι] (b : P.Base)
 
-/-- The identification `b.almostPosFlipEquiv` intertwines the bipartite reflections `τ_x` of `b`
-for `c` with those of `b.flip` for the transported colouring `b.coloringFlip c`. -/
+/-- The identification {lean}`b.almostPosFlipEquiv` intertwines the bipartite reflections $`\tau_x`
+of {lean}`b` for {lean}`c` with those of {lean}`b.flip` for the transported colouring
+{lean}`b.coloringFlip c`. -/
 theorem bipartiteAlmostPosReflection_almostPosFlipEquiv
     (c : (coxeterMatrixOfBase P b).graph.Coloring Bool) (x : Bool) (γ : b.almostPosRoots) :
     b.flip.bipartiteAlmostPosReflection (b.coloringFlip c) x (b.almostPosFlipEquiv γ) =

@@ -8,19 +8,21 @@ module
 public import TauCeti.Algebra.Cluster.ExchangeMatrix.RankTwo.FiniteType
 public import TauCeti.LinearAlgebra.RootSystem.RankTwo
 
+set_option doc.verso true
+
 /-!
 # Dynkin types of rank-two exchange matrices
 
 A connected skew-symmetrizable exchange matrix on two indices has a unique valid Dynkin
 type exactly when its absolute off-diagonal entry product is at most three. A single
 simultaneous relabelling identifies its companion at every mutation word with the transpose
-of the native Cartan matrix. The types `A₂`, `B₂` and `G₂` have products one, two and three
+of the native Cartan matrix. The types $`A_2`, $`B_2` and $`G_2` have products one, two and three
 respectively. The transpose converts the Bourbaki convention of the native matrices to the
 column exchange convention of Fomin and Zelevinsky.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras II: Finite type classification*,
+* S. Fomin and A. Zelevinsky, _Cluster algebras II: Finite type classification_,
   Inventiones Mathematicae 154 (2003), §1, Theorems 1.4 and 1.8.
 -/
 
@@ -34,8 +36,8 @@ open TauCeti
 
 variable {K : Type*} [DecidableEq K]
 
-/-- A rank-two exchange matrix with a transposed Dynkin companion has type `A₂`, `B₂` or
-`G₂`, as determined by the absolute product of its two off-diagonal entries. -/
+/-- A rank-two exchange matrix with a transposed Dynkin companion has type $`A_2`, $`B_2` or
+$`G_2`, as determined by the absolute product of its two off-diagonal entries. -/
 theorem dynkinType_cases_of_cartanCompanion_eq_transpose_of_card_eq_two
     (B : Matrix K K ℤ) (hK : Nat.card K = 2) {t : DynkinType} (ht : t.Valid)
     (e : K ≃ Fin t.rank)

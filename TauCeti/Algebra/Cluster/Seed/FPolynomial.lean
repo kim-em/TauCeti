@@ -15,33 +15,39 @@ import Mathlib.Tactic.Ring
 import TauCeti.Algebra.BigOperators.ZPow
 import TauCeti.Algebra.Group.Units.Basic
 import TauCeti.LinearAlgebra.Matrix.PosPart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral F-polynomials and g-vector factorization
 
-Regrouping the integral principal Laurent coordinates `X_{j;t} ∈ ℤ[u_i^{±1}, x_i^{±1}]` inside
-`ℤ[u_i][x_i^{±1}]` (`ExchangeMatrix.principalLaurentPoly`) and setting the mutable variables `x_i`
-to one yields the integral F-polynomials `F_{j;t} ∈ ℤ[u_i]` (`ExchangeMatrix.fPolynomial`).
+Regrouping the integral principal Laurent coordinates $`X_{j;t} \in \mathbb{Z}[u_i^{\pm1}, x_i^{\pm1}]` inside
+$`\mathbb{Z}[u_i][x_i^{\pm1}]`
+({forward (full := TauCeti.ExchangeMatrix.principalLaurentPoly)}`ExchangeMatrix.principalLaurentPoly`)
+and setting the mutable variables $`x_i` to one yields the integral F-polynomials $`F_{j;t} \in \mathbb{Z}[u_i]`
+({forward (full := TauCeti.ExchangeMatrix.fPolynomial)}`ExchangeMatrix.fPolynomial`).
 
-In the fraction field `FractionRing (MvPolynomial K ℤ)`, `F_{j;t}` agrees with the
-subtraction-free representative `B.principalFPolynomial w j` (`algebraMap_fPolynomial`),
-so `F_{j;t} ≠ 0` and its specialization at any addition-closed unit subgroup agrees with
+In the fraction field {forward_lean}`FractionRing (MvPolynomial K ℤ)`, $`F_{j;t}` agrees with the
+subtraction-free representative {name}`TauCeti.ExchangeMatrix.principalFPolynomial` of $`B` applied to $`w` and $`j`
+({forward (full := TauCeti.ExchangeMatrix.algebraMap_fPolynomial)}`algebraMap_fPolynomial`), so
+$`F_{j;t} \ne 0` and its specialization at any addition-closed unit subgroup agrees with
 subtraction-free semifield evaluation. Moreover the exchange recurrence of `B.principalLaurent`
 specializes to the normalized polynomial exchange recurrence of `B.fPolynomial`, making each
-`F_{k;t}` divide the corresponding exchange numerator in `ℤ[u_i]`; after one mutation in
-direction `k`, `F_{k;[k]} = 1 + u_k`.
+$`F_{k;t}` divide the corresponding exchange numerator in $`\mathbb{Z}[u_i]`; after one mutation in
+direction $`k`, $`F_{k;[k]} = 1 + u_k`.
 
-Introducing the hatted principal variables `û_l = u_l ∏_i x_i^{(B₀)_{il}}`, the `g`-vector
-recurrence yields the factorization `X_{j;t}(x, u) = x^{g_{j;t}} F_{j;t}(û)`
-(`ExchangeMatrix.principalLaurent_eq_prod_gMatrix_mul_aeval_fPolynomial`), which implies
-homogeneity of `X_{j;t}` of degree `g_{j;t}`
-(`ExchangeMatrix.principalDegree_eq_gMatrix_col_of_mem_support`), the subtraction-free
-`g`-vector factorization in any coefficient semifield, and the `g`-vector separation formula
-for generating normalized binomial seeds over `ℤ[P]`.
+Introducing the hatted principal variables $`\hat{u}_l = u_l \prod_i x_i^{(B_0)_{il}}`, the $`g`-vector
+recurrence yields the factorization $`X_{j;t}(x, u) = x^{g_{j;t}} F_{j;t}(\hat{u})`
+({forward (full := TauCeti.ExchangeMatrix.principalLaurent_eq_prod_gMatrix_mul_aeval_fPolynomial)}`ExchangeMatrix.principalLaurent_eq_prod_gMatrix_mul_aeval_fPolynomial`),
+which implies homogeneity of $`X_{j;t}` of degree $`g_{j;t}`
+({forward (full := TauCeti.ExchangeMatrix.principalDegree_eq_gMatrix_col_of_mem_support)}`ExchangeMatrix.principalDegree_eq_gMatrix_col_of_mem_support`),
+the subtraction-free $`g`-vector factorization in any coefficient semifield, and the $`g`-vector
+separation formula for generating normalized binomial seeds over $`\mathbb{Z}[P]`.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras IV: Coefficients*, Compos. Math. 143 (2007),
+* S. Fomin and A. Zelevinsky, _Cluster algebras IV: Coefficients_, Compos. Math. 143 (2007),
   Theorem 3.7, Propositions 3.6, 5.1, 6.1, 6.6, and Corollary 6.3.
 -/
 
@@ -61,7 +67,7 @@ variable {K : Type*} [Fintype K] [DecidableEq K]
 /-! ### Regrouped principal Laurent polynomials and integral F-polynomials -/
 
 /-- The principal Laurent coordinate regrouped as a Laurent polynomial in the mutable variables
-with coefficients in the ordinary polynomial ring `ℤ[u_i]`. -/
+with coefficients in the ordinary polynomial ring $`\mathbb{Z}[u_i]`. -/
 def principalLaurentPoly (B : ExchangeMatrix (Function.Embedding.refl K)) (w : List K) (j : K) :
     LaurentRing (MvPolynomial K ℤ) K :=
   LaurentRing.polynomialLaurentSumAlgEquiv ℤ K K
@@ -100,8 +106,8 @@ theorem principalLaurentPoly_append_singleton_of_ne
     B.principalLaurentPoly (w ++ [k]) j = B.principalLaurentPoly w j := by
   simp [principalLaurentPoly_def, h]
 
-/-- The integral F-polynomial `F_{j;t} ∈ ℤ[u_i]`, obtained by setting every initial mutable
-variable in `principalLaurentPoly` to `1`. -/
+/-- The integral F-polynomial $`F_{j;t} \in \mathbb{Z}[u_i]`, obtained by setting every initial mutable
+variable in {name}`principalLaurentPoly` to $`1`. -/
 def fPolynomial (B : ExchangeMatrix (Function.Embedding.refl K)) (w : List K) (j : K) :
     MvPolynomial K ℤ :=
   LaurentRing.aeval (fun _ : K ↦ (1 : (MvPolynomial K ℤ)ˣ)) (B.principalLaurentPoly w j)
@@ -111,8 +117,8 @@ theorem fPolynomial_def (B : ExchangeMatrix (Function.Embedding.refl K)) (w : Li
       LaurentRing.aeval (fun _ : K ↦ (1 : (MvPolynomial K ℤ)ˣ)) (B.principalLaurentPoly w j) :=
   (rfl)
 
-/-- Viewing `fPolynomial` inside `LaurentRing ℤ K` agrees with evaluating `principalLaurent` at
-`x_i ↦ 1` and `u_j ↦ u_j`. -/
+/-- Viewing {name}`fPolynomial` inside {lean}`LaurentRing ℤ K` agrees with evaluating
+{name}`principalLaurent` at $`x_i \mapsto 1` and $`u_j \mapsto u_j`. -/
 theorem toLaurent_fPolynomial (B : ExchangeMatrix (Function.Embedding.refl K))
     (w : List K) (j : K) :
     MvPolynomial.toLaurent (B.fPolynomial w j) =
@@ -122,8 +128,8 @@ theorem toLaurent_fPolynomial (B : ExchangeMatrix (Function.Embedding.refl K))
     LaurentRing.aeval_sumAlgEquiv]
   simp only [map_one]
 
-/-- In `FractionRing (MvPolynomial K ℤ)`, the integral F-polynomial agrees with the
-subtraction-free F-polynomial `principalFPolynomial`. -/
+/-- In {lean}`FractionRing (MvPolynomial K ℤ)`, the integral F-polynomial agrees with the
+subtraction-free F-polynomial {name}`principalFPolynomial`. -/
 @[simp]
 theorem algebraMap_fPolynomial (B : ExchangeMatrix (Function.Embedding.refl K))
     (w : List K) (j : K) :
@@ -142,8 +148,8 @@ theorem algebraMap_fPolynomial (B : ExchangeMatrix (Function.Embedding.refl K))
     (B.toPolynomialFractionRing_principalLaurent w j)).trans
     (by simp only [φ, RingHom.comp_apply, ← Qsf.val_eval, ExchangeMatrix.eval_one_principalPoint])
 
-/-- In `FractionRing (MvPolynomial K ℤ)`, the Laurent image of `fPolynomial` agrees with
-`principalFPolynomial`. -/
+/-- In {lean}`FractionRing (MvPolynomial K ℤ)`, the Laurent image of {name}`fPolynomial` agrees with
+{name}`principalFPolynomial`. -/
 theorem toPolynomialFractionRing_toLaurent_fPolynomial
     (B : ExchangeMatrix (Function.Embedding.refl K)) (w : List K) (j : K) :
     LaurentRing.toPolynomialFractionRing (MvPolynomial.toLaurent (B.fPolynomial w j)) =
@@ -158,8 +164,8 @@ theorem fPolynomial_ne_zero (B : ExchangeMatrix (Function.Embedding.refl K))
   rw [h0, map_zero] at h
   exact ((B.principalFPolynomial w j).isUnit.map (QsfZero.toFractionRing K)).ne_zero h.symm
 
-/-- `fPolynomial` is the unique polynomial mapping to `principalFPolynomial` in the fraction
-field. -/
+/-- {name}`fPolynomial` is the unique polynomial mapping to {name}`principalFPolynomial` in the
+fraction field. -/
 theorem fPolynomial_unique (B : ExchangeMatrix (Function.Embedding.refl K))
     (w : List K) (j : K) {p : MvPolynomial K ℤ}
     (hp : algebraMap (MvPolynomial K ℤ) (FractionRing (MvPolynomial K ℤ)) p =
@@ -182,8 +188,8 @@ theorem fPolynomial_append_singleton_of_ne (B : ExchangeMatrix (Function.Embeddi
   apply B.fPolynomial_unique (w ++ [k]) j
   rw [principalFPolynomial_append_singleton_of_ne B w h, B.algebraMap_fPolynomial]
 
-/-- Evaluating an integral F-polynomial at elements of an addition-closed subgroup `G ≤ Rˣ`
-agrees with subtraction-free semifield evaluation of `principalFPolynomial` in `G`. -/
+/-- Evaluating an integral F-polynomial at elements of an addition-closed subgroup $`G \le R^x`
+agrees with subtraction-free semifield evaluation of {name}`principalFPolynomial` in {lean}`G`. -/
 theorem aeval_fPolynomial_eq_eval_principalFPolynomial {R : Type*} [CommRing R]
     {G : Subgroup Rˣ} [G.IsAddClosed]
     (B : ExchangeMatrix (Function.Embedding.refl K)) (y : K → G) (w : List K) (j : K) :
@@ -192,8 +198,8 @@ theorem aeval_fPolynomial_eq_eval_principalFPolynomial {R : Type*} [CommRing R]
   rw [← LaurentRing.aeval_toLaurent (R := ℤ) (fun i ↦ (y i : Rˣ))]
   exact Qsf.aeval_eq_eval y (B.toPolynomialFractionRing_toLaurent_fPolynomial w j)
 
-/-- Evaluating an integral F-polynomial at elements of an addition-closed subgroup of `Rˣ`
-always produces a unit in `R`. -/
+/-- Evaluating an integral F-polynomial at elements of an addition-closed subgroup of $`R^x`
+always produces a unit in {lean}`R`. -/
 theorem isUnit_aeval_fPolynomial {R : Type*} [CommRing R] {G : Subgroup Rˣ} [G.IsAddClosed]
     (B : ExchangeMatrix (Function.Embedding.refl K)) (y : K → G) (w : List K) (j : K) :
     IsUnit (MvPolynomial.aeval (fun i ↦ ((y i : Rˣ) : R)) (B.fPolynomial w j)) := by
@@ -202,7 +208,7 @@ theorem isUnit_aeval_fPolynomial {R : Type*} [CommRing R] {G : Subgroup Rˣ} [G.
 
 /-! ### Exchange recurrences and divisibility -/
 
-/-- The integral exchange recurrence satisfied by `fPolynomial` in `ℤ[u_i]`. -/
+/-- The integral exchange recurrence satisfied by {name}`fPolynomial` in $`\mathbb{Z}[u_i]`. -/
 theorem fPolynomial_append_singleton_mul (B : ExchangeMatrix (Function.Embedding.refl K))
     (w : List K) (k : K) :
     B.fPolynomial (w ++ [k]) k * B.fPolynomial w k =
@@ -217,7 +223,8 @@ theorem fPolynomial_append_singleton_mul (B : ExchangeMatrix (Function.Embedding
   simpa only [e, map_mul, map_add, map_prod, map_pow, LaurentRing.aeval_X, Sum.elim_inr,
     LaurentRing.val_unitX, MvPolynomial.toLaurent_X, toLaurent_fPolynomial] using h
 
-/-- Every integral F-polynomial divides the normalized binomial exchange numerator in `ℤ[u_i]`. -/
+/-- Every integral F-polynomial divides the normalized binomial exchange numerator in
+$`\mathbb{Z}[u_i]`. -/
 theorem fPolynomial_dvd_prod_add_prod (B : ExchangeMatrix (Function.Embedding.refl K))
     (w : List K) (k : K) :
     B.fPolynomial w k ∣
@@ -227,7 +234,7 @@ theorem fPolynomial_dvd_prod_add_prod (B : ExchangeMatrix (Function.Embedding.re
           (∏ i : K, B.fPolynomial w i ^ ((B.mutationWord w).matrix i k)⁻.toNat) :=
   ⟨B.fPolynomial (w ++ [k]) k, (B.fPolynomial_append_singleton_mul w k).symm.trans (mul_comm _ _)⟩
 
-/-- The first mutation in direction `k` gives the F-polynomial `F_{k;[k]} = 1 + u_k`. -/
+/-- The first mutation in direction {lean}`k` gives the F-polynomial $`F_{k;[k]} = 1 + u_k`. -/
 theorem fPolynomial_singleton_self (B : ExchangeMatrix (Function.Embedding.refl K)) (k : K) :
     B.fPolynomial [k] k = 1 + MvPolynomial.X k := by
   have h := B.fPolynomial_append_singleton_mul [] k
@@ -238,8 +245,8 @@ theorem fPolynomial_singleton_self (B : ExchangeMatrix (Function.Embedding.refl 
 
 /-! ### Hatted principal variables, g-vector factorization, and homogeneity -/
 
-/-- The hatted principal coefficient monomial `û_j = u_j ∏_i x_i^{(B₀)_{ij}}` as a unit in
-`LaurentRing ℤ (K ⊕ K)`. -/
+/-- The hatted principal coefficient monomial $`\hat{u}_j = u_j \prod_i x_i^{(B_0)_{ij}}` as a unit in
+{lean}`LaurentRing ℤ (K ⊕ K)`. -/
 def principalHatVar (B : ExchangeMatrix (Function.Embedding.refl K)) (j : K) :
     (LaurentRing ℤ (K ⊕ K))ˣ :=
   LaurentRing.unitX (R := ℤ) (Sum.inr j) *
@@ -380,8 +387,8 @@ private theorem principalLaurent_eq_mutableUnitPow_mul_aeval_fPolynomial
         gMatrix_col_append_singleton_of_ne B w hjk,
         fPolynomial_append_singleton_of_ne B w hjk, ih j]
 
-/-- **g-vector factorization of principal Laurent coordinates** (FZ IV, Corollary 6.3):
-`X_{j;t}(x, u) = x^{g_{j;t}} F_{j;t}(û)` in `LaurentRing ℤ (K ⊕ K)`. -/
+/-- *g-vector factorization of principal Laurent coordinates* (FZ IV, Corollary 6.3):
+$`X_{j;t}(x, u) = x^{g_{j;t}} F_{j;t}(\hat{u})` in {lean}`LaurentRing ℤ (K ⊕ K)`. -/
 theorem principalLaurent_eq_prod_gMatrix_mul_aeval_fPolynomial
     (B : ExchangeMatrix (Function.Embedding.refl K)) (w : List K) (j : K) :
     B.principalLaurent w j =
@@ -392,7 +399,7 @@ theorem principalLaurent_eq_prod_gMatrix_mul_aeval_fPolynomial
   simpa only [mutableUnitPow, Matrix.col_apply] using
     B.principalLaurent_eq_mutableUnitPow_mul_aeval_fPolynomial w j
 
-/-- A product of powers of the hatted variables `û_l` is a single monomial, whose exponent is
+/-- A product of powers of the hatted variables $`\hat{u}_l` is a single monomial, whose exponent is
 the corresponding combination of the columns of the principal extension. -/
 private theorem val_prod_principalHatVar_pow (B : ExchangeMatrix (Function.Embedding.refl K))
     (d : K → ℕ) :
@@ -431,8 +438,8 @@ private theorem principalDegree_aeval_principalHatVar
     rw [mutationWord_nil] at hcol
     rw [map_nsmul, hcol, smul_zero]
 
-/-- Every monomial appearing in `B.principalLaurent w j` has principal degree equal to the
-`j`-th `g`-vector `(B.gMatrix w).col j` (homogeneity, FZ IV Proposition 6.1). -/
+/-- Every monomial appearing in {lean}`B.principalLaurent w j` has principal degree equal to the
+{lean}`j`-th $`g`-vector {lean}`(B.gMatrix w).col j` (homogeneity, FZ IV Proposition 6.1). -/
 theorem principalDegree_eq_gMatrix_col_of_mem_support
     (B : ExchangeMatrix (Function.Embedding.refl K)) (w : List K) (j : K)
     {m : K ⊕ K →₀ ℤ} (hm : m ∈ (B.principalLaurent w j).coeff.support) :
@@ -449,8 +456,8 @@ theorem principalDegree_eq_gMatrix_col_of_mem_support
   ext l
   simp [Matrix.one_apply]
 
-/-- Subtraction-free `g`-vector factorization in `Qsf (K ⊕ K)`:
-`X_{j;t} = x^{g_{j;t}} F^+_{j;t}(û)`. -/
+/-- Subtraction-free $`g`-vector factorization in {lean}`Qsf (K ⊕ K)`:
+$`X_{j;t} = x^{g_{j;t}} F^+_{j;t}(\hat{u})`. -/
 theorem principalPoint_eq_prod_gMatrix_mul_eval_principalFPolynomial
     (B : ExchangeMatrix (Function.Embedding.refl K)) (w : List K) (j : K) :
     B.principalPoint w j =
@@ -492,8 +499,8 @@ theorem principalPoint_eq_prod_gMatrix_mul_eval_principalFPolynomial
       (by simp only [φ, RingHom.comp_apply, ← Qsf.val_eval])
   rw [map_mul, hx, hright, Units.val_mul, map_mul]
 
-/-- Evaluating a subtraction-free principal coordinate in any coefficient semifield `Q`
-factors as the initial `g`-vector monomial times the evaluated F-polynomial at hatted arguments. -/
+/-- Evaluating a subtraction-free principal coordinate in any coefficient semifield {lean}`Q`
+factors as the initial $`g`-vector monomial times the evaluated F-polynomial at hatted arguments. -/
 theorem eval_principalPoint_eq_prod_gMatrix_mul_eval_principalFPolynomial
     {Q : Type*} [CoefficientSemifield Q]
     (B : ExchangeMatrix (Function.Embedding.refl K)) (x y : K → Q) (w : List K) (j : K) :
@@ -511,9 +518,9 @@ namespace YSeed
 
 open ExchangeMatrix
 
-/-- **Subtraction-free `g`-vector separation formula** (FZ IV, Corollary 6.3):
-for any Y-seed over `P` and coefficient map `φ : P →* Q`, word transport of `x : K → Q` factors
-into the `g`-vector monomial times the quotient of evaluated F-polynomials. -/
+/-- *Subtraction-free $`g`-vector separation formula* (FZ IV, Corollary 6.3): for any Y-seed over
+{lean}`P` and coefficient map {lean}`φ : P →* Q`, word transport of $`x : K \to Q` factors into the
+$`g`-vector monomial times the quotient of evaluated F-polynomials. -/
 theorem pointMutationWordEquiv_eq_prod_gMatrix_mul_eval_div
     {K P Q : Type*} [Fintype K] [DecidableEq K]
     [CoefficientSemifield P] [CoefficientSemifield Q]
@@ -538,8 +545,9 @@ section GVectorSeparation
 variable {P K F : Type*} [CoefficientSemifield P] [Fintype K] [DecidableEq K]
   [CommRing F] [Algebra (MonoidAlgebra ℤ P) F]
 
-/-- Evaluation of integral Laurent polynomials in `K ⊕ K` through the Laurent chart of `s`,
-sending each `x_i` to the initial cluster variable and each `u_k` to the coefficient `y_k`. -/
+/-- Evaluation of integral Laurent polynomials in $`K \oplus K` through the Laurent chart of
+{lean}`s`, sending each $`x_i` to the initial cluster variable and each $`u_k` to the coefficient
+$`y_k`. -/
 private def chartEval
     (s : Seed (CoefficientSystem.ofCoefficientSemifield
       (MonoidAlgebra.of ℤ P).toHomUnits) (Function.Embedding.refl K) 1 F) (y : K → P) :
@@ -593,10 +601,10 @@ private theorem chartEval_aeval_principalHatVar
     · intro l; simpa using chartEval_principalHatVar hs B y l
   exact RingHom.congr_fun hcomp p
 
-/-- **g-vector separation formula (cleared denominator)** (FZ IV, Corollary 6.3):
-for a generating normalized binomial seed over `ℤ[P]`, the product of a mutated cluster
-coordinate and its realized F-polynomial equals `x^{g_{j;t}}` times the evaluated integral
-F-polynomial `F_{j;t}(hat y)`. -/
+/-- *g-vector separation formula (cleared denominator)* (FZ IV, Corollary 6.3):
+for a generating normalized binomial seed over $`\mathbb{Z}[P]`, the product of a mutated cluster
+coordinate and its realized F-polynomial equals $`x^{g_{j;t}}` times the evaluated integral
+F-polynomial $`F_{j;t}(\hat{y})`. -/
 theorem IsMutationWord.coordinate_mul_principalFPolynomial_eq_prod_gMatrix_mul_aeval_fPolynomial
     {B : ExchangeMatrix (Function.Embedding.refl K)} {y : K → P}
     {s t : Seed (CoefficientSystem.ofCoefficientSemifield
@@ -614,8 +622,8 @@ theorem IsMutationWord.coordinate_mul_principalFPolynomial_eq_prod_gMatrix_mul_a
     B.principalLaurent_eq_prod_gMatrix_mul_aeval_fPolynomial w j, map_mul,
     chartEval_prod_unitX_inl_zpow, chartEval_aeval_principalHatVar hs]
 
-/-- **g-vector separation formula (unit-inverse form)** over any commutative ring `F`:
-`x_{j;t} = x^{g_{j;t}} F_{j;t}(hat y) / F_{j;t}|_P(y)` written with multiplication by the inverse
+/-- *g-vector separation formula (unit-inverse form)* over any commutative ring {lean}`F`:
+$`x_{j;t} = x^{g_{j;t}} F_{j;t}(\hat{y}) / F_{j;t}|_P(y)` written with multiplication by the inverse
 denominator unit. -/
 theorem IsMutationWord.coordinate_eq_prod_gMatrix_mul_aeval_fPolynomial_mul_inv
     {B : ExchangeMatrix (Function.Embedding.refl K)} {y : K → P}
@@ -640,8 +648,8 @@ theorem IsMutationWord.coordinate_eq_prod_gMatrix_mul_aeval_fPolynomial_mul_inv
     rw [← map_mul, ← map_mul, mul_inv_cancel, map_one, map_one]
   simpa only [mul_assoc, hinv, mul_one] using hmul
 
-/-- **g-vector separation formula** (FZ IV, Corollary 6.3) in a field `F`:
-`x_{j;t} = x^{g_{j;t}} · F_{j;t}(hat y) / F_{j;t}|_P(y)`. -/
+/-- *g-vector separation formula* (FZ IV, Corollary 6.3) in a field {lean}`F`:
+$`x_{j;t} = x^{g_{j;t}} \cdot F_{j;t}(\hat{y}) / F_{j;t}|_P(y)`. -/
 theorem IsMutationWord.coordinate_eq_prod_gMatrix_mul_aeval_fPolynomial_div
     {F : Type*} [Field F] [Algebra (MonoidAlgebra ℤ P) F]
     {B : ExchangeMatrix (Function.Embedding.refl K)} {y : K → P}

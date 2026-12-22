@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Cluster.Seed.Basic
 public import TauCeti.Algebra.Cluster.ExchangeMatrix.FormMutation
 
+set_option doc.verso true
+
 /-!
 # Seed mutation and admissibility
 
@@ -16,14 +18,14 @@ coordinates determine the based chart, so there is at most one seed related by a
 mutation in a fixed direction. Every mutation preserves admissibility, the unit
 condition on the scalar sums of the exchange polynomials at zero columns. Nonzero
 compatibility weights rule out zero columns and ensure admissibility, and binary seeds are
-admissible once `2` is invertible, in particular over `ℤ` in a division ring. In a
+admissible once $`2` is invertible, in particular over $`\mathbb{Z}` in a division ring. In a
 division semiring, admissibility is equivalent to invertibility of all exchange elements.
 
 ## References
 
-* A. Berenstein and A. Zelevinsky, *Quantum cluster algebras*, Advances in Mathematics
+* A. Berenstein and A. Zelevinsky, _Quantum cluster algebras_, Advances in Mathematics
   195 (2005), §§3–4, for compatibility weights and mutation of the form and the based chart.
-* T. Nakanishi, *Structure of seeds in generalized cluster algebras*, Pacific Journal of
+* T. Nakanishi, _Structure of seeds in generalized cluster algebras_, Pacific Journal of
   Mathematics 277 (2015), §2, for polynomial exchange and coefficient normalization.
 -/
 
@@ -46,7 +48,7 @@ theorem admissible_iff {s : Seed c row u B} :
       IsUnit (algebraMap R B (s.state.valueAtOne c k)) :=
   (Iff.rfl)
 
-/-- Every binary seed over `R` in an ambient algebra where `2` is a unit is admissible. -/
+/-- Every binary seed over {lean}`R` in an ambient algebra where $`2` is a unit is admissible. -/
 theorem admissible_of_isBinary (s : Seed (CoefficientSystem.trivial R) row u B)
     (hs : s.state.IsBinary) (h2 : IsUnit (algebraMap R B 2)) : s.Admissible := by
   rw [admissible_iff]
@@ -54,7 +56,7 @@ theorem admissible_of_isBinary (s : Seed (CoefficientSystem.trivial R) row u B)
   rw [hs.valueAtOne (CoefficientSystem.trivial R) k]
   simpa using h2
 
-/-- Every binary seed over `ℤ` in a division ring is admissible. -/
+/-- Every binary seed over $`\mathbb{Z}` in a division ring is admissible. -/
 theorem admissible_of_isBinary_int {D : Type*} [DivisionRing D] {u : ℤˣ}
     (s : Seed (CoefficientSystem.trivial ℤ) row u D) (hs : s.state.IsBinary) :
     s.Admissible := by

@@ -25,10 +25,11 @@ for finite $`J` the exponent presentation agrees with the product of one-dimensi
 groups.
 
 Group evaluation {forward (full := TauCeti.Trop.eval)}`Trop.eval` extends any family $`J \to Q` in a
-commutative group to a homomorphism `Trop J →* Q` using {name}`TauCeti.freeAbelianCharEquiv`. Such
-evaluations need not preserve tropical addition, so they are deliberately not coefficient-semifield
-homomorphisms. In contrast, {name (full := TauCeti.InfTropical.reindex)}`InfTropical.reindex`
-preserves both operations. Evaluation at a single coordinate also preserves both operations.
+commutative group to a monoid homomorphism $`\operatorname{Trop}(J) \to Q` using
+{name}`TauCeti.freeAbelianCharEquiv`. Such evaluations need not preserve tropical addition, so
+they are deliberately not coefficient-semifield homomorphisms. In contrast,
+{name (full := TauCeti.InfTropical.reindex)}`InfTropical.reindex` preserves both operations.
+Evaluation at a single coordinate also preserves both operations.
 
 ## References
 

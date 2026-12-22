@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Cluster.ExchangeMatrix.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ice quivers and rectangular exchange matrices
@@ -14,16 +17,18 @@ An ice quiver records the finite number of arrows between each ordered pair of v
 with mutable vertices specified by an embedding. It has no loops, oriented two-cycles, or
 arrows between two frozen vertices. No finiteness of the vertex sets is required.
 
-The matrix convention is `bᵢₖ = qᵢₖ - qₖᵢ`, where a positive entry records arrows from
-the row vertex to the mutable column vertex.
-The bijection `IceQuiver.matrixEquiv` identifies ice quivers with raw rectangular integer
-matrices whose principal block is skew-symmetric, without an additional chosen symmetrizer.
-`IceQuiver.toExchangeMatrix` supplies the canonical symmetrizer-one exchange matrix for
-skew-symmetric seeds with frozen variables, and `IceQuiver.reindex` relabels vertices compatibly.
+The matrix convention is $`b_{ik} = q_{ik} - q_{ki}`, where a positive entry records arrows from the
+row vertex to the mutable column vertex. The bijection
+{forward (full := TauCeti.IceQuiver.matrixEquiv)}`IceQuiver.matrixEquiv` identifies ice quivers with
+raw rectangular integer matrices whose principal block is skew-symmetric, without an additional
+chosen symmetrizer.
+{forward (full := TauCeti.IceQuiver.toExchangeMatrix)}`IceQuiver.toExchangeMatrix` supplies the
+canonical symmetrizer-one exchange matrix for skew-symmetric seeds with frozen variables, and
+{forward (full := TauCeti.IceQuiver.reindex)}`IceQuiver.reindex` relabels vertices compatibly.
 
 ## References
 
-* S. Fomin, L. Williams and A. Zelevinsky, *Introduction to Cluster Algebras. Chapters 1–3*,
+* S. Fomin, L. Williams and A. Zelevinsky, _Introduction to Cluster Algebras. Chapters 1–3_,
   [arXiv:1608.05735](https://arxiv.org/abs/1608.05735), §§2.1, 2.6–2.7.
 -/
 
@@ -31,8 +36,9 @@ public section
 
 namespace TauCeti
 
-/-- A quiver with designated mutable vertices, no loops, no two-cycles, and no arrows between
-frozen vertices. `arrows i j` counts the arrows from `i` to `j`. -/
+/-- A quiver with designated mutable vertices, no loops, no two-cycles, and no arrows between frozen
+vertices. {forward_lean (ns := TauCeti.IceQuiver)}`arrows i j` counts the arrows from $`i` to $`j`.
+-/
 @[ext]
 structure IceQuiver {I K : Type*} (row : K ↪ I) where
   /-- The number of arrows between each ordered pair of vertices. -/
@@ -179,7 +185,7 @@ private theorem completion_skew (B : Matrix I K ℤ)
       rw [completion_col, completion_row B k i hi, neg_neg]
     · rw [completion_frozen B i j hi hj, completion_frozen B j i hj hi, neg_zero]
 
-/-- Recover the unique ice quiver whose matrix is `B`. The principal skew-symmetry condition
+/-- Recover the unique ice quiver whose matrix is {lean}`B`. The principal skew-symmetry condition
 is precisely what makes the prescriptions in two mutable directions agree. -/
 noncomputable def ofMatrix (B : Matrix I K ℤ)
     (hB : ∀ i j, B (row i) j = -B (row j) i) : IceQuiver row where
@@ -198,7 +204,7 @@ noncomputable def ofMatrix (B : Matrix I K ℤ)
   arrows_eq_zero_of_notMem_range i j hi hj := by simp [completion_frozen B i j hi hj]
 
 /-- The forward arrow counts of the recovered quiver are the nonnegative parts
-`(B i k).toNat` of the corresponding matrix entries. -/
+{lean}`(B i k).toNat` of the corresponding matrix entries. -/
 @[simp]
 theorem ofMatrix_arrows_col (B : Matrix I K ℤ)
     (hB : ∀ i j, B (row i) j = -B (row j) i) (i : I) (k : K) :
@@ -215,7 +221,7 @@ theorem ofMatrix_refl_arrows (B : Matrix K K ℤ)
   ofMatrix_arrows_col B hB i j
 
 /-- The backward arrow counts of the recovered quiver are the nonnegative parts
-`(-B i k).toNat` of the negated matrix entries. -/
+{lean}`(-B i k).toNat` of the negated matrix entries. -/
 @[simp]
 theorem ofMatrix_arrows_row (B : Matrix I K ℤ)
     (hB : ∀ i j, B (row i) j = -B (row j) i) (k : K) (i : I) :

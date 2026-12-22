@@ -12,6 +12,8 @@ public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import Mathlib.LinearAlgebra.LinearIndependent.Basic
 
+set_option doc.verso true
+
 /-!
 # Seed chart algebras with selected frozen inverses
 
@@ -52,7 +54,7 @@ theorem monomial_mul_exchangeTerm_mul_monomial_mem_subalgebra
   exact (s.chart.subalgebra N).smul_mem (s.chart.monomial_mem_subalgebra hmem) _
 
 /-- Clearing a summand's exchange denominator gives an element of the chart subalgebra
-on exponents that vanish at `row k` and are nonnegative at `row j`. -/
+on exponents that vanish at {lean}`row k` and are nonnegative at {lean}`row j`. -/
 theorem exchangeTerm_mul_coordinate_mem_subalgebra_pairHalfspace
     (s : Seed c row u B) (k j : K) (l : ℕ) :
     (c.toScalar ((s.state.polynomial k).coeff l) •
@@ -270,7 +272,7 @@ def chartExponents (row : K ↪ I) (S : Set {i : I // i ∉ Set.range row}) :
   add_mem' ha hb i hi hS := add_nonneg (ha i hi hS) (hb i hi hS)
 
 omit [Fintype I] [DecidableEq I] in
-/-- An exponent belongs to `chartExponents` exactly when it is nonnegative in each frozen
+/-- An exponent belongs to {name}`chartExponents` exactly when it is nonnegative in each frozen
 coordinate that is kept polynomial. -/
 @[simp]
 theorem mem_chartExponents (S : Set {i : I // i ∉ Set.range row}) {a : I →₀ ℤ} :
@@ -319,7 +321,7 @@ theorem mem_chartAlgebra_iff_existsUnique_expansion (s : Seed c row u B)
 
 /-- Evaluation lands in the chosen seed chart exactly when every supported exponent is
 nonnegative at the frozen coordinates kept polynomial. This expresses the support condition
-of `mem_chartAlgebra_iff_existsUnique_expansion` using the quantum torus basis. -/
+of {name}`mem_chartAlgebra_iff_existsUnique_expansion` using the quantum torus basis. -/
 theorem eval_mem_chartAlgebra_iff (s : Seed c row u B)
     (S : Set {i : I // i ∉ Set.range row}) (p : QuantumTorus R (I →₀ ℤ) u s.form) :
     s.chart.eval p ∈ s.chartAlgebra S ↔
@@ -362,13 +364,13 @@ theorem chartAlgebra_univ_eq_range (s : Seed c row u B) :
 section ExchangeCoefficient
 
 omit [Fintype I] [DecidableEq I] in
-/-- The allowed chart exponents with the mutable coordinate at `row k` omitted. -/
+/-- The allowed chart exponents with the mutable coordinate at {lean}`row k` omitted. -/
 noncomputable def exchangeCoefficientExponents (S : Set {i : I // i ∉ Set.range row})
     (k : K) : AddSubmonoid (I →₀ ℤ) :=
   chartExponents row S ⊓ (FunLike.evalAddMonoidHom _ (row k)).ker.toAddSubmonoid
 
 omit [Fintype I] [DecidableEq I] in
-/-- The exchange coefficient exponents are the chart exponents whose `row k` entry is zero. -/
+/-- The exchange coefficient exponents are the chart exponents whose {lean}`row k` entry is zero. -/
 theorem exchangeCoefficientExponents_def (S : Set {i : I // i ∉ Set.range row}) (k : K) :
     exchangeCoefficientExponents S k =
       chartExponents row S ⊓ (FunLike.evalAddMonoidHom _ (row k)).ker.toAddSubmonoid :=
@@ -384,8 +386,8 @@ theorem mem_exchangeCoefficientExponents (S : Set {i : I // i ∉ Set.range row}
   simp [exchangeCoefficientExponents]
 
 omit [Fintype I] [DecidableEq I] in
-/-- Adjoining all integer multiples of the selected mutable row to `exchangeCoefficientExponents`
-recovers `chartExponents`. -/
+/-- Adjoining all integer multiples of the selected mutable row to
+{name}`exchangeCoefficientExponents` recovers {name}`chartExponents`. -/
 theorem exchangeCoefficientExponents_sup_zmultiples (S : Set {i : I // i ∉ Set.range row})
     (k : K) :
     exchangeCoefficientExponents S k ⊔
@@ -410,7 +412,7 @@ theorem exchangeCoefficientExponents_sup_zmultiples (S : Set {i : I // i ∉ Set
     · exact AddSubgroup.mem_zmultiples_iff.mpr ⟨a (row k), Finsupp.smul_single_one _ _⟩
     · rw [add_comm, Finsupp.single_add_erase]
 
-/-- The common coefficient algebra for exchange at `k`, with the same frozen inverses
+/-- The common coefficient algebra for exchange at {lean}`k`, with the same frozen inverses
 as the full seed chart. -/
 noncomputable def exchangeCoefficientAlgebra (s : Seed c row u B)
     (S : Set {i : I // i ∉ Set.range row}) (k : K) : Subalgebra R B :=
@@ -423,7 +425,7 @@ theorem exchangeCoefficientAlgebra_def (s : Seed c row u B)
     s.exchangeCoefficientAlgebra S k = s.chart.subalgebra (exchangeCoefficientExponents S k) :=
   (rfl)
 
-/-- Membership in the exchange coefficient algebra is membership in the `R`-span of its
+/-- Membership in the exchange coefficient algebra is membership in the {lean}`R`-span of its
 allowed monomials. -/
 theorem mem_exchangeCoefficientAlgebra_iff (s : Seed c row u B)
     (S : Set {i : I // i ∉ Set.range row}) (k : K) {b : B} :
@@ -432,7 +434,7 @@ theorem mem_exchangeCoefficientAlgebra_iff (s : Seed c row u B)
         ((fun a ↦ (s.chart.monomial a : B)) '' (exchangeCoefficientExponents S k : Set (I →₀ ℤ))) :=
   s.chart.mem_subalgebra_iff (exchangeCoefficientExponents S k)
 
-/-- Every normalized monomial with exponent in `exchangeCoefficientExponents` belongs to the
+/-- Every normalized monomial with exponent in {name}`exchangeCoefficientExponents` belongs to the
 exchange coefficient algebra. -/
 theorem monomial_mem_exchangeCoefficientAlgebra (s : Seed c row u B)
     (S : Set {i : I // i ∉ Set.range row}) (k : K) {a : I →₀ ℤ}
@@ -441,7 +443,7 @@ theorem monomial_mem_exchangeCoefficientAlgebra (s : Seed c row u B)
   s.chart.monomial_mem_subalgebra ha
 
 /-- A subalgebra contains the exchange coefficient algebra exactly when it contains all coordinates
-outside `row k`, the other mutable inverses, and the selected frozen inverses. -/
+outside {lean}`row k`, the other mutable inverses, and the selected frozen inverses. -/
 theorem exchangeCoefficientAlgebra_le_iff (s : Seed c row u B)
     (S : Set {i : I // i ∉ Set.range row}) (k : K) (A : Subalgebra R B) :
     s.exchangeCoefficientAlgebra S k ≤ A ↔

@@ -11,6 +11,8 @@ public import TauCeti.Algebra.Cluster.ExchangeMatrix.Mutation.Basic
 
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Ice-quiver mutation
 
@@ -21,7 +23,7 @@ to be matrix mutation.
 
 ## References
 
-* S. Fomin, L. Williams and A. Zelevinsky, *Introduction to Cluster Algebras. Chapters 1–3*,
+* S. Fomin, L. Williams and A. Zelevinsky, _Introduction to Cluster Algebras. Chapters 1–3_,
   [arXiv:1608.05735](https://arxiv.org/abs/1608.05735), Definition 2.1.2 and Lemma 2.7.3.
 -/
 

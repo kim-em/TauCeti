@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Cluster.Seed.Basic
 
+set_option doc.verso true
+
 /-!
 # Laurent evaluation of classical seed charts
 
@@ -40,14 +42,14 @@ theorem laurentChart_eq_eval_comp (s : Seed c row 1 B) :
       (QuantumTorus.untwistedEquiv (1 : Rˣ) s.form (fun _ _ ↦ one_zpow _)).symm.toAlgHom :=
   BasedChart.untwistedEquiv_apply _ _
 
-/-- A Laurent term of exponent `a` and coefficient `r` evaluates to `r` times the based
-monomial at `a`. -/
+/-- A Laurent term of exponent {lean}`a` and coefficient {lean}`r` evaluates to {lean}`r` times the
+based monomial at {lean}`a`. -/
 @[simp] theorem laurentChart_single (s : Seed c row 1 B) (a : I →₀ ℤ) (r : R) :
     s.laurentChart (AddMonoidAlgebra.single a r) = r • (s.chart.monomial a : B) :=
   BasedChart.untwistedEquiv_apply_single _ _ _ _
 
-/-- Changing coefficients along `ψ : R' →+* R` and evaluating in a Laurent chart sends a scalar
-`r` to `ψ r`. -/
+/-- Changing coefficients along {lean}`ψ : R' →+* R` and evaluating in a Laurent chart sends a
+scalar {lean}`r` to {lean}`ψ r`. -/
 theorem laurentChart_mapRingHom_algebraMap {R' : Type*} [CommSemiring R'] (s : Seed c row 1 B)
     (ψ : R' →+* R) (r : R') :
     s.laurentChart (AddMonoidAlgebra.mapRingHom (I →₀ ℤ) ψ (algebraMap R' (LaurentRing R' I) r)) =
@@ -96,8 +98,9 @@ theorem exchangeElement_mul_coordinate_eq_laurentChart_toLaurent (s : Seed c row
   rw [ExchangeData.toLaurent_exchangeNumeratorPolynomial,
     exchangeElement_mul_coordinate_eq_laurentChart]
 
-/-- Evaluating a polynomial at elements of a commutative `R`-algebra and applying `f` agrees
-with evaluation in the seed chart when `f` sends those elements to the seed coordinates. -/
+/-- Evaluating a polynomial at elements of a commutative {lean}`R`-algebra and applying {lean}`f`
+agrees with evaluation in the seed chart when {lean}`f` sends those elements to the seed
+coordinates. -/
 theorem map_aeval_eq_laurentChart_toLaurent {A : Type*} [CommSemiring A] [Algebra R A]
     (s : Seed c row 1 B) (f : A →ₐ[R] B) (x : I → A)
     (hx : ∀ i, f (x i) = (s.chart.monomial (Finsupp.single i 1) : B))

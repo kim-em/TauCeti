@@ -15,6 +15,9 @@ public import TauCeti.Algebra.Cluster.ExchangeMatrix.Mutation.FiniteType
 import TauCeti.LinearAlgebra.RootSystem.FiniteType.Classification
 import TauCeti.LinearAlgebra.RootSystem.FiniteType.Determinant
 import TauCeti.LinearAlgebra.RootSystem.FiniteType.Dynkin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connected mutation classes of finite Dynkin type
@@ -26,13 +29,14 @@ relabelling of rows and columns.
 
 ## Main results
 
-* `Matrix.IsSkewSymmetrizable.existsUnique_dynkinType_of_connected` gives existence and uniqueness.
-* `Matrix.IsSkewSymmetrizable.exists_equiv_range_matrixMutationWord_eq_iff_dynkinTypeOfConnected_eq`
+* {forward}`Matrix.IsSkewSymmetrizable.existsUnique_dynkinType_of_connected` gives existence and
+  uniqueness.
+* {forward}`Matrix.IsSkewSymmetrizable.exists_equiv_range_matrixMutationWord_eq_iff_dynkinTypeOfConnected_eq`
   characterizes equality of mutation classes up to relabelling.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras II: Finite type classification*,
+* S. Fomin and A. Zelevinsky, _Cluster algebras II: Finite type classification_,
   Inventiones Mathematicae 154 (2003), §1, Theorem 1.7 (the classification by Cartan type).
 -/
 
@@ -81,10 +85,12 @@ private theorem eq_of_cartanCompanion_eq_transpose
     ((h.matrixMutationWord w₁).occCount_rootLength_eq_of_cartanCompanion_eq
       (h.matrixMutationWord w₂) ht₁ ht₂ e₁ e₂ hM₁ hM₂ 2)
 
-/-- **Unique Dynkin type of a connected finite-type skew-symmetrizable matrix.**
-Every connected finite-type mutation class has a unique valid `DynkinType` `t` such that some
-matrix in the mutation class has Cartan companion equal to `t.cartanMatrixᵀ` after simultaneous
-relabelling of its indices along an equivalence `e : K ≃ Fin t.rank`. -/
+/-- *Unique Dynkin type of a connected finite-type skew-symmetrizable matrix.* Every connected
+finite-type mutation class has a unique valid {name}`DynkinType` $`t` such that some matrix in the
+mutation class has Cartan companion equal to the transpose of {name}`DynkinType.cartanMatrix` of
+$`t` after simultaneous relabelling of its indices along an equivalence
+$`e : K \simeq \operatorname{Fin}(\operatorname{rank}(t))`, where the rank is
+{name}`DynkinType.rank` of $`t`. -/
 theorem existsUnique_dynkinType_of_connected (h : B.IsSkewSymmetrizable)
     (hconn : (diagramGraph B.cartanCompanion).Connected)
     (hft : ∃ w : List K, TauCeti.IsFiniteType
@@ -105,7 +111,7 @@ theorem existsUnique_dynkinType_of_connected (h : B.IsSkewSymmetrizable)
     exact eq_of_cartanCompanion_eq_transpose h ht' ht e' e he' fun i j ↦ by
       simpa [Matrix.transpose_apply] using he j i
 
-/-- The unique valid `DynkinType` attached to a connected finite-type skew-symmetrizable
+/-- The unique valid {name}`DynkinType` attached to a connected finite-type skew-symmetrizable
 mutation class. -/
 noncomputable def dynkinTypeOfConnected (h : B.IsSkewSymmetrizable)
     (hconn : (diagramGraph B.cartanCompanion).Connected)
@@ -123,8 +129,8 @@ theorem valid_dynkinTypeOfConnected (h : B.IsSkewSymmetrizable)
   (h.existsUnique_dynkinType_of_connected hconn hft).choose_spec.1.1
 
 /-- Some matrix in the connected finite-type mutation class has Cartan companion equal to the
-transposed Cartan matrix of `h.dynkinTypeOfConnected hconn hft` after simultaneous relabelling of
-its indices along an equivalence `e`. -/
+transposed Cartan matrix of {lean}`h.dynkinTypeOfConnected hconn hft` after simultaneous relabelling
+of its indices along an equivalence $`e`. -/
 theorem exists_matrixMutationWord_dynkinTypeOfConnected (h : B.IsSkewSymmetrizable)
     (hconn : (diagramGraph B.cartanCompanion).Connected)
     (hft : ∃ w : List K, TauCeti.IsFiniteType
@@ -134,9 +140,10 @@ theorem exists_matrixMutationWord_dynkinTypeOfConnected (h : B.IsSkewSymmetrizab
         (h.dynkinTypeOfConnected hconn hft).cartanMatrixᵀ (e i) (e j) :=
   (h.existsUnique_dynkinType_of_connected hconn hft).choose_spec.1.2
 
-/-- Uniqueness characterization of `dynkinTypeOfConnected`: any valid Dynkin type whose
-transposed Cartan matrix equals, after simultaneous relabelling along an equivalence `e`, the Cartan
-companion of some matrix in the mutation class is `h.dynkinTypeOfConnected hconn hft`. -/
+/-- Uniqueness characterization of {name}`dynkinTypeOfConnected`: any valid Dynkin type whose
+transposed Cartan matrix equals, after simultaneous relabelling along an equivalence {lean}`e`, the
+Cartan companion of some matrix in the mutation class is {lean}`h.dynkinTypeOfConnected hconn hft`.
+-/
 theorem dynkinTypeOfConnected_eq_of_valid (h : B.IsSkewSymmetrizable)
     (hconn : (diagramGraph B.cartanCompanion).Connected)
     (hft : ∃ w : List K, TauCeti.IsFiniteType
@@ -169,7 +176,7 @@ theorem dynkinTypeOfConnected_matrixMutationWord (h : B.IsSkewSymmetrizable)
     (h.valid_dynkinTypeOfConnected hconn hft) v e fun i j ↦ ?_
   rw [hv, he]
 
-/-- Simultaneous relabelling along an equivalence preserves `dynkinTypeOfConnected`. -/
+/-- Simultaneous relabelling along an equivalence preserves {name}`dynkinTypeOfConnected`. -/
 @[simp]
 theorem dynkinTypeOfConnected_submatrix (e : K₁ ≃ K₂) (h : B₂.IsSkewSymmetrizable)
     (hconn : (diagramGraph B₂.cartanCompanion).Connected)
@@ -217,7 +224,7 @@ private theorem exists_equiv_matrixMutationWord_eq_of_dynkinType_eq
     range_matrixMutationWord_matrixMutationWord] at hr
   exact ⟨e, (range_matrixMutationWord_eq_image_submatrix_iff e B₁ B₂).mp hr⟩
 
-/-- **Connected finite-type classification modulo mutation and relabelling.**
+/-- *Connected finite-type classification modulo mutation and relabelling.*
 Two connected finite-type skew-symmetrizable matrices are related by a mutation word and
 simultaneous relabelling iff their Dynkin types coincide. -/
 theorem exists_equiv_matrixMutationWord_eq_iff_dynkinTypeOfConnected_eq

@@ -6,41 +6,50 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Cluster.RootSystem.Bipartite.Component
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The compatibility degree on almost-positive roots
 
-Given a base `b` of a finite crystallographic reduced root system over a field of characteristic
-zero, the compatibility degree `(α || β)` is the unique `ℕ`-valued function on pairs of
-almost-positive roots `b.almostPosRoots` satisfying:
-* `(-α_i || β) = max [β : α_i] 0` for every simple root `α_i` and `β ∈ b.almostPosRoots`;
-* invariance under the bipartite almost-positive reflections `τ_x` (`x : Bool`).
+Given a base $`b` of a finite crystallographic reduced root system over a field of characteristic
+zero, the compatibility degree $`(\alpha || \beta)` is the unique $`\mathbb{N}`-valued function on
+pairs of almost-positive roots {name}`RootPairing.Base.almostPosRoots` of $`b` satisfying:
+* $`(-\alpha_i || \beta) = \max [\beta : \alpha_i] 0` for every simple root $`\alpha_i` and
+  $`\beta` in {name}`RootPairing.Base.almostPosRoots` of $`b`;
+* invariance under the bipartite almost-positive reflections $`\tau_x` ($`x` in {name}`Bool`).
 
-Every almost-positive root lies in the `⟨τ_true, τ_false⟩`-orbit of a negative simple root, which
-forces uniqueness; existence holds because an element of `⟨τ_true, τ_false⟩` sending `-α_i` to
-`-α_j` matches the `i`-th coefficients with the `j`-th ones
-(`RootPairing.Base.rootCoefficients_apply_eq_of_mem_closure`). The construction does not depend on
-the chosen two-colouring of the Dynkin diagram.
+Every almost-positive root lies in the
+$`\langle \tau_{\mathrm{true}}, \tau_{\mathrm{false}} \rangle`-orbit of a negative simple root,
+which forces uniqueness; existence holds because an element of
+$`\langle \tau_{\mathrm{true}}, \tau_{\mathrm{false}} \rangle` sending $`-\alpha_i` to $`-\alpha_j`
+matches the $`i`-th coefficients with the $`j`-th ones
+({name}`RootPairing.Base.rootCoefficients_apply_eq_of_mem_closure`). The construction does not
+depend on the chosen two-colouring of the Dynkin diagram.
 
 ## Main definitions
 
-* `RootPairing.Base.compatibilityDegree`: the canonical compatibility degree `(α || β) : ℕ` on
-  `b.almostPosRoots`.
+* {forward}`RootPairing.Base.compatibilityDegree`: the canonical compatibility degree
+  $`(\alpha || \beta) : \mathbb{N}` on {name}`RootPairing.Base.almostPosRoots` of $`b`.
 
 ## Main results
 
-* `RootPairing.Base.existsUnique_compatibilityDegree`: existence and uniqueness of the
-  compatibility degree on `b.almostPosRoots` for any two-colouring of the Dynkin diagram.
-* `RootPairing.Base.compatibilityDegree_almostPosNegativeSimple`,
-  `RootPairing.Base.compatibilityDegree_bipartiteAlmostPosReflection`: the defining axioms.
-* `RootPairing.Base.compatibilityDegree_componentBase`: restriction to irreducible components.
+* {forward}`RootPairing.Base.existsUnique_compatibilityDegree`: existence and uniqueness of the
+  compatibility degree on {name}`RootPairing.Base.almostPosRoots` of $`b` for any two-colouring of
+  the Dynkin diagram.
+* {forward}`RootPairing.Base.compatibilityDegree_almostPosNegativeSimple`,
+  {forward}`RootPairing.Base.compatibilityDegree_bipartiteAlmostPosReflection`: the defining axioms.
+* {forward}`RootPairing.Base.compatibilityDegree_componentBase`: restriction to irreducible
+  components.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Y-systems and generalized associahedra*,
+* S. Fomin and A. Zelevinsky, _Y-systems and generalized associahedra_,
   Annals of Mathematics 158 (2003), §3.1, equations (3.1) and (3.2).
-* S. Fomin and A. Zelevinsky, *Cluster algebras II: Finite type classification*,
-  Inventiones Mathematicae 154 (2003), Theorem 3.1(2), for the `⟨τ_true, τ_false⟩`-orbits.
+* S. Fomin and A. Zelevinsky, _Cluster algebras II: Finite type classification_, Inventiones
+  Mathematicae 154 (2003), Theorem 3.1(2), for the
+  $`\langle \tau_{\mathrm{true}}, \tau_{\mathrm{false}} \rangle`-orbits.
 -/
 
 public noncomputable section
@@ -190,16 +199,17 @@ private theorem compatibilityDegreeOfColoring_eq [DecidableEq ι]
   · rw [b.compatibilityDegreeOfColoring_eq_zero_of_componentOf_ne c₁ hcomp,
       b.compatibilityDegreeOfColoring_eq_zero_of_componentOf_ne c₁ (by simpa using hcomp)]
 
-/-- The **compatibility degree** `(α || β)` on `b.almostPosRoots`, uniquely characterized by
-`(-α_i || β) = max [β : α_i] 0` and invariance under the bipartite reflections `τ_x`. -/
+/-- The *compatibility degree* $`(\alpha || \beta)` on {lean}`b.almostPosRoots`, uniquely
+characterized by $`(-\alpha_i || \beta) = \max [\beta : \alpha_i] 0` and invariance under the
+bipartite reflections $`\tau_x`. -/
 def compatibilityDegree (α β : b.almostPosRoots) : ℕ :=
   open scoped Classical in
   b.compatibilityDegreeOfColoring
     (RootPairing.nonempty_coloring_graph_coxeterMatrixOfBase P b).some α β
 
-/-- `b.compatibilityDegree` is the auxiliary degree of any colouring `c`, for any instance of
-`DecidableEq ι`: the definition uses the classical instance, and any two instances of
-`DecidableEq ι` are equal (`Subsingleton.elim`). -/
+/-- {lean}`b.compatibilityDegree` is the auxiliary degree of any colouring {lean}`c`, for any
+instance of {lean}`DecidableEq ι`: the definition uses the classical instance, and any two instances
+of {lean}`DecidableEq ι` are equal ({name}`Subsingleton.elim`). -/
 private theorem compatibilityDegree_eq_compatibilityDegreeOfColoring [DecidableEq ι]
     (c : (coxeterMatrixOfBase P b).graph.Coloring Bool) :
     b.compatibilityDegree = b.compatibilityDegreeOfColoring c := by
@@ -207,14 +217,15 @@ private theorem compatibilityDegree_eq_compatibilityDegreeOfColoring [DecidableE
   classical
   exact b.compatibilityDegreeOfColoring_eq _ c
 
-/-- Compatibility degree from a negative simple root: `(-α_i || β) = max [β : α_i] 0`. -/
+/-- Compatibility degree from a negative simple root:
+$`(-\alpha_i || \beta) = \max [\beta : \alpha_i] 0`. -/
 theorem compatibilityDegree_almostPosNegativeSimple (i : b.support) (β : b.almostPosRoots) :
     b.compatibilityDegree (b.almostPosNegativeSimple i) β =
       (b.rootCoefficients (β : ι) i).toNat := by
   classical
   exact b.compatibilityDegreeOfColoring_almostPosNegativeSimple _ i β
 
-/-- Compatibility degree is invariant under every bipartite reflection `τ_x`. -/
+/-- Compatibility degree is invariant under every bipartite reflection $`\tau_x`. -/
 @[simp]
 theorem compatibilityDegree_bipartiteAlmostPosReflection [DecidableEq ι]
     (c : (coxeterMatrixOfBase P b).graph.Coloring Bool) (x : Bool) (α β : b.almostPosRoots) :
@@ -224,7 +235,8 @@ theorem compatibilityDegree_bipartiteAlmostPosReflection [DecidableEq ι]
   rw [b.compatibilityDegree_eq_compatibilityDegreeOfColoring c]
   exact b.compatibilityDegreeOfColoring_bipartiteAlmostPosReflection c x α β
 
-/-- Compatibility degree is invariant under the subgroup generated by `τ_true` and `τ_false`. -/
+/-- Compatibility degree is invariant under the subgroup generated by $`\tau_{\mathrm{true}}` and
+$`\tau_{\mathrm{false}}`. -/
 theorem compatibilityDegree_eq_of_mem_closure [DecidableEq ι]
     (c : (coxeterMatrixOfBase P b).graph.Coloring Bool) {g : Equiv.Perm b.almostPosRoots}
     (hg : g ∈ Subgroup.closure
@@ -236,12 +248,13 @@ theorem compatibilityDegree_eq_of_mem_closure [DecidableEq ι]
     (f := fun p : b.almostPosRoots × b.almostPosRoots ↦ b.compatibilityDegree p.1 p.2)
     (fun x p ↦ b.compatibilityDegree_bipartiteAlmostPosReflection c x p.1 p.2) hg (α, β)
 
-/-- **Existence and uniqueness of the compatibility degree** (Fomin–Zelevinsky, *Y-systems and
-generalized associahedra*, §3.1, equations (3.1) and (3.2)): for any two-colouring `c` of the
-Dynkin diagram, `b.compatibilityDegree` is the unique function
-`b.almostPosRoots → b.almostPosRoots → ℕ` satisfying `(-α_i || β) = max [β : α_i] 0` and
-`τ_x`-invariance. Uniqueness uses that every `⟨τ_true, τ_false⟩`-orbit meets the negative simple
-roots (*Cluster algebras II*, Theorem 3.1(2)). -/
+/-- *Existence and uniqueness of the compatibility degree* (Fomin–Zelevinsky, *Y-systems and
+generalized associahedra*, §3.1, equations (3.1) and (3.2)): for any two-colouring {lean}`c` of the
+Dynkin diagram, {lean}`b.compatibilityDegree` is the unique function
+{lean}`b.almostPosRoots → b.almostPosRoots → ℕ` satisfying
+$`(-\alpha_i || \beta) = \max [\beta : \alpha_i] 0` and $`\tau_x`-invariance. Uniqueness uses that
+every $`\langle \tau_{\mathrm{true}}, \tau_{\mathrm{false}} \rangle`-orbit meets the negative simple
+roots (_Cluster algebras II_, Theorem 3.1(2)). -/
 theorem existsUnique_compatibilityDegree [DecidableEq ι]
     (c : (coxeterMatrixOfBase P b).graph.Coloring Bool) :
     ∃! f : b.almostPosRoots → b.almostPosRoots → ℕ,
@@ -263,8 +276,8 @@ theorem compatibilityDegree_almostPosNegativeSimple_almostPosNegativeSimple (i j
     b.rootCoefficients_reflectionPerm_self, b.rootCoefficients_coe, Pi.neg_apply, Pi.single_apply]
   split_ifs <;> decide
 
-/-- The compatibility degree of `-α_i` with a simple root `α_j` is `1` when `i = j` and `0`
-otherwise. -/
+/-- The compatibility degree of $`-\alpha_i` with a simple root $`\alpha_j` is $`1` when $`i = j`
+and $`0` otherwise. -/
 @[simp]
 theorem compatibilityDegree_almostPosNegativeSimple_almostPosSimple [DecidableEq ι]
     (i j : b.support) :

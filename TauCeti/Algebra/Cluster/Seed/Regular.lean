@@ -14,16 +14,17 @@ public import TauCeti.Algebra.MvPolynomial.Laurent.Exchange
 import TauCeti.Algebra.Cluster.ExchangeData.Regular
 import TauCeti.Algebra.MvPolynomial.Laurent.Regular
 
+set_option doc.verso true
+
 /-!
 # Generating classical seeds and regular mutation
 
-At unit parameter one, a seed chart in an ambient semiring is a Laurent chart. A
-generating chart extends to an identification of the ambient semiring with the total quotient
-of the Laurent ring. Such charts can mutate exactly when their formal numerator is regular.
-The Laurent exchange involution identifies the new chart with the old total quotient.
-Over a commutative ring, admissibility in the zero-column directions therefore suffices for
-mutation in every direction. Over the group ring `ℤ[P]` of a coefficient semifield, generating
-seeds form a total class.
+At unit parameter one, a seed chart in an ambient semiring is a Laurent chart. A generating chart
+extends to an identification of the ambient semiring with the total quotient of the Laurent ring.
+Such charts can mutate exactly when their formal numerator is regular. The Laurent exchange
+involution identifies the new chart with the old total quotient. Over a commutative ring,
+admissibility in the zero-column directions therefore suffices for mutation in every direction. Over
+the group ring $`\mathbb{Z}[P]` of a coefficient semifield, generating seeds form a total class.
 -/
 
 public section
@@ -43,7 +44,7 @@ total quotient of the Laurent ring via the chart embedding. -/
 def IsGenerating (s : Seed c row 1 B) : Prop :=
   ∃ e : T ≃ₐ[R] B, ∀ p : LaurentRing R I, e (algebraMap (LaurentRing R I) T p) = s.laurentChart p
 
-/-- A classical seed is generating when an `R`-algebra equivalence from the total quotient
+/-- A classical seed is generating when an {lean}`R`-algebra equivalence from the total quotient
 of the Laurent ring extends its Laurent chart. -/
 theorem isGenerating_iff (s : Seed c row 1 B) :
     s.IsGenerating ↔ ∃ e : T ≃ₐ[R] B,
@@ -71,15 +72,16 @@ noncomputable def IsGenerating.equivTotalQuotient {s : Seed c row 1 B} (hs : s.I
     T ≃ₐ[R] B :=
   hs.choose
 
-/-- Evaluating a Laurent polynomial in the total quotient and applying `equivTotalQuotient`
-recovers the seed's Laurent chart. -/
+/-- Evaluating a Laurent polynomial in the total quotient and applying
+{name (full := TauCeti.Seed.IsGenerating.equivTotalQuotient)}`equivTotalQuotient` recovers the
+seed's Laurent chart. -/
 @[simp] theorem IsGenerating.equivTotalQuotient_algebraMap {s : Seed c row 1 B}
     (hs : s.IsGenerating) (p : LaurentRing R I) :
     hs.equivTotalQuotient (algebraMap (LaurentRing R I) T p) = s.laurentChart p :=
   hs.choose_spec p
 
-/-- `equivTotalQuotient` is the unique `R`-algebra equivalence extending the seed's
-Laurent chart. -/
+/-- {name (full := TauCeti.Seed.IsGenerating.equivTotalQuotient)}`equivTotalQuotient` is the unique
+{lean}`R`-algebra equivalence extending the seed's Laurent chart. -/
 theorem IsGenerating.equivTotalQuotient_unique {s : Seed c row 1 B} (hs : s.IsGenerating)
     (e : T ≃ₐ[R] B) (he : ∀ p : LaurentRing R I,
       e (algebraMap (LaurentRing R I) T p) = s.laurentChart p) :
@@ -101,8 +103,9 @@ theorem IsGenerating.equivPolynomialTotalQuotient_laurentChart {s : Seed c row 1
   rw [← totalQuotientEquiv_algebraMap, IsGenerating.equivPolynomialTotalQuotient,
     AlgEquiv.trans_apply, AlgEquiv.symm_apply_apply, hs.equivTotalQuotient_algebraMap]
 
-/-- Evaluating a polynomial in the total quotient and applying `equivPolynomialTotalQuotient`
-recovers the seed's Laurent chart on `MvPolynomial.toLaurent`. -/
+/-- Evaluating a polynomial in the total quotient and applying
+{name (full := TauCeti.Seed.IsGenerating.equivPolynomialTotalQuotient)}`equivPolynomialTotalQuotient`
+recovers the seed's Laurent chart on {name}`MvPolynomial.toLaurent`. -/
 @[simp] theorem IsGenerating.equivPolynomialTotalQuotient_algebraMap {s : Seed c row 1 B}
     (hs : s.IsGenerating) (p : MvPolynomial I R) :
     hs.equivPolynomialTotalQuotient (algebraMap (MvPolynomial I R) _ p) =
@@ -117,8 +120,8 @@ theorem IsGenerating.equivPolynomialTotalQuotient_algebraMap_scalar {s : Seed c 
       algebraMap R B r :=
   hs.equivPolynomialTotalQuotient.commutes r
 
-/-- `equivPolynomialTotalQuotient` sends each polynomial coordinate unit to the corresponding
-seed coordinate. -/
+/-- {name}`IsGenerating.equivPolynomialTotalQuotient`
+sends each polynomial coordinate unit to the corresponding seed coordinate. -/
 @[simp] theorem IsGenerating.equivPolynomialTotalQuotient_polynomialX {s : Seed c row 1 B}
     (hs : s.IsGenerating) (i : I) :
     hs.equivPolynomialTotalQuotient
@@ -198,7 +201,9 @@ theorem isGenerating_ofTotalQuotient (d : ExchangeData 𝕂 row) (hd : d.IsNorma
   simp only [AlgEquiv.coe_refl, id_eq, laurentChart_ofTotalQuotient, Algebra.algHom,
     IsScalarTower.toAlgHom_apply]
 
-/-- For the canonical seed in the total quotient, `equivTotalQuotient` is the identity. -/
+/-- For the canonical seed in the total quotient,
+{name (full := TauCeti.Seed.IsGenerating.equivTotalQuotient)}`equivTotalQuotient` is the identity.
+-/
 @[simp] theorem equivTotalQuotient_isGenerating_ofTotalQuotient (d : ExchangeData 𝕂 row)
     (hd : d.IsNormalized c) :
     (isGenerating_ofTotalQuotient d hd).equivTotalQuotient = AlgEquiv.refl := by
@@ -215,14 +220,14 @@ theorem IsGenerating.isUnit_exchangeElement_iff {s : Seed c row 1 B} (hs : s.IsG
     isRegular_mul_iff, isRegular_rename_iff Subtype.val_injective]
   exact and_iff_left ((unitX (R := R) (row k))⁻¹).isRegular
 
-/-- A generating seed has a mutation in direction `k` exactly when its formal numerator is
+/-- A generating seed has a mutation in direction {lean}`k` exactly when its formal numerator is
 regular. -/
 theorem IsGenerating.exists_isMutation_iff {s : Seed c row 1 B} [DecidableEq K]
     (hs : s.IsGenerating) (k : K) :
     (∃ t, s.IsMutation k t) ↔ IsRegular (s.state.exchangeNumerator c k) :=
   (s.exists_isMutation_iff k).trans (hs.isUnit_exchangeElement_iff k)
 
-/-- A generating seed has a unique mutation in direction `k` exactly when its formal numerator
+/-- A generating seed has a unique mutation in direction {lean}`k` exactly when its formal numerator
 is regular. -/
 theorem IsGenerating.existsUnique_isMutation_iff {s : Seed c row 1 B} [DecidableEq K]
     (hs : s.IsGenerating) (k : K) :
@@ -328,22 +333,23 @@ section CoefficientSemifield
 variable {P I K F : Type*} [CoefficientSemifield P] [Fintype I] [DecidableEq I] {row : K ↪ I}
   [Semiring F] [Algebra (MonoidAlgebra ℤ P) F]
 
-/-- Every exchange element of a generating normalized seed over `ℤ[P]` is a unit of `F`. -/
+/-- Every exchange element of a generating normalized seed over $`\mathbb{Z}[P]` is a unit of
+{lean}`F`. -/
 theorem IsGenerating.isUnit_exchangeElement_ofCoefficientSemifield
     {s : Seed (CoefficientSystem.ofCoefficientSemifield (MonoidAlgebra.of ℤ P).toHomUnits) row 1 F}
     (hs : s.IsGenerating) (k : K) : IsUnit (s.exchangeElement k) :=
   (hs.isUnit_exchangeElement_iff k).mpr
     (s.state.isRegular_exchangeNumerator_ofCoefficientSemifield k)
 
-/-- Generating normalized seeds over `ℤ[P]` form a total class. -/
+/-- Generating normalized seeds over $`\mathbb{Z}[P]` form a total class. -/
 theorem isTotal_isGenerating_ofCoefficientSemifield [DecidableEq K] :
     IsTotal {s : Seed (CoefficientSystem.ofCoefficientSemifield
       (MonoidAlgebra.of ℤ P).toHomUnits) row 1 F | s.IsGenerating} where
   isUnit_exchangeElement {_} hs k := IsGenerating.isUnit_exchangeElement_ofCoefficientSemifield hs k
   mem_of_isMutation {_ _ _} hs h := IsMutation.isGenerating h hs
 
-/-- Every finite mutation word starting at a generating normalized seed over `ℤ[P]` defines a
-reachable seed. -/
+/-- Every finite mutation word starting at a generating normalized seed over $`\mathbb{Z}[P]`
+defines a reachable seed. -/
 theorem IsGenerating.exists_isMutationWord_ofCoefficientSemifield [DecidableEq K]
     {s : Seed (CoefficientSystem.ofCoefficientSemifield (MonoidAlgebra.of ℤ P).toHomUnits) row 1 F}
     (hs : s.IsGenerating) (w : List K) : ∃ t, s.IsMutationWord w t :=

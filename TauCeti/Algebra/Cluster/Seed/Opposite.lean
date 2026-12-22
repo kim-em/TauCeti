@@ -12,12 +12,14 @@ public import TauCeti.Algebra.Cluster.Seed.Exchange
 
 import Mathlib.Algebra.BigOperators.Intervals
 
+set_option doc.verso true
+
 /-!
 # Opposite seeds and mutation
 
 Passing to the opposite algebra negates both the exchange matrix and the alternating
 form, reverses the exchange polynomials, and preserves each exchange element under
-`MulOpposite.op`. The two signs in column compatibility cancel, keeping the weights.
+{name}`MulOpposite.op`. The two signs in column compatibility cancel, keeping the weights.
 
 The opposite of a mutation target has the correct opposite chart. Over the scalar
 coefficient system, its unselected polynomials must also be scaled by inverse degree
@@ -25,8 +27,8 @@ powers of their original dilation factors to obtain the actual opposite mutation
 target. Endpoint-one polynomials give exact transport without a rescaling.
 
 The mutation conventions are those of Berenstein and Zelevinsky,
-*Quantum cluster algebras*, §§3–4, and Nakanishi,
-*Structure of seeds in generalized cluster algebras*, §2.
+_Quantum cluster algebras_, §§3–4, and Nakanishi,
+_Structure of seeds in generalized cluster algebras_, §2.
 -/
 
 public section
@@ -162,7 +164,7 @@ section ScalarMutation
 variable [DecidableEq K] {s t : Seed (CoefficientSystem.trivial R) row u B} {k : K}
 
 /-- The unscaled opposite target is a mutation exactly when every unselected direction has
-trivial reversal unit (`s.state.reversalUnit k j = 1`). -/
+trivial reversal unit ({lean}`∀ j ≠ k, s.state.reversalUnit k j = 1`). -/
 theorem IsMutation.op_iff (h : s.IsMutation k t) :
     s.op.IsMutation k t.op ↔ ∀ j ≠ k, s.state.reversalUnit k j = 1 := by
   have hstate : t.op.state = (s.state.mutation (CoefficientSystem.trivial R) k).opposite :=
@@ -181,7 +183,7 @@ theorem IsMutation.op_of_isEndpointOne (h : s.IsMutation k t)
   h.op_iff.mpr fun j _ ↦ s.state.reversalUnit_of_isEndpointOne hk j
 
 /-- The exchange at an unselected direction after the transported mutation differs from the
-original exchange by `s.state.reversalUnit k j`, the inverse degree power of the propagation
+original exchange by {lean}`s.state.reversalUnit k j`, the inverse degree power of the propagation
 factor. -/
 theorem IsMutation.exchangeElement_opTarget_of_ne (h : s.IsMutation k t) {j : K} (hj : j ≠ k) :
     h.opTarget.exchangeElement j =
@@ -206,7 +208,7 @@ theorem IsMutation.exchangeElement_opTarget_of_ne (h : s.IsMutation k t) {j : K}
       ExchangePolynomial.coeff_scale, mul_smul]
 
 /-- Every second mutation in a different direction can also be performed in the opposite
-algebra. Its new coordinate is scaled by `s.state.reversalUnit k j`, and its other coordinates
+algebra. Its new coordinate is scaled by {lean}`s.state.reversalUnit k j`, and its other coordinates
 are the opposites of the original ones. -/
 theorem IsMutation.exists_op_second {v : Seed (CoefficientSystem.trivial R) row u B}
     (h : s.IsMutation k t) {j : K} (hj : j ≠ k) (h' : t.IsMutation j v) :
@@ -229,9 +231,9 @@ theorem IsMutation.exists_op_second {v : Seed (CoefficientSystem.trivial R) row 
     rw [hv.coordinate_eq_of_ne i hi, h.opTarget_monomial]
     simp [h'.coordinate_eq_of_ne i hi]
 
-/-- Two distinct mutations transport to the opposite algebra: for some mutation `v'` of the
-transported target in direction `j`, its chart algebra is the opposite of the chart algebra of
-`v`, for every choice of frozen inverses. -/
+/-- Two distinct mutations transport to the opposite algebra: for some mutation $`v'` of the
+transported target in direction {lean}`j`, its chart algebra is the opposite of the chart algebra of
+{lean}`v`, for every choice of frozen inverses. -/
 theorem IsMutation.exists_op_second_chartAlgebra
     {v : Seed (CoefficientSystem.trivial R) row u B}
     (h : s.IsMutation k t) {j : K} (hj : j ≠ k) (h' : t.IsMutation j v) :

@@ -8,31 +8,37 @@ module
 public import TauCeti.Algebra.Cluster.RootSystem.Bipartite.Duality
 public import TauCeti.LinearAlgebra.RootSystem.Component.Coefficients
 public import TauCeti.LinearAlgebra.RootSystem.Coxeter.Bipartite.Coloring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bipartite reflections and irreducible components
 
-Given a base `b` of a finite crystallographic reduced root system over a field of characteristic
-zero and a two-colouring `c` of its Dynkin diagram, the bipartite reflections `τ_x` preserve the
-irreducible component of each almost-positive root and restrict on a component `C` to the
-bipartite reflections of `b.componentBase C` for the restricted colouring
-`b.coloringComponent c C`. The connected-diagram orbit results therefore extend to arbitrary
-Dynkin diagrams.
+Given a base $`b` of a finite crystallographic reduced root system over a field of characteristic
+zero and a two-colouring $`c` of its Dynkin diagram, the bipartite reflections $`\tau_x` preserve
+the irreducible component of each almost-positive root and restrict on a component $`C` to the
+bipartite reflections of $`\operatorname{componentBase}(b, C)` for the restricted colouring
+{name}`RootPairing.Base.coloringComponent` of $`b`, $`c` and $`C`. The connected-diagram orbit
+results therefore extend to arbitrary Dynkin diagrams.
 
 ## Main results
 
-* `RootPairing.Base.bipartiteAlmostPosReflection_almostPosComponentEquiv_symm`: `τ_x` agrees with
-  the component bipartite reflection on each irreducible component.
-* `RootPairing.Base.componentOf_bipartiteAlmostPosReflection`: `τ_x` preserves components.
-* `RootPairing.Base.exists_mem_closure_bipartiteAlmostPosReflection_apply_almostPosNegativeSimple`:
-  every `⟨τ_true, τ_false⟩`-orbit meets the negative simple roots.
-* `RootPairing.Base.rootCoefficients_apply_eq_of_mem_closure`: an element of `⟨τ_true, τ_false⟩`
-  sending `-α_i` to `-α_j` matches the `i`-th coefficient of `β` with the `j`-th coefficient of
-  its image.
+* {forward}`RootPairing.Base.bipartiteAlmostPosReflection_almostPosComponentEquiv_symm`: $`\tau_x`
+  agrees with the component bipartite reflection on each irreducible component.
+* {forward}`RootPairing.Base.componentOf_bipartiteAlmostPosReflection`: $`\tau_x` preserves
+  components.
+* {forward}`RootPairing.Base.exists_mem_closure_bipartiteAlmostPosReflection_apply_almostPosNegativeSimple`:
+  every $`\langle \tau_{\mathrm{true}}, \tau_{\mathrm{false}} \rangle`-orbit meets the negative
+  simple roots.
+* {forward}`RootPairing.Base.rootCoefficients_apply_eq_of_mem_closure`: an element of
+  $`\langle \tau_{\mathrm{true}}, \tau_{\mathrm{false}} \rangle` sending $`-\alpha_i` to
+  $`-\alpha_j` matches the $`i`-th coefficient of $`\beta` with the $`j`-th coefficient of its
+  image.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras II: Finite type classification*,
+* S. Fomin and A. Zelevinsky, _Cluster algebras II: Finite type classification_,
   Inventiones Mathematicae 154 (2003), §3 (Theorem 3.1).
 -/
 
@@ -128,7 +134,7 @@ private lemma rootCoefficients_bipartiteAlmostPosReflection_component_notMem
       b.rootCoefficients_eq_zero_of_componentOf_ne (hβC.trans_ne hk_ne)]
 
 /-- Each bipartite reflection preserves the irreducible component of an almost-positive root and
-agrees with the component bipartite reflection on `b.componentBase C`. -/
+agrees with the component bipartite reflection on {lean}`b.componentBase C`. -/
 theorem bipartiteAlmostPosReflection_almostPosComponentEquiv_symm
     (c : (coxeterMatrixOfBase P b).graph.Coloring Bool) (x : Bool) (C : P.Component)
     (α : (b.componentBase C).almostPosRoots) :
@@ -156,8 +162,8 @@ theorem componentOf_bipartiteAlmostPosReflection
     ((b.componentBase C).bipartiteAlmostPosReflection (b.coloringComponent c C) x αC).val.property
     ).trans ((SimpleGraph.ConnectedComponent.mem_supp_iff C _).mp αC.val.property).symm
 
-/-- An alternating walk on `b.almostPosRoots` agrees with the alternating walk on
-`b.componentBase C`. -/
+/-- An alternating walk on {lean}`b.almostPosRoots` agrees with the alternating walk on
+{lean}`b.componentBase C`. -/
 theorem almostPosWalk_almostPosComponentEquiv_symm
     (c : (coxeterMatrixOfBase P b).graph.Coloring Bool) (x : Bool) (m : ℕ) (C : P.Component)
     (α : (b.componentBase C).almostPosRoots) :
@@ -170,8 +176,8 @@ theorem almostPosWalk_almostPosComponentEquiv_symm
     rw [almostPosWalk_succ, almostPosWalk_succ, Equiv.Perm.mul_apply, Equiv.Perm.mul_apply, ih,
       b.bipartiteAlmostPosReflection_almostPosComponentEquiv_symm]
 
-/-- Any element of `⟨τ_true, τ_false⟩` preserves each component and restricts to an element of the
-component bipartite closure. -/
+/-- Any element of $`\langle \tau_{\mathrm{true}}, \tau_{\mathrm{false}} \rangle` preserves each
+component and restricts to an element of the component bipartite closure. -/
 private theorem exists_mem_closure_component_of_mem_closure
     (c : (coxeterMatrixOfBase P b).graph.Coloring Bool) {g : Equiv.Perm b.almostPosRoots}
     (hg : g ∈ Subgroup.closure
@@ -202,8 +208,8 @@ private theorem exists_mem_closure_component_of_mem_closure
     refine ⟨gC⁻¹, Subgroup.inv_mem _ hgC, fun α ↦ ?_⟩
     rw [Equiv.Perm.inv_def, Equiv.Perm.inv_def, Equiv.symm_apply_eq, h, Equiv.apply_symm_apply]
 
-/-- Every element of `⟨τ_true, τ_false⟩` preserves the irreducible component of an almost-positive
-root. -/
+/-- Every element of $`\langle \tau_{\mathrm{true}}, \tau_{\mathrm{false}} \rangle` preserves the
+irreducible component of an almost-positive root. -/
 theorem componentOf_apply_of_mem_closure_bipartiteAlmostPosReflection
     (c : (coxeterMatrixOfBase P b).graph.Coloring Bool) {g : Equiv.Perm b.almostPosRoots}
     (hg : g ∈ Subgroup.closure
@@ -214,8 +220,9 @@ theorem componentOf_apply_of_mem_closure_bipartiteAlmostPosReflection
     (f := fun a : b.almostPosRoots ↦ P.componentOf (a : ι))
     (b.componentOf_bipartiteAlmostPosReflection c) hg γ
 
-/-- Every almost-positive root lies in the `⟨τ_true, τ_false⟩`-orbit of some negative simple
-root, without requiring connectedness of the Dynkin diagram. -/
+/-- Every almost-positive root lies in the
+$`\langle \tau_{\mathrm{true}}, \tau_{\mathrm{false}} \rangle`-orbit of some negative simple root,
+without requiring connectedness of the Dynkin diagram. -/
 theorem exists_mem_closure_bipartiteAlmostPosReflection_apply_almostPosNegativeSimple
     (c : (coxeterMatrixOfBase P b).graph.Coloring Bool) (α : b.almostPosRoots) :
     ∃ (i : b.support) (g : Equiv.Perm b.almostPosRoots),
@@ -235,8 +242,9 @@ theorem exists_mem_closure_bipartiteAlmostPosReflection_apply_almostPosNegativeS
     b.almostPosWalk_almostPosComponentEquiv_symm]
   rw [← b.coloringComponent_apply c C j, ← almostPosChain_def, hm, Equiv.symm_apply_apply]
 
-/-- If `g ∈ ⟨τ_true, τ_false⟩` sends `-α_i` to `-α_j`, then it identifies the `i`-th root
-coefficient of any `β : b.almostPosRoots` with the `j`-th root coefficient of `g β`. -/
+/-- If $`g \in \langle \tau_{\mathrm{true}}, \tau_{\mathrm{false}} \rangle` sends $`-\alpha_i` to
+$`-\alpha_j`, then it identifies the {lean}`i`-th root coefficient of any
+{lean}`β : b.almostPosRoots` with the {lean}`j`-th root coefficient of {lean}`g β`. -/
 theorem rootCoefficients_apply_eq_of_mem_closure
     (c : (coxeterMatrixOfBase P b).graph.Coloring Bool) (i j : b.support)
     {g : Equiv.Perm b.almostPosRoots}

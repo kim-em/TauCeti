@@ -8,28 +8,37 @@ module
 public import TauCeti.Algebra.Cluster.Seed.Classical
 public import TauCeti.Algebra.Cluster.Seed.Separation
 public import TauCeti.Algebra.Cluster.Seed.Specialization.Semifield.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laurent expansions over arbitrary coefficient semifields
 
-For normalized binomial seeds over the coefficient group ring `ℤ[P]` *without frozen variables*
-(`row = Function.Embedding.refl K`), the formal normalized Laurent polynomial
-`ExchangeMatrix.normalizedLaurent B y w j` over `ℤ[P]`, which specializes the principal
-coefficient variables of `B.principalLaurent w j` to `y` and divides by the realized F-polynomial
-value `Qsf.eval y (B.principalFPolynomial w j)`, evaluates in the initial chart to the coordinate
-reached along `w`. After specialization along a unit realization `φ : P →* Cˣ` into a commutative
-ring this holds for every realized seed in any semiring ambient algebra
-(`Seed.IsMutationWord.laurentChart_mapRingHom_normalizedLaurent`), with no generating or
-admissibility hypothesis; the universal case
-(`Seed.IsMutationWord.laurentChart_normalizedLaurent`) identifies `normalizedLaurent` with the
+For normalized binomial seeds over the coefficient group ring $`\mathbb{Z}[P]` _without frozen
+variables_ ($`\operatorname{row} = \operatorname{refl}_K`), the formal normalized Laurent polynomial
+{name (full := TauCeti.ExchangeMatrix.normalizedLaurent)}`ExchangeMatrix.normalizedLaurent` applied
+to $`B`, $`y`, $`w`, $`j` over $`\mathbb{Z}[P]`, which specializes the principal coefficient
+variables of
+{name (full := TauCeti.ExchangeMatrix.principalLaurent)}`principalLaurent` of $`B`, $`w`, $`j` to
+$`y` and divides by the realized F-polynomial value the evaluation at $`y` of
+{name (full := TauCeti.ExchangeMatrix.principalFPolynomial)}`principalFPolynomial` of $`B`, $`w`,
+$`j`, evaluates in the initial chart to the coordinate reached along $`w`. After specialization
+along a unit realization $`\varphi`, a monoid homomorphism from $`P` to the units $`C^\times` into a
+commutative ring this holds for every realized seed in any semiring ambient algebra
+({forward (full := TauCeti.Seed.IsMutationWord.laurentChart_mapRingHom_normalizedLaurent)}`Seed.IsMutationWord.laurentChart_mapRingHom_normalizedLaurent`),
+with no generating or admissibility hypothesis; the universal case
+({forward (full := TauCeti.Seed.IsMutationWord.laurentChart_normalizedLaurent)}`Seed.IsMutationWord.laurentChart_normalizedLaurent`)
+identifies {name (full := TauCeti.ExchangeMatrix.normalizedLaurent)}`normalizedLaurent` with the
 classical Laurent expansion of the coordinate
-(`Seed.IsMutationWord.classicalLaurentExpansion_eq_normalizedLaurent`). In
-`LaurentRing ℤ[P] K` these representatives satisfy the normalized binomial exchange relation
-along every mutation word (`ExchangeMatrix.normalizedLaurent_append_singleton_mul`).
+({forward (full := TauCeti.Seed.IsMutationWord.classicalLaurentExpansion_eq_normalizedLaurent)}`Seed.IsMutationWord.classicalLaurentExpansion_eq_normalizedLaurent`).
+In $`\operatorname{LaurentRing}(\mathbb{Z}[P], K)` these representatives satisfy the normalized
+binomial exchange relation along every mutation word
+({forward (full := TauCeti.ExchangeMatrix.normalizedLaurent_append_singleton_mul)}`ExchangeMatrix.normalizedLaurent_append_singleton_mul`).
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras IV: Coefficients*, Compos. Math. 143 (2007),
+* S. Fomin and A. Zelevinsky, _Cluster algebras IV: Coefficients_, Compos. Math. 143 (2007),
   §§2–3, Proposition 3.6 and Theorem 3.7.
 -/
 
@@ -47,8 +56,8 @@ section CanonicalSeed
 
 variable {P K : Type*} [CoefficientSemifield P] [Fintype K] [DecidableEq K]
 
-/-- The canonical generating seed `Seed.ofTotalQuotient` of the normalized binomial data `(B, y)`
-over `ℤ[P]` without frozen variables, with its initial state. -/
+/-- The canonical generating seed {name}`Seed.ofTotalQuotient` of the normalized binomial data
+$`(B, y)` over $`\mathbb{Z}[P]` without frozen variables, with its initial state. -/
 private theorem exists_isGenerating_ofTotalQuotient_ofNormalizedBinomials
     (B : ExchangeMatrix (Function.Embedding.refl K)) (y : K → P) :
     ∃ s₀ : Seed (CoefficientSystem.ofCoefficientSemifield (MonoidAlgebra.of ℤ P).toHomUnits)
@@ -69,9 +78,9 @@ section Generating
 variable {P K F : Type*} [CoefficientSemifield P] [Fintype K] [DecidableEq K]
   [CommRing F] [Algebra (MonoidAlgebra ℤ P) F]
 
-/-- The expansion formula for a *generating* normalized binomial seed over `ℤ[P]` without
+/-- The expansion formula for a _generating_ normalized binomial seed over $`\mathbb{Z}[P]` without
 frozen variables, from the separation formula. The general formulas below are derived from it
-through the canonical generating source `Seed.ofTotalQuotient`. -/
+through the canonical generating source {name}`Seed.ofTotalQuotient`. -/
 private theorem laurentChart_normalizedLaurent_of_isGenerating
     {B : ExchangeMatrix (Function.Embedding.refl K)} {y : K → P}
     {s t : Seed (CoefficientSystem.ofCoefficientSemifield
@@ -98,9 +107,9 @@ variable {P K C E : Type*} [CoefficientSemifield P] [Fintype K] [DecidableEq K]
   [CommRing C] [Semiring E] [Algebra C E] (φ : P →* Cˣ)
 
 /-- For a realized normalized binomial seed without frozen variables (no generating or
-admissibility hypothesis), applying the specialization ring map `ℤ[P] →+* C` to the formal
+admissibility hypothesis), applying the specialization ring map {lean}`MonoidAlgebra ℤ P →+* C` to the formal
 normalized Laurent representative recovers every coordinate reached along a mutation word in the
-ambient semiring `E`. -/
+ambient semiring {lean}`E`. -/
 theorem IsMutationWord.laurentChart_mapRingHom_normalizedLaurent
     {B : ExchangeMatrix (Function.Embedding.refl K)} {y : K → P}
     {s t : Seed (CoefficientSystem.ofCoefficientSemifield φ) (Function.Embedding.refl K) 1 E}
@@ -124,9 +133,10 @@ theorem IsMutationWord.laurentChart_mapRingHom_normalizedLaurent
     (CoefficientSemifieldHom.id P) φ _ (fun p ↦ by simp) hstate₀
     (by rwa [CoefficientSemifieldHom.coe_id, Function.id_comp]) Set.univ h j
 
-/-- On every coordinate reached by a mutation word `w`, the classical Laurent expansion
-`s.classicalLaurentExpansion` in the initial chart of a realized normalized binomial seed without
-frozen variables is the specialized formal representative `B.normalizedLaurent y w j`. -/
+/-- On every coordinate reached by a mutation word {lean}`w`, the classical Laurent expansion
+{lean}`s.classicalLaurentExpansion` in the initial chart of a realized normalized binomial seed
+without frozen variables is the specialized formal representative {lean}`B.normalizedLaurent y w j`.
+-/
 theorem IsMutationWord.classicalLaurentExpansion_eq_mapRingHom_normalizedLaurent
     {B : ExchangeMatrix (Function.Embedding.refl K)} {y : K → P}
     {s t : Seed (CoefficientSystem.ofCoefficientSemifield φ) (Function.Embedding.refl K) 1 E}
@@ -146,10 +156,11 @@ section CoefficientSemifieldLaurent
 variable {P K F : Type*} [CoefficientSemifield P] [Fintype K] [DecidableEq K]
   [Semiring F] [Algebra (MonoidAlgebra ℤ P) F]
 
-/-- **Expansion formula** for a normalized binomial seed over `ℤ[P]` without frozen variables:
-evaluating the formal Laurent representative `normalizedLaurent` in the initial chart recovers
-the reached cluster coordinate. This is the realization `MonoidAlgebra.of ℤ P` case of
-`IsMutationWord.laurentChart_mapRingHom_normalizedLaurent`. -/
+/-- *Expansion formula* for a normalized binomial seed over $`\mathbb{Z}[P]` without frozen
+variables: evaluating the formal Laurent representative
+{name (full := TauCeti.ExchangeMatrix.normalizedLaurent)}`normalizedLaurent` in the initial chart
+recovers the reached cluster coordinate. This is the realization {lean}`MonoidAlgebra.of ℤ P` case
+of {name}`IsMutationWord.laurentChart_mapRingHom_normalizedLaurent`. -/
 theorem IsMutationWord.laurentChart_normalizedLaurent
     {B : ExchangeMatrix (Function.Embedding.refl K)} {y : K → P}
     {s t : Seed (CoefficientSystem.ofCoefficientSemifield
@@ -172,8 +183,9 @@ theorem IsMutationWord.laurentChart_normalizedLaurent
     h.laurentChart_mapRingHom_normalizedLaurent (MonoidAlgebra.of ℤ P).toHomUnits hstate j
   rwa [hinst, hlift, AddMonoidAlgebra.mapRingHom_id, RingHom.id_apply] at hspec
 
-/-- In the initial chart of a normalized binomial seed over `ℤ[P]` without frozen variables, the
-classical Laurent expansion of a reached coordinate is `B.normalizedLaurent y w j`. -/
+/-- In the initial chart of a normalized binomial seed over $`\mathbb{Z}[P]` without frozen
+variables, the classical Laurent expansion of a reached coordinate is
+{lean}`B.normalizedLaurent y w j`. -/
 theorem IsMutationWord.classicalLaurentExpansion_eq_normalizedLaurent
     {B : ExchangeMatrix (Function.Embedding.refl K)} {y : K → P}
     {s t : Seed (CoefficientSystem.ofCoefficientSemifield
@@ -194,7 +206,7 @@ section FormalExchange
 
 variable {P K : Type*} [CoefficientSemifield P] [Fintype K] [DecidableEq K]
 
-/-- In `LaurentRing (MonoidAlgebra ℤ P) K`, the formal Laurent representatives obey the
+/-- In {lean}`LaurentRing (MonoidAlgebra ℤ P) K`, the formal Laurent representatives obey the
 normalized binomial exchange relation at every step of every mutation word, with the
 coefficient and exchange matrix reached along the word. -/
 theorem normalizedLaurent_append_singleton_mul

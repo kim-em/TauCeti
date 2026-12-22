@@ -9,26 +9,30 @@ public import TauCeti.Algebra.Cluster.RootSystem.Bipartite.Orbit
 import TauCeti.GroupTheory.SpecificGroups.Dihedral.Basic
 import TauCeti.LinearAlgebra.RootSystem.Coxeter.Bipartite.LongestElement
 
+set_option doc.verso true
+
 /-!
 # Dihedral duality on almost-positive roots
 
-This file establishes full-walk duality for the bipartite almost-positive reflections `τ_T` and
-`τ_F` on a finite crystallographic reduced root system with connected Dynkin diagram and bipartite
-Coxeter order `h`.
+This file establishes full-walk duality for the bipartite almost-positive reflections $`\tau_T` and
+$`\tau_F` on a finite crystallographic reduced root system with connected Dynkin diagram and
+bipartite Coxeter order $`h`.
 
 Specifically:
-* Any element `g ∈ ⟨τ_T, τ_F⟩` admits a dihedral normal form `(τ_(!x) * τ_x)^k` or
-  `τ_x * (τ_(!x) * τ_x)^k` with `k < h + 2`, hence equals `almostPosWalk b c x m` for some
-  `m < 2 * (h + 2)`.
-* On positive roots `β`, the `(h + 1)`-step walk `almostPosWalk b c x (h + 1)` sends `P.root β` to
-  `-(colorClassProd c (!(altBool x h)) * longestElement P b) • P.root β`.
-* Consequently, if `g (-α_i) = -α_j`, then `b.rootCoefficients (g β) j = b.rootCoefficients β i`
-  for all `β : b.almostPosRoots`. This coefficient invariance is used to define the compatibility
-  degree.
+* Any element $`g \in \langle\tau_T, \tau_F\rangle` admits a dihedral normal form
+  $`(\tau_{!x} \cdot \tau_x)^k` or $`\tau_x \cdot (\tau_{!x} \cdot \tau_x)^k` with $`k < h + 2`,
+  hence equals $`\operatorname{almostPosWalk}(b, c, x, m)` for some $`m < 2 \cdot (h + 2)`.
+* On positive roots $`\beta`, the $`(h + 1)`-step walk
+  $`\operatorname{almostPosWalk}(b, c, x, h + 1)` sends $`\operatorname{root}_P(\beta)` to
+  $`-(\operatorname{colorClassProd}(c, !\operatorname{altBool}(x, h)) \cdot \operatorname{longestElement}(P, b)) \bullet \operatorname{root}_P(\beta)`.
+* Consequently, if $`g (-\alpha_i) = -\alpha_j`, then
+  $`\operatorname{rootCoefficients}_b(g(\beta), j) = \operatorname{rootCoefficients}_b(\beta, i)`
+  for all $`\beta \in \operatorname{almostPosRoots}(b)`. This coefficient invariance is used to
+  define the compatibility degree.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras II: Finite type classification*,
+* S. Fomin and A. Zelevinsky, _Cluster algebras II: Finite type classification_,
   Inventiones Mathematicae 154 (2003), §2–3.
 -/
 
@@ -53,8 +57,8 @@ section WalkAction
 
 variable [DecidableEq ι]
 
-/-- Every element in `⟨τ_true, τ_false⟩` equals `almostPosWalk b c x m` for some
-`m < 2 * (h + 2)`. -/
+/-- Every element in $`\langle\tau_{\mathrm{true}}, \tau_{\mathrm{false}}\rangle` equals
+$`\operatorname{almostPosWalk}(b, c, x, m)` for some $`m < 2 \cdot (h + 2)`. -/
 lemma exists_almostPosWalk_eq_of_mem_closure (b : P.Base)
     (c : (coxeterMatrixOfBase P b).graph.Coloring Bool)
     (hconn : (diagramGraph b.cartanMatrix).Connected) (x : Bool)
@@ -194,8 +198,10 @@ private lemma almostPosWalk_orderOf_add_one_almostPosChain (b : P.Base)
       altBool_altBool_of_le _ hmh, hprev,
       bipartiteAlmostPosReflection_almostPosChain_succ]
 
-/-- On positive roots `β`, the `(h + 1)`-step walk `almostPosWalk b c x (h + 1)` acts by
-`-(colorClassProd c (!(altBool x h)) * longestElement P b)`. -/
+/-- On positive roots {lean}`β`, the $`(h + 1)`-step walk
+$`\operatorname{almostPosWalk}(b, c, x, h + 1)` acts by
+$`-(\operatorname{colorClassProd}(c, !\operatorname{altBool}(x, h)) \cdot \operatorname{longestElement}(P, b))`.
+-/
 theorem root_almostPosWalk_orderOf_add_one (b : P.Base)
     (c : (coxeterMatrixOfBase P b).graph.Coloring Bool)
     (hconn : (diagramGraph b.cartanMatrix).Connected) (x : Bool) (β : b.almostPosRoots)
@@ -224,8 +230,8 @@ theorem root_almostPosWalk_orderOf_add_one (b : P.Base)
     b.coe_bipartiteAlmostPosReflection_of_isPos _ _ _ hpos, ← P.weylGroup_apply_root,
     ← opposition_almostPosChain b c hconn i hm1 hmh, root_opposition, smul_neg, ← mul_smul]
 
-/-- The `(h + 1)`-step walk starting at `c i` maps the `i`-th root coefficient of any `β` to the
-`oppositionPerm P b i`-th root coefficient. -/
+/-- The $`(h + 1)`-step walk starting at {lean}`c i` maps the {lean}`i`-th root coefficient of any
+{lean}`β` to the {lean}`oppositionPerm P b i`-th root coefficient. -/
 theorem rootCoefficients_almostPosWalk_orderOf_add_one (b : P.Base)
     (c : (coxeterMatrixOfBase P b).graph.Coloring Bool)
     (hconn : (diagramGraph b.cartanMatrix).Connected) (i : b.support) (β : b.almostPosRoots) :
@@ -295,9 +301,12 @@ private lemma rootCoefficients_apply_eq_of_walk_period (b : P.Base)
   obtain rfl := almostPosNegativeSimple_injective b hgj
   exact b.rootCoefficients_bipartiteAlmostPosReflection_of_ne c (by simp) β
 
-/-- For a connected Dynkin diagram, if `g ∈ ⟨τ_true, τ_false⟩` sends `-α_i` to `-α_j`, then it
-identifies the `i`-th root coefficient of any `β` with the `j`-th root coefficient of `g β`.
-`RootPairing.Base.rootCoefficients_apply_eq_of_mem_closure` drops the connectedness hypothesis. -/
+/-- For a connected Dynkin diagram, if
+$`g \in \langle\tau_{\mathrm{true}}, \tau_{\mathrm{false}}\rangle` sends $`-\alpha_i` to
+$`-\alpha_j`, then it identifies the {lean}`i`-th root coefficient of any {lean}`β` with the
+{lean}`j`-th root coefficient of {lean}`g β`.
+{name (scope := "TauCeti.Algebra.Cluster.RootSystem.Bipartite.Component")}`RootPairing.Base.rootCoefficients_apply_eq_of_mem_closure`
+drops the connectedness hypothesis. -/
 theorem rootCoefficients_apply_eq_of_mem_closure_of_connected (b : P.Base)
     (c : (coxeterMatrixOfBase P b).graph.Coloring Bool)
     (hconn : (diagramGraph b.cartanMatrix).Connected) (i j : b.support)

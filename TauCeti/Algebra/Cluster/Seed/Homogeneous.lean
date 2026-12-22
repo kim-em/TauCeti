@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Cluster.Seed.Exchange
 public import TauCeti.Algebra.Cluster.BasedChart.Grading
 
+set_option doc.verso true
+
 /-!
 # Homogeneous components under seed mutation
 

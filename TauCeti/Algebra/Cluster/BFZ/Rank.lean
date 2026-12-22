@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Rank
 public import TauCeti.Algebra.Cluster.BFZ.ExchangeMatrix
 
+set_option doc.verso true
+
 /-!
 # Full column rank of the BFZ exchange matrix
 

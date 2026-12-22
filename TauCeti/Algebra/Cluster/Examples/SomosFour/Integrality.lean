@@ -12,31 +12,38 @@ public import TauCeti.Algebra.Cluster.CoefficientSemifield.Subgroup.Ordered
 
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrality of the Somos–4 sequence via the Laurent phenomenon
 
-The rational Somos–4 sequence `rational n` starting from four ones is realized as the sequence
-of mutable coordinates along cyclic mutations `0, 1, 2, 3, …` of a rank-four coefficient-free
-cluster seed.
+The rational Somos–4 sequence {forward_lean (ns := TauCeti.SomosFour)}`rational n` starting from
+four ones is realized as the sequence of mutable coordinates along cyclic mutations
+$`0, 1, 2, 3, \ldots` of a rank-four coefficient-free cluster seed.
 
 Specifically:
-* In the universal coefficient semifield `Qsf (Fin 4)`, cyclic Y-seed point mutation satisfies
-  the Somos–4 recurrence `qsfCoord (n + 1) (n : Fin 4) * qsfCoord n (n : Fin 4) = …`, so
-  specializing every initial variable to `1` in the positive rational semifield evaluates
-  `qsfCoord n (n : Fin 4)` to `rational n`.
+* In the universal coefficient semifield {forward_lean (ns := TauCeti.SomosFour)}`Qsf (Fin 4)`,
+  cyclic Y-seed point mutation satisfies the Somos–4 recurrence
+  $`\operatorname{qsfCoord}(n + 1, n) \cdot \operatorname{qsfCoord}(n, n) = \dots`, so specializing
+  every initial variable to $`1` in the positive rational semifield evaluates
+  $`\operatorname{qsfCoord}(n, n)` to {forward_lean (ns := TauCeti.SomosFour)}`rational n`.
 * The geometric binary seed has empty frozen index. Its cyclic mutations realize the
   subtraction-free coordinates by
-  `Seed.IsMutationWord.coordinate_classicalBinary_eq_toFractionRing`. The equivalence
-  `Fin 4 ⊕ Empty ≃ Fin 4` identifies its variable indices with `Fin 4`.
-* `Seed.existsUnique_laurent_eq_subtractionFreeCoordinate` supplies an integral Laurent
-  representative. Applying `Qsf.aeval_eq_eval` at `1` inside `Units.posSubgroup ℚ` and renaming
-  the variables identifies `rational n` with the integer evaluation of a Laurent polynomial in
-  `LaurentRing ℤ (Fin 4)`, proving integrality.
+  {name (full := TauCeti.Seed.IsMutationWord.coordinate_classicalBinary_eq_toFractionRing)}`Seed.IsMutationWord.coordinate_classicalBinary_eq_toFractionRing`.
+  The equivalence {lean}`Fin 4 ⊕ Empty ≃ Fin 4` identifies its variable indices with {lean}`Fin 4`.
+* {name (full := TauCeti.Seed.existsUnique_laurent_eq_subtractionFreeCoordinate)}`Seed.existsUnique_laurent_eq_subtractionFreeCoordinate`
+  supplies an integral Laurent representative. Applying
+  {name (full := TauCeti.Qsf.aeval_eq_eval)}`Qsf.aeval_eq_eval` at $`1` inside
+  {lean}`Units.posSubgroup ℚ` and renaming the variables identifies
+  {forward_lean (ns := TauCeti.SomosFour)}`rational n` with the integer evaluation of a Laurent
+  polynomial in {forward_lean (ns := TauCeti.SomosFour)}`LaurentRing ℤ (Fin 4)`, proving
+  integrality.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *The Laurent phenomenon*, Adv. in Appl. Math. 28 (2002),
+* S. Fomin and A. Zelevinsky, _The Laurent phenomenon_, Adv. in Appl. Math. 28 (2002),
   Theorem 1.8 and Example 3.3.
 -/
 
@@ -50,18 +57,18 @@ namespace SomosFour
 
 /-! ### Cyclic mutation word and initial exchange matrix -/
 
-/-- The cyclic mutation word `[0, 1, …, n - 1]` in `Fin 4`. -/
+/-- The cyclic mutation word $`[0, 1, \ldots, n - 1]` in {lean}`Fin 4`. -/
 def cyclicWord (n : ℕ) : List (Fin 4) :=
   (List.range n).map (fun k : ℕ ↦ (k : Fin 4))
 
 @[simp]
 theorem cyclicWord_zero : cyclicWord 0 = [] := (rfl)
 
-/-- Extending the cyclic word by one step appends `(n : Fin 4)`. -/
+/-- Extending the cyclic word by one step appends {lean}`(n : Fin 4)`. -/
 theorem cyclicWord_succ (n : ℕ) : cyclicWord (n + 1) = cyclicWord n ++ [(n : Fin 4)] := by
   simp [cyclicWord, List.range_succ]
 
-/-- The bundled square exchange matrix for Somos–4 with constant symmetrizer `1`. -/
+/-- The bundled square exchange matrix for Somos–4 with constant symmetrizer $`1`. -/
 def initialExchangeMatrix : ExchangeMatrix (Function.Embedding.refl (Fin 4)) where
   matrix := initialMatrix
   symmetrizer _ := 1
@@ -80,7 +87,7 @@ theorem initialExchangeMatrix_matrix : initialExchangeMatrix.matrix = initialMat
 theorem initialExchangeMatrix_symmetrizer (i : Fin 4) :
     initialExchangeMatrix.symmetrizer i = 1 := (rfl)
 
-/-- Mutating `initialMatrix` along `cyclicWord n` gives `exchangeMatrix n`. -/
+/-- Mutating {name}`initialMatrix` along {lean}`cyclicWord n` gives {lean}`exchangeMatrix n`. -/
 @[simp]
 theorem matrixMutationWord_initialMatrix_cyclicWord (n : ℕ) :
     matrixMutationWord (Function.Embedding.refl (Fin 4)) initialMatrix (cyclicWord n) =
@@ -91,7 +98,7 @@ theorem matrixMutationWord_initialMatrix_cyclicWord (n : ℕ) :
     rw [cyclicWord_succ, matrixMutationWord_append, ih, exchangeMatrix_succ]
     simp
 
-/-! ### Subtraction-free Somos–4 coordinates in `Qsf (Fin 4)` -/
+/-! ### Subtraction-free Somos–4 coordinates in {lean}`Qsf (Fin 4)` -/
 
 private def emptyFrozenExchangeMatrix :
     ExchangeMatrix (Function.Embedding.inl : Fin 4 ↪ Fin 4 ⊕ Empty) :=
@@ -109,7 +116,7 @@ private theorem initialYSeed_exchangeMatrix :
     using initialExchangeMatrix.principal_reindex (row' := Function.Embedding.inl)
       (Equiv.sumEmpty (Fin 4) Empty).symm (Equiv.refl _) (fun _ ↦ rfl)
 
-/-- The subtraction-free Somos–4 coordinate at index `i` after `n` cyclic mutations. -/
+/-- The subtraction-free Somos–4 coordinate at index {lean}`i` after {lean}`n` cyclic mutations. -/
 noncomputable def qsfCoord (n : ℕ) (i : Fin 4) : Qsf (Fin 4) :=
   Qsf.rename (Equiv.sumEmpty (Fin 4) Empty)
     (initialYSeed.subtractionFreeCoordinate (cyclicWord n) i)
@@ -131,18 +138,20 @@ private theorem qsfCoord_eq_pointMutationWordEquiv (n : ℕ) (i : Fin 4) :
 theorem qsfCoord_zero (i : Fin 4) : qsfCoord 0 i = Qsf.X i := by
   simp [qsfCoord_eq_pointMutationWordEquiv]
 
-/-- Cyclic mutation at step `n` leaves coordinates outside `(n : Fin 4)` unchanged. -/
+/-- Cyclic mutation at step {lean}`n` leaves coordinates outside {lean}`(n : Fin 4)` unchanged. -/
 theorem qsfCoord_succ_of_ne (n : ℕ) {i : Fin 4} (hi : i ≠ (n : Fin 4)) :
     qsfCoord (n + 1) i = qsfCoord n i := by
   simp [qsfCoord_eq_pointMutationWordEquiv, cyclicWord_succ,
     YSeed.pointMutationWordEquiv_append, hi]
 
-/-- The exchange matrix of the Y-seed reached by `cyclicWord n` is `exchangeMatrix n`. -/
+/-- The exchange matrix of the Y-seed reached by {lean}`cyclicWord n` is {lean}`exchangeMatrix n`.
+-/
 private theorem initialYSeed_mutationWord_exchangeMatrix_matrix (n : ℕ) :
     (initialYSeed.mutationWord (cyclicWord n)).exchangeMatrix.matrix = exchangeMatrix n := by
   simp [YSeed.mutationWord_exchangeMatrix, initialYSeed_exchangeMatrix]
 
-/-- In `Qsf (Fin 4)`, the coordinate updated at step `n` satisfies the Somos–4 division rule. -/
+/-- In {lean}`Qsf (Fin 4)`, the coordinate updated at step {lean}`n` satisfies the Somos–4 division
+rule. -/
 theorem qsfCoord_succ_self (n : ℕ) :
     qsfCoord (n + 1) (n : Fin 4) =
       (qsfCoord n ((n : Fin 4) + 1) * qsfCoord n ((n : Fin 4) + 3) +
@@ -155,15 +164,15 @@ theorem qsfCoord_succ_self (n : ℕ) :
     initialYSeed_mutationWord_exchangeMatrix_matrix, hx, posPart_def,
     ← Int.ofNat_toNat, prod_pow_toNat_exchangeMatrix, prod_pow_toNat_neg_exchangeMatrix]
 
-/-- Cleared-denominator Somos–4 recurrence for `qsfCoord` in `Qsf (Fin 4)`. -/
+/-- Cleared-denominator Somos–4 recurrence for {name}`qsfCoord` in {lean}`Qsf (Fin 4)`. -/
 theorem qsfCoord_succ_mul (n : ℕ) :
     qsfCoord (n + 1) (n : Fin 4) * qsfCoord n (n : Fin 4) =
       qsfCoord n ((n : Fin 4) + 1) * qsfCoord n ((n : Fin 4) + 3) +
         qsfCoord n ((n : Fin 4) + 2) ^ 2 := by
   rw [qsfCoord_succ_self, div_mul_cancel]
 
-/-- Evaluating `qsfCoord n ((n : Fin 4) + r)` at `1` inside `Units.posSubgroup ℚ` recovers
-`rational (n + r.val)`. -/
+/-- Evaluating {lean}`qsfCoord n ((n : Fin 4) + r)` at $`1` inside {lean}`Units.posSubgroup ℚ`
+recovers {lean}`rational (n + r.val)`. -/
 theorem eval_one_qsfCoord (n : ℕ) (r : Fin 4) :
     ((Qsf.eval (P := Units.posSubgroup ℚ) (fun _ ↦ 1)
         (qsfCoord n ((n : Fin 4) + r)) : ℚˣ) : ℚ) = rational (n + r.val) := by
@@ -188,7 +197,8 @@ theorem eval_one_qsfCoord (n : ℕ) (r : Fin 4) :
       rw [qsfCoord_succ_of_ne n hne]
       simpa only [hnext.1, add_assoc] using ih (1 + r)
 
-/-- Evaluating the `n`-th mutated coordinate `qsfCoord n (n : Fin 4)` at `1` equals `rational n`. -/
+/-- Evaluating the {lean}`n`-th mutated coordinate {lean}`qsfCoord n (n : Fin 4)` at $`1` equals
+{lean}`rational n`. -/
 theorem eval_one_qsfCoord_self (n : ℕ) :
     ((Qsf.eval (P := Units.posSubgroup ℚ) (fun _ ↦ 1)
         (qsfCoord n (n : Fin 4)) : ℚˣ) : ℚ) = rational n := by
@@ -202,7 +212,8 @@ noncomputable def initialSeed :
       (FractionRing (MvPolynomial (Fin 4 ⊕ Empty) ℤ)) :=
   Seed.classicalBinary emptyFrozenExchangeMatrix
 
-/-- The exchange matrix of `initialSeed` is `initialExchangeMatrix` with empty frozen index. -/
+/-- The exchange matrix of {name}`initialSeed` is {name}`initialExchangeMatrix` with empty frozen
+index. -/
 @[simp]
 theorem initialSeed_exchange : initialSeed.state.exchange =
     initialExchangeMatrix.reindex (row' := Function.Embedding.inl)
@@ -210,26 +221,28 @@ theorem initialSeed_exchange : initialSeed.state.exchange =
   simp only [initialSeed, Seed.classicalBinary_state, ExchangeData.binary_exchange,
     emptyFrozenExchangeMatrix]
 
-/-- The seed obtained from `initialSeed` by `n` cyclic mutations. -/
+/-- The seed obtained from {name}`initialSeed` by {lean}`n` cyclic mutations. -/
 noncomputable def seed (n : ℕ) :
     Seed (CoefficientSystem.trivial ℤ) (Function.Embedding.inl : Fin 4 ↪ Fin 4 ⊕ Empty) 1
       (FractionRing (MvPolynomial (Fin 4 ⊕ Empty) ℤ)) :=
   (Seed.isTotal_admissible.mutationWord
     ⟨initialSeed, Seed.admissible_classicalBinary emptyFrozenExchangeMatrix⟩ (cyclicWord n)).val
 
-/-- The seed `seed n` is reached from `initialSeed` along `cyclicWord n`. -/
+/-- The seed {lean}`seed n` is reached from {name}`initialSeed` along {lean}`cyclicWord n`. -/
 theorem isMutationWord_seed (n : ℕ) :
     initialSeed.IsMutationWord (cyclicWord n) (seed n) :=
   Seed.isTotal_admissible.isMutationWord_mutationWord
     ⟨initialSeed, Seed.admissible_classicalBinary emptyFrozenExchangeMatrix⟩
     (cyclicWord n)
 
-/-- The mutable coordinate at index `i` of the Somos–4 seed after `n` cyclic mutations. -/
+/-- The mutable coordinate at index {lean}`i` of the Somos–4 seed after {lean}`n` cyclic mutations.
+-/
 noncomputable def seedCoordinate (n : ℕ) (i : Fin 4) :
     FractionRing (MvPolynomial (Fin 4 ⊕ Empty) ℤ) :=
   (seed n).chart.monomial (Finsupp.single (Sum.inl i) 1)
 
-/-- The mutable coordinate `seedCoordinate n i` is the monomial of `seed n` at `Sum.inl i`. -/
+/-- The mutable coordinate {lean}`seedCoordinate n i` is the monomial of {lean}`seed n` at
+{lean}`Sum.inl i`. -/
 theorem seedCoordinate_def (n : ℕ) (i : Fin 4) :
     seedCoordinate n i = (seed n).chart.monomial (Finsupp.single (Sum.inl i) 1) := (rfl)
 
@@ -244,8 +257,8 @@ private theorem rename_qsfCoord (n : ℕ) (i : Fin 4) :
     | inr j => exact j.elim
   rw [h, Qsf.rename_id, CoefficientSemifieldHom.id_apply]
 
-/-- The mutable coordinate `seedCoordinate n i` is the polynomial fraction-field image of
-`qsfCoord n i`, with its variables renamed along `Sum.inl`. -/
+/-- The mutable coordinate {lean}`seedCoordinate n i` is the polynomial fraction-field image of
+{lean}`qsfCoord n i`, with its variables renamed along {name}`Sum.inl`. -/
 theorem seedCoordinate_eq_toFractionRing (n : ℕ) (i : Fin 4) :
     seedCoordinate n i =
       QsfZero.toFractionRing (Fin 4 ⊕ Empty)
@@ -253,20 +266,22 @@ theorem seedCoordinate_eq_toFractionRing (n : ℕ) (i : Fin 4) :
   rw [seedCoordinate_def, rename_qsfCoord]
   exact (isMutationWord_seed n).coordinate_classicalBinary_eq_toFractionRing i
 
-/-- Before any mutation, the mutable coordinate at `i` is the initial variable `X (Sum.inl i)`. -/
+/-- Before any mutation, the mutable coordinate at {lean}`i` is the initial variable
+{lean}`(MvPolynomial.X (Sum.inl i) : MvPolynomial (Fin 4 ⊕ Empty) ℤ)`. -/
 @[simp]
 theorem seedCoordinate_zero (i : Fin 4) :
     seedCoordinate 0 i =
       algebraMap (MvPolynomial (Fin 4 ⊕ Empty) ℤ) _ (MvPolynomial.X (Sum.inl i)) := by
   simp [seedCoordinate_eq_toFractionRing]
 
-/-- Cyclic mutation at step `n` leaves the seed coordinates outside `(n : Fin 4)` unchanged. -/
+/-- Cyclic mutation at step {lean}`n` leaves the seed coordinates outside {lean}`(n : Fin 4)`
+unchanged. -/
 theorem seedCoordinate_succ_of_ne (n : ℕ) {i : Fin 4} (hi : i ≠ (n : Fin 4)) :
     seedCoordinate (n + 1) i = seedCoordinate n i := by
   rw [seedCoordinate_eq_toFractionRing, qsfCoord_succ_of_ne n hi,
     seedCoordinate_eq_toFractionRing]
 
-/-- The `n`-th exchange relation of the geometric seed is the Somos–4 relation. -/
+/-- The {lean}`n`-th exchange relation of the geometric seed is the Somos–4 relation. -/
 theorem seedCoordinate_succ_mul (n : ℕ) :
     seedCoordinate (n + 1) n * seedCoordinate n n =
       seedCoordinate n ((n : Fin 4) + 1) * seedCoordinate n ((n : Fin 4) + 3) +
@@ -280,8 +295,8 @@ theorem seedCoordinate_succ_mul (n : ℕ) :
 
 /-! ### Laurent expansion and integrality -/
 
-/-- For every `n`, `rational n` equals the integer evaluation at `1` of a Laurent polynomial in
-`LaurentRing ℤ (Fin 4)`. -/
+/-- For every {lean}`n`, {lean}`rational n` equals the integer evaluation at $`1` of a Laurent
+polynomial in {lean}`LaurentRing ℤ (Fin 4)`. -/
 theorem exists_laurentRing_aeval_one_eq_rational (n : ℕ) :
     ∃ p : LaurentRing ℤ (Fin 4), (LaurentRing.aeval (fun _ : Fin 4 ↦ (1 : ℤˣ)) p : ℚ) =
       rational n := by
@@ -302,7 +317,7 @@ theorem exists_laurentRing_aeval_one_eq_rational (n : ℕ) :
     simpa using h
   exact hcomp.trans (by simpa using heval)
 
-/-- Every term of `rational` is a positive natural number. -/
+/-- Every term of {name}`rational` is a positive natural number. -/
 theorem exists_pos_nat_rational (n : ℕ) : ∃ m : ℕ, 0 < m ∧ rational n = m := by
   obtain ⟨p, hp⟩ := exists_laurentRing_aeval_one_eq_rational n
   have hpos : 0 < LaurentRing.aeval (fun _ : Fin 4 ↦ (1 : ℤˣ)) p := by
@@ -313,8 +328,8 @@ theorem exists_pos_nat_rational (n : ℕ) : ∃ m : ℕ, 0 < m ∧ rational n = 
 
 end SomosFour
 
-/-- **Integrality of the Somos–4 sequence**: every rational sequence starting from four ones and
-satisfying `b (n + 4) * b n = b (n + 1) * b (n + 3) + b (n + 2) ^ 2` consists of positive
+/-- *Integrality of the Somos–4 sequence*: every rational sequence starting from four ones and
+satisfying {lean}`b (n + 4) * b n = b (n + 1) * b (n + 3) + b (n + 2) ^ 2` consists of positive
 integers. -/
 theorem somos4_exists_pos_nat (b : ℕ → ℚ) (h₀ : b 0 = 1) (h₁ : b 1 = 1) (h₂ : b 2 = 1)
     (h₃ : b 3 = 1) (hrec : ∀ n, b (n + 4) * b n = b (n + 1) * b (n + 3) + b (n + 2) ^ 2)

@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Cluster.BFZ.Word
 public import Mathlib.Order.WithBot
 
+set_option doc.verso true
+
 /-!
 # Successors and exchangeable vertices of BFZ double words
 
@@ -78,7 +80,8 @@ theorem wordPrefix_length_le_of_successor_eq_some {u v t : w.BfzVertex}
   have hv := (wordPrefix_length_lt_iff_of_color_eq (hc.symm.trans hvc)).mp htv
   omega
 
-/-- The length of the successor's word prefix, with `⊤` after the end of the word. -/
+/-- The length of the successor's word prefix, with {lean}`(⊤ : WithTop ℕ)` after the end of the
+word. -/
 def successorPrefixLength (v : w.BfzVertex) : WithTop ℕ :=
   v.successor.elim ⊤ fun u ↦ ↑u.wordPrefix.length
 
