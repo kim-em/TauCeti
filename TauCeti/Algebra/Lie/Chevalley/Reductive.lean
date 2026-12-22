@@ -13,6 +13,9 @@ public import TauCeti.Algebra.Lie.Solvable.Basic
 import TauCeti.LinearAlgebra.RootSystem.BaseChange.CorootSpan
 import TauCeti.LinearAlgebra.RootSystem.IntegralValues
 import Mathlib.RingTheory.Flat.Equalizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The central and derived parts of a full Chevalley Lie algebra
@@ -20,18 +23,18 @@ import Mathlib.RingTheory.Flat.Equalizer
 Scalar extension retains the full cocharacter lattice of the integral Chevalley algebra.
 Its derived algebra is spanned by all root vectors and the coroot Cartan vectors when two
 is invertible. Over every coefficient ring its center is the common kernel of the roots in the
-toral module. Over a `ℚ`-algebra the center and the derived ideal are complementary.
+toral module. Over a $`\mathbb{Q}`-algebra the center and the derived ideal are complementary.
 No splitting of the integral cocharacter lattice is required.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§8 and 25.
-* J. C. Jantzen, *Representations of Algebraic Groups*, Part II, Chapter 1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§8 and 25.
+* J. C. Jantzen, _Representations of Algebraic Groups_, Part II, Chapter 1.
 
-The scalar-extension coordinates `RootPairing.ChevalleyLieAlgebra.baseChangeEquiv` are the
-generic full-Cartan coordinates `TauCeti.FullCartan.baseChangeEquiv`, shared with
-`Matrix.FullShellLieAlgebra.baseChangeEquiv`. The generator calculation of the derived ideal
-follows the proofs in `TauCeti.Algebra.Lie.NormTwoShell.FullCartan.Derived`.
+The scalar-extension coordinates {forward}`RootPairing.ChevalleyLieAlgebra.baseChangeEquiv` are the
+generic full-Cartan coordinates {name}`TauCeti.FullCartan.baseChangeEquiv`, shared with
+{name}`Matrix.FullShellLieAlgebra.baseChangeEquiv`. The generator calculation of the derived ideal
+follows the proofs in {module -checked}`TauCeti.Algebra.Lie.NormTwoShell.FullCartan.Derived`.
 -/
 
 public section
@@ -51,8 +54,8 @@ section Coordinates
 variable (A : Type*) [Ring A]
 
 /-- Coordinates of the scalar extension, with the full toral module as first factor: the generic
-full-Cartan coordinates `TauCeti.FullCartan.baseChangeEquiv` of `equivProd c`, from whose lemmas
-the coordinate lemmas below are specialized. -/
+full-Cartan coordinates {name}`TauCeti.FullCartan.baseChangeEquiv` of {lean}`equivProd c`, from
+whose lemmas the coordinate lemmas below are specialized. -/
 def baseChangeEquiv : A ⊗[ℤ] ChevalleyLieAlgebra c ≃ₗ[A] (A ⊗[ℤ] Y) × (ι →₀ A) :=
   TauCeti.FullCartan.baseChangeEquiv (equivProd c) A
 
@@ -346,7 +349,7 @@ theorem center_baseChange_eq_map [Module.Flat ℤ A] :
 
 variable [Algebra ℚ A]
 
-/-- Over a `ℚ`-algebra the center and derived ideal of the full Chevalley algebra
+/-- Over a $`\mathbb{Q}`-algebra the center and derived ideal of the full Chevalley algebra
 are complementary. The complement is obtained only after extending the cocharacter lattice. -/
 theorem isCompl_center_derivedSeries_one :
     IsCompl (LieAlgebra.center A (A ⊗[ℤ] ChevalleyLieAlgebra c))
@@ -376,7 +379,7 @@ theorem isCompl_center_derivedSeries_one :
 
 /-- The splitting of the full scalar-extended Chevalley Lie algebra into its center and derived
 ideal, retaining every central toral direction. It is the inverse of addition, in the same
-direction as `TauCeti.centerDerivedEquiv`. -/
+direction as {name}`TauCeti.centerDerivedEquiv`. -/
 def centerDerivedEquiv :
     A ⊗[ℤ] ChevalleyLieAlgebra c ≃ₗ⁅A⁆
       LieAlgebra.center A (A ⊗[ℤ] ChevalleyLieAlgebra c) ×

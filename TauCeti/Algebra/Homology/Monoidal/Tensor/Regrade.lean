@@ -14,108 +14,121 @@ public import TauCeti.Algebra.Homology.Monoidal.Tensor.Differential
 public import TauCeti.Algebra.Homology.Monoidal.Tensor.Symmetry
 import TauCeti.Algebra.Homology.Bifunctor.Single
 import TauCeti.CategoryTheory.Monoidal.Preadditive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regrading tensor products of chain complexes
 
-For an integer `n`, a chain complex `K` indexed by `ℤ` is regraded into the cochain complex
-`K^k = K_(n-k)` with the same differential (`ChainComplex.regradeEquivalence`). This file compares
-the regrading of a tensor product with the tensor product of the regradings: for chain complexes
-`K`, `L` and integers `n₁`, `n₂`, the tensor product of the regradings of `K` by `n₁` and of `L` by
-`n₂` is isomorphic to the regrading of `K ⊗ L` by `n₁ + n₂` (`ChainComplex.regradeTensorIso`).
-Both complexes have the same summands `K_(n₁ - a) ⊗ L_(n₂ - b)` in degree `k = a + b`, but they
-are not equal: the Koszul sign of the
-second factor's differential is `(-1)^p` for `x ∈ K_p` in `K ⊗ L` and `(-1)^a = (-1)^(n₁ - p)` in
-the tensor product of the regradings. The isomorphism is the identity on summands twisted by the
-sign `(-1)^(n₁ q)` on `K_p ⊗ L_q`, which depends on the degree of the second factor.
+For an integer $`n`, a chain complex $`K` indexed by $`\mathbb{Z}` is regraded into the cochain
+complex $`K^k = K_{n-k}` with the same differential ({name}`ChainComplex.regradeEquivalence`). This
+file compares the regrading of a tensor product with the tensor product of the regradings: for chain
+complexes $`K`, $`L` and integers $`n_1`, $`n_2`, the tensor product of the regradings of $`K` by
+$`n_1` and of $`L` by $`n_2` is isomorphic to the regrading of $`K \otimes L` by $`n_1 + n_2`
+({forward}`ChainComplex.regradeTensorIso`). Both complexes have the same summands
+$`K_{n_1 - a} \otimes L_{n_2 - b}` in degree $`k = a + b`, but they are not equal: the Koszul sign
+of the second factor's differential is $`(-1)^p` for $`x \in K_p` in $`K \otimes L` and
+$`(-1)^a = (-1)^{n_1 - p}` in the tensor product of the regradings. The isomorphism is the identity
+on summands twisted by the sign $`(-1)^{n_1 q}` on $`K_p \otimes L_q`, which depends on the degree
+of the second factor.
 
 This is the sign identity that makes the cohomological regrading of a degree-shifting product an
-actual cochain-level product. A family of maps `K_p ⊗ L_q → M_(p + q + n₀ - n₁ - n₂)` commuting
-with the differentials of `K ⊗ L` and `M` is a morphism from the regrading of `K ⊗ L` by
-`n₁ + n₂` to the regrading of `M` by `n₀`. Precomposing it with `ChainComplex.regradeTensorHom`
-gives a morphism of cochain complexes out of the tensor product of the regradings of `K` by `n₁`
-and `L` by `n₂`, of degree zero, whose Leibniz rule carries the
-cohomological sign `(-1)^a`. For the pair-of-pants product `CF_i ⊗ CF_j → CF_(i+j-n)` on Floer
-complexes of a symplectic manifold of dimension `2n` this is the passage to the degree-zero
-product on `C^k = CF_(n-k)`, with `n₁ = n₂ = n₀ = n`.
+actual cochain-level product. A family of maps $`K_p \otimes L_q \to M_{p + q + n_0 - n_1 - n_2}`
+commuting with the differentials of $`K \otimes L` and $`M` is a morphism from the regrading of
+$`K \otimes L` by $`n_1 + n_2` to the regrading of $`M` by $`n_0`. Precomposing it with
+{forward}`ChainComplex.regradeTensorHom` gives a morphism of cochain complexes out of the tensor
+product of the regradings of $`K` by $`n_1` and $`L` by $`n_2`, of degree zero, whose Leibniz rule
+carries the cohomological sign $`(-1)^a`. For the pair-of-pants product
+$`CF_i \otimes CF_j \to CF_{i+j-n}` on Floer complexes of a symplectic manifold of dimension $`2n`
+this is the passage to the degree-zero product on $`C^k = CF_{n-k}`, with $`n_1 = n_2 = n_0 = n`.
 
 Over a braided coefficient category the comparison also relates the two interchanges of factors
-(`HomologicalComplex.tensorBraiding`): that of `K ⊗ L`, with the Koszul sign `(-1)^(p q)` of the
-chain degrees, and that of the tensor product of the regradings, with the Koszul sign `(-1)^(a b)`
-of the cochain degrees `a = n₁ - p`, `b = n₂ - q`. The two agree up to the global sign
-`(-1)^(n₁ n₂)` (`ChainComplex.regradeTensorHom_comp_restrictionMap_tensorBraiding`), since
-`a b + n₂ (n₁ - a) ≡ p q + n₁ q + n₁ n₂` modulo `2`. Consequently a chain-level product on `K`
-which is graded commutative up to a sign `ε` for the raw degrees regrades to a degree-zero product
-which is graded commutative up to `(-1)^n ε` for the cochain degrees
-(`ChainComplex.tensorBraiding_hom_comp_regradeTensorHom_comp_restrictionMap`). This is the
-conversion of the input-exchange sign of the pair-of-pants product between the raw grading of
-Floer complexes and the cohomological grading in which graded commutativity reads `(-1)^(a b)`.
+({name}`HomologicalComplex.tensorBraiding`): that of $`K \otimes L`, with the Koszul sign
+$`(-1)^{p q}` of the chain degrees, and that of the tensor product of the regradings, with the
+Koszul sign $`(-1)^{a b}` of the cochain degrees $`a = n_1 - p`, $`b = n_2 - q`. The two agree up to
+the global sign $`(-1)^{n_1 n_2}`
+({forward}`ChainComplex.regradeTensorHom_comp_restrictionMap_tensorBraiding`), since
+$`a b + n_2 (n_1 - a) \equiv p q + n_1 q + n_1 n_2` modulo $`2`. Consequently a chain-level product
+on $`K` which is graded commutative up to a sign $`\varepsilon` for the raw degrees regrades to a
+degree-zero product which is graded commutative up to $`(-1)^n \varepsilon` for the cochain degrees
+({forward}`ChainComplex.tensorBraiding_hom_comp_regradeTensorHom_comp_restrictionMap`). This is the
+conversion of the input-exchange sign of the pair-of-pants product between the raw grading of Floer
+complexes and the cohomological grading in which graded commutativity reads $`(-1)^{a b}`.
 
-The comparison is also compatible with the unitors. Write `𝟙[m]` for the monoidal unit of `C`
-placed in chain degree `m`; its regrading by `m` is the unit of cochain complexes
-(`ChainComplex.regradeSingleIso`). For odd `m` the left unitor `𝟙 ⊗ L_q ≅ L_q` is not a chain map
-`𝟙[m] ⊗ L → L` of degree `-m`, since the differential of `𝟙[m] ⊗ L` is `(-1)^m` times that of `L`.
-Twisted by `(-1)^(m q)` it is a morphism `ChainComplex.regradeSingleLeftUnitor` between the
-regradings, and the comparison composed with it is the left unitor of cochain complexes, with no
-further sign (`ChainComplex.regradeTensorHom_left_unitality`). The right unitor
-`L_p ⊗ 𝟙 ≅ L_p` is a chain map as it stands (`ChainComplex.regradeSingleRightUnitor`), and the
-comparison composed with it is `(-1)^(n₁ m)` times the right unitor of cochain complexes
-(`ChainComplex.regradeTensorHom_right_unitality`). For `m = 0` both are the regradings of the
-unitors of chain complexes (`ChainComplex.regradeSingleLeftUnitor_zero`,
-`ChainComplex.regradeSingleRightUnitor_zero`), and when the other shift is also `0` the two
-statements are the unitality axioms of a lax monoidal functor for the regrading by `0`, up to the
-identification of the shifts. For a Floer complex `C^k = CF_(n-k)`, whose unit lies in chain
-degree `n`, this is the passage between unit identities of the raw product and the unit laws of
-the regraded product in cochain degree `0`; on the right it introduces the sign `(-1)^n`.
+The comparison is also compatible with the unitors. Write $`𝟙[m]` for the monoidal unit of $`C`
+placed in chain degree $`m`; its regrading by $`m` is the unit of cochain complexes
+({name}`ChainComplex.regradeSingleIso`). For odd $`m` the left unitor $`𝟙 \otimes L_q \cong L_q` is
+not a chain map $`𝟙[m] \otimes L \to L` of degree $`-m`, since the differential of $`𝟙[m] \otimes L`
+is $`(-1)^m` times that of $`L`. Twisted by $`(-1)^{m q}` it is a morphism
+{forward}`ChainComplex.regradeSingleLeftUnitor` between the regradings, and the comparison composed
+with it is the left unitor of cochain complexes, with no further sign
+({forward}`ChainComplex.regradeTensorHom_left_unitality`). The right unitor
+$`L_p \otimes 𝟙 \cong L_p` is a chain map as it stands
+({forward}`ChainComplex.regradeSingleRightUnitor`), and the comparison composed with it is
+$`(-1)^{n_1 m}` times the right unitor of cochain complexes
+({forward}`ChainComplex.regradeTensorHom_right_unitality`). For $`m = 0` both are the regradings of
+the unitors of chain complexes ({forward}`ChainComplex.regradeSingleLeftUnitor_zero`,
+{forward}`ChainComplex.regradeSingleRightUnitor_zero`), and when the other shift is also $`0` the
+two statements are the unitality axioms of a lax monoidal functor for the regrading by $`0`, up to
+the identification of the shifts. For a Floer complex $`C^k = CF_{n-k}`, whose unit lies in chain
+degree $`n`, this is the passage between unit identities of the raw product and the unit laws of the
+regraded product in cochain degree $`0`; on the right it introduces the sign $`(-1)^n`.
 
 ## Main definitions
 
-* `ChainComplex.regradeTensorSummand`: the component of the comparison on one summand.
-* `ChainComplex.regradeTensorHom`: the comparison morphism from the tensor product of the
+* {forward}`ChainComplex.regradeTensorSummand`: the component of the comparison on one summand.
+* {forward}`ChainComplex.regradeTensorHom`: the comparison morphism from the tensor product of the
   regradings to the regrading of the tensor product.
-* `ChainComplex.regradeTensorIso`: the comparison morphism as an isomorphism between the tensor
-  product of the regradings of `K` by `n₁` and `L` by `n₂` and the regrading of `K ⊗ L` by
-  `n₁ + n₂`.
-* `ChainComplex.regradeSingleLeftUnitor`, `ChainComplex.regradeSingleRightUnitor`: the left and
-  right unitors of the monoidal unit placed in chain degree `n₁`, respectively `n₂`, as morphisms
-  between regradings, the left one with the sign `(-1)^(n₁ q)` on `𝟙 ⊗ L_q`.
+* {forward}`ChainComplex.regradeTensorIso`: the comparison morphism as an isomorphism between the
+  tensor product of the regradings of $`K` by $`n_1` and $`L` by $`n_2` and the regrading of
+  $`K \otimes L` by $`n_1 + n_2`.
+* {forward}`ChainComplex.regradeSingleLeftUnitor`, {forward}`ChainComplex.regradeSingleRightUnitor`:
+  the left and right unitors of the monoidal unit placed in chain degree $`n_1`, respectively
+  $`n_2`, as morphisms between regradings, the left one with the sign $`(-1)^{n_1 q}` on
+  $`𝟙 \otimes L_q`.
 
 ## Main results
 
-* `ChainComplex.ι_regradeTensorHom_f`, `ChainComplex.ι_regradeTensorIso_inv_f`: the components of
-  the isomorphism, whose `hom` is `ChainComplex.regradeTensorHom`, and of its inverse on summands,
-  also read from the summands of `K ⊗ L` in an arbitrary degree
-  (`ChainComplex.ιTensorObj_restrictionXIso_inv_comp_regradeTensorIso_inv_f`).
-* `ChainComplex.regradeTensorHom_naturality`, `ChainComplex.regradeTensorIso_inv_naturality`: the
-  comparison is natural in both complexes.
-* `ChainComplex.regradeTensorHom_associativity`: the comparison is compatible with the associators
-  of chain and cochain complexes, after identifying the regradings by `(n₁ + n₂) + n₃` and
-  `n₁ + (n₂ + n₃)` through `ChainComplex.regradeIsoOfEq`. On the summand `K_p ⊗ L_q ⊗ M_r` both
-  composites carry the sign `(-1)^(n₁ q + n₁ r + n₂ r)`, so no correcting sign is needed.
-* `ChainComplex.regradeTensorHom_comp_restrictionMap_tensorBraiding`,
-  `ChainComplex.regradeTensorHom_comp_restrictionMap_tensorBraiding_self`: the comparison
+* {forward}`ChainComplex.ι_regradeTensorHom_f`, {forward}`ChainComplex.ι_regradeTensorIso_inv_f`:
+  the components of the isomorphism, whose $`\hom` is {forward}`ChainComplex.regradeTensorHom`, and
+  of its inverse on summands, also read from the summands of $`K \otimes L` in an arbitrary degree
+  ({forward}`ChainComplex.ιTensorObj_restrictionXIso_inv_comp_regradeTensorIso_inv_f`).
+* {forward}`ChainComplex.regradeTensorHom_naturality`,
+  {forward}`ChainComplex.regradeTensorIso_inv_naturality`: the comparison is natural in both
+  complexes.
+* {forward}`ChainComplex.regradeTensorHom_associativity`: the comparison is compatible with the
+  associators of chain and cochain complexes, after identifying the regradings by
+  $`(n_1 + n_2) + n_3` and $`n_1 + (n_2 + n_3)` through {name}`ChainComplex.regradeIsoOfEq`. On the
+  summand $`K_p \otimes L_q \otimes M_r` both composites carry the sign
+  $`(-1)^{n_1 q + n_1 r + n_2 r}`, so no correcting sign is needed.
+* {forward}`ChainComplex.regradeTensorHom_comp_restrictionMap_tensorBraiding`,
+  {forward}`ChainComplex.regradeTensorHom_comp_restrictionMap_tensorBraiding_self`: the comparison
   intertwines the interchanges of factors of the raw and of the regraded complexes up to the sign
-  `(-1)^(n₁ n₂)`, which is `(-1)^n` for `n₁ = n₂ = n`.
-* `ChainComplex.tensorBraiding_hom_comp_regradeTensorHom_comp_restrictionMap`: a product which is
-  graded commutative up to `ε` for the raw degrees regrades to one which is graded commutative up
-  to `(-1)^n ε` for the cochain degrees.
-* `ChainComplex.regradeTensorHom_left_unitality`, `ChainComplex.regradeTensorHom_right_unitality`:
-  the comparison is compatible with the left unitors, and with the right unitors up to the sign
-  `(-1)^(n₁ n₂)`.
-* `ChainComplex.regradeSingleLeftUnitor_zero`, `ChainComplex.regradeSingleRightUnitor_zero`: for the
-  unit in chain degree `0` these unitors are the regradings of the unitors of chain complexes.
-* `ChainComplex.regradeZeroCoreMonoidal`: these axioms for the shifts `0` make the regrading by
-  `0` a monoidal functor, with tensor comparison `ChainComplex.regradeTensorIso 0 0` and unit
-  comparison `ChainComplex.regradeSingleIso 0`.
-* `ChainComplex.restrictionMap_evaluation_coevaluation`: regrading `X` by `n` and `Y` by `-n`
-  carries morphisms `η : 𝟙 ⟶ X ⊗ Y` and `ε : Y ⊗ X ⟶ 𝟙` satisfying the zigzag identity on `X` to
-  morphisms satisfying the zigzag identity on the regrading of `X`, with no sign. For the dual of a
-  chain complex of modules this determines the regrading of its coevaluation
-  (`ChainComplex.restrictionMap_linearDualCoevaluation`).
+  $`(-1)^{n_1 n_2}`, which is $`(-1)^n` for $`n_1 = n_2 = n`.
+* {forward}`ChainComplex.tensorBraiding_hom_comp_regradeTensorHom_comp_restrictionMap`: a product
+  which is graded commutative up to $`\varepsilon` for the raw degrees regrades to one which is
+  graded commutative up to $`(-1)^n \varepsilon` for the cochain degrees.
+* {forward}`ChainComplex.regradeTensorHom_left_unitality`,
+  {forward}`ChainComplex.regradeTensorHom_right_unitality`: the comparison is compatible with the
+  left unitors, and with the right unitors up to the sign $`(-1)^{n_1 n_2}`.
+* {forward}`ChainComplex.regradeSingleLeftUnitor_zero`,
+  {forward}`ChainComplex.regradeSingleRightUnitor_zero`: for the unit in chain degree $`0` these
+  unitors are the regradings of the unitors of chain complexes.
+* {forward}`ChainComplex.regradeZeroCoreMonoidal`: these axioms for the shifts $`0` make the
+  regrading by $`0` a monoidal functor, with tensor comparison
+  {forward}`ChainComplex.regradeTensorIso` with both shifts $`0` and unit comparison
+  {name}`ChainComplex.regradeSingleIso` at the shift $`0`.
+* {forward}`ChainComplex.restrictionMap_evaluation_coevaluation`: regrading $`X` by $`n` and $`Y` by
+  $`-n` carries morphisms $`\eta : 𝟙 \longrightarrow X \otimes Y` and
+  $`\varepsilon : Y \otimes X \longrightarrow 𝟙` satisfying the zigzag identity on $`X` to morphisms
+  satisfying the zigzag identity on the regrading of $`X`, with no sign. For the dual of a chain
+  complex of modules this determines the regrading of its coevaluation
+  ({name (scope := "TauCeti.Algebra.Homology.LinearHomComplex.Coevaluation")}`ChainComplex.restrictionMap_linearDualCoevaluation`).
 
-The tensor product of the regradings exists whenever `K ⊗ L` does, since their summands agree;
-this is an instance. The tensor signs on `ComplexShape.down ℤ` that define `K ⊗ L` are
-`ComplexShape.instTensorSignsDownInt`.
+The tensor product of the regradings exists whenever $`K \otimes L` does, since their summands
+agree; this is an instance. The tensor signs on {lean}`ComplexShape.down ℤ` that define
+$`K \otimes L` are {name}`ComplexShape.instTensorSignsDownInt`.
 
 ## References
 
@@ -135,9 +148,9 @@ open HomologicalComplex ComplexShape
 variable {C : Type*} [Category* C] [Preadditive C] [MonoidalCategory C] [MonoidalPreadditive C]
   (n₁ n₂ : ℤ) (K L : ChainComplex C ℤ)
 
-/-- The summands of the tensor product of the regradings of `K` by `n₁` and of `L` by `n₂` in
-degree `k` are the summands of `K ⊗ L` in degree `n₁ + n₂ - k`, so the tensor product of the
-regradings exists when `K ⊗ L` does. -/
+/-- The summands of the tensor product of the regradings of {lean}`K` by {lean}`n₁` and of {lean}`L`
+by {lean}`n₂` in degree $`k` are the summands of $`K \otimes L` in degree $`n_1 + n_2 - k`, so the
+tensor product of the regradings exists when $`K \otimes L` does. -/
 instance [K.HasTensor L] :
     (K.restriction (embeddingUpIntDownIntSub n₁)).HasTensor
       (L.restriction (embeddingUpIntDownIntSub n₂)) := fun k ↦
@@ -159,24 +172,24 @@ instance [K.HasTensor L] :
 variable [K.HasTensor L]
 
 /-- The component of the comparison between regradings of tensor products on the summand
-`K_(n₁ - a) ⊗ L_(n₂ - b)` of the tensor product of the regradings: the inclusion of this summand
-into `(K ⊗ L)_(n₁ + n₂ - k)`, with the sign `(-1)^(n₁ (n₂ - b))`. -/
+$`K_{n_1 - a} \otimes L_{n_2 - b}` of the tensor product of the regradings: the inclusion of this
+summand into $`(K \otimes L)_{n_1 + n_2 - k}`, with the sign $`(-1)^{n_1 (n_2 - b)}`. -/
 noncomputable def regradeTensorSummand (a b k : ℤ) (h : a + b = k) :
     (K.restriction (embeddingUpIntDownIntSub n₁)).X a ⊗
         (L.restriction (embeddingUpIntDownIntSub n₂)).X b ⟶
       ((tensorObj K L).restriction (embeddingUpIntDownIntSub (n₁ + n₂))).X k :=
   (n₁ * (n₂ - b)).negOnePow • ιTensorObj K L (n₁ - a) (n₂ - b) (n₁ + n₂ - k) (by omega)
 
-/-- `ChainComplex.regradeTensorSummand` is the signed inclusion of the summand
-`K_(n₁ - a) ⊗ L_(n₂ - b)` of `K ⊗ L`. -/
+/-- {name}`ChainComplex.regradeTensorSummand` is the signed inclusion of the summand
+$`K_{n_1 - a} \otimes L_{n_2 - b}` of $`K \otimes L`. -/
 lemma regradeTensorSummand_def (a b k : ℤ) (h : a + b = k) :
     regradeTensorSummand n₁ n₂ K L a b k h =
       (n₁ * (n₂ - b)).negOnePow • ιTensorObj K L (n₁ - a) (n₂ - b) (n₁ + n₂ - k) (by omega) :=
   (rfl)
 
-/-- The summand components of the comparison intertwine the differential of `K ⊗ L` with the
-Koszul differential of the tensor product of the regradings: the sign `(-1)^(n₁ q)` converts the
-Koszul sign `(-1)^p` of `K ⊗ L` into the sign `(-1)^a = (-1)^(n₁ - p)`. -/
+/-- The summand components of the comparison intertwine the differential of $`K \otimes L` with the
+Koszul differential of the tensor product of the regradings: the sign $`(-1)^{n_1 q}` converts the
+Koszul sign $`(-1)^p` of $`K \otimes L` into the sign $`(-1)^a = (-1)^{n_1 - p}`. -/
 private lemma regradeTensorSummand_comp_d (a b k : ℤ) (h : a + b = k) :
     ((n₁ * (n₂ - b)).negOnePow • ιTensorObj K L (n₁ - a) (n₂ - b) (n₁ + n₂ - k) (by omega)) ≫
         (tensorObj K L).d (n₁ + n₂ - k) (n₁ + n₂ - (k + 1)) =
@@ -193,9 +206,9 @@ private lemma regradeTensorSummand_comp_d (a b k : ℤ) (h : a + b = k) :
   rw [← Int.negOnePow_add, ← Int.negOnePow_add, Int.negOnePow_eq_iff]
   exact ⟨n₁ - a, by ring⟩
 
-/-- The comparison morphism from the tensor product of the regradings of `K` by `n₁` and of `L` by
-`n₂` to the regrading of `K ⊗ L` by `n₁ + n₂`. On the summand `K_p ⊗ L_q` it is the identity
-twisted by the sign `(-1)^(n₁ q)`. -/
+/-- The comparison morphism from the tensor product of the regradings of {lean}`K` by {lean}`n₁` and
+of {lean}`L` by {lean}`n₂` to the regrading of $`K \otimes L` by $`n_1 + n_2`. On the summand
+$`K_p \otimes L_q` it is the identity twisted by the sign $`(-1)^{n_1 q}`. -/
 noncomputable def regradeTensorHom :
     tensorObj (K.restriction (embeddingUpIntDownIntSub n₁))
         (L.restriction (embeddingUpIntDownIntSub n₂)) ⟶
@@ -219,8 +232,8 @@ private lemma regradeTensorHom_f (k : ℤ) :
       mapBifunctorDesc (fun a b h ↦ regradeTensorSummand n₁ n₂ K L a b k h) :=
   rfl
 
-/-- On the summand `K_(n₁ - a) ⊗ L_(n₂ - b)`, the comparison morphism is
-`ChainComplex.regradeTensorSummand`. -/
+/-- On the summand $`K_{n_1 - a} \otimes L_{n_2 - b}`, the comparison morphism is
+{name}`ChainComplex.regradeTensorSummand`. -/
 @[reassoc (attr := simp)]
 lemma ι_regradeTensorHom_f (a b k : ℤ) (h : a + b = k) :
     ιTensorObj (K.restriction (embeddingUpIntDownIntSub n₁))
@@ -230,10 +243,10 @@ lemma ι_regradeTensorHom_f (a b k : ℤ) (h : a + b = k) :
   rw [regradeTensorHom_f]
   exact ι_mapBifunctorDesc _ _ _ _
 
-/-- The inverse of the comparison on the summand `K_p ⊗ L_q` of `K ⊗ L` in degree
-`n₁ + n₂ - k`: the identification of `K_p ⊗ L_q` with the summand
-`K_(n₁ - (n₁ - p)) ⊗ L_(n₂ - (n₂ - q))` of the tensor product of the regradings, in degree `k`, with
-the sign `(-1)^(n₁ q)`. -/
+/-- The inverse of the comparison on the summand $`K_p \otimes L_q` of $`K \otimes L` in degree
+$`n_1 + n_2 - k`: the identification of $`K_p \otimes L_q` with the summand
+$`K_{n_1 - (n_1 - p)} \otimes L_{n_2 - (n_2 - q)}` of the tensor product of the regradings, in
+degree {lean}`k`, with the sign $`(-1)^{n_1 q}`. -/
 noncomputable def regradeTensorInvSummand (p q k : ℤ) (h : p + q = n₁ + n₂ - k) :
     K.X p ⊗ L.X q ⟶ (tensorObj (K.restriction (embeddingUpIntDownIntSub n₁))
       (L.restriction (embeddingUpIntDownIntSub n₂))).X k :=
@@ -243,8 +256,8 @@ noncomputable def regradeTensorInvSummand (p q k : ℤ) (h : p + q = n₁ + n₂
       ιTensorObj (K.restriction (embeddingUpIntDownIntSub n₁))
         (L.restriction (embeddingUpIntDownIntSub n₂)) (n₁ - p) (n₂ - q) k (by omega))
 
-/-- `ChainComplex.regradeTensorInvSummand` is the signed inclusion of `K_p ⊗ L_q`, read in the
-regraded complexes, into the tensor product of the regradings. -/
+/-- {name}`ChainComplex.regradeTensorInvSummand` is the signed inclusion of $`K_p \otimes L_q`, read
+in the regraded complexes, into the tensor product of the regradings. -/
 lemma regradeTensorInvSummand_def (p q k : ℤ) (h : p + q = n₁ + n₂ - k) :
     regradeTensorInvSummand n₁ n₂ K L p q k h = (n₁ * q).negOnePow •
       (((K.restrictionXIso (embeddingUpIntDownIntSub n₁) (by simp : n₁ - (n₁ - p) = p)).inv ⊗ₘ
@@ -253,7 +266,8 @@ lemma regradeTensorInvSummand_def (p q k : ℤ) (h : p + q = n₁ + n₂ - k) :
           (L.restriction (embeddingUpIntDownIntSub n₂)) (n₁ - p) (n₂ - q) k (by omega)) :=
   (rfl)
 
-/-- In degree `k`, the inverse of the comparison morphism `ChainComplex.regradeTensorHom`. -/
+/-- In degree {lean}`k`, the inverse of the comparison morphism
+{name}`ChainComplex.regradeTensorHom`. -/
 private noncomputable def regradeTensorInvF (k : ℤ) :
     (tensorObj K L).X (n₁ + n₂ - k) ⟶
       (tensorObj (K.restriction (embeddingUpIntDownIntSub n₁))
@@ -296,10 +310,11 @@ private lemma ι_regradeTensorInvF_comp_regradeTensorHom_f (p q k : ℤ)
   -- equalities of indices, and `regradeTensorSummand` is the signed inclusion of a summand.
   exact key
 
-/-- The tensor product of the regradings of `K` by `n₁` and of `L` by `n₂` is isomorphic to the
-regrading of the tensor product `K ⊗ L` of chain complexes by `n₁ + n₂`, through the comparison
-morphism `ChainComplex.regradeTensorHom`. On the summand `K_p ⊗ L_q` the isomorphism is the
-identity twisted by the sign `(-1)^(n₁ q)` (`ChainComplex.ι_regradeTensorHom_f`). -/
+/-- The tensor product of the regradings of {lean}`K` by {lean}`n₁` and of {lean}`L` by {lean}`n₂`
+is isomorphic to the regrading of the tensor product $`K \otimes L` of chain complexes by
+$`n_1 + n_2`, through the comparison morphism {name}`ChainComplex.regradeTensorHom`. On the summand
+$`K_p \otimes L_q` the isomorphism is the identity twisted by the sign $`(-1)^{n_1 q}`
+({name}`ChainComplex.ι_regradeTensorHom_f`). -/
 noncomputable def regradeTensorIso :
     tensorObj (K.restriction (embeddingUpIntDownIntSub n₁))
         (L.restriction (embeddingUpIntDownIntSub n₂)) ≅
@@ -319,25 +334,26 @@ noncomputable def regradeTensorIso :
             (Category.comp_id _).symm })
     (fun i j _ ↦ (regradeTensorHom n₁ n₂ K L).comm i j)
 
-/-- The isomorphism `ChainComplex.regradeTensorIso` is the comparison morphism
-`ChainComplex.regradeTensorHom`. -/
+/-- The isomorphism {name}`ChainComplex.regradeTensorIso` is the comparison morphism
+{name}`ChainComplex.regradeTensorHom`. -/
 @[simp]
 lemma regradeTensorIso_hom : (regradeTensorIso n₁ n₂ K L).hom = regradeTensorHom n₁ n₂ K L :=
   (rfl)
 
-/-- On the summand `K_p ⊗ L_q` of `K ⊗ L` in degree `n₁ + n₂ - k`, the inverse of
-`ChainComplex.regradeTensorIso` is the identification of `K_p ⊗ L_q` with the summand
-`K_(n₁ - (n₁ - p)) ⊗ L_(n₂ - (n₂ - q))` of the tensor product of the regradings, with the sign
-`(-1)^(n₁ q)`. -/
+/-- On the summand $`K_p \otimes L_q` of $`K \otimes L` in degree $`n_1 + n_2 - k`, the inverse of
+{name}`ChainComplex.regradeTensorIso` is the identification of $`K_p \otimes L_q` with the summand
+$`K_{n_1 - (n_1 - p)} \otimes L_{n_2 - (n_2 - q)}` of the tensor product of the regradings, with the
+sign $`(-1)^{n_1 q}`. -/
 @[simp, reassoc]
 lemma ι_regradeTensorIso_inv_f (p q k : ℤ) (h : p + q = n₁ + n₂ - k) :
     ιTensorObj K L p q (n₁ + n₂ - k) h ≫ (regradeTensorIso n₁ n₂ K L).inv.f k =
       regradeTensorInvSummand n₁ n₂ K L p q k h :=
   ι_regradeTensorInvF n₁ n₂ K L p q k h
 
-/-- On the summand `K_p ⊗ L_q` of `K ⊗ L` in degree `j`, the identification with the regrading of
-`K ⊗ L` by `n₁ + n₂` in degree `k`, for `n₁ + n₂ - k = j`, followed by the inverse of
-`ChainComplex.regradeTensorIso` is `ChainComplex.regradeTensorInvSummand`. -/
+/-- On the summand $`K_p \otimes L_q` of $`K \otimes L` in degree {lean}`j`, the identification with
+the regrading of $`K \otimes L` by $`n_1 + n_2` in degree {lean}`k`, for $`n_1 + n_2 - k = j`,
+followed by the inverse of {name}`ChainComplex.regradeTensorIso` is
+{name}`ChainComplex.regradeTensorInvSummand`. -/
 @[reassoc]
 lemma ιTensorObj_restrictionXIso_inv_comp_regradeTensorIso_inv_f {p q j k : ℤ} (hpq : p + q = j)
     (hj : (embeddingUpIntDownIntSub (n₁ + n₂)).f k = j) :
@@ -361,7 +377,7 @@ private lemma regradeTensorSummand_naturality {K₂ L₂ : ChainComplex C ℤ} [
           (by omega)) ≫ (tensorHom φ ψ).f (n₁ + n₂ - k) := by
   rw [Linear.comp_units_smul, Linear.units_smul_comp, ι_tensorHom]
 
-/-- The comparison morphism `ChainComplex.regradeTensorHom` is natural in both complexes. -/
+/-- The comparison morphism {name}`ChainComplex.regradeTensorHom` is natural in both complexes. -/
 @[reassoc]
 lemma regradeTensorHom_naturality {K₂ L₂ : ChainComplex C ℤ} [K₂.HasTensor L₂] (φ : K ⟶ K₂)
     (ψ : L ⟶ L₂) :
@@ -377,7 +393,7 @@ lemma regradeTensorHom_naturality {K₂ L₂ : ChainComplex C ℤ} [K₂.HasTens
   -- `ψ` by definition of `HomologicalComplex.restriction`.
   exact regradeTensorSummand_naturality φ ψ a b k h
 
-/-- The inverse of the isomorphism `ChainComplex.regradeTensorIso` is natural in both
+/-- The inverse of the isomorphism {name}`ChainComplex.regradeTensorIso` is natural in both
 complexes. -/
 @[reassoc]
 lemma regradeTensorIso_inv_naturality {K₂ L₂ : ChainComplex C ℤ} [K₂.HasTensor L₂]
@@ -395,11 +411,11 @@ section Braiding
 
 variable [BraidedCategory C] [L.HasTensor K]
 
-/-- The interchange of `K ⊗ L` on the image of the summand `K_(n₁ - a) ⊗ L_(n₂ - b)` of the
-tensor product of the regradings, written on plain summands: the sign `(-1)^(n₁ (n₂ - b))` of the
-comparison and the Koszul sign `(-1)^((n₁ - a) (n₂ - b))` of the chain degrees give the Koszul sign
-`(-1)^(a b)` of the cochain degrees, the sign `(-1)^(n₂ (n₁ - a))` of the comparison for `L ⊗ K`,
-and the global sign `(-1)^(n₁ n₂)`. -/
+/-- The interchange of $`K \otimes L` on the image of the summand $`K_{n_1 - a} \otimes L_{n_2 - b}`
+of the tensor product of the regradings, written on plain summands: the sign $`(-1)^{n_1 (n_2 - b)}`
+of the comparison and the Koszul sign $`(-1)^{(n_1 - a) (n_2 - b)}` of the chain degrees give the
+Koszul sign $`(-1)^{a b}` of the cochain degrees, the sign $`(-1)^{n_2 (n_1 - a)}` of the comparison
+for $`L \otimes K`, and the global sign $`(-1)^{n_1 n_2}`. -/
 private lemma regradeTensorSummand_comp_tensorBraiding_hom_f (a b k : ℤ) (h : a + b = k) :
     ((n₁ * (n₂ - b)).negOnePow • ιTensorObj K L (n₁ - a) (n₂ - b) (n₁ + n₂ - k) (by omega)) ≫
         (tensorBraiding K L).hom.f (n₁ + n₂ - k) =
@@ -421,19 +437,20 @@ private lemma regradeTensorSummand_comp_tensorBraiding_hom_f (a b k : ℤ) (h : 
   rw [Int.negOnePow_eq_iff]
   exact ⟨-(n₁ * b), by ring⟩
 
-/-- **The regrading of tensor products and the interchange of factors.** Interchanging the factors
-of the tensor product of the regradings of `K` by `n₁` and of `L` by `n₂`, with the Koszul sign
-`(-1)^(a b)` of their cochain degrees, and comparing with the regrading of `L ⊗ K`, agrees up to
-the global sign `(-1)^(n₁ n₂)` with comparing with the regrading of `K ⊗ L` and interchanging the
-factors there, with the Koszul sign `(-1)^(p q)` of the chain degrees. The equality of the
-regradings of `L ⊗ K` by `n₂ + n₁` and by `n₁ + n₂` is the `eqToHom`.
+/-- *The regrading of tensor products and the interchange of factors.* Interchanging the factors of
+the tensor product of the regradings of {lean}`K` by {lean}`n₁` and of {lean}`L` by {lean}`n₂`, with
+the Koszul sign $`(-1)^{a b}` of their cochain degrees, and comparing with the regrading of
+$`L \otimes K`, agrees up to the global sign $`(-1)^{n_1 n_2}` with comparing with the regrading of
+$`K \otimes L` and interchanging the factors there, with the Koszul sign $`(-1)^{p q}` of the chain
+degrees. The equality of the regradings of $`L \otimes K` by $`n_2 + n_1` and by $`n_1 + n_2` is the
+{name}`eqToHom`.
 
-On the summand `K_p ⊗ L_q`, with cochain degrees `a = n₁ - p` and `b = n₂ - q`, the two composites
-carry the signs `(-1)^(a b + n₂ (n₁ - a))` and `(-1)^(n₁ q + p q)`, whose exponents differ by
-`n₁ n₂` modulo `2`. Thus a chain-level product on raw complexes which is graded commutative with
-the Koszul sign of the raw degrees becomes, after the cohomological regrading, graded commutative
-with the Koszul sign of the cochain degrees twisted by `(-1)^(n₁ n₂)`
-(`ChainComplex.tensorBraiding_hom_comp_regradeTensorHom_comp_restrictionMap`). -/
+On the summand $`K_p \otimes L_q`, with cochain degrees $`a = n_1 - p` and $`b = n_2 - q`, the two
+composites carry the signs $`(-1)^{a b + n_2 (n_1 - a)}` and $`(-1)^{n_1 q + p q}`, whose exponents
+differ by $`n_1 n_2` modulo $`2`. Thus a chain-level product on raw complexes which is graded
+commutative with the Koszul sign of the raw degrees becomes, after the cohomological regrading,
+graded commutative with the Koszul sign of the cochain degrees twisted by $`(-1)^{n_1 n_2}`
+({forward}`ChainComplex.tensorBraiding_hom_comp_regradeTensorHom_comp_restrictionMap`). -/
 theorem regradeTensorHom_comp_restrictionMap_tensorBraiding :
     regradeTensorHom n₁ n₂ K L ≫
         restrictionMap (tensorBraiding K L).hom (embeddingUpIntDownIntSub (n₁ + n₂)) =
@@ -454,11 +471,12 @@ theorem regradeTensorHom_comp_restrictionMap_tensorBraiding :
   -- between plain summands closes the goal.
   exact regradeTensorSummand_comp_tensorBraiding_hom_f n₁ n₂ K L a b k h
 
-/-- **Regrading both factors by the same integer and the interchange of factors.** For the
-regradings of `K` and `L` by the same `n₁`, as for the product `CF_i ⊗ CF_j → CF_(i+j-n)` on Floer
-complexes of a symplectic manifold of dimension `2n` with `n₁ = n`, the interchange of the regraded
-factors and the interchange of the raw factors agree up to the sign `(-1)^n₁`
-(`ChainComplex.regradeTensorHom_comp_restrictionMap_tensorBraiding`). -/
+/-- *Regrading both factors by the same integer and the interchange of factors.* For the regradings
+of {lean}`K` and {lean}`L` by the same {lean}`n₁`, as for the product
+$`CF_i \otimes CF_j \to CF_{i+j-n}` on Floer complexes of a symplectic manifold of dimension $`2n`
+with $`n_1 = n`, the interchange of the regraded factors and the interchange of the raw factors
+agree up to the sign $`(-1)^n_1`
+({name}`ChainComplex.regradeTensorHom_comp_restrictionMap_tensorBraiding`). -/
 theorem regradeTensorHom_comp_restrictionMap_tensorBraiding_self :
     regradeTensorHom n₁ n₁ K L ≫
         restrictionMap (tensorBraiding K L).hom (embeddingUpIntDownIntSub (n₁ + n₁)) =
@@ -467,12 +485,12 @@ theorem regradeTensorHom_comp_restrictionMap_tensorBraiding_self :
   simpa only [eqToHom_refl, Category.comp_id, Int.negOnePow_mul_self] using
     regradeTensorHom_comp_restrictionMap_tensorBraiding n₁ n₁ K L
 
-/-- **Graded commutativity of a regraded product.** Let `m : K ⊗ K ⟶ M` be a chain-level product
-which commutes with the interchange of its inputs up to a sign `ε`, and regrade `K` by `n₁` and
-`K ⊗ K` by `n₁ + n₁`, so that `m` becomes the degree-zero product
-`regradeTensorHom n₁ n₁ K K ≫ restrictionMap m _` on the cochain complex `K^k = K_(n₁-k)`. This
-product commutes with the interchange of its regraded inputs, which carries the Koszul sign of the
-cochain degrees, up to the sign `(-1)^n₁ ε`. -/
+/-- *Graded commutativity of a regraded product.* Let $`m : K \otimes K \longrightarrow M` be a
+chain-level product which commutes with the interchange of its inputs up to a sign {name}`ε`, and
+regrade {lean}`K` by {lean}`n₁` and $`K \otimes K` by $`n_1 + n_1`, so that {lean}`m` becomes the
+degree-zero product {lean}`regradeTensorHom n₁ n₁ K K ≫ restrictionMap m _` on the cochain complex
+$`K^k = K_{n_1-k}`. This product commutes with the interchange of its regraded inputs, which carries
+the Koszul sign of the cochain degrees, up to the sign $`(-1)^n_1 \varepsilon`. -/
 theorem tensorBraiding_hom_comp_regradeTensorHom_comp_restrictionMap [K.HasTensor K]
     {M : ChainComplex C ℤ} (m : tensorObj K K ⟶ M) (ε : ℤˣ)
     (hm : (tensorBraiding K K).hom ≫ m = ε • m) :
@@ -511,9 +529,9 @@ variable {C : Type*} [Category* C] [Preadditive C] [MonoidalCategory C] [Monoida
   [∀ X₁ X₂ X₃ : GradedObject ℤ C, GradedObject.HasGoodTensorTensor₂₃ X₁ X₂ X₃]
   (n₁ n₂ n₃ : ℤ) (K L M : ChainComplex C ℤ)
 
-/-- `ChainComplex.ι_regradeTensorHom_f` for the chain complexes `K ⊗ L` and `M`, with the summand
-inclusion read in the regrading of `HomologicalComplex.tensorObj K L`, the codomain of
-`ChainComplex.regradeTensorHom n₁ n₂ K L`. -/
+/-- {name}`ChainComplex.ι_regradeTensorHom_f` for the chain complexes $`K \otimes L` and {lean}`M`,
+with the summand inclusion read in the regrading of {lean}`HomologicalComplex.tensorObj K L`, the
+codomain of {lean}`ChainComplex.regradeTensorHom n₁ n₂ K L`. -/
 @[reassoc]
 private lemma ι_regradeTensorHom_f_tensorObj_left (a b k : ℤ) (h : a + b = k) :
     ιTensorObj ((HomologicalComplex.tensorObj K L).restriction
@@ -523,9 +541,9 @@ private lemma ι_regradeTensorHom_f_tensorObj_left (a b k : ℤ) (h : a + b = k)
       regradeTensorSummand (n₁ + n₂) n₃ (K ⊗ L) M a b k h :=
   ι_regradeTensorHom_f (n₁ + n₂) n₃ (K ⊗ L) M a b k h
 
-/-- `ChainComplex.ι_regradeTensorHom_f` for the chain complexes `K` and `L ⊗ M`, with the summand
-inclusion read in the regrading of `HomologicalComplex.tensorObj L M`, the codomain of
-`ChainComplex.regradeTensorHom n₂ n₃ L M`. -/
+/-- {name}`ChainComplex.ι_regradeTensorHom_f` for the chain complexes {lean}`K` and $`L \otimes M`,
+with the summand inclusion read in the regrading of {lean}`HomologicalComplex.tensorObj L M`, the
+codomain of {lean}`ChainComplex.regradeTensorHom n₂ n₃ L M`. -/
 private lemma ι_regradeTensorHom_f_tensorObj_right (a b k : ℤ) (h : a + b = k) :
     ιTensorObj (K.restriction (embeddingUpIntDownIntSub n₁))
         ((HomologicalComplex.tensorObj L M).restriction
@@ -534,10 +552,10 @@ private lemma ι_regradeTensorHom_f_tensorObj_right (a b k : ℤ) (h : a + b = k
       regradeTensorSummand n₁ (n₂ + n₃) K (L ⊗ M) a b k h :=
   ι_regradeTensorHom_f n₁ (n₂ + n₃) K (L ⊗ M) a b k h
 
-/-- On the summand `K_(n₁ - a) ⊗ L_(n₂ - b) ⊗ M_(n₃ - c)`, the two composites of
-`ChainComplex.regradeTensorHom_associativity` are the associator of `C` with the signs
-`(-1)^(n₁ (n₂ - b) + (n₁ + n₂) (n₃ - c))` and `(-1)^(n₂ (n₃ - c) + n₁ (n₂ + n₃ - (b + c)))`, which
-agree. -/
+/-- On the summand $`K_{n_1 - a} \otimes L_{n_2 - b} \otimes M_{n_3 - c}`, the two composites of
+{forward}`ChainComplex.regradeTensorHom_associativity` are the associator of {lean}`C` with the
+signs $`(-1)^{n_1 (n_2 - b) + (n_1 + n_2) (n_3 - c)}` and
+$`(-1)^{n_2 (n_3 - c) + n_1 (n_2 + n_3 - (b + c))}`, which agree. -/
 private lemma regradeTensorSummand_associativity (a b c k : ℤ) (h : a + b + c = k) :
     ((n₁ * (n₂ - b)).negOnePow • ιTensorObj K L (n₁ - a) (n₂ - b) (n₁ + n₂ - (a + b))
           (by omega)) ▷ M.X (n₃ - c) ≫
@@ -561,21 +579,22 @@ private lemma regradeTensorSummand_associativity (a b c k : ℤ) (h : a + b + c 
   congr 2
   ring
 
-/-- **The regrading of tensor products is compatible with the associators.** For chain complexes
-`K`, `L`, `M` and integers `n₁`, `n₂`, `n₃`, the two ways of comparing the tensor product of the
-regradings of `K` by `n₁`, `L` by `n₂` and `M` by `n₃` with the regrading of `K ⊗ (L ⊗ M)` by
-`n₁ + n₂ + n₃` agree: first comparing `K ⊗ L` and then applying the associator of chain complexes,
-or first applying the associator of cochain complexes and then comparing `L ⊗ M`. The two
-regradings by `(n₁ + n₂) + n₃` and `n₁ + (n₂ + n₃)` are identified by
-`ChainComplex.regradeIsoOfEq`.
+/-- *The regrading of tensor products is compatible with the associators.* For chain complexes
+{lean}`K`, {lean}`L`, {lean}`M` and integers {lean}`n₁`, {lean}`n₂`, {lean}`n₃`, the two ways of
+comparing the tensor product of the regradings of {lean}`K` by {lean}`n₁`, {lean}`L` by {lean}`n₂`
+and {lean}`M` by {lean}`n₃` with the regrading of $`K \otimes (L \otimes M)` by $`n_1 + n_2 + n_3`
+agree: first comparing $`K \otimes L` and then applying the associator of chain complexes, or first
+applying the associator of cochain complexes and then comparing $`L \otimes M`. The two regradings
+by $`(n_1 + n_2) + n_3` and $`n_1 + (n_2 + n_3)` are identified by
+{name}`ChainComplex.regradeIsoOfEq`.
 
-On the summand `K_p ⊗ L_q ⊗ M_r` both composites are the associator of `C` with the sign
-`(-1)^(n₁ q + n₁ r + n₂ r)`. So a degree-shifting product that is associative on the chain level
-remains associative after regrading, with no sign correction. This is the form of the
-compatibility that the associator of the regraded Floer complexes `C^k = CF_(n-k)` requires.
+On the summand $`K_p \otimes L_q \otimes M_r` both composites are the associator of {lean}`C` with
+the sign $`(-1)^{n_1 q + n_1 r + n_2 r}`. So a degree-shifting product that is associative on the
+chain level remains associative after regrading, with no sign correction. This is the form of the
+compatibility that the associator of the regraded Floer complexes $`C^k = CF_{n-k}` requires.
 
 This is the associativity axiom of a lax monoidal functor
-(`CategoryTheory.Functor.LaxMonoidal.associativity`) for the regrading, up to the
+({name}`CategoryTheory.Functor.LaxMonoidal.associativity`) for the regrading, up to the
 identification of the shifts. -/
 @[reassoc]
 theorem regradeTensorHom_associativity :
@@ -621,9 +640,9 @@ variable {C : Type*} [Category* C] [Preadditive C] [MonoidalCategory C] [Monoida
   [HasZeroObject C] [∀ X₁ X₂ : GradedObject ℤ C, GradedObject.HasTensor X₁ X₂]
   (n₁ n₂ : ℤ) (K L : ChainComplex C ℤ)
 
-/-- The summand components of `ChainComplex.regradeSingleLeftUnitor` in cochain degree `k`: on
-`𝟙_p ⊗ L_q` with `p = n₁`, the left unitor of `L_q` with the sign `(-1)^(n₁ q)`, and zero on the
-other summands, which are zero. -/
+/-- The summand components of {forward}`ChainComplex.regradeSingleLeftUnitor` in cochain degree
+{lean}`k`: on $`𝟙_p \otimes L_q` with $`p = n_1`, the left unitor of $`L_q` with the sign
+$`(-1)^{n_1 q}`, and zero on the other summands, which are zero. -/
 private noncomputable def regradeSingleLeftUnitorSummand (k p q : ℤ)
     (h : p + q = n₁ + n₂ - k) :
     ((single C (down ℤ) n₁).obj (𝟙_ C)).X p ⊗ L.X q ⟶ L.X (n₂ - k) :=
@@ -632,9 +651,9 @@ private noncomputable def regradeSingleLeftUnitorSummand (k p q : ℤ)
       (λ_ (L.X q)).hom ≫ (L.XIsoOfEq (show q = n₂ - k by omega)).hom)
   else 0
 
-/-- The summand components of `ChainComplex.regradeSingleLeftUnitor` intertwine the differential
-of `𝟙[n₁] ⊗ L`, whose Koszul sign on the second factor is `(-1)^n₁`, with the differential of `L`:
-the twist `(-1)^(n₁ q)` absorbs it. -/
+/-- The summand components of {forward}`ChainComplex.regradeSingleLeftUnitor` intertwine the
+differential of $`𝟙[n_1] \otimes L`, whose Koszul sign on the second factor is $`(-1)^n_1`, with the
+differential of {lean}`L`: the twist $`(-1)^{n_1 q}` absorbs it. -/
 private lemma regradeSingleLeftUnitorSummand_comp_d (k p q : ℤ) (h : p + q = n₁ + n₂ - k) :
     regradeSingleLeftUnitorSummand n₁ n₂ L k p q h ≫ L.d (n₂ - k) (n₂ - (k + 1)) =
       ιTensorObj ((single C (down ℤ) n₁).obj (𝟙_ C)) L p q (n₁ + n₂ - k) h ≫
@@ -658,13 +677,14 @@ private lemma regradeSingleLeftUnitorSummand_comp_d (k p q : ℤ) (h : p + q = n
     ring
   · simp [regradeSingleLeftUnitorSummand, hp]
 
-/-- **The left unitor of the unit placed in chain degree `n₁`**, as a morphism from the regrading
-of `𝟙[n₁] ⊗ L` by `n₁ + n₂` to the regrading of `L` by `n₂`. Here `𝟙[n₁]` is the monoidal unit of
-`C` placed in chain degree `n₁`. On the summand `𝟙[n₁]_(n₁) ⊗ L_q` it is the left unitor of `L_q`
-twisted by the sign `(-1)^(n₁ q)` (`ChainComplex.ι_regradeSingleLeftUnitor_f`). The differential
-of `𝟙[n₁] ⊗ L` is `(-1)^n₁` times that of `L` on these summands, and the sign makes the left
-unitor commute with the differentials. For `n₁ = 0` it is the regrading of the left unitor of
-chain complexes (`ChainComplex.regradeSingleLeftUnitor_zero`). -/
+/-- *The left unitor of the unit placed in chain degree {lean}`n₁`*, as a morphism from the
+regrading of $`𝟙[n_1] \otimes L` by $`n_1 + n_2` to the regrading of {lean}`L` by {lean}`n₂`. Here
+$`𝟙[n_1]` is the monoidal unit of {lean}`C` placed in chain degree {lean}`n₁`. On the summand
+$`𝟙[n_1]_{n_1} \otimes L_q` it is the left unitor of $`L_q` twisted by the sign $`(-1)^{n_1 q}`
+({forward}`ChainComplex.ι_regradeSingleLeftUnitor_f`). The differential of $`𝟙[n_1] \otimes L` is
+$`(-1)^n_1` times that of {lean}`L` on these summands, and the sign makes the left unitor commute
+with the differentials. For $`n_1 = 0` it is the regrading of the left unitor of chain complexes
+({forward}`ChainComplex.regradeSingleLeftUnitor_zero`). -/
 noncomputable def regradeSingleLeftUnitor :
     (HomologicalComplex.tensorObj ((single C (down ℤ) n₁).obj (𝟙_ C)) L).restriction
         (embeddingUpIntDownIntSub (n₁ + n₂)) ⟶ L.restriction (embeddingUpIntDownIntSub n₂) where
@@ -682,8 +702,9 @@ noncomputable def regradeSingleLeftUnitor :
     exact (ι_mapBifunctorDesc_assoc _ p q h _).trans
       (regradeSingleLeftUnitorSummand_comp_d n₁ n₂ L k p q h)
 
-/-- On the summand `𝟙[n₁]_p ⊗ L_q` with `p = n₁`, `ChainComplex.regradeSingleLeftUnitor` is the left
-unitor of `L_q` with the sign `(-1)^(n₁ q)`, after identifying `𝟙[n₁]_p` with `𝟙_ C`. -/
+/-- On the summand $`𝟙[n_1]_p \otimes L_q` with $`p = n_1`,
+{name}`ChainComplex.regradeSingleLeftUnitor` is the left unitor of $`L_q` with the sign
+$`(-1)^{n_1 q}`, after identifying $`𝟙[n_1]_p` with $`𝟙_C`. -/
 @[reassoc]
 lemma ι_regradeSingleLeftUnitor_f (p q k : ℤ) (h : p + q = n₁ + n₂ - k) (hp : p = n₁) :
     ιTensorObj ((single C (down ℤ) n₁).obj (𝟙_ C)) L p q (n₁ + n₂ - k) h ≫
@@ -699,10 +720,11 @@ lemma ι_regradeSingleLeftUnitor_f (p q k : ℤ) (h : p + q = n₁ + n₂ - k) (
   -- `n₂ - k` and `(embeddingUpIntDownIntSub n₂).f k`.
   rfl
 
-/-- On the summand `𝟙 ⊗ L^k` of the tensor product of the regradings, identifying the unit with the
-regrading of `𝟙[n₁]`, then the comparison between regradings of tensor products, then
-`ChainComplex.regradeSingleLeftUnitor`, is the left unitor of `L^k = L_(n₂ - k)`: the sign
-`(-1)^(n₁ (n₂ - k))` of the comparison cancels that of `ChainComplex.regradeSingleLeftUnitor`. -/
+/-- On the summand $`𝟙 \otimes L^k` of the tensor product of the regradings, identifying the unit
+with the regrading of $`𝟙[n_1]`, then the comparison between regradings of tensor products, then
+{name}`ChainComplex.regradeSingleLeftUnitor`, is the left unitor of $`L^k = L_{n_2 - k}`: the sign
+$`(-1)^{n_1 (n_2 - k)}` of the comparison cancels that of
+{name}`ChainComplex.regradeSingleLeftUnitor`. -/
 private lemma regradeSingleIso_inv_whiskerRight_comp_regradeSingleLeftUnitor_f (k : ℤ) :
     (regradeSingleIso n₁ (𝟙_ C)).inv.f 0 ▷ (L.restriction (embeddingUpIntDownIntSub n₂)).X k ≫
         regradeTensorSummand n₁ n₂ ((single C (down ℤ) n₁).obj (𝟙_ C)) L 0 k k (zero_add k) ≫
@@ -726,9 +748,9 @@ private lemma regradeSingleIso_inv_whiskerRight_comp_regradeSingleLeftUnitor_f (
     ι_mapBifunctorDesc, sub_zero, ↓reduceDIte, XIsoOfEq_rfl, Iso.refl_hom, Category.comp_id,
     smul_smul, Int.units_mul_self, one_smul, Category.assoc, inv_hom_whiskerRight_assoc]
 
-/-- The summand components of `ChainComplex.regradeSingleRightUnitor` in cochain degree `k`: on
-`K_p ⊗ 𝟙_q` with `q = n₂`, the right unitor of `K_p`, and zero on the other summands, which are
-zero. -/
+/-- The summand components of {forward}`ChainComplex.regradeSingleRightUnitor` in cochain degree
+{lean}`k`: on $`K_p \otimes 𝟙_q` with $`q = n_2`, the right unitor of $`K_p`, and zero on the other
+summands, which are zero. -/
 private noncomputable def regradeSingleRightUnitorSummand (k p q : ℤ)
     (h : p + q = n₁ + n₂ - k) :
     K.X p ⊗ ((single C (down ℤ) n₂).obj (𝟙_ C)).X q ⟶ K.X (n₁ - k) :=
@@ -737,8 +759,9 @@ private noncomputable def regradeSingleRightUnitorSummand (k p q : ℤ)
       (K.XIsoOfEq (show p = n₁ - k by omega)).hom
   else 0
 
-/-- The summand components of `ChainComplex.regradeSingleRightUnitor` intertwine the differential
-of `K ⊗ 𝟙[n₂]`, which is that of `K` on these summands, with the differential of `K`. -/
+/-- The summand components of {forward}`ChainComplex.regradeSingleRightUnitor` intertwine the
+differential of $`K \otimes 𝟙[n_2]`, which is that of {lean}`K` on these summands, with the
+differential of {lean}`K`. -/
 private lemma regradeSingleRightUnitorSummand_comp_d (k p q : ℤ) (h : p + q = n₁ + n₂ - k) :
     regradeSingleRightUnitorSummand n₁ n₂ K k p q h ≫ K.d (n₁ - k) (n₁ - (k + 1)) =
       ιTensorObj K ((single C (down ℤ) n₂).obj (𝟙_ C)) p q (n₁ + n₂ - k) h ≫
@@ -758,12 +781,13 @@ private lemma regradeSingleRightUnitorSummand_comp_d (k p q : ℤ) (h : p + q = 
       Category.assoc, Category.assoc, XIsoOfEq_hom_comp_d]
   · simp [regradeSingleRightUnitorSummand, hq]
 
-/-- **The right unitor of the unit placed in chain degree `n₂`**, as a morphism from the regrading
-of `K ⊗ 𝟙[n₂]` by `n₁ + n₂` to the regrading of `K` by `n₁`. Here `𝟙[n₂]` is the monoidal unit of
-`C` placed in chain degree `n₂`. On the summand `K_p ⊗ 𝟙[n₂]_(n₂)` it is the right unitor of `K_p`
-(`ChainComplex.ι_regradeSingleRightUnitor_f`), with no sign: the differential of `K ⊗ 𝟙[n₂]` is
-that of `K` on these summands. For `n₂ = 0` it is the regrading of the right unitor of chain
-complexes (`ChainComplex.regradeSingleRightUnitor_zero`). -/
+/-- *The right unitor of the unit placed in chain degree {lean}`n₂`*, as a morphism from the
+regrading of $`K \otimes 𝟙[n_2]` by $`n_1 + n_2` to the regrading of {lean}`K` by {lean}`n₁`. Here
+$`𝟙[n_2]` is the monoidal unit of {lean}`C` placed in chain degree {lean}`n₂`. On the summand
+$`K_p \otimes 𝟙[n_2]_{n_2}` it is the right unitor of $`K_p`
+({forward}`ChainComplex.ι_regradeSingleRightUnitor_f`), with no sign: the differential of
+$`K \otimes 𝟙[n_2]` is that of {lean}`K` on these summands. For $`n_2 = 0` it is the regrading of
+the right unitor of chain complexes ({forward}`ChainComplex.regradeSingleRightUnitor_zero`). -/
 noncomputable def regradeSingleRightUnitor :
     (HomologicalComplex.tensorObj K ((single C (down ℤ) n₂).obj (𝟙_ C))).restriction
         (embeddingUpIntDownIntSub (n₁ + n₂)) ⟶ K.restriction (embeddingUpIntDownIntSub n₁) where
@@ -781,8 +805,9 @@ noncomputable def regradeSingleRightUnitor :
     exact (ι_mapBifunctorDesc_assoc _ p q h _).trans
       (regradeSingleRightUnitorSummand_comp_d n₁ n₂ K k p q h)
 
-/-- On the summand `K_p ⊗ 𝟙[n₂]_q` with `q = n₂`, `ChainComplex.regradeSingleRightUnitor` is the
-right unitor of `K_p`, after identifying `𝟙[n₂]_q` with `𝟙_ C`. -/
+/-- On the summand $`K_p \otimes 𝟙[n_2]_q` with $`q = n_2`,
+{name}`ChainComplex.regradeSingleRightUnitor` is the right unitor of $`K_p`, after identifying
+$`𝟙[n_2]_q` with $`𝟙_C`. -/
 @[reassoc]
 lemma ι_regradeSingleRightUnitor_f (p q k : ℤ) (h : p + q = n₁ + n₂ - k) (hq : q = n₂) :
     ιTensorObj K ((single C (down ℤ) n₂).obj (𝟙_ C)) p q (n₁ + n₂ - k) h ≫
@@ -798,10 +823,11 @@ lemma ι_regradeSingleRightUnitor_f (p q k : ℤ) (h : p + q = n₁ + n₂ - k) 
   -- `n₁ - k` and `(embeddingUpIntDownIntSub n₁).f k`.
   rfl
 
-/-- On the summand `K^k ⊗ 𝟙` of the tensor product of the regradings, identifying the unit with the
-regrading of `𝟙[n₂]`, then the comparison between regradings of tensor products, then
-`ChainComplex.regradeSingleRightUnitor`, is `(-1)^(n₁ n₂)` times the right unitor of
-`K^k = K_(n₁ - k)`: the sign is that of the comparison, as `𝟙[n₂]` sits in chain degree `n₂`. -/
+/-- On the summand $`K^k \otimes 𝟙` of the tensor product of the regradings, identifying the unit
+with the regrading of $`𝟙[n_2]`, then the comparison between regradings of tensor products, then
+{name}`ChainComplex.regradeSingleRightUnitor`, is $`(-1)^{n_1 n_2}` times the right unitor of
+$`K^k = K_{n_1 - k}`: the sign is that of the comparison, as $`𝟙[n_2]` sits in chain degree
+{lean}`n₂`. -/
 private lemma whiskerLeft_regradeSingleIso_inv_comp_regradeSingleRightUnitor_f (k : ℤ) :
     (K.restriction (embeddingUpIntDownIntSub n₁)).X k ◁ (regradeSingleIso n₂ (𝟙_ C)).inv.f 0 ≫
         regradeTensorSummand n₁ n₂ K ((single C (down ℤ) n₂).obj (𝟙_ C)) k 0 k (add_zero k) ≫
@@ -829,8 +855,9 @@ variable [∀ X₂, PreservesColimit (Functor.empty.{0} C) ((curriedTensor C).fl
   [∀ X₁ X₂ X₃ : GradedObject ℤ C, GradedObject.HasGoodTensor₁₂Tensor X₁ X₂ X₃]
   [∀ X₁ X₂ X₃ : GradedObject ℤ C, GradedObject.HasGoodTensorTensor₂₃ X₁ X₂ X₃]
 
-/-- For the unit placed in chain degree `0`, the monoidal unit of chain complexes,
-`ChainComplex.regradeSingleLeftUnitor` is the regrading of the left unitor of chain complexes. -/
+/-- For the unit placed in chain degree $`0`, the monoidal unit of chain complexes,
+{name}`ChainComplex.regradeSingleLeftUnitor` is the regrading of the left unitor of chain complexes.
+-/
 theorem regradeSingleLeftUnitor_zero :
     regradeSingleLeftUnitor 0 n₂ L =
       restrictionMap (λ_ L).hom (embeddingUpIntDownIntSub (0 + n₂)) ≫
@@ -851,8 +878,9 @@ theorem regradeSingleLeftUnitor_zero :
   · -- The source `𝟙[0]_p ⊗ L_q` is zero for `p ≠ 0`.
     exact ((tensorRight (L.X q)).map_isZero (isZero_single_obj_X _ _ _ _ hp)).eq_of_src _ _
 
-/-- For the unit placed in chain degree `0`, the monoidal unit of chain complexes,
-`ChainComplex.regradeSingleRightUnitor` is the regrading of the right unitor of chain complexes. -/
+/-- For the unit placed in chain degree $`0`, the monoidal unit of chain complexes,
+{name}`ChainComplex.regradeSingleRightUnitor` is the regrading of the right unitor of chain
+complexes. -/
 theorem regradeSingleRightUnitor_zero :
     regradeSingleRightUnitor n₁ 0 K =
       restrictionMap (ρ_ K).hom (embeddingUpIntDownIntSub (n₁ + 0)) ≫
@@ -872,18 +900,20 @@ theorem regradeSingleRightUnitor_zero :
   · -- The source `K_p ⊗ 𝟙[0]_q` is zero for `q ≠ 0`.
     exact ((tensorLeft (K.X p)).map_isZero (isZero_single_obj_X _ _ _ _ hq)).eq_of_src _ _
 
-/-- **The regrading of tensor products is compatible with the left unitors.** Let `𝟙[n₁]` be the
-monoidal unit of `C` placed in chain degree `n₁`, whose regrading by `n₁` is the monoidal unit of
-cochain complexes (`ChainComplex.regradeSingleIso`). Then comparing the tensor product of the
-regradings of `𝟙[n₁]` by `n₁` and of `L` by `n₂` with the regrading of `𝟙[n₁] ⊗ L` by `n₁ + n₂`,
-and applying `ChainComplex.regradeSingleLeftUnitor`, is the left unitor of cochain complexes.
+/-- *The regrading of tensor products is compatible with the left unitors.* Let $`𝟙[n_1]` be the
+monoidal unit of {lean}`C` placed in chain degree {lean}`n₁`, whose regrading by {lean}`n₁` is the
+monoidal unit of cochain complexes ({name}`ChainComplex.regradeSingleIso`). Then comparing the
+tensor product of the regradings of $`𝟙[n_1]` by {lean}`n₁` and of {lean}`L` by {lean}`n₂` with the
+regrading of $`𝟙[n_1] \otimes L` by $`n_1 + n_2`, and applying
+{name}`ChainComplex.regradeSingleLeftUnitor`, is the left unitor of cochain complexes.
 
-On the summand `𝟙 ⊗ L_q` the comparison carries the sign `(-1)^(n₁ q)`, which is exactly the sign
-of `ChainComplex.regradeSingleLeftUnitor`, so no further sign appears. For `n₁ = n₂ = 0` this is
-the left unitality axiom of a lax monoidal functor
-(`CategoryTheory.Functor.LaxMonoidal.left_unitality`) for the regrading by `0`, up to the
-identification of the shifts, using `ChainComplex.regradeSingleLeftUnitor_zero`. For a Floer complex
-`C^k = CF_(n-k)`, whose unit lies in chain degree `n`, the relevant case is `n₁ = n₂ = n`. -/
+On the summand $`𝟙 \otimes L_q` the comparison carries the sign $`(-1)^{n_1 q}`, which is exactly
+the sign of {name}`ChainComplex.regradeSingleLeftUnitor`, so no further sign appears. For
+$`n_1 = n_2 = 0` this is the left unitality axiom of a lax monoidal functor
+({name}`CategoryTheory.Functor.LaxMonoidal.left_unitality`) for the regrading by $`0`, up to the
+identification of the shifts, using {name}`ChainComplex.regradeSingleLeftUnitor_zero`. For a Floer
+complex $`C^k = CF_{n-k}`, whose unit lies in chain degree $`n`, the relevant case is
+$`n_1 = n_2 = n`. -/
 theorem regradeTensorHom_left_unitality :
     (λ_ (L.restriction (embeddingUpIntDownIntSub n₂))).hom =
       (regradeSingleIso n₁ (𝟙_ C)).inv ▷ L.restriction (embeddingUpIntDownIntSub n₂) ≫
@@ -895,20 +925,21 @@ theorem regradeTensorHom_left_unitality :
     ι_regradeTensorHom_f_assoc, regradeSingleIso_inv_whiskerRight_comp_regradeSingleLeftUnitor_f,
     inv_hom_whiskerRight_assoc, Iso.inv_hom_id, id_f]
 
-/-- **The regrading of tensor products is compatible with the right unitors, up to the sign
-`(-1)^(n₁ n₂)`.** Let `𝟙[n₂]` be the monoidal unit of `C` placed in chain degree `n₂`, whose
-regrading by `n₂` is the monoidal unit of cochain complexes (`ChainComplex.regradeSingleIso`).
-Then comparing the tensor product of the regradings of `K` by `n₁` and of `𝟙[n₂]` by `n₂` with the
-regrading of `K ⊗ 𝟙[n₂]` by `n₁ + n₂`, and applying `ChainComplex.regradeSingleRightUnitor`, is
-`(-1)^(n₁ n₂)` times the right unitor of cochain complexes.
+/-- *The regrading of tensor products is compatible with the right unitors, up to the sign
+$`(-1)^{n_1 n_2}`.* Let $`𝟙[n_2]` be the monoidal unit of {lean}`C` placed in chain degree
+{lean}`n₂`, whose regrading by {lean}`n₂` is the monoidal unit of cochain complexes
+({name}`ChainComplex.regradeSingleIso`). Then comparing the tensor product of the regradings of
+{lean}`K` by {lean}`n₁` and of $`𝟙[n_2]` by {lean}`n₂` with the regrading of $`K \otimes 𝟙[n_2]` by
+$`n_1 + n_2`, and applying {name}`ChainComplex.regradeSingleRightUnitor`, is $`(-1)^{n_1 n_2}` times
+the right unitor of cochain complexes.
 
-The sign is that of the comparison on the summands `K_p ⊗ 𝟙`, where the second factor sits in chain
-degree `n₂`. For `n₁ = 0` or `n₂ = 0` there is no sign, and for `n₁ = n₂ = 0` this is the right
-unitality axiom of a lax monoidal functor (`CategoryTheory.Functor.LaxMonoidal.right_unitality`)
-for the regrading by `0`, up to the identification of the shifts, using
-`ChainComplex.regradeSingleRightUnitor_zero`. For a Floer complex
-`C^k = CF_(n-k)`, whose unit lies in chain degree `n`, the relevant case is `n₁ = n₂ = n`, with
-the sign `(-1)^n`. -/
+The sign is that of the comparison on the summands $`K_p \otimes 𝟙`, where the second factor sits in
+chain degree {lean}`n₂`. For $`n_1 = 0` or $`n_2 = 0` there is no sign, and for $`n_1 = n_2 = 0`
+this is the right unitality axiom of a lax monoidal functor
+({name}`CategoryTheory.Functor.LaxMonoidal.right_unitality`) for the regrading by $`0`, up to the
+identification of the shifts, using {name}`ChainComplex.regradeSingleRightUnitor_zero`. For a Floer
+complex $`C^k = CF_{n-k}`, whose unit lies in chain degree $`n`, the relevant case is
+$`n_1 = n_2 = n`, with the sign $`(-1)^n`. -/
 theorem regradeTensorHom_right_unitality :
     (ρ_ (K.restriction (embeddingUpIntDownIntSub n₁))).hom =
       (n₁ * n₂).negOnePow • (K.restriction (embeddingUpIntDownIntSub n₁) ◁
@@ -926,7 +957,7 @@ end Unitor
 
 end ChainComplex
 
-/-! ### The regrading by `0` is monoidal, and regrading transports zigzag identities -/
+/-! ### The regrading by $`0` is monoidal, and regrading transports zigzag identities -/
 
 namespace ChainComplex
 
@@ -943,8 +974,8 @@ variable {C : Type*} [Category* C] [Preadditive C] [MonoidalCategory C] [Monoida
   [∀ X₁ X₂ X₃ : GradedObject ℤ C, GradedObject.HasGoodTensorTensor₂₃ X₁ X₂ X₃]
   (n₁ n₂ : ℤ) (K L : ChainComplex C ℤ)
 
-/-- Changing the shift of the second factor along `n₂ = n₂'` commutes with the comparison
-`ChainComplex.regradeTensorHom`. -/
+/-- Changing the shift of the second factor along $`n_2 = n_2'` commutes with the comparison
+{name}`ChainComplex.regradeTensorHom`. -/
 @[reassoc]
 theorem whiskerLeft_regradeIsoOfEq_hom_comp_regradeTensorHom {n₂' : ℤ} (h : n₂ = n₂') :
     K.restriction (embeddingUpIntDownIntSub n₁) ◁ (regradeIsoOfEq h L).hom ≫
@@ -955,8 +986,8 @@ theorem whiskerLeft_regradeIsoOfEq_hom_comp_regradeTensorHom {n₂' : ℤ} (h : 
   -- The identity of the regrading of `K ⊗ L` is spelled with `HomologicalComplex.tensorObj`.
   exact (Category.comp_id _).symm
 
-/-- Changing the shift of the first factor along `n₁ = n₁'` commutes with the comparison
-`ChainComplex.regradeTensorHom`. -/
+/-- Changing the shift of the first factor along $`n_1 = n_1'` commutes with the comparison
+{name}`ChainComplex.regradeTensorHom`. -/
 @[reassoc]
 theorem regradeIsoOfEq_hom_whiskerRight_comp_regradeTensorHom {n₁' : ℤ} (h : n₁ = n₁') :
     (regradeIsoOfEq h K).hom ▷ L.restriction (embeddingUpIntDownIntSub n₂) ≫
@@ -968,8 +999,8 @@ theorem regradeIsoOfEq_hom_whiskerRight_comp_regradeTensorHom {n₁' : ℤ} (h :
   exact (Category.comp_id _).symm
 
 variable {L} in
-/-- The comparison `ChainComplex.regradeTensorHom` is natural in the second factor, stated with
-the left whiskering. -/
+/-- The comparison {name}`ChainComplex.regradeTensorHom` is natural in the second factor, stated
+with the left whiskering. -/
 @[reassoc]
 theorem whiskerLeft_restrictionMap_comp_regradeTensorHom {L' : ChainComplex C ℤ} (φ : L ⟶ L') :
     K.restriction (embeddingUpIntDownIntSub n₁) ◁ restrictionMap φ (embeddingUpIntDownIntSub n₂) ≫
@@ -982,7 +1013,7 @@ theorem whiskerLeft_restrictionMap_comp_regradeTensorHom {L' : ChainComplex C �
   exact regradeTensorHom_naturality n₁ n₂ K L (𝟙 K) φ
 
 variable {K} in
-/-- The comparison `ChainComplex.regradeTensorHom` is natural in the first factor, stated with
+/-- The comparison {name}`ChainComplex.regradeTensorHom` is natural in the first factor, stated with
 the right whiskering. -/
 @[reassoc]
 theorem restrictionMap_whiskerRight_comp_regradeTensorHom {K' : ChainComplex C ℤ} (φ : K ⟶ K') :
@@ -1006,11 +1037,13 @@ variable (C : Type*) [Category* C] [Preadditive C] [MonoidalCategory C] [Monoida
   [∀ X₁ X₂ X₃ : GradedObject ℤ C, GradedObject.HasGoodTensor₁₂Tensor X₁ X₂ X₃]
   [∀ X₁ X₂ X₃ : GradedObject ℤ C, GradedObject.HasGoodTensorTensor₂₃ X₁ X₂ X₃]
 
-/-- **The regrading by `0` is a monoidal functor.** Its tensor comparison is
-`ChainComplex.regradeTensorIso 0 0`, which carries no sign, and its unit comparison is
-`ChainComplex.regradeSingleIso 0`. The axioms are `ChainComplex.regradeTensorHom_naturality`,
-`ChainComplex.regradeTensorHom_associativity`, `ChainComplex.regradeTensorHom_left_unitality` and
-`ChainComplex.regradeTensorHom_right_unitality` for the shifts `0`. -/
+/-- *The regrading by $`0` is a monoidal functor.* Its tensor comparison is
+{forward}`ChainComplex.regradeTensorIso` with both shifts $`0`, which carries no sign, and its unit
+comparison is {lean}`ChainComplex.regradeSingleIso (C := C) 0`. The axioms are
+{name}`ChainComplex.regradeTensorHom_naturality`,
+{name}`ChainComplex.regradeTensorHom_associativity`,
+{name}`ChainComplex.regradeTensorHom_left_unitality` and
+{name}`ChainComplex.regradeTensorHom_right_unitality` for the shifts $`0`. -/
 noncomputable def regradeZeroCoreMonoidal : (regradeEquivalence C 0).functor.CoreMonoidal where
   εIso := (regradeSingleIso 0 (𝟙_ C)).symm
   μIso K L := regradeTensorIso 0 0 K L
@@ -1052,32 +1085,35 @@ noncomputable def regradeZeroCoreMonoidal : (regradeEquivalence C 0).functor.Cor
     rw [regradeTensorIso_hom]
     exact h
 
-/-- The monoidal structure of the regrading by `0`, from `ChainComplex.regradeZeroCoreMonoidal`. -/
+/-- The monoidal structure of the regrading by $`0`, from
+{name}`ChainComplex.regradeZeroCoreMonoidal`. -/
 noncomputable instance : (regradeEquivalence C 0).functor.Monoidal :=
   (regradeZeroCoreMonoidal C).toMonoidal
 
-/-- The tensor comparison of the regrading by `0` is `ChainComplex.regradeTensorHom 0 0`. -/
+/-- The tensor comparison of the regrading by $`0` is
+{lean}`ChainComplex.regradeTensorHom (C := C) 0 0`. -/
 @[simp]
 theorem regradeEquivalence_zero_μ (K L : ChainComplex C ℤ) :
     Functor.LaxMonoidal.μ (regradeEquivalence C 0).functor K L = regradeTensorHom 0 0 K L :=
   (rfl)
 
-/-- The inverse tensor comparison of the regrading by `0` is the inverse of
-`ChainComplex.regradeTensorIso 0 0`. -/
+/-- The inverse tensor comparison of the regrading by $`0` is the inverse of
+{forward}`ChainComplex.regradeTensorIso` with both shifts $`0`. -/
 @[simp]
 theorem regradeEquivalence_zero_δ (K L : ChainComplex C ℤ) :
     Functor.OplaxMonoidal.δ (regradeEquivalence C 0).functor K L =
       (regradeTensorIso 0 0 K L).inv :=
   (rfl)
 
-/-- The unit comparison of the regrading by `0` is the inverse of
-`ChainComplex.regradeSingleIso 0`. -/
+/-- The unit comparison of the regrading by $`0` is the inverse of
+{name}`ChainComplex.regradeSingleIso` at the shift $`0`. -/
 @[simp]
 theorem regradeEquivalence_zero_ε :
     Functor.LaxMonoidal.ε (regradeEquivalence C 0).functor = (regradeSingleIso 0 (𝟙_ C)).inv :=
   (rfl)
 
-/-- The inverse unit comparison of the regrading by `0` is `ChainComplex.regradeSingleIso 0`. -/
+/-- The inverse unit comparison of the regrading by $`0` is {name}`ChainComplex.regradeSingleIso` at
+the shift $`0`. -/
 @[simp]
 theorem regradeEquivalence_zero_η :
     Functor.OplaxMonoidal.η (regradeEquivalence C 0).functor = (regradeSingleIso 0 (𝟙_ C)).hom :=
@@ -1087,15 +1123,16 @@ variable {C}
 
 omit [∀ X₁, PreservesColimit (Functor.empty.{0} C) ((curriedTensor C).obj X₁)]
   [∀ X₁ X₂ X₃ X₄ : GradedObject ℤ C, GradedObject.HasTensor₄ObjExt X₁ X₂ X₃ X₄] in
-/-- The unit of chain complexes is the unit of `C` placed in chain degree `0`, by definition of
-Mathlib's monoidal structure on homological complexes. -/
+/-- The unit of chain complexes is the unit of {lean}`C` placed in chain degree $`0`, by definition
+of Mathlib's monoidal structure on homological complexes. -/
 private theorem tensorUnit_eq_single : 𝟙_ (ChainComplex C ℤ) = (single C (down ℤ) 0).obj (𝟙_ C) :=
   rfl
 
-/-- The `ε` side of `ChainComplex.restrictionMap_evaluation_coevaluation`: the regrading by `-n + n`
-of `ε : Y ⊗ X ⟶ 𝟙`, whiskered by the regrading of `X` by `n` and followed by the identification
-of the regraded unit and the comparison `regradeTensorHom n 0`, is the comparison followed by the
-regrading of `X ◁ ε`. -/
+/-- The {name}`ε` side of {forward}`ChainComplex.restrictionMap_evaluation_coevaluation`: the
+regrading by $`-n + n` of $`\varepsilon : Y \otimes X \longrightarrow 𝟙`, whiskered by the regrading
+of {name}`X` by {lean}`n` and followed by the identification of the regraded unit and the comparison
+{lean}`regradeTensorHom (C := C) n 0`, is the comparison followed by the regrading of {lean}`X ◁ ε`.
+-/
 @[reassoc]
 private theorem whiskerLeft_restrictionMap_comp_regradeTensorHom_unit (n : ℤ)
     {X Y : ChainComplex C ℤ} (ε : Y ⊗ X ⟶ 𝟙_ (ChainComplex C ℤ)) :
@@ -1118,10 +1155,11 @@ private theorem whiskerLeft_restrictionMap_comp_regradeTensorHom_unit (n : ℤ)
     whiskerLeft_regradeIsoOfEq_hom_comp_regradeTensorHom,
     whiskerLeft_restrictionMap_comp_regradeTensorHom_assoc]
 
-/-- The `η` side of `ChainComplex.restrictionMap_evaluation_coevaluation`: the regrading by
-`n + -n` of `η : 𝟙 ⟶ X ⊗ Y`, read from the identification of the regraded unit, whiskered by the
-regrading of `X` by `n` and followed by the comparison `regradeTensorHom (n + -n) n`, is the
-comparison `regradeTensorHom 0 n` followed by the regrading of `η ▷ X`. -/
+/-- The {lean}`η` side of {forward}`ChainComplex.restrictionMap_evaluation_coevaluation`: the
+regrading by $`n + -n` of $`\eta : 𝟙 \longrightarrow X \otimes Y`, read from the identification of
+the regraded unit, whiskered by the regrading of {name}`X` by {lean}`n` and followed by the
+comparison {lean}`regradeTensorHom (C := C) (n + -n) n`, is the comparison
+{lean}`regradeTensorHom (C := C) 0 n` followed by the regrading of {lean}`η ▷ X`. -/
 @[reassoc]
 private theorem restrictionMap_whiskerRight_comp_regradeTensorHom_unit (n : ℤ)
     {X Y : ChainComplex C ℤ} (η : 𝟙_ (ChainComplex C ℤ) ⟶ X ⊗ Y) :
@@ -1142,13 +1180,15 @@ private theorem restrictionMap_whiskerRight_comp_regradeTensorHom_unit (n : ℤ)
   rw [comp_whiskerRight_assoc, restrictionMap_whiskerRight_comp_regradeTensorHom, ← e₂,
     comp_whiskerRight_assoc, regradeIsoOfEq_hom_whiskerRight_comp_regradeTensorHom_assoc]
 
-/-- **Regrading transports the zigzag identity.** Let `η : 𝟙 ⟶ X ⊗ Y` and `ε : Y ⊗ X ⟶ 𝟙` be
-morphisms of chain complexes satisfying the zigzag identity
-`η ▷ X ≫ α ≫ X ◁ ε = λ ≫ ρ⁻¹` on `X`. Regrade `X` by `n` and `Y` by `-n`, and read the
-regradings of `η` and `ε` through the comparisons `ChainComplex.regradeTensorIso` and the
-identification of the regraded unit with the unit of cochain complexes. Then the regraded
-morphisms satisfy the same zigzag identity on the regrading of `X`, with no sign: the comparisons
-are compatible with the associators and with the unitors of a unit placed in degree `0`. -/
+/-- *Regrading transports the zigzag identity.* Let $`\eta : 𝟙 \longrightarrow X \otimes Y` and
+$`\varepsilon : Y \otimes X \longrightarrow 𝟙` be morphisms of chain complexes satisfying the zigzag
+identity
+$`(\eta \triangleright X) \gg \alpha \gg (X \triangleleft \varepsilon) = \lambda \gg \rho^{-1}` on
+{name}`X`. Regrade {name}`X` by {lean}`n` and {lean}`Y` by $`-n`, and read the regradings of
+{lean}`η` and {name}`ε` through the comparisons {name}`ChainComplex.regradeTensorIso` and the
+identification of the regraded unit with the unit of cochain complexes. Then the regraded morphisms
+satisfy the same zigzag identity on the regrading of {name}`X`, with no sign: the comparisons are
+compatible with the associators and with the unitors of a unit placed in degree $`0`. -/
 theorem restrictionMap_evaluation_coevaluation (n : ℤ) {X Y : ChainComplex C ℤ}
     (η : 𝟙_ (ChainComplex C ℤ) ⟶ X ⊗ Y) (ε : Y ⊗ X ⟶ 𝟙_ (ChainComplex C ℤ))
     (h : η ▷ X ≫ (α_ X Y X).hom ≫ X ◁ ε = (λ_ X).hom ≫ (ρ_ X).inv) :

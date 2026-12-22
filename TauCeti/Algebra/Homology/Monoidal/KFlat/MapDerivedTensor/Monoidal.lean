@@ -7,21 +7,28 @@ module
 
 public import TauCeti.Algebra.Homology.Monoidal.KFlat.MapDerivedTensor.Basic
 public import TauCeti.Algebra.Homology.Monoidal.Tensor.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical derived tensor comparison for an exact monoidal functor
 
-An exact additive monoidal functor `F` that preserves the coproducts in the tensor product of
-cochain complexes has the cochain comparison `Functor.mapCochainTensorCurriedIso`. Its canonical
-derived comparison `F(X) ⊗ᴸ F(Y) ⟶ F(X ⊗ᴸ Y)` is compatible with the unitors of the two derived
-tensor products, through the identification `Functor.mapDerivedUnitIso` of the unit in degree `0`
-with the image of the unit in degree `0`. These are the unit laws of a lax monoidal functor.
+An exact additive monoidal functor $`F` that preserves the coproducts in the tensor product of
+cochain complexes has the cochain comparison
+{name (full := CategoryTheory.Functor.mapCochainTensorCurriedIso)}`Functor.mapCochainTensorCurriedIso`.
+Its canonical derived comparison
+$`F(X) \otimes^{\mathbf{L}} F(Y) \longrightarrow F(X \otimes^{\mathbf{L}} Y)` is compatible with the
+unitors of the two derived tensor products, through the identification
+{forward (full := CategoryTheory.Functor.mapDerivedUnitIso)}`Functor.mapDerivedUnitIso` of the unit
+in degree $`0` with the image of the unit in degree $`0`. These are the unit laws of a lax monoidal
+functor.
 
 ## Main results
 
-* `CategoryTheory.Functor.mapDerivedUnitIso`: the comparison `𝟙[0] ≅ F(𝟙[0])`.
-* `CategoryTheory.Functor.mapDerivedTensorComparison_left_unitality` and
-  `CategoryTheory.Functor.mapDerivedTensorComparison_right_unitality`: the unit laws.
+* {forward}`CategoryTheory.Functor.mapDerivedUnitIso`: the comparison $`𝟙[0] \cong F(𝟙[0])`.
+* {forward}`CategoryTheory.Functor.mapDerivedTensorComparison_left_unitality` and
+  {forward}`CategoryTheory.Functor.mapDerivedTensorComparison_right_unitality`: the unit laws.
 
 ## References
 
@@ -45,7 +52,7 @@ variable {C : Type*} [Category* C] [Abelian C] [MonoidalCategory C] [HasDerivedC
   {D : Type*} [Category* D] [Abelian D] [MonoidalCategory D] [HasDerivedCategory.{w₂} D]
   (F : C ⥤ D) [F.Additive] [F.Monoidal] [PreservesFiniteLimits F] [PreservesFiniteColimits F]
 
-/-- The tensor unit in degree `0` is the image of the tensor unit in degree `0` under the derived
+/-- The tensor unit in degree $`0` is the image of the tensor unit in degree $`0` under the derived
 functor of an exact monoidal functor. -/
 def mapDerivedUnitIso :
     (DerivedCategory.singleFunctor D 0).obj (𝟙_ D) ≅
@@ -53,15 +60,15 @@ def mapDerivedUnitIso :
   (DerivedCategory.singleFunctor D 0).mapIso (Monoidal.εIso F) ≪≫
     (F.mapDerivedCategorySingleFunctor 0).symm.app (𝟙_ C)
 
-/-- The comparison of derived units is the unit comparison of `F` in degree `0`, followed by the
-comparison of single complexes. -/
+/-- The comparison of derived units is the unit comparison of {lean}`F` in degree $`0`, followed by
+the comparison of single complexes. -/
 lemma mapDerivedUnitIso_hom :
     F.mapDerivedUnitIso.hom = (DerivedCategory.singleFunctor D 0).map (LaxMonoidal.ε F) ≫
       (F.mapDerivedCategorySingleFunctor 0).inv.app (𝟙_ C) :=
   (rfl)
 
 /-- The inverse comparison of derived units is the comparison of single complexes, followed by the
-inverse unit comparison of `F` in degree `0`. -/
+inverse unit comparison of {lean}`F` in degree $`0`. -/
 lemma mapDerivedUnitIso_inv :
     F.mapDerivedUnitIso.inv = (F.mapDerivedCategorySingleFunctor 0).hom.app (𝟙_ C) ≫
       (DerivedCategory.singleFunctor D 0).map (OplaxMonoidal.η F) :=

@@ -10,83 +10,92 @@ public import TauCeti.Algebra.Homology.Hypercube.Grading
 public import TauCeti.Algebra.Homology.Hypercube.Transfer
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy equivalences of hypercubes of chain complexes
 
-A homotopy equivalence between two hypercubes of chain complexes `H` and `H'` of the same dimension
-consists of maps of hypercubes `F : H → H'` and `G : H' → H` and homotopies of hypercube maps from
-`G ∘ F` to the identity of `H` and from `F ∘ G` to the identity of `H'`
-(`TauCeti.ChainHypercube.HomotopyEquiv`). Its total maps form a homotopy equivalence of the total
-complexes (`TauCeti.ChainHypercube.HomotopyEquiv.total`), and its components at a vertex `S` form a
-homotopy equivalence of the vertex complexes (`TauCeti.ChainHypercube.HomotopyEquiv.vertex`).
+A homotopy equivalence between two hypercubes of chain complexes $`H` and $`H'` of the same
+dimension consists of maps of hypercubes $`F : H \to H'` and $`G : H' \to H` and homotopies of
+hypercube maps from $`G \circ F` to the identity of $`H` and from $`F \circ G` to the identity of
+$`H'` ({forward}`TauCeti.ChainHypercube.HomotopyEquiv`). Its total maps form a homotopy equivalence
+of the total complexes ({forward}`TauCeti.ChainHypercube.HomotopyEquiv.total`), and its components
+at a vertex $`S` form a homotopy equivalence of the vertex complexes
+({forward}`TauCeti.ChainHypercube.HomotopyEquiv.vertex`).
 
-The main result is the converse at the vertices: **a map of hypercubes whose vertex maps are
-homotopy equivalences is a homotopy equivalence of hypercubes**
-(`TauCeti.ChainHypercube.HomotopyEquiv.ofVertex`). The higher components of the inverse and of the
-two homotopies, along the diagonals of the cube, are constructed from the given map of hypercubes,
-the hypercube differentials and the vertex homotopy equivalences, without any additional higher
-homotopy data. This is the comparison principle for surgery hypercubes: replacing the vertex
+The main result is the converse at the vertices: *a map of hypercubes whose vertex maps are homotopy
+equivalences is a homotopy equivalence of hypercubes*
+({forward}`TauCeti.ChainHypercube.HomotopyEquiv.ofVertex`). The higher components of the inverse and
+of the two homotopies, along the diagonals of the cube, are constructed from the given map of
+hypercubes, the hypercube differentials and the vertex homotopy equivalences, without any additional
+higher homotopy data. This is the comparison principle for surgery hypercubes: replacing the vertex
 complexes of a hypercube by homotopy equivalent ones, through a map of hypercubes, does not change
 it up to homotopy equivalence, and in particular does not change the homotopy type of its total
 complex.
 
-The proof goes through the mapping cone. The cone of a map of hypercubes `F` is a hypercube on the
-vertex modules `C S × C' S` (`TauCeti.ChainHypercube.Hom.cone`), with the arrows
-`(x, y) ↦ (-D_{S,T} x, F_{S,T} x + D'_{S,T} y)`; its vertex complexes are the mapping cones of the
-vertex maps `F_{S,S}` and its total complex is the mapping cone of the total map of `F`
-(`TauCeti.ChainHypercube.Hom.total_cone_apply`). When `F_{S,S}` is a homotopy equivalence its
-mapping cone contracts onto zero (`TauCeti.LinearHomotopyEquiv.coneContraction`), and transferring
-the cone along these vertex contractions (`TauCeti.ChainHypercube.transferHomotopy`) gives a
-contracting homotopy `K` of the cone which is itself a homotopy of hypercube maps, with components
-`K_{S,T}` only for `S ⊆ T`. Writing `K_{S,T}` in blocks, its component from `C' S` to `C T` is the
-inverse `G_{S,T}`, its component from `C S` to `C T` is the homotopy from `G ∘ F` to the identity,
-and the negative of its component from `C' S` to `C' T` is the homotopy from `F ∘ G` to the
+The proof goes through the mapping cone. The cone of a map of hypercubes $`F` is a hypercube on the
+vertex modules $`C S \times C' S` ({forward}`TauCeti.ChainHypercube.Hom.cone`), with the arrows
+$`(x, y) \mapsto (-D_{S,T} x, F_{S,T} x + D'_{S,T} y)`; its vertex complexes are the mapping cones
+of the vertex maps $`F_{S,S}` and its total complex is the mapping cone of the total map of $`F`
+({forward}`TauCeti.ChainHypercube.Hom.total_cone_apply`). When $`F_{S,S}` is a homotopy equivalence
+its mapping cone contracts onto zero ({name}`TauCeti.LinearHomotopyEquiv.coneContraction`), and
+transferring the cone along these vertex contractions
+({name}`TauCeti.ChainHypercube.transferHomotopy`) gives a contracting homotopy $`K` of the cone
+which is itself a homotopy of hypercube maps, with components $`K_{S,T}` only for $`S \subseteq T`.
+Writing $`K_{S,T}` in blocks, its component from $`C'(S)` to $`C(T)` is the inverse $`G_{S,T}`, its
+component from $`C(S)` to $`C(T)` is the homotopy from $`G \circ F` to the identity, and the
+negative of its component from $`C'(S)` to $`C'(T)` is the homotopy from $`F \circ G` to the
 identity.
 
-**Gradings.** For gradings `Cg` and `Cg'` of the vertex modules with step `e`
-(`TauCeti.Algebra.Homology.Hypercube.Grading`), a homotopy equivalence of hypercubes is graded
-(`TauCeti.ChainHypercube.HomotopyEquiv.IsGraded`) when its maps and homotopies are graded, that is,
-when its total maps have degree zero and its total homotopies degree `e`
-(`TauCeti.ChainHypercube.HomotopyEquiv.isGraded_iff_isGraded_total`). The comparison principle
-respects gradings: if `H`, `H'` and `F` are graded and the vertex maps `F_{S,S}` are the forward
-maps of graded homotopy equivalences, whose inverses have degree zero and whose homotopies have
-degree `e`, then the homotopy equivalence `TauCeti.ChainHypercube.HomotopyEquiv.ofVertex` is graded
-(`TauCeti.ChainHypercube.HomotopyEquiv.isGraded_ofVertex`). This is what a comparison of graded
-surgery hypercubes up to homotopy equivalence needs: the total complexes are then homotopy
+*Gradings.* For gradings $`\mathit{Cg}` and $`\mathit{Cg}'` of the vertex modules with step $`e`
+({module}`TauCeti.Algebra.Homology.Hypercube.Grading`), a homotopy equivalence of hypercubes is
+graded ({forward}`TauCeti.ChainHypercube.HomotopyEquiv.IsGraded`) when its maps and homotopies are
+graded, that is, when its total maps have degree zero and its total homotopies degree $`e`
+({forward}`TauCeti.ChainHypercube.HomotopyEquiv.isGraded_iff_isGraded_total`). The comparison
+principle respects gradings: if $`H`, $`H'` and $`F` are graded and the vertex maps $`F_{S,S}` are
+the forward maps of graded homotopy equivalences, whose inverses have degree zero and whose
+homotopies have degree $`e`, then the homotopy equivalence
+{forward}`TauCeti.ChainHypercube.HomotopyEquiv.ofVertex` is graded
+({forward}`TauCeti.ChainHypercube.HomotopyEquiv.isGraded_ofVertex`). This is what a comparison of
+graded surgery hypercubes up to homotopy equivalence needs: the total complexes are then homotopy
 equivalent as graded complexes, not only as ungraded ones. The proof grades the mapping cone, with
-the source shifted by `-e` (`TauCeti.ChainHypercube.Hom.isGraded_cone_iff`), and the contractions
-of the vertex cones
-(`TauCeti.LinearHomotopyEquiv.IsGraded.isHomogeneous_coneContraction_homotopy`), and then uses that
-the transfer along graded contractions gives a graded homotopy
-(`TauCeti.ChainHypercube.IsGraded.transferHomotopy`).
+the source shifted by $`-e` ({forward}`TauCeti.ChainHypercube.Hom.isGraded_cone_iff`), and the
+contractions of the vertex cones
+({name}`TauCeti.LinearHomotopyEquiv.IsGraded.isHomogeneous_coneContraction_homotopy`), and then uses
+that the transfer along graded contractions gives a graded homotopy
+({name}`TauCeti.ChainHypercube.IsGraded.transferHomotopy`).
 
 ## Main definitions
 
-* `TauCeti.ChainHypercube.Hom.cone`: the mapping cone of a map of hypercubes.
-* `TauCeti.ChainHypercube.HomotopyEquiv H H'`: the homotopy equivalences of hypercubes.
-* `TauCeti.ChainHypercube.HomotopyEquiv.total`, `TauCeti.ChainHypercube.HomotopyEquiv.vertex`: the
-  homotopy equivalences of the total complexes and of the vertex complexes.
-* `TauCeti.ChainHypercube.HomotopyEquiv.ofVertex`: the homotopy equivalence of hypercubes extending
-  a map of hypercubes whose vertex maps are homotopy equivalences.
-* `TauCeti.ChainHypercube.HomotopyEquiv.IsGraded`: graded homotopy equivalences of hypercubes.
+* {forward}`TauCeti.ChainHypercube.Hom.cone`: the mapping cone of a map of hypercubes.
+* {forward}`TauCeti.ChainHypercube.HomotopyEquiv` from $`H` to $`H'`: the homotopy equivalences of
+  hypercubes.
+* {forward}`TauCeti.ChainHypercube.HomotopyEquiv.total`,
+  {forward}`TauCeti.ChainHypercube.HomotopyEquiv.vertex`: the homotopy equivalences of the total
+  complexes and of the vertex complexes.
+* {forward}`TauCeti.ChainHypercube.HomotopyEquiv.ofVertex`: the homotopy equivalence of hypercubes
+  extending a map of hypercubes whose vertex maps are homotopy equivalences.
+* {forward}`TauCeti.ChainHypercube.HomotopyEquiv.IsGraded`: graded homotopy equivalences of
+  hypercubes.
 
 ## Main results
 
-* `TauCeti.ChainHypercube.HomotopyEquiv.exists_hom_eq_iff`: a map of hypercubes is the forward map
-  of a homotopy equivalence of hypercubes exactly when each of its vertex maps is the forward map
-  of a homotopy equivalence of the vertex complexes.
-* `TauCeti.ChainHypercube.Hom.isGraded_cone_iff`: the mapping cone of a map of hypercubes is graded
-  exactly when the hypercubes and the map are.
-* `TauCeti.ChainHypercube.HomotopyEquiv.isGraded_ofVertex` and
-  `TauCeti.ChainHypercube.HomotopyEquiv.exists_isGraded_hom_eq_iff`: the graded forms of the
-  comparison principle.
+* {forward}`TauCeti.ChainHypercube.HomotopyEquiv.exists_hom_eq_iff`: a map of hypercubes is the
+  forward map of a homotopy equivalence of hypercubes exactly when each of its vertex maps is the
+  forward map of a homotopy equivalence of the vertex complexes.
+* {forward}`TauCeti.ChainHypercube.Hom.isGraded_cone_iff`: the mapping cone of a map of hypercubes
+  is graded exactly when the hypercubes and the map are.
+* {forward}`TauCeti.ChainHypercube.HomotopyEquiv.isGraded_ofVertex` and
+  {forward}`TauCeti.ChainHypercube.HomotopyEquiv.exists_isGraded_hom_eq_iff`: the graded forms of
+  the comparison principle.
 
 ## References
 
-* C. Manolescu and P. Ozsváth, *Heegaard Floer homology and integer surgeries on links*,
+* C. Manolescu and P. Ozsváth, _Heegaard Floer homology and integer surgeries on links_,
   arXiv:1011.1317 (hypercubes of chain complexes, maps and homotopies between them).
-* C. A. Weibel, *An introduction to homological algebra*, Cambridge Studies in Advanced
+* C. A. Weibel, _An introduction to homological algebra_, Cambridge Studies in Advanced
   Mathematics 38, 1994, §1.5 (mapping cones and homotopy equivalences).
 -/
 
@@ -105,10 +114,10 @@ namespace Hom
 
 /-! ### The mapping cone of a map of hypercubes -/
 
-/-- The **mapping cone** of a map `F` of hypercubes from `H` to `H'`: the hypercube on the vertex
-modules `C S × C' S` with the arrows `(x, y) ↦ (-D_{S,T} x, F_{S,T} x + D'_{S,T} y)`. Its vertex
-complexes are the mapping cones of the vertex maps `F_{S,S}`
-(`TauCeti.ChainHypercube.Hom.arrow_cone_self`). -/
+/-- The *mapping cone* of a map {lean}`F` of hypercubes from {lean}`H` to {lean}`H'`: the hypercube
+on the vertex modules $`C S \times C' S` with the arrows
+$`(x, y) \mapsto (-D_{S,T} x, F_{S,T} x + D'_{S,T} y)`. Its vertex complexes are the mapping cones
+of the vertex maps $`F_{S,S}` ({forward}`TauCeti.ChainHypercube.Hom.arrow_cone_self`). -/
 def cone (F : Hom H H') : ChainHypercube R (fun S ↦ C S × C' S) where
   arrow S T := (-(H.arrow S T ∘ₗ LinearMap.fst R (C S) (C' S))).prod
     (F.arrow S T ∘ₗ LinearMap.fst R (C S) (C' S) + H'.arrow S T ∘ₗ LinearMap.snd R (C S) (C' S))
@@ -137,15 +146,16 @@ theorem arrow_cone_self (S : Finset ι) :
     F.cone.arrow S S = LinearMap.mappingCone (H.arrow S S) (H'.arrow S S) (F.arrow S S) :=
   LinearMap.ext fun _ ↦ by simp
 
-/-- **The total complex of the mapping cone is the mapping cone of the total map**: under
-`Π S, C S × C' S ≃ (Π S, C S) × (Π S, C' S)`, the total differential of the cone is
-`(x, y) ↦ (-D x, F x + D' y)`. -/
+/-- *The total complex of the mapping cone is the mapping cone of the total map*: under
+{lean}`Π S, C S × C' S ≃ (Π S, C S) × (Π S, C' S)`, the total differential of the cone is
+$`(x, y) \mapsto (-D x, F x + D' y)`. -/
 theorem total_cone_apply (x : (S : Finset ι) → C S × C' S) (T : Finset ι) :
     F.cone.total x T = (-H.total (fun S ↦ (x S).1) T,
       F.total (fun S ↦ (x S).1) T + H'.total (fun S ↦ (x S).2) T) := by
   refine Prod.ext ?_ ?_ <;> simp [Finset.sum_add_distrib, Prod.fst_sum, Prod.snd_sum]
 
-/-- The identity of the mapping cone is the product of the identities of `H` and `H'`. -/
+/-- The identity of the mapping cone is the product of the identities of {lean}`H` and {lean}`H'`.
+-/
 @[simp]
 theorem arrow_id_cone_apply [DecidableEq ι] (S T : Finset ι) (x : C S × C' S) :
     (Hom.id F.cone).arrow S T x = ((Hom.id H).arrow S T x.1, (Hom.id H').arrow S T x.2) := by
@@ -161,17 +171,18 @@ end Hom
 variable [DecidableEq ι]
 
 variable (H H') in
-/-- A **homotopy equivalence of hypercubes** from `H` to `H'`: maps of hypercubes `hom : H → H'`
-and `inv : H' → H` with homotopies of hypercube maps from `inv ∘ hom` to the identity of `H` and
-from `hom ∘ inv` to the identity of `H'`. -/
+/-- A *homotopy equivalence of hypercubes* from {lean}`H` to {lean}`H'`: maps of hypercubes
+$`\hom : H \to H'` and $`\operatorname{inv} : H' \to H` with homotopies of hypercube maps from
+$`\operatorname{inv} \circ \hom` to the identity of {lean}`H` and from
+$`\hom \circ \operatorname{inv}` to the identity of {lean}`H'`. -/
 structure HomotopyEquiv where
   /-- The forward map. -/
   hom : Hom H H'
   /-- The homotopy inverse. -/
   inv : Hom H' H
-  /-- The homotopy from `inv ∘ hom` to the identity of `H`. -/
+  /-- The homotopy from $`\operatorname{inv} \circ \hom` to the identity of {lean}`H`. -/
   homotopyHomInvId : Hom.Homotopy (inv.comp hom) (Hom.id H)
-  /-- The homotopy from `hom ∘ inv` to the identity of `H'`. -/
+  /-- The homotopy from $`\hom \circ \operatorname{inv}` to the identity of {lean}`H'`. -/
   homotopyInvHomId : Hom.Homotopy (hom.comp inv) (Hom.id H')
 
 namespace HomotopyEquiv
@@ -204,13 +215,13 @@ def refl : HomotopyEquiv H H where
 
 @[simp] theorem refl_inv : (refl H).inv = Hom.id H := (rfl)
 
-/-- The homotopy `homotopyHomInvId` of the identity equivalence vanishes. -/
+/-- The homotopy {name}`homotopyHomInvId` of the identity equivalence vanishes. -/
 @[simp]
 theorem arrow_refl_homotopyHomInvId (S T : Finset ι) :
     (refl H).homotopyHomInvId.arrow S T = 0 := by
   simp [refl]
 
-/-- The homotopy `homotopyInvHomId` of the identity equivalence vanishes. -/
+/-- The homotopy {name}`homotopyInvHomId` of the identity equivalence vanishes. -/
 @[simp]
 theorem arrow_refl_homotopyInvHomId (S T : Finset ι) :
     (refl H).homotopyInvHomId.arrow S T = 0 := by
@@ -241,8 +252,8 @@ theorem arrow_symm_homotopyInvHomId (e : HomotopyEquiv H H') (S T : Finset ι) :
 
 @[simp] theorem symm_symm (e : HomotopyEquiv H H') : e.symm.symm = e := (rfl)
 
-/-- **The total maps of a homotopy equivalence of hypercubes form a homotopy equivalence of the
-total complexes**, with the total homotopies. -/
+/-- *The total maps of a homotopy equivalence of hypercubes form a homotopy equivalence of the
+total complexes*, with the total homotopies. -/
 def total (e : HomotopyEquiv H H') : LinearHomotopyEquiv H.total H'.total where
   hom := e.hom.total
   inv := e.inv.total
@@ -261,21 +272,21 @@ def total (e : HomotopyEquiv H H') : LinearHomotopyEquiv H.total H'.total where
 
 @[simp] theorem total_inv (e : HomotopyEquiv H H') : e.total.inv = e.inv.total := (rfl)
 
-/-- The homotopy `homotopyHomInvId` of the total equivalence is the total homotopy. -/
+/-- The homotopy {name}`homotopyHomInvId` of the total equivalence is the total homotopy. -/
 @[simp]
 theorem total_homotopyHomInvId (e : HomotopyEquiv H H') :
     e.total.homotopyHomInvId = e.homotopyHomInvId.total :=
   (rfl)
 
-/-- The homotopy `homotopyInvHomId` of the total equivalence is the total homotopy. -/
+/-- The homotopy {name}`homotopyInvHomId` of the total equivalence is the total homotopy. -/
 @[simp]
 theorem total_homotopyInvHomId (e : HomotopyEquiv H H') :
     e.total.homotopyInvHomId = e.homotopyInvHomId.total :=
   (rfl)
 
-/-- **The vertex components of a homotopy equivalence of hypercubes form a homotopy equivalence of
-the vertex complexes**: at a vertex `S`, the components `hom_{S,S}` and `inv_{S,S}`, with the
-components of the homotopies at `S`. -/
+/-- *The vertex components of a homotopy equivalence of hypercubes form a homotopy equivalence of
+the vertex complexes*: at a vertex {lean}`S`, the components $`\hom_{S,S}` and
+$`\operatorname{inv}_{S,S}`, with the components of the homotopies at {lean}`S`. -/
 def vertex (e : HomotopyEquiv H H') (S : Finset ι) :
     LinearHomotopyEquiv (H.arrow S S) (H'.arrow S S) where
   hom := e.hom.arrow S S
@@ -299,13 +310,15 @@ def vertex (e : HomotopyEquiv H H') (S : Finset ι) :
 @[simp] theorem vertex_inv (e : HomotopyEquiv H H') (S : Finset ι) :
     (e.vertex S).inv = e.inv.arrow S S := (rfl)
 
-/-- The homotopy `homotopyHomInvId` of the vertex equivalence is the component at the vertex. -/
+/-- The homotopy {name}`homotopyHomInvId` of the vertex equivalence is the component at the vertex.
+-/
 @[simp]
 theorem vertex_homotopyHomInvId (e : HomotopyEquiv H H') (S : Finset ι) :
     (e.vertex S).homotopyHomInvId = e.homotopyHomInvId.arrow S S :=
   (rfl)
 
-/-- The homotopy `homotopyInvHomId` of the vertex equivalence is the component at the vertex. -/
+/-- The homotopy {name}`homotopyInvHomId` of the vertex equivalence is the component at the vertex.
+-/
 @[simp]
 theorem vertex_homotopyInvHomId (e : HomotopyEquiv H H') (S : Finset ι) :
     (e.vertex S).homotopyInvHomId = e.homotopyInvHomId.arrow S S :=
@@ -353,7 +366,7 @@ private noncomputable def coneHomotopy :
         (F.cone.transferProj (coneVertexContraction F e he))) :=
   F.cone.transferHomotopy (coneVertexContraction F e he)
 
-/-- The contracting equation of the cone, `1 = D K + K D`, componentwise. -/
+/-- The contracting equation of the cone, $`1 = D K + K D`, componentwise. -/
 private theorem coneHomotopy_eq (S T : Finset ι) (x : C S × C' S) :
     (Hom.id F.cone).arrow S T x = ∑ U, F.cone.arrow U T ((coneHomotopy F e he).arrow S U x) +
       ∑ U, (coneHomotopy F e he).arrow U T (F.cone.arrow S U x) := by
@@ -367,7 +380,8 @@ private theorem coneHomotopy_eq (S T : Finset ι) (x : C S × C' S) :
   rw [h₀, sub_zero] at h
   simpa using h
 
-/-- The homotopy inverse: the block of the contracting homotopy of the cone from `C' S` to `C T`. -/
+/-- The homotopy inverse: the block of the contracting homotopy of the cone from $`C'(S)` to
+$`C(T)`. -/
 private noncomputable def coneInv : Hom H' H where
   arrow S T := LinearMap.fst R (C T) (C' T) ∘ₗ (coneHomotopy F e he).arrow S T ∘ₗ
     LinearMap.inr R (C S) (C' S)
@@ -381,8 +395,8 @@ private noncomputable def coneInv : Hom H' H where
       LinearMap.fst_apply]
     linear_combination (norm := abel) h
 
-/-- The homotopy from `G ∘ F` to the identity of `H`: the block of the contracting homotopy of the
-cone from `C S` to `C T`. -/
+/-- The homotopy from $`G \circ F` to the identity of {lean}`H`: the block of the contracting
+homotopy of the cone from $`C(S)` to $`C(T)`. -/
 private noncomputable def coneHomotopyHomInvId :
     Hom.Homotopy ((coneInv F e he).comp F) (Hom.id H) where
   arrow S T := LinearMap.fst R (C T) (C' T) ∘ₗ (coneHomotopy F e he).arrow S T ∘ₗ
@@ -402,8 +416,8 @@ private noncomputable def coneHomotopyHomInvId :
       coneInv]
     linear_combination (norm := abel) -h
 
-/-- The homotopy from `F ∘ G` to the identity of `H'`: the negative of the block of the
-contracting homotopy of the cone from `C' S` to `C' T`. -/
+/-- The homotopy from $`F \circ G` to the identity of {lean}`H'`: the negative of the block of the
+contracting homotopy of the cone from $`C'(S)` to $`C'(T)`. -/
 private noncomputable def coneHomotopyInvHomId :
     Hom.Homotopy (F.comp (coneInv F e he)) (Hom.id H') where
   arrow S T := -(LinearMap.snd R (C T) (C' T) ∘ₗ (coneHomotopy F e he).arrow S T ∘ₗ
@@ -420,15 +434,15 @@ private noncomputable def coneHomotopyInvHomId :
       LinearMap.neg_comp]
     linear_combination (norm := abel) -h
 
-/-- **A map of hypercubes whose vertex maps are homotopy equivalences is a homotopy equivalence of
-hypercubes.** Given homotopy equivalences `e S` of the vertex complexes with forward maps the
-vertex maps `F_{S,S}`, this is a homotopy equivalence of hypercubes with forward map `F`. Its
-inverse and homotopies are the blocks of a contracting homotopy of the mapping cone of `F`, obtained
-by transferring the cone along the contractions of the mapping cones of the `e S`
-(`TauCeti.LinearHomotopyEquiv.coneContraction`). Only the forward map is the given data: in
-general no component of the inverse or of the homotopies equals the corresponding map of `e S`,
+/-- *A map of hypercubes whose vertex maps are homotopy equivalences is a homotopy equivalence of
+hypercubes.* Given homotopy equivalences $`e(S)` of the vertex complexes with forward maps the
+vertex maps $`F_{S,S}`, this is a homotopy equivalence of hypercubes with forward map {lean}`F`. Its
+inverse and homotopies are the blocks of a contracting homotopy of the mapping cone of {lean}`F`,
+obtained by transferring the cone along the contractions of the mapping cones of the $`e(S)`
+({name}`TauCeti.LinearHomotopyEquiv.coneContraction`). Only the forward map is the given data: in
+general no component of the inverse or of the homotopies equals the corresponding map of $`e(S)`,
 not even at a single vertex, since the contractions of the vertex cones are normalized. The
-equivalences `e S` are only used through these contractions. -/
+equivalences $`e(S)` are only used through these contractions. -/
 noncomputable def ofVertex : HomotopyEquiv H H' where
   hom := F
   inv := coneInv F e he
@@ -437,22 +451,23 @@ noncomputable def ofVertex : HomotopyEquiv H H' where
 
 @[simp] theorem ofVertex_hom : (ofVertex F e he).hom = F := (rfl)
 
-/-- The components of the inverse of `ofVertex` are the blocks of the contracting homotopy of the
-cone from `C' S` to `C T`. -/
+/-- The components of the inverse of {name}`ofVertex` are the blocks of the contracting homotopy of
+the cone from {lean}`C' S` to {lean}`C T`. -/
 private theorem arrow_ofVertex_inv (S T : Finset ι) :
     (ofVertex F e he).inv.arrow S T = LinearMap.fst R (C T) (C' T) ∘ₗ
       (coneHomotopy F e he).arrow S T ∘ₗ LinearMap.inr R (C S) (C' S) :=
   (rfl)
 
-/-- The components of the homotopy from `G ∘ F` to the identity in `ofVertex` are the blocks of the
-contracting homotopy of the cone from `C S` to `C T`. -/
+/-- The components of the homotopy from $`G \circ F` to the identity in {name}`ofVertex` are the
+blocks of the contracting homotopy of the cone from {lean}`C S` to {lean}`C T`. -/
 private theorem arrow_ofVertex_homotopyHomInvId (S T : Finset ι) :
     (ofVertex F e he).homotopyHomInvId.arrow S T = LinearMap.fst R (C T) (C' T) ∘ₗ
       (coneHomotopy F e he).arrow S T ∘ₗ LinearMap.inl R (C S) (C' S) :=
   (rfl)
 
-/-- The components of the homotopy from `F ∘ G` to the identity in `ofVertex` are the negatives of
-the blocks of the contracting homotopy of the cone from `C' S` to `C' T`. -/
+/-- The components of the homotopy from $`F \circ G` to the identity in {name}`ofVertex` are the
+negatives of the blocks of the contracting homotopy of the cone from {lean}`C' S` to {lean}`C' T`.
+-/
 private theorem arrow_ofVertex_homotopyInvHomId (S T : Finset ι) :
     (ofVertex F e he).homotopyInvHomId.arrow S T = -(LinearMap.snd R (C T) (C' T) ∘ₗ
       (coneHomotopy F e he).arrow S T ∘ₗ LinearMap.inr R (C S) (C' S)) :=
@@ -460,8 +475,8 @@ private theorem arrow_ofVertex_homotopyInvHomId (S T : Finset ι) :
 
 end OfVertex
 
-/-- **A map of hypercubes is the forward map of a homotopy equivalence of hypercubes exactly when
-each of its vertex maps is the forward map of a homotopy equivalence of the vertex complexes.** -/
+/-- *A map of hypercubes is the forward map of a homotopy equivalence of hypercubes exactly when
+each of its vertex maps is the forward map of a homotopy equivalence of the vertex complexes.* -/
 theorem exists_hom_eq_iff (F : Hom H H') :
     (∃ e : HomotopyEquiv H H', e.hom = F) ↔
       ∀ S, ∃ e : LinearHomotopyEquiv (H.arrow S S) (H'.arrow S S), e.hom = F.arrow S S := by
@@ -477,20 +492,20 @@ variable {Γ : Type*} [AddCommGroup Γ] {Cg : ∀ S, Γ → Submodule R (C S)}
   {Cg' : ∀ S, Γ → Submodule R (C' S)} {e : Γ}
 
 variable (Cg Cg' e) in
-/-- A homotopy equivalence of hypercubes is **graded**, for gradings `Cg` and `Cg'` of the vertex
-modules and the step `e`, when its two maps of hypercubes are graded and its two homotopies are
-graded (`TauCeti.ChainHypercube.Hom.IsGraded`,
-`TauCeti.ChainHypercube.Hom.Homotopy.IsGraded`). Equivalently, its total maps have degree zero and
-its total homotopies degree `e` for the total gradings
-(`TauCeti.ChainHypercube.HomotopyEquiv.isGraded_iff_isGraded_total`). -/
+/-- A homotopy equivalence of hypercubes is *graded*, for gradings {lean}`Cg` and {lean}`Cg'` of the
+vertex modules and the step {lean}`e`, when its two maps of hypercubes are graded and its two
+homotopies are graded ({name}`TauCeti.ChainHypercube.Hom.IsGraded`,
+{name}`TauCeti.ChainHypercube.Hom.Homotopy.IsGraded`). Equivalently, its total maps have degree zero
+and its total homotopies degree {lean}`e` for the total gradings
+({forward}`TauCeti.ChainHypercube.HomotopyEquiv.isGraded_iff_isGraded_total`). -/
 structure IsGraded (E : HomotopyEquiv H H') : Prop where
   /-- The forward map is graded. -/
   hom : E.hom.IsGraded Cg Cg' e
   /-- The inverse is graded. -/
   inv : E.inv.IsGraded Cg' Cg e
-  /-- The homotopy from `inv ∘ hom` to the identity is graded. -/
+  /-- The homotopy from $`\operatorname{inv} \circ \hom` to the identity is graded. -/
   homotopyHomInvId : E.homotopyHomInvId.IsGraded Cg Cg e
-  /-- The homotopy from `hom ∘ inv` to the identity is graded. -/
+  /-- The homotopy from $`\hom \circ \operatorname{inv}` to the identity is graded. -/
   homotopyInvHomId : E.homotopyInvHomId.IsGraded Cg' Cg' e
 
 variable (H Cg e) in
@@ -518,8 +533,8 @@ theorem IsGraded.symm {E : HomotopyEquiv H H'} (h : E.IsGraded Cg Cg' e) :
     E.symm.IsGraded Cg' Cg e :=
   isGraded_symm.2 h
 
-/-- **A homotopy equivalence of hypercubes is graded exactly when its total homotopy equivalence
-is graded**, for the total gradings, with homotopies of degree `e`. -/
+/-- *A homotopy equivalence of hypercubes is graded exactly when its total homotopy equivalence
+is graded*, for the total gradings, with homotopies of degree {lean}`e`. -/
 theorem isGraded_iff_isGraded_total {E : HomotopyEquiv H H'} :
     E.IsGraded Cg Cg' e ↔ E.total.IsGraded (totalGrading Cg e) (totalGrading Cg' e) e := by
   constructor
@@ -535,13 +550,13 @@ theorem isGraded_iff_isGraded_total {E : HomotopyEquiv H H'} :
       Hom.Homotopy.isGraded_iff_isHomogeneous_total.2 h.homotopyInvHomId⟩
 
 /-- The total homotopy equivalence of a graded homotopy equivalence of hypercubes is graded, for
-the total gradings, with homotopies of degree `e`. -/
+the total gradings, with homotopies of degree {lean}`e`. -/
 theorem IsGraded.total {E : HomotopyEquiv H H'} (h : E.IsGraded Cg Cg' e) :
     E.total.IsGraded (totalGrading Cg e) (totalGrading Cg' e) e :=
   isGraded_iff_isGraded_total.1 h
 
 /-- The vertex homotopy equivalences of a graded homotopy equivalence of hypercubes are graded,
-with homotopies of degree `e`. -/
+with homotopies of degree {lean}`e`. -/
 theorem IsGraded.vertex {E : HomotopyEquiv H H'} (h : E.IsGraded Cg Cg' e) (S : Finset ι) :
     (E.vertex S).IsGraded (Cg S) (Cg' S) e where
   hom := by simpa using Hom.isGraded_iff.1 h.hom S S
@@ -569,11 +584,13 @@ variable {R ι Γ : Type*} [Ring R] [Fintype ι] [AddCommGroup Γ]
 
 namespace Hom
 
-/-- **The grading of the mapping cone of a map of hypercubes.** The mapping cone of `F : H → H'`
-is graded, with step `e`, by the product of the shift of `Cg S` by `-e` and `Cg' S` at each vertex
-`S`, in which an element of degree `p` of `C S` has degree `p + e`, exactly when `H` and `H'` are
-graded and `F` is graded: the shift turns the degree `(|T| - |S|) • e` of the components of `F`
-into the degree `(|T| - |S| - 1) • e` of the arrows of the cone. -/
+/-- *The grading of the mapping cone of a map of hypercubes.* The mapping cone of $`F : H \to H'` is
+graded, with step {lean}`e`, by the product of the shift of $`\mathit{Cg}(S)` by $`-e` and
+$`\mathit{Cg}'(S)` at each vertex $`S`, in which an element of degree $`p` of $`C(S)` has degree
+$`p + e`, exactly when {lean}`H` and {lean}`H'` are graded and {lean}`F` is graded: the shift turns
+the degree $`(|T| - |S|) \cdot e` of the components of {lean}`F` into the degree
+$`(|T| - |S| - 1) \cdot e` of the arrows of the cone.
+-/
 theorem isGraded_cone_iff {F : Hom H H'} :
     F.cone.IsGraded (fun S ↦ Graded.prod (Graded.shift (Cg S) (-e)) (Cg' S)) e ↔
       H.IsGraded Cg e ∧ H'.IsGraded Cg' e ∧ F.IsGraded Cg Cg' e := by
@@ -624,14 +641,15 @@ private theorem isGraded_coneHomotopy (hH : H.IsGraded Cg e) (hH' : H'.IsGraded 
     exact (hEg S).isHomogeneous_coneContraction_homotopy (hH.isHomogeneous_arrow_self S)
       (hH'.isHomogeneous_arrow_self S) _ _
 
-/-- **Graded vertexwise homotopy equivalences give a graded homotopy equivalence of hypercubes.**
-Let `H` and `H'` be graded hypercubes and `F : H → H'` a graded map of hypercubes whose vertex maps
-`F_{S,S}` are the forward maps of graded homotopy equivalences `E S` of the vertex complexes, with
-inverses of degree zero and homotopies of degree `e`. Then the homotopy equivalence of hypercubes
-`TauCeti.ChainHypercube.HomotopyEquiv.ofVertex` extending `F` is graded: the higher components of
-its inverse and of its homotopies have the degrees `(|T| - |S|) • e` and `(|T| - |S| + 1) • e`
-required of maps and homotopies of graded hypercubes. So it is a homotopy equivalence of the total
-complexes for their total gradings (`TauCeti.ChainHypercube.HomotopyEquiv.IsGraded.total`). -/
+/-- *Graded vertexwise homotopy equivalences give a graded homotopy equivalence of hypercubes.* Let
+{lean}`H` and {lean}`H'` be graded hypercubes and $`F : H \to H'` a graded map of hypercubes whose
+vertex maps $`F_{S,S}` are the forward maps of graded homotopy equivalences $`E(S)` of the vertex
+complexes, with inverses of degree zero and homotopies of degree {lean}`e`. Then the homotopy
+equivalence of hypercubes {name}`TauCeti.ChainHypercube.HomotopyEquiv.ofVertex` extending {lean}`F`
+is graded: the higher components of its inverse and of its homotopies have the degrees
+$`(|T| - |S|) \cdot e` and $`(|T| - |S| + 1) \cdot e` required of maps and homotopies of graded
+hypercubes. So it is a homotopy equivalence of the total complexes for their total gradings
+({name}`TauCeti.ChainHypercube.HomotopyEquiv.IsGraded.total`). -/
 theorem isGraded_ofVertex (hH : H.IsGraded Cg e) (hH' : H'.IsGraded Cg' e)
     (hF : F.IsGraded Cg Cg' e) (hEg : ∀ S, (E S).IsGraded (Cg S) (Cg' S) e) :
     (ofVertex F E hE).IsGraded Cg Cg' e := by
@@ -662,10 +680,10 @@ theorem isGraded_ofVertex (hH : H.IsGraded Cg e) (hH' : H'.IsGraded Cg' e)
 
 end OfVertex
 
-/-- **A graded map of graded hypercubes is the forward map of a graded homotopy equivalence of
-hypercubes exactly when each of its vertex maps is the forward map of a graded homotopy
-equivalence of the vertex complexes**, with homotopies of degree `e`. This is the graded form of
-`TauCeti.ChainHypercube.HomotopyEquiv.exists_hom_eq_iff`. -/
+/-- *A graded map of graded hypercubes is the forward map of a graded homotopy equivalence of
+hypercubes exactly when each of its vertex maps is the forward map of a graded homotopy equivalence
+of the vertex complexes*, with homotopies of degree {lean}`e`. This is the graded form of
+{name}`TauCeti.ChainHypercube.HomotopyEquiv.exists_hom_eq_iff`. -/
 theorem exists_isGraded_hom_eq_iff (hH : H.IsGraded Cg e) (hH' : H'.IsGraded Cg' e)
     {F : Hom H H'} (hF : F.IsGraded Cg Cg' e) :
     (∃ E : HomotopyEquiv H H', E.IsGraded Cg Cg' e ∧ E.hom = F) ↔

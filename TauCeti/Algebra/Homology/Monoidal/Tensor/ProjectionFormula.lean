@@ -8,16 +8,18 @@ module
 public import TauCeti.Algebra.Homology.Monoidal.Summand
 public import Mathlib.Algebra.Homology.Additive
 public import TauCeti.CategoryTheory.Monoidal.ProjectionFormula
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projection formula for homological complexes
 
 For preadditive monoidal categories whose tensors are additive in each variable, a natural
-projection isomorphism `L (G X ⊗ Y) ≅ X ⊗ L Y` extends to homological complexes of any
-shape with tensor signs when `G` preserves zero morphisms and `L` is additive and preserves
-the coproducts along the tensor diagonals.
-The comparison uses the existing tensor differential, including its Koszul sign.
-Only the tensor products of the complexes involved are required to exist.
+projection isomorphism $`L(G(X) \otimes Y) \cong X \otimes L(Y)` extends to homological complexes of
+any shape with tensor signs when $`G` preserves zero morphisms and $`L` is additive and preserves
+the coproducts along the tensor diagonals. The comparison uses the existing tensor differential,
+including its Koszul sign. Only the tensor products of the complexes involved are required to exist.
 
 This is the projection formula for complexes used to transfer K-flatness through an exact
 restriction functor with exact extension by zero. See Stacks Project, Lemmas 18.27.9
@@ -62,7 +64,7 @@ variable (K : HomologicalComplex C c) (E : HomologicalComplex D c)
 
 include G e in
 omit [HasTensor K ((L.mapHomologicalComplex c).obj E)] [DecidableEq I] in
-/-- If the source tensor product exists, a projection formula and preservation by `L` of its
+/-- If the source tensor product exists, a projection formula and preservation by {lean}`L` of its
 diagonal coproducts give existence of the target tensor product. No chosen target tensor
 instance is required. -/
 lemma hasTensor_of_projectionFormula :
@@ -144,11 +146,11 @@ private lemma projectionFormulaHomologicalComplexXIso_inv_comm (n m : I) :
     projectionFormulaHomologicalComplexXIso_inv_d₁,
     projectionFormulaHomologicalComplexXIso_inv_d₂]
 
-/-- A natural projection isomorphism lifts to homological complexes of any shape with tensor
-signs when both categories have biadditive tensors, `G` preserves zero morphisms, and `L`
-is additive and preserves the diagonal coproducts. Both tensor products must exist; the
-target existence can be obtained from `hasTensor_of_projectionFormula`. For identity functors
-it is computed by `HomologicalComplex.projectionFormulaHomologicalComplexIso_id_hom`. -/
+/-- A natural projection isomorphism lifts to homological complexes of any shape with tensor signs
+when both categories have biadditive tensors, {lean}`G` preserves zero morphisms, and {lean}`L` is
+additive and preserves the diagonal coproducts. Both tensor products must exist; the target
+existence can be obtained from {name}`hasTensor_of_projectionFormula`. For identity functors it is
+computed by {forward}`HomologicalComplex.projectionFormulaHomologicalComplexIso_id_hom`. -/
 def projectionFormulaHomologicalComplexIso :
     (L.mapHomologicalComplex c).obj
         (tensorObj ((G.mapHomologicalComplex c).obj K) E) ≅

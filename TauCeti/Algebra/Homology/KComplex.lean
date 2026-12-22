@@ -15,51 +15,59 @@ public import TauCeti.Algebra.BigOperators.Fin
 public import TauCeti.Algebra.Group.Conj
 import Mathlib.Tactic.Group
 import TauCeti.Data.Fin.Tuple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The K-complex of a module over an algebra with Hurwitz generators
 
-Let `c` be a conjugacy class of a group `G`, let `A` be an algebra over a commutative ring `k`, and
-let `r : c → A` satisfy the **Hurwitz relations** `r g * r h = r (g h g⁻¹) * r g`. For an
-`A`-module `M`, the K-complex `K(M)` of Ellenberg, Venkatesh and Westerland has in degree `q` the
-`k`-module `k[c^q] ⊗ M` of `M`-valued finitely supported functions on `q`-tuples of members of
-`c`, here `(Fin q → c) →₀ M`, and differential
+Let $`c` be a conjugacy class of a group $`G`, let $`A` be an algebra over a commutative ring $`k`,
+and let $`r : c \to A` satisfy the *Hurwitz relations*
+$`r(g) \cdot r(h) = r(g(h, g^{-1})) \cdot r(g)`. For an $`A`-module $`M`, the K-complex $`K(M)` of
+Ellenberg, Venkatesh and Westerland has in degree $`q` the $`k`-module $`k[c^q] \otimes M` of
+$`M`-valued finitely supported functions on $`q`-tuples of members of $`c`, here
+$`(\operatorname{Fin}(q) \to c) \to_0 M`, and differential
 
-`(g₀, …, g_q) ⊗ m ↦ ∑ᵢ (-1)ⁱ (g₀, …, ĝᵢ, …, g_q) ⊗ r(gᵢ^(gᵢ₊₁ ⋯ g_q)) m`,
+$`(g_0, \ldots, g_q) \otimes m \mapsto \sum_i (-1)^i (g_0, \ldots, \hat{g}_i, \ldots, g_q) \otimes r(g_i^{g_{i+1} \cdots g_q}) m`,
 
-where `g^h = h⁻¹ g h` and the empty product is `1`. Deleting the `i`-th entry is a face map, and the
-Hurwitz relations are exactly what makes these faces satisfy the semisimplicial identities, so the
-alternating sum squares to zero (`TauCeti.sum_neg_one_pow_smul_sum_neg_one_pow_smul_eq_zero`).
+where $`g^h = h^{-1} g h` and the empty product is $`1`. Deleting the $`i`-th entry is a face map,
+and the Hurwitz relations are exactly what makes these faces satisfy the semisimplicial identities,
+so the alternating sum squares to zero
+({name}`TauCeti.sum_neg_one_pow_smul_sum_neg_one_pow_smul_eq_zero`).
 
-The motivating case is the ring `R = ⨁ₙ H₀(Hurₙ; k)` of components of Hurwitz spaces, with `r g`
-the class of the one-term tuple `(g)`: there the homology of `K(M)` in degrees `0` and `1` controls
-the stability of a central element of `R` acting on a graded `R`-module `M`. The construction
-needs only the Hurwitz relations, so it is made here for any algebra and any module, without
-the internal grading.
+The motivating case is the ring $`R = \bigoplus_n H_0(\operatorname{Hur}_n; k)` of components of
+Hurwitz spaces, with $`r(g)` the class of the one-term tuple $`(g)`: there the homology of $`K(M)`
+in degrees $`0` and $`1` controls the stability of a central element of $`R` acting on a graded
+$`R`-module $`M`. The construction needs only the Hurwitz relations, so it is made here for any
+algebra and any module, without the internal grading.
 
 ## Main declarations
 
-* `TauCeti.KComplex.suffixConj`: the conjugate `gᵢ^(gᵢ₊₁ ⋯ gₙ₋₁)` of an entry of a tuple by the
-  product of the later entries.
-* `TauCeti.KComplex.partialProd_removeNth_mul_suffixConj`: deleting an entry and appending its
-  conjugate `suffixConj` keeps the ordered product.
-* `TauCeti.KComplex.IsHurwitzFamily`: the Hurwitz relations for a family `r : c → A`.
-* `TauCeti.KComplex.face`: the `i`-th face map `K(M)_(q+1) → K(M)_q`.
-* `TauCeti.KComplex.face_comp_face`: the semisimplicial identities, from the Hurwitz relations.
-* `TauCeti.KComplex.d`: the differential, the alternating sum of the faces, with its value on a
-  basis tuple `TauCeti.KComplex.d_single`, its low-degree cases `TauCeti.KComplex.d_zero_single`
-  and `TauCeti.KComplex.d_one_single`, and `TauCeti.KComplex.d_comp_d`.
-* `TauCeti.kComplex`: the K-complex, a chain complex of `k`-modules, whose differential is
-  `KComplex.d` (`TauCeti.kComplex_d`).
-* `TauCeti.kComplex_d_eq_zero`: when every `r g` acts by zero, as on `k` through an augmentation,
-  every differential vanishes.
-* `TauCeti.kComplexMap`: an `A`-linear map induces a chain map, functorially
-  (`TauCeti.kComplexMap_id`, `TauCeti.kComplexMap_comp`) and additively
-  (`TauCeti.kComplexMap_add`, `TauCeti.kComplexMap_zero`).
-* `TauCeti.kComplexMulRight`: right multiplication of the coefficients of the K-complex of an
-  algebra, as a left module over itself, by an element; these chain maps make it a complex of right
-  modules (`TauCeti.kComplexMulRight_one`, `TauCeti.kComplexMulRight_mul`,
-  `TauCeti.kComplexMulRight_add`).
+* {forward}`TauCeti.KComplex.suffixConj`: the conjugate $`g_i^{g_{i+1} \cdots g_{n-1}}` of an entry
+  of a tuple by the product of the later entries.
+* {forward}`TauCeti.KComplex.partialProd_removeNth_mul_suffixConj`: deleting an entry and appending
+  its conjugate {forward (full := TauCeti.KComplex.suffixConj)}`suffixConj` keeps the ordered
+  product.
+* {forward}`TauCeti.KComplex.IsHurwitzFamily`: the Hurwitz relations for a family $`r : c \to A`.
+* {forward}`TauCeti.KComplex.face`: the $`i`-th face map $`K(M)_{q+1} \to K(M)_q`.
+* {forward}`TauCeti.KComplex.face_comp_face`: the semisimplicial identities, from the Hurwitz
+  relations.
+* {forward}`TauCeti.KComplex.d`: the differential, the alternating sum of the faces, with its value
+  on a basis tuple {forward}`TauCeti.KComplex.d_single`, its low-degree cases
+  {forward}`TauCeti.KComplex.d_zero_single` and {forward}`TauCeti.KComplex.d_one_single`, and
+  {forward}`TauCeti.KComplex.d_comp_d`.
+* {forward}`TauCeti.kComplex`: the K-complex, a chain complex of $`k`-modules, whose differential is
+  {forward (full := TauCeti.KComplex.d)}`KComplex.d` ({forward}`TauCeti.kComplex_d`).
+* {forward}`TauCeti.kComplex_d_eq_zero`: when every $`r(g)` acts by zero, as on $`k` through an
+  augmentation, every differential vanishes.
+* {forward}`TauCeti.kComplexMap`: an $`A`-linear map induces a chain map, functorially
+  ({forward}`TauCeti.kComplexMap_id`, {forward}`TauCeti.kComplexMap_comp`) and additively
+  ({forward}`TauCeti.kComplexMap_add`, {forward}`TauCeti.kComplexMap_zero`).
+* {forward}`TauCeti.kComplexMulRight`: right multiplication of the coefficients of the K-complex of
+  an algebra, as a left module over itself, by an element; these chain maps make it a complex of
+  right modules ({forward}`TauCeti.kComplexMulRight_one`, {forward}`TauCeti.kComplexMulRight_mul`,
+  {forward}`TauCeti.kComplexMulRight_add`).
 
 ## References
 
@@ -77,15 +85,16 @@ namespace KComplex
 
 variable {G : Type*} [Group G] {c : ConjClasses G} {n : ℕ}
 
-/-- The conjugate `gᵢ^s = s⁻¹ gᵢ s` of the entry `gᵢ` of a tuple `w = (g₀, …, gₙ₋₁)` of members of
-the conjugacy class `c` by the product `s = gᵢ₊₁ ⋯ gₙ₋₁` of the later entries, written with the
-partial products `Pⱼ = g₀ ⋯ gⱼ₋₁` as `s = Pᵢ₊₁⁻¹ Pₙ`. It is again a member of `c`. -/
+/-- The conjugate $`g_i^s = s^{-1} g_i s` of the entry $`g_i` of a tuple
+$`w = (g_0, \ldots, g_{n-1})` of members of the conjugacy class {lean}`c` by the product
+$`s = g_{i+1} \cdots g_{n-1}` of the later entries, written with the partial products
+$`P_j = g_0 \cdots g_{j-1}` as $`s = P_{i+1}^{-1} P_n`. It is again a member of {lean}`c`. -/
 def suffixConj (w : Fin n → c.carrier) (i : Fin n) : c.carrier :=
   let s := (Fin.partialProd (fun j ↦ (w j : G)) i.succ)⁻¹ *
     Fin.partialProd (fun j ↦ (w j : G)) (Fin.last n)
   ⟨s⁻¹ * w i * s, c.conj_inv_mem_carrier (w i).property s⟩
 
-/-- The value of `suffixConj w i` in `G`. -/
+/-- The value of {lean}`suffixConj w i` in {lean}`G`. -/
 theorem coe_suffixConj (w : Fin n → c.carrier) (i : Fin n) :
     (suffixConj w i : G) =
       ((Fin.partialProd (fun j ↦ (w j : G)) i.succ)⁻¹ *
@@ -94,8 +103,8 @@ theorem coe_suffixConj (w : Fin n → c.carrier) (i : Fin n) :
           Fin.partialProd (fun j ↦ (w j : G)) (Fin.last n)) :=
   (rfl)
 
-/-- The conjugate of the entry at position `i` in terms of partial products only:
-`Pₙ⁻¹ Pᵢ₊₁ Pᵢ⁻¹ Pₙ`. -/
+/-- The conjugate of the entry at position {lean}`i` in terms of partial products only:
+$`P_n^{-1} P_{i+1} P_i^{-1} P_n`. -/
 private theorem coe_suffixConj_eq_partialProd (w : Fin n → c.carrier) (i : Fin n) :
     (suffixConj w i : G) =
       (Fin.partialProd (fun j ↦ (w j : G)) (Fin.last n))⁻¹ *
@@ -111,8 +120,8 @@ theorem suffixConj_last (w : Fin (n + 1) → c.carrier) :
     suffixConj w (Fin.last n) = w (Fin.last n) :=
   Subtype.ext <| by simp [coe_suffixConj]
 
-/-- Deleting an entry at or before position `i` leaves the entries after the following one, and
-hence the conjugate at that position, unchanged. -/
+/-- Deleting an entry at or before position {lean}`i` leaves the entries after the following one,
+and hence the conjugate at that position, unchanged. -/
 private theorem suffixConj_removeNth_castSucc (w : Fin (n + 2) → c.carrier) {i j : Fin (n + 1)}
     (hij : i ≤ j) : suffixConj (i.castSucc.removeNth w) j = suffixConj w j.succ := by
   apply Subtype.ext
@@ -125,8 +134,8 @@ private theorem suffixConj_removeNth_castSucc (w : Fin (n + 2) → c.carrier) {i
   simp only [Fin.succ_last, Fin.succ_castSucc]
   group
 
-/-- Deleting an entry after position `i` conjugates the conjugate at `i` by the conjugate of the
-deleted entry. -/
+/-- Deleting an entry after position {lean}`i` conjugates the conjugate at {lean}`i` by the
+conjugate of the deleted entry. -/
 private theorem suffixConj_removeNth_succ (w : Fin (n + 2) → c.carrier) {i j : Fin (n + 1)}
     (hij : i ≤ j) :
     (suffixConj (j.succ.removeNth w) i : G) =
@@ -149,8 +158,8 @@ theorem suffixConj_cons_succ (p : c.carrier) (w : Fin n → c.carrier) (i : Fin 
     Fin.cons_succ]
   group
 
-/-- The first entry `p` of `(p, w)` is conjugated by the ordered product `Pₙ` of `w`:
-its conjugate is `Pₙ⁻¹ p Pₙ`. -/
+/-- The first entry {lean}`p` of $`(p, w)` is conjugated by the ordered product $`P_n` of {lean}`w`:
+its conjugate is $`P_n^{-1} p P_n`. -/
 theorem coe_suffixConj_cons_zero (p : c.carrier) (w : Fin n → c.carrier) :
     (suffixConj (Fin.cons p w : Fin (n + 1) → c.carrier) 0 : G) =
       (Fin.partialProd (fun j ↦ (w j : G)) (Fin.last n))⁻¹ * p *
@@ -159,7 +168,7 @@ theorem coe_suffixConj_cons_zero (p : c.carrier) (w : Fin n → c.carrier) :
     Fin.cons_succ, Fin.partialProd_zero]
   group
 
-/-- The ordered product of a tuple is the ordered product of the tuple with its `i`-th entry
+/-- The ordered product of a tuple is the ordered product of the tuple with its {lean}`i`-th entry
 deleted, followed by the conjugate of that entry by the product of the later entries. -/
 theorem partialProd_removeNth_mul_suffixConj (w : Fin (n + 1) → c.carrier) (i : Fin (n + 1)) :
     Fin.partialProd (fun j ↦ (i.removeNth w j : G)) (Fin.last n) * (suffixConj w i : G) =
@@ -171,8 +180,8 @@ theorem partialProd_removeNth_mul_suffixConj (w : Fin (n + 1) → c.carrier) (i 
 variable (k : Type*) {A : Type*} (M : Type*) [CommRing k] [Semiring A] [Algebra k A]
   [AddCommGroup M] [Module k M] [Module A M] [IsScalarTower k A M]
 
-/-- The `i`-th face map `K(M)_(q+1) → K(M)_q` of the K-complex: it deletes the `i`-th entry `gᵢ`
-of a tuple and acts on the coefficient by `r(gᵢ^(gᵢ₊₁ ⋯ g_q))`. -/
+/-- The {lean}`i`-th face map $`K(M)_{q+1} \to K(M)_q` of the K-complex: it deletes the {lean}`i`-th
+entry $`g_i` of a tuple and acts on the coefficient by $`r(g_i^{g_{i+1} \cdots g_q})`. -/
 noncomputable def face (r : c.carrier → A) {q : ℕ} (i : Fin (q + 1)) :
     ((Fin (q + 1) → c.carrier) →₀ M) →ₗ[k] (Fin q → c.carrier) →₀ M :=
   Finsupp.lsum k fun w ↦
@@ -180,12 +189,13 @@ noncomputable def face (r : c.carrier → A) {q : ℕ} (i : Fin (q + 1)) :
 
 variable {k M}
 
-/-- The family `r : c → A` satisfies the **Hurwitz relations** `r g * r h = r (g h g⁻¹) * r g` for
-all `g` and `h` in the conjugacy class `c`. -/
+/-- The family $`r : c \to A` satisfies the *Hurwitz relations*
+$`r(g) \cdot r(h) = r(g(h, g^{-1})) \cdot r(g)` for all $`g` and $`h` in the conjugacy class
+{lean}`c`. -/
 def IsHurwitzFamily (r : c.carrier → A) : Prop :=
   ∀ g h : c.carrier, r g * r h = r ⟨g * h * (g : G)⁻¹, c.conj_mem_carrier h.property g⟩ * r g
 
-/-- Unfolds `IsHurwitzFamily` to the Hurwitz relations. -/
+/-- Unfolds {name}`IsHurwitzFamily` to the Hurwitz relations. -/
 theorem isHurwitzFamily_iff {r : c.carrier → A} :
     IsHurwitzFamily r ↔
       ∀ g h : c.carrier, r g * r h = r ⟨g * h * (g : G)⁻¹, c.conj_mem_carrier h.property g⟩ * r g :=
@@ -199,8 +209,9 @@ theorem face_single (r : c.carrier → A) {q : ℕ} (i : Fin (q + 1)) (w : Fin (
       Finsupp.single (i.removeNth w) (r (suffixConj w i) • m) := by
   simp [face]
 
-/-- The **semisimplicial identities** of the faces of the K-complex: when `r` satisfies the
-Hurwitz relations, `∂ᵢ ∘ ∂ⱼ₊₁ = ∂ⱼ ∘ ∂ᵢ` for `i ≤ j`. -/
+/-- The *semisimplicial identities* of the faces of the K-complex: when {lean}`r` satisfies the
+Hurwitz relations, $`\partial_i \circ \partial_{j+1} = \partial_j \circ \partial_i` for $`i \le j`.
+-/
 theorem face_comp_face {r : c.carrier → A} (hr : IsHurwitzFamily r) {q : ℕ} {i j : Fin (q + 1)}
     (hij : i ≤ j) :
     face k M r i ∘ₗ face k M r j.succ = face k M r j ∘ₗ face k M r i.castSucc := by
@@ -215,8 +226,9 @@ theorem face_comp_face {r : c.carrier → A} (hr : IsHurwitzFamily r) {q : ℕ} 
     Fin.predAbove_succ_of_le _ _ hij]
 
 variable (k M) in
-/-- The differential `K(M)_(q+1) → K(M)_q` of the K-complex, the alternating sum of the faces:
-`(g₀, …, g_q) ⊗ m ↦ ∑ᵢ (-1)ⁱ (g₀, …, ĝᵢ, …, g_q) ⊗ r(gᵢ^(gᵢ₊₁ ⋯ g_q)) m`. -/
+/-- The differential $`K(M)_{q+1} \to K(M)_q` of the K-complex, the alternating sum of the faces:
+$`(g_0, \ldots, g_q) \otimes m \mapsto \sum_i (-1)^i (g_0, \ldots, \hat{g}_i, \ldots, g_q) \otimes r(g_i^{g_{i+1} \cdots g_q}) m`.
+-/
 noncomputable def d (r : c.carrier → A) (q : ℕ) :
     ((Fin (q + 1) → c.carrier) →₀ M) →ₗ[k] (Fin q → c.carrier) →₀ M :=
   ∑ i : Fin (q + 1), (-1 : ℤ) ^ (i : ℕ) • face k M r i
@@ -228,15 +240,15 @@ theorem d_single (r : c.carrier → A) {q : ℕ} (w : Fin (q + 1) → c.carrier)
         (-1 : ℤ) ^ (i : ℕ) • Finsupp.single (i.removeNth w) (r (suffixConj w i) • m) := by
   simp [d]
 
-/-- In degree one the differential is the action: `(g) ⊗ m ↦ r g • m`, the target being
-`M`-valued functions on the single empty tuple. -/
+/-- In degree one the differential is the action: $`(g) \otimes m \mapsto r g \cdot m`, the target
+being {lean}`M`-valued functions on the single empty tuple. -/
 theorem d_zero_single (r : c.carrier → A) (w : Fin 1 → c.carrier) (m : M) :
     d k M r 0 (Finsupp.single w m) = Finsupp.single Fin.elim0 (r (w 0) • m) := by
   have h0 : suffixConj w 0 = w 0 := by simpa using suffixConj_last (n := 0) w
   rw [d_single, Fin.sum_univ_one, h0, Subsingleton.elim (Fin.removeNth 0 w) Fin.elim0]
   simp
 
-/-- In degree two, `(g, h) ⊗ m ↦ (h) ⊗ r(h⁻¹ g h) m - (g) ⊗ r h m`. -/
+/-- In degree two, $`(g, h) \otimes m \mapsto (h) \otimes r(h^{-1} g h) m - (g) \otimes r h m`. -/
 theorem d_one_single (r : c.carrier → A) (g h : c.carrier) (m : M) :
     d k M r 1 (Finsupp.single ![g, h] m) =
       Finsupp.single ![h]
@@ -257,7 +269,7 @@ theorem d_one_single (r : c.carrier → A) (g h : c.carrier) (m : M) :
   rw [d_single, Fin.sum_univ_two, h0, h1, hw0, hw1]
   simp [sub_eq_add_neg]
 
-/-- The differential squares to zero when `r` satisfies the Hurwitz relations. -/
+/-- The differential squares to zero when {lean}`r` satisfies the Hurwitz relations. -/
 theorem d_comp_d {r : c.carrier → A} (hr : IsHurwitzFamily r) (q : ℕ) :
     d k M r q ∘ₗ d k M r (q + 1) = 0 := by
   refine LinearMap.ext fun x ↦ ?_
@@ -268,15 +280,15 @@ theorem d_comp_d {r : c.carrier → A} (hr : IsHurwitzFamily r) (q : ℕ) :
     (fun i j ↦ face k M r j (face k M r i x))
     fun _ _ hij ↦ LinearMap.congr_fun (face_comp_face hr hij) x
 
-/-- If every `r g` acts by zero on `M`, for instance on `k` through an augmentation `A → k` killing
-every `r g`, then the differential vanishes. -/
+/-- If every $`r(g)` acts by zero on {lean}`M`, for instance on {lean}`k` through an augmentation
+$`A \to k` killing every $`r(g)`, then the differential vanishes. -/
 theorem d_eq_zero {r : c.carrier → A} (h : ∀ (g : c.carrier) (m : M), r g • m = 0) (q : ℕ) :
     d k M r q = 0 :=
   Finsupp.lhom_ext fun w m ↦ by simp [d_single, h]
 
 variable {N : Type*} [AddCommGroup N] [Module k N] [Module A N] [IsScalarTower k A N]
 
-/-- An `A`-linear map applied to the coefficients commutes with the differential. -/
+/-- An {lean}`A`-linear map applied to the coefficients commutes with the differential. -/
 theorem d_comp_mapRange (r : c.carrier → A) (f : M →ₗ[A] N) (q : ℕ) :
     d k N r q ∘ₗ Finsupp.mapRange.linearMap (f.restrictScalars k) =
       Finsupp.mapRange.linearMap (f.restrictScalars k) ∘ₗ d k M r q :=
@@ -292,10 +304,12 @@ variable (k : Type*) {G : Type*} [Group G] {c : ConjClasses G} {A : Type*} [Comm
   [Semiring A] [Algebra k A] (r : c.carrier → A) (hr : IsHurwitzFamily r)
   (M : Type v) [AddCommGroup M] [Module k M] [Module A M] [IsScalarTower k A M]
 
-/-- The **K-complex** `K(M)` of a module `M` over an algebra `A` with a family `r : c → A`
-satisfying the Hurwitz relations: the chain complex of `k`-modules with `(Fin q → c) →₀ M` in degree
-`q` and differential `KComplex.d`, the alternating sum of the faces `KComplex.face`,
-`(g₀, …, g_q) ⊗ m ↦ ∑ᵢ (-1)ⁱ (g₀, …, ĝᵢ, …, g_q) ⊗ r(gᵢ^(gᵢ₊₁ ⋯ g_q)) m`. -/
+/-- The *K-complex* $`K(M)` of a module {lean}`M` over an algebra {lean}`A` with a family
+$`r : c \to A` satisfying the Hurwitz relations: the chain complex of {lean}`k`-modules with
+$`(\operatorname{Fin}(q) \to c) \to_0 M` in degree $`q` and differential {name}`KComplex.d`, the
+alternating sum of the faces {name}`KComplex.face`,
+$`(g_0, \ldots, g_q) \otimes m \mapsto \sum_i (-1)^i (g_0, \ldots, \hat{g}_i, \ldots, g_q) \otimes r(g_i^{g_{i+1} \cdots g_q}) m`.
+-/
 -- Exposed so that its terms unfold to the modules `(Fin q → c) →₀ M` on which `KComplex.d` and
 -- the induced chain maps are defined.
 @[expose] noncomputable def kComplex : ChainComplex (ModuleCat k) ℕ :=
@@ -316,8 +330,8 @@ theorem kComplex_d (q : ℕ) :
 
 variable {k r hr M}
 
-/-- If every `r g` acts by zero on `M`, for instance on `k` through an augmentation `A → k` killing
-every `r g`, then every differential of the K-complex vanishes. -/
+/-- If every $`r(g)` acts by zero on {lean}`M`, for instance on {lean}`k` through an augmentation
+$`A \to k` killing every $`r(g)`, then every differential of the K-complex vanishes. -/
 theorem kComplex_d_eq_zero (h : ∀ (g : c.carrier) (m : M), r g • m = 0) (i j : ℕ) :
     (kComplex k r hr M).d i j = 0 := by
   by_cases hij : i = j + 1
@@ -329,8 +343,8 @@ theorem kComplex_d_eq_zero (h : ∀ (g : c.carrier) (m : M), r g • m = 0) (i j
 variable {N P : Type v} [AddCommGroup N] [Module k N] [Module A N] [IsScalarTower k A N]
   [AddCommGroup P] [Module k P] [Module A P] [IsScalarTower k A P]
 
-/-- An `A`-linear map `f : M → N` induces a chain map `K(M) → K(N)`, applying `f` to the
-coefficients. -/
+/-- An {lean}`A`-linear map $`f : M \to N` induces a chain map $`K(M) \to K(N)`, applying {lean}`f`
+to the coefficients. -/
 noncomputable def kComplexMap (f : M →ₗ[A] N) : kComplex k r hr M ⟶ kComplex k r hr N :=
   ChainComplex.ofHom (fun _ ↦ ModuleCat.ofHom (Finsupp.mapRange.linearMap (f.restrictScalars k)))
     fun q ↦ by
@@ -379,17 +393,17 @@ section MulRight
 
 variable (k) {R : Type*} [Ring R] [Algebra k R] (s : c.carrier → R) (hs : IsHurwitzFamily s)
 
-/-- Right multiplication by `x` on the coefficients of the K-complex `K(R)` of an algebra `R`,
-regarded as a left module over itself: the chain map `(w; y) ↦ (w; y x)`. It is a chain map
-because the differential acts on the coefficients by left multiplications, and these maps make
-`K(R)` a complex of right `R`-modules. -/
+/-- Right multiplication by {lean}`x` on the coefficients of the K-complex $`K(R)` of an algebra
+{lean}`R`, regarded as a left module over itself: the chain map $`(w; y) \mapsto (w; y x)`. It is a
+chain map because the differential acts on the coefficients by left multiplications, and these maps
+make $`K(R)` a complex of right {lean}`R`-modules. -/
 noncomputable def kComplexMulRight (x : R) : kComplex k s hs R ⟶ kComplex k s hs R :=
   kComplexMap (LinearMap.toSpanSingleton R R x)
 
 variable {k s hs}
 
-/-- The components of right multiplication by `x` apply right multiplication by `x` to every
-coefficient. -/
+/-- The components of right multiplication by {lean}`x` apply right multiplication by {lean}`x` to
+every coefficient. -/
 @[simp]
 theorem kComplexMulRight_f (x : R) (q : ℕ) :
     (kComplexMulRight k s hs x).f q =
@@ -397,7 +411,7 @@ theorem kComplexMulRight_f (x : R) (q : ℕ) :
         (Finsupp.mapRange.linearMap ((LinearMap.toSpanSingleton R R x).restrictScalars k)) :=
   kComplexMap_f _ q
 
-/-- Right multiplication by `1` is the identity. -/
+/-- Right multiplication by $`1` is the identity. -/
 @[simp]
 theorem kComplexMulRight_one : kComplexMulRight k s hs 1 = 𝟙 _ := by
   rw [kComplexMulRight, ← kComplexMap_id]
@@ -405,8 +419,8 @@ theorem kComplexMulRight_one : kComplexMulRight k s hs 1 = 𝟙 _ := by
   ext
   simp
 
-/-- Right multiplication by `x * y` is right multiplication by `x` followed by right
-multiplication by `y`: `K(R)` is a complex of right `R`-modules. -/
+/-- Right multiplication by $`x \cdot y` is right multiplication by {lean}`x` followed by right
+multiplication by {lean}`y`: $`K(R)` is a complex of right {lean}`R`-modules. -/
 theorem kComplexMulRight_mul (x y : R) :
     kComplexMulRight k s hs (x * y) = kComplexMulRight k s hs x ≫ kComplexMulRight k s hs y := by
   rw [kComplexMulRight, kComplexMulRight, kComplexMulRight, ← kComplexMap_comp]
@@ -421,7 +435,7 @@ theorem kComplexMulRight_add (x y : R) :
   rw [kComplexMulRight, kComplexMulRight, kComplexMulRight, LinearMap.toSpanSingleton_add,
     kComplexMap_add]
 
-/-- Right multiplication by `0` is zero. -/
+/-- Right multiplication by $`0` is zero. -/
 @[simp]
 theorem kComplexMulRight_zero : kComplexMulRight k s hs 0 = 0 := by
   rw [kComplexMulRight, LinearMap.toSpanSingleton_zero, kComplexMap_zero]

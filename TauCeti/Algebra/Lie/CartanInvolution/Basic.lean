@@ -13,67 +13,73 @@ import TauCeti.Algebra.Lie.Killing.Basic
 import TauCeti.LinearAlgebra.BilinearForm.Basic
 import TauCeti.LinearAlgebra.SesquilinearForm.AdjointPair
 import TauCeti.Logic.Equiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cartan involutions
 
-A *Cartan involution* of a Lie algebra `L` over an ordered field is an involutive Lie algebra
-automorphism `θ` whose twisted Killing form `B_θ(x, y) = -B(x, θ y)` is positive definite, `B`
-being the Killing form. Over `ℝ` these are the Cartan involutions of real semisimple Lie
-algebras, and `L = 𝔨 ⊕ 𝔭` (`LieEquiv.isCompl_fixedSubalgebra_cartanP`) is the Cartan
-decomposition.
+A _Cartan involution_ of a Lie algebra $`L` over an ordered field is an involutive Lie algebra
+automorphism $`\theta` whose twisted Killing form $`B_{\theta}(x, y) = -B(x, \theta y)` is positive
+definite, $`B` being the Killing form. Over $`\mathbb{R}` these are the Cartan involutions of real
+semisimple Lie algebras, and $`L = \mathfrak{k} \oplus \mathfrak{p}`
+({name}`LieEquiv.isCompl_fixedSubalgebra_cartanP`) is the Cartan decomposition.
 
-For a Cartan involution, `B_θ` is an inner product on `L` for which `θ` is orthogonal, `ad x` is
-skew-adjoint for `x ∈ 𝔨` and self-adjoint for `x ∈ 𝔭` (see
-`TauCeti.Algebra.Lie.CartanInvolution.Decomposition`). This file adds the sign of the Killing
-form: it is negative definite on `𝔨` and positive definite on `𝔭`. Consequently the Killing form
-of `L` is nondegenerate, so a Lie algebra with a Cartan involution is semisimple; `𝔭` is the
-Killing-orthogonal complement of `𝔨`, so a Cartan involution is determined by `𝔨`; and `𝔨`
-carries the negative definite invariant form `B|_𝔨`, so that `𝔨` is reductive and is the direct
-sum of its centre and its derived algebra, the latter semisimple with negative definite Killing
-form.
+For a Cartan involution, $`B_{\theta}` is an inner product on $`L` for which $`\theta` is
+orthogonal, $`\operatorname{ad}(x)` is skew-adjoint for $`x \in \mathfrak{k}` and self-adjoint for
+$`x \in \mathfrak{p}` (see {module}`TauCeti.Algebra.Lie.CartanInvolution.Decomposition`). This file
+adds the sign of the Killing form: it is negative definite on $`\mathfrak{k}` and positive definite
+on $`\mathfrak{p}`. Consequently the Killing form of $`L` is nondegenerate, so a Lie algebra with a
+Cartan involution is semisimple; $`\mathfrak{p}` is the Killing-orthogonal complement of
+$`\mathfrak{k}`, so a Cartan involution is determined by $`\mathfrak{k}`; and $`\mathfrak{k}`
+carries the negative definite invariant form $`B|_{\mathfrak{k}}`, so that $`\mathfrak{k}` is
+reductive and is the direct sum of its centre and its derived algebra, the latter semisimple with
+negative definite Killing form.
 
 ## Main definitions
 
-* `LieEquiv.IsCartanInvolution`: the predicate that `θ` is a Cartan involution.
+* {forward}`LieEquiv.IsCartanInvolution`: the predicate that $`\theta` is a Cartan involution.
 
 ## Main results
 
-* `LieEquiv.IsCartanInvolution.killingForm_apply_self_neg_of_mem_fixedSubalgebra`,
-  `LieEquiv.IsCartanInvolution.killingForm_apply_self_pos_of_mem_cartanP`: the Killing form is
-  negative definite on `𝔨` and positive definite on `𝔭`.
-* `LieEquiv.IsCartanInvolution.lie_eq_zero_of_forall_killingForm_lie_eq_zero`: two elements `Z`
-  and `H` of `𝔭` with `B([X, Z], H) = 0` for every `X ∈ 𝔨` commute.
-* `LieEquiv.IsCartanInvolution.isKilling`, `LieEquiv.IsCartanInvolution.isSemisimple`: a Lie
-  algebra with a Cartan involution has nondegenerate Killing form, hence is finite-dimensional
-  (`LieEquiv.IsCartanInvolution.finiteDimensional`) and semisimple; a nontrivial abelian Lie
-  algebra has none (`LieEquiv.IsCartanInvolution.not_isLieAbelian`).
-* `LieEquiv.IsCartanInvolution.isSymm_twistedKillingForm`,
-  `LieEquiv.IsCartanInvolution.nondegenerate_twistedKillingForm`: `B_θ` is symmetric and
-  nondegenerate.
-* `LieEquiv.IsCartanInvolution.orthogonal_fixedSubalgebra_eq_cartanP`: `𝔭` is the
-  Killing-orthogonal complement of `𝔨`.
-* `LieEquiv.IsCartanInvolution.eq_of_fixedSubalgebra_eq`: a Cartan involution is determined by
-  `𝔨`.
-* `LieEquiv.IsCartanInvolution.cartanP_eq_bot_iff`: `𝔭 = 0` exactly when the Killing form is
-  negative definite.
-* `LieEquiv.IsCartanInvolution.lie_eq_zero_of_pow_of_mem_cartanP`,
-  `LieEquiv.IsCartanInvolution.lie_eq_zero_of_pow_of_mem_fixedSubalgebra`: for `z ∈ 𝔭` or
-  `z ∈ 𝔨`, `ad z` is `B_θ`-self-adjoint or skew-adjoint, so a vector killed by a power of `ad z`
-  is killed by `ad z`.
-* `LieEquiv.IsCartanInvolution.conj`: the transport `e ∘ θ ∘ e⁻¹` of a Cartan involution along an
-  isomorphism `e` is a Cartan involution.
-* `LieEquiv.IsCartanInvolution.isCompl_center_derivedSeries_fixedSubalgebra`,
-  `LieEquiv.IsCartanInvolution.hasCentralRadical_fixedSubalgebra`,
-  `LieEquiv.IsCartanInvolution.isSemisimple_derivedSeries_fixedSubalgebra`,
-  `LieEquiv.IsCartanInvolution.killingForm_derivedSeries_fixedSubalgebra_self_neg`: `𝔨` is
-  reductive and splits as the direct sum of its centre and its derived algebra, which is
-  semisimple with negative definite Killing form.
+* {forward}`LieEquiv.IsCartanInvolution.killingForm_apply_self_neg_of_mem_fixedSubalgebra`,
+  {forward}`LieEquiv.IsCartanInvolution.killingForm_apply_self_pos_of_mem_cartanP`: the Killing form
+  is negative definite on $`\mathfrak{k}` and positive definite on $`\mathfrak{p}`.
+* {forward}`LieEquiv.IsCartanInvolution.lie_eq_zero_of_forall_killingForm_lie_eq_zero`: two elements
+  $`Z` and $`H` of $`\mathfrak{p}` with $`B([X, Z], H) = 0` for every $`X \in \mathfrak{k}` commute.
+* {forward}`LieEquiv.IsCartanInvolution.isKilling`,
+  {forward}`LieEquiv.IsCartanInvolution.isSemisimple`: a Lie algebra with a Cartan involution has
+  nondegenerate Killing form, hence is finite-dimensional
+  ({forward}`LieEquiv.IsCartanInvolution.finiteDimensional`) and semisimple; a nontrivial abelian
+  Lie algebra has none ({forward}`LieEquiv.IsCartanInvolution.not_isLieAbelian`).
+* {forward}`LieEquiv.IsCartanInvolution.isSymm_twistedKillingForm`,
+  {forward}`LieEquiv.IsCartanInvolution.nondegenerate_twistedKillingForm`: $`B_{\theta}` is
+  symmetric and nondegenerate.
+* {forward}`LieEquiv.IsCartanInvolution.orthogonal_fixedSubalgebra_eq_cartanP`: $`\mathfrak{p}` is
+  the Killing-orthogonal complement of $`\mathfrak{k}`.
+* {forward}`LieEquiv.IsCartanInvolution.eq_of_fixedSubalgebra_eq`: a Cartan involution is determined
+  by $`\mathfrak{k}`.
+* {forward}`LieEquiv.IsCartanInvolution.cartanP_eq_bot_iff`: $`\mathfrak{p} = 0` exactly when the
+  Killing form is negative definite.
+* {forward}`LieEquiv.IsCartanInvolution.lie_eq_zero_of_pow_of_mem_cartanP`,
+  {forward}`LieEquiv.IsCartanInvolution.lie_eq_zero_of_pow_of_mem_fixedSubalgebra`: for
+  $`z \in \mathfrak{p}` or $`z \in \mathfrak{k}`, $`\operatorname{ad}(z)` is
+  $`B_{\theta}`-self-adjoint or skew-adjoint, so a vector killed by a power of
+  $`\operatorname{ad}(z)` is killed by $`\operatorname{ad}(z)`.
+* {forward}`LieEquiv.IsCartanInvolution.conj`: the transport $`e \circ \theta \circ e^{-1}` of a
+  Cartan involution along an isomorphism $`e` is a Cartan involution.
+* {forward}`LieEquiv.IsCartanInvolution.isCompl_center_derivedSeries_fixedSubalgebra`,
+  {forward}`LieEquiv.IsCartanInvolution.hasCentralRadical_fixedSubalgebra`,
+  {forward}`LieEquiv.IsCartanInvolution.isSemisimple_derivedSeries_fixedSubalgebra`,
+  {forward}`LieEquiv.IsCartanInvolution.killingForm_derivedSeries_fixedSubalgebra_self_neg`:
+  $`\mathfrak{k}` is reductive and splits as the direct sum of its centre and its derived algebra,
+  which is semisimple with negative definite Killing form.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Chapter VI, §2.
-* S. Helgason, *Differential Geometry, Lie Groups, and Symmetric Spaces*, Chapter III, §7.
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, 2nd ed., Chapter VI, §2.
+* S. Helgason, _Differential Geometry, Lie Groups, and Symmetric Spaces_, Chapter III, §7.
 -/
 
 public section
@@ -84,7 +90,8 @@ namespace LieEquiv
 
 variable {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
 
-/-- Minus the Killing form of `L`, restricted to the fixed subalgebra `𝔨` of `θ`. -/
+/-- Minus the Killing form of {lean}`L`, restricted to the fixed subalgebra $`\mathfrak{k}` of
+{lean}`θ`. -/
 private noncomputable def negKillingFormFixed (θ : L ≃ₗ⁅K⁆ L) :
     LinearMap.BilinForm K θ.toLieHom.fixedSubalgebra :=
   -(killingForm K L).compl₁₂ θ.toLieHom.fixedSubalgebra.incl.toLinearMap
@@ -104,16 +111,17 @@ private theorem lieInvariant_negKillingFormFixed {θ : L ≃ₗ⁅K⁆ L} :
 
 variable [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- A *Cartan involution* of a Lie algebra `L` over an ordered field: an involutive Lie algebra
-automorphism `θ` whose twisted Killing form `B_θ(x, y) = -B(x, θ y)` is positive definite. -/
+/-- A _Cartan involution_ of a Lie algebra {lean}`L` over an ordered field: an involutive Lie
+algebra automorphism {lean}`θ` whose twisted Killing form $`B_{\theta}(x, y) = -B(x, \theta y)` is
+positive definite. -/
 structure IsCartanInvolution (θ : L ≃ₗ⁅K⁆ L) : Prop where
   /-- A Cartan involution is an involution. -/
   involutive : Function.Involutive θ
-  /-- The twisted Killing form `B_θ` of a Cartan involution is positive definite. -/
+  /-- The twisted Killing form $`B_{\theta}` of a Cartan involution is positive definite. -/
   posDef_twistedKillingForm : θ.twistedKillingForm.toQuadraticMap.PosDef
 
 omit [IsStrictOrderedRing K] in
-/-- An involution is a Cartan involution exactly when `B(x, θ x) < 0` for every `x ≠ 0`. -/
+/-- An involution is a Cartan involution exactly when $`B(x, \theta x) < 0` for every $`x \ne 0`. -/
 -- This is intentionally not a simp lemma: expanding an arbitrary Cartan involution into a
 -- conjunction and a quantified inequality is not a useful simp normal form.
 theorem isCartanInvolution_iff [AddLeftStrictMono K] {θ : L ≃ₗ⁅K⁆ L} :
@@ -126,7 +134,7 @@ theorem isCartanInvolution_iff [AddLeftStrictMono K] {θ : L ≃ₗ⁅K⁆ L} :
     exact h.2 x hx
 
 omit [IsStrictOrderedRing K] in
-/-- Transport of `IsCartanInvolution` along an intertwining Lie equivalence. -/
+/-- Transport of {name}`IsCartanInvolution` along an intertwining Lie equivalence. -/
 theorem isCartanInvolution_iff_of_intertwine {L' : Type*} [LieRing L'] [LieAlgebra K L']
     (e : L ≃ₗ⁅K⁆ L') {θ : L ≃ₗ⁅K⁆ L} {θ' : L' ≃ₗ⁅K⁆ L'} (h : ∀ x, θ' (e x) = e (θ x)) :
     θ'.IsCartanInvolution ↔ θ.IsCartanInvolution := by
@@ -175,18 +183,18 @@ omit [IsStrictOrderedRing K] in
 theorem symm_apply (hθ : θ.IsCartanInvolution) (x : L) : θ.symm x = θ x := by
   rw [hθ.symm_eq]
 
-/-- For a Cartan involution, `B(x, θ x) < 0` for every `x ≠ 0`. -/
+/-- For a Cartan involution, $`B(x, \theta x) < 0` for every $`x \ne 0`. -/
 theorem killingForm_apply_apply_neg (hθ : θ.IsCartanInvolution) {x : L} (hx : x ≠ 0) :
     killingForm K L x (θ x) < 0 :=
   (isCartanInvolution_iff.mp hθ).2 x hx
 
-/-- For a Cartan involution, `B(x, θ x) ≤ 0` for every `x`. -/
+/-- For a Cartan involution, $`B(x, \theta x) \le 0` for every {lean}`x`. -/
 theorem killingForm_apply_apply_nonpos (hθ : θ.IsCartanInvolution) (x : L) :
     killingForm K L x (θ x) ≤ 0 := by
   simpa [LinearMap.BilinMap.toQuadraticMap_apply, twistedKillingForm_apply] using
     hθ.posDef_twistedKillingForm.nonneg x
 
-/-- The Killing form is negative definite on the fixed subalgebra `𝔨` of a Cartan
+/-- The Killing form is negative definite on the fixed subalgebra $`\mathfrak{k}` of a Cartan
 involution. -/
 theorem killingForm_apply_self_neg_of_mem_fixedSubalgebra (hθ : θ.IsCartanInvolution) {x : L}
     (hx : x ∈ θ.toLieHom.fixedSubalgebra) (hx₀ : x ≠ 0) : killingForm K L x x < 0 := by
@@ -194,14 +202,16 @@ theorem killingForm_apply_self_neg_of_mem_fixedSubalgebra (hθ : θ.IsCartanInvo
   have := hθ.killingForm_apply_apply_neg hx₀
   rwa [hx] at this
 
-/-- The Killing form is positive definite on the `-1`-eigenspace `𝔭` of a Cartan involution. -/
+/-- The Killing form is positive definite on the $`-1`-eigenspace $`\mathfrak{p}` of a Cartan
+involution. -/
 theorem killingForm_apply_self_pos_of_mem_cartanP (hθ : θ.IsCartanInvolution) {x : L}
     (hx : x ∈ θ.cartanP) (hx₀ : x ≠ 0) : 0 < killingForm K L x x := by
   have := hθ.killingForm_apply_apply_neg hx₀
   rwa [mem_cartanP.mp hx, map_neg, neg_lt_zero] at this
 
-/-- **A critical point of `B(·, H)` along `𝔨` commutes with `H`.** For a Cartan involution `θ`, two
-elements `Z` and `H` of `𝔭` with `B([X, Z], H) = 0` for every `X ∈ 𝔨` commute. -/
+/-- *A critical point of $`B(\cdot, H)` along $`\mathfrak{k}` commutes with {lean}`H`.* For a Cartan
+involution {lean}`θ`, two elements {lean}`Z` and {lean}`H` of $`\mathfrak{p}` with
+$`B([X, Z], H) = 0` for every $`X \in \mathfrak{k}` commute. -/
 theorem lie_eq_zero_of_forall_killingForm_lie_eq_zero (hθ : θ.IsCartanInvolution) {Z H : L}
     (hZ : Z ∈ θ.cartanP) (hH : H ∈ θ.cartanP)
     (h : ∀ X ∈ θ.toLieHom.fixedSubalgebra, killingForm K L ⁅X, Z⁆ H = 0) : ⁅Z, H⁆ = 0 := by
@@ -211,14 +221,15 @@ theorem lie_eq_zero_of_forall_killingForm_lie_eq_zero (hθ : θ.IsCartanInvoluti
   rw [← traceForm_apply_lie_apply, h _ hX] at hneg
   exact hneg.false
 
-/-- The Killing form restricted to a subspace of `𝔭` is positive definite. -/
+/-- The Killing form restricted to a subspace of $`\mathfrak{p}` is positive definite. -/
 theorem killingForm_restrict_pos (hθ : θ.IsCartanInvolution) {𝔞 : Submodule K L}
     (h𝔞 : 𝔞 ≤ θ.cartanP) (H : 𝔞) (hH : H ≠ 0) : 0 < (killingForm K L).restrict 𝔞 H H := by
   rw [LinearMap.BilinForm.restrict_apply, LinearMap.domRestrict_apply]
   exact hθ.killingForm_apply_self_pos_of_mem_cartanP (h𝔞 H.property)
     (Submodule.coe_eq_zero.not.mpr hH)
 
-/-- The Killing form restricted to a subspace of `𝔭` has positive definite quadratic map. -/
+/-- The Killing form restricted to a subspace of $`\mathfrak{p}` has positive definite quadratic
+map. -/
 theorem posDef_killingForm_restrict (hθ : θ.IsCartanInvolution) {𝔞 : Submodule K L}
     (h𝔞 : 𝔞 ≤ θ.cartanP) : ((killingForm K L).restrict 𝔞).toQuadraticMap.PosDef :=
   (LinearMap.BilinForm.posDef_toQuadraticMap_iff _).mpr (hθ.killingForm_restrict_pos h𝔞)
@@ -253,7 +264,7 @@ theorem finiteDimensional (hθ : θ.IsCartanInvolution) : FiniteDimensional K L 
   have := hθ.isKilling
   TauCeti.finite_of_isKilling
 
-/-- The Killing form restricted to a subspace of `𝔭` is nondegenerate. -/
+/-- The Killing form restricted to a subspace of $`\mathfrak{p}` is nondegenerate. -/
 theorem nondegenerate_killingForm_restrict (hθ : θ.IsCartanInvolution) {𝔞 : Submodule K L}
     (h𝔞 : 𝔞 ≤ θ.cartanP) : ((killingForm K L).restrict 𝔞).Nondegenerate :=
   LinearMap.BilinForm.nondegenerate_of_anisotropic _ (hθ.posDef_killingForm_restrict h𝔞).anisotropic
@@ -265,7 +276,7 @@ theorem isSemisimple (hθ : θ.IsCartanInvolution) : IsSemisimple K L :=
   have := hθ.finiteDimensional
   inferInstance
 
-/-- The Cartan decomposition `L = 𝔨 ⊕ 𝔭` for a Cartan involution. -/
+/-- The Cartan decomposition $`L = \mathfrak{k} \oplus \mathfrak{p}` for a Cartan involution. -/
 theorem isCompl_fixedSubalgebra_cartanP (hθ : θ.IsCartanInvolution) :
     IsCompl θ.toLieHom.fixedSubalgebra.toSubmodule θ.cartanP :=
   θ.isCompl_fixedSubalgebra_cartanP two_ne_zero.isUnit hθ.involutive
@@ -277,8 +288,8 @@ theorem not_isLieAbelian [Nontrivial L] (hθ : θ.IsCartanInvolution) : ¬ IsLie
   have := hθ.isSemisimple
   not_subsingleton L (LieAlgebra.subsingleton_of_hasTrivialRadical_lie_abelian K L)
 
-/-- The `-1`-eigenspace `𝔭` of a Cartan involution is the Killing-orthogonal complement of its
-fixed subalgebra `𝔨`. -/
+/-- The $`-1`-eigenspace $`\mathfrak{p}` of a Cartan involution is the Killing-orthogonal complement
+of its fixed subalgebra $`\mathfrak{k}`. -/
 theorem orthogonal_fixedSubalgebra_eq_cartanP (hθ : θ.IsCartanInvolution) :
     (killingForm K L).orthogonal θ.toLieHom.fixedSubalgebra.toSubmodule = θ.cartanP := by
   refine le_antisymm (fun x hx ↦ ?_) fun x hx ↦ ?_
@@ -297,7 +308,7 @@ theorem orthogonal_fixedSubalgebra_eq_cartanP (hθ : θ.IsCartanInvolution) :
       killingForm_eq_zero_of_mem_fixedSubalgebra_of_mem_cartanP
         ((LieSubalgebra.mem_toSubmodule _).mp hk) hx
 
-/-- A Cartan involution is determined by its fixed subalgebra `𝔨`. -/
+/-- A Cartan involution is determined by its fixed subalgebra $`\mathfrak{k}`. -/
 theorem eq_of_fixedSubalgebra_eq {θ' : L ≃ₗ⁅K⁆ L} (hθ : θ.IsCartanInvolution)
     (hθ' : θ'.IsCartanInvolution)
     (h : θ.toLieHom.fixedSubalgebra = θ'.toLieHom.fixedSubalgebra) : θ = θ' := by
@@ -308,7 +319,8 @@ theorem eq_of_fixedSubalgebra_eq {θ' : L ≃ₗ⁅K⁆ L} (hθ : θ.IsCartanInv
       (LieHom.mem_fixedSubalgebra.mp (h ▸ (LieSubalgebra.mem_toSubmodule _).mp hk)).symm)
     fun p hp' ↦ (mem_cartanP.mp hp').trans (mem_cartanP.mp (hp ▸ hp')).symm
 
-/-- For a Cartan involution, `𝔭 = 0` exactly when the Killing form is negative definite. -/
+/-- For a Cartan involution, $`\mathfrak{p} = 0` exactly when the Killing form is negative definite.
+-/
 theorem cartanP_eq_bot_iff (hθ : θ.IsCartanInvolution) :
     θ.cartanP = ⊥ ↔ ∀ x : L, x ≠ 0 → killingForm K L x x < 0 := by
   refine ⟨fun h x hx ↦ ?_, fun h ↦ eq_bot_iff.mpr fun x hx ↦ ?_⟩
@@ -319,12 +331,12 @@ theorem cartanP_eq_bot_iff (hθ : θ.IsCartanInvolution) :
 
 omit [IsStrictOrderedRing K] in
 variable {L' : Type*} [LieRing L'] [LieAlgebra K L'] in
-/-- The transport `e ∘ θ ∘ e⁻¹` of a Cartan involution along an isomorphism `e` is a Cartan
-involution. -/
+/-- The transport $`e \circ \theta \circ e^{-1}` of a Cartan involution along an isomorphism
+{lean}`e` is a Cartan involution. -/
 theorem conj (hθ : θ.IsCartanInvolution) (e : L ≃ₗ⁅K⁆ L') : (e.conj θ).IsCartanInvolution :=
   (isCartanInvolution_conj e θ).mpr hθ
 
-/-! ### The fixed subalgebra `𝔨` -/
+/-! ### The fixed subalgebra $`\mathfrak{k}` -/
 
 private theorem posDef_negKillingFormFixed (hθ : θ.IsCartanInvolution) :
     (negKillingFormFixed θ).toQuadraticMap.PosDef := by
@@ -332,8 +344,8 @@ private theorem posDef_negKillingFormFixed (hθ : θ.IsCartanInvolution) :
   rw [LinearMap.BilinMap.toQuadraticMap_apply, negKillingFormFixed_apply, neg_pos]
   exact hθ.killingForm_apply_self_neg_of_mem_fixedSubalgebra x.property (by simpa using hx)
 
-/-- The fixed subalgebra `𝔨` of a Cartan involution is the direct sum of its centre and its
-derived algebra. -/
+/-- The fixed subalgebra $`\mathfrak{k}` of a Cartan involution is the direct sum of its centre and
+its derived algebra. -/
 theorem isCompl_center_derivedSeries_fixedSubalgebra (hθ : θ.IsCartanInvolution) :
     IsCompl (center K θ.toLieHom.fixedSubalgebra)
       (derivedSeries K θ.toLieHom.fixedSubalgebra 1) :=
@@ -342,7 +354,8 @@ theorem isCompl_center_derivedSeries_fixedSubalgebra (hθ : θ.IsCartanInvolutio
     isSymm_negKillingFormFixed.isRefl (posDef_negKillingFormFixed hθ).anisotropic
     lieInvariant_negKillingFormFixed
 
-/-- The derived algebra of the fixed subalgebra `𝔨` of a Cartan involution is semisimple. -/
+/-- The derived algebra of the fixed subalgebra $`\mathfrak{k}` of a Cartan involution is
+semisimple. -/
 theorem isSemisimple_derivedSeries_fixedSubalgebra (hθ : θ.IsCartanInvolution) :
     IsSemisimple K (derivedSeries K θ.toLieHom.fixedSubalgebra 1) :=
   have := hθ.finiteDimensional
@@ -350,7 +363,8 @@ theorem isSemisimple_derivedSeries_fixedSubalgebra (hθ : θ.IsCartanInvolution)
     isSymm_negKillingFormFixed.isRefl (posDef_negKillingFormFixed hθ).anisotropic
     lieInvariant_negKillingFormFixed
 
-/-- The fixed subalgebra `𝔨` of a Cartan involution is reductive (`HasCentralRadical`). -/
+/-- The fixed subalgebra $`\mathfrak{k}` of a Cartan involution is reductive
+({name}`HasCentralRadical`). -/
 theorem hasCentralRadical_fixedSubalgebra (hθ : θ.IsCartanInvolution) :
     LieAlgebra.HasCentralRadical K θ.toLieHom.fixedSubalgebra :=
   have := hθ.finiteDimensional
@@ -358,8 +372,8 @@ theorem hasCentralRadical_fixedSubalgebra (hθ : θ.IsCartanInvolution) :
     isSymm_negKillingFormFixed.isRefl (posDef_negKillingFormFixed hθ).anisotropic
     lieInvariant_negKillingFormFixed
 
-/-- The derived algebra of the fixed subalgebra `𝔨` of a Cartan involution has negative definite
-Killing form. -/
+/-- The derived algebra of the fixed subalgebra $`\mathfrak{k}` of a Cartan involution has negative
+definite Killing form. -/
 theorem killingForm_derivedSeries_fixedSubalgebra_self_neg (hθ : θ.IsCartanInvolution)
     {x : derivedSeries K θ.toLieHom.fixedSubalgebra 1} (hx : x ≠ 0) :
     killingForm K (derivedSeries K θ.toLieHom.fixedSubalgebra 1) x x < 0 :=
@@ -368,11 +382,12 @@ theorem killingForm_derivedSeries_fixedSubalgebra_self_neg (hθ : θ.IsCartanInv
     isSymm_negKillingFormFixed (posDef_negKillingFormFixed hθ) lieInvariant_negKillingFormFixed
     x hx
 
-/-! ### `ad z` for `z ∈ 𝔨` or `z ∈ 𝔭` -/
+/-! ### {forward_lean}`ad z` for $`z \in \mathfrak{k}` or $`z \in \mathfrak{p}` -/
 
 omit [IsStrictOrderedRing K] in
-/-- For a Cartan involution, `ad z` with `z ∈ 𝔭` is `B_θ`-self-adjoint, so a vector killed by a
-power of `ad z` is killed by `ad z`. -/
+/-- For a Cartan involution, {forward_lean}`ad z` with $`z \in \mathfrak{p}` is
+$`B_{\theta}`-self-adjoint, so a vector killed by a power of {forward_lean}`ad z` is killed by
+{forward_lean}`ad z`. -/
 theorem lie_eq_zero_of_pow_of_mem_cartanP (hθ : θ.IsCartanInvolution) {x z : L}
     (hz : z ∈ θ.cartanP) {k : ℕ} (hk : (ad K L z ^ k) x = 0) : ⁅z, x⁆ = 0 :=
   LinearMap.apply_eq_zero_of_pow_apply_eq_zero hθ.posDef_twistedKillingForm.anisotropic (c := 1)
@@ -382,8 +397,9 @@ theorem lie_eq_zero_of_pow_of_mem_cartanP (hθ : θ.IsCartanInvolution) {x z : L
         (ad_mem_selfAdjointSubmodule_twistedKillingForm hz) v w) k hk
 
 omit [IsStrictOrderedRing K] in
-/-- For a Cartan involution, `ad z` with `z ∈ 𝔨` is `B_θ`-skew-adjoint, so a vector killed by a
-power of `ad z` is killed by `ad z`. -/
+/-- For a Cartan involution, {forward_lean}`ad z` with $`z \in \mathfrak{k}` is
+$`B_{\theta}`-skew-adjoint, so a vector killed by a power of {forward_lean}`ad z` is killed by
+{forward_lean}`ad z`. -/
 theorem lie_eq_zero_of_pow_of_mem_fixedSubalgebra (hθ : θ.IsCartanInvolution) {x z : L}
     (hz : z ∈ θ.toLieHom.fixedSubalgebra) {k : ℕ} (hk : (ad K L z ^ k) x = 0) : ⁅z, x⁆ = 0 :=
   LinearMap.apply_eq_zero_of_pow_apply_eq_zero hθ.posDef_twistedKillingForm.anisotropic (c := -1)

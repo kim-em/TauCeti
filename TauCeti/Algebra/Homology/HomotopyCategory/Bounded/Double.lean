@@ -7,16 +7,21 @@ module
 
 public import TauCeti.Algebra.Homology.CochainComplex.Double
 public import TauCeti.Algebra.Homology.HomotopyCategory.Bounded.Mk
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The triangle of a two-term complex in the bounded homotopy category
 
-For a morphism `g : X₀ ⟶ X₁`, the two-term complex `X₀ ⟶ X₁` in degrees `0` and `1` is degreewise
-split by its top term. The resulting triangle `X₁[-1] ⟶ (X₀ ⟶ X₁) ⟶ X₀[0] ⟶ X₁[-1]⟦1⟧`, whose third
-morphism is `g` up to `X₁[0] ≅ X₁[-1]⟦1⟧`, is distinguished in the bounded homotopy category `Kᵇ(C)`
-(`TauCeti.HomotopyCategory.Bounded.double_distinguished`). It is the triangle of a degreewise split
-sequence of complexes (`CochainComplex.trianglehOfDegreewiseSplit_distinguished`), read through the
-classes `TauCeti.HomotopyCategory.Bounded.mk` and `TauCeti.HomotopyCategory.Bounded.mkMap` of
+For a morphism $`g : X_0 \longrightarrow X_1`, the two-term complex $`X_0 \longrightarrow X_1` in
+degrees $`0` and $`1` is degreewise split by its top term. The resulting triangle
+$`X_1[-1] \longrightarrow (X_0 \longrightarrow X_1) \longrightarrow X_0[0] \longrightarrow X_1[-1][\![1]\!]`,
+whose third morphism is $`g` up to $`X_1[0] \cong X_1[-1][\![1]\!]`, is distinguished in the bounded
+homotopy category $`K^b(C)` ({forward}`TauCeti.HomotopyCategory.Bounded.double_distinguished`). It
+is the triangle of a degreewise split sequence of complexes
+({name}`CochainComplex.trianglehOfDegreewiseSplit_distinguished`), read through the classes
+{name}`TauCeti.HomotopyCategory.Bounded.mk` and {name}`TauCeti.HomotopyCategory.Bounded.mkMap` of
 explicit complexes and chain maps.
 -/
 
@@ -30,9 +35,10 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C] [HasBin
 
 namespace TauCeti.HomotopyCategory.Bounded
 
-/-- **Splitting off the top term of a two-term complex is a distinguished triangle of `Kᵇ(C)`**:
-the triangle `X₁[-1] ⟶ (X₀ ⟶ X₁) ⟶ X₀[0] ⟶ X₁[-1]⟦1⟧`, whose third morphism is `g` up to
-`X₁[0] ≅ X₁[-1]⟦1⟧`. -/
+/-- *Splitting off the top term of a two-term complex is a distinguished triangle of $`K^b(C)`*: the
+triangle
+$`X_1[-1] \longrightarrow (X_0 \longrightarrow X_1) \longrightarrow X_0[0] \longrightarrow X_1[-1][\![1]\!]`,
+whose third morphism is {lean}`g` up to $`X_1[0] \cong X_1[-1][\![1]\!]`. -/
 theorem double_distinguished {X₀ X₁ : C} (g : X₀ ⟶ X₁) :
     Triangle.mk
       (mkMap (HomologicalComplex.doubleι₁ g ComplexShape.up_rel_zero_one zero_ne_one) :

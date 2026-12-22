@@ -7,30 +7,37 @@ module
 
 public import Mathlib.Algebra.Homology.SpectralObject.EpiMono
 import Mathlib.CategoryTheory.Abelian.DiagramLemmas.Four
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Raising the last index of `E^n(i₀ ≤ i₁ ≤ i₂ ≤ i₃)` along a monomorphism
+# Raising the last index of $`E^n(i_0 \le i_1 \le i_2 \le i_3)` along a monomorphism
 
-Let `X` be a spectral object in an abelian category, indexed by a preorder. For
-`i₀ ≤ i₁ ≤ i₂ ≤ i₃ ≤ i₄`, the canonical map `E^n(i₀ ≤ i₁ ≤ i₂ ≤ i₃) ⟶ E^n(i₀ ≤ i₁ ≤ i₂ ≤ i₄)`
-(Mathlib's `CategoryTheory.Abelian.SpectralObject.mapFourδ₄Toδ₃'`) is always an epimorphism, and
-Mathlib shows that it is an isomorphism when `H^{n-1}(i₃ ≤ i₄)` vanishes. This file proves that it
-is an isomorphism as soon as the map `H^n(i₀ ≤ i₃) ⟶ H^n(i₀ ≤ i₄)` is a monomorphism
-(`CategoryTheory.Abelian.SpectralObject.isIso_mapFourδ₄Toδ₃'_of_mono`), a condition on degree `n`
-alone, which follows from the vanishing of `H^{n-1}(i₃ ≤ i₄)` by exactness of
-`H^{n-1}(i₃ ≤ i₄) ⟶ H^n(i₀ ≤ i₃) ⟶ H^n(i₀ ≤ i₄)`.
+Let $`X` be a spectral object in an abelian category, indexed by a preorder. For
+$`i_0 \le i_1 \le i_2 \le i_3 \le i_4`, the canonical map
+$`E^n(i_0 \le i_1 \le i_2 \le i_3) \longrightarrow E^n(i_0 \le i_1 \le i_2 \le i_4)` (Mathlib's
+{name}`CategoryTheory.Abelian.SpectralObject.mapFourδ₄Toδ₃'`) is always an epimorphism, and Mathlib
+shows that it is an isomorphism when $`H^{n-1}(i_3 \le i_4)` vanishes. This file proves that it is
+an isomorphism as soon as the map $`H^n(i_0 \le i_3) \longrightarrow H^n(i_0 \le i_4)` is a
+monomorphism ({forward}`CategoryTheory.Abelian.SpectralObject.isIso_mapFourδ₄Toδ₃'_of_mono`), a
+condition on degree $`n` alone, which follows from the vanishing of $`H^{n-1}(i_3 \le i_4)` by
+exactness of
+$`H^{n-1}(i_3 \le i_4) \longrightarrow H^n(i_0 \le i_3) \longrightarrow H^n(i_0 \le i_4)`.
 
-For a spectral object indexed by `EInt`, with `i₀ = ⊥` and `i₄ = ⊤`, this identifies the objects
-`E^n(⊥ ≤ q ≤ q + 1 ≤ j)` of the late pages of its spectral sequence with the limit object
-`E^n(⊥ ≤ q ≤ q + 1 ≤ ⊤)` as soon as `H^n(⊥ ≤ j) ⟶ H^n(⊥ ≤ ⊤)` is a monomorphism, which is what the
-convergence of the spectral sequence in a range of degrees needs on the side of `⊤`
-(`TauCeti.Algebra.Homology.SpectralObject.ConvergenceBounds`).
+For a spectral object indexed by $`\mathbb{Z} \cup \{\pm\infty\}`, with $`i_0 = \bot` and
+$`i_4 = \top`, this identifies the objects $`E^n(\bot \le q \le q + 1 \le j)` of the late pages of
+its spectral sequence with the limit object $`E^n(\bot \le q \le q + 1 \le \top)` as soon as
+$`H^n(\bot \le j) \longrightarrow H^n(\bot \le \top)` is a monomorphism, which is what the
+convergence of the spectral sequence in a range of degrees needs on the side of $`\top`
+({module -checked}`TauCeti.Algebra.Homology.SpectralObject.ConvergenceBounds`).
 
 The proof compares Mathlib's short exact sequences
-`0 ⟶ opZ^n(i₀ ≤ i₁, i₁ ≤ i₃) ⟶ opZ^n(i₀ ≤ i₂, i₂ ≤ i₃) ⟶ E^n(i₀ ≤ i₁ ≤ i₂ ≤ i₃) ⟶ 0`
-for `i₃` and `i₄`. The object `opZ^n(i ≤ j, j ≤ k)` is the image of `H^n(i ≤ j) ⟶ H^n(i ≤ k)`, so
-raising `k` from `i₃` to `i₄` is an isomorphism on it under the hypothesis
-(`CategoryTheory.Abelian.SpectralObject.isIso_opcyclesMap_of_mono`).
+$`0 \longrightarrow \operatorname{opZ}^n(i_0 \le i_1, i_1 \le i_3) \longrightarrow \operatorname{opZ}^n(i_0 \le i_2, i_2 \le i_3) \longrightarrow E^n(i_0 \le i_1 \le i_2 \le i_3) \longrightarrow 0`
+for $`i_3` and $`i_4`. The object $`\operatorname{opZ}^n(i \le j, j \le k)` is the image of
+$`H^n(i \le j) \longrightarrow H^n(i \le k)`, so raising $`k` from $`i_3` to $`i_4` is an
+isomorphism on it under the hypothesis
+({forward}`CategoryTheory.Abelian.SpectralObject.isIso_opcyclesMap_of_mono`).
 
 ## References
 
@@ -46,9 +53,10 @@ open ComposableArrows Limits
 
 variable {C ι : Type*} [Category* C] [Abelian C] [Preorder ι] (X : SpectralObject C ι)
 
-/-- For `i ≤ j ≤ k ≤ l`, the map `opZ^n(i ≤ j, j ≤ k) ⟶ opZ^n(i ≤ j, j ≤ l)` is an isomorphism when
-`H^n(i ≤ k) ⟶ H^n(i ≤ l)` is a monomorphism: both objects are the images of `H^n(i ≤ j)`, in
-`H^n(i ≤ k)` and in `H^n(i ≤ l)`. -/
+/-- For $`i \le j \le k \le l`, the map
+$`\operatorname{opZ}^n(i \le j, j \le k) \longrightarrow \operatorname{opZ}^n(i \le j, j \le l)` is
+an isomorphism when $`H^n(i \le k) \longrightarrow H^n(i \le l)` is a monomorphism: both objects are
+the images of $`H^n(i \le j)`, in $`H^n(i \le k)` and in $`H^n(i \le l)`. -/
 lemma isIso_opcyclesMap_of_mono {i j k l : ι} (hij : i ≤ j) (hjk : j ≤ k) (hkl : k ≤ l)
     (α : mk₂ (homOfLE hij) (homOfLE hjk) ⟶ mk₂ (homOfLE hij) (homOfLE (hjk.trans hkl))) (n : ℤ)
     (h : Mono ((X.H n).map (twoδ₂Toδ₁ (homOfLE (hij.trans hjk)) (homOfLE hkl)
@@ -65,9 +73,10 @@ lemma isIso_opcyclesMap_of_mono {i j k l : ι} (hij : i ≤ j) (hjk : j ≤ k) (
       (Subsingleton.elim _ _))
   exact isIso_of_mono_of_epi _
 
-/-- **The last index of `E^n(i₀ ≤ i₁ ≤ i₂ ≤ i₃)` can be raised along a monomorphism.** For
-`i₀ ≤ i₁ ≤ i₂ ≤ i₃ ≤ i₄`, the canonical map `E^n(i₀ ≤ i₁ ≤ i₂ ≤ i₃) ⟶ E^n(i₀ ≤ i₁ ≤ i₂ ≤ i₄)` is an
-isomorphism when `H^n(i₀ ≤ i₃) ⟶ H^n(i₀ ≤ i₄)` is a monomorphism. -/
+/-- *The last index of $`E^n(i_0 \le i_1 \le i_2 \le i_3)` can be raised along a monomorphism.* For
+$`i_0 \le i_1 \le i_2 \le i_3 \le i_4`, the canonical map
+$`E^n(i_0 \le i_1 \le i_2 \le i_3) \longrightarrow E^n(i_0 \le i_1 \le i_2 \le i_4)` is an
+isomorphism when $`H^n(i_0 \le i_3) \longrightarrow H^n(i_0 \le i_4)` is a monomorphism. -/
 lemma isIso_mapFourδ₄Toδ₃'_of_mono (i₀ i₁ i₂ i₃ i₄ : ι) (hi₀₁ : i₀ ≤ i₁) (hi₁₂ : i₁ ≤ i₂)
     (hi₂₃ : i₂ ≤ i₃) (hi₃₄ : i₃ ≤ i₄) (n₀ n₁ n₂ : ℤ)
     (h : Mono ((X.H n₁).map (twoδ₂Toδ₁ (homOfLE (hi₀₁.trans (hi₁₂.trans hi₂₃))) (homOfLE hi₃₄)

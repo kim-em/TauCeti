@@ -9,26 +9,30 @@ public import TauCeti.Algebra.Homology.TotallyAcyclic.Abelian
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.EnoughProjectives
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExactSequences
 public import TauCeti.Algebra.Homology.Ext.Presentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gorenstein-projective objects have no higher extensions by projectives
 
-Let `C` be an abelian category and `G` a Gorenstein-projective object of `C`. Then
-`Ext^{n+1}(G, Q) = 0` for every projective object `Q` of `C`.
+Let $`C` be an abelian category and $`G` a Gorenstein-projective object of $`C`. Then
+$`\operatorname{Ext}^{n+1}(G, Q) = 0` for every projective object $`Q` of $`C`.
 
-A complete resolution `P` of `G` is acyclic, so its cycles fit into short exact sequences
-`0 ⟶ Zⁱ ⟶ Pⁱ ⟶ Zⁱ⁺¹ ⟶ 0` (`HomologicalComplex.shortExact_mk_iCycles_toCycles`). Since the middle
-terms are projective, the long exact sequence of `Ext(-, Q)` shifts dimension:
-`Ext^{n+1}(Zⁱ⁺¹, Q)` is a quotient of `Ext^n(Zⁱ, Q)`. In degree `1`, the obstruction is a
-morphism `Zⁱ ⟶ Q` which does not extend to `Pⁱ`, and every such morphism extends because `P` is
-totally acyclic.
+A complete resolution $`P` of $`G` is acyclic, so its cycles fit into short exact sequences
+$`0 \longrightarrow Z^i \longrightarrow P^i \longrightarrow Z^{i+1} \longrightarrow 0`
+({name}`HomologicalComplex.shortExact_mk_iCycles_toCycles`). Since the middle terms are projective,
+the long exact sequence of $`\operatorname{Ext}(-, Q)` shifts dimension:
+$`\operatorname{Ext}^{n+1}(Z^{i+1}, Q)` is a quotient of $`\operatorname{Ext}^n(Z^i, Q)`. In degree
+$`1`, the obstruction is a morphism $`Z^i \longrightarrow Q` which does not extend to $`P^i`, and
+every such morphism extends because $`P` is totally acyclic.
 
 ## Main results
 
-* `CochainComplex.IsTotallyAcyclicProjective.exists_comp_iCycles_eq`: a morphism from the cycles of
-  a totally acyclic complex of projectives to a projective object extends to the term.
-* `CategoryTheory.isGorensteinProjective.ext_eq_zero`: `Ext^{n+1}(G, Q) = 0` for `G`
-  Gorenstein-projective and `Q` projective.
+* {forward}`CochainComplex.IsTotallyAcyclicProjective.exists_comp_iCycles_eq`: a morphism from the
+  cycles of a totally acyclic complex of projectives to a projective object extends to the term.
+* {forward}`CategoryTheory.isGorensteinProjective.ext_eq_zero`:
+  $`\operatorname{Ext}^{n+1}(G, Q) = 0` for $`G` Gorenstein-projective and $`Q` projective.
 -/
 
 public section
@@ -46,7 +50,7 @@ namespace IsTotallyAcyclicProjective
 variable {P : CochainComplex C ℤ} (hP : P.IsTotallyAcyclicProjective)
 include hP
 
-/-- **Morphisms from cycles to projectives extend**: a morphism from the cycles of a totally
+/-- *Morphisms from cycles to projectives extend*: a morphism from the cycles of a totally
 acyclic complex of projectives to a projective object extends to the term containing them. -/
 lemma exists_comp_iCycles_eq (n : ℤ) {Q : C} [Projective Q] (φ : P.cycles n ⟶ Q) :
     ∃ g : P.X n ⟶ Q, P.iCycles n ≫ g = φ := by
@@ -78,8 +82,9 @@ namespace CategoryTheory
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C]
 
-/-- **Gorenstein-projective objects have no higher extensions by projectives**:
-`Ext^{n+1}(G, Q) = 0` for a Gorenstein-projective object `G` and a projective object `Q`. -/
+/-- *Gorenstein-projective objects have no higher extensions by projectives*:
+$`\operatorname{Ext}^{n+1}(G, Q) = 0` for a Gorenstein-projective object {lean}`G` and a projective
+object {lean}`Q`. -/
 theorem isGorensteinProjective.ext_eq_zero {G : C} (hG : isGorensteinProjective C G) (Q : C)
     [Projective Q] {n : ℕ} (e : Ext.{w} G Q (n + 1)) : e = 0 := by
   obtain ⟨P, hP, ⟨i⟩⟩ := (isGorensteinProjective_iff G).1 hG

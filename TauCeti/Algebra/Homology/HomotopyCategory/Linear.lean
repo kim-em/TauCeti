@@ -8,14 +8,16 @@ module
 public import Mathlib.Algebra.Homology.HomotopyCategory
 public import TauCeti.Algebra.Homology.Linear
 
+set_option doc.verso true
+
 /-!
 # Homology on the homotopy category is linear
 
-For an `R`-linear category `V`, Mathlib makes the homotopy category of complexes in `V` an
-`R`-linear category and the quotient functor `R`-linear. Taking homology in a fixed degree on
-the homotopy category is then an `R`-linear functor, since it is induced by the homology functor
-on complexes, which is `R`-linear (`HomologicalComplex.homologyMap_smul`). This is what makes the
-right derived functors of an `R`-linear functor `R`-linear.
+For an $`R`-linear category $`V`, Mathlib makes the homotopy category of complexes in $`V` an
+$`R`-linear category and the quotient functor $`R`-linear. Taking homology in a fixed degree on the
+homotopy category is then an $`R`-linear functor, since it is induced by the homology functor on
+complexes, which is $`R`-linear ({name}`HomologicalComplex.homologyMap_smul`). This is what makes
+the right derived functors of an $`R`-linear functor $`R`-linear.
 -/
 
 public section

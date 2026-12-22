@@ -7,17 +7,21 @@ module
 
 public import TauCeti.Algebra.Bialgebra.DirectLimit
 public import TauCeti.Algebra.HopfAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Directed colimits of Hopf algebras
 
-Let `(Aᵢ, fᵢⱼ)` be a directed system of `R`-Hopf algebras with bialgebra morphisms as transition
-maps. The colimit `DirectLimit A f` is a bialgebra (`DirectLimit.instBialgebra`); it is a Hopf
-algebra, with antipode `S (ofᵢ a) = ofᵢ (S a)`.
+Let $`(A_i, f_{ij})` be a directed system of $`R`-Hopf algebras with bialgebra morphisms as
+transition maps. The colimit {name}`DirectLimit` of $`A` and $`f` is a bialgebra
+({name}`DirectLimit.instBialgebra`); it is a Hopf algebra, with antipode
+$`S(\operatorname{of}_i(a)) = \operatorname{of}_i(S(a))`.
 
 ## Main definitions
 
-* `DirectLimit.instHopfAlgebra`: the Hopf algebra structure on the colimit.
+* {forward}`DirectLimit.instHopfAlgebra`: the Hopf algebra structure on the colimit.
 -/
 
 public section
@@ -35,7 +39,7 @@ variable [∀ i, HopfAlgebra R (A i)] (f : ∀ i j, i ≤ j → A i →ₐc[R] A
   [DirectedSystem A (f · · ·)]
 
 /-- A directed colimit of Hopf algebras along bialgebra morphisms is a Hopf algebra, with
-antipode `S ⟦⟨i, x⟩⟧ = ⟦⟨i, S x⟩⟧` (`antipode_mk`). -/
+antipode $`S([\langle i, x\rangle]) = [\langle i, S(x)\rangle]` ({forward}`antipode_mk`). -/
 noncomputable instance instHopfAlgebra : HopfAlgebra R (DirectLimit A f) where
   antipode := Module.lift R ι A f
     (fun i ↦ Module.of R ι A f i ∘ₗ HopfAlgebra.antipode R (A := A i)) fun i j h x ↦ by

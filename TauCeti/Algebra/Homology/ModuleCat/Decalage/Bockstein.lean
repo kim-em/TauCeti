@@ -8,61 +8,69 @@ module
 public import Mathlib.Algebra.Homology.HomologySequenceLemmas
 public import TauCeti.Algebra.Homology.ModuleCat.Decalage.Basic
 public import TauCeti.Algebra.Homology.ModuleCat.QuotSMulTop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Bockstein complex and the reduction of principal décalage
 
-Let `R` be a commutative ring, `f ∈ R`, and `C` a `ℤ`-graded cochain complex of `R`-modules on
-whose terms multiplication by `f` is injective. The **Bockstein map**
-`β : Hⁿ(C / f) ⟶ Hⁿ⁺¹(C / f)` is the connecting map of the short exact sequence
-`0 ⟶ C / f ⟶ C / f² ⟶ C / f ⟶ 0`. On classes, if `d x = f y` in `C` then `β [x] = [y]`; since
-then `f d y = d d x = 0`, `y` is a cocycle of `C`, so `β ∘ β = 0`. The modules `Hⁿ(C / f)` with
-the differential `β` form the **Bockstein complex** `(H*(C / f), β)`.
+Let $`R` be a commutative ring, $`f \in R`, and $`C` a $`\mathbb{Z}`-graded cochain complex of
+$`R`-modules on whose terms multiplication by $`f` is injective. The *Bockstein map*
+$`\beta : H^n(C / f) \longrightarrow H^{n+1}(C / f)` is the connecting map of the short exact
+sequence $`0 \longrightarrow C / f \longrightarrow C / f^2 \longrightarrow C / f \longrightarrow 0`.
+On classes, if $`d x = f y` in $`C` then $`\beta [x] = [y]`; since then $`f d y = d d x = 0`, $`y`
+is a cocycle of $`C`, so $`\beta \circ \beta = 0`. The modules $`H^n(C / f)` with the differential
+$`\beta` form the *Bockstein complex* $`(H\cdot(C / f), \beta)`.
 
-The principal décalage `E_f(C)`, whose degree-`n` term is `{x ∈ Cⁿ | d x ∈ f Cⁿ⁺¹}` with
-differential `x ↦ d x / f`, recovers the Bockstein complex after reduction modulo `f`: sending `x`
-to the class of its reduction is a cochain map `E_f(C) / f ⟶ (H*(C / f), β)`, and it is a
-quasi-isomorphism, natural in `C`. As the terms of `C` and of `E_f(C)` are `f`-torsion-free, the
-reductions modulo `f` model derived reductions `- ⊗^L R ⧸ (f)` when `f` is a nonzerodivisor of
-`R`; this is the principal case of the comparison `(Lη_f C) ⊗^L R ⧸ (f) ≃ (H*(C ⊗^L R ⧸ (f)), β)`
-of Bhatt–Morrow–Scholze. It makes décalage computable modulo `f`: a cochain map that is a
-quasi-isomorphism modulo `f` induces an isomorphism of Bockstein complexes, so it remains a
-quasi-isomorphism modulo `f` after applying `E_f`.
+The principal décalage $`E_f(C)`, whose degree-$`n` term is $`\{x \in C^n \mid d x \in f C^{n+1}\}`
+with differential $`x \mapsto d x / f`, recovers the Bockstein complex after reduction modulo $`f`:
+sending $`x` to the class of its reduction is a cochain map
+$`E_f(C) / f \longrightarrow (H\cdot(C / f), \beta)`, and it is a quasi-isomorphism, natural in
+$`C`. As the terms of $`C` and of $`E_f(C)` are $`f`-torsion-free, the reductions modulo $`f` model
+derived reductions $`- \otimes^L R / (f)` when $`f` is a nonzerodivisor of $`R`; this is the
+principal case of the comparison
+$`(L\eta_f C) \otimes^L R / (f) \simeq (H\cdot(C \otimes^L R / (f)), \beta)` of
+Bhatt–Morrow–Scholze. It makes décalage computable modulo $`f`: a cochain map that is a
+quasi-isomorphism modulo $`f` induces an isomorphism of Bockstein complexes, so it remains a
+quasi-isomorphism modulo $`f` after applying $`E_f`.
 
-For `R = ℤ` and `f = p`, these are the constructions of
-`TauCeti.Algebra.Homology.CochainComplex.NormalizedDecalage.Bockstein` for complexes of abelian
-groups.
+For $`R = \mathbb{Z}` and $`f = p`, these are the constructions of
+{module -checked}`TauCeti.Algebra.Homology.CochainComplex.NormalizedDecalage.Bockstein` for
+complexes of abelian groups.
 
 ## Main definitions
 
-* `CochainComplex.moduleCatBockstein`: the Bockstein map `β : Hⁿ(C / f) ⟶ Hⁿ⁺¹(C / f)`.
-* `CochainComplex.principalDecalageToCycles`: the map sending `x ∈ E_f(C)ⁿ` to the cocycle of
-  `C / f` given by its reduction.
-* `CochainComplex.moduleCatBocksteinComplex`: the Bockstein complex `(H*(C / f), β)`.
-* `CochainComplex.moduleCatBocksteinComplexMap`: the cochain map of Bockstein complexes induced by
-  a cochain map `C ⟶ D`.
-* `CochainComplex.principalDecalageToBocksteinComplex`: the cochain map
-  `E_f(C) ⟶ (H*(C / f), β)`, `x ↦ [x]`.
-* `CochainComplex.principalDecalageQuotToBocksteinComplex`: the induced cochain map
-  `E_f(C) / f ⟶ (H*(C / f), β)`.
+* {forward}`CochainComplex.moduleCatBockstein`: the Bockstein map
+  $`\beta : H^n(C / f) \longrightarrow H^{n+1}(C / f)`.
+* {forward}`CochainComplex.principalDecalageToCycles`: the map sending $`x \in E_f(C)^n` to the
+  cocycle of $`C / f` given by its reduction.
+* {forward}`CochainComplex.moduleCatBocksteinComplex`: the Bockstein complex
+  $`(H\cdot(C / f), \beta)`.
+* {forward}`CochainComplex.moduleCatBocksteinComplexMap`: the cochain map of Bockstein complexes
+  induced by a cochain map $`C \longrightarrow D`.
+* {forward}`CochainComplex.principalDecalageToBocksteinComplex`: the cochain map
+  $`E_f(C) \longrightarrow (H\cdot(C / f), \beta)`, $`x \mapsto [x]`.
+* {forward}`CochainComplex.principalDecalageQuotToBocksteinComplex`: the induced cochain map
+  $`E_f(C) / f \longrightarrow (H\cdot(C / f), \beta)`.
 
 ## Main results
 
-* `CochainComplex.moduleCatBockstein_homologyπ`: if `d x = f y`, then `β [x] = [y]`.
-* `CochainComplex.moduleCatBockstein_comp_moduleCatBockstein`: `β ∘ β = 0`.
-* `CochainComplex.homologyMap_comp_moduleCatBockstein`: `β` is natural in `C`.
-* `CochainComplex.quasiIso_principalDecalageQuotToBocksteinComplex`:
-  `E_f(C) / f ⟶ (H*(C / f), β)` is a quasi-isomorphism.
-* `CochainComplex.moduleCatQuotSMulTopMap_comp_principalDecalageQuotToBocksteinComplex`: it is
-  natural in `C`.
-* `CochainComplex.quasiIso_moduleCatQuotSMulTopMap_principalDecalageMap`: if `φ : C ⟶ D` is a
-  quasi-isomorphism modulo `f`, then so is `E_f(φ)`.
+* {forward}`CochainComplex.moduleCatBockstein_homologyπ`: if $`d x = f y`, then $`\beta [x] = [y]`.
+* {forward}`CochainComplex.moduleCatBockstein_comp_moduleCatBockstein`: $`\beta \circ \beta = 0`.
+* {forward}`CochainComplex.homologyMap_comp_moduleCatBockstein`: $`\beta` is natural in $`C`.
+* {forward}`CochainComplex.quasiIso_principalDecalageQuotToBocksteinComplex`:
+  $`E_f(C) / f \longrightarrow (H\cdot(C / f), \beta)` is a quasi-isomorphism.
+* {forward}`CochainComplex.moduleCatQuotSMulTopMap_comp_principalDecalageQuotToBocksteinComplex`: it
+  is natural in $`C`.
+* {forward}`CochainComplex.quasiIso_moduleCatQuotSMulTopMap_principalDecalageMap`: if
+  $`\varphi : C \longrightarrow D` is a quasi-isomorphism modulo $`f`, then so is $`E_f(\varphi)`.
 
 ## References
 
-* B. Bhatt, M. Morrow, P. Scholze, *Integral `p`-adic Hodge theory*, Publ. Math. IHÉS 128 (2018),
+* B. Bhatt, M. Morrow, P. Scholze, _Integral $`p`-adic Hodge theory_, Publ. Math. IHÉS 128 (2018),
   arXiv:1602.03148, Proposition 6.12 and its proof.
-* B. Bhatt, J. Lurie, A. Mathew, *Revisiting the de Rham–Witt complex*, Astérisque 424 (2021),
+* B. Bhatt, J. Lurie, A. Mathew, _Revisiting the de Rham–Witt complex_, Astérisque 424 (2021),
   arXiv:1805.05501, Construction 2.4.4, Proposition 2.4.5 and Corollary 2.4.6.
 -/
 
@@ -80,15 +88,17 @@ variable {R : Type u} [CommRing R] {C : CochainComplex (ModuleCat.{v} R) ℤ} {f
 section Bockstein
 
 variable (f) in
-/-- The **Bockstein map** `β : Hⁿ(C / f) ⟶ Hⁿ⁺¹(C / f)`, the connecting map of the short exact
-sequence `0 ⟶ C / f ⟶ C / f² ⟶ C / f ⟶ 0` whose maps are multiplication by `f` and the
-projection. -/
+/-- The *Bockstein map* $`\beta : H^n(C / f) \longrightarrow H^{n+1}(C / f)`, the connecting map of
+the short exact sequence
+$`0 \longrightarrow C / f \longrightarrow C / f^2 \longrightarrow C / f \longrightarrow 0` whose
+maps are multiplication by {lean}`f` and the projection. -/
 noncomputable def moduleCatBockstein (n : ℤ) :
     (C.moduleCatQuotSMulTop f).homology n ⟶ (C.moduleCatQuotSMulTop f).homology (n + 1) :=
   (C.moduleCatQuotSMulTopShortComplex_shortExact (sq f).symm hC).δ n (n + 1) rfl
 
-/-- **The Bockstein map on classes.** If `x ∈ Cⁿ` and `y ∈ Cⁿ⁺¹` satisfy `d x = f y`, then the
-Bockstein map sends the class of the reduction of `x` to the class of the reduction of `y`. -/
+/-- *The Bockstein map on classes.* If $`x \in C^n` and $`y \in C^{n+1}` satisfy $`d x = f y`, then
+the Bockstein map sends the class of the reduction of {lean}`x` to the class of the reduction of
+{lean}`y`. -/
 lemma moduleCatBockstein_homologyπ {n : ℤ} (z : (C.moduleCatQuotSMulTop f).cycles n) (x : C.X n)
     (hx : (C.moduleCatToQuotSMulTop f).f n x = (C.moduleCatQuotSMulTop f).iCycles n z)
     (w : (C.moduleCatQuotSMulTop f).cycles (n + 1)) (y : C.X (n + 1))
@@ -105,8 +115,8 @@ lemma moduleCatBockstein_homologyπ {n : ℤ} (z : (C.moduleCatQuotSMulTop f).cy
     exact h.trans (moduleCatQuotSMulTop_d_moduleCatToQuotSMulTop_f_apply x).symm
 
 variable (f) in
-/-- An element `x` of the principal décalage `E_f(C)ⁿ` reduces to a cocycle of `C / f`, since
-`d x ∈ f Cⁿ⁺¹`. -/
+/-- An element $`x` of the principal décalage $`E_f(C)^n` reduces to a cocycle of $`C / f`, since
+$`d x \in f C^{n+1}`. -/
 noncomputable def principalDecalageToCycles (n : ℤ) :
     (C.principalDecalage f hC).X n ⟶ (C.moduleCatQuotSMulTop f).cycles n :=
   (C.moduleCatQuotSMulTop f).liftCycles
@@ -117,7 +127,8 @@ noncomputable def principalDecalageToCycles (n : ℤ) :
       obtain ⟨y, hy⟩ := (C.mem_decalageSubmodule_iff f).1 x.property
       simp [← hy])
 
-/-- The cocycle `principalDecalageToCycles f hC n x` of `C / f` is the reduction of `x`. -/
+/-- The cocycle {lean}`principalDecalageToCycles f hC n x` of $`C / f` is the reduction of
+{lean}`x`. -/
 @[simp]
 lemma iCycles_principalDecalageToCycles_apply {n : ℤ} (x : C.decalageSubmodule f n) :
     (C.moduleCatQuotSMulTop f).iCycles n (C.principalDecalageToCycles f hC n x) =
@@ -125,7 +136,7 @@ lemma iCycles_principalDecalageToCycles_apply {n : ℤ} (x : C.decalageSubmodule
   rw [← ModuleCat.comp_apply, principalDecalageToCycles, liftCycles_i]
   simp
 
-/-- Every cocycle of `C / f` is the reduction of an element of `E_f(C)`. -/
+/-- Every cocycle of $`C / f` is the reduction of an element of $`E_f(C)`. -/
 lemma principalDecalageToCycles_surjective (n : ℤ) :
     Function.Surjective (C.principalDecalageToCycles f hC n) := by
   intro z
@@ -134,7 +145,7 @@ lemma principalDecalageToCycles_surjective (n : ℤ) :
     (C.moduleCatQuotSMulTop f).moduleCat_iCycles_injective n
       ((C.iCycles_principalDecalageToCycles_apply hC _).trans hx)⟩
 
-/-- The reductions modulo `f` are killed by `f`. -/
+/-- The reductions modulo {lean}`f` are killed by {lean}`f`. -/
 @[simp]
 lemma smul_principalDecalageToCycles_apply {n : ℤ} (x : C.decalageSubmodule f n) :
     f • C.principalDecalageToCycles f hC n x = 0 :=
@@ -142,7 +153,7 @@ lemma smul_principalDecalageToCycles_apply {n : ℤ} (x : C.decalageSubmodule f 
     rw [map_smul, iCycles_principalDecalageToCycles_apply, smul_moduleCatToQuotSMulTop_f_apply,
       map_zero])
 
-/-- The reduction of the multiple `f • w ∈ E_f(C)ⁿ` of any `w ∈ Cⁿ` is zero. -/
+/-- The reduction of the multiple $`f \cdot w \in E_f(C)^n` of any $`w \in C^n` is zero. -/
 @[simp]
 lemma principalDecalageToCycles_mk_smul {n : ℤ} (w : C.X n) :
     C.principalDecalageToCycles f hC n ⟨f • w, smul_mem_decalageSubmodule f w⟩ = 0 :=
@@ -150,8 +161,9 @@ lemma principalDecalageToCycles_mk_smul {n : ℤ} (w : C.X n) :
     rw [iCycles_principalDecalageToCycles_apply, map_zero]
     exact (map_smul _ f w).trans (smul_moduleCatToQuotSMulTop_f_apply w))
 
-/-- The class of the reduction of `x ∈ E_f(C)ⁿ⁺¹` vanishes in `Hⁿ⁺¹(C / f)` iff `x` is congruent
-to a coboundary modulo `f`: `f s = x - d w` for some `w ∈ Cⁿ` and `s ∈ Cⁿ⁺¹`. -/
+/-- The class of the reduction of $`x \in E_f(C)^{n+1}` vanishes in $`H^{n+1}(C / f)` iff {lean}`x`
+is congruent to a coboundary modulo {lean}`f`: $`f s = x - d w` for some $`w \in C^n` and
+$`s \in C^{n+1}`. -/
 lemma homologyπ_principalDecalageToCycles_eq_zero_iff {n : ℤ}
     (x : C.decalageSubmodule f (n + 1)) :
     (C.moduleCatQuotSMulTop f).homologyπ (n + 1) (C.principalDecalageToCycles f hC (n + 1) x) = 0 ↔
@@ -163,8 +175,8 @@ lemma homologyπ_principalDecalageToCycles_eq_zero_iff {n : ℤ}
   rw [moduleCatQuotSMulTop_d_moduleCatToQuotSMulTop_f_apply,
     iCycles_principalDecalageToCycles_apply, eq_comm, moduleCatToQuotSMulTop_f_apply_eq_iff]
 
-/-- **The Bockstein map on `E_f(C)`.** For `x ∈ E_f(C)ⁿ`, the Bockstein map sends the class of
-`x` modulo `f` to the class of `d x / f` modulo `f`. -/
+/-- *The Bockstein map on $`E_f(C)`.* For $`x \in E_f(C)^n`, the Bockstein map sends the class of
+{lean}`x` modulo {lean}`f` to the class of $`d x / f` modulo {lean}`f`. -/
 lemma moduleCatBockstein_homologyπ_principalDecalageToCycles_apply {n : ℤ}
     (x : C.decalageSubmodule f n) :
     C.moduleCatBockstein f hC n
@@ -174,8 +186,8 @@ lemma moduleCatBockstein_homologyπ_principalDecalageToCycles_apply {n : ℤ}
   C.moduleCatBockstein_homologyπ hC _ x (C.iCycles_principalDecalageToCycles_apply hC x).symm _ _
     (C.iCycles_principalDecalageToCycles_apply hC _).symm (smul_principalDecalageD hC n x).symm
 
-/-- **The Bockstein map squares to zero.** If `d x = f y`, then `f d y = d d x = 0`, so `y` is a
-cocycle of `C` and `β [y] = 0`. -/
+/-- *The Bockstein map squares to zero.* If $`d x = f y`, then $`f d y = d d x = 0`, so $`y` is a
+cocycle of {lean}`C` and $`\beta [y] = 0`. -/
 @[reassoc (attr := simp)]
 lemma moduleCatBockstein_comp_moduleCatBockstein (n : ℤ) :
     C.moduleCatBockstein f hC n ≫ C.moduleCatBockstein f hC (n + 1) = 0 := by
@@ -192,7 +204,7 @@ section Naturality
 
 variable {D : CochainComplex (ModuleCat.{v} R) ℤ} (hD : ∀ n, IsSMulRegular (D.X n) f)
 
-/-- The Bockstein map is natural in `C`. -/
+/-- The Bockstein map is natural in {lean}`C`. -/
 @[reassoc (attr := simp)]
 lemma homologyMap_comp_moduleCatBockstein (φ : C ⟶ D) (n : ℤ) :
     homologyMap (moduleCatQuotSMulTopMap f φ) n ≫ D.moduleCatBockstein f hD n =
@@ -201,7 +213,7 @@ lemma homologyMap_comp_moduleCatBockstein (φ : C ⟶ D) (n : ℤ) :
     (C.moduleCatQuotSMulTopShortComplex_shortExact (sq f).symm hC)
     (D.moduleCatQuotSMulTopShortComplex_shortExact (sq f).symm hD) n (n + 1) rfl).symm
 
-/-- The reduction of elements of the principal décalage is natural in `C`. -/
+/-- The reduction of elements of the principal décalage is natural in {lean}`C`. -/
 @[reassoc]
 lemma principalDecalageToCycles_comp_cyclesMap (φ : C ⟶ D) (n : ℤ) :
     C.principalDecalageToCycles f hC n ≫ cyclesMap (moduleCatQuotSMulTopMap f φ) n =
@@ -218,7 +230,7 @@ end Bockstein
 section BocksteinComplex
 
 variable (C f) in
-/-- The **Bockstein complex** `(H*(C / f), β)`: the cohomology modules of `C / f`, with the
+/-- The *Bockstein complex* $`(H\cdot(C / f), \beta)`: the cohomology modules of $`C / f`, with the
 Bockstein map as differential. -/
 noncomputable abbrev moduleCatBocksteinComplex : CochainComplex (ModuleCat.{v} R) ℤ :=
   CochainComplex.of (fun n ↦ (C.moduleCatQuotSMulTop f).homology n) (C.moduleCatBockstein f hC)
@@ -230,8 +242,9 @@ lemma moduleCatBocksteinComplex_d (n : ℤ) :
 
 variable {D : CochainComplex (ModuleCat.{v} R) ℤ} (hD : ∀ n, IsSMulRegular (D.X n) f)
 
-/-- The cochain map `(H*(C / f), β) ⟶ (H*(D / f), β)` induced by a cochain map `φ : C ⟶ D`: in
-degree `n` it is the map induced by `φ` on `Hⁿ(C / f)`. -/
+/-- The cochain map $`(H\cdot(C / f), \beta) \longrightarrow (H\cdot(D / f), \beta)` induced by a
+cochain map $`\varphi : C \longrightarrow D`: in degree $`n` it is the map induced by {lean}`φ` on
+$`H^n(C / f)`. -/
 noncomputable def moduleCatBocksteinComplexMap (φ : C ⟶ D) :
     C.moduleCatBocksteinComplex f hC ⟶ D.moduleCatBocksteinComplex f hD :=
   CochainComplex.ofHom (fun n ↦ homologyMap (moduleCatQuotSMulTopMap f φ) n) fun n ↦ by
@@ -260,8 +273,9 @@ end BocksteinComplex
 
 section Comparison
 
-/-- The cochain map `E_f(C) ⟶ (H*(C / f), β)` sending `x ∈ E_f(C)ⁿ` to the class of its reduction
-in `Hⁿ(C / f)`. It is a cochain map because `β [x] = [d x / f]`. -/
+/-- The cochain map $`E_f(C) \longrightarrow (H\cdot(C / f), \beta)` sending $`x \in E_f(C)^n` to
+the class of its reduction in $`H^n(C / f)`. It is a cochain map because $`\beta [x] = [d x / f]`.
+-/
 noncomputable def principalDecalageToBocksteinComplex :
     C.principalDecalage f hC ⟶ C.moduleCatBocksteinComplex f hC :=
   CochainComplex.ofHom
@@ -282,9 +296,9 @@ lemma principalDecalageToBocksteinComplex_f_apply {n : ℤ} (x : C.decalageSubmo
       (C.moduleCatQuotSMulTop f).homologyπ n (C.principalDecalageToCycles f hC n x) :=
   (rfl)
 
-/-- The cochain map `E_f(C) / f ⟶ (H*(C / f), β)` sending the class of `x ∈ E_f(C)ⁿ` to the class
-of its reduction in `Hⁿ(C / f)`. It is a quasi-isomorphism
-(`CochainComplex.quasiIso_principalDecalageQuotToBocksteinComplex`). -/
+/-- The cochain map $`E_f(C) / f \longrightarrow (H\cdot(C / f), \beta)` sending the class of
+$`x \in E_f(C)^n` to the class of its reduction in $`H^n(C / f)`. It is a quasi-isomorphism
+({forward}`CochainComplex.quasiIso_principalDecalageQuotToBocksteinComplex`). -/
 noncomputable def principalDecalageQuotToBocksteinComplex :
     (C.principalDecalage f hC).moduleCatQuotSMulTop f ⟶ C.moduleCatBocksteinComplex f hC :=
   moduleCatQuotSMulTopDesc (C.principalDecalageToBocksteinComplex hC) fun n x ↦ by
@@ -305,10 +319,11 @@ lemma moduleCatToQuotSMulTop_comp_principalDecalageQuotToBocksteinComplex :
       C.principalDecalageToBocksteinComplex hC :=
   moduleCatToQuotSMulTop_comp_moduleCatQuotSMulTopDesc _ _
 
-/-- `E_f(C) / f ⟶ (H*(C / f), β)` is surjective on cohomology. A cocycle of the Bockstein complex
-is the class `[x]` of some `x ∈ E_f(C)ⁿ` with `β [x] = [d x / f] = 0`, so `d x / f = d w + f t`.
-Then `x - f w ∈ E_f(C)ⁿ` has the same reduction and `δ (x - f w) = f t`, where `t` is a cocycle
-of `C`; so `x - f w` is a cocycle of `E_f(C) / f` lifting `[x]`. -/
+/-- $`E_f(C) / f \longrightarrow (H\cdot(C / f), \beta)` is surjective on cohomology. A cocycle of
+the Bockstein complex is the class $`[x]` of some $`x \in E_f(C)^n` with
+$`\beta [x] = [d x / f] = 0`, so $`d x / f = d w + f t`. Then $`x - f w \in E_f(C)^n` has the same
+reduction and $`\delta (x - f w) = f t`, where $`t` is a cocycle of {lean}`C`; so $`x - f w` is a
+cocycle of $`E_f(C) / f` lifting $`[x]`. -/
 private lemma surjective_homologyMap_principalDecalageQuotToBocksteinComplex (n : ℤ) :
     Function.Surjective (homologyMap (C.principalDecalageQuotToBocksteinComplex hC) n) := by
   set E := C.principalDecalage f hC
@@ -345,10 +360,11 @@ private lemma surjective_homologyMap_principalDecalageQuotToBocksteinComplex (n 
     principalDecalageQuotToBocksteinComplex_f_apply, ← hc, map_sub,
     principalDecalageToCycles_mk_smul, sub_zero]
 
-/-- `E_f(C) / f ⟶ (H*(C / f), β)` is injective on cohomology. Let `x ∈ E_f(C)ⁿ⁺¹` represent a
-cocycle of `E_f(C) / f`, so `d x / f = f t`, whose image `[x]` is a Bockstein coboundary
-`β [u] = [d u / f]` with `u ∈ E_f(C)ⁿ`. Then `x = d u / f - d w - f s`, and `s ∈ E_f(C)ⁿ⁺¹`
-since `f d s = - d x = - f² t`; so `x ≡ δ (u - f w)` modulo `f E_f(C)`. -/
+/-- $`E_f(C) / f \longrightarrow (H\cdot(C / f), \beta)` is injective on cohomology. Let
+$`x \in E_f(C)^{n+1}` represent a cocycle of $`E_f(C) / f`, so $`d x / f = f t`, whose image $`[x]`
+is a Bockstein coboundary $`\beta [u] = [d u / f]` with $`u \in E_f(C)^n`. Then
+$`x = d u / f - d w - f s`, and $`s \in E_f(C)^{n+1}` since $`f d s = - d x = - f^2 t`; so
+$`x \equiv \delta (u - f w)` modulo $`f E_f(C)`. -/
 private lemma injective_homologyMap_principalDecalageQuotToBocksteinComplex (n : ℤ) :
     Function.Injective (homologyMap (C.principalDecalageQuotToBocksteinComplex hC) (n + 1)) := by
   set E := C.principalDecalage f hC
@@ -387,10 +403,10 @@ private lemma injective_homologyMap_principalDecalageQuotToBocksteinComplex (n :
     coe_principalDecalageD_mk_smul]
   abel
 
-/-- **The Bockstein comparison** (Bhatt–Morrow–Scholze, Proposition 6.12, for a principal ideal).
-For a cochain complex `C` of `R`-modules with `f`-torsion-free terms, the map
-`E_f(C) / f ⟶ (H*(C / f), β)` sending the class of `x ∈ E_f(C)ⁿ` to the class of its reduction
-in `Hⁿ(C / f)` is a quasi-isomorphism. -/
+/-- *The Bockstein comparison* (Bhatt–Morrow–Scholze, Proposition 6.12, for a principal ideal). For
+a cochain complex {lean}`C` of {lean}`R`-modules with {lean}`f`-torsion-free terms, the map
+$`E_f(C) / f \longrightarrow (H\cdot(C / f), \beta)` sending the class of $`x \in E_f(C)^n` to the
+class of its reduction in $`H^n(C / f)` is a quasi-isomorphism. -/
 instance quasiIso_principalDecalageQuotToBocksteinComplex :
     QuasiIso (C.principalDecalageQuotToBocksteinComplex hC) where
   quasiIsoAt n := by
@@ -401,7 +417,8 @@ instance quasiIso_principalDecalageQuotToBocksteinComplex :
 
 variable {D : CochainComplex (ModuleCat.{v} R) ℤ} (hD : ∀ n, IsSMulRegular (D.X n) f)
 
-/-- The Bockstein comparison `E_f(C) / f ⟶ (H*(C / f), β)` is natural in `C`. -/
+/-- The Bockstein comparison $`E_f(C) / f \longrightarrow (H\cdot(C / f), \beta)` is natural in
+{lean}`C`. -/
 @[reassoc]
 lemma moduleCatQuotSMulTopMap_comp_principalDecalageQuotToBocksteinComplex (φ : C ⟶ D) :
     moduleCatQuotSMulTopMap f (principalDecalageMap hC hD φ) ≫
@@ -417,8 +434,8 @@ lemma moduleCatQuotSMulTopMap_comp_principalDecalageQuotToBocksteinComplex (φ :
   rw [← principalDecalageToCycles_comp_cyclesMap_assoc hC hD, Category.assoc,
     homologyπ_naturality]
 
-/-- A cochain map `φ : C ⟶ D` that induces an isomorphism `Hⁿ(C / f) ≅ Hⁿ(D / f)` in every degree
-induces an isomorphism of Bockstein complexes. -/
+/-- A cochain map $`\varphi : C \longrightarrow D` that induces an isomorphism
+$`H^n(C / f) \cong H^n(D / f)` in every degree induces an isomorphism of Bockstein complexes. -/
 instance isIso_moduleCatBocksteinComplexMap (φ : C ⟶ D)
     [QuasiIso (moduleCatQuotSMulTopMap f φ)] :
     IsIso (moduleCatBocksteinComplexMap hC hD φ) := by
@@ -427,10 +444,11 @@ instance isIso_moduleCatBocksteinComplexMap (φ : C ⟶ D)
     infer_instance
   exact HomologicalComplex.Hom.isIso_of_components _
 
-/-- **Principal décalage preserves quasi-isomorphisms modulo `f`** (Bhatt–Lurie–Mathew,
-Corollary 2.4.6, for complexes of modules). If a cochain map `φ : C ⟶ D` between complexes with
-`f`-torsion-free terms induces a quasi-isomorphism `C / f ⟶ D / f`, then `E_f(φ)` induces a
-quasi-isomorphism `E_f(C) / f ⟶ E_f(D) / f`. -/
+/-- *Principal décalage preserves quasi-isomorphisms modulo {lean}`f`* (Bhatt–Lurie–Mathew,
+Corollary 2.4.6, for complexes of modules). If a cochain map $`\varphi : C \longrightarrow D`
+between complexes with {lean}`f`-torsion-free terms induces a quasi-isomorphism
+$`C / f \longrightarrow D / f`, then $`E_f(\varphi)` induces a quasi-isomorphism
+$`E_f(C) / f \longrightarrow E_f(D) / f`. -/
 instance quasiIso_moduleCatQuotSMulTopMap_principalDecalageMap (φ : C ⟶ D)
     [QuasiIso (moduleCatQuotSMulTopMap f φ)] :
     QuasiIso (moduleCatQuotSMulTopMap f (principalDecalageMap hC hD φ)) := by

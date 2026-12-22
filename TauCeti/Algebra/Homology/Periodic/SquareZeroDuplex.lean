@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Homology.Periodic.Duplex.Basic
 public import TauCeti.Algebra.Homology.Curved.SquareZeroDuplex
 public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 
+set_option doc.verso true
+
 /-!
 # The two-periodic complex of a square-zero duplex
 

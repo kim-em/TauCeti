@@ -8,23 +8,26 @@ module
 public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 public import Mathlib.Algebra.Homology.HomologySequence
 public import TauCeti.Algebra.Homology.HomologicalComplex.Biprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homology sequence of a short exact sequence with a biproduct middle term
 
-Let `X ⟶ A ⊞ B ⟶ Z` be a short exact sequence of homological complexes in an abelian category,
-with first map `(f₁, f₂)` and second map `g₁ + g₂`. Since homology commutes with binary
-biproducts, its homology long exact sequence can be written through `H(A) ⊞ H(B)`:
-`⋯ ⟶ Hᵢ(X) ⟶ Hᵢ(A) ⊞ Hᵢ(B) ⟶ Hᵢ(Z) ⟶ Hⱼ(X) ⟶ ⋯`, with first map `(f₁_*, f₂_*)`, second map
-`g₁_* + g₂_*` and the connecting morphism of the short exact sequence. This is the form of the
-Mayer–Vietoris sequences, both in homology and in cohomology.
+Let $`X \to A \oplus B \to Z` be a short exact sequence of homological complexes in an abelian
+category, with first map $`(f_1, f_2)` and second map $`g_1 + g_2`. Since homology commutes with
+binary biproducts, its homology long exact sequence can be written through $`H(A) \oplus H(B)`:
+$`\cdots \to H_i(X) \to H_i(A) \oplus H_i(B) \to H_i(Z) \to H_j(X) \to \cdots`, with first map
+$`(f_{1*}, f_{2*})`, second map $`g_{1*} + g_{2*}` and the connecting morphism of the short exact
+sequence. This is the form of the Mayer–Vietoris sequences, both in homology and in cohomology.
 
 ## Main results
 
-* `CategoryTheory.ShortComplex.ShortExact.biprod_homology_exact₁`,
-  `CategoryTheory.ShortComplex.ShortExact.biprod_homology_exact₂`,
-  `CategoryTheory.ShortComplex.ShortExact.biprod_homology_exact₃`: exactness of this sequence at
-  `Hⱼ(X)`, at `Hᵢ(A) ⊞ Hᵢ(B)` and at `Hᵢ(Z)`.
+* {forward}`CategoryTheory.ShortComplex.ShortExact.biprod_homology_exact₁`,
+  {forward}`CategoryTheory.ShortComplex.ShortExact.biprod_homology_exact₂`,
+  {forward}`CategoryTheory.ShortComplex.ShortExact.biprod_homology_exact₃`: exactness of this
+  sequence at $`H_j(X)`, at $`H_i(A) \oplus H_i(B)` and at $`H_i(Z)`.
 -/
 
 public section
@@ -41,8 +44,8 @@ variable {C ι : Type*} [Category* C] [Abelian C] {c : ComplexShape ι}
 
 include hS
 
-/-- The connecting morphism of a short exact sequence `X ⟶ A ⊞ B ⟶ Z` followed by the map
-`Hⱼ(X) ⟶ Hⱼ(A) ⊞ Hⱼ(B)` is zero. -/
+/-- The connecting morphism of a short exact sequence $`X \to A \oplus B \to Z` followed by the map
+$`H_j(X) \to H_j(A) \oplus H_j(B)` is zero. -/
 @[reassoc (attr := simp)]
 lemma δ_comp_biprod_lift_homologyMap (i j : ι) (hij : c.Rel i j) :
     hS.δ i j hij ≫
@@ -50,8 +53,8 @@ lemma δ_comp_biprod_lift_homologyMap (i j : ι) (hij : c.Rel i j) :
         0 := by
   rw [← homologyMap_biprod_lift_comp_homologyBiprodIso_hom, δ_comp_assoc, zero_comp]
 
-/-- The map `Hᵢ(A) ⊞ Hᵢ(B) ⟶ Hᵢ(Z)` induced by a short exact sequence `X ⟶ A ⊞ B ⟶ Z` followed
-by its connecting morphism is zero. -/
+/-- The map $`H_i(A) \oplus H_i(B) \to H_i(Z)` induced by a short exact sequence
+$`X \to A \oplus B \to Z` followed by its connecting morphism is zero. -/
 @[reassoc (attr := simp)]
 lemma biprod_desc_homologyMap_comp_δ (i j : ι) (hij : c.Rel i j) :
     biprod.desc (HomologicalComplex.homologyMap g₁ i) (HomologicalComplex.homologyMap g₂ i) ≫
@@ -60,7 +63,8 @@ lemma biprod_desc_homologyMap_comp_δ (i j : ι) (hij : c.Rel i j) :
     homologyBiprodIso_hom_comp_biprod_desc_homologyMap_assoc]
   exact hS.comp_δ i j hij
 
-/-- Exactness at `Hⱼ(X)` of the homology sequence of a short exact sequence `X ⟶ A ⊞ B ⟶ Z`. -/
+/-- Exactness at $`H_j(X)` of the homology sequence of a short exact sequence
+$`X \to A \oplus B \to Z`. -/
 lemma biprod_homology_exact₁ (i j : ι) (hij : c.Rel i j) :
     (ShortComplex.mk _ _ (hS.δ_comp_biprod_lift_homologyMap i j hij)).Exact := by
   refine (ShortComplex.exact_iff_of_iso ?_).1 (hS.homology_exact₁ i j hij)
@@ -68,8 +72,8 @@ lemma biprod_homology_exact₁ (i j : ι) (hij : c.Rel i j) :
   · simp
   · exact (Category.id_comp _).trans (homologyMap_biprod_lift_comp_homologyBiprodIso_hom j).symm
 
-/-- Exactness at `Hᵢ(A) ⊞ Hᵢ(B)` of the homology sequence of a short exact sequence
-`X ⟶ A ⊞ B ⟶ Z`. -/
+/-- Exactness at $`H_i(A) \oplus H_i(B)` of the homology sequence of a short exact sequence
+$`X \to A \oplus B \to Z`. -/
 lemma biprod_homology_exact₂ (i : ι) :
     (ShortComplex.mk _ _
       (HomologicalComplex.biprod_lift_homologyMap_comp_desc_homologyMap w i)).Exact := by
@@ -78,7 +82,8 @@ lemma biprod_homology_exact₂ (i : ι) :
   · exact (Category.id_comp _).trans (homologyMap_biprod_lift_comp_homologyBiprodIso_hom i).symm
   · exact (homologyBiprodIso_hom_comp_biprod_desc_homologyMap i).trans (Category.comp_id _).symm
 
-/-- Exactness at `Hᵢ(Z)` of the homology sequence of a short exact sequence `X ⟶ A ⊞ B ⟶ Z`. -/
+/-- Exactness at $`H_i(Z)` of the homology sequence of a short exact sequence
+$`X \to A \oplus B \to Z`. -/
 lemma biprod_homology_exact₃ (i j : ι) (hij : c.Rel i j) :
     (ShortComplex.mk _ _ (hS.biprod_desc_homologyMap_comp_δ i j hij)).Exact := by
   refine (ShortComplex.exact_iff_of_iso ?_).1 (hS.homology_exact₃ i j hij)

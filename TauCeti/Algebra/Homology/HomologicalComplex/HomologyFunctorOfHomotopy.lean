@@ -7,24 +7,29 @@ module
 
 public import Mathlib.Algebra.Homology.Homotopy
 public import Mathlib.CategoryTheory.Category.Preorder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homology of systems of complexes which are functorial up to homotopy
 
-Let `ι` be a preordered set and `K i` a homological complex for each `i : ι`, with morphisms
-`f hij : K i ⟶ K j` for `i ≤ j`. Suppose that `f (le_refl i)` is homotopic to the identity and
-that `f (hij.trans hjk)` is homotopic to `f hij ≫ f hjk`. The maps `f` need not compose on the
-nose, but homotopic morphisms induce the same maps on homology, so in each degree `n` the
-homology groups of the `K i` and the maps induced by `f` form a functor `ι ⥤ V`
-(`HomologicalComplex.homologyFunctorOfHomotopy`).
+Let $`\iota` be a preordered set and $`K(i)` a homological complex for each $`i : \iota`, with
+morphisms $`f(\mathit{hij}) : K(i) \longrightarrow K(j)` for $`i \le j`. Suppose that
+$`f(\operatorname{le\_refl}(i))` is homotopic to the identity and that
+$`f(\operatorname{trans}(\mathit{hij}, \mathit{hjk}))` is homotopic to
+$`f(\mathit{hij}) \gg f(\mathit{hjk})`. The maps $`f` need not compose on the nose, but homotopic
+morphisms induce the same maps on homology, so in each degree $`n` the homology groups of the
+$`K(i)` and the maps induced by $`f` form a functor $`\iota \to V`
+({forward}`HomologicalComplex.homologyFunctorOfHomotopy`).
 
 This is how a system of Floer complexes, indexed by the slopes of the Hamiltonians and connected
 by continuation maps which compose only up to homotopy, has a direct limit of homology groups.
 
 ## Main definitions
 
-* `HomologicalComplex.homologyFunctorOfHomotopy`: the homology functor `ι ⥤ V` of a system of
-  complexes which is functorial up to homotopy.
+* {forward}`HomologicalComplex.homologyFunctorOfHomotopy`: the homology functor $`\iota \to V` of a
+  system of complexes which is functorial up to homotopy.
 -/
 
 public section
@@ -43,13 +48,15 @@ variable {ι : Type w} [Preorder ι] {V : Type u} [Category.{v} V] [Preadditive 
     Nonempty (Homotopy (f (hij.trans hjk)) (f hij ≫ f hjk)))
   (n : β)
 
-/-- The **homology functor of a system of complexes which is functorial up to homotopy**: for
-morphisms `f hij : K i ⟶ K j`, `i ≤ j`, with `f (le_refl i)` homotopic to the identity and
-`f (hij.trans hjk)` homotopic to `f hij ≫ f hjk`, the homology groups `H_n(K i)` and the maps
-induced by the `f hij`.
+/-- The *homology functor of a system of complexes which is functorial up to homotopy*: for
+morphisms $`f(\mathit{hij}) : K(i) \longrightarrow K(j)`, $`i \le j`, with
+$`f(\operatorname{le\_refl}(i))` homotopic to the identity and
+$`f(\operatorname{trans}(\mathit{hij}, \mathit{hjk}))` homotopic to
+$`f(\mathit{hij}) \gg f(\mathit{hjk})`, the homology groups $`H_n(K i)` and the maps induced by the
+$`f(\mathit{hij})`.
 
 The body is exposed so that the maps of the functor can be stated between the homology groups
-of the `K i`. -/
+of the $`K(i)`. -/
 @[expose]
 noncomputable def homologyFunctorOfHomotopy : ι ⥤ V where
   obj i := (K i).homology n

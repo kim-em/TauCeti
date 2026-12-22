@@ -8,14 +8,18 @@ module
 public import TauCeti.Algebra.Lie.InnerAutomorphism
 public import TauCeti.LinearAlgebra.Matrix.Exponential.Truncated
 public import Mathlib.LinearAlgebra.Matrix.ToLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrices of nilpotent adjoint exponentials
 
-`Module.Basis.toMatrixAlgEquiv_expAd` expresses the matrix of the inner automorphism
-`exp(ad(t • e))` as `Matrix.expSeries` in the matrix of `ad e`. Any truncation degree
-annihilating `ad e` suffices. This identifies adjoint exponentials with polynomial matrix
-families in the scalar parameter, without assumptions on Cartan subalgebras or roots.
+{forward}`Module.Basis.toMatrixAlgEquiv_expAd` expresses the matrix of the inner automorphism
+$`\exp(ad(t \cdot e))` as {name}`Matrix.expSeries` in the matrix of $`\operatorname{ad}(e)`. Any
+truncation degree annihilating $`\operatorname{ad}(e)` suffices. This identifies adjoint
+exponentials with polynomial matrix families in the scalar parameter, without assumptions on Cartan
+subalgebras or roots.
 -/
 
 public section
@@ -30,8 +34,8 @@ section Exponential
 
 variable [LieAlgebra ℚ L]
 
-/-- The truncated exponential series of the matrix of `ad e` is the matrix of `exp (ad (t • e))`,
-once the truncation degree kills `ad e`. -/
+/-- The truncated exponential series of the matrix of {forward_lean}`ad e` is the matrix of
+$`\exp (ad (t \cdot e))`, once the truncation degree kills {forward_lean}`ad e`. -/
 theorem toMatrixAlgEquiv_expAd {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b : Module.Basis ι K L) {e : L} {d : ℕ} (hd : ad K L e ^ d = 0) (t : K)
     (ht : IsNilpotent (ad K L (t • e))) :

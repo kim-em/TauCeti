@@ -7,50 +7,55 @@ module
 
 public import TauCeti.Algebra.Bialgebra.Hom.Basic
 public import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Kernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inverse images of Hopf ideals
 
 This file records inverse images of Hopf ideals. Over a general commutative base, a surjective
 bialgebra morphism supplies the tensor exactness needed for the construction. Alternatively,
-flatness of `K/I` and `H/f⁻¹(I)` lets us take the kernel of the composite `H → K → K/I`.
+flatness of $`K/I` and $`H/f^{-1}(I)` lets us take the kernel of the composite $`H \to K \to K/I`.
 Over a field these flatness conditions hold for every bialgebra morphism.
 
-For a surjective morphism `f : H →ₐc[R] K` and a Hopf ideal `I` of `K`, the preimage
-`f ⁻¹ I` is a Hopf ideal of `H`. The construction is made by applying the existing
-kernel-of-a-surjective-Hopf-map theorem to the composite `H → K → K/I`.
+For a surjective bialgebra morphism $`f \colon H \to K` (a {name}`BialgHom`) and a Hopf ideal
+$`I` of $`K`, the preimage $`f^{-1}(I)` is a Hopf ideal of $`H`. The construction is made by
+applying the existing kernel-of-a-surjective-Hopf-map theorem to the composite $`H \to K \to K/I`.
 
 The surjectivity hypothesis is intentional: over a general commutative base, the tensor
 exactness needed for the coideal condition is not automatic without an exactness hypothesis.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.comap`: the inverse image when the quotient and preimage quotient are flat.
-* `TauCeti.HopfIdeal.comapOfSurjective`: the inverse image under a surjective morphism over a
-  general base.
-* `TauCeti.HopfIdeal.comap_toIdeal` and `TauCeti.HopfIdeal.mem_comap`: characteristic API for
-  the flat construction.
-* `TauCeti.HopfIdeal.comapOfSurjective_toIdeal` and
-  `TauCeti.HopfIdeal.mem_comapOfSurjective`: characteristic API over a general base.
-* `TauCeti.HopfIdeal.comapOfSurjective_eq_comap`: comparison of the two constructions when
+* {forward}`TauCeti.HopfIdeal.comap`: the inverse image when the quotient and preimage quotient are
+  flat.
+* {forward}`TauCeti.HopfIdeal.comapOfSurjective`: the inverse image under a surjective morphism over
+  a general base.
+* {forward}`TauCeti.HopfIdeal.comap_toIdeal` and {forward}`TauCeti.HopfIdeal.mem_comap`:
+  characteristic API for the flat construction.
+* {forward}`TauCeti.HopfIdeal.comapOfSurjective_toIdeal` and
+  {forward}`TauCeti.HopfIdeal.mem_comapOfSurjective`: characteristic API over a general base.
+* {forward}`TauCeti.HopfIdeal.comapOfSurjective_eq_comap`: comparison of the two constructions when
   both apply.
-* `TauCeti.HopfIdeal.comapOfSurjective_le_comapOfSurjective_iff`: surjective inverse image reflects
-  containment.
-* `TauCeti.HopfIdeal.comapOfSurjective_bot`: the kernel of a surjective morphism is the inverse
-  image of the zero Hopf ideal.
-* `TauCeti.HopfIdeal.comapOfSurjective_sup`: surjective inverse image preserves binary joins.
-* `TauCeti.HopfIdeal.comapOfSurjective_iSup` and
-  `TauCeti.HopfIdeal.comapOfSurjective_sSup`: surjective inverse image preserves nonempty
+* {forward}`TauCeti.HopfIdeal.comapOfSurjective_le_comapOfSurjective_iff`: surjective inverse image
+  reflects containment.
+* {forward}`TauCeti.HopfIdeal.comapOfSurjective_bot`: the kernel of a surjective morphism is the
+  inverse image of the zero Hopf ideal.
+* {forward}`TauCeti.HopfIdeal.comapOfSurjective_sup`: surjective inverse image preserves binary
+  joins.
+* {forward}`TauCeti.HopfIdeal.comapOfSurjective_iSup` and
+  {forward}`TauCeti.HopfIdeal.comapOfSurjective_sSup`: surjective inverse image preserves nonempty
   suprema.
-* `TauCeti.HopfIdeal.comapOfSurjective_id` and
-  `TauCeti.HopfIdeal.comapOfSurjective_comapOfSurjective`: identity and composition laws.
-* `TauCeti.HopfIdeal.comapOfSurjective_bialgEquiv_symm_apply`: inverse-image cancellation for a
-  bialgebra equivalence.
+* {forward}`TauCeti.HopfIdeal.comapOfSurjective_id` and
+  {forward}`TauCeti.HopfIdeal.comapOfSurjective_comapOfSurjective`: identity and composition laws.
+* {forward}`TauCeti.HopfIdeal.comapOfSurjective_bialgEquiv_symm_apply`: inverse-image cancellation
+  for a bialgebra equivalence.
 
 ## References
 
 The constructions are the standard inverse images of Hopf ideals, reduced here to the
-quotient-kernel constructions already in `TauCeti.Algebra.HopfAlgebra.HopfIdeal.Kernel`.
+quotient-kernel constructions already in {module}`TauCeti.Algebra.HopfAlgebra.HopfIdeal.Kernel`.
 Over a general base the morphism can be surjective or have the required flat quotient
 algebras; over a field it is arbitrary.
 -/
@@ -70,8 +75,8 @@ variable [HopfAlgebra R H] [HopfAlgebra R K] [HopfAlgebra R L]
 
 /-- The inverse image of a Hopf ideal along a surjective bialgebra morphism.
 
-It is defined as the kernel of the composite `H → K → K/I`; its underlying ideal is the
-ordinary ideal comap of `I.toIdeal`. -/
+It is defined as the kernel of the composite $`H \to K \to K/I`; its underlying ideal is the
+ordinary ideal comap of {lean}`I.toIdeal`. -/
 noncomputable def comapOfSurjective (I : HopfIdeal R K) (f : H →ₐc[R] K)
     (hf : Function.Surjective f) : HopfIdeal R H :=
   kerOfSurjective ((Bialgebra.Quotient.mkBialgHom I.toIdeal).comp f)
@@ -90,7 +95,7 @@ private theorem ker_quotient_comp {H : Type*} [Semiring H] [Algebra R H]
     Bialgebra.Quotient.mkBialgHom_apply, Ideal.Quotient.eq_zero_iff_mem,
     BialgHom.coe_toAlgHom, RingHom.coe_coe]
 
-/-- The underlying ideal of `I.comapOfSurjective f hf` is the ordinary ideal-theoretic inverse
+/-- The underlying ideal of {lean}`I.comapOfSurjective f hf` is the ordinary ideal-theoretic inverse
 image. -/
 @[simp]
 theorem comapOfSurjective_toIdeal (I : HopfIdeal R K) (f : H →ₐc[R] K)
@@ -216,7 +221,7 @@ variable {k : Type u} [CommRing k]
 variable [HopfAlgebra k H] [HopfAlgebra k K]
 
 /-- The inverse image of a Hopf ideal along a bialgebra morphism with flat quotient algebras
-`K/I` and `H/f⁻¹(I)`.
+$`K/I` and $`H/f^{-1}(I)`.
 
 In particular, this construction needs no surjectivity hypothesis over a field. -/
 noncomputable def comap (I : HopfIdeal k K) (f : H →ₐc[k] K)
@@ -228,7 +233,7 @@ noncomputable def comap (I : HopfIdeal k K) (f : H →ₐc[k] K)
     rwa [ker_quotient_comp]
   exact ker ((Bialgebra.Quotient.mkBialgHom I.toIdeal).comp f)
 
-/-- The underlying ideal of `comap` is the ordinary ideal-theoretic inverse image. -/
+/-- The underlying ideal of {name}`comap` is the ordinary ideal-theoretic inverse image. -/
 @[simp]
 theorem comap_toIdeal (I : HopfIdeal k K) (f : H →ₐc[k] K)
     [Module.Flat k (K ⧸ I.toIdeal)]

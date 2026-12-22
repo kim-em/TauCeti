@@ -16,19 +16,22 @@ import TauCeti.Algebra.Category.ModuleCat.AB
 import TauCeti.Algebra.Category.ModuleCat.Telescope
 import TauCeti.Algebra.Homology.DerivedCategory.Coproduct
 import TauCeti.Algebra.Homology.DerivedCategory.Grothendieck
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sequential colimits of complexes of modules in the derived category
 
-For a sequential diagram `D` of complexes of modules and a colimit cocone `c` over `D`, the
-telescope short complex `CategoryTheory.Functor.telescopeShortComplex` is short exact, because it
-is so in each degree (`CategoryTheory.Functor.shortExact_telescopeShortComplex_homologicalComplex`).
-Its distinguished triangle in the derived category shows that a property of the derived category
-which is closed under isomorphisms, countable coproducts and the third object of distinguished
-triangles contains the colimit point as soon as it contains every stage
-(`CategoryTheory.ObjectProperty.prop_Q_obj_of_isColimit_nat`). This is the step of Stacks,
-Lemma 13.33.7 (Tag 0949) used to show that localizing subcategories contain sequential
-colimits.
+For a sequential diagram $`D` of complexes of modules and a colimit cocone $`c` over $`D`, the
+telescope short complex {name}`CategoryTheory.Functor.telescopeShortComplex` is short exact, because
+it is so in each degree
+({forward}`CategoryTheory.Functor.shortExact_telescopeShortComplex_homologicalComplex`). Its
+distinguished triangle in the derived category shows that a property of the derived category which
+is closed under isomorphisms, countable coproducts and the third object of distinguished triangles
+contains the colimit point as soon as it contains every stage
+({forward}`CategoryTheory.ObjectProperty.prop_Q_obj_of_isColimit_nat`). This is the step of Stacks,
+Lemma 13.33.7 (Tag 0949) used to show that localizing subcategories contain sequential colimits.
 -/
 
 public section

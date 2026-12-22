@@ -7,27 +7,31 @@ module
 
 public import TauCeti.Algebra.Homology.TotallyAcyclic.Projective
 public import TauCeti.Algebra.Homology.Ext.Presentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gorenstein-projective modules have no higher extensions by projectives
 
-Let `A` be a ring and `M` a Gorenstein-projective `A`-module, the degree-zero cycles of a totally
-acyclic complex `P` of finitely generated projective modules. Then `Ext^{n+1}(M, Q) = 0` for
-every projective module `Q`.
+Let $`A` be a ring and $`M` a Gorenstein-projective $`A`-module, the degree-zero cycles of a totally
+acyclic complex $`P` of finitely generated projective modules. Then
+$`\operatorname{Ext}^{n+1}(M, Q) = 0` for every projective module $`Q`.
 
-The cycles of `P` fit into short exact sequences `0 ⟶ Zⁱ ⟶ Pⁱ ⟶ Zⁱ⁺¹ ⟶ 0` with projective middle
-terms, and every map `Zⁱ ⟶ Q` extends to `Pⁱ`
-(`CochainComplex.IsTotallyAcyclic.exists_extend_iCycles`), so
-`TauCeti.ext_X₃_eq_zero_of_forall_exists_f_comp_eq` applies. This is the module counterpart of
-`CategoryTheory.isGorensteinProjective.ext_eq_zero`, whose complete resolutions are tested
-against all projective objects rather than the regular module.
+The cycles of $`P` fit into short exact sequences
+$`0 \longrightarrow Z^i \longrightarrow P^i \longrightarrow Z^{i+1} \longrightarrow 0` with
+projective middle terms, and every map $`Z^i \longrightarrow Q` extends to $`P^i`
+({name}`CochainComplex.IsTotallyAcyclic.exists_extend_iCycles`), so
+{name}`TauCeti.ext_X₃_eq_zero_of_forall_exists_f_comp_eq` applies. This is the module counterpart of
+{name (scope := "TauCeti.Algebra.Homology.TotallyAcyclic.Abelian.Ext")}`CategoryTheory.isGorensteinProjective.ext_eq_zero`,
+whose complete resolutions are tested against all projective objects rather than the regular module.
 
 ## Main results
 
-* `CochainComplex.IsTotallyAcyclic.ext_cycles_eq_zero`: the cycles of a totally acyclic complex
-  have no higher extensions by projective modules.
-* `TauCeti.IsGorensteinProjective.ext_eq_zero`: `Ext^{n+1}(M, Q) = 0` for `M`
-  Gorenstein-projective and `Q` projective.
+* {forward}`CochainComplex.IsTotallyAcyclic.ext_cycles_eq_zero`: the cycles of a totally acyclic
+  complex have no higher extensions by projective modules.
+* {forward}`TauCeti.IsGorensteinProjective.ext_eq_zero`: $`\operatorname{Ext}^{n+1}(M, Q) = 0` for
+  $`M` Gorenstein-projective and $`Q` projective.
 -/
 
 public section
@@ -59,8 +63,9 @@ namespace TauCeti
 
 variable {A : Type u} [Ring A] [HasExt.{w} (ModuleCat.{v} A)]
 
-/-- **Gorenstein-projective modules have no higher extensions by projectives**:
-`Ext^{n+1}(M, Q) = 0` for a Gorenstein-projective module `M` and a projective module `Q`. -/
+/-- *Gorenstein-projective modules have no higher extensions by projectives*:
+$`\operatorname{Ext}^{n+1}(M, Q) = 0` for a Gorenstein-projective module {lean}`M` and a projective
+module {lean}`Q`. -/
 theorem IsGorensteinProjective.ext_eq_zero {M : ModuleCat.{v} A} (hM : IsGorensteinProjective A M)
     (Q : ModuleCat.{v} A) [Module.Projective A Q] {n : ℕ} (e : Ext.{w} M Q (n + 1)) : e = 0 := by
   obtain ⟨P, hP, ⟨i⟩⟩ := (isGorensteinProjective_iff M).1 hM

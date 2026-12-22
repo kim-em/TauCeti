@@ -10,80 +10,95 @@ public import TauCeti.Algebra.Homology.Embedding.ExtendSubobject
 public import TauCeti.Algebra.Homology.SpectralSequence.Filtered.AlmostCycle
 public import TauCeti.Algebra.Homology.SpectralSequence.Filtered.Indexing
 public import TauCeti.Algebra.Homology.SpectralSequence.Filtered.Page
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The almost-cycle pages are the pages of the spectral sequence of the filtration
 
-Let `K` be an `ℕ`-indexed cochain complex of modules over a commutative ring `R` with a decreasing
-filtration `F^s K` by subcomplexes (`CochainComplex.SubmoduleFiltration`). Its pages were built in
-`TauCeti.Algebra.Homology.SpectralSequence.Filtered.AlmostCycle` from almost cycles,
+Let $`K` be an $`\mathbb{N}`-indexed cochain complex of modules over a commutative ring $`R` with a
+decreasing filtration $`F^s K` by subcomplexes ({name}`CochainComplex.SubmoduleFiltration`). Its
+pages were built in {module}`TauCeti.Algebra.Homology.SpectralSequence.Filtered.AlmostCycle` from
+almost cycles,
 
-`E_r^{s,n} = Z_r^{s,n} / (Z_{r-1}^{s+1,n} + B_{r-1}^{s,n})`
-(`CochainComplex.SubmoduleFiltration.page`),
+$`E_r^{s,n} = Z_r^{s,n} / (Z_{r-1}^{s+1,n} + B_{r-1}^{s,n})`
+({name}`CochainComplex.SubmoduleFiltration.page`),
 
 so that products of representatives can be checked elementwise. This file identifies their objects
 and differentials with those of the pages of the spectral sequence of the filtration in the sense
-of `CochainComplex.spectralSequence`, on which the convergence and naturality theorems of Tau
+of {name}`CochainComplex.spectralSequence`, on which the convergence and naturality theorems of Tau
 Ceti's filtered complexes are proved.
 
-* **The almost-cycle page between two cohomology groups.** For `r ≥ 1`, sending an almost cycle
-  `x ∈ Z_r^{s,n}` to its class in `Hⁿ(F^s/F^{s+r})` is onto, and its class on page `r` only depends
-  on that class (`CochainComplex.SubmoduleFiltration.quotientHomologyToPage`). Sending it to its
-  class in `Hⁿ(F^{s-r+1}/F^{s+1})` is well defined and injective on page `r`
-  (`CochainComplex.SubmoduleFiltration.pageToQuotientHomology`). The composite is the map
-  `Hⁿ(F^s/F^{s+r}) → Hⁿ(F^{s-r+1}/F^{s+1})` induced by the inclusions
-  (`CochainComplex.SubmoduleFiltration.pageToQuotientHomology_comp_quotientHomologyToPage`), so
-  page `r` is the image of that map (McCleary, proof of Theorem 2.6).
-* **The filtration by subobjects.** The submodules `F^s Kⁿ` form subcomplexes
-  (`CochainComplex.SubmoduleFiltration.subcomplex`), and read in degrees `ℤ` along
-  `ComplexShape.embeddingUpNat` they form a decreasing filtration of `K` by subobjects
-  (`CochainComplex.SubmoduleFiltration.extendSubobject`), whose spectral sequence is
-  `CochainComplex.SubmoduleFiltration.spectralSequence`. Its quotients are the quotient complexes
-  `F^s/F^{s'}` (`CochainComplex.SubmoduleFiltration.cokernelExtendIso`).
-* **The comparison.** On page `r ≥ 1` of that spectral sequence, the object at `(s, t)` is also
-  the image of `Hⁿ(F^s/F^{s+r}) → Hⁿ(F^{s-r+1}/F^{s+1})`, `n = s + t`
-  (`CochainComplex.spectralSequencePageXIsoImage`). Both being images of the same map, the object
-  at `(s, t)` is the almost-cycle page `E_r^{s,n}`
-  (`CochainComplex.SubmoduleFiltration.spectralSequencePageXIso`), compatibly with the maps from
-  `Hⁿ(F^s/F^{s+r})` and to `Hⁿ(F^{s-r+1}/F^{s+1})`
-  (`CochainComplex.SubmoduleFiltration.toSpectralSequencePageX_comp_spectralSequencePageXIso_hom`,
-  `CochainComplex.SubmoduleFiltration.spectralSequencePageXIso_hom_comp_pageToCokernelHomology`).
-* **The differentials.** For `a ≤ b ≤ c`, the connecting map `Hⁿ(F^a/F^b) → Hⁿ⁺¹(F^b/F^c)` sends
-  the class of an almost cycle `x` to the class of `dx`
-  (`CochainComplex.SubmoduleFiltration.δ_toQuotientHomology`, in
-  `TauCeti.Algebra.Homology.SpectralSequence.Filtered.AlmostCycle`), and it is the connecting map
-  of the corresponding quotients of the filtration by subobjects
-  (`CochainComplex.SubmoduleFiltration.δ_comp_homologyMap_cokernelExtendIso_hom`). The
-  differential `d_r` of the spectral sequence sends the element represented by a class of
-  `Hⁿ(F^s/F^{s+r})` to the element represented by its image under the connecting map
-  (`CochainComplex.toSpectralSequencePageX_d`), so under `spectralSequencePageXIso` it is the
-  differential `CochainComplex.SubmoduleFiltration.pageD` of the almost-cycle pages, induced by the
-  differential of `K` (`CochainComplex.SubmoduleFiltration.spectralSequencePageXIso_hom_pageD`).
+* *The almost-cycle page between two cohomology groups.* For $`r \ge 1`, sending an almost cycle
+  $`x \in Z_r^{s,n}` to its class in $`H^n(F^s/F^{s+r})` is onto, and its class on page $`r` only
+  depends on that class ({forward}`CochainComplex.SubmoduleFiltration.quotientHomologyToPage`).
+  Sending it to its class in $`H^n(F^{s-r+1}/F^{s+1})` is well defined and injective on page $`r`
+  ({forward}`CochainComplex.SubmoduleFiltration.pageToQuotientHomology`). The composite is the map
+  $`H^n(F^s/F^{s+r}) \to H^n(F^{s-r+1}/F^{s+1})` induced by the inclusions
+  ({forward}`CochainComplex.SubmoduleFiltration.pageToQuotientHomology_comp_quotientHomologyToPage`),
+  so page $`r` is the image of that map (McCleary, proof of Theorem 2.6).
+* *The filtration by subobjects.* The submodules $`F^s K^n` form subcomplexes
+  ({name}`CochainComplex.SubmoduleFiltration.subcomplex`), and read in degrees $`\mathbb{Z}` along
+  {name}`ComplexShape.embeddingUpNat` they form a decreasing filtration of $`K` by subobjects
+  ({forward}`CochainComplex.SubmoduleFiltration.extendSubobject`), whose spectral sequence is
+  {forward}`CochainComplex.SubmoduleFiltration.spectralSequence`. Its quotients are the quotient
+  complexes $`F^s/F^{s'}` ({forward}`CochainComplex.SubmoduleFiltration.cokernelExtendIso`).
+* *The comparison.* On page $`r \ge 1` of that spectral sequence, the object at $`(s, t)` is also
+  the image of $`H^n(F^s/F^{s+r}) \to H^n(F^{s-r+1}/F^{s+1})`, $`n = s + t`
+  ({name}`CochainComplex.spectralSequencePageXIsoImage`). Both being images of the same map, the
+  object at $`(s, t)` is the almost-cycle page $`E_r^{s,n}`
+  ({forward}`CochainComplex.SubmoduleFiltration.spectralSequencePageXIso`), compatibly with the maps
+  from $`H^n(F^s/F^{s+r})` and to $`H^n(F^{s-r+1}/F^{s+1})`
+  ({forward}`CochainComplex.SubmoduleFiltration.toSpectralSequencePageX_comp_spectralSequencePageXIso_hom`,
+  {forward}`CochainComplex.SubmoduleFiltration.spectralSequencePageXIso_hom_comp_pageToCokernelHomology`).
+* *The differentials.* For $`a \le b \le c`, the connecting map $`H^n(F^a/F^b) \to H^{n+1}(F^b/F^c)`
+  sends the class of an almost cycle $`x` to the class of $`dx`
+  ({name}`CochainComplex.SubmoduleFiltration.δ_toQuotientHomology`, in
+  {module}`TauCeti.Algebra.Homology.SpectralSequence.Filtered.AlmostCycle`), and it is the
+  connecting map of the corresponding quotients of the filtration by subobjects
+  ({forward}`CochainComplex.SubmoduleFiltration.δ_comp_homologyMap_cokernelExtendIso_hom`). The
+  differential $`d_r` of the spectral sequence sends the element represented by a class of
+  $`H^n(F^s/F^{s+r})` to the element represented by its image under the connecting map
+  ({name}`CochainComplex.toSpectralSequencePageX_d`), so under
+  {forward (full := CochainComplex.SubmoduleFiltration.spectralSequencePageXIso)}`spectralSequencePageXIso`
+  it is the differential {name}`CochainComplex.SubmoduleFiltration.pageD` of the almost-cycle pages,
+  induced by the differential of $`K`
+  ({forward}`CochainComplex.SubmoduleFiltration.spectralSequencePageXIso_hom_pageD`).
 
 ## Main definitions
 
-In the namespace `CochainComplex.SubmoduleFiltration`:
+In the namespace {name}`CochainComplex.SubmoduleFiltration`:
 
-* `quotientHomologyToPage`, `pageToQuotientHomology`: the projection of `Hⁿ(F^s/F^{s+r})` onto
-  page `r` and the inclusion of page `r` into `Hⁿ(F^{s-r+1}/F^{s+1})`.
-* `extendSubobject`: the filtration of `K` by the subcomplexes `F^s K`, read in degrees `ℤ` as a
-  filtration by subobjects.
-* `spectralSequence`: the spectral sequence of the filtration, in the classical cohomological
-  indexing starting on page `1`.
-* `spectralSequencePageXIso`: its object at `(s, t)` on page `r ≥ 1` is `E_r^{s,s+t}`.
+* {forward (full := CochainComplex.SubmoduleFiltration.quotientHomologyToPage)}`quotientHomologyToPage`,
+  {forward (full := CochainComplex.SubmoduleFiltration.pageToQuotientHomology)}`pageToQuotientHomology`:
+  the projection of $`H^n(F^s/F^{s+r})` onto page $`r` and the inclusion of page $`r` into
+  $`H^n(F^{s-r+1}/F^{s+1})`.
+* {forward (full := CochainComplex.SubmoduleFiltration.extendSubobject)}`extendSubobject`: the
+  filtration of $`K` by the subcomplexes $`F^s K`, read in degrees $`\mathbb{Z}` as a filtration by
+  subobjects.
+* {forward (full := CochainComplex.SubmoduleFiltration.spectralSequence)}`spectralSequence`: the
+  spectral sequence of the filtration, in the classical cohomological indexing starting on page
+  $`1`.
+* {forward (full := CochainComplex.SubmoduleFiltration.spectralSequencePageXIso)}`spectralSequencePageXIso`:
+  its object at $`(s, t)` on page $`r \ge 1` is $`E_r^{s,s+t}`.
 
 ## Main results
 
-In the namespace `CochainComplex.SubmoduleFiltration`:
+In the namespace {name}`CochainComplex.SubmoduleFiltration`:
 
-* `δ_comp_cokernelHomologyToPage`: the connecting map followed by the projection onto page `r` is
-  the projection onto page `r` followed by `pageD`.
-* `spectralSequencePageXIso_hom_pageD`: under `spectralSequencePageXIso`, the differential `d_r`
-  of the spectral sequence is `pageD`.
+* {forward (full := CochainComplex.SubmoduleFiltration.δ_comp_cokernelHomologyToPage)}`δ_comp_cokernelHomologyToPage`:
+  the connecting map followed by the projection onto page $`r` is the projection onto page $`r`
+  followed by {name (full := CochainComplex.SubmoduleFiltration.pageD)}`pageD`.
+* {forward (full := CochainComplex.SubmoduleFiltration.spectralSequencePageXIso_hom_pageD)}`spectralSequencePageXIso_hom_pageD`:
+  under
+  {forward (full := CochainComplex.SubmoduleFiltration.spectralSequencePageXIso)}`spectralSequencePageXIso`,
+  the differential $`d_r` of the spectral sequence is
+  {name (full := CochainComplex.SubmoduleFiltration.pageD)}`pageD`.
 
 ## References
 
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge Studies in Advanced
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge Studies in Advanced
   Mathematics 58, Cambridge University Press, 2001, §2.2, proof of Theorem 2.6.
 -/
 
@@ -103,14 +118,14 @@ namespace SubmoduleFiltration
 
 variable {K : CochainComplex (ModuleCat.{v} R) ℕ} (𝓕 : SubmoduleFiltration K)
 
-/-! ### Page `r` between the cohomology of two quotient complexes -/
+/-! ### Page $`r` between the cohomology of two quotient complexes -/
 
 section Page
 
 variable {r s : ℤ} (hr : 1 ≤ r)
 
 include hr in
-/-- An almost cycle whose class in `Hⁿ(F^s/F^{s+r})` vanishes vanishes on page `r`. -/
+/-- An almost cycle whose class in $`H^n(F^s/F^{s+r})` vanishes vanishes on page {lean}`r`. -/
 theorem mem_sup_of_toQuotientHomology_eq_zero (a b : ℤ) (ha : a = s) (hb : b = s + r) {n : ℕ}
     (x : 𝓕.almostCycles r s n) (hx : 𝓕.toQuotientHomology a b ha.le hb.le n x = 0) :
     (x : K.X n) ∈ 𝓕.almostCycles (r - 1) (s + 1) n ⊔ 𝓕.almostBoundaries (r - 1) s n := by
@@ -119,8 +134,9 @@ theorem mem_sup_of_toQuotientHomology_eq_zero (a b : ℤ) (ha : a = s) (hb : b =
   rw [← 𝓕.homologyMap_quotientMap_toQuotientHomology (show s - r + 1 ≤ a by omega)
     (show s + 1 ≤ b by omega) ha.le hb.le n x, hx, map_zero]
 
-/-- **The projection of `Hⁿ(F^s/F^{s+r})` onto page `r`**: the class of an almost cycle `x` of
-depth `r` in `Hⁿ(F^a/F^b)`, `a = s` and `b = s + r`, is sent to the class of `x` on page `r`. -/
+/-- *The projection of $`H^n(F^s/F^{s+r})` onto page {lean}`r`*: the class of an almost cycle $`x`
+of depth {lean}`r` in $`H^n(F^a/F^b)`, $`a = s` and $`b = s + r`, is sent to the class of $`x` on
+page {lean}`r`. -/
 def quotientHomologyToPage (a b : ℤ) (ha : a = s) (hb : b = s + r) (n : ℕ) :
     (𝓕.quotient a b).homology n →ₗ[R] 𝓕.page r s n :=
   Submodule.factor (fun x hx ↦ by
@@ -138,16 +154,16 @@ theorem quotientHomologyToPage_toQuotientHomology (a b : ℤ) (ha : a = s) (hb :
     LinearMap.quotKerEquivOfSurjective_symm_apply]
   exact Submodule.factor_mk _ x
 
-/-- Every element of page `r` comes from a class of `Hⁿ(F^s/F^{s+r})`. -/
+/-- Every element of page {lean}`r` comes from a class of $`H^n(F^s/F^{s+r})`. -/
 theorem quotientHomologyToPage_surjective (a b : ℤ) (ha : a = s) (hb : b = s + r) (n : ℕ) :
     Function.Surjective (𝓕.quotientHomologyToPage hr a b ha hb n) := by
   intro y
   obtain ⟨x, rfl⟩ := Submodule.mkQ_surjective _ y
   exact ⟨_, 𝓕.quotientHomologyToPage_toQuotientHomology hr a b ha hb n x⟩
 
-/-- **The inclusion of page `r` into `Hⁿ(F^{s-r+1}/F^{s+1})`**: the class of an almost cycle `x` of
-filtration `s` and depth `r` on page `r` is sent to its class in `Hⁿ(F^c/F^d)`, `c = s - r + 1` and
-`d = s + 1`. -/
+/-- *The inclusion of page {lean}`r` into $`H^n(F^{s-r+1}/F^{s+1})`*: the class of an almost cycle
+$`x` of filtration {lean}`s` and depth {lean}`r` on page {lean}`r` is sent to its class in
+$`H^n(F^c/F^d)`, $`c = s - r + 1` and $`d = s + 1`. -/
 def pageToQuotientHomology (c d : ℤ) (hc : c = s - r + 1) (hd : d = s + 1) (n : ℕ) :
     𝓕.page r s n →ₗ[R] (𝓕.quotient c d).homology n :=
   Submodule.liftQ _ (𝓕.toQuotientHomology c d (by omega) (by omega) n) fun x hx ↦ by
@@ -161,7 +177,7 @@ theorem pageToQuotientHomology_mk (c d : ℤ) (hc : c = s - r + 1) (hd : d = s +
       𝓕.toQuotientHomology c d (by omega) (by omega) n x :=
   (rfl)
 
-/-- Page `r` embeds into `Hⁿ(F^{s-r+1}/F^{s+1})`. -/
+/-- Page {lean}`r` embeds into $`H^n(F^{s-r+1}/F^{s+1})`. -/
 theorem pageToQuotientHomology_injective (c d : ℤ) (hc : c = s - r + 1) (hd : d = s + 1)
     (n : ℕ) : Function.Injective (𝓕.pageToQuotientHomology hr c d hc hd n) := by
   rw [← LinearMap.ker_eq_bot, pageToQuotientHomology]
@@ -169,8 +185,9 @@ theorem pageToQuotientHomology_injective (c d : ℤ) (hc : c = s - r + 1) (hd : 
   rw [Submodule.mem_comap, Submodule.coe_subtype]
   exact (𝓕.toQuotientHomology_eq_zero_iff_mem_sup hr c d hc hd x).1 hx
 
-/-- **Page `r` is the image of `Hⁿ(F^s/F^{s+r}) → Hⁿ(F^{s-r+1}/F^{s+1})`**: the map induced by the
-inclusions factors as the projection onto page `r` followed by the inclusion of page `r`. -/
+/-- *Page {lean}`r` is the image of $`H^n(F^s/F^{s+r}) \to H^n(F^{s-r+1}/F^{s+1})`*: the map induced
+by the inclusions factors as the projection onto page {lean}`r` followed by the inclusion of page
+{lean}`r`. -/
 theorem pageToQuotientHomology_comp_quotientHomologyToPage (a b c d : ℤ) (ha : a = s)
     (hb : b = s + r) (hc : c = s - r + 1) (hd : d = s + 1) (n : ℕ) :
     𝓕.pageToQuotientHomology hr c d hc hd n ∘ₗ 𝓕.quotientHomologyToPage hr a b ha hb n =
@@ -186,8 +203,8 @@ end Page
 
 section Subobject
 
-/-- The filtration `F^s K` of `K`, read as a decreasing filtration by subcomplexes of the cochain
-complex `K.extend ComplexShape.embeddingUpNat` indexed by `ℤ`. -/
+/-- The filtration $`F^s K` of {lean}`K`, read as a decreasing filtration by subcomplexes of the
+cochain complex {lean}`K.extend ComplexShape.embeddingUpNat` indexed by $`\mathbb{Z}`. -/
 def extendSubobject (s : ℤ) : Subobject (K.extend ComplexShape.embeddingUpNat) :=
   (Subobject.mk (𝓕.subcomplexι s)).extend ComplexShape.embeddingUpNat
 
@@ -200,23 +217,23 @@ theorem antitone_extendSubobject : Antitone 𝓕.extendSubobject := fun _ _ h �
   Subobject.extend_mono _
     (Subobject.mk_le_mk_of_comm (𝓕.subcomplexMap h) (𝓕.subcomplexMap_comp_subcomplexι h))
 
-/-- The filtration `t ↦ F^{-t}` by subobjects is increasing. -/
+/-- The filtration $`t \mapsto F^{-t}` by subobjects is increasing. -/
 theorem monotone_extendSubobject_comp_neg : Monotone (𝓕.extendSubobject ∘ fun t ↦ -t) :=
   𝓕.antitone_extendSubobject.comp fun _ _ h ↦ neg_le_neg h
 
-/-- **The spectral sequence of the filtration**, the spectral sequence
-`CochainComplex.decreasingFiltrationSpectralSequence` of the filtration by subcomplexes
-`CochainComplex.SubmoduleFiltration.extendSubobject`. -/
+/-- *The spectral sequence of the filtration*, the spectral sequence
+{name}`CochainComplex.decreasingFiltrationSpectralSequence` of the filtration by subcomplexes
+{name}`CochainComplex.SubmoduleFiltration.extendSubobject`. -/
 abbrev spectralSequence : CohomologicalSpectralSequence (ModuleCat.{v} R) 1 :=
   decreasingFiltrationSpectralSequence _ 𝓕.antitone_extendSubobject
 
-/-- The increasing filtration `t ↦ F^{-t}` behind
-`CochainComplex.SubmoduleFiltration.spectralSequence`, as a functor. -/
+/-- The increasing filtration $`t \mapsto F^{-t}` behind
+{name}`CochainComplex.SubmoduleFiltration.spectralSequence`, as a functor. -/
 abbrev extendFiltrationFunctor : EInt ⥤ CochainComplex (ModuleCat.{v} R) ℤ :=
   filtrationFunctor (𝓕.extendSubobject ∘ fun t ↦ -t) 𝓕.monotone_extendSubobject_comp_neg
 
-/-- The quotient `G_q/G_p` of the increasing filtration `G_t = F^{-t}`, for `p ≤ q`, is the quotient
-complex `F^{-q}/F^{-p}`, read in degrees `ℤ`. -/
+/-- The quotient $`G_q/G_p` of the increasing filtration $`G_t = F^{-t}`, for $`p \le q`, is the
+quotient complex $`F^{-q}/F^{-p}`, read in degrees $`\mathbb{Z}`. -/
 def cokernelExtendIso {p q : ℤ} (hpq : p ≤ q) :
     cokernel (𝓕.extendFiltrationFunctor.map (TauCeti.eIntHomOfLE hpq)) ≅
       (𝓕.quotient (-q) (-p)).extend ComplexShape.embeddingUpNat :=
@@ -231,8 +248,8 @@ def cokernelExtendIso {p q : ℤ} (hpq : p ≤ q) :
     (by rw [← extendMap_comp, subcomplexMap_comp_subcomplexπ, extendMap_zero])
     hS.exact.gIsCokernel
 
-/-- The isomorphism `CochainComplex.SubmoduleFiltration.cokernelExtendIso` identifies the
-projection onto the cokernel with the projection `F^{-q} ⟶ F^{-q}/F^{-p}`. -/
+/-- The isomorphism {name}`CochainComplex.SubmoduleFiltration.cokernelExtendIso` identifies the
+projection onto the cokernel with the projection $`F^{-q} \longrightarrow F^{-q}/F^{-p}`. -/
 @[reassoc]
 theorem π_cokernelExtendIso_hom {p q : ℤ} (hpq : p ≤ q) :
     cokernel.π _ ≫ (𝓕.cokernelExtendIso hpq).hom =
@@ -243,8 +260,8 @@ theorem π_cokernelExtendIso_hom {p q : ℤ} (hpq : p ≤ q) :
   rw [cokernelExtendIso]
   exact π_cokernelFiltrationFunctorMapIsoOfIsColimit_hom _ _ _ _ _ _ _ _ _ _
 
-/-- The map of quotients `F^{-i₂}/F^{-i₀} ⟶ F^{-i₃}/F^{-i₁}` of the increasing filtration
-`t ↦ F^{-t}` is the map of quotient complexes induced by the inclusions. -/
+/-- The map of quotients $`F^{-i_2}/F^{-i_0} \longrightarrow F^{-i_3}/F^{-i_1}` of the increasing
+filtration $`t \mapsto F^{-t}` is the map of quotient complexes induced by the inclusions. -/
 @[reassoc]
 theorem cokernel_map_comp_cokernelExtendIso_hom {i₀ i₁ i₂ i₃ : ℤ} (h₀₁ : i₀ ≤ i₁)
     (h₀₂ : i₀ ≤ i₂) (h₁₃ : i₁ ≤ i₃) (h₂₃ : i₂ ≤ i₃) (w) :
@@ -266,10 +283,11 @@ theorem cokernel_map_comp_cokernelExtendIso_hom {i₀ i₁ i₂ i₃ : ℤ} (h�
       (by rw [← extendMap_comp, subcomplexMap_comp_subcomplexι]),
     ← extendMap_comp, ← extendMap_comp, subcomplexπ_comp_quotientMap]
 
-/-- The morphism from the short exact sequence `G_b/G_a ⟶ G_c/G_a ⟶ G_c/G_b` of quotients of the
-increasing filtration `G_t = F^{-t}` to the extension to degrees `ℤ` of the short exact sequence of
-quotient complexes `F^{-b}/F^{-a} ⟶ F^{-c}/F^{-a} ⟶ F^{-c}/F^{-b}`, whose components are the
-isomorphisms `CochainComplex.SubmoduleFiltration.cokernelExtendIso`. -/
+/-- The morphism from the short exact sequence
+$`G_b/G_a \longrightarrow G_c/G_a \longrightarrow G_c/G_b` of quotients of the increasing filtration
+$`G_t = F^{-t}` to the extension to degrees $`\mathbb{Z}` of the short exact sequence of quotient
+complexes $`F^{-b}/F^{-a} \longrightarrow F^{-c}/F^{-a} \longrightarrow F^{-c}/F^{-b}`, whose
+components are the isomorphisms {name}`CochainComplex.SubmoduleFiltration.cokernelExtendIso`. -/
 private noncomputable def cokernelCompSequenceToExtend {a b c : ℤ} (hab : a ≤ b) (hbc : b ≤ c) :
     TauCeti.cokernelCompSequence (𝓕.extendFiltrationFunctor.map (TauCeti.eIntHomOfLE hab))
         (𝓕.extendFiltrationFunctor.map (TauCeti.eIntHomOfLE hbc)) ⟶
@@ -298,11 +316,12 @@ private noncomputable def cokernelCompSequenceToExtend {a b c : ℤ} (hab : a �
       apply coequalizer.hom_ext
       simp)
 
-/-- **The connecting maps of the quotients of `t ↦ F^{-t}`.** Under the isomorphisms
-`CochainComplex.SubmoduleFiltration.cokernelExtendIso`, the connecting map of the short exact
-sequence `G_b/G_a ⟶ G_c/G_a ⟶ G_c/G_b` of quotients of the increasing filtration `G_t = F^{-t}` is
-that of the short exact sequence of quotient complexes
-`F^{-b}/F^{-a} ⟶ F^{-c}/F^{-a} ⟶ F^{-c}/F^{-b}`, read in degrees `ℤ`. -/
+/-- *The connecting maps of the quotients of $`t \mapsto F^{-t}`.* Under the isomorphisms
+{name}`CochainComplex.SubmoduleFiltration.cokernelExtendIso`, the connecting map of the short exact
+sequence $`G_b/G_a \longrightarrow G_c/G_a \longrightarrow G_c/G_b` of quotients of the increasing
+filtration $`G_t = F^{-t}` is that of the short exact sequence of quotient complexes
+$`F^{-b}/F^{-a} \longrightarrow F^{-c}/F^{-a} \longrightarrow F^{-c}/F^{-b}`, read in degrees
+$`\mathbb{Z}`. -/
 @[reassoc]
 theorem δ_comp_homologyMap_cokernelExtendIso_hom {a b c : ℤ} (hab : a ≤ b) (hbc : b ≤ c)
     (n₀ n₁ : ℤ) (h : (ComplexShape.up ℤ).Rel n₀ n₁) :
@@ -324,9 +343,10 @@ section SpectralSequence
 
 variable {r : ℤ} (hr : 1 ≤ r) (s : ℤ) (n : ℕ)
 
-/-- The projection of `Hⁿ(F^s/F^{s+r})`, written as the cohomology of the quotient
-`F^{-i₂}/F^{-i₀}` of the increasing filtration `t ↦ F^{-t}` with `i₀ = -(s + r)` and `i₂ = -s`, onto
-page `r` (`CochainComplex.SubmoduleFiltration.quotientHomologyToPage`). -/
+/-- The projection of $`H^n(F^s/F^{s+r})`, written as the cohomology of the quotient
+$`F^{-i_2}/F^{-i_0}` of the increasing filtration $`t \mapsto F^{-t}` with $`i_0 = -(s + r)` and
+$`i_2 = -s`, onto page {lean}`r`
+({name}`CochainComplex.SubmoduleFiltration.quotientHomologyToPage`). -/
 def cokernelHomologyToPage :
     (cokernel (𝓕.extendFiltrationFunctor.map
         (TauCeti.eIntHomOfLE (show -(s + r) ≤ -s by omega)))).homology (n : ℤ) ⟶
@@ -344,8 +364,8 @@ theorem hom_cokernelHomologyToPage :
         (homologyMap (𝓕.cokernelExtendIso (show -(s + r) ≤ -s by omega)).hom (n : ℤ)).hom :=
   (rfl)
 
-/-- Every element of page `r` comes from a class of `Hⁿ(F^s/F^{s+r})`, read as the cohomology of a
-quotient of the increasing filtration `t ↦ F^{-t}`. -/
+/-- Every element of page {lean}`r` comes from a class of $`H^n(F^s/F^{s+r})`, read as the
+cohomology of a quotient of the increasing filtration $`t \mapsto F^{-t}`. -/
 theorem cokernelHomologyToPage_surjective :
     Function.Surjective (𝓕.cokernelHomologyToPage hr s n).hom := by
   have h₁ : Function.Surjective
@@ -359,10 +379,10 @@ theorem cokernelHomologyToPage_surjective :
 instance : Epi (𝓕.cokernelHomologyToPage hr s n) :=
   (ModuleCat.epi_iff_surjective _).2 (𝓕.cokernelHomologyToPage_surjective hr s n)
 
-/-- The inclusion of page `r` into `Hⁿ(F^{s-r+1}/F^{s+1})`
-(`CochainComplex.SubmoduleFiltration.pageToQuotientHomology`), written as the cohomology of the
-quotient `F^{-i₃}/F^{-i₁}` of the increasing filtration `t ↦ F^{-t}` with `i₁ = -s - 1` and
-`i₃ = -s - 1 + r`. -/
+/-- The inclusion of page {lean}`r` into $`H^n(F^{s-r+1}/F^{s+1})`
+({name}`CochainComplex.SubmoduleFiltration.pageToQuotientHomology`), written as the cohomology of
+the quotient $`F^{-i_3}/F^{-i_1}` of the increasing filtration $`t \mapsto F^{-t}` with
+$`i_1 = -s - 1` and $`i_3 = -s - 1 + r`. -/
 def pageToCokernelHomology :
     ModuleCat.of R (𝓕.page r s n) ⟶
       (cokernel (𝓕.extendFiltrationFunctor.map
@@ -380,8 +400,8 @@ theorem hom_pageToCokernelHomology :
         𝓕.pageToQuotientHomology hr (-(-s - 1 + r)) (-(-s - 1)) (by omega) (by omega) n :=
   (rfl)
 
-/-- Page `r` embeds into `Hⁿ(F^{s-r+1}/F^{s+1})`, read as the cohomology of a quotient of the
-increasing filtration `t ↦ F^{-t}`. -/
+/-- Page {lean}`r` embeds into $`H^n(F^{s-r+1}/F^{s+1})`, read as the cohomology of a quotient of
+the increasing filtration $`t \mapsto F^{-t}`. -/
 theorem pageToCokernelHomology_injective :
     Function.Injective (𝓕.pageToCokernelHomology hr s n).hom := by
   have h₁ : Function.Injective
@@ -395,9 +415,9 @@ theorem pageToCokernelHomology_injective :
 instance : Mono (𝓕.pageToCokernelHomology hr s n) :=
   (ModuleCat.mono_iff_injective _).2 (𝓕.pageToCokernelHomology_injective hr s n)
 
-/-- The projection onto page `r` followed by its inclusion is the map
-`Hⁿ(F^s/F^{s+r}) → Hⁿ(F^{s-r+1}/F^{s+1})` induced by the inclusions, written for the quotients of
-the increasing filtration `t ↦ F^{-t}`. -/
+/-- The projection onto page {lean}`r` followed by its inclusion is the map
+$`H^n(F^s/F^{s+r}) \to H^n(F^{s-r+1}/F^{s+1})` induced by the inclusions, written for the quotients
+of the increasing filtration $`t \mapsto F^{-t}`. -/
 theorem cokernelHomologyToPage_comp_pageToCokernelHomology :
     𝓕.cokernelHomologyToPage hr s n ≫ 𝓕.pageToCokernelHomology hr s n =
       homologyMap (cokernel.map
@@ -424,11 +444,11 @@ theorem cokernelHomologyToPage_comp_pageToCokernelHomology :
   simp only [ModuleCat.hom_comp, LinearMap.comp_apply]
   rw [← LinearMap.comp_apply (𝓕.pageToQuotientHomology _ _ _ _ _ n), hcomp]
 
-/-- **The objects of the pages of the spectral sequence of a filtration by submodules are its
-almost-cycle pages.** On every page `r ≥ 1`, the object at `(s, t)` of the spectral sequence
-`CochainComplex.SubmoduleFiltration.spectralSequence` of the filtration, in total degree
-`n = s + t`, is the page `E_r^{s,n} = Z_r^{s,n} / (Z_{r-1}^{s+1,n} + B_{r-1}^{s,n})` built from
-almost cycles (`CochainComplex.SubmoduleFiltration.page`). -/
+/-- *The objects of the pages of the spectral sequence of a filtration by submodules are its
+almost-cycle pages.* On every page $`r \ge 1`, the object at $`(s, t)` of the spectral sequence
+{name}`CochainComplex.SubmoduleFiltration.spectralSequence` of the filtration, in total degree
+$`n = s + t`, is the page $`E_r^{s,n} = Z_r^{s,n} / (Z_{r-1}^{s+1,n} + B_{r-1}^{s,n})` built from
+almost cycles ({name}`CochainComplex.SubmoduleFiltration.page`). -/
 def spectralSequencePageXIso (t : ℤ) (hn : s + t = n) :
     (𝓕.spectralSequence.page r).X (s, t) ≅ ModuleCat.of R (𝓕.page r s n) :=
   have := strongEpi_of_epi (𝓕.cokernelHomologyToPage hr s n)
@@ -440,10 +460,10 @@ def spectralSequencePageXIso (t : ℤ) (hn : s + t = n) :
       (𝓕.cokernelHomologyToPage_comp_pageToCokernelHomology hr s n)).symm
 
 /-- On representatives, the isomorphism
-`CochainComplex.SubmoduleFiltration.spectralSequencePageXIso` sends the element of page `r`
-represented by a class of `Hⁿ(F^s/F^{s+r})` (`CochainComplex.toSpectralSequencePageX`) to the class
-on the almost-cycle page of an almost cycle representing it
-(`CochainComplex.SubmoduleFiltration.cokernelHomologyToPage`). -/
+{name}`CochainComplex.SubmoduleFiltration.spectralSequencePageXIso` sends the element of page
+{lean}`r` represented by a class of $`H^n(F^s/F^{s+r})`
+({name}`CochainComplex.toSpectralSequencePageX`) to the class on the almost-cycle page of an almost
+cycle representing it ({name}`CochainComplex.SubmoduleFiltration.cokernelHomologyToPage`). -/
 @[reassoc]
 theorem toSpectralSequencePageX_comp_spectralSequencePageXIso_hom (t : ℤ) (hn : s + t = n) :
     toSpectralSequencePageX 𝓕.extendFiltrationFunctor (r + 1) (by omega) (2 * s + t + 1, -s - 1)
@@ -458,10 +478,10 @@ theorem toSpectralSequencePageX_comp_spectralSequencePageXIso_hom (t : ℤ) (hn 
     toSpectralSequencePageX_spectralSequencePageXIsoImage_hom_assoc, image.fac,
     cokernelHomologyToPage_comp_pageToCokernelHomology]
 
-/-- The isomorphism `CochainComplex.SubmoduleFiltration.spectralSequencePageXIso` is compatible with
-the inclusions of the page into `Hⁿ(F^{s-r+1}/F^{s+1})`: `CochainComplex.fromSpectralSequencePageX`
-on the spectral sequence and `CochainComplex.SubmoduleFiltration.pageToCokernelHomology` on the
-almost-cycle page. -/
+/-- The isomorphism {name}`CochainComplex.SubmoduleFiltration.spectralSequencePageXIso` is
+compatible with the inclusions of the page into $`H^n(F^{s-r+1}/F^{s+1})`:
+{name}`CochainComplex.fromSpectralSequencePageX` on the spectral sequence and
+{name}`CochainComplex.SubmoduleFiltration.pageToCokernelHomology` on the almost-cycle page. -/
 @[reassoc]
 theorem spectralSequencePageXIso_hom_comp_pageToCokernelHomology (t : ℤ) (hn : s + t = n) :
     (𝓕.spectralSequencePageXIso hr s n t hn).hom ≫ 𝓕.pageToCokernelHomology hr s n =
@@ -474,10 +494,11 @@ theorem spectralSequencePageXIso_hom_comp_pageToCokernelHomology (t : ℤ) (hn :
   simp only [Iso.trans_hom, Iso.symm_hom, Category.assoc, image.isoStrongEpiMono_inv_comp_mono,
     spectralSequencePageXIsoImage_hom_ι]
 
-/-- **The connecting map on representatives of page `r`.** The connecting map
-`Hⁿ(F^s/F^{s+r}) → Hⁿ⁺¹(F^{s+r}/F^{s+2r})` of the quotients of the increasing filtration
-`t ↦ F^{-t}`, followed by the projection onto page `r`, is the projection onto page `r` followed by
-the differential `CochainComplex.SubmoduleFiltration.pageD` of the almost-cycle pages. -/
+/-- *The connecting map on representatives of page {lean}`r`.* The connecting map
+$`H^n(F^s/F^{s+r}) \to H^{n+1}(F^{s+r}/F^{s+2r})` of the quotients of the increasing filtration
+$`t \mapsto F^{-t}`, followed by the projection onto page {lean}`r`, is the projection onto page
+{lean}`r` followed by the differential {name}`CochainComplex.SubmoduleFiltration.pageD` of the
+almost-cycle pages. -/
 theorem δ_comp_cokernelHomologyToPage :
     (TauCeti.cokernelCompSequence_shortExact
         (𝓕.extendFiltrationFunctor.map
@@ -511,12 +532,14 @@ theorem δ_comp_cokernelHomologyToPage :
     quotientHomologyToPage_toQuotientHomology, quotientHomologyToPage_toQuotientHomology,
     pageD_mk]
 
-/-- **The differentials of the spectral sequence of a filtration by submodules are those of its
-almost-cycle pages.** Under the identifications
-`CochainComplex.SubmoduleFiltration.spectralSequencePageXIso` of the objects of page `r ≥ 1` with
-the almost-cycle pages, the differential `d_r : E_r^{s,t} ⟶ E_r^{s',t'}`, `s' = s + r`, of
-`CochainComplex.SubmoduleFiltration.spectralSequence` is the differential
-`CochainComplex.SubmoduleFiltration.pageD` induced by the differential of `K` on almost cycles. -/
+/-- *The differentials of the spectral sequence of a filtration by submodules are those of its
+almost-cycle pages.* Under the identifications
+{name}`CochainComplex.SubmoduleFiltration.spectralSequencePageXIso` of the objects of page
+$`r \ge 1` with the almost-cycle pages, the differential
+$`d_r : E_r^{s,t} \longrightarrow E_r^{s',t'}`, $`s' = s + r`, of
+{name}`CochainComplex.SubmoduleFiltration.spectralSequence` is the differential
+{name}`CochainComplex.SubmoduleFiltration.pageD` induced by the differential of {lean}`K` on almost
+cycles. -/
 @[reassoc]
 theorem spectralSequencePageXIso_hom_pageD {s' : ℤ} (hs : s + r = s') (t t' : ℤ)
     (hn : s + t = n) (hn' : s' + t' = (n + 1 : ℕ)) :

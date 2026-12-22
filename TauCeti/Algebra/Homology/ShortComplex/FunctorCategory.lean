@@ -13,6 +13,8 @@ public import Mathlib.CategoryTheory.Abelian.Refinements
 public import Mathlib.CategoryTheory.Functor.ReflectsIso.Exact
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 
+set_option doc.verso true
+
 /-!
 # Exactness in functor categories
 
@@ -21,23 +23,25 @@ value at each object is exact. This allows sectionwise exact sequences of
 presheaves to be sheafified using exactness of sheafification.
 
 For functors to abelian groups, objectwise exactness is exactness of sequences of group
-homomorphisms (`CategoryTheory.ShortComplex.exact_iff_forall_function_exact` and
-`CategoryTheory.ShortComplex.shortExact_of_forall_function_exact`), so an additive functor into
-such a functor category is exact once it sends exact sequences to objectwise exact sequences
-(`CategoryTheory.Functor.preservesFiniteLimits_and_preservesFiniteColimits_of_function_exact`).
+homomorphisms ({forward}`CategoryTheory.ShortComplex.exact_iff_forall_function_exact` and
+{forward}`CategoryTheory.ShortComplex.shortExact_of_forall_function_exact`), so an additive
+functor into such a functor category is exact once it sends exact sequences to objectwise exact
+sequences
+({forward}`CategoryTheory.Functor.preservesFiniteLimits_and_preservesFiniteColimits_of_function_exact`).
 
 Additive functors are stable under extensions: when the source category has binary biproducts,
-the middle term of an exact sequence `F' ⟶ F ⟶ F''` with `F'` and `F''` additive is additive.
+the middle term of an exact sequence $`F' \to F \to F''` with $`F'` and $`F''` additive is
+additive.
 
 ## References
 
-* [ShortProof]: `grh-lean`, https://github.com/lsernau/grh-lean, file
-  `src/Lib/Cohomology/Etale/Basic.lean` (declarations `New.Variety.exact_of_app` and
-  `New.Variety.shortExact_of_app`); Apache 2.0, Copyright 2026 Anthropic, PBC.
-  `CategoryTheory.ShortComplex.exact_iff_forall_function_exact`,
-  `CategoryTheory.ShortComplex.shortExact_of_forall_function_exact` and
-  `CategoryTheory.Functor.preservesFiniteLimits_and_preservesFiniteColimits_of_function_exact` are
-  adapted from these declarations.
+* ShortProof: grh-lean, https://github.com/lsernau/grh-lean, file
+  src/Lib/Cohomology/Etale/Basic.lean (the source's lemmas deriving exactness and short exactness
+  of a complex of presheaves from its components); Apache 2.0, Copyright 2026 Anthropic, PBC.
+  {forward}`CategoryTheory.ShortComplex.exact_iff_forall_function_exact`,
+  {forward}`CategoryTheory.ShortComplex.shortExact_of_forall_function_exact` and
+  {forward}`CategoryTheory.Functor.preservesFiniteLimits_and_preservesFiniteColimits_of_function_exact`
+  are adapted from these declarations.
 -/
 
 public section
@@ -78,8 +82,9 @@ lemma shortExact_of_forall_function_exact {C : Type*} [Category* C]
   have : Epi S.g := NatTrans.epi_of_epi_app _
   exact ShortExact.mk' ((exact_iff_forall_function_exact S).2 h₂) inferInstance inferInstance
 
-/-- The middle term of an exact sequence `F' ⟶ F ⟶ F''` of functors into an abelian category is
-additive when `F'` and `F''` are, provided the source category has binary biproducts. -/
+/-- The middle term of an exact sequence $`F' \longrightarrow F \longrightarrow F''` of functors
+into an abelian category is additive when $`F'` and $`F''` are, provided the source category has
+binary biproducts. -/
 theorem Exact.additive_X₂ [Preadditive J] [HasBinaryBiproducts J] {S : ShortComplex (J ⥤ C)}
     (hS : S.Exact) [S.X₁.Additive] [S.X₃.Additive] : S.X₂.Additive := by
   -- An endomorphism `x` of `F j` killed by `g` is zero as soon as it is killed by some `t` fixing
@@ -120,7 +125,7 @@ end CategoryTheory.ShortComplex
 
 namespace CategoryTheory.Functor
 
-/-- An additive functor `G` from an abelian category to functors to abelian groups preserves
+/-- An additive functor {lean}`G` from an abelian category to functors to abelian groups preserves
 finite limits and finite colimits if it sends exact sequences to sequences that are exact at every
 object, as sequences of group homomorphisms. -/
 lemma preservesFiniteLimits_and_preservesFiniteColimits_of_function_exact

@@ -9,41 +9,46 @@ public import TauCeti.Algebra.HopfAlgebra.FiniteDual.Basic
 public import TauCeti.LinearAlgebra.TensorProduct.Dual
 public import Mathlib.RingTheory.Coalgebra.Hom
 public import Mathlib.RingTheory.Flat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subcoalgebras of the finite dual of an algebra
 
-Let `A` be an algebra over a commutative semiring `R`. Transposing the multiplication of `A`
-sends a functional `c` on `A` to the functional `x ⊗ y ↦ c (x * y)` on `A ⊗ A`. When `A` is
-infinite-dimensional this does not make the full linear dual of `A` a coalgebra, since the dual
-of `A ⊗ A` is larger than the tensor square of the dual. Sweedler's finite dual `A°` consists of
-the functionals whose transposed product does lie in the tensor square; the matrix coefficients of
-finite-dimensional `A`-modules are the basic examples. This file describes the subspaces of `A°`
-which are coalgebras in their own right.
+Let $`A` be an algebra over a commutative semiring $`R`. Transposing the multiplication of $`A`
+sends a functional $`c` on $`A` to the functional $`x \otimes y \mapsto c(x \cdot y)` on
+$`A \otimes A`. When $`A` is infinite-dimensional this does not make the full linear dual of $`A` a
+coalgebra, since the dual of $`A \otimes A` is larger than the tensor square of the dual. Sweedler's
+finite dual $`A^\circ` consists of the functionals whose transposed product does lie in the tensor
+square; the matrix coefficients of finite-dimensional $`A`-modules are the basic examples. This file
+describes the subspaces of $`A^\circ` which are coalgebras in their own right.
 
-A submodule `C` of the convolution dual `TauCeti.ConvolutionDual R A` is a *subcoalgebra of the
-finite dual* (`TauCeti.ConvolutionDual.IsSubcoalgebra`) when the transposed product of every
-`c ∈ C` is the image of a tensor of `C ⊗ C` under the pairing
-`(f ⊗ g)(x ⊗ y) = f x * g y` (`TauCeti.ConvolutionDual.tensorPairing`). Sums of such submodules
-are again subcoalgebras (`TauCeti.ConvolutionDual.IsSubcoalgebra.iSup`).
+A submodule $`C` of the convolution dual {name}`TauCeti.ConvolutionDual` of $`R` and $`A` is a
+*subcoalgebra of the finite dual* ({forward}`TauCeti.ConvolutionDual.IsSubcoalgebra`) when the
+transposed product of every $`c \in C` is the image of a tensor of $`C \otimes C` under the pairing
+$`(f \otimes g)(x \otimes y) = f(x) \cdot g(y)` ({forward}`TauCeti.ConvolutionDual.tensorPairing`).
+Sums of such submodules are again subcoalgebras
+({forward}`TauCeti.ConvolutionDual.IsSubcoalgebra.iSup`).
 
-Over a field `K` the pairing of `C ⊗ C` with `A ⊗ A` is injective, by the injectivity of tensor
-duality `TensorProduct.dualDistrib_injective`. A subcoalgebra `C` of the finite dual is then a
-coalgebra (`TauCeti.ConvolutionDual.IsSubcoalgebra.coalgebra`): the comultiplication of `c` is
-the unique tensor `∑ cᵢ' ⊗ cᵢ''` of `C ⊗ C` with `c (x * y) = ∑ cᵢ' x * cᵢ'' y`, and the counit is
-evaluation at `1`. Coassociativity and the counit laws are transposed from the associativity and
-unit laws of `A`. An inclusion of subcoalgebras is a coalgebra homomorphism
-(`TauCeti.ConvolutionDual.IsSubcoalgebra.inclusionCoalgHom`).
+Over a field $`K` the pairing of $`C \otimes C` with $`A \otimes A` is injective, by the injectivity
+of tensor duality {name}`TensorProduct.dualDistrib_injective`. A subcoalgebra $`C` of the finite
+dual is then a coalgebra ({forward}`TauCeti.ConvolutionDual.IsSubcoalgebra.coalgebra`): the
+comultiplication of $`c` is the unique tensor $`\sum_i c_i' \otimes c_i''` of $`C \otimes C` with
+$`c(x \cdot y) = \sum_i c_i'(x) \cdot c_i''(y)`, and the counit is evaluation at $`1`.
+Coassociativity and the counit laws are transposed from the associativity and unit laws of $`A`. An
+inclusion of subcoalgebras is a coalgebra homomorphism
+({forward}`TauCeti.ConvolutionDual.IsSubcoalgebra.inclusionCoalgHom`).
 
-No coalgebra structure on `A` is used, and no finite-dimensionality of `A` is assumed. This
+No coalgebra structure on $`A` is used, and no finite-dimensionality of $`A` is assumed. This
 provides the coalgebra of representative functions of an infinite-dimensional algebra, such as a
 quantized enveloping algebra, spanned by the matrix coefficients of a family of
 finite-dimensional modules.
 
 ## References
 
-* M. E. Sweedler, *Hopf Algebras*, W. A. Benjamin, 1969, Chapter VI.
-* J. C. Jantzen, *Lectures on Quantum Groups*, Graduate Studies in Mathematics 6, AMS, 1996,
+* M. E. Sweedler, _Hopf Algebras_, W. A. Benjamin, 1969, Chapter VI.
+* J. C. Jantzen, _Lectures on Quantum Groups_, Graduate Studies in Mathematics 6, AMS, 1996,
   Lemma 7.10 and §7.11.
 -/
 
@@ -57,8 +62,8 @@ section Semiring
 
 variable {R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
 
-/-- The pairing of `C ⊗ C` with `A ⊗ A`, for a submodule `C` of the dual of `A`, given on pure
-tensors by `(f ⊗ g)(x ⊗ y) = f x * g y`. -/
+/-- The pairing of $`C \otimes C` with $`A \otimes A`, for a submodule {lean}`C` of the dual of
+{lean}`A`, given on pure tensors by $`(f \otimes g)(x \otimes y) = f(x) \cdot g(y)`. -/
 noncomputable def tensorPairing (C : Submodule R (ConvolutionDual R A)) :
     C ⊗[R] C →ₗ[R] Module.Dual R (A ⊗[R] A) :=
   TensorProduct.dualDistrib R A A ∘ₗ
@@ -72,34 +77,34 @@ theorem tensorPairing_tmul (C : Submodule R (ConvolutionDual R A)) (f g : C) :
         ((f : ConvolutionDual R A).ofConv ⊗ₜ (g : ConvolutionDual R A).ofConv) :=
   (rfl)
 
-/-- Pairing a tensor of `C ⊗ C` through a larger submodule `D` does not change it. -/
+/-- Pairing a tensor of $`C \otimes C` through a larger submodule {lean}`D` does not change it. -/
 theorem tensorPairing_comp_map_inclusion {C D : Submodule R (ConvolutionDual R A)} (h : C ≤ D) :
     tensorPairing D ∘ₗ TensorProduct.map (Submodule.inclusion h) (Submodule.inclusion h) =
       tensorPairing C :=
   TensorProduct.ext' fun _ _ => (rfl)
 
-/-- A submodule `C` of the dual of `A` is a *subcoalgebra of the finite dual* of `A` when the
-transposed product `x ⊗ y ↦ c (x * y)` of every `c ∈ C` is the pairing of a tensor of `C ⊗ C`
-with `A ⊗ A`. -/
+/-- A submodule {lean}`C` of the dual of {lean}`A` is a _subcoalgebra of the finite dual_ of
+{lean}`A` when the transposed product $`x \otimes y \mapsto c(x \cdot y)` of every $`c \in C` is the
+pairing of a tensor of $`C \otimes C` with $`A \otimes A`. -/
 def IsSubcoalgebra (C : Submodule R (ConvolutionDual R A)) : Prop :=
   ∀ c ∈ C, c.ofConv ∘ₗ LinearMap.mul' R A ∈ LinearMap.range (tensorPairing C)
 
-/-- `C` is a subcoalgebra of the finite dual iff the transposed product of every `c ∈ C` is the
-pairing of some tensor of `C ⊗ C`. -/
+/-- {lean}`C` is a subcoalgebra of the finite dual iff the transposed product of every $`c \in C` is
+the pairing of some tensor of $`C \otimes C`. -/
 theorem isSubcoalgebra_iff {C : Submodule R (ConvolutionDual R A)} :
     IsSubcoalgebra C ↔
       ∀ c ∈ C, ∃ t : C ⊗[R] C, tensorPairing C t = c.ofConv ∘ₗ LinearMap.mul' R A := by
   simp only [IsSubcoalgebra, LinearMap.mem_range]
 
-/-- In a subcoalgebra `C` of the finite dual, the transposed product of each `c ∈ C` is the
-pairing of some tensor of `C ⊗ C`. -/
+/-- In a subcoalgebra {lean}`C` of the finite dual, the transposed product of each $`c \in C` is the
+pairing of some tensor of $`C \otimes C`. -/
 theorem IsSubcoalgebra.exists_tensorPairing_eq {C : Submodule R (ConvolutionDual R A)}
     (hC : IsSubcoalgebra C) {c : ConvolutionDual R A} (hc : c ∈ C) :
     ∃ t : C ⊗[R] C, tensorPairing C t = c.ofConv ∘ₗ LinearMap.mul' R A :=
   isSubcoalgebra_iff.mp hC c hc
 
-/-- `C` is a subcoalgebra of the finite dual iff it is contained in the preimage of the range of
-its own pairing under the transposed multiplication. -/
+/-- {lean}`C` is a subcoalgebra of the finite dual iff it is contained in the preimage of the range
+of its own pairing under the transposed multiplication. -/
 theorem isSubcoalgebra_iff_le_comap {C : Submodule R (ConvolutionDual R A)} :
     IsSubcoalgebra C ↔ C ≤ (LinearMap.range (tensorPairing C)).comap
       ((LinearMap.mul' R A).dualMap ∘ₗ (WithConv.linearEquiv R _).toLinearMap) := by
@@ -127,7 +132,7 @@ section Field
 variable {K A : Type*} [Field K] [Semiring A] [Algebra K A]
   {C D : Submodule K (ConvolutionDual K A)}
 
-/-- Over a field, the pairing of `C ⊗ C` with `A ⊗ A` is injective. -/
+/-- Over a field, the pairing of $`C \otimes C` with $`A \otimes A` is injective. -/
 theorem tensorPairing_injective (C : Submodule K (ConvolutionDual K A)) :
     Function.Injective (tensorPairing C) :=
   -- Instance search does not derive `Module.Flat K C` unaided here, so the freeness of `C`
@@ -138,8 +143,8 @@ theorem tensorPairing_injective (C : Submodule K (ConvolutionDual K A)) :
       ((WithConv.linearEquiv K _).injective.comp Subtype.val_injective)
       ((WithConv.linearEquiv K _).injective.comp Subtype.val_injective)
 
-/-- Evaluation at `1` on a submodule of the dual of `A`, the counit of a subcoalgebra of the finite
-dual. -/
+/-- Evaluation at $`1` on a submodule of the dual of {lean}`A`, the counit of a subcoalgebra of the
+finite dual. -/
 private noncomputable def evalOne (C : Submodule K (ConvolutionDual K A)) : C →ₗ[K] K :=
   Module.Dual.eval K A 1 ∘ₗ (WithConv.linearEquiv K _).toLinearMap ∘ₗ C.subtype
 
@@ -160,7 +165,8 @@ private theorem rid_lTensor_evalOne_apply (s : C ⊗[K] C) (x : A) :
   | tmul f g => simp [mul_comm]
   | add s t hs ht => simp_all
 
-/-- The pairing of `C ⊗ (C ⊗ C)` with `A ⊗ (A ⊗ A)`, used to check coassociativity. -/
+/-- The pairing of $`C \otimes (C \otimes C)` with $`A \otimes (A \otimes A)`, used to check
+coassociativity. -/
 private noncomputable def tripleTensorPairing (C : Submodule K (ConvolutionDual K A)) :
     C ⊗[K] (C ⊗[K] C) →ₗ[K] Module.Dual K (A ⊗[K] (A ⊗[K] A)) :=
   TensorProduct.dualDistrib K A (A ⊗[K] A) ∘ₗ
@@ -186,14 +192,15 @@ namespace IsSubcoalgebra
 variable (hC : IsSubcoalgebra C)
 include hC
 
-/-- The comultiplication of a subcoalgebra `C` of the finite dual over a field: `c` is sent to the
-unique tensor of `C ⊗ C` whose pairing with `x ⊗ y` is `c (x * y)`. -/
+/-- The comultiplication of a subcoalgebra {lean}`C` of the finite dual over a field: $`c` is sent
+to the unique tensor of $`C \otimes C` whose pairing with $`x \otimes y` is $`c(x \cdot y)`. -/
 noncomputable def comul : C →ₗ[K] C ⊗[K] C :=
   (LinearEquiv.ofInjective (tensorPairing C) (tensorPairing_injective C)).symm.toLinearMap ∘ₗ
     (((LinearMap.mul' K A).dualMap ∘ₗ (WithConv.linearEquiv K _).toLinearMap) ∘ₗ
       C.subtype).codRestrict _ fun c => isSubcoalgebra_iff_le_comap.mp hC c.property
 
-/-- The comultiplication of `c` pairs with `A ⊗ A` as the transposed product of `c`. -/
+/-- The comultiplication of {lean}`c` pairs with $`A \otimes A` as the transposed product of
+{lean}`c`. -/
 @[simp]
 theorem tensorPairing_comul (c : C) :
     tensorPairing C (hC.comul c) = (c : ConvolutionDual K A).ofConv ∘ₗ LinearMap.mul' K A := by
@@ -203,12 +210,12 @@ theorem tensorPairing_comul (c : C) :
           ((LinearEquiv.ofInjective _ (tensorPairing_injective C)).apply_symm_apply _)
     _ = _ := by rw [WithConv.linearEquiv_apply, LinearMap.dualMap_apply']
 
-/-- The comultiplication of `c` paired with `x ⊗ y` is `c (x * y)`. -/
+/-- The comultiplication of {lean}`c` paired with $`x \otimes y` is $`c(x \cdot y)`. -/
 theorem tensorPairing_comul_apply_tmul (c : C) (x y : A) :
     tensorPairing C (hC.comul c) (x ⊗ₜ y) = (c : ConvolutionDual K A) (x * y) := by
   simp
 
-/-- The comultiplication is characterized by its pairing with `A ⊗ A`. -/
+/-- The comultiplication is characterized by its pairing with $`A \otimes A`. -/
 theorem comul_eq_iff {c : C} {t : C ⊗[K] C} :
     hC.comul c = t ↔
       tensorPairing C t = (c : ConvolutionDual K A).ofConv ∘ₗ LinearMap.mul' K A :=
@@ -252,10 +259,10 @@ private theorem lTensor_evalOne_comp_comul :
   refine Subtype.ext <| WithConv.ofConv_injective <| LinearMap.ext fun x => ?_
   simpa using rid_lTensor_evalOne_apply (hC.comul c) x
 
-/-- Over a field, a subcoalgebra `C` of the finite dual of `A` is a coalgebra: the
-comultiplication `TauCeti.ConvolutionDual.IsSubcoalgebra.comul` is transposed from the
-multiplication of `A`, and the counit is evaluation at `1`. This is a definition rather than an
-instance, since it depends on the proof `hC`. -/
+/-- Over a field, a subcoalgebra {lean}`C` of the finite dual of {lean}`A` is a coalgebra: the
+comultiplication {name}`TauCeti.ConvolutionDual.IsSubcoalgebra.comul` is transposed from the
+multiplication of {lean}`A`, and the counit is evaluation at $`1`. This is a definition rather than
+an instance, since it depends on the proof {lean}`hC`. -/
 @[instance_reducible]
 noncomputable def coalgebra : Coalgebra K C where
   comul := hC.comul
@@ -264,14 +271,14 @@ noncomputable def coalgebra : Coalgebra K C where
   rTensor_counit_comp_comul := hC.rTensor_evalOne_comp_comul
   lTensor_counit_comp_comul := hC.lTensor_evalOne_comp_comul
 
-/-- The comultiplication of the coalgebra `hC.coalgebra` is `hC.comul`. -/
+/-- The comultiplication of the coalgebra {lean}`hC.coalgebra` is {lean}`hC.comul`. -/
 @[simp]
 theorem coalgebra_comul_apply (c : C) :
     letI := hC.coalgebra
     Coalgebra.comul (R := K) c = hC.comul c :=
   (rfl)
 
-/-- The counit of the coalgebra `hC.coalgebra` is evaluation at `1`. -/
+/-- The counit of the coalgebra {lean}`hC.coalgebra` is evaluation at $`1`. -/
 @[simp]
 theorem coalgebra_counit_apply (c : C) :
     letI := hC.coalgebra
@@ -286,7 +293,7 @@ theorem map_inclusion_comul (hD : IsSubcoalgebra D) (h : C ≤ D) (c : C) :
   rw [← LinearMap.comp_apply, tensorPairing_comp_map_inclusion, tensorPairing_comul,
     Submodule.coe_inclusion]
 
-/-- An inclusion `C ≤ D` of subcoalgebras of the finite dual, as a coalgebra homomorphism. -/
+/-- An inclusion $`C \le D` of subcoalgebras of the finite dual, as a coalgebra homomorphism. -/
 noncomputable def inclusionCoalgHom (hD : IsSubcoalgebra D) (h : C ≤ D) :
     letI := hC.coalgebra
     letI := hD.coalgebra

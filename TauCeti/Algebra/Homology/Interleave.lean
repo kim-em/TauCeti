@@ -6,56 +6,63 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Homology.HomologySequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The long exact homology sequence as an acyclic chain complex
 
-Three `ℤ`-indexed families of objects `X₁ q`, `X₂ q`, `X₃ q` with maps
+Three $`\mathbb{Z}`-indexed families of objects $`X_1 q`, $`X_2 q`, $`X_3 q` with maps
 
-`⋯ ⟶ X₃ (q + 1) ⟶ X₁ q ⟶ X₂ q ⟶ X₃ q ⟶ X₁ (q - 1) ⟶ ⋯`
+$`\cdots \longrightarrow X_3 (q + 1) \longrightarrow X_1 q \longrightarrow X_2 q \longrightarrow X_3 q \longrightarrow X_1 (q - 1) \longrightarrow \cdots`
 
-whose consecutive composites vanish form a single `ℤ`-graded chain complex
-`ChainComplex.interleave`, with `X₁ q` in degree `3q + 2`, `X₂ q` in degree `3q + 1` and
-`X₃ q` in degree `3q`. Its exactness in each degree is exactly the exactness of the original
-sequence at the corresponding object (`ChainComplex.exactAt_interleave_iff_of_eq_three_mul_add_two`
-and its two companions), so it is acyclic exactly when that sequence is exact everywhere.
+whose consecutive composites vanish form a single $`\mathbb{Z}`-graded chain complex
+{forward}`ChainComplex.interleave`, with $`X_1 q` in degree $`3q + 2`, $`X_2 q` in degree $`3q + 1`
+and $`X_3 q` in degree $`3q`. Its exactness in each degree is exactly the exactness of the original
+sequence at the corresponding object
+({forward}`ChainComplex.exactAt_interleave_iff_of_eq_three_mul_add_two` and its two companions), so
+it is acyclic exactly when that sequence is exact everywhere.
 
 The main example is the long exact homology sequence of a short exact sequence
-`0 ⟶ S.X₁ ⟶ S.X₂ ⟶ S.X₃ ⟶ 0` of `ℤ`-graded chain complexes in an abelian category:
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` of
+$`\mathbb{Z}`-graded chain complexes in an abelian category:
 
-`⋯ ⟶ Hᵢ₊₁(S.X₃) ⟶ Hᵢ(S.X₁) ⟶ Hᵢ(S.X₂) ⟶ Hᵢ(S.X₃) ⟶ Hᵢ₋₁(S.X₁) ⟶ ⋯`.
+$`\cdots \longrightarrow H_{i+1}(X_3) \longrightarrow H_i(X_1) \longrightarrow H_i(X_2) \longrightarrow H_i(X_3) \longrightarrow H_{i-1}(X_1) \longrightarrow \cdots`.
 
-`CategoryTheory.ShortComplex.ShortExact.homologySequenceComplex` is this sequence regarded as an
-acyclic chain complex (`CategoryTheory.ShortComplex.ShortExact.acyclic_homologySequenceComplex`),
-with `Hᵢ(S.X₁)`, `Hᵢ(S.X₂)`, `Hᵢ(S.X₃)` in degrees `3i + 2`, `3i + 1`, `3i`. For complexes of
+{forward}`CategoryTheory.ShortComplex.ShortExact.homologySequenceComplex` is this sequence regarded
+as an acyclic chain complex
+({forward}`CategoryTheory.ShortComplex.ShortExact.acyclic_homologySequenceComplex`), with
+$`H_i(X_1)`, $`H_i(X_2)`, $`H_i(X_3)` in degrees $`3i + 2`, $`3i + 1`, $`3i`. For complexes of
 vector spaces with chosen bases of the homology groups, this is the based acyclic complex whose
-Reidemeister torsion enters Milnor's formula for the torsion of a short exact sequence of
-complexes that need not be acyclic (Milnor, *Whitehead torsion*, Theorem 3.2).
+Reidemeister torsion enters Milnor's formula for the torsion of a short exact sequence of complexes
+that need not be acyclic (Milnor, _Whitehead torsion_, Theorem 3.2).
 
-The degree of an object is not a definitional function of the indices `q`, since `(3 * q + 2) / 3`
-only equals `q` propositionally. The objects in each degree are therefore identified with the
-original ones by the isomorphisms `ChainComplex.interleave.XIso₁`, `XIso₂` and `XIso₃`, which take
-the degree as an argument together with an equation fixing it, and the differentials are described
-through them.
+The degree of an object is not a definitional function of the indices $`q`, since
+$`(3 \cdot q + 2) / 3` only equals $`q` propositionally. The objects in each degree are therefore
+identified with the original ones by the isomorphisms {forward}`ChainComplex.interleave.XIso₁`,
+{forward (full := ChainComplex.interleave.XIso₂)}`XIso₂` and
+{forward (full := ChainComplex.interleave.XIso₃)}`XIso₃`, which take the degree as an argument
+together with an equation fixing it, and the differentials are described through them.
 
 ## Main declarations
 
-* `ChainComplex.interleave`: the chain complex interleaving the three families.
-* `ChainComplex.interleave_d_eq_of_eq_three_mul_add_two` and its two companions: the
-  differentials are `δ`, `f` and `g`, up to the identifications of the objects.
-* `ChainComplex.exactAt_interleave_iff_of_eq_three_mul_add_two` and its two companions:
+* {forward}`ChainComplex.interleave`: the chain complex interleaving the three families.
+* {forward}`ChainComplex.interleave_d_eq_of_eq_three_mul_add_two` and its two companions: the
+  differentials are $`\delta`, $`f` and $`g`, up to the identifications of the objects.
+* {forward}`ChainComplex.exactAt_interleave_iff_of_eq_three_mul_add_two` and its two companions:
   exactness in each degree.
-* `ChainComplex.acyclic_interleave_iff`: the complex is acyclic exactly when the sequence is
-  exact at every object.
-* `CategoryTheory.ShortComplex.ShortExact.homologySequenceComplex`: the long exact homology
+* {forward}`ChainComplex.acyclic_interleave_iff`: the complex is acyclic exactly when the sequence
+  is exact at every object.
+* {forward}`CategoryTheory.ShortComplex.ShortExact.homologySequenceComplex`: the long exact homology
   sequence of a short exact sequence of chain complexes, and
-  `CategoryTheory.ShortComplex.ShortExact.acyclic_homologySequenceComplex`.
+  {forward}`CategoryTheory.ShortComplex.ShortExact.acyclic_homologySequenceComplex`.
 
 ## References
 
-* J. Milnor, *Whitehead torsion*, Bull. Amer. Math. Soc. 72 (1966), §3, Theorem 3.2.
-* V. Turaev, *Introduction to combinatorial torsions*, Birkhäuser 2001, Theorem 1.14.
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*, Forum Math. 14 (2002),
+* J. Milnor, _Whitehead torsion_, Bull. Amer. Math. Soc. 72 (1966), §3, Theorem 3.2.
+* V. Turaev, _Introduction to combinatorial torsions_, Birkhäuser 2001, Theorem 1.14.
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_, Forum Math. 14 (2002),
   Appendix A.
 -/
 
@@ -73,13 +80,13 @@ variable {C : Type*} [Category* C]
 namespace interleave
 
 /-! The objects and differentials are built before the complex exists, so the identifications
-`objIso₁`, `objIso₂` and `objIso₃` used to define the differential are stated for `obj`. The
-public isomorphisms `XIso₁`, `XIso₂` and `XIso₃` below are the same isomorphisms, stated for the
-terms of `ChainComplex.interleave`. -/
+{name}`objIso₁`, {name}`objIso₂` and {name}`objIso₃` used to define the differential are stated for
+{name}`obj`. The public isomorphisms {forward}`XIso₁`, {forward}`XIso₂` and {forward}`XIso₃` below
+are the same isomorphisms, stated for the terms of {forward}`ChainComplex.interleave`. -/
 
 variable (X₁ X₂ X₃) in
-/-- The object in degree `n`: `X₃ q`, `X₂ q` or `X₁ q` according as `n = 3q`, `3q + 1` or
-`3q + 2`. -/
+/-- The object in degree {lean}`n`: $`X_3 q`, $`X_2 q` or $`X_1 q` according as $`n = 3q`, $`3q + 1`
+or $`3q + 2`. -/
 private def obj (n : ℤ) : C :=
   if n % 3 = 0 then X₃ (n / 3) else if n % 3 = 1 then X₂ (n / 3) else X₁ (n / 3)
 
@@ -105,8 +112,8 @@ private def objIso₃ (n q : ℤ) (h : n = 3 * q) : obj X₁ X₂ X₃ n ≅ X�
     simp [obj, h₁, h₂]
 
 variable (f g δ) in
-/-- The differential from degree `n + 1` to degree `n`: `g`, `f` or `δ` according as `n = 3q`,
-`3q + 1` or `3q + 2`. -/
+/-- The differential from degree $`n + 1` to degree {lean}`n`: {lean}`g`, {lean}`f` or {lean}`δ`
+according as $`n = 3q`, $`3q + 1` or $`3q + 2`. -/
 private def dif (n : ℤ) : obj X₁ X₂ X₃ (n + 1) ⟶ obj X₁ X₂ X₃ n :=
   if _ : n % 3 = 0 then
     (objIso₂ X₁ X₂ X₃ (n + 1) (n / 3) (by omega)).hom ≫ g (n / 3) ≫
@@ -154,9 +161,10 @@ end interleave
 variable [HasZeroMorphisms C]
 
 variable (X₁ X₂ X₃ f g δ) in
-/-- The `ℤ`-graded chain complex `⋯ ⟶ X₃ (q + 1) ⟶ X₁ q ⟶ X₂ q ⟶ X₃ q ⟶ X₁ (q - 1) ⟶ ⋯`, with
-`X₁ q`, `X₂ q` and `X₃ q` in degrees `3q + 2`, `3q + 1` and `3q`, whose differentials out of
-degrees `3q + 3`, `3q + 2` and `3q + 1` are `δ q`, `f q` and `g q`. -/
+/-- The $`\mathbb{Z}`-graded chain complex
+$`\cdots \longrightarrow X_3 (q + 1) \longrightarrow X_1 q \longrightarrow X_2 q \longrightarrow X_3 q \longrightarrow X_1 (q - 1) \longrightarrow \cdots`,
+with $`X_1 q`, $`X_2 q` and $`X_3 q` in degrees $`3q + 2`, $`3q + 1` and $`3q`, whose differentials
+out of degrees $`3q + 3`, $`3q + 2` and $`3q + 1` are $`\delta q`, $`f q` and $`g q`. -/
 def interleave (hfg : ∀ q, f q ≫ g q = 0) (hgδ : ∀ q, g (q + 1) ≫ δ q = 0)
     (hδf : ∀ q, δ q ≫ f q = 0) : ChainComplex C ℤ :=
   ChainComplex.of (interleave.obj X₁ X₂ X₃) (interleave.dif f g δ)
@@ -167,15 +175,15 @@ variable (hfg : ∀ q, f q ≫ g q = 0) (hgδ : ∀ q, g (q + 1) ≫ δ q = 0)
 
 namespace interleave
 
-/-- In degree `n = 3q + 2` the object of `ChainComplex.interleave` is `X₁ q`. -/
+/-- In degree $`n = 3q + 2` the object of {name}`ChainComplex.interleave` is {lean}`X₁ q`. -/
 def XIso₁ (n q : ℤ) (h : n = 3 * q + 2) : (interleave X₁ X₂ X₃ f g δ hfg hgδ hδf).X n ≅ X₁ q :=
   objIso₁ X₁ X₂ X₃ n q h
 
-/-- In degree `n = 3q + 1` the object of `ChainComplex.interleave` is `X₂ q`. -/
+/-- In degree $`n = 3q + 1` the object of {name}`ChainComplex.interleave` is {lean}`X₂ q`. -/
 def XIso₂ (n q : ℤ) (h : n = 3 * q + 1) : (interleave X₁ X₂ X₃ f g δ hfg hgδ hδf).X n ≅ X₂ q :=
   objIso₂ X₁ X₂ X₃ n q h
 
-/-- In degree `n = 3q` the object of `ChainComplex.interleave` is `X₃ q`. -/
+/-- In degree $`n = 3q` the object of {name}`ChainComplex.interleave` is {lean}`X₃ q`. -/
 def XIso₃ (n q : ℤ) (h : n = 3 * q) : (interleave X₁ X₂ X₃ f g δ hfg hgδ hδf).X n ≅ X₃ q :=
   objIso₃ X₁ X₂ X₃ n q h
 
@@ -183,29 +191,29 @@ end interleave
 
 open interleave
 
-/-- The differential of `ChainComplex.interleave` out of degree `3q + 3` is `δ q`. -/
+/-- The differential of {name}`ChainComplex.interleave` out of degree $`3q + 3` is {lean}`δ q`. -/
 theorem interleave_d_eq_of_eq_three_mul_add_two {n q : ℤ} (h : n = 3 * q + 2) :
     (interleave X₁ X₂ X₃ f g δ hfg hgδ hδf).d (n + 1) n =
       (XIso₃ hfg hgδ hδf (n + 1) (q + 1) (by omega)).hom ≫ δ q ≫
         (XIso₁ hfg hgδ hδf n q h).inv := by
   exact (ChainComplex.of_d _ _ n).trans (dif_eq₁ h)
 
-/-- The differential of `ChainComplex.interleave` out of degree `3q + 2` is `f q`. -/
+/-- The differential of {name}`ChainComplex.interleave` out of degree $`3q + 2` is {lean}`f q`. -/
 theorem interleave_d_eq_of_eq_three_mul_add_one {n q : ℤ} (h : n = 3 * q + 1) :
     (interleave X₁ X₂ X₃ f g δ hfg hgδ hδf).d (n + 1) n =
       (XIso₁ hfg hgδ hδf (n + 1) q (by omega)).hom ≫ f q ≫
         (XIso₂ hfg hgδ hδf n q h).inv := by
   exact (ChainComplex.of_d _ _ n).trans (dif_eq₂ h)
 
-/-- The differential of `ChainComplex.interleave` out of degree `3q + 1` is `g q`. -/
+/-- The differential of {name}`ChainComplex.interleave` out of degree $`3q + 1` is {lean}`g q`. -/
 theorem interleave_d_eq_of_eq_three_mul {n q : ℤ} (h : n = 3 * q) :
     (interleave X₁ X₂ X₃ f g δ hfg hgδ hδf).d (n + 1) n =
       (XIso₂ hfg hgδ hδf (n + 1) q (by omega)).hom ≫ g q ≫
         (XIso₃ hfg hgδ hδf n q h).inv := by
   exact (ChainComplex.of_d _ _ n).trans (dif_eq₃ h)
 
-/-- `ChainComplex.interleave` is exact in degree `3q + 2` exactly when the sequence is exact at
-`X₁ q`. -/
+/-- {name}`ChainComplex.interleave` is exact in degree $`3q + 2` exactly when the sequence is exact
+at {lean}`X₁ q`. -/
 theorem exactAt_interleave_iff_of_eq_three_mul_add_two {n q : ℤ} (h : n = 3 * q + 2) :
     (interleave X₁ X₂ X₃ f g δ hfg hgδ hδf).ExactAt n ↔
       (ShortComplex.mk (δ q) (f q) (hδf q)).Exact := by
@@ -217,8 +225,8 @@ theorem exactAt_interleave_iff_of_eq_three_mul_add_two {n q : ℤ} (h : n = 3 * 
   · simp [interleave_d_eq_of_eq_three_mul_add_two hfg hgδ hδf h]
   · simp [interleave_d_eq_of_eq_three_mul_add_one hfg hgδ hδf (n := m) (q := q) (by omega)]
 
-/-- `ChainComplex.interleave` is exact in degree `3q + 1` exactly when the sequence is exact at
-`X₂ q`. -/
+/-- {name}`ChainComplex.interleave` is exact in degree $`3q + 1` exactly when the sequence is exact
+at {lean}`X₂ q`. -/
 theorem exactAt_interleave_iff_of_eq_three_mul_add_one {n q : ℤ} (h : n = 3 * q + 1) :
     (interleave X₁ X₂ X₃ f g δ hfg hgδ hδf).ExactAt n ↔
       (ShortComplex.mk (f q) (g q) (hfg q)).Exact := by
@@ -230,8 +238,8 @@ theorem exactAt_interleave_iff_of_eq_three_mul_add_one {n q : ℤ} (h : n = 3 * 
   · simp [interleave_d_eq_of_eq_three_mul_add_one hfg hgδ hδf h]
   · simp [interleave_d_eq_of_eq_three_mul hfg hgδ hδf (n := m) (q := q) (by omega)]
 
-/-- `ChainComplex.interleave` is exact in degree `3q + 3` exactly when the sequence is exact at
-`X₃ (q + 1)`. -/
+/-- {name}`ChainComplex.interleave` is exact in degree $`3q + 3` exactly when the sequence is exact
+at {lean}`X₃ (q + 1)`. -/
 theorem exactAt_interleave_iff_of_eq_three_mul_add_three {n q : ℤ} (h : n = 3 * q + 3) :
     (interleave X₁ X₂ X₃ f g δ hfg hgδ hδf).ExactAt n ↔
       (ShortComplex.mk (g (q + 1)) (δ q) (hgδ q)).Exact := by
@@ -243,8 +251,9 @@ theorem exactAt_interleave_iff_of_eq_three_mul_add_three {n q : ℤ} (h : n = 3 
   · simp [interleave_d_eq_of_eq_three_mul hfg hgδ hδf (n := m + 1) (q := q + 1) (by omega)]
   · simp [interleave_d_eq_of_eq_three_mul_add_two hfg hgδ hδf (n := m) (q := q) (by omega)]
 
-/-- `ChainComplex.interleave` is acyclic exactly when the sequence
-`⋯ ⟶ X₃ (q + 1) ⟶ X₁ q ⟶ X₂ q ⟶ X₃ q ⟶ ⋯` is exact at every object. -/
+/-- {name}`ChainComplex.interleave` is acyclic exactly when the sequence
+$`\cdots \longrightarrow X_3 (q + 1) \longrightarrow X_1 q \longrightarrow X_2 q \longrightarrow X_3 q \longrightarrow \cdots`
+is exact at every object. -/
 theorem acyclic_interleave_iff :
     (interleave X₁ X₂ X₃ f g δ hfg hgδ hδf).Acyclic ↔
       (∀ q, (ShortComplex.mk (δ q) (f q) (hδf q)).Exact) ∧
@@ -268,11 +277,12 @@ variable {C : Type*} [Category* C] [Abelian C] {S : ShortComplex (ChainComplex C
   (hS : S.ShortExact)
 
 /-- The long exact homology sequence
-`⋯ ⟶ Hᵢ₊₁(S.X₃) ⟶ Hᵢ(S.X₁) ⟶ Hᵢ(S.X₂) ⟶ Hᵢ(S.X₃) ⟶ Hᵢ₋₁(S.X₁) ⟶ ⋯` of a short exact sequence of
-`ℤ`-graded chain complexes, regarded as a chain complex with `Hᵢ(S.X₁)`, `Hᵢ(S.X₂)` and `Hᵢ(S.X₃)`
-in degrees `3i + 2`, `3i + 1` and `3i`. Its differentials are the maps induced by `S.f` and `S.g`
-and the connecting homomorphisms `hS.δ`. It is reducible, so the API of `ChainComplex.interleave`
-applies to it directly. -/
+$`\cdots \longrightarrow H_{i+1}(X_3) \longrightarrow H_i(X_1) \longrightarrow H_i(X_2) \longrightarrow H_i(X_3) \longrightarrow H_{i-1}(X_1) \longrightarrow \cdots`
+of a short exact sequence of $`\mathbb{Z}`-graded chain complexes, regarded as a chain complex with
+$`H_i(X_1)`, $`H_i(X_2)` and $`H_i(X_3)` in degrees $`3i + 2`, $`3i + 1` and $`3i`. Its
+differentials are the maps induced by {lean}`S.f` and {lean}`S.g` and the connecting homomorphisms
+{lean}`hS.δ`. It is reducible, so the API of {name}`ChainComplex.interleave` applies to it directly.
+-/
 abbrev homologySequenceComplex : ChainComplex C ℤ :=
   ChainComplex.interleave (fun i ↦ S.X₁.homology i) (fun i ↦ S.X₂.homology i)
     (fun i ↦ S.X₃.homology i) (fun i ↦ HomologicalComplex.homologyMap S.f i)

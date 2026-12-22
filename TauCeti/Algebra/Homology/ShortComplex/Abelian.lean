@@ -13,20 +13,28 @@ public import TauCeti.CategoryTheory.ObjectProperty.AdditiveFunction
 
 import TauCeti.Algebra.Homology.ShortComplex.ShortExact
 import TauCeti.CategoryTheory.ObjectProperty.Kernels
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Short complexes in abelian categories
 
-For a short complex `S = (X₁ ⟶ X₂ ⟶ X₃)` in an abelian category, the cokernel of the canonical
-inclusion `S.abelianImageToKernel : Abelian.image S.f ⟶ kernel S.g` identifies with `S.homology`
-(`CategoryTheory.ShortComplex.cokernelAbelianImageToKernelIsoHomology`).
+For a short complex $`S = (X_1 \longrightarrow X_2 \longrightarrow X_3)` in an abelian category, the
+cokernel of the canonical inclusion
+{lean}`fun {C : Type} [CategoryTheory.Category C] [CategoryTheory.Abelian C] (S : CategoryTheory.ShortComplex C) => (S.abelianImageToKernel : CategoryTheory.Abelian.image S.f ⟶ CategoryTheory.Limits.kernel S.g)`
+identifies with {name}`CategoryTheory.ShortComplex.homology` of $`S`
+({forward}`CategoryTheory.ShortComplex.cokernelAbelianImageToKernelIsoHomology`).
 
-Combining the two resulting short exact sequences `0 ⟶ ker g ⟶ X₂ ⟶ coim g ⟶ 0` and
-`0 ⟶ im f ⟶ ker g ⟶ coker (im f ⟶ ker g) ⟶ 0`, any function `v : C → G` into an abelian group
-that is additive on short exact sequences in a class `P` containing zero and closed under kernels
-and cokernels satisfies the short-complex rank--nullity identity
-`v S.X₂ = v S.homology + v (Abelian.image S.f) + v (Abelian.image S.g)`
-(`CategoryTheory.ShortComplex.additive_X₂_eq_homology_add_image_add_image`).
+Combining the two resulting short exact sequences
+$`0 \longrightarrow \ker g \longrightarrow X_2 \longrightarrow \operatorname{coim}(g) \longrightarrow 0`
+and
+$`0 \longrightarrow im f \longrightarrow \ker g \longrightarrow \operatorname{coker}(im f \longrightarrow \ker g) \longrightarrow 0`,
+any function $`v : C \to G` into an abelian group that is additive on short exact sequences in a
+class $`P` containing zero and closed under kernels and cokernels satisfies the short-complex
+rank--nullity identity
+{lean}`∀ {C : Type} [CategoryTheory.Category C] [CategoryTheory.Abelian C] (S : CategoryTheory.ShortComplex C) {G : Type} [AddCommGroup G] (v : C → G), v S.X₂ = v S.homology + v (CategoryTheory.Abelian.image S.f) + v (CategoryTheory.Abelian.image S.g)`
+({forward}`CategoryTheory.ShortComplex.additive_X₂_eq_homology_add_image_add_image`).
 -/
 
 public section
@@ -39,8 +47,9 @@ namespace CategoryTheory.ShortComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
-/-- The cokernel of the canonical monomorphism `S.abelianImageToKernel : Abelian.image S.f ⟶
-kernel S.g` is isomorphic to `S.homology`. -/
+/-- The cokernel of the canonical monomorphism
+{lean}`S.abelianImageToKernel : Abelian.image S.f ⟶ kernel S.g` is isomorphic to {lean}`S.homology`.
+-/
 noncomputable def cokernelAbelianImageToKernelIsoHomology (S : ShortComplex C) :
     cokernel S.abelianImageToKernel ≅ S.homology := by
   have hfac :
@@ -50,8 +59,9 @@ noncomputable def cokernelAbelianImageToKernelIsoHomology (S : ShortComplex C) :
   exact (cokernelEpiComp S.abelianImageToKernel (Abelian.factorThruImage S.f)).symm ≪≫
     cokernelIsoOfEq hfac.symm ≪≫ S.homologyIsoCokernelLift.symm
 
-/-- The canonical projection `kernel S.g ⟶ cokernel S.abelianImageToKernel` followed by
-`S.cokernelAbelianImageToKernelIsoHomology.hom` is the projection `kernel S.g ⟶ S.homology`. -/
+/-- The canonical projection {lean}`kernel S.g ⟶ cokernel S.abelianImageToKernel` followed by
+{lean}`S.cokernelAbelianImageToKernelIsoHomology.hom` is the projection
+{lean}`kernel S.g ⟶ S.homology`. -/
 @[reassoc (attr := simp)]
 lemma cokernel_π_comp_cokernelAbelianImageToKernelIsoHomology_hom (S : ShortComplex C) :
     cokernel.π S.abelianImageToKernel ≫ S.cokernelAbelianImageToKernelIsoHomology.hom =
@@ -65,9 +75,9 @@ lemma cokernel_π_comp_cokernelAbelianImageToKernelIsoHomology_hom (S : ShortCom
   rw [h₂] at h₁
   exact h₁
 
-/-- The homology projection `S.homologyπ` followed by
-`S.cokernelAbelianImageToKernelIsoHomology.inv` factors through the cokernel projection
-`kernel S.g ⟶ cokernel S.abelianImageToKernel`. -/
+/-- The homology projection {lean}`S.homologyπ` followed by
+{lean}`S.cokernelAbelianImageToKernelIsoHomology.inv` factors through the cokernel projection
+{lean}`kernel S.g ⟶ cokernel S.abelianImageToKernel`. -/
 @[reassoc (attr := simp)]
 lemma homologyπ_comp_cokernelAbelianImageToKernelIsoHomology_inv (S : ShortComplex C) :
     S.homologyπ ≫ S.cokernelAbelianImageToKernelIsoHomology.inv =
@@ -77,10 +87,11 @@ lemma homologyπ_comp_cokernelAbelianImageToKernelIsoHomology_inv (S : ShortComp
     ← S.cyclesIsoKernel_hom, ← S.cyclesIsoKernel_inv,
     S.cyclesIsoKernel.hom_inv_id_assoc]
 
-/-- **Short-complex rank--nullity identity for an additive function on a kernel/cokernel-closed
-class.** For a short complex `S = (X₁ ⟶ X₂ ⟶ X₃)` whose terms lie in a class `P` containing zero
-and closed under kernels and cokernels, any function `v` additive on short exact sequences in `P`
-satisfies `v X₂ = v (H S) + v (im f) + v (im g)`. -/
+/-- *Short-complex rank--nullity identity for an additive function on a kernel/cokernel-closed
+class.* For a short complex $`S = (X_1 \longrightarrow X_2 \longrightarrow X_3)` whose terms lie in
+a class {lean}`P` containing zero and closed under kernels and cokernels, any function {lean}`v`
+additive on short exact sequences in {lean}`P` satisfies
+$`v(X_2) = v(H(S)) + v(\operatorname{im} f) + v(\operatorname{im} g)`. -/
 theorem additive_X₂_eq_homology_add_image_add_image (S : ShortComplex C) (P : ObjectProperty C)
     [P.ContainsZero] [P.IsClosedUnderKernels] [P.IsClosedUnderCokernels]
     {G : Type*} [AddCommGroup G] (v : C → G) (hv : P.IsAdditiveOn v)

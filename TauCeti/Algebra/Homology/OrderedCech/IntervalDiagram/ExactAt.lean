@@ -7,39 +7,42 @@ module
 
 public import TauCeti.Algebra.Homology.Embedding.ExtendHomology.ExactAt
 public import TauCeti.Algebra.Homology.OrderedCech.IntervalDiagram
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exactness of the flag total of an interval diagram in a given degree
 
-Let `A` be an interval diagram of chain complexes on a finite poset `S`, with values in an abelian
-category. Its flag total `Tot A` (`TauCeti.IntervalDiagram.total`) is the total complex of the flag
-bicomplex, whose column `p` is the coproduct of the `A[s₀, sₚ]` over the flags `s₀ < ⋯ < sₚ`. A
-flag with `p + 1` vertices raises the degree by `p`, so its summand `A[s₀, sₚ]` contributes to the
-degree `n` of the total through its own degree `n - p`.
+Let $`A` be an interval diagram of chain complexes on a finite poset $`S`, with values in an abelian
+category. Its flag total $`\operatorname{Tot} A` ({name}`TauCeti.IntervalDiagram.total`) is the
+total complex of the flag bicomplex, whose column $`p` is the coproduct of the $`A[s_0, s_p]` over
+the flags $`s_0 < \cdots < s_p`. A flag with $`p + 1` vertices raises the degree by $`p`, so its
+summand $`A[s_0, s_p]` contributes to the degree $`n` of the total through its own degree $`n - p`.
 
-This file shows that the total is exact in degree `n` as soon as, for every flag `s` with at most
-`n + 1` vertices, the value `A[s₀, sₚ]` on the interval it spans is exact in the complementary
-degree `n + 1 - #s` (`TauCeti.IntervalDiagram.exactAt_total`). The flag bicomplex has only finitely
-many nonzero columns, each a finite coproduct, so this is the vanishing of the first page of the
-spectral sequence of the column filtration along the diagonal of total degree `n`
-(`HomologicalComplex₂.exactAt_total_of_rows`, applied to the flipped bicomplex).
+This file shows that the total is exact in degree $`n` as soon as, for every flag $`s` with at most
+$`n + 1` vertices, the value $`A[s_0, s_p]` on the interval it spans is exact in the complementary
+degree $`n + 1 - \#s` ({forward}`TauCeti.IntervalDiagram.exactAt_total`). The flag bicomplex has
+only finitely many nonzero columns, each a finite coproduct, so this is the vanishing of the first
+page of the spectral sequence of the column filtration along the diagonal of total degree $`n`
+({name}`HomologicalComplex₂.exactAt_total_of_rows`, applied to the flipped bicomplex).
 
-In particular, a lower bound on the degrees in which every value of `A` has homology passes to the
-total unchanged, and an upper bound passes to the total raised by at most the length of the
-longest flag. Read in cochain degrees `N - •` through `ComplexShape.embeddingUpIntLE N`, where a
-flag with `p + 1` vertices lowers the cochain degree by `p`, the total is exact in a cochain
-degree `i` as soon as the value on every flag `s` is exact in the cochain degree `i + #s - 1`
-(`TauCeti.IntervalDiagram.exactAt_extend_total`). So the vanishing of the cohomology of the
-values in positive cochain degrees passes to the total unchanged, and a lower bound on their
-cohomological degrees passes to the total lowered by at most the length of the longest flag.
-These are the two degree bounds that make a total of pure homotopy K-sheaves pure away from its
-stalk cohomology in negative degrees
-(`TopCat.KPresheaf.isPure_comp_intervalDiagramTotalFunctor_comp_extendFunctor_iff`).
+In particular, a lower bound on the degrees in which every value of $`A` has homology passes to the
+total unchanged, and an upper bound passes to the total raised by at most the length of the longest
+flag. Read in cochain degrees $`N - \cdot` through {forward_lean}`ComplexShape.embeddingUpIntLE N`,
+where a flag with $`p + 1` vertices lowers the cochain degree by $`p`, the total is exact in a
+cochain degree $`i` as soon as the value on every flag $`s` is exact in the cochain degree
+$`i + \#s - 1` ({forward}`TauCeti.IntervalDiagram.exactAt_extend_total`). So the vanishing of the
+cohomology of the values in positive cochain degrees passes to the total unchanged, and a lower
+bound on their cohomological degrees passes to the total lowered by at most the length of the
+longest flag. These are the two degree bounds that make a total of pure homotopy K-sheaves pure away
+from its stalk cohomology in negative degrees
+({name (scope := "TauCeti.Topology.Sheaves.KSheaf.IntervalDiagram")}`TopCat.KPresheaf.isPure_comp_intervalDiagramTotalFunctor_comp_extendFunctor_iff`).
 
 ## References
 
 * J. Pardon, *An algebraic approach to virtual fundamental cycles on moduli spaces of
-  pseudo-holomorphic curves*, Geom. Topol. **20** (2016), 779–1034, Appendix A.7 (interval
+  pseudo-holomorphic curves*, Geom. Topol. *20* (2016), 779–1034, Appendix A.7 (interval
   diagrams, Definition A.7.2) and Appendix A.8 (Lemma A.8.2, pure gluing).
 -/
 
@@ -56,8 +59,8 @@ namespace TauCeti.IntervalDiagram
 variable {S : Type w} [PartialOrder S] [Finite S] {D : Type u} [Category.{v} D] [Abelian D]
   [HasCoproducts.{w} D]
 
-/-- The column `p` of the flag complex of an interval diagram of chain complexes is exact in
-degree `q` when the value on every flag with `p + 1` vertices is: it is a finite coproduct of
+/-- The column {lean}`p` of the flag complex of an interval diagram of chain complexes is exact in
+degree {lean}`q` when the value on every flag with $`p + 1` vertices is: it is a finite coproduct of
 these values, and homology preserves finite coproducts. -/
 private lemma exactAt_flagComplex_X (A : IntervalDiagram S (ChainComplex D ℕ)) {p q : ℕ}
     (hA : ∀ (s : Finset (LinearExtension S)) (hs : IsFlag s), #s = p + 1 →
@@ -70,10 +73,10 @@ private lemma exactAt_flagComplex_X (A : IntervalDiagram S (ChainComplex D ℕ))
     (IsZero.iff_id_eq_zero _).2 <| hc.hom_ext fun j ↦ ?_
   exact (hA _ j.as.property.1 j.as.property.2).isZero_homology.eq_of_src _ _
 
-/-- **Exactness of the flag total in a given degree.** Let `A` be an interval diagram of chain
-complexes on a finite poset `S`. If, for every flag `s` of `S` with at most `n + 1` vertices, the
-value of `A` on the interval spanned by `s` is exact in degree `n + 1 - #s`, then the total of `A`
-is exact in degree `n`. -/
+/-- *Exactness of the flag total in a given degree.* Let {lean}`A` be an interval diagram of chain
+complexes on a finite poset {lean}`S`. If, for every flag $`s` of {lean}`S` with at most $`n + 1`
+vertices, the value of {lean}`A` on the interval spanned by $`s` is exact in degree
+{forward_lean}`n + 1 - #s`, then the total of {lean}`A` is exact in degree {lean}`n`. -/
 theorem exactAt_total (A : IntervalDiagram S (ChainComplex D ℕ)) (n : ℕ)
     (hA : ∀ (s : Finset (LinearExtension S)) (hs : IsFlag s), #s ≤ n + 1 →
       (A.obj (op (flagInterval hs))).ExactAt (n + 1 - #s)) :
@@ -84,10 +87,11 @@ theorem exactAt_total (A : IntervalDiagram S (ChainComplex D ℕ)) (n : ℕ)
   exact exactAt_flagComplex_X A fun s hs hs' ↦ by
     simpa [hs', ← hpq] using hA s hs (by omega)
 
-/-- **Exactness of the flag total in a given cochain degree.** Let `A` be an interval diagram of
-chain complexes on a finite poset `S`, read in cochain degrees `N - •`. If, for every flag `s` of
-`S`, the value of `A` on the interval spanned by `s` is exact in the cochain degree `i + #s - 1`,
-then the total of `A` is exact in the cochain degree `i`. -/
+/-- *Exactness of the flag total in a given cochain degree.* Let {lean}`A` be an interval diagram of
+chain complexes on a finite poset {lean}`S`, read in cochain degrees $`N - \cdot`. If, for every
+flag $`s` of {lean}`S`, the value of {lean}`A` on the interval spanned by $`s` is exact in the
+cochain degree {forward_lean}`i + #s - 1`, then the total of {lean}`A` is exact in the cochain
+degree {lean}`i`. -/
 theorem exactAt_extend_total (A : IntervalDiagram S (ChainComplex D ℕ)) (N i : ℤ)
     (hA : ∀ (s : Finset (LinearExtension S)) (hs : IsFlag s),
       ((A.obj (op (flagInterval hs))).extend (ComplexShape.embeddingUpIntLE N)).ExactAt

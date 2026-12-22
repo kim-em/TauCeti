@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Homology.LinearHomComplex.Basic
 
+set_option doc.verso true
+
 /-!
 # Hom complexes with a zero argument
 

@@ -13,6 +13,8 @@ import TauCeti.Algebra.Category.ModuleCat.Localization
 import TauCeti.Algebra.Homology.DerivedCategory.TStructure
 import TauCeti.CategoryTheory.Linear.Endomorphism
 
+set_option doc.verso true
+
 /-!
 # Localized derived reductions
 
@@ -38,13 +40,13 @@ private noncomputable abbrev localize (S : Submonoid A) : ModuleCat.{v} A ⥤ Mo
   ModuleCat.localizedModuleFunctor S ⋙
     ModuleCat.restrictScalars (algebraMap A (Localization S))
 
-/-- The derived reduction of `M` modulo `a` vanishes after localization at `S`,
-meaning that multiplication by `a` becomes invertible. -/
+/-- The derived reduction of {lean}`M` modulo {lean}`a` vanishes after localization at {lean}`S`,
+meaning that multiplication by {lean}`a` becomes invertible. -/
 def HasZeroLocalizedReduction (M : DerivedCategory (ModuleCat.{v} A)) (S : Submonoid A)
     (a : A) : Prop :=
   IsIso ((localize S).mapDerivedCategory.map (a • 𝟙 M))
 
-/-- The localized test says that the localization functor inverts multiplication by `a`. -/
+/-- The localized test says that the localization functor inverts multiplication by {lean}`a`. -/
 theorem hasZeroLocalizedReduction_iff_isIso :
     HasZeroLocalizedReduction M S a ↔ IsIso ((ModuleCat.localizedModuleFunctor S ⋙
       ModuleCat.restrictScalars (algebraMap A (Localization S))).mapDerivedCategory.map
@@ -81,7 +83,7 @@ theorem hasZeroLocalizedReduction_mul_iff {b : A} :
   rw [← h, ← h, ← h, map_mul, map_mul]
   exact ((Algebra.commute_algebraMap_left _ _).map f).isUnit_mul_iff
 
-/-- The test can be computed on the cohomology of any distinguished cone of `a`. -/
+/-- The test can be computed on the cohomology of any distinguished cone of {lean}`a`. -/
 theorem hasZeroLocalizedReduction_iff {Z : DerivedCategory (ModuleCat.{v} A)}
     {g : M ⟶ Z} {k : Z ⟶ M⟦(1 : ℤ)⟧}
     (hT : Triangle.mk (a • 𝟙 M) g k ∈ distTriang _) :

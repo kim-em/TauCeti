@@ -6,15 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Homology.Monoidal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The degree-zero unit comparison for forgetting the differential
 
-The lemma `tensorUnit₀_inv_forget_ε` computes the unit comparison of the monoidal functor
-`HomologicalComplex.forget` on the canonical copy of the ground tensor unit in degree zero.
-Mathlib's `HomologicalComplex.Monoidal.inducingFunctorData` supplies this comparison. The formula
-lets us identify a transported enriched identity with the original enriched identity in complexes
-at degree zero.
+The lemma {forward (full := HomologicalComplex.tensorUnit₀_inv_forget_ε)}`tensorUnit₀_inv_forget_ε`
+computes the unit comparison of the monoidal functor {name}`HomologicalComplex.forget` on the
+canonical copy of the ground tensor unit in degree zero. Mathlib's
+{name}`HomologicalComplex.Monoidal.inducingFunctorData` supplies this comparison. The formula lets
+us identify a transported enriched identity with the original enriched identity in complexes at
+degree zero.
 -/
 
 public section

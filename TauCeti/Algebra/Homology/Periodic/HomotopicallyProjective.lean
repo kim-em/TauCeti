@@ -8,15 +8,18 @@ module
 public import TauCeti.Algebra.Homology.Homotopy
 public import TauCeti.Algebra.Homology.Periodic.Derived
 public import Mathlib.CategoryTheory.Triangulated.Orthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopically projective periodic complexes
 
-A cyclic cochain complex `K` is **homotopically projective** when every morphism from `K` to an
-acyclic cyclic complex is null-homotopic; equivalently, its class in the periodic homotopy
-category is left orthogonal to the acyclic objects. This is the periodic analogue of Mathlib's
-`CochainComplex.IsKProjective`. At period zero, when `ZMod 0` is integer indexing, the two
-notions have the same definition.
+A cyclic cochain complex $`K` is *homotopically projective* when every morphism from $`K` to an
+acyclic cyclic complex is null-homotopic; equivalently, its class in the periodic homotopy category
+is left orthogonal to the acyclic objects. This is the periodic analogue of Mathlib's
+{name (scope := "Mathlib.Algebra.Homology.HomotopyCategory.KProjective")}`CochainComplex.IsKProjective`.
+At period zero, when {lean}`ZMod 0` is integer indexing, the two notions have the same definition.
 
 Homotopically projective complexes are the ones on which passage from the periodic homotopy
 category to the periodic derived category loses no information: morphisms out of them into any
@@ -24,45 +27,47 @@ object are the same in both categories, so the full subcategory of homotopically
 objects of the homotopy category embeds fully faithfully into the derived category, and a
 quasi-isomorphism between homotopically projective complexes is a homotopy equivalence.
 
-The notion must be kept apart from acyclicity, contractibility, and projectivity of the terms.
-A complex is contractible exactly when it is both acyclic and homotopically projective
-(`isHomotopicallyProjective_and_acyclic_iff`). Projectivity of every term does not suffice: the
-differential module given by multiplication by `ε` on the dual numbers is acyclic, has a free
-underlying module, and is not contractible, so it is not homotopically projective
-(`TauCeti.not_isHomotopicallyProjective_dualNumberPeriodicComplex`).
+The notion must be kept apart from acyclicity, contractibility, and projectivity of the terms. A
+complex is contractible exactly when it is both acyclic and homotopically projective
+({forward (full := TauCeti.PeriodicComplex.isHomotopicallyProjective_and_acyclic_iff)}`isHomotopicallyProjective_and_acyclic_iff`).
+Projectivity of every term does not suffice: the differential module given by multiplication by
+$`\varepsilon` on the dual numbers is acyclic, has a free underlying module, and is not
+contractible, so it is not homotopically projective
+({name (scope := "TauCeti.Algebra.Homology.Periodic.Examples")}`TauCeti.not_isHomotopicallyProjective_dualNumberPeriodicComplex`).
 
 ## Main definitions
 
-* `TauCeti.PeriodicComplex.IsHomotopicallyProjective`: every morphism to an acyclic periodic
-  complex is null-homotopic.
+* {forward}`TauCeti.PeriodicComplex.IsHomotopicallyProjective`: every morphism to an acyclic
+  periodic complex is null-homotopic.
 
 ## Main results
 
-* `TauCeti.PeriodicComplex.isHomotopicallyProjective_iff_leftOrthogonal`: the definition as left
-  orthogonality to the acyclic objects of the periodic homotopy category.
-* `TauCeti.PeriodicComplex.isHomotopicallyProjective_and_acyclic_iff`: a periodic complex is
-  contractible exactly when it is acyclic and homotopically projective.
-* `TauCeti.PeriodicComplex.IsHomotopicallyProjective.Qh_map_bijective`: the periodic Verdier
-  localization is bijective on morphisms out of a homotopically projective complex.
-* `TauCeti.PeriodicComplex.IsHomotopicallyProjective.quasiIso_iff`: between homotopically
+* {forward}`TauCeti.PeriodicComplex.isHomotopicallyProjective_iff_leftOrthogonal`: the definition as
+  left orthogonality to the acyclic objects of the periodic homotopy category.
+* {forward}`TauCeti.PeriodicComplex.isHomotopicallyProjective_and_acyclic_iff`: a periodic complex
+  is contractible exactly when it is acyclic and homotopically projective.
+* {forward}`TauCeti.PeriodicComplex.IsHomotopicallyProjective.Qh_map_bijective`: the periodic
+  Verdier localization is bijective on morphisms out of a homotopically projective complex.
+* {forward}`TauCeti.PeriodicComplex.IsHomotopicallyProjective.quasiIso_iff`: between homotopically
   projective complexes, quasi-isomorphisms are exactly the homotopy equivalences.
-* `TauCeti.PeriodicComplex.isHomotopicallyProjective_of_d_eq_zero`: a complex with projective
-  terms and zero differential is homotopically projective.
-* `TauCeti.PeriodicComplex.IsHomotopicallyProjective.of_splitting`: homotopically projective
-  complexes are closed under extensions that split in every degree.
-* `TauCeti.PeriodicComplex.nonempty_homotopy_zero_of_epi`: a morphism from a complex of
-  projectives to `L` is null-homotopic when `L` is covered by a contractible complex `Q` and
-  every morphism from the shift of the source to the kernel of `Q ⟶ L` is null-homotopic.
+* {forward}`TauCeti.PeriodicComplex.isHomotopicallyProjective_of_d_eq_zero`: a complex with
+  projective terms and zero differential is homotopically projective.
+* {forward}`TauCeti.PeriodicComplex.IsHomotopicallyProjective.of_splitting`: homotopically
+  projective complexes are closed under extensions that split in every degree.
+* {forward}`TauCeti.PeriodicComplex.nonempty_homotopy_zero_of_epi`: a morphism from a complex of
+  projectives to $`L` is null-homotopic when $`L` is covered by a contractible complex $`Q` and
+  every morphism from the shift of the source to the kernel of $`Q \longrightarrow L` is
+  null-homotopic.
 
 The proofs follow Joël Riou's treatment of K-projective complexes in
-`Mathlib.Algebra.Homology.HomotopyCategory.KProjective` and
-`Mathlib.Algebra.Homology.DerivedCategory.KProjective`.
+{module -checked}`Mathlib.Algebra.Homology.HomotopyCategory.KProjective` and
+{module -checked}`Mathlib.Algebra.Homology.DerivedCategory.KProjective`.
 
 ## References
 
-* T. Stai, *The triangulated hull of periodic complexes*, Mathematical Research Letters **25**
+* T. Stai, _The triangulated hull of periodic complexes_, Mathematical Research Letters *25*
   (2018), 199–236, Section 3.
-* N. Spaltenstein, *Resolutions of unbounded complexes*, Compositio Mathematica **65** (1988),
+* N. Spaltenstein, _Resolutions of unbounded complexes_, Compositio Mathematica *65* (1988),
   121–154.
 -/
 
@@ -76,9 +81,10 @@ open CategoryTheory CategoryTheory.Limits HomologicalComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C] {n : ℕ}
 
-/-- A cyclic cochain complex `K` is homotopically projective if every morphism from `K` to an
-acyclic cyclic complex is null-homotopic. This is the periodic analogue of Mathlib's
-`CochainComplex.IsKProjective`. -/
+/-- A cyclic cochain complex {lean}`K` is homotopically projective if every morphism from {lean}`K`
+to an acyclic cyclic complex is null-homotopic. This is the periodic analogue of Mathlib's
+{name (scope := "Mathlib.Algebra.Homology.HomotopyCategory.KProjective")}`CochainComplex.IsKProjective`.
+-/
 class IsHomotopicallyProjective (K : CochainComplex C (ZMod n)) : Prop where
   nonempty_homotopy_zero {L : CochainComplex C (ZMod n)} (f : K ⟶ L) :
     L.Acyclic → Nonempty (Homotopy f 0)
@@ -179,9 +185,10 @@ theorem IsHomotopicallyProjective.of_splitting (S : ShortComplex (CochainComplex
     (by simpa using IsHomotopicallyProjective.leftOrthogonal S.X₁)
     (by simpa using IsHomotopicallyProjective.leftOrthogonal S.X₃)
 
-/-- A morphism `f : K ⟶ L` from a periodic complex of projectives is null-homotopic as soon as
-`L` is the target of a degreewise epimorphism `π : Q ⟶ L` from a contractible complex such that
-every morphism `K⟦-1⟧ ⟶ ker π` is null-homotopic. -/
+/-- A morphism $`f : K \longrightarrow L` from a periodic complex of projectives is null-homotopic
+as soon as {lean}`L` is the target of a degreewise epimorphism $`\pi : Q \longrightarrow L` from a
+contractible complex such that every morphism $`K[-1] \longrightarrow \ker \pi` is null-homotopic.
+-/
 lemma nonempty_homotopy_zero_of_epi {K L Q : CochainComplex C (ZMod n)}
     [∀ i, Projective (K.X i)] (π : Q ⟶ L) [∀ i, Epi (π.f i)] (hQ : Homotopy (𝟙 Q) 0)
     (hN : ∀ u : K⟦(-1 : ℤ)⟧ ⟶ kernel π, Nonempty (Homotopy u 0)) (f : K ⟶ L) :

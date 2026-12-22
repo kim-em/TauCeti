@@ -7,21 +7,25 @@ module
 
 public import Mathlib.RingTheory.Coalgebra.TensorProduct
 public import TauCeti.Algebra.HopfAlgebra.Cointegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of cointegrals
 
-Let `H` and `K` be coalgebras with a distinguished element `1`. If `φ` and `ψ` are left cointegrals
-on `H` and `K`, then `a ⊗ b ↦ φ a * ψ b` is a left cointegral on `H ⊗ K`. For the coordinate rings
-of two affine groups this is the invariant linear form of the product group.
+Let $`H` and $`K` be coalgebras with a distinguished element $`1`. If $`\varphi` and $`\psi` are
+left cointegrals on $`H` and $`K`, then $`a \otimes b \mapsto \varphi(a) \cdot \psi(b)` is a left
+cointegral on $`H \otimes K`. For the coordinate rings of two affine groups this is the invariant
+linear form of the product group.
 
 ## Main results
 
-* `TauCeti.IsLeftCointegral.tensorProduct`: the product of two left cointegrals.
+* {forward}`TauCeti.IsLeftCointegral.tensorProduct`: the product of two left cointegrals.
 
 ## References
 
-* M. E. Sweedler, *Integrals for Hopf algebras*, Ann. of Math. 89 (1969), 323-335.
+* M. E. Sweedler, _Integrals for Hopf algebras_, Ann. of Math. 89 (1969), 323-335.
 -/
 
 public section

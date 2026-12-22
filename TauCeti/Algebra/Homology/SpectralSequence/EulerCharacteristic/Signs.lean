@@ -7,22 +7,26 @@ module
 
 public import Mathlib.Algebra.Homology.EulerCharacteristic
 public import TauCeti.Algebra.Homology.SpectralSequence.BidegreeAssignment
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euler characteristic signs for spectral sequence pages
 
 This file equips the standard cohomological and homological spectral sequence page shapes with the
-alternating total-degree signs `pq ↦ (-1)^(p + q)` (`ComplexShape.EulerCharSigns`), and constructs
-the alternating total-degree signs `pq ↦ (-1)^(A.deg pq)` induced on every page `r ≥ r₀` by a
-`TauCeti.BidegreeAssignment` (`TauCeti.BidegreeAssignment.eulerCharSigns`).
+alternating total-degree signs $`pq \mapsto (-1)^{p + q}` ({name}`ComplexShape.EulerCharSigns`), and
+constructs the alternating total-degree signs $`pq \mapsto (-1)^{\operatorname{deg}_A(pq)}` induced
+on every page $`r \ge r_0` by a {name}`TauCeti.BidegreeAssignment`
+({forward}`TauCeti.BidegreeAssignment.eulerCharSigns`).
 -/
 
 public section
 
 namespace TauCeti.BidegreeAssignment
 
-/-- The alternating signs `pq ↦ (-1)^(A.deg pq)` induced by a bidegree assignment on page `r`
-(`r₀ ≤ r`). -/
+/-- The alternating signs $`pq \mapsto (-1)^{\operatorname{deg}_A(pq)}` induced by a bidegree
+assignment on page {lean}`r` ($`r_0 \le r`). -/
 @[expose, instance_reducible]
 def eulerCharSigns {κ : Type*} {c : ℤ → ComplexShape κ} {r₀ : ℤ}
     (A : BidegreeAssignment c r₀) (r : ℤ) (hr : r₀ ≤ r) : (c r).EulerCharSigns where
@@ -39,8 +43,8 @@ end TauCeti.BidegreeAssignment
 
 namespace ComplexShape
 
-/-- Alternating total-degree signs `(p, q) ↦ (-1)^(p + q)` for the `r`th page shape
-`ComplexShape.up' (r, 1 - r)` of a cohomological spectral sequence. -/
+/-- Alternating total-degree signs $`(p, q) \mapsto (-1)^{p + q}` for the {lean}`r`th page shape
+{lean}`ComplexShape.up' (r, 1 - r)` of a cohomological spectral sequence. -/
 instance eulerCharSignsUp'Cohomological (r : ℤ) :
     (up' (⟨r, 1 - r⟩ : ℤ × ℤ)).EulerCharSigns :=
   (TauCeti.BidegreeAssignment.cohomological r).eulerCharSigns r le_rfl
@@ -49,8 +53,8 @@ instance eulerCharSignsUp'Cohomological (r : ℤ) :
 lemma eulerCharSignsUp'Cohomological_χ (r : ℤ) (pq : ℤ × ℤ) :
     (up' (⟨r, 1 - r⟩ : ℤ × ℤ)).χ pq = (pq.1 + pq.2).negOnePow := by rfl
 
-/-- Alternating total-degree signs `(p, q) ↦ (-1)^(p + q)` for the `r`th page shape
-`ComplexShape.up' (-r, r - 1)` of a homological spectral sequence. -/
+/-- Alternating total-degree signs $`(p, q) \mapsto (-1)^{p + q}` for the {lean}`r`th page shape
+{lean}`ComplexShape.up' (-r, r - 1)` of a homological spectral sequence. -/
 instance eulerCharSignsUp'Homological (r : ℤ) :
     (up' (⟨-r, r - 1⟩ : ℤ × ℤ)).EulerCharSigns :=
   (TauCeti.BidegreeAssignment.homological r).eulerCharSigns r le_rfl
@@ -65,8 +69,8 @@ lemma eulerCharSignsUp'Homological_χ (r : ℤ) (pq : ℤ × ℤ) :
     le_rfl, TauCeti.BidegreeAssignment.homological_deg, sub_eq_add_neg, ← neg_add,
     Int.negOnePow_neg]
 
-/-- Alternating total-degree signs `(p, q) ↦ (-1)^(p + q)` for the `r`th page shape
-`ComplexShape.spectralSequenceNat (r, 1 - r)` of a first-quadrant cohomological spectral
+/-- Alternating total-degree signs $`(p, q) \mapsto (-1)^{p + q}` for the {lean}`r`th page shape
+{lean}`ComplexShape.spectralSequenceNat (r, 1 - r)` of a first-quadrant cohomological spectral
 sequence. -/
 instance eulerCharSignsSpectralSequenceNatCohomological (r : ℤ) :
     (spectralSequenceNat ⟨r, 1 - r⟩).EulerCharSigns :=
@@ -76,8 +80,8 @@ instance eulerCharSignsSpectralSequenceNatCohomological (r : ℤ) :
 lemma eulerCharSignsSpectralSequenceNatCohomological_χ (r : ℤ) (pq : ℕ × ℕ) :
     (spectralSequenceNat ⟨r, 1 - r⟩).χ pq = ((pq.1 : ℤ) + (pq.2 : ℤ)).negOnePow := by rfl
 
-/-- Alternating total-degree signs `(p, q) ↦ (-1)^(p + q)` for the `r`th page shape
-`ComplexShape.spectralSequenceNat (-r, r - 1)` of a first-quadrant homological spectral
+/-- Alternating total-degree signs $`(p, q) \mapsto (-1)^{p + q}` for the {lean}`r`th page shape
+{lean}`ComplexShape.spectralSequenceNat (-r, r - 1)` of a first-quadrant homological spectral
 sequence. -/
 instance eulerCharSignsSpectralSequenceNatHomological (r : ℤ) :
     (spectralSequenceNat ⟨-r, r - 1⟩).EulerCharSigns :=
@@ -93,9 +97,9 @@ lemma eulerCharSignsSpectralSequenceNatHomological_χ (r : ℤ) (pq : ℕ × ℕ
       (TauCeti.BidegreeAssignment.homologicalNat r) r le_rfl,
     TauCeti.BidegreeAssignment.homologicalNat_deg, sub_eq_add_neg, ← neg_add, Int.negOnePow_neg]
 
-/-- Alternating total-degree signs `(p, q) ↦ (-1)^(p + q)` for the `r`th page shape
-`ComplexShape.spectralSequenceFin l (r, 1 - r)` of a cohomological spectral sequence on `l`
-rows. -/
+/-- Alternating total-degree signs $`(p, q) \mapsto (-1)^{p + q}` for the {lean}`r`th page shape
+{lean}`ComplexShape.spectralSequenceFin l (r, 1 - r)` of a cohomological spectral sequence on
+{lean}`l` rows. -/
 instance eulerCharSignsSpectralSequenceFinCohomological (l : ℕ) (r : ℤ) :
     (spectralSequenceFin l ⟨r, 1 - r⟩).EulerCharSigns :=
   (TauCeti.BidegreeAssignment.cohomologicalFin l r).eulerCharSigns r le_rfl

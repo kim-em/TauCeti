@@ -7,53 +7,60 @@ module
 
 public import TauCeti.Algebra.Homology.ModuleCat.Basic
 public import TauCeti.Algebra.Homology.ShortComplex.ShortExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connecting maps and boundary preimages in short exact sequences of complexes of modules
 
-Let `0 ⟶ S.X₁ ⟶ S.X₂ ⟶ S.X₃ ⟶ 0` be a short exact sequence of homological complexes of modules,
-and let `c.Rel i j`. When `S.X₃` is not exact in degree `i`, the image of the boundary map from
-`LinearMap.range (S.X₁.d i j).hom` into `LinearMap.range (S.X₂.d i j).hom` can be smaller than the
-kernel of the boundary map onto `LinearMap.range (S.X₃.d i j).hom`, with the discrepancy measured by
-`LinearMap.range (hS.δ i j hij).hom`: an element of `S.X₁.X j` whose image in `S.X₂.X j` is a
-boundary is a cycle of `S.X₁`, and its homology class is the image under the connecting map
-`hS.δ i j hij` of a homology class in `S.X₃.homology i`. Consequently the preimage
-`(LinearMap.range (S.X₂.d i j).hom).comap (S.f.f j).hom` sits in two short exact sequences of
-`R`-modules:
+Let $`0 \to X_1 \to X_2 \to X_3 \to 0` be a short exact sequence of homological complexes of
+modules, and let $`i` and $`j` be related in the complex shape $`c`. When $`X_3` is not exact in
+degree $`i`, the image of the boundary map from $`\operatorname{range}(d^{X_1}_{i,j})` into
+$`\operatorname{range}(d^{X_2}_{i,j})` can be smaller than the kernel of the boundary map onto
+$`\operatorname{range}(d^{X_3}_{i,j})`, with the discrepancy measured by
+$`\operatorname{range}(\delta_{i,j})`: an element of $`(X_1)_j` whose image in $`(X_2)_j` is a
+boundary is a cycle of $`X_1`, and its homology class is the image under the connecting map
+$`\delta_{i,j}` of a homology class in $`H_i(X_3)`. Consequently the preimage
+$`\operatorname{comap}(f_j, \operatorname{range}(d^{X_2}_{i,j}))` sits in two short exact sequences
+of $`R`-modules:
 
-* `0 → range (S.X₁.d i j) → comap (S.f.f j) (range (S.X₂.d i j)) → range (hS.δ i j hij) → 0`
-  (`CategoryTheory.ShortComplex.ShortExact.exact_inclusion_comapRangeHomologyClass`,
-  `CategoryTheory.ShortComplex.ShortExact.comapRangeHomologyClass_surjective`);
-* `0 → comap (S.f.f j) (range (S.X₂.d i j)) → range (S.X₂.d i j) → range (S.X₃.d i j) → 0`
-  (`HomologicalComplex.Hom.exact_comapBoundaryMap_boundaryMap`,
-  `HomologicalComplex.Hom.boundaryMap_surjective`).
+* $`0 \to \operatorname{range}(d^{X_1}_{i,j}) \to \operatorname{comap}(f_j, \operatorname{range}(d^{X_2}_{i,j})) \to \operatorname{range}(\delta_{i,j}) \to 0`
+  ({forward}`CategoryTheory.ShortComplex.ShortExact.exact_inclusion_comapRangeHomologyClass`,
+  {forward}`CategoryTheory.ShortComplex.ShortExact.comapRangeHomologyClass_surjective`);
+* $`0 \to \operatorname{comap}(f_j, \operatorname{range}(d^{X_2}_{i,j})) \to \operatorname{range}(d^{X_2}_{i,j}) \to \operatorname{range}(d^{X_3}_{i,j}) \to 0`
+  ({name}`HomologicalComplex.Hom.exact_comapBoundaryMap_boundaryMap`,
+  {name}`HomologicalComplex.Hom.boundaryMap_surjective`).
 
-These two short exact sequences decompose the boundaries of `S.X₂` in Milnor's multiplicativity
+These two short exact sequences decompose the boundaries of $`X_2` in Milnor's multiplicativity
 formula for Reidemeister torsion with homology bases. From the long exact homology sequence,
-surjectivity of `Hᵢ(S.g)`, vanishing of `hS.δ i j hij`, and injectivity of `Hⱼ(S.f)` are all
-equivalent (`CategoryTheory.ShortComplex.ShortExact.homologyMap_g_surjective_iff_δ_eq_zero`,
-`CategoryTheory.ShortComplex.ShortExact.homologyMap_f_injective_iff_δ_eq_zero`,
-`CategoryTheory.ShortComplex.ShortExact.homologyMap_f_injective_iff_homologyMap_g_surjective`).
+surjectivity of $`H_i(g)`, vanishing of $`\delta_{i,j}`, and injectivity of $`H_j(f)` are all
+equivalent
+({forward}`CategoryTheory.ShortComplex.ShortExact.homologyMap_g_surjective_iff_δ_eq_zero`,
+{forward}`CategoryTheory.ShortComplex.ShortExact.homologyMap_f_injective_iff_δ_eq_zero`,
+{forward}`CategoryTheory.ShortComplex.ShortExact.homologyMap_f_injective_iff_homologyMap_g_surjective`).
 
-For maps `φ : X ⟶ Y` and `ψ : Y ⟶ Z` of complexes of modules with `ψ` a monomorphism, the short
-exact sequence `cokernel φ ⟶ cokernel (φ ≫ ψ) ⟶ cokernel ψ`
-(`TauCeti.cokernelCompSequence_shortExact`) also has a connecting map on
-homology, computed on classes of elements in `TauCeti.exists_δ_cokernelCompSequence_eq`.
+For maps $`\varphi : X \longrightarrow Y` and $`\psi : Y \longrightarrow Z` of complexes of modules
+with $`\psi` a monomorphism, the short exact sequence
+$`\operatorname{cokernel}(\varphi) \longrightarrow \operatorname{cokernel}(\varphi \gg \psi) \longrightarrow \operatorname{cokernel}(\psi)`
+({name}`TauCeti.cokernelCompSequence_shortExact`) also has a connecting map on homology, computed on
+classes of elements in {forward}`TauCeti.exists_δ_cokernelCompSequence_eq`.
 
 ## Main declarations
 
-* `CategoryTheory.ShortComplex.ShortExact.comapRangeHomologyClass`,
-  `CategoryTheory.ShortComplex.ShortExact.exact_inclusion_comapRangeHomologyClass`,
-  `CategoryTheory.ShortComplex.ShortExact.comapRangeHomologyClass_surjective`: the homology class
-  map from the preimage of the boundaries of `S.X₂` onto the image of the connecting map, with
-  kernel the boundaries of `S.X₁`.
-* `CategoryTheory.ShortComplex.ShortExact.homologyMap_g_surjective_iff_δ_eq_zero`,
-  `CategoryTheory.ShortComplex.ShortExact.homologyMap_f_injective_iff_δ_eq_zero`,
-  `CategoryTheory.ShortComplex.ShortExact.homologyMap_f_injective_iff_homologyMap_g_surjective`:
-  equivalences between surjectivity of `Hᵢ(S.g)`, vanishing of `hS.δ i j hij`, and injectivity of
-  `Hⱼ(S.f)`.
-* `TauCeti.exists_δ_cokernelCompSequence_eq`: the connecting map of
-  `cokernel φ ⟶ cokernel (φ ≫ ψ) ⟶ cokernel ψ` on classes of elements.
+* {forward}`CategoryTheory.ShortComplex.ShortExact.comapRangeHomologyClass`,
+  {forward}`CategoryTheory.ShortComplex.ShortExact.exact_inclusion_comapRangeHomologyClass`,
+  {forward}`CategoryTheory.ShortComplex.ShortExact.comapRangeHomologyClass_surjective`: the homology
+  class map from the preimage of the boundaries of $`X_2` onto the image of the connecting map, with
+  kernel the boundaries of $`X_1`.
+* {forward}`CategoryTheory.ShortComplex.ShortExact.homologyMap_g_surjective_iff_δ_eq_zero`,
+  {forward}`CategoryTheory.ShortComplex.ShortExact.homologyMap_f_injective_iff_δ_eq_zero`,
+  {forward}`CategoryTheory.ShortComplex.ShortExact.homologyMap_f_injective_iff_homologyMap_g_surjective`:
+  equivalences between surjectivity of $`H_i(g)`, vanishing of $`\delta_{i,j}`, and injectivity of
+  $`H_j(f)`.
+* {forward}`TauCeti.exists_δ_cokernelCompSequence_eq`: the connecting map of
+  $`\operatorname{cokernel}(\varphi) \longrightarrow \operatorname{cokernel}(\varphi \gg \psi) \longrightarrow \operatorname{cokernel}(\psi)`
+  on classes of elements.
 -/
 
 public section
@@ -66,8 +73,8 @@ variable {R : Type*} [Ring R] {ι : Type*} {c : ComplexShape ι}
   {S : ShortComplex (HomologicalComplex (ModuleCat R) c)} (hS : S.ShortExact)
 
 include hS in
-/-- Every element of `S.X₁.X j` whose image in `S.X₂.X j` lies in the image of `S.X₂.d i j` is
-killed by every outgoing differential of `S.X₁`. -/
+/-- Every element of {lean}`S.X₁.X j` whose image in {lean}`S.X₂.X j` lies in the image of
+{lean}`S.X₂.d i j` is killed by every outgoing differential of {lean}`S.X₁`. -/
 theorem d_apply_eq_zero_of_mem_comap_range_d {i j : ι}
     (z : (LinearMap.range (S.X₂.d i j).hom).comap (S.f.f j).hom) (k : ι) :
     S.X₁.d j k ((Submodule.subtype _) z) = 0 := by
@@ -75,8 +82,9 @@ theorem d_apply_eq_zero_of_mem_comap_range_d {i j : ι}
   exact hS.d_eq_zero_of_f_eq_d_apply i j x₂ z.val hx₂.symm k
 
 include hS in
-/-- The homology class in `S.X₁.homology j` of an element of `S.X₁.X j` whose image in `S.X₂.X j`
-is a boundary from degree `i` lies in the image of the connecting map `hS.δ i j hij`. -/
+/-- The homology class in {lean}`S.X₁.homology j` of an element of {lean}`S.X₁.X j` whose image in
+{lean}`S.X₂.X j` is a boundary from degree {lean}`i` lies in the image of the connecting map
+{lean}`hS.δ i j hij`. -/
 theorem moduleCatHomologyClass_mem_range_δ {i j : ι} (hij : c.Rel i j)
     (z : (LinearMap.range (S.X₂.d i j).hom).comap (S.f.f j).hom) :
     S.X₁.moduleCatHomologyClass rfl (Submodule.subtype _)
@@ -95,8 +103,9 @@ theorem moduleCatHomologyClass_mem_range_δ {i j : ι} (hij : c.Rel i j)
     (S.X₃.iCycles_moduleCatCyclesMk i _ j (c.next_eq' hij) hd₃).symm _
     ((congrArg (S.f.f j).hom (S.X₁.iCycles_moduleCatCyclesMk j _ _ rfl _)).trans hx₂.symm)
 
-/-- The linear map sending an element of `S.X₁.X j` whose image in `S.X₂.X j` is a boundary from
-degree `i` to its homology class in `LinearMap.range (hS.δ i j hij).hom`. -/
+/-- The linear map sending an element of {lean}`S.X₁.X j` whose image in {lean}`S.X₂.X j` is a
+boundary from degree {lean}`i` to its homology class in {lean}`LinearMap.range (hS.δ i j hij).hom`.
+-/
 noncomputable def comapRangeHomologyClass {i j : ι} (hij : c.Rel i j) :
     (LinearMap.range (S.X₂.d i j).hom).comap (S.f.f j).hom →ₗ[R]
       LinearMap.range (hS.δ i j hij).hom :=
@@ -104,8 +113,8 @@ noncomputable def comapRangeHomologyClass {i j : ι} (hij : c.Rel i j) :
     fun w ↦ hS.d_apply_eq_zero_of_mem_comap_range_d w (c.next j)).codRestrict
     (LinearMap.range (hS.δ i j hij).hom) (hS.moduleCatHomologyClass_mem_range_δ hij)
 
-/-- The underlying homology class of `hS.comapRangeHomologyClass hij z` is the class of `z` as a
-cycle of `S.X₁`. -/
+/-- The underlying homology class of {lean}`hS.comapRangeHomologyClass hij z` is the class of
+{lean}`z` as a cycle of {lean}`S.X₁`. -/
 theorem coe_comapRangeHomologyClass {i j : ι} (hij : c.Rel i j)
     (z : (LinearMap.range (S.X₂.d i j).hom).comap (S.f.f j).hom) :
     (hS.comapRangeHomologyClass hij z : S.X₁.homology j) =
@@ -113,8 +122,8 @@ theorem coe_comapRangeHomologyClass {i j : ι} (hij : c.Rel i j)
         (hS.d_apply_eq_zero_of_mem_comap_range_d z (c.next j))) :=
   S.X₁.moduleCatHomologyClass_apply rfl _ _ z
 
-/-- Evaluating `hS.comapRangeHomologyClass hij` on the underlying element of a cycle `z₁` of `S.X₁`
-gives `(S.X₁.homologyπ j).hom z₁`. -/
+/-- Evaluating {lean}`hS.comapRangeHomologyClass hij` on the underlying element of a cycle
+{lean}`z₁` of {lean}`S.X₁` gives {lean}`(S.X₁.homologyπ j).hom z₁`. -/
 @[simp]
 theorem coe_comapRangeHomologyClass_iCycles {i j : ι} (hij : c.Rel i j) (z₁ : S.X₁.cycles j)
     (hz₁ : (S.X₁.iCycles j).hom z₁ ∈ (LinearMap.range (S.X₂.d i j).hom).comap (S.f.f j).hom) :
@@ -124,8 +133,9 @@ theorem coe_comapRangeHomologyClass_iCycles {i j : ι} (hij : c.Rel i j) (z₁ :
   congr 1
   exact S.X₁.moduleCat_iCycles_injective j (S.X₁.iCycles_moduleCatCyclesMk j _ _ rfl _)
 
-/-- The inclusion of the boundaries of `S.X₁` into the preimage of the boundaries of `S.X₂` and the
-homology class map `hS.comapRangeHomologyClass hij` form an exact pair. -/
+/-- The inclusion of the boundaries of {lean}`S.X₁` into the preimage of the boundaries of
+{lean}`S.X₂` and the homology class map {lean}`hS.comapRangeHomologyClass hij` form an exact pair.
+-/
 theorem exact_inclusion_comapRangeHomologyClass {i j : ι} (hij : c.Rel i j) :
     Function.Exact (Submodule.inclusion (S.f.range_d_le_comap_range_d i j))
       (hS.comapRangeHomologyClass hij) := by
@@ -135,8 +145,9 @@ theorem exact_inclusion_comapRangeHomologyClass {i j : ι} (hij : c.Rel i j) :
   exact ⟨fun ⟨y, hy⟩ ↦ ⟨⟨(S.X₁.d i j).hom y, y, rfl⟩, Subtype.ext hy⟩,
     fun ⟨⟨_, y, rfl⟩, hy⟩ ↦ ⟨y, congrArg Subtype.val hy⟩⟩
 
-/-- Every element in the image of the connecting map `hS.δ i j hij` is the homology class of an
-element of `S.X₁.X j` whose image in `S.X₂.X j` is a boundary from degree `i`. -/
+/-- Every element in the image of the connecting map {lean}`hS.δ i j hij` is the homology class of
+an element of {lean}`S.X₁.X j` whose image in {lean}`S.X₂.X j` is a boundary from degree {lean}`i`.
+-/
 theorem comapRangeHomologyClass_surjective {i j : ι} (hij : c.Rel i j) :
     Function.Surjective (hS.comapRangeHomologyClass hij) := by
   rintro ⟨_, x₃, rfl⟩
@@ -145,23 +156,25 @@ theorem comapRangeHomologyClass_surjective {i j : ι} (hij : c.Rel i j) :
   exact ⟨⟨(S.X₁.iCycles j).hom z₁, x₂, hx₂⟩,
     Subtype.ext ((hS.coe_comapRangeHomologyClass_iCycles hij z₁ ⟨x₂, hx₂⟩).trans hz₁)⟩
 
-/-- In a short exact sequence of complexes of modules, for `c.Rel i j`, the induced map `Hᵢ(S.g)`
-on homology is surjective if and only if the connecting morphism `hS.δ i j hij` vanishes. -/
+/-- In a short exact sequence of complexes of modules, for {lean}`c.Rel i j`, the induced map
+$`H_i(g)` on homology is surjective if and only if the connecting morphism {lean}`hS.δ i j hij`
+vanishes. -/
 theorem homologyMap_g_surjective_iff_δ_eq_zero {i j : ι} (hij : c.Rel i j) :
     Function.Surjective (HomologicalComplex.homologyMap S.g i).hom ↔ hS.δ i j hij = 0 := by
   rw [← ModuleCat.epi_iff_surjective]
   exact (hS.homology_exact₃ i j hij).epi_f_iff
 
-/-- In a short exact sequence of complexes of modules, for `c.Rel i j`, the induced map `Hⱼ(S.f)`
-on homology is injective if and only if the connecting morphism `hS.δ i j hij` vanishes. -/
+/-- In a short exact sequence of complexes of modules, for {lean}`c.Rel i j`, the induced map
+$`H_j(f)` on homology is injective if and only if the connecting morphism {lean}`hS.δ i j hij`
+vanishes. -/
 theorem homologyMap_f_injective_iff_δ_eq_zero {i j : ι} (hij : c.Rel i j) :
     Function.Injective (HomologicalComplex.homologyMap S.f j).hom ↔ hS.δ i j hij = 0 := by
   rw [← ModuleCat.mono_iff_injective]
   exact (hS.homology_exact₁ i j hij).mono_g_iff
 
 include hS in
-/-- In a short exact sequence of complexes of modules, for `c.Rel i j`, the induced map `Hⱼ(S.f)`
-on homology is injective if and only if `Hᵢ(S.g)` is surjective. -/
+/-- In a short exact sequence of complexes of modules, for {lean}`c.Rel i j`, the induced map
+$`H_j(f)` on homology is injective if and only if $`H_i(g)` is surjective. -/
 theorem homologyMap_f_injective_iff_homologyMap_g_surjective {i j : ι} (hij : c.Rel i j) :
     Function.Injective (HomologicalComplex.homologyMap S.f j).hom ↔
       Function.Surjective (HomologicalComplex.homologyMap S.g i).hom :=
@@ -174,12 +187,14 @@ namespace TauCeti
 
 universe w
 
-/-- **The connecting map of the cokernel sequence of a composite, on classes.** Let `φ : X ⟶ Y` and
-`ψ : Y ⟶ Z` be maps of complexes of modules, `ψ` a monomorphism, `s` an element of `Z` in degree
-`n` and `t` an element of `Y` in degree `n + 1` with `ψ t = d s`, such that the image of `s` in
-`cokernel ψ` is a cycle `x`. Then the image of `t` in `cokernel φ` is a cycle, and it represents
-the image of the class of `x` under the connecting map of
-`cokernel φ ⟶ cokernel (φ ≫ ψ) ⟶ cokernel ψ`. -/
+/-- *The connecting map of the cokernel sequence of a composite, on classes.* Let
+$`\varphi : X \longrightarrow Y` and $`\psi : Y \longrightarrow Z` be maps of complexes of modules,
+{lean}`ψ` a monomorphism, {lean}`s` an element of {lean}`Z` in degree {lean}`n` and {lean}`t` an
+element of {lean}`Y` in degree $`n + 1` with $`\psi t = d s`, such that the image of {lean}`s` in
+{lean}`cokernel ψ` is a cycle {lean}`x`. Then the image of {lean}`t` in {lean}`cokernel φ` is a
+cycle, and it represents the image of the class of {lean}`x` under the connecting map of
+$`\operatorname{cokernel}(\varphi) \longrightarrow \operatorname{cokernel}(\varphi \gg \psi) \longrightarrow \operatorname{cokernel}(\psi)`.
+-/
 theorem exists_δ_cokernelCompSequence_eq {R : Type*} [Ring R]
     {X Y Z : CochainComplex (ModuleCat.{w} R) ℤ} (φ : X ⟶ Y) (ψ : Y ⟶ Z) [Mono ψ] (n : ℤ)
     (s : Z.X n) (t : Y.X (n + 1)) (hst : (ψ.f (n + 1)).hom t = (Z.d n (n + 1)).hom s)

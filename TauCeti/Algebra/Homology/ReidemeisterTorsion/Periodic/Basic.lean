@@ -15,135 +15,151 @@ public import TauCeti.Algebra.Homology.Periodic.Shift
 public import TauCeti.Algebra.Homology.ReidemeisterTorsion.Basic
 import TauCeti.Algebra.Homology.ShortComplex.Splitting
 import TauCeti.LinearAlgebra.Determinant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The torsion of a based two-periodic complex over a field
 
-A two-periodic complex `C` over a field `F` is a complex for the shape `ComplexShape.up (ZMod 2)`:
-an even space `C₀`, an odd space `C₁`, and differentials `d₀ : C₀ → C₁` and `d₁ : C₁ → C₀` with
-`d₁ d₀ = 0` and `d₀ d₁ = 0`. Fix an ordered basis `c i : Basis (Fin (n i)) F (C.X i)` of each of
-the two spaces. Write `B₀ ⊆ C₀` and `B₁ ⊆ C₁` for the boundaries, the images of `d₁` and `d₀`.
+A two-periodic complex $`C` over a field $`F` is a complex for the shape
+{lean}`ComplexShape.up (ZMod 2)`: an even space $`C_0`, an odd space $`C_1`, and differentials
+$`d_0 : C_0 \to C_1` and $`d_1 : C_1 \to C_0` with $`d_1 d_0 = 0` and $`d_0 d_1 = 0`. Fix an ordered
+basis $`c_i : \operatorname{Basis}(\operatorname{Fin}(n_i), F, C_i)` of each of the two spaces.
+Write $`B_0 \subseteq C_0` and $`B_1 \subseteq C_1` for the boundaries, the images of $`d_1` and
+$`d_0`.
 
-When `C` is acyclic, in each degree `j` the sequence `0 → Bⱼ → Cⱼ → Bⱼ₊₁ → 0` is short exact, so
-a basis `bⱼ` of `Bⱼ` followed by lifts `sⱼ` of a basis `bⱼ₊₁` of `Bⱼ₊₁` is an ordered basis of
-`Cⱼ`. Its determinant with respect to `c j` is the *bracket* `[bⱼ sⱼ / cⱼ]`
-(`HomologicalComplex.torsionBracket`, shared with the torsion of `ℤ`-graded complexes), and the
-torsion of `C` is
+When $`C` is acyclic, in each degree $`j` the sequence $`0 \to B_j \to C_j \to B_{j+1} \to 0` is
+short exact, so a basis $`b_j` of $`B_j` followed by lifts $`s_j` of a basis $`b_{j+1}` of
+$`B_{j+1}` is an ordered basis of $`C_j`. Its determinant with respect to $`c_j` is the _bracket_
+$`[b_j s_j / c_j]` ({name}`HomologicalComplex.torsionBracket`, shared with the torsion of
+$`\mathbb{Z}`-graded complexes), and the torsion of $`C` is
 
-`τ(C) = [b₁ s₁ / c₁] · [b₀ s₀ / c₀]⁻¹`
+$`\tau(C) = [b_1 s_1 / c_1] \cdot [b_0 s_0 / c_0]^{-1}`
 
-(`HomologicalComplex.parityTorsion`), the odd bracket over the even one; it is `0` when `C` is not
-acyclic. The product does not depend on the boundary bases nor on the lifts
-(`HomologicalComplex.parityTorsion_eq`): the lifts do not change the brackets, and changing `b₀`
-or `b₁` multiplies both brackets by the same determinant, because each boundary space appears in
-both degrees. Unlike the torsion of a `ℤ`-graded complex, no boundedness condition is needed.
+({forward}`HomologicalComplex.parityTorsion`), the odd bracket over the even one; it is $`0` when
+$`C` is not acyclic. The product does not depend on the boundary bases nor on the lifts
+({forward}`HomologicalComplex.parityTorsion_eq`): the lifts do not change the brackets, and changing
+$`b_0` or $`b_1` multiplies both brackets by the same determinant, because each boundary space
+appears in both degrees. Unlike the torsion of a $`\mathbb{Z}`-graded complex, no boundedness
+condition is needed.
 
-The normalization is that of the `ℤ`-graded torsion
-`HomologicalComplex.reidemeisterTorsion`, in which the bracket of degree `i` carries the exponent
-`(-1) ^ (i + 1)`. An acyclic complex with `d₀ = 0` has torsion the inverse of the determinant of
-`d₁ : C₁ → C₀` (`HomologicalComplex.parityTorsion_of_d_zero_one`); for instance multiplication by
-`a ≠ 0` on `F`, from the odd to the even degree, has torsion `a⁻¹`. Dually, an acyclic complex with
-`d₁ = 0` has torsion the determinant of `d₀` (`HomologicalComplex.parityTorsion_of_d_one_zero`),
-and the zero complex has torsion `1` (`HomologicalComplex.parityTorsion_eq_one`). A complex
-that is not acyclic has torsion `0`, and the torsion of an acyclic complex is nonzero
-(`HomologicalComplex.parityTorsion_eq_zero_iff`). In particular the torsion is `0` when the even and
-odd bases have different sizes (`HomologicalComplex.parityTorsion_eq_zero_of_ne`). Acyclicity
-only depends on dimensions: two based complexes with bases of the same lengths, whose boundaries
-`B₀` and `B₁` have the same total dimension, are acyclic together
-(`HomologicalComplex.acyclic_iff_of_finrank_range_add_eq`).
+The normalization is that of the $`\mathbb{Z}`-graded torsion
+{name}`HomologicalComplex.reidemeisterTorsion`, in which the bracket of degree $`i` carries the
+exponent $`(-1)^{i + 1}`. An acyclic complex with $`d_0 = 0` has torsion the inverse of the
+determinant of $`d_1 : C_1 \to C_0` ({forward}`HomologicalComplex.parityTorsion_of_d_zero_one`); for
+instance multiplication by $`a \ne 0` on $`F`, from the odd to the even degree, has torsion
+$`a^{-1}`. Dually, an acyclic complex with $`d_1 = 0` has torsion the determinant of $`d_0`
+({forward}`HomologicalComplex.parityTorsion_of_d_one_zero`), and the zero complex has torsion $`1`
+({forward}`HomologicalComplex.parityTorsion_eq_one`). A complex that is not acyclic has torsion
+$`0`, and the torsion of an acyclic complex is nonzero
+({forward}`HomologicalComplex.parityTorsion_eq_zero_iff`). In particular the torsion is $`0` when
+the even and odd bases have different sizes
+({forward}`HomologicalComplex.parityTorsion_eq_zero_of_ne`). Acyclicity only depends on dimensions:
+two based complexes with bases of the same lengths, whose boundaries $`B_0` and $`B_1` have the same
+total dimension, are acyclic together
+({forward}`HomologicalComplex.acyclic_iff_of_finrank_range_add_eq`).
 
-Replacing the bases `c i` by `c' i` multiplies the torsion by `[c'₀ / c₀] · [c'₁ / c₁]⁻¹`, where
-`[c'ᵢ / cᵢ]` is the determinant of `c' i` with respect to `c i`
-(`HomologicalComplex.parityTorsion_eq_mul_det`). In particular reordering the bases multiplies the
-torsion by a sign, and rescaling the basis vectors by units multiplies it by a monomial in those
-units; these are the ambiguities of torsion invariants defined from bases chosen up to signs and
-deck transformations.
+Replacing the bases $`c_i` by $`c'_i` multiplies the torsion by
+$`[c'_0 / c_0] \cdot [c'_1 / c_1]^{-1}`, where $`[c'_i / c_i]` is the determinant of $`c'_i` with
+respect to $`c_i` ({forward}`HomologicalComplex.parityTorsion_eq_mul_det`). In particular reordering
+the bases multiplies the torsion by a sign, and rescaling the basis vectors by units multiplies it
+by a monomial in those units; these are the ambiguities of torsion invariants defined from bases
+chosen up to signs and deck transformations.
 
-Linear equivalences `e₀ : C₀ ≃ D₀` and `e₁ : C₁ ≃ D₁` intertwining the differentials of `C` and of
-another complex `D` up to a nonzero scalar `u` transport the torsion:
-`τ(D, e c) = τ(C, c) · u ^ q / u ^ p`, where `p` and `q` are the ranks of `d₁ : C₁ → C₀` and
-`d₀ : C₀ → C₁` (`HomologicalComplex.parityTorsion_eq_mul_of_linearEquiv`). In particular the
-torsion is invariant under isomorphisms of based complexes (`HomologicalComplex.parityTorsion_map`).
-Combined with the basis-change formula, for an isomorphism `e : C ≅ D` and arbitrary bases `c' i`
-of `D`, if `Aᵢ` is the matrix of `eᵢ : Cᵢ → Dᵢ` in the bases `c i` and `c' i`, then
-`τ(C, c) = τ(D, c') · det (A₀) · det (A₁)⁻¹`
-(`HomologicalComplex.parityTorsion_eq_mul_det_toMatrix`).
-If instead the equivalences exchange the parities, `e₀ : C₁ ≃ D₀` and `e₁ : C₀ ≃ D₁`, the odd
-bracket of `D` is the even bracket of `C` and conversely, so the torsion is inverted:
-`τ(D, e c) = τ(C, c)⁻¹ · u ^ p / u ^ q`
-(`HomologicalComplex.parityTorsion_eq_inv_mul_of_linearEquiv`). The shift `C⟦k⟧`, whose term in
-degree `i` is `Cᵢ₊ₖ` and whose differentials are multiplied by `(-1) ^ k`, is of the first kind for
-even `k` and of the second kind for odd `k`. Hence an even shift does not change the torsion
-(`HomologicalComplex.parityTorsion_shift_of_even`), and an odd shift, such as the parity shift
-`C⟦1⟧` exchanging the even and odd terms, turns it into `(-1) ^ n₀ · τ(C, c)⁻¹`, where `n₀` is the
-dimension of `C₀` (`HomologicalComplex.parityTorsion_shift_of_odd`).
+Linear equivalences $`e_0 : C_0 \simeq D_0` and $`e_1 : C_1 \simeq D_1` intertwining the
+differentials of $`C` and of another complex $`D` up to a nonzero scalar $`u` transport the torsion:
+$`\tau(D, e c) = \tau(C, c) \cdot u^q / u^p`, where $`p` and $`q` are the ranks of
+$`d_1 : C_1 \to C_0` and $`d_0 : C_0 \to C_1`
+({forward}`HomologicalComplex.parityTorsion_eq_mul_of_linearEquiv`). In particular the torsion is
+invariant under isomorphisms of based complexes ({forward}`HomologicalComplex.parityTorsion_map`).
+Combined with the basis-change formula, for an isomorphism $`e : C \cong D` and arbitrary bases
+$`c'_i` of $`D`, if $`A_i` is the matrix of $`e_i : C_i \to D_i` in the bases $`c_i` and $`c'_i`,
+then $`\tau(C, c) = \tau(D, c') \cdot \det (A_0) \cdot \det (A_1)^{-1}`
+({forward}`HomologicalComplex.parityTorsion_eq_mul_det_toMatrix`). If instead the equivalences
+exchange the parities, $`e_0 : C_1 \simeq D_0` and $`e_1 : C_0 \simeq D_1`, the odd bracket of $`D`
+is the even bracket of $`C` and conversely, so the torsion is inverted:
+$`\tau(D, e c) = \tau(C, c)^{-1} \cdot u^p / u^q`
+({forward}`HomologicalComplex.parityTorsion_eq_inv_mul_of_linearEquiv`). The shift $`C[\![k]\!]`,
+whose term in degree $`i` is $`C_{i+k}` and whose differentials are multiplied by $`(-1)^k`, is of
+the first kind for even $`k` and of the second kind for odd $`k`. Hence an even shift does not
+change the torsion ({forward}`HomologicalComplex.parityTorsion_shift_of_even`), and an odd shift,
+such as the parity shift $`C[\![1]\!]` exchanging the even and odd terms, turns it into
+$`(-1)^n_0 \cdot \tau(C, c)^{-1}`, where $`n_0` is the dimension of $`C_0`
+({forward}`HomologicalComplex.parityTorsion_shift_of_odd`).
 
 The torsion is multiplicative in short exact sequences
-(`HomologicalComplex.parityTorsion_eq_mul_of_shortExact`), as for `ℤ`-graded complexes: if
-`0 → C₁ → C₂ → C₃ → 0` is a short exact sequence of two-periodic complexes with `C₁` and `C₃`
-acyclic, and the bases of `C₂` are the images of the bases of `C₁` followed by lifts of the bases of
-`C₃`, then `τ(C₂) = ε · τ(C₁) · τ(C₃)`, where
-`ε = (-1) ^ (dim B₃,₁ · dim B₁,₀ + dim B₃,₀ · dim B₁,₁)` is the sign of the exchange, in each
-degree, of the boundaries of `C₃` with the lifts of the boundaries of `C₁`, and `Bₖ,ᵢ ⊆ Cₖ,ᵢ` is
-the image of the differential into degree `i`. Each bracket of `C₂` is computed with boundary bases
-made of the boundaries of `C₁` followed by lifts of the boundaries of `C₃`
-(`HomologicalComplex.torsionBracket_shortExactBoundaryBasis`). When the sequence splits no
-acyclicity is needed (`HomologicalComplex.parityTorsion_eq_mul_of_splitting`), and in particular
-the torsion of a direct sum `C₁ ⊞ C₃`, based by the bases of `C₁` followed by those of `C₃`, is
-`ε · τ(C₁) · τ(C₃)` (`HomologicalComplex.parityTorsion_biprod`).
+({forward}`HomologicalComplex.parityTorsion_eq_mul_of_shortExact`), as for $`\mathbb{Z}`-graded
+complexes: if $`0 \to C_1 \to C_2 \to C_3 \to 0` is a short exact sequence of two-periodic complexes
+with $`C_1` and $`C_3` acyclic, and the bases of $`C_2` are the images of the bases of $`C_1`
+followed by lifts of the bases of $`C_3`, then
+$`\tau(C_2) = \varepsilon \cdot \tau(C_1) \cdot \tau(C_3)`, where
+$`\varepsilon = (-1)^{\dim B_{3,1} \cdot \dim B_{1,0} + \dim B_{3,0} \cdot \dim B_{1,1}}` is the
+sign of the exchange, in each degree, of the boundaries of $`C_3` with the lifts of the boundaries
+of $`C_1`, and $`B_{k,i} \subseteq C_{k,i}` is the image of the differential into degree $`i`. Each
+bracket of $`C_2` is computed with boundary bases made of the boundaries of $`C_1` followed by lifts
+of the boundaries of $`C_3` ({name}`HomologicalComplex.torsionBracket_shortExactBoundaryBasis`).
+When the sequence splits no acyclicity is needed
+({forward}`HomologicalComplex.parityTorsion_eq_mul_of_splitting`), and in particular the torsion of
+a direct sum $`C_1 \boxplus C_3`, based by the bases of $`C_1` followed by those of $`C_3`, is
+$`\varepsilon \cdot \tau(C_1) \cdot \tau(C_3)` ({forward}`HomologicalComplex.parityTorsion_biprod`).
 
-The torsion is compatible with scalar extension along a homomorphism of fields `φ : F →+* K`
-(`HomologicalComplex.map_parityTorsion`): if `D` is a two-periodic complex over `K` with bases
-`e i` in which the matrices of the differentials are the images under `φ` of those of `C`, then
-`τ(D) = φ(τ(C))`. Torsions of two-periodic complexes over Novikov rings, read in each field
-component of a total quotient ring through this compatibility
-(`HomologicalComplex.componentwiseParityTorsion`), are the Floer analogues of the Reidemeister
-torsion of a closed manifold.
+The torsion is compatible with scalar extension along a homomorphism of fields $`\varphi`, a ring
+homomorphism from $`F` to $`K` ({forward}`HomologicalComplex.map_parityTorsion`): if $`D` is a
+two-periodic complex over $`K` with bases $`e_i` in which the matrices of the differentials are the
+images under $`\varphi` of those of $`C`, then $`\tau(D) = \varphi(\tau(C))`. Torsions of
+two-periodic complexes over Novikov rings, read in each field component of a total quotient ring
+through this compatibility
+({name (scope := "TauCeti.Algebra.Homology.ReidemeisterTorsion.Componentwise.Basic")}`HomologicalComplex.componentwiseParityTorsion`),
+are the Floer analogues of the Reidemeister torsion of a closed manifold.
 
 ## Main declarations
 
-* `HomologicalComplex.parityTorsion`: the torsion of a based two-periodic complex.
-* `HomologicalComplex.parityTorsion_eq`: the torsion of an acyclic complex is the quotient of the
-  brackets for any boundary bases and lifts.
-* `HomologicalComplex.parityTorsion_eq_zero_iff`: the torsion vanishes exactly when the complex is
-  not acyclic.
-* `HomologicalComplex.parityTorsion_eq_zero_of_ne`: the torsion vanishes when the even and odd
-  bases have different sizes.
-* `HomologicalComplex.acyclic_iff_of_finrank_range_add_eq`: two based complexes with bases of the
-  same lengths, whose boundaries have the same total dimension, are acyclic together.
-* `HomologicalComplex.parityTorsion_eq_mul_det`: the change of the torsion under a change of the
-  bases.
-* `HomologicalComplex.parityTorsion_reindex`, `HomologicalComplex.parityTorsion_eq_reindex_mul`,
-  `HomologicalComplex.parityTorsion_unitsSMul`: the change of the torsion under a reordering, read
-  in either direction, and under a rescaling by units, of the bases.
-* `HomologicalComplex.parityTorsion_of_d_zero_one`,
-  `HomologicalComplex.parityTorsion_of_d_one_zero`: the torsion when one differential vanishes.
-* `HomologicalComplex.parityTorsion_eq_one`: the zero complex has torsion `1`.
-* `HomologicalComplex.parityTorsion_eq_mul_of_linearEquiv`,
-  `HomologicalComplex.parityTorsion_eq_inv_mul_of_linearEquiv`: the torsion under linear
+* {forward}`HomologicalComplex.parityTorsion`: the torsion of a based two-periodic complex.
+* {forward}`HomologicalComplex.parityTorsion_eq`: the torsion of an acyclic complex is the quotient
+  of the brackets for any boundary bases and lifts.
+* {forward}`HomologicalComplex.parityTorsion_eq_zero_iff`: the torsion vanishes exactly when the
+  complex is not acyclic.
+* {forward}`HomologicalComplex.parityTorsion_eq_zero_of_ne`: the torsion vanishes when the even and
+  odd bases have different sizes.
+* {forward}`HomologicalComplex.acyclic_iff_of_finrank_range_add_eq`: two based complexes with bases
+  of the same lengths, whose boundaries have the same total dimension, are acyclic together.
+* {forward}`HomologicalComplex.parityTorsion_eq_mul_det`: the change of the torsion under a change
+  of the bases.
+* {forward}`HomologicalComplex.parityTorsion_reindex`,
+  {forward}`HomologicalComplex.parityTorsion_eq_reindex_mul`,
+  {forward}`HomologicalComplex.parityTorsion_unitsSMul`: the change of the torsion under a
+  reordering, read in either direction, and under a rescaling by units, of the bases.
+* {forward}`HomologicalComplex.parityTorsion_of_d_zero_one`,
+  {forward}`HomologicalComplex.parityTorsion_of_d_one_zero`: the torsion when one differential
+  vanishes.
+* {forward}`HomologicalComplex.parityTorsion_eq_one`: the zero complex has torsion $`1`.
+* {forward}`HomologicalComplex.parityTorsion_eq_mul_of_linearEquiv`,
+  {forward}`HomologicalComplex.parityTorsion_eq_inv_mul_of_linearEquiv`: the torsion under linear
   equivalences intertwining the differentials up to a scalar, preserving or exchanging the parities.
-* `HomologicalComplex.parityTorsion_map`: the torsion is invariant under isomorphisms of based
-  complexes.
-* `HomologicalComplex.parityTorsion_eq_mul_det_toMatrix`: the change of the torsion under an
-  isomorphism of complexes with arbitrary bases.
-* `HomologicalComplex.parityTorsion_shift_of_even`, `HomologicalComplex.parityTorsion_shift_of_odd`:
-  the torsion of a shifted complex; the parity shift inverts the torsion up to the sign `(-1) ^ n₀`.
-* `HomologicalComplex.parityTorsion_eq_mul_of_shortExact`: the multiplicativity of the torsion in
-  a based short exact sequence of acyclic two-periodic complexes.
-* `HomologicalComplex.parityTorsion_eq_mul_of_splitting`: the multiplicativity of the torsion in a
-  based split short exact sequence, with no acyclicity hypothesis.
-* `HomologicalComplex.parityTorsion_biprod`: the torsion of a direct sum of based two-periodic
-  complexes.
-* `HomologicalComplex.map_parityTorsion`: the torsion of the scalar extension of a based
+* {forward}`HomologicalComplex.parityTorsion_map`: the torsion is invariant under isomorphisms of
+  based complexes.
+* {forward}`HomologicalComplex.parityTorsion_eq_mul_det_toMatrix`: the change of the torsion under
+  an isomorphism of complexes with arbitrary bases.
+* {forward}`HomologicalComplex.parityTorsion_shift_of_even`,
+  {forward}`HomologicalComplex.parityTorsion_shift_of_odd`: the torsion of a shifted complex; the
+  parity shift inverts the torsion up to the sign $`(-1)^n_0`.
+* {forward}`HomologicalComplex.parityTorsion_eq_mul_of_shortExact`: the multiplicativity of the
+  torsion in a based short exact sequence of acyclic two-periodic complexes.
+* {forward}`HomologicalComplex.parityTorsion_eq_mul_of_splitting`: the multiplicativity of the
+  torsion in a based split short exact sequence, with no acyclicity hypothesis.
+* {forward}`HomologicalComplex.parityTorsion_biprod`: the torsion of a direct sum of based
+  two-periodic complexes.
+* {forward}`HomologicalComplex.map_parityTorsion`: the torsion of the scalar extension of a based
   two-periodic complex along a homomorphism of fields is the image of its torsion.
 
 ## References
 
 * M. Hutchings, Y.-J. Lee, *Circle-valued Morse theory, Reidemeister torsion, and Seiberg–Witten
   invariants of 3-manifolds*, Topology 38 (1999), §2.
-* Y.-J. Lee, *Reidemeister torsion in Floer–Novikov theory and counting pseudo-holomorphic tori, I*,
+* Y.-J. Lee, _Reidemeister torsion in Floer–Novikov theory and counting pseudo-holomorphic tori, I_,
   J. Symplectic Geom. 3 (2005), §2.
-* J. Milnor, *Whitehead torsion*, Bull. Amer. Math. Soc. 72 (1966), §3.
+* J. Milnor, _Whitehead torsion_, Bull. Amer. Math. Soc. 72 (1966), §3.
 -/
 
 public section
@@ -162,11 +178,11 @@ section Torsion
 
 variable (C)
 
-/-- The torsion of a two-periodic complex of vector spaces with ordered bases `c 0` of the even
-space and `c 1` of the odd space: the quotient `[b₁ s₁ / c₁] · [b₀ s₀ / c₀]⁻¹` of the odd bracket
-by the even bracket when `C` is acyclic, for a choice of bases `b₀`, `b₁` of the boundaries and
-lifts `s₀`, `s₁`, and `0` otherwise. The quotient does not depend on these choices
-(`parityTorsion_eq`). -/
+/-- The torsion of a two-periodic complex of vector spaces with ordered bases {lean}`c 0` of the
+even space and {lean}`c 1` of the odd space: the quotient
+$`[b_1 s_1 / c_1] \cdot [b_0 s_0 / c_0]^{-1}` of the odd bracket by the even bracket when {lean}`C`
+is acyclic, for a choice of bases $`b_0`, $`b_1` of the boundaries and lifts $`s_0`, $`s_1`, and
+$`0` otherwise. The quotient does not depend on these choices ({forward}`parityTorsion_eq`). -/
 def parityTorsion : F := by
   classical
   exact if h : C.Acyclic then
@@ -178,7 +194,7 @@ def parityTorsion : F := by
         (chosenBoundaryLift_spec C c 0 1))⁻¹
   else 0
 
-/-- The torsion of a complex that is not acyclic is `0`. -/
+/-- The torsion of a complex that is not acyclic is $`0`. -/
 @[simp]
 theorem parityTorsion_of_not_acyclic (h : ¬C.Acyclic) : C.parityTorsion c = 0 := by
   simp [parityTorsion, h]
@@ -186,9 +202,10 @@ theorem parityTorsion_of_not_acyclic (h : ¬C.Acyclic) : C.parityTorsion c = 0 :
 variable {C c}
 
 /-- The torsion of an acyclic two-periodic complex is the quotient
-`[b₁ s₁ / c₁] · [b₀ s₀ / c₀]⁻¹` of its odd bracket by its even bracket, for any bases `b₀` of the
-even boundaries `B₀ = im d₁` and `b₁` of the odd boundaries `B₁ = im d₀`, and any lifts `s₁` of
-`b₀` through `d₁` and `s₀` of `b₁` through `d₀`. -/
+$`[b_1 s_1 / c_1] \cdot [b_0 s_0 / c_0]^{-1}` of its odd bracket by its even bracket, for any bases
+{lean}`b₀` of the even boundaries $`B_0 = im d_1` and {lean}`b₁` of the odd boundaries
+$`B_1 = im d_0`, and any lifts {lean}`s₁` of {lean}`b₀` through $`d_1` and {lean}`s₀` of {lean}`b₁`
+through $`d_0`. -/
 theorem parityTorsion_eq (h : C.Acyclic) {p q : ℕ}
     (b₀ : Basis (Fin p) F (LinearMap.range (C.d 1 0).hom))
     (b₁ : Basis (Fin q) F (LinearMap.range (C.d 0 1).hom))
@@ -227,7 +244,7 @@ theorem parityTorsion_eq_zero_iff : C.parityTorsion c = 0 ↔ ¬C.Acyclic :=
 
 /-- A based two-periodic complex whose even and odd bases have different sizes is not acyclic,
 since the two terms of an acyclic complex have the same dimension
-(`HomologicalComplex.finrank_X_zero_eq_finrank_X_one_of_acyclic`), so its torsion is `0`. -/
+({name}`HomologicalComplex.finrank_X_zero_eq_finrank_X_one_of_acyclic`), so its torsion is $`0`. -/
 theorem parityTorsion_eq_zero_of_ne (h : n 0 ≠ n 1) : C.parityTorsion c = 0 :=
   parityTorsion_of_not_acyclic C c fun hC ↦ h <| by
     have := Module.Finite.of_basis (c 0)
@@ -265,10 +282,10 @@ section BasisChange
 
 variable (c' : ∀ i, Basis (Fin (n i)) F (C.X i))
 
-/-- The basis-change formula for the torsion: replacing the bases `c i` of `C` by `c' i`
-multiplies the torsion by `[c'₀ / c₀] · [c'₁ / c₁]⁻¹`, where `[c'ᵢ / cᵢ]` is the determinant of
-`c' i` with respect to `c i`. This holds for every complex, both sides being `0` when `C` is not
-acyclic. -/
+/-- The basis-change formula for the torsion: replacing the bases $`c_i` of {lean}`C` by $`c'_i`
+multiplies the torsion by $`[c'_0 / c_0] \cdot [c'_1 / c_1]^{-1}`, where $`[c'_i / c_i]` is the
+determinant of $`c'_i` with respect to $`c_i`. This holds for every complex, both sides being $`0`
+when {lean}`C` is not acyclic. -/
 theorem parityTorsion_eq_mul_det :
     C.parityTorsion c' = C.parityTorsion c * ((c 0).det (c' 0) * ((c 1).det (c' 1))⁻¹) := by
   by_cases h : C.Acyclic
@@ -288,8 +305,8 @@ theorem parityTorsion_eq_mul_det :
   rw [hinv, hinv, mul_inv, inv_inv]
   ring
 
-/-- Reordering the bases `c i` of `C` by permutations `σ i` multiplies the torsion by the product
-of the signs of `σ 0` and `σ 1`. -/
+/-- Reordering the bases $`c_i` of {lean}`C` by permutations $`\sigma i` multiplies the torsion by
+the product of the signs of {lean}`σ 0` and {lean}`σ 1`. -/
 theorem parityTorsion_reindex (σ : ∀ i, Equiv.Perm (Fin (n i))) :
     C.parityTorsion (fun i ↦ (c i).reindex (σ i)) =
       C.parityTorsion c *
@@ -297,8 +314,8 @@ theorem parityTorsion_reindex (σ : ∀ i, Equiv.Perm (Fin (n i))) :
   rw [parityTorsion_eq_mul_det c, Basis.det_reindex_self, Basis.det_reindex_self]
   rcases Int.units_eq_one_or (Equiv.Perm.sign (σ 1)) with hσ | hσ <;> simp [hσ]
 
-/-- The torsion in the bases `c i` is the torsion in the bases reordered by permutations `σ i`,
-times the product of the signs of `σ 0` and `σ 1`. -/
+/-- The torsion in the bases $`c_i` is the torsion in the bases reordered by permutations
+$`\sigma i`, times the product of the signs of {lean}`σ 0` and {lean}`σ 1`. -/
 theorem parityTorsion_eq_reindex_mul (σ : ∀ i, Equiv.Perm (Fin (n i))) :
     C.parityTorsion c =
       C.parityTorsion (fun i ↦ (c i).reindex (σ i)) *
@@ -308,8 +325,8 @@ theorem parityTorsion_eq_reindex_mul (σ : ∀ i, Equiv.Perm (Fin (n i))) :
   simpa only [hc, Equiv.Perm.sign_symm] using
     parityTorsion_reindex (fun i ↦ (c i).reindex (σ i)) fun i ↦ (σ i).symm
 
-/-- Rescaling the vectors of the bases `c i` of `C` by units `w i l` multiplies the torsion by
-`(∏ₗ w 0 l) · (∏ₗ w 1 l)⁻¹`. -/
+/-- Rescaling the vectors of the bases $`c_i` of {lean}`C` by units $`w(i, l)` multiplies the
+torsion by $`(\prod_l w(0, l)) \cdot (\prod_l w(1, l))^{-1}`. -/
 theorem parityTorsion_unitsSMul (w : ∀ i, Fin (n i) → Fˣ) :
     C.parityTorsion (fun i ↦ (c i).unitsSMul (w i)) =
       C.parityTorsion c * ((∏ l, (w 0 l : F)) * (∏ l, (w 1 l : F))⁻¹) := by
@@ -326,12 +343,13 @@ variable {c} {K : Type*} [Field K] (φ : F →+* K)
   {D : HomologicalComplex (ModuleCat K) (ComplexShape.up (ZMod 2))}
   {e : ∀ i, Basis (Fin (n i)) K (D.X i)}
 
-/-- **Scalar extension of the torsion.** Let `φ : F →+* K` be a homomorphism of fields, and let
-`D` be a two-periodic complex of vector spaces over `K` with bases `e i` in which the matrices of
-the differentials are the images under `φ` of the matrices of the differentials of `C` in the bases
-`c i`; that is, `(D, e)` is the scalar extension of `(C, c)` along `φ`. Then the torsion of `D` is
-the image under `φ` of the torsion of `C`. This holds for every complex: `D` is acyclic exactly when
-`C` is, and both torsions are `0` otherwise. -/
+/-- *Scalar extension of the torsion.* Let {lean}`φ : F →+* K` be a homomorphism of fields, and let
+{lean}`D` be a two-periodic complex of vector spaces over {lean}`K` with bases $`e_i` in which the
+matrices of the differentials are the images under {lean}`φ` of the matrices of the differentials of
+{lean}`C` in the bases $`c_i`; that is, $`(D, e)` is the scalar extension of $`(C, c)` along
+{lean}`φ`. Then the torsion of {lean}`D` is the image under {lean}`φ` of the torsion of {lean}`C`.
+This holds for every complex: {lean}`D` is acyclic exactly when {lean}`C` is, and both torsions are
+$`0` otherwise. -/
 theorem map_parityTorsion
     (hd : ∀ i j, LinearMap.toMatrix (e i) (e j) (D.d i j).hom =
       (LinearMap.toMatrix (c i) (c j) (C.d i j).hom).map φ) :
@@ -376,8 +394,8 @@ private def rangeBasisOfEqZero {i i' : ZMod 2} (hd : C.d i i' = 0) :
     infer_instance
   Basis.empty _
 
-/-- When the differential `C.d i i'` is injective, the images of the basis `c i` form a basis of
-its range. -/
+/-- When the differential {lean}`C.d i i'` is injective, the images of the basis {lean}`c i` form a
+basis of its range. -/
 private def rangeBasisOfInjective {i i' : ZMod 2} (hd : Function.Injective (C.d i i').hom) :
     Basis (Fin (n i)) F (LinearMap.range (C.d i i').hom) :=
   (c i).map (LinearEquiv.ofInjective _ hd)
@@ -388,9 +406,10 @@ private theorem coe_rangeBasisOfInjective {i i' : ZMod 2} (hd : Function.Injecti
   simp [rangeBasisOfInjective]
 
 variable {c} in
-/-- The torsion of an acyclic complex with one vanishing differential `C.d i i'`, when the other
-differential `C.d i' i` is injective: it is the quotient of the determinants, in the bases `c`, of
-the images of `c i'` by `C.d i' i` and of `c i'` itself, placed according to the parity of `i'`.
+/-- The torsion of an acyclic complex with one vanishing differential {lean}`C.d i i'`, when the
+other differential {lean}`C.d i' i` is injective: it is the quotient of the determinants, in the
+bases {lean}`c`, of the images of {lean}`c i'` by {lean}`C.d i' i` and of {lean}`c i'` itself,
+placed according to the parity of {lean}`i'`.
 -/
 private theorem parityTorsion_of_d_eq_zero_of_injective {i i' : ZMod 2} (hii' : i + 1 = i')
     (h : C.Acyclic) (hd : C.d i i' = 0) (hinj : Function.Injective (C.d i' i).hom)
@@ -409,8 +428,8 @@ private theorem parityTorsion_of_d_eq_zero_of_injective {i i' : ZMod 2} (hii' : 
     simp
 
 variable {c} in
-/-- If the family of images of the basis `c i'` under `C.d i' i` has nonzero determinant with
-respect to `c i`, and `C.d i i' = 0`, the complex is acyclic. -/
+/-- If the family of images of the basis {lean}`c i'` under {lean}`C.d i' i` has nonzero determinant
+with respect to {lean}`c i`, and {lean}`C.d i i' = 0`, the complex is acyclic. -/
 private theorem acyclic_of_det_ne_zero {i i' : ZMod 2} (hii' : i + 1 = i') (hd : C.d i i' = 0)
     (hn : n i = n i') (hdet : (c i).det (fun l ↦ (C.d i' i).hom (c i' (Fin.cast hn l))) ≠ 0) :
     C.Acyclic := by
@@ -429,11 +448,11 @@ private theorem acyclic_of_det_ne_zero {i i' : ZMod 2} (hii' : i + 1 = i') (hd :
   exact (C.acyclic_iff_bijective_of_d_eq_zero hii' hd).2 ⟨hinj, hsurj⟩
 
 variable {c} in
-/-- The torsion of a two-periodic complex whose even-to-odd differential `d₀` vanishes and whose two
-spaces have the same dimension is the inverse of the determinant of the odd-to-even differential
-`d₁` in the bases `c`. Both sides vanish when `C` is not acyclic, that is when `d₁` is not
-invertible. For instance multiplication by `a` on `F` from the odd to the even degree has torsion
-`a⁻¹`. -/
+/-- The torsion of a two-periodic complex whose even-to-odd differential $`d_0` vanishes and whose
+two spaces have the same dimension is the inverse of the determinant of the odd-to-even differential
+$`d_1` in the bases {lean}`c`. Both sides vanish when {lean}`C` is not acyclic, that is when $`d_1`
+is not invertible. For instance multiplication by $`a` on {lean}`F` from the odd to the even degree
+has torsion $`a^{-1}`. -/
 theorem parityTorsion_of_d_zero_one (hd : C.d 0 1 = 0) (hn : n 0 = n 1) :
     C.parityTorsion c = ((c 0).det fun l ↦ (C.d 1 0).hom (c 1 (Fin.cast hn l)))⁻¹ := by
   by_cases h : C.Acyclic
@@ -446,9 +465,10 @@ theorem parityTorsion_of_d_zero_one (hd : C.d 0 1 = 0) (hn : n 0 = n 1) :
     exact h (acyclic_of_det_ne_zero (zero_add 1) hd hn hdet)
 
 variable {c} in
-/-- The torsion of a two-periodic complex whose odd-to-even differential `d₁` vanishes and whose two
-spaces have the same dimension is the determinant of the even-to-odd differential `d₀` in the
-bases `c`. Both sides vanish when `C` is not acyclic, that is when `d₀` is not invertible. -/
+/-- The torsion of a two-periodic complex whose odd-to-even differential $`d_1` vanishes and whose
+two spaces have the same dimension is the determinant of the even-to-odd differential $`d_0` in the
+bases {lean}`c`. Both sides vanish when {lean}`C` is not acyclic, that is when $`d_0` is not
+invertible. -/
 theorem parityTorsion_of_d_one_zero (hd : C.d 1 0 = 0) (hn : n 1 = n 0) :
     C.parityTorsion c = (c 1).det fun l ↦ (C.d 0 1).hom (c 0 (Fin.cast hn l)) := by
   by_cases h : C.Acyclic
@@ -461,7 +481,7 @@ theorem parityTorsion_of_d_one_zero (hd : C.d 1 0 = 0) (hn : n 1 = n 0) :
     exact h (acyclic_of_det_ne_zero (by decide) hd hn hdet)
 
 variable {c} in
-/-- The zero two-periodic complex, with the empty bases, has torsion `1`. -/
+/-- The zero two-periodic complex, with the empty bases, has torsion $`1`. -/
 theorem parityTorsion_eq_one (h₀ : n 0 = 0) (h₁ : n 1 = 0) : C.parityTorsion c = 1 := by
   have hd : C.d 1 0 = 0 := by
     ext x
@@ -479,8 +499,8 @@ section Transport
 variable {c} {D : HomologicalComplex (ModuleCat F) (ComplexShape.up (ZMod 2))} {m : ZMod 2 → ℕ}
   {d : ∀ i, Basis (Fin (m i)) F (D.X i)}
 
-/-- The basis of the boundaries of `D` in degree `j'` transported along `e_j` from a basis `b` of
-the boundaries of `C` in degree `j`. -/
+/-- The basis of the boundaries of {lean}`D` in degree {lean}`j'` transported along $`e_j` from a
+basis {lean}`b` of the boundaries of {lean}`C` in degree {lean}`j`. -/
 private def mapRangeBasis {j k j' k' : ZMod 2} (eⱼ : C.X j ≃ₗ[F] D.X j')
     (eₖ : C.X k ≃ₗ[F] D.X k') {u : F} (hu : u ≠ 0)
     (h : ∀ x, (D.d k' j').hom (eₖ x) = u • eⱼ ((C.d k j).hom x)) {p : ℕ}
@@ -495,8 +515,9 @@ private theorem coe_mapRangeBasis {j k j' k' : ZMod 2} (eⱼ : C.X j ≃ₗ[F] D
     (mapRangeBasis eⱼ eₖ hu h b l : D.X j') = eⱼ (b l) := by
   simp [mapRangeBasis]
 
-/-- Rescaled by `u⁻¹`, the images under `e_j` of lifts through the differential of `C` of a
-basis `b` of its boundaries are lifts through the differential of `D` of the transported basis. -/
+/-- Rescaled by $`u^{-1}`, the images under $`e_j` of lifts through the differential of {lean}`C` of
+a basis {lean}`b` of its boundaries are lifts through the differential of {lean}`D` of the
+transported basis. -/
 private theorem d_inv_smul_apply {j k j' k' : ZMod 2} (eⱼ : C.X j ≃ₗ[F] D.X j')
     (eₖ : C.X k ≃ₗ[F] D.X k') {u : F} (hu : u ≠ 0)
     (h : ∀ x, (D.d j' k').hom (eⱼ x) = u • eₖ ((C.d j k).hom x)) {q : ℕ}
@@ -505,12 +526,13 @@ private theorem d_inv_smul_apply {j k j' k' : ZMod 2} (eⱼ : C.X j ≃ₗ[F] D.
     (D.d j' k').hom (u⁻¹ • eⱼ (s l)) = mapRangeBasis eₖ eⱼ hu h b l := by
   rw [coe_mapRangeBasis, map_smul, h, smul_smul, inv_mul_cancel₀ hu, one_smul, hs]
 
-/-- **Transport of the torsion along linear equivalences.** Let `e₀ : C₀ ≃ D₀` and `e₁ : C₁ ≃ D₁`
-be linear equivalences intertwining the differentials of `C` and `D` up to a nonzero scalar `u`,
-`D.d ∘ e = u • (e ∘ C.d)`, and let the bases `d i` of `D` be the images of the bases `c i` of `C`.
-Then `τ(D, d) = τ(C, c) · u ^ q / u ^ p`, where `p` and `q` are the ranks of the differentials
-`d₁ : C₁ → C₀` and `d₀ : C₀ → C₁`. This holds for every complex, both sides being `0` when `C` is
-not acyclic. -/
+/-- *Transport of the torsion along linear equivalences.* Let $`e_0 : C_0 \simeq D_0` and
+$`e_1 : C_1 \simeq D_1` be linear equivalences intertwining the differentials of {lean}`C` and
+{lean}`D` up to a nonzero scalar {lean}`u`, $`d^D \circ e = u \cdot (e \circ d^C)`, and let the
+bases $`d_i` of {lean}`D` be the images of the bases $`c_i` of {lean}`C`. Then
+$`\tau(D, d) = \tau(C, c) \cdot u^q / u^p`, where $`p` and $`q` are the ranks of the differentials
+$`d_1 : C_1 \to C_0` and $`d_0 : C_0 \to C_1`. This holds for every complex, both sides being $`0`
+when {lean}`C` is not acyclic. -/
 theorem parityTorsion_eq_mul_of_linearEquiv (e₀ : C.X 0 ≃ₗ[F] D.X 0) (e₁ : C.X 1 ≃ₗ[F] D.X 1)
     {u : F} (hu : u ≠ 0) (h₀₁ : ∀ x, (D.d 0 1).hom (e₀ x) = u • e₁ ((C.d 0 1).hom x))
     (h₁₀ : ∀ x, (D.d 1 0).hom (e₁ x) = u • e₀ ((C.d 1 0).hom x)) (hm₀ : m 0 = n 0)
@@ -546,13 +568,14 @@ theorem parityTorsion_eq_mul_of_linearEquiv (e₀ : C.X 0 ≃ₗ[F] D.X 0) (e₁
   simp only [inv_pow]
   field_simp
 
-/-- **Transport of the torsion along parity-reversing linear equivalences.** Let
-`e₀ : C₁ ≃ D₀` and `e₁ : C₀ ≃ D₁` be linear equivalences exchanging the parities and intertwining
-the differentials of `C` and `D` up to a nonzero scalar `u`, `D.d ∘ e = u • (e ∘ C.d)`, and let the
-bases `d 0` and `d 1` of `D` be the images of the bases `c 1` and `c 0` of `C`. Then
-`τ(D, d) = τ(C, c)⁻¹ · u ^ p / u ^ q`, where `p` and `q` are the ranks of the differentials
-`d₁ : C₁ → C₀` and `d₀ : C₀ → C₁`. This holds for every complex, both sides being `0` when `C` is
-not acyclic. -/
+/-- *Transport of the torsion along parity-reversing linear equivalences.* Let
+$`e_0 : C_1 \simeq D_0` and $`e_1 : C_0 \simeq D_1` be linear equivalences exchanging the parities
+and intertwining the differentials of {lean}`C` and {lean}`D` up to a nonzero scalar {lean}`u`,
+$`d^D \circ e = u \cdot (e \circ d^C)`, and let the bases {lean}`d 0` and {lean}`d 1` of {lean}`D`
+be the images of the bases {lean}`c 1` and {lean}`c 0` of {lean}`C`. Then
+$`\tau(D, d) = \tau(C, c)^{-1} \cdot u^p / u^q`, where $`p` and $`q` are the ranks of the
+differentials $`d_1 : C_1 \to C_0` and $`d_0 : C_0 \to C_1`. This holds for every complex, both
+sides being $`0` when {lean}`C` is not acyclic. -/
 theorem parityTorsion_eq_inv_mul_of_linearEquiv (e₀ : C.X 1 ≃ₗ[F] D.X 0)
     (e₁ : C.X 0 ≃ₗ[F] D.X 1) {u : F} (hu : u ≠ 0)
     (h₀₁ : ∀ x, (D.d 0 1).hom (e₀ x) = u • e₁ ((C.d 1 0).hom x))
@@ -598,8 +621,8 @@ section Iso
 variable {D : HomologicalComplex (ModuleCat F) (ComplexShape.up (ZMod 2))} (e : C ≅ D)
 
 /-- The torsion is invariant under isomorphisms of based two-periodic complexes: transporting the
-bases `c i` of `C` along an isomorphism `e : C ≅ D` gives bases of `D` for which `D` has the same
-torsion as `C`. -/
+bases $`c_i` of {lean}`C` along an isomorphism $`e : C \cong D` gives bases of {lean}`D` for which
+{lean}`D` has the same torsion as {lean}`C`. -/
 theorem parityTorsion_map :
     D.parityTorsion (fun i ↦ (c i).map (Hom.isoApp e i).toLinearEquiv) = C.parityTorsion c := by
   rw [parityTorsion_eq_mul_of_linearEquiv (c := c) (Hom.isoApp e 0).toLinearEquiv
@@ -608,9 +631,9 @@ theorem parityTorsion_map :
   · simp
   all_goals simp [Hom.comm_apply]
 
-/-- The torsion under an isomorphism `e : C ≅ D` of two-periodic complexes with bases `c i` and
-`c' i`: if `Aᵢ` is the matrix of `eᵢ : Cᵢ → Dᵢ` in the bases `c i` and `c' i`, then
-`τ(C, c) = τ(D, c') · det (A₀) · det (A₁)⁻¹`. -/
+/-- The torsion under an isomorphism $`e : C \cong D` of two-periodic complexes with bases $`c_i`
+and $`c'_i`: if $`A_i` is the matrix of $`e_i : C_i \to D_i` in the bases $`c_i` and $`c'_i`, then
+$`\tau(C, c) = \tau(D, c') \cdot \det (A_0) \cdot \det (A_1)^{-1}`. -/
 theorem parityTorsion_eq_mul_det_toMatrix (c' : ∀ i, Basis (Fin (n i)) F (D.X i)) :
     C.parityTorsion c = D.parityTorsion c' *
       ((LinearMap.toMatrix (c 0) (c' 0) (e.hom.f 0).hom).det *
@@ -627,8 +650,8 @@ section Shift
 /-! ### The parity shift -/
 
 variable (C) in
-/-- The identifications of the terms of the shift `C⟦k⟧` with those of `C` intertwine the
-differentials up to the sign `(-1) ^ k`. -/
+/-- The identifications of the terms of the shift {lean}`C⟦k⟧` with those of {lean}`C` intertwine
+the differentials up to the sign $`(-1)^k`. -/
 private theorem shift_d_apply (k : ℤ) {i j i' j' : ZMod 2} (hi : i' = i + k) (hj : j' = j + k)
     (x : C.X i') :
     ((C⟦k⟧).d i j).hom ((C.XIsoOfEq hi).toLinearEquiv x) =
@@ -637,14 +660,16 @@ private theorem shift_d_apply (k : ℤ) {i j i' j' : ZMod 2} (hi : i' = i + k) (
   rw [Units.smul_def, ModuleCat.hom_zsmul, LinearMap.smul_apply, ← Int.cast_smul_eq_zsmul F] at h
   exact h
 
-/-- The basis `c b` is the image of `c a` under the identification `Cₐ ≅ C_b` for `a = b`. -/
+/-- The basis {lean}`c b` is the image of {lean}`c a` under the identification $`C_a \cong C_b` for
+$`a = b`. -/
 private theorem apply_eq_XIsoOfEq {a b : ZMod 2} (h : a = b) (hn : n b = n a) (l : Fin (n b)) :
     c b l = (C.XIsoOfEq h).toLinearEquiv (c a (Fin.cast hn l)) := by
   subst h
   simp
 
-/-- **The torsion of an even shift.** Shifting a based two-periodic complex by an even integer `k`,
-with the bases `c (i + k)` of its terms `C⟦k⟧ᵢ = Cᵢ₊ₖ`, does not change its torsion. -/
+/-- *The torsion of an even shift.* Shifting a based two-periodic complex by an even integer
+{lean}`k`, with the bases $`c(i + k)` of its terms $`C[\![k]\!]_i = C_{i+k}`, does not change its
+torsion. -/
 theorem parityTorsion_shift_of_even {k : ℤ} (hk : Even k) :
     (C⟦k⟧).parityTorsion (fun i ↦ c (i + k)) = C.parityTorsion c := by
   have hk' : (k : ZMod 2) = 0 := ZMod.intCast_eq_zero_iff_even.2 hk
@@ -656,10 +681,10 @@ theorem parityTorsion_shift_of_even {k : ℤ} (hk : Even k) :
     (apply_eq_XIsoOfEq c h₀ _) (apply_eq_XIsoOfEq c h₁ _), Int.negOnePow_even k hk]
   simp
 
-/-- **The parity shift formula.** Shifting a based two-periodic complex by an odd integer `k`, for
-instance by `1`, exchanges its even and odd terms, `C⟦k⟧ᵢ = Cᵢ₊ₖ` with the bases `c (i + k)`, and
-negates its differentials; its torsion becomes `(-1) ^ n₀ · τ(C, c)⁻¹`, where `n₀` is the dimension
-of `C₀`. Both sides are `0` when `C` is not acyclic. -/
+/-- *The parity shift formula.* Shifting a based two-periodic complex by an odd integer {lean}`k`,
+for instance by $`1`, exchanges its even and odd terms, $`C[\![k]\!]_i = C_{i+k}` with the bases
+$`c(i + k)`, and negates its differentials; its torsion becomes $`(-1)^n_0 \cdot \tau(C, c)^{-1}`,
+where $`n_0` is the dimension of $`C_0`. Both sides are $`0` when {lean}`C` is not acyclic. -/
 theorem parityTorsion_shift_of_odd {k : ℤ} (hk : Odd k) :
     (C⟦k⟧).parityTorsion (fun i ↦ c (i + k)) = (-1) ^ n 0 * (C.parityTorsion c)⁻¹ := by
   have hk' : (k : ZMod 2) = 1 := ZMod.intCast_eq_one_iff_odd.2 hk
@@ -688,12 +713,14 @@ section ShortExact
 variable {S : ShortComplex (HomologicalComplex (ModuleCat F) (ComplexShape.up (ZMod 2)))}
   {n₁ n₃ : ZMod 2 → ℕ}
 
-/-- **Multiplicativity of the torsion.** Let `0 → C₁ → C₂ → C₃ → 0` be a short exact sequence of
-two-periodic complexes of vector spaces, with `C₁` and `C₃` acyclic, and with compatible bases: the
-basis `c₂ i` of `C₂ᵢ` is the image of the basis `c₁ i` of `C₁ᵢ` followed by lifts of the basis
-`c₃ i` of `C₃ᵢ`. Then `τ(C₂) = ε · τ(C₁) · τ(C₃)`, with the sign
-`ε = (-1) ^ (dim B₃,₁ · dim B₁,₀ + dim B₃,₀ · dim B₁,₁)` given by the dimensions of the boundaries
-`Bₖ,ᵢ ⊆ Cₖ,ᵢ`, the images of the differentials into degree `i`. -/
+/-- *Multiplicativity of the torsion.* Let $`0 \to C_1 \to C_2 \to C_3 \to 0` be a short exact
+sequence of two-periodic complexes of vector spaces, with $`C_1` and $`C_3` acyclic, and with
+compatible bases: the basis $`c_2 i` of $`C_{2i}` is the image of the basis $`c_1 i` of $`C_{1i}`
+followed by lifts of the basis $`c_3 i` of $`C_{3i}`. Then
+$`\tau(C_2) = \varepsilon \cdot \tau(C_1) \cdot \tau(C_3)`, with the sign
+$`\varepsilon = (-1)^{\dim B_{3,1} \cdot \dim B_{1,0} + \dim B_{3,0} \cdot \dim B_{1,1}}` given by
+the dimensions of the boundaries $`B_{k,i} \subseteq C_{k,i}`, the images of the differentials into
+degree $`i`. -/
 theorem parityTorsion_eq_mul_of_shortExact (hS : S.ShortExact) (h₁ : S.X₁.Acyclic)
     (h₃ : S.X₃.Acyclic) (c₁ : ∀ i, Basis (Fin (n₁ i)) F (S.X₁.X i))
     (c₃ : ∀ i, Basis (Fin (n₃ i)) F (S.X₃.X i)) (c₂ : ∀ i, Basis (Fin (n₁ i + n₃ i)) F (S.X₂.X i))
@@ -737,13 +764,13 @@ theorem parityTorsion_eq_mul_of_shortExact (hS : S.ShortExact) (h₁ : S.X₁.Ac
   simp only [mul_inv, pow_add, ← inv_pow, inv_neg, inv_one]
   ring
 
-/-- **Torsion of a split short exact sequence.** Let `0 → C₁ → C₂ → C₃ → 0` be a split short exact
-sequence of two-periodic complexes of vector spaces, with compatible bases: the basis `c₂ i` of
-`C₂ᵢ` is the image of the basis `c₁ i` of `C₁ᵢ` followed by lifts of the basis `c₃ i` of `C₃ᵢ`.
-Then `τ(C₂) = ε · τ(C₁) · τ(C₃)`, with the sign
-`ε = (-1) ^ (dim B₃,₁ · dim B₁,₀ + dim B₃,₀ · dim B₁,₁)` given by the dimensions of the boundaries
-`Bₖ,ᵢ ⊆ Cₖ,ᵢ`. This holds for all complexes: when `C₁` or `C₃` is not acyclic, neither is `C₂`,
-and both sides are `0`. -/
+/-- *Torsion of a split short exact sequence.* Let $`0 \to C_1 \to C_2 \to C_3 \to 0` be a split
+short exact sequence of two-periodic complexes of vector spaces, with compatible bases: the basis
+$`c_2 i` of $`C_{2i}` is the image of the basis $`c_1 i` of $`C_{1i}` followed by lifts of the basis
+$`c_3 i` of $`C_{3i}`. Then $`\tau(C_2) = \varepsilon \cdot \tau(C_1) \cdot \tau(C_3)`, with the
+sign $`\varepsilon = (-1)^{\dim B_{3,1} \cdot \dim B_{1,0} + \dim B_{3,0} \cdot \dim B_{1,1}}` given
+by the dimensions of the boundaries $`B_{k,i} \subseteq C_{k,i}`. This holds for all complexes: when
+$`C_1` or $`C_3` is not acyclic, neither is $`C_2`, and both sides are $`0`. -/
 theorem parityTorsion_eq_mul_of_splitting (σ : S.Splitting)
     (c₁ : ∀ i, Basis (Fin (n₁ i)) F (S.X₁.X i)) (c₃ : ∀ i, Basis (Fin (n₃ i)) F (S.X₃.X i))
     (c₂ : ∀ i, Basis (Fin (n₁ i + n₃ i)) F (S.X₂.X i))
@@ -762,12 +789,13 @@ theorem parityTorsion_eq_mul_of_splitting (σ : S.Splitting)
 
 variable {C₁ C₃ : HomologicalComplex (ModuleCat F) (ComplexShape.up (ZMod 2))}
 
-/-- **Torsion of a direct sum.** The torsion of the biproduct `C₁ ⊞ C₃` of two based two-periodic
-complexes, based in each degree by the basis of `C₁` followed by the basis of `C₃`, is
-`τ(C₁ ⊞ C₃) = ε · τ(C₁) · τ(C₃)`, with the sign
-`ε = (-1) ^ (dim B₃,₁ · dim B₁,₀ + dim B₃,₀ · dim B₁,₁)` given by the dimensions of the boundaries
-`Bₖ,ᵢ ⊆ Cₖ,ᵢ`. This holds for all complexes: `C₁ ⊞ C₃` is acyclic exactly when `C₁` and `C₃` both
-are, and both sides are `0` otherwise. -/
+/-- *Torsion of a direct sum.* The torsion of the biproduct {lean}`C₁ ⊞ C₃` of two based
+two-periodic complexes, based in each degree by the basis of {lean}`C₁` followed by the basis of
+{lean}`C₃`, is $`\tau(C_1 \boxplus C_3) = \varepsilon \cdot \tau(C_1) \cdot \tau(C_3)`, with the
+sign $`\varepsilon = (-1)^{\dim B_{3,1} \cdot \dim B_{1,0} + \dim B_{3,0} \cdot \dim B_{1,1}}` given
+by the dimensions of the boundaries $`B_{k,i} \subseteq C_{k,i}`. This holds for all complexes:
+{lean}`C₁ ⊞ C₃` is acyclic exactly when {lean}`C₁` and {lean}`C₃` both are, and both sides are $`0`
+otherwise. -/
 theorem parityTorsion_biprod (c₁ : ∀ i, Basis (Fin (n₁ i)) F (C₁.X i))
     (c₃ : ∀ i, Basis (Fin (n₃ i)) F (C₃.X i)) :
     (C₁ ⊞ C₃).parityTorsion (fun i ↦ (biprodXBasis (c₁ i) (c₃ i)).reindex finSumFinEquiv) =

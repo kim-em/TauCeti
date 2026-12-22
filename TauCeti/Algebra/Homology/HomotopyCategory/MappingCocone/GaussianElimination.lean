@@ -7,66 +7,76 @@ module
 
 public import TauCeti.Algebra.Homology.Contraction.Basic
 public import TauCeti.Algebra.Homology.HomotopyCategory.MappingCocone.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian elimination for mapping cones
 
-Let `f : K₁ ⊞ K₂ ⟶ L₁ ⊞ L₂` be a morphism of cochain complexes whose component `K₁ ⟶ L₂` is an
-isomorphism `e`. Writing `f` as the matrix `(a, b) ↦ (f₁₁ a + f₂₁ b, e a + f₂₂ b)`, the mapping
-cone of `f` contracts onto the mapping cone of the *Schur complement*
-`g = f₂₁ - f₂₂ ≫ e⁻¹ ≫ f₁₁ : K₂ ⟶ L₁`, by a special contraction (`TauCeti.SpecialContraction`,
-a strong deformation retraction) whose inclusion and projection are maps of mapping cones induced
-by commutative squares:
+Let $`f : K_1 \boxplus K_2 \longrightarrow L_1 \boxplus L_2` be a morphism of cochain complexes
+whose component $`K_1 \longrightarrow L_2` is an isomorphism $`e`. Writing $`f` as the matrix
+$`(a, b) \mapsto (f_{11} a + f_{21} b, e a + f_{22} b)`, the mapping cone of $`f` contracts onto the
+mapping cone of the _Schur complement_
+$`g = f_{21} - f_{22} \gg e^{-1} \gg f_{11} : K_2 \longrightarrow L_1`, by a special contraction
+({name}`TauCeti.SpecialContraction`, a strong deformation retraction) whose inclusion and projection
+are maps of mapping cones induced by commutative squares:
 
-* the projection `mappingCone f ⟶ mappingCone g` is induced by the projection `K₁ ⊞ K₂ ⟶ K₂` and
-  by `(x, y) ↦ x - f₁₁ e⁻¹ y : L₁ ⊞ L₂ ⟶ L₁`;
-* the inclusion `mappingCone g ⟶ mappingCone f` is induced by `b ↦ (-e⁻¹ f₂₂ b, b) : K₂ ⟶ K₁ ⊞ K₂`
-  and by the inclusion `L₁ ⟶ L₁ ⊞ L₂`;
-* the contracting homotopy sends the `L₁ ⊞ L₂`-summand of the cone to its `K₁ ⊞ K₂`-summand by
-  `(x, y) ↦ (e⁻¹ y, 0)`.
+* the projection $`\operatorname{mappingCone}(f) \longrightarrow \operatorname{mappingCone}(g)` is
+  induced by the projection $`K_1 \boxplus K_2 \longrightarrow K_2` and by
+  $`(x, y) \mapsto x - f_{11} e^{-1} y : L_1 \boxplus L_2 \longrightarrow L_1`;
+* the inclusion $`\operatorname{mappingCone}(g) \longrightarrow \operatorname{mappingCone}(f)` is
+  induced by $`b \mapsto (-e^{-1} f_{22} b, b) : K_2 \longrightarrow K_1 \boxplus K_2` and by the
+  inclusion $`L_1 \longrightarrow L_1 \boxplus L_2`;
+* the contracting homotopy sends the $`L_1 \boxplus L_2`-summand of the cone to its
+  $`K_1 \boxplus K_2`-summand by $`(x, y) \mapsto (e^{-1} y, 0)`.
 
-Shifting by `-1` gives a homotopy equivalence of mapping cocones, compatible with their
+Shifting by $`-1` gives a homotopy equivalence of mapping cocones, compatible with their
 projections. This is the mapping cone form of the Gaussian elimination lemma for complexes.
 
-The main instance is the morphism `(a, b) ↦ (u a, e a - s b) : A ⊞ F ⟶ A' ⊞ B` with `e : A ≅ B`,
-whose Schur complement is `s ≫ e⁻¹ ≫ u : F ⟶ A'`. Its second component imposes the relation
-`e a = s b`, and eliminating `a` shows that its fibre is homotopy equivalent to the single fibre
-of `s ≫ e⁻¹ ≫ u` (`CochainComplex.mappingCocone.biprodLiftHomotopyEquiv`). Besser's rigid
-syntomic complex of weight `r` is the fibre of a morphism of this shape, with `A` the rigid
-cohomology of the special fibre over `K₀`, `u = 1 - p^(-r) φ`, `e` the scalar extension from `K₀`
-to `K`, `F` the `r`-th Hodge step of de Rham cohomology of the generic fibre and `s` the
-specialization map `sp_r`. When `K = K₀`, `e` is an isomorphism, and the complex becomes the single
-fibre of `(1 - p^(-r) φ) ∘ e⁻¹ ∘ sp_r`, with `sp_r` retained as a map (Besser, Remark 8.7).
+The main instance is the morphism
+$`(a, b) \mapsto (u a, e a - s b) : A \boxplus F \longrightarrow A' \boxplus B` with
+$`e : A \cong B`, whose Schur complement is $`s \gg e^{-1} \gg u : F \longrightarrow A'`. Its second
+component imposes the relation $`e a = s b`, and eliminating $`a` shows that its fibre is homotopy
+equivalent to the single fibre of $`s \gg e^{-1} \gg u`
+({forward}`CochainComplex.mappingCocone.biprodLiftHomotopyEquiv`). Besser's rigid syntomic complex
+of weight $`r` is the fibre of a morphism of this shape, with $`A` the rigid cohomology of the
+special fibre over $`K_0`, $`u = 1 - p^{-r} \varphi`, $`e` the scalar extension from $`K_0` to $`K`,
+$`F` the $`r`-th Hodge step of de Rham cohomology of the generic fibre and $`s` the specialization
+map $`sp_r`. When $`K = K_0`, $`e` is an isomorphism, and the complex becomes the single fibre of
+$`(1 - p^{-r} \varphi) \circ e^{-1} \circ sp_r`, with $`sp_r` retained as a map (Besser, Remark
+8.7).
 
 ## Main definitions
 
-* `CochainComplex.mappingCone.gaussianEliminationContraction`: the special contraction of
-  `mappingCone f` onto `mappingCone g`, with homotopy
-  `CochainComplex.mappingCone.gaussianEliminationHomotopy`.
-* `CochainComplex.mappingCocone.gaussianEliminationHomotopyEquiv`: the homotopy equivalence
-  `mappingCocone f ≃ mappingCocone g`.
-* `CochainComplex.mappingCocone.biprodLiftHomotopyEquiv`: the homotopy equivalence between the
-  fibre of `(a, b) ↦ (u a, e a - s b)` and the fibre of `s ≫ e⁻¹ ≫ u`.
+* {forward}`CochainComplex.mappingCone.gaussianEliminationContraction`: the special contraction of
+  $`\operatorname{mappingCone}(f)` onto $`\operatorname{mappingCone}(g)`, with homotopy
+  {forward}`CochainComplex.mappingCone.gaussianEliminationHomotopy`.
+* {forward}`CochainComplex.mappingCocone.gaussianEliminationHomotopyEquiv`: the homotopy equivalence
+  $`\operatorname{mappingCocone}(f) \simeq \operatorname{mappingCocone}(g)`.
+* {forward}`CochainComplex.mappingCocone.biprodLiftHomotopyEquiv`: the homotopy equivalence between
+  the fibre of $`(a, b) \mapsto (u a, e a - s b)` and the fibre of $`s \gg e^{-1} \gg u`.
 
 ## Main results
 
-* `CochainComplex.mappingCone.δ_gaussianEliminationHomotopy`: the differential of the contracting
-  homotopy is the identity minus the projection onto `mappingCone g` followed by the inclusion.
-* `CochainComplex.mappingCocone.gaussianEliminationHomotopyEquiv_inv_hom_id`: the homotopy
+* {forward}`CochainComplex.mappingCone.δ_gaussianEliminationHomotopy`: the differential of the
+  contracting homotopy is the identity minus the projection onto $`\operatorname{mappingCone}(g)`
+  followed by the inclusion.
+* {forward}`CochainComplex.mappingCocone.gaussianEliminationHomotopyEquiv_inv_hom_id`: the homotopy
   inverse is a section of the equivalence on the nose.
-* `CochainComplex.mappingCocone.gaussianEliminationHomotopyEquiv_hom_comp_fst`,
-  `CochainComplex.mappingCocone.gaussianEliminationHomotopyEquiv_inv_comp_fst`: compatibility
-  with the projections to `K₁ ⊞ K₂` and to `K₂`.
-* `CochainComplex.mappingCocone.biprodLiftHomotopyEquiv_hom_comp_fst`,
-  `CochainComplex.mappingCocone.biprodLiftHomotopyEquiv_inv_comp_fst`: the same for the fibre of
-  `(a, b) ↦ (u a, e a - s b)`, whose homotopy inverse is `b ↦ (e⁻¹ s b, b)` on the first
-  component.
+* {forward}`CochainComplex.mappingCocone.gaussianEliminationHomotopyEquiv_hom_comp_fst`,
+  {forward}`CochainComplex.mappingCocone.gaussianEliminationHomotopyEquiv_inv_comp_fst`:
+  compatibility with the projections to $`K_1 \boxplus K_2` and to $`K_2`.
+* {forward}`CochainComplex.mappingCocone.biprodLiftHomotopyEquiv_hom_comp_fst`,
+  {forward}`CochainComplex.mappingCocone.biprodLiftHomotopyEquiv_inv_comp_fst`: the same for the
+  fibre of $`(a, b) \mapsto (u a, e a - s b)`, whose homotopy inverse is
+  $`b \mapsto (e^{-1} s b, b)` on the first component.
 
 ## References
 
-* D. Bar-Natan, *Fast Khovanov homology computations*, J. Knot Theory Ramifications 16 (2007),
+* D. Bar-Natan, _Fast Khovanov homology computations_, J. Knot Theory Ramifications 16 (2007),
   Lemma 4.2 (Gaussian elimination).
-* A. Besser, *Syntomic regulators and p-adic integration I: rigid syntomic regulators*, Israel J.
+* A. Besser, _Syntomic regulators and p-adic integration I: rigid syntomic regulators_, Israel J.
   Math. 120 (2000), Definition 6.1, Proposition 6.3 and Remark 8.7.
 -/
 
@@ -95,8 +105,9 @@ private lemma gaussianElimination_inl_snd_inv {Z : CochainComplex C ℤ} (h : K�
   rw [reassoc_of% he, e.hom_inv_id_assoc]
 
 include he hg in
-/-- The square from `f` to its Schur complement `g` with vertical maps the projection
-`K₁ ⊞ K₂ ⟶ K₂` and `(x, y) ↦ x - f₁₁ e⁻¹ y : L₁ ⊞ L₂ ⟶ L₁` commutes. -/
+/-- The square from {lean}`f` to its Schur complement {lean}`g` with vertical maps the projection
+{lean}`K₁ ⊞ K₂ ⟶ K₂` and
+$`(x, y) \mapsto x - f_{11} e^{-1} y : L_1 \boxplus L_2 \longrightarrow L_1` commutes. -/
 lemma gaussianElimination_comm_hom :
     f ≫ biprod.desc (𝟙 L₁) (-(e.inv ≫ biprod.inl ≫ f ≫ biprod.fst)) = biprod.snd ≫ g := by
   apply biprod.hom_ext'
@@ -104,8 +115,9 @@ lemma gaussianElimination_comm_hom :
   · simp [biprod.desc_eq, ← hg, sub_eq_add_neg]
 
 include he hg in
-/-- The square from the Schur complement `g` to `f` with vertical maps
-`b ↦ (-e⁻¹ f₂₂ b, b) : K₂ ⟶ K₁ ⊞ K₂` and the inclusion `L₁ ⟶ L₁ ⊞ L₂` commutes. -/
+/-- The square from the Schur complement {lean}`g` to {lean}`f` with vertical maps
+$`b \mapsto (-e^{-1} f_{22} b, b) : K_2 \longrightarrow K_1 \boxplus K_2` and the inclusion
+{lean}`L₁ ⟶ L₁ ⊞ L₂` commutes. -/
 lemma gaussianElimination_comm_inv :
     g ≫ biprod.inl = biprod.lift (-(biprod.inr ≫ f ≫ biprod.snd ≫ e.inv)) (𝟙 K₂) ≫ f := by
   apply biprod.hom_ext
@@ -113,8 +125,8 @@ lemma gaussianElimination_comm_inv :
   · simp [biprod.lift_eq, he]
 
 include he in
-/-- The decomposition of the identity of `K₁ ⊞ K₂` used by the contracting homotopy of
-`gaussianEliminationContraction`. -/
+/-- The decomposition of the identity of {lean}`K₁ ⊞ K₂` used by the contracting homotopy of
+{forward}`gaussianEliminationContraction`. -/
 private lemma gaussianElimination_id_source :
     f ≫ biprod.snd ≫ e.inv ≫ biprod.inl +
         biprod.snd ≫ biprod.lift (-(biprod.inr ≫ f ≫ biprod.snd ≫ e.inv)) (𝟙 K₂) =
@@ -124,8 +136,8 @@ private lemma gaussianElimination_id_source :
   · simp [biprod.lift_eq]
 
 include he in
-/-- The decomposition of the identity of `L₁ ⊞ L₂` used by the contracting homotopy of
-`gaussianEliminationContraction`. -/
+/-- The decomposition of the identity of {lean}`L₁ ⊞ L₂` used by the contracting homotopy of
+{forward}`gaussianEliminationContraction`. -/
 private lemma gaussianElimination_id_target :
     biprod.snd ≫ e.inv ≫ biprod.inl ≫ f +
         biprod.desc (𝟙 L₁) (-(e.inv ≫ biprod.inl ≫ f ≫ biprod.fst)) ≫ biprod.inl =
@@ -136,35 +148,36 @@ private lemma gaussianElimination_id_target :
     · simp
     · simp [he]
 
-/-- The contracting homotopy of `gaussianEliminationContraction`: it sends the `L₁ ⊞ L₂`-summand of
-`mappingCone f` to its `K₁ ⊞ K₂`-summand by `(x, y) ↦ (e⁻¹ y, 0)`, and vanishes on the
-`K₁ ⊞ K₂`-summand. -/
+/-- The contracting homotopy of {forward}`gaussianEliminationContraction`: it sends the
+{lean}`L₁ ⊞ L₂`-summand of {lean}`mappingCone f` to its {lean}`K₁ ⊞ K₂`-summand by
+$`(x, y) \mapsto (e^{-1} y, 0)`, and vanishes on the {lean}`K₁ ⊞ K₂`-summand. -/
 noncomputable def gaussianEliminationHomotopy : Cochain (mappingCone f) (mappingCone f) (-1) :=
   descCochain f (0 : Cochain _ _ (-2))
     ((Cochain.ofHom (biprod.snd ≫ e.inv ≫ biprod.inl)).comp (inl f) (zero_add _)) (by lia)
 
-/-- `gaussianEliminationHomotopy` vanishes on the `K₁ ⊞ K₂`-summand of `mappingCone f`. -/
+/-- {name}`gaussianEliminationHomotopy` vanishes on the {lean}`K₁ ⊞ K₂`-summand of
+{lean}`mappingCone f`. -/
 @[simp]
 lemma inl_gaussianEliminationHomotopy :
     (inl f).comp (gaussianEliminationHomotopy f e) (show (-1 : ℤ) + -1 = -2 by lia) = 0 :=
   inl_descCochain ..
 
-/-- `gaussianEliminationHomotopy` sends the `L₁ ⊞ L₂`-summand of `mappingCone f` to its
-`K₁ ⊞ K₂`-summand by `(x, y) ↦ (e⁻¹ y, 0)`. -/
+/-- {name}`gaussianEliminationHomotopy` sends the {lean}`L₁ ⊞ L₂`-summand of {lean}`mappingCone f`
+to its {lean}`K₁ ⊞ K₂`-summand by $`(x, y) \mapsto (e^{-1} y, 0)`. -/
 @[simp]
 lemma inr_gaussianEliminationHomotopy :
     (Cochain.ofHom (inr f)).comp (gaussianEliminationHomotopy f e) (zero_add _) =
       (Cochain.ofHom (biprod.snd ≫ e.inv ≫ biprod.inl)).comp (inl f) (zero_add _) :=
   inr_descCochain ..
 
-/-- The componentwise form of `inl_gaussianEliminationHomotopy`. -/
+/-- The componentwise form of {name}`inl_gaussianEliminationHomotopy`. -/
 @[reassoc (attr := simp)]
 lemma inl_v_gaussianEliminationHomotopy_v (p₁ p₂ p₃ : ℤ) (h₁₂ : p₁ + (-1) = p₂)
     (h₂₃ : p₂ + (-1) = p₃) :
     (inl f).v p₁ p₂ h₁₂ ≫ (gaussianEliminationHomotopy f e).v p₂ p₃ h₂₃ = 0 := by
   rw [gaussianEliminationHomotopy, inl_v_descCochain_v, Cochain.zero_v]
 
-/-- The componentwise form of `inr_gaussianEliminationHomotopy`. -/
+/-- The componentwise form of {name}`inr_gaussianEliminationHomotopy`. -/
 @[reassoc (attr := simp)]
 lemma inr_f_gaussianEliminationHomotopy_v (p₁ p₂ : ℤ) (h₁₂ : p₁ + (-1) = p₂) :
     (inr f).f p₁ ≫ (gaussianEliminationHomotopy f e).v p₁ p₂ h₁₂ =
@@ -172,8 +185,9 @@ lemma inr_f_gaussianEliminationHomotopy_v (p₁ p₂ : ℤ) (h₁₂ : p₁ + (-
   rw [gaussianEliminationHomotopy, inr_f_descCochain_v, Cochain.zero_cochain_comp_v,
     Cochain.ofHom_v]
 
-/-- `gaussianEliminationHomotopy` is a contracting homotopy: its differential is the identity of
-`mappingCone f` minus the projection onto `mappingCone g` followed by the inclusion back. -/
+/-- {name}`gaussianEliminationHomotopy` is a contracting homotopy: its differential is the identity
+of {lean}`mappingCone f` minus the projection onto {lean}`mappingCone g` followed by the inclusion
+back. -/
 lemma δ_gaussianEliminationHomotopy :
     δ (-1) 0 (gaussianEliminationHomotopy f e) = Cochain.ofHom (𝟙 _ -
       map f g biprod.snd (biprod.desc (𝟙 L₁) (-(e.inv ≫ biprod.inl ≫ f ≫ biprod.fst)))
@@ -198,12 +212,13 @@ lemma δ_gaussianEliminationHomotopy :
     conv_rhs => rw [← Category.id_comp (inr f), ← gaussianElimination_id_target f e he]
     simp only [Preadditive.add_comp, Category.assoc]
 
-/-- **Gaussian elimination for mapping cones.** If the component `K₁ ⟶ L₂` of
-`f : K₁ ⊞ K₂ ⟶ L₁ ⊞ L₂` is an isomorphism `e`, then `mappingCone f` contracts onto the mapping
-cone of the Schur complement `g = f₂₁ - f₂₂ ≫ e⁻¹ ≫ f₁₁ : K₂ ⟶ L₁`, by a special contraction
-(a strong deformation retraction). Its inclusion is induced by `b ↦ (-e⁻¹ f₂₂ b, b)` and the
-inclusion `L₁ ⟶ L₁ ⊞ L₂`, its projection by the projection `K₁ ⊞ K₂ ⟶ K₂` and
-`(x, y) ↦ x - f₁₁ e⁻¹ y`, and its homotopy is `gaussianEliminationHomotopy`. -/
+/-- *Gaussian elimination for mapping cones.* If the component $`K_1 \longrightarrow L_2` of
+{lean}`f : K₁ ⊞ K₂ ⟶ L₁ ⊞ L₂` is an isomorphism {lean}`e`, then {lean}`mappingCone f` contracts onto
+the mapping cone of the Schur complement
+$`g = f_{21} - f_{22} \gg e^{-1} \gg f_{11} : K_2 \longrightarrow L_1`, by a special contraction (a
+strong deformation retraction). Its inclusion is induced by $`b \mapsto (-e^{-1} f_{22} b, b)` and
+the inclusion {lean}`L₁ ⟶ L₁ ⊞ L₂`, its projection by the projection {lean}`K₁ ⊞ K₂ ⟶ K₂` and
+$`(x, y) \mapsto x - f_{11} e^{-1} y`, and its homotopy is {name}`gaussianEliminationHomotopy`. -/
 noncomputable def gaussianEliminationContraction :
     TauCeti.SpecialContraction (mappingCone f) (mappingCone g) where
   incl := map g f (biprod.lift (-(biprod.inr ≫ f ≫ biprod.snd ≫ e.inv)) (𝟙 K₂)) biprod.inl
@@ -255,19 +270,20 @@ end mappingCone
 
 namespace mappingCocone
 
-/-- **Gaussian elimination for mapping cocones.** If the component `K₁ ⟶ L₂` of
-`f : K₁ ⊞ K₂ ⟶ L₁ ⊞ L₂` is an isomorphism `e`, then the mapping cocone of `f` is homotopy
-equivalent to the mapping cocone of the Schur complement `g = f₂₁ - f₂₂ ≫ e⁻¹ ≫ f₁₁ : K₂ ⟶ L₁`.
-Its map to `mappingCocone g` is the shift by `-1` of the projection of
-`CochainComplex.mappingCone.gaussianEliminationContraction`, and its homotopy inverse is the shift
-of the inclusion. -/
+/-- *Gaussian elimination for mapping cocones.* If the component $`K_1 \longrightarrow L_2` of
+{lean}`f : K₁ ⊞ K₂ ⟶ L₁ ⊞ L₂` is an isomorphism {lean}`e`, then the mapping cocone of {lean}`f` is
+homotopy equivalent to the mapping cocone of the Schur complement
+$`g = f_{21} - f_{22} \gg e^{-1} \gg f_{11} : K_2 \longrightarrow L_1`. Its map to
+{lean}`mappingCocone g` is the shift by $`-1` of the projection of
+{name}`CochainComplex.mappingCone.gaussianEliminationContraction`, and its homotopy inverse is the
+shift of the inclusion. -/
 noncomputable def gaussianEliminationHomotopyEquiv :
     HomotopyEquiv (mappingCocone f) (mappingCocone g) :=
   ((mappingCone.gaussianEliminationContraction f e he g hg).homotopyEquiv.shift (-1)).symm
 
-/-- The map `mappingCocone f ⟶ mappingCocone g` of `gaussianEliminationHomotopyEquiv` is the
-map of mapping cocones induced by the square of the projection of
-`CochainComplex.mappingCone.gaussianEliminationContraction`. -/
+/-- The map {lean}`mappingCocone f ⟶ mappingCocone g` of {name}`gaussianEliminationHomotopyEquiv` is
+the map of mapping cocones induced by the square of the projection of
+{name}`CochainComplex.mappingCone.gaussianEliminationContraction`. -/
 lemma gaussianEliminationHomotopyEquiv_hom :
     (gaussianEliminationHomotopyEquiv f e he g hg).hom =
       map f g biprod.snd (biprod.desc (𝟙 L₁) (-(e.inv ≫ biprod.inl ≫ f ≫ biprod.fst)))
@@ -276,9 +292,9 @@ lemma gaussianEliminationHomotopyEquiv_hom :
     TauCeti.Contraction.homotopyEquiv_inv, mappingCone.gaussianEliminationContraction_proj,
     map_def]
 
-/-- The homotopy inverse `mappingCocone g ⟶ mappingCocone f` of
-`gaussianEliminationHomotopyEquiv` is the map of mapping cocones induced by the square of the
-inclusion of `CochainComplex.mappingCone.gaussianEliminationContraction`. -/
+/-- The homotopy inverse {lean}`mappingCocone g ⟶ mappingCocone f` of
+{name}`gaussianEliminationHomotopyEquiv` is the map of mapping cocones induced by the square of the
+inclusion of {name}`CochainComplex.mappingCone.gaussianEliminationContraction`. -/
 lemma gaussianEliminationHomotopyEquiv_inv :
     (gaussianEliminationHomotopyEquiv f e he g hg).inv =
       map g f (biprod.lift (-(biprod.inr ≫ f ≫ biprod.snd ≫ e.inv)) (𝟙 K₂)) biprod.inl
@@ -287,7 +303,8 @@ lemma gaussianEliminationHomotopyEquiv_inv :
     TauCeti.Contraction.homotopyEquiv_hom, mappingCone.gaussianEliminationContraction_incl,
     map_def]
 
-/-- The homotopy inverse of `gaussianEliminationHomotopyEquiv` is a section of it on the nose. -/
+/-- The homotopy inverse of {name}`gaussianEliminationHomotopyEquiv` is a section of it on the nose.
+-/
 @[reassoc (attr := simp)]
 lemma gaussianEliminationHomotopyEquiv_inv_hom_id :
     (gaussianEliminationHomotopyEquiv f e he g hg).inv ≫
@@ -302,16 +319,17 @@ lemma gaussianEliminationHomotopyEquiv_inv_hom_id :
   -- `h` is stated for `(mappingCone g)⟦-1⟧`, which is `mappingCocone g` by definition.
   exact h
 
-/-- The equivalence `mappingCocone f ⟶ mappingCocone g` is compatible with the projections to
-`K₁ ⊞ K₂` and `K₂`: on the first component it is the projection `K₁ ⊞ K₂ ⟶ K₂`. -/
+/-- The equivalence {lean}`mappingCocone f ⟶ mappingCocone g` is compatible with the projections to
+{lean}`K₁ ⊞ K₂` and {lean}`K₂`: on the first component it is the projection {lean}`K₁ ⊞ K₂ ⟶ K₂`. -/
 @[reassoc (attr := simp)]
 lemma gaussianEliminationHomotopyEquiv_hom_comp_fst :
     (gaussianEliminationHomotopyEquiv f e he g hg).hom ≫ fst g = fst f ≫ biprod.snd := by
   rw [gaussianEliminationHomotopyEquiv_hom]
   exact map_fst _ _ _ _ _
 
-/-- The homotopy inverse `mappingCocone g ⟶ mappingCocone f` is compatible with the projections
-to `K₂` and `K₁ ⊞ K₂`: on the first component it is `b ↦ (-e⁻¹ f₂₂ b, b)`. -/
+/-- The homotopy inverse {lean}`mappingCocone g ⟶ mappingCocone f` is compatible with the
+projections to {lean}`K₂` and {lean}`K₁ ⊞ K₂`: on the first component it is
+$`b \mapsto (-e^{-1} f_{22} b, b)`. -/
 @[reassoc (attr := simp)]
 lemma gaussianEliminationHomotopyEquiv_inv_comp_fst :
     (gaussianEliminationHomotopyEquiv f e he g hg).inv ≫ fst f =
@@ -319,8 +337,8 @@ lemma gaussianEliminationHomotopyEquiv_inv_comp_fst :
   rw [gaussianEliminationHomotopyEquiv_inv]
   exact map_fst _ _ _ _ _
 
-/-- On the second component, the equivalence `mappingCocone f ⟶ mappingCocone g` is
-`(x, y) ↦ x - f₁₁ e⁻¹ y`. -/
+/-- On the second component, the equivalence {lean}`mappingCocone f ⟶ mappingCocone g` is
+$`(x, y) \mapsto x - f_{11} e^{-1} y`. -/
 @[reassoc (attr := simp)]
 lemma gaussianEliminationHomotopyEquiv_hom_f_snd_v (p : ℤ) :
     (gaussianEliminationHomotopyEquiv f e he g hg).hom.f p ≫ (snd g).v p (p + -1) rfl =
@@ -329,8 +347,8 @@ lemma gaussianEliminationHomotopyEquiv_hom_f_snd_v (p : ℤ) :
   rw [gaussianEliminationHomotopyEquiv_hom]
   exact map_f_snd_v _ _ _ _ _ p
 
-/-- On the second component, the homotopy inverse `mappingCocone g ⟶ mappingCocone f` is the
-inclusion `L₁ ⟶ L₁ ⊞ L₂`. -/
+/-- On the second component, the homotopy inverse {lean}`mappingCocone g ⟶ mappingCocone f` is the
+inclusion {lean}`L₁ ⟶ L₁ ⊞ L₂`. -/
 @[reassoc (attr := simp)]
 lemma gaussianEliminationHomotopyEquiv_inv_f_snd_v (p : ℤ) :
     (gaussianEliminationHomotopyEquiv f e he g hg).inv.f p ≫ (snd f).v p (p + -1) rfl =
@@ -346,46 +364,47 @@ namespace mappingCocone
 
 variable {A A' B F : CochainComplex C ℤ} (u : A ⟶ A') (e : A ≅ B) (s : F ⟶ B)
 
-/-- The fibre of `(a, b) ↦ (u a, e a - s b) : A ⊞ F ⟶ A' ⊞ B`, where `e : A ≅ B`, is homotopy
-equivalent to the fibre of `s ≫ e⁻¹ ≫ u : F ⟶ A'`: the second component of the first morphism
-imposes the relation `e a = s b`, which eliminates `a`. This is the case of
-`gaussianEliminationHomotopyEquiv` whose Schur complement is `s ≫ e⁻¹ ≫ u`. -/
+/-- The fibre of $`(a, b) \mapsto (u a, e a - s b) : A \boxplus F \longrightarrow A' \boxplus B`,
+where $`e : A \cong B`, is homotopy equivalent to the fibre of
+$`s \gg e^{-1} \gg u : F \longrightarrow A'`: the second component of the first morphism imposes the
+relation $`e a = s b`, which eliminates $`a`. This is the case of
+{name}`gaussianEliminationHomotopyEquiv` whose Schur complement is $`s \gg e^{-1} \gg u`. -/
 noncomputable def biprodLiftHomotopyEquiv :
     HomotopyEquiv (mappingCocone (biprod.lift (biprod.fst ≫ u) (biprod.fst ≫ e.hom -
       biprod.snd ≫ s))) (mappingCocone (s ≫ e.inv ≫ u)) :=
   gaussianEliminationHomotopyEquiv _ e (by simp) _ (by simp)
 
-/-- The homotopy inverse of `biprodLiftHomotopyEquiv` is a section of it on the nose. -/
+/-- The homotopy inverse of {name}`biprodLiftHomotopyEquiv` is a section of it on the nose. -/
 @[reassoc (attr := simp)]
 lemma biprodLiftHomotopyEquiv_inv_hom_id :
     (biprodLiftHomotopyEquiv u e s).inv ≫ (biprodLiftHomotopyEquiv u e s).hom = 𝟙 _ :=
   gaussianEliminationHomotopyEquiv_inv_hom_id ..
 
-/-- On the first component, the equivalence `biprodLiftHomotopyEquiv` is the projection
-`A ⊞ F ⟶ F`. -/
+/-- On the first component, the equivalence {name}`biprodLiftHomotopyEquiv` is the projection
+{lean}`A ⊞ F ⟶ F`. -/
 @[reassoc (attr := simp)]
 lemma biprodLiftHomotopyEquiv_hom_comp_fst :
     (biprodLiftHomotopyEquiv u e s).hom ≫ fst (s ≫ e.inv ≫ u) = fst _ ≫ biprod.snd :=
   gaussianEliminationHomotopyEquiv_hom_comp_fst ..
 
-/-- On the first component, the homotopy inverse of `biprodLiftHomotopyEquiv` is
-`b ↦ (e⁻¹ s b, b) : F ⟶ A ⊞ F`. -/
+/-- On the first component, the homotopy inverse of {name}`biprodLiftHomotopyEquiv` is
+$`b \mapsto (e^{-1} s b, b) : F \longrightarrow A \boxplus F`. -/
 @[reassoc (attr := simp)]
 lemma biprodLiftHomotopyEquiv_inv_comp_fst :
     (biprodLiftHomotopyEquiv u e s).inv ≫ fst _ =
       fst (s ≫ e.inv ≫ u) ≫ biprod.lift (s ≫ e.inv) (𝟙 F) := by
   simp [biprodLiftHomotopyEquiv]
 
-/-- On the second component, the equivalence `biprodLiftHomotopyEquiv` is
-`(x, y) ↦ x - u e⁻¹ y : A' ⊞ B ⟶ A'`. -/
+/-- On the second component, the equivalence {name}`biprodLiftHomotopyEquiv` is
+$`(x, y) \mapsto x - u e^{-1} y : A' \boxplus B \longrightarrow A'`. -/
 @[reassoc (attr := simp)]
 lemma biprodLiftHomotopyEquiv_hom_f_snd_v (p : ℤ) :
     (biprodLiftHomotopyEquiv u e s).hom.f p ≫ (snd (s ≫ e.inv ≫ u)).v p (p + -1) rfl =
       (snd _).v p (p + -1) rfl ≫ (biprod.desc (𝟙 A') (-(e.inv ≫ u))).f (p + -1) := by
   simp [biprodLiftHomotopyEquiv]
 
-/-- On the second component, the homotopy inverse of `biprodLiftHomotopyEquiv` is the inclusion
-`A' ⟶ A' ⊞ B`. -/
+/-- On the second component, the homotopy inverse of {name}`biprodLiftHomotopyEquiv` is the
+inclusion {lean}`A' ⟶ A' ⊞ B`. -/
 @[reassoc (attr := simp)]
 lemma biprodLiftHomotopyEquiv_inv_f_snd_v (p : ℤ) :
     (biprodLiftHomotopyEquiv u e s).inv.f p ≫ (snd _).v p (p + -1) rfl =

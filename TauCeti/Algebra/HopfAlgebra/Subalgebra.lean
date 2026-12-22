@@ -14,64 +14,76 @@ import TauCeti.Algebra.HopfAlgebra.Basic
 import TauCeti.Algebra.HopfAlgebra.TensorShear
 import TauCeti.LinearAlgebra.TensorProduct.Basic
 import TauCeti.RingTheory.Flat.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hopf subalgebras
 
-A subalgebra `A` of a Hopf algebra `H` over `R` is a **Hopf subalgebra** when comultiplication
-maps `A` into the image of `A ⊗[R] A` in `H ⊗[R] H` and the antipode maps `A` into itself. When
-`H` and `A` are flat over `R` (for instance over a field), the map `A ⊗[R] A → H ⊗[R] H` is
-injective, so the comultiplication, counit and antipode of `H` restrict to a Hopf algebra
-structure on `A` for which the inclusion is a morphism of bialgebras.
+A subalgebra $`A` of a Hopf algebra $`H` over $`R` is a *Hopf subalgebra* when comultiplication maps
+$`A` into the image of $`A \otimes_{R} A` in $`H \otimes_{R} H` and the antipode maps $`A` into
+itself. When $`H` and $`A` are flat over $`R` (for instance over a field), the map
+$`A \otimes_{R} A \to H \otimes_{R} H` is injective, so the comultiplication, counit and antipode of
+$`H` restrict to a Hopf algebra structure on $`A` for which the inclusion is a morphism of
+bialgebras.
 
-For commutative `H`, the inclusion of a Hopf subalgebra `A` is the coordinate map of a
-homomorphism of affine groups `Spec H → Spec A`; over a field, the Hopf subalgebras are exactly
-the coordinate rings of the quotients of `Spec H` (Waterhouse, §16.3). This file packages `A` as
-an object of `CommHopfAlgCat` together with the inclusion morphism, and proves the universal
-property: a morphism of commutative Hopf algebras into `H` factors, necessarily uniquely, through
-the inclusion exactly when its image lies in `A`.
+For commutative $`H`, the inclusion of a Hopf subalgebra $`A` is the coordinate map of a
+homomorphism of affine groups $`\operatorname{Spec} H \to \operatorname{Spec} A`; over a field, the
+Hopf subalgebras are exactly the coordinate rings of the quotients of $`\operatorname{Spec} H`
+(Waterhouse, §16.3). This file packages $`A` as an object of {name}`CommHopfAlgCat` together with
+the inclusion morphism, and proves the universal property: a morphism of commutative Hopf algebras
+into $`H` factors, necessarily uniquely, through the inclusion exactly when its image lies in $`A`.
 
-For `A : Subalgebra R H`, state the predicate as `A.IsHopfSubalgebra`. Given
-`hA : A.IsHopfSubalgebra`, use `hA.toSubcoalgebra` for the underlying subcoalgebra. Under the
-flatness hypotheses, `hA.hopfAlgebra` supplies the restricted Hopf structure and
-`hA.valBialgHom` its inclusion.
-For a bialgebra homomorphism `f : K →ₐc[R] H` with `hf : ∀ x, f x ∈ A`,
-`hA.codRestrict f hf` is the corestriction to `A`; `hA.coe_codRestrict_apply f hf x`
-identifies its value in `H` with `f x`.
+For $`A : \operatorname{Subalgebra}(R, H)`, state the predicate as
+{forward}`Subalgebra.IsHopfSubalgebra` of $`A`. Given $`hA` of
+{forward}`Subalgebra.IsHopfSubalgebra` for $`A`, use
+{forward}`Subalgebra.IsHopfSubalgebra.toSubcoalgebra` of $`hA` for the underlying subcoalgebra.
+Under the flatness hypotheses, {forward}`Subalgebra.IsHopfSubalgebra.hopfAlgebra` of $`hA` supplies
+the restricted Hopf structure and {forward}`Subalgebra.IsHopfSubalgebra.valBialgHom` of $`hA` its
+inclusion. For a bialgebra homomorphism $`f` from $`K` to $`H` over $`R` with
+$`hf : \forall x, f(x) \in A`, {forward}`Subalgebra.IsHopfSubalgebra.codRestrict` applied to $`hA`,
+$`f` and $`hf` is the corestriction to $`A`;
+{forward}`Subalgebra.IsHopfSubalgebra.coe_codRestrict_apply` of $`hA`, $`f`, $`hf` and $`x`
+identifies its value at $`x` in $`H` with $`f(x)`.
 
-Install the restricted structure locally with `letI : HopfAlgebra R A := hA.hopfAlgebra`.
-Then `hA.comul_apply x`, `hA.counit_apply x`, and `hA.coe_antipode_apply x` identify its
+Install the restricted structure locally with {tactic}`letI : HopfAlgebra R A := hA.hopfAlgebra`.
+Then {forward}`Subalgebra.IsHopfSubalgebra.comul_apply`,
+{forward}`Subalgebra.IsHopfSubalgebra.counit_apply`, and
+{forward}`Subalgebra.IsHopfSubalgebra.coe_antipode_apply` of $`hA` at $`x` identify its
 operations with the restricted comultiplication, ambient counit, and ambient antipode.
 
 Over a field, closure under the antipode is automatic for a finite-dimensional subalgebra of a
 commutative Hopf algebra which is stable under comultiplication
-(`Subalgebra.IsHopfSubalgebra.of_finiteDimensional`). The shear `a ⊗ b ↦ (a ⊗ 1) Δ(b)` of
-`H ⊗ H` maps the finite-dimensional image of `A ⊗ A` injectively, hence surjectively, to itself,
-and the antipode is read off from its inverse.
+({forward}`Subalgebra.IsHopfSubalgebra.of_finiteDimensional`). The shear
+$`a \otimes b \mapsto (a \otimes 1) \Delta(b)` of $`H \otimes H` maps the finite-dimensional image
+of $`A \otimes A` injectively, hence surjectively, to itself, and the antipode is read off from its
+inverse.
 
 ## Main declarations
 
-* `Subalgebra.IsHopfSubalgebra`: a subalgebra stable under comultiplication and the
+* {forward}`Subalgebra.IsHopfSubalgebra`: a subalgebra stable under comultiplication and the
   antipode.
-* `Subalgebra.IsHopfSubalgebra.map`: the image of a Hopf subalgebra under a bialgebra morphism.
-* `Subalgebra.IsHopfSubalgebra.top` and `Subalgebra.IsHopfSubalgebra.range`: the whole algebra
-  and the range of a bialgebra morphism of Hopf algebras are Hopf subalgebras.
-* `Subalgebra.IsHopfSubalgebra.hopfAlgebra`: the restricted Hopf algebra structure, under
+* {forward}`Subalgebra.IsHopfSubalgebra.map`: the image of a Hopf subalgebra under a bialgebra
+  morphism.
+* {forward}`Subalgebra.IsHopfSubalgebra.top` and {forward}`Subalgebra.IsHopfSubalgebra.range`: the
+  whole algebra and the range of a bialgebra morphism of Hopf algebras are Hopf subalgebras.
+* {forward}`Subalgebra.IsHopfSubalgebra.hopfAlgebra`: the restricted Hopf algebra structure, under
   flatness.
-* `Subalgebra.IsHopfSubalgebra.of_finiteDimensional`: over a field, a finite-dimensional
+* {forward}`Subalgebra.IsHopfSubalgebra.of_finiteDimensional`: over a field, a finite-dimensional
   subalgebra of a commutative Hopf algebra stable under comultiplication is a Hopf subalgebra.
-* `TauCeti.CommHopfAlgCat.HopfSubalgebra`: the Hopf subalgebras, ordered by inclusion.
-* `TauCeti.CommHopfAlgCat.ofHopfSubalgebra`: a Hopf subalgebra as a bundled commutative Hopf
-  algebra.
-* `TauCeti.CommHopfAlgCat.hopfSubalgebraι`: the inclusion morphism, a bialgebra morphism which
-  commutes with the antipodes and is injective, hence a monomorphism.
-* `TauCeti.CommHopfAlgCat.liftHopfSubalgebra`: the factorization of a morphism with image in the
-  Hopf subalgebra, with `TauCeti.CommHopfAlgCat.exists_comp_hopfSubalgebraι_iff`.
+* {forward}`TauCeti.CommHopfAlgCat.HopfSubalgebra`: the Hopf subalgebras, ordered by inclusion.
+* {forward}`TauCeti.CommHopfAlgCat.ofHopfSubalgebra`: a Hopf subalgebra as a bundled commutative
+  Hopf algebra.
+* {forward}`TauCeti.CommHopfAlgCat.hopfSubalgebraι`: the inclusion morphism, a bialgebra morphism
+  which commutes with the antipodes and is injective, hence a monomorphism.
+* {forward}`TauCeti.CommHopfAlgCat.liftHopfSubalgebra`: the factorization of a morphism with image
+  in the Hopf subalgebra, with {forward}`TauCeti.CommHopfAlgCat.exists_comp_hopfSubalgebraι_iff`.
 
 ## References
 
-* M. E. Sweedler, *Hopf Algebras* (1969), §4.1.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes* (1979), §§15.1 and 16.3.
+* M. E. Sweedler, _Hopf Algebras_ (1969), §4.1.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_ (1979), §§15.1 and 16.3.
 -/
 
 public section
@@ -84,14 +96,14 @@ namespace Subalgebra
 
 variable {R : Type u} {H : Type v} [CommSemiring R] [Semiring H] [HopfAlgebra R H]
 
-/-- A subalgebra `A` of a Hopf algebra `H` is a **Hopf subalgebra** when comultiplication maps it
-into the image of `A ⊗[R] A` and the antipode maps it into itself. -/
+/-- A subalgebra {lean}`A` of a Hopf algebra {lean}`H` is a *Hopf subalgebra* when comultiplication
+maps it into the image of $`A \otimes_{R} A` and the antipode maps it into itself. -/
 structure IsHopfSubalgebra (A : Subalgebra R H) : Prop where
-  /-- The comultiplication of an element of `A` lies in the image of `A ⊗[R] A`. -/
+  /-- The comultiplication of an element of {lean}`A` lies in the image of $`A \otimes_{R} A`. -/
   comul_mem ⦃x : H⦄ : x ∈ A →
     Coalgebra.comul (R := R) x ∈
       LinearMap.range (TensorProduct.map (toSubmodule A).subtype (toSubmodule A).subtype)
-  /-- The antipode maps `A` into itself. -/
+  /-- The antipode maps {lean}`A` into itself. -/
   antipode_mem ⦃x : H⦄ : x ∈ A → HopfAlgebra.antipode R x ∈ A
 
 namespace IsHopfSubalgebra
@@ -113,7 +125,7 @@ abbrev toSubcoalgebra : TauCeti.Subcoalgebra R H where
   carrier := toSubmodule A
   comul_mem' := hA.comul_mem
 
-/-- **The image of a Hopf subalgebra is a Hopf subalgebra.** A bialgebra morphism of Hopf algebras
+/-- *The image of a Hopf subalgebra is a Hopf subalgebra.* A bialgebra morphism of Hopf algebras
 maps a Hopf subalgebra onto a Hopf subalgebra. -/
 theorem map {K : Type*} [Semiring K] [HopfAlgebra R K] (f : H →ₐc[R] K) :
     (A.map (f : H →ₐ[R] K)).IsHopfSubalgebra where
@@ -124,15 +136,16 @@ theorem map {K : Type*} [Semiring K] [HopfAlgebra R K] (f : H →ₐc[R] K) :
     exact ⟨_, hA.antipode_mem ha, BialgHomClass.map_antipode f a⟩
 
 omit hA in
-/-- **The range of a bialgebra morphism of Hopf algebras is a Hopf subalgebra.** -/
+/-- *The range of a bialgebra morphism of Hopf algebras is a Hopf subalgebra.* -/
 theorem range {K : Type*} [Semiring K] [HopfAlgebra R K] (f : H →ₐc[R] K) :
     (f : H →ₐ[R] K).range.IsHopfSubalgebra :=
   Algebra.map_top (f : H →ₐ[R] K) ▸ top.map f
 
 variable [Module.Flat R H] [Module.Flat R A]
 
-/-- The comultiplication of a Hopf subalgebra, valued in its own tensor square: the unique
-preimage of the comultiplication of `H` under the injective map `A ⊗[R] A → H ⊗[R] H`. -/
+/-- The comultiplication of a Hopf subalgebra, valued in its own tensor square: the unique preimage
+of the comultiplication of {lean}`H` under the injective map $`A \otimes_{R} A \to H \otimes_{R} H`.
+-/
 noncomputable def comulAlgHom : A →ₐ[R] A ⊗[R] A := by
   letI : Module.Flat R hA.toSubcoalgebra.toSubmodule := inferInstanceAs (Module.Flat R A)
   let δ : A →ₗ[R] A ⊗[R] A := hA.toSubcoalgebra.comulLinearMap
@@ -152,7 +165,7 @@ noncomputable def comulAlgHom : A →ₐ[R] A ⊗[R] A := by
     rw [hδ, map_mul, hδ, hδ]
     exact map_mul (Bialgebra.comulAlgHom R H) (x : H) (y : H)
 
-/-- The comultiplication of a Hopf subalgebra is the restriction of that of `H`. -/
+/-- The comultiplication of a Hopf subalgebra is the restriction of that of {lean}`H`. -/
 @[simp]
 theorem map_val_comulAlgHom (x : A) :
     Algebra.TensorProduct.map A.val A.val (hA.comulAlgHom x) =
@@ -162,7 +175,7 @@ theorem map_val_comulAlgHom (x : A) :
     TensorProduct.AlgebraTensorModule.map_eq]
   exact hA.toSubcoalgebra.map_subtype_comulLinearMap x
 
-/-- The restriction of the antipode of `H` to a Hopf subalgebra. -/
+/-- The restriction of the antipode of {lean}`H` to a Hopf subalgebra. -/
 def antipode : A →ₗ[R] A :=
   (HopfAlgebra.antipode R).restrict (p := toSubmodule A) (q := toSubmodule A)
     fun _ hx ↦ hA.antipode_mem hx
@@ -221,8 +234,8 @@ private theorem coalgebra_counit_apply (x : A) :
   exact hA.toSubcoalgebra.counit_apply x
 
 /-- The Hopf algebra structure on a flat Hopf subalgebra of a flat Hopf algebra: comultiplication,
-counit and antipode are restricted from `H`. This is not an instance because it depends on the
-proof `hA`. -/
+counit and antipode are restricted from {lean}`H`. This is not an instance because it depends on the
+proof {lean}`hA`. -/
 -- Expose the inherited algebra structure so instance synthesis can identify its module structure
 -- with the existing subalgebra module; characteristic lemmas below expose the Hopf operations.
 @[expose, instance_reducible]
@@ -319,8 +332,8 @@ namespace IsHopfSubalgebra
 
 variable {k : Type u} {H : Type v} [Field k] [CommRing H] [HopfAlgebra k H] {A : Subalgebra k H}
 
-/-- The image of `A ⊗ A` in `H ⊗ H` is stable under the shear `a ⊗ b ↦ (a ⊗ 1) Δ(b)` when
-comultiplication maps `A` into it. -/
+/-- The image of $`A \otimes A` in $`H \otimes H` is stable under the shear
+$`a \otimes b \mapsto (a \otimes 1) \Delta(b)` when comultiplication maps {lean}`A` into it. -/
 private theorem tensorShearMulRight_mem_range
     (hA : ∀ ⦃x : H⦄, x ∈ A → Coalgebra.comul (R := k) x ∈
       LinearMap.range (TensorProduct.map (toSubmodule A).subtype (toSubmodule A).subtype))
@@ -340,13 +353,14 @@ private theorem tensorShearMulRight_mem_range
     rw [AlgHom.toLinearMap_apply, map_mul, hs]
     simp [TauCeti.HopfAlgebra.tensorShearMulRight_tmul]
 
-/-- **A finite-dimensional subbialgebra is a Hopf subalgebra.** Over a field, a
+/-- *A finite-dimensional subbialgebra is a Hopf subalgebra.* Over a field, a
 finite-dimensional subalgebra of a commutative Hopf algebra which comultiplication maps into the
 image of its tensor square is closed under the antipode.
 
-The shear `a ⊗ b ↦ (a ⊗ 1) Δ(b)` of `H ⊗ H` restricts to an injective, hence bijective,
-endomorphism of the finite-dimensional image of `A ⊗ A`. Its inverse sends `1 ⊗ b` to
-`(S ⊗ id) Δ(b)`, which `id ⊗ ε` carries to `S(b)`. -/
+The shear $`a \otimes b \mapsto (a \otimes 1) \Delta(b)` of $`H \otimes H` restricts to an
+injective, hence bijective, endomorphism of the finite-dimensional image of $`A \otimes A`. Its
+inverse sends $`1 \otimes b` to $`(S \otimes id) \Delta(b)`, which $`id \otimes \varepsilon` carries
+to $`S(b)`. -/
 theorem of_finiteDimensional [FiniteDimensional k A]
     (hA : ∀ ⦃x : H⦄, x ∈ A → Coalgebra.comul (R := k) x ∈
       LinearMap.range (TensorProduct.map (toSubmodule A).subtype (toSubmodule A).subtype)) :
@@ -462,8 +476,9 @@ theorem liftHopfSubalgebra_unique (hA : A.IsHopfSubalgebra) (f : K ⟶ H)
     g = liftHopfSubalgebra hA f hf :=
   (cancel_mono (hopfSubalgebraι hA)).mp (by rw [hg, liftHopfSubalgebra_comp_hopfSubalgebraι])
 
-/-- **Universal property of a Hopf subalgebra.** A morphism of commutative Hopf algebras into `H`
-factors through the inclusion of a Hopf subalgebra `A` exactly when its image lies in `A`. -/
+/-- *Universal property of a Hopf subalgebra.* A morphism of commutative Hopf algebras into
+{lean}`H` factors through the inclusion of a Hopf subalgebra {lean}`A` exactly when its image lies
+in {lean}`A`. -/
 theorem exists_comp_hopfSubalgebraι_iff (hA : A.IsHopfSubalgebra) (f : K ⟶ H) :
     (∃ g : K ⟶ ofHopfSubalgebra hA, g ≫ hopfSubalgebraι hA = f) ↔ ∀ x, f.hom x ∈ A := by
   refine ⟨?_, fun hf ↦ ⟨_, liftHopfSubalgebra_comp_hopfSubalgebraι hA f hf⟩⟩

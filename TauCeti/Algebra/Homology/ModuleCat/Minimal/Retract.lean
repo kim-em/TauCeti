@@ -17,44 +17,51 @@ import Mathlib.Algebra.Homology.HomologicalComplexLimits
 import Mathlib.Data.Int.Interval
 import TauCeti.LinearAlgebra.LinearMap.Ker
 import TauCeti.RingTheory.LocalRing.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimal deformation retracts of finite projective complexes
 
-Let `(R, 𝔪)` be a local ring and `C` a complex of finite projective `R`-modules with only finitely
-many nonzero terms. Then `C` has a *minimal* deformation retract: a minimal complex `N` of finite
-free modules (every differential lands in `𝔪` times its target) together with chain maps
-`N ⟶ C` and `C ⟶ N` whose composite `N ⟶ C ⟶ N` is `𝟙 N` on the nose and whose composite
-`C ⟶ N ⟶ C` is homotopic to `𝟙 C`. The terms of `N` are direct summands of those of `C`, so
-`N` vanishes wherever `C` does; in particular a bounded cochain complex retracts onto a minimal
-one in the same term interval.
+Let $`(R, \mathfrak{m})` be a local ring and $`C` a complex of finite projective $`R`-modules with
+only finitely many nonzero terms. Then $`C` has a _minimal_ deformation retract: a minimal complex
+$`N` of finite free modules (every differential lands in $`\mathfrak{m}` times its target) together
+with chain maps $`N \longrightarrow C` and $`C \longrightarrow N` whose composite
+$`N \longrightarrow C \longrightarrow N` is $`\mathbb{1}_N` on the nose and whose composite
+$`C \longrightarrow N \longrightarrow C` is homotopic to $`\mathbb{1}_C`. The terms of $`N` are
+direct summands of those of $`C`, so $`N` vanishes wherever $`C` does; in particular a bounded
+cochain complex retracts onto a minimal one in the same term interval.
 
-The proof cancels contractible disks one at a time. If a differential `d : Cⁱ ⟶ Cʲ` sends some
-`y` outside `𝔪 Cʲ`, a linear form `s : Cʲ → R` takes the value `1` at `d y`. The homotopy
-`z ↦ s z • y` from `Cʲ` to `Cⁱ` produces the null-homotopic chain map `π` with
-`π y' = s (d y') • y` in degree `i`, `π z = s z • d y` in degree `j`, and `0` elsewhere. It is an
-idempotent projecting onto the disk `R y ⟶ R (d y)`, so its kernel is a deformation retract of
-`C` (`HomotopyEquiv.ofKernel`) whose ranks drop by one in degrees `i` and `j` and are unchanged
+The proof cancels contractible disks one at a time. If a differential $`d : C^i \longrightarrow C^j`
+sends some $`y` outside $`\mathfrak{m} C^j`, a linear form $`s : C^j \to R` takes the value $`1` at
+$`d(y)`. The homotopy $`z \mapsto s z \cdot y` from $`C^j` to $`C^i` produces the null-homotopic
+chain map $`\pi` with $`\pi(y') = s(d(y')) \cdot y` in degree $`i`, $`\pi z = s z \cdot d y` in
+degree $`j`, and $`0` elsewhere. It is an idempotent projecting onto the disk
+$`R y \longrightarrow R(d(y))`, so its kernel is a deformation retract of $`C`
+({name}`HomotopyEquiv.ofKernel`) whose ranks drop by one in degrees $`i` and $`j` and are unchanged
 elsewhere. Induction on the total rank ends at a minimal complex. By
-`HomologicalComplex.IsMinimal.isIso_hom_of_homotopyEquiv` the minimal retract is unique up to
+{name}`HomologicalComplex.IsMinimal.isIso_hom_of_homotopyEquiv` the minimal retract is unique up to
 isomorphism of complexes.
 
-The shape is assumed to have no loops `c.Rel i i`, as for chain and cochain complexes indexed by
-`ℕ` or `ℤ`, so that the two degrees of a disk are distinct.
+The shape is assumed to have no loops {name}`ComplexShape.Rel` of $`c` from $`i` to $`i`, as for
+chain and cochain complexes indexed by $`\mathbb{N}` or $`\mathbb{Z}`, so that the two degrees of a
+disk are distinct.
 
 ## Main results
 
-* `HomologicalComplex.exists_homotopyEquiv_of_d_apply_notMem`: a differential with a value outside
-  `𝔪` times its target splits off a disk, lowering the ranks in its two degrees by one.
-* `HomologicalComplex.exists_isMinimal_homotopyEquiv`: a complex of finite projective modules over
-  a local ring with finitely many nonzero terms has a minimal deformation retract with finite free
-  terms.
-* `CochainComplex.exists_isMinimal_homotopyEquiv`: the same for a bounded cochain complex, with
-  the minimal retract supported in the same interval.
+* {forward}`HomologicalComplex.exists_homotopyEquiv_of_d_apply_notMem`: a differential with a value
+  outside $`\mathfrak{m}` times its target splits off a disk, lowering the ranks in its two degrees
+  by one.
+* {forward}`HomologicalComplex.exists_isMinimal_homotopyEquiv`: a complex of finite projective
+  modules over a local ring with finitely many nonzero terms has a minimal deformation retract with
+  finite free terms.
+* {forward}`CochainComplex.exists_isMinimal_homotopyEquiv`: the same for a bounded cochain complex,
+  with the minimal retract supported in the same interval.
 
 ## References
 
-* C. Khare, J. A. Thorne, *Potential automorphy and the Leopoldt conjecture*, Amer. J. Math. 139
+* C. Khare, J. A. Thorne, _Potential automorphy and the Leopoldt conjecture_, Amer. J. Math. 139
   (2017), 1205–1273, Section 2.2, Lemma 2.3: minimal complexes.
 * The Stacks Project, Lemma 15.77.6 (0BCC), for cancelling unit entries of finite free complexes.
 -/
@@ -74,7 +81,8 @@ section Cancellation
 variable (C : HomologicalComplex (ModuleCat.{v} R) c) {i j : ι} (y : C.X i) (s : C.X j →ₗ[R] R)
 
 open scoped Classical in
-/-- The components of the homotopy `z ↦ s z • y` from degree `j` to degree `i`, zero elsewhere. -/
+/-- The components of the homotopy $`z \mapsto s z \cdot y` from degree {lean}`j` to degree
+{lean}`i`, zero elsewhere. -/
 private noncomputable def cancelHom (k l : ι) : C.X k ⟶ C.X l :=
   if h : k = j ∧ l = i then
     eqToHom (congrArg C.X h.1) ≫ ModuleCat.ofHom (s.smulRight y) ≫ eqToHom (congrArg C.X h.2.symm)
@@ -89,7 +97,7 @@ private theorem cancelHom_of_ne_left {k l : ι} (hk : k ≠ j) : cancelHom C y s
 private theorem cancelHom_of_ne_right {k l : ι} (hl : l ≠ i) : cancelHom C y s k l = 0 := by
   simp [cancelHom, hl]
 
-/-- The null-homotopic chain map `d h + h d` of the homotopy `h = cancelHom`. -/
+/-- The null-homotopic chain map $`d h + h d` of the homotopy $`h` = {lean}`cancelHom C y s`. -/
 private noncomputable def cancelMap : C ⟶ C :=
   Homotopy.nullHomotopicMap (cancelHom C y s)
 
@@ -133,7 +141,7 @@ private theorem cancelMap_idem (hij : c.Rel i j) (hne : i ≠ j) (hs : s ((C.d i
     simp [cancelMap_f_right hij hne, hs]
   simp [cancelMap_f_of_ne hki hkj]
 
-/-- The null-homotopy of `cancelMap`. -/
+/-- The null-homotopy of {name}`cancelMap`. -/
 private noncomputable def cancelHomotopy (hij : c.Rel i j) : Homotopy (cancelMap C y s) 0 :=
   Homotopy.nullHomotopy _ fun k l hlk ↦ by
     by_cases hk : k = j
@@ -143,17 +151,21 @@ private noncomputable def cancelHomotopy (hij : c.Rel i j) : Homotopy (cancelMap
 
 end Cancellation
 
-/-- A differential with a value outside `𝔪` times its target is one allowed by the shape. -/
+/-- A differential with a value outside $`\mathfrak{m}` times its target is one allowed by the
+shape. -/
 private theorem rel_of_d_apply_notMem {C : HomologicalComplex (ModuleCat.{v} R) c} {I : Ideal R}
     {i j : ι} {y : C.X i} (hy : (C.d i j).hom y ∉ I • (⊤ : Submodule R (C.X j))) : c.Rel i j := by
   by_contra h
   simp [C.shape i j h] at hy
 
-/-- **Cancelling a disk.** Let `C` be a complex of finite projective modules over a local ring
-`(R, 𝔪)`, and suppose the differential `d : Cⁱ ⟶ Cʲ`, with `i ≠ j`, sends some `y` outside
-`𝔪 Cʲ` (so that `c.Rel i j`). Then `C` has a deformation retract `N`, with finite free terms,
-whose ranks are those of `C` lowered by one in degrees `i` and `j`: chain maps `e.hom : N ⟶ C`
-and `e.inv : C ⟶ N` with `e.hom ≫ e.inv = 𝟙 N` and `e.inv ≫ e.hom` homotopic to `𝟙 C`. -/
+/-- *Cancelling a disk.* Let {lean}`C` be a complex of finite projective modules over a local ring
+$`(R, \mathfrak{m})`, and suppose the differential $`d : C^i \longrightarrow C^j`, with $`i \ne j`,
+sends some {lean}`y` outside $`\mathfrak{m} C^j` (so that {lean}`c.Rel i j`). Then {lean}`C` has a
+deformation retract $`N`, with finite free terms, whose ranks are those of {lean}`C` lowered by one
+in degrees {lean}`i` and {lean}`j`: chain maps {name}`HomotopyEquiv.hom` of $`e`, a map
+$`N \longrightarrow C` and {name}`HomotopyEquiv.inv` of $`e`, a map $`C \longrightarrow N` with
+$`e_{\mathrm{inv}} \circ e_{\mathrm{hom}} = \mathbb{1}_N` and
+$`e_{\mathrm{hom}} \circ e_{\mathrm{inv}}` homotopic to {lean}`𝟙 C`. -/
 theorem exists_homotopyEquiv_of_d_apply_notMem [IsLocalRing R]
     (C : HomologicalComplex (ModuleCat.{v} R) c) [∀ k, Module.Projective R (C.X k)]
     [∀ k, Module.Finite R (C.X k)] {i j : ι} (hne : i ≠ j) {y : C.X i}
@@ -208,11 +220,13 @@ theorem exists_homotopyEquiv_of_d_apply_notMem [IsLocalRing R]
   · intro k h₁ h₂
     rw [(ek k).finrank_eq, hk h₁ h₂, finrank_top]
 
-/-- **Minimal deformation retracts.** A complex `C` of finite projective modules over a local ring,
-with finitely many nonzero terms and indexed by a shape without loops, retracts by deformation onto
-a minimal complex `N` of finite free modules: there are chain maps `e.hom : N ⟶ C` and
-`e.inv : C ⟶ N` with `e.hom ≫ e.inv = 𝟙 N` and `e.inv ≫ e.hom` homotopic to `𝟙 C`. As a
-retract, `N` vanishes in every degree where `C` does. -/
+/-- *Minimal deformation retracts.* A complex {lean}`C` of finite projective modules over a local
+ring, with finitely many nonzero terms and indexed by a shape without loops, retracts by deformation
+onto a minimal complex $`N` of finite free modules: there are chain maps {name}`HomotopyEquiv.hom`
+of $`e`, a map $`N \longrightarrow C` and {name}`HomotopyEquiv.inv` of $`e`, a map
+$`C \longrightarrow N` with $`e_{\mathrm{inv}} \circ e_{\mathrm{hom}} = \mathbb{1}_N` and
+$`e_{\mathrm{hom}} \circ e_{\mathrm{inv}}` homotopic to {lean}`𝟙 C`. As a retract, $`N` vanishes in
+every degree where {lean}`C` does. -/
 theorem exists_isMinimal_homotopyEquiv [IsLocalRing R] (hc : ∀ k, ¬ c.Rel k k)
     (C : HomologicalComplex (ModuleCat.{v} R) c) [∀ k, Module.Projective R (C.X k)]
     [∀ k, Module.Finite R (C.X k)] (hC : {k | ¬ IsZero (C.X k)}.Finite) :
@@ -270,8 +284,8 @@ namespace CochainComplex
 
 variable {R : Type u} [CommRing R] [IsLocalRing R]
 
-/-- **Minimal deformation retracts of bounded complexes.** A cochain complex of finite projective
-modules over a local ring, concentrated in degrees `a ≤ k ≤ b`, retracts by deformation onto a
+/-- *Minimal deformation retracts of bounded complexes.* A cochain complex of finite projective
+modules over a local ring, concentrated in degrees $`a \le k \le b`, retracts by deformation onto a
 minimal complex of finite free modules concentrated in the same degrees. -/
 theorem exists_isMinimal_homotopyEquiv (C : CochainComplex (ModuleCat.{v} R) ℤ) (a b : ℤ)
     [C.IsStrictlyGE a] [C.IsStrictlyLE b] [∀ k, Module.Projective R (C.X k)]

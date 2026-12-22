@@ -9,39 +9,48 @@ public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.Algebra.Homology.Homotopy
 public import Mathlib.LinearAlgebra.Finsupp.Defs
 import TauCeti.Data.Finsupp.MapDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded free differential modules as chain complexes
 
-Let `d` be a square-zero endomorphism of the free module `ι →₀ R` on a set `ι` of generators,
-graded by `deg : ι → A`, which lowers the degree by one: the coefficient `⟨d i, j⟩` vanishes
-unless `deg i = deg j + 1`. Then the free modules on the generators of each degree, with the
-components of `d` as differentials, form a chain complex of `R`-modules indexed by `A`
-(`LinearMap.finsuppChainComplex`). Morse complexes are of this kind, with the critical points as
-generators graded by their index. Unlike `TauCeti.gradedCochainComplex`, a cochain complex indexed
-by `ℤ` whose terms are submodules of one module, the terms here are the free modules on the
-generators of each degree, as in the based complexes of Morse and Floer theory.
+Let $`d` be a square-zero endomorphism of the free module $`\iota \to_0 R` on a set $`\iota` of
+generators, graded by $`\deg : \iota \to A`, which lowers the degree by one: the coefficient
+$`\langle d i, j\rangle` vanishes unless $`\deg i = \deg j + 1`. Then the free modules on the
+generators of each degree, with the components of $`d` as differentials, form a chain complex of
+$`R`-modules indexed by $`A` ({forward}`LinearMap.finsuppChainComplex`). Morse complexes are of this
+kind, with the critical points as generators graded by their index. Unlike
+{name (scope := "TauCeti.Algebra.Homology.GradedCochainComplex")}`TauCeti.gradedCochainComplex`, a
+cochain complex indexed by $`\mathbb{Z}` whose terms are submodules of one module, the terms here
+are the free modules on the generators of each degree, as in the based complexes of Morse and Floer
+theory.
 
-The component of a linear map `φ : (ι →₀ R) → (κ →₀ R)` from degree `n` to degree `m` is `φ`
-applied to the chains of degree `n` and restricted to the generators of degree `m`
-(`LinearMap.finsuppComponent`). When `φ` sends chains of degree `n` to chains of degree `l`,
-components compose (`LinearMap.finsuppComponent_comp`). Hence:
+The component of a linear map $`\varphi \colon (\iota \to_0 R) \to (\kappa \to_0 R)` from degree
+$`n` to degree $`m` is $`\varphi` applied to the chains of degree $`n` and restricted to the
+generators of degree $`m` ({forward}`LinearMap.finsuppComponent`). When $`\varphi` sends chains of
+degree $`n` to chains of degree $`l`, components compose
+({forward}`LinearMap.finsuppComponent_comp`). Hence:
 
 * a degree-preserving linear map commuting with the differentials induces a chain map
-  (`LinearMap.finsuppChainComplexHom`);
-* a linear map `h` raising the degree by one with `φ = d h + h d + ψ` induces a chain homotopy
-  from the chain map of `φ` to that of `ψ` (`LinearMap.finsuppChainComplexHomotopy`).
+  ({forward}`LinearMap.finsuppChainComplexHom`);
+* a linear map $`h` raising the degree by one with $`\varphi = d h + h d + \psi` induces a chain
+  homotopy from the chain map of $`\varphi` to that of $`\psi`
+  ({forward}`LinearMap.finsuppChainComplexHomotopy`).
 
 Graded contractions, and Gaussian elimination in particular, are homotopy equivalences of these
-chain complexes: see `TauCeti.Algebra.Homology.Contraction.Linear.ChainComplex`.
+chain complexes: see {module -checked}`TauCeti.Algebra.Homology.Contraction.Linear.ChainComplex`.
 
 ## Main definitions
 
-* `LinearMap.finsuppComponent`: the component of a linear map between free modules from one
+* {forward}`LinearMap.finsuppComponent`: the component of a linear map between free modules from one
   degree to another.
-* `LinearMap.finsuppChainComplex`: the chain complex of a graded free differential module.
-* `LinearMap.finsuppChainComplexHom`: the chain map induced by a degree-preserving linear map.
-* `LinearMap.finsuppChainComplexHomotopy`: the chain homotopy induced by a degree-raising map.
+* {forward}`LinearMap.finsuppChainComplex`: the chain complex of a graded free differential module.
+* {forward}`LinearMap.finsuppChainComplexHom`: the chain map induced by a degree-preserving linear
+  map.
+* {forward}`LinearMap.finsuppChainComplexHomotopy`: the chain homotopy induced by a degree-raising
+  map.
 -/
 
 public section
@@ -60,17 +69,17 @@ section Component
 
 variable (degι : ι → A) (degκ : κ → A)
 
-/-- The **component** of a linear map `φ` between free modules from degree `n` to degree `m`: `φ`
-applied to the chains on the generators of degree `n`, restricted to the generators of degree
-`m`. -/
+/-- The *component* of a linear map {lean}`φ` between free modules from degree {lean}`n` to degree
+{lean}`m`: {lean}`φ` applied to the chains on the generators of degree {lean}`n`, restricted to the
+generators of degree {lean}`m`. -/
 noncomputable def finsuppComponent (φ : (ι →₀ R) →ₗ[R] (κ →₀ R)) (n m : A) :
     ({i // degι i = n} →₀ R) →ₗ[R] ({j // degκ j = m} →₀ R) :=
   Finsupp.lsubtypeDomain {j | degκ j = m} ∘ₗ φ ∘ₗ Finsupp.lmapDomain R R Subtype.val
 
 variable {degι degκ}
 
-/-- The component of `φ` applied to a chain of degree `n` is `φ` of that chain restricted to the
-generators of degree `m`. -/
+/-- The component of {lean}`φ` applied to a chain of degree {lean}`n` is {lean}`φ` of that chain
+restricted to the generators of degree {lean}`m`. -/
 theorem finsuppComponent_apply_eq_subtypeDomain (φ : (ι →₀ R) →ₗ[R] (κ →₀ R)) {n m : A}
     (c : {i // degι i = n} →₀ R) :
     finsuppComponent degι degκ φ n m c =
@@ -80,15 +89,16 @@ theorem finsuppComponent_apply_eq_subtypeDomain (φ : (ι →₀ R) →ₗ[R] (�
   -- `{j // degκ j = m}` by definition of the coercion of a set to a type.
   rfl
 
-/-- The coefficients of the component of `φ` are coefficients of `φ`. -/
+/-- The coefficients of the component of {lean}`φ` are coefficients of {lean}`φ`. -/
 @[simp]
 theorem finsuppComponent_apply (φ : (ι →₀ R) →ₗ[R] (κ →₀ R)) {n m : A}
     (c : {i // degι i = n} →₀ R) (j : {j // degκ j = m}) :
     finsuppComponent degι degκ φ n m c j = φ (c.mapDomain Subtype.val) j := by
   rw [finsuppComponent_apply_eq_subtypeDomain, subtypeDomain_apply]
 
-/-- If `φ` sends the chains of degree `n` to chains of degree `l`, then its component from degree
-`n` to degree `l` loses nothing: pushed forward to all generators, it is `φ` itself. -/
+/-- If {lean}`φ` sends the chains of degree {lean}`n` to chains of degree {lean}`l`, then its
+component from degree {lean}`n` to degree {lean}`l` loses nothing: pushed forward to all generators,
+it is {lean}`φ` itself. -/
 theorem mapDomain_finsuppComponent (φ : (ι →₀ R) →ₗ[R] (κ →₀ R)) {n l : A}
     (hφ : ∀ i j a, degι i = n → φ (Finsupp.single i a) j ≠ 0 → degκ j = l)
     (c : {i // degι i = n} →₀ R) :
@@ -101,9 +111,10 @@ theorem mapDomain_finsuppComponent (φ : (ι →₀ R) →ₗ[R] (κ →₀ R)) 
   exact mapDomain_subtypeDomain_of_support_subset _ _ fun j hj ↦
     hφ i j a i.property (mem_support_iff.1 hj)
 
-/-- **Components compose.** If `φ` sends the chains of degree `n` to chains of degree `l`, then
-the component of `ψ ∘ φ` from degree `n` to degree `m` is the component of `φ` from `n` to `l`
-followed by that of `ψ` from `l` to `m`. -/
+/-- *Components compose.* If {lean}`φ` sends the chains of degree {lean}`n` to chains of degree
+{lean}`l`, then the component of $`\psi \circ \varphi` from degree {lean}`n` to degree {lean}`m` is
+the component of {lean}`φ` from {lean}`n` to {lean}`l` followed by that of {lean}`ψ` from {lean}`l`
+to {lean}`m`. -/
 theorem finsuppComponent_comp {degν : ν → A} (φ : (ι →₀ R) →ₗ[R] (κ →₀ R))
     (ψ : (κ →₀ R) →ₗ[R] (ν →₀ R)) {n l : A} (m : A)
     (hφ : ∀ i j a, degι i = n → φ (Finsupp.single i a) j ≠ 0 → degκ j = l) :
@@ -112,8 +123,9 @@ theorem finsuppComponent_comp {degν : ν → A} (φ : (ι →₀ R) →ₗ[R] (
   LinearMap.ext fun c ↦ Finsupp.ext fun j ↦ by
     simp only [LinearMap.comp_apply, finsuppComponent_apply, mapDomain_finsuppComponent φ hφ]
 
-/-- The component of `φ` from degree `n` to degree `m` vanishes when `φ` sends no generator of
-degree `n` to a combination involving a generator of degree `m`. -/
+/-- The component of {lean}`φ` from degree {lean}`n` to degree {lean}`m` vanishes when {lean}`φ`
+sends no generator of degree {lean}`n` to a combination involving a generator of degree {lean}`m`.
+-/
 theorem finsuppComponent_eq_zero (φ : (ι →₀ R) →ₗ[R] (κ →₀ R)) {n m : A}
     (hφ : ∀ i j a, degι i = n → φ (Finsupp.single i a) j ≠ 0 → degκ j ≠ m) :
     finsuppComponent degι degκ φ n m = 0 :=
@@ -148,17 +160,18 @@ section ChainComplex
 variable [AddRightCancelSemigroup A] [One A] {dι : Module.End R (ι →₀ R)}
   {dκ : Module.End R (κ →₀ R)} {degι : ι → A} {degκ : κ → A}
 
-/-- A map lowering the degree by one sends the chains of degree `n + 1` to chains of degree `n`. -/
+/-- A map lowering the degree by one sends the chains of degree $`n + 1` to chains of degree
+{lean}`n`. -/
 private theorem eq_of_lowers {i j : ι} {a : R} {n : A}
     (hdeg : ∀ i j a, dι (Finsupp.single i a) j ≠ 0 → degι i = degι j + 1)
     (hn : degι i = n + 1) (h : dι (Finsupp.single i a) j ≠ 0) : degι j = n :=
   add_right_cancel ((hdeg i j a h).symm.trans hn)
 
 variable (dι degι) in
-/-- **The chain complex of a graded free differential module.** If the square-zero endomorphism
-`d` of `ι →₀ R` lowers the degree `deg` of the generators by one, its components are the
-differentials of a chain complex of `R`-modules indexed by `A`, whose term in degree `n` is the
-free module on the generators of degree `n`. -/
+/-- *The chain complex of a graded free differential module.* If the square-zero endomorphism $`d`
+of {lean}`ι →₀ R` lowers the degree $`\deg` of the generators by one, its components are the
+differentials of a chain complex of {lean}`R`-modules indexed by {lean}`A`, whose term in degree
+$`n` is the free module on the generators of degree $`n`. -/
 -- The body is exposed so that the terms of the complex compute to the free modules on the
 -- generators of each degree, which the statements of `finsuppChainComplex_X` and
 -- `finsuppChainComplex_d` need.
@@ -181,22 +194,22 @@ variable {hdι : ∀ i j a, dι (Finsupp.single i a) j ≠ 0 → degι i = degι
   {hdι' : dι ∘ₗ dι = 0}
   {hdκ : ∀ i j a, dκ (Finsupp.single i a) j ≠ 0 → degκ i = degκ j + 1} {hdκ' : dκ ∘ₗ dκ = 0}
 
-/-- The term of degree `n` of the chain complex of a graded free differential module is the free
-module on the generators of degree `n`. -/
+/-- The term of degree {lean}`n` of the chain complex of a graded free differential module is the
+free module on the generators of degree {lean}`n`. -/
 @[simp]
 theorem finsuppChainComplex_X (n : A) :
     (finsuppChainComplex dι degι hdι hdι').X n = ModuleCat.of R ({i // degι i = n} →₀ R) :=
   (rfl)
 
 /-- The differentials of the chain complex of a graded free differential module are the
-components of `d`. -/
+components of $`d`. -/
 theorem finsuppChainComplex_d (i j : A) :
     (finsuppChainComplex dι degι hdι hdι').d i j =
       ModuleCat.ofHom (finsuppComponent degι degι dι i j) :=
   (rfl)
 
-/-- The differential of the chain complex of a graded free differential module from degree `n + 1`
-to degree `n`, applied to a chain, is the component of `d` applied to that chain. -/
+/-- The differential of the chain complex of a graded free differential module from degree $`n + 1`
+to degree {lean}`n`, applied to a chain, is the component of $`d` applied to that chain. -/
 @[simp]
 theorem finsuppChainComplex_d_apply (n : A) (c : {i // degι i = n + 1} →₀ R) :
     ((finsuppChainComplex dι degι hdι hdι').d (n + 1) n).hom c =
@@ -206,9 +219,9 @@ theorem finsuppChainComplex_d_apply (n : A) (c : {i // degι i = n + 1} →₀ R
 /-! ### Chain maps and homotopies -/
 
 variable (hdι hdι' hdκ hdκ') in
-/-- The **chain map induced** by a degree-preserving linear map `φ` commuting with the
-differentials: its component in degree `n` is the component of `φ` from degree `n` to
-degree `n`. -/
+/-- The *chain map induced* by a degree-preserving linear map {lean}`φ` commuting with the
+differentials: its component in degree $`n` is the component of {lean}`φ` from degree $`n` to
+degree $`n`. -/
 noncomputable def finsuppChainComplexHom (φ : (ι →₀ R) →ₗ[R] (κ →₀ R))
     (hφ : ∀ i j a, φ (Finsupp.single i a) j ≠ 0 → degκ j = degι i) (hcomm : dκ ∘ₗ φ = φ ∘ₗ dι) :
     finsuppChainComplex dι degι hdι hdι' ⟶ finsuppChainComplex dκ degκ hdκ hdκ' where
@@ -227,8 +240,8 @@ theorem finsuppChainComplexHom_f (φ : (ι →₀ R) →ₗ[R] (κ →₀ R))
       ModuleCat.ofHom (finsuppComponent degι degκ φ n n) :=
   (rfl)
 
-/-- The chain map induced by `φ` sends a chain of degree `n` to the component of `φ` applied to
-that chain. -/
+/-- The chain map induced by {lean}`φ` sends a chain of degree {lean}`n` to the component of
+{lean}`φ` applied to that chain. -/
 @[simp]
 theorem finsuppChainComplexHom_f_apply (φ : (ι →₀ R) →ₗ[R] (κ →₀ R))
     (hφ : ∀ i j a, φ (Finsupp.single i a) j ≠ 0 → degκ j = degι i) (hcomm : dκ ∘ₗ φ = φ ∘ₗ dι)
@@ -259,8 +272,9 @@ theorem finsuppChainComplexHom_comp {degν : ν → A} {dν : Module.End R (ν �
   HomologicalComplex.hom_ext _ _ fun n ↦ congrArg ModuleCat.ofHom <|
     finsuppComponent_comp φ ψ n fun i j a hi h ↦ (hφ i j a h).trans hi
 
-/-- The **chain homotopy induced** by a linear map `h` raising the degree by one: between chain
-maps `F` and `G` whose components are those of `φ` and `ψ`, when `φ = d h + h d + ψ`. -/
+/-- The *chain homotopy induced* by a linear map {lean}`h` raising the degree by one: between chain
+maps {lean}`F` and {lean}`G` whose components are those of {lean}`φ` and {lean}`ψ`, when
+$`\varphi = d h + h d + \psi`. -/
 noncomputable def finsuppChainComplexHomotopy
     {F G : finsuppChainComplex dι degι hdι hdι' ⟶ finsuppChainComplex dκ degκ hdκ hdκ'}
     {φ ψ : (ι →₀ R) →ₗ[R] (κ →₀ R)}
@@ -294,7 +308,7 @@ noncomputable def finsuppChainComplexHomotopy
     rw [hF, hG]
     exact congrArg ModuleCat.ofHom key
 
-/-- The components of the chain homotopy induced by `h` are the components of `h`. -/
+/-- The components of the chain homotopy induced by {lean}`h` are the components of {lean}`h`. -/
 @[simp]
 theorem finsuppChainComplexHomotopy_hom
     {F G : finsuppChainComplex dι degι hdι hdι' ⟶ finsuppChainComplex dκ degκ hdκ hdκ'}

@@ -8,15 +8,17 @@ module
 public import Mathlib.RingTheory.HopfAlgebra.Convolution
 public import TauCeti.Algebra.Coalgebra.Convolution
 
+set_option doc.verso true
+
 /-!
 # The tensor shear of a commutative Hopf algebra
 
-The pullback of `(g, h) ↦ (g, gh)` is an automorphism of `H ⊗[R] H`. It fixes
+The pullback of $`(g, h) \mapsto (g, gh)` is an automorphism of $`H \otimes_{R} H`. It fixes
 the left factor and sends the right factor to comultiplication. Its inverse uses
 the antipode in the left factor. This is the algebraic change of coordinates used
 in the canonical map for a quotient by a closed subgroup. The mirror shear along
-`(g, h) ↦ (g h, h⁻¹)` is also recorded; after comultiplication it contracts to
-`x ↦ x ⊗ 1`.
+$`(g, h) \mapsto (g h, h^{-1})` is also recorded; after comultiplication it contracts to
+$`x \mapsto x \otimes 1`.
 -/
 
 public section
@@ -68,7 +70,7 @@ private theorem tensorShearInv_comp_hom :
       lift_comp_includeRight', toConv_ofConv] using congrArg ofConv
         (mul_inv_cancel_left (toConv (includeLeft : H →ₐ[R] H ⊗[R] H)) (toConv includeRight))
 
-/-- The coordinate automorphism of `(g, h) ↦ (g, gh)` on the tensor square of a
+/-- The coordinate automorphism of $`(g, h) \mapsto (g, gh)` on the tensor square of a
 commutative Hopf algebra. -/
 noncomputable def tensorShearMulRight : H ⊗[R] H ≃ₐ[R] H ⊗[R] H :=
   AlgEquiv.ofAlgHom tensorShearHom tensorShearInv
@@ -109,8 +111,8 @@ private noncomputable def tensorShearMulRightBaseChangeAux :
       (tensorShearMulRight (R := R) (H := H))).trans
         (Algebra.TensorProduct.assoc R R R A H H).symm)
 
-/-- The Hopf tensor shear after scalar extension to `A`, regarded as an automorphism over
-`A ⊗[R] H`: pullback by `(x, g, h) ↦ (x, g, gh)` fixes the coordinates `(x, g)`. -/
+/-- The Hopf tensor shear after scalar extension to {lean}`A`, regarded as an automorphism over
+$`A \otimes_{R} H`: pullback by $`(x, g, h) \mapsto (x, g, gh)` fixes the coordinates $`(x, g)`. -/
 noncomputable def tensorShearMulRightBaseChange :
     (A ⊗[R] H) ⊗[R] H ≃ₐ[A ⊗[R] H] (A ⊗[R] H) ⊗[R] H :=
   AlgEquiv.ofCommutes (e := (tensorShearMulRightBaseChangeAux A).toRingEquiv) fun z ↦ by
@@ -119,10 +121,10 @@ noncomputable def tensorShearMulRightBaseChange :
     | tmul a h => simp [tensorShearMulRightBaseChangeAux]
     | add x y hx hy => simp only [TensorProduct.add_tmul, map_add, hx, hy]
 
-/-- The scalar-extended shear is pullback along the point map `(x, u, v) ↦ (x, u, uv)`. On a
-pure tensor this sends `(a ⊗ g) ⊗ h` to `a ⊗ ((g ⊗ 1) * Δ(h))`, up to reassociation: the first
-tensor factor is fixed, and the last factor `h` is replaced by its comultiplication, multiplied
-by `g` in the middle factor. -/
+/-- The scalar-extended shear is pullback along the point map $`(x, u, v) \mapsto (x, u, uv)`. On a
+pure tensor this sends $`(a \otimes g) \otimes h` to $`a \otimes ((g \otimes 1) \cdot \Delta(h))`,
+up to reassociation: the first tensor factor is fixed, and the last factor {lean}`h` is replaced by
+its comultiplication, multiplied by {lean}`g` in the middle factor. -/
 @[simp]
 theorem tensorShearMulRightBaseChange_tmul (a : A) (g h : H) :
     tensorShearMulRightBaseChange A ((a ⊗ₜ[R] g) ⊗ₜ[R] h) =
@@ -130,9 +132,10 @@ theorem tensorShearMulRightBaseChange_tmul (a : A) (g h : H) :
         (a ⊗ₜ[R] ((g ⊗ₜ[R] 1) * Coalgebra.comul (R := R) h)) := by
   simp [tensorShearMulRightBaseChange, tensorShearMulRightBaseChangeAux]
 
-/-- The inverse scalar-extended shear is pullback along the point map `(x, u, v) ↦ (x, u, u⁻¹v)`.
-On a pure tensor this sends `(a ⊗ g) ⊗ h` to `a ⊗ ((g ⊗ 1) * (S ⊗ id)(Δ(h)))`, up to
-reassociation, where `S` is the antipode. -/
+/-- The inverse scalar-extended shear is pullback along the point map
+$`(x, u, v) \mapsto (x, u, u^{-1}v)`. On a pure tensor this sends $`(a \otimes g) \otimes h` to
+$`a \otimes ((g \otimes 1) \cdot (S \otimes id)(\Delta(h)))`, up to reassociation, where $`S` is the
+antipode. -/
 @[simp]
 theorem tensorShearMulRightBaseChange_symm_tmul (a : A) (g h : H) :
     (tensorShearMulRightBaseChange A).symm ((a ⊗ₜ[R] g) ⊗ₜ[R] h) =
@@ -141,8 +144,9 @@ theorem tensorShearMulRightBaseChange_symm_tmul (a : A) (g h : H) :
           (Coalgebra.comul (R := R) h))) := by
   simp [tensorShearMulRightBaseChange, tensorShearMulRightBaseChangeAux]
 
-/-- On tensors from `A ⊗[R] H` included in the first and last factors, the scalar-extended shear
-is comultiplication of the `H` factor: it sends the image of `a ⊗ h` to `(a ⊗ h₍₁₎) ⊗ h₍₂₎`. -/
+/-- On tensors from $`A \otimes_{R} H` included in the first and last factors, the scalar-extended
+shear is comultiplication of the {lean}`H` factor: it sends the image of $`a \otimes h` to
+$`(a \otimes h_{(1)}) \otimes h_{(2)}`. -/
 theorem tensorShearMulRightBaseChange_rTensor_includeLeft (z : A ⊗[R] H) :
     tensorShearMulRightBaseChange A
         (Algebra.TensorProduct.rTensor H (includeLeft : A →ₐ[R] A ⊗[R] H) z) =
@@ -154,13 +158,14 @@ theorem tensorShearMulRightBaseChange_rTensor_includeLeft (z : A ⊗[R] H) :
 
 end BaseChange
 
-/-- The mirror tensor shear, which pulls back along `(g, h) ↦ (g h, h⁻¹)`. -/
+/-- The mirror tensor shear, which pulls back along $`(g, h) \mapsto (g h, h^{-1})`. -/
 noncomputable def tensorShearMulLeftInvRight : H ⊗[R] H →ₐ[R] H ⊗[R] H :=
   lift (Bialgebra.comulAlgHom R H) (includeRight.comp (HopfAlgebra.antipodeAlgHom R H))
     (fun _ _ ↦ .all _ _)
 
-/-- On pure tensors the mirror tensor shear is `a ⊗ b ↦ Δ(a) * (1 ⊗ S(b))`, the pullback along
-`(g, h) ↦ (g h, h⁻¹)`. -/
+/-- On pure tensors the mirror tensor shear is
+$`a \otimes b \mapsto \Delta(a) \cdot (1 \otimes S(b))`, the pullback along
+$`(g, h) \mapsto (g h, h^{-1})`. -/
 @[simp]
 theorem tensorShearMulLeftInvRight_tmul (a b : H) :
     tensorShearMulLeftInvRight (R := R) (a ⊗ₜ[R] b) =

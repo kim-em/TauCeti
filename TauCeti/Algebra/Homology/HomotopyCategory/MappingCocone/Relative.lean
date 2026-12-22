@@ -8,27 +8,31 @@ module
 public import TauCeti.Algebra.Homology.HomotopyCategory.MappingCocone.Basic
 public import TauCeti.Algebra.Homology.ModuleCat.HomotopyCofiber
 public import TauCeti.LinearAlgebra.Prod.MappingFiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative coordinates on the shifted mapping cone
 
-For a morphism `f : K ⟶ L` of complexes of modules, relative cochains in degree `p`
-are pairs in `K.X p × L.X (p - 1)`, with differential
-`(a, b) ↦ (d a, f a - d b)`. They are coordinates on Mathlib's actual
-`mappingCocone f = (mappingCone f)⟦-1⟧`, obtained by negating its second projection.
-Thus relative cocycles and coboundaries can be used with the native homology and
-derived-category constructions, without introducing another complex carrier.
+For a morphism $`f : K \longrightarrow L` of complexes of modules, relative cochains in degree $`p`
+are pairs in $`K^{p} \times L^{p-1}`, with differential $`(a, b) \mapsto (d a, f a - d b)`. They are
+coordinates on Mathlib's actual {name}`CochainComplex.mappingCocone` of $`f`, which is the shift by
+$`-1` of {name}`CochainComplex.mappingCone` of $`f`, obtained by negating its second projection.
+Thus relative cocycles and coboundaries can be used with the native homology and derived-category
+constructions, without introducing another complex carrier.
 
-`relativeCoordinates` gives the degreewise linear equivalence. The differential,
-cycle and boundary formulas fix its signs, and `relativeCoordinates_map` proves
-compatibility with maps of pairs. In particular these formulas apply to restriction
-maps between complexes of differential forms, where relative cocycles satisfy
-`d a = 0` and `f a = d b`.
+{forward (full := CochainComplex.mappingCocone.relativeCoordinates)}`relativeCoordinates` gives the
+degreewise linear equivalence. The differential, cycle and boundary formulas fix its signs, and
+{forward (full := CochainComplex.mappingCocone.relativeCoordinates_map)}`relativeCoordinates_map`
+proves compatibility with maps of pairs. In particular these formulas apply to restriction maps
+between complexes of differential forms, where relative cocycles satisfy $`d a = 0` and
+$`f a = d b`.
 
-The construction reuses `HomologicalComplex.homotopyCofiber.XEquiv` and the
+The construction reuses {name}`HomologicalComplex.homotopyCofiber.XEquiv` and the
 projections and inclusions of Mathlib's
-`CochainComplex.mappingCocone`, and the component and naturality lemmas in
-`TauCeti.Algebra.Homology.HomotopyCategory.MappingCocone.Basic`.
+{name}`CochainComplex.mappingCocone`, and the component and naturality lemmas in
+{module}`TauCeti.Algebra.Homology.HomotopyCategory.MappingCocone.Basic`.
 
 ## References
 
@@ -51,7 +55,7 @@ variable {R : Type u} [Ring R] {K L : CochainComplex (ModuleCat.{v} R) ℤ} (f :
 noncomputable section
 
 /-- Relative cochain coordinates on the native shifted cone. The second coordinate is
-the negative of `mappingCocone.snd`, so the differential has positive restriction term. -/
+the negative of {name}`mappingCocone.snd`, so the differential has positive restriction term. -/
 def relativeCoordinates (p q : ℤ) (hpq : p + -1 = q) :
     (mappingCocone f).X p ≃ₗ[R] K.X p × L.X q := by
   subst hpq
@@ -73,24 +77,26 @@ lemma relativeCoordinates_symm_apply (p q : ℤ) (hpq : p + -1 = q) (x : K.X p �
   rw [LinearEquiv.apply_symm_apply, relativeCoordinates_apply]
   ext <;> simp
 
-/-- In relative coordinates the inclusion `inl f` of `K` is `a ↦ (a, 0)`. -/
+/-- In relative coordinates the inclusion {lean}`inl f` of {lean}`K` is $`a \mapsto (a, 0)`. -/
 @[simp]
 lemma relativeCoordinates_inl_v (p q : ℤ) (hpq : p + -1 = q) (a : K.X p) :
     relativeCoordinates f p q hpq ((inl f).v p p (add_zero p) a) = (a, 0) := by
   rw [relativeCoordinates_apply]
   ext <;> simp
 
-/-- In relative coordinates the inclusion `inr f` of `L` is `b ↦ (0, -b)`. So the class of the
-cocycle `inr b` is `-[(0, b)]`, the connecting map of the relative complex; see
-`CochainComplex.mappingCocone.δ_comp_homologyMap_lift` for its comparison with the connecting
-map of a short exact sequence. -/
+/-- In relative coordinates the inclusion {lean}`inr f` of {lean}`L` is $`b \mapsto (0, -b)`. So the
+class of the cocycle $`\operatorname{inr}(b)` is $`-[(0, b)]`, the connecting map of the relative
+complex; see
+{name (scope := "TauCeti.Algebra.Homology.HomotopyCategory.MappingCocone.ShortExact")}`CochainComplex.mappingCocone.δ_comp_homologyMap_lift`
+for its comparison with the connecting map of a short exact sequence. -/
 @[simp]
 lemma relativeCoordinates_inr_v (p q : ℤ) (hpq : p + -1 = q) (b : L.X q) :
     relativeCoordinates f p q hpq ((inr f).val.v q p (by omega) b) = (0, -b) := by
   rw [relativeCoordinates_apply]
   ext <;> simp
 
-/-- Changing the target degree of `relativeCoordinates` reindexes only the second coordinate. -/
+/-- Changing the target degree of {name}`relativeCoordinates` reindexes only the second coordinate.
+-/
 lemma relativeCoordinates_congr_q (p : ℤ) {q q' : ℤ} (hpq : p + -1 = q) (h : q = q')
     (x : (mappingCocone f).X p) :
     Prod.map id (L.XIsoOfEq h).hom (relativeCoordinates f p q hpq x) =
@@ -98,7 +104,7 @@ lemma relativeCoordinates_congr_q (p : ℤ) {q q' : ℤ} (hpq : p + -1 = q) (h :
   subst q'
   simp only [XIsoOfEq_rfl, Iso.refl_hom, ConcreteCategory.coe_id, Prod.map_id, id_eq]
 
-/-- In relative coordinates the shifted cone differential is `(a, b) ↦ (d a, f a - d b)`. -/
+/-- In relative coordinates the shifted cone differential is $`(a, b) \mapsto (d a, f a - d b)`. -/
 lemma relativeCoordinates_d (p q : ℤ) (hpq : p + -1 = q)
     (x : (mappingCocone f).X p) :
     relativeCoordinates f (p + 1) p (by omega) ((mappingCocone f).d p (p + 1) x) =
@@ -134,7 +140,7 @@ lemma d_relativeCoordinates_symm_eq_zero_iff (p q : ℤ) (hpq : p + -1 = q)
     ← LinearMap.mappingCoconeD_apply (K.d p (p + 1)).hom (L.d q p).hom (f.f p).hom x,
     LinearMap.mappingCoconeD_eq_zero_iff]
 
-/-- Relative coboundaries are precisely the pairs `(d c, f c - d e)`. -/
+/-- Relative coboundaries are precisely the pairs $`(d c, f c - d e)`. -/
 lemma relativeCoordinates_symm_mem_range_d_iff (p q r : ℤ)
     (hpq : p + -1 = q) (hqr : q + -1 = r) (x : K.X p × L.X q) :
     (relativeCoordinates f p q hpq).symm x ∈

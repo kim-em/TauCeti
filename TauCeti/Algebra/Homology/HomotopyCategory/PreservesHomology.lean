@@ -7,17 +7,20 @@ module
 
 public import Mathlib.Algebra.Homology.HomotopyCategory
 public import TauCeti.Algebra.Homology.HomologicalComplex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homology commutes with functors preserving homology
 
-Let `F : C ⥤ D` be an additive functor which preserves homology, for instance an exact functor
-between abelian categories. Applying `F` to a homological complex and then taking homology in
-degree `i` is naturally isomorphic to taking homology first and then applying `F`
-(`CategoryTheory.Functor.mapHomologicalComplexCompHomologyFunctorIso`). This file shows that the
-same holds on the homotopy category
-(`CategoryTheory.Functor.mapHomotopyCategoryCompHomologyFunctorIso`), where both functors are
-induced from the homological-complex level.
+Let $`F \colon C \rightsquigarrow D` be an additive functor which preserves homology, for instance
+an exact functor between abelian categories. Applying $`F` to a homological complex and then taking
+homology in degree $`i` is naturally isomorphic to taking homology first and then applying $`F`
+({name}`CategoryTheory.Functor.mapHomologicalComplexCompHomologyFunctorIso`). This file shows that
+the same holds on the homotopy category
+({forward}`CategoryTheory.Functor.mapHomotopyCategoryCompHomologyFunctorIso`), where both functors
+are induced from the homological-complex level.
 -/
 
 public section
@@ -45,7 +48,7 @@ noncomputable def mapHomotopyCategoryCompHomologyFunctorIso :
       isoWhiskerRight (HomotopyCategory.homologyFunctorFactors C c i).symm F ≪≫
       associator _ _ _
 
-/-- On a complex, the comparison of `mapHomotopyCategoryCompHomologyFunctorIso` is the
+/-- On a complex, the comparison of {name}`mapHomotopyCategoryCompHomologyFunctorIso` is the
 homological-complex comparison, up to the identifications of homology on the homotopy category
 with homology of complexes. -/
 @[simp]
@@ -64,7 +67,7 @@ lemma mapHomotopyCategoryCompHomologyFunctorIso_hom_app (K : HomologicalComplex 
   dsimp [Functor.associator, mapHomotopyCategoryFactors_hom_app]
   erw [Functor.map_id, Category.id_comp, Category.id_comp, Category.comp_id, Category.id_comp]
 
-/-- On a complex, the inverse of `mapHomotopyCategoryCompHomologyFunctorIso` is the inverse of
+/-- On a complex, the inverse of {name}`mapHomotopyCategoryCompHomologyFunctorIso` is the inverse of
 the homological-complex comparison, up to the identifications of homology on the homotopy
 category with homology of complexes. -/
 @[simp]

@@ -14,78 +14,83 @@ public import TauCeti.Algebra.Lie.Nilradical
 public import TauCeti.Algebra.Lie.Solvable.Basic
 import TauCeti.Algebra.Lie.BaseChange.Span
 import TauCeti.Algebra.TensorProduct.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Solvability, nilpotency and semisimplicity under extension of scalars
 
-Let `L` be a Lie algebra over a commutative ring `R` and let `A` be an `R`-algebra.  Mathlib's
-`LieSubmodule.baseChange` extends an ideal `I` of `L` to the ideal `I.baseChange A` of `A ⊗[R] L`,
-and `LieAlgebra.derivedSeriesOfIdeal_baseChange` computes the derived series of an extended ideal
-by extending the derived series term by term.  This file records the same statement for the series
-`L ≥ ⁅I, L⁆ ≥ ⁅I, ⁅I, L⁆⁆ ≥ ⋯` that measures nilpotency of an ideal, and reads both series off as
-transfer principles:
+Let $`L` be a Lie algebra over a commutative ring $`R` and let $`A` be an $`R`-algebra. Mathlib's
+{name}`LieSubmodule.baseChange` extends an ideal $`I` of $`L` to the ideal $`A \otimes_{R} I` of
+$`A \otimes_{R} L`, and {name}`LieAlgebra.derivedSeriesOfIdeal_baseChange` computes the derived
+series of an extended ideal by extending the derived series term by term. This file records the same
+statement for the series $`L \ge [I, L] \ge [I, [I, L]] \ge \cdots` that measures nilpotency of an
+ideal, and reads both series off as transfer principles:
 
-```text
+```
 IsSolvable ↥(I.baseChange A) ↔ IsSolvable ↥I,   IsNilpotent ↥(I.baseChange A) ↔ IsNilpotent ↥I
 ```
 
-Ascent — transferring either property from `I` to `I.baseChange A` — asks nothing of `A`.  Descent,
-the `→` direction of the equivalences as displayed, is exactly where faithful flatness enters,
-through `LieSubmodule.baseChange_inj`: a term of either series can vanish after extending scalars
-only if it vanished already. Since extension of scalars preserves suprema of Lie submodules,
-ascent applied to all solvable or nilpotent ideals gives, without any Noetherian hypothesis,
+Ascent — transferring either property from $`I` to {name}`LieSubmodule.baseChange` of $`I` along
+$`A` — asks nothing of $`A`. Descent, the $`\to` direction of the equivalences as displayed, is
+exactly where faithful flatness enters, through {name}`LieSubmodule.baseChange_inj`: a term of
+either series can vanish after extending scalars only if it vanished already. Since extension of
+scalars preserves suprema of Lie submodules, ascent applied to all solvable or nilpotent ideals
+gives, without any Noetherian hypothesis,
 
-```text
+```
 (radical R L).baseChange A ≤ radical A (A ⊗[R] L),
 (nilradical R L).baseChange A ≤ nilradical A (A ⊗[R] L).
 ```
 
 Neither containment is forced to be an equality by the transfer principles, because an ideal of
-`A ⊗[R] L` need not be extended from `L` at all, and nothing above bounds the ideals that are
-not.  The case where both sides are `⊥` is the separate statement
-`LieAlgebra.hasTrivialRadical_baseChange_iff`: over a field of characteristic zero a
+$`A \otimes_{R} L` need not be extended from $`L` at all, and nothing above bounds the ideals that
+are not. The case where both sides are $`\bot` is the separate statement
+{forward}`LieAlgebra.hasTrivialRadical_baseChange_iff`: over a field of characteristic zero a
 finite-dimensional Lie algebra has trivial radical exactly when its extension of scalars to a
 principal ideal domain does. This includes field extensions: in this setting extension of scalars
 preserves and reflects triviality of the radical.
 
 For a finite-dimensional Lie algebra over a field of characteristic zero the containment is an
-equality: `LieAlgebra.radical_baseChange` says the radical commutes with extension of scalars to
-any principal ideal domain, and
-`LieAlgebra.one_tmul_mem_radical_baseChange_iff` reads that as a criterion, so membership in the
-radical may be tested after extending scalars.  The corresponding equality for the nilradical does
-not follow by the same argument, since `L ⧸ nilradical K L` need not have trivial nilradical.
-Membership in the nilradical may nevertheless be tested after any faithfully flat extension of
-scalars, with no finiteness hypothesis: `LieAlgebra.one_tmul_mem_nilradical_baseChange_iff`.
-The nilradical of `A ⊗[R] L` is also stable under `σ ⊗ id` for every algebra automorphism `σ` of
-`A`, which is the input for Galois descent of the nilradical.
+equality: {forward}`LieAlgebra.radical_baseChange` says the radical commutes with extension of
+scalars to any principal ideal domain, and {forward}`LieAlgebra.one_tmul_mem_radical_baseChange_iff`
+reads that as a criterion, so membership in the radical may be tested after extending scalars. The
+corresponding equality for the nilradical does not follow by the same argument, since
+$`L / \operatorname{nilradical}(K, L)` need not have trivial nilradical. Membership in the
+nilradical may nevertheless be tested after any faithfully flat extension of scalars, with no
+finiteness hypothesis: {forward}`LieAlgebra.one_tmul_mem_nilradical_baseChange_iff`. The nilradical
+of $`A \otimes_{R} L` is also stable under $`\sigma \otimes id` for every algebra automorphism
+$`\sigma` of $`A`, which is the input for Galois descent of the nilradical.
 
 ## Main results
 
-* `LieIdeal.lcs_baseChange`: the series `⁅I, ⁅I, … ⁅I, M⁆…⁆⁆` commutes with extension of scalars.
-* `LieIdeal.isSolvable_baseChange_iff` and `LieIdeal.isNilpotent_baseChange_iff`: **an ideal is
-  solvable, respectively nilpotent, exactly when its faithfully flat extension of scalars is.**
-* `LieAlgebra.baseChange_radical_le` and `LieAlgebra.baseChange_nilradical_le`: the extension of
-  the radical, respectively of the nilradical, lands in the radical, respectively the nilradical,
-  of the extended algebra.
-* `LieAlgebra.one_tmul_mem_nilradical_baseChange_iff`: **membership in the nilradical may be
-  checked after a faithfully flat extension of scalars**, with no finiteness hypothesis.
-* `AlgEquiv.tensorProduct_map_mem_lieNilradical`: the nilradical of `A ⊗[R] L` is stable under
-  `σ ⊗ id` for every algebra automorphism `σ` of `A`.
-* `LieAlgebra.hasTrivialRadical_of_baseChange`: triviality of the radical descends along a
+* {forward}`LieIdeal.lcs_baseChange`: the series $`[I, [I, \ldots [I, M]\ldots]]` commutes with
+  extension of scalars.
+* {forward}`LieIdeal.isSolvable_baseChange_iff` and {forward}`LieIdeal.isNilpotent_baseChange_iff`:
+  *an ideal is solvable, respectively nilpotent, exactly when its faithfully flat extension of
+  scalars is.*
+* {forward}`LieAlgebra.baseChange_radical_le` and {forward}`LieAlgebra.baseChange_nilradical_le`:
+  the extension of the radical, respectively of the nilradical, lands in the radical, respectively
+  the nilradical, of the extended algebra.
+* {forward}`LieAlgebra.one_tmul_mem_nilradical_baseChange_iff`: *membership in the nilradical may be
+  checked after a faithfully flat extension of scalars*, with no finiteness hypothesis.
+* {forward}`AlgEquiv.tensorProduct_map_mem_lieNilradical`: the nilradical of $`A \otimes_{R} L` is
+  stable under $`\sigma \otimes id` for every algebra automorphism $`\sigma` of $`A`.
+* {forward}`LieAlgebra.hasTrivialRadical_of_baseChange`: triviality of the radical descends along a
   faithfully flat extension, with no finiteness or characteristic hypothesis.
-* `LieAlgebra.hasTrivialRadical_baseChange_iff`: **in characteristic zero a finite-dimensional Lie
-  algebra has trivial radical exactly when its extension to a field extension, or any principal
-  ideal domain, does.**
-* `LieAlgebra.radical_baseChange`: **in characteristic zero the solvable radical of a
+* {forward}`LieAlgebra.hasTrivialRadical_baseChange_iff`: *in characteristic zero a
+  finite-dimensional Lie algebra has trivial radical exactly when its extension to a field
+  extension, or any principal ideal domain, does.*
+* {forward}`LieAlgebra.radical_baseChange`: *in characteristic zero the solvable radical of a
   finite-dimensional Lie algebra commutes with extension of scalars to a field extension, or any
-  principal ideal domain**, with
-  `LieAlgebra.one_tmul_mem_radical_baseChange_iff` reading it as a membership criterion that may
-  be checked after extending scalars.
+  principal ideal domain*, with {forward}`LieAlgebra.one_tmul_mem_radical_baseChange_iff` reading it
+  as a membership criterion that may be checked after extending scalars.
 
 ## References
 
-* [N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 1--3*][bourbaki1975], Chapter I, §5 and §6,
-  for solvability, nilpotency and the radical under extension of scalars.
+* {cite "bourbaki1975"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 1--3_], Chapter I, §5
+  and §6, for solvability, nilpotency and the radical under extension of scalars.
 -/
 
 public section
@@ -101,8 +106,8 @@ section Module
 
 variable (M : Type*) [AddCommGroup M] [Module R M] [LieRingModule L M] [LieModule R L M]
 
-/-- **The series `⁅I, ⁅I, … ⁅I, M⁆…⁆⁆` commutes with extension of scalars.**  This is the
-nilpotency counterpart of Mathlib's `LieAlgebra.derivedSeriesOfIdeal_baseChange`. -/
+/-- *The series $`[I, [I, \ldots [I, M]\ldots]]` commutes with extension of scalars.*  This is the
+nilpotency counterpart of Mathlib's {name}`LieAlgebra.derivedSeriesOfIdeal_baseChange`. -/
 @[simp]
 theorem lcs_baseChange (I : LieIdeal R L) (k : ℕ) :
     lcs (I.baseChange A) (A ⊗[R] M) k = (I.lcs M k).baseChange A := by
@@ -132,7 +137,7 @@ theorem isNilpotent_baseChange [LieRing.IsNilpotent I] :
   exact (isNilpotent_iff_exists_lcs_eq_bot _).mpr
     ⟨k, by rw [lcs_baseChange, hk, LieSubmodule.baseChange_bot]⟩
 
-/-- **An ideal is solvable exactly when its faithfully flat extension of scalars is solvable.** -/
+/-- *An ideal is solvable exactly when its faithfully flat extension of scalars is solvable.* -/
 @[simp]
 theorem isSolvable_baseChange_iff [Module.FaithfullyFlat R A] :
     LieAlgebra.IsSolvable (I.baseChange A) ↔ LieAlgebra.IsSolvable I := by
@@ -141,7 +146,7 @@ theorem isSolvable_baseChange_iff [Module.FaithfullyFlat R A] :
     ← LieSubmodule.baseChange_bot A (R := R) (L := L) (M := L),
     LieSubmodule.baseChange_inj]
 
-/-- **An ideal is nilpotent exactly when its faithfully flat extension of scalars is nilpotent.** -/
+/-- *An ideal is nilpotent exactly when its faithfully flat extension of scalars is nilpotent.* -/
 @[simp]
 theorem isNilpotent_baseChange_iff [Module.FaithfullyFlat R A] :
     LieRing.IsNilpotent (I.baseChange A) ↔ LieRing.IsNilpotent I := by
@@ -160,10 +165,10 @@ open TauCeti.LieAlgebra
 variable (R L : Type*) [CommRing R] [LieRing L] [LieAlgebra R L]
 variable (A : Type*) [CommRing A] [Algebra R A]
 
-/-- **The extension of scalars of the solvable radical lands in the solvable radical.**
-No Noetherian hypothesis is needed. An ideal of `A ⊗[R] L` need not be extended from `L`, so the
+/-- *The extension of scalars of the solvable radical lands in the solvable radical.* No Noetherian
+hypothesis is needed. An ideal of $`A \otimes_{R} L` need not be extended from {lean}`L`, so the
 containment need not be an equality; the characteristic-zero equality is
-`LieAlgebra.radical_baseChange`. -/
+{forward}`LieAlgebra.radical_baseChange`. -/
 theorem baseChange_radical_le :
     (radical R L).baseChange A ≤ radical A (A ⊗[R] L) := by
   rw [radical, sSup_eq_iSup]
@@ -172,7 +177,7 @@ theorem baseChange_radical_le :
   have : IsSolvable I := hI
   exact le_sSup (LieIdeal.isSolvable_baseChange A I)
 
-/-- **The extension of scalars of the nilradical lands in the nilradical.**
+/-- *The extension of scalars of the nilradical lands in the nilradical.*
 No Noetherian hypothesis is needed. -/
 theorem baseChange_nilradical_le :
     (nilradical R L).baseChange A ≤ nilradical A (A ⊗[R] L) := by
@@ -182,7 +187,7 @@ theorem baseChange_nilradical_le :
   have : LieRing.IsNilpotent I := hI
   exact LieIdeal.le_nilradical A (A ⊗[R] L) _ (LieIdeal.isNilpotent_baseChange A I)
 
-/-- **Triviality of the radical descends along a faithfully flat extension of scalars.**
+/-- *Triviality of the radical descends along a faithfully flat extension of scalars.*
 No finiteness or characteristic hypothesis is needed: a solvable ideal extends to a solvable
 ideal, and faithful flatness reflects its vanishing. -/
 theorem hasTrivialRadical_of_baseChange [Module.FaithfullyFlat R A]
@@ -193,7 +198,7 @@ theorem hasTrivialRadical_of_baseChange [Module.FaithfullyFlat R A]
   simpa only [← LieSubmodule.baseChange_bot A (R := R) (L := L) (M := L),
     LieSubmodule.baseChange_inj] using hbot
 
-/-- **Membership in the nilradical may be checked after a faithfully flat extension of scalars**,
+/-- *Membership in the nilradical may be checked after a faithfully flat extension of scalars*,
 such as a field extension. A vector lies in the nilradical exactly when its canonical image in the
 extension of scalars does. No finiteness hypothesis is needed. -/
 @[simp]
@@ -228,8 +233,8 @@ private theorem tensorMap_lie (σ : A ≃ₐ[R] A) (x y : A ⊗[R] L) :
   -- Mathlib's `ExtendScalars.map σ id` is `σ ⊗ id` by definition.
   (ExtendScalars.map σ.toAlgHom (LieHom.id : L →ₗ⁅R⁆ L)).map_lie x y
 
-/-- The image `(σ ⊗ id) I` of an ideal `I` of `A ⊗[R] L`, described as the preimage of `I` under
-`σ⁻¹ ⊗ id`. -/
+/-- The image $`(\sigma \otimes id) I` of an ideal {lean}`I` of $`A \otimes_{R} L`, described as the
+preimage of {lean}`I` under $`\sigma^{-1} \otimes id`. -/
 private noncomputable def galoisTranslate (σ : A ≃ₐ[R] A) (I : LieIdeal A (A ⊗[R] L)) :
     LieIdeal A (A ⊗[R] L) :=
   { (I : Submodule A (A ⊗[R] L)).comap (TauCeti.ScalarAut.semilinearMap σ.symm) with
@@ -261,9 +266,9 @@ private theorem isNilpotent_galoisTranslate (σ : A ≃ₐ[R] A) (I : LieIdeal A
       TensorProduct.map σ.symm.toLinearMap LinearMap.id z := congrArg Subtype.val h
   exact (TensorProduct.congr σ.symm.toLinearEquiv (LinearEquiv.refl R L)).injective h'
 
-/-- **The nilradical of an extension of scalars is stable under the scalar-factor action.** For
-every algebra automorphism `σ` of `A`, the map `σ ⊗ id` carries the nilradical of `A ⊗[R] L` into
-itself. No finiteness hypothesis is needed. -/
+/-- *The nilradical of an extension of scalars is stable under the scalar-factor action.* For every
+algebra automorphism {lean}`σ` of {lean}`A`, the map $`\sigma \otimes id` carries the nilradical of
+$`A \otimes_{R} L` into itself. No finiteness hypothesis is needed. -/
 theorem _root_.AlgEquiv.tensorProduct_map_mem_lieNilradical (σ : A ≃ₐ[R] A) {x : A ⊗[R] L}
     (hx : x ∈ nilradical A (A ⊗[R] L)) :
     TensorProduct.map σ.toLinearMap LinearMap.id x ∈ nilradical A (A ⊗[R] L) := by
@@ -279,14 +284,14 @@ section PrincipalIdealDomain
 variable (K L A : Type*) [Field K] [CharZero K] [LieRing L] [LieAlgebra K L]
   [FiniteDimensional K L] [CommRing A] [IsDomain A] [IsPrincipalIdealRing A] [Algebra K A]
 
-/-- **Triviality of the radical is insensitive to extension of scalars to a principal ideal
-domain**, such as a field extension.  In characteristic zero a finite-dimensional Lie algebra has
+/-- *Triviality of the radical is insensitive to extension of scalars to a principal ideal
+domain*, such as a field extension.  In characteristic zero a finite-dimensional Lie algebra has
 trivial radical exactly when its extension of scalars to such a domain does.
 
-The `←` direction is the substantive one: extending scalars cannot *create* a solvable ideal.
-It does not follow from `LieIdeal.isSolvable_baseChange_iff`, which only speaks of ideals extended
-from `L`. The `→` direction is the general faithfully flat descent theorem
-`LieAlgebra.hasTrivialRadical_of_baseChange`. Characteristic zero is a genuine hypothesis for
+The $`\leftarrow` direction is the substantive one: extending scalars cannot _create_ a solvable
+ideal. It does not follow from {name}`LieIdeal.isSolvable_baseChange_iff`, which only speaks of
+ideals extended from {lean}`L`. The $`\to` direction is the general faithfully flat descent theorem
+{name}`LieAlgebra.hasTrivialRadical_of_baseChange`. Characteristic zero is a genuine hypothesis for
 ascent, not a convenience. -/
 @[simp]
 theorem hasTrivialRadical_baseChange_iff :
@@ -296,15 +301,15 @@ theorem hasTrivialRadical_baseChange_iff :
   rw [hasTrivialRadical_iff_isKilling, TauCeti.isKilling_baseChange_iff K A L]
   infer_instance
 
-/-- **In characteristic zero the solvable radical commutes with extension of scalars to a
-principal ideal domain**, such as a field extension.  For a finite-dimensional Lie algebra `L`
-over a field `K` of characteristic zero and a `K`-algebra `A` that is a principal ideal domain,
-the radical of `A ⊗[K] L` is the extension of scalars of the radical of `L`.
+/-- *In characteristic zero the solvable radical commutes with extension of scalars to a principal
+ideal domain*, such as a field extension. For a finite-dimensional Lie algebra {lean}`L` over a
+field {lean}`K` of characteristic zero and a {lean}`K`-algebra {lean}`A` that is a principal ideal
+domain, the radical of $`A \otimes_{K} L` is the extension of scalars of the radical of {lean}`L`.
 
-Characteristic zero is a genuine hypothesis, not a convenience.  The equality determines the
-radical of `A ⊗[K] L` completely, although it says nothing about individual solvable ideals of
-`A ⊗[K] L`, which need not themselves be extended from `L`; as a test for membership in the
-radical it is `LieAlgebra.one_tmul_mem_radical_baseChange_iff`. -/
+Characteristic zero is a genuine hypothesis, not a convenience. The equality determines the radical
+of $`A \otimes_{K} L` completely, although it says nothing about individual solvable ideals of
+$`A \otimes_{K} L`, which need not themselves be extended from {lean}`L`; as a test for membership
+in the radical it is {forward}`LieAlgebra.one_tmul_mem_radical_baseChange_iff`. -/
 @[simp]
 theorem radical_baseChange :
     radical A (A ⊗[K] L) = (radical K L).baseChange A := by
@@ -320,8 +325,8 @@ theorem radical_baseChange :
   -- radical is the only ideal of that kind.
   exact ((hasTrivialRadical_quotient_iff _).mp htriv).symm
 
-/-- **Membership in the radical may be checked after extending scalars to a principal ideal
-domain**, such as a field extension.  In characteristic zero a vector of a finite-dimensional Lie
+/-- *Membership in the radical may be checked after extending scalars to a principal ideal
+domain*, such as a field extension.  In characteristic zero a vector of a finite-dimensional Lie
 algebra lies in the solvable radical exactly when its canonical image in such an extension of
 scalars does. -/
 theorem one_tmul_mem_radical_baseChange_iff (x : L) :

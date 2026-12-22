@@ -8,60 +8,66 @@ module
 public import TauCeti.Algebra.Homology.SquareZero
 public import TauCeti.LinearAlgebra.Finsupp.LSum
 public import TauCeti.LinearAlgebra.Finsupp.Transvection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Handle slides of a differential on a free module
 
-Let `d` be a linear endomorphism of the free module `ι →₀ R` on a set `ι` of generators, over
-a ring `R`, and let `a ≠ b` be two generators and `c ∈ R`. Let `τ` be the elementary
-transvection that sends the generator `a` to `a + c b` and fixes the others
-(`Finsupp.transvection`). The conjugate `d' = τ ∘ d ∘ τ⁻¹`, the **handle slide** of `d`
-(`LinearMap.handleSlide`), is the matrix of `d` in the basis obtained by replacing the generator
-`a` by `τ⁻¹ a = a - c b`, `τ` being the corresponding change of coordinates. In Morse theory
-this is the algebraic form of a handle slide: when a one-parameter family of Morse–Smale pairs
-passes a time at which a trajectory joins two critical points `a` and `b` of the same index, the
-Morse complexes on the two sides of that time differ by such a change of basis, with `c = ±1`
-(Milnor's basis theorem). Together with Gaussian elimination at births and deaths of critical
-points, these are the elementary chain changes of a generic one-parameter family of Morse
-functions. The identification of the Morse complexes on the two sides of a handle slide is a
-geometric theorem, not proved here.
+Let $`d` be a linear endomorphism of the free module $`\iota \to_0 R` on a set $`\iota` of
+generators, over a ring $`R`, and let $`a \ne b` be two generators and $`c \in R`. Let $`\tau` be
+the elementary transvection that sends the generator $`a` to $`a + c b` and fixes the others
+({name}`Finsupp.transvection`). The conjugate $`d' = \tau \circ d \circ \tau^{-1}`, the *handle
+slide* of $`d` ({forward}`LinearMap.handleSlide`), is the matrix of $`d` in the basis obtained by
+replacing the generator $`a` by $`\tau^{-1} a = a - c b`, $`\tau` being the corresponding change of
+coordinates. In Morse theory this is the algebraic form of a handle slide: when a one-parameter
+family of Morse–Smale pairs passes a time at which a trajectory joins two critical points $`a` and
+$`b` of the same index, the Morse complexes on the two sides of that time differ by such a change of
+basis, with $`c = \pm1` (Milnor's basis theorem). Together with Gaussian elimination at births and
+deaths of critical points, these are the elementary chain changes of a generic one-parameter family
+of Morse functions. The identification of the Morse complexes on the two sides of a handle slide is
+a geometric theorem, not proved here.
 
-The handle slide of `d` is characterized by `d' ∘ τ = τ ∘ d` (`LinearMap.eq_handleSlide_iff`),
-so `τ` is an isomorphism from the complex `d` to the complex `d'`. Consequently:
+The handle slide of $`d` is characterized by $`d' \circ \tau = \tau \circ d`
+({forward}`LinearMap.eq_handleSlide_iff`), so $`\tau` is an isomorphism from the complex $`d` to the
+complex $`d'`. Consequently:
 
-* `d'` squares to zero when `d` does (`LinearMap.handleSlide_comp_self`), and `τ` induces an
-  isomorphism of homologies (`LinearMap.handleSlideHomologyEquiv`);
-* on the generators, `d'` sends `i ≠ a` to `τ (d i)` (`LinearMap.handleSlide_single_of_ne`)
-  and `a` to `τ (d a - c d b)` (`LinearMap.handleSlide_single_self`). When `a` occurs neither
-  in `d a` nor in `d b`, as happens when `d` lowers a grading in which `a` and `b` have the same
-  degree, this is `d a - c d b` (`LinearMap.handleSlide_single_self_of_apply_eq_zero`). In
-  coefficients, for a generator `i ≠ a` the coefficient of `b` in `d' i` is that in `d i` plus
-  the coefficient of `a` in `d i` times `c`, and the other coefficients of `d' i` are those of
-  `d i`;
-* if `d` lowers a grading `deg : ι → G` by one, that is `⟨d i, j⟩ ≠ 0` only when
-  `deg i = deg j + 1`, and `deg a = deg b`, then `d'` lowers it by one as well
-  (`LinearMap.eq_add_of_handleSlide_single_apply_ne_zero`);
+* $`d'` squares to zero when $`d` does ({forward}`LinearMap.handleSlide_comp_self`), and $`\tau`
+  induces an isomorphism of homologies ({forward}`LinearMap.handleSlideHomologyEquiv`);
+* on the generators, $`d'` sends $`i \ne a` to $`\tau(d(i))`
+  ({forward}`LinearMap.handleSlide_single_of_ne`) and $`a` to $`\tau(d(a) - c\, d(b))`
+  ({forward}`LinearMap.handleSlide_single_self`). When $`a` occurs neither in $`d(a)` nor in
+  $`d(b)`, as happens when $`d` lowers a grading in which $`a` and $`b` have the same degree, this
+  is $`d(a) - c\, d(b)` ({forward}`LinearMap.handleSlide_single_self_of_apply_eq_zero`). In
+  coefficients, for a generator $`i \ne a` the coefficient of $`b` in $`d'(i)` is that in $`d(i)`
+  plus the coefficient of $`a` in $`d(i)` times $`c`, and the other coefficients of $`d'(i)` are
+  those of $`d(i)`;
+* if $`d` lowers a grading $`\deg : \iota \to G` by one, that is $`\langle d i, j\rangle \ne 0` only
+  when $`\deg i = \deg j + 1`, and $`\deg a = \deg b`, then $`d'` lowers it by one as well
+  ({forward}`LinearMap.eq_add_of_handleSlide_single_apply_ne_zero`);
 * handle slides along the same pair compose by adding the coefficients
-  (`LinearMap.handleSlide_handleSlide`), the slide with coefficient `0` is the identity
-  (`LinearMap.handleSlide_zero`), and so the slide with coefficient `-c` undoes the slide with
-  coefficient `c` (`LinearMap.handleSlide_handleSlide_neg`);
+  ({forward}`LinearMap.handleSlide_handleSlide`), the slide with coefficient $`0` is the identity
+  ({forward}`LinearMap.handleSlide_zero`), and so the slide with coefficient $`-c` undoes the slide
+  with coefficient $`c` ({forward}`LinearMap.handleSlide_handleSlide_neg`);
 * handle slides commute with changes of coefficients along a ring homomorphism
-  (`LinearMap.mapRange_handleSlide`), which relates integral and mod-two handle slides.
+  ({forward}`LinearMap.mapRange_handleSlide`), which relates integral and mod-two handle slides.
 
-The handle slide is the image of `d` under Mathlib's conjugation `LinearEquiv.conjRingEquiv` of
-endomorphism rings, so its chain-map, square-zero and homology statements are the cases
-`f = τ` of those for conjugation by any semilinear equivalence `f`
-(`LinearEquiv.eq_conjRingEquiv_apply_iff`, `LinearEquiv.conjRingEquiv_apply_comp_self`,
-`LinearEquiv.conjHomologyEquiv`).
+The handle slide is the image of $`d` under Mathlib's conjugation {name}`LinearEquiv.conjRingEquiv`
+of endomorphism rings, so its chain-map, square-zero and homology statements are the cases
+$`f = \tau` of those for conjugation by any semilinear equivalence $`f`
+({name}`LinearEquiv.eq_conjRingEquiv_apply_iff`, {name}`LinearEquiv.conjRingEquiv_apply_comp_self`,
+{name}`LinearEquiv.conjHomologyEquiv`).
 
 ## Main definitions
 
-* `LinearMap.handleSlide`: the handle slide `τ ∘ d ∘ τ⁻¹` of an endomorphism `d` of `ι →₀ R`.
-* `LinearMap.handleSlideHomologyEquiv`: the isomorphism of homologies induced by `τ`.
+* {forward}`LinearMap.handleSlide`: the handle slide $`\tau \circ d \circ \tau^{-1}` of an
+  endomorphism $`d` of $`\iota \to_0 R`.
+* {forward}`LinearMap.handleSlideHomologyEquiv`: the isomorphism of homologies induced by $`\tau`.
 
 ## References
 
-* J. Milnor, *Lectures on the h-cobordism theorem*, Princeton University Press, 1965, the basis
+* J. Milnor, _Lectures on the h-cobordism theorem_, Princeton University Press, 1965, the basis
   theorem, by which sliding one handle over another changes a basis of the Morse chain complex
   by such an elementary operation.
 * J. Cerf, *La stratification naturelle des espaces de fonctions différentiables réelles et le
@@ -77,11 +83,12 @@ namespace LinearMap
 
 variable {R ι : Type*} [Ring R] (d : (ι →₀ R) →ₗ[R] (ι →₀ R)) {a b : ι} (hab : a ≠ b) (c : R)
 
-/-- The **handle slide** of an endomorphism `d` of the free module `ι →₀ R`: its conjugate
-`τ ∘ d ∘ τ⁻¹` by the transvection `τ = Finsupp.transvection hab c`, which sends the generator `a`
-to `a + c b`. It is the matrix of `d` in the basis obtained by replacing the generator `a` by
-`a - c b`. This is the change of basis of a Morse complex at a slide of the handle of `a` over the
-handle of `b`, with `c = ±1`. -/
+/-- The *handle slide* of an endomorphism {lean}`d` of the free module {lean}`ι →₀ R`: its conjugate
+$`\tau \circ d \circ \tau^{-1}` by the transvection $`\tau`, that is
+{lean}`Finsupp.transvection hab c`, which sends the generator {lean}`a` to $`a + c b`. It is the
+matrix of {lean}`d` in the basis obtained by replacing the generator {lean}`a` by $`a - c b`. This
+is the change of basis of a Morse complex at a slide of the handle of {lean}`a` over the handle of
+{lean}`b`, with $`c = \pm1`. -/
 noncomputable def handleSlide : (ι →₀ R) →ₗ[R] (ι →₀ R) :=
   (Finsupp.transvection hab c).conjRingEquiv d
 
@@ -90,14 +97,14 @@ theorem handleSlide_apply (x : ι →₀ R) :
       Finsupp.transvection hab c (d (Finsupp.transvection hab (-c) x)) := by
   simp [handleSlide]
 
-/-- The transvection is a chain map from `d` to its handle slide. -/
+/-- The transvection is a chain map from {lean}`d` to its handle slide. -/
 theorem handleSlide_comp_transvection :
     d.handleSlide hab c ∘ₗ (Finsupp.transvection hab c).toLinearMap =
       (Finsupp.transvection hab c).toLinearMap ∘ₗ d :=
   (Finsupp.transvection hab c).conjRingEquiv_apply_comp d
 
-/-- The handle slide is the unique endomorphism `e` for which the transvection is a chain map from
-`d` to `e`. -/
+/-- The handle slide is the unique endomorphism {lean}`e` for which the transvection is a chain map
+from {lean}`d` to {lean}`e`. -/
 theorem eq_handleSlide_iff {e : (ι →₀ R) →ₗ[R] (ι →₀ R)} :
     e = d.handleSlide hab c ↔
       e ∘ₗ (Finsupp.transvection hab c).toLinearMap =
@@ -122,25 +129,26 @@ theorem handleSlide_handleSlide (c' : R) :
   rw [← Finsupp.transvection_trans hab c c', LinearEquiv.trans_apply,
     LinearEquiv.symm_trans_apply]
 
-/-- The handle slide with coefficient `-c` undoes the handle slide with coefficient `c`. -/
+/-- The handle slide with coefficient $`-c` undoes the handle slide with coefficient {lean}`c`. -/
 theorem handleSlide_handleSlide_neg : (d.handleSlide hab c).handleSlide hab (-c) = d := by
   rw [handleSlide_handleSlide, add_neg_cancel, handleSlide_zero]
 
-/-- On a generator `i ≠ a`, the handle slide is `τ (d i)`: the coefficient of `b` gains `c` times
-the coefficient of `a`. -/
+/-- On a generator $`i \ne a`, the handle slide is $`\tau(d(i))`: the coefficient of {lean}`b` gains
+{lean}`c` times the coefficient of {lean}`a`. -/
 theorem handleSlide_single_of_ne {i : ι} (hi : i ≠ a) (r : R) :
     d.handleSlide hab c (Finsupp.single i r) =
       Finsupp.transvection hab c (d (Finsupp.single i r)) := by
   rw [handleSlide_apply, Finsupp.transvection_single_of_ne hab _ hi]
 
-/-- On the generator `a`, the handle slide is `τ (d a - c d b)`. -/
+/-- On the generator {lean}`a`, the handle slide is $`\tau(d(a) - c\, d(b))`. -/
 theorem handleSlide_single_self (r : R) :
     d.handleSlide hab c (Finsupp.single a r) =
       Finsupp.transvection hab c (d (Finsupp.single a r) - d (Finsupp.single b (r * c))) := by
   rw [handleSlide_apply]
   simp [sub_eq_add_neg]
 
-/-- If `a` occurs neither in `d a` nor in `d b`, the handle slide sends `a` to `d a - c d b`. -/
+/-- If {lean}`a` occurs neither in $`d(a)` nor in $`d(b)`, the handle slide sends {lean}`a` to
+$`d(a) - c\, d(b)`. -/
 theorem handleSlide_single_self_of_apply_eq_zero (ha : d (Finsupp.single a 1) a = 0)
     (hb : d (Finsupp.single b 1) a = 0) (r : R) :
     d.handleSlide hab c (Finsupp.single a r) =
@@ -148,9 +156,9 @@ theorem handleSlide_single_self_of_apply_eq_zero (ha : d (Finsupp.single a 1) a 
   rw [handleSlide_single_self, Finsupp.transvection_apply]
   simp [d.apply_single_apply_eq_mul a r a, d.apply_single_apply_eq_mul b (r * c) a, ha, hb]
 
-/-- **Handle slides preserve the grading.** If `d` lowers a grading `deg` of the generators by one
-and the generators `a` and `b` have the same degree, then the handle slide of `d` lowers `deg` by
-one as well. -/
+/-- *Handle slides preserve the grading.* If {lean}`d` lowers a grading {lean}`deg` of the
+generators by one and the generators {lean}`a` and {lean}`b` have the same degree, then the handle
+slide of {lean}`d` lowers {lean}`deg` by one as well. -/
 theorem eq_add_of_handleSlide_single_apply_ne_zero {G : Type*} [Add G] [One G] (deg : ι → G)
     (hdeg : deg a = deg b) (hd : ∀ i j, d (Finsupp.single i 1) j ≠ 0 → deg i = deg j + 1)
     {i j : ι} (hij : d.handleSlide hab c (Finsupp.single i 1) j ≠ 0) : deg i = deg j + 1 := by
@@ -189,9 +197,9 @@ theorem handleSlideHomologyEquiv_mk (hd : d ∘ₗ d = 0) (z : ker d) :
           (d.handleSlide_comp_transvection hab c).symm z.property⟩ :=
   (Finsupp.transvection hab c).conjHomologyEquiv_mk hd z
 
-/-- Handle slides commute with changes of coefficients along a ring homomorphism `g`: if `d'`
-corresponds to `d` under `g`, then the handle slide of `d'` with coefficient `g c` corresponds to
-the handle slide of `d` with coefficient `c`. -/
+/-- Handle slides commute with changes of coefficients along a ring homomorphism {lean}`g`: if
+{lean}`d'` corresponds to {lean}`d` under {lean}`g`, then the handle slide of {lean}`d'` with
+coefficient {lean}`g c` corresponds to the handle slide of {lean}`d` with coefficient {lean}`c`. -/
 theorem mapRange_handleSlide {R' : Type*} [Ring R'] (g : R →+* R')
     {d' : (ι →₀ R') →ₗ[R'] (ι →₀ R')}
     (hg : ∀ x, mapRange g (map_zero g) (d x) = d' (mapRange g (map_zero g) x)) (x : ι →₀ R) :

@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.HopfAlgebra.Cointegral.Basic
 public import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
 
+set_option doc.verso true
+
 /-!
 # Cointegrals of monoid algebras
 
@@ -16,11 +18,11 @@ are exactly the scalar multiples of the coefficient functional at the identity.
 In particular there is a nonzero cointegral over every nontrivial coefficient
 semiring, even for an infinite monoid. Over a nontrivial coefficient semiring, the
 counit is not a cointegral when the monoid has a nonidentity element. These results
-only require a distinguished element `1` on the indexing type, not multiplication.
+only require a distinguished element $`1` on the indexing type, not multiplication.
 
 ## References
 
-* S. Montgomery, *Hopf Algebras and Their Actions on Rings*, Chapter 2.
+* S. Montgomery, _Hopf Algebras and Their Actions on Rings_, Chapter 2.
 -/
 
 public section
@@ -94,7 +96,7 @@ theorem isLeftCointegral_monoidAlgebra_coord_one :
   exact isRightCointegral_monoidAlgebra_coord_one
 
 /-- Over a nontrivial coefficient semiring, the counit is not a right cointegral when the
-indexing type has an element distinct from `1`. -/
+indexing type has an element distinct from $`1`. -/
 theorem not_isRightCointegral_monoidAlgebra_counit [Nontrivial k]
     {m : M} (hm : m ≠ 1) :
     ¬ IsRightCointegral (Coalgebra.counit (R := k) (A := MonoidAlgebra k M)) := by
@@ -104,7 +106,7 @@ theorem not_isRightCointegral_monoidAlgebra_counit [Nontrivial k]
   simp [MonoidAlgebra.one_def, hm] at hcoeff
 
 /-- Over a nontrivial coefficient semiring, the counit is not a left cointegral when the
-indexing type has an element distinct from `1`. -/
+indexing type has an element distinct from $`1`. -/
 theorem not_isLeftCointegral_monoidAlgebra_counit [Nontrivial k]
     {m : M} (hm : m ≠ 1) :
     ¬ IsLeftCointegral (Coalgebra.counit (R := k) (A := MonoidAlgebra k M)) := by

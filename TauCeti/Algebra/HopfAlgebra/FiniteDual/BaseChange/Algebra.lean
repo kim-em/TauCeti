@@ -9,26 +9,30 @@ public import TauCeti.Algebra.HopfAlgebra.FiniteDual.Basic
 public import Mathlib.RingTheory.Coalgebra.TensorProduct
 public import TauCeti.LinearAlgebra.Dual.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Scalar extension of the convolution dual
 
-For a finite projective coalgebra `H` over a commutative semiring `k` and any commutative
-`k`-algebra `K`, scalar extension identifies the convolution algebras
-`K ⊗[k] ConvolutionDual k H` and `ConvolutionDual K (K ⊗[k] H)`.
-The comparison sends `a ⊗ φ` to the functional taking `b ⊗ x` to
-`a * b * algebraMap k K (φ x)`, and is natural in coalgebra homomorphisms.
+For a finite projective coalgebra $`H` over a commutative semiring $`k` and any commutative
+$`k`-algebra $`K`, scalar extension identifies the convolution algebras
+$`K \otimes_k \operatorname{ConvolutionDual}(k, H)` and
+$`\operatorname{ConvolutionDual}(K, K \otimes_k H)`. The comparison sends $`a \otimes \varphi` to
+the functional taking $`b \otimes x` to
+$`a \cdot b \cdot \operatorname{algebraMap}_{k,K}(\varphi(x))`, and is natural in coalgebra
+homomorphisms.
 
 In particular, the result applies to fixed-degree coordinate coalgebras, which need not carry
 an algebra structure. This is the dualization step in scalar extension of Schur algebras.
 The bialgebra comparison is constructed from this algebra comparison in
-`TauCeti.Algebra.HopfAlgebra.FiniteDual.BaseChange.Basic`.
+{module -checked}`TauCeti.Algebra.HopfAlgebra.FiniteDual.BaseChange.Basic`.
 
-The underlying linear equivalence is `TauCeti.Module.Dual.baseChangeEvaluationEquiv`.
+The underlying linear equivalence is {name}`TauCeti.Module.Dual.baseChangeEvaluationEquiv`.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapter 2.
-* J. A. Green, *Polynomial Representations of GLₙ*, §2.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapter 2.
+* J. A. Green, _Polynomial Representations of GLₙ_, §2.
 -/
 
 public section

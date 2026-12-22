@@ -7,22 +7,25 @@ module
 
 public import Mathlib.Algebra.Homology.Double
 public import TauCeti.Algebra.Homology.Single.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two-term presentation complexes
 
-A short complex `S : S.X₁ ⟶ S.X₂ ⟶ S.X₃` determines the chain complex
-`⋯ ⟶ 0 ⟶ S.X₁ ⟶ S.X₂`, augmented to `S.X₃`. This file constructs the complex, its augmentation,
-a constructor for chain maps out of the complex, and the chain maps induced by morphisms of short
-complexes in any category with zero morphisms and a zero object.
+A short complex $`S` given by $`X_1 \to X_2 \to X_3` determines the chain complex
+$`\cdots \to 0 \to X_1 \to X_2`, augmented to $`X_3`. This file constructs the complex, its
+augmentation, a constructor for chain maps out of the complex, and the chain maps induced by
+morphisms of short complexes in any category with zero morphisms and a zero object.
 
 For a short exact presentation by projective objects in an abelian category, this is the complex
 of the projective resolution used to compute left derived functors in
-`TauCeti.CategoryTheory.Abelian.LeftDerived`.
+{module -checked}`TauCeti.CategoryTheory.Abelian.LeftDerived`.
 
 ## References
 
-* C. A. Weibel, *An Introduction to Homological Algebra*, Section 2.4.
+* C. A. Weibel, _An Introduction to Homological Algebra_, Section 2.4.
 -/
 
 public section
@@ -40,15 +43,18 @@ variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [HasZeroObject C]
 
 namespace ShortComplex
 
-/-- The chain complex `⋯ ⟶ 0 ⟶ S.X₁ ⟶ S.X₂` with `S.X₂` in degree `0` and `S.X₁` in degree `1`,
-whose only nonzero differential is `S.f`. In an abelian category, when `S` is short exact and
-`S.X₁`, `S.X₂` are projective, it underlies the projective resolution of `S.X₃`.
+/-- The chain complex $`\cdots \to 0 \to X_1 \to X_2` with {lean}`S.X₂` in degree $`0` and
+{lean}`S.X₁` in degree $`1`, whose only nonzero differential is {lean}`S.f`. In an abelian category,
+when {lean}`S` is short exact and {lean}`S.X₁`, {lean}`S.X₂` are projective, it underlies the
+projective resolution of {lean}`S.X₃`.
 
-This model has definitionally specified objects and differential in degrees `0` and `1`, so the
-kernel formulas for derived functors involve `F.map S.f` directly. In these degrees the chain map
-`resolutionComplexMap φ` has components `φ.τ₂` and `φ.τ₁` (`resolutionComplexMap_f_zero`,
-`resolutionComplexMap_f_one`). Mathlib's `double` instead uses classical equality tests on degrees;
-the comparison `resolutionComplexIsoDouble` identifies the two models. -/
+This model has definitionally specified objects and differential in degrees $`0` and $`1`, so the
+kernel formulas for derived functors involve {name}`CategoryTheory.Functor.map` of $`F` applied to
+{lean}`S.f` directly. In these degrees the chain map {forward}`resolutionComplexMap` induced by
+$`\varphi` has components $`\varphi_2` and $`\varphi_1` ({forward}`resolutionComplexMap_f_zero`,
+{forward}`resolutionComplexMap_f_one`). Mathlib's {name}`HomologicalComplex.double` instead uses
+classical equality tests on degrees; the comparison {forward}`resolutionComplexIsoDouble` identifies
+the two models. -/
 @[expose]
 def resolutionComplex (S : ShortComplex C) : ChainComplex C ℕ where
   X n := match n with | 0 => S.X₂ | 1 => S.X₁ | _ + 2 => 0
@@ -60,42 +66,44 @@ def resolutionComplex (S : ShortComplex C) : ChainComplex C ℕ where
     subst hij hjk
     obtain _ | k := k <;> exact zero_comp
 
-/-- The differential of `S.resolutionComplex` from degree `1` to degree `0` is `S.f`. -/
+/-- The differential of {lean}`S.resolutionComplex` from degree $`1` to degree $`0` is {lean}`S.f`.
+-/
 @[simp]
 lemma resolutionComplex_d_one_zero (S : ShortComplex C) : S.resolutionComplex.d 1 0 = S.f :=
   (rfl)
 
-/-- `S.resolutionComplex` is `S.X₂` in degree `0`. -/
+/-- {lean}`S.resolutionComplex` is {lean}`S.X₂` in degree $`0`. -/
 @[simp]
 lemma resolutionComplex_X_zero (S : ShortComplex C) : S.resolutionComplex.X 0 = S.X₂ :=
   (rfl)
 
-/-- `S.resolutionComplex` is `S.X₁` in degree `1`. -/
+/-- {lean}`S.resolutionComplex` is {lean}`S.X₁` in degree $`1`. -/
 @[simp]
 lemma resolutionComplex_X_one (S : ShortComplex C) : S.resolutionComplex.X 1 = S.X₁ :=
   (rfl)
 
-/-- `S.resolutionComplex` vanishes in degrees at least `2`. -/
+/-- {lean}`S.resolutionComplex` vanishes in degrees at least $`2`. -/
 lemma isZero_resolutionComplex_X_add_two (S : ShortComplex C) (n : ℕ) :
     IsZero (S.resolutionComplex.X (n + 2)) :=
   isZero_zero C
 
-/-- The differentials of `S.resolutionComplex` out of degrees at least `2` vanish. -/
+/-- The differentials of {lean}`S.resolutionComplex` out of degrees at least $`2` vanish. -/
 @[simp]
 lemma resolutionComplex_d_add_two (S : ShortComplex C) (n j : ℕ) :
     S.resolutionComplex.d (n + 2) j = 0 :=
   (S.isZero_resolutionComplex_X_add_two n).eq_of_src _ _
 
-/-- Every chain map out of `S.resolutionComplex` vanishes in degrees at least `2`, since the
+/-- Every chain map out of {lean}`S.resolutionComplex` vanishes in degrees at least $`2`, since the
 complex does. -/
 @[simp]
 lemma _root_.HomologicalComplex.Hom.from_resolutionComplex_f_add_two {K : ChainComplex C ℕ}
     (f : S.resolutionComplex ⟶ K) (n : ℕ) : f.f (n + 2) = 0 :=
   (S.isZero_resolutionComplex_X_add_two n).eq_of_src _ _
 
-/-- Two chain maps out of `S.resolutionComplex` agree as soon as they agree in degrees `0` and `1`,
-since the complex vanishes in higher degrees. This is the analogue for this model of Mathlib's
-`HomologicalComplex.from_double_hom_ext` for the two-term complex `HomologicalComplex.double`. -/
+/-- Two chain maps out of {lean}`S.resolutionComplex` agree as soon as they agree in degrees $`0`
+and $`1`, since the complex vanishes in higher degrees. This is the analogue for this model of
+Mathlib's {name}`HomologicalComplex.from_double_hom_ext` for the two-term complex
+{name}`HomologicalComplex.double`. -/
 @[ext]
 lemma from_resolutionComplex_hom_ext {K : ChainComplex C ℕ} {f g : S.resolutionComplex ⟶ K}
     (h₀ : f.f 0 = g.f 0) (h₁ : f.f 1 = g.f 1) : f = g := by
@@ -109,20 +117,21 @@ section mkHomFromResolutionComplex
 variable (S) {K : ChainComplex C ℕ} (φ₀ : S.X₂ ⟶ K.X 0) (φ₁ : S.X₁ ⟶ K.X 1)
   (comm : φ₁ ≫ K.d 1 0 = S.f ≫ φ₀)
 
-/-- The chain map out of `S.resolutionComplex` with components `φ₀` in degree `0` and `φ₁` in
-degree `1`, given their compatibility `comm` with `S.f` and the differential of `K`. This is the
-analogue for this model of Mathlib's `HomologicalComplex.mkHomFromDouble`. -/
+/-- The chain map out of {lean}`S.resolutionComplex` with components {lean}`φ₀` in degree $`0` and
+{lean}`φ₁` in degree $`1`, given their compatibility {name}`comm` with {lean}`S.f` and the
+differential of {lean}`K`. This is the analogue for this model of Mathlib's
+{name}`HomologicalComplex.mkHomFromDouble`. -/
 def mkHomFromResolutionComplex : S.resolutionComplex ⟶ K :=
   ChainComplex.mkHom S.resolutionComplex K φ₀ φ₁ comm fun n _ =>
     ⟨0, (S.isZero_resolutionComplex_X_add_two n).eq_of_src _ _⟩
 
-/-- In degree `0`, `S.mkHomFromResolutionComplex φ₀ φ₁ comm` is `φ₀`. -/
+/-- In degree $`0`, {lean}`S.mkHomFromResolutionComplex φ₀ φ₁ comm` is {lean}`φ₀`. -/
 @[simp]
 lemma mkHomFromResolutionComplex_f_zero :
     (S.mkHomFromResolutionComplex φ₀ φ₁ comm).f 0 = φ₀ :=
   ChainComplex.mkHom_f_0 ..
 
-/-- In degree `1`, `S.mkHomFromResolutionComplex φ₀ φ₁ comm` is `φ₁`. -/
+/-- In degree $`1`, {lean}`S.mkHomFromResolutionComplex φ₀ φ₁ comm` is {lean}`φ₁`. -/
 @[simp]
 lemma mkHomFromResolutionComplex_f_one :
     (S.mkHomFromResolutionComplex φ₀ φ₁ comm).f 1 = φ₁ :=
@@ -130,7 +139,7 @@ lemma mkHomFromResolutionComplex_f_one :
 
 end mkHomFromResolutionComplex
 
-/-- The normalized presentation complex is Mathlib's two-term complex on `S.f`. -/
+/-- The normalized presentation complex is Mathlib's two-term complex on {lean}`S.f`. -/
 def resolutionComplexIsoDouble (S : ShortComplex C) :
     S.resolutionComplex ≅ HomologicalComplex.double S.f (c := ComplexShape.down ℕ)
       (i₀ := 1) (i₁ := 0) rfl :=
@@ -180,15 +189,15 @@ lemma resolutionComplexIsoDouble_inv_f_one (S : ShortComplex C) :
       (HomologicalComplex.doubleXIso₀ S.f rfl).hom := by
   rfl
 
-/-- The augmentation `S.g : S.X₂ ⟶ S.X₃` of `S.resolutionComplex`, as a chain map to the single
-complex on `S.X₃`. Its component in degree `0` is `S.g` (`resolutionπ_f_zero`); in positive
-degrees it vanishes, as does every chain map into a single complex
-(`HomologicalComplex.Hom.to_single_f_eq_zero`). -/
+/-- The augmentation {lean}`S.g : S.X₂ ⟶ S.X₃` of {lean}`S.resolutionComplex`, as a chain map to the
+single complex on {lean}`S.X₃`. Its component in degree $`0` is {lean}`S.g`
+({forward}`resolutionπ_f_zero`); in positive degrees it vanishes, as does every chain map into a
+single complex ({name}`HomologicalComplex.Hom.to_single_f_eq_zero`). -/
 def resolutionπ (S : ShortComplex C) :
     S.resolutionComplex ⟶ (ChainComplex.single₀ C).obj S.X₃ :=
   (ChainComplex.toSingle₀Equiv _ _).symm ⟨S.g, S.zero⟩
 
-/-- In degree `0`, the augmentation of `S.resolutionComplex` is `S.g`. -/
+/-- In degree $`0`, the augmentation of {lean}`S.resolutionComplex` is {lean}`S.g`. -/
 @[simp]
 lemma resolutionπ_f_zero (S : ShortComplex C) : S.resolutionπ.f 0 = S.g :=
   ChainComplex.toSingle₀Equiv_symm_apply_f_zero _ _
@@ -198,12 +207,12 @@ first two components. -/
 def resolutionComplexMap (φ : S ⟶ S') : S.resolutionComplex ⟶ S'.resolutionComplex :=
   S.mkHomFromResolutionComplex φ.τ₂ φ.τ₁ φ.comm₁₂
 
-/-- In degree `0`, the chain map induced by `φ` is `φ.τ₂`. -/
+/-- In degree $`0`, the chain map induced by {lean}`φ` is {lean}`φ.τ₂`. -/
 @[simp]
 lemma resolutionComplexMap_f_zero (φ : S ⟶ S') : (resolutionComplexMap φ).f 0 = φ.τ₂ :=
   S.mkHomFromResolutionComplex_f_zero (K := S'.resolutionComplex) φ.τ₂ φ.τ₁ φ.comm₁₂
 
-/-- In degree `1`, the chain map induced by `φ` is `φ.τ₁`. -/
+/-- In degree $`1`, the chain map induced by {lean}`φ` is {lean}`φ.τ₁`. -/
 @[simp]
 lemma resolutionComplexMap_f_one (φ : S ⟶ S') : (resolutionComplexMap φ).f 1 = φ.τ₁ :=
   S.mkHomFromResolutionComplex_f_one (K := S'.resolutionComplex) φ.τ₂ φ.τ₁ φ.comm₁₂
@@ -232,7 +241,7 @@ lemma resolutionComplexMap_comp {S'' : ShortComplex C} (φ : S ⟶ S') (ψ : S' 
       HomologicalComplex.comp_f] <;>
     rfl
 
-/-- The chain map induced by `φ` lies over `φ.τ₃`. -/
+/-- The chain map induced by {lean}`φ` lies over {lean}`φ.τ₃`. -/
 @[reassoc (attr := simp)]
 lemma resolutionComplexMap_comp_resolutionπ (φ : S ⟶ S') :
     resolutionComplexMap φ ≫ S'.resolutionπ =

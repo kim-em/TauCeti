@@ -7,23 +7,26 @@ module
 
 public import Mathlib.RingTheory.Noetherian.Defs
 public import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Suprema of Hopf ideals in a noetherian Hopf algebra
 
 In a Hopf algebra whose underlying ring is noetherian, every supremum of Hopf ideals is already
-the supremum of finitely many of them. Contravariantly, for an affine algebraic group `G`, the
-intersection of any family of closed subgroups of `G` is the intersection of finitely many
+the supremum of finitely many of them. Contravariantly, for an affine algebraic group $`G`, the
+intersection of any family of closed subgroups of $`G` is the intersection of finitely many
 members of the family.
 
-Hopf ideals have arbitrary suprema (`TauCeti.HopfIdeal.instCompleteSemilatticeSup`), and
+Hopf ideals have arbitrary suprema ({name}`TauCeti.HopfIdeal.instCompleteSemilatticeSup`), and
 constructions such as the largest Hopf ideal killed by a morphism are defined as suprema of
 infinite sets. This file lets such a construction be replaced by a finite one.
 
 ## Main results
 
-* `TauCeti.HopfIdeal.exists_finset_sup_eq_sSup`: in a noetherian Hopf algebra, the supremum of a
-  set of Hopf ideals is the supremum of a finite subset.
+* {forward}`TauCeti.HopfIdeal.exists_finset_sup_eq_sSup`: in a noetherian Hopf algebra, the supremum
+  of a set of Hopf ideals is the supremum of a finite subset.
 -/
 
 public section
@@ -32,7 +35,7 @@ namespace TauCeti.HopfIdeal
 
 variable {R H : Type*} [CommSemiring R] [Semiring H] [HopfAlgebra R H]
 
-/-- **Finiteness of suprema of Hopf ideals.** In a noetherian Hopf algebra the supremum of a set
+/-- *Finiteness of suprema of Hopf ideals.* In a noetherian Hopf algebra the supremum of a set
 of Hopf ideals is the supremum of a finite subset. -/
 theorem exists_finset_sup_eq_sSup [IsNoetherianRing H] (S : Set (HopfIdeal R H)) :
     ∃ t : Finset (HopfIdeal R H), ↑t ⊆ S ∧ t.sup id = sSup S := by

@@ -13,71 +13,85 @@ public import Mathlib.CategoryTheory.Subobject.Lattice
 public import TauCeti.Algebra.Homology.HomotopyCategory.MappingCone
 public import TauCeti.Algebra.Homology.HomotopyCategory.Triangulated
 public import TauCeti.Algebra.Homology.ShortComplex.ShortExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectral object and the spectral sequence of a filtered complex
 
-A functor `F : ι ⥤ CochainComplex C ℤ` to cochain complexes in an abelian category `C` gives a
-spectral object `CochainComplex.spectralObject F` in `C` indexed by `ι`: to `f : i ⟶ j` and
-`n : ℤ` it attaches the `n`th cohomology of the mapping cone of `F.map f`, and its connecting
-maps are those of the distinguished triangles of mapping cones in the homotopy category. When
-`F.map f` is a monomorphism, this cohomology is that of the cokernel of `F.map f`
-(`CochainComplex.spectralObjectHIsoCokernel`). An increasing filtration `ℤ → Subobject K` of a
-cochain complex `K`, extended by `⊥` and `⊤`, is such a functor indexed by `EInt`
-(`CochainComplex.filtrationFunctor`), whose transition maps are monomorphisms.
+A functor $`F` from $`\iota` to {name}`CochainComplex` $`C` $`\mathbb{Z}`, cochain complexes in an
+abelian category $`C`, gives a spectral object {forward}`CochainComplex.spectralObject` of $`F`
+in $`C` indexed by $`\iota`: to
+$`f : i \longrightarrow j` and $`n : \mathbb{Z}` it attaches the $`n`th cohomology of the mapping
+cone of $`F(f)`, and its connecting maps are those of the distinguished triangles of mapping cones
+in the homotopy category. When {name}`CategoryTheory.Functor.map` of $`F` at $`f` is a monomorphism,
+this cohomology is that of the cokernel of $`F(f)`
+({forward}`CochainComplex.spectralObjectHIsoCokernel`). An increasing filtration
+$`\mathbb{Z} \to \operatorname{Subobject}(K)` of a cochain complex $`K`, extended by $`\bot` and
+$`\top`, is such a functor indexed by {name}`EInt` ({forward}`CochainComplex.filtrationFunctor`),
+whose transition maps are monomorphisms.
 
-The spectral sequence of a functor indexed by `EInt` is Mathlib's spectral sequence of a spectral
-object, for the recipe `coreE₂Cohomological`
-(`CochainComplex.spectralSequence`): its first page, numbered `2` there, has at `(p, q)` the
-cohomology `H^{p+q}` of the mapping cone of `F_q ⟶ F_{q+1}`
-(`CochainComplex.spectralSequenceFirstPageXIso`). When this map is a monomorphism, for instance
-for a filtration, this is the cohomology `H^{p+q}(F_{q+1}/F_q)` of a graded piece
-(`CochainComplex.spectralSequenceFirstPageXIsoCokernel`).
+The spectral sequence of a functor indexed by {name}`EInt` is Mathlib's spectral sequence of a
+spectral object, for the recipe
+{name (full := CategoryTheory.Abelian.SpectralObject.coreE₂Cohomological)}`coreE₂Cohomological`
+({forward}`CochainComplex.spectralSequence`): its first page, numbered $`2` there, has at $`(p, q)`
+the cohomology $`H^{p+q}` of the mapping cone of $`F_q \longrightarrow F_{q+1}`
+({forward}`CochainComplex.spectralSequenceFirstPageXIso`). When this map is a monomorphism, for
+instance for a filtration, this is the cohomology $`H^{p+q}(F_{q+1}/F_q)` of a graded piece
+({forward}`CochainComplex.spectralSequenceFirstPageXIsoCokernel`).
 
-A natural transformation `α : F ⟶ G` induces a morphism of spectral objects
-(`CochainComplex.spectralObjectMap`), which only depends on `α` up to homotopies of its components
-commuting with the transition maps (`CochainComplex.spectralObjectMap_eq_of_homotopy`).
+A natural transformation $`\alpha : F \longrightarrow G` induces a morphism of spectral objects
+({forward}`CochainComplex.spectralObjectMap`), which only depends on $`\alpha` up to homotopies of
+its components commuting with the transition maps
+({forward}`CochainComplex.spectralObjectMap_eq_of_homotopy`).
 
 ## Main definitions
 
-* `CochainComplex.spectralObject F`: the spectral object of `F : ι ⥤ CochainComplex C ℤ`.
-* `CochainComplex.spectralObjectMap α`: the morphism of spectral objects induced by a natural
-  transformation `α : F ⟶ G`, functorial in `α`.
-* `CochainComplex.filtrationFunctor F hF`: the functor `EInt ⥤ CochainComplex C ℤ` of an
-  increasing filtration `F : ℤ → Subobject K`.
-* `CochainComplex.spectralSequence F`: the spectral sequence of `F : EInt ⥤ CochainComplex C ℤ`.
+* {forward}`CochainComplex.spectralObject` of $`F`: the spectral object of $`F` from $`\iota` to
+  {name}`CochainComplex` $`C` $`\mathbb{Z}`.
+* {forward}`CochainComplex.spectralObjectMap` of $`\alpha`: the morphism of spectral objects
+  induced by a natural transformation $`\alpha : F \longrightarrow G`, functorial in $`\alpha`.
+* {forward}`CochainComplex.filtrationFunctor` of $`F` and $`hF`: the functor from {name}`EInt` to
+  {name}`CochainComplex` $`C` $`\mathbb{Z}` of an increasing filtration
+  $`F : \mathbb{Z} \to \operatorname{Subobject}(K)`.
+* {forward}`CochainComplex.spectralSequence` of $`F`: the spectral sequence of $`F` from
+  {name}`EInt` to {name}`CochainComplex` $`C` $`\mathbb{Z}`.
 
 ## Main results
 
-* `CochainComplex.cokernelFiltrationFunctorMapIso`: the cokernel of a transition map of the
+* {forward}`CochainComplex.cokernelFiltrationFunctorMapIso`: the cokernel of a transition map of the
   functor of a filtration is the cokernel of the inclusion of subcomplexes.
-* `CochainComplex.cokernelFiltrationFunctorMapIsoOfIsColimit`: when the pieces of a filtration
-  are represented by monomorphisms `X p ⟶ K`, that cokernel is any cokernel of `X p ⟶ X q`.
-* `CochainComplex.spectralObjectHIso`: `H^n(f)` is the cohomology of the mapping cone of
-  `F.map f`.
-* `CochainComplex.spectralObjectHIsoCokernel`: for a monomorphism `F.map f`, `H^n(f)` is the
-  cohomology of the cokernel of `F.map f`.
-* `CochainComplex.spectralObject_H_map_comp_spectralObjectHIso_hom` and
-  `CochainComplex.spectralObject_H_map_comp_spectralObjectHIsoCokernel_hom`: the maps
-  `H^n(f) ⟶ H^n(g)` induced by morphisms of arrows are the maps in cohomology of the induced
-  morphisms of mapping cones, respectively cokernels.
-* `CochainComplex.spectralSequenceFirstPageXIso`: the first page is the cohomology of the mapping
-  cones of `F_q ⟶ F_{q+1}`.
-* `CochainComplex.spectralSequenceFirstPageXIsoCokernel`: when `F_q ⟶ F_{q+1}` is a monomorphism,
-  the first page is `H^{p+q}(F_{q+1}/F_q)`.
-* `CochainComplex.spectralObject_δ`: the connecting maps are those of the triangles of mapping
-  cones.
-* `CochainComplex.spectralObjectMap_hom_app_hIso`: on `H^n(f)`, `spectralObjectMap α` is the map
-  in cohomology of the induced morphism of mapping cones.
-* `CochainComplex.triangulatedSpectralObjectMap_eq_of_homotopy`,
-  `CochainComplex.spectralObjectMap_eq_of_homotopy`: natural transformations whose components are
-  related by homotopies commuting with the transition maps induce the same morphism of spectral
-  objects.
+* {forward}`CochainComplex.cokernelFiltrationFunctorMapIsoOfIsColimit`: when the pieces of a
+  filtration are represented by monomorphisms $`X p \longrightarrow K`, that cokernel is any
+  cokernel of $`X p \longrightarrow X q`.
+* {forward}`CochainComplex.spectralObjectHIso`: $`H^n(f)` is the cohomology of the mapping cone of
+  $`F(f)`.
+* {forward}`CochainComplex.spectralObjectHIsoCokernel`: for a monomorphism
+  {name}`CategoryTheory.Functor.map` of $`F` at $`f`, $`H^n(f)` is the cohomology of the cokernel of
+  $`F(f)`.
+* {forward}`CochainComplex.spectralObject_H_map_comp_spectralObjectHIso_hom` and
+  {forward}`CochainComplex.spectralObject_H_map_comp_spectralObjectHIsoCokernel_hom`: the maps
+  $`H^n(f) \longrightarrow H^n(g)` induced by morphisms of arrows are the maps in cohomology of the
+  induced morphisms of mapping cones, respectively cokernels.
+* {forward}`CochainComplex.spectralSequenceFirstPageXIso`: the first page is the cohomology of the
+  mapping cones of $`F_q \longrightarrow F_{q+1}`.
+* {forward}`CochainComplex.spectralSequenceFirstPageXIsoCokernel`: when
+  $`F_q \longrightarrow F_{q+1}` is a monomorphism, the first page is $`H^{p+q}(F_{q+1}/F_q)`.
+* {forward}`CochainComplex.spectralObject_δ`: the connecting maps are those of the triangles of
+  mapping cones.
+* {forward}`CochainComplex.spectralObjectMap_hom_app_hIso`: on $`H^n(f)`,
+  {forward}`CochainComplex.spectralObjectMap` α is the map in cohomology of the induced morphism of
+  mapping cones.
+* {forward}`CochainComplex.triangulatedSpectralObjectMap_eq_of_homotopy`,
+  {forward}`CochainComplex.spectralObjectMap_eq_of_homotopy`: natural transformations whose
+  components are related by homotopies commuting with the transition maps induce the same morphism
+  of spectral objects.
 
 ## References
 
-* J.-L. Verdier, *Des catégories dérivées des catégories abéliennes*, II.4.
-* J. McCleary, *A User's Guide to Spectral Sequences*, Theorem 2.6.
+* J.-L. Verdier, _Des catégories dérivées des catégories abéliennes_, II.4.
+* J. McCleary, _A User's Guide to Spectral Sequences_, Theorem 2.6.
 -/
 
 public section
@@ -94,8 +108,8 @@ variable {C : Type*} [Category* C] [Preadditive C] [HasZeroObject C] [HasBinaryB
   {ι : Type*} [Category* ι] (F : ι ⥤ CochainComplex C ℤ)
 
 /-- The connecting maps of the triangulated spectral object
-`(spectralObjectMappingCone C).precomp F` are the third morphisms of the distinguished
-triangles of mapping cones attached to `F.map f` and `F.map g`. -/
+{lean}`(spectralObjectMappingCone C).precomp F` are the third morphisms of the distinguished
+triangles of mapping cones attached to {lean}`F.map f` and {lean}`F.map g`. -/
 lemma precomp_spectralObjectMappingCone_δ {i j k : ι} (f : i ⟶ j) (g : j ⟶ k) :
     ((spectralObjectMappingCone C).precomp F).δ f g =
       ((quotient C (ComplexShape.up ℤ)).mapTriangle.obj
@@ -119,8 +133,9 @@ lemma precomp_spectralObjectMappingCone_δ {i j k : ι} (f : i ⟶ j) (g : j ⟶
 variable {F} {G H : ι ⥤ CochainComplex C ℤ}
 
 /-- The morphism of triangulated spectral objects in the homotopy category induced by a natural
-transformation `α : F ⟶ G`: on `f : i ⟶ j`, the morphism of mapping cones of `F.map f` and
-`G.map f` given by `α.app i` and `α.app j`. -/
+transformation $`\alpha : F \longrightarrow G`: on $`f : i \longrightarrow j`, the morphism of
+mapping cones of $`F(f)` and {name}`CategoryTheory.Functor.map` of $`G` at $`f` given by $`\alpha_i`
+and $`\alpha_j`. -/
 noncomputable def triangulatedSpectralObjectMap (α : F ⟶ G) :
     (spectralObjectMappingCone C).precomp F ⟶ (spectralObjectMappingCone C).precomp G where
   hom := Functor.whiskerRight ((Functor.whiskeringRight _ _ _).map α)
@@ -145,11 +160,12 @@ lemma triangulatedSpectralObjectMap_comp (α : F ⟶ G) (β : G ⟶ H) :
   simp [triangulatedSpectralObjectMap]
   rfl
 
-/-- **Compatible homotopies induce the same morphism of triangulated spectral objects.** If the
-components of two natural transformations `α β : F ⟶ G` are related by homotopies `h i` which
-commute with the transition maps of `F` and `G`, then `α` and `β` induce the same morphism of
-triangulated spectral objects: the maps of mapping cones they induce are homotopic
-(`CochainComplex.mappingCone.mapHomotopy`), hence equal in the homotopy category. -/
+/-- *Compatible homotopies induce the same morphism of triangulated spectral objects.* If the
+components of two natural transformations $`\alpha \beta : F \longrightarrow G` are related by
+homotopies {lean}`h` $`i` which commute with the transition maps of {lean}`F` and {lean}`G`, then
+{lean}`α` and {lean}`β` induce the same morphism of triangulated spectral objects: the maps of
+mapping cones they induce are homotopic ({name}`CochainComplex.mappingCone.mapHomotopy`), hence
+equal in the homotopy category. -/
 lemma triangulatedSpectralObjectMap_eq_of_homotopy (α β : F ⟶ G)
     (h : ∀ i, Homotopy (α.app i) (β.app i))
     (hh : ∀ ⦃i j : ι⦄ (f : i ⟶ j) (p q : ℤ),
@@ -167,23 +183,24 @@ section SpectralObject
 
 variable {ι : Type*} [Category* ι] (F : ι ⥤ CochainComplex C ℤ)
 
-/-- The spectral object of a functor `F : ι ⥤ CochainComplex C ℤ`: its object `H^n(f)` for
-`f : i ⟶ j` is obtained by applying the cohomology functor of the homotopy category to the mapping
-cone of `F.map f` (see `spectralObjectHIso`), and its connecting maps are those of the
-distinguished triangles of mapping cones (see `spectralObject_δ`). -/
+/-- The spectral object of a functor {lean}`F : ι ⥤ CochainComplex C ℤ`: its object $`H^n(f)` for
+$`f : i \longrightarrow j` is obtained by applying the cohomology functor of the homotopy category
+to the mapping cone of $`F(f)` (see {forward}`spectralObjectHIso`), and its connecting maps are
+those of the distinguished triangles of mapping cones (see {forward}`spectralObject_δ`). -/
 noncomputable def spectralObject : Abelian.SpectralObject C ι :=
   ((spectralObjectMappingCone C).precomp F).mapHomologicalFunctor
     (homologyFunctor C (ComplexShape.up ℤ) 0)
 
-/-- The objects `H^n(f)` of the spectral object of `F` are the cohomology of the mapping cones of
-the maps `F.map f`. -/
+/-- The objects $`H^n(f)` of the spectral object of {lean}`F` are the cohomology of the mapping
+cones of the maps {lean}`F.map f`. -/
 noncomputable def spectralObjectHIso {i j : ι} (f : i ⟶ j) (n : ℤ) :
     ((spectralObject F).H n).obj (mk₁ f) ≅ (mappingCone (F.map f)).homology n :=
   (homologyFunctorFactors C (ComplexShape.up ℤ) n).app (mappingCone (F.map f))
 
-/-- The connecting maps of the spectral object of `F`, read through `spectralObjectHIso`, are the
-maps in cohomology induced by the third morphisms `cone (F.map g) ⟶ (cone (F.map f))⟦1⟧` of the
-triangles of mapping cones attached to `F.map f` and `F.map g`. -/
+/-- The connecting maps of the spectral object of {lean}`F`, read through
+{name}`spectralObjectHIso`, are the maps in cohomology induced by the third morphisms
+$`\operatorname{cone}(F(g)) \longrightarrow \operatorname{cone}(F(f))[1]` of the triangles of
+mapping cones attached to {lean}`F.map f` and {lean}`F.map g`. -/
 lemma spectralObject_δ {i j k : ι} (f : i ⟶ j) (g : j ⟶ k) (n₀ n₁ : ℤ) (h : n₀ + 1 = n₁) :
     (spectralObject F).δ f g n₀ n₁ h =
       (spectralObjectHIso F g n₀).hom ≫
@@ -199,9 +216,9 @@ lemma spectralObject_δ {i j k : ι} (f : i ⟶ j) (g : j ⟶ k) (n₀ n₁ : �
     exact precomp_spectralObjectMappingCone_δ F f g
   · exact homologySequenceδ_quotient_mapTriangle_obj _ n₀ n₁ h
 
-/-- The maps `H^n(f) ⟶ H^n(g)` of the spectral object of `F` induced by morphisms of arrows
-`φ : f ⟶ g`, read through `spectralObjectHIso`, are the maps in cohomology of the induced
-morphisms of mapping cones. -/
+/-- The maps $`H^n(f) \longrightarrow H^n(g)` of the spectral object of {lean}`F` induced by
+morphisms of arrows $`\varphi : f \longrightarrow g`, read through {name}`spectralObjectHIso`, are
+the maps in cohomology of the induced morphisms of mapping cones. -/
 @[reassoc]
 lemma spectralObject_H_map_comp_spectralObjectHIso_hom {i j i' j' : ι} {f : i ⟶ j}
     {g : i' ⟶ j'} (φ : mk₁ f ⟶ mk₁ g) (n : ℤ) :
@@ -213,8 +230,8 @@ lemma spectralObject_H_map_comp_spectralObjectHIso_hom {i j i' j' : ι} {f : i �
 
 variable {F} {G H : ι ⥤ CochainComplex C ℤ}
 
-/-- The morphism of spectral objects `spectralObject F ⟶ spectralObject G` induced by a natural
-transformation `α : F ⟶ G`. -/
+/-- The morphism of spectral objects {lean}`spectralObject F ⟶ spectralObject G` induced by a
+natural transformation $`\alpha : F \longrightarrow G`. -/
 noncomputable def spectralObjectMap (α : F ⟶ G) : spectralObject F ⟶ spectralObject G :=
   (Triangulated.SpectralObject.mapHomologicalFunctorFunctor
     (homologyFunctor C (ComplexShape.up ℤ) 0) ι).map (triangulatedSpectralObjectMap α)
@@ -231,18 +248,18 @@ lemma spectralObjectMap_comp (α : F ⟶ G) (β : G ⟶ H) :
   simp [spectralObjectMap]
   rfl
 
-/-- **Compatible homotopies induce the same morphism of spectral objects.** If the components of
-two natural transformations `α β : F ⟶ G` are related by homotopies `h i` which commute with the
-transition maps of `F` and `G`, then `α` and `β` induce the same morphism of spectral objects, and
-so the same morphism of spectral sequences. -/
+/-- *Compatible homotopies induce the same morphism of spectral objects.* If the components of two
+natural transformations $`\alpha \beta : F \longrightarrow G` are related by homotopies {lean}`h`
+$`i` which commute with the transition maps of {lean}`F` and {lean}`G`, then {lean}`α` and {lean}`β`
+induce the same morphism of spectral objects, and so the same morphism of spectral sequences. -/
 lemma spectralObjectMap_eq_of_homotopy (α β : F ⟶ G) (h : ∀ i, Homotopy (α.app i) (β.app i))
     (hh : ∀ ⦃i j : ι⦄ (f : i ⟶ j) (p q : ℤ),
       (F.map f).f p ≫ (h j).hom p q = (h i).hom p q ≫ (G.map f).f q) :
     spectralObjectMap α = spectralObjectMap β := by
   rw [spectralObjectMap, spectralObjectMap, triangulatedSpectralObjectMap_eq_of_homotopy α β h hh]
 
-/-- On `H^n(f)`, the morphism of spectral objects induced by `α` is the map in cohomology of the
-morphism of mapping cones of `F.map f` and `G.map f`. -/
+/-- On $`H^n(f)`, the morphism of spectral objects induced by {lean}`α` is the map in cohomology of
+the morphism of mapping cones of {lean}`F.map f` and {lean}`G.map f`. -/
 lemma spectralObjectMap_hom_app_hIso (α : F ⟶ G) {i j : ι} (f : i ⟶ j) (n : ℤ) :
     ((spectralObjectMap α).hom n).app (mk₁ f) ≫ (spectralObjectHIso G f n).hom =
       (spectralObjectHIso F f n).hom ≫
@@ -255,9 +272,9 @@ lemma spectralObjectMap_hom_app_hIso (α : F ⟶ G) {i j : ι} (f : i ⟶ j) (n 
 
 variable (F)
 
-/-- When `F.map f` is a monomorphism, `H^n(f)` is the `n`th cohomology of the cokernel of
-`F.map f`, through the quasi-isomorphism `mappingCone.descShortComplex` from the mapping cone of
-`F.map f` to its cokernel. -/
+/-- When {lean}`F.map f` is a monomorphism, $`H^n(f)` is the {lean}`n`th cohomology of the cokernel
+of {lean}`F.map f`, through the quasi-isomorphism {name}`mappingCone.descShortComplex` from the
+mapping cone of {lean}`F.map f` to its cokernel. -/
 noncomputable def spectralObjectHIsoCokernel {i j : ι} (f : i ⟶ j) [Mono (F.map f)] (n : ℤ) :
     ((spectralObject F).H n).obj (mk₁ f) ≅ (cokernel (F.map f)).homology n :=
   have := mappingCone.quasiIso_descShortComplex (TauCeti.cokernelSequence_shortExact (F.map f))
@@ -271,9 +288,10 @@ lemma spectralObjectHIsoCokernel_hom {i j : ι} (f : i ⟶ j) [Mono (F.map f)] (
         (mappingCone.descShortComplex (ShortComplex.cokernelSequence (F.map f))) n :=
   (rfl)
 
-/-- The maps `H^n(f) ⟶ H^n(g)` of the spectral object of `F` induced by morphisms of arrows
-`φ : f ⟶ g` such that `F.map f` and `F.map g` are monomorphisms, read through
-`spectralObjectHIsoCokernel`, are the maps in cohomology of the induced morphisms of cokernels. -/
+/-- The maps $`H^n(f) \longrightarrow H^n(g)` of the spectral object of {lean}`F` induced by
+morphisms of arrows $`\varphi : f \longrightarrow g` such that {lean}`F.map f` and {lean}`F.map g`
+are monomorphisms, read through {name}`spectralObjectHIsoCokernel`, are the maps in cohomology of
+the induced morphisms of cokernels. -/
 @[reassoc]
 lemma spectralObject_H_map_comp_spectralObjectHIsoCokernel_hom {i j i' j' : ι} {f : i ⟶ j}
     {g : i' ⟶ j'} [Mono (F.map f)] [Mono (F.map g)] (φ : mk₁ f ⟶ mk₁ g) (n : ℤ) :
@@ -306,8 +324,8 @@ section Filtration
 
 variable {K : CochainComplex C ℤ} (F : ℤ → Subobject K) (hF : Monotone F)
 
-/-- An increasing filtration `F : ℤ → Subobject K` extended to `EInt`, by `⊥` at `⊥` and `⊤` at
-`⊤`. -/
+/-- An increasing filtration {lean}`F : ℤ → Subobject K` extended to {name}`EInt`, by $`\bot` at
+$`\bot` and $`\top` at $`\top`. -/
 noncomputable def filtrationEInt : EInt → Subobject K :=
   WithBotTop.rec ⊥ F ⊤
 
@@ -336,8 +354,9 @@ lemma monotone_filtrationEInt : Monotone (filtrationEInt F) := by
     | top => simp
     | coe b => simpa using hF (WithBotTop.coe_le_coe.mp hab)
 
-/-- The functor `EInt ⥤ CochainComplex C ℤ` of an increasing filtration `F : ℤ → Subobject K`:
-it sends `n : ℤ` to the subcomplex `F n`, `⊥` to the zero subcomplex and `⊤` to `K`. -/
+/-- The functor {lean}`EInt ⥤ CochainComplex C ℤ` of an increasing filtration
+{lean}`F : ℤ → Subobject K`: it sends $`n : \mathbb{Z}` to the subcomplex {lean}`F` $`n`, $`\bot` to
+the zero subcomplex and $`\top` to {lean}`K`. -/
 noncomputable def filtrationFunctor : EInt ⥤ CochainComplex C ℤ :=
   (monotone_filtrationEInt F hF).functor ⋙ Subobject.underlying
 
@@ -350,8 +369,8 @@ lemma filtrationFunctor_obj_coe (n : ℤ) :
     (filtrationFunctor F hF).obj n = (F n : CochainComplex C ℤ) :=
   (rfl)
 
-/-- The object of the functor of a filtration at `a : EInt` is the subcomplex `filtrationEInt F a`
-of `K`. -/
+/-- The object of the functor of a filtration at {lean}`a : EInt` is the subcomplex
+{lean}`filtrationEInt F a` of {lean}`K`. -/
 noncomputable def filtrationFunctorObjIso (a : EInt) :
     (filtrationFunctor F hF).obj a ≅ (filtrationEInt F a : CochainComplex C ℤ) :=
   Iso.refl _
@@ -365,18 +384,20 @@ lemma filtrationFunctor_map_comp_objIso_hom {a b : EInt} (f : a ⟶ b) :
   simp only [Category.comp_id, Category.id_comp]
   rfl
 
-/-- The object at `⊥` of the functor of a filtration is zero. -/
+/-- The object at $`\bot` of the functor of a filtration is zero. -/
 lemma isZero_filtrationFunctor_obj_bot : IsZero ((filtrationFunctor F hF).obj ⊥) := by
   rw [filtrationFunctor_obj, filtrationEInt_bot]
   exact IsZero.of_iso (isZero_zero _) Subobject.botCoeIsoZero
 
-/-- The object at `q` of the functor of a filtration vanishes when the piece `F_q` is `⊥`. -/
+/-- The object at {lean}`q` of the functor of a filtration vanishes when the piece $`F_q` is
+$`\bot`. -/
 lemma isZero_filtrationFunctor_obj_coe_of_eq_bot {q : ℤ} (hq : F q = ⊥) :
     IsZero ((filtrationFunctor F hF).obj (q : EInt)) := by
   rw [filtrationFunctor_obj_coe, hq]
   exact IsZero.of_iso (isZero_zero _) Subobject.botCoeIsoZero
 
-/-- The maps `F_⊥ ⟶ F_a` of the functor of a filtration vanish, their source being zero. -/
+/-- The maps $`F_\bot \longrightarrow F_a` of the functor of a filtration vanish, their source being
+zero. -/
 lemma filtrationFunctor_map_bot (a : EInt) :
     (filtrationFunctor F hF).map (homOfLE (bot_le : (⊥ : EInt) ≤ a)) = 0 :=
   (isZero_filtrationFunctor_obj_bot F hF).eq_of_src _ _
@@ -384,8 +405,8 @@ lemma filtrationFunctor_map_bot (a : EInt) :
 instance {a b : EInt} (f : a ⟶ b) : Mono ((filtrationFunctor F hF).map f) :=
   inferInstanceAs (Mono (Subobject.ofLE _ _ (monotone_filtrationEInt F hF (leOfHom f))))
 
-/-- A transition map `F_a ⟶ F_b` of the functor of a filtration is an isomorphism when the
-pieces `F_a` and `F_b` are equal. -/
+/-- A transition map $`F_a \longrightarrow F_b` of the functor of a filtration is an isomorphism
+when the pieces $`F_a` and $`F_b` are equal. -/
 lemma isIso_filtrationFunctor_map_of_eq {a b : EInt} (f : a ⟶ b)
     (h : filtrationEInt F a = filtrationEInt F b) : IsIso ((filtrationFunctor F hF).map f) := by
   have := (Subobject.isoOfEq _ _ h).isIso_hom
@@ -402,15 +423,15 @@ noncomputable def cokernelFiltrationFunctorMapIso {a b : EInt} (f : a ⟶ b) :
   cokernel.mapIso _ _ (filtrationFunctorObjIso F hF a) (filtrationFunctorObjIso F hF b)
     (filtrationFunctor_map_comp_objIso_hom F hF f)
 
-/-- The isomorphism `CochainComplex.cokernelFiltrationFunctorMapIso` is induced by the identity of
-the subcomplex. -/
+/-- The isomorphism {name}`CochainComplex.cokernelFiltrationFunctorMapIso` is induced by the
+identity of the subcomplex. -/
 @[reassoc (attr := simp)]
 lemma π_cokernelFiltrationFunctorMapIso_hom {a b : EInt} (f : a ⟶ b) :
     cokernel.π _ ≫ (cokernelFiltrationFunctorMapIso F hF f).hom =
       (filtrationFunctorObjIso F hF b).hom ≫ cokernel.π _ := by
   simp [cokernelFiltrationFunctorMapIso]
 
-/-- The inclusion of the object at `a : EInt` of the functor of a filtration into the filtered
+/-- The inclusion of the object at {lean}`a : EInt` of the functor of a filtration into the filtered
 complex. -/
 noncomputable abbrev filtrationFunctorArrow (a : EInt) : (filtrationFunctor F hF).obj a ⟶ K :=
   (filtrationFunctorObjIso F hF a).hom ≫ (filtrationEInt F a).arrow
@@ -424,8 +445,8 @@ lemma filtrationFunctor_map_comp_arrow {a b : EInt} (f : a ⟶ b) :
   rw [← Category.assoc, filtrationFunctor_map_comp_objIso_hom, Category.assoc,
     Subobject.ofLE_arrow]
 
-/-- At an integer `q`, the inclusion `filtrationFunctorArrow F hF q` is the inclusion of the
-subcomplex `F_q`. -/
+/-- At an integer {lean}`q`, the inclusion {lean}`filtrationFunctorArrow F hF q` is the inclusion of
+the subcomplex $`F_q`. -/
 @[simp]
 lemma eqToHom_comp_filtrationFunctorArrow (q : ℤ) :
     eqToHom (filtrationFunctor_obj_coe F hF q).symm ≫ filtrationFunctorArrow F hF q =
@@ -433,15 +454,15 @@ lemma eqToHom_comp_filtrationFunctorArrow (q : ℤ) :
   -- Both the comparison `eqToHom` and `filtrationFunctorObjIso` are identities by definition.
   (Category.id_comp _).trans (Category.id_comp _)
 
-/-- At an integer `n`, the inclusion of the piece of the functor of a filtration is the inclusion
-of the subcomplex `F n`. Not `@[simp]`: it would rewrite the left-hand side of
-`eqToHom_comp_filtrationFunctorArrow`. -/
+/-- At an integer {lean}`n`, the inclusion of the piece of the functor of a filtration is the
+inclusion of the subcomplex {lean}`F n`. Not {attr}`@[simp]`: it would rewrite the left-hand side of
+{name}`eqToHom_comp_filtrationFunctorArrow`. -/
 lemma filtrationFunctorArrow_coe (n : ℤ) :
     filtrationFunctorArrow F hF n = eqToHom (filtrationFunctor_obj_coe F hF n) ≫ (F n).arrow := by
   rw [← eqToHom_comp_filtrationFunctorArrow F hF n, eqToHom_trans_assoc, eqToHom_refl,
     Category.id_comp]
 
-/-- The inclusion of the piece at `⊤` of the functor of a filtration is an isomorphism. -/
+/-- The inclusion of the piece at $`\top` of the functor of a filtration is an isomorphism. -/
 instance isIso_filtrationFunctorArrow_top : IsIso (filtrationFunctorArrow F hF ⊤) := by
   have : IsIso (filtrationEInt F ⊤).arrow := by
     rw [filtrationEInt_top]
@@ -449,7 +470,7 @@ instance isIso_filtrationFunctorArrow_top : IsIso (filtrationFunctorArrow F hF �
   infer_instance
 
 /-- A morphism of complexes sending each piece of a filtration into the corresponding piece of
-another one does so for the extensions of the filtrations to `EInt`. -/
+another one does so for the extensions of the filtrations to {name}`EInt`. -/
 lemma factors_filtrationEInt {F : ℤ → Subobject K} {L : CochainComplex C ℤ}
     {G : ℤ → Subobject L} (f : K ⟶ L) (hf : ∀ n, (G n).Factors ((F n).arrow ≫ f)) (a : EInt) :
     (filtrationEInt G a).Factors ((filtrationEInt F a).arrow ≫ f) := by
@@ -468,17 +489,18 @@ end Filtration
 
 section SpectralSequence
 
-/-- The inequality `i₁ ≤ i₂` in `EInt` between the indices of a graded piece of a filtration. -/
+/-- The inequality $`i_1 \le i_2` in {name}`EInt` between the indices of a graded piece of a
+filtration. -/
 lemma coe_le_coe_of_eq_add_one {i₁ i₂ q : ℤ} (hi₁ : i₁ = q) (hi₂ : i₂ = q + 1) :
     (i₁ : EInt) ≤ i₂ := by
   simp [hi₁, hi₂]
 
-/-- The morphism `a ⟶ b` of `EInt` between integers `a ≤ b`. -/
+/-- The morphism $`a \longrightarrow b` of {name}`EInt` between integers $`a \le b`. -/
 abbrev _root_.TauCeti.eIntHomOfLE {a b : ℤ} (h : a ≤ b) : (a : EInt) ⟶ (b : EInt) :=
   homOfLE (WithBotTop.coe_le_coe.mpr h)
 
-/-- A functor out of `EInt` sends the composite of `TauCeti.eIntHomOfLE hab` and
-`TauCeti.eIntHomOfLE hbc` to the image of `TauCeti.eIntHomOfLE (hab.trans hbc)`. -/
+/-- A functor out of {name}`EInt` sends the composite of {lean}`TauCeti.eIntHomOfLE hab` and
+{lean}`TauCeti.eIntHomOfLE hbc` to the image of {lean}`TauCeti.eIntHomOfLE (hab.trans hbc)`. -/
 @[reassoc]
 lemma _root_.CategoryTheory.Functor.map_eIntHomOfLE_comp {D : Type*} [Category* D]
     (G : EInt ⥤ D) {a b c : ℤ} (hab : a ≤ b) (hbc : b ≤ c) :
@@ -488,14 +510,16 @@ lemma _root_.CategoryTheory.Functor.map_eIntHomOfLE_comp {D : Type*} [Category* 
 
 variable (F : EInt ⥤ CochainComplex C ℤ)
 
-/-- The spectral sequence of a functor `F : EInt ⥤ CochainComplex C ℤ`, starting on page `2`
-(the first page in Mathlib's numbering for `coreE₂Cohomological`). -/
+/-- The spectral sequence of a functor {lean}`F : EInt ⥤ CochainComplex C ℤ`, starting on page $`2`
+(the first page in Mathlib's numbering for
+{name (full := CategoryTheory.Abelian.SpectralObject.coreE₂Cohomological)}`coreE₂Cohomological`). -/
 noncomputable abbrev spectralSequence :=
   (spectralObject F).spectralSequence Abelian.SpectralObject.coreE₂Cohomological
 
-/-- The objects on the first page of the spectral sequence of `F`: at `pq = (p, q)`, the
-`(p + q)`th cohomology of the mapping cone of `F_q ⟶ F_{q+1}`. The indices `q`, `q + 1` and
-`p + q` are given as `i₁`, `i₂` and `n` together with equations, for flexibility. -/
+/-- The objects on the first page of the spectral sequence of {lean}`F`: at {lean}`pq` $`= (p, q)`,
+the $`(p + q)`th cohomology of the mapping cone of $`F_q \longrightarrow F_{q+1}`. The indices $`q`,
+$`q + 1` and $`p + q` are given as {lean}`i₁`, {lean}`i₂` and {lean}`n` together with equations, for
+flexibility. -/
 noncomputable def spectralSequenceFirstPageXIso (pq : ℤ × ℤ) (i₁ i₂ : ℤ) (hi₁ : i₁ = pq.2)
     (hi₂ : i₂ = pq.2 + 1) (n : ℤ) (hn : n = pq.1 + pq.2) :
     ((spectralSequence F).page 2).X pq ≅
@@ -503,9 +527,9 @@ noncomputable def spectralSequenceFirstPageXIso (pq : ℤ × ℤ) (i₁ i₂ : �
   (spectralObject F).spectralSequenceFirstPageXIso _ pq i₁ i₂ (by simp [hi₁]) (by simp [hi₂]) n
     hn ≪≫ spectralObjectHIso F _ _
 
-/-- The objects on the first page of the spectral sequence of `F` when the transition maps of
-`F` are monomorphisms: at `pq = (p, q)`, the `(p + q)`th cohomology of the graded piece
-`F_{q+1}/F_q`. -/
+/-- The objects on the first page of the spectral sequence of {lean}`F` when the transition maps of
+{lean}`F` are monomorphisms: at {lean}`pq` $`= (p, q)`, the $`(p + q)`th cohomology of the graded
+piece $`F_{q+1}/F_q`. -/
 noncomputable def spectralSequenceFirstPageXIsoCokernel (pq : ℤ × ℤ) (i₁ i₂ : ℤ)
     (hi₁ : i₁ = pq.2) (hi₂ : i₂ = pq.2 + 1) (n : ℤ) (hn : n = pq.1 + pq.2)
     [Mono (F.map (homOfLE (coe_le_coe_of_eq_add_one hi₁ hi₂)))] :
@@ -532,8 +556,9 @@ section
 
 variable {X : CochainComplex C ℤ} (ι : X ⟶ K) [Mono ι] {p : ℤ} (h : F p = Subobject.mk ι)
 
-/-- When the piece `F p` of a filtration is represented by a monomorphism `ι : X ⟶ K`, the object
-of the functor of the filtration at `p` is `X`. -/
+/-- When the piece {lean}`F p` of a filtration is represented by a monomorphism
+$`\iota : X \longrightarrow K`, the object of the functor of the filtration at {lean}`p` is
+{lean}`X`. -/
 noncomputable def filtrationFunctorObjIsoOfEqMk :
     (filtrationFunctor F hF).obj p ≅ X :=
   filtrationFunctorObjIso F hF p ≪≫
@@ -541,7 +566,7 @@ noncomputable def filtrationFunctorObjIsoOfEqMk :
       ((filtrationEInt_coe F p).trans h)) ≪≫
     Subobject.underlyingIso ι
 
-/-- The identification `CochainComplex.filtrationFunctorObjIsoOfEqMk` is compatible with the
+/-- The identification {name}`CochainComplex.filtrationFunctorObjIsoOfEqMk` is compatible with the
 inclusions into the filtered complex. -/
 @[reassoc (attr := simp)]
 lemma filtrationFunctorObjIsoOfEqMk_hom_comp :
@@ -555,8 +580,9 @@ end
 variable {X : ℤ → CochainComplex C ℤ} (ι : ∀ p, X p ⟶ K) [∀ p, Mono (ι p)]
   (hFι : ∀ p, F p = Subobject.mk (ι p))
 
-/-- Under `CochainComplex.filtrationFunctorObjIsoOfEqMk`, the transition map `F_p ⟶ F_q` of the
-functor of the filtration, for `p ≤ q`, is any map `X p ⟶ X q` compatible with the inclusions. -/
+/-- Under {name}`CochainComplex.filtrationFunctorObjIsoOfEqMk`, the transition map
+$`F_p \longrightarrow F_q` of the functor of the filtration, for $`p \le q`, is any map
+{lean}`X p ⟶ X q` compatible with the inclusions. -/
 @[reassoc]
 lemma filtrationFunctor_map_comp_objIsoOfEqMk_hom {p q : ℤ} (hpq : p ≤ q) (f : X p ⟶ X q)
     (hf : f ≫ ι q = ι p) :
@@ -567,10 +593,10 @@ lemma filtrationFunctor_map_comp_objIsoOfEqMk_hom {p q : ℤ} (hpq : p ≤ q) (f
   simp only [Category.assoc, filtrationFunctorObjIsoOfEqMk_hom_comp, hf,
     filtrationFunctor_map_comp_arrow]
 
-/-- When each piece `F p` of a filtration is represented by a monomorphism `ι p : X p ⟶ K`, the
-quotient `F_q/F_p` for `p ≤ q`, the cokernel of the transition map of the functor of the
-filtration, is the target of any cokernel `g` of a map `X p ⟶ X q` compatible with the inclusions.
-For `q = p + 1` this is the graded piece `F_{p+1}/F_p`. -/
+/-- When each piece {lean}`F p` of a filtration is represented by a monomorphism
+{lean}`ι p : X p ⟶ K`, the quotient $`F_q/F_p` for $`p \le q`, the cokernel of the transition map of
+the functor of the filtration, is the target of any cokernel {lean}`g` of a map {lean}`X p ⟶ X q`
+compatible with the inclusions. For $`q = p + 1` this is the graded piece $`F_{p+1}/F_p`. -/
 noncomputable def cokernelFiltrationFunctorMapIsoOfIsColimit {p q : ℤ} (hpq : p ≤ q)
     (f : X p ⟶ X q) (hf : f ≫ ι q = ι p) {Q : CochainComplex C ℤ} (g : X q ⟶ Q)
     (hfg : f ≫ g = 0) (hg : IsColimit (CokernelCofork.ofπ g hfg)) :
@@ -580,8 +606,8 @@ noncomputable def cokernelFiltrationFunctorMapIsoOfIsColimit {p q : ℤ} (hpq : 
       (filtrationFunctor_map_comp_objIsoOfEqMk_hom F hF ι hFι hpq f hf) ≪≫
     (colimit.isColimit _).coconePointUniqueUpToIso hg
 
-/-- The isomorphism `CochainComplex.cokernelFiltrationFunctorMapIsoOfIsColimit` identifies the
-cokernel projection with `g`. -/
+/-- The isomorphism {name}`CochainComplex.cokernelFiltrationFunctorMapIsoOfIsColimit` identifies the
+cokernel projection with {lean}`g`. -/
 @[reassoc (attr := simp)]
 lemma π_cokernelFiltrationFunctorMapIsoOfIsColimit_hom {p q : ℤ} (hpq : p ≤ q) (f : X p ⟶ X q)
     (hf : f ≫ ι q = ι p) {Q : CochainComplex C ℤ} (g : X q ⟶ Q) (hfg : f ≫ g = 0)

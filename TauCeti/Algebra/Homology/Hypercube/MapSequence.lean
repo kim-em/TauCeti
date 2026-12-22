@@ -6,53 +6,59 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.Hypercube.Compression
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The hyperbox of a sequence of maps of hypercubes
 
 In the sense of Manolescu and Ozsváth, a map of hypercubes of chain complexes is a hypercube of one
-dimension more, and a sequence of `m` composable maps of hypercubes is a hyperbox of length `m` in
+dimension more, and a sequence of $`m` composable maps of hypercubes is a hyperbox of length $`m` in
 the new direction. This file constructs that hyperbox and shows that it is the general hyperbox of
 width one in every direction but one.
 
-Fix a direction `a`. The lattice points of the box of size `1` in every direction but `a` and `m`
-in the direction `a` (`Function.update (1 : ι → ℕ) a m`) are the vertices `k e_a + 1_S`
-(`TauCeti.ChainHyperbox.layerVertex a k S`), for a layer `0 ≤ k ≤ m` and a set `S` of the other
-directions. Let `H k` be hypercubes of chain complexes, indexed by the sets of the directions other
-than `a`, on the modules at the vertices of the layer `k`, and `F k` maps of hypercubes from `-H k`
-to `H (k + 1)`, the convention of the face maps of `TauCeti.ChainHypercube.faceMap`. The hyperbox
-`TauCeti.ChainHyperbox.ofHoms H F m` has the arrows of `H k` within the layer `k`
-(`TauCeti.ChainHyperbox.arrow_ofHoms_layerVertex`) and the components of `F k` from the layer `k`
-to the layer `k + 1` (`TauCeti.ChainHyperbox.arrow_ofHoms_layerVertex_add_one`). Its slices are the
-hypercubes `H k` (`TauCeti.ChainHyperbox.slice_ofHoms`), the components of its slice maps are those
-of the maps `F k` (`TauCeti.ChainHyperbox.arrow_sliceHom_ofHoms`), and conversely every hyperbox of
-this size is the hyperbox of its slices and slice maps
-(`TauCeti.ChainHyperbox.ofHoms_slice_sliceHom`).
+Fix a direction $`a`. The lattice points of the box of size $`1` in every direction but $`a` and
+$`m` in the direction $`a` ($`\operatorname{update}(1, a, m)`) are the vertices $`k e_a + 1_S`
+({forward}`TauCeti.ChainHyperbox.layerVertex` of $`a`, $`k` and $`S`), for a layer $`0 \le k \le m`
+and a set $`S` of the other directions. Let $`H(k)` be hypercubes of chain complexes, indexed by the
+sets of the directions other than $`a`, on the modules at the vertices of the layer $`k`, and
+$`F(k)` maps of hypercubes from $`-H(k)` to $`H(k + 1)`, the convention of the face maps of
+{name}`TauCeti.ChainHypercube.faceMap`. The hyperbox {forward}`TauCeti.ChainHyperbox.ofHoms` of
+$`H`, $`F` and $`m` has the arrows of $`H(k)` within the layer $`k`
+({forward}`TauCeti.ChainHyperbox.arrow_ofHoms_layerVertex`) and the components of $`F(k)` from the
+layer $`k` to the layer $`k + 1`
+({forward}`TauCeti.ChainHyperbox.arrow_ofHoms_layerVertex_add_one`). Its slices are the hypercubes
+$`H(k)` ({forward}`TauCeti.ChainHyperbox.slice_ofHoms`), the components of its slice maps are those
+of the maps $`F(k)` ({forward}`TauCeti.ChainHyperbox.arrow_sliceHom_ofHoms`), and conversely every
+hyperbox of this size is the hyperbox of its slices and slice maps
+({forward}`TauCeti.ChainHyperbox.ofHoms_slice_sliceHom`).
 
 The composites across two layers of this hyperbox are the components of the composites of two
-consecutive maps (`TauCeti.ChainHyperbox.compositeArrow_ofHoms`). For `m = 2`, these composites are
-the arrows from the layer `0` to the layer `1` of the compression along `a`
-(`TauCeti.ChainHyperbox.arrow_compress_of_eq_zero_of_eq_one`). Over a ring of characteristic two
-the signs disappear, and this is the composition of maps of hypercubes of Manolescu and Ozsváth.
+consecutive maps ({forward}`TauCeti.ChainHyperbox.compositeArrow_ofHoms`). For $`m = 2`, these
+composites are the arrows from the layer $`0` to the layer $`1` of the compression along $`a`
+({name}`TauCeti.ChainHyperbox.arrow_compress_of_eq_zero_of_eq_one`). Over a ring of characteristic
+two the signs disappear, and this is the composition of maps of hypercubes of Manolescu and Ozsváth.
 
 ## Main definitions
 
-* `TauCeti.ChainHyperbox.layerVertex`: the vertex `k e_a + 1_S`.
-* `TauCeti.ChainHyperbox.ofHoms`: the hyperbox of a sequence of maps of hypercubes.
+* {forward}`TauCeti.ChainHyperbox.layerVertex`: the vertex $`k e_a + 1_S`.
+* {forward}`TauCeti.ChainHyperbox.ofHoms`: the hyperbox of a sequence of maps of hypercubes.
 
 ## Main results
 
-* `TauCeti.ChainHyperbox.arrow_ofHoms_layerVertex`,
-  `TauCeti.ChainHyperbox.arrow_ofHoms_layerVertex_add_one`: the arrows of the hyperbox.
-* `TauCeti.ChainHyperbox.slice_ofHoms`, `TauCeti.ChainHyperbox.arrow_sliceHom_ofHoms`,
-  `TauCeti.ChainHyperbox.ofHoms_slice_sliceHom`: the construction is inverse to reading off the
-  slices and slice maps of a hyperbox.
-* `TauCeti.ChainHyperbox.compositeArrow_ofHoms`: the composites across two layers are the
+* {forward}`TauCeti.ChainHyperbox.arrow_ofHoms_layerVertex`,
+  {forward}`TauCeti.ChainHyperbox.arrow_ofHoms_layerVertex_add_one`: the arrows of the hyperbox.
+* {forward}`TauCeti.ChainHyperbox.slice_ofHoms`,
+  {forward}`TauCeti.ChainHyperbox.arrow_sliceHom_ofHoms`,
+  {forward}`TauCeti.ChainHyperbox.ofHoms_slice_sliceHom`: the construction is inverse to reading off
+  the slices and slice maps of a hyperbox.
+* {forward}`TauCeti.ChainHyperbox.compositeArrow_ofHoms`: the composites across two layers are the
   composites of two consecutive maps of hypercubes.
 
 ## References
 
-* C. Manolescu and P. Ozsváth, *Heegaard Floer homology and integer surgeries on links*,
+* C. Manolescu and P. Ozsváth, _Heegaard Floer homology and integer surgeries on links_,
   arXiv:1011.1317, Section 3 (hyperboxes of chain complexes, and chain maps of hypercubes as
   hypercubes of one dimension more).
 -/
@@ -68,14 +74,14 @@ variable {ι : Type*} [DecidableEq ι] {a : ι}
 /-! ### The vertices of a box of width one in every direction but one -/
 
 variable (a) in
-/-- The vertex `k e_a + 1_S` at the layer `k` in the direction `a`: its coordinate in the direction
-`a` is `k`, and its other coordinates are `1` on `S` and `0` off `S`. It is the vertex of the unit
-cube above `k e_a` given by the directions of `S`. -/
+/-- The vertex $`k e_a + 1_S` at the layer {lean}`k` in the direction {lean}`a`: its coordinate in
+the direction {lean}`a` is {lean}`k`, and its other coordinates are $`1` on {lean}`S` and $`0` off
+{lean}`S`. It is the vertex of the unit cube above $`k e_a` given by the directions of {lean}`S`. -/
 def layerVertex (k : ℕ) (S : Finset {b // b ≠ a}) : ι → ℕ :=
   cubeVertex (Pi.single a k) (S.map (Embedding.subtype _))
 
-/-- The vertex `k e_a + 1_S` is the vertex of the unit cube above `k e_a` given by the directions
-of `S`. -/
+/-- The vertex $`k e_a + 1_S` is the vertex of the unit cube above $`k e_a` given by the directions
+of {lean}`S`. -/
 theorem layerVertex_def (k : ℕ) (S : Finset {b // b ≠ a}) :
     layerVertex a k S = cubeVertex (Pi.single a k) (S.map (Embedding.subtype _)) :=
   (rfl)
@@ -89,7 +95,7 @@ theorem layerVertex_apply_of_ne (k : ℕ) (S : Finset {b // b ≠ a}) {j : ι} (
     layerVertex a k S j = if ⟨j, hj⟩ ∈ S then 1 else 0 := by
   simp [layerVertex, hj]
 
-/-- The vertices `k e_a + 1_S` are ordered by their layers and their sets of directions. -/
+/-- The vertices $`k e_a + 1_S` are ordered by their layers and their sets of directions. -/
 @[simp]
 theorem layerVertex_le_layerVertex_iff {k l : ℕ} {S T : Finset {b // b ≠ a}} :
     layerVertex a k S ≤ layerVertex a l T ↔ k ≤ l ∧ S ⊆ T := by
@@ -104,7 +110,7 @@ theorem layerVertex_le_layerVertex_iff {k l : ℕ} {S T : Finset {b // b ≠ a}}
     · simp only [layerVertex_apply_of_ne _ _ hj]
       split_ifs with h₁ h₂ <;> first | omega | exact absurd (h.2 h₁) h₂
 
-/-- A vertex `k e_a + 1_S` determines its layer `k` and its set of directions `S`. -/
+/-- A vertex $`k e_a + 1_S` determines its layer $`k` and its set of directions $`S`. -/
 theorem layerVertex_injective :
     Injective fun p : ℕ × Finset {b // b ≠ a} ↦ layerVertex a p.1 p.2 :=
   fun _ _ h ↦
@@ -112,8 +118,8 @@ theorem layerVertex_injective :
     have h₂ := layerVertex_le_layerVertex_iff.1 h.ge
     Prod.ext (le_antisymm h₁.1 h₂.1) (h₁.2.antisymm h₂.2)
 
-/-- The vertex `(k + 1) e_a + 1_S` is the vertex of the unit cube above `k e_a` given by the
-directions `a` and those of `S`. -/
+/-- The vertex $`(k + 1) e_a + 1_S` is the vertex of the unit cube above $`k e_a` given by the
+directions {lean}`a` and those of {lean}`S`. -/
 theorem layerVertex_add_one (k : ℕ) (S : Finset {b // b ≠ a}) :
     layerVertex a (k + 1) S =
       cubeVertex (Pi.single a k) (insert a (S.map (Embedding.subtype _))) := by
@@ -133,7 +139,7 @@ theorem layerVertex_le_update_one_iff {k m : ℕ} {S : Finset {b // b ≠ a}} :
   · rw [layerVertex_apply_of_ne _ _ hj]
     split_ifs <;> simp [update_of_ne hj]
 
-/-- A vertex `l e_a + 1_T` lies below `k e_a + 1_S + 1` exactly when `l ≤ k + 1`. -/
+/-- A vertex $`l e_a + 1_T` lies below $`k e_a + 1_S + 1` exactly when $`l \le k + 1`. -/
 @[simp]
 theorem layerVertex_le_layerVertex_add_one_iff {k l : ℕ} {S T : Finset {b // b ≠ a}} :
     layerVertex a l T ≤ layerVertex a k S + 1 ↔ l ≤ k + 1 := by
@@ -144,7 +150,8 @@ theorem layerVertex_le_layerVertex_add_one_iff {k l : ℕ} {S T : Finset {b // b
   · simp only [Pi.add_apply, layerVertex_apply_of_ne _ _ hj, Pi.one_apply]
     split_ifs <;> omega
 
-/-- The set of the directions other than `a` in which a lattice point has a nonzero coordinate. -/
+/-- The set of the directions other than {lean}`a` in which a lattice point has a nonzero
+coordinate. -/
 private def vertexSet [Fintype ι] (v : ι → ℕ) : Finset {b // b ≠ a} :=
   univ.filter fun b ↦ v b ≠ 0
 
@@ -164,17 +171,18 @@ private theorem layerVertex_vertexSet [Fintype ι] {m : ℕ} {v : ι → ℕ}
     simp only [layerVertex_apply_of_ne _ _ hj, vertexSet, mem_filter, mem_univ, true_and]
     split_ifs <;> omega
 
-/-- **The lattice points of the box of size `1` in every direction but `a` and `m` in the direction
-`a`** are the vertices `k e_a + 1_S` with `k ≤ m`. -/
+/-- *The lattice points of the box of size $`1` in every direction but {lean}`a` and {lean}`m` in
+the direction {lean}`a`* are the vertices $`k e_a + 1_S` with $`k \le m`. -/
 theorem exists_layerVertex_eq [Finite ι] {m : ℕ} {v : ι → ℕ}
     (hv : v ≤ update (1 : ι → ℕ) a m) :
     ∃ k S, layerVertex a k S = v :=
   have := Fintype.ofFinite ι
   ⟨_, _, layerVertex_vertexSet hv⟩
 
-/-- The two corners `v ≤ w ≤ v + 1` of a unit cube in the box of size `1` in every direction but `a`
-and `m` in the direction `a` are vertices `k e_a + 1_S` and `l e_a + 1_T`, with `w` either in the
-layer `k ≤ m` of `v` or in the next layer `k + 1 ≤ m`. -/
+/-- The two corners $`v \le w \le v + 1` of a unit cube in the box of size $`1` in every direction
+but {lean}`a` and {lean}`m` in the direction {lean}`a` are vertices $`k e_a + 1_S` and
+$`l e_a + 1_T`, with {lean}`w` either in the layer $`k \le m` of {lean}`v` or in the next layer
+$`k + 1 \le m`. -/
 private theorem exists_layerVertex_eq_of_le_of_le_add_one [Finite ι] {m : ℕ} {v w : ι → ℕ}
     (hvw : v ≤ w) (hwv : w ≤ v + 1) (hwd : w ≤ update (1 : ι → ℕ) a m) :
     ∃ k l S T, layerVertex a k S = v ∧ layerVertex a l T = w ∧
@@ -186,9 +194,9 @@ private theorem exists_layerVertex_eq_of_le_of_le_add_one [Finite ι] {m : ℕ} 
   have hlm := layerVertex_le_update_one_iff.1 hwd
   exact ⟨k, l, S, T, rfl, rfl, by omega⟩
 
-/-- A sum over the lattice points between two vertices `k e_a + 1_S ≤ l e_a + 1_T` of a function
-vanishing at the vertices not between them is the sum over the layers `k ≤ j ≤ l` and the sets
-`U` of the other directions of its values at `j e_a + 1_U`. -/
+/-- A sum over the lattice points between two vertices $`k e_a + 1_S \le l e_a + 1_T` of a function
+vanishing at the vertices not between them is the sum over the layers $`k \le j \le l` and the sets
+$`U` of the other directions of its values at $`j e_a + 1_U`. -/
 private theorem sum_Icc_layerVertex [Fintype ι] {M : Type*} [AddCommMonoid M] {k l : ℕ}
     {S T : Finset {b // b ≠ a}} (g : (ι → ℕ) → M)
     (hg : ∀ j U, layerVertex a j U ∉ Icc (layerVertex a k S) (layerVertex a l T) →
@@ -216,7 +224,8 @@ variable {R : Type*} {C : (ι → ℕ) → Type*} [Semiring R] [∀ v, AddCommGr
   (H : (k : ℕ) → ChainHypercube R fun S : Finset {b // b ≠ a} ↦ C (layerVertex a k S))
   (F : (k : ℕ) → ChainHypercube.Hom (-H k) (H (k + 1))) (m : ℕ)
 
-/-- The arrows of `H k'` between vertices equal to those of `H k`, transported to `H k`. -/
+/-- The arrows of {lean}`H k'` between vertices equal to those of {lean}`H k`, transported to
+{lean}`H k`. -/
 private theorem cast_comp_arrow_comp_cast {k k' : ℕ} {S S' T T' : Finset {b // b ≠ a}}
     (hk : k' = k) (hS : S' = S) (hT : T' = T) (h₁ : layerVertex a k S = layerVertex a k' S')
     (h₂ : layerVertex a k' T' = layerVertex a k T) :
@@ -226,7 +235,8 @@ private theorem cast_comp_arrow_comp_cast {k k' : ℕ} {S S' T T' : Finset {b //
   ext x
   simp
 
-/-- The components of `F k'` between vertices equal to those of `F k`, transported to `F k`. -/
+/-- The components of {lean}`F k'` between vertices equal to those of {lean}`F k`, transported to
+{lean}`F k`. -/
 private theorem cast_comp_hom_arrow_comp_cast {k k' : ℕ} {S S' T T' : Finset {b // b ≠ a}}
     (hk : k' = k) (hS : S' = S) (hT : T' = T) (h₁ : layerVertex a k S = layerVertex a k' S')
     (h₂ : layerVertex a (k' + 1) T' = layerVertex a (k + 1) T) :
@@ -236,9 +246,11 @@ private theorem cast_comp_hom_arrow_comp_cast {k k' : ℕ} {S S' T T' : Finset {
   ext x
   simp
 
-/-- The arrows of the hyperbox of a sequence of maps of hypercubes: from `v` to `w` in the same
-layer `k`, the arrow of `H k`, and from the layer `k` to the layer `k + 1`, the component of
-`F k`, between the sets of directions other than `a` of `v` and `w`. -/
+/-- The arrows of the hyperbox of a sequence of maps of hypercubes: from {lean}`v` to {lean}`w` in
+the same layer $`k`, the arrow of $`H(k)`, and from the layer $`k` to the layer $`k + 1`, the
+component of $`F(k)`, between the sets of directions other than {lean}`a` of {lean}`v` and
+{lean}`w`.
+-/
 private def homsArrow (v w : ι → ℕ) : C v →ₗ[R] C w :=
   if h : v ≤ w ∧ w ≤ v + 1 ∧ w ≤ update (1 : ι → ℕ) a m then
     if hw : w a = v a then
@@ -284,14 +296,15 @@ private theorem homsArrow_layerVertex_add_one {k : ℕ} (hk : k < m) (S T : Fins
       (vertexSet_layerVertex (k + 1) T) _ _
   · rw [homsArrow_eq_zero H F m (by simp [hST]), (F k).arrow_eq_zero hST]
 
-/-- **The hyperbox of a sequence of maps of hypercubes.** Let `H k` be hypercubes of chain
-complexes on the vertices `k e_a + 1_S` of the layer `k` in the direction `a`, and `F k` maps of
-hypercubes from `-H k` to `H (k + 1)`. Their hyperbox of length `m` in the direction `a`, and of
-length `1` in the other directions, has the arrows of `H k` within the layer `k`, for `k ≤ m`
-(`TauCeti.ChainHyperbox.arrow_ofHoms_layerVertex`), and the components of `F k` from the layer `k`
-to the layer `k + 1` (`TauCeti.ChainHyperbox.arrow_ofHoms_layerVertex_add_one`), for `k < m`. The
-hypercube relation on a unit cube from the layer `k` to the layer `k + 1` is the chain map relation
-of `F k`. -/
+/-- *The hyperbox of a sequence of maps of hypercubes.* Let $`H(k)` be hypercubes of chain complexes
+on the vertices $`k e_a + 1_S` of the layer $`k` in the direction {lean}`a`, and $`F(k)` maps of
+hypercubes from $`-H(k)` to $`H(k + 1)`. Their hyperbox of length {lean}`m` in the direction
+{lean}`a`, and of length $`1` in the other directions, has the arrows of $`H(k)` within the layer
+$`k`, for $`k \le m` ({forward}`TauCeti.ChainHyperbox.arrow_ofHoms_layerVertex`), and the components
+of $`F(k)` from the layer $`k` to the layer $`k + 1`
+({forward}`TauCeti.ChainHyperbox.arrow_ofHoms_layerVertex_add_one`), for $`k < m`. The hypercube
+relation on a unit cube from the layer $`k` to the layer $`k + 1` is the chain map relation of
+$`F(k)`. -/
 def ofHoms : ChainHyperbox R C (update (1 : ι → ℕ) a m) where
   arrow := homsArrow H F m
   arrow_eq_zero _ _ h := homsArrow_eq_zero H F m h
@@ -314,35 +327,36 @@ def ofHoms : ChainHyperbox R C (update (1 : ι → ℕ) a m) where
       · rw [homsArrow_eq_zero H F m fun h ↦ hU h.1, LinearMap.comp_zero]
       · rw [homsArrow_eq_zero H F m fun h ↦ hU h.1, LinearMap.zero_comp]
 
-/-- The arrows of the hyperbox of a sequence of maps of hypercubes within the layer `k` are those
-of `H k`. -/
+/-- The arrows of the hyperbox of a sequence of maps of hypercubes within the layer {lean}`k` are
+those of {lean}`H k`. -/
 @[simp]
 theorem arrow_ofHoms_layerVertex {k : ℕ} (hk : k ≤ m) (S T : Finset {b // b ≠ a}) :
     (ofHoms H F m).arrow (layerVertex a k S) (layerVertex a k T) = (H k).arrow S T :=
   homsArrow_layerVertex H F m hk S T
 
-/-- The arrows of the hyperbox of a sequence of maps of hypercubes from the layer `k` to the layer
-`k + 1` are the components of `F k`. -/
+/-- The arrows of the hyperbox of a sequence of maps of hypercubes from the layer {lean}`k` to the
+layer $`k + 1` are the components of {lean}`F k`. -/
 @[simp]
 theorem arrow_ofHoms_layerVertex_add_one {k : ℕ} (hk : k < m) (S T : Finset {b // b ≠ a}) :
     (ofHoms H F m).arrow (layerVertex a k S) (layerVertex a (k + 1) T) = (F k).arrow S T :=
   homsArrow_layerVertex_add_one H F m hk S T
 
-/-- **The slices of the hyperbox of a sequence of maps of hypercubes** are the hypercubes `H k`. -/
+/-- *The slices of the hyperbox of a sequence of maps of hypercubes* are the hypercubes {lean}`H k`.
+-/
 theorem slice_ofHoms {k : ℕ} (hk : k ≤ m) :
     (ofHoms H F m).slice a (layerVertex a k) ⟨Pi.single a k, layerVertex_def k⟩ = H k :=
   ChainHypercube.ext (funext₂ fun S T ↦ by rw [arrow_slice, arrow_ofHoms_layerVertex H F m hk])
 
-/-- **The slice maps of the hyperbox of a sequence of maps of hypercubes** are the maps `F k`: the
-slice map from the layer `k` to the layer `k + 1` has the components of `F k`. -/
+/-- *The slice maps of the hyperbox of a sequence of maps of hypercubes* are the maps {lean}`F k`:
+the slice map from the layer {lean}`k` to the layer $`k + 1` has the components of {lean}`F k`. -/
 theorem arrow_sliceHom_ofHoms {k : ℕ} (hk : k < m) (S T : Finset {b // b ≠ a}) :
     ((ofHoms H F m).sliceHom a (layerVertex a k) (layerVertex a (k + 1)) (Pi.single a k)
       (layerVertex_def k) (layerVertex_add_one k)).arrow S T = (F k).arrow S T := by
   rw [arrow_sliceHom, arrow_ofHoms_layerVertex_add_one H F m hk]
 
-/-- **Every hyperbox of length `m` in the direction `a` and `1` in the others is the hyperbox of a
-sequence of maps of hypercubes**: that of its slices on the layers `k` and of its slice maps from
-each layer to the next. -/
+/-- *Every hyperbox of length {lean}`m` in the direction {lean}`a` and $`1` in the others is the
+hyperbox of a sequence of maps of hypercubes*: that of its slices on the layers $`k` and of its
+slice maps from each layer to the next. -/
 theorem ofHoms_slice_sliceHom (X : ChainHyperbox R C (update (1 : ι → ℕ) a m)) :
     ofHoms (fun k ↦ X.slice a (layerVertex a k) ⟨Pi.single a k, layerVertex_def k⟩)
       (fun k ↦ X.sliceHom a (layerVertex a k) (layerVertex a (k + 1)) (Pi.single a k)
@@ -355,12 +369,12 @@ theorem ofHoms_slice_sliceHom (X : ChainHyperbox R C (update (1 : ι → ℕ) a 
     · rw [arrow_ofHoms_layerVertex_add_one _ _ m hk, arrow_sliceHom]
   · rw [(ofHoms _ _ m).arrow_eq_zero h, X.arrow_eq_zero h]
 
-/-- **The composites across two layers of the hyperbox of a sequence of maps of hypercubes are the
-composites of two consecutive maps**: from the vertex `k e_a + 1_S` to the vertex
-`(k + 2) e_a + 1_T`, the composite of `F k` and `F (k + 1)`, the latter read as a map from
-`H (k + 1)` to `-H (k + 2)` (`TauCeti.ChainHypercube.Hom.negEquiv`). For `m = 2` and `k = 0`, these
-are the arrows of the compression along `a` from its layer `0` to its layer `1`
-(`TauCeti.ChainHyperbox.arrow_compress_of_eq_zero_of_eq_one`). -/
+/-- *The composites across two layers of the hyperbox of a sequence of maps of hypercubes are the
+composites of two consecutive maps*: from the vertex $`k e_a + 1_S` to the vertex
+$`(k + 2) e_a + 1_T`, the composite of {lean}`F k` and {lean}`F (k + 1)`, the latter read as a map
+from {lean}`H (k + 1)` to {lean}`-H (k + 2)` ({name}`TauCeti.ChainHypercube.Hom.negEquiv`). For
+$`m = 2` and $`k = 0`, these are the arrows of the compression along {lean}`a` from its layer $`0`
+to its layer $`1` ({name}`TauCeti.ChainHyperbox.arrow_compress_of_eq_zero_of_eq_one`). -/
 theorem compositeArrow_ofHoms {k : ℕ} (hk : k + 2 ≤ m) (S T : Finset {b // b ≠ a}) :
     (ofHoms H F m).compositeArrow a 1 (layerVertex a k S) (layerVertex a (k + 2) T) =
       ((ChainHypercube.Hom.negEquiv (F (k + 1))).comp (F k)).arrow S T := by

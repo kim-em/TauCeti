@@ -6,43 +6,65 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Homology.SpectralObject.Differentials
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of the pages of spectral objects
 
-Let `φ : X ⟶ Y` be a morphism of spectral objects in an abelian category. We define the induced
-maps on the objects `E^n(f₁, f₂, f₃)` (`CategoryTheory.Abelian.SpectralObject.EMap`), on the
-cycles `Z^n(f, g)` (`CategoryTheory.Abelian.SpectralObject.cyclesMapOfHom`), and show that they are
-functorial in `φ` (`EMap_id`, `EMap_comp`, `cyclesMapOfHom_id`, `cyclesMapOfHom_comp`) and
-compatible with the projections `πE`, the maps `toCycles`, the
-functoriality maps `X.map` in the indices, and the differentials `X.d`
-(`CategoryTheory.Abelian.SpectralObject.d_EMap`). These are the ingredients of the morphism of
-spectral sequences induced by `φ`.
+Let $`\varphi : X \longrightarrow Y` be a morphism of spectral objects in an abelian category. We
+define the induced maps on the objects $`E^n(f_1, f_2, f_3)`
+({forward}`CategoryTheory.Abelian.SpectralObject.EMap`), on the cycles $`Z^n(f, g)`
+({forward}`CategoryTheory.Abelian.SpectralObject.cyclesMapOfHom`), and show that they are functorial
+in $`\varphi` ({forward (full := CategoryTheory.Abelian.SpectralObject.EMap_id)}`EMap_id`,
+{forward (full := CategoryTheory.Abelian.SpectralObject.EMap_comp)}`EMap_comp`,
+{forward (full := CategoryTheory.Abelian.SpectralObject.cyclesMapOfHom_id)}`cyclesMapOfHom_id`,
+{forward (full := CategoryTheory.Abelian.SpectralObject.cyclesMapOfHom_comp)}`cyclesMapOfHom_comp`)
+and compatible with the projections {name (full := CategoryTheory.Abelian.SpectralObject.πE)}`πE`,
+the maps {name (full := CategoryTheory.Abelian.SpectralObject.toCycles)}`toCycles`, the
+functoriality maps {name}`CategoryTheory.Abelian.SpectralObject.map` of $`X` in the indices, and the
+differentials {name}`CategoryTheory.Abelian.SpectralObject.d` of $`X`
+({forward}`CategoryTheory.Abelian.SpectralObject.d_EMap`). These are the ingredients of the morphism
+of spectral sequences induced by $`\varphi`.
 
 ## Main definitions
 
-* `CategoryTheory.Abelian.SpectralObject.EMap φ f₁ f₂ f₃ n₀ n₁ n₂`: the map
-  `X.E f₁ f₂ f₃ n₀ n₁ n₂ ⟶ Y.E f₁ f₂ f₃ n₀ n₁ n₂`.
-* `CategoryTheory.Abelian.SpectralObject.cyclesMapOfHom φ f g n`: the map on cycles.
-* `CategoryTheory.Abelian.SpectralObject.opcyclesMapOfHom φ f g n`: the map on opcycles, with
-  `isIso_opcyclesMapOfHom_of_isIso` (three-lemma on Mathlib's short exact sequences
-  `0 ⟶ opZ^n(f₁, f₂ ≫ f₃) ⟶ opZ^n(f₁ ≫ f₂, f₃) ⟶ E^n(f₁, f₂, f₃) ⟶ 0`).
+* {forward}`CategoryTheory.Abelian.SpectralObject.EMap`: the map induced by $`\varphi`
+  $`E_X(f_1, f_2, f_3, n_0, n_1, n_2) \longrightarrow E_Y(f_1, f_2, f_3, n_0, n_1, n_2)`.
+* {forward}`CategoryTheory.Abelian.SpectralObject.cyclesMapOfHom`: the map on cycles induced by
+  $`\varphi` at $`f`, $`g` and $`n`.
+* {forward}`CategoryTheory.Abelian.SpectralObject.opcyclesMapOfHom`: the map on opcycles induced
+  by $`\varphi` at $`f`, $`g` and $`n`, with
+  {forward (full := CategoryTheory.Abelian.SpectralObject.isIso_opcyclesMapOfHom_of_isIso)}`isIso_opcyclesMapOfHom_of_isIso`
+  (three-lemma on Mathlib's short exact sequences
+  $`0 \longrightarrow \operatorname{opZ}^n(f_1, f_2 \gg f_3) \longrightarrow \operatorname{opZ}^n(f_1 \gg f_2, f_3) \longrightarrow E^n(f_1, f_2, f_3) \longrightarrow 0`).
 
 ## Main results
 
-* `CategoryTheory.Abelian.SpectralObject.EMap_id`, `EMap_comp`: functoriality; in particular
-  `EMap φ`, `cyclesMapOfHom φ` and `opcyclesMapOfHom φ` are isomorphisms when `φ` is.
-* `CategoryTheory.Abelian.SpectralObject.map_EMap`: compatibility with `X.map`.
-* `CategoryTheory.Abelian.SpectralObject.d_EMap`: compatibility with the differentials.
-* `CategoryTheory.Abelian.SpectralObject.EMap_comp_EIsoH_hom`: on the objects `E^n(𝟙, f, 𝟙)`,
-  identified with `H^n(f)`, `EMap φ` is the component of `φ` at `f`.
+* {forward}`CategoryTheory.Abelian.SpectralObject.EMap_id`,
+  {forward (full := CategoryTheory.Abelian.SpectralObject.EMap_comp)}`EMap_comp`: functoriality; in
+  particular the maps {forward (full := CategoryTheory.Abelian.SpectralObject.EMap)}`EMap`,
+  {forward (full := CategoryTheory.Abelian.SpectralObject.cyclesMapOfHom)}`cyclesMapOfHom` and
+  {forward (full := CategoryTheory.Abelian.SpectralObject.opcyclesMapOfHom)}`opcyclesMapOfHom`
+  induced by $`\varphi` are isomorphisms when $`\varphi` is.
+* {forward}`CategoryTheory.Abelian.SpectralObject.map_EMap`: compatibility with
+  {name}`CategoryTheory.Abelian.SpectralObject.map` of $`X`.
+* {forward}`CategoryTheory.Abelian.SpectralObject.d_EMap`: compatibility with the differentials.
+* {forward}`CategoryTheory.Abelian.SpectralObject.EMap_comp_EIsoH_hom`: on the objects
+  $`E^n(𝟙, f, 𝟙)`, identified with $`H^n(f)`, the map
+  {forward (full := CategoryTheory.Abelian.SpectralObject.EMap)}`EMap` induced by $`\varphi` is the
+  component of $`\varphi` at $`f`.
 
 ## References
 
-* The constructions adapt to morphisms of spectral objects those of Joël Riou's Mathlib files
-  `Mathlib/Algebra/Homology/SpectralObject/{Page,Cycles,Differentials}.lean` (`shortComplexMap`,
-  `map`, `cyclesMap`, `πE_map`), which are functorial in the indices.
-* J.-L. Verdier, *Des catégories dérivées des catégories abéliennes*, Astérisque 239 (1996), II.4.
+* The constructions adapt to morphisms of spectral objects those of Joël Riou's Mathlib files Page,
+  Cycles and Differentials in Mathlib's directory Algebra/Homology/SpectralObject
+  ({name (full := CategoryTheory.Abelian.SpectralObject.shortComplexMap)}`shortComplexMap`,
+  {attr}`map`, {name (full := CategoryTheory.Abelian.SpectralObject.cyclesMap)}`cyclesMap`,
+  {name (full := CategoryTheory.Abelian.SpectralObject.πE_map)}`πE_map`), which are functorial in
+  the indices.
+* J.-L. Verdier, _Des catégories dérivées des catégories abéliennes_, Astérisque 239 (1996), II.4.
 -/
 
 public section
@@ -59,8 +81,9 @@ section E
 variable {i j k l : ι} (f₁ : i ⟶ j) (f₂ : j ⟶ k) (f₃ : k ⟶ l) (n₀ n₁ n₂ : ℤ)
   (hn₁ : n₀ + 1 = n₁) (hn₂ : n₁ + 1 = n₂)
 
-/-- The morphism of short complexes `X.shortComplex f₁ f₂ f₃ ⟶ Y.shortComplex f₁ f₂ f₃` induced by
-a morphism of spectral objects. -/
+/-- The morphism of short complexes
+{lean}`X.shortComplex f₁ f₂ f₃ n₀ n₁ n₂ hn₁ hn₂ ⟶ Y.shortComplex f₁ f₂ f₃ n₀ n₁ n₂ hn₁ hn₂` induced
+by a morphism of spectral objects. -/
 def shortComplexMapOfHom :
     X.shortComplex f₁ f₂ f₃ n₀ n₁ n₂ hn₁ hn₂ ⟶ Y.shortComplex f₁ f₂ f₃ n₀ n₁ n₂ hn₁ hn₂ where
   τ₁ := (φ.hom n₀).app (mk₁ f₃)
@@ -96,13 +119,13 @@ lemma shortComplexMapOfHom_comp :
         shortComplexMapOfHom ψ f₁ f₂ f₃ n₀ n₁ n₂ hn₁ hn₂ := by
   ext <;> simp
 
-/-- The morphism `X.E f₁ f₂ f₃ n₀ n₁ n₂ ⟶ Y.E f₁ f₂ f₃ n₀ n₁ n₂` induced by a morphism of
+/-- The morphism {lean}`X.E f₁ f₂ f₃ n₀ n₁ n₂ ⟶ Y.E f₁ f₂ f₃ n₀ n₁ n₂` induced by a morphism of
 spectral objects. -/
 noncomputable def EMap :
     X.E f₁ f₂ f₃ n₀ n₁ n₂ hn₁ hn₂ ⟶ Y.E f₁ f₂ f₃ n₀ n₁ n₂ hn₁ hn₂ :=
   ShortComplex.homologyMap (shortComplexMapOfHom φ f₁ f₂ f₃ n₀ n₁ n₂ hn₁ hn₂)
 
-/-- `EMap φ` is the map in homology of `shortComplexMapOfHom φ`. -/
+/-- {lean}`EMap φ` is the map in homology of {lean}`shortComplexMapOfHom φ`. -/
 lemma EMap_eq_homologyMap :
     EMap φ f₁ f₂ f₃ n₀ n₁ n₂ hn₁ hn₂ =
       ShortComplex.homologyMap (shortComplexMapOfHom φ f₁ f₂ f₃ n₀ n₁ n₂ hn₁ hn₂) := by
@@ -125,8 +148,8 @@ lemma EMap_comp :
 
 variable {i' j' k' l' : ι} {f₁' : i' ⟶ j'} {f₂' : j' ⟶ k'} {f₃' : k' ⟶ l'}
 
-/-- The morphisms `shortComplexMapOfHom` commute with the functoriality maps
-`X.shortComplexMap` in the indices. -/
+/-- The morphisms {name}`shortComplexMapOfHom` commute with the functoriality maps
+{name}`CategoryTheory.Abelian.SpectralObject.shortComplexMap` of $`X` in the indices. -/
 @[reassoc]
 lemma shortComplexMap_shortComplexMapOfHom (α : mk₃ f₁ f₂ f₃ ⟶ mk₃ f₁' f₂' f₃') :
     X.shortComplexMap f₁ f₂ f₃ f₁' f₂' f₃' α n₀ n₁ n₂ hn₁ hn₂ ≫
@@ -138,7 +161,8 @@ lemma shortComplexMap_shortComplexMapOfHom (α : mk₃ f₁ f₂ f₃ ⟶ mk₃ 
     shortComplexMapOfHom_τ₂, shortComplexMapOfHom_τ₃] <;>
     exact (φ.hom _).naturality _
 
-/-- The maps `EMap` commute with the functoriality maps `X.map` in the indices. -/
+/-- The maps {name}`EMap` commute with the functoriality maps
+{name}`CategoryTheory.Abelian.SpectralObject.map` of $`X` in the indices. -/
 @[reassoc]
 lemma map_EMap (α : mk₃ f₁ f₂ f₃ ⟶ mk₃ f₁' f₂' f₃') :
     X.map f₁ f₂ f₃ f₁' f₂' f₃' α n₀ n₁ n₂ hn₁ hn₂ ≫ EMap φ f₁' f₂' f₃' n₀ n₁ n₂ hn₁ hn₂ =
@@ -155,7 +179,8 @@ section Cycles
 
 variable {i j k : ι} (f : i ⟶ j) (g : j ⟶ k) (n : ℤ)
 
-/-- The morphism `X.cycles f g n ⟶ Y.cycles f g n` induced by a morphism of spectral objects. -/
+/-- The morphism {lean}`X.cycles f g n ⟶ Y.cycles f g n` induced by a morphism of spectral objects.
+-/
 noncomputable def cyclesMapOfHom : X.cycles f g n ⟶ Y.cycles f g n :=
   Y.liftCycles f g n (n + 1) rfl (X.iCycles f g n ≫ (φ.hom n).app (mk₁ g)) (by
     rw [Category.assoc, ← φ.comm n (n + 1) rfl f g, X.iCycles_δ_assoc f g n (n + 1) rfl,
@@ -183,8 +208,8 @@ lemma toCycles_cyclesMapOfHom (fg : i ⟶ k) (h : f ≫ g = fg) :
 
 variable {l : ι} (f₃ : k ⟶ l) (n₀ n₂ : ℤ) (hn₁ : n₀ + 1 = n) (hn₂ : n + 1 = n₂)
 
-/-- Through the identifications `cyclesIso`, the map on cycles of `shortComplexMapOfHom` is
-`cyclesMapOfHom`. -/
+/-- Through the identifications {name}`cyclesIso`, the map on cycles of {name}`shortComplexMapOfHom`
+is {name}`cyclesMapOfHom`. -/
 @[reassoc]
 lemma cyclesIso_inv_cyclesMap_shortComplexMapOfHom :
     (X.cyclesIso f g f₃ n₀ n n₂ hn₁ hn₂).inv ≫
@@ -213,7 +238,7 @@ section
 
 variable {i j k : ι} (f : i ⟶ j) (g : j ⟶ k) (n : ℤ)
 
-/-- The morphism `X.opcycles f g n ⟶ Y.opcycles f g n` induced by a morphism of spectral
+/-- The morphism {lean}`X.opcycles f g n ⟶ Y.opcycles f g n` induced by a morphism of spectral
 objects. -/
 noncomputable def opcyclesMapOfHom : X.opcycles f g n ⟶ Y.opcycles f g n :=
   X.descOpcycles f g (n - 1) n (sub_add_cancel n 1)
@@ -264,8 +289,9 @@ lemma opcyclesMapOfHom_opcyclesToE :
 variable (f₂₃ : i₁ ⟶ i₃) (h₂₃ : f₂ ≫ f₃ = f₂₃)
 
 include h₁₂ h₂₃ in
-/-- A morphism of spectral objects which is an isomorphism on `opZ^n(f₁, f₂ ≫ f₃)` and on
-`E^n(f₁, f₂, f₃)` is an isomorphism on `opZ^n(f₁ ≫ f₂, f₃)`. -/
+/-- A morphism of spectral objects which is an isomorphism on
+$`\operatorname{opZ}^n(f_1, f_2 \gg f_3)` and on $`E^n(f_1, f_2, f_3)` is an isomorphism on
+$`\operatorname{opZ}^n(f_1 \gg f_2, f_3)`. -/
 lemma isIso_opcyclesMapOfHom_of_isIso [IsIso (opcyclesMapOfHom φ f₁ f₂₃ n₁)]
     [IsIso (EMap φ f₁ f₂ f₃ n₀ n₁ n₂ hn₁ hn₂)] :
     IsIso (opcyclesMapOfHom φ f₁₂ f₃ n₁) := by
@@ -290,7 +316,7 @@ variable {i₀ i₁ i₂ i₃ i₄ i₅ : ι} (f₁ : i₀ ⟶ i₁) (f₂ : i�
   (f₄ : i₃ ⟶ i₄) (f₅ : i₄ ⟶ i₅) (n₀ n₁ n₂ n₃ : ℤ)
   (hn₁ : n₀ + 1 = n₁) (hn₂ : n₁ + 1 = n₂) (hn₃ : n₂ + 1 = n₃)
 
-/-- **The maps `EMap` commute with the differentials.** -/
+/-- *The maps {name}`EMap` commute with the differentials.* -/
 @[reassoc]
 lemma d_EMap :
     X.d f₁ f₂ f₃ f₄ f₅ n₀ n₁ n₂ n₃ hn₁ hn₂ hn₃ ≫ EMap φ f₁ f₂ f₃ n₁ n₂ n₃ hn₂ hn₃ =
@@ -306,8 +332,8 @@ section FirstPage
 
 variable {i₀ i₁ : ι} (f : i₀ ⟶ i₁) (n₀ n₁ n₂ : ℤ) (hn₁ : n₀ + 1 = n₁) (hn₂ : n₁ + 1 = n₂)
 
-/-- On the objects `E^n(𝟙, f, 𝟙)`, identified with `H^n(f)` by Mathlib's `EIsoH`, the map `EMap`
-induced by a morphism of spectral objects is its component at `f`. -/
+/-- On the objects $`E^n(𝟙, f, 𝟙)`, identified with $`H^n(f)` by Mathlib's {name}`EIsoH`, the map
+{name}`EMap` induced by a morphism of spectral objects is its component at {lean}`f`. -/
 @[reassoc]
 lemma EMap_comp_EIsoH_hom :
     EMap φ (𝟙 i₀) f (𝟙 i₁) n₀ n₁ n₂ hn₁ hn₂ ≫ (Y.EIsoH f n₀ n₁ n₂ hn₁ hn₂).hom =

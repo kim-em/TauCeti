@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Homology.LinearHomComplex.Basic
 public import TauCeti.Algebra.Homology.HomotopyCategory.MappingCone
 public import Mathlib.Algebra.Category.ModuleCat.Biproducts
 
+set_option doc.verso true
+
 /-!
 # Linear Hom complexes and mapping cones
 
@@ -19,9 +21,10 @@ homotopies used in computations of mapping spaces in the differential graded ner
 
 ## References
 
-* Joël Riou's `mappingCone.liftCochain`, `mappingCone.δ_liftCochain` and
-  `mappingCone.ext_cochain_to_iff` in
-  `Mathlib/Algebra/Homology/HomotopyCategory/MappingCone.lean`.
+* Joël Riou's {name (full := CochainComplex.mappingCone.liftCochain)}`mappingCone.liftCochain`,
+  {name (full := CochainComplex.mappingCone.δ_liftCochain)}`mappingCone.δ_liftCochain` and
+  {name (full := CochainComplex.mappingCone.ext_cochain_to_iff)}`mappingCone.ext_cochain_to_iff` in
+  {module}`Mathlib.Algebra.Homology.HomotopyCategory.MappingCone`.
 -/
 
 public section
@@ -67,7 +70,7 @@ private def homConeEquiv (n : ℤ) :
       Cochain.smul_comp, map_smul, RingHom.id_apply]
 
 /-- The Hom complex into a mapping cone is the mapping cone of postcomposition. The direction
-of this isomorphism assembles a pair of cochains using `mappingCone.liftCochain`. -/
+of this isomorphism assembles a pair of cochains using {name}`mappingCone.liftCochain`. -/
 def linearHomComplexMappingConeIso :
     mappingCone (linearHomComplexPostcomp R Z f) ≅ linearHomComplex R Z (mappingCone f) :=
   HomologicalComplex.Hom.isoOfComponents (fun n ↦ (homConeEquiv R f Z n).toModuleIso) (by
@@ -112,8 +115,8 @@ lemma linearHomComplexMappingConeIso_inv_f_apply (n : ℤ)
           (z.comp (mappingCone.snd f) (add_zero n)) :=
   (rfl)
 
-/-- On the shifted source summand, the comparison is postcomposition with the degree `-1`
-cone inclusion, the canonical null homotopy of `f` followed by the right inclusion. -/
+/-- On the shifted source summand, the comparison is postcomposition with the degree $`-1`
+cone inclusion, the canonical null homotopy of {lean}`f` followed by the right inclusion. -/
 lemma linearHomComplexMappingConeIso_hom_f_inl (n : ℤ) (a : Cochain Z X (n + 1)) :
     (dsimp% only [linearHomComplex_X]
       ((linearHomComplexMappingConeIso R f Z).hom.f n).hom

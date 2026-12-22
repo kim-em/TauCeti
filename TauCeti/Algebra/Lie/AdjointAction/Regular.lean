@@ -11,90 +11,106 @@ public import TauCeti.Algebra.Lie.Basic
 public import TauCeti.LinearAlgebra.Matrix.Rank.Closed
 import TauCeti.LinearAlgebra.SymmetricAlgebra.Evaluation
 import TauCeti.LinearAlgebra.SymmetricAlgebra.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular elements by minimal centralizer dimension
 
-An element `x` of a Lie algebra `L` over a field `K` is **regular** when its centralizer
-`ker (ad x)` has the smallest dimension among the centralizers of all elements of `L`
-(`LieAlgebra.IsCentralizerRegular`). When the Killing form is nondegenerate and the field is
-infinite this minimal dimension is the rank `LieAlgebra.rank K L`
-(`LieAlgebra.isCentralizerRegular_iff_finrank_ker_ad_eq_rank`), and every element regular in
-Mathlib's sense is regular (`LieAlgebra.IsRegular.isCentralizerRegular`). Regular nilpotent
-elements need not exist under these conditions alone: `su(2)` over `ℝ` has a nondegenerate
-Killing form but no nonzero nilpotent elements. Over a field of characteristic zero, when a Cartan
-subalgebra splits `L` (for instance over an algebraically closed field), the nilpositive element
-of the principal `sl₂` triple is a regular nilpotent element
-(`IsSl2Triple.isCentralizerRegular_e`). If `L` is the Lie algebra of an affine algebraic group `G`
-over a field of characteristic zero, the centralizer `C_G(x)` is smooth with Lie algebra
-`ker (ad x)`, so these are also the elements whose group centralizer has minimal dimension.
+An element $`x` of a Lie algebra $`L` over a field $`K` is *regular* when its centralizer
+$`\ker(\operatorname{ad}(x))` has the smallest dimension among the centralizers of all elements of
+$`L` ({forward}`LieAlgebra.IsCentralizerRegular`). When the Killing form is nondegenerate and the
+field is infinite this minimal dimension is the rank {name}`LieAlgebra.rank` of $`L` over $`K`
+({name (scope := "TauCeti.Algebra.Lie.Killing.Regular")}`LieAlgebra.isCentralizerRegular_iff_finrank_ker_ad_eq_rank`),
+and every element regular in Mathlib's sense is regular
+({name (scope := "TauCeti.Algebra.Lie.Killing.Regular")}`LieAlgebra.IsRegular.isCentralizerRegular`).
+Regular nilpotent elements need not exist under these conditions alone: $`\operatorname{su}(2)` over
+$`\mathbb{R}` has a nondegenerate Killing form but no nonzero nilpotent elements. Over a field of
+characteristic zero, when a Cartan subalgebra splits $`L` (for instance over an algebraically closed
+field), the nilpositive element of the principal $`sl_2` triple is a regular nilpotent element
+({name (scope := "TauCeti.Algebra.Lie.Sl2.Principal")}`IsSl2Triple.isCentralizerRegular_e`). If $`L`
+is the Lie algebra of an affine algebraic group $`G` over a field of characteristic zero, the
+centralizer $`C_G(x)` is smooth with Lie algebra $`\ker(\operatorname{ad}(x))`, so these are also
+the elements whose group centralizer has minimal dimension.
 
-This notion differs from Mathlib's `LieAlgebra.IsRegular`, which is stated for `L` finite free
-over a commutative ring `R`. There the coefficients of the characteristic polynomial of `ad x` are
-polynomial functions of `x`, `LieAlgebra.rank R L` is the least index of a coefficient that is not
-the zero polynomial, and `x` is regular when the coefficient of index `LieAlgebra.rank R L` of the
-characteristic polynomial of `ad x` is nonzero. Over a field such an element has an Engel
-subalgebra, the generalized `0`-eigenspace of `ad x`, of minimal dimension
-(`LieAlgebra.isRegular_iff_finrank_engel_eq_rank` and `LieAlgebra.rank_le_finrank_engel`), and over
-an infinite field the converse holds as well (`LieAlgebra.exists_isRegular`). Over a finite field
-the converse can fail, since there may be no element regular in Mathlib's sense at all. So minimal
-centralizer dimension, Mathlib's characteristic-polynomial condition and minimal Engel dimension
-are three notions of regularity that differ in general. No nilpotent element of a nonzero
-semisimple Lie algebra is regular in Mathlib's sense, while the regular nilpotent elements are
-regular in the sense of this file.
+This notion differs from Mathlib's {name}`LieAlgebra.IsRegular`, which is stated for $`L` finite
+free over a commutative ring $`R`. There the coefficients of the characteristic polynomial of
+{forward_lean (ns := LieAlgebra.IsCentralizerRegular)}`ad x` are polynomial functions of $`x`,
+the rank {name}`LieAlgebra.rank` of $`L` over $`R` is the least index of a coefficient that is not
+the zero polynomial, and $`x` is regular when the coefficient of that index of the characteristic
+polynomial of
+{forward_lean (ns := LieAlgebra.IsCentralizerRegular)}`ad x` is nonzero. Over a field such an
+element has an Engel subalgebra, the generalized $`0`-eigenspace of
+{forward_lean (ns := LieAlgebra.IsCentralizerRegular)}`ad x`, of minimal dimension
+({name}`LieAlgebra.isRegular_iff_finrank_engel_eq_rank` and
+{name}`LieAlgebra.rank_le_finrank_engel`), and over an infinite field the converse holds as well
+({name}`LieAlgebra.exists_isRegular`). Over a finite field the converse can fail, since there may be
+no element regular in Mathlib's sense at all. So minimal centralizer dimension, Mathlib's
+characteristic-polynomial condition and minimal Engel dimension are three notions of regularity that
+differ in general. No nilpotent element of a nonzero semisimple Lie algebra is regular in Mathlib's
+sense, while the regular nilpotent elements are regular in the sense of this file.
 
-Dimensions are measured by the cardinal `Module.rank`, so the notion is meaningful also when `L`
-is infinite-dimensional; in finite dimension it is the minimality of `finrank K (ker (ad x))`
-(`LieAlgebra.isCentralizerRegular_iff_forall_finrank_ker_le`).
+Dimensions are measured by the cardinal {name}`Module.rank`, so the notion is meaningful also when
+$`L` is infinite-dimensional; in finite dimension it is the minimality of
+$`\operatorname{finrank}(K, \ker(\operatorname{ad}(x)))`
+({forward}`LieAlgebra.isCentralizerRegular_iff_forall_finrank_ker_le`).
 
 Regular elements exist, and two regular elements have centralizers of the same dimension, so in
-finite dimension regularity is the lower bound `rank (ad x₀) ≤ rank (ad x)` for any one regular
-element `x₀`. In the coordinates of a basis of a finite-dimensional `L` this bound is a
-Zariski-open condition, since it asks for a nonzero minor of the matrix of `ad x`, whose entries
-are linear in the coordinates of `x`. Over an infinite field the regular elements therefore form
-a nonempty Zariski-open and Zariski-dense subset of `L`. The same holds inside any subspace of `L`
-that contains a regular element, since the minors of `ad x` restrict to polynomial functions on
-it. The elements regular in Mathlib's sense are those at which a nonzero polynomial function, the
-coefficient of index `LieAlgebra.rank K L` of the characteristic polynomial of `ad x`, does not
-vanish. By density this polynomial cannot vanish at all regular elements, so some element is
-regular in both senses
-(`LieAlgebra.exists_isRegular_and_isCentralizerRegular`). Regularity is preserved by Lie algebra
-isomorphisms, hence by the adjoint action, and by nonzero scalars. In finite dimension the element
-`0` is regular only when `L` is abelian.
+finite dimension regularity is the lower bound
+$`\operatorname{rank}(ad(x_0)) \le \operatorname{rank}(ad(x))` for any one regular element $`x_0`.
+In the coordinates of a basis of a finite-dimensional $`L` this bound is a Zariski-open condition,
+since it asks for a nonzero minor of the matrix of
+{forward_lean (ns := LieAlgebra.IsCentralizerRegular)}`ad x`, whose entries are linear in the
+coordinates of $`x`. Over an infinite field the regular elements therefore form a nonempty
+Zariski-open and Zariski-dense subset of $`L`. The same holds inside any subspace of $`L` that
+contains a regular element, since the minors of
+{forward_lean (ns := LieAlgebra.IsCentralizerRegular)}`ad x` restrict to polynomial functions on it.
+The elements regular in Mathlib's sense are those at which a nonzero polynomial function, the
+coefficient of index {name}`LieAlgebra.rank` (of $`L` over $`K`) of the characteristic polynomial
+of
+{forward_lean (ns := LieAlgebra.IsCentralizerRegular)}`ad x`, does not vanish. By density this
+polynomial cannot vanish at all regular elements, so some element is regular in both senses
+({forward}`LieAlgebra.exists_isRegular_and_isCentralizerRegular`). Regularity is preserved by Lie
+algebra isomorphisms, hence by the adjoint action, and by nonzero scalars. In finite dimension the
+element $`0` is regular only when $`L` is abelian.
 
 ## Main definitions
 
-* `LieAlgebra.IsCentralizerRegular K x`: the centralizer `ker (ad x)` has minimal dimension.
+* {forward}`LieAlgebra.IsCentralizerRegular` applied to $`K` and $`x`: the centralizer
+  $`\ker(\operatorname{ad}(x))` has minimal dimension.
 
 ## Main results
 
-* `LieAlgebra.exists_isCentralizerRegular`: regular elements exist.
-* `LieAlgebra.IsCentralizerRegular.isCentralizerRegular_iff_rank_ker_le`: an element is
+* {forward}`LieAlgebra.exists_isCentralizerRegular`: regular elements exist.
+* {forward}`LieAlgebra.IsCentralizerRegular.isCentralizerRegular_iff_rank_ker_le`: an element is
   regular exactly when its centralizer is no larger than that of a given regular element.
-* `LieAlgebra.isCentralizerRegular_iff_forall_finrank_ker_le`: in finite dimension, regularity is
-  minimality of `finrank K (ker (ad x))`.
-* `LieAlgebra.isCentralizerRegular_iff_forall_finrank_range_le`: in finite dimension, an element is
-  regular exactly when `ad x` has maximal rank.
-* `LieEquiv.isCentralizerRegular_apply_iff`, `LieAlgebra.isCentralizerRegular_smul_iff` and
-  `LieAlgebra.isCentralizerRegular_neg_iff`: invariance under Lie algebra isomorphisms, nonzero
-  scalars and negation.
-* `LieAlgebra.isCentralizerRegular_zero_iff`: in finite dimension, `0` is regular exactly when `L`
-  is abelian.
-* `Module.Basis.not_isCentralizerRegular_of_mem_zeroLocus_vanishingIdeal`: the nonregular
+* {forward}`LieAlgebra.isCentralizerRegular_iff_forall_finrank_ker_le`: in finite dimension,
+  regularity is minimality of $`\operatorname{finrank}(K, \ker(\operatorname{ad}(x)))`.
+* {forward}`LieAlgebra.isCentralizerRegular_iff_forall_finrank_range_le`: in finite dimension, an
+  element is regular exactly when {forward_lean (ns := LieAlgebra.IsCentralizerRegular)}`ad x` has
+  maximal rank.
+* {forward}`LieEquiv.isCentralizerRegular_apply_iff`,
+  {forward}`LieAlgebra.isCentralizerRegular_smul_iff` and
+  {forward}`LieAlgebra.isCentralizerRegular_neg_iff`: invariance under Lie algebra isomorphisms,
+  nonzero scalars and negation.
+* {forward}`LieAlgebra.isCentralizerRegular_zero_iff`: in finite dimension, $`0` is regular exactly
+  when $`L` is abelian.
+* {forward}`Module.Basis.not_isCentralizerRegular_of_mem_zeroLocus_vanishingIdeal`: the nonregular
   elements form a Zariski-closed set.
-* `Module.Basis.vanishingIdeal_setOfPred_isCentralizerRegular_eq_bot`: over an infinite field
-  the regular elements are Zariski dense.
-* `LieAlgebra.exists_isRegular_and_isCentralizerRegular`: over an infinite field some element is
-  regular both in Mathlib's sense and in the sense of this file.
-* `LieAlgebra.lift_eval_eq_zero_of_forall_isCentralizerRegular_of_mem`: over an infinite field the
-  regular elements of a subspace containing one are Zariski dense in it, as polynomial functions on
-  `L` vanishing at them vanish on the subspace.
+* {forward}`Module.Basis.vanishingIdeal_setOfPred_isCentralizerRegular_eq_bot`: over an infinite
+  field the regular elements are Zariski dense.
+* {forward}`LieAlgebra.exists_isRegular_and_isCentralizerRegular`: over an infinite field some
+  element is regular both in Mathlib's sense and in the sense of this file.
+* {forward}`LieAlgebra.lift_eval_eq_zero_of_forall_isCentralizerRegular_of_mem`: over an infinite
+  field the regular elements of a subspace containing one are Zariski dense in it, as polynomial
+  functions on $`L` vanishing at them vanish on the subspace.
 
 ## References
 
-* B. Kostant, *Lie group representations on polynomial rings*, Amer. J. Math. **85** (1963),
+* B. Kostant, _Lie group representations on polynomial rings_, Amer. J. Math. *85* (1963),
   327–404.
-* D. H. Collingwood and W. M. McGovern, *Nilpotent Orbits in Semisimple Lie Algebras*, Van
+* D. H. Collingwood and W. M. McGovern, _Nilpotent Orbits in Semisimple Lie Algebras_, Van
   Nostrand Reinhold, 1993, Chapter 4.
 -/
 
@@ -108,26 +124,28 @@ universe u
 
 variable (K : Type*) {L : Type u} [Field K] [LieRing L] [LieAlgebra K L]
 
-/-- An element `x` of a Lie algebra is **regular** when its centralizer `ker (ad x)` has minimal
-dimension among the centralizers of all elements. The dimension is the cardinal `Module.rank`, so
-that an infinite-dimensional centralizer is never smaller than a finite-dimensional one. Over a
-field of characteristic zero this is the dimension of the group centralizer `C_G(x)` when the Lie
-algebra is that of an affine algebraic group `G`. This differs from Mathlib's
-`LieAlgebra.IsRegular`, which asks that the coefficient of index `LieAlgebra.rank` of the
-characteristic polynomial of `ad x` be nonzero, and from minimality of the dimension of the Engel
-subalgebra, the generalized `0`-eigenspace of `ad x`. -/
+/-- An element {lean}`x` of a Lie algebra is *regular* when its centralizer
+$`\ker(\operatorname{ad}(x))` has minimal dimension among the centralizers of all elements. The
+dimension is the cardinal {name}`Module.rank`, so that an infinite-dimensional centralizer is never
+smaller than a finite-dimensional one. Over a field of characteristic zero this is the dimension of
+the group centralizer $`C_G(x)` when the Lie algebra is that of an affine algebraic group $`G`. This
+differs from Mathlib's {name}`LieAlgebra.IsRegular`, which asks that the coefficient of index
+{name}`LieAlgebra.rank` of the characteristic polynomial of {forward_lean}`ad x` be nonzero, and
+from minimality of the dimension of the Engel subalgebra, the generalized $`0`-eigenspace of
+{forward_lean}`ad x`. -/
 def IsCentralizerRegular (x : L) : Prop :=
   ∀ y : L, Module.rank K (ker (ad K L x)) ≤ Module.rank K (ker (ad K L y))
 
 variable {K}
 
-/-- Unfold `LieAlgebra.IsCentralizerRegular`. -/
+/-- Unfold {name}`LieAlgebra.IsCentralizerRegular`. -/
 theorem isCentralizerRegular_iff {x : L} :
     IsCentralizerRegular K x ↔
       ∀ y : L, Module.rank K (ker (ad K L x)) ≤ Module.rank K (ker (ad K L y)) :=
   Iff.rfl
 
-/-- In finite dimension, an element is regular exactly when `finrank K (ker (ad x))` is minimal. -/
+/-- In finite dimension, an element is regular exactly when
+$`\operatorname{finrank}(K, \ker(\operatorname{ad}(x)))` is minimal. -/
 theorem isCentralizerRegular_iff_forall_finrank_ker_le [FiniteDimensional K L] {x : L} :
     IsCentralizerRegular K x ↔ ∀ y : L, finrank K (ker (ad K L x)) ≤ finrank K (ker (ad K L y)) :=
   forall_congr' fun _ ↦ by rw [← finrank_eq_rank, ← finrank_eq_rank, Nat.cast_le]
@@ -143,20 +161,21 @@ theorem IsCentralizerRegular.rank_ker_eq {x y : L} (hx : IsCentralizerRegular K 
     Module.rank K (ker (ad K L x)) = Module.rank K (ker (ad K L y)) :=
   (hx y).antisymm (hy x)
 
-/-- Two regular elements have centralizers with the same `Module.finrank`. -/
+/-- Two regular elements have centralizers with the same {name}`Module.finrank`. -/
 theorem IsCentralizerRegular.finrank_ker_eq {x y : L} (hx : IsCentralizerRegular K x)
     (hy : IsCentralizerRegular K y) :
     finrank K (ker (ad K L x)) = finrank K (ker (ad K L y)) :=
   congrArg Cardinal.toNat (hx.rank_ker_eq hy)
 
-/-- Given one regular element `x₀`, an element is regular exactly when its centralizer is no
-larger than that of `x₀`. -/
+/-- Given one regular element {lean}`x₀`, an element is regular exactly when its centralizer is no
+larger than that of {lean}`x₀`. -/
 theorem IsCentralizerRegular.isCentralizerRegular_iff_rank_ker_le {x₀ : L}
     (hx₀ : IsCentralizerRegular K x₀) {x : L} :
     IsCentralizerRegular K x ↔ Module.rank K (ker (ad K L x)) ≤ Module.rank K (ker (ad K L x₀)) :=
   ⟨fun hx ↦ hx x₀, fun h y ↦ h.trans (hx₀ y)⟩
 
-/-- In finite dimension, an element `x` is regular exactly when `ad x` has maximal rank. -/
+/-- In finite dimension, an element {lean}`x` is regular exactly when {forward_lean}`ad x` has
+maximal rank. -/
 theorem isCentralizerRegular_iff_forall_finrank_range_le [FiniteDimensional K L] {x : L} :
     IsCentralizerRegular K x ↔
       ∀ y : L, finrank K (range (ad K L y)) ≤ finrank K (range (ad K L x)) := by
@@ -166,8 +185,8 @@ theorem isCentralizerRegular_iff_forall_finrank_range_le [FiniteDimensional K L]
   have hy := (ad K L y).finrank_range_add_finrank_ker
   omega
 
-/-- Given one regular element `x₀` of a finite-dimensional Lie algebra, an element `x` is regular
-exactly when `ad x` has rank at least that of `ad x₀`. -/
+/-- Given one regular element {lean}`x₀` of a finite-dimensional Lie algebra, an element {lean}`x`
+is regular exactly when {forward_lean}`ad x` has rank at least that of $`ad x_0`. -/
 theorem IsCentralizerRegular.isCentralizerRegular_iff_finrank_range_le [FiniteDimensional K L]
     {x₀ : L} (hx₀ : IsCentralizerRegular K x₀) {x : L} :
     IsCentralizerRegular K x ↔ finrank K (range (ad K L x₀)) ≤ finrank K (range (ad K L x)) := by
@@ -188,8 +207,8 @@ theorem isCentralizerRegular_neg_iff {x : L} :
   simpa only [neg_one_smul] using isCentralizerRegular_smul_iff (K := K) (x := x)
     (neg_ne_zero.mpr (one_ne_zero : (1 : K) ≠ 0))
 
-/-- **In finite dimension, `0` is regular exactly in an abelian Lie algebra.** In a
-finite-dimensional Lie algebra the centralizer of `0` is everything, so `0` is regular exactly
+/-- *In finite dimension, $`0` is regular exactly in an abelian Lie algebra.* In a
+finite-dimensional Lie algebra the centralizer of $`0` is everything, so $`0` is regular exactly
 when every centralizer is everything. -/
 @[simp]
 theorem isCentralizerRegular_zero_iff [FiniteDimensional K L] :
@@ -221,9 +240,9 @@ variable {K : Type*} {L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- **The nonregular elements form a Zariski-closed set.** If no element of a set `S` is regular,
-then no `x` whose coordinates lie in the common zero locus of the polynomials vanishing on the
-coordinates of `S` is regular. -/
+/-- *The nonregular elements form a Zariski-closed set.* If no element of a set {lean}`S` is
+regular, then no {lean}`x` whose coordinates lie in the common zero locus of the polynomials
+vanishing on the coordinates of {lean}`S` is regular. -/
 theorem not_isCentralizerRegular_of_mem_zeroLocus_vanishingIdeal {S : Set L}
     (hS : ∀ y ∈ S, ¬IsCentralizerRegular K y) {x : L}
     (hx : b.equivFun x ∈ zeroLocus K (vanishingIdeal K (b.equivFun '' S))) :
@@ -245,7 +264,7 @@ theorem not_isCentralizerRegular_of_mem_zeroLocus_vanishingIdeal {S : Set L}
   rw [hx₀.isCentralizerRegular_iff_finrank_range_le]
   omega
 
-/-- **The regular elements are Zariski dense.** Over an infinite field, the only polynomial
+/-- *The regular elements are Zariski dense.* Over an infinite field, the only polynomial
 vanishing on the coordinates of every regular element is zero. -/
 theorem vanishingIdeal_setOfPred_isCentralizerRegular_eq_bot [Infinite K] :
     vanishingIdeal K (b.equivFun '' {x : L | IsCentralizerRegular K x}) = ⊥ := by
@@ -261,8 +280,8 @@ namespace LieAlgebra
 variable (K : Type*) (L : Type*) [Field K] [Infinite K] [LieRing L] [LieAlgebra K L]
   [FiniteDimensional K L]
 
-/-- **Some element is regular in both senses.** Over an infinite field, some element of `L` is
-both `LieAlgebra.IsRegular` and `LieAlgebra.IsCentralizerRegular`. -/
+/-- *Some element is regular in both senses.* Over an infinite field, some element of {lean}`L` is
+both {name}`LieAlgebra.IsRegular` and {name}`LieAlgebra.IsCentralizerRegular`. -/
 theorem exists_isRegular_and_isCentralizerRegular :
     ∃ x : L, IsRegular K x ∧ IsCentralizerRegular K x := by
   classical
@@ -278,9 +297,10 @@ theorem exists_isRegular_and_isCentralizerRegular :
 
 variable {K L} in
 attribute [local instance 100] LieRing.ofAssociativeRing in
-/-- **The regular elements of a subspace are Zariski dense in it.** Over an infinite field, let
-`V` be a subspace of a finite-dimensional Lie algebra `L` containing a regular element of `L`. A
-polynomial function on `L` vanishing at every regular element of `V` vanishes on all of `V`. -/
+/-- *The regular elements of a subspace are Zariski dense in it.* Over an infinite field, let
+{lean}`V` be a subspace of a finite-dimensional Lie algebra {lean}`L` containing a regular element
+of {lean}`L`. A polynomial function on {lean}`L` vanishing at every regular element of {lean}`V`
+vanishes on all of {lean}`V`. -/
 theorem lift_eval_eq_zero_of_forall_isCentralizerRegular_of_mem {V : Submodule K L}
     (hV : ∃ x₀ ∈ V, IsCentralizerRegular K x₀) {p : SymmetricAlgebra K (Dual K L)}
     (hp : ∀ y ∈ V, IsCentralizerRegular K y → SymmetricAlgebra.lift (Dual.eval K L y) p = 0)
@@ -327,7 +347,7 @@ theorem finrank_range_ad_apply (e : L ≃ₗ⁅K⁆ L') (x : L) :
   rw [← conj_ad_apply, LinearEquiv.conj_apply, LinearEquiv.range_comp,
     LinearMap.range_comp, LinearEquiv.finrank_map_eq]
 
-/-- **Regularity is invariant under Lie algebra isomorphisms**, in particular under the adjoint
+/-- *Regularity is invariant under Lie algebra isomorphisms*, in particular under the adjoint
 action of a group acting by Lie algebra automorphisms. -/
 @[simp]
 theorem isCentralizerRegular_apply_iff (e : L ≃ₗ⁅K⁆ L') {x : L} :

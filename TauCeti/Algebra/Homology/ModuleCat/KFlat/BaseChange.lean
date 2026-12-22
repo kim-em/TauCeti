@@ -16,45 +16,51 @@ public import TauCeti.Algebra.Homology.Monoidal.KFlat.Tensor
 public import TauCeti.CategoryTheory.Localization.DerivabilityStructure.Derives
 public import TauCeti.Algebra.Category.ModuleCat.Monoidal.ChangeOfRings
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRingsExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derived extension of scalars and its adjunction with restriction of scalars
 
-For a homomorphism `f : R →+* S` of commutative rings, degreewise extension of scalars on cochain
-complexes (`TauCeti.complexBaseChange f`) does not preserve arbitrary quasi-isomorphisms when `S`
-is not flat over `R`, so it does not descend directly to derived categories. It does, however,
-preserve quasi-isomorphisms between K-flat complexes of `R`-modules
-(`TauCeti.quasiIso_complexBaseChange_map_of_isKFlat`).
+For a homomorphism $`f` from $`R` to $`S` of commutative rings, degreewise extension of scalars on
+cochain complexes ({forward}`TauCeti.complexBaseChange` applied to $`f`) does not preserve arbitrary
+quasi-isomorphisms when $`S` is not flat over $`R`, so it does not descend directly to derived
+categories. It does, however, preserve quasi-isomorphisms between K-flat complexes of $`R`-modules
+({forward}`TauCeti.quasiIso_complexBaseChange_map_of_isKFlat`).
 
-Together with the K-flat left derivability structure on `CochainComplex (ModuleCat.{u} R) ℤ`, this
-provides:
-* existence of the left derived extension-of-scalars functor `- ⊗^L_R S : D(R) ⥤ D(S)`
-  (`TauCeti.hasLeftDerivedFunctor_extendScalars`, `TauCeti.derivedExtendScalars`);
+Together with the K-flat left derivability structure on
+{forward_lean (ns := TauCeti)}`CochainComplex (ModuleCat.{u} R) ℤ`, this provides:
+* existence of the left derived extension-of-scalars functor $`- \otimes^L_R S : D(R) \to D(S)`
+  ({forward}`TauCeti.hasLeftDerivedFunctor_extendScalars`, {forward}`TauCeti.derivedExtendScalars`);
 * invertibility of the derived comparison on K-flat complexes
-  (`TauCeti.isIso_app_of_isKFlat_of_isLeftDerivedFunctor_extendScalars`);
-* for any functor `F` inverting quasi-isomorphisms, existence and a K-flat characterization of left
-  derived functors of `complexBaseChange f ⋙ F`
-  (`TauCeti.hasLeftDerivedFunctor_extendScalars_of_inverts`,
-  `TauCeti.isLeftDerivedFunctor_extendScalars_iff_isIso`), their computation on bounded-above flat
-  complexes, and their absoluteness
-  (`TauCeti.isLeftDerivedFunctor_comp_of_isLeftDerivedFunctor_extendScalars`);
-* the derived adjunction `G ⊣ (ModuleCat.restrictScalars f).mapDerivedCategory` for any left
-  derived functor `(G, α)` of scalar extension (`TauCeti.derivedExtendRestrictScalarsAdj`,
-  `TauCeti.nonempty_derivedExtendRestrictScalarsAdj`), together with the compatibility of its unit
-  and counit on complex models with the degreewise lift of `ModuleCat.extendRestrictScalarsAdj f`,
-  and the canonical adjunction `TauCeti.derivedExtendScalarsAdj` with the K-flat object
-  isomorphism `TauCeti.derivedExtendScalarsKFlatIso`;
+  ({forward}`TauCeti.isIso_app_of_isKFlat_of_isLeftDerivedFunctor_extendScalars`);
+* for any functor $`F` inverting quasi-isomorphisms, existence and a K-flat characterization of left
+  derived functors of $`\operatorname{complexBaseChange}(f) \ggg F`
+  ({forward}`TauCeti.hasLeftDerivedFunctor_extendScalars_of_inverts`,
+  {forward}`TauCeti.isLeftDerivedFunctor_extendScalars_iff_isIso`), their computation on
+  bounded-above flat complexes, and their absoluteness
+  ({forward}`TauCeti.isLeftDerivedFunctor_comp_of_isLeftDerivedFunctor_extendScalars`);
+* the derived adjunction $`G` left adjoint to {name}`ModuleCat.restrictScalars` $`f` lifted by
+  {name}`CategoryTheory.Functor.mapDerivedCategory` for any left derived functor $`(G, \alpha)` of
+  scalar extension ({forward}`TauCeti.derivedExtendRestrictScalarsAdj`,
+  {forward}`TauCeti.nonempty_derivedExtendRestrictScalarsAdj`), together with the compatibility of
+  its unit and counit on complex models with the degreewise lift of
+  {name}`ModuleCat.extendRestrictScalarsAdj` $`f`, and the canonical adjunction
+  {forward}`TauCeti.derivedExtendScalarsAdj` with the K-flat object isomorphism
+  {forward}`TauCeti.derivedExtendScalarsKFlatIso`;
 * on a flat module in degree zero, derived extension of scalars is the ordinary extension of
-  scalars in degree zero (`TauCeti.derivedExtendScalarsSingleIso`).
+  scalars in degree zero ({forward}`TauCeti.derivedExtendScalarsSingleIso`).
 
 ## References
 
-* [The Stacks Project][stacks], Section 15.60 (Tag 064L) and Section 15.61 (Tags 06Y6 and 0GMT).
-* Georges Maltsiniotis, *Le théorème de Quillen, d'adjonction des foncteurs dérivés, revisité*,
+* {cite "stacks"}[The Stacks Project], Section 15.60 (Tag 064L) and Section 15.61 (Tags 06Y6 and
+  0GMT).
+* Georges Maltsiniotis, _Le théorème de Quillen, d'adjonction des foncteurs dérivés, revisité_,
   C. R. Math. Acad. Sci. Paris 344 (2007), no. 9, 549–552.
-* Joël Riou, *Formalization of derived categories in Lean/mathlib*, Ann. Formaliz. Math. 1 (2025),
-  1–42, §5.3.4, and `CategoryTheory.Adjunction.derived` in
-  `Mathlib.CategoryTheory.Functor.Derived.Adjunction`.
+* Joël Riou, _Formalization of derived categories in Lean/mathlib_, Ann. Formaliz. Math. 1 (2025),
+  1–42, §5.3.4, and {name}`CategoryTheory.Adjunction.derived` in
+  {module}`Mathlib.CategoryTheory.Functor.Derived.Adjunction`.
 -/
 
 public section
@@ -72,8 +78,8 @@ section BaseChangeQuasiIso
 
 variable {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S)
 
-/-- Degreewise scalar extension along `f : R →+* S` preserves quasi-isomorphisms between K-flat
-cochain complexes of `R`-modules. -/
+/-- Degreewise scalar extension along {lean}`f : R →+* S` preserves quasi-isomorphisms between
+K-flat cochain complexes of {lean}`R`-modules. -/
 instance quasiIso_complexBaseChange_map_of_isKFlat
     {K L : CochainComplex (ModuleCat.{u} R) ℤ} [K.IsKFlat] [L.IsKFlat]
     (φ : K ⟶ L) [QuasiIso φ] :
@@ -92,8 +98,8 @@ instance quasiIso_complexBaseChange_map_of_isKFlat
   exact (HomologicalComplex.quasiIso_map_iff_of_preservesHomology
     ((complexBaseChange f).map φ) (ModuleCat.restrictScalars.{u} f)).mp hRes
 
-/-- The K-flat localizer morphism on `CochainComplex (ModuleCat.{u} R) ℤ` derives degreewise scalar
-extension along `f : R →+* S` followed by `DerivedCategory.Q`. -/
+/-- The K-flat localizer morphism on {lean}`CochainComplex (ModuleCat.{u} R) ℤ` derives degreewise
+scalar extension along {lean}`f : R →+* S` followed by {name}`DerivedCategory.Q`. -/
 theorem localizerMorphism_derives_complexBaseChange
     [HasDerivedCategory.{w} (ModuleCat.{u} S)] :
     (CochainComplex.KFlat.localizerMorphism (ModuleCat.{u} R)).Derives
@@ -110,9 +116,9 @@ section DerivedExtendScalars
 
 variable {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S)
 
-/-- **Derived extension of scalars exists.** For `f : R →+* S`, degreewise scalar extension of
-cochain complexes followed by localization to `DerivedCategory (ModuleCat.{u} S)` admits a left
-derived functor with respect to quasi-isomorphisms of complexes of `R`-modules. -/
+/-- *Derived extension of scalars exists.* For {lean}`f : R →+* S`, degreewise scalar extension of
+cochain complexes followed by localization to {lean}`DerivedCategory (ModuleCat.{u} S)` admits a
+left derived functor with respect to quasi-isomorphisms of complexes of {lean}`R`-modules. -/
 theorem hasLeftDerivedFunctor_extendScalars [HasDerivedCategory.{w} (ModuleCat.{u} S)] :
     (complexBaseChange f ⋙ DerivedCategory.Q (C := ModuleCat.{u} S)).HasLeftDerivedFunctor
       (HomologicalComplex.quasiIso (ModuleCat.{u} R) (ComplexShape.up ℤ)) := by
@@ -121,15 +127,16 @@ theorem hasLeftDerivedFunctor_extendScalars [HasDerivedCategory.{w} (ModuleCat.{
 
 attribute [instance] hasLeftDerivedFunctor_extendScalars
 
-/-- The canonical left derived extension-of-scalars functor `- ⊗^L_R S` from
-`DerivedCategory (ModuleCat.{u} R)` to `DerivedCategory (ModuleCat.{u} S)`. -/
+/-- The canonical left derived extension-of-scalars functor $`- \otimes^L_R S` from
+{lean}`DerivedCategory (ModuleCat.{u} R)` to {lean}`DerivedCategory (ModuleCat.{u} S)`. -/
 def derivedExtendScalars [HasDerivedCategory.{w} (ModuleCat.{u} R)]
     [HasDerivedCategory.{w'} (ModuleCat.{u} S)] :
     DerivedCategory (ModuleCat.{u} R) ⥤ DerivedCategory (ModuleCat.{u} S) :=
   (complexBaseChange f ⋙ DerivedCategory.Q).totalLeftDerived
     DerivedCategory.Q (HomologicalComplex.quasiIso (ModuleCat.{u} R) (ComplexShape.up ℤ))
 
-/-- The canonical counit comparison `Q ⋙ derivedExtendScalars f ⟶ complexBaseChange f ⋙ Q`. -/
+/-- The canonical counit comparison
+{lean}`DerivedCategory.Q ⋙ derivedExtendScalars f ⟶ complexBaseChange f ⋙ DerivedCategory.Q`. -/
 def derivedExtendScalarsCounit [HasDerivedCategory.{w} (ModuleCat.{u} R)]
     [HasDerivedCategory.{w'} (ModuleCat.{u} S)] :
     DerivedCategory.Q ⋙ derivedExtendScalars f ⟶ complexBaseChange f ⋙ DerivedCategory.Q :=
@@ -143,8 +150,9 @@ instance instIsLeftDerivedFunctorDerivedExtendScalars
   dsimp only [derivedExtendScalars, derivedExtendScalarsCounit]
   infer_instance
 
-/-- On a K-flat complex `P` of `R`-modules, the comparison `α.app P` of any left derived
-extension-of-scalars functor `(G, α)` is an isomorphism in `DerivedCategory (ModuleCat.{u} S)`. -/
+/-- On a K-flat complex {lean}`P` of {lean}`R`-modules, the comparison {lean}`α.app P` of any left
+derived extension-of-scalars functor $`(G, \alpha)` is an isomorphism in
+{lean}`DerivedCategory (ModuleCat.{u} S)`. -/
 instance isIso_app_of_isKFlat_of_isLeftDerivedFunctor_extendScalars
     [HasDerivedCategory.{w} (ModuleCat.{u} R)] [HasDerivedCategory.{w'} (ModuleCat.{u} S)]
     (G : DerivedCategory (ModuleCat.{u} R) ⥤ DerivedCategory (ModuleCat.{u} S))
@@ -167,9 +175,9 @@ section DerivedAdjunction
 variable {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S)
   [HasDerivedCategory.{w} (ModuleCat.{u} R)] [HasDerivedCategory.{w'} (ModuleCat.{u} S)]
 
-/-- **Derived extension-restriction adjunction.** Any left derived functor `(G, α)` of degreewise
-scalar extension along `f : R →+* S` is left adjoint to
-`(ModuleCat.restrictScalars f).mapDerivedCategory`. -/
+/-- *Derived extension-restriction adjunction.* Any left derived functor $`(G, \alpha)` of
+degreewise scalar extension along {lean}`f : R →+* S` is left adjoint to
+{lean}`(ModuleCat.restrictScalars f).mapDerivedCategory`. -/
 def derivedExtendRestrictScalarsAdj
     (G : DerivedCategory (ModuleCat.{u} R) ⥤ DerivedCategory (ModuleCat.{u} S))
     (α : DerivedCategory.Q ⋙ G ⟶ complexBaseChange f ⋙ DerivedCategory.Q)
@@ -192,8 +200,8 @@ def derivedExtendRestrictScalarsAdj
   exact ((ModuleCat.extendRestrictScalarsAdj f).mapHomologicalComplex
     (ComplexShape.up ℤ)).derived W_R W_S α eR.inv
 
-/-- On a complex model `K`, the unit of `derivedExtendRestrictScalarsAdj` intertwines `α.app K`
-with the degreewise extension-restriction unit. -/
+/-- On a complex model {lean}`K`, the unit of {name}`derivedExtendRestrictScalarsAdj` intertwines
+{lean}`α.app K` with the degreewise extension-restriction unit. -/
 @[reassoc (attr := simp)]
 theorem derivedExtendRestrictScalarsAdj_unit_app_Q_comp
     (G : DerivedCategory (ModuleCat.{u} R) ⥤ DerivedCategory (ModuleCat.{u} S))
@@ -210,8 +218,9 @@ theorem derivedExtendRestrictScalarsAdj_unit_app_Q_comp
   dsimp [derivedExtendRestrictScalarsAdj]
   simp
 
-/-- On a complex model `M`, the counit of `derivedExtendRestrictScalarsAdj` intertwines
-`mapDerivedCategoryFactors.inv` with the degreewise extension-restriction counit. -/
+/-- On a complex model {lean}`M`, the counit of {name}`derivedExtendRestrictScalarsAdj` intertwines
+the {name}`CategoryTheory.Iso.inv` of {name}`CategoryTheory.Functor.mapDerivedCategoryFactors` with
+the degreewise extension-restriction counit. -/
 @[reassoc (attr := simp)]
 theorem map_derivedExtendRestrictScalarsAdj_counit_app_Q
     (G : DerivedCategory (ModuleCat.{u} R) ⥤ DerivedCategory (ModuleCat.{u} S))
@@ -232,9 +241,9 @@ instance instIsLeftAdjointDerivedExtendScalars :
   (derivedExtendRestrictScalarsAdj f (derivedExtendScalars f)
     (derivedExtendScalarsCounit f)).isLeftAdjoint
 
-/-- **Derived extension of scalars is left adjoint to restriction of scalars.** Any left derived
-functor `(G, α)` of degreewise scalar extension along `f : R →+* S` admits an adjunction with
-`(ModuleCat.restrictScalars f).mapDerivedCategory`. -/
+/-- *Derived extension of scalars is left adjoint to restriction of scalars.* Any left derived
+functor $`(G, \alpha)` of degreewise scalar extension along {lean}`f : R →+* S` admits an adjunction
+with {lean}`(ModuleCat.restrictScalars f).mapDerivedCategory`. -/
 theorem nonempty_derivedExtendRestrictScalarsAdj
     (G : DerivedCategory (ModuleCat.{u} R) ⥤ DerivedCategory (ModuleCat.{u} S))
     (α : DerivedCategory.Q ⋙ G ⟶ complexBaseChange f ⋙ DerivedCategory.Q)
@@ -258,9 +267,9 @@ variable {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S) {H : Type*} [C
   (hF : (quasiIso (ModuleCat.{u} S) (.up ℤ)).IsInvertedBy F)
 
 include hF in
-/-- The K-flat left derivability structure on `R`-module complexes derives the postcomposition of
-`TauCeti.complexBaseChange f` with any functor `F` that inverts quasi-isomorphisms of `S`-module
-complexes. -/
+/-- The K-flat left derivability structure on {lean}`R`-module complexes derives the postcomposition
+of {forward}`TauCeti.complexBaseChange` applied to $`f` with any functor {lean}`F` that inverts
+quasi-isomorphisms of {lean}`S`-module complexes. -/
 theorem derives_extendScalars_of_inverts :
     (CochainComplex.KFlat.localizerMorphism (ModuleCat.{u} R)).Derives
       (complexBaseChange f ⋙ F) := by
@@ -271,9 +280,9 @@ theorem derives_extendScalars_of_inverts :
   exact hF _ ((mem_quasiIso_iff _).2 (quasiIso_complexBaseChange_map_of_isKFlat f g.hom))
 
 include hF in
-/-- Postcomposing `TauCeti.complexBaseChange f` with any functor `F` that inverts
-quasi-isomorphisms of `S`-module complexes yields a functor admitting a left derived functor with
-respect to quasi-isomorphisms of `R`-module complexes. -/
+/-- Postcomposing {lean}`TauCeti.complexBaseChange f` with any functor {lean}`F` that inverts
+quasi-isomorphisms of {lean}`S`-module complexes yields a functor admitting a left derived functor
+with respect to quasi-isomorphisms of {lean}`R`-module complexes. -/
 theorem hasLeftDerivedFunctor_extendScalars_of_inverts :
     (complexBaseChange f ⋙ F).HasLeftDerivedFunctor (quasiIso (ModuleCat.{u} R) (.up ℤ)) := by
   have := (derives_extendScalars_of_inverts f F hF).hasPointwiseLeftDerivedFunctor
@@ -286,9 +295,10 @@ variable {D : Type*} [Category* D] {L : CochainComplex (ModuleCat.{u} R) ℤ ⥤
   (α : L ⋙ LF ⟶ complexBaseChange f ⋙ F)
 
 include hF in
-/-- When `F` inverts quasi-isomorphisms of `S`-module complexes, a pair `(LF, α)` is a left derived
-functor of `TauCeti.complexBaseChange f ⋙ F` if and only if `α.app P` is an isomorphism for every
-K-flat complex `P` of `R`-modules. -/
+/-- When {lean}`F` inverts quasi-isomorphisms of {lean}`S`-module complexes, a pair {lean}`(LF, α)`
+is a left derived functor of {lean}`TauCeti.complexBaseChange f ⋙ F` if and only if
+{name}`CategoryTheory.NatTrans.app` of {lean}`α` at $`P` is an isomorphism for every K-flat complex
+$`P` of {lean}`R`-modules. -/
 theorem isLeftDerivedFunctor_extendScalars_iff_isIso :
     LF.IsLeftDerivedFunctor α (quasiIso (ModuleCat.{u} R) (.up ℤ)) ↔
       ∀ (P : CochainComplex (ModuleCat.{u} R) ℤ) [P.IsKFlat], IsIso (α.app P) := by
@@ -298,18 +308,18 @@ theorem isLeftDerivedFunctor_extendScalars_iff_isIso :
     fun h ⟨P, hP⟩ ↦ @h P ((CochainComplex.kFlat_iff P).1 hP)⟩
 
 include hF in
-/-- When `F` inverts quasi-isomorphisms of `S`-module complexes, any left derived functor `(LF, α)`
-of `TauCeti.complexBaseChange f ⋙ F` is computed by termwise scalar extension on K-flat
-complexes. -/
+/-- When {lean}`F` inverts quasi-isomorphisms of {lean}`S`-module complexes, any left derived
+functor {lean}`(LF, α)` of {lean}`TauCeti.complexBaseChange f ⋙ F` is computed by termwise scalar
+extension on K-flat complexes. -/
 theorem isIso_app_of_isLeftDerivedFunctor_extendScalars_of_isKFlat
     [LF.IsLeftDerivedFunctor α (quasiIso (ModuleCat.{u} R) (.up ℤ))]
     (P : CochainComplex (ModuleCat.{u} R) ℤ) [P.IsKFlat] : IsIso (α.app P) :=
   (isLeftDerivedFunctor_extendScalars_iff_isIso f F hF α).1 inferInstance P
 
 include hF in
-/-- When `F` inverts quasi-isomorphisms of `S`-module complexes, any left derived functor `(LF, α)`
-of `TauCeti.complexBaseChange f ⋙ F` is computed by termwise scalar extension on bounded-above
-complexes of flat `R`-modules. -/
+/-- When {lean}`F` inverts quasi-isomorphisms of {lean}`S`-module complexes, any left derived
+functor {lean}`(LF, α)` of {lean}`TauCeti.complexBaseChange f ⋙ F` is computed by termwise scalar
+extension on bounded-above complexes of flat {lean}`R`-modules. -/
 theorem isIso_app_of_isLeftDerivedFunctor_extendScalars_of_boundedAbove_flat
     [LF.IsLeftDerivedFunctor α (quasiIso (ModuleCat.{u} R) (.up ℤ))]
     (P : CochainComplex (ModuleCat.{u} R) ℤ) (b : ℤ) [P.IsStrictlyLE b]
@@ -318,10 +328,10 @@ theorem isIso_app_of_isLeftDerivedFunctor_extendScalars_of_boundedAbove_flat
   isIso_app_of_isLeftDerivedFunctor_extendScalars_of_isKFlat f F hF α P
 
 include hF in
-/-- **Left derived scalar extension is absolute.** When `F` inverts quasi-isomorphisms of `S`-module
-complexes, postcomposing any left derived functor `(LF, α)` of `TauCeti.complexBaseChange f ⋙ F`
-with an arbitrary functor `M : H ⥤ E` yields a left derived functor of
-`TauCeti.complexBaseChange f ⋙ (F ⋙ M)`. -/
+/-- *Left derived scalar extension is absolute.* When {lean}`F` inverts quasi-isomorphisms of
+{lean}`S`-module complexes, postcomposing any left derived functor {lean}`(LF, α)` of
+{lean}`TauCeti.complexBaseChange f ⋙ F` with an arbitrary functor {lean}`M : H ⥤ E` yields a left
+derived functor of {lean}`TauCeti.complexBaseChange f ⋙ (F ⋙ M)`. -/
 theorem isLeftDerivedFunctor_comp_of_isLeftDerivedFunctor_extendScalars
     {E : Type*} [Category* E] (M : H ⥤ E)
     [LF.IsLeftDerivedFunctor α (quasiIso (ModuleCat.{u} R) (.up ℤ))] :
@@ -338,30 +348,31 @@ section Canonical
 variable {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S)
   [HasDerivedCategory.{w} (ModuleCat.{u} R)] [HasDerivedCategory.{w'} (ModuleCat.{u} S)]
 
-/-- The object isomorphism `(derivedExtendScalars f).obj (DerivedCategory.Q.obj P) ≅
-DerivedCategory.Q.obj ((complexBaseChange f).obj P)` induced by `derivedExtendScalarsCounit f` at a
-K-flat complex `P` of `R`-modules. -/
+/-- The object isomorphism
+{lean}`(derivedExtendScalars f).obj (DerivedCategory.Q.obj P) ≅ DerivedCategory.Q.obj ((complexBaseChange f).obj P)`
+induced by {lean}`derivedExtendScalarsCounit f` at a K-flat complex {lean}`P` of {lean}`R`-modules.
+-/
 def derivedExtendScalarsKFlatIso (P : CochainComplex (ModuleCat.{u} R) ℤ) [P.IsKFlat] :
     (derivedExtendScalars.{u, w, w'} f).obj (DerivedCategory.Q.obj P) ≅
       DerivedCategory.Q.obj ((complexBaseChange f).obj P) :=
   asIso ((derivedExtendScalarsCounit f).app P)
 
-/-- The forward morphism of `derivedExtendScalarsKFlatIso` is the counit component. -/
+/-- The forward morphism of {name}`derivedExtendScalarsKFlatIso` is the counit component. -/
 @[simp]
 lemma derivedExtendScalarsKFlatIso_hom (P : CochainComplex (ModuleCat.{u} R) ℤ) [P.IsKFlat] :
     (derivedExtendScalarsKFlatIso.{u, w, w'} f P).hom = (derivedExtendScalarsCounit f).app P :=
   (rfl)
 
-/-- The inverse morphism of `derivedExtendScalarsKFlatIso` is the categorical inverse of the counit
-component. -/
+/-- The inverse morphism of {name}`derivedExtendScalarsKFlatIso` is the categorical inverse of the
+counit component. -/
 @[simp]
 lemma derivedExtendScalarsKFlatIso_inv (P : CochainComplex (ModuleCat.{u} R) ℤ) [P.IsKFlat] :
     (derivedExtendScalarsKFlatIso.{u, w, w'} f P).inv =
       inv ((derivedExtendScalarsCounit f).app P) := (rfl)
 
-/-- **Derived extension of scalars of a flat module.** For a flat `R`-module `M` placed in degree
-zero, the derived extension of scalars `M ⊗^L_R S` is the ordinary extension of scalars
-`S ⊗_R M` placed in degree zero, since `M` in degree zero is K-flat. -/
+/-- *Derived extension of scalars of a flat module.* For a flat {lean}`R`-module {lean}`M` placed in
+degree zero, the derived extension of scalars $`M \otimes^L_R S` is the ordinary extension of
+scalars $`S \otimes_R M` placed in degree zero, since {lean}`M` in degree zero is K-flat. -/
 def derivedExtendScalarsSingleIso (M : ModuleCat.{u} R) [Module.Flat R M] :
     (derivedExtendScalars.{u, w, w'} f).obj ((DerivedCategory.singleFunctor _ 0).obj M) ≅
       (DerivedCategory.singleFunctor _ 0).obj ((ModuleCat.extendScalars f).obj M) :=
@@ -372,14 +383,14 @@ def derivedExtendScalarsSingleIso (M : ModuleCat.{u} R) [Module.Flat R M] :
     ((DerivedCategory.singleFunctorIsoCompQ _ 0).app _).symm
 
 /-- The canonical adjunction
-`derivedExtendScalars f ⊣ (ModuleCat.restrictScalars f).mapDerivedCategory` between derived
+{lean}`derivedExtendScalars f ⊣ (ModuleCat.restrictScalars f).mapDerivedCategory` between derived
 extension and derived restriction of scalars. -/
 def derivedExtendScalarsAdj :
     derivedExtendScalars.{u, w, w'} f ⊣ (ModuleCat.restrictScalars.{u} f).mapDerivedCategory :=
   derivedExtendRestrictScalarsAdj f (derivedExtendScalars f) (derivedExtendScalarsCounit f)
 
-/-- The unit of `derivedExtendScalarsAdj` intertwines `derivedExtendScalarsCounit` with the
-degreewise unit of `ModuleCat.extendRestrictScalarsAdj f`. -/
+/-- The unit of {name}`derivedExtendScalarsAdj` intertwines {name}`derivedExtendScalarsCounit` with
+the degreewise unit of {lean}`ModuleCat.extendRestrictScalarsAdj f`. -/
 @[reassoc (attr := simp)]
 lemma derivedExtendScalarsAdj_unit_app_comp (K : CochainComplex (ModuleCat.{u} R) ℤ) :
     (derivedExtendScalarsAdj.{u, w, w'} f).unit.app (DerivedCategory.Q.obj K) ≫
@@ -392,8 +403,8 @@ lemma derivedExtendScalarsAdj_unit_app_comp (K : CochainComplex (ModuleCat.{u} R
   derivedExtendRestrictScalarsAdj_unit_app_Q_comp f (derivedExtendScalars f)
     (derivedExtendScalarsCounit f) K
 
-/-- The counit of `derivedExtendScalarsAdj` intertwines `derivedExtendScalarsCounit` with the
-degreewise counit of `ModuleCat.extendRestrictScalarsAdj f`. -/
+/-- The counit of {name}`derivedExtendScalarsAdj` intertwines {name}`derivedExtendScalarsCounit`
+with the degreewise counit of {lean}`ModuleCat.extendRestrictScalarsAdj f`. -/
 @[reassoc (attr := simp)]
 lemma map_comp_derivedExtendScalarsAdj_counit_app (M : CochainComplex (ModuleCat.{u} S) ℤ) :
     (derivedExtendScalars.{u, w, w'} f).map

@@ -6,18 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.HomotopyCategory.MappingCocone.Relative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The product model of the mapping cocone
 
-`CochainComplex.mappingCocone.prodModel` has literal product terms
-`A.X i × B.X (i + -1)`, for constructions that need elements as pairs, such as
-componentwise maps between coefficient fibre complexes. Its differential is transported from
-`mappingCocone f` via `relativeCoordinates`. In `prodModelCoordinates` it is
-`(a, b) ↦ (d a, f a - d b)`, with the second output reindexed to degree `(i + 1) + -1`
-(`prodModelCoordinates_d`).
-`CochainComplex.mappingCocone.prodModelIsoMappingCocone` transfers results for
-Mathlib’s shifted mapping cone to this product model.
+{forward}`CochainComplex.mappingCocone.prodModel` has literal product terms
+$`A^i \times B^{i + -1}`, for constructions that need elements as pairs, such as componentwise maps
+between coefficient fibre complexes. Its differential is transported from
+$`\operatorname{mappingCocone}(f)` via
+{name (full := CochainComplex.mappingCocone.relativeCoordinates)}`relativeCoordinates`. In
+{forward (full := CochainComplex.mappingCocone.prodModelCoordinates)}`prodModelCoordinates` it is
+$`(a, b) \mapsto (d a, f a - d b)`, with the second output reindexed to degree $`(i + 1) + -1`
+({forward (full := CochainComplex.mappingCocone.prodModelCoordinates_d)}`prodModelCoordinates_d`).
+{forward}`CochainComplex.mappingCocone.prodModelIsoMappingCocone` transfers results for Mathlib’s
+shifted mapping cone to this product model.
 -/
 
 public section
@@ -30,8 +35,8 @@ universe u v
 
 variable {R : Type u} [Ring R] {A B : CochainComplex (ModuleCat.{v} R) ℤ} (f : A ⟶ B)
 
-/-- The product model of the mapping cocone, with terms `A.X i × B.X (i + -1)` and
-differential transported from `mappingCocone f` in relative coordinates. -/
+/-- The product model of the mapping cocone, with terms {lean}`fun i : ℤ => A.X i × B.X (i + -1)`
+and differential transported from {lean}`mappingCocone f` in relative coordinates. -/
 noncomputable def prodModel : CochainComplex (ModuleCat.{v} R) ℤ :=
   CochainComplex.of (fun i ↦ ModuleCat.of R (A.X i × B.X (i + -1)))
     (fun i ↦ (relativeCoordinates f i (i + -1) rfl).toModuleIso.inv ≫
@@ -42,17 +47,17 @@ noncomputable def prodModel : CochainComplex (ModuleCat.{v} R) ℤ :=
       simp only [Category.assoc, Iso.hom_inv_id_assoc, d_comp_d_assoc, Limits.zero_comp,
         Limits.comp_zero])
 
-/-- The degree `i` term of `prodModel f` is the product of the source at `i`
-and the target at `i + -1`. -/
+/-- The degree {lean}`i` term of {lean}`prodModel f` is the product of the source at {lean}`i`
+and the target at $`i + -1`. -/
 @[simp]
 theorem prodModel_X (i : ℤ) : (prodModel f).X i = ModuleCat.of R (A.X i × B.X (i + -1)) := by
   rw [prodModel]
 
-/-- Identify the degree `i` term of the product model with its pair of cochain coordinates. -/
+/-- Identify the degree {lean}`i` term of the product model with its pair of cochain coordinates. -/
 noncomputable def prodModelCoordinates (i : ℤ) : (prodModel f).X i ≃ₗ[R] A.X i × B.X (i + -1) :=
   (eqToIso (prodModel_X f i)).toLinearEquiv
 
-/-- The product model is isomorphic to `mappingCocone f` via inverse relative coordinates
+/-- The product model is isomorphic to {lean}`mappingCocone f` via inverse relative coordinates
 in each degree. -/
 noncomputable def prodModelIsoMappingCocone : prodModel f ≅ mappingCocone f :=
   let e (i : ℤ) := (relativeCoordinates f i (i + -1) rfl).toModuleIso
@@ -96,8 +101,8 @@ theorem prodModelIsoMappingCocone_inv_f_apply (i : ℤ) (y : (mappingCocone f).X
   rw [prodModelIsoMappingCocone_hom_f_apply] at hy
   exact (LinearEquiv.symm_apply_eq _).mp hy
 
-/-- In product coordinates the differential is `(a, b) ↦ (d a, f a - d b)`,
-with the second output reindexed to `(i + 1) + -1`. -/
+/-- In product coordinates the differential is $`(a, b) \mapsto (d a, f a - d b)`,
+with the second output reindexed to $`(i + 1) + -1`. -/
 theorem prodModelCoordinates_d (i : ℤ) (x : (prodModel f).X i) :
     prodModelCoordinates f (i + 1) ((prodModel f).d i (i + 1) x) =
       (A.d i (i + 1) (prodModelCoordinates f i x).1,
@@ -125,7 +130,7 @@ theorem prodModelCoordinates_d (i : ℤ) (x : (prodModel f).X i) :
       simp only [z, relativeCoordinates_d f i (i + -1) rfl, hy, Prod.map_apply, id_eq]
 
 /-- The differential of a pair inserted into the product model, with the second coordinate
-reindexed to degree `(i + 1) + -1`. -/
+reindexed to degree $`(i + 1) + -1`. -/
 @[simp]
 theorem d_prodModelCoordinates_symm (i : ℤ) (x : A.X i × B.X (i + -1)) :
     (prodModel f).d i (i + 1) ((prodModelCoordinates f i).symm x) =
@@ -144,7 +149,7 @@ theorem prodModelCoordinates_d_fst (i : ℤ) (x : (prodModel f).X i) :
   congrArg Prod.fst (prodModelCoordinates_d f i x)
 
 /-- On the second coordinate, the product-model differential is the image of the first
-coordinate minus the target differential of the second, reindexed to degree `(i + 1) + -1`. -/
+coordinate minus the target differential of the second, reindexed to degree $`(i + 1) + -1`. -/
 @[simp]
 theorem prodModelCoordinates_d_snd (i : ℤ) (x : (prodModel f).X i) :
     (prodModelCoordinates f (i + 1) ((prodModel f).d i (i + 1) x)).2 =

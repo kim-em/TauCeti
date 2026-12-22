@@ -9,31 +9,42 @@ public import Mathlib.CategoryTheory.Linear.Yoneda
 public import TauCeti.Algebra.Homology.CochainComplex.TensorUnit
 public import TauCeti.Algebra.Homology.InternalHomComplex.Basic
 public import TauCeti.Algebra.Homology.LinearHomComplex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The internal Hom complex represents the Hom complex
 
-Let `C` be a closed monoidal preadditive category with countable products. Applying the functor
-`Hom(T, -)` degreewise to the internal Hom complex `𝓗om^•(K, L)` gives Mathlib's Hom complex of
-`K ⊗ T` and `L` (`CochainComplex.linearCoyonedaInternalHomComplexIso`). For the monoidal unit
-`T = 𝟙_ C` this identifies the "global sections" `Hom(𝟙, 𝓗om^•(K, L))` of the internal Hom
-complex with the Hom complex `CochainComplex.linearHomComplex ℤ K L`
-(`CochainComplex.globalSectionsInternalHomComplexIso`). When `C` is the category of
-`𝒪_X`-modules on a scheme `X`, `Hom(𝒪_X, M)` is the module of global sections of `M`
-(Mathlib's `SheafOfModules.unitHomEquiv`), so this is the statement that the global sections of
-the Hom complex of complexes of `𝒪_X`-modules of [Stacks, Section 20.41 (0A8K)] form the Hom
-complex of complexes of abelian groups.
+Let $`C` be a closed monoidal preadditive category with countable products. Applying the functor
+$`\operatorname{Hom}(T, -)` degreewise to the internal Hom complex $`\mathcal{H}om^{\bullet}(K, L)`
+gives Mathlib's Hom complex of $`K \otimes T` and $`L`
+({forward}`CochainComplex.linearCoyonedaInternalHomComplexIso`). For the monoidal unit $`T = 𝟙_C`
+this identifies the "global sections"
+$`\operatorname{Hom}(\mathbb{1}, \mathcal{H}om^{\bullet}(K, L))` of the internal Hom complex with
+the Hom complex {name}`CochainComplex.linearHomComplex` ℤ K L
+({forward}`CochainComplex.globalSectionsInternalHomComplexIso`). When $`C` is the category of
+$`\mathcal{O}_X`-modules on a scheme $`X`, $`\operatorname{Hom}(\mathcal{O}_X, M)` is the module of
+global sections of $`M` (Mathlib's
+{name (scope := "Mathlib.Algebra.Category.ModuleCat.Sheaf")}`SheafOfModules.unitHomEquiv`), so this
+is the statement that the global sections of the Hom complex of complexes of
+$`\mathcal{O}_X`-modules of \[Stacks, Section 20.41 (0A8K)\] form the Hom complex of complexes of
+abelian groups.
 
-The internal Hom complex out of the unit placed in degree `0` is the target complex:
-`𝓗om^•(𝟙[0], L) ≅ L` (`CochainComplex.internalHomComplexSingleUnitIso`).
+The internal Hom complex out of the unit placed in degree $`0` is the target complex:
+$`\mathcal{H}om^{\bullet}(\mathbb{1}[0], L) \cong L`
+({forward}`CochainComplex.internalHomComplexSingleUnitIso`).
 
 ## Main definitions
 
-* `CochainComplex.linearCoyonedaInternalHomComplexIso`: `Hom(T, 𝓗om^•(K, L))` is the Hom complex
-  of `K ⊗ T` and `L`.
-* `CochainComplex.globalSectionsInternalHomComplexIso`: `Hom(𝟙, 𝓗om^•(K, L))` is the Hom complex
-  of `K` and `L`.
-* `CochainComplex.internalHomComplexSingleUnitIso`: `𝓗om^•(𝟙[0], L) ≅ L`.
+* {forward}`CochainComplex.linearCoyonedaInternalHomComplexIso`:
+  $`\operatorname{Hom}(T, \mathcal{H}om^{\bullet}(K, L))` is the Hom complex of $`K \otimes T` and
+  $`L`.
+* {forward}`CochainComplex.globalSectionsInternalHomComplexIso`:
+  $`\operatorname{Hom}(\mathbb{1}, \mathcal{H}om^{\bullet}(K, L))` is the Hom complex of $`K` and
+  $`L`.
+* {forward}`CochainComplex.internalHomComplexSingleUnitIso`:
+  $`\mathcal{H}om^{\bullet}(\mathbb{1}[0], L) \cong L`.
 
 ## References
 
@@ -57,8 +68,9 @@ section Coyoneda
 
 variable (K L : CochainComplex C ℤ) (T : C)
 
-/-- Applying `Hom(T, -)` degreewise to the internal Hom complex `𝓗om^•(K, L)` gives the Hom
-complex of `K ⊗ T` and `L`; in degree `n` this is `CochainComplex.internalHomComplexHomEquiv`. -/
+/-- Applying $`\operatorname{Hom}(T, -)` degreewise to the internal Hom complex
+$`\mathcal{H}om^{\bullet}(K, L)` gives the Hom complex of $`K \otimes T` and {lean}`L`; in degree
+$`n` this is {name}`CochainComplex.internalHomComplexHomEquiv`. -/
 def linearCoyonedaInternalHomComplexIso :
     (((linearCoyoneda ℤ C).obj (op T)).mapHomologicalComplex _).obj (internalHomComplex K L) ≅
       linearHomComplex ℤ (((tensorRight T).mapHomologicalComplex _).obj K) L :=
@@ -68,7 +80,7 @@ def linearCoyonedaInternalHomComplexIso :
       ext φ
       exact (internalHomComplexHomEquiv_comp_d φ m).symm)
 
-/-- The forward component of `linearCoyonedaInternalHomComplexIso` sends a morphism to its
+/-- The forward component of {name}`linearCoyonedaInternalHomComplexIso` sends a morphism to its
 cochain. -/
 lemma linearCoyonedaInternalHomComplexIso_hom_f_apply (n : ℤ)
     (φ : T ⟶ (internalHomComplex K L).X n) :
@@ -82,15 +94,18 @@ section Unit
 
 variable (K L : CochainComplex C ℤ)
 
-/-- The global sections `Hom(𝟙, 𝓗om^•(K, L))` of the internal Hom complex are the Hom complex of
-`K` and `L`: a morphism `𝟙 ⟶ 𝓗om^n(K, L)` is a degree `n` cochain `K ≅ K ⊗ 𝟙 ⟶ L`. -/
+/-- The global sections $`\operatorname{Hom}(\mathbb{1}, \mathcal{H}om^{\bullet}(K, L))` of the
+internal Hom complex are the Hom complex of {lean}`K` and {lean}`L`: a morphism
+$`\mathbb{1} \longrightarrow \mathcal{H}om^{n}(K, L)` is a degree $`n` cochain
+$`K \cong K \otimes 𝟙 \longrightarrow L`. -/
 def globalSectionsInternalHomComplexIso :
     (((linearCoyoneda ℤ C).obj (op (𝟙_ C))).mapHomologicalComplex _).obj
         (internalHomComplex K L) ≅ linearHomComplex ℤ K L :=
   linearCoyonedaInternalHomComplexIso K L (𝟙_ C) ≪≫
     ((TauCeti.linearHomComplexFunctor ℤ).mapIso (tensorRightUnitIso K).symm.op).app L
 
-/-- The cochain attached to a global section `𝟙 ⟶ 𝓗om^n(K, L)`. -/
+/-- The cochain attached to a global section $`\mathbb{1} \longrightarrow \mathcal{H}om^{n}(K, L)`.
+-/
 lemma globalSectionsInternalHomComplexIso_hom_f_apply (n : ℤ)
     (φ : 𝟙_ C ⟶ (internalHomComplex K L).X n) :
     (dsimp% ((globalSectionsInternalHomComplexIso K L).hom.f n).hom φ) =
@@ -105,7 +120,8 @@ section Single
 
 variable [HasZeroObject C] (L : CochainComplex C ℤ)
 
-/-- Morphisms `T ⟶ 𝓗om^n(𝟙[0], L)` are morphisms `T ⟶ L^n`. -/
+/-- Morphisms $`T \longrightarrow \mathcal{H}om^{n}(\mathbb{1}[0], L)` are morphisms
+$`T \longrightarrow L^n`. -/
 private def singleUnitHomEquiv (T : C) (n : ℤ) :
     (T ⟶ (internalHomComplex ((singleFunctor C 0).obj (𝟙_ C)) L).X n) ≃+ (T ⟶ L.X n) :=
   ((internalHomComplexHomEquiv _ L T n).trans
@@ -158,8 +174,8 @@ private lemma singleUnitHomEquiv_comp_d {T : C} {n : ℤ}
   rw [internalHomComplexHomEquiv_comp_d, ← δ_ofHom_comp, ← hf,
     Cochain.δ_fromSingleMk f (zero_add n) m m (zero_add m), Cochain.fromSingleEquiv_fromSingleMk]
 
-/-- The degree `n` term of `𝓗om^•(𝟙[0], L)` is `L^n`, by the Yoneda lemma applied to
-`singleUnitHomEquiv`. -/
+/-- The degree {lean}`n` term of $`\mathcal{H}om^{\bullet}(\mathbb{1}[0], L)` is $`L^n`, by the
+Yoneda lemma applied to {name}`singleUnitHomEquiv`. -/
 private def singleUnitXIso (n : ℤ) :
     (internalHomComplex ((singleFunctor C 0).obj (𝟙_ C)) L).X n ≅ L.X n :=
   Yoneda.ext _ _ (fun φ ↦ singleUnitHomEquiv L _ n φ) (fun ψ ↦ (singleUnitHomEquiv L _ n).symm ψ)
@@ -173,9 +189,10 @@ private lemma comp_singleUnitXIso_hom {T : C} {n : ℤ}
   have h : (singleUnitXIso L n).hom = singleUnitHomEquiv L _ n (𝟙 _) := rfl
   rw [h, ← singleUnitHomEquiv_comp, Category.comp_id]
 
-/-- The internal Hom complex out of the monoidal unit placed in degree `0` is the target:
-`𝓗om^•(𝟙[0], L) ≅ L`. In degree `n` a morphism `T ⟶ 𝓗om^n(𝟙[0], L)` is a degree `n` cochain
-`𝟙[0] ⊗ T ≅ T[0] ⟶ L`, that is, a morphism `T ⟶ L^n`. -/
+/-- The internal Hom complex out of the monoidal unit placed in degree $`0` is the target:
+$`\mathcal{H}om^{\bullet}(\mathbb{1}[0], L) \cong L`. In degree $`n` a morphism
+$`T \longrightarrow \mathcal{H}om^{n}(\mathbb{1}[0], L)` is a degree $`n` cochain
+$`𝟙[0] \otimes T \cong T[0] \longrightarrow L`, that is, a morphism $`T \longrightarrow L^n`. -/
 def internalHomComplexSingleUnitIso :
     internalHomComplex ((singleFunctor C 0).obj (𝟙_ C)) L ≅ L :=
   HomologicalComplex.Hom.isoOfComponents (singleUnitXIso L)
@@ -183,9 +200,10 @@ def internalHomComplexSingleUnitIso :
       rw [comp_singleUnitXIso_hom, ← Category.id_comp (singleUnitXIso L n).hom,
         comp_singleUnitXIso_hom, ← singleUnitHomEquiv_comp_d, Category.id_comp])
 
-/-- The isomorphism `𝓗om^•(𝟙[0], L) ≅ L` sends a morphism `T ⟶ 𝓗om^n(𝟙[0], L)` to the degree `0`
-component `T ≅ 𝟙 ⊗ T ⟶ L^n` of its cochain, where `𝟙` is identified with the degree `0` term of
-`𝟙[0]`. -/
+/-- The isomorphism $`\mathcal{H}om^{\bullet}(\mathbb{1}[0], L) \cong L` sends a morphism
+$`T \longrightarrow \mathcal{H}om^{n}(\mathbb{1}[0], L)` to the degree $`0` component
+$`T \cong 𝟙 \otimes T \longrightarrow L^n` of its cochain, where $`𝟙` is identified with the degree
+$`0` term of $`𝟙[0]`. -/
 lemma comp_internalHomComplexSingleUnitIso_hom_f {T : C} {n : ℤ}
     (φ : T ⟶ (internalHomComplex ((singleFunctor C 0).obj (𝟙_ C)) L).X n) :
     φ ≫ (internalHomComplexSingleUnitIso L).hom.f n =

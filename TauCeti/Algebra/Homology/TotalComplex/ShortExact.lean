@@ -7,20 +7,23 @@ module
 
 public import TauCeti.Algebra.Homology.TotalComplex.AcyclicAssembly
 public import TauCeti.CategoryTheory.GradedObject.Monoidal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Short exact sequences of total complexes under exact coproducts
 
-In degree `n` the total complex of a double complex is the coproduct of its terms on the
-antidiagonal `n`. When coproducts of the shape of every antidiagonal are exact, as in a category
+In degree $`n` the total complex of a double complex is the coproduct of its terms on the
+antidiagonal $`n`. When coproducts of the shape of every antidiagonal are exact, as in a category
 of modules, a short complex of double complexes which is short exact in each bidegree therefore
 induces a short exact sequence of total complexes
-(`HomologicalComplex₂.totalShortComplex_shortExact_of_hasExactColimitsOfShape`).
+({forward}`HomologicalComplex₂.totalShortComplex_shortExact_of_hasExactColimitsOfShape`).
 
-This complements `HomologicalComplex₂.totalShortComplex_shortExact`, which needs no exactness of
-coproducts but asks for a splitting in each bidegree. Exactness of the coproducts cannot be
+This complements {name}`HomologicalComplex₂.totalShortComplex_shortExact`, which needs no exactness
+of coproducts but asks for a splitting in each bidegree. Exactness of the coproducts cannot be
 dropped when antidiagonals are infinite: for double complexes with zero differentials concentrated
-on the antidiagonal `0`, the degree `0` map of total complexes is the coproduct of the maps in the
+on the antidiagonal $`0`, the degree $`0` map of total complexes is the coproduct of the maps in the
 separate bidegrees, and in an abelian category whose countable coproducts are not exact some such
 coproduct of monomorphisms is not a monomorphism.
 -/

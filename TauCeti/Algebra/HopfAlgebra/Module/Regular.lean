@@ -7,34 +7,38 @@ module
 
 public import TauCeti.Algebra.Bialgebra.Module.TensorProduct
 public import TauCeti.Algebra.HopfAlgebra.Cancellation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Untwisting coproduct tensor products with the regular module
 
-Let `H` be a Hopf algebra over a commutative semiring `R`. For an `H`-module `M`, the coproduct
-tensor product `H ⊗ M`, on which `h` acts by `∑ h₁ a ⊗ h₂ m`, is isomorphic to the
-tensor product `H ⊗[R] M` on which `H` acts on the left factor alone
-(`TauCeti.BialgebraModule.regularTensorEquiv`). The isomorphism sends `a ⊗ m` to
-`∑ a₁ ⊗ S(a₂) m`, and its inverse sends `a ⊗ m` to `a • (1 ⊗ m) = ∑ a₁ ⊗ a₂ m`. When the
-antipode is bijective, the same holds with `H` on the right
-(`TauCeti.BialgebraModule.tensorRegularEquiv`): `m ⊗ a ↦ ∑ a₂ ⊗ S⁻¹(a₁) m`.
+Let $`H` be a Hopf algebra over a commutative semiring $`R`. For an $`H`-module $`M`, the coproduct
+tensor product $`H \otimes M`, on which $`h` acts by $`\sum h_1 a \otimes h_2 m`, is isomorphic to
+the tensor product $`H \otimes_{R} M` on which $`H` acts on the left factor alone
+({forward}`TauCeti.BialgebraModule.regularTensorEquiv`). The isomorphism sends $`a \otimes m` to
+$`\sum a_1 \otimes S(a_2) m`, and its inverse sends $`a \otimes m` to
+$`a \cdot (1 \otimes m) = \sum a_1 \otimes a_2 m`. When the antipode is bijective, the same holds
+with $`H` on the right ({forward}`TauCeti.BialgebraModule.tensorRegularEquiv`):
+$`m \otimes a \mapsto \sum a_2 \otimes S^{-1}(a_1) m`.
 
-Both inverse laws are the cancellation equivalences of `H ⊗[R] H`
-(`TauCeti.HopfAlgebra.comulMulRightEquiv` and `TauCeti.HopfAlgebra.comulMulLeftEquiv`), pushed
-forward along the orbit map `b ↦ b • m` of each `m : M`.
+Both inverse laws are the cancellation equivalences of $`H \otimes_{R} H`
+({name}`TauCeti.HopfAlgebra.comulMulRightEquiv` and {name}`TauCeti.HopfAlgebra.comulMulLeftEquiv`),
+pushed forward along the orbit map $`b \mapsto b \cdot m` of each $`m : M`.
 
 ## Main declarations
 
-* `TauCeti.BialgebraModule.regularTensorEquiv`: `H ⊗ M`, with the coproduct action, is
-  isomorphic to `H ⊗[R] M` with the action on the left factor.
-* `TauCeti.BialgebraModule.tensorRegularEquiv`: for a bijective antipode, `M ⊗ H`, with the
-  coproduct action, is isomorphic to `H ⊗[R] M` with the action on the left factor.
+* {forward}`TauCeti.BialgebraModule.regularTensorEquiv`: $`H \otimes M`, with the coproduct action,
+  is isomorphic to $`H \otimes_{R} M` with the action on the left factor.
+* {forward}`TauCeti.BialgebraModule.tensorRegularEquiv`: for a bijective antipode, $`M \otimes H`,
+  with the coproduct action, is isomorphic to $`H \otimes_{R} M` with the action on the left factor.
 
 ## References
 
-* M. Khovanov, *Hopfological algebra and categorification at a root of unity: the first steps*,
+* M. Khovanov, _Hopfological algebra and categorification at a root of unity: the first steps_,
   J. Knot Theory Ramifications 25 (2016), proof of Proposition 2.
-* Y. Qi, *Hopfological algebra*, Compos. Math. 150 (2014), proof of Lemma 2.3.
+* Y. Qi, _Hopfological algebra_, Compos. Math. 150 (2014), proof of Lemma 2.3.
 -/
 
 public noncomputable section
@@ -50,17 +54,18 @@ variable {M : Type*} [AddCommMonoid M] [Module R M] [Module H M] [IsScalarTower 
 section Maps
 
 variable (R M) in
-/-- The action of `H` on `M`, as an `R`-linear map out of `H ⊗[R] M`. -/
+/-- The action of {lean}`H` on {lean}`M`, as an {lean}`R`-linear map out of $`H \otimes_{R} M`. -/
 private def actMap : H ⊗[R] M →ₗ[R] M := TensorProduct.lift (Algebra.lsmul R R M).toLinearMap
 
 @[simp] private theorem actMap_tmul (a : H) (m : M) : actMap R M (a ⊗ₜ m) = a • m := (rfl)
 
 variable (R) in
-/-- The orbit map `a ↦ a • m`, as an `R`-linear map. -/
+/-- The orbit map $`a \mapsto a \cdot m`, as an {lean}`R`-linear map. -/
 private abbrev orbit (m : M) : H →ₗ[R] M := (LinearMap.toSpanSingleton H M m).restrictScalars R
 
 variable (R H M) in
-/-- The untwisting map `a ⊗ m ↦ ∑ a₁ ⊗ S(a₂) m` on the native tensor product. -/
+/-- The untwisting map $`a \otimes m \mapsto \sum a_1 \otimes S(a_2) m` on the native tensor
+product. -/
 private def untwist : H ⊗[R] M →ₗ[R] H ⊗[R] M :=
   (actMap R M ∘ₗ (antipode R).rTensor M).lTensor H ∘ₗ
     (TensorProduct.assoc R H H M).toLinearMap ∘ₗ (comul (R := R) (A := H)).rTensor M
@@ -73,7 +78,8 @@ private theorem untwist_tmul (a : H) (m : M) :
   | add x y hx hy => simp [TensorProduct.add_tmul, hx, hy]
 
 variable (R H M) in
-/-- The inverse untwisting map `m ⊗ a ↦ ∑ a₂ ⊗ S⁻¹(a₁) m` on the native tensor product. -/
+/-- The inverse untwisting map $`m \otimes a \mapsto \sum a_2 \otimes S^{-1}(a_1) m` on the native
+tensor product. -/
 private def untwistRight (hS : Function.Bijective (antipode R : H →ₗ[R] H)) :
     M ⊗[R] H →ₗ[R] H ⊗[R] M :=
   (actMap R M ∘ₗ (inverseAntipode hS).rTensor M).lTensor H ∘ₗ
@@ -94,7 +100,8 @@ private theorem untwistRight_tmul (hS : Function.Bijective (antipode R : H →�
   | add x y hx hy => simp [TensorProduct.add_tmul, hx, hy]
 
 variable (R H M) in
-/-- The `H`-linear map `a ⊗ m ↦ a • (1 ⊗ m)` into the coproduct tensor product. -/
+/-- The {lean}`H`-linear map $`a \otimes m \mapsto a \cdot (1 \otimes m)` into the coproduct tensor
+product. -/
 private def twist : H ⊗[R] M →ₗ[H] Tensor R H H M :=
   TensorProduct.AlgebraTensorModule.lift (LinearMap.toSpanSingleton H _
     ((tensorEquiv R H H M).symm.toLinearMap ∘ₗ TensorProduct.mk R H M 1))
@@ -110,7 +117,8 @@ private theorem tensorEquiv_twist_tmul (a : H) (m : M) :
   | add x y hx hy => simp [map_add, hx, hy]
 
 variable (R H M) in
-/-- The `H`-linear map `a ⊗ m ↦ a • (m ⊗ 1)` into the coproduct tensor product. -/
+/-- The {lean}`H`-linear map $`a \otimes m \mapsto a \cdot (m \otimes 1)` into the coproduct tensor
+product. -/
 private def twistRight : H ⊗[R] M →ₗ[H] Tensor R H M H :=
   TensorProduct.AlgebraTensorModule.lift (LinearMap.toSpanSingleton H _
     ((tensorEquiv R H M H).symm.toLinearMap ∘ₗ (TensorProduct.mk R M H).flip 1))
@@ -130,8 +138,8 @@ end Maps
 
 section Inverse
 
-/-! Each map above is a cancellation equivalence of `H ⊗[R] H` followed by the orbit map
-`b ↦ b • m` in the factor that becomes `M`. -/
+/-! Each map above is a cancellation equivalence of $`H \otimes_{R} H` followed by the orbit map
+$`b \mapsto b \cdot m` in the factor that becomes $`M`. -/
 
 private theorem tensorEquiv_twist_lTensor_orbit (m : M) (t : H ⊗[R] H) :
     tensorEquiv R H H M (twist R H M ((orbit R m).lTensor H t)) =
@@ -155,7 +163,7 @@ private theorem untwist_lTensor_orbit (m : M) (t : H ⊗[R] H) :
     | add x y hx hy => simp only [map_add, add_mul, hx, hy]
   | add x y hx hy => simp only [map_add, hx, hy]
 
-/-- `a ⊗ m` is the orbit image of `a ⊗ 1`. -/
+/-- $`a \otimes m` is the orbit image of $`a \otimes 1`. -/
 private theorem tmul_eq_lTensor_orbit (a : H) (m : M) :
     a ⊗ₜ[R] m = (orbit R m).lTensor H (a ⊗ₜ[R] (1 : H)) := by
   simp
@@ -226,8 +234,9 @@ section Equiv
 
 variable (R H M)
 
-/-- The coproduct tensor product `H ⊗ M` of the regular module with `M` is isomorphic to
-`H ⊗[R] M` with `H` acting on the left factor alone: `a ⊗ m ↦ ∑ a₁ ⊗ S(a₂) m`. -/
+/-- The coproduct tensor product $`H \otimes M` of the regular module with {lean}`M` is isomorphic
+to $`H \otimes_{R} M` with {lean}`H` acting on the left factor alone:
+$`a \otimes m \mapsto \sum a_1 \otimes S(a_2) m`. -/
 def regularTensorEquiv : Tensor R H H M ≃ₗ[H] H ⊗[R] M :=
   LinearEquiv.symm
     { twist R H M with
@@ -240,21 +249,23 @@ variable {R H M}
 private theorem regularTensorEquiv_apply (x : Tensor R H H M) :
     regularTensorEquiv R H M x = untwist R H M (tensorEquiv R H H M x) := (rfl)
 
-/-- The inverse of `regularTensorEquiv` sends `a ⊗ m` to `a • (1 ⊗ m) = ∑ a₁ ⊗ a₂ m`. -/
+/-- The inverse of {name}`regularTensorEquiv` sends $`a \otimes m` to
+$`a \cdot (1 \otimes m) = \sum a_1 \otimes a_2 m`.
+-/
 @[simp]
 theorem regularTensorEquiv_symm_tmul (a : H) (m : M) :
     (regularTensorEquiv R H M).symm (a ⊗ₜ m) = a • tmul R H 1 m :=
   twist_tmul a m
 
-/-- `regularTensorEquiv` sends `a ⊗ m` to `∑ a₁ ⊗ S(a₂) m`, in any representation of the
-coproduct of `a`. -/
+/-- {name}`regularTensorEquiv` sends $`a \otimes m` to $`\sum a_1 \otimes S(a_2) m`, in any
+representation of the coproduct of {lean}`a`. -/
 theorem regularTensorEquiv_tmul (a : H) (m : M) {ι : Type*} (r : Coalgebra.Repr R a ι) :
     regularTensorEquiv R H M (tmul R H a m) =
       ∑ i ∈ r.index, r.left i ⊗ₜ (antipode R (r.right i) • m) := by
   rw [regularTensorEquiv_apply, tensorEquiv_tmul, untwist_tmul, ← r.eq]
   simp
 
-/-- `regularTensorEquiv` sends `1 ⊗ m` to `1 ⊗ m`. -/
+/-- {name}`regularTensorEquiv` sends $`1 \otimes m` to $`1 \otimes m`. -/
 @[simp]
 theorem regularTensorEquiv_one_tmul (m : M) :
     regularTensorEquiv R H M (tmul R H 1 m) = 1 ⊗ₜ m :=
@@ -262,9 +273,9 @@ theorem regularTensorEquiv_one_tmul (m : M) :
 
 variable (R H M)
 
-/-- For a bijective antipode, the coproduct tensor product `M ⊗ H` of `M` with the regular
-module is isomorphic to `H ⊗[R] M` with `H` acting on the left factor alone:
-`m ⊗ a ↦ ∑ a₂ ⊗ S⁻¹(a₁) m`. -/
+/-- For a bijective antipode, the coproduct tensor product $`M \otimes H` of {lean}`M` with the
+regular module is isomorphic to $`H \otimes_{R} M` with {lean}`H` acting on the left factor alone:
+$`m \otimes a \mapsto \sum a_2 \otimes S^{-1}(a_1) m`. -/
 def tensorRegularEquiv (hS : Function.Bijective (antipode R : H →ₗ[R] H)) :
     Tensor R H M H ≃ₗ[H] H ⊗[R] M :=
   LinearEquiv.symm
@@ -280,15 +291,17 @@ private theorem tensorRegularEquiv_apply (hS : Function.Bijective (antipode R : 
     (x : Tensor R H M H) :
     tensorRegularEquiv R H M hS x = untwistRight R H M hS (tensorEquiv R H M H x) := (rfl)
 
-/-- The inverse of `tensorRegularEquiv` sends `a ⊗ m` to `a • (m ⊗ 1) = ∑ a₁ m ⊗ a₂`. -/
+/-- The inverse of {name}`tensorRegularEquiv` sends $`a \otimes m` to
+$`a \cdot (m \otimes 1) = \sum a_1 m \otimes a_2`.
+-/
 @[simp]
 theorem tensorRegularEquiv_symm_tmul (hS : Function.Bijective (antipode R : H →ₗ[R] H))
     (a : H) (m : M) :
     (tensorRegularEquiv R H M hS).symm (a ⊗ₜ m) = a • tmul R H m 1 :=
   twistRight_tmul a m
 
-/-- `tensorRegularEquiv` sends `m ⊗ a` to `∑ a₂ ⊗ S⁻¹(a₁) m`, in any representation of the
-coproduct of `a`. -/
+/-- {name}`tensorRegularEquiv` sends $`m \otimes a` to $`\sum a_2 \otimes S^{-1}(a_1) m`, in any
+representation of the coproduct of {lean}`a`. -/
 theorem tensorRegularEquiv_tmul (hS : Function.Bijective (antipode R : H →ₗ[R] H))
     (m : M) (a : H) {ι : Type*} (r : Coalgebra.Repr R a ι) :
     tensorRegularEquiv R H M hS (tmul R H m a) =
@@ -296,7 +309,7 @@ theorem tensorRegularEquiv_tmul (hS : Function.Bijective (antipode R : H →ₗ[
   rw [tensorRegularEquiv_apply, tensorEquiv_tmul, untwistRight_tmul, ← r.eq]
   simp
 
-/-- `tensorRegularEquiv` sends `m ⊗ 1` to `1 ⊗ m`. -/
+/-- {name}`tensorRegularEquiv` sends $`m \otimes 1` to $`1 \otimes m`. -/
 @[simp]
 theorem tensorRegularEquiv_tmul_one (hS : Function.Bijective (antipode R : H →ₗ[R] H))
     (m : M) : tensorRegularEquiv R H M hS (tmul R H m 1) = 1 ⊗ₜ m :=

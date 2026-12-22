@@ -7,50 +7,56 @@ module
 
 public import TauCeti.Algebra.Homology.ReidemeisterTorsion.Homology
 public import TauCeti.Algebra.Homology.ReidemeisterTorsion.Periodic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The torsion of a based two-periodic complex with based homology
 
-Let `C` be a two-periodic complex of vector spaces over a field `F`, indexed by `ZMod 2` with
-differentials `d₀ : C₀ → C₁` and `d₁ : C₁ → C₀`, such as a Floer complex graded only modulo two.
-Fix ordered bases `c 0`, `c 1` of the chain spaces and `h 0`, `h 1` of the homology. The bracket
-`HomologicalComplex.torsionBracketWithHomology` of a degree `j` is the determinant with respect to
-`c j` of a basis `bⱼ` of the boundaries, followed by cycles `zⱼ` representing `h j` and by lifts
-`sⱼ` of a basis of the boundaries of the other degree. The torsion of `C` is the quotient
+Let $`C` be a two-periodic complex of vector spaces over a field $`F`, indexed by {lean}`ZMod 2`
+with differentials $`d_0 : C_0 \to C_1` and $`d_1 : C_1 \to C_0`, such as a Floer complex graded
+only modulo two. Fix ordered bases $`c_0`, $`c_1` of the chain spaces and $`h_0`, $`h_1` of the
+homology. The bracket {name}`HomologicalComplex.torsionBracketWithHomology` of a degree $`j` is the
+determinant with respect to $`c_j` of a basis $`b_j` of the boundaries, followed by cycles $`z_j`
+representing $`h_j` and by lifts $`s_j` of a basis of the boundaries of the other degree. The
+torsion of $`C` is the quotient
 
-`τ(C, c, h) = [b₁ z₁ s₁ / c₁] · [b₀ z₀ s₀ / c₀]⁻¹`
+$`\tau(C, c, h) = [b_1 z_1 s_1 / c_1] \cdot [b_0 z_0 s_0 / c_0]^{-1}`
 
-of the odd bracket by the even one (`HomologicalComplex.parityTorsionWithHomology`), with the
-normalization of `HomologicalComplex.parityTorsion`. It needs no boundedness condition and is
-never `0` (`HomologicalComplex.parityTorsionWithHomology_ne_zero`), so it keeps a nonzero scalar
-for complexes that are not acyclic, where `HomologicalComplex.parityTorsion` is `0`. It does not
-depend on the choices (`HomologicalComplex.parityTorsionWithHomology_eq`), it is
-`HomologicalComplex.parityTorsion` for an acyclic complex
-(`HomologicalComplex.parityTorsionWithHomology_eq_parityTorsion`), and replacing the bases
-multiplies it by `[c'₀ / c₀] · [c'₁ / c₁]⁻¹` for the chain bases and by `[h'₁ / h₁] · [h'₀ / h₀]⁻¹`
-for the homology bases, where `[x / y]` denotes the determinant of the basis `x` with respect to
-the basis `y`. When both differentials vanish it is `[z₁ / c₁] · [z₀ / c₀]⁻¹` for cycles `z`
-representing the homology bases (`HomologicalComplex.parityTorsionWithHomology_of_d_eq_zero`).
+of the odd bracket by the even one ({forward}`HomologicalComplex.parityTorsionWithHomology`), with
+the normalization of {name}`HomologicalComplex.parityTorsion`. It needs no boundedness condition and
+is never $`0` ({forward}`HomologicalComplex.parityTorsionWithHomology_ne_zero`), so it keeps a
+nonzero scalar for complexes that are not acyclic, where {name}`HomologicalComplex.parityTorsion` is
+$`0`. It does not depend on the choices
+({forward}`HomologicalComplex.parityTorsionWithHomology_eq`), it is
+{name}`HomologicalComplex.parityTorsion` for an acyclic complex
+({forward}`HomologicalComplex.parityTorsionWithHomology_eq_parityTorsion`), and replacing the bases
+multiplies it by $`[c'_0 / c_0] \cdot [c'_1 / c_1]^{-1}` for the chain bases and by
+$`[h'_1 / h_1] \cdot [h'_0 / h_0]^{-1}` for the homology bases, where $`[x / y]` denotes the
+determinant of the basis $`x` with respect to the basis $`y`. When both differentials vanish it is
+$`[z_1 / c_1] \cdot [z_0 / c_0]^{-1}` for cycles $`z` representing the homology bases
+({forward}`HomologicalComplex.parityTorsionWithHomology_of_d_eq_zero`).
 
 ## Main declarations
 
-* `HomologicalComplex.parityTorsionWithHomology`: the torsion `τ(C, c, h)` of a two-periodic
-  complex.
-* `HomologicalComplex.parityTorsionWithHomology_eq`: the torsion is the quotient of the brackets
-  for any boundary bases, representatives and lifts.
-* `HomologicalComplex.parityTorsionWithHomology_ne_zero`: the torsion is nonzero.
-* `HomologicalComplex.parityTorsionWithHomology_eq_parityTorsion`: for an acyclic complex it is
-  the torsion of the based acyclic complex.
-* `HomologicalComplex.parityTorsionWithHomology_eq_mul_det` and
-  `HomologicalComplex.parityTorsionWithHomology_eq_mul_det_homology`: the change of the torsion
-  under a change of the chain bases and of the homology bases.
-* `HomologicalComplex.parityTorsionWithHomology_of_d_eq_zero`: the torsion of a complex whose
-  differentials vanish.
+* {forward}`HomologicalComplex.parityTorsionWithHomology`: the torsion $`\tau(C, c, h)` of a
+  two-periodic complex.
+* {forward}`HomologicalComplex.parityTorsionWithHomology_eq`: the torsion is the quotient of the
+  brackets for any boundary bases, representatives and lifts.
+* {forward}`HomologicalComplex.parityTorsionWithHomology_ne_zero`: the torsion is nonzero.
+* {forward}`HomologicalComplex.parityTorsionWithHomology_eq_parityTorsion`: for an acyclic complex
+  it is the torsion of the based acyclic complex.
+* {forward}`HomologicalComplex.parityTorsionWithHomology_eq_mul_det` and
+  {forward}`HomologicalComplex.parityTorsionWithHomology_eq_mul_det_homology`: the change of the
+  torsion under a change of the chain bases and of the homology bases.
+* {forward}`HomologicalComplex.parityTorsionWithHomology_of_d_eq_zero`: the torsion of a complex
+  whose differentials vanish.
 
 ## References
 
-* J. Milnor, *Whitehead torsion*, Bull. Amer. Math. Soc. 72 (1966), §3.
-* V. Turaev, *Introduction to combinatorial torsions*, Birkhäuser 2001, §1.
+* J. Milnor, _Whitehead torsion_, Bull. Amer. Math. Soc. 72 (1966), §3.
+* V. Turaev, _Introduction to combinatorial torsions_, Birkhäuser 2001, §1.
 * M. Hutchings, Y.-J. Lee, *Circle-valued Morse theory, Reidemeister torsion, and Seiberg–Witten
   invariants of 3-manifolds*, Topology 38 (1999), §2.
 -/
@@ -70,12 +76,13 @@ variable {C : HomologicalComplex (ModuleCat F) (ComplexShape.up (ZMod 2))} {n : 
   (h : ∀ i, Basis (Fin (m i)) F (C.homology i))
 
 variable (C) in
-/-- The torsion `τ(C, c, h)` of a two-periodic complex of vector spaces with ordered bases `c 0`
-of the even space and `c 1` of the odd space, and ordered bases `h 0`, `h 1` of its even and odd
-homology: the quotient `[b₁ z₁ s₁ / c₁] · [b₀ z₀ s₀ / c₀]⁻¹` of the odd bracket by the even
-bracket, for a choice of bases `b₀`, `b₁` of the boundaries, of cycles `z₀`, `z₁` representing
-`h 0`, `h 1`, and of lifts `s₀`, `s₁`. The quotient does not depend on these choices
-(`parityTorsionWithHomology_eq`). -/
+/-- The torsion $`\tau(C, c, h)` of a two-periodic complex of vector spaces with ordered bases
+{lean}`c 0` of the even space and {lean}`c 1` of the odd space, and ordered bases {lean}`h 0`,
+{lean}`h 1` of its even and odd homology: the quotient
+$`[b_1 z_1 s_1 / c_1] \cdot [b_0 z_0 s_0 / c_0]^{-1}` of the odd bracket by the even bracket, for a
+choice of bases $`b_0`, $`b_1` of the boundaries, of cycles $`z_0`, $`z_1` representing {lean}`h 0`,
+{lean}`h 1`, and of lifts $`s_0`, $`s_1`. The quotient does not depend on these choices
+({forward}`parityTorsionWithHomology_eq`). -/
 def parityTorsionWithHomology : F :=
   torsionBracketWithHomology c ((ComplexShape.up _).prev_eq' (zero_add 1))
       ((ComplexShape.up _).next_eq' (CharTwo.add_self_eq_zero 1)) (chosenBoundaryBasis C c 0 1)
@@ -86,11 +93,12 @@ def parityTorsionWithHomology : F :=
       (chosenCycle C h 0) (chosenCycle_spec C h 0) (chosenBoundaryBasis C c 0 1)
       (chosenBoundaryLift C c 0 1) (chosenBoundaryLift_spec C c 0 1))⁻¹
 
-/-- The torsion `τ(C, c, h)` of a two-periodic complex is the quotient
-`[b₁ z₁ s₁ / c₁] · [b₀ z₀ s₀ / c₀]⁻¹` of its odd bracket by its even bracket, for any bases `b₀`
-of the even boundaries `B₀ = im d₁` and `b₁` of the odd boundaries `B₁ = im d₀`, any cycles `z₀`,
-`z₁` representing the homology bases `h 0`, `h 1`, and any lifts `s₁` of `b₀` through `d₁` and
-`s₀` of `b₁` through `d₀`. -/
+/-- The torsion $`\tau(C, c, h)` of a two-periodic complex is the quotient
+$`[b_1 z_1 s_1 / c_1] \cdot [b_0 z_0 s_0 / c_0]^{-1}` of its odd bracket by its even bracket, for
+any bases {lean}`b₀` of the even boundaries $`B_0 = im d_1` and {lean}`b₁` of the odd boundaries
+$`B_1 = im d_0`, any cycles {lean}`z₀`, {lean}`z₁` representing the homology bases {lean}`h 0`,
+{lean}`h 1`, and any lifts {lean}`s₁` of {lean}`b₀` through $`d_1` and {lean}`s₀` of {lean}`b₁`
+through $`d_0`. -/
 theorem parityTorsionWithHomology_eq {p q : ℕ}
     (b₀ : Basis (Fin p) F (LinearMap.range (C.d 1 0).hom))
     (b₁ : Basis (Fin q) F (LinearMap.range (C.d 0 1).hom))
@@ -123,13 +131,14 @@ theorem parityTorsionWithHomology_eq {p q : ℕ}
   have h₁ := (b₁.isUnit_det ((chosenBoundaryBasis C c 0 1).reindex (finCongr hq))).ne_zero
   field_simp
 
-/-- The torsion `τ(C, c, h)` of a two-periodic complex is nonzero. -/
+/-- The torsion $`\tau(C, c, h)` of a two-periodic complex is nonzero. -/
 theorem parityTorsionWithHomology_ne_zero : C.parityTorsionWithHomology c h ≠ 0 :=
   mul_ne_zero (torsionBracketWithHomology_ne_zero c _ _ _ _ _ _ _ _ _)
     (inv_ne_zero (torsionBracketWithHomology_ne_zero c _ _ _ _ _ _ _ _ _))
 
 /-- For an acyclic two-periodic complex, whose homology bases are necessarily empty, the torsion
-`τ(C, c, h)` is the torsion `HomologicalComplex.parityTorsion` of the based acyclic complex. -/
+$`\tau(C, c, h)` is the torsion {name}`HomologicalComplex.parityTorsion` of the based acyclic
+complex. -/
 theorem parityTorsionWithHomology_eq_parityTorsion (hC : C.Acyclic) :
     C.parityTorsionWithHomology c h = C.parityTorsion c := by
   rw [parityTorsionWithHomology, parityTorsion_eq hC (chosenBoundaryBasis C c 1 0)
@@ -138,12 +147,12 @@ theorem parityTorsionWithHomology_eq_parityTorsion (hC : C.Acyclic) :
     torsionBracketWithHomology_eq_torsionBracket c _ _ _ _ _ _ _ _ _ (hC 1),
     torsionBracketWithHomology_eq_torsionBracket c _ _ _ _ _ _ _ _ _ (hC 0)]
 
-/-- The torsion `τ(C, c, h)` of a two-periodic complex whose two differentials vanish: every
-element is a cycle and the homology is the whole complex, and `τ(C, c, h)` is the quotient
-`[z₁ / c₁] · [z₀ / c₀]⁻¹` of the determinants of the cycles `z₀`, `z₁` representing the homology
-bases with respect to the chain bases. For instance the complex `F` placed in even degree, with
-the basis `1` and the homology basis its class, has torsion `1`, whereas its torsion
-`HomologicalComplex.parityTorsion` is `0`. -/
+/-- The torsion $`\tau(C, c, h)` of a two-periodic complex whose two differentials vanish: every
+element is a cycle and the homology is the whole complex, and $`\tau(C, c, h)` is the quotient
+$`[z_1 / c_1] \cdot [z_0 / c_0]^{-1}` of the determinants of the cycles {lean}`z₀`, {lean}`z₁`
+representing the homology bases with respect to the chain bases. For instance the complex {lean}`F`
+placed in even degree, with the basis $`1` and the homology basis its class, has torsion $`1`,
+whereas its torsion {name}`HomologicalComplex.parityTorsion` is $`0`. -/
 theorem parityTorsionWithHomology_of_d_eq_zero (hd₀ : C.d 0 1 = 0) (hd₁ : C.d 1 0 = 0)
     (z₀ : Fin (m 0) → C.cycles 0) (hz₀ : ∀ l, C.homologyπ 0 (z₀ l) = h 0 l)
     (z₁ : Fin (m 1) → C.cycles 1) (hz₁ : ∀ l, C.homologyπ 1 (z₁ l) = h 1 l)
@@ -164,9 +173,9 @@ theorem parityTorsionWithHomology_of_d_eq_zero (hd₀ : C.d 0 1 = 0) (hd₁ : C.
     torsionBracketWithHomology_eq_det_append c _ _ _ _ _ _ _ _ _ (by simpa using hn₀)]
   congr 3 <;> ext l <;> simp [Fin.append_left_nil _ _ rfl]
 
-/-- The basis-change formula for the chain bases: replacing the bases `c i` of `C` by `c' i`
-multiplies the torsion `τ(C, c, h)` by `[c'₀ / c₀] · [c'₁ / c₁]⁻¹`, where `[c'ᵢ / cᵢ]` is the
-determinant of `c' i` with respect to `c i`. -/
+/-- The basis-change formula for the chain bases: replacing the bases $`c_i` of {lean}`C` by $`c'_i`
+multiplies the torsion $`\tau(C, c, h)` by $`[c'_0 / c_0] \cdot [c'_1 / c_1]^{-1}`, where
+$`[c'_i / c_i]` is the determinant of $`c'_i` with respect to $`c_i`. -/
 theorem parityTorsionWithHomology_eq_mul_det (c' : ∀ i, Basis (Fin (n i)) F (C.X i)) :
     C.parityTorsionWithHomology c' h =
       C.parityTorsionWithHomology c h * ((c 0).det (c' 0) * ((c 1).det (c' 1))⁻¹) := by
@@ -183,9 +192,10 @@ theorem parityTorsionWithHomology_eq_mul_det (c' : ∀ i, Basis (Fin (n i)) F (C
     IsUnit.unit_spec, mul_inv, inv_inv]
   ring
 
-/-- The basis-change formula for the homology bases: replacing the bases `h i` of the homology
-`Hᵢ(C)` by `h' i` multiplies the torsion `τ(C, c, h)` by `[h'₁ / h₁] · [h'₀ / h₀]⁻¹`, where
-`[h'ᵢ / hᵢ]` is the determinant of `h' i` with respect to `h i`. -/
+/-- The basis-change formula for the homology bases: replacing the bases $`h_i` of the homology
+$`H_i(C)` by $`h'_i` multiplies the torsion $`\tau(C, c, h)` by
+$`[h'_1 / h_1] \cdot [h'_0 / h_0]^{-1}`, where $`[h'_i / h_i]` is the determinant of $`h'_i` with
+respect to $`h_i`. -/
 theorem parityTorsionWithHomology_eq_mul_det_homology
     (h' : ∀ i, Basis (Fin (m i)) F (C.homology i)) :
     C.parityTorsionWithHomology c h' =

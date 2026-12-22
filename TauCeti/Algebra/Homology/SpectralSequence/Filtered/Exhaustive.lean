@@ -9,52 +9,56 @@ public import TauCeti.Algebra.Homology.SpectralSequence.Filtered.Comparison
 public import TauCeti.Algebra.Homology.ModuleCat.Basic
 public import TauCeti.Algebra.Homology.ShortComplex.ShortExact
 public import Mathlib.CategoryTheory.Abelian.CommSq
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence for exhaustive filtrations
 
-Let `F : ℤ → Subobject K` be an increasing filtration of a cochain complex of modules `K`. The
-filtration is *exhaustive* in degree `n` if every element of `K^n` lies in some `F_q`. Such a
-filtration need not reach `K` at any finite stage: the skeletal filtration of the singular chains
-of a fibration over an infinite CW complex, or the cell filtration of a twisted complex with
-infinitely many generators, are exhaustive but not finite. This file proves two convergence
-statements for the spectral sequence of an exhaustive filtration.
+Let $`F : \mathbb{Z} \to \operatorname{Subobject}(K)` be an increasing filtration of a cochain
+complex of modules $`K`. The filtration is _exhaustive_ in degree $`n` if every element of $`K^n`
+lies in some $`F_q`. Such a filtration need not reach $`K` at any finite stage: the skeletal
+filtration of the singular chains of a fibration over an infinite CW complex, or the cell filtration
+of a twisted complex with infinitely many generators, are exhaustive but not finite. This file
+proves two convergence statements for the spectral sequence of an exhaustive filtration.
 
-* The filtration of the abutment `H^n(K)` is exhaustive: every class lies in some piece `F_q H^n`
-  (`CochainComplex.exists_mem_range_filtrationAbutmentFiltrationι`), so the decreasing filtration
-  of the abutment is exhaustive as a filtered object
-  (`CochainComplex.isExhaustive_filteredAbutment`). Here `F_q H^n` is the image
-  of `H^n(F_q) ⟶ H^n(K)`
-  (`CochainComplex.toFiltrationAbutmentFiltration_comp_filtrationAbutmentIso_hom`), and its graded
-  pieces are the limit objects `E∞` (`CategoryTheory.Abelian.SpectralObject.EInftyIsoCokernel`).
-  When moreover `F_a = ⊥`, the filtration of `H^n(K)` vanishes at `a`
-  (`CochainComplex.isZero_filtrationAbutmentFiltration`).
-* If the graded pieces `F_{i+1}/F_i` have vanishing `H^m` for all `i ≥ b`, so does the quotient
-  `K/F_b` (`CochainComplex.isZero_homology_cokernel_arrow_of_exhaustive`). For a first-quadrant
-  spectral sequence this holds in every degree, for some `b` depending on the degree. Then
-  `F_b H^n = H^n(K)` (`CochainComplex.isIso_filtrationAbutmentFiltrationι_of_exhaustive`). If
-  moreover `H^{n+1}(F_{q-r+2})` vanishes (for instance if `F_{q-r+2} = ⊥`), the object at `(p, q)`
-  with `p + q = n` on page `r` is the corresponding graded piece of `H^n(K)`
-  (`CochainComplex.filtrationSpectralSequencePageXIsoGradedOfExhaustive`), naturally in morphisms
-  of filtrations
-  (`CochainComplex.filtrationSpectralSequencePageXIsoGradedOfExhaustive_hom_naturality`). If the
-  cohomology of
-  the stages `F_i` and `G_i` of two filtrations vanishes in degrees `n` and `n + 1` for all `i ≤ a`
-  (for instance if `F_a = G_a = ⊥`), a morphism of such filtered complexes which is an isomorphism
-  on some page induces an isomorphism on `H^n`
-  (`CochainComplex.isIso_homologyMap_of_isIso_spectralSequence_page_of_exhaustive`).
+* The filtration of the abutment $`H^n(K)` is exhaustive: every class lies in some piece $`F_q H^n`
+  ({forward}`CochainComplex.exists_mem_range_filtrationAbutmentFiltrationι`), so the decreasing
+  filtration of the abutment is exhaustive as a filtered object
+  ({forward}`CochainComplex.isExhaustive_filteredAbutment`). Here $`F_q H^n` is the image of
+  $`H^n(F_q) \longrightarrow H^n(K)`
+  ({name}`CochainComplex.toFiltrationAbutmentFiltration_comp_filtrationAbutmentIso_hom`), and its
+  graded pieces are the limit objects $`E_\infty`
+  ({name}`CategoryTheory.Abelian.SpectralObject.EInftyIsoCokernel`). When moreover $`F_a = \bot`,
+  the filtration of $`H^n(K)` vanishes at $`a`
+  ({name}`CochainComplex.isZero_filtrationAbutmentFiltration`).
+* If the graded pieces $`F_{i+1}/F_i` have vanishing $`H^m` for all $`i \ge b`, so does the quotient
+  $`K/F_b` ({forward}`CochainComplex.isZero_homology_cokernel_arrow_of_exhaustive`). For a
+  first-quadrant spectral sequence this holds in every degree, for some $`b` depending on the
+  degree. Then $`F_b H^n = H^n(K)`
+  ({forward}`CochainComplex.isIso_filtrationAbutmentFiltrationι_of_exhaustive`). If moreover
+  $`H^{n+1}(F_{q-r+2})` vanishes (for instance if $`F_{q-r+2} = \bot`), the object at $`(p, q)` with
+  $`p + q = n` on page $`r` is the corresponding graded piece of $`H^n(K)`
+  ({forward}`CochainComplex.filtrationSpectralSequencePageXIsoGradedOfExhaustive`), naturally in
+  morphisms of filtrations
+  ({forward}`CochainComplex.filtrationSpectralSequencePageXIsoGradedOfExhaustive_hom_naturality`).
+  If the cohomology of the stages $`F_i` and $`G_i` of two filtrations vanishes in degrees $`n` and
+  $`n + 1` for all $`i \le a` (for instance if $`F_a = G_a = \bot`), a morphism of such filtered
+  complexes which is an isomorphism on some page induces an isomorphism on $`H^n`
+  ({forward}`CochainComplex.isIso_homologyMap_of_isIso_spectralSequence_page_of_exhaustive`).
 
-The vanishing of `H^m(F_j/F_b)` for every finite stage `j ≥ b` holds in any abelian category
-(`CochainComplex.isZero_homology_cokernel_ofLE_of_isZero`). The passage to `K/F_b`, the directed
-union of the subcomplexes `F_j/F_b`, uses that cohomology classes of a directed union of
+The vanishing of $`H^m(F_j/F_b)` for every finite stage $`j \ge b` holds in any abelian category
+({forward}`CochainComplex.isZero_homology_cokernel_ofLE_of_isZero`). The passage to $`K/F_b`, the
+directed union of the subcomplexes $`F_j/F_b`, uses that cohomology classes of a directed union of
 subcomplexes of modules come from its members
-(`HomologicalComplex.exists_homologyMap_eq_of_injective`).
+({name}`HomologicalComplex.exists_homologyMap_eq_of_injective`).
 
 ## References
 
-* C. A. Weibel, *An introduction to homological algebra*, Cambridge Studies in Advanced
+* C. A. Weibel, _An introduction to homological algebra_, Cambridge Studies in Advanced
   Mathematics 38, Cambridge University Press, 1994, Theorem 5.5.1.
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge Studies in Advanced
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge Studies in Advanced
   Mathematics 58, Cambridge University Press, 2001, Theorem 2.6.
 -/
 
@@ -69,8 +73,8 @@ section Abelian
 variable {C : Type*} [Category* C] [Abelian C] {K : CochainComplex C ℤ} (F : ℤ → Subobject K)
   (hF : Monotone F)
 
-/-- If the graded pieces `F_{i+1}/F_i` of a filtration have vanishing `H^m` for all `i ≥ b`, then
-so do the quotients `F_j/F_b` for all `j ≥ b`. -/
+/-- If the graded pieces $`F_{i+1}/F_i` of a filtration have vanishing $`H^m` for all $`i \ge b`,
+then so do the quotients $`F_j/F_b` for all $`j \ge b`. -/
 lemma isZero_homology_cokernel_ofLE_of_isZero {b m : ℤ}
     (h : ∀ i, b ≤ i →
       IsZero ((cokernel (Subobject.ofLE (F i) (F (i + 1)) (hF (Int.le_add_one le_rfl)))).homology
@@ -99,9 +103,9 @@ universe v
 variable {R : Type*} [Ring R] {K : CochainComplex (ModuleCat.{v} R) ℤ} (F : ℤ → Subobject K)
   (hF : Monotone F)
 
-/-- **The filtration of the abutment of an exhaustive filtration is exhaustive.** If every element
-of `K^n` lies in some `F_q`, then every element of the abutment `H^n(K)` lies in some piece
-`F_q H^n` of its filtration. -/
+/-- *The filtration of the abutment of an exhaustive filtration is exhaustive.* If every element
+of $`K^n` lies in some $`F_q`, then every element of the abutment $`H^n(K)` lies in some piece
+$`F_q H^n` of its filtration. -/
 theorem exists_mem_range_filtrationAbutmentFiltrationι {n : ℤ}
     (hex : ∀ x : K.X n, ∃ q, x ∈ LinearMap.range ((F q).arrow.f n).hom)
     (x : (spectralObject (filtrationFunctor F hF)).abutment n) :
@@ -116,8 +120,8 @@ theorem exists_mem_range_filtrationAbutmentFiltrationι {n : ℤ}
   rw [← hy, ← ModuleCat.comp_apply, ← ModuleCat.comp_apply,
     toFiltrationAbutmentFiltration_comp_filtrationAbutmentIso_hom]
 
-/-- **The filtration of the abutment of an exhaustive filtration is exhaustive**, in the sense of
-filtered objects: a subobject of `H^n(K)` containing every piece `F^p H^n` is everything. -/
+/-- *The filtration of the abutment of an exhaustive filtration is exhaustive*, in the sense of
+filtered objects: a subobject of $`H^n(K)` containing every piece $`F^p H^n` is everything. -/
 theorem isExhaustive_filteredAbutment {n : ℤ}
     (hex : ∀ x : K.X n, ∃ q, x ∈ LinearMap.range ((F q).arrow.f n).hom) :
     ((spectralObject (filtrationFunctor F hF)).filteredAbutment n).IsExhaustive := by
@@ -135,8 +139,8 @@ theorem isExhaustive_filteredAbutment {n : ℤ}
       (ConcreteCategory.congr_hom (Subobject.ofMkLE_arrow h) y)⟩
   exact (Subobject.isIso_arrow_iff_eq_top S).1 (isIso_of_mono_of_epi _)
 
-/-- **The quotient by a stage of an exhaustive filtration.** If every element of `K^m` lies in
-some `F_q` and the quotients `F_j/F_b` have vanishing `H^m` for all `j ≥ b`, then so does `K/F_b`.
+/-- *The quotient by a stage of an exhaustive filtration.* If every element of $`K^m` lies in some
+$`F_q` and the quotients $`F_j/F_b` have vanishing $`H^m` for all $`j \ge b`, then so does $`K/F_b`.
 -/
 lemma isZero_homology_cokernel_arrow_of_isZero_cokernel_ofLE {b m : ℤ}
     (hex : ∀ x : K.X m, ∃ q, x ∈ LinearMap.range ((F q).arrow.f m).hom)
@@ -167,9 +171,9 @@ lemma isZero_homology_cokernel_arrow_of_isZero_cokernel_ofLE {b m : ℤ}
     (fun j ↦ (ModuleCat.mono_iff_injective _).1 inferInstance) hcover z
   rw [(ModuleCat.isZero_iff_subsingleton.1 (h j j.property)).elim y 0, map_zero]
 
-/-- **The quotient by a stage of an exhaustive filtration.** If every element of `K^m` lies in
-some `F_q` and the graded pieces `F_{i+1}/F_i` have vanishing `H^m` for all `i ≥ b`, then so does
-`K/F_b`. -/
+/-- *The quotient by a stage of an exhaustive filtration.* If every element of $`K^m` lies in some
+$`F_q` and the graded pieces $`F_{i+1}/F_i` have vanishing $`H^m` for all $`i \ge b`, then so does
+$`K/F_b`. -/
 theorem isZero_homology_cokernel_arrow_of_exhaustive {b m : ℤ}
     (hex : ∀ x : K.X m, ∃ q, x ∈ LinearMap.range ((F q).arrow.f m).hom)
     (h : ∀ i, b ≤ i →
@@ -179,9 +183,9 @@ theorem isZero_homology_cokernel_arrow_of_exhaustive {b m : ℤ}
   isZero_homology_cokernel_arrow_of_isZero_cokernel_ofLE F hF hex
     (isZero_homology_cokernel_ofLE_of_isZero F hF h)
 
-/-- **The filtration of the abutment reaches `H^n(K)`.** If every element of `K^n` lies in some
-`F_q` and the graded pieces `F_{i+1}/F_i` have vanishing `H^n` for all `i ≥ b`, then the `b`th
-piece of the filtration of `H^n(K)` is everything. -/
+/-- *The filtration of the abutment reaches $`H^n(K)`.* If every element of $`K^n` lies in some
+$`F_q` and the graded pieces $`F_{i+1}/F_i` have vanishing $`H^n` for all $`i \ge b`, then the
+{lean}`b`th piece of the filtration of $`H^n(K)` is everything. -/
 lemma isIso_filtrationAbutmentFiltrationι_of_exhaustive {b n : ℤ}
     (hex : ∀ x : K.X n, ∃ q, x ∈ LinearMap.range ((F q).arrow.f n).hom)
     (h : ∀ i, b ≤ i →
@@ -191,11 +195,11 @@ lemma isIso_filtrationAbutmentFiltrationι_of_exhaustive {b n : ℤ}
   isIso_abutmentFiltrationι _ (isZero_spectralObject_H_top F hF b n
     (isZero_homology_cokernel_arrow_of_exhaustive F hF hex h))
 
-/-- **Strong convergence for an exhaustive filtration.** Let `pq = (p, q)` and `n = p + q`.
-Suppose that every element of `K^{n-1}` lies in some `F_i`, that `H^{n+1}(F_{q-r+2})` vanishes,
-and that the graded pieces `F_{i+1}/F_i` have vanishing `H^{n-1}` for all `i ≥ q + r - 1`. Then
-the object at `(p, q)` on page `r ≥ 2` is the graded piece `F_{q+1} H^n / F_q H^n` of the
-filtration of the abutment `H^n(K)`. -/
+/-- *Strong convergence for an exhaustive filtration.* Let $`pq = (p, q)` and $`n = p + q`.
+Suppose that every element of $`K^{n-1}` lies in some $`F_i`, that $`H^{n+1}(F_{q-r+2})` vanishes,
+and that the graded pieces $`F_{i+1}/F_i` have vanishing $`H^{n-1}` for all $`i \ge q + r - 1`. Then
+the object at $`(p, q)` on page $`r \ge 2` is the graded piece $`F_{q+1} H^n / F_q H^n` of the
+filtration of the abutment $`H^n(K)`. -/
 noncomputable def filtrationSpectralSequencePageXIsoGradedOfExhaustive (r : ℤ) (hr : 2 ≤ r)
     (pq : ℤ × ℤ)
     (hex : ∀ x : K.X (pq.1 + pq.2 - 1), ∃ i,
@@ -211,10 +215,11 @@ noncomputable def filtrationSpectralSequencePageXIsoGradedOfExhaustive (r : ℤ)
       (isZero_homology_cokernel_arrow_of_exhaustive F hF hex h₃) ≪≫
     (spectralObject _).EInftyIsoCokernel _ _
 
-/-- The isomorphism `filtrationSpectralSequencePageXIsoGradedOfExhaustive` is the epimorphism
-`spectralSequencePageXToEInfty` from the object at `pq` onto `E^n(⊥ ≤ q ≤ q + 1 ≤ ⊤)`, which only
-needs the vanishing of `H^{n+1}(F_{q-r+2})`, followed by the identification of
-`E^n(⊥ ≤ q ≤ q + 1 ≤ ⊤)` with the graded piece of the abutment. -/
+/-- The isomorphism {name}`filtrationSpectralSequencePageXIsoGradedOfExhaustive` is the epimorphism
+{name}`spectralSequencePageXToEInfty` from the object at {lean}`pq` onto
+$`E^n(\bot \le q \le q + 1 \le \top)`, which only needs the vanishing of $`H^{n+1}(F_{q-r+2})`,
+followed by the identification of $`E^n(\bot \le q \le q + 1 \le \top)` with the graded piece of the
+abutment. -/
 lemma filtrationSpectralSequencePageXIsoGradedOfExhaustive_hom (r : ℤ) (hr : 2 ≤ r)
     (pq : ℤ × ℤ)
     (hex : ∀ x : K.X (pq.1 + pq.2 - 1), ∃ i,
@@ -230,12 +235,12 @@ lemma filtrationSpectralSequencePageXIsoGradedOfExhaustive_hom (r : ℤ) (hr : 2
   rw [filtrationSpectralSequencePageXIsoGradedOfExhaustive, Iso.trans_hom,
     filtrationSpectralSequencePageXIsoEInfty_hom]
 
-/-- **Strong convergence for exhaustive filtrations is natural.** Let `α` be a morphism between the
-functors of increasing filtrations `F` of `K` and `G` of `L`, both satisfying the hypotheses of
-`filtrationSpectralSequencePageXIsoGradedOfExhaustive` at `pq = (p, q)` on page `r ≥ 2`. Through
-these isomorphisms, the morphism of spectral sequences induced by `α` is, on the object at `pq`,
-the map induced by `α` on the graded pieces `F_{q+1} H^{p+q} / F_q H^{p+q}` of the filtrations of
-the abutments. -/
+/-- *Strong convergence for exhaustive filtrations is natural.* Let {lean}`α` be a morphism between
+the functors of increasing filtrations {lean}`F` of {lean}`K` and {lean}`G` of {lean}`L`, both
+satisfying the hypotheses of {name}`filtrationSpectralSequencePageXIsoGradedOfExhaustive` at
+$`pq = (p, q)` on page $`r \ge 2`. Through these isomorphisms, the morphism of spectral sequences
+induced by {lean}`α` is, on the object at {lean}`pq`, the map induced by {lean}`α` on the graded
+pieces $`F_{q+1} H^{p+q} / F_q H^{p+q}` of the filtrations of the abutments. -/
 @[reassoc]
 lemma filtrationSpectralSequencePageXIsoGradedOfExhaustive_hom_naturality
     {L : CochainComplex (ModuleCat.{v} R) ℤ} (G : ℤ → Subobject L) (hG : Monotone G)
@@ -263,14 +268,15 @@ lemma filtrationSpectralSequencePageXIsoGradedOfExhaustive_hom_naturality
     spectralSequencePageMap_f]
   rw [Category.assoc, spectralSequencePageXToEInfty_comp_EInftyIsoCokernel_hom_naturality]
 
-/-- **The comparison theorem for exhaustive filtrations.** Let `α` be a morphism between the
-functors of filtrations `F` of `K` and `G` of `L`, and let `n` be a degree. Suppose that the
-stages `F_i` and `G_i` at all indices `i ≤ a` have vanishing cohomology in degrees `n` and `n + 1`
-(for instance `F_a = G_a = ⊥`), that in degrees `n - 1` and `n` every element of `K` and of `L`
-lies in some stage of the filtration, and that the graded pieces of both filtrations at all
-indices `i ≥ b` have vanishing cohomology (no inequality between `a` and `b` is needed). If the
-morphism of spectral sequences induced by `α` is an isomorphism on every object of some page
-`r ≥ 2`, then `α.app ⊤` induces an isomorphism on `H^n`. -/
+/-- *The comparison theorem for exhaustive filtrations.* Let {lean}`α` be a morphism between the
+functors of filtrations {lean}`F` of {lean}`K` and {lean}`G` of {lean}`L`, and let {lean}`n` be a
+degree. Suppose that the stages $`F_i` and $`G_i` at all indices $`i \le a` have vanishing
+cohomology in degrees {lean}`n` and $`n + 1` (for instance $`F_a = G_a = \bot`), that in degrees
+$`n - 1` and {lean}`n` every element of {lean}`K` and of {lean}`L` lies in some stage of the
+filtration, and that the graded pieces of both filtrations at all indices $`i \ge b` have vanishing
+cohomology (no inequality between {lean}`a` and {lean}`b` is needed). If the morphism of spectral
+sequences induced by {lean}`α` is an isomorphism on every object of some page $`r \ge 2`, then
+{lean}`α.app ⊤` induces an isomorphism on $`H^n`. -/
 theorem isIso_homologyMap_of_isIso_spectralSequence_page_of_exhaustive
     {L : CochainComplex (ModuleCat R) ℤ} (G : ℤ → Subobject L) (hG : Monotone G)
     (α : filtrationFunctor F hF ⟶ filtrationFunctor G hG) (n : ℤ) {a b : ℤ}

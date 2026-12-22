@@ -8,37 +8,40 @@ module
 public import TauCeti.Algebra.Homology.Periodic.DifferentialModule.Frobenius
 public import TauCeti.Algebra.Homology.Periodic.Triangulated
 public import TauCeti.CategoryTheory.Exact.Stable.Functor.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stable category of differential modules is the one-periodic homotopy category
 
-Let `C` be an additive category. The componentwise split exact structure on differential
-modules in `C` is Frobenius (`TauCeti.ExactStructure.differentialModule_split_isFrobenius`), so
-Happel's construction triangulates its stable category. This file identifies that triangulated
-category with `K₁(C)`, Mathlib's homotopy category of one-periodic complexes, which carries the
-mapping-cone triangulation of `TauCeti.Algebra.Homology.Periodic.Triangulated`.
+Let $`C` be an additive category. The componentwise split exact structure on differential modules in
+$`C` is Frobenius ({name}`TauCeti.ExactStructure.differentialModule_split_isFrobenius`), so Happel's
+construction triangulates its stable category. This file identifies that triangulated category with
+$`K_1(C)`, Mathlib's homotopy category of one-periodic complexes, which carries the mapping-cone
+triangulation of {module}`TauCeti.Algebra.Homology.Periodic.Triangulated`.
 
-The comparison functor `TauCeti.DifferentialModule.stableToHomotopy` is the stable equivalence
-induced by the exact equivalence between differential modules and one-periodic complexes,
-followed by the identification of the split stable category of one-periodic complexes with
-their homotopy category. It sends the stable class of a morphism of differential modules to the
+The comparison functor {forward}`TauCeti.DifferentialModule.stableToHomotopy` is the stable
+equivalence induced by the exact equivalence between differential modules and one-periodic
+complexes, followed by the identification of the split stable category of one-periodic complexes
+with their homotopy category. It sends the stable class of a morphism of differential modules to the
 homotopy class of the same morphism of one-periodic complexes
-(`TauCeti.DifferentialModule.projectiveStableFunctor_comp_stableToHomotopy`), and it is an
-equivalence (`TauCeti.DifferentialModule.stableHomotopyEquivalence`). It commutes with the
-integral shifts, Happel's stable suspension on the source and the signed cyclic shift on the
-target (`TauCeti.DifferentialModule.stableToHomotopyCommShift`), and it is a triangle functor
-(`TauCeti.DifferentialModule.stableToHomotopy_isTriangulated`). Consequently a triangle in the
-stable category of differential modules is distinguished exactly when its image in `K₁(C)` is
-(`TauCeti.DifferentialModule.stableToHomotopy_mapTriangle_mem_distTriang_iff`): Happel's
-triangulation of differential modules and the mapping-cone triangulation of `K₁(C)` agree.
+({forward}`TauCeti.DifferentialModule.projectiveStableFunctor_comp_stableToHomotopy`), and it is an
+equivalence ({forward}`TauCeti.DifferentialModule.stableHomotopyEquivalence`). It commutes with the
+integral shifts, Happel's stable suspension on the source and the signed cyclic shift on the target
+({forward}`TauCeti.DifferentialModule.stableToHomotopyCommShift`), and it is a triangle functor
+({forward}`TauCeti.DifferentialModule.stableToHomotopy_isTriangulated`). Consequently a triangle in
+the stable category of differential modules is distinguished exactly when its image in $`K_1(C)` is
+({forward}`TauCeti.DifferentialModule.stableToHomotopy_mapTriangle_mem_distTriang_iff`): Happel's
+triangulation of differential modules and the mapping-cone triangulation of $`K_1(C)` agree.
 
 ## References
 
 * D. Happel, *Triangulated Categories in the Representation Theory of Finite Dimensional
   Algebras*, Chapter I, Section 2, Theorem 2.6.
 * Luchezar L. Avramov, Ragnar-Olaf Buchweitz and Srikanth Iyengar, *Class and rank of
-  differential modules*, Invent. Math. **169** (2007), 1–35, Section 1.
-* T. Stai, *The triangulated hull of periodic complexes*, Mathematical Research Letters **25**
+  differential modules*, Invent. Math. *169* (2007), 1–35, Section 1.
+* T. Stai, _The triangulated hull of periodic complexes_, Mathematical Research Letters *25*
   (2018), 199–236, Section 3.
 -/
 
@@ -80,8 +83,8 @@ theorem stableConflationExact_onePeriodicComplexEquivalence_inverse :
     |>.stableConflationExact_of_equivalence (e := (onePeriodicComplexEquivalence C).symm)
       (ExactStructure.split C).isConflationExact_onePeriodicComplexEquivalence_functor
 
-/-- The equivalence between the split stable categories of differential modules and of
-one-periodic complexes induced by `TauCeti.DifferentialModule.onePeriodicComplexEquivalence`. -/
+/-- The equivalence between the split stable categories of differential modules and of one-periodic
+complexes induced by {name}`TauCeti.DifferentialModule.onePeriodicComplexEquivalence`. -/
 noncomputable abbrev stableOnePeriodicComplexEquivalence :
     (ExactStructure.split C).differentialModule.ProjectiveStableCategory ≌
       ((ExactStructure.split C).homologicalComplex
@@ -93,7 +96,7 @@ noncomputable abbrev stableOnePeriodicComplexEquivalence :
     (hP)
 
 /-- The canonical comparison from the split stable category of differential modules to the
-homotopy category `K₁(C)` of one-periodic complexes, sending the stable class of a morphism of
+homotopy category $`K_1(C)` of one-periodic complexes, sending the stable class of a morphism of
 differential modules to the homotopy class of the same morphism of one-periodic complexes. -/
 @[expose] noncomputable def stableToHomotopy :
     (ExactStructure.split C).differentialModule.ProjectiveStableCategory ⥤
@@ -103,7 +106,7 @@ differential modules to the homotopy class of the same morphism of one-periodic 
       (fun i ↦ ⟨i + 1, rfl⟩)
 
 /-- The comparison is the stable equivalence induced by
-`TauCeti.DifferentialModule.onePeriodicComplexEquivalence`, followed by the periodic
+{name}`TauCeti.DifferentialModule.onePeriodicComplexEquivalence`, followed by the periodic
 stable-to-homotopy comparison. -/
 theorem stableToHomotopy_eq :
     stableToHomotopy C = (stableOnePeriodicComplexEquivalence C).functor ⋙
@@ -155,7 +158,7 @@ instance : (stableToHomotopy C).IsEquivalence := by
   rw [stableToHomotopy_eq]
   infer_instance
 
-/-- **The stable category of differential modules is `K₁(C)`.** The projective stable category
+/-- *The stable category of differential modules is $`K_1(C)`.* The projective stable category
 of differential modules with the componentwise split exact structure is equivalent to the
 homotopy category of one-periodic complexes. -/
 noncomputable def stableHomotopyEquivalence :
@@ -175,9 +178,9 @@ instance : (stableHomotopyEquivalence C).functor.Additive := by
   infer_instance
 
 /-- The comparison commutes coherently with the integral shifts: Happel's stable suspension on
-differential modules and the signed cyclic shift on one-periodic complexes. It is the composite
-of the shift comparisons of `TauCeti.DifferentialModule.stableOnePeriodicComplexEquivalence` and
-of `TauCeti.PeriodicComplex.stableToHomotopyCommShift`. -/
+differential modules and the signed cyclic shift on one-periodic complexes. It is the composite of
+the shift comparisons of {name}`TauCeti.DifferentialModule.stableOnePeriodicComplexEquivalence` and
+of {name}`TauCeti.PeriodicComplex.stableToHomotopyCommShift`. -/
 @[instance_reducible]
 noncomputable def stableToHomotopyCommShift :
     letI := ExactStructure.differentialModule_split_isFrobenius (C := C) |>.stableHasShift
@@ -193,8 +196,8 @@ noncomputable def stableToHomotopyCommShift :
   exact inferInstanceAs ((_ ⋙ _).CommShift ℤ)
 
 /-- Componentwise, the shift comparison applies the periodic stable-to-homotopy functor to the
-shift comparison of `TauCeti.DifferentialModule.stableOnePeriodicComplexEquivalence` and then
-takes the shift comparison of `TauCeti.PeriodicComplex.stableToHomotopyCommShift`. -/
+shift comparison of {name}`TauCeti.DifferentialModule.stableOnePeriodicComplexEquivalence` and then
+takes the shift comparison of {name}`TauCeti.PeriodicComplex.stableToHomotopyCommShift`. -/
 theorem stableToHomotopy_commShiftIso_hom_app (n : ℤ)
     (X : (ExactStructure.split C).differentialModule.ProjectiveStableCategory) :
     letI := ExactStructure.differentialModule_split_isFrobenius (C := C) |>.stableHasShift
@@ -221,10 +224,10 @@ theorem stableToHomotopy_commShiftIso_hom_app (n : ℤ)
   let := PeriodicComplex.stableToHomotopyCommShift C 1
   exact Functor.commShiftIso_comp_hom_app _ _ n X
 
-/-- **Happel's triangulation of differential modules is the cone triangulation of `K₁(C)`.**
+/-- *Happel's triangulation of differential modules is the cone triangulation of $`K_1(C)`.*
 The comparison from the stable category of differential modules to the homotopy category of
 one-periodic complexes is a triangle functor; it is an equivalence
-(`TauCeti.DifferentialModule.stableHomotopyEquivalence`). -/
+({name}`TauCeti.DifferentialModule.stableHomotopyEquivalence`). -/
 theorem stableToHomotopy_isTriangulated :
     letI hE := ExactStructure.differentialModule_split_isFrobenius (C := C)
     letI := hE.stableHasShift

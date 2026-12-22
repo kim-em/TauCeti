@@ -15,74 +15,95 @@ public import Mathlib.RingTheory.Noetherian.Basic
 public import Mathlib.RingTheory.Finiteness.Nilpotent
 import TauCeti.Algebra.Lie.Basic
 import TauCeti.Algebra.Module.Submodule.AddSubMem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Restricted root spaces and maximal abelian subspaces of `𝔭`
+# Restricted root spaces and maximal abelian subspaces of $`\mathfrak{p}`
 
-Let `𝔞` be a submodule of a Lie algebra `L` and `λ` a linear functional on `𝔞`. The *restricted
-root space* `𝔤_λ = {x | [H, x] = λ(H) x for all H ∈ 𝔞}` is the joint eigenspace of the operators
-`ad H`, `H ∈ 𝔞`, and the *restricted roots* are the nonzero `λ` with `𝔤_λ ≠ 0`. The bracket carries
-`𝔤_λ × 𝔤_μ` into `𝔤_{λ + μ}`, the Killing form pairs `𝔤_λ` with `𝔤_μ` trivially unless
-`λ + μ = 0`, and the restricted root spaces are independent, so a Noetherian `L` has finitely many
-restricted roots.
+Let $`\mathfrak{a}` be a submodule of a Lie algebra $`L` and $`\lambda` a linear functional on
+$`\mathfrak{a}`. The *restricted root space*
+$`\mathfrak{g}_{\lambda} = \{x \mid [H, x] = \lambda(H) x \text{ for all } H \in \mathfrak{a}\}` is
+the joint eigenspace of the operators $`\operatorname{ad}(H)`, $`H \in \mathfrak{a}`, and the
+_restricted roots_ are the nonzero $`\lambda` with $`\mathfrak{g}_{\lambda} \ne 0`. The bracket
+carries $`\mathfrak{g}_{\lambda} \times \mathfrak{g}_{\mu}` into $`\mathfrak{g}_{\lambda + \mu}`,
+the Killing form pairs $`\mathfrak{g}_{\lambda}` with $`\mathfrak{g}_{\mu}` trivially unless
+$`\lambda + \mu = 0`, and the restricted root spaces are independent, so a Noetherian $`L` has
+finitely many restricted roots.
 
-The main case is that of a Cartan involution `θ` of a real semisimple Lie algebra, with `𝔞` a
-maximal abelian subspace of the `-1`-eigenspace `𝔭` of `θ`. For any automorphism `θ` and any
-`𝔞 ⊆ 𝔭`, `θ` maps `𝔤_λ` onto `𝔤_{-λ}`, so the restricted roots are symmetric under negation,
-`λ` and `-λ` have the same multiplicity, and distinct restricted root spaces are orthogonal for
-the twisted Killing form `B_θ`. For `𝔞` maximal abelian in `𝔭`, `𝔞` is its own centralizer in
-`𝔭`, and, when `θ` is an involution and `2` is a unit, the centralizer `𝔤_0` of `𝔞` is the sum
-of `𝔞` and its intersection `𝔪` with the fixed subalgebra `𝔨` of `θ`. Every element of `𝔭` lies
-in a maximal abelian subspace of `𝔭`, by Zorn's lemma.
+The main case is that of a Cartan involution $`\theta` of a real semisimple Lie algebra, with
+$`\mathfrak{a}` a maximal abelian subspace of the $`-1`-eigenspace $`\mathfrak{p}` of $`\theta`. For
+any automorphism $`\theta` and any $`\mathfrak{a} \subseteq \mathfrak{p}`, $`\theta` maps
+$`\mathfrak{g}_{\lambda}` onto $`\mathfrak{g}_{-\lambda}`, so the restricted roots are symmetric
+under negation, $`\lambda` and $`-\lambda` have the same multiplicity, and distinct restricted root
+spaces are orthogonal for the twisted Killing form $`B_{\theta}`. For $`\mathfrak{a}` maximal
+abelian in $`\mathfrak{p}`, $`\mathfrak{a}` is its own centralizer in $`\mathfrak{p}`, and, when
+$`\theta` is an involution and $`2` is a unit, the centralizer $`\mathfrak{g}_0` of $`\mathfrak{a}`
+is the sum of $`\mathfrak{a}` and its intersection $`\mathfrak{m}` with the fixed subalgebra
+$`\mathfrak{k}` of $`\theta`. Every element of $`\mathfrak{p}` lies in a maximal abelian subspace of
+$`\mathfrak{p}`, by Zorn's lemma.
 
 ## Main definitions
 
-* `Submodule.restrictedRootSpace`: the restricted root space `𝔤_λ` of `𝔞`.
-* `Submodule.restrictedRoots`: the set `Σ` of restricted roots of `𝔞`.
-* `LieEquiv.IsMaximalAbelianInP`: `𝔞` is maximal among the abelian subspaces of `𝔭`.
+* {forward}`Submodule.restrictedRootSpace`: the restricted root space $`\mathfrak{g}_{\lambda}` of
+  $`\mathfrak{a}`.
+* {forward}`Submodule.restrictedRoots`: the set $`\Sigma` of restricted roots of $`\mathfrak{a}`.
+* {forward}`LieEquiv.IsMaximalAbelianInP`: $`\mathfrak{a}` is maximal among the abelian subspaces of
+  $`\mathfrak{p}`.
 
 ## Main results
 
-* `Submodule.lie_mem_restrictedRootSpace`: `[𝔤_λ, 𝔤_μ] ⊆ 𝔤_{λ + μ}`.
-* `Submodule.pow_ad_apply_mem_restrictedRootSpace`: `(ad x)^k 𝔤_ν ⊆ 𝔤_{ν + kμ}` for
-  `x ∈ 𝔤_μ`.
-* `Submodule.mem_restrictedRootSpace_span_singleton_iff`: for a line `𝔞 = R ∙ H`,
-  `x ∈ 𝔤_μ ↔ [H, x] = μ(H) x`.
-* `Submodule.killingForm_eq_zero_of_mem_restrictedRootSpace`: `B(𝔤_λ, 𝔤_μ) = 0` unless
-  `λ + μ = 0`.
-* `Submodule.iSupIndep_restrictedRootSpace`, `Submodule.finite_restrictedRoots`: the restricted
-  root spaces are independent, and there are finitely many restricted roots.
-* `Submodule.isNilpotent_ad_of_mem_restrictedRootSpace`: if the restricted root spaces span a
-  Noetherian Lie algebra over a domain of characteristic zero, then `ad x` is nilpotent for `x` in
-  the restricted root space of a nonzero functional.
-* `Submodule.exists_dual_eq_of_iInf_eigenspace_ne_bot`: a nonzero joint eigenspace of the
-  operators `ad H`, `H ∈ 𝔞`, has a linear eigenvalue function.
-* `LieEquiv.map_restrictedRootSpace`: `θ 𝔤_λ = 𝔤_{-λ}` for `𝔞 ⊆ 𝔭`, so that
-  `-λ ∈ Σ ↔ λ ∈ Σ` (`LieEquiv.neg_mem_restrictedRoots_iff`) and `m_{-λ} = m_λ`
-  (`LieEquiv.finrank_restrictedRootSpace_neg`).
-* `LieEquiv.twistedKillingForm_eq_zero_of_mem_restrictedRootSpace`: distinct restricted root
-  spaces are `B_θ`-orthogonal.
-* `LieEquiv.exists_isMaximalAbelianInP_mem`: every element of `𝔭` lies in a maximal abelian
-  subspace of `𝔭`.
-* `LieEquiv.IsMaximalAbelianInP.restrictedRootSpace_zero_inf_cartanP`: `𝔞` is its own
-  centralizer in `𝔭`.
-* `LieEquiv.IsMaximalAbelianInP.restrictedRootSpace_zero_eq_sup`: `𝔤_0 = 𝔪 + 𝔞` with
-  `𝔪 = 𝔤_0 ∩ 𝔨`.
-* `LieEquiv.IsMaximalAbelianInP.restrictedRootSpace_zero_eq_iff`: `𝔤_0 = 𝔞` exactly when
-  `𝔪 = 0`.
-* `LieEquiv.IsMaximalAbelianInP.map`: the image of a maximal abelian subspace of `𝔭` under an
-  isomorphism `e` is maximal abelian in the `𝔭` of `e ∘ θ ∘ e⁻¹`.
-* `LieEquiv.isMaximalAbelianInP_of_ker_ad_inf_cartanP_le`: an abelian subspace of `𝔭`
-  containing the centralizer `Z_𝔭(H)` of one of its elements `H` is maximal abelian.
-* `LieEquiv.IsMaximalAbelianInP.eq_of_ker_ad_inf_cartanP_le`: a maximal abelian subspace `𝔟` of
-  `𝔭` containing `H` lies in, hence equals, any maximal abelian `𝔞 ⊇ Z_𝔭(H)`.
-* `LieEquiv.IsMaximalAbelianInP.map_eq_of_apply_mem`: an isomorphism carrying `H'` with
-  `Z_𝔭(H') ⊆ 𝔞'` into a maximal abelian subspace `𝔞` carries `𝔞'` onto `𝔞`.
+* {forward}`Submodule.lie_mem_restrictedRootSpace`:
+  $`[\mathfrak{g}_{\lambda}, \mathfrak{g}_{\mu}] \subseteq \mathfrak{g}_{\lambda + \mu}`.
+* {forward}`Submodule.pow_ad_apply_mem_restrictedRootSpace`:
+  $`(\operatorname{ad} x)^k \mathfrak{g}_{\nu} \subseteq \mathfrak{g}_{\nu + k\mu}` for
+  $`x \in \mathfrak{g}_{\mu}`.
+* {forward}`Submodule.mem_restrictedRootSpace_span_singleton_iff`: for a line
+  $`\mathfrak{a} = R \cdot H`, $`x \in \mathfrak{g}_{\mu} \leftrightarrow [H, x] = \mu(H) x`.
+* {forward}`Submodule.killingForm_eq_zero_of_mem_restrictedRootSpace`:
+  $`B(\mathfrak{g}_{\lambda}, \mathfrak{g}_{\mu}) = 0` unless $`\lambda + \mu = 0`.
+* {forward}`Submodule.iSupIndep_restrictedRootSpace`, {forward}`Submodule.finite_restrictedRoots`:
+  the restricted root spaces are independent, and there are finitely many restricted roots.
+* {forward}`Submodule.isNilpotent_ad_of_mem_restrictedRootSpace`: if the restricted root spaces span
+  a Noetherian Lie algebra over a domain of characteristic zero, then $`\operatorname{ad}(x)` is
+  nilpotent for $`x` in the restricted root space of a nonzero functional.
+* {forward}`Submodule.exists_dual_eq_of_iInf_eigenspace_ne_bot`: a nonzero joint eigenspace of the
+  operators $`\operatorname{ad}(H)`, $`H \in \mathfrak{a}`, has a linear eigenvalue function.
+* {forward}`LieEquiv.map_restrictedRootSpace`:
+  $`\theta \mathfrak{g}_{\lambda} = \mathfrak{g}_{-\lambda}` for
+  $`\mathfrak{a} \subseteq \mathfrak{p}`, so that
+  $`-\lambda \in \Sigma \leftrightarrow \lambda \in \Sigma`
+  ({forward}`LieEquiv.neg_mem_restrictedRoots_iff`) and $`m_{-\lambda} = m_{\lambda}`
+  ({forward}`LieEquiv.finrank_restrictedRootSpace_neg`).
+* {forward}`LieEquiv.twistedKillingForm_eq_zero_of_mem_restrictedRootSpace`: distinct restricted
+  root spaces are $`B_{\theta}`-orthogonal.
+* {forward}`LieEquiv.exists_isMaximalAbelianInP_mem`: every element of $`\mathfrak{p}` lies in a
+  maximal abelian subspace of $`\mathfrak{p}`.
+* {forward}`LieEquiv.IsMaximalAbelianInP.restrictedRootSpace_zero_inf_cartanP`: $`\mathfrak{a}` is
+  its own centralizer in $`\mathfrak{p}`.
+* {forward}`LieEquiv.IsMaximalAbelianInP.restrictedRootSpace_zero_eq_sup`:
+  $`\mathfrak{g}_0 = \mathfrak{m} + \mathfrak{a}` with
+  $`\mathfrak{m} = \mathfrak{g}_0 \cap \mathfrak{k}`.
+* {forward}`LieEquiv.IsMaximalAbelianInP.restrictedRootSpace_zero_eq_iff`:
+  $`\mathfrak{g}_0 = \mathfrak{a}` exactly when $`\mathfrak{m} = 0`.
+* {forward}`LieEquiv.IsMaximalAbelianInP.map`: the image of a maximal abelian subspace of
+  $`\mathfrak{p}` under an isomorphism $`e` is maximal abelian in the $`\mathfrak{p}` of
+  $`e \circ \theta \circ e^{-1}`.
+* {forward}`LieEquiv.isMaximalAbelianInP_of_ker_ad_inf_cartanP_le`: an abelian subspace of
+  $`\mathfrak{p}` containing the centralizer $`Z_{\mathfrak{p}}(H)` of one of its elements $`H` is
+  maximal abelian.
+* {forward}`LieEquiv.IsMaximalAbelianInP.eq_of_ker_ad_inf_cartanP_le`: a maximal abelian subspace
+  $`\mathfrak{b}` of $`\mathfrak{p}` containing $`H` lies in, hence equals, any maximal abelian
+  $`\mathfrak{a} \supseteq Z_{\mathfrak{p}}(H)`.
+* {forward}`LieEquiv.IsMaximalAbelianInP.map_eq_of_apply_mem`: an isomorphism carrying $`H'` with
+  $`Z_{\mathfrak{p}}(H') \subseteq \mathfrak{a}'` into a maximal abelian subspace $`\mathfrak{a}`
+  carries $`\mathfrak{a}'` onto $`\mathfrak{a}`.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Chapter VI, §4.
-* S. Helgason, *Differential Geometry, Lie Groups, and Symmetric Spaces*, Chapter VII, §2.
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, 2nd ed., Chapter VI, §4.
+* S. Helgason, _Differential Geometry, Lie Groups, and Symmetric Spaces_, Chapter VII, §2.
 -/
 
 public section
@@ -95,21 +116,23 @@ variable {R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
 
 /-! ### Restricted root spaces -/
 
-/-- The restricted root space `𝔤_λ = {x | [H, x] = λ(H) x for all H ∈ 𝔞}` of a submodule `𝔞` of a
-Lie algebra, for a linear functional `λ` on `𝔞`: the joint eigenspace of the operators `ad H`,
-`H ∈ 𝔞`, with eigenvalues `λ(H)`. -/
+/-- The restricted root space
+$`\mathfrak{g}_{\lambda} = \{x \mid [H, x] = \lambda(H) x \text{ for all } H \in \mathfrak{a}\}` of
+a submodule {lean}`𝔞` of a Lie algebra, for a linear functional $`\lambda` on {lean}`𝔞`: the joint
+eigenspace of the operators {forward_lean}`ad H`, $`H \in \mathfrak{a}`, with eigenvalues
+$`\lambda(H)`. -/
 def restrictedRootSpace (𝔞 : Submodule R L) (μ : Dual R 𝔞) : Submodule R L :=
   ⨅ H : 𝔞, End.eigenspace (ad R L H) (μ H)
 
-/-- The restricted roots of a submodule `𝔞` of a Lie algebra: the nonzero linear functionals `λ`
-on `𝔞` whose restricted root space `𝔤_λ` is nonzero. -/
+/-- The restricted roots of a submodule {lean}`𝔞` of a Lie algebra: the nonzero linear functionals
+$`\lambda` on {lean}`𝔞` whose restricted root space $`\mathfrak{g}_{\lambda}` is nonzero. -/
 def restrictedRoots (𝔞 : Submodule R L) : Set (Dual R 𝔞) :=
   {μ | μ ≠ 0 ∧ 𝔞.restrictedRootSpace μ ≠ ⊥}
 
 variable {𝔞 : Submodule R L} {μ ν : Dual R 𝔞} {x y : L}
 
-/-- The restricted root space `𝔤_λ` is the intersection of the eigenspaces of the `ad H`,
-`H ∈ 𝔞`, with eigenvalues `λ(H)`. -/
+/-- The restricted root space $`\mathfrak{g}_{\lambda}` is the intersection of the eigenspaces of
+the {forward_lean}`ad H`, $`H \in \mathfrak{a}`, with eigenvalues $`\lambda(H)`. -/
 theorem restrictedRootSpace_eq_iInf :
     𝔞.restrictedRootSpace μ = ⨅ H : 𝔞, End.eigenspace (ad R L H) (μ H) := by
   rw [restrictedRootSpace]
@@ -123,13 +146,13 @@ theorem mem_restrictedRootSpace :
 theorem mem_restrictedRoots : μ ∈ 𝔞.restrictedRoots ↔ μ ≠ 0 ∧ 𝔞.restrictedRootSpace μ ≠ ⊥ :=
   Iff.rfl
 
-/-- The restricted root space `𝔤_0` is the centralizer of `𝔞`. -/
+/-- The restricted root space $`\mathfrak{g}_0` is the centralizer of {lean}`𝔞`. -/
 theorem mem_restrictedRootSpace_zero :
     x ∈ 𝔞.restrictedRootSpace 0 ↔ ∀ H : 𝔞, ⁅(H : L), x⁆ = 0 := by
   simp [mem_restrictedRootSpace]
 
-/-- For a line `𝔞 = R ∙ H`, membership in `𝔤_μ` is the single eigenvector equation
-`[H, x] = μ(H) x`. -/
+/-- For a line $`\mathfrak{a} = R \cdot H`, membership in $`\mathfrak{g}_{\mu}` is the single
+eigenvector equation $`[H, x] = \mu(H) x`. -/
 theorem mem_restrictedRootSpace_span_singleton_iff {H : L} {μ : Dual R (R ∙ H)} :
     x ∈ (R ∙ H).restrictedRootSpace μ ↔ ⁅H, x⁆ = μ ⟨H, mem_span_singleton_self H⟩ • x := by
   refine ⟨fun h ↦ mem_restrictedRootSpace.mp h ⟨H, mem_span_singleton_self H⟩, fun h ↦ ?_⟩
@@ -138,12 +161,13 @@ theorem mem_restrictedRootSpace_span_singleton_iff {H : L} {μ : Dual R (R ∙ H
   rw [← SetLike.mk_smul_mk (r := c) (hx := mem_span_singleton_self H), map_smul, smul_eq_mul,
     mul_smul, ← h, coe_smul, smul_lie]
 
-/-- An abelian submodule `𝔞` lies in its centralizer `𝔤_0`. -/
+/-- An abelian submodule {lean}`𝔞` lies in its centralizer $`\mathfrak{g}_0`. -/
 theorem le_restrictedRootSpace_zero (h𝔞 : ∀ x ∈ 𝔞, ∀ y ∈ 𝔞, ⁅x, y⁆ = 0) :
     𝔞 ≤ 𝔞.restrictedRootSpace 0 :=
   fun x hx ↦ mem_restrictedRootSpace_zero.mpr fun H ↦ h𝔞 H H.property x hx
 
-/-- The bracket carries `𝔤_λ × 𝔤_μ` into `𝔤_{λ + μ}`. -/
+/-- The bracket carries $`\mathfrak{g}_{\lambda} \times \mathfrak{g}_{\mu}` into
+$`\mathfrak{g}_{\lambda + \mu}`. -/
 theorem lie_mem_restrictedRootSpace (hx : x ∈ 𝔞.restrictedRootSpace μ)
     (hy : y ∈ 𝔞.restrictedRootSpace ν) : ⁅x, y⁆ ∈ 𝔞.restrictedRootSpace (μ + ν) := by
   rw [restrictedRootSpace_eq_iInf] at hx hy ⊢
@@ -151,8 +175,9 @@ theorem lie_mem_restrictedRootSpace (hx : x ∈ 𝔞.restrictedRootSpace μ)
   simp only [LinearMap.add_apply]
   exact TauCeti.lie_mem_iInf_eigenspace_toEnd_add (H := ((↑) : 𝔞 → L)) hx hy
 
-/-- The powers of `ad x` for `x ∈ 𝔤_μ` carry `𝔤_ν` into `𝔤_{ν + kμ}`. Analogue of Mathlib's
-`LieAlgebra.toEnd_pow_apply_mem` for root spaces of a Cartan subalgebra. -/
+/-- The powers of {forward_lean}`ad x` for $`x \in \mathfrak{g}_{\mu}` carry $`\mathfrak{g}_{\nu}`
+into $`\mathfrak{g}_{\nu + k\mu}`. Analogue of Mathlib's {name}`LieAlgebra.toEnd_pow_apply_mem` for
+root spaces of a Cartan subalgebra. -/
 theorem pow_ad_apply_mem_restrictedRootSpace (hx : x ∈ 𝔞.restrictedRootSpace μ) (k : ℕ)
     (hy : y ∈ 𝔞.restrictedRootSpace ν) :
     ((ad R L x) ^ k) y ∈ 𝔞.restrictedRootSpace (ν + k • μ) := by
@@ -164,7 +189,8 @@ theorem pow_ad_apply_mem_restrictedRootSpace (hx : x ∈ 𝔞.restrictedRootSpac
     rw [succ_nsmul]
     abel
 
-/-- The Killing form pairs `𝔤_λ` and `𝔤_μ` trivially unless `λ + μ = 0`. -/
+/-- The Killing form pairs $`\mathfrak{g}_{\lambda}` and $`\mathfrak{g}_{\mu}` trivially unless
+$`\lambda + \mu = 0`. -/
 theorem killingForm_eq_zero_of_mem_restrictedRootSpace [NoZeroDivisors R]
     (hx : x ∈ 𝔞.restrictedRootSpace μ) (hy : y ∈ 𝔞.restrictedRootSpace ν) (h : μ + ν ≠ 0) :
     killingForm R L x y = 0 := by
@@ -178,7 +204,7 @@ theorem killingForm_eq_zero_of_mem_restrictedRootSpace [NoZeroDivisors R]
     linear_combination this
   exact (mul_eq_zero.mp key).resolve_left hH
 
-/-- The restricted root spaces of `𝔞` are independent. -/
+/-- The restricted root spaces of {lean}`𝔞` are independent. -/
 theorem iSupIndep_restrictedRootSpace [IsDomain R] [IsTorsionFree R L] :
     iSupIndep 𝔞.restrictedRootSpace := by
   have h𝔤 : 𝔞.restrictedRootSpace =
@@ -187,8 +213,9 @@ theorem iSupIndep_restrictedRootSpace [IsDomain R] [IsTorsionFree R L] :
   rw [h𝔤]
   exact (TauCeti.iSupIndep_iInf_eigenspace fun H : 𝔞 ↦ ad R L H).comp DFunLike.coe_injective
 
-/-- **Eigenvalue functions of `ad 𝔞` are linear.** If the joint eigenspace of the operators
-`ad H`, `H ∈ 𝔞`, for eigenvalues `χ H` is nonzero, then `χ` is a linear functional on `𝔞`. -/
+/-- *Eigenvalue functions of {lean}`ad 𝔞` are linear.* If the joint eigenspace of the operators
+{forward_lean}`ad H`, $`H \in \mathfrak{a}`, for eigenvalues $`\chi H` is nonzero, then {lean}`χ` is
+a linear functional on {lean}`𝔞`. -/
 theorem exists_dual_eq_of_iInf_eigenspace_ne_bot [IsDomain R] [IsTorsionFree R L] {χ : 𝔞 → R}
     (hχ : ⨅ H : 𝔞, End.eigenspace (ad R L H) (χ H) ≠ ⊥) : ∃ μ : Dual R 𝔞, ⇑μ = χ := by
   obtain ⟨x, hx, hx0⟩ := (Submodule.ne_bot_iff _).mp hχ
@@ -201,16 +228,17 @@ theorem exists_dual_eq_of_iInf_eigenspace_ne_bot [IsDomain R] [IsTorsionFree R L
   · rw [add_smul, ← hH, ← hH, ← hH, coe_add, add_lie]
   · rw [smul_eq_mul, RingHom.id_apply, mul_smul, ← hH, ← hH, coe_smul, smul_lie]
 
-/-- A Noetherian Lie algebra has finitely many restricted roots for each submodule `𝔞`. -/
+/-- A Noetherian Lie algebra has finitely many restricted roots for each submodule {lean}`𝔞`. -/
 theorem finite_restrictedRoots [IsDomain R] [IsTorsionFree R L] [IsNoetherian R L] :
     𝔞.restrictedRoots.Finite :=
   (finite_ne_bot_of_iSupIndep iSupIndep_restrictedRootSpace).subset fun _ hμ ↦ hμ.2
 
-/-- **`ad x` is nilpotent on a nonzero restricted root space.** If the restricted root spaces of
-`𝔞` span a Noetherian Lie algebra over a domain of characteristic zero, and `x ∈ 𝔤_μ` with
-`μ ≠ 0`, then `ad x` is nilpotent: `(ad x)^k` carries `𝔤_ν` into `𝔤_{ν + kμ}`, and only finitely
-many restricted root spaces are nonzero. Adapted from Mathlib's
-`LieModule.isNilpotent_toEnd_of_mem_rootSpace` for root spaces of a Cartan subalgebra. -/
+/-- *{forward_lean}`ad x` is nilpotent on a nonzero restricted root space.* If the restricted root
+spaces of {lean}`𝔞` span a Noetherian Lie algebra over a domain of characteristic zero, and
+$`x \in \mathfrak{g}_{\mu}` with $`\mu \ne 0`, then {forward_lean}`ad x` is nilpotent: $`(ad x)^k`
+carries $`\mathfrak{g}_{\nu}` into $`\mathfrak{g}_{\nu + k\mu}`, and only finitely many restricted
+root spaces are nonzero. Adapted from Mathlib's {name}`LieModule.isNilpotent_toEnd_of_mem_rootSpace`
+for root spaces of a Cartan subalgebra. -/
 theorem isNilpotent_ad_of_mem_restrictedRootSpace [IsDomain R] [CharZero R] [IsTorsionFree R L]
     [IsNoetherian R L] (hspan : ⨆ ν : Dual R 𝔞, 𝔞.restrictedRootSpace ν = ⊤) (hμ : μ ≠ 0)
     (hx : x ∈ 𝔞.restrictedRootSpace μ) : IsNilpotent (ad R L x) := by
@@ -255,9 +283,11 @@ variable {R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L] {θ : L ≃ₗ�
 
 open Submodule
 
-/-! ### Restricted root spaces of a subspace of `𝔭` -/
+/-! ### Restricted root spaces of a subspace of $`\mathfrak{p}` -/
 
-/-- For `𝔞 ⊆ 𝔭`, an automorphism `θ` maps `𝔤_λ` into `𝔤_{-λ}`. -/
+/-- For $`\mathfrak{a} \subseteq \mathfrak{p}`, an automorphism {lean}`θ` maps
+$`\mathfrak{g}_{\lambda}` into $`\mathfrak{g}_{-\lambda}`.
+-/
 theorem apply_mem_restrictedRootSpace_neg (h𝔞 : 𝔞 ≤ θ.cartanP)
     (hx : x ∈ 𝔞.restrictedRootSpace μ) : θ x ∈ 𝔞.restrictedRootSpace (-μ) := by
   rw [mem_restrictedRootSpace] at hx ⊢
@@ -266,27 +296,31 @@ theorem apply_mem_restrictedRootSpace_neg (h𝔞 : 𝔞 ≤ θ.cartanP)
   rw [map_lie, mem_cartanP.mp (h𝔞 H.property), neg_lie, map_smul] at h
   rw [LinearMap.neg_apply, neg_smul, ← h, neg_neg]
 
-/-- For `𝔞 ⊆ 𝔭`, an automorphism `θ` maps `𝔤_λ` onto `𝔤_{-λ}`. -/
+/-- For $`\mathfrak{a} \subseteq \mathfrak{p}`, an automorphism {lean}`θ` maps
+$`\mathfrak{g}_{\lambda}` onto $`\mathfrak{g}_{-\lambda}`.
+-/
 theorem map_restrictedRootSpace (h𝔞 : 𝔞 ≤ θ.cartanP) (μ : Dual R 𝔞) :
     (𝔞.restrictedRootSpace μ).map (θ : L →ₗ[R] L) = 𝔞.restrictedRootSpace (-μ) := by
   refine le_antisymm (map_le_iff_le_comap.mpr fun x hx ↦ apply_mem_restrictedRootSpace_neg h𝔞 hx)
     fun y hy ↦ ⟨θ.symm y, ?_, θ.apply_symm_apply y⟩
   simpa using apply_mem_restrictedRootSpace_neg (θ := θ.symm) (cartanP_symm θ ▸ h𝔞) hy
 
-/-- For `𝔞 ⊆ 𝔭`, `-λ` is a restricted root exactly when `λ` is. -/
+/-- For $`\mathfrak{a} \subseteq \mathfrak{p}`, $`-\lambda` is a restricted root exactly when
+$`\lambda` is. -/
 theorem neg_mem_restrictedRoots_iff (h𝔞 : 𝔞 ≤ θ.cartanP) :
     -μ ∈ 𝔞.restrictedRoots ↔ μ ∈ 𝔞.restrictedRoots := by
   simp only [mem_restrictedRoots, ne_eq, neg_eq_zero, ← map_restrictedRootSpace h𝔞,
     Submodule.map_eq_bot_iff]
 
-/-- For `𝔞 ⊆ 𝔭`, the restricted roots `λ` and `-λ` have the same multiplicity. -/
+/-- For $`\mathfrak{a} \subseteq \mathfrak{p}`, the restricted roots $`\lambda` and $`-\lambda` have
+the same multiplicity. -/
 theorem finrank_restrictedRootSpace_neg (h𝔞 : 𝔞 ≤ θ.cartanP) (μ : Dual R 𝔞) :
     finrank R (𝔞.restrictedRootSpace (-μ)) = finrank R (𝔞.restrictedRootSpace μ) := by
   rw [← map_restrictedRootSpace h𝔞]
   exact θ.toLinearEquiv.finrank_map_eq _
 
-/-- For `𝔞 ⊆ 𝔭`, distinct restricted root spaces are orthogonal for the twisted Killing form
-`B_θ(x, y) = -B(x, θ y)`. -/
+/-- For $`\mathfrak{a} \subseteq \mathfrak{p}`, distinct restricted root spaces are orthogonal for
+the twisted Killing form $`B_{\theta}(x, y) = -B(x, \theta y)`. -/
 theorem twistedKillingForm_eq_zero_of_mem_restrictedRootSpace [NoZeroDivisors R]
     (h𝔞 : 𝔞 ≤ θ.cartanP) (hx : x ∈ 𝔞.restrictedRootSpace μ) (hy : y ∈ 𝔞.restrictedRootSpace ν)
     (h : μ ≠ ν) : θ.twistedKillingForm x y = 0 := by
@@ -294,16 +328,16 @@ theorem twistedKillingForm_eq_zero_of_mem_restrictedRootSpace [NoZeroDivisors R]
   exact killingForm_eq_zero_of_mem_restrictedRootSpace hx
     (apply_mem_restrictedRootSpace_neg h𝔞 hy) (by rwa [← sub_eq_add_neg, sub_ne_zero])
 
-/-! ### Maximal abelian subspaces of `𝔭` -/
+/-! ### Maximal abelian subspaces of $`\mathfrak{p}` -/
 
 variable (θ) in
-/-- A maximal abelian subspace of `𝔭`: a submodule `𝔞` of the `-1`-eigenspace `𝔭` of `θ` on
-which the bracket vanishes, maximal under inclusion among such submodules
-(`Submodule.IsMaximalAbelianIn` for `S = 𝔭`). -/
+/-- A maximal abelian subspace of $`\mathfrak{p}`: a submodule {lean}`𝔞` of the $`-1`-eigenspace
+$`\mathfrak{p}` of {lean}`θ` on which the bracket vanishes, maximal under inclusion among such
+submodules ({name}`Submodule.IsMaximalAbelianIn` for $`S = \mathfrak{p}`). -/
 def IsMaximalAbelianInP (𝔞 : Submodule R L) : Prop :=
   𝔞.IsMaximalAbelianIn θ.cartanP
 
-/-- `IsMaximalAbelianInP` is `Submodule.IsMaximalAbelianIn` for `S = 𝔭`. -/
+/-- {name}`IsMaximalAbelianInP` is {name}`Submodule.IsMaximalAbelianIn` for $`S = \mathfrak{p}`. -/
 theorem isMaximalAbelianInP_iff_isMaximalAbelianIn :
     θ.IsMaximalAbelianInP 𝔞 ↔ 𝔞.IsMaximalAbelianIn θ.cartanP :=
   Iff.rfl
@@ -316,23 +350,27 @@ theorem le_cartanP (h𝔞 : θ.IsMaximalAbelianInP 𝔞) : 𝔞 ≤ θ.cartanP :
 theorem lie_eq_zero (h𝔞 : θ.IsMaximalAbelianInP 𝔞) (hx : x ∈ 𝔞) (hy : y ∈ 𝔞) : ⁅x, y⁆ = 0 :=
   (isMaximalAbelianInP_iff_isMaximalAbelianIn.mp h𝔞).lie_eq_zero hx hy
 
-/-- A maximal abelian subspace `𝔞` of `𝔭` lies in its centralizer `𝔤_0`. -/
+/-- A maximal abelian subspace {lean}`𝔞` of $`\mathfrak{p}` lies in its centralizer
+$`\mathfrak{g}_0`. -/
 theorem le_restrictedRootSpace_zero (h𝔞 : θ.IsMaximalAbelianInP 𝔞) :
     𝔞 ≤ 𝔞.restrictedRootSpace 0 :=
   Submodule.le_restrictedRootSpace_zero fun _ hx _ hy ↦ h𝔞.lie_eq_zero hx hy
 
-/-- A maximal abelian subspace `𝔞` of `𝔭` is its own centralizer in `𝔭`: `𝔤_0 ∩ 𝔭 = 𝔞`. -/
+/-- A maximal abelian subspace {lean}`𝔞` of $`\mathfrak{p}` is its own centralizer in
+$`\mathfrak{p}`: $`\mathfrak{g}_0 \cap \mathfrak{p} = \mathfrak{a}`. -/
 theorem restrictedRootSpace_zero_inf_cartanP (h𝔞 : θ.IsMaximalAbelianInP 𝔞) :
     𝔞.restrictedRootSpace 0 ⊓ θ.cartanP = 𝔞 := by
   refine le_antisymm (fun x ⟨hx0, hxp⟩ ↦ ?_) (le_inf h𝔞.le_restrictedRootSpace_zero h𝔞.le_cartanP)
   exact (isMaximalAbelianInP_iff_isMaximalAbelianIn.mp h𝔞).mem_of_forall_lie_eq_zero hxp
     fun t ht ↦ mem_restrictedRootSpace_zero.mp hx0 ⟨t, ht⟩
 
-/-- The centralizer `𝔤_0` of a maximal abelian subspace `𝔞` of `𝔭` is the sum of `𝔞` and
-`𝔪 = 𝔤_0 ∩ 𝔨`, for an involution when `2` is a unit. This states only the sum; that it is
-direct, as `𝔞 ⊆ 𝔭` and `𝔨` and `𝔭` are complementary
-(`LieEquiv.isCompl_fixedSubalgebra_cartanP`), is not stated as a lemma. For `𝔤_0 = 𝔞` exactly
-when `𝔪 = 0`, see `LieEquiv.IsMaximalAbelianInP.restrictedRootSpace_zero_eq_iff`. -/
+/-- The centralizer $`\mathfrak{g}_0` of a maximal abelian subspace {lean}`𝔞` of $`\mathfrak{p}` is
+the sum of {lean}`𝔞` and $`\mathfrak{m} = \mathfrak{g}_0 \cap \mathfrak{k}`, for an involution when
+$`2` is a unit. This states only the sum; that it is direct, as
+$`\mathfrak{a} \subseteq \mathfrak{p}` and $`\mathfrak{k}` and $`\mathfrak{p}` are complementary
+({name}`LieEquiv.isCompl_fixedSubalgebra_cartanP`), is not stated as a lemma. For
+$`\mathfrak{g}_0 = \mathfrak{a}` exactly when $`\mathfrak{m} = 0`, see
+{forward}`LieEquiv.IsMaximalAbelianInP.restrictedRootSpace_zero_eq_iff`. -/
 theorem restrictedRootSpace_zero_eq_sup (h2 : IsUnit (2 : R)) (hθ : Function.Involutive θ)
     (h𝔞 : θ.IsMaximalAbelianInP 𝔞) :
     𝔞.restrictedRootSpace 0 =
@@ -346,8 +384,9 @@ theorem restrictedRootSpace_zero_eq_sup (h2 : IsUnit (2 : R)) (hθ : Function.In
   rw [← h𝔞.restrictedRootSpace_zero_inf_cartanP]
   exact ⟨sub_mem hx hθx, sub_apply_mem_cartanP hθ x⟩
 
-/-- **`𝔤_0 = 𝔞` exactly when `𝔪 = 0`**: the centralizer of a maximal abelian subspace `𝔞` of
-`𝔭` is `𝔞` itself exactly when `𝔪 = 𝔤_0 ∩ 𝔨` vanishes. -/
+/-- *$`\mathfrak{g}_0 = \mathfrak{a}` exactly when $`\mathfrak{m} = 0`*: the centralizer of a
+maximal abelian subspace {lean}`𝔞` of $`\mathfrak{p}` is {lean}`𝔞` itself exactly when
+$`\mathfrak{m} = \mathfrak{g}_0 \cap \mathfrak{k}` vanishes. -/
 theorem restrictedRootSpace_zero_eq_iff (h2 : IsUnit (2 : R)) (hθ : Function.Involutive θ)
     (h𝔞 : θ.IsMaximalAbelianInP 𝔞) :
     𝔞.restrictedRootSpace 0 = 𝔞 ↔
@@ -362,8 +401,8 @@ theorem restrictedRootSpace_zero_eq_iff (h2 : IsUnit (2 : R)) (hθ : Function.In
     rw [h𝔞.restrictedRootSpace_zero_eq_sup h2 hθ, h, bot_sup_eq]
 
 variable {L' : Type*} [LieRing L'] [LieAlgebra R L'] in
-/-- The image under `e` of a maximal abelian subspace of the `-1`-eigenspace of `θ` is a maximal
-abelian subspace of the `-1`-eigenspace of `e ∘ θ ∘ e⁻¹`. -/
+/-- The image under {lean}`e` of a maximal abelian subspace of the $`-1`-eigenspace of {lean}`θ` is
+a maximal abelian subspace of the $`-1`-eigenspace of $`e \circ \theta \circ e^{-1}`. -/
 theorem map (h𝔞 : θ.IsMaximalAbelianInP 𝔞) (e : L ≃ₗ⁅R⁆ L') :
     (e.conj θ).IsMaximalAbelianInP (𝔞.map (e.toLinearEquiv : L →ₗ[R] L')) := by
   set f := e.toLinearEquiv
@@ -385,28 +424,29 @@ theorem map (h𝔞 : θ.IsMaximalAbelianInP 𝔞) (e : L ≃ₗ⁅R⁆ L') :
 
 end IsMaximalAbelianInP
 
-/-! ### Centralizers of elements and maximal abelian subspaces of `𝔭` -/
+/-! ### Centralizers of elements and maximal abelian subspaces of $`\mathfrak{p}` -/
 
 section Centralizer
 
 variable {𝔟 : Submodule R L} {H : L}
 
-/-- An abelian subspace of `𝔭` lies in the centralizer in `𝔭` of each of its elements. -/
+/-- An abelian subspace of $`\mathfrak{p}` lies in the centralizer in $`\mathfrak{p}` of each of its
+elements. -/
 private theorem le_ker_ad_inf_cartanP (h𝔟 : 𝔟 ≤ θ.cartanP) (hab : ∀ x ∈ 𝔟, ∀ y ∈ 𝔟, ⁅x, y⁆ = 0)
     (hH : H ∈ 𝔟) : 𝔟 ≤ LinearMap.ker (ad R L H) ⊓ θ.cartanP :=
   fun _ hx ↦ ⟨LinearMap.mem_ker.mpr (hab H hH _ hx), h𝔟 hx⟩
 
-/-- An abelian subspace `𝔞` of `𝔭` that contains the centralizer `Z_𝔭(H)` of one of its elements
-`H` is maximal abelian in `𝔭`. -/
+/-- An abelian subspace {lean}`𝔞` of $`\mathfrak{p}` that contains the centralizer
+$`Z_{\mathfrak{p}}(H)` of one of its elements {lean}`H` is maximal abelian in $`\mathfrak{p}`. -/
 theorem isMaximalAbelianInP_of_ker_ad_inf_cartanP_le (h𝔞 : 𝔞 ≤ θ.cartanP)
     (hab : ∀ x ∈ 𝔞, ∀ y ∈ 𝔞, ⁅x, y⁆ = 0) (hH𝔞 : H ∈ 𝔞)
     (hH : LinearMap.ker (ad R L H) ⊓ θ.cartanP ≤ 𝔞) : θ.IsMaximalAbelianInP 𝔞 :=
   isMaximalAbelianInP_iff_isMaximalAbelianIn.mpr <| .mk h𝔞 hab
     fun _ h𝔟 h𝔟ab h𝔞𝔟 ↦ (le_ker_ad_inf_cartanP h𝔟 h𝔟ab (h𝔞𝔟 hH𝔞)).trans hH
 
-/-- **Uniqueness of the maximal abelian subspace through `H`.** If a maximal abelian subspace `𝔞`
-of `𝔭` contains the centralizer `Z_𝔭(H)`, then every maximal abelian subspace of `𝔭` containing
-`H` equals `𝔞`. -/
+/-- *Uniqueness of the maximal abelian subspace through {lean}`H`.* If a maximal abelian subspace
+{lean}`𝔞` of $`\mathfrak{p}` contains the centralizer $`Z_{\mathfrak{p}}(H)`, then every maximal
+abelian subspace of $`\mathfrak{p}` containing {lean}`H` equals {lean}`𝔞`. -/
 theorem IsMaximalAbelianInP.eq_of_ker_ad_inf_cartanP_le (h𝔞 : θ.IsMaximalAbelianInP 𝔞)
     (h𝔟 : θ.IsMaximalAbelianInP 𝔟) (hH𝔟 : H ∈ 𝔟)
     (hH : LinearMap.ker (ad R L H) ⊓ θ.cartanP ≤ 𝔞) : 𝔟 = 𝔞 := by
@@ -417,11 +457,12 @@ theorem IsMaximalAbelianInP.eq_of_ker_ad_inf_cartanP_le (h𝔞 : θ.IsMaximalAbe
       (fun _ hx _ hy ↦ h𝔞.lie_eq_zero hx hy) h𝔟𝔞)
 
 variable {L' : Type*} [LieRing L'] [LieAlgebra R L'] in
-/-- **Conjugating maximal abelian subspaces through a regular element.** Let `𝔞` be a maximal
-abelian subspace of `𝔭` and `H` an element whose centralizer `Z_𝔭(H)` lies in `𝔞`. If an
-isomorphism `e` carries `H` into a maximal abelian subspace `𝔟` of the `-1`-eigenspace of
-`e ∘ θ ∘ e⁻¹`, then `e` carries `𝔞` onto `𝔟`. For an automorphism `e` commuting with `θ` this
-says that `e 𝔞 = 𝔟` as soon as `e H ∈ 𝔟`. -/
+/-- *Conjugating maximal abelian subspaces through a regular element.* Let {lean}`𝔞` be a maximal
+abelian subspace of $`\mathfrak{p}` and {lean}`H` an element whose centralizer
+$`Z_{\mathfrak{p}}(H)` lies in {lean}`𝔞`. If an isomorphism {lean}`e` carries {lean}`H` into a
+maximal abelian subspace {lean}`𝔟` of the $`-1`-eigenspace of $`e \circ \theta \circ e^{-1}`, then
+{lean}`e` carries {lean}`𝔞` onto {lean}`𝔟`. For an automorphism {lean}`e` commuting with {lean}`θ`
+this says that $`e \mathfrak{a} = \mathfrak{b}` as soon as {lean}`e H ∈ 𝔟`. -/
 theorem IsMaximalAbelianInP.map_eq_of_apply_mem (h𝔞 : θ.IsMaximalAbelianInP 𝔞)
     (hH : LinearMap.ker (ad R L H) ⊓ θ.cartanP ≤ 𝔞) (e : L ≃ₗ⁅R⁆ L') {𝔟 : Submodule R L'}
     (h𝔟 : (e.conj θ).IsMaximalAbelianInP 𝔟) (he : e H ∈ 𝔟) :
@@ -432,20 +473,20 @@ theorem IsMaximalAbelianInP.map_eq_of_apply_mem (h𝔞 : θ.IsMaximalAbelianInP 
 
 end Centralizer
 
-/-- The zero subspace is maximal abelian in `𝔭` exactly when `𝔭 = 0`. -/
+/-- The zero subspace is maximal abelian in $`\mathfrak{p}` exactly when $`\mathfrak{p} = 0`. -/
 theorem isMaximalAbelianInP_bot_iff : θ.IsMaximalAbelianInP ⊥ ↔ θ.cartanP = ⊥ := by
   refine ⟨fun h ↦ by simpa using h.restrictedRootSpace_zero_inf_cartanP, fun h ↦ ?_⟩
   exact isMaximalAbelianInP_iff_isMaximalAbelianIn.mpr <| .mk bot_le (by simp)
     fun _ h𝔟 _ _ ↦ h ▸ h𝔟
 
 variable (θ) in
-/-- Every abelian subspace of `𝔭` lies in a maximal one, by Zorn's lemma. -/
+/-- Every abelian subspace of $`\mathfrak{p}` lies in a maximal one, by Zorn's lemma. -/
 theorem exists_isMaximalAbelianInP_ge {𝔟 : Submodule R L} (h𝔟 : 𝔟 ≤ θ.cartanP)
     (hab : ∀ x ∈ 𝔟, ∀ y ∈ 𝔟, ⁅x, y⁆ = 0) : ∃ 𝔞, 𝔟 ≤ 𝔞 ∧ θ.IsMaximalAbelianInP 𝔞 :=
   (exists_isMaximalAbelianIn_ge h𝔟 hab).imp
     fun _ h ↦ ⟨h.1, isMaximalAbelianInP_iff_isMaximalAbelianIn.mpr h.2⟩
 
-/-- Every element of `𝔭` lies in a maximal abelian subspace of `𝔭`. -/
+/-- Every element of $`\mathfrak{p}` lies in a maximal abelian subspace of $`\mathfrak{p}`. -/
 theorem exists_isMaximalAbelianInP_mem (hx : x ∈ θ.cartanP) :
     ∃ 𝔞, θ.IsMaximalAbelianInP 𝔞 ∧ x ∈ 𝔞 := by
   obtain ⟨𝔞, hx𝔞, h𝔞⟩ := exists_isMaximalAbelianInP_ge θ
@@ -455,7 +496,7 @@ theorem exists_isMaximalAbelianInP_mem (hx : x ∈ θ.cartanP) :
       simp
   exact ⟨𝔞, h𝔞, hx𝔞 (mem_span_singleton_self x)⟩
 
-/-- `𝔭` has a maximal abelian subspace. -/
+/-- $`\mathfrak{p}` has a maximal abelian subspace. -/
 theorem exists_isMaximalAbelianInP (θ : L ≃ₗ⁅R⁆ L) : ∃ 𝔞, θ.IsMaximalAbelianInP 𝔞 :=
   (exists_isMaximalAbelianInP_mem (zero_mem θ.cartanP)).imp fun _ h ↦ h.1
 

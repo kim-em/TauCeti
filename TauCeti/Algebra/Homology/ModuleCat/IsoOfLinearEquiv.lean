@@ -7,20 +7,27 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.Algebra.Homology.HomologicalComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphisms of chain complexes of modules given by explicit linear data
 
-Let `C` and `D` be chain complexes of `R`-modules whose terms and differentials are given
-explicitly: `C.X m` is `ModuleCat.of R (U m)` with differentials `∂ m : U (m + 1) →ₗ[R] U m`, and
-`D.X m` is `ModuleCat.of R (V m)` with differentials `δ m`, up to the equalities of objects recorded
-by `eqToHom`. This is the shape of a complex built with `ChainComplex.of` together with its
-characteristic `_X` and `_d` lemmas. A family of `R`-linear equivalences `e m : U m ≃ₗ[R] V m`
-which intertwines `∂` with `δ` gives an isomorphism `C ≅ D`
-(`ChainComplex.isoOfLinearEquiv`), whose components are `e m` and `(e m).symm`.
+Let $`C` and $`D` be chain complexes of $`R`-modules whose terms and differentials are given
+explicitly: the term {name}`HomologicalComplex.X` of $`C` at $`m` is {name}`ModuleCat.of` applied to
+$`R` and $`U(m)` with differentials $`\partial m`, an $`R`-linear map from $`U(m + 1)` to $`U(m)`,
+and the term {name}`HomologicalComplex.X` of $`D` at $`m` is {name}`ModuleCat.of` applied to $`R`
+and $`V(m)` with differentials $`\delta m`, up to the equalities of objects recorded by
+{name}`CategoryTheory.eqToHom`. This is the shape of a complex built with {name}`ChainComplex.of`
+together with its characteristic lemmas {name}`ChainComplex.of_X` and {name}`ChainComplex.of_d`. A
+family of $`R`-linear equivalences $`e(m)`, an $`R`-linear equivalence from $`U(m)` to $`V(m)`,
+which intertwines $`\partial` with $`\delta` gives an isomorphism
+$`C \cong D` ({forward}`ChainComplex.isoOfLinearEquiv`), whose components are $`e(m)` and the
+inverse equivalences $`e(m)^{-1}`.
 
-Mathlib's `HomologicalComplex.Hom.isoOfComponents` builds an isomorphism from isomorphisms of the
-terms commuting with the differentials; this file specializes it to linear equivalences of
+Mathlib's {name}`HomologicalComplex.Hom.isoOfComponents` builds an isomorphism from isomorphisms of
+the terms commuting with the differentials; this file specializes it to linear equivalences of
 explicitly given terms, so the commutation is checked on elements.
 -/
 
@@ -42,9 +49,10 @@ variable {R : Type u} [Ring R] {α : Type*} [AddRightCancelSemigroup α] [One α
   (hdD : ∀ m, D.d (m + 1) m = eqToHom (hD (m + 1)) ≫ ModuleCat.ofHom (δ m) ≫ eqToHom (hD m).symm)
 
 include hdC hdD in
-/-- The isomorphism of chain complexes `C ≅ D` whose terms and differentials are given by explicit
-linear data `U`, `d` and `V`, `δ`, from `R`-linear equivalences `e m : U m ≃ₗ[R] V m` which
-intertwine `d` with `δ`. -/
+/-- The isomorphism of chain complexes $`C \cong D` whose terms and differentials are given by
+explicit linear data {lean}`U`, {lean}`d` and {lean}`V`, {lean}`δ`, from {lean}`R`-linear
+equivalences $`e(m)`, an $`R`-linear equivalence from $`U(m)` to $`V(m)`, which intertwine {lean}`d`
+with {lean}`δ`. -/
 noncomputable def isoOfLinearEquiv (e : ∀ m, U m ≃ₗ[R] V m)
     (he : ∀ m c, e m (d m c) = δ m (e (m + 1) c)) : C ≅ D :=
   HomologicalComplex.Hom.isoOfComponents
@@ -57,7 +65,7 @@ noncomputable def isoOfLinearEquiv (e : ∀ m, U m ≃ₗ[R] V m)
     ext c
     exact (he m c).symm)
 
-/-- The isomorphism given by explicit linear data is `e m` in degree `m`. -/
+/-- The isomorphism given by explicit linear data is {lean}`e m` in degree {lean}`m`. -/
 @[simp]
 theorem isoOfLinearEquiv_hom_f (e : ∀ m, U m ≃ₗ[R] V m)
     (he : ∀ m c, e m (d m c) = δ m (e (m + 1) c)) (m : α) :
@@ -65,7 +73,8 @@ theorem isoOfLinearEquiv_hom_f (e : ∀ m, U m ≃ₗ[R] V m)
       eqToHom (hC m) ≫ ModuleCat.ofHom (e m).toLinearMap ≫ eqToHom (hD m).symm :=
   (rfl)
 
-/-- The inverse of the isomorphism given by explicit linear data is `(e m).symm` in degree `m`. -/
+/-- The inverse of the isomorphism given by explicit linear data is {lean}`(e m).symm` in degree
+{lean}`m`. -/
 @[simp]
 theorem isoOfLinearEquiv_inv_f (e : ∀ m, U m ≃ₗ[R] V m)
     (he : ∀ m c, e m (d m c) = δ m (e (m + 1) c)) (m : α) :

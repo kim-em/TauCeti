@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Homology.Periodic.CommShift
 public import TauCeti.Algebra.Homology.Periodic.Connecting
 public import TauCeti.CategoryTheory.Exact.Stable.Triangulated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Periodic homotopy categories are triangulated
@@ -17,28 +20,32 @@ stable category is equivalent to Mathlib's homotopy category. The equivalence co
 all integral shifts, retaining the signed cyclic shift on the homotopy category. Transporting
 Happel's triangulation along it makes the periodic homotopy category triangulated.
 
-Its distinguished triangles are precisely the triangles isomorphic to images of distinguished
-stable triangles. This description supplies the categorical structure for comparison with
-explicit mapping-cone triangles. `mappingCone_mem_distTriang` proves the mapping-cone triangle
-is distinguished, and `mem_distTriang_iff` shows every distinguished triangle is isomorphic to one.
-No abelianity or positive-period assumption is needed; period
-zero gives integer indexing.
+Its distinguished triangles are precisely the triangles isomorphic to images of distinguished stable
+triangles. This description supplies the categorical structure for comparison with explicit
+mapping-cone triangles.
+{forward (full := TauCeti.PeriodicComplex.mappingCone_mem_distTriang)}`mappingCone_mem_distTriang`
+proves the mapping-cone triangle is distinguished, and
+{forward (full := TauCeti.PeriodicComplex.mem_distTriang_iff)}`mem_distTriang_iff` shows every
+distinguished triangle is isomorphic to one. No abelianity or positive-period assumption is needed;
+period zero gives integer indexing.
 
-`homotopyCategory_mem_distTriang_iff` characterizes distinguished triangles as images of
-standard stable triangles of componentwise split conflations, up to isomorphism.
-`homotopyCategory_map_stableConflationTriangle_mem_distTriang` supplies the corresponding
-introduction rule.
+{forward (full := TauCeti.PeriodicComplex.homotopyCategory_mem_distTriang_iff)}`homotopyCategory_mem_distTriang_iff`
+characterizes distinguished triangles as images of standard stable triangles of componentwise split
+conflations, up to isomorphism.
+{forward (full := TauCeti.PeriodicComplex.homotopyCategory_map_stableConflationTriangle_mem_distTriang)}`homotopyCategory_map_stableConflationTriangle_mem_distTriang`
+supplies the corresponding introduction rule.
 
-The transport follows `TauCeti.CommutativeAlgebra.MatrixFactorization.Triangulated`, using
-Mathlib's localization at isomorphisms.
+The transport follows
+{module -checked}`TauCeti.CommutativeAlgebra.MatrixFactorization.Triangulated`, using Mathlib's
+localization at isomorphisms.
 
 ## References
 
 * D. Happel, *Triangulated Categories in the Representation Theory of Finite Dimensional
   Algebras*, Chapter I, Section 2, Theorem 2.6.
-* B. Keller, *Chain complexes and stable categories*, Manuscripta Mathematica **67**
+* B. Keller, _Chain complexes and stable categories_, Manuscripta Mathematica *67*
   (1990), 379–417, Section 1.
-* T. Stai, *The triangulated hull of periodic complexes*, Mathematical Research Letters **25**
+* T. Stai, _The triangulated hull of periodic complexes_, Mathematical Research Letters *25*
   (2018), 199–236, Section 3.
 -/
 
@@ -160,9 +167,10 @@ theorem mappingConeTriangle_mor₃ {X Y : CochainComplex C (ZMod n)} (f : X ⟶ 
         ((HomotopyCategory.quotient C (ComplexShape.up (ZMod n))).commShiftIso (1 : ℤ)).hom.app X :=
   rfl
 
-/-- **Mapping-cone triangles are distinguished.** For a morphism `f : X ⟶ Y` of periodic
-complexes, the image in the homotopy category of the triangle
-`X ⟶ Y ⟶ cone(f) ⟶ X⟦1⟧`, whose last map is minus the cone projection, is distinguished. -/
+/-- *Mapping-cone triangles are distinguished.* For a morphism $`f : X \longrightarrow Y` of
+periodic complexes, the image in the homotopy category of the triangle
+$`X \longrightarrow Y \longrightarrow \operatorname{cone}(f) \longrightarrow X[1]`, whose last map
+is minus the cone projection, is distinguished. -/
 theorem mappingCone_mem_distTriang {X Y : CochainComplex C (ZMod n)} (f : X ⟶ Y) :
     mappingConeTriangle f ∈
       distTriang (HomotopyCategory C (ComplexShape.up (ZMod n))) := by
@@ -191,9 +199,10 @@ theorem mappingCone_mem_distTriang {X Y : CochainComplex C (ZMod n)} (f : X ⟶ 
       (ExactStructure.projectiveStableFunctor_comp_homologicalComplexSplitStableToHomotopy
         C _ _), eqToHom_map]
 
-/-- **The triangulation of the periodic homotopy category is the mapping-cone triangulation.**
-A triangle is distinguished exactly when it is isomorphic to the image of a mapping-cone triangle
-`X ⟶ Y ⟶ cone(f) ⟶ X⟦1⟧` of periodic complexes, whose last map is minus the cone projection. -/
+/-- *The triangulation of the periodic homotopy category is the mapping-cone triangulation.* A
+triangle is distinguished exactly when it is isomorphic to the image of a mapping-cone triangle
+$`X \longrightarrow Y \longrightarrow \operatorname{cone}(f) \longrightarrow X[1]` of periodic
+complexes, whose last map is minus the cone projection. -/
 theorem mem_distTriang_iff (T : Triangle (HomotopyCategory C (ComplexShape.up (ZMod n)))) :
     T ∈ distTriang (HomotopyCategory C (ComplexShape.up (ZMod n))) ↔
       ∃ (X Y : CochainComplex C (ZMod n)) (f : X ⟶ Y),

@@ -7,11 +7,14 @@ module
 
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splicing short exact sequences
 
-A bi-infinite sequence `Zⁿ → Pⁿ → Zⁿ⁺¹` of short complexes gives a cochain complex on the
+A bi-infinite sequence $`Z^n \to P^n \to Z^{n+1}` of short complexes gives a cochain complex on the
 middle terms. Its differential is the projection of one short complex followed by the
 inclusion of the next. When the short complexes are short exact, the resulting complex is
 acyclic and its cycles are the first terms of the short complexes. This construction turns
@@ -19,15 +22,18 @@ successive presentations and copresentations into complete resolutions.
 
 ## References
 
-* Charles A. Weibel, *An Introduction to Homological Algebra*, Section 2.2.
+* Charles A. Weibel, _An Introduction to Homological Algebra_, Section 2.2.
 
 ## Implementation notes
 
-The constructor is an exposed abbreviation, like Mathlib's `CochainComplex.of`: its terms
-must reduce to the prescribed middle objects for the statements of `splice_d`,
-`spliceCyclesIso_hom_iCycles`, and `spliceCyclesIso_inv_f` to typecheck. The equality
-`splice_X` does not provide this definitional equality; an unexposed constructor would require
-transporting the morphisms along that equality in these statements.
+The constructor is an exposed abbreviation, like Mathlib's {name}`CochainComplex.of`: its terms must
+reduce to the prescribed middle objects for the statements of
+{forward (full := CochainComplex.splice_d)}`splice_d`,
+{forward (full := CochainComplex.spliceCyclesIso_hom_iCycles)}`spliceCyclesIso_hom_iCycles`, and
+{forward (full := CochainComplex.spliceCyclesIso_inv_f)}`spliceCyclesIso_inv_f` to typecheck. The
+equality {forward (full := CochainComplex.splice_X)}`splice_X` does not provide this definitional
+equality; an unexposed constructor would require transporting the morphisms along that equality in
+these statements.
 -/
 
 public section
@@ -41,14 +47,16 @@ namespace CochainComplex
 variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C]
   (S : ℤ → ShortComplex C) (e : ∀ n, (S n).X₃ ≅ (S (n + 1)).X₁)
 
-/-- Splice successive short complexes along the specified identifications of their end terms.
-The objects are their middle terms and the differential is `g ≫ e.hom ≫ f`. -/
+/-- Splice successive short complexes along the specified identifications of their end terms. The
+objects are their middle terms and the differential is
+{lean}`fun n => (S n).g ≫ (e n).hom ≫ (S (n + 1)).f`. -/
 noncomputable abbrev splice : CochainComplex C ℤ :=
   CochainComplex.of (fun n ↦ (S n).X₂)
     (fun n ↦ (S n).g ≫ (e n).hom ≫ (S (n + 1)).f)
     (fun n ↦ by simp [Category.assoc, (S (n + 1)).zero_assoc])
 
-/-- The term in degree `n` of the spliced complex is the middle term of the `n`-th short complex. -/
+/-- The term in degree {lean}`n` of the spliced complex is the middle term of the {lean}`n`-th short
+complex. -/
 @[simp]
 theorem splice_X (n : ℤ) : (splice S e).X n = (S n).X₂ := (rfl)
 

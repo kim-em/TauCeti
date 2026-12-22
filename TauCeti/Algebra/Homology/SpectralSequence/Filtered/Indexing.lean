@@ -9,71 +9,77 @@ public import TauCeti.Algebra.Homology.SpectralSequence.BidegreeAssignment
 public import TauCeti.Algebra.Homology.SpectralSequence.Reindex
 public import TauCeti.Algebra.Homology.SpectralSequence.Filtered.Exhaustive
 public import TauCeti.Algebra.Homology.SpectralSequence.Filtered.FirstPage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classical indexing of the spectral sequence of a filtered complex
 
-The spectral sequence `CochainComplex.spectralSequence` of an increasing filtration `F` of a
-cochain complex `K` is Mathlib's spectral sequence of a spectral object for the recipe
-`coreE₂Cohomological`: its first page is numbered `2`, and the object at `(a, b)` on it is
-`H^{a+b}(F_{b+1}/F_b)`. This file writes it in the two classical `E₁` indexings, by reindexing
-(`CategoryTheory.SpectralSequence.reindex`) along a shift of the pages by `1` and an affine
-bijection of `ℤ × ℤ`.
+The spectral sequence {name}`CochainComplex.spectralSequence` of an increasing filtration $`F` of a
+cochain complex $`K` is Mathlib's spectral sequence of a spectral object for the recipe
+{name (full := CategoryTheory.Abelian.SpectralObject.coreE₂Cohomological)}`coreE₂Cohomological`: its
+first page is numbered $`2`, and the object at $`(a, b)` on it is $`H^{a+b}(F_{b+1}/F_b)`. This file
+writes it in the two classical $`E_1` indexings, by reindexing
+({name}`CategoryTheory.SpectralSequence.reindex`) along a shift of the pages by $`1` and an affine
+bijection of $`\mathbb{Z} \times \mathbb{Z}`.
 
-* **Decreasing filtrations of cochain complexes.** For a decreasing filtration `F^p` of `K`,
-  `CochainComplex.decreasingFiltrationSpectralSequence F hF` is a cohomological spectral sequence
-  (`CategoryTheory.CohomologicalSpectralSequence`) starting on page `1`, with differentials
-  `d_r : E_r^{p,q} ⟶ E_r^{p+r,q-r+1}`, and with
-  `E₁^{p,q} ≅ H^{p+q}(F^p/F^{p+1})`
-  (`CochainComplex.decreasingFiltrationSpectralSequenceFirstPageXIso`). Its first differential is
-  the connecting map of the short exact sequence `F^{p+1}/F^{p+2} ⟶ F^p/F^{p+2} ⟶ F^p/F^{p+1}`
-  (`CochainComplex.decreasingFiltrationSpectralSequence_first_page_d_eq`). It is the spectral
-  sequence of the increasing filtration `G_t = F^{-t}`, whose page `r + 1` has at
-  `(2p + q + 1, -p - 1)` the object `E_r^{p,q}`, with the same differentials
-  (`CochainComplex.decreasingFiltrationSpectralSequencePageXIso_hom_d`). A morphism of complexes
-  sending each `F^p` into the stage `G^p` of a decreasing filtration of its target induces a
-  morphism of spectral sequences (`CochainComplex.decreasingFiltrationSpectralSequenceMap`),
-  functorially, which on the first page is the map in cohomology of the induced morphisms of graded
-  pieces
-  (`CochainComplex.decreasingFiltrationSpectralSequenceFirstPageXIso_hom_naturality`).
-* **Increasing filtrations of chain complexes.** A chain complex is regarded as a cochain complex
-  `K` with `K^{-n} = C_n`. For an increasing filtration `F_p` of `K`,
-  `CochainComplex.homologicalFiltrationSpectralSequence F hF` starts on page `1`, with
-  differentials `d_r : E^r_{p,q} ⟶ E^r_{p-r,q+r-1}` and
-  `E¹_{p,q} ≅ H_{p+q}(F_p/F_{p-1}) = H^{-(p+q)}(F_p/F_{p-1})`
-  (`CochainComplex.homologicalFiltrationSpectralSequenceFirstPageXIso`), and its first differential
-  is the connecting map of `F_{p-1}/F_{p-2} ⟶ F_p/F_{p-2} ⟶ F_p/F_{p-1}`
-  (`CochainComplex.homologicalFiltrationSpectralSequence_first_page_d_eq`). Its page `r` has at
-  `(p, q)` the object of page `r + 1` of the spectral sequence of `F` at `(1 - 2p - q, p - 1)`,
-  with the same differentials
-  (`CochainComplex.homologicalFiltrationSpectralSequencePageXIso_hom_d`) and the same passage to
-  the next page on cycles
-  (`CochainComplex.homologicalFiltrationSpectralSequence_liftCycles_homologyπ_iso_hom`). A
-  morphism of complexes sending each `F_p` into the stage `G_p` of an increasing filtration of its
+* *Decreasing filtrations of cochain complexes.* For a decreasing filtration $`F^p` of $`K`,
+  {forward}`CochainComplex.decreasingFiltrationSpectralSequence` applied to $`F` and $`hF` is a
+  cohomological spectral sequence ({name}`CategoryTheory.CohomologicalSpectralSequence`) starting on
+  page $`1`, with differentials $`d_r : E_r^{p,q} \longrightarrow E_r^{p+r,q-r+1}`, and with
+  $`E_1^{p,q} \cong H^{p+q}(F^p/F^{p+1})`
+  ({forward}`CochainComplex.decreasingFiltrationSpectralSequenceFirstPageXIso`). Its first
+  differential is the connecting map of the short exact sequence
+  $`F^{p+1}/F^{p+2} \longrightarrow F^p/F^{p+2} \longrightarrow F^p/F^{p+1}`
+  ({forward}`CochainComplex.decreasingFiltrationSpectralSequence_first_page_d_eq`). It is the
+  spectral sequence of the increasing filtration $`G_t = F^{-t}`, whose page $`r + 1` has at
+  $`(2p + q + 1, -p - 1)` the object $`E_r^{p,q}`, with the same differentials
+  ({forward}`CochainComplex.decreasingFiltrationSpectralSequencePageXIso_hom_d`). A morphism of
+  complexes sending each $`F^p` into the stage $`G^p` of a decreasing filtration of its target
+  induces a morphism of spectral sequences
+  ({forward}`CochainComplex.decreasingFiltrationSpectralSequenceMap`), functorially, which on the
+  first page is the map in cohomology of the induced morphisms of graded pieces
+  ({forward}`CochainComplex.decreasingFiltrationSpectralSequenceFirstPageXIso_hom_naturality`).
+* *Increasing filtrations of chain complexes.* A chain complex is regarded as a cochain complex $`K`
+  with $`K^{-n} = C_n`. For an increasing filtration $`F_p` of $`K`,
+  {forward}`CochainComplex.homologicalFiltrationSpectralSequence` applied to $`F` and $`hF` starts
+  on page $`1`, with differentials $`d_r : E^r_{p,q} \longrightarrow E^r_{p-r,q+r-1}` and
+  $`E^1_{p,q} \cong H_{p+q}(F_p/F_{p-1}) = H^{-(p+q)}(F_p/F_{p-1})`
+  ({forward}`CochainComplex.homologicalFiltrationSpectralSequenceFirstPageXIso`), and its first
+  differential is the connecting map of
+  $`F_{p-1}/F_{p-2} \longrightarrow F_p/F_{p-2} \longrightarrow F_p/F_{p-1}`
+  ({forward}`CochainComplex.homologicalFiltrationSpectralSequence_first_page_d_eq`). Its page $`r`
+  has at $`(p, q)` the object of page $`r + 1` of the spectral sequence of $`F` at
+  $`(1 - 2p - q, p - 1)`, with the same differentials
+  ({forward}`CochainComplex.homologicalFiltrationSpectralSequencePageXIso_hom_d`) and the same
+  passage to the next page on cycles
+  ({forward}`CochainComplex.homologicalFiltrationSpectralSequence_liftCycles_homologyπ_iso_hom`). A
+  morphism of complexes sending each $`F_p` into the stage $`G_p` of an increasing filtration of its
   target induces a morphism of homological spectral sequences
-  (`CochainComplex.homologicalFiltrationSpectralSequenceMap`), functorially, which on the first page
-  is the map in homology of the induced morphisms of graded pieces
-  (`CochainComplex.homologicalFiltrationSpectralSequenceFirstPageXIso_hom_naturality`).
+  ({forward}`CochainComplex.homologicalFiltrationSpectralSequenceMap`), functorially, which on the
+  first page is the map in homology of the induced morphisms of graded pieces
+  ({forward}`CochainComplex.homologicalFiltrationSpectralSequenceFirstPageXIso_hom_naturality`).
 
-For finite filtrations both converge strongly, to the graded pieces of the induced filtration of
-the cohomology of `K`
-(`CochainComplex.decreasingFiltrationSpectralSequencePageXIsoGradedOfFinite`,
-`CochainComplex.homologicalFiltrationSpectralSequencePageXIsoGradedOfFinite`): in the decreasing
-case `E_r^{p,q} ≅ F^p H^{p+q} / F^{p+1} H^{p+q}` and in the homological case
-`E^r_{p,q} ≅ F_p H_{p+q} / F_{p-1} H_{p+q}`, once `r` is large compared with the length of the
-filtration. For complexes of modules the same holds without a finite length, under the
-degreewise vanishing and exhaustiveness hypotheses of
-`CochainComplex.filtrationSpectralSequencePageXIsoGradedOfExhaustive`
-(`CochainComplex.decreasingFiltrationSpectralSequencePageXIsoGradedOfExhaustive`,
-`CochainComplex.homologicalFiltrationSpectralSequencePageXIsoGradedOfExhaustive`), which hold
-for instance for a first-quadrant decreasing filtration (`F^0 = K` and `F^{n+1} K^n = 0`) on every
-page `r` large compared with `p` and `q`.
+For finite filtrations both converge strongly, to the graded pieces of the induced filtration of the
+cohomology of $`K`
+({forward}`CochainComplex.decreasingFiltrationSpectralSequencePageXIsoGradedOfFinite`,
+{forward}`CochainComplex.homologicalFiltrationSpectralSequencePageXIsoGradedOfFinite`): in the
+decreasing case $`E_r^{p,q} \cong F^p H^{p+q} / F^{p+1} H^{p+q}` and in the homological case
+$`E^r_{p,q} \cong F_p H_{p+q} / F_{p-1} H_{p+q}`, once $`r` is large compared with the length of the
+filtration. For complexes of modules the same holds without a finite length, under the degreewise
+vanishing and exhaustiveness hypotheses of
+{name}`CochainComplex.filtrationSpectralSequencePageXIsoGradedOfExhaustive`
+({forward}`CochainComplex.decreasingFiltrationSpectralSequencePageXIsoGradedOfExhaustive`,
+{forward}`CochainComplex.homologicalFiltrationSpectralSequencePageXIsoGradedOfExhaustive`), which
+hold for instance for a first-quadrant decreasing filtration ($`F^0 = K` and $`F^{n+1} K^n = 0`) on
+every page $`r` large compared with $`p` and $`q`.
 
 ## References
 
-* C. A. Weibel, *An introduction to homological algebra*, Cambridge Studies in Advanced
+* C. A. Weibel, _An introduction to homological algebra_, Cambridge Studies in Advanced
   Mathematics 38, Cambridge University Press, 1994, Sections 5.4 and 5.5.
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge Studies in Advanced
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge Studies in Advanced
   Mathematics 58, Cambridge University Press, 2001, Section 2.2.
 -/
 
@@ -89,9 +95,9 @@ variable {C : Type*} [Category* C] [Abelian C] {K : CochainComplex C ℤ}
 
 section Decreasing
 
-/-- The bijection of `ℤ × ℤ` sending the bidegree `(p, q)` of the spectral sequence of a decreasing
-filtration `F^p` to the bidegree `(2p + q + 1, -p - 1)` of the spectral sequence of the increasing
-filtration `t ↦ F^{-t}`. -/
+/-- The bijection of $`\mathbb{Z} \times \mathbb{Z}` sending the bidegree $`(p, q)` of the spectral
+sequence of a decreasing filtration $`F^p` to the bidegree $`(2p + q + 1, -p - 1)` of the spectral
+sequence of the increasing filtration $`t \mapsto F^{-t}`. -/
 def decreasingFiltrationBidegreeEquiv : ℤ × ℤ ≃ ℤ × ℤ where
   toFun pq := (2 * pq.1 + pq.2 + 1, -pq.1 - 1)
   invFun ab := (-ab.2 - 1, ab.1 + 2 * ab.2 + 1)
@@ -108,9 +114,9 @@ lemma decreasingFiltrationBidegreeEquiv_symm_apply (ab : ℤ × ℤ) :
     decreasingFiltrationBidegreeEquiv.symm ab = (-ab.2 - 1, ab.1 + 2 * ab.2 + 1) :=
   (rfl)
 
-/-- The bijection `decreasingFiltrationBidegreeEquiv` carries the differentials `(r, 1 - r)` of the
-`r`th page of a cohomological spectral sequence to the differentials `(r + 1, -r)` of page `r + 1`
-of the spectral sequence of a filtered complex. -/
+/-- The bijection {name}`decreasingFiltrationBidegreeEquiv` carries the differentials $`(r, 1 - r)`
+of the {lean}`r`th page of a cohomological spectral sequence to the differentials $`(r + 1, -r)` of
+page $`r + 1` of the spectral sequence of a filtered complex. -/
 lemma decreasingFiltrationBidegreeEquiv_rel_iff (r : ℤ) (i j : ℤ × ℤ) :
     (ComplexShape.up' (⟨r, 1 - r⟩ : ℤ × ℤ)).Rel i j ↔
       (ComplexShape.up' (⟨r + 1, 1 - (r + 1)⟩ : ℤ × ℤ)).Rel (decreasingFiltrationBidegreeEquiv i)
@@ -123,17 +129,17 @@ lemma decreasingFiltrationBidegreeEquiv_rel_iff (r : ℤ) (i j : ℤ × ℤ) :
 
 variable (F : ℤ → Subobject K) (hF : Antitone F)
 
-/-- The **spectral sequence of a decreasing filtration** `F^p` of a cochain complex, in the
-classical cohomological indexing: it starts on page `1`, its differentials are
-`d_r : E_r^{p,q} ⟶ E_r^{p+r,q-r+1}`, and `E₁^{p,q} = H^{p+q}(F^p/F^{p+1})`. It is the spectral
-sequence of the increasing filtration `t ↦ F^{-t}`, reindexed. -/
+/-- The *spectral sequence of a decreasing filtration* $`F^p` of a cochain complex, in the classical
+cohomological indexing: it starts on page $`1`, its differentials are
+$`d_r : E_r^{p,q} \longrightarrow E_r^{p+r,q-r+1}`, and $`E_1^{p,q} = H^{p+q}(F^p/F^{p+1})`. It is
+the spectral sequence of the increasing filtration $`t \mapsto F^{-t}`, reindexed. -/
 noncomputable def decreasingFiltrationSpectralSequence : CohomologicalSpectralSequence C 1 :=
   (spectralSequence (filtrationFunctor _ (hF.comp fun _ _ h ↦ neg_le_neg h))).reindex 1
     decreasingFiltrationBidegreeEquiv decreasingFiltrationBidegreeEquiv_rel_iff (by lia)
 
-/-- The object at `(p, q)` on page `r` of the spectral sequence of a decreasing filtration `F` is
-the object at `(2p + q + 1, -p - 1)` on page `r + 1` of the spectral sequence of the increasing
-filtration `t ↦ F^{-t}`. -/
+/-- The object at $`(p, q)` on page {lean}`r` of the spectral sequence of a decreasing filtration
+{lean}`F` is the object at $`(2p + q + 1, -p - 1)` on page $`r + 1` of the spectral sequence of the
+increasing filtration $`t \mapsto F^{-t}`. -/
 noncomputable def decreasingFiltrationSpectralSequencePageXIso (r r' : ℤ) (hr : 1 ≤ r)
     (hr' : r + 1 = r') (p q a b : ℤ) (ha : a = 2 * p + q + 1) (hb : b = -p - 1) :
     ((decreasingFiltrationSpectralSequence F hF).page r).X (p, q) ≅
@@ -141,9 +147,9 @@ noncomputable def decreasingFiltrationSpectralSequencePageXIso (r r' : ℤ) (hr 
         (by lia)).X (a, b) :=
   SpectralSequence.reindexPageXIso _ _ _ _ _ r r' hr hr' (p, q) (a, b) (by simp [ha, hb])
 
-/-- Under the identifications `CochainComplex.decreasingFiltrationSpectralSequencePageXIso`, the
-differentials of the spectral sequence of a decreasing filtration are those of
-`CochainComplex.spectralSequence`. -/
+/-- Under the identifications {name}`CochainComplex.decreasingFiltrationSpectralSequencePageXIso`,
+the differentials of the spectral sequence of a decreasing filtration are those of
+{name}`CochainComplex.spectralSequence`. -/
 @[reassoc]
 lemma decreasingFiltrationSpectralSequencePageXIso_hom_d (r r' : ℤ) (hr : 1 ≤ r)
     (hr' : r + 1 = r') (p q p' q' : ℤ) :
@@ -155,8 +161,8 @@ lemma decreasingFiltrationSpectralSequencePageXIso_hom_d (r r' : ℤ) (hr : 1 �
           rfl).hom :=
   SpectralSequence.reindexPageXIso_hom_d _ _ _ _ _ r r' hr hr' (p, q) (p', q') _ _ _ _
 
-/-- The graded piece of the increasing filtration `t ↦ F^{-t}` at `-(p + 1) ≤ -p`, the cokernel of a
-transition map of its functor, is the graded piece `F^p/F^{p+1}` of `F`. -/
+/-- The graded piece of the increasing filtration $`t \mapsto F^{-t}` at $`-(p + 1) \le -p`, the
+cokernel of a transition map of its functor, is the graded piece $`F^p/F^{p+1}` of {lean}`F`. -/
 noncomputable def decreasingFiltrationGradedIso (p : ℤ) :
     cokernel ((filtrationFunctor _ (hF.comp fun _ _ h ↦ neg_le_neg h)).map
         (homOfLE (show ((-(p + 1) : ℤ) : EInt) ≤ ((-p : ℤ) : EInt) from
@@ -164,16 +170,16 @@ noncomputable def decreasingFiltrationGradedIso (p : ℤ) :
       cokernel (Subobject.ofLE (F (p + 1)) (F p) (hF (by lia))) :=
   cokernelFiltrationFunctorMapIso _ _ _ ≪≫ Subobject.cokernelOfLEIsoOfEq (by simp) (by simp) _ _
 
-/-- The isomorphism `CochainComplex.decreasingFiltrationGradedIso` is induced by the identity of
-the stage `F^p`. -/
+/-- The isomorphism {name}`CochainComplex.decreasingFiltrationGradedIso` is induced by the identity
+of the stage $`F^p`. -/
 @[reassoc (attr := simp)]
 lemma π_decreasingFiltrationGradedIso_hom (p : ℤ) :
     cokernel.π _ ≫ (decreasingFiltrationGradedIso F hF p).hom =
       (filtrationFunctorObjIso _ _ _).hom ≫ Subobject.ofLE _ (F p) (by simp) ≫ cokernel.π _ := by
   simp [decreasingFiltrationGradedIso]
 
-/-- **The first page of the spectral sequence of a decreasing filtration.** The object at
-`(p, q)` is the cohomology `H^{p+q}(F^p/F^{p+1})` of the graded piece `F^p/F^{p+1}`. -/
+/-- *The first page of the spectral sequence of a decreasing filtration.* The object at
+$`(p, q)` is the cohomology $`H^{p+q}(F^p/F^{p+1})` of the graded piece $`F^p/F^{p+1}`. -/
 noncomputable def decreasingFiltrationSpectralSequenceFirstPageXIso (p q : ℤ) :
     ((decreasingFiltrationSpectralSequence F hF).page 1).X (p, q) ≅
       (cokernel (Subobject.ofLE (F (p + 1)) (F p) (hF (by lia)))).homology (p + q) :=
@@ -182,10 +188,10 @@ noncomputable def decreasingFiltrationSpectralSequenceFirstPageXIso (p q : ℤ) 
       (by dsimp; lia) (p + q) (by dsimp; lia) ≪≫
     (HomologicalComplex.homologyFunctor C _ (p + q)).mapIso (decreasingFiltrationGradedIso F hF p)
 
-/-- `CochainComplex.decreasingFiltrationSpectralSequenceFirstPageXIso` is the identification
-`CochainComplex.decreasingFiltrationSpectralSequencePageXIso` with page `2` of the spectral sequence
-of the increasing filtration `t ↦ F^{-t}`, followed by the identification of that first page with
-the cohomology of its graded pieces. -/
+/-- {name}`CochainComplex.decreasingFiltrationSpectralSequenceFirstPageXIso` is the identification
+{name}`CochainComplex.decreasingFiltrationSpectralSequencePageXIso` with page $`2` of the spectral
+sequence of the increasing filtration $`t \mapsto F^{-t}`, followed by the identification of that
+first page with the cohomology of its graded pieces. -/
 lemma decreasingFiltrationSpectralSequenceFirstPageXIso_hom (p q : ℤ) :
     (decreasingFiltrationSpectralSequenceFirstPageXIso F hF p q).hom =
       (decreasingFiltrationSpectralSequencePageXIso F hF 1 2 le_rfl rfl p q _ _ rfl rfl).hom ≫
@@ -194,11 +200,12 @@ lemma decreasingFiltrationSpectralSequenceFirstPageXIso_hom (p q : ℤ) :
         HomologicalComplex.homologyMap (decreasingFiltrationGradedIso F hF p).hom (p + q) :=
   (rfl)
 
-/-- **The first differential of the spectral sequence of a decreasing filtration.** Under the
-identifications `CochainComplex.decreasingFiltrationSpectralSequenceFirstPageXIso` of the first page
-with the cohomology of the graded pieces, the differential `d₁ : E₁^{p,q} ⟶ E₁^{p+1,q}` is the
-connecting map `H^{p+q}(F^p/F^{p+1}) ⟶ H^{p+q+1}(F^{p+1}/F^{p+2})` of the short exact sequence
-`F^{p+1}/F^{p+2} ⟶ F^p/F^{p+2} ⟶ F^p/F^{p+1}`. -/
+/-- *The first differential of the spectral sequence of a decreasing filtration.* Under the
+identifications {name}`CochainComplex.decreasingFiltrationSpectralSequenceFirstPageXIso` of the
+first page with the cohomology of the graded pieces, the differential
+$`d_1 : E_1^{p,q} \longrightarrow E_1^{p+1,q}` is the connecting map
+$`H^{p+q}(F^p/F^{p+1}) \longrightarrow H^{p+q+1}(F^{p+1}/F^{p+2})` of the short exact sequence
+$`F^{p+1}/F^{p+2} \longrightarrow F^p/F^{p+2} \longrightarrow F^p/F^{p+1}`. -/
 theorem decreasingFiltrationSpectralSequence_first_page_d_eq (p q : ℤ) :
     ((decreasingFiltrationSpectralSequence F hF).page 1).d (p, q) (p + 1, q) =
       (decreasingFiltrationSpectralSequenceFirstPageXIso F hF p q).hom ≫
@@ -230,11 +237,12 @@ theorem decreasingFiltrationSpectralSequence_first_page_d_eq (p q : ℤ) :
   -- `decreasingFiltrationSpectralSequencePageXIso`.
   rfl
 
-/-- **Strong convergence of the spectral sequence of a finite decreasing filtration.** If
-`F^a = ⊥` and `F^b = ⊤`, then on every page `r ≥ 1` with `a ≤ p + r` and `p - r + 1 ≤ b`, the object
-at `(p, q)` is the graded piece `F^p H^{p+q} / F^{p+1} H^{p+q}` of the induced filtration of
-`H^{p+q}(K)`, whose `p`th piece is the image of `H^{p+q}(F^p) ⟶ H^{p+q}(K)`; in the indexing of the
-increasing filtration `t ↦ F^{-t}` this is the piece at `-p`. -/
+/-- *Strong convergence of the spectral sequence of a finite decreasing filtration.* If
+$`F^a = \bot` and $`F^b = \top`, then on every page $`r \ge 1` with $`a \le p + r` and
+$`p - r + 1 \le b`, the object at $`(p, q)` is the graded piece $`F^p H^{p+q} / F^{p+1} H^{p+q}` of
+the induced filtration of $`H^{p+q}(K)`, whose {lean}`p`th piece is the image of
+$`H^{p+q}(F^p) \longrightarrow H^{p+q}(K)`; in the indexing of the increasing filtration
+$`t \mapsto F^{-t}` this is the piece at $`-p`. -/
 noncomputable def decreasingFiltrationSpectralSequencePageXIsoGradedOfFinite {a b : ℤ}
     (ha : F a = ⊥) (hb : F b = ⊤) (r : ℤ) (hr : 1 ≤ r) (p q : ℤ) (hra : a ≤ p + r)
     (hrb : p - r + 1 ≤ b) :
@@ -258,12 +266,12 @@ variable {L N : CochainComplex C ℤ} {F : ℤ → Subobject K} {hF : Antitone F
   {G : ℤ → Subobject L} {hG : Antitone G} {H : ℤ → Subobject N} {hH : Antitone H}
 
 variable (hF hG) in
-/-- **The morphism of spectral sequences induced by a morphism of decreasingly filtered
-complexes.** A morphism `f : K ⟶ L` sending each stage `F^p` into `G^p` induces a morphism from the
-spectral sequence of `F` to that of `G`: the morphism of spectral sequences of the increasing
-filtrations `t ↦ F^{-t}` and `t ↦ G^{-t}`, reindexed. On the first page it is the map in
-cohomology of the induced morphisms of graded pieces
-(`CochainComplex.decreasingFiltrationSpectralSequenceFirstPageXIso_hom_naturality`). -/
+/-- *The morphism of spectral sequences induced by a morphism of decreasingly filtered complexes.* A
+morphism $`f : K \longrightarrow L` sending each stage $`F^p` into $`G^p` induces a morphism from
+the spectral sequence of {lean}`F` to that of {lean}`G`: the morphism of spectral sequences of the
+increasing filtrations $`t \mapsto F^{-t}` and $`t \mapsto G^{-t}`, reindexed. On the first page it
+is the map in cohomology of the induced morphisms of graded pieces
+({forward}`CochainComplex.decreasingFiltrationSpectralSequenceFirstPageXIso_hom_naturality`). -/
 noncomputable def decreasingFiltrationSpectralSequenceMap (f : K ⟶ L)
     (hf : ∀ p, (G p).Factors ((F p).arrow ≫ f)) :
     decreasingFiltrationSpectralSequence F hF ⟶ decreasingFiltrationSpectralSequence G hG :=
@@ -272,7 +280,7 @@ noncomputable def decreasingFiltrationSpectralSequenceMap (f : K ⟶ L)
     (Abelian.SpectralObject.spectralSequenceMap Abelian.SpectralObject.coreE₂Cohomological
       (spectralObjectMap (filtrationFunctorMap _ _ f fun t ↦ hf (-t))))
 
-/-- `CochainComplex.decreasingFiltrationSpectralSequenceMap` only depends on the morphism of
+/-- {name}`CochainComplex.decreasingFiltrationSpectralSequenceMap` only depends on the morphism of
 complexes. -/
 lemma decreasingFiltrationSpectralSequenceMap_congr {f f' : K ⟶ L} (e : f = f')
     (hf : ∀ p, (G p).Factors ((F p).arrow ≫ f)) :
@@ -291,7 +299,7 @@ lemma decreasingFiltrationSpectralSequenceMap_id (hf : ∀ p, (F p).Factors ((F 
   exact (SpectralSequence.reindexFunctor _ _ _ _ _ _ _).map_id _
 
 /-- A composite of morphisms of decreasingly filtered complexes induces the composite of the
-morphisms of spectral sequences. Not `@[simp]`: the intermediate filtration cannot be inferred
+morphisms of spectral sequences. Not {attr}`@[simp]`: the intermediate filtration cannot be inferred
 from the left-hand side. -/
 lemma decreasingFiltrationSpectralSequenceMap_comp (f : K ⟶ L) (g : L ⟶ N)
     (hf : ∀ p, (G p).Factors ((F p).arrow ≫ f)) (hg : ∀ p, (H p).Factors ((G p).arrow ≫ g))
@@ -305,11 +313,11 @@ lemma decreasingFiltrationSpectralSequenceMap_comp (f : K ⟶ L) (g : L ⟶ N)
     Abelian.SpectralObject.spectralSequenceMap_comp]
   exact (SpectralSequence.reindexFunctor _ _ _ _ _ _ _).map_comp _ _
 
-/-- Under the identifications `CochainComplex.decreasingFiltrationSpectralSequencePageXIso` of the
-pages with the pages of `CochainComplex.spectralSequence`, the morphism of spectral sequences of
-decreasing filtrations induced by `f` is, on page `r` at `(p, q)`, the morphism of spectral
-sequences of the increasing filtrations `t ↦ F^{-t}` and `t ↦ G^{-t}` induced by `f`, on page
-`r + 1` at `(2p + q + 1, -p - 1)`. -/
+/-- Under the identifications {name}`CochainComplex.decreasingFiltrationSpectralSequencePageXIso` of
+the pages with the pages of {name}`CochainComplex.spectralSequence`, the morphism of spectral
+sequences of decreasing filtrations induced by {lean}`f` is, on page {lean}`r` at $`(p, q)`, the
+morphism of spectral sequences of the increasing filtrations $`t \mapsto F^{-t}` and
+$`t \mapsto G^{-t}` induced by {lean}`f`, on page $`r + 1` at $`(2p + q + 1, -p - 1)`. -/
 @[reassoc]
 lemma decreasingFiltrationSpectralSequencePageXIso_hom_naturality (f : K ⟶ L)
     (hf : ∀ p, (G p).Factors ((F p).arrow ≫ f)) (r r' : ℤ) (hr : 1 ≤ r) (hr' : r + 1 = r')
@@ -325,8 +333,8 @@ lemma decreasingFiltrationSpectralSequencePageXIso_hom_naturality (f : K ⟶ L)
     (by simp [ha, hb])
 
 variable (hF hG) in
-/-- The morphism of graded pieces `F^p/F^{p+1} ⟶ G^p/G^{p+1}` induced by a morphism `f : K ⟶ L`
-sending each stage `F^p` into `G^p`. -/
+/-- The morphism of graded pieces $`F^p/F^{p+1} \longrightarrow G^p/G^{p+1}` induced by a morphism
+$`f : K \longrightarrow L` sending each stage $`F^p` into $`G^p`. -/
 noncomputable def decreasingFiltrationGradedMap (f : K ⟶ L)
     (hf : ∀ p, (G p).Factors ((F p).arrow ≫ f)) (p : ℤ) :
     cokernel (Subobject.ofLE (F (p + 1)) (F p) (hF (by lia))) ⟶
@@ -335,8 +343,8 @@ noncomputable def decreasingFiltrationGradedMap (f : K ⟶ L)
     rw [← cancel_mono (G p).arrow]
     simp)
 
-/-- The morphism of graded pieces induced by `f` is induced by the restriction of `f` to
-`F^p ⟶ G^p`. -/
+/-- The morphism of graded pieces induced by {lean}`f` is induced by the restriction of {lean}`f` to
+$`F^p \longrightarrow G^p`. -/
 @[reassoc (attr := simp)]
 lemma π_decreasingFiltrationGradedMap (f : K ⟶ L) (hf : ∀ p, (G p).Factors ((F p).arrow ≫ f))
     (p : ℤ) :
@@ -344,11 +352,11 @@ lemma π_decreasingFiltrationGradedMap (f : K ⟶ L) (hf : ∀ p, (G p).Factors 
       (G p).factorThru _ (hf p) ≫ cokernel.π _ :=
   cokernel.π_desc _ _ _
 
-/-- **The morphism of spectral sequences of decreasing filtrations on the first page.** Under the
-identifications `E₁^{p,q} ≅ H^{p+q}(F^p/F^{p+1})` of
-`CochainComplex.decreasingFiltrationSpectralSequenceFirstPageXIso`, the morphism of spectral
-sequences induced by a morphism `f` of filtered complexes is the map in cohomology of the induced
-morphism of graded pieces `F^p/F^{p+1} ⟶ G^p/G^{p+1}`. -/
+/-- *The morphism of spectral sequences of decreasing filtrations on the first page.* Under the
+identifications $`E_1^{p,q} \cong H^{p+q}(F^p/F^{p+1})` of
+{name}`CochainComplex.decreasingFiltrationSpectralSequenceFirstPageXIso`, the morphism of spectral
+sequences induced by a morphism {lean}`f` of filtered complexes is the map in cohomology of the
+induced morphism of graded pieces $`F^p/F^{p+1} \longrightarrow G^p/G^{p+1}`. -/
 @[reassoc]
 theorem decreasingFiltrationSpectralSequenceFirstPageXIso_hom_naturality (f : K ⟶ L)
     (hf : ∀ p, (G p).Factors ((F p).arrow ≫ f)) (p q : ℤ) :
@@ -396,9 +404,10 @@ end DecreasingMap
 
 section Homological
 
-/-- The bijection of `ℤ × ℤ` sending the bidegree `(p, q)` of the homological spectral sequence of
-an increasing filtration `F_p` to the bidegree `(1 - 2p - q, p - 1)` of its spectral sequence in
-the indexing of `CochainComplex.spectralSequence`. -/
+/-- The bijection of $`\mathbb{Z} \times \mathbb{Z}` sending the bidegree $`(p, q)` of the
+homological spectral sequence of an increasing filtration $`F_p` to the bidegree
+$`(1 - 2p - q, p - 1)` of its spectral sequence in the indexing of
+{name}`CochainComplex.spectralSequence`. -/
 def homologicalFiltrationBidegreeEquiv : ℤ × ℤ ≃ ℤ × ℤ where
   toFun pq := (1 - 2 * pq.1 - pq.2, pq.1 - 1)
   invFun ab := (ab.2 + 1, -ab.1 - 2 * ab.2 - 1)
@@ -415,9 +424,9 @@ lemma homologicalFiltrationBidegreeEquiv_symm_apply (ab : ℤ × ℤ) :
     homologicalFiltrationBidegreeEquiv.symm ab = (ab.2 + 1, -ab.1 - 2 * ab.2 - 1) :=
   (rfl)
 
-/-- The bijection `homologicalFiltrationBidegreeEquiv` carries the differentials `(-r, r - 1)` of
-the `r`th page of a homological spectral sequence to the differentials `(r + 1, -r)` of page
-`r + 1` of the spectral sequence of a filtered complex. -/
+/-- The bijection {name}`homologicalFiltrationBidegreeEquiv` carries the differentials
+$`(-r, r - 1)` of the {lean}`r`th page of a homological spectral sequence to the differentials
+$`(r + 1, -r)` of page $`r + 1` of the spectral sequence of a filtered complex. -/
 lemma homologicalFiltrationBidegreeEquiv_rel_iff (r : ℤ) (i j : ℤ × ℤ) :
     (ComplexShape.up' (⟨-r, r - 1⟩ : ℤ × ℤ)).Rel i j ↔
       (ComplexShape.up' (⟨r + 1, 1 - (r + 1)⟩ : ℤ × ℤ)).Rel
@@ -430,27 +439,27 @@ lemma homologicalFiltrationBidegreeEquiv_rel_iff (r : ℤ) (i j : ℤ × ℤ) :
 
 variable (F : ℤ → Subobject K) (hF : Monotone F)
 
-/-- The **homological spectral sequence of an increasing filtration** `F_p` of a chain complex,
-regarded as a cochain complex `K` with `K^{-n} = C_n`: it starts on page `1`, its differentials
-are `d_r : E^r_{p,q} ⟶ E^r_{p-r,q+r-1}`, and `E¹_{p,q} = H_{p+q}(F_p/F_{p-1})`, the cohomology of
-`F_p/F_{p-1}` in degree `-(p+q)`. -/
+/-- The *homological spectral sequence of an increasing filtration* $`F_p` of a chain complex,
+regarded as a cochain complex {lean}`K` with $`K^{-n} = C_n`: it starts on page $`1`, its
+differentials are $`d_r : E^r_{p,q} \longrightarrow E^r_{p-r,q+r-1}`, and
+$`E^1_{p,q} = H_{p+q}(F_p/F_{p-1})`, the cohomology of $`F_p/F_{p-1}` in degree $`-(p+q)`. -/
 noncomputable def homologicalFiltrationSpectralSequence :
     SpectralSequence C (fun r ↦ ComplexShape.up' (⟨-r, r - 1⟩ : ℤ × ℤ)) 1 :=
   (spectralSequence (filtrationFunctor F hF)).reindex 1 homologicalFiltrationBidegreeEquiv
     homologicalFiltrationBidegreeEquiv_rel_iff (by lia)
 
-/-- The object at `(p, q)` on page `r` of the homological spectral sequence of an increasing
-filtration `F` is the object at `(1 - 2p - q, p - 1)` on page `r + 1` of its spectral sequence in
-the indexing of `CochainComplex.spectralSequence`. -/
+/-- The object at $`(p, q)` on page {lean}`r` of the homological spectral sequence of an increasing
+filtration {lean}`F` is the object at $`(1 - 2p - q, p - 1)` on page $`r + 1` of its spectral
+sequence in the indexing of {name}`CochainComplex.spectralSequence`. -/
 noncomputable def homologicalFiltrationSpectralSequencePageXIso (r r' : ℤ) (hr : 1 ≤ r)
     (hr' : r + 1 = r') (p q a b : ℤ) (ha : a = 1 - 2 * p - q) (hb : b = p - 1) :
     ((homologicalFiltrationSpectralSequence F hF).page r).X (p, q) ≅
       ((spectralSequence (filtrationFunctor F hF)).page r' (by lia)).X (a, b) :=
   SpectralSequence.reindexPageXIso _ _ _ _ _ r r' hr hr' (p, q) (a, b) (by simp [ha, hb])
 
-/-- **The first page of the homological spectral sequence of an increasing filtration.** The
-object at `(p, q)` is the homology `H_{p+q}(F_p/F_{p-1})` of the graded piece `F_p/F_{p-1}`, that
-is its cohomology in degree `-(p+q)`. -/
+/-- *The first page of the homological spectral sequence of an increasing filtration.* The
+object at $`(p, q)` is the homology $`H_{p+q}(F_p/F_{p-1})` of the graded piece $`F_p/F_{p-1}`, that
+is its cohomology in degree $`-(p+q)`. -/
 noncomputable def homologicalFiltrationSpectralSequenceFirstPageXIso (p q : ℤ) :
     ((homologicalFiltrationSpectralSequence F hF).page 1).X (p, q) ≅
       (cokernel (Subobject.ofLE (F (p - 1)) (F p) (hF (by lia)))).homology (-(p + q)) :=
@@ -461,9 +470,9 @@ noncomputable def homologicalFiltrationSpectralSequenceFirstPageXIso (p q : ℤ)
       (cokernelFiltrationFunctorMapIso _ _ _ ≪≫
         Subobject.cokernelOfLEIsoOfEq (filtrationEInt_coe F (p - 1)) (filtrationEInt_coe F p) _ _)
 
-/-- `CochainComplex.homologicalFiltrationSpectralSequenceFirstPageXIso` is the identification
-`CochainComplex.homologicalFiltrationSpectralSequencePageXIso` with page `2` of the spectral
-sequence of `F`, followed by the identification of that first page with the cohomology of its
+/-- {name}`CochainComplex.homologicalFiltrationSpectralSequenceFirstPageXIso` is the identification
+{name}`CochainComplex.homologicalFiltrationSpectralSequencePageXIso` with page $`2` of the spectral
+sequence of {lean}`F`, followed by the identification of that first page with the cohomology of its
 graded pieces. -/
 lemma homologicalFiltrationSpectralSequenceFirstPageXIso_hom (p q : ℤ) :
     (homologicalFiltrationSpectralSequenceFirstPageXIso F hF p q).hom =
@@ -475,9 +484,9 @@ lemma homologicalFiltrationSpectralSequenceFirstPageXIso_hom (p q : ℤ) :
             _ _).hom (-(p + q)) :=
   (rfl)
 
-/-- Under the identifications `CochainComplex.homologicalFiltrationSpectralSequencePageXIso`, the
-differentials of the homological spectral sequence of `F` are those of
-`CochainComplex.spectralSequence`. -/
+/-- Under the identifications {name}`CochainComplex.homologicalFiltrationSpectralSequencePageXIso`,
+the differentials of the homological spectral sequence of {lean}`F` are those of
+{name}`CochainComplex.spectralSequence`. -/
 @[reassoc]
 lemma homologicalFiltrationSpectralSequencePageXIso_hom_d (r r' : ℤ) (hr : 1 ≤ r)
     (hr' : r + 1 = r') (p q p' q' : ℤ) :
@@ -489,11 +498,11 @@ lemma homologicalFiltrationSpectralSequencePageXIso_hom_d (r r' : ℤ) (hr : 1 �
           rfl).hom :=
   SpectralSequence.reindexPageXIso_hom_d _ _ _ _ _ r r' hr hr' (p, q) (p', q') _ _ _ _
 
-/-- On cycles, the identification of the homology of page `r` of the homological spectral sequence
-of `F` with page `s = r + 1` is that of `CochainComplex.spectralSequence` on the pages `r' = r + 1`
-and `r'' = r + 2`, through the identifications
-`CochainComplex.homologicalFiltrationSpectralSequencePageXIso`: the class of a cycle `x` at `(p, q)`
-is sent to the image of the class of the same cycle at `(1 - 2p - q, p - 1)`. -/
+/-- On cycles, the identification of the homology of page {lean}`r` of the homological spectral
+sequence of {lean}`F` with page $`s = r + 1` is that of {name}`CochainComplex.spectralSequence` on
+the pages $`r' = r + 1` and $`r'' = r + 2`, through the identifications
+{name}`CochainComplex.homologicalFiltrationSpectralSequencePageXIso`: the class of a cycle {lean}`x`
+at $`(p, q)` is sent to the image of the class of the same cycle at $`(1 - 2p - q, p - 1)`. -/
 @[reassoc]
 lemma homologicalFiltrationSpectralSequence_liftCycles_homologyπ_iso_hom {A : C} (r s r' r'' : ℤ)
     (hr : 1 ≤ r) (hs : r + 1 = s) (hr' : r + 1 = r') (hr'' : r + 2 = r'') (p q : ℤ)
@@ -521,12 +530,13 @@ lemma homologicalFiltrationSpectralSequence_liftCycles_homologyπ_iso_hom {A : C
     (r + 2) rfl (by lia) (p, q) (p - r, q + r - 1) (1 - 2 * p - q, p - 1)
     (1 - 2 * (p - r) - (q + r - 1), p - r - 1) _ rfl _ x hx
 
-/-- **The first differential of the homological spectral sequence of an increasing filtration.**
-Under the identifications `CochainComplex.homologicalFiltrationSpectralSequenceFirstPageXIso` of the
-first page with the homology of the graded pieces, the differential `d¹ : E¹_{p,q} ⟶ E¹_{p-1,q}` is
-the connecting map `H_{p+q}(F_p/F_{p-1}) ⟶ H_{p+q-1}(F_{p-1}/F_{p-2})` of the short exact sequence
-`F_{p-1}/F_{p-2} ⟶ F_p/F_{p-2} ⟶ F_p/F_{p-1}`, in cohomological degrees
-`-(p + q) ⟶ -(p - 1 + q)`. -/
+/-- *The first differential of the homological spectral sequence of an increasing filtration.* Under
+the identifications {name}`CochainComplex.homologicalFiltrationSpectralSequenceFirstPageXIso` of the
+first page with the homology of the graded pieces, the differential
+$`d^1 : E^1_{p,q} \longrightarrow E^1_{p-1,q}` is the connecting map
+$`H_{p+q}(F_p/F_{p-1}) \longrightarrow H_{p+q-1}(F_{p-1}/F_{p-2})` of the short exact sequence
+$`F_{p-1}/F_{p-2} \longrightarrow F_p/F_{p-2} \longrightarrow F_p/F_{p-1}`, in cohomological degrees
+$`-(p + q) \longrightarrow -(p - 1 + q)`. -/
 theorem homologicalFiltrationSpectralSequence_first_page_d_eq (p q : ℤ) :
     ((homologicalFiltrationSpectralSequence F hF).page 1).d (p, q) (p - 1, q) =
       (homologicalFiltrationSpectralSequenceFirstPageXIso F hF p q).hom ≫
@@ -557,11 +567,11 @@ theorem homologicalFiltrationSpectralSequence_first_page_d_eq (p q : ℤ) :
   -- comparisons agree up to unfolding.
   rfl
 
-/-- **Strong convergence of the homological spectral sequence of a finite filtration.** If
-`F_a = ⊥` and `F_b = ⊤`, then on every page `r ≥ 1` with `p - r ≤ a` and `b ≤ p + r - 1`, the object
-at `(p, q)` is the graded piece `F_p H_{p+q} / F_{p-1} H_{p+q}` of the induced filtration of
-`H_{p+q}(K) = H^{-(p+q)}(K)`, whose `p`th piece is the image of
-`H^{-(p+q)}(F_p) ⟶ H^{-(p+q)}(K)`. -/
+/-- *Strong convergence of the homological spectral sequence of a finite filtration.* If
+$`F_a = \bot` and $`F_b = \top`, then on every page $`r \ge 1` with $`p - r \le a` and
+$`b \le p + r - 1`, the object at $`(p, q)` is the graded piece $`F_p H_{p+q} / F_{p-1} H_{p+q}` of
+the induced filtration of $`H_{p+q}(K) = H^{-(p+q)}(K)`, whose {lean}`p`th piece is the image of
+$`H^{-(p+q)}(F_p) \longrightarrow H^{-(p+q)}(K)`. -/
 noncomputable def homologicalFiltrationSpectralSequencePageXIsoGradedOfFinite {a b : ℤ}
     (ha : F a = ⊥) (hb : F b = ⊤) (r : ℤ) (hr : 1 ≤ r) (p q : ℤ) (hra : p - r ≤ a)
     (hrb : b ≤ p + r - 1) :
@@ -583,12 +593,12 @@ variable {L N : CochainComplex C ℤ} {F : ℤ → Subobject K} {hF : Monotone F
   {G : ℤ → Subobject L} {hG : Monotone G} {H : ℤ → Subobject N} {hH : Monotone H}
 
 variable (hF hG) in
-/-- **The morphism of homological spectral sequences induced by a morphism of filtered
-complexes.** A morphism `f : K ⟶ L` sending each stage `F_p` into `G_p` induces a morphism from the
-homological spectral sequence of `F` to that of `G`: the morphism of spectral sequences of the
-filtrations in the indexing of `CochainComplex.spectralSequence`, reindexed. On the first page it
-is the map in homology of the induced morphisms of graded pieces
-(`CochainComplex.homologicalFiltrationSpectralSequenceFirstPageXIso_hom_naturality`). -/
+/-- *The morphism of homological spectral sequences induced by a morphism of filtered complexes.* A
+morphism $`f : K \longrightarrow L` sending each stage $`F_p` into $`G_p` induces a morphism from
+the homological spectral sequence of {lean}`F` to that of {lean}`G`: the morphism of spectral
+sequences of the filtrations in the indexing of {name}`CochainComplex.spectralSequence`, reindexed.
+On the first page it is the map in homology of the induced morphisms of graded pieces
+({forward}`CochainComplex.homologicalFiltrationSpectralSequenceFirstPageXIso_hom_naturality`). -/
 noncomputable def homologicalFiltrationSpectralSequenceMap (f : K ⟶ L)
     (hf : ∀ p, (G p).Factors ((F p).arrow ≫ f)) :
     homologicalFiltrationSpectralSequence F hF ⟶ homologicalFiltrationSpectralSequence G hG :=
@@ -597,7 +607,7 @@ noncomputable def homologicalFiltrationSpectralSequenceMap (f : K ⟶ L)
     (Abelian.SpectralObject.spectralSequenceMap Abelian.SpectralObject.coreE₂Cohomological
       (spectralObjectMap (filtrationFunctorMap hF hG f hf)))
 
-/-- `CochainComplex.homologicalFiltrationSpectralSequenceMap` only depends on the morphism of
+/-- {name}`CochainComplex.homologicalFiltrationSpectralSequenceMap` only depends on the morphism of
 complexes. -/
 lemma homologicalFiltrationSpectralSequenceMap_congr {f f' : K ⟶ L} (e : f = f')
     (hf : ∀ p, (G p).Factors ((F p).arrow ≫ f)) :
@@ -616,8 +626,8 @@ lemma homologicalFiltrationSpectralSequenceMap_id (hf : ∀ p, (F p).Factors ((F
   exact SpectralSequence.reindexMap_id ..
 
 /-- A composite of morphisms of filtered complexes induces the composite of the morphisms of
-homological spectral sequences. Not `@[simp]`: the intermediate filtration cannot be inferred from
-the left-hand side. -/
+homological spectral sequences. Not {attr}`@[simp]`: the intermediate filtration cannot be inferred
+from the left-hand side. -/
 lemma homologicalFiltrationSpectralSequenceMap_comp (f : K ⟶ L) (g : L ⟶ N)
     (hf : ∀ p, (G p).Factors ((F p).arrow ≫ f)) (hg : ∀ p, (H p).Factors ((G p).arrow ≫ g))
     (hfg : ∀ p, (H p).Factors ((F p).arrow ≫ f ≫ g)) :
@@ -629,10 +639,10 @@ lemma homologicalFiltrationSpectralSequenceMap_comp (f : K ⟶ L) (g : L ⟶ N)
     spectralObjectMap_comp, Abelian.SpectralObject.spectralSequenceMap_comp]
   exact SpectralSequence.reindexMap_comp ..
 
-/-- Under the identifications `CochainComplex.homologicalFiltrationSpectralSequencePageXIso` of the
-pages with the pages of `CochainComplex.spectralSequence`, the morphism of homological spectral
-sequences induced by `f` is, on page `r` at `(p, q)`, the morphism of spectral sequences of the
-filtrations induced by `f`, on page `r + 1` at `(1 - 2p - q, p - 1)`. -/
+/-- Under the identifications {name}`CochainComplex.homologicalFiltrationSpectralSequencePageXIso`
+of the pages with the pages of {name}`CochainComplex.spectralSequence`, the morphism of homological
+spectral sequences induced by {lean}`f` is, on page {lean}`r` at $`(p, q)`, the morphism of spectral
+sequences of the filtrations induced by {lean}`f`, on page $`r + 1` at $`(1 - 2p - q, p - 1)`. -/
 @[reassoc]
 lemma homologicalFiltrationSpectralSequencePageXIso_hom_naturality (f : K ⟶ L)
     (hf : ∀ p, (G p).Factors ((F p).arrow ≫ f)) (r r' : ℤ) (hr : 1 ≤ r) (hr' : r + 1 = r')
@@ -647,8 +657,8 @@ lemma homologicalFiltrationSpectralSequencePageXIso_hom_naturality (f : K ⟶ L)
     (by simp [ha, hb])
 
 variable (hF hG) in
-/-- The morphism of graded pieces `F_p/F_{p-1} ⟶ G_p/G_{p-1}` induced by a morphism `f : K ⟶ L`
-sending each stage `F_p` into `G_p`. -/
+/-- The morphism of graded pieces $`F_p/F_{p-1} \longrightarrow G_p/G_{p-1}` induced by a morphism
+$`f : K \longrightarrow L` sending each stage $`F_p` into $`G_p`. -/
 noncomputable def homologicalFiltrationGradedMap (f : K ⟶ L)
     (hf : ∀ p, (G p).Factors ((F p).arrow ≫ f)) (p : ℤ) :
     cokernel (Subobject.ofLE (F (p - 1)) (F p) (hF (by lia))) ⟶
@@ -657,8 +667,8 @@ noncomputable def homologicalFiltrationGradedMap (f : K ⟶ L)
     rw [← cancel_mono (G p).arrow]
     simp)
 
-/-- The morphism of graded pieces induced by `f` is induced by the restriction of `f` to
-`F_p ⟶ G_p`. -/
+/-- The morphism of graded pieces induced by {lean}`f` is induced by the restriction of {lean}`f` to
+$`F_p \longrightarrow G_p`. -/
 @[reassoc (attr := simp)]
 lemma π_homologicalFiltrationGradedMap (f : K ⟶ L) (hf : ∀ p, (G p).Factors ((F p).arrow ≫ f))
     (p : ℤ) :
@@ -666,11 +676,11 @@ lemma π_homologicalFiltrationGradedMap (f : K ⟶ L) (hf : ∀ p, (G p).Factors
       (G p).factorThru _ (hf p) ≫ cokernel.π _ :=
   cokernel.π_desc _ _ _
 
-/-- **The morphism of homological spectral sequences on the first page.** Under the
-identifications `E¹_{p,q} ≅ H_{p+q}(F_p/F_{p-1})` of
-`CochainComplex.homologicalFiltrationSpectralSequenceFirstPageXIso`, the morphism of homological
-spectral sequences induced by a morphism `f` of filtered complexes is the map in homology of the
-induced morphism of graded pieces `F_p/F_{p-1} ⟶ G_p/G_{p-1}`. -/
+/-- *The morphism of homological spectral sequences on the first page.* Under the identifications
+$`E^1_{p,q} \cong H_{p+q}(F_p/F_{p-1})` of
+{name}`CochainComplex.homologicalFiltrationSpectralSequenceFirstPageXIso`, the morphism of
+homological spectral sequences induced by a morphism {lean}`f` of filtered complexes is the map in
+homology of the induced morphism of graded pieces $`F_p/F_{p-1} \longrightarrow G_p/G_{p-1}`. -/
 @[reassoc]
 theorem homologicalFiltrationSpectralSequenceFirstPageXIso_hom_naturality (f : K ⟶ L)
     (hf : ∀ p, (G p).Factors ((F p).arrow ≫ f)) (p q : ℤ) :
@@ -720,13 +730,13 @@ section ModuleCat
 
 variable {R : Type*} [Ring R] {K : CochainComplex (ModuleCat.{v} R) ℤ}
 
-/-- **Strong convergence of the spectral sequence of a decreasing filtration**, without a finite
-length. Let `F` be a decreasing filtration of a complex of modules. Suppose that every element of
-`K^{p+q-1}` lies in some `F^j`, that `H^{p+q+1}(F^{p+r})` vanishes, and that the graded pieces
-`F^j/F^{j+1}` have vanishing `H^{p+q-1}` for all `j ≤ p - r`. Then the object at `(p, q)` on page
-`r ≥ 1` is the graded piece `F^p H^{p+q} / F^{p+1} H^{p+q}` of the induced filtration of
-`H^{p+q}(K)`. For a first-quadrant filtration, `F^0 = K` and `F^{n+1} K^n = 0`, the hypotheses hold
-for every `r` large compared with `p` and `q`. -/
+/-- *Strong convergence of the spectral sequence of a decreasing filtration*, without a finite
+length. Let {lean}`F` be a decreasing filtration of a complex of modules. Suppose that every element
+of $`K^{p+q-1}` lies in some $`F^j`, that $`H^{p+q+1}(F^{p+r})` vanishes, and that the graded pieces
+$`F^j/F^{j+1}` have vanishing $`H^{p+q-1}` for all $`j \le p - r`. Then the object at $`(p, q)` on
+page $`r \ge 1` is the graded piece $`F^p H^{p+q} / F^{p+1} H^{p+q}` of the induced filtration of
+$`H^{p+q}(K)`. For a first-quadrant filtration, $`F^0 = K` and $`F^{n+1} K^n = 0`, the hypotheses
+hold for every {lean}`r` large compared with {lean}`p` and {lean}`q`. -/
 noncomputable def decreasingFiltrationSpectralSequencePageXIsoGradedOfExhaustive
     (F : ℤ → Subobject K) (hF : Antitone F) (r : ℤ) (hr : 1 ≤ r) (p q : ℤ)
     (hex : ∀ x : K.X (p + q - 1), ∃ j, x ∈ LinearMap.range ((F j).arrow.f (p + q - 1)).hom)
@@ -762,12 +772,12 @@ noncomputable def decreasingFiltrationSpectralSequencePageXIsoGradedOfExhaustive
               (by rw [Function.comp_apply]; congr 1; lia) _ _))) ≪≫
     eqToIso (by dsimp only; rw [show 2 * p + q + 1 + (-p - 1) = p + q by lia])
 
-/-- **Strong convergence of the homological spectral sequence of an increasing filtration**,
-without a finite length. Let `F` be an increasing filtration of a complex of modules, read as a
-chain complex with `K^{-n} = C_n`. Suppose that every element of `C_{p+q+1}` lies in some `F_j`,
-that `H_{p+q-1}(F_{p-r})` vanishes, and that the graded pieces `F_{j+1}/F_j` have vanishing
-`H_{p+q+1}` for all `j ≥ p + r - 1`. Then the object at `(p, q)` on page `r ≥ 1` is the graded
-piece `F_p H_{p+q} / F_{p-1} H_{p+q}` of the induced filtration of `H_{p+q}(K)`. -/
+/-- *Strong convergence of the homological spectral sequence of an increasing filtration*, without a
+finite length. Let {lean}`F` be an increasing filtration of a complex of modules, read as a chain
+complex with $`K^{-n} = C_n`. Suppose that every element of $`C_{p+q+1}` lies in some $`F_j`, that
+$`H_{p+q-1}(F_{p-r})` vanishes, and that the graded pieces $`F_{j+1}/F_j` have vanishing
+$`H_{p+q+1}` for all $`j \ge p + r - 1`. Then the object at $`(p, q)` on page $`r \ge 1` is the
+graded piece $`F_p H_{p+q} / F_{p-1} H_{p+q}` of the induced filtration of $`H_{p+q}(K)`. -/
 noncomputable def homologicalFiltrationSpectralSequencePageXIsoGradedOfExhaustive
     (F : ℤ → Subobject K) (hF : Monotone F) (r : ℤ) (hr : 1 ≤ r) (p q : ℤ)
     (hex : ∀ x : K.X (-(p + q) - 1),
@@ -807,10 +817,10 @@ namespace TauCeti.BidegreeAssignment
 
 open CochainComplex
 
-/-- The decreasing-filtration bidegree assignment `(a, b) ↦ (-b - 1, a + b)` of the native
-positions, read through `CochainComplex.decreasingFiltrationBidegreeEquiv` and the shift of the
-pages by `1`, is the cohomological assignment `(p, q) ↦ (p, p + q)`: the classical `E_r^{p,q}` of a
-decreasing filtration has filtration degree `p` and total degree `p + q`. -/
+/-- The decreasing-filtration bidegree assignment $`(a, b) \mapsto (-b - 1, a + b)` of the native
+positions, read through {name}`CochainComplex.decreasingFiltrationBidegreeEquiv` and the shift of
+the pages by $`1`, is the cohomological assignment $`(p, q) \mapsto (p, p + q)`: the classical
+$`E_r^{p,q}` of a decreasing filtration has filtration degree $`p` and total degree $`p + q`. -/
 lemma decreasingFiltration_comap_decreasingFiltrationBidegreeEquiv {r₀ r₀' : ℤ}
     (hd : r₀ ≤ r₀' + 1) :
     (decreasingFiltration r₀).comap 1 decreasingFiltrationBidegreeEquiv
@@ -826,11 +836,11 @@ lemma decreasingFiltration_comap_decreasingFiltrationBidegreeEquiv {r₀ r₀' :
     lia
   · simp
 
-/-- The decreasing-filtration bidegree assignment `(a, b) ↦ (-b - 1, a + b)` of the native
-positions, read through `CochainComplex.homologicalFiltrationBidegreeEquiv` and the shift of the
-pages by `1`, is the homological assignment `(p, q) ↦ (-p, -p - q)`: the classical `E^r_{p,q}` of
-an increasing filtration has homological filtration degree `p` and homological total degree
-`p + q`. -/
+/-- The decreasing-filtration bidegree assignment $`(a, b) \mapsto (-b - 1, a + b)` of the native
+positions, read through {name}`CochainComplex.homologicalFiltrationBidegreeEquiv` and the shift of
+the pages by $`1`, is the homological assignment $`(p, q) \mapsto (-p, -p - q)`: the classical
+$`E^r_{p,q}` of an increasing filtration has homological filtration degree $`p` and homological
+total degree $`p + q`. -/
 lemma decreasingFiltration_comap_homologicalFiltrationBidegreeEquiv {r₀ r₀' : ℤ}
     (hd : r₀ ≤ r₀' + 1) :
     (decreasingFiltration r₀).comap 1 homologicalFiltrationBidegreeEquiv

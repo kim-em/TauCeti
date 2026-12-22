@@ -9,40 +9,46 @@ public import Mathlib.RingTheory.HopfAlgebra.TensorProduct
 public import TauCeti.Algebra.Coalgebra.BaseChange
 public import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Basic
 public import TauCeti.RingTheory.Ideal.SchematicClosure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schematic closure of a closed subgroup of the generic fibre
 
-Let `O` be a ring with fraction field `K` and `B` a commutative Hopf `O`-algebra, the coordinate
-ring of an affine group scheme `𝒳` over `O`. A Hopf ideal `I` of `K ⊗[O] B` cuts out a closed
-subgroup of the generic fibre. Its schematic closure in `𝒳` is cut out by the closure ideal
-`I^♮ = B ∩ I` (`TauCeti.SchematicClosure.closureIdeal`), and this file shows that `I^♮` is a
-Hopf ideal, so the closure is a closed subgroup scheme of `𝒳`.
+Let $`O` be a ring with fraction field $`K` and $`B` a commutative Hopf $`O`-algebra, the coordinate
+ring of an affine group scheme $`\mathcal{X}` over $`O`. A Hopf ideal $`I` of $`K \otimes_{O} B`
+cuts out a closed subgroup of the generic fibre. Its schematic closure in $`\mathcal{X}` is cut out
+by the closure ideal $`I^\natural = B \cap I` ({name}`TauCeti.SchematicClosure.closureIdeal`), and
+this file shows that $`I^\natural` is a Hopf ideal, so the closure is a closed subgroup scheme of
+$`\mathcal{X}`.
 
-The counit and antipode conditions follow directly from those of `I`, using that `O → K` is
-injective. For the comultiplication, the image of `Δ b` in `(B ⧸ I^♮) ⊗[O] (B ⧸ I^♮)` becomes
-zero after base change to `K`, because base change identifies that tensor square with the tensor
-square over `K` of `(K ⊗[O] B) ⧸ I`. It is therefore zero when the tensor square is torsion-free
-over `O`. That holds over a Dedekind domain, for instance a discrete valuation ring: there
-`B ⧸ I^♮` is torsion-free, hence flat, and so is its tensor square.
+The counit and antipode conditions follow directly from those of $`I`, using that $`O \to K` is
+injective. For the comultiplication, the image of $`\Delta b` in
+$`(B / I^\natural) \otimes_{O} (B / I^\natural)` becomes zero after base change to $`K`, because
+base change identifies that tensor square with the tensor square over $`K` of
+$`(K \otimes_{O} B) / I`. It is therefore zero when the tensor square is torsion-free over $`O`.
+That holds over a Dedekind domain, for instance a discrete valuation ring: there $`B / I^\natural`
+is torsion-free, hence flat, and so is its tensor square.
 
-The hypothesis that `K` is the fraction field cannot be dropped: for `O = ℤ`, `K = ℚ(√2)` and
-the line `y = √2 x` in the additive group `G_a²`, the closure ideal is `(y² - 2x²)`, the ideal of
-the union of that line and its conjugate, which is not a subgroup.
+The hypothesis that $`K` is the fraction field cannot be dropped: for $`O = \mathbb{Z}`,
+$`K = \mathbb{Q}(\sqrt{2})` and the line $`y = \sqrt{2} x` in the additive group $`G_a^2`, the
+closure ideal is $`(y^2 - 2x^2)`, the ideal of the union of that line and its conjugate, which is
+not a subgroup.
 
 ## Main definitions
 
-* `TauCeti.HopfIdeal.schematicClosure`: the closure ideal of a Hopf ideal of the generic fibre,
-  as a Hopf ideal.
+* {forward}`TauCeti.HopfIdeal.schematicClosure`: the closure ideal of a Hopf ideal of the generic
+  fibre, as a Hopf ideal.
 
 ## Main results
 
-* `TauCeti.SchematicClosure.closureIdeal_isHopfIdeal`: the closure ideal of a Hopf ideal of the
-  generic fibre is a Hopf ideal in Mathlib's sense.
+* {forward}`TauCeti.SchematicClosure.closureIdeal_isHopfIdeal`: the closure ideal of a Hopf ideal of
+  the generic fibre is a Hopf ideal in Mathlib's sense.
 
 ## References
 
-* F. Bruhat and J. Tits, *Groupes réductifs sur un corps local II*, Publ. Math. IHÉS 60
+* F. Bruhat and J. Tits, _Groupes réductifs sur un corps local II_, Publ. Math. IHÉS 60
   (1984), 1.2.6–1.2.7.
 -/
 
@@ -96,9 +102,10 @@ private theorem map_comul_eq_zero_of_mem_closureIdeal {b : B}
     LinearEquiv.map_eq_zero_iff] at hQ
   exact Module.IsTorsionFree.eq_zero_of_one_tmul_eq_zero (R := O) (K := K) hQ
 
-/-- **The schematic closure of a closed subgroup.** For a Hopf ideal `I` of the generic fibre
-`K ⊗[O] B`, the closure ideal `I^♮ = B ∩ I` is a Hopf ideal of `B`, provided the tensor square of
-`B ⧸ I^♮` is torsion-free over `O`. Over a Dedekind domain this holds automatically. -/
+/-- *The schematic closure of a closed subgroup.* For a Hopf ideal {lean}`I` of the generic fibre
+$`K \otimes_{O} B`, the closure ideal $`I^\natural = B \cap I` is a Hopf ideal of {lean}`B`,
+provided the tensor square of $`B / I^\natural` is torsion-free over {lean}`O`. Over a Dedekind
+domain this holds automatically. -/
 noncomputable def schematicClosure : HopfIdeal O B :=
   ofIdeal (closureIdeal K I.toIdeal)
     (fun {b} hb ↦ by
@@ -112,7 +119,7 @@ noncomputable def schematicClosure : HopfIdeal O B :=
 theorem schematicClosure_toIdeal : (schematicClosure I).toIdeal = closureIdeal K I.toIdeal :=
   (toIdeal_carrier _).trans (ofIdeal_carrier _ _ _ _)
 
-/-- Membership in the schematic closure: `b ∈ I^♮` iff `1 ⊗ b ∈ I`. -/
+/-- Membership in the schematic closure: $`b \in I^\natural` iff $`1 \otimes b \in I`. -/
 @[simp]
 theorem mem_schematicClosure {b : B} : b ∈ schematicClosure I ↔ (1 : K) ⊗ₜ[O] b ∈ I := by
   rw [← mem_toIdeal, schematicClosure_toIdeal, mem_closureIdeal, mem_toIdeal]
@@ -123,10 +130,10 @@ namespace SchematicClosure
 
 variable [IsFractionRing O K]
 
-/-- **The closure of a closed subgroup is a closed subgroup.** For a Hopf ideal `I` of the
-generic fibre `K ⊗[O] B`, the closure ideal `I^♮` is a Hopf ideal of `B` in Mathlib's sense,
-provided the tensor square of `B ⧸ I^♮` is torsion-free over `O`, as it is over a Dedekind
-domain. -/
+/-- *The closure of a closed subgroup is a closed subgroup.* For a Hopf ideal {lean}`I` of the
+generic fibre $`K \otimes_{O} B`, the closure ideal $`I^\natural` is a Hopf ideal of {lean}`B` in
+Mathlib's sense, provided the tensor square of $`B / I^\natural` is torsion-free over {lean}`O`, as
+it is over a Dedekind domain. -/
 theorem closureIdeal_isHopfIdeal (I : TauCeti.HopfIdeal K (K ⊗[O] B))
     [Module.IsTorsionFree O (closure K I.toIdeal ⊗[O] closure K I.toIdeal)] :
     (closureIdeal K I.toIdeal).IsHopfIdeal O :=

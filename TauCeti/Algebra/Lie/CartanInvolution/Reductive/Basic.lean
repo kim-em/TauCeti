@@ -10,47 +10,52 @@ public import TauCeti.Algebra.Lie.Reductive.Decomposition
 import TauCeti.Algebra.Lie.Killing.Perfect
 import TauCeti.Algebra.Lie.Reductive.Basic
 import TauCeti.Logic.Equiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reductive Cartan involutions
 
-On a reductive Lie algebra `L = Z(L) ⊕ [L, L]`, the Killing form vanishes on the centre `Z(L)`, so
-the Cartan-involution condition is imposed on the derived algebra `[L, L]`: a Lie algebra
-automorphism `θ : L ≃ₗ⁅R⁆ L` is a **reductive Cartan involution**
-(`LieEquiv.IsReductiveCartanInvolution`) when `θ` is involutive and its restriction
-`θ.derivedSeriesCongr 1` to `[L, L]` is a Cartan involution.
+On a reductive Lie algebra $`L = Z(L) \oplus [L, L]`, the Killing form vanishes on the centre
+$`Z(L)`, so the Cartan-involution condition is imposed on the derived algebra $`[L, L]`: a Lie
+algebra automorphism $`\theta`, an {name}`LieEquiv` from $`L` to itself over $`R` is a *reductive
+Cartan involution* ({forward}`LieEquiv.IsReductiveCartanInvolution`) when $`\theta` is involutive
+and its restriction $`\theta|_{[L, L]}` to $`[L, L]` is a Cartan involution.
 
-Over any ordered field `K`, with no finite-dimensionality assumption on `L` itself, a
-reductive Cartan involution forces `[L, L]` to be Killing, finite-dimensional, and semisimple,
-forces `L` to be reductive (`HasCentralRadical K L`), and splits `L = Z(L) ⊕ [L, L]` (every
-derivation of the finite-dimensional Killing algebra `[L, L]` is inner). Conversely, whenever
-`L = Z(L) ⊕ [L, L]`, any involutive automorphism of `Z(L)` and any Cartan involution of `[L, L]`
-extend uniquely via `LieEquiv.ofIsCompl` to a reductive Cartan involution of `L`.
+Over any ordered field $`K`, with no finite-dimensionality assumption on $`L` itself, a reductive
+Cartan involution forces $`[L, L]` to be Killing, finite-dimensional, and semisimple, forces $`L` to
+be reductive (`HasCentralRadical K L`), and splits $`L = Z(L) \oplus [L, L]` (every derivation of
+the finite-dimensional Killing algebra $`[L, L]` is inner). Conversely, whenever
+$`L = Z(L) \oplus [L, L]`, any involutive automorphism of $`Z(L)` and any Cartan involution of
+$`[L, L]` extend uniquely via {name}`LieEquiv.ofIsCompl` to a reductive Cartan involution of $`L`.
 
 ## Main definitions
 
-* `LieEquiv.IsReductiveCartanInvolution`: predicate stating that `θ` is involutive and its
-  restriction to `derivedSeries K L 1` is a Cartan involution.
+* {forward}`LieEquiv.IsReductiveCartanInvolution`: predicate stating that $`\theta` is involutive
+  and its restriction to $`\operatorname{derivedSeries}(K, L, 1)` is a Cartan involution.
 
 ## Main results
 
-* `LieEquiv.cartanP_derivedSeriesCongr`: the `-1`-eigenspace of the restriction of `θ` to a
-  term of the derived series is the preimage of `𝔭`.
-* `LieEquiv.cartanP_inf_center_sup_cartanP_inf_derivedSeries`: if `L = Z(L) ⊕ [L, L]`, then
-  `𝔭 = (𝔭 ∩ Z(L)) + (𝔭 ∩ [L, L])` for every automorphism `θ` with `-1`-eigenspace `𝔭`.
-* `LieEquiv.isReductiveCartanInvolution_ofIsCompl_iff`: an automorphism built from `(θZ, θD)` on
-  `Z(L) ⊕ [L, L]` is a reductive Cartan involution iff `θZ` is involutive and `θD` is a Cartan
-  involution.
-* `LieEquiv.IsReductiveCartanInvolution.hasCentralRadical` and
-  `LieEquiv.IsReductiveCartanInvolution.isCompl_center_derivedSeries`: a reductive Cartan
-  involution over an ordered field forces `L` to be reductive and split as `Z(L) ⊕ [L, L]`.
-* `LieEquiv.IsCartanInvolution.isReductiveCartanInvolution` and
-  `LieEquiv.IsReductiveCartanInvolution.isCartanInvolution_iff_center_eq_bot`: comparison with
-  semisimple Cartan involutions.
+* {forward}`LieEquiv.cartanP_derivedSeriesCongr`: the $`-1`-eigenspace of the restriction of
+  $`\theta` to a term of the derived series is the preimage of $`\mathfrak{p}`.
+* {forward}`LieEquiv.cartanP_inf_center_sup_cartanP_inf_derivedSeries`: if
+  $`L = Z(L) \oplus [L, L]`, then
+  $`\mathfrak{p} = (\mathfrak{p} \cap Z(L)) + (\mathfrak{p} \cap [L, L])` for every automorphism
+  $`\theta` with $`-1`-eigenspace $`\mathfrak{p}`.
+* {forward}`LieEquiv.isReductiveCartanInvolution_ofIsCompl_iff`: an automorphism built from
+  $`(\theta_Z, \theta_D)` on $`Z(L) \oplus [L, L]` is a reductive Cartan involution iff $`\theta_Z`
+  is involutive and $`\theta_D` is a Cartan involution.
+* {forward}`LieEquiv.IsReductiveCartanInvolution.hasCentralRadical` and
+  {forward}`LieEquiv.IsReductiveCartanInvolution.isCompl_center_derivedSeries`: a reductive Cartan
+  involution over an ordered field forces $`L` to be reductive and split as $`Z(L) \oplus [L, L]`.
+* {forward}`LieEquiv.IsCartanInvolution.isReductiveCartanInvolution` and
+  {forward}`LieEquiv.IsReductiveCartanInvolution.isCartanInvolution_iff_center_eq_bot`: comparison
+  with semisimple Cartan involutions.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Progress in Mathematics 140,
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, 2nd ed., Progress in Mathematics 140,
   Birkhäuser, 2002, Chapter VI, §2 and Chapter VII, §2.
 -/
 
@@ -64,8 +69,8 @@ section CommRing
 
 variable {R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L] {θ : L ≃ₗ⁅R⁆ L}
 
-/-- The `-1`-eigenspace of the restriction of `θ` to the `k`-th term of the derived series is the
-preimage of the `-1`-eigenspace `𝔭` of `θ`. -/
+/-- The $`-1`-eigenspace of the restriction of {lean}`θ` to the {lean}`k`-th term of the derived
+series is the preimage of the $`-1`-eigenspace $`\mathfrak{p}` of {lean}`θ`. -/
 @[simp]
 theorem cartanP_derivedSeriesCongr (θ : L ≃ₗ⁅R⁆ L) (k : ℕ) :
     (θ.derivedSeriesCongr k).cartanP =
@@ -74,8 +79,9 @@ theorem cartanP_derivedSeriesCongr (θ : L ≃ₗ⁅R⁆ L) (k : ℕ) :
   rw [Submodule.mem_comap, Submodule.subtype_apply]
   simp [mem_cartanP, Subtype.ext_iff]
 
-/-- **`𝔭 = (𝔭 ∩ 𝔷(L)) + (𝔭 ∩ [L, L])`** when `L = 𝔷(L) ⊕ [L, L]`: the components of `x ∈ 𝔭` in
-the centre and in the derived algebra are again in `𝔭`, since `θ` preserves both. -/
+/-- *$`\mathfrak{p} = (\mathfrak{p} \cap \mathfrak{z}(L)) + (\mathfrak{p} \cap [L, L])`* when
+$`L = \mathfrak{z}(L) \oplus [L, L]`: the components of $`x \in \mathfrak{p}` in the centre and in
+the derived algebra are again in $`\mathfrak{p}`, since {lean}`θ` preserves both. -/
 theorem cartanP_inf_center_sup_cartanP_inf_derivedSeries
     (hc : IsCompl (center R L) (derivedSeries R L 1)) :
     θ.cartanP ⊓ (center R L).toSubmodule ⊔ θ.cartanP ⊓ (derivedSeries R L 1).toSubmodule =
@@ -96,8 +102,8 @@ end CommRing
 variable {K L L' : Type*} [Field K] [LinearOrder K]
   [LieRing L] [LieAlgebra K L] [LieRing L'] [LieAlgebra K L']
 
-/-- A **reductive Cartan involution** of a Lie algebra `L`: an involutive Lie algebra automorphism
-whose restriction to the derived ideal `[L, L]` is a Cartan involution. -/
+/-- A *reductive Cartan involution* of a Lie algebra {lean}`L`: an involutive Lie algebra
+automorphism whose restriction to the derived ideal $`[L, L]` is a Cartan involution. -/
 def IsReductiveCartanInvolution (θ : L ≃ₗ⁅K⁆ L) : Prop :=
   Function.Involutive θ ∧ (θ.derivedSeriesCongr 1).IsCartanInvolution
 
@@ -107,7 +113,7 @@ theorem isReductiveCartanInvolution_iff (θ : L ≃ₗ⁅K⁆ L) :
       Function.Involutive θ ∧ (θ.derivedSeriesCongr 1).IsCartanInvolution :=
   Iff.rfl
 
-/-- Transport of `IsReductiveCartanInvolution` along an intertwining Lie equivalence. -/
+/-- Transport of {name}`IsReductiveCartanInvolution` along an intertwining Lie equivalence. -/
 theorem isReductiveCartanInvolution_iff_of_intertwine (e : L ≃ₗ⁅K⁆ L')
     {θ : L ≃ₗ⁅K⁆ L} {θ' : L' ≃ₗ⁅K⁆ L'} (h : ∀ x, θ' (e x) = e (θ x)) :
     θ'.IsReductiveCartanInvolution ↔ θ.IsReductiveCartanInvolution := by
@@ -123,8 +129,8 @@ theorem isReductiveCartanInvolution_conj (e : L ≃ₗ⁅K⁆ L') (θ : L ≃ₗ
     (e.conj θ).IsReductiveCartanInvolution ↔ θ.IsReductiveCartanInvolution :=
   isReductiveCartanInvolution_iff_of_intertwine e fun x ↦ by simp
 
-/-- On `L = Z(L) ⊕ [L, L]`, an automorphism built from `(θZ, θD)` is a reductive Cartan involution
-if and only if `θZ` is involutive and `θD` is a Cartan involution. -/
+/-- On $`L = Z(L) \oplus [L, L]`, an automorphism built from {lean}`(θZ, θD)` is a reductive Cartan
+involution if and only if {lean}`θZ` is involutive and {lean}`θD` is a Cartan involution. -/
 theorem isReductiveCartanInvolution_ofIsCompl_iff (h : IsCompl (center K L) (derivedSeries K L 1))
     (θZ : center K L ≃ₗ⁅K⁆ center K L) (θD : derivedSeries K L 1 ≃ₗ⁅K⁆ derivedSeries K L 1) :
     (ofIsCompl h θZ θD).IsReductiveCartanInvolution ↔
@@ -140,37 +146,37 @@ variable {θ : L ≃ₗ⁅K⁆ L}
 theorem involutive (hθ : θ.IsReductiveCartanInvolution) : Function.Involutive θ :=
   hθ.1
 
-/-- The restriction of a reductive Cartan involution to `[L, L]` is a Cartan involution. -/
+/-- The restriction of a reductive Cartan involution to $`[L, L]` is a Cartan involution. -/
 theorem isCartanInvolution_derivedSeries (hθ : θ.IsReductiveCartanInvolution) :
     (θ.derivedSeriesCongr 1).IsCartanInvolution :=
   hθ.2
 
-/-- The derived algebra `[L, L]` has nondegenerate Killing form. -/
+/-- The derived algebra $`[L, L]` has nondegenerate Killing form. -/
 theorem isKilling_derivedSeries (hθ : θ.IsReductiveCartanInvolution) :
     LieAlgebra.IsKilling K (derivedSeries K L 1) :=
   hθ.2.isKilling
 
-/-- The derived algebra `[L, L]` is finite-dimensional over `K`. -/
+/-- The derived algebra $`[L, L]` is finite-dimensional over {lean}`K`. -/
 theorem finite_derivedSeries (hθ : θ.IsReductiveCartanInvolution) :
     Module.Finite K (derivedSeries K L 1) :=
   hθ.2.finiteDimensional
 
-/-- The derived algebra `[L, L]` of a Lie algebra with a reductive Cartan involution is
+/-- The derived algebra $`[L, L]` of a Lie algebra with a reductive Cartan involution is
 semisimple. -/
 theorem isSemisimple_derivedSeries (hθ : θ.IsReductiveCartanInvolution) :
     LieAlgebra.IsSemisimple K (derivedSeries K L 1) :=
   hθ.2.isSemisimple
 
-/-- **Reductivity from a reductive Cartan involution.** A Lie algebra over an ordered field
+/-- *Reductivity from a reductive Cartan involution.* A Lie algebra over an ordered field
 admitting a reductive Cartan involution has central radical, with no finite-dimensionality
-assumption on `L`. -/
+assumption on {lean}`L`. -/
 theorem hasCentralRadical (hθ : θ.IsReductiveCartanInvolution) :
     LieAlgebra.HasCentralRadical K L := by
   have : LieAlgebra.IsSemisimple K (derivedSeries K L 1) := hθ.isSemisimple_derivedSeries
   exact TauCeti.hasCentralRadical_of_hasTrivialRadical_derivedSeries K L
 
-/-- **Centre/derived splitting from a reductive Cartan involution.** A Lie algebra over an ordered
-field admitting a reductive Cartan involution splits as `L = Z(L) ⊕ [L, L]`. -/
+/-- *Centre/derived splitting from a reductive Cartan involution.* A Lie algebra over an ordered
+field admitting a reductive Cartan involution splits as $`L = Z(L) \oplus [L, L]`. -/
 theorem isCompl_center_derivedSeries (hθ : θ.IsReductiveCartanInvolution) :
     IsCompl (center K L) (derivedSeries K L 1) :=
   have := hθ.isKilling_derivedSeries

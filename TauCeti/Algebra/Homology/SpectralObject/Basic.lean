@@ -6,24 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Homology.SpectralObject.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Spectral objects: vanishing of `H^n` and isomorphisms
+# Spectral objects: vanishing of $`H^n` and isomorphisms
 
-For a spectral object `X` in an abelian category, over any index category, `H^n(f₁ ≫ f₂ ≫ f₃)`
-vanishes as soon as `H^n(f₁ ≫ f₂)` and `H^n(f₂ ≫ f₃)` do
-(`CategoryTheory.Abelian.SpectralObject.isZero_H_obj_mk₁_of_isZero_of_isZero`). For composable
-`f`, `g`, the map `H^{n₁}(f) ⟶ H^{n₁}(f ≫ g)` is a monomorphism when `H^{n₀}(g)` vanishes
-(`n₀ + 1 = n₁`), an epimorphism when `H^{n₁}(g)` vanishes, and an isomorphism when both do
-(`CategoryTheory.Abelian.SpectralObject.isIso_H_map_twoδ₂Toδ₁`); this complements Mathlib's
-`CategoryTheory.Abelian.SpectralObject.isIso_H_map_twoδ₁Toδ₀` for the other face map.
-Being a monomorphism also passes from `H^n(f₀ ≫ f) ⟶ H^n(f₀ ≫ f ≫ g)` to
-`H^n(f) ⟶ H^n(f ≫ g)` (`CategoryTheory.Abelian.SpectralObject.mono_H_map_twoδ₂Toδ₁_of_mono`).
+For a spectral object $`X` in an abelian category, over any index category,
+$`H^n(f_1 \gg f_2 \gg f_3)` vanishes as soon as $`H^n(f_1 \gg f_2)` and $`H^n(f_2 \gg f_3)` do
+({forward}`CategoryTheory.Abelian.SpectralObject.isZero_H_obj_mk₁_of_isZero_of_isZero`). For
+composable $`f`, $`g`, the map $`H^{n_1}(f) \longrightarrow H^{n_1}(f \gg g)` is a monomorphism when
+$`H^{n_0}(g)` vanishes ($`n_0 + 1 = n_1`), an epimorphism when $`H^{n_1}(g)` vanishes, and an
+isomorphism when both do ({forward}`CategoryTheory.Abelian.SpectralObject.isIso_H_map_twoδ₂Toδ₁`);
+this complements Mathlib's {name}`CategoryTheory.Abelian.SpectralObject.isIso_H_map_twoδ₁Toδ₀` for
+the other face map. Being a monomorphism also passes from
+$`H^n(f_0 \gg f) \longrightarrow H^n(f_0 \gg f \gg g)` to $`H^n(f) \longrightarrow H^n(f \gg g)`
+({forward}`CategoryTheory.Abelian.SpectralObject.mono_H_map_twoδ₂Toδ₁_of_mono`).
 
-A morphism `φ` of spectral objects is an isomorphism exactly when it is one on every `H^n(f)`
-(`CategoryTheory.Abelian.SpectralObject.isIso_iff_isIso_hom_app`); its components `φ.hom n` are
-then isomorphisms, with inverses the components of `inv φ`
-(`CategoryTheory.Abelian.SpectralObject.inv_hom`).
+A morphism $`\varphi` of spectral objects is an isomorphism exactly when it is one on every
+$`H^n(f)` ({forward}`CategoryTheory.Abelian.SpectralObject.isIso_iff_isIso_hom_app`); its components
+$`\operatorname{hom}(\varphi, n)` are then isomorphisms, with inverses the components of
+$`\operatorname{inv}(\varphi)` ({forward}`CategoryTheory.Abelian.SpectralObject.inv_hom`).
 -/
 
 public section
@@ -34,8 +38,8 @@ open ComposableArrows Limits
 
 variable {C ι : Type*} [Category* C] [Abelian C] [Category* ι] (X : SpectralObject C ι)
 
-/-- For three composable morphisms `f₁`, `f₂`, `f₃`, if `H^n(f₁ ≫ f₂)` and `H^n(f₂ ≫ f₃)` vanish
-then so does `H^n(f₁ ≫ f₂ ≫ f₃)`. -/
+/-- For three composable morphisms {lean}`f₁`, {lean}`f₂`, {lean}`f₃`, if $`H^n(f_1 \gg f_2)` and
+$`H^n(f_2 \gg f_3)` vanish then so does $`H^n(f_1 \gg f_2 \gg f_3)`. -/
 lemma isZero_H_obj_mk₁_of_isZero_of_isZero {i₀ i₁ i₂ i₃ : ι} (f₁ : i₀ ⟶ i₁) (f₂ : i₁ ⟶ i₂)
     (f₃ : i₂ ⟶ i₃) (f₁₂ : i₀ ⟶ i₂) (f₂₃ : i₁ ⟶ i₃) (f₁₂₃ : i₀ ⟶ i₃) (h₁₂ : f₁ ≫ f₂ = f₁₂)
     (h₂₃ : f₂ ≫ f₃ = f₂₃) (h₁₂₃ : f₁ ≫ f₂₃ = f₁₂₃) (n : ℤ)
@@ -59,19 +63,19 @@ variable (n₀ n₁ : ℤ) (hn₁ : n₀ + 1 = n₁) {i₀ i₁ i₂ : ι}
   (h₁ : IsZero ((X.H n₀).obj (mk₁ g))) (h₂ : IsZero ((X.H n₁).obj (mk₁ g)))
 
 include h₁ hn₁ in
-/-- `H^{n₁}(f) ⟶ H^{n₁}(f ≫ g)` is a monomorphism when `H^{n₀}(g)` vanishes, for
-`n₀ + 1 = n₁`. -/
+/-- $`H^{n_1}(f) \longrightarrow H^{n_1}(f \gg g)` is a monomorphism when $`H^{n_0}(g)` vanishes,
+for $`n_0 + 1 = n_1`. -/
 lemma mono_H_map_twoδ₂Toδ₁ : Mono ((X.H n₁).map (twoδ₂Toδ₁ f g fg hfg)) :=
   (X.exact₁ f g fg hfg n₀ n₁ hn₁).mono_g (h₁.eq_of_src _ _)
 
 include h₂ in
-/-- `H^{n₁}(f) ⟶ H^{n₁}(f ≫ g)` is an epimorphism when `H^{n₁}(g)` vanishes. -/
+/-- $`H^{n_1}(f) \longrightarrow H^{n_1}(f \gg g)` is an epimorphism when $`H^{n_1}(g)` vanishes. -/
 lemma epi_H_map_twoδ₂Toδ₁ : Epi ((X.H n₁).map (twoδ₂Toδ₁ f g fg hfg)) :=
   (X.exact₂ f g fg hfg n₁).epi_f (h₂.eq_of_tgt _ _)
 
 include h₁ h₂ hn₁ in
-/-- `H^{n₁}(f) ⟶ H^{n₁}(f ≫ g)` is an isomorphism when `H^{n₀}(g)` and `H^{n₁}(g)` vanish, for
-`n₀ + 1 = n₁`. -/
+/-- $`H^{n_1}(f) \longrightarrow H^{n_1}(f \gg g)` is an isomorphism when $`H^{n_0}(g)` and
+$`H^{n_1}(g)` vanish, for $`n_0 + 1 = n_1`. -/
 lemma isIso_H_map_twoδ₂Toδ₁ : IsIso ((X.H n₁).map (twoδ₂Toδ₁ f g fg hfg)) := by
   have := X.mono_H_map_twoδ₂Toδ₁ n₀ n₁ hn₁ f g fg hfg h₁
   have := X.epi_H_map_twoδ₂Toδ₁ n₁ f g fg hfg h₂
@@ -79,8 +83,9 @@ lemma isIso_H_map_twoδ₂Toδ₁ : IsIso ((X.H n₁).map (twoδ₂Toδ₁ f g f
 
 end
 
-/-- For composable `f₀`, `f`, `g`, if `H^n(f₀ ≫ f) ⟶ H^n(f₀ ≫ f ≫ g)` is a monomorphism, then so
-is `H^n(f) ⟶ H^n(f ≫ g)`. -/
+/-- For composable {lean}`f₀`, {lean}`f`, {lean}`g`, if
+$`H^n(f_0 \gg f) \longrightarrow H^n(f_0 \gg f \gg g)` is a monomorphism, then so is
+$`H^n(f) \longrightarrow H^n(f \gg g)`. -/
 lemma mono_H_map_twoδ₂Toδ₁_of_mono (n : ℤ) {i₀ i₁ j k : ι} (f₀ : i₀ ⟶ i₁) (f : i₁ ⟶ j)
     (g : j ⟶ k) (f₀f : i₀ ⟶ j) (fg : i₁ ⟶ k) (f₀fg : i₀ ⟶ k) (h₀ : f₀ ≫ f = f₀f)
     (hfg : f ≫ g = fg) (h₀g : f₀f ≫ g = f₀fg)
@@ -104,22 +109,23 @@ variable {ι' : Type*} [Preorder ι'] (X' : SpectralObject C ι')
   (h₂ : IsZero ((X'.H n₁).obj (mk₁ (homOfLE h₁₂))))
 
 include h₁ hn₁ in
-/-- Variant of `mono_H_map_twoδ₂Toδ₁` for preorders. -/
+/-- Variant of {name}`mono_H_map_twoδ₂Toδ₁` for preorders. -/
 lemma mono_H_map_twoδ₂Toδ₁' : Mono ((X'.H n₁).map (twoδ₂Toδ₁' i₀ i₁ i₂ h₀₁ h₁₂)) :=
   X'.mono_H_map_twoδ₂Toδ₁ _ _ hn₁ _ _ _ _ h₁
 
 include h₂ in
-/-- Variant of `epi_H_map_twoδ₂Toδ₁` for preorders. -/
+/-- Variant of {name}`epi_H_map_twoδ₂Toδ₁` for preorders. -/
 lemma epi_H_map_twoδ₂Toδ₁' : Epi ((X'.H n₁).map (twoδ₂Toδ₁' i₀ i₁ i₂ h₀₁ h₁₂)) :=
   X'.epi_H_map_twoδ₂Toδ₁ _ _ _ _ _ h₂
 
 include h₁ h₂ hn₁ in
-/-- Variant of `isIso_H_map_twoδ₂Toδ₁` for preorders. -/
+/-- Variant of {name}`isIso_H_map_twoδ₂Toδ₁` for preorders. -/
 lemma isIso_H_map_twoδ₂Toδ₁' : IsIso ((X'.H n₁).map (twoδ₂Toδ₁' i₀ i₁ i₂ h₀₁ h₁₂)) :=
   X'.isIso_H_map_twoδ₂Toδ₁ _ _ hn₁ _ _ _ _ h₁ h₂
 
-/-- Variant of `mono_H_map_twoδ₂Toδ₁_of_mono` for preorders: for `j₀ ≤ j₁ ≤ j ≤ k`, if
-`H^n(j₀ ≤ j) ⟶ H^n(j₀ ≤ k)` is a monomorphism, then so is `H^n(j₁ ≤ j) ⟶ H^n(j₁ ≤ k)`. -/
+/-- Variant of {name}`mono_H_map_twoδ₂Toδ₁_of_mono` for preorders: for $`j_0 \le j_1 \le j \le k`,
+if $`H^n(j_0 \le j) \longrightarrow H^n(j_0 \le k)` is a monomorphism, then so is
+$`H^n(j_1 \le j) \longrightarrow H^n(j_1 \le k)`. -/
 lemma mono_H_map_twoδ₂Toδ₁'_of_mono (n : ℤ) {j₀ j₁ j k : ι'} (h₀₁ : j₀ ≤ j₁) (h₁j : j₁ ≤ j)
     (hjk : j ≤ k) (h : Mono ((X'.H n).map (twoδ₂Toδ₁' j₀ j k (h₀₁.trans h₁j) hjk))) :
     Mono ((X'.H n).map (twoδ₂Toδ₁' j₁ j k h₁j hjk)) :=
@@ -142,7 +148,7 @@ components. -/
 lemma inv_hom [IsIso φ] (n : ℤ) : (inv φ).hom n = inv (φ.hom n) :=
   IsIso.eq_inv_of_hom_inv_id (by rw [← comp_hom, IsIso.hom_inv_id, id_hom])
 
-/-- A morphism of spectral objects is an isomorphism as soon as it is one on every `H^n(f)`. -/
+/-- A morphism of spectral objects is an isomorphism as soon as it is one on every $`H^n(f)`. -/
 lemma isIso_of_isIso_hom_app
     (h : ∀ (n : ℤ) {i j : ι} (f : i ⟶ j), IsIso ((φ.hom n).app (mk₁ f))) : IsIso φ := by
   have hφ (n : ℤ) : IsIso (φ.hom n) := by
@@ -155,7 +161,7 @@ lemma isIso_of_isIso_hom_app
     simp
   all_goals exact Hom.ext (funext fun n ↦ by simp)
 
-/-- A morphism of spectral objects is an isomorphism exactly when it is one on every `H^n(f)`. -/
+/-- A morphism of spectral objects is an isomorphism exactly when it is one on every $`H^n(f)`. -/
 lemma isIso_iff_isIso_hom_app :
     IsIso φ ↔ ∀ (n : ℤ) {i j : ι} (f : i ⟶ j), IsIso ((φ.hom n).app (mk₁ f)) :=
   ⟨fun _ _ _ _ _ ↦ inferInstance, isIso_of_isIso_hom_app φ⟩

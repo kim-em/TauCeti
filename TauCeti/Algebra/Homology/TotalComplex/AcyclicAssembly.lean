@@ -12,66 +12,75 @@ public import TauCeti.Algebra.Homology.Embedding.StupidTrunc
 public import TauCeti.Algebra.Homology.HomologicalComplex.Basic
 public import TauCeti.Algebra.Homology.HomotopyCategory.ShiftSequence
 public import TauCeti.CategoryTheory.Limits.Shapes.Products
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The acyclic assembly lemma for finite antidiagonals
 
-Let `K` be a double complex indexed by `ℤ × ℤ` in an abelian category, a complex (in `p`) of
-cochain complexes `K.X p` (the columns), with total differential `d₁ + (-1)ᵖ d₂` on `(K.X p).X q`.
-If each antidiagonal `p + q = n` has only finitely many nonzero terms, the direct-sum total complex
-exists (`HomologicalComplex₂.hasTotal_of_finite_antidiagonals`), and it is acyclic as soon as all
-columns, or all rows, are exact (`HomologicalComplex₂.acyclic_total_of_finite_antidiagonals`).
-No boundedness of the double complex as a whole is assumed: for instance the double complex with
-`(K.X p).X p = (K.X p).X (p + 1) = ℤ` for every `p ∈ ℤ`, joined by the identity, has one nonzero
-term on each antidiagonal, exact columns and infinitely many nonzero columns.
+Let $`K` be a double complex indexed by $`\mathbb{Z} \times \mathbb{Z}` in an abelian category, a
+complex (in $`p`) of cochain complexes $`K_p` (the columns), with total differential
+$`d_1 + (-1)^p d_2` on $`(K_p)_q`. If each antidiagonal $`p + q = n` has only finitely many
+nonzero terms, the direct-sum total complex exists
+({forward}`HomologicalComplex₂.hasTotal_of_finite_antidiagonals`), and it is acyclic as soon as all
+columns, or all rows, are exact
+({forward}`HomologicalComplex₂.acyclic_total_of_finite_antidiagonals`). No boundedness of the double
+complex as a whole is assumed: for instance the double complex with
+$`(K_p)_p = (K_p)_{p+1} = \mathbb{Z}` for every $`p \in \mathbb{Z}`, joined by the identity, has one
+nonzero term on each antidiagonal, exact columns and infinitely many nonzero columns.
 
-The truncations `σ^{≥ p} K` of `K`, as a complex of columns, give the column filtration of the
-total complex. The short complex `σ^{≥ p + 1} K ⟶ K ⟶ σ^{≤ p} K` is split in each bidegree, so it
-induces a short exact sequence of total complexes
-(`HomologicalComplex₂.totalShortComplex_shortExact`). A double complex concentrated in the column
-`p` has as total complex that column shifted by `-p`
-(`HomologicalComplex₂.shiftIsoTotalOfIsZero`). An induction over the columns then shows that a
-double complex with finitely many nonzero columns, all exact, has an acyclic total complex. In
-general the cohomology of the total complex in degree `n` only involves the antidiagonals
-`n - 1`, `n` and `n + 1`, which meet finitely many columns, and truncating `K` to those columns
+The truncations $`\sigma^{\ge p} K` of $`K`, as a complex of columns, give the column filtration of
+the total complex. The short complex
+$`\sigma^{\ge p + 1} K \longrightarrow K \longrightarrow \sigma^{\le p} K` is split in each
+bidegree, so it induces a short exact sequence of total complexes
+({forward}`HomologicalComplex₂.totalShortComplex_shortExact`). A double complex concentrated in the
+column $`p` has as total complex that column shifted by $`-p`
+({forward}`HomologicalComplex₂.shiftIsoTotalOfIsZero`). An induction over the columns then shows
+that a double complex with finitely many nonzero columns, all exact, has an acyclic total complex.
+In general the cohomology of the total complex in degree $`n` only involves the antidiagonals
+$`n - 1`, $`n` and $`n + 1`, which meet finitely many columns, and truncating $`K` to those columns
 does not change the total complex in these degrees.
 
 ## Main definitions and results
 
-* `HomologicalComplex₂.isIso_total_map_f`: a morphism of double complexes which is an
+* {forward}`HomologicalComplex₂.isIso_total_map_f`: a morphism of double complexes which is an
   isomorphism on every term of an antidiagonal induces an isomorphism of total complexes in that
   degree.
-* `HomologicalComplex₂.totalShortComplex`, `HomologicalComplex₂.totalShortComplexSplitting`: the
-  short complex of total complexes of a short complex of double complexes, split in each degree
-  when the latter is split in each bidegree.
-* `HomologicalComplex₂.shiftIsoTotalOfIsZero`, `HomologicalComplex₂.acyclic_total_of_isZero`: the
-  total complex of a double complex concentrated in one column is that column, shifted, naturally
-  (`HomologicalComplex₂.shiftIsoTotalOfIsZero_hom_naturality`,
-  `HomologicalComplex₂.shiftIsoTotalOfIsZero_inv_naturality`), so it is acyclic when that column
-  is.
-* `HomologicalComplex₂.isIso_total_map_ιStupidTrunc_f`,
-  `HomologicalComplex₂.isIso_total_map_πStupidTrunc_f`: brutally truncating a double complex in
-  its columns does not change its total complex in the degrees whose antidiagonal vanishes in the
-  removed columns.
-* `HomologicalComplex₂.hasTotal_of_finite_setOf_not_isZero_X`: for any total complex shape, the
-  total complex exists when only finitely many columns are nonzero and each column meets each
+* {forward}`HomologicalComplex₂.totalShortComplex`,
+  {forward}`HomologicalComplex₂.totalShortComplexSplitting`: the short complex of total complexes of
+  a short complex of double complexes, split in each degree when the latter is split in each
+  bidegree.
+* {forward}`HomologicalComplex₂.shiftIsoTotalOfIsZero`,
+  {forward}`HomologicalComplex₂.acyclic_total_of_isZero`: the total complex of a double complex
+  concentrated in one column is that column, shifted, naturally
+  ({forward}`HomologicalComplex₂.shiftIsoTotalOfIsZero_hom_naturality`,
+  {forward}`HomologicalComplex₂.shiftIsoTotalOfIsZero_inv_naturality`), so it is acyclic when that
+  column is.
+* {forward}`HomologicalComplex₂.isIso_total_map_ιStupidTrunc_f`,
+  {forward}`HomologicalComplex₂.isIso_total_map_πStupidTrunc_f`: brutally truncating a double
+  complex in its columns does not change its total complex in the degrees whose antidiagonal
+  vanishes in the removed columns.
+* {forward}`HomologicalComplex₂.hasTotal_of_finite_setOf_not_isZero_X`: for any total complex shape,
+  the total complex exists when only finitely many columns are nonzero and each column meets each
   antidiagonal in at most one term.
-* `HomologicalComplex₂.hasTotal_of_finite_antidiagonals`,
-  `HomologicalComplex₂.hasTotal_of_isZero_X`: the total complex exists when every antidiagonal
-  has finitely many nonzero terms, for instance when only finitely many columns are nonzero.
-* `HomologicalComplex₂.finite_antidiagonals_flip`: the antidiagonals of the flip of a double
-  complex are finite when those of the double complex are.
-* `HomologicalComplex₂.finite_antidiagonals_of_isZero_X`: the antidiagonals are finite when only
-  finitely many columns are nonzero.
-* `HomologicalComplex₂.isZero_total_X_of_lt`: the total complex vanishes in low degrees when the
-  columns vanish to the left and every column vanishes in low degrees.
-* `HomologicalComplex₂.acyclic_total_of_finite_antidiagonals`: the acyclic assembly lemma.
+* {forward}`HomologicalComplex₂.hasTotal_of_finite_antidiagonals`,
+  {forward}`HomologicalComplex₂.hasTotal_of_isZero_X`: the total complex exists when every
+  antidiagonal has finitely many nonzero terms, for instance when only finitely many columns are
+  nonzero.
+* {forward}`HomologicalComplex₂.finite_antidiagonals_flip`: the antidiagonals of the flip of a
+  double complex are finite when those of the double complex are.
+* {forward}`HomologicalComplex₂.finite_antidiagonals_of_isZero_X`: the antidiagonals are finite when
+  only finitely many columns are nonzero.
+* {forward}`HomologicalComplex₂.isZero_total_X_of_lt`: the total complex vanishes in low degrees
+  when the columns vanish to the left and every column vanishes in low degrees.
+* {forward}`HomologicalComplex₂.acyclic_total_of_finite_antidiagonals`: the acyclic assembly lemma.
 
 ## References
 
 * The Stacks Project, Tag 0133 (Homological Algebra, Lemma 25.4), which proves this through the
   spectral sequences of the double complex.
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge University Press, 1994,
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge University Press, 1994,
   Lemma 2.7.3, the forms of the acyclic assembly lemma for half-plane double complexes of modules.
 -/
 
@@ -87,8 +96,8 @@ variable {C : Type*} [Category* C] [Preadditive C] {I₁ I₂ I₁₂ : Type*}
   {c₁ : ComplexShape I₁} {c₂ : ComplexShape I₂} (c₁₂ : ComplexShape I₁₂)
   [TotalComplexShape c₁ c₂ c₁₂] [DecidableEq I₁₂]
 
-/-- A morphism of double complexes which is an isomorphism on every term `(i₁, i₂)` of the
-antidiagonal `n` induces an isomorphism of total complexes in degree `n`. -/
+/-- A morphism of double complexes which is an isomorphism on every term $`(i_1, i_2)` of the
+antidiagonal {lean}`n` induces an isomorphism of total complexes in degree {lean}`n`. -/
 lemma isIso_total_map_f {K L : HomologicalComplex₂ C c₁ c₂} [K.HasTotal c₁₂] [L.HasTotal c₁₂]
     (φ : K ⟶ L) (n : I₁₂)
     (h : ∀ i₁ i₂, ComplexShape.π c₁ c₂ c₁₂ (i₁, i₂) = n → IsIso ((φ.f i₁).f i₂)) :
@@ -103,9 +112,9 @@ lemma isIso_total_map_f {K L : HomologicalComplex₂ C c₁ c₂} [K.HasTotal c�
     have := h i₁ i₂ h'
     simp
 
-/-- In a double complex concentrated in the column `c`, the inclusion of the term `(c, q)` into the
-total complex in degree `n` is an isomorphism, provided the column `c` meets each antidiagonal in
-at most one term. -/
+/-- In a double complex concentrated in the column {lean}`c`, the inclusion of the term $`(c, q)`
+into the total complex in degree {lean}`n` is an isomorphism, provided the column {lean}`c` meets
+each antidiagonal in at most one term. -/
 lemma isIso_ιTotal_of_isZero (L : HomologicalComplex₂ C c₁ c₂) [L.HasTotal c₁₂] (c : I₁)
     (hL : ∀ p, p ≠ c → IsZero (L.X p))
     (hπ : Function.Injective fun q ↦ ComplexShape.π c₁ c₂ c₁₂ (c, q)) {q : I₂} {n : I₁₂}
@@ -185,8 +194,9 @@ section Int
 
 variable {C : Type*} [Category* C]
 
-/-- The total complex of a double complex indexed by `ℤ × ℤ` exists in a category with finite
-coproducts as soon as every antidiagonal has only finitely many nonzero terms. -/
+/-- The total complex of a double complex indexed by $`\mathbb{Z} \times \mathbb{Z}` exists in a
+category with finite coproducts as soon as every antidiagonal has only finitely many nonzero terms.
+-/
 lemma hasTotal_of_finite_antidiagonals [Preadditive C] [HasFiniteCoproducts C]
     (K : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ))
     (hK : ∀ n : ℤ, {p : ℤ | ¬ IsZero ((K.X p).X (n - p))}.Finite) :
@@ -203,17 +213,17 @@ lemma hasTotal_of_finite_antidiagonals [Preadditive C] [HasFiniteCoproducts C]
       obtain rfl : q = n - p := by omega
       exact h
 
-/-- The antidiagonal `n` of the flip of a double complex indexed by `ℤ × ℤ` is that of the double
-complex, read backwards, so it has finitely many nonzero terms when that of the double complex
-does. -/
+/-- The antidiagonal {lean}`n` of the flip of a double complex indexed by
+$`\mathbb{Z} \times \mathbb{Z}` is that of the double complex, read backwards, so it has finitely
+many nonzero terms when that of the double complex does. -/
 lemma finite_antidiagonals_flip [HasZeroMorphisms C]
     {K : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ)}
     (hK : ∀ n : ℤ, {p : ℤ | ¬ IsZero ((K.X p).X (n - p))}.Finite) (n : ℤ) :
     {q : ℤ | ¬ IsZero ((K.flip.X q).X (n - q))}.Finite :=
   ((hK n).image (n - ·)).subset fun q hq ↦ ⟨n - q, by simpa using hq, by simp⟩
 
-/-- A double complex indexed by `ℤ × ℤ` whose columns vanish outside `[a, b]` has finitely many
-nonzero terms on each antidiagonal. -/
+/-- A double complex indexed by $`\mathbb{Z} \times \mathbb{Z}` whose columns vanish outside
+$`[a, b]` has finitely many nonzero terms on each antidiagonal. -/
 lemma finite_antidiagonals_of_isZero_X [HasZeroMorphisms C]
     (L : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ)) (a b : ℤ)
     (hL : ∀ p, p < a ∨ b < p → IsZero (L.X p)) (n : ℤ) :
@@ -223,16 +233,17 @@ lemma finite_antidiagonals_of_isZero_X [HasZeroMorphisms C]
     simp only [Set.mem_Icc, not_and_or, not_le] at h
     exact hp ((HomologicalComplex.eval C _ (n - p)).map_isZero (hL p h))
 
-/-- The total complex of a double complex indexed by `ℤ × ℤ` exists in a category with finite
-coproducts when its columns vanish outside `[a, b]`. -/
+/-- The total complex of a double complex indexed by $`\mathbb{Z} \times \mathbb{Z}` exists in a
+category with finite coproducts when its columns vanish outside $`[a, b]`. -/
 lemma hasTotal_of_isZero_X [Preadditive C] [HasFiniteCoproducts C]
     (L : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ)) (a b : ℤ)
     (hL : ∀ p, p < a ∨ b < p → IsZero (L.X p)) : L.HasTotal (ComplexShape.up ℤ) :=
   hasTotal_of_finite_antidiagonals L (finite_antidiagonals_of_isZero_X L a b hL)
 
-/-- The total complex of a double complex indexed by `ℤ × ℤ` vanishes in the degrees below
-`a + m` when its columns vanish below `a` and every column vanishes below degree `m`: every term
-on such an antidiagonal lies in a column below `a` or in a degree below `m`. -/
+/-- The total complex of a double complex indexed by $`\mathbb{Z} \times \mathbb{Z}` vanishes in the
+degrees below $`a + m` when its columns vanish below {lean}`a` and every column vanishes below
+degree {lean}`m`: every term on such an antidiagonal lies in a column below {lean}`a` or in a degree
+below {lean}`m`. -/
 lemma isZero_total_X_of_lt [Preadditive C]
     (L : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ))
     [L.HasTotal (ComplexShape.up ℤ)] (a m : ℤ) (hL : ∀ p, p < a → IsZero (L.X p))
@@ -247,9 +258,10 @@ lemma isZero_total_X_of_lt [Preadditive C]
 variable [Preadditive C] (L : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ))
   [L.HasTotal (ComplexShape.up ℤ)] (c : ℤ) (hL : ∀ p, p ≠ c → IsZero (L.X p))
 
-/-- The total complex of a double complex concentrated in the column `c` is that column shifted by
-`-c`: in degree `n` the isomorphism is the inclusion of the term `(c, n - c)`. The sign `(-1)ᶜ` of
-the total differential on the column `c` is the sign of the differential of the shift by `-c`. -/
+/-- The total complex of a double complex concentrated in the column {lean}`c` is that column
+shifted by $`-c`: in degree $`n` the isomorphism is the inclusion of the term $`(c, n - c)`. The
+sign $`(-1)^c` of the total differential on the column {lean}`c` is the sign of the differential of
+the shift by $`-c`. -/
 noncomputable def shiftIsoTotalOfIsZero :
     (L.X c)⟦-c⟧ ≅ L.total (ComplexShape.up ℤ) :=
   HomologicalComplex.Hom.isoOfComponents
@@ -272,8 +284,8 @@ noncomputable def shiftIsoTotalOfIsZero :
       simp [total_d, d₁_eq L _ h₁ _ _ h₁', hc.eq_of_tgt ((L.d c (c + 1)).f (n + -c)) 0,
         d₂_eq L _ c h₂ _ h₂', Int.negOnePow_neg])
 
-/-- In degree `n`, the isomorphism `shiftIsoTotalOfIsZero` is the inclusion of the term
-`(c, n - c)` into the total complex. -/
+/-- In degree {lean}`n`, the isomorphism {name}`shiftIsoTotalOfIsZero` is the inclusion of the term
+$`(c, n - c)` into the total complex. -/
 @[simp]
 lemma shiftIsoTotalOfIsZero_hom_f (n : ℤ) :
     (L.shiftIsoTotalOfIsZero c hL).hom.f n =
@@ -281,8 +293,8 @@ lemma shiftIsoTotalOfIsZero_hom_f (n : ℤ) :
   simp [shiftIsoTotalOfIsZero]
 
 omit [L.HasTotal (ComplexShape.up ℤ)] in
-/-- The isomorphism `shiftIsoTotalOfIsZero` is natural in double complexes concentrated in the
-column `c`. -/
+/-- The isomorphism {name}`shiftIsoTotalOfIsZero` is natural in double complexes concentrated in the
+column {lean}`c`. -/
 @[reassoc]
 lemma shiftIsoTotalOfIsZero_hom_naturality
     {K : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ)}
@@ -295,8 +307,8 @@ lemma shiftIsoTotalOfIsZero_hom_naturality
     CochainComplex.shiftFunctor_map_f', ιTotal_map]
 
 omit [L.HasTotal (ComplexShape.up ℤ)] in
-/-- The inverse of the isomorphism `shiftIsoTotalOfIsZero` is natural in double complexes
-concentrated in the column `c`. -/
+/-- The inverse of the isomorphism {name}`shiftIsoTotalOfIsZero` is natural in double complexes
+concentrated in the column {lean}`c`. -/
 @[reassoc]
 lemma shiftIsoTotalOfIsZero_inv_naturality
     {K : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ)}
@@ -308,14 +320,15 @@ lemma shiftIsoTotalOfIsZero_inv_naturality
     Iso.inv_hom_id_assoc]
 
 include hL in
-/-- The total complex of a double complex concentrated in the column `c` is acyclic when that
+/-- The total complex of a double complex concentrated in the column {lean}`c` is acyclic when that
 column is. -/
 lemma acyclic_total_of_isZero (hc : (L.X c).Acyclic) :
     (L.total (ComplexShape.up ℤ)).Acyclic := fun n ↦
   ((CochainComplex.acyclic_shift_iff _ (-c)).2 hc n).of_iso (L.shiftIsoTotalOfIsZero c hL)
 
-/-- The inclusion of the brutal truncation of a double complex in the columns `≥ a` induces an
-isomorphism of total complexes in a degree `m` whose antidiagonal vanishes in the columns `< a`. -/
+/-- The inclusion of the brutal truncation of a double complex in the columns $`\ge a` induces an
+isomorphism of total complexes in a degree {lean}`m` whose antidiagonal vanishes in the columns
+$`< a`. -/
 lemma isIso_total_map_ιStupidTrunc_f [HasZeroObject C]
     (K : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ)) (a m : ℤ)
     [K.HasTotal (ComplexShape.up ℤ)]
@@ -335,8 +348,9 @@ lemma isIso_total_map_ιStupidTrunc_f [HasZeroObject C]
           (CochainComplex.isZero_stupidTrunc_embeddingUpIntGE_X K a (by omega))).isoZero
         (h p (by omega)).isoZero
 
-/-- The projection of a double complex onto its brutal truncation in the columns `≤ b` induces an
-isomorphism of total complexes in a degree `m` whose antidiagonal vanishes in the columns `> b`. -/
+/-- The projection of a double complex onto its brutal truncation in the columns $`\le b` induces an
+isomorphism of total complexes in a degree {lean}`m` whose antidiagonal vanishes in the columns
+$`> b`. -/
 lemma isIso_total_map_πStupidTrunc_f [HasZeroObject C]
     (K : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ)) (b m : ℤ)
     [K.HasTotal (ComplexShape.up ℤ)]
@@ -361,7 +375,7 @@ section Abelian
 
 variable {C : Type*} [Category* C] [Abelian C]
 
-/-- A double complex with exact columns, which vanish outside `[a, a + k)`, has an acyclic total
+/-- A double complex with exact columns, which vanish outside $`[a, a + k)`, has an acyclic total
 complex. -/
 private lemma acyclic_total_of_isZero_X (k : ℕ) :
     ∀ (a : ℤ) (L : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ))
@@ -443,10 +457,10 @@ private lemma acyclic_total_of_finite_antidiagonals_of_columns
   exact acyclic_total_of_isZero_X (b + 1 - a).toNat a K₂ (fun p hp ↦ hK₂ p (by omega))
     (K₁.acyclic_stupidTrunc_X _ (K.acyclic_stupidTrunc_X _ hK)) n
 
-/-- **The acyclic assembly lemma for finite antidiagonals.** In an abelian category, let `K` be a
-double complex indexed by `ℤ × ℤ` such that each antidiagonal `p + q = n` has only finitely many
-nonzero terms `(K.X p).X q`. If all columns `K.X p`, or all rows `K.flip.X q`, are exact, then the
-total complex of `K` is acyclic. -/
+/-- *The acyclic assembly lemma for finite antidiagonals.* In an abelian category, let {lean}`K` be
+a double complex indexed by $`\mathbb{Z} \times \mathbb{Z}` such that each antidiagonal $`p + q = n`
+has only finitely many nonzero terms $`(K_p)_q`. If all columns $`K_p`, or all rows
+$`(K^{\operatorname{flip}})_q`, are exact, then the total complex of {lean}`K` is acyclic. -/
 theorem acyclic_total_of_finite_antidiagonals
     (K : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ))
     [K.HasTotal (ComplexShape.up ℤ)]

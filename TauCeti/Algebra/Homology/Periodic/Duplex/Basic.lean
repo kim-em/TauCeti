@@ -8,30 +8,39 @@ module
 public import Mathlib.Algebra.Homology.HomotopyCategory
 public import TauCeti.Algebra.Homology.Periodic.Basic
 public import TauCeti.Algebra.Homology.Curved.Duplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two-periodic complexes are curved duplexes of curvature zero
 
-A curved duplex `X₀ --d₀--> X₁ --d₁--> X₀` of curvature `0` has both composites `d₀ ≫ d₁` and
-`d₁ ≫ d₀` equal to zero, so it is the same datum as a two-periodic complex, that is a
-`ZMod 2`-indexed complex for the shape `ComplexShape.up (ZMod 2)`, with `X₀` in degree `0`,
-`X₁` in degree `1`, and `d₀`, `d₁` the two differentials. This file makes the identification
-precise, so that the curvature-zero specialization of curved duplexes inherits Mathlib's
-homological-complex vocabulary instead of duplicating it:
+A curved duplex $`X_0 --d_0-\to X_1 --d_1-\to X_0` of curvature $`0` has both composites
+$`d_0 \gg d_1` and $`d_1 \gg d_0` equal to zero, so it is the same datum as a two-periodic complex,
+that is a {lean}`ZMod 2`-indexed complex for the shape {lean}`ComplexShape.up (ZMod 2)`, with $`X_0`
+in degree $`0`, $`X_1` in degree $`1`, and $`d_0`, $`d_1` the two differentials. This file makes the
+identification precise, so that the curvature-zero specialization of curved duplexes inherits
+Mathlib's homological-complex vocabulary instead of duplicating it:
 
-* `CurvedDuplex.periodicComplexEquivalence` is the equivalence between curved duplexes of
-  curvature zero and two-periodic complexes, with functor `CurvedDuplex.toPeriodicComplex` and
-  inverse `CurvedDuplex.ofPeriodicComplex`;
-* `CurvedDuplex.nonempty_homotopy_toPeriodicComplex_map_zero_iff` identifies the null-homotopic
-  morphisms `d h + h d` of duplexes with the morphisms of two-periodic complexes homotopic to
-  zero in Mathlib's sense, and `CurvedDuplex.kerIdeal_toPeriodicComplex_comp_quotient` restates
-  this as an equality of ideals;
-* `CurvedDuplex.HomotopyCategory.periodicComplexEquivalence` is the induced equivalence between
-  the homotopy category of curved duplexes of curvature zero and Mathlib's homotopy category
-  `HomotopyCategory C (ComplexShape.up (ZMod 2))` of two-periodic complexes; it restricts to
-  `CurvedDuplex.toPeriodicComplex` along the quotient functors, and its inverse restricts to
-  `CurvedDuplex.ofPeriodicComplex` up to the isomorphism
-  `CurvedDuplex.HomotopyCategory.quotientCompPeriodicComplexEquivalenceInverseIso`.
+* {forward (full := TauCeti.CurvedDuplex.periodicComplexEquivalence)}`CurvedDuplex.periodicComplexEquivalence`
+  is the equivalence between curved duplexes of curvature zero and two-periodic complexes, with
+  functor {forward (full := TauCeti.CurvedDuplex.toPeriodicComplex)}`CurvedDuplex.toPeriodicComplex`
+  and inverse
+  {forward (full := TauCeti.CurvedDuplex.ofPeriodicComplex)}`CurvedDuplex.ofPeriodicComplex`;
+* {forward (full := TauCeti.CurvedDuplex.nonempty_homotopy_toPeriodicComplex_map_zero_iff)}`CurvedDuplex.nonempty_homotopy_toPeriodicComplex_map_zero_iff`
+  identifies the null-homotopic morphisms $`d h + h d` of duplexes with the morphisms of
+  two-periodic complexes homotopic to zero in Mathlib's sense, and
+  {forward (full := TauCeti.CurvedDuplex.kerIdeal_toPeriodicComplex_comp_quotient)}`CurvedDuplex.kerIdeal_toPeriodicComplex_comp_quotient`
+  restates this as an equality of ideals;
+* {forward (full := TauCeti.CurvedDuplex.HomotopyCategory.periodicComplexEquivalence)}`CurvedDuplex.HomotopyCategory.periodicComplexEquivalence`
+  is the induced equivalence between the homotopy category of curved duplexes of curvature zero and
+  Mathlib's homotopy category {name}`HomotopyCategory` of two-periodic complexes in $`C`, for
+  the shape {lean}`ComplexShape.up (ZMod 2)`; it restricts to
+  {forward (full := TauCeti.CurvedDuplex.toPeriodicComplex)}`CurvedDuplex.toPeriodicComplex` along
+  the quotient functors, and its inverse restricts to
+  {forward (full := TauCeti.CurvedDuplex.ofPeriodicComplex)}`CurvedDuplex.ofPeriodicComplex` up to
+  the isomorphism
+  {forward (full := TauCeti.CurvedDuplex.HomotopyCategory.quotientCompPeriodicComplexEquivalenceInverseIso)}`CurvedDuplex.HomotopyCategory.quotientCompPeriodicComplexEquivalenceInverseIso`.
 
 For nonzero curvature, the composites need not vanish, so a curved duplex need not be a complex;
 this file makes no comparison outside curvature zero.
@@ -39,10 +48,10 @@ this file makes no comparison outside curvature zero.
 ## References
 
 * I. Frenkel, M. Khovanov, O. Schiffmann, *Homological realization of Nakajima varieties and Weyl
-  group actions*, Compos. Math. **141** (2005), 1479–1503, Sections 2–3 (curved complexes and
+  group actions*, Compos. Math. *141* (2005), 1479–1503, Sections 2–3 (curved complexes and
   duplexes and their homotopy categories).
-* Torkil Stai, *The triangulated hull of periodic complexes*, Mathematical Research Letters
-  **25** (2018), 199–236, Section 3.
+* Torkil Stai, _The triangulated hull of periodic complexes_, Mathematical Research Letters
+  *25* (2018), 199–236, Section 3.
 -/
 
 public section
@@ -62,8 +71,9 @@ variable (C : Type u) [Category.{v} C] [Preadditive C] (R : Type w') [Semiring R
 -- component lemmas below typecheck downstream.
 @[expose] public section
 
-/-- The two-periodic complex attached to a curved duplex of curvature zero: the even component
-sits in degree `0`, the odd component in degree `1`, and the differentials are `d₀` and `d₁`. -/
+/-- The two-periodic complex attached to a curved duplex of curvature zero: the even component sits
+in degree $`0`, the odd component in degree $`1`, and the differentials are {name}`d₀` and
+{name}`d₁`. -/
 @[implicit_reducible]
 def toPeriodicComplex :
     CurvedDuplex C (0 : R) ⥤ HomologicalComplex C (ComplexShape.up (ZMod 2)) where
@@ -102,8 +112,10 @@ def toPeriodicComplex :
   map_comp _ _ := by
     apply HomologicalComplex.hom_ext_two <;> rfl
 
-/-- The curved duplex of curvature zero attached to a two-periodic complex `K`: its components
-are `K.X 0` and `K.X 1`, and its differentials are `K.d 0 1` and `K.d 1 0`. -/
+/-- The curved duplex of curvature zero attached to a two-periodic complex $`K`: its components are
+{name}`HomologicalComplex.X` of $`K` at $`0` and {name}`HomologicalComplex.X` of $`K` at $`1`, and
+its differentials are {name}`HomologicalComplex.d` of $`K` from $`0` to $`1` and
+{name}`HomologicalComplex.d` of $`K` from $`1` to $`0`. -/
 @[implicit_reducible, simps]
 def ofPeriodicComplex :
     HomologicalComplex C (ComplexShape.up (ZMod 2)) ⥤ CurvedDuplex C (0 : R) where
@@ -170,8 +182,8 @@ variable (C R)
 -- require this definition to unfold across module boundaries.
 @[expose] public section
 
-/-- **Curved duplexes of curvature zero are two-periodic complexes**: the functors
-`toPeriodicComplex` and `ofPeriodicComplex` are mutually inverse equivalences. -/
+/-- *Curved duplexes of curvature zero are two-periodic complexes*: the functors
+{name}`toPeriodicComplex` and {name}`ofPeriodicComplex` are mutually inverse equivalences. -/
 @[simps functor inverse]
 def periodicComplexEquivalence :
     CurvedDuplex C (0 : R) ≌ HomologicalComplex C (ComplexShape.up (ZMod 2)) where
@@ -242,7 +254,7 @@ instance : (ofPeriodicComplex C R).IsEquivalence :=
 /-! ### Homotopies -/
 
 /-- A morphism of curved duplexes of curvature zero is null-homotopic, that is of the form
-`d h + h d` for an odd map `h`, exactly when the corresponding morphism of two-periodic complexes
+$`d h + h d` for an odd map $`h`, exactly when the corresponding morphism of two-periodic complexes
 is homotopic to zero. -/
 theorem nonempty_homotopy_toPeriodicComplex_map_zero_iff
     {X Y : CurvedDuplex C (0 : R)} (f : X ⟶ Y) :
@@ -305,7 +317,7 @@ namespace HomotopyCategory
 
 variable (C R) in
 /-- The functor from the homotopy category of curved duplexes of curvature zero to the homotopy
-category of two-periodic complexes induced by `toPeriodicComplex`. -/
+category of two-periodic complexes induced by {name}`toPeriodicComplex`. -/
 noncomputable abbrev toPeriodicComplex :
     HomotopyCategory C (0 : R) ⥤ _root_.HomotopyCategory C (ComplexShape.up (ZMod 2)) :=
   (nullHomotopic C (0 : R)).lift _ kerIdeal_toPeriodicComplex_comp_quotient.ge
@@ -330,7 +342,7 @@ instance : (toPeriodicComplex C R).IsEquivalence :=
 variable (C R) in
 /-- The homotopy category of curved duplexes of curvature zero is equivalent to Mathlib's
 homotopy category of two-periodic complexes, through the functor induced by
-`CurvedDuplex.toPeriodicComplex`. -/
+{name}`CurvedDuplex.toPeriodicComplex`. -/
 noncomputable def periodicComplexEquivalence :
     HomotopyCategory C (0 : R) ≌ _root_.HomotopyCategory C (ComplexShape.up (ZMod 2)) :=
   (toPeriodicComplex C R).asEquivalence
@@ -348,7 +360,7 @@ instance : (periodicComplexEquivalence C R).functor.Linear R := by
   rw [periodicComplexEquivalence_functor]
   infer_instance
 
-/-- The equivalence of homotopy categories is induced by `CurvedDuplex.toPeriodicComplex`. -/
+/-- The equivalence of homotopy categories is induced by {name}`CurvedDuplex.toPeriodicComplex`. -/
 theorem quotientFunctor_comp_periodicComplexEquivalence_functor :
     (nullHomotopic C (0 : R)).quotientFunctor ⋙ (periodicComplexEquivalence C R).functor =
       CurvedDuplex.toPeriodicComplex C R ⋙
@@ -357,7 +369,7 @@ theorem quotientFunctor_comp_periodicComplexEquivalence_functor :
     (nullHomotopic C (0 : R)).map_eq_of_rel _ kerIdeal_toPeriodicComplex_comp_quotient.ge h
 
 /-- The inverse of the equivalence of homotopy categories is induced by
-`CurvedDuplex.ofPeriodicComplex`. -/
+{name}`CurvedDuplex.ofPeriodicComplex`. -/
 noncomputable def quotientCompPeriodicComplexEquivalenceInverseIso :
     _root_.HomotopyCategory.quotient C (ComplexShape.up (ZMod 2)) ⋙
         (periodicComplexEquivalence C R).inverse ≅

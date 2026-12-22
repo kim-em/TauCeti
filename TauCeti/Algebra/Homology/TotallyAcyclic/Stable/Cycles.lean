@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Homology.Homotopy
 public import TauCeti.CategoryTheory.Exact.Stable.Basic
 public import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.Equivalence
 
+set_option doc.verso true
+
 /-!
 # Stable cycles of complete resolutions
 
@@ -19,21 +21,21 @@ term of the target complex. Thus cycles define an additive functor from the homo
 of totally acyclic complexes to the stable category of Gorenstein-projective modules.
 This functor is essentially surjective in every degree: a shifted complete resolution supplies
 a preimage of every Gorenstein-projective module. Full faithfulness, and hence the equivalence,
-is in `TauCeti.Algebra.Homology.TotallyAcyclic.Stable.Equivalence`.
+is in {module -checked}`TauCeti.Algebra.Homology.TotallyAcyclic.Stable.Equivalence`.
 
-The source is the quotient of `TauCeti.TotallyAcyclicComplex`, defined in
-`TauCeti.Algebra.Homology.TotallyAcyclic.Basic`, by the
+The source is the quotient of {name}`TauCeti.TotallyAcyclicComplex`, defined in
+{module}`TauCeti.Algebra.Homology.TotallyAcyclic.Basic`, by the
 kernel of its functor to Mathlib's homotopy category. Its inclusion into that homotopy
 category is full and faithful. In particular its morphisms are ordinary chain-homotopy classes,
 without requiring total acyclicity to be invariant under arbitrary homotopy equivalences.
 
-Use `A = Rᵐᵒᵖ` for right `R`-modules. The module universe may be independent of the ring
+Use $`A = R^{mop}` for right $`R`-modules. The module universe may be independent of the ring
 universe provided the ring is small in it; taking the universes equal includes the regular
 module and its finite free powers.
 
 ## References
 
-* R.-O. Buchweitz, *Maximal Cohen--Macaulay Modules and Tate Cohomology*, Section 4.
+* R.-O. Buchweitz, _Maximal Cohen--Macaulay Modules and Tate Cohomology_, Section 4.
 -/
 
 public section
@@ -140,7 +142,7 @@ instance cyclesFunctor_essSurj (n : ℤ) : (cyclesFunctor.{v} A n).EssSurj where
     exact ⟨⟨P⟦-n⟧, hP.shift (-n)⟩,
       ⟨ObjectProperty.isoMk _ (P.shiftCyclesIso (-n) n 0 (by simp) ≪≫ e)⟩⟩
 
-/-- The cycles in degree zero of the shift by `n` are the cycles in degree `n`. -/
+/-- The cycles in degree zero of the shift by {lean}`n` are the cycles in degree {lean}`n`. -/
 def shiftCyclesIso (n : ℤ) :
     shiftFunctor (TotallyAcyclicComplex.{v} A) n ⋙ cyclesFunctor A 0 ≅ cyclesFunctor A n :=
   NatIso.ofComponents (fun P ↦ ObjectProperty.isoMk _
@@ -166,9 +168,9 @@ def shiftCyclesIso (n : ℤ) :
           (CochainComplex.shiftCyclesIso_hom_naturality _ f.hom n 0 n (add_zero n))
       exact ObjectProperty.hom_ext _ key)
 
-/-- The component of `TauCeti.TotallyAcyclicComplex.shiftCyclesIso`: the map on cycles induced
-by the identification of the shift in `TotallyAcyclicComplex` with the shift of complexes,
-followed by `CochainComplex.shiftCyclesIso`. -/
+/-- The component of {name}`TauCeti.TotallyAcyclicComplex.shiftCyclesIso`: the map on cycles induced
+by the identification of the shift in {name}`TotallyAcyclicComplex` with the shift of complexes,
+followed by {name}`CochainComplex.shiftCyclesIso`. -/
 @[simp]
 theorem shiftCyclesIso_hom_app_hom (n : ℤ) (P : TotallyAcyclicComplex.{v} A) :
     ((shiftCyclesIso A n).hom.app P).hom =

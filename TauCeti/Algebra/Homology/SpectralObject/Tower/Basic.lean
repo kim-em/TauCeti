@@ -8,48 +8,57 @@ module
 public import TauCeti.Algebra.Homology.SpectralObject.PageHomology
 public import TauCeti.Algebra.Homology.SpectralSequence.Tower
 public import TauCeti.CategoryTheory.Abelian.ImageSubobject
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cycle and boundary towers of the spectral sequence of a spectral object
 
-Let `X` be a spectral object in an abelian category, indexed by a preorder `ι`, and let `data` be a
-recipe for spectral sequences starting on the page `r₀` with `X.HasSpectralSequence data`. The
-object at `pq` on the page `r` of `X.spectralSequence data` is `E^n(i₀(r) ≤ i₁ ≤ i₂ ≤ i₃(r))`, where
-`n = data.deg pq`, `i₀(r) = data.i₀ r pq` decreases and `i₃(r) = data.i₃ r pq` increases with `r`.
-Every spectral sequence presents its page `r` at `pq` as a subquotient `Z_r(pq) / B_r(pq)` of its
-first page `E_{r₀}(pq)` (`CategoryTheory.SpectralSequence.pagePresentation`). This file computes
-these towers for the spectral sequence of `X`, for every recipe at once:
+Let $`X` be a spectral object in an abelian category, indexed by a preorder $`\iota`, and let
+$`\mathit{data}` be a recipe for spectral sequences starting on the page $`r_0` with
+{name}`CategoryTheory.Abelian.SpectralObject.HasSpectralSequence` of $`X` and $`\mathit{data}`. The
+object at $`pq` on the page $`r` of the spectral sequence
+{name}`CategoryTheory.Abelian.SpectralObject.spectralSequence` of $`X` and $`\mathit{data}` is
+$`E^n(i_0(r) \le i_1 \le i_2 \le i_3(r))`, where $`n = \operatorname{deg}_{\mathit{data}}(pq)`,
+$`i_0(r) = i_0^{\mathit{data}}(r, pq)` decreases and $`i_3(r) = i_3^{\mathit{data}}(r, pq)`
+increases with $`r`. Every spectral sequence presents its page $`r` at $`pq` as a subquotient
+$`Z_r(pq) / B_r(pq)` of its first page $`E_{r_0}(pq)`
+({name}`CategoryTheory.SpectralSequence.pagePresentation`). This file computes these towers for the
+spectral sequence of $`X`, for every recipe at once:
 
-* the cycles `Z_r(pq)` are the image of the canonical monomorphism
-  `E^n(i₀(r) ≤ i₁ ≤ i₂ ≤ i₃(r₀)) ⟶ E^n(i₀(r₀) ≤ i₁ ≤ i₂ ≤ i₃(r₀)) = E_{r₀}(pq)`
-  (`CategoryTheory.Abelian.SpectralObject.cyclesSubobject_spectralSequence`);
-* the boundaries `B_r(pq)` are the kernel of the canonical epimorphism
-  `E_{r₀}(pq) ⟶ E^n(i₀(r₀) ≤ i₁ ≤ i₂ ≤ i₃(r))`
-  (`CategoryTheory.Abelian.SpectralObject.boundariesSubobject_spectralSequence`);
-* the projection of `Z_r(pq)` onto the page `r` is the canonical epimorphism
-  `E^n(i₀(r) ≤ i₁ ≤ i₂ ≤ i₃(r₀)) ⟶ E^n(i₀(r) ≤ i₁ ≤ i₂ ≤ i₃(r))`
-  (`CategoryTheory.Abelian.SpectralObject.exists_iso_pagePresentation`).
+* the cycles $`Z_r(pq)` are the image of the canonical monomorphism
+  $`E^n(i_0(r) \le i_1 \le i_2 \le i_3(r_0)) \longrightarrow E^n(i_0(r_0) \le i_1 \le i_2 \le i_3(r_0)) = E_{r_0}(pq)`
+  ({forward}`CategoryTheory.Abelian.SpectralObject.cyclesSubobject_spectralSequence`);
+* the boundaries $`B_r(pq)` are the kernel of the canonical epimorphism
+  $`E_{r_0}(pq) \longrightarrow E^n(i_0(r_0) \le i_1 \le i_2 \le i_3(r))`
+  ({forward}`CategoryTheory.Abelian.SpectralObject.boundariesSubobject_spectralSequence`);
+* the projection of $`Z_r(pq)` onto the page $`r` is the canonical epimorphism
+  $`E^n(i_0(r) \le i_1 \le i_2 \le i_3(r_0)) \longrightarrow E^n(i_0(r) \le i_1 \le i_2 \le i_3(r))`
+  ({forward}`CategoryTheory.Abelian.SpectralObject.exists_iso_pagePresentation`).
 
-For the `E₂` cohomological recipe on a spectral object indexed by `EInt`, at `(p, q)` with
-`n = p + q`, this says that `Z_r` is the image of `E^n(q - r + 2 ≤ q ≤ q + 1 ≤ q + 1)` and `B_r` the
-kernel of the map to `E^n(q ≤ q ≤ q + 1 ≤ q + r - 1)`, inside `E^n(q ≤ q ≤ q + 1 ≤ q + 1)`, which is
-`H^n(q ≤ q + 1)`.
+For the $`E_2` cohomological recipe on a spectral object indexed by {name}`EInt`, at $`(p, q)` with
+$`n = p + q`, this says that $`Z_r` is the image of $`E^n(q - r + 2 \le q \le q + 1 \le q + 1)` and
+$`B_r` the kernel of the map to $`E^n(q \le q \le q + 1 \le q + r - 1)`, inside
+$`E^n(q \le q \le q + 1 \le q + 1)`, which is $`H^n(q \le q + 1)`.
 
-The proof is by induction on `r`. The kernel of the differential leaving `pq` on the page `r` is the
-image of `E^n(i₀(r + 1) ≤ i₁ ≤ i₂ ≤ i₃(r))` (Mathlib's homology data of the pages, through the
-isomorphism `SpectralObject.towerLiftCycles` onto the cycles), and its preimage under the
-projection is computed by the fact that boundaries are permanent cycles: the kernel of
-`E^n(a ≤ i₁ ≤ i₂ ≤ b) ⟶ E^n(a ≤ i₁ ≤ i₂ ≤ b')` lies in the image of
-`E^n(a' ≤ i₁ ≤ i₂ ≤ b) ⟶ E^n(a ≤ i₁ ≤ i₂ ≤ b)`
-(`SpectralObject.kernelSubobject_mapFourδ₄Toδ₃'_le_imageSubobject_mapFourδ₁Toδ₀'`).
+The proof is by induction on $`r`. The kernel of the differential leaving $`pq` on the page $`r` is
+the image of $`E^n(i_0(r + 1) \le i_1 \le i_2 \le i_3(r))` (Mathlib's homology data of the pages,
+through the isomorphism
+{forward (full := CategoryTheory.Abelian.SpectralObject.towerLiftCycles)}`SpectralObject.towerLiftCycles`
+onto the cycles), and its preimage under the projection is computed by the fact that boundaries are
+permanent cycles: the kernel of
+$`E^n(a \le i_1 \le i_2 \le b) \longrightarrow E^n(a \le i_1 \le i_2 \le b')` lies in the image of
+$`E^n(a' \le i_1 \le i_2 \le b) \longrightarrow E^n(a \le i_1 \le i_2 \le b)`
+({forward (full := CategoryTheory.Abelian.SpectralObject.kernelSubobject_mapFourδ₄Toδ₃'_le_imageSubobject_mapFourδ₁Toδ₀')}`SpectralObject.kernelSubobject_mapFourδ₄Toδ₃'_le_imageSubobject_mapFourδ₁Toδ₀'`).
 
 ## Main results
 
-* `CategoryTheory.Abelian.SpectralObject.exists_iso_pagePresentation`: the presentation of the page
-  `r` inside the page `r₀`.
-* `CategoryTheory.Abelian.SpectralObject.cyclesSubobject_spectralSequence`,
-  `CategoryTheory.Abelian.SpectralObject.boundariesSubobject_spectralSequence`: the cycle and
-  boundary towers.
+* {forward}`CategoryTheory.Abelian.SpectralObject.exists_iso_pagePresentation`: the presentation of
+  the page $`r` inside the page $`r_0`.
+* {forward}`CategoryTheory.Abelian.SpectralObject.cyclesSubobject_spectralSequence`,
+  {forward}`CategoryTheory.Abelian.SpectralObject.boundariesSubobject_spectralSequence`: the cycle
+  and boundary towers.
 
 ## References
 
@@ -67,10 +76,12 @@ open ComposableArrows Limits Subobject
 
 variable {C ι : Type*} [Category* C] [Abelian C] [Preorder ι] (X : SpectralObject C ι)
 
-/-- **Boundaries are permanent cycles.** For `a' ≤ a ≤ i₁ ≤ i₂ ≤ b ≤ b'`, the kernel of the
-canonical epimorphism `E^n(a ≤ i₁ ≤ i₂ ≤ b) ⟶ E^n(a ≤ i₁ ≤ i₂ ≤ b')` lies in the image of the
-canonical monomorphism `E^n(a' ≤ i₁ ≤ i₂ ≤ b) ⟶ E^n(a ≤ i₁ ≤ i₂ ≤ b)`: the first is the image of
-a differential and the second the kernel of another, and their composite vanishes. -/
+/-- *Boundaries are permanent cycles.* For $`a' \le a \le i_1 \le i_2 \le b \le b'`, the kernel of
+the canonical epimorphism
+$`E^n(a \le i_1 \le i_2 \le b) \longrightarrow E^n(a \le i_1 \le i_2 \le b')` lies in the image of
+the canonical monomorphism
+$`E^n(a' \le i_1 \le i_2 \le b) \longrightarrow E^n(a \le i_1 \le i_2 \le b)`: the first is the
+image of a differential and the second the kernel of another, and their composite vanishes. -/
 lemma kernelSubobject_mapFourδ₄Toδ₃'_le_imageSubobject_mapFourδ₁Toδ₀'
     (a' a i₁ i₂ b b' : ι) (h₀ : a' ≤ a) (h₁ : a ≤ i₁) (h₂ : i₁ ≤ i₂) (h₃ : i₂ ≤ b)
     (h₄ : b ≤ b') (n₀ n₁ n₂ : ℤ) (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :
@@ -94,22 +105,24 @@ section Tower
 variable {κ : Type*} {c : ℤ → ComplexShape κ} {r₀ : ℤ}
   (data : SpectralSequenceDataCore ι c r₀) [X.HasSpectralSequence data] (pq : κ)
 
-/-- The object `E^n(i₀(r) ≤ i₁ ≤ i₂ ≤ i₃(s))`, `n = deg pq`, with the lowest index of the page `r`
-and the highest index of the page `s` at `pq`. -/
+/-- The object $`E^n(i_0(r) \le i_1 \le i_2 \le i_3(s))`, $`n =` {lean}`data.deg pq`, with the
+lowest index of the page {lean}`r` and the highest index of the page {lean}`s` at {lean}`pq`. -/
 noncomputable abbrev towerE (r s : ℤ) (hr : r₀ ≤ r := by lia) (hs : r₀ ≤ s := by lia) : C :=
   X.E (homOfLE (data.le₀₁ r pq)) (homOfLE (data.le₁₂ pq)) (homOfLE (data.le₂₃ s pq))
     (data.deg pq - 1) (data.deg pq) (data.deg pq + 1)
 
-/-- The canonical monomorphism `E^n(i₀(r') ≤ i₁ ≤ i₂ ≤ i₃(s)) ⟶ E^n(i₀(r) ≤ i₁ ≤ i₂ ≤ i₃(s))` for
-`r ≤ r'`. -/
+/-- The canonical monomorphism
+$`E^n(i_0(r') \le i_1 \le i_2 \le i_3(s)) \longrightarrow E^n(i_0(r) \le i_1 \le i_2 \le i_3(s))`
+for $`r \le r'`. -/
 noncomputable abbrev towerι (r r' s : ℤ) (hr : r₀ ≤ r) (hrr' : r ≤ r') (hs : r₀ ≤ s) :
     X.towerE data pq r' s ⟶ X.towerE data pq r s :=
   X.mapFourδ₁Toδ₀' (data.i₀ r' pq) (data.i₀ r pq) (data.i₁ pq) (data.i₂ pq) (data.i₃ s pq)
     (data.antitone_i₀ r r' pq) (data.le₀₁ r pq) (data.le₁₂ pq) (data.le₂₃ s pq)
     (data.deg pq - 1) (data.deg pq) (data.deg pq + 1)
 
-/-- The canonical epimorphism `E^n(i₀(r) ≤ i₁ ≤ i₂ ≤ i₃(s)) ⟶ E^n(i₀(r) ≤ i₁ ≤ i₂ ≤ i₃(s'))` for
-`s ≤ s'`. -/
+/-- The canonical epimorphism
+$`E^n(i_0(r) \le i_1 \le i_2 \le i_3(s)) \longrightarrow E^n(i_0(r) \le i_1 \le i_2 \le i_3(s'))`
+for $`s \le s'`. -/
 noncomputable abbrev towerp (r s s' : ℤ) (hr : r₀ ≤ r) (hs : r₀ ≤ s) (hss' : s ≤ s') :
     X.towerE data pq r s ⟶ X.towerE data pq r s' :=
   X.mapFourδ₄Toδ₃' (data.i₀ r pq) (data.i₁ pq) (data.i₂ pq) (data.i₃ s pq) (data.i₃ s' pq)
@@ -130,13 +143,13 @@ lemma towerp_self (r s : ℤ) (hr : r₀ ≤ r) (hs : r₀ ≤ s) :
   rw [← X.map_id (n₀ := data.deg pq - 1) (n₁ := data.deg pq) (n₂ := data.deg pq + 1)]
   congr 1
 
-/-- The object at `pq` on the page `r` is `E^n(i₀(r) ≤ i₁ ≤ i₂ ≤ i₃(r))`. -/
+/-- The object at {lean}`pq` on the page {lean}`r` is $`E^n(i_0(r) \le i_1 \le i_2 \le i_3(r))`. -/
 noncomputable abbrev towerPageXIso (r : ℤ) (hr : r₀ ≤ r) :
     ((X.spectralSequence data).page r).X pq ≅ X.towerE data pq r r :=
   X.spectralSequencePageXIso data r hr pq _ _ _ _ rfl rfl rfl rfl _ _ _ rfl
 
-/-- The monomorphism `E^n(i₀(r) ≤ i₁ ≤ i₂ ≤ i₃(r₀)) ⟶ E_{r₀}(pq)`, whose image is the cycle tower
-`Z_r(pq)`. -/
+/-- The monomorphism $`E^n(i_0(r) \le i_1 \le i_2 \le i_3(r_0)) \longrightarrow E_{r_0}(pq)`, whose
+image is the cycle tower $`Z_r(pq)`. -/
 noncomputable def towerα (r : ℤ) (hr : r₀ ≤ r) :
     X.towerE data pq r r₀ ⟶ ((X.spectralSequence data).page r₀).X pq :=
   X.towerι data pq r₀ r r₀ le_rfl hr le_rfl ≫ (X.towerPageXIso data pq r₀ le_rfl).inv
@@ -151,8 +164,8 @@ instance (r : ℤ) (hr : r₀ ≤ r) : Mono (X.towerα data pq r hr) := by
   rw [towerα_def]
   infer_instance
 
-/-- The epimorphism `E^n(i₀(r) ≤ i₁ ≤ i₂ ≤ i₃(r₀)) ⟶ E_r(pq)`, which is the projection of the
-cycle tower onto the page `r`. -/
+/-- The epimorphism $`E^n(i_0(r) \le i_1 \le i_2 \le i_3(r_0)) \longrightarrow E_r(pq)`, which is
+the projection of the cycle tower onto the page {lean}`r`. -/
 noncomputable def towerπ (r : ℤ) (hr : r₀ ≤ r) :
     X.towerE data pq r r₀ ⟶ ((X.spectralSequence data).page r).X pq :=
   X.towerp data pq r r₀ r hr le_rfl hr ≫ (X.towerPageXIso data pq r hr).inv
@@ -167,8 +180,8 @@ instance (r : ℤ) (hr : r₀ ≤ r) : Epi (X.towerπ data pq r hr) := by
   rw [towerπ_def]
   infer_instance
 
-/-- The epimorphism `E_{r₀}(pq) ⟶ E^n(i₀(r₀) ≤ i₁ ≤ i₂ ≤ i₃(r))`, whose kernel is the boundary
-tower `B_r(pq)`. -/
+/-- The epimorphism $`E_{r_0}(pq) \longrightarrow E^n(i_0(r_0) \le i_1 \le i_2 \le i_3(r))`, whose
+kernel is the boundary tower $`B_r(pq)`. -/
 noncomputable def towerβ (r : ℤ) (hr : r₀ ≤ r) :
     ((X.spectralSequence data).page r₀).X pq ⟶ X.towerE data pq r₀ r :=
   (X.towerPageXIso data pq r₀ le_rfl).hom ≫ X.towerp data pq r₀ r₀ r le_rfl le_rfl hr
@@ -183,8 +196,8 @@ instance (r : ℤ) (hr : r₀ ≤ r) : Epi (X.towerβ data pq r hr) := by
   rw [towerβ_def]
   infer_instance
 
-/-- The lift to the cycles of the page `r` at `pq` of the cycle
-`E^n(i₀(r + 1) ≤ i₁ ≤ i₂ ≤ i₃(r)) ⟶ E_r(pq)`; it is an isomorphism. -/
+/-- The lift to the cycles of the page {lean}`r` at {lean}`pq` of the cycle
+$`E^n(i_0(r + 1) \le i_1 \le i_2 \le i_3(r)) \longrightarrow E_r(pq)`; it is an isomorphism. -/
 noncomputable def towerLiftCycles (r : ℤ) (hr : r₀ ≤ r) :
     X.towerE data pq (r + 1) r ⟶ (((X.spectralSequence data).page r).sc pq).cycles :=
   ((X.spectralSequence data).page r).liftCycles _ _ rfl
@@ -203,9 +216,10 @@ instance (r : ℤ) (hr : r₀ ≤ r) : IsIso (X.towerLiftCycles data pq r hr) :=
   X.isIso_liftCycles_mapFourδ₁Toδ₀'_spectralSequencePageXIso_inv data r (r + 1) rfl hr pq _ rfl
     _ _ _ _ _ rfl rfl rfl rfl rfl (data.deg pq - 1) (data.deg pq) (data.deg pq + 1) rfl
 
-/-- The identification of the homology at `pq` of the page `r` with the page `r + 1` sends the
-class of `towerLiftCycles` to the canonical epimorphism
-`E^n(i₀(r + 1) ≤ i₁ ≤ i₂ ≤ i₃(r)) ⟶ E^n(i₀(r + 1) ≤ i₁ ≤ i₂ ≤ i₃(r + 1))`. -/
+/-- The identification of the homology at {lean}`pq` of the page {lean}`r` with the page $`r + 1`
+sends the class of {name}`towerLiftCycles` to the canonical epimorphism
+$`E^n(i_0(r + 1) \le i_1 \le i_2 \le i_3(r)) \longrightarrow E^n(i_0(r + 1) \le i_1 \le i_2 \le i_3(r + 1))`.
+-/
 @[reassoc]
 lemma towerLiftCycles_homologyπ_iso_hom (r : ℤ) (hr : r₀ ≤ r) :
     X.towerLiftCycles data pq r hr ≫ (((X.spectralSequence data).page r).sc pq).homologyπ ≫
@@ -216,8 +230,8 @@ lemma towerLiftCycles_homologyπ_iso_hom (r : ℤ) (hr : r₀ ≤ r) :
   X.liftCycles_homologyπ_spectralSequence_iso_hom data r (r + 1) rfl hr pq _ rfl
     _ _ _ _ _ _ rfl rfl rfl rfl rfl rfl (data.deg pq - 1) (data.deg pq) (data.deg pq + 1) rfl
 
-/-- The kernel of the differential leaving `pq` on the page `r` is the image of the canonical map
-`E^n(i₀(r + 1) ≤ i₁ ≤ i₂ ≤ i₃(r)) ⟶ E_r(pq)`. -/
+/-- The kernel of the differential leaving {lean}`pq` on the page {lean}`r` is the image of the
+canonical map $`E^n(i_0(r + 1) \le i_1 \le i_2 \le i_3(r)) \longrightarrow E_r(pq)`. -/
 lemma kernelSubobject_spectralSequence_page_sc_g (r : ℤ) (hr : r₀ ≤ r) :
     kernelSubobject (((X.spectralSequence data).page r).sc pq).g =
       imageSubobject (X.towerι data pq r (r + 1) r hr (by lia) hr ≫
@@ -228,7 +242,7 @@ lemma kernelSubobject_spectralSequence_page_sc_g (r : ℤ) (hr : r₀ ≤ r) :
   exact (Subobject.mk_eq_of_comm _
     (asIso (X.towerLiftCycles data pq r hr ≫ S.kernelSubobjectIsoCycles.inv)) (by simp [S])).symm
 
-/-- The monomorphisms `towerι` compose: `Z_{r+1}` lies in `Z_r`. -/
+/-- The monomorphisms {name}`towerι` compose: $`Z_{r+1}` lies in $`Z_r`. -/
 @[reassoc]
 lemma towerι_towerα (r : ℤ) (hr : r₀ ≤ r) :
     X.towerι data pq r (r + 1) r₀ hr (by lia) le_rfl ≫ X.towerα data pq r hr =
@@ -237,7 +251,7 @@ lemma towerι_towerα (r : ℤ) (hr : r₀ ≤ r) :
   congr 1
   exact X.mapFourδ₁Toδ₀'_comp ..
 
-/-- The square relating the projections of the cycles onto the pages `r` and `r + 1`. -/
+/-- The square relating the projections of the cycles onto the pages {lean}`r` and $`r + 1`. -/
 @[reassoc]
 lemma towerι_towerπ (r : ℤ) (hr : r₀ ≤ r) :
     X.towerι data pq r (r + 1) r₀ hr (by lia) le_rfl ≫ X.towerπ data pq r hr =
@@ -247,9 +261,10 @@ lemma towerι_towerπ (r : ℤ) (hr : r₀ ≤ r) :
   congr 1
   exact X.mapFourδ₁Toδ₀'_mapFourδ₃Toδ₃' ..
 
-/-- The inductive step for the cycles: if the presentation of the page `r` has cycles the image of
-`towerα r` and projection `towerπ r`, then the preimage of the kernel of the differential leaving
-`pq` is the image of `towerα (r + 1)`. -/
+/-- The inductive step for the cycles: if the presentation of the page {lean}`r` has cycles the
+image of {lean}`X.towerα data pq r hr` and projection {lean}`X.towerπ data pq r hr`, then the
+preimage of the kernel of the differential leaving {lean}`pq` is the image of
+{lean}`X.towerα data pq (r + 1) (by lia)`. -/
 private lemma preimage_kernelSubobject_eq (r : ℤ) (hr : r₀ ≤ r)
     (P : TauCeti.SubquotientPresentation (((X.spectralSequence data).page r₀).X pq)
       (((X.spectralSequence data).page r).X pq)) (e : (P.Z : C) ≅ X.towerE data pq r r₀)
@@ -281,8 +296,9 @@ private lemma preimage_kernelSubobject_eq (r : ℤ) (hr : r₀ ≤ r)
       X.towerι_towerπ data pq r hr]
     exact imageSubobject_factors_comp_self _ _
 
-/-- A morphism into the kernel of the differential leaving `pq` on the page `r` which lifts
-`y ≫ towerι ≫ (towerPageXIso r).inv` is sent to `y ≫ towerLiftCycles` in the cycles. -/
+/-- A morphism into the kernel of the differential leaving {lean}`pq` on the page {lean}`r` which
+lifts {lean}`y ≫ X.towerι data pq r (r + 1) r hr (by lia) hr ≫ (X.towerPageXIso data pq r hr).inv`
+is sent to {lean}`y ≫ X.towerLiftCycles data pq r hr` in the cycles. -/
 private lemma comp_kernelSubobjectIsoCycles_hom_eq (r : ℤ) (hr : r₀ ≤ r) {W : C}
     (x : W ⟶ (kernelSubobject (((X.spectralSequence data).page r).sc pq).g : C))
     (y : W ⟶ X.towerE data pq (r + 1) r)
@@ -293,8 +309,9 @@ private lemma comp_kernelSubobjectIsoCycles_hom_eq (r : ℤ) (hr : r₀ ≤ r) {
   rw [← cancel_mono (((X.spectralSequence data).page r).sc pq).iCycles, Category.assoc,
     ShortComplex.kernelSubobjectIsoCycles_hom_iCycles, hx, Category.assoc, towerLiftCycles_iCycles]
 
-/-- If `K ≤ L` are subobjects identified with the images of `towerα (r + 1)` and `towerα r`, then
-the inclusion `K ⟶ L` is `towerι`. -/
+/-- If $`K \le L` are subobjects identified with the images of
+{lean}`X.towerα data pq (r + 1) (by lia)` and {lean}`X.towerα data pq r hr`, then the inclusion
+$`K \longrightarrow L` is {name}`towerι`. -/
 @[reassoc]
 private lemma iso_inv_ofLE_iso_hom (r : ℤ) (hr : r₀ ≤ r)
     {K L : Subobject (((X.spectralSequence data).page r₀).X pq)} (h : K ≤ L)
@@ -305,8 +322,8 @@ private lemma iso_inv_ofLE_iso_hom (r : ℤ) (hr : r₀ ≤ r)
   rw [← cancel_mono (X.towerα data pq r hr), Category.assoc, Category.assoc, he, ofLE_arrow,
     towerι_towerα, ← he', Iso.inv_hom_id_assoc]
 
-/-- The presentation of the page `r` at `pq` inside the page `r₀`: its larger subobject is the
-image of `towerα` and its projection is `towerπ`. -/
+/-- The presentation of the page {lean}`r` at {lean}`pq` inside the page {lean}`r₀`: its larger
+subobject is the image of {name}`towerα` and its projection is {name}`towerπ`. -/
 theorem exists_iso_pagePresentation (r : ℤ) (hr : r₀ ≤ r) :
     ∃ e : (((X.spectralSequence data).pagePresentation pq r hr).Z : C) ≅
         X.towerE data pq r r₀,
@@ -347,8 +364,10 @@ theorem exists_iso_pagePresentation (r : ℤ) (hr : r₀ ≤ r) :
         ofLE_comp_ofLE_assoc, hπ, ← X.towerι_towerπ data pq r hr]
       exact X.iso_inv_ofLE_iso_hom_assoc data pq r hr _ e he e' he' _
 
-/-- **The cycle tower of the spectral sequence of a spectral object.** The cycles `Z_r(pq)` are
-the image of `E^n(i₀(r) ≤ i₁ ≤ i₂ ≤ i₃(r₀)) ⟶ E^n(i₀(r₀) ≤ i₁ ≤ i₂ ≤ i₃(r₀)) = E_{r₀}(pq)`. -/
+/-- *The cycle tower of the spectral sequence of a spectral object.* The cycles $`Z_r(pq)` are the
+image of
+$`E^n(i_0(r) \le i_1 \le i_2 \le i_3(r_0)) \longrightarrow E^n(i_0(r_0) \le i_1 \le i_2 \le i_3(r_0)) = E_{r_0}(pq)`.
+-/
 theorem cyclesSubobject_spectralSequence (r : ℤ) (hr : r₀ ≤ r) :
     (X.spectralSequence data).cyclesSubobject pq r hr =
       imageSubobject (X.towerα data pq r hr) := by
@@ -359,7 +378,7 @@ theorem cyclesSubobject_spectralSequence (r : ℤ) (hr : r₀ ≤ r) :
   rw [imageSubobject_mono]
   exact (Subobject.mk_eq_of_comm _ e.symm (by rw [Iso.symm_hom, ← he, Iso.inv_hom_id_assoc])).symm
 
-/-- The square relating `towerα`, `towerβ` and `towerπ`. -/
+/-- The square relating {name}`towerα`, {name}`towerβ` and {name}`towerπ`. -/
 @[reassoc]
 lemma towerα_towerβ (r : ℤ) (hr : r₀ ≤ r) :
     X.towerα data pq r hr ≫ X.towerβ data pq r hr = X.towerπ data pq r hr ≫
@@ -367,9 +386,10 @@ lemma towerα_towerβ (r : ℤ) (hr : r₀ ≤ r) :
   simp only [towerα_def, towerβ_def, towerπ_def, Category.assoc, Iso.inv_hom_id_assoc]
   exact X.mapFourδ₁Toδ₀'_mapFourδ₃Toδ₃' ..
 
-/-- **The boundary tower of the spectral sequence of a spectral object.** The boundaries
-`B_r(pq)` are the kernel of `E_{r₀}(pq) = E^n(i₀(r₀) ≤ i₁ ≤ i₂ ≤ i₃(r₀)) ⟶
-E^n(i₀(r₀) ≤ i₁ ≤ i₂ ≤ i₃(r))`. -/
+/-- *The boundary tower of the spectral sequence of a spectral object.* The boundaries $`B_r(pq)`
+are the kernel of
+$`E_{r_0}(pq) = E^n(i_0(r_0) \le i_1 \le i_2 \le i_3(r_0)) \longrightarrow E^n(i_0(r_0) \le i_1 \le i_2 \le i_3(r))`.
+-/
 theorem boundariesSubobject_spectralSequence (r : ℤ) (hr : r₀ ≤ r) :
     (X.spectralSequence data).boundariesSubobject pq r hr =
       kernelSubobject (X.towerβ data pq r hr) := by

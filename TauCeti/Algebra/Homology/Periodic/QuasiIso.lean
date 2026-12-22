@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Homology.Periodic.Cone
 
+set_option doc.verso true
+
 /-!
 # Quasi-isomorphisms of periodic complexes
 
@@ -19,7 +21,7 @@ cochain complexes.
 
 ## References
 
-* T. Stai, *The triangulated hull of periodic complexes*, Mathematical Research Letters **25**
+* T. Stai, _The triangulated hull of periodic complexes_, Mathematical Research Letters *25*
   (2018), 199--236, Section 3.
 -/
 

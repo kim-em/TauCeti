@@ -8,37 +8,42 @@ module
 public import TauCeti.Algebra.Lie.AdjointAction.RootExponential
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 import TauCeti.Algebra.Lie.Weights.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugacy of Cartan subalgebras
 
-Let `L` be a finite-dimensional Lie algebra with nondegenerate Killing form over an algebraically
-closed field `K` of characteristic zero. Any two Cartan subalgebras `H` and `H'` of `L` are
-conjugate under the group `Int(L)` of inner automorphisms (`TauCeti.intLieAlgebra`): some
-`g ∈ Int(L)` carries `H` onto `H'`.
+Let $`L` be a finite-dimensional Lie algebra with nondegenerate Killing form over an algebraically
+closed field $`K` of characteristic zero. Any two Cartan subalgebras $`H` and $`H'` of $`L` are
+conjugate under the group $`\operatorname{Int}(L)` of inner automorphisms
+({name}`TauCeti.intLieAlgebra`): some $`g \in \operatorname{Int}(L)` carries $`H` onto $`H'`.
 
 The proof is Chevalley's density argument. The root-exponential parametrization
-`(t, h) ↦ ∏_α exp(t_α ad e_α) h` of the conjugates `Int(L) · H` has surjective differential at
-some point, so its image contains a nonempty principal open set of `L`
-(`LieSubalgebra.exists_ne_zero_forall_eval_ne_zero_mem_intCartan`). The same holds for `H'`,
-and the regular elements of `L` also form a nonempty principal open set. Since `L` is irreducible,
-these three sets meet, in a regular element `x = g h = g' h'` with `g, g' ∈ Int(L)`, `h ∈ H` and
-`h' ∈ H'`. A regular element of a Cartan subalgebra has that Cartan subalgebra as its Engel
-subalgebra, so the Engel subalgebra of `x` is both `g H` and `g' H'`.
+$`(t, h) \mapsto \prod_{\alpha} \exp(t_{\alpha} ad e_{\alpha}) h` of the conjugates
+$`\operatorname{Int}(L) \cdot H` has surjective differential at some point, so its image contains a
+nonempty principal open set of $`L`
+({forward}`LieSubalgebra.exists_ne_zero_forall_eval_ne_zero_mem_intCartan`). The same holds for
+$`H'`, and the regular elements of $`L` also form a nonempty principal open set. Since $`L` is
+irreducible, these three sets meet, in a regular element $`x = g h = g' h'` with
+$`g, g' \in \operatorname{Int}(L)`, $`h \in H` and $`h' \in H'`. A regular element of a Cartan
+subalgebra has that Cartan subalgebra as its Engel subalgebra, so the Engel subalgebra of $`x` is
+both $`g H` and $`g' H'`.
 
 ## Main results
 
-* `LieSubalgebra.exists_ne_zero_forall_eval_ne_zero_mem_intCartan`: the conjugates
-  `Int(L) · H` of a Cartan subalgebra contain every point outside the zero locus of a nonzero
-  polynomial in the coordinates of a basis of `L`.
-* `LieSubalgebra.exists_map_intLieAlgebraLieEquiv_eq`: **conjugacy of Cartan subalgebras**, two
-  Cartan subalgebras are conjugate under `Int(L)`.
+* {forward}`LieSubalgebra.exists_ne_zero_forall_eval_ne_zero_mem_intCartan`: the conjugates
+  $`\operatorname{Int}(L) \cdot H` of a Cartan subalgebra contain every point outside the zero locus
+  of a nonzero polynomial in the coordinates of a basis of $`L`.
+* {forward}`LieSubalgebra.exists_map_intLieAlgebraLieEquiv_eq`: *conjugacy of Cartan subalgebras*,
+  two Cartan subalgebras are conjugate under $`\operatorname{Int}(L)`.
 
 ## References
 
-* J.-P. Serre, *Complex Semisimple Lie Algebras*, Springer, 1987, Chapter III, where Cartan
+* J.-P. Serre, _Complex Semisimple Lie Algebras_, Springer, 1987, Chapter III, where Cartan
   subalgebras are shown to be conjugate by this density argument.
-* N. Bourbaki, *Lie Groups and Lie Algebras*, Chapters 7–9, Chapter VII, §3.
+* N. Bourbaki, _Lie Groups and Lie Algebras_, Chapters 7–9, Chapter VII, §3.
 -/
 
 public section
@@ -50,9 +55,10 @@ open TauCeti LieAlgebra MvPolynomial
 variable {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L] [CharZero K] [IsAlgClosed K]
   [LieAlgebra ℚ L] [FiniteDimensional K L] [LieAlgebra.IsKilling K L]
 
-/-- **The conjugates of a Cartan subalgebra contain a nonempty principal open set.** Over an
-algebraically closed field, there is a nonzero polynomial `q` in the coordinates of a basis `b`
-of `L` such that every `x` with `q(x) ≠ 0` is of the form `g h` with `g ∈ Int(L)` and `h ∈ H`. -/
+/-- *The conjugates of a Cartan subalgebra contain a nonempty principal open set.* Over an
+algebraically closed field, there is a nonzero polynomial $`q` in the coordinates of a basis
+{lean}`b` of {lean}`L` such that every $`x` with $`q(x) \ne 0` is of the form $`g h` with
+$`g \in \operatorname{Int}(L)` and $`h \in H`. -/
 theorem exists_ne_zero_forall_eval_ne_zero_mem_intCartan
     (H : LieSubalgebra K L) [H.IsCartanSubalgebra] {ι : Type*} [Finite ι]
     (b : Module.Basis ι K L) :
@@ -68,9 +74,10 @@ theorem exists_ne_zero_forall_eval_ne_zero_mem_intCartan
   obtain ⟨g, hg, h, hh, hgh⟩ := hp t
   exact ⟨g, hg, h, hh, b.equivFun.injective (hgh.trans ht)⟩
 
-/-- **Conjugacy of Cartan subalgebras.** In a finite-dimensional Lie algebra with nondegenerate
-Killing form over an algebraically closed field of characteristic zero, any two Cartan
-subalgebras `H` and `H'` are conjugate under the group `Int(L)` of inner automorphisms. -/
+/-- *Conjugacy of Cartan subalgebras.* In a finite-dimensional Lie algebra with nondegenerate
+Killing form over an algebraically closed field of characteristic zero, any two Cartan subalgebras
+{lean}`H` and {lean}`H'` are conjugate under the group $`\operatorname{Int}(L)` of inner
+automorphisms. -/
 theorem exists_map_intLieAlgebraLieEquiv_eq (H H' : LieSubalgebra K L)
     [H.IsCartanSubalgebra] [H'.IsCartanSubalgebra] :
     ∃ g : intLieAlgebra K L, H.map (intLieAlgebraLieEquiv g).toLieHom = H' := by

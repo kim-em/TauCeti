@@ -6,55 +6,62 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.Hypercube.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps and homotopies of hypercubes of chain complexes
 
-A map `F` from a hypercube of chain complexes `(C, D)` to another `(C', D')` of the same dimension
-has, like the hypercubes themselves, a component `F_{S,T} : C S → C' T` for every pair of
-vertices `S ⊆ T`, subject to the relation
+A map $`F` from a hypercube of chain complexes $`(C, D)` to another $`(C', D')` of the same
+dimension has, like the hypercubes themselves, a component $`F_{S,T} : C S \to C' T` for every pair
+of vertices $`S \subseteq T`, subject to the relation
 
-`∑_{S ⊆ U ⊆ T} D'_{U,T} ∘ F_{S,U} = ∑_{S ⊆ U ⊆ T} F_{U,T} ∘ D_{S,U}` for all `S ⊆ T`,
+$`\sum_{S \subseteq U \subseteq T} D'_{U,T} \circ F_{S,U} = \sum_{S \subseteq U \subseteq T} F_{U,T} \circ D_{S,U}`
+for all $`S \subseteq T`,
 
-which says that the sum `F` of all components is a chain map between the total complexes. So
-`F_{S,S}` is a chain map at each vertex, the components along the edges are homotopies between
-the two composites around each square of the induced cube of vertex maps, and so on. Over a ring
-of characteristic two, where signs play no role, a map of `n`-dimensional hypercubes is the same
-data as an `(n + 1)`-dimensional hypercube of Manolescu and Ozsváth whose arrows in the new
-direction are the components of the map, and compressing a hyperbox of length two in that
-direction gives the hypercube of the composite of the two maps read off it
-(`TauCeti.ChainHyperbox.cube_compress_eq_ofFaceMap`, which also keeps track of the signs over other
-rings). A homotopy `K` between two maps `F` and
-`G` has components `K_{S,T}` with
-`F_{S,T} - G_{S,T} = ∑_U D'_{U,T} ∘ K_{S,U} + ∑_U K_{U,T} ∘ D_{S,U}`, so that `K` is a chain
-homotopy between the total maps; these are the comparison homotopies of surgery hypercubes.
+which says that the sum $`F` of all components is a chain map between the total complexes. So
+$`F_{S,S}` is a chain map at each vertex, the components along the edges are homotopies between the
+two composites around each square of the induced cube of vertex maps, and so on. Over a ring of
+characteristic two, where signs play no role, a map of $`n`-dimensional hypercubes is the same data
+as an $`(n + 1)`-dimensional hypercube of Manolescu and Ozsváth whose arrows in the new direction
+are the components of the map, and compressing a hyperbox of length two in that direction gives the
+hypercube of the composite of the two maps read off it
+({name (scope := "TauCeti.Algebra.Homology.Hypercube.Compression")}`TauCeti.ChainHyperbox.cube_compress_eq_ofFaceMap`,
+which also keeps track of the signs over other rings). A homotopy $`K` between two maps $`F` and
+$`G` has components $`K_{S,T}` with
+$`F_{S,T} - G_{S,T} = \sum_U D'_{U,T} \circ K_{S,U} + \sum_U K_{U,T} \circ D_{S,U}`, so that $`K` is
+a chain homotopy between the total maps; these are the comparison homotopies of surgery hypercubes.
 
 ## Main definitions
 
-* `TauCeti.ChainHypercube.Hom H H'`: the maps of hypercubes from `H` to `H'`, with their total
-  maps `TauCeti.ChainHypercube.Hom.total`.
-* `TauCeti.ChainHypercube.Hom.ofTotal`: the map whose components are those of a chain map of
-  total complexes that does not decrease the vertex, and `TauCeti.ChainHypercube.Hom.totalEquiv`,
-  which identifies maps of hypercubes with such chain maps.
-* `TauCeti.ChainHypercube.Hom.id`, `TauCeti.ChainHypercube.Hom.comp`: the identity and the
-  composite, the composite `G ∘ F` having the components `∑_U G_{U,T} ∘ F_{S,U}`
-  (`TauCeti.ChainHypercube.Hom.arrow_comp`).
-* `TauCeti.ChainHypercube.Hom.negEquiv`: the maps from `-H` to `H'` are the maps from `H` to `-H'`,
-  with the same components.
-* `TauCeti.ChainHypercube.Hom.Homotopy F G`: the homotopies between two maps of hypercubes, with
-  `Homotopy.refl`, `Homotopy.symm` and `Homotopy.trans`.
+* {forward}`TauCeti.ChainHypercube.Hom` $`H` $`H'`: the maps of hypercubes from $`H` to $`H'`, with
+  their total maps {forward}`TauCeti.ChainHypercube.Hom.total`.
+* {forward}`TauCeti.ChainHypercube.Hom.ofTotal`: the map whose components are those of a chain map
+  of total complexes that does not decrease the vertex, and
+  {forward}`TauCeti.ChainHypercube.Hom.totalEquiv`, which identifies maps of hypercubes with such
+  chain maps.
+* {forward}`TauCeti.ChainHypercube.Hom.id`, {forward}`TauCeti.ChainHypercube.Hom.comp`: the identity
+  and the composite, the composite $`G \circ F` having the components
+  $`\sum_U G_{U,T} \circ F_{S,U}` ({forward}`TauCeti.ChainHypercube.Hom.arrow_comp`).
+* {forward}`TauCeti.ChainHypercube.Hom.negEquiv`: the maps from $`-H` to $`H'` are the maps from
+  $`H` to $`-H'`, with the same components.
+* {forward}`TauCeti.ChainHypercube.Hom.Homotopy` $`F` $`G`: the homotopies between two maps of
+  hypercubes, with {forward (full := TauCeti.ChainHypercube.Hom.Homotopy.refl)}`Homotopy.refl`,
+  {forward (full := TauCeti.ChainHypercube.Hom.Homotopy.symm)}`Homotopy.symm` and
+  {forward (full := TauCeti.ChainHypercube.Hom.Homotopy.trans)}`Homotopy.trans`.
 
 ## Main results
 
-* `TauCeti.ChainHypercube.Hom.total_comm`: the total map is a chain map.
-* `TauCeti.ChainHypercube.Hom.id_comp`, `TauCeti.ChainHypercube.Hom.comp_id`,
-  `TauCeti.ChainHypercube.Hom.comp_assoc`: the category laws.
-* `TauCeti.ChainHypercube.Hom.Homotopy.total_sub_total`: a homotopy of hypercube maps is a chain
-  homotopy between their total maps.
+* {forward}`TauCeti.ChainHypercube.Hom.total_comm`: the total map is a chain map.
+* {forward}`TauCeti.ChainHypercube.Hom.id_comp`, {forward}`TauCeti.ChainHypercube.Hom.comp_id`,
+  {forward}`TauCeti.ChainHypercube.Hom.comp_assoc`: the category laws.
+* {forward}`TauCeti.ChainHypercube.Hom.Homotopy.total_sub_total`: a homotopy of hypercube maps is a
+  chain homotopy between their total maps.
 
 ## References
 
-* C. Manolescu and P. Ozsváth, *Heegaard Floer homology and integer surgeries on links*,
+* C. Manolescu and P. Ozsváth, _Heegaard Floer homology and integer surgeries on links_,
   arXiv:1011.1317 (hypercubes of chain complexes, chain maps between them and the compression of
   hyperboxes).
 -/
@@ -72,13 +79,14 @@ variable {R ι : Type*} [Semiring R] [Fintype ι]
   [∀ S, AddCommMonoid (C'' S)] [∀ S, Module R (C'' S)]
   [∀ S, AddCommMonoid (C''' S)] [∀ S, Module R (C''' S)]
 
-/-- A **map of hypercubes of chain complexes** from `H` to `H'`: components
-`F_{S,T} : C S → C' T`, vanishing unless `S ⊆ T`, such that
-`∑_U D'_{U,T} ∘ F_{S,U} = ∑_U F_{U,T} ∘ D_{S,U}` for all `S ⊆ T`. The components are recorded for
-all pairs of vertices, so that a map is determined by its components. -/
+/-- A *map of hypercubes of chain complexes* from {lean}`H` to {lean}`H'`: components
+$`F_{S,T} : C S \to C' T`, vanishing unless $`S \subseteq T`, such that
+$`\sum_U D'_{U,T} \circ F_{S,U} = \sum_U F_{U,T} \circ D_{S,U}` for all $`S \subseteq T`. The
+components are recorded for all pairs of vertices, so that a map is determined by its components. -/
 @[ext]
 structure Hom (H : ChainHypercube R C) (H' : ChainHypercube R C') where
-  /-- The component from the vertex `S` to the vertex `T`; it vanishes unless `S ⊆ T`. -/
+  /-- The component from the vertex {lean}`S` to the vertex {lean}`T`; it vanishes unless
+  $`S \subseteq T`. -/
   arrow (S T : Finset ι) : C S →ₗ[R] C' T
   arrow_eq_zero ⦃S T : Finset ι⦄ : ¬S ⊆ T → arrow S T = 0
   sum_comp_arrow_eq_sum_arrow_comp_of_subset ⦃S T : Finset ι⦄ : S ⊆ T →
@@ -89,8 +97,8 @@ namespace Hom
 variable {H : ChainHypercube R C} {H' : ChainHypercube R C'} {H'' : ChainHypercube R C''}
   {H''' : ChainHypercube R C'''}
 
-/-- **The chain map relation**: `∑_U D'_{U,T} ∘ F_{S,U} = ∑_U F_{U,T} ∘ D_{S,U}` for all vertices
-`S` and `T`. -/
+/-- *The chain map relation*: $`\sum_U D'_{U,T} \circ F_{S,U} = \sum_U F_{U,T} \circ D_{S,U}` for
+all vertices {lean}`S` and {lean}`T`. -/
 theorem sum_comp_arrow_eq_sum_arrow_comp (F : Hom H H') (S T : Finset ι) :
     ∑ U, H'.arrow U T ∘ₗ F.arrow S U = ∑ U, F.arrow U T ∘ₗ H.arrow S U := by
   by_cases hST : S ⊆ T
@@ -98,16 +106,16 @@ theorem sum_comp_arrow_eq_sum_arrow_comp (F : Hom H H') (S T : Finset ι) :
   · rw [sum_comp_eq_zero_of_not_subset F.arrow_eq_zero H'.arrow_eq_zero hST,
       sum_comp_eq_zero_of_not_subset H.arrow_eq_zero F.arrow_eq_zero hST]
 
-/-- **Vertex maps are chain maps**: the component `F_{S,S}` at a vertex commutes with the vertex
-differentials, `D'_{S,S} ∘ F_{S,S} = F_{S,S} ∘ D_{S,S}`. -/
+/-- *Vertex maps are chain maps*: the component $`F_{S,S}` at a vertex commutes with the vertex
+differentials, $`D'_{S,S} \circ F_{S,S} = F_{S,S} \circ D_{S,S}`. -/
 @[simp]
 theorem arrow_comp_arrow_self (F : Hom H H') (S : Finset ι) :
     H'.arrow S S ∘ₗ F.arrow S S = F.arrow S S ∘ₗ H.arrow S S := by
   rw [← sum_comp_self F.arrow_eq_zero H'.arrow_eq_zero, F.sum_comp_arrow_eq_sum_arrow_comp,
     sum_comp_self H.arrow_eq_zero F.arrow_eq_zero]
 
-/-- Elementwise form of `ChainHypercube.Hom.arrow_comp_arrow_self`:
-`D'_{S,S} (F_{S,S} x) = F_{S,S} (D_{S,S} x)`. -/
+/-- Elementwise form of {name}`ChainHypercube.Hom.arrow_comp_arrow_self`:
+$`D'_{S,S} (F_{S,S} x) = F_{S,S} (D_{S,S} x)`. -/
 @[simp]
 theorem arrow_comp_arrow_self_apply (F : Hom H H') (S : Finset ι) (x : C S) :
     H'.arrow S S (F.arrow S S x) = F.arrow S S (H.arrow S S x) :=
@@ -115,12 +123,13 @@ theorem arrow_comp_arrow_self_apply (F : Hom H H') (S : Finset ι) (x : C S) :
 
 /-! ### The total map -/
 
-/-- The **total map** of a map of hypercubes: the linear map `Π S, C S → Π S, C' S` whose
-component from `S` to `T` is `F_{S,T}`, assembled from the components by `LinearMap.ofBlocks`. -/
+/-- The *total map* of a map of hypercubes: the linear map {lean}`Π S, C S → Π S, C' S` whose
+component from $`S` to $`T` is $`F_{S,T}`, assembled from the components by
+{name}`LinearMap.ofBlocks`. -/
 def total (F : Hom H H') : ((S : Finset ι) → C S) →ₗ[R] ((S : Finset ι) → C' S) :=
   LinearMap.ofBlocks F.arrow
 
-/-- The total map is the linear map assembled from the components by `LinearMap.ofBlocks`. -/
+/-- The total map is the linear map assembled from the components by {name}`LinearMap.ofBlocks`. -/
 theorem total_def (F : Hom H H') : F.total = LinearMap.ofBlocks F.arrow :=
   (rfl)
 
@@ -129,7 +138,7 @@ theorem total_apply (F : Hom H H') (x : (S : Finset ι) → C S) (T : Finset ι)
     F.total x T = ∑ S, F.arrow S T (x S) :=
   LinearMap.ofBlocks_apply _ _ _
 
-/-- The component of the total map from `S` to `T` is `F_{S,T}`. -/
+/-- The component of the total map from {lean}`S` to {lean}`T` is $`F_{S,T}`. -/
 @[simp]
 theorem proj_comp_total_comp_single [DecidableEq ι] (F : Hom H H') (S T : Finset ι) :
     LinearMap.proj T ∘ₗ F.total ∘ₗ LinearMap.single R C S = F.arrow S T :=
@@ -139,13 +148,13 @@ theorem proj_comp_total_comp_single [DecidableEq ι] (F : Hom H H') (S T : Finse
 theorem total_injective : Function.Injective (total : Hom H H' → _) :=
   fun _ _ h ↦ Hom.ext (LinearMap.ofBlocks_injective h)
 
-/-- **The total map is a chain map** between the total complexes: `D' ∘ F = F ∘ D`. -/
+/-- *The total map is a chain map* between the total complexes: $`D' \circ F = F \circ D`. -/
 theorem total_comm (F : Hom H H') : H'.total ∘ₗ F.total = F.total ∘ₗ H.total := by
   rw [total_def, ChainHypercube.total_def, ChainHypercube.total_def,
     LinearMap.ofBlocks_comp_ofBlocks, LinearMap.ofBlocks_comp_ofBlocks]
   exact congrArg LinearMap.ofBlocks (funext₂ F.sum_comp_arrow_eq_sum_arrow_comp)
 
-/-- Elementwise form of `ChainHypercube.Hom.total_comm`: `D' (F x) = F (D x)`. -/
+/-- Elementwise form of {name}`ChainHypercube.Hom.total_comm`: $`D'(F(x)) = F(D(x))`. -/
 theorem total_comm_apply (F : Hom H H') (x : (S : Finset ι) → C S) :
     H'.total (F.total x) = F.total (H.total x) :=
   LinearMap.congr_fun F.total_comm x
@@ -154,8 +163,8 @@ section OfTotal
 
 variable [DecidableEq ι]
 
-/-- The map of hypercubes whose components are those of a chain map `f` of total complexes whose
-component from `S` to `T` vanishes unless `S ⊆ T`. -/
+/-- The map of hypercubes whose components are those of a chain map {lean}`f` of total complexes
+whose component from $`S` to $`T` vanishes unless $`S \subseteq T`. -/
 def ofTotal (f : ((S : Finset ι) → C S) →ₗ[R] ((S : Finset ι) → C' S))
     (hf : ∀ ⦃S T : Finset ι⦄, ¬S ⊆ T → LinearMap.proj T ∘ₗ f ∘ₗ LinearMap.single R C S = 0)
     (hcomm : H'.total ∘ₗ f = f ∘ₗ H.total) : Hom H H' where
@@ -186,7 +195,7 @@ theorem ofTotal_total [DecidableEq ι] (F : Hom H H') :
     ofTotal F.total (fun S T h ↦ by simp [F.arrow_eq_zero h]) F.total_comm = F :=
   total_injective (total_ofTotal _ _ _)
 
-/-- **Maps of hypercubes are chain maps of total complexes that do not decrease the vertex**,
+/-- *Maps of hypercubes are chain maps of total complexes that do not decrease the vertex*,
 through the total map. -/
 def totalEquiv [DecidableEq ι] : Hom H H' ≃
     {f : ((S : Finset ι) → C S) →ₗ[R] ((S : Finset ι) → C' S) //
@@ -234,8 +243,8 @@ theorem arrow_id_self (S : Finset ι) : (id H).arrow S S = LinearMap.id := by
 theorem arrow_id_of_ne {S T : Finset ι} (h : S ≠ T) : (id H).arrow S T = 0 := by
   simpa [id] using LinearMap.proj_comp_single_ne (R := R) (φ := C) T S h.symm
 
-/-- The composite of two maps of hypercubes, with components `∑_U G_{U,T} ∘ F_{S,U}`
-(`TauCeti.ChainHypercube.Hom.arrow_comp`). -/
+/-- The composite of two maps of hypercubes, with components $`\sum_U G_{U,T} \circ F_{S,U}`
+({forward}`TauCeti.ChainHypercube.Hom.arrow_comp`). -/
 def comp (G : Hom H' H'') (F : Hom H H') : Hom H H'' :=
   ofTotal (G.total ∘ₗ F.total)
     (fun S T h ↦ by
@@ -249,7 +258,7 @@ def comp (G : Hom H' H'') (F : Hom H H') : Hom H H'' :=
 theorem total_comp (G : Hom H' H'') (F : Hom H H') : (G.comp F).total = G.total ∘ₗ F.total :=
   total_ofTotal _ _ _
 
-/-- The components of a composite: `(G ∘ F)_{S,T} = ∑_U G_{U,T} ∘ F_{S,U}`. -/
+/-- The components of a composite: $`(G \circ F)_{S,T} = \sum_U G_{U,T} \circ F_{S,U}`. -/
 @[simp]
 theorem arrow_comp (G : Hom H' H'') (F : Hom H H') (S T : Finset ι) :
     (G.comp F).arrow S T = ∑ U, G.arrow U T ∘ₗ F.arrow S U := by
@@ -278,10 +287,11 @@ variable {R : Type*} [Semiring R] {C C' : Finset ι → Type*}
   [∀ S, AddCommGroup (C' S)] [∀ S, Module R (C' S)]
   {H : ChainHypercube R C} {H' : ChainHypercube R C'}
 
-/-- **A map from `-H` to `H'` is a map from `H` to `-H'`** with the same components: both
-relations say `∑_U D'_{U,T} ∘ F_{S,U} = -∑_U F_{U,T} ∘ D_{S,U}`. Face maps of hypercubes
-(`TauCeti.ChainHypercube.faceMap`) go from the negative of a face, so this is how two consecutive
-ones are composed. -/
+/-- *A map from $`-H` to {lean}`H'` is a map from {lean}`H` to $`-H'`* with the same components:
+both relations say $`\sum_U D'_{U,T} \circ F_{S,U} = -\sum_U F_{U,T} \circ D_{S,U}`. Face maps of
+hypercubes
+({name (scope := "TauCeti.Algebra.Homology.Hypercube.MappingCone")}`TauCeti.ChainHypercube.faceMap`)
+go from the negative of a face, so this is how two consecutive ones are composed. -/
 def negEquiv : Hom (-H) H' ≃ Hom H (-H') where
   toFun F :=
     { arrow := F.arrow
@@ -320,12 +330,14 @@ variable {R : Type*} [Semiring R] {C C' : Finset ι → Type*}
   [∀ S, AddCommGroup (C' S)] [∀ S, Module R (C' S)]
   {H : ChainHypercube R C} {H' : ChainHypercube R C'}
 
-/-- A **homotopy** between two maps `F` and `G` of hypercubes: components `K_{S,T} : C S → C' T`,
-vanishing unless `S ⊆ T`, such that
-`F_{S,T} - G_{S,T} = ∑_U D'_{U,T} ∘ K_{S,U} + ∑_U K_{U,T} ∘ D_{S,U}` for all `S ⊆ T`. -/
+/-- A *homotopy* between two maps {lean}`F` and {lean}`G` of hypercubes: components
+$`K_{S,T} : C S \to C' T`, vanishing unless $`S \subseteq T`, such that
+$`F_{S,T} - G_{S,T} = \sum_U D'_{U,T} \circ K_{S,U} + \sum_U K_{U,T} \circ D_{S,U}` for all
+$`S \subseteq T`. -/
 @[ext]
 structure Homotopy (F G : Hom H H') where
-  /-- The component from the vertex `S` to the vertex `T`; it vanishes unless `S ⊆ T`. -/
+  /-- The component from the vertex {lean}`S` to the vertex {lean}`T`; it vanishes unless
+  $`S \subseteq T`. -/
   arrow (S T : Finset ι) : C S →ₗ[R] C' T
   arrow_eq_zero ⦃S T : Finset ι⦄ : ¬S ⊆ T → arrow S T = 0
   arrow_sub_arrow_of_subset ⦃S T : Finset ι⦄ : S ⊆ T →
@@ -335,7 +347,7 @@ namespace Homotopy
 
 variable {F G E : Hom H H'}
 
-/-- **The homotopy relation** for all vertices `S` and `T`. -/
+/-- *The homotopy relation* for all vertices {lean}`S` and {lean}`T`. -/
 theorem arrow_sub_arrow (K : Homotopy F G) (S T : Finset ι) :
     F.arrow S T - G.arrow S T =
       ∑ U, H'.arrow U T ∘ₗ K.arrow S U + ∑ U, K.arrow U T ∘ₗ H.arrow S U := by
@@ -345,20 +357,20 @@ theorem arrow_sub_arrow (K : Homotopy F G) (S T : Finset ι) :
       sum_comp_eq_zero_of_not_subset K.arrow_eq_zero H'.arrow_eq_zero hST,
       sum_comp_eq_zero_of_not_subset H.arrow_eq_zero K.arrow_eq_zero hST, add_zero]
 
-/-- **The homotopy relation at a vertex**: `K_{S,S}` is a chain homotopy between the vertex maps
-`F_{S,S}` and `G_{S,S}`, `F_{S,S} - G_{S,S} = D'_{S,S} ∘ K_{S,S} + K_{S,S} ∘ D_{S,S}`. -/
+/-- *The homotopy relation at a vertex*: $`K_{S,S}` is a chain homotopy between the vertex maps
+$`F_{S,S}` and $`G_{S,S}`, $`F_{S,S} - G_{S,S} = D'_{S,S} \circ K_{S,S} + K_{S,S} \circ D_{S,S}`. -/
 theorem arrow_sub_arrow_self (K : Homotopy F G) (S : Finset ι) :
     F.arrow S S - G.arrow S S = H'.arrow S S ∘ₗ K.arrow S S + K.arrow S S ∘ₗ H.arrow S S := by
   rw [K.arrow_sub_arrow, sum_comp_self K.arrow_eq_zero H'.arrow_eq_zero,
     sum_comp_self H.arrow_eq_zero K.arrow_eq_zero]
 
-/-- The **total homotopy**: the linear map `Π S, C S → Π S, C' S` whose component from `S` to `T`
-is `K_{S,T}`, assembled from the components by `LinearMap.ofBlocks`. -/
+/-- The *total homotopy*: the linear map {lean}`Π S, C S → Π S, C' S` whose component from $`S` to
+$`T` is $`K_{S,T}`, assembled from the components by {name}`LinearMap.ofBlocks`. -/
 def total (K : Homotopy F G) : ((S : Finset ι) → C S) →ₗ[R] ((S : Finset ι) → C' S) :=
   LinearMap.ofBlocks K.arrow
 
 /-- The total homotopy is the linear map assembled from the components by
-`LinearMap.ofBlocks`. -/
+{name}`LinearMap.ofBlocks`. -/
 theorem total_def (K : Homotopy F G) : K.total = LinearMap.ofBlocks K.arrow :=
   (rfl)
 
@@ -367,7 +379,7 @@ theorem total_apply (K : Homotopy F G) (x : (S : Finset ι) → C S) (T : Finset
     K.total x T = ∑ S, K.arrow S T (x S) :=
   LinearMap.ofBlocks_apply _ _ _
 
-/-- The component of the total homotopy from `S` to `T` is `K_{S,T}`. -/
+/-- The component of the total homotopy from {lean}`S` to {lean}`T` is $`K_{S,T}`. -/
 @[simp]
 theorem proj_comp_total_comp_single [DecidableEq ι] (K : Homotopy F G) (S T : Finset ι) :
     LinearMap.proj T ∘ₗ K.total ∘ₗ LinearMap.single R C S = K.arrow S T :=
@@ -377,8 +389,8 @@ theorem proj_comp_total_comp_single [DecidableEq ι] (K : Homotopy F G) (S T : F
 theorem total_injective : Function.Injective (total : Homotopy F G → _) :=
   fun _ _ h ↦ Homotopy.ext (LinearMap.ofBlocks_injective h)
 
-/-- **A homotopy of hypercube maps is a chain homotopy of total maps**:
-`F - G = D' ∘ K + K ∘ D` on the total complexes. -/
+/-- *A homotopy of hypercube maps is a chain homotopy of total maps*:
+$`F - G = D' \circ K + K \circ D` on the total complexes. -/
 theorem total_sub_total (K : Homotopy F G) :
     F.total - G.total = H'.total ∘ₗ K.total + K.total ∘ₗ H.total := by
   rw [Hom.total_def, Hom.total_def, total_def, ChainHypercube.total_def, ChainHypercube.total_def,
@@ -390,8 +402,9 @@ section OfTotal
 
 variable [DecidableEq ι]
 
-/-- The homotopy of hypercube maps whose components are those of a chain homotopy `k` between the
-total maps, `F - G = D' ∘ k + k ∘ D`, whose component from `S` to `T` vanishes unless `S ⊆ T`. -/
+/-- The homotopy of hypercube maps whose components are those of a chain homotopy {lean}`k` between
+the total maps, $`F - G = D' \circ k + k \circ D`, whose component from $`S` to $`T` vanishes unless
+$`S \subseteq T`. -/
 def ofTotal (k : ((S : Finset ι) → C S) →ₗ[R] ((S : Finset ι) → C' S))
     (hk : ∀ ⦃S T : Finset ι⦄, ¬S ⊆ T → LinearMap.proj T ∘ₗ k ∘ₗ LinearMap.single R C S = 0)
     (hFG : F.total - G.total = H'.total ∘ₗ k + k ∘ₗ H.total) : Homotopy F G where
@@ -437,7 +450,8 @@ theorem arrow_refl (F : Hom H H') (S T : Finset ι) : (refl F).arrow S T = 0 :=
 theorem total_refl (F : Hom H H') : (refl F).total = 0 :=
   LinearMap.ofBlocks_zero
 
-/-- The negative of a homotopy from `F` to `G` is a homotopy from `G` to `F`. -/
+/-- The negative of a homotopy from {lean}`F` to {lean}`G` is a homotopy from {lean}`G` to
+{lean}`F`. -/
 def symm (K : Homotopy F G) : Homotopy G F where
   arrow S T := -K.arrow S T
   arrow_eq_zero S T h := by simp [K.arrow_eq_zero h]
@@ -453,7 +467,8 @@ theorem arrow_symm (K : Homotopy F G) (S T : Finset ι) : K.symm.arrow S T = -K.
 theorem total_symm (K : Homotopy F G) : K.symm.total = -K.total :=
   LinearMap.ofBlocks_neg K.arrow
 
-/-- The sum of a homotopy from `F` to `G` and one from `G` to `E` is a homotopy from `F` to `E`. -/
+/-- The sum of a homotopy from {lean}`F` to {lean}`G` and one from {lean}`G` to {lean}`E` is a
+homotopy from {lean}`F` to {lean}`E`. -/
 def trans (K : Homotopy F G) (L : Homotopy G E) : Homotopy F E where
   arrow S T := K.arrow S T + L.arrow S T
   arrow_eq_zero S T h := by simp [K.arrow_eq_zero h, L.arrow_eq_zero h]

@@ -16,49 +16,57 @@ import TauCeti.Algebra.Homology.Homotopy
 import TauCeti.Algebra.Homology.HomotopyCofiber
 import TauCeti.Algebra.Homology.HomotopyCategory.KInjective
 import TauCeti.CategoryTheory.Limits.Shapes.Pullback.Kernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The injective model structure on unbounded cochain complexes
 
-Let `C` be a Grothendieck abelian category. The category of unbounded cochain complexes in `C`
-carries the *injective model structure*: the weak equivalences are the quasi-isomorphisms, the
+Let $`C` be a Grothendieck abelian category. The category of unbounded cochain complexes in $`C`
+carries the _injective model structure_: the weak equivalences are the quasi-isomorphisms, the
 cofibrations are the monomorphisms, and the fibrations are the morphisms with the right lifting
-property with respect to the monomorphic quasi-isomorphisms. Concretely, a morphism is a
-fibration exactly when it is degreewise an epimorphism with an injective kernel and its kernel is
-K-injective (`CochainComplex.modelCategoryInjective.fibration_iff`), and an object is fibrant
-exactly when it is a K-injective complex of injective objects
-(`CochainComplex.modelCategoryInjective.isFibrant_iff`). Every object is cofibrant.
+property with respect to the monomorphic quasi-isomorphisms. Concretely, a morphism is a fibration
+exactly when it is degreewise an epimorphism with an injective kernel and its kernel is K-injective
+({forward}`CochainComplex.modelCategoryInjective.fibration_iff`), and an object is fibrant exactly
+when it is a K-injective complex of injective objects
+({forward}`CochainComplex.modelCategoryInjective.isFibrant_iff`). Every object is cofibrant.
 
 As in Mathlib's model structure on bounded below complexes
-(`CochainComplex.Plus.modelCategoryQuillen`), the `ModelCategory` instance and the classes of
-morphisms are scoped, here in the namespace `CochainComplex.modelCategoryInjective`. No
-boundedness assumption is made: the fibrant objects need not be bounded below, and the
-factorization into a trivial cofibration followed by a fibration comes from the small object
-argument (`CochainComplex.monoQuasiIsoMapFactorizationDataRlp`).
+({name (scope := "Mathlib.Algebra.Homology.ModelCategory.Injective")}`CochainComplex.Plus.modelCategoryQuillen`),
+the {name (full := HomotopicalAlgebra.ModelCategory)}`ModelCategory` instance and the classes of
+morphisms are scoped, here to the namespace opened by
+{lit}`open scoped CochainComplex.modelCategoryInjective`. No boundedness assumption is made: the
+fibrant objects need not be bounded below, and the factorization into a trivial cofibration
+followed by a fibration comes from the small object argument
+({name}`CochainComplex.monoQuasiIsoMapFactorizationDataRlp`).
 
 ## Main results
 
-All in the namespace `CochainComplex.modelCategoryInjective`:
+All in that namespace:
 
-* `instModelCategory`: the injective model structure on `CochainComplex C ℤ` for a Grothendieck
-  abelian category `C`, for instance sheaves of modules over a sheaf of rings on a small site.
-* `trivialFibrations_eq`: the trivial fibrations are exactly the morphisms with the right lifting
-  property with respect to all monomorphisms. This holds in any abelian category.
-* `exists_hasSmallObjectArgument_rlp_eq_trivialFibrations_and_fibrations`: the model structure is
-  cofibrantly generated, by families of cofibrations and of trivial cofibrations to which the
-  small object argument applies.
+* {forward (full := CochainComplex.modelCategoryInjective.instModelCategory)}`instModelCategory`:
+  the injective model structure on $`\operatorname{CochainComplex}(C, \mathbb{Z})` for a
+  Grothendieck abelian category $`C`, for instance sheaves of modules over a sheaf of rings on a
+  small site.
+* {forward (full := CochainComplex.modelCategoryInjective.trivialFibrations_eq)}`trivialFibrations_eq`:
+  the trivial fibrations are exactly the morphisms with the right lifting property with respect to
+  all monomorphisms. This holds in any abelian category.
+* {forward (full := CochainComplex.modelCategoryInjective.exists_hasSmallObjectArgument_rlp_eq_trivialFibrations_and_fibrations)}`exists_hasSmallObjectArgument_rlp_eq_trivialFibrations_and_fibrations`:
+  the model structure is cofibrantly generated, by families of cofibrations and of trivial
+  cofibrations to which the small object argument applies.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Proposition 1.3.5.3.
+* J. Lurie, _Higher Algebra_, Proposition 1.3.5.3.
 * [Stacks: Theorem 079P](https://stacks.math.columbia.edu/tag/079P).
 * Mathlib's model structure on bounded below complexes
-  `CochainComplex.Plus.modelCategoryQuillen` in
-  `Mathlib.Algebra.Homology.ModelCategory.Injective`, by Joël Riou, whose structure is followed
-  here.
-* The constructions `CochainComplex.cm5b.i` and `CochainComplex.cm5b.p` in
-  `Mathlib.Algebra.Homology.Factorizations.CM5b`, by Joël Riou, which are reused here for the
-  factorization into a cofibration followed by a trivial fibration; they need no boundedness
+  {name (scope := "Mathlib.Algebra.Homology.ModelCategory.Injective")}`CochainComplex.Plus.modelCategoryQuillen`
+  in {module -checked}`Mathlib.Algebra.Homology.ModelCategory.Injective`, by Joël Riou, whose
+  structure is followed here.
+* The constructions {name}`CochainComplex.cm5b.i` and {name}`CochainComplex.cm5b.p` in
+  {module}`Mathlib.Algebra.Homology.Factorizations.CM5b`, by Joël Riou, which are reused here for
+  the factorization into a cofibration followed by a trivial fibration; they need no boundedness
   assumption.
 -/
 
@@ -225,7 +233,7 @@ lemma rlp_monomorphisms_le_trivialFibrations :
   rw [mem_trivialFibrations_iff, weakEquivalence_iff]
   exact ⟨hfib, hS.quasiIso_g_iff.2 hacyc⟩
 
-/-- **Trivial fibrations of the injective model structure.** A morphism of cochain complexes is a
+/-- *Trivial fibrations of the injective model structure.* A morphism of cochain complexes is a
 trivial fibration of the injective model structure if and only if it has the right lifting
 property with respect to all monomorphisms. -/
 theorem trivialFibrations_eq :
@@ -236,8 +244,8 @@ section EnoughInjectives
 
 variable [EnoughInjectives C]
 
-/-- The projection `mappingCone (𝟙 (cm5b.I K)) ⊞ L ⟶ L` of Mathlib's factorization
-`CochainComplex.cm5b` is a trivial fibration of the injective model structure. -/
+/-- The projection {lean}`mappingCone (𝟙 (cm5b.I K)) ⊞ L ⟶ L` of Mathlib's factorization
+{name}`CochainComplex.cm5b` is a trivial fibration of the injective model structure. -/
 private lemma trivialFibrations_cm5b_p (K L : CochainComplex C ℤ) :
     trivialFibrations (CochainComplex C ℤ) (cm5b.p K L) := by
   -- the kernel is the mapping cone of an identity, which is contractible, hence K-injective
@@ -270,16 +278,16 @@ scoped instance : (trivialCofibrations (CochainComplex C ℤ)).HasFactorization
   rw [trivialCofibrations_eq, fibrations_eq]
   infer_instance
 
-/-- **The injective model structure.** For a Grothendieck abelian category `C`, the unbounded
-cochain complexes in `C` form a model category whose weak equivalences are the
+/-- *The injective model structure.* For a Grothendieck abelian category {lean}`C`, the unbounded
+cochain complexes in {lean}`C` form a model category whose weak equivalences are the
 quasi-isomorphisms, whose cofibrations are the monomorphisms, and whose fibrations are the
 morphisms with the right lifting property with respect to the monomorphic quasi-isomorphisms. -/
 scoped instance instModelCategory : ModelCategory (CochainComplex C ℤ) where
 
-/-- **The injective model structure is cofibrantly generated.** There are a family `I` of
-cofibrations and a family `J` of trivial cofibrations, both admitting the small object argument,
+/-- *The injective model structure is cofibrantly generated.* There are a family $`I` of
+cofibrations and a family $`J` of trivial cofibrations, both admitting the small object argument,
 such that the trivial fibrations are the morphisms with the right lifting property with respect to
-`I`, and the fibrations those with the right lifting property with respect to `J`. -/
+$`I`, and the fibrations those with the right lifting property with respect to $`J`. -/
 theorem exists_hasSmallObjectArgument_rlp_eq_trivialFibrations_and_fibrations :
     ∃ I J : MorphismProperty (CochainComplex C ℤ),
       HasSmallObjectArgument.{w} I ∧ I ≤ cofibrations _ ∧ I.rlp = trivialFibrations _ ∧

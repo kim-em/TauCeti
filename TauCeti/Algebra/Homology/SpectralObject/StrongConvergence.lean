@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Homology.SpectralObject.FilteredAbutment
 public import TauCeti.Algebra.Homology.SpectralSequence.Convergence.Basic
 import TauCeti.Algebra.Homology.SpectralSequence.FiniteConvergence
 
+set_option doc.verso true
+
 /-!
 # Strong convergence from degreewise spectral-object bounds
 
@@ -31,8 +33,8 @@ namespace HasConvergenceBounds
 
 variable {n a b : ℤ}
 
-/-- A page `r ≥ 2` satisfying the inequalities `q - a + 2 ≤ r` and `b - q + 1 ≤ r` under which
-convergence bounds `a, b` control the position `pq = (p, q)`. -/
+/-- A page $`r \ge 2` satisfying the inequalities $`q - a + 2 \le r` and $`b - q + 1 \le r` under
+which convergence bounds $`a, b` control the position {lean}`pq` $`= (p, q)`. -/
 private def boundsPage (a b : ℤ) (pq : ℤ × ℤ) : ℤ := max 2 (max (pq.2 - a + 2) (b - pq.2 + 1))
 
 private theorem two_le_boundsPage (a b : ℤ) (pq : ℤ × ℤ) : 2 ≤ boundsPage a b pq :=
@@ -126,10 +128,11 @@ theorem limitPageIsoGr_eq {a' b' : ℤ} (h : X.HasConvergenceBounds n a b)
     h'.limitPageIsoGr_hom pq hn (r := r) (by dsimp [r]; omega)
       (by dsimp [r]; omega) (by dsimp [r]; omega)]
 
-/-- Let `E'` be a spectral sequence starting on page `2` which stabilises at `pq'` from page `s`,
-where its object is that of `X.spectralSequence coreE₂Cohomological` at `pq`. If `X` has
-convergence bounds `a, b` in the total degree `n` of `pq` and `s` is late enough for them, then the
-limit page of `E'` at `pq'` is the graded piece of the abutment at the filtration degree of `pq`. -/
+/-- Let {lean}`E'` be a spectral sequence starting on page $`2` which stabilises at {lean}`pq'` from
+page {lean}`s`, where its object is that of {lean}`X.spectralSequence coreE₂Cohomological` at
+{lean}`pq`. If {lean}`X` has convergence bounds $`a, b` in the total degree {lean}`n` of {lean}`pq`
+and {lean}`s` is late enough for them, then the limit page of {lean}`E'` at {lean}`pq'` is the
+graded piece of the abutment at the filtration degree of {lean}`pq`. -/
 noncomputable def limitPageIsoGrOfPageXIso {κ : Type*}
     {c : ℤ → ComplexShape κ} {E' : SpectralSequence C c 2}
     (h : X.HasConvergenceBounds n a b) (pq' : κ) (pq : ℤ × ℤ) (hn : n = pq.1 + pq.2) {s : ℤ}
@@ -143,9 +146,9 @@ noncomputable def limitPageIsoGrOfPageXIso {κ : Type*}
     ((X.spectralSequence coreE₂Cohomological).limitPageIsoPageX pq s hs
       (h.stabilisesAt pq hn hs ha hb)).symm ≪≫ h.limitPageIsoGr pq hn
 
-/-- `limitPageIsoGrOfPageXIso` is the identification of the limit page of `E'` with its page `s`,
-followed by `e` and the canonical map from page `s` to `X.EInfty`, identified with the graded
-piece of the abutment. -/
+/-- {name}`limitPageIsoGrOfPageXIso` is the identification of the limit page of {lean}`E'` with its
+page {lean}`s`, followed by {lean}`e` and the canonical map from page {lean}`s` to {lean}`X.EInfty`,
+identified with the graded piece of the abutment. -/
 theorem limitPageIsoGrOfPageXIso_hom {κ : Type*}
     {c : ℤ → ComplexShape κ} {E' : SpectralSequence C c 2}
     (h : X.HasConvergenceBounds n a b) (pq' : κ) (pq : ℤ × ℤ) (hn : n = pq.1 + pq.2) {s : ℤ}
@@ -160,8 +163,8 @@ theorem limitPageIsoGrOfPageXIso_hom {κ : Type*}
   have := h.hasLimitPageAt pq hn
   simp [limitPageIsoGrOfPageXIso, h.limitPageIsoGr_hom pq hn hs ha hb]
 
-/-- The comparison isomorphisms `E_∞ ≅ gr` of the convergence structures of spectral objects with
-convergence bounds are natural in morphisms of spectral objects. -/
+/-- The comparison isomorphisms $`E_{\infty} \cong gr` of the convergence structures of spectral
+objects with convergence bounds are natural in morphisms of spectral objects. -/
 @[reassoc]
 theorem limitPageMap_comp_limitPageIsoGr_hom (φ : X ⟶ Y)
     (hX : X.HasConvergenceBounds n a b) (hY : Y.HasConvergenceBounds n a b) (pq : ℤ × ℤ)

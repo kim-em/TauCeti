@@ -8,70 +8,90 @@ module
 public import Mathlib.Algebra.Homology.HomologySequenceLemmas
 public import TauCeti.Algebra.Homology.ModuleCat.Basic
 public import TauCeti.Algebra.Homology.SpectralSequence.BigradedDifferential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Filtrations of complexes of modules by submodules, and their first two pages
 
-Let `K` be an `ℕ`-indexed cochain complex of modules over a commutative ring `R` with a decreasing
-filtration `F^s K`, `s ∈ ℤ`, by subcomplexes (`CochainComplex.SubmoduleFiltration`). Its
-spectral sequence starts with the page
+Let $`K` be an $`\mathbb{N}`-indexed cochain complex of modules over a commutative ring $`R` with a
+decreasing filtration $`F^s K`, $`s \in \mathbb{Z}`, by subcomplexes
+({forward}`CochainComplex.SubmoduleFiltration`). Its spectral sequence starts with the page
 
-`E₁^{s,n} = Hⁿ(F^s K / F^{s+1} K)`   (`CochainComplex.SubmoduleFiltration.firstPage`)
+$`E_1^{s,n} = H^n(F^s K / F^{s+1} K)`   ({forward}`CochainComplex.SubmoduleFiltration.firstPage`)
 
-in filtration degree `s` and total degree `n`, whose differential `d₁ : E₁^{s,n} → E₁^{s+1,n+1}` is
-the connecting map of the short exact sequence of complexes
+in filtration degree $`s` and total degree $`n`, whose differential
+$`d_1 : E_1^{s,n} \to E_1^{s+1,n+1}` is the connecting map of the short exact sequence of complexes
 
-`0 ⟶ F^{s+1}/F^{s+2} ⟶ F^s/F^{s+2} ⟶ F^s/F^{s+1} ⟶ 0`
+$`0 \longrightarrow F^{s+1}/F^{s+2} \longrightarrow F^s/F^{s+2} \longrightarrow F^s/F^{s+1} \longrightarrow 0`
 
-(`CochainComplex.SubmoduleFiltration.firstPageD`). This is McCleary's description of the
-first page; the same description of the first differential of the spectral sequence of a
-filtration by subobjects is `CochainComplex.spectralSequence_first_page_d_eq`, which is not compared
-with the construction here. The differentials compose to zero
-(`CochainComplex.SubmoduleFiltration.firstPageD_comp_firstPageD`), and the second page is
-`E₂^{s,n} = ker d₁ / im d₁` (`CochainComplex.SubmoduleFiltration.secondPage`), the cohomology
-`TauCeti.BigradedDifferential.homology` of `d₁`.
+({forward}`CochainComplex.SubmoduleFiltration.firstPageD`). This is McCleary's description of the
+first page; the same description of the first differential of the spectral sequence of a filtration
+by subobjects is
+{name (scope := "TauCeti.Algebra.Homology.SpectralSequence.Filtered.FirstPage")}`CochainComplex.spectralSequence_first_page_d_eq`,
+which is not compared with the construction here. The differentials compose to zero
+({forward}`CochainComplex.SubmoduleFiltration.firstPageD_comp_firstPageD`), and the second page is
+$`E_2^{s,n} = \ker d_1 / im d_1` ({forward}`CochainComplex.SubmoduleFiltration.secondPage`), the
+cohomology {name}`TauCeti.BigradedDifferential.homology` of $`d_1`.
 
-The filtration is given degreewise by submodules rather than by subobjects of `K` in the category of
-complexes, as in `CochainComplex.filtrationFunctor`, so that conditions on elements can be stated
-directly, such as the multiplicativity of a product in
-`TauCeti.Algebra.Homology.SpectralSequence.Filtered.Multiplicative`.
+The filtration is given degreewise by submodules rather than by subobjects of $`K` in the category
+of complexes, as in
+{name (scope := "TauCeti.Examples.Algebra.Homology.SpectralObject.Tower.TimesTwo.Basic")}`CochainComplex.filtrationFunctor`,
+so that conditions on elements can be stated directly, such as the multiplicativity of a product in
+{module -checked}`TauCeti.Algebra.Homology.SpectralSequence.Filtered.Multiplicative`.
 
-A chain map `f : K ⟶ L` to a second filtered complex is a **filtered map** when it sends `F^s K`
-into `G^s L` for every `s`. It then induces maps of the quotient complexes
-`F^s K / F^{s'} K ⟶ G^s L / G^{s'} L` (`CochainComplex.SubmoduleFiltration.mapQuotient`), hence of
-the first pages, and these commute with `d₁`
-(`CochainComplex.SubmoduleFiltration.firstPageD_comp_homologyMap_mapQuotient`), because `f` maps
-the short exact sequence defining `d₁` to the corresponding one for `L` and connecting maps are
-natural. So `f` induces a map of second pages
-(`CochainComplex.SubmoduleFiltration.secondPageMap`).
+A chain map $`f : K \longrightarrow L` to a second filtered complex is a *filtered map* when it
+sends $`F^s K` into $`G^s L` for every $`s`. It then induces maps of the quotient complexes
+$`F^s K / F^{s'} K \longrightarrow G^s L / G^{s'} L`
+({forward}`CochainComplex.SubmoduleFiltration.mapQuotient`), hence of the first pages, and these
+commute with $`d_1`
+({forward}`CochainComplex.SubmoduleFiltration.firstPageD_comp_homologyMap_mapQuotient`), because
+$`f` maps the short exact sequence defining $`d_1` to the corresponding one for $`L` and connecting
+maps are natural. So $`f` induces a map of second pages
+({forward}`CochainComplex.SubmoduleFiltration.secondPageMap`).
 
 ## Main definitions
 
-In the namespace `CochainComplex.SubmoduleFiltration`:
+In the namespace {forward}`CochainComplex.SubmoduleFiltration`:
 
-* `quotient`: the quotient complex `F^s K / F^{s'} K`, and `quotientMap`: the maps between these
-  quotients induced by inclusions.
-* `subcomplex`: the subcomplex `F^s K`, with its inclusion `subcomplexι` into `K`, the inclusions
-  `subcomplexMap` between the subcomplexes and the projections `subcomplexπ` onto the quotient
+* {forward (full := CochainComplex.SubmoduleFiltration.quotient)}`quotient`: the quotient complex
+  $`F^s K / F^{s'} K`, and
+  {forward (full := CochainComplex.SubmoduleFiltration.quotientMap)}`quotientMap`: the maps between
+  these quotients induced by inclusions.
+* {forward (full := CochainComplex.SubmoduleFiltration.subcomplex)}`subcomplex`: the subcomplex
+  $`F^s K`, with its inclusion
+  {forward (full := CochainComplex.SubmoduleFiltration.subcomplexι)}`subcomplexι` into $`K`, the
+  inclusions {forward (full := CochainComplex.SubmoduleFiltration.subcomplexMap)}`subcomplexMap`
+  between the subcomplexes and the projections
+  {forward (full := CochainComplex.SubmoduleFiltration.subcomplexπ)}`subcomplexπ` onto the quotient
   complexes.
-* `quotientHomologyClass`: the class in `Hⁿ(F^a/F^b)` of an element `x ∈ F^a Kⁿ` with
-  `dx ∈ F^b K^{n+1}`.
-* `firstPage`, `firstPageD`: the first page and its differential.
-* `secondPage`: the second page `ker d₁ / im d₁`.
-* `mapQuotient`: the map of quotient complexes induced by a filtered map.
-* `secondPageMap`: the map of second pages induced by a filtered map.
+* {forward (full := CochainComplex.SubmoduleFiltration.quotientHomologyClass)}`quotientHomologyClass`:
+  the class in $`H^n(F^a/F^b)` of an element $`x \in F^a K^n` with $`dx \in F^b K^{n+1}`.
+* {forward (full := CochainComplex.SubmoduleFiltration.firstPage)}`firstPage`,
+  {forward (full := CochainComplex.SubmoduleFiltration.firstPageD)}`firstPageD`: the first page and
+  its differential.
+* {forward (full := CochainComplex.SubmoduleFiltration.secondPage)}`secondPage`: the second page
+  $`\ker d_1 / im d_1`.
+* {forward (full := CochainComplex.SubmoduleFiltration.mapQuotient)}`mapQuotient`: the map of
+  quotient complexes induced by a filtered map.
+* {forward (full := CochainComplex.SubmoduleFiltration.secondPageMap)}`secondPageMap`: the map of
+  second pages induced by a filtered map.
 
 ## Main results
 
-* `shortExact`: the short exact sequences `F^b/F^c ⟶ F^a/F^c ⟶ F^a/F^b` of quotient complexes.
-* `shortExact_subcomplex`: the short exact sequences `F^{s'} K ⟶ F^s K ⟶ F^s K / F^{s'} K`.
-* `firstPageD_comp_firstPageD`: `d₁ ∘ d₁ = 0`.
-* `firstPageD_comp_homologyMap_mapQuotient`: `d₁` commutes with the maps of first pages induced by
-  a filtered map.
+* {forward (full := CochainComplex.SubmoduleFiltration.shortExact)}`shortExact`: the short exact
+  sequences $`F^b/F^c \longrightarrow F^a/F^c \longrightarrow F^a/F^b` of quotient complexes.
+* {forward (full := CochainComplex.SubmoduleFiltration.shortExact_subcomplex)}`shortExact_subcomplex`:
+  the short exact sequences $`F^{s'} K \longrightarrow F^s K \longrightarrow F^s K / F^{s'} K`.
+* {forward (full := CochainComplex.SubmoduleFiltration.firstPageD_comp_firstPageD)}`firstPageD_comp_firstPageD`:
+  $`d_1 \circ d_1 = 0`.
+* {forward (full := CochainComplex.SubmoduleFiltration.firstPageD_comp_homologyMap_mapQuotient)}`firstPageD_comp_homologyMap_mapQuotient`:
+  $`d_1` commutes with the maps of first pages induced by a filtered map.
 
 ## References
 
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Chapter 2: the spectral sequence
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Chapter 2: the spectral sequence
   of a filtered differential graded module.
 -/
 
@@ -87,15 +107,15 @@ namespace CochainComplex
 
 variable {R : Type u} [CommRing R]
 
-/-- A decreasing filtration `F^s K`, `s ∈ ℤ`, of an `ℕ`-indexed cochain complex of modules `K` by
-subcomplexes, given in each degree `n` by submodules `F^s Kⁿ`. -/
+/-- A decreasing filtration $`F^s K`, $`s \in \mathbb{Z}`, of an $`\mathbb{N}`-indexed cochain
+complex of modules {lean}`K` by subcomplexes, given in each degree $`n` by submodules $`F^s K^n`. -/
 @[ext]
 structure SubmoduleFiltration (K : CochainComplex (ModuleCat.{v} R) ℕ) : Type v where
-  /-- The submodule `F^s Kⁿ`. -/
+  /-- The submodule $`F^s K^n`. -/
   F : ℤ → ∀ n : ℕ, Submodule R (K.X n)
-  /-- The filtration is decreasing: `F^{s'} ⊆ F^s` for `s ≤ s'`. -/
+  /-- The filtration is decreasing: $`F^{s'} \subseteq F^s` for $`s \le s'`. -/
   antitone (n : ℕ) : Antitone fun s ↦ F s n
-  /-- Each `F^s K` is a subcomplex. -/
+  /-- Each $`F^s K` is a subcomplex. -/
   d_mem (s : ℤ) (n : ℕ) {x : K.X n} : x ∈ F s n → (K.d n (n + 1)).hom x ∈ F s (n + 1)
 
 namespace SubmoduleFiltration
@@ -104,7 +124,7 @@ section Quotient
 
 variable {K : CochainComplex (ModuleCat.{v} R) ℕ} (𝓕 : SubmoduleFiltration K)
 
-/-- The differential of `K` restricted to the subcomplex `F^s K`. -/
+/-- The differential of {lean}`K` restricted to the subcomplex $`F^s K`. -/
 def restrictD (s : ℤ) (n : ℕ) : 𝓕.F s n →ₗ[R] 𝓕.F s (n + 1) :=
   (K.d n (n + 1)).hom.restrict fun _ ↦ 𝓕.d_mem s n
 
@@ -113,19 +133,20 @@ theorem coe_restrictD_apply (s : ℤ) (n : ℕ) (x : 𝓕.F s n) :
     (𝓕.restrictD s n x : K.X (n + 1)) = (K.d n (n + 1)).hom x :=
   (rfl)
 
-/-- The module `(F^s / F^{s'})ⁿ`, the quotient of `F^s Kⁿ` by its intersection with `F^{s'} Kⁿ`. -/
+/-- The module $`(F^s / F^{s'})^n`, the quotient of $`F^s K^n` by its intersection with
+$`F^{s'} K^n`. -/
 abbrev QuotientX (s s' : ℤ) (n : ℕ) : Type v :=
   𝓕.F s n ⧸ (𝓕.F s' n).comap (𝓕.F s n).subtype
 
-/-- Two elements of `F^s Kⁿ` have the same class in `(F^s / F^{s'})ⁿ` exactly when their
-difference lies in `F^{s'} Kⁿ`. -/
+/-- Two elements of $`F^s K^n` have the same class in $`(F^s / F^{s'})^n` exactly when their
+difference lies in $`F^{s'} K^n`. -/
 theorem quotientX_mk_eq_mk_iff {s s' : ℤ} {n : ℕ} (x y : 𝓕.F s n) :
     (Submodule.Quotient.mk x : 𝓕.QuotientX s s' n) = Submodule.Quotient.mk y ↔
       (x : K.X n) - y ∈ 𝓕.F s' n := by
   rw [Submodule.Quotient.eq, Submodule.mem_comap, Submodule.coe_subtype,
     AddSubgroupClass.coe_sub]
 
-/-- The differential of the quotient complex `F^s / F^{s'}`. -/
+/-- The differential of the quotient complex $`F^s / F^{s'}`. -/
 def quotientD (s s' : ℤ) (n : ℕ) : 𝓕.QuotientX s s' n →ₗ[R] 𝓕.QuotientX s s' (n + 1) :=
   Submodule.mapQ _ _ (𝓕.restrictD s n) fun _ ↦ 𝓕.d_mem s' n
 
@@ -145,8 +166,8 @@ theorem quotientD_comp_quotientD (s s' : ℤ) (n : ℕ) :
   rw [this]
   exact zero_mem _
 
-/-- The quotient complex `F^s K / F^{s'} K`. For `s ≤ s'` this is the quotient of the subcomplex
-`F^s K` by the subcomplex `F^{s'} K`; in general it is the quotient by `F^s K ∩ F^{s'} K`. -/
+/-- The quotient complex $`F^s K / F^{s'} K`. For $`s \le s'` this is the quotient of the subcomplex
+$`F^s K` by the subcomplex $`F^{s'} K`; in general it is the quotient by $`F^s K \cap F^{s'} K`. -/
 abbrev quotient (s s' : ℤ) : CochainComplex (ModuleCat.{v} R) ℕ :=
   CochainComplex.of (fun n ↦ ModuleCat.of R (𝓕.QuotientX s s' n))
     (fun n ↦ ModuleCat.ofHom (𝓕.quotientD s s' n)) fun n ↦ by
@@ -164,8 +185,8 @@ theorem quotient_d_mk (s s' : ℤ) (n : ℕ) (x : 𝓕.F s n) :
   rw [quotient_d]
   rfl
 
-/-- The map `F^a / F^{a'} ⟶ F^b / F^{b'}` induced by the inclusion `F^a ⊆ F^b`, for `b ≤ a` and
-`b' ≤ a'`. -/
+/-- The map $`F^a / F^{a'} \longrightarrow F^b / F^{b'}` induced by the inclusion
+$`F^a \subseteq F^b`, for $`b \le a` and $`b' \le a'`. -/
 def quotientMap {a a' b b' : ℤ} (hb : b ≤ a) (hb' : b' ≤ a') :
     𝓕.quotient a a' ⟶ 𝓕.quotient b b' where
   f n := ModuleCat.ofHom <| Submodule.mapQ _ _ (Submodule.inclusion (𝓕.antitone n hb))
@@ -194,9 +215,10 @@ theorem quotientMap_comp_quotientMap {a a' b b' c c' : ℤ} (hb : b ≤ a) (hb' 
   ext n x
   rfl
 
-/-- The short complex of filtered pieces `F^b/F^c ⟶ F^a/F^c ⟶ F^a/F^{b'}`, for `a ≤ b = b' ≤ c`.
-The index `b'` is a second name for `b`, so that the third term can be written as a graded piece
-`F^s/F^{s+1}` while the first one is `F^{s'}/F^{s'+1}` with `s' = s + 1`. -/
+/-- The short complex of filtered pieces
+$`F^b/F^c \longrightarrow F^a/F^c \longrightarrow F^a/F^{b'}`, for $`a \le b = b' \le c`. The index
+{lean}`b'` is a second name for {lean}`b`, so that the third term can be written as a graded piece
+$`F^s/F^{s+1}` while the first one is $`F^{s'}/F^{s'+1}` with $`s' = s + 1`. -/
 abbrev shortComplex (a b b' c : ℤ) (hab : a ≤ b) (hb : b = b') (hbc : b ≤ c) :
     ShortComplex (CochainComplex (ModuleCat.{v} R) ℕ) where
   X₁ := 𝓕.quotient b c
@@ -209,7 +231,7 @@ abbrev shortComplex (a b b' c : ℤ) (hab : a ≤ b) (hb : b = b') (hbc : b ≤ 
     ext n x
     exact (Submodule.Quotient.mk_eq_zero _).2 x.property
 
-/-- The inclusion `F^b/F^c ⟶ F^a/F^c` is injective. -/
+/-- The inclusion $`F^b/F^c \longrightarrow F^a/F^c` is injective. -/
 theorem injective_quotientMap_f {a b c : ℤ} (hab : a ≤ b) (n : ℕ) :
     Function.Injective ((𝓕.quotientMap hab (le_refl c)).f n).hom := by
   intro x y hxy
@@ -218,14 +240,14 @@ theorem injective_quotientMap_f {a b c : ℤ} (hab : a ≤ b) (n : ℕ) :
   rw [quotientMap_f_mk, quotientMap_f_mk, Submodule.Quotient.eq] at hxy
   exact (Submodule.Quotient.eq _).2 hxy
 
-/-- The projection `F^a/F^c ⟶ F^a/F^b` is surjective. -/
+/-- The projection $`F^a/F^c \longrightarrow F^a/F^b` is surjective. -/
 theorem surjective_quotientMap_f {a b c : ℤ} (hbc : b ≤ c) (n : ℕ) :
     Function.Surjective ((𝓕.quotientMap (le_refl a) hbc).f n).hom := by
   intro x
   obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective _ x
   exact ⟨Submodule.Quotient.mk x, rfl⟩
 
-/-- An element of `F^a/F^c` dies in `F^a/F^b` exactly when it comes from `F^b/F^c`. -/
+/-- An element of $`F^a/F^c` dies in $`F^a/F^b` exactly when it comes from $`F^b/F^c`. -/
 theorem exact_quotientMap_f {a b c : ℤ} (hab : a ≤ b) (hbc : b ≤ c) (n : ℕ) :
     Function.Exact ((𝓕.quotientMap hab (le_refl c)).f n).hom
       ((𝓕.quotientMap (le_refl a) hbc).f n).hom := by
@@ -239,8 +261,8 @@ theorem exact_quotientMap_f {a b c : ℤ} (hab : a ≤ b) (hbc : b ≤ c) (n : �
     obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective _ x
     exact (Submodule.Quotient.mk_eq_zero _).2 x.property
 
-/-- The short complex `F^b/F^c ⟶ F^a/F^c ⟶ F^a/F^b` of filtered pieces, `a ≤ b ≤ c`, is short
-exact. -/
+/-- The short complex $`F^b/F^c \longrightarrow F^a/F^c \longrightarrow F^a/F^b` of filtered pieces,
+$`a \le b \le c`, is short exact. -/
 theorem shortExact (a b b' c : ℤ) (hab : a ≤ b) (hb : b = b') (hbc : b ≤ c) :
     (𝓕.shortComplex a b b' c hab hb hbc).ShortExact := by
   subst hb
@@ -250,7 +272,7 @@ theorem shortExact (a b b' c : ℤ) (hab : a ≤ b) (hb : b = b') (hbc : b ≤ c
 
 /-! ### The subcomplexes of the filtration -/
 
-/-- The differential of the subcomplex `F^s K` squares to zero. -/
+/-- The differential of the subcomplex $`F^s K` squares to zero. -/
 theorem restrictD_comp_restrictD (s : ℤ) (n : ℕ) :
     𝓕.restrictD s (n + 1) ∘ₗ 𝓕.restrictD s n = 0 :=
   LinearMap.ext fun x ↦ Subtype.ext (by
@@ -258,7 +280,7 @@ theorem restrictD_comp_restrictD (s : ℤ) (n : ℕ) :
       ZeroMemClass.coe_zero]
     exact K.d_comp_d_apply n (n + 1) (n + 1 + 1) x)
 
-/-- The subcomplex `F^s K` of `K`. -/
+/-- The subcomplex $`F^s K` of {lean}`K`. -/
 abbrev subcomplex (s : ℤ) : CochainComplex (ModuleCat.{v} R) ℕ :=
   CochainComplex.of (fun n ↦ ModuleCat.of R (𝓕.F s n))
     (fun n ↦ ModuleCat.ofHom (𝓕.restrictD s n)) fun n ↦ by
@@ -269,7 +291,7 @@ theorem subcomplex_d (s : ℤ) (n : ℕ) :
   CochainComplex.of_d (fun n ↦ ModuleCat.of R (𝓕.F s n))
     (fun n ↦ ModuleCat.ofHom (𝓕.restrictD s n)) n
 
-/-- The inclusion of the subcomplex `F^s K` into `K`. -/
+/-- The inclusion of the subcomplex $`F^s K` into {lean}`K`. -/
 def subcomplexι (s : ℤ) : 𝓕.subcomplex s ⟶ K where
   f n := ModuleCat.ofHom (𝓕.F s n).subtype
   comm' := by
@@ -287,7 +309,7 @@ theorem subcomplexι_f_apply (s : ℤ) (n : ℕ) (x : 𝓕.F s n) :
 instance (s : ℤ) : Mono (𝓕.subcomplexι s) :=
   mono_of_mono_f _ fun _ ↦ (ModuleCat.mono_iff_injective _).2 Subtype.val_injective
 
-/-- The inclusion `F^{s'} K ⟶ F^s K` of subcomplexes, for `s ≤ s'`. -/
+/-- The inclusion $`F^{s'} K \longrightarrow F^s K` of subcomplexes, for $`s \le s'`. -/
 def subcomplexMap {s s' : ℤ} (h : s ≤ s') : 𝓕.subcomplex s' ⟶ 𝓕.subcomplex s where
   f n := ModuleCat.ofHom (Submodule.inclusion (𝓕.antitone n h))
   comm' := by
@@ -308,7 +330,7 @@ theorem subcomplexMap_comp_subcomplexι {s s' : ℤ} (h : s ≤ s') :
   ext n x
   rfl
 
-/-- The projection `F^s K ⟶ F^s K / F^{s'} K`. -/
+/-- The projection $`F^s K \longrightarrow F^s K / F^{s'} K`. -/
 def subcomplexπ (s s' : ℤ) : 𝓕.subcomplex s ⟶ 𝓕.quotient s s' where
   f n := ModuleCat.ofHom (Submodule.mkQ _)
   comm' := by
@@ -337,7 +359,8 @@ theorem subcomplexπ_comp_quotientMap {a a' b b' : ℤ} (ha : a ≤ a') (hb : b 
   rw [comp_f, ModuleCat.hom_comp, LinearMap.comp_apply, subcomplexπ_f_apply, quotientMap_f_mk,
     comp_f, ModuleCat.hom_comp, LinearMap.comp_apply, subcomplexMap_f_apply, subcomplexπ_f_apply]
 
-/-- The short exact sequence `F^{s'} K ⟶ F^s K ⟶ F^s K / F^{s'} K`, for `s ≤ s'`. -/
+/-- The short exact sequence $`F^{s'} K \longrightarrow F^s K \longrightarrow F^s K / F^{s'} K`, for
+$`s \le s'`. -/
 theorem shortExact_subcomplex {s s' : ℤ} (h : s ≤ s') :
     (ShortComplex.mk _ _ (𝓕.subcomplexMap_comp_subcomplexπ h)).ShortExact :=
   shortExact_of_degreewise_shortExact _ fun n ↦
@@ -364,7 +387,7 @@ variable {K : CochainComplex (ModuleCat.{v} R) ℕ} (𝓕 : SubmoduleFiltration 
   {a b : ℤ} {n : ℕ} {S : Submodule R (K.X n)} (hS : S ≤ 𝓕.F a n)
   (hd : ∀ x ∈ S, (K.d n (n + 1)).hom x ∈ 𝓕.F b (n + 1))
 
-/-- The image in `(F^a/F^b)ⁿ` of an element of a submodule `S ≤ F^a Kⁿ`. -/
+/-- The image in $`(F^a/F^b)^n` of an element of a submodule $`S \le F^a K^n`. -/
 def toQuotientX : S →ₗ[R] (𝓕.quotient a b).X n :=
   Submodule.mkQ _ ∘ₗ Submodule.inclusion hS
 
@@ -374,28 +397,29 @@ theorem toQuotientX_apply (x : S) :
   (rfl)
 
 include hd in
-/-- The image in `F^a/F^b` of an element `x ∈ F^a` with `dx ∈ F^b` is a cycle. -/
+/-- The image in $`F^a/F^b` of an element $`x \in F^a` with $`dx \in F^b` is a cycle. -/
 theorem d_toQuotientX (x : S) :
     (𝓕.quotient a b).d n (n + 1) (𝓕.toQuotientX hS x) = 0 := by
   rw [toQuotientX_apply, quotient_d_mk, Submodule.Quotient.mk_eq_zero, Submodule.mem_comap,
     Submodule.coe_subtype, coe_restrictD_apply]
   exact hd x x.property
 
-/-- The cohomology class in `Hⁿ(F^a/F^b)` of the image of an element `x` of a submodule
-`S ≤ F^a Kⁿ` all of whose elements have their differential in `F^b`. -/
+/-- The cohomology class in $`H^n(F^a/F^b)` of the image of an element $`x` of a submodule
+$`S \le F^a K^n` all of whose elements have their differential in $`F^b`. -/
 def quotientHomologyClass : S →ₗ[R] (𝓕.quotient a b).homology n :=
   (𝓕.quotient a b).moduleCatHomologyClass (CochainComplex.next ℕ n) (𝓕.toQuotientX hS)
     (𝓕.d_toQuotientX hS hd)
 
-/-- The class of `x` is the cohomology class of the cycle of `F^a/F^b` given by the image of `x`. -/
+/-- The class of {lean}`x` is the cohomology class of the cycle of $`F^a/F^b` given by the image of
+{lean}`x`. -/
 theorem quotientHomologyClass_apply (x : S) :
     𝓕.quotientHomologyClass hS hd x =
       (𝓕.quotient a b).homologyπ n ((𝓕.quotient a b).moduleCatCyclesMk (𝓕.toQuotientX hS x)
         (n + 1) (CochainComplex.next ℕ n) (𝓕.d_toQuotientX hS hd x)) :=
   (𝓕.quotient a b).moduleCatHomologyClass_apply _ _ _ x
 
-/-- Every class of `Hⁿ(F^a/F^b)` is the class of an element of `S` as soon as `S` contains every
-`x ∈ F^a` with `dx ∈ F^b`. -/
+/-- Every class of $`H^n(F^a/F^b)` is the class of an element of {lean}`S` as soon as {lean}`S`
+contains every $`x \in F^a` with $`dx \in F^b`. -/
 theorem quotientHomologyClass_surjective
     (hS' : ∀ x ∈ 𝓕.F a n, (K.d n (n + 1)).hom x ∈ 𝓕.F b (n + 1) → x ∈ S) :
     Function.Surjective (𝓕.quotientHomologyClass hS hd) := by
@@ -405,7 +429,7 @@ theorem quotientHomologyClass_surjective
     Submodule.coe_subtype, coe_restrictD_apply] at hy
   exact ⟨⟨x, hS' x x.property hy⟩, rfl⟩
 
-/-- In degree `0` the class of `x` vanishes exactly when `x ∈ F^b`. -/
+/-- In degree $`0` the class of {lean}`x` vanishes exactly when $`x \in F^b`. -/
 theorem quotientHomologyClass_eq_zero_iff_mem_F {S : Submodule R (K.X 0)} (hS : S ≤ 𝓕.F a 0)
     (hd : ∀ x ∈ S, (K.d 0 (0 + 1)).hom x ∈ 𝓕.F b (0 + 1)) (x : S) :
     𝓕.quotientHomologyClass hS hd x = 0 ↔ (x : K.X 0) ∈ 𝓕.F b 0 := by
@@ -418,7 +442,8 @@ theorem quotientHomologyClass_eq_zero_iff_mem_F {S : Submodule R (K.X 0)} (hS : 
   rw [eq_comm, toQuotientX_apply, Submodule.Quotient.mk_eq_zero, Submodule.mem_comap,
     Submodule.coe_subtype]
 
-/-- In degree `n + 1` the class of `x` vanishes exactly when `x - dw ∈ F^b` for some `w ∈ F^a`. -/
+/-- In degree $`n + 1` the class of {lean}`x` vanishes exactly when $`x - dw \in F^b` for some
+$`w \in F^a`. -/
 theorem quotientHomologyClass_eq_zero_iff_exists_sub_d_mem {m : ℕ} {S : Submodule R (K.X (m + 1))}
     (hS : S ≤ 𝓕.F a (m + 1)) (hd : ∀ x ∈ S, (K.d (m + 1) (m + 1 + 1)).hom x ∈ 𝓕.F b (m + 1 + 1))
     (x : S) :
@@ -439,8 +464,8 @@ theorem quotientHomologyClass_eq_zero_iff_exists_sub_d_mem {m : ℕ} {S : Submod
     rw [quotient_d_mk, toQuotientX_apply, quotientX_mk_eq_mk_iff, coe_restrictD_apply, ← neg_sub]
     exact neg_mem hxw
 
-/-- The map `Hⁿ(F^a/F^b) → Hⁿ(F^{a'}/F^{b'})` induced by the inclusions sends the class of `x` to
-the class of `x`. -/
+/-- The map $`H^n(F^a/F^b) \to H^n(F^{a'}/F^{b'})` induced by the inclusions sends the class of
+{lean}`x` to the class of {lean}`x`. -/
 theorem homologyMap_quotientMap_quotientHomologyClass {a' b' : ℤ} (ha : a' ≤ a) (hb : b' ≤ b)
     {S' : Submodule R (K.X n)} (hS' : S' ≤ 𝓕.F a' n)
     (hd' : ∀ x ∈ S', (K.d n (n + 1)).hom x ∈ 𝓕.F b' (n + 1)) (hSS' : S ≤ S') (x : S) :
@@ -459,35 +484,38 @@ section Pages
 
 variable {K : CochainComplex (ModuleCat.{v} R) ℕ} (𝓕 : SubmoduleFiltration K)
 
-/-- The graded piece `F^s K / F^{s+1} K`. -/
+/-- The graded piece $`F^s K / F^{s+1} K`. -/
 abbrev gr (s : ℤ) : CochainComplex (ModuleCat.{v} R) ℕ :=
   𝓕.quotient s (s + 1)
 
-/-- **The first page** `E₁^{s,n} = Hⁿ(F^s K / F^{s+1} K)` of the spectral sequence of the
-filtration, in filtration degree `s` and total degree `n`. -/
+/-- *The first page* $`E_1^{s,n} = H^n(F^s K / F^{s+1} K)` of the spectral sequence of the
+filtration, in filtration degree {lean}`s` and total degree {lean}`n`. -/
 abbrev firstPage (s : ℤ) (n : ℕ) : ModuleCat.{v} R :=
   (𝓕.gr s).homology n
 
-/-- The short exact sequence `0 ⟶ F^{s'}/F^{s'+1} ⟶ F^s/F^{s'+1} ⟶ F^s/F^{s+1} ⟶ 0`,
-`s' = s + 1`, whose connecting map is the first differential. -/
+/-- The short exact sequence
+$`0 \longrightarrow F^{s'}/F^{s'+1} \longrightarrow F^s/F^{s'+1} \longrightarrow F^s/F^{s+1} \longrightarrow 0`,
+$`s' = s + 1`, whose connecting map is the first differential. -/
 theorem shortExact_gr (s s' : ℤ) (hs : s + 1 = s') :
     (𝓕.shortComplex s s' (s + 1) (s' + 1) (by omega) hs.symm (by omega)).ShortExact :=
   𝓕.shortExact _ _ _ _ _ _ _
 
-/-- **The first differential** `d₁ : E₁^{s,n} → E₁^{s',n'}`, `s' = s + 1`, `n' = n + 1`: the
-connecting map of the short exact sequence `0 ⟶ F^{s'}/F^{s'+1} ⟶ F^s/F^{s'+1} ⟶ F^s/F^{s+1} ⟶ 0`.
+/-- *The first differential* $`d_1 : E_1^{s,n} \to E_1^{s',n'}`, $`s' = s + 1`, $`n' = n + 1`: the
+connecting map of the short exact sequence
+$`0 \longrightarrow F^{s'}/F^{s'+1} \longrightarrow F^s/F^{s'+1} \longrightarrow F^s/F^{s+1} \longrightarrow 0`.
 -/
 def firstPageD (s s' : ℤ) (hs : s + 1 = s') (n n' : ℕ) (hn : n + 1 = n') :
     𝓕.firstPage s n ⟶ 𝓕.firstPage s' n' :=
   (𝓕.shortExact_gr s s' hs).δ n n' hn
 
 /-- The first differential is the connecting map of the short exact sequence
-`0 ⟶ F^{s'}/F^{s'+1} ⟶ F^s/F^{s'+1} ⟶ F^s/F^{s+1} ⟶ 0`. -/
+$`0 \longrightarrow F^{s'}/F^{s'+1} \longrightarrow F^s/F^{s'+1} \longrightarrow F^s/F^{s+1} \longrightarrow 0`.
+-/
 theorem firstPageD_eq (s s' : ℤ) (hs : s + 1 = s') (n n' : ℕ) (hn : n + 1 = n') :
     𝓕.firstPageD s s' hs n n' hn = (𝓕.shortExact_gr s s' hs).δ n n' hn :=
   (rfl)
 
-/-- The first differentials compose to zero: `d₁ ∘ d₁ = 0`. -/
+/-- The first differentials compose to zero: $`d_1 \circ d_1 = 0`. -/
 @[reassoc (attr := simp)]
 theorem firstPageD_comp_firstPageD (s s' s'' : ℤ) (hs : s + 1 = s') (hs' : s' + 1 = s'')
     (n n' n'' : ℕ) (hn : n + 1 = n') (hn' : n' + 1 = n'') :
@@ -513,7 +541,8 @@ theorem firstPageD_comp_firstPageD (s s' s'' : ℤ) (hs : s + 1 = s') (hs' : s' 
     (𝓕.shortExact_gr s' s'' hs').comp_δ n' n'' hn'
   rw [firstPageD_eq, ← hφ, Category.assoc, hg, comp_zero]
 
-/-- **The second page** `E₂^{s,n} = ker d₁ / im d₁` of the spectral sequence of the filtration. -/
+/-- *The second page* $`E_2^{s,n} = \ker d_1 / im d_1` of the spectral sequence of the filtration.
+-/
 abbrev secondPage (s : ℤ) (n : ℕ) : Type v :=
   TauCeti.BigradedDifferential.homology
     (fun s s' hs n ↦ (𝓕.firstPageD s s' hs n (n + 1) rfl).hom) s n
@@ -528,8 +557,8 @@ variable {K L M : CochainComplex (ModuleCat.{v} R) ℕ} {𝓕 : SubmoduleFiltrat
   {𝓖 : SubmoduleFiltration L} {𝓗 : SubmoduleFiltration M} (f : K ⟶ L)
   (hf : ∀ (s : ℤ) (n : ℕ) {x : K.X n}, x ∈ 𝓕.F s n → (f.f n).hom x ∈ 𝓖.F s n)
 
-/-- The map of quotient complexes `F^s K / F^{s'} K ⟶ G^s L / G^{s'} L` induced by a chain map
-`f : K ⟶ L` sending `F^s K` into `G^s L` for every `s`. -/
+/-- The map of quotient complexes $`F^s K / F^{s'} K \longrightarrow G^s L / G^{s'} L` induced by a
+chain map $`f : K \longrightarrow L` sending $`F^s K` into $`G^s L` for every {lean}`s`. -/
 def mapQuotient (s s' : ℤ) : 𝓕.quotient s s' ⟶ 𝓖.quotient s s' where
   f n := ModuleCat.ofHom <| Submodule.mapQ _ _ ((f.f n).hom.restrict fun _ ↦ hf s n)
     fun _ hx ↦ hf s' n hx
@@ -570,8 +599,9 @@ theorem quotientMap_comp_mapQuotient {a a' b b' : ℤ} (hb : b ≤ a) (hb' : b' 
   ext n x
   rfl
 
-/-- **The first differential is natural**: a filtered map `f` commutes with `d₁` through the maps
-`Hⁿ(F^s K / F^{s+1} K) ⟶ Hⁿ(G^s L / G^{s+1} L)` it induces on the first pages. -/
+/-- *The first differential is natural*: a filtered map {lean}`f` commutes with $`d_1` through the
+maps $`H^n(F^s K / F^{s+1} K) \longrightarrow H^n(G^s L / G^{s+1} L)` it induces on the first pages.
+-/
 @[reassoc]
 theorem firstPageD_comp_homologyMap_mapQuotient (s s' : ℤ) (hs : s + 1 = s') (n n' : ℕ)
     (hn : n + 1 = n') :
@@ -591,8 +621,8 @@ theorem firstPageD_comp_homologyMap_mapQuotient (s s' : ℤ) (hs : s + 1 = s') (
   dsimp only at hδ
   rw [firstPageD_eq, firstPageD_eq, hδ]
 
-/-- The map `E₂^{s,n}(F) → E₂^{s,n}(G)` of second pages induced by a filtered map, through the
-maps it induces on the first pages, which commute with `d₁`. -/
+/-- The map $`E_2^{s,n}(F) \to E_2^{s,n}(G)` of second pages induced by a filtered map, through the
+maps it induces on the first pages, which commute with $`d_1`. -/
 abbrev secondPageMap (s : ℤ) (n : ℕ) : 𝓕.secondPage s n →ₗ[R] 𝓖.secondPage s n :=
   TauCeti.BigradedDifferential.homologyMap
     (fun s n ↦ (homologyMap (mapQuotient f hf s (s + 1)) n).hom)

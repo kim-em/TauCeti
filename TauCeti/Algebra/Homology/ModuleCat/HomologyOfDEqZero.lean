@@ -6,24 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.ModuleCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homology of a complex of modules next to a vanishing differential
 
-Next to a vanishing differential, the homology is read off from a linear equivalence `e` of the
-term with a module `M`: it is `M` modulo the image of the boundaries when the outgoing differential
-vanishes (`HomologicalComplex.homologyEquivQuotOfOutgoingDEqZero`), the image of the cycles when
-the incoming one does (`HomologicalComplex.homologyEquivOfIncomingDEqZero`), and `M` itself when
-both do (`HomologicalComplex.homologyEquivOfDEqZero`); each sends the class of a cycle `z` to
-`e z` or its class
-(`HomologicalComplex.homologyEquivQuotOfOutgoingDEqZero_homologyπ`,
-`HomologicalComplex.coe_homologyEquivOfIncomingDEqZero_homologyπ`,
-`HomologicalComplex.homologyEquivOfDEqZero_homologyπ`). For `e` the identity, the homology is the
-kernel of the outgoing differential when the incoming one vanishes
-(`HomologicalComplex.homologyLinearEquivKerOfIncomingDEqZero`), and the cokernel of the incoming
-differential when the outgoing one vanishes
-(`HomologicalComplex.homologyLinearEquivQuotOfOutgoingDEqZero`); both are described on homology
-classes of kernel elements and their inverses on kernel elements and classes modulo the
+Next to a vanishing differential, the homology is read off from a linear equivalence $`e` of the
+term with a module $`M`: it is $`M` modulo the image of the boundaries when the outgoing
+differential vanishes ({forward}`HomologicalComplex.homologyEquivQuotOfOutgoingDEqZero`), the image
+of the cycles when the incoming one does
+({forward}`HomologicalComplex.homologyEquivOfIncomingDEqZero`), and $`M` itself when both do
+({forward}`HomologicalComplex.homologyEquivOfDEqZero`); each sends the class of a cycle $`z` to
+$`e(z)` or its class ({forward}`HomologicalComplex.homologyEquivQuotOfOutgoingDEqZero_homologyπ`,
+{forward}`HomologicalComplex.coe_homologyEquivOfIncomingDEqZero_homologyπ`,
+{forward}`HomologicalComplex.homologyEquivOfDEqZero_homologyπ`). For $`e` the identity, the homology
+is the kernel of the outgoing differential when the incoming one vanishes
+({forward}`HomologicalComplex.homologyLinearEquivKerOfIncomingDEqZero`), and the cokernel of the
+incoming differential when the outgoing one vanishes
+({forward}`HomologicalComplex.homologyLinearEquivQuotOfOutgoingDEqZero`); both are described on
+homology classes of kernel elements and their inverses on kernel elements and classes modulo the
 boundaries.
 -/
 
@@ -40,8 +43,9 @@ section HomologyOfDEqZero
 variable (K : HomologicalComplex (ModuleCat R) c) {i j k : ι} (hi : c.prev j = i)
   (hk : c.next j = k) {M : Type*} [AddCommGroup M] [Module R M] (e : K.X j ≃ₗ[R] M)
 
-/-- If the outgoing differential `K.d j k` vanishes and the linear equivalence `e` carries the
-boundaries in degree `j` onto `p`, the homology in degree `j` is `M ⧸ p`. -/
+/-- If the outgoing differential {lean}`K.d j k` vanishes and the linear equivalence {lean}`e`
+carries the boundaries in degree {lean}`j` onto {lean}`p`, the homology in degree {lean}`j` is
+$`M / p`. -/
 noncomputable def homologyEquivQuotOfOutgoingDEqZero (hjk : K.d j k = 0) {p : Submodule R M}
     (hp : (LinearMap.range (K.d i j).hom).map (e : K.X j →ₗ[R] M) = p) :
     K.homology j ≃ₗ[R] M ⧸ p :=
@@ -49,8 +53,8 @@ noncomputable def homologyEquivQuotOfOutgoingDEqZero (hjk : K.d j k = 0) {p : Su
       (K.sc' i j k).moduleCatOpcyclesIso).toLinearEquiv ≪≫ₗ
     Submodule.Quotient.equiv _ _ e hp
 
-/-- The equivalence `homologyEquivQuotOfOutgoingDEqZero` sends the class of a cycle `z` to the
-class of `e z` modulo `p`. -/
+/-- The equivalence {name}`homologyEquivQuotOfOutgoingDEqZero` sends the class of a cycle {lean}`z`
+to the class of $`e(z)` modulo {lean}`p`. -/
 @[simp]
 lemma homologyEquivQuotOfOutgoingDEqZero_homologyπ (hjk : K.d j k = 0) {p : Submodule R M}
     (hp : (LinearMap.range (K.d i j).hom).map (e : K.X j →ₗ[R] M) = p) (z : K.cycles j) :
@@ -62,8 +66,9 @@ lemma homologyEquivQuotOfOutgoingDEqZero_homologyπ (hjk : K.d j k = 0) {p : Sub
     simp
   exact congr(Submodule.Quotient.equiv _ _ e hp (($h).hom z))
 
-/-- If the incoming differential `K.d i j` vanishes and the linear equivalence `e` carries the
-cycles in degree `j` onto `p`, the homology in degree `j` is `p`. -/
+/-- If the incoming differential {lean}`K.d i j` vanishes and the linear equivalence {lean}`e`
+carries the cycles in degree {lean}`j` onto {lean}`p`, the homology in degree {lean}`j` is
+{lean}`p`. -/
 noncomputable def homologyEquivOfIncomingDEqZero (hij : K.d i j = 0) {p : Submodule R M}
     (hp : (LinearMap.ker (K.d j k).hom).map (e : K.X j →ₗ[R] M) = p) :
     K.homology j ≃ₗ[R] p :=
@@ -71,7 +76,8 @@ noncomputable def homologyEquivOfIncomingDEqZero (hij : K.d i j = 0) {p : Submod
       (K.sc' i j k).moduleCatCyclesIso).toLinearEquiv ≪≫ₗ
     LinearEquiv.ofSubmodules e _ _ hp
 
-/-- The equivalence `homologyEquivOfIncomingDEqZero` sends the class of a cycle `z` to `e z`. -/
+/-- The equivalence {name}`homologyEquivOfIncomingDEqZero` sends the class of a cycle {lean}`z` to
+$`e(z)`. -/
 @[simp]
 lemma coe_homologyEquivOfIncomingDEqZero_homologyπ (hij : K.d i j = 0) {p : Submodule R M}
     (hp : (LinearMap.ker (K.d j k).hom).map (e : K.X j →ₗ[R] M) = p) (z : K.cycles j) :
@@ -84,32 +90,34 @@ lemma coe_homologyEquivOfIncomingDEqZero_homologyπ (hij : K.d i j = 0) {p : Sub
   rw [homologyEquivOfIncomingDEqZero, LinearEquiv.trans_apply, LinearEquiv.ofSubmodules_apply]
   exact congr(e (($h).hom z))
 
-/-- If both differentials adjacent to degree `j` vanish, the homology in degree `j` is the term
-`K.X j`, here identified with `M` along the linear equivalence `e`. -/
+/-- If both differentials adjacent to degree {lean}`j` vanish, the homology in degree {lean}`j` is
+the term {lean}`K.X j`, here identified with {lean}`M` along the linear equivalence {lean}`e`. -/
 noncomputable def homologyEquivOfDEqZero (hij : K.d i j = 0) (hjk : K.d j k = 0) :
     K.homology j ≃ₗ[R] M :=
   K.homologyEquivQuotOfOutgoingDEqZero hi hk e hjk (p := ⊥) (by simp [hij]) ≪≫ₗ
     Submodule.quotEquivOfEqBot ⊥ rfl
 
-/-- The equivalence `homologyEquivOfDEqZero` sends the class of a cycle `z` to `e z`. -/
+/-- The equivalence {name}`homologyEquivOfDEqZero` sends the class of a cycle {lean}`z` to $`e(z)`.
+-/
 @[simp]
 lemma homologyEquivOfDEqZero_homologyπ (hij : K.d i j = 0) (hjk : K.d j k = 0)
     (z : K.cycles j) :
     K.homologyEquivOfDEqZero hi hk e hij hjk (K.homologyπ j z) = e (K.iCycles j z) := by
   simp [homologyEquivOfDEqZero]
 
-/-- **Homology with zero incoming differential.** If the incoming differential `K.d i j` vanishes,
-the homology in degree `j` is the kernel of the outgoing differential `K.d j k`, by the
-equivalence `HomologicalComplex.homologyEquivOfIncomingDEqZero` for the identity of `K.X j`. It
-sends the class of `z` to `z`
-(`HomologicalComplex.homologyLinearEquivKerOfIncomingDEqZero_moduleCatKerHomologyClass`). -/
+/-- *Homology with zero incoming differential.* If the incoming differential {lean}`K.d i j`
+vanishes, the homology in degree {lean}`j` is the kernel of the outgoing differential
+{lean}`K.d j k`, by the equivalence {name}`HomologicalComplex.homologyEquivOfIncomingDEqZero` for
+the identity of {lean}`K.X j`. It sends the class of $`z` to $`z`
+({forward}`HomologicalComplex.homologyLinearEquivKerOfIncomingDEqZero_moduleCatKerHomologyClass`).
+-/
 noncomputable def homologyLinearEquivKerOfIncomingDEqZero (hij : K.d i j = 0) :
     K.homology j ≃ₗ[R] LinearMap.ker (K.d j k).hom :=
   K.homologyEquivOfIncomingDEqZero hi hk (LinearEquiv.refl R _) hij
     (by rw [LinearEquiv.refl_toLinearMap, Submodule.map_id])
 
-/-- The equivalence `HomologicalComplex.homologyLinearEquivKerOfIncomingDEqZero` sends the class
-of a cycle `z` to `z`, as an element of the kernel. -/
+/-- The equivalence {name}`HomologicalComplex.homologyLinearEquivKerOfIncomingDEqZero` sends the
+class of a cycle {lean}`z` to {lean}`z`, as an element of the kernel. -/
 @[simp]
 theorem homologyLinearEquivKerOfIncomingDEqZero_homologyπ (hij : K.d i j = 0) (z : K.cycles j) :
     K.homologyLinearEquivKerOfIncomingDEqZero hi hk hij (K.homologyπ j z) =
@@ -118,8 +126,8 @@ theorem homologyLinearEquivKerOfIncomingDEqZero_homologyπ (hij : K.d i j = 0) (
   rw [homologyLinearEquivKerOfIncomingDEqZero, coe_homologyEquivOfIncomingDEqZero_homologyπ,
     LinearEquiv.refl_apply, coe_moduleCatCyclesToKer]
 
-/-- The equivalence `HomologicalComplex.homologyLinearEquivKerOfIncomingDEqZero` sends the
-homology class of `z` to `z`. -/
+/-- The equivalence {name}`HomologicalComplex.homologyLinearEquivKerOfIncomingDEqZero` sends the
+homology class of {lean}`z` to {lean}`z`. -/
 @[simp]
 theorem homologyLinearEquivKerOfIncomingDEqZero_moduleCatKerHomologyClass (hij : K.d i j = 0)
     (z : LinearMap.ker (K.d j k).hom) :
@@ -129,8 +137,8 @@ theorem homologyLinearEquivKerOfIncomingDEqZero_moduleCatKerHomologyClass (hij :
   rw [← hz, moduleCatKerHomologyClass_moduleCatCyclesToKer,
     homologyLinearEquivKerOfIncomingDEqZero_homologyπ]
 
-/-- The inverse of `HomologicalComplex.homologyLinearEquivKerOfIncomingDEqZero` sends `z` to its
-homology class. -/
+/-- The inverse of {name}`HomologicalComplex.homologyLinearEquivKerOfIncomingDEqZero` sends
+{lean}`z` to its homology class. -/
 @[simp]
 theorem homologyLinearEquivKerOfIncomingDEqZero_symm_apply (hij : K.d i j = 0)
     (z : LinearMap.ker (K.d j k).hom) :
@@ -138,18 +146,20 @@ theorem homologyLinearEquivKerOfIncomingDEqZero_symm_apply (hij : K.d i j = 0)
       K.moduleCatKerHomologyClass hk z := by
   rw [LinearEquiv.symm_apply_eq, homologyLinearEquivKerOfIncomingDEqZero_moduleCatKerHomologyClass]
 
-/-- **Homology with zero outgoing differential.** If the outgoing differential `K.d j k` vanishes,
-the homology in degree `j` is the cokernel of the incoming differential `K.d i j`, by the
-equivalence `HomologicalComplex.homologyEquivQuotOfOutgoingDEqZero` for the identity of `K.X j`.
-It sends the class of `z` to the class of `z` modulo the boundaries
-(`HomologicalComplex.homologyLinearEquivQuotOfOutgoingDEqZero_moduleCatKerHomologyClass`). -/
+/-- *Homology with zero outgoing differential.* If the outgoing differential {lean}`K.d j k`
+vanishes, the homology in degree {lean}`j` is the cokernel of the incoming differential
+{lean}`K.d i j`, by the equivalence {name}`HomologicalComplex.homologyEquivQuotOfOutgoingDEqZero`
+for the identity of {lean}`K.X j`. It sends the class of $`z` to the class of $`z` modulo the
+boundaries
+({forward}`HomologicalComplex.homologyLinearEquivQuotOfOutgoingDEqZero_moduleCatKerHomologyClass`).
+-/
 noncomputable def homologyLinearEquivQuotOfOutgoingDEqZero (hjk : K.d j k = 0) :
     K.homology j ≃ₗ[R] K.X j ⧸ LinearMap.range (K.d i j).hom :=
   K.homologyEquivQuotOfOutgoingDEqZero hi hk (LinearEquiv.refl R _) hjk
     (by rw [LinearEquiv.refl_toLinearMap, Submodule.map_id])
 
-/-- The equivalence `HomologicalComplex.homologyLinearEquivQuotOfOutgoingDEqZero` sends the class
-of a cycle `z` to the class of `z` modulo the boundaries. -/
+/-- The equivalence {name}`HomologicalComplex.homologyLinearEquivQuotOfOutgoingDEqZero` sends the
+class of a cycle {lean}`z` to the class of {lean}`z` modulo the boundaries. -/
 @[simp]
 theorem homologyLinearEquivQuotOfOutgoingDEqZero_homologyπ (hjk : K.d j k = 0)
     (z : K.cycles j) :
@@ -158,8 +168,8 @@ theorem homologyLinearEquivQuotOfOutgoingDEqZero_homologyπ (hjk : K.d j k = 0)
   rw [homologyLinearEquivQuotOfOutgoingDEqZero, homologyEquivQuotOfOutgoingDEqZero_homologyπ,
     LinearEquiv.refl_apply]
 
-/-- The equivalence `HomologicalComplex.homologyLinearEquivQuotOfOutgoingDEqZero` sends the
-homology class of `z` to the class of `z` modulo the boundaries. -/
+/-- The equivalence {name}`HomologicalComplex.homologyLinearEquivQuotOfOutgoingDEqZero` sends the
+homology class of {lean}`z` to the class of {lean}`z` modulo the boundaries. -/
 @[simp]
 theorem homologyLinearEquivQuotOfOutgoingDEqZero_moduleCatKerHomologyClass (hjk : K.d j k = 0)
     (z : LinearMap.ker (K.d j k).hom) :
@@ -168,8 +178,8 @@ theorem homologyLinearEquivQuotOfOutgoingDEqZero_moduleCatKerHomologyClass (hjk 
   rw [moduleCatKerHomologyClass_apply, homologyLinearEquivQuotOfOutgoingDEqZero_homologyπ,
     iCycles_moduleCatCyclesMk]
 
-/-- The inverse of `HomologicalComplex.homologyLinearEquivQuotOfOutgoingDEqZero` sends the class
-of `x` modulo the boundaries to the homology class of `x`. -/
+/-- The inverse of {name}`HomologicalComplex.homologyLinearEquivQuotOfOutgoingDEqZero` sends the
+class of {lean}`x` modulo the boundaries to the homology class of {lean}`x`. -/
 @[simp]
 theorem homologyLinearEquivQuotOfOutgoingDEqZero_symm_mk (hjk : K.d j k = 0) (x : K.X j) :
     (K.homologyLinearEquivQuotOfOutgoingDEqZero hi hk hjk).symm (Submodule.Quotient.mk x) =
@@ -178,9 +188,9 @@ theorem homologyLinearEquivQuotOfOutgoingDEqZero_symm_mk (hjk : K.d j k = 0) (x 
   rw [LinearEquiv.symm_apply_eq,
     homologyLinearEquivQuotOfOutgoingDEqZero_moduleCatKerHomologyClass]
 
-/-- Under `HomologicalComplex.homologyLinearEquivQuotOfOutgoingDEqZero`, the inclusion of the
-homology into the opcycles sends the class of `x` modulo the boundaries to the image of `x` in the
-opcycles. -/
+/-- Under {name}`HomologicalComplex.homologyLinearEquivQuotOfOutgoingDEqZero`, the inclusion of the
+homology into the opcycles sends the class of {lean}`x` modulo the boundaries to the image of
+{lean}`x` in the opcycles. -/
 theorem homologyι_homologyLinearEquivQuotOfOutgoingDEqZero_symm_mk (hjk : K.d j k = 0)
     (x : K.X j) :
     K.homologyι j ((K.homologyLinearEquivQuotOfOutgoingDEqZero hi hk hjk).symm

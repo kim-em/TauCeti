@@ -12,39 +12,48 @@ public import TauCeti.Algebra.Lie.Basic
 public import TauCeti.Algebra.Lie.Weights.Eigenvector
 public import TauCeti.LinearAlgebra.Submodule.EqOn
 import TauCeti.LinearAlgebra.End.DiagonalAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The grading automorphisms attached to an integral semisimple element
 
-Let `L` be a Lie algebra over a commutative ring `R` and let `h ∈ L` be an element whose adjoint
-action is diagonalizable with integer eigenvalues: `L` is the internal direct sum of the
-eigenspaces `L(j)` of `ad h` at the integers `j`. The bracket adds eigenvalues
-(`TauCeti.lie_mem_eigenspace_toEnd_add`, in `TauCeti.Algebra.Lie.Weights.Eigenvector`), so
-`L = ⨁ⱼ L(j)` is a `ℤ`-graded Lie algebra, and every unit `s` of `R` defines a Lie automorphism
-`TauCeti.gradingAut` of `L` acting on `L(j)` by `s ^ j`.
+Let $`L` be a Lie algebra over a commutative ring $`R` and let $`h \in L` be an element whose
+adjoint action is diagonalizable with integer eigenvalues: $`L` is the internal direct sum of the
+eigenspaces $`L(j)` of $`\operatorname{ad}(h)` at the integers $`j`. The bracket adds eigenvalues
+({name}`TauCeti.lie_mem_eigenspace_toEnd_add`, in
+{module}`TauCeti.Algebra.Lie.Weights.Eigenvector`), so $`L = \bigoplus_j L(j)` is a
+$`\mathbb{Z}`-graded Lie algebra, and every unit $`s` of $`R` defines a Lie automorphism
+{forward}`TauCeti.gradingAut` of $`L` acting on $`L(j)` by $`s^j`.
 
-When `L` is the Lie algebra of an algebraic group `G` over a field of characteristic zero and `h`
-is the differential of a cocharacter `λ : 𝔾ₘ → G`, the eigenspace `L(j)` is the weight space of
-`Ad ∘ λ` of weight `j`, so `Ad (λ s)` acts on `L(j)` by `s ^ j`. Since the `L(j)` span `L`,
-`Ad (λ s)` is the grading automorphism at `s`. This is how the adjoint action of the cocharacter
-attached to an `sl₂` triple enters the geometry of nilpotent orbits, for instance in the
-contracting action on a Slodowy slice (`TauCeti.Algebra.Lie.Sl2.SlodowySlice.Basic`).
+When $`L` is the Lie algebra of an algebraic group $`G` over a field of characteristic zero and $`h`
+is the differential of a cocharacter $`\lambda : \mathbb{G}_m \to G`, the eigenspace $`L(j)` is the
+weight space of $`\operatorname{Ad} \circ \lambda` of weight $`j`, so
+$`\operatorname{Ad}(\lambda(s))` acts on $`L(j)` by $`s^j`. Since the $`L(j)` span $`L`,
+$`\operatorname{Ad}(\lambda(s))` is the grading automorphism at $`s`. This is how the adjoint action
+of the cocharacter attached to an $`sl_2` triple enters the geometry of nilpotent orbits, for
+instance in the contracting action on a Slodowy slice
+({module -checked}`TauCeti.Algebra.Lie.Sl2.SlodowySlice.Basic`).
 
 ## Main definitions
 
-* `TauCeti.gradingAut hh s`: the Lie automorphism of `L` acting on `L(j)` by `s ^ j`, where
-  `hh` states that the integer eigenspaces of `ad h` form an internal direct sum.
+* {forward}`TauCeti.gradingAut` $`hh` $`s`: the Lie automorphism of $`L` acting on $`L(j)` by
+  $`s^j`, where $`hh` states that the integer eigenspaces of $`\operatorname{ad}(h)` form an
+  internal direct sum.
 
 ## Main results
 
-* `TauCeti.gradingAut_apply_of_mem`: the characterizing property of `TauCeti.gradingAut`.
-* `TauCeti.gradingAut_mul_apply`, `TauCeti.gradingAut_one_apply` and `TauCeti.gradingAut_symm`:
-  `s ↦ gradingAut hh s` is a group homomorphism from `Rˣ` to the automorphisms of `L`.
-* `TauCeti.subsingleton_of_isInternal_eigenspace_of_charP_pos`: in positive characteristic the
-  grading forces `L` to be trivial.
-* `LieHom.map_gradingAut`: a Lie algebra homomorphism `φ` with `φ h = h'` intertwines the
-  grading automorphisms of `h` and of `h'`. In particular Lie endomorphisms fixing `h` commute
-  with the grading automorphisms.
+* {forward}`TauCeti.gradingAut_apply_of_mem`: the characterizing property of
+  {forward}`TauCeti.gradingAut`.
+* {forward}`TauCeti.gradingAut_mul_apply`, {forward}`TauCeti.gradingAut_one_apply` and
+  {forward}`TauCeti.gradingAut_symm`: $`s \mapsto \operatorname{gradingAut}(hh, s)` is a group
+  homomorphism from $`R^x` to the automorphisms of $`L`.
+* {forward}`TauCeti.subsingleton_of_isInternal_eigenspace_of_charP_pos`: in positive characteristic
+  the grading forces $`L` to be trivial.
+* {forward}`LieHom.map_gradingAut`: a Lie algebra homomorphism $`\varphi` with $`\varphi h = h'`
+  intertwines the grading automorphisms of $`h` and of $`h'`. In particular Lie endomorphisms fixing
+  $`h` commute with the grading automorphisms.
 -/
 
 public section
@@ -59,9 +68,10 @@ variable {R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L] {h : L}
   (hh : DirectSum.IsInternal fun j : ℤ ↦ (ad R L h).eigenspace (j : R))
 
 include hh in
-/-- **In positive characteristic the grading forces `L` to be trivial.** In characteristic `q > 0`,
-the eigenspaces of `ad h` at the integers `j` and `j + q` coincide for every `j`, so independence of
-the integer eigenspaces makes them all trivial, and `L` is trivial. -/
+/-- *In positive characteristic the grading forces {lean}`L` to be trivial.* In characteristic
+$`q > 0`, the eigenspaces of {forward_lean}`ad h` at the integers $`j` and $`j + q` coincide for
+every $`j`, so independence of the integer eigenspaces makes them all trivial, and {lean}`L` is
+trivial. -/
 theorem subsingleton_of_isInternal_eigenspace_of_charP_pos {q : ℕ} [CharP R q] (hq : 0 < q) :
     Subsingleton L := by
   -- The eigenspaces at the integers `j` and `j + q` coincide, so independence kills them all.
@@ -77,8 +87,8 @@ theorem subsingleton_of_isInternal_eigenspace_of_charP_pos {q : ℕ} [CharP R q]
   simp only [hbot, iSup_bot] at htop
   exact (Submodule.subsingleton_iff R).mp (subsingleton_of_bot_eq_top htop)
 
-/-- The linear endomorphism of `L` acting on the `j`-eigenspace of `ad h` by `s ^ j`: decompose,
-scale each component, and add the components back up. -/
+/-- The linear endomorphism of {lean}`L` acting on the $`j`-eigenspace of {forward_lean}`ad h` by
+$`s^j`: decompose, scale each component, and add the components back up. -/
 private noncomputable def gradingMap (s : Rˣ) : L →ₗ[R] L :=
   hh.diagonalAlgHom fun j : ℤ ↦ ((s ^ j : Rˣ) : R)
 
@@ -98,7 +108,7 @@ private theorem gradingMap_one (x : L) : gradingMap hh 1 x = x := by
   have hone : (fun j : ℤ ↦ (((1 : Rˣ) ^ j : Rˣ) : R)) = 1 := by ext j; simp
   rw [gradingMap, hone, map_one, one_apply_eq_self]
 
-/-- `gradingMap hh s` preserves brackets with an eigenvector of `ad h`. -/
+/-- {lean}`gradingMap hh s` preserves brackets with an eigenvector of {forward_lean}`ad h`. -/
 private theorem gradingMap_lie_of_mem (s : Rˣ) {i : ℤ} {x : L}
     (hx : x ∈ (ad R L h).eigenspace (i : R)) (y : L) :
     gradingMap hh s ⁅x, y⁆ = ⁅gradingMap hh s x, gradingMap hh s y⁆ := by
@@ -124,12 +134,13 @@ private theorem gradingMap_lie (s : Rˣ) (x y : L) :
   simp only [LinearMap.comp_apply, ad_apply]
   rw [← lie_skew, map_neg, gradingMap_lie_of_mem hh s hy, lie_skew]
 
-/-- **The grading automorphism.** If `L` is the internal direct sum of the integer eigenspaces
-`L(j)` of `ad h`, then for a unit `s` of `R` this is the Lie automorphism of `L` acting on `L(j)` by
-`s ^ j`. It is characterized by `TauCeti.gradingAut_apply_of_mem`.
+/-- *The grading automorphism.* If {lean}`L` is the internal direct sum of the integer eigenspaces
+$`L(j)` of {forward_lean}`ad h`, then for a unit {lean}`s` of {lean}`R` this is the Lie automorphism
+of {lean}`L` acting on $`L(j)` by $`s^j`. It is characterized by
+{forward}`TauCeti.gradingAut_apply_of_mem`.
 
-When `h` is the differential of a cocharacter `λ` of an algebraic group with Lie algebra `L`, this
-is the adjoint action `Ad (λ s)`. -/
+When {lean}`h` is the differential of a cocharacter $`\lambda` of an algebraic group with Lie
+algebra {lean}`L`, this is the adjoint action $`\operatorname{Ad}(\lambda(s))`. -/
 noncomputable def gradingAut (s : Rˣ) : L ≃ₗ⁅R⁆ L where
   __ := gradingMap hh s
   map_lie' {x y} := gradingMap_lie hh s x y
@@ -141,14 +152,15 @@ noncomputable def gradingAut (s : Rˣ) : L ≃ₗ⁅R⁆ L where
     simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom]
     rw [gradingMap_gradingMap, mul_inv_cancel, gradingMap_one]
 
-/-- **The grading automorphism at `s` acts on the `j`-eigenspace of `ad h` by `s ^ j`.** -/
+/-- *The grading automorphism at {lean}`s` acts on the {lean}`j`-eigenspace of {forward_lean}`ad h`
+by $`s^j`.* -/
 theorem gradingAut_apply_of_mem (s : Rˣ) {j : ℤ} {x : L}
     (hx : x ∈ (ad R L h).eigenspace (j : R)) :
     gradingAut hh s x = ((s ^ j : Rˣ) : R) • x :=
   gradingMap_apply_of_mem hh s hx
 
-/-- A linear map out of `L` acting on each integer eigenspace `L(j)` of `ad h` by `s ^ j` is the
-grading automorphism at `s`. -/
+/-- A linear map out of {lean}`L` acting on each integer eigenspace $`L(j)` of {forward_lean}`ad h`
+by $`s^j` is the grading automorphism at {lean}`s`. -/
 theorem eq_gradingAut {s : Rˣ} {φ : L →ₗ[R] L}
     (hφ : ∀ (j : ℤ) (x : L), x ∈ (ad R L h).eigenspace (j : R) → φ x = ((s ^ j : Rˣ) : R) • x) :
     φ = ((gradingAut hh s : L ≃ₗ[R] L) : L →ₗ[R] L) :=
@@ -156,24 +168,26 @@ theorem eq_gradingAut {s : Rˣ} {φ : L →ₗ[R] L}
     rw [hφ j x hx, LinearEquiv.coe_toLinearMap, LieEquiv.coe_toLinearEquiv,
       gradingAut_apply_of_mem hh s hx]
 
-/-- The grading automorphisms compose like the units: `gradingAut (s * r) = gradingAut s ∘
-gradingAut r`. -/
+/-- The grading automorphisms compose like the units:
+{lean}`⇑(gradingAut hh (s * r)) = ⇑(gradingAut hh s) ∘ ⇑(gradingAut hh r)`. -/
 theorem gradingAut_mul_apply (s r : Rˣ) (x : L) :
     gradingAut hh (s * r) x = gradingAut hh s (gradingAut hh r x) :=
   (gradingMap_gradingMap hh s r x).symm
 
-/-- The grading automorphism at `1` is the identity. -/
+/-- The grading automorphism at $`1` is the identity. -/
 @[simp]
 theorem gradingAut_one_apply (x : L) : gradingAut hh 1 x = x :=
   gradingMap_one hh x
 
-/-- The inverse of the grading automorphism at `s` is the grading automorphism at `s⁻¹`. -/
+/-- The inverse of the grading automorphism at {lean}`s` is the grading automorphism at $`s^{-1}`.
+-/
 @[simp]
 theorem gradingAut_symm (s : Rˣ) : (gradingAut hh s).symm = gradingAut hh s⁻¹ :=
   LieEquiv.ext fun x ↦ by
     rw [LieEquiv.symm_apply_eq, ← gradingAut_mul_apply, mul_inv_cancel, gradingAut_one_apply]
 
-/-- The grading automorphisms fix `h`, which lies in the `0`-eigenspace of `ad h`. -/
+/-- The grading automorphisms fix {lean}`h`, which lies in the $`0`-eigenspace of
+{forward_lean}`ad h`. -/
 @[simp]
 theorem gradingAut_apply_self (s : Rˣ) : gradingAut hh s h = h := by
   have hh0 : h ∈ (ad R L h).eigenspace ((0 : ℤ) : R) := by
@@ -186,11 +200,13 @@ section Naturality
 
 variable {R L L' : Type*} [CommRing R] [LieRing L] [LieAlgebra R L] [LieRing L'] [LieAlgebra R L']
 
-/-- **Lie algebra homomorphisms intertwine grading automorphisms.** If the integer eigenspaces of
-`ad h` decompose `L`, those of `ad h'` decompose `L'` and `φ h = h'`, then `φ ∘ gradingAut s` is
-`gradingAut s ∘ φ` for every unit `s`. In particular Lie endomorphisms fixing `h` commute with the
-grading automorphisms; for an algebraic group, this says that the centralizer of `h` commutes with
-the adjoint action of the cocharacter attached to `h`. -/
+/-- *Lie algebra homomorphisms intertwine grading automorphisms.* If the integer eigenspaces of
+{forward_lean}`ad h` decompose {lean}`L`, those of {forward_lean}`ad h'` decompose {lean}`L'` and
+{lean}`φ h = h'`, then $`\varphi \circ \operatorname{gradingAut}(s)` is
+$`\operatorname{gradingAut}(s) \circ \varphi` for every unit {lean}`s`. In particular Lie
+endomorphisms fixing {lean}`h` commute with the grading automorphisms; for an algebraic group, this
+says that the centralizer of {lean}`h` commutes with the adjoint action of the cocharacter attached
+to {lean}`h`. -/
 theorem _root_.LieHom.map_gradingAut (φ : L →ₗ⁅R⁆ L') {h : L} {h' : L'}
     (hh : DirectSum.IsInternal fun j : ℤ ↦ (ad R L h).eigenspace (j : R))
     (hh' : DirectSum.IsInternal fun j : ℤ ↦ (ad R L' h').eigenspace (j : R)) (hφ : φ h = h')

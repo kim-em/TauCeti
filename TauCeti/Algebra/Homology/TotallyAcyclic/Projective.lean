@@ -9,27 +9,30 @@ public import TauCeti.Algebra.Homology.TotallyAcyclic.Basic
 public import Mathlib.RingTheory.Finiteness.Projective
 public import TauCeti.LinearAlgebra.Finsupp.Supported
 
+set_option doc.verso true
+
 /-!
 # Projective coefficients for complete resolutions
 
-A totally acyclic complex remains exact after applying `Hom(-, Q)` for any projective
-coefficient module `Q`. Consequently every map from its cycles to `Q` extends to the containing
-term. These extensions are the input for lifting maps between complete resolutions and for
-identifying finite projectives as relative injectives among Gorenstein-projective modules.
+A totally acyclic complex remains exact after applying $`\operatorname{Hom}(-, Q)` for any
+projective coefficient module $`Q`. Consequently every map from its cycles to $`Q` extends to the
+containing term. These extensions are the input for lifting maps between complete resolutions and
+for identifying finite projectives as relative injectives among Gorenstein-projective modules.
 
-The dual exactness in `CochainComplex.IsTotallyAcyclic` tests only the regular module. A
-projective module `Q` is a retract of a free module `Q →₀ A`, and since the terms of the complex
-are finitely generated, a map from a term to `Q →₀ A` lands in the functions supported on a finite
-set (`LinearMap.exists_finset_support_subset`), a finite power of the regular module. No
-self-injectivity or commutativity assumption is needed. Taking the coefficient ring to be `Rᵐᵒᵖ`
-gives the statements for right `R`-modules.
+The dual exactness in {name}`CochainComplex.IsTotallyAcyclic` tests only the regular module. A
+projective module $`Q` is a retract of a free module $`Q \to_0 A` (finitely supported functions from
+$`Q` to $`A`), and since the terms of the complex are finitely generated, a map from a term to
+$`Q \to_0 A` lands in the functions supported on a finite set
+({name}`LinearMap.exists_finset_support_subset`), a finite power of the regular module. No
+self-injectivity or commutativity assumption is needed. Taking the coefficient ring to be $`R^{mop}`
+gives the statements for right $`R`-modules.
 
 ## References
 
-* Ragnar-Olaf Buchweitz, *Maximal Cohen–Macaulay Modules and Tate Cohomology*, Section 4.
-* Edgar E. Enochs and Overtoun M. G. Jenda, *Relative Homological Algebra*, Section 10.2.
+* Ragnar-Olaf Buchweitz, _Maximal Cohen–Macaulay Modules and Tate Cohomology_, Section 4.
+* Edgar E. Enochs and Overtoun M. G. Jenda, _Relative Homological Algebra_, Section 10.2.
 
-The free retraction is Mathlib's `Module.projective_def'`.
+The free retraction is Mathlib's {name}`Module.projective_def'`.
 -/
 
 public section
@@ -46,8 +49,8 @@ variable {A : Type u} [Ring A] {P : CochainComplex (ModuleCat.{v} A) ℤ}
 
 include hP
 
-/-- Applying `Hom(-, Q)` to a totally acyclic complex is exact for every projective coefficient
-module `Q`, even over a noncommutative ring. -/
+/-- Applying $`\operatorname{Hom}(-, Q)` to a totally acyclic complex is exact for every projective
+coefficient module {lean}`Q`, even over a noncommutative ring. -/
 theorem exact_hom_projective (i j k : ℤ) (hij : i + 1 = j) (hjk : j + 1 = k) :
     Function.Exact (fun f : P.X k →ₗ[A] Q => f.comp (P.d j k).hom)
       (fun f : P.X j →ₗ[A] Q => f.comp (P.d i j).hom) := by

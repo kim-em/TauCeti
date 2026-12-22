@@ -7,33 +7,39 @@ module
 
 public import TauCeti.Algebra.Homology.SpectralObject.ConvergingSpectralSequence
 public import TauCeti.Algebra.Homology.SpectralSequence.Convergence.Comparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The comparison theorem for spectral objects, through converging spectral sequences
 
-A morphism `φ : X ⟶ Y` of spectral objects indexed by `EInt` with convergence bounds in degree
-`n` induces a morphism of weakly converging spectral sequences in degrees `{n}`
-(`CategoryTheory.Abelian.SpectralObject.weaklyConvergingSpectralSequenceMap`), whose abutment
-component is the filtered morphism `(filteredAbutmentFunctor n).map φ`. Under convergence bounds
-the abutment filtrations are finite
-(`CategoryTheory.Abelian.SpectralObject.HasConvergenceBounds.isFinite_filteredAbutment`), so the
-comparison theorem for finite filtrations
-(`TauCeti.WeaklyConvergingSpectralSequence.Hom.isIso_h_of_isFinite`) applies: if the induced
-morphism of spectral sequences is an isomorphism at every position of some page `r ≥ 2`, then
-`φ` is an isomorphism of filtered abutments in degree `n`, on the abutment `H^n(⊥ ≤ ⊤)` and on
-every step of its filtration. The convergence bounds of `X` and `Y` need not agree. Forgetting
-the filtrations gives the comparison theorem on the abutment `H^n(⊥ ≤ ⊤)`.
+A morphism $`\varphi : X \longrightarrow Y` of spectral objects indexed by {name}`EInt` with
+convergence bounds in degree $`n` induces a morphism of weakly converging spectral sequences in
+degrees $`\{n\}`
+({name}`CategoryTheory.Abelian.SpectralObject.weaklyConvergingSpectralSequenceMap`), whose abutment
+component is the filtered morphism given by the image of $`\varphi` under
+{name (full := CategoryTheory.Abelian.SpectralObject.filteredAbutmentFunctor)}`filteredAbutmentFunctor`
+in degree $`n`. Under convergence bounds the abutment filtrations are finite
+({name}`CategoryTheory.Abelian.SpectralObject.HasConvergenceBounds.isFinite_filteredAbutment`), so
+the comparison theorem for finite filtrations
+({name}`TauCeti.WeaklyConvergingSpectralSequence.Hom.isIso_h_of_isFinite`) applies: if the induced
+morphism of spectral sequences is an isomorphism at every position of some page $`r \ge 2`, then
+$`\varphi` is an isomorphism of filtered abutments in degree $`n`, on the abutment
+$`H^n(\bot \le \top)` and on every step of its filtration. The convergence bounds of $`X` and $`Y`
+need not agree. Forgetting the filtrations gives the comparison theorem on the abutment
+$`H^n(\bot \le \top)`.
 
 ## Main results
 
-* `CategoryTheory.Abelian.SpectralObject.isIso_filteredAbutmentFunctor_map_of_isIso_page`: the
-  comparison theorem for the filtered abutments.
-* `CategoryTheory.Abelian.SpectralObject.isIso_hom_app_abutment_of_isIso_page`: the comparison
-  theorem on the abutments.
+* {forward}`CategoryTheory.Abelian.SpectralObject.isIso_filteredAbutmentFunctor_map_of_isIso_page`:
+  the comparison theorem for the filtered abutments.
+* {forward}`CategoryTheory.Abelian.SpectralObject.isIso_hom_app_abutment_of_isIso_page`: the
+  comparison theorem on the abutments.
 
 ## References
 
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge University Press, 1994,
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge University Press, 1994,
   Theorem 5.2.12 (Comparison Theorem).
 -/
 
@@ -45,11 +51,12 @@ namespace CategoryTheory.Abelian.SpectralObject
 
 variable {C : Type*} [Category* C] [Abelian C] {X Y : SpectralObject C EInt}
 
-/-- **The comparison theorem for spectral objects, on the filtered abutments.** Let `φ : X ⟶ Y` be
-a morphism of spectral objects indexed by `EInt`, where `X` has convergence bounds `a, b` and `Y`
-has convergence bounds `a', b'` in degree `n`. If the induced morphism of spectral sequences is an
-isomorphism at every position of some page `r ≥ 2`, then `φ` induces an isomorphism of the
-filtered abutments in degree `n`. -/
+/-- *The comparison theorem for spectral objects, on the filtered abutments.* Let
+$`\varphi : X \longrightarrow Y` be a morphism of spectral objects indexed by {name}`EInt`, where
+{lean}`X` has convergence bounds $`a, b` and {lean}`Y` has convergence bounds $`a', b'` in degree
+{lean}`n`. If the induced morphism of spectral sequences is an isomorphism at every position of some
+page $`r \ge 2`, then {lean}`φ` induces an isomorphism of the filtered abutments in degree
+{lean}`n`. -/
 theorem isIso_filteredAbutmentFunctor_map_of_isIso_page (φ : X ⟶ Y) {n a b a' b' : ℤ}
     (hX : X.HasConvergenceBounds n a b) (hY : Y.HasConvergenceBounds n a' b') (r : ℤ)
     (hr : 2 ≤ r) (h : ∀ pq, IsIso (((spectralSequenceMap coreE₂Cohomological φ).hom r hr).f pq)) :
@@ -59,11 +66,12 @@ theorem isIso_filteredAbutmentFunctor_map_of_isIso_page (φ : X ⟶ Y) {n a b a'
     (fun _ hm ↦ (Set.mem_singleton_iff.1 hm).symm ▸ ⟨a', b', hY⟩)).isIso_h_of_isFinite r hr h
     (Set.mem_singleton n) hX.isFinite_filteredAbutment hY.isFinite_filteredAbutment
 
-/-- **The comparison theorem.** Let `φ : X ⟶ Y` be a morphism of spectral objects indexed by
-`EInt` such that `X` has convergence bounds `a, b` and `Y` has convergence bounds `a', b'` in
-degree `n` (no inequality between the bounds is needed; endpoint vanishing gives such bounds by
-`HasConvergenceBounds.of_isZero`). If the induced morphism of spectral sequences is an isomorphism
-on every object of some page `r ≥ 2`, then `φ` is an isomorphism on the abutments `H^n(⊥ ≤ ⊤)`. -/
+/-- *The comparison theorem.* Let $`\varphi : X \longrightarrow Y` be a morphism of spectral objects
+indexed by {name}`EInt` such that {lean}`X` has convergence bounds $`a, b` and {lean}`Y` has
+convergence bounds $`a', b'` in degree {lean}`n` (no inequality between the bounds is needed;
+endpoint vanishing gives such bounds by {name}`HasConvergenceBounds.of_isZero`). If the induced
+morphism of spectral sequences is an isomorphism on every object of some page $`r \ge 2`, then
+{lean}`φ` is an isomorphism on the abutments $`H^n(\bot \le \top)`. -/
 theorem isIso_hom_app_abutment_of_isIso_page (φ : X ⟶ Y) {a b a' b' n : ℤ}
     (hX : X.HasConvergenceBounds n a b) (hY : Y.HasConvergenceBounds n a' b')
     (r : ℤ) (hr : 2 ≤ r)

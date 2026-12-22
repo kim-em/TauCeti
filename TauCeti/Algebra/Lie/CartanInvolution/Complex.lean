@@ -8,33 +8,42 @@ module
 public import TauCeti.Algebra.Lie.CartanInvolution.Basic
 public import Mathlib.Analysis.Complex.Basic
 import TauCeti.Algebra.Lie.Killing.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cartan involutions of complex Lie algebras viewed as real
 
-Let `L` be a complex Lie algebra, viewed as a real Lie algebra `L_ℝ`. Its real Killing form is
-`B_ℝ = 2 Re B_ℂ` (`TauCeti.killingForm_real_eq_two_mul_re`). Hence an involutive automorphism `τ`
-of `L_ℝ` with `Re B_ℂ(x, τ x) < 0` for every `x ≠ 0` is a Cartan involution of `L_ℝ`.
+Let $`L` be a complex Lie algebra, viewed as a real Lie algebra $`L_{\mathbb{R}}`. Its real Killing
+form is $`B_{\mathbb{R}} = 2 \operatorname{Re} B_{\mathbb{C}}`
+({name}`TauCeti.killingForm_real_eq_two_mul_re`). Hence an involutive automorphism $`\tau` of
+$`L_{\mathbb{R}}` with $`\operatorname{Re} B_{\mathbb{C}}(x, \tau x) < 0` for every $`x \ne 0` is a
+Cartan involution of $`L_{\mathbb{R}}`.
 
-When `τ` is moreover conjugate-linear, its `-1`-eigenspace is `i` times its fixed subalgebra:
-`𝔭 = i 𝔨`. If the fixed subalgebra `𝔲 = 𝔨` of a conjugate-linear involutive automorphism has
-negative definite `Re B_ℂ`, as for a compact real form, then `τ` is a Cartan involution of `L_ℝ`
-with `𝔨 = 𝔲` and `𝔭 = i 𝔲`: writing `a = x + τ x ∈ 𝔲` and `c = i (x - τ x) ∈ 𝔲`, one has
-`4 B_ℂ(x, τ x) = B_ℂ(a, a) + B_ℂ(c, c)`.
+When $`\tau` is moreover conjugate-linear, its $`-1`-eigenspace is $`i` times its fixed subalgebra:
+$`\mathfrak{p} = i \mathfrak{k}`. If the fixed subalgebra $`\mathfrak{u} = \mathfrak{k}` of a
+conjugate-linear involutive automorphism has negative definite $`\operatorname{Re} B_{\mathbb{C}}`,
+as for a compact real form, then $`\tau` is a Cartan involution of $`L_{\mathbb{R}}` with
+$`\mathfrak{k} = \mathfrak{u}` and $`\mathfrak{p} = i \mathfrak{u}`: writing
+$`a = x + \tau x \in \mathfrak{u}` and $`c = i (x - \tau x) \in \mathfrak{u}`, one has
+$`4 B_{\mathbb{C}}(x, \tau x) = B_{\mathbb{C}}(a, a) + B_{\mathbb{C}}(c, c)`.
 
 ## Main results
 
-* `LieEquiv.isCartanInvolution_of_re_killingForm_neg`: an involution with
-  `Re B_ℂ(x, τ x) < 0` for `x ≠ 0` is a Cartan involution of `L_ℝ`.
-* `LieEquiv.I_smul_mem_cartanP_iff`, `LieEquiv.mem_cartanP_iff_I_smul_mem_fixedSubalgebra`: for
-  conjugate-linear `τ`, `𝔭 = i 𝔨`.
-* `LieEquiv.isCartanInvolution_of_re_killingForm_fixedSubalgebra_neg`: a conjugate-linear
-  involutive automorphism whose fixed subalgebra has negative definite `Re B_ℂ` is a Cartan
-  involution of `L_ℝ`.
+* {forward}`LieEquiv.isCartanInvolution_of_re_killingForm_neg`: an involution with
+  $`\operatorname{Re} B_{\mathbb{C}}(x, \tau x) < 0` for $`x \ne 0` is a Cartan involution of
+  $`L_{\mathbb{R}}`.
+* {forward}`LieEquiv.I_smul_mem_cartanP_iff`,
+  {forward}`LieEquiv.mem_cartanP_iff_I_smul_mem_fixedSubalgebra`: for conjugate-linear $`\tau`,
+  $`\mathfrak{p} = i \mathfrak{k}`.
+* {forward}`LieEquiv.isCartanInvolution_of_re_killingForm_fixedSubalgebra_neg`: a conjugate-linear
+  involutive automorphism whose fixed subalgebra has negative definite
+  $`\operatorname{Re} B_{\mathbb{C}}` is a Cartan involution of $`L_{\mathbb{R}}`.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Chapter VI, §1, Proposition 6.3,
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, 2nd ed., Chapter VI, §1, Proposition 6.3,
   and §2, Example 1 after Corollary 6.18.
 -/
 
@@ -47,8 +56,9 @@ namespace LieEquiv
 variable {L : Type*} [LieRing L] [LieAlgebra ℂ L] [LieAlgebra ℝ L] [IsScalarTower ℝ ℂ L]
   {τ : L ≃ₗ⁅ℝ⁆ L}
 
-/-- An involutive automorphism `τ` of a complex Lie algebra viewed as real, with
-`Re B_ℂ(x, τ x) < 0` for every `x ≠ 0`, is a Cartan involution of the real Lie algebra. -/
+/-- An involutive automorphism {lean}`τ` of a complex Lie algebra viewed as real, with
+$`\operatorname{Re} B_{\mathbb{C}}(x, \tau x) < 0` for every $`x \ne 0`, is a Cartan involution of
+the real Lie algebra. -/
 theorem isCartanInvolution_of_re_killingForm_neg (hinv : Function.Involutive τ)
     (h : ∀ x : L, x ≠ 0 → (killingForm ℂ L x (τ x)).re < 0) : τ.IsCartanInvolution :=
   isCartanInvolution_iff.2 ⟨hinv, fun x hx ↦ by
@@ -56,25 +66,26 @@ theorem isCartanInvolution_of_re_killingForm_neg (hinv : Function.Involutive τ)
     linarith [h x hx]⟩
 
 omit [IsScalarTower ℝ ℂ L] in
-/-- For a conjugate-linear `τ`, `i x` lies in the `-1`-eigenspace `𝔭` exactly when `x` lies in
-the fixed subalgebra `𝔨`. -/
+/-- For a conjugate-linear {lean}`τ`, $`i x` lies in the $`-1`-eigenspace $`\mathfrak{p}` exactly
+when {lean}`x` lies in the fixed subalgebra $`\mathfrak{k}`. -/
 theorem I_smul_mem_cartanP_iff (hτ : ∀ (c : ℂ) (x : L), τ (c • x) = (starRingEnd ℂ) c • τ x)
     {x : L} : I • x ∈ τ.cartanP ↔ x ∈ τ.toLieHom.fixedSubalgebra := by
   rw [mem_cartanP, LieHom.mem_fixedSubalgebra, coe_toLieHom, hτ, conj_I, neg_smul, neg_inj,
     smul_right_inj I_ne_zero]
 
 omit [IsScalarTower ℝ ℂ L] in
-/-- For a conjugate-linear `τ`, `x` lies in the `-1`-eigenspace `𝔭` exactly when `i x` lies in
-the fixed subalgebra `𝔨`: `𝔭 = i 𝔨`. -/
+/-- For a conjugate-linear {lean}`τ`, {lean}`x` lies in the $`-1`-eigenspace $`\mathfrak{p}` exactly
+when $`i x` lies in the fixed subalgebra $`\mathfrak{k}`: $`\mathfrak{p} = i \mathfrak{k}`. -/
 theorem mem_cartanP_iff_I_smul_mem_fixedSubalgebra
     (hτ : ∀ (c : ℂ) (x : L), τ (c • x) = (starRingEnd ℂ) c • τ x) {x : L} :
     x ∈ τ.cartanP ↔ I • x ∈ τ.toLieHom.fixedSubalgebra := by
   rw [mem_cartanP, LieHom.mem_fixedSubalgebra, coe_toLieHom, hτ, conj_I, neg_smul, ← smul_neg,
     smul_right_inj I_ne_zero, neg_eq_iff_eq_neg]
 
-/-- **A compact real form gives a Cartan involution.** A conjugate-linear involutive automorphism
-`τ` of a complex Lie algebra viewed as real, whose fixed subalgebra `𝔲` has negative definite
-`Re B_ℂ`, is a Cartan involution of the real Lie algebra, with `𝔨 = 𝔲` and `𝔭 = i 𝔲`. -/
+/-- *A compact real form gives a Cartan involution.* A conjugate-linear involutive automorphism
+{lean}`τ` of a complex Lie algebra viewed as real, whose fixed subalgebra $`\mathfrak{u}` has
+negative definite $`\operatorname{Re} B_{\mathbb{C}}`, is a Cartan involution of the real Lie
+algebra, with $`\mathfrak{k} = \mathfrak{u}` and $`\mathfrak{p} = i \mathfrak{u}`. -/
 theorem isCartanInvolution_of_re_killingForm_fixedSubalgebra_neg (hinv : Function.Involutive τ)
     (hτ : ∀ (c : ℂ) (x : L), τ (c • x) = (starRingEnd ℂ) c • τ x)
     (h : ∀ u ∈ τ.toLieHom.fixedSubalgebra, u ≠ 0 → (killingForm ℂ L u u).re < 0) :

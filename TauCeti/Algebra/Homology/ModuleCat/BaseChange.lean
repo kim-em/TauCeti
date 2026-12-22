@@ -17,55 +17,60 @@ public import TauCeti.Algebra.Homology.ModuleCat.FiniteFreeResolution
 public import TauCeti.Algebra.Homology.ModuleCat.FlatCycles
 import TauCeti.Algebra.Homology.ShortComplex.Flat
 import TauCeti.RingTheory.Flat.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of bounded complexes of flat modules
 
-Let `f : R →+* S` be a homomorphism of commutative rings. Extension of scalars along `f` is only
-right exact, but it preserves the exactness of complexes of flat modules that are bounded above:
-the cycles of such an acyclic complex are flat, so it is spliced from short exact sequences with
-flat third terms, and these remain short exact after extension of scalars. Consequently, a
-quasi-isomorphism between bounded-above complexes of flat `R`-modules remains a
-quasi-isomorphism after extension of scalars to any `S`, since its mapping cone is again a
-bounded-above acyclic complex of flat modules.
+Let $`f`, a ring homomorphism from $`R` to $`S`, be a homomorphism of commutative rings. Extension
+of scalars along $`f` is only right exact, but it preserves the exactness of complexes of flat
+modules that are bounded above: the cycles of such an acyclic complex are flat, so it is spliced
+from short exact sequences with flat third terms, and these remain short exact after extension of
+scalars. Consequently, a quasi-isomorphism between bounded-above complexes of flat $`R`-modules
+remains a quasi-isomorphism after extension of scalars to any $`S`, since its mapping cone is again
+a bounded-above acyclic complex of flat modules.
 
 The main result is the lemma of Mumford and Grothendieck on cohomology and base change, in its
-algebraic form. Let `R` be a Noetherian ring and `K` a complex of flat `R`-modules concentrated in
-degrees `[a, b]` whose cohomology is finitely generated. Then there are a complex `P` of finitely
-generated projective `R`-modules, also concentrated in degrees `[a, b]`, and a
-quasi-isomorphism `P ⟶ K` which remains a quasi-isomorphism after extension of scalars along every
-`R →+* S`. Thus the cohomology of every base change `S ⊗_R K` is computed by the complex
-`S ⊗_R P` of finite projective `S`-modules. For a scheme `X` proper over `R` with a finite affine
-cover and a coherent sheaf on `X` flat over `R`, the alternating Čech complex of the sheaf is a
-bounded complex of flat modules with finitely generated cohomology which computes the cohomology of
-every base change of the sheaf, so it is such a `K`.
+algebraic form. Let $`R` be a Noetherian ring and $`K` a complex of flat $`R`-modules concentrated
+in degrees $`[a, b]` whose cohomology is finitely generated. Then there are a complex $`P` of
+finitely generated projective $`R`-modules, also concentrated in degrees $`[a, b]`, and a
+quasi-isomorphism $`P \longrightarrow K` which remains a quasi-isomorphism after extension of
+scalars along every ring homomorphism from $`R` to $`S`. Thus the cohomology of every base change
+$`S \otimes_R K` is computed by the complex $`S \otimes_R P` of finite projective $`S`-modules. For
+a scheme $`X` proper over $`R` with a finite affine cover and a coherent sheaf on $`X` flat over
+$`R`, the alternating Čech complex of the sheaf is a bounded complex of flat modules with finitely
+generated cohomology which computes the cohomology of every base change of the sheaf, so it is such
+a $`K`.
 
-Following Mumford, `P` is the canonical truncation in degrees `≥ a` of a complex `L` of finite free
-modules with a quasi-isomorphism `L ⟶ K`, which exists by
-`CochainComplex.exists_quasiIso_finite_free`. In degrees `> a` the terms of `P` are those of `L`; in
-degree `a` the term is the quotient `L.opcycles a` of `L.X a`, which is finitely generated. It is
-flat because it is the bottom term of a quasi-isomorphism `P ⟶ K` between bounded complexes whose
-other terms are flat (`CochainComplex.flat_X_of_quasiIso`), hence projective.
+Following Mumford, $`P` is the canonical truncation in degrees $`\ge a` of a complex $`L` of finite
+free modules with a quasi-isomorphism $`L \longrightarrow K`, which exists by
+{name}`CochainComplex.exists_quasiIso_finite_free`. In degrees $`> a` the terms of $`P` are those of
+$`L`; in degree $`a` the term is the quotient $`\operatorname{opcycles}(L, a)` of $`L^a`, which is
+finitely generated. It is flat because it is the bottom term of a quasi-isomorphism
+$`P \longrightarrow K` between bounded complexes whose other terms are flat
+({forward}`CochainComplex.flat_X_of_quasiIso`), hence projective.
 
 ## Main results
 
-* `CategoryTheory.ShortComplex.ShortExact.map_extendScalars`: extension of scalars preserves
-  short exact sequences whose third term is flat.
-* `CochainComplex.acyclic_mapHomologicalComplex_extendScalars`: extension of scalars preserves
-  the acyclicity of bounded-above complexes of flat modules.
-* `CochainComplex.quasiIso_mapHomologicalComplex_extendScalars_map`: extension of scalars
+* {forward}`CategoryTheory.ShortComplex.ShortExact.map_extendScalars`: extension of scalars
+  preserves short exact sequences whose third term is flat.
+* {forward}`CochainComplex.acyclic_mapHomologicalComplex_extendScalars`: extension of scalars
+  preserves the acyclicity of bounded-above complexes of flat modules.
+* {forward}`CochainComplex.quasiIso_mapHomologicalComplex_extendScalars_map`: extension of scalars
   preserves quasi-isomorphisms between bounded-above complexes of flat modules.
-* `CochainComplex.flat_X_of_quasiIso`: the bottom term of a complex quasi-isomorphic to a bounded
-  complex of flat modules is flat if its other terms are.
-* `CochainComplex.exists_quasiIso_finite_projective`: a bounded complex of flat modules over a
-  Noetherian ring with finitely generated cohomology is quasi-isomorphic, compatibly with every
-  base change, to a bounded complex of finite projective modules with the same bounds.
+* {forward}`CochainComplex.flat_X_of_quasiIso`: the bottom term of a complex quasi-isomorphic to a
+  bounded complex of flat modules is flat if its other terms are.
+* {forward}`CochainComplex.exists_quasiIso_finite_projective`: a bounded complex of flat modules
+  over a Noetherian ring with finitely generated cohomology is quasi-isomorphic, compatibly with
+  every base change, to a bounded complex of finite projective modules with the same bounds.
 
 ## References
 
-* D. Mumford, *Abelian Varieties*, Tata Institute, 1970, §5, the lemma on cohomology and base
+* D. Mumford, _Abelian Varieties_, Tata Institute, 1970, §5, the lemma on cohomology and base
   change and its proof.
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, §III.12, Lemma 12.3.
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, §III.12, Lemma 12.3.
 -/
 
 public section
@@ -78,9 +83,11 @@ variable {R : Type u} {S : Type v} [CommRing R] [CommRing S] (f : R →+* S)
 
 namespace CategoryTheory.ShortComplex.ShortExact
 
-/-- **Extension of scalars preserves short exact sequences with flat third term.** If
-`0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` is a short exact sequence of `R`-modules and `X₃` is flat, then
-`0 ⟶ S ⊗ X₁ ⟶ S ⊗ X₂ ⟶ S ⊗ X₃ ⟶ 0` is short exact for every `f : R →+* S`. -/
+/-- *Extension of scalars preserves short exact sequences with flat third term.* If
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` is a short exact
+sequence of {lean}`R`-modules and {name}`X₃` is flat, then
+$`0 \longrightarrow S \otimes X_1 \longrightarrow S \otimes X_2 \longrightarrow S \otimes X_3 \longrightarrow 0`
+is short exact for every {lean}`f : R →+* S`. -/
 theorem map_extendScalars {X : ShortComplex (ModuleCat.{u} R)} (hX : X.ShortExact)
     [Module.Flat R X.X₃] : (X.map (ModuleCat.extendScalars f)).ShortExact := by
   -- By definition of `ModuleCat.extendScalars`, the underlying maps of `X.f` and `X.g` are
@@ -99,9 +106,9 @@ end CategoryTheory.ShortComplex.ShortExact
 
 namespace CochainComplex
 
-/-- **Extension of scalars preserves acyclic bounded-above complexes of flat modules.** If `E` is
-an acyclic complex of flat `R`-modules which is bounded above, then `S ⊗_R E` is acyclic for every
-`f : R →+* S`. -/
+/-- *Extension of scalars preserves acyclic bounded-above complexes of flat modules.* If {lean}`E`
+is an acyclic complex of flat {lean}`R`-modules which is bounded above, then $`S \otimes_R E` is
+acyclic for every {lean}`f : R →+* S`. -/
 theorem acyclic_mapHomologicalComplex_extendScalars (E : CochainComplex (ModuleCat.{u} R) ℤ)
     (n : ℤ) [E.IsStrictlyLE n] (hflat : ∀ i, Module.Flat R (E.X i)) (hE : E.Acyclic) :
     (((ModuleCat.extendScalars f).mapHomologicalComplex (.up ℤ)).obj E).Acyclic := by
@@ -139,17 +146,18 @@ theorem acyclic_mapHomologicalComplex_extendScalars (E : CochainComplex (ModuleC
   exact (ShortComplex.exact_iff_of_epi_of_isIso_of_mono ψ).1
     ((ShortComplex.exact_iff_of_epi_of_isIso_of_mono φ).2 (hS i).exact)
 
-/-- The mapping cone of a morphism `φ : K ⟶ L` of complexes of modules is flat in degree `i` when
-`K.X (i + 1)` and `L.X i` are flat. -/
+/-- The mapping cone of a morphism $`\varphi : K \longrightarrow L` of complexes of modules is flat
+in degree {lean}`i` when {lean}`K.X (i + 1)` and {lean}`L.X i` are flat. -/
 lemma flat_mappingCone_X {K L : CochainComplex (ModuleCat.{u} R) ℤ} (φ : K ⟶ L) (i : ℤ)
     [Module.Flat R (K.X (i + 1))] [Module.Flat R (L.X i)] :
     Module.Flat R ((mappingCone φ).X i) :=
   Module.Flat.of_linearEquiv ((homotopyCofiber.XIsoBiprod φ i (i + 1) rfl) ≪≫
     ModuleCat.biprodIsoProd _ _).toLinearEquiv
 
-/-- **Extension of scalars preserves quasi-isomorphisms of bounded-above flat complexes.** A
-quasi-isomorphism `φ : K ⟶ L` between bounded-above complexes of flat `R`-modules induces a
-quasi-isomorphism `S ⊗_R K ⟶ S ⊗_R L` for every `f : R →+* S`. -/
+/-- *Extension of scalars preserves quasi-isomorphisms of bounded-above flat complexes.* A
+quasi-isomorphism $`\varphi : K \longrightarrow L` between bounded-above complexes of flat
+{lean}`R`-modules induces a quasi-isomorphism $`S \otimes_R K \longrightarrow S \otimes_R L` for
+every {lean}`f : R →+* S`. -/
 theorem quasiIso_mapHomologicalComplex_extendScalars_map
     {K L : CochainComplex (ModuleCat.{u} R) ℤ} (φ : K ⟶ L) [QuasiIso φ] (n : ℤ)
     [K.IsStrictlyLE n] [L.IsStrictlyLE n] (hK : ∀ i, Module.Flat R (K.X i))
@@ -162,9 +170,10 @@ theorem quasiIso_mapHomologicalComplex_extendScalars_map
   rw [quasiIso_iff_acyclic_mappingCone]
   exact fun i ↦ (hFD i).of_iso (mappingCone.mapHomologicalComplexIso φ _)
 
-/-- **Flatness of the bottom term of a quasi-isomorphism of bounded flat complexes.** Let
-`ψ : P ⟶ K` be a quasi-isomorphism of bounded-above complexes of modules concentrated in degrees
-`≥ a`. If `K` is flat and `P` is flat in degrees `> a`, then `P` is flat in degree `a` as well. -/
+/-- *Flatness of the bottom term of a quasi-isomorphism of bounded flat complexes.* Let
+$`\psi : P \longrightarrow K` be a quasi-isomorphism of bounded-above complexes of modules
+concentrated in degrees $`\ge a`. If {lean}`K` is flat and {lean}`P` is flat in degrees $`> a`, then
+{lean}`P` is flat in degree {lean}`a` as well. -/
 theorem flat_X_of_quasiIso {P K : CochainComplex (ModuleCat.{u} R) ℤ} (ψ : P ⟶ K) [QuasiIso ψ]
     (a n : ℤ) [P.IsStrictlyGE a] [K.IsStrictlyGE a] [P.IsStrictlyLE n] [K.IsStrictlyLE n]
     (hP : ∀ i, a < i → Module.Flat R (P.X i)) (hK : ∀ i, Module.Flat R (K.X i)) :
@@ -188,12 +197,13 @@ theorem flat_X_of_quasiIso {P K : CochainComplex (ModuleCat.{u} R) ℤ} (ψ : P 
     ((mappingCone.fst ψ).val.v (a - 1) a (by lia)).hom
     (by rw [← ModuleCat.hom_comp, mappingCone.inl_v_fst_v, ModuleCat.hom_id])
 
-/-- **Finite projective models of bounded flat complexes** (Mumford). Let `R` be a Noetherian ring
-and `K` a complex of flat `R`-modules concentrated in degrees `[a, b]` whose cohomology is finitely
-generated. Then there is a quasi-isomorphism `ψ : P ⟶ K` from a complex `P` of finitely generated
-projective `R`-modules, also concentrated in degrees `[a, b]`, which remains a quasi-isomorphism
-after extension of scalars along every `f : R →+* S`. In particular the cohomology of every base
-change `S ⊗_R K` is that of `S ⊗_R P`. -/
+/-- *Finite projective models of bounded flat complexes* (Mumford). Let {lean}`R` be a Noetherian
+ring and {lean}`K` a complex of flat {lean}`R`-modules concentrated in degrees $`[a, b]` whose
+cohomology is finitely generated. Then there is a quasi-isomorphism $`\psi : P \longrightarrow K`
+from a complex $`P` of finitely generated projective {lean}`R`-modules, also concentrated in degrees
+$`[a, b]`, which remains a quasi-isomorphism after extension of scalars along every $`f`, a ring
+homomorphism from $`R` to $`S`,. In particular the cohomology of every base change $`S \otimes_R K`
+is that of $`S \otimes_R P`. -/
 theorem exists_quasiIso_finite_projective [IsNoetherianRing R]
     (K : CochainComplex (ModuleCat.{u} R) ℤ) (a b : ℤ) [K.IsStrictlyGE a] [K.IsStrictlyLE b]
     (hflat : ∀ i, Module.Flat R (K.X i)) (hK : ∀ i, Module.Finite R (K.homology i)) :

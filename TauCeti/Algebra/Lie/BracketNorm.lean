@@ -12,44 +12,50 @@ public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.LinearAlgebra.QuadraticForm.Prod
 import TauCeti.Analysis.InnerProductSpace.Spectral.Relative
 import TauCeti.LinearAlgebra.QuadraticForm.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The norm of the Lie bracket
 
-Let `L` be a finite-dimensional real Lie algebra with a positive definite quadratic form `Q`, the
-squared norm `|X|² = Q X` of an inner product on `L`. The bracket is a bilinear map `L × L → L`,
-and its norm
+Let $`L` be a finite-dimensional real Lie algebra with a positive definite quadratic form $`Q`, the
+squared norm $`|X|^2 = Q(X)` of an inner product on $`L`. The bracket is a bilinear map
+$`L \times L \to L`, and its norm
 
-`γ₀(L, Q) = max {|⁅X, Y⁆| : |X| ≤ 1, |Y| ≤ 1}`
+$`\gamma_0(L, Q) = \max \{|[X, Y]| : |X| \le 1, |Y| \le 1\}`
 
-(`QuadraticMap.lieBracketNorm`) is the best constant in `|⁅X, Y⁆| ≤ γ₀ |X| |Y|`. For the Lie
-algebra `𝔤` of a compact structure group with an `Ad`-invariant inner product it is the
-structure constant of Yang–Mills theory: it governs the cubic curvature terms of the
-Weitzenböck formulas, and the energy gap and ground state energy of harmonic Yang–Mills
-connections on `ℝ⁴` are stated in terms of it.
+({forward}`QuadraticMap.lieBracketNorm`) is the best constant in $`|[X, Y]| \le \gamma_0 |X| |Y|`.
+For the Lie algebra $`\mathfrak{g}` of a compact structure group with an
+$`\operatorname{Ad}`-invariant inner product it is the structure constant of Yang–Mills theory: it
+governs the cubic curvature terms of the Weitzenböck formulas, and the energy gap and ground state
+energy of harmonic Yang–Mills connections on $`\mathbb{R}^4` are stated in terms of it.
 
-The maximum is attained, and `γ₀` is the least `C ≥ 0` with `|⁅X, Y⁆| ≤ C |X| |Y|`; for
-`L ≠ 0` it is the supremum of `|⁅X, Y⁆| / (|X| |Y|)` over nonzero `X`, `Y`. It scales as
-`γ₀(L, c Q) = c^{-1/2} γ₀(L, Q)` for `c > 0`, vanishes exactly when `L` is abelian, is invariant
-under Lie algebra isomorphisms, does not increase along Lie algebra homomorphisms into `L`, and
-for the orthogonal sum `Q₁ ⊕ Q₂` on a product `L₁ × L₂` it is the larger of the two constants.
+The maximum is attained, and $`\gamma_0` is the least $`C \ge 0` with $`|[X, Y]| \le C |X| |Y|`; for
+$`L \ne 0` it is the supremum of $`|[X, Y]| / (|X| |Y|)` over nonzero $`X`, $`Y`. It scales as
+$`\gamma_0(L, c Q) = c^{-1/2} \gamma_0(L, Q)` for $`c > 0`, vanishes exactly when $`L` is abelian,
+is invariant under Lie algebra isomorphisms, does not increase along Lie algebra homomorphisms into
+$`L`, and for the orthogonal sum $`Q_1 \oplus Q_2` on a product $`L_1 \times L_2` it is the larger
+of the two constants.
 
 ## Main definitions
 
-* `QuadraticMap.lieBracketNorm`: the norm `γ₀(L, Q)` of the Lie bracket.
+* {forward}`QuadraticMap.lieBracketNorm`: the norm $`\gamma_0(L, Q)` of the Lie bracket.
 
 ## Main results
 
-* `QuadraticMap.exists_sqrt_apply_lie_eq_lieBracketNorm`: the maximum is attained.
-* `QuadraticMap.sqrt_apply_lie_le`: `|⁅X, Y⁆| ≤ γ₀ |X| |Y|`, and
-  `QuadraticMap.isLeast_lieBracketNorm`: `γ₀` is the least such constant.
-* `QuadraticMap.lieBracketNorm_eq_sSup_div`: `γ₀` is the supremum of the ratios
-  `|⁅X, Y⁆| / (|X| |Y|)` over nonzero pairs.
-* `QuadraticMap.lieBracketNorm_smul`: `γ₀(L, c Q) = c^{-1/2} γ₀(L, Q)`.
-* `QuadraticMap.lieBracketNorm_eq_zero_iff`: `γ₀ = 0` exactly when `L` is abelian.
-* `QuadraticMap.lieBracketNorm_comp_lieEquiv` and `QuadraticMap.lieBracketNorm_comp_le`:
-  invariance under Lie algebra isomorphisms and monotonicity along Lie algebra homomorphisms.
-* `QuadraticMap.lieBracketNorm_prod`: `γ₀(L₁ × L₂, Q₁ ⊕ Q₂) = max (γ₀(L₁, Q₁)) (γ₀(L₂, Q₂))`.
+* {forward}`QuadraticMap.exists_sqrt_apply_lie_eq_lieBracketNorm`: the maximum is attained.
+* {forward}`QuadraticMap.sqrt_apply_lie_le`: $`|[X, Y]| \le \gamma_0 |X| |Y|`, and
+  {forward}`QuadraticMap.isLeast_lieBracketNorm`: $`\gamma_0` is the least such constant.
+* {forward}`QuadraticMap.lieBracketNorm_eq_sSup_div`: $`\gamma_0` is the supremum of the ratios
+  $`|[X, Y]| / (|X| |Y|)` over nonzero pairs.
+* {forward}`QuadraticMap.lieBracketNorm_smul`: $`\gamma_0(L, c Q) = c^{-1/2} \gamma_0(L, Q)`.
+* {forward}`QuadraticMap.lieBracketNorm_eq_zero_iff`: $`\gamma_0 = 0` exactly when $`L` is abelian.
+* {forward}`QuadraticMap.lieBracketNorm_comp_lieEquiv` and
+  {forward}`QuadraticMap.lieBracketNorm_comp_le`: invariance under Lie algebra isomorphisms and
+  monotonicity along Lie algebra homomorphisms.
+* {forward}`QuadraticMap.lieBracketNorm_prod`:
+  $`\gamma_0(L_1 \times L_2, Q_1 \oplus Q_2) = \max (\gamma_0(L_1, Q_1)) (\gamma_0(L_2, Q_2))`.
 
 ## References
 
@@ -70,15 +76,17 @@ namespace QuadraticMap
 variable {L L' : Type*} [LieRing L] [LieAlgebra ℝ L] [LieRing L'] [LieAlgebra ℝ L']
   (Q : QuadraticForm ℝ L)
 
-/-- The **norm of the Lie bracket** `γ₀(L, Q)` for a quadratic form `Q` on a real Lie algebra
-`L`, read as the squared norm `|X|² = Q X`: the supremum of `|⁅X, Y⁆|` over `|X| ≤ 1` and
-`|Y| ≤ 1`. For `Q` positive definite and `L` finite-dimensional this supremum is attained
-(`QuadraticMap.exists_sqrt_apply_lie_eq_lieBracketNorm`), and it is the least constant in
-`|⁅X, Y⁆| ≤ γ₀ |X| |Y|` (`QuadraticMap.isLeast_lieBracketNorm`). -/
+/-- The *norm of the Lie bracket* $`\gamma_0(L, Q)` for a quadratic form {lean}`Q` on a real Lie
+algebra {lean}`L`, read as the squared norm $`|X|^2 = Q(X)`: the supremum of $`|[X, Y]|` over
+$`|X| \le 1` and $`|Y| \le 1`. For {lean}`Q` positive definite and {lean}`L` finite-dimensional this
+supremum is attained ({forward}`QuadraticMap.exists_sqrt_apply_lie_eq_lieBracketNorm`), and it is
+the least constant in $`|[X, Y]| \le \gamma_0 |X| |Y|`
+({forward}`QuadraticMap.isLeast_lieBracketNorm`). -/
 def lieBracketNorm : ℝ :=
   sSup ((fun p : L × L ↦ √(Q ⁅p.1, p.2⁆)) '' {p | Q p.1 ≤ 1 ∧ Q p.2 ≤ 1})
 
-/-- The norm of the Lie bracket is the supremum of `|⁅X, Y⁆|` over `|X| ≤ 1` and `|Y| ≤ 1`. -/
+/-- The norm of the Lie bracket is the supremum of $`|[X, Y]|` over $`|X| \le 1` and $`|Y| \le 1`.
+-/
 theorem lieBracketNorm_def :
     Q.lieBracketNorm = sSup ((fun p : L × L ↦ √(Q ⁅p.1, p.2⁆)) '' {p | Q p.1 ≤ 1 ∧ Q p.2 ≤ 1}) :=
   (rfl)
@@ -89,7 +97,7 @@ variable {Q}
 theorem lieBracketNorm_nonneg (Q : QuadraticForm ℝ L) : 0 ≤ Q.lieBracketNorm :=
   Real.sSup_nonneg (by rintro _ ⟨p, -, rfl⟩; exact Real.sqrt_nonneg _)
 
-/-- Any `C ≥ 0` with `|⁅X, Y⁆| ≤ C |X| |Y|` for all `X`, `Y` bounds the norm of the Lie
+/-- Any $`C \ge 0` with $`|[X, Y]| \le C |X| |Y|` for all $`X`, $`Y` bounds the norm of the Lie
 bracket. -/
 theorem lieBracketNorm_le_of_forall_le {C : ℝ} (hC : 0 ≤ C)
     (h : ∀ X Y, √(Q ⁅X, Y⁆) ≤ C * √(Q X) * √(Q Y)) : Q.lieBracketNorm ≤ C := by
@@ -99,8 +107,9 @@ theorem lieBracketNorm_le_of_forall_le {C : ℝ} (hC : 0 ≤ C)
     _ ≤ C * 1 * 1 := by gcongr <;> exact Real.sqrt_le_one.mpr ‹_›
     _ = C := by ring
 
-/-- The squared form of `QuadraticMap.lieBracketNorm_le_of_forall_le`: for `Q` nonnegative, any
-`C ≥ 0` with `Q ⁅X, Y⁆ ≤ C² Q X Q Y` for all `X`, `Y` bounds the norm of the Lie bracket. -/
+/-- The squared form of {name}`QuadraticMap.lieBracketNorm_le_of_forall_le`: for {lean}`Q`
+nonnegative, any $`C \ge 0` with $`Q([X, Y]) \le C^2 Q(X) Q(Y)` for all $`X`, $`Y` bounds the norm
+of the Lie bracket. -/
 theorem lieBracketNorm_le_of_forall_apply_le (hQ : ∀ X, 0 ≤ Q X) {C : ℝ} (hC : 0 ≤ C)
     (h : ∀ X Y, Q ⁅X, Y⁆ ≤ C ^ 2 * Q X * Q Y) : Q.lieBracketNorm ≤ C := by
   refine lieBracketNorm_le_of_forall_le hC fun X Y ↦ ?_
@@ -130,7 +139,8 @@ theorem lieBracketNorm_comp_lieEquiv (e : L' ≃ₗ⁅ℝ⁆ L) :
     exact ⟨(e.symm X, e.symm Y), ⟨by simpa using hX, by simpa using hY⟩,
       by simp [LieEquiv.map_lie]⟩
 
-/-- **Scaling of the norm of the Lie bracket**: `γ₀(L, c Q) = c^{-1/2} γ₀(L, Q)` for `c > 0`. -/
+/-- *Scaling of the norm of the Lie bracket*: $`\gamma_0(L, c Q) = c^{-1/2} \gamma_0(L, Q)` for
+$`c > 0`. -/
 theorem lieBracketNorm_smul (Q : QuadraticForm ℝ L) {c : ℝ} (hc : 0 < c) :
     (c • Q).lieBracketNorm = (√c)⁻¹ * Q.lieBracketNorm := by
   have hs : 0 < √c := Real.sqrt_pos.mpr hc
@@ -159,7 +169,7 @@ theorem lieBracketNorm_smul (Q : QuadraticForm ℝ L) {c : ℝ} (hc : 0 < c) :
 variable [FiniteDimensional ℝ L]
 
 /-- On a finite-dimensional real Lie algebra with a positive definite quadratic form, the set of
-values `|⁅X, Y⁆|` over `|X| ≤ 1`, `|Y| ≤ 1` has a greatest element. -/
+values $`|[X, Y]|` over $`|X| \le 1`, $`|Y| \le 1` has a greatest element. -/
 private theorem exists_isGreatest (hQ : Q.PosDef) :
     ∃ X Y, Q X ≤ 1 ∧ Q Y ≤ 1 ∧
       IsGreatest ((fun p : L × L ↦ √(Q ⁅p.1, p.2⁆)) '' {p | Q p.1 ≤ 1 ∧ Q p.2 ≤ 1})
@@ -202,21 +212,21 @@ private theorem exists_isGreatest (hQ : Q.PosDef) :
   rw [hf, hf]
   exact h
 
-/-- **The norm of the Lie bracket is attained**: for `Q` positive definite on a
-finite-dimensional real Lie algebra there are `X`, `Y` with `|X| ≤ 1`, `|Y| ≤ 1` and
-`|⁅X, Y⁆| = γ₀`. -/
+/-- *The norm of the Lie bracket is attained*: for {lean}`Q` positive definite on a
+finite-dimensional real Lie algebra there are $`X`, $`Y` with $`|X| \le 1`, $`|Y| \le 1` and
+$`|[X, Y]| = \gamma_0`. -/
 theorem exists_sqrt_apply_lie_eq_lieBracketNorm (hQ : Q.PosDef) :
     ∃ X Y, Q X ≤ 1 ∧ Q Y ≤ 1 ∧ √(Q ⁅X, Y⁆) = Q.lieBracketNorm := by
   obtain ⟨X, Y, hX, hY, h⟩ := exists_isGreatest hQ
   exact ⟨X, Y, hX, hY, h.csSup_eq.symm⟩
 
-/-- For `|X| ≤ 1` and `|Y| ≤ 1`, `|⁅X, Y⁆| ≤ γ₀`. -/
+/-- For $`|X| \le 1` and $`|Y| \le 1`, $`|[X, Y]| \le \gamma_0`. -/
 theorem sqrt_apply_lie_le_lieBracketNorm (hQ : Q.PosDef) {X Y : L} (hX : Q X ≤ 1)
     (hY : Q Y ≤ 1) : √(Q ⁅X, Y⁆) ≤ Q.lieBracketNorm := by
   obtain ⟨_, _, _, _, h⟩ := exists_isGreatest hQ
   exact (h.2 ⟨(X, Y), ⟨hX, hY⟩, rfl⟩).trans_eq h.csSup_eq.symm
 
-/-- **The bracket bound** `|⁅X, Y⁆| ≤ γ₀ |X| |Y|`. -/
+/-- *The bracket bound* $`|[X, Y]| \le \gamma_0 |X| |Y|`. -/
 theorem sqrt_apply_lie_le (hQ : Q.PosDef) (X Y : L) :
     √(Q ⁅X, Y⁆) ≤ Q.lieBracketNorm * √(Q X) * √(Q Y) := by
   rcases eq_or_ne X 0 with rfl | hX
@@ -236,22 +246,22 @@ theorem sqrt_apply_lie_le (hQ : Q.PosDef) (X Y : L) :
     _ ≤ √(Q X) * √(Q Y) * Q.lieBracketNorm := by gcongr
     _ = Q.lieBracketNorm * √(Q X) * √(Q Y) := by ring
 
-/-- The squared form of the bracket bound, `|⁅X, Y⁆|² ≤ γ₀² |X|² |Y|²`. -/
+/-- The squared form of the bracket bound, $`|[X, Y]|^2 \le \gamma_0^2 |X|^2 |Y|^2`. -/
 theorem apply_lie_le (hQ : Q.PosDef) (X Y : L) :
     Q ⁅X, Y⁆ ≤ Q.lieBracketNorm ^ 2 * Q X * Q Y := by
   have h := pow_le_pow_left₀ (Real.sqrt_nonneg _) (sqrt_apply_lie_le hQ X Y) 2
   rwa [mul_pow, mul_pow, Real.sq_sqrt (hQ.nonneg _), Real.sq_sqrt (hQ.nonneg _),
     Real.sq_sqrt (hQ.nonneg _)] at h
 
-/-- **The norm of the Lie bracket is the best constant**: it is the least `C ≥ 0` with
-`|⁅X, Y⁆| ≤ C |X| |Y|` for all `X`, `Y`. -/
+/-- *The norm of the Lie bracket is the best constant*: it is the least $`C \ge 0` with
+$`|[X, Y]| \le C |X| |Y|` for all $`X`, $`Y`. -/
 theorem isLeast_lieBracketNorm (hQ : Q.PosDef) :
     IsLeast {C | 0 ≤ C ∧ ∀ X Y, √(Q ⁅X, Y⁆) ≤ C * √(Q X) * √(Q Y)} Q.lieBracketNorm :=
   ⟨⟨lieBracketNorm_nonneg Q, sqrt_apply_lie_le hQ⟩,
     fun _ hC ↦ lieBracketNorm_le_of_forall_le hC.1 hC.2⟩
 
-/-- The norm of the Lie bracket is the supremum of the ratios `|⁅X, Y⁆| / (|X| |Y|)` over
-nonzero `X` and `Y` (both sides vanish on the zero Lie algebra). -/
+/-- The norm of the Lie bracket is the supremum of the ratios $`|[X, Y]| / (|X| |Y|)` over
+nonzero $`X` and $`Y` (both sides vanish on the zero Lie algebra). -/
 theorem lieBracketNorm_eq_sSup_div (hQ : Q.PosDef) :
     Q.lieBracketNorm = sSup ((fun p : L × L ↦ √(Q ⁅p.1, p.2⁆) / (√(Q p.1) * √(Q p.2))) ''
       {p | p.1 ≠ 0 ∧ p.2 ≠ 0}) := by
@@ -277,7 +287,7 @@ theorem lieBracketNorm_eq_sSup_div (hQ : Q.PosDef) :
     exact (mul_le_mul (Real.sqrt_le_one.mpr hX) (Real.sqrt_le_one.mpr hY) (Real.sqrt_nonneg _)
       zero_le_one).trans_eq (one_mul 1)
 
-/-- **The norm of the Lie bracket vanishes exactly on abelian Lie algebras.** -/
+/-- *The norm of the Lie bracket vanishes exactly on abelian Lie algebras.* -/
 theorem lieBracketNorm_eq_zero_iff (hQ : Q.PosDef) : Q.lieBracketNorm = 0 ↔ IsLieAbelian L := by
   refine ⟨fun h ↦ ⟨fun X Y ↦ hQ.anisotropic _ ?_⟩, fun _ ↦ lieBracketNorm_of_isLieAbelian Q⟩
   have := apply_lie_le hQ X Y
@@ -289,7 +299,7 @@ theorem lieBracketNorm_pos_iff (hQ : Q.PosDef) : 0 < Q.lieBracketNorm ↔ ¬IsLi
   rw [← lieBracketNorm_eq_zero_iff hQ, (lieBracketNorm_nonneg Q).lt_iff_ne', ne_eq]
 
 /-- The norm of the Lie bracket does not increase under pullback along a Lie algebra
-homomorphism: `γ₀(L', Q ∘ f) ≤ γ₀(L, Q)`. -/
+homomorphism: $`\gamma_0(L', Q \circ f) \le \gamma_0(L, Q)`. -/
 theorem lieBracketNorm_comp_le (hQ : Q.PosDef) (f : L' →ₗ⁅ℝ⁆ L) :
     (Q.comp (f : L' →ₗ[ℝ] L)).lieBracketNorm ≤ Q.lieBracketNorm :=
   lieBracketNorm_le_of_forall_le (lieBracketNorm_nonneg Q) fun X Y ↦ by
@@ -298,7 +308,7 @@ theorem lieBracketNorm_comp_le (hQ : Q.PosDef) (f : L' →ₗ⁅ℝ⁆ L) :
 variable {L₁ L₂ : Type*} [LieRing L₁] [LieAlgebra ℝ L₁] [LieRing L₂] [LieAlgebra ℝ L₂]
   [FiniteDimensional ℝ L₁] [FiniteDimensional ℝ L₂]
 
-/-- **The norm of the Lie bracket of a product** with the orthogonal sum `Q₁ ⊕ Q₂` of positive
+/-- *The norm of the Lie bracket of a product* with the orthogonal sum $`Q_1 \oplus Q_2` of positive
 definite quadratic forms is the larger of the two norms. -/
 theorem lieBracketNorm_prod {Q₁ : QuadraticForm ℝ L₁} {Q₂ : QuadraticForm ℝ L₂} (hQ₁ : Q₁.PosDef)
     (hQ₂ : Q₂.PosDef) :

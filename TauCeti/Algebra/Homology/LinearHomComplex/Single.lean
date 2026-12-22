@@ -12,59 +12,67 @@ public import TauCeti.Algebra.Homology.Embedding.Regrade
 public import TauCeti.Algebra.Homology.ModuleCat.Basic
 public import TauCeti.Algebra.Homology.UniversalCoefficient.Basic
 public import TauCeti.Algebra.Ring.NegOnePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hom complex into an object placed in degree zero
 
-Let `K` be a cochain complex indexed by `ℤ` in a `k`-linear abelian category `C`, and let `Y : C`.
-The `k`-linear Hom complex `Hom(K, Y[0])` (`CochainComplex.linearHomComplex`) into the complex `Y`
-concentrated in degree zero is the dual complex of `K` with coefficients in `Y`: in degree `i` its
-term is the module of morphisms `K⁻ⁱ ⟶ Y` (`HomComplex.Cochain.toSingleEquiv`), and its
-differential is `f ↦ (-1)^(i+1) f ∘ d`. For `C = ModuleCat R` and `Y = R` this is the dual of a
-complex of `R`-modules, reversing cochain degrees.
+Let $`K` be a cochain complex indexed by $`\mathbb{Z}` in a $`k`-linear abelian category $`C`, and
+let $`Y : C`. The $`k`-linear Hom complex $`\operatorname{Hom}(K, Y[0])`
+({name}`CochainComplex.linearHomComplex`) into the complex $`Y` concentrated in degree zero is the
+dual complex of $`K` with coefficients in $`Y`: in degree $`i` its term is the module of morphisms
+$`K^{-i} \longrightarrow Y`
+({name (full := CochainComplex.HomComplex.Cochain.toSingleEquiv)}`HomComplex.Cochain.toSingleEquiv`),
+and its differential is $`f \mapsto (-1)^{i+1} f \circ d`. For $`C = \operatorname{ModuleCat}(R)`
+and $`Y = R` this is the dual of a complex of $`R`-modules, reversing cochain degrees.
 
-Reading `K` as the chain complex `K⁻` with `K⁻ᵢ = K⁻ⁱ` (the restriction along `n ↦ -n`, as in
-Mathlib's `ChainComplex.cochainComplexEquivalence`), the dual complex is isomorphic to the linear
-Yoneda complex `Hom(K⁻, Y)` (`ChainComplex.linearYonedaObj`), whose differential has no sign. The
-isomorphism `CochainComplex.linearHomComplexSingleIso` multiplies by `(-1)^(i(i+1)/2)` in degree
-`i`. Through it, the Kronecker map and the universal coefficient sequence of chain complexes
-(`TauCeti.Algebra.Homology.Kronecker` and `TauCeti.Algebra.Homology.UniversalCoefficient.Basic`)
-give the universal coefficient sequence of the dual complex,
+Reading $`K` as the chain complex $`K^-` with $`K^-_i = K^{-i}` (the restriction along
+$`n \mapsto -n`, as in Mathlib's {name}`ChainComplex.cochainComplexEquivalence`), the dual complex
+is isomorphic to the linear Yoneda complex $`\operatorname{Hom}(K^-, Y)`
+({name}`ChainComplex.linearYonedaObj`), whose differential has no sign. The isomorphism
+{forward}`CochainComplex.linearHomComplexSingleIso` multiplies by $`(-1)^{i(i+1)/2}` in degree $`i`.
+Through it, the Kronecker map and the universal coefficient sequence of chain complexes
+({module}`TauCeti.Algebra.Homology.Kronecker` and
+{module}`TauCeti.Algebra.Homology.UniversalCoefficient.Basic`) give the universal coefficient
+sequence of the dual complex,
 
-`0 ⟶ Ext¹(H¹⁻ⁱ(K), Y) ⟶ Hⁱ(Hom(K, Y[0])) ⟶ (H⁻ⁱ(K) ⟶ Y) ⟶ 0`,
+$`0 \longrightarrow \operatorname{Ext}^1(H^{1-i}(K), Y) \longrightarrow H^i(\operatorname{Hom}(K, Y[0])) \longrightarrow (H^{-i}(K) \longrightarrow Y) \longrightarrow 0`,
 
-exact when the cocycles of `K` in degrees `1 - i` and `-i` split off and those in degree `1 - i`
-are projective, for instance for a complex of free abelian groups. For an injective object `Y`,
-such as a field over itself, the Kronecker map is an isomorphism in every degree: the cohomology
-of the dual complex is the dual of the cohomology. The sign is corrected in the Kronecker map
-`CochainComplex.linearHomComplexSingleKronecker`, which evaluates a cocycle on cocycles of `K`
-without any sign (`CochainComplex.homologyπ_linearHomComplexSingleKronecker`).
+exact when the cocycles of $`K` in degrees $`1 - i` and $`-i` split off and those in degree $`1 - i`
+are projective, for instance for a complex of free abelian groups. For an injective object $`Y`,
+such as a field over itself, the Kronecker map is an isomorphism in every degree: the cohomology of
+the dual complex is the dual of the cohomology. The sign is corrected in the Kronecker map
+{forward}`CochainComplex.linearHomComplexSingleKronecker`, which evaluates a cocycle on cocycles of
+$`K` without any sign ({forward}`CochainComplex.homologyπ_linearHomComplexSingleKronecker`).
 
 ## Main definitions and results
 
-* `CochainComplex.linearHomComplexSingleIso`: the isomorphism `Hom(K, Y[0]) ≅ Hom(K⁻, Y)`.
-  The cycles and homology of `K⁻` are compared with those of `K` by
-  `CochainComplex.restrictionDownIntUpIntCyclesIso` and
-  `CochainComplex.restrictionDownIntUpIntHomologyIso`.
-* `CochainComplex.linearHomComplexSingleKronecker`: the Kronecker map
-  `Hⁱ(Hom(K, Y[0])) →ₗ[k] (H⁻ⁱ(K) ⟶ Y)`, characterized by
-  `CochainComplex.homologyπ_linearHomComplexSingleKronecker`.
-* `CochainComplex.linearHomComplexSingleKronecker_bijective` and
-  `CochainComplex.linearHomComplexSingleKroneckerEquiv`: the Kronecker map is bijective for an
-  injective object `Y`.
-* `CochainComplex.linearHomComplexSingleKronecker_surjective`: it is surjective when the cocycles
-  of `K` split off in degree `-i`.
-* `CochainComplex.linearHomComplexSingleExtToHomology` (characterized by
-  `CochainComplex.linearHomComplexSingleExtToHomology_extClass_comp_mk₀`),
-  `CochainComplex.linearHomComplexSingleExtToHomology_injective` and
-  `CochainComplex.exact_linearHomComplexSingleExtToHomology_linearHomComplexSingleKronecker`: the
-  `Ext¹` term of the universal coefficient sequence, and exactness at its first two places.
+* {forward}`CochainComplex.linearHomComplexSingleIso`: the isomorphism
+  $`\operatorname{Hom}(K, Y[0]) \cong \operatorname{Hom}(K^-, Y)`. The cycles and homology of $`K^-`
+  are compared with those of $`K` by {name}`CochainComplex.restrictionDownIntUpIntCyclesIso` and
+  {name}`CochainComplex.restrictionDownIntUpIntHomologyIso`.
+* {forward}`CochainComplex.linearHomComplexSingleKronecker`: the Kronecker map
+  $`H^i(\operatorname{Hom}(K, Y[0])) \to_{k} (H^{-i}(K) \longrightarrow Y)`, characterized by
+  {forward}`CochainComplex.homologyπ_linearHomComplexSingleKronecker`.
+* {forward}`CochainComplex.linearHomComplexSingleKronecker_bijective` and
+  {forward}`CochainComplex.linearHomComplexSingleKroneckerEquiv`: the Kronecker map is bijective for
+  an injective object $`Y`.
+* {forward}`CochainComplex.linearHomComplexSingleKronecker_surjective`: it is surjective when the
+  cocycles of $`K` split off in degree $`-i`.
+* {forward}`CochainComplex.linearHomComplexSingleExtToHomology` (characterized by
+  {forward}`CochainComplex.linearHomComplexSingleExtToHomology_extClass_comp_mk₀`),
+  {forward}`CochainComplex.linearHomComplexSingleExtToHomology_injective` and
+  {forward}`CochainComplex.exact_linearHomComplexSingleExtToHomology_linearHomComplexSingleKronecker`:
+  the $`\operatorname{Ext}^1` term of the universal coefficient sequence, and exactness at its first
+  two places.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.1, Theorem 3.2.
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge Studies in Advanced
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge Studies in Advanced
   Mathematics 38, Cambridge University Press (1994), Theorem 3.6.5.
 -/
 
@@ -84,9 +92,9 @@ section Preadditive
 
 variable [Preadditive C] [HasZeroObject C] (K : CochainComplex C ℤ) (Y : C)
 
-/-- Precomposing the morphism `(K.restriction e).X i ⟶ Y` of a cochain to `Y[q]` with the
-identification `K.X p ≅ (K.restriction e).X i` gives the morphism `K.X p ⟶ Y` of the same
-cochain. -/
+/-- Precomposing the morphism {lean}`(K.restriction e).X i ⟶ Y` of a cochain to $`Y[q]` with the
+identification {lean}`K.X p ≅ (K.restriction e).X i` gives the morphism {lean}`K.X p ⟶ Y` of the
+same cochain. -/
 lemma HomComplex.Cochain.restrictionXIso_inv_comp_toSingleEquiv {ι : Type*}
     {c : ComplexShape ι} (e : c.Embedding (ComplexShape.up ℤ)) [e.IsRelIff] {i : ι} {p n q : ℤ}
     (hi : e.f i = p) (h : p + n = q) (h' : e.f i + n = q)
@@ -105,31 +113,32 @@ section Ring
 
 variable {k : Type*} [Ring k] [Linear k C] (K : CochainComplex C ℤ) (Y : C)
 
-/-- The sign `(-1)^(i(i+1)/2)` relating the two differentials. -/
+/-- The sign $`(-1)^{i(i+1)/2}` relating the two differentials. -/
 private def homSingleSign (i : ℤ) : ℤˣ := (i * (i + 1) / 2).negOnePow
 
-/-- The index of `K⁻ᵢ = K⁻ⁱ` and the degree `i` add up to zero. -/
+/-- The index of $`K^-_i = K^{-i}` and the degree {lean}`i` add up to zero. -/
 private lemma embeddingDownIntUpInt_f_add_self (i : ℤ) :
     ComplexShape.embeddingDownIntUpInt.f i + i = 0 := by
   simp
 
 variable (k) in
-/-- In degree `i`, a cochain of degree `i` from `K` to `Y` placed in degree `0` is a morphism
-`K⁻ⁱ ⟶ Y`, here twisted by the sign `(-1)^(i(i+1)/2)`. -/
+/-- In degree {lean}`i`, a cochain of degree {lean}`i` from {lean}`K` to {lean}`Y` placed in degree
+$`0` is a morphism $`K^{-i} \longrightarrow Y`, here twisted by the sign $`(-1)^{i(i+1)/2}`. -/
 private def homSingleXEquiv (i : ℤ) :
     Cochain K ((singleFunctor C 0).obj Y) i ≃ₗ[k]
       ((K.restriction ComplexShape.embeddingDownIntUpInt).X i ⟶ Y) :=
   (Cochain.toSingleLinearEquiv (embeddingDownIntUpInt_f_add_self i)).trans
     (DistribMulAction.toLinearEquiv k _ (homSingleSign i))
 
-/-- `CochainComplex.homSingleXEquiv` is `HomComplex.Cochain.toSingleEquiv` twisted by the sign. -/
+/-- {name}`CochainComplex.homSingleXEquiv` is {name}`HomComplex.Cochain.toSingleEquiv` twisted by
+the sign. -/
 private lemma homSingleXEquiv_apply (i : ℤ) (α : Cochain K ((singleFunctor C 0).obj Y) i) :
     homSingleXEquiv k K Y i α =
       homSingleSign i • Cochain.toSingleEquiv (embeddingDownIntUpInt_f_add_self i) α := by
   simp [homSingleXEquiv]
 
-/-- The inverse of `CochainComplex.homSingleXEquiv` is `HomComplex.Cochain.toSingleMk` twisted by
-the sign. -/
+/-- The inverse of {name}`CochainComplex.homSingleXEquiv` is {name}`HomComplex.Cochain.toSingleMk`
+twisted by the sign. -/
 private lemma homSingleXEquiv_symm_apply (i : ℤ)
     (f : (K.restriction ComplexShape.embeddingDownIntUpInt).X i ⟶ Y) :
     (homSingleXEquiv k K Y i).symm f =
@@ -138,14 +147,14 @@ private lemma homSingleXEquiv_symm_apply (i : ℤ)
     Cochain.toSingleMk_smul]
 
 variable (k) in
-/-- `CochainComplex.homSingleXEquiv` as an isomorphism between the terms of degree `i` of the two
-complexes. -/
+/-- {name}`CochainComplex.homSingleXEquiv` as an isomorphism between the terms of degree {lean}`i`
+of the two complexes. -/
 private def homSingleXIso (i : ℤ) :
     (linearHomComplex k K ((singleFunctor C 0).obj Y)).X i ≅
       (ChainComplex.linearYonedaObj (K.restriction ComplexShape.embeddingDownIntUpInt) k Y).X i :=
   (homSingleXEquiv k K Y i).toModuleIso
 
-/-- The isomorphisms `CochainComplex.homSingleXIso` commute with the differentials. -/
+/-- The isomorphisms {name}`CochainComplex.homSingleXIso` commute with the differentials. -/
 private lemma homSingle_comm (i : ℤ) (α : Cochain K ((singleFunctor C 0).obj Y) i) :
     (K.restriction ComplexShape.embeddingDownIntUpInt).d (i + 1) i ≫
         (homSingleSign i • Cochain.toSingleEquiv (embeddingDownIntUpInt_f_add_self i) α) =
@@ -157,13 +166,15 @@ private lemma homSingle_comm (i : ℤ) (α : Cochain K ((singleFunctor C 0).obj 
   simp [homSingleSign, Int.negOnePow_mul_succ_div_two_succ, smul_smul, mul_right_comm]
 
 variable (k) in
-/-- **The Hom complex into an object placed in degree zero is its linear Yoneda complex.** The
-`k`-linear Hom complex from a cochain complex `K` indexed by `ℤ` to the single complex `Y[0]` is
-isomorphic to `Hom(K⁻, Y)` (`ChainComplex.linearYonedaObj`), where `K⁻` is the chain complex with
-`K⁻ᵢ = K⁻ⁱ` (the restriction of `K` along `n ↦ -n`). In degree `i` both terms are the morphisms
-`K⁻ⁱ ⟶ Y`; the Hom complex has differential `f ↦ (-1)^(i+1) f ∘ d`, whereas the linear Yoneda
-complex has differential `f ↦ f ∘ d`, so the isomorphism multiplies by `(-1)^(i(i+1)/2)` in
-degree `i` (`CochainComplex.linearHomComplexSingleIso_hom_f_apply`). -/
+/-- *The Hom complex into an object placed in degree zero is its linear Yoneda complex.* The
+{lean}`k`-linear Hom complex from a cochain complex {lean}`K` indexed by $`\mathbb{Z}` to the single
+complex $`Y[0]` is isomorphic to $`\operatorname{Hom}(K^-, Y)`
+({name}`ChainComplex.linearYonedaObj`), where $`K^-` is the chain complex with $`K^-_i = K^{-i}`
+(the restriction of {lean}`K` along $`n \mapsto -n`). In degree $`i` both terms are the morphisms
+$`K^{-i} \longrightarrow Y`; the Hom complex has differential $`f \mapsto (-1)^{i+1} f \circ d`,
+whereas the linear Yoneda complex has differential $`f \mapsto f \circ d`, so the isomorphism
+multiplies by $`(-1)^{i(i+1)/2}` in degree $`i`
+({forward}`CochainComplex.linearHomComplexSingleIso_hom_f_apply`). -/
 def linearHomComplexSingleIso :
     linearHomComplex k K ((singleFunctor C 0).obj Y) ≅
       ChainComplex.linearYonedaObj (K.restriction ComplexShape.embeddingDownIntUpInt) k Y :=
@@ -172,9 +183,9 @@ def linearHomComplexSingleIso :
     ext α
     exact homSingle_comm K Y i α)
 
-/-- In degree `i`, `CochainComplex.linearHomComplexSingleIso` sends a cochain `α` of degree `i`
-to the morphism `K⁻ⁱ ⟶ Y` it consists of (`HomComplex.Cochain.toSingleEquiv`), multiplied by the
-sign `(-1)^(i(i+1)/2)`. -/
+/-- In degree {lean}`i`, {name}`CochainComplex.linearHomComplexSingleIso` sends a cochain {lean}`α`
+of degree {lean}`i` to the morphism $`K^{-i} \longrightarrow Y` it consists of
+({name}`HomComplex.Cochain.toSingleEquiv`), multiplied by the sign $`(-1)^{i(i+1)/2}`. -/
 lemma linearHomComplexSingleIso_hom_f_apply (i : ℤ)
     (α : Cochain K ((singleFunctor C 0).obj Y) i) :
     (linearHomComplexSingleIso k K Y).hom.f i α =
@@ -183,17 +194,18 @@ lemma linearHomComplexSingleIso_hom_f_apply (i : ℤ)
   -- `LinearEquiv.toModuleIso`, whose underlying map is that linear equivalence by definition
   homSingleXEquiv_apply K Y i α
 
-/-- `CochainComplex.linearHomComplexSingleIso_hom_f_apply`, with the morphism `K⁻ⁱ ⟶ Y` typed by
-the index of the restriction `K⁻`, as the terms of `Hom(K⁻, Y)` are. -/
+/-- {name}`CochainComplex.linearHomComplexSingleIso_hom_f_apply`, with the morphism
+$`K^{-i} \longrightarrow Y` typed by the index of the restriction $`K^-`, as the terms of
+$`\operatorname{Hom}(K^-, Y)` are. -/
 private lemma linearHomComplexSingleIso_hom_f_apply_restriction (i : ℤ)
     (α : Cochain K ((singleFunctor C 0).obj Y) i) :
     (linearHomComplexSingleIso k K Y).hom.f i α =
       homSingleSign i • Cochain.toSingleEquiv (embeddingDownIntUpInt_f_add_self i) α :=
   homSingleXEquiv_apply K Y i α
 
-/-- In degree `i`, the inverse of `CochainComplex.linearHomComplexSingleIso` sends a morphism
-`f : K⁻ⁱ ⟶ Y` to the cochain of degree `i` it defines (`HomComplex.Cochain.toSingleMk`),
-multiplied by the sign `(-1)^(i(i+1)/2)`. -/
+/-- In degree {lean}`i`, the inverse of {name}`CochainComplex.linearHomComplexSingleIso` sends a
+morphism $`f : K^{-i} \longrightarrow Y` to the cochain of degree {lean}`i` it defines
+({name}`HomComplex.Cochain.toSingleMk`), multiplied by the sign $`(-1)^{i(i+1)/2}`. -/
 lemma linearHomComplexSingleIso_inv_f_apply (i : ℤ)
     (f : (K.restriction ComplexShape.embeddingDownIntUpInt).X i ⟶ Y) :
     (linearHomComplexSingleIso k K Y).inv.f i f =
@@ -205,10 +217,11 @@ lemma linearHomComplexSingleIso_inv_f_apply (i : ℤ)
 /-! ### The Kronecker map -/
 
 variable (k) in
-/-- The `k`-linear equivalence between the cohomology of the Hom complex `Hom(K, Y[0])` and that of
-the linear Yoneda complex `Hom(K⁻, Y)` in degree `i`, induced by
-`CochainComplex.linearHomComplexSingleIso` and corrected by the sign `(-1)^(i(i+1)/2)`, so that
-it is induced by the identification `HomComplex.Cochain.toSingleEquiv` of the terms. -/
+/-- The {lean}`k`-linear equivalence between the cohomology of the Hom complex
+$`\operatorname{Hom}(K, Y[0])` and that of the linear Yoneda complex $`\operatorname{Hom}(K^-, Y)`
+in degree {lean}`i`, induced by {name}`CochainComplex.linearHomComplexSingleIso` and corrected by
+the sign $`(-1)^{i(i+1)/2}`, so that it is induced by the identification
+{name}`HomComplex.Cochain.toSingleEquiv` of the terms. -/
 private def homSingleHomologyEquiv (i : ℤ) :
     (linearHomComplex k K ((singleFunctor C 0).obj Y)).homology i ≃ₗ[k]
       (ChainComplex.linearYonedaObj (K.restriction ComplexShape.embeddingDownIntUpInt) k
@@ -216,8 +229,9 @@ private def homSingleHomologyEquiv (i : ℤ) :
   ((homologyFunctor _ _ i).mapIso (linearHomComplexSingleIso k K Y)).toLinearEquiv.trans
     (DistribMulAction.toLinearEquiv k _ (homSingleSign i))
 
-/-- `CochainComplex.homSingleHomologyEquiv` sends the class of a cocycle `φ` of `Hom(K, Y[0])` to
-the class of the cocycle of `Hom(K⁻, Y)` with the same underlying morphism `K⁻ⁱ ⟶ Y`. -/
+/-- {name}`CochainComplex.homSingleHomologyEquiv` sends the class of a cocycle {lean}`φ` of
+$`\operatorname{Hom}(K, Y[0])` to the class of the cocycle of $`\operatorname{Hom}(K^-, Y)` with the
+same underlying morphism $`K^{-i} \longrightarrow Y`. -/
 private lemma homSingleHomologyEquiv_homologyπ (i : ℤ)
     (φ : (linearHomComplex k K ((singleFunctor C 0).obj Y)).cycles i) :
     homSingleHomologyEquiv k K Y i
@@ -226,8 +240,9 @@ private lemma homSingleHomologyEquiv_homologyπ (i : ℤ)
         (homSingleSign i • cyclesMap (linearHomComplexSingleIso k K Y).hom i φ) := by
   simp [homSingleHomologyEquiv, moduleCat_homologyMap_homologyπ]
 
-/-- The cocycle of `Hom(K⁻, Y)` of `CochainComplex.homSingleHomologyEquiv_homologyπ` has the
-same underlying morphism `K⁻ⁱ ⟶ Y` as `φ`. -/
+/-- The cocycle of $`\operatorname{Hom}(K^-, Y)` of
+{name}`CochainComplex.homSingleHomologyEquiv_homologyπ` has the same underlying morphism
+$`K^{-i} \longrightarrow Y` as {lean}`φ`. -/
 private lemma iCycles_homSingleSign_smul_cyclesMap (i : ℤ)
     (φ : (linearHomComplex k K ((singleFunctor C 0).obj Y)).cycles i) :
     (ChainComplex.linearYonedaObj _ k Y).iCycles i
@@ -238,22 +253,26 @@ private lemma iCycles_homSingleSign_smul_cyclesMap (i : ℤ)
   exact Int.negOnePow_smul_negOnePow_smul _ _
 
 variable (k) in
-/-- **The Kronecker map** `Hⁱ(Hom(K, Y[0])) →ₗ[k] (H⁻ⁱ(K) ⟶ Y)` of a cochain complex `K`
-indexed by `ℤ`, evaluating the cohomology classes of the Hom complex into `Y` placed in degree
-zero on the cohomology classes of `K`: a cocycle of degree `i` is a morphism `K⁻ⁱ ⟶ Y` vanishing
-on coboundaries, and its restriction to the cocycles of `K` descends to `H⁻ⁱ(K)`
-(`CochainComplex.homologyπ_linearHomComplexSingleKronecker`). It is the Kronecker map
-`TauCeti.ChainComplex.kronecker` of the chain complex `K⁻` with `K⁻ᵢ = K⁻ⁱ`, transported along
-`CochainComplex.linearHomComplexSingleIso`. -/
+/-- *The Kronecker map*
+$`H^i(\operatorname{Hom}(K, Y[0])) \to_{k} (H^{-i}(K) \longrightarrow Y)` of a cochain complex
+{lean}`K` indexed by $`\mathbb{Z}`, evaluating the cohomology classes of the Hom
+complex into {lean}`Y` placed in degree zero on the cohomology classes of {lean}`K`: a
+cocycle of degree {lean}`i` is a morphism $`K^{-i} \longrightarrow Y` vanishing on
+coboundaries, and its restriction to the cocycles of
+{lean}`K` descends to $`H^{-i}(K)`
+({forward}`CochainComplex.homologyπ_linearHomComplexSingleKronecker`). It is the Kronecker map
+{name}`TauCeti.ChainComplex.kronecker` of the chain complex $`K^-` with $`K^-_i = K^{-i}`,
+transported along {name}`CochainComplex.linearHomComplexSingleIso`. -/
 def linearHomComplexSingleKronecker (i : ℤ) :
     (linearHomComplex k K ((singleFunctor C 0).obj Y)).homology i →ₗ[k] (K.homology (-i) ⟶ Y) :=
   (Linear.homCongr k (K.restrictionDownIntUpIntHomologyIso i (-i) (add_neg_cancel i))
     (Iso.refl Y)).toLinearMap ∘ₗ
     TauCeti.ChainComplex.kronecker k _ Y i ∘ₗ (homSingleHomologyEquiv k K Y i).toLinearMap
 
-/-- **The Kronecker map on classes**: evaluating the class of a cocycle `φ` of `Hom(K, Y[0])` of
-degree `i` on the class of a cocycle of `K` of degree `-i` is evaluating the morphism
-`K⁻ⁱ ⟶ Y` underlying `φ` on that cocycle. -/
+/-- *The Kronecker map on classes*: evaluating the class of a cocycle {lean}`φ` of
+$`\operatorname{Hom}(K, Y[0])` of degree {lean}`i` on the class of a cocycle of {lean}`K` of degree
+$`-i` is evaluating the morphism $`K^{-i} \longrightarrow Y` underlying {lean}`φ` on that cocycle.
+-/
 @[reassoc (attr := simp)]
 lemma homologyπ_linearHomComplexSingleKronecker (i : ℤ)
     (φ : (linearHomComplex k K ((singleFunctor C 0).obj Y)).cycles i) :
@@ -271,8 +290,9 @@ lemma homologyπ_linearHomComplexSingleKronecker (i : ℤ)
     Int.negOnePow_smul_negOnePow_smul]
   rw [HomComplex.Cochain.restrictionXIso_inv_comp_toSingleEquiv]
 
-/-- **The universal coefficient theorem for injective coefficients**: for an injective object
-`Y`, the Kronecker map `Hⁱ(Hom(K, Y[0])) →ₗ[k] (H⁻ⁱ(K) ⟶ Y)` is bijective. -/
+/-- *The universal coefficient theorem for injective coefficients*: for an injective object
+{lean}`Y`, the Kronecker map
+$`H^i(\operatorname{Hom}(K, Y[0])) \to_{k} (H^{-i}(K) \longrightarrow Y)` is bijective. -/
 theorem linearHomComplexSingleKronecker_bijective [Injective Y] (i : ℤ) :
     Function.Bijective (linearHomComplexSingleKronecker k K Y i) := by
   rw [linearHomComplexSingleKronecker, LinearMap.coe_comp, LinearMap.coe_comp]
@@ -280,21 +300,23 @@ theorem linearHomComplexSingleKronecker_bijective [Injective Y] (i : ℤ) :
     (LinearEquiv.bijective _))
 
 variable (k) in
-/-- The Kronecker map as a `k`-linear equivalence `Hⁱ(Hom(K, Y[0])) ≃ₗ[k] (H⁻ⁱ(K) ⟶ Y)`, for an
-injective object `Y`. -/
+/-- The Kronecker map as a {lean}`k`-linear equivalence between $`H^i(\operatorname{Hom}(K, Y[0]))`
+and $`(H^{-i}(K) \longrightarrow Y)`, for an injective object {lean}`Y`. -/
 def linearHomComplexSingleKroneckerEquiv [Injective Y] (i : ℤ) :
     (linearHomComplex k K ((singleFunctor C 0).obj Y)).homology i ≃ₗ[k] (K.homology (-i) ⟶ Y) :=
   LinearEquiv.ofBijective _ (linearHomComplexSingleKronecker_bijective K Y i)
 
-/-- The equivalence `CochainComplex.linearHomComplexSingleKroneckerEquiv` is the Kronecker map. -/
+/-- The equivalence {name}`CochainComplex.linearHomComplexSingleKroneckerEquiv` is the Kronecker
+map. -/
 @[simp]
 lemma linearHomComplexSingleKroneckerEquiv_apply [Injective Y] (i : ℤ)
     (x : (linearHomComplex k K ((singleFunctor C 0).obj Y)).homology i) :
     linearHomComplexSingleKroneckerEquiv k K Y i x = linearHomComplexSingleKronecker k K Y i x :=
   (rfl)
 
-/-- If the inclusion of the cocycles of `K` in degree `-i` is a split monomorphism, then every
-morphism `H⁻ⁱ(K) ⟶ Y` is the evaluation of a cohomology class of `Hom(K, Y[0])` of degree `i`. -/
+/-- If the inclusion of the cocycles of {lean}`K` in degree $`-i` is a split monomorphism, then
+every morphism $`H^{-i}(K) \longrightarrow Y` is the evaluation of a cohomology class of
+$`\operatorname{Hom}(K, Y[0])` of degree {lean}`i`. -/
 theorem linearHomComplexSingleKronecker_surjective (i : ℤ) [IsSplitMono (K.iCycles (-i))] :
     Function.Surjective (linearHomComplexSingleKronecker k K Y i) := by
   have := K.isSplitMono_restrictionDownIntUpInt_iCycles i (-i) (add_neg_cancel i)
@@ -304,7 +326,7 @@ theorem linearHomComplexSingleKronecker_surjective (i : ℤ) [IsSplitMono (K.iCy
 
 end Ring
 
-/-! ### The `Ext` term of the universal coefficient sequence -/
+/-! ### The $`\operatorname{Ext}` term of the universal coefficient sequence -/
 
 section Ext
 
@@ -312,20 +334,22 @@ universe w
 
 variable {k : Type*} [CommRing k] [Linear k C] [HasExt.{w} C] (K : CochainComplex C ℤ) (Y : C)
 
-/-! The universal coefficient sequence of `K⁻` in degree `i` involves its cycles in degree `i - 1`,
-which are those of `K` in degree `1 - i`. The two transfers below are local instances, so that the
-hypotheses on `K` in degree `1 - i` supply the instances that the chain-complex `Ext¹` map of `K⁻`
-needs. -/
+/-! The universal coefficient sequence of $`K^-` in degree $`i` involves its cycles in degree
+$`i - 1`, which are those of $`K` in degree $`1 - i`. The two transfers below are local instances,
+so that the hypotheses on $`K` in degree $`1 - i` supply the instances that the chain-complex
+$`\operatorname{Ext}^1` map of $`K^-` needs. -/
 
 omit [HasExt.{w} C] in
-/-- The cycles of `K⁻` in degree `i - 1` are projective when those of `K` in degree `1 - i` are. -/
+/-- The cycles of $`K^-` in degree $`i - 1` are projective when those of {lean}`K` in degree
+$`1 - i` are. -/
 private lemma projective_restrictionDownIntUpInt_cycles_sub_one (i : ℤ)
     [Projective (K.cycles (1 - i))] :
     Projective ((K.restriction ComplexShape.embeddingDownIntUpInt).cycles (i - 1)) :=
   K.projective_restrictionDownIntUpInt_cycles (i - 1) (1 - i) (by omega)
 
 omit [HasExt.{w} C] in
-/-- The cycles of `K⁻` in degree `i - 1` split off when those of `K` in degree `1 - i` do. -/
+/-- The cycles of $`K^-` in degree $`i - 1` split off when those of {lean}`K` in degree $`1 - i` do.
+-/
 private lemma isSplitMono_restrictionDownIntUpInt_iCycles_sub_one (i : ℤ)
     [IsSplitMono (K.iCycles (1 - i))] :
     IsSplitMono ((K.restriction ComplexShape.embeddingDownIntUpInt).iCycles (i - 1)) :=
@@ -335,12 +359,13 @@ attribute [local instance] projective_restrictionDownIntUpInt_cycles_sub_one
   isSplitMono_restrictionDownIntUpInt_iCycles_sub_one
 
 variable (k) in
-/-- **The `Ext` term of the universal coefficient sequence** of the Hom complex into `Y[0]`: the
-`k`-linear map `Ext¹(H¹⁻ⁱ(K), Y) →ₗ[k] Hⁱ(Hom(K, Y[0]))`, defined when the cocycles of `K` in
-degree `1 - i` are projective and split off `K¹⁻ⁱ`. It is the map
-`TauCeti.ChainComplex.extToHomology` of the chain complex `K⁻` with `K⁻ᵢ = K⁻ⁱ`, transported along
-`CochainComplex.linearHomComplexSingleIso` and the identification of the homology of `K⁻` in
-degree `i - 1` with `H¹⁻ⁱ(K)`. -/
+/-- *The $`\operatorname{Ext}` term of the universal coefficient sequence* of the Hom complex into
+$`Y[0]`: the {lean}`k`-linear map from $`\operatorname{Ext}^1(H^{1-i}(K), Y)` to
+$`H^i(\operatorname{Hom}(K, Y[0]))`, defined when the cocycles of {lean}`K` in degree $`1 - i` are
+projective and split off $`K^{1-i}`. It is the map {name}`TauCeti.ChainComplex.extToHomology` of the
+chain complex $`K^-` with $`K^-_i = K^{-i}`, transported along
+{name}`CochainComplex.linearHomComplexSingleIso` and the identification of the homology of $`K^-` in
+degree $`i - 1` with $`H^{1-i}(K)`. -/
 def linearHomComplexSingleExtToHomology (i : ℤ) [Projective (K.cycles (1 - i))]
     [IsSplitMono (K.iCycles (1 - i))] :
     Ext.{w} (K.homology (1 - i)) Y 1 →ₗ[k]
@@ -352,8 +377,9 @@ def linearHomComplexSingleExtToHomology (i : ℤ) [Projective (K.cycles (1 - i))
         1).toLinearMap
 
 omit [HasExt.{w} C] in
-/-- The coboundaries of `K` in degree `1 - i`, read on `K⁻`: the corestriction of the differential
-`K⁻ⁱ ⟶ B¹⁻ⁱ` of `K` is that of `K⁻` followed by the identification of the boundaries. -/
+/-- The coboundaries of {lean}`K` in degree $`1 - i`, read on $`K^-`: the corestriction of the
+differential $`K^{-i} \longrightarrow B^{1-i}` of {lean}`K` is that of $`K^-` followed by the
+identification of the boundaries. -/
 @[reassoc]
 private lemma restrictionXIso_inv_toBoundaries_kernelMap (i : ℤ) :
     (K.restrictionXIso ComplexShape.embeddingDownIntUpInt
@@ -368,10 +394,11 @@ private lemma restrictionXIso_inv_toBoundaries_kernelMap (i : ℤ) :
     (j' := 1 - i) (ComplexShape.embeddingDownIntUpInt_f i)
     (show ComplexShape.embeddingDownIntUpInt.f (i - 1) = 1 - i by simp)]
 
-/-- **The characterization of `CochainComplex.linearHomComplexSingleExtToHomology`**: the class in
-`Ext¹(H¹⁻ⁱ(K), Y)` of a morphism `β : B¹⁻ⁱ ⟶ Y` from the coboundaries of `K` goes to the class of
-a cocycle `φ` of `Hom(K, Y[0])` of degree `i` whose underlying morphism `K⁻ⁱ ⟶ Y` is
-`K⁻ⁱ ⟶ B¹⁻ⁱ ⟶ Y`. -/
+/-- *The characterization of {name}`CochainComplex.linearHomComplexSingleExtToHomology`*: the class
+in $`\operatorname{Ext}^1(H^{1-i}(K), Y)` of a morphism $`\beta : B^{1-i} \longrightarrow Y` from
+the coboundaries of {lean}`K` goes to the class of a cocycle {lean}`φ` of
+$`\operatorname{Hom}(K, Y[0])` of degree {lean}`i` whose underlying morphism
+$`K^{-i} \longrightarrow Y` is $`K^{-i} \longrightarrow B^{1-i} \longrightarrow Y`. -/
 lemma linearHomComplexSingleExtToHomology_extClass_comp_mk₀ (i : ℤ)
     [Projective (K.cycles (1 - i))] [IsSplitMono (K.iCycles (1 - i))]
     (β : kernel (K.homologyπ (1 - i)) ⟶ Y)
@@ -417,8 +444,8 @@ lemma linearHomComplexSingleExtToHomology_extClass_comp_mk₀ (i : ℤ)
     (i - 1)) he).trans ((TauCeti.ChainComplex.extToHomology_extClass_comp_mk₀ i (i - 1) (b ≫ β)
       _ hψ).trans (homSingleHomologyEquiv_homologyπ K Y i φ).symm))
 
-/-- **Injectivity in the universal coefficient sequence** of the Hom complex into `Y[0]`: the map
-`Ext¹(H¹⁻ⁱ(K), Y) →ₗ[k] Hⁱ(Hom(K, Y[0]))` is injective. -/
+/-- *Injectivity in the universal coefficient sequence* of the Hom complex into $`Y[0]`: the map
+from $`\operatorname{Ext}^1(H^{1-i}(K), Y)` to $`H^i(\operatorname{Hom}(K, Y[0]))` is injective. -/
 theorem linearHomComplexSingleExtToHomology_injective (i : ℤ) [Projective (K.cycles (1 - i))]
     [IsSplitMono (K.iCycles (1 - i))] :
     Function.Injective (linearHomComplexSingleExtToHomology.{w} k K Y i) := by
@@ -427,9 +454,9 @@ theorem linearHomComplexSingleExtToHomology_injective (i : ℤ) [Projective (K.c
     ((TauCeti.ChainComplex.extToHomology_injective (sub_add_cancel i 1)).comp
       (LinearEquiv.injective _))
 
-/-- **Exactness in the middle of the universal coefficient sequence** of the Hom complex into
-`Y[0]`: a cohomology class of `Hom(K, Y[0])` of degree `i` evaluates to zero on `H⁻ⁱ(K)` exactly
-when it comes from `Ext¹(H¹⁻ⁱ(K), Y)`. -/
+/-- *Exactness in the middle of the universal coefficient sequence* of the Hom complex into $`Y[0]`:
+a cohomology class of $`\operatorname{Hom}(K, Y[0])` of degree {lean}`i` evaluates to zero on
+$`H^{-i}(K)` exactly when it comes from $`\operatorname{Ext}^1(H^{1-i}(K), Y)`. -/
 theorem exact_linearHomComplexSingleExtToHomology_linearHomComplexSingleKronecker (i : ℤ)
     [Projective (K.cycles (1 - i))] [IsSplitMono (K.iCycles (1 - i))] :
     Function.Exact (linearHomComplexSingleExtToHomology.{w} k K Y i)

@@ -7,27 +7,34 @@ module
 
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 public import Mathlib.CategoryTheory.Monoidal.Preadditive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homology objects tensored with an object
 
-Let `K` be a homological complex in a preadditive monoidal category `C`.  The homology object
-`K.homology p` is the cokernel of the map `K.toCycles (c.prev p) p` from the chains of degree
-`c.prev p` to the cycles of degree `p`.  If tensoring with an object `T` preserves this cokernel
-(for instance, if it preserves all cokernels, as for modules over a commutative ring), then
-`K.homology p ⊗ T` is the cokernel of `K.toCycles (c.prev p) p ▷ T`, and symmetrically
-`T ⊗ K.homology p` is the cokernel of `T ◁ K.toCycles (c.prev p) p`.  As a consequence,
-morphisms out of `K.homology p ⊗ L.homology q` are determined on tensor products of classes of
-cycles.
+Let $`K` be a homological complex in a preadditive monoidal category $`C`. The homology object
+$`\operatorname{homology}(K, p)` is the cokernel of the map
+$`\operatorname{toCycles}(K, \operatorname{prev}(c, p), p)` from the chains of degree
+$`\operatorname{prev}(c, p)` to the cycles of degree $`p`. If tensoring with an object $`T`
+preserves this cokernel (for instance, if it preserves all cokernels, as for modules over a
+commutative ring), then $`\operatorname{homology}(K, p) \otimes T` is the cokernel of
+$`\operatorname{toCycles}(K, \operatorname{prev}(c, p), p) \triangleright T`, and symmetrically
+$`T \otimes \operatorname{homology}(K, p)` is the cokernel of
+$`T \triangleleft \operatorname{toCycles}(K, \operatorname{prev}(c, p), p)`. As a consequence,
+morphisms out of $`\operatorname{homology}(K, p) \otimes \operatorname{homology}(L, q)` are
+determined on tensor products of classes of cycles.
 
 ## Main definitions and results
 
-* `HomologicalComplex.homologyWhiskerRightIsCokernel` and
-  `HomologicalComplex.homologyWhiskerLeftIsCokernel`: `K.homology p ⊗ T` and `T ⊗ K.homology p`
-  are the cokernels of the boundaries tensored with `T`.
-* `HomologicalComplex.homology_tensor_homology_hom_ext`: morphisms out of
-  `K.homology p ⊗ L.homology q` are determined by their composites with
-  `K.homologyπ p ⊗ₘ L.homologyπ q`.
+* {forward}`HomologicalComplex.homologyWhiskerRightIsCokernel` and
+  {forward}`HomologicalComplex.homologyWhiskerLeftIsCokernel`:
+  $`\operatorname{homology}(K, p) \otimes T` and $`T \otimes \operatorname{homology}(K, p)` are the
+  cokernels of the boundaries tensored with $`T`.
+* {forward}`HomologicalComplex.homology_tensor_homology_hom_ext`: morphisms out of
+  $`\operatorname{homology}(K, p) \otimes \operatorname{homology}(L, q)` are determined by their
+  composites with $`\operatorname{homology}\pi(K, p) \otimes \operatorname{homology}\pi(L, q)`.
 -/
 
 public section
@@ -42,8 +49,9 @@ variable {C : Type*} [Category* C] [Preadditive C] [MonoidalCategory C] [Monoida
   {I : Type*} {c : ComplexShape I} (K L : HomologicalComplex C c) (p q : I)
   [K.HasHomology p] [L.HasHomology q]
 
-/-- If tensoring on the right with `T` preserves the cokernel of `K.toCycles (c.prev p) p`, then
-`K.homology p ⊗ T` is the cokernel of the boundaries of `K` tensored with `T`. -/
+/-- If tensoring on the right with {lean}`T` preserves the cokernel of
+{lean}`K.toCycles (c.prev p) p`, then {lean}`K.homology p ⊗ T` is the cokernel of the boundaries of
+{lean}`K` tensored with {lean}`T`. -/
 def homologyWhiskerRightIsCokernel (T : C)
     [PreservesColimit (parallelPair (K.toCycles (c.prev p) p) 0) (tensorRight T)] :
     IsColimit (CokernelCofork.ofπ (K.homologyπ p ▷ T)
@@ -51,8 +59,9 @@ def homologyWhiskerRightIsCokernel (T : C)
         Cofork (K.toCycles (c.prev p) p ▷ T) 0) :=
   isColimitCoforkMapOfIsColimit' (tensorRight T) _ (K.homologyIsCokernel (c.prev p) p rfl)
 
-/-- If tensoring on the left with `T` preserves the cokernel of `K.toCycles (c.prev p) p`, then
-`T ⊗ K.homology p` is the cokernel of the boundaries of `K` tensored with `T`. -/
+/-- If tensoring on the left with {lean}`T` preserves the cokernel of
+{lean}`K.toCycles (c.prev p) p`, then {lean}`T ⊗ K.homology p` is the cokernel of the boundaries of
+{lean}`K` tensored with {lean}`T`. -/
 def homologyWhiskerLeftIsCokernel (T : C)
     [PreservesColimit (parallelPair (K.toCycles (c.prev p) p) 0) (tensorLeft T)] :
     IsColimit (CokernelCofork.ofπ (T ◁ K.homologyπ p)
@@ -60,7 +69,7 @@ def homologyWhiskerLeftIsCokernel (T : C)
         Cofork (T ◁ K.toCycles (c.prev p) p) 0) :=
   isColimitCoforkMapOfIsColimit' (tensorLeft T) _ (K.homologyIsCokernel (c.prev p) p rfl)
 
-/-- Morphisms out of `K.homology p ⊗ L.homology q` are determined by their composites with the
+/-- Morphisms out of {lean}`K.homology p ⊗ L.homology q` are determined by their composites with the
 tensor product of the projections from cycles, provided tensoring preserves the cokernels
 presenting the two homology objects. -/
 @[ext]

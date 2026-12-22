@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Homology.Periodic.Duplex.Basic
 public import TauCeti.Algebra.Homology.Periodic.Shift
 
+set_option doc.verso true
+
 /-!
 # Parity shift and the shift of two-periodic complexes
 
@@ -16,8 +18,8 @@ the parity pieces and negating both differentials is the shift by one. The same 
 descends through null homotopies to the equivalence of homotopy categories.
 
 The two shift conventions follow I. Frenkel, M. Khovanov, and O. Schiffmann,
-*Homological realization of Nakajima varieties and Weyl group actions*, Compos. Math. 141
-(2005), §§2–3, and T. Stai, *The triangulated hull of periodic complexes*, Math. Res. Lett. 25
+_Homological realization of Nakajima varieties and Weyl group actions_, Compos. Math. 141
+(2005), §§2–3, and T. Stai, _The triangulated hull of periodic complexes_, Math. Res. Lett. 25
 (2018), §3, respectively.
 -/
 

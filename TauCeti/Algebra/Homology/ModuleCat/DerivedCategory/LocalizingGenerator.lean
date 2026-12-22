@@ -17,14 +17,16 @@ import TauCeti.Algebra.Homology.ModuleCat.DerivedCategory.Telescope
 import TauCeti.Algebra.Homology.Monoidal.KFlat.Resolution
 import TauCeti.Algebra.Homology.Single.Coproduct
 
+set_option doc.verso true
+
 /-!
 # The regular module generates the derived category under coproducts
 
 The localizing closure of the regular module in degree zero is the whole unbounded derived
 category of modules, for any ring and any choice of the small-Hom derived category. The proof
-uses the free cellular resolution `CochainComplex.kFlatResolution`. Its stages are built by
+uses the free cellular resolution {name}`CochainComplex.kFlatResolution`. Its stages are built by
 attaching graded free complexes, and their colimit lies in the localizing closure by
-`CategoryTheory.ObjectProperty.prop_Q_obj_of_isColimit_nat`, which uses the telescope sequence
+{name}`CategoryTheory.ObjectProperty.prop_Q_obj_of_isColimit_nat`, which uses the telescope sequence
 of the stages.
 
 This is the localizing generation statement for the affine derived category, associated with
@@ -90,8 +92,8 @@ private lemma resolution_mem_localizingClosure (K : CochainComplex C ℤ) :
   (P).prop_Q_obj_of_isColimit_nat (colimit.isColimit _)
     (resolution_stage_mem_localizingClosure R K)
 
-/-- The localizing closure of the regular `R`-module in degree zero is the whole unbounded
-derived category, for every chosen model with Hom types in the universe of `R`. -/
+/-- The localizing closure of the regular {lean}`R`-module in degree zero is the whole unbounded
+derived category, for every chosen model with Hom types in the universe of {lean}`R`. -/
 theorem localizingClosure_singleton_ring_eq_top : P = ⊤ := by
   apply top_unique
   intro E _

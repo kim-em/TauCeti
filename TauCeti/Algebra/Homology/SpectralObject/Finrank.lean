@@ -10,45 +10,48 @@ public import TauCeti.Algebra.Homology.SpectralObject.Abutment
 public import Mathlib.Data.Int.Interval
 import Mathlib.Algebra.Order.BigOperators.Group.LocallyFinite
 import Mathlib.Order.SuccPred.Int
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dimensions along the filtration of the abutment of a spectral object
 
-Let `X` be a spectral object indexed by `EInt` in the category of modules over a Noetherian ring
-`k` with the rank-nullity property (`HasRankNullity`), such as a division ring or `ℤ`. Its
-abutment `H^n(⊥ ≤ ⊤)` in degree `n` is filtered by the pieces `F_q H^n`
-(`CategoryTheory.Abelian.SpectralObject.abutmentFiltration`), whose graded pieces
-`F_{q+1} H^n / F_q H^n` are the limit objects `E∞` of the spectral sequence
-(`CategoryTheory.Abelian.SpectralObject.EInftyIsoCokernel`). When the abutment is finitely
-generated, `Module.finrank` is additive along this filtration: if `F_a H^n = 0`, then
-`dim F_b H^n` is the sum of the dimensions of the graded pieces `F_{q+1} H^n / F_q H^n` for
-`a ≤ q < b` (`CategoryTheory.Abelian.SpectralObject.finrank_abutmentFiltration_eq_sum`), and if
-moreover `F_b H^n` is the whole abutment, so is `dim H^n`
-(`CategoryTheory.Abelian.SpectralObject.finrank_abutment_eq_sum`). Without any finiteness, the
-same holds for `Module.rank` over a ring with the rank-nullity property
-(`CategoryTheory.Abelian.SpectralObject.rank_abutmentFiltration_eq_sum`,
-`CategoryTheory.Abelian.SpectralObject.rank_abutment_eq_sum`).
+Let $`X` be a spectral object indexed by {name}`EInt` in the category of modules over a Noetherian
+ring $`k` with the rank-nullity property ({name}`HasRankNullity`), such as a division ring or
+$`\mathbb{Z}`. Its abutment $`H^n(\bot \le \top)` in degree $`n` is filtered by the pieces
+$`F_q H^n` ({name}`CategoryTheory.Abelian.SpectralObject.abutmentFiltration`), whose graded pieces
+$`F_{q+1} H^n / F_q H^n` are the limit objects $`E_\infty` of the spectral sequence
+({name}`CategoryTheory.Abelian.SpectralObject.EInftyIsoCokernel`). When the abutment is finitely
+generated, {name}`Module.finrank` is additive along this filtration: if $`F_a H^n = 0`, then
+$`\dim F_b H^n` is the sum of the dimensions of the graded pieces $`F_{q+1} H^n / F_q H^n` for
+$`a \le q < b` ({forward}`CategoryTheory.Abelian.SpectralObject.finrank_abutmentFiltration_eq_sum`),
+and if moreover $`F_b H^n` is the whole abutment, so is $`\dim H^n`
+({forward}`CategoryTheory.Abelian.SpectralObject.finrank_abutment_eq_sum`). Without any finiteness,
+the same holds for {name}`Module.rank` over a ring with the rank-nullity property
+({forward}`CategoryTheory.Abelian.SpectralObject.rank_abutmentFiltration_eq_sum`,
+{forward}`CategoryTheory.Abelian.SpectralObject.rank_abutment_eq_sum`).
 
-For a convergent spectral sequence this is the numerical form of convergence: the dimension of
-the abutment is the sum of the dimensions of the objects of total degree `n` on a late enough page.
-For the spectral sequence of a finite filtration of a space this says that the dimension of the
-singular homology of the space is the sum of the dimensions of the limit page in that degree
-(`Monotone.finrank_singularHomology_eq_sum_finrank_filteredSpaceSpectralSequence_page_X`).
+For a convergent spectral sequence this is the numerical form of convergence: the dimension of the
+abutment is the sum of the dimensions of the objects of total degree $`n` on a late enough page. For
+the spectral sequence of a finite filtration of a space this says that the dimension of the singular
+homology of the space is the sum of the dimensions of the limit page in that degree
+({name (scope := "TauCeti.AlgebraicTopology.Singular.FilteredSpace.Finrank")}`Monotone.finrank_singularHomology_eq_sum_finrank_filteredSpaceSpectralSequence_page_X`).
 
 ## Main results
 
-* `CategoryTheory.Abelian.SpectralObject.finrank_abutmentFiltration_eq_sum`: the dimension of a
-  piece of a filtration starting at zero is the sum of the dimensions of the graded pieces below
-  it.
-* `CategoryTheory.Abelian.SpectralObject.finrank_abutment_eq_sum`: the dimension of the abutment
-  is the sum of the dimensions of the graded pieces of a finite filtration.
-* `CategoryTheory.Abelian.SpectralObject.rank_abutmentFiltration_eq_sum`,
-  `CategoryTheory.Abelian.SpectralObject.rank_abutment_eq_sum`: the same for ranks, without
+* {forward}`CategoryTheory.Abelian.SpectralObject.finrank_abutmentFiltration_eq_sum`: the dimension
+  of a piece of a filtration starting at zero is the sum of the dimensions of the graded pieces
+  below it.
+* {forward}`CategoryTheory.Abelian.SpectralObject.finrank_abutment_eq_sum`: the dimension of the
+  abutment is the sum of the dimensions of the graded pieces of a finite filtration.
+* {forward}`CategoryTheory.Abelian.SpectralObject.rank_abutmentFiltration_eq_sum`,
+  {forward}`CategoryTheory.Abelian.SpectralObject.rank_abutment_eq_sum`: the same for ranks, without
   finiteness.
 
 ## References
 
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge University Press, 2001,
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge University Press, 2001,
   §2.2, convergence of the spectral sequence of a filtered complex.
 -/
 
@@ -66,10 +69,11 @@ section Rank
 
 variable [HasRankNullity.{v} k]
 
-/-- **Ranks along the filtration of the abutment.** If the `a`th piece `F_a H^n` of the filtration
-of the abutment of `X` in degree `n` vanishes, then for `a ≤ b` the rank of `F_b H^n` is the sum,
-over `a ≤ q < b`, of the ranks of the graded pieces `F_{q+1} H^n / F_q H^n`. Unlike
-`CategoryTheory.Abelian.SpectralObject.finrank_abutmentFiltration_eq_sum`, no finiteness is
+/-- *Ranks along the filtration of the abutment.* If the {lean}`a`th piece $`F_a H^n` of the
+filtration of the abutment of {lean}`X` in degree {lean}`n` vanishes, then for $`a \le b` the rank
+of $`F_b H^n` is the sum, over $`a \le q < b`, of the ranks of the graded pieces
+$`F_{q+1} H^n / F_q H^n`. Unlike
+{forward}`CategoryTheory.Abelian.SpectralObject.finrank_abutmentFiltration_eq_sum`, no finiteness is
 assumed. -/
 theorem rank_abutmentFiltration_eq_sum {a b n : ℤ} (hab : a ≤ b)
     (ha : IsZero (X.abutmentFiltration a n)) :
@@ -86,10 +90,10 @@ theorem rank_abutmentFiltration_eq_sum {a b n : ℤ} (hab : a ≤ b)
       { exact := ShortComplex.exact_cokernel _ }
     rw [hS.moduleCat_rank_eq_add, ← Finset.sum_Ico_add_eq_sum_Ico_add_one hab, ← ih]
 
-/-- **The rank of the abutment of a finite filtration.** If the `a`th piece `F_a H^n` of the
-filtration of the abutment of `X` in degree `n` vanishes and the `b`th piece is the whole abutment,
-then for `a ≤ b` the rank of the abutment is the sum, over `a ≤ q < b`, of the ranks of the graded
-pieces `F_{q+1} H^n / F_q H^n`. -/
+/-- *The rank of the abutment of a finite filtration.* If the {lean}`a`th piece $`F_a H^n` of the
+filtration of the abutment of {lean}`X` in degree {lean}`n` vanishes and the {lean}`b`th piece is
+the whole abutment, then for $`a \le b` the rank of the abutment is the sum, over $`a \le q < b`, of
+the ranks of the graded pieces $`F_{q+1} H^n / F_q H^n`. -/
 theorem rank_abutment_eq_sum {a b n : ℤ} (hab : a ≤ b) (ha : IsZero (X.abutmentFiltration a n))
     (hb : IsIso (X.abutmentFiltrationι b n)) :
     Module.rank k (X.abutment n) =
@@ -104,8 +108,8 @@ section Finrank
 
 variable [IsNoetherianRing k]
 
-/-- The `q`th piece of the filtration of the abutment embeds into the abutment, so it is finitely
-generated when the abutment is. -/
+/-- The {lean}`q`th piece of the filtration of the abutment embeds into the abutment, so it is
+finitely generated when the abutment is. -/
 instance finite_abutmentFiltration (q n : ℤ) [Module.Finite k (X.abutment n)] :
     Module.Finite k (X.abutmentFiltration q n) :=
   Module.Finite.of_injective (X.abutmentFiltrationι q n).hom
@@ -113,10 +117,10 @@ instance finite_abutmentFiltration (q n : ℤ) [Module.Finite k (X.abutment n)] 
 
 variable [StrongRankCondition k] [HasRankNullity.{v} k]
 
-/-- **Dimensions along the filtration of the abutment.** If the abutment of `X` in degree `n` is
-finitely generated and the `a`th piece `F_a H^n` of its filtration vanishes, then for `a ≤ b` the
-dimension of `F_b H^n` is the sum, over `a ≤ q < b`, of the dimensions of the graded pieces
-`F_{q+1} H^n / F_q H^n`. -/
+/-- *Dimensions along the filtration of the abutment.* If the abutment of {lean}`X` in degree
+{lean}`n` is finitely generated and the {lean}`a`th piece $`F_a H^n` of its filtration vanishes,
+then for $`a \le b` the dimension of $`F_b H^n` is the sum, over $`a \le q < b`, of the dimensions
+of the graded pieces $`F_{q+1} H^n / F_q H^n`. -/
 theorem finrank_abutmentFiltration_eq_sum {a b n : ℤ} (hab : a ≤ b)
     (ha : IsZero (X.abutmentFiltration a n)) [Module.Finite k (X.abutment n)] :
     finrank k (X.abutmentFiltration b n) =
@@ -130,10 +134,10 @@ theorem finrank_abutmentFiltration_eq_sum {a b n : ℤ} (hab : a ≤ b)
   refine Finset.sum_congr rfl fun q hq ↦ (Cardinal.cast_toNat_of_lt_aleph0 ?_).symm
   exact (Finset.single_le_sum (fun _ _ ↦ zero_le) hq).trans_lt (h ▸ hlt)
 
-/-- **The dimension of the abutment of a finite filtration.** If the abutment of `X` in degree `n`
-is finitely generated, the `a`th piece `F_a H^n` of its filtration vanishes and the `b`th piece is
-the whole abutment, then for `a ≤ b` the dimension of the abutment is the sum, over `a ≤ q < b`,
-of the dimensions of the graded pieces `F_{q+1} H^n / F_q H^n`. -/
+/-- *The dimension of the abutment of a finite filtration.* If the abutment of {lean}`X` in degree
+{lean}`n` is finitely generated, the {lean}`a`th piece $`F_a H^n` of its filtration vanishes and the
+{lean}`b`th piece is the whole abutment, then for $`a \le b` the dimension of the abutment is the
+sum, over $`a \le q < b`, of the dimensions of the graded pieces $`F_{q+1} H^n / F_q H^n`. -/
 theorem finrank_abutment_eq_sum {a b n : ℤ} (hab : a ≤ b) (ha : IsZero (X.abutmentFiltration a n))
     (hb : IsIso (X.abutmentFiltrationι b n)) [Module.Finite k (X.abutment n)] :
     finrank k (X.abutment n) =

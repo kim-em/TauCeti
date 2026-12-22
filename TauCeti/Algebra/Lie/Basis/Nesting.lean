@@ -7,34 +7,40 @@ module
 
 public import TauCeti.Algebra.Lie.LowerCentralSeries
 public import TauCeti.LinearAlgebra.Basis.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bases of Lie algebras with the nesting property
 
-A basis `e` of a Lie algebra `L`, indexed by a linearly ordered type, has the *nesting property*
-(`Module.Basis.IsNesting`) when `⁅L, e j⁆ ⊆ span {e l | j < l}` for every `j`, that is, when the
-coordinate of `⁅e i, e j⁆` at `e l` vanishes whenever `l ≤ j`. This is condition (A.1) of
+A basis $`e` of a Lie algebra $`L`, indexed by a linearly ordered type, has the _nesting property_
+({forward}`Module.Basis.IsNesting`) when
+$`[L, e(j)] \subseteq \operatorname{span}\{e(l) \mid j < l\}` for every $`j`, that is, when the
+coordinate of $`[e(i), e(j)]` at $`e(l)` vanishes whenever $`l \le j`. This is condition (A.1) of
 Green and Tao's Lemma A.2; Corwin and Greenleaf call such bases strong Malcev bases, with the order
 of the basis reversed. Nesting bases are the bases in which coordinates of the second kind
-`t ↦ exp(t₁ e₁) ⋯ exp(t_d e_d)` give triangular polynomial group laws on a nilpotent Lie group.
+$`t \mapsto \exp(t_1 e_1) \cdots \exp(t_d e_d)` give triangular polynomial group laws on a nilpotent
+Lie group.
 
 ## Main results
 
-* `Module.Basis.isNesting_iff_lie_mem_span`: the nesting property says that bracketing with any
-  element sends `e j` into the span of the later basis vectors.
-* `Module.Basis.IsNesting.lie_mem_span_image_Ioi`: for a nesting basis, `⁅L, T_j⁆` lies in the
-  span of the basis vectors after `e j`, where `T_j = span {e l | j ≤ l}`. In particular every
-  tail span `T_j` is a Lie ideal, `Module.Basis.IsNesting.tailIdeal`.
-* `Module.Basis.IsNesting.lowerCentralSeries_eq_bot`: a Lie algebra with a nesting basis indexed
-  by `Fin d` is nilpotent of class at most `d`.
-* `Module.Basis.isNesting_iff_lie_mem_span_image_Ici`: over a reduced ring, a basis of a
-  nilpotent Lie algebra has the nesting property if and only if every tail span `T_j` is stable
-  under brackets with `L`; equivalently (`Module.Basis.isNesting_iff_exists_lieIdeal`), every
-  `T_j` is the underlying submodule of a Lie ideal.
+* {forward}`Module.Basis.isNesting_iff_lie_mem_span`: the nesting property says that bracketing with
+  any element sends $`e(j)` into the span of the later basis vectors.
+* {forward}`Module.Basis.IsNesting.lie_mem_span_image_Ioi`: for a nesting basis, $`[L, T_j]` lies in
+  the span of the basis vectors after $`e(j)`, where
+  $`T_j = \operatorname{span}\{e(l) \mid j \le l\}`. In particular every tail span $`T_j` is a Lie
+  ideal, {forward}`Module.Basis.IsNesting.tailIdeal`.
+* {forward}`Module.Basis.IsNesting.lowerCentralSeries_eq_bot`: a Lie algebra with a nesting basis
+  indexed by {forward_lean}`Fin d` is nilpotent of class at most $`d`.
+* {forward}`Module.Basis.isNesting_iff_lie_mem_span_image_Ici`: over a reduced ring, a basis of a
+  nilpotent Lie algebra has the nesting property if and only if every tail span $`T_j` is stable
+  under brackets with $`L`; equivalently ({forward}`Module.Basis.isNesting_iff_exists_lieIdeal`),
+  every $`T_j` is the underlying submodule of a Lie ideal.
 
 ## References
 
-* B. Green and T. Tao, *The quantitative behaviour of polynomial orbits on nilmanifolds*,
+* B. Green and T. Tao, _The quantitative behaviour of polynomial orbits on nilmanifolds_,
   Ann. of Math. 175 (2012), Appendix A, Lemma A.2.
 * L. Corwin and F. P. Greenleaf, *Representations of nilpotent Lie groups and their applications,
   Part I*, Cambridge University Press (1990), §1.1.
@@ -48,8 +54,8 @@ namespace Module.Basis
 
 variable {ι R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
 
-/-- If bracketing with `x` sends every basis vector `e l`, `l ∈ s`, into `span R (e '' t)`, then it
-sends the whole span of these basis vectors there. -/
+/-- If bracketing with {lean}`x` sends every basis vector $`e(l)`, $`l \in s`, into
+$`\operatorname{span}(R, e '' t)`, then it sends the whole span of these basis vectors there. -/
 theorem lie_mem_span_image_of_forall {e : Basis ι R L} {x : L} {s t : Set ι}
     (H : ∀ l ∈ s, ⁅x, e l⁆ ∈ span R (e '' t)) {y : L} (hy : y ∈ span R (e '' s)) :
     ⁅x, y⁆ ∈ span R (e '' t) :=
@@ -57,24 +63,26 @@ theorem lie_mem_span_image_of_forall {e : Basis ι R L} {x : L} {s t : Set ι}
 
 variable [LinearOrder ι]
 
-/-- A basis `e` of a Lie algebra, indexed by a linearly ordered type, has the *nesting property*
-when the coordinate of `⁅e i, e j⁆` at every index `l ≤ j` vanishes, that is,
-`⁅L, e j⁆ ⊆ span {e l | j < l}` (`Module.Basis.isNesting_iff_lie_mem_span`). -/
+/-- A basis {lean}`e` of a Lie algebra, indexed by a linearly ordered type, has the _nesting
+property_ when the coordinate of $`[e(i), e(j)]` at every index $`l \le j` vanishes, that is,
+$`[L, e(j)] \subseteq \operatorname{span}\{e(l) \mid j < l\}`
+({forward}`Module.Basis.isNesting_iff_lie_mem_span`). -/
 def IsNesting (e : Basis ι R L) : Prop :=
   ∀ i j l, l ≤ j → e.repr ⁅e i, e j⁆ l = 0
 
-/-- The nesting property, unfolded: the coordinate of `⁅e i, e j⁆` at every `l ≤ j` vanishes. -/
+/-- The nesting property, unfolded: the coordinate of $`[e(i), e(j)]` at every $`l \le j` vanishes.
+-/
 theorem isNesting_iff {e : Basis ι R L} :
     e.IsNesting ↔ ∀ i j l, l ≤ j → e.repr ⁅e i, e j⁆ l = 0 :=
   Iff.rfl
 
-/-- For a nesting basis, the coordinate of `⁅e i, e j⁆` at every `l ≤ j` vanishes. -/
+/-- For a nesting basis, the coordinate of {lean}`⁅e i, e j⁆` at every $`l \le j` vanishes. -/
 theorem IsNesting.repr_lie_eq_zero {e : Basis ι R L} (h : e.IsNesting) (i : ι) {j l : ι}
     (hl : l ≤ j) : e.repr ⁅e i, e j⁆ l = 0 :=
   h i j l hl
 
-/-- The nesting property in terms of spans: bracketing any element with `e j` lands in the span
-of the basis vectors `e l` with `j < l`. -/
+/-- The nesting property in terms of spans: bracketing any element with $`e(j)` lands in the span
+of the basis vectors $`e(l)` with $`j < l`. -/
 theorem isNesting_iff_lie_mem_span {e : Basis ι R L} :
     e.IsNesting ↔ ∀ (x : L) (j : ι), ⁅x, e j⁆ ∈ span R (e '' Ioi j) := by
   have hbasis : e.IsNesting ↔ ∀ i j, ⁅e i, e j⁆ ∈ span R (e '' Ioi j) := by
@@ -86,45 +94,48 @@ theorem isNesting_iff_lie_mem_span {e : Basis ι R L} :
   rw [← lie_skew, neg_mem_iff]
   exact h i j
 
-/-- For a nesting basis, bracketing with any `x` sends the span of the basis vectors `e l`,
-`l ∈ s`, into the span of the basis vectors `e m` with `m` above some element of `s`. -/
+/-- For a nesting basis, bracketing with any {lean}`x` sends the span of the basis vectors $`e(l)`,
+$`l \in s`, into the span of the basis vectors $`e(m)` with $`m` above some element of {lean}`s`. -/
 theorem IsNesting.lie_mem_span_image {e : Basis ι R L} (h : e.IsNesting) (x : L) {s t : Set ι}
     (hst : ∀ l ∈ s, Ioi l ⊆ t) {y : L} (hy : y ∈ span R (e '' s)) :
     ⁅x, y⁆ ∈ span R (e '' t) :=
   lie_mem_span_image_of_forall
     (fun l hl ↦ span_mono (image_mono (hst l hl)) (isNesting_iff_lie_mem_span.mp h x l)) hy
 
-/-- For a nesting basis, `⁅L, span {e l | j ≤ l}⁆ ⊆ span {e l | j < l}`. -/
+/-- For a nesting basis,
+$`[L, \operatorname{span}\{e(l) \mid j \le l\}] \subseteq \operatorname{span}\{e(l) \mid j < l\}`.
+-/
 theorem IsNesting.lie_mem_span_image_Ioi {e : Basis ι R L} (h : e.IsNesting) (x : L) {j : ι}
     {y : L} (hy : y ∈ span R (e '' Ici j)) : ⁅x, y⁆ ∈ span R (e '' Ioi j) :=
   h.lie_mem_span_image x (fun _ hl ↦ Ioi_subset_Ioi hl) hy
 
-/-- For a nesting basis, every tail span `span {e l | j ≤ l}` is stable under brackets with `L`,
-so it is the underlying submodule of a Lie ideal. -/
+/-- For a nesting basis, every tail span $`\operatorname{span}\{e(l) \mid j \le l\}` is stable under
+brackets with {lean}`L`, so it is the underlying submodule of a Lie ideal. -/
 theorem IsNesting.lie_mem_span_image_Ici {e : Basis ι R L} (h : e.IsNesting) (x : L) {j : ι}
     {y : L} (hy : y ∈ span R (e '' Ici j)) : ⁅x, y⁆ ∈ span R (e '' Ici j) :=
   span_mono (image_mono Ioi_subset_Ici_self) (h.lie_mem_span_image_Ioi x hy)
 
-/-- For a nesting basis, the tail span `span {e l | j ≤ l}` as a Lie ideal. -/
+/-- For a nesting basis, the tail span $`\operatorname{span}\{e(l) \mid j \le l\}` as a Lie ideal.
+-/
 noncomputable def IsNesting.tailIdeal {e : Basis ι R L} (h : e.IsNesting) (j : ι) :
     LieIdeal R L where
   toSubmodule := span R (e '' Ici j)
   lie_mem hy := h.lie_mem_span_image_Ici _ hy
 
-/-- The underlying submodule of `Module.Basis.IsNesting.tailIdeal` is the tail span. -/
+/-- The underlying submodule of {name}`Module.Basis.IsNesting.tailIdeal` is the tail span. -/
 @[simp]
 theorem IsNesting.toSubmodule_tailIdeal {e : Basis ι R L} (h : e.IsNesting) (j : ι) :
     (h.tailIdeal j).toSubmodule = span R (e '' Ici j) :=
   (rfl)
 
-/-- Membership in `Module.Basis.IsNesting.tailIdeal` is membership in the tail span. -/
+/-- Membership in {name}`Module.Basis.IsNesting.tailIdeal` is membership in the tail span. -/
 @[simp]
 theorem IsNesting.mem_tailIdeal {e : Basis ι R L} (h : e.IsNesting) {j : ι} {y : L} :
     y ∈ h.tailIdeal j ↔ y ∈ span R (e '' Ici j) := by
   rw [← LieSubmodule.mem_toSubmodule, h.toSubmodule_tailIdeal]
 
-/-- For a nesting basis indexed by `Fin d`, the `k`-th term of the (zero-based) lower central
-series lies in the span of the basis vectors `e l` with `k ≤ l`. -/
+/-- For a nesting basis indexed by {lean}`Fin d`, the {lean}`k`-th term of the (zero-based) lower
+central series lies in the span of the basis vectors $`e(l)` with $`k \le l`. -/
 theorem IsNesting.toSubmodule_lowerCentralSeries_le {d : ℕ} {e : Basis (Fin d) R L}
     (h : e.IsNesting) (k : ℕ) :
     (lowerCentralSeries R L L k).toSubmodule ≤ span R (e '' {l | k ≤ (l : ℕ)}) := by
@@ -136,7 +147,8 @@ theorem IsNesting.toSubmodule_lowerCentralSeries_le {d : ℕ} {e : Basis (Fin d)
     simp only [mem_ofPred_eq, mem_Ioi, Fin.lt_def] at hl hm ⊢
     omega
 
-/-- A Lie algebra with a nesting basis indexed by `Fin d` is nilpotent of class at most `d`. -/
+/-- A Lie algebra with a nesting basis indexed by {lean}`Fin d` is nilpotent of class at most
+{lean}`d`. -/
 theorem IsNesting.lowerCentralSeries_eq_bot {d : ℕ} {e : Basis (Fin d) R L} (h : e.IsNesting) :
     lowerCentralSeries R L L d = ⊥ := by
   have hempty : {l : Fin d | d ≤ (l : ℕ)} = ∅ := by
@@ -145,14 +157,14 @@ theorem IsNesting.lowerCentralSeries_eq_bot {d : ℕ} {e : Basis (Fin d) R L} (h
   have := h.toSubmodule_lowerCentralSeries_le d
   rwa [hempty, image_empty, span_empty, le_bot_iff, LieSubmodule.toSubmodule_eq_bot] at this
 
-/-- A Lie algebra with a nesting basis indexed by `Fin d` is nilpotent. -/
+/-- A Lie algebra with a nesting basis indexed by {lean}`Fin d` is nilpotent. -/
 theorem IsNesting.isNilpotent {d : ℕ} {e : Basis (Fin d) R L} (h : e.IsNesting) :
     LieRing.IsNilpotent L :=
   (isNilpotent_iff R L L).mpr ⟨d, h.lowerCentralSeries_eq_bot⟩
 
-/-- Over a reduced ring, a basis of a nilpotent Lie algebra has the nesting property if and only
-if every tail span `span {e l | j ≤ l}` is stable under brackets with `L`, that is, is the
-underlying submodule of a Lie ideal. -/
+/-- Over a reduced ring, a basis of a nilpotent Lie algebra has the nesting property if and only if
+every tail span $`\operatorname{span}\{e(l) \mid j \le l\}` is stable under brackets with {lean}`L`,
+that is, is the underlying submodule of a Lie ideal. -/
 theorem isNesting_iff_lie_mem_span_image_Ici [IsReduced R] [LieRing.IsNilpotent L]
     {e : Basis ι R L} :
     e.IsNesting ↔ ∀ (j : ι) (x y : L), y ∈ span R (e '' Ici j) → ⁅x, y⁆ ∈ span R (e '' Ici j) := by
@@ -189,8 +201,9 @@ theorem isNesting_iff_lie_mem_span_image_Ici [IsReduced R] [LieRing.IsNilpotent 
   have hc0 : c = 0 := IsNilpotent.eq_zero ⟨n, by simpa [hn] using hcn⟩
   simpa [hc0] using hc
 
-/-- Over a reduced ring, a basis of a nilpotent Lie algebra has the nesting property if and only
-if every tail span `span {e l | j ≤ l}` is the underlying submodule of a Lie ideal. -/
+/-- Over a reduced ring, a basis of a nilpotent Lie algebra has the nesting property if and only if
+every tail span $`\operatorname{span}\{e(l) \mid j \le l\}` is the underlying submodule of a Lie
+ideal. -/
 theorem isNesting_iff_exists_lieIdeal [IsReduced R] [LieRing.IsNilpotent L] {e : Basis ι R L} :
     e.IsNesting ↔ ∀ j : ι, ∃ I : LieIdeal R L, I.toSubmodule = span R (e '' Ici j) := by
   refine ⟨fun h j ↦ ⟨h.tailIdeal j, h.toSubmodule_tailIdeal j⟩, fun H ↦ ?_⟩

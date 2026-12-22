@@ -11,16 +11,18 @@ public import Mathlib.RingTheory.Flat.CategoryTheory
 import TauCeti.Algebra.Homology.ShortComplex.PreservesHomology
 import TauCeti.Algebra.Homology.ModuleCat.Basic
 
+set_option doc.verso true
+
 /-!
 # Tensor products and Hom-complex cohomology
 
-For a chain complex `C` of finite projective modules, tensoring `Hom(C, N)` with a module `T`
-is the same as replacing its coefficients by `T ⊗ N`. If `T` is flat, this gives a comparison
-on cohomology. In particular it applies to Koszul complexes of finite projective modules.
-This is the flat base-change comparison used for first Koszul cohomology in the extension
+For a chain complex $`C` of finite projective modules, tensoring $`\operatorname{Hom}(C, N)` with a
+module $`T` is the same as replacing its coefficients by $`T \otimes N`. If $`T` is flat, this gives
+a comparison on cohomology. In particular it applies to Koszul complexes of finite projective
+modules. This is the flat base-change comparison used for first Koszul cohomology in the extension
 descent argument of the Stacks Project, Lemma 15.91.8 (05EG).
 
-The termwise comparison is Mathlib's `lTensorHomEquivHomLTensor`; the cohomology comparison
+The termwise comparison is Mathlib's {name}`lTensorHomEquivHomLTensor`; the cohomology comparison
 uses preservation of homology by the exact functor tensoring with a flat module.
 -/
 
@@ -39,8 +41,8 @@ variable {R : Type u} [CommRing R] {α : Type*} [AddRightCancelSemigroup α] [On
   [∀ i, Module.Finite R (C.X i)] [∀ i, Module.Projective R (C.X i)]
 
 /-- Tensoring the coefficients of the Hom complex of a complex of finite projective modules
-commutes with forming the Hom complex. In degree `i`, the comparison sends `t ⊗ f` to
-`x ↦ t ⊗ f x`. No flatness of the tensor factor is required. -/
+commutes with forming the Hom complex. In degree $`i`, the comparison sends $`t \otimes f` to
+$`x \mapsto t \otimes f x`. No flatness of the tensor factor is required. -/
 noncomputable def tensorLinearYonedaObjIso :
     ((tensorLeft T).mapHomologicalComplex (ComplexShape.up α)).obj (C.linearYonedaObj R N) ≅
       C.linearYonedaObj R (T ⊗ N) := by
@@ -101,8 +103,9 @@ theorem tensorLinearYonedaObjIso_naturality {N' : ModuleCat.{u} R} (g : N ⟶ N'
   ext x
   rfl
 
-/-- Flat tensor products commute with the cohomology of the Hom complex of a complex of
-finite projective modules. The comparison is induced by `t ⊗ f ↦ (x ↦ t ⊗ f x)`. -/
+/-- Flat tensor products commute with the cohomology of the Hom complex of a complex of finite
+projective modules. The comparison is induced by $`t \otimes f \mapsto (x \mapsto t \otimes f x)`.
+-/
 noncomputable def tensorLinearYonedaHomologyIso [Module.Flat R T] (i : α) :
     T ⊗ (C.linearYonedaObj R N).homology i ≅
       (C.linearYonedaObj R (T ⊗ N)).homology i :=
@@ -131,7 +134,7 @@ theorem tensorLinearYonedaHomologyIso_homologyπ [Module.Flat R T] (i : α) :
             (HomologicalComplex.homologyπ_naturality (C.tensorLinearYonedaObjIso T N).hom i)
 
 /-- On a pure tensor, the Hom-cohomology comparison is the map induced by the
-coefficient homomorphism `n ↦ t ⊗ n`. -/
+coefficient homomorphism $`n \mapsto t \otimes n`. -/
 @[simp]
 theorem tensorLinearYonedaHomologyIso_hom_tmul [Module.Flat R T] (i : α) (t : T)
     (z : (C.linearYonedaObj R N).homology i) :

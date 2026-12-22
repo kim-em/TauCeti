@@ -12,47 +12,52 @@ public import TauCeti.Algebra.Category.ModuleCat.ChangeOfRings
 public import TauCeti.Algebra.Homology.EulerCharacteristic.Fiber
 public import TauCeti.Algebra.Homology.LinearHomComplex.Bidual
 public import TauCeti.LinearAlgebra.Dual.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strongly even complexes of modules
 
-A complex `C` of modules over a commutative ring `R` is *strongly even*
-(`HomologicalComplex.IsStronglyEven`) when every term `Cⁱ` has even rank at every prime of `R`,
-that is, when the localization of `Cⁱ` at every prime has even `finrank`. As `finrank` is `0`
-for a module that is not finite, a term that is not finitely generated counts as even; the
-predicate is meant for complexes of finite modules. For a complex of finite projective modules
-it says that each term has locally constant even rank; over a field it says that every term has
-even `finrank`, which for finite-dimensional terms is even dimension
-(`HomologicalComplex.isStronglyEven_iff_forall_even_finrank`).
+A complex $`C` of modules over a commutative ring $`R` is _strongly even_
+({forward}`HomologicalComplex.IsStronglyEven`) when every term $`C^i` has even rank at every prime
+of $`R`, that is, when the localization of $`C^i` at every prime has even
+{name (full := Module.finrank)}`finrank`. As {name (full := Module.finrank)}`finrank` is $`0` for a
+module that is not finite, a term that is not finitely generated counts as even; the predicate is
+meant for complexes of finite modules. For a complex of finite projective modules it says that each
+term has locally constant even rank; over a field it says that every term has even
+{name (full := Module.finrank)}`finrank`, which for finite-dimensional terms is even dimension
+({forward}`HomologicalComplex.isStronglyEven_iff_forall_even_finrank`).
 
-Strong evenness concerns the terms only. In determinant computations it is the condition under
-which the termwise determinant lines `det Cⁱ` all have even parity, so that rearranging them
-introduces no Koszul signs. It is neither implied by nor implies even dimension of every
-cohomology group: the acyclic complex `K → K` with identity differential is not strongly even,
-while `K² → K²` with differential `diag(1, 0)` is strongly even but has one-dimensional
-cohomology in both degrees.
+Strong evenness concerns the terms only. In determinant computations it is the condition under which
+the termwise determinant lines $`\det C^i` all have even parity, so that rearranging them introduces
+no Koszul signs. It is neither implied by nor implies even dimension of every cohomology group: the
+acyclic complex $`K \to K` with identity differential is not strongly even, while $`K^2 \to K^2`
+with differential $`\operatorname{diag}(1, 0)` is strongly even but has one-dimensional cohomology
+in both degrees.
 
 ## Main results
 
-* `HomologicalComplex.isStronglyEven_iff_of_iso`: strong evenness depends only on the terms up to
-  isomorphism.
-* `HomologicalComplex.isStronglyEven_single_iff`, `HomologicalComplex.isStronglyEven_double_iff`:
-  one- and two-term complexes.
-* `HomologicalComplex.IsStronglyEven.biprod`: direct sums of complexes of finite flat modules.
-* `HomologicalComplex.IsStronglyEven.mapExtendScalars`: extension of scalars.
-* `CochainComplex.isStronglyEven_shift_iff`: every shift `C⟦n⟧` of a cochain complex is strongly
-  even exactly when `C` is.
-* `CochainComplex.isStronglyEven_linearDual_iff`: for complexes of finite projective modules,
-  the dual complex `C∨` is strongly even exactly when `C` is.
-* `HomologicalComplex.IsStronglyEven.even_eulerChar`: a strongly even complex of free modules has
-  even Euler characteristic.
-* `HomologicalComplex.IsStronglyEven.even_homologyEulerChar` and
-  `HomologicalComplex.IsStronglyEven.even_homologyEulerChar_fiber`: a bounded strongly even complex
-  has even cohomological Euler characteristic over a field, and over every residue field of the
-  base ring.
+* {forward}`HomologicalComplex.isStronglyEven_iff_of_iso`: strong evenness depends only on the terms
+  up to isomorphism.
+* {forward}`HomologicalComplex.isStronglyEven_single_iff`,
+  {forward}`HomologicalComplex.isStronglyEven_double_iff`: one- and two-term complexes.
+* {forward}`HomologicalComplex.IsStronglyEven.biprod`: direct sums of complexes of finite flat
+  modules.
+* {forward}`HomologicalComplex.IsStronglyEven.mapExtendScalars`: extension of scalars.
+* {forward}`CochainComplex.isStronglyEven_shift_iff`: every shift $`C⟦n⟧` of a cochain complex is
+  strongly even exactly when $`C` is.
+* {forward}`CochainComplex.isStronglyEven_linearDual_iff`: for complexes of finite projective
+  modules, the dual complex $`C\lor` is strongly even exactly when $`C` is.
+* {forward}`HomologicalComplex.IsStronglyEven.even_eulerChar`: a strongly even complex of free
+  modules has even Euler characteristic.
+* {forward}`HomologicalComplex.IsStronglyEven.even_homologyEulerChar` and
+  {forward}`HomologicalComplex.IsStronglyEven.even_homologyEulerChar_fiber`: a bounded strongly even
+  complex has even cohomological Euler characteristic over a field, and over every residue field of
+  the base ring.
 
 The value of the Euler characteristic is not invariant under shifts, only its parity:
-`K²` in degree `-1` has Euler characteristic `-2` and its shift to degree `0` has `2`.
+$`K^2` in degree $`-1` has Euler characteristic $`-2` and its shift to degree $`0` has $`2`.
 
 ## References
 
@@ -71,11 +76,11 @@ namespace HomologicalComplex
 
 variable {R : Type u} [CommRing R] {ι : Type*} {c : ComplexShape ι}
 
-/-- A complex of `R`-modules is **strongly even** when each of its terms has even rank at every
-prime of `R`: for every index `i` and every prime `p`, the localization of `Cⁱ` at `p` has even
-`finrank`. Since `finrank` is `0` for modules that are not finite, a term that is not finitely
-generated counts as even. Over a field this says that every term has even `finrank`, that is,
-even dimension when the terms are finite-dimensional. -/
+/-- A complex of {lean}`R`-modules is *strongly even* when each of its terms has even rank at every
+prime of {lean}`R`: for every index $`i` and every prime $`p`, the localization of $`C^i` at $`p`
+has even {name}`finrank`. Since {name}`finrank` is $`0` for modules that are not finite, a term that
+is not finitely generated counts as even. Over a field this says that every term has even
+{name}`finrank`, that is, even dimension when the terms are finite-dimensional. -/
 def IsStronglyEven (C : HomologicalComplex (ModuleCat.{v} R) c) : Prop :=
   ∀ i (p : PrimeSpectrum R), Even (rankAtStalk (C.X i) p)
 
@@ -112,7 +117,7 @@ theorem isStronglyEven_of_forall_isZero (h : ∀ i, IsZero (C.X i)) : C.IsStrong
 theorem isStronglyEven_of_isZero (h : IsZero C) : C.IsStronglyEven :=
   isStronglyEven_of_forall_isZero fun i ↦ (eval _ c i).map_isZero h
 
-/-- A complex of free modules is strongly even exactly when every term has even `finrank`. In
+/-- A complex of free modules is strongly even exactly when every term has even {name}`finrank`. In
 particular, a complex of finite-dimensional vector spaces is strongly even exactly when every
 term has even dimension. -/
 theorem isStronglyEven_iff_forall_even_finrank [Nontrivial R] [∀ i, Module.Free R (C.X i)] :
@@ -140,8 +145,9 @@ theorem isStronglyEven_single_iff (j : ι) (M : ModuleCat.{v} R) :
 
 end single
 
-/-- The two-term complex `f : X₀ ⟶ X₁` in distinct degrees `i₀` and `i₁` is strongly even exactly
-when both `X₀` and `X₁` have even rank at every prime; the map `f` plays no role. -/
+/-- The two-term complex $`f : X_0 \longrightarrow X_1` in distinct degrees {lean}`i₀` and
+{lean}`i₁` is strongly even exactly when both {lean}`X₀` and {lean}`X₁` have even rank at every
+prime; the map {lean}`f` plays no role. -/
 theorem isStronglyEven_double_iff {X₀ X₁ : ModuleCat.{v} R} (f : X₀ ⟶ X₁) {i₀ i₁ : ι}
     (hi₀₁ : c.Rel i₀ i₁) (h : i₀ ≠ i₁) :
     (double f hi₀₁).IsStronglyEven ↔ (∀ p : PrimeSpectrum R, Even (rankAtStalk X₀ p)) ∧
@@ -168,9 +174,9 @@ theorem IsStronglyEven.biprod [∀ i, Module.Finite R (C.X i)] [∀ i, Module.Fl
     rankAtStalk_prod, Pi.add_apply]
   exact (hC i p).add (hD i p)
 
-/-- Extension of scalars along an algebra `R → S` preserves strong evenness of complexes of
-finite flat modules: the rank of `S ⊗[R] M` at a prime of `S` is the rank of `M` at its
-contraction. -/
+/-- Extension of scalars along an algebra $`R \to S` preserves strong evenness of complexes of
+finite flat modules: the rank of $`S \otimes_{R} M` at a prime of {lean}`S` is the rank of $`M` at
+its contraction. -/
 theorem IsStronglyEven.mapExtendScalars {S : Type*} [CommRing S] [Algebra R S]
     [∀ i, Module.Finite R (C.X i)] [∀ i, Module.Flat R (C.X i)] (hC : C.IsStronglyEven) :
     (((ModuleCat.extendScalars (algebraMap R S)).mapHomologicalComplex c).obj C).IsStronglyEven :=
@@ -182,7 +188,7 @@ theorem IsStronglyEven.mapExtendScalars {S : Type*} [CommRing S] [Algebra R S]
   exact hC i _
 
 /-- A strongly even complex of free modules has even Euler characteristic. No boundedness is
-needed: Mathlib's Euler characteristic is a `finsum`, which is `0` when infinitely many terms
+needed: Mathlib's Euler characteristic is a {name}`finsum`, which is $`0` when infinitely many terms
 are nonzero. -/
 theorem IsStronglyEven.even_eulerChar [c.EulerCharSigns] [Nontrivial R]
     [∀ i, Module.Free R (C.X i)]
@@ -202,7 +208,7 @@ section shift
 variable {R : Type u} [CommRing R]
 
 /-- A shift of a cochain complex is strongly even exactly when the complex is: the terms of
-`C⟦n⟧` are those of `C`, moved across `n` degrees. -/
+{lean}`C⟦n⟧` are those of {lean}`C`, moved across {lean}`n` degrees. -/
 @[simp]
 theorem isStronglyEven_shift_iff (C : CochainComplex (ModuleCat.{v} R) ℤ) (n : ℤ) :
     (C⟦n⟧).IsStronglyEven ↔ C.IsStronglyEven := by
@@ -216,9 +222,9 @@ section dual
 
 variable {R : Type u} [CommRing R] (C : CochainComplex (ModuleCat.{u} R) ℤ)
 
-/-- For a complex of finite projective modules, the dual complex `C∨` is strongly even exactly
-when `C` is: its term in degree `n` is the dual of the term of `C` in degree `-n`, which has the
-same rank at every prime. -/
+/-- For a complex of finite projective modules, the dual complex $`C\lor` is strongly even exactly
+when {lean}`C` is: its term in degree $`n` is the dual of the term of {lean}`C` in degree $`-n`,
+which has the same rank at every prime. -/
 @[simp]
 theorem isStronglyEven_linearDual_iff [∀ i, Module.Finite R (C.X i)]
     [∀ i, Module.Projective R (C.X i)] :
@@ -237,10 +243,10 @@ end CochainComplex
 
 namespace HomologicalComplex
 
-/-- **Even cohomological Euler characteristic.** A bounded strongly even complex of
-finite-dimensional vector spaces has even cohomological Euler characteristic. The individual
-cohomology groups may be odd-dimensional, as for `K² → K²` with differential `diag(1, 0)`; only
-their alternating sum is even. -/
+/-- *Even cohomological Euler characteristic.* A bounded strongly even complex of finite-dimensional
+vector spaces has even cohomological Euler characteristic. The individual cohomology groups may be
+odd-dimensional, as for $`K^2 \to K^2` with differential $`\operatorname{diag}(1, 0)`; only their
+alternating sum is even. -/
 theorem IsStronglyEven.even_homologyEulerChar {K : Type u} [Field K]
     {C : CochainComplex (ModuleCat.{v} K) ℤ} (hC : C.IsStronglyEven)
     [∀ i, Module.Finite K (C.X i)] (a b : ℤ) [C.IsStrictlyGE a] [C.IsStrictlyLE b] :
@@ -248,10 +254,10 @@ theorem IsStronglyEven.even_homologyEulerChar {K : Type u} [Field K]
   rw [← CochainComplex.eulerChar_eq_homologyEulerChar C (fun _ ↦ inferInstance) a b]
   exact hC.even_eulerChar
 
-/-- **Even cohomological Euler characteristic on every fibre.** For a bounded strongly even
-complex `C` of finite flat modules over a commutative ring `R`, and every prime `p` of `R`, the
-cohomology of `κ(p) ⊗ C` has even Euler characteristic. The cohomology groups themselves need
-not have constant or even dimension. -/
+/-- *Even cohomological Euler characteristic on every fibre.* For a bounded strongly even complex
+{lean}`C` of finite flat modules over a commutative ring {lean}`R`, and every prime {lean}`p` of
+{lean}`R`, the cohomology of $`\kappa(p) \otimes C` has even Euler characteristic. The cohomology
+groups themselves need not have constant or even dimension. -/
 theorem IsStronglyEven.even_homologyEulerChar_fiber {R : Type u} [CommRing R]
     {C : CochainComplex (ModuleCat.{u} R) ℤ} (hC : C.IsStronglyEven)
     [∀ i, Module.Finite R (C.X i)] [∀ i, Module.Flat R (C.X i)] (a b : ℤ)

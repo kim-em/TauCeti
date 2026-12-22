@@ -11,75 +11,85 @@ public import TauCeti.Algebra.Homology.Monoidal.Tensor.Symmetry
 public import TauCeti.CategoryTheory.Monoidal.Preadditive
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 public import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Koszul braiding on cochain complexes
 
-Mathlib's `HomologicalComplex.monoidalCategory`, instantiated at `ComplexShape.up ℤ` and its
-`ComplexShape.TensorSigns`, makes `CochainComplex C ℤ` monoidal by totalizing the
-degreewise tensor product.  It does not make it braided: Mathlib's `GradedObject.braidedCategory`
+Mathlib's {name}`HomologicalComplex.monoidalCategory`, instantiated at {lean}`ComplexShape.up ℤ` and
+its {name}`ComplexShape.TensorSigns`, makes $`\operatorname{CochainComplex}(C, \mathbb{Z})` monoidal
+by totalizing the degreewise tensor product. It does not make it braided: Mathlib's
+{name (scope := "Mathlib.CategoryTheory.GradedObject.Braiding")}`CategoryTheory.GradedObject.braidedCategory`
 uses the braiding of the base category on each summand with no sign, and that map does not commute
 with the totalized differential.
 
-Here `C` is any braided monoidal preadditive category with a zero object and the
+Here $`C` is any braided monoidal preadditive category with a zero object and the
 coproduct and tensor-preservation hypotheses of Mathlib's totalized monoidal structure.
 When the coefficient braiding is symmetric, so is the Koszul braiding.
 
-The braiding is the signed interchange `HomologicalComplex.tensorBraiding`, whose sign comes from
-Mathlib's `TotalComplexShapeSymmetry (up ℤ) (up ℤ) (up ℤ)`.  On the bidegree-`(p, q)` summand of
-`X ⊗ Y` it is `(-1)^{p * q}` times the braiding of `C`. For modules, this is
-`x ⊗ y ↦ (-1)^{|x| * |y|} y ⊗ x` on homogeneous elements.  The sign is forced: the totalized
-differential carries `ComplexShape.up ℤ`'s tensor signs `ε₁ = 1` and `ε₂ (p, q) = (-1)^p`, and the
-two Leibniz terms match after transposing exactly when the summand map is scaled by
-`(-1)^{p * q}`.  This file proves the hexagon identities and assembles the braided and symmetric
-structures.
+The braiding is the signed interchange {name}`HomologicalComplex.tensorBraiding`, whose sign comes
+from Mathlib's
+{lean}`TotalComplexShapeSymmetry (ComplexShape.up ℤ) (ComplexShape.up ℤ) (ComplexShape.up ℤ)`. On
+the bidegree-$`(p, q)` summand of $`X \otimes Y` it is $`(-1)^{p \cdot q}` times the braiding of
+$`C`. For modules, this is $`x \otimes y \mapsto (-1)^{|x| \cdot |y|} y \otimes x` on homogeneous
+elements. The sign is forced: the totalized differential carries {lean}`ComplexShape.up ℤ`'s tensor
+signs $`\varepsilon_1 = 1` and $`\varepsilon_2 (p, q) = (-1)^p`, and the two Leibniz terms match
+after transposing exactly when the summand map is scaled by $`(-1)^{p \cdot q}`. This file proves
+the hexagon identities and assembles the braided and symmetric structures.
 
 ## Main definitions
 
-* `TauCeti.koszulBraidedCategory` and `TauCeti.koszulSymmetricCategory`: the `BraidedCategory`
-  and `SymmetricCategory` instances on `CochainComplex C ℤ`, whose braiding `β_ X Y` is
-  `HomologicalComplex.tensorBraiding X Y` (`TauCeti.braiding_eq_tensorBraiding`).
+* {forward}`TauCeti.koszulBraidedCategory` and {forward}`TauCeti.koszulSymmetricCategory`: the
+  {name (full := CategoryTheory.BraidedCategory)}`BraidedCategory` and
+  {name (full := CategoryTheory.SymmetricCategory)}`SymmetricCategory` instances on
+  $`\operatorname{CochainComplex}(C, \mathbb{Z})`, whose braiding $`\beta_X Y` is
+  {name}`HomologicalComplex.tensorBraiding` of $`X` and $`Y`
+  ({forward}`TauCeti.braiding_eq_tensorBraiding`).
 
 ## Main results
 
-* `TauCeti.tensorBraiding_hexagon_forward` and `TauCeti.tensorBraiding_hexagon_reverse`: the
-  two hexagon identities.
-* `TauCeti.ι_tensorμ`: on a homogeneous summand, the middle-four interchange
-  `MonoidalCategory.tensorμ` of cochain complexes is that of `C`, with the Koszul sign of
-  the two factors it exchanges.
+* {forward}`TauCeti.tensorBraiding_hexagon_forward` and
+  {forward}`TauCeti.tensorBraiding_hexagon_reverse`: the two hexagon identities.
+* {forward}`TauCeti.ι_tensorμ`: on a homogeneous summand, the middle-four interchange
+  {name (full := CategoryTheory.MonoidalCategory.tensorμ)}`MonoidalCategory.tensorμ` of cochain
+  complexes is that of $`C`, with the Koszul sign of the two factors it exchanges.
 
-The two auxiliary equations `HomologicalComplex.whiskerLeft_eq_mapBifunctorMap` and
-`HomologicalComplex.whiskerRight_eq_mapBifunctorMap` of
-`TauCeti/Algebra/Homology/Monoidal/Basic.lean`, which record that the whiskerings of
-`CochainComplex C ℤ` are `HomologicalComplex.mapBifunctorMap`, are used in the hexagon proofs.
+The two auxiliary equations {name}`HomologicalComplex.whiskerLeft_eq_mapBifunctorMap` and
+{name}`HomologicalComplex.whiskerRight_eq_mapBifunctorMap` of
+{module}`TauCeti.Algebra.Homology.Monoidal.Basic`, which record that the whiskerings of
+$`\operatorname{CochainComplex}(C, \mathbb{Z})` are {name}`HomologicalComplex.mapBifunctorMap`, are
+used in the hexagon proofs.
 
 For module-valued complexes, this braiding supplies the signs in Hom-complex composition
 and in the tensor product and opposite of differential graded categories.
 
 ## Implementation notes
 
-The braiding `β_ X Y` is `HomologicalComplex.tensorBraiding X Y` for Mathlib's `up ℤ` symmetry
-signs, so its summand formulas, naturality and involutivity come from the generic API of
-`TauCeti/Algebra/Homology/Monoidal/Tensor/Symmetry.lean`: on the summand `X^p ⊗ Y^q` it is given by
-`HomologicalComplex.ιTensorObj_tensorBraiding_hom_f`, whose sign `ComplexShape.σ_up_ℤ` rewrites to
-`(p * q).negOnePow`. The inverse is identified with the
-braiding for the reversed coefficient braiding
-(`HomologicalComplex.tensorBraiding_inv_eq_reverseBraiding`), which turns the first hexagon
+The braiding $`\beta_X Y` is {name}`HomologicalComplex.tensorBraiding` of $`X` and $`Y` for
+Mathlib's $`up \mathbb{Z}` symmetry signs, so its summand formulas, naturality and involutivity come
+from the generic API of {module}`TauCeti.Algebra.Homology.Monoidal.Tensor.Symmetry`: on the summand
+$`X^p \otimes Y^q` it is given by {name}`HomologicalComplex.ιTensorObj_tensorBraiding_hom_f`, whose
+sign {name}`ComplexShape.σ_up_ℤ` rewrites to {forward_lean}`(p * q : ℤ).negOnePow`. The inverse is
+identified with the braiding for the reversed coefficient braiding
+({name}`HomologicalComplex.tensorBraiding_inv_eq_reverseBraiding`), which turns the first hexagon
 identity into the second.
 
 The hypotheses are the graded-object tensor existence and preservation classes used by
-Mathlib's `HomologicalComplex.monoidalCategory`. In particular, modules over a commutative
+Mathlib's {name}`HomologicalComplex.monoidalCategory`. In particular, modules over a commutative
 ring satisfy them through their closed symmetric monoidal structure.
 
 ## References
 
-* The totalized monoidal structure `HomologicalComplex.monoidalCategory` in
-  `Mathlib/Algebra/Homology/Monoidal.lean`, by Joël Riou and Kim Morrison, and the unsigned
-  `GradedObject.Monoidal.braiding` of `Mathlib/CategoryTheory/GradedObject/Braiding.lean` and the
-  signed `HomologicalComplex.mapBifunctorFlipIso` of `Mathlib/Algebra/Homology/BifunctorFlip.lean`,
-  both by Joël Riou.  This file adds the complex-level braided-category axioms; nothing is
-  vendored.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.1, for the sign
+* The totalized monoidal structure {name}`HomologicalComplex.monoidalCategory` in
+  {module}`Mathlib.Algebra.Homology.Monoidal`, by Joël Riou and Kim Morrison, and the unsigned
+  {name (scope := "Mathlib.CategoryTheory.GradedObject.Braiding")}`CategoryTheory.GradedObject.Monoidal.braiding`
+  of {module -checked}`Mathlib.CategoryTheory.GradedObject.Braiding` and the signed
+  {name}`HomologicalComplex.mapBifunctorFlipIso` of
+  {module}`Mathlib.Algebra.Homology.BifunctorFlip`, both by Joël Riou. This file adds the
+  complex-level braided-category axioms; nothing is vendored.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.1, for the sign
   convention.
 -/
 
@@ -218,8 +228,9 @@ private lemma ι₁₂_hexagon_forward_rhs (p q r j : ℤ)
   rw [Linear.comp_units_smul, Linear.comp_units_smul, smul_smul, ← Int.negOnePow_add,
     show p * q + p * r = p * (q + r) by ring]
 
-/-- **The first hexagon identity** for the signed interchange of cochain complexes, the
-`hexagon_forward` axiom of `TauCeti.koszulBraidedCategory`. -/
+/-- *The first hexagon identity* for the signed interchange of cochain complexes, the
+{name (full := CategoryTheory.BraidedCategory.hexagon_forward)}`hexagon_forward` axiom of
+{forward}`TauCeti.koszulBraidedCategory`. -/
 lemma tensorBraiding_hexagon_forward :
     (α_ X Y Z).hom ≫ (HomologicalComplex.tensorBraiding X (Y ⊗ Z)).hom ≫ (α_ Y Z X).hom =
       ((HomologicalComplex.tensorBraiding X Y).hom ▷ Z) ≫ (α_ Y X Z).hom ≫
@@ -239,8 +250,9 @@ end Hexagon
 variable [∀ X, PreservesColimit (Functor.empty.{0} C) ((curriedTensor C).obj X)]
   [∀ (W X Y Z : GradedObject ℤ C), GradedObject.HasTensor₄ObjExt W X Y Z]
 
-/-- **The second hexagon identity** for the signed interchange of cochain complexes, the
-`hexagon_reverse` axiom of `TauCeti.koszulBraidedCategory`. -/
+/-- *The second hexagon identity* for the signed interchange of cochain complexes, the
+{name (full := CategoryTheory.BraidedCategory.hexagon_reverse)}`hexagon_reverse` axiom of
+{forward}`TauCeti.koszulBraidedCategory`. -/
 lemma tensorBraiding_hexagon_reverse (X Y Z : CochainComplex C ℤ) :
     (α_ X Y Z).inv ≫ (HomologicalComplex.tensorBraiding (X ⊗ Y) Z).hom ≫ (α_ Z X Y).inv =
       (X ◁ (HomologicalComplex.tensorBraiding Y Z).hom) ≫ (α_ X Z Y).inv ≫
@@ -255,10 +267,10 @@ lemma tensorBraiding_hexagon_reverse (X Y Z : CochainComplex C ℤ) :
   let := reverseBraiding C
   exact tensorBraiding_hexagon_forward C Z X Y
 
-/-- Cochain complexes in `C` form a braided monoidal category under the Koszul braiding: on the
-summand `X^p ⊗ Y^q` of Mathlib's totalized tensor product it is `(-1)^(p * q)` times the
-coefficient braiding of `X^p` and `Y^q`. For complexes of modules, whose coefficient braiding is
-the tensor flip, this is `x ⊗ y ↦ (-1)^{|x| * |y|} y ⊗ x`. -/
+/-- Cochain complexes in {lean}`C` form a braided monoidal category under the Koszul braiding: on
+the summand $`X^p \otimes Y^q` of Mathlib's totalized tensor product it is $`(-1)^{p \cdot q}` times
+the coefficient braiding of $`X^p` and $`Y^q`. For complexes of modules, whose coefficient braiding
+is the tensor flip, this is $`x \otimes y \mapsto (-1)^{|x| \cdot |y|} y \otimes x`. -/
 noncomputable instance koszulBraidedCategory :
     BraidedCategory (CochainComplex C ℤ) where
   braiding X Y := HomologicalComplex.tensorBraiding X Y
@@ -267,20 +279,20 @@ noncomputable instance koszulBraidedCategory :
   hexagon_forward X Y Z := tensorBraiding_hexagon_forward C X Y Z
   hexagon_reverse X Y Z := tensorBraiding_hexagon_reverse C X Y Z
 
-/-- The braiding of the monoidal category `CochainComplex C ℤ` is the signed interchange
-`HomologicalComplex.tensorBraiding`. -/
+/-- The braiding of the monoidal category {lean}`CochainComplex C ℤ` is the signed interchange
+{name}`HomologicalComplex.tensorBraiding`. -/
 lemma braiding_eq_tensorBraiding (X Y : CochainComplex C ℤ) :
     β_ X Y = HomologicalComplex.tensorBraiding X Y :=
   (rfl)
 
 section TensorMu
 
-/-- **The middle-four interchange on a homogeneous summand.**  On the summand
-`(X₁.X a ⊗ X₂.X b) ⊗ (Y₁.X c ⊗ Y₂.X d)` of `(X₁ ⊗ X₂) ⊗ (Y₁ ⊗ Y₂)`, the interchange
-`MonoidalCategory.tensorμ` of cochain complexes is the interchange of the four coefficient objects,
-landing
-in the summand `(X₁.X a ⊗ Y₁.X c) ⊗ (X₂.X b ⊗ Y₂.X d)`, with the Koszul sign `(-1)^(b * c)` of
-moving the degree-`b` factor past the degree-`c` factor. -/
+/-- *The middle-four interchange on a homogeneous summand.* On the summand
+{lean}`(X₁.X a ⊗ X₂.X b) ⊗ (Y₁.X c ⊗ Y₂.X d)` of $`(X_1 \otimes X_2) \otimes (Y_1 \otimes Y_2)`, the
+interchange {name}`MonoidalCategory.tensorμ` of cochain complexes is the interchange of the four
+coefficient objects, landing in the summand {lean}`(X₁.X a ⊗ Y₁.X c) ⊗ (X₂.X b ⊗ Y₂.X d)`, with the
+Koszul sign $`(-1)^{b \cdot c}` of moving the degree-{lean}`b` factor past the degree-{lean}`c`
+factor. -/
 @[reassoc]
 lemma ι_tensorμ (X₁ X₂ Y₁ Y₂ : CochainComplex C ℤ) (a b c d ab cd n : ℤ)
     (hab : a + b = ab) (hcd : c + d = cd) (h : ab + cd = n) :

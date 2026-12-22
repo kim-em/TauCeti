@@ -12,13 +12,15 @@ public import Mathlib.CategoryTheory.Monoidal.Closed.Braided
 import Mathlib.Algebra.Category.ModuleCat.AB
 import Mathlib.RingTheory.Flat.CategoryTheory
 
+set_option doc.verso true
+
 /-!
 # Unbounded K-flat resolutions of module complexes
 
 Every cochain complex of modules over a commutative ring, without any boundedness assumption,
 receives a quasi-isomorphism from a K-flat complex. Such a resolution computes the derived tensor
 product of unbounded complexes of modules. This is the case of
-`CochainComplex.exists_quasiIso_isKFlat` in which every module is covered by the free module
+{name}`CochainComplex.exists_quasiIso_isKFlat` in which every module is covered by the free module
 on its elements.
 
 ## References

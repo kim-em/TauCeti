@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Homology.Hypercube.HomotopyEquiv
 public import TauCeti.Algebra.Homology.Hypercube.MappingCone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasi-isomorphisms of hypercubes of chain complexes
@@ -17,45 +20,45 @@ the total complex inherits exactness from the vertex complexes, and that a map o
 inherits being a quasi-isomorphism from its vertex maps, by induction on the dimension rather
 than through the spectral sequence of the filtration.
 
-* **Acyclicity.** If every vertex complex `(C S, D_{S,S})` is exact, so is the total complex
-  (`TauCeti.ChainHypercube.ker_total_le_range_total`). The proof is by induction on the number of
-  directions: in a direction `a`, the total complex of the hypercube is an extension of the total
-  complex of its `0`-face by that of its `1`-face
-  (`TauCeti.ChainHypercube.isShortExactDifferential_inclFaceOne_projFaceZero`), and both faces are
-  hypercubes in fewer directions with the same vertex complexes.
-* **Quasi-isomorphisms.** A map of hypercubes `F : H → H'` whose vertex maps `F_{S,S}` induce
+* *Acyclicity.* If every vertex complex $`(C S, D_{S,S})` is exact, so is the total complex
+  ({forward}`TauCeti.ChainHypercube.ker_total_le_range_total`). The proof is by induction on the
+  number of directions: in a direction $`a`, the total complex of the hypercube is an extension of
+  the total complex of its $`0`-face by that of its $`1`-face
+  ({name}`TauCeti.ChainHypercube.isShortExactDifferential_inclFaceOne_projFaceZero`), and both faces
+  are hypercubes in fewer directions with the same vertex complexes.
+* *Quasi-isomorphisms.* A map of hypercubes $`F : H \to H'` whose vertex maps $`F_{S,S}` induce
   bijections on homology induces a bijection on the homology of the total complexes
-  (`TauCeti.ChainHypercube.Hom.bijective_homologyMap_total`). The vertex complexes of the mapping
-  cone `TauCeti.ChainHypercube.Hom.cone` of `F` are the mapping cones of the vertex maps, which
-  are exact exactly when the vertex maps are quasi-isomorphisms
-  (`LinearMap.ker_le_range_mappingCone_iff`); so the cone is vertexwise exact, its total complex
-  is exact, and its total complex is the mapping cone of the total map of `F`
-  (`TauCeti.ChainHypercube.Hom.ker_total_cone_le_range_total_cone_iff`).
+  ({forward}`TauCeti.ChainHypercube.Hom.bijective_homologyMap_total`). The vertex complexes of the
+  mapping cone {name}`TauCeti.ChainHypercube.Hom.cone` of $`F` are the mapping cones of the vertex
+  maps, which are exact exactly when the vertex maps are quasi-isomorphisms
+  ({name}`LinearMap.ker_le_range_mappingCone_iff`); so the cone is vertexwise exact, its total
+  complex is exact, and its total complex is the mapping cone of the total map of $`F`
+  ({forward}`TauCeti.ChainHypercube.Hom.ker_total_cone_le_range_total_cone_iff`).
 
 This is the comparison principle for hypercubes up to quasi-isomorphism: replacing the vertex
 complexes of a surgery hypercube by quasi-isomorphic ones, through a map of hypercubes, does not
-change the homology of its total complex. Unlike `TauCeti.ChainHypercube.HomotopyEquiv.ofVertex`,
-which upgrades vertexwise homotopy equivalences to a homotopy equivalence of hypercubes, it asks
-only for bijections on the homology of the vertex complexes. Over rings such as `ℤ` or `𝔽₂[[U]]`
-a quasi-isomorphism between complexes of modules that are not projective need not be a homotopy
-equivalence, so this is the form that applies to vertex complexes compared only through their
-homology.
+change the homology of its total complex. Unlike
+{name}`TauCeti.ChainHypercube.HomotopyEquiv.ofVertex`, which upgrades vertexwise homotopy
+equivalences to a homotopy equivalence of hypercubes, it asks only for bijections on the homology of
+the vertex complexes. Over rings such as $`\mathbb{Z}` or $`\mathbb{F}_2[[U]]` a quasi-isomorphism
+between complexes of modules that are not projective need not be a homotopy equivalence, so this is
+the form that applies to vertex complexes compared only through their homology.
 
 ## Main results
 
-* `TauCeti.ChainHypercube.ker_total_le_range_total`: a hypercube whose vertex complexes are exact
-  has an exact total complex.
-* `TauCeti.ChainHypercube.Hom.ker_total_cone_le_range_total_cone_iff`: the total complex of the
-  mapping cone of a map of hypercubes is exact exactly when the total map induces a bijection on
+* {forward}`TauCeti.ChainHypercube.ker_total_le_range_total`: a hypercube whose vertex complexes are
+  exact has an exact total complex.
+* {forward}`TauCeti.ChainHypercube.Hom.ker_total_cone_le_range_total_cone_iff`: the total complex of
+  the mapping cone of a map of hypercubes is exact exactly when the total map induces a bijection on
   homology.
-* `TauCeti.ChainHypercube.Hom.bijective_homologyMap_total`: a map of hypercubes whose vertex maps
-  are quasi-isomorphisms is a quasi-isomorphism of total complexes.
+* {forward}`TauCeti.ChainHypercube.Hom.bijective_homologyMap_total`: a map of hypercubes whose
+  vertex maps are quasi-isomorphisms is a quasi-isomorphism of total complexes.
 
 ## References
 
-* C. Manolescu and P. Ozsváth, *Heegaard Floer homology and integer surgeries on links*,
+* C. Manolescu and P. Ozsváth, _Heegaard Floer homology and integer surgeries on links_,
   arXiv:1011.1317 (hypercubes of chain complexes and maps between them).
-* C. A. Weibel, *An introduction to homological algebra*, Cambridge Studies in Advanced
+* C. A. Weibel, _An introduction to homological algebra_, Cambridge Studies in Advanced
   Mathematics 38, 1994, §1.5 (a chain map is a quasi-isomorphism exactly when its mapping cone is
   exact).
 -/
@@ -69,7 +72,7 @@ namespace TauCeti.ChainHypercube
 /-! ### Exactness of the total complex -/
 
 /-- In a hypercube with no directions, a cycle of the total complex is a boundary when the
-complex at the only vertex `∅` is exact. -/
+complex at the only vertex {lean}`(∅ : Finset ι)` is exact. -/
 private theorem ker_total_le_range_total_of_isEmpty {R ι : Type*} [Semiring R] [Fintype ι]
     [IsEmpty ι] {C : Finset ι → Type*} [∀ S, AddCommGroup (C S)]
     [∀ S, Module R (C S)] (H : ChainHypercube R C)
@@ -85,8 +88,8 @@ private theorem ker_total_le_range_total_of_isEmpty {R ι : Type*} [Semiring R] 
   obtain rfl := hS T
   rw [total_apply, Fintype.sum_eq_single ∅ fun S hS' ↦ (hS' (hS S)).elim, Pi.single_eq_same, hy]
 
-/-- **A hypercube with exact vertex complexes has an exact total complex**: if every cycle of
-each vertex complex `(C S, D_{S,S})` is a boundary, then every cycle of the total complex is a
+/-- *A hypercube with exact vertex complexes has an exact total complex*: if every cycle of
+each vertex complex $`(C S, D_{S,S})` is a boundary, then every cycle of the total complex is a
 boundary. -/
 theorem ker_total_le_range_total {R ι : Type*} [Semiring R] [Fintype ι] {C : Finset ι → Type*}
     [∀ S, AddCommGroup (C S)] [∀ S, Module R (C S)] (H : ChainHypercube R C)
@@ -129,9 +132,9 @@ variable {R ι : Type*} [Ring R] [Fintype ι] {C C' : Finset ι → Type*} [∀ 
   [∀ S, Module R (C S)] [∀ S, AddCommGroup (C' S)] [∀ S, Module R (C' S)]
   {H : ChainHypercube R C} {H' : ChainHypercube R C'}
 
-/-- **The comparison cone is exact exactly when the comparison is a quasi-isomorphism**: the total
-complex of the mapping cone of a map of hypercubes `F` is exact exactly when the total map of `F`
-induces a bijection between the homologies of the total complexes. -/
+/-- *The comparison cone is exact exactly when the comparison is a quasi-isomorphism*: the total
+complex of the mapping cone of a map of hypercubes {lean}`F` is exact exactly when the total map of
+{lean}`F` induces a bijection between the homologies of the total complexes. -/
 theorem ker_total_cone_le_range_total_cone_iff (F : Hom H H') :
     ker F.cone.total ≤ range F.cone.total ↔
       Bijective (homologyMap F.total H.total_comp_total H'.total_comp_total F.total_comm.symm) := by
@@ -157,9 +160,9 @@ theorem ker_total_cone_le_range_total_cone_iff (F : Hom H H') :
     refine ⟨e.symm z, e.injective ?_⟩
     rw [← hcone, Equiv.apply_symm_apply, hz]
 
-/-- **A vertexwise quasi-isomorphism of hypercubes is a quasi-isomorphism of total complexes**: if
-every vertex map `F_{S,S}` of a map of hypercubes `F : H → H'` induces a bijection between the
-homologies of the vertex complexes, then the total map of `F` induces a bijection between the
+/-- *A vertexwise quasi-isomorphism of hypercubes is a quasi-isomorphism of total complexes*: if
+every vertex map $`F_{S,S}` of a map of hypercubes $`F : H \to H'` induces a bijection between the
+homologies of the vertex complexes, then the total map of {lean}`F` induces a bijection between the
 homologies of the total complexes. -/
 theorem bijective_homologyMap_total (F : Hom H H')
     (hF : ∀ S, Bijective (homologyMap (F.arrow S S) (H.arrow_comp_arrow_self S)

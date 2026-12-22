@@ -9,33 +9,38 @@ public import TauCeti.Algebra.Category.ModuleCat.AB
 public import TauCeti.Algebra.Homology.MixedComplex.NegativeCyclic.QuasiIso
 public import TauCeti.Algebra.Homology.MixedComplex.Periodic.Basic
 public import TauCeti.Algebra.Homology.ShortComplex.Colimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasi-isomorphism invariance of periodic cyclic homology
 
-A morphism `f : M ⟶ N` of mixed complexes of modules whose underlying `b`-chain map is a
-quasi-isomorphism induces a quasi-isomorphism `CP(f) : CP(M) ⟶ CP(N)` of periodic cyclic
-complexes (`TauCeti.MixedComplex.quasiIso_periodicCyclicMap`), hence isomorphisms
-`HP_n(M) ≅ HP_n(N)` in every degree `n ∈ ℤ`.
+A morphism $`f : M \longrightarrow N` of mixed complexes of modules whose underlying $`b`-chain map
+is a quasi-isomorphism induces a quasi-isomorphism
+$`\operatorname{CP}(f) : \operatorname{CP}(M) \longrightarrow \operatorname{CP}(N)` of periodic
+cyclic complexes ({forward}`TauCeti.MixedComplex.quasiIso_periodicCyclicMap`), hence isomorphisms
+$`\operatorname{HP}_n(M) \cong \operatorname{HP}_n(N)` in every degree $`n \in \mathbb{Z}`.
 
-The periodic cyclic complex `CP(M)` is the colimit of the stages `u ^ (-r) CC⁻(M)`, each of which
-is the negative cyclic complex reindexed by `n ↦ n - 2 r`. The map induced by `f` on each stage is
-therefore a quasi-isomorphism by the quasi-isomorphism invariance of `CC⁻`
-(`TauCeti.MixedComplex.quasiIso_negativeCyclicMap`), and homology of complexes of modules
-commutes with colimits indexed by `ℕ`, which are exact.
+The periodic cyclic complex $`\operatorname{CP}(M)` is the colimit of the stages
+$`u^{-r} \operatorname{CC}^-(M)`, each of which is the negative cyclic complex reindexed by
+$`n \mapsto n - 2 r`. The map induced by $`f` on each stage is therefore a quasi-isomorphism by the
+quasi-isomorphism invariance of $`\operatorname{CC}^-`
+({name}`TauCeti.MixedComplex.quasiIso_negativeCyclicMap`), and homology of complexes of modules
+commutes with colimits indexed by $`\mathbb{N}`, which are exact.
 
 ## Main results
 
-* `TauCeti.MixedComplex.quasiIso_periodicCyclicStageMap`: a quasi-isomorphism of mixed complexes
-  of modules induces a quasi-isomorphism on each stage `u ^ (-r) CC⁻`.
-* `TauCeti.MixedComplex.quasiIso_periodicCyclicMap`: a quasi-isomorphism of mixed complexes of
-  modules induces a quasi-isomorphism of periodic cyclic complexes.
+* {forward}`TauCeti.MixedComplex.quasiIso_periodicCyclicStageMap`: a quasi-isomorphism of mixed
+  complexes of modules induces a quasi-isomorphism on each stage $`u^{-r} \operatorname{CC}^-`.
+* {forward}`TauCeti.MixedComplex.quasiIso_periodicCyclicMap`: a quasi-isomorphism of mixed complexes
+  of modules induces a quasi-isomorphism of periodic cyclic complexes.
 
 ## References
 
-* J.-L. Loday and D. Quillen, *Cyclic homology and the Lie algebra homology of matrices*,
+* J.-L. Loday and D. Quillen, _Cyclic homology and the Lie algebra homology of matrices_,
   Comment. Math. Helv. 59 (1984), Definition, p. 568.
-* M. Hoyois, *The homotopy fixed points of the circle action on Hochschild homology*,
+* M. Hoyois, _The homotopy fixed points of the circle action on Hochschild homology_,
   arXiv:1506.07123v2, §2, p. 4.
 -/
 
@@ -52,7 +57,7 @@ universe v u
 variable {R : Type u} [Ring R] {M N : MixedComplex (ModuleCat.{v} R)}
 
 /-- A quasi-isomorphism of mixed complexes of modules induces a quasi-isomorphism on each stage
-`u ^ (-r) CC⁻` of the periodic cyclic complex. -/
+$`u^{-r} \operatorname{CC}^-` of the periodic cyclic complex. -/
 theorem quasiIso_periodicCyclicStageMap {f : M ⟶ N} (hf : quasiIso _ f) (r : ℕ) :
     QuasiIso (periodicCyclicStageMap f r) := by
   have H := (ChainComplex.moduleCat_quasiIso_iff _).1 (quasiIso_negativeCyclicMap hf)
@@ -62,10 +67,11 @@ theorem quasiIso_periodicCyclicStageMap {f : M ⟶ N} (hf : quasiIso _ f) (r : �
   simp only [periodicCyclicStage_d, periodicCyclicStageMap_f] at hx hy ⊢
   exact H (h - 2 * r) (i - 2 * r) (j - 2 * r) (k - 2 * r) (by omega) (by omega) (by omega) x hx y hy
 
-/-- **Quasi-isomorphism invariance of periodic cyclic homology.** A morphism of mixed complexes of
-modules whose underlying `b`-chain map is a quasi-isomorphism induces a quasi-isomorphism
-`CP(M) ⟶ CP(N)` of periodic cyclic complexes, hence isomorphisms `HP_n(M) ≅ HP_n(N)` for every
-`n ∈ ℤ`. -/
+/-- *Quasi-isomorphism invariance of periodic cyclic homology.* A morphism of mixed complexes of
+modules whose underlying $`b`-chain map is a quasi-isomorphism induces a quasi-isomorphism
+$`\operatorname{CP}(M) \longrightarrow \operatorname{CP}(N)` of periodic cyclic complexes, hence
+isomorphisms $`\operatorname{HP}_n(M) \cong \operatorname{HP}_n(N)` for every $`n \in \mathbb{Z}`.
+-/
 theorem quasiIso_periodicCyclicMap {f : M ⟶ N} (hf : quasiIso _ f) :
     QuasiIso (periodicCyclicMap f) := by
   have (r : ℕ) : QuasiIso ((periodicCyclicDiagramMap f).app r) := by

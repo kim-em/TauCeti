@@ -7,16 +7,18 @@ module
 
 public import TauCeti.Algebra.Homology.UniversalCoefficient.Basic
 
+set_option doc.verso true
+
 /-!
 # Naturality of the universal coefficient sequence
 
-The inclusion of `Ext¹(Hⱼ(X), Y)` into the cohomology of `Hom(X, Y)` commutes with
-pullback along chain maps and pushforward along coefficient morphisms. Together with
-naturality of the Kronecker map, this makes both arrows of the universal coefficient
-sequence natural in both variables.
-No compatibility of chosen cycle retractions is needed.
+The inclusion of $`\operatorname{Ext}^1(H_j(X), Y)` into the cohomology of
+$`\operatorname{Hom}(X, Y)` commutes with pullback along chain maps and pushforward along
+coefficient morphisms. Together with naturality of the Kronecker map, this makes both arrows of the
+universal coefficient sequence natural in both variables. No compatibility of chosen cycle
+retractions is needed.
 
-Reference: Hatcher, *Algebraic Topology*, Section 3.1, Theorem 3.2.
+Reference: Hatcher, _Algebraic Topology_, Section 3.1, Theorem 3.2.
 -/
 
 public section
@@ -52,7 +54,7 @@ private lemma extToHomology_homBoundary_representative (i j : α)
 
 /-- Pulling back an extension of homology and then including it in cohomology is
 including it first and pulling back the resulting cohomology class. This holds in
-particular in the universal coefficient degree `i = j + 1`. -/
+particular in the universal coefficient degree $`i = j + 1`. -/
 lemma extToHomology_naturality (f : X' ⟶ X) (i j : α)
     [Projective (X.cycles j)] [IsSplitMono (X.iCycles j)]
     [Projective (X'.cycles j)] [IsSplitMono (X'.iCycles j)]

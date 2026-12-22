@@ -10,31 +10,36 @@ public import TauCeti.Algebra.Category.FGModuleCat.Projective
 public import TauCeti.Algebra.Homology.TotallyAcyclic.Abelian
 public import TauCeti.Algebra.Homology.TotallyAcyclic.Projective
 public import Mathlib.Algebra.Category.FGModuleCat.Abelian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Gorenstein-projective modules as Gorenstein-projective objects of `mod-A`
+# Gorenstein-projective modules as Gorenstein-projective objects of $`\operatorname{mod}\text{-}A`
 
-Let `A` be a left noetherian ring, so that the finitely generated `A`-modules form an abelian
-category `FGModuleCat A`. The module notion of total acyclicity (`CochainComplex.IsTotallyAcyclic`:
-finitely generated projective terms, acyclic, and `Hom_A(P, A)` acyclic) agrees with total
-acyclicity in the abelian category `FGModuleCat A` (`CochainComplex.IsTotallyAcyclicProjective`:
-projective terms, acyclic, and `Hom(P, Q)` acyclic for every projective object `Q`). Testing the
+Let $`A` be a left noetherian ring, so that the finitely generated $`A`-modules form an abelian
+category {name}`FGModuleCat` $`A`. The module notion of total acyclicity
+({name}`CochainComplex.IsTotallyAcyclic`: finitely generated projective terms, acyclic, and
+$`\operatorname{Hom}_A(P, A)` acyclic) agrees with total acyclicity in the abelian category
+{name}`FGModuleCat` $`A` ({name}`CochainComplex.IsTotallyAcyclicProjective`: projective terms,
+acyclic, and $`\operatorname{Hom}(P, Q)` acyclic for every projective object $`Q`). Testing the
 regular module suffices because finitely generated projective modules are retracts of finite free
-modules (`CochainComplex.IsTotallyAcyclic.exact_hom_projective`). Consequently a finitely generated
-module is Gorenstein-projective in the module sense (`TauCeti.IsGorensteinProjective`) if and
-only if it is a Gorenstein-projective object of `FGModuleCat A`
-(`CategoryTheory.isGorensteinProjective`).
+modules ({name}`CochainComplex.IsTotallyAcyclic.exact_hom_projective`). Consequently a finitely
+generated module is Gorenstein-projective in the module sense
+({name}`TauCeti.IsGorensteinProjective`) if and only if it is a Gorenstein-projective object of
+{name}`FGModuleCat` $`A` ({name}`CategoryTheory.isGorensteinProjective`).
 
 So the abelian-category theory applies to the finitely generated Gorenstein-projective modules over
-a noetherian ring. Right modules over `R` are the case `A = Rᵐᵒᵖ`.
+a noetherian ring. Right modules over $`R` are the case $`A = R^{mop}`.
 
 ## Main results
 
-* `CochainComplex.isTotallyAcyclicProjective_iff_isTotallyAcyclic`: a cochain complex of finitely
-  generated modules is totally acyclic in `FGModuleCat A` if and only if its underlying complex of
-  modules is totally acyclic in the module sense.
-* `FGModuleCat.isGorensteinProjective_iff`: a finitely generated module is a Gorenstein-projective
-  object of `FGModuleCat A` if and only if it is a Gorenstein-projective module.
+* {forward}`CochainComplex.isTotallyAcyclicProjective_iff_isTotallyAcyclic`: a cochain complex of
+  finitely generated modules is totally acyclic in {name}`FGModuleCat` $`A` if and only if its
+  underlying complex of modules is totally acyclic in the module sense.
+* {forward}`FGModuleCat.isGorensteinProjective_iff`: a finitely generated module is a
+  Gorenstein-projective object of {name}`FGModuleCat` $`A` if and only if it is a
+  Gorenstein-projective module.
 -/
 
 public section
@@ -49,9 +54,10 @@ namespace CochainComplex
 
 variable [IsNoetherianRing A] [Small.{v} A]
 
-/-- **Total acyclicity in `mod-A` is total acyclicity of modules**: a cochain complex of finitely
-generated modules over a left noetherian ring is totally acyclic in the abelian category
-`FGModuleCat A` if and only if its underlying complex of modules is totally acyclic. -/
+/-- *Total acyclicity in $`\operatorname{mod}\text{-}A` is total acyclicity of modules*: a cochain
+complex of finitely generated modules over a left noetherian ring is totally acyclic in the abelian
+category {lean}`FGModuleCat A` if and only if its underlying complex of modules is totally acyclic.
+-/
 theorem isTotallyAcyclicProjective_iff_isTotallyAcyclic
     (P : CochainComplex (FGModuleCat.{v} A) ℤ) :
     P.IsTotallyAcyclicProjective ↔ IsTotallyAcyclic
@@ -117,9 +123,10 @@ open CochainComplex
 
 variable [IsNoetherianRing A] [Small.{v} A]
 
-/-- **Gorenstein-projective modules are the Gorenstein-projective objects of `mod-A`**: over a
-left noetherian ring, a finitely generated module is a Gorenstein-projective object of the abelian
-category `FGModuleCat A` if and only if it is a Gorenstein-projective module. -/
+/-- *Gorenstein-projective modules are the Gorenstein-projective objects of
+$`\operatorname{mod}\text{-}A`*: over a left noetherian ring, a finitely generated module is a
+Gorenstein-projective object of the abelian category {lean}`FGModuleCat A` if and only if it is a
+Gorenstein-projective module. -/
 theorem isGorensteinProjective_iff (M : FGModuleCat.{v} A) :
     isGorensteinProjective (FGModuleCat.{v} A) M ↔ TauCeti.IsGorensteinProjective.{v} A M.obj := by
   let F := forget₂ (FGModuleCat.{v} A) (ModuleCat.{v} A)

@@ -7,41 +7,46 @@ module
 
 public import TauCeti.Algebra.Homology.SquareZero.Bockstein.Basic
 public import TauCeti.RingTheory.Regular.Tor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `Tor₁` term of the Bockstein triangle
+# The $`\operatorname{Tor}_1` term of the Bockstein triangle
 
-Let `π` reduce a differential module `(M, d)` over a commutative ring `S` modulo an element `r`
-acting injectively on `M`, onto `(P, q)`, as in
-`TauCeti.Algebra.Homology.SquareZero.Bockstein.Basic`.
-The Bockstein map `LinearMap.bockstein : H(q) → H(d)` takes its values in the `r`-torsion `H(d)[r]`
-(`LinearMap.exact_bockstein_smul`). When `r` is moreover regular on `S`, that torsion is
-`Tor₁^S(H(d), S ⧸ (r))` (`ModuleCat.torOneQuotientSpanSingletonIso`). This gives a map
-`H(q) → Tor₁^S(H(d), S ⧸ (r))` (`LinearMap.bocksteinTorOneMap`), which is onto
-(`LinearMap.bocksteinTorOneMap_surjective`) and whose kernel is the image of `H(d)`
-(`LinearMap.exact_homologyMap_bocksteinTorOneMap`). Together with
-`LinearMap.exact_smul_homologyMap` this is the universal coefficient sequence
+Let $`\pi` reduce a differential module $`(M, d)` over a commutative ring $`S` modulo an element
+$`r` acting injectively on $`M`, onto $`(P, q)`, as in
+{module}`TauCeti.Algebra.Homology.SquareZero.Bockstein.Basic`. The Bockstein map
+{name}`LinearMap.bockstein` $`H(q) \to H(d)` takes its values in the $`r`-torsion $`H(d)[r]`
+({name}`LinearMap.exact_bockstein_smul`). When $`r` is moreover regular on $`S`, that torsion is
+$`\operatorname{Tor}_1^S(H(d), S / (r))` ({name}`ModuleCat.torOneQuotientSpanSingletonIso`). This
+gives a map $`H(q) \to \operatorname{Tor}_1^S(H(d), S / (r))`
+({forward}`LinearMap.bocksteinTorOneMap`), which is onto
+({forward}`LinearMap.bocksteinTorOneMap_surjective`) and whose kernel is the image of $`H(d)`
+({forward}`LinearMap.exact_homologyMap_bocksteinTorOneMap`). Together with
+{name}`LinearMap.exact_smul_homologyMap` this is the universal coefficient sequence
 
-`0 → H(d) ⧸ r H(d) → H(q) → Tor₁^S(H(d), S ⧸ (r)) → 0`.
+$`0 \to H(d) / r H(d) \to H(q) \to \operatorname{Tor}_1^S(H(d), S / (r)) \to 0`.
 
-Mathlib's `Tor` is defined for modules in the universe of the ring, so `S` and `M` live in one
-universe here.
+Mathlib's $`\operatorname{Tor}` is defined for modules in the universe of the ring, so $`S` and $`M`
+live in one universe here.
 
 ## Main definitions
 
-* `LinearMap.bocksteinTorOneMap`: the map `H(q) → Tor₁^S(H(d), S ⧸ (r))`.
+* {forward}`LinearMap.bocksteinTorOneMap`: the map
+  $`H(q) \to \operatorname{Tor}_1^S(H(d), S / (r))`.
 
 ## Main results
 
-* `LinearMap.coe_torOneQuotientSpanSingletonIso_bocksteinTorOneMap`: under the identification of
-  `Tor₁` with `r`-torsion, it is the Bockstein map.
-* `LinearMap.bocksteinTorOneMap_surjective`: it is onto.
-* `LinearMap.exact_homologyMap_bocksteinTorOneMap`: a class of `H(q)` comes from `H(d)` exactly
-  when its `Tor₁` class vanishes.
+* {forward}`LinearMap.coe_torOneQuotientSpanSingletonIso_bocksteinTorOneMap`: under the
+  identification of $`\operatorname{Tor}_1` with $`r`-torsion, it is the Bockstein map.
+* {forward}`LinearMap.bocksteinTorOneMap_surjective`: it is onto.
+* {forward}`LinearMap.exact_homologyMap_bocksteinTorOneMap`: a class of $`H(q)` comes from $`H(d)`
+  exactly when its $`\operatorname{Tor}_1` class vanishes.
 
 ## References
 
-* C. Weibel, *An Introduction to Homological Algebra*, Cambridge Studies in Advanced Mathematics
+* C. Weibel, _An Introduction to Homological Algebra_, Cambridge Studies in Advanced Mathematics
   38, Cambridge University Press, 1994, Theorem 3.6.2 (the universal coefficient theorem).
 -/
 
@@ -59,11 +64,12 @@ variable {S M : Type u} {T P : Type*} [CommRing S] [Ring T] [AddCommGroup M] [Mo
   {π : M →ₛₗ[σ] P} (hπ : Surjective π) (hexact : Exact (r • · : M → M) π)
   (hπd : π ∘ₛₗ d = q ∘ₛₗ π)
 
-/-- **The derived reduction modulo `r`.** The map `H(q) → Tor₁^S(H(d), S ⧸ (r))`: the Bockstein map
-`LinearMap.bockstein`, whose values are the `r`-torsion of `H(d)`, followed by the identification
-of that torsion with `Tor₁` (`ModuleCat.torOneQuotientSpanSingletonIso`). It is onto
-(`LinearMap.bocksteinTorOneMap_surjective`), and its kernel is the image of `H(d)`
-(`LinearMap.exact_homologyMap_bocksteinTorOneMap`). -/
+/-- *The derived reduction modulo {lean}`r`.* The map
+$`H(q) \to \operatorname{Tor}_1^S(H(d), S / (r))`: the Bockstein map {name}`LinearMap.bockstein`,
+whose values are the {lean}`r`-torsion of $`H(d)`, followed by the identification of that torsion
+with $`\operatorname{Tor}_1` ({name}`ModuleCat.torOneQuotientSpanSingletonIso`). It is onto
+({forward}`LinearMap.bocksteinTorOneMap_surjective`), and its kernel is the image of $`H(d)`
+({forward}`LinearMap.exact_homologyMap_bocksteinTorOneMap`). -/
 noncomputable def bocksteinTorOneMap :
     q.homology hq →+
       ((Tor (ModuleCat.{u} S) 1).obj (ModuleCat.of S (d.homology hd))).obj
@@ -74,9 +80,9 @@ noncomputable def bocksteinTorOneMap :
       (Submodule.mem_torsionBy_iff _ _).mpr <|
         (exact_bockstein_smul hd hq hr hπ hexact hπd _).mpr ⟨x, rfl⟩)
 
-/-- The identification of `Tor₁` with the `r`-torsion of `H(d)`
-(`ModuleCat.torOneQuotientSpanSingletonIso`) sends the `Tor₁` class of a class of `H(q)` to its
-Bockstein. -/
+/-- The identification of $`\operatorname{Tor}_1` with the {lean}`r`-torsion of $`H(d)`
+({name}`ModuleCat.torOneQuotientSpanSingletonIso`) sends the $`\operatorname{Tor}_1` class of a
+class of $`H(q)` to its Bockstein. -/
 @[simp]
 theorem coe_torOneQuotientSpanSingletonIso_bocksteinTorOneMap (x : q.homology hq) :
     ((ModuleCat.torOneQuotientSpanSingletonIso hrS (ModuleCat.of S (d.homology hd))).toLinearEquiv
@@ -84,7 +90,7 @@ theorem coe_torOneQuotientSpanSingletonIso_bocksteinTorOneMap (x : q.homology hq
       bockstein hd hq hr hπ hexact hπd x := by
   simp [bocksteinTorOneMap]
 
-/-- The map `H(q) → Tor₁^S(H(d), S ⧸ (r))` is onto. -/
+/-- The map $`H(q) \to \operatorname{Tor}_1^S(H(d), S / (r))` is onto. -/
 theorem bocksteinTorOneMap_surjective :
     Surjective (bocksteinTorOneMap hd hq hrS hr hπ hexact hπd) := by
   intro y
@@ -95,8 +101,8 @@ theorem bocksteinTorOneMap_surjective :
   exact ⟨x, e.injective <| Subtype.ext <|
     (coe_torOneQuotientSpanSingletonIso_bocksteinTorOneMap hd hq hrS hr hπ hexact hπd x).trans hx⟩
 
-/-- **Exactness at `H(q)`, through `Tor₁`.** A class of `H(q)` comes from `H(d)` exactly when its
-`Tor₁` class vanishes. -/
+/-- *Exactness at $`H(q)`, through $`\operatorname{Tor}_1`.* A class of $`H(q)` comes from $`H(d)`
+exactly when its $`\operatorname{Tor}_1` class vanishes. -/
 theorem exact_homologyMap_bocksteinTorOneMap :
     Exact (homologyMap π hd hq hπd) (bocksteinTorOneMap hd hq hrS hr hπ hexact hπd) := by
   intro x

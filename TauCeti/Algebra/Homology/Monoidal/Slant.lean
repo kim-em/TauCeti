@@ -15,80 +15,93 @@ public import TauCeti.Algebra.Homology.Monoidal.Cup
 public import TauCeti.Algebra.Homology.Monoidal.Homology.Cross
 public import TauCeti.Algebra.Homology.Monoidal.Tensor.Differential
 public import TauCeti.Algebra.Homology.Split
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Slant products of cochains with chains
 
-Let `K`, `L` and `T` be chain complexes of modules over a commutative ring `k`, indexed by `ℕ`,
-and let `D : K ⊗ L ⟶ T` be a chain map, for instance the shuffle map
-`C(X) ⊗ C(Y) ⟶ C(X × Y)` of singular chains. A chain `z ∈ K_p` and a cochain `φ : T_n ⟶ P`,
-for `p + q = n`, have the **slant product** `φ / z : L_q ⟶ P`, the cochain
+Let $`K`, $`L` and $`T` be chain complexes of modules over a commutative ring $`k`, indexed by
+$`\mathbb{N}`, and let $`D : K \otimes L \longrightarrow T` be a chain map, for instance the shuffle
+map $`C(X) \otimes C(Y) \longrightarrow C(X \times Y)` of singular chains. A chain $`z \in K_p` and
+a cochain $`\varphi : T_n \longrightarrow P`, for $`p + q = n`, have the *slant product*
+$`\varphi / z : L_q \longrightarrow P`, the cochain
 
-`(φ / z)(v) = φ (D (z ⊗ v))`.
+$`(\varphi / z)(v) = \varphi (D (z \otimes v))`.
 
-Since `D` is a chain map and the tensor product carries the Koszul signs, the coboundary of the
-slant product by a chain `z` of degree `p` is `δ(φ / z) = (-1)^p (δφ / z - φ / ∂z)`
-(`TauCeti.ChainComplex.d_comp_slantCochain_zero`, `TauCeti.ChainComplex.slantCochain_d_comp_succ`
-and `TauCeti.ChainComplex.slantCochain_d_zero`, which keep track of the degrees in `ℕ`).
-Hence a cocycle slanted by a cycle is a cocycle, a coboundary slanted by a cycle is a coboundary,
-and a cocycle slanted by a boundary is a coboundary, so the slant product descends to a
-`k`-bilinear map
+Since $`D` is a chain map and the tensor product carries the Koszul signs, the coboundary of the
+slant product by a chain $`z` of degree $`p` is
+$`\delta(\varphi / z) = (-1)^p (\delta\varphi / z - \varphi / \partial z)`
+({forward}`TauCeti.ChainComplex.d_comp_slantCochain_zero`,
+{forward}`TauCeti.ChainComplex.slantCochain_d_comp_succ` and
+{forward}`TauCeti.ChainComplex.slantCochain_d_zero`, which keep track of the degrees in
+$`\mathbb{N}`). Hence a cocycle slanted by a cycle is a cocycle, a coboundary slanted by a cycle is
+a coboundary, and a cocycle slanted by a boundary is a coboundary, so the slant product descends to
+a $`k`-bilinear map
 
-`Hₚ(K) × Hⁿ(Hom(T, P)) ⟶ H^q(Hom(L, P))`
+$`H_p(K) \times H^n(\operatorname{Hom}(T, P)) \longrightarrow H^q(\operatorname{Hom}(L, P))`
 
-(`TauCeti.ChainComplex.slant`). It satisfies the evaluation law
-`⟨φ / x, y⟩ = ⟨φ, D_*(x × y)⟩` for homology classes `x ∈ Hₚ(K)` and `y ∈ H_q(L)`
-(`TauCeti.ChainComplex.kronecker_slant`), where `x × y` is the homology cross product
-`HomologicalComplex.homologyCross`, and it is natural along maps of the triples `(K, L, T)`
-compatible with the chain maps `D` (`TauCeti.ChainComplex.slant_naturality`).
+({forward}`TauCeti.ChainComplex.slant`). It satisfies the evaluation law
+$`\langle \varphi / x, y\rangle = \langle \varphi, D_*(x \times y)\rangle` for homology classes
+$`x \in H_p(K)` and $`y \in H_q(L)` ({forward}`TauCeti.ChainComplex.kronecker_slant`), where
+$`x \times y` is the homology cross product {name}`HomologicalComplex.homologyCross`, and it is
+natural along maps of the triples $`(K, L, T)` compatible with the chain maps $`D`
+({forward}`TauCeti.ChainComplex.slant_naturality`).
 
-Slanting by a cycle `z` of degree zero is a pullback: if `v ↦ e (D (z ⊗ v))` is a chain map
-`c : L ⟶ T'` for some chain map `e : T ⟶ T'`, then `e^* φ / [z] = c^* φ`
-(`TauCeti.ChainComplex.slant_homologyπ_zero_homologyMap`).
+Slanting by a cycle $`z` of degree zero is a pullback: if $`v \mapsto e (D (z \otimes v))` is a
+chain map $`c : L \longrightarrow T'` for some chain map $`e : T \longrightarrow T'`, then
+$`e^* \varphi / [z] = c^* \varphi`
+({forward}`TauCeti.ChainComplex.slant_homologyπ_zero_homologyMap`).
 
-The slant product of singular cohomology, `Hⁿ(X × Y) × Hₚ(X) ⟶ H^q(Y)`, is the case where `D` is
-the shuffle map; it produces, for instance, the classes `c₁(U) / γ ∈ H¹(Y)` of a line bundle `U`
-on `X × Y` and loops `γ` in `X`.
+The slant product of singular cohomology, $`H^n(X \times Y) \times H_p(X) \longrightarrow H^q(Y)`,
+is the case where $`D` is the shuffle map; it produces, for instance, the classes
+$`c_1(U) / \gamma \in H^1(Y)` of a line bundle $`U` on $`X \times Y` and loops $`\gamma` in $`X`.
 
-For `D` the identity of `K ⊗ L`, the slant product computes cup products of cochains on the two
-factors: `(a ⌣ b) / x` is `b` with its coefficients changed along `n ↦ μ (⟨a, x⟩ ⊗ n)`
-(`TauCeti.ChainComplex.slant_cup`), and it vanishes when the degrees of `a` and `x` differ
-(`TauCeti.ChainComplex.slant_cup_of_ne`). Conversely, when the terms and the homology of `K` are
-projective, a class of `Hⁿ(Hom(K ⊗ L, P))` is determined by its slant products by the homology
-classes of `K` (`TauCeti.ChainComplex.eq_zero_of_forall_slant_eq_zero`). Indeed `K` is then
-homotopy equivalent to a complex `K'` of projectives with zero differentials
-(`HomologicalComplex.exists_homotopyEquiv_d_eq_zero`). A cocycle `c` of `Hom(K' ⊗ L, P)` is a
-family of maps `K'_p ⟶ Hom(L_q, P)` into the cocycles of `L`; when its slant classes vanish these
-maps land in the coboundaries, and lift, `K'_p` being projective, to maps into `Hom(L_{q-1}, P)`
-which assemble into a cochain with coboundary `c`. With no hypothesis on `L`, these two facts are
-the algebraic content of the Künneth theorem for the cohomology of a product one of whose factors
-has finitely generated projective homology.
+For $`D` the identity of $`K \otimes L`, the slant product computes cup products of cochains on the
+two factors: $`(a \smile b) / x` is $`b` with its coefficients changed along
+$`n \mapsto \mu (\langle a, x\rangle \otimes n)` ({forward}`TauCeti.ChainComplex.slant_cup`), and it
+vanishes when the degrees of $`a` and $`x` differ ({forward}`TauCeti.ChainComplex.slant_cup_of_ne`).
+Conversely, when the terms and the homology of $`K` are projective, a class of
+$`H^n(\operatorname{Hom}(K \otimes L, P))` is determined by its slant products by the homology
+classes of $`K` ({forward}`TauCeti.ChainComplex.eq_zero_of_forall_slant_eq_zero`). Indeed $`K` is
+then homotopy equivalent to a complex $`K'` of projectives with zero differentials
+({name}`HomologicalComplex.exists_homotopyEquiv_d_eq_zero`). A cocycle $`c` of
+$`\operatorname{Hom}(K' \otimes L, P)` is a family of maps
+$`K'_p \longrightarrow \operatorname{Hom}(L_q, P)` into the cocycles of $`L`; when its slant classes
+vanish these maps land in the coboundaries, and lift, $`K'_p` being projective, to maps into
+$`\operatorname{Hom}(L_{q-1}, P)` which assemble into a cochain with coboundary $`c`. With no
+hypothesis on $`L`, these two facts are the algebraic content of the Künneth theorem for the
+cohomology of a product one of whose factors has finitely generated projective homology.
 
 ## Main definitions and results
 
-* `TauCeti.ChainComplex.slantCochain`: the slant product of a chain and a cochain.
-* `TauCeti.ChainComplex.d_comp_slantCochain_zero`, `TauCeti.ChainComplex.slantCochain_d_comp_succ`
-  and `TauCeti.ChainComplex.slantCochain_d_zero`: the boundary formulas.
-* `TauCeti.ChainComplex.slantCycles`: the slant product of a cycle and a cocycle.
-* `TauCeti.ChainComplex.slant`: the slant product on homology and cohomology, with
-  `TauCeti.ChainComplex.slant_homologyπ` computing it on classes of cycles and cocycles.
-* `TauCeti.ChainComplex.kronecker_slant`: the evaluation law `⟨φ / x, y⟩ = ⟨φ, D_*(x × y)⟩`.
-* `TauCeti.ChainComplex.slant_naturality`: naturality; `TauCeti.ChainComplex.slant_comp`: slanting
-  along a composite.
-* `TauCeti.ChainComplex.slant_linearYonedaObjMap`: naturality in the coefficients.
-* `TauCeti.ChainComplex.slant_homologyπ_zero_homologyMap`: the slant product by a cycle of degree
-  zero along which `D` restricts to a chain map.
-* `TauCeti.ChainComplex.slantCochain_cupCochain`, `TauCeti.ChainComplex.slant_cup` and
-  `TauCeti.ChainComplex.slant_cup_of_ne`: slant products of cup products along the identity of
-  `K ⊗ L`.
-* `TauCeti.ChainComplex.eq_zero_of_forall_slant_eq_zero`: slant products by homology classes of a
-  complex with projective terms and homology detect the cohomology of `Hom(K ⊗ L, P)`.
+* {forward}`TauCeti.ChainComplex.slantCochain`: the slant product of a chain and a cochain.
+* {forward}`TauCeti.ChainComplex.d_comp_slantCochain_zero`,
+  {forward}`TauCeti.ChainComplex.slantCochain_d_comp_succ` and
+  {forward}`TauCeti.ChainComplex.slantCochain_d_zero`: the boundary formulas.
+* {forward}`TauCeti.ChainComplex.slantCycles`: the slant product of a cycle and a cocycle.
+* {forward}`TauCeti.ChainComplex.slant`: the slant product on homology and cohomology, with
+  {forward}`TauCeti.ChainComplex.slant_homologyπ` computing it on classes of cycles and cocycles.
+* {forward}`TauCeti.ChainComplex.kronecker_slant`: the evaluation law
+  $`\langle \varphi / x, y\rangle = \langle \varphi, D_*(x \times y)\rangle`.
+* {forward}`TauCeti.ChainComplex.slant_naturality`: naturality;
+  {forward}`TauCeti.ChainComplex.slant_comp`: slanting along a composite.
+* {forward}`TauCeti.ChainComplex.slant_linearYonedaObjMap`: naturality in the coefficients.
+* {forward}`TauCeti.ChainComplex.slant_homologyπ_zero_homologyMap`: the slant product by a cycle of
+  degree zero along which $`D` restricts to a chain map.
+* {forward}`TauCeti.ChainComplex.slantCochain_cupCochain`, {forward}`TauCeti.ChainComplex.slant_cup`
+  and {forward}`TauCeti.ChainComplex.slant_cup_of_ne`: slant products of cup products along the
+  identity of $`K \otimes L`.
+* {forward}`TauCeti.ChainComplex.eq_zero_of_forall_slant_eq_zero`: slant products by homology
+  classes of a complex with projective terms and homology detect the cohomology of
+  $`\operatorname{Hom}(K \otimes L, P)`.
 
 ## References
 
-* E. H. Spanier, *Algebraic Topology*, McGraw–Hill, 1966, Chapter 6 (the slant product).
-* A. Dold, *Lectures on Algebraic Topology*, Springer, 1972, Chapter VII (products).
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* E. H. Spanier, _Algebraic Topology_, McGraw–Hill, 1966, Chapter 6 (the slant product).
+* A. Dold, _Lectures on Algebraic Topology_, Springer, 1972, Chapter VII (products).
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Theorem 3.15 and Section 3.B, the Künneth formulas.
 -/
 
@@ -108,9 +121,10 @@ variable {k : Type u} [CommRing k] {K L T : ChainComplex (ModuleCat.{u} k) ℕ} 
 section Cochain
 
 variable (k) in
-/-- **The slant product of a chain and a cochain** along `D : K ⊗ L ⟶ T`: for `p + q = n`, the
-`k`-bilinear map sending a chain `z ∈ K_p` and a cochain `φ : T_n ⟶ P` to the cochain
-`v ↦ φ (D (z ⊗ v))` on `L_q` (`TauCeti.ChainComplex.slantCochain_apply`). -/
+/-- *The slant product of a chain and a cochain* along $`D : K \otimes L \longrightarrow T`: for
+$`p + q = n`, the {lean}`k`-bilinear map sending a chain $`z \in K_p` and a cochain
+$`\varphi : T_n \longrightarrow P` to the cochain $`v \mapsto \varphi (D (z \otimes v))` on $`L_q`
+({forward}`TauCeti.ChainComplex.slantCochain_apply`). -/
 def slantCochain (p q n : ℕ) (h : p + q = n) : K.X p →ₗ[k] (T.X n ⟶ P) →ₗ[k] (L.X q ⟶ P) :=
   LinearMap.mk₂ k (fun z φ ↦ ModuleCat.tensorMk z ≫ ιTensorObj K L p q n h ≫ D.f n ≫ φ)
     (fun z z' φ ↦ by rw [ModuleCat.tensorMk_add, Preadditive.add_comp])
@@ -122,14 +136,14 @@ private lemma slantCochain_eq (p q n : ℕ) (h : p + q = n) (z : K.X p) (φ : T.
     slantCochain k D p q n h z φ = ModuleCat.tensorMk z ≫ ιTensorObj K L p q n h ≫ D.f n ≫ φ :=
   LinearMap.mk₂_apply ..
 
-/-- The slant product `φ / z` evaluates `φ` on `D (z ⊗ v)`. -/
+/-- The slant product $`\varphi / z` evaluates {lean}`φ` on $`D (z \otimes v)`. -/
 @[simp]
 lemma slantCochain_apply (p q n : ℕ) (h : p + q = n) (z : K.X p) (φ : T.X n ⟶ P) (v : L.X q) :
     slantCochain k D p q n h z φ v = φ (D.f n (ιTensorObj K L p q n h (z ⊗ₜ v))) := by
   simp only [slantCochain_eq, ConcreteCategory.comp_apply, ModuleCat.tensorMk_apply]
 
-/-- **The boundary formula for the slant product by a chain of degree zero**: the coboundary of
-`φ / z` is `δφ / z`. -/
+/-- *The boundary formula for the slant product by a chain of degree zero*: the coboundary of
+$`\varphi / z` is $`\delta\varphi / z`. -/
 lemma d_comp_slantCochain_zero (q : ℕ) (z : K.X 0) (φ : T.X q ⟶ P) :
     L.d (q + 1) q ≫ slantCochain k D 0 q q (zero_add q) z φ =
       slantCochain k D 0 (q + 1) (q + 1) (zero_add _) z (T.d (q + 1) q ≫ φ) := by
@@ -139,8 +153,9 @@ lemma d_comp_slantCochain_zero (q : ℕ) (z : K.X 0) (φ : T.X q ⟶ P) :
     ChainComplex.ιTensorObj_D₁_zero_assoc, ChainComplex.ιTensorObj_D₂_succ_assoc, zero_comp,
     zero_add, pow_zero, one_smul, Category.assoc]
 
-/-- **The boundary formula for the slant product by a chain of positive degree**: for a chain
-`w ∈ K_{p+1}` and a cochain `φ` of `T`, `δφ / w = φ / ∂w + (-1)^(p+1) δ(φ / w)`. -/
+/-- *The boundary formula for the slant product by a chain of positive degree*: for a chain
+$`w \in K_{p+1}` and a cochain {lean}`φ` of {lean}`T`,
+$`\delta\varphi / w = \varphi / \partial w + (-1)^{p+1} \delta(\varphi / w)`. -/
 lemma slantCochain_d_comp_succ (p s n : ℕ) (h : p + 1 + s = n) (w : K.X (p + 1))
     (φ : T.X n ⟶ P) :
     slantCochain k D (p + 1) (s + 1) (n + 1) (by omega) w (T.d (n + 1) n ≫ φ) =
@@ -153,8 +168,8 @@ lemma slantCochain_d_comp_succ (p s n : ℕ) (h : p + 1 + s = n) (w : K.X (p + 1
     Preadditive.zsmul_comp, Preadditive.comp_zsmul, Category.assoc,
     ModuleCat.tensorMk_whiskerRight_assoc, ModuleCat.comp_tensorMk_assoc]
 
-/-- **The slant product by a boundary, in degree zero of `L`**: for a chain `w ∈ K_{p+1}`,
-`φ / ∂w = δφ / w` on `L_0`. -/
+/-- *The slant product by a boundary, in degree zero of {lean}`L`*: for a chain $`w \in K_{p+1}`,
+$`\varphi / \partial w = \delta\varphi / w` on $`L_0`. -/
 lemma slantCochain_d_zero (p : ℕ) (w : K.X (p + 1)) (φ : T.X p ⟶ P) :
     slantCochain k D p 0 p (add_zero p) (K.d (p + 1) p w) φ =
       slantCochain k D (p + 1) 0 (p + 1) (add_zero _) w (T.d (p + 1) p ≫ φ) := by
@@ -163,9 +178,10 @@ lemma slantCochain_d_zero (p : ℕ) (w : K.X (p + 1)) (φ : T.X p ⟶ P) :
     ChainComplex.ιTensorObj_D₁_succ_assoc, ChainComplex.ιTensorObj_D₂_zero_assoc, zero_comp,
     add_zero, ModuleCat.tensorMk_whiskerRight_assoc]
 
-/-- **Naturality of the slant product of chains and cochains**: if chain maps `f : K' ⟶ K`,
-`g : L' ⟶ L` and `e : T' ⟶ T` satisfy `(f ⊗ g) ≫ D = D' ≫ e`, then slanting the pulled-back
-cochain by `z` along `D'` is pulling back along `g` the slant by `f z` along `D`. -/
+/-- *Naturality of the slant product of chains and cochains*: if chain maps
+$`f : K' \longrightarrow K`, $`g : L' \longrightarrow L` and $`e : T' \longrightarrow T` satisfy
+$`(f \otimes g) \gg D = D' \gg e`, then slanting the pulled-back cochain by {lean}`z` along
+{lean}`D'` is pulling back along {lean}`g` the slant by $`f(z)` along {lean}`D`. -/
 lemma slantCochain_naturality {K' L' T' : ChainComplex (ModuleCat.{u} k) ℕ} [K'.HasTensor L']
     (D' : HomologicalComplex.tensorObj K' L' ⟶ T') (f : K' ⟶ K) (g : L' ⟶ L) (e : T' ⟶ T)
     (hD : HomologicalComplex.tensorHom f g ≫ D = D' ≫ e) (p q n : ℕ) (h : p + q = n)
@@ -183,11 +199,13 @@ end Cochain
 section Cohomology
 
 variable (k) in
-/-- The slant product of chains and cochains `TauCeti.ChainComplex.slantCochain`, as a bilinear
-map into the cochain modules of the complexes `Hom(-, -)`. The cochain module
-`(L.linearYonedaObj k P).X q` agrees with `L.X q ⟶ P` only after unfolding `linearYonedaObj`, so
-`rw` and `simp` with the `iCycles` and `toCycles` lemmas of `linearYonedaObj` match values of this
-map but not values of `slantCochain`. -/
+/-- The slant product of chains and cochains {name}`TauCeti.ChainComplex.slantCochain`, as a
+bilinear map into the cochain modules of the complexes $`\operatorname{Hom}(-, -)`. The cochain
+module {lean}`(L.linearYonedaObj k P).X q` agrees with {lean}`L.X q ⟶ P` only after unfolding
+{name (full := ChainComplex.linearYonedaObj)}`linearYonedaObj`, so {tactic}`rw` and {tactic}`simp`
+with the {name}`iCycles` and {name}`toCycles` lemmas of
+{name (full := ChainComplex.linearYonedaObj)}`linearYonedaObj` match values of this map but not
+values of {name}`slantCochain`. -/
 private def slantCochainHom (p q n : ℕ) (h : p + q = n) :
     K.X p →ₗ[k] (T.linearYonedaObj k P).X n →ₗ[k] (L.linearYonedaObj k P).X q :=
   slantCochain k D p q n h
@@ -226,7 +244,8 @@ private lemma d_comp_slantCochain_iCycles (p q n : ℕ) (h : p + q = n) (z : K.c
           rw [← mul_pow, neg_one_mul, neg_neg, one_pow, one_smul]
       _ = 0 := by rw [mul_smul, ← hd, smul_zero]
 
-/-- A cocycle slanted by a boundary: `φ / ∂w = (-1)^p δ(φ / w)` when `δφ = 0`. -/
+/-- A cocycle slanted by a boundary: $`\varphi / \partial w = (-1)^p \delta(\varphi / w)` when
+$`\delta\varphi = 0`. -/
 private lemma slantCochain_d_of_d_comp_eq_zero (p s n : ℕ) (h : p + 1 + s = n)
     (w : K.X (p + 1)) (φ : T.X n ⟶ P) (hφ : T.d (n + 1) n ≫ φ = 0) :
     slantCochain k D p (s + 1) n (by omega) (K.d (p + 1) p w) φ =
@@ -261,9 +280,9 @@ private lemma iCycles_slantCyclesLeft (p q n : ℕ) (h : p + q = n) (z : K.cycle
   ConcreteCategory.congr_hom ((L.linearYonedaObj k P).liftCycles_i _ _ _ _) φ
 
 variable (k) in
-/-- **The slant product of a cycle and a cocycle**: the slant product
-`TauCeti.ChainComplex.slantCochain` of the underlying chain and cochain, which is a cocycle by the
-boundary formulas (`TauCeti.ChainComplex.iCycles_slantCycles`). -/
+/-- *The slant product of a cycle and a cocycle*: the slant product
+{name}`TauCeti.ChainComplex.slantCochain` of the underlying chain and cochain, which is a cocycle by
+the boundary formulas ({forward}`TauCeti.ChainComplex.iCycles_slantCycles`). -/
 def slantCycles (p q n : ℕ) (h : p + q = n) :
     K.cycles p →ₗ[k] (T.linearYonedaObj k P).cycles n →ₗ[k] (L.linearYonedaObj k P).cycles q where
   toFun z := (slantCyclesLeft k D p q n h z).hom
@@ -421,16 +440,18 @@ private lemma toCycles_comp_slantCyclesHomology (p q n : ℕ) (h : p + q = n) :
     (homologyπ_slantCycles_toCycles_left D p q n h _ w φ)
 
 variable (k) in
-/-- **The slant product on homology and cohomology**, `Hₚ(K) × Hⁿ(Hom(T, P)) ⟶ H^q(Hom(L, P))`
-for `p + q = n`, along the chain map `D : K ⊗ L ⟶ T`: the class of `φ / z` on the classes of a
-cycle `z` and a cocycle `φ` (`TauCeti.ChainComplex.slant_homologyπ`). -/
+/-- *The slant product on homology and cohomology*,
+$`H_p(K) \times H^n(\operatorname{Hom}(T, P)) \longrightarrow H^q(\operatorname{Hom}(L, P))` for
+$`p + q = n`, along the chain map $`D : K \otimes L \longrightarrow T`: the class of $`\varphi / z`
+on the classes of a cycle $`z` and a cocycle $`\varphi`
+({forward}`TauCeti.ChainComplex.slant_homologyπ`). -/
 def slant (p q n : ℕ) (h : p + q = n) :
     K.homology p →ₗ[k] (T.linearYonedaObj k P).homology n →ₗ[k]
       (L.linearYonedaObj k P).homology q :=
   (CokernelCofork.IsColimit.desc' (K.homologyIsCokernel _ p rfl)
     (slantCyclesHomology k D p q n h) (toCycles_comp_slantCyclesHomology D p q n h)).val.hom
 
-/-- **The slant product on classes**: the slant product of the classes of a cycle and a cocycle
+/-- *The slant product on classes*: the slant product of the classes of a cycle and a cocycle
 is the class of their slant product. -/
 @[simp]
 lemma slant_homologyπ (p q n : ℕ) (h : p + q = n) (z : K.cycles p)
@@ -443,9 +464,10 @@ lemma slant_homologyπ (p q n : ℕ) (h : p + q = n) (z : K.cycles p)
   rw [slant, ← slantHomologyLeft_homologyπ]
   exact LinearMap.congr_fun hfac _
 
-/-- **The evaluation law of the slant product**, `⟨φ / x, y⟩ = ⟨φ, D_*(x × y)⟩`: the Kronecker
-pairing of the slant product `φ / x` with a class `y ∈ H_q(L)` is the Kronecker pairing of `φ`
-with the image under `D` of the homology cross product `x × y ∈ Hₙ(K ⊗ L)`. -/
+/-- *The evaluation law of the slant product*,
+$`\langle \varphi / x, y\rangle = \langle \varphi, D_*(x \times y)\rangle`: the Kronecker pairing of
+the slant product $`\varphi / x` with a class $`y \in H_q(L)` is the Kronecker pairing of {lean}`φ`
+with the image under {lean}`D` of the homology cross product $`x \times y \in H_n(K \otimes L)`. -/
 theorem kronecker_slant (p q n : ℕ) (h : p + q = n) (x : K.homology p)
     (φ : (T.linearYonedaObj k P).homology n) (y : L.homology q) :
     kronecker k L P q (slant k D p q n h x φ) y =
@@ -465,12 +487,15 @@ theorem kronecker_slant (p q n : ℕ) (h : p + q = n) (x : K.homology p)
     iCycles_slantCycles, hDi, hi]
   exact slantCochain_apply D p q n h _ _ _
 
-/-- **The slant product by a cycle of degree zero**: let `z` be a cycle of degree zero, `e : T ⟶ T'`
-a chain map and `c : L ⟶ T'` a chain map with `c (v) = e (D (z ⊗ v))` in degree `q`. Then
-`e^* φ / [z] = c^* φ` for every class `φ ∈ H^q(Hom(T', P))`. For the shuffle map of singular chains,
-`z` a point of `X` and `e` induced by the projection `X × Y ⟶ Y`, the composite
-`v ↦ e (D (z ⊗ v))` is the identity, so slanting a class pulled back from `Y` by a point returns it
-(`TopCat.singularSlant_homologyπ_singularCohomologyMap_snd`). -/
+/-- *The slant product by a cycle of degree zero*: let {lean}`z` be a cycle of degree zero,
+$`e : T \longrightarrow T'` a chain map and $`c : L \longrightarrow T'` a chain map with
+$`c (v) = e (D (z \otimes v))` in degree {lean}`q`. Then $`e^* \varphi / [z] = c^* \varphi` for
+every class $`\varphi \in H^q(\operatorname{Hom}(T', P))`. For the shuffle map of singular chains,
+{lean}`z` a point of {name}`X` and {lean}`e` induced by the projection
+$`X \times Y \longrightarrow Y`, the composite $`v \mapsto e (D (z \otimes v))` is the identity, so
+slanting a class pulled back from $`Y` by a point returns it
+({name (scope := "TauCeti.AlgebraicTopology.Cohomology.Slant")}`TopCat.singularSlant_homologyπ_singularCohomologyMap_snd`).
+-/
 lemma slant_homologyπ_zero_homologyMap {T' : ChainComplex (ModuleCat.{u} k) ℕ} (e : T ⟶ T')
     (c : L ⟶ T') (z : K.cycles 0) (q : ℕ)
     (hc : ModuleCat.tensorMk (K.iCycles 0 z) ≫ ιTensorObj K L 0 q q (zero_add q) ≫ D.f q ≫
@@ -492,9 +517,10 @@ lemma slant_homologyπ_zero_homologyMap {T' : ChainComplex (ModuleCat.{u} k) ℕ
 
 end Cohomology
 
-/-- **Naturality of the slant product**: if chain maps `f : K' ⟶ K`, `g : L' ⟶ L` and
-`e : T' ⟶ T` satisfy `(f ⊗ g) ≫ D = D' ≫ e`, then `e^* φ / x = g^* (φ / f_* x)` for classes
-`x ∈ Hₚ(K')` and `φ ∈ Hⁿ(Hom(T, P))`. -/
+/-- *Naturality of the slant product*: if chain maps $`f : K' \longrightarrow K`,
+$`g : L' \longrightarrow L` and $`e : T' \longrightarrow T` satisfy
+$`(f \otimes g) \gg D = D' \gg e`, then $`e^* \varphi / x = g^* (\varphi / f_* x)` for classes
+$`x \in H_p(K')` and $`\varphi \in H^n(\operatorname{Hom}(T, P))`. -/
 lemma slant_naturality {K' L' T' : ChainComplex (ModuleCat.{u} k) ℕ} [K'.HasTensor L']
     (D' : HomologicalComplex.tensorObj K' L' ⟶ T') (f : K' ⟶ K) (g : L' ⟶ L) (e : T' ⟶ T)
     (hD : HomologicalComplex.tensorHom f g ≫ D = D' ≫ e) (p q n : ℕ) (h : p + q = n)
@@ -517,8 +543,8 @@ lemma slant_naturality {K' L' T' : ChainComplex (ModuleCat.{u} k) ℕ} [K'.HasTe
     iCycles_cyclesMap_linearYonedaFunctor_map_apply, iCycles_slantCycles, hfi]
   exact slantCochain_naturality D D' f g e hD p q n h _ _
 
-/-- **The slant product along a composite**: for a chain map `e : T ⟶ T'`, slanting along
-`D ≫ e` is slanting along `D` after pulling the cochain back along `e`. -/
+/-- *The slant product along a composite*: for a chain map $`e : T \longrightarrow T'`, slanting
+along $`D \gg e` is slanting along {lean}`D` after pulling the cochain back along {lean}`e`. -/
 lemma slant_comp {T' : ChainComplex (ModuleCat.{u} k) ℕ} (e : T ⟶ T') (p q n : ℕ)
     (h : p + q = n) (x : K.homology p) (φ : (T'.linearYonedaObj k P).homology n) :
     slant k (D ≫ e) p q n h x φ =
@@ -528,15 +554,15 @@ lemma slant_comp {T' : ChainComplex (ModuleCat.{u} k) ℕ} (e : T ⟶ T') (p q n
   simpa using (slant_naturality (D ≫ e) D (𝟙 K) (𝟙 L) e (by simp) p q n h x φ).symm
 
 /-- The slant product of chains and cochains commutes with changing the coefficients of the
-cochain along `g : P ⟶ P'`. -/
+cochain along $`g : P \longrightarrow P'`. -/
 lemma slantCochain_comp {P' : ModuleCat.{u} k} (g : P ⟶ P') (p q n : ℕ) (h : p + q = n)
     (z : K.X p) (φ : T.X n ⟶ P) :
     slantCochain k D p q n h z (φ ≫ g) = slantCochain k D p q n h z φ ≫ g := by
   ext v
   simp [slantCochain_apply]
 
-/-- **Naturality of the slant product in the coefficients**: for `g : P ⟶ P'`,
-`g_* φ / x = g_* (φ / x)`. -/
+/-- *Naturality of the slant product in the coefficients*: for $`g : P \longrightarrow P'`,
+$`g_* \varphi / x = g_* (\varphi / x)`. -/
 lemma slant_linearYonedaObjMap {P' : ModuleCat.{u} k} (g : P ⟶ P') (p q n : ℕ) (h : p + q = n)
     (x : K.homology p) (φ : (T.linearYonedaObj k P).homology n) :
     slant k D p q n h x (homologyMap (T.linearYonedaObjMap k g) n φ) =
@@ -555,8 +581,9 @@ section CupProduct
 
 variable {M N : ModuleCat.{u} k} (μ : M ⊗ N ⟶ P)
 
-/-- **The slant product of a cup product of cochains**, along the identity of `K ⊗ L`: slanting
-`φ ⌣ ψ` by `z ∈ K_p` gives `ψ` followed by the coefficient map `n ↦ μ (φ z ⊗ n)`. -/
+/-- *The slant product of a cup product of cochains*, along the identity of $`K \otimes L`: slanting
+$`\varphi \smile \psi` by $`z \in K_p` gives {lean}`ψ` followed by the coefficient map
+$`n \mapsto \mu (\varphi(z) \otimes n)`. -/
 lemma slantCochain_cupCochain (p q n : ℕ) (h : p + q = n) (z : K.X p) (φ : K.X p ⟶ M)
     (ψ : L.X q ⟶ N) :
     slantCochain k (𝟙 (HomologicalComplex.tensorObj K L)) p q n h z
@@ -568,8 +595,8 @@ lemma slantCochain_cupCochain (p q n : ℕ) (h : p + q = n) (z : K.X p) (φ : K.
   simp only [slantCochain_apply, cupCochain_apply, HomologicalComplex.id_f,
     ConcreteCategory.comp_apply, ConcreteCategory.id_apply, ModuleCat.tensorMk_apply, hv]
 
-/-- The slant product of a cup product of cochains of degrees `p` and `q` by a chain of degree
-`p' ≠ p` vanishes. -/
+/-- The slant product of a cup product of cochains of degrees {lean}`p` and {lean}`q` by a chain of
+degree $`p' \ne p` vanishes. -/
 lemma slantCochain_cupCochain_of_ne {p q p' q' n : ℕ} (h : p + q = n) (h' : p' + q' = n)
     (hp : p' ≠ p) (z : K.X p') (φ : K.X p ⟶ M) (ψ : L.X q ⟶ N) :
     slantCochain k (𝟙 (HomologicalComplex.tensorObj K L)) p' q' n h' z
@@ -578,9 +605,10 @@ lemma slantCochain_cupCochain_of_ne {p q p' q' n : ℕ} (h : p + q = n) (h' : p'
   simp only [slantCochain_apply, cupCochain_apply, HomologicalComplex.id_f, Category.id_comp]
   exact ConcreteCategory.congr_hom (ιTensorObj_tensorCochain_of_ne_left μ φ ψ h' hp) (z ⊗ₜ v)
 
-/-- **The slant product of a cup product of classes**, along the identity of `K ⊗ L`:
-`(a ⌣ b) / x` is the class `b` with its coefficients changed along `n ↦ μ (⟨a, x⟩ ⊗ n)`. For
-coefficients in the ring itself and `μ` the multiplication, this is `⟨a, x⟩ • b`. -/
+/-- *The slant product of a cup product of classes*, along the identity of $`K \otimes L`:
+$`(a \smile b) / x` is the class {lean}`b` with its coefficients changed along
+$`n \mapsto \mu (\langle a, x\rangle \otimes n)`. For coefficients in the ring itself and {lean}`μ`
+the multiplication, this is $`\langle a, x\rangle \cdot b`. -/
 @[simp]
 theorem slant_cup (p q n : ℕ) (h : p + q = n) (x : K.homology p)
     (a : (K.linearYonedaObj k M).homology p) (b : (L.linearYonedaObj k N).homology q) :
@@ -598,8 +626,8 @@ theorem slant_cup (p q n : ℕ) (h : p + q = n) (x : K.homology p)
   rw [iCycles_slantCycles, iCycles_cupCycles, L.iCycles_cyclesMap_linearYonedaObjMap_apply k]
   exact slantCochain_cupCochain μ p q n h _ _ _
 
-/-- The slant product of a cup product of classes of degrees `p` and `q` by a homology class of
-degree `p' ≠ p` vanishes. -/
+/-- The slant product of a cup product of classes of degrees {lean}`p` and {lean}`q` by a homology
+class of degree $`p' \ne p` vanishes. -/
 @[simp]
 theorem slant_cup_of_ne {p q p' q' n : ℕ} (h : p + q = n) (h' : p' + q' = n) (hp : p' ≠ p)
     (x : K.homology p') (a : (K.linearYonedaObj k M).homology p)
@@ -620,9 +648,10 @@ end CupProduct
 
 section Detection
 
-/-- If `K` has zero differentials and `K_p` is projective, and the slant products of a cocycle `c`
-of `Hom(K ⊗ L, P)` by the elements of `K_p` are coboundaries in degree `s + 1`, then they are the
-coboundaries of cochains `E z` of degree `s` depending linearly on `z ∈ K_p`. -/
+/-- If {lean}`K` has zero differentials and $`K_p` is projective, and the slant products of a
+cocycle {lean}`c` of $`\operatorname{Hom}(K \otimes L, P)` by the elements of $`K_p` are
+coboundaries in degree $`s + 1`, then they are the coboundaries of cochains $`E(z)` of degree
+{lean}`s` depending linearly on $`z \in K_p`. -/
 private lemma exists_d_comp_eq_slantCochain (hK : ∀ i j, K.d i j = 0) {p s n : ℕ}
     [Projective (K.X p)] (h : p + (s + 1) = n)
     (c : (ChainComplex.linearYonedaObj (HomologicalComplex.tensorObj K L) k P).cycles n)
@@ -650,10 +679,11 @@ private lemma exists_d_comp_eq_slantCochain (hK : ∀ i j, K.d i j = 0) {p s n :
   simp only [G, LinearMap.comp_apply, LinearMap.flip_apply]
   rw [iCycles_slantCycles, hz]
 
-/-- If `K` has zero differentials, a cocycle `c` of `Hom(K ⊗ L, P)` of degree `m + 1` is a
-coboundary as soon as it vanishes on `K_{m+1} ⊗ L_0` and its slant products by the elements
-`z ∈ K_p` are the coboundaries `δ (E z)` of cochains `E z` depending linearly on `z`: on the
-summand `K_i ⊗ L_j` of degree `m` the cochain is `(-1)^i E`. -/
+/-- If {lean}`K` has zero differentials, a cocycle {lean}`c` of
+$`\operatorname{Hom}(K \otimes L, P)` of degree $`m + 1` is a coboundary as soon as it vanishes on
+$`K_{m+1} \otimes L_0` and its slant products by the elements $`z \in K_p` are the coboundaries
+$`\delta (E(z))` of cochains $`E(z)` depending linearly on $`z`: on the summand $`K_i \otimes L_j`
+of degree {lean}`m` the cochain is $`(-1)^i E`. -/
 private lemma exists_toCycles_eq (hK : ∀ i j, K.d i j = 0) {m : ℕ}
     (c : (ChainComplex.linearYonedaObj (HomologicalComplex.tensorObj K L) k P).cycles (m + 1))
     (hzero : ∀ (z : K.X (m + 1)) (v : L.X 0),
@@ -698,8 +728,9 @@ private lemma exists_toCycles_eq (hK : ∀ i j, K.d i j = 0) {m : ℕ}
       ModuleCat.hom_ofHom, smul_smul, ← mul_pow, neg_one_mul, neg_neg, one_pow, one_smul]
     exact hEz.trans (slantCochain_apply _ _ _ _ _ _ _ _)
 
-/-- Slant products by the elements of `K` detect the cohomology of `Hom(K ⊗ L, P)` when `K` is a
-complex of projectives with zero differentials. -/
+/-- Slant products by the elements of {lean}`K` detect the cohomology of
+$`\operatorname{Hom}(K \otimes L, P)` when {lean}`K` is a complex of projectives with zero
+differentials. -/
 private theorem eq_zero_of_forall_slant_eq_zero_of_d_eq_zero (hK : ∀ i j, K.d i j = 0)
     [∀ p, Projective (K.X p)] {n : ℕ}
     (φ : (ChainComplex.linearYonedaObj (HomologicalComplex.tensorObj K L) k P).homology n)
@@ -739,10 +770,10 @@ private theorem eq_zero_of_forall_slant_eq_zero_of_d_eq_zero (hK : ∀ i j, K.d 
     obtain ⟨ψ, rfl⟩ := exists_toCycles_eq hK c hzero E hE
     rw [linearYonedaObj_homologyπ_toCycles_apply]
 
-/-- **Slant products detect the cohomology of a tensor product**: if the terms and the homology
-objects of `K` are projective, a class `φ` of `Hⁿ(Hom(K ⊗ L, P))` whose slant products
-`φ / x ∈ H^q(Hom(L, P))` by all homology classes `x ∈ Hₚ(K)`, `p + q = n`, vanish is zero. There
-is no hypothesis on `L`. -/
+/-- *Slant products detect the cohomology of a tensor product*: if the terms and the homology
+objects of {lean}`K` are projective, a class {lean}`φ` of $`H^n(\operatorname{Hom}(K \otimes L, P))`
+whose slant products $`\varphi / x \in H^q(\operatorname{Hom}(L, P))` by all homology classes
+$`x \in H_p(K)`, $`p + q = n`, vanish is zero. There is no hypothesis on {lean}`L`. -/
 theorem eq_zero_of_forall_slant_eq_zero [∀ p, Projective (K.X p)]
     [∀ p, Projective (K.homology p)] {n : ℕ}
     (φ : (ChainComplex.linearYonedaObj (HomologicalComplex.tensorObj K L) k P).homology n)

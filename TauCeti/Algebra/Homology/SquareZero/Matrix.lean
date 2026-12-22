@@ -7,15 +7,18 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Rank
 public import TauCeti.Algebra.Homology.SquareZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Computing the homology of a square-zero map from a rectangular matrix
 
-A differential on a finite coordinate space can act through a smaller matrix. Restrict the
-input to the coordinates indexing its rows, multiply on the right and extend by zero from the
-coordinates indexing its columns. The two sets of coordinates may overlap.
-`LinearMap.finrank_homology_add_two_mul_rank_of_extend_vecMul` computes the dimension of the
-homology from the rank of this matrix.
+A differential on a finite coordinate space can act through a smaller matrix. Restrict the input to
+the coordinates indexing its rows, multiply on the right and extend by zero from the coordinates
+indexing its columns. The two sets of coordinates may overlap.
+{forward}`LinearMap.finrank_homology_add_two_mul_rank_of_extend_vecMul` computes the dimension of
+the homology from the rank of this matrix.
 -/
 
 public section
@@ -24,10 +27,12 @@ open scoped Matrix
 
 namespace LinearMap
 
-/-- Suppose that in coordinates given by `e`, the differential `d` restricts a row vector
-along `i`, multiplies by `D` and extends by zero along `j`. If both index maps are injective,
-the homology has dimension `|X| - 2 rank D`. Indeed, restriction is surjective and extension
-is injective, so the image of the differential has dimension `rank D`. -/
+/-- Suppose that in coordinates given by {lean}`e`, the differential {lean}`d` restricts a row
+vector along {lean}`i`, multiplies by {lean}`D` and extends by zero along {lean}`j`. If both index
+maps are injective, the homology has dimension {lean}`Fintype.card X - 2 * D.rank`. Indeed,
+restriction is surjective and extension is injective, so the image of the differential has dimension
+$`\operatorname{rank} D`.
+-/
 theorem finrank_homology_add_two_mul_rank_of_extend_vecMul {K X I J W : Type*} [Field K]
     [Fintype X] [Fintype I] [AddCommGroup W] [Module K W]
     (d : W →ₗ[K] W) (hd : d ∘ₗ d = 0) (e : W ≃ₗ[K] (X → K))

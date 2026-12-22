@@ -8,110 +8,131 @@ module
 public import Mathlib.LinearAlgebra.Quotient.Bilinear
 public import TauCeti.Algebra.Homology.ModuleCat.Bilinear
 public import TauCeti.Algebra.Homology.SpectralSequence.Filtered.AlmostCycle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products on the pages of a multiplicatively filtered complex
 
-Let `K` be an `ℕ`-indexed cochain complex of modules over a commutative ring `R` with a decreasing
-filtration `F^s K`, `s ∈ ℤ`, by subcomplexes (`CochainComplex.SubmoduleFiltration`). Its first page
-`E₁^{s,n} = Hⁿ(F^s K / F^{s+1} K)` (`CochainComplex.SubmoduleFiltration.firstPage`), the first
-differential `d₁ : E₁^{s,n} → E₁^{s+1,n+1}` (`CochainComplex.SubmoduleFiltration.firstPageD`) and
-the second page `E₂^{s,n} = ker d₁ / im d₁` (`CochainComplex.SubmoduleFiltration.secondPage`) are
-constructed in `TauCeti.Algebra.Homology.SpectralSequence.Filtered.SubmoduleFiltration`, and every
-page `E_r^{s,n}` (`CochainComplex.SubmoduleFiltration.page`) is constructed from almost cycles in
-`TauCeti.Algebra.Homology.SpectralSequence.Filtered.AlmostCycle`, and their objects are identified
-with those of `CochainComplex.spectralSequence` in
-`TauCeti.Algebra.Homology.SpectralSequence.Filtered.AlmostCycle.Comparison`. This file constructs
-their products.
+Let $`K` be an $`\mathbb{N}`-indexed cochain complex of modules over a commutative ring $`R` with a
+decreasing filtration $`F^s K`, $`s \in \mathbb{Z}`, by subcomplexes
+({name}`CochainComplex.SubmoduleFiltration`). Its first page $`E_1^{s,n} = H^n(F^s K / F^{s+1} K)`
+({name}`CochainComplex.SubmoduleFiltration.firstPage`), the first differential
+$`d_1 : E_1^{s,n} \to E_1^{s+1,n+1}` ({name}`CochainComplex.SubmoduleFiltration.firstPageD`) and the
+second page $`E_2^{s,n} = \ker d_1 / im d_1` ({name}`CochainComplex.SubmoduleFiltration.secondPage`)
+are constructed in {module}`TauCeti.Algebra.Homology.SpectralSequence.Filtered.SubmoduleFiltration`,
+and every page $`E_r^{s,n}` ({name}`CochainComplex.SubmoduleFiltration.page`) is constructed from
+almost cycles in {module}`TauCeti.Algebra.Homology.SpectralSequence.Filtered.AlmostCycle`, and their
+objects are identified with those of
+{name (scope := "TauCeti.Algebra.Homology.SpectralSequence.Filtered.SpectralObject")}`CochainComplex.spectralSequence`
+in {module -checked}`TauCeti.Algebra.Homology.SpectralSequence.Filtered.AlmostCycle.Comparison`.
+This file constructs their products.
 
-Now let `K₁`, `K₂`, `K₀` be three filtered complexes and `μ : K₁ × K₂ → K₀` a family of bilinear
-products obeying the Leibniz rule `d (μ a b) = μ (d a) b + (-1)ᵖ μ a (d b)`, as for the products of
-`TauCeti.CochainComplex.moduleCatHomologyMap₂`, which is **multiplicative** for the filtrations:
-`μ (F^s K₁) (F^t K₂) ⊆ F^{s+t} K₀`. Cup products of cochains on a filtered space, for a cellular
-model of the diagonal, are the motivating example: the multiplicative structure of the Serre
-spectral sequence comes from such a product. Then:
+Now let $`K_1`, $`K_2`, $`K_0` be three filtered complexes and $`\mu : K_1 \times K_2 \to K_0` a
+family of bilinear products obeying the Leibniz rule
+$`d (\mu a b) = \mu (d a) b + (-1)^p \mu a (d b)`, as for the products of
+{name}`TauCeti.CochainComplex.moduleCatHomologyMap₂`, which is *multiplicative* for the filtrations:
+$`\mu(F^s K_1, F^t K_2) \subseteq F^{s+t} K_0`. Cup products of cochains on a filtered space, for a
+cellular model of the diagonal, are the motivating example: the multiplicative structure of the
+Serre spectral sequence comes from such a product. Then:
 
-* `μ` induces products of the quotient complexes `F^s/F^{s'}`, again obeying the Leibniz rule,
-  and hence a product `E₁^{s,p} × E₁^{t,q} → E₁^{s+t,p+q}` on the first page
-  (`CochainComplex.SubmoduleFiltration.firstPageProduct`);
-* `d₁` is a derivation for it
-  (`CochainComplex.SubmoduleFiltration.firstPageD_firstPageProduct`):
+* $`\mu` induces products of the quotient complexes $`F^s/F^{s'}`, again obeying the Leibniz rule,
+  and hence a product $`E_1^{s,p} \times E_1^{t,q} \to E_1^{s+t,p+q}` on the first page
+  ({forward}`CochainComplex.SubmoduleFiltration.firstPageProduct`);
+* $`d_1` is a derivation for it
+  ({forward}`CochainComplex.SubmoduleFiltration.firstPageD_firstPageProduct`):
 
-  `d₁ (x y) = (d₁ x) y + (-1)ᵖ x (d₁ y)`   for `x` of total degree `p`,
+  $`d_1 (x y) = (d_1 x) y + (-1)^p x (d_1 y)`   for $`x` of total degree $`p`,
 
-  since `d₁` is a connecting map and connecting maps are derivations of compatible products
-  (`TauCeti.CochainComplex.δ_moduleCatHomologyMap₂`);
-* so the product descends to the second page, `E₂^{s,p} × E₂^{t,q} → E₂^{s+t,p+q}`
-  (`CochainComplex.SubmoduleFiltration.secondPageProduct`), computed on classes by the
+  since $`d_1` is a connecting map and connecting maps are derivations of compatible products
+  ({name}`TauCeti.CochainComplex.δ_moduleCatHomologyMap₂`);
+* so the product descends to the second page, $`E_2^{s,p} \times E_2^{t,q} \to E_2^{s+t,p+q}`
+  ({forward}`CochainComplex.SubmoduleFiltration.secondPageProduct`), computed on classes by the
   product on the first page. This is an instance of the product on the cohomology of a
-  differential obeying the Leibniz rule (`TauCeti.BigradedDifferential.homologyProduct`).
+  differential obeying the Leibniz rule ({name}`TauCeti.BigradedDifferential.homologyProduct`).
 
 On every page the product is computed on representatives. The product of almost cycles
-`x ∈ Z_r^{s,p}` and `y ∈ Z_r^{t,q}` is an almost cycle of `Z_r^{s+t,p+q}`, by the Leibniz rule
-(`CochainComplex.SubmoduleFiltration.almostCyclesProduct`). The product of an almost cycle
-vanishing on page `r` with any almost cycle again vanishes on page `r`: for a boundary `x = dz`
-with `z` of degree `m`, `(dz) y = d (z y) - (-1)ᵐ z (dy)`, and similarly on the right. So the
-product descends to page `r` (`CochainComplex.SubmoduleFiltration.pageProduct`):
+$`x \in Z_r^{s,p}` and $`y \in Z_r^{t,q}` is an almost cycle of $`Z_r^{s+t,p+q}`, by the Leibniz
+rule ({forward}`CochainComplex.SubmoduleFiltration.almostCyclesProduct`). The product of an almost
+cycle vanishing on page $`r` with any almost cycle again vanishes on page $`r`: for a boundary
+$`x = dz` with $`z` of degree $`m`, $`(dz) y = d (z y) - (-1)^m z (dy)`, and similarly on the right.
+So the product descends to page $`r` ({forward}`CochainComplex.SubmoduleFiltration.pageProduct`):
 
-`E_r^{s,p} × E_r^{t,q} → E_r^{s+t,p+q}`.
+$`E_r^{s,p} \times E_r^{t,q} \to E_r^{s+t,p+q}`.
 
-* `d_r` is a derivation for it
-  (`CochainComplex.SubmoduleFiltration.pageD_pageProduct`):
+* $`d_r` is a derivation for it
+  ({forward}`CochainComplex.SubmoduleFiltration.pageD_pageProduct`):
 
-  `d_r (x y) = (d_r x) y + (-1)ᵖ x (d_r y)`   for `x` of total degree `p`,
+  $`d_r (x y) = (d_r x) y + (-1)^p x (d_r y)`   for $`x` of total degree $`p`,
 
-  which is the Leibniz rule of `μ` on representatives;
-* so it induces a product on the cohomology of page `r`
-  (`CochainComplex.SubmoduleFiltration.pageHomologyProduct`), again an instance of
-  `TauCeti.BigradedDifferential.homologyProduct`, and under the isomorphism of page
-  `r + 1` with that cohomology (`CochainComplex.SubmoduleFiltration.pageSuccEquiv`) the product on
-  page `r + 1` is the induced one
-  (`CochainComplex.SubmoduleFiltration.pageSuccEquiv_pageProduct`);
-* under the isomorphism of page `1` with `E₁ = H(F^s/F^{s+1})`
-  (`CochainComplex.SubmoduleFiltration.pageOneEquiv`), the product on page `1` is the product on
-  the first page (`CochainComplex.SubmoduleFiltration.pageOneEquiv_pageProduct`).
+  which is the Leibniz rule of $`\mu` on representatives;
+* so it induces a product on the cohomology of page $`r`
+  ({forward}`CochainComplex.SubmoduleFiltration.pageHomologyProduct`), again an instance of
+  {name}`TauCeti.BigradedDifferential.homologyProduct`, and under the isomorphism of page $`r + 1`
+  with that cohomology ({name}`CochainComplex.SubmoduleFiltration.pageSuccEquiv`) the product on
+  page $`r + 1` is the induced one
+  ({forward}`CochainComplex.SubmoduleFiltration.pageSuccEquiv_pageProduct`);
+* under the isomorphism of page $`1` with $`E_1 = H(F^s/F^{s+1})`
+  ({name}`CochainComplex.SubmoduleFiltration.pageOneEquiv`), the product on page $`1` is the product
+  on the first page ({forward}`CochainComplex.SubmoduleFiltration.pageOneEquiv_pageProduct`).
 
-The products are natural. Let `L₁`, `L₂`, `L₀` be filtered complexes with a multiplicative product
-`ν` obeying the Leibniz rule, and `f₁ : K₁ ⟶ L₁`, `f₂ : K₂ ⟶ L₂`, `f₀ : K₀ ⟶ L₀` filtered maps
-carrying `μ` to `ν`: `f₀ (μ a b) = ν (f₁ a) (f₂ b)`. Then the maps of pages they induce carry the
-product of `μ` on page `r` to that of `ν`
-(`CochainComplex.SubmoduleFiltration.pageMap_pageProduct`), and likewise on the first page
-`E₁ = H(F^s/F^{s+1})` (`CochainComplex.SubmoduleFiltration.homologyMap_firstPageProduct`) and on
-the second page (`CochainComplex.SubmoduleFiltration.secondPageMap_secondPageProduct`).
+The products are natural. Let $`L_1`, $`L_2`, $`L_0` be filtered complexes with a multiplicative
+product $`\nu` obeying the Leibniz rule, and $`f_1 : K_1 \longrightarrow L_1`,
+$`f_2 : K_2 \longrightarrow L_2`, $`f_0 : K_0 \longrightarrow L_0` filtered maps carrying $`\mu` to
+$`\nu`: $`f_0(\mu(a, b)) = \nu(f_1(a), f_2(b))`. Then the maps of pages they induce carry the
+product of $`\mu` on page $`r` to that of $`\nu`
+({forward}`CochainComplex.SubmoduleFiltration.pageMap_pageProduct`), and likewise on the first page
+$`E_1 = H(F^s/F^{s+1})` ({forward}`CochainComplex.SubmoduleFiltration.homologyMap_firstPageProduct`)
+and on the second page
+({forward}`CochainComplex.SubmoduleFiltration.secondPageMap_secondPageProduct`).
 
-The filtration is given degreewise by submodules rather than by subobjects of `K` in the category of
-complexes, as in `CochainComplex.filtrationFunctor`, because multiplicativity is a condition on
-elements.
+The filtration is given degreewise by submodules rather than by subobjects of $`K` in the category
+of complexes, as in
+{name (scope := "TauCeti.Examples.Algebra.Homology.SpectralObject.Tower.TimesTwo.Basic")}`CochainComplex.filtrationFunctor`,
+because multiplicativity is a condition on elements.
 
 ## Main definitions
 
-In the namespace `CochainComplex.SubmoduleFiltration`:
+In the namespace {name}`CochainComplex.SubmoduleFiltration`:
 
-* `quotientProduct`: the product of quotient complexes `F^s/F^{s'} × F^t/F^{t'} → F^u/F^{u'}`.
-* `firstPageProduct`: the product on the first page.
-* `secondPageProduct`: the product on the second page.
-* `almostCyclesProduct`: the product of almost cycles `Z_r^{s,p} × Z_r^{t,q} → Z_r^{s+t,p+q}`.
-* `pageProduct`: the product on page `r`.
-* `pageHomologyProduct`: the product on the cohomology of page `r`.
+* {forward (full := CochainComplex.SubmoduleFiltration.quotientProduct)}`quotientProduct`: the
+  product of quotient complexes $`F^s/F^{s'} \times F^t/F^{t'} \to F^u/F^{u'}`.
+* {forward (full := CochainComplex.SubmoduleFiltration.firstPageProduct)}`firstPageProduct`: the
+  product on the first page.
+* {forward (full := CochainComplex.SubmoduleFiltration.secondPageProduct)}`secondPageProduct`: the
+  product on the second page.
+* {forward (full := CochainComplex.SubmoduleFiltration.almostCyclesProduct)}`almostCyclesProduct`:
+  the product of almost cycles $`Z_r^{s,p} \times Z_r^{t,q} \to Z_r^{s+t,p+q}`.
+* {forward (full := CochainComplex.SubmoduleFiltration.pageProduct)}`pageProduct`: the product on
+  page $`r`.
+* {forward (full := CochainComplex.SubmoduleFiltration.pageHomologyProduct)}`pageHomologyProduct`:
+  the product on the cohomology of page $`r`.
 
 ## Main results
 
-* `firstPageD_firstPageProduct`: `d₁` is a derivation of the product on the first page.
-* `pageD_pageProduct`: `d_r` is a derivation of the product on page `r`.
-* `pageSuccEquiv_pageProduct`: the product on page `r + 1` is induced by the product on page `r`.
-* `pageOneEquiv_pageProduct`: the product on page `1` is the product on the first page.
-* `pageMap_pageProduct`, `homologyMap_firstPageProduct`, `secondPageMap_secondPageProduct`: the
-  products on page `r`, on the first page and on the second page are natural in filtered maps
+* {forward (full := CochainComplex.SubmoduleFiltration.firstPageD_firstPageProduct)}`firstPageD_firstPageProduct`:
+  $`d_1` is a derivation of the product on the first page.
+* {forward (full := CochainComplex.SubmoduleFiltration.pageD_pageProduct)}`pageD_pageProduct`:
+  $`d_r` is a derivation of the product on page $`r`.
+* {forward (full := CochainComplex.SubmoduleFiltration.pageSuccEquiv_pageProduct)}`pageSuccEquiv_pageProduct`:
+  the product on page $`r + 1` is induced by the product on page $`r`.
+* {forward (full := CochainComplex.SubmoduleFiltration.pageOneEquiv_pageProduct)}`pageOneEquiv_pageProduct`:
+  the product on page $`1` is the product on the first page.
+* {forward (full := CochainComplex.SubmoduleFiltration.pageMap_pageProduct)}`pageMap_pageProduct`,
+  {forward (full := CochainComplex.SubmoduleFiltration.homologyMap_firstPageProduct)}`homologyMap_firstPageProduct`,
+  {forward (full := CochainComplex.SubmoduleFiltration.secondPageMap_secondPageProduct)}`secondPageMap_secondPageProduct`:
+  the products on page $`r`, on the first page and on the second page are natural in filtered maps
   carrying one product to the other.
 
 ## References
 
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Chapter 2: the spectral sequence
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Chapter 2: the spectral sequence
   of a filtered differential graded module, and its products for a filtered differential graded
   algebra.
-* J. P. May, *A primer on spectral sequences*: products on the pages of the spectral sequence of
+* J. P. May, _A primer on spectral sequences_: products on the pages of the spectral sequence of
   a multiplicatively filtered complex.
-* A. Hatcher, *Spectral Sequences in Algebraic Topology*, Chapter 1, the multiplicative structure
+* A. Hatcher, _Spectral Sequences in Algebraic Topology_, Chapter 1, the multiplicative structure
   of the cohomological Serre spectral sequence after Theorem 1.14.
 -/
 
@@ -145,7 +166,8 @@ variable {K₁ K₂ K₀ : CochainComplex (ModuleCat.{v} R) ℕ}
   (hμF : ∀ (s t : ℤ) (p q n : ℕ) (h : p + q = n) {a : K₁.X p} {b : K₂.X q},
     a ∈ 𝓕₁.F s p → b ∈ 𝓕₂.F t q → μ p q n h a b ∈ 𝓕₀.F (s + t) n)
 
-/-- The product `F^s K₁ × F^t K₂ → F^u K₀` of a multiplicative product, for `u ≤ s + t`. -/
+/-- The product $`F^s K_1 \times F^t K_2 \to F^u K_0` of a multiplicative product, for
+$`u \le s + t`. -/
 def filteredProduct {s t u : ℤ} (hu : u ≤ s + t) (p q n : ℕ) (h : p + q = n) :
     𝓕₁.F s p →ₗ[R] 𝓕₂.F t q →ₗ[R] 𝓕₀.F u n :=
   LinearMap.mk₂ R
@@ -159,8 +181,8 @@ theorem coe_filteredProduct_apply {s t u : ℤ} (hu : u ≤ s + t) (p q n : ℕ)
     (filteredProduct μ hμF hu p q n h a b : K₀.X n) = μ p q n h a b :=
   (rfl)
 
-/-- The product `F^s/F^{s'} × F^t/F^{t'} → F^u/F^{u'}` induced by a multiplicative product, for
-`u ≤ s + t`, `u' ≤ s' + t` and `u' ≤ s + t'`. -/
+/-- The product $`F^s/F^{s'} \times F^t/F^{t'} \to F^u/F^{u'}` induced by a multiplicative product,
+for $`u \le s + t`, $`u' \le s' + t` and $`u' \le s + t'`. -/
 def quotientProduct {s s' t t' u u' : ℤ} (hu : u ≤ s + t) (hu₁ : u' ≤ s' + t)
     (hu₂ : u' ≤ s + t') (p q n : ℕ) (h : p + q = n) :
     (𝓕₁.quotient s s').X p →ₗ[R] (𝓕₂.quotient t t').X q →ₗ[R] (𝓕₀.quotient u u').X n :=
@@ -201,8 +223,8 @@ theorem quotient_d_quotientProduct {s s' t t' u u' : ℤ} (hu : u ≤ s + t) (hu
   simp [hμ]
 
 /-- The products of quotient complexes are compatible with the maps induced by inclusions on the
-target: mapping `F^u/F^{u'} ⟶ F^v/F^{v'}` after the product into `F^u/F^{u'}` is the product into
-`F^v/F^{v'}`. -/
+target: mapping $`F^u/F^{u'} \longrightarrow F^v/F^{v'}` after the product into $`F^u/F^{u'}` is the
+product into $`F^v/F^{v'}`. -/
 theorem quotientMap_f_quotientProduct {s s' t t' u u' v v' : ℤ} (hu : u ≤ s + t)
     (hu₁ : u' ≤ s' + t) (hu₂ : u' ≤ s + t') (hv : v ≤ u) (hv' : v' ≤ u') (p q n : ℕ)
     (h : p + q = n) (a : 𝓕₁.QuotientX s s' p) (b : 𝓕₂.QuotientX t t' q) :
@@ -214,8 +236,8 @@ theorem quotientMap_f_quotientProduct {s s' t t' u u' v v' : ℤ} (hu : u ≤ s 
   congr 1
 
 /-- The products of quotient complexes are compatible with the maps induced by inclusions on the
-left factor: the product of the image of `a` under `F^σ/F^{σ'} ⟶ F^s/F^{s'}` is the product of
-`a`. -/
+left factor: the product of the image of {lean}`a` under
+$`F^{\sigma}/F^{\sigma'} \longrightarrow F^s/F^{s'}` is the product of {lean}`a`. -/
 theorem quotientProduct_quotientMap_f_left {σ σ' s s' t t' u u' : ℤ} (hs : s ≤ σ)
     (hs' : s' ≤ σ') (hu : u ≤ s + t) (hu₁ : u' ≤ s' + t) (hu₂ : u' ≤ s + t') (p q n : ℕ)
     (h : p + q = n) (a : 𝓕₁.QuotientX σ σ' p) (b : 𝓕₂.QuotientX t t' q) :
@@ -227,8 +249,8 @@ theorem quotientProduct_quotientMap_f_left {σ σ' s s' t t' u u' : ℤ} (hs : s
   congr 1
 
 /-- The products of quotient complexes are compatible with the maps induced by inclusions on the
-right factor: the product with the image of `b` under `F^τ/F^{τ'} ⟶ F^t/F^{t'}` is the product
-with `b`. -/
+right factor: the product with the image of {lean}`b` under
+$`F^{\tau}/F^{\tau'} \longrightarrow F^t/F^{t'}` is the product with {lean}`b`. -/
 theorem quotientProduct_quotientMap_f_right {τ τ' s s' t t' u u' : ℤ} (ht : t ≤ τ)
     (ht' : t' ≤ τ') (hu : u ≤ s + t) (hu₁ : u' ≤ s' + t) (hu₂ : u' ≤ s + t') (p q n : ℕ)
     (h : p + q = n) (a : 𝓕₁.QuotientX s s' p) (b : 𝓕₂.QuotientX τ τ' q) :
@@ -239,13 +261,13 @@ theorem quotientProduct_quotientMap_f_right {τ τ' s s' t t' u u' : ℤ} (ht : 
   rw [quotientMap_f_mk, quotientProduct_mk, quotientProduct_mk]
   congr 1
 
-/-- The product of graded pieces `F^s/F^{s+1} × F^t/F^{t+1} → F^u/F^{u+1}`, `u = s + t`. -/
+/-- The product of graded pieces $`F^s/F^{s+1} \times F^t/F^{t+1} \to F^u/F^{u+1}`, $`u = s + t`. -/
 abbrev grProduct (s t u : ℤ) (hu : s + t = u) (p q n : ℕ) (h : p + q = n) :
     (𝓕₁.gr s).X p →ₗ[R] (𝓕₂.gr t).X q →ₗ[R] (𝓕₀.gr u).X n :=
   quotientProduct μ hμF hu.ge (by omega) (by omega) p q n h
 
-/-- **The product on the first page** `E₁^{s,p} × E₁^{t,q} → E₁^{u,n}`, for `u = s + t` and
-`n = p + q`, induced by a multiplicative product obeying the Leibniz rule. -/
+/-- *The product on the first page* $`E_1^{s,p} \times E_1^{t,q} \to E_1^{u,n}`, for $`u = s + t`
+and $`n = p + q`, induced by a multiplicative product obeying the Leibniz rule. -/
 def firstPageProduct (s t u : ℤ) (hu : s + t = u) (p q n : ℕ) (h : p + q = n) :
     𝓕₁.firstPage s p →ₗ[R] 𝓕₂.firstPage t q →ₗ[R] 𝓕₀.firstPage u n :=
   moduleCatHomologyMap₂ (grProduct μ hμF s t u hu)
@@ -262,10 +284,10 @@ theorem firstPageProduct_homologyπ (s t u : ℤ) (hu : s + t = u) (p q n : ℕ)
         (quotient_d_quotientProduct μ hμ hμF (by omega) (by omega) (by omega)) p q n h a b) :=
   moduleCatHomologyMap₂_homologyπ _ _ p q n h a b
 
-/-- **The first differential is a derivation** of the product on the first page: for `x` in
-`E₁^{s,p}` and `y` in `E₁^{t,q}`,
+/-- *The first differential is a derivation* of the product on the first page: for {lean}`x` in
+$`E_1^{s,p}` and {lean}`y` in $`E_1^{t,q}`,
 
-`d₁ (x y) = (d₁ x) y + (-1)ᵖ x (d₁ y)`   in `E₁^{s+t+1,p+q+1}`. -/
+$`d_1 (x y) = (d_1 x) y + (-1)^p x (d_1 y)`   in $`E_1^{s+t+1,p+q+1}`. -/
 theorem firstPageD_firstPageProduct {s s' t t' u u' : ℤ} (hs : s + 1 = s') (ht : t + 1 = t')
     (hu : s + t = u) (hu' : u + 1 = u') {p p' q q' n n' : ℕ} (hp : p + 1 = p') (hq : q + 1 = q')
     (h : p + q = n) (hn : n + 1 = n') (x : 𝓕₁.firstPage s p) (y : 𝓕₂.firstPage t q) :
@@ -295,10 +317,10 @@ theorem firstPageD_firstPageProduct {s s' t t' u u' : ℤ} (hs : s + 1 = s') (ht
     rw [quotientMap_f_quotientProduct, quotientProduct_quotientMap_f_left,
       quotientProduct_quotientMap_f_right]
 
-/-- **The product on the second page** `E₂^{s,p} × E₂^{t,q} → E₂^{u,n}`, for `u = s + t` and
-`n = p + q`, induced by the product on the first page, for which `d₁` is a derivation. On classes
-of `d₁`-cycles it is the product on the first page
-(`TauCeti.BigradedDifferential.homologyProduct_mk`). -/
+/-- *The product on the second page* $`E_2^{s,p} \times E_2^{t,q} \to E_2^{u,n}`, for $`u = s + t`
+and $`n = p + q`, induced by the product on the first page, for which $`d_1` is a derivation. On
+classes of $`d_1`-cycles it is the product on the first page
+({name}`TauCeti.BigradedDifferential.homologyProduct_mk`). -/
 abbrev secondPageProduct (s t u : ℤ) (hu : s + t = u) (p q n : ℕ) (h : p + q = n) :
     𝓕₁.secondPage s p →ₗ[R] 𝓕₂.secondPage t q →ₗ[R] 𝓕₀.secondPage u n :=
   TauCeti.BigradedDifferential.homologyProduct (firstPageProduct μ hμ hμF)
@@ -308,9 +330,9 @@ abbrev secondPageProduct (s t u : ℤ) (hu : s + t = u) (p q n : ℕ) (h : p + q
 /-! ### Products on every page -/
 
 include hμ hμF in
-/-- The product of an almost cycle `a ∈ Z_{r₁}^{s,p}` and an almost cycle `b ∈ Z_{r₂}^{t,q}` is an
-almost cycle of `Z_r^{u,n}` as soon as `u ≤ s + t` and the error terms `(da) b` and `a (db)` lie in
-`F^{u+r}`. -/
+/-- The product of an almost cycle $`a \in Z_{r_1}^{s,p}` and an almost cycle $`b \in Z_{r_2}^{t,q}`
+is an almost cycle of $`Z_r^{u,n}` as soon as $`u \le s + t` and the error terms $`(da) b` and
+$`a (db)` lie in $`F^{u+r}`. -/
 theorem product_mem_almostCycles {r r₁ r₂ s t u : ℤ} (hu : u ≤ s + t) (hu₁ : u + r ≤ s + r₁ + t)
     (hu₂ : u + r ≤ s + (t + r₂)) {p q n : ℕ} (h : p + q = n) {a : K₁.X p} {b : K₂.X q}
     (ha : a ∈ 𝓕₁.almostCycles r₁ s p) (hb : b ∈ 𝓕₂.almostCycles r₂ t q) :
@@ -324,8 +346,8 @@ theorem product_mem_almostCycles {r r₁ r₂ s t u : ℤ} (hu : u ≤ s + t) (h
     (zsmul_mem (𝓕₀.antitone (n + 1) hu₂ (hμF _ _ _ _ _ _
       (𝓕₁.mem_F_of_mem_almostCycles ha) (𝓕₂.d_mem_F_of_mem_almostCycles hb))) _)
 
-/-- The product of almost cycles `Z_r^{s,p} × Z_r^{t,q} → Z_r^{u,n}`, for `u = s + t` and
-`n = p + q`. -/
+/-- The product of almost cycles $`Z_r^{s,p} \times Z_r^{t,q} \to Z_r^{u,n}`, for $`u = s + t` and
+$`n = p + q`. -/
 def almostCyclesProduct (r s t u : ℤ) (hu : s + t = u) (p q n : ℕ) (h : p + q = n) :
     𝓕₁.almostCycles r s p →ₗ[R] 𝓕₂.almostCycles r t q →ₗ[R] 𝓕₀.almostCycles r u n :=
   LinearMap.mk₂ R
@@ -341,8 +363,8 @@ theorem coe_almostCyclesProduct_apply (r s t u : ℤ) (hu : s + t = u) (p q n : 
   (rfl)
 
 include hμ hμF in
-/-- The product of an almost cycle vanishing on page `r` with an almost cycle vanishes on page
-`r`. -/
+/-- The product of an almost cycle vanishing on page {lean}`r` with an almost cycle vanishes on page
+{lean}`r`. -/
 theorem product_mem_sup_left {r s t u : ℤ} (hu : s + t = u) {p q n : ℕ} (h : p + q = n)
     {x : K₁.X p} {y : K₂.X q}
     (hx : x ∈ 𝓕₁.almostCycles (r - 1) (s + 1) p ⊔ 𝓕₁.almostBoundaries (r - 1) s p)
@@ -369,8 +391,8 @@ theorem product_mem_sup_left {r s t u : ℤ} (hu : s + t = u) {p q n : ℕ} (h :
     exact product_mem_almostCycles μ hμ hμF (by omega) (by omega) (by omega) _ hz hy
 
 include hμ hμF in
-/-- The product of an almost cycle with an almost cycle vanishing on page `r` vanishes on page
-`r`. -/
+/-- The product of an almost cycle with an almost cycle vanishing on page {lean}`r` vanishes on page
+{lean}`r`. -/
 theorem product_mem_sup_right {r s t u : ℤ} (hu : s + t = u) {p q n : ℕ} (h : p + q = n)
     {x : K₁.X p} {y : K₂.X q} (hx : x ∈ 𝓕₁.almostCycles r s p)
     (hy : y ∈ 𝓕₂.almostCycles (r - 1) (t + 1) q ⊔ 𝓕₂.almostBoundaries (r - 1) t q) :
@@ -399,8 +421,8 @@ theorem product_mem_sup_right {r s t u : ℤ} (hu : s + t = u) {p q n : ℕ} (h 
         (by omega) (by omega) _ (𝓕₁.d_mem_almostCycles hx le_rfl) hz))) _
     exact product_mem_almostCycles μ hμ hμF (by omega) (by omega) (by omega) _ hx hz
 
-/-- **The product on page `r`** `E_r^{s,p} × E_r^{t,q} → E_r^{u,n}`, for `u = s + t` and
-`n = p + q`, induced by the product of almost cycles. -/
+/-- *The product on page {lean}`r`* $`E_r^{s,p} \times E_r^{t,q} \to E_r^{u,n}`, for $`u = s + t`
+and $`n = p + q`, induced by the product of almost cycles. -/
 def pageProduct (r s t u : ℤ) (hu : s + t = u) (p q n : ℕ) (h : p + q = n) :
     𝓕₁.page r s p →ₗ[R] 𝓕₂.page r t q →ₗ[R] 𝓕₀.page r u n :=
   LinearMap.liftQ₂ _ _
@@ -410,7 +432,7 @@ def pageProduct (r s t u : ℤ) (hu : s + t = u) (p q n : ℕ) (h : p + q = n) :
     (fun _ hy ↦ LinearMap.ext fun x ↦ (Submodule.Quotient.mk_eq_zero _).2
       (product_mem_sup_right μ hμ hμF hu h x.property hy))
 
-/-- The product on page `r` on classes: the class of the product of representing almost
+/-- The product on page {lean}`r` on classes: the class of the product of representing almost
 cycles. -/
 @[simp]
 theorem pageProduct_mk (r s t u : ℤ) (hu : s + t = u) (p q n : ℕ) (h : p + q = n)
@@ -419,10 +441,10 @@ theorem pageProduct_mk (r s t u : ℤ) (hu : s + t = u) (p q n : ℕ) (h : p + q
       Submodule.Quotient.mk (almostCyclesProduct μ hμ hμF r s t u hu p q n h x y) :=
   (rfl)
 
-/-- **The differential `d_r` is a derivation** of the product on page `r`: for `x` in
-`E_r^{s,p}` and `y` in `E_r^{t,q}`,
+/-- *The differential $`d_r` is a derivation* of the product on page {lean}`r`: for {lean}`x` in
+$`E_r^{s,p}` and {lean}`y` in $`E_r^{t,q}`,
 
-`d_r (x y) = (d_r x) y + (-1)ᵖ x (d_r y)`   in `E_r^{s+t+r,p+q+1}`. -/
+$`d_r (x y) = (d_r x) y + (-1)^p x (d_r y)`   in $`E_r^{s+t+r,p+q+1}`. -/
 theorem pageD_pageProduct {r s s' t t' u u' : ℤ} (hs : s + r = s') (ht : t + r = t')
     (hu : s + t = u) (hu' : u + r = u') {p q n : ℕ} (h : p + q = n) (x : 𝓕₁.page r s p)
     (y : 𝓕₂.page r t q) :
@@ -439,19 +461,19 @@ theorem pageD_pageProduct {r s s' t t' u u' : ℤ} (hs : s + r = s') (ht : t + r
   ext
   simp [hμ]
 
-/-- The product on the cohomology `ker d_r / im d_r` of page `r`, induced by the product on
-page `r`, for which `d_r` is a derivation. On classes of `d_r`-cycles it is the product on page `r`
-(`TauCeti.BigradedDifferential.homologyProduct_mk`). -/
+/-- The product on the cohomology $`\ker d_r / im d_r` of page {lean}`r`, induced by the product on
+page {lean}`r`, for which $`d_r` is a derivation. On classes of $`d_r`-cycles it is the product on
+page {lean}`r` ({name}`TauCeti.BigradedDifferential.homologyProduct_mk`). -/
 abbrev pageHomologyProduct (r s t u : ℤ) (hu : s + t = u) (p q n : ℕ) (h : p + q = n) :
     𝓕₁.pageHomology r s p →ₗ[R] 𝓕₂.pageHomology r t q →ₗ[R] 𝓕₀.pageHomology r u n :=
   TauCeti.BigradedDifferential.homologyProduct (pageProduct μ hμ hμF r)
     (fun hs ht hu hu' _ _ _ _ _ h _ _ x y ↦ pageD_pageProduct μ hμ hμF hs ht hu hu' h x y)
     s t u hu p q n h
 
-/-- **The product on page `r + 1` is induced by the product on page `r`**: under the
-isomorphism of page `r + 1` with the cohomology of page `r`
-(`CochainComplex.SubmoduleFiltration.pageSuccEquiv`), the product on page `r + 1` is the product
-induced on the cohomology of page `r`. -/
+/-- *The product on page $`r + 1` is induced by the product on page {lean}`r`*: under the
+isomorphism of page $`r + 1` with the cohomology of page {lean}`r`
+({name}`CochainComplex.SubmoduleFiltration.pageSuccEquiv`), the product on page $`r + 1` is the
+product induced on the cohomology of page {lean}`r`. -/
 theorem pageSuccEquiv_pageProduct (r s t u : ℤ) (hu : s + t = u) (p q n : ℕ) (h : p + q = n)
     (x : 𝓕₁.page (r + 1) s p) (y : 𝓕₂.page (r + 1) t q) :
     𝓕₀.pageSuccEquiv r u n (pageProduct μ hμ hμF (r + 1) s t u hu p q n h x y) =
@@ -469,9 +491,9 @@ theorem pageSuccEquiv_pageProduct (r s t u : ℤ) (hu : s + t = u) (p q n : ℕ)
   refine congrArg Submodule.Quotient.mk (Subtype.ext ?_)
   simp only [Submodule.coe_inclusion, coe_almostCyclesProduct_apply]
 
-/-- **The product on page `1` is the product on the first page**: under the isomorphism of page
-`1` with `E₁ = H(F^s/F^{s+1})` (`CochainComplex.SubmoduleFiltration.pageOneEquiv`), the product
-on page `1` is `CochainComplex.SubmoduleFiltration.firstPageProduct`. -/
+/-- *The product on page $`1` is the product on the first page*: under the isomorphism of page $`1`
+with $`E_1 = H(F^s/F^{s+1})` ({name}`CochainComplex.SubmoduleFiltration.pageOneEquiv`), the product
+on page $`1` is {name}`CochainComplex.SubmoduleFiltration.firstPageProduct`. -/
 theorem pageOneEquiv_pageProduct (s t u : ℤ) (hu : s + t = u) (p q n : ℕ) (h : p + q = n)
     (x : 𝓕₁.page 1 s p) (y : 𝓕₂.page 1 t q) :
     𝓕₀.pageOneEquiv u n (pageProduct μ hμ hμF 1 s t u hu p q n h x y) =
@@ -511,11 +533,11 @@ variable {L₁ L₂ L₀ : CochainComplex (ModuleCat.{v} R) ℕ}
     (f₀.f n).hom (μ p q n h a b) = ν p q n h ((f₁.f p).hom a) ((f₂.f q).hom b))
 
 include hfμ in
-/-- **The products on the pages are natural**: filtered maps `f₁`, `f₂`, `f₀` carrying the
-product `μ` to the product `ν`, `f₀ (μ a b) = ν (f₁ a) (f₂ b)`, carry the product on page `r` of
-`μ` to that of `ν`:
+/-- *The products on the pages are natural*: filtered maps {lean}`f₁`, {lean}`f₂`, {lean}`f₀`
+carrying the product {lean}`μ` to the product {lean}`ν`, $`f_0(\mu(a, b)) = \nu(f_1(a), f_2(b))`,
+carry the product on page {lean}`r` of {lean}`μ` to that of {lean}`ν`:
 
-`f₀ (x y) = (f₁ x) (f₂ y)`   for `x` in `E_r^{s,p}` and `y` in `E_r^{t,q}`. -/
+$`f_0(x y) = f_1(x) \, f_2(y)`   for {lean}`x` in $`E_r^{s,p}` and {lean}`y` in $`E_r^{t,q}`. -/
 theorem pageMap_pageProduct (r s t u : ℤ) (hu : s + t = u) (p q n : ℕ) (h : p + q = n)
     (x : 𝓕₁.page r s p) (y : 𝓕₂.page r t q) :
     pageMap f₀ hf₀ r u n (pageProduct μ hμ hμF r s t u hu p q n h x y) =
@@ -529,9 +551,9 @@ theorem pageMap_pageProduct (r s t u : ℤ) (hu : s + t = u) (p q n : ℕ) (h : 
   exact hfμ p q n h x y
 
 include hfμ in
-/-- **The product on the first page is natural**: filtered maps carrying the product `μ` to the
-product `ν` carry the product on `E₁ = H(F^s/F^{s+1})` of `μ` to that of `ν`, through the maps
-they induce on the cohomology of the graded pieces. -/
+/-- *The product on the first page is natural*: filtered maps carrying the product {lean}`μ` to the
+product {lean}`ν` carry the product on $`E_1 = H(F^s/F^{s+1})` of {lean}`μ` to that of {lean}`ν`,
+through the maps they induce on the cohomology of the graded pieces. -/
 theorem homologyMap_firstPageProduct (s t u : ℤ) (hu : s + t = u) (p q n : ℕ) (h : p + q = n)
     (x : 𝓕₁.firstPage s p) (y : 𝓕₂.firstPage t q) :
     (homologyMap (mapQuotient f₀ hf₀ u (u + 1)) n).hom
@@ -547,8 +569,9 @@ theorem homologyMap_firstPageProduct (s t u : ℤ) (hu : s + t = u) (p q n : ℕ
     pageMap_pageProduct μ hμ hμF ν hν hνF f₁ hf₁ f₂ hf₂ f₀ hf₀ hfμ]
 
 include hfμ in
-/-- **The product on the second page is natural**: filtered maps carrying the product `μ` to the
-product `ν` carry the product on `E₂ = ker d₁ / im d₁` of `μ` to that of `ν`. -/
+/-- *The product on the second page is natural*: filtered maps carrying the product {lean}`μ` to the
+product {lean}`ν` carry the product on $`E_2 = \ker d_1 / im d_1` of {lean}`μ` to that of {lean}`ν`.
+-/
 theorem secondPageMap_secondPageProduct (s t u : ℤ) (hu : s + t = u) (p q n : ℕ)
     (h : p + q = n) (x : 𝓕₁.secondPage s p) (y : 𝓕₂.secondPage t q) :
     secondPageMap f₀ hf₀ u n (secondPageProduct μ hμ hμF s t u hu p q n h x y) =

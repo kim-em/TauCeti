@@ -10,65 +10,72 @@ public import TauCeti.Algebra.Homology.Periodic.Unfold
 public import Mathlib.Algebra.Homology.Augment
 public import Mathlib.Algebra.Homology.Embedding.RestrictionHomology
 public import Mathlib.CategoryTheory.Preadditive.Projective.Resolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Periodic projective resolutions
 
-Let `Q` be a `ZMod n`-indexed complex and `j` an integer. Unfolding `Q` along the integers and
-keeping the degrees at most `j` gives the chain complex
+Let $`Q` be a {forward_lean}`ZMod n`-indexed complex and $`j` an integer. Unfolding $`Q` along the
+integers and keeping the degrees at most $`j` gives the chain complex
 
-`⋯ ⟶ Q^(j-2) ⟶ Q^(j-1) ⟶ Q^j`
+$`\cdots \longrightarrow Q^{j-2} \longrightarrow Q^{j-1} \longrightarrow Q^j`
 
-with `Q^j` in homological degree `0` (`TauCeti.PeriodicComplex.resolutionComplex`). Its terms
-and differentials repeat with period `n`. It only depends on the residue of `j` modulo `n`
-(`TauCeti.PeriodicComplex.resolutionComplexIsoOfEq`), and dropping its first `m` terms with
-Mathlib's `ChainComplex.truncate` gives the complex attached to `j - m`
-(`TauCeti.PeriodicComplex.truncateIterateResolutionComplexIso`). In particular, dropping the
-first `n` terms gives back the same complex
-(`TauCeti.PeriodicComplex.resolutionComplexPeriodIso`).
+with $`Q^j` in homological degree $`0` ({forward}`TauCeti.PeriodicComplex.resolutionComplex`). Its
+terms and differentials repeat with period $`n`. It only depends on the residue of $`j` modulo $`n`
+({forward}`TauCeti.PeriodicComplex.resolutionComplexIsoOfEq`), and dropping its first $`m` terms
+with Mathlib's {name}`ChainComplex.truncate` gives the complex attached to $`j - m`
+({forward}`TauCeti.PeriodicComplex.truncateIterateResolutionComplexIso`). In particular, dropping
+the first $`n` terms gives back the same complex
+({forward}`TauCeti.PeriodicComplex.resolutionComplexPeriodIso`).
 
-Let `i + 1 = i'` be consecutive residues, with `i'` the residue of `j`. If `Q` is acyclic with
-projective terms and `ε : Q^i' ⟶ M` is a cokernel of the differential `Q^i ⟶ Q^i'`, this
-complex is a projective resolution of `M` (`TauCeti.PeriodicComplex.projectiveResolution`): a
-periodic projective resolution with period `n` and empty preperiod. For example, the reduction
-of a matrix factorization modulo a non-zero-divisor potential is a two-periodic projective
-resolution of its cokernel (Eisenbud, Section 5).
+Let $`i + 1 = i'` be consecutive residues, with $`i'` the residue of $`j`. If $`Q` is acyclic with
+projective terms and $`\varepsilon : Q^{i'} \longrightarrow M` is a cokernel of the differential
+$`Q^i \longrightarrow Q^{i'}`, this complex is a projective resolution of $`M`
+({forward}`TauCeti.PeriodicComplex.projectiveResolution`): a periodic projective resolution with
+period $`n` and empty preperiod. For example, the reduction of a matrix factorization modulo a
+non-zero-divisor potential is a two-periodic projective resolution of its cokernel (Eisenbud,
+Section 5).
 
 ## Main definitions
 
-* `TauCeti.PeriodicComplex.resolutionComplex`: the unfolded complex in degrees at most `j`,
-  indexed homologically by `ℕ`.
-* `TauCeti.PeriodicComplex.projectiveResolution`: the projective resolution of a cokernel of
-  `Q^i ⟶ Q^i'`, for an acyclic periodic complex of projectives `Q`.
-* `ChainComplex.HasPeriodicTail`: a chain complex has a periodic tail of positive period `n`
-  after a preperiod of `p` terms.
+* {forward}`TauCeti.PeriodicComplex.resolutionComplex`: the unfolded complex in degrees at most
+  $`j`, indexed homologically by $`\mathbb{N}`.
+* {forward}`TauCeti.PeriodicComplex.projectiveResolution`: the projective resolution of a cokernel
+  of $`Q^i \longrightarrow Q^{i'}`, for an acyclic periodic complex of projectives $`Q`.
+* {forward}`ChainComplex.HasPeriodicTail`: a chain complex has a periodic tail of positive period
+  $`n` after a preperiod of $`p` terms.
 
 ## Main results
 
-* `TauCeti.PeriodicComplex.resolutionComplex_d`: the differential into degree `k` is the cyclic
-  differential `Q^(j-k-1) ⟶ Q^(j-k)`.
-* `TauCeti.PeriodicComplex.truncateIterateResolutionComplexIso`: dropping `m` terms shifts `j`
-  down by `m`.
-* `TauCeti.PeriodicComplex.resolutionComplexPeriodIso`: the complex is periodic of period `n`.
-* `TauCeti.PeriodicComplex.resolutionComplex_exactAt_succ`,
-  `TauCeti.PeriodicComplex.resolutionComplex_d_one_zero_comp_exact`: the complex is exact in
-  positive degrees when `Q` is acyclic, and its augmentation by a cokernel `ε` is exact in
-  degree `0`.
-* `TauCeti.PeriodicComplex.projectiveResolution_π_f_zero`: the augmentation is `ε`.
-* `ChainComplex.hasPeriodicTail_iff`, `ChainComplex.HasPeriodicTail.of_iso_resolutionComplex`,
-  `ChainComplex.HasPeriodicTail.pos`, `ChainComplex.HasPeriodicTail.exists_iso`: constructing
-  and taking apart a periodic tail.
-* `ChainComplex.HasPeriodicTail.mono`, `ChainComplex.HasPeriodicTail.of_iso`: a periodic tail
-  persists after longer preperiods and along isomorphisms.
-* `ChainComplex.HasPeriodicTail.nonempty_truncate_iterate_iso`: after its preperiod, a complex
-  with a periodic tail repeats itself.
+* {forward}`TauCeti.PeriodicComplex.resolutionComplex_d`: the differential into degree $`k` is the
+  cyclic differential $`Q^{j-k-1} \longrightarrow Q^{j-k}`.
+* {forward}`TauCeti.PeriodicComplex.truncateIterateResolutionComplexIso`: dropping $`m` terms shifts
+  $`j` down by $`m`.
+* {forward}`TauCeti.PeriodicComplex.resolutionComplexPeriodIso`: the complex is periodic of period
+  $`n`.
+* {forward}`TauCeti.PeriodicComplex.resolutionComplex_exactAt_succ`,
+  {forward}`TauCeti.PeriodicComplex.resolutionComplex_d_one_zero_comp_exact`: the complex is exact
+  in positive degrees when $`Q` is acyclic, and its augmentation by a cokernel $`\varepsilon` is
+  exact in degree $`0`.
+* {forward}`TauCeti.PeriodicComplex.projectiveResolution_π_f_zero`: the augmentation is
+  $`\varepsilon`.
+* {forward}`ChainComplex.hasPeriodicTail_iff`,
+  {forward}`ChainComplex.HasPeriodicTail.of_iso_resolutionComplex`,
+  {forward}`ChainComplex.HasPeriodicTail.pos`, {forward}`ChainComplex.HasPeriodicTail.exists_iso`:
+  constructing and taking apart a periodic tail.
+* {forward}`ChainComplex.HasPeriodicTail.mono`, {forward}`ChainComplex.HasPeriodicTail.of_iso`: a
+  periodic tail persists after longer preperiods and along isomorphisms.
+* {forward}`ChainComplex.HasPeriodicTail.nonempty_truncate_iterate_iso`: after its preperiod, a
+  complex with a periodic tail repeats itself.
 
 ## References
 
-* T. Stai, *The triangulated hull of periodic complexes*, Mathematical Research Letters **25**
+* T. Stai, _The triangulated hull of periodic complexes_, Mathematical Research Letters *25*
   (2018), Sections 3.1–3.2.
 * D. Eisenbud, *Homological algebra on a complete intersection, with an application to group
-  representations*, Trans. Amer. Math. Soc. **260** (1980), Section 5.
+  representations*, Trans. Amer. Math. Soc. *260* (1980), Section 5.
 -/
 
 public section
@@ -87,9 +94,9 @@ section HasZeroMorphisms
 
 variable [HasZeroMorphisms C]
 
-/-- The chain complex `⋯ ⟶ Q^(j-2) ⟶ Q^(j-1) ⟶ Q^j` obtained by unfolding a `ZMod n`-indexed
-complex `Q` along the integers and keeping the degrees at most `j`, indexed homologically so that
-`Q^j` lies in degree `0`. -/
+/-- The chain complex $`\cdots \longrightarrow Q^{j-2} \longrightarrow Q^{j-1} \longrightarrow Q^j`
+obtained by unfolding a {lean}`ZMod n`-indexed complex {lean}`Q` along the integers and keeping the
+degrees at most {lean}`j`, indexed homologically so that $`Q^j` lies in degree $`0`. -/
 @[expose]
 def resolutionComplex (Q : HomologicalComplex C (ComplexShape.up (ZMod n))) (j : ℤ) :
     ChainComplex C ℕ :=
@@ -97,15 +104,15 @@ def resolutionComplex (Q : HomologicalComplex C (ComplexShape.up (ZMod n))) (j :
 
 variable (Q : HomologicalComplex C (ComplexShape.up (ZMod n))) (j : ℤ)
 
-/-- The term of `TauCeti.PeriodicComplex.resolutionComplex Q j` in degree `k` is the term of `Q`
-at the residue of `j - k`. -/
+/-- The term of {lean}`TauCeti.PeriodicComplex.resolutionComplex Q j` in degree {lean}`k` is the
+term of {lean}`Q` at the residue of $`j - k`. -/
 @[simp]
 theorem resolutionComplex_X (k : ℕ) :
     (resolutionComplex Q j).X k = Q.X ((j - k : ℤ) : ZMod n) :=
   (rfl)
 
-/-- The differential of `TauCeti.PeriodicComplex.resolutionComplex Q j` into degree `k` is the
-cyclic differential between the residues of `j - (k + 1)` and `j - k`. -/
+/-- The differential of {lean}`TauCeti.PeriodicComplex.resolutionComplex Q j` into degree {lean}`k`
+is the cyclic differential between the residues of $`j - (k + 1)` and $`j - k`. -/
 @[simp]
 theorem resolutionComplex_d (k : ℕ) :
     (resolutionComplex Q j).d (k + 1) k =
@@ -113,8 +120,8 @@ theorem resolutionComplex_d (k : ℕ) :
   unfoldFunctor_obj_d_of_add_one_eq C n Q
     (show j - ((k + 1 : ℕ) : ℤ) + 1 = j - k by omega)
 
-/-- `TauCeti.PeriodicComplex.resolutionComplex Q j` only depends on the residue of `j`
-modulo `n`. -/
+/-- {lean}`TauCeti.PeriodicComplex.resolutionComplex Q j` only depends on the residue of {lean}`j`
+modulo {lean}`n`. -/
 def resolutionComplexIsoOfEq {j j' : ℤ} (h : (j : ZMod n) = (j' : ZMod n)) :
     resolutionComplex Q j ≅ resolutionComplex Q j' :=
   Hom.isoOfComponents (fun k ↦ Q.XIsoOfEq (p := ((j - k : ℤ) : ZMod n))
@@ -124,8 +131,8 @@ def resolutionComplexIsoOfEq {j j' : ℤ} (h : (j : ZMod n) = (j' : ZMod n)) :
       rw [resolutionComplex_d, resolutionComplex_d]
       exact (Q.XIsoOfEq_hom_comp_d _ _).trans (Q.d_comp_XIsoOfEq_hom _ _).symm)
 
-/-- The components of `TauCeti.PeriodicComplex.resolutionComplexIsoOfEq` are the canonical
-isomorphisms `Q.XIsoOfEq`. -/
+/-- The components of {name}`TauCeti.PeriodicComplex.resolutionComplexIsoOfEq` are the canonical
+isomorphisms {lean}`Q.XIsoOfEq`. -/
 @[simp]
 theorem resolutionComplexIsoOfEq_hom_f {j j' : ℤ} (h : (j : ZMod n) = (j' : ZMod n)) (k : ℕ) :
     (resolutionComplexIsoOfEq Q h).hom.f k =
@@ -135,8 +142,8 @@ theorem resolutionComplexIsoOfEq_hom_f {j j' : ℤ} (h : (j : ZMod n) = (j' : ZM
   -- The terms of `resolutionComplex Q j` are the terms `Q.X _` (`resolutionComplex_X`).
   exact Hom.isoOfComponents_hom_f _ _ _
 
-/-- The components of the inverse of `TauCeti.PeriodicComplex.resolutionComplexIsoOfEq` are
-the inverses of the canonical isomorphisms `Q.XIsoOfEq`. -/
+/-- The components of the inverse of {name}`TauCeti.PeriodicComplex.resolutionComplexIsoOfEq` are
+the inverses of the canonical isomorphisms {lean}`Q.XIsoOfEq`. -/
 @[simp]
 theorem resolutionComplexIsoOfEq_inv_f {j j' : ℤ} (h : (j : ZMod n) = (j' : ZMod n)) (k : ℕ) :
     (resolutionComplexIsoOfEq Q h).inv.f k =
@@ -146,8 +153,8 @@ theorem resolutionComplexIsoOfEq_inv_f {j j' : ℤ} (h : (j : ZMod n) = (j' : ZM
   -- The terms of `resolutionComplex Q j` are the terms `Q.X _` (`resolutionComplex_X`).
   exact Hom.isoOfComponents_inv_f _ _ _
 
-/-- Dropping the first term of `TauCeti.PeriodicComplex.resolutionComplex Q j` gives the
-complex attached to `j - 1`. -/
+/-- Dropping the first term of {lean}`TauCeti.PeriodicComplex.resolutionComplex Q j` gives the
+complex attached to $`j - 1`. -/
 def truncateResolutionComplexIso :
     ChainComplex.truncate.obj (resolutionComplex Q j) ≅ resolutionComplex Q (j - 1) :=
   Hom.isoOfComponents (fun k ↦ Q.XIsoOfEq (p := ((j - (k + 1 : ℕ) : ℤ) : ZMod n))
@@ -157,8 +164,8 @@ def truncateResolutionComplexIso :
       rw [ChainComplex.truncate_obj_d, resolutionComplex_d, resolutionComplex_d]
       exact (Q.XIsoOfEq_hom_comp_d _ _).trans (Q.d_comp_XIsoOfEq_hom _ _).symm)
 
-/-- The components of `TauCeti.PeriodicComplex.truncateResolutionComplexIso` are the canonical
-isomorphisms `Q.XIsoOfEq`. -/
+/-- The components of {name}`TauCeti.PeriodicComplex.truncateResolutionComplexIso` are the canonical
+isomorphisms {lean}`Q.XIsoOfEq`. -/
 @[simp]
 theorem truncateResolutionComplexIso_hom_f (k : ℕ) :
     (truncateResolutionComplexIso Q j).hom.f k =
@@ -168,8 +175,8 @@ theorem truncateResolutionComplexIso_hom_f (k : ℕ) :
   -- The terms of `resolutionComplex Q j` are the terms `Q.X _` (`resolutionComplex_X`).
   exact Hom.isoOfComponents_hom_f _ _ _
 
-/-- The components of the inverse of `TauCeti.PeriodicComplex.truncateResolutionComplexIso`
-are the inverses of the canonical isomorphisms `Q.XIsoOfEq`. -/
+/-- The components of the inverse of {name}`TauCeti.PeriodicComplex.truncateResolutionComplexIso`
+are the inverses of the canonical isomorphisms {lean}`Q.XIsoOfEq`. -/
 @[simp]
 theorem truncateResolutionComplexIso_inv_f (k : ℕ) :
     (truncateResolutionComplexIso Q j).inv.f k =
@@ -179,8 +186,8 @@ theorem truncateResolutionComplexIso_inv_f (k : ℕ) :
   -- The terms of `resolutionComplex Q j` are the terms `Q.X _` (`resolutionComplex_X`).
   exact Hom.isoOfComponents_inv_f _ _ _
 
-/-- Dropping the first `m` terms of `TauCeti.PeriodicComplex.resolutionComplex Q j` gives the
-complex attached to `j - m`. -/
+/-- Dropping the first {lean}`m` terms of {lean}`TauCeti.PeriodicComplex.resolutionComplex Q j`
+gives the complex attached to $`j - m`. -/
 def truncateIterateResolutionComplexIso : ∀ m : ℕ,
     ChainComplex.truncate.obj^[m] (resolutionComplex Q j) ≅ resolutionComplex Q (j - m)
   | 0 => resolutionComplexIsoOfEq Q (by simp)
@@ -188,8 +195,9 @@ def truncateIterateResolutionComplexIso : ∀ m : ℕ,
       ChainComplex.truncate.mapIso (truncateIterateResolutionComplexIso m) ≪≫
       truncateResolutionComplexIso Q (j - m) ≪≫ resolutionComplexIsoOfEq Q (congrArg _ (by omega))
 
-/-- The term in degree `k` of `TauCeti.PeriodicComplex.resolutionComplex Q j` with its first `m`
-terms dropped is the term in degree `k` of the complex attached to `j - m`. -/
+/-- The term in degree {lean}`k` of {lean}`TauCeti.PeriodicComplex.resolutionComplex Q j` with its
+first {lean}`m` terms dropped is the term in degree {lean}`k` of the complex attached to $`j - m`.
+-/
 theorem truncate_iterate_resolutionComplex_X (m k : ℕ) :
     (ChainComplex.truncate.obj^[m] (resolutionComplex Q j)).X k =
       (resolutionComplex Q (j - m)).X k := by
@@ -197,7 +205,7 @@ theorem truncate_iterate_resolutionComplex_X (m k : ℕ) :
   congr 2
   omega
 
-/-- The components of `TauCeti.PeriodicComplex.truncateIterateResolutionComplexIso` are
+/-- The components of {name}`TauCeti.PeriodicComplex.truncateIterateResolutionComplexIso` are
 identities, up to the equality of their source and target. -/
 theorem truncateIterateResolutionComplexIso_hom_f (m k : ℕ) :
     (truncateIterateResolutionComplexIso Q j m).hom.f k =
@@ -220,7 +228,7 @@ theorem truncateIterateResolutionComplexIso_hom_f (m k : ℕ) :
       (eqToHom_trans _ _))
 
 /-- The components of the inverse of
-`TauCeti.PeriodicComplex.truncateIterateResolutionComplexIso` are identities, up to the
+{name}`TauCeti.PeriodicComplex.truncateIterateResolutionComplexIso` are identities, up to the
 equality of their source and target. -/
 theorem truncateIterateResolutionComplexIso_inv_f (m k : ℕ) :
     (truncateIterateResolutionComplexIso Q j m).inv.f k =
@@ -229,13 +237,13 @@ theorem truncateIterateResolutionComplexIso_inv_f (m k : ℕ) :
     ← HomologicalComplex.comp_f, Iso.hom_inv_id, truncateIterateResolutionComplexIso_hom_f]
   simp
 
-/-- **Periodicity.** Dropping the first `n` terms of
-`TauCeti.PeriodicComplex.resolutionComplex Q j` gives back the same complex. -/
+/-- *Periodicity.* Dropping the first {lean}`n` terms of
+{lean}`TauCeti.PeriodicComplex.resolutionComplex Q j` gives back the same complex. -/
 def resolutionComplexPeriodIso :
     ChainComplex.truncate.obj^[n] (resolutionComplex Q j) ≅ resolutionComplex Q j :=
   truncateIterateResolutionComplexIso Q j n ≪≫ resolutionComplexIsoOfEq Q (by simp)
 
-/-- The components of `TauCeti.PeriodicComplex.resolutionComplexPeriodIso` are identities, up
+/-- The components of {name}`TauCeti.PeriodicComplex.resolutionComplexPeriodIso` are identities, up
 to the equality of their source and target. -/
 theorem resolutionComplexPeriodIso_hom_f (k : ℕ) :
     (resolutionComplexPeriodIso Q j).hom.f k =
@@ -246,7 +254,7 @@ theorem resolutionComplexPeriodIso_hom_f (k : ℕ) :
     HomologicalComplex.XIsoOfEq, eqToIso.hom]
   exact eqToHom_trans _ _
 
-/-- The components of the inverse of `TauCeti.PeriodicComplex.resolutionComplexPeriodIso` are
+/-- The components of the inverse of {name}`TauCeti.PeriodicComplex.resolutionComplexPeriodIso` are
 identities, up to the equality of their source and target. -/
 theorem resolutionComplexPeriodIso_inv_f (k : ℕ) :
     (resolutionComplexPeriodIso Q j).inv.f k =
@@ -259,28 +267,29 @@ theorem resolutionComplexPeriodIso_inv_f (k : ℕ) :
 
 variable {j} {i i' : ZMod n}
 
-/-- The term in degree `0` of `TauCeti.PeriodicComplex.resolutionComplex Q j` is `Q^i'`, for
-the residue `i'` of `j`. -/
+/-- The term in degree $`0` of {lean}`TauCeti.PeriodicComplex.resolutionComplex Q j` is $`Q^{i'}`,
+for the residue {lean}`i'` of {lean}`j`. -/
 def resolutionComplexXZeroIso (hj : (j : ZMod n) = i') :
     (resolutionComplex Q j).X 0 ≅ Q.X i' :=
   Q.XIsoOfEq (p := ((j - (0 : ℕ) : ℤ) : ZMod n)) (by simpa using hj)
 
-/-- `TauCeti.PeriodicComplex.resolutionComplexXZeroIso` is the canonical isomorphism
-`Q.XIsoOfEq`. -/
+/-- {name}`TauCeti.PeriodicComplex.resolutionComplexXZeroIso` is the canonical isomorphism
+{lean}`Q.XIsoOfEq`. -/
 theorem resolutionComplexXZeroIso_eq (hj : (j : ZMod n) = i') :
     resolutionComplexXZeroIso Q hj =
       Q.XIsoOfEq (show ((j - (0 : ℕ) : ℤ) : ZMod n) = i' by simpa using hj) := by
   rw [resolutionComplexXZeroIso]
 
-/-- The term in degree `1` of `TauCeti.PeriodicComplex.resolutionComplex Q j` is `Q^i`, for the
-residue `i' = i + 1` of `j`. -/
+/-- The term in degree $`1` of {lean}`TauCeti.PeriodicComplex.resolutionComplex Q j` is $`Q^i`, for
+the residue $`i' = i + 1` of {lean}`j`. -/
 private def resolutionComplexXOneIso (hj : (j : ZMod n) = i') (hi : i + 1 = i') :
     (resolutionComplex Q j).X 1 ≅ Q.X i :=
   Q.XIsoOfEq (show ((j - (1 : ℕ) : ℤ) : ZMod n) = i by
     push_cast; rw [hj, ← hi, add_sub_cancel_right])
 
-/-- The differential into degree `0` of `TauCeti.PeriodicComplex.resolutionComplex Q j` is the
-cyclic differential `Q^i ⟶ Q^i'`, for the residue `i' = i + 1` of `j`. -/
+/-- The differential into degree $`0` of {lean}`TauCeti.PeriodicComplex.resolutionComplex Q j` is
+the cyclic differential $`Q^i \longrightarrow Q^{i'}`, for the residue $`i' = i + 1` of {lean}`j`.
+-/
 @[reassoc]
 private theorem resolutionComplex_d_one_zero_comp_xZeroIso_hom (hj : (j : ZMod n) = i')
     (hi : i + 1 = i') :
@@ -289,9 +298,9 @@ private theorem resolutionComplex_d_one_zero_comp_xZeroIso_hom (hj : (j : ZMod n
   rw [resolutionComplex_d]
   exact (Q.d_comp_XIsoOfEq_hom _ _).trans (Q.XIsoOfEq_hom_comp_d _ _).symm
 
-/-- An augmentation `ε` killing the cyclic differential `Q^i ⟶ Q^i'` kills the differential
-into degree `0` of `TauCeti.PeriodicComplex.resolutionComplex Q j`, for the residue
-`i' = i + 1` of `j`. -/
+/-- An augmentation {lean}`ε` killing the cyclic differential $`Q^i \longrightarrow Q^{i'}` kills
+the differential into degree $`0` of {lean}`TauCeti.PeriodicComplex.resolutionComplex Q j`, for the
+residue $`i' = i + 1` of {lean}`j`. -/
 theorem resolutionComplex_d_one_zero_comp (hj : (j : ZMod n) = i') (hi : i + 1 = i') {M : C}
     (ε : Q.X i' ⟶ M) (hε : Q.d i i' ≫ ε = 0) :
     (resolutionComplex Q j).d 1 0 ≫ (resolutionComplexXZeroIso Q hj).hom ≫ ε = 0 := by
@@ -303,8 +312,8 @@ section Abelian
 
 variable [Abelian C] (Q : HomologicalComplex C (ComplexShape.up (ZMod n))) (j : ℤ)
 
-/-- If `Q` is acyclic, `TauCeti.PeriodicComplex.resolutionComplex Q j` is exact in every positive
-degree. -/
+/-- If {lean}`Q` is acyclic, {lean}`TauCeti.PeriodicComplex.resolutionComplex Q j` is exact in every
+positive degree. -/
 theorem resolutionComplex_exactAt_succ (hQ : Q.Acyclic) (k : ℕ) :
     (resolutionComplex Q j).ExactAt (k + 1) := by
   rw [exactAt_iff' _ (k + 2) (k + 1) k (by simp) (by simp)]
@@ -319,10 +328,10 @@ theorem resolutionComplex_exactAt_succ (hQ : Q.Acyclic) (k : ℕ) :
 variable {j} {i i' : ZMod n} (hj : (j : ZMod n) = i') (hi : i + 1 = i') {M : C}
   (ε : Q.X i' ⟶ M) (hε : Q.d i i' ≫ ε = 0)
 
-/-- Let `ε : Q^i' ⟶ M` be a cokernel of the cyclic differential `Q^i ⟶ Q^i'`, for the residue
-`i' = i + 1` of `j`. Then the differential into degree `0` of
-`TauCeti.PeriodicComplex.resolutionComplex Q j`, followed by the augmentation
-`(resolutionComplexXZeroIso Q hj).hom ≫ ε`, is exact. -/
+/-- Let $`\varepsilon : Q^{i'} \longrightarrow M` be a cokernel of the cyclic differential
+$`Q^i \longrightarrow Q^{i'}`, for the residue $`i' = i + 1` of {lean}`j`. Then the differential
+into degree $`0` of {lean}`TauCeti.PeriodicComplex.resolutionComplex Q j`, followed by the
+augmentation {lean}`(resolutionComplexXZeroIso Q hj).hom ≫ ε`, is exact. -/
 theorem resolutionComplex_d_one_zero_comp_exact (hε' : IsColimit (CokernelCofork.ofπ ε hε)) :
     (ShortComplex.mk _ _ (resolutionComplex_d_one_zero_comp Q hj hi ε hε)).Exact :=
   ShortComplex.exact_of_iso
@@ -342,12 +351,14 @@ variable [Abelian C] (Q : HomologicalComplex C (ComplexShape.up (ZMod n))) [∀ 
   (ε : Q.X i' ⟶ M) (hε : Q.d i i' ≫ ε = 0) (hε' : IsColimit (CokernelCofork.ofπ ε hε))
 
 include hQ hi hε' in
-/-- **Periodic projective resolutions.** Let `Q` be an acyclic `ZMod n`-indexed complex of
-projective objects, let `i + 1 = i'` be consecutive residues and let `ε : Q^i' ⟶ M` be a
-cokernel of the differential `Q^i ⟶ Q^i'`. For an integer `j` with residue `i'`, the complex
-`⋯ ⟶ Q^(j-2) ⟶ Q^(j-1) ⟶ Q^j ⟶ M` is a projective resolution of `M`. Its complex is
-`TauCeti.PeriodicComplex.resolutionComplex Q j`, which is periodic of period `n`
-(`TauCeti.PeriodicComplex.resolutionComplexPeriodIso`). -/
+/-- *Periodic projective resolutions.* Let {lean}`Q` be an acyclic {lean}`ZMod n`-indexed complex of
+projective objects, let $`i + 1 = i'` be consecutive residues and let
+$`\varepsilon : Q^{i'} \longrightarrow M` be a cokernel of the differential
+$`Q^i \longrightarrow Q^{i'}`. For an integer {lean}`j` with residue {lean}`i'`, the complex
+$`\cdots \longrightarrow Q^{j-2} \longrightarrow Q^{j-1} \longrightarrow Q^j \longrightarrow M` is a
+projective resolution of {lean}`M`. Its complex is
+{lean}`TauCeti.PeriodicComplex.resolutionComplex Q j`, which is periodic of period {lean}`n`
+({name}`TauCeti.PeriodicComplex.resolutionComplexPeriodIso`). -/
 @[expose]
 def projectiveResolution : ProjectiveResolution M where
   complex := resolutionComplex Q j
@@ -368,14 +379,14 @@ def projectiveResolution : ProjectiveResolution M where
     · rw [quasiIsoAt_iff_exactAt' (hL := ChainComplex.exactAt_succ_single_obj ..)]
       exact resolutionComplex_exactAt_succ Q j hQ k
 
-/-- The complex of `TauCeti.PeriodicComplex.projectiveResolution` is
-`TauCeti.PeriodicComplex.resolutionComplex Q j`. -/
+/-- The complex of {name}`TauCeti.PeriodicComplex.projectiveResolution` is
+{lean}`TauCeti.PeriodicComplex.resolutionComplex Q j`. -/
 @[simp]
 theorem projectiveResolution_complex :
     (projectiveResolution Q hQ j hj hi ε hε hε').complex = resolutionComplex Q j :=
   (rfl)
 
-/-- The augmentation of `TauCeti.PeriodicComplex.projectiveResolution` is `ε`. -/
+/-- The augmentation of {name}`TauCeti.PeriodicComplex.projectiveResolution` is {lean}`ε`. -/
 @[simp]
 theorem projectiveResolution_π_f_zero :
     (projectiveResolution Q hQ j hj hi ε hε hε').π.f 0 = (resolutionComplexXZeroIso Q hj).hom ≫ ε :=
@@ -389,25 +400,25 @@ namespace ChainComplex
 
 variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C]
 
-/-- A chain complex `K` has a periodic tail of period `n` after a preperiod of `p` terms if
-`n` is positive and dropping its first `p` terms leaves the unfolding of a `ZMod n`-indexed
-complex in the degrees at most some integer `j`, as in
-`TauCeti.PeriodicComplex.resolutionComplex`. The period must be positive: since `ZMod 0 = ℤ`,
-every chain complex is the unfolding of some `ZMod 0`-indexed complex. -/
+/-- A chain complex {lean}`K` has a periodic tail of period {lean}`n` after a preperiod of {lean}`p`
+terms if {lean}`n` is positive and dropping its first {lean}`p` terms leaves the unfolding of a
+{lean}`ZMod n`-indexed complex in the degrees at most some integer $`j`, as in
+{name}`TauCeti.PeriodicComplex.resolutionComplex`. The period must be positive: since
+{lean}`ZMod 0 = ℤ`, every chain complex is the unfolding of some {lean}`ZMod 0`-indexed complex. -/
 def HasPeriodicTail (K : ChainComplex C ℕ) (n p : ℕ) : Prop :=
   0 < n ∧ ∃ (Q : HomologicalComplex C (ComplexShape.up (ZMod n))) (j : ℤ),
     Nonempty (truncate.obj^[p] K ≅ TauCeti.PeriodicComplex.resolutionComplex Q j)
 
 variable {K L : ChainComplex C ℕ} {n p q : ℕ}
 
-/-- Unfolds `ChainComplex.HasPeriodicTail`, which is not exposed outside this module. -/
+/-- Unfolds {name}`ChainComplex.HasPeriodicTail`, which is not exposed outside this module. -/
 theorem hasPeriodicTail_iff : K.HasPeriodicTail n p ↔
     0 < n ∧ ∃ (Q : HomologicalComplex C (ComplexShape.up (ZMod n))) (j : ℤ),
       Nonempty (truncate.obj^[p] K ≅ TauCeti.PeriodicComplex.resolutionComplex Q j) :=
   Iff.rfl
 
-/-- A complex whose first `p` terms are followed by the unfolding of a periodic complex of
-positive period `n` has a periodic tail of period `n` after `p` terms. -/
+/-- A complex whose first {lean}`p` terms are followed by the unfolding of a periodic complex of
+positive period {lean}`n` has a periodic tail of period {lean}`n` after {lean}`p` terms. -/
 theorem HasPeriodicTail.of_iso_resolutionComplex (hn : 0 < n)
     {Q : HomologicalComplex C (ComplexShape.up (ZMod n))} {j : ℤ}
     (e : truncate.obj^[p] K ≅ TauCeti.PeriodicComplex.resolutionComplex Q j) :
@@ -425,7 +436,7 @@ theorem HasPeriodicTail.exists_iso (h : K.HasPeriodicTail n p) :
       Nonempty (truncate.obj^[p] K ≅ TauCeti.PeriodicComplex.resolutionComplex Q j) :=
   h.2
 
-/-- The unfolding of a periodic complex in degrees at most `j` is periodic from the start. -/
+/-- The unfolding of a periodic complex in degrees at most {lean}`j` is periodic from the start. -/
 theorem _root_.TauCeti.PeriodicComplex.resolutionComplex_hasPeriodicTail [NeZero n]
     (Q : HomologicalComplex C (ComplexShape.up (ZMod n))) (j : ℤ) :
     (TauCeti.PeriodicComplex.resolutionComplex Q j).HasPeriodicTail n 0 :=
@@ -437,7 +448,7 @@ theorem HasPeriodicTail.of_iso (h : K.HasPeriodicTail n p) (e : K ≅ L) :
   obtain ⟨hn, Q, j, ⟨e'⟩⟩ := h
   exact ⟨hn, Q, j, ⟨(truncateIterateMapIso e p).symm ≪≫ e'⟩⟩
 
-/-- A periodic tail after `p` terms is also a periodic tail after any `q ≥ p` terms. -/
+/-- A periodic tail after {lean}`p` terms is also a periodic tail after any $`q \ge p` terms. -/
 theorem HasPeriodicTail.mono (h : K.HasPeriodicTail n p) (hpq : p ≤ q) :
     K.HasPeriodicTail n q := by
   obtain ⟨hn, Q, j, ⟨e⟩⟩ := h
@@ -446,8 +457,9 @@ theorem HasPeriodicTail.mono (h : K.HasPeriodicTail n p) (hpq : p ≤ q) :
   exact ⟨hn, Q, j - d, ⟨truncateIterateMapIso e d ≪≫
     TauCeti.PeriodicComplex.truncateIterateResolutionComplexIso Q j d⟩⟩
 
-/-- **Eventual periodicity.** If `K` has a periodic tail of period `n` after `p` terms, then
-dropping `n` further terms gives back the complex obtained by dropping the first `p` terms. -/
+/-- *Eventual periodicity.* If {lean}`K` has a periodic tail of period {lean}`n` after {lean}`p`
+terms, then dropping {lean}`n` further terms gives back the complex obtained by dropping the first
+{lean}`p` terms. -/
 theorem HasPeriodicTail.nonempty_truncate_iterate_iso (h : K.HasPeriodicTail n p) :
     Nonempty (truncate.obj^[n] (truncate.obj^[p] K) ≅ truncate.obj^[p] K) := by
   obtain ⟨-, Q, j, ⟨e⟩⟩ := h

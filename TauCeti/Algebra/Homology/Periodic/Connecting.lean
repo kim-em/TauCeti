@@ -8,37 +8,40 @@ module
 public import TauCeti.Algebra.Homology.Periodic.Suspension
 public import TauCeti.CategoryTheory.Exact.Stable.Pretriangulated
 
+set_option doc.verso true
+
 /-!
 # Connecting maps of periodic cone conflations
 
-The identity-cone presentation computes suspension in the componentwise split exact category
-of periodic complexes. This file computes connecting maps through that presentation and
-expresses Happel's conflation triangles using the signed cyclic shift of actual complexes.
-In particular, the conflation `Y ⟶ cone(f) ⟶ X⟦1⟧` has connecting map `f⟦1⟧`, after identifying
-the two suspension objects. Rotation then shows that the usual mapping-cone triangle is
+The identity-cone presentation computes suspension in the componentwise split exact category of
+periodic complexes. This file computes connecting maps through that presentation and expresses
+Happel's conflation triangles using the signed cyclic shift of actual complexes. In particular, the
+conflation $`Y \to \operatorname{cone}(f) \to X[\![1]\!]` has connecting map $`f[\![1]\!]`, after
+identifying the two suspension objects. Rotation then shows that the usual mapping-cone triangle is
 distinguished in the stable category.
 
-The cone differential has lower-left block `f`. Thus the connecting map of this cone
-*conflation* is positive; the last map of the usual triangle `X ⟶ Y ⟶ cone(f) ⟶ X⟦1⟧` has
-minus the cone projection, as required by rotation. The results here concern the stable
+The cone differential has lower-left block $`f`. Thus the connecting map of this cone _conflation_
+is positive; the last map of the usual triangle $`X \to Y \to \operatorname{cone}(f) \to X[\![1]\!]`
+has minus the cone projection, as required by rotation. The results here concern the stable
 triangulation and do not install a triangulation on the periodic homotopy category.
 
 These comparisons apply to every positive period and also to the integer-indexed case
-`ZMod 0`. The base category needs only a preadditive structure, a zero object, and binary
+{lean}`ZMod 0`. The base category needs only a preadditive structure, a zero object, and binary
 biproducts.
 
 ## References
 
-* B. Keller, *Chain complexes and stable categories*, Manuscripta Mathematica **67**
+* B. Keller, _Chain complexes and stable categories_, Manuscripta Mathematica *67*
   (1990), 379–417, Section 1.
 * D. Happel, *Triangulated Categories in the Representation Theory of Finite Dimensional
   Algebras*, Chapter I, Section 2.
-* T. Stai, *The triangulated hull of periodic complexes*, Mathematical Research Letters **25**
+* T. Stai, _The triangulated hull of periodic complexes_, Mathematical Research Letters *25*
   (2018), 199–236, Section 3.
 
-The construction uses `PeriodicComplex.splitStableSuspensionIsoShift` and the
-presentation-independent connecting-map API
-`ExactStructure.IsFrobenius.projectiveStableFunctor_map_eq_connectingMap_comp`.
+The construction uses
+{name (full := TauCeti.PeriodicComplex.splitStableSuspensionIsoShift)}`PeriodicComplex.splitStableSuspensionIsoShift`
+and the presentation-independent connecting-map API
+{name (full := TauCeti.ExactStructure.IsFrobenius.projectiveStableFunctor_map_eq_connectingMap_comp)}`ExactStructure.IsFrobenius.projectiveStableFunctor_map_eq_connectingMap_comp`.
 -/
 
 public section
@@ -152,8 +155,8 @@ theorem stableConflationTriangle_eq_mk_of_conePresentation
     projectiveStableFunctor_map_comp_splitStableShiftObjIso hT a δ ha hδ,
     ExactStructure.IsFrobenius.stableSuspensionObjIsoShift_hom]
 
-/-- The connecting map of `Y ⟶ cone(f) ⟶ X⟦1⟧` is the signed shift of `f`, under the
-identity-cone comparison of suspension objects. -/
+/-- The connecting map of $`Y \to \operatorname{cone}(f) \to X[\![1]\!]` is the signed shift of
+{lean}`f`, under the identity-cone comparison of suspension objects. -/
 theorem projectiveStableFunctor_map_shift_comp_splitStableShiftObjIso
     {X Y : CochainComplex C (ZMod n)} (f : X ⟶ Y) :
     letI := (hE).stableHasShift
@@ -189,7 +192,7 @@ theorem stableConflationTriangle_coneSequence_eq_mk
   rfl
 
 /-- The periodic cone conflation gives a distinguished stable triangle with explicit
-connecting map `f⟦1⟧`. -/
+connecting map $`f[\![1]\!]`. -/
 theorem coneSequence_distinguished {X Y : CochainComplex C (ZMod n)} (f : X ⟶ Y) :
     letI := (hE).stableHasShift
     letI := (hE).stableShiftFunctor_additive

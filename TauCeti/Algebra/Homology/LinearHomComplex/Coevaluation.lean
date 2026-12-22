@@ -9,75 +9,86 @@ public import Mathlib.CategoryTheory.Monoidal.Rigid.OfEquivalence
 public import TauCeti.Algebra.Homology.LinearHomComplex.Evaluation
 public import TauCeti.Algebra.Homology.Monoidal.Preadditive
 import TauCeti.CategoryTheory.Monoidal.Rigid.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coevaluation of a chain complex of modules and its regrading
 
-Let `K` be a chain complex of modules over a commutative ring `R`, indexed by `ℤ` with
-differential of degree `-1`, with dual complex `K∨` (`ChainComplex.linearDual`) and evaluation
-`K∨ ⊗ K ⟶ R[0]`, `f ⊗ x ↦ f(x)` (`ChainComplex.linearDualEvaluation`). This file constructs the
-**coevaluation** `ChainComplex.linearDualCoevaluation K : R[0] ⟶ K ⊗ K∨` and proves that with the
-evaluation it is an exact pairing of `K` and `K∨` in the monoidal category of chain complexes
-(`ChainComplex.exactPairingLinearDual`), whenever the regrading `K^k = K_(-k)` has an invertible
-dual-tensor comparison, for instance when `K` is a finite complex of finitely generated projective
-modules (`ChainComplex.isIso_linearHomComplexDualTensor_regrade`). On a line spanned by `e` in
-degree `p`, with dual basis `e*`, it is `1 ↦ e ⊗ e*`.
+Let $`K` be a chain complex of modules over a commutative ring $`R`, indexed by $`\mathbb{Z}` with
+differential of degree $`-1`, with dual complex $`K\lor` ({name}`ChainComplex.linearDual`) and
+evaluation $`K\lor \otimes K \longrightarrow R[0]`, $`f \otimes x \mapsto f(x)`
+({name}`ChainComplex.linearDualEvaluation`). This file constructs the *coevaluation*
+{forward}`ChainComplex.linearDualCoevaluation` $`K : R[0] \longrightarrow K \otimes K\lor` and
+proves that with the evaluation it is an exact pairing of $`K` and $`K\lor` in the monoidal category
+of chain complexes ({forward}`ChainComplex.exactPairingLinearDual`), whenever the regrading
+$`K^k = K_{-k}` has an invertible dual-tensor comparison, for instance when $`K` is a finite complex
+of finitely generated projective modules
+({forward}`ChainComplex.isIso_linearHomComplexDualTensor_regrade`). On a line spanned by $`e` in
+degree $`p`, with dual basis $`e^*`, it is $`1 \mapsto e \otimes e^*`.
 
-The coevaluation is the coevaluation of cochain complexes (`TauCeti.linearHomComplexCoevaluation`)
-transported along the regrading by `0` (`ChainComplex.regradeEquivalence`), which is a monoidal
-functor (`ChainComplex.regradeZeroCoreMonoidal`) and identifies the dual of `K` with the dual of its
-regrading without sign (`ChainComplex.regradeLinearDualIso`); the snake identities follow from
-those of cochain complexes (`CategoryTheory.ExactPairing.ofFaithful`).
+The coevaluation is the coevaluation of cochain complexes
+({name}`TauCeti.linearHomComplexCoevaluation`) transported along the regrading by $`0`
+({name}`ChainComplex.regradeEquivalence`), which is a monoidal functor
+({name}`ChainComplex.regradeZeroCoreMonoidal`) and identifies the dual of $`K` with the dual of its
+regrading without sign ({name}`ChainComplex.regradeLinearDualIso`); the snake identities follow from
+those of cochain complexes ({name}`CategoryTheory.ExactPairing.ofFaithful`).
 
-**Coevaluation and regrading.** For an integer `n`, the regrading `C^k = K_(n-k)` of `K` turns raw
-homological degrees into cochain degrees. Through the comparison `ChainComplex.regradeTensorIso` of
-the tensor product of the regradings of `K` by `n` and of `K∨` by `-n` with the regrading of
-`K ⊗ K∨`, and the comparison `ChainComplex.regradeLinearDualIso` of the regrading of `K∨` by `-n`
-with the dual of `C`, the regrading of the coevaluation of `K` is `(-1)^n` times the coevaluation of
-`C` (`ChainComplex.restrictionMap_linearDualCoevaluation`). This is the same global sign as for the
-evaluation (`ChainComplex.restrictionMap_linearDualEvaluation`). The proof is by uniqueness of the
-coevaluation of an exact pairing with given evaluation: the regradings of the coevaluation and the
-evaluation of `K` satisfy the zigzag identity of the regrading of `K`
-(`ChainComplex.restrictionMap_evaluation_coevaluation`), and the regraded evaluation is `(-1)^n`
-times the evaluation of `C`.
+*Coevaluation and regrading.* For an integer $`n`, the regrading $`C^k = K_{n-k}` of $`K` turns raw
+homological degrees into cochain degrees. Through the comparison
+{name}`ChainComplex.regradeTensorIso` of the tensor product of the regradings of $`K` by $`n` and of
+$`K\lor` by $`-n` with the regrading of $`K \otimes K\lor`, and the comparison
+{name}`ChainComplex.regradeLinearDualIso` of the regrading of $`K\lor` by $`-n` with the dual of
+$`C`, the regrading of the coevaluation of $`K` is $`(-1)^n` times the coevaluation of $`C`
+({forward}`ChainComplex.restrictionMap_linearDualCoevaluation`). This is the same global sign as for
+the evaluation ({name}`ChainComplex.restrictionMap_linearDualEvaluation`). The proof is by
+uniqueness of the coevaluation of an exact pairing with given evaluation: the regradings of the
+coevaluation and the evaluation of $`K` satisfy the zigzag identity of the regrading of $`K`
+({name}`ChainComplex.restrictionMap_evaluation_coevaluation`), and the regraded evaluation is
+$`(-1)^n` times the evaluation of $`C`.
 
-For the Floer complex `CF_*` of a symplectic manifold of dimension `2n`, regraded as
-`C^k = CF_(n-k)`, the coevaluation is the sewing map by which count functionals on tensor products
+For the Floer complex $`CF_*` of a symplectic manifold of dimension $`2n`, regraded as
+$`C^k = CF_{n-k}`, the coevaluation is the sewing map by which count functionals on tensor products
 of generators with their duals are composed along an intermediate end, and this is its conversion
 between the raw grading, in which the counts of moduli spaces are oriented, and the cochain grading,
 in which the product has degree zero.
 
-**The regraded exact pairing.** Since the two signs `(-1)^n` cancel in the zigzag identities, the
-regradings of the evaluation and coevaluation of `K` make the regradings of `K` by `n` and of `K∨`
-by `-n` an exact pairing of cochain complexes (`ChainComplex.regradeExactPairing`): the exact
-pairing of `C` with its own dual, transported along `ChainComplex.regradeLinearDualIso` twisted by
-`(-1)^n`. It is the duality of the raw grading read in the cochain grading.
+*The regraded exact pairing.* Since the two signs $`(-1)^n` cancel in the zigzag identities, the
+regradings of the evaluation and coevaluation of $`K` make the regradings of $`K` by $`n` and of
+$`K\lor` by $`-n` an exact pairing of cochain complexes
+({forward}`ChainComplex.regradeExactPairing`): the exact pairing of $`C` with its own dual,
+transported along {name}`ChainComplex.regradeLinearDualIso` twisted by $`(-1)^n`. It is the duality
+of the raw grading read in the cochain grading.
 
 ## Main definitions
 
-* `ChainComplex.linearDualCoevaluation`: the coevaluation `R[0] ⟶ K ⊗ K∨` of a chain complex.
-* `ChainComplex.exactPairingLinearDual`: the exact pairing of `K` and `K∨`, with evaluation
-  `ChainComplex.linearDualEvaluation` and coevaluation `ChainComplex.linearDualCoevaluation`.
-* `ChainComplex.regradeExactPairing`: the exact pairing of the regradings of `K` by `n` and of
-  `K∨` by `-n`, with the regraded evaluation and coevaluation of `K`.
+* {forward}`ChainComplex.linearDualCoevaluation`: the coevaluation
+  $`R[0] \longrightarrow K \otimes K\lor` of a chain complex.
+* {forward}`ChainComplex.exactPairingLinearDual`: the exact pairing of $`K` and $`K\lor`, with
+  evaluation {name}`ChainComplex.linearDualEvaluation` and coevaluation
+  {forward}`ChainComplex.linearDualCoevaluation`.
+* {forward}`ChainComplex.regradeExactPairing`: the exact pairing of the regradings of $`K` by $`n`
+  and of $`K\lor` by $`-n`, with the regraded evaluation and coevaluation of $`K`.
 
 ## Main results
 
-* `ChainComplex.isIso_linearHomComplexDualTensor_regrade`: for a finite complex `K` of finitely
-  generated projective modules, every regrading of `K` has an invertible dual-tensor comparison,
-  which supplies the hypotheses of the results below.
-* `ChainComplex.restrictionMap_linearDualCoevaluation`: the regrading by `n + -n` of the
-  coevaluation of `K` is `(-1)^n` times the coevaluation of the regrading `C^k = K_(n-k)`, through
-  `regradeTensorHom` and `regradeLinearDualIso`.
-* `ChainComplex.regradeExactPairing_evaluation` and
-  `ChainComplex.regradeExactPairing_coevaluation`: the evaluation and coevaluation of the regraded
-  exact pairing are the regradings of those of `K`.
+* {forward}`ChainComplex.isIso_linearHomComplexDualTensor_regrade`: for a finite complex $`K` of
+  finitely generated projective modules, every regrading of $`K` has an invertible dual-tensor
+  comparison, which supplies the hypotheses of the results below.
+* {forward}`ChainComplex.restrictionMap_linearDualCoevaluation`: the regrading by $`n + -n` of the
+  coevaluation of $`K` is $`(-1)^n` times the coevaluation of the regrading $`C^k = K_{n-k}`,
+  through {name (full := ChainComplex.regradeTensorHom)}`regradeTensorHom` and
+  {name (full := ChainComplex.regradeLinearDualIso)}`regradeLinearDualIso`.
+* {forward}`ChainComplex.regradeExactPairing_evaluation` and
+  {forward}`ChainComplex.regradeExactPairing_coevaluation`: the evaluation and coevaluation of the
+  regraded exact pairing are the regradings of those of $`K`.
 
 ## References
 
-* C. A. Weibel, *An introduction to homological algebra*, Section 2.7, on Hom complexes and
+* C. A. Weibel, _An introduction to homological algebra_, Section 2.7, on Hom complexes and
   their sign conventions.
-* P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor categories*, Mathematical Surveys and
+* P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, _Tensor categories_, Mathematical Surveys and
   Monographs 205, AMS, 2015, Section 2.10, on exact pairings and the uniqueness of duals.
 -/
 
@@ -93,10 +104,10 @@ namespace ChainComplex
 
 variable {R : Type u} [CommRing R] (K : ChainComplex (ModuleCat.{u} R) ℤ)
 
-/-- The evaluation of the regrading `C` of `K` by `n`, read through the comparison of duals, is
-`(-1)^n` times the regrading of the evaluation of `K`, read through the comparison of tensor
-products. This is `ChainComplex.restrictionMap_linearDualEvaluation` solved for the evaluation
-of `C`. -/
+/-- The evaluation of the regrading $`C` of {lean}`K` by {lean}`n`, read through the comparison of
+duals, is $`(-1)^n` times the regrading of the evaluation of {lean}`K`, read through the comparison
+of tensor products. This is {name}`ChainComplex.restrictionMap_linearDualEvaluation` solved for the
+evaluation of $`C`. -/
 private theorem regradeLinearDualIso_inv_whiskerRight_comp_linearHomComplexEvaluation (n : ℤ) :
     (K.regradeLinearDualIso n).inv ▷ K.restriction (embeddingUpIntDownIntSub n) ≫
         TauCeti.linearHomComplexEvaluation R (K.restriction (embeddingUpIntDownIntSub n)) =
@@ -108,14 +119,14 @@ private theorem regradeLinearDualIso_inv_whiskerRight_comp_linearHomComplexEvalu
   simp only [Category.assoc, Iso.hom_inv_id_assoc, Linear.comp_units_smul,
     Iso.inv_hom_id, Category.comp_id, smul_smul, Int.units_mul_self, one_smul]
 
-/-- **The regradings of a finite complex of finitely generated projective modules have invertible
-dual-tensor comparisons.** If every term of `K` is a finitely generated projective `R`-module and
-only finitely many terms are nonzero, then for every `n` the dual-tensor comparison of the
-regrading `C^k = K_(n-k)` of `K` is an isomorphism. This supplies the hypotheses of
-`ChainComplex.exactPairingLinearDual` (for `n = 0`) and of
-`ChainComplex.restrictionMap_linearDualCoevaluation` from conditions on `K` itself; it is
-`TauCeti.isIso_linearHomComplexDualTensor` for the regrading, whose term in degree `k` is
-`K_(n-k)`. -/
+/-- *The regradings of a finite complex of finitely generated projective modules have invertible
+dual-tensor comparisons.* If every term of {lean}`K` is a finitely generated projective
+{lean}`R`-module and only finitely many terms are nonzero, then for every {lean}`n` the dual-tensor
+comparison of the regrading $`C^k = K_{n-k}` of {lean}`K` is an isomorphism. This supplies the
+hypotheses of {forward}`ChainComplex.exactPairingLinearDual` (for $`n = 0`) and of
+{forward}`ChainComplex.restrictionMap_linearDualCoevaluation` from conditions on {lean}`K` itself;
+it is {name}`TauCeti.isIso_linearHomComplexDualTensor` for the regrading, whose term in degree $`k`
+is $`K_{n-k}`. -/
 theorem isIso_linearHomComplexDualTensor_regrade [∀ i, Module.Finite R (K.X i)]
     [∀ i, Module.Projective R (K.X i)] (S : Finset ℤ) (hS : ∀ i ∉ S, IsZero (K.X i)) (n : ℤ)
     (B : CochainComplex (ModuleCat.{u} R) ℤ) :
@@ -130,10 +141,11 @@ theorem isIso_linearHomComplexDualTensor_regrade [∀ i, Module.Finite R (K.X i)
 variable [IsIso (TauCeti.linearHomComplexDualTensor R (K.restriction (embeddingUpIntDownIntSub 0))
     (K.restriction (embeddingUpIntDownIntSub 0)))]
 
-/-- The **coevaluation** `R[0] ⟶ K ⊗ K∨` of a chain complex of `R`-modules whose regrading
-`K^k = K_(-k)` has an invertible dual-tensor comparison: the coevaluation of that cochain complex,
-read back along the regrading by `0` through `ChainComplex.regradeLinearDualIso` and
-`ChainComplex.regradeTensorHom`, neither of which carries a sign for the shift `0`. -/
+/-- The *coevaluation* $`R[0] \longrightarrow K \otimes K\lor` of a chain complex of
+{lean}`R`-modules whose regrading $`K^k = K_{-k}` has an invertible dual-tensor comparison: the
+coevaluation of that cochain complex, read back along the regrading by $`0` through
+{name}`ChainComplex.regradeLinearDualIso` and {name}`ChainComplex.regradeTensorHom`, neither of
+which carries a sign for the shift $`0`. -/
 def linearDualCoevaluation : 𝟙_ (ChainComplex (ModuleCat.{u} R) ℤ) ⟶ K ⊗ linearDual K :=
   (regradeEquivalence (ModuleCat.{u} R) 0).functor.preimage
     ((regradeSingleIso 0 (𝟙_ (ModuleCat.{u} R))).hom ≫
@@ -141,8 +153,9 @@ def linearDualCoevaluation : 𝟙_ (ChainComplex (ModuleCat.{u} R) ℤ) ⟶ K �
         K.restriction (embeddingUpIntDownIntSub 0) ◁ (K.regradeLinearDualIso 0).hom ≫
           regradeTensorHom 0 0 K (linearDual K))
 
-/-- The regrading by `0` of the coevaluation of `K` is the coevaluation of the regrading by `0`,
-read through `ChainComplex.regradeLinearDualIso` and `ChainComplex.regradeTensorHom`. -/
+/-- The regrading by $`0` of the coevaluation of {lean}`K` is the coevaluation of the regrading by
+$`0`, read through {name}`ChainComplex.regradeLinearDualIso` and
+{name}`ChainComplex.regradeTensorHom`. -/
 theorem restrictionMap_linearDualCoevaluation_zero :
     restrictionMap (linearDualCoevaluation K) (embeddingUpIntDownIntSub 0) =
       (regradeSingleIso 0 (𝟙_ (ModuleCat.{u} R))).hom ≫
@@ -151,9 +164,10 @@ theorem restrictionMap_linearDualCoevaluation_zero :
             regradeTensorHom 0 0 K (linearDual K) :=
   (regradeEquivalence (ModuleCat.{u} R) 0).functor.map_preimage _
 
-/-- A chain complex `K` and its dual complex `K∨` form an exact pairing, with the evaluation
-`f ⊗ x ↦ f(x)` and the coevaluation `ChainComplex.linearDualCoevaluation`, whenever the regrading
-`K^k = K_(-k)` has an invertible dual-tensor comparison. -/
+/-- A chain complex {lean}`K` and its dual complex $`K\lor` form an exact pairing, with the
+evaluation $`f \otimes x \mapsto f(x)` and the coevaluation
+{name}`ChainComplex.linearDualCoevaluation`, whenever the regrading $`K^k = K_{-k}` has an
+invertible dual-tensor comparison. -/
 instance exactPairingLinearDual : ExactPairing K (linearDual K) :=
   -- The exact pairing of the regradings by `0`, transported from that of the regrading of `K` and
   -- its dual; the instance `TauCeti.exactPairingLinearHomComplex` is passed explicitly, since its
@@ -193,14 +207,15 @@ instance exactPairingLinearDual : ExactPairing K (linearDual K) :=
       dsimp only [regradeEquivalence_functor_obj]
       simpa only [Category.assoc] using restrictionMap_linearDualCoevaluation_zero K)
 
-/-- The evaluation of the exact pairing of `K` and `K∨` is `ChainComplex.linearDualEvaluation`. -/
+/-- The evaluation of the exact pairing of {lean}`K` and $`K\lor` is
+{name}`ChainComplex.linearDualEvaluation`. -/
 @[simp]
 theorem exactPairing_evaluation_eq_linearDualEvaluation :
     ε_ K (linearDual K) = linearDualEvaluation K :=
   (rfl)
 
-/-- The coevaluation of the exact pairing of `K` and `K∨` is
-`ChainComplex.linearDualCoevaluation`. -/
+/-- The coevaluation of the exact pairing of {lean}`K` and $`K\lor` is
+{name}`ChainComplex.linearDualCoevaluation`. -/
 @[simp]
 theorem exactPairing_coevaluation_eq_linearDualCoevaluation :
     η_ K (linearDual K) = linearDualCoevaluation K :=
@@ -210,9 +225,9 @@ section Regrade
 
 variable (n : ℤ)
 
-/-- `(-1)^n` times the regrading of the coevaluation of `K`, read through the comparisons, satisfies
-the zigzag identity with the evaluation of the regrading `C` of `K`: the two signs `(-1)^n`, of
-the regraded coevaluation and of the regraded evaluation, cancel. -/
+/-- $`(-1)^n` times the regrading of the coevaluation of {lean}`K`, read through the comparisons,
+satisfies the zigzag identity with the evaluation of the regrading $`C` of {lean}`K`: the two signs
+$`(-1)^n`, of the regraded coevaluation and of the regraded evaluation, cancel. -/
 private theorem negOnePow_smul_whiskerRight_comp_linearHomComplexEvaluation :
     (n.negOnePow •
       ((restrictionSingleIso (embeddingUpIntDownIntSub (n + -n)) (𝟙_ (ModuleCat.{u} R)) 0 0
@@ -236,12 +251,13 @@ private theorem negOnePow_smul_whiskerRight_comp_linearHomComplexEvaluation :
     one_smul]
   rw [reassoc_of% hz, Iso.inv_hom_id, Category.comp_id]
 
-/-- **The coevaluations of the two gradings differ by `(-1)^n`.** The regrading by `n + -n` of the
-coevaluation `R[0] ⟶ K ⊗ K∨` of a chain complex `K`, read from the unit of cochain complexes, is
-`(-1)^n` times the coevaluation of the regrading `C^k = K_(n-k)` of `K`, followed by the comparison
-`ChainComplex.regradeLinearDualIso` of the dual of `C` with the regrading of `K∨` by `-n` and the
-comparison `ChainComplex.regradeTensorHom` of the tensor product of the regradings of `K` by `n`
-and of `K∨` by `-n` with the regrading of `K ⊗ K∨`. -/
+/-- *The coevaluations of the two gradings differ by $`(-1)^n`.* The regrading by $`n + -n` of the
+coevaluation $`R[0] \longrightarrow K \otimes K\lor` of a chain complex {lean}`K`, read from the
+unit of cochain complexes, is $`(-1)^n` times the coevaluation of the regrading $`C^k = K_{n-k}` of
+{lean}`K`, followed by the comparison {name}`ChainComplex.regradeLinearDualIso` of the dual of $`C`
+with the regrading of $`K\lor` by $`-n` and the comparison {name}`ChainComplex.regradeTensorHom` of
+the tensor product of the regradings of {lean}`K` by {lean}`n` and of $`K\lor` by $`-n` with the
+regrading of $`K \otimes K\lor`. -/
 theorem restrictionMap_linearDualCoevaluation
     [IsIso (TauCeti.linearHomComplexDualTensor R (K.restriction (embeddingUpIntDownIntSub n))
       (K.restriction (embeddingUpIntDownIntSub n)))] :
@@ -276,13 +292,15 @@ variable [IsIso (TauCeti.linearHomComplexDualTensor R (K.restriction (embeddingU
 
 omit [IsIso (TauCeti.linearHomComplexDualTensor R (K.restriction (embeddingUpIntDownIntSub 0))
     (K.restriction (embeddingUpIntDownIntSub 0)))] in
-/-- **The regraded exact pairing.** The regradings of `K` by `n` and of its dual `K∨` by `-n` form
-an exact pairing in the monoidal category of cochain complexes, whose evaluation and coevaluation
-are the regradings of those of `K`, read through `ChainComplex.regradeTensorHom` and the
-identification of the regraded unit (`ChainComplex.regradeExactPairing_evaluation`,
-`ChainComplex.regradeExactPairing_coevaluation`). It is the exact pairing of the regrading `C` of
-`K` with its own dual, transported along the comparison `ChainComplex.regradeLinearDualIso` twisted
-by `(-1)^n`: the evaluations and the coevaluations of the two gradings differ by that sign. -/
+/-- *The regraded exact pairing.* The regradings of {lean}`K` by {lean}`n` and of its dual $`K\lor`
+by $`-n` form an exact pairing in the monoidal category of cochain complexes, whose evaluation and
+coevaluation are the regradings of those of {lean}`K`, read through
+{name}`ChainComplex.regradeTensorHom` and the identification of the regraded unit
+({forward}`ChainComplex.regradeExactPairing_evaluation`,
+{forward}`ChainComplex.regradeExactPairing_coevaluation`). It is the exact pairing of the regrading
+$`C` of {lean}`K` with its own dual, transported along the comparison
+{name}`ChainComplex.regradeLinearDualIso` twisted by $`(-1)^n`: the evaluations and the
+coevaluations of the two gradings differ by that sign. -/
 instance regradeExactPairing :
     ExactPairing (K.restriction (embeddingUpIntDownIntSub n))
       ((linearDual K).restriction (embeddingUpIntDownIntSub (-n))) :=
@@ -294,7 +312,7 @@ instance regradeExactPairing :
 
 omit [IsIso (TauCeti.linearHomComplexDualTensor R (K.restriction (embeddingUpIntDownIntSub 0))
     (K.restriction (embeddingUpIntDownIntSub 0)))] in
-/-- The evaluation of the regraded exact pairing is the regrading of the evaluation of `K`. -/
+/-- The evaluation of the regraded exact pairing is the regrading of the evaluation of {lean}`K`. -/
 @[simp]
 theorem regradeExactPairing_evaluation :
     ε_ (K.restriction (embeddingUpIntDownIntSub n))
@@ -309,7 +327,8 @@ theorem regradeExactPairing_evaluation :
     Preadditive.zsmul_comp, regradeLinearDualIso_inv_whiskerRight_comp_linearHomComplexEvaluation,
     smul_smul, ← Units.val_mul, Int.units_mul_self, Units.val_one, one_smul]
 
-/-- The coevaluation of the regraded exact pairing is the regrading of the coevaluation of `K`. -/
+/-- The coevaluation of the regraded exact pairing is the regrading of the coevaluation of
+{lean}`K`. -/
 @[simp]
 theorem regradeExactPairing_coevaluation :
     η_ (K.restriction (embeddingUpIntDownIntSub n))

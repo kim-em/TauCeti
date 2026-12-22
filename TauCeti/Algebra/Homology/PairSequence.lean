@@ -8,29 +8,36 @@ module
 public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 public import Mathlib.Algebra.Homology.HomologySequenceLemmas
 public import TauCeti.Algebra.Homology.ShortComplex.ShortExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The connecting map of a pair of subcomplexes
 
-For a subcomplex `Y` of a homological complex `K` of any shape, the short exact sequence
-`Y ⟶ K ⟶ K/Y` (`HomologicalComplex.pairSequence`) gives the long exact homology sequence of the
-pair `Y ⊆ K`.
+For a subcomplex $`Y` of a homological complex $`K` of any shape, the short exact sequence
+$`Y \longrightarrow K \longrightarrow K/Y` ({forward}`HomologicalComplex.pairSequence`) gives the
+long exact homology sequence of the pair $`Y \subseteq K`.
 
-For subcomplexes `X ≤ Y ≤ Z` of `K`, the connecting map of the sequence of quotients
-`Y/X ⟶ Z/X ⟶ Z/Y` is the map `Z/Y ⟶ K/Y` induced by the inclusion of `Z`, followed by the
-connecting map of `Y ⟶ K ⟶ K/Y` and the projection `Y ⟶ Y/X`
-(`HomologicalComplex.δ_cokernelCompSequence_ofLE`). This follows by naturality of connecting maps
-along the two morphisms of short exact sequences out of `Y ⟶ Z ⟶ Z/Y`.
+For subcomplexes $`X \le Y \le Z` of $`K`, the connecting map of the sequence of quotients
+$`Y/X \longrightarrow Z/X \longrightarrow Z/Y` is the map $`Z/Y \longrightarrow K/Y` induced by the
+inclusion of $`Z`, followed by the connecting map of $`Y \longrightarrow K \longrightarrow K/Y` and
+the projection $`Y \longrightarrow Y/X` ({forward}`HomologicalComplex.δ_cokernelCompSequence_ofLE`).
+This follows by naturality of connecting maps along the two morphisms of short exact sequences out
+of $`Y \longrightarrow Z \longrightarrow Z/Y`.
 
 ## Main definitions
 
-* `HomologicalComplex.pairSequence`: the short exact sequence `Y ⟶ K ⟶ K/Y` of a subcomplex.
+* {forward}`HomologicalComplex.pairSequence`: the short exact sequence
+  $`Y \longrightarrow K \longrightarrow K/Y` of a subcomplex.
 
 ## Main results
 
-* `HomologicalComplex.pairSequence_shortExact`: the sequence `Y ⟶ K ⟶ K/Y` is short exact.
-* `HomologicalComplex.δ_cokernelCompSequence_ofLE`: the connecting map of `Y/X ⟶ Z/X ⟶ Z/Y` through
-  that of `Y ⟶ K ⟶ K/Y`.
+* {forward}`HomologicalComplex.pairSequence_shortExact`: the sequence
+  $`Y \longrightarrow K \longrightarrow K/Y` is short exact.
+* {forward}`HomologicalComplex.δ_cokernelCompSequence_ofLE`: the connecting map of
+  $`Y/X \longrightarrow Z/X \longrightarrow Z/Y` through that of
+  $`Y \longrightarrow K \longrightarrow K/Y`.
 -/
 
 public section
@@ -43,21 +50,22 @@ open CategoryTheory Limits
 
 variable {C ι : Type*} [Category* C] [Abelian C] {c : ComplexShape ι} {K : HomologicalComplex C c}
 
-/-- The short exact sequence `Y ⟶ K ⟶ K/Y` of a subcomplex `Y`, whose connecting maps are those of
-the long exact sequence of the pair `Y ⊆ K`. It is `ShortComplex.cokernelSequence Y.arrow`, written
-as a reducible structure so that its terms are `Y`, `K` and `cokernel Y.arrow` up to reducible
-unfolding. -/
+/-- The short exact sequence $`Y \longrightarrow K \longrightarrow K/Y` of a subcomplex {lean}`Y`,
+whose connecting maps are those of the long exact sequence of the pair $`Y \subseteq K`. It is
+{lean}`ShortComplex.cokernelSequence Y.arrow`, written as a reducible structure so that its terms
+are {lean}`Y`, {lean}`K` and {lean}`cokernel Y.arrow` up to reducible unfolding. -/
 abbrev pairSequence (Y : Subobject K) : ShortComplex (HomologicalComplex C c) :=
   ShortComplex.mk Y.arrow (cokernel.π Y.arrow) (cokernel.condition _)
 
-/-- The sequence `Y ⟶ K ⟶ K/Y` of a subcomplex is short exact. -/
+/-- The sequence $`Y \longrightarrow K \longrightarrow K/Y` of a subcomplex is short exact. -/
 lemma pairSequence_shortExact (Y : Subobject K) : (pairSequence Y).ShortExact :=
   TauCeti.cokernelSequence_shortExact Y.arrow
 
-/-- For subobjects `X ≤ Y ≤ Z` of `K`, the connecting map of the sequence
-`Y/X ⟶ Z/X ⟶ Z/Y` of quotients factors through the connecting map of `Y ⟶ K ⟶ K/Y`: it is the map
-`Z/Y ⟶ K/Y` induced by the inclusion of `Z`, followed by the connecting map of `Y ⟶ K ⟶ K/Y` and
-the projection `Y ⟶ Y/X`. -/
+/-- For subobjects $`X \le Y \le Z` of {lean}`K`, the connecting map of the sequence
+$`Y/X \longrightarrow Z/X \longrightarrow Z/Y` of quotients factors through the connecting map of
+$`Y \longrightarrow K \longrightarrow K/Y`: it is the map $`Z/Y \longrightarrow K/Y` induced by the
+inclusion of {lean}`Z`, followed by the connecting map of $`Y \longrightarrow K \longrightarrow K/Y`
+and the projection $`Y \longrightarrow Y/X`. -/
 theorem δ_cokernelCompSequence_ofLE {X Y Z : Subobject K} (h₁ : X ≤ Y) (h₂ : Y ≤ Z)
     (i j : ι) (hij : c.Rel i j) :
     (TauCeti.cokernelCompSequence_shortExact (Subobject.ofLE X Y h₁)

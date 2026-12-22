@@ -10,29 +10,33 @@ import TauCeti.Algebra.Coalgebra.Basic
 import TauCeti.Algebra.Coalgebra.Comodule.Convolution.Finite
 import TauCeti.Algebra.HopfAlgebra.Antipode
 import TauCeti.LinearAlgebra.TensorProduct.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of cointegrals
 
-Every finite projective Hopf algebra `H` over a nontrivial commutative semiring has a nonzero left
-cointegral, `TauCeti.exists_isLeftCointegral_ne_zero`. This is the existence half of the
+Every finite projective Hopf algebra $`H` over a nontrivial commutative semiring has a nonzero left
+cointegral, {forward}`TauCeti.exists_isLeftCointegral_ne_zero`. This is the existence half of the
 Larson–Sweedler theorem in the generality of finite projective Hopf algebras; over a field, the
 consequences (one-dimensionality of integrals and cointegrals, Frobenius functionals, bijectivity
-of the antipode) are in `TauCeti.Algebra.HopfAlgebra.Frobenius`.
+of the antipode) are in {module -checked}`TauCeti.Algebra.HopfAlgebra.Frobenius`.
 
-The proof is the Hopf-module argument. The dual `H*` is a right `H`-comodule through left
-convolution multiplication, `∑ φ(f₁) f₀ = φ * f`, and a right `H`-module through
-`(f ↼ h)(x) = f(x S(h))`; together they satisfy the Hopf-module law
-`ρ(f ↼ h) = ∑ f₀ ↼ h₁ ⊗ f₁ h₂`. The projection `P f = ∑ f₀ ↼ S(f₁)` lands in the coinvariants,
-which are the left cointegrals, and every `f` is recovered as `∑ P(f₀) ↼ f₁`. Since `H*` contains
-the counit, `P` is not zero. These Hopf-module structures on `H*` are used only for this argument
-and stay private.
+The proof is the Hopf-module argument. The dual $`H^*` is a right $`H`-comodule through left
+convolution multiplication, $`\sum \varphi(f_1) f_0 = \varphi * f`, and a right $`H`-module through
+$`(f \leftharpoonup h)(x) = f(x S(h))`; together they satisfy the Hopf-module law
+$`\rho(f \leftharpoonup h) = \sum f_0 \leftharpoonup h_1 \otimes f_1 h_2`. The projection
+$`P(f) = \sum f_0 \leftharpoonup S(f_1)` lands in the coinvariants, which are the left cointegrals,
+and every $`f` is recovered as $`\sum P(f_0) \leftharpoonup f_1`. Since $`H^*` contains the counit,
+$`P` is not zero. These Hopf-module structures on $`H^*` are used only for this argument and stay
+private.
 
 ## References
 
-* R. G. Larson and M. E. Sweedler, *An associative orthogonal bilinear form for Hopf algebras*,
+* R. G. Larson and M. E. Sweedler, _An associative orthogonal bilinear form for Hopf algebras_,
   Amer. J. Math. 91 (1969), 75–94.
-* S. Montgomery, *Hopf Algebras and Their Actions on Rings*, CBMS 82, AMS, 1993, Section 1.9
+* S. Montgomery, _Hopf Algebras and Their Actions on Rings_, CBMS 82, AMS, 1993, Section 1.9
   (Hopf modules) and Section 2.1 (integrals of finite-dimensional Hopf algebras).
 -/
 
@@ -47,8 +51,9 @@ variable {R H : Type*} [CommSemiring R] [Semiring H] [HopfAlgebra R H]
 
 namespace ConvolutionDual
 
-/-- Right translation of a functional by the antipode of `h`: `(f ↼ h)(x) = f (x * S h)`.
-This is the right `H`-action on the dual used by the Hopf-module argument. -/
+/-- Right translation of a functional by the antipode of $`h`:
+$`(f \leftharpoonup h)(x) = f(x * S(h))`. This is the right {lean}`H`-action on the dual used by the
+Hopf-module argument. -/
 private noncomputable def act : ConvolutionDual R H ⊗[R] H →ₗ[R] ConvolutionDual R H :=
   TensorProduct.lift <| LinearMap.mk₂ R
     (fun f h ↦ toConv (f.ofConv ∘ₗ LinearMap.mulRight R (antipode R h)))
@@ -74,8 +79,8 @@ section Comodule
 
 variable [Module.Finite R H] [Module.Projective R H]
 
-/-- The right `H`-coaction on the dual corresponding to left convolution multiplication,
-`∑ φ(f₁) f₀ = φ * f`. -/
+/-- The right {lean}`H`-coaction on the dual corresponding to left convolution multiplication,
+$`\sum \varphi(f_1) f_0 = \varphi * f`. -/
 @[implicit_reducible]
 private noncomputable def leftMulComodule : Comodule R H (ConvolutionDual R H) :=
   Comodule.ofConvolutionAction (Algebra.lmul R (ConvolutionDual R H))
@@ -89,7 +94,7 @@ private theorem tensorComponent_coact (φ : Module.Dual R H) (f : ConvolutionDua
 end Comodule
 
 /-- Applying the action and the multiplication after interchanging the middle factors, against a
-fixed pure tensor `a ⊗ b`. -/
+fixed pure tensor $`a \otimes b`. -/
 private theorem map_act_mul'_tensorTensorTensorComm (t : ConvolutionDual R H ⊗[R] H) (a b : H) :
     TensorProduct.map act (LinearMap.mul' R H)
         (tensorTensorTensorComm R (ConvolutionDual R H) H H H (t ⊗ₜ[R] (a ⊗ₜ[R] b))) =
@@ -99,8 +104,8 @@ private theorem map_act_mul'_tensorTensorTensorComm (t : ConvolutionDual R H ⊗
   | tmul f c => simp
   | add t u ht hu => simp [add_tmul, ht, hu]
 
-/-- The scalar identity `∑ φ(p S(h₂) h₃) n(q S(h₁)) = φ(p) n(q S(h))` behind the Hopf-module
-law, written with nested coproduct representations. -/
+/-- The scalar identity $`\sum \varphi(p S(h_2) h_3)\, n(q S(h_1)) = \varphi(p)\, n(q S(h))` behind
+the Hopf-module law, written with nested coproduct representations. -/
 private theorem sum_coassoc_eval (φ : Module.Dual R H) (n : ConvolutionDual R H) (p q h : H) :
     ∑ j ∈ (ℛ R h).index, ∑ k ∈ (ℛ R ((ℛ R h).left j)).index,
         φ (p * (antipode R ((ℛ R ((ℛ R h).left j)).right k) * (ℛ R h).right j)) *
@@ -142,7 +147,9 @@ private theorem sum_coassoc_eval (φ : Module.Dual R H) (n : ConvolutionDual R H
     -- The counit law `∑ ε(h₂) h₁ = h`.
     _ = _ := by rw [Coalgebra.sum_smul_counit]
 
-/-- The identity `∑ u ↼ S(h₃) ⊗ h₁ S(h₂) = (u ↼ S h) ⊗ 1` behind coinvariance of the projection. -/
+/-- The identity
+$`\sum u \leftharpoonup S(h_3) \otimes h_1 S(h_2) = (u \leftharpoonup S(h)) \otimes 1` behind
+coinvariance of the projection. -/
 private theorem sum_act_antipode_tmul_mul_antipode (u : ConvolutionDual R H) (h : H) :
     ∑ j ∈ (ℛ R h).index, ∑ k ∈ (ℛ R ((ℛ R h).right j)).index,
         act (u ⊗ₜ[R] antipode R ((ℛ R ((ℛ R h).right j)).right k)) ⊗ₜ[R]
@@ -169,7 +176,8 @@ variable [Module.Finite R H] [Module.Projective R H]
 
 attribute [local instance] leftMulComodule
 
-/-- The dual is a right Hopf module: `ρ(f ↼ h) = ∑ f₀ ↼ h₁ ⊗ f₁ h₂`. -/
+/-- The dual is a right Hopf module:
+$`\rho(f \leftharpoonup h) = \sum f_0 \leftharpoonup h_1 \otimes f_1 h_2`. -/
 private theorem coact_comp_act :
     Comodule.coact (R := R) (C := H) ∘ₗ act =
       TensorProduct.map act (LinearMap.mul' R H) ∘ₗ
@@ -202,11 +210,12 @@ private theorem coact_comp_act :
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   simpa only [mul_assoc] using (sum_coassoc_eval φ n _ _ h).symm
 
-/-- The projection `f ↦ ∑ f₀ ↼ S(f₁)` of the Hopf module onto its coinvariants. -/
+/-- The projection $`f \mapsto \sum f_0 \leftharpoonup S(f_1)` of the Hopf module onto its
+coinvariants. -/
 private noncomputable def coinvariantProj : ConvolutionDual R H →ₗ[R] ConvolutionDual R H :=
   act ∘ₗ (antipode R).lTensor _ ∘ₗ Comodule.coact (R := R) (C := H)
 
-/-- The projection lands in the coinvariants: `ρ (P f) = P f ⊗ 1`. -/
+/-- The projection lands in the coinvariants: $`\rho(P(f)) = P(f) \otimes 1`. -/
 private theorem coact_coinvariantProj (f : ConvolutionDual R H) :
     Comodule.coact (R := R) (C := H) (coinvariantProj f) = coinvariantProj f ⊗ₜ[R] (1 : H) := by
   have hc (x : H) : comul (R := R) x = ∑ i ∈ (ℛ R x).index, (ℛ R x).left i ⊗ₜ[R] (ℛ R x).right i :=
@@ -237,7 +246,7 @@ private theorem coact_coinvariantProj (f : ConvolutionDual R H) :
   rw [coinvariantProj, LinearMap.comp_apply, LinearMap.comp_apply, hcomp, hmap,
     ← Comodule.coassoc_symm_apply, hG]
 
-/-- Every element is recovered from the coinvariants: `f = ∑ P(f₀) ↼ f₁`. -/
+/-- Every element is recovered from the coinvariants: $`f = \sum P(f_0) \leftharpoonup f_1`. -/
 private theorem act_rTensor_coinvariantProj_coact (f : ConvolutionDual R H) :
     act (coinvariantProj.rTensor H (Comodule.coact (R := R) (C := H) f)) = f := by
   have h1 (t : ConvolutionDual R H ⊗[R] H) :
@@ -274,7 +283,7 @@ end ConvolutionDual
 
 variable (R H) in
 open ConvolutionDual in
-/-- **Existence of left cointegrals.** A finite projective Hopf algebra over a nontrivial
+/-- *Existence of left cointegrals.* A finite projective Hopf algebra over a nontrivial
 commutative semiring has a nonzero left cointegral. -/
 theorem exists_isLeftCointegral_ne_zero [Nontrivial R] [Module.Finite R H]
     [Module.Projective R H] : ∃ φ : Module.Dual R H, IsLeftCointegral φ ∧ φ ≠ 0 := by

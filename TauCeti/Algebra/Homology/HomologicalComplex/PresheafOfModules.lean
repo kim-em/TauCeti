@@ -11,6 +11,9 @@ public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 
 import TauCeti.Algebra.Category.ModuleCat.Basic
 import TauCeti.Algebra.Homology.ModuleCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar endomorphisms on the homology of module presheaves
@@ -18,7 +21,7 @@ import TauCeti.Algebra.Homology.ModuleCat.Basic
 A chain endomorphism acting by a scalar on a term of a complex of module presheaves
 acts by the same scalar on its homology in that degree, object by object. This lets
 one identify scalar actions on derived functors computed using such complexes.
-The result is `HomologicalComplex.homologyMap_app_eq_smul`.
+The result is {forward}`HomologicalComplex.homologyMap_app_eq_smul`.
 -/
 
 public section
@@ -32,8 +35,8 @@ universe v w w' u
 variable {C : Type u} [Category.{v} C] {R : Cᵒᵖ ⥤ RingCat.{w}}
   {ι : Type*} {c : ComplexShape ι}
 
-/-- A chain endomorphism acting by a scalar on the degree-`n` term at `U` acts by
-that scalar on the degree-`n` homology at `U`. No condition in other degrees is needed. -/
+/-- A chain endomorphism acting by a scalar on the degree-{lean}`n` term at {lean}`U` acts by that
+scalar on the degree-{lean}`n` homology at {lean}`U`. No condition in other degrees is needed. -/
 lemma homologyMap_app_eq_smul (K : HomologicalComplex (PresheafOfModules.{w'} R) c)
     (φ : K ⟶ K) (n : ι) (U : Cᵒᵖ) (r : R.obj U)
     (hφ : ∀ x, (φ.f n).app U x = r • x) (x : (K.homology n).obj U) :

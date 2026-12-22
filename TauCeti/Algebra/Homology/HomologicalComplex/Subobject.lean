@@ -9,20 +9,26 @@ public import Mathlib.Algebra.Homology.HomologicalComplexLimits
 public import Mathlib.CategoryTheory.Subobject.Basic
 public import Mathlib.CategoryTheory.Subobject.FactorThru
 public import Mathlib.SetTheory.Cardinal.HasCardinalLT
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subobjects of homological complexes
 
-A subobject of a homological complex `K` in a category with finite limits is determined by its
-terms: two subobjects `A` and `B` of `K` whose terms `A.X i` and `B.X i` are the same subobjects
-of `K.X i` for every `i` are equal (`HomologicalComplex.subobjectMk_f_injective`). Consequently, the
-subobjects of `K` are at most as numerous as the families of subobjects of its terms
-(`HomologicalComplex.hasCardinalLT_subobject`). This bounds the size of complexes, for instance in
-transfinite constructions with complexes over a Grothendieck abelian category.
+A subobject of a homological complex $`K` in a category with finite limits is determined by its
+terms: two subobjects $`A` and $`B` of $`K` whose terms {name}`HomologicalComplex.X` of $`A` at $`i`
+and {name}`HomologicalComplex.X` of $`B` at $`i` are the same subobjects of
+{name}`HomologicalComplex.X` of $`K` at $`i` for every $`i` are equal
+({forward}`HomologicalComplex.subobjectMk_f_injective`). Consequently, the subobjects of
+$`K` are at most as numerous as the families of subobjects of its terms
+({forward}`HomologicalComplex.hasCardinalLT_subobject`). This bounds the size of complexes, for
+instance in transfinite constructions with complexes over a Grothendieck abelian category.
 
-A morphism of complexes `g : K ⟶ L` factors through a subobject `S` of `L` exactly when it does
-degreewise, that is, when each component `g.f n` factors through `S.arrow.f n`
-(`CategoryTheory.Subobject.factors_iff_forall_exists_comp_arrow_f_eq`).
+A morphism of complexes $`g : K \longrightarrow L` factors through a subobject $`S` of $`L` exactly
+when it does degreewise, that is, when each component {name}`HomologicalComplex.Hom.f` of $`g` at
+$`n` factors through {name}`HomologicalComplex.Hom.f` of {name}`CategoryTheory.Subobject.arrow` of
+$`S` at $`n` ({forward}`CategoryTheory.Subobject.factors_iff_forall_exists_comp_arrow_f_eq`).
 -/
 
 public section
@@ -36,8 +42,9 @@ namespace HomologicalComplex
 variable {C ι : Type*} [Category* C] [HasZeroMorphisms C] [HasFiniteLimits C] {c : ComplexShape ι}
   (K : HomologicalComplex C c)
 
-/-- A subobject `A` of a homological complex `K` is determined by the subobjects of the terms
-`K.X i` given by its terms `A.X i`. -/
+/-- A subobject $`A` of a homological complex {lean}`K` is determined by the subobjects of the terms
+{name}`HomologicalComplex.X` of $`K` at $`i` given by its terms {name}`HomologicalComplex.X` of $`A`
+at $`i`. -/
 lemma subobjectMk_f_injective :
     Function.Injective (fun (A : Subobject K) (i : ι) ↦ Subobject.mk (A.arrow.f i)) := by
   intro A B h
@@ -50,8 +57,8 @@ lemma subobjectMk_f_injective :
   rw [← Subobject.mk_arrow A, ← Subobject.mk_arrow B]
   exact Subobject.mk_eq_mk_of_comm _ _ φ (by ext i; exact he i)
 
-/-- If the families of subobjects of the terms of `K` are fewer than `κ`, so are the subobjects
-of `K`. -/
+/-- If the families of subobjects of the terms of {lean}`K` are fewer than {lean}`κ`, so are the
+subobjects of {lean}`K`. -/
 lemma hasCardinalLT_subobject {κ : Cardinal.{w}} (h : HasCardinalLT (∀ i, Subobject (K.X i)) κ) :
     HasCardinalLT (Subobject K) κ :=
   h.of_injective _ K.subobjectMk_f_injective

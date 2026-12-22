@@ -10,20 +10,23 @@ public import Mathlib.RingTheory.SimpleModule.Basic
 import Mathlib.RingTheory.FiniteLength
 import Mathlib.RingTheory.SimpleModule.InjectiveProjective
 import TauCeti.Algebra.Homology.Semisimple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perfect complexes over a semisimple ring
 
-Recall that the cohomology of a perfect object of the derived category of left `A`-modules is
+Recall that the cohomology of a perfect object of the derived category of left $`A`-modules is
 nonzero in only finitely many degrees
-(`TauCeti.DerivedDeRham.IsPerfect.finite_setOf_not_isZero_homology`), and, over a left noetherian
-ring, finitely generated in each degree
-(`TauCeti.DerivedDeRham.IsPerfect.moduleFinite_homology`).
+({name}`TauCeti.DerivedDeRham.IsPerfect.finite_setOf_not_isZero_homology`), and, over a left
+noetherian ring, finitely generated in each degree
+({name}`TauCeti.DerivedDeRham.IsPerfect.moduleFinite_homology`).
 
-Over a semisimple ring, for instance a field or a division ring, these two properties
-characterize the perfect objects (`TauCeti.DerivedDeRham.isPerfect_iff_of_isSemisimpleRing`).
-Every complex of semisimple modules is quasi-isomorphic to its complex of cohomology modules with
-zero differentials (`HomologicalComplex.toHomologyComplex`), and every module over a semisimple
+Over a semisimple ring, for instance a field or a division ring, these two properties characterize
+the perfect objects ({forward}`TauCeti.DerivedDeRham.isPerfect_iff_of_isSemisimpleRing`). Every
+complex of semisimple modules is quasi-isomorphic to its complex of cohomology modules with zero
+differentials ({name}`HomologicalComplex.toHomologyComplex`), and every module over a semisimple
 ring is projective. So over a field the perfect objects are those with finite-dimensional total
 cohomology.
 
@@ -43,9 +46,9 @@ namespace TauCeti.DerivedDeRham
 
 variable {A : Type u} [Ring A] [HasDerivedCategory.{w} (ModuleCat.{v} A)]
 
-/-- **Perfect objects over a semisimple ring.** Over a semisimple ring `A`, for instance a field, an
-object of the derived category of left `A`-modules is perfect exactly when its cohomology modules
-are finitely generated and nonzero in only finitely many degrees. -/
+/-- *Perfect objects over a semisimple ring.* Over a semisimple ring {lean}`A`, for instance a
+field, an object of the derived category of left {lean}`A`-modules is perfect exactly when its
+cohomology modules are finitely generated and nonzero in only finitely many degrees. -/
 theorem isPerfect_iff_of_isSemisimpleRing [IsSemisimpleRing A]
     (M : DerivedCategory (ModuleCat.{v} A)) :
     IsPerfect A M ↔ (∀ n : ℤ, Module.Finite A ((homologyFunctor (ModuleCat.{v} A) n).obj M)) ∧

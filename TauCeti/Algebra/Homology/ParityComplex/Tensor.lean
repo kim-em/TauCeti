@@ -17,51 +17,56 @@ import TauCeti.Algebra.Homology.Monoidal.Tensor.Differential
 import TauCeti.CategoryTheory.Monoidal.Preadditive
 import TauCeti.Data.ZMod.IntUnitsPower
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The super sign convention for tensor products of complexes with independent parity
 
 For complexes whose terms carry a parity independent of their degree
-(`TauCeti.ParityComplex`), tensor products use the *super* sign: for `x` of degree `p` and parity
-`σ_x` and `y` of degree `r` and parity `σ_y`,
+({name}`TauCeti.ParityComplex`), tensor products use the _super_ sign: for $`x` of degree $`p` and
+parity $`\sigma_x` and $`y` of degree $`r` and parity $`\sigma_y`,
 
-* the differential is `d (x ⊗ y) = d x ⊗ y + (-1)^(σ_x) x ⊗ d y`, and
-* the symmetry sends `x ⊗ y` to `(-1)^(σ_x σ_y) y ⊗ x`.
+* the differential is $`d (x \otimes y) = d x \otimes y + (-1)^{\sigma_x} x \otimes d y`, and
+* the symmetry sends $`x \otimes y` to $`(-1)^{\sigma_x \sigma_y} y \otimes x`.
 
-The *native* convention of Mathlib's tensor product of cochain complexes
-(`HomologicalComplex.monoidalCategory`) and of the Koszul braiding
-(`TauCeti.koszulBraidedCategory`) uses the degrees `p` and `r` instead. For a factor `K` of
-independent parity `τ`, so that `σ_x = p + τ`, the super differential on `K ⊗ L` is the native
-differential of `K ⊗ L'`, where `L'` is `L` with its differential multiplied by `(-1)^τ`
-(`CochainComplex.signedDifferential`). This is `TauCeti.ParityComplex.superTensorObj τ K L`.
+The _native_ convention of Mathlib's tensor product of cochain complexes
+({name}`HomologicalComplex.monoidalCategory`) and of the Koszul braiding
+({name}`TauCeti.koszulBraidedCategory`) uses the degrees $`p` and $`r` instead. For a factor $`K` of
+independent parity $`\tau`, so that $`\sigma_x = p + \tau`, the super differential on $`K \otimes L`
+is the native differential of $`K \otimes L'`, where $`L'` is $`L` with its differential multiplied
+by $`(-1)^{\tau}` ({name}`CochainComplex.signedDifferential`). This is
+$`\operatorname{superTensorObj}(\tau, K, L)`.
 
-* **The conjugation sign.** Multiplying the summand `K^p ⊗ L^r` by `(-1)^(τ r)` is an isomorphism
-  from the super tensor product to the native one
-  (`TauCeti.ParityComplex.superTensorObjIsoTensorObj`,
-  `TauCeti.ParityComplex.ιTensorObj_superTensorObjIsoTensorObj_hom_f`).
-* **The super symmetry.** Over braided coefficients, the native Koszul braiding conjugated by
-  these signs and multiplied by `(-1)^(τ τ')` is an isomorphism
-  `superTensorObj τ K L ≅ superTensorObj τ' L K` for `K` of independent parity `τ` and `L` of
-  independent parity `τ'` (`TauCeti.ParityComplex.superBraiding`). On the summand `K^p ⊗ L^r` it
-  is the coefficient braiding multiplied by `(-1)^((p + τ) (r + τ'))`, the product of the two
-  parities (`TauCeti.ParityComplex.ιTensorObj_superBraiding_hom_f`), and over symmetric
+* *The conjugation sign.* Multiplying the summand $`K^p \otimes L^r` by $`(-1)^{\tau r}` is an
+  isomorphism from the super tensor product to the native one
+  ({forward}`TauCeti.ParityComplex.superTensorObjIsoTensorObj`,
+  {forward}`TauCeti.ParityComplex.ιTensorObj_superTensorObjIsoTensorObj_hom_f`).
+* *The super symmetry.* Over braided coefficients, the native Koszul braiding conjugated by these
+  signs and multiplied by $`(-1)^{\tau \tau'}` is an isomorphism
+  $`\operatorname{superTensorObj}(\tau, K, L) \cong \operatorname{superTensorObj}(\tau', L, K)` for
+  $`K` of independent parity $`\tau` and $`L` of independent parity $`\tau'`
+  ({forward}`TauCeti.ParityComplex.superBraiding`). On the summand $`K^p \otimes L^r` it is the
+  coefficient braiding multiplied by $`(-1)^{(p + \tau) (r + \tau')}`, the product of the two
+  parities ({forward}`TauCeti.ParityComplex.ιTensorObj_superBraiding_hom_f`), and over symmetric
   coefficients it is an involution
-  (`TauCeti.ParityComplex.superBraiding_hom_comp_superBraiding_hom`).
-* **Complexes with independent parity.** The super tensor product of two complexes with
-  independent parity `A` and `B` is the complex with independent parity whose part of independent
-  parity `τ` collects the summands `superTensorObj τ₁ (A τ₁) (B τ₂)` with `τ₁ + τ₂ = τ`
-  (`TauCeti.ParityComplex.superTensor`). The conjugation signs identify it with the tensor product
-  of the parts in Mathlib's monoidal structure on graded objects
-  (`TauCeti.ParityComplex.superTensorIsoTensorObj`).
+  ({forward}`TauCeti.ParityComplex.superBraiding_hom_comp_superBraiding_hom`).
+* *Complexes with independent parity.* The super tensor product of two complexes with independent
+  parity $`A` and $`B` is the complex with independent parity whose part of independent parity
+  $`\tau` collects the summands $`\operatorname{superTensorObj}(\tau_1, A(\tau_1), B(\tau_2))` with
+  $`\tau_1 + \tau_2 = \tau` ({forward}`TauCeti.ParityComplex.superTensor`). The conjugation signs
+  identify it with the tensor product of the parts in Mathlib's monoidal structure on graded objects
+  ({forward}`TauCeti.ParityComplex.superTensorIsoTensorObj`).
 
-For instance, when `K` has odd independent parity and `L` is concentrated in degree `1`, the
-conjugation sign is `-1`; when `K` has even independent parity it is `+1`, and the super and native
-conventions agree.
+For instance, when $`K` has odd independent parity and $`L` is concentrated in degree $`1`, the
+conjugation sign is $`-1`; when $`K` has even independent parity it is $`+1`, and the super and
+native conventions agree.
 
 ## References
 
 * J. Pardon, *An algebraic approach to virtual fundamental cycles on moduli spaces of
-  pseudo-holomorphic curves*, Geom. Topol. **20** (2016), 779–1034, Convention A.0.3.
+  pseudo-holomorphic curves*, Geom. Topol. *20* (2016), 779–1034, Convention A.0.3.
 -/
 
 public section
@@ -83,23 +88,24 @@ variable {C : Type*} [Category* C] [Preadditive C] [MonoidalCategory C]
 
 section Conjugation
 
-/-- The **super tensor product** of a cochain complex `K` of independent parity `τ` with a cochain
-complex `L`: the tensor product `K ⊗ L` whose differential on `K^p ⊗ L^r` is
-`d ⊗ 1 + (-1)^(p + τ) 1 ⊗ d`, with the sign of the parity `p + τ` of the first factor. It is the
-native tensor product of `K` with `L` whose differential is multiplied by `(-1)^τ`; it is an
-abbreviation, so that it can be computed as a native tensor product. -/
+/-- The *super tensor product* of a cochain complex {lean}`K` of independent parity {lean}`τ` with a
+cochain complex {lean}`L`: the tensor product $`K \otimes L` whose differential on
+$`K^p \otimes L^r` is $`d \otimes 1 + (-1)^{p + \tau} 1 \otimes d`, with the sign of the parity
+$`p + \tau` of the first factor. It is the native tensor product of {lean}`K` with {lean}`L` whose
+differential is multiplied by $`(-1)^{\tau}`; it is an abbreviation, so that it can be computed as a
+native tensor product. -/
 noncomputable abbrev superTensorObj (τ : ZMod 2) (K L : CochainComplex C ℤ) : CochainComplex C ℤ :=
   K ⊗ L.signedDifferential τ
 
-/-- **The conjugation sign.** Multiplying the summand `K^p ⊗ L^r` by `(-1)^(τ r)` identifies the
-super tensor product of `K`, of independent parity `τ`, and `L` with their native tensor
-product. -/
+/-- *The conjugation sign.* Multiplying the summand $`K^p \otimes L^r` by $`(-1)^{\tau r}`
+identifies the super tensor product of {lean}`K`, of independent parity {lean}`τ`, and {lean}`L`
+with their native tensor product. -/
 noncomputable def superTensorObjIsoTensorObj (τ : ZMod 2) (K L : CochainComplex C ℤ) :
     superTensorObj τ K L ≅ K ⊗ L :=
   whiskerLeftIso K (L.signedDifferentialIso τ)
 
-/-- On the summand `K^p ⊗ L^r`, the conjugation between the super and native tensor products is
-multiplication by `(-1)^(τ r)`. -/
+/-- On the summand $`K^p \otimes L^r`, the conjugation between the super and native tensor products
+is multiplication by $`(-1)^{\tau r}`. -/
 @[reassoc (attr := simp)]
 theorem ιTensorObj_superTensorObjIsoTensorObj_hom_f (τ : ZMod 2) (K L : CochainComplex C ℤ)
     (p r n : ℤ) (h : p + r = n) :
@@ -110,8 +116,8 @@ theorem ιTensorObj_superTensorObjIsoTensorObj_hom_f (τ : ZMod 2) (K L : Cochai
           HomologicalComplex.ιTensorObj K L p r n h) := by
   simp [superTensorObjIsoTensorObj]
 
-/-- On the summand `K^p ⊗ L^r`, the inverse conjugation is again multiplication by
-`(-1)^(τ r)`. -/
+/-- On the summand $`K^p \otimes L^r`, the inverse conjugation is again multiplication by
+$`(-1)^{\tau r}`. -/
 @[reassoc (attr := simp)]
 theorem ιTensorObj_superTensorObjIsoTensorObj_inv_f (τ : ZMod 2) (K L : CochainComplex C ℤ)
     (p r n : ℤ) (h : p + r = n) :
@@ -129,9 +135,10 @@ universe u
 
 variable {R : Type u} [CommRing R]
 
-/-- **The super differential.** For complexes of modules, the differential of the super tensor
-product `superTensorObj τ K L` on the summand `K^p ⊗ L^r` is `d ⊗ 1 + (-1)^(p + τ) 1 ⊗ d`: the
-sign of the second term is that of the parity `p + τ` of the first factor, not of its degree. -/
+/-- *The super differential.* For complexes of modules, the differential of the super tensor product
+{lean}`superTensorObj τ K L` on the summand $`K^p \otimes L^r` is
+$`d \otimes 1 + (-1)^{p + \tau} 1 \otimes d`: the sign of the second term is that of the parity
+$`p + \tau` of the first factor, not of its degree. -/
 theorem ιTensorObj_superTensorObj_d (τ : ZMod 2) (K L : CochainComplex (ModuleCat.{u} R) ℤ)
     {p r n p' r' n' : ℤ} (h : p + r = n) (hp : p + 1 = p') (hr : r + 1 = r') (hn : n + 1 = n') :
     HomologicalComplex.ιTensorObj K (L.signedDifferential τ) p r n h ≫
@@ -152,11 +159,12 @@ section Symmetry
 
 variable [BraidedCategory C]
 
-/-- **The super symmetry.** For `K` of independent parity `τ` and `L` of independent parity `τ'`,
-the Koszul braiding of the native tensor products, conjugated by the signs
-`TauCeti.ParityComplex.superTensorObjIsoTensorObj` and multiplied by `(-1)^(τ τ')`. On the summand
-`K^p ⊗ L^r` it is the coefficient braiding with the sign `(-1)^((p + τ) (r + τ'))` of the two
-parities (`TauCeti.ParityComplex.ιTensorObj_superBraiding_hom_f`). -/
+/-- *The super symmetry.* For {lean}`K` of independent parity {lean}`τ` and {lean}`L` of independent
+parity {lean}`τ'`, the Koszul braiding of the native tensor products, conjugated by the signs
+{name}`TauCeti.ParityComplex.superTensorObjIsoTensorObj` and multiplied by $`(-1)^{\tau \tau'}`. On
+the summand $`K^p \otimes L^r` it is the coefficient braiding with the sign
+$`(-1)^{(p + \tau) (r + \tau')}` of the two parities
+({forward}`TauCeti.ParityComplex.ιTensorObj_superBraiding_hom_f`). -/
 noncomputable def superBraiding (τ τ' : ZMod 2) (K L : CochainComplex C ℤ) :
     superTensorObj τ K L ≅ superTensorObj τ' L K where
   hom := (((-1 : ℤˣ) ^ (τ * τ') : ℤˣ) : ℤ) •
@@ -168,7 +176,7 @@ noncomputable def superBraiding (τ τ' : ZMod 2) (K L : CochainComplex C ℤ) :
   hom_inv_id := by simp [smul_smul]
   inv_hom_id := by simp [smul_smul]
 
-/-- The sign of the super symmetry on the summand `K^p ⊗ L^r` is the product of the two
+/-- The sign of the super symmetry on the summand $`K^p \otimes L^r` is the product of the two
 parities. -/
 private theorem uzpow_superBraiding (τ τ' : ZMod 2) (p r : ℤ) :
     (((-1 : ℤˣ) ^ (τ * τ') : ℤˣ) : ℤ) *
@@ -181,9 +189,9 @@ private theorem uzpow_superBraiding (τ τ' : ZMod 2) (p r : ℤ) :
   push_cast
   ring
 
-/-- **The super sign of the symmetry.** On the summand `K^p ⊗ L^r`, the super symmetry is the
-coefficient braiding of `K^p` and `L^r`, multiplied by `(-1)^((p + τ) (r + τ'))`, the product of
-the parities of the two factors. -/
+/-- *The super sign of the symmetry.* On the summand $`K^p \otimes L^r`, the super symmetry is the
+coefficient braiding of $`K^p` and $`L^r`, multiplied by $`(-1)^{(p + \tau) (r + \tau')}`, the
+product of the parities of the two factors. -/
 @[reassoc (attr := simp)]
 theorem ιTensorObj_superBraiding_hom_f (τ τ' : ZMod 2) (K L : CochainComplex C ℤ)
     (p r n : ℤ) (h : p + r = n) :
@@ -201,8 +209,8 @@ theorem ιTensorObj_superBraiding_hom_f (τ τ' : ZMod 2) (K L : CochainComplex 
     HomologicalComplex.comp_f, Preadditive.zsmul_comp, Preadditive.comp_zsmul, Category.assoc,
     Units.smul_def, smul_smul, uzpow_superBraiding]
 
-/-- On the summand `L^r ⊗ K^p`, the inverse of the super symmetry is the inverse coefficient
-braiding of `K^p` and `L^r`, multiplied by the same sign `(-1)^((p + τ) (r + τ'))`. -/
+/-- On the summand $`L^r \otimes K^p`, the inverse of the super symmetry is the inverse coefficient
+braiding of $`K^p` and $`L^r`, multiplied by the same sign $`(-1)^{(p + \tau) (r + \tau')}`. -/
 @[reassoc (attr := simp)]
 theorem ιTensorObj_superBraiding_inv_f (τ τ' : ZMod 2) (K L : CochainComplex C ℤ)
     (r p n : ℤ) (h : r + p = n) :
@@ -242,10 +250,11 @@ end Involution
 
 section Parts
 
-/-- The summands of the super tensor product of two complexes with independent parity, graded by
-the pair `(τ₁, τ₂)` of independent parities of the factors: the super tensor product of the parts
-`A τ₁` and `B τ₂`. The body is exposed so that the summands reduce to super tensor products, as
-the statements of `TauCeti.ParityComplex.superTensorSummandsIso_hom_apply` and its inverse need. -/
+/-- The summands of the super tensor product of two complexes with independent parity, graded by the
+pair $`(\tau_1, \tau_2)` of independent parities of the factors: the super tensor product of the
+parts $`A \tau_1` and $`B \tau_2`. The body is exposed so that the summands reduce to super tensor
+products, as the statements of {forward}`TauCeti.ParityComplex.superTensorSummandsIso_hom_apply` and
+its inverse need. -/
 @[expose]
 noncomputable def superTensorSummands (A B : ParityComplex C) :
     GradedObject (ZMod 2 × ZMod 2) (CochainComplex C ℤ) :=
@@ -264,15 +273,15 @@ noncomputable def superTensorSummandsIso (A B : ParityComplex C) :
         A).obj B :=
   GradedObject.isoMk _ _ fun τ ↦ superTensorObjIsoTensorObj τ.1 (A τ.1) (B τ.2)
 
-/-- On the summand indexed by `τ`, the conjugation signs are the conjugation of
-`superTensorObj τ.1 (A τ.1) (B τ.2)`. -/
+/-- On the summand indexed by {lean}`τ`, the conjugation signs are the conjugation of
+{lean}`superTensorObj τ.1 (A τ.1) (B τ.2)`. -/
 @[simp]
 theorem superTensorSummandsIso_hom_apply (A B : ParityComplex C) (τ : ZMod 2 × ZMod 2) :
     (superTensorSummandsIso A B).hom τ = (superTensorObjIsoTensorObj τ.1 (A τ.1) (B τ.2)).hom :=
   (rfl)
 
-/-- On the summand indexed by `τ`, the inverse conjugation signs are the inverse conjugation of
-`superTensorObj τ.1 (A τ.1) (B τ.2)`. -/
+/-- On the summand indexed by {lean}`τ`, the inverse conjugation signs are the inverse conjugation
+of {lean}`superTensorObj τ.1 (A τ.1) (B τ.2)`. -/
 @[simp]
 theorem superTensorSummandsIso_inv_apply (A B : ParityComplex C) (τ : ZMod 2 × ZMod 2) :
     (superTensorSummandsIso A B).inv τ = (superTensorObjIsoTensorObj τ.1 (A τ.1) (B τ.2)).inv :=
@@ -282,15 +291,16 @@ instance (A B : ParityComplex C) [GradedObject.HasTensor A B] :
     (superTensorSummands A B).HasMap (fun τ ↦ τ.1 + τ.2) :=
   GradedObject.hasMap_of_iso (superTensorSummandsIso A B).symm _
 
-/-- The **super tensor product** of two complexes with independent parity: its part of
-independent parity `τ` collects the super tensor products `superTensorObj τ₁ (A τ₁) (B τ₂)` of the
-parts with `τ₁ + τ₂ = τ`. -/
+/-- The *super tensor product* of two complexes with independent parity: its part of independent
+parity $`\tau` collects the super tensor products
+$`\operatorname{superTensorObj}(\tau_1, A(\tau_1), B(\tau_2))` of the parts with
+$`\tau_1 + \tau_2 = \tau`. -/
 noncomputable def superTensor (A B : ParityComplex C) [GradedObject.HasTensor A B] :
     ParityComplex C :=
   (superTensorSummands A B).mapObj (fun τ ↦ τ.1 + τ.2)
 
-/-- The inclusion of the super tensor product of the parts `A τ₁` and `B τ₂` into the part of
-independent parity `τ₁ + τ₂` of the super tensor product. -/
+/-- The inclusion of the super tensor product of the parts {lean}`A τ₁` and {lean}`B τ₂` into the
+part of independent parity $`\tau_1 + \tau_2` of the super tensor product. -/
 noncomputable def ιSuperTensor (A B : ParityComplex C) [GradedObject.HasTensor A B]
     (τ₁ τ₂ τ : ZMod 2) (h : τ₁ + τ₂ = τ) :
     superTensorObj τ₁ (A τ₁) (B τ₂) ⟶ superTensor A B τ :=
@@ -306,15 +316,15 @@ theorem superTensor_ext {A B : ParityComplex C} [GradedObject.HasTensor A B] {τ
     f = g :=
   GradedObject.mapObj_ext _ _ _ _ fun x hx ↦ hfg x.1 x.2 hx
 
-/-- **The conjugation sign for complexes with independent parity.** The signs `(-1)^(τ₁ r)` on the
-summands identify the super tensor product with the tensor product of graded objects of the parts,
-`(A ⊗ B) τ = ∐_{τ₁ + τ₂ = τ} A τ₁ ⊗ B τ₂`. -/
+/-- *The conjugation sign for complexes with independent parity.* The signs $`(-1)^{\tau_1 r}` on
+the summands identify the super tensor product with the tensor product of graded objects of the
+parts, $`(A \otimes B)(\tau) = \coprod_{\tau_1 + \tau_2 = \tau} A(\tau_1) \otimes B(\tau_2)`. -/
 noncomputable def superTensorIsoTensorObj (A B : ParityComplex C) [GradedObject.HasTensor A B] :
     superTensor A B ≅ GradedObject.Monoidal.tensorObj A B :=
   GradedObject.mapIso (superTensorSummandsIso A B) _
 
-/-- On the summand indexed by `(τ₁, τ₂)`, the conjugation of the super tensor product is the
-conjugation of `superTensorObj τ₁ (A τ₁) (B τ₂)`. -/
+/-- On the summand indexed by $`(\tau_1, \tau_2)`, the conjugation of the super tensor product is
+the conjugation of {lean}`superTensorObj τ₁ (A τ₁) (B τ₂)`. -/
 @[reassoc (attr := simp)]
 theorem ιSuperTensor_superTensorIsoTensorObj_hom (A B : ParityComplex C)
     [GradedObject.HasTensor A B] (τ₁ τ₂ τ : ZMod 2) (h : τ₁ + τ₂ = τ) :
@@ -323,8 +333,8 @@ theorem ιSuperTensor_superTensorIsoTensorObj_hom (A B : ParityComplex C)
         GradedObject.Monoidal.ιTensorObj A B τ₁ τ₂ τ h :=
   GradedObject.ι_mapMap _ _ _ _ _
 
-/-- On the summand indexed by `(τ₁, τ₂)`, the inverse conjugation of the super tensor product is
-the inverse conjugation of `superTensorObj τ₁ (A τ₁) (B τ₂)`. -/
+/-- On the summand indexed by $`(\tau_1, \tau_2)`, the inverse conjugation of the super tensor
+product is the inverse conjugation of {lean}`superTensorObj τ₁ (A τ₁) (B τ₂)`. -/
 @[reassoc (attr := simp)]
 theorem ιTensorObj_superTensorIsoTensorObj_inv (A B : ParityComplex C)
     [GradedObject.HasTensor A B] (τ₁ τ₂ τ : ZMod 2) (h : τ₁ + τ₂ = τ) :

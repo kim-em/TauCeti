@@ -6,44 +6,50 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Homology.HomotopyCategory.HomComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The differential of a cochain complex as a cochain
 
-Mathlib's `CochainComplex.HomComplex.Cochain.diff K` is the differential of a cochain complex `K`
-read as a degree `1` cochain from `K` to itself, and `CochainComplex.HomComplex.δ` is the
-differential of the Hom complex.  This file records the elementary calculus relating the two:
-`δ` is composition with the differential cochains on either side, a cochain is a cocycle exactly
-when it commutes with them up to sign (in particular a morphism of cochain complexes commutes with
-them), and the differential cochains square to zero. It also reads off the components of the
-homotopy that Mathlib's `CochainComplex.HomComplex.Cochain.equivHomotopy` builds from a cochain,
-and records how the components of a cochain absorb the identifications `K.X p ≅ K.X p'` of
-`HomologicalComplex.XIsoOfEq` on the source side, complementing Mathlib's
-`CochainComplex.HomComplex.Cochain.v_comp_XIsoOfEq_hom` on the target side.
+Mathlib's {name}`CochainComplex.HomComplex.Cochain.diff` of $`K` is the differential of a cochain
+complex $`K` read as a degree $`1` cochain from $`K` to itself, and
+{name}`CochainComplex.HomComplex.δ` is the differential of the Hom complex. This file records the
+elementary calculus relating the two: $`\delta` is composition with the differential cochains on
+either side, a cochain is a cocycle exactly when it commutes with them up to sign (in particular a
+morphism of cochain complexes commutes with them), and the differential cochains square to zero. It
+also reads off the components of the homotopy that Mathlib's
+{name}`CochainComplex.HomComplex.Cochain.equivHomotopy` builds from a cochain, and records how the
+components of a cochain absorb the identifications $`K^p \cong K^{p'}` of
+{name}`HomologicalComplex.XIsoOfEq` on the source side, complementing Mathlib's
+{name}`CochainComplex.HomComplex.Cochain.v_comp_XIsoOfEq_hom` on the target side.
 
-The indexing type `CochainComplex.HomComplex.Triplet n` is countable, since its second
+The indexing type {forward_lean}`CochainComplex.HomComplex.Triplet n` is countable, since its second
 coordinate is determined by its first.
 
 These are general facts about Mathlib's Hom complex, independent of any particular use.
 
 ## Main results
 
-* `TauCeti.δ_eq_comp_diff_add_diff_comp`: the differential of the Hom complex is
-  `δ z = z d + (-1)^(n+1) d z`.
-* `TauCeti.δ_eq_zero_iff_comp_diff_eq_diff_comp`: a cochain of degree `n` is a cocycle exactly
-  when `z d = (-1)^n d z`.
-* `TauCeti.ofHom_comp_diff`: a morphism of cochain complexes commutes with the differential
+* {forward}`TauCeti.δ_eq_comp_diff_add_diff_comp`: the differential of the Hom complex is
+  $`\delta z = z d + (-1)^{n+1} d z`.
+* {forward}`TauCeti.δ_eq_zero_iff_comp_diff_eq_diff_comp`: a cochain of degree $`n` is a cocycle
+  exactly when $`z d = (-1)^n d z`.
+* {forward}`TauCeti.ofHom_comp_diff`: a morphism of cochain complexes commutes with the differential
   cochains.
-* `TauCeti.diff_comp_diff`: the differential cochain squares to zero.
-* `TauCeti.equivHomotopy_symm_hom`: the homotopy built by Mathlib's
-  `CochainComplex.HomComplex.Cochain.equivHomotopy` from a cochain `z` of degree `-1` has the
-  components of `z`.
-* `CochainComplex.HomComplex.Cochain.XIsoOfEq_hom_comp_v`: precomposing a component of a
-  cochain with an `XIsoOfEq` identification of its source.
-* `CochainComplex.HomComplex.Cochain.v_eq_zero_of_isZero`: a cochain vanishes on a zero term of
-  its source.
-* `CochainComplex.HomComplex.Cochain.ofHomotopy_compLeft` and `ofHomotopy_compRight`: the cochain
-  of a homotopy composed with a morphism is the composite of the cochains.
+* {forward}`TauCeti.diff_comp_diff`: the differential cochain squares to zero.
+* {forward}`TauCeti.equivHomotopy_symm_hom`: the homotopy built by Mathlib's
+  {name}`CochainComplex.HomComplex.Cochain.equivHomotopy` from a cochain $`z` of degree $`-1` has
+  the components of $`z`.
+* {forward}`CochainComplex.HomComplex.Cochain.XIsoOfEq_hom_comp_v`: precomposing a component of a
+  cochain with an {name (full := HomologicalComplex.XIsoOfEq)}`XIsoOfEq` identification of its
+  source.
+* {forward}`CochainComplex.HomComplex.Cochain.v_eq_zero_of_isZero`: a cochain vanishes on a zero
+  term of its source.
+* {forward}`CochainComplex.HomComplex.Cochain.ofHomotopy_compLeft` and
+  {forward (full := CochainComplex.HomComplex.Cochain.ofHomotopy_compRight)}`ofHomotopy_compRight`:
+  the cochain of a homotopy composed with a morphism is the composite of the cochains.
 -/
 
 public section
@@ -52,7 +58,7 @@ open CategoryTheory CochainComplex CochainComplex.HomComplex
 
 universe v u
 
-/-- The pairs `(p, q)` with `p + n = q` form a countable type: `q` is determined by `p`. -/
+/-- The pairs $`(p, q)` with $`p + n = q` form a countable type: $`q` is determined by $`p`. -/
 instance CochainComplex.HomComplex.Triplet.instCountable (n : ℤ) : Countable (Triplet n) :=
   Function.Injective.countable (f := Triplet.p) fun T T' h ↦ by
     obtain ⟨p, q, rfl⟩ := T
@@ -68,7 +74,7 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] {F G : CochainComplex C �
 -- The typed proof terms below pin that index while keeping the arithmetic proof routine.
 
 /-- The differential of the Hom complex, written through composition with the differential
-cochains of the source and of the target: `δ z = z d + (-1)^(n+1) d z`. -/
+cochains of the source and of the target: $`\delta z = z d + (-1)^{n+1} d z`. -/
 theorem δ_eq_comp_diff_add_diff_comp (n m : ℤ) (hnm : n + 1 = m) (z : Cochain F G n) :
     δ n m z = z.comp (Cochain.diff G) (by lia) +
       m.negOnePow • (Cochain.diff F).comp z (by lia) := by
@@ -79,8 +85,8 @@ theorem δ_eq_comp_diff_add_diff_comp (n m : ℤ) (hnm : n + 1 = m) (z : Cochain
     Cochain.comp_v (Cochain.diff F) z (by lia) p (p + 1) q (by lia) (by lia),
     Cochain.diff_v, Cochain.diff_v]
 
-/-- A cochain `z` of degree `n` is a cocycle exactly when it commutes with the differential
-cochains up to the sign `(-1)^n`: `δ z = 0 ↔ z d = (-1)^n d z`. -/
+/-- A cochain {lean}`z` of degree {lean}`n` is a cocycle exactly when it commutes with the
+differential cochains up to the sign $`(-1)^n`: $`\delta z = 0 \leftrightarrow z d = (-1)^n d z`. -/
 theorem δ_eq_zero_iff_comp_diff_eq_diff_comp (n m : ℤ) (hnm : n + 1 = m) (z : Cochain F G n) :
     δ n m z = 0 ↔
       z.comp (Cochain.diff G) hnm = n.negOnePow • (Cochain.diff F).comp z (by lia) := by
@@ -104,8 +110,8 @@ theorem diff_comp_diff :
       p (p + 1) q (by lia) (by lia),
     Cochain.diff_v, Cochain.diff_v, Cochain.zero_v, HomologicalComplex.d_comp_d]
 
-/-- The homotopy built from a cochain `z` of degree `-1` by Mathlib's `Cochain.equivHomotopy` has
-the components of `z`. -/
+/-- The homotopy built from a cochain {lean}`z` of degree $`-1` by Mathlib's
+{name}`Cochain.equivHomotopy` has the components of {lean}`z`. -/
 theorem equivHomotopy_symm_hom {φ₁ φ₂ : F ⟶ G}
     (z : { z : Cochain F G (-1) // Cochain.ofHom φ₁ = δ (-1) 0 z + Cochain.ofHom φ₂ })
     (p q : ℤ) (hpq : p + -1 = q) :
@@ -119,8 +125,8 @@ namespace CochainComplex.HomComplex.Cochain
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] {F G : CochainComplex C ℤ}
 
-/-- Precomposing a component of a cochain with an identification `K.X p₁ ≅ K.X p₂` along an
-equality `p₁ = p₂` gives the component at `p₁`. -/
+/-- Precomposing a component of a cochain with an identification $`K^{p_1} \cong K^{p_2}` along an
+equality $`p_1 = p_2` gives the component at {lean}`p₁`. -/
 @[reassoc]
 lemma XIsoOfEq_hom_comp_v {n : ℤ} (z : Cochain F G n) {p₁ p₂ q : ℤ} (h : p₁ = p₂)
     (hpq : p₂ + n = q) :

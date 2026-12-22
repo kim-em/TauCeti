@@ -8,20 +8,24 @@ module
 public import TauCeti.Algebra.Homology.LinearHomComplex.Basic
 public import TauCeti.Algebra.Homology.HomotopyCategory.MappingCocone.Basic
 
+set_option doc.verso true
+
 /-!
 # The linear Hom complex out of a mapping cone
 
-For a cochain map `f : X ⟶ Y`, restriction to the two summands identifies
-`linearHomComplex R (mappingCone f) Z` with the mapping cocone of precomposition by `f`.
-In degree `n` the coordinates are restriction to `Y` and `(-1)^(n+1)` times restriction
-to the degree-minus-one inclusion of `X`. The sign makes this an isomorphism for Mathlib's
-mapping-cone and shifted-cone differentials.
+For a cochain map $`f : X \longrightarrow Y`, restriction to the two summands identifies
+$`\operatorname{linearHomComplex}(R, \operatorname{mappingCone}(f), Z)` with the mapping cocone of
+precomposition by $`f`. In degree $`n` the coordinates are restriction to $`Y` and $`(-1)^{n+1}`
+times restriction to the degree-minus-one inclusion of $`X`. The sign makes this an isomorphism for
+Mathlib's mapping-cone and shifted-cone differentials.
 
 The comparison describes maps and null homotopies out of a cone at the level of the entire
 Hom complex. It is natural in the target and in commutative squares of cochain maps.
 
-The construction uses Joël Riou's `mappingCone.descCochain` and `δ_descCochain` in Mathlib,
-and the projections of Mathlib's mapping cocone.
+The construction uses Joël Riou's
+{name (full := CochainComplex.mappingCone.descCochain)}`mappingCone.descCochain` and
+{name (full := CochainComplex.mappingCone.δ_descCochain)}`δ_descCochain` in Mathlib, and the
+projections of Mathlib's mapping cocone.
 -/
 
 public section
@@ -95,8 +99,9 @@ private lemma conePrecompEquiv_symm_d (n : ℤ)
       linearHomComplex_d_hom_apply] at h
     exact h.symm
 
-/-- Restriction to `Y` and signed restriction to the shifted `X` summand identify the linear
-Hom complex out of `mappingCone f` with the mapping cocone of precomposition by `f`. -/
+/-- Restriction to {lean}`Y` and signed restriction to the shifted {name}`X` summand identify the
+linear Hom complex out of {lean}`mappingCone f` with the mapping cocone of precomposition by
+{lean}`f`. -/
 noncomputable def linearHomComplexMappingConePrecompIso :
     linearHomComplex R (mappingCone f) Z ≅ mappingCocone (linearHomComplexPrecomp R f Z) :=
   HomologicalComplex.Hom.isoOfComponents
@@ -162,7 +167,7 @@ lemma linearHomComplexMappingConePrecompIso_inv_f_apply (n : ℤ)
   (rfl)
 
 /-- For a cochain map out of the cone, the second coordinate is the negative of the
-canonical null homotopy of its restriction along `f`. -/
+canonical null homotopy of its restriction along {lean}`f`. -/
 lemma linearHomComplexMappingConePrecompIso_hom_f_snd_ofHom (g : mappingCone f ⟶ Z) :
     dsimp% only [linearHomComplex_X]
       (((mappingCocone.snd (linearHomComplexPrecomp R f Z)).v 0 (-1) (by omega)).hom

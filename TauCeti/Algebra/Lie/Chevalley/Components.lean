@@ -9,29 +9,32 @@ public import TauCeti.Algebra.Lie.Chevalley.Transport
 public import TauCeti.LinearAlgebra.RootSystem.Component.RootString
 
 import TauCeti.LinearAlgebra.RootSystem.PairingInvariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Assembly of Chevalley constants from irreducible components
 
-`RootPairing.ChevalleyConstants.ofComponents` assembles integer Chevalley tables on integral
-models of the irreducible components of a root datum. A Cartan-matching root bijection identifies
-each model with its component; entries on different components are zero. The resulting table
-lives on the original root indices and retains the full cocharacter lattice. In particular,
-no integral splitting of the cocharacter lattice is needed.
+{forward}`RootPairing.ChevalleyConstants.ofComponents` assembles integer Chevalley tables on
+integral models of the irreducible components of a root datum. A Cartan-matching root bijection
+identifies each model with its component; entries on different components are zero. The resulting
+table lives on the original root indices and retains the full cocharacter lattice. In particular, no
+integral splitting of the cocharacter lattice is needed.
 
-Each component table is transported to `RootPairing.ambientComponentPairing` using
-`RootPairing.ChevalleyConstants.reindex`. The ambient perfect pairing is unchanged, and
+Each component table is transported to {name}`RootPairing.ambientComponentPairing` using
+{name}`RootPairing.ChevalleyConstants.reindex`. The ambient perfect pairing is unchanged, and
 mixed-component terms in the root-coordinate Jacobi identity vanish individually.
 
 For any table, the entries on different components are zero and the root vectors of different
 components commute in the Chevalley Lie algebra
-(`RootPairing.ChevalleyConstants.structConst_eq_zero_of_componentOf_ne`,
-`RootPairing.ChevalleyLieAlgebra.root_lie_root_of_componentOf_ne`).
+({forward}`RootPairing.ChevalleyConstants.structConst_eq_zero_of_componentOf_ne`,
+{forward}`RootPairing.ChevalleyLieAlgebra.root_lie_root_of_componentOf_ne`).
 
 ## References
 
-* C. Chevalley, *Sur certains groupes simples*, Tohoku Math. J. (2) **7** (1955), 14--66.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Ch. VI, §1.
+* C. Chevalley, _Sur certains groupes simples_, Tohoku Math. J. (2) *7* (1955), 14--66.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Ch. VI, §1.
 -/
 
 public section
@@ -103,8 +106,8 @@ private theorem componentConst_of_ne {i j : ι} (h : P.componentOf i ≠ P.compo
   simp [componentConst, Ne.symm h]
 
 omit [Finite ι] in
-/-- Either two roots lie in one component, where `componentConst` is the model entry, or they lie
-in different components, where it is zero. -/
+/-- Either two roots lie in one component, where {name}`componentConst` is the model entry, or they
+lie in different components, where it is zero. -/
 private theorem componentConst_cases (i j : ι) :
     (∃ (C : P.Component) (i' j' : C.supp), ↑i' = i ∧ ↑j' = j ∧
       componentConst Q e c i j = (c C).structConst (e C i') (e C j')) ∨

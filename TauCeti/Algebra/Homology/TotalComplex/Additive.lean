@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Homology.Additive
 public import Mathlib.Algebra.Homology.TotalComplex
 
+set_option doc.verso true
+
 /-!
 # Additivity of totalization
 

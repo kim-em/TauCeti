@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Homology.CochainComplex.SingleFunctors
 public import TauCeti.Algebra.Homology.HomotopyCategory.Bounded.Mk
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additive functors on bounded homotopy categories
@@ -16,36 +19,43 @@ categories. This action commutes with suspension and preserves distinguished tri
 An additive equivalence induces an equivalence of bounded homotopy categories. In particular,
 an internal grading shift lifts termwise without shifting the cohomological degree.
 
-The construction and the composition isomorphism follow Mathlib's corresponding development
-for bounded-below homotopy categories in `Mathlib/Algebra/Homology/HomotopyCategory/Plus.lean`.
-The comparison with single complexes uses Mathlib's `singleMapHomologicalComplex`.
+The construction and the composition isomorphism follow Mathlib's corresponding development for
+bounded-below homotopy categories in {module}`Mathlib.Algebra.Homology.HomotopyCategory.Plus`. The
+comparison with single complexes uses Mathlib's
+{name (full := HomologicalComplex.singleMapHomologicalComplex)}`singleMapHomologicalComplex`.
 
-On explicit complexes, the image of the class `TauCeti.HomotopyCategory.Bounded.mk K hK` is the
-class of the termwise image of `K`, naturally in chain maps. For single complexes this
-identification is compatible with `mapHomotopyCategoryBoundedSingleFunctorIso` and with the
-identifications `TauCeti.HomotopyCategory.Bounded.mkSingleIsoShift` of shifted single complexes.
+On explicit complexes, the image of the class {name}`TauCeti.HomotopyCategory.Bounded.mk` applied to
+$`K` and $`hK` is the class of the termwise image of $`K`, naturally in chain maps. For single
+complexes this identification is compatible with
+{forward (full := CategoryTheory.Functor.mapHomotopyCategoryBoundedSingleFunctorIso)}`mapHomotopyCategoryBoundedSingleFunctorIso`
+and with the identifications {name}`TauCeti.HomotopyCategory.Bounded.mkSingleIsoShift` of shifted
+single complexes.
 
 ## Main definitions
 
-* `CategoryTheory.Functor.mapHomotopyCategoryBounded`: the functor `Kᵇ(C) ⥤ Kᵇ(D)`.
-* `CategoryTheory.Functor.mapHomotopyCategoryBoundedSingleFunctorIso`: it commutes with placing
-  an object in a given degree.
-* `CategoryTheory.Functor.mapHomotopyCategoryBoundedMkIso` and
-  `CategoryTheory.Functor.mapHomotopyCategoryBoundedQuotientObjIso`: the image of the class of a
-  bounded complex is the class of its termwise image.
-* `CategoryTheory.Functor.mapHomotopyCategoryBoundedMkSingleIso`: the image of the class of
-  `X[n]` is the class of `(F X)[n]`.
+* {forward}`CategoryTheory.Functor.mapHomotopyCategoryBounded`: the functor $`K^b(C) \to K^b(D)`.
+* {forward}`CategoryTheory.Functor.mapHomotopyCategoryBoundedSingleFunctorIso`: it commutes with
+  placing an object in a given degree.
+* {forward}`CategoryTheory.Functor.mapHomotopyCategoryBoundedMkIso` and
+  {forward}`CategoryTheory.Functor.mapHomotopyCategoryBoundedQuotientObjIso`: the image of the class
+  of a bounded complex is the class of its termwise image.
+* {forward}`CategoryTheory.Functor.mapHomotopyCategoryBoundedMkSingleIso`: the image of the class of
+  $`X[n]` is the class of $`F(X)[n]`.
 
 ## Main results
 
-* `CategoryTheory.Functor.mkMap_comp_mapHomotopyCategoryBoundedMkIso_inv`: naturality of
-  `mapHomotopyCategoryBoundedMkIso`.
-* `CategoryTheory.Functor.ι_map_mapHomotopyCategoryBounded_commShiftIso_hom_app`: the commutation
-  with shifts, compared with the one of `F.mapHomotopyCategory`.
-* `CategoryTheory.Functor.mapHomotopyCategoryBoundedSingleFunctorIso_hom_app_comp` and
-  `mkSingleIsoShift_hom_comp_shift_mapHomotopyCategoryBoundedMkSingleIso_inv` (in the same
-  namespace): `mapHomotopyCategoryBoundedMkSingleIso` is compatible with `singleFunctorObjIsoMk`
-  and with shifts.
+* {forward}`CategoryTheory.Functor.mkMap_comp_mapHomotopyCategoryBoundedMkIso_inv`: naturality of
+  {forward (full := CategoryTheory.Functor.mapHomotopyCategoryBoundedMkIso)}`mapHomotopyCategoryBoundedMkIso`.
+* {forward}`CategoryTheory.Functor.ι_map_mapHomotopyCategoryBounded_commShiftIso_hom_app`: the
+  commutation with shifts, compared with the one of the functor induced by $`F` on homotopy
+  categories.
+* {forward}`CategoryTheory.Functor.mapHomotopyCategoryBoundedSingleFunctorIso_hom_app_comp` and
+  {forward (full := CategoryTheory.Functor.mkSingleIsoShift_hom_comp_shift_mapHomotopyCategoryBoundedMkSingleIso_inv)}`mkSingleIsoShift_hom_comp_shift_mapHomotopyCategoryBoundedMkSingleIso_inv`
+  (in the same namespace):
+  {forward (full := CategoryTheory.Functor.mapHomotopyCategoryBoundedMkSingleIso)}`mapHomotopyCategoryBoundedMkSingleIso`
+  is compatible with
+  {name (full := TauCeti.HomotopyCategory.Bounded.singleFunctorObjIsoMk)}`singleFunctorObjIsoMk` and
+  with shifts.
 -/
 
 public section
@@ -162,9 +172,9 @@ def mapHomotopyCategoryBoundedIdIso :
 
 section Shift
 
-/-- **The functor `K(C) ⥤ K(D)` commutes with shifts compatibly with the termwise functor**: on the
-class of a complex `K`, its commutation with the shift is the class of the commutation of
-`F.mapHomologicalComplex` with the shift. -/
+/-- *The functor $`K(C) \to K(D)` commutes with shifts compatibly with the termwise functor*: on the
+class of a complex {lean}`K`, its commutation with the shift is the class of the commutation of
+{lean}`F.mapHomologicalComplex` with the shift. -/
 @[reassoc]
 theorem mapHomotopyCategory_map_quotient_commShiftIso_hom_app (n : ℤ) (K : CochainComplex C ℤ) :
     (F.mapHomotopyCategory (.up ℤ)).map
@@ -176,9 +186,9 @@ theorem mapHomotopyCategory_map_quotient_commShiftIso_hom_app (n : ℤ) (K : Coc
   have h := NatTrans.shift_app_comm (F.mapHomotopyCategoryFactors (.up ℤ)).hom n K
   simpa [Functor.commShiftIso_comp_hom_app, mapHomotopyCategoryFactors_hom_app] using h
 
-/-- **The functor `Kᵇ(C) ⥤ Kᵇ(D)` commutes with shifts compatibly with `K(C) ⥤ K(D)`**: after the
-inclusions into the homotopy categories, its commutation with the shift is the one of
-`F.mapHomotopyCategory`. -/
+/-- *The functor $`K^b(C) \to K^b(D)` commutes with shifts compatibly with $`K(C) \to K(D)`*: after
+the inclusions into the homotopy categories, its commutation with the shift is the one of
+{lean}`F.mapHomotopyCategory`. -/
 @[reassoc]
 theorem ι_map_mapHomotopyCategoryBounded_commShiftIso_hom_app (n : ℤ)
     (K : TauCeti.HomotopyCategory.Bounded C) :
@@ -197,8 +207,8 @@ end Shift
 
 section Mk
 
-/-- The image in `Kᵇ(D)` of the class of a bounded complex `K` is the class of the termwise image
-of `K`. -/
+/-- The image in $`K^b(D)` of the class of a bounded complex {lean}`K` is the class of the termwise
+image of {lean}`K`. -/
 noncomputable def mapHomotopyCategoryBoundedMkIso (K : CochainComplex C ℤ)
     (hK : CochainComplex.bounded C K) :
     F.mapHomotopyCategoryBounded.obj (TauCeti.HomotopyCategory.Bounded.mk K hK) ≅
@@ -218,7 +228,8 @@ theorem ι_map_mapHomotopyCategoryBoundedMkIso_inv (K : CochainComplex C ℤ)
       F.mapHomotopyCategoryBoundedCompι.inv.app (TauCeti.HomotopyCategory.Bounded.mk K hK) :=
   (TauCeti.HomotopyCategory.Bounded.fullyFaithfulι D).map_preimage _
 
-/-- The comparison `mapHomotopyCategoryBoundedMkIso` is natural in maps of bounded complexes. -/
+/-- The comparison {name}`mapHomotopyCategoryBoundedMkIso` is natural in maps of bounded complexes.
+-/
 @[reassoc]
 theorem mkMap_comp_mapHomotopyCategoryBoundedMkIso_inv {K L : CochainComplex C ℤ}
     {hK : CochainComplex.bounded C K} {hL : CochainComplex.bounded C L} (φ : K ⟶ L) :
@@ -232,8 +243,8 @@ theorem mkMap_comp_mapHomotopyCategoryBoundedMkIso_inv {K L : CochainComplex C �
   exact F.mapHomotopyCategoryBoundedCompι.inv.naturality
     (TauCeti.HomotopyCategory.Bounded.mkMap φ : TauCeti.HomotopyCategory.Bounded.mk K hK ⟶ _)
 
-/-- The image in `Kᵇ(D)` of the class of a bounded complex `K` under the quotient functor is the
-class of the termwise image of `K`. -/
+/-- The image in $`K^b(D)` of the class of a bounded complex {lean}`K` under the quotient functor is
+the class of the termwise image of {lean}`K`. -/
 noncomputable def mapHomotopyCategoryBoundedQuotientObjIso (K : CochainComplex.Bounded C) :
     F.mapHomotopyCategoryBounded.obj ((TauCeti.HomotopyCategory.Bounded.quotient C).obj K) ≅
       (TauCeti.HomotopyCategory.Bounded.quotient D).obj
@@ -271,8 +282,8 @@ noncomputable def mapHomotopyCategoryBoundedSingleFunctorIso (n : ℤ) :
       isoWhiskerLeft F (TauCeti.HomotopyCategory.Bounded.singleFunctorCompιIso D n).symm ≪≫
       (Functor.associator _ _ _).symm)
 
-/-- In the homotopy category, the comparison `mapHomotopyCategoryBoundedSingleFunctorIso` is the
-comparison `HomologicalComplex.singleMapHomologicalComplex` of single complexes. -/
+/-- In the homotopy category, the comparison {name}`mapHomotopyCategoryBoundedSingleFunctorIso` is
+the comparison {name}`HomologicalComplex.singleMapHomologicalComplex` of single complexes. -/
 theorem ι_map_mapHomotopyCategoryBoundedSingleFunctorIso_hom_app (n : ℤ) (X : C) :
     (TauCeti.HomotopyCategory.Bounded.ι D).map
         ((F.mapHomotopyCategoryBoundedSingleFunctorIso n).hom.app X) =
@@ -299,7 +310,7 @@ theorem ι_map_mapHomotopyCategoryBoundedSingleFunctorIso_hom_app (n : ℤ) (X :
         (TauCeti.HomotopyCategory.Bounded.singleFunctorCompιIso D n).inv.app (F.obj X))]
   rfl
 
-/-- The image in `Kᵇ(D)` of the class of `X[n]` is the class of `(F X)[n]`. -/
+/-- The image in $`K^b(D)` of the class of $`X[n]` is the class of $`F(X)[n]`. -/
 noncomputable def mapHomotopyCategoryBoundedMkSingleIso (n : ℤ) (X : C) :
     F.mapHomotopyCategoryBounded.obj
         (TauCeti.HomotopyCategory.Bounded.mk _ (CochainComplex.bounded_single n X)) ≅
@@ -312,8 +323,8 @@ noncomputable def mapHomotopyCategoryBoundedMkSingleIso (n : ℤ) (X : C) :
   hom_inv_id := by simp [← TauCeti.HomotopyCategory.Bounded.mkMap_comp_assoc]
   inv_hom_id := by simp [← TauCeti.HomotopyCategory.Bounded.mkMap_comp]
 
-/-- The inverse of `mapHomotopyCategoryBoundedMkSingleIso` is the class of the comparison of single
-complexes, followed by `mapHomotopyCategoryBoundedMkIso`. -/
+/-- The inverse of {name}`mapHomotopyCategoryBoundedMkSingleIso` is the class of the comparison of
+single complexes, followed by {name}`mapHomotopyCategoryBoundedMkIso`. -/
 theorem mapHomotopyCategoryBoundedMkSingleIso_inv (n : ℤ) (X : C) :
     (F.mapHomotopyCategoryBoundedMkSingleIso n X).inv =
       TauCeti.HomotopyCategory.Bounded.mkMap
@@ -321,8 +332,8 @@ theorem mapHomotopyCategoryBoundedMkSingleIso_inv (n : ℤ) (X : C) :
         (F.mapHomotopyCategoryBoundedMkIso _ _).inv :=
   (rfl)
 
-/-- **Evaluation of `mapHomotopyCategoryBoundedMkSingleIso` in the homotopy category**: it is the
-comparison `HomologicalComplex.singleMapHomologicalComplex` of single complexes. -/
+/-- *Evaluation of {name}`mapHomotopyCategoryBoundedMkSingleIso` in the homotopy category*: it is
+the comparison {name}`HomologicalComplex.singleMapHomologicalComplex` of single complexes. -/
 @[reassoc]
 theorem ι_map_mapHomotopyCategoryBoundedMkSingleIso_inv_comp (n : ℤ) (X : C) :
     (TauCeti.HomotopyCategory.Bounded.ι D).map (F.mapHomotopyCategoryBoundedMkSingleIso n X).inv ≫
@@ -334,9 +345,11 @@ theorem ι_map_mapHomotopyCategoryBoundedMkSingleIso_inv_comp (n : ℤ) (X : C) 
     Category.assoc, Iso.inv_hom_id_app]
   exact Category.comp_id _
 
-/-- In the homotopy category, `mapHomotopyCategoryBoundedSingleFunctorIso` followed by the
-identification `singleFunctorObjIsoMk` of `(F X)[n]` with the class of the single complex is the
-comparison `HomologicalComplex.singleMapHomologicalComplex` of single complexes. -/
+/-- In the homotopy category, {name}`mapHomotopyCategoryBoundedSingleFunctorIso` followed by the
+identification
+{name (full := TauCeti.HomotopyCategory.Bounded.singleFunctorObjIsoMk)}`singleFunctorObjIsoMk` of
+$`F(X)[n]` with the class of the single complex is the comparison
+{name}`HomologicalComplex.singleMapHomologicalComplex` of single complexes. -/
 @[reassoc]
 theorem ι_map_mapHomotopyCategoryBoundedSingleFunctorIso_hom_app_comp (n : ℤ) (X : C) :
     (TauCeti.HomotopyCategory.Bounded.ι D).map
@@ -359,9 +372,10 @@ theorem ι_map_mapHomotopyCategoryBoundedSingleFunctorIso_hom_app_comp (n : ℤ)
     Iso.inv_hom_id_app (TauCeti.HomotopyCategory.Bounded.singleFunctorCompιIso D n) (F.obj X),
     Category.comp_id]
 
-/-- The comparison `mapHomotopyCategoryBoundedSingleFunctorIso` agrees with
-`mapHomotopyCategoryBoundedMkSingleIso` through the classes `singleFunctorObjIsoMk` of single
-complexes. -/
+/-- The comparison {name}`mapHomotopyCategoryBoundedSingleFunctorIso` agrees with
+{name}`mapHomotopyCategoryBoundedMkSingleIso` through the classes
+{name (full := TauCeti.HomotopyCategory.Bounded.singleFunctorObjIsoMk)}`singleFunctorObjIsoMk` of
+single complexes. -/
 @[reassoc]
 theorem mapHomotopyCategoryBoundedSingleFunctorIso_hom_app_comp (n : ℤ) (X : C) :
     (F.mapHomotopyCategoryBoundedSingleFunctorIso n).hom.app X ≫
@@ -385,7 +399,8 @@ theorem mapHomotopyCategoryBoundedSingleFunctorIso_hom_app_comp (n : ℤ) (X : C
     Functor.map_id, Category.comp_id]
   rfl
 
-/-- The shift of `mapHomotopyCategoryBoundedMkSingleIso` after `mkSingleIsoShift`, evaluated in
+/-- The shift of {name}`mapHomotopyCategoryBoundedMkSingleIso` after
+{name (full := TauCeti.HomotopyCategory.Bounded.mkSingleIsoShift)}`mkSingleIsoShift`, evaluated in
 the homotopy category. -/
 private theorem ι_map_mkSingleIsoShift_hom_comp_shift_mapHomotopyCategoryBoundedMkSingleIso_inv
     (n a a' : ℤ) (h : n + a = a') (X : C) :
@@ -404,8 +419,9 @@ private theorem ι_map_mkSingleIsoShift_hom_comp_shift_mapHomotopyCategoryBounde
   simp only [Category.assoc, Iso.inv_hom_id_app_assoc, ← Functor.commShiftIso_hom_naturality,
     Functor.map_comp, Iso.app_inv]
 
-/-- `mapHomotopyCategoryBoundedMkSingleIso` followed by the image of `mkSingleIsoShift`, evaluated
-in the homotopy category. -/
+/-- {name}`mapHomotopyCategoryBoundedMkSingleIso` followed by the image of
+{name (full := TauCeti.HomotopyCategory.Bounded.mkSingleIsoShift)}`mkSingleIsoShift`, evaluated in
+the homotopy category. -/
 private theorem ι_map_mapHomotopyCategoryBoundedMkSingleIso_inv_comp_map_mkSingleIsoShift_hom
     (n a a' : ℤ) (h : n + a = a') (X : C) :
     (TauCeti.HomotopyCategory.Bounded.ι D).map ((F.mapHomotopyCategoryBoundedMkSingleIso a X).inv ≫
@@ -433,9 +449,10 @@ private theorem ι_map_mapHomotopyCategoryBoundedMkSingleIso_inv_comp_map_mkSing
   -- `ι.obj (mk K _)` is `quotient.obj K` by definition of `mk`.
   erw [mapHomotopyCategory_map_quotient_commShiftIso_hom_app]
 
-/-- **`mapHomotopyCategoryBoundedMkSingleIso` commutes with shifts**: for `n + a = a'`, it is
-compatible with the identifications `mkSingleIsoShift` of the class of `X[a]` with the shift by
-`n` of the class of `X[a']`. -/
+/-- *{name}`mapHomotopyCategoryBoundedMkSingleIso` commutes with shifts*: for $`n + a = a'`, it is
+compatible with the identifications
+{name (full := TauCeti.HomotopyCategory.Bounded.mkSingleIsoShift)}`mkSingleIsoShift` of the class of
+$`X[a]` with the shift by {lean}`n` of the class of $`X[a']`. -/
 @[reassoc]
 theorem mkSingleIsoShift_hom_comp_shift_mapHomotopyCategoryBoundedMkSingleIso_inv
     (n a a' : ℤ) (h : n + a = a') (X : C) :

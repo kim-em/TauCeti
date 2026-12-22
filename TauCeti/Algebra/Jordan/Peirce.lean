@@ -14,36 +14,39 @@ public import TauCeti.Algebra.Module.GradedModule.Internal
 import Mathlib.Tactic.Module
 import TauCeti.Algebra.DirectSum.Internal
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Peirce decomposition at an idempotent
 
-The Jordan identity implies `2L³ - 3L² + L = 0` for multiplication by an idempotent.
-Its Lagrange projections give a unique decomposition into the `1`, `⅟2` and `0` spaces,
-packaged as the internal grading `TauCeti.Jordan.peirceGrading` by `Fin 3`. The projections are
+The Jordan identity implies $`2L^3 - 3L^2 + L = 0` for multiplication by an idempotent. Its Lagrange
+projections give a unique decomposition into the $`1`, $`\frac{1}{2}` and $`0` spaces, packaged as
+the internal grading {forward}`TauCeti.Jordan.peirceGrading` by {lean}`Fin 3`. The projections are
 its homogeneous components, so their idempotence and orthogonality are those of
-`TauCeti.homogeneousComponent`.
-When two is invertible, `mulLeft_eq_peirceOne_add_invOf_two_smul_peirceHalf` writes left
-multiplication as a weighted sum of the first two projection polynomials. For an
-idempotent, `isProj_peirceProjections` identifies the submodules they project onto.
-These identities give the trace formula `TauCeti.Jordan.mulTrace_eq_finrank_peirceSpace`
-in `TauCeti.Algebra.Jordan.TraceForm`.
-The product rules show that the extreme spaces annihilate one another, their multiplication
-operators commute, and products of half-space elements have no half-component. Multiplication
-by an extreme-space element preserves every Peirce space. Together these laws reduce Jordan
-algebra calculations to components at an idempotent, including diagonal frames in Albert algebras.
-The four-variable identity used here is shared with the theory of inner derivations.
-The base ring need only have `2` invertible; no unit in the algebra, inner product or
-finite dimension is required.
+{name}`TauCeti.homogeneousComponent`. When two is invertible,
+{forward (full := TauCeti.Jordan.mulLeft_eq_peirceOne_add_invOf_two_smul_peirceHalf)}`mulLeft_eq_peirceOne_add_invOf_two_smul_peirceHalf`
+writes left multiplication as a weighted sum of the first two projection polynomials. For an
+idempotent, {forward (full := TauCeti.Jordan.isProj_peirceProjections)}`isProj_peirceProjections`
+identifies the submodules they project onto. These identities give the trace formula
+{name (scope := "TauCeti.Algebra.Jordan.TraceForm")}`TauCeti.Jordan.mulTrace_eq_finrank_peirceSpace`
+in {module -checked}`TauCeti.Algebra.Jordan.TraceForm`. The product rules show that the extreme
+spaces annihilate one another, their multiplication operators commute, and products of half-space
+elements have no half-component. Multiplication by an extreme-space element preserves every Peirce
+space. Together these laws reduce Jordan algebra calculations to components at an idempotent,
+including diagonal frames in Albert algebras. The four-variable identity used here is shared with
+the theory of inner derivations. The base ring need only have $`2` invertible; no unit in the
+algebra, inner product or finite dimension is required.
 
 The projection proofs are adapted from Bryan Ehrlich's euclidean-jordan,
-`EuclideanJordan/Peirce.lean`, `PeirceMul.lean` and `Orthogonal.lean` at a83407e4.
+EuclideanJordan/Peirce.lean, PeirceMul.lean and Orthogonal.lean at a83407e4.
 The linearization already in Mathlib replaces the source's polarization argument.
 
 ## References
 
-* Faraut and Korányi, *Analysis on Symmetric Cones*, Proposition IV.1.1.
-* McCrimmon, *A Taste of Jordan Algebras*, §II.8.
+* Faraut and Korányi, _Analysis on Symmetric Cones_, Proposition IV.1.1.
+* McCrimmon, _A Taste of Jordan Algebras_, §II.8.
 -/
 
 public section
@@ -56,7 +59,7 @@ variable {R J : Type*} [CommRing R] [NonUnitalNonAssocCommRing J] [Module R J]
   [SMulCommClass R J J]
 
 variable (R) in
-/-- The Peirce space of eigenvalue `μ` for multiplication by `c`. -/
+/-- The Peirce space of eigenvalue {lean}`μ` for multiplication by {lean}`c`. -/
 def peirceSpace (c : J) (μ : R) : Submodule R J := Module.End.eigenspace (LinearMap.mulLeft R c) μ
 
 /-- The Peirce submodule is the eigenspace of left multiplication. -/
@@ -69,19 +72,19 @@ theorem mem_peirceSpace {c y : J} {μ : R} : y ∈ peirceSpace R c μ ↔ c * y 
 
 open Polynomial in
 variable (R) in
-/-- The projection polynomial `2L² - L` onto the `1`-space. -/
+/-- The projection polynomial $`2L^2 - L` onto the $`1`-space. -/
 def peirceOne (c : J) : Module.End R J :=
   aeval (LinearMap.mulLeft R c) (C 2 * X ^ 2 - X : R[X])
 
 open Polynomial in
 variable (R) in
-/-- The projection polynomial `4L - 4L²` onto the half-space. -/
+/-- The projection polynomial $`4L - 4L^2` onto the half-space. -/
 def peirceHalf (c : J) : Module.End R J :=
   aeval (LinearMap.mulLeft R c) (C 4 * X - C 4 * X ^ 2 : R[X])
 
 open Polynomial in
 variable (R) in
-/-- The projection polynomial `1 - 3L + 2L²` onto the `0`-space. -/
+/-- The projection polynomial $`1 - 3L + 2L^2` onto the $`0`-space. -/
 def peirceZero (c : J) : Module.End R J :=
   aeval (LinearMap.mulLeft R c) (1 - C 3 * X + C 2 * X ^ 2 : R[X])
 
@@ -104,19 +107,19 @@ theorem peirceOne_add_peirceHalf_add_peirceZero (c y : J) :
   module
 
 variable (R) in
-/-- The three Peirce projections, indexed by `Fin 3` like `peirceSpaces`. -/
+/-- The three Peirce projections, indexed by {lean}`Fin 3` like {forward}`peirceSpaces`. -/
 def peirceProjections (c : J) : Fin 3 → Module.End R J :=
   ![peirceOne R c, peirceHalf R c, peirceZero R c]
 
-/-- The Peirce projection of index `0` is the `one` projection. -/
+/-- The Peirce projection of index $`0` is the one projection. -/
 @[simp]
 theorem peirceProjections_zero (c : J) : peirceProjections R c 0 = peirceOne R c := (rfl)
 
-/-- The Peirce projection of index `1` is the `half` projection. -/
+/-- The Peirce projection of index $`1` is the half projection. -/
 @[simp]
 theorem peirceProjections_one (c : J) : peirceProjections R c 1 = peirceHalf R c := (rfl)
 
-/-- The Peirce projection of index `2` is the `zero` projection. -/
+/-- The Peirce projection of index $`2` is the zero projection. -/
 @[simp]
 theorem peirceProjections_two (c : J) : peirceProjections R c 2 = peirceZero R c := (rfl)
 
@@ -124,42 +127,42 @@ theorem peirceProjections_two (c : J) : peirceProjections R c 2 = peirceZero R c
 theorem sum_apply_peirceProjections (c y : J) : ∑ i, peirceProjections R c i y = y := by
   simp [Fin.sum_univ_three]
 
-/-- The `one` projection fixes the `1`-Peirce space. -/
+/-- The one projection fixes the $`1`-Peirce space. -/
 @[simp]
 theorem peirceOne_of_mem_peirceSpace_one {c x : J}
     (hx : x ∈ peirceSpace R c 1) : peirceOne R c x = x := by
   rw [peirceOne, Module.End.aeval_apply_of_mem_apply_eq_smul (mem_peirceSpace.mp hx)]
   norm_num
 
-/-- The `half` projection vanishes on the `1`-Peirce space. -/
+/-- The half projection vanishes on the $`1`-Peirce space. -/
 @[simp]
 theorem peirceHalf_of_mem_peirceSpace_one {c x : J}
     (hx : x ∈ peirceSpace R c 1) : peirceHalf R c x = 0 := by
   rw [peirceHalf, Module.End.aeval_apply_of_mem_apply_eq_smul (mem_peirceSpace.mp hx)]
   norm_num
 
-/-- The `zero` projection vanishes on the `1`-Peirce space. -/
+/-- The zero projection vanishes on the $`1`-Peirce space. -/
 @[simp]
 theorem peirceZero_of_mem_peirceSpace_one {c x : J}
     (hx : x ∈ peirceSpace R c 1) : peirceZero R c x = 0 := by
   rw [peirceZero, Module.End.aeval_apply_of_mem_apply_eq_smul (mem_peirceSpace.mp hx)]
   norm_num
 
-/-- The `one` projection vanishes on the `0`-Peirce space. -/
+/-- The one projection vanishes on the $`0`-Peirce space. -/
 @[simp]
 theorem peirceOne_of_mem_peirceSpace_zero {c x : J}
     (hx : x ∈ peirceSpace R c 0) : peirceOne R c x = 0 := by
   rw [peirceOne, Module.End.aeval_apply_of_mem_apply_eq_smul (mem_peirceSpace.mp hx)]
   norm_num
 
-/-- The `half` projection vanishes on the `0`-Peirce space. -/
+/-- The half projection vanishes on the $`0`-Peirce space. -/
 @[simp]
 theorem peirceHalf_of_mem_peirceSpace_zero {c x : J}
     (hx : x ∈ peirceSpace R c 0) : peirceHalf R c x = 0 := by
   rw [peirceHalf, Module.End.aeval_apply_of_mem_apply_eq_smul (mem_peirceSpace.mp hx)]
   norm_num
 
-/-- The `zero` projection fixes the `0`-Peirce space. -/
+/-- The zero projection fixes the $`0`-Peirce space. -/
 @[simp]
 theorem peirceZero_of_mem_peirceSpace_zero {c x : J}
     (hx : x ∈ peirceSpace R c 0) : peirceZero R c x = x := by
@@ -179,7 +182,7 @@ theorem mulLeft_eq_peirceOne_add_invOf_two_smul_peirceHalf (c : J) :
   rw [← sub_eq_iff_eq_add', ← smul_eq_iff_eq_invOf_smul]
   module
 
-/-- The `one` projection vanishes on the `⅟(2 : R)`-Peirce space. -/
+/-- The one projection vanishes on the {lean}`⅟(2 : R)`-Peirce space. -/
 @[simp]
 theorem peirceOne_of_mem_peirceSpace_invOf_two {c x : J}
     (hx : x ∈ peirceSpace R c ⅟(2 : R)) : peirceOne R c x = 0 := by
@@ -191,7 +194,7 @@ theorem peirceOne_of_mem_peirceSpace_invOf_two {c x : J}
     Polynomial.eval_pow, Polynomial.eval_X, Polynomial.eval_C,
     hp, zero_smul]
 
-/-- The `half` projection fixes the `⅟(2 : R)`-Peirce space. -/
+/-- The half projection fixes the {lean}`⅟(2 : R)`-Peirce space. -/
 @[simp]
 theorem peirceHalf_of_mem_peirceSpace_invOf_two {c x : J}
     (hx : x ∈ peirceSpace R c ⅟(2 : R)) : peirceHalf R c x = x := by
@@ -203,7 +206,7 @@ theorem peirceHalf_of_mem_peirceSpace_invOf_two {c x : J}
     Polynomial.eval_pow, Polynomial.eval_X, Polynomial.eval_C,
     hp, one_smul]
 
-/-- The `zero` projection vanishes on the `⅟(2 : R)`-Peirce space. -/
+/-- The zero projection vanishes on the {lean}`⅟(2 : R)`-Peirce space. -/
 @[simp]
 theorem peirceZero_of_mem_peirceSpace_invOf_two {c x : J}
     (hx : x ∈ peirceSpace R c ⅟(2 : R)) : peirceZero R c x = 0 := by
@@ -231,20 +234,20 @@ theorem eq_zero_of_mem_peirceSpace_of_add_add_eq_zero {c x y z : J}
   simpa using eq_projections_of_add_add_eq hx hy hz h
 
 variable (R) in
-/-- The three Peirce spaces at `c`, indexed by `Fin 3`: the pieces `0`, `1` and `2` are the
-spaces of eigenvalue `1`, `⅟2` and `0`. -/
+/-- The three Peirce spaces at {lean}`c`, indexed by {lean}`Fin 3`: the pieces $`0`, $`1` and $`2`
+are the spaces of eigenvalue $`1`, $`\frac{1}{2}` and $`0`. -/
 def peirceSpaces (c : J) : Fin 3 → Submodule R J :=
   ![peirceSpace R c 1, peirceSpace R c ⅟(2 : R), peirceSpace R c 0]
 
-/-- The Peirce piece of index `0` is the `1`-space. -/
+/-- The Peirce piece of index $`0` is the $`1`-space. -/
 @[simp]
 theorem peirceSpaces_zero (c : J) : peirceSpaces R c 0 = peirceSpace R c 1 := (rfl)
 
-/-- The Peirce piece of index `1` is the half-space. -/
+/-- The Peirce piece of index $`1` is the half-space. -/
 @[simp]
 theorem peirceSpaces_one (c : J) : peirceSpaces R c 1 = peirceSpace R c ⅟(2 : R) := (rfl)
 
-/-- The Peirce piece of index `2` is the `0`-space. -/
+/-- The Peirce piece of index $`2` is the $`0`-space. -/
 @[simp]
 theorem peirceSpaces_two (c : J) : peirceSpaces R c 2 = peirceSpace R c 0 := (rfl)
 
@@ -276,7 +279,7 @@ theorem peirceSpaces_iSupIndep (c : J) : iSupIndep (peirceSpaces R c) := by
 variable [IsCommJordan J]
 
 omit [SMulCommClass R J J] in
-/-- The Peirce polynomial `2L³ - 3L² + L = 0`, evaluated at `y`. -/
+/-- The Peirce polynomial $`2L^3 - 3L^2 + L = 0`, evaluated at {lean}`y`. -/
 theorem two_smul_mul_mul_mul_add_mul {c : J} (hc : c * c = c) (y : J) :
     (2 : R) • (c * (c * (c * y))) + c * y = (3 : R) • (c * (c * y)) := by
   have h := mul_mul_mul_sub_add_add_eq_zero (isSMulRegular_two R J) c c y c
@@ -290,7 +293,7 @@ theorem two_smul_mul_mul_mul {c : J} (hc : c * c = c) (y : J) :
     (2 : R) • (c * (c * (c * y))) = (3 : R) • (c * (c * y)) - c * y :=
   eq_sub_of_add_eq (two_smul_mul_mul_mul_add_mul hc y)
 
-/-- The first projection takes values in the `1`-space. -/
+/-- The first projection takes values in the $`1`-space. -/
 theorem peirceOne_mem_peirceSpace {c : J} (hc : c * c = c) (y : J) :
     peirceOne R c y ∈ peirceSpace R c 1 := by
   rw [mem_peirceSpace, one_smul]
@@ -308,7 +311,7 @@ theorem peirceHalf_mem_peirceSpace {c : J} (hc : c * c = c) (y : J) :
   simp only [show (2 : R) * 4 = 4 * 2 by ring, mul_smul, two_smul_mul_mul_mul hc]
   module
 
-/-- The last projection takes values in the `0`-space. -/
+/-- The last projection takes values in the $`0`-space. -/
 theorem peirceZero_mem_peirceSpace {c : J} (hc : c * c = c) (y : J) :
     peirceZero R c y ∈ peirceSpace R c 0 := by
   rw [mem_peirceSpace, zero_smul]
@@ -339,7 +342,7 @@ theorem isInternal_peirceSpaces {c : J} (hc : c * c = c) :
   rw [← sum_apply_peirceProjections (R := R) c y]
   exact Submodule.sum_mem_iSup (apply_mem_peirceSpaces hc y)
 
-/-- The Peirce decomposition at an idempotent `c`, as an internal grading by `Fin 3`. -/
+/-- The Peirce decomposition at an idempotent {lean}`c`, as an internal grading by {lean}`Fin 3`. -/
 noncomputable def peirceGrading {c : J} (hc : c * c = c) : InternalGrading R J (Fin 3) :=
   ⟨peirceSpaces R c, isInternal_peirceSpaces hc⟩
 
@@ -375,53 +378,53 @@ theorem isProj_peirceProjections {c : J} (hc : c * c = c) (i : Fin 3) :
   rw [← homogeneousComponent_peirceGrading hc i]
   exact homogeneousComponent_apply_of_mem _ (by rwa [peirceGrading_piece])
 
-/-- The range of the `one` projection is its Peirce space. -/
+/-- The range of the one projection is its Peirce space. -/
 @[simp]
 theorem range_peirceOne {c : J} (hc : c * c = c) :
     LinearMap.range (peirceOne R c) = peirceSpace R c 1 := by
   simpa only [peirceProjections_zero, peirceSpaces_zero] using
     (isProj_peirceProjections (R := R) hc 0).range
 
-/-- The range of the `half` projection is its Peirce space. -/
+/-- The range of the half projection is its Peirce space. -/
 @[simp]
 theorem range_peirceHalf {c : J} (hc : c * c = c) :
     LinearMap.range (peirceHalf R c) = peirceSpace R c ⅟(2 : R) := by
   simpa only [peirceProjections_one, peirceSpaces_one] using
     (isProj_peirceProjections (R := R) hc 1).range
 
-/-- The range of the `zero` projection is its Peirce space. -/
+/-- The range of the zero projection is its Peirce space. -/
 @[simp]
 theorem range_peirceZero {c : J} (hc : c * c = c) :
     LinearMap.range (peirceZero R c) = peirceSpace R c 0 := by
   simpa only [peirceProjections_two, peirceSpaces_two] using
     (isProj_peirceProjections (R := R) hc 2).range
 
-/-- Multiplication by an element of either extreme Peirce space commutes with `L_c`. -/
+/-- Multiplication by an element of either extreme Peirce space commutes with $`L_c`. -/
 theorem mul_left_comm_of_mem_peirceSpace_one_or_zero {c x : J} (hc : c * c = c)
     (hx : x ∈ peirceSpace R c 1 ∨ x ∈ peirceSpace R c 0) (w : J) : c * (x * w) = x * (c * w) := by
   apply mul_left_comm_of_mul_eq_self_or_zero (isSMulRegular_two R J) hc
   simpa only [mem_peirceSpace, one_smul, zero_smul] using hx
 
-/-- Multiplication by a `1`- or `0`-Peirce element preserves every `μ`-Peirce space. -/
+/-- Multiplication by a $`1`- or $`0`-Peirce element preserves every {lean}`μ`-Peirce space. -/
 theorem mul_mem_peirceSpace_of_mem_one_or_zero {c x y : J} {μ : R} (hc : c * c = c)
     (hx : x ∈ peirceSpace R c 1 ∨ x ∈ peirceSpace R c 0) (hy : y ∈ peirceSpace R c μ) :
     x * y ∈ peirceSpace R c μ := by
   rw [mem_peirceSpace] at hy ⊢
   rw [mul_left_comm_of_mem_peirceSpace_one_or_zero (R := R) hc hx, hy, mul_smul_comm]
 
-/-- Multiplication by a `1`-Peirce element preserves every `μ`-Peirce space. -/
+/-- Multiplication by a $`1`-Peirce element preserves every {lean}`μ`-Peirce space. -/
 theorem mul_mem_peirceSpace_of_mem_one {c x y : J} {μ : R} (hc : c * c = c)
     (hx : x ∈ peirceSpace R c 1) (hy : y ∈ peirceSpace R c μ) :
     x * y ∈ peirceSpace R c μ :=
   mul_mem_peirceSpace_of_mem_one_or_zero hc (Or.inl hx) hy
 
-/-- Multiplication by a `0`-Peirce element preserves every `μ`-Peirce space. -/
+/-- Multiplication by a $`0`-Peirce element preserves every {lean}`μ`-Peirce space. -/
 theorem mul_mem_peirceSpace_of_mem_zero {c x y : J} {μ : R} (hc : c * c = c)
     (hx : x ∈ peirceSpace R c 0) (hy : y ∈ peirceSpace R c μ) :
     x * y ∈ peirceSpace R c μ :=
   mul_mem_peirceSpace_of_mem_one_or_zero hc (Or.inr hx) hy
 
-/-- The `1`-space annihilates the `0`-space. -/
+/-- The $`1`-space annihilates the $`0`-space. -/
 theorem mul_eq_zero_of_mem_peirceSpace_one_of_mem_peirceSpace_zero {c x y : J}
     (hc : c * c = c) (hx : x ∈ peirceSpace R c 1)
     (hy : y ∈ peirceSpace R c 0) : x * y = 0 := by
@@ -450,7 +453,7 @@ theorem mul_mem_peirceSpace_one_sup_zero_of_mem_invOf_two {c x y : J} (hc : c * 
   rw [← h]
   exact Submodule.add_mem_sup (peirceOne_mem_peirceSpace hc _) (peirceZero_mem_peirceSpace hc _)
 
-/-- The `1`- and `0`-space multiplication operators commute. -/
+/-- The $`1`- and $`0`-space multiplication operators commute. -/
 theorem mul_left_comm_of_mem_peirceSpace_one_of_mem_peirceSpace_zero {c x y : J}
     (hc : c * c = c) (hx : x ∈ peirceSpace R c 1)
     (hy : y ∈ peirceSpace R c 0) (w : J) : x * (y * w) = y * (x * w) := by

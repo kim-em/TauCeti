@@ -7,24 +7,27 @@ module
 
 public import Mathlib.Algebra.Lie.BaseChange
 public import Mathlib.Algebra.Lie.Solvable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Brackets in the extension of scalars of a perfect Lie algebra
 
-Let `L` be a perfect Lie algebra over `R`, that is `⁅L, L⁆ = L`, and let `A` be a commutative
-`R`-algebra. In the extension of scalars `A ⊗[R] L`, every tensor `(a * b) ⊗ x` is an `R`-linear
-combination of brackets `⁅a ⊗ y, b ⊗ z⁆`, because `x` is a combination of brackets `⁅y, z⁆` and
-`⁅a ⊗ y, b ⊗ z⁆ = (a * b) ⊗ ⁅y, z⁆`. The coefficient factorization `a * b` is arbitrary, which is
-what lets loop and current algebras split a mode or a current of high order into brackets of
-modes or currents of lower order.
+Let $`L` be a perfect Lie algebra over $`R`, that is $`[L, L] = L`, and let $`A` be a commutative
+$`R`-algebra. In the extension of scalars $`A \otimes_{R} L`, every tensor $`(a \cdot b) \otimes x`
+is an $`R`-linear combination of brackets $`[a \otimes y, b \otimes z]`, because $`x` is a
+combination of brackets $`[y, z]` and $`[a \otimes y, b \otimes z] = (a \cdot b) \otimes [y, z]`.
+The coefficient factorization $`a \cdot b` is arbitrary, which is what lets loop and current
+algebras split a mode or a current of high order into brackets of modes or currents of lower order.
 
 ## Main results
 
-* `TauCeti.LieAlgebra.mem_span_lie_of_derivedSeries_one_eq_top`: a perfect Lie algebra is the
-  `R`-span of its brackets; `TauCeti.LieAlgebra.derivedSeries_one_eq_top_of_le_span_lie` is the
-  converse.
-* `TauCeti.LieAlgebra.ExtendScalars.mul_tmul_mem_span_lie`: for perfect `L`, `(a * b) ⊗ x` lies in
-  the `R`-span of the brackets `⁅a ⊗ y, b ⊗ z⁆`.
+* {forward}`TauCeti.LieAlgebra.mem_span_lie_of_derivedSeries_one_eq_top`: a perfect Lie algebra is
+  the $`R`-span of its brackets;
+  {forward}`TauCeti.LieAlgebra.derivedSeries_one_eq_top_of_le_span_lie` is the converse.
+* {forward}`TauCeti.LieAlgebra.ExtendScalars.mul_tmul_mem_span_lie`: for perfect $`L`,
+  $`(a \cdot b) \otimes x` lies in the $`R`-span of the brackets $`[a \otimes y, b \otimes z]`.
 -/
 
 public section
@@ -37,15 +40,15 @@ open _root_.LieAlgebra
 
 variable {R A L : Type*} [CommRing R] [CommRing A] [Algebra R A] [LieRing L] [LieAlgebra R L]
 
-/-- **A perfect Lie algebra is spanned by its brackets**: if `⁅L, L⁆ = L`, then every element of `L`
-is an `R`-linear combination of brackets `⁅y, z⁆`. -/
+/-- *A perfect Lie algebra is spanned by its brackets*: if $`[L, L] = L`, then every element of
+{lean}`L` is an {lean}`R`-linear combination of brackets $`[y, z]`. -/
 theorem mem_span_lie_of_derivedSeries_one_eq_top (hL : derivedSeries R L 1 = ⊤) (x : L) :
     x ∈ Submodule.span R {⁅y, z⁆ | (y : L) (z : L)} := by
   rw [← coe_derivedSeries_one_eq, LieIdeal.toLieSubalgebra_toSubmodule, hL]
   exact Submodule.mem_top
 
-/-- **A Lie algebra spanned by its brackets is perfect**: the converse of
-`mem_span_lie_of_derivedSeries_one_eq_top`. -/
+/-- *A Lie algebra spanned by its brackets is perfect*: the converse of
+{name}`mem_span_lie_of_derivedSeries_one_eq_top`. -/
 theorem derivedSeries_one_eq_top_of_le_span_lie
     (h : ⊤ ≤ Submodule.span R {⁅y, z⁆ | (y : L) (z : L)}) : derivedSeries R L 1 = ⊤ := by
   rw [← LieSubmodule.toSubmodule_eq_top, ← LieIdeal.toLieSubalgebra_toSubmodule,
@@ -54,9 +57,10 @@ theorem derivedSeries_one_eq_top_of_le_span_lie
 
 namespace ExtendScalars
 
-/-- **Tensors over a perfect Lie algebra are sums of brackets with prescribed coefficients.** If
-`L` is perfect, then for all coefficients `a` and `b` every tensor `(a * b) ⊗ x` is an `R`-linear
-combination of brackets `⁅a ⊗ y, b ⊗ z⁆`. -/
+/-- *Tensors over a perfect Lie algebra are sums of brackets with prescribed coefficients.* If
+{lean}`L` is perfect, then for all coefficients {lean}`a` and {lean}`b` every tensor
+$`(a \cdot b) \otimes x` is an {lean}`R`-linear combination of brackets
+$`[a \otimes y, b \otimes z]`. -/
 theorem mul_tmul_mem_span_lie (hL : derivedSeries R L 1 = ⊤) (a b : A) (x : L) :
     ((a * b) ⊗ₜ x : A ⊗[R] L) ∈
       Submodule.span R {u | ∃ y z : L, ⁅(a ⊗ₜ y : A ⊗[R] L), b ⊗ₜ z⁆ = u} := by

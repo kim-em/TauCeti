@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Homology.Periodic.QuasiIso
 public import Mathlib.Algebra.Homology.Localization
 public import Mathlib.CategoryTheory.Localization.Triangulated
 
+set_option doc.verso true
+
 /-!
 # The Verdier quotient of periodic complexes
 
@@ -26,11 +28,12 @@ and the resulting comparison with Mathlib's constructed localization is an equiv
 positive period gives a finite cyclic grading; period zero is also supported.
 
 The construction follows Joël Riou's localization instances in
-`Mathlib.Algebra.Homology.DerivedCategory.Basic`, retaining the existing periodic shift.
+{module -checked}`Mathlib.Algebra.Homology.DerivedCategory.Basic`, retaining the existing periodic
+shift.
 
 ## References
 
-* T. Stai, *The triangulated hull of periodic complexes*, Sections 3.1–3.2.
+* T. Stai, _The triangulated hull of periodic complexes_, Sections 3.1–3.2.
 -/
 
 public section
@@ -158,8 +161,8 @@ noncomputable def quasiIsoLocalizationEquivalence :
     (HomologicalComplex.quasiIso C (ComplexShape.up (ZMod n))).Q (Q C n)
       (HomologicalComplex.quasiIso C (ComplexShape.up (ZMod n)))
 
-/-- The localization through `quasiIsoLocalizationEquivalence` agrees with the periodic Verdier
-localization. -/
+/-- The localization through {name}`quasiIsoLocalizationEquivalence` agrees with the periodic
+Verdier localization. -/
 noncomputable def quasiIsoLocalizationCompEquivalenceFunctorIso :
     (HomologicalComplex.quasiIso C (ComplexShape.up (ZMod n))).Q ⋙
       (quasiIsoLocalizationEquivalence C n).functor ≅ Q C n :=

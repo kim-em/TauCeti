@@ -7,26 +7,29 @@ module
 
 public import TauCeti.Algebra.Homology.Periodic.Compression.Basic
 public import TauCeti.Algebra.Homology.Periodic.Shift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compression and shifts
 
-Periodic compression commutes with the cohomological shift. In residue degree `r`, the comparison
-reindexes the summand in integer degree `i` as the summand in degree `i + k`; the signs on the two
+Periodic compression commutes with the cohomological shift. In residue degree $`r`, the comparison
+reindexes the summand in integer degree $`i` as the summand in degree $`i + k`; the signs on the two
 differentials then agree. This compatibility is the shift datum needed to compare mapping-cone
 triangles before compression with periodic mapping-cone triangles.
 
-The comparisons are coherent with the identifications `X⟦0⟧ ≅ X` and `X⟦a + b⟧ ≅ X⟦a⟧⟦b⟧`, so
-compression of bounded complexes commutes with the shift
-(`TauCeti.PeriodicComplex.commShiftCompressionFunctor`). Since the quotient functor from bounded
-complexes to their homotopy category is a localization functor, this compatibility descends to the
-compression functor `K^b(C) ⥤ K_n(C)` on homotopy categories
-(`TauCeti.PeriodicComplex.commShiftHomotopyCompressionFunctor`), compatibly with the quotient
-functors.
+The comparisons are coherent with the identifications $`X[0] \cong X` and $`X[a + b] \cong X[a][b]`,
+so compression of bounded complexes commutes with the shift
+({forward}`TauCeti.PeriodicComplex.commShiftCompressionFunctor`). Since the quotient functor from
+bounded complexes to their homotopy category is a localization functor, this compatibility descends
+to the compression functor $`K^b(C) \to K_n(C)` on homotopy categories
+({forward}`TauCeti.PeriodicComplex.commShiftHomotopyCompressionFunctor`), compatibly with the
+quotient functors.
 
 ## References
 
-* T. Stai, *The triangulated hull of periodic complexes*, Mathematical Research Letters **25**
+* T. Stai, _The triangulated hull of periodic complexes_, Mathematical Research Letters *25*
   (2018), 199–236, Section 3.3.
 -/
 
@@ -44,7 +47,7 @@ section Complex
 
 variable (n : ℕ) (K : CochainComplex C ℤ) (k : ℤ) [HasCompression n K]
 
-/-- A shift of a complex with an `n`-periodic compression again has an `n`-periodic
+/-- A shift of a complex with an {lean}`n`-periodic compression again has an {lean}`n`-periodic
 compression. -/
 instance hasCompression_shift : HasCompression n (K⟦k⟧) := fun r =>
   hasCoproduct_of_equiv_of_iso
@@ -54,7 +57,7 @@ instance hasCompression_shift : HasCompression n (K⟦k⟧) := fun r =>
     (fun i => CochainComplex.shiftFunctorObjXIso K k i.val (i.val + k) rfl)
 
 /-- The degreewise isomorphism which reindexes the compression of a shifted complex by
-`i ↦ i + k`. -/
+$`i \mapsto i + k`. -/
 noncomputable def compressionShiftXIso (r : ZMod n) :
     (compression n (K⟦k⟧)).X r ≅ ((compression n K)⟦k⟧).X r where
   hom := compressionDesc n (K⟦k⟧) fun i hi ↦
@@ -124,14 +127,14 @@ noncomputable def compressionShiftIso :
         (by simp [hi]) (by simp [hi₁])]
     simp)
 
-/-- The component in residue degree `r` of the shift comparison is the reindexing
+/-- The component in residue degree {lean}`r` of the shift comparison is the reindexing
 isomorphism. -/
 @[simp]
 lemma compressionShiftIso_hom_f (r : ZMod n) :
     (compressionShiftIso n K k).hom.f r = (compressionShiftXIso n K k r).hom :=
   (rfl)
 
-/-- The inverse component in residue degree `r` is the inverse reindexing map. -/
+/-- The inverse component in residue degree {lean}`r` is the inverse reindexing map. -/
 @[simp]
 lemma compressionShiftIso_inv_f (r : ZMod n) :
     (compressionShiftIso n K k).inv.f r = (compressionShiftXIso n K k r).inv :=
@@ -153,7 +156,7 @@ lemma compressionShiftIso_hom_naturality {L : CochainComplex C ℤ} [HasCompress
     Iso.refl_hom, Category.id_comp]
   simp
 
-/-- The shift comparison for the shift by zero is induced by the identifications `X⟦0⟧ ≅ X`. -/
+/-- The shift comparison for the shift by zero is induced by the identifications $`X[0] \cong X`. -/
 lemma compressionShiftIso_zero_hom :
     (compressionShiftIso n K 0).hom =
       compressionMap (L := K) n ((shiftFunctorZero (CochainComplex C ℤ) ℤ).hom.app K) ≫
@@ -161,8 +164,8 @@ lemma compressionShiftIso_zero_hom :
   ext r i hi
   simp [CochainComplex.shiftFunctorZero_hom_app_f]
 
-/-- The shift comparison for the shift by `a + b` is the composite of the comparisons for the
-shifts by `a` and by `b`, through the identifications `X⟦a + b⟧ ≅ X⟦a⟧⟦b⟧`. -/
+/-- The shift comparison for the shift by $`a + b` is the composite of the comparisons for the
+shifts by {lean}`a` and by {lean}`b`, through the identifications $`X[a + b] \cong X[a][b]`. -/
 lemma compressionShiftIso_add_hom (a b : ℤ) :
     (compressionShiftIso n K (a + b)).hom =
       compressionMap (L := K⟦a⟧⟦b⟧) n ((shiftFunctorAdd (CochainComplex C ℤ) a b).hom.app K) ≫
@@ -172,7 +175,7 @@ lemma compressionShiftIso_add_hom (a b : ℤ) :
   simp [CochainComplex.shiftFunctorAdd_hom_app_f]
 
 /-- The additivity of the shift comparison, precomposed with a factorization of a map into
-`K⟦a + b⟧` through comparison maps into `K⟦a⟧` and its shift by `b`. -/
+{lean}`K⟦a + b⟧` through comparison maps into {lean}`K⟦a⟧` and its shift by {lean}`b`. -/
 @[reassoc]
 private lemma compressionMap_comp_compressionShiftIso_add_hom {L M N : CochainComplex C ℤ}
     [HasCompression n L] [HasCompression n M] [HasCompression n N]
@@ -190,7 +193,7 @@ section Bounded
 
 variable [HasFiniteCoproducts C]
 
-/-- The compression of the shift by `k` of the underlying complex, as a functor on bounded
+/-- The compression of the shift by {lean}`k` of the underlying complex, as a functor on bounded
 complexes. -/
 noncomputable def shiftCompressionFunctor :
     CochainComplex.Bounded C ⥤ HomologicalComplex C (ComplexShape.up (ZMod n)) where
@@ -199,14 +202,14 @@ noncomputable def shiftCompressionFunctor :
   map_id K := by simp
   map_comp f g := by simp
 
-/-- The functor `shiftCompressionFunctor` sends a bounded complex to the compression of the shift
-of its underlying complex. -/
+/-- The functor {name}`shiftCompressionFunctor` sends a bounded complex to the compression of the
+shift of its underlying complex. -/
 @[simp]
 lemma shiftCompressionFunctor_obj (K : CochainComplex.Bounded C) :
     (shiftCompressionFunctor n k).obj K = compression n (K.obj⟦k⟧) :=
   (rfl)
 
-/-- The functor `shiftCompressionFunctor` acts on a morphism by compressing the shift of the
+/-- The functor {name}`shiftCompressionFunctor` acts on a morphism by compressing the shift of the
 underlying chain map, after transporting along the object equations. -/
 @[simp]
 lemma shiftCompressionFunctor_map {K L : CochainComplex.Bounded C} (f : K ⟶ L) :
@@ -244,8 +247,8 @@ noncomputable def shiftCompCompressionFunctorIso :
         eqToHom_trans_assoc, eqToHom_refl, Category.id_comp]
       rw [reassoc_of% hcomp])
 
-/-- The forward component of `shiftCompCompressionFunctorIso` compresses the comparison between
-the underlying complex of the shift and the shift of the underlying complex. -/
+/-- The forward component of {name}`shiftCompCompressionFunctorIso` compresses the comparison
+between the underlying complex of the shift and the shift of the underlying complex. -/
 @[simp]
 lemma shiftCompCompressionFunctorIso_hom_app (K : CochainComplex.Bounded C) :
     (shiftCompCompressionFunctorIso n k).hom.app K =
@@ -256,8 +259,8 @@ lemma shiftCompCompressionFunctorIso_hom_app (K : CochainComplex.Bounded C) :
   simp only [shiftCompCompressionFunctorIso, NatIso.ofComponents_hom_app, Iso.trans_hom,
     eqToIso.hom, compressionMapIso_hom, Iso.app_hom]
 
-/-- The inverse component of `shiftCompCompressionFunctorIso` compresses the inverse comparison
-between the underlying complex of the shift and the shift of the underlying complex. -/
+/-- The inverse component of {name}`shiftCompCompressionFunctorIso` compresses the inverse
+comparison between the underlying complex of the shift and the shift of the underlying complex. -/
 @[simp]
 lemma shiftCompCompressionFunctorIso_inv_app (K : CochainComplex.Bounded C) :
     (shiftCompCompressionFunctorIso n k).inv.app K =
@@ -268,7 +271,7 @@ lemma shiftCompCompressionFunctorIso_inv_app (K : CochainComplex.Bounded C) :
   simp only [shiftCompCompressionFunctorIso, NatIso.ofComponents_inv_app, Iso.trans_inv,
     eqToIso.inv, compressionMapIso_inv, Iso.app_inv, Category.assoc]
 
-/-- Compression of bounded complexes commutes naturally with the shift by `k`. -/
+/-- Compression of bounded complexes commutes naturally with the shift by {lean}`k`. -/
 noncomputable def compressionFunctorShiftIso :
     CategoryTheory.shiftFunctor (CochainComplex.Bounded C) k ⋙ compressionFunctor n ≅
       compressionFunctor n ⋙
@@ -309,7 +312,7 @@ lemma compressionFunctorShiftIso_inv_app (K : CochainComplex.Bounded C) :
     Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp]
 
 /-- The shift compatibility of bounded compression for the shift by zero is induced by the
-identifications `X⟦0⟧ ≅ X`. -/
+identifications $`X[0] \cong X`. -/
 lemma compressionFunctorShiftIso_zero_hom_app (K : CochainComplex.Bounded C) :
     (compressionFunctorShiftIso n 0).hom.app K =
       (compressionFunctor n).map ((shiftFunctorZero _ ℤ).hom.app K) ≫
@@ -321,9 +324,9 @@ lemma compressionFunctorShiftIso_zero_hom_app (K : CochainComplex.Bounded C) :
   rw [← compressionMap_comp_assoc, h]
   simp
 
-/-- The shift compatibility of bounded compression for the shift by `a + b` is the composite of
-the compatibilities for the shifts by `a` and by `b`, through the identifications
-`X⟦a + b⟧ ≅ X⟦a⟧⟦b⟧`. -/
+/-- The shift compatibility of bounded compression for the shift by $`a + b` is the composite of
+the compatibilities for the shifts by {lean}`a` and by {lean}`b`, through the identifications
+$`X[a + b] \cong X[a][b]`. -/
 lemma compressionFunctorShiftIso_add_hom_app (a b : ℤ) (K : CochainComplex.Bounded C) :
     (compressionFunctorShiftIso n (a + b)).hom.app K =
       (compressionFunctor n).map ((shiftFunctorAdd _ a b).hom.app K) ≫
@@ -342,8 +345,8 @@ lemma compressionFunctorShiftIso_add_hom_app (a b : ℤ) (K : CochainComplex.Bou
   simp [eqToHom_map]
 
 /-- Compression of bounded complexes commutes with the shift: the comparisons
-`compressionFunctorShiftIso` are coherent with the identifications `X⟦0⟧ ≅ X` and
-`X⟦a + b⟧ ≅ X⟦a⟧⟦b⟧`. -/
+{name}`compressionFunctorShiftIso` are coherent with the identifications $`X[0] \cong X` and
+$`X[a + b] \cong X[a][b]`. -/
 noncomputable instance commShiftCompressionFunctor :
     (compressionFunctor (C := C) n).CommShift ℤ where
   commShiftIso k := compressionFunctorShiftIso n k
@@ -354,7 +357,7 @@ noncomputable instance commShiftCompressionFunctor :
     refine Iso.ext (NatTrans.ext (funext fun L ↦ ?_))
     rw [Functor.CommShift.isoAdd_hom_app, compressionFunctorShiftIso_add_hom_app]
 
-/-- The shift compatibility of bounded compression is `compressionFunctorShiftIso`. -/
+/-- The shift compatibility of bounded compression is {name}`compressionFunctorShiftIso`. -/
 @[simp]
 lemma compressionFunctor_commShiftIso :
     (compressionFunctor (C := C) n).commShiftIso k = compressionFunctorShiftIso n k :=
@@ -371,16 +374,16 @@ variable [HasFiniteCoproducts C] (n : ℕ)
 open HomotopyCategory.Bounded
 
 /-- The descended compression is induced, along the localization functor
-`HomotopyCategory.Bounded.quotient C`, by compression of bounded complexes. -/
+{lean}`HomotopyCategory.Bounded.quotient C`, by compression of bounded complexes. -/
 noncomputable instance : Localization.Lifting (quotient C)
     ((HomologicalComplex.homotopyEquivalences C (.up ℤ)).inverseImage
       (CochainComplex.Bounded.ι C))
     (compressionFunctor n ⋙ HomotopyCategory.quotient C _) (homotopyCompressionFunctor n) :=
   ⟨quotientCompHomotopyCompressionFunctorIso n⟩
 
-/-- The compression functor `K^b(C) ⥤ K_n(C)` commutes with the shift. Its shift compatibility
+/-- The compression functor $`K^b(C) \to K_n(C)` commutes with the shift. Its shift compatibility
 is induced by that of compression of bounded complexes, along the localization functor
-`HomotopyCategory.Bounded.quotient C`. -/
+{lean}`HomotopyCategory.Bounded.quotient C`. -/
 noncomputable instance commShiftHomotopyCompressionFunctor :
     (homotopyCompressionFunctor (C := C) n).CommShift ℤ :=
   have : HasBinaryBiproducts C := .of_hasBinaryCoproducts

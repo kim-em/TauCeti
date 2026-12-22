@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.HopfAlgebra.Convolution
 public import TauCeti.Algebra.Bialgebra.Augmentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The augmentation point of a commutative Hopf algebra
@@ -17,8 +20,8 @@ counit.
 
 ## Main declarations
 
-* `TauCeti.HopfAlgebra.comap_antipodeAlgHom_augmentationPoint_eq_self`: contraction along the
-  antipode fixes the augmentation point.
+* {forward}`TauCeti.HopfAlgebra.comap_antipodeAlgHom_augmentationPoint_eq_self`: contraction along
+  the antipode fixes the augmentation point.
 -/
 
 public section

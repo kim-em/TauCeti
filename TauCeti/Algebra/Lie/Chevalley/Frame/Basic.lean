@@ -16,6 +16,8 @@ import Mathlib.RingTheory.Flat.TorsionFree
 import Mathlib.Algebra.Module.Torsion.Prod
 import Mathlib.LinearAlgebra.TensorProduct.Basis
 
+set_option doc.verso true
+
 /-!
 # Realization of a full Chevalley frame
 
@@ -24,13 +26,14 @@ full scalar-extended Chevalley Lie algebra. The center is retained as a separate
 integral comparison uses the whole cocharacter lattice inside this product, so the integral
 toral coordinates can mix the center and the Cartan subalgebra of the derived factor.
 
-The normalization of the derived frame is that of `IsChevalleySystem` and its realization
-`IsChevalleySystem.toAmbientLieHom`.
+The normalization of the derived frame is that of
+{name (full := TauCeti.IsChevalleySystem)}`IsChevalleySystem` and its realization
+{name (full := TauCeti.IsChevalleySystem.toAmbientLieHom)}`IsChevalleySystem.toAmbientLieHom`.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§8 and 25.
-* J. C. Jantzen, *Representations of Algebraic Groups*, Part II, Chapter 1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§8 and 25.
+* J. C. Jantzen, _Representations of Algebraic Groups_, Part II, Chapter 1.
 -/
 
 public section
@@ -56,7 +59,7 @@ def frameHom : RootPairing.ChevalleyLieAlgebra c →ₗ⁅ℤ⁆ L where
       LinearEquiv.coe_toLinearMap, LieEquiv.coe_toLinearEquiv]
     rw [← LieEquiv.map_lie, LieAlgebra.ExtendScalars.bracket_tmul, one_mul]
 
-/-- The integral map sends `z` to `E (1 ⊗ₜ z)`. -/
+/-- The integral map sends {lean}`z` to {lean}`E (1 ⊗ₜ z)`. -/
 @[simp] theorem frameHom_apply (z : RootPairing.ChevalleyLieAlgebra c) :
     frameHom c E z = E (1 ⊗ₜ[ℤ] z) :=
   LinearMap.liftBaseChangeEquiv_symm_apply K _ z

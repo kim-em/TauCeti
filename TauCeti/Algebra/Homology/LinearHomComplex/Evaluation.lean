@@ -10,53 +10,60 @@ public import TauCeti.Algebra.Homology.LinearHomComplex.ExactPairing
 public import TauCeti.Algebra.Homology.LinearHomComplex.Regrade
 public import TauCeti.Algebra.Homology.ModuleCat.Single
 public import TauCeti.Algebra.Homology.Monoidal.Tensor.Regrade
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The evaluation of a chain complex of modules and its regrading
 
-Let `K` be a chain complex of modules over a commutative ring `R`, indexed by `ℤ` with
-differential of degree `-1`, and let `K∨` be its dual complex (`ChainComplex.linearDual`), with
-the linear forms on `K_(-p)` in degree `p` and the differential `d f = (-1)^(p + 1) f ∘ d_K`. This
-file constructs the **evaluation** `ChainComplex.linearDualEvaluation K : K∨ ⊗ K ⟶ R[0]` in the
-monoidal category of chain complexes, which sends `f ⊗ x` to `f(x)`, with no sign
-(`ChainComplex.singleObjXSelf_hom_linearDualEvaluation_f_apply`). With this sign convention for the
-dual differential and the Koszul sign `(-1)^p` of the tensor differential on `ComplexShape.down ℤ`,
-it is a morphism of complexes, as is the evaluation of cochain complexes
-(`TauCeti.linearHomComplexEvaluation`). It is dinatural in `K`
-(`ChainComplex.linearDualMap_whiskerRight_comp_linearDualEvaluation`).
+Let $`K` be a chain complex of modules over a commutative ring $`R`, indexed by $`\mathbb{Z}` with
+differential of degree $`-1`, and let $`K\lor` be its dual complex
+({name}`ChainComplex.linearDual`), with the linear forms on $`K_{-p}` in degree $`p` and the
+differential $`d f = (-1)^{p + 1} f \circ d_K`. This file constructs the *evaluation*
+{forward}`ChainComplex.linearDualEvaluation` of $`K`, a morphism $`K\lor \otimes K \to R[0]` in the
+monoidal category of chain complexes, which sends $`f \otimes x` to $`f(x)`, with no sign
+({forward}`ChainComplex.singleObjXSelf_hom_linearDualEvaluation_f_apply`). With this sign convention
+for the dual differential and the Koszul sign $`(-1)^p` of the tensor differential on
+{lean}`ComplexShape.down ℤ`, it is a morphism of complexes, as is the evaluation of cochain
+complexes ({name}`TauCeti.linearHomComplexEvaluation`). It is dinatural in $`K`
+({forward}`ChainComplex.linearDualMap_whiskerRight_comp_linearDualEvaluation`).
 
-**Evaluation and regrading.** For an integer `n`, the regrading `C^k = K_(n-k)` of `K`
-(`ChainComplex.regradeEquivalence`) turns raw homological degrees into cochain degrees. Its dual
-complex `C∨` is the regrading of `K∨` by `-n` (`ChainComplex.regradeLinearDualIso`), and the
-tensor product of the regradings of `K∨` by `-n` and of `K` by `n` is the regrading of `K∨ ⊗ K` by
-`-n + n` (`ChainComplex.regradeTensorIso`). Through these two comparisons, the regrading of the
-evaluation of `K` is `(-1)^n` times the evaluation of `C`
-(`ChainComplex.restrictionMap_linearDualEvaluation`). On a form `f` of cochain degree `k` and an
-element `x` of `C^(-k) = K_(n+k)`, the comparison of duals contributes the sign `(-1)^(k n)` and
-that of tensor products the sign `(-1)^(-n (n + k))`, and their product is `(-1)^n`. This is the
-same global sign as for the chain-compatible bidual maps (`ChainComplex.restrictionMap_bidualHom`).
+*Evaluation and regrading.* For an integer $`n`, the regrading $`C^k = K_{n-k}` of $`K`
+({name}`ChainComplex.regradeEquivalence`) turns raw homological degrees into cochain degrees. Its
+dual complex $`C\lor` is the regrading of $`K\lor` by $`-n`
+({name}`ChainComplex.regradeLinearDualIso`), and the tensor product of the regradings of $`K\lor` by
+$`-n` and of $`K` by $`n` is the regrading of $`K\lor \otimes K` by $`-n + n`
+({name}`ChainComplex.regradeTensorIso`). Through these two comparisons, the regrading of the
+evaluation of $`K` is $`(-1)^n` times the evaluation of $`C`
+({forward}`ChainComplex.restrictionMap_linearDualEvaluation`). On a form $`f` of cochain degree $`k`
+and an element $`x` of $`C^{-k} = K_{n+k}`, the comparison of duals contributes the sign
+$`(-1)^{k n}` and that of tensor products the sign $`(-1)^{-n (n + k)}`, and their product is
+$`(-1)^n`. This is the same global sign as for the chain-compatible bidual maps
+({name}`ChainComplex.restrictionMap_bidualHom`).
 
-For the Floer complex `CF_*` of a symplectic manifold of dimension `2n`, regraded as
-`C^k = CF_(n-k)`, this is the conversion of the pairing of generators with their duals between
+For the Floer complex $`CF_*` of a symplectic manifold of dimension $`2n`, regraded as
+$`C^k = CF_{n-k}`, this is the conversion of the pairing of generators with their duals between
 the raw grading, in which the counts of moduli spaces are oriented, and the cochain grading, in
 which the product has degree zero.
 
 ## Main definitions
 
-* `ChainComplex.linearDualEvaluation`: the evaluation `K∨ ⊗ K ⟶ R[0]` of a chain complex.
+* {forward}`ChainComplex.linearDualEvaluation`: the evaluation
+  $`K\lor \otimes K \longrightarrow R[0]` of a chain complex.
 
 ## Main results
 
-* `ChainComplex.singleObjXSelf_hom_linearDualEvaluation_f_apply`: the evaluation sends `f ⊗ x` to
-  `f(x)`.
-* `ChainComplex.linearDualMap_whiskerRight_comp_linearDualEvaluation`: dinaturality.
-* `ChainComplex.restrictionMap_linearDualEvaluation`: the regrading by `-n + n` of the evaluation
-  of `K` is `(-1)^n` times the evaluation of the regrading `C^k = K_(n-k)`, through
-  `regradeTensorIso` and `regradeLinearDualIso`.
+* {forward}`ChainComplex.singleObjXSelf_hom_linearDualEvaluation_f_apply`: the evaluation sends
+  $`f \otimes x` to $`f(x)`.
+* {forward}`ChainComplex.linearDualMap_whiskerRight_comp_linearDualEvaluation`: dinaturality.
+* {forward}`ChainComplex.restrictionMap_linearDualEvaluation`: the regrading by $`-n + n` of the
+  evaluation of $`K` is $`(-1)^n` times the evaluation of the regrading $`C^k = K_{n-k}`, through
+  {name}`ChainComplex.regradeTensorIso` and {name}`ChainComplex.regradeLinearDualIso`.
 
 ## References
 
-* C. A. Weibel, *An introduction to homological algebra*, Section 2.7, on Hom complexes and
+* C. A. Weibel, _An introduction to homological algebra_, Section 2.7, on Hom complexes and
   their sign conventions.
 -/
 
@@ -75,8 +82,8 @@ variable {R : Type u} [CommRing R] (K : ChainComplex (ModuleCat.{u} R) ℤ)
 
 section Evaluation
 
-/-- The component of the evaluation on the summand `K∨_p ⊗ K_q` of `K∨ ⊗ K`, for `p + q = 0`:
-`f ⊗ x ↦ f(x)`, reading `x ∈ K_q` in `K_(-p)`. -/
+/-- The component of the evaluation on the summand $`K\lor_p \otimes K_q` of $`K\lor \otimes K`, for
+$`p + q = 0`: $`f \otimes x \mapsto f(x)`, reading $`x \in K_q` in $`K_{-p}`. -/
 private def evaluationSummand (p q : ℤ) (h : p + q = 0) :
     (linearDual K).X p ⊗ K.X q ⟶ 𝟙_ (ModuleCat.{u} R) :=
   ModuleCat.ofHom (contractLeft R (K.X (-p)) ∘ₗ
@@ -87,7 +94,7 @@ private theorem evaluationSummand_tmul (p q : ℤ) (h : p + q = 0) (f : (linearD
     (evaluationSummand K p q h).hom (f ⊗ₜ x) = f ((K.XIsoOfEq (show q = -p by omega)).hom.hom x) :=
   (rfl)
 
-/-- The component of the evaluation in degree `0`. -/
+/-- The component of the evaluation in degree $`0`. -/
 private def evaluationX :
     (HomologicalComplex.tensorObj (linearDual K) K).X 0 ⟶ 𝟙_ (ModuleCat.{u} R) :=
   mapBifunctorDesc fun p q h ↦ evaluationSummand K p q h
@@ -96,8 +103,8 @@ private theorem ιTensorObj_evaluationX (p q : ℤ) (h : p + q = 0) :
     ιTensorObj (linearDual K) K p q 0 h ≫ evaluationX K = evaluationSummand K p q h :=
   ι_mapBifunctorDesc _ _ _ _
 
-/-- On a summand `K∨_p ⊗ K_q` of degree `1`, the two terms of the tensor differential evaluate to
-`(-1)^(p + 1) f(d x)` and `(-1)^p f(d x)`, which cancel. -/
+/-- On a summand $`K\lor_p \otimes K_q` of degree $`1`, the two terms of the tensor differential
+evaluate to $`(-1)^{p + 1} f(d x)` and $`(-1)^p f(d x)`, which cancel. -/
 private theorem ιTensorObj_d_comp_evaluationX (p q : ℤ) (h : p + q = 1) :
     ιTensorObj (linearDual K) K p q 1 h ≫
       (HomologicalComplex.tensorObj (linearDual K) K).d 1 0 ≫ evaluationX K = 0 := by
@@ -125,9 +132,9 @@ private theorem d_comp_evaluationX :
     rw [comp_zero]
     exact ιTensorObj_d_comp_evaluationX K p q h
 
-/-- The **evaluation** `K∨ ⊗ K ⟶ R[0]` of a chain complex of `R`-modules and its dual complex.
-It sends `f ⊗ x` to `f(x)`, with no sign
-(`ChainComplex.singleObjXSelf_hom_linearDualEvaluation_f_apply`). -/
+/-- The *evaluation* $`K\lor \otimes K \longrightarrow R[0]` of a chain complex of {lean}`R`-modules
+and its dual complex. It sends $`f \otimes x` to $`f(x)`, with no sign
+({forward}`ChainComplex.singleObjXSelf_hom_linearDualEvaluation_f_apply`). -/
 def linearDualEvaluation : linearDual K ⊗ K ⟶ 𝟙_ (ChainComplex (ModuleCat.{u} R) ℤ) :=
   mkHomToSingle (evaluationX K) fun i hi ↦ by
     obtain rfl : 0 + 1 = i := hi
@@ -150,9 +157,9 @@ private theorem ιTensorObj_linearDualEvaluation_f_singleObjXIsoOfEq_hom (p q j 
     exact ιTensorObj_linearDualEvaluation_f K p q h
   rw [reassoc_of% h₀, Iso.inv_hom_id, Category.comp_id]
 
-/-- **The value of the evaluation.** On the summand `K∨_p ⊗ K_q` of `K∨ ⊗ K` in degree `0`, the
-evaluation sends `f ⊗ x` to `f(x)`, where `x ∈ K_q` is read in `K_(-p)` and the value in the
-degree-`0` term `R` of the tensor unit. -/
+/-- *The value of the evaluation.* On the summand $`K\lor_p \otimes K_q` of $`K\lor \otimes K` in
+degree $`0`, the evaluation sends $`f \otimes x` to $`f(x)`, where $`x \in K_q` is read in $`K_{-p}`
+and the value in the degree-$`0` term {lean}`R` of the tensor unit. -/
 @[simp]
 theorem singleObjXSelf_hom_linearDualEvaluation_f_apply (p q : ℤ) (h : p + q = 0)
     (f : (linearDual K).X p) (x : K.X q) :
@@ -163,8 +170,9 @@ theorem singleObjXSelf_hom_linearDualEvaluation_f_apply (p q : ℤ) (h : p + q =
     (ιTensorObj_linearDualEvaluation_f_singleObjXIsoOfEq_hom K p q 0 h rfl)
 
 variable {K} in
-/-- **Dinaturality of the evaluation.** For a morphism `φ : K ⟶ L` of chain complexes, evaluating
-the transpose of a form `f ∈ L∨` on `x ∈ K` is evaluating `f` on `φ x`. -/
+/-- *Dinaturality of the evaluation.* For a morphism $`\varphi : K \longrightarrow L` of chain
+complexes, evaluating the transpose of a form $`f \in L\lor` on $`x \in K` is evaluating $`f` on
+$`\varphi x`. -/
 @[reassoc]
 theorem linearDualMap_whiskerRight_comp_linearDualEvaluation
     {L : ChainComplex (ModuleCat.{u} R) ℤ} (φ : K ⟶ L) :
@@ -192,8 +200,8 @@ section Regrade
 
 variable (n : ℤ)
 
-/-- The two signs of the regrading comparisons on a form of cochain degree `a` multiply to
-`(-1)^n`. -/
+/-- The two signs of the regrading comparisons on a form of cochain degree {lean}`a` multiply to
+$`(-1)^n`. -/
 private theorem negOnePow_mul_negOnePow_eq (a : ℤ) :
     ((-n * (n - -a)).negOnePow : ℤ) * ((a * n).negOnePow : ℤ) = (n.negOnePow : ℤ) := by
   rw [← Units.val_mul, ← Int.negOnePow_add]
@@ -201,9 +209,9 @@ private theorem negOnePow_mul_negOnePow_eq (a : ℤ) :
   rw [Int.negOnePow_eq_iff, show -n * (n - -a) + a * n - n = -(n * (n + 1)) by ring]
   exact (Int.even_mul_succ_self n).neg
 
-/-- On the summand `C∨^a ⊗ C^(-a)` of the tensor product of the regradings, the comparison of
-tensor products followed by the evaluation of `K` is the evaluation summand with the sign
-`(-1)^(-n (n + a))`. -/
+/-- On the summand $`C\lor^a \otimes C^{-a}` of the tensor product of the regradings, the comparison
+of tensor products followed by the evaluation of {lean}`K` is the evaluation summand with the sign
+$`(-1)^{-n (n + a)}`. -/
 private theorem regradeTensorSummand_comp_linearDualEvaluation_f (a : ℤ) (h : a + -a = 0) :
     regradeTensorSummand (-n) n (linearDual K) K a (-a) 0 h ≫
         (linearDualEvaluation K).f ((embeddingUpIntDownIntSub (-n + n)).f 0) ≫
@@ -216,8 +224,8 @@ private theorem regradeTensorSummand_comp_linearDualEvaluation_f (a : ℤ) (h : 
   congr 1
   exact ιTensorObj_linearDualEvaluation_f_singleObjXIsoOfEq_hom K _ _ _ _ (by simp)
 
-/-- The evaluation of the regrading of `K` is `(-1)^n` times the regrading of the evaluation of
-`K`, read through the comparisons of duals and of tensor products. -/
+/-- The evaluation of the regrading of {lean}`K` is $`(-1)^n` times the regrading of the evaluation
+of {lean}`K`, read through the comparisons of duals and of tensor products. -/
 private theorem regradeLinearDualIso_hom_whiskerRight_comp_regradeTensorHom_comp :
     (K.regradeLinearDualIso n).hom ▷ (K.restriction (embeddingUpIntDownIntSub n)) ≫
         regradeTensorHom (-n) n (linearDual K) K ≫
@@ -265,12 +273,13 @@ private theorem regradeLinearDualIso_hom_whiskerRight_comp_regradeTensorHom_comp
     HomologicalComplex.singleObjXSelf_inv_apply, CochainComplex.linearDualXEquiv_apply,
     TauCeti.cochainToTensorUnitLinearEquiv_apply]
 
-/-- **The evaluations of the two gradings differ by `(-1)^n`.** The regrading by `-n + n` of the
-evaluation `K∨ ⊗ K ⟶ R[0]` of a chain complex `K` is `(-1)^n` times the evaluation of the
-regrading `C^k = K_(n-k)` of `K`, read through the comparison `ChainComplex.regradeTensorIso` of
-the tensor product of the regradings of `K∨` by `-n` and of `K` by `n` with the regrading of
-`K∨ ⊗ K`, and the comparison `ChainComplex.regradeLinearDualIso` of the regrading of `K∨` by `-n`
-with the dual of `C`. -/
+/-- *The evaluations of the two gradings differ by $`(-1)^n`.* The regrading by $`-n + n` of the
+evaluation $`K\lor \otimes K \longrightarrow R[0]` of a chain complex {lean}`K` is $`(-1)^n` times
+the evaluation of the regrading $`C^k = K_{n-k}` of {lean}`K`, read through the comparison
+{name}`ChainComplex.regradeTensorIso` of the tensor product of the regradings of $`K\lor` by $`-n`
+and of {lean}`K` by {lean}`n` with the regrading of $`K\lor \otimes K`, and the comparison
+{name}`ChainComplex.regradeLinearDualIso` of the regrading of $`K\lor` by $`-n` with the dual of
+$`C`. -/
 theorem restrictionMap_linearDualEvaluation :
     restrictionMap (linearDualEvaluation K) (embeddingUpIntDownIntSub (-n + n)) =
       (regradeTensorIso (-n) n (linearDual K) K).inv ≫

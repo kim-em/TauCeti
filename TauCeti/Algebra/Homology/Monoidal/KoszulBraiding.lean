@@ -8,29 +8,33 @@ module
 public import TauCeti.Algebra.Homology.Monoidal.Cup
 public import TauCeti.Algebra.Homology.Monoidal.Tensor.Cochain
 public import TauCeti.Algebra.Homology.Monoidal.Tensor.Symmetry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Koszul interchange of cup products
 
-For nonnegative chain complexes `A` and `B` in a braided preadditive monoidal category, the
-signed interchange `HomologicalComplex.tensorBraiding A B : A ⊗ B ≅ B ⊗ A` is, on the summand of
-bidegree `(p, q)`, the coefficient braiding multiplied by the Koszul sign `(-1)^(p*q)`
-(`HomologicalComplex.ιTensorObj_tensorBraiding_hom_f` with `ComplexShape.σ_down_ℕ`). This file
-computes how it acts on cup products of cochains and on cohomology, building on the chain-level
-tensor-cochain interchange `ChainComplex.tensorBraiding_hom_f_comp_tensorCochain`.
+For nonnegative chain complexes $`A` and $`B` in a braided preadditive monoidal category, the signed
+interchange {name}`HomologicalComplex.tensorBraiding` $`A` $`B` $`: A \otimes B \cong B \otimes A`
+is, on the summand of bidegree $`(p, q)`, the coefficient braiding multiplied by the Koszul sign
+$`(-1)^{p\cdot q}` ({name}`HomologicalComplex.ιTensorObj_tensorBraiding_hom_f` with
+{name}`ComplexShape.σ_down_ℕ`). This file computes how it acts on cup products of cochains and on
+cohomology, building on the chain-level tensor-cochain interchange
+{name}`ChainComplex.tensorBraiding_hom_f_comp_tensorCochain`.
 
 The cup formulas give signed interchange along a transposed diagonal, with the braided coefficient
 pairing. No commutativity is asserted for the Alexander–Whitney diagonal itself.
 
 ## Main results
 
-* `ChainComplex.cupCochain_tensorBraiding_hom`: signed cup-cochain interchange.
-* `ChainComplex.cup_tensorBraiding_hom`: signed interchange on cohomology.
+* {forward}`ChainComplex.cupCochain_tensorBraiding_hom`: signed cup-cochain interchange.
+* {forward}`ChainComplex.cup_tensorBraiding_hom`: signed interchange on cohomology.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.2, for the graded-commutativity sign.
-* C. Weibel, *An Introduction to Homological Algebra*, Section 2.7, for tensor complexes.
+* A. Hatcher, _Algebraic Topology_, Section 3.2, for the graded-commutativity sign.
+* C. Weibel, _An Introduction to Homological Algebra_, Section 2.7, for tensor complexes.
 -/
 
 public section

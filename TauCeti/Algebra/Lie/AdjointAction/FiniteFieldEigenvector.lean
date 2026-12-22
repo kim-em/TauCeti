@@ -8,31 +8,35 @@ module
 public import Mathlib.FieldTheory.Finite.Basic
 import TauCeti.Algebra.Lie.AdjointAction.Frobenius
 import TauCeti.FieldTheory.Finite.ProdXSubC
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eigenvectors of an inner derivation with eigenvalues in a finite field
 
-Let `K` be a finite field with `q` elements and `ι : K →+* D` a ring map into a ring `D`. Let
-`u ∈ D` commute with the image of `ι` and satisfy `u ^ q = u`. In the characteristic `p` of `K`,
-the inner derivation `δ = ad u` satisfies `δ ^ q = ad (u ^ q) = δ`
-(`TauCeti.LieAlgebra.ad_pow_expChar_pow`), and `δ` commutes with left multiplication by the
-image of `ι`. The factorization `X ^ q - X = ∏ c : K, (X - c)`
-(`TauCeti.FiniteField.prod_X_sub_C_eq_X_pow_card_sub_X`) then shows: if `u` is not central,
-then some `δ - ι c` with `c ≠ 0` has a nonzero kernel vector `y`, that is,
-`u * y - y * u = ι c * y`.
+Let $`K` be a finite field with $`q` elements and $`\iota`, from $`K`, a ring map into a ring $`D`.
+Let $`u \in D` commute with the image of $`\iota` and satisfy $`u^q = u`. In the characteristic $`p`
+of $`K`, the inner derivation $`\delta = ad u` satisfies $`\delta^q = ad (u^q) = \delta`
+({name}`TauCeti.LieAlgebra.ad_pow_expChar_pow`), and $`\delta` commutes with left multiplication by
+the image of $`\iota`. The factorization $`X^q - X = \prod_{c \in K} (X - c)`
+({name}`TauCeti.FiniteField.prod_X_sub_C_eq_X_pow_card_sub_X`) then shows: if $`u` is not central,
+then some $`\delta - \iota c` with $`c \ne 0` has a nonzero kernel vector $`y`, that is,
+$`u \cdot y - y \cdot u = \iota(c) \cdot y`.
 
-This is step 4 of Herstein's proof that a domain with periodic commutators is commutative, the
-case to which Herstein's commutator theorem for rings (`TauCeti.mul_comm_of_commutator_pow_eq_self`)
+This is step 4 of Herstein's proof that a domain with periodic commutators is commutative, the case
+to which Herstein's commutator theorem for rings
+({name (scope := "TauCeti.RingTheory.Commutativity.PeriodicCommutator")}`TauCeti.mul_comm_of_commutator_pow_eq_self`)
 reduces.
 
 ## Main statements
 
-* `TauCeti.exists_ne_zero_mul_sub_mul_eq_mul`: the eigenvector `y ≠ 0` with eigenvalue `ι c`,
-  `c ≠ 0`.
+* {forward}`TauCeti.exists_ne_zero_mul_sub_mul_eq_mul`: the eigenvector $`y \ne 0` with eigenvalue
+  $`\iota c`, $`c \ne 0`.
 
 ## References
 
-* I. N. Herstein, A condition for the commutativity of rings, *Canad. J. Math.* 9 (1957),
+* I. N. Herstein, A condition for the commutativity of rings, _Canad. J. Math._ 9 (1957),
   583–586: Theorem 1.
 -/
 
@@ -43,9 +47,10 @@ open Polynomial
 namespace TauCeti
 
 attribute [local instance] LieRing.ofAssociativeRing in
-/-- Let `K` be a field with `q = Nat.card K` and `ι : K →+* D` a ring map whose image commutes
-with `u`. If `u ^ q = u` and `u` is not central (so `K` is finite), then the inner derivation
-`y ↦ u * y - y * u` has an eigenvector `y ≠ 0` with an eigenvalue `ι c`, `c ≠ 0`. -/
+/-- Let {lean}`K` be a field with {forward_lean}`q = Nat.card K` and {lean}`ι : K →+* D` a ring map
+whose image commutes with {lean}`u`. If $`u^q = u` and {lean}`u` is not central (so {lean}`K` is
+finite), then the inner derivation $`y \mapsto u \cdot y - y \cdot u` has an eigenvector $`y \ne 0`
+with an eigenvalue $`\iota c`, $`c \ne 0`. -/
 theorem exists_ne_zero_mul_sub_mul_eq_mul {D K : Type*} [Ring D] [Field K]
     (ι : K →+* D) {u : D} (hu : ∀ k, Commute (ι k) u) (hq : u ^ Nat.card K = u)
     (hx : ∃ x, u * x ≠ x * u) :

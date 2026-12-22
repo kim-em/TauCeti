@@ -9,60 +9,65 @@ public import Mathlib.Algebra.Homology.ShortComplex.Exact
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.CategoryTheory.Linear.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splittings and their canonical biproduct comparisons
 
-For a split short complex `X₁ ⟶ X₂ ⟶ X₃` with retraction `r` and section `s`, a morphism out of
-`X₂` which vanishes on `X₁` factors through the projection `g` via the section `s`, and dually a
-morphism into `X₂` which vanishes after `g` factors through the inclusion `f` via the retraction
-`r`. Both factorizations follow from the splitting identity `r ≫ f + g ≫ s = 𝟙 X₂`.
-The canonical biproduct comparison sends the inclusion `f` to `biprod.inl`.
+For a split short complex $`X_1 \longrightarrow X_2 \longrightarrow X_3` with retraction $`r` and
+section $`s`, a morphism out of $`X_2` which vanishes on $`X_1` factors through the projection $`g`
+via the section $`s`, and dually a morphism into $`X_2` which vanishes after $`g` factors through
+the inclusion $`f` via the retraction $`r`. Both factorizations follow from the splitting identity
+$`r \gg f + g \gg s = 𝟙 X_2`. The canonical biproduct comparison sends the inclusion $`f` to
+{name (full := CategoryTheory.Limits.biprod.inl)}`biprod.inl`.
 
-In an `R`-linear category, if a scalar `a` kills both outer terms, the splitting identity gives
-`a • 𝟙 X₂ = 0`. Conversely, if `a` kills the middle term, the identities `f ≫ r = 𝟙 X₁` and
-`s ≫ g = 𝟙 X₃` show that it kills both outer terms. This equivalence applies to natural and
+In an $`R`-linear category, if a scalar $`a` kills both outer terms, the splitting identity gives
+$`a \cdot 𝟙 X_2 = 0`. Conversely, if $`a` kills the middle term, the identities $`f \gg r = 𝟙 X_1`
+and $`s \gg g = 𝟙 X_3` show that it kills both outer terms. This equivalence applies to natural and
 integer multiples in any preadditive category.
 
 For a split short complex of homological complexes, the homology of the outer terms is a retract
 of that of the middle term, so the outer terms are exact wherever the middle term is (assuming
 only that the relevant outer homology exists).
 
-Gaussian elimination produces splittings. If a morphism `φ` out of a biproduct `P ⊞ Q` restricts
-to an isomorphism on `P`, then `φ` is a split epimorphism whose kernel is `Q`; dually, if a
-morphism into `P ⊞ Q` has an isomorphism as its component in `Q`, then it is a split monomorphism
-whose cokernel is `P`. For complexes, the mapping cones of such maps are then homotopy equivalent
-to `Q` shifted by one and to `P` (see `TauCeti.Algebra.Homology.HomotopyCategory.MappingCone` and
-`TauCeti.Algebra.Homology.HomotopyCofiber`).
+Gaussian elimination produces splittings. If a morphism $`\varphi` out of a biproduct
+$`P \boxplus Q` restricts to an isomorphism on $`P`, then $`\varphi` is a split epimorphism whose
+kernel is $`Q`; dually, if a morphism into $`P \boxplus Q` has an isomorphism as its component in
+$`Q`, then it is a split monomorphism whose cokernel is $`P`. For complexes, the mapping cones of
+such maps are then homotopy equivalent to $`Q` shifted by one and to $`P` (see
+{module -checked}`TauCeti.Algebra.Homology.HomotopyCategory.MappingCone` and
+{module -checked}`TauCeti.Algebra.Homology.HomotopyCofiber`).
 
 ## Main results
 
-* `CategoryTheory.ShortComplex.Splitting.binaryBicone`,
-  `CategoryTheory.ShortComplex.Splitting.isBilimitBinaryBicone` and
-  `CategoryTheory.ShortComplex.Splitting.isLimitBinaryFan`: the middle term of a split short
-  complex is a binary biproduct, in particular a binary product, of the outer terms.
-* `CategoryTheory.ShortComplex.Splitting.f_isoBinaryBiproduct_hom`: the inclusion under the
+* {forward}`CategoryTheory.ShortComplex.Splitting.binaryBicone`,
+  {forward}`CategoryTheory.ShortComplex.Splitting.isBilimitBinaryBicone` and
+  {forward}`CategoryTheory.ShortComplex.Splitting.isLimitBinaryFan`: the middle term of a split
+  short complex is a binary biproduct, in particular a binary product, of the outer terms.
+* {forward}`CategoryTheory.ShortComplex.Splitting.f_isoBinaryBiproduct_hom`: the inclusion under the
   canonical biproduct comparison.
-* `CategoryTheory.ShortComplex.Splitting.ofIsIsoInlComp` and
-  `CategoryTheory.ShortComplex.Splitting.ofIsIsoCompSnd`: Gaussian elimination, the splittings of
-  a morphism out of, respectively into, a biproduct with an invertible component.
-* `CategoryTheory.ShortComplex.Splitting.g_s_comp_eq_of_f_comp_eq_zero`: if `S.f ≫ k = 0`, then
-  `S.g ≫ s.s ≫ k = k`.
-* `CategoryTheory.ShortComplex.Splitting.comp_r_f_eq_of_comp_g_eq_zero`: if `k ≫ S.g = 0`, then
-  `k ≫ s.r ≫ S.f = k`.
-* `CategoryTheory.ShortComplex.Splitting.smul_id_X₂_eq_zero_iff`: in an `R`-linear category, a
-  scalar kills the middle term if and only if it kills both outer terms.
-* `CategoryTheory.ShortComplex.Splitting.comp_s_hom_comp_g_hom_of_comp_f_hom_eq_zero`: a linear
-  map out of the middle module that vanishes on the first factors through the projection.
-* `CategoryTheory.ShortComplex.Splitting.exactAt_X₁`,
-  `CategoryTheory.ShortComplex.Splitting.exactAt_X₃`,
-  `CategoryTheory.ShortComplex.Splitting.acyclic_X₁` and
-  `CategoryTheory.ShortComplex.Splitting.acyclic_X₃`: the outer terms of a split short complex of
-  homological complexes are exact (or acyclic) when the middle term is.
+* {forward}`CategoryTheory.ShortComplex.Splitting.ofIsIsoInlComp` and
+  {forward}`CategoryTheory.ShortComplex.Splitting.ofIsIsoCompSnd`: Gaussian elimination, the
+  splittings of a morphism out of, respectively into, a biproduct with an invertible component.
+* {forward}`CategoryTheory.ShortComplex.Splitting.g_s_comp_eq_of_f_comp_eq_zero`: if
+  $`S_f \gg k = 0`, then $`S_g \gg s_s \gg k = k`.
+* {forward}`CategoryTheory.ShortComplex.Splitting.comp_r_f_eq_of_comp_g_eq_zero`: if
+  $`k \gg S_g = 0`, then $`k \gg s_r \gg S_f = k`.
+* {forward}`CategoryTheory.ShortComplex.Splitting.smul_id_X₂_eq_zero_iff`: in an $`R`-linear
+  category, a scalar kills the middle term if and only if it kills both outer terms.
+* {forward}`CategoryTheory.ShortComplex.Splitting.comp_s_hom_comp_g_hom_of_comp_f_hom_eq_zero`: a
+  linear map out of the middle module that vanishes on the first factors through the projection.
+* {forward}`CategoryTheory.ShortComplex.Splitting.exactAt_X₁`,
+  {forward}`CategoryTheory.ShortComplex.Splitting.exactAt_X₃`,
+  {forward}`CategoryTheory.ShortComplex.Splitting.acyclic_X₁` and
+  {forward}`CategoryTheory.ShortComplex.Splitting.acyclic_X₃`: the outer terms of a split short
+  complex of homological complexes are exact (or acyclic) when the middle term is.
 
 ## References
 
-* D. Bar-Natan, *Fast Khovanov homology computations*, J. Knot Theory Ramifications 16 (2007),
+* D. Bar-Natan, _Fast Khovanov homology computations_, J. Knot Theory Ramifications 16 (2007),
   243--255, Lemma 4.2 (Gaussian elimination).
 
 ## Implementation notes
@@ -96,9 +101,9 @@ theorem comp_r_f_eq_of_comp_g_eq_zero (s : S.Splitting) {Y : C} (k : Y ⟶ S.X�
     (hk : k ≫ S.g = 0) : k ≫ s.r ≫ S.f = k := by
   simp [s.r_f, reassoc_of% hk]
 
-/-- In an `R`-linear category, a scalar kills the middle term of a split short complex if and only
-if it kills both outer terms. In particular, this applies to natural and integer multiples in any
-preadditive category. -/
+/-- In an {lean}`R`-linear category, a scalar kills the middle term of a split short complex if and
+only if it kills both outer terms. In particular, this applies to natural and integer multiples in
+any preadditive category. -/
 theorem smul_id_X₂_eq_zero_iff {R : Type*} [Semiring R] [Linear R C] (s : S.Splitting) {r : R} :
     r • 𝟙 S.X₂ = 0 ↔ r • 𝟙 S.X₁ = 0 ∧ r • 𝟙 S.X₃ = 0 := by
   refine ⟨fun h ↦ ⟨?_, ?_⟩, fun ⟨h₁, h₃⟩ ↦ ?_⟩
@@ -110,8 +115,9 @@ theorem smul_id_X₂_eq_zero_iff {R : Type*} [Semiring R] [Linear R C] (s : S.Sp
           simp [← s.id]
       _ = 0 := by simp [h₁, h₃]
 
-/-- The binary bicone of a split short complex: `S.X₂` with the inclusions `S.f`, `s.s` and the
-projections `s.r`, `S.g`. It is exposed so that its `simps` lemmas are definitional. -/
+/-- The binary bicone of a split short complex: {lean}`S.X₂` with the inclusions {lean}`S.f`,
+{lean}`s.s` and the projections {lean}`s.r`, {lean}`S.g`. It is exposed so that its {attr}`simps`
+lemmas are definitional. -/
 @[expose, simps]
 def binaryBicone (s : S.Splitting) : BinaryBicone S.X₁ S.X₃ where
   pt := S.X₂
@@ -124,13 +130,14 @@ def binaryBicone (s : S.Splitting) : BinaryBicone S.X₁ S.X₃ where
   inr_fst := s.s_r
   inr_snd := s.s_g
 
-/-- The bicone of a splitting is a binary bilimit: `S.X₂` is a biproduct of `S.X₁` and `S.X₃`
-through `S.f`, `s.s`, `s.r` and `S.g`, because `s.r ≫ S.f + S.g ≫ s.s = 𝟙 S.X₂`. -/
+/-- The bicone of a splitting is a binary bilimit: {lean}`S.X₂` is a biproduct of {lean}`S.X₁` and
+{lean}`S.X₃` through {lean}`S.f`, {lean}`s.s`, {lean}`s.r` and {lean}`S.g`, because
+{lean}`s.r ≫ S.f + S.g ≫ s.s = 𝟙 S.X₂`. -/
 def isBilimitBinaryBicone (s : S.Splitting) : s.binaryBicone.IsBilimit :=
   isBinaryBilimitOfTotal _ s.id
 
-/-- The middle term of a split short complex, with the projections `s.r` and `S.g`, is a binary
-product of the outer terms. -/
+/-- The middle term of a split short complex, with the projections {lean}`s.r` and {lean}`S.g`, is a
+binary product of the outer terms. -/
 def isLimitBinaryFan (s : S.Splitting) : IsLimit (BinaryFan.mk s.r S.g) :=
   s.isBilimitBinaryBicone.isLimit
 
@@ -152,10 +159,10 @@ private theorem snd_comp_eq_of_comp_snd_eq_id (k : Q ⟶ c.pt) (hk : k ≫ c.snd
   calc c.snd ≫ k = c.snd ≫ k ≫ (c.fst ≫ c.inl + c.snd ≫ c.inr) := by rw [hc, Category.comp_id]
     _ = _ := by simp [Preadditive.comp_add, reassoc_of% hk]
 
-/-- **Gaussian elimination on the source.** Let `c` exhibit `c.pt` as a biproduct of `P` and `Q`,
-and let `φ : c.pt ⟶ X` restrict to an isomorphism `c.inl ≫ φ` on `P`. Then `φ` is a split
-epimorphism, with section `inv (c.inl ≫ φ) ≫ c.inl`, and its kernel is `Q`, included by `c.inr`
-corrected along `P`. -/
+/-- *Gaussian elimination on the source.* Let {lean}`c` exhibit {lean}`c.pt` as a biproduct of
+{lean}`P` and {lean}`Q`, and let {lean}`φ : c.pt ⟶ X` restrict to an isomorphism {lean}`c.inl ≫ φ`
+on {lean}`P`. Then {lean}`φ` is a split epimorphism, with section {lean}`inv (c.inl ≫ φ) ≫ c.inl`,
+and its kernel is {lean}`Q`, included by {lean}`c.inr` corrected along {lean}`P`. -/
 noncomputable def ofIsIsoInlComp (φ : c.pt ⟶ X) [IsIso (c.inl ≫ φ)] :
     (ShortComplex.mk (c.inr - c.inr ≫ φ ≫ inv (c.inl ≫ φ) ≫ c.inl) φ
       (by simp)).Splitting where
@@ -170,22 +177,24 @@ noncomputable def ofIsIsoInlComp (φ : c.pt ⟶ X) [IsIso (c.inl ≫ φ)] :
     simp only [Preadditive.comp_sub, ← hc, ← sub_eq_iff_eq_add.mpr h, Category.assoc]
     abel
 
-/-- The retraction of `ofIsIsoInlComp` is the projection onto `Q`. -/
+/-- The retraction of {name}`ofIsIsoInlComp` is the projection onto {lean}`Q`. -/
 @[simp]
 theorem ofIsIsoInlComp_r (φ : c.pt ⟶ X) [IsIso (c.inl ≫ φ)] :
     (ofIsIsoInlComp c hc φ).r = c.snd :=
   (rfl)
 
-/-- The section of `ofIsIsoInlComp` is the inverse of `c.inl ≫ φ` followed by `c.inl`. -/
+/-- The section of {name}`ofIsIsoInlComp` is the inverse of {lean}`c.inl ≫ φ` followed by
+{lean}`c.inl`. -/
 @[simp]
 theorem ofIsIsoInlComp_s (φ : c.pt ⟶ X) [IsIso (c.inl ≫ φ)] :
     (ofIsIsoInlComp c hc φ).s = inv (c.inl ≫ φ) ≫ c.inl :=
   (rfl)
 
-/-- **Gaussian elimination on the target.** Let `c` exhibit `c.pt` as a biproduct of `P` and `Q`,
-and let `φ : X ⟶ c.pt` have an isomorphism `φ ≫ c.snd` as its component in `Q`. Then `φ` is a
-split monomorphism, with retraction `c.snd ≫ inv (φ ≫ c.snd)`, and its cokernel is `P`, projected
-to by `c.fst` corrected along `Q`. -/
+/-- *Gaussian elimination on the target.* Let {lean}`c` exhibit {lean}`c.pt` as a biproduct of
+{lean}`P` and {lean}`Q`, and let {lean}`φ : X ⟶ c.pt` have an isomorphism {lean}`φ ≫ c.snd` as its
+component in {lean}`Q`. Then {lean}`φ` is a split monomorphism, with retraction
+{lean}`c.snd ≫ inv (φ ≫ c.snd)`, and its cokernel is {lean}`P`, projected to by {lean}`c.fst`
+corrected along {lean}`Q`. -/
 noncomputable def ofIsIsoCompSnd (φ : X ⟶ c.pt) [IsIso (φ ≫ c.snd)] :
     (ShortComplex.mk φ (c.fst - c.snd ≫ inv (φ ≫ c.snd) ≫ φ ≫ c.fst)
       (by rw [Preadditive.comp_sub, ← Category.assoc φ c.snd, IsIso.hom_inv_id_assoc,
@@ -203,14 +212,14 @@ noncomputable def ofIsIsoCompSnd (φ : X ⟶ c.pt) [IsIso (φ ≫ c.snd)] :
     simp only [Preadditive.sub_comp, ← hc, ← sub_eq_iff_eq_add'.mpr h, Category.assoc]
     abel
 
-/-- The retraction of `ofIsIsoCompSnd` is the projection onto `Q` followed by the inverse of
-`φ ≫ c.snd`. -/
+/-- The retraction of {name}`ofIsIsoCompSnd` is the projection onto {lean}`Q` followed by the
+inverse of {lean}`φ ≫ c.snd`. -/
 @[simp]
 theorem ofIsIsoCompSnd_r (φ : X ⟶ c.pt) [IsIso (φ ≫ c.snd)] :
     (ofIsIsoCompSnd c hc φ).r = c.snd ≫ inv (φ ≫ c.snd) :=
   (rfl)
 
-/-- The section of `ofIsIsoCompSnd` is the inclusion of `P`. -/
+/-- The section of {name}`ofIsIsoCompSnd` is the inclusion of {lean}`P`. -/
 @[simp]
 theorem ofIsIsoCompSnd_s (φ : X ⟶ c.pt) [IsIso (φ ≫ c.snd)] :
     (ofIsIsoCompSnd c hc φ).s = c.inl :=

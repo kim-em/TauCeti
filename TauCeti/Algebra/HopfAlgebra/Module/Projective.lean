@@ -8,36 +8,40 @@ module
 public import TauCeti.Algebra.Bialgebra.Module.Finsupp
 public import TauCeti.Algebra.HopfAlgebra.Module.Regular
 public import Mathlib.LinearAlgebra.TensorProduct.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products with projective modules over a Hopf algebra
 
-Let `H` be a Hopf algebra over a commutative semiring `R`. The coproduct tensor product `H ⊗ M`
-of the regular module with an `H`-module `M` is isomorphic to `H ⊗[R] M` with `H` acting on the
-left factor alone (`TauCeti.BialgebraModule.regularTensorEquiv`), and for a bijective antipode
-so is `M ⊗ H` (`TauCeti.BialgebraModule.tensorRegularEquiv`). So the coproduct tensor product of
-the regular module with a module that is projective over `R` is a projective `H`-module.
+Let $`H` be a Hopf algebra over a commutative semiring $`R`. The coproduct tensor product
+$`H \otimes M` of the regular module with an $`H`-module $`M` is isomorphic to $`H \otimes_{R} M`
+with $`H` acting on the left factor alone ({name}`TauCeti.BialgebraModule.regularTensorEquiv`), and
+for a bijective antipode so is $`M \otimes H` ({name}`TauCeti.BialgebraModule.tensorRegularEquiv`).
+So the coproduct tensor product of the regular module with a module that is projective over $`R` is
+a projective $`H`-module.
 
-Distributing over free modules and passing to retracts gives the main results: `P ⊗ M` is
-projective whenever `P` is a projective `H`-module and `M` is projective over `R`
-(`TauCeti.BialgebraModule.projective_tensor_left`), and, for a bijective antipode, so is
-`M ⊗ P` (`TauCeti.BialgebraModule.projective_tensor_right`). Over a field every module
-is projective over `R`, so the projective modules are closed under tensoring with arbitrary
-modules on the right, and, for a bijective antipode, on the left as well. This is what makes
-the maps factoring through projective modules a tensor ideal of the category of all modules,
-the starting point of the stable category of a finite-dimensional Hopf algebra.
+Distributing over free modules and passing to retracts gives the main results: $`P \otimes M` is
+projective whenever $`P` is a projective $`H`-module and $`M` is projective over $`R`
+({forward}`TauCeti.BialgebraModule.projective_tensor_left`), and, for a bijective antipode, so is
+$`M \otimes P` ({forward}`TauCeti.BialgebraModule.projective_tensor_right`). Over a field every
+module is projective over $`R`, so the projective modules are closed under tensoring with arbitrary
+modules on the right, and, for a bijective antipode, on the left as well. This is what makes the
+maps factoring through projective modules a tensor ideal of the category of all modules, the
+starting point of the stable category of a finite-dimensional Hopf algebra.
 
 ## Main declarations
 
-* `TauCeti.BialgebraModule.projective_tensor_left`,
-  `TauCeti.BialgebraModule.projective_tensor_right`: tensoring a projective module with a module
-  projective over `R` on either side gives a projective module.
+* {forward}`TauCeti.BialgebraModule.projective_tensor_left`,
+  {forward}`TauCeti.BialgebraModule.projective_tensor_right`: tensoring a projective module with a
+  module projective over $`R` on either side gives a projective module.
 
 ## References
 
-* M. Khovanov, *Hopfological algebra and categorification at a root of unity: the first steps*,
+* M. Khovanov, _Hopfological algebra and categorification at a root of unity: the first steps_,
   J. Knot Theory Ramifications 25 (2016), Proposition 2.
-* Y. Qi, *Hopfological algebra*, Compos. Math. 150 (2014), Lemma 2.3.
+* Y. Qi, _Hopfological algebra_, Compos. Math. 150 (2014), Lemma 2.3.
 -/
 
 public noncomputable section
@@ -54,8 +58,8 @@ section Projective
 
 variable {P : Type*} [AddCommMonoid P] [Module R P] [Module H P] [IsScalarTower R H P]
 
-/-- The coproduct tensor product `P ⊗ M` of a projective module `P` with a module `M` that is
-projective over the base is projective. -/
+/-- The coproduct tensor product $`P \otimes M` of a projective module {lean}`P` with a module
+{lean}`M` that is projective over the base is projective. -/
 instance projective_tensor_left [Module.Projective H P] [Module.Projective R M] :
     Module.Projective H (Tensor R H P M) := by
   classical
@@ -71,8 +75,8 @@ instance projective_tensor_left [Module.Projective H P] [Module.Projective R M] 
   rw [← tensorMap_comp, hs, LinearMap.id_comp, tensorMap_id]
 
 variable (R H M P) in
-/-- For a bijective antipode, the coproduct tensor product `M ⊗ P` of a module `M` that is
-projective over the base with a projective module `P` is projective. -/
+/-- For a bijective antipode, the coproduct tensor product $`M \otimes P` of a module {lean}`M` that
+is projective over the base with a projective module {lean}`P` is projective. -/
 theorem projective_tensor_right (hS : Function.Bijective (antipode R : H →ₗ[R] H))
     [Module.Projective H P] [Module.Projective R M] :
     Module.Projective H (Tensor R H M P) := by

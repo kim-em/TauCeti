@@ -7,22 +7,25 @@ module
 public import Mathlib.RingTheory.Regular.IsSMulRegular
 
 public import TauCeti.Algebra.Homology.ModuleCat.Decalage.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition of principal décalage
 
-For scalars `f` and `g` acting injectively on each term of a cochain complex `C`,
-`CochainComplex.principalDecalageMulIso` identifies the successive principal décalage
-`E_g(E_f(C))` with `E_{f * g}(C)`. Both have the same underlying elements and divide
-the differential by `f * g`. The comparison commutes with cochain maps by
-`CochainComplex.principalDecalageMulIso_hom_naturality`.
+For scalars $`f` and $`g` acting injectively on each term of a cochain complex $`C`,
+{forward}`CochainComplex.principalDecalageMulIso` identifies the successive principal décalage
+$`E_g(E_f(C))` with $`E_{f \cdot g}(C)`. Both have the same underlying elements and divide
+the differential by $`f \cdot g`. The comparison commutes with cochain maps by
+{forward}`CochainComplex.principalDecalageMulIso_hom_naturality`.
 
 This comparison is the local calculation for composing décalage along invertible ideals
-(Bhatt–Morrow–Scholze, *Integral `p`-adic Hodge theory*, Lemma 6.11).
-In degree `n`, `mem_decalageSubmodule_principalDecalage_iff` says that the divided differential
-is divisible by `g` in `E_f(C)` exactly when the original differential is divisible by
-`f * g` in `C`. For this test, `g` need only act injectively on the image of the differential
-out of degree `n + 1`.
+(Bhatt–Morrow–Scholze, _Integral $`p`-adic Hodge theory_, Lemma 6.11). In degree $`n`,
+{forward (full := CochainComplex.mem_decalageSubmodule_principalDecalage_iff)}`mem_decalageSubmodule_principalDecalage_iff`
+says that the divided differential is divisible by $`g` in $`E_f(C)` exactly when the original
+differential is divisible by $`f \cdot g` in $`C`. For this test, $`g` need only act injectively on
+the image of the differential out of degree $`n + 1`.
 -/
 
 public section
@@ -38,9 +41,10 @@ variable {R : Type u} [CommRing R] (C : CochainComplex (ModuleCat.{v} R) ℤ) (f
 variable (hf : ∀ n, IsSMulRegular (C.X n) f) (hg : ∀ n, IsSMulRegular (C.X n) g)
 
 variable {C f g} in
-/-- The divided differential of `x` is divisible by `g` in `E_f(C)` exactly when the
-differential of `x.val` is divisible by `f * g` in `C`. In degree `n` this only requires `g`
-to act injectively on the image of the differential out of degree `n + 1`. -/
+/-- The divided differential of {lean}`x` is divisible by {lean}`g` in $`E_f(C)` exactly when the
+differential of {lean}`x.val` is divisible by $`f \cdot g` in {lean}`C`. In degree {lean}`n` this
+only requires {lean}`g` to act injectively on the image of the differential out of degree $`n + 1`.
+-/
 @[simp]
 lemma mem_decalageSubmodule_principalDecalage_iff {n : ℤ} {x : C.decalageSubmodule f n}
     (hg₂ : IsSMulRegular (LinearMap.range (C.d (n + 1) (n + 1 + 1)).hom) g) :
@@ -62,9 +66,9 @@ lemma mem_decalageSubmodule_principalDecalage_iff {n : ℤ} {x : C.decalageSubmo
       rw [← map_smul, ← hδ, d_principalDecalageD]
     exact ⟨⟨y, C.mem_decalageSubmodule_of_d_eq_zero f hyCycle⟩, Subtype.ext hδ.symm⟩
 
-/-- The isomorphism from the nested divisibility submodule of `E_f(C)` for `g` to the
-divisibility submodule of `C` for `f * g` in degree `n`, preserving the underlying
-element of `C.X n`. -/
+/-- The isomorphism from the nested divisibility submodule of $`E_f(C)` for {lean}`g` to the
+divisibility submodule of {lean}`C` for $`f \cdot g` in degree {lean}`n`, preserving the underlying
+element of {lean}`C.X n`. -/
 private noncomputable def principalDecalageMulComponent (n : ℤ)
     (hg₂ : IsSMulRegular (LinearMap.range (C.d (n + 1) (n + 1 + 1)).hom) g) :
     ModuleCat.of R ((C.principalDecalage f hf).decalageSubmodule g n) ≅
@@ -83,7 +87,7 @@ private noncomputable def principalDecalageMulComponent (n : ℤ)
     exact mem_decalageSubmodule_principalDecalage_iff hf hg₂
   exact ((LinearEquiv.ofEq _ _ hcomap).trans (Submodule.comapSubtypeEquivOfLe hle)).toModuleIso
 
-/-- The degreewise comparison retains the underlying element of `C.X n`. -/
+/-- The degreewise comparison retains the underlying element of {lean}`C.X n`. -/
 private lemma principalDecalageMulComponent_hom_apply (n : ℤ)
     (hg₂ : IsSMulRegular (LinearMap.range (C.d (n + 1) (n + 1 + 1)).hom) g)
     (x : (C.principalDecalage f hf).decalageSubmodule g n) :
@@ -114,7 +118,7 @@ noncomputable def principalDecalageMulIso :
     simpa only [mul_smul] using h.symm
 
 -- Avoid indexing the application lemmas on the coercions from the bundled degree terms.
-/-- The forward comparison preserves the underlying element of `C.X n`. -/
+/-- The forward comparison preserves the underlying element of {lean}`C.X n`. -/
 @[simp]
 lemma principalDecalageMulIso_hom_f_apply (n : ℤ)
     (x : (C.principalDecalage f hf).decalageSubmodule g n) :
@@ -123,7 +127,7 @@ lemma principalDecalageMulIso_hom_f_apply (n : ℤ)
   simp (config := { index := false }) only [principalDecalageMulIso,
     HomologicalComplex.Hom.isoOfComponents_hom_f, principalDecalageMulComponent_hom_apply]
 
-/-- The inverse comparison preserves the underlying element of `C.X n`. -/
+/-- The inverse comparison preserves the underlying element of {lean}`C.X n`. -/
 @[simp]
 lemma principalDecalageMulIso_inv_f_apply (n : ℤ) (x : C.decalageSubmodule (f * g) n) :
     (DFunLike.coe (F := no_index _) (α := no_index _)

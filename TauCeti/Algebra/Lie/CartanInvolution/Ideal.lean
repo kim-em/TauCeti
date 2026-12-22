@@ -11,51 +11,59 @@ public import TauCeti.Algebra.Lie.Submodule.DirectSum
 public import Mathlib.Algebra.Lie.Prod
 import TauCeti.Algebra.Lie.Killing.Basic
 import TauCeti.Algebra.Lie.Subalgebra.Automorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cartan involutions and the ideals
 
-A Cartan involution `θ` of a real semisimple Lie algebra `𝔤₀` preserves every ideal: the Killing
-form `B` vanishes between two ideals with trivial intersection, while `B(x, θ x) < 0` for `x ≠ 0`,
-so a nonzero ideal meets its image under `θ`, and the ideals of `𝔤₀` form a Boolean algebra. The
-restriction of `θ` to an ideal is a Cartan involution of the ideal, because the Killing form of an
-ideal is the restriction of that of `𝔤₀`. Conversely, when `𝔤₀` is finite-dimensional,
-Cartan involutions of the summands of an internal direct sum of ideals, in particular of the simple
-ideals, assemble into a Cartan involution of `𝔤₀`. Finally `θ` is the identity on the compact
-ideal `LieAlgebra.compactIdeal`, the sum of the simple ideals on which the Killing form is negative
-definite, and the `-1`-eigenspace `𝔭` of `θ` lies in the noncompact ideal
-`LieAlgebra.noncompactIdeal`, the sum of the other simple ideals.
+A Cartan involution $`\theta` of a real semisimple Lie algebra $`\mathfrak{g}_0` preserves every
+ideal: the Killing form $`B` vanishes between two ideals with trivial intersection, while
+$`B(x, \theta x) < 0` for $`x \ne 0`, so a nonzero ideal meets its image under $`\theta`, and the
+ideals of $`\mathfrak{g}_0` form a Boolean algebra. The restriction of $`\theta` to an ideal is a
+Cartan involution of the ideal, because the Killing form of an ideal is the restriction of that of
+$`\mathfrak{g}_0`. Conversely, when $`\mathfrak{g}_0` is finite-dimensional, Cartan involutions of
+the summands of an internal direct sum of ideals, in particular of the simple ideals, assemble into
+a Cartan involution of $`\mathfrak{g}_0`. Finally $`\theta` is the identity on the compact ideal
+{name}`LieAlgebra.compactIdeal`, the sum of the simple ideals on which the Killing form is negative
+definite, and the $`-1`-eigenspace $`\mathfrak{p}` of $`\theta` lies in the noncompact ideal
+{name}`LieAlgebra.noncompactIdeal`, the sum of the other simple ideals.
 
 Simple ideals are the atoms of the lattice of Lie ideals, as in Mathlib's
-`LieAlgebra.IsSemisimple`. The general material used here lives elsewhere: the vanishing of the
-Killing form between ideals with trivial intersection (`LieIdeal.killingForm_eq_zero_of_disjoint`)
-in `TauCeti/Algebra/Lie/Killing/Basic.lean`, the compact and noncompact ideals, with their
-stability under every automorphism (`LieEquiv.map_compactIdeal`, `LieEquiv.map_noncompactIdeal`),
-in `TauCeti/Algebra/Lie/Killing/CompactIdeal.lean`, the assembly `LieEquiv.ofIsInternal` of
+{name}`LieAlgebra.IsSemisimple`. The general material used here lives elsewhere: the vanishing of
+the Killing form between ideals with trivial intersection
+({name}`LieIdeal.killingForm_eq_zero_of_disjoint`) in {module}`TauCeti.Algebra.Lie.Killing.Basic`,
+the compact and noncompact ideals, with their stability under every automorphism
+({name}`LieEquiv.map_compactIdeal`, {name}`LieEquiv.map_noncompactIdeal`), in
+{module}`TauCeti.Algebra.Lie.Killing.CompactIdeal`, the assembly {name}`LieEquiv.ofIsInternal` of
 automorphisms of the summands of an internal direct sum of Lie ideals in
-`TauCeti/Algebra/Lie/Submodule/DirectSum.lean`, and `LieAlgebra.IsSemisimple.isInternal_atoms` in
-`TauCeti/Algebra/Lie/Submodule/Decomposition.lean`.
+{module}`TauCeti.Algebra.Lie.Submodule.DirectSum`, and
+{name (scope := "TauCeti.Algebra.Lie.Submodule.Decomposition")}`LieAlgebra.IsSemisimple.isInternal_atoms`
+in {module}`TauCeti.Algebra.Lie.Submodule.Decomposition`.
 
 ## Main results
 
-* `LieEquiv.IsCartanInvolution.map_eq`: a Cartan involution preserves every ideal.
-* `LieEquiv.IsCartanInvolution.restrictIdeal`,
-  `LieEquiv.IsCartanInvolution.isCartanInvolution_restrictIdeal`: the restriction of a Cartan
-  involution to an ideal is a Cartan involution of the ideal.
-* `LieEquiv.isCartanInvolution_ofIsInternal`: Cartan involutions of the summands of an internal
-  direct sum of ideals of a finite-dimensional Lie algebra assemble into a Cartan involution.
-* `LieEquiv.IsCartanInvolution.forall_apply_eq_iff`: an ideal has negative definite Killing form
-  exactly when a Cartan involution fixes it pointwise.
-* `LieEquiv.IsCartanInvolution.apply_eq_of_mem_compactIdeal`: a Cartan involution is the identity
-  on the compact ideal.
-* `LieEquiv.IsCartanInvolution.cartanP_le_noncompactIdeal`: `𝔭` lies in the noncompact ideal.
-* `LieEquiv.not_isCartanInvolution_prodComm`: the flip of `L × L` is not a Cartan involution for
-  nontrivial `L`.
+* {forward}`LieEquiv.IsCartanInvolution.map_eq`: a Cartan involution preserves every ideal.
+* {forward}`LieEquiv.IsCartanInvolution.restrictIdeal`,
+  {forward}`LieEquiv.IsCartanInvolution.isCartanInvolution_restrictIdeal`: the restriction of a
+  Cartan involution to an ideal is a Cartan involution of the ideal.
+* {forward}`LieEquiv.isCartanInvolution_ofIsInternal`: Cartan involutions of the summands of an
+  internal direct sum of ideals of a finite-dimensional Lie algebra assemble into a Cartan
+  involution.
+* {forward}`LieEquiv.IsCartanInvolution.forall_apply_eq_iff`: an ideal has negative definite Killing
+  form exactly when a Cartan involution fixes it pointwise.
+* {forward}`LieEquiv.IsCartanInvolution.apply_eq_of_mem_compactIdeal`: a Cartan involution is the
+  identity on the compact ideal.
+* {forward}`LieEquiv.IsCartanInvolution.cartanP_le_noncompactIdeal`: $`\mathfrak{p}` lies in the
+  noncompact ideal.
+* {forward}`LieEquiv.not_isCartanInvolution_prodComm`: the flip of $`L \times L` is not a Cartan
+  involution for nontrivial $`L`.
 
 ## References
 
-* J.-H. Eschenburg, *Lecture Notes on Symmetric Spaces*, §7.
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Chapter VI, §2.
+* J.-H. Eschenburg, _Lecture Notes on Symmetric Spaces_, §7.
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, 2nd ed., Chapter VI, §2.
 -/
 
 public section
@@ -106,9 +114,9 @@ theorem apply_mem (hθ : θ.IsCartanInvolution) {I : LieIdeal K L} {x : L} (hx :
     θ x ∈ I :=
   hθ.map_eq I ▸ LieIdeal.mem_map hx
 
-/-- The restriction of a Cartan involution `θ` to a Lie ideal `I`, which `θ` preserves
-(`LieEquiv.IsCartanInvolution.apply_mem`). It is a Cartan involution of `I`
-(`LieEquiv.IsCartanInvolution.isCartanInvolution_restrictIdeal`). -/
+/-- The restriction of a Cartan involution {lean}`θ` to a Lie ideal {lean}`I`, which {lean}`θ`
+preserves ({name}`LieEquiv.IsCartanInvolution.apply_mem`). It is a Cartan involution of {lean}`I`
+({forward}`LieEquiv.IsCartanInvolution.isCartanInvolution_restrictIdeal`). -/
 def restrictIdeal (hθ : θ.IsCartanInvolution) (I : LieIdeal K L) : I ≃ₗ⁅K⁆ I :=
   θ.ofSubalgebras I.toLieSubalgebra I.toLieSubalgebra <|
     LieSubalgebra.map_eq_self_of_involutive θ hθ.involutive fun _ ↦ hθ.apply_mem
@@ -118,19 +126,19 @@ theorem coe_restrictIdeal_apply (hθ : θ.IsCartanInvolution) (I : LieIdeal K L)
     (hθ.restrictIdeal I x : L) = θ x :=
   θ.ofSubalgebras_apply I.toLieSubalgebra I.toLieSubalgebra _ x
 
-/-- The fixed subalgebra of the restriction of `θ` to `I` consists of the elements of `I` fixed
-by `θ`. -/
+/-- The fixed subalgebra of the restriction of {lean}`θ` to {lean}`I` consists of the elements of
+{lean}`I` fixed by {lean}`θ`. -/
 theorem mem_fixedSubalgebra_restrictIdeal (hθ : θ.IsCartanInvolution) {I : LieIdeal K L}
     {x : I} :
     x ∈ (hθ.restrictIdeal I).toLieHom.fixedSubalgebra ↔ (x : L) ∈ θ.toLieHom.fixedSubalgebra := by
   simp [Subtype.ext_iff]
 
-/-- The `-1`-eigenspace of the restriction of `θ` to `I` is `I ∩ 𝔭`. -/
+/-- The $`-1`-eigenspace of the restriction of {lean}`θ` to {lean}`I` is $`I \cap \mathfrak{p}`. -/
 theorem mem_cartanP_restrictIdeal (hθ : θ.IsCartanInvolution) {I : LieIdeal K L} {x : I} :
     x ∈ (hθ.restrictIdeal I).cartanP ↔ (x : L) ∈ θ.cartanP := by
   simp [mem_cartanP, Subtype.ext_iff]
 
-/-- **The restriction of a Cartan involution to a Lie ideal is a Cartan involution** of the
+/-- *The restriction of a Cartan involution to a Lie ideal is a Cartan involution* of the
 ideal. -/
 theorem isCartanInvolution_restrictIdeal (hθ : θ.IsCartanInvolution) (I : LieIdeal K L) :
     (hθ.restrictIdeal I).IsCartanInvolution := by
@@ -154,8 +162,8 @@ variable {K L ι : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [Lie
 
 /-- Cartan involutions of the summands of an internal direct sum of Lie ideals of a
 finite-dimensional Lie algebra assemble into a Cartan involution. With
-`LieAlgebra.IsSemisimple.isInternal_atoms` this applies to the simple ideals of a semisimple Lie
-algebra. -/
+{name (scope := "TauCeti.Algebra.Lie.Submodule.Decomposition")}`LieAlgebra.IsSemisimple.isInternal_atoms`
+this applies to the simple ideals of a semisimple Lie algebra. -/
 theorem isCartanInvolution_ofIsInternal [FiniteDimensional K L]
     (hθ : ∀ i, (θ i).IsCartanInvolution) : (ofIsInternal h θ).IsCartanInvolution := by
   classical
@@ -182,9 +190,10 @@ theorem isCartanInvolution_ofIsInternal [FiniteDimensional K L]
 
 end IsCartanInvolutionOfIsInternal
 
-/-! ### The flip of `L × L` -/
+/-! ### The flip of $`L \times L` -/
 
-/-- The swap of the factors of `L × L` is not a Cartan involution when `L` is nontrivial. -/
+/-- The swap of the factors of $`L \times L` is not a Cartan involution when {lean}`L` is
+nontrivial. -/
 theorem not_isCartanInvolution_prodComm {K L : Type*} [Field K] [LinearOrder K]
     [IsStrictOrderedRing K] [LieRing L] [LieAlgebra K L] [Nontrivial L] :
     ¬ (LieEquiv.prodComm (R := K) (L₁ := L) (L₂ := L)).IsCartanInvolution := by
@@ -229,7 +238,7 @@ theorem apply_eq_of_mem_compactIdeal (hθ : θ.IsCartanInvolution) {x : L}
       (hθ.forall_apply_eq_iff I).mpr hIP x hx
   exact LieHom.mem_fixedSubalgebra.mp ((LieSubalgebra.mem_toSubmodule _).mp (hle hx))
 
-/-- The `-1`-eigenspace `𝔭` of a Cartan involution lies in the noncompact ideal. -/
+/-- The $`-1`-eigenspace $`\mathfrak{p}` of a Cartan involution lies in the noncompact ideal. -/
 theorem cartanP_le_noncompactIdeal (hθ : θ.IsCartanInvolution) :
     θ.cartanP ≤ (noncompactIdeal K L).toSubmodule := by
   have := hθ.isSemisimple

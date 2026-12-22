@@ -8,75 +8,87 @@ module
 public import TauCeti.Algebra.Homology.Hypercube.Transfer
 public import TauCeti.LinearAlgebra.Graded.PiShift
 import Mathlib.Data.Finset.Grade
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gradings of hypercubes of chain complexes and of their transfer
 
-In the hypercubes of chain complexes of Manolescu and Ozsváth the vertex modules `C S` are graded
-and the arrow `D_{S,T}` is homogeneous of degree `|T \ S| - 1`: the vertex differentials lower the
-grading by one, the edge maps preserve it, the arrows along the diagonals of square faces, which
-are null-homotopies, raise it by one, and so on. When an element of `C S` of degree `p` is given
-total degree `p - |S|`, the total differential lowers the total grading by one.
+In the hypercubes of chain complexes of Manolescu and Ozsváth the vertex modules $`C(S)` are graded
+and the arrow $`D_{S,T}` is homogeneous of degree $`|T \setminus S| - 1`: the vertex differentials
+lower the grading by one, the edge maps preserve it, the arrows along the diagonals of square faces,
+which are null-homotopies, raise it by one, and so on. When an element of $`C(S)` of degree $`p` is
+given total degree $`p - |S|`, the total differential lowers the total grading by one.
 
-This file records such gradings for an arbitrary additive group `Γ` of degrees and a step `e : Γ`.
-A grading of the vertex modules is a family `Cg S : Γ → Submodule R (C S)`, and the hypercube is
-graded when every arrow `D_{S,T}` has degree `(|T| - |S| - 1) • e` in the sense of
-`LinearMap.IsHomogeneous` (`TauCeti.ChainHypercube.IsGraded`). The case `Γ = ℤ`, `e = 1` is the
-homological grading of Manolescu and Ozsváth; a product `Γ = ℤ × A` with `e = (1, 0)` adds a
-grading by `A` that every arrow preserves. As for `LinearMap.IsHomogeneous`, the grading is a
-containment condition and no direct-sum decomposition of the vertex modules is assumed.
+This file records such gradings for an arbitrary additive group $`\Gamma` of degrees and a step
+$`e : \Gamma`. A grading of the vertex modules is a family
+$`\operatorname{Cg}(S) : \Gamma \to \operatorname{Submodule}(R, C(S))`, and the hypercube is graded
+when every arrow $`D_{S,T}` has degree $`(|T| - |S| - 1) \cdot e` in the sense of
+{name}`LinearMap.IsHomogeneous` ({forward}`TauCeti.ChainHypercube.IsGraded`). The case
+$`\Gamma = \mathbb{Z}`, $`e = 1` is the homological grading of Manolescu and Ozsváth; a product
+$`\Gamma = \mathbb{Z} \times A` with $`e = (1, 0)` adds a grading by $`A` that every arrow
+preserves. As for {name}`LinearMap.IsHomogeneous`, the grading is a containment condition and no
+direct-sum decomposition of the vertex modules is assumed.
 
-The **total grading** (`TauCeti.ChainHypercube.totalGrading`) has in degree `k` the families
-`x : Π S, C S` with `x S` in degree `k + |S| • e`, so an element of `C S` of degree `p` has total
-degree `p - |S| • e`. A linear map between total modules assembled
-from blocks `f_{S,T}` has degree `q` for the total gradings exactly when every block has degree
-`q + (|T| - |S|) • e` (`TauCeti.ChainHypercube.isHomogeneous_ofBlocks_totalGrading_iff`). So a
-hypercube is graded exactly when its total differential has degree `-e`, a map of hypercubes of
-degree `(|T| - |S|) • e` in each component is a degree-zero map of total complexes, and a homotopy
-of hypercube maps of degree `(|T| - |S| + 1) • e` in each component is a total homotopy of degree
-`e`.
+The *total grading* ({forward}`TauCeti.ChainHypercube.totalGrading`) has in degree $`k` the families
+$`x : \Pi S, C S` with $`x(S)` in degree $`k + |S| \cdot e`, so an element of $`C(S)` of degree $`p`
+has total degree $`p - |S| \cdot e`. A linear map between total modules assembled from blocks
+$`f_{S,T}` has degree $`q` for the total gradings exactly when every block has degree
+$`q + (|T| - |S|) \cdot e`
+({forward}`TauCeti.ChainHypercube.isHomogeneous_ofBlocks_totalGrading_iff`). So a hypercube is
+graded exactly when its total differential has degree $`-e`, a map of hypercubes of degree
+$`(|T| - |S|) \cdot e` in each component is a degree-zero map of total complexes, and a homotopy of
+hypercube maps of degree $`(|T| - |S| + 1) \cdot e` in each component is a total homotopy of degree
+$`e`.
 
-**Gradings and the transfer.** Let every vertex complex of a graded hypercube `H` be contracted
-onto a complex `(N S, dN S)` by a special contraction whose inclusion and projection have degree
-zero and whose homotopy has degree `e`, for gradings `Ng S` of the modules `N S`. Then every
-component `X_{S,T}` of the perturbation operator has degree `(|T| - |S| - 1) • e`
-(`TauCeti.ChainHypercube.IsGraded.isHomogeneous_transferSeries`), the transferred hypercube is
-graded by `Ng` (`TauCeti.ChainHypercube.IsGraded.transfer`), and the inclusion, the projection and
-the homotopy relating it to `H` are graded maps and a graded homotopy of hypercubes
-(`TauCeti.ChainHypercube.IsGraded.transferIncl`, `TauCeti.ChainHypercube.IsGraded.transferProj`,
-`TauCeti.ChainHypercube.IsGraded.transferHomotopy`). So the total complex of `H` contracts onto
-that of the hypercube on the smaller vertex complexes through maps and a homotopy that respect the
-total gradings, and not only through ungraded ones. The vertex differentials `dN S` need no
-hypothesis: they have degree `-e` because `dN S = p_S D_{S,S} i_S`.
+*Gradings and the transfer.* Let every vertex complex of a graded hypercube $`H` be contracted onto
+a complex $`(N(S), \operatorname{dN}(S))` by a special contraction whose inclusion and projection
+have degree zero and whose homotopy has degree $`e`, for gradings $`\operatorname{Ng}(S)` of the
+modules $`N(S)`. Then every component $`X_{S,T}` of the perturbation operator has degree
+$`(|T| - |S| - 1) \cdot e`
+({forward}`TauCeti.ChainHypercube.IsGraded.isHomogeneous_transferSeries`), the transferred hypercube
+is graded by $`\operatorname{Ng}` ({forward}`TauCeti.ChainHypercube.IsGraded.transfer`), and the
+inclusion, the projection and the homotopy relating it to $`H` are graded maps and a graded homotopy
+of hypercubes ({forward}`TauCeti.ChainHypercube.IsGraded.transferIncl`,
+{forward}`TauCeti.ChainHypercube.IsGraded.transferProj`,
+{forward}`TauCeti.ChainHypercube.IsGraded.transferHomotopy`). So the total complex of $`H` contracts
+onto that of the hypercube on the smaller vertex complexes through maps and a homotopy that respect
+the total gradings, and not only through ungraded ones. The vertex differentials
+$`\operatorname{dN}(S)` need no hypothesis: they have degree $`-e` because
+$`\operatorname{dN}(S) = p_S(D_{S,S}, i_S)`.
 
 ## Main definitions
 
-* `TauCeti.ChainHypercube.totalGrading`: the total grading of `Π S, C S`.
-* `TauCeti.ChainHypercube.IsGraded`: the arrows of a hypercube have degree `(|T| - |S| - 1) • e`.
-* `TauCeti.ChainHypercube.Hom.IsGraded`: the components of a map of hypercubes have degree
-  `(|T| - |S|) • e`.
-* `TauCeti.ChainHypercube.Hom.Homotopy.IsGraded`: the components of a homotopy have degree
-  `(|T| - |S| + 1) • e`.
+* {forward}`TauCeti.ChainHypercube.totalGrading`: the total grading of $`\Pi S, C S`.
+* {forward}`TauCeti.ChainHypercube.IsGraded`: the arrows of a hypercube have degree
+  $`(|T| - |S| - 1) \cdot e`.
+* {forward}`TauCeti.ChainHypercube.Hom.IsGraded`: the components of a map of hypercubes have degree
+  $`(|T| - |S|) \cdot e`.
+* {forward}`TauCeti.ChainHypercube.Hom.Homotopy.IsGraded`: the components of a homotopy have degree
+  $`(|T| - |S| + 1) \cdot e`.
 
 ## Main results
 
-* `TauCeti.ChainHypercube.isHomogeneous_ofBlocks_totalGrading_iff`: the degree of a block map for
-  the total gradings, read off its blocks.
-* `TauCeti.ChainHypercube.isGraded_iff_isHomogeneous_total`,
-  `TauCeti.ChainHypercube.Hom.isGraded_iff_isHomogeneous_total`,
-  `TauCeti.ChainHypercube.Hom.Homotopy.isGraded_iff_isHomogeneous_total`: gradings of hypercubes,
-  their maps and their homotopies are gradings of the total differential, maps and homotopies.
-* `TauCeti.ChainHypercube.IsGraded.isHomogeneous_arrow_of_subset`: the degree of `D_{S,T}` is
-  `(|T \ S| - 1) • e`, the form of Manolescu and Ozsváth.
-* `TauCeti.ChainHypercube.IsGraded.transfer`: transferring a graded hypercube along graded
+* {forward}`TauCeti.ChainHypercube.isHomogeneous_ofBlocks_totalGrading_iff`: the degree of a block
+  map for the total gradings, read off its blocks.
+* {forward}`TauCeti.ChainHypercube.isGraded_iff_isHomogeneous_total`,
+  {forward}`TauCeti.ChainHypercube.Hom.isGraded_iff_isHomogeneous_total`,
+  {forward}`TauCeti.ChainHypercube.Hom.Homotopy.isGraded_iff_isHomogeneous_total`: gradings of
+  hypercubes, their maps and their homotopies are gradings of the total differential, maps and
+  homotopies.
+* {forward}`TauCeti.ChainHypercube.IsGraded.isHomogeneous_arrow_of_subset`: the degree of $`D_{S,T}`
+  is $`(|T \setminus S| - 1) \cdot e`, the form of Manolescu and Ozsváth.
+* {forward}`TauCeti.ChainHypercube.IsGraded.transfer`: transferring a graded hypercube along graded
   contractions of its vertices gives a graded hypercube, and
-  `TauCeti.ChainHypercube.IsGraded.transferIncl`, `TauCeti.ChainHypercube.IsGraded.transferProj`
-  and `TauCeti.ChainHypercube.IsGraded.transferHomotopy` grade the maps and the homotopy relating
-  the two.
+  {forward}`TauCeti.ChainHypercube.IsGraded.transferIncl`,
+  {forward}`TauCeti.ChainHypercube.IsGraded.transferProj` and
+  {forward}`TauCeti.ChainHypercube.IsGraded.transferHomotopy` grade the maps and the homotopy
+  relating the two.
 
 ## References
 
-* C. Manolescu and P. Ozsváth, *Heegaard Floer homology and integer surgeries on links*,
+* C. Manolescu and P. Ozsváth, _Heegaard Floer homology and integer surgeries on links_,
   arXiv:1011.1317, Section 5 (hypercubes of chain complexes and the degrees of their arrows).
 -/
 
@@ -100,18 +112,20 @@ variable [Semiring R] {C C' C'' : Finset ι → Type*}
 /-! ### The total grading -/
 
 variable (Cg e) in
-/-- The **total grading** of `Π S, C S` for gradings `Cg S` of the vertex modules and the step
-`e`: its degree-`k` piece consists of the families `x` with `x S` of degree `k + |S| • e` for every
-vertex `S`. It is the weighted product grading `TauCeti.Graded.piShift` for the weights
-`S ↦ |S| • e`. For a graded hypercube the total differential lowers it by `e`
-(`TauCeti.ChainHypercube.isGraded_iff_isHomogeneous_total`). -/
+/-- The *total grading* of {lean}`Π S, C S` for gradings {lean}`fun S ↦ Cg S` of the vertex modules
+and the step {lean}`e`: its degree-$`k` piece consists of the families $`x` with $`x(S)` of degree
+$`k + |S| \cdot e` for every vertex $`S`. It is the weighted product grading
+{name}`TauCeti.Graded.piShift` for the weights $`S \mapsto |S| \cdot e`. For a graded hypercube the
+total differential lowers it by {lean}`e`
+({forward}`TauCeti.ChainHypercube.isGraded_iff_isHomogeneous_total`). -/
 def totalGrading : Γ → Submodule R ((S : Finset ι) → C S) :=
   Graded.piShift Cg fun S ↦ (#S : ℤ) • e
 
 omit [Fintype ι] in
 variable (Cg e) in
-/-- The total grading is the weighted product grading `TauCeti.Graded.piShift` for the weights
-`S ↦ |S| • e`, so the generic `piShift` API applies to it. -/
+/-- The total grading is the weighted product grading {name}`TauCeti.Graded.piShift` for the weights
+$`S \mapsto |S| \cdot e`, so the generic {name (full := TauCeti.Graded.piShift)}`piShift` API
+applies to it. -/
 theorem totalGrading_def : totalGrading Cg e = Graded.piShift Cg fun S ↦ (#S : ℤ) • e :=
   (rfl)
 
@@ -121,9 +135,9 @@ theorem mem_totalGrading {k : Γ} {x : (S : Finset ι) → C S} :
     x ∈ totalGrading Cg e k ↔ ∀ S, x S ∈ Cg S (k + (#S : ℤ) • e) :=
   Graded.mem_piShift
 
-/-- **The degree of a block map for the total gradings.** The map `Π S, C S → Π T, C' T` assembled
-from blocks `f_{S,T} : C S → C' T` has degree `q` for the total gradings exactly when every block
-`f_{S,T}` has degree `q + (|T| - |S|) • e`. -/
+/-- *The degree of a block map for the total gradings.* The map {lean}`Π S, C S → Π T, C' T`
+assembled from blocks $`f_{S,T} : C S \to C' T` has degree {lean}`q` for the total gradings exactly
+when every block $`f_{S,T}` has degree $`q + (|T| - |S|) \cdot e`. -/
 theorem isHomogeneous_ofBlocks_totalGrading_iff {f : ∀ S T, C S →ₗ[R] C' T} {q : Γ} :
     (LinearMap.ofBlocks f).IsHomogeneous (totalGrading Cg e) (totalGrading Cg' e) q ↔
       ∀ S T, (f S T).IsHomogeneous (Cg S) (Cg' T) (q + ((#T : ℤ) - #S) • e) := by
@@ -133,10 +147,11 @@ theorem isHomogeneous_ofBlocks_totalGrading_iff {f : ∀ S T, C S →ₗ[R] C' T
 /-! ### Graded hypercubes -/
 
 variable (Cg e) in
-/-- A hypercube `H` is **graded** by the gradings `Cg S` of its vertex modules, with step `e`, when
-every arrow `D_{S,T}` has degree `(|T| - |S| - 1) • e`. For `S ⊆ T` this is `(|T \ S| - 1) • e`
-(`TauCeti.ChainHypercube.IsGraded.isHomogeneous_arrow_of_subset`); the arrows with `S ⊄ T` vanish
-and have every degree. -/
+/-- A hypercube {lean}`H` is *graded* by the gradings {lean}`fun S ↦ Cg S` of its vertex modules,
+with step {lean}`e`, when every arrow $`D_{S,T}` has degree $`(|T| - |S| - 1) \cdot e`. For
+$`S \subseteq T` this is $`(|T \setminus S| - 1) \cdot e`
+({forward}`TauCeti.ChainHypercube.IsGraded.isHomogeneous_arrow_of_subset`); the arrows with
+$`S \not\subseteq T` vanish and have every degree. -/
 def IsGraded (H : ChainHypercube R C) : Prop :=
   ∀ S T, (H.arrow S T).IsHomogeneous (Cg S) (Cg T) (((#T : ℤ) - #S - 1) • e)
 
@@ -145,7 +160,7 @@ theorem isGraded_iff {H : ChainHypercube R C} :
       ∀ S T, (H.arrow S T).IsHomogeneous (Cg S) (Cg T) (((#T : ℤ) - #S - 1) • e) :=
   Iff.rfl
 
-/-- **A hypercube is graded exactly when its total differential has degree `-e`** for the total
+/-- *A hypercube is graded exactly when its total differential has degree $`-e`* for the total
 grading. -/
 theorem isGraded_iff_isHomogeneous_total {H : ChainHypercube R C} :
     H.IsGraded Cg e ↔ H.total.IsHomogeneous (totalGrading Cg e) (totalGrading Cg e) (-e) := by
@@ -157,14 +172,15 @@ namespace IsGraded
 
 variable {H : ChainHypercube R C}
 
-/-- The arrow `D_{S,T}` of a graded hypercube, for `S ⊆ T`, has degree `(|T \ S| - 1) • e`. -/
+/-- The arrow $`D_{S,T}` of a graded hypercube, for $`S \subseteq T`, has degree
+$`(|T \setminus S| - 1) \cdot e`. -/
 theorem isHomogeneous_arrow_of_subset [DecidableEq ι] (hH : H.IsGraded Cg e) {S T : Finset ι}
     (h : S ⊆ T) :
     (H.arrow S T).IsHomogeneous (Cg S) (Cg T) (((#(T \ S) : ℤ) - 1) • e) := by
   rw [card_sdiff_of_subset h, Nat.cast_sub (card_le_card h)]
   exact isGraded_iff.1 hH S T
 
-/-- The vertex differentials of a graded hypercube have degree `-e`. -/
+/-- The vertex differentials of a graded hypercube have degree $`-e`. -/
 theorem isHomogeneous_arrow_self (hH : H.IsGraded Cg e) (S : Finset ι) :
     (H.arrow S S).IsHomogeneous (Cg S) (Cg S) (-e) := by
   simpa using isGraded_iff.1 hH S S
@@ -175,7 +191,7 @@ theorem isHomogeneous_arrow_of_covBy (hH : H.IsGraded Cg e) {S T : Finset ι} (h
   classical
   simpa [(covBy_iff_card_sdiff_eq_one.1 h).2] using hH.isHomogeneous_arrow_of_subset h.le
 
-/-- The direct sum of the vertex differentials of a graded hypercube has degree `-e` for the total
+/-- The direct sum of the vertex differentials of a graded hypercube has degree $`-e` for the total
 grading. -/
 theorem isHomogeneous_vertexDifferential (hH : H.IsGraded Cg e) :
     H.vertexDifferential.IsHomogeneous (totalGrading Cg e) (totalGrading Cg e) (-e) := by
@@ -191,8 +207,9 @@ namespace Hom
 variable {H : ChainHypercube R C} {H' : ChainHypercube R C'} {H'' : ChainHypercube R C''}
 
 variable (Cg Cg' e) in
-/-- A map `F` of hypercubes is **graded**, for gradings `Cg` and `Cg'` of the vertex modules of its
-source and target and the step `e`, when every component `F_{S,T}` has degree `(|T| - |S|) • e`. -/
+/-- A map {lean}`F` of hypercubes is *graded*, for gradings {lean}`Cg` and {lean}`Cg'` of the vertex
+modules of its source and target and the step {lean}`e`, when every component $`F_{S,T}` has degree
+$`(|T| - |S|) \cdot e`. -/
 def IsGraded (F : Hom H H') : Prop :=
   ∀ S T, (F.arrow S T).IsHomogeneous (Cg S) (Cg' T) (((#T : ℤ) - #S) • e)
 
@@ -200,7 +217,7 @@ theorem isGraded_iff {F : Hom H H'} :
     F.IsGraded Cg Cg' e ↔ ∀ S T, (F.arrow S T).IsHomogeneous (Cg S) (Cg' T) (((#T : ℤ) - #S) • e) :=
   Iff.rfl
 
-/-- **A map of hypercubes is graded exactly when its total map has degree zero** for the total
+/-- *A map of hypercubes is graded exactly when its total map has degree zero* for the total
 gradings. -/
 theorem isGraded_iff_isHomogeneous_total {F : Hom H H'} :
     F.IsGraded Cg Cg' e ↔ F.total.IsHomogeneous (totalGrading Cg e) (totalGrading Cg' e) 0 := by
@@ -234,8 +251,9 @@ variable [Semiring R] {C C' : Finset ι → Type*}
 namespace Hom.Homotopy
 
 variable (Cg Cg' e) in
-/-- A homotopy `K` between maps of hypercubes is **graded**, for gradings `Cg` and `Cg'` of the
-vertex modules and the step `e`, when every component `K_{S,T}` has degree `(|T| - |S| + 1) • e`. -/
+/-- A homotopy {lean}`K` between maps of hypercubes is *graded*, for gradings {lean}`Cg` and
+{lean}`Cg'` of the vertex modules and the step {lean}`e`, when every component $`K_{S,T}` has degree
+$`(|T| - |S| + 1) \cdot e`. -/
 def IsGraded (K : Homotopy F G) : Prop :=
   ∀ S T, (K.arrow S T).IsHomogeneous (Cg S) (Cg' T) (((#T : ℤ) - #S + 1) • e)
 
@@ -244,8 +262,8 @@ theorem isGraded_iff {K : Homotopy F G} :
       ∀ S T, (K.arrow S T).IsHomogeneous (Cg S) (Cg' T) (((#T : ℤ) - #S + 1) • e) :=
   Iff.rfl
 
-/-- **A homotopy of hypercube maps is graded exactly when its total homotopy has degree `e`** for
-the total gradings. -/
+/-- *A homotopy of hypercube maps is graded exactly when its total homotopy has degree {lean}`e`*
+for the total gradings. -/
 theorem isGraded_iff_isHomogeneous_total {K : Homotopy F G} :
     K.IsGraded Cg Cg' e ↔ K.total.IsHomogeneous (totalGrading Cg e) (totalGrading Cg' e) e := by
   rw [total_def, isHomogeneous_ofBlocks_totalGrading_iff]
@@ -275,9 +293,9 @@ variable (hH : H.IsGraded Cg e) (hi : ∀ S, (c S).incl.IsHomogeneous (Ng S) (Cg
 
 omit [DecidableEq ι] in
 include hH hh in
-/-- The perturbation operator `X = (1 + δ h)⁻¹ δ` of the arrows `δ` between distinct vertices of a
-graded hypercube has degree `-e` for the total grading, when the homotopies of the vertex
-contractions have degree `e`. -/
+/-- The perturbation operator $`X = (1 + \delta h)^{-1} \delta` of the arrows $`\delta` between
+distinct vertices of a graded hypercube has degree $`-e` for the total grading, when the homotopies
+of the vertex contractions have degree {lean}`e`. -/
 private theorem isHomogeneous_perturbationSeries :
     LinearMap.IsHomogeneous
       ((LinearSpecialContraction.pi c).perturbationSeries (H.total - H.vertexDifferential))
@@ -295,10 +313,10 @@ private theorem isHomogeneous_perturbationSeries :
     (LinearMap.completeOrthogonalIdempotents_single_comp_proj R C), LinearMap.zero_apply]
 
 include hH hh in
-/-- **The components of the perturbation operator are graded**: for a graded hypercube and vertex
-contractions whose homotopies have degree `e`, the component `X_{S,T}` has degree
-`(|T| - |S| - 1) • e`, that is `(|T \ S| - 1) • e` for `S ⊆ T`, the degree of the arrow
-`D_{S,T}`. -/
+/-- *The components of the perturbation operator are graded*: for a graded hypercube and vertex
+contractions whose homotopies have degree {lean}`e`, the component $`X_{S,T}` has degree
+$`(|T| - |S| - 1) \cdot e`, that is $`(|T \setminus S| - 1) \cdot e` for $`S \subseteq T`, the
+degree of the arrow $`D_{S,T}`. -/
 theorem isHomogeneous_transferSeries (S T : Finset ι) :
     (H.transferSeries c S T).IsHomogeneous (Cg S) (Cg T) (((#T : ℤ) - #S - 1) • e) := by
   have h := LinearMap.isHomogeneous_piShift_iff.1 (isHomogeneous_perturbationSeries hH hh) S T
@@ -306,9 +324,9 @@ theorem isHomogeneous_transferSeries (S T : Finset ι) :
     show -e + ((#T : ℤ) • e - (#S : ℤ) • e) = ((#T : ℤ) - #S - 1) • e by module] at h
 
 include hH hi hp hh in
-/-- **The transfer of a graded hypercube is graded.** If the vertex contractions have inclusions
-and projections of degree zero and homotopies of degree `e`, the hypercube transferred to the
-contracted vertex complexes is graded by the gradings `Ng` of their modules. -/
+/-- *The transfer of a graded hypercube is graded.* If the vertex contractions have inclusions
+and projections of degree zero and homotopies of degree {lean}`e`, the hypercube transferred to the
+contracted vertex complexes is graded by the gradings {lean}`Ng` of their modules. -/
 theorem transfer : (H.transfer c).IsGraded Ng e := by
   rw [isGraded_iff_isHomogeneous_total, total_transfer]
   refine (LinearSpecialContraction.pi c).isHomogeneous_perturbedDifferential

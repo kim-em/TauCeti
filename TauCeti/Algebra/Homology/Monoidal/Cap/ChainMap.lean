@@ -11,47 +11,55 @@ public import Mathlib.Algebra.Homology.QuasiIso
 public import TauCeti.Algebra.Homology.Embedding.DownNatAdd
 public import TauCeti.Algebra.Homology.HomologicalComplex.Basic
 public import TauCeti.Algebra.Homology.Monoidal.Cap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Capping with a cocycle as a chain map
 
-Let `D : E ⟶ A ⊗ B` be a diagonal and `a : M ⊗ B ⟶ B'` an action, as for the cap product of
-chains and cochains `TauCeti.ChainComplex.capChain`, and let `φ : A_p ⟶ M` be a cocycle of degree
-`p`, that is `φ ∘ ∂ = 0`. By the boundary formula `∂(x ⌢ φ) = (-1)^p ∂x ⌢ φ`, capping with `φ`
-lowers degrees by `p` and commutes with the differentials up to the sign `(-1)^p`. With the signs
-`(-1)^(p q)` on the chains of degree `p + q`, it is therefore a chain map
+Let $`D : E \longrightarrow A \otimes B` be a diagonal and $`a : M \otimes B \longrightarrow B'` an
+action, as for the cap product of chains and cochains {name}`TauCeti.ChainComplex.capChain`, and let
+$`\varphi : A_p \longrightarrow M` be a cocycle of degree $`p`, that is
+$`\varphi \circ \partial = 0`. By the boundary formula
+$`\partial(x \frown \varphi) = (-1)^p \, \partial x \frown \varphi`, capping with $`\varphi` lowers
+degrees by $`p` and commutes with the differentials up to the sign $`(-1)^p`. With the signs
+$`(-1)^{p q}` on the chains of degree $`p + q`, it is therefore a chain map
 
-`E ⟶ B'[p]`,  `x ↦ (-1)^(p q) x ⌢ φ`  for `x ∈ E_{p + q}`,
+$`E \longrightarrow B'[p]`,  $`x \mapsto (-1)^{p q} \, x \frown \varphi`  for $`x \in E_{p + q}`,
 
-where `B'[p]` is `B'` placed `p` degrees higher, with zero objects in the degrees below `p`
-(Mathlib's `HomologicalComplex.extend` along `ComplexShape.embeddingDownNatAdd p`). This file
-constructs it (`TauCeti.ChainComplex.capChainMap`), as the extension
-`ComplexShape.Embedding.liftExtend` of the chain map from the degrees `≥ p` of `E` to `B'`.
+where $`B'[p]` is $`B'` placed $`p` degrees higher, with zero objects in the degrees below $`p`
+(Mathlib's {name}`HomologicalComplex.extend` along
+{forward_lean}`ComplexShape.embeddingDownNatAdd p`). This file constructs it
+({forward}`TauCeti.ChainComplex.capChainMap`), as the extension
+{name}`ComplexShape.Embedding.liftExtend` of the chain map from the degrees $`\ge p` of $`E` to
+$`B'`.
 
-On homology it is, up to the sign `(-1)^(p q)`, the cap product with the class of `φ`
-(`TauCeti.ChainComplex.homologyMap_capChainMap_comp_extendHomologyIso_hom`). So it is a
-quasi-isomorphism as soon as `E` is exact below `p` and capping with the class of `φ` is an
-isomorphism `H_{p + q}(E) ≅ H_q(B')` in every degree
-(`TauCeti.ChainComplex.quasiIso_capChainMap`). This is how a cohomological statement such as the
-Thom isomorphism in homology, capping with a Thom class, is promoted to the chain level, where
-chain maps can be made equivariant and compared after tensoring with coefficients.
+On homology it is, up to the sign $`(-1)^{p q}`, the cap product with the class of $`\varphi`
+({forward}`TauCeti.ChainComplex.homologyMap_capChainMap_comp_extendHomologyIso_hom`). So it is a
+quasi-isomorphism as soon as $`E` is exact below $`p` and capping with the class of $`\varphi` is an
+isomorphism $`H_{p + q}(E) \cong H_q(B')` in every degree
+({forward}`TauCeti.ChainComplex.quasiIso_capChainMap`). This is how a cohomological statement such
+as the Thom isomorphism in homology, capping with a Thom class, is promoted to the chain level,
+where chain maps can be made equivariant and compared after tensoring with coefficients.
 
 ## Main definitions and results
 
-* `TauCeti.ChainComplex.capChainMap`: capping with a cocycle of degree `p`, as a chain map from
-  `E` to `B'` shifted up by `p`.
-* `TauCeti.ChainComplex.capChainMap_f`: its component in degree `n = p + q`.
-* `TauCeti.ChainComplex.capChainMap_naturality`: naturality along maps of diagonals and actions.
-* `TauCeti.ChainComplex.homologyMap_capChainMap_comp_extendHomologyIso_hom`: on homology, it is
-  the cap product with the class of the cocycle, up to sign.
-* `TauCeti.ChainComplex.quasiIso_capChainMap`: it is a quasi-isomorphism when `E` is exact below
-  `p` and capping with the class is an isomorphism in every degree.
+* {forward}`TauCeti.ChainComplex.capChainMap`: capping with a cocycle of degree $`p`, as a chain map
+  from $`E` to $`B'` shifted up by $`p`.
+* {forward}`TauCeti.ChainComplex.capChainMap_f`: its component in degree $`n = p + q`.
+* {forward}`TauCeti.ChainComplex.capChainMap_naturality`: naturality along maps of diagonals and
+  actions.
+* {forward}`TauCeti.ChainComplex.homologyMap_capChainMap_comp_extendHomologyIso_hom`: on homology,
+  it is the cap product with the class of the cocycle, up to sign.
+* {forward}`TauCeti.ChainComplex.quasiIso_capChainMap`: it is a quasi-isomorphism when $`E` is exact
+  below $`p` and capping with the class is an isomorphism in every degree.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3, the cap product and its boundary formula.
-* E. H. Spanier, *Algebraic Topology*, McGraw-Hill (1966), Chapter 5, Section 7.
+* E. H. Spanier, _Algebraic Topology_, McGraw-Hill (1966), Chapter 5, Section 7.
 -/
 
 public section
@@ -71,8 +79,9 @@ variable [Preadditive C] [MonoidalCategory C] [MonoidalPreadditive C]
   [MonoidalLinear k C] (D : E ⟶ HomologicalComplex.tensorObj A B)
   (a : ((tensorLeft M).mapHomologicalComplex _).obj B ⟶ B') {p : ℕ} {φ : A.X p ⟶ M}
 
-/-- The boundary formula for capping with a cocycle, `∂(x ⌢ φ) = (-1)^p ∂x ⌢ φ`, with the degree
-`n'` of the source given as any number equal to `n + 1`. -/
+/-- The boundary formula for capping with a cocycle,
+$`\partial(x \frown \varphi) = (-1)^p \, \partial x \frown \varphi`, with the degree {lean}`n'` of
+the source given as any number equal to $`n + 1`. -/
 private lemma capChain_comp_d_of_d_comp_eq_zero (hφ : A.d (p + 1) p ≫ φ = 0) (q n n' : ℕ)
     (h : p + q = n) (h' : p + (q + 1) = n') :
     capChain k D a p (q + 1) n' h' φ ≫ B'.d (q + 1) q =
@@ -81,7 +90,7 @@ private lemma capChain_comp_d_of_d_comp_eq_zero (hφ : A.d (p + 1) p ≫ φ = 0)
   rw [capChain_comp_d D a p q n h φ, hφ, map_zero, sub_zero]
 
 /-- The cap product does not depend on how its source degree is written: transporting along an
-equality of degrees `n = n'` does not change it. -/
+equality of degrees $`n = n'` does not change it. -/
 @[reassoc]
 private lemma eqToHom_comp_capChain (q n n' : ℕ) (h : p + q = n) (h' : p + q = n')
     (hn : E.X n = E.X n') :
@@ -92,8 +101,9 @@ private lemma eqToHom_comp_capChain (q n n' : ℕ) (h : p + q = n) (h' : p + q =
 variable [HasZeroObject C]
 
 variable (k) in
-/-- Capping with a cocycle `φ` of degree `p`, as a chain map from the degrees `≥ p` of `E`,
-reindexed from `0`, to `B'`: in degree `q` it is `(-1)^(p q)` times capping with `φ`. -/
+/-- Capping with a cocycle {lean}`φ` of degree {lean}`p`, as a chain map from the degrees $`\ge p`
+of {lean}`E`, reindexed from $`0`, to {lean}`B'`: in degree $`q` it is $`(-1)^{p q}` times capping
+with {lean}`φ`. -/
 private def capChainMapRestriction (hφ : A.d (p + 1) p ≫ φ = 0) :
     E.restriction (embeddingDownNatAdd p) ⟶ B' where
   f q := (E.restrictionXIso (embeddingDownNatAdd p) (embeddingDownNatAdd_f p q)).hom ≫
@@ -111,18 +121,19 @@ private def capChainMapRestriction (hφ : A.d (p + 1) p ≫ φ = 0) :
     simp only [Preadditive.comp_zsmul]
 
 variable (k) in
-/-- **Capping with a cocycle as a chain map.** For a cochain `φ : A_p ⟶ M` with `φ ∘ ∂ = 0`, the
-chain map from `E` to `B'` placed `p` degrees higher which sends a chain `x` of degree `p + q` to
-`(-1)^(p q) x ⌢ φ` (`TauCeti.ChainComplex.capChainMap_f`); it vanishes in the degrees below `p`,
-where the target is zero. -/
+/-- *Capping with a cocycle as a chain map.* For a cochain $`\varphi : A_p \longrightarrow M` with
+$`\varphi \circ \partial = 0`, the chain map from {lean}`E` to {lean}`B'` placed {lean}`p` degrees
+higher which sends a chain $`x` of degree $`p + q` to $`(-1)^{p q} \, x \frown \varphi`
+({forward}`TauCeti.ChainComplex.capChainMap_f`); it vanishes in the degrees below {lean}`p`, where
+the target is zero. -/
 def capChainMap (p : ℕ) (φ : A.X p ⟶ M) (hφ : A.d (p + 1) p ≫ φ = 0) :
     E ⟶ B'.extend (embeddingDownNatAdd p) :=
   (embeddingDownNatAdd p).liftExtend (capChainMapRestriction k D a hφ)
     (Embedding.hasLift_of_isTruncLE _ _)
 
-/-- In degree `n = p + q`, capping with a cocycle `φ` of degree `p` as a chain map is
-`(-1)^(p q)` times capping with `φ`, followed by the identification of the degree `n` of the
-shifted complex with `B'_q`. -/
+/-- In degree $`n = p + q`, capping with a cocycle {lean}`φ` of degree {lean}`p` as a chain map is
+$`(-1)^{p q}` times capping with {lean}`φ`, followed by the identification of the degree {lean}`n`
+of the shifted complex with $`B'_q`. -/
 lemma capChainMap_f (hφ : A.d (p + 1) p ≫ φ = 0) (q n : ℕ) (h : p + q = n) :
     (capChainMap k D a p φ hφ).f n =
       ((-1 : ℤ) ^ (p * q)) • capChain k D a p q n h φ ≫
@@ -134,8 +145,8 @@ lemma capChainMap_f (hφ : A.d (p + 1) p ≫ φ = 0) (q n : ℕ) (h : p + q = n)
     Linear.smul_comp, Category.assoc, eqToHom_trans_assoc]
   rw [eqToHom_comp_capChain_assoc D a q n (q + p) h (by omega)]
 
-/-- In degree `n = p + q`, capping with a cocycle `φ` of degree `p` as a chain map, read in
-`B'_q`, is `(-1)^(p q)` times capping with `φ`. -/
+/-- In degree $`n = p + q`, capping with a cocycle {lean}`φ` of degree {lean}`p` as a chain map,
+read in $`B'_q`, is $`(-1)^{p q}` times capping with {lean}`φ`. -/
 @[reassoc (attr := simp)]
 lemma capChainMap_f_comp_extendXIso_hom (hφ : A.d (p + 1) p ≫ φ = 0) (q n : ℕ) (h : p + q = n) :
     (capChainMap k D a p φ hφ).f n ≫
@@ -144,10 +155,11 @@ lemma capChainMap_f_comp_extendXIso_hom (hφ : A.d (p + 1) p ≫ φ = 0) (q n : 
   rw [capChainMap_f D a hφ q n h, Linear.smul_comp, Category.assoc, Iso.inv_hom_id,
     Category.comp_id]
 
-/-- **Naturality of capping with a cocycle as a chain map**, along maps of diagonals and actions:
-if chain maps `e : E' ⟶ E`, `f : A' ⟶ A`, `g : B₁ ⟶ B` and `g' : B₁' ⟶ B'` satisfy
-`e ≫ D = D' ≫ (f ⊗ g)` and `a' ≫ g' = (M ◁ g) ≫ a`, then capping with a cocycle `φ` after `e` is
-capping with its pull-back `φ ∘ f` followed by `g'` on the shifted complexes. -/
+/-- *Naturality of capping with a cocycle as a chain map*, along maps of diagonals and actions: if
+chain maps $`e : E' \longrightarrow E`, $`f : A' \longrightarrow A`, $`g : B_1 \longrightarrow B`
+and $`g' : B_1' \longrightarrow B'` satisfy $`e \gg D = D' \gg (f \otimes g)` and
+$`a' \gg g' = (M \triangleleft g) \gg a`, then capping with a cocycle {lean}`φ` after {lean}`e` is
+capping with its pull-back $`\varphi \circ f` followed by {lean}`g'` on the shifted complexes. -/
 lemma capChainMap_naturality {A' B₁ B₁' E' : ChainComplex C ℕ} [A'.HasTensor B₁]
     (D' : E' ⟶ HomologicalComplex.tensorObj A' B₁)
     (a' : ((tensorLeft M).mapHomologicalComplex _).obj B₁ ⟶ B₁') (e : E' ⟶ E) (f : A' ⟶ A)
@@ -177,9 +189,9 @@ variable [Abelian C] [MonoidalCategory C] [MonoidalPreadditive C] {A B B' E : Ch
   (D : E ⟶ HomologicalComplex.tensorObj A B)
   (a : ((tensorLeft M).mapHomologicalComplex _).obj B ⟶ B') {p : ℕ}
 
-/-- **Capping with a cocycle as a chain map computes the cap product on homology**: in degree
-`n = p + q`, the map induced on homology by capping with a cocycle `φ` of degree `p`, read in
-`H_q(B')`, is `(-1)^(p q)` times the cap product with the class of `φ`. -/
+/-- *Capping with a cocycle as a chain map computes the cap product on homology*: in degree
+$`n = p + q`, the map induced on homology by capping with a cocycle {lean}`φ` of degree {lean}`p`,
+read in $`H_q(B')`, is $`(-1)^{p q}` times the cap product with the class of {lean}`φ`. -/
 theorem homologyMap_capChainMap_comp_extendHomologyIso_hom (q n : ℕ) (h : p + q = n)
     (φ : (A.linearYonedaObj k M).cycles p) :
     homologyMap (capChainMap k D a p ((A.linearYonedaObj k M).iCycles p φ)
@@ -200,9 +212,9 @@ theorem homologyMap_capChainMap_comp_extendHomologyIso_hom (q n : ℕ) (h : p + 
   rw [← cancel_epi (E.homologyπ n), homologyπ_naturality_assoc, homologyπ_extendHomologyIso_hom,
     reassoc_of% hc, Linear.comp_smul, cap_homologyπ, Linear.smul_comp]
 
-/-- **Capping with a cocycle is a quasi-isomorphism** onto the shifted complex when `E` is exact in
-the degrees below `p` and capping with the class of the cocycle is an isomorphism
-`Hₙ(E) ≅ H_q(B')` whenever `p + q = n`. -/
+/-- *Capping with a cocycle is a quasi-isomorphism* onto the shifted complex when {lean}`E` is exact
+in the degrees below {lean}`p` and capping with the class of the cocycle is an isomorphism
+$`H_n(E) \cong H_q(B')` whenever $`p + q = n`. -/
 theorem quasiIso_capChainMap (φ : (A.linearYonedaObj k M).cycles p)
     (hE : ∀ n < p, E.ExactAt n)
     (hcap : ∀ q n (h : p + q = n),

@@ -5897,3 +5897,454 @@ TauCeti/Algebra/Lie/G2/ShortRoot/PrimeField/Weyl.lean: {'math': 6, 'module': 1} 
 TauCeti/Algebra/Lie/GeneralLinear/AdNilpotent.lean: {'math': 38, 'todo': 1, 'module-unchecked': 1, 'forward': 4, 'lean': 4, 'forward_lean': 1} tables=0 remaining=0 todo=1 long=0
 TauCeti/Algebra/Lie/G2/ShortRoot/Realization.lean: {'math': 2, 'name': 5, 'todo': 3} tables=0 remaining=0 todo=3 long=0
 TauCeti/Algebra/Lie/G2/ShortRoot/SpecialIsogeny.lean: {'math': 44, 'todo': 2, 'forward': 9, 'module': 1, 'module-unchecked': 2, 'name': 3, 'lean': 5, 'forward_lean': 1} tables=0 remaining=1 todo=2 long=0
+TauCeti/Algebra/Lie/G2/ShortRoot/PrimeField/UpperTriangular.lean: {'math': 40, 'todo': 20, 'name': 3, 'module-unchecked': 2, 'forward': 4} tables=0 remaining=2 todo=20 long=0
+TauCeti/Algebra/Lie/GeneralLinear/Basic.lean: {'math': 68, 'forward_lean': 3, 'todo': 23, 'forward': 19, 'module-unchecked': 1, 'name': 6, 'module': 2, 'lean': 11, 'tactic': 2, 'attr': 1} tables=0 remaining=23 todo=23 long=0
+TauCeti/Algebra/Lie/GeneralLinear/BlockDiagonal.lean: {'todo': 1, 'math': 47, 'forward': 4, 'lean': 7} tables=0 remaining=1 todo=1 long=0
+TauCeti/Algebra/Lie/GeneralLinear/CAR/Casimir.lean: {'math': 5, 'todo': 3, 'forward': 1} tables=0 remaining=1 todo=3 long=0
+TauCeti/Algebra/Lie/GeneralLinear/Borel.lean: {'math': 120, 'todo': 30, 'forward': 24, 'name': 16, 'forward_lean': 5, 'module-unchecked': 2, 'module': 1, 'lean': 5} tables=0 remaining=28 todo=30 long=0
+TauCeti/Algebra/Lie/GeneralLinear/CAR/HighestWeight.lean: {'math': 14, 'todo': 1, 'forward_lean': 3, 'forward': 7, 'name': 4, 'lean': 3} tables=0 remaining=0 todo=1 long=0
+TauCeti/Algebra/Lie/GeneralLinear/CAR/Isotypic.lean: {'math': 3, 'todo': 2, 'forward': 3} tables=0 remaining=0 todo=2 long=0
+TauCeti/Algebra/Lie/GeneralLinear/CAR/Decomposition.lean: {'math': 9, 'forward': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/GeneralLinear/CAR/WeightMultiplicity.lean: {'math': 10, 'todo': 3, 'forward': 1} tables=0 remaining=1 todo=3 long=0
+TauCeti/Algebra/Lie/GeneralLinear/CAR/WeightUniqueness.lean: {'todo': 2, 'math': 3, 'module': 1, 'forward': 1, 'name': 2, 'lean': 3} tables=0 remaining=1 todo=2 long=0
+TauCeti/Algebra/Lie/GeneralLinear/CAR/Occupation.lean: {'math': 16, 'todo': 3, 'forward': 7, 'link': 2, 'lean': 4} tables=0 remaining=3 todo=3 long=0
+TauCeti/Algebra/Lie/GeneralLinear/CAR/WeightSpectrum.lean: {'math': 20, 'todo': 9, 'forward': 4, 'name': 3, 'lean': 5} tables=0 remaining=7 todo=9 long=0
+TauCeti/Algebra/Lie/GeneralLinear/Cartan.lean: {'todo': 1, 'math': 7, 'name': 2, 'forward': 2, 'lean': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Algebra/Lie/GeneralLinear/Casimir/Basic.lean: {'math': 45, 'todo': 28, 'forward': 20, 'lean': 9, 'tactic': 1, 'name': 2} tables=0 remaining=9 todo=28 long=0
+TauCeti/Algebra/Lie/GeneralLinear/Casimir/Filtration.lean: {'math': 34, 'todo': 20, 'forward': 7, 'lean': 26, 'name': 5} tables=0 remaining=19 todo=20 long=0
+TauCeti/Algebra/Lie/GeneralLinear/Carrier.lean: {'math': 21, 'todo': 40, 'name': 10, 'forward': 16, 'attr': 1, 'lean': 27} tables=0 remaining=40 todo=40 long=0
+TauCeti/Algebra/Lie/GeneralLinear/Casimir/Unitary.lean: {'math': 36, 'forward_lean': 2, 'todo': 26, 'forward': 5, 'lean': 9, 'name': 3} tables=0 remaining=21 todo=26 long=0
+TauCeti/Algebra/Lie/GeneralLinear/Casimir/Relation.lean: {'math': 32, 'todo': 29, 'forward': 11, 'name': 8, 'lean': 22} tables=0 remaining=24 todo=29 long=0
+TauCeti/Algebra/Lie/GeneralLinear/Clifford.lean: {'math': 8, 'todo': 3, 'forward': 7, 'lean': 3, 'name': 3} tables=0 remaining=2 todo=3 long=0
+TauCeti/Algebra/Lie/GeneralLinear/Classification.lean: {'math': 5, 'todo': 7, 'name': 3, 'forward': 1} tables=0 remaining=7 todo=7 long=0
+TauCeti/Algebra/Lie/GeneralLinear/DiagonalCartan.lean: {'math': 56, 'forward_lean': 1, 'name': 14, 'todo': 21, 'forward': 13, 'module-unchecked': 1, 'lean': 6} tables=0 remaining=16 todo=21 long=0
+TauCeti/Algebra/Lie/GeneralLinear/DualTensorProduct.lean: {'math': 37, 'todo': 15, 'name': 2, 'forward': 4, 'lean': 6} tables=0 remaining=4 todo=15 long=0
+TauCeti/Algebra/Lie/GeneralLinear/Embedding.lean: {'math': 21, 'todo': 7, 'forward_lean': 1, 'name': 1, 'forward': 9, 'lean': 2} tables=0 remaining=7 todo=7 long=0
+TauCeti/Algebra/Lie/GeneralLinear/EndLie.lean: {'todo': 13, 'math': 6, 'name': 2, 'forward': 3, 'lean': 4} tables=0 remaining=13 todo=13 long=0
+TauCeti/Algebra/Lie/GeneralLinear/EndLie/Conj.lean: {'math': 12, 'todo': 12, 'forward': 1, 'lean': 3, 'name': 2} tables=0 remaining=11 todo=12 long=0
+TauCeti/Algebra/Lie/GeneralLinear/Existence.lean: {'math': 33, 'todo': 7, 'name': 3, 'forward': 5, 'lean': 3} tables=0 remaining=7 todo=7 long=0
+TauCeti/Algebra/Lie/GeneralLinear/Finrank.lean: {'math': 25, 'todo': 2, 'forward': 6, 'name': 3, 'lean': 3} tables=0 remaining=2 todo=2 long=0
+TauCeti/Algebra/Lie/GeneralLinear/GelfandInvariant/Basic.lean: {'math': 50, 'todo': 13, 'name': 2, 'forward': 13, 'lean': 8} tables=0 remaining=9 todo=13 long=0
+TauCeti/Algebra/Lie/GeneralLinear/CompleteReducibility.lean: {'math': 6, 'forward': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/GeneralLinear/ExteriorPower.lean: {'math': 31, 'todo': 1, 'forward': 7, 'name': 2, 'lean': 19} tables=0 remaining=0 todo=1 long=0
+TauCeti/Algebra/Lie/GeneralLinear/GelfandInvariant/HighestWeight.lean: {'math': 5, 'todo': 2, 'tactic': 1, 'name': 2, 'module': 1, 'lean': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/Algebra/Lie/GeneralLinear/Fock.lean: {'math': 19, 'name': 10, 'todo': 14, 'forward': 15, 'lean': 2, 'tactic': 2} tables=0 remaining=7 todo=14 long=0
+TauCeti/Algebra/Lie/GeneralLinear/GelfandInvariant/Separation.lean: {'math': 37, 'todo': 9, 'forward': 3, 'lean': 1} tables=0 remaining=4 todo=9 long=0
+TauCeti/Algebra/Lie/GeneralLinear/InfinitesimalCharacter.lean: {'math': 25, 'todo': 6, 'name': 1, 'forward': 3, 'lean': 1} tables=0 remaining=5 todo=6 long=0
+TauCeti/Algebra/Lie/GeneralLinear/HighestWeight.lean: {'math': 100, 'name': 18, 'module': 2, 'todo': 20, 'forward_lean': 5, 'forward': 36, 'lean': 11} tables=0 remaining=15 todo=20 long=0
+TauCeti/Algebra/Lie/GeneralLinear/Killing.lean: {'todo': 3, 'math': 7, 'name': 2, 'tactic': 1, 'module-unchecked': 1, 'forward': 1} tables=0 remaining=1 todo=3 long=0
+TauCeti/Algebra/Lie/GeneralLinear/KHighest.lean: {'math': 52, 'todo': 18, 'forward': 14, 'module-unchecked': 1, 'module': 1, 'forward_lean': 1, 'link': 3, 'lean': 21, 'name': 2} tables=0 remaining=17 todo=18 long=0
+TauCeti/Algebra/Lie/GeneralLinear/LowerBlockTriangular.lean: {'math': 42, 'todo': 7, 'name': 7, 'forward': 6, 'lean': 3} tables=0 remaining=7 todo=7 long=0
+TauCeti/Algebra/Lie/GeneralLinear/Isotypic.lean: {'math': 17, 'name': 2, 'forward': 9, 'todo': 1, 'module-unchecked': 1, 'lean': 21} tables=0 remaining=0 todo=1 long=0
+TauCeti/Algebra/Lie/GeneralLinear/Irreducible.lean: {'math': 32, 'name': 5, 'module': 2, 'forward': 3, 'todo': 1, 'module-unchecked': 1, 'lean': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Algebra/Lie/GeneralLinear/LowRank.lean: {'math': 73, 'name': 4, 'todo': 11, 'lean': 2, 'forward': 10} tables=0 remaining=11 todo=11 long=0
+TauCeti/Algebra/Lie/GeneralLinear/NilpotentOrbit.lean: {'math': 52, 'todo': 18, 'forward': 7, 'forward_lean': 1, 'lean': 18, 'name': 1} tables=0 remaining=2 todo=18 long=0
+TauCeti/Algebra/Lie/GeneralLinear/Oscillator/Casimir.lean: {'math': 28, 'todo': 23, 'module': 2, 'name': 8, 'forward': 5, 'lean': 6} tables=0 remaining=7 todo=23 long=0
+TauCeti/Algebra/Lie/GeneralLinear/Oscillator/Basic.lean: {'math': 35, 'todo': 63, 'forward': 18, 'lean': 26} tables=0 remaining=54 todo=63 long=0
+TauCeti/Algebra/Lie/GeneralLinear/Oscillator/Kronecker.lean: {'math': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/GeneralLinear/Oscillator/DualPair.lean: {'math': 87, 'todo': 77, 'name': 6, 'forward': 35, 'module': 1, 'forward_lean': 1, 'lean': 25} tables=0 remaining=60 todo=77 long=0
+TauCeti/Algebra/Lie/GeneralLinear/Oscillator/Polarization.lean: {'todo': 22, 'math': 31, 'module': 2, 'name': 4, 'forward': 10, 'lean': 28} tables=0 remaining=16 todo=22 long=0
+TauCeti/Algebra/Lie/GeneralLinear/QuantumMinor/Adjoint.lean: {'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Algebra/Lie/GeneralLinear/Oscillator/Highest.lean: {'math': 71, 'todo': 36, 'module': 1, 'forward': 30, 'name': 4, 'lean': 78} tables=0 remaining=29 todo=36 long=0
+TauCeti/Algebra/Lie/GeneralLinear/QuantumMinor/Alternating.lean: {'math': 4, 'forward': 1, 'todo': 3, 'lean': 3} tables=0 remaining=2 todo=3 long=0
+TauCeti/Algebra/Lie/GeneralLinear/QuantumMinor/Basic.lean: {'math': 10, 'todo': 1, 'lean': 6} tables=0 remaining=0 todo=1 long=0
+TauCeti/Algebra/Lie/GeneralLinear/QuantumMinor/BasisChange.lean: {'todo': 2, 'math': 1, 'lean': 2} tables=0 remaining=1 todo=2 long=0
+TauCeti/Algebra/Lie/GeneralLinear/QuantumMinor/Border.lean: {'todo': 1, 'lean': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Algebra/Lie/GeneralLinear/Oscillator/Staircase.lean: {'todo': 20, 'module': 2, 'math': 124, 'name': 13, 'forward_lean': 3, 'forward': 16, 'lean': 44} tables=0 remaining=11 todo=20 long=0
+TauCeti/Algebra/Lie/GeneralLinear/QuantumMinor/BorderedCapelli.lean: {'todo': 3, 'name': 1, 'math': 5, 'lean': 2} tables=0 remaining=1 todo=3 long=0
+TauCeti/Algebra/Lie/GeneralLinear/Pieri.lean: {'math': 106, 'todo': 12, 'forward': 6, 'name': 5, 'lean': 20} tables=0 remaining=6 todo=12 long=0
+TauCeti/Algebra/Lie/GeneralLinear/QuantumMinor/BorderedJacobi.lean: {'todo': 3, 'name': 1, 'lean': 18} tables=0 remaining=2 todo=3 long=0
+TauCeti/Algebra/Lie/GeneralLinear/QuantumMinor/Centrality.lean: {'name': 1, 'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/GeneralLinear/QuantumMinor/Capelli.lean: {'math': 33, 'todo': 20, 'forward': 4, 'lean': 18, 'name': 3} tables=0 remaining=16 todo=20 long=0
+TauCeti/Algebra/Lie/GeneralLinear/QuantumMinor/Comatrix.lean: {'forward': 2, 'todo': 1, 'math': 2, 'lean': 2} tables=0 remaining=0 todo=1 long=0
+TauCeti/Algebra/Lie/GeneralLinear/QuantumMinor/Commutator.lean: {'lean': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/GeneralLinear/QuantumMinor/Conjugation.lean: {'math': 3, 'todo': 1, 'name': 1, 'lean': 4} tables=0 remaining=0 todo=1 long=0
+TauCeti/Algebra/Lie/GeneralLinear/QuantumMinor/Covector.lean: {'math': 2, 'todo': 1, 'lean': 2, 'name': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Algebra/Lie/GeneralLinear/QuantumMinor/DoubleBorder.lean: {'todo': 2, 'math': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/Algebra/Lie/GeneralLinear/QuantumMinor/FirstBorder.lean: {'math': 4, 'forward': 2, 'todo': 1, 'lean': 4, 'name': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Algebra/Lie/GeneralLinear/QuantumMinor/HighestWeight.lean: {'lean': 1, 'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/GeneralLinear/QuantumMinor/LastBorder.lean: {'todo': 1, 'lean': 5, 'math': 1, 'name': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Algebra/Lie/GeneralLinear/QuantumMinor/Jacobi.lean: {'todo': 1, 'lean': 3, 'forward_lean': 1, 'math': 2, 'forward': 1, 'name': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Algebra/Lie/GeneralLinear/QuantumMinor/MatrixUnitLieHom.lean: {'todo': 3, 'math': 2, 'lean': 2} tables=0 remaining=2 todo=3 long=0
+TauCeti/Algebra/Lie/GeneralLinear/QuantumMinor/Polynomial.lean: {'todo': 2, 'math': 2} tables=0 remaining=1 todo=2 long=0
+TauCeti/Algebra/Lie/GeneralLinear/QuantumMinor/Row.lean: {'todo': 1, 'math': 2} tables=0 remaining=0 todo=1 long=0
+TauCeti/Algebra/Lie/GeneralLinear/QuantumMinor/Vector.lean: {'math': 4, 'todo': 7, 'forward': 3} tables=0 remaining=3 todo=7 long=0
+TauCeti/Algebra/Lie/GeneralLinear/RealTriangular.lean: {'name': 3, 'forward': 6, 'math': 5, 'todo': 1, 'lean': 4} tables=0 remaining=1 todo=1 long=0
+TauCeti/Algebra/Lie/GeneralLinear/Restriction.lean: {'math': 24, 'name': 4, 'forward': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/GeneralLinear/QuantumMinor/SignedJacobi.lean: {'todo': 3, 'lean': 6} tables=0 remaining=3 todo=3 long=0
+TauCeti/Algebra/Lie/GeneralLinear/Radical.lean: {'math': 70, 'module': 2, 'name': 6, 'forward': 9, 'todo': 9, 'forward_lean': 1, 'lean': 4} tables=0 remaining=9 todo=9 long=0
+TauCeti/Algebra/Lie/GeneralLinear/RootSpace.lean: {'math': 94, 'todo': 11, 'forward': 24, 'name': 13, 'module': 1, 'lean': 12} tables=0 remaining=7 todo=11 long=0
+TauCeti/Algebra/Lie/GeneralLinear/TraceForm.lean: {'math': 52, 'forward_lean': 6, 'forward': 14, 'todo': 20, 'tactic': 4, 'module': 4, 'name': 19, 'lean': 5} tables=0 remaining=14 todo=20 long=0
+TauCeti/Algebra/Lie/GeneralLinear/Standard.lean: {'math': 51, 'todo': 28, 'name': 3, 'forward': 16, 'module': 1, 'forward_lean': 1, 'lean': 12} tables=0 remaining=21 todo=28 long=0
+TauCeti/Algebra/Lie/GeneralLinear/ScalarHolomorphicModule.lean: {'math': 112, 'name': 4, 'todo': 19, 'forward': 12, 'lean': 12} tables=0 remaining=12 todo=19 long=0
+TauCeti/Algebra/Lie/GeneralLinear/UpperRightBlock/Basic.lean: {'math': 32, 'todo': 4, 'forward_lean': 2, 'forward': 5, 'name': 1, 'lean': 4} tables=0 remaining=4 todo=4 long=0
+TauCeti/Algebra/Lie/GeneralLinear/TwoRho.lean: {'math': 45, 'todo': 31, 'forward': 20, 'link': 1, 'lean': 49, 'name': 2} tables=0 remaining=19 todo=31 long=0
+TauCeti/Algebra/Lie/GeneralLinear/Twist.lean: {'math': 58, 'name': 15, 'todo': 8, 'forward_lean': 1, 'forward': 21, 'module': 1, 'module-unchecked': 1, 'lean': 26} tables=0 remaining=3 todo=8 long=0
+TauCeti/Algebra/Lie/GeneralLinear/UpperRightBlock/RaisingOperator.lean: {'math': 36, 'todo': 11, 'name': 5, 'forward': 6, 'lean': 12} tables=0 remaining=7 todo=11 long=0
+TauCeti/Algebra/Lie/GeneralLinear/Uniqueness.lean: {'math': 85, 'name': 3, 'forward': 13, 'todo': 10, 'lean': 18, 'forward_lean': 1} tables=0 remaining=5 todo=10 long=0
+TauCeti/Algebra/Lie/Graded/BaseChange.lean: {'name': 3, 'link': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Graded/BCHGroup.lean: {'forward': 3, 'name': 3, 'lean': 2, 'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Graded/Chamber.lean: {'math': 4, 'forward': 2, 'lean': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/GeneralLinear/YoungWedge.lean: {'math': 41, 'name': 11, 'todo': 11, 'forward_lean': 1, 'forward': 5, 'lean': 3} tables=0 remaining=7 todo=11 long=0
+TauCeti/Algebra/Lie/Graded/ChangeDegree.lean: {'math': 5, 'link': 2, 'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Graded/Hom.lean: {'todo': 1, 'link': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Algebra/Lie/Graded/Ray/Abelian.lean: {'link': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Graded/Quotient.lean: {'name': 6, 'link': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Graded/Orthogonal.lean: {'link': 2, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Graded/Completion.lean: {'math': 2, 'tactic': 2, 'name': 4, 'todo': 1, 'link': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Algebra/Lie/Graded/PositiveDegreeHom.lean: {'forward': 2, 'name': 1, 'todo': 3, 'link': 2, 'math': 2, 'lean': 3} tables=0 remaining=3 todo=3 long=0
+TauCeti/Algebra/Lie/Graded/CompletedBCHGroup/RestrictScalars.lean: {'name': 2, 'todo': 2, 'link': 2, 'lean': 1} tables=0 remaining=2 todo=2 long=0
+TauCeti/Algebra/Lie/Graded/Ray/Basic.lean: {'name': 1, 'link': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Graded/Ray/Map.lean: {'link': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Graded/Ray/Completion.lean: {'link': 2, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Graded/Ray/Splitting.lean: {'link': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Graded/RestrictScalars.lean: {'name': 1, 'todo': 1, 'link': 2} tables=0 remaining=1 todo=1 long=0
+TauCeti/Algebra/Lie/Graded/Shifted/Basic.lean: {'math': 5, 'module-unchecked': 1, 'name': 2, 'forward': 1, 'link': 2, 'lean': 1, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Algebra/Lie/Graded/Sign.lean: {'name': 2, 'forward': 5, 'todo': 1, 'link': 1, 'lean': 2} tables=0 remaining=1 todo=1 long=0
+TauCeti/Algebra/Lie/Graded/CompletedBCHGroup.lean: {'math': 17, 'todo': 8, 'name': 8, 'forward': 15, 'link': 2, 'lean': 13} tables=0 remaining=6 todo=8 long=0
+TauCeti/Algebra/Lie/Graded/Sign/Completion.lean: {'link': 2, 'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Graded/Supported.lean: {'link': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Graded/Subalgebra.lean: {'math': 2, 'forward': 1, 'name': 3, 'link': 2, 'tactic': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Graded/Sign/Factorization.lean: {'todo': 2, 'link': 2, 'lean': 4} tables=0 remaining=2 todo=2 long=0
+TauCeti/Algebra/Lie/Graph.lean: {'name': 2, 'todo': 1, 'forward': 5, 'lean': 2} tables=0 remaining=0 todo=1 long=0
+TauCeti/Algebra/Lie/Graded/Sign/Refinement.lean: {'link': 2, 'lean': 13, 'todo': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Algebra/Lie/HahnModule/Topology.lean: {'todo': 1, 'math': 8} tables=0 remaining=1 todo=1 long=0
+TauCeti/Algebra/Lie/Graded/Truncation.lean: {'forward': 9, 'name': 1, 'math': 21, 'todo': 2, 'link': 4, 'lean': 21} tables=0 remaining=2 todo=2 long=0
+TauCeti/Algebra/Lie/Heisenberg/AdaptedBasis.lean: {'math': 11, 'name': 1, 'todo': 4, 'forward': 3} tables=0 remaining=4 todo=4 long=0
+TauCeti/Algebra/Lie/Heisenberg/CompletedBCHGroup.lean: {'link': 2, 'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/HahnModule/Basic.lean: {'math': 30, 'todo': 16, 'name': 8, 'forward': 13, 'module': 1, 'lean': 25} tables=0 remaining=10 todo=16 long=0
+TauCeti/Algebra/Lie/Heisenberg/Fock/Grading.lean: {} tables=0 remaining=1 todo=0 long=0
+TauCeti/Algebra/Lie/Heisenberg/Fock/Gram.lean: {'name': 1, 'forward': 1, 'todo': 1} tables=0 remaining=4 todo=1 long=0
+TauCeti/Algebra/Lie/Heisenberg/Fock/Polynomial.lean: {'lean': 2, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Heisenberg/Affine.lean: {'math': 29, 'todo': 12, 'forward': 9, 'name': 1, 'module-unchecked': 2, 'lean': 4} tables=0 remaining=4 todo=12 long=0
+TauCeti/Algebra/Lie/Heisenberg/Grading.lean: {'math': 8, 'name': 2, 'forward_lean': 1, 'link': 2, 'todo': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Algebra/Lie/Heisenberg/StructureConst.lean: {'math': 7, 'name': 2, 'todo': 6} tables=0 remaining=6 todo=6 long=0
+TauCeti/Algebra/Lie/Heisenberg/VertexAlgebra/Graded.lean: {} tables=0 remaining=2 todo=0 long=0
+TauCeti/Algebra/Lie/Heisenberg/ZeroForm.lean: {'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/HighestWeight/AbsoluteIrreducibility.lean: {'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Heisenberg/Basic.lean: {'math': 98, 'todo': 23, 'forward': 43, 'module-unchecked': 6, 'name': 11, 'module': 2, 'forward_lean': 1, 'lean': 9, 'attr': 2, 'tactic': 1} tables=0 remaining=22 todo=23 long=0
+TauCeti/Algebra/Lie/Heisenberg/Fock/Basic.lean: {'math': 71, 'todo': 29, 'forward': 21, 'name': 1, 'lean': 9} tables=0 remaining=14 todo=29 long=0
+TauCeti/Algebra/Lie/Heisenberg/VertexAlgebra/Basic.lean: {'math': 70, 'todo': 10, 'name': 7, 'forward': 17, 'lean': 3} tables=0 remaining=0 todo=10 long=0
+TauCeti/Algebra/Lie/HighestWeight/Basis.lean: {'name': 1, 'module': 1, 'math': 13, 'forward': 4, 'todo': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/Algebra/Lie/Heisenberg/Orbit.lean: {'forward_lean': 3, 'math': 68, 'name': 6, 'todo': 39, 'forward': 16, 'module': 1, 'lean': 29} tables=0 remaining=33 todo=39 long=0
+TauCeti/Algebra/Lie/HighestWeight/Basic.lean: {'math': 34, 'todo': 17, 'module': 1, 'forward': 28, 'name': 5, 'lean': 19} tables=0 remaining=12 todo=17 long=0
+TauCeti/Algebra/Lie/HighestWeight/BasicInvariants.lean: {'math': 42, 'todo': 4, 'forward': 9, 'name': 5, 'lean': 15} tables=0 remaining=4 todo=4 long=0
+TauCeti/Algebra/Lie/HighestWeight/Casimir.lean: {'math': 39, 'todo': 37, 'name': 7, 'forward': 10, 'lean': 14} tables=0 remaining=7 todo=37 long=0
+TauCeti/Algebra/Lie/HighestWeight/CentralCharacter/ChevalleyComparison.lean: {'math': 35, 'todo': 17, 'forward': 11, 'name': 3, 'lean': 48} tables=0 remaining=4 todo=17 long=0
+TauCeti/Algebra/Lie/HighestWeight/CentralCharacter/Basic.lean: {'math': 22, 'todo': 46, 'name': 8, 'forward': 14, 'module-unchecked': 1, 'lean': 7, 'module': 1} tables=0 remaining=39 todo=46 long=0
+TauCeti/Algebra/Lie/HighestWeight/CentralCharacter/DotOrbit.lean: {'math': 36, 'todo': 53, 'forward': 7, 'name': 4, 'lean': 3} tables=0 remaining=13 todo=53 long=0
+TauCeti/Algebra/Lie/HighestWeight/CentralCharacter/Injective.lean: {'math': 32, 'todo': 6, 'forward': 11, 'name': 5, 'lean': 15} tables=0 remaining=2 todo=6 long=0
+TauCeti/Algebra/Lie/HighestWeight/CentralCharacter/Isomorphism.lean: {'math': 18, 'todo': 17, 'name': 4, 'forward': 6, 'lean': 11} tables=0 remaining=4 todo=17 long=0
+TauCeti/Algebra/Lie/HighestWeight/CentralCharacter/HarishChandra.lean: {'math': 63, 'todo': 36, 'forward': 13, 'lean': 22, 'tactic': 8, 'name': 5} tables=0 remaining=18 todo=36 long=0
+TauCeti/Algebra/Lie/HighestWeight/CentralCharacter/Isotypic.lean: {'math': 10, 'todo': 33, 'forward': 11, 'name': 2, 'lean': 1} tables=0 remaining=29 todo=33 long=0
+TauCeti/Algebra/Lie/HighestWeight/CentralCharacter/LeadingTerm.lean: {'math': 42, 'todo': 7, 'forward': 10, 'module': 1, 'name': 3, 'lean': 22} tables=0 remaining=6 todo=7 long=0
+TauCeti/Algebra/Lie/HighestWeight/CentralCharacter/OrbitSeparation.lean: {'name': 7, 'math': 12, 'forward': 5, 'lean': 6} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/HighestWeight/CentralCharacter/Points.lean: {'math': 14, 'todo': 5, 'forward': 2, 'name': 3, 'lean': 1} tables=0 remaining=0 todo=5 long=0
+TauCeti/Algebra/Lie/HighestWeight/CentralCharacter/Linear.lean: {'math': 50, 'todo': 35, 'name': 7, 'forward': 12, 'lean': 8} tables=0 remaining=13 todo=35 long=0
+TauCeti/Algebra/Lie/HighestWeight/CentralCharacter/Product.lean: {'math': 61, 'name': 1, 'todo': 28, 'forward': 12, 'lean': 7} tables=0 remaining=1 todo=28 long=0
+TauCeti/Algebra/Lie/HighestWeight/CentralCharacter/Reductive/Points.lean: {'math': 19, 'todo': 14, 'forward': 5, 'name': 2} tables=0 remaining=0 todo=14 long=0
+TauCeti/Algebra/Lie/HighestWeight/CentralCharacter/Reductive/Filtration.lean: {'math': 44, 'todo': 3, 'name': 8, 'forward': 10, 'lean': 16} tables=0 remaining=1 todo=3 long=0
+TauCeti/Algebra/Lie/HighestWeight/CentralCharacter/Separation.lean: {'math': 9, 'todo': 13, 'forward': 2, 'name': 3, 'lean': 1} tables=0 remaining=13 todo=13 long=0
+TauCeti/Algebra/Lie/HighestWeight/CentralCharacter/MultiplicityOne.lean: {'math': 64, 'todo': 21, 'name': 3, 'forward': 4, 'lean': 25} tables=0 remaining=12 todo=21 long=0
+TauCeti/Algebra/Lie/HighestWeight/CentralCharacter/Reductive/Basic.lean: {'math': 59, 'name': 8, 'todo': 28, 'forward': 12, 'module': 1, 'lean': 11} tables=0 remaining=1 todo=28 long=0
+TauCeti/Algebra/Lie/HighestWeight/CentralCharacter/Reductive/ChevalleyComparison.lean: {'math': 56, 'todo': 13, 'name': 11, 'forward': 10, 'lean': 52} tables=0 remaining=4 todo=13 long=0
+TauCeti/Algebra/Lie/HighestWeight/CentralCharacter/Surjective.lean: {'math': 32, 'todo': 5, 'forward': 7, 'name': 2, 'module-unchecked': 1, 'lean': 9} tables=0 remaining=1 todo=5 long=0
+TauCeti/Algebra/Lie/HighestWeight/Endomorphism.lean: {'name': 2, 'math': 4, 'forward': 4, 'todo': 2, 'lean': 9} tables=0 remaining=1 todo=2 long=0
+TauCeti/Algebra/Lie/HighestWeight/CompleteReducibility.lean: {'math': 46, 'forward': 12, 'module': 3, 'name': 8, 'todo': 9, 'lean': 25} tables=0 remaining=5 todo=9 long=0
+TauCeti/Algebra/Lie/HighestWeight/Existence.lean: {'math': 24, 'todo': 3, 'forward': 9, 'name': 19, 'module': 3, 'lean': 4} tables=0 remaining=1 todo=3 long=0
+TauCeti/Algebra/Lie/HighestWeight/Character.lean: {'math': 26, 'todo': 26, 'forward': 11, 'module': 1, 'module-unchecked': 1, 'name': 11, 'lean': 20} tables=0 remaining=21 todo=26 long=0
+TauCeti/Algebra/Lie/HighestWeight/ExtremalWeight.lean: {'math': 7, 'todo': 15, 'forward': 2, 'lean': 5} tables=0 remaining=15 todo=15 long=0
+TauCeti/Algebra/Lie/HighestWeight/ChevalleyRestriction.lean: {'math': 53, 'todo': 17, 'name': 6, 'forward': 14, 'lean': 27} tables=0 remaining=9 todo=17 long=0
+TauCeti/Algebra/Lie/HighestWeight/FiniteDimensional.lean: {'math': 6, 'todo': 16, 'name': 6, 'forward': 5} tables=0 remaining=16 todo=16 long=0
+TauCeti/Algebra/Lie/HighestWeight/Decomposition.lean: {'todo': 58, 'math': 15, 'name': 12, 'forward': 17, 'module-unchecked': 1, 'lean': 16} tables=0 remaining=24 todo=58 long=0
+TauCeti/Algebra/Lie/HighestWeight/Dual.lean: {'math': 37, 'todo': 61, 'module': 1, 'name': 8, 'forward': 10, 'lean': 11} tables=0 remaining=56 todo=61 long=0
+TauCeti/Algebra/Lie/HighestWeight/InvariantForm.lean: {'todo': 3, 'math': 1} tables=0 remaining=0 todo=3 long=0
+TauCeti/Algebra/Lie/HighestWeight/KostantMultiplicity.lean: {'math': 12, 'todo': 9, 'name': 2, 'module': 1, 'forward': 2, 'lean': 4} tables=0 remaining=2 todo=9 long=0
+TauCeti/Algebra/Lie/HighestWeight/Integrable.lean: {'math': 38, 'todo': 9, 'module': 3, 'name': 5, 'forward': 4, 'lean': 9} tables=0 remaining=6 todo=9 long=0
+TauCeti/Algebra/Lie/HighestWeight/Integrability.lean: {'math': 49, 'todo': 15, 'name': 5, 'forward': 3, 'lean': 13} tables=0 remaining=11 todo=15 long=0
+TauCeti/Algebra/Lie/HighestWeight/Lattice.lean: {'name': 1, 'todo': 4, 'forward': 3, 'math': 2} tables=0 remaining=0 todo=4 long=0
+TauCeti/Algebra/Lie/HighestWeight/Isotypic.lean: {'todo': 38, 'math': 1, 'forward': 10, 'name': 5, 'lean': 18} tables=0 remaining=33 todo=38 long=0
+TauCeti/Algebra/Lie/HighestWeight/LowestWeight.lean: {'math': 14, 'todo': 12, 'name': 3, 'forward': 3, 'lean': 4} tables=0 remaining=12 todo=12 long=0
+TauCeti/Algebra/Lie/HighestWeight/Irreducible.lean: {'todo': 12, 'math': 65, 'name': 6, 'forward': 9, 'module': 1, 'lean': 37} tables=0 remaining=12 todo=12 long=0
+TauCeti/Algebra/Lie/HighestWeight/Freudenthal.lean: {'math': 59, 'todo': 39, 'name': 14, 'forward': 7, 'lean': 20} tables=0 remaining=10 todo=39 long=0
+TauCeti/Algebra/Lie/HighestWeight/Pushforward.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/HighestWeight/Multiplicity.lean: {'math': 20, 'todo': 15, 'module': 1, 'name': 8, 'forward': 4, 'lean': 11} tables=0 remaining=12 todo=15 long=0
+TauCeti/Algebra/Lie/HighestWeight/Maximal.lean: {'forward': 13, 'todo': 19, 'math': 28, 'name': 6, 'lean': 14} tables=0 remaining=18 todo=19 long=0
+TauCeti/Algebra/Lie/HighestWeight/OrbitSum.lean: {'math': 9, 'todo': 30, 'name': 6, 'forward': 3, 'lean': 11} tables=0 remaining=23 todo=30 long=0
+TauCeti/Algebra/Lie/HighestWeight/Module.lean: {'todo': 24, 'math': 44, 'name': 7, 'forward': 13, 'lean': 30} tables=0 remaining=23 todo=24 long=0
+TauCeti/Algebra/Lie/HighestWeight/Pieri.lean: {'math': 46, 'module': 1, 'todo': 38, 'forward': 8, 'name': 6, 'lean': 23} tables=0 remaining=15 todo=38 long=0
+TauCeti/Algebra/Lie/HighestWeight/Minuscule.lean: {'math': 38, 'todo': 31, 'forward': 17, 'module': 1, 'name': 21, 'lean': 15} tables=0 remaining=25 todo=31 long=0
+TauCeti/Algebra/Lie/HighestWeight/Reflection.lean: {'math': 11, 'todo': 3, 'module': 3, 'module-unchecked': 1, 'forward': 5, 'lean': 25, 'name': 2} tables=0 remaining=2 todo=3 long=0
+TauCeti/Algebra/Lie/HighestWeight/RacahSpeiser.lean: {'math': 14, 'todo': 25, 'name': 6, 'forward': 4, 'lean': 16} tables=0 remaining=3 todo=25 long=0
+TauCeti/Algebra/Lie/HighestWeight/Presentation.lean: {'todo': 40, 'math': 34, 'forward': 10, 'name': 7, 'lean': 18} tables=0 remaining=26 todo=40 long=0
+TauCeti/Algebra/Lie/HighestWeight/Trivial.lean: {'math': 6, 'forward': 3, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/HighestWeight/Tensor.lean: {'math': 5, 'todo': 31, 'name': 4, 'forward': 4, 'lean': 2, 'module': 1} tables=0 remaining=17 todo=31 long=0
+TauCeti/Algebra/Lie/HighestWeight/SimpleSubmodule.lean: {'math': 24, 'todo': 9, 'module-unchecked': 1, 'name': 3, 'forward': 2, 'lean': 2} tables=0 remaining=7 todo=9 long=0
+TauCeti/Algebra/Lie/HighestWeight/Separation.lean: {'math': 25, 'todo': 54, 'module': 3, 'forward': 9, 'name': 15, 'lean': 14} tables=0 remaining=35 todo=54 long=0
+TauCeti/Algebra/Lie/HighestWeight/Verma/Induced.lean: {'todo': 13, 'module': 1, 'math': 25, 'name': 3, 'forward': 6, 'lean': 1} tables=0 remaining=9 todo=13 long=0
+TauCeti/Algebra/Lie/HighestWeight/Verma/Hom.lean: {'math': 16, 'todo': 31, 'name': 4, 'forward': 9, 'module-unchecked': 1, 'lean': 9} tables=0 remaining=18 todo=31 long=0
+TauCeti/Algebra/Lie/HighestWeight/TracePower.lean: {'math': 71, 'name': 10, 'todo': 48, 'forward': 8, 'lean': 22} tables=0 remaining=10 todo=48 long=0
+TauCeti/Algebra/Lie/HighestWeight/Verma/Bruhat.lean: {'todo': 79, 'math': 21, 'name': 9, 'forward': 15, 'lean': 18} tables=0 remaining=26 todo=79 long=0
+TauCeti/Algebra/Lie/HighestWeight/Verma/Flag.lean: {'math': 64, 'todo': 21, 'name': 5, 'forward': 5, 'lean': 26} tables=0 remaining=17 todo=21 long=0
+TauCeti/Algebra/Lie/HighestWeight/Verma/BGG.lean: {'math': 52, 'todo': 62, 'name': 17, 'forward': 17, 'lean': 19} tables=0 remaining=20 todo=62 long=0
+TauCeti/Algebra/Lie/HighestWeight/Verma/PositiveRoot.lean: {'todo': 51, 'math': 38, 'module': 1, 'forward': 6, 'name': 1, 'lean': 19} tables=0 remaining=23 todo=51 long=0
+TauCeti/Algebra/Lie/HighestWeight/Verma/SimpleRoot.lean: {'todo': 28, 'math': 15, 'name': 5, 'forward': 4, 'lean': 7} tables=0 remaining=14 todo=28 long=0
+TauCeti/Algebra/Lie/HighestWeight/Verma/Uniqueness.lean: {'todo': 14, 'name': 4, 'math': 19, 'forward': 6, 'lean': 1} tables=0 remaining=3 todo=14 long=0
+TauCeti/Algebra/Lie/HighestWeight/Verma/Reductive.lean: {'math': 21, 'name': 4, 'todo': 77, 'forward': 6, 'lean': 25} tables=0 remaining=3 todo=77 long=0
+TauCeti/Algebra/Lie/HighestWeight/Weight/HalfIntegral.lean: {'math': 7, 'todo': 4, 'name': 1, 'module': 1} tables=0 remaining=4 todo=4 long=0
+TauCeti/Algebra/Lie/HighestWeight/Weight/Density.lean: {'math': 25, 'todo': 6, 'forward': 3, 'lean': 2, 'name': 1} tables=0 remaining=2 todo=6 long=0
+TauCeti/Algebra/Lie/HighestWeight/Weight/Lattice.lean: {'math': 18, 'module': 1, 'todo': 12, 'forward': 10, 'name': 4, 'lean': 1} tables=0 remaining=6 todo=12 long=0
+TauCeti/Algebra/Lie/HighestWeight/Verma.lean: {'math': 94, 'todo': 128, 'module': 3, 'forward': 36, 'name': 21, 'lean': 44} tables=0 remaining=99 todo=128 long=0
+TauCeti/Algebra/Lie/HighestWeight/Verma/WeightBasis.lean: {'math': 73, 'todo': 26, 'name': 6, 'forward': 4, 'lean': 23} tables=0 remaining=21 todo=26 long=0
+TauCeti/Algebra/Lie/HighestWeight/Weyl/Coinvariants.lean: {'math': 7, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/HighestWeight/Verma/Shapovalov.lean: {'math': 95, 'todo': 51, 'forward': 10, 'name': 3, 'lean': 39} tables=0 remaining=6 todo=51 long=0
+TauCeti/Algebra/Lie/HighestWeight/Weight/Support.lean: {'math': 16, 'todo': 8, 'module-unchecked': 1, 'forward': 2, 'module': 1, 'name': 11, 'lean': 12} tables=0 remaining=7 todo=8 long=0
+TauCeti/Algebra/Lie/Hom.lean: {'name': 13, 'forward': 8, 'math': 12, 'lean': 31, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Algebra/Lie/HighestWeight/Weyl/WeylVectorMultiple.lean: {'math': 24, 'todo': 4, 'name': 2, 'forward': 3} tables=0 remaining=4 todo=4 long=0
+TauCeti/Algebra/Lie/HighestWeight/Weyl/Inversion.lean: {'math': 26, 'name': 4, 'todo': 11, 'forward': 5, 'lean': 10} tables=0 remaining=1 todo=11 long=0
+TauCeti/Algebra/Lie/HighestWeight/Weight/Verma.lean: {'math': 39, 'todo': 47, 'name': 6, 'forward': 14, 'lean': 15} tables=0 remaining=36 todo=47 long=0
+TauCeti/Algebra/Lie/HighestWeight/Weyl/Character.lean: {'math': 53, 'todo': 26, 'name': 9, 'forward': 7, 'lean': 20, 'forward_lean': 1} tables=0 remaining=13 todo=26 long=0
+TauCeti/Algebra/Lie/HighestWeight/Weyl/Dimension.lean: {'math': 45, 'todo': 14, 'name': 5, 'module': 1, 'forward': 7, 'lean': 7} tables=0 remaining=5 todo=14 long=0
+TauCeti/Algebra/Lie/HighestWeight/Weyl/Equidistribution.lean: {'math': 76, 'name': 2, 'todo': 7, 'forward': 2, 'lean': 12} tables=0 remaining=6 todo=7 long=0
+TauCeti/Algebra/Lie/IndefiniteUnitary/Cartan.lean: {'todo': 7, 'name': 3, 'forward': 1} tables=0 remaining=4 todo=7 long=0
+TauCeti/Algebra/Lie/IndefiniteUnitary.lean: {'math': 55, 'todo': 52, 'name': 5, 'module-unchecked': 1, 'forward': 5} tables=0 remaining=41 todo=52 long=0
+TauCeti/Algebra/Lie/InvariantForm/Pi.lean: {'forward': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/InvariantForm/Basic.lean: {'math': 27, 'todo': 19, 'name': 8, 'module-unchecked': 1, 'forward': 21, 'lean': 25} tables=0 remaining=15 todo=19 long=0
+TauCeti/Algebra/Lie/IndefiniteUnitary/RankOne/RootPairing.lean: {'todo': 26, 'math': 10, 'name': 6, 'forward': 3, 'lean': 1} tables=0 remaining=6 todo=26 long=0
+TauCeti/Algebra/Lie/InvariantForm/BracketNorm.lean: {'math': 36, 'todo': 4, 'name': 4, 'forward': 4, 'lean': 17} tables=0 remaining=2 todo=4 long=0
+TauCeti/Algebra/Lie/InnerAutomorphism.lean: {'math': 72, 'todo': 13, 'name': 8, 'forward': 17, 'module': 1, 'lean': 26, 'attr': 1, 'tactic': 1, 'forward_lean': 3} tables=0 remaining=8 todo=13 long=0
+TauCeti/Algebra/Lie/InvariantForm/Exponential.lean: {'todo': 9, 'math': 34, 'forward': 2, 'name': 2, 'module-unchecked': 1, 'lean': 8} tables=0 remaining=9 todo=9 long=0
+TauCeti/Algebra/Lie/InvariantForm/Positive.lean: {'math': 5, 'module': 1, 'forward': 9, 'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/InvariantForm/CartanInteger.lean: {'math': 41, 'todo': 17, 'forward': 6, 'name': 3, 'lean': 30} tables=0 remaining=7 todo=17 long=0
+TauCeti/Algebra/Lie/IndefiniteUnitary/RankOne.lean: {'todo': 59, 'math': 115, 'name': 3, 'forward_lean': 25, 'forward': 5, 'lean': 6} tables=0 remaining=22 todo=59 long=0
+TauCeti/Algebra/Lie/InvariantForm/RootPlane/Decomposition.lean: {'math': 26, 'name': 5, 'todo': 2, 'forward': 2, 'lean': 7} tables=0 remaining=1 todo=2 long=0
+TauCeti/Algebra/Lie/InvariantForm/RootPlane/Chamber.lean: {'math': 16, 'todo': 5, 'name': 4, 'forward': 2, 'lean': 4} tables=0 remaining=4 todo=5 long=0
+TauCeti/Algebra/Lie/InvariantForm/RootPlane.lean: {'math': 42, 'todo': 12, 'forward': 2, 'module-unchecked': 1, 'module': 1, 'name': 4, 'lean': 14} tables=0 remaining=7 todo=12 long=0
+TauCeti/Algebra/Lie/InvariantForm/RankOne.lean: {'math': 54, 'todo': 30, 'name': 10, 'forward': 9, 'forward_lean': 3, 'lean': 28} tables=0 remaining=17 todo=30 long=0
+TauCeti/Algebra/Lie/Isotypic.lean: {'forward': 6, 'module-unchecked': 2, 'lean': 10} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/InvariantForm/RootPlane/Center.lean: {'math': 59, 'todo': 19, 'forward': 10, 'name': 3, 'lean': 7} tables=0 remaining=16 todo=19 long=0
+TauCeti/Algebra/Lie/InvariantForm/Reflection.lean: {'math': 87, 'todo': 21, 'module-unchecked': 1, 'forward': 6, 'name': 2, 'lean': 34} tables=0 remaining=6 todo=21 long=0
+TauCeti/Algebra/Lie/KacMoody/AntiInvolution.lean: {'forward': 2, 'math': 1, 'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/InvariantForm/RootPlane/Multiplicity.lean: {'math': 31, 'todo': 4, 'name': 3, 'module': 2, 'forward': 4, 'lean': 4} tables=0 remaining=2 todo=4 long=0
+TauCeti/Algebra/Lie/KacMoody/Borel.lean: {'math': 21, 'todo': 12, 'forward': 1, 'module-unchecked': 1, 'lean': 2} tables=0 remaining=1 todo=12 long=0
+TauCeti/Algebra/Lie/InvariantForm/RootPlane/Length.lean: {'math': 74, 'todo': 14, 'name': 6, 'forward': 4, 'module-unchecked': 1, 'lean': 5} tables=0 remaining=2 todo=14 long=0
+TauCeti/Algebra/Lie/KacMoody/CentralSplitting.lean: {'math': 4, 'forward': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/KacMoody/Enveloping.lean: {'math': 5, 'name': 1, 'module': 1, 'module-unchecked': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/KacMoody/Functoriality.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/KacMoody/CategoryO.lean: {'math': 31, 'todo': 5} tables=0 remaining=0 todo=5 long=0
+TauCeti/Algebra/Lie/KacMoody/CartanInjective.lean: {'math': 69, 'todo': 5, 'forward': 7, 'name': 1, 'module-unchecked': 1, 'lean': 9} tables=0 remaining=3 todo=5 long=0
+TauCeti/Algebra/Lie/KacMoody/ContravariantDual.lean: {'todo': 4, 'math': 14, 'name': 6, 'forward': 3, 'lean': 4} tables=0 remaining=4 todo=4 long=0
+TauCeti/Algebra/Lie/InvariantForm/RootPlane/RootPairing.lean: {'math': 70, 'todo': 15, 'forward': 11, 'name': 5, 'module-unchecked': 1, 'lean': 18} tables=0 remaining=4 todo=15 long=0
+TauCeti/Algebra/Lie/KacMoody/ISupWeightSpace.lean: {'math': 5, 'forward': 4, 'lean': 6} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/KacMoody/Basic.lean: {'math': 85, 'name': 11, 'todo': 19, 'forward': 19, 'lean': 37} tables=0 remaining=16 todo=19 long=0
+TauCeti/Algebra/Lie/InvariantForm/RootPlane/Reduced.lean: {'math': 100, 'todo': 25, 'forward': 12, 'name': 9, 'lean': 18} tables=0 remaining=16 todo=25 long=0
+TauCeti/Algebra/Lie/KacMoody/Integrable.lean: {'math': 5, 'todo': 4, 'name': 1, 'module-unchecked': 2} tables=0 remaining=0 todo=4 long=0
+TauCeti/Algebra/Lie/KacMoody/Reflection.lean: {'todo': 4, 'math': 9, 'module-unchecked': 1, 'name': 2, 'forward': 1, 'lean': 2} tables=0 remaining=2 todo=4 long=0
+TauCeti/Algebra/Lie/KacMoody/Verma/Free.lean: {'math': 28, 'todo': 33, 'name': 6, 'module-unchecked': 1, 'forward': 9, 'lean': 7} tables=0 remaining=2 todo=33 long=0
+TauCeti/Algebra/Lie/KacMoody/HighestWeight.lean: {'math': 75, 'todo': 12, 'forward': 11, 'lean': 45, 'name': 1} tables=0 remaining=5 todo=12 long=0
+TauCeti/Algebra/Lie/KacMoody/Irreducible.lean: {'todo': 65, 'math': 29, 'name': 4, 'module-unchecked': 1, 'forward': 11, 'lean': 18} tables=0 remaining=31 todo=65 long=0
+TauCeti/Algebra/Lie/KacMoody/Verma/Induced.lean: {'todo': 7, 'module-unchecked': 1, 'forward': 2, 'math': 7} tables=0 remaining=0 todo=7 long=0
+TauCeti/Algebra/Lie/KacMoody/Verma.lean: {'math': 45, 'todo': 51, 'name': 4, 'module-unchecked': 1, 'forward': 13, 'module': 1, 'lean': 19} tables=0 remaining=8 todo=51 long=0
+TauCeti/Algebra/Lie/KacMoody/Triangular.lean: {'math': 81, 'todo': 18, 'module': 3, 'name': 28, 'forward': 11, 'lean': 36} tables=0 remaining=11 todo=18 long=0
+TauCeti/Algebra/Lie/Killing/Basic.lean: {'todo': 2, 'name': 8, 'math': 2, 'forward': 10, 'lean': 5} tables=0 remaining=1 todo=2 long=0
+TauCeti/Algebra/Lie/Killing/BaseChange.lean: {'todo': 10, 'math': 6, 'name': 5, 'forward': 3, 'lean': 2} tables=0 remaining=6 todo=10 long=0
+TauCeti/Algebra/Lie/KacMoody/RootSpace.lean: {'todo': 20, 'math': 78, 'module': 2, 'forward': 30, 'name': 11, 'module-unchecked': 1, 'lean': 51} tables=0 remaining=11 todo=20 long=0
+TauCeti/Algebra/Lie/Killing/CompactIdeal.lean: {'math': 2, 'name': 1, 'forward': 12, 'lean': 6} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/KacMoody/Verma/Basis.lean: {'math': 36, 'todo': 39, 'name': 7, 'forward': 9, 'module-unchecked': 1, 'lean': 8} tables=0 remaining=17 todo=39 long=0
+TauCeti/Algebra/Lie/Killing/CompactIdeal/Prod.lean: {'math': 17, 'name': 3, 'forward': 4, 'lean': 10} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Killing/DualBasis.lean: {'module': 2, 'math': 11, 'todo': 8, 'forward': 5, 'lean': 4, 'name': 2, 'forward_lean': 2} tables=0 remaining=1 todo=8 long=0
+TauCeti/Algebra/Lie/Killing/AdNilpotent.lean: {'math': 76, 'name': 11, 'todo': 27, 'forward': 14, 'forward_lean': 6, 'lean': 6} tables=0 remaining=26 todo=27 long=0
+TauCeti/Algebra/Lie/Killing/ChevalleyRestriction.lean: {'math': 33, 'todo': 9, 'name': 6, 'forward': 3, 'lean': 11} tables=0 remaining=4 todo=9 long=0
+TauCeti/Algebra/Lie/Killing/InvariantForm.lean: {'math': 9, 'name': 3, 'todo': 2, 'forward': 5} tables=0 remaining=1 todo=2 long=0
+TauCeti/Algebra/Lie/Killing/Duality.lean: {'math': 28, 'todo': 7, 'name': 3, 'forward': 9, 'lean': 13} tables=0 remaining=6 todo=7 long=0
+TauCeti/Algebra/Lie/Killing/CartanRestriction.lean: {'math': 78, 'name': 7, 'forward': 21, 'todo': 21, 'lean': 38} tables=0 remaining=6 todo=21 long=0
+TauCeti/Algebra/Lie/Killing/JordanDecomposition/Canonical.lean: {'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Algebra/Lie/Killing/JordanDecomposition/Basic.lean: {'math': 23, 'todo': 5, 'name': 2, 'forward': 3, 'lean': 2, 'forward_lean': 10} tables=0 remaining=5 todo=5 long=0
+TauCeti/Algebra/Lie/Killing/JordanDecomposition/Centralizer.lean: {'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Killing/EndSubalgebra.lean: {'todo': 6, 'math': 35, 'name': 3, 'forward': 2, 'lean': 13} tables=0 remaining=5 todo=6 long=0
+TauCeti/Algebra/Lie/Killing/JordanDecomposition/Cartan.lean: {'todo': 6, 'math': 19, 'forward': 3, 'name': 3, 'lean': 2} tables=0 remaining=1 todo=6 long=0
+TauCeti/Algebra/Lie/Killing/JordanDecomposition/Prod.lean: {'math': 6, 'forward': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Killing/Perfect.lean: {'math': 9, 'todo': 6, 'name': 2, 'forward': 4} tables=0 remaining=6 todo=6 long=0
+TauCeti/Algebra/Lie/Killing/Prod.lean: {'math': 7, 'forward': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Killing/Quotient.lean: {'math': 13, 'forward': 1, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Killing/DualCoxeterNumber.lean: {'math': 57, 'todo': 44, 'name': 7, 'forward': 13, 'lean': 3} tables=0 remaining=2 todo=44 long=0
+TauCeti/Algebra/Lie/Killing/Regular.lean: {'math': 28, 'name': 4, 'todo': 2, 'forward_lean': 2, 'forward': 6, 'lean': 8} tables=0 remaining=2 todo=2 long=0
+TauCeti/Algebra/Lie/Killing/RestrictScalars.lean: {'math': 24, 'forward': 4, 'lean': 14} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Killing/Subalgebra.lean: {'math': 18, 'todo': 6, 'name': 2, 'forward': 2, 'lean': 1} tables=0 remaining=6 todo=6 long=0
+TauCeti/Algebra/Lie/Killing/JordanDecomposition/Representation.lean: {'math': 32, 'todo': 13, 'name': 4, 'forward': 8, 'module-unchecked': 1, 'lean': 14} tables=0 remaining=7 todo=13 long=0
+TauCeti/Algebra/Lie/Killing/SymmetricAlgebra.lean: {'math': 57, 'todo': 7, 'forward': 14, 'module': 1, 'lean': 8} tables=0 remaining=1 todo=7 long=0
+TauCeti/Algebra/Lie/Loop/HahnModule.lean: {'math': 18, 'todo': 1, 'forward': 5, 'name': 1, 'lean': 2} tables=0 remaining=1 todo=1 long=0
+TauCeti/Algebra/Lie/LowerCentralSeries.lean: {'todo': 10, 'math': 18, 'forward': 5, 'lean': 19} tables=0 remaining=10 todo=10 long=0
+TauCeti/Algebra/Lie/Matrix/BaseChange.lean: {'name': 2, 'forward': 1, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Algebra/Lie/LeviDecomposition/Solvable.lean: {'math': 45, 'forward': 5, 'name': 2, 'lean': 7} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Loop/Derivative.lean: {'math': 23, 'todo': 9, 'name': 5, 'forward': 5, 'lean': 3} tables=0 remaining=9 todo=9 long=0
+TauCeti/Algebra/Lie/Matrix/Basis.lean: {'math': 18, 'name': 3, 'todo': 2, 'forward': 2, 'lean': 9} tables=0 remaining=2 todo=2 long=0
+TauCeti/Algebra/Lie/Matrix/IntegralCast.lean: {'math': 1, 'forward': 4, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Matrix/NegConjTranspose.lean: {'math': 2, 'todo': 12, 'module-unchecked': 1, 'forward': 4, 'lean': 2, 'name': 1} tables=0 remaining=4 todo=12 long=0
+TauCeti/Algebra/Lie/Matrix/Single.lean: {'forward': 5, 'math': 7, 'todo': 7, 'lean': 5} tables=0 remaining=7 todo=7 long=0
+TauCeti/Algebra/Lie/ModuleHom.lean: {'todo': 1, 'module': 1, 'forward': 1, 'name': 2} tables=0 remaining=1 todo=1 long=0
+TauCeti/Algebra/Lie/Matrix/NegTranspose.lean: {'math': 15, 'todo': 2, 'forward_lean': 3, 'forward': 9, 'name': 5, 'lean': 7} tables=0 remaining=2 todo=2 long=0
+TauCeti/Algebra/Lie/MaximalCommuting.lean: {'math': 23, 'todo': 2, 'forward': 10, 'lean': 30, 'name': 1} tables=0 remaining=2 todo=2 long=0
+TauCeti/Algebra/Lie/LeviDecomposition/Abelian.lean: {'math': 71, 'forward': 4, 'name': 2, 'todo': 3, 'module': 2, 'lean': 36} tables=0 remaining=3 todo=3 long=0
+TauCeti/Algebra/Lie/Multiplicity/Dual.lean: {'math': 29, 'todo': 3, 'name': 2, 'forward': 3, 'lean': 5} tables=0 remaining=2 todo=3 long=0
+TauCeti/Algebra/Lie/Loop/Cocycle.lean: {'math': 72, 'name': 2, 'todo': 12, 'forward': 12, 'lean': 35} tables=0 remaining=3 todo=12 long=0
+TauCeti/Algebra/Lie/Nilradical.lean: {'math': 22, 'todo': 28, 'forward': 20, 'module-unchecked': 1, 'name': 9, 'module': 1, 'lean': 20} tables=0 remaining=19 todo=28 long=0
+TauCeti/Algebra/Lie/NormTwoShell/Cartan.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Multiplicity.lean: {'todo': 17, 'math': 50, 'name': 7, 'module': 4, 'module-unchecked': 6, 'forward': 15, 'lean': 18} tables=0 remaining=8 todo=17 long=0
+TauCeti/Algebra/Lie/NilpotentExtension.lean: {'math': 59, 'todo': 11, 'forward': 13, 'name': 5, 'module': 1, 'lean': 52} tables=0 remaining=11 todo=11 long=0
+TauCeti/Algebra/Lie/NormTwoShell/Bracket.lean: {'forward': 3, 'name': 5, 'todo': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Algebra/Lie/NormTwoShell/BaseChange.lean: {'math': 12, 'name': 4, 'forward': 2, 'lean': 10, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Algebra/Lie/NormTwoShell/DividedPowers.lean: {'math': 4, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/NormTwoShell/FixedCartan.lean: {'name': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/NormTwoShell/Folding/CartanLattice.lean: {'module': 1, 'name': 4, 'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/NormTwoShell/FullCartan/BaseChange.lean: {'todo': 2, 'math': 2, 'forward': 1, 'name': 2, 'lean': 1} tables=0 remaining=0 todo=2 long=0
+TauCeti/Algebra/Lie/NormTwoShell/CoverLift.lean: {'todo': 10, 'math': 50, 'name': 2, 'forward': 16, 'lean': 28} tables=0 remaining=8 todo=10 long=0
+TauCeti/Algebra/Lie/NormTwoShell/ChevalleyBasis.lean: {'todo': 18, 'math': 64, 'name': 2, 'forward': 15, 'module': 1, 'lean': 18} tables=0 remaining=7 todo=18 long=0
+TauCeti/Algebra/Lie/NormTwoShell/Basic.lean: {'todo': 28, 'math': 62, 'forward_lean': 4, 'forward': 23, 'lean': 22, 'name': 3} tables=0 remaining=16 todo=28 long=0
+TauCeti/Algebra/Lie/NormTwoShell/FullCartan/Center.lean: {'math': 1, 'todo': 1, 'forward': 3} tables=0 remaining=1 todo=1 long=0
+TauCeti/Algebra/Lie/NormTwoShell/FullCartan/ChevalleyBasis.lean: {'todo': 1, 'math': 4, 'name': 2, 'forward': 1, 'module': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Algebra/Lie/NormTwoShell/FixedBasis.lean: {'todo': 13, 'math': 64, 'forward': 21, 'name': 6, 'forward_lean': 3, 'lean': 18} tables=0 remaining=13 todo=13 long=0
+TauCeti/Algebra/Lie/NormTwoShell/Folding/Basic.lean: {'todo': 14, 'math': 58, 'module': 1, 'forward': 10, 'name': 3, 'lean': 35} tables=0 remaining=12 todo=14 long=0
+TauCeti/Algebra/Lie/NormTwoShell/FullCartan/Derived.lean: {'lean': 1, 'math': 1, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Algebra/Lie/NormTwoShell/Order.lean: {'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/NormTwoShell/FullCartan/Fixed.lean: {'todo': 2, 'forward': 3, 'name': 2} tables=0 remaining=1 todo=2 long=0
+TauCeti/Algebra/Lie/NormTwoShell/OppositeRoot.lean: {'math': 3, 'forward': 2, 'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/NormTwoShell/FullCartan/Basic.lean: {'todo': 34, 'math': 65, 'forward_lean': 4, 'name': 7, 'forward': 22, 'lean': 25} tables=0 remaining=23 todo=34 long=0
+TauCeti/Algebra/Lie/NormTwoShell/TrialityD4/Basic.lean: {'forward': 2, 'module': 1, 'name': 4, 'math': 6, 'lean': 5, 'module-unchecked': 1} tables=0 remaining=1 todo=0 long=0
+TauCeti/Algebra/Lie/NormTwoShell/Killing.lean: {'todo': 20, 'math': 59, 'name': 3, 'forward': 10, 'lean': 1} tables=0 remaining=4 todo=20 long=0
+TauCeti/Algebra/Lie/NormTwoShell/Reindex.lean: {'todo': 18, 'math': 35, 'name': 6, 'forward': 19, 'lean': 14} tables=0 remaining=9 todo=18 long=0
+TauCeti/Algebra/Lie/NormTwoShell/FullCartan/CoverLift.lean: {'todo': 18, 'math': 100, 'name': 9, 'forward': 33, 'lean': 66} tables=0 remaining=10 todo=18 long=0
+TauCeti/Algebra/Lie/NormTwoShell/Serre.lean: {'todo': 20, 'math': 50, 'forward': 10, 'name': 2, 'lean': 13} tables=0 remaining=17 todo=20 long=0
+TauCeti/Algebra/Lie/NormTwoShell/TrialityD4/FixedBasis.lean: {'forward_lean': 2, 'lean': 23, 'forward': 5, 'name': 11, 'math': 19, 'module': 1, 'todo': 9} tables=0 remaining=7 todo=9 long=0
+TauCeti/Algebra/Lie/NormTwoShell/TrialityD4/Folding.lean: {'lean': 14, 'name': 9, 'module': 1, 'todo': 5, 'math': 10, 'forward_lean': 5, 'forward': 5} tables=0 remaining=5 todo=5 long=0
+TauCeti/Algebra/Lie/OnRange.lean: {'todo': 8, 'math': 10, 'forward': 3, 'lean': 4} tables=0 remaining=7 todo=8 long=0
+TauCeti/Algebra/Lie/NormTwoShell/TypeA/GraphAutomorphism.lean: {'math': 36, 'forward_lean': 3, 'name': 7, 'todo': 3, 'forward': 4, 'lean': 4} tables=0 remaining=1 todo=3 long=0
+TauCeti/Algebra/Lie/OppositeFiltration.lean: {'math': 5, 'todo': 1, 'lean': 5} tables=0 remaining=1 todo=1 long=0
+TauCeti/Algebra/Lie/NormTwoShell/TypeA/Basic.lean: {'math': 62, 'todo': 9, 'forward_lean': 2, 'name': 6, 'forward': 11, 'lean': 2} tables=0 remaining=7 todo=9 long=0
+TauCeti/Algebra/Lie/Orthogonal.lean: {'forward': 3, 'name': 1, 'math': 2, 'todo': 2, 'module-unchecked': 1, 'lean': 8} tables=0 remaining=1 todo=2 long=0
+TauCeti/Algebra/Lie/OfAssociative.lean: {'todo': 8, 'math': 36, 'name': 5, 'forward': 20, 'forward_lean': 6, 'module-unchecked': 1, 'lean': 29} tables=0 remaining=8 todo=8 long=0
+TauCeti/Algebra/Lie/Killing/NilpotentCone.lean: {'math': 71, 'name': 15, 'forward': 18, 'todo': 8, 'lean': 25} tables=0 remaining=7 todo=8 long=0
+TauCeti/Algebra/Lie/Orthogonal/ComplexAd.lean: {'math': 5, 'todo': 8, 'name': 1} tables=0 remaining=6 todo=8 long=0
+TauCeti/Algebra/Lie/Orthogonal/Cartan.lean: {'todo': 10, 'math': 11, 'name': 1, 'forward': 2, 'lean': 1} tables=0 remaining=10 todo=10 long=0
+TauCeti/Algebra/Lie/Orthogonal/Basic.lean: {'todo': 19, 'math': 30, 'forward_lean': 3, 'forward': 32, 'lean': 9, 'name': 1} tables=0 remaining=14 todo=19 long=0
+TauCeti/Algebra/Lie/Orthogonal/CrossProduct/LieHom.lean: {'math': 23, 'todo': 19, 'name': 5, 'forward': 6, 'forward_lean': 7} tables=0 remaining=13 todo=19 long=0
+TauCeti/Algebra/Lie/NormTwoShell/TrialityD4/Generation.lean: {'lean': 28, 'name': 6, 'todo': 20, 'math': 83, 'forward': 7} tables=0 remaining=18 todo=20 long=0
+TauCeti/Algebra/Lie/Orthogonal/CoadjointOrbit.lean: {'math': 52, 'todo': 23, 'forward': 21, 'name': 6, 'forward_lean': 1, 'module': 1, 'module-unchecked': 1, 'lean': 3} tables=0 remaining=4 todo=23 long=0
+TauCeti/Algebra/Lie/Orthogonal/CrossProduct/Spectrum.lean: {'math': 32, 'todo': 25, 'forward': 4, 'name': 1, 'lean': 4} tables=0 remaining=22 todo=25 long=0
+TauCeti/Algebra/Lie/Orthogonal/CrossProduct/RootPlane.lean: {'math': 38, 'todo': 28, 'name': 5, 'forward': 10, 'module': 2, 'forward_lean': 2} tables=0 remaining=11 todo=28 long=0
+TauCeti/Algebra/Lie/Orthogonal/Killing.lean: {'math': 56, 'todo': 18, 'name': 8, 'forward': 8, 'lean': 9, 'forward_lean': 2} tables=0 remaining=12 todo=18 long=0
+TauCeti/Algebra/Lie/Orthogonal/SlTwo.lean: {'todo': 14, 'math': 27, 'forward': 3, 'forward_lean': 5, 'lean': 8, 'name': 2} tables=0 remaining=7 todo=14 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/Basic.lean: {'math': 16, 'forward_lean': 1, 'todo': 4, 'forward': 8} tables=0 remaining=1 todo=4 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/CartanBasis.lean: {'math': 6} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/Center.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/Basis.lean: {'todo': 4, 'name': 5, 'math': 9, 'forward_lean': 3, 'forward': 5, 'module-unchecked': 1, 'lean': 2} tables=0 remaining=1 todo=4 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/Generation.lean: {'math': 6, 'name': 2, 'forward': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/Killing.lean: {'name': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/GeneratorRelations.lean: {'math': 11, 'forward': 10, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/RankOne.lean: {'todo': 39, 'math': 59, 'name': 8, 'forward_lean': 3, 'forward': 5, 'lean': 7} tables=0 remaining=16 todo=39 long=0
+TauCeti/Algebra/Lie/Orthogonal/CrossProduct.lean: {'math': 102, 'todo': 55, 'name': 2, 'module': 1, 'forward_lean': 9, 'forward': 26, 'module-unchecked': 1, 'lean': 9} tables=0 remaining=23 todo=55 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/DiagonalCartan.lean: {'todo': 6, 'math': 30, 'forward': 8, 'module': 1, 'lean': 3} tables=0 remaining=7 todo=6 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/Reindex.lean: {'forward': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/Root/AllGenerators.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/Root/Coordinates.lean: {'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/Root/Block.lean: {'math': 7, 'todo': 2, 'forward': 1} tables=0 remaining=2 todo=2 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/Pinned.lean: {'math': 2, 'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/Root/Space.lean: {'math': 18, 'module-unchecked': 2, 'module': 1, 'lean': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/Serre/Presentation.lean: {'name': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/Serre/Relations.lean: {'module': 1, 'math': 10, 'name': 2, 'forward': 7} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/Root/Generators.lean: {'todo': 6, 'math': 70, 'forward': 7, 'forward_lean': 1, 'name': 7, 'lean': 2} tables=0 remaining=1 todo=6 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/Root/SumGenerators.lean: {'todo': 19, 'math': 50, 'module': 2, 'forward': 18, 'module-unchecked': 1, 'lean': 2} tables=0 remaining=7 todo=19 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/ClosedRootSubgroup.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/CharacterMap.lean: {'math': 5, 'name': 1, 'module-unchecked': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/ChevalleyRelations.lean: {'math': 8, 'todo': 1, 'forward': 6, 'module-unchecked': 1, 'name': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/FixedPoints.lean: {'todo': 2, 'math': 17, 'forward': 4, 'lean': 4} tables=0 remaining=1 todo=2 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/BaseChange.lean: {'forward_lean': 1, 'math': 23, 'forward': 16, 'module-unchecked': 1, 'lean': 9, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/DoubleBond.lean: {'math': 13, 'todo': 5, 'name': 3, 'module': 1} tables=0 remaining=3 todo=5 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/Basic.lean: {'math': 43, 'forward_lean': 5, 'forward': 11, 'name': 1, 'module-unchecked': 1, 'lean': 10, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/Generated/BaseChange.lean: {'module-unchecked': 1, 'module': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/Gauss.lean: {'math': 1, 'name': 1, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/Frobenius.lean: {'forward_lean': 1, 'math': 27, 'todo': 1, 'forward': 9, 'module-unchecked': 2, 'lean': 4, 'tactic': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Algebra/Lie/Orthogonal/Split.lean: {'todo': 56, 'math': 126, 'forward': 22, 'lean': 51, 'name': 13} tables=0 remaining=39 todo=56 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/Generated/Coroot.lean: {'module-unchecked': 2, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/Generated/Connected.lean: {'math': 4, 'module-unchecked': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/Generated/Positive/Basic.lean: {'math': 1, 'forward': 4, 'module-unchecked': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/Generated/Basic.lean: {'math': 24, 'forward': 9, 'todo': 1, 'lean': 17} tables=0 remaining=0 todo=1 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/Generated/Positive/Specialization.lean: {'module': 2, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/Generated/Positive/BaseChange.lean: {'todo': 2, 'module': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/Generated/Positive/BorelCandidate.lean: {'math': 10, 'forward': 6, 'name': 5, 'forward_lean': 1, 'module-unchecked': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/Generated/Positive/WeightOrder.lean: {'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/Generated/Positive/StandardComodule.lean: {'math': 8, 'forward': 4, 'module-unchecked': 1, 'name': 1, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/Generated/Smooth.lean: {'math': 5, 'module-unchecked': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/Generated/Positive/SolvableOvergroup.lean: {'module-unchecked': 1, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/Generated/StandardComodule.lean: {'math': 9, 'name': 1, 'forward': 6, 'module-unchecked': 1, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/Generated/Reductive.lean: {'math': 10, 'name': 1, 'forward': 1, 'module-unchecked': 1, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/Generated/TorusCentralizer.lean: {'math': 2, 'forward': 2, 'module-unchecked': 1, 'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/Generated/RootWeight.lean: {'math': 3, 'lean': 4, 'module-unchecked': 2, 'module': 1, 'forward': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/Generated/UnipotentRadical.lean: {'math': 4, 'forward': 1, 'module-unchecked': 1, 'module': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/Generated/WeightTorus.lean: {'math': 4, 'forward': 4, 'module-unchecked': 1, 'module': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/PointsFunctor.lean: {'forward': 1, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/Root/Coordinates.lean: {'module-unchecked': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/Pinned.lean: {'name': 3, 'todo': 1, 'math': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/Generation.lean: {'math': 15, 'forward': 8, 'module-unchecked': 3, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/RankOne.lean: {'math': 3, 'forward': 4, 'name': 1, 'module': 1, 'todo': 3, 'lean': 1} tables=0 remaining=2 todo=3 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/IntegralMatrix.lean: {'forward': 1, 'todo': 12, 'math': 9, 'lean': 2} tables=0 remaining=11 todo=12 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/Positive.lean: {'math': 4, 'forward': 5, 'name': 2, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/Root/Coroot.lean: {'module-unchecked': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/Root/Differential.lean: {'math': 6, 'forward': 4, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/Root/Weights.lean: {'math': 3, 'name': 2, 'forward': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/StandardComodule.lean: {'math': 13, 'forward': 8, 'module-unchecked': 1, 'name': 1, 'lean': 1, 'forward_lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/RankTwo.lean: {'math': 24, 'todo': 17, 'lean': 9, 'forward_lean': 2, 'forward': 14, 'name': 8} tables=0 remaining=14 todo=17 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/Standard.lean: {'todo': 2, 'math': 3, 'name': 1, 'lean': 1} tables=0 remaining=2 todo=2 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/Weyl/Square.lean: {'math': 5, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/TorusCentralizer.lean: {'math': 2, 'forward': 4, 'module-unchecked': 2, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/WeightTorus.lean: {'math': 7, 'forward': 5, 'module-unchecked': 1, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/Weyl.lean: {'math': 3, 'module-unchecked': 1, 'module': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/Weyl/Orthogonal.lean: {'math': 1, 'todo': 1, 'name': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/SpinCarrier/UnipotentRadical.lean: {'math': 8, 'name': 1, 'forward': 2, 'module-unchecked': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/Basic.lean: {'math': 11, 'forward': 4, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/Folding/RootVectors.lean: {'module': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/GraphAutomorphism.lean: {'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/Folding/Eigenspaces.lean: {'name': 3, 'math': 4, 'forward_lean': 1, 'forward': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/GraphAutomorphism/Coordinates.lean: {'forward': 1, 'forward_lean': 2, 'name': 11, 'math': 6, 'todo': 1, 'lean': 8} tables=0 remaining=1 todo=1 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeB/VectorWeights.lean: {'math': 19, 'todo': 2, 'forward_lean': 1, 'name': 3, 'forward': 6} tables=0 remaining=1 todo=2 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/DiagonalCartan.lean: {'todo': 6, 'math': 35, 'forward': 8, 'module': 1, 'lean': 4} tables=0 remaining=7 todo=6 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/CartanBasis.lean: {'math': 6, 'name': 2, 'module': 1, 'forward': 5, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/Basis.lean: {'name': 3, 'math': 7, 'forward': 2, 'forward_lean': 1, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/GraphAutomorphism/Fixed.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/GraphAutomorphism/Numbered.lean: {'forward_lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/GraphAutomorphism/Restriction.lean: {'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/Root/Basis.lean: {'lean': 1, 'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/Root/Coordinates.lean: {'math': 10, 'forward_lean': 2, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/Root/DiagonalBasis.lean: {'todo': 1, 'module-unchecked': 1, 'forward': 5, 'math': 2, 'lean': 2} tables=0 remaining=0 todo=1 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/Root/Generation.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/Root/AllGenerators.lean: {'math': 23, 'name': 1, 'forward': 9, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/Root/Classification.lean: {'math': 30, 'forward': 4, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/Killing.lean: {'forward_lean': 1, 'math': 5, 'name': 1, 'todo': 2, 'forward': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/Pinned.lean: {'forward': 1, 'forward_lean': 1, 'name': 2, 'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/Root/PositiveSpan.lean: {'math': 11, 'forward': 3, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/Serre/PositiveSimpleRootSpan.lean: {'math': 3, 'forward': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/Root/RootDatum.lean: {'math': 18, 'forward': 4, 'lean': 6, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/Root/Space.lean: {'todo': 5, 'math': 24, 'forward': 2, 'lean': 4} tables=0 remaining=5 todo=5 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/Serre/RootGenerator.lean: {'math': 5, 'name': 3, 'forward': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/Serre/Presentation.lean: {'todo': 1, 'name': 1, 'math': 7, 'forward': 5} tables=0 remaining=0 todo=1 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/Serre/Equiv.lean: {'name': 17, 'forward_lean': 1, 'forward': 19, 'math': 13, 'todo': 1, 'lean': 6} tables=0 remaining=1 todo=1 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/SpinCarrier/ClosedRootSubgroup.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/SpinCarrier/CharacterMap.lean: {'math': 2, 'name': 3, 'module-unchecked': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/SpinCarrier/CompletelyReducible.lean: {'math': 2, 'forward': 1, 'module-unchecked': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/Root/Generators.lean: {'math': 43, 'todo': 29, 'name': 10, 'forward': 19, 'forward_lean': 2, 'module-unchecked': 2, 'lean': 11, 'tactic': 2} tables=0 remaining=17 todo=29 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/SpinCarrier/ChevalleyRelations.lean: {'math': 6, 'forward_lean': 1, 'forward': 4, 'module-unchecked': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/SpinCarrier/Generated/BaseChange.lean: {'forward': 2, 'module-unchecked': 1, 'name': 1, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/SpinCarrier/BaseChange.lean: {'math': 35, 'name': 3, 'forward': 20, 'module-unchecked': 1, 'todo': 3, 'lean': 8} tables=0 remaining=1 todo=3 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/SpinCarrier/Generated/Connected.lean: {'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/SpinCarrier/FixedPoints.lean: {'math': 17, 'todo': 2, 'forward': 5, 'lean': 4} tables=0 remaining=1 todo=2 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/SpinCarrier/Generated/Basic.lean: {'math': 13, 'forward': 12, 'module-unchecked': 2, 'lean': 7} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/SpinCarrier/Basic.lean: {'math': 43, 'forward_lean': 3, 'forward': 12, 'name': 4, 'module-unchecked': 3, 'lean': 13, 'module': 1, 'tactic': 3, 'todo': 2} tables=0 remaining=1 todo=2 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/SpinCarrier/Datum.lean: {'math': 12, 'todo': 2, 'name': 7, 'forward_lean': 4, 'forward': 6, 'module-unchecked': 1, 'lean': 5} tables=0 remaining=2 todo=2 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/SpinCarrier/Frobenius.lean: {'todo': 4, 'math': 31, 'forward': 12, 'module-unchecked': 1, 'lean': 7, 'tactic': 1} tables=0 remaining=2 todo=4 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/SpinCarrier/Generated/Coroot.lean: {'module-unchecked': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/SpinCarrier/Generated/Positive/BaseChange.lean: {'math': 1, 'module-unchecked': 1, 'todo': 1, 'module': 2} tables=0 remaining=0 todo=1 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/SpinCarrier/Generated/Positive/Specialization.lean: {'forward': 3, 'module': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/SpinCarrier/Generated/Positive/Basic.lean: {'math': 11, 'forward': 5, 'module-unchecked': 1, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/SpinCarrier/Generated/Positive/WeightOrder.lean: {'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/SpinCarrier/Generated/Positive/BorelCandidate.lean: {'math': 8, 'forward': 6, 'name': 6, 'module-unchecked': 2, 'lean': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Algebra/Lie/Orthogonal/TypeD/SpinCarrier/Generated/Positive/StandardComodule.lean: {'math': 8, 'forward': 4, 'module-unchecked': 1, 'name': 1, 'lean': 2} tables=0 remaining=0 todo=0 long=0

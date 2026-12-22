@@ -11,80 +11,93 @@ public import Mathlib.CategoryTheory.Monoidal.Closed.Braided
 public import TauCeti.Algebra.Homology.LinearHomComplex.Basic
 public import TauCeti.Algebra.Homology.Monoidal.Braiding
 public import TauCeti.Algebra.Homology.Monoidal.Tensor.Differential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Composition of cochains as a morphism of `R`-linear Hom complexes
+# Composition of cochains as a morphism of $`R`-linear Hom complexes
 
-Composition of cochains is `R`-bilinear and satisfies the Leibniz rule
+Composition of cochains is $`R`-bilinear and satisfies the Leibniz rule
 
-`δ (z₁.comp z₂) = z₁.comp (δ z₂) + (-1)^{|z₂|} • (δ z₁).comp z₂`
+$`\delta(\operatorname{comp}(z_1, z_2)) = \operatorname{comp}(z_1, \delta(z_2)) + (-1)^{|z_2|} \cdot \operatorname{comp}(\delta(z_1), z_2)`
 
-(Mathlib's `CochainComplex.HomComplex.δ_comp`; `Cochain.comp` is written in diagrammatic order, so
-`z₁ : Cochain F G n₁` comes first and `z₂ : Cochain G K n₂` second).  Together these say exactly
-that composition is a *closed degree-zero* map of `R`-linear Hom complexes, that is, a morphism
+(Mathlib's {name}`CochainComplex.HomComplex.δ_comp`;
+{name (full := CochainComplex.HomComplex.Cochain.comp)}`Cochain.comp` is written in diagrammatic
+order, so $`z_1 : \operatorname{Cochain}(F, G, n_1)` comes first and
+$`z_2 : \operatorname{Cochain}(G, K, n_2)` second). Together these say exactly that composition is a
+_closed degree-zero_ map of $`R`-linear Hom complexes, that is, a morphism
 
-`linearHomComplex R G K ⊗ linearHomComplex R F G ⟶ linearHomComplex R F K`
+$`\operatorname{linearHomComplex}(R, G, K) \otimes \operatorname{linearHomComplex}(R, F, G) \longrightarrow \operatorname{linearHomComplex}(R, F, K)`
 
-in `CochainComplex (ModuleCat R) ℤ`.  The order of the two tensor factors is forced by the Koszul
-sign rule: a morphism `φ` out of a tensor product of complexes is a chain map exactly when
-`d (φ (x ⊗ y)) = φ (d x ⊗ y) + (-1)^{|x|} φ (x ⊗ d y)`, so the sign is carried by the term whose
-differential hits the *second* factor.  In `δ_comp` the sign is carried by `(δ z₁).comp z₂`, the
-term differentiating `z₁`; hence `z₁` must be the second tensor factor and `z₂` the first.  This
-is Keller's `m₂ (g, f) = g ∘ f` convention.
+in $`\operatorname{CochainComplex}(\operatorname{ModuleCat}(R), \mathbb{Z})`. The order of the two
+tensor factors is forced by the Koszul sign rule: a morphism $`\varphi` out of a tensor product of
+complexes is a chain map exactly when
+$`d (\varphi (x \otimes y)) = \varphi (d x \otimes y) + (-1)^{|x|} \varphi (x \otimes d y)`, so the
+sign is carried by the term whose differential hits the _second_ factor. In
+{name (full := CochainComplex.HomComplex.δ_comp)}`δ_comp` the sign is carried by
+$`\operatorname{comp}(\delta(z_1), z_2)`, the term differentiating $`z_1`; hence $`z_1` must be the
+second tensor factor and $`z_2` the first. This is Keller's $`m_2 (g, f) = g \circ f` convention.
 
-Mathlib's `CategoryTheory.EnrichedCategory` instead asks for
-`Hom(X, Y) ⊗ Hom(Y, Z) ⟶ Hom(X, Z)`; converting between the two orders is exactly the Koszul
-braiding of `CochainComplex (ModuleCat R) ℤ`, built in
-`TauCeti/Algebra/Homology/Monoidal/Braiding.lean` and imported here.  The `EnrichedCategory`
+Mathlib's {name (scope := "Mathlib.CategoryTheory.Enriched.Basic")}`CategoryTheory.EnrichedCategory`
+instead asks for
+$`\operatorname{Hom}(X, Y) \otimes \operatorname{Hom}(Y, Z) \longrightarrow \operatorname{Hom}(X, Z)`;
+converting between the two orders is exactly the Koszul braiding of
+$`\operatorname{CochainComplex}(\operatorname{ModuleCat}(R), \mathbb{Z})`, built in
+{module}`TauCeti.Algebra.Homology.Monoidal.Braiding` and imported here. The
+{name (scope := "Mathlib.CategoryTheory.Enriched.Basic") (full := CategoryTheory.EnrichedCategory)}`EnrichedCategory`
 instance and its associativity and unit axioms in Mathlib's factor order are constructed in
-`TauCeti/Algebra/Homology/LinearHomComplex/Enrichment.lean`.
+{module -checked}`TauCeti.Algebra.Homology.LinearHomComplex.Enrichment`.
 
-The monoidal structure used here is Mathlib's `HomologicalComplex.monoidalCategory` at
-`ComplexShape.up ℤ`; nothing is re-totalized.  The component equations for the whiskerings, the
+The monoidal structure used here is Mathlib's {name}`HomologicalComplex.monoidalCategory` at
+{lean}`ComplexShape.up ℤ`; nothing is re-totalized. The component equations for the whiskerings, the
 unitors and the associator, which Mathlib does not state, are taken from
-`TauCeti/Algebra/Homology/Monoidal/Summand.lean` rather than repeated here.  The
-colimit-preservation hypotheses of Mathlib's monoidal structure are discharged
-by Mathlib's instances for a braided monoidal closed category, so
-`Mathlib.CategoryTheory.Monoidal.Closed.Braided`, imported here, is what makes the
-tensor product of cochain complexes exist at all.  Note that `ModuleCat.{v} R` is monoidal only for
-a commutative `R : Type v`, so this file, unlike
-`TauCeti/Algebra/Homology/LinearHomComplex/Basic.lean`, requires `CommRing R` and ties the ring to
-the morphism universe of `C`.
+{module}`TauCeti.Algebra.Homology.Monoidal.Summand` rather than repeated here. The
+colimit-preservation hypotheses of Mathlib's monoidal structure are discharged by Mathlib's
+instances for a braided monoidal closed category, so
+{module}`Mathlib.CategoryTheory.Monoidal.Closed.Braided`, imported here, is what makes the tensor
+product of cochain complexes exist at all. Note that $`\operatorname{ModuleCat}_v(R)` is monoidal
+only for a commutative $`R : \operatorname{Type}_v`, so this file, unlike
+{module}`TauCeti.Algebra.Homology.LinearHomComplex.Basic`, requires {forward_lean}`CommRing R` and
+ties the ring to the morphism universe of $`C`.
 
 ## Main definitions
 
-* `TauCeti.linearHomComplexComp`: composition, as a morphism of `R`-linear Hom complexes out of
-  the tensor product.
-* `TauCeti.linearHomComplexOfHom`: a morphism of cochain complexes, as a degree-zero cocycle in
-  the corresponding `R`-linear Hom complex.
-* `TauCeti.linearHomComplexUnit`: the identity cochain, as a morphism from the tensor unit.
+* {forward}`TauCeti.linearHomComplexComp`: composition, as a morphism of $`R`-linear Hom complexes
+  out of the tensor product.
+* {forward}`TauCeti.linearHomComplexOfHom`: a morphism of cochain complexes, as a degree-zero
+  cocycle in the corresponding $`R`-linear Hom complex.
+* {forward}`TauCeti.linearHomComplexUnit`: the identity cochain, as a morphism from the tensor unit.
 
 ## Main results
 
-* `TauCeti.ι_linearHomComplexComp`: the degree-`j` component restricted to a bidegree summand is
-  `TauCeti.cochainCompTensor`; `TauCeti.cochainCompTensor_tmul` gives its pure-tensor formula.
-* `TauCeti.linearHomComplexComp_naturality_source` and
-  `TauCeti.linearHomComplexComp_naturality_target`: composition is natural in the source and in
-  the target cochain complex.
-* `TauCeti.linearHomComplexComp_dinaturality_middle`: composition is dinatural in the middle
-  cochain complex.
-* `TauCeti.linearHomComplexComp_assoc`, `TauCeti.linearHomComplexOfHom_comp`, and
-  `TauCeti.linearHomComplexComp_ofHom`: composition is associative and composing with a
+* {forward}`TauCeti.ι_linearHomComplexComp`: the degree-$`j` component restricted to a bidegree
+  summand is {forward}`TauCeti.cochainCompTensor`; {forward}`TauCeti.cochainCompTensor_tmul` gives
+  its pure-tensor formula.
+* {forward}`TauCeti.linearHomComplexComp_naturality_source` and
+  {forward}`TauCeti.linearHomComplexComp_naturality_target`: composition is natural in the source
+  and in the target cochain complex.
+* {forward}`TauCeti.linearHomComplexComp_dinaturality_middle`: composition is dinatural in the
+  middle cochain complex.
+* {forward}`TauCeti.linearHomComplexComp_assoc`, {forward}`TauCeti.linearHomComplexOfHom_comp`, and
+  {forward}`TauCeti.linearHomComplexComp_ofHom`: composition is associative and composing with a
   degree-zero cocycle recovers postcomposition or precomposition; the unit laws are their identity
   specializations.
-* `TauCeti.linearHomComplexOfHom_f_zero_apply`: a morphism of complexes gives its associated
-  cochain in degree zero.
+* {forward}`TauCeti.linearHomComplexOfHom_f_zero_apply`: a morphism of complexes gives its
+  associated cochain in degree zero.
 
-The Leibniz rule `δ_comp` and the totalized monoidal structure are supplied by Mathlib.
+The Leibniz rule {name (full := CochainComplex.HomComplex.δ_comp)}`δ_comp` and the totalized
+monoidal structure are supplied by Mathlib.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.1.
-* B. Keller, *Deriving DG categories*, Section 1.
-* Joël Riou's Mathlib cochain/`δ` and totalization API, together with the totalized
-  `HomologicalComplex.monoidalCategory` of Joël Riou and Kim Morrison in
-  `Mathlib/Algebra/Homology/Monoidal.lean`.  This file assembles Riou's `δ_comp` and the
-  totalization API into the `ModuleCat R`-valued composition map, inheriting their sign convention.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.1.
+* B. Keller, _Deriving DG categories_, Section 1.
+* Joël Riou's Mathlib cochain/$`\delta` and totalization API, together with the totalized
+  {name}`HomologicalComplex.monoidalCategory` of Joël Riou and Kim Morrison in
+  {module}`Mathlib.Algebra.Homology.Monoidal`. This file assembles Riou's
+  {name (full := CochainComplex.HomComplex.δ_comp)}`δ_comp` and the totalization API into the
+  $`\operatorname{ModuleCat}(R)`-valued composition map, inheriting their sign convention.
 -/
 
 public section
@@ -98,9 +111,9 @@ universe v u
 variable (R : Type v) [CommRing R] {C : Type u} [Category.{v} C] [Preadditive C] [Linear R C]
   (F G K : CochainComplex C ℤ)
 
-/-- Composition of a degree-`p` cochain from `G` to `K` with a degree-`q` cochain from `F` to `G`,
-as a map out of the tensor product of the two cochain modules.  This is the bidegree-`(p, q)`
-component of `TauCeti.linearHomComplexComp`. -/
+/-- Composition of a degree-{lean}`p` cochain from {lean}`G` to {lean}`K` with a degree-{lean}`q`
+cochain from {lean}`F` to {lean}`G`, as a map out of the tensor product of the two cochain modules.
+This is the bidegree-$`(p, q)` component of {forward}`TauCeti.linearHomComplexComp`. -/
 noncomputable def cochainCompTensor (p q j : ℤ)
     (h : ComplexShape.π (ComplexShape.up ℤ) (ComplexShape.up ℤ) (ComplexShape.up ℤ) (p, q) = j) :
     (linearHomComplex R G K).X p ⊗ (linearHomComplex R F G).X q ⟶
@@ -112,7 +125,8 @@ noncomputable def cochainCompTensor (p q j : ℤ)
     (fun _ _ _ => Cochain.add_comp _ _ _ _)
     (fun _ _ _ => Cochain.smul_comp _ _ _ _)
 
-/-- On a pure tensor, `cochainCompTensor` sends `z₂ ⊗ₜ z₁` to the composite `z₁.comp z₂`. -/
+/-- On a pure tensor, {name}`cochainCompTensor` sends {lean}`z₂ ⊗ₜ[R] z₁` to the composite
+{lean}`z₁.comp z₂`. -/
 @[simp]
 lemma cochainCompTensor_tmul (p q j : ℤ)
     (h : ComplexShape.π (ComplexShape.up ℤ) (ComplexShape.up ℤ) (ComplexShape.up ℤ) (p, q) = j)
@@ -147,8 +161,8 @@ private lemma cochainCompTensor_d (p q j : ℤ)
   simp only [CochainComplex.linearHomComplex_d_hom_apply, cochainCompTensor_tmul]
   exact (δ_comp z₁ z₂ (by omega) (q + 1) (p + 1) (j + 1) rfl rfl rfl).symm
 
-/-- **Composition of cochains is a closed degree-zero map.**  It assembles into a morphism of
-cochain complexes of `R`-modules out of the tensor product; the differential of a composite is
+/-- *Composition of cochains is a closed degree-zero map.*  It assembles into a morphism of
+cochain complexes of {lean}`R`-modules out of the tensor product; the differential of a composite is
 computed by the Leibniz rule, which is precisely the condition for this to be a chain map. -/
 noncomputable def linearHomComplexComp :
     linearHomComplex R G K ⊗ linearHomComplex R F G ⟶ linearHomComplex R F K where
@@ -161,15 +175,15 @@ noncomputable def linearHomComplexComp :
     rw [HomologicalComplex.ι_mapBifunctorDesc_assoc]
     exact (cochainCompTensor_d R F G K p q j h).symm
 
-/-- The degree-`j` component of cochain composition is induced by its maps on the bidegree
+/-- The degree-{lean}`j` component of cochain composition is induced by its maps on the bidegree
 summands of the totalized tensor product. -/
 private lemma linearHomComplexComp_f (j : ℤ) :
     (linearHomComplexComp R F G K).f j =
       HomologicalComplex.mapBifunctorDesc (cochainCompTensor R F G K · · j ·) :=
   rfl
 
-/-- The degree-`j` component of composition restricted to the bidegree-`(p, q)` summand is
-`cochainCompTensor`; see `cochainCompTensor_tmul` for its value on pure tensors. -/
+/-- The degree-{lean}`j` component of composition restricted to the bidegree-$`(p, q)` summand is
+{name}`cochainCompTensor`; see {name}`cochainCompTensor_tmul` for its value on pure tensors. -/
 @[reassoc (attr := simp)]
 lemma ι_linearHomComplexComp (p q j : ℤ)
     (h : ComplexShape.π (ComplexShape.up ℤ) (ComplexShape.up ℤ) (ComplexShape.up ℤ) (p, q) = j) :
@@ -180,7 +194,7 @@ lemma ι_linearHomComplexComp (p q j : ℤ)
   apply HomologicalComplex.ι_mapBifunctorDesc
 
 /-- A morphism of cochain complexes, regarded as a degree-zero cocycle in the corresponding
-`R`-linear Hom complex. -/
+{lean}`R`-linear Hom complex. -/
 noncomputable def linearHomComplexOfHom {F G : CochainComplex C ℤ} (φ : F ⟶ G) :
     𝟙_ (CochainComplex (ModuleCat.{v} R) ℤ) ⟶ linearHomComplex R F G :=
   HomologicalComplex.mkHomFromSingle
@@ -191,15 +205,16 @@ noncomputable def linearHomComplexOfHom {F G : CochainComplex C ℤ} (φ : F ⟶
       change δ 0 i (r • Cochain.ofHom φ) = 0
       rw [δ_smul, δ_ofHom, smul_zero]))
 
-/-- The degree-zero component of `linearHomComplexOfHom` as a morphism in `ModuleCat`. -/
+/-- The degree-zero component of {name}`linearHomComplexOfHom` as a morphism in {name}`ModuleCat`.
+-/
 lemma linearHomComplexOfHom_f_zero {F G : CochainComplex C ℤ} (φ : F ⟶ G) :
     (linearHomComplexOfHom R φ).f 0 =
       (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 (𝟙_ (ModuleCat.{v} R))).hom ≫
         ModuleCat.ofHom (LinearMap.toSpanSingleton R (Cochain F G 0) (Cochain.ofHom φ)) :=
   HomologicalComplex.mkHomFromSingle_f _ _
 
-/-- The degree-zero component of `linearHomComplexOfHom` sends a scalar to that scalar multiple
-of the associated cochain. -/
+/-- The degree-zero component of {name}`linearHomComplexOfHom` sends a scalar to that scalar
+multiple of the associated cochain. -/
 @[simp]
 lemma linearHomComplexOfHom_f_zero_apply {F G : CochainComplex C ℤ} (φ : F ⟶ G) (r : R) :
     (dsimp% only [linearHomComplex_X]
@@ -218,8 +233,8 @@ lemma linearHomComplexOfHom_f_zero_apply {F G : CochainComplex C ℤ} (φ : F �
           (𝟙_ (ModuleCat.{v} R))).inv r)) = r • Cochain.ofHom φ
   rw [Iso.inv_hom_id_apply, LinearMap.toSpanSingleton_apply]
 
-/-- The identity cochain of `F`, as a morphism from the tensor unit to the `R`-linear Hom complex
-of `F` with itself. -/
+/-- The identity cochain of {lean}`F`, as a morphism from the tensor unit to the {lean}`R`-linear
+Hom complex of {lean}`F` with itself. -/
 noncomputable def linearHomComplexUnit :
     𝟙_ (CochainComplex (ModuleCat.{v} R) ℤ) ⟶ linearHomComplex R F F :=
   linearHomComplexOfHom R (𝟙 F)
@@ -274,9 +289,9 @@ section Naturality
 variable {F G K}
 variable {F₁ F₂ G₁ G₂ K₁ K₂ : CochainComplex C ℤ}
 
-/-- Composition is natural in the source: composing after precomposition by `φ` is the same as
-precomposing the composite by `φ`.  This is associativity of `Cochain.comp` with the degree-zero
-cochain `Cochain.ofHom φ` in the first (diagrammatic) argument. -/
+/-- Composition is natural in the source: composing after precomposition by {lean}`φ` is the same as
+precomposing the composite by {lean}`φ`. This is associativity of {name}`Cochain.comp` with the
+degree-zero cochain {lean}`Cochain.ofHom φ` in the first (diagrammatic) argument. -/
 @[reassoc]
 lemma linearHomComplexComp_naturality_source (φ : F₁ ⟶ F₂) (G K : CochainComplex C ℤ) :
     linearHomComplex R G K ◁ linearHomComplexPrecomp R φ G ≫ linearHomComplexComp R F₁ G K =
@@ -305,9 +320,9 @@ lemma linearHomComplexComp_naturality_source (φ : F₁ ⟶ F₂) (G K : Cochain
     Cochain.comp_assoc _ _ _ (zero_add q) (by omega) (by omega)
   exact hassoc
 
-/-- Composition is natural in the target: composing after postcomposition by `ψ` is the same as
-postcomposing the composite by `ψ`.  This is associativity of `Cochain.comp` with the degree-zero
-cochain `Cochain.ofHom ψ` in the last (diagrammatic) argument. -/
+/-- Composition is natural in the target: composing after postcomposition by {lean}`ψ` is the same
+as postcomposing the composite by {lean}`ψ`. This is associativity of {name}`Cochain.comp` with the
+degree-zero cochain {lean}`Cochain.ofHom ψ` in the last (diagrammatic) argument. -/
 @[reassoc]
 lemma linearHomComplexComp_naturality_target (ψ : K₁ ⟶ K₂) (F G : CochainComplex C ℤ) :
     linearHomComplexPostcomp R G ψ ▷ linearHomComplex R F G ≫ linearHomComplexComp R F G K₂ =
@@ -508,7 +523,8 @@ lemma linearHomComplexComp_assoc :
   exact (Cochain.comp_assoc (n₁₂ := q + r) (n₂₃ := p + q) (n₁₂₃ := j)
     z₁' z₂' z₃' (by omega) (by omega) (by omega)).symm
 
-/-- Composing with the degree-zero cocycle associated to `ψ` is postcomposition by `ψ`. -/
+/-- Composing with the degree-zero cocycle associated to {lean}`ψ` is postcomposition by {lean}`ψ`.
+-/
 @[reassoc]
 lemma linearHomComplexOfHom_comp (ψ : G ⟶ K) :
     linearHomComplexOfHom R ψ ▷ linearHomComplex R F G ≫
@@ -558,7 +574,8 @@ lemma linearHomComplexUnit_comp :
   simpa only [linearHomComplexUnit_def, linearHomComplexPostcomp_id, Category.comp_id] using
     linearHomComplexOfHom_comp (R := R) (F := F) (G := G) (K := G) (𝟙 G)
 
-/-- Composing with the degree-zero cocycle associated to `φ` is precomposition by `φ`. -/
+/-- Composing with the degree-zero cocycle associated to {lean}`φ` is precomposition by {lean}`φ`.
+-/
 @[reassoc]
 lemma linearHomComplexComp_ofHom {F' : CochainComplex C ℤ} (φ : F' ⟶ F) :
     linearHomComplex R F G ◁ linearHomComplexOfHom R φ ≫

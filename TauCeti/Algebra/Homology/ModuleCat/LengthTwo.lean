@@ -8,22 +8,28 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Projective
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.CategoryTheory.Preadditive.Projective.Resolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Length-two projective resolutions of module cokernels
 
-For maps `f : P₂ →ₗ[A] P₁` and `g : P₁ →ₗ[A] P₀` whose composite is zero,
-`ModuleCatLengthTwo.complex` is the chain complex supported in degrees zero, one and two.
-If the modules are projective, `f` is injective and `range f = ker g`,
-`ModuleCatLengthTwo.projectiveResolution` resolves `P₀ ⧸ range g`.
+For maps $`f`, an $`A`-linear map from $`P_2` to $`P_1`, and $`g`, an $`A`-linear map from $`P_1` to
+$`P_0`, whose composite is zero,
+{forward (full := TauCeti.ModuleCatLengthTwo.complex)}`ModuleCatLengthTwo.complex` is the chain
+complex supported in degrees zero, one and two. If the modules are projective, $`f` is injective and
+$`\operatorname{range}(f) = \ker(g)`,
+{forward (full := TauCeti.ModuleCatLengthTwo.projectiveResolution)}`ModuleCatLengthTwo.projectiveResolution`
+resolves $`P_0 / \operatorname{range}(g)`.
 
 This packages the categorical assembly used by the signed and signless preprojective Koszul
 resolutions.
 
 ## References
 
-* `TauCeti.RepresentationTheory.Quiver.Preprojective.Resolution`, for the categorical assembly
-  of the signed preprojective Koszul resolution.
+* {module -checked}`TauCeti.RepresentationTheory.Quiver.Preprojective.Resolution`, for the
+  categorical assembly of the signed preprojective Koszul resolution.
 -/
 
 public section

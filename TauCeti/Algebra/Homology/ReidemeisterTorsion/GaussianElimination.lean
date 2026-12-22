@@ -12,50 +12,55 @@ import TauCeti.Algebra.Homology.HomologicalComplex.Biprod
 import TauCeti.Algebra.Homology.ModuleCat.Finrank
 import TauCeti.Algebra.Homology.ModuleCat.MatrixBaseChange
 import TauCeti.Algebra.Homology.ReidemeisterTorsion.SquareMinor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian elimination and Reidemeister torsion
 
-Let `C` be a `ℤ`-graded chain complex of vector spaces over a field `F` with ordered bases, in
-which the last basis vector `z⁺` of `Cᵢ₊₁` and the last basis vector `z⁻` of `Cᵢ` are joined by
-an invertible matrix coefficient: in these bases the differential `d : Cᵢ₊₁ → Cᵢ` has the block
-form `[[N, w], [v, a]]` with `a ≠ 0`, where `N` is the matrix between the remaining basis vectors,
-`w` is the column of `z⁺` and `v` is the row of `z⁻`. *Gaussian elimination* cancels the pair:
-let `D` be a based complex with the remaining basis vectors, whose differential `Dᵢ₊₁ → Dᵢ` has
-the Schur complement `N - w a⁻¹ v` as matrix, and whose other differentials have the matrices of
-`C` with the rows and columns of `z⁺` and `z⁻` deleted. Then
-(`HomologicalComplex.reidemeisterTorsion_eq_mul_of_gaussianElimination`)
+Let $`C` be a $`\mathbb{Z}`-graded chain complex of vector spaces over a field $`F` with ordered
+bases, in which the last basis vector $`z^+` of $`C_{i+1}` and the last basis vector $`z^-` of
+$`C_i` are joined by an invertible matrix coefficient: in these bases the differential
+$`d : C_{i+1} \to C_i` has the block form $`[[N, w], [v, a]]` with $`a \ne 0`, where $`N` is the
+matrix between the remaining basis vectors, $`w` is the column of $`z^+` and $`v` is the row of
+$`z^-`. _Gaussian elimination_ cancels the pair: let $`D` be a based complex with the remaining
+basis vectors, whose differential $`D_{i+1} \to D_i` has the Schur complement $`N - w a^{-1} v` as
+matrix, and whose other differentials have the matrices of $`C` with the rows and columns of $`z^+`
+and $`z^-` deleted. Then
+({forward}`HomologicalComplex.reidemeisterTorsion_eq_mul_of_gaussianElimination`)
 
-`τ(C) = (-1) ^ (dim Bᵢ₋₁(D)) · a ^ ((-1) ^ (i + 1)) · τ(D)`,
+$`\tau(C) = (-1)^{\dim B_{i-1}(D)} \cdot a^{(-1)^{i + 1}} \cdot \tau(D)`,
 
-where `Bᵢ₋₁(D)` is the image of the differential `Dᵢ → Dᵢ₋₁`, and `C` is acyclic exactly when `D`
-is (`HomologicalComplex.acyclic_iff_of_gaussianElimination`). For the elementary complex itself
-(`D = 0`, with `C` concentrated in degrees `1` and `0` and `d` multiplication by `a`), this is the
-normalization `τ = a⁻¹` of the torsion.
+where $`B_{i-1}(D)` is the image of the differential $`D_i \to D_{i-1}`, and $`C` is acyclic exactly
+when $`D` is ({forward}`HomologicalComplex.acyclic_iff_of_gaussianElimination`). For the elementary
+complex itself ($`D = 0`, with $`C` concentrated in degrees $`1` and $`0` and $`d` multiplication by
+$`a`), this is the normalization $`\tau = a^{-1}` of the torsion.
 
-The proof changes the bases of `C`: the vectors `x ≠ z⁺` of `Cᵢ₊₁` are replaced by
-`x - (v x / a) z⁺` and `z⁻` by `d z⁺`. In the new bases, of determinants `1` and `a` with respect
-to the old ones, `C` has the matrices of the direct sum of `D` and of the elementary complex
-`F → F` spanned by `z⁺` and `d z⁺`, whose torsion is `1`. This follows the plan of the
-two-periodic cancellation `HomologicalComplex.parityTorsion_eq_of_cancel_one_zero` in
-`ReidemeisterTorsion/Cancellation.lean`.
+The proof changes the bases of $`C`: the vectors $`x \ne z^+` of $`C_{i+1}` are replaced by
+$`x - (v x / a) z^+` and $`z^-` by $`d z^+`. In the new bases, of determinants $`1` and $`a` with
+respect to the old ones, $`C` has the matrices of the direct sum of $`D` and of the elementary
+complex $`F \to F` spanned by $`z^+` and $`d z^+`, whose torsion is $`1`. This follows the plan of
+the two-periodic cancellation
+{name (scope := "TauCeti.Algebra.Homology.ReidemeisterTorsion.Cancellation")}`HomologicalComplex.parityTorsion_eq_of_cancel_one_zero`
+in {module -checked}`TauCeti.Algebra.Homology.ReidemeisterTorsion.Cancellation`.
 
-In Morse and Floer theory, `C` is the complex just before the death of a pair of critical points
-or orbits of adjacent indices joined by a single connecting trajectory of coefficient `a`, and
-`D` is the complex just after it; read from `D` to `C`, the same formula describes a birth.
+In Morse and Floer theory, $`C` is the complex just before the death of a pair of critical points
+or orbits of adjacent indices joined by a single connecting trajectory of coefficient $`a`, and
+$`D` is the complex just after it; read from $`D` to $`C`, the same formula describes a birth.
 
 ## Main results
 
-* `HomologicalComplex.reidemeisterTorsion_eq_mul_of_gaussianElimination`: the change of the torsion
-  under Gaussian elimination.
-* `HomologicalComplex.acyclic_iff_of_gaussianElimination`: Gaussian elimination preserves
+* {forward}`HomologicalComplex.reidemeisterTorsion_eq_mul_of_gaussianElimination`: the change of the
+  torsion under Gaussian elimination.
+* {forward}`HomologicalComplex.acyclic_iff_of_gaussianElimination`: Gaussian elimination preserves
   acyclicity.
 
 ## References
 
-* J. Milnor, *Whitehead torsion*, Bull. Amer. Math. Soc. 72 (1966), §3.
-* V. Turaev, *Introduction to Combinatorial Torsions*, Birkhäuser 2001, Chapter I.
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*, Forum Math. 14 (2002),
+* J. Milnor, _Whitehead torsion_, Bull. Amer. Math. Soc. 72 (1966), §3.
+* V. Turaev, _Introduction to Combinatorial Torsions_, Birkhäuser 2001, Chapter I.
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_, Forum Math. 14 (2002),
   209–244, §3.
 * M. Hutchings, Y.-J. Lee, *Circle-valued Morse theory, Reidemeister torsion, and Seiberg–Witten
   invariants of 3-manifolds*, Topology 38 (1999), 861–888.
@@ -77,18 +82,19 @@ variable {F : Type u} [Field F]
 
 section Pair
 
-/-- The dimension of the elementary complex spanned by a cancelling pair in degrees `i + 1` and
-`i`: `1` in these two degrees and `0` elsewhere. -/
+/-- The dimension of the elementary complex spanned by a cancelling pair in degrees $`i + 1` and
+{lean}`i`: $`1` in these two degrees and $`0` elsewhere. -/
 private abbrev pairRank (i j : ℤ) : ℕ := if j = i + 1 ∨ j = i then 1 else 0
 
-/-- The matrix of the differential of the elementary complex from degree `j + 1` to degree `j`:
-all of its entries are `1` if `j = i`, and `0` otherwise. Between the one-dimensional terms in
-degrees `i + 1` and `i` it is the identity. -/
+/-- The matrix of the differential of the elementary complex from degree $`j + 1` to degree
+{lean}`j`: all of its entries are $`1` if $`j = i`, and $`0` otherwise. Between the one-dimensional
+terms in degrees $`i + 1` and {lean}`i` it is the identity. -/
 private def pairMatrix (i j : ℤ) : Matrix (Fin (pairRank i j)) (Fin (pairRank i (j + 1))) F :=
   if j = i then .of fun _ _ ↦ 1 else 0
 
 variable (F) in
-/-- The elementary complex `F → F`, with identity differential, in degrees `i + 1` and `i`. -/
+/-- The elementary complex $`F \to F`, with identity differential, in degrees $`i + 1` and
+{lean}`i`. -/
 private def pairComplex (i : ℤ) : ChainComplex (ModuleCat.{u} F) ℤ :=
   ChainComplex.of (fun j ↦ ModuleCat.of F (Fin (pairRank i j) → F))
     (fun j ↦ ModuleCat.ofHom (Matrix.toLin' (pairMatrix i j))) fun j ↦ by
@@ -110,8 +116,8 @@ private theorem toMatrix_pairComplex_d (i j : ℤ) :
   -- `ModuleCat.of`, so the lemma is applied with `exact` rather than rewritten with.
   exact LinearMap.toMatrix_toLin (Pi.basisFun F _) (Pi.basisFun F _) _
 
-/-- The entries of the matrix of the differential of the elementary complex: `1` from degree
-`i + 1` to degree `i`, and `0` elsewhere. -/
+/-- The entries of the matrix of the differential of the elementary complex: $`1` from degree
+$`i + 1` to degree {lean}`i`, and $`0` elsewhere. -/
 private theorem toMatrix_pairComplex_d_apply (i j : ℤ) (t' : Fin (pairRank i j))
     (t : Fin (pairRank i (j + 1))) :
     LinearMap.toMatrix (pairBasis (F := F) i (j + 1)) (pairBasis i j)
@@ -149,7 +155,7 @@ private theorem finite_pairRank (i : ℤ) : {j | pairRank i j ≠ 0}.Finite :=
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at h
     exact hj (ite_eq_right h)
 
-/-- The elementary complex has torsion `1` in its standard basis. -/
+/-- The elementary complex has torsion $`1` in its standard basis. -/
 private theorem reidemeisterTorsion_pairComplex (i : ℤ) :
     (pairComplex F i).reidemeisterTorsion (pairBasis i) = 1 := by
   rw [reidemeisterTorsion_eq_finprod_det_torsionMinor (hn := pairRank_eq_add i)
@@ -161,8 +167,8 @@ private theorem acyclic_pairComplex (i : ℤ) : (pairComplex F i).Acyclic :=
   acyclic_of_det_torsionMinor_ne_zero (c := pairBasis i) (hn := pairRank_eq_add i)
     (hpq := pairRank_succ_eq i) fun j ↦ by simp [torsionMinor_pairBasis]
 
-/-- The differential of the elementary complex has rank `1` from degree `i + 1` to degree `i`,
-and rank `0` elsewhere. -/
+/-- The differential of the elementary complex has rank $`1` from degree $`i + 1` to degree
+{lean}`i`, and rank $`0` elsewhere. -/
 private theorem finrank_range_pairComplex_d (i j : ℤ) :
     finrank F (LinearMap.range ((pairComplex F i).d (j + 1) j).hom) =
       if j = i then 1 else 0 := by
@@ -192,7 +198,7 @@ variable {C : ChainComplex (ModuleCat F) ℤ} {D : ChainComplex (ModuleCat.{v} F
   {m : ℤ → ℕ} {i : ℤ}
 
 variable (m i) in
-/-- The last basis index in a degree `j ∈ {i + 1, i}` of the cancelling pair. -/
+/-- The last basis index in a degree {lean}`j ∈ ({i + 1, i} : Set ℤ)` of the cancelling pair. -/
 private def pairIdx (j : ℤ) (h : j = i + 1 ∨ j = i) : Fin (m j + pairRank i j) :=
   Fin.natAdd (m j) ⟨0, by simp [pairRank, h]⟩
 
@@ -228,7 +234,7 @@ private theorem sum_pairRank_eq_zero {M : Type*} [AddCommMonoid M] {j : ℤ}
 variable (c : ∀ j, Basis (Fin (m j + if j = i + 1 ∨ j = i then 1 else 0)) F (C.X j))
   (e : ∀ j, Basis (Fin (m j)) F (D.X j))
 
-/-- The differential of a basis vector, expanded along the basis vectors of `c` outside and
+/-- The differential of a basis vector, expanded along the basis vectors of {lean}`c` outside and
 inside the cancelling pair. -/
 private theorem d_basis_eq (j : ℤ) (l : Fin (m (j + 1) + pairRank i (j + 1))) :
     (C.d (j + 1) j).hom (c (j + 1) l) =
@@ -240,23 +246,25 @@ private theorem d_basis_eq (j : ℤ) (l : Fin (m (j + 1) + pairRank i (j + 1))) 
   rw [← Fin.sum_univ_add (f := fun k ↦ (c j).repr ((C.d (j + 1) j).hom (c (j + 1) l)) k • c j k),
     Basis.sum_repr]
 
-/-- The matrix of the differential `Cᵢ₊₁ → Cᵢ`, whose entry at the cancelling pair is the pivot. -/
+/-- The matrix of the differential $`C_{i+1} \to C_i`, whose entry at the cancelling pair is the
+pivot. -/
 private abbrev pivotMatrix := LinearMap.toMatrix (c (i + 1)) (c i) (C.d (i + 1) i).hom
 
-/-- The basis of `Cᵢ₊₁` after the column operations of the elimination: the vector `z⁺` of the
-pair, and the other vectors `x` corrected to `x - (v x / a) z⁺`, whose differentials have no
-`z⁻`-coordinate. -/
+/-- The basis of $`C_{i+1}` after the column operations of the elimination: the vector $`z^+` of the
+pair, and the other vectors $`x` corrected to $`x - (v x / a) z^+`, whose differentials have no
+$`z^-`-coordinate. -/
 private def upperFamily (l : Fin (m (i + 1) + pairRank i (i + 1))) : C.X (i + 1) :=
   if l = pairIdx m i (i + 1) (.inl rfl) then c (i + 1) l else
     c (i + 1) l - ((pivotMatrix c (pairIdx m i i (.inr rfl)) (pairIdx m i (i + 1) (.inl rfl)))⁻¹ *
       pivotMatrix c (pairIdx m i i (.inr rfl)) l) • c (i + 1) (pairIdx m i (i + 1) (.inl rfl))
 
-/-- The basis of `Cᵢ` after the elimination: the vector `z⁻` of the pair replaced by `d z⁺`. -/
+/-- The basis of $`C_i` after the elimination: the vector $`z^-` of the pair replaced by $`d z^+`.
+-/
 private def lowerFamily : Fin (m i + pairRank i i) → C.X i :=
   Function.update (c i) (pairIdx m i i (.inr rfl))
     ((C.d (i + 1) i).hom (c (i + 1) (pairIdx m i (i + 1) (.inl rfl))))
 
-/-- The bases of `C` after the elimination. -/
+/-- The bases of {lean}`C` after the elimination. -/
 private def newFamily : ∀ j, Fin (m j + pairRank i j) → C.X j :=
   Function.update (Function.update (fun j ↦ ⇑(c j)) (i + 1) (upperFamily c)) i (lowerFamily c)
 
@@ -269,7 +277,7 @@ private theorem newFamily_succ : newFamily c (i + 1) = upperFamily c := by
 private theorem newFamily_of_ne {j : ℤ} (h₁ : j ≠ i + 1) (h₀ : j ≠ i) : newFamily c j = c j := by
   rw [newFamily, Function.update_of_ne h₀, Function.update_of_ne h₁]
 
-/-- The column operations in degree `i + 1` are unitriangular. -/
+/-- The column operations in degree $`i + 1` are unitriangular. -/
 private theorem det_upperFamily : (c (i + 1)).det (upperFamily c) = 1 := by
   rw [Basis.det_apply]
   refine (Matrix.det_of_isLowerTriangular _ fun k l hkl ↦ ?_).trans
@@ -282,7 +290,7 @@ private theorem det_upperFamily : (c (i + 1)).det (upperFamily c) = 1 := by
   · by_cases hk : k = pairIdx m i (i + 1) (.inl rfl) <;>
       simp [Basis.toMatrix_apply, upperFamily, hk]
 
-/-- Replacing `z⁻` by `d z⁺` in degree `i` multiplies the determinant by the pivot. -/
+/-- Replacing $`z^-` by $`d z^+` in degree {lean}`i` multiplies the determinant by the pivot. -/
 private theorem det_lowerFamily :
     (c i).det (lowerFamily c) =
       pivotMatrix c (pairIdx m i i (.inr rfl)) (pairIdx m i (i + 1) (.inl rfl)) := by
@@ -306,7 +314,8 @@ private theorem det_newFamily (j : ℤ) :
     rw [newFamily_succ, det_upperFamily]
   rw [newFamily_of_ne c h₁ h₀, Basis.det_self]
 
-/-- The expansion of the differential of a basis vector into a degree `j` of the cancelling pair. -/
+/-- The expansion of the differential of a basis vector into a degree {lean}`j` of the cancelling
+pair. -/
 private theorem d_basis_eq_of_mem {j : ℤ} (h : j = i + 1 ∨ j = i)
     (l : Fin (m (j + 1) + pairRank i (j + 1))) :
     (C.d (j + 1) j).hom (c (j + 1) l) =
@@ -327,9 +336,9 @@ private theorem d_basis_eq_of_not_mem {j : ℤ} (h : ¬(j = i + 1 ∨ j = i))
           c j (Fin.castAdd _ r) := by
   rw [d_basis_eq, sum_pairRank_eq_zero h, add_zero]
 
-/-- The matrices of `D` are those of `C` after the elimination: the Schur complement
-`N - w a⁻¹ v` from degree `i + 1` to degree `i`, and the matrices of `C` with the rows and columns
-of `z⁺` and `z⁻` deleted elsewhere. -/
+/-- The matrices of {lean}`D` are those of {lean}`C` after the elimination: the Schur complement
+$`N - w a^{-1} v` from degree $`i + 1` to degree {lean}`i`, and the matrices of {lean}`C` with the
+rows and columns of $`z^+` and $`z^-` deleted elsewhere. -/
 private def IsGaussianElimination : Prop :=
   (∀ r s, LinearMap.toMatrix (e (i + 1)) (e i) (D.d (i + 1) i).hom r s =
       pivotMatrix c (Fin.castAdd _ r) (Fin.castAdd _ s) -
@@ -341,8 +350,8 @@ private def IsGaussianElimination : Prop :=
 
 variable {c}
 
-/-- The differential of the corrected vectors `x - (v x / a) z⁺` of `Cᵢ₊₁` has no
-`z⁻`-coordinate, and its other coordinates form the Schur complement `N - w a⁻¹ v`. -/
+/-- The differential of the corrected vectors $`x - (v x / a) z^+` of $`C_{i+1}` has no
+$`z^-`-coordinate, and its other coordinates form the Schur complement $`N - w a^{-1} v`. -/
 private theorem d_upperFamily_castAdd
     (ha : pivotMatrix c (pairIdx m i i (.inr rfl)) (pairIdx m i (i + 1) (.inl rfl)) ≠ 0)
     (s : Fin (m (i + 1))) :
@@ -365,8 +374,8 @@ private theorem d_upperFamily_castAdd
   simp only [hcoef]
   abel
 
-/-- Since `d ∘ d = 0`, the `z⁻`-row of the matrix of `d : Cᵢ₊₁ → Cᵢ` annihilates the columns of
-the matrix of `d : Cᵢ₊₂ → Cᵢ₊₁`. -/
+/-- Since $`d \circ d = 0`, the $`z^-`-row of the matrix of $`d : C_{i+1} \to C_i` annihilates the
+columns of the matrix of $`d : C_{i+2} \to C_{i+1}`. -/
 private theorem sum_pivotMatrix_mul_eq_zero (l : Fin (m (i + 1 + 1) + pairRank i (i + 1 + 1))) :
     ∑ r, pivotMatrix c (pairIdx m i i (.inr rfl)) (Fin.castAdd _ r) *
         LinearMap.toMatrix (c (i + 1 + 1)) (c (i + 1)) (C.d (i + 1 + 1) (i + 1)).hom
@@ -382,8 +391,8 @@ private theorem sum_pivotMatrix_mul_eq_zero (l : Fin (m (i + 1 + 1) + pairRank i
   rw [Matrix.mul_apply, Fin.sum_univ_add, hpair] at this
   exact this
 
-/-- The differential `Cᵢ₊₂ → Cᵢ₊₁`, written in the corrected basis of `Cᵢ₊₁`, has no
-`z⁺`-coordinate. -/
+/-- The differential $`C_{i+2} \to C_{i+1}`, written in the corrected basis of $`C_{i+1}`, has no
+$`z^+`-coordinate. -/
 private theorem d_basis_castAdd_eq_sum_upperFamily
     (ha : pivotMatrix c (pairIdx m i i (.inr rfl)) (pairIdx m i (i + 1) (.inl rfl)) ≠ 0)
     (s : Fin (m (i + 1 + 1))) :
@@ -403,7 +412,7 @@ private theorem d_basis_castAdd_eq_sum_upperFamily
   refine Finset.sum_congr rfl fun r _ ↦ ?_
   field_simp
 
-/-- Away from `z⁺`, the new bases agree with `c` on the vectors outside the pair. -/
+/-- Away from $`z^+`, the new bases agree with {lean}`c` on the vectors outside the pair. -/
 private theorem newFamily_castAdd_of_ne {j : ℤ} (h : j ≠ i + 1) (r : Fin (m j)) :
     newFamily c j (Fin.castAdd _ r) = c j (Fin.castAdd _ r) := by
   by_cases h₀ : j = i
@@ -411,9 +420,9 @@ private theorem newFamily_castAdd_of_ne {j : ℤ} (h : j ≠ i + 1) (r : Fin (m 
     simp [newFamily_self, lowerFamily, castAdd_ne_pairIdx]
   rw [newFamily_of_ne c h h₀]
 
-/-- The differentials of the vectors outside the pair in the new bases of `C` have the matrices of
-`D`: the Schur complement from degree `i + 1` to degree `i`, and the submatrices of the matrices of
-`C` elsewhere. -/
+/-- The differentials of the vectors outside the pair in the new bases of {lean}`C` have the
+matrices of {lean}`D`: the Schur complement from degree $`i + 1` to degree {lean}`i`, and the
+submatrices of the matrices of {lean}`C` elsewhere. -/
 private theorem d_newFamily_castAdd
     (ha : pivotMatrix c (pairIdx m i i (.inr rfl)) (pairIdx m i (i + 1) (.inl rfl)) ≠ 0)
     (he : IsGaussianElimination c e)
@@ -435,8 +444,8 @@ private theorem d_newFamily_castAdd
     d_basis_eq_of_not_mem c (by omega)]
   simp only [he.2 j h₀]
 
-/-- The differentials of the vectors of the pair in the new bases of `C` have the matrix of the
-elementary complex: `d z⁺` is the new vector of `Cᵢ`, whose differential vanishes. -/
+/-- The differentials of the vectors of the pair in the new bases of {lean}`C` have the matrix of
+the elementary complex: $`d z^+` is the new vector of $`C_i`, whose differential vanishes. -/
 private theorem d_newFamily_natAdd (j : ℤ) (t : Fin (pairRank i (j + 1))) :
     (C.d (j + 1) j).hom (newFamily c (j + 1) (Fin.natAdd _ t)) =
       ∑ t' : Fin (pairRank i j), (if j = i then (1 : F) else 0) •
@@ -463,8 +472,8 @@ private theorem isUnit_det_newFamily
   rw [det_newFamily]
   split_ifs <;> simp [ha]
 
-/-- The bases of `C` after the elimination: `C` is the direct sum of the span of the vectors
-outside the pair, with the matrices of `D`, and of the span of `z⁺` and `d z⁺`. -/
+/-- The bases of {lean}`C` after the elimination: {lean}`C` is the direct sum of the span of the
+vectors outside the pair, with the matrices of $`D`, and of the span of $`z^+` and $`d z^+`. -/
 private def newBasis
     (ha : pivotMatrix c (pairIdx m i i (.inr rfl)) (pairIdx m i (i + 1) (.inl rfl)) ≠ 0)
     (j : ℤ) : Basis (Fin (m j + pairRank i j)) F (C.X j) :=
@@ -477,18 +486,18 @@ private theorem coe_newBasis
   Basis.coe_mk _ _
 
 variable (i) in
-/-- The direct sum of the coordinate copy of `D` and the elementary complex. -/
+/-- The direct sum of the coordinate copy of {lean}`D` and the elementary complex. -/
 private abbrev sumComplex : ChainComplex (ModuleCat.{u} F) ℤ :=
   D.matrixBaseChange e (RingHom.id F) ⊞ pairComplex F i
 
 variable (i) in
-/-- The bases of the direct sum of `D` and the elementary complex: those of `D` followed by the
-standard basis of the elementary complex. -/
+/-- The bases of the direct sum of {lean}`D` and the elementary complex: those of {lean}`D` followed
+by the standard basis of the elementary complex. -/
 private def sumBasis (j : ℤ) : Basis (Fin (m j + pairRank i j)) F ((sumComplex i e).X j) :=
   (biprodXBasis (D.matrixBaseChangeBasis e (RingHom.id F) j) (pairBasis i j)).reindex
     finSumFinEquiv
 
-/-- The torsion of the direct sum of `D` and the elementary complex. -/
+/-- The torsion of the direct sum of {lean}`D` and the elementary complex. -/
 private theorem reidemeisterTorsion_sumBasis :
     (sumComplex i e).reidemeisterTorsion (sumBasis i e) =
       (∏ᶠ j : ℤ, (-1 : F) ^ (finrank F (LinearMap.range
@@ -532,8 +541,8 @@ private theorem d_sumBasis_natAdd (j : ℤ) (t : Fin (pairRank i (j + 1))) :
     (((pairComplex F i).d (j + 1) j).hom (pairBasis i (j + 1) t))]
   simp only [← LinearMap.toMatrix_apply, toMatrix_pairComplex_d_apply, map_sum, map_smul]
 
-/-- After the elimination, the matrices of the differentials of `C` are those of the direct sum
-of `D` and the elementary complex. -/
+/-- After the elimination, the matrices of the differentials of {lean}`C` are those of the direct
+sum of {lean}`D` and the elementary complex. -/
 private theorem toMatrix_newBasis
     (ha : pivotMatrix c (pairIdx m i i (.inr rfl)) (pairIdx m i (i + 1) (.inl rfl)) ≠ 0)
     (he : IsGaussianElimination c e)
@@ -550,8 +559,8 @@ private theorem toMatrix_newBasis
       coe_newBasis, d_newFamily_natAdd, d_sumBasis_natAdd, ← coe_newBasis ha]
     split_ifs <;> simp
 
-/-- In the bases adapted to the elimination, the torsion of `C` is that of `D`, up to the sign
-`(-1) ^ (dim Bᵢ₋₁(D))` of the direct sum. -/
+/-- In the bases adapted to the elimination, the torsion of {lean}`C` is that of {lean}`D`, up to
+the sign $`(-1)^{\dim B_{i-1}(D)}` of the direct sum. -/
 private theorem reidemeisterTorsion_newBasis
     (ha : pivotMatrix c (pairIdx m i i (.inr rfl)) (pairIdx m i (i + 1) (.inl rfl)) ≠ 0)
     (he : IsGaussianElimination c e) :
@@ -579,20 +588,22 @@ private theorem acyclic_iff_of_newBasis
 
 end Elimination
 
-/-- **Gaussian elimination and torsion.** Let `C` be a based chain complex of vector spaces whose
-bases `c j` consist, in degrees `i + 1` and `i`, of `m (i + 1)`, respectively `m i`, vectors
-followed by one more vector `z⁺`, respectively `z⁻`, and of `m j` vectors in every other degree
-`j`; the identification of the index types of `c` with these blocks is `hn`. Suppose that the
-coefficient `a` of `z⁻` in `d z⁺` is nonzero, and let `D` be a based complex, with bases `e j` of
-`m j` vectors, whose differential `Dᵢ₊₁ → Dᵢ` has the Schur complement `N - w a⁻¹ v` as matrix
-and whose other differentials have the matrices of `C` with the rows and columns of `z⁺` and `z⁻`
-deleted; here `N`, `w`, `v` are the blocks of the matrix of `d : Cᵢ₊₁ → Cᵢ` away from `z⁺` and
-`z⁻`, in the column of `z⁺`, and in the row of `z⁻`. Then
+/-- *Gaussian elimination and torsion.* Let {lean}`C` be a based chain complex of vector spaces
+whose bases $`c(j)` consist, in degrees $`i + 1` and {lean}`i`, of {lean}`m (i + 1)`, respectively
+{lean}`m i`, vectors followed by one more vector $`z^+`, respectively $`z^-`, and of $`m(j)` vectors
+in every other degree $`j`; the identification of the index types of {lean}`c` with these blocks is
+{lean}`hn`. Suppose that the coefficient $`a` of $`z^-` in $`d z^+` is nonzero, and let {lean}`D` be
+a based complex, with bases $`e(j)` of $`m(j)` vectors, whose differential $`D_{i+1} \to D_i` has
+the Schur complement $`N - w a^{-1} v` as matrix and whose other differentials have the matrices of
+{lean}`C` with the rows and columns of $`z^+` and $`z^-` deleted; here $`N`, $`w`, $`v` are the
+blocks of the matrix of $`d : C_{i+1} \to C_i` away from $`z^+` and $`z^-`, in the column of $`z^+`,
+and in the row of $`z^-`. Then
 
-`τ(C) = (-1) ^ (dim Bᵢ₋₁(D)) · a ^ ((-1) ^ (i + 1)) · τ(D)`,
+$`\tau(C) = (-1)^{\dim B_{i-1}(D)} \cdot a^{(-1)^{i + 1}} \cdot \tau(D)`,
 
-where `Bᵢ₋₁(D)` is the image of `Dᵢ → Dᵢ₋₁`. Both torsions vanish unless `C`, equivalently `D`
-(`HomologicalComplex.acyclic_iff_of_gaussianElimination`), is acyclic. -/
+where $`B_{i-1}(D)` is the image of $`D_i \to D_{i-1}`. Both torsions vanish unless {lean}`C`,
+equivalently {lean}`D` ({forward}`HomologicalComplex.acyclic_iff_of_gaussianElimination`), is
+acyclic. -/
 theorem reidemeisterTorsion_eq_mul_of_gaussianElimination {C : ChainComplex (ModuleCat F) ℤ}
     {D : ChainComplex (ModuleCat.{v} F) ℤ} {n m : ℤ → ℕ} {i : ℤ}
     (c : ∀ j, Basis (Fin (n j)) F (C.X j)) (e : ∀ j, Basis (Fin (m j)) F (D.X j))
@@ -647,9 +658,10 @@ theorem reidemeisterTorsion_eq_mul_of_gaussianElimination {C : ChainComplex (Mod
   field_simp
   linear_combination hsum
 
-/-- **Gaussian elimination preserves acyclicity.** Under the hypotheses of
-`HomologicalComplex.reidemeisterTorsion_eq_mul_of_gaussianElimination`, the complex `C` is acyclic
-if and only if the complex `D` obtained by cancelling the pair `z⁺`, `z⁻` is. -/
+/-- *Gaussian elimination preserves acyclicity.* Under the hypotheses of
+{name}`HomologicalComplex.reidemeisterTorsion_eq_mul_of_gaussianElimination`, the complex {lean}`C`
+is acyclic if and only if the complex {lean}`D` obtained by cancelling the pair $`z^+`, $`z^-` is.
+-/
 theorem acyclic_iff_of_gaussianElimination {C : ChainComplex (ModuleCat F) ℤ}
     {D : ChainComplex (ModuleCat.{v} F) ℤ} {n m : ℤ → ℕ} {i : ℤ}
     (c : ∀ j, Basis (Fin (n j)) F (C.X j)) (e : ∀ j, Basis (Fin (m j)) F (D.X j))

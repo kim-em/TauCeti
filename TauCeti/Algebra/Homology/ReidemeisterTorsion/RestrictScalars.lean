@@ -18,70 +18,77 @@ import TauCeti.LinearAlgebra.Basis.SmulTower
 import TauCeti.LinearAlgebra.Matrix.ToLin
 import TauCeti.RingTheory.Artinian.EquivPi
 import TauCeti.RingTheory.Norm.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The torsion of the restriction of scalars of a based complex
 
-Let `L` be a finite extension of a field `F`, with an ordered `F`-basis `β a`, `a : Fin m`, and let
-`C` be a `ℤ`-graded chain complex of `L`-vector spaces with an ordered basis `c i` of each
-`C.X i`. Viewed as `F`-vector spaces, the terms of `C` have the bases `β a • c i k`
-(`Module.Basis.smulTower'`), ordered first by `k` and then by `a` (`finProdFinEquiv`). In these
-bases the matrix of a differential is the block matrix obtained from its matrix over `L` by
-replacing each entry `x` by the matrix `Algebra.leftMulMatrix β x` of multiplication by `x`
-(`LinearMap.toMatrix_restrictScalars`).
+Let $`L` be a finite extension of a field $`F`, with an ordered $`F`-basis $`\beta a`,
+$`a \in \operatorname{Fin}(m)`, and let $`C` be a $`\mathbb{Z}`-graded chain complex of $`L`-vector
+spaces with an ordered basis $`c i` of each the term $`C_i`. Viewed as $`F`-vector spaces, the terms
+of $`C` have the bases $`\beta a \cdot c i k` ({name}`Module.Basis.smulTower'`), ordered first by
+$`k` and then by $`a` ({name}`finProdFinEquiv`). In these bases the matrix of a differential is the
+block matrix obtained from its matrix over $`L` by replacing each entry $`x` by the matrix
+$`\operatorname{leftMulMatrix}_\beta(x)` ({name}`Algebra.leftMulMatrix`) of multiplication by $`x`
+({name}`LinearMap.toMatrix_restrictScalars`).
 
-This file proves that the torsion of the resulting based complex over `F` is the norm of the
-torsion of `C` (`HomologicalComplex.norm_reidemeisterTorsion`): if `D` is a complex of
-`F`-vector spaces with bases `e i` in which the matrices of the differentials are these block
+This file proves that the torsion of the resulting based complex over $`F` is the norm of the
+torsion of $`C` ({forward}`HomologicalComplex.norm_reidemeisterTorsion`): if $`D` is a complex of
+$`F`-vector spaces with bases $`e i` in which the matrices of the differentials are these block
 matrices, then
 
-`τ(D, e) = N_{L/F} (τ(C, c))`,
+$`\tau(D, e) = N_{L/F} (\tau(C, c))`,
 
-with no sign. This holds for every complex: `D` is acyclic exactly when `C` is
-(`HomologicalComplex.acyclic_iff_of_toMatrix_eq_leftMulMatrix`), and both sides vanish otherwise.
-To compare the brackets, the boundaries of `D` are given the bases
-`β a • bⱼ k` built from bases `bⱼ` of the boundaries of `C`, and the lifts `β a • sⱼ k` built
-from lifts `sⱼ`; the bracket of `D` in each degree is then the determinant of a family of the
-form `β a • v k` in the basis `β a • c i k`, which is the norm of the determinant of `v` in the
-basis `c i` (`Module.Basis.det_smulTower'`). Listing the vectors `β a • v k` with `k` as the
-outer index keeps the boundary vectors before the lifts, so no reordering sign appears.
+with no sign. This holds for every complex: $`D` is acyclic exactly when $`C` is
+({name}`HomologicalComplex.acyclic_iff_of_toMatrix_eq_leftMulMatrix`), and both sides vanish
+otherwise. To compare the brackets, the boundaries of $`D` are given the bases
+$`\beta a \cdot b_j k` built from bases $`b_j` of the boundaries of $`C`, and the lifts
+$`\beta a \cdot s_j k` built from lifts $`s_j`; the bracket of $`D` in each degree is then the
+determinant of a family of the form $`\beta a \cdot v k` in the basis $`\beta a \cdot c i k`, which
+is the norm of the determinant of $`v` in the basis $`c i` ({name}`Module.Basis.det_smulTower'`).
+Listing the vectors $`\beta a \cdot v k` with $`k` as the outer index keeps the boundary vectors
+before the lifts, so no reordering sign appears.
 
 This comparison of brackets is made one degree at a time, for complexes of any shape, so it applies
-equally to two-periodic complexes, graded by `ZMod 2`: the torsion of the restriction of scalars
-of a based two-periodic complex is the norm of its torsion
-(`HomologicalComplex.norm_parityTorsion`). Both brackets of the quotient
-`τ(C) = [b₁ s₁ / c₁] · [b₀ s₀ / c₀]⁻¹` are carried to their norms, so again no sign appears.
+equally to two-periodic complexes, graded by {lean}`ZMod 2`: the torsion of the restriction of
+scalars of a based two-periodic complex is the norm of its torsion
+({forward}`HomologicalComplex.norm_parityTorsion`). Both brackets of the quotient
+$`\tau(C) = [b_1 s_1 / c_1] \cdot [b_0 s_0 / c_0]^{-1}` are carried to their norms, so again no sign
+appears.
 
-Torsions of finite covers are compared with norms of torsions in this way: over the Novikov
-series on `H`, restricting scalars to a finite-index subgroup `K` in the basis of coset monomials
+Torsions of finite covers are compared with norms of torsions in this way: over the Novikov series
+on $`H`, restricting scalars to a finite-index subgroup $`K` in the basis of coset monomials
 produces differentials of the same block form. Their torsions live in total rings of fractions,
 finite products of fields, and are taken componentwise
-(`HomologicalComplex.componentwiseReidemeisterTorsion`). For a finite free algebra `B` over `A`
-and reduced Artinian rings `QA` and `QB` over them, with `QB` free over `QA` on the image of a
-basis of `B`, the componentwise torsion of the restriction of scalars in `QA` is the norm of the
-componentwise torsion in `QB`, provided distinct primes of `QB` lie over distinct primes of `QA`
-(`HomologicalComplex.norm_componentwiseReidemeisterTorsion`). Then every residue field of `QA` has
-a single residue field of `QB` above it, finite over it, and the formula is the statement over
-fields in each component. The same holds for the componentwise torsion of two-periodic complexes
-(`HomologicalComplex.norm_componentwiseParityTorsion`), the torsion of Floer–Novikov complexes of
-symplectomorphisms, whose finite cyclic covers are compared with the base in this way.
+({name}`HomologicalComplex.componentwiseReidemeisterTorsion`). For a finite free algebra $`B` over
+$`A` and reduced Artinian rings $`QA` and $`QB` over them, with $`QB` free over $`QA` on the image
+of a basis of $`B`, the componentwise torsion of the restriction of scalars in $`QA` is the norm of
+the componentwise torsion in $`QB`, provided distinct primes of $`QB` lie over distinct primes of
+$`QA` ({forward}`HomologicalComplex.norm_componentwiseReidemeisterTorsion`). Then every residue
+field of $`QA` has a single residue field of $`QB` above it, finite over it, and the formula is the
+statement over fields in each component. The same holds for the componentwise torsion of
+two-periodic complexes ({forward}`HomologicalComplex.norm_componentwiseParityTorsion`), the torsion
+of Floer–Novikov complexes of symplectomorphisms, whose finite cyclic covers are compared with the
+base in this way.
 
 ## Main results
 
-* `HomologicalComplex.norm_reidemeisterTorsion`: the torsion of the restriction of scalars of a
-  based complex along a finite field extension is the norm of its torsion.
-* `HomologicalComplex.norm_componentwiseReidemeisterTorsion`: the componentwise torsion of the
-  restriction of scalars is the norm of the componentwise torsion, when each residue field of `QA`
-  has a single residue field of `QB` above it.
-* `HomologicalComplex.norm_parityTorsion`,
-  `HomologicalComplex.norm_componentwiseParityTorsion`: the same two statements for based
+* {forward}`HomologicalComplex.norm_reidemeisterTorsion`: the torsion of the restriction of scalars
+  of a based complex along a finite field extension is the norm of its torsion.
+* {forward}`HomologicalComplex.norm_componentwiseReidemeisterTorsion`: the componentwise torsion of
+  the restriction of scalars is the norm of the componentwise torsion, when each residue field of
+  $`QA` has a single residue field of $`QB` above it.
+* {forward}`HomologicalComplex.norm_parityTorsion`,
+  {forward}`HomologicalComplex.norm_componentwiseParityTorsion`: the same two statements for based
   two-periodic complexes.
 
 ## References
 
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*, Forum Math. 14 (2002),
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_, Forum Math. 14 (2002),
   Section 3 (norms of torsion under finite cyclic covers, Proposition 3.6).
-* V. Turaev, *Introduction to combinatorial torsions*, Birkhäuser 2001, Chapter I.
+* V. Turaev, _Introduction to combinatorial torsions_, Birkhäuser 2001, Chapter I.
 -/
 
 public section
@@ -99,11 +106,12 @@ variable {F L : Type*} [Field F] [Field L] [Algebra F L] {m : ℕ} (β : Basis (
   {ι : Type*} {cs : ComplexShape ι} {C : HomologicalComplex (ModuleCat L) cs} {n : ι → ℕ}
   (c : ∀ i, Basis (Fin (n i)) L (C.X i))
 
-/-- The `F`-basis `β a • c i k` of `C.X i`, indexed by `Fin (n i * m)`. -/
+/-- The {lean}`F`-basis $`\beta a \cdot c i k` of {lean}`C.X i`, indexed by {lean}`Fin (n i * m)`.
+-/
 private def towerBasis (i : ι) : Basis (Fin (n i * m)) F (C.X i) :=
   (β.smulTower' (c i)).reindex finProdFinEquiv
 
-/-- The matrix of a differential of `C`, viewed over `F`, in the tower bases. -/
+/-- The matrix of a differential of {lean}`C`, viewed over {lean}`F`, in the tower bases. -/
 private theorem toMatrix_towerBasis (i j : ι) :
     LinearMap.toMatrix (towerBasis β c i) (towerBasis β c j)
         ((C.d i j).hom.restrictScalars F) =
@@ -120,7 +128,8 @@ variable {β c} {D : HomologicalComplex (ModuleCat F) cs}
       ((LinearMap.toMatrix (c i) (c j) (C.d i j).hom).map (Algebra.leftMulMatrix β))))
 
 variable (β c e) in
-/-- The `F`-linear isomorphism `C.X i → D.X i` sending the tower basis to the basis `e i`. -/
+/-- The {lean}`F`-linear isomorphism {lean}`C.X i → D.X i` sending the tower basis to the basis
+{lean}`e i`. -/
 private def towerEquiv (i : ι) : C.X i ≃ₗ[F] D.X i :=
   (towerBasis β c i).equiv (e i) (Equiv.refl _)
 
@@ -130,7 +139,7 @@ private theorem semilinearMap_towerBasis (i : ι) :
   (towerBasis β c i).ext fun k ↦ by simp [towerEquiv]
 
 include hd in
-/-- The isomorphisms `towerEquiv` commute with the differentials. -/
+/-- The isomorphisms {name}`towerEquiv` commute with the differentials. -/
 private theorem d_towerEquiv (k j : ι) (x : C.X k) :
     (D.d k j).hom (towerEquiv β c e k x) = towerEquiv β c e j ((C.d k j).hom x) := by
   have h := LinearMap.toMatrix_eq_map_toMatrix_iff (σ := RingHom.id F)
@@ -140,7 +149,8 @@ private theorem d_towerEquiv (k j : ι) (x : C.X k) :
   simpa [semilinearMap_towerBasis] using h
 
 variable (β c e) in
-/-- The vectors `β a • u k` of `C.X i`, transported to `D.X i` and indexed by `Fin (p * m)`. -/
+/-- The vectors $`\beta a \cdot u k` of {lean}`C.X i`, transported to {lean}`D.X i` and indexed by
+{lean}`Fin (p * m)`. -/
 private def towerVec (i : ι) {p : ℕ} (u : Fin p → C.X i) (x : Fin (p * m)) : D.X i :=
   towerEquiv β c e i (β (finProdFinEquiv.symm x).2 • u (finProdFinEquiv.symm x).1)
 
@@ -176,9 +186,9 @@ private theorem linearIndependent_towerVec (k j : ι) :
   simp [towerVec, Basis.smulTower'_apply]
 
 include hd in
-/-- The basis of the boundaries of `D` in degree `j`, the image of the differential from degree
-`k`, made of the transported vectors `β a • b l`, for the chosen basis `b` of the corresponding
-boundaries of `C`. -/
+/-- The basis of the boundaries of {lean}`D` in degree {lean}`j`, the image of the differential from
+degree {lean}`k`, made of the transported vectors $`\beta a \cdot b l`, for the chosen basis $`b` of
+the corresponding boundaries of {lean}`C`. -/
 private def towerBoundaryBasis (k j : ι) :
     Basis (Fin (finrank L (LinearMap.range (C.d k j).hom) * m)) F
       (LinearMap.range (D.d k j).hom) :=
@@ -194,7 +204,7 @@ private theorem coe_towerBoundaryBasis (k j : ι) (x) :
       towerVec β c e j (fun l ↦ (chosenBoundaryBasis C c k j l : C.X j)) x := by
   simp [towerBoundaryBasis]
 
-/-- Appending two families of transported vectors, in the order of `finProdFinEquiv`. -/
+/-- Appending two families of transported vectors, in the order of {name}`finProdFinEquiv`. -/
 private theorem append_towerVec (j : ι) {p q N : ℕ} (hN : N = p + q) (hNm : N * m = p * m + q * m)
     (u : Fin p → C.X j) (w : Fin q → C.X j) (k : Fin N) (a : Fin m) :
     Fin.append (towerVec β c e j u) (towerVec β c e j w)
@@ -212,8 +222,8 @@ private theorem append_towerVec (j : ι) {p q N : ℕ} (hN : N = p + q) (hNm : N
     simp [this, towerVec]
 
 include hd in
-/-- The bracket of `D` in degree `j` for the transported boundary bases and lifts is the norm of
-the bracket of `C` for the chosen boundary bases and lifts. -/
+/-- The bracket of {lean}`D` in degree {lean}`j` for the transported boundary bases and lifts is the
+norm of the bracket of {lean}`C` for the chosen boundary bases and lifts. -/
 private theorem torsionBracket_towerBoundaryBasis {i j k : ι} (hi : cs.prev j = i)
     (hk : cs.next j = k) (h : C.ExactAt j) (hD : D.ExactAt j) :
     torsionBracket e hi hk hD (towerBoundaryBasis hd i j) (towerBoundaryBasis hd j k)
@@ -254,14 +264,15 @@ variable {F L : Type*} [Field F] [Field L] [Algebra F L] {m : ℕ} {β : Basis (
   {C : ChainComplex (ModuleCat L) ℤ} {n : ℤ → ℕ} {c : ∀ i, Basis (Fin (n i)) L (C.X i)}
   {D : ChainComplex (ModuleCat F) ℤ} {e : ∀ i, Basis (Fin (n i * m)) F (D.X i)}
 
-/-- **Restriction of scalars of the torsion.** Let `L` be a field extension of `F` with an ordered
-basis `β a`, `a : Fin m`, and let `D` be a complex of vector spaces over `F` with bases `e i` in
-which the matrix of each differential is obtained from the matrix of the corresponding differential
-of `C` in the bases `c i` by replacing each entry `x` with the matrix of multiplication by `x` in
-the basis `β`, the indices `(k, a)` being ordered by `finProdFinEquiv`; that is, `(D, e)` is the
-restriction of scalars of `(C, c)` to `F`, based by the vectors `β a • c i k`. Then the torsion of
-`D` is the norm of the torsion of `C`. This holds for every complex: `D` is acyclic exactly when
-`C` is, and both torsions are `0` otherwise. -/
+/-- *Restriction of scalars of the torsion.* Let {lean}`L` be a field extension of {lean}`F` with an
+ordered basis $`\beta a`, $`a \in \operatorname{Fin}(m)`, and let {lean}`D` be a complex of vector
+spaces over {lean}`F` with bases $`e i` in which the matrix of each differential is obtained from
+the matrix of the corresponding differential of {lean}`C` in the bases $`c i` by replacing each
+entry $`x` with the matrix of multiplication by $`x` in the basis {lean}`β`, the indices $`(k, a)`
+being ordered by {name}`finProdFinEquiv`; that is, $`(D, e)` is the restriction of scalars of
+$`(C, c)` to {lean}`F`, based by the vectors $`\beta a \cdot c i k`. Then the torsion of {lean}`D`
+is the norm of the torsion of {lean}`C`. This holds for every complex: {lean}`D` is acyclic exactly
+when {lean}`C` is, and both torsions are $`0` otherwise. -/
 theorem norm_reidemeisterTorsion
     (hd : ∀ i, LinearMap.toMatrix (e (i + 1)) (e i) (D.d (i + 1) i).hom =
       Matrix.reindex finProdFinEquiv finProdFinEquiv (Matrix.comp _ _ _ _ F
@@ -314,14 +325,15 @@ variable {F L : Type*} [Field F] [Field L] [Algebra F L] {m : ℕ} {β : Basis (
   {D : HomologicalComplex (ModuleCat F) (ComplexShape.up (ZMod 2))}
   {e : ∀ i, Basis (Fin (n i * m)) F (D.X i)}
 
-/-- **Restriction of scalars of the torsion of a two-periodic complex.** Let `L` be a field
-extension of `F` with an ordered basis `β a`, `a : Fin m`, and let `(D, e)` be a based two-periodic
-complex over `F` in which the matrices of the differentials are obtained from those of the based
-two-periodic complex `(C, c)` over `L` by replacing each entry `x` with the matrix of multiplication
-by `x` in the basis `β`, the indices `(k, a)` being ordered by `finProdFinEquiv`; that is, `(D, e)`
-is the restriction of scalars of `(C, c)` to `F`, based by the vectors `β a • c i k`. Then the
-torsion of `D` is the norm of the torsion of `C`, with no sign. This holds for every complex: `D` is
-acyclic exactly when `C` is, and both torsions are `0` otherwise. -/
+/-- *Restriction of scalars of the torsion of a two-periodic complex.* Let {lean}`L` be a field
+extension of {lean}`F` with an ordered basis $`\beta a`, $`a \in \operatorname{Fin}(m)`, and let
+$`(D, e)` be a based two-periodic complex over {lean}`F` in which the matrices of the differentials
+are obtained from those of the based two-periodic complex $`(C, c)` over {lean}`L` by replacing each
+entry $`x` with the matrix of multiplication by $`x` in the basis {lean}`β`, the indices $`(k, a)`
+being ordered by {name}`finProdFinEquiv`; that is, $`(D, e)` is the restriction of scalars of
+$`(C, c)` to {lean}`F`, based by the vectors $`\beta a \cdot c i k`. Then the torsion of {lean}`D`
+is the norm of the torsion of {lean}`C`, with no sign. This holds for every complex: {lean}`D` is
+acyclic exactly when {lean}`C` is, and both torsions are $`0` otherwise. -/
 theorem norm_parityTorsion
     (hd : ∀ i, LinearMap.toMatrix (e i) (e (i + 1)) (D.d i (i + 1)).hom =
       Matrix.reindex finProdFinEquiv finProdFinEquiv (Matrix.comp _ _ _ _ F
@@ -371,9 +383,10 @@ variable {ι : Type*} {cs : ComplexShape ι} {C : HomologicalComplex (ModuleCat 
   {n : ι → ℕ} {c : ∀ i, Basis (Fin (n i)) B (C.X i)} {D : HomologicalComplex (ModuleCat A) cs}
   {e : ∀ i, Basis (Fin (n i * m)) A (D.X i)}
 
-/-- If `(D, e)` is the restriction of scalars of `(C, c)` along `β`, then for every ideal `p` of
-`QA` the coordinate base change of `D` to `QA ⧸ p` is the restriction of scalars, along the
-reduction of `β'`, of the coordinate base change of `C` to `QB ⧸ p QB`. -/
+/-- If $`(D, e)` is the restriction of scalars of $`(C, c)` along {lean}`β`, then for every ideal
+{lean}`p` of {lean}`QA` the coordinate base change of {lean}`D` to {lean}`QA ⧸ p` is the restriction
+of scalars, along the reduction of {lean}`β'`, of the coordinate base change of {lean}`C` to
+$`QB / p\,QB`. -/
 private theorem toMatrix_matrixBaseChange_quotient (hβ' : ∀ a, β' a = algebraMap B QB (β a))
     (p : Ideal QA) {i j : ι}
     (hd : LinearMap.toMatrix (e i) (e j) (D.d i j).hom =
@@ -409,18 +422,20 @@ variable [IsArtinianRing QA] [IsReduced QA]
 variable {C : ChainComplex (ModuleCat B) ℤ} {n : ℤ → ℕ} {c : ∀ i, Basis (Fin (n i)) B (C.X i)}
   {D : ChainComplex (ModuleCat A) ℤ} {e : ∀ i, Basis (Fin (n i * m)) A (D.X i)}
 
-/-- **Restriction of scalars of the componentwise torsion.** Let `B` be an `A`-algebra with an
-ordered basis `β a`, `a : Fin m`, and let `(D, e)` be the restriction of scalars of a based complex
-`(C, c)` over `B` to `A`, based by the vectors `β a • c i k` as in
-`HomologicalComplex.norm_reidemeisterTorsion`. Let `QA` and `QB` be reduced Artinian algebras over
-`A` and `B`, such as total rings of fractions, with `QB` a `QA`-algebra that is free on the image
-`β'` of `β`. If distinct primes of `QB` lie over distinct primes of `QA`, then the componentwise
-torsion of `D` in `QA` is the norm of the componentwise torsion of `C` in `QB`.
+/-- *Restriction of scalars of the componentwise torsion.* Let {lean}`B` be an {lean}`A`-algebra
+with an ordered basis $`\beta a`, $`a \in \operatorname{Fin}(m)`, and let $`(D, e)` be the
+restriction of scalars of a based complex $`(C, c)` over {lean}`B` to {lean}`A`, based by the
+vectors $`\beta a \cdot c i k` as in {name}`HomologicalComplex.norm_reidemeisterTorsion`. Let
+{lean}`QA` and {lean}`QB` be reduced Artinian algebras over {lean}`A` and {lean}`B`, such as total
+rings of fractions, with {lean}`QB` a {lean}`QA`-algebra that is free on the image {lean}`β'` of
+{lean}`β`. If distinct primes of {lean}`QB` lie over distinct primes of {lean}`QA`, then the
+componentwise torsion of {lean}`D` in {lean}`QA` is the norm of the componentwise torsion of
+{lean}`C` in {lean}`QB`.
 
-Under this hypothesis, over each residue field `QA ⧸ p` the ring `QB ⧸ p QB` is a single residue
-field of `QB`, finite over `QA ⧸ p`, and in that component the formula is
-`HomologicalComplex.norm_reidemeisterTorsion`. In particular a component of the torsion of `D`
-vanishes exactly when the component of the torsion of `C` above it does. -/
+Under this hypothesis, over each residue field $`QA / p` the ring $`QB / p\,QB` is a single residue
+field of {lean}`QB`, finite over $`QA / p`, and in that component the formula is
+{name}`HomologicalComplex.norm_reidemeisterTorsion`. In particular a component of the torsion of
+{lean}`D` vanishes exactly when the component of the torsion of {lean}`C` above it does. -/
 theorem norm_componentwiseReidemeisterTorsion
     (hd : ∀ i, LinearMap.toMatrix (e (i + 1)) (e i) (D.d (i + 1) i).hom =
       Matrix.reindex finProdFinEquiv finProdFinEquiv (Matrix.comp _ _ _ _ A
@@ -450,17 +465,19 @@ variable {C : HomologicalComplex (ModuleCat B) (ComplexShape.up (ZMod 2))} {n : 
   {D : HomologicalComplex (ModuleCat A) (ComplexShape.up (ZMod 2))}
   {e : ∀ i, Basis (Fin (n i * m)) A (D.X i)}
 
-/-- **Restriction of scalars of the componentwise torsion of a two-periodic complex.** Let `B` be
-an `A`-algebra with an ordered basis `β a`, `a : Fin m`, and let `(D, e)` be the restriction of
-scalars of a based two-periodic complex `(C, c)` over `B` to `A`, based by the vectors
-`β a • c i k` as in `HomologicalComplex.norm_parityTorsion`. Let `QA` and `QB` be reduced Artinian
-algebras over `A` and `B`, such as total rings of fractions, with `QB` a `QA`-algebra that is free
-on the image `β'` of `β`. If distinct primes of `QB` lie over distinct primes of `QA`, then the
-componentwise torsion of `D` in `QA` is the norm of the componentwise torsion of `C` in `QB`.
+/-- *Restriction of scalars of the componentwise torsion of a two-periodic complex.* Let {lean}`B`
+be an {lean}`A`-algebra with an ordered basis $`\beta a`, $`a \in \operatorname{Fin}(m)`, and let
+$`(D, e)` be the restriction of scalars of a based two-periodic complex $`(C, c)` over {lean}`B` to
+{lean}`A`, based by the vectors $`\beta a \cdot c i k` as in
+{name}`HomologicalComplex.norm_parityTorsion`. Let {lean}`QA` and {lean}`QB` be reduced Artinian
+algebras over {lean}`A` and {lean}`B`, such as total rings of fractions, with {lean}`QB` a
+{lean}`QA`-algebra that is free on the image {lean}`β'` of {lean}`β`. If distinct primes of
+{lean}`QB` lie over distinct primes of {lean}`QA`, then the componentwise torsion of {lean}`D` in
+{lean}`QA` is the norm of the componentwise torsion of {lean}`C` in {lean}`QB`.
 
-In each residue field `QA ⧸ p` the formula is `HomologicalComplex.norm_parityTorsion` for the
-single residue field `QB ⧸ p QB` of `QB` above it. In particular a component of the torsion of `D`
-vanishes exactly when the component of the torsion of `C` above it does. -/
+In each residue field $`QA / p` the formula is {name}`HomologicalComplex.norm_parityTorsion` for the
+single residue field $`QB / p\,QB` of {lean}`QB` above it. In particular a component of the torsion
+of {lean}`D` vanishes exactly when the component of the torsion of {lean}`C` above it does. -/
 theorem norm_componentwiseParityTorsion
     (hd : ∀ i, LinearMap.toMatrix (e i) (e (i + 1)) (D.d i (i + 1)).hom =
       Matrix.reindex finProdFinEquiv finProdFinEquiv (Matrix.comp _ _ _ _ A

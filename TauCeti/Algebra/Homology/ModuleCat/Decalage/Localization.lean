@@ -9,23 +9,26 @@ public import TauCeti.Algebra.Category.ModuleCat.Localization
 public import TauCeti.Algebra.Category.ModuleCat.Subobject
 public import TauCeti.Algebra.Homology.HomologicalComplex.OfSubobjects
 public import TauCeti.Algebra.Homology.ModuleCat.Decalage.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Décalage inside the localized complex
 
-Inside the termwise localization `C[1/f]` of a cochain complex of modules, the classical
-décalage `η_f C` consists in degree `n` of the elements of `fⁿ Cⁿ` whose differential is in
-`fⁿ⁺¹ Cⁿ⁺¹`. Here both submodules are images in the localization, so the construction works
+Inside the termwise localization $`C[1/f]` of a cochain complex of modules, the classical
+décalage $`\eta_f C` consists in degree $`n` of the elements of $`f^n C^n` whose differential is in
+$`f^{n+1} C^{n+1}`. Here both submodules are images in the localization, so the construction works
 in negative degrees and the differential is the restriction of the localized differential.
 
-When multiplication by `f` is injective on the terms of `C`,
-`CochainComplex.principalDecalageIsoLocalizedDecalage` identifies the normalized décalage
-with this subcomplex. It sends `x` in degree `n` to `fⁿ • (x/1)`.
+When multiplication by $`f` is injective on the terms of $`C`,
+{forward}`CochainComplex.principalDecalageIsoLocalizedDecalage` identifies the normalized décalage
+with this subcomplex. It sends $`x` in degree $`n` to $`f^n \cdot (x/1)`.
 
 ## References
 
-* B. Bhatt, J. Lurie, A. Mathew, *Revisiting the de Rham–Witt complex*, Construction 2.1.3.
-* B. Bhatt, M. Morrow, P. Scholze, *Integral p-adic Hodge theory*, Definition 6.2.
+* B. Bhatt, J. Lurie, A. Mathew, _Revisiting the de Rham–Witt complex_, Construction 2.1.3.
+* B. Bhatt, M. Morrow, P. Scholze, _Integral p-adic Hodge theory_, Definition 6.2.
 -/
 
 public section
@@ -45,7 +48,7 @@ local notation "locChains" => Functor.mapHomologicalComplex
   (ComplexShape.up ℤ)
 local notation "locC" => Functor.obj (locChains) C
 
-/-- The degree-`n` term of the classical décalage inside `C[1/f]`. -/
+/-- The degree-{lean}`n` term of the classical décalage inside $`C[1/f]`. -/
 noncomputable def localizedDecalageSubmodule (n : ℤ) : Submodule R ((locC).X n) :=
   LinearMap.range ((toLocalizedModuleZPow f n).app (C.X n)).hom ⊓
     (LinearMap.range ((toLocalizedModuleZPow f (n + 1)).app (C.X (n + 1))).hom).comap
@@ -60,8 +63,8 @@ lemma localizedDecalageSubmodule_def (n : ℤ) :
           ((locC).d n (n + 1)).hom :=
   (rfl)
 
-/-- Membership in `η_f Cⁿ` amounts to lifting the element and its differential to
-`Cⁿ` and `Cⁿ⁺¹` with respective factors `fⁿ` and `fⁿ⁺¹`. -/
+/-- Membership in $`\eta_f C^n` amounts to lifting the element and its differential to
+$`C^n` and $`C^{n+1}` with respective factors $`f^n` and $`f^{n+1}`. -/
 @[simp]
 lemma mem_localizedDecalageSubmodule_iff {n : ℤ} {z : (locC).X n} :
     z ∈ C.localizedDecalageSubmodule f n ↔
@@ -102,7 +105,7 @@ lemma localizedDecalageSubobject_factors_d (i j : ℤ) :
   exact (ModuleCat.subobjectModule_symm_factors_iff _ (C.localizedDecalageSubmodule f i) _).1
     (C.localizedDecalageSubobject f i).factors_self x
 
-/-- The classical décalage `η_f C ⊆ C[1/f]`, with the ambient differential. -/
+/-- The classical décalage $`\eta_f C \subseteq C[1/f]`, with the ambient differential. -/
 noncomputable abbrev localizedDecalage : CochainComplex (ModuleCat.{v} R) ℤ :=
   (locC).ofSubobjects (C.localizedDecalageSubobject f)
     (fun i j _ ↦ C.localizedDecalageSubobject_factors_d f i j)
@@ -113,7 +116,7 @@ noncomputable def localizedDecalageXIso (i : ℤ) :
   (locC).ofSubobjectsXIso _ _ i ≪≫ ((locC).X i).subobjectModuleSymmIso
     (C.localizedDecalageSubmodule f i)
 
-/-- The inclusion of the classical décalage in the termwise localization of `C`. -/
+/-- The inclusion of the classical décalage in the termwise localization of {lean}`C`. -/
 noncomputable def localizedDecalageι : C.localizedDecalage f ⟶ locC :=
   (locC).ofSubobjectsι (C.localizedDecalageSubobject f)
     (fun i j _ ↦ C.localizedDecalageSubobject_factors_d f i j)
@@ -230,8 +233,8 @@ private lemma localized_d_toLocalizedModuleZPow (n : ℤ) (x : C.X n) :
   rw [Functor.mapHomologicalComplex_obj_d]
   exact ((toLocalizedModuleZPow f n).naturality_apply (C.d n (n + 1)) x).symm
 
-/-- The image of the normalized degree-`n` term under `x ↦ fⁿ • (x/1)` is precisely
-the classical degree-`n` term. Regularity is needed only in degree `n + 1`. -/
+/-- The image of the normalized degree-{lean}`n` term under $`x \mapsto f^n \cdot (x/1)` is
+precisely the classical degree-{lean}`n` term. Regularity is needed only in degree $`n + 1`. -/
 lemma map_decalageSubmodule_toLocalizedModuleZPow (n : ℤ) (h : IsSMulRegular (C.X (n + 1)) f) :
     (C.decalageSubmodule f n).map ((toLocalizedModuleZPow f n).app (C.X n)).hom =
       C.localizedDecalageSubmodule f n := by
@@ -278,8 +281,8 @@ private lemma localizedDecalageComponentIso_hom_apply (n : ℤ) (hi : IsSMulRegu
 
 variable (hC : ∀ n, IsSMulRegular (C.X n) f)
 
-/-- Multiplication by `fⁿ` in degree `n` identifies the normalized décalage with the
-classical décalage inside `C[1/f]`. -/
+/-- Multiplication by $`f^n` in degree $`n` identifies the normalized décalage with the
+classical décalage inside $`C[1/f]`. -/
 noncomputable def principalDecalageIsoLocalizedDecalage :
     C.principalDecalage f hC ≅ C.localizedDecalage f :=
   HomologicalComplex.Hom.isoOfComponents
@@ -296,7 +299,7 @@ noncomputable def principalDecalageIsoLocalizedDecalage :
         smul_principalDecalage_d]
       exact C.localized_d_toLocalizedModuleZPow f i x.val
 
-/-- In the ambient localization the comparison isomorphism sends `x` to `fⁿ • (x/1)`. -/
+/-- In the ambient localization the comparison isomorphism sends {lean}`x` to $`f^n \cdot (x/1)`. -/
 @[simp]
 lemma principalDecalageIsoLocalizedDecalage_hom_f_apply (n : ℤ) (x : C.decalageSubmodule f n) :
     (DFunLike.coe (F := no_index _) (C.localizedDecalageXIso f n).hom.hom

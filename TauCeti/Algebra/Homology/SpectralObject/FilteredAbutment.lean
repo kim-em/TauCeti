@@ -9,25 +9,32 @@ public import TauCeti.Algebra.Homology.SpectralObject.ConvergenceBounds
 public import TauCeti.Algebra.Homology.SpectralObject.Naturality
 public import TauCeti.CategoryTheory.Filtration.Decreasing
 import TauCeti.CategoryTheory.Subobject.Image
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The decreasingly filtered abutment of a spectral object
 
-In the cohomological spectral sequence of a spectral object indexed by `EInt`, the term
-at `(p, q)` has total degree `n = p + q`. The degree-`n` abutment has an increasing filtration
-by the images of `H^n(⊥ ≤ j) ⟶ H^n(⊥ ≤ ⊤)`. Taking `j = n - p + 1` gives the decreasing filtration
-in the first coordinate of the spectral sequence.
+In the cohomological spectral sequence of a spectral object indexed by {name}`EInt`, the term at
+$`(p, q)` has total degree $`n = p + q`. The degree-$`n` abutment has an increasing filtration by
+the images of $`H^n(\bot \le j) \longrightarrow H^n(\bot \le \top)`. Taking $`j = n - p + 1` gives
+the decreasing filtration in the first coordinate of the spectral sequence.
 
-`filteredAbutmentFunctor n` takes a spectral object to this filtered object in degree `n`.
-`EInftyIsoGr` identifies `EInfty (n - p) n` with its graded piece in degree `p`, through
-`EInftyIsoCokernel`, naturally in morphisms of spectral objects
-(`CategoryTheory.Abelian.SpectralObject.EInftyIsoGr_hom_naturality`), so that the passage from
-`gr^p H^n` to the cokernel `F_{n-p+1} H^n / F_{n-p} H^n` is natural too
-(`CategoryTheory.Abelian.SpectralObject.EInftyIsoGr_inv_comp_EInftyIsoCokernel_hom_naturality`).
-Convergence bounds in degree `n` make the filtration finite.
+{name (full := CategoryTheory.Abelian.SpectralObject.filteredAbutmentFunctor)}`filteredAbutmentFunctor`
+in degree $`n` takes a spectral object to this filtered object in degree $`n`.
+{forward (full := CategoryTheory.Abelian.SpectralObject.EInftyIsoGr)}`EInftyIsoGr` identifies
+{name (full := CategoryTheory.Abelian.SpectralObject.EInfty)}`EInfty` at degrees $`n - p` and $`n`
+with its graded piece in degree $`p`, through
+{name (full := CategoryTheory.Abelian.SpectralObject.EInftyIsoCokernel)}`EInftyIsoCokernel`,
+naturally in morphisms of spectral objects
+({forward}`CategoryTheory.Abelian.SpectralObject.EInftyIsoGr_hom_naturality`), so that the passage
+from $`gr^p H^n` to the cokernel $`F_{n-p+1} H^n / F_{n-p} H^n` is natural too
+({forward}`CategoryTheory.Abelian.SpectralObject.EInftyIsoGr_inv_comp_EInftyIsoCokernel_hom_naturality`).
+Convergence bounds in degree $`n` make the filtration finite.
 
 For the image filtration in exact-couple notation, see G. O. Helle and J. Rognes,
-*Boardman's whole-plane obstruction group for Cartan–Eilenberg systems*, Definition 3.6.
+_Boardman's whole-plane obstruction group for Cartan–Eilenberg systems_, Definition 3.6.
 -/
 
 public section
@@ -40,8 +47,8 @@ open ComposableArrows
 
 variable {C : Type*} [Category* C] [Abelian C]
 
-/-- The abutment in degree `n`, with decreasing filtration
-`F^p H^n = im(H^n(⊥ ≤ n - p + 1) ⟶ H^n(⊥ ≤ ⊤))`. -/
+/-- The abutment in degree {lean}`n`, with decreasing filtration
+$`F^p H^n = im(H^n(\bot \le n - p + 1) \longrightarrow H^n(\bot \le \top))`. -/
 @[expose, implicit_reducible, simps X filtration_toMonoOver_obj]
 noncomputable def filteredAbutment (X : SpectralObject C EInt) (n : ℤ) :
     FilteredObject C ℤᵒᵖ where
@@ -69,7 +76,8 @@ lemma filteredAbutment_stepMap (n : ℤ) {p q : ℤᵒᵖ} (f : p ⟶ q) :
   rw [← FilteredObject.filtrationDiagram_map]
   rfl
 
-/-- As a subobject, the step in degree `p` is the image of `H^n(⊥ ≤ n - p + 1)` in the abutment. -/
+/-- As a subobject, the step in degree {lean}`p` is the image of $`H^n(\bot \le n - p + 1)` in the
+abutment. -/
 @[simp]
 lemma filteredAbutment_step (n : ℤ) (p : ℤᵒᵖ) :
     (X.filteredAbutment n).step p = imageSubobject ((X.H n).map
@@ -80,15 +88,15 @@ lemma filteredAbutment_step (n : ℤ) (p : ℤᵒᵖ) :
   congr 1
   exact X.filteredAbutment_stepι n p
 
-/-- The filtration of the abutment in degree `n` vanishes at the step `p` once `H^n(⊥ ≤ i)`
-vanishes for `i = n - p + 1`. -/
+/-- The filtration of the abutment in degree {lean}`n` vanishes at the step {lean}`p` once
+$`H^n(\bot \le i)` vanishes for $`i = n - p + 1`. -/
 lemma filteredAbutment_step_eq_bot {n p : ℤ}
     (h : IsZero ((X.H n).obj (mk₁ (homOfLE (bot_le : (⊥ : EInt) ≤ ((n - p + 1 : ℤ) : EInt)))))) :
     (X.filteredAbutment n).step (op p) = ⊥ := by
   rw [FilteredObject.step_eq_bot_iff]
   exact X.isZero_abutmentFiltration h
 
-/-- A morphism of spectral objects acts on the abutment by its component on `H^n(⊥ ≤ ⊤)`
+/-- A morphism of spectral objects acts on the abutment by its component on $`H^n(\bot \le \top)`
 and on the steps by its maps on opcycles. -/
 @[expose, implicit_reducible, simps! obj map_hom map_natTrans_app]
 noncomputable def filteredAbutmentFunctor (n : ℤ) :
@@ -99,8 +107,8 @@ noncomputable def filteredAbutmentFunctor (n : ℤ) :
   map_id _ := FilteredObject.hom_ext (rfl)
   map_comp _ _ := FilteredObject.hom_ext (rfl)
 
-/-- The spectral object's limit term at `(p, n - p)` is the `p`th graded piece
-of its filtered abutment in degree `n`. -/
+/-- The spectral object's limit term at $`(p, n - p)` is the {lean}`p`th graded piece
+of its filtered abutment in degree {lean}`n`. -/
 noncomputable def EInftyIsoGr (n p : ℤ) :
     X.EInfty (n - p) n ≅ (FilteredObject.gr p).obj (X.filteredAbutment n) :=
   X.EInftyIsoCokernel (n - p) n ≪≫
@@ -117,7 +125,7 @@ noncomputable def EInftyIsoGr (n p : ℤ) :
         · exact (Category.comp_id _).symm.trans (eqToHom_naturality (X.abutmentFiltrationι · n)
             (by lia : n - p = n - (p + 1) + 1)))
 
-/-- Under the graded-piece isomorphism, the map from the filtration step to `EInfty` is
+/-- Under the graded-piece isomorphism, the map from the filtration step to {name}`EInfty` is
 the canonical projection from the step to its graded piece. -/
 @[reassoc (attr := simp)]
 lemma opcyclesToE_EInftyIsoGr_hom (n p : ℤ) :
@@ -131,7 +139,7 @@ lemma opcyclesToE_EInftyIsoGr_hom (n p : ℤ) :
 
 variable {X} {Y : SpectralObject C EInt}
 
-/-- The isomorphisms from `EInfty` to the graded pieces intertwine the maps induced by a
+/-- The isomorphisms from {name}`EInfty` to the graded pieces intertwine the maps induced by a
 morphism of spectral objects. -/
 @[reassoc]
 lemma EInftyIsoGr_hom_naturality (φ : X ⟶ Y) (n p : ℤ) :
@@ -144,9 +152,10 @@ lemma EInftyIsoGr_hom_naturality (φ : X ⟶ Y) (n p : ℤ) :
     opcyclesToE_EInftyIsoGr_hom_assoc]
   exact ((FilteredObject.grShortComplex p).map ((filteredAbutmentFunctor n).map φ)).comm₂₃
 
-/-- The passage from the graded piece `gr^p H^n` of the filtered abutment to the cokernel
-`F_{n-p+1} H^n / F_{n-p} H^n` through `EInfty (n - p) n` intertwines the maps induced by a
-morphism of spectral objects. -/
+/-- The passage from the graded piece $`gr^p H^n` of the filtered abutment to the cokernel
+$`F_{n-p+1} H^n / F_{n-p} H^n` through
+{name (full := CategoryTheory.Abelian.SpectralObject.EInfty)}`EInfty` at degrees $`n - p` and $`n`
+intertwines the maps induced by a morphism of spectral objects. -/
 @[reassoc]
 lemma EInftyIsoGr_inv_comp_EInftyIsoCokernel_hom_naturality (φ : X ⟶ Y) (n p : ℤ) :
     (FilteredObject.gr p).map ((filteredAbutmentFunctor n).map φ) ≫ (Y.EInftyIsoGr n p).inv ≫
@@ -157,7 +166,7 @@ lemma EInftyIsoGr_inv_comp_EInftyIsoCokernel_hom_naturality (φ : X ⟶ Y) (n p 
   congr 1
   rw [Iso.comp_inv_eq, Category.assoc, EInftyIsoGr_hom_naturality, Iso.inv_hom_id_assoc]
 
-/-- Convergence bounds give a finite decreasing filtration of the abutment in degree `n`. -/
+/-- Convergence bounds give a finite decreasing filtration of the abutment in degree {lean}`n`. -/
 lemma HasConvergenceBounds.isFinite_filteredAbutment {n a b : ℤ}
     (h : X.HasConvergenceBounds n a b) :
     (X.filteredAbutment n).IsFinite := by
@@ -167,15 +176,17 @@ lemma HasConvergenceBounds.isFinite_filteredAbutment {n a b : ℤ}
   · rw [FilteredObject.step_eq_bot_iff]
     exact h.isZero_abutmentFiltration (by dsimp; lia)
 
-/-- Under convergence bounds `a, b` in degree `n`, the graded piece `gr^p H^n`, which is
-`EInfty (n - p) n`, vanishes when `n - p < a`. -/
+/-- Under convergence bounds $`a, b` in degree {lean}`n`, the graded piece $`gr^p H^n`, which is
+{name (full := CategoryTheory.Abelian.SpectralObject.EInfty)}`EInfty` at degrees $`n - p` and $`n`,
+vanishes when $`n - p < a`. -/
 lemma HasConvergenceBounds.isZero_gr_filteredAbutment_of_sub_lt {n a b : ℤ}
     (h : X.HasConvergenceBounds n a b) {p : ℤ} (hp : n - p < a) :
     IsZero ((FilteredObject.gr p).obj (X.filteredAbutment n)) :=
   (h.isZero_EInfty_of_lt hp).of_iso (X.EInftyIsoGr n p).symm
 
-/-- Under convergence bounds `a, b` in degree `n`, the graded piece `gr^p H^n`, which is
-`EInfty (n - p) n`, vanishes when `b ≤ n - p`. -/
+/-- Under convergence bounds $`a, b` in degree {lean}`n`, the graded piece $`gr^p H^n`, which is
+{name (full := CategoryTheory.Abelian.SpectralObject.EInfty)}`EInfty` at degrees $`n - p` and $`n`,
+vanishes when $`b \le n - p`. -/
 lemma HasConvergenceBounds.isZero_gr_filteredAbutment_of_le_sub {n a b : ℤ}
     (h : X.HasConvergenceBounds n a b) {p : ℤ} (hp : b ≤ n - p) :
     IsZero ((FilteredObject.gr p).obj (X.filteredAbutment n)) :=

@@ -7,16 +7,21 @@ module
 
 public import TauCeti.Algebra.Lie.BCHGroup
 
+set_option doc.verso true
+
 /-!
 # BCH products modulo brackets
 
 The logarithm of a product in a BCH subgroup agrees with the sum of the factor
 logarithms modulo any submodule containing the brackets of its Lie subalgebra.
 
-Adapted from `Mei/Algebra/Lie/BCH/Subgroup.lean` in
+Adapted from [Mei/Algebra/Lie/BCH/Subgroup.lean][Subgroup] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979`
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2]
 (Apache 2.0, original copyright 2026 Mei contributors).
+
+[Subgroup]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Algebra/Lie/BCH/Subgroup.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section

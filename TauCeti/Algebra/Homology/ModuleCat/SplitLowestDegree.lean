@@ -13,20 +13,22 @@ import Mathlib.Algebra.Homology.HomotopyCategory.HomComplex
 import TauCeti.Algebra.Homology.HomologicalComplex.Basic
 public import TauCeti.RingTheory.LocalProperties.Fiber.Splitting
 
+set_option doc.verso true
+
 /-!
 # Splitting degree-zero cohomology off a nonnegative complex
 
-Let `C` be a nonnegative cochain complex of finite projective modules and let `u : M[0] ⟶ C`
-be a map from a finite module in degree zero. If `u` induces an isomorphism on
-zeroth cohomology over the residue fields at all maximal ideals, then `C` deformation retracts
-onto the sum of `M[0]` and a complex of finite projective modules supported in strictly positive
-degrees. The inclusion of `M[0]` is the given map `u`, and the complement inherits any upper
-degree bound from `C`. Arbitrary scalar extension preserves the deformation retract, since
-it is given by cochain maps and a homotopy.
+Let $`C` be a nonnegative cochain complex of finite projective modules and let
+$`u : M[0] \longrightarrow C` be a map from a finite module in degree zero. If $`u` induces an
+isomorphism on zeroth cohomology over the residue fields at all maximal ideals, then $`C`
+deformation retracts onto the sum of $`M[0]` and a complex of finite projective modules supported in
+strictly positive degrees. The inclusion of $`M[0]` is the given map $`u`, and the complement
+inherits any upper degree bound from $`C`. Arbitrary scalar extension preserves the deformation
+retract, since it is given by cochain maps and a homotopy.
 
 This is the constants-splitting argument for a finite projective model of the cohomology of the
 structure sheaf. The certificate in degrees zero and one comes from
-`LinearMap.exists_leftInverse_and_comp_add_comp_eq_id_of_residueField`.
+{name}`LinearMap.exists_leftInverse_and_comp_add_comp_eq_id_of_residueField`.
 For the cohomological application, see the Stacks Project, Tag
 [0E62](https://stacks.math.columbia.edu/tag/0E62).
 -/
@@ -98,7 +100,8 @@ private lemma exists_positive_complement
     exact (isStrictlyLE_iff _ b).2 fun i hi ↦
       hterm i ((C.isZero_of_isStrictlyLE b i hi).eq_of_tgt _ _)
 
-/-- The fibrewise tests give a cochain retraction of `u` and a splitting identity in degree zero. -/
+/-- The fibrewise tests give a cochain retraction of {lean}`u` and a splitting identity in degree
+zero. -/
 private lemma exists_single_retraction_of_residueField
     (C : CochainComplex (ModuleCat.{v} R) ℤ) [C.IsStrictlyGE 0]
     [Module.Finite R (C.X 0)] [Module.Projective R (C.X 0)]
@@ -134,8 +137,8 @@ private lemma exists_single_retraction_of_residueField
   exact ⟨ρ, ModuleCat.ofHom s, hρ, by simpa only [hρ₀, f, Category.assoc] using hh⟩
 
 /-- Splitting off a summand in the lowest cohomological degree. The condition is exactness of
-`0 → M ⊗ κ(I) → C⁰ ⊗ κ(I) → C¹ ⊗ κ(I)` at every maximal ideal `I`. The resulting homotopy
-equivalence includes the specified copy of `M[0]`. -/
+$`0 \to M \otimes \kappa(I) \to C^0 \otimes \kappa(I) \to C^1 \otimes \kappa(I)` at every maximal
+ideal $`I`. The resulting homotopy equivalence includes the specified copy of $`M[0]`. -/
 theorem exists_homotopyEquiv_biprod_single_of_residueField
     (C : CochainComplex (ModuleCat.{v} R) ℤ) [C.IsStrictlyGE 0]
     [∀ i, Module.Finite R (C.X i)] [∀ i, Module.Projective R (C.X i)]
@@ -186,10 +189,10 @@ theorem exists_homotopyEquiv_biprod_single_of_residueField
     simp [hp' _ hi₀ hi₁]
   exact exists_positive_complement C hρ hn hp₀ hpp
 
-/-- A map from `M[0]` to a nonnegative complex which induces an isomorphism on degree-zero
+/-- A map from $`M[0]` to a nonnegative complex which induces an isomorphism on degree-zero
 cohomology over the residue field at every maximal ideal still induces one after applying any
 additive functor into a category with homology, in particular after arbitrary extension of
-scalars. The source `M` is finite, `C⁰` is finite projective, and `C¹` is projective. -/
+scalars. The source {lean}`M` is finite, $`C^0` is finite projective, and $`C^1` is projective. -/
 theorem isIso_homologyMap_zero_of_residueField
     {C : CochainComplex (ModuleCat.{v} R) ℤ} [C.IsStrictlyGE 0]
     [Module.Finite R (C.X 0)] [Module.Projective R (C.X 0)]

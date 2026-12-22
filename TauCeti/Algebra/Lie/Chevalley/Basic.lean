@@ -14,22 +14,31 @@ public import TauCeti.Algebra.Lie.FullCartan
 import Mathlib.Tactic.IntervalCases
 import TauCeti.LinearAlgebra.RootSystem.PairingInvariance
 import TauCeti.LinearAlgebra.RootSystem.Finite.DoubleChain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral Chevalley Lie algebra over a full cocharacter lattice
 
 For a finite integral root datum `P : RootPairing ι ℤ X Y`, this file defines extensional integer
-Chevalley structure-constant tables `P.ChevalleyConstants`, proves `ChevalleyConstants.isReduced`,
-and constructs the `ℤ`-Lie algebra `RootPairing.ChevalleyLieAlgebra c` on `TauCeti.FullCartan Y ι`
-(sharing the full-Cartan carrier and generator-reduction axioms with `Matrix.FullShellLieAlgebra`
-without assuming coroots span or split off in `Y`), together with its center (`mem_center_iff`,
-`center_eq_map_iInf_ker`), root-free case (`cartanEquivOfIsEmpty`), and `ℤ`-basis (`basis`).
+Chevalley structure-constant tables `P.ChevalleyConstants`, proves
+{forward (full := RootPairing.ChevalleyConstants.isReduced)}`ChevalleyConstants.isReduced`, and
+constructs the $`\mathbb{Z}`-Lie algebra `RootPairing.ChevalleyLieAlgebra c` on
+{forward_lean}`TauCeti.FullCartan Y ι` (sharing the full-Cartan carrier and generator-reduction
+axioms with `Matrix.FullShellLieAlgebra` without assuming coroots span or split off in $`Y`),
+together with its center
+({forward (full := RootPairing.ChevalleyLieAlgebra.mem_center_iff)}`mem_center_iff`,
+{forward (full := RootPairing.ChevalleyLieAlgebra.center_eq_map_iInf_ker)}`center_eq_map_iInf_ker`),
+root-free case
+({forward (full := RootPairing.ChevalleyLieAlgebra.cartanEquivOfIsEmpty)}`cartanEquivOfIsEmpty`),
+and $`\mathbb{Z}`-basis ({forward (full := RootPairing.ChevalleyLieAlgebra.basis)}`basis`).
 
 ## References
 
-* C. Chevalley, *Sur certains groupes simples*, Tohoku Math. J. (2) **7** (1955), 14--66.
-* R. Steinberg, *Lectures on Chevalley Groups*, AMS University Lecture Series 66 (2016), §§1--2.
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., Part II, Chapter 1.
+* C. Chevalley, _Sur certains groupes simples_, Tohoku Math. J. (2) *7* (1955), 14--66.
+* R. Steinberg, _Lectures on Chevalley Groups_, AMS University Lecture Series 66 (2016), §§1--2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., Part II, Chapter 1.
 -/
 
 public section
@@ -42,15 +51,17 @@ namespace RootPairing
 variable {ι X Y : Type*} [AddCommGroup X] [AddCommGroup Y]
 
 open Classical in
-/-- The `l`-th root coordinate of `⁅eᵢ, ⁅eⱼ, eₖ⁆⁆` for a candidate integer structure-constant
-table `N` on `P`: `-⟨αᵢ, αⱼ∨⟩` at `l = i` when `αⱼ + αₖ = 0`, `Nᵢₘ * Nⱼₖ` when `αₘ = αⱼ + αₖ` and
-`αₗ = αᵢ + αₘ`, and `0` otherwise. -/
+/-- The {lean}`l`-th root coordinate of `⁅eᵢ, ⁅eⱼ, eₖ⁆⁆` for a candidate integer structure-constant
+table {lean}`N` on {lean}`P`: $`-\langle\alpha_i, \alpha_j\lor\rangle` at $`l = i` when
+$`\alpha_j + \alpha_k = 0`, $`N_{im} \cdot N_{jk}` when $`\alpha_m = \alpha_j + \alpha_k` and
+$`\alpha_l = \alpha_i + \alpha_m`, and $`0` otherwise. -/
 noncomputable def tripleRootCoeff (P : RootPairing ι ℤ X Y) (N : ι → ι → ℤ) (i j k l : ι) : ℤ :=
   (if P.root j + P.root k = 0 ∧ l = i then -P.pairing i j else 0) +
     P.rootSumElim j k fun m _ ↦ if P.root l = P.root i + P.root m then N i m * N j k else 0
 
 open Classical in
-/-- For `αⱼ + αₖ = 0`, `P.tripleRootCoeff N i j k l` is `-P.pairing i j` at `l = i` and `0` else. -/
+/-- For $`\alpha_j + \alpha_k = 0`, {lean}`P.tripleRootCoeff N i j k l` is {lean}`-P.pairing i j` at
+$`l = i` and $`0` else. -/
 theorem tripleRootCoeff_of_add_eq_zero (P : RootPairing ι ℤ X Y) (N : ι → ι → ℤ)
     {i j k l : ι} (hjk : P.root j + P.root k = 0) :
     P.tripleRootCoeff N i j k l = if l = i then -P.pairing i j else 0 := by
@@ -58,21 +69,24 @@ theorem tripleRootCoeff_of_add_eq_zero (P : RootPairing ι ℤ X Y) (N : ι → 
   by_cases hli : l = i <;> simp [hjk, hli]
 
 open Classical in
-/-- When `αₘ = αⱼ + αₖ`, `P.tripleRootCoeff N i j k l` is `N i m * N j k` at `αₗ = αᵢ + αₘ`. -/
+/-- When $`\alpha_m = \alpha_j + \alpha_k`, {lean}`P.tripleRootCoeff N i j k l` is
+{lean}`N i m * N j k` at $`\alpha_l = \alpha_i + \alpha_m`. -/
 theorem tripleRootCoeff_of_root_eq_add (P : RootPairing ι ℤ X Y) (N : ι → ι → ℤ)
     {i j k m l : ι} (hm : P.root m = P.root j + P.root k) :
     P.tripleRootCoeff N i j k l = if P.root l = P.root i + P.root m then N i m * N j k else 0 := by
   rw [tripleRootCoeff, ite_eq_right (fun h ↦ P.ne_zero m (hm.trans h.1)), zero_add,
     P.rootSumElim_of_root_eq_add hm]
 
-/-- When `αⱼ + αₖ` is neither a root nor zero, `P.tripleRootCoeff N i j k l` vanishes. -/
+/-- When $`\alpha_j + \alpha_k` is neither a root nor zero, {lean}`P.tripleRootCoeff N i j k l`
+vanishes. -/
 theorem tripleRootCoeff_of_notMem_of_add_ne_zero (P : RootPairing ι ℤ X Y) (N : ι → ι → ℤ)
     {i j k l : ι} (hnot : P.root j + P.root k ∉ range P.root) (hne : P.root j + P.root k ≠ 0) :
     P.tripleRootCoeff N i j k l = 0 := by
   classical
   rw [tripleRootCoeff, ite_eq_right (fun h ↦ hne h.1), P.rootSumElim_of_notMem_range hnot, add_zero]
 
-/-- `P.tripleRootCoeff N i j k l` vanishes whenever `P.root l ≠ P.root i + P.root j + P.root k`. -/
+/-- {lean}`P.tripleRootCoeff N i j k l` vanishes whenever
+{lean}`P.root l ≠ P.root i + P.root j + P.root k`. -/
 theorem tripleRootCoeff_eq_zero_of_ne_sum (P : RootPairing ι ℤ X Y) (N : ι → ι → ℤ)
     {i j k l : ι} (hl : P.root l ≠ P.root i + P.root j + P.root k) :
     P.tripleRootCoeff N i j k l = 0 := by
@@ -86,8 +100,8 @@ theorem tripleRootCoeff_eq_zero_of_ne_sum (P : RootPairing ι ℤ X Y) (N : ι �
         ite_eq_right (fun h ↦ hl (by rw [h, hm, add_assoc]))]
     · exact P.tripleRootCoeff_of_notMem_of_add_ne_zero _ hmem hjk0
 
-/-- `P.tripleRootCoeff N i j k l` depends on `N` only through the two entries that occur in the
-double bracket. -/
+/-- {lean}`P.tripleRootCoeff N i j k l` depends on {lean}`N` only through the two entries that occur
+in the double bracket. -/
 theorem tripleRootCoeff_congr (P : RootPairing ι ℤ X Y) {N N' : ι → ι → ℤ} {i j k l : ι}
     (h : ∀ m, P.root m = P.root j + P.root k → P.root l = P.root i + P.root m →
       N j k = N' j k ∧ N i m = N' i m) :
@@ -106,26 +120,28 @@ theorem tripleRootCoeff_congr (P : RootPairing ι ℤ X Y) {N N' : ι → ι →
 
 variable [Finite ι]
 
-/-- **Chevalley integer structure constants** on a finite integral root pairing `P`: an extensional
-table `structConst : ι → ι → ℤ` vanishing outside root sums, skew-symmetric, having absolute value
-`P.chainBotCoeff i j + 1` on root sums, negated by root opposition, and satisfying the three-root
-Jacobi identities on coroot and root coordinates. -/
+/-- *Chevalley integer structure constants* on a finite integral root pairing {lean}`P`: an
+extensional table `structConst : ι → ι → ℤ` vanishing outside root sums, skew-symmetric, having
+absolute value `P.chainBotCoeff i j + 1` on root sums, negated by root opposition, and satisfying
+the three-root Jacobi identities on coroot and root coordinates. -/
 @[ext]
 structure ChevalleyConstants (P : RootPairing ι ℤ X Y) where
-  /-- The integer coefficient `Nᵢⱼ` of `eₖ` in `⁅eᵢ, eⱼ⁆` when `αₖ = αᵢ + αⱼ`, else `0`. -/
+  /-- The integer coefficient $`N_{ij}` of $`e_k` in `⁅eᵢ, eⱼ⁆` when
+  $`\alpha_k = \alpha_i + \alpha_j`, else $`0`. -/
   structConst : ι → ι → ℤ
   /-- Non-root sums carry zero structure constant, leaving no unconstrained entries. -/
   structConst_eq_zero_of_notMem_range (i j : ι) :
     P.root i + P.root j ∉ range P.root → structConst i j = 0
-  /-- Skew-symmetry `Nⱼᵢ = -Nᵢⱼ`. -/
+  /-- Skew-symmetry $`N_{ji} = -N_{ij}`. -/
   structConst_swap (i j : ι) : structConst j i = -structConst i j
-  /-- Chevalley normalization `|Nᵢⱼ| = pᵢⱼ + 1` whenever `αᵢ + αⱼ` is a root. -/
+  /-- Chevalley normalization $`|N_{ij}| = p_{ij} + 1` whenever $`\alpha_i + \alpha_j` is a root. -/
   natAbs_structConst {i j k : ι} :
     P.root k = P.root i + P.root j → (structConst i j).natAbs = P.chainBotCoeff i j + 1
-  /-- Compatibility with root opposition: `N_{-i, -j} = -Nᵢⱼ`. -/
+  /-- Compatibility with root opposition: $`N_{-i, -j} = -N_{ij}`. -/
   structConst_reflectionPerm (i j : ι) :
     structConst (P.reflectionPerm i i) (P.reflectionPerm j j) = -structConst i j
-  /-- Cartan component of the three-root Jacobi identity when `αᵢ + αⱼ + αₖ = 0`. -/
+  /-- Cartan component of the three-root Jacobi identity when $`\alpha_i + \alpha_j + \alpha_k = 0`.
+-/
   coroot_jacobi {i j k : ι} : P.root i + P.root j + P.root k = 0 →
     structConst j k • P.coroot i + structConst k i • P.coroot j + structConst i j • P.coroot k = 0
   /-- Root-coordinate component of the three-root Jacobi identity. -/
@@ -221,7 +237,7 @@ theorem isReduced : P.IsReduced := by
   · exact (hno2 j (P.reflectionPerm i i) (by
       simpa [neg_smul] using congrArg Neg.neg ((P.pairing_neg_one_neg_four_iff j i).mp h))).elim
 
-/-- The unique Chevalley structure-constant table on a root-free datum `[IsEmpty ι]`. -/
+/-- The unique Chevalley structure-constant table on a root-free datum {lean}`[IsEmpty ι]`. -/
 def ofIsEmpty (P : RootPairing ι ℤ X Y) [IsEmpty ι] : P.ChevalleyConstants :=
   ⟨isEmptyElim, isEmptyElim, isEmptyElim, fun {i} ↦ isEmptyElim i, isEmptyElim,
     fun {i} ↦ isEmptyElim i, isEmptyElim⟩
@@ -233,8 +249,8 @@ end ChevalleyConstants
 
 /-! ## The full reductive integral Chevalley Lie algebra -/
 
-/-- **The integral Chevalley Lie algebra** of a root datum `P` over its full cocharacter group `Y`,
-realized on `TauCeti.FullCartan Y ι` (`Y × (ι →₀ ℤ)`). -/
+/-- *The integral Chevalley Lie algebra* of a root datum {lean}`P` over its full cocharacter group
+{lean}`Y`, realized on {lean}`TauCeti.FullCartan Y ι` ({lean}`Y × (ι →₀ ℤ)`). -/
 def ChevalleyLieAlgebra {P : RootPairing ι ℤ X Y} (_c : P.ChevalleyConstants) : Type _ :=
   TauCeti.FullCartan Y ι
 
@@ -245,13 +261,15 @@ variable {P : RootPairing ι ℤ X Y} (c : P.ChevalleyConstants)
 noncomputable instance : AddCommGroup (ChevalleyLieAlgebra c) :=
   inferInstanceAs (AddCommGroup (TauCeti.FullCartan Y ι))
 
-/-- Identification of `ChevalleyLieAlgebra c` with its underlying product `Y × (ι →₀ ℤ)`. -/
+/-- Identification of {lean}`ChevalleyLieAlgebra c` with its underlying product
+{lean}`Y × (ι →₀ ℤ)`. -/
 noncomputable def equivProd : ChevalleyLieAlgebra c ≃ₗ[ℤ] Y × (ι →₀ ℤ) := FullCartan.equivProd Y ι
 
-/-- The Cartan vector `H_y` attached to a cocharacter `y : Y`, as a `ℤ`-linear embedding. -/
+/-- The Cartan vector $`H_y` attached to a cocharacter $`y : Y`, as a $`\mathbb{Z}`-linear
+embedding. -/
 noncomputable def cartan : Y →ₗ[ℤ] ChevalleyLieAlgebra c := FullCartan.cartan Y ι
 
-/-- The Chevalley root vector `eᵢ` attached to a root index `i : ι`. -/
+/-- The Chevalley root vector $`e_i` attached to a root index $`i : \iota`. -/
 noncomputable def root (i : ι) : ChevalleyLieAlgebra c := FullCartan.root Y ι i
 
 @[simp] theorem equivProd_cartan (y : Y) : equivProd c (cartan c y) = (y, 0) :=
@@ -265,15 +283,15 @@ theorem cartan_injective : Function.Injective (cartan c) := FullCartan.cartan_in
 theorem root_ne_zero (i : ι) : root c i ≠ 0 := FullCartan.root_ne_zero i
 
 variable {c} in
-/-- Two `ℤ`-linear maps out of `ChevalleyLieAlgebra c` agree once they agree on all Cartan and root
-vectors. -/
+/-- Two $`\mathbb{Z}`-linear maps out of {lean}`ChevalleyLieAlgebra c` agree once they agree on all
+Cartan and root vectors. -/
 theorem linearMap_ext {N : Type*} [AddCommGroup N] {f g : ChevalleyLieAlgebra c →ₗ[ℤ] N}
     (hc : ∀ y, f (cartan c y) = g (cartan c y)) (hr : ∀ i, f (root c i) = g (root c i)) : f = g :=
   FullCartan.linearMap_ext hc hr
 
 open Classical in
-/-- The bracket `⁅eᵢ, eⱼ⁆` of two root vectors: `H_{αᵢ∨}` when `αᵢ + αⱼ = 0`, `Nᵢⱼ eₖ` when
-`αₖ = αᵢ + αⱼ`, and `0` otherwise. -/
+/-- The bracket `⁅eᵢ, eⱼ⁆` of two root vectors: $`H_{\alpha_i\lor}` when $`\alpha_i + \alpha_j = 0`,
+$`N_{ij} e_k` when $`\alpha_k = \alpha_i + \alpha_j`, and $`0` otherwise. -/
 noncomputable def rootBracket (i j : ι) : ChevalleyLieAlgebra c :=
   if P.root i + P.root j = 0 then cartan c (P.coroot i)
   else P.rootSumElim i j fun k _ ↦ c.structConst i j • root c k
@@ -336,8 +354,9 @@ theorem rootBracket_swap (i j : ι) : rootBracket c j i = -rootBracket c i j := 
       add_comm (P.root j), c.structConst_swap i j]
     split_ifs <;> simp
 
-/-- The `ℤ`-bilinear bracket on `ChevalleyLieAlgebra c`, determined by `⁅H_y, H_z⁆ = 0`,
-`⁅H_y, eⱼ⁆ = ⟨αⱼ, y⟩ eⱼ`, `⁅eᵢ, H_z⁆ = -⟨αᵢ, z⟩ eᵢ`, and `⁅eᵢ, eⱼ⁆ = rootBracket c i j`. -/
+/-- The $`\mathbb{Z}`-bilinear bracket on {lean}`ChevalleyLieAlgebra c`, determined by
+`⁅H_y, H_z⁆ = 0`, `⁅H_y, eⱼ⁆ = ⟨αⱼ, y⟩ eⱼ`, `⁅eᵢ, H_z⁆ = -⟨αᵢ, z⟩ eᵢ`, and
+`⁅eᵢ, eⱼ⁆ = rootBracket c i j`. -/
 noncomputable def bracketBilin :
     ChevalleyLieAlgebra c →ₗ[ℤ] ChevalleyLieAlgebra c →ₗ[ℤ] ChevalleyLieAlgebra c :=
   FullCartan.bracketBilin (fun i ↦ P.toLinearMap (P.root i)) (rootBracket c)
@@ -457,7 +476,8 @@ theorem root_lie_root_of_notMem_of_add_ne_zero {i j : ι}
     linearMap_ext (by simp [coord]) fun j ↦ by by_cases hij : i = j <;> simp [coord, hij]
   exact LinearMap.congr_fun h x
 
-/-- The centralizer of `Y` in `ChevalleyLieAlgebra c` is its image under `cartan c`. -/
+/-- The centralizer of {lean}`Y` in {lean}`ChevalleyLieAlgebra c` is its image under
+{lean}`cartan c`. -/
 theorem forall_cartan_lie_eq_zero_iff (x : ChevalleyLieAlgebra c) :
     (∀ y, ⁅cartan c y, x⁆ = 0) ↔ x ∈ LinearMap.range (cartan c) := by
   refine ⟨fun hx ↦ ⟨(equivProd c x).1, (equivProd c).injective (Prod.ext (by simp) ?_)⟩,
@@ -474,8 +494,8 @@ theorem forall_cartan_lie_eq_zero_iff (x : ChevalleyLieAlgebra c) :
    fun hw ↦ LinearMap.congr_fun <| linearMap_ext (f := (bracketBilin c).flip (cartan c y)) (g := 0)
      (by simp) fun i ↦ by simp [hw i]⟩
 
-/-- An element of `ChevalleyLieAlgebra c` is central iff its root coordinates vanish and its Cartan
-coordinate is annihilated by every root of `P`. -/
+/-- An element of {lean}`ChevalleyLieAlgebra c` is central iff its root coordinates vanish and its
+Cartan coordinate is annihilated by every root of {lean}`P`. -/
 theorem mem_center_iff (x : ChevalleyLieAlgebra c) :
     x ∈ _root_.LieAlgebra.center ℤ (ChevalleyLieAlgebra c) ↔
       (equivProd c x).2 = 0 ∧ ∀ i : ι, P.toLinearMap (P.root i) (equivProd c x).1 = 0 := by
@@ -486,8 +506,8 @@ theorem mem_center_iff (x : ChevalleyLieAlgebra c) :
       (equivProd c).injective (Prod.ext (by simp) (by simp [hroot]))
     rw [hx]; exact (forall_lie_cartan_eq_zero_iff c _).mpr hweight
 
-/-- The center of `ChevalleyLieAlgebra c`, as a `ℤ`-submodule, is the Cartan image of the common
-kernel of all roots on `Y`. -/
+/-- The center of {lean}`ChevalleyLieAlgebra c`, as a $`\mathbb{Z}`-submodule, is the Cartan image
+of the common kernel of all roots on {lean}`Y`. -/
 theorem center_eq_map_iInf_ker :
     (_root_.LieAlgebra.center ℤ (ChevalleyLieAlgebra c)).toSubmodule =
       Submodule.map (cartan c) (⨅ i : ι, LinearMap.ker (P.toLinearMap (P.root i))) := by
@@ -496,13 +516,14 @@ theorem center_eq_map_iInf_ker :
   obtain ⟨y, rfl⟩ := (forall_cartan_lie_eq_zero_iff c x).mp fun y ↦ hx (cartan c y)
   exact ⟨y, by simpa using (forall_lie_cartan_eq_zero_iff c y).mp hx, rfl⟩
 
-/-! ### The root-free datum `Φ = ∅` -/
+/-! ### The root-free datum $`\Phi = \emptyset` -/
 
 instance instIsLieAbelianOfIsEmpty [IsEmpty ι] : IsLieAbelian (ChevalleyLieAlgebra c) :=
   ⟨fun x y ↦ congr($(linearMap_ext (f := bracketBilin c) (g := 0)
     (fun _ ↦ linearMap_ext (by simp) isEmptyElim) isEmptyElim) x y)⟩
 
-/-- When `ι` is empty, `cartan c` identifies `Y` with `ChevalleyLieAlgebra c`. -/
+/-- When {lean}`ι` is empty, {lean}`cartan c` identifies {lean}`Y` with
+{lean}`ChevalleyLieAlgebra c`. -/
 noncomputable def cartanEquivOfIsEmpty [IsEmpty ι] : Y ≃ₗ[ℤ] ChevalleyLieAlgebra c :=
   LinearEquiv.ofLinearMap (cartan c) ((LinearMap.fst ℤ Y (ι →₀ ℤ)).comp (equivProd c).toLinearMap)
     (LinearMap.ext fun _ ↦ (equivProd c).injective <|
@@ -518,8 +539,8 @@ noncomputable def cartanEquivOfIsEmpty [IsEmpty ι] : Y ≃ₗ[ℤ] ChevalleyLie
 
 variable {J : Type*} (bY : Basis J ℤ Y)
 
-/-- **The integral Chevalley basis** of `ChevalleyLieAlgebra c` attached to a `ℤ`-basis `bY` of `Y`,
-indexed by `J ⊕ ι`. -/
+/-- *The integral Chevalley basis* of {lean}`ChevalleyLieAlgebra c` attached to a
+$`\mathbb{Z}`-basis {lean}`bY` of {lean}`Y`, indexed by $`J \oplus \iota`. -/
 noncomputable def basis : Basis (J ⊕ ι) ℤ (ChevalleyLieAlgebra c) :=
   (bY.prod (Finsupp.basisSingleOne : Basis ι ℤ (ι →₀ ℤ))).map (equivProd c).symm
 

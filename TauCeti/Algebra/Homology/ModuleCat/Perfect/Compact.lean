@@ -10,20 +10,23 @@ public import TauCeti.Algebra.Homology.ModuleCat.DerivedCategory.Compact
 
 import TauCeti.Algebra.Homology.HomotopyCategory.Bounded.Generation
 import TauCeti.CategoryTheory.Triangulated.Compact.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perfect complexes of modules are compact
 
-Over a ring `A` in `Type u`, every perfect object of the derived category of `A`-modules, with
-morphisms in `Type u`, is compact for coproducts. A finite projective module placed in any degree
-is compact (`ModuleCat.isCompactForCoproducts_singleFunctor_obj`). A bounded complex of finite
-projective modules is then reached by splitting off its top term in distinguished triangles of
-the bounded homotopy category, and compact objects satisfy two out of three in distinguished
-triangles.
+Over a ring $`A` in {forward_lean}`Type u`, every perfect object of the derived category of
+$`A`-modules, with morphisms in {forward_lean}`Type u`, is compact for coproducts. A finite
+projective module placed in any degree is compact
+({name}`ModuleCat.isCompactForCoproducts_singleFunctor_obj`). A bounded complex of finite projective
+modules is then reached by splitting off its top term in distinguished triangles of the bounded
+homotopy category, and compact objects satisfy two out of three in distinguished triangles.
 
 ## Main results
 
-* `TauCeti.DerivedDeRham.IsPerfect.isCompactForCoproducts`: a perfect object is compact.
+* {forward}`TauCeti.DerivedDeRham.IsPerfect.isCompactForCoproducts`: a perfect object is compact.
 
 ## References
 
@@ -41,7 +44,7 @@ namespace TauCeti.DerivedDeRham.IsPerfect
 
 variable {A : Type u} [Ring A] [HasDerivedCategory.{u} (ModuleCat.{u} A)]
 
-/-- A perfect object of the derived category of `A`-modules is compact for coproducts. -/
+/-- A perfect object of the derived category of {lean}`A`-modules is compact for coproducts. -/
 theorem isCompactForCoproducts {K : DerivedCategory (ModuleCat.{u} A)} (hK : IsPerfect A K) :
     IsCompactForCoproducts K := by
   obtain ⟨P, a, b, ha, hb, hf, hp, ⟨e⟩⟩ := (isPerfect_iff K).1 hK

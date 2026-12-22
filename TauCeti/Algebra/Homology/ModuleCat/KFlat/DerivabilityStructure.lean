@@ -14,35 +14,40 @@ import Mathlib.Algebra.Category.ModuleCat.LeftResolution
 import Mathlib.Algebra.Category.ModuleCat.Projective
 import Mathlib.CategoryTheory.Adjunction.FullyFaithful
 import Mathlib.RingTheory.Flat.CategoryTheory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The K-flat left derivability structure on complexes of modules
 
-Over a commutative ring `R`, the free-forgetful adjunction `ModuleCat.adj R` furnishes a functorial
-epimorphic cover of every `R`-module by a projective (hence flat) `R`-module. Together with
-exactness of countable coproducts and sequential colimits in `ModuleCat.{u} R` and preservation of
-colimits by tensor products, `CochainComplex.KFlat.isLeftDerivabilityStructure_localizerMorphism`
-makes `CochainComplex.KFlat.localizerMorphism (ModuleCat.{u} R)` a left derivability structure on
-unbounded cochain complexes of `R`-modules with respect to quasi-isomorphisms.
+Over a commutative ring $`R`, the free-forgetful adjunction {name}`ModuleCat.adj` for $`R` furnishes
+a functorial epimorphic cover of every $`R`-module by a projective (hence flat) $`R`-module.
+Together with exactness of countable coproducts and sequential colimits in the category
+{name}`ModuleCat` of $`R`-modules in universe $`u` and preservation of colimits by tensor products,
+{name}`CochainComplex.KFlat.isLeftDerivabilityStructure_localizerMorphism` makes
+{name}`CochainComplex.KFlat.localizerMorphism` for {name}`ModuleCat` over $`R` (in universe $`u`) a
+left derivability structure on unbounded cochain complexes of $`R`-modules with respect to
+quasi-isomorphisms.
 
 ## Main results
 
-* `CochainComplex.KFlat.instHasLeftResolutionsArrowLocalizerMorphismModuleCat`,
-  `CochainComplex.KFlat.instIsLocalizedEquivalenceLocalizerMorphismModuleCat`,
-  `CochainComplex.KFlat.instIsConnectedLeftResolutionLocalizerMorphismModuleCat`,
-  `CochainComplex.KFlat.instIsLeftDerivabilityStructureLocalizerMorphismModuleCat`: the K-flat
-  localizer morphism on `CochainComplex (ModuleCat.{u} R) ℤ` admits arrow resolutions, induces a
-  localized equivalence, has connected resolution categories, and forms a left derivability
-  structure.
+* {forward}`CochainComplex.KFlat.instHasLeftResolutionsArrowLocalizerMorphismModuleCat`,
+  {forward}`CochainComplex.KFlat.instIsLocalizedEquivalenceLocalizerMorphismModuleCat`,
+  {forward}`CochainComplex.KFlat.instIsConnectedLeftResolutionLocalizerMorphismModuleCat`,
+  {forward}`CochainComplex.KFlat.instIsLeftDerivabilityStructureLocalizerMorphismModuleCat`: the
+  K-flat localizer morphism on $`\mathbb{Z}`-indexed {name}`CochainComplex`es in {name}`ModuleCat`
+  over $`R` (in universe $`u`) admits arrow resolutions, induces a localized equivalence, has
+  connected resolution categories, and forms a left derivability structure.
 
 ## References
 
-* N. Spaltenstein, *Resolutions of unbounded complexes*, Compositio Math. 65 (1988), 121–154.
-* Bruno Kahn and Georges Maltsiniotis, *Structures de dérivabilité*, Adv. Math. 218 (2008),
+* N. Spaltenstein, _Resolutions of unbounded complexes_, Compositio Math. 65 (1988), 121–154.
+* Bruno Kahn and Georges Maltsiniotis, _Structures de dérivabilité_, Adv. Math. 218 (2008),
   1286–1318.
-* Joël Riou, *Formalization of derived categories in Lean/mathlib*, Ann. Formaliz. Math. 1 (2025),
+* Joël Riou, _Formalization of derived categories in Lean/mathlib_, Ann. Formaliz. Math. 1 (2025),
   1–42.
-* [The Stacks Project][stacks], Section 15.60, Lemma 15.60.10 (Tag 06Y4).
+* {cite "stacks"}[The Stacks Project], Section 15.60, Lemma 15.60.10 (Tag 06Y4).
 -/
 
 public section
@@ -57,15 +62,15 @@ namespace CochainComplex.KFlat
 
 variable {R : Type u} [CommRing R]
 
-/-- The K-flat localizer morphism on `CochainComplex (ModuleCat.{u} R) ℤ` admits left resolutions in
-the category of arrows. -/
+/-- The K-flat localizer morphism on {lean}`CochainComplex (ModuleCat.{u} R) ℤ` admits left
+resolutions in the category of arrows. -/
 instance instHasLeftResolutionsArrowLocalizerMorphismModuleCat :
     (localizerMorphism (ModuleCat.{u} R)).arrow.HasLeftResolutions := by
   exact hasLeftResolutions_arrow_localizerMorphism
     (CategoryTheory.forget (ModuleCat.{u} R) ⋙ ModuleCat.free.{u} R)
     (ModuleCat.adj.{u} R).counit
 
-/-- The inclusion of K-flat complexes into all cochain complexes of `R`-modules induces an
+/-- The inclusion of K-flat complexes into all cochain complexes of {lean}`R`-modules induces an
 equivalence on localized categories with respect to quasi-isomorphisms. -/
 instance instIsLocalizedEquivalenceLocalizerMorphismModuleCat :
     (localizerMorphism (ModuleCat.{u} R)).IsLocalizedEquivalence := by
@@ -73,8 +78,8 @@ instance instIsLocalizedEquivalenceLocalizerMorphismModuleCat :
     (CategoryTheory.forget (ModuleCat.{u} R) ⋙ ModuleCat.free.{u} R)
     (ModuleCat.adj.{u} R).counit
 
-/-- For every cochain complex `K` of `R`-modules, the category of K-flat left resolutions of `K` is
-connected. -/
+/-- For every cochain complex {lean}`K` of {lean}`R`-modules, the category of K-flat left
+resolutions of {lean}`K` is connected. -/
 instance instIsConnectedLeftResolutionLocalizerMorphismModuleCat
     (K : CochainComplex (ModuleCat.{u} R) ℤ) :
     IsConnected ((localizerMorphism (ModuleCat.{u} R)).LeftResolution K) := by
@@ -82,8 +87,9 @@ instance instIsConnectedLeftResolutionLocalizerMorphismModuleCat
     (CategoryTheory.forget (ModuleCat.{u} R) ⋙ ModuleCat.free.{u} R)
     (ModuleCat.adj.{u} R).counit K
 
-/-- Over a commutative ring `R`, the inclusion of K-flat cochain complexes into all cochain
-complexes of `R`-modules is a left derivability structure with respect to quasi-isomorphisms. -/
+/-- Over a commutative ring {lean}`R`, the inclusion of K-flat cochain complexes into all cochain
+complexes of {lean}`R`-modules is a left derivability structure with respect to quasi-isomorphisms.
+-/
 instance instIsLeftDerivabilityStructureLocalizerMorphismModuleCat :
     (localizerMorphism (ModuleCat.{u} R)).IsLeftDerivabilityStructure := by
   exact isLeftDerivabilityStructure_localizerMorphism

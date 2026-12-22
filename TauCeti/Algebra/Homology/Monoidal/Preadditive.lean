@@ -9,20 +9,25 @@ public import Mathlib.Algebra.Homology.Additive
 public import Mathlib.CategoryTheory.Monoidal.Preadditive
 public import TauCeti.Algebra.Homology.Monoidal.Summand
 
+set_option doc.verso true
+
 /-!
 # Homological complexes form a monoidal preadditive category
 
-For a monoidal preadditive category `C` in which the tensor product is additive in each variable,
+For a monoidal preadditive category $`C` in which the tensor product is additive in each variable,
 the whiskerings of homological complexes are additive: the monoidal category of homological
-complexes is `CategoryTheory.MonoidalPreadditive`. Both additivity laws are checked on the
-homogeneous summands `X.X p ⊗ Y.X q` of the tensor product, where they are the additivity of the
-tensor product of `C` in each variable; the zero laws are `HomologicalComplex.whiskerLeft_zero`
-and `HomologicalComplex.zero_whiskerRight`.
+complexes is {name}`CategoryTheory.MonoidalPreadditive`. Both additivity laws are checked on the
+homogeneous summands $`X_p \otimes Y_q` of the tensor product, where they are the additivity of the
+tensor product of $`C` in each variable; the zero laws are
+{name}`HomologicalComplex.whiskerLeft_zero` and {name}`HomologicalComplex.zero_whiskerRight`.
 
-With this instance the general lemmas of `TauCeti.CategoryTheory.Monoidal.Preadditive` apply to
-complexes: whiskering commutes with negatives, differences and natural and integer multiples of
-morphisms (`CategoryTheory.zsmul_whiskerRight`, `CategoryTheory.whiskerLeft_zsmul`, ...). Signs
-such as `(-1)^n • f`, with `n.negOnePow` a unit of `ℤ`, reduce to these through `Units.smul_def`.
+With this instance the general lemmas of
+{module -checked}`TauCeti.CategoryTheory.Monoidal.Preadditive` apply to complexes: whiskering
+commutes with negatives, differences and natural and integer multiples of morphisms
+({name (scope := "TauCeti.CategoryTheory.Monoidal.Preadditive")}`CategoryTheory.zsmul_whiskerRight`,
+{name (scope := "TauCeti.CategoryTheory.Monoidal.Preadditive")}`CategoryTheory.whiskerLeft_zsmul`,
+...). Signs such as $`(-1)^n \cdot f`, with {name}`Int.negOnePow` of $`n` a unit of $`\mathbb{Z}`,
+reduce to these through {name}`Units.smul_def`.
 -/
 
 public section
@@ -45,9 +50,9 @@ variable [HasZeroObject C] [∀ (X₁ X₂ : GradedObject I C), GradedObject.Has
   [∀ (X₁ X₂ X₃ : GradedObject I C), GradedObject.HasGoodTensorTensor₂₃ X₁ X₂ X₃]
   [∀ (X₁ X₂ X₃ X₄ : GradedObject I C), GradedObject.HasTensor₄ObjExt X₁ X₂ X₃ X₄]
 
-/-- **Homological complexes form a monoidal preadditive category**: whiskering on either side is
-additive, because on each homogeneous summand `X.X p ⊗ Y.X q` of the tensor product it is
-whiskering in `C`, which is additive. -/
+/-- *Homological complexes form a monoidal preadditive category*: whiskering on either side is
+additive, because on each homogeneous summand $`X_p \otimes Y_q` of the tensor product it is
+whiskering in {lean}`C`, which is additive. -/
 instance monoidalPreadditive : MonoidalPreadditive (HomologicalComplex C c) where
   whiskerLeft_zero {X _ _} := whiskerLeft_zero X
   zero_whiskerRight {Z _ _} := zero_whiskerRight Z

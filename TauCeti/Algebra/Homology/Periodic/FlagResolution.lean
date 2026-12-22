@@ -9,62 +9,67 @@ public import TauCeti.Algebra.Homology.HomologicalComplex.ZeroDifferential
 public import TauCeti.Algebra.Homology.Periodic.GlobalDimension
 public import TauCeti.Algebra.Homology.Periodic.ProjectiveFlag
 public import TauCeti.CategoryTheory.Triangulated.VerdierLocalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective flag resolutions of periodic complexes
 
-Let `C` be an abelian category with enough projectives. If the homology objects of a periodic
-complex `K` all have projective dimension `< d`, then `K` receives a quasi-isomorphism from a
-complex with a projective flag (`TauCeti.PeriodicComplex.exists_hasProjectiveFlag_quasiIso`).
-This is the periodic form of the free flag resolutions of Avramov, Buchweitz and Iyengar.
+Let $`C` be an abelian category with enough projectives. If the homology objects of a periodic
+complex $`K` all have projective dimension $`< d`, then $`K` receives a quasi-isomorphism from a
+complex with a projective flag
+({forward}`TauCeti.PeriodicComplex.exists_hasProjectiveFlag_quasiIso`). This is the periodic form of
+the free flag resolutions of Avramov, Buchweitz and Iyengar.
 
-Consequently, under the same bound, a periodic complex is homotopically projective exactly when
-it is homotopy equivalent to a complex with a projective flag
-(`TauCeti.PeriodicComplex.isHomotopicallyProjective_iff_exists_hasProjectiveFlag`). If every
-object of `C` has projective dimension `< d`, this is also equivalent to being homotopy
+Consequently, under the same bound, a periodic complex is homotopically projective exactly when it
+is homotopy equivalent to a complex with a projective flag
+({forward}`TauCeti.PeriodicComplex.isHomotopicallyProjective_iff_exists_hasProjectiveFlag`). If
+every object of $`C` has projective dimension $`< d`, this is also equivalent to being homotopy
 equivalent to a complex with projective terms
-(`TauCeti.PeriodicComplex.isHomotopicallyProjective_iff_exists_projective`). Thus in finite
+({forward}`TauCeti.PeriodicComplex.isHomotopicallyProjective_iff_exists_projective`). Thus in finite
 global dimension the three classes of homotopically projective complexes, complexes with a
 projective flag, and complexes with projective terms agree up to homotopy equivalence. Stai calls
 complexes with projective terms relatively projective; this differs from the componentwise split
-notion of relative projectivity used elsewhere in this library. Without the bound, a complex
-with projective terms need not be homotopically projective
-(`TauCeti.not_isHomotopicallyProjective_dualNumberPeriodicComplex`).
+notion of relative projectivity used elsewhere in this library. Without the bound, a complex with
+projective terms need not be homotopically projective
+({name (scope := "TauCeti.Algebra.Homology.Periodic.Examples")}`TauCeti.not_isHomotopicallyProjective_dualNumberPeriodicComplex`).
 
-No positivity of the period is needed; at period zero, when `ZMod 0` is integer indexing, these
-are resolutions of unbounded complexes with bounded homological dimension.
+No positivity of the period is needed; at period zero, when {lean}`ZMod 0` is integer indexing,
+these are resolutions of unbounded complexes with bounded homological dimension.
 
 ## Main results
 
-* `TauCeti.PeriodicComplex.hasProjectiveDimensionLT_homology_homotopyCofiber`: killing homology
-  with a complex of projectives lowers the projective dimension of the homology by one.
-* `TauCeti.PeriodicComplex.exists_hasProjectiveFlag_quasiIso`: every periodic complex whose
-  homology has projective dimension `< d` receives a quasi-isomorphism from a complex with a
+* {forward}`TauCeti.PeriodicComplex.hasProjectiveDimensionLT_homology_homotopyCofiber`: killing
+  homology with a complex of projectives lowers the projective dimension of the homology by one.
+* {forward}`TauCeti.PeriodicComplex.exists_hasProjectiveFlag_quasiIso`: every periodic complex whose
+  homology has projective dimension $`< d` receives a quasi-isomorphism from a complex with a
   projective flag.
-* `TauCeti.PeriodicComplex.isHomotopicallyProjective_iff_exists_hasProjectiveFlag`: under that
-  bound, homotopically projective complexes are those homotopy equivalent to complexes with a
+* {forward}`TauCeti.PeriodicComplex.isHomotopicallyProjective_iff_exists_hasProjectiveFlag`: under
+  that bound, homotopically projective complexes are those homotopy equivalent to complexes with a
   projective flag.
-* `TauCeti.PeriodicComplex.isHomotopicallyProjective_iff_exists_projective`: in finite global
-  dimension, homotopically projective complexes are those homotopy equivalent to complexes with
-  projective terms.
+* {forward}`TauCeti.PeriodicComplex.isHomotopicallyProjective_iff_exists_projective`: in finite
+  global dimension, homotopically projective complexes are those homotopy equivalent to complexes
+  with projective terms.
 
 ## Implementation notes
 
-The resolution is built by killing homology. Projective objects mapping onto the cycles of
-`X` form a complex `P` with zero differential and a map `g : P ⟶ X` surjective on homology. The
-homology of the cone of `g` sits in short exact sequences
-`0 ⟶ Hⁱ(cone g) ⟶ Pⁱ⁺¹ ⟶ Hⁱ⁺¹(X) ⟶ 0`, so its projective dimension is one less. Resolving the
-cone by induction and attaching `P` along the connecting map gives an extension, in the periodic
-homotopy category, of the resolution of the cone by `P`; when the homology of `X` is projective,
-`g` can be chosen to be a quasi-isomorphism. Mathlib's associativity of
-`ObjectProperty.extensionProduct`, which rests on the octahedral axiom, reorders these iterated
-extensions into a projective flag.
+The resolution is built by killing homology. Projective objects mapping onto the cycles of $`X` form
+a complex $`P` with zero differential and a map $`g : P \longrightarrow X` surjective on homology.
+The homology of the cone of $`g` sits in short exact sequences
+$`0 \longrightarrow H^i(\operatorname{cone}(g)) \longrightarrow P^{i+1} \longrightarrow H^{i+1}(X) \longrightarrow 0`,
+so its projective dimension is one less. Resolving the cone by induction and attaching $`P` along
+the connecting map gives an extension, in the periodic homotopy category, of the resolution of the
+cone by $`P`; when the homology of $`X` is projective, $`g` can be chosen to be a quasi-isomorphism.
+Mathlib's associativity of
+{name (full := CategoryTheory.ObjectProperty.extensionProduct)}`ObjectProperty.extensionProduct`,
+which rests on the octahedral axiom, reorders these iterated extensions into a projective flag.
 
 ## References
 
 * Luchezar L. Avramov, Ragnar-Olaf Buchweitz and Srikanth Iyengar, *Class and rank of differential
-  modules*, Inventiones Mathematicae **169** (2007), 1–35, Section 2.
-* T. Stai, *The triangulated hull of periodic complexes*, Mathematical Research Letters **25**
+  modules*, Inventiones Mathematicae *169* (2007), 1–35, Section 2.
+* T. Stai, _The triangulated hull of periodic complexes_, Mathematical Research Letters *25*
   (2018), 199–236, Section 3, Proposition 3.10.
 -/
 
@@ -85,9 +90,9 @@ private def projectiveZeroDifferential :
   fun Y ↦ ∃ P : CochainComplex C (ZMod n), (∀ i, Projective (P.X i)) ∧ (∀ i j, P.d i j = 0) ∧
     Nonempty (Y ≅ (HomotopyCategory.quotient C (ComplexShape.up (ZMod n))).obj P)
 
-/-- If `g : P ⟶ X` from a complex with projective terms and zero differential is surjective on
-homology, then the homology of its cone has projective dimension one less than that of `X`:
-it is the kernel of `Pⁱ⁺¹ ⟶ Hⁱ⁺¹(X)`. -/
+/-- If $`g : P \longrightarrow X` from a complex with projective terms and zero differential is
+surjective on homology, then the homology of its cone has projective dimension one less than that of
+{lean}`X`: it is the kernel of $`P^{i+1} \longrightarrow H^{i+1}(X)`. -/
 lemma hasProjectiveDimensionLT_homology_homotopyCofiber {P X : CochainComplex C (ZMod n)}
     (g : P ⟶ X) [∀ i, Projective (P.X i)] (hP : ∀ i j, P.d i j = 0)
     (hg : ∀ i, Epi (homologyMap g i)) (k : ℕ) (i : ZMod n)
@@ -116,7 +121,7 @@ lemma hasProjectiveDimensionLT_homology_homotopyCofiber {P X : CochainComplex C 
 variable [EnoughProjectives C]
 
 /-- The induction killing homology: a periodic complex whose homology has projective dimension
-`< k + 1` receives a map, inverted in the periodic derived category, from a `k`-fold iterated
+$`< k + 1` receives a map, inverted in the periodic derived category, from a {lean}`k`-fold iterated
 extension of complexes with projective terms and zero differential. -/
 private lemma exists_extensionProductIter_isIso_Qh_map (k : ℕ) :
     ∀ X : CochainComplex C (ZMod n), (∀ i, HasProjectiveDimensionLT (X.homology i) (k + 1)) →
@@ -198,8 +203,8 @@ private lemma exists_hasProjectiveFlag_of_extensionProductIter (m : ℕ) :
         (inv_rot_of_distTriang _ hT) (mappingCone_mem_distTriang u) e₀ e₁
         (by rw [mappingConeTriangle_mor₁, hu, Iso.hom_inv_id_assoc]))⟩⟩
 
-/-- **Projective flag resolutions.** In an abelian category with enough projectives, every
-periodic complex whose homology objects have projective dimension `< d` receives a
+/-- *Projective flag resolutions.* In an abelian category with enough projectives, every
+periodic complex whose homology objects have projective dimension $`< d` receives a
 quasi-isomorphism from a complex with a projective flag. -/
 theorem exists_hasProjectiveFlag_quasiIso (d : ℕ) (K : CochainComplex C (ZMod n))
     (hK : ∀ i, HasProjectiveDimensionLT (K.homology i) d) :
@@ -222,8 +227,8 @@ theorem exists_hasProjectiveFlag_quasiIso (d : ℕ) (K : CochainComplex C (ZMod 
       (DerivedCategory.Qh C n)]
   exact (Triangle.isZero₃_iff_isIso₁ _ hT).mpr this
 
-/-- **Homotopically projective complexes have projective flags.** In an abelian category with
-enough projectives, a periodic complex whose homology objects have projective dimension `< d`
+/-- *Homotopically projective complexes have projective flags.* In an abelian category with
+enough projectives, a periodic complex whose homology objects have projective dimension $`< d`
 is homotopically projective if and only if it is homotopy equivalent to a complex with a
 projective flag. -/
 theorem isHomotopicallyProjective_iff_exists_hasProjectiveFlag (d : ℕ)
@@ -237,8 +242,8 @@ theorem isHomotopicallyProjective_iff_exists_hasProjectiveFlag (d : ℕ)
   obtain ⟨e, -⟩ := (IsHomotopicallyProjective.quasiIso_iff f).mp hf
   exact ⟨F, hF, ⟨e.symm⟩⟩
 
-/-- **Homotopically projective complexes in finite global dimension.** In an abelian category
-with enough projectives in which every object has projective dimension `< d`, a periodic complex
+/-- *Homotopically projective complexes in finite global dimension.* In an abelian category
+with enough projectives in which every object has projective dimension $`< d`, a periodic complex
 is homotopically projective if and only if it is homotopy equivalent to a complex with projective
 terms. -/
 theorem isHomotopicallyProjective_iff_exists_projective (d : ℕ)

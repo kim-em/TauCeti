@@ -8,58 +8,71 @@ module
 public import Mathlib.Algebra.Homology.HomotopyCategory.ShortExact
 public import TauCeti.Algebra.Homology.HomotopyCategory.MappingCocone.Basic
 public import TauCeti.Algebra.Homology.ModuleCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The connecting map of the mapping cocone of an epimorphism
 
-Let `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` be a short exact sequence `S` of cochain complexes in an abelian
-category. The first map lifts to the mapping cocone of the second,
-`ℓ : X₁ ⟶ mappingCocone S.g`, and this lift is a quasi-isomorphism
-(`CochainComplex.mappingCocone.quasiIso_lift_of_shortExact`). This file proves that `ℓ` also
-carries the connecting map of the short exact sequence to the connecting map of the cocone, with
-no sign.
+Let $`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` be a short
+exact sequence $`S` of cochain complexes in an abelian category. The first map lifts to the mapping
+cocone of the second, $`\ell : X_1 \longrightarrow \operatorname{mappingCocone}(S.g)`, and this
+lift is a quasi-isomorphism
+({name}`CochainComplex.mappingCocone.quasiIso_lift_of_shortExact`). This file proves that
+$`\mathcal{l}` also carries the connecting map of the short exact sequence to the connecting map of
+the cocone, with no sign.
 
-The connecting map of the cocone `mappingCocone φ` of `φ : K ⟶ L` is the map on cohomology
-`H^n(L) ⟶ H^(n+1)(mappingCocone φ)` induced by the third morphism `L ⟶ (mappingCocone φ)⟦1⟧` of
-the triangle `CochainComplex.mappingCocone.triangle φ`. In components this morphism is the
-inclusion `CochainComplex.mappingCocone.inr φ`, a cocycle of degree `1`, so the connecting map
-sends the class of a cocycle `b` of `L` to the class of `inr b`
-(`CochainComplex.mappingCocone.liftCycles_homologyπ_shiftMap_triangle_mor₃`).
+The connecting map of the cocone $`\operatorname{mappingCocone}(\varphi)` of
+$`\varphi : K \longrightarrow L` is the map on cohomology
+$`H^n(L) \longrightarrow H^{n+1}(\operatorname{mappingCocone}(\varphi))` induced by the third
+morphism $`L \longrightarrow \operatorname{mappingCocone}(\varphi)[1]` of the triangle
+$`\operatorname{triangle}(\varphi)`. In components this morphism is the inclusion
+$`\operatorname{inr}(\varphi)`, a cocycle of degree $`1`, so the connecting map sends the class of a
+cocycle $`b` of $`L` to the class of $`\operatorname{inr}(b)`
+({forward}`CochainComplex.mappingCocone.liftCycles_homologyπ_shiftMap_triangle_mor₃`).
 
-For the short exact sequence, let `b` be a cocycle of `X₃`, `b'` a lift of `b` to `X₂` and `a` the
-cocycle of `X₁` with `S.f a = d b'`, so that the connecting map of `S` sends `[b]` to `[a]`. In the
-cocone, `d(inl b') = inl(d b') - inr(S.g b') = ℓ a - inr b`
-(`CochainComplex.mappingCocone.inl_v_d`). Hence `ℓ a` and `inr b` are cohomologous, and
+For the short exact sequence, let $`b` be a cocycle of $`X_3`, $`b'` a lift of $`b` to $`X_2` and
+$`a` the cocycle of $`X_1` with $`f(a) = d(b')`, where $`f` is the first map of $`S`, so that the
+connecting map of $`S` sends $`[b]` to $`[a]`. In the cocone,
+$`d(\operatorname{inl}(b')) = \operatorname{inl}(d(b')) - \operatorname{inr}(g(b')) = \ell(a) - \operatorname{inr}(b)`
+({name}`CochainComplex.mappingCocone.inl_v_d`). Hence $`\mathcal{l} a` and $`\operatorname{inr}(b)`
+are cohomologous, and
 
-`ℓ_* (δ_S [b]) = [inr b]`
+$`\ell_*(\delta_S [b]) = [\operatorname{inr}(b)]`
 
-(`CochainComplex.mappingCocone.δ_comp_homologyMap_lift`). In the relative coordinates
-`(a, b) ↦ inl a - inr b` of `CochainComplex.mappingCocone.relativeCoordinates`, the cocycle
-`inr b` is `(0, -b)` (`CochainComplex.mappingCocone.relativeCoordinates_inr_v`), so its class is
-`-[(0, b)]`. Hence for a surjection of complexes, such as the restriction of cochains to a
-subspace, the lift identifies the connecting map of the sequence with the connecting map
-`δ [b] = -[(0, b)]` of the relative complex. Equivalently, the long exact homology sequence of the
-triangle `mappingCocone.triangle S.g` in the homotopy category has connecting map the connecting
-map of `S` followed by `ℓ_*` (`CochainComplex.mappingCocone.homologySequenceδ_triangle`).
+({forward}`CochainComplex.mappingCocone.δ_comp_homologyMap_lift`). In the relative coordinates
+$`(a, b) \mapsto \operatorname{inl}(a) - \operatorname{inr}(b)` of
+{name (scope := "TauCeti.Algebra.Homology.HomotopyCategory.MappingCocone.Relative")}`CochainComplex.mappingCocone.relativeCoordinates`,
+the cocycle $`\operatorname{inr}(b)` is $`(0, -b)`
+({name (scope := "TauCeti.Algebra.Homology.HomotopyCategory.MappingCocone.Relative")}`CochainComplex.mappingCocone.relativeCoordinates_inr_v`),
+so its class is $`-[(0, b)]`. Hence for a surjection of complexes, such as the restriction of
+cochains to a subspace, the lift identifies the connecting map of the sequence with the connecting
+map $`\delta [b] = -[(0, b)]` of the relative complex. Equivalently, the long exact homology
+sequence of the triangle {name}`CochainComplex.mappingCocone.triangle` of the map
+{name}`CategoryTheory.ShortComplex.g` of $`S` in the homotopy category has connecting map the
+connecting map of $`S` followed by $`\ell_*`
+({forward}`CochainComplex.mappingCocone.homologySequenceδ_triangle`).
 
-This is dual to Mathlib's `CochainComplex.mappingCone.homologySequenceδ_triangleh`, which compares
-the mapping cone of the monomorphism `S.f` with `X₃`.
+This is dual to Mathlib's {name}`CochainComplex.mappingCone.homologySequenceδ_triangleh`, which
+compares the mapping cone of the monomorphism {name}`CategoryTheory.ShortComplex.f` of $`S` with
+$`X_3`.
 
 ## Main results
 
-* `CochainComplex.mappingCocone.liftCycles_homologyπ_shiftMap_triangle_mor₃`: the connecting map
-  of the cocone sends `[b]` to `[inr b]`.
-* `CochainComplex.mappingCocone.liftCycles_homologyπ_δ_homologyMap_lift`,
-  `CochainComplex.mappingCocone.δ_comp_homologyMap_lift`: the lift `ℓ` carries the connecting map
-  of `S` to the connecting map of the cocone.
-* `CochainComplex.mappingCocone.homologySequenceδ_triangle`: the same statement for the homology
-  sequence of the triangle in the homotopy category.
-* `CochainComplex.mappingCocone.moduleCat_homologyMap_lift_δ_homologyπ`: for complexes of modules,
-  the same statement on the class of a cycle.
+* {forward}`CochainComplex.mappingCocone.liftCycles_homologyπ_shiftMap_triangle_mor₃`: the
+  connecting map of the cocone sends $`[b]` to $`[\operatorname{inr}(b)]`.
+* {forward}`CochainComplex.mappingCocone.liftCycles_homologyπ_δ_homologyMap_lift`,
+  {forward}`CochainComplex.mappingCocone.δ_comp_homologyMap_lift`: the lift $`\mathcal{l}` carries
+  the connecting map of $`S` to the connecting map of the cocone.
+* {forward}`CochainComplex.mappingCocone.homologySequenceδ_triangle`: the same statement for the
+  homology sequence of the triangle in the homotopy category.
+* {forward}`CochainComplex.mappingCocone.moduleCat_homologyMap_lift_δ_homologyπ`: for complexes of
+  modules, the same statement on the class of a cycle.
 
 ## References
 
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in
   Mathematics 82, Springer, 1982, Chapter I, §6 (the relative de Rham complex as a mapping cocone
   and its connecting map).
 -/
@@ -76,9 +89,9 @@ section Abelian
 
 variable {C : Type*} [Category* C] [Abelian C]
 
-/-- The connecting map of the mapping cocone, the map on cohomology induced by the third morphism
-of `mappingCocone.triangle φ`, sends the class of a cocycle `x` of `L` to the class of
-`x ≫ inr φ`. -/
+/-- The connecting map of the mapping cocone, the map on cohomology induced by the third morphism of
+{lean}`mappingCocone.triangle φ`, sends the class of a cocycle {lean}`x` of {lean}`L` to the class
+of {lean}`x ≫ (inr φ).val.v n₀ n₁ h`. -/
 @[reassoc]
 lemma liftCycles_homologyπ_shiftMap_triangle_mor₃ {K L : CochainComplex C ℤ} (φ : K ⟶ L)
     {A : C} (n₀ n₁ : ℤ) (h : n₀ + 1 = n₁) (x : A ⟶ L.X n₀) (hx : x ≫ L.d n₀ n₁ = 0) :
@@ -101,9 +114,9 @@ lemma liftCycles_homologyπ_shiftMap_triangle_mor₃ {K L : CochainComplex C ℤ
 variable {S : ShortComplex (CochainComplex C ℤ)} (hS : S.ShortExact)
 include hS
 
-/-- For a short exact sequence `S`, the lift `S.X₁ ⟶ mappingCocone S.g` of `S.f` carries the
-connecting map of `S` to the connecting map of the cocone: the image of `δ [x]` is the class of
-`x ≫ inr S.g`. -/
+/-- For a short exact sequence {lean}`S`, the lift {lean}`S.X₁ ⟶ mappingCocone S.g` of {lean}`S.f`
+carries the connecting map of {lean}`S` to the connecting map of the cocone: the image of
+$`\delta [x]` is the class of {lean}`x ≫ (inr S.g).val.v n₀ n₁ h`. -/
 @[reassoc]
 lemma liftCycles_homologyπ_δ_homologyMap_lift {A : C} (n₀ n₁ : ℤ) (h : n₀ + 1 = n₁)
     (x : A ⟶ S.X₃.X n₀) (hx : x ≫ S.X₃.d n₀ n₁ = 0) :
@@ -149,9 +162,9 @@ lemma liftCycles_homologyπ_δ_homologyMap_lift {A : C} (n₀ n₁ : ℤ) (h : n
     (x₂ ≫ (inl S.g).v n₀ n₀ (add_zero n₀)) rfl, add_zero]
   simp only [assoc]
 
-/-- For a short exact sequence `S`, the lift `S.X₁ ⟶ mappingCocone S.g` of `S.f` carries the
-connecting map of `S` to the connecting map of the cocone, the map on cohomology induced by the
-third morphism of `mappingCocone.triangle S.g`. -/
+/-- For a short exact sequence {lean}`S`, the lift {lean}`S.X₁ ⟶ mappingCocone S.g` of {lean}`S.f`
+carries the connecting map of {lean}`S` to the connecting map of the cocone, the map on cohomology
+induced by the third morphism of {lean}`mappingCocone.triangle S.g`. -/
 theorem δ_comp_homologyMap_lift (n₀ n₁ : ℤ) (h : n₀ + 1 = n₁) :
     hS.δ n₀ n₁ h ≫ HomologicalComplex.homologyMap (lift S.g S.f 0 (by simp)) n₁ =
       (HomologicalComplex.homologyFunctor C (ComplexShape.up ℤ) 0).shiftMap
@@ -164,10 +177,10 @@ theorem δ_comp_homologyMap_lift (n₀ n₁ : ℤ) (h : n₀ + 1 = n₁) :
     liftCycles_homologyπ_δ_homologyMap_lift hS n₀ n₁ h,
     liftCycles_homologyπ_shiftMap_triangle_mor₃]
 
-/-- The connecting map of the homology sequence of the triangle `mappingCocone.triangle S.g` in
-the homotopy category is the connecting map of the short exact sequence `S` followed by the lift
-`S.X₁ ⟶ mappingCocone S.g`. This is dual to Mathlib's
-`CochainComplex.mappingCone.homologySequenceδ_triangleh`. -/
+/-- The connecting map of the homology sequence of the triangle {lean}`mappingCocone.triangle S.g`
+in the homotopy category is the connecting map of the short exact sequence {lean}`S` followed by the
+lift {lean}`S.X₁ ⟶ mappingCocone S.g`. This is dual to Mathlib's
+{name}`CochainComplex.mappingCone.homologySequenceδ_triangleh`. -/
 lemma homologySequenceδ_triangle (n₀ n₁ : ℤ) (h : n₀ + 1 = n₁) :
     (HomotopyCategory.homologyFunctor C (ComplexShape.up ℤ) 0).homologySequenceδ
         ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).mapTriangle.obj (triangle S.g))
@@ -190,10 +203,11 @@ variable {R : Type u} [Ring R] {S : ShortComplex (CochainComplex (ModuleCat.{v} 
   (hS : S.ShortExact)
 include hS
 
-/-- For a short exact sequence `S` of cochain complexes of modules, the lift
-`S.X₁ ⟶ mappingCocone S.g` of `S.f` carries the image under the connecting map of the class of a
-cycle `z` of `S.X₃` to the class of `inr S.g z`. This is
-`CochainComplex.mappingCocone.liftCycles_homologyπ_δ_homologyMap_lift` on elements. -/
+/-- For a short exact sequence {lean}`S` of cochain complexes of modules, the lift
+{lean}`S.X₁ ⟶ mappingCocone S.g` of {lean}`S.f` carries the image under the connecting map of the
+class of a cycle {lean}`z` of {lean}`S.X₃` to the class of
+{lean}`(inr S.g).val.v n₀ n₁ h (S.X₃.iCycles n₀ z)`. This is
+{name}`CochainComplex.mappingCocone.liftCycles_homologyπ_δ_homologyMap_lift` on elements. -/
 lemma moduleCat_homologyMap_lift_δ_homologyπ (n₀ n₁ : ℤ) (h : n₀ + 1 = n₁)
     (z : S.X₃.cycles n₀) :
     homologyMap (lift S.g S.f 0 (by simp)) n₁ (hS.δ n₀ n₁ h (S.X₃.homologyπ n₀ z)) =

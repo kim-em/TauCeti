@@ -20,9 +20,10 @@ Combining dimension-shifting induction
 ({name}`CategoryTheory.Abelian.Ext.induction_of_enoughInjectives` and
 {name}`CategoryTheory.Abelian.Ext.induction_of_enoughProjectives`) with 3 × 3 anticommutativity
 ({name}`CategoryTheory.ShortComplex.ShortExact.extClass_anticomm`) gives the sign commutation rule
-for an objectwise short exact sequence of functors `S : ShortComplex (𝒜 ⥤ ℬ)` (with
-{name}`CategoryTheory.ShortComplex.X₁` of $`S`, {name}`CategoryTheory.ShortComplex.X₃` of $`S`
-exact): for $`x \in \operatorname{Ext}^a(X, Y)`, the image of $`x` under
+for an objectwise short exact sequence of functors $`S`, a {name}`CategoryTheory.ShortComplex` in
+$`\mathcal{A} \longrightarrow \mathcal{B}` (with {name}`CategoryTheory.ShortComplex.X₁` of $`S`,
+{name}`CategoryTheory.ShortComplex.X₃` of $`S` exact): for $`x \in \operatorname{Ext}^a(X, Y)`,
+the image of $`x` under
 {name}`CategoryTheory.ShortComplex.X₃` of $`S` followed by
 {name}`CategoryTheory.ShortComplex.ShortExact.extClass` of $`hS(Y)` equals $`(-1)^a` times
 {name}`CategoryTheory.ShortComplex.ShortExact.extClass` of $`hS(X)` followed by the image of $`x`
@@ -166,8 +167,10 @@ theorem TotalExt.extClass_sign_comm_of_enoughProjectives [EnoughProjectives 𝒜
 /-- For {lean}`y : TotalExt X Y`, the degree-two family
 $`\xi(Z) \in \operatorname{Ext}^2(F_4(Z), G(Z))` factored through two objectwise short exact
 sequences of functors and a natural transformation $`u : F_0 \longrightarrow G` satisfies
-`TotalExt.comp (TotalExt.map F₄ y) (DirectSum.of _ 2 (ξ Y)) = TotalExt.comp (DirectSum.of _ 2 (ξ X)) (TotalExt.map G y)`,
-i.e. it is natural with respect to `TotalExt` classes from `𝒜` mapped along `F₄` and `G`. -/
+$`\operatorname{comp}(F_4(y), \xi(Y)) = \operatorname{comp}(\xi(X), G(y))` (with
+{name}`CategoryTheory.Abelian.TotalExt.comp` and {name}`CategoryTheory.Abelian.TotalExt.map`), i.e.
+it is natural with respect to {name}`CategoryTheory.Abelian.TotalExt` classes from {lean}`𝒜` mapped
+along $`F_4` and $`G`. -/
 theorem TotalExt.comp_degreeTwo_comm [EnoughInjectives 𝒜]
     {F₀ F₁ F₂ F₃ F₄ G : 𝒜 ⥤ ℬ} [F₀.Additive] [PreservesFiniteLimits F₀] [PreservesFiniteColimits F₀]
     [F₂.Additive] [PreservesFiniteLimits F₂] [PreservesFiniteColimits F₂]

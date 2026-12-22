@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.HopfAlgebra.Integral.Basic
 public import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
 
+set_option doc.verso true
+
 /-!
 # Integrals in a group algebra
 
@@ -18,7 +20,7 @@ vanishes. In particular no invertibility of the group order is needed here.
 
 ## References
 
-* S. Montgomery, *Hopf Algebras and Their Actions on Rings*, Chapter 2.
+* S. Montgomery, _Hopf Algebras and Their Actions on Rings_, Chapter 2.
 -/
 
 public section

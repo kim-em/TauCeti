@@ -6,32 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.HomologicalComplex.Projective.Cycles
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective replacements of complexes with terms of bounded projective dimension
 
-In an abelian category with enough projectives, every complex whose terms have projective
-dimension `< d` receives a quasi-isomorphism from a complex with projective terms
-(`HomologicalComplex.exists_quasiIso_of_hasProjectiveDimensionLT`). The complexes may have any
-shape in which every index is both the source and the target of a relation, so they may be
+In an abelian category with enough projectives, every complex whose terms have projective dimension
+$`< d` receives a quasi-isomorphism from a complex with projective terms
+({forward}`HomologicalComplex.exists_quasiIso_of_hasProjectiveDimensionLT`). The complexes may have
+any shape in which every index is both the source and the target of a relation, so they may be
 unbounded in both directions or cyclic; no bound on the complex itself is needed.
 
-The replacement is built by induction on the bound on the projective dimension of the terms.
-Cover `X` by a degreewise epimorphism `π : Q ⟶ X` from a complex `Q` with projective terms
-(`HomologicalComplex.exists_projective_contractible_epi_f`). The terms of its kernel `N` are
-syzygies of those of `X`, so by induction there is a quasi-isomorphism `q : P ⟶ N` from a complex
-`P` of projectives. The mapping cone of `P ⟶ N ⟶ Q` again has projective terms, and maps to `X`
-by a quasi-isomorphism: it factors through the mapping cone of `N ⟶ Q`, which computes the
-cokernel `X` of `N ⟶ Q` (`CategoryTheory.ShortComplex.ShortExact.quasiIso_homotopyCofiberDesc`).
+The replacement is built by induction on the bound on the projective dimension of the terms. Cover
+$`X` by a degreewise epimorphism $`\pi : Q \longrightarrow X` from a complex $`Q` with projective
+terms ({name}`HomologicalComplex.exists_projective_contractible_epi_f`). The terms of its kernel
+$`N` are syzygies of those of $`X`, so by induction there is a quasi-isomorphism
+$`q : P \longrightarrow N` from a complex $`P` of projectives. The mapping cone of
+$`P \longrightarrow N \longrightarrow Q` again has projective terms, and maps to $`X` by a
+quasi-isomorphism: it factors through the mapping cone of $`N \longrightarrow Q`, which computes the
+cokernel $`X` of $`N \longrightarrow Q`
+({name}`CategoryTheory.ShortComplex.ShortExact.quasiIso_homotopyCofiberDesc`).
 
 ## Main results
 
-* `HomologicalComplex.exists_quasiIso_of_hasProjectiveDimensionLT`: complexes with terms of
+* {forward}`HomologicalComplex.exists_quasiIso_of_hasProjectiveDimensionLT`: complexes with terms of
   bounded projective dimension have projective replacements.
 
 ## References
 
-* T. Stai, *The triangulated hull of periodic complexes*, Mathematical Research Letters **25**
+* T. Stai, _The triangulated hull of periodic complexes_, Mathematical Research Letters *25*
   (2018), 199–236, Section 3.
 -/
 
@@ -83,7 +88,7 @@ private lemma exists_quasiIso_of_hasProjectiveDimensionLT_succ (hc : ∀ i, ∃ 
       inferInstance
 
 /-- In an abelian category with enough projectives, a complex whose terms all have projective
-dimension `< d` receives a quasi-isomorphism from a complex with projective terms. Every index of
+dimension $`< d` receives a quasi-isomorphism from a complex with projective terms. Every index of
 the shape must be both the source and the target of a relation. -/
 theorem exists_quasiIso_of_hasProjectiveDimensionLT (hc : ∀ i, ∃ j, c.Rel i j)
     (hc' : ∀ j, ∃ i, c.Rel i j) (X : HomologicalComplex C c) (d : ℕ)

@@ -16,58 +16,67 @@ public import TauCeti.Algebra.Homology.Disk
 public import TauCeti.Algebra.Homology.HomologicalComplex.Basic
 public import TauCeti.Algebra.Homology.Homotopy
 public import TauCeti.Algebra.Homology.HomotopyCategory.ShiftSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Totally acyclic complexes and Gorenstein-projective objects in an abelian category
 
-Let `C` be an abelian category. A cochain complex `P` in `C` is a **totally acyclic complex of
-projectives** when its terms are projective, it is acyclic, and every chain map from `P` to a
-projective object placed in some degree is null-homotopic. The last condition says that the
-complex `Hom_C(P, Q)` is acyclic for every projective `Q`; equivalently, `P` is left orthogonal in
-the homotopy category `K(C)` to the projective objects placed in any degree. An object is
-**Gorenstein-projective** when it is isomorphic to the degree-zero cycles of such a complex.
+Let $`C` be an abelian category. A cochain complex $`P` in $`C` is a *totally acyclic complex of
+projectives* when its terms are projective, it is acyclic, and every chain map from $`P` to a
+projective object placed in some degree is null-homotopic. The last condition says that the complex
+$`\operatorname{Hom}_C(P, Q)` is acyclic for every projective $`Q`; equivalently, $`P` is left
+orthogonal in the homotopy category $`K(C)` to the projective objects placed in any degree. An
+object is *Gorenstein-projective* when it is isomorphic to the degree-zero cycles of such a complex.
 
-As for Mathlib's `CochainComplex.IsKProjective`, the definition asks for null-homotopies of chain
-maps, and the equivalent formulations are lemmas:
+As for Mathlib's
+{name (scope := "Mathlib.Algebra.Homology.HomotopyCategory.KProjective")}`CochainComplex.IsKProjective`,
+the definition asks for null-homotopies of chain maps, and the equivalent formulations are lemmas:
 
-* `CochainComplex.isTotallyAcyclicProjective_iff_leftOrthogonal`: orthogonality in `K(C)` to
-  `HomotopyCategory.singleProjectives C`;
-* `CochainComplex.isTotallyAcyclicProjective_iff_factor`: the elementary form, every morphism
-  `f : Pⁱ ⟶ Q` to a projective object which vanishes on the image of the differential into `Pⁱ`
-  factors through the differential `Pⁱ ⟶ Pⁱ⁺¹`. It rests on
-  `CochainComplex.nonempty_homotopy_mkHomToSingle_zero_iff`.
+* {forward}`CochainComplex.isTotallyAcyclicProjective_iff_leftOrthogonal`: orthogonality in $`K(C)`
+  to {forward}`HomotopyCategory.singleProjectives` of $`C`;
+* {forward}`CochainComplex.isTotallyAcyclicProjective_iff_factor`: the elementary form, every
+  morphism $`f : P^i \longrightarrow Q` to a projective object which vanishes on the image of the
+  differential into $`P^i` factors through the differential $`P^i \longrightarrow P^{i+1}`. It rests
+  on {name}`CochainComplex.nonempty_homotopy_mkHomToSingle_zero_iff`.
 
-Taking `C` to be the category of all modules over a ring gives the Gorenstein-projective modules
-of Enochs and Jenda. Taking `C = FGModuleCat A` for a left noetherian ring `A` gives the finitely
-generated Gorenstein-projective modules: `FGModuleCat.isGorensteinProjective_iff`, in
-`TauCeti/Algebra/Homology/TotallyAcyclic/FGModuleCat.lean`, identifies them with Tau Ceti's module
-notion `TauCeti.IsGorensteinProjective`. That module notion also covers finitely generated modules
-over rings which are not noetherian, where they need not form an abelian category.
+Taking $`C` to be the category of all modules over a ring gives the Gorenstein-projective modules of
+Enochs and Jenda. Taking $`C = \operatorname{FGModuleCat}(A)` for a left noetherian ring $`A` gives
+the finitely generated Gorenstein-projective modules:
+{name (scope := "TauCeti.Algebra.Homology.TotallyAcyclic.FGModuleCat")}`FGModuleCat.isGorensteinProjective_iff`,
+in {module -checked}`TauCeti.Algebra.Homology.TotallyAcyclic.FGModuleCat`, identifies them with Tau
+Ceti's module notion
+{name (scope := "TauCeti.Algebra.Homology.TotallyAcyclic.Basic")}`TauCeti.IsGorensteinProjective`.
+That module notion also covers finitely generated modules over rings which are not noetherian, where
+they need not form an abelian category.
 
 ## Main definitions
 
-* `CochainComplex.IsTotallyAcyclicProjective`: totally acyclic complexes of projectives.
-* `HomotopyCategory.singleProjectives C`: the projective objects placed in any degree, in `K(C)`.
-* `CategoryTheory.isGorensteinProjective C`: the Gorenstein-projective objects of `C`.
+* {forward}`CochainComplex.IsTotallyAcyclicProjective`: totally acyclic complexes of projectives.
+* {forward}`HomotopyCategory.singleProjectives` of $`C`: the projective objects placed in any
+  degree, in $`K(C)`.
+* {forward}`CategoryTheory.isGorensteinProjective` of $`C`: the Gorenstein-projective objects of
+  $`C`.
 
 ## Main results
 
-* `CochainComplex.IsTotallyAcyclicProjective.shift` and
-  `CochainComplex.IsTotallyAcyclicProjective.biprod`: total acyclicity is stable under shifts and
-  binary biproducts.
-* `CochainComplex.IsTotallyAcyclicProjective.isGorensteinProjective_cycles`: the cycles of a
-  totally acyclic complex of projectives in any degree are Gorenstein-projective.
-* `CategoryTheory.isGorensteinProjective_of_projective`: projective objects are
-  Gorenstein-projective, through the disk `Q --𝟙--> Q` (`CochainComplex.disk`).
-* `CategoryTheory.isGorensteinProjective.biprod`: binary biproducts of Gorenstein-projective
-  objects are Gorenstein-projective.
+* {forward}`CochainComplex.IsTotallyAcyclicProjective.shift` and
+  {forward}`CochainComplex.IsTotallyAcyclicProjective.biprod`: total acyclicity is stable under
+  shifts and binary biproducts.
+* {forward}`CochainComplex.IsTotallyAcyclicProjective.isGorensteinProjective_cycles`: the cycles of
+  a totally acyclic complex of projectives in any degree are Gorenstein-projective.
+* {forward}`CategoryTheory.isGorensteinProjective_of_projective`: projective objects are
+  Gorenstein-projective, through the disk $`Q --𝟙-\to Q` ({name}`CochainComplex.disk`).
+* {forward}`CategoryTheory.isGorensteinProjective.biprod`: binary biproducts of
+  Gorenstein-projective objects are Gorenstein-projective.
 
 ## References
 
-* Edgar E. Enochs and Overtoun M. G. Jenda, *Relative Homological Algebra*, de Gruyter
-  Expositions in Mathematics **30** (2000), Chapter 10.
-* Xiao-Wu Chen, *Relative singularity categories and Gorenstein-projective modules*, Math. Nachr.
-  **284** (2011), 199–212.
+* Edgar E. Enochs and Overtoun M. G. Jenda, _Relative Homological Algebra_, de Gruyter
+  Expositions in Mathematics *30* (2000), Chapter 10.
+* Xiao-Wu Chen, _Relative singularity categories and Gorenstein-projective modules_, Math. Nachr.
+  *284* (2011), 199–212.
 -/
 
 public section
@@ -80,14 +89,14 @@ namespace HomotopyCategory
 
 variable (C : Type u) [Category.{v} C] [Preadditive C] [HasZeroObject C]
 
-/-- The projective objects of `C` placed in any single degree, as objects of the homotopy
+/-- The projective objects of {lean}`C` placed in any single degree, as objects of the homotopy
 category, up to isomorphism. -/
 def singleProjectives : ObjectProperty (HomotopyCategory C (.up ℤ)) :=
   fun X ↦ ∃ (n : ℤ) (Q : C), Projective Q ∧ Nonempty (X ≅ (singleFunctor C n).obj Q)
 
 variable {C} in
-/-- The objects of `singleProjectives C` are the projective objects placed in a single degree, up
-to isomorphism. -/
+/-- The objects of {lean}`singleProjectives C` are the projective objects placed in a single degree,
+up to isomorphism. -/
 lemma singleProjectives_iff (X : HomotopyCategory C (.up ℤ)) :
     singleProjectives C X ↔
       ∃ (n : ℤ) (Q : C), Projective Q ∧ Nonempty (X ≅ (singleFunctor C n).obj Q) :=
@@ -106,10 +115,10 @@ namespace CochainComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
-/-- A cochain complex `P` is a **totally acyclic complex of projectives** when its terms are
-projective, it is acyclic, and every chain map from `P` to a projective object placed in a single
-degree is null-homotopic; the last condition says that `Hom_C(P, Q)` is acyclic for every
-projective `Q`. -/
+/-- A cochain complex {lean}`P` is a *totally acyclic complex of projectives* when its terms are
+projective, it is acyclic, and every chain map from {lean}`P` to a projective object placed in a
+single degree is null-homotopic; the last condition says that $`\operatorname{Hom}_C(P, Q)` is
+acyclic for every projective $`Q`. -/
 structure IsTotallyAcyclicProjective (P : CochainComplex C ℤ) : Prop where
   /-- Every term is projective. -/
   projective (n : ℤ) : Projective (P.X n)
@@ -121,9 +130,9 @@ structure IsTotallyAcyclicProjective (P : CochainComplex C ℤ) : Prop where
 
 variable {P : CochainComplex C ℤ}
 
-/-- **Elementary form of total acyclicity**: a complex of projectives is totally acyclic if and
-only if it is acyclic and every morphism `Pⁱ ⟶ Q` to a projective object which vanishes on the
-image of `Pⁱ⁻¹ ⟶ Pⁱ` factors through `Pⁱ ⟶ Pⁱ⁺¹`. -/
+/-- *Elementary form of total acyclicity*: a complex of projectives is totally acyclic if and only
+if it is acyclic and every morphism $`P^i \longrightarrow Q` to a projective object which vanishes
+on the image of $`P^{i-1} \longrightarrow P^i` factors through $`P^i \longrightarrow P^{i+1}`. -/
 lemma isTotallyAcyclicProjective_iff_factor :
     P.IsTotallyAcyclicProjective ↔ (∀ n, Projective (P.X n)) ∧ P.Acyclic ∧
       ∀ (i j : ℤ) (_ : i + 1 = j) (Q : C) [Projective Q] (φ : P.X i ⟶ Q),
@@ -149,7 +158,7 @@ lemma isTotallyAcyclicProjective_iff_factor :
     exact (P.nonempty_homotopy_mkHomToSingle_zero_iff rfl _ hφ).2
       (h n (n + 1) rfl Q _ (by rw [hφ (n - 1) (by simp)]))
 
-/-- **Total acyclicity as orthogonality**: a complex of projectives is totally acyclic if and only
+/-- *Total acyclicity as orthogonality*: a complex of projectives is totally acyclic if and only
 if it is acyclic and left orthogonal, in the homotopy category, to the projective objects placed
 in any degree. -/
 lemma isTotallyAcyclicProjective_iff_leftOrthogonal :
@@ -219,8 +228,8 @@ namespace CategoryTheory
 
 variable (C : Type u) [Category.{v} C] [Abelian C]
 
-/-- An object of `C` is **Gorenstein-projective** when it is isomorphic to the degree-zero cycles
-of a totally acyclic complex of projectives, a *complete resolution* of the object. -/
+/-- An object of {lean}`C` is *Gorenstein-projective* when it is isomorphic to the degree-zero
+cycles of a totally acyclic complex of projectives, a _complete resolution_ of the object. -/
 def isGorensteinProjective : ObjectProperty C :=
   fun M ↦ ∃ P : CochainComplex C ℤ, P.IsTotallyAcyclicProjective ∧ Nonempty (P.cycles 0 ≅ M)
 
@@ -241,7 +250,7 @@ open CochainComplex
 
 variable (Q : C)
 
-/-- The disk `Q --𝟙--> Q` of a projective object is a totally acyclic complex of projectives. -/
+/-- The disk $`Q --𝟙-\to Q` of a projective object is a totally acyclic complex of projectives. -/
 lemma isTotallyAcyclicProjective_disk [Projective Q] : (disk Q).IsTotallyAcyclicProjective := by
   refine isTotallyAcyclicProjective_iff_factor.2 ⟨projective_disk_X Q, acyclic_disk Q,
     fun i j hij Q' _ φ hφ ↦ ?_⟩
@@ -258,8 +267,8 @@ lemma isTotallyAcyclicProjective_disk [Projective Q] : (disk Q).IsTotallyAcyclic
     rw [← cancel_epi ((disk Q).d (-1) 0), hφ, comp_zero]
   exact (isZero_disk_X Q i h₀ h₁).eq_of_src _ _
 
-/-- **Projective objects are Gorenstein-projective**: the complex `Q --𝟙--> Q`, concentrated in
-degrees `-1` and `0`, is a complete resolution of a projective object `Q`. -/
+/-- *Projective objects are Gorenstein-projective*: the complex $`Q --𝟙-\to Q`, concentrated in
+degrees $`-1` and $`0`, is a complete resolution of a projective object {lean}`Q`. -/
 theorem isGorensteinProjective_of_projective [Projective Q] : isGorensteinProjective C Q :=
   ⟨disk Q, isTotallyAcyclicProjective_disk Q, ⟨diskCyclesIso Q⟩⟩
 
@@ -268,7 +277,7 @@ end Disk
 instance : (isGorensteinProjective C).ContainsZero where
   exists_zero := ⟨0, isZero_zero C, isGorensteinProjective_of_projective 0⟩
 
-/-- **Binary biproducts of Gorenstein-projective objects are Gorenstein-projective**: the
+/-- *Binary biproducts of Gorenstein-projective objects are Gorenstein-projective*: the
 biproduct of complete resolutions is a complete resolution. -/
 theorem isGorensteinProjective.biprod {G G' : C} (hG : isGorensteinProjective C G)
     (hG' : isGorensteinProjective C G') : isGorensteinProjective C (G ⊞ G') := by
@@ -284,7 +293,7 @@ namespace CochainComplex.IsTotallyAcyclicProjective
 
 variable {C : Type u} [Category.{v} C] [Abelian C] {P : CochainComplex C ℤ}
 
-/-- **The cycles of a totally acyclic complex of projectives are Gorenstein-projective**, in every
+/-- *The cycles of a totally acyclic complex of projectives are Gorenstein-projective*, in every
 degree. -/
 theorem isGorensteinProjective_cycles (hP : P.IsTotallyAcyclicProjective) (n : ℤ) :
     isGorensteinProjective C (P.cycles n) :=

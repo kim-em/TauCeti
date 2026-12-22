@@ -7,33 +7,37 @@ module
 
 public import TauCeti.Algebra.Homology.ReidemeisterTorsion.Componentwise.Basic
 public import TauCeti.Algebra.Homology.ReidemeisterTorsion.Periodic.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of componentwise torsion read in a topological field
 
-Let `f : A →+* Q` be a ring homomorphism from a topological ring into a reduced Artinian ring, and
-`g : Q →+* K` a ring homomorphism into a topological field, such as the embedding
-`TauCeti.NovikovSeries.splitFractionReduction` of the total ring of fractions of a Novikov ring
-into a product of Novikov fields followed by evaluation at one component. Read through `g`, the
-componentwise torsion `HomologicalComplex.componentwiseReidemeisterTorsion` is continuous when
-`g ∘ f` is continuous and the limiting base change is acyclic
-(`HomologicalComplex.tendsto_map_componentwiseReidemeisterTorsion`), and so is the componentwise
-torsion of based two-periodic complexes
-(`HomologicalComplex.tendsto_map_componentwiseParityTorsion`).
-This is the continuity of torsion over a topological field at an acyclic complex
-(`HomologicalComplex.tendsto_reidemeisterTorsion_of_acyclic`) applied to the
-coordinate base change along `g ∘ f`, which computes the image under `g` of the componentwise
-torsion (`HomologicalComplex.map_componentwiseReidemeisterTorsion`).
+Let $`f` from $`A` to $`Q` be a ring homomorphism from a topological ring into a reduced Artinian
+ring, and $`g` from $`Q` to $`K` a ring homomorphism into a topological field, such as the embedding
+{name (scope := "TauCeti.RingTheory.NovikovSeries.PeriodKernel")}`TauCeti.NovikovSeries.splitFractionReduction`
+of the total ring of fractions of a Novikov ring into a product of Novikov fields followed by
+evaluation at one component. Read through $`g`, the componentwise torsion
+{name}`HomologicalComplex.componentwiseReidemeisterTorsion` is continuous when $`g \circ f` is
+continuous and the limiting base change is acyclic
+({forward}`HomologicalComplex.tendsto_map_componentwiseReidemeisterTorsion`), and so is the
+componentwise torsion of based two-periodic complexes
+({forward}`HomologicalComplex.tendsto_map_componentwiseParityTorsion`). This is the continuity of
+torsion over a topological field at an acyclic complex
+({name}`HomologicalComplex.tendsto_reidemeisterTorsion_of_acyclic`) applied to the coordinate base
+change along $`g \circ f`, which computes the image under $`g` of the componentwise torsion
+({name}`HomologicalComplex.map_componentwiseReidemeisterTorsion`).
 
 ## Main results
 
-* `HomologicalComplex.tendsto_map_componentwiseReidemeisterTorsion`,
-  `HomologicalComplex.tendsto_map_componentwiseParityTorsion`: continuity of the componentwise
-  torsion read in a topological field, where the limiting base change is acyclic.
+* {forward}`HomologicalComplex.tendsto_map_componentwiseReidemeisterTorsion`,
+  {forward}`HomologicalComplex.tendsto_map_componentwiseParityTorsion`: continuity of the
+  componentwise torsion read in a topological field, where the limiting base change is acyclic.
 
 ## References
 
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*, Forum Math. 14 (2002),
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_, Forum Math. 14 (2002),
   Section 2.1, Lemma 2.8 (cutoff continuity of torsion, which these results serve).
 -/
 
@@ -47,13 +51,14 @@ variable {A : Type*} [CommRing A] [TopologicalSpace A] {Q : Type*} [CommRing Q] 
   [IsReduced Q] {K : Type*} [Field K] [TopologicalSpace K] [IsTopologicalRing K]
   [T1Space K] [ContinuousInv₀ K] {f : A →+* Q} {g : Q →+* K} {α : Type*} {l : Filter α}
 
-/-- **Continuity of the componentwise torsion read in a topological field.** Let `g : Q →+* K` be
-a ring homomorphism into a topological field such that `g ∘ f : A → K` is continuous, for
-instance the embedding of a total ring of fractions into a product of Novikov fields followed by
-a coordinate evaluation. If the matrices of the differentials of bounded based complexes over `A`
-converge, and the limiting coordinate base change along `g ∘ f` is acyclic, then the images under
-`g` of the componentwise torsions converge to the image of the limiting one. Components on which
-the limiting complex is not acyclic are not covered: there the torsion need not be continuous. -/
+/-- *Continuity of the componentwise torsion read in a topological field.* Let {lean}`g : Q →+* K`
+be a ring homomorphism into a topological field such that $`g \circ f : A \to K` is continuous, for
+instance the embedding of a total ring of fractions into a product of Novikov fields followed by a
+coordinate evaluation. If the matrices of the differentials of bounded based complexes over
+{lean}`A` converge, and the limiting coordinate base change along $`g \circ f` is acyclic, then the
+images under {lean}`g` of the componentwise torsions converge to the image of the limiting one.
+Components on which the limiting complex is not acyclic are not covered: there the torsion need not
+be continuous. -/
 theorem tendsto_map_componentwiseReidemeisterTorsion (hgf : Continuous (g.comp f))
     {n : ℤ → ℕ} {C : α → ChainComplex (ModuleCat A) ℤ} {C₀ : ChainComplex (ModuleCat A) ℤ}
     {c : ∀ a i, Basis (Fin (n i)) A ((C a).X i)} {c₀ : ∀ i, Basis (Fin (n i)) A (C₀.X i)}
@@ -70,12 +75,12 @@ theorem tendsto_map_componentwiseReidemeisterTorsion (hgf : Continuous (g.comp f
   simp only [toMatrix_matrixBaseChange_d, Matrix.map_apply]
   exact (hgf.tendsto _).comp (hd j r k)
 
-/-- **Continuity of the componentwise torsion of two-periodic complexes read in a topological
-field.** Let `g : Q →+* K` be a ring homomorphism into a topological field such that
-`g ∘ f : A → K` is continuous. If the matrices of the two differentials of based two-periodic
-complexes over `A` converge, and the limiting coordinate base change along `g ∘ f` is acyclic,
-then the images under `g` of the componentwise torsions converge to the image of the limiting
-one. -/
+/-- *Continuity of the componentwise torsion of two-periodic complexes read in a topological field.*
+Let {lean}`g : Q →+* K` be a ring homomorphism into a topological field such that
+$`g \circ f : A \to K` is continuous. If the matrices of the two differentials of based two-periodic
+complexes over {lean}`A` converge, and the limiting coordinate base change along $`g \circ f` is
+acyclic, then the images under {lean}`g` of the componentwise torsions converge to the image of the
+limiting one. -/
 theorem tendsto_map_componentwiseParityTorsion (hgf : Continuous (g.comp f))
     {n : ZMod 2 → ℕ} {C : α → HomologicalComplex (ModuleCat A) (ComplexShape.up (ZMod 2))}
     {C₀ : HomologicalComplex (ModuleCat A) (ComplexShape.up (ZMod 2))}

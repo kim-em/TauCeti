@@ -7,50 +7,60 @@ module
 
 public import TauCeti.Algebra.Lie.CartanInvolution.RestrictedRoot.Decomposition
 public import Mathlib.Algebra.Module.Submodule.Union
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Regular elements of a maximal abelian subspace of `𝔭`
+# Regular elements of a maximal abelian subspace of $`\mathfrak{p}`
 
-Let `𝔞` be a submodule of a Lie algebra `𝔤₀`. An element `H ∈ 𝔞` is *regular* when no restricted
-root vanishes on it: `λ(H) ≠ 0` for every `λ ∈ Σ`. There are finitely many restricted roots, so
-over an infinite field a regular element exists: it avoids finitely many hyperplanes of `𝔞`.
+Let $`\mathfrak{a}` be a submodule of a Lie algebra $`\mathfrak{g}_0`. An element
+$`H \in \mathfrak{a}` is _regular_ when no restricted root vanishes on it: $`\lambda(H) \ne 0` for
+every $`\lambda \in \Sigma`. There are finitely many restricted roots, so over an infinite field a
+regular element exists: it avoids finitely many hyperplanes of $`\mathfrak{a}`.
 
-If the restricted root spaces span `𝔤₀`, as they do for an abelian subspace of the `-1`-eigenspace
-`𝔭` of a Cartan involution `θ`, then the centralizer `ker (ad H)` of a regular `H` is the
-centralizer `𝔤_0` of all of `𝔞`. For `𝔞` maximal abelian in `𝔭` this gives `Z_𝔭(H) = 𝔞`: a regular
-element determines `𝔞` as its centralizer in `𝔭`. Conversely, an abelian subspace of `𝔭`
-containing some `H` with `Z_𝔭(H)` inside it is maximal abelian.
+If the restricted root spaces span $`\mathfrak{g}_0`, as they do for an abelian subspace of the
+$`-1`-eigenspace $`\mathfrak{p}` of a Cartan involution $`\theta`, then the centralizer
+$`\ker(\operatorname{ad}(H))` of a regular $`H` is the centralizer $`\mathfrak{g}_0` of all of
+$`\mathfrak{a}`. For $`\mathfrak{a}` maximal abelian in $`\mathfrak{p}` this gives
+$`Z_{\mathfrak{p}}(H) = \mathfrak{a}`: a regular element determines $`\mathfrak{a}` as its
+centralizer in $`\mathfrak{p}`. Conversely, an abelian subspace of $`\mathfrak{p}` containing some
+$`H` with $`Z_{\mathfrak{p}}(H)` inside it is maximal abelian.
 
-So a maximal abelian subspace `𝔞'` of `𝔭` with `Z_𝔭(H') ⊆ 𝔞'` is the only maximal abelian subspace
-of `𝔭` containing `H'`. This is the Lie algebra step of the conjugacy of maximal abelian
-subspaces: if an isomorphism `e` carries `H'` into a maximal abelian subspace `𝔞` of the `𝔭` of
-`e ∘ θ ∘ e⁻¹`, then `e` carries `𝔞'` onto `𝔞`. Applied to an automorphism commuting with `θ`
-(an element of `K_θ`) that moves `H'` into `𝔞`, it reduces the conjugacy of any two maximal
-abelian subspaces of `𝔭` to the statement that every element of `𝔭` is `K_θ`-conjugate into `𝔞`.
+So a maximal abelian subspace $`\mathfrak{a}'` of $`\mathfrak{p}` with
+$`Z_{\mathfrak{p}}(H') \subseteq \mathfrak{a}'` is the only maximal abelian subspace of
+$`\mathfrak{p}` containing $`H'`. This is the Lie algebra step of the conjugacy of maximal abelian
+subspaces: if an isomorphism $`e` carries $`H'` into a maximal abelian subspace $`\mathfrak{a}` of
+the $`\mathfrak{p}` of $`e \circ \theta \circ e^{-1}`, then $`e` carries $`\mathfrak{a}'` onto
+$`\mathfrak{a}`. Applied to an automorphism commuting with $`\theta` (an element of $`K_{\theta}`)
+that moves $`H'` into $`\mathfrak{a}`, it reduces the conjugacy of any two maximal abelian subspaces
+of $`\mathfrak{p}` to the statement that every element of $`\mathfrak{p}` is $`K_{\theta}`-conjugate
+into $`\mathfrak{a}`.
 
 ## Main results
 
-* `Submodule.exists_forall_restrictedRoots_apply_ne_zero`: a finite-dimensional Lie algebra over an
-  infinite field has a regular element in each submodule `𝔞`.
-* `Submodule.ker_ad_eq_restrictedRootSpace_zero`: if the restricted root spaces span `𝔤₀`, the
-  centralizer of a regular `H` is `𝔤_0`.
-* `LieEquiv.IsCartanInvolution.ker_ad_eq_restrictedRootSpace_zero`: the same for an abelian
-  subspace of `𝔭` of a Cartan involution.
-* `LieEquiv.IsMaximalAbelianInP.ker_ad_inf_cartanP_eq`: for `𝔞` maximal abelian in `𝔭` and `H`
-  regular, `Z_𝔭(H) = 𝔞`; `LieEquiv.IsMaximalAbelianInP.exists_ker_ad_inf_cartanP_eq` gives such an
-  `H`.
-* `LieEquiv.IsCartanInvolution.isMaximalAbelianInP_iff_exists_ker_ad_inf_cartanP_eq`: an abelian
-  subspace of `𝔭` is maximal exactly when it is the centralizer in `𝔭` of one of its elements.
+* {forward}`Submodule.exists_forall_restrictedRoots_apply_ne_zero`: a finite-dimensional Lie algebra
+  over an infinite field has a regular element in each submodule $`\mathfrak{a}`.
+* {forward}`Submodule.ker_ad_eq_restrictedRootSpace_zero`: if the restricted root spaces span
+  $`\mathfrak{g}_0`, the centralizer of a regular $`H` is $`\mathfrak{g}_0`.
+* {forward}`LieEquiv.IsCartanInvolution.ker_ad_eq_restrictedRootSpace_zero`: the same for an abelian
+  subspace of $`\mathfrak{p}` of a Cartan involution.
+* {forward}`LieEquiv.IsMaximalAbelianInP.ker_ad_inf_cartanP_eq`: for $`\mathfrak{a}` maximal abelian
+  in $`\mathfrak{p}` and $`H` regular, $`Z_{\mathfrak{p}}(H) = \mathfrak{a}`;
+  {forward}`LieEquiv.IsMaximalAbelianInP.exists_ker_ad_inf_cartanP_eq` gives such an $`H`.
+* {forward}`LieEquiv.IsCartanInvolution.isMaximalAbelianInP_iff_exists_ker_ad_inf_cartanP_eq`: an
+  abelian subspace of $`\mathfrak{p}` is maximal exactly when it is the centralizer in
+  $`\mathfrak{p}` of one of its elements.
 
-The ring-generic steps, `LieEquiv.isMaximalAbelianInP_of_ker_ad_inf_cartanP_le`,
-`LieEquiv.IsMaximalAbelianInP.eq_of_ker_ad_inf_cartanP_le` and
-`LieEquiv.IsMaximalAbelianInP.map_eq_of_apply_mem`, are in
-`TauCeti.Algebra.Lie.CartanInvolution.RestrictedRoot.Basic`.
+The ring-generic steps, {name}`LieEquiv.isMaximalAbelianInP_of_ker_ad_inf_cartanP_le`,
+{name}`LieEquiv.IsMaximalAbelianInP.eq_of_ker_ad_inf_cartanP_le` and
+{name}`LieEquiv.IsMaximalAbelianInP.map_eq_of_apply_mem`, are in
+{module}`TauCeti.Algebra.Lie.CartanInvolution.RestrictedRoot.Basic`.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Chapter VI, §4 and Theorem 6.51.
-* J.-H. Eschenburg, *Lecture Notes on Symmetric Spaces*, §9, Theorem 9 and the Lemma after it.
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, 2nd ed., Chapter VI, §4 and Theorem 6.51.
+* J.-H. Eschenburg, _Lecture Notes on Symmetric Spaces_, §9, Theorem 9 and the Lemma after it.
 -/
 
 public section
@@ -59,8 +69,9 @@ open LieAlgebra Module
 
 namespace Submodule
 
-/-- **Regular elements exist.** For a submodule `𝔞` of a finite-dimensional Lie algebra over an
-infinite field, some `H ∈ 𝔞` lies on none of the root hyperplanes `ker λ`, `λ ∈ Σ`. -/
+/-- *Regular elements exist.* For a submodule {lean}`𝔞` of a finite-dimensional Lie algebra over an
+infinite field, some $`H \in \mathfrak{a}` lies on none of the root hyperplanes $`\ker \lambda`,
+$`\lambda \in \Sigma`. -/
 theorem exists_forall_restrictedRoots_apply_ne_zero {K L : Type*} [Field K] [Infinite K]
     [LieRing L] [LieAlgebra K L] [FiniteDimensional K L] (𝔞 : Submodule K L) :
     ∃ H : 𝔞, ∀ μ ∈ 𝔞.restrictedRoots, μ H ≠ 0 := by
@@ -74,9 +85,9 @@ theorem exists_forall_restrictedRoots_apply_ne_zero {K L : Type*} [Field K] [Inf
 variable {R L : Type*} [CommRing R] [IsDomain R] [LieRing L] [LieAlgebra R L] [IsTorsionFree R L]
   {𝔞 : Submodule R L}
 
-/-- **The centralizer of a regular element.** If the restricted root spaces of `𝔞` span `𝔤₀` and
-no restricted root vanishes on `H ∈ 𝔞`, then the centralizer `ker (ad H)` of `H` is the
-centralizer `𝔤_0` of `𝔞`. -/
+/-- *The centralizer of a regular element.* If the restricted root spaces of {lean}`𝔞` span
+$`\mathfrak{g}_0` and no restricted root vanishes on $`H \in \mathfrak{a}`, then the centralizer
+$`\ker(\operatorname{ad}(H))` of {lean}`H` is the centralizer $`\mathfrak{g}_0` of {lean}`𝔞`. -/
 theorem ker_ad_eq_restrictedRootSpace_zero
     (hspan : ⨆ μ : Dual R 𝔞, 𝔞.restrictedRootSpace μ = ⊤) {H : 𝔞}
     (hH : ∀ μ ∈ 𝔞.restrictedRoots, μ H ≠ 0) :
@@ -114,9 +125,10 @@ namespace IsCartanInvolution
 
 variable {L : Type*} [LieRing L] [LieAlgebra ℝ L] {θ : L ≃ₗ⁅ℝ⁆ L} {𝔞 : Submodule ℝ L}
 
-/-- **The centralizer of a regular element.** For a Cartan involution `θ`, an abelian subspace `𝔞`
-of `𝔭` and `H ∈ 𝔞` on which no restricted root vanishes, the centralizer `ker (ad H)` of `H` is the
-centralizer `𝔤_0` of `𝔞`. -/
+/-- *The centralizer of a regular element.* For a Cartan involution {lean}`θ`, an abelian subspace
+{lean}`𝔞` of $`\mathfrak{p}` and $`H \in \mathfrak{a}` on which no restricted root vanishes, the
+centralizer $`\ker(\operatorname{ad}(H))` of {lean}`H` is the centralizer $`\mathfrak{g}_0` of
+{lean}`𝔞`. -/
 theorem ker_ad_eq_restrictedRootSpace_zero (hθ : θ.IsCartanInvolution) (h𝔞 : 𝔞 ≤ θ.cartanP)
     (hab : ∀ x ∈ 𝔞, ∀ y ∈ 𝔞, ⁅x, y⁆ = 0) {H : 𝔞} (hH : ∀ μ ∈ 𝔞.restrictedRoots, μ H ≠ 0) :
     LinearMap.ker (ad ℝ L (H : L)) = 𝔞.restrictedRootSpace 0 :=
@@ -128,17 +140,18 @@ namespace IsMaximalAbelianInP
 
 variable {L : Type*} [LieRing L] [LieAlgebra ℝ L] {θ : L ≃ₗ⁅ℝ⁆ L} {𝔞 : Submodule ℝ L}
 
-/-- **A regular element determines `𝔞`.** For a Cartan involution `θ`, a maximal abelian
-subspace `𝔞` of `𝔭` and `H ∈ 𝔞` on which no restricted root vanishes, the centralizer of `H` in
-`𝔭` is `𝔞`. -/
+/-- *A regular element determines {lean}`𝔞`.* For a Cartan involution {lean}`θ`, a maximal abelian
+subspace {lean}`𝔞` of $`\mathfrak{p}` and $`H \in \mathfrak{a}` on which no restricted root
+vanishes, the centralizer of {lean}`H` in $`\mathfrak{p}` is {lean}`𝔞`. -/
 theorem ker_ad_inf_cartanP_eq (h𝔞 : θ.IsMaximalAbelianInP 𝔞) (hθ : θ.IsCartanInvolution) {H : 𝔞}
     (hH : ∀ μ ∈ 𝔞.restrictedRoots, μ H ≠ 0) :
     LinearMap.ker (ad ℝ L (H : L)) ⊓ θ.cartanP = 𝔞 := by
   rw [hθ.ker_ad_eq_restrictedRootSpace_zero h𝔞.le_cartanP
     (fun _ hx _ hy ↦ h𝔞.lie_eq_zero hx hy) hH, h𝔞.restrictedRootSpace_zero_inf_cartanP]
 
-/-- For a Cartan involution `θ`, a maximal abelian subspace `𝔞` of `𝔭` is the centralizer in `𝔭`
-of one of its elements, any element on which no restricted root vanishes. -/
+/-- For a Cartan involution {lean}`θ`, a maximal abelian subspace {lean}`𝔞` of $`\mathfrak{p}` is
+the centralizer in $`\mathfrak{p}` of one of its elements, any element on which no restricted root
+vanishes. -/
 theorem exists_ker_ad_inf_cartanP_eq (h𝔞 : θ.IsMaximalAbelianInP 𝔞) (hθ : θ.IsCartanInvolution) :
     ∃ H ∈ 𝔞, LinearMap.ker (ad ℝ L H) ⊓ θ.cartanP = 𝔞 := by
   have := hθ.finiteDimensional
@@ -147,9 +160,9 @@ theorem exists_ker_ad_inf_cartanP_eq (h𝔞 : θ.IsMaximalAbelianInP 𝔞) (hθ 
 
 end IsMaximalAbelianInP
 
-/-- **Maximal abelian subspaces of `𝔭` are centralizers.** For a Cartan involution `θ`, a
-submodule `𝔞` is maximal abelian in `𝔭` exactly when it is an abelian subspace of `𝔭` equal to
-the centralizer in `𝔭` of one of its elements. -/
+/-- *Maximal abelian subspaces of $`\mathfrak{p}` are centralizers.* For a Cartan involution
+{lean}`θ`, a submodule {lean}`𝔞` is maximal abelian in $`\mathfrak{p}` exactly when it is an abelian
+subspace of $`\mathfrak{p}` equal to the centralizer in $`\mathfrak{p}` of one of its elements. -/
 theorem IsCartanInvolution.isMaximalAbelianInP_iff_exists_ker_ad_inf_cartanP_eq {L : Type*}
     [LieRing L] [LieAlgebra ℝ L] {θ : L ≃ₗ⁅ℝ⁆ L} (hθ : θ.IsCartanInvolution)
     {𝔞 : Submodule ℝ L} :

@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Homology.Additive
 public import Mathlib.CategoryTheory.Preadditive.Opposite
 
+set_option doc.verso true
+
 /-!
 # Transport of a differential comparison along a complex isomorphism
 

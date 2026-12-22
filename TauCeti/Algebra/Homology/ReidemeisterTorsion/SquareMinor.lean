@@ -10,79 +10,89 @@ import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import TauCeti.Data.Fin.Sum
 import TauCeti.LinearAlgebra.Quotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The square-minor formula for Reidemeister torsion
 
-Let `C` be a `ℤ`-graded chain complex of vector spaces over a field `F`, with ordered bases
-`c i` of each `C.X i`. Split each basis into a first block `Eᵢ` of `q i` vectors followed by a
-second block `Dᵢ` of `p i` vectors, so that `n i = q i + p i`, and assume `p (j + 1) = q j`: the
-block `Dⱼ₊₁` of `Cⱼ₊₁` has as many vectors as the block `Eⱼ` of `Cⱼ`. The *square minor*
-`HomologicalComplex.torsionMinor c hn hpq j` is the square matrix of the differential
-`d : Cⱼ₊₁ → Cⱼ` restricted to the span of `Dⱼ₊₁` and followed by the coordinate projection onto
-the span of `Eⱼ`; its rows are indexed by `Eⱼ` and its columns by `Dⱼ₊₁`. The differential itself
-need not map `Dⱼ₊₁` into the span of `Eⱼ`.
+Let $`C` be a $`\mathbb{Z}`-graded chain complex of vector spaces over a field $`F`, with ordered
+bases $`c(i)` of each $`C_i`. Split each basis into a first block $`E_i` of $`q(i)` vectors followed
+by a second block $`D_i` of $`p(i)` vectors, so that $`n(i) = q(i) + p(i)`, and assume
+$`p(j + 1) = q(j)`: the block $`D_{j+1}` of $`C_{j+1}` has as many vectors as the block $`E_j` of
+$`C_j`. The _square minor_ {forward}`HomologicalComplex.torsionMinor` of $`c`, $`hn`, $`hpq` and
+$`j` is the square matrix of the differential $`d : C_{j+1} \to C_j` restricted to the span of
+$`D_{j+1}` and followed by the coordinate projection onto the span of $`E_j`; its rows are indexed
+by $`E_j` and its columns by $`D_{j+1}`. The differential itself need not map $`D_{j+1}` into the
+span of $`E_j`.
 
-If every square minor is invertible, then `C` is acyclic
-(`HomologicalComplex.acyclic_of_det_torsionMinor_ne_zero`): in each degree `j` the boundaries
-`d (Dⱼ₊₁)` and the vectors `Dⱼ` form a basis of `Cⱼ`, whose matrix with respect to `c j` is
-block triangular with diagonal blocks the square minor and the identity. Conversely, the bases of
-an acyclic complex can be reordered so that every square minor is invertible
-(`HomologicalComplex.exists_det_squareMinor_reindex_ne_zero`): take for `Dⱼ` basis vectors whose
-classes form a basis of the quotient of `Cⱼ` by the boundaries. So a complex is acyclic exactly when
-it has a nonvanishing square-minor chart after reordering its bases
-(`HomologicalComplex.acyclic_iff_exists_det_torsionMinor_ne_zero`). Applied to these boundary
-bases and to the lifts `Dⱼ₊₁`, the defining alternating product of the torsion becomes a product of
-minors. For a bounded complex this gives the *square-minor formula*
-(`HomologicalComplex.reidemeisterTorsion_eq_finprod_det_torsionMinor`)
+If every square minor is invertible, then $`C` is acyclic
+({forward}`HomologicalComplex.acyclic_of_det_torsionMinor_ne_zero`): in each degree $`j` the
+boundaries $`d (D_{j+1})` and the vectors $`D_j` form a basis of $`C_j`, whose matrix with respect
+to $`c(j)` is block triangular with diagonal blocks the square minor and the identity. Conversely,
+the bases of an acyclic complex can be reordered so that every square minor is invertible
+({forward}`HomologicalComplex.exists_det_squareMinor_reindex_ne_zero`): take for $`D_j` basis
+vectors whose classes form a basis of the quotient of $`C_j` by the boundaries. So a complex is
+acyclic exactly when it has a nonvanishing square-minor chart after reordering its bases
+({forward}`HomologicalComplex.acyclic_iff_exists_det_torsionMinor_ne_zero`). Applied to these
+boundary bases and to the lifts $`D_{j+1}`, the defining alternating product of the torsion becomes
+a product of minors. For a bounded complex this gives the _square-minor formula_
+({forward}`HomologicalComplex.reidemeisterTorsion_eq_finprod_det_torsionMinor`)
 
-`τ(C) = ∏ⱼ det (Aⱼ) ^ ((-1) ^ (j + 1))`,
+$`\tau(C) = \prod_j \det(A_j)^{(-1)^{j+1}}`,
 
-where `Aⱼ = torsionMinor c hn hpq j` is the square minor of `d : Cⱼ₊₁ → Cⱼ`. There is no
-additional sign when each `Eᵢ` precedes `Dᵢ` in the basis `c i`. Coordinate blocks in any other
-position are obtained by reordering the bases, which multiplies the torsion by the product of the
-signs of the reorderings (`HomologicalComplex.reidemeisterTorsion_reindex`). For a complex
-concentrated in degrees `1` and `0`, the only nontrivial minor is the matrix of the differential
-itself, recovering the normalization `τ = det (d)⁻¹`.
+where $`A_j`, the minor {forward}`HomologicalComplex.torsionMinor` of $`c`, $`hn`, $`hpq` and $`j`,
+is the square minor of $`d : C_{j+1} \to C_j`. There is no additional sign when each $`E_i` precedes
+$`D_i` in the basis $`c(i)`. Coordinate blocks in any other position are obtained by reordering the
+bases, which multiplies the torsion by the product of the signs of the reorderings
+({name}`HomologicalComplex.reidemeisterTorsion_reindex`). For a complex concentrated in degrees $`1`
+and $`0`, the only nontrivial minor is the matrix of the differential itself, recovering the
+normalization $`\tau = \det (d)^{-1}`.
 
-The arguments only involve one differential `Cⱼ → Cᵢ` at a time, so they are first carried out
-for a complex of any shape and two arbitrary degrees, with the condition `p j = q i` as a
+The arguments only involve one differential $`C_j \to C_i` at a time, so they are first carried out
+for a complex of any shape and two arbitrary degrees, with the condition $`p(j) = q(i)` as a
 hypothesis. The two-periodic square-minor formula in
-`TauCeti.Algebra.Homology.ReidemeisterTorsion.Periodic.SquareMinor` uses the same API.
+{module -checked}`TauCeti.Algebra.Homology.ReidemeisterTorsion.Periodic.SquareMinor` uses the same
+API.
 
 ## Main definitions
 
-* `HomologicalComplex.squareMinor`: for a complex of any shape, the square minor of the
-  differential `Cⱼ → Cᵢ`, with columns the last `p j` basis vectors of `Cⱼ` and rows the first
-  `q i` coordinates of `Cᵢ`.
-* `HomologicalComplex.squareMinorLift`, `HomologicalComplex.squareMinorBoundaryBasis`: the columns
-  of the square minor, and their images under the differential, which form a basis of the
-  boundaries when the square minors are invertible.
-* `HomologicalComplex.torsionMinor`: the square minor of the differential `Cⱼ₊₁ → Cⱼ` of a
-  `ℤ`-graded chain complex.
+* {forward}`HomologicalComplex.squareMinor`: for a complex of any shape, the square minor of the
+  differential $`C_j \to C_i`, with columns the last $`p(j)` basis vectors of $`C_j` and rows the
+  first $`q(i)` coordinates of $`C_i`.
+* {forward}`HomologicalComplex.squareMinorLift`,
+  {forward}`HomologicalComplex.squareMinorBoundaryBasis`: the columns of the square minor, and their
+  images under the differential, which form a basis of the boundaries when the square minors are
+  invertible.
+* {forward}`HomologicalComplex.torsionMinor`: the square minor of the differential
+  $`C_{j+1} \to C_j` of a $`\mathbb{Z}`-graded chain complex.
 
 ## Main results
 
-* `HomologicalComplex.exactAt_of_det_squareMinor_ne_zero`: a complex is exact in a degree where
-  the square minors of the incoming and outgoing differentials are invertible.
-* `HomologicalComplex.torsionBracket_eq_det_squareMinor`: the bracket of the boundary bases
-  `squareMinorBoundaryBasis` and the lifts `squareMinorLift` is the determinant of a square minor.
-* `HomologicalComplex.acyclic_of_det_torsionMinor_ne_zero`: a complex whose square minors are all
-  invertible is acyclic.
-* `HomologicalComplex.exists_det_squareMinor_reindex_ne_zero`: conversely, for a shape whose
-  differentials go from `i + 1` to `i`, the bases of an acyclic complex can be reordered so that
-  all square minors are invertible.
-* `HomologicalComplex.acyclic_iff_exists_det_torsionMinor_ne_zero`: a `ℤ`-graded complex is
-  acyclic exactly when its square minors are invertible after reordering its bases.
-* `HomologicalComplex.reidemeisterTorsion_eq_finprod_det_torsionMinor`: the square-minor formula.
+* {forward}`HomologicalComplex.exactAt_of_det_squareMinor_ne_zero`: a complex is exact in a degree
+  where the square minors of the incoming and outgoing differentials are invertible.
+* {forward}`HomologicalComplex.torsionBracket_eq_det_squareMinor`: the bracket of the boundary bases
+  {forward (full := HomologicalComplex.squareMinorBoundaryBasis)}`squareMinorBoundaryBasis` and the
+  lifts {forward (full := HomologicalComplex.squareMinorLift)}`squareMinorLift` is the determinant
+  of a square minor.
+* {forward}`HomologicalComplex.acyclic_of_det_torsionMinor_ne_zero`: a complex whose square minors
+  are all invertible is acyclic.
+* {forward}`HomologicalComplex.exists_det_squareMinor_reindex_ne_zero`: conversely, for a shape
+  whose differentials go from $`i + 1` to $`i`, the bases of an acyclic complex can be reordered so
+  that all square minors are invertible.
+* {forward}`HomologicalComplex.acyclic_iff_exists_det_torsionMinor_ne_zero`: a $`\mathbb{Z}`-graded
+  complex is acyclic exactly when its square minors are invertible after reordering its bases.
+* {forward}`HomologicalComplex.reidemeisterTorsion_eq_finprod_det_torsionMinor`: the square-minor
+  formula.
 
 ## References
 
-* V. Turaev, *Introduction to Combinatorial Torsions*, Birkhäuser 2001, Chapter I, Section 2
+* V. Turaev, _Introduction to Combinatorial Torsions_, Birkhäuser 2001, Chapter I, Section 2
   (matrices and τ-chains).
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*, Forum Math. 14 (2002),
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_, Forum Math. 14 (2002),
   209–244, Appendix A, Proposition A.2 (existence of invertible minors for acyclic complexes).
-* J. Milnor, *Whitehead torsion*, Bull. Amer. Math. Soc. 72 (1966), 358–426.
+* J. Milnor, _Whitehead torsion_, Bull. Amer. Math. Soc. 72 (1966), 358–426.
 -/
 
 public section
@@ -99,24 +109,25 @@ section General
 
 /-! ### The square minor of a differential between two degrees
 
-For a complex of any shape, the arguments only involve a single differential `d : Cⱼ → Cᵢ`
-between two based spaces, so they are stated for two arbitrary degrees `i` and `j` with the
-condition `p j = q i` as a hypothesis. This avoids rewriting degrees such as `i + 1 + 1` inside
-dependent types and serves both `ℤ`-graded and two-periodic complexes. -/
+For a complex of any shape, the arguments only involve a single differential $`d : C_j \to C_i`
+between two based spaces, so they are stated for two arbitrary degrees $`i` and $`j` with the
+condition $`p(j) = q(i)` as a hypothesis. This avoids rewriting degrees such as $`i + 1 + 1` inside
+dependent types and serves both $`\mathbb{Z}`-graded and two-periodic complexes. -/
 
 variable {ι : Type*} {cs : ComplexShape ι} {C : HomologicalComplex (ModuleCat F) cs}
   {n q p : ι → ℕ} (c : ∀ i, Basis (Fin (n i)) F (C.X i)) (hn : ∀ i, n i = q i + p i)
 
-/-- The square minor of the differential `d : Cⱼ → Cᵢ` in the bases `c j` and `c i`, each split
-by `hn` into a first block `E` of `q` vectors followed by a second block `D` of `p` vectors: its
-entry at `(r, k)` is the coordinate along the `r`-th vector of `Eᵢ` of the image under `d` of the
-`k`-th vector of `Dⱼ`. It is square because `p j = q i`. -/
+/-- The square minor of the differential $`d : C_j \to C_i` in the bases {lean}`c j` and
+{lean}`c i`, each split by {lean}`hn` into a first block $`E` of {lean}`q` vectors followed by a
+second block $`D` of {lean}`p` vectors: its entry at $`(r, k)` is the coordinate along the $`r`-th
+vector of $`E_i` of the image under {name}`d` of the $`k`-th vector of $`D_j`. It is square because
+{lean}`p j = q i`. -/
 def squareMinor (i j : ι) (h : p j = q i) : Matrix (Fin (q i)) (Fin (q i)) F :=
   (LinearMap.toMatrix (c j) (c i) (C.d j i).hom).submatrix
     (fun r ↦ Fin.cast (hn i).symm (Fin.castAdd (p i) r))
     (fun k ↦ Fin.cast (hn j).symm (Fin.natAdd (q j) (Fin.cast h.symm k)))
 
-/-- The entries of the square minor `squareMinor c hn i j h`. -/
+/-- The entries of the square minor {lean}`squareMinor c hn i j h`. -/
 @[simp]
 theorem squareMinor_apply (i j : ι) (h : p j = q i) (r k : Fin (q i)) :
     squareMinor c hn i j h r k = (c i).repr ((C.d j i).hom (c j
@@ -124,21 +135,22 @@ theorem squareMinor_apply (i j : ι) (h : p j = q i) (r k : Fin (q i)) :
       (Fin.cast (hn i).symm (Fin.castAdd (p i) r)) :=
   LinearMap.toMatrix_apply ..
 
-/-- The vectors of the block `Dⱼ` of the basis `c j`, indexed by `Fin (q i)`: the columns of the
-square minor `squareMinor c hn i j h`, whose images under `d : Cⱼ → Cᵢ` are the boundary basis
-`squareMinorBoundaryBasis` of `Bᵢ`. -/
+/-- The vectors of the block $`D_j` of the basis {lean}`c j`, indexed by {lean}`Fin (q i)`: the
+columns of the square minor {lean}`squareMinor c hn i j h`, whose images under $`d : C_j \to C_i`
+are the boundary basis {forward}`squareMinorBoundaryBasis` of $`B_i`. -/
 def squareMinorLift (i j : ι) (h : p j = q i) (r : Fin (q i)) : C.X j :=
   c j (Fin.cast (hn j).symm (Fin.natAdd (q j) (Fin.cast h.symm r)))
 
-/-- The lift `squareMinorLift c hn i j h r` is the vector of `c j` indexing the `r`-th column of
-the square minor `squareMinor c hn i j h`. -/
+/-- The lift {lean}`squareMinorLift c hn i j h r` is the vector of {lean}`c j` indexing the
+{lean}`r`-th column of the square minor {lean}`squareMinor c hn i j h`. -/
 @[simp]
 theorem squareMinorLift_apply (i j : ι) (h : p j = q i) (r : Fin (q i)) :
     squareMinorLift c hn i j h r =
       c j (Fin.cast (hn j).symm (Fin.natAdd (q j) (Fin.cast h.symm r))) :=
   (rfl)
 
-/-- The splitting of the basis indices of `C.X i` into the first `q i` and the last `p i`. -/
+/-- The splitting of the basis indices of $`C_i` into the first {lean}`q i` and the last
+{lean}`p i`. -/
 private def splitEquiv (i : ι) : Fin (q i) ⊕ Fin (p i) ≃ Fin (n i) :=
   finSumFinEquiv.trans (finCongr (hn i).symm)
 
@@ -154,14 +166,15 @@ private theorem splitEquiv_symm_cast_natAdd (i : ι) (k : Fin (p i)) :
     (splitEquiv hn i).symm (Fin.cast (hn i).symm (Fin.natAdd (q i) k)) = .inr k := by
   rw [← splitEquiv_inr hn, Equiv.symm_apply_apply]
 
-/-- The family of `Cᵢ` made of the boundaries `d (Dⱼ)` followed by the block `Dᵢ` of `c i`. -/
+/-- The family of $`C_i` made of the boundaries $`d (D_j)` followed by the block $`D_i` of
+{lean}`c i`. -/
 private def minorFamily (i j : ι) (h : p j = q i) : Fin (q i) ⊕ Fin (p i) → C.X i :=
   Sum.elim (fun r ↦ (C.d j i).hom (squareMinorLift c hn i j h r))
     fun k ↦ c i (splitEquiv hn i (.inr k))
 
-/-- The determinant of `minorFamily` with respect to `c i`, with its indices split, is that of the
-square minor: the matrix is block lower triangular with diagonal blocks the minor and the
-identity. -/
+/-- The determinant of {name}`minorFamily` with respect to {lean}`c i`, with its indices split, is
+that of the square minor: the matrix is block lower triangular with diagonal blocks the minor and
+the identity. -/
 private theorem det_minorFamily (i j : ι) (h : p j = q i) :
     ((c i).reindex (splitEquiv hn i).symm).det (minorFamily c hn i j h) =
       (squareMinor c hn i j h).det := by
@@ -180,9 +193,10 @@ private theorem det_minorFamily (i j : ι) (h : p j = q i) :
     · simp [Basis.toMatrix_apply, minorFamily, Finsupp.single_apply, Matrix.one_apply]
   rw [this, Matrix.det_fromBlocks_zero₁₂, Matrix.det_one, mul_one]
 
-/-- The bracket in degree `j` of a boundary basis `b₁` of `Bⱼ = d (Cᵢ)` made of the images of the
-lifts `squareMinorLift c hn j i h₁`, followed by the lifts `squareMinorLift c hn k j h₂` of a basis
-`b₀` of `d (Cⱼ)`, is the determinant of the square minor of `d : Cᵢ → Cⱼ`. -/
+/-- The bracket in degree {lean}`j` of a boundary basis {lean}`b₁` of $`B_j = d (C_i)` made of the
+images of the lifts {lean}`squareMinorLift c hn j i h₁`, followed by the lifts
+{lean}`squareMinorLift c hn k j h₂` of a basis {lean}`b₀` of $`d (C_j)`, is the determinant of the
+square minor of $`d : C_i \to C_j`. -/
 theorem torsionBracket_eq_det_squareMinor {i j k : ι} (hi : cs.prev j = i) (hk : cs.next j = k)
     (hex : C.ExactAt j) {h₁ : p i = q j} {h₂ : p j = q k}
     (b₁ : Basis (Fin (q j)) F (LinearMap.range (C.d i j).hom))
@@ -215,7 +229,8 @@ private theorem basis_minorFamily {i j : ι} {h : p j = q i}
       Submodule.span F (Set.range (minorFamily c hn i j h)) = ⊤ :=
   (Basis.is_basis_iff_det _).2 (by rw [det_minorFamily]; exact hA.isUnit)
 
-/-- When the square minor of `Cⱼ → Cᵢ` is invertible, `minorFamily` is a basis of `Cᵢ`. -/
+/-- When the square minor of $`C_j \to C_i` is invertible, {name}`minorFamily` is a basis of $`C_i`.
+-/
 private def minorBasis {i j : ι} {h : p j = q i} (hA : (squareMinor c hn i j h).det ≠ 0) :
     Basis (Fin (q i) ⊕ Fin (p i)) F (C.X i) :=
   .mk (basis_minorFamily hA).1 (basis_minorFamily hA).2.ge
@@ -224,15 +239,16 @@ private theorem coe_minorBasis {i j : ι} {h : p j = q i} (hA : (squareMinor c h
     ⇑(minorBasis hA) = minorFamily c hn i j h :=
   Basis.coe_mk _ _
 
-/-- The boundaries `d (Dⱼ) ⊆ Cᵢ` are linearly independent. -/
+/-- The boundaries $`d (D_j) \subseteq C_i` are linearly independent. -/
 private theorem linearIndependent_minorFamily_inl {i j : ι} {h : p j = q i}
     (hA : (squareMinor c hn i j h).det ≠ 0) :
     LinearIndependent F fun r ↦ minorFamily c hn i j h (.inl r) := by
   simpa [Function.comp_def, coe_minorBasis] using
     (minorBasis hA).linearIndependent.comp _ Sum.inl_injective
 
-/-- The differential `Cⱼ → Cₖ` of `x` only sees the coordinates of `x` along `Dⱼ` in the basis
-`minorBasis` of `Cⱼ`, which become coordinates along the boundaries `d (Dⱼ) ⊆ Cₖ`. -/
+/-- The differential $`C_j \to C_k` of {lean}`x` only sees the coordinates of {lean}`x` along $`D_j`
+in the basis {name}`minorBasis` of $`C_j`, which become coordinates along the boundaries
+$`d (D_j) \subseteq C_k`. -/
 private theorem d_eq_sum {i j k : ι} {h₁ : p i = q j} (h₂ : p j = q k)
     (hA : (squareMinor c hn j i h₁).det ≠ 0) (x : C.X j) :
     (C.d j k).hom x = ∑ m : Fin (p j), (minorBasis hA).repr x (.inr m) •
@@ -241,9 +257,10 @@ private theorem d_eq_sum {i j k : ι} {h₁ : p i = q j} (h₂ : p j = q k)
   simp [Fintype.sum_sum_type, coe_minorBasis, minorFamily, splitEquiv_inr,
     d_comp_d_apply]
 
-/-- If the square minors of the differentials `Cᵢ → Cⱼ` into and `Cⱼ → Cₖ` out of degree `j` are
-invertible, then `C` is exact at `j`: a cycle has no coordinates along `Dⱼ` in `minorBasis`, so it
-is the boundary of the corresponding combination of the block `Dᵢ`. -/
+/-- If the square minors of the differentials $`C_i \to C_j` into and $`C_j \to C_k` out of degree
+{lean}`j` are invertible, then {lean}`C` is exact at {lean}`j`: a cycle has no coordinates along
+$`D_j` in {name}`minorBasis`, so it is the boundary of the corresponding combination of the block
+$`D_i`. -/
 theorem exactAt_of_det_squareMinor_ne_zero {i j k : ι} (hi : cs.prev j = i) (hk : cs.next j = k)
     {h₁ : p i = q j} {h₂ : p j = q k} (hA₁ : (squareMinor c hn j i h₁).det ≠ 0)
     (hA₂ : (squareMinor c hn k j h₂).det ≠ 0) : C.ExactAt j := by
@@ -256,9 +273,9 @@ theorem exactAt_of_det_squareMinor_ne_zero {i j k : ι} (hi : cs.prev j = i) (hk
   conv_rhs => rw [← (minorBasis hA₁).sum_repr x]
   simp [Fintype.sum_sum_type, h0, coe_minorBasis, minorFamily]
 
-/-- When the square minors of `d : Cⱼ → Cₖ` and of `d : Cᵢ → Cⱼ` are invertible, the images
-`d (Dⱼ)` of the lifts `squareMinorLift c hn k j h₁` form a basis of the boundaries
-`Bₖ = d (Cⱼ)`. -/
+/-- When the square minors of $`d : C_j \to C_k` and of $`d : C_i \to C_j` are invertible, the
+images $`d (D_j)` of the lifts {lean}`squareMinorLift c hn k j h₁` form a basis of the boundaries
+$`B_k = d (C_j)`. -/
 def squareMinorBoundaryBasis {i j k : ι} {h₁ : p j = q k} {h₀ : p i = q j}
     (hA₁ : (squareMinor c hn k j h₁).det ≠ 0) (hA₀ : (squareMinor c hn j i h₀).det ≠ 0) :
     Basis (Fin (q k)) F (LinearMap.range (C.d j k).hom) :=
@@ -272,8 +289,8 @@ def squareMinorBoundaryBasis {i j k : ι} {h₁ : p j = q k} {h₀ : p i = q j}
       rw [this]
       exact Submodule.sum_mem _ fun m _ ↦ Submodule.smul_mem _ _ (Submodule.subset_span ⟨_, rfl⟩)
 
-/-- The vectors of `squareMinorBoundaryBasis` are the images under the differential of the
-lifts `squareMinorLift`. -/
+/-- The vectors of {name}`squareMinorBoundaryBasis` are the images under the differential of the
+lifts {name}`squareMinorLift`. -/
 @[simp]
 theorem coe_squareMinorBoundaryBasis {i j k : ι} {h₁ : p j = q k} {h₀ : p i = q j}
     (hA₁ : (squareMinor c hn k j h₁).det ≠ 0) (hA₀ : (squareMinor c hn j i h₀).det ≠ 0)
@@ -286,15 +303,16 @@ end General
 
 /-! ### Every acyclic complex has a nonvanishing square-minor chart
 
-Conversely to `exactAt_of_det_squareMinor_ne_zero`, the bases of an acyclic complex can be
-reordered so that all square minors are invertible. Write `Bᵢ` for the boundaries in degree `i`.
-Choose in each degree `i` basis vectors `Dᵢ` whose classes form a basis of `Cᵢ ⧸ Bᵢ`. By
-exactness, `d : Cᵢ₊₁ → Cᵢ` is injective on the span of `Dᵢ₊₁`, which is a complement of the cycles,
-so `d (Dᵢ₊₁)` is a basis of `Bᵢ`, and `d (Dᵢ₊₁)` followed by `Dᵢ` is a basis of `Cᵢ`. Moving `Dᵢ`
-to the end of the basis of `Cᵢ` makes this the family whose determinant is the square minor.
+Conversely to {forward}`exactAt_of_det_squareMinor_ne_zero`, the bases of an acyclic complex can be
+reordered so that all square minors are invertible. Write $`B_i` for the boundaries in degree $`i`.
+Choose in each degree $`i` basis vectors $`D_i` whose classes form a basis of $`C_i / B_i`. By
+exactness, $`d : C_{i+1} \to C_i` is injective on the span of $`D_{i+1}`, which is a complement of
+the cycles, so $`d (D_{i+1})` is a basis of $`B_i`, and $`d (D_{i+1})` followed by $`D_i` is a basis
+of $`C_i`. Moving $`D_i` to the end of the basis of $`C_i` makes this the family whose determinant
+is the square minor.
 
-The statement is for a shape in which the differentials go from `i + 1` to `i`, as for chain
-complexes graded by `ℤ` and for two-periodic complexes. -/
+The statement is for a shape in which the differentials go from $`i + 1` to $`i`, as for chain
+complexes graded by $`\mathbb{Z}` and for two-periodic complexes. -/
 
 section Existence
 
@@ -304,9 +322,10 @@ variable {ι : Type*} [Add ι] [One ι] {cs : ComplexShape ι}
 variable (hrel : ∀ i, cs.Rel (i + 1) i) (hC : C.Acyclic) (c : ∀ i, Basis (Fin (n i)) F (C.X i))
 include hrel hC
 
-/-- If the classes of the basis vectors `a'` of `Cᵢ₊₁` form a basis of `Cᵢ₊₁ ⧸ Bᵢ₊₁` and those of
-the basis vectors `a` of `Cᵢ` form a basis of `Cᵢ ⧸ Bᵢ`, then the images under `d` of the first,
-followed by the second, form a basis of `Cᵢ`. -/
+/-- If the classes of the basis vectors {lean}`a'` of $`C_{i+1}` form a basis of
+$`C_{i+1} / B_{i+1}` and those of the basis vectors {lean}`a` of $`C_i` form a basis of
+$`C_i / B_i`, then the images under {name}`d` of the first, followed by the second, form a basis of
+$`C_i`. -/
 private theorem isBasis_sumElim (i : ι) {κ' κ : Type} {a' : κ' → Fin (n (i + 1))}
     {a : κ → Fin (n i)}
     (hli' : LinearIndependent F
@@ -353,11 +372,12 @@ private theorem isBasis_sumElim (i : ι) {κ' κ : Type} {a' : κ' → Fin (n (i
     ext (k | k) <;> simp [b]
   exact hb ▸ ⟨b.linearIndependent, b.span_eq⟩
 
-/-- **Every acyclic complex has a nonvanishing square-minor chart.** Let `C` be an acyclic complex
-of vector spaces, for a shape in which the differentials go from `i + 1` to `i`, with finite
-ordered bases `c i`. Then the bases can be reordered by permutations `σ i`, and split into a first
-block of `q i` vectors followed by a second block of `p i` vectors with `p (i + 1) = q i`, so that
-every square minor of `d : Cᵢ₊₁ → Cᵢ` in the reordered bases is invertible. -/
+/-- *Every acyclic complex has a nonvanishing square-minor chart.* Let {lean}`C` be an acyclic
+complex of vector spaces, for a shape in which the differentials go from $`i + 1` to $`i`, with
+finite ordered bases $`c(i)`. Then the bases can be reordered by permutations $`\sigma i`, and split
+into a first block of $`q(i)` vectors followed by a second block of $`p(i)` vectors with
+$`p(i + 1) = q(i)`, so that every square minor of $`d : C_{i+1} \to C_i` in the reordered bases is
+invertible. -/
 theorem exists_det_squareMinor_reindex_ne_zero :
     ∃ (q p : ι → ℕ) (hn : ∀ i, n i = q i + p i) (hpq : ∀ i, p (i + 1) = q i)
       (σ : ∀ i, Equiv.Perm (Fin (n i))),
@@ -399,20 +419,21 @@ theorem exists_det_squareMinor_reindex_ne_zero :
 
 end Existence
 
-/-! ### Chain complexes graded by `ℤ` -/
+/-! ### Chain complexes graded by $`\mathbb{Z}` -/
 
 variable {C : ChainComplex (ModuleCat F) ℤ} {n q p : ℤ → ℕ}
   (c : ∀ i, Basis (Fin (n i)) F (C.X i)) (hn : ∀ i, n i = q i + p i)
   (hpq : ∀ j, p (j + 1) = q j)
 
-/-- The square minor of the differential `d : Cⱼ₊₁ → Cⱼ` in the bases `c (j + 1)` and `c j`, each
-split by `hn` into a first block `E` of `q` vectors followed by a second block `D` of `p` vectors:
-its entry at `(r, k)` is the coordinate along the `r`-th vector of `Eⱼ` of the image under `d` of
-the `k`-th vector of `Dⱼ₊₁`. It is square because `p (j + 1) = q j`. -/
+/-- The square minor of the differential $`d : C_{j+1} \to C_j` in the bases {lean}`c (j + 1)` and
+{lean}`c j`, each split by {lean}`hn` into a first block $`E` of {lean}`q` vectors followed by a
+second block $`D` of {lean}`p` vectors: its entry at $`(r, k)` is the coordinate along the $`r`-th
+vector of $`E_j` of the image under {name}`d` of the $`k`-th vector of $`D_{j+1}`. It is square
+because {lean}`p (j + 1) = q j`. -/
 def torsionMinor (j : ℤ) : Matrix (Fin (q j)) (Fin (q j)) F :=
   squareMinor c hn j (j + 1) (hpq j)
 
-/-- The entries of the square minor `torsionMinor c hn hpq j`. -/
+/-- The entries of the square minor {lean}`torsionMinor c hn hpq j`. -/
 @[simp]
 theorem torsionMinor_apply (j : ℤ) (r k : Fin (q j)) :
     torsionMinor c hn hpq j r k = (c j).repr ((C.d (j + 1) j).hom (c (j + 1)
@@ -420,8 +441,8 @@ theorem torsionMinor_apply (j : ℤ) (r k : Fin (q j)) :
       (Fin.cast (hn j).symm (Fin.castAdd (p j) r)) :=
   squareMinor_apply ..
 
-/-- The square minor `torsionMinor c hn hpq j` is the square minor `squareMinor` of the
-differential `Cⱼ₊₁ → Cⱼ`. -/
+/-- The square minor {lean}`torsionMinor c hn hpq j` is the square minor {name}`squareMinor` of the
+differential $`C_{j+1} \to C_j`. -/
 theorem torsionMinor_eq_squareMinor (j : ℤ) :
     torsionMinor c hn hpq j = squareMinor c hn j (j + 1) (hpq j) := by
   rw [torsionMinor]
@@ -431,16 +452,18 @@ variable {c hn hpq}
 variable (hA : ∀ j, (torsionMinor c hn hpq j).det ≠ 0)
 include hA
 
-/-- A complex whose square minors `torsionMinor c hn hpq j` are all invertible is acyclic. -/
+/-- A complex whose square minors {lean}`torsionMinor c hn hpq` at $`j` are all invertible is
+acyclic. -/
 theorem acyclic_of_det_torsionMinor_ne_zero : C.Acyclic := fun i ↦ by
   simp only [torsionMinor_eq_squareMinor] at hA
   simpa using exactAt_of_det_squareMinor_ne_zero (c := c) (hn := hn) (j := i - 1 + 1)
     (by simp) (by simp) (hA (i - 1 + 1)) (hA (i - 1))
 
 omit hA in
-/-- **Acyclicity through square minors.** A `ℤ`-graded complex with finite ordered bases `c i` is
-acyclic exactly when, after reordering the bases by permutations `σ i` and splitting them into
-blocks of `q i` and `p i` vectors with `p (j + 1) = q j`, every square minor is invertible. -/
+/-- *Acyclicity through square minors.* A $`\mathbb{Z}`-graded complex with finite ordered bases
+$`c(i)` is acyclic exactly when, after reordering the bases by permutations $`\sigma i` and
+splitting them into blocks of $`q(i)` and $`p(i)` vectors with $`p(j + 1) = q(j)`, every square
+minor is invertible. -/
 theorem acyclic_iff_exists_det_torsionMinor_ne_zero (c : ∀ i, Basis (Fin (n i)) F (C.X i)) :
     C.Acyclic ↔ ∃ (q p : ℤ → ℕ) (hn : ∀ i, n i = q i + p i) (hpq : ∀ j, p (j + 1) = q j)
       (σ : ∀ i, Equiv.Perm (Fin (n i))),
@@ -448,11 +471,13 @@ theorem acyclic_iff_exists_det_torsionMinor_ne_zero (c : ∀ i, Basis (Fin (n i)
   ⟨fun hC ↦ exists_det_squareMinor_reindex_ne_zero (fun _ ↦ rfl) hC c,
     fun ⟨_, _, _, _, _, hA⟩ ↦ acyclic_of_det_torsionMinor_ne_zero hA⟩
 
-/-- **The square-minor formula.** Let `C` be a bounded complex with bases `c i`, each split by
-`hn` into a first block `Eᵢ` of `q i` vectors followed by a second block `Dᵢ` of `p i` vectors,
-with `p (j + 1) = q j`. If every square minor `Aⱼ = torsionMinor c hn hpq j` of the differential
-`Cⱼ₊₁ → Cⱼ` is invertible, then the torsion of `C` is `∏ⱼ det (Aⱼ) ^ ((-1) ^ (j + 1))`; the
-complex is then acyclic by `acyclic_of_det_torsionMinor_ne_zero`, so this product is nonzero. -/
+/-- *The square-minor formula.* Let {lean}`C` be a bounded complex with bases $`c(i)`, each split by
+{lean}`hn` into a first block $`E_i` of $`q(i)` vectors followed by a second block $`D_i` of $`p(i)`
+vectors, with $`p(j + 1) = q(j)`. If every square minor $`A_j` (the value of
+{lean}`torsionMinor c hn hpq` at $`j`) of the differential $`C_{j+1} \to C_j` is invertible,
+then the torsion of {lean}`C` is
+$`\prod_j \det(A_j)^{(-1)^{j+1}}`; the complex is then acyclic by
+{name}`acyclic_of_det_torsionMinor_ne_zero`, so this product is nonzero. -/
 theorem reidemeisterTorsion_eq_finprod_det_torsionMinor (hfin : {i | n i ≠ 0}.Finite) :
     C.reidemeisterTorsion c =
       ∏ᶠ j : ℤ, (torsionMinor c hn hpq j).det ^ ((j + 1).negOnePow : ℤ) := by

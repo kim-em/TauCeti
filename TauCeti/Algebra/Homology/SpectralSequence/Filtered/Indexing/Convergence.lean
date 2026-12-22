@@ -10,46 +10,49 @@ public import TauCeti.Algebra.Homology.SpectralSequence.Filtered.BoundedBelow
 public import TauCeti.Algebra.Homology.SpectralSequence.Filtered.Indexing
 -- The classical-indexing spectral sequences are by definition reindexings of the native one.
 import all TauCeti.Algebra.Homology.SpectralSequence.Filtered.Indexing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classical convergence of filtered complexes in the classical indexings
 
 Without any stabilization of the pages, Weibel's Classical Convergence Theorem 5.5.1(2) for the
 spectral sequence of a filtered complex of modules
-(`CochainComplex.filtrationStrongConvergenceOfBoundedBelow`) passes to the classical indexings of
-`TauCeti.Algebra.Homology.SpectralSequence.Filtered.Indexing` through the reindexing of
-convergence structures (`CategoryTheory.SpectralSequence.StrongConvergence.reindex`). If in each
-degree some stage vanishes and every element lies in some stage, the homological spectral sequence
-of an increasing filtration converges strongly to the homology of the complex
-(`CochainComplex.homologicalFiltrationStrongConvergenceOfBoundedBelow`), and the spectral sequence
-of a decreasing filtration converges strongly to the cohomology of the complex
-(`CochainComplex.decreasingFiltrationStrongConvergenceOfBoundedAbove`), with no upper or lower
-bound on the filtration respectively.
+({name}`CochainComplex.filtrationStrongConvergenceOfBoundedBelow`) passes to the classical indexings
+of {module}`TauCeti.Algebra.Homology.SpectralSequence.Filtered.Indexing` through the reindexing of
+convergence structures ({name}`CategoryTheory.SpectralSequence.StrongConvergence.reindex`). If in
+each degree some stage vanishes and every element lies in some stage, the homological spectral
+sequence of an increasing filtration converges strongly to the homology of the complex
+({forward}`CochainComplex.homologicalFiltrationStrongConvergenceOfBoundedBelow`), and the spectral
+sequence of a decreasing filtration converges strongly to the cohomology of the complex
+({forward}`CochainComplex.decreasingFiltrationStrongConvergenceOfBoundedAbove`), with no upper or
+lower bound on the filtration respectively.
 
 The limit pages are identified with the graded pieces under weaker hypotheses, those of a
-classical convergence bound (`CochainComplex.hasClassicalConvergenceBound_spectralObject`): a
+classical convergence bound ({name}`CochainComplex.hasClassicalConvergenceBound_spectralObject`): a
 stage vanishing in the next degree and exhaustion in the previous degree. This gives
-`E^∞_{p,q} ≅ F_p H_{p+q} / F_{p-1} H_{p+q}`
-(`CochainComplex.homologicalFiltrationSpectralSequenceLimitPageIsoGraded`) and
-`E_∞^{p,q} ≅ F^p H^{p+q} / F^{p+1} H^{p+q}`
-(`CochainComplex.decreasingFiltrationSpectralSequenceLimitPageIsoGraded`).
+$`E^{\infty}_{p,q} \cong F_p H_{p+q} / F_{p-1} H_{p+q}`
+({forward}`CochainComplex.homologicalFiltrationSpectralSequenceLimitPageIsoGraded`) and
+$`E_{\infty}^{p,q} \cong F^p H^{p+q} / F^{p+1} H^{p+q}`
+({forward}`CochainComplex.decreasingFiltrationSpectralSequenceLimitPageIsoGraded`).
 
-Both identifications are natural in maps of filtered complexes: a morphism `f : K ⟶ L` sending each
-stage of the filtration of `K` into the corresponding stage of the filtration of `L` induces a map
-of limit pages, which they carry to the map that `f` induces on the graded pieces of the
-(co)homology
-(`CochainComplex.homologicalFiltrationSpectralSequenceLimitPageIsoGraded_hom_naturality`,
-`CochainComplex.decreasingFiltrationSpectralSequenceLimitPageIsoGraded_hom_naturality`). This
-follows from the naturality of classical convergence in the native indexing
-(`limitPageMap_comp_weakConvergenceOfHasClassicalConvergenceBound_comparison_hom` in the namespace
-`CategoryTheory.Abelian.SpectralObject`) through the reindexing
-(`CategoryTheory.SpectralSequence.WeakConvergence.limitPageMap_comp_reindex_comparison_hom`) and
-of the passage from the graded pieces to the cokernels
-(`CategoryTheory.Abelian.SpectralObject.EInftyIsoGr_inv_comp_EInftyIsoCokernel_hom_naturality`).
+Both identifications are natural in maps of filtered complexes: a morphism
+$`f : K \longrightarrow L` sending each stage of the filtration of $`K` into the corresponding stage
+of the filtration of $`L` induces a map of limit pages, which they carry to the map that $`f`
+induces on the graded pieces of the (co)homology
+({forward}`CochainComplex.homologicalFiltrationSpectralSequenceLimitPageIsoGraded_hom_naturality`,
+{forward}`CochainComplex.decreasingFiltrationSpectralSequenceLimitPageIsoGraded_hom_naturality`).
+This follows from the naturality of classical convergence in the native indexing
+({name (full := CategoryTheory.Abelian.SpectralObject.limitPageMap_comp_weakConvergenceOfHasClassicalConvergenceBound_comparison_hom)}`limitPageMap_comp_weakConvergenceOfHasClassicalConvergenceBound_comparison_hom`
+in the namespace {name}`CategoryTheory.Abelian.SpectralObject`) through the reindexing
+({name}`CategoryTheory.SpectralSequence.WeakConvergence.limitPageMap_comp_reindex_comparison_hom`)
+and of the passage from the graded pieces to the cokernels
+({name}`CategoryTheory.Abelian.SpectralObject.EInftyIsoGr_inv_comp_EInftyIsoCokernel_hom_naturality`).
 
 ## References
 
-* C. A. Weibel, *An introduction to homological algebra*, Cambridge Studies in Advanced
+* C. A. Weibel, _An introduction to homological algebra_, Cambridge Studies in Advanced
   Mathematics 38, Cambridge University Press, 1994, Theorem 5.5.1.
 -/
 
@@ -63,18 +66,18 @@ universe v
 
 variable {R : Type*} [Ring R] {K : CochainComplex (ModuleCat.{v} R) ℤ}
 
-/-- **Weibel's Classical Convergence Theorem 5.5.1(2) in homological indexing.** Let `F` be an
-increasing filtration of a complex of modules, read as a chain complex with `K^{-m} = C_m`.
-Suppose that for every cohomological degree `n` in `I` some stage `F_s` vanishes in degrees `n` and
-`n + 1`, and that every element of `K^{n-1}` and of `K^n` lies in some stage. Then the homological
-spectral sequence of `F` converges strongly, in the degrees of `I`, to the cohomology of `K`
-(`CochainComplex.filtrationAbutmentIso`) filtered by the images of the cohomology of the stages.
-The bidegree assignment is that of the native positions read through
-`CochainComplex.homologicalFiltrationBidegreeEquiv`: the object at `(p, q)` has total degree
-`-(p + q)` and filtration degree `1 - 2p - q`, and the graded piece of the abutment there is
-`F_p H_{p+q} / F_{p-1} H_{p+q}`
-(`CochainComplex.homologicalFiltrationSpectralSequenceLimitPageIsoGraded`). No upper bound on the
-filtration is assumed, and the lower bound may depend on the degree. -/
+/-- *Weibel's Classical Convergence Theorem 5.5.1(2) in homological indexing.* Let {lean}`F` be an
+increasing filtration of a complex of modules, read as a chain complex with $`K^{-m} = C_m`. Suppose
+that for every cohomological degree $`n` in {lean}`I` some stage $`F_s` vanishes in degrees $`n` and
+$`n + 1`, and that every element of $`K^{n-1}` and of $`K^n` lies in some stage. Then the
+homological spectral sequence of {lean}`F` converges strongly, in the degrees of {lean}`I`, to the
+cohomology of {lean}`K` ({name}`CochainComplex.filtrationAbutmentIso`) filtered by the images of the
+cohomology of the stages. The bidegree assignment is that of the native positions read through
+{name}`CochainComplex.homologicalFiltrationBidegreeEquiv`: the object at $`(p, q)` has total degree
+$`-(p + q)` and filtration degree $`1 - 2p - q`, and the graded piece of the abutment there is
+$`F_p H_{p+q} / F_{p-1} H_{p+q}`
+({forward}`CochainComplex.homologicalFiltrationSpectralSequenceLimitPageIsoGraded`). No upper bound
+on the filtration is assumed, and the lower bound may depend on the degree. -/
 noncomputable def homologicalFiltrationStrongConvergenceOfBoundedBelow (F : ℤ → Subobject K)
     (hF : Monotone F) (I : Set ℤ)
     (hs : ∀ n ∈ I, ∃ s, IsZero ((F s : CochainComplex (ModuleCat.{v} R) ℤ).X n) ∧
@@ -89,11 +92,11 @@ noncomputable def homologicalFiltrationStrongConvergenceOfBoundedBelow (F : ℤ 
   (filtrationStrongConvergenceOfBoundedBelow F hF I hs hex hex').reindex 1
     homologicalFiltrationBidegreeEquiv homologicalFiltrationBidegreeEquiv_rel_iff (by lia)
 
-/-- **The limit page of the homological spectral sequence of a filtration bounded below.** Let `F`
-be an increasing filtration of a complex of modules, read as a chain complex with `K^{-m} = C_m`.
-Suppose that some stage `F_s` vanishes in degree `-(p + q) + 1`, and that every element of
-`K^{-(p+q)-1}` lies in some stage. Then the limit page at `(p, q)` is the graded piece
-`F_p H_{p+q} / F_{p-1} H_{p+q}` of the induced filtration of `H_{p+q}(K)`. -/
+/-- *The limit page of the homological spectral sequence of a filtration bounded below.* Let
+{lean}`F` be an increasing filtration of a complex of modules, read as a chain complex with
+$`K^{-m} = C_m`. Suppose that some stage $`F_s` vanishes in degree $`-(p + q) + 1`, and that every
+element of $`K^{-(p+q)-1}` lies in some stage. Then the limit page at $`(p, q)` is the graded piece
+$`F_p H_{p+q} / F_{p-1} H_{p+q}` of the induced filtration of $`H_{p+q}(K)`. -/
 noncomputable def homologicalFiltrationSpectralSequenceLimitPageIsoGraded (F : ℤ → Subobject K)
     (hF : Monotone F) (p q : ℤ)
     (hs : ∃ s, IsZero ((F s : CochainComplex (ModuleCat.{v} R) ℤ).X (-(p + q) + 1)))
@@ -121,29 +124,32 @@ noncomputable def homologicalFiltrationSpectralSequenceLimitPageIsoGraded (F : �
     eqToIso (by rw [show -(p + q) - (1 - 2 * p - q) = p - 1 by lia]) ≪≫
     (spectralObject (filtrationFunctor F hF)).EInftyIsoCokernel (p - 1) (-(p + q))
 
-/-- A stage of `F` vanishing in degree `n` is a stage of `F ∘ Neg.neg` vanishing there. -/
+/-- A stage of {lean}`F` vanishing in degree {lean}`n` is a stage of {lean}`F ∘ Neg.neg` vanishing
+there. -/
 private lemma isZero_X_comp_neg {F : ℤ → Subobject K} {s n : ℤ}
     (h : IsZero ((F s : CochainComplex (ModuleCat.{v} R) ℤ).X n)) :
     IsZero (((F ∘ Neg.neg) (-s) : CochainComplex (ModuleCat.{v} R) ℤ).X n) := by
   rwa [Function.comp_apply, neg_neg]
 
-/-- Exhaustion of `K^m` by the stages of `F` is exhaustion by the stages of `F ∘ Neg.neg`. -/
+/-- Exhaustion of $`K^m` by the stages of {lean}`F` is exhaustion by the stages of
+{lean}`F ∘ Neg.neg`. -/
 private lemma exists_mem_range_comp_neg {F : ℤ → Subobject K} {m : ℤ}
     (hex : ∀ x : K.X m, ∃ i, x ∈ LinearMap.range ((F i).arrow.f m).hom) (x : K.X m) :
     ∃ i, x ∈ LinearMap.range (((F ∘ Neg.neg) i).arrow.f m).hom := by
   obtain ⟨i, h⟩ := hex x
   exact ⟨-i, by rwa [Function.comp_apply, neg_neg]⟩
 
-/-- **Weibel's Classical Convergence Theorem 5.5.1(2) for a decreasing filtration.** Let `F` be a
-decreasing filtration of a complex of modules. Suppose that for every degree `n` in `I` some stage
-`F^s` vanishes in degrees `n` and `n + 1`, and that every element of `K^{n-1}` and of `K^n` lies in
-some stage. Then the spectral sequence of `F` converges strongly, in the degrees of `I`, to the
-cohomology of `K` filtered by the images of the cohomology of the stages. The bidegree assignment is
-that of the native positions read through `CochainComplex.decreasingFiltrationBidegreeEquiv`: the
-object at `(p, q)` has total degree `p + q` and filtration degree `2p + q + 1`, and the graded piece
-of the abutment there is `F^p H^{p+q} / F^{p+1} H^{p+q}`
-(`CochainComplex.decreasingFiltrationSpectralSequenceLimitPageIsoGraded`). No lower bound on the
-filtration is assumed, and the vanishing stage may depend on the degree. -/
+/-- *Weibel's Classical Convergence Theorem 5.5.1(2) for a decreasing filtration.* Let {lean}`F` be
+a decreasing filtration of a complex of modules. Suppose that for every degree $`n` in {lean}`I`
+some stage $`F^s` vanishes in degrees $`n` and $`n + 1`, and that every element of $`K^{n-1}` and of
+$`K^n` lies in some stage. Then the spectral sequence of {lean}`F` converges strongly, in the
+degrees of {lean}`I`, to the cohomology of {lean}`K` filtered by the images of the cohomology of the
+stages. The bidegree assignment is that of the native positions read through
+{name}`CochainComplex.decreasingFiltrationBidegreeEquiv`: the object at $`(p, q)` has total degree
+$`p + q` and filtration degree $`2p + q + 1`, and the graded piece of the abutment there is
+$`F^p H^{p+q} / F^{p+1} H^{p+q}`
+({forward}`CochainComplex.decreasingFiltrationSpectralSequenceLimitPageIsoGraded`). No lower bound
+on the filtration is assumed, and the vanishing stage may depend on the degree. -/
 noncomputable def decreasingFiltrationStrongConvergenceOfBoundedAbove (F : ℤ → Subobject K)
     (hF : Antitone F) (I : Set ℤ)
     (hs : ∀ n ∈ I, ∃ s, IsZero ((F s : CochainComplex (ModuleCat.{v} R) ℤ).X n) ∧
@@ -163,11 +169,11 @@ noncomputable def decreasingFiltrationStrongConvergenceOfBoundedAbove (F : ℤ �
       (fun n hn ↦ exists_mem_range_comp_neg (hex' n hn))).reindex 1
     decreasingFiltrationBidegreeEquiv decreasingFiltrationBidegreeEquiv_rel_iff (by lia)
 
-/-- **The limit page of the spectral sequence of a decreasing filtration bounded above.** Let `F` be
-a decreasing filtration of a complex of modules. Suppose that some stage `F^s` vanishes in degree
-`p + q + 1`, and that every element of `K^{p+q-1}` lies in some stage. Then the limit page at
-`(p, q)` is the graded piece `F^p H^{p+q} / F^{p+1} H^{p+q}` of the induced filtration of
-`H^{p+q}(K)`. -/
+/-- *The limit page of the spectral sequence of a decreasing filtration bounded above.* Let
+{lean}`F` be a decreasing filtration of a complex of modules. Suppose that some stage $`F^s`
+vanishes in degree $`p + q + 1`, and that every element of $`K^{p+q-1}` lies in some stage. Then the
+limit page at $`(p, q)` is the graded piece $`F^p H^{p+q} / F^{p+1} H^{p+q}` of the induced
+filtration of $`H^{p+q}(K)`. -/
 noncomputable def decreasingFiltrationSpectralSequenceLimitPageIsoGraded (F : ℤ → Subobject K)
     (hF : Antitone F) (p q : ℤ)
     (hs : ∃ s, IsZero ((F s : CochainComplex (ModuleCat.{v} R) ℤ).X (p + q + 1)))
@@ -205,11 +211,11 @@ section Naturality
 
 variable {L : CochainComplex (ModuleCat.{v} R) ℤ}
 
-/-- Both limit-page identifications of this file are the comparison of the classical convergence
-of the spectral object of a filtration in a single total degree `n`, reindexed along a bijection
-`e` of the positions, followed by the passage from the graded piece `gr^m H^n` to the cokernel
-`F_{k+1} H^n / F_k H^n`. Such a composite intertwines the map of limit pages induced by a morphism
-`f` of filtered complexes with the map of graded pieces induced by `f`. -/
+/-- Both limit-page identifications of this file are the comparison of the classical convergence of
+the spectral object of a filtration in a single total degree {lean}`n`, reindexed along a bijection
+{lean}`e` of the positions, followed by the passage from the graded piece $`gr^m H^n` to the
+cokernel $`F_{k+1} H^n / F_k H^n`. Such a composite intertwines the map of limit pages induced by a
+morphism {lean}`f` of filtered complexes with the map of graded pieces induced by {lean}`f`. -/
 private lemma reindexMap_limitPageMap_comp_comparison_trans_hom {c' : ℤ → ComplexShape (ℤ × ℤ)}
     {F : ℤ → Subobject K} {hF : Monotone F} {G : ℤ → Subobject L} {hG : Monotone G} (f : K ⟶ L)
     (hf : ∀ p, (G p).Factors ((F p).arrow ≫ f)) (e : ℤ × ℤ ≃ ℤ × ℤ)
@@ -257,12 +263,13 @@ private lemma reindexMap_limitPageMap_comp_comparison_trans_hom {c' : ℤ → Co
   exact Abelian.SpectralObject.EInftyIsoGr_inv_comp_EInftyIsoCokernel_hom_naturality
     (spectralObjectMap (filtrationFunctorMap hF hG f hf)) _ _
 
-/-- **The limit page of the homological spectral sequence is natural.** Let `f : K ⟶ L` send each
-stage `F_p` of an increasing filtration of `K` into the stage `G_p` of an increasing filtration of
-`L`. The identifications `E^∞_{p,q} ≅ F_p H_{p+q} / F_{p-1} H_{p+q}` of the limit pages
-(`CochainComplex.homologicalFiltrationSpectralSequenceLimitPageIsoGraded`) carry the map of limit
-pages induced by `f` to the map of graded pieces of the homology induced by `f`
-(`CategoryTheory.Abelian.SpectralObject.abutmentGradedMap`). -/
+/-- *The limit page of the homological spectral sequence is natural.* Let $`f : K \longrightarrow L`
+send each stage $`F_p` of an increasing filtration of {lean}`K` into the stage $`G_p` of an
+increasing filtration of {lean}`L`. The identifications
+$`E^{\infty}_{p,q} \cong F_p H_{p+q} / F_{p-1} H_{p+q}` of the limit pages
+({name}`CochainComplex.homologicalFiltrationSpectralSequenceLimitPageIsoGraded`) carry the map of
+limit pages induced by {lean}`f` to the map of graded pieces of the homology induced by {lean}`f`
+({name}`CategoryTheory.Abelian.SpectralObject.abutmentGradedMap`). -/
 @[reassoc]
 theorem homologicalFiltrationSpectralSequenceLimitPageIsoGraded_hom_naturality
     {F : ℤ → Subobject K} {hF : Monotone F} {G : ℤ → Subobject L} {hG : Monotone G} (f : K ⟶ L)
@@ -291,12 +298,13 @@ theorem homologicalFiltrationSpectralSequenceLimitPageIsoGraded_hom_naturality
       ht hexG⟩)
     (by simp only [homologicalFiltrationBidegreeEquiv_apply, Set.mem_singleton_iff]; lia)
 
-/-- **The limit page of the spectral sequence of a decreasing filtration is natural.** Let
-`f : K ⟶ L` send each stage `F^p` of a decreasing filtration of `K` into the stage `G^p` of a
-decreasing filtration of `L`. The identifications `E_∞^{p,q} ≅ F^p H^{p+q} / F^{p+1} H^{p+q}` of the
-limit pages (`CochainComplex.decreasingFiltrationSpectralSequenceLimitPageIsoGraded`) carry the map
-of limit pages induced by `f` to the map of graded pieces of the cohomology induced by `f`
-(`CategoryTheory.Abelian.SpectralObject.abutmentGradedMap`). -/
+/-- *The limit page of the spectral sequence of a decreasing filtration is natural.* Let
+$`f : K \longrightarrow L` send each stage $`F^p` of a decreasing filtration of {lean}`K` into the
+stage $`G^p` of a decreasing filtration of {lean}`L`. The identifications
+$`E_{\infty}^{p,q} \cong F^p H^{p+q} / F^{p+1} H^{p+q}` of the limit pages
+({name}`CochainComplex.decreasingFiltrationSpectralSequenceLimitPageIsoGraded`) carry the map of
+limit pages induced by {lean}`f` to the map of graded pieces of the cohomology induced by {lean}`f`
+({name}`CategoryTheory.Abelian.SpectralObject.abutmentGradedMap`). -/
 @[reassoc]
 theorem decreasingFiltrationSpectralSequenceLimitPageIsoGraded_hom_naturality
     {F : ℤ → Subobject K} {hF : Antitone F} {G : ℤ → Subobject L} {hG : Antitone G} (f : K ⟶ L)

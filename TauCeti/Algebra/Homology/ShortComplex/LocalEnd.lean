@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 public import Mathlib.RingTheory.LocalRing.Basic
 import TauCeti.CategoryTheory.Preadditive.Radical.Minimal
 
+set_option doc.verso true
+
 /-!
 # Non-split exact sequences with a local endomorphism ring
 
@@ -25,7 +27,7 @@ endomorphism by the short five lemma.
 
 ## References
 
-* M. Auslander, I. Reiten, S. Smalø, *Representation Theory of Artin Algebras*, V.1.
+* M. Auslander, I. Reiten, S. Smalø, _Representation Theory of Artin Algebras_, V.1.
 -/
 
 public section

@@ -11,32 +11,39 @@ public import TauCeti.Algebra.Homology.Monoidal.Tensor.Differential
 public import TauCeti.Algebra.Homology.Monoidal.Tensor.Symmetry
 public import TauCeti.CategoryTheory.Monoidal.Linear
 public import TauCeti.CategoryTheory.Monoidal.Preadditive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tensor product of cochains
 
-Let `C` be a preadditive monoidal category, let `A` and `B` be chain complexes in `C` indexed by
-`ℕ` such that the tensor product `A ⊗ B` exists, and let `μ : M ⊗ N ⟶ P` be a pairing of
-coefficient objects.
-Cochains `φ : A_p ⟶ M` and `ψ : B_q ⟶ N` have a tensor product `(A ⊗ B)_n ⟶ P`, which on the
-summand `A_p ⊗ B_q` is `φ ⊗ ψ` followed by `μ` and vanishes on every other summand.  Since the
-differential of `A ⊗ B` carries the Koszul signs, it satisfies the Leibniz rule
-`(φ ⊗ ψ) ∘ d = (φ ∘ d) ⊗ ψ + (-1)^p φ ⊗ (ψ ∘ d)`.
+Let $`C` be a preadditive monoidal category, let $`A` and $`B` be chain complexes in $`C` indexed by
+$`\mathbb{N}` such that the tensor product $`A \otimes B` exists, and let
+$`\mu : M \otimes N \longrightarrow P` be a pairing of coefficient objects. Cochains
+$`\varphi : A_p \longrightarrow M` and $`\psi : B_q \longrightarrow N` have a tensor product
+$`(A \otimes B)_n \longrightarrow P`, which on the summand $`A_p \otimes B_q` is
+$`\varphi \otimes \psi` followed by $`\mu` and vanishes on every other summand. Since the
+differential of $`A \otimes B` carries the Koszul signs, it satisfies the Leibniz rule
+$`(\varphi \otimes \psi) \circ d = (\varphi \circ d) \otimes \psi + (-1)^p \varphi \otimes (\psi \circ d)`.
 
 This is the common chain-level ingredient of the cup product of cochains
-(`TauCeti.ChainComplex.cupCochain`) and of the cap product of chains and cochains
-(`TauCeti.ChainComplex.capChain`), both of which precompose it with a diagonal `E ⟶ A ⊗ B`.
+({name (scope := "TauCeti.Algebra.Homology.Monoidal.Cup")}`TauCeti.ChainComplex.cupCochain`) and of
+the cap product of chains and cochains
+({name (scope := "TauCeti.Algebra.Homology.Monoidal.Cap.Basic")}`TauCeti.ChainComplex.capChain`),
+both of which precompose it with a diagonal $`E \longrightarrow A \otimes B`.
 
 ## Main definitions and results
 
-* `TauCeti.ChainComplex.tensorCochain`: the morphism `(A ⊗ B)_n ⟶ P` given on the summand
-  `A_p ⊗ B_q` by `φ ⊗ ψ` and `μ`.
-* `TauCeti.ChainComplex.d_comp_tensorCochain`: its Leibniz rule.
-* `TauCeti.ChainComplex.tensorHom_f_comp_tensorCochain`: its naturality in the complexes.
-* `TauCeti.ChainComplex.tensorCochain_comp`, `TauCeti.ChainComplex.tensorCochain_whiskerLeft_comp`
-  and `TauCeti.ChainComplex.tensorCochain_whiskerRight_comp`: changing the pairing.
-* `ChainComplex.tensorBraiding_hom_f_comp_tensorCochain`: signed interchange of the tensor product
-  of cochains in a braided category.
+* {forward}`TauCeti.ChainComplex.tensorCochain`: the morphism $`(A \otimes B)_n \longrightarrow P`
+  given on the summand $`A_p \otimes B_q` by $`\varphi \otimes \psi` and $`\mu`.
+* {forward}`TauCeti.ChainComplex.d_comp_tensorCochain`: its Leibniz rule.
+* {forward}`TauCeti.ChainComplex.tensorHom_f_comp_tensorCochain`: its naturality in the complexes.
+* {forward}`TauCeti.ChainComplex.tensorCochain_comp`,
+  {forward}`TauCeti.ChainComplex.tensorCochain_whiskerLeft_comp` and
+  {forward}`TauCeti.ChainComplex.tensorCochain_whiskerRight_comp`: changing the pairing.
+* {forward}`ChainComplex.tensorBraiding_hom_f_comp_tensorCochain`: signed interchange of the tensor
+  product of cochains in a braided category.
 -/
 
 public section
@@ -55,7 +62,8 @@ section ZeroMorphisms
 
 variable [HasZeroMorphisms C] {A : ChainComplex C ℕ} {M : C}
 
-/-- A morphism `A_p ⟶ M` as a family of morphisms `A_i ⟶ M` in all degrees, zero away from `p`. -/
+/-- A morphism $`A_p \longrightarrow M` as a family of morphisms $`A_i \longrightarrow M` in all
+degrees, zero away from {lean}`p`. -/
 private def extendCochain {p : ℕ} (φ : A.X p ⟶ M) (i : ℕ) : A.X i ⟶ M :=
   if h : i = p then (A.XIsoOfEq h).hom ≫ φ else 0
 
@@ -66,7 +74,8 @@ private lemma extendCochain_of_ne {p i : ℕ} (φ : A.X p ⟶ M) (h : i ≠ p) :
     extendCochain φ i = 0 :=
   dite_eq_right h
 
-/-- Extending `φ ∘ d` by zero is precomposing the extension of `φ` with the differential. -/
+/-- Extending $`\varphi \circ d` by zero is precomposing the extension of {lean}`φ` with the
+differential. -/
 private lemma extendCochain_d_comp {p : ℕ} (φ : A.X p ⟶ M) (i : ℕ) :
     extendCochain (A.d (p + 1) p ≫ φ) (i + 1) = A.d (i + 1) i ≫ extendCochain φ i := by
   by_cases h : i = p
@@ -98,7 +107,7 @@ section Preadditive
 
 variable [Preadditive C] {A : ChainComplex C ℕ} {M : C}
 
-/-- The sign `(-1)^i` on the extension of a cochain of degree `p` is `(-1)^p`. -/
+/-- The sign $`(-1)^i` on the extension of a cochain of degree {lean}`p` is $`(-1)^p`. -/
 private lemma zsmul_extendCochain {p : ℕ} (φ : A.X p ⟶ M) (i : ℕ) :
     ((-1 : ℤ) ^ i) • extendCochain φ i = ((-1 : ℤ) ^ p) • extendCochain φ i := by
   by_cases h : i = p
@@ -129,11 +138,12 @@ section Tensor
 variable [Preadditive C] [MonoidalCategory C] [MonoidalPreadditive C] {A B : ChainComplex C ℕ}
   [A.HasTensor B] {M N P : C} (μ : M ⊗ N ⟶ P)
 
-/-- **The tensor product of cochains**: for cochains `φ : A_p ⟶ M` and `ψ : B_q ⟶ N`, the morphism
-`(A ⊗ B)_n ⟶ P` which on the summand `A_p ⊗ B_q` is `φ ⊗ ψ` followed by the pairing `μ`
-(`TauCeti.ChainComplex.ιTensorObj_tensorCochain`) and vanishes on every other summand
-(`TauCeti.ChainComplex.ιTensorObj_tensorCochain_of_ne_left` and
-`TauCeti.ChainComplex.ιTensorObj_tensorCochain_of_ne_right`). -/
+/-- *The tensor product of cochains*: for cochains $`\varphi : A_p \longrightarrow M` and
+$`\psi : B_q \longrightarrow N`, the morphism $`(A \otimes B)_n \longrightarrow P` which on the
+summand $`A_p \otimes B_q` is $`\varphi \otimes \psi` followed by the pairing {lean}`μ`
+({forward}`TauCeti.ChainComplex.ιTensorObj_tensorCochain`) and vanishes on every other summand
+({forward}`TauCeti.ChainComplex.ιTensorObj_tensorCochain_of_ne_left` and
+{forward}`TauCeti.ChainComplex.ιTensorObj_tensorCochain_of_ne_right`). -/
 def tensorCochain {p q : ℕ} (φ : A.X p ⟶ M) (ψ : B.X q ⟶ N) (n : ℕ) :
     (HomologicalComplex.tensorObj A B).X n ⟶ P :=
   mapBifunctorDesc fun i j _ ↦ (extendCochain φ i ⊗ₘ extendCochain ψ j) ≫ μ
@@ -145,16 +155,17 @@ private lemma ιTensorObj_tensorCochain_extend {p q : ℕ} (φ : A.X p ⟶ M) (�
       (extendCochain φ i ⊗ₘ extendCochain ψ j) ≫ μ :=
   ι_mapBifunctorDesc _ _ _ _
 
-/-- The tensor product of cochains `φ : A_p ⟶ M` and `ψ : B_q ⟶ N` is `φ ⊗ ψ` followed by `μ` on
-the summand `A_p ⊗ B_q`. -/
+/-- The tensor product of cochains $`\varphi : A_p \longrightarrow M` and
+$`\psi : B_q \longrightarrow N` is $`\varphi \otimes \psi` followed by {lean}`μ` on the summand
+$`A_p \otimes B_q`. -/
 @[reassoc (attr := simp)]
 lemma ιTensorObj_tensorCochain {p q : ℕ} (φ : A.X p ⟶ M) (ψ : B.X q ⟶ N) (n : ℕ)
     (h : p + q = n) :
     ιTensorObj A B p q n h ≫ tensorCochain μ φ ψ n = (φ ⊗ₘ ψ) ≫ μ := by
   rw [ιTensorObj_tensorCochain_extend, extendCochain_self, extendCochain_self]
 
-/-- The tensor product of cochains `φ : A_p ⟶ M` and `ψ : B_q ⟶ N` vanishes on the summands
-`A_i ⊗ B_j` with `i ≠ p`. -/
+/-- The tensor product of cochains $`\varphi : A_p \longrightarrow M` and
+$`\psi : B_q \longrightarrow N` vanishes on the summands $`A_i \otimes B_j` with $`i \ne p`. -/
 @[reassoc (attr := simp)]
 lemma ιTensorObj_tensorCochain_of_ne_left {p q : ℕ} (φ : A.X p ⟶ M) (ψ : B.X q ⟶ N) {i j n : ℕ}
     (h : i + j = n) (hi : i ≠ p) :
@@ -162,8 +173,8 @@ lemma ιTensorObj_tensorCochain_of_ne_left {p q : ℕ} (φ : A.X p ⟶ M) (ψ : 
   rw [ιTensorObj_tensorCochain_extend, extendCochain_of_ne _ hi, MonoidalPreadditive.zero_tensor,
     zero_comp]
 
-/-- The tensor product of cochains `φ : A_p ⟶ M` and `ψ : B_q ⟶ N` vanishes on the summands
-`A_i ⊗ B_j` with `j ≠ q`. -/
+/-- The tensor product of cochains $`\varphi : A_p \longrightarrow M` and
+$`\psi : B_q \longrightarrow N` vanishes on the summands $`A_i \otimes B_j` with $`j \ne q`. -/
 @[reassoc (attr := simp)]
 lemma ιTensorObj_tensorCochain_of_ne_right {p q : ℕ} (φ : A.X p ⟶ M) (ψ : B.X q ⟶ N)
     {i j n : ℕ} (h : i + j = n) (hj : j ≠ q) :
@@ -171,9 +182,10 @@ lemma ιTensorObj_tensorCochain_of_ne_right {p q : ℕ} (φ : A.X p ⟶ M) (ψ :
   rw [ιTensorObj_tensorCochain_extend, extendCochain_of_ne _ hj,
     MonoidalPreadditive.tensor_zero, zero_comp]
 
-/-- **The Leibniz rule for the tensor product of cochains**: precomposed with the differential of
-`A ⊗ B`, the tensor product of `φ` and `ψ` is the tensor product of `φ ∘ d` and `ψ` plus `(-1)^p`
-times the tensor product of `φ` and `ψ ∘ d`. -/
+/-- *The Leibniz rule for the tensor product of cochains*: precomposed with the differential of
+$`A \otimes B`, the tensor product of {lean}`φ` and {lean}`ψ` is the tensor product of
+$`\varphi \circ d` and {lean}`ψ` plus $`(-1)^p` times the tensor product of {lean}`φ` and
+$`\psi \circ d`. -/
 lemma d_comp_tensorCochain {p q : ℕ} (φ : A.X p ⟶ M) (ψ : B.X q ⟶ N) (n : ℕ) :
     (HomologicalComplex.tensorObj A B).d (n + 1) n ≫ tensorCochain μ φ ψ n =
       tensorCochain μ (A.d (p + 1) p ≫ φ) ψ (n + 1) +
@@ -209,8 +221,9 @@ lemma d_comp_tensorCochain {p q : ℕ} (φ : A.X p ⟶ M) (ψ : B.X q ⟶ N) (n 
       rw [← Preadditive.zsmul_comp, ← Preadditive.zsmul_comp, ← zsmul_tensorHom,
         ← zsmul_tensorHom, zsmul_extendCochain]
 
-/-- The tensor product of cochains is natural: precomposing it with the tensor product of chain
-maps `f : A' ⟶ A` and `g : B' ⟶ B` is the tensor product of the precomposed cochains. -/
+/-- The tensor product of cochains is natural: precomposing it with the tensor product of chain maps
+$`f : A' \longrightarrow A` and $`g : B' \longrightarrow B` is the tensor product of the precomposed
+cochains. -/
 @[reassoc]
 lemma tensorHom_f_comp_tensorCochain {A' B' : ChainComplex C ℕ} [A'.HasTensor B'] (f : A' ⟶ A)
     (g : B' ⟶ B) {p q : ℕ} (φ : A.X p ⟶ M) (ψ : B.X q ⟶ N) (n : ℕ) :
@@ -234,8 +247,8 @@ lemma tensorCochain_add_right {p q : ℕ} (φ : A.X p ⟶ M) (ψ ψ' : B.X q ⟶
   simp only [Preadditive.comp_add, ιTensorObj_tensorCochain_extend, extendCochain_add,
     MonoidalPreadditive.tensor_add, Preadditive.add_comp]
 
-/-- Postcomposing the tensor product of cochains with `g : P ⟶ P'` is the tensor product of the
-same cochains along the pairing `μ ≫ g`. -/
+/-- Postcomposing the tensor product of cochains with $`g : P \longrightarrow P'` is the tensor
+product of the same cochains along the pairing $`\mu \gg g`. -/
 @[reassoc]
 lemma tensorCochain_comp {P' : C} (g : P ⟶ P') {p q : ℕ} (φ : A.X p ⟶ M) (ψ : B.X q ⟶ N)
     (n : ℕ) : tensorCochain μ φ ψ n ≫ g = tensorCochain (μ ≫ g) φ ψ n := by
@@ -243,8 +256,8 @@ lemma tensorCochain_comp {P' : C} (g : P ⟶ P') {p q : ℕ} (φ : A.X p ⟶ M) 
   rw [ιTensorObj_tensorCochain_extend_assoc,
     ιTensorObj_tensorCochain_extend]
 
-/-- The tensor product of cochains along the pairing `(M ◁ g) ≫ μ'` is the tensor product along
-`μ'` with the second cochain postcomposed with `g`. -/
+/-- The tensor product of cochains along the pairing {lean}`(M ◁ g) ≫ μ'` is the tensor product
+along {lean}`μ'` with the second cochain postcomposed with {lean}`g`. -/
 lemma tensorCochain_whiskerLeft_comp {N' : C} (g : N ⟶ N') (μ' : M ⊗ N' ⟶ P) {p q : ℕ}
     (φ : A.X p ⟶ M) (ψ : B.X q ⟶ N) (n : ℕ) :
     tensorCochain ((M ◁ g) ≫ μ') φ ψ n = tensorCochain μ' φ (ψ ≫ g) n := by
@@ -252,8 +265,8 @@ lemma tensorCochain_whiskerLeft_comp {N' : C} (g : N ⟶ N') (μ' : M ⊗ N' ⟶
   rw [ιTensorObj_tensorCochain_extend,
     ιTensorObj_tensorCochain_extend, extendCochain_comp_right, tensorHom_comp_whiskerLeft_assoc]
 
-/-- The tensor product of cochains along the pairing `(g ▷ N) ≫ μ'` is the tensor product along
-`μ'` with the first cochain postcomposed with `g`. -/
+/-- The tensor product of cochains along the pairing {lean}`(g ▷ N) ≫ μ'` is the tensor product
+along {lean}`μ'` with the first cochain postcomposed with {lean}`g`. -/
 lemma tensorCochain_whiskerRight_comp {M' : C} (g : M ⟶ M') (μ' : M' ⊗ N ⟶ P) {p q : ℕ}
     (φ : A.X p ⟶ M) (ψ : B.X q ⟶ N) (n : ℕ) :
     tensorCochain ((g ▷ N) ≫ μ') φ ψ n = tensorCochain μ' (φ ≫ g) ψ n := by
@@ -263,14 +276,14 @@ lemma tensorCochain_whiskerRight_comp {M' : C} (g : M ⟶ M') (μ' : M' ⊗ N �
 
 variable {k : Type*} [Semiring k] [Linear k C] [MonoidalLinear k C]
 
-/-- The tensor product of cochains is `k`-linear in the first cochain. -/
+/-- The tensor product of cochains is {lean}`k`-linear in the first cochain. -/
 lemma tensorCochain_smul_left {p q : ℕ} (r : k) (φ : A.X p ⟶ M) (ψ : B.X q ⟶ N)
     (n : ℕ) : tensorCochain μ (r • φ) ψ n = r • tensorCochain μ φ ψ n := by
   refine mapBifunctor.hom_ext fun i j (h : i + j = n) ↦ ?_
   simp only [Linear.comp_smul, ιTensorObj_tensorCochain_extend, extendCochain_smul,
     smul_tensorHom, Linear.smul_comp]
 
-/-- The tensor product of cochains is `k`-linear in the second cochain. -/
+/-- The tensor product of cochains is {lean}`k`-linear in the second cochain. -/
 lemma tensorCochain_smul_right {p q : ℕ} (r : k) (φ : A.X p ⟶ M) (ψ : B.X q ⟶ N)
     (n : ℕ) : tensorCochain μ φ (r • ψ) n = r • tensorCochain μ φ ψ n := by
   refine mapBifunctor.hom_ext fun i j (h : i + j = n) ↦ ?_
@@ -291,8 +304,8 @@ variable {C : Type*} [Category* C] [Preadditive C] [MonoidalCategory C] [Monoida
   [BraidedCategory C] (A B : ChainComplex C ℕ) [A.HasTensor B] [B.HasTensor A]
 
 /-- Precomposing a tensor product of cochains with the signed interchange swaps the cochains and
-braids their coefficient pairing, with sign `(-1)^(p*q)`. This holds in every output degree,
-including `n ≠ p + q`, where both sides are zero. -/
+braids their coefficient pairing, with sign $`(-1)^{p\cdot q}`. This holds in every output degree,
+including $`n \ne p + q`, where both sides are zero. -/
 @[reassoc]
 lemma tensorBraiding_hom_f_comp_tensorCochain {M N P : C} (μ : N ⊗ M ⟶ P) {p q : ℕ}
     (φ : A.X p ⟶ M) (ψ : B.X q ⟶ N) (n : ℕ) :

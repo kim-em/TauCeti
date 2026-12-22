@@ -10,58 +10,70 @@ public import Mathlib.Algebra.Homology.TotalComplexSymmetry
 public import Mathlib.CategoryTheory.Limits.Shapes.Countable
 public import Mathlib.CategoryTheory.Limits.Shapes.Opposites.Products
 public import TauCeti.Algebra.Homology.ComplexShape.Signs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Product total complexes
 
-Mathlib's total complex `K.total c₁₂` of a bicomplex `K : HomologicalComplex₂ C c₁ c₂` has in
-degree `n` the coproduct of the terms `(K.X p).X q` with `ComplexShape.π c₁ c₂ c₁₂ (p, q) = n`.
-This file constructs the product total complex `K.totalProduct c₁₂`, whose term in degree `n` is
-the product of these terms. For a double complex of cochain complexes indexed by `ℤ`, the
-component of its differential with target `(K.X p).X q` is `d₁ ∘ π_{p - 1, q}` plus
-`(-1) ^ p • d₂ ∘ π_{p, q - 1}` (`HomologicalComplex₂.totalProduct_d_πTotalProduct_up_int`), with
-the signs of `K.total`.
+Mathlib's total complex $`\operatorname{total}(K, c_{12})` of a bicomplex
+$`K : \operatorname{HomologicalComplex}_2(C, c_1, c_2)` has in degree $`n` the coproduct of the
+terms $`(K_p)_q` with $`\pi(p, q) = n`. This file constructs the product total complex $`K`'s
+{forward}`HomologicalComplex₂.totalProduct` for $`c_{12}`, whose term in degree $`n` is the product
+of these terms. For a double complex of cochain complexes indexed by $`\mathbb{Z}`, the component of
+its differential with target $`(K_p)_q` is $`d_1 \circ \pi_{p - 1, q}` plus
+$`(-1)^p \cdot d_2 \circ \pi_{p, q - 1}`
+({forward}`HomologicalComplex₂.totalProduct_d_πTotalProduct_up_int`), with the signs of
+{name}`HomologicalComplex₂.total`.
 
 The two totalisations differ when an antidiagonal has infinitely many nonzero terms, and they
 have different convergence properties: the column filtration is exhaustive on the direct sum
 total complex and complete on the product total complex. For instance, for the double complex
-with `(K.X p).X (-p) = (K.X (p + 1)).X (-p) = ℤ` for `p ≥ 0`, all other terms zero and the
-nonzero differentials the identity, the total complex has `H⁰ = 0` while the product total complex
-has `H⁰ = ℤ`.
+with $`(K_p)_{-p} = (K_{p + 1})_{-p} = \mathbb{Z}` for $`p \ge 0`, all other terms zero and the
+nonzero differentials the identity, the total complex has $`H^0 = 0` while the product total complex
+has $`H^0 = \mathbb{Z}`.
 
 ## Construction
 
-A bicomplex `K` in `C` gives a bicomplex `(HomologicalComplex₂.opFunctor C c₁ c₂).obj (op K)` in
-`Cᵒᵖ` with the same terms, the opposite differentials and the opposite shapes `c₁.symm`,
-`c₂.symm`. Products in `C` are coproducts in `Cᵒᵖ`, and `K.totalProduct c₁₂` is the opposite of
-the total complex of this bicomplex for the shape `c₁₂.symm`. Its signs are those of an instance
-`TotalComplexShape c₁.symm c₂.symm c₁₂.symm`; for a shape `c` with tensor signs, such as
-`ComplexShape.up ℤ`, the shape `c.symm` inherits the tensor signs of `c`
-(`TauCeti.Algebra.Homology.ComplexShape.Signs`).
+A bicomplex $`K` in $`C` gives a bicomplex (the image of $`\operatorname{op}(K)` under the functor
+{name}`HomologicalComplex₂.opFunctor` for $`C`, $`c_1`, $`c_2`) in $`C^{\mathrm{op}}` with the same
+terms, the opposite differentials and the opposite shapes $`c_1^{\mathrm{symm}}`,
+$`c_2^{\mathrm{symm}}`. Products in $`C` are coproducts in $`C^{\mathrm{op}}`, and $`K`'s
+{forward}`HomologicalComplex₂.totalProduct` for $`c_{12}` is the opposite of the total complex of
+this bicomplex for the shape $`c_{12}^{\mathrm{symm}}`. Its signs are those of an instance
+$`\operatorname{TotalComplexShape}(c_1^{\mathrm{symm}}, c_2^{\mathrm{symm}}, c_{12}^{\mathrm{symm}})`;
+for a shape $`c` with tensor signs, such as {lean}`ComplexShape.up ℤ`, the shape
+{name}`ComplexShape.symm` of $`c` inherits the tensor signs of $`c`
+({module}`TauCeti.Algebra.Homology.ComplexShape.Signs`).
 
 ## Main definitions and results
 
-* `HomologicalComplex₂.totalProduct`: the product total complex, with the projections
-  `HomologicalComplex₂.πTotalProduct`, the constructor `HomologicalComplex₂.totalProductLift`
-  and the extensionality lemma `HomologicalComplex₂.totalProduct.hom_ext`.
-* `HomologicalComplex₂.totalProduct_d_πTotalProduct`: the components of its differential.
-* `HomologicalComplex₂.totalProductFunctor`: the product total complex as an additive functor.
-* `HomologicalComplex₂.totalProductFlipIso`: the isomorphism between the product total complexes
-  of a bicomplex and of its flip, given by the signs of a `TotalComplexShapeSymmetry`.
-* `HomologicalComplex₂.hasTotal_of_hasCountableCoproducts`,
-  `HomologicalComplex₂.hasTotalProduct_of_hasCountableProducts`: existence of both totalisations
-  of a bicomplex indexed by countable types in a category with countable coproducts or products.
-* `HomologicalComplex₂.totalToTotalProduct`: for a shape `c` with tensor signs, the natural chain
-  map from the total complex to the product total complex which is the identity on each term.
-  It commutes with the flip isomorphisms
-  (`HomologicalComplex₂.totalFlipIso_hom_totalToTotalProduct`), and it is an isomorphism when
-  every antidiagonal has only finitely many nonzero terms
-  (`HomologicalComplex₂.isIso_totalToTotalProduct`).
+* {forward}`HomologicalComplex₂.totalProduct`: the product total complex, with the projections
+  {forward}`HomologicalComplex₂.πTotalProduct`, the constructor
+  {forward}`HomologicalComplex₂.totalProductLift` and the extensionality lemma
+  {forward}`HomologicalComplex₂.totalProduct.hom_ext`.
+* {forward}`HomologicalComplex₂.totalProduct_d_πTotalProduct`: the components of its differential.
+* {forward}`HomologicalComplex₂.totalProductFunctor`: the product total complex as an additive
+  functor.
+* {forward}`HomologicalComplex₂.totalProductFlipIso`: the isomorphism between the product total
+  complexes of a bicomplex and of its flip, given by the signs of a
+  {name}`TotalComplexShapeSymmetry`.
+* {forward}`HomologicalComplex₂.hasTotal_of_hasCountableCoproducts`,
+  {forward}`HomologicalComplex₂.hasTotalProduct_of_hasCountableProducts`: existence of both
+  totalisations of a bicomplex indexed by countable types in a category with countable coproducts or
+  products.
+* {forward}`HomologicalComplex₂.totalToTotalProduct`: for a shape $`c` with tensor signs, the
+  natural chain map from the total complex to the product total complex which is the identity on
+  each term. It commutes with the flip isomorphisms
+  ({forward}`HomologicalComplex₂.totalFlipIso_hom_totalToTotalProduct`), and it is an isomorphism
+  when every antidiagonal has only finitely many nonzero terms
+  ({forward}`HomologicalComplex₂.isIso_totalToTotalProduct`).
 
 ## References
 
-* The Stacks Project, Tag 09J0 (the complex `Tot_π` in its proof).
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge University Press, 1994,
+* The Stacks Project, Tag 09J0 (the complex $`\operatorname{Tot}_\pi` in its proof).
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge University Press, 1994,
   Section 1.2.
 -/
 
@@ -74,8 +86,8 @@ namespace HomologicalComplex₂
 variable (C : Type*) [Category* C] [Preadditive C]
   {I₁ I₂ I₁₂ : Type*} (c₁ : ComplexShape I₁) (c₂ : ComplexShape I₂)
 
-/-- The functor sending a bicomplex in `C` to the bicomplex in `Cᵒᵖ` with the same terms and the
-opposite differentials. -/
+/-- The functor sending a bicomplex in {lean}`C` to the bicomplex in $`C^{\mathrm{op}}` with the
+same terms and the opposite differentials. -/
 @[expose, implicit_reducible]
 noncomputable def opFunctor :
     (HomologicalComplex₂ C c₁ c₂)ᵒᵖ ⥤ HomologicalComplex₂ Cᵒᵖ c₁.symm c₂.symm :=
@@ -103,9 +115,11 @@ lemma opFunctor_map_f_f {K L : HomologicalComplex₂ C c₁ c₂} (φ : K ⟶ L)
 variable (K L M : HomologicalComplex₂ C c₁ c₂) (φ : K ⟶ L) (ψ : L ⟶ M)
   (c₁₂ : ComplexShape I₁₂) [TotalComplexShape c₁.symm c₂.symm c₁₂.symm]
 
-/-- A bicomplex has a product total complex for `c₁₂` if for every `i₁₂ : I₁₂` the product of
-the terms `(K.X i₁).X i₂` with `ComplexShape.π c₁.symm c₂.symm c₁₂.symm (i₁, i₂) = i₁₂` exists,
-that is, if the bicomplex with the opposite differentials in `Cᵒᵖ` has a total complex. -/
+/-- A bicomplex has a product total complex for {lean}`c₁₂` if for every $`i_{12} : I_{12}` the
+product of the terms $`(K_{i_1})_{i_2}` with $`\pi(i_1, i_2) = i_{12}` exists, where
+{name}`ComplexShape.π` is taken for {lean}`c₁.symm`, {lean}`c₂.symm` and {lean}`c₁₂.symm`,
+that is, if the bicomplex with the opposite differentials in $`C^{\mathrm{op}}`
+has a total complex. -/
 abbrev HasTotalProduct := ((opFunctor C c₁ c₂).obj (op K)).HasTotal c₁₂.symm
 
 variable [DecidableEq I₁₂]
@@ -114,9 +128,9 @@ section
 
 variable [K.HasTotalProduct c₁₂]
 
-/-- The product total complex of a bicomplex: its term in degree `i₁₂` is the product of the
-terms `(K.X i₁).X i₂` over the indices with `π (i₁, i₂) = i₁₂`. It is the opposite of the total
-complex of the bicomplex in `Cᵒᵖ` with the opposite differentials. -/
+/-- The product total complex of a bicomplex: its term in degree $`i_{12}` is the product of the
+terms $`(K_{i_1})_{i_2}` over the indices with $`\pi (i_1, i_2) = i_{12}`. It is the opposite of the
+total complex of the bicomplex in $`C^{\mathrm{op}}` with the opposite differentials. -/
 @[implicit_reducible]
 noncomputable def totalProduct : HomologicalComplex C c₁₂ :=
   (((opFunctor C c₁ c₂).obj (op K)).total c₁₂.symm).unop
@@ -149,7 +163,7 @@ variable {K c₁₂} {A : C} {i₁₂ : I₁₂}
   (f : ∀ (i₁ : I₁) (i₂ : I₂) (_ : ComplexShape.π c₁.symm c₂.symm c₁₂.symm (i₁, i₂) = i₁₂),
     A ⟶ (K.X i₁).X i₂)
 
-/-- A constructor for morphisms to `(K.totalProduct c₁₂).X i₁₂`. -/
+/-- A constructor for morphisms to {lean}`(K.totalProduct c₁₂).X i₁₂`. -/
 noncomputable def totalProductLift : A ⟶ (K.totalProduct c₁₂).X i₁₂ :=
   (((opFunctor C c₁ c₂).obj (op K)).totalDesc (fun i₁ i₂ h ↦ (f i₁ i₂ h).op)).unop
 
@@ -177,9 +191,9 @@ lemma hom_ext {A : C} {i₁₂ : I₁₂} {f g : A ⟶ (K.totalProduct c₁₂).
 end totalProduct
 
 /-- The differential of the product total complex, followed by a projection: the component with
-target `(K.X i₁).X i₂` is the sum of the horizontal differential from `(K.X (c₁.prev i₁)).X i₂`
-and the vertical differential from `(K.X i₁).X (c₂.prev i₂)`, with the signs of the total complex
-shape `c₁.symm`, `c₂.symm`, `c₁₂.symm`. -/
+target {lean}`(K.X i₁).X i₂` is the sum of the horizontal differential from
+{lean}`(K.X (c₁.prev i₁)).X i₂` and the vertical differential from {lean}`(K.X i₁).X (c₂.prev i₂)`,
+with the signs of the total complex shape {lean}`c₁.symm`, {lean}`c₂.symm`, {lean}`c₁₂.symm`. -/
 @[reassoc]
 lemma totalProduct_d_πTotalProduct (i₁₂ i₁₂' : I₁₂) (i₁ : I₁) (i₂ : I₂)
     (h : ComplexShape.π c₁.symm c₂.symm c₁₂.symm (i₁, i₂) = i₁₂') :
@@ -274,7 +288,8 @@ instance : K.flip.HasTotalProduct c₁₂ :=
   inferInstanceAs (((opFunctor C c₁ c₂).obj (op K)).flip.HasTotal c₁₂.symm)
 
 /-- The isomorphism between the product total complexes of a bicomplex and of its flip. On the
-factor `(K.X i₁).X i₂` it is the sign `ComplexShape.σ c₁.symm c₂.symm c₁₂.symm i₁ i₂`. -/
+factor $`(K_{i_1})_{i_2}` it is the sign
+{lean}`fun (i₁ : I₁) (i₂ : I₂) => ComplexShape.σ c₁.symm c₂.symm c₁₂.symm i₁ i₂`. -/
 noncomputable def totalProductFlipIso : K.flip.totalProduct c₁₂ ≅ K.totalProduct c₁₂ :=
   ((HomologicalComplex.unopFunctor C c₁₂.symm).mapIso
     (((opFunctor C c₁ c₂).obj (op K)).totalFlipIso c₁₂.symm).op).symm
@@ -306,9 +321,9 @@ section CochainComplex
 variable (K : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ))
   [K.HasTotalProduct (ComplexShape.up ℤ)]
 
-/-- For a double complex of cochain complexes indexed by `ℤ`, the component with target
-`(K.X p).X q` of the differential of the product total complex is `d₁ ∘ π_{p - 1, q}` plus
-`(-1) ^ p • d₂ ∘ π_{p, q - 1}`. -/
+/-- For a double complex of cochain complexes indexed by $`\mathbb{Z}`, the component with target
+{lean}`(K.X p).X q` of the differential of the product total complex is $`d_1 \circ \pi_{p - 1, q}`
+plus $`(-1)^p \cdot d_2 \circ \pi_{p, q - 1}`. -/
 @[reassoc]
 lemma totalProduct_d_πTotalProduct_up_int (n p q : ℤ) (h : p + q = n + 1) :
     (K.totalProduct (ComplexShape.up ℤ)).d n (n + 1) ≫
@@ -348,7 +363,7 @@ variable {I : Type*} [AddMonoid I] [DecidableEq I] {c : ComplexShape I} [c.Tenso
   (K L : HomologicalComplex₂ C c c) (φ : K ⟶ L)
   [K.HasTotal c] [K.HasTotalProduct c] [L.HasTotal c] [L.HasTotalProduct c]
 
-/-- The degreewise components of `totalToTotalProduct`. -/
+/-- The degreewise components of {forward}`totalToTotalProduct`. -/
 private noncomputable def totalToTotalProductX (n : I) :
     (K.total c).X n ⟶ (K.totalProduct c).X n :=
   K.totalDesc fun p q _ ↦ totalProductLift fun p' q' _ ↦
@@ -384,8 +399,9 @@ private lemma ιTotal_totalToTotalProductX_πTotalProduct_self (n p q : I)
     K.ιTotal c p q n h ≫ K.totalToTotalProductX n ≫ K.πTotalProduct c p q n h' = 𝟙 _ := by
   simp [ιTotal_totalToTotalProductX_πTotalProduct]
 
-/-- The horizontal part of the differential of `K.totalProduct c`, composed with the comparison
-map, vanishes on the summand `(K.X p).X q` unless `(p', q')` is the horizontal successor. -/
+/-- The horizontal part of the differential of {lean}`K.totalProduct c`, composed with the
+comparison map, vanishes on the summand {lean}`(K.X p).X q` unless $`(p', q')` is the horizontal
+successor. -/
 private lemma ιTotal_totalToTotalProductX_dHorizontal (n p q p' q' : I)
     (h : ComplexShape.π c c c (p, q) = n) (hpq : ¬ (c.Rel p p' ∧ q = q')) :
     K.ιTotal c p q n h ≫ K.totalToTotalProductX n ≫
@@ -429,8 +445,8 @@ private lemma d₂_totalToTotalProductX_πTotalProduct (n p q p' q' : I)
   · rw [d₂_eq_zero _ _ _ _ _ hr, zero_comp]
 
 /-- The canonical map from the direct sum total complex to the product total complex of a
-bicomplex: on the summand `(K.X p).X q` followed by the projection to the factor `(K.X p').X q'`
-it is the identity if `(p, q) = (p', q')` and zero otherwise. -/
+bicomplex: on the summand $`(K_p)_q` followed by the projection to the factor $`(K_{p'})_{q'}`
+it is the identity if $`(p, q) = (p', q')` and zero otherwise. -/
 noncomputable def totalToTotalProduct : K.total c ⟶ K.totalProduct c where
   f n := K.totalToTotalProductX n
   comm' n n' _ := by
@@ -499,8 +515,8 @@ lemma totalToTotalProduct_naturality :
       K.ιTotal_totalToTotalProduct_f_πTotalProduct_of_ne_assoc _ _ _ _ _ h h' hpq, comp_zero,
       zero_comp]
 
-/-- In a degree `n` in which only finitely many terms `(K.X p).X q` with `p + q = n` are nonzero,
-the comparison map from the direct sum total complex to the product total complex is an
+/-- In a degree {lean}`n` in which only finitely many terms $`(K_p)_q` with $`p + q = n` are
+nonzero, the comparison map from the direct sum total complex to the product total complex is an
 isomorphism. -/
 lemma isIso_totalToTotalProduct_f (n : I)
     (hn : {x : I × I | x.1 + x.2 = n ∧ ¬ IsZero ((K.X x.1).X x.2)}.Finite) :

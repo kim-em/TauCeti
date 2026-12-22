@@ -8,32 +8,37 @@ module
 public import TauCeti.Algebra.Homology.CochainComplex.Separating
 public import TauCeti.Algebra.Homology.InternalHomComplex.Unit
 public import TauCeti.Algebra.Homology.LinearHomComplex.KInjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The internal Hom complex into a K-injective complex
 
-Let `C` be a closed monoidal abelian category with countable products, and suppose that `C` has a
-separating family `P` of objects `G` for which `- ⊗ G` preserves acyclic complexes; for the
-category of `𝒪_X`-modules on a scheme `X` the extensions by zero `j_! 𝒪_U` of the structure
-sheaves of opens `U` form such a family. Then for a K-injective complex `I`, the internal Hom
-complex `𝓗om^•(-, I)` sends quasi-isomorphisms to quasi-isomorphisms
-(`TauCeti.quasiIso_internalHomComplexPrecomp`).
+Let $`C` be a closed monoidal abelian category with countable products, and suppose that $`C` has a
+separating family $`P` of objects $`G` for which $`- \otimes G` preserves acyclic complexes; for the
+category of $`\mathcal{O}_X`-modules on a scheme $`X` the extensions by zero $`j_! \mathcal{O}_U` of
+the structure sheaves of opens $`U` form such a family. Then for a K-injective complex $`I`, the
+internal Hom complex $`\mathcal{H}om^\bullet(-, I)` sends quasi-isomorphisms to quasi-isomorphisms
+({forward}`TauCeti.quasiIso_internalHomComplexPrecomp`).
 
-Indeed, `Hom(G, 𝓗om^•(K, I))` is the Hom complex `Hom^•(K ⊗ G, I)`
-(`CochainComplex.linearCoyonedaInternalHomComplexIso`). A quasi-isomorphism `s : K' ⟶ K` gives a
-quasi-isomorphism `s ⊗ G`, as its mapping cone `cone(s) ⊗ G` is acyclic, and precomposition with
-`s ⊗ G` is a quasi-isomorphism of Hom complexes into the K-injective complex `I`
-(`TauCeti.quasiIso_linearHomComplexPrecomp`). The functors `Hom(G, -)` detect quasi-isomorphisms
-(`CochainComplex.quasiIso_of_isSeparating`).
+Indeed, $`\operatorname{Hom}(G, \mathcal{H}om^\bullet(K, I))` is the Hom complex
+$`\operatorname{Hom}^\bullet(K \otimes G, I)`
+({name}`CochainComplex.linearCoyonedaInternalHomComplexIso`). A quasi-isomorphism
+$`s : K' \longrightarrow K` gives a quasi-isomorphism $`s \otimes G`, as its mapping cone
+$`\operatorname{cone}(s) \otimes G` is acyclic, and precomposition with $`s \otimes G` is a
+quasi-isomorphism of Hom complexes into the K-injective complex $`I`
+({name}`TauCeti.quasiIso_linearHomComplexPrecomp`). The functors $`\operatorname{Hom}(G, -)` detect
+quasi-isomorphisms ({name}`CochainComplex.quasiIso_of_isSeparating`).
 
-Without such a family the statement can fail: the functors `Hom(G, -)` need not detect
-quasi-isomorphisms, and `- ⊗ G` need not preserve them.
+Without such a family the statement can fail: the functors $`\operatorname{Hom}(G, -)` need not
+detect quasi-isomorphisms, and $`- \otimes G` need not preserve them.
 
 ## References
 
 * [Stacks Project, Lemma 20.42.1 (08DI)](https://stacks.math.columbia.edu/tag/08DI): for
-  `𝒪_X`-modules, `𝓗om^•(-, I)` sends quasi-isomorphisms to quasi-isomorphisms when `I` is
-  K-injective.
+  $`\mathcal{O}_X`-modules, $`\mathcal{H}om^\bullet(-, I)` sends quasi-isomorphisms to
+  quasi-isomorphisms when $`I` is K-injective.
 -/
 
 public section
@@ -47,9 +52,11 @@ namespace TauCeti
 variable {C : Type u} [Category.{v} C] [Abelian C] [MonoidalCategory C] [MonoidalPreadditive C]
   [MonoidalClosed C] [HasCountableProducts C]
 
-/-- Let `P` be a separating family of objects `G` of `C` for which `- ⊗ G` preserves acyclic
-complexes. Precomposition with a quasi-isomorphism `s : K' ⟶ K` induces a quasi-isomorphism
-`𝓗om^•(K, I) ⟶ 𝓗om^•(K', I)` of internal Hom complexes into a K-injective complex `I`. -/
+/-- Let {lean}`P` be a separating family of objects $`G` of {lean}`C` for which $`- \otimes G`
+preserves acyclic complexes. Precomposition with a quasi-isomorphism $`s : K' \longrightarrow K`
+induces a quasi-isomorphism
+$`\mathcal{H}om^\bullet(K, I) \longrightarrow \mathcal{H}om^\bullet(K', I)` of internal Hom
+complexes into a K-injective complex {lean}`I`. -/
 theorem quasiIso_internalHomComplexPrecomp {P : ObjectProperty C} (hP : P.IsSeparating)
     (hPacyclic : ∀ G, P G → ∀ X : CochainComplex C ℤ, X.Acyclic →
       (((tensorRight G).mapHomologicalComplex _).obj X).Acyclic)

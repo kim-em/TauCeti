@@ -7,18 +7,23 @@ module
 
 public import TauCeti.Algebra.Homology.ModuleCat.Basic
 public import TauCeti.Algebra.Homology.HomotopyCategory.ShiftSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps in cohomology of shifted morphisms of complexes of modules, on classes
 
-A morphism `f : K ⟶ L⟦n⟧` of cochain complexes induces maps `K.homology a ⟶ L.homology a'` for
-`n + a = a'` (`Functor.shiftMap` for the shift sequence of the cohomology functor).  For complexes
-of modules, this map sends the class of a cycle `x` of `K` to the class of `f x`, read in `L` in
-degree `a'` (`CochainComplex.shiftMap_homologyπ_moduleCatCyclesMk`).
+A morphism $`f : K \longrightarrow L[\![n]\!]` of cochain complexes induces maps
+$`\operatorname{homology}(K, a) \longrightarrow \operatorname{homology}(L, a')` for $`n + a = a'`
+({name (full := CategoryTheory.Functor.shiftMap)}`Functor.shiftMap` for the shift sequence of the
+cohomology functor). For complexes of modules, this map sends the class of a cycle $`x` of $`K` to
+the class of $`f(x)`, read in $`L` in degree $`a'`
+({forward}`CochainComplex.shiftMap_homologyπ_moduleCatCyclesMk`).
 
 ## References
 
-* M. Kashiwara, P. Schapira, *Categories and Sheaves*, Chapter 11.
+* M. Kashiwara, P. Schapira, _Categories and Sheaves_, Chapter 11.
 -/
 
 public section
@@ -29,9 +34,9 @@ namespace CochainComplex
 
 variable {R : Type*} [Ring R]
 
-/-- **A cycle of a shift is a cycle.** For `n + a = a'`, a cycle `y` of `L⟦n⟧` in degree `a`, read
-in `L` in degree `a'`, is a cycle of `L`: the differential of `L⟦n⟧` is that of `L` up to the sign
-`(-1)^n`. -/
+/-- *A cycle of a shift is a cycle.* For $`n + a = a'`, a cycle {lean}`y` of {lean}`L⟦n⟧` in degree
+{lean}`a`, read in {lean}`L` in degree {lean}`a'`, is a cycle of {lean}`L`: the differential of
+{lean}`L⟦n⟧` is that of {lean}`L` up to the sign $`(-1)^n`. -/
 theorem d_shiftFunctorObjXIso_hom_apply_eq_zero {L : CochainComplex (ModuleCat R) ℤ} {n a a' : ℤ}
     (h : n + a = a') {y : (L⟦n⟧).X a} (hy : ((L⟦n⟧).d a (a + 1)).hom y = 0) :
     (L.d a' (a' + 1)).hom ((L.shiftFunctorObjXIso n a a' (by omega)).hom.hom y) = 0 := by
@@ -40,9 +45,9 @@ theorem d_shiftFunctorObjXIso_hom_apply_eq_zero {L : CochainComplex (ModuleCat R
   rw [CochainComplex.shiftFunctorObjXIso, ← LinearMap.comp_apply, ← ModuleCat.hom_comp,
     HomologicalComplex.XIsoOfEq_hom_comp_d, (by omega : a' + 1 = a + 1 + n), hy']
 
-/-- **The map in cohomology of a shifted morphism, on classes.** For `f : K ⟶ L⟦n⟧` and
-`n + a = a'`, the induced map `K.homology a ⟶ L.homology a'` sends the class of a cycle `x` to the
-class of `f x`, read in `L` in degree `a'`. -/
+/-- *The map in cohomology of a shifted morphism, on classes.* For {lean}`f : K ⟶ L⟦n⟧` and
+$`n + a = a'`, the induced map {lean}`K.homology a ⟶ L.homology a'` sends the class of a cycle
+{lean}`x` to the class of $`f(x)`, read in {lean}`L` in degree {lean}`a'`. -/
 theorem shiftMap_homologyπ_moduleCatCyclesMk {K L : CochainComplex (ModuleCat R) ℤ} {n : ℤ}
     (f : K ⟶ L⟦n⟧) (a a' : ℤ) (h : n + a = a') (x : K.X a)
     (hx : (K.d a (a + 1)).hom x = 0) (y : L.X a')

@@ -7,39 +7,46 @@ module
 
 public import Mathlib.RingTheory.QuotSMulTop
 public import TauCeti.Algebra.Homology.ModuleCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reduction of a complex of modules modulo a ring element
 
-Let `R` be a commutative ring, `r ∈ R` and `K` a homological complex of `R`-modules. The complex
-`K / r K` has terms `QuotSMulTop r (K.X i) = K.X i ⧸ r K.X i` and the differential induced by that
-of `K`. When `r` is a nonzerodivisor of `R` acting injectively on the terms of `K`, these terms
-have no higher `Tor` against `R ⧸ (r)`, so `K / r K` models the derived reduction
-`K ⊗^L R ⧸ (r)`; this is how it enters the Bockstein description of the reduction modulo `r` of a
-décalage.
+Let $`R` be a commutative ring, $`r \in R` and $`K` a homological complex of $`R`-modules. The
+complex $`K / r K` has terms $`\operatorname{QuotSMulTop}(r, K_i) = K_i / r K_i` and the
+differential induced by that of $`K`. When $`r` is a nonzerodivisor of $`R` acting injectively on
+the terms of $`K`, these terms have no higher $`\operatorname{Tor}` against $`R / (r)`, so
+$`K / r K` models the derived reduction $`K \otimes^{L} R / (r)`; this is how it enters the
+Bockstein description of the reduction modulo $`r` of a décalage.
 
-When the terms of `K` have no `r₂`-torsion, multiplication by `r₂` and the projection form a short
-exact sequence `0 ⟶ K / r₁ K ⟶ K / r₁ r₂ K ⟶ K / r₂ K ⟶ 0`. For `r₁ = r₂ = r` its connecting
-maps are the Bockstein maps of `K` modulo `r`.
+When the terms of $`K` have no $`r_2`-torsion, multiplication by $`r_2` and the projection form a
+short exact sequence
+$`0 \longrightarrow K / r_1 K \longrightarrow K / r_1 r_2 K \longrightarrow K / r_2 K \longrightarrow 0`.
+For $`r_1 = r_2 = r` its connecting maps are the Bockstein maps of $`K` modulo $`r`.
 
 This is the analogue, for complexes of modules over a commutative ring, of
-`HomologicalComplex.quotSMulTop` for complexes of abelian groups and a natural number.
+{name (scope := "TauCeti.Algebra.Homology.HomologicalComplex.QuotSMulTop")}`HomologicalComplex.quotSMulTop`
+for complexes of abelian groups and a natural number.
 
 ## Main definitions
 
-* `HomologicalComplex.moduleCatQuotSMulTop K r`: the complex `K / r K`.
-* `HomologicalComplex.moduleCatToQuotSMulTop K r`: the projection `K ⟶ K / r K`.
-* `HomologicalComplex.moduleCatQuotSMulTopDesc`: the chain map out of `K / r K` induced by a chain
-  map out of `K` killing `r K`.
-* `HomologicalComplex.moduleCatQuotSMulTopMap`: the chain map `K / r K ⟶ L / r L` induced by a
-  chain map `K ⟶ L`.
-* `HomologicalComplex.moduleCatQuotSMulTopShortComplex`: the sequence
-  `K / r₁ K ⟶ K / r₁ r₂ K ⟶ K / r₂ K`.
+* {forward}`HomologicalComplex.moduleCatQuotSMulTop` applied to $`K` and $`r`: the complex
+  $`K / r K`.
+* {forward}`HomologicalComplex.moduleCatToQuotSMulTop` applied to $`K` and $`r`: the projection
+  $`K \longrightarrow K / r K`.
+* {forward}`HomologicalComplex.moduleCatQuotSMulTopDesc`: the chain map out of $`K / r K` induced by
+  a chain map out of $`K` killing $`r K`.
+* {forward}`HomologicalComplex.moduleCatQuotSMulTopMap`: the chain map
+  $`K / r K \longrightarrow L / r L` induced by a chain map $`K \longrightarrow L`.
+* {forward}`HomologicalComplex.moduleCatQuotSMulTopShortComplex`: the sequence
+  $`K / r_1 K \longrightarrow K / r_1 r_2 K \longrightarrow K / r_2 K`.
 
 ## Main results
 
-* `HomologicalComplex.moduleCatQuotSMulTopShortComplex_shortExact`: it is short exact when the
-  terms of `K` have no `r₂`-torsion.
+* {forward}`HomologicalComplex.moduleCatQuotSMulTopShortComplex_shortExact`: it is short exact when
+  the terms of $`K` have no $`r_2`-torsion.
 -/
 
 public section
@@ -53,8 +60,9 @@ namespace HomologicalComplex
 variable {R : Type u} [CommRing R] {ι : Type*} {c : ComplexShape ι}
   (K : HomologicalComplex (ModuleCat.{v} R) c) (r : R)
 
-/-- The reduction `K / r K` of a complex of `R`-modules modulo `r ∈ R`: its terms are
-`QuotSMulTop r (K.X i) = K.X i ⧸ r K.X i`, with the differential induced by that of `K`. -/
+/-- The reduction $`K / r K` of a complex of {lean}`R`-modules modulo $`r \in R`: its terms are
+$`\operatorname{QuotSMulTop}(r, K_i) = K_i / r K_i`, with the differential induced by that of
+{lean}`K`. -/
 noncomputable def moduleCatQuotSMulTop : HomologicalComplex (ModuleCat.{v} R) c where
   X i := ModuleCat.of R (QuotSMulTop r (K.X i))
   d i j := ModuleCat.ofHom (QuotSMulTop.map r (K.d i j).hom)
@@ -65,7 +73,7 @@ noncomputable def moduleCatQuotSMulTop : HomologicalComplex (ModuleCat.{v} R) c 
     ext x
     simp [QuotSMulTop.map_apply_mk, d_comp_d_apply]
 
-/-- The projection `K ⟶ K / r K`. -/
+/-- The projection $`K \longrightarrow K / r K`. -/
 noncomputable def moduleCatToQuotSMulTop : K ⟶ K.moduleCatQuotSMulTop r where
   f _ := ModuleCat.ofHom (Submodule.mkQ _)
   comm' _ _ _ := by
@@ -74,7 +82,7 @@ noncomputable def moduleCatToQuotSMulTop : K ⟶ K.moduleCatQuotSMulTop r where
 
 variable {K r}
 
-/-- The differential of `K / r K` on the class of `x` is the class of `d x`. -/
+/-- The differential of $`K / r K` on the class of {lean}`x` is the class of $`d(x)`. -/
 @[simp]
 lemma moduleCatQuotSMulTop_d_moduleCatToQuotSMulTop_f_apply {i j : ι} (x : K.X i) :
     (K.moduleCatQuotSMulTop r).d i j ((K.moduleCatToQuotSMulTop r).f i x) =
@@ -82,32 +90,33 @@ lemma moduleCatQuotSMulTop_d_moduleCatToQuotSMulTop_f_apply {i j : ι} (x : K.X 
   QuotSMulTop.map_apply_mk _ _ x
 
 variable (K r) in
-/-- The projection `K.X i → (K / r K).X i` is surjective. -/
+/-- The projection $`K_i \to (K / r K)_i` is surjective. -/
 lemma moduleCatToQuotSMulTop_f_surjective (i : ι) :
     Function.Surjective ((K.moduleCatToQuotSMulTop r).f i) :=
   Submodule.mkQ_surjective _
 
-/-- The class of `x` in `K / r K` vanishes iff `x` is a multiple of `r`. -/
+/-- The class of {lean}`x` in $`K / r K` vanishes iff {lean}`x` is a multiple of {lean}`r`. -/
 @[simp]
 lemma moduleCatToQuotSMulTop_f_apply_eq_zero_iff {i : ι} {x : K.X i} :
     (K.moduleCatToQuotSMulTop r).f i x = 0 ↔ ∃ y, r • y = x :=
   (Submodule.Quotient.mk_eq_zero _).trans <|
     (Submodule.mem_smul_pointwise_iff_exists _ _ _).trans (by simp)
 
-/-- Two elements have the same class in `K / r K` iff their difference is a multiple of `r`. -/
+/-- Two elements have the same class in $`K / r K` iff their difference is a multiple of {lean}`r`.
+-/
 lemma moduleCatToQuotSMulTop_f_apply_eq_iff {i : ι} {x y : K.X i} :
     (K.moduleCatToQuotSMulTop r).f i x = (K.moduleCatToQuotSMulTop r).f i y ↔
       ∃ z, r • z = x - y := by
   rw [← sub_eq_zero, ← map_sub, moduleCatToQuotSMulTop_f_apply_eq_zero_iff]
 
-/-- The terms of `K / r K` are killed by `r`. -/
+/-- The terms of $`K / r K` are killed by {lean}`r`. -/
 @[simp]
 lemma smul_moduleCatToQuotSMulTop_f_apply {i : ι} (x : K.X i) :
     r • (K.moduleCatToQuotSMulTop r).f i x = 0 := by
   rw [← map_smul, moduleCatToQuotSMulTop_f_apply_eq_zero_iff]
   exact ⟨x, rfl⟩
 
-/-- Chain maps out of `K / r K` are determined by their composites with the projection. -/
+/-- Chain maps out of $`K / r K` are determined by their composites with the projection. -/
 lemma moduleCatQuotSMulTop_hom_ext {L : HomologicalComplex (ModuleCat.{v} R) c}
     {φ ψ : K.moduleCatQuotSMulTop r ⟶ L}
     (h : K.moduleCatToQuotSMulTop r ≫ φ = K.moduleCatToQuotSMulTop r ≫ ψ) : φ = ψ := by
@@ -115,8 +124,8 @@ lemma moduleCatQuotSMulTop_hom_ext {L : HomologicalComplex (ModuleCat.{v} R) c}
   obtain ⟨x, rfl⟩ := K.moduleCatToQuotSMulTop_f_surjective r i y
   exact ConcreteCategory.congr_hom (HomologicalComplex.congr_hom h i) x
 
-/-- A cycle of `K / r K` of degree `n` is the class of an element `w` whose differential to any
-degree `m` is a multiple of `r`. -/
+/-- A cycle of $`K / r K` of degree {lean}`n` is the class of an element $`w` whose differential to
+any degree {lean}`m` is a multiple of {lean}`r`. -/
 lemma exists_moduleCatToQuotSMulTop_eq_iCycles {n : ι} (m : ι)
     (z : (K.moduleCatQuotSMulTop r).cycles n) :
     ∃ w, (K.moduleCatToQuotSMulTop r).f n w = (K.moduleCatQuotSMulTop r).iCycles n z ∧
@@ -133,13 +142,14 @@ variable {L : HomologicalComplex (ModuleCat.{v} R) c} (g : K ⟶ L)
 
 include hg in
 open Pointwise in
-/-- A chain map killing `r K` kills the submodule `r K.X i` termwise. -/
+/-- A chain map killing $`r K` kills the submodule $`r K_i` termwise. -/
 private lemma smul_top_le_ker (i : ι) :
     r • (⊤ : Submodule R (K.X i)) ≤ LinearMap.ker (g.f i).hom := fun x hx ↦ by
   obtain ⟨y, -, rfl⟩ := (Submodule.mem_smul_pointwise_iff_exists _ _ _).1 hx
   exact hg i y
 
-/-- The chain map `K / r K ⟶ L` induced by a chain map `g : K ⟶ L` that kills `r K`. -/
+/-- The chain map $`K / r K \longrightarrow L` induced by a chain map $`g : K \longrightarrow L`
+that kills $`r K`. -/
 noncomputable def moduleCatQuotSMulTopDesc : K.moduleCatQuotSMulTop r ⟶ L where
   f i := ModuleCat.ofHom (Submodule.liftQ _ (g.f i).hom (smul_top_le_ker g hg i))
   comm' i j _ := by
@@ -165,7 +175,8 @@ section Map
 variable {L M : HomologicalComplex (ModuleCat.{v} R) c}
 
 variable (r) in
-/-- The chain map `K / r K ⟶ L / r L` induced by a chain map `φ : K ⟶ L`. -/
+/-- The chain map $`K / r K \longrightarrow L / r L` induced by a chain map
+$`\varphi : K \longrightarrow L`. -/
 noncomputable def moduleCatQuotSMulTopMap (φ : K ⟶ L) :
     K.moduleCatQuotSMulTop r ⟶ L.moduleCatQuotSMulTop r :=
   moduleCatQuotSMulTopDesc (φ ≫ L.moduleCatToQuotSMulTop r) fun i x ↦ by simp
@@ -199,7 +210,8 @@ section ShortExact
 
 variable (K) {r₁ r₂ s : R} (h : r₁ * r₂ = s)
 
-/-- Multiplication by `r₂`, as a chain map `K / r₁ K ⟶ K / s K` for `s = r₁ r₂`. -/
+/-- Multiplication by {lean}`r₂`, as a chain map $`K / r_1 K \longrightarrow K / s K` for
+$`s = r_1 r_2`. -/
 noncomputable def moduleCatQuotSMulTopSMul : K.moduleCatQuotSMulTop r₁ ⟶ K.moduleCatQuotSMulTop s :=
   moduleCatQuotSMulTopDesc (r₂ • K.moduleCatToQuotSMulTop s) fun i x ↦ by
     simp [smul_smul, h]
@@ -216,7 +228,7 @@ lemma moduleCatToQuotSMulTop_comp_moduleCatQuotSMulTopSMul :
       r₂ • K.moduleCatToQuotSMulTop s :=
   moduleCatToQuotSMulTop_comp_moduleCatQuotSMulTopDesc _ _
 
-/-- The projection `K / s K ⟶ K / r₂ K` for `s = r₁ r₂`. -/
+/-- The projection $`K / s K \longrightarrow K / r_2 K` for $`s = r_1 r_2`. -/
 noncomputable def moduleCatQuotSMulTopProj :
     K.moduleCatQuotSMulTop s ⟶ K.moduleCatQuotSMulTop r₂ :=
   moduleCatQuotSMulTopDesc (K.moduleCatToQuotSMulTop r₂) fun i x ↦ by
@@ -233,8 +245,8 @@ lemma moduleCatToQuotSMulTop_comp_moduleCatQuotSMulTopProj :
     K.moduleCatToQuotSMulTop s ≫ K.moduleCatQuotSMulTopProj h = K.moduleCatToQuotSMulTop r₂ :=
   moduleCatToQuotSMulTop_comp_moduleCatQuotSMulTopDesc _ _
 
-/-- The sequence `K / r₁ K ⟶ K / s K ⟶ K / r₂ K`, for `s = r₁ r₂`, whose maps are multiplication
-by `r₂` and the projection. -/
+/-- The sequence $`K / r_1 K \longrightarrow K / s K \longrightarrow K / r_2 K`, for $`s = r_1 r_2`,
+whose maps are multiplication by {lean}`r₂` and the projection. -/
 -- `@[expose]` is mandated by the module system: the exported `simps` lemmas and the components of
 -- `moduleCatQuotSMulTopShortComplexMap` need the objects of this short complex to unfold.
 @[expose, simps]
@@ -245,8 +257,9 @@ noncomputable def moduleCatQuotSMulTopShortComplex :
       ext i x
       simp
 
-/-- If the terms of `K` have no `r₂`-torsion, the sequence
-`0 ⟶ K / r₁ K ⟶ K / r₁ r₂ K ⟶ K / r₂ K ⟶ 0` is short exact. -/
+/-- If the terms of {lean}`K` have no {lean}`r₂`-torsion, the sequence
+$`0 \longrightarrow K / r_1 K \longrightarrow K / r_1 r_2 K \longrightarrow K / r_2 K \longrightarrow 0`
+is short exact. -/
 lemma moduleCatQuotSMulTopShortComplex_shortExact (hK : ∀ i, IsSMulRegular (K.X i) r₂) :
     (K.moduleCatQuotSMulTopShortComplex h).ShortExact := by
   refine shortExact_of_degreewise_shortExact _ fun i ↦ ?_
@@ -270,7 +283,8 @@ lemma moduleCatQuotSMulTopShortComplex_shortExact (hK : ∀ i, IsSMulRegular (K.
 
 variable {K} {L : HomologicalComplex (ModuleCat.{v} R) c}
 
-/-- The morphism of short exact sequences induced by a chain map `φ : K ⟶ L`. -/
+/-- The morphism of short exact sequences induced by a chain map $`\varphi : K \longrightarrow L`.
+-/
 -- `@[expose]` is mandated by the module system for the exported `simps` lemmas on its components.
 @[expose, simps]
 noncomputable def moduleCatQuotSMulTopShortComplexMap (φ : K ⟶ L) :

@@ -10,95 +10,104 @@ public import Mathlib.CategoryTheory.Preadditive.Projective.Basic
 public import TauCeti.Algebra.Homology.Boundaries
 public import TauCeti.Algebra.Homology.HomologicalComplex.ZeroDifferential
 import Mathlib.Algebra.Homology.ShortComplex.ShortExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Split complexes are homotopy equivalent to complexes with zero differential
 
-Let `K` be a homological complex, of any shape, in an abelian category.  Write `Zᵢ` for its cycles
-and `Hᵢ` for its homology.  Suppose that in every degree the inclusion `Zᵢ ⟶ Kᵢ` of the cycles is
-a split monomorphism and the projection `Zᵢ ⟶ Hᵢ` onto the homology is a split epimorphism.  Then
-`K` is chain homotopy equivalent to the complex with terms `Hᵢ` and zero differentials
-(`HomologicalComplex.exists_homotopyEquiv_d_eq_zero`).
+Let $`K` be a homological complex, of any shape, in an abelian category. Write $`Z_i` for its cycles
+and $`H_i` for its homology. Suppose that in every degree the inclusion $`Z_i \longrightarrow K_i`
+of the cycles is a split monomorphism and the projection $`Z_i \longrightarrow H_i` onto the
+homology is a split epimorphism. Then $`K` is chain homotopy equivalent to the complex with terms
+$`H_i` and zero differentials ({forward}`HomologicalComplex.exists_homotopyEquiv_d_eq_zero`).
 
 Both hypotheses hold for every complex of vector spaces, and more generally of semisimple modules
-(see `TauCeti.Algebra.Homology.Semisimple`).  The second holds whenever the homology objects are
-projective (`HomologicalComplex.isSplitEpi_homologyπ_of_projective`).  The first holds for a
-complex of projective modules over a principal ideal domain, since the image of the differential
-out of `Kᵢ` is then projective (`HomologicalComplex.isSplitMono_iCycles_of_isPrincipalIdealRing`);
-mathematically, the same argument works over any hereditary ring.  The result therefore reduces
-statements about the homology of such complexes, such as the Künneth theorem, to complexes with
-zero differential.
+(see {module -checked}`TauCeti.Algebra.Homology.Semisimple`). The second holds whenever the homology
+objects are projective ({forward}`HomologicalComplex.isSplitEpi_homologyπ_of_projective`). The first
+holds for a complex of projective modules over a principal ideal domain, since the image of the
+differential out of $`K_i` is then projective
+({name (scope := "TauCeti.Algebra.Homology.PrincipalIdealRing")}`HomologicalComplex.isSplitMono_iCycles_of_isPrincipalIdealRing`);
+mathematically, the same argument works over any hereditary ring. The result therefore reduces
+statements about the homology of such complexes, such as the Künneth theorem, to complexes with zero
+differential.
 
-It also shows that a quasi-isomorphism `f : K ⟶ L` between two complexes satisfying both
-hypotheses is a homotopy equivalence with underlying morphism `f` (`HomotopyEquiv.ofQuasiIso`).
-Both complexes are homotopy equivalent to their complexes of homology objects, `f` induces a
-quasi-isomorphism between these, and a quasi-isomorphism between complexes with zero differentials
-is an isomorphism (`HomologicalComplex.isIso_of_quasiIso_of_d_eq_zero`).  So for complexes of
-vector spaces, for instance real singular chains and their subcomplexes, quasi-isomorphisms and
-homotopy equivalences are the same morphisms
-(`HomologicalComplex.quasiIso_iff_homotopyEquivalences`).
+It also shows that a quasi-isomorphism $`f : K \longrightarrow L` between two complexes satisfying
+both hypotheses is a homotopy equivalence with underlying morphism $`f`
+({forward}`HomotopyEquiv.ofQuasiIso`). Both complexes are homotopy equivalent to their complexes of
+homology objects, $`f` induces a quasi-isomorphism between these, and a quasi-isomorphism between
+complexes with zero differentials is an isomorphism
+({name}`HomologicalComplex.isIso_of_quasiIso_of_d_eq_zero`). So for complexes of vector spaces, for
+instance real singular chains and their subcomplexes, quasi-isomorphisms and homotopy equivalences
+are the same morphisms ({forward}`HomologicalComplex.quasiIso_iff_homotopyEquivalences`).
 
-For a chain complex indexed by `ℕ` whose terms and homology objects are projective, both
-hypotheses hold over any ring.  The projection of the cycles `Zₙ` onto the projective homology
-splits, so the boundaries `Bₙ = ker (Zₙ ⟶ Hₙ)` are a retract of `Zₙ`; and `Kₙ₊₁ ⟶ Bₙ` is the
-cokernel of `Zₙ₊₁ ⟶ Kₙ₊₁`, so `Zₙ₊₁` splits off `Kₙ₊₁` once `Bₙ` is projective.  Starting from
-`Z₀ = K₀`, induction on `n` shows that every `Zₙ` is projective and splits off
-(`ChainComplex.isSplitMono_iCycles_of_projective_homology`).  This is what makes the Künneth and
-universal coefficient theorems collapse over an arbitrary commutative ring for singular chains with
-projective homology.  The induction up to degree `n` only uses projectivity of the homology below
-`n` (`ChainComplex.isSplitMono_iCycles_of_projective_homology_lt`), so it applies for instance to a
-complex which is exact below `n`.
+For a chain complex indexed by $`\mathbb{N}` whose terms and homology objects are projective, both
+hypotheses hold over any ring. The projection of the cycles $`Z_n` onto the projective homology
+splits, so the boundaries $`B_n = \ker (Z_n \longrightarrow H_n)` are a retract of $`Z_n`; and
+$`K_{n+1} \longrightarrow B_n` is the cokernel of $`Z_{n+1} \longrightarrow K_{n+1}`, so $`Z_{n+1}`
+splits off $`K_{n+1}` once $`B_n` is projective. Starting from $`Z_0 = K_0`, induction on $`n` shows
+that every $`Z_n` is projective and splits off
+({forward}`ChainComplex.isSplitMono_iCycles_of_projective_homology`). This is what makes the Künneth
+and universal coefficient theorems collapse over an arbitrary commutative ring for singular chains
+with projective homology. The induction up to degree $`n` only uses projectivity of the homology
+below $`n` ({forward}`ChainComplex.isSplitMono_iCycles_of_projective_homology_lt`), so it applies
+for instance to a complex which is exact below $`n`.
 
-When only the cycles split off, the projection `r ≫ π` onto the complex `K.homologyComplex` of
-homology objects (`HomologicalComplex.toHomologyComplex`) is still a chain map inducing
-isomorphisms on homology (`HomologicalComplex.isIso_homologyMap_toHomologyComplex`), although it
-need not be a homotopy equivalence.  This is the situation for complexes of free abelian groups,
-and it is what splits the Künneth short exact sequence.  This part only needs a category with zero
-morphisms and homology for `K`, rather than an abelian category.
+When only the cycles split off, the projection $`r \gg \pi` onto the complex
+$`\operatorname{homologyComplex}(K)` of homology objects
+({forward}`HomologicalComplex.toHomologyComplex`) is still a chain map inducing isomorphisms on
+homology ({forward}`HomologicalComplex.isIso_homologyMap_toHomologyComplex`), although it need not
+be a homotopy equivalence. This is the situation for complexes of free abelian groups, and it is
+what splits the Künneth short exact sequence. This part only needs a category with zero morphisms
+and homology for $`K`, rather than an abelian category.
 
-The construction is the classical splitting.  Choose a retraction `r : Kᵢ ⟶ Zᵢ` of the inclusion
-`ι : Zᵢ ⟶ Kᵢ` and a section `s : Hᵢ ⟶ Zᵢ` of the projection `π : Zᵢ ⟶ Hᵢ`.  The chain maps are
-`s ≫ ι : Hᵢ ⟶ Kᵢ` and `r ≫ π : Kᵢ ⟶ Hᵢ`, and their composite on `H` is the identity.  For a
-relation `j → i` of the shape, the differential `Kⱼ ⟶ Kᵢ` corestricts to an epimorphism onto the
-boundaries `Bᵢ = ker π` with kernel `Zⱼ`, so it is the cokernel of `Zⱼ ⟶ Kⱼ`.  The idempotent
-`𝟙 - r ≫ ι` of `Kⱼ` kills `Zⱼ` and therefore factors through `Bᵢ`; the resulting map `Bᵢ ⟶ Kⱼ`
-inverts the differential on the complement of the cycles.  Precomposing it with the
-`Bᵢ`-component `r ≫ (𝟙 - π ≫ s)` of `Kᵢ` gives the homotopy `h : Kᵢ ⟶ Kⱼ`, with
-`𝟙 - (r ≫ π) ≫ (s ≫ ι) = d h + h d`.
+The construction is the classical splitting. Choose a retraction $`r : K_i \longrightarrow Z_i` of
+the inclusion $`\iota : Z_i \longrightarrow K_i` and a section $`s : H_i \longrightarrow Z_i` of the
+projection $`\pi : Z_i \longrightarrow H_i`. The chain maps are
+$`s \gg \iota : H_i \longrightarrow K_i` and $`r \gg \pi : K_i \longrightarrow H_i`, and their
+composite on $`H` is the identity. For a relation $`j \to i` of the shape, the differential
+$`K_j \longrightarrow K_i` corestricts to an epimorphism onto the boundaries $`B_i = \ker \pi` with
+kernel $`Z_j`, so it is the cokernel of $`Z_j \longrightarrow K_j`. The idempotent
+$`𝟙 - r \gg \iota` of $`K_j` kills $`Z_j` and therefore factors through $`B_i`; the resulting map
+$`B_i \longrightarrow K_j` inverts the differential on the complement of the cycles. Precomposing it
+with the $`B_i`-component $`r \gg (𝟙 - \pi \gg s)` of $`K_i` gives the homotopy
+$`h : K_i \longrightarrow K_j`, with $`𝟙 - (r \gg \pi) \gg (s \gg \iota) = d h + h d`.
 
 ## Main results
 
-* `HomologicalComplex.exists_homotopyEquiv_d_eq_zero`: a complex whose cycles split off and whose
-  homology splits off its cycles is homotopy equivalent to a complex with zero differentials.
-* `HomologicalComplex.isSplitEpi_homologyπ_of_projective`: the projection onto a projective
+* {forward}`HomologicalComplex.exists_homotopyEquiv_d_eq_zero`: a complex whose cycles split off and
+  whose homology splits off its cycles is homotopy equivalent to a complex with zero differentials.
+* {forward}`HomologicalComplex.isSplitEpi_homologyπ_of_projective`: the projection onto a projective
   homology object splits.
-* `HomologicalComplex.isSplitMono_iCycles_of_projective`: the cycles split off a term whose
+* {forward}`HomologicalComplex.isSplitMono_iCycles_of_projective`: the cycles split off a term whose
   quotient by them is projective.
-* `HomologicalComplex.projective_kernel_homologyπ` and
-  `HomologicalComplex.isSplitMono_iCycles_of_projective_kernel_homologyπ`: the boundaries are
-  projective when the cycles and the homology are, and the cycles `Zᵢ` split off `Kᵢ` when the
-  boundaries `Bⱼ` of the next degree are projective.
-* `HomologicalComplex.Acyclic.isSplitMono_iCycles` and
-  `HomologicalComplex.Acyclic.nonempty_homotopy_id_zero_of_projective_cycles`: in an acyclic
-  complex the cycles split off once those of the next degree are projective, and an acyclic
+* {forward}`HomologicalComplex.projective_kernel_homologyπ` and
+  {forward}`HomologicalComplex.isSplitMono_iCycles_of_projective_kernel_homologyπ`: the boundaries
+  are projective when the cycles and the homology are, and the cycles $`Z_i` split off $`K_i` when
+  the boundaries $`B_j` of the next degree are projective.
+* {forward}`HomologicalComplex.Acyclic.isSplitMono_iCycles` and
+  {forward}`HomologicalComplex.Acyclic.nonempty_homotopy_id_zero_of_projective_cycles`: in an
+  acyclic complex the cycles split off once those of the next degree are projective, and an acyclic
   complex whose cycles are projective is contractible.
-* `ChainComplex.projective_cycles_of_projective_homology_lt` and
-  `ChainComplex.isSplitMono_iCycles_of_projective_homology_lt`: for a chain complex indexed by `ℕ`
-  with projective terms whose homology is projective below degree `n`, the cycles in degree `n`
-  are projective and split off; `ChainComplex.projective_cycles_of_projective_homology` and
-  `ChainComplex.isSplitMono_iCycles_of_projective_homology` are the case of projective homology in
-  every degree.
-* `HomotopyEquiv.ofQuasiIso`: a quasi-isomorphism between two such complexes is a homotopy
+* {forward}`ChainComplex.projective_cycles_of_projective_homology_lt` and
+  {forward}`ChainComplex.isSplitMono_iCycles_of_projective_homology_lt`: for a chain complex indexed
+  by $`\mathbb{N}` with projective terms whose homology is projective below degree $`n`, the cycles
+  in degree $`n` are projective and split off;
+  {forward}`ChainComplex.projective_cycles_of_projective_homology` and
+  {forward}`ChainComplex.isSplitMono_iCycles_of_projective_homology` are the case of projective
+  homology in every degree.
+* {forward}`HomotopyEquiv.ofQuasiIso`: a quasi-isomorphism between two such complexes is a homotopy
   equivalence.
-* `HomologicalComplex.quasiIso_iff_homotopyEquivalences`: between two such complexes, the
+* {forward}`HomologicalComplex.quasiIso_iff_homotopyEquivalences`: between two such complexes, the
   quasi-isomorphisms are exactly the homotopy equivalences.
-* `HomologicalComplex.homologyComplex`, `HomologicalComplex.toHomologyComplex` and
-  `HomologicalComplex.isIso_homologyMap_toHomologyComplex`: the complex of homology objects, and
-  the projection onto it when the cycles split off, a quasi-isomorphism.
+* {forward}`HomologicalComplex.homologyComplex`, {forward}`HomologicalComplex.toHomologyComplex` and
+  {forward}`HomologicalComplex.isIso_homologyMap_toHomologyComplex`: the complex of homology
+  objects, and the projection onto it when the cycles split off, a quasi-isomorphism.
 
 ## References
 
-* C. Weibel, *An Introduction to Homological Algebra*, Section 1.4 (split complexes).
+* C. Weibel, _An Introduction to Homological Algebra_, Section 1.4 (split complexes).
 -/
 
 public section
@@ -116,7 +125,7 @@ section HasZeroMorphisms
 variable [HasZeroMorphisms C] (K : HomologicalComplex C c)
 
 /-- The projection from the cycles onto a projective homology object is a split epimorphism.
-This only requires homology in degree `i`, in a category with zero morphisms. -/
+This only requires homology in degree {lean}`i`, in a category with zero morphisms. -/
 instance isSplitEpi_homologyπ_of_projective (i : ι) [K.HasHomology i]
     [Projective (K.homology i)] : IsSplitEpi (K.homologyπ i) :=
   ⟨⟨Projective.factorThru (𝟙 _) (K.homologyπ i), Projective.factorThru_comp _ _⟩⟩
@@ -130,23 +139,24 @@ lemma projective_cycles_of_isSplitMono (i : ι) [K.HasHomology i] [Projective (K
 
 variable [∀ i, K.HasHomology i]
 
-/-- The complex with the homology objects of `K` as terms and zero differentials. -/
+/-- The complex with the homology objects of {lean}`K` as terms and zero differentials. -/
 abbrev homologyComplex : HomologicalComplex C c :=
   graded c fun i ↦ K.homology i
 
 variable [∀ i, IsSplitMono (K.iCycles i)]
 
-/-- The differential into `Kᵢ` followed by the retraction `r : Kᵢ ⟶ Zᵢ` is the corestriction of
-the differential to the cycles. -/
+/-- The differential into $`K_i` followed by the retraction $`r : K_i \longrightarrow Z_i` is the
+corestriction of the differential to the cycles. -/
 @[reassoc]
 private lemma d_retraction (j i : ι) : K.d j i ≫ retraction (K.iCycles i) = K.toCycles j i := by
   simp [← K.toCycles_i_assoc]
 
 attribute [local simp] d_retraction d_retraction_assoc
 
-/-- The projection `r ≫ π : Kᵢ ⟶ Hᵢ` onto the complex of homology objects, where `r` is the
-chosen retraction of the inclusion of the cycles; it is a chain map since boundaries have zero
-homology class.  It depends on the choice of `r`, so it need not be natural in `K`. -/
+/-- The projection $`r \gg \pi : K_i \longrightarrow H_i` onto the complex of homology objects,
+where $`r` is the chosen retraction of the inclusion of the cycles; it is a chain map since
+boundaries have zero homology class. It depends on the choice of $`r`, so it need not be natural in
+{lean}`K`. -/
 def toHomologyComplex : K ⟶ K.homologyComplex where
   f i := retraction (K.iCycles i) ≫ K.homologyπ i
   comm' i j _ := by simp [homologyComplex]
@@ -189,7 +199,8 @@ namespace Split
 
 variable [∀ i, IsSplitEpi (K.homologyπ i)]
 
-/-- The inclusion `s ≫ ι : Hᵢ ⟶ Kᵢ`, a chain map since it lands in the cycles. -/
+/-- The inclusion $`s \gg \iota : H_i \longrightarrow K_i`, a chain map since it lands in the
+cycles. -/
 private def incl : K.homologyComplex ⟶ K where
   f i := (section_ (K.homologyπ i) : K.homology i ⟶ _) ≫ K.iCycles i
   comm' i j _ := by simp [homologyComplex]
@@ -210,7 +221,7 @@ end Split
 end HasZeroMorphisms
 
 /-- The inclusion of the cycles is a split monomorphism when the quotient of the term by its cycles
-is projective. This only requires homology in degree `i` and the displayed cokernel in a
+is projective. This only requires homology in degree {lean}`i` and the displayed cokernel in a
 preadditive category. -/
 instance isSplitMono_iCycles_of_projective [Preadditive C]
     (K : HomologicalComplex C c) (i : ι) [K.HasHomology i] [HasCokernel (K.iCycles i)]
@@ -227,10 +238,10 @@ instance isSplitMono_iCycles_of_projective [Preadditive C]
   rw [← cancel_mono (K.iCycles i), Category.assoc, K.liftCycles_i]
   simp [Preadditive.comp_sub, π]
 
-/-- The boundaries `Bᵢ = ker (Zᵢ ⟶ Hᵢ)` are projective when the cycles `Zᵢ` and the homology `Hᵢ`
-are: the projection of the cycles onto projective homology splits, so the boundaries are a retract
-of the cycles. This only requires homology in degree `i` and the displayed kernel in a
-preadditive category. -/
+/-- The boundaries $`B_i = \ker (Z_i \longrightarrow H_i)` are projective when the cycles $`Z_i` and
+the homology $`H_i` are: the projection of the cycles onto projective homology splits, so the
+boundaries are a retract of the cycles. This only requires homology in degree {lean}`i` and the
+displayed kernel in a preadditive category. -/
 lemma projective_kernel_homologyπ [Preadditive C] (K : HomologicalComplex C c) (i : ι)
     [K.HasHomology i] [HasKernel (K.homologyπ i)] [Projective (K.cycles i)]
     [Projective (K.homology i)] : Projective (kernel (K.homologyπ i)) :=
@@ -248,9 +259,9 @@ instance mono_cokernelDesc_iCycles (i : ι) :
     (ShortComplex.mk (K.iCycles i) (K.d i (c.next i)) (K.iCycles_d _ _))
     (K.cyclesIsKernel i (c.next i) rfl)).mono_cokernelDesc
 
-/-- For a relation `i → j` of the shape, the inclusion of the cycles `Zᵢ ⟶ Kᵢ` is a split
-monomorphism when the boundaries `Bⱼ = ker (Zⱼ ⟶ Hⱼ)` are projective, since the differential
-corestricts to a cokernel `Kᵢ ⟶ Bⱼ` of that inclusion. -/
+/-- For a relation $`i \to j` of the shape, the inclusion of the cycles $`Z_i \longrightarrow K_i`
+is a split monomorphism when the boundaries $`B_j = \ker (Z_j \longrightarrow H_j)` are projective,
+since the differential corestricts to a cokernel $`K_i \longrightarrow B_j` of that inclusion. -/
 lemma isSplitMono_iCycles_of_projective_kernel_homologyπ {i j : ι} (hij : c.Rel i j)
     [Projective (kernel (K.homologyπ j))] : IsSplitMono (K.iCycles i) :=
   have := K.epi_toBoundaries hij
@@ -267,8 +278,8 @@ namespace Split
 
 /-! ### Inverting the differential on the complement of the cycles -/
 
-/-- For a relation `j → i` of the shape, the map `Bᵢ ⟶ Kⱼ` through which the projection
-`𝟙 - r ≫ ι` of `Kⱼ` onto the complement of the cycles factors. -/
+/-- For a relation $`j \to i` of the shape, the map $`B_i \longrightarrow K_j` through which the
+projection $`𝟙 - r \gg \iota` of $`K_j` onto the complement of the cycles factors. -/
 private def fromBoundaries {j i : ι} (hji : c.Rel j i) : kernel (K.homologyπ i) ⟶ K.X j :=
   (CokernelCofork.IsColimit.desc' (K.toBoundariesIsCokernel hji)
     (𝟙 _ - retraction (K.iCycles j) ≫ K.iCycles j) (by simp [Preadditive.comp_sub])).val
@@ -277,8 +288,8 @@ private lemma toBoundaries_fromBoundaries {j i : ι} (hji : c.Rel j i) :
     K.toBoundaries j i ≫ fromBoundaries K hji = 𝟙 _ - retraction (K.iCycles j) ≫ K.iCycles j :=
   (CokernelCofork.IsColimit.desc' (K.toBoundariesIsCokernel hji) _ _).property
 
-/-- The map `Bᵢ ⟶ Kⱼ` is a section of the differential: followed by the differential it is the
-inclusion of the boundaries. -/
+/-- The map $`B_i \longrightarrow K_j` is a section of the differential: followed by the
+differential it is the inclusion of the boundaries. -/
 private lemma fromBoundaries_d {j i : ι} (hji : c.Rel j i) :
     fromBoundaries K hji ≫ K.d j i = kernel.ι _ ≫ K.iCycles i := by
   have := K.epi_toBoundaries hji
@@ -289,37 +300,37 @@ private lemma fromBoundaries_d {j i : ι} (hji : c.Rel j i) :
 
 variable [∀ i, IsSplitEpi (K.homologyπ i)]
 
-/-- The component `r ≫ (𝟙 - π ≫ s) : Kᵢ ⟶ Bᵢ` of `Kᵢ` in the boundaries. -/
+/-- The component $`r \gg (𝟙 - \pi \gg s) : K_i \longrightarrow B_i` of $`K_i` in the boundaries. -/
 private def boundaryPart (i : ι) : K.X i ⟶ kernel (K.homologyπ i) :=
   kernel.lift _ (retraction (K.iCycles i) ≫ (𝟙 _ - K.homologyπ i ≫ section_ (K.homologyπ i)))
     (by simp [Preadditive.sub_comp])
 
-/-- The differential into `Kᵢ`, followed by the boundary component, is the corestriction of the
+/-- The differential into $`K_i`, followed by the boundary component, is the corestriction of the
 differential to the boundaries. -/
 private lemma d_boundaryPart (j i : ι) : K.d j i ≫ boundaryPart K i = K.toBoundaries j i := by
   rw [← cancel_mono (kernel.ι _)]
   simp [boundaryPart, Preadditive.comp_sub]
 
-/-- The homotopy `Kᵢ ⟶ Kⱼ` for a relation `j → i` of the shape. -/
+/-- The homotopy $`K_i \longrightarrow K_j` for a relation $`j \to i` of the shape. -/
 private def htpy (i j : ι) (hji : c.Rel j i) : K.X i ⟶ K.X j :=
   boundaryPart K i ≫ fromBoundaries K hji
 
-/-- `h ≫ d` is the boundary component `r ≫ (𝟙 - π ≫ s) ≫ ι` of `Kᵢ`. -/
+/-- $`h \gg d` is the boundary component $`r \gg (𝟙 - \pi \gg s) \gg \iota` of $`K_i`. -/
 private lemma htpy_d {i j : ι} (hji : c.Rel j i) :
     htpy K i j hji ≫ K.d j i =
       retraction (K.iCycles i) ≫ (𝟙 _ - K.homologyπ i ≫ section_ (K.homologyπ i)) ≫
         K.iCycles i := by
   simp [htpy, fromBoundaries_d, boundaryPart]
 
-/-- `d ≫ h` is the projection `𝟙 - r ≫ ι` onto the complement of the cycles. -/
+/-- $`d \gg h` is the projection $`𝟙 - r \gg \iota` onto the complement of the cycles. -/
 private lemma d_htpy {i k : ι} (hik : c.Rel i k) :
     K.d i k ≫ htpy K k i hik = 𝟙 _ - retraction (K.iCycles i) ≫ K.iCycles i := by
   rw [htpy, reassoc_of% d_boundaryPart K i k, toBoundaries_fromBoundaries]
 
-/-- The identity of `K` minus the idempotent `toHomologyComplex ≫ incl` is `d h + h d`.  The term
-`d h` is the component of `Kᵢ` in the complement of the cycles, which vanishes when no differential
-leaves `i`, and `h d` is the component in the boundaries, which vanishes when no differential
-arrives. -/
+/-- The identity of {lean}`K` minus the idempotent {lean}`K.toHomologyComplex ≫ incl K` is
+$`d h + h d`. The term $`d h` is the component of $`K_i` in the complement of the cycles, which
+vanishes when no differential leaves $`i`, and $`h d` is the component in the boundaries, which
+vanishes when no differential arrives. -/
 private lemma id_sub_toHomologyComplex_incl :
     𝟙 K - K.toHomologyComplex ≫ incl K = Homotopy.nullHomotopicMap' (htpy K) := by
   ext i
@@ -346,7 +357,7 @@ private lemma id_sub_toHomologyComplex_incl :
     have hn' : ∀ l, ¬c.Rel i l := fun l hl ↦ hn (by rwa [c.next_eq' hl])
     rw [Homotopy.nullHomotopicMap'_f_eq_zero hn' hp', reassoc_of% hB hp', hZ hn', sub_self]
 
-/-- The homotopy equivalence between `K` and the complex of its homology objects with zero
+/-- The homotopy equivalence between {lean}`K` and the complex of its homology objects with zero
 differentials. -/
 private def homotopyEquiv : HomotopyEquiv K K.homologyComplex where
   hom := K.toHomologyComplex
@@ -363,10 +374,10 @@ variable [∀ i, IsSplitEpi (K.homologyπ i)]
 
 open Split in
 /-- A complex in an abelian category whose cycles split off its terms and whose homology splits off
-its cycles is chain homotopy equivalent to a complex with zero differentials.  This applies to
-every complex of semisimple modules, for instance of vector spaces over a division ring.  The terms
-of such a complex are its homology, so by `HomotopyEquiv.toHomologyIso` they are the homology of
-`K`. -/
+its cycles is chain homotopy equivalent to a complex with zero differentials. This applies to every
+complex of semisimple modules, for instance of vector spaces over a division ring. The terms of such
+a complex are its homology, so by {name}`HomotopyEquiv.toHomologyIso` they are the homology of
+{lean}`K`. -/
 theorem exists_homotopyEquiv_d_eq_zero :
     ∃ L : HomologicalComplex C c, (∀ i j, L.d i j = 0) ∧ Nonempty (HomotopyEquiv K L) :=
   ⟨K.homologyComplex, fun _ _ ↦ rfl, ⟨homotopyEquiv K⟩⟩
@@ -378,7 +389,7 @@ namespace Acyclic
 variable [Abelian C] {K : HomologicalComplex C c} (hK : K.Acyclic)
 include hK
 
-/-- In an acyclic complex, the cycles `Zᵢ` split off the term `Kᵢ` once the cycles of the next
+/-- In an acyclic complex, the cycles $`Z_i` split off the term $`K_i` once the cycles of the next
 degree are projective. -/
 lemma isSplitMono_iCycles (i : ι) [Projective (K.cycles (c.next i))] :
     IsSplitMono (K.iCycles i) := by
@@ -416,8 +427,8 @@ namespace ChainComplex
 
 variable {C : Type*} [Category* C] [Abelian C] (K : ChainComplex C ℕ) [∀ n, Projective (K.X n)]
 
-/-- In a chain complex indexed by `ℕ` with projective terms, the cycles in degree `n` are
-projective when the homology objects below degree `n` are projective. -/
+/-- In a chain complex indexed by $`\mathbb{N}` with projective terms, the cycles in degree
+{lean}`n` are projective when the homology objects below degree {lean}`n` are projective. -/
 theorem projective_cycles_of_projective_homology_lt (n : ℕ)
     (h : ∀ j < n, Projective (K.homology j)) : Projective (K.cycles n) := by
   induction n with
@@ -433,8 +444,8 @@ theorem projective_cycles_of_projective_homology_lt (n : ℕ)
     have := K.isSplitMono_iCycles_of_projective_kernel_homologyπ (i := n + 1) (j := n) rfl
     exact K.projective_cycles_of_isSplitMono (n + 1)
 
-/-- In a chain complex indexed by `ℕ` with projective terms, the cycles in degree `n` split off
-the term when the homology objects below degree `n` are projective. -/
+/-- In a chain complex indexed by $`\mathbb{N}` with projective terms, the cycles in degree
+{lean}`n` split off the term when the homology objects below degree {lean}`n` are projective. -/
 theorem isSplitMono_iCycles_of_projective_homology_lt (n : ℕ)
     (h : ∀ j < n, Projective (K.homology j)) : IsSplitMono (K.iCycles n) := by
   cases n with
@@ -447,15 +458,16 @@ theorem isSplitMono_iCycles_of_projective_homology_lt (n : ℕ)
 
 variable [∀ n, Projective (K.homology n)]
 
-/-- In a chain complex indexed by `ℕ` whose terms and homology objects are all projective, the
-cycles are projective in every degree. -/
+/-- In a chain complex indexed by $`\mathbb{N}` whose terms and homology objects are all projective,
+the cycles are projective in every degree. -/
 theorem projective_cycles_of_projective_homology (n : ℕ) : Projective (K.cycles n) :=
   K.projective_cycles_of_projective_homology_lt n fun _ _ ↦ inferInstance
 
-/-- In a chain complex indexed by `ℕ` whose terms and homology objects are all projective, the
-cycles split off the terms in every degree.  Since the homology then also splits off the cycles
-(`HomologicalComplex.isSplitEpi_homologyπ_of_projective`), such a complex is homotopy equivalent
-to its homology with zero differentials (`HomologicalComplex.exists_homotopyEquiv_d_eq_zero`). -/
+/-- In a chain complex indexed by $`\mathbb{N}` whose terms and homology objects are all projective,
+the cycles split off the terms in every degree. Since the homology then also splits off the cycles
+({name}`HomologicalComplex.isSplitEpi_homologyπ_of_projective`), such a complex is homotopy
+equivalent to its homology with zero differentials
+({name}`HomologicalComplex.exists_homotopyEquiv_d_eq_zero`). -/
 theorem isSplitMono_iCycles_of_projective_homology (n : ℕ) : IsSplitMono (K.iCycles n) :=
   K.isSplitMono_iCycles_of_projective_homology_lt n fun _ _ ↦ inferInstance
 
@@ -474,19 +486,19 @@ variable {C : Type*} [Category* C] [Abelian C] {ι : Type*} {c : ComplexShape ι
   [∀ i, IsSplitEpi (K.homologyπ i)] [∀ i, IsSplitMono (L.iCycles i)]
   [∀ i, IsSplitEpi (L.homologyπ i)] (f : K ⟶ L)
 
-/-- The map `G = e_K⁻¹ ≫ f ≫ e_L` between the complexes of homology objects, through the homotopy
-equivalences `e_K` and `e_L` of `K` and `L` with their homology. -/
+/-- The map $`G = e_K^{-1} \gg f \gg e_L` between the complexes of homology objects, through the
+homotopy equivalences $`e_K` and $`e_L` of {lean}`K` and {lean}`L` with their homology. -/
 private def homologyComplexMap : K.homologyComplex ⟶ L.homologyComplex :=
   (homotopyEquiv K).inv ≫ f ≫ (homotopyEquiv L).hom
 
-/-- For a quasi-isomorphism `f`, the map `G` is a quasi-isomorphism between complexes with zero
-differentials, hence an isomorphism. -/
+/-- For a quasi-isomorphism {lean}`f`, the map $`G` is a quasi-isomorphism between complexes with
+zero differentials, hence an isomorphism. -/
 private instance isIso_homologyComplexMap [QuasiIso f] : IsIso (homologyComplexMap f) :=
   have : QuasiIso (homologyComplexMap f) := by rw [homologyComplexMap]; infer_instance
   isIso_of_quasiIso_of_d_eq_zero _ (fun _ _ ↦ rfl) (fun _ _ ↦ rfl)
 
-/-- `f` is homotopic to `e_K ≫ G ≫ e_L⁻¹`, since `e_K ≫ e_K⁻¹` and `e_L ≫ e_L⁻¹` are homotopic to
-the identities. -/
+/-- {lean}`f` is homotopic to $`e_K \gg G \gg e_L^{-1}`, since $`e_K \gg e_K^{-1}` and
+$`e_L \gg e_L^{-1}` are homotopic to the identities. -/
 private def homotopyHomologyComplexMap :
     Homotopy ((homotopyEquiv K).hom ≫ homologyComplexMap f ≫ (homotopyEquiv L).inv) f :=
   (Homotopy.ofEq (by simp [homologyComplexMap])).trans
@@ -495,18 +507,20 @@ private def homotopyHomologyComplexMap :
         (((homotopyEquiv L).homotopyHomInvId.compLeft f).trans
           (Homotopy.ofEq (Category.comp_id f)))))
 
-/-- **A quasi-isomorphism of split complexes is a homotopy equivalence.**  Let `f : K ⟶ L` be a
-quasi-isomorphism between complexes in an abelian category whose cycles split off their terms and
-whose homology splits off their cycles, for instance complexes of vector spaces over a division
-ring (see `TauCeti.Algebra.Homology.Semisimple`).  This is a homotopy equivalence with underlying
-morphism `f` (`HomotopyEquiv.ofQuasiIso_hom`), together with a chosen homotopy inverse and chosen
+/-- *A quasi-isomorphism of split complexes is a homotopy equivalence.* Let
+$`f : K \longrightarrow L` be a quasi-isomorphism between complexes in an abelian category whose
+cycles split off their terms and whose homology splits off their cycles, for instance complexes of
+vector spaces over a division ring (see {module -checked}`TauCeti.Algebra.Homology.Semisimple`).
+This is a homotopy equivalence with underlying morphism {lean}`f`
+({forward}`HomotopyEquiv.ofQuasiIso_hom`), together with a chosen homotopy inverse and chosen
 homotopies. -/
 def _root_.HomotopyEquiv.ofQuasiIso [QuasiIso f] : HomotopyEquiv K L :=
   -- `K ≃ H(K) ≅ H(L) ≃ L`, with the middle isomorphism `G`, and `f` is homotopic to the composite
   (((homotopyEquiv K).trans ((HomotopyEquiv.ofIso (asIso (homologyComplexMap f))).trans
     (homotopyEquiv L).symm))).copy (homotopyHomologyComplexMap f)
 
-/-- The homotopy equivalence `HomotopyEquiv.ofQuasiIso f` has underlying morphism `f`. -/
+/-- The homotopy equivalence {lean}`HomotopyEquiv.ofQuasiIso f` has underlying morphism {lean}`f`.
+-/
 @[simp]
 theorem _root_.HomotopyEquiv.ofQuasiIso_hom [QuasiIso f] : (HomotopyEquiv.ofQuasiIso f).hom = f :=
   (rfl)

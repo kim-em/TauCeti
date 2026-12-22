@@ -9,38 +9,41 @@ public import TauCeti.Algebra.Homology.SquareZero
 public import TauCeti.LinearAlgebra.End.LocallyNilpotent
 public import TauCeti.LinearAlgebra.Finsupp.Supported
 import TauCeti.Algebra.Group.Semiconj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exactness from a contracting homotopy up to lower-order terms
 
-A square-zero endomorphism `d` of a module is exact, `ker d ≤ range d`, as soon as some `h` makes
-`d h + h d` invertible: `d h + h d` commutes with `d`, so its inverse sends cycles to cycles, and
-every cycle `x = (d h + h d) y` with `d y = 0` is the boundary `d (h y)`
-(`LinearMap.ker_le_range_of_isUnit`). Invertibility holds when `d h + h d` differs from the
-identity by a locally nilpotent endomorphism, and on a free module `ι →₀ S` that is the case when
-the difference strictly lowers a weight on the basis whose strict order is well-founded
-(`Module.End.exists_pow_apply_eq_zero_of_forall_mem_support_lt`,
-`LinearMap.ker_le_range_of_forall_mem_support_lt`).
+A square-zero endomorphism $`d` of a module is exact, $`\ker d \le \operatorname{range} d`, as soon
+as some $`h` makes $`dh + hd` invertible: $`dh + hd` commutes with $`d`, so its inverse sends cycles
+to cycles, and every cycle $`x = (dh + hd)(y)` with $`d(y) = 0` is the boundary $`d(h(y))`
+({forward}`LinearMap.ker_le_range_of_isUnit`). Invertibility holds when $`dh + hd` differs from the
+identity by a locally nilpotent endomorphism, and on a free module $`\iota \to_0 S` that is the case
+when the difference strictly lowers a weight on the basis whose strict order is well-founded
+({name}`Module.End.exists_pow_apply_eq_zero_of_forall_mem_support_lt`,
+{forward}`LinearMap.ker_le_range_of_forall_mem_support_lt`).
 
 This is the algebraic core of the discrete Morse theory (algebraic Gaussian elimination) used to
-compute grid homology: `h` reverses a matching of generators joined by the leading part of `d`,
-and the remaining terms of `d h + h d - 1` are of lower order for a filtration.
+compute grid homology: $`h` reverses a matching of generators joined by the leading part of $`d`,
+and the remaining terms of $`dh + hd - 1` are of lower order for a filtration.
 
 ## Main results
 
-* `LinearMap.ker_le_range_of_isUnit`: a square-zero endomorphism `d` is exact if `d h + h d` is a
-  unit for some `h`.
-* `LinearMap.ker_le_range_of_forall_mem_support_lt`: a square-zero endomorphism `d` of `ι →₀ S`
-  is exact if `d h + h d - 1` strictly lowers a well-founded weight on the basis.
-* `LinearMap.ker_le_range_of_matching`: a square-zero endomorphism of `ι →₀ S` is exact if its
-  terms of leading (well-founded) weight form a perfect matching of the generators with unit
-  coefficients.
+* {forward}`LinearMap.ker_le_range_of_isUnit`: a square-zero endomorphism $`d` is exact if
+  $`dh + hd` is a unit for some $`h`.
+* {forward}`LinearMap.ker_le_range_of_forall_mem_support_lt`: a square-zero endomorphism $`d` of
+  $`\iota \to_0 S` is exact if $`dh + hd - 1` strictly lowers a well-founded weight on the basis.
+* {forward}`LinearMap.ker_le_range_of_matching`: a square-zero endomorphism of $`\iota \to_0 S` is
+  exact if its terms of leading (well-founded) weight form a perfect matching of the generators with
+  unit coefficients.
 
 ## References
 
 The matching criterion is the case of a perfect matching in algebraic discrete Morse theory:
-E. Sköldberg, *Morse theory from an algebraic viewpoint*, Trans. Amer. Math. Soc. 358 (2006),
-and M. Jöllenbeck, V. Welker, *Minimal resolutions via algebraic discrete Morse theory*,
+E. Sköldberg, _Morse theory from an algebraic viewpoint_, Trans. Amer. Math. Soc. 358 (2006),
+and M. Jöllenbeck, V. Welker, _Minimal resolutions via algebraic discrete Morse theory_,
 Mem. Amer. Math. Soc. 197 (2009), no. 923.
 -/
 
@@ -54,9 +57,9 @@ section Semiring
 
 variable {S M : Type*} [Semiring S] [AddCommMonoid M] [Module S M]
 
-/-- **A contracting homotopy up to a unit makes a square-zero endomorphism exact.** If `d ∘ d = 0`
-and `d h + h d` is invertible for some `h`, then every element of the kernel of `d` is in its
-image. -/
+/-- *A contracting homotopy up to a unit makes a square-zero endomorphism exact.* If
+$`d \circ d = 0` and $`dh + hd` is invertible for some {lean}`h`, then every element of the kernel
+of {lean}`d` is in its image. -/
 theorem ker_le_range_of_isUnit (d : M →ₗ[S] M) (hd : d ∘ₗ d = 0) (h : M →ₗ[S] M)
     (hu : IsUnit (d * h + h * d : Module.End S M)) : ker d ≤ range d := by
   intro x hx
@@ -78,8 +81,8 @@ end Semiring
 
 variable {S M : Type*} [Ring S] [AddCommGroup M] [Module S M]
 
-/-- A square-zero endomorphism `d` is exact if `d h + h d - 1` is locally nilpotent for some
-`h`. -/
+/-- A square-zero endomorphism {lean}`d` is exact if $`dh + hd - 1` is locally nilpotent for some
+{lean}`h`. -/
 theorem ker_le_range_of_forall_exists_pow_apply_eq_zero (d : M →ₗ[S] M) (hd : d ∘ₗ d = 0)
     (h : M →ₗ[S] M) (hν : ∀ x, ∃ k, ((d * h + h * d - 1 : Module.End S M) ^ k) x = 0) :
     ker d ≤ range d := by
@@ -87,10 +90,11 @@ theorem ker_le_range_of_forall_exists_pow_apply_eq_zero (d : M →ₗ[S] M) (hd 
   rw [add_sub_cancel] at hu
   exact d.ker_le_range_of_isUnit hd h hu
 
-/-- **Exactness from a contracting homotopy up to lower-order terms.** A square-zero endomorphism
-`d` of `ι →₀ S` is exact if for some `h` the endomorphism `d h + h d - 1` sends each basis
-vector into the span of the basis vectors of strictly smaller weight, for a weight `w` whose strict
-order `w j < w i` is well-founded (for instance any weight when `ι` is finite). -/
+/-- *Exactness from a contracting homotopy up to lower-order terms.* A square-zero endomorphism
+{lean}`d` of {lean}`ι →₀ S` is exact if for some {lean}`h` the endomorphism $`dh + hd - 1` sends
+each basis vector into the span of the basis vectors of strictly smaller weight, for a weight
+{lean}`w` whose strict order $`w(j) < w(i)` is well-founded (for instance any weight when {lean}`ι`
+is finite). -/
 theorem ker_le_range_of_forall_mem_support_lt {ι α : Type*} [LT α]
     (d : (ι →₀ S) →ₗ[S] (ι →₀ S)) (hd : d ∘ₗ d = 0) {h : (ι →₀ S) →ₗ[S] (ι →₀ S)} (w : ι → α)
     (hw : WellFounded (InvImage (· < ·) w))
@@ -114,8 +118,8 @@ variable (d : (ι →₀ S) →ₗ[S] (ι →₀ S)) (h : (ι →₀ S) →ₗ[S
   (hsupp : ∀ i, ∀ j ∈ (d (Finsupp.single i 1)).support, w j < w i ∨ (src i ∧ j = p i))
 
 include hp hsrc hh hlow hcoef hsupp in
-/-- At a source `i`, `d h + h d - 1` lowers the weight: `h` kills `i` and sends the matching term
-of `d i` back to `i`. -/
+/-- At a source {lean}`i`, $`dh + hd - 1` lowers the weight: {lean}`h` kills {lean}`i` and sends
+the matching term of $`d(i)` back to {lean}`i`. -/
 private theorem matching_homotopy_mem_supported_of_src (i : ι) (hi : src i) :
     d (h (Finsupp.single i 1)) + h (d (Finsupp.single i 1)) - Finsupp.single i 1 ∈
       supported S S {j | w j < w i} := by
@@ -131,8 +135,9 @@ private theorem matching_homotopy_mem_supported_of_src (i : ι) (hi : src i) :
     fun j hj ↦ (hsupp i j hj).imp_right And.right)
 
 include hp hsrc hh hlow hcoef hsupp hwp in
-/-- At a non-source `i`, `d h + h d - 1` lowers the weight: `h` sends `i` to `u⁻¹ • p i`, where
-`u` is the coefficient of `i` in `d (p i)`, and `d (u⁻¹ • p i)` is `i` up to lower terms. -/
+/-- At a non-source {lean}`i`, $`dh + hd - 1` lowers the weight: {lean}`h` sends {lean}`i` to
+$`u^{-1} \cdot p i`, where $`u` is the coefficient of {lean}`i` in $`d(p(i))`, and
+$`d(u^{-1} \cdot p(i))` is {lean}`i` up to lower terms. -/
 private theorem matching_homotopy_mem_supported_of_not_src (i : ι) (hi : ¬src i) :
     d (h (Finsupp.single i 1)) + h (d (Finsupp.single i 1)) - Finsupp.single i 1 ∈
       supported S S {j | w j < w i} := by
@@ -163,16 +168,17 @@ private theorem matching_homotopy_mem_supported_of_not_src (i : ι) (hi : ¬src 
 
 end Matching
 
-/-- **Exactness from a weight-preserving matching of generators.** Let `d` be a square-zero
-endomorphism of `ι →₀ S`, where `ι` is weighted by `w` with a well-founded strict order
-`w j < w i` (for instance any weight when `ι` is finite), and let `p` be an involution of `ι`
-preserving `w` that pairs each generator marked as a *source* with one that is not. Suppose
-that every term of `d` strictly lowers the weight, except the term from each source `i` to its
-partner `p i`, whose coefficient is a unit `u`. Then `d` is exact: the homotopy `h` sending each
-non-source `p i` to `u⁻¹ • i` makes `d h + h d - 1` strictly lower the weight.
+/-- *Exactness from a weight-preserving matching of generators.* Let {lean}`d` be a square-zero
+endomorphism of {lean}`ι →₀ S`, where {lean}`ι` is weighted by {lean}`w` with a well-founded strict
+order $`w(j) < w(i)` (for instance any weight when {lean}`ι` is finite), and let {lean}`p` be an
+involution of {lean}`ι` preserving {lean}`w` that pairs each generator marked as a _source_ with one
+that is not. Suppose that every term of {lean}`d` strictly lowers the weight, except the term from
+each source $`i` to its partner $`p(i)`, whose coefficient is a unit $`u`. Then {lean}`d` is exact:
+the homotopy $`h` sending each non-source $`p(i)` to $`u^{-1} \cdot i` makes $`dh + hd - 1` strictly
+lower the weight.
 
 This is algebraic discrete Morse theory in its simplest form, a perfect matching of the generators
-by the leading part of `d`. -/
+by the leading part of {lean}`d`. -/
 theorem ker_le_range_of_matching {ι α : Type*} [LT α] (d : (ι →₀ S) →ₗ[S] (ι →₀ S))
     (hd : d ∘ₗ d = 0) (w : ι → α) (hw : WellFounded (InvImage (· < ·) w)) (p : ι → ι)
     (src : ι → Prop) (hp : Function.Involutive p) (hwp : ∀ i, w (p i) = w i)

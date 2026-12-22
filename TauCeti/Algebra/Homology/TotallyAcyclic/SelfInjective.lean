@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Homology.TotallyAcyclic.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Injective
 
+set_option doc.verso true
+
 /-!
 # Total acyclicity over self-injective rings
 
@@ -17,7 +19,7 @@ Applied to the opposite ring, this supplies the same assertion for right modules
 
 ## References
 
-* Ragnar-Olaf Buchweitz, *Maximal Cohen–Macaulay Modules and Tate Cohomology*, Section 4.
+* Ragnar-Olaf Buchweitz, _Maximal Cohen–Macaulay Modules and Tate Cohomology_, Section 4.
 -/
 
 public section

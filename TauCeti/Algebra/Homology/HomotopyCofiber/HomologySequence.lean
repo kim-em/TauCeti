@@ -8,63 +8,82 @@ module
 public import Mathlib.Algebra.Homology.HomologySequence
 public import TauCeti.Algebra.Homology.ComplexShape.Basic
 public import TauCeti.Algebra.Homology.HomotopyCofiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homology sequence of a mapping cone
 
-For a morphism `φ : F ⟶ G` of homological complexes in an abelian category, the mapping cone
-`homotopyCofiber φ` sits in the long exact sequence
+For a morphism $`\varphi : F \longrightarrow G` of homological complexes in an abelian category, the
+mapping cone $`\operatorname{homotopyCofiber}(\varphi)` sits in the long exact sequence
 
-`⋯ ⟶ H_i(F) ⟶ H_i(G) ⟶ H_i(cone φ) ⟶ H_j(F) ⟶ H_j(G) ⟶ ⋯`, for `c.Rel i j`,
+$`\cdots \longrightarrow H_i(F) \longrightarrow H_i(G) \longrightarrow H_i(\operatorname{cone}(\varphi)) \longrightarrow H_j(F) \longrightarrow H_j(G) \longrightarrow \cdots`,
+for {name}`ComplexShape.Rel` of $`c` holding at $`i` and $`j`,
 
-whose maps are `homologyMap φ`, the map `homologyMap (inr φ)` induced by the inclusion of `G`
-into the cone, and the connecting map `homotopyCofiber.homologyδ φ hc i j hij`. For chain
-complexes indexed by `ℕ` this is the sequence
-`H_m(F) ⟶ H_m(G) ⟶ H_m(cone φ) ⟶ H_(m-1)(F) ⟶ H_(m-1)(G)`, ending with the surjection
-`H_0(G) ⟶ H_0(cone φ)`. It is how relative homology, the homology of a mapping cone, compares the
-homologies of `F` and of `G`: the cone is acyclic in a range of degrees exactly when `φ` is an
-isomorphism on homology in the corresponding range.
+whose maps are $`\operatorname{homologyMap}(\varphi)`, the map
+{name}`HomologicalComplex.homologyMap` of {name}`HomologicalComplex.homotopyCofiber.inr` applied to
+φ induced by the inclusion of $`G` into the cone, and the connecting map
+{forward}`HomologicalComplex.homotopyCofiber.homologyδ` applied to φ, hc, $`i`, $`j` and hij. For
+chain complexes indexed by $`\mathbb{N}` this is the sequence
+$`H_m(F) \longrightarrow H_m(G) \longrightarrow H_m(\operatorname{cone}(\varphi)) \longrightarrow H_{m-1}(F) \longrightarrow H_{m-1}(G)`,
+ending with the surjection $`H_0(G) \longrightarrow H_0(\operatorname{cone}(\varphi))`. It is how
+relative homology, the homology of a mapping cone, compares the homologies of $`F` and of $`G`: the
+cone is acyclic in a range of degrees exactly when $`\varphi` is an isomorphism on homology in the
+corresponding range.
 
 The sequence is the homology sequence of the degreewise split short exact sequence
-`G ⟶ homotopyCofiber φ ⟶ homotopyCofiber (F ⟶ 0)` (`homotopyCofiber.coneShortComplex`). The cone
-of `F ⟶ 0` is `F` shifted by one degree with negated differential, so that its homology in degree
-`i` is that of `F` in degree `j` (`homotopyCofiber.homologyZeroIso`). Under this identification
-the connecting map of the short exact sequence is `homologyMap φ`
-(`homotopyCofiber.δ_coneShortComplex_eq`).
+$`G \longrightarrow \operatorname{homotopyCofiber}(\varphi) \longrightarrow \operatorname{homotopyCofiber}(F \longrightarrow 0)`
+({name (full := HomologicalComplex.homotopyCofiber.coneShortComplex)}`homotopyCofiber.coneShortComplex`).
+The cone of $`F \longrightarrow 0` is $`F` shifted by one degree with negated differential, so that
+its homology in degree $`i` is that of $`F` in degree $`j`
+({forward (full := HomologicalComplex.homotopyCofiber.homologyZeroIso)}`homotopyCofiber.homologyZeroIso`).
+Under this identification the connecting map of the short exact sequence is
+$`\operatorname{homologyMap}(\varphi)`
+({forward (full := HomologicalComplex.homotopyCofiber.δ_coneShortComplex_eq)}`homotopyCofiber.δ_coneShortComplex_eq`).
 
-As for `homotopyCofiber.coneShortComplex`, every index of the complex shape is assumed to be the
-target of some relation; this holds for `ComplexShape.down ℕ`, `ComplexShape.up ℤ` and
-`ComplexShape.down ℤ`.
+As for
+{name (full := HomologicalComplex.homotopyCofiber.coneShortComplex)}`homotopyCofiber.coneShortComplex`,
+every index of the complex shape is assumed to be the target of some relation; this holds for
+{lean}`ComplexShape.down ℕ`, {lean}`ComplexShape.up ℤ` and {lean}`ComplexShape.down ℤ`.
 
 ## Main definitions
 
-* `HomologicalComplex.homotopyCofiber.zeroXIso`: the term of the cone of `F ⟶ 0` in degree `i` is
-  the term of `F` in degree `j`, for `c.Rel i j`.
-* `HomologicalComplex.homotopyCofiber.homologyZeroIso`: the homology of the cone of `F ⟶ 0` in
-  degree `i` is the homology of `F` in degree `j`, for `c.Rel i j`.
-* `HomologicalComplex.homotopyCofiber.homologyδ`: the connecting map
-  `H_i(cone φ) ⟶ H_j(F)` of the homology sequence of a mapping cone.
+* {forward}`HomologicalComplex.homotopyCofiber.zeroXIso`: the term of the cone of
+  $`F \longrightarrow 0` in degree $`i` is the term of $`F` in degree $`j`, for
+  {name}`ComplexShape.Rel` of $`c` holding at $`i` and $`j`.
+* {forward}`HomologicalComplex.homotopyCofiber.homologyZeroIso`: the homology of the cone of
+  $`F \longrightarrow 0` in degree $`i` is the homology of $`F` in degree $`j`, for
+  {name}`ComplexShape.Rel` of $`c` holding at $`i` and $`j`.
+* {forward}`HomologicalComplex.homotopyCofiber.homologyδ`: the connecting map
+  $`H_i(\operatorname{cone}(\varphi)) \longrightarrow H_j(F)` of the homology sequence of a mapping
+  cone.
 
 ## Main results
 
-* `HomologicalComplex.homotopyCofiber.δ_coneShortComplex_eq`: the connecting map of the short
-  exact sequence `G ⟶ cone φ ⟶ cone (F ⟶ 0)` is `homologyMap φ`.
-* `HomologicalComplex.homotopyCofiber.homologyπ_homologyδ`: the connecting map sends the class of
-  a cycle `(x, y)` of the cone to the class of `x`.
-* `HomologicalComplex.homotopyCofiber.exact_homologyMap_homologyMap_inr`,
-  `HomologicalComplex.homotopyCofiber.exact_homologyMap_inr_homologyδ`,
-  `HomologicalComplex.homotopyCofiber.exact_homologyδ_homologyMap`: exactness of the homology
-  sequence of a mapping cone at `H_i(G)`, at `H_i(cone φ)` and at `H_j(F)`.
-* `HomologicalComplex.homotopyCofiber.epi_homologyMap_inr`: in a degree with no successor, such as
-  degree `0` of a chain complex, `H_i(G) ⟶ H_i(cone φ)` is onto.
-* `HomologicalComplex.homotopyCofiber.mono_homologyMap_of_isZero`,
-  `HomologicalComplex.homotopyCofiber.epi_homologyMap_of_isZero`,
-  `HomologicalComplex.homotopyCofiber.isZero_homology_of_epi_of_mono`: vanishing of the homology
-  of the cone against injectivity and surjectivity of `homologyMap φ`.
+* {forward}`HomologicalComplex.homotopyCofiber.δ_coneShortComplex_eq`: the connecting map of the
+  short exact sequence
+  $`G \longrightarrow \operatorname{cone}(\varphi) \longrightarrow \operatorname{cone}(F \longrightarrow 0)`
+  is $`\operatorname{homologyMap}(\varphi)`.
+* {forward}`HomologicalComplex.homotopyCofiber.homologyπ_homologyδ`: the connecting map sends the
+  class of a cycle $`(x, y)` of the cone to the class of $`x`.
+* {forward}`HomologicalComplex.homotopyCofiber.exact_homologyMap_homologyMap_inr`,
+  {forward}`HomologicalComplex.homotopyCofiber.exact_homologyMap_inr_homologyδ`,
+  {forward}`HomologicalComplex.homotopyCofiber.exact_homologyδ_homologyMap`: exactness of the
+  homology sequence of a mapping cone at $`H_i(G)`, at $`H_i(\operatorname{cone}(\varphi))` and at
+  $`H_j(F)`.
+* {forward}`HomologicalComplex.homotopyCofiber.epi_homologyMap_inr`: in a degree with no successor,
+  such as degree $`0` of a chain complex,
+  $`H_i(G) \longrightarrow H_i(\operatorname{cone}(\varphi))` is onto.
+* {forward}`HomologicalComplex.homotopyCofiber.mono_homologyMap_of_isZero`,
+  {forward}`HomologicalComplex.homotopyCofiber.epi_homologyMap_of_isZero`,
+  {forward}`HomologicalComplex.homotopyCofiber.isZero_homology_of_epi_of_mono`: vanishing of the
+  homology of the cone against injectivity and surjectivity of
+  $`\operatorname{homologyMap}(\varphi)`.
 
 ## References
 
-* C. A. Weibel, *An introduction to homological algebra*, Section 1.5.
+* C. A. Weibel, _An introduction to homological algebra_, Section 1.5.
 -/
 
 public section
@@ -75,8 +94,9 @@ namespace HomologicalComplex.homotopyCofiber
 
 variable {C ι : Type*} [Category* C] [Abelian C] {c : ComplexShape ι} [DecidableRel c.Rel]
 
-/-- The `F`-component `fstX x` of a cycle `x` of the mapping cone of `φ : F ⟶ G` in degree `i`,
-read in degree `j` for `c.Rel i j`, is a cycle of `F`. -/
+/-- The {lean}`F`-component $`\operatorname{fstX}(x)` of a cycle $`x` of the mapping cone of
+$`\varphi : F \longrightarrow G` in degree {lean}`i`, read in degree {lean}`j` for
+{lean}`c.Rel i j`, is a cycle of {lean}`F`. -/
 @[reassoc (attr := simp)]
 lemma iCycles_fstX_d {F G : HomologicalComplex C c} (φ : F ⟶ G) (i j k : ι) (hij : c.Rel i j) :
     (homotopyCofiber φ).iCycles i ≫ fstX φ i j hij ≫ F.d j k = 0 := by
@@ -85,14 +105,15 @@ lemma iCycles_fstX_d {F G : HomologicalComplex C c} (φ : F ⟶ G) (i j k : ι) 
     simpa [d_fstX φ i j k hij hjk] using h
   · simp [F.shape _ _ hjk]
 
-/-! ### The homology of the cone of `F ⟶ 0` -/
+/-! ### The homology of the cone of $`F \longrightarrow 0` -/
 
 section Zero
 
 variable (F : HomologicalComplex C c) (hc : ∀ j, ∃ i, c.Rel i j)
 
-/-- In the mapping cone of `F ⟶ 0`, the term in degree `i` is the term of `F` in degree `j`, for
-`c.Rel i j`, through the projection `fstX` and the inclusion `inlX`. -/
+/-- In the mapping cone of $`F \longrightarrow 0`, the term in degree {lean}`i` is the term of
+{lean}`F` in degree {lean}`j`, for {lean}`c.Rel i j`, through the projection {name}`fstX` and the
+inclusion {name}`inlX`. -/
 noncomputable def zeroXIso (i j : ι) (hij : c.Rel i j) :
     (homotopyCofiber (0 : F ⟶ 0)).X i ≅ F.X j where
   hom := fstX (0 : F ⟶ 0) i j hij
@@ -108,16 +129,17 @@ lemma zeroXIso_hom (i j : ι) (hij : c.Rel i j) :
 lemma zeroXIso_inv (i j : ι) (hij : c.Rel i j) :
     (zeroXIso F i j hij).inv = inlX (0 : F ⟶ 0) j i hij := (rfl)
 
-/-- In a degree `i` with no successor, such as degree `0` of a chain complex, the term of the
-cone of `F ⟶ 0` vanishes. -/
+/-- In a degree {lean}`i` with no successor, such as degree $`0` of a chain complex, the term of the
+cone of $`F \longrightarrow 0` vanishes. -/
 lemma isZero_X_zero_of_not_rel (i : ι) (hi : ¬ c.Rel i (c.next i)) :
     IsZero ((homotopyCofiber (0 : F ⟶ 0)).X i) :=
   isZero_X (0 : F ⟶ 0) i ((eval C c i).map_isZero (Limits.isZero_zero _))
     fun _ hij => absurd (c.next_eq' hij ▸ hij) hi
 
-/-- The morphism from the short complex of the mapping cone of `F ⟶ 0` in degree `i` to that of
-`F` in degree `j`, for `c.Rel i j`, given by `-fstX`, `fstX` and `-fstX`, written through the
-isomorphisms `zeroXIso`. -/
+/-- The morphism from the short complex of the mapping cone of $`F \longrightarrow 0` in degree
+{lean}`i` to that of {lean}`F` in degree {lean}`j`, for {lean}`c.Rel i j`, given by the negative of
+{name}`fstX`, {name}`fstX` and the negative of {name}`fstX`, written through the isomorphisms
+{name}`zeroXIso`. -/
 private noncomputable def zeroScHom (i j : ι) (hij : c.Rel i j) :
     (homotopyCofiber (0 : F ⟶ 0)).sc' (c.prev i) i j ⟶ F.sc' i j (c.next j) where
   τ₁ := -(zeroXIso F (c.prev i) i (c.rel_prev_of_forall_exists_rel hc i)).hom
@@ -140,9 +162,9 @@ private lemma isIso_homologyMap_zeroScHom (i j : ι) (hij : c.Rel i j) :
     · infer_instance
     · exact ⟨fun _ _ _ => (isZero_X_zero_of_not_rel F j hj).eq_of_tgt _ _⟩
 
-/-- **The homology of the cone of `F ⟶ 0`.** In degree `i`, it is the homology of `F` in degree
-`j`, for `c.Rel i j`: the cone of `F ⟶ 0` is `F` shifted by one degree, with negated
-differential. -/
+/-- *The homology of the cone of $`F \longrightarrow 0`.* In degree {lean}`i`, it is the homology of
+{lean}`F` in degree {lean}`j`, for {lean}`c.Rel i j`: the cone of $`F \longrightarrow 0` is
+{lean}`F` shifted by one degree, with negated differential. -/
 noncomputable def homologyZeroIso (i j : ι) (hij : c.Rel i j) :
     (homotopyCofiber (0 : F ⟶ 0)).homology i ≅ F.homology j :=
   (homotopyCofiber (0 : F ⟶ 0)).homologyIsoSc' (c.prev i) i j rfl (c.next_eq' hij) ≪≫
@@ -150,8 +172,9 @@ noncomputable def homologyZeroIso (i j : ι) (hij : c.Rel i j) :
       (isIso_homologyMap_zeroScHom F hc i j hij) ≪≫
     (F.homologyIsoSc' i j (c.next j) (c.prev_eq' hij) rfl).symm
 
-/-- The isomorphism `homologyZeroIso` sends the class of a cycle `x` of the cone of `F ⟶ 0` in
-degree `i` to the class of the cycle `fstX x` of `F` in degree `j`. -/
+/-- The isomorphism {name}`homologyZeroIso` sends the class of a cycle $`x` of the cone of
+$`F \longrightarrow 0` in degree {lean}`i` to the class of the cycle $`\operatorname{fstX}(x)` of
+{lean}`F` in degree {lean}`j`. -/
 @[reassoc]
 lemma homologyπ_homologyZeroIso_hom (i j : ι) (hij : c.Rel i j) :
     (homotopyCofiber (0 : F ⟶ 0)).homologyπ i ≫ (homologyZeroIso F hc i j hij).hom =
@@ -174,9 +197,10 @@ section Cone
 
 variable {F G : HomologicalComplex C c} (φ : F ⟶ G) (hc : ∀ j, ∃ i, c.Rel i j)
 
-/-- **The connecting map of a mapping cone.** The connecting map of the short exact sequence
-`G ⟶ cone φ ⟶ cone (F ⟶ 0)`, under the identification of the homology of the cone of `F ⟶ 0` in
-degree `i` with the homology of `F` in degree `j`, is `homologyMap φ`. -/
+/-- *The connecting map of a mapping cone.* The connecting map of the short exact sequence
+$`G \longrightarrow \operatorname{cone}(\varphi) \longrightarrow \operatorname{cone}(F \longrightarrow 0)`,
+under the identification of the homology of the cone of $`F \longrightarrow 0` in degree {lean}`i`
+with the homology of {lean}`F` in degree {lean}`j`, is {lean}`homologyMap φ`. -/
 theorem δ_coneShortComplex_eq (i j : ι) (hij : c.Rel i j) :
     (coneShortComplex_shortExact φ hc).δ i j hij =
       (homologyZeroIso F hc i j hij).hom ≫ homologyMap φ j := by
@@ -204,15 +228,17 @@ theorem δ_coneShortComplex_eq (i j : ι) (hij : c.Rel i j) :
   rw [hK, id_comp] at h
   simpa using h
 
-/-- **The connecting map of the homology sequence of a mapping cone**, `H_i(cone φ) ⟶ H_j(F)` for
-`c.Rel i j`. On the class of a cycle `(x, y)` of the cone, `x` in `F` and `y` in `G`, it is the
-class of the cycle `x` of `F`. -/
+/-- *The connecting map of the homology sequence of a mapping cone*,
+$`H_i(\operatorname{cone}(\varphi)) \longrightarrow H_j(F)` for {lean}`c.Rel i j`. On the class of a
+cycle $`(x, y)` of the cone, $`x` in {lean}`F` and $`y` in {lean}`G`, it is the class of the cycle
+$`x` of {lean}`F`. -/
 noncomputable def homologyδ (i j : ι) (hij : c.Rel i j) :
     (homotopyCofiber φ).homology i ⟶ F.homology j :=
   homologyMap (coneShortComplex φ hc).g i ≫ (homologyZeroIso F hc i j hij).hom
 
-/-- The connecting map `homologyδ` sends the class of a cycle `(x, y)` of the cone of `φ` in
-degree `i`, `x` in `F` and `y` in `G`, to the class of the cycle `x` of `F` in degree `j`. -/
+/-- The connecting map {name}`homologyδ` sends the class of a cycle $`(x, y)` of the cone of
+{lean}`φ` in degree {lean}`i`, $`x` in {lean}`F` and $`y` in {lean}`G`, to the class of the cycle
+$`x` of {lean}`F` in degree {lean}`j`. -/
 @[reassoc]
 lemma homologyπ_homologyδ (i j : ι) (hij : c.Rel i j) :
     (homotopyCofiber φ).homologyπ i ≫ homologyδ φ hc i j hij =
@@ -240,7 +266,8 @@ lemma homologyδ_comp_homologyMap (i j : ι) (hij : c.Rel i j) :
   rw [homologyδ, assoc, ← δ_coneShortComplex_eq]
   exact (coneShortComplex_shortExact φ hc).comp_δ i j hij
 
-/-- Exactness of `H_j(F) ⟶ H_j(G) ⟶ H_j(cone φ)`. -/
+/-- Exactness of $`H_j(F) \longrightarrow H_j(G) \longrightarrow H_j(\operatorname{cone}(\varphi))`.
+-/
 theorem exact_homologyMap_homologyMap_inr (j : ι) :
     (ShortComplex.mk _ _ (homologyMap_comp_homologyMap_inr φ hc j)).Exact := by
   obtain ⟨i, hij⟩ := hc j
@@ -253,7 +280,8 @@ theorem exact_homologyMap_homologyMap_inr (j : ι) :
       τ₃ := 𝟙 _
       comm₁₂ := by simp [δ_coneShortComplex_eq] }).1 (hS.homology_exact₁ i j hij)
 
-/-- Exactness of `H_i(G) ⟶ H_i(cone φ) ⟶ H_j(F)`, for `c.Rel i j`. -/
+/-- Exactness of $`H_i(G) \longrightarrow H_i(\operatorname{cone}(\varphi)) \longrightarrow H_j(F)`,
+for {lean}`c.Rel i j`. -/
 theorem exact_homologyMap_inr_homologyδ (i j : ι) (hij : c.Rel i j) :
     (ShortComplex.mk _ _ (homologyMap_inr_comp_homologyδ φ hc i j hij)).Exact := by
   have hS := coneShortComplex_shortExact φ hc
@@ -266,7 +294,8 @@ theorem exact_homologyMap_inr_homologyδ (i j : ι) (hij : c.Rel i j) :
       τ₃ := (homologyZeroIso F hc i j hij).hom
       comm₂₃ := by simp [homologyδ] }).1 (hS.homology_exact₂ i)
 
-/-- Exactness of `H_i(cone φ) ⟶ H_j(F) ⟶ H_j(G)`, for `c.Rel i j`. -/
+/-- Exactness of $`H_i(\operatorname{cone}(\varphi)) \longrightarrow H_j(F) \longrightarrow H_j(G)`,
+for {lean}`c.Rel i j`. -/
 theorem exact_homologyδ_homologyMap (i j : ι) (hij : c.Rel i j) :
     (ShortComplex.mk _ _ (homologyδ_comp_homologyMap φ hc i j hij)).Exact := by
   have hS := coneShortComplex_shortExact φ hc
@@ -280,8 +309,8 @@ theorem exact_homologyδ_homologyMap (i j : ι) (hij : c.Rel i j) :
       comm₂₃ := by simp [δ_coneShortComplex_eq] }).1 (hS.homology_exact₃ i j hij)
 
 include hc in
-/-- In a degree `i` with no successor, such as degree `0` of a chain complex, the map
-`H_i(G) ⟶ H_i(cone φ)` is onto. -/
+/-- In a degree {lean}`i` with no successor, such as degree $`0` of a chain complex, the map
+$`H_i(G) \longrightarrow H_i(\operatorname{cone}(\varphi))` is onto. -/
 theorem epi_homologyMap_inr (i : ι) (hi : ¬ c.Rel i (c.next i)) :
     Epi (homologyMap (inr φ) i) := by
   have hz : IsZero ((homotopyCofiber (0 : F ⟶ 0)).homology i) :=
@@ -289,28 +318,30 @@ theorem epi_homologyMap_inr (i : ι) (hi : ¬ c.Rel i (c.next i)) :
   exact ((coneShortComplex_shortExact φ hc).homology_exact₂ i).epi_f (hz.eq_of_tgt _ _)
 
 include hc in
-/-- If the homology of the cone of `φ` vanishes in degree `j`, then `homologyMap φ j` is onto. -/
+/-- If the homology of the cone of {lean}`φ` vanishes in degree {lean}`j`, then
+{lean}`homologyMap φ j` is onto. -/
 theorem epi_homologyMap_of_isZero (j : ι) (h : IsZero ((homotopyCofiber φ).homology j)) :
     Epi (homologyMap φ j) :=
   (exact_homologyMap_homologyMap_inr φ hc j).epi_f (h.eq_of_tgt _ _)
 
 include hc in
-/-- If the homology of the cone of `φ` vanishes in degree `i`, then `homologyMap φ j` is
-injective, for `c.Rel i j`. -/
+/-- If the homology of the cone of {lean}`φ` vanishes in degree {lean}`i`, then
+{lean}`homologyMap φ j` is injective, for {lean}`c.Rel i j`. -/
 theorem mono_homologyMap_of_isZero (i j : ι) (hij : c.Rel i j)
     (h : IsZero ((homotopyCofiber φ).homology i)) : Mono (homologyMap φ j) :=
   (exact_homologyδ_homologyMap φ hc i j hij).mono_g (h.eq_of_src _ _)
 
 include hc in
-/-- If `homologyMap φ i` is onto, then `H_i(G) ⟶ H_i(cone φ)` is zero. -/
+/-- If {lean}`homologyMap φ i` is onto, then
+$`H_i(G) \longrightarrow H_i(\operatorname{cone}(\varphi))` is zero. -/
 lemma homologyMap_inr_eq_zero_of_epi (i : ι) [Epi (homologyMap φ i)] :
     homologyMap (inr φ) i = 0 := by
   rw [← cancel_epi (homologyMap φ i)]
   simp [homologyMap_comp_homologyMap_inr φ hc]
 
 include hc in
-/-- If `homologyMap φ i` is onto and `homologyMap φ j` is injective, for `c.Rel i j`, then the
-homology of the cone of `φ` vanishes in degree `i`. -/
+/-- If {lean}`homologyMap φ i` is onto and {lean}`homologyMap φ j` is injective, for
+{lean}`c.Rel i j`, then the homology of the cone of {lean}`φ` vanishes in degree {lean}`i`. -/
 theorem isZero_homology_of_epi_of_mono (i j : ι) (hij : c.Rel i j) [Epi (homologyMap φ i)]
     [Mono (homologyMap φ j)] : IsZero ((homotopyCofiber φ).homology i) :=
   (exact_homologyMap_inr_homologyδ φ hc i j hij).isZero_X₂
@@ -318,8 +349,8 @@ theorem isZero_homology_of_epi_of_mono (i j : ι) (hij : c.Rel i j) [Epi (homolo
     (by rw [← cancel_mono (homologyMap φ j)]; simp)
 
 include hc in
-/-- In a degree `i` with no successor, such as degree `0` of a chain complex, the homology of the
-cone of `φ` vanishes when `homologyMap φ i` is onto. -/
+/-- In a degree {lean}`i` with no successor, such as degree $`0` of a chain complex, the homology of
+the cone of {lean}`φ` vanishes when {lean}`homologyMap φ i` is onto. -/
 theorem isZero_homology_of_epi (i : ι) (hi : ¬ c.Rel i (c.next i)) [Epi (homologyMap φ i)] :
     IsZero ((homotopyCofiber φ).homology i) := by
   have := epi_homologyMap_inr φ hc i hi

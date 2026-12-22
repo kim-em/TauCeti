@@ -6,73 +6,96 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.Monoidal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The monoidal structure of homological complexes on homogeneous summands
 
-Mathlib's `HomologicalComplex.monoidalCategory` totalizes the degreewise tensor product, so every
-structural map of a monoidal category of homological complexes, such as
-`CochainComplex (ModuleCat R) ℤ` or `ChainComplex C ℕ`, is assembled from maps on the homogeneous
-summands `X.X p ⊗ Y.X q` of `X ⊗ Y`.  Mathlib states the component formulas for the auxiliary
-constructions the monoidal structure is built from — `HomologicalComplex.mapBifunctorMap`,
-`HomologicalComplex.leftUnitor'`, `HomologicalComplex.rightUnitor'` and
-`HomologicalComplex.mapBifunctorAssociatorX` — but not for `⊗ₘ`, the whiskerings, `λ_`, `ρ_` and
-`α_` themselves.  This file supplies that last step, so that a calculation on homogeneous summands
-never has to unfold the monoidal structure.  The formulas are stated for homological complexes of
-any shape `c` on an additive monoid `I` of degrees with `[DecidableEq I]` and `c.TensorSigns`, in
-any preadditive monoidal category whose tensor product is additive in each variable.
-`HomologicalComplex.ι_tensorHom` and
-`HomologicalComplex.XIsoOfEq_hom_tensorHom_XIsoOfEq_hom_ιTensorObj` assume only that the tensor
-products of complexes they involve exist.  The formulas for the monoidal structure itself assume in
-addition what Mathlib's `HomologicalComplex.monoidalCategoryStruct` needs: tensor products of
-graded objects with good associativity (`GradedObject.HasTensor`,
-`GradedObject.HasGoodTensor₁₂Tensor` and `GradedObject.HasGoodTensorTensor₂₃`), and a zero
-object, from which, with the additivity of the tensor product, follows the preservation of the
-empty colimit that Mathlib also assumes.  The evaluation of `HomologicalComplex.ι_tensorHom` on
-pure tensors of modules, `HomologicalComplex.ι_tensorHom_apply`, is in
-`TauCeti/Algebra/Homology/ModuleCat/Tensor.lean`.  The identification of `⊗ₘ`, `◁` and `▷` with
-totalizations of morphisms, on which these formulas rest, is in
-`TauCeti/Algebra/Homology/Monoidal/Basic.lean`.
+Mathlib's {name}`HomologicalComplex.monoidalCategory` totalizes the degreewise tensor product, so
+every structural map of a monoidal category of homological complexes, such as
+$`\operatorname{CochainComplex}(\operatorname{ModuleCat}(R), \mathbb{Z})` or
+$`\operatorname{ChainComplex}(C, \mathbb{N})`, is assembled from maps on the homogeneous summands
+$`X_p \otimes Y_q` of $`X \otimes Y`. Mathlib states the component formulas for the auxiliary
+constructions the monoidal structure is built from — {name}`HomologicalComplex.mapBifunctorMap`,
+{name}`HomologicalComplex.leftUnitor'`, {name}`HomologicalComplex.rightUnitor'` and
+{name}`HomologicalComplex.mapBifunctorAssociatorX` — but not for
+{name}`CategoryTheory.MonoidalCategoryStruct.tensorHom`, the whiskerings,
+{forward_lean}`λ_`,
+{forward_lean}`ρ_` and {forward_lean}`α_` themselves. This file supplies that last step, so that a
+calculation on homogeneous summands never has to unfold the monoidal structure. The formulas are
+stated for homological complexes of any shape $`c` on an additive monoid $`I` of degrees with
+{forward_lean}`[DecidableEq I]` and {name}`ComplexShape.TensorSigns` for $`c`, in any preadditive
+monoidal category whose tensor product is additive in each variable.
+{forward}`HomologicalComplex.ι_tensorHom` and
+{forward}`HomologicalComplex.XIsoOfEq_hom_tensorHom_XIsoOfEq_hom_ιTensorObj` assume only that the
+tensor products of complexes they involve exist. The formulas for the monoidal structure itself
+assume in addition what Mathlib's {name}`HomologicalComplex.monoidalCategoryStruct` needs: tensor
+products of graded objects with good associativity
+({name (full := CategoryTheory.GradedObject.HasTensor)}`GradedObject.HasTensor`,
+{name (full := CategoryTheory.GradedObject.HasGoodTensor₁₂Tensor)}`GradedObject.HasGoodTensor₁₂Tensor`
+and
+{name (full := CategoryTheory.GradedObject.HasGoodTensorTensor₂₃)}`GradedObject.HasGoodTensorTensor₂₃`),
+and a zero object, from which, with the additivity of the tensor product, follows the preservation
+of the empty colimit that Mathlib also assumes. The evaluation of
+{forward}`HomologicalComplex.ι_tensorHom` on pure tensors of modules,
+{name (scope := "TauCeti.Algebra.Homology.ModuleCat.Tensor")}`HomologicalComplex.ι_tensorHom_apply`,
+is in {module -checked}`TauCeti.Algebra.Homology.ModuleCat.Tensor`. The identification of
+{name}`CategoryTheory.MonoidalCategoryStruct.tensorHom`,
+{name}`CategoryTheory.MonoidalCategoryStruct.whiskerLeft` and
+{name}`CategoryTheory.MonoidalCategoryStruct.whiskerRight` with totalizations of morphisms, on which
+these formulas rest, is in {module}`TauCeti.Algebra.Homology.Monoidal.Basic`.
 
 ## Main results
 
-* `HomologicalComplex.hasCoproduct_diagonal`: the tensor product of two complexes provides the
-  coproduct of the homogeneous summands `K.X p ⊗ E.X q` with `p + q = n`.
-* `CategoryTheory.Functor.map_tensorObj_hom_ext`: extensionality on mapped tensor summands
+* {forward}`HomologicalComplex.hasCoproduct_diagonal`: the tensor product of two complexes provides
+  the coproduct of the homogeneous summands $`K_p \otimes E_q` with $`p + q = n`.
+* {forward}`CategoryTheory.Functor.map_tensorObj_hom_ext`: extensionality on mapped tensor summands
   for a functor preserving the diagonal coproduct.
-* `HomologicalComplex.ι_tensorHom` and `HomologicalComplex.ι_tensorHom_f`: the tensor product of
-  two morphisms on a homogeneous summand, for `HomologicalComplex.tensorHom` and for `⊗ₘ`.
-* `HomologicalComplex.XIsoOfEq_hom_tensorHom_XIsoOfEq_hom_ιTensorObj`: identifying the degrees of
-  the two factors of a homogeneous summand along equalities of indices.
-* `HomologicalComplex.ιTensorObj_comp_XIsoOfEq_hom`: identifying the total degree of a homogeneous
-  summand along an equality of indices.
-* `HomologicalComplex.ι_whiskerLeft` and `HomologicalComplex.ι_whiskerRight`: the two whiskerings
-  on a homogeneous summand.
-* `HomologicalComplex.leftUnitor_inv_f` and `HomologicalComplex.rightUnitor_inv_f`: the degreewise
-  components of the inverse unitors, through the degree-`0` summand of `𝟙_ _`.
-* `HomologicalComplex.ι_leftUnitor_hom_f` and `HomologicalComplex.ι_rightUnitor_hom_f`: the
-  unitors on the summands `(𝟙_ _).X 0 ⊗ X.X j` and `X.X j ⊗ (𝟙_ _).X 0`.
-* `HomologicalComplex.mapBifunctor₁₂.ι_eq_whiskerRight` and
-  `HomologicalComplex.mapBifunctor₂₃.ι_eq_whiskerLeft`: the inclusions of the summand
-  `X.X p ⊗ Y.X q ⊗ Z.X r` into `(X ⊗ Y) ⊗ Z` and `X ⊗ (Y ⊗ Z)` via whiskered `ιTensorObj`.
-* `HomologicalComplex.ι_ι_associator_hom` and `HomologicalComplex.ι_ι_associator_inv`: the
-  associator and its inverse on the summand `X.X p ⊗ Y.X q ⊗ Z.X r`, with arbitrary intermediate
-  degrees.
+* {forward}`HomologicalComplex.ι_tensorHom` and {forward}`HomologicalComplex.ι_tensorHom_f`: the
+  tensor product of two morphisms on a homogeneous summand, for {name}`HomologicalComplex.tensorHom`
+  and for {name}`CategoryTheory.MonoidalCategoryStruct.tensorHom`.
+* {forward}`HomologicalComplex.XIsoOfEq_hom_tensorHom_XIsoOfEq_hom_ιTensorObj`: identifying the
+  degrees of the two factors of a homogeneous summand along equalities of indices.
+* {forward}`HomologicalComplex.ιTensorObj_comp_XIsoOfEq_hom`: identifying the total degree of a
+  homogeneous summand along an equality of indices.
+* {forward}`HomologicalComplex.ι_whiskerLeft` and {forward}`HomologicalComplex.ι_whiskerRight`: the
+  two whiskerings on a homogeneous summand.
+* {forward}`HomologicalComplex.leftUnitor_inv_f` and
+  {forward}`HomologicalComplex.rightUnitor_inv_f`: the degreewise components of the inverse unitors,
+  through the degree-$`0` summand of $`\mathbb{1}`.
+* {forward}`HomologicalComplex.ι_leftUnitor_hom_f` and
+  {forward}`HomologicalComplex.ι_rightUnitor_hom_f`: the unitors on the summands
+  $`\mathbb{1}_0 \otimes X_j` and $`X_j \otimes \mathbb{1}_0`.
+* {forward}`HomologicalComplex.mapBifunctor₁₂.ι_eq_whiskerRight` and
+  {forward}`HomologicalComplex.mapBifunctor₂₃.ι_eq_whiskerLeft`: the inclusions of the summand
+  $`X_p \otimes Y_q \otimes Z_r` into $`(X \otimes Y) \otimes Z` and $`X \otimes (Y \otimes Z)` via
+  whiskered {name}`HomologicalComplex.ιTensorObj`.
+* {forward}`HomologicalComplex.ι_ι_associator_hom` and
+  {forward}`HomologicalComplex.ι_ι_associator_inv`: the associator and its inverse on the summand
+  $`X_p \otimes Y_q \otimes Z_r`, with arbitrary intermediate degrees.
 
 The analogous formulas for the differential of a tensor product are in
-`TauCeti/Algebra/Homology/Monoidal/Tensor/Differential.lean`.  For
-`HomologicalComplex.tensorObj X Y` of any shape `c` with tensor signs,
-`HomologicalComplex.ιTensorObj_d_of_rel` applies when both summand degrees have outgoing shape
-relations (`c.Rel p p'` and `c.Rel q q'`) towards the target degree `j'` with `p' + q = j'` (the
-tensor signs then force `p + q' = j'`).  When one factor has no outgoing shape relation and the
-other has one landing in `j'` (`p + q' = j'`, resp. `p' + q = j'`), use the boundary rules
-`HomologicalComplex.ιTensorObj_d_of_not_rel_left` and
-`HomologicalComplex.ιTensorObj_d_of_not_rel_right`; when neither factor has an outgoing shape
-relation, `HomologicalComplex.ιTensorObj_d_eq_zero` gives zero.  For the monoidal tensor product
-`X ⊗ Y`, `HomologicalComplex.tensor_d` identifies its differential with that of
-`HomologicalComplex.tensorObj X Y` for any shape with tensor signs, and
-`HomologicalComplex.ιTensorObj_tensor_d` specializes the formula to `X ⊗ Y` of cochain complexes
-indexed by `ℤ`.
+{module -checked}`TauCeti.Algebra.Homology.Monoidal.Tensor.Differential`. For
+{name}`HomologicalComplex.tensorObj` of $`X` and $`Y` of any shape $`c` with tensor signs,
+{name (scope := "TauCeti.Algebra.Homology.Monoidal.Tensor.Differential")}`HomologicalComplex.ιTensorObj_d_of_rel`
+applies when both summand degrees have outgoing shape relations
+({forward_lean}`ComplexShape.Rel c p p'` and {forward_lean}`ComplexShape.Rel c q q'`) towards the
+target degree $`j'` with $`p' + q = j'` (the tensor signs then force $`p + q' = j'`).
+When one factor has no outgoing shape relation and the other has one landing in $`j'`
+($`p + q' = j'`, resp. $`p' + q = j'`), use the boundary rules
+{name (scope := "TauCeti.Algebra.Homology.Monoidal.Tensor.Differential")}`HomologicalComplex.ιTensorObj_d_of_not_rel_left`
+and
+{name (scope := "TauCeti.Algebra.Homology.Monoidal.Tensor.Differential")}`HomologicalComplex.ιTensorObj_d_of_not_rel_right`;
+when neither factor has an outgoing shape relation,
+{name (scope := "TauCeti.Algebra.Homology.Monoidal.Tensor.Differential")}`HomologicalComplex.ιTensorObj_d_eq_zero`
+gives zero. For the monoidal tensor product $`X \otimes Y`,
+{name (scope := "TauCeti.Algebra.Homology.Monoidal.Tensor.Differential")}`HomologicalComplex.tensor_d`
+identifies its differential with that of {name}`HomologicalComplex.tensorObj` of $`X` and $`Y`
+for any shape with tensor signs, and
+{name (scope := "TauCeti.Algebra.Homology.Monoidal.Tensor.Differential")}`HomologicalComplex.ιTensorObj_tensor_d`
+specializes the formula to $`X \otimes Y` of cochain complexes indexed by $`\mathbb{Z}`.
 -/
 
 public section
@@ -89,7 +112,7 @@ variable {C : Type*} [Category* C] [MonoidalCategory C] [Preadditive C]
 
 omit [DecidableEq I] in
 /-- If the tensor product of two homological complexes exists, then so does the coproduct of the
-homogeneous summands on each diagonal `p + q = n`. -/
+homogeneous summands on each diagonal $`p + q = n`. -/
 lemma hasCoproduct_diagonal (K E : HomologicalComplex C c) [h : HasTensor K E] (n : I) :
     HasCoproduct (fun pq : { pq : I × I // pq.1 + pq.2 = n } ↦ K.X pq.val.1 ⊗ E.X pq.val.2) :=
   -- `HasTensor K E` unfolds, through `HasMapBifunctor` and `GradedObject.HasMap`, to the existence
@@ -98,10 +121,11 @@ lemma hasCoproduct_diagonal (K E : HomologicalComplex C c) [h : HasTensor K E] (
   h n
 
 /-- The tensor product of two morphisms of homological complexes, restricted to a homogeneous
-summand, is the tensor product of their components.  Mathlib states this only for
-`HomologicalComplex.mapBifunctorMap`, by which `⊗ₘ` is defined.  It is not `@[simp]`: its
-left-hand side is already rewritten by Mathlib's simp lemma `HomologicalComplex.ι_mapBifunctorMap`,
-into the composite of the two whiskerings. -/
+summand, is the tensor product of their components. Mathlib states this only for
+{name}`HomologicalComplex.mapBifunctorMap`, by which
+{kw (of := CategoryTheory.MonoidalCategory.«term_⊗ₘ_»)}`⊗ₘ` is defined. It is not
+{attr}`@[simp]`: its left-hand side is already rewritten by Mathlib's simp lemma
+{name}`HomologicalComplex.ι_mapBifunctorMap`, into the composite of the two whiskerings. -/
 @[reassoc]
 lemma ι_tensorHom {K₁ K₂ L₁ L₂ : HomologicalComplex C c} (f₁ : K₁ ⟶ L₁) (f₂ : K₂ ⟶ L₂)
     [HasTensor K₁ K₂] [HasTensor L₁ L₂]
@@ -141,10 +165,11 @@ variable [HasZeroObject C] [∀ (X₁ X₂ : GradedObject I C), GradedObject.Has
   [∀ (X₁ X₂ X₃ : GradedObject I C), GradedObject.HasGoodTensor₁₂Tensor X₁ X₂ X₃]
   [∀ (X₁ X₂ X₃ : GradedObject I C), GradedObject.HasGoodTensorTensor₂₃ X₁ X₂ X₃]
 
-/-- The tensor product `⊗ₘ` of two morphisms in the monoidal category of homological complexes,
-restricted to a homogeneous summand, is the tensor product of their components.
-`HomologicalComplex.ι_tensorHom` states this for `HomologicalComplex.tensorHom`, which needs only
-the two tensor products involved to exist. -/
+/-- The tensor product {kw (of := CategoryTheory.MonoidalCategory.«term_⊗ₘ_»)}`⊗ₘ` of two
+morphisms in the monoidal category of homological complexes, restricted to a homogeneous summand,
+is the tensor product of their components.
+{name}`HomologicalComplex.ι_tensorHom` states this for {name}`HomologicalComplex.tensorHom`, which
+needs only the two tensor products involved to exist. -/
 @[reassoc (attr := simp)]
 lemma ι_tensorHom_f {K₁ K₂ L₁ L₂ : HomologicalComplex C c} (f₁ : K₁ ⟶ L₁) (f₂ : K₂ ⟶ L₂)
     (i₁ i₂ j : I) (h : i₁ + i₂ = j) :
@@ -169,11 +194,11 @@ lemma ι_whiskerRight {X Y : HomologicalComplex C c} (f : X ⟶ Y)
     ιTensorObj X Z p q j h ≫ (f ▷ Z).f j = (f.f p ▷ Z.X q) ≫ ιTensorObj Y Z p q j h := by
   rw [whiskerRight_eq_mapBifunctorMap, ι_tensorHom, id_f, tensorHom_id]
 
-/-- The degreewise component of the inverse left unitor of homological complexes: on degree `j`
-it is the inverse left unitor of `X.X j`, then the identification
-`𝟙_ C ≅ (𝟙_ (HomologicalComplex C c)).X 0` (the inverse of `HomologicalComplex.singleObjXSelf`)
-whiskered on the right by `X.X j`, then the inclusion of the summand `(𝟙_ _).X 0 ⊗ X.X j` of
-`𝟙_ _ ⊗ X`. -/
+/-- The degreewise component of the inverse left unitor of homological complexes: on degree
+{lean}`j` it is the inverse left unitor of {lean}`X.X j`, then the identification
+{lean}`𝟙_ C ≅ (𝟙_ (HomologicalComplex C c)).X 0` (the inverse of
+{name}`HomologicalComplex.singleObjXSelf`) whiskered on the right by {lean}`X.X j`, then the
+inclusion of the summand $`\mathbb{1}_0 \otimes X_j` of {lean}`𝟙_ _ ⊗ X`. -/
 lemma leftUnitor_inv_f (X : HomologicalComplex C c) (j : I) :
     (λ_ X).inv.f j = (λ_ (X.X j)).inv ≫ ((singleObjXSelf c 0 (𝟙_ C)).inv ▷ X.X j) ≫
       ιTensorObj (𝟙_ (HomologicalComplex C c)) X 0 j j (zero_add j) := by
@@ -182,11 +207,11 @@ lemma leftUnitor_inv_f (X : HomologicalComplex C c) (j : I) :
   refine Eq.trans ?_ (leftUnitor'_inv X j)
   simp [MonoidalCategoryStruct.leftUnitor, leftUnitor]
 
-/-- The degreewise component of the inverse right unitor of homological complexes: on degree `j`
-it is the inverse right unitor of `X.X j`, then the identification
-`𝟙_ C ≅ (𝟙_ (HomologicalComplex C c)).X 0` (the inverse of `HomologicalComplex.singleObjXSelf`)
-whiskered on the left by `X.X j`, then the inclusion of the summand `X.X j ⊗ (𝟙_ _).X 0` of
-`X ⊗ 𝟙_ _`. -/
+/-- The degreewise component of the inverse right unitor of homological complexes: on degree
+{lean}`j` it is the inverse right unitor of {lean}`X.X j`, then the identification
+{lean}`𝟙_ C ≅ (𝟙_ (HomologicalComplex C c)).X 0` (the inverse of
+{name}`HomologicalComplex.singleObjXSelf`) whiskered on the left by {lean}`X.X j`, then the
+inclusion of the summand $`X_j \otimes \mathbb{1}_0` of {lean}`X ⊗ 𝟙_ _`. -/
 lemma rightUnitor_inv_f (X : HomologicalComplex C c) (j : I) :
     (ρ_ X).inv.f j = (ρ_ (X.X j)).inv ≫ (X.X j ◁ (singleObjXSelf c 0 (𝟙_ C)).inv) ≫
       ιTensorObj X (𝟙_ (HomologicalComplex C c)) j 0 j (add_zero j) := by
@@ -195,9 +220,10 @@ lemma rightUnitor_inv_f (X : HomologicalComplex C c) (j : I) :
   refine Eq.trans ?_ (rightUnitor'_inv X j)
   simp [MonoidalCategoryStruct.rightUnitor, rightUnitor]
 
-/-- The left unitor of homological complexes on the summand `(𝟙_).X 0 ⊗ X.X j` of `𝟙_ ⊗ X`: the
-identification of the degree-zero term of the tensor unit with `𝟙_ C`, followed by the left
-unitor of `C`. -/
+/-- The left unitor of homological complexes on the summand
+{lean}`(𝟙_ (HomologicalComplex C c)).X 0 ⊗ X.X j` of {lean}`𝟙_ (HomologicalComplex C c) ⊗ X`: the
+identification of the degree-zero term of the tensor unit with $`𝟙_C`, followed by the left unitor
+of {lean}`C`. -/
 @[reassoc]
 lemma ι_leftUnitor_hom_f (X : HomologicalComplex C c) (j : I) :
     ιTensorObj (𝟙_ (HomologicalComplex C c)) X 0 j j (zero_add j) ≫ (λ_ X).hom.f j =
@@ -209,9 +235,10 @@ lemma ι_leftUnitor_hom_f (X : HomologicalComplex C c) (j : I) :
   -- `Category.comp_id` applies only up to unfolding the monoidal tensor product.
   exact Category.comp_id _
 
-/-- The right unitor of homological complexes on the summand `X.X j ⊗ (𝟙_).X 0` of `X ⊗ 𝟙_`: the
-identification of the degree-zero term of the tensor unit with `𝟙_ C`, followed by the right
-unitor of `C`. -/
+/-- The right unitor of homological complexes on the summand
+{lean}`X.X j ⊗ (𝟙_ (HomologicalComplex C c)).X 0` of {lean}`X ⊗ 𝟙_ (HomologicalComplex C c)`: the
+identification of the degree-zero term of the tensor unit with $`𝟙_C`, followed by the right unitor
+of {lean}`C`. -/
 @[reassoc]
 lemma ι_rightUnitor_hom_f (X : HomologicalComplex C c) (j : I) :
     ιTensorObj X (𝟙_ (HomologicalComplex C c)) j 0 j (add_zero j) ≫ (ρ_ X).hom.f j =
@@ -223,9 +250,10 @@ lemma ι_rightUnitor_hom_f (X : HomologicalComplex C c) (j : I) :
   -- `Category.comp_id` applies only up to unfolding the monoidal tensor product.
   exact Category.comp_id _
 
-/-- The inclusion `HomologicalComplex.mapBifunctor₁₂.ι` of the summand `X.X p ⊗ Y.X q ⊗ Z.X r`
-into `(X ⊗ Y) ⊗ Z`, written with the monoidal whiskering and `HomologicalComplex.ιTensorObj`.
-Mathlib's `HomologicalComplex.mapBifunctor₁₂.ι_eq` states it for the raw totalization. -/
+/-- The inclusion {name}`HomologicalComplex.mapBifunctor₁₂.ι` of the summand
+{lean}`X.X p ⊗ Y.X q ⊗ Z.X r` into $`(X \otimes Y) \otimes Z`, written with the monoidal whiskering
+and {name}`HomologicalComplex.ιTensorObj`. Mathlib's {name}`HomologicalComplex.mapBifunctor₁₂.ι_eq`
+states it for the raw totalization. -/
 @[reassoc]
 lemma mapBifunctor₁₂.ι_eq_whiskerRight (X Y Z : HomologicalComplex C c) (p q r pq j : I)
     (hpq : p + q = pq) (h : pq + r = j) :
@@ -236,9 +264,10 @@ lemma mapBifunctor₁₂.ι_eq_whiskerRight (X Y Z : HomologicalComplex C c) (p 
   -- `(curriedTensor C).map f).app W` is `f ▷ W` and `ιMapBifunctor` is `ιTensorObj`, by definition.
   rfl
 
-/-- The inclusion `HomologicalComplex.mapBifunctor₂₃.ι` of the summand `X.X p ⊗ Y.X q ⊗ Z.X r`
-into `X ⊗ (Y ⊗ Z)`, written with the monoidal whiskering and `HomologicalComplex.ιTensorObj`.
-Mathlib's `HomologicalComplex.mapBifunctor₂₃.ι_eq` states it for the raw totalization. -/
+/-- The inclusion {name}`HomologicalComplex.mapBifunctor₂₃.ι` of the summand
+{lean}`X.X p ⊗ Y.X q ⊗ Z.X r` into $`X \otimes (Y \otimes Z)`, written with the monoidal whiskering
+and {name}`HomologicalComplex.ιTensorObj`. Mathlib's {name}`HomologicalComplex.mapBifunctor₂₃.ι_eq`
+states it for the raw totalization. -/
 @[reassoc]
 lemma mapBifunctor₂₃.ι_eq_whiskerLeft (X Y Z : HomologicalComplex C c) (p q r qr j : I)
     (hqr : q + r = qr) (h : p + qr = j) :
@@ -249,9 +278,9 @@ lemma mapBifunctor₂₃.ι_eq_whiskerLeft (X Y Z : HomologicalComplex C c) (p q
   -- `(curriedTensor C).obj W).map f` is `W ◁ f` and `ιMapBifunctor` is `ιTensorObj`, by definition.
   rfl
 
-/-- The associator of homological complexes, restricted to the summand indexed by the
-degrees `p`, `q` and `r`, is the associator of the three summands. The intermediate
-degrees `pq` and `qr` may be any degrees equal to `p + q` and `q + r`. -/
+/-- The associator of homological complexes, restricted to the summand indexed by the degrees
+{lean}`p`, {lean}`q` and {lean}`r`, is the associator of the three summands. The intermediate
+degrees {lean}`pq` and {lean}`qr` may be any degrees equal to $`p + q` and $`q + r`. -/
 @[reassoc]
 lemma ι_ι_associator_hom (X Y Z : HomologicalComplex C c) (p q r pq qr j : I)
     (hpq : p + q = pq) (hqr : q + r = qr) (h : pq + r = j) (h' : p + qr = j) :

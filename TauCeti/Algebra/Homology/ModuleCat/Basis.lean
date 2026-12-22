@@ -7,33 +7,37 @@ module
 
 public import TauCeti.Algebra.Homology.ModuleCat.Basic
 public import TauCeti.LinearAlgebra.Basis.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bases of the cycles and of the homology of complexes of modules
 
-Let `C` be a homological complex of modules over a ring. In each degree `i`, the boundaries `Bᵢ`,
-the cycles `Zᵢ` and the homology `Hᵢ` form a short exact sequence `0 → Bᵢ → Zᵢ → Hᵢ → 0`
-(`HomologicalComplex.exact_inclusion_moduleCatKerHomologyClass`). So a basis `b` of `Bᵢ` and
-cycles `y` representing a basis `h` of `Hᵢ` combine into the basis `(b, y)` of `Zᵢ`
-(`HomologicalComplex.kerBasisOfHomology`), with the cycles taken as the kernel of the outgoing
-differential. The determinant of one such basis with respect to another is the product of the
-determinants of the bases of `Bᵢ` and of `Hᵢ`
-(`HomologicalComplex.kerBasisOfHomology_det_kerBasisOfHomology`).
+Let $`C` be a homological complex of modules over a ring. In each degree $`i`, the boundaries
+$`B_i`, the cycles $`Z_i` and the homology $`H_i` form a short exact sequence
+$`0 \to B_i \to Z_i \to H_i \to 0`
+({name}`HomologicalComplex.exact_inclusion_moduleCatKerHomologyClass`). So a basis $`b` of $`B_i`
+and cycles $`y` representing a basis $`h` of $`H_i` combine into the basis $`(b, y)` of $`Z_i`
+({forward}`HomologicalComplex.kerBasisOfHomology`), with the cycles taken as the kernel of the
+outgoing differential. The determinant of one such basis with respect to another is the product of
+the determinants of the bases of $`B_i` and of $`H_i`
+({forward}`HomologicalComplex.kerBasisOfHomology_det_kerBasisOfHomology`).
 
-Conversely, a linear map `j` into `C.X i` whose values are cycles has a homology class map
-(`HomologicalComplex.moduleCatHomologyClass`). If `j` carries a basis `g` of its source to cycles
-representing a basis of `Hᵢ`, the class map is bijective
-(`HomologicalComplex.moduleCatHomologyClass_bijective_of_basis`).
+Conversely, a linear map $`j` into {name}`HomologicalComplex.X` of $`C` at $`i` whose values are
+cycles has a homology class map ({name}`HomologicalComplex.moduleCatHomologyClass`). If $`j` carries
+a basis $`g` of its source to cycles representing a basis of $`H_i`, the class map is bijective
+({forward}`HomologicalComplex.moduleCatHomologyClass_bijective_of_basis`).
 
 ## Main declarations
 
-* `HomologicalComplex.kerBasisOfHomology`: the basis of the cycles made of a basis of the
+* {forward}`HomologicalComplex.kerBasisOfHomology`: the basis of the cycles made of a basis of the
   boundaries followed by cycles representing a basis of the homology.
-* `HomologicalComplex.kerBasisOfHomology_det_kerBasisOfHomology`: the determinant of one such basis
-  of the cycles with respect to another is the product of the determinants of the bases of the
-  boundaries and of the homology.
-* `HomologicalComplex.moduleCatHomologyClass_bijective_of_basis`: a homology class map carrying a
-  basis to cycles representing a basis of the homology is bijective.
+* {forward}`HomologicalComplex.kerBasisOfHomology_det_kerBasisOfHomology`: the determinant of one
+  such basis of the cycles with respect to another is the product of the determinants of the bases
+  of the boundaries and of the homology.
+* {forward}`HomologicalComplex.moduleCatHomologyClass_bijective_of_basis`: a homology class map
+  carrying a basis to cycles representing a basis of the homology is bijective.
 -/
 
 public section
@@ -53,23 +57,23 @@ variable {R : Type*} [Ring R] {C : HomologicalComplex (ModuleCat R) c} {l i k : 
   (b : Basis κ R (LinearMap.range (C.d l i).hom)) (h : Basis σ R (C.homology i))
   (y : σ → C.cycles i) (hy : ∀ t, C.homologyπ i (y t) = h t)
 
-/-- For a homological complex `C` of modules, the basis `(b, y)` of the cycles `Zᵢ`, the kernel of
-the differential `C.d i k` out of degree `i`, made of a basis `b` of the boundaries `Bᵢ`, the image
-of the differential `C.d l i` into degree `i`, followed by cycles `y` representing a basis `h` of
-the homology `Hᵢ`. -/
+/-- For a homological complex {lean}`C` of modules, the basis $`(b, y)` of the cycles $`Z_i`, the
+kernel of the differential {lean}`C.d i k` out of degree {lean}`i`, made of a basis {lean}`b` of the
+boundaries $`B_i`, the image of the differential {lean}`C.d l i` into degree {lean}`i`, followed by
+cycles {lean}`y` representing a basis {lean}`h` of the homology $`H_i`. -/
 def kerBasisOfHomology : Basis (κ ⊕ σ) R (LinearMap.ker (C.d i k).hom) :=
   Basis.ofExactLift (Submodule.inclusion_injective _)
     (C.exact_inclusion_moduleCatKerHomologyClass hk hl) b h (C.moduleCatCyclesToKer i k ∘ y)
     fun t ↦ by rw [Function.comp_apply, moduleCatKerHomologyClass_moduleCatCyclesToKer, hy]
 
-/-- On the left summand, `kerBasisOfHomology` is the basis of the boundaries. -/
+/-- On the left summand, {name}`kerBasisOfHomology` is the basis of the boundaries. -/
 @[simp]
 theorem coe_kerBasisOfHomology_inl (t : κ) :
     (kerBasisOfHomology hl hk b h y hy (.inl t) : C.X i) = b t := by
   simp [kerBasisOfHomology]
 
-/-- On the right summand, `kerBasisOfHomology` is the family of cycles representing the homology
-basis. -/
+/-- On the right summand, {name}`kerBasisOfHomology` is the family of cycles representing the
+homology basis. -/
 @[simp]
 theorem coe_kerBasisOfHomology_inr (t : σ) :
     (kerBasisOfHomology hl hk b h y hy (.inr t) : C.X i) = C.iCycles i (y t) := by
@@ -85,8 +89,8 @@ variable {R : Type*} [CommRing R] {C : HomologicalComplex (ModuleCat R) c} {l i 
   (h h' : Basis σ R (C.homology i)) (y y' : σ → C.cycles i)
   (hy : ∀ t, C.homologyπ i (y t) = h t) (hy' : ∀ t, C.homologyπ i (y' t) = h' t)
 
-/-- The determinant of one basis `kerBasisOfHomology` of the cycles with respect to another is the
-product of the determinants of the bases of the boundaries and of the homology; in particular it
+/-- The determinant of one basis {name}`kerBasisOfHomology` of the cycles with respect to another is
+the product of the determinants of the bases of the boundaries and of the homology; in particular it
 does not depend on the cycles representing the homology bases. -/
 theorem kerBasisOfHomology_det_kerBasisOfHomology :
     (kerBasisOfHomology hl hk b h y hy).det (kerBasisOfHomology hl hk b' h' y' hy') =
@@ -104,9 +108,9 @@ variable {R : Type*} [Ring R] (K : HomologicalComplex (ModuleCat R) c) {n m : ι
   (hy : ∀ t, K.homologyπ n (y t) = h t) (hjy : ∀ t, K.iCycles n (y t) = j (g t))
 
 include hy hjy in
-/-- If a linear map `j` into the degree-`n` term of a complex of modules carries a basis `g` of its
-source to cycles `y` representing a basis `h` of the homology `Hₙ`, then its homology class map is
-bijective: it carries the basis `g` to the basis `h`. -/
+/-- If a linear map {lean}`j` into the degree-{lean}`n` term of a complex of modules carries a basis
+{lean}`g` of its source to cycles {lean}`y` representing a basis {lean}`h` of the homology $`H_n`,
+then its homology class map is bijective: it carries the basis {lean}`g` to the basis {lean}`h`. -/
 theorem moduleCatHomologyClass_bijective_of_basis :
     Function.Bijective (K.moduleCatHomologyClass hm j hj) := by
   have : K.moduleCatHomologyClass hm j hj = (g.equiv h (Equiv.refl _)).toLinearMap :=

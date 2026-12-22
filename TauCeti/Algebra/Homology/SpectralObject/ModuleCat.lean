@@ -9,27 +9,36 @@ public import Mathlib.Algebra.Homology.SpectralObject.Basic
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 
 import Mathlib.Algebra.Homology.SpectralObject.Page
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectral objects of modules indexed by a preorder, on elements
 
-Let `X` be a spectral object in `ModuleCat R` indexed by a preorder `ι`. Morphisms in
-`ComposableArrows ι 1` are unique, so the maps `H^n(f) ⟶ H^n(g)` compose to the map induced by any
-morphism `f ⟶ g` (`CategoryTheory.Abelian.SpectralObject.H_map_map_apply`). This file records this
-and the exactness axioms `exact₁`, `exact₂`, `exact₃` and the naturality of `δ` of `X` on
-elements, for the arrows `i ≤ j ≤ k` of `ι`.
+Let $`X` be a spectral object in {name}`ModuleCat` over $`R` indexed by a preorder $`\iota`.
+Morphisms between composable arrows of length $`1` in $`\iota`
+({name (full := CategoryTheory.ComposableArrows)}`ComposableArrows`) are unique, so the maps
+$`H^n(f) \longrightarrow H^n(g)` compose to the map induced by any morphism $`f \longrightarrow g`
+({forward}`CategoryTheory.Abelian.SpectralObject.H_map_map_apply`). This file records this and the
+exactness axioms {name}`CategoryTheory.Abelian.SpectralObject.exact₁`,
+{name}`CategoryTheory.Abelian.SpectralObject.exact₂`,
+{name}`CategoryTheory.Abelian.SpectralObject.exact₃` and the naturality of $`\delta` of $`X` on
+elements, for the arrows $`i \le j \le k` of $`\iota`.
 
 ## Main results
 
-* `CategoryTheory.Abelian.SpectralObject.exists_H_map_twoδ₂Toδ₁'_eq`,
-  `CategoryTheory.Abelian.SpectralObject.exists_δ_eq`,
-  `CategoryTheory.Abelian.SpectralObject.exists_H_map_twoδ₁Toδ₀'_eq`: exactness of the long exact
-  sequence `⋯ ⟶ H^n(i ≤ j) ⟶ H^n(i ≤ k) ⟶ H^n(j ≤ k) ⟶ H^{n+1}(i ≤ j) ⟶ ⋯`, on elements.
-* `CategoryTheory.Abelian.SpectralObject.range_H_map_twoδ₁Toδ₀'_le`: the images of the maps
-  `H^n(i ≤ b) ⟶ H^n(s ≤ b)` decrease as `i` decreases.
-* `CategoryTheory.Abelian.SpectralObject.mem_range_of_H_map_δ_eq_zero`: if the image of `δ x` in
-  `H^{n+1}(a ≤ t)` vanishes, for `x ∈ H^n(b ≤ u)`, then the image of `x` in `H^n(t ≤ u)` comes from
-  `H^n(a ≤ u)`.
+* {forward}`CategoryTheory.Abelian.SpectralObject.exists_H_map_twoδ₂Toδ₁'_eq`,
+  {forward}`CategoryTheory.Abelian.SpectralObject.exists_δ_eq`,
+  {forward}`CategoryTheory.Abelian.SpectralObject.exists_H_map_twoδ₁Toδ₀'_eq`: exactness of the long
+  exact sequence
+  $`\cdots \longrightarrow H^n(i \le j) \longrightarrow H^n(i \le k) \longrightarrow H^n(j \le k) \longrightarrow H^{n+1}(i \le j) \longrightarrow \cdots`,
+  on elements.
+* {forward}`CategoryTheory.Abelian.SpectralObject.range_H_map_twoδ₁Toδ₀'_le`: the images of the maps
+  $`H^n(i \le b) \longrightarrow H^n(s \le b)` decrease as $`i` decreases.
+* {forward}`CategoryTheory.Abelian.SpectralObject.mem_range_of_H_map_δ_eq_zero`: if the image of
+  $`\delta x` in $`H^{n+1}(a \le t)` vanishes, for $`x \in H^n(b \le u)`, then the image of $`x` in
+  $`H^n(t \le u)` comes from $`H^n(a \le u)`.
 -/
 
 public section
@@ -42,40 +51,43 @@ universe v
 
 variable {R : Type*} [Ring R] {ι : Type*} [Preorder ι] (X : SpectralObject (ModuleCat.{v} R) ι)
 
-/-- The maps `H^n(A) ⟶ H^n(B) ⟶ H^n(C)` compose to the map induced by any morphism `A ⟶ C`, on
-elements. -/
+/-- The maps $`H^n(A) \longrightarrow H^n(B) \longrightarrow H^n(C)` compose to the map induced by
+any morphism $`A \longrightarrow C`, on elements. -/
 lemma H_map_map_apply {n : ℤ} {A B C : ComposableArrows ι 1} (φ : A ⟶ B) (ψ : B ⟶ C)
     (χ : A ⟶ C) (x : (X.H n).obj A) :
     (X.H n).map ψ ((X.H n).map φ x) = (X.H n).map χ x := by
   rw [← ConcreteCategory.comp_apply, ← Functor.map_comp, Subsingleton.elim (φ ≫ ψ) χ]
 
-/-- Two composites `H^n(A) ⟶ H^n(B) ⟶ H^n(C)` and `H^n(A) ⟶ H^n(B') ⟶ H^n(C)` agree, on
-elements. -/
+/-- Two composites $`H^n(A) \longrightarrow H^n(B) \longrightarrow H^n(C)` and
+$`H^n(A) \longrightarrow H^n(B') \longrightarrow H^n(C)` agree, on elements. -/
 lemma H_map_map_apply_eq {n : ℤ} {A B B' C : ComposableArrows ι 1} (φ : A ⟶ B) (ψ : B ⟶ C)
     (φ' : A ⟶ B') (ψ' : B' ⟶ C) (x : (X.H n).obj A) :
     (X.H n).map ψ ((X.H n).map φ x) = (X.H n).map ψ' ((X.H n).map φ' x) := by
   rw [X.H_map_map_apply φ ψ (φ ≫ ψ), X.H_map_map_apply φ' ψ' (φ ≫ ψ)]
 
-/-- Every endomorphism of `A` induces the identity of `H^n(A)`. -/
+/-- Every endomorphism of {lean}`A` induces the identity of $`H^n(A)`. -/
 lemma H_map_self_apply {n : ℤ} {A : ComposableArrows ι 1} (φ : A ⟶ A) (x : (X.H n).obj A) :
     (X.H n).map φ x = x := by
   rw [Subsingleton.elim φ (𝟙 A), Functor.map_id, ModuleCat.id_apply]
 
-/-- Exactness of `H^n(i ≤ j) ⟶ H^n(i ≤ k) ⟶ H^n(j ≤ k)`, on elements. -/
+/-- Exactness of $`H^n(i \le j) \longrightarrow H^n(i \le k) \longrightarrow H^n(j \le k)`, on
+elements. -/
 lemma exists_H_map_twoδ₂Toδ₁'_eq {n : ℤ} {i j k : ι} (hij : i ≤ j) (hjk : j ≤ k)
     (x : (X.H n).obj (mk₁ (homOfLE (hij.trans hjk))))
     (hx : (X.H n).map (twoδ₁Toδ₀' i j k hij hjk) x = 0) :
     ∃ y : (X.H n).obj (mk₁ (homOfLE hij)), (X.H n).map (twoδ₂Toδ₁' i j k hij hjk) y = x :=
   (ShortComplex.moduleCat_exact_iff _).1 (X.exact₂ (homOfLE hij) (homOfLE hjk) _ rfl n) x hx
 
-/-- Exactness of `H^n(j ≤ k) ⟶ H^{n+1}(i ≤ j) ⟶ H^{n+1}(i ≤ k)`, on elements. -/
+/-- Exactness of $`H^n(j \le k) \longrightarrow H^{n+1}(i \le j) \longrightarrow H^{n+1}(i \le k)`,
+on elements. -/
 lemma exists_δ_eq {n : ℤ} {i j k : ι} (hij : i ≤ j) (hjk : j ≤ k)
     (y : (X.H (n + 1)).obj (mk₁ (homOfLE hij)))
     (hy : (X.H (n + 1)).map (twoδ₂Toδ₁' i j k hij hjk) y = 0) :
     ∃ u : (X.H n).obj (mk₁ (homOfLE hjk)), X.δ (homOfLE hij) (homOfLE hjk) n (n + 1) rfl u = y :=
   (ShortComplex.moduleCat_exact_iff _).1 (X.exact₁ (homOfLE hij) (homOfLE hjk) _ rfl n (n + 1)) y hy
 
-/-- Exactness of `H^n(i ≤ k) ⟶ H^n(j ≤ k) ⟶ H^{n+1}(i ≤ j)`, on elements. -/
+/-- Exactness of $`H^n(i \le k) \longrightarrow H^n(j \le k) \longrightarrow H^{n+1}(i \le j)`, on
+elements. -/
 lemma exists_H_map_twoδ₁Toδ₀'_eq {n : ℤ} {i j k : ι} (hij : i ≤ j) (hjk : j ≤ k)
     (x : (X.H n).obj (mk₁ (homOfLE hjk)))
     (hx : X.δ (homOfLE hij) (homOfLE hjk) n (n + 1) rfl x = 0) :
@@ -83,14 +95,15 @@ lemma exists_H_map_twoδ₁Toδ₀'_eq {n : ℤ} {i j k : ι} (hij : i ≤ j) (h
       (X.H n).map (twoδ₁Toδ₀' i j k hij hjk) w = x :=
   (ShortComplex.moduleCat_exact_iff _).1 (X.exact₃ (homOfLE hij) (homOfLE hjk) _ rfl n (n + 1)) x hx
 
-/-- The naturality of `δ : H^n(g) ⟶ H^{n+1}(f)`, on elements. -/
+/-- The naturality of $`\delta : H^n(g) \longrightarrow H^{n+1}(f)`, on elements. -/
 lemma δ_naturality_apply {n : ℤ} {i j k i' j' k' : ι} (f : i ⟶ j) (g : j ⟶ k)
     (f' : i' ⟶ j') (g' : j' ⟶ k') (α : mk₁ f ⟶ mk₁ f') (β : mk₁ g ⟶ mk₁ g')
     (x : (X.H n).obj (mk₁ g)) :
     X.δ f' g' n (n + 1) rfl ((X.H n).map β x) = (X.H (n + 1)).map α (X.δ f g n (n + 1) rfl x) :=
   ConcreteCategory.congr_hom (X.δ_naturality f g f' g' α β n (n + 1) (Subsingleton.elim _ _)) x
 
-/-- The images of the maps `H^n(i ≤ b) ⟶ H^n(s ≤ b)` decrease as `i` decreases. -/
+/-- The images of the maps $`H^n(i \le b) \longrightarrow H^n(s \le b)` decrease as {lean}`i`
+decreases. -/
 lemma range_H_map_twoδ₁Toδ₀'_le {n : ℤ} {i i' s b : ι} (hi : i' ≤ i) (his : i ≤ s)
     (hsb : s ≤ b) :
     LinearMap.range ((X.H n).map (twoδ₁Toδ₀' i' s b (hi.trans his) hsb)).hom ≤
@@ -98,8 +111,9 @@ lemma range_H_map_twoδ₁Toδ₀'_le {n : ℤ} {i i' s b : ι} (hi : i' ≤ i) 
   rintro _ ⟨y, rfl⟩
   exact ⟨(X.H n).map (twoδ₁Toδ₀' i' i b hi (his.trans hsb)) y, X.H_map_map_apply _ _ _ y⟩
 
-/-- Let `i₀ ≤ a ≤ b ≤ t ≤ u` and `x ∈ H^n(b ≤ u)`. If the image of `δ x ∈ H^{n+1}(i₀ ≤ b)` in
-`H^{n+1}(a ≤ t)` vanishes, then the image of `x` in `H^n(t ≤ u)` comes from `H^n(a ≤ u)`. -/
+/-- Let $`i_0 \le a \le b \le t \le u` and $`x \in H^n(b \le u)`. If the image of
+$`\delta x \in H^{n+1}(i_0 \le b)` in $`H^{n+1}(a \le t)` vanishes, then the image of {lean}`x` in
+$`H^n(t \le u)` comes from $`H^n(a \le u)`. -/
 lemma mem_range_of_H_map_δ_eq_zero {n : ℤ} {i₀ a b t u : ι} (h₀a : i₀ ≤ a) (hab : a ≤ b)
     (hbt : b ≤ t) (htu : t ≤ u) (φ : mk₁ (homOfLE (h₀a.trans hab)) ⟶ mk₁ (homOfLE (hab.trans hbt)))
     (x : (X.H n).obj (mk₁ (homOfLE (hbt.trans htu))))

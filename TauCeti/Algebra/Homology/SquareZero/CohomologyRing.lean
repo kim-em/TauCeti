@@ -8,80 +8,88 @@ module
 public import Mathlib.Algebra.DirectSum.Algebra
 public import TauCeti.Algebra.DirectSum.Ring
 public import TauCeti.Algebra.Homology.SquareZero.Graded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cohomology ring of a product that is associative and unital up to coboundaries
 
-Let `D` be a linear endomorphism of a module `M` over a commutative ring `R`, with homogeneous
-pieces `G : ℤ → Submodule R M`, and let `μ : M → M → M` be a bilinear map of degree zero obeying
-the Leibniz rule `D (μ a b) = μ (D a) b + (-1)^i μ a (D b)` for `a` of degree `i`. Then `μ`
-descends to products `H^i × H^j → H^(i + j)` on the degree-wise cohomology of `D`
-(`LinearMap.cohomologyProduct`). Suppose moreover that
+Let $`D` be a linear endomorphism of a module $`M` over a commutative ring $`R`, with homogeneous
+pieces $`G : \mathbb{Z} \to \operatorname{Submodule}(R, M)`, and let $`\mu : M \to M \to M` be a
+bilinear map of degree zero obeying the Leibniz rule
+$`D (\mu a b) = \mu (D a) b + (-1)^i \mu a (D b)` for $`a` of degree $`i`. Then $`\mu` descends to
+products $`H^i \times H^j \to H^{i + j}` on the degree-wise cohomology of $`D`
+({name}`LinearMap.cohomologyProduct`). Suppose moreover that
 
-* `μ` is associative up to coboundaries on cocycles: `μ (μ a b) c - μ a (μ b c)` is a coboundary
-  for all cocycles `a`, `b`, `c`;
-* a cocycle `e` of degree zero is a two-sided unit up to coboundaries on cocycles: `μ e a - a`
-  and `μ a e - a` are coboundaries for every cocycle `a`.
+* $`\mu` is associative up to coboundaries on cocycles: $`\mu(\mu(a, b), c) - \mu(a, \mu(b, c))` is
+  a coboundary for all cocycles $`a`, $`b`, $`c`;
+* a cocycle $`e` of degree zero is a two-sided unit up to coboundaries on cocycles: $`\mu e a - a`
+  and $`\mu a e - a` are coboundaries for every cocycle $`a`.
 
 The chain-level product need not be associative or unital. Then the degree-wise cohomology groups
-form a graded ring with unit the class of `e` (`LinearMap.cohomologyGRing`), and a graded
-`R`-algebra (`LinearMap.cohomologyGAlgebra`), so that Mathlib's instances on direct sums make
-`⨁ i, H^i` an `R`-algebra in which `of i [a] * of j [b] = of (i + j) [μ a b]`
-(`LinearMap.cohomologyGRing_of_mk_mul_of_mk`) and `1 = of 0 [e]`
-(`LinearMap.cohomologyGRing_one`). Powers are left powers: `of i [a] ^ k * of j [b]` is
-`of (k i + j) [(μ a)^k b]`, the class of `μ a (μ a (⋯ (μ a b)))`
-(`LinearMap.cohomologyGRing_of_mk_pow_mul_of_mk`). If `μ a b - (-1)^(i j) μ b a` is a coboundary
-for cocycles `a` and `b` of degrees `i` and `j`, the ring is graded commutative
-(`LinearMap.cohomologyGRing_of_mul_of_comm`).
+form a graded ring with unit the class of $`e` ({forward}`LinearMap.cohomologyGRing`), and a graded
+$`R`-algebra ({forward}`LinearMap.cohomologyGAlgebra`), so that Mathlib's instances on direct sums
+make $`\bigoplus i, H^i` an $`R`-algebra in which
+$`\operatorname{of}(i, [a]) \cdot \operatorname{of}(j, [b]) = \operatorname{of}(i + j, [\mu(a, b)])`
+({forward}`LinearMap.cohomologyGRing_of_mk_mul_of_mk`) and $`1 = \operatorname{of}(0, [e])`
+({forward}`LinearMap.cohomologyGRing_one`). Powers are left powers:
+$`\operatorname{of}(i, [a])^k \cdot \operatorname{of}(j, [b])` is $`of (k i + j) [(\mu a)^k b]`, the
+class of $`\mu a (\mu a (\cdots (\mu a b)))`
+({forward}`LinearMap.cohomologyGRing_of_mk_pow_mul_of_mk`). If $`\mu a b - (-1)^{i j} \mu b a` is a
+coboundary for cocycles $`a` and $`b` of degrees $`i` and $`j`, the ring is graded commutative
+({forward}`LinearMap.cohomologyGRing_of_mul_of_comm`).
 
-A degree-preserving linear map `f` commuting with the endomorphisms, which intertwines two such
+A degree-preserving linear map $`f` commuting with the endomorphisms, which intertwines two such
 products up to coboundaries on cocycles and sends the unit to the unit up to a coboundary, induces
-an `R`-algebra homomorphism of cohomology rings (`LinearMap.cohomologyAlgHom`), given in each
-degree by the induced map `LinearMap.cohomologyMap`. If the induced map is bijective in every
-degree, it is an isomorphism of `R`-algebras (`LinearMap.cohomologyAlgEquiv`), and then the
-condition on the units is not needed: it is automatic once the induced map is onto in degree zero
-(`LinearMap.sub_mem_coboundaries_of_surjective_cohomologyMap`), since a multiplicative map onto
-the cohomology of a unital product sends the unit to the unit.
+an $`R`-algebra homomorphism of cohomology rings ({forward}`LinearMap.cohomologyAlgHom`), given in
+each degree by the induced map {name}`LinearMap.cohomologyMap`. If the induced map is bijective in
+every degree, it is an isomorphism of $`R`-algebras ({forward}`LinearMap.cohomologyAlgEquiv`), and
+then the condition on the units is not needed: it is automatic once the induced map is onto in
+degree zero ({forward}`LinearMap.sub_mem_coboundaries_of_surjective_cohomologyMap`), since a
+multiplicative map onto the cohomology of a unital product sends the unit to the unit.
 
-Two products `μ` and `ν` which differ by a coboundary on every pair of cocycles induce the same
-product on cohomology (`LinearMap.cohomologyMul_eq_of_sub_mem_coboundaries`). Their units are then
-cohomologous (`LinearMap.sub_mem_coboundaries_of_mul_sub_mem_coboundaries`), so the two cohomology
-rings are the same graded ring structure (`LinearMap.cohomologyGRing_eq_of_sub_mem_coboundaries`):
-the graded ring structure depends only on the product on cohomology and the unit class
-(`LinearMap.cohomologyGRing_congr`), since it is built by `TauCeti.DirectSum.gRingOfMul` from
-these alone.
+Two products $`\mu` and $`\nu` which differ by a coboundary on every pair of cocycles induce the
+same product on cohomology ({forward}`LinearMap.cohomologyMul_eq_of_sub_mem_coboundaries`). Their
+units are then cohomologous ({forward}`LinearMap.sub_mem_coboundaries_of_mul_sub_mem_coboundaries`),
+so the two cohomology rings are the same graded ring structure
+({forward}`LinearMap.cohomologyGRing_eq_of_sub_mem_coboundaries`): the graded ring structure depends
+only on the product on cohomology and the unit class ({forward}`LinearMap.cohomologyGRing_congr`),
+since it is built by {name}`TauCeti.DirectSum.gRingOfMul` from these alone.
 
-The degree-wise cohomology is that of `TauCeti.Algebra.Homology.SquareZero.Graded`, where `M` need
-not be the direct sum of the pieces `G i`; the ring is the direct sum of the cohomology groups of
-the homogeneous pieces. This covers completed modules such as the completed Floer and Novikov
-complexes of `TauCeti.RingTheory.NovikovModule`, whose chain-level operations are only associative,
-unital and commutative up to explicit homotopies.
+The degree-wise cohomology is that of {module}`TauCeti.Algebra.Homology.SquareZero.Graded`, where
+$`M` need not be the direct sum of the pieces $`G(i)`; the ring is the direct sum of the cohomology
+groups of the homogeneous pieces. This covers completed modules such as the completed Floer and
+Novikov complexes of {module -checked}`TauCeti.RingTheory.NovikovModule`, whose chain-level
+operations are only associative, unital and commutative up to explicit homotopies.
 
-The construction follows `TauCeti.ModuleCat.gRingOfHomogeneous` and
-`TauCeti.ModuleCat.gAlgebraOfHomogeneous`
-(`TauCeti.Algebra.Category.ModuleCat.Monoidal.GradedRing`), with the laws holding only up to
-coboundaries.
+The construction follows
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.Monoidal.GradedRing")}`TauCeti.ModuleCat.gRingOfHomogeneous`
+and
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.Monoidal.GradedRing")}`TauCeti.ModuleCat.gAlgebraOfHomogeneous`
+({module -checked}`TauCeti.Algebra.Category.ModuleCat.Monoidal.GradedRing`), with the laws holding
+only up to coboundaries.
 
 ## Main definitions
 
-* `LinearMap.cohomologyMul`: the product `H^i × H^j → H^(i + j)` induced by a product of degree
-  zero.
-* `LinearMap.cohomologyGRing`: the graded ring structure on degree-wise cohomology.
-* `LinearMap.cohomologyGAlgebra`: its graded `R`-algebra structure.
-* `LinearMap.cohomologyAlgHom`, `LinearMap.cohomologyAlgEquiv`: the algebra homomorphism, and
-  isomorphism, of cohomology rings induced by a map intertwining the products.
+* {forward}`LinearMap.cohomologyMul`: the product $`H^i \times H^j \to H^{i + j}` induced by a
+  product of degree zero.
+* {forward}`LinearMap.cohomologyGRing`: the graded ring structure on degree-wise cohomology.
+* {forward}`LinearMap.cohomologyGAlgebra`: its graded $`R`-algebra structure.
+* {forward}`LinearMap.cohomologyAlgHom`, {forward}`LinearMap.cohomologyAlgEquiv`: the algebra
+  homomorphism, and isomorphism, of cohomology rings induced by a map intertwining the products.
 
 ## Main results
 
-* `LinearMap.cohomologyGRing_eq_of_sub_mem_coboundaries`: products which differ by coboundaries on
-  cocycles have the same cohomology ring.
+* {forward}`LinearMap.cohomologyGRing_eq_of_sub_mem_coboundaries`: products which differ by
+  coboundaries on cocycles have the same cohomology ring.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on
   the ring structure induced on Floer cohomology by the pair-of-pants product.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 12.1, on the pair-of-pants product.
 -/
 
@@ -105,7 +113,7 @@ theorem gradedMonoid_mk_cohomology_mk_eq {i j : ℤ} (h : i = j) {a : D.cocycles
   subst h
   exact congrArg _ (cohomology_mk_eq_mk_iff.2 hab)
 
-/-- A product of degree zero has degree shift `0`, in the form `LinearMap.cohomologyProduct`
+/-- A product of degree zero has degree shift $`0`, in the form {name}`LinearMap.cohomologyProduct`
 expects. -/
 private theorem apply_mem_add_zero {N : Type*} [AddCommGroup N] [Module R N]
     {H : ℤ → Submodule R N} (ν : N →ₗ[R] N →ₗ[R] N)
@@ -121,15 +129,15 @@ variable (μ : M →ₗ[R] M →ₗ[R] M)
   (hL : ∀ {i : ℤ} {a : M}, a ∈ G i → ∀ b, D (μ a b) = μ (D a) b + negOnePowCast R i • μ a (D b))
 
 include hdeg hL in
-/-- The product of a cocycle of degree `i` and a cocycle of degree `j` is a cocycle of degree
-`i + j`, for a product of degree zero obeying the Leibniz rule. -/
+/-- The product of a cocycle of degree {lean}`i` and a cocycle of degree {lean}`j` is a cocycle of
+degree $`i + j`, for a product of degree zero obeying the Leibniz rule. -/
 theorem apply_mem_cocycles_add {i j : ℤ} {a b : M} (ha : a ∈ D.cocycles G i)
     (hb : b ∈ D.cocycles G j) : μ a b ∈ D.cocycles G (i + j) :=
   apply_mem_cocycles μ (apply_mem_add_zero μ hdeg) hL (add_zero _) ha hb
 
 include hdeg hL in
-/-- Multiplying a cocycle `b` of degree `j` on the left `k` times by a cocycle `a` of degree `i`
-gives a cocycle `(μ a)^k b` of degree `k i + j`. -/
+/-- Multiplying a cocycle {lean}`b` of degree {lean}`j` on the left {lean}`k` times by a cocycle
+{lean}`a` of degree {lean}`i` gives a cocycle $`(\mu a)^k b` of degree {lean}`k * i + j`. -/
 theorem pow_apply_mem_cocycles {i j : ℤ} {a b : M} (ha : a ∈ D.cocycles G i)
     (hb : b ∈ D.cocycles G j) (k : ℕ) : (μ a ^ k) b ∈ D.cocycles G (k * i + j) := by
   induction k with
@@ -139,14 +147,15 @@ theorem pow_apply_mem_cocycles {i j : ℤ} {a b : M} (ha : a ∈ D.cocycles G i)
     rw [pow_succ', mul_apply_eq_comp, Nat.cast_succ, add_one_mul, add_comm _ i, add_assoc]
     exact apply_mem_cocycles_add μ hdeg hL ha ih
 
-/-- **The product on cohomology of a product of degree zero.** A bilinear map of degree zero
-obeying the Leibniz rule induces a bilinear map `H^i × H^j → H^(i + j)` on degree-wise
-cohomology. This is `LinearMap.cohomologyProduct` for the degree shift `0`. -/
+/-- *The product on cohomology of a product of degree zero.* A bilinear map of degree zero
+obeying the Leibniz rule induces a bilinear map $`H^i \times H^j \to H^{i + j}` on degree-wise
+cohomology. This is {name}`LinearMap.cohomologyProduct` for the degree shift $`0`. -/
 def cohomologyMul {i j : ℤ} :
     D.cohomology G i →ₗ[R] D.cohomology G j →ₗ[R] D.cohomology G (i + j) :=
   cohomologyProduct μ (apply_mem_add_zero μ hdeg) hL (add_zero _)
 
-/-- `LinearMap.cohomologyMul` is `LinearMap.cohomologyProduct` for the degree shift `0`. -/
+/-- {name}`LinearMap.cohomologyMul` is {name}`LinearMap.cohomologyProduct` for the degree shift
+$`0`. -/
 private theorem cohomologyMul_eq_cohomologyProduct {i j : ℤ} :
     cohomologyMul μ hdeg hL (i := i) (j := j) =
       cohomologyProduct μ (apply_mem_add_zero μ hdeg) hL (add_zero _) :=
@@ -174,10 +183,10 @@ variable (μ : M →ₗ[R] M →ₗ[R] M)
 
 include hone_mul hmul_one hassoc
 
-/-- **The cohomology ring.** Let `μ` be a bilinear map of degree zero obeying the Leibniz rule,
-associative up to coboundaries on cocycles, with a cocycle `e` of degree zero which is a two-sided
-unit up to coboundaries on cocycles. Then the degree-wise cohomology of `D` is a graded ring, with
-product `LinearMap.cohomologyMul` and unit the class of `e`. -/
+/-- *The cohomology ring.* Let {lean}`μ` be a bilinear map of degree zero obeying the Leibniz rule,
+associative up to coboundaries on cocycles, with a cocycle {lean}`e` of degree zero which is a
+two-sided unit up to coboundaries on cocycles. Then the degree-wise cohomology of {lean}`D` is a
+graded ring, with product {name}`LinearMap.cohomologyMul` and unit the class of {lean}`e`. -/
 @[expose, instance_reducible]
 def cohomologyGRing : DirectSum.GRing (fun i ↦ D.cohomology G i) :=
   TauCeti.DirectSum.gRingOfMul
@@ -203,22 +212,23 @@ def cohomologyGRing : DirectSum.GRing (fun i ↦ D.cohomology G i) :=
       exact gradedMonoid_mk_cohomology_mk_eq (add_assoc _ _ _)
         (by simpa only [add_assoc] using hassoc a.property b.property c.property))
 
-/-- In the cohomology ring, the product of homogeneous classes is `LinearMap.cohomologyMul`. -/
+/-- In the cohomology ring, the product of homogeneous classes is {name}`LinearMap.cohomologyMul`.
+-/
 @[simp]
 theorem cohomologyGRing_gMul {i j : ℤ} (x : D.cohomology G i) (y : D.cohomology G j) :
     letI := cohomologyGRing μ hdeg hL e he hone_mul hmul_one hassoc
     GradedMonoid.GMul.mul (A := fun i ↦ D.cohomology G i) x y = cohomologyMul μ hdeg hL x y :=
   TauCeti.DirectSum.gRingOfMul_gMul x y
 
-/-- In the cohomology ring, the unit is the class of `e`. -/
+/-- In the cohomology ring, the unit is the class of {lean}`e`. -/
 @[simp]
 theorem cohomologyGRing_gOne :
     letI := cohomologyGRing μ hdeg hL e he hone_mul hmul_one hassoc
     GradedMonoid.GOne.one (A := fun i ↦ D.cohomology G i) = Submodule.Quotient.mk ⟨e, he⟩ :=
   TauCeti.DirectSum.gRingOfMul_gOne
 
-/-- In the cohomology ring, the product of the classes of two cocycles `a` and `b` is the class of
-`μ a b`. -/
+/-- In the cohomology ring, the product of the classes of two cocycles {lean}`a` and {lean}`b` is
+the class of {lean}`μ a b`. -/
 theorem cohomologyGRing_of_mk_mul_of_mk {i j : ℤ} (a : D.cocycles G i) (b : D.cocycles G j) :
     letI := cohomologyGRing μ hdeg hL e he hone_mul hmul_one hassoc
     of (fun i ↦ D.cohomology G i) i (Submodule.Quotient.mk a) * of _ j (Submodule.Quotient.mk b) =
@@ -228,7 +238,7 @@ theorem cohomologyGRing_of_mk_mul_of_mk {i j : ℤ} (a : D.cocycles G i) (b : D.
   let := cohomologyGRing μ hdeg hL e he hone_mul hmul_one hassoc
   rw [of_mul_of, cohomologyGRing_gMul, cohomologyMul_mk]
 
-/-- The unit of the cohomology ring is the class of `e`, in degree zero. -/
+/-- The unit of the cohomology ring is the class of {lean}`e`, in degree zero. -/
 theorem cohomologyGRing_one :
     letI := cohomologyGRing μ hdeg hL e he hone_mul hmul_one hassoc
     (1 : ⨁ i, D.cohomology G i) =
@@ -236,10 +246,10 @@ theorem cohomologyGRing_one :
   let := cohomologyGRing μ hdeg hL e he hone_mul hmul_one hassoc
   rw [one_def, cohomologyGRing_gOne]
 
-/-- **Powers in the cohomology ring are left powers.** For cocycles `a` and `b` of degrees `i` and
-`j`, the product `[a]^k [b]` in the cohomology ring is the class of the cocycle
-`(μ a)^k b = μ a (μ a (⋯ (μ a b)))`, of degree `k i + j`. The chain-level product need not be
-associative, so this is the bracketing that the power computes. -/
+/-- *Powers in the cohomology ring are left powers.* For cocycles {lean}`a` and {lean}`b` of degrees
+{lean}`i` and {lean}`j`, the product $`[a]^k [b]` in the cohomology ring is the class of the cocycle
+$`(\mu a)^k b = \mu a (\mu a (\cdots (\mu a b)))`, of degree {lean}`k * i + j`. The chain-level
+product need not be associative, so this is the bracketing that the power computes. -/
 theorem cohomologyGRing_of_mk_pow_mul_of_mk {i j : ℤ} (a : D.cocycles G i) (b : D.cocycles G j)
     (k : ℕ) :
     letI := cohomologyGRing μ hdeg hL e he hone_mul hmul_one hassoc
@@ -261,8 +271,8 @@ theorem cohomologyGRing_of_mk_pow_mul_of_mk {i j : ℤ} (a : D.cocycles G i) (b 
     refine of_eq_of_gradedMonoid_eq (gradedMonoid_mk_cohomology_mk_eq (by push_cast; ring) ?_)
     simp [pow_succ']
 
-/-- Multiplying on the left by a scalar multiple `r • [e]` of the unit is scalar multiplication by
-`r`, as elements of the graded monoid of cohomology classes. -/
+/-- Multiplying on the left by a scalar multiple $`r \cdot [e]` of the unit is scalar multiplication
+by {lean}`r`, as elements of the graded monoid of cohomology classes. -/
 theorem cohomologyGRing_smul_one_mul (r : R) (x : GradedMonoid fun i ↦ D.cohomology G i) :
     letI := cohomologyGRing μ hdeg hL e he hone_mul hmul_one hassoc
     GradedMonoid.mk 0 (r • Submodule.Quotient.mk ⟨e, he⟩ : D.cohomology G 0) * x =
@@ -275,8 +285,8 @@ theorem cohomologyGRing_smul_one_mul (r : R) (x : GradedMonoid fun i ↦ D.cohom
   simpa only [Submodule.coe_smul, map_smul, LinearMap.smul_apply, smul_sub] using
     Submodule.smul_mem _ r (hone_mul a.property)
 
-/-- Multiplying on the right by a scalar multiple `r • [e]` of the unit is scalar multiplication
-by `r`, as elements of the graded monoid of cohomology classes. -/
+/-- Multiplying on the right by a scalar multiple $`r \cdot [e]` of the unit is scalar
+multiplication by {lean}`r`, as elements of the graded monoid of cohomology classes. -/
 theorem cohomologyGRing_mul_smul_one (r : R) (x : GradedMonoid fun i ↦ D.cohomology G i) :
     letI := cohomologyGRing μ hdeg hL e he hone_mul hmul_one hassoc
     x * GradedMonoid.mk 0 (r • Submodule.Quotient.mk ⟨e, he⟩ : D.cohomology G 0) =
@@ -289,8 +299,8 @@ theorem cohomologyGRing_mul_smul_one (r : R) (x : GradedMonoid fun i ↦ D.cohom
   simpa only [Submodule.coe_smul, map_smul, smul_sub] using Submodule.smul_mem _ r
       (hmul_one a.property)
 
-/-- **The cohomology algebra.** The graded ring `LinearMap.cohomologyGRing` is a graded
-`R`-algebra, with structure map `r ↦ r • [e]` into degree zero. -/
+/-- *The cohomology algebra.* The graded ring {name}`LinearMap.cohomologyGRing` is a graded
+{lean}`R`-algebra, with structure map $`r \mapsto r \cdot [e]` into degree zero. -/
 @[expose, instance_reducible]
 def cohomologyGAlgebra :
     @DirectSum.GAlgebra ℤ R (fun i ↦ D.cohomology G i) _ _ _ _
@@ -310,7 +320,7 @@ def cohomologyGAlgebra :
     smul_def r x :=
       (cohomologyGRing_smul_one_mul μ hdeg hL e he hone_mul hmul_one hassoc r x).symm }
 
-/-- The structure map of `LinearMap.cohomologyGAlgebra` is `r ↦ r • [e]`. -/
+/-- The structure map of {name}`LinearMap.cohomologyGAlgebra` is $`r \mapsto r \cdot [e]`. -/
 @[simp]
 theorem cohomologyGAlgebra_toFun (r : R) :
     letI := cohomologyGRing μ hdeg hL e he hone_mul hmul_one hassoc
@@ -318,9 +328,10 @@ theorem cohomologyGAlgebra_toFun (r : R) :
       r • Submodule.Quotient.mk ⟨e, he⟩ :=
   rfl
 
-/-- **Graded commutativity of the cohomology ring.** If `μ a b - (-1)^(i j) μ b a` is a coboundary
-for all cocycles `a` and `b` of degrees `i` and `j`, then in the cohomology ring
-`x y = (-1)^(i j) y x` for classes `x` and `y` of degrees `i` and `j`. -/
+/-- *Graded commutativity of the cohomology ring.* If $`\mu a b - (-1)^{i j} \mu b a` is a
+coboundary for all cocycles $`a` and $`b` of degrees {lean}`i` and {lean}`j`, then in the cohomology
+ring $`x y = (-1)^{i j} y x` for classes {lean}`x` and {lean}`y` of degrees {lean}`i` and {lean}`j`.
+-/
 theorem cohomologyGRing_of_mul_of_comm
     (hcomm : ∀ {i j : ℤ} {a b : M}, a ∈ D.cocycles G i → b ∈ D.cocycles G j →
       μ a b - negOnePowCast R (i * j) • μ b a ∈ D.coboundaries G (i + j))
@@ -365,12 +376,12 @@ variable {N : Type*} [AddCommGroup N] [Module R N] {E : N →ₗ[R] N} {H : ℤ 
   (hfone : f e - e' ∈ E.coboundaries H 0)
 
 include he he' hμone_mul hνdeg hνL hνmul_one hfmul in
-/-- **A multiplicative map onto degree-zero cohomology preserves the unit.** Let `f` be a
-degree-preserving linear map commuting with the endomorphisms such that `f (μ a b) - ν (f a) (f b)`
-is a coboundary for all cocycles `a` and `b`, where `e` is a left unit of `μ` and `e'` a right unit
-of `ν` up to coboundaries. If the map induced by `f` on degree-zero cohomology is onto, then
-`f e - e'` is a coboundary: if `[f a] = [e']`, then
-`[f e] = [f e] [e'] = [f e] [f a] = [f (μ e a)] = [f a] = [e']`. -/
+/-- *A multiplicative map onto degree-zero cohomology preserves the unit.* Let {lean}`f` be a
+degree-preserving linear map commuting with the endomorphisms such that
+$`f(\mu(a, b)) - \nu(f(a), f(b))` is a coboundary for all cocycles $`a` and $`b`, where {lean}`e` is
+a left unit of {lean}`μ` and {lean}`e'` a right unit of {lean}`ν` up to coboundaries. If the map
+induced by {lean}`f` on degree-zero cohomology is onto, then {lean}`f e - e'` is a coboundary: if
+$`[f(a)] = [e']`, then $`[f(e)] = [f(e)] [e'] = [f(e)] [f(a)] = [f(\mu(e, a))] = [f(a)] = [e']`. -/
 theorem sub_mem_coboundaries_of_surjective_cohomologyMap
     (hsurj : Function.Surjective (cohomologyMap (G₁ := G) (G₀ := H) f hfdeg hfD 0)) :
     f e - e' ∈ E.coboundaries H 0 := by
@@ -392,11 +403,12 @@ theorem sub_mem_coboundaries_of_surjective_cohomologyMap
   rw [heq]
   exact add_mem (add_mem (sub_mem (sub_mem (neg_mem (hνmul_one hfe)) hprod) hmul) hone) hx
 
-/-- **The algebra homomorphism of cohomology rings induced by a multiplicative map.** Let `f` be a
-degree-preserving linear map commuting with the endomorphisms. If `f (μ a b) - ν (f a) (f b)` is a
-coboundary for all cocycles `a` and `b`, and `f e - e'` is a coboundary, then the maps
-`LinearMap.cohomologyMap f` induced in each degree form an `R`-algebra homomorphism between the
-cohomology rings of `μ` and `ν`. -/
+/-- *The algebra homomorphism of cohomology rings induced by a multiplicative map.* Let {lean}`f` be
+a degree-preserving linear map commuting with the endomorphisms. If
+$`f(\mu(a, b)) - \nu(f(a), f(b))` is a coboundary for all cocycles $`a` and $`b`, and
+{lean}`f e - e'` is a coboundary, then the maps {lean}`LinearMap.cohomologyMap f` induced in each
+degree form an {lean}`R`-algebra homomorphism between the cohomology rings of {lean}`μ` and
+{lean}`ν`. -/
 def cohomologyAlgHom :
     letI := cohomologyGRing μ hμdeg hμL e he hμone_mul hμmul_one hμassoc
     letI := cohomologyGAlgebra μ hμdeg hμL e he hμone_mul hμmul_one hμassoc
@@ -418,7 +430,8 @@ def cohomologyAlgHom :
       exact cohomologyMap_cohomologyProduct (hμdeg := apply_mem_add_zero μ hμdeg)
         (hνdeg := apply_mem_add_zero ν hνdeg) (add_zero (i + j)) (fun ha hb ↦ hfmul ha hb) x y)
 
-/-- The algebra homomorphism of cohomology rings acts in each degree as the map induced by `f`. -/
+/-- The algebra homomorphism of cohomology rings acts in each degree as the map induced by
+{lean}`f`. -/
 @[simp]
 theorem cohomologyAlgHom_of {i : ℤ} (x : D.cohomology G i) :
     cohomologyAlgHom μ hμdeg hμL e he hμone_mul hμmul_one hμassoc ν hνdeg hνL e' he' hνone_mul
@@ -430,7 +443,7 @@ theorem cohomologyAlgHom_of {i : ℤ} (x : D.cohomology G i) :
   exact (toSemiring_of _ _ _ i x).trans (lof_eq_of R _ _ i _)
 
 /-- As a linear map, the algebra homomorphism of cohomology rings is the direct sum of the maps
-induced by `f` in each degree. -/
+induced by {lean}`f` in each degree. -/
 theorem cohomologyAlgHom_toLinearMap :
     letI := cohomologyGRing μ hμdeg hμL e he hμone_mul hμmul_one hμassoc
     letI := cohomologyGAlgebra μ hμdeg hμL e he hμone_mul hμmul_one hμassoc
@@ -441,12 +454,13 @@ theorem cohomologyAlgHom_toLinearMap :
       lmap fun i ↦ cohomologyMap (G₁ := G) (G₀ := H) f hfdeg hfD i :=
   linearMap_ext R fun i ↦ LinearMap.ext fun x ↦ by simp [lof_eq_of]
 
-/-- **The algebra isomorphism of cohomology rings induced by a multiplicative map.** Let `f` be a
-degree-preserving linear map commuting with the endomorphisms such that `f (μ a b) - ν (f a) (f b)`
-is a coboundary for all cocycles `a` and `b`. If the map induced by `f` on cohomology is bijective
-in every degree, then the maps it induces form an isomorphism of `R`-algebras between the
-cohomology rings of `μ` and `ν`. No condition on the units is needed: it follows from
-surjectivity in degree zero (`LinearMap.sub_mem_coboundaries_of_surjective_cohomologyMap`). -/
+/-- *The algebra isomorphism of cohomology rings induced by a multiplicative map.* Let {lean}`f` be
+a degree-preserving linear map commuting with the endomorphisms such that
+$`f(\mu(a, b)) - \nu(f(a), f(b))` is a coboundary for all cocycles $`a` and $`b`. If the map induced
+by {lean}`f` on cohomology is bijective in every degree, then the maps it induces form an
+isomorphism of {lean}`R`-algebras between the cohomology rings of {lean}`μ` and {lean}`ν`. No
+condition on the units is needed: it follows from surjectivity in degree zero
+({name}`LinearMap.sub_mem_coboundaries_of_surjective_cohomologyMap`). -/
 def cohomologyAlgEquiv
     (hbij : ∀ i, Function.Bijective (cohomologyMap (G₁ := G) (G₀ := H) f hfdeg hfD i)) :
     letI := cohomologyGRing μ hμdeg hμL e he hμone_mul hμmul_one hμassoc
@@ -466,7 +480,8 @@ def cohomologyAlgEquiv
     rw [← AlgHom.coe_toLinearMap, cohomologyAlgHom_toLinearMap]
     exact ⟨lmap_injective _ |>.2 fun i ↦ (hbij i).1, lmap_surjective _ |>.2 fun i ↦ (hbij i).2⟩
 
-/-- The algebra isomorphism of cohomology rings acts in each degree as the map induced by `f`. -/
+/-- The algebra isomorphism of cohomology rings acts in each degree as the map induced by {lean}`f`.
+-/
 @[simp]
 theorem cohomologyAlgEquiv_of
     (hbij : ∀ i, Function.Bijective (cohomologyMap (G₁ := G) (G₀ := H) f hfdeg hfD i))
@@ -503,9 +518,9 @@ variable (μ : M →ₗ[R] M →ₗ[R] M)
     μ a b - ν a b ∈ D.coboundaries G (i + j))
 
 include hμν in
-/-- **Homotopic products induce the same product on cohomology.** If two products `μ` and `ν` of
-degree zero obeying the Leibniz rule differ by a coboundary on every pair of cocycles, then they
-induce the same product `H^i × H^j → H^(i + j)`. -/
+/-- *Homotopic products induce the same product on cohomology.* If two products {lean}`μ` and
+{lean}`ν` of degree zero obeying the Leibniz rule differ by a coboundary on every pair of cocycles,
+then they induce the same product $`H^i \times H^j \to H^{i + j}`. -/
 theorem cohomologyMul_eq_of_sub_mem_coboundaries {i j : ℤ} (x : D.cohomology G i)
     (y : D.cohomology G j) :
     cohomologyMul μ hμdeg hμL x y = cohomologyMul ν hνdeg hνL x y := by
@@ -515,17 +530,18 @@ theorem cohomologyMul_eq_of_sub_mem_coboundaries {i j : ℤ} (x : D.cohomology G
   exact hμν a.property b.property
 
 include he he' hμone_mul hνdeg hνL hνmul_one hμν in
-/-- **Homotopic products have cohomologous units.** If `μ` and `ν` differ by a coboundary on every
-pair of cocycles, `e` is a left unit of `μ` and `e'` a right unit of `ν` up to coboundaries, then
-`e - e'` is a coboundary. -/
+/-- *Homotopic products have cohomologous units.* If {lean}`μ` and {lean}`ν` differ by a coboundary
+on every pair of cocycles, {lean}`e` is a left unit of {lean}`μ` and {lean}`e'` a right unit of
+{lean}`ν` up to coboundaries, then $`e - e'` is a coboundary. -/
 theorem sub_mem_coboundaries_of_mul_sub_mem_coboundaries : e - e' ∈ D.coboundaries G 0 :=
   sub_mem_coboundaries_of_surjective_cohomologyMap μ e he hμone_mul ν hνdeg hνL e' he' hνmul_one
     LinearMap.id (fun ha ↦ ha) (fun _ ↦ rfl) hμν
     (by rw [cohomologyMap_id]; exact Function.surjective_id)
 
-/-- **The cohomology ring is determined by its product and unit.** If the products `μ` and `ν`
-induce the same product on cohomology, and the units `e` and `e'` have the same class, then the
-graded ring structures `LinearMap.cohomologyGRing` of `μ` and `ν` are equal. -/
+/-- *The cohomology ring is determined by its product and unit.* If the products {lean}`μ` and
+{lean}`ν` induce the same product on cohomology, and the units {lean}`e` and {lean}`e'` have the
+same class, then the graded ring structures {name}`LinearMap.cohomologyGRing` of {lean}`μ` and
+{lean}`ν` are equal. -/
 theorem cohomologyGRing_congr
     (hmul : ∀ i j : ℤ, cohomologyMul μ hμdeg hμL (i := i) (j := j) = cohomologyMul ν hνdeg hνL)
     (hone : (Submodule.Quotient.mk ⟨e, he⟩ : D.cohomology G 0) = Submodule.Quotient.mk ⟨e', he'⟩) :
@@ -536,12 +552,12 @@ theorem cohomologyGRing_congr
   TauCeti.DirectSum.gRingOfMul_congr (funext₂ fun i j ↦ by rw [hmul i j]) hone
 
 include hμν in
-/-- **Homotopic products give the same cohomology ring.** If two products `μ` and `ν` of degree
-zero, each associative and unital up to coboundaries on cocycles, differ by a coboundary on every
-pair of cocycles, then their cohomology rings are the same graded ring structure on the degree-wise
-cohomology: the products agree (`LinearMap.cohomologyMul_eq_of_sub_mem_coboundaries`), and so do
-the units, the classes of `e` and `e'`
-(`LinearMap.sub_mem_coboundaries_of_mul_sub_mem_coboundaries`). -/
+/-- *Homotopic products give the same cohomology ring.* If two products {lean}`μ` and {lean}`ν` of
+degree zero, each associative and unital up to coboundaries on cocycles, differ by a coboundary on
+every pair of cocycles, then their cohomology rings are the same graded ring structure on the
+degree-wise cohomology: the products agree
+({name}`LinearMap.cohomologyMul_eq_of_sub_mem_coboundaries`), and so do the units, the classes of
+{lean}`e` and {lean}`e'` ({name}`LinearMap.sub_mem_coboundaries_of_mul_sub_mem_coboundaries`). -/
 theorem cohomologyGRing_eq_of_sub_mem_coboundaries :
     cohomologyGRing μ hμdeg hμL e he hμone_mul hμmul_one hμassoc =
       cohomologyGRing ν hνdeg hνL e' he' hνone_mul hνmul_one hνassoc := by

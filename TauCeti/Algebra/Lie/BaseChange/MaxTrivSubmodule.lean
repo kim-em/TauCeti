@@ -7,33 +7,39 @@ module
 
 public import Mathlib.Algebra.Lie.Abelian
 public import TauCeti.Algebra.Lie.Weights.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant vectors under extension of scalars
 
-For a Lie module `M` over a Lie algebra `L` over a commutative ring `R`, the invariant vectors form
-the Lie submodule `LieModule.maxTrivSubmodule R L M`. This file compares the invariants of the
-extension of scalars `A ⊗[R] M`, as a module over `A ⊗[R] L`, with the extension of the
-invariants of `M`:
+For a Lie module $`M` over a Lie algebra $`L` over a commutative ring $`R`, the invariant vectors
+form the Lie submodule {name}`LieModule.maxTrivSubmodule` of $`R`, $`L` and $`M`. This file compares
+the invariants of the extension of scalars $`A \otimes_{R} M`, as a module over $`A \otimes_{R} L`,
+with the extension of the invariants of $`M`:
 
-```text
+```
 maxTrivSubmodule A (A ⊗[R] L) (A ⊗[R] M) = (maxTrivSubmodule R L M).baseChange A.
 ```
 
-The containment `⊇` holds for every coefficient algebra. The reverse containment holds when `A` is
-flat over `R` and `L` is finitely generated as an `R`-module. Both are the zero-weight cases of the
-ordinary weight-space comparisons in `TauCeti.Algebra.Lie.Weights.BaseChange`.
+The containment $`\supseteq` holds for every coefficient algebra. The reverse containment holds when
+$`A` is flat over $`R` and $`L` is finitely generated as an $`R`-module. Both are the zero-weight
+cases of the ordinary weight-space comparisons in {module}`TauCeti.Algebra.Lie.Weights.BaseChange`.
 
 The equality is what lets an invariant vector found after extending scalars be traded for one over
-the original ring: if every invariant vector of `M` lies in a submodule `N`, then every invariant
-vector of `A ⊗[R] M` lies in `N.baseChange A`. Weyl's complete reducibility theorem over a field
-of characteristic zero is descended from the algebraically closed case in exactly this way.
+the original ring: if every invariant vector of $`M` lies in a submodule $`N`, then every invariant
+vector of $`A \otimes_{R} M` lies in {name}`Submodule.baseChange` $`A` of $`N`. Weyl's complete
+reducibility theorem over a field of characteristic zero is descended from the algebraically closed
+case in exactly this way.
 
 ## Main results
 
-* `LieModule.baseChange_maxTrivSubmodule_le`: the extension of an invariant vector is invariant.
-* `LieModule.maxTrivSubmodule_baseChange`: over a flat coefficient algebra, and for a finitely
-  generated Lie algebra, the invariants of the extension are the extension of the invariants.
+* {forward}`LieModule.baseChange_maxTrivSubmodule_le`: the extension of an invariant vector is
+  invariant.
+* {forward}`LieModule.maxTrivSubmodule_baseChange`: over a flat coefficient algebra, and for a
+  finitely generated Lie algebra, the invariants of the extension are the extension of the
+  invariants.
 -/
 
 public section
@@ -46,13 +52,13 @@ variable (R A L M : Type*) [CommRing R] [CommRing A] [Algebra R A]
   [LieRing L] [LieAlgebra R L]
   [AddCommGroup M] [Module R M] [LieRingModule L M] [LieModule R L M]
 
-/-- **The extension of an invariant vector is invariant**, over any coefficient algebra. -/
+/-- *The extension of an invariant vector is invariant*, over any coefficient algebra. -/
 theorem baseChange_maxTrivSubmodule_le :
     (maxTrivSubmodule R L M).baseChange A ≤ maxTrivSubmodule A (A ⊗[R] L) (A ⊗[R] M) := by
   simpa only [map_zero, weightSpace_coe_zero] using
     baseChange_weightSpace_le (A := A) (M := M) (0 : Module.Dual R L)
 
-/-- **Over a flat coefficient algebra, extension of scalars commutes with taking invariants**, for
+/-- *Over a flat coefficient algebra, extension of scalars commutes with taking invariants*, for
 a Lie algebra that is finitely generated as a module. -/
 theorem maxTrivSubmodule_baseChange [Module.Flat R A] [Module.Finite R L] :
     maxTrivSubmodule A (A ⊗[R] L) (A ⊗[R] M) = (maxTrivSubmodule R L M).baseChange A := by

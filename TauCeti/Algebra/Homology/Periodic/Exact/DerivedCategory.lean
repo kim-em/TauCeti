@@ -9,45 +9,52 @@ public import TauCeti.Algebra.Homology.Periodic.Exact.Acyclic
 public import TauCeti.Algebra.Homology.Periodic.Triangulated
 public import Mathlib.CategoryTheory.Localization.Triangulated
 public import TauCeti.CategoryTheory.Triangulated.VerdierLocalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The periodic derived category of an exact category
 
-Let `E` be an exact structure on an additive category `C` and `n` a natural number. An object of
-the periodic homotopy category `K_n(C)` is **exact-acyclic** when it is isomorphic to the homotopy
-class of an exact-acyclic `n`-periodic complex (`TauCeti.ExactStructure.periodicAcyclic`). By
-Neeman's lemma for periodic complexes (`TauCeti.ExactStructure.periodicAcyclic_homotopyCofiber`)
-and since exact-acyclic complexes are stable under shifts, these objects form a triangulated
-subcategory of `K_n(C)` (`TauCeti.ExactStructure.periodicHomotopyAcyclic`).
+Let $`E` be an exact structure on an additive category $`C` and $`n` a natural number. An object of
+the periodic homotopy category $`K_n(C)` is *exact-acyclic* when it is isomorphic to the homotopy
+class of an exact-acyclic $`n`-periodic complex ({name}`TauCeti.ExactStructure.periodicAcyclic`). By
+Neeman's lemma for periodic complexes
+({name}`TauCeti.ExactStructure.periodicAcyclic_homotopyCofiber`) and since exact-acyclic complexes
+are stable under shifts, these objects form a triangulated subcategory of $`K_n(C)`
+({forward}`TauCeti.ExactStructure.periodicHomotopyAcyclic`).
 
-The **periodic derived category** `D_n(E)` is the Verdier quotient of `K_n(C)` by this
-subcategory (`TauCeti.ExactStructure.PeriodicDerivedCategory`). It carries Mathlib's
+The *periodic derived category* $`D_n(E)` is the Verdier quotient of $`K_n(C)` by this
+subcategory ({forward}`TauCeti.ExactStructure.PeriodicDerivedCategory`). It carries Mathlib's
 triangulated structure on the localization, and the localization functor is a triangle functor.
-As for complexes indexed by the integers, the subcategory consists of all objects of `K_n(C)`
+As for complexes indexed by the integers, the subcategory consists of all objects of $`K_n(C)`
 isomorphic to the class of an exact-acyclic complex, not only those classes. A map of periodic
-complexes whose mapping cone is exact-acyclic becomes an isomorphism in `D_n(E)`
-(`TauCeti.ExactStructure.PeriodicDerivedCategory.isIso_Q_map_of_periodicAcyclic`).
+complexes whose mapping cone is exact-acyclic becomes an isomorphism in $`D_n(E)`
+({forward}`TauCeti.ExactStructure.PeriodicDerivedCategory.isIso_Q_map_of_periodicAcyclic`).
 
-For the integer-graded analogue see `TauCeti.ExactStructure.homotopyAcyclic` and
-`TauCeti.ExactStructure.BoundedDerivedCategory`; for an abelian category and its homology see
-`TauCeti.PeriodicComplex.DerivedCategory`.
+For the integer-graded analogue see
+{name (scope := "TauCeti.CategoryTheory.Exact.DerivedCategory.Basic")}`TauCeti.ExactStructure.homotopyAcyclic`
+and
+{name (scope := "TauCeti.CategoryTheory.Exact.DerivedCategory.Basic")}`TauCeti.ExactStructure.BoundedDerivedCategory`;
+for an abelian category and its homology see
+{name (scope := "TauCeti.Algebra.Homology.Periodic.Derived")}`TauCeti.PeriodicComplex.DerivedCategory`.
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.periodicHomotopyAcyclic`: the exact-acyclic objects of `K_n(C)`, a
-  triangulated subcategory.
-* `TauCeti.ExactStructure.PeriodicDerivedCategory`: the Verdier quotient `D_n(E)`.
-* `TauCeti.ExactStructure.PeriodicDerivedCategory.Qh`,
-  `TauCeti.ExactStructure.PeriodicDerivedCategory.Q`: the localization functors from `K_n(C)`
-  and from periodic complexes.
+* {forward}`TauCeti.ExactStructure.periodicHomotopyAcyclic`: the exact-acyclic objects of $`K_n(C)`,
+  a triangulated subcategory.
+* {forward}`TauCeti.ExactStructure.PeriodicDerivedCategory`: the Verdier quotient $`D_n(E)`.
+* {forward}`TauCeti.ExactStructure.PeriodicDerivedCategory.Qh`,
+  {forward}`TauCeti.ExactStructure.PeriodicDerivedCategory.Q`: the localization functors from
+  $`K_n(C)` and from periodic complexes.
 
 ## References
 
-* B. Keller, *Chain complexes and stable categories*, Manuscripta Mathematica **67** (1990),
+* B. Keller, _Chain complexes and stable categories_, Manuscripta Mathematica *67* (1990),
   379–417, Sections 1–4.
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1--69,
-  <https://arxiv.org/abs/0811.1480>, Section 10.
-* T. Stai, *The triangulated hull of periodic complexes*, Mathematical Research Letters **25**
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1--69,
+  {url}`https://arxiv.org/abs/0811.1480`, Section 10.
+* T. Stai, _The triangulated hull of periodic complexes_, Mathematical Research Letters *25*
   (2018), 199–236, Sections 3.1–3.4.
 -/
 
@@ -66,9 +73,9 @@ open PeriodicComplex
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C] [HasBinaryBiproducts C]
   (E : ExactStructure C) (n : ℕ)
 
-/-- The objects of the periodic homotopy category `K_n(C)` isomorphic to the class of an
-exact-acyclic periodic complex: the essential image of `TauCeti.ExactStructure.periodicAcyclic`
-under the quotient functor. -/
+/-- The objects of the periodic homotopy category $`K_n(C)` isomorphic to the class of an
+exact-acyclic periodic complex: the essential image of
+{name}`TauCeti.ExactStructure.periodicAcyclic` under the quotient functor. -/
 abbrev periodicHomotopyAcyclic : ObjectProperty (HomotopyCategory C (ComplexShape.up (ZMod n))) :=
   (E.periodicAcyclic n).map (HomotopyCategory.quotient C (ComplexShape.up (ZMod n)))
 
@@ -87,13 +94,13 @@ instance : (E.periodicHomotopyAcyclic n).IsTriangulatedClosed₃ where
     rw [mappingConeTriangle_mor₁, hf]
     simp
 
-/-- The exact-acyclic objects form a triangulated subcategory of `K_n(C)`. -/
+/-- The exact-acyclic objects form a triangulated subcategory of $`K_n(C)`. -/
 instance : (E.periodicHomotopyAcyclic n).IsTriangulated where
   toIsTriangulatedClosed₂ := .of_isTriangulatedClosed₃
 
 variable {E n} in
-/-- **A map of periodic complexes with exact-acyclic mapping cone is inverted in `D_n(E)`**: its
-class in `K_n(C)` lies in `E.periodicHomotopyAcyclic.trW`. -/
+/-- *A map of periodic complexes with exact-acyclic mapping cone is inverted in $`D_n(E)`*: its
+class in $`K_n(C)` lies in {lean}`(E.periodicHomotopyAcyclic n).trW`. -/
 theorem periodicHomotopyAcyclic_trW_quotient_map {K L : CochainComplex C (ZMod n)} (f : K ⟶ L)
     (hf : E.periodicAcyclic n (homotopyCofiber f)) :
     (E.periodicHomotopyAcyclic n).trW
@@ -101,14 +108,14 @@ theorem periodicHomotopyAcyclic_trW_quotient_map {K L : CochainComplex C (ZMod n
   ((E.periodicHomotopyAcyclic n).trW_iff_of_distinguished _ (mappingCone_mem_distTriang f)).2
     ((E.periodicAcyclic n).prop_map_obj _ hf)
 
-/-- The **periodic derived category** `D_n(E)` of an exact category: the Verdier quotient of the
-periodic homotopy category `K_n(C)` by its exact-acyclic objects. -/
+/-- The *periodic derived category* $`D_n(E)` of an exact category: the Verdier quotient of the
+periodic homotopy category $`K_n(C)` by its exact-acyclic objects. -/
 abbrev PeriodicDerivedCategory :=
   (E.periodicHomotopyAcyclic n).trW.Localization
 
 namespace PeriodicDerivedCategory
 
-/-- The Verdier quotient functor `K_n(C) ⥤ D_n(E)`. -/
+/-- The Verdier quotient functor $`K_n(C) \to D_n(E)`. -/
 noncomputable def Qh :
     HomotopyCategory C (ComplexShape.up (ZMod n)) ⥤ E.PeriodicDerivedCategory n :=
   (E.periodicHomotopyAcyclic n).trW.Q
@@ -145,7 +152,7 @@ instance : (Qh E n).IsTriangulated :=
 instance : IsTriangulated (E.PeriodicDerivedCategory n) :=
   Triangulated.Localization.isTriangulated (Qh E n) (E.periodicHomotopyAcyclic n).trW
 
-/-- Passage from periodic complexes to `D_n(E)`, through the homotopy category. -/
+/-- Passage from periodic complexes to $`D_n(E)`, through the homotopy category. -/
 noncomputable def Q : CochainComplex C (ZMod n) ⥤ E.PeriodicDerivedCategory n :=
   HomotopyCategory.quotient C (ComplexShape.up (ZMod n)) ⋙ Qh E n
 
@@ -160,18 +167,18 @@ instance : (Q E n).Additive := by
 
 variable {E n}
 
-/-- An exact-acyclic object of `K_n(C)` becomes zero in `D_n(E)`. -/
+/-- An exact-acyclic object of $`K_n(C)` becomes zero in $`D_n(E)`. -/
 theorem isZero_Qh_obj {X : HomotopyCategory C (ComplexShape.up (ZMod n))}
     (hX : E.periodicHomotopyAcyclic n X) : IsZero ((Qh E n).obj X) :=
   ObjectProperty.TrWLocalization.isZero_obj _ _ hX
 
-/-- An exact-acyclic periodic complex becomes zero in `D_n(E)`. -/
+/-- An exact-acyclic periodic complex becomes zero in $`D_n(E)`. -/
 theorem isZero_Q_obj {K : CochainComplex C (ZMod n)} (hK : E.periodicAcyclic n K) :
     IsZero ((Q E n).obj K) :=
   isZero_Qh_obj ((E.periodicAcyclic n).prop_map_obj _ hK)
 
 /-- A map of periodic complexes whose mapping cone is exact-acyclic becomes an isomorphism in
-`D_n(E)`. -/
+$`D_n(E)`. -/
 theorem isIso_Q_map_of_periodicAcyclic {K L : CochainComplex C (ZMod n)} (f : K ⟶ L)
     (hf : E.periodicAcyclic n (homotopyCofiber f)) : IsIso ((Q E n).map f) :=
   Localization.inverts (Qh E n) (E.periodicHomotopyAcyclic n).trW _

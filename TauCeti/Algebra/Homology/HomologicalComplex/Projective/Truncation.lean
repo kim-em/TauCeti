@@ -17,51 +17,58 @@ import TauCeti.Algebra.Homology.Embedding.Restriction.Homotopy
 import TauCeti.Algebra.Homology.Embedding.TruncLE
 import TauCeti.Algebra.Homology.HomologicalComplex.Basic
 import TauCeti.Algebra.Homology.HomologicalComplex.Projective.Cycles
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cutting off a split exact end of a complex
 
-Let `K` be an integer-indexed cochain complex in an abelian category which is exact in degrees
-`> n`, so that the inclusion `K.truncLE n ⟶ K` of its canonical truncation, which has the cycles
-`Zⁿ` in degree `n`, is a quasi-isomorphism. If moreover `K` is strictly bounded above and its terms
-in degrees `> n` are projective, then its cycles in degrees `> n` are projective
-(`CochainComplex.projective_cycles_of_isLE`), by descending induction along the short exact
-sequences `0 ⟶ Zⁱ ⟶ Kⁱ ⟶ Zⁱ⁺¹ ⟶ 0`, and the inclusion is a homotopy equivalence
-(`CochainComplex.homotopyEquivalences_ιTruncLE_of_projective`). Indeed, its cokernel is an acyclic
-complex which vanishes below `n` and agrees with `K` above `n`, so its term in degree `n` is
-isomorphic to the projective object `Zⁿ⁺¹`. Being a bounded above acyclic complex of projectives,
-the cokernel is contractible, and the inclusion splits in each degree since the terms of the
-cokernel are projective. A degreewise split monomorphism with contractible cokernel is a homotopy
-equivalence.
+Let $`K` be an integer-indexed cochain complex in an abelian category which is exact in degrees
+$`> n`, so that the inclusion $`\operatorname{truncLE}(K, n) \longrightarrow K` of its canonical
+truncation, which has the cycles $`Z^n` in degree $`n`, is a quasi-isomorphism. If moreover $`K` is
+strictly bounded above and its terms in degrees $`> n` are projective, then its cycles in degrees
+$`> n` are projective ({forward}`CochainComplex.projective_cycles_of_isLE`), by descending induction
+along the short exact sequences
+$`0 \longrightarrow Z^i \longrightarrow K^i \longrightarrow Z^{i+1} \longrightarrow 0`, and the
+inclusion is a homotopy equivalence
+({forward}`CochainComplex.homotopyEquivalences_ιTruncLE_of_projective`). Indeed, its cokernel is an
+acyclic complex which vanishes below $`n` and agrees with $`K` above $`n`, so its term in degree
+$`n` is isomorphic to the projective object $`Z^{n+1}`. Being a bounded above acyclic complex of
+projectives, the cokernel is contractible, and the inclusion splits in each degree since the terms
+of the cokernel are projective. A degreewise split monomorphism with contractible cokernel is a
+homotopy equivalence.
 
-Dually, if `K` is exact in degrees `< n`, its terms in degrees `≤ n` are projective and its
-opcycles in degree `n` are projective, then the projection `K ⟶ K.truncGE n` is a homotopy
-equivalence (`CochainComplex.homotopyEquivalences_πTruncGE_of_projective`). Here no bound on `K` is
-needed: the kernel of the projection is an acyclic complex of projectives which vanishes above `n`.
-In both cases the terms of the truncation are retracts of those of `K`
-(`CochainComplex.nonempty_retract_truncLEX`, `CochainComplex.nonempty_retract_truncGEX`).
+Dually, if $`K` is exact in degrees $`< n`, its terms in degrees $`\le n` are projective and its
+opcycles in degree $`n` are projective, then the projection
+$`K \longrightarrow \operatorname{truncGE}(K, n)` is a homotopy equivalence
+({forward}`CochainComplex.homotopyEquivalences_πTruncGE_of_projective`). Here no bound on $`K` is
+needed: the kernel of the projection is an acyclic complex of projectives which vanishes above $`n`.
+In both cases the terms of the truncation are retracts of those of $`K`
+({forward}`CochainComplex.nonempty_retract_truncLEX`,
+{forward}`CochainComplex.nonempty_retract_truncGEX`).
 
-Regraded as chain complexes, these results remove an exact lower or upper end of a chain complex
-up to homotopy equivalence (`ChainComplex.exists_homotopyEquiv_of_exactAt_lt` and
-`ChainComplex.exists_homotopyEquiv_of_exactAt_gt`). The new complex keeps the terms on the other
-side of the cut, has the cycles, respectively the opcycles, in the degree of the cut, and all of its
-terms are retracts of those of `K`. For complexes of modules this preserves finite generation and
-projectivity of the terms.
+Regraded as chain complexes, these results remove an exact lower or upper end of a chain complex up
+to homotopy equivalence ({forward}`ChainComplex.exists_homotopyEquiv_of_exactAt_lt` and
+{forward}`ChainComplex.exists_homotopyEquiv_of_exactAt_gt`). The new complex keeps the terms on the
+other side of the cut, has the cycles, respectively the opcycles, in the degree of the cut, and all
+of its terms are retracts of those of $`K`. For complexes of modules this preserves finite
+generation and projectivity of the terms.
 
 ## Main results
 
-* `CochainComplex.projective_cycles_of_isLE`: the cycles of a bounded above complex exact and
-  projective above `n` are projective above `n`.
-* `CochainComplex.homotopyEquivalences_ιTruncLE_of_projective` and
-  `CochainComplex.homotopyEquivalences_πTruncGE_of_projective`: the truncation maps are homotopy
-  equivalences when the removed end is split exact.
-* `ChainComplex.exists_homotopyEquiv_of_exactAt_lt` and
-  `ChainComplex.exists_homotopyEquiv_of_exactAt_gt`: the chain complex versions.
+* {forward}`CochainComplex.projective_cycles_of_isLE`: the cycles of a bounded above complex exact
+  and projective above $`n` are projective above $`n`.
+* {forward}`CochainComplex.homotopyEquivalences_ιTruncLE_of_projective` and
+  {forward}`CochainComplex.homotopyEquivalences_πTruncGE_of_projective`: the truncation maps are
+  homotopy equivalences when the removed end is split exact.
+* {forward}`ChainComplex.exists_homotopyEquiv_of_exactAt_lt` and
+  {forward}`ChainComplex.exists_homotopyEquiv_of_exactAt_gt`: the chain complex versions.
 
 ## References
 
 * B. Calmès, E. Dotto, Y. Harpaz, F. Hebestreit, M. Land, K. Moi, D. Nardin, T. Nikolaus and
-  W. Steimle, *Hermitian K-theory for stable ∞-categories III: Grothendieck–Witt groups of rings*,
+  W. Steimle, _Hermitian K-theory for stable ∞-categories III: Grothendieck–Witt groups of rings_,
   arXiv:2009.07225v4, proof of Lemma 1.1.6.
 * @sqrt-of-2, [Tau Ceti PR #44576](https://github.com/TauCetiProject/TauCeti/pull/44576): the
   splitting of the cycles, the regrading step and the retract description of the truncated terms
@@ -78,8 +85,8 @@ open HomologicalComplex
 
 variable {C : Type*} [Category* C] [Abelian C] (K : CochainComplex C ℤ)
 
-/-- **Projective cycles above an exact end**: if `K` is strictly bounded above, exact in degrees
-`> n` and has projective terms in degrees `> n`, then its cycles in degrees `> n` are
+/-- *Projective cycles above an exact end*: if {lean}`K` is strictly bounded above, exact in degrees
+$`> n` and has projective terms in degrees $`> n`, then its cycles in degrees $`> n` are
 projective. -/
 theorem projective_cycles_of_isLE (n b : ℤ) [K.IsStrictlyLE b] [K.IsLE n]
     (hP : ∀ i, n < i → Projective (K.X i)) {i : ℤ} (hi : n < i) : Projective (K.cycles i) := by
@@ -93,8 +100,8 @@ theorem projective_cycles_of_isLE (n b : ℤ) [K.IsStrictlyLE b] [K.IsLE n]
   exact hasProjectiveDimensionLT_cycles_of_add i k (fun l _ ↦ hP _ (by lia))
     (fun l _ ↦ K.exactAt_of_isLE n _ (by lia)) 0 (hasProjectiveDimensionLT_of_ge _ 0 _ (by lia))
 
-/-- If `K` is strictly bounded above, exact in degrees `> n` and has projective terms in degrees
-`> n`, then the cycles in degree `n` split off `Kⁿ`. -/
+/-- If {lean}`K` is strictly bounded above, exact in degrees $`> n` and has projective terms in
+degrees $`> n`, then the cycles in degree {lean}`n` split off $`K^n`. -/
 theorem isSplitMono_iCycles_of_isLE (n b : ℤ) [K.IsStrictlyLE b] [K.IsLE n]
     (hP : ∀ i, n < i → Projective (K.X i)) : IsSplitMono (K.iCycles n) :=
   -- The sequence `0 ⟶ Zⁿ ⟶ Kⁿ ⟶ Zⁿ⁺¹ ⟶ 0` splits since `Zⁿ⁺¹` is projective.
@@ -102,8 +109,8 @@ theorem isSplitMono_iCycles_of_isLE (n b : ℤ) [K.IsStrictlyLE b] [K.IsLE n]
   (K.shortExact_mk_iCycles_toCycles n (n + 1) rfl
     (K.exactAt_of_isLE n (n + 1))).splittingOfProjective.isSplitMono_f
 
-/-- If the cycles in degree `n` split off `Kⁿ`, each term of the canonical truncation `K.truncLE n`
-is a retract of the corresponding term of `K`. -/
+/-- If the cycles in degree {lean}`n` split off $`K^n`, each term of the canonical truncation
+{lean}`K.truncLE n` is a retract of the corresponding term of {lean}`K`. -/
 theorem nonempty_retract_truncLEX (n i : ℤ) [IsSplitMono (K.iCycles n)] :
     Nonempty (Retract ((K.truncLE n).X i) (K.X i)) := by
   obtain hi | rfl | hi := lt_trichotomy i n
@@ -112,8 +119,8 @@ theorem nonempty_retract_truncLEX (n i : ℤ) [IsSplitMono (K.iCycles n)] :
       ⟨K.iCycles i, retraction (K.iCycles i), IsSplitMono.id _⟩⟩
   · exact ⟨⟨0, 0, ((K.truncLE n).isZero_of_isStrictlyLE n i hi).eq_of_src _ _⟩⟩
 
-/-- If the projection of `Kⁿ` onto the opcycles in degree `n` splits, each term of the canonical
-truncation `K.truncGE n` is a retract of the corresponding term of `K`. -/
+/-- If the projection of $`K^n` onto the opcycles in degree {lean}`n` splits, each term of the
+canonical truncation {lean}`K.truncGE n` is a retract of the corresponding term of {lean}`K`. -/
 theorem nonempty_retract_truncGEX (n i : ℤ) [IsSplitEpi (K.pOpcycles n)] :
     Nonempty (Retract ((K.truncGE n).X i) (K.X i)) := by
   obtain hi | rfl | hi := lt_trichotomy i n
@@ -122,8 +129,8 @@ theorem nonempty_retract_truncGEX (n i : ℤ) [IsSplitEpi (K.pOpcycles n)] :
       ⟨section_ (K.pOpcycles i), K.pOpcycles i, IsSplitEpi.id _⟩⟩
   · exact ⟨.ofIso (K.truncGEXIso n i hi)⟩
 
-/-- The cokernel of the inclusion `K.truncLE n ⟶ K` has projective terms when `K` is strictly
-bounded above, exact in degrees `> n` and projective in degrees `> n`. -/
+/-- The cokernel of the inclusion {lean}`K.truncLE n ⟶ K` has projective terms when {lean}`K` is
+strictly bounded above, exact in degrees $`> n` and projective in degrees $`> n`. -/
 private lemma projective_shortComplexTruncLE_X₃_X (n b : ℤ) [K.IsStrictlyLE b] [K.IsLE n]
     (hP : ∀ i, n < i → Projective (K.X i)) (i : ℤ) :
     Projective ((K.shortComplexTruncLE n).X₃.X i) := by
@@ -150,9 +157,9 @@ private lemma projective_shortComplexTruncLE_X₃_X (n b : ℤ) [K.IsStrictlyLE 
     exact Projective.of_iso (asIso (T.toCycles i (i + 1))).symm inferInstance
   · exact hP' i hi
 
-/-- **Removing a split exact upper end**: if `K` is strictly bounded above, exact in degrees `> n`
-and has projective terms in degrees `> n`, then the inclusion `K.truncLE n ⟶ K` of its canonical
-truncation is a homotopy equivalence. -/
+/-- *Removing a split exact upper end*: if {lean}`K` is strictly bounded above, exact in degrees
+$`> n` and has projective terms in degrees $`> n`, then the inclusion {lean}`K.truncLE n ⟶ K` of its
+canonical truncation is a homotopy equivalence. -/
 theorem homotopyEquivalences_ιTruncLE_of_projective (n b : ℤ) [K.IsStrictlyLE b] [K.IsLE n]
     (hP : ∀ i, n < i → Projective (K.X i)) :
     homotopyEquivalences C (.up ℤ) (K.ιTruncLE n) := by
@@ -169,9 +176,9 @@ theorem homotopyEquivalences_ιTruncLE_of_projective (n b : ℤ) [K.IsStrictlyLE
       (IsKProjective.nonempty_homotopy_zero _ ((K.shortComplexTruncLE_shortExact n).acyclic_X₃
         inferInstance))
 
-/-- **Removing a split exact lower end**: if `K` is exact in degrees `< n`, has projective terms in
-degrees `≤ n` and projective opcycles in degree `n`, then the projection `K ⟶ K.truncGE n` onto
-its canonical truncation is a homotopy equivalence. -/
+/-- *Removing a split exact lower end*: if {lean}`K` is exact in degrees $`< n`, has projective
+terms in degrees $`\le n` and projective opcycles in degree {lean}`n`, then the projection
+{lean}`K ⟶ K.truncGE n` onto its canonical truncation is a homotopy equivalence. -/
 theorem homotopyEquivalences_πTruncGE_of_projective (n : ℤ) [K.IsGE n]
     [Projective (K.opcycles n)] (hP : ∀ i ≤ n, Projective (K.X i)) :
     homotopyEquivalences C (.up ℤ) (K.πTruncGE n) := by
@@ -215,10 +222,11 @@ open HomologicalComplex ComplexShape
 
 variable {C : Type*} [Category* C] [Abelian C] (K : ChainComplex C ℤ)
 
-/-- **Removing an exact lower end of a chain complex**: if `K` vanishes below `a`, is exact in
-degrees `< k` and has projective terms in degrees `< k`, then it is homotopy equivalent to a complex
-which vanishes below `k` and whose terms are retracts of those of `K`. Above `k` its terms are
-those of `K`, and in degree `k` it has the cycles of `K`. -/
+/-- *Removing an exact lower end of a chain complex*: if {lean}`K` vanishes below {lean}`a`, is
+exact in degrees $`< k` and has projective terms in degrees $`< k`, then it is homotopy equivalent
+to a complex which vanishes below {lean}`k` and whose terms are retracts of those of {lean}`K`.
+Above {lean}`k` its terms are those of {lean}`K`, and in degree {lean}`k` it has the cycles of
+{lean}`K`. -/
 theorem exists_homotopyEquiv_of_exactAt_lt {a : ℤ} (k : ℤ) (ha : ∀ i < a, IsZero (K.X i))
     (hK : ∀ i < k, K.ExactAt i) (hP : ∀ i < k, Projective (K.X i)) :
     ∃ L : ChainComplex C ℤ, (∀ i < k, IsZero (L.X i)) ∧
@@ -244,11 +252,11 @@ theorem exists_homotopyEquiv_of_exactAt_lt {a : ℤ} (k : ℤ) (ha : ∀ i < a, 
         (k' := k - 1) (by simp) (by simp)⟩,
     ⟨(e.restriction (embeddingDownIntUpIntSub k)).trans (.ofIso (E.unitIso.app K).symm)⟩⟩
 
-/-- **Removing an exact upper end of a chain complex**: if `K` is exact in degrees `> l`, has
-projective terms in degrees `≥ l` and the cokernel `K.opcycles l` of the differential into degree
-`l` is projective, then `K` is homotopy equivalent to a complex which vanishes above `l` and whose
-terms are retracts of those of `K`. Below `l` its terms are those of `K`, and in degree `l` it has
-the opcycles of `K`. -/
+/-- *Removing an exact upper end of a chain complex*: if {lean}`K` is exact in degrees $`> l`, has
+projective terms in degrees $`\ge l` and the cokernel {lean}`K.opcycles l` of the differential into
+degree {lean}`l` is projective, then {lean}`K` is homotopy equivalent to a complex which vanishes
+above {lean}`l` and whose terms are retracts of those of {lean}`K`. Below {lean}`l` its terms are
+those of {lean}`K`, and in degree {lean}`l` it has the opcycles of {lean}`K`. -/
 theorem exists_homotopyEquiv_of_exactAt_gt (l : ℤ) [Projective (K.opcycles l)]
     (hK : ∀ i, l < i → K.ExactAt i) (hP : ∀ i, l ≤ i → Projective (K.X i)) :
     ∃ L : ChainComplex C ℤ, (∀ i, l < i → IsZero (L.X i)) ∧

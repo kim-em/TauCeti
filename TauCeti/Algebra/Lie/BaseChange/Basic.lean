@@ -6,28 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Lie.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic identities for Lie algebra base change and scalar restriction
 
-The additive identification between a scalar-restricted Lie ring and its original carrier
-preserves brackets, and iterating the action of a pure tensor `a ⊗ₜ[R] u` on `A ⊗[R] M` multiplies
-the scalar factor by `a ^ m` while iterating the action of `u` on `M`. Bracket bounds between
+The additive identification between a scalar-restricted Lie ring and its original carrier preserves
+brackets, and iterating the action of a pure tensor `{forward_lean (ns := LieAlgebra.ExtendScalars)}`a ⊗ₜ[R] u`` on $`A \otimes_{R} M` multiplies the
+scalar factor by $`a^m` while iterating the action of $`u` on $`M`. Bracket bounds between
 submodules that need not be Lie submodules also pass to the base change.
 
 ## Main results
 
-* `RestrictScalars.addEquiv_lie`: the additive identification for scalar restriction preserves the
-  Lie bracket.
-* `LieAlgebra.ExtendScalars.toEnd_pow_tmul` and `LieAlgebra.ExtendScalars.ad_pow_tmul`: iterated
-  action and adjoint powers of a pure tensor `a ⊗ₜ[R] u` on `b ⊗ₜ[R] v`.
-* `Submodule.lie_mem_baseChange`: a bound `⁅p, q⁆ ⊆ r` on brackets of plain submodules survives
-  base change, the submodule counterpart of `LieSubmodule.lie_baseChange`.
+* {forward}`RestrictScalars.addEquiv_lie`: the additive identification for scalar restriction
+  preserves the Lie bracket.
+* {forward}`LieAlgebra.ExtendScalars.toEnd_pow_tmul` and
+  {forward}`LieAlgebra.ExtendScalars.ad_pow_tmul`: iterated action and adjoint powers of a pure
+  tensor `{forward_lean (ns := LieAlgebra.ExtendScalars)}`a ⊗ₜ[R]
+  u`` on `{forward_lean (ns := LieAlgebra.ExtendScalars)}`b ⊗ₜ[R] v``.
+* {forward}`Submodule.lie_mem_baseChange`: a bound $`[p, q] \subseteq r` on brackets of plain
+  submodules survives base change, the submodule counterpart of {name}`LieSubmodule.lie_baseChange`.
 
 ## References
 
-* `Mathlib.Algebra.Lie.BaseChange`, for the inherited Lie-ring structure on `RestrictScalars` and
-  `LieAlgebra.ExtendScalars.bracket_tmul`.
+* {module}`Mathlib.Algebra.Lie.BaseChange`, for the inherited Lie-ring structure on
+  {name}`RestrictScalars` and {name}`LieAlgebra.ExtendScalars.bracket_tmul`.
 -/
 
 public section
@@ -49,11 +54,12 @@ theorem map_apply {R A B L L' : Type*} [CommRing R] [CommRing A] [Algebra R A]
     (f : A →ₐ[R] B) (g : L →ₗ⁅R⁆ L') (z : A ⊗[R] L) :
     map f g z = TensorProduct.map f.toLinearMap g.toLinearMap z := rfl
 
-/-- Iterating the `S`-linear action of a pure tensor `a ⊗ₜ[R] u` on `b ⊗ₜ[R] v` in the extended
-Lie module `A ⊗[R] M` raises `a` to the `m`-th power and iterates the action of `u` on `v`.
+/-- Iterating the {lean}`S`-linear action of a pure tensor {lean}`a ⊗ₜ[R] u` on {lean}`b ⊗ₜ[R] v` in
+the extended Lie module $`A \otimes_{R} M` raises {lean}`a` to the {lean}`m`-th power and iterates
+the action of {lean}`u` on {lean}`v`.
 
-Quantifying over `S` lets the same identity serve both the `A`-linear action on `A ⊗[R] M` and,
-when `M = L`, the `R`-linear adjoint action on `A ⊗[R] L`. -/
+Quantifying over {lean}`S` lets the same identity serve both the {lean}`A`-linear action on
+$`A \otimes_{R} M` and, when $`M = L`, the {lean}`R`-linear adjoint action on $`A \otimes_{R} L`. -/
 theorem toEnd_pow_tmul {S R A L M : Type*} [CommRing S] [CommRing R] [CommRing A] [Algebra R A]
     [LieRing L] [LieAlgebra R L] [AddCommGroup M] [Module R M] [LieRingModule L M]
     [LieModule R L M] [LieAlgebra S (A ⊗[R] L)] [Module S (A ⊗[R] M)]
@@ -67,8 +73,9 @@ theorem toEnd_pow_tmul {S R A L M : Type*} [CommRing S] [CommRing R] [CommRing A
       LieAlgebra.ExtendScalars.bracket_tmul, pow_succ', mul_assoc,
       pow_succ', mul_apply_eq_comp, LieModule.toEnd_apply_apply]
 
-/-- Iterating the `S`-linear adjoint action of a pure tensor `a ⊗ₜ[R] u` on `b ⊗ₜ[R] v` in the
-extended Lie algebra `A ⊗[R] L` raises `a` to the `m`-th power and iterates `ad R L u` on `v`. -/
+/-- Iterating the {lean}`S`-linear adjoint action of a pure tensor {lean}`a ⊗ₜ[R] u` on
+{lean}`b ⊗ₜ[R] v` in the extended Lie algebra $`A \otimes_{R} L` raises {lean}`a` to the
+{lean}`m`-th power and iterates {lean}`ad R L u` on {lean}`v`. -/
 theorem ad_pow_tmul {S R A L : Type*} [CommRing S] [CommRing R] [CommRing A] [Algebra R A]
     [LieRing L] [LieAlgebra R L] [LieAlgebra S (A ⊗[R] L)] (a b : A) (u v : L) (m : ℕ) :
     (LieAlgebra.ad S (A ⊗[R] L) (a ⊗ₜ[R] u) ^ m) (b ⊗ₜ[R] v) =
@@ -84,9 +91,10 @@ open scoped TensorProduct
 variable {R A L M : Type*} [CommRing R] [CommRing A] [Algebra R A] [LieRing L] [LieAlgebra R L]
   [AddCommGroup M] [Module R M] [LieRingModule L M] [LieModule R L M]
 
-/-- Base change respects a bracket bound between submodules: if `⁅x, m⁆ ∈ r` whenever `x ∈ p`
-and `m ∈ q`, then the same holds for `p.baseChange A`, `q.baseChange A` and `r.baseChange A`.
-Unlike `LieSubmodule.lie_baseChange`, none of `p`, `q`, `r` need be a Lie submodule. -/
+/-- Base change respects a bracket bound between submodules: if $`[x, m] \in r` whenever $`x \in p`
+and $`m \in q`, then the same holds for {lean}`p.baseChange A`, {lean}`q.baseChange A` and
+{lean}`r.baseChange A`. Unlike {name}`LieSubmodule.lie_baseChange`, none of {lean}`p`, {lean}`q`,
+{lean}`r` need be a Lie submodule. -/
 theorem lie_mem_baseChange {p : Submodule R L} {q r : Submodule R M}
     (h : ∀ {x : L} {m : M}, x ∈ p → m ∈ q → ⁅x, m⁆ ∈ r) {x : A ⊗[R] L} {m : A ⊗[R] M}
     (hx : x ∈ p.baseChange A) (hm : m ∈ q.baseChange A) : ⁅x, m⁆ ∈ r.baseChange A := by

@@ -8,63 +8,74 @@ module
 public import TauCeti.Algebra.Homology.Monoidal.Homology.Kunneth.SpectralSequence
 public import TauCeti.Algebra.Homology.SpectralSequence.Bicomplex.Naturality
 public import TauCeti.Algebra.Homology.SpectralSequence.Comparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the Künneth spectral sequence
 
-A chain map `f : K ⟶ K'` of complexes of modules over a commutative ring induces a morphism of
-Künneth spectral sequences (`HomologicalComplex.kunnethSpectralSequenceMapLeft`): the morphism of
-the spectral sequences of the column filtrations
-(`HomologicalComplex₂.columnFiltrationSpectralSequenceMap`) induced by the morphism of Künneth
-bicomplexes `HomologicalComplex.kunnethBicomplexMapLeft f L`, `f ▷ Q.X p` on column `p` for the
-Cartan–Eilenberg resolution `Q` of `L`. On the first page, identified with
-`⨁_{i + j = k} Hᵢ(K) ⊗ Hⱼ(Q.X p)`, it is the map induced by the maps `Hᵢ(f)`
-(`HomologicalComplex.kunnethSpectralSequenceFirstPageXIso_hom_naturality`), and on the second page,
-identified with `⨁_{i + j = q} Torₚ(Hᵢ(K), Hⱼ(L))`, it is the map induced by the maps
-`Torₚ(Hᵢ(f), Hⱼ(L))` (`HomologicalComplex.kunnethSpectralSequenceSecondPageXIso_hom_naturality`).
+A chain map $`f : K \longrightarrow K'` of complexes of modules over a commutative ring induces a
+morphism of Künneth spectral sequences
+({forward}`HomologicalComplex.kunnethSpectralSequenceMapLeft`): the morphism of the spectral
+sequences of the column filtrations
+({name}`HomologicalComplex₂.columnFiltrationSpectralSequenceMap`) induced by the morphism of Künneth
+bicomplexes {forward}`HomologicalComplex.kunnethBicomplexMapLeft` applied to $`f` and $`L`,
+$`f \triangleright Q_p` on column $`p` for the Cartan–Eilenberg resolution $`Q` of $`L`. On the
+first page, identified with $`\bigoplus_{i + j = k} H_i(K) \otimes H_j(Q_p)`, it is the map induced
+by the maps $`H_i(f)`
+({forward}`HomologicalComplex.kunnethSpectralSequenceFirstPageXIso_hom_naturality`), and on the
+second page, identified with $`\bigoplus_{i + j = q} \operatorname{Tor}_p(H_i(K), H_j(L))`, it is
+the map induced by the maps $`\operatorname{Tor}_p(H_i(f), H_j(L))`
+({forward}`HomologicalComplex.kunnethSpectralSequenceSecondPageXIso_hom_naturality`).
 
 The Künneth bicomplex is built from the Cartan–Eilenberg resolution of the second variable, so a
-chain map `g : L₁ ⟶ L₂` induces a morphism of Künneth spectral sequences
-(`HomologicalComplex.kunnethSpectralSequenceMapRight`) through a lift of `g` to the
-Cartan–Eilenberg resolutions (`ChainComplex.cartanEilenbergResolutionMap`). That lift depends on
-choices, so no functoriality is stated for it. More generally, any morphism `ψ` of the
+chain map $`g : L_1 \longrightarrow L_2` induces a morphism of Künneth spectral sequences
+({forward}`HomologicalComplex.kunnethSpectralSequenceMapRight`) through a lift of $`g` to the
+Cartan–Eilenberg resolutions ({name}`ChainComplex.cartanEilenbergResolutionMap`). That lift depends
+on choices, so no functoriality is stated for it. More generally, any morphism $`\psi` of the
 Cartan–Eilenberg resolutions induces a morphism of Künneth spectral sequences
-(`HomologicalComplex.kunnethSpectralSequenceMapRightOfLift`), functorially in `ψ`. On the first
-page it is the map induced by the maps `Hⱼ(ψ.f p)`
-(`HomologicalComplex.kunnethSpectralSequenceFirstPageXIso_hom_naturality_rightOfLift`). When `ψ`
-lies over `g`, on the second page it is the map induced by the maps `Torₚ(Hᵢ(K), Hⱼ(g))`
-(`HomologicalComplex.kunnethSpectralSequenceSecondPageXIso_hom_naturality_rightOfLift`), so from
-the second page on it does not depend on `ψ`
-(`HomologicalComplex.kunnethSpectralSequenceMapRightOfLift_hom_eq`).
+({forward}`HomologicalComplex.kunnethSpectralSequenceMapRightOfLift`), functorially in $`\psi`. On
+the first page it is the map induced by the maps $`H_j(\psi_p)`
+({forward}`HomologicalComplex.kunnethSpectralSequenceFirstPageXIso_hom_naturality_rightOfLift`).
+When $`\psi` lies over $`g`, on the second page it is the map induced by the maps
+$`\operatorname{Tor}_p(H_i(K), H_j(g))`
+({forward}`HomologicalComplex.kunnethSpectralSequenceSecondPageXIso_hom_naturality_rightOfLift`), so
+from the second page on it does not depend on $`\psi`
+({forward}`HomologicalComplex.kunnethSpectralSequenceMapRightOfLift_hom_eq`).
 
 ## Main definitions and results
 
-* `HomologicalComplex.kunnethSpectralSequenceMapLeft`: the morphism of Künneth spectral sequences
-  in the first variable, with `HomologicalComplex.kunnethSpectralSequenceMapLeft_id` and
-  `HomologicalComplex.kunnethSpectralSequenceMapLeft_comp`.
-* `HomologicalComplex.kunnethSpectralSequenceFirstPageXIso_hom_naturality`,
-  `HomologicalComplex.kunnethFirstPageXIsoTorSum_hom_naturality`: the morphism in the first
+* {forward}`HomologicalComplex.kunnethSpectralSequenceMapLeft`: the morphism of Künneth spectral
+  sequences in the first variable, with
+  {forward}`HomologicalComplex.kunnethSpectralSequenceMapLeft_id` and
+  {forward}`HomologicalComplex.kunnethSpectralSequenceMapLeft_comp`.
+* {forward}`HomologicalComplex.kunnethSpectralSequenceFirstPageXIso_hom_naturality`,
+  {forward}`HomologicalComplex.kunnethFirstPageXIsoTorSum_hom_naturality`: the morphism in the first
   variable on the first page.
-* `HomologicalComplex.kunnethSpectralSequenceSecondPageXIso_hom_naturality`: the morphism in the
-  first variable on the second page.
-* `HomologicalComplex.kunnethSpectralSequenceMapRight`: a morphism of Künneth spectral sequences
-  in the second variable, through a lift to the Cartan–Eilenberg resolutions, and
-  `HomologicalComplex.kunnethSpectralSequenceMapRightOfLift`, through any morphism of
-  Cartan–Eilenberg resolutions, with `HomologicalComplex.kunnethSpectralSequenceMapRightOfLift_id`
-  and `HomologicalComplex.kunnethSpectralSequenceMapRightOfLift_comp`.
-* `HomologicalComplex.kunnethSpectralSequenceFirstPageXIso_hom_naturality_rightOfLift`, with its
-  instance `HomologicalComplex.kunnethSpectralSequenceFirstPageXIso_hom_naturality_right`, and
-  `HomologicalComplex.kunnethFirstPageXIsoTorSum_hom_naturality_rightOfLift`: the morphism in the
-  second variable on the first page.
-* `HomologicalComplex.kunnethSpectralSequenceSecondPageXIso_hom_naturality_rightOfLift`, with its
-  instance `HomologicalComplex.kunnethSpectralSequenceSecondPageXIso_hom_naturality_right`: the
-  morphism in the second variable on the second page, the map induced on `Tor` in the second
-  variable.
+* {forward}`HomologicalComplex.kunnethSpectralSequenceSecondPageXIso_hom_naturality`: the morphism
+  in the first variable on the second page.
+* {forward}`HomologicalComplex.kunnethSpectralSequenceMapRight`: a morphism of Künneth spectral
+  sequences in the second variable, through a lift to the Cartan–Eilenberg resolutions, and
+  {forward}`HomologicalComplex.kunnethSpectralSequenceMapRightOfLift`, through any morphism of
+  Cartan–Eilenberg resolutions, with
+  {forward}`HomologicalComplex.kunnethSpectralSequenceMapRightOfLift_id` and
+  {forward}`HomologicalComplex.kunnethSpectralSequenceMapRightOfLift_comp`.
+* {forward}`HomologicalComplex.kunnethSpectralSequenceFirstPageXIso_hom_naturality_rightOfLift`,
+  with its instance
+  {forward}`HomologicalComplex.kunnethSpectralSequenceFirstPageXIso_hom_naturality_right`, and
+  {forward}`HomologicalComplex.kunnethFirstPageXIsoTorSum_hom_naturality_rightOfLift`: the morphism
+  in the second variable on the first page.
+* {forward}`HomologicalComplex.kunnethSpectralSequenceSecondPageXIso_hom_naturality_rightOfLift`,
+  with its instance
+  {forward}`HomologicalComplex.kunnethSpectralSequenceSecondPageXIso_hom_naturality_right`: the
+  morphism in the second variable on the second page, the map induced on $`\operatorname{Tor}` in
+  the second variable.
 * Both second-page results, in either variable, are deduced from
-  `HomologicalComplex.kunnethSpectralSequenceSecondPageXIso_hom_naturality_of_firstPage`, in
-  `TauCeti.Algebra.Homology.Monoidal.Homology.Kunneth.SpectralSequence`.
-* `HomologicalComplex.kunnethSpectralSequenceMapRightOfLift_hom_eq`: two lifts of the same chain
-  map induce the same morphism from the second page on.
+  {name}`HomologicalComplex.kunnethSpectralSequenceSecondPageXIso_hom_naturality_of_firstPage`, in
+  {module}`TauCeti.Algebra.Homology.Monoidal.Homology.Kunneth.SpectralSequence`.
+* {forward}`HomologicalComplex.kunnethSpectralSequenceMapRightOfLift_hom_eq`: two lifts of the same
+  chain map induce the same morphism from the second page on.
 -/
 
 public section
@@ -80,9 +91,10 @@ namespace HomologicalComplex
 variable {R : Type u} [CommRing R] {K K' K'' : ChainComplex (ModuleCat.{u} R) ℕ}
   (f : K ⟶ K') (f' : K' ⟶ K'') (L : ChainComplex (ModuleCat.{u} R) ℕ)
 
-/-- **Naturality of the Künneth spectral sequence in the first variable**: the morphism of
-Künneth spectral sequences induced by a chain map `f : K ⟶ K'`, that of the spectral sequences of
-the column filtrations induced by `HomologicalComplex.kunnethBicomplexMapLeft f L`. -/
+/-- *Naturality of the Künneth spectral sequence in the first variable*: the morphism of Künneth
+spectral sequences induced by a chain map $`f : K \longrightarrow K'`, that of the spectral
+sequences of the column filtrations induced by
+{lean}`HomologicalComplex.kunnethBicomplexMapLeft f L`. -/
 abbrev kunnethSpectralSequenceMapLeft :
     kunnethSpectralSequence K L ⟶ kunnethSpectralSequence K' L :=
   HomologicalComplex₂.columnFiltrationSpectralSequenceMap (kunnethBicomplexMapLeft f L)
@@ -97,10 +109,10 @@ lemma kunnethSpectralSequenceMapLeft_comp :
       kunnethSpectralSequenceMapLeft f L ≫ kunnethSpectralSequenceMapLeft f' L := by
   simp [kunnethSpectralSequenceMapLeft]
 
-/-- **The morphism of Künneth spectral sequences in the first variable on the first page.** Under
-the identifications `HomologicalComplex.kunnethSpectralSequenceFirstPageXIso` of the first pages at
-column `p`, degree `k` with `⨁_{i + j = k} Hᵢ(K) ⊗ Hⱼ(Q.X p)`, the morphism induced by `f` is the
-map induced by the maps `Hᵢ(f)`. -/
+/-- *The morphism of Künneth spectral sequences in the first variable on the first page.* Under the
+identifications {name}`HomologicalComplex.kunnethSpectralSequenceFirstPageXIso` of the first pages
+at column {lean}`p`, degree {lean}`k` with $`\bigoplus_{i + j = k} H_i(K) \otimes H_j(Q_p)`, the
+morphism induced by {lean}`f` is the map induced by the maps $`H_i(f)`. -/
 @[reassoc]
 theorem kunnethSpectralSequenceFirstPageXIso_hom_naturality (p k : ℕ) :
     ((kunnethSpectralSequenceMapLeft f L).hom 2).f (-(k : ℤ) - 2 * p, p) ≫
@@ -116,9 +128,9 @@ theorem kunnethSpectralSequenceFirstPageXIso_hom_naturality (p k : ℕ) :
     IsIso.hom_inv_id, Category.comp_id]
 
 /-- The morphism of Künneth spectral sequences in the first variable on the first page, under the
-identifications `HomologicalComplex.kunnethFirstPageXIsoTorSum` with the terms of the complexes
-`HomologicalComplex.kunnethTorSumComplex`: it is the morphism of complexes
-`HomologicalComplex.kunnethTorSumComplexMap` induced by the maps `Hᵢ(f)`. -/
+identifications {name}`HomologicalComplex.kunnethFirstPageXIsoTorSum` with the terms of the
+complexes {name}`HomologicalComplex.kunnethTorSumComplex`: it is the morphism of complexes
+{name}`HomologicalComplex.kunnethTorSumComplexMap` induced by the maps $`H_i(f)`. -/
 @[reassoc]
 theorem kunnethFirstPageXIsoTorSum_hom_naturality (p q : ℕ) :
     ((kunnethSpectralSequenceMapLeft f L).hom 2).f (-(q : ℤ) - 2 * p, p) ≫
@@ -129,10 +141,11 @@ theorem kunnethFirstPageXIsoTorSum_hom_naturality (p q : ℕ) :
     kunnethSpectralSequenceFirstPageXIso_hom_naturality_assoc,
     tensorObjIsoKunnethTorSumComplexX_hom_naturality, Category.assoc]
 
-/-- **The morphism of Künneth spectral sequences in the first variable on the second page.** Under
-the identifications `HomologicalComplex.kunnethSpectralSequenceSecondPageXIso` of the second pages
-at column `p`, degree `q` with `⨁_{i + j = q} Torₚ(Hᵢ(K), Hⱼ(L))`, the morphism induced by `f` is
-the map induced by the maps `Torₚ(Hᵢ(f), Hⱼ(L))`. -/
+/-- *The morphism of Künneth spectral sequences in the first variable on the second page.* Under the
+identifications {name}`HomologicalComplex.kunnethSpectralSequenceSecondPageXIso` of the second pages
+at column {lean}`p`, degree {lean}`q` with
+$`\bigoplus_{i + j = q} \operatorname{Tor}_p(H_i(K), H_j(L))`, the morphism induced by {lean}`f` is
+the map induced by the maps $`\operatorname{Tor}_p(H_i(f), H_j(L))`. -/
 @[reassoc]
 theorem kunnethSpectralSequenceSecondPageXIso_hom_naturality (p q : ℕ) :
     ((kunnethSpectralSequenceMapLeft f L).hom 3).f (-(q : ℤ) - 2 * p, p) ≫
@@ -148,27 +161,29 @@ section Right
 
 variable (K) {L₁ L₂ L₃ : ChainComplex (ModuleCat.{u} R) ℕ} (g : L₁ ⟶ L₂)
 
-/-- **A morphism of Künneth spectral sequences in the second variable**: the morphism of the
-spectral sequences of the column filtrations induced by
-`HomologicalComplex.kunnethBicomplexMapRight K g`, over a chain map `g : L₁ ⟶ L₂`. It depends on
-the choice of the lift of `g` to the Cartan–Eilenberg resolutions, but only up to the first page:
-from the second page on it is the map induced by the maps `Torₚ(Hᵢ(K), Hⱼ(g))`
-(`HomologicalComplex.kunnethSpectralSequenceSecondPageXIso_hom_naturality_right`,
-`HomologicalComplex.kunnethSpectralSequenceMapRightOfLift_hom_eq`). -/
+/-- *A morphism of Künneth spectral sequences in the second variable*: the morphism of the spectral
+sequences of the column filtrations induced by
+{lean}`HomologicalComplex.kunnethBicomplexMapRight K g`, over a chain map
+$`g : L_1 \longrightarrow L_2`. It depends on the choice of the lift of {lean}`g` to the
+Cartan–Eilenberg resolutions, but only up to the first page: from the second page on it is the map
+induced by the maps $`\operatorname{Tor}_p(H_i(K), H_j(g))`
+({forward}`HomologicalComplex.kunnethSpectralSequenceSecondPageXIso_hom_naturality_right`,
+{forward}`HomologicalComplex.kunnethSpectralSequenceMapRightOfLift_hom_eq`). -/
 abbrev kunnethSpectralSequenceMapRight :
     kunnethSpectralSequence K L₁ ⟶ kunnethSpectralSequence K L₂ :=
   HomologicalComplex₂.columnFiltrationSpectralSequenceMap (kunnethBicomplexMapRight K g)
 
-/-- The morphism of Künneth spectral sequences induced by a morphism `ψ` of the Cartan–Eilenberg
-resolutions of `L₁` and `L₂`: the morphism of the spectral sequences of the column filtrations
-induced by `HomologicalComplex.kunnethBicomplexMapRightOfLift K ψ`. -/
+/-- The morphism of Künneth spectral sequences induced by a morphism {lean}`ψ` of the
+Cartan–Eilenberg resolutions of {lean}`L₁` and {lean}`L₂`: the morphism of the spectral sequences of
+the column filtrations induced by {lean}`HomologicalComplex.kunnethBicomplexMapRightOfLift K ψ`. -/
 abbrev kunnethSpectralSequenceMapRightOfLift
     (ψ : cartanEilenbergResolution L₁ ⟶ cartanEilenbergResolution L₂) :
     kunnethSpectralSequence K L₁ ⟶ kunnethSpectralSequence K L₂ :=
   HomologicalComplex₂.columnFiltrationSpectralSequenceMap (kunnethBicomplexMapRightOfLift K ψ)
 
-/-- The morphism of Künneth spectral sequences over `g` is the one induced by the lift
-`ChainComplex.cartanEilenbergResolutionMap g` of `g` to the Cartan–Eilenberg resolutions. -/
+/-- The morphism of Künneth spectral sequences over {lean}`g` is the one induced by the lift
+{lean}`ChainComplex.cartanEilenbergResolutionMap g` of {lean}`g` to the Cartan–Eilenberg
+resolutions. -/
 lemma kunnethSpectralSequenceMapRight_eq :
     kunnethSpectralSequenceMapRight K g =
       kunnethSpectralSequenceMapRightOfLift K (ChainComplex.cartanEilenbergResolutionMap g) :=
@@ -181,7 +196,8 @@ lemma kunnethSpectralSequenceMapRightOfLift_id :
     kunnethSpectralSequenceMapRightOfLift K (𝟙 (cartanEilenbergResolution L₁)) = 𝟙 _ := by
   simp [kunnethSpectralSequenceMapRightOfLift]
 
-/-- `HomologicalComplex.kunnethSpectralSequenceMapRightOfLift` is compatible with composition. -/
+/-- {name}`HomologicalComplex.kunnethSpectralSequenceMapRightOfLift` is compatible with composition.
+-/
 @[simp]
 lemma kunnethSpectralSequenceMapRightOfLift_comp
     (ψ : cartanEilenbergResolution L₁ ⟶ cartanEilenbergResolution L₂)
@@ -192,11 +208,11 @@ lemma kunnethSpectralSequenceMapRightOfLift_comp
 
 variable (ψ : cartanEilenbergResolution L₁ ⟶ cartanEilenbergResolution L₂)
 
-/-- **The morphism of Künneth spectral sequences induced by a morphism `ψ` of Cartan–Eilenberg
-resolutions, on the first page.** Under the identifications
-`HomologicalComplex.kunnethSpectralSequenceFirstPageXIso` of the first pages at column `p`,
-degree `k` with `⨁_{i + j = k} Hᵢ(K) ⊗ Hⱼ(Q.X p)`, it is the map induced by the maps
-`Hⱼ(ψ.f p)`. -/
+/-- *The morphism of Künneth spectral sequences induced by a morphism {lean}`ψ` of Cartan–Eilenberg
+resolutions, on the first page.* Under the identifications
+{name}`HomologicalComplex.kunnethSpectralSequenceFirstPageXIso` of the first pages at column
+{lean}`p`, degree {lean}`k` with $`\bigoplus_{i + j = k} H_i(K) \otimes H_j(Q_p)`, it is the map
+induced by the maps $`H_j(\psi_p)`. -/
 @[reassoc]
 theorem kunnethSpectralSequenceFirstPageXIso_hom_naturality_rightOfLift (p k : ℕ) :
     ((kunnethSpectralSequenceMapRightOfLift K ψ).hom 2).f (-(k : ℤ) - 2 * p, p) ≫
@@ -217,12 +233,12 @@ theorem kunnethSpectralSequenceFirstPageXIso_hom_naturality_rightOfLift (p k : �
   congr 1
   rw [IsIso.eq_inv_comp, reassoc_of% h, IsIso.hom_inv_id, Category.comp_id]
 
-/-- The morphism of Künneth spectral sequences induced by `ψ` on the first page, under the
-identifications `HomologicalComplex.kunnethFirstPageXIsoTorSum` with the terms of the complexes
-`HomologicalComplex.kunnethTorSumComplex`: it is the morphism of complexes
-`HomologicalComplex.kunnethTorSumComplexMapRight` induced by the morphisms
-`ChainComplex.cartanEilenbergResolution.homologyResolutionMap ψ j` of the resolutions of the
-homology. -/
+/-- The morphism of Künneth spectral sequences induced by {lean}`ψ` on the first page, under the
+identifications {name}`HomologicalComplex.kunnethFirstPageXIsoTorSum` with the terms of the
+complexes {name}`HomologicalComplex.kunnethTorSumComplex`: it is the morphism of complexes
+{name}`HomologicalComplex.kunnethTorSumComplexMapRight` induced by the morphisms
+{lean}`fun j ↦ ChainComplex.cartanEilenbergResolution.homologyResolutionMap ψ j` of the resolutions
+of the homology. -/
 @[reassoc]
 theorem kunnethFirstPageXIsoTorSum_hom_naturality_rightOfLift (p q : ℕ) :
     ((kunnethSpectralSequenceMapRightOfLift K ψ).hom 2).f (-(q : ℤ) - 2 * p, p) ≫
@@ -236,11 +252,12 @@ theorem kunnethFirstPageXIsoTorSum_hom_naturality_rightOfLift (p q : ℕ) :
       (fun j ↦ ChainComplex.cartanEilenbergResolution.homologyResolutionMap_f ψ j p),
     Category.assoc]
 
-/-- **The morphism of Künneth spectral sequences induced by a morphism `ψ` of Cartan–Eilenberg
-resolutions over `g : L₁ ⟶ L₂`, on the second page.** Under the identifications
-`HomologicalComplex.kunnethSpectralSequenceSecondPageXIso` of the second pages at column `p`,
-degree `q` with `⨁_{i + j = q} Torₚ(Hᵢ(K), Hⱼ(L))`, it is the map induced by the maps
-`Torₚ(Hᵢ(K), Hⱼ(g))`. In particular it does not depend on `ψ`. -/
+/-- *The morphism of Künneth spectral sequences induced by a morphism {lean}`ψ` of Cartan–Eilenberg
+resolutions over $`g : L_1 \longrightarrow L_2`, on the second page.* Under the identifications
+{name}`HomologicalComplex.kunnethSpectralSequenceSecondPageXIso` of the second pages at column
+{lean}`p`, degree {lean}`q` with $`\bigoplus_{i + j = q} \operatorname{Tor}_p(H_i(K), H_j(L))`, it
+is the map induced by the maps $`\operatorname{Tor}_p(H_i(K), H_j(g))`. In particular it does not
+depend on {lean}`ψ`. -/
 @[reassoc]
 theorem kunnethSpectralSequenceSecondPageXIso_hom_naturality_rightOfLift
     (hψ : ψ.f 0 ≫ cartanEilenbergResolutionπ L₂ = cartanEilenbergResolutionπ L₁ ≫ g)
@@ -257,9 +274,9 @@ theorem kunnethSpectralSequenceSecondPageXIso_hom_naturality_rightOfLift
         ψ g hψ j),
     Iso.inv_hom_id_assoc]
 
-/-- **Independence of the lift from the second page on.** Two morphisms `ψ` and `ψ'` of
-Cartan–Eilenberg resolutions over the same chain map `g` induce the same morphism of Künneth
-spectral sequences on every page `r ≥ 3`, that is, from the second page on. -/
+/-- *Independence of the lift from the second page on.* Two morphisms {lean}`ψ` and {lean}`ψ'` of
+Cartan–Eilenberg resolutions over the same chain map {lean}`g` induce the same morphism of Künneth
+spectral sequences on every page $`r \ge 3`, that is, from the second page on. -/
 theorem kunnethSpectralSequenceMapRightOfLift_hom_eq
     (ψ' : cartanEilenbergResolution L₁ ⟶ cartanEilenbergResolution L₂)
     (hψ : ψ.f 0 ≫ cartanEilenbergResolutionπ L₂ = cartanEilenbergResolutionπ L₁ ≫ g)
@@ -278,10 +295,10 @@ theorem kunnethSpectralSequenceMapRightOfLift_hom_eq
   · exact ((kunnethBicomplex K L₁).flip.isZero_rowFiltrationSpectralSequence_page_X 3
       (by omega) a b (by omega)).eq_of_src _ _
 
-/-- **The morphism of Künneth spectral sequences in the second variable on the first page.** Under
-the identifications `HomologicalComplex.kunnethSpectralSequenceFirstPageXIso`, the morphism over
-`g` is the map induced by the maps `Hⱼ(Q(g).f p)` for the lift
-`Q(g) = ChainComplex.cartanEilenbergResolutionMap g`. -/
+/-- *The morphism of Künneth spectral sequences in the second variable on the first page.* Under the
+identifications {name}`HomologicalComplex.kunnethSpectralSequenceFirstPageXIso`, the morphism over
+{lean}`g` is the map induced by the maps $`H_j(Q(g)_p)` for the lift
+$`Q(g)` = {lean}`ChainComplex.cartanEilenbergResolutionMap g`. -/
 @[reassoc]
 theorem kunnethSpectralSequenceFirstPageXIso_hom_naturality_right (p k : ℕ) :
     ((kunnethSpectralSequenceMapRight K g).hom 2).f (-(k : ℤ) - 2 * p, p) ≫
@@ -292,11 +309,12 @@ theorem kunnethSpectralSequenceFirstPageXIso_hom_naturality_right (p k : ℕ) :
   rw [kunnethSpectralSequenceMapRight_eq]
   exact kunnethSpectralSequenceFirstPageXIso_hom_naturality_rightOfLift K _ p k
 
-/-- **The morphism of Künneth spectral sequences in the second variable on the second page.**
-Under the identifications `HomologicalComplex.kunnethSpectralSequenceSecondPageXIso` of the second
-pages at column `p`, degree `q` with `⨁_{i + j = q} Torₚ(Hᵢ(K), Hⱼ(L))`, the morphism over `g` is
-the map induced by the maps `Torₚ(Hᵢ(K), Hⱼ(g))`. It does not depend on the choice of the lift of
-`g` to the Cartan–Eilenberg resolutions. -/
+/-- *The morphism of Künneth spectral sequences in the second variable on the second page.* Under
+the identifications {name}`HomologicalComplex.kunnethSpectralSequenceSecondPageXIso` of the second
+pages at column {lean}`p`, degree {lean}`q` with
+$`\bigoplus_{i + j = q} \operatorname{Tor}_p(H_i(K), H_j(L))`, the morphism over {lean}`g` is the
+map induced by the maps $`\operatorname{Tor}_p(H_i(K), H_j(g))`. It does not depend on the choice of
+the lift of {lean}`g` to the Cartan–Eilenberg resolutions. -/
 @[reassoc]
 theorem kunnethSpectralSequenceSecondPageXIso_hom_naturality_right (p q : ℕ) :
     ((kunnethSpectralSequenceMapRight K g).hom 3).f (-(q : ℤ) - 2 * p, p) ≫

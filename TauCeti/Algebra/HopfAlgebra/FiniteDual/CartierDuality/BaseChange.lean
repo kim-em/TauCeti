@@ -8,30 +8,35 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.BaseChange
 public import TauCeti.Algebra.HopfAlgebra.FiniteDual.BaseChange.Basic
 public import TauCeti.Algebra.HopfAlgebra.FiniteDual.CartierDuality.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of finite locally free Cartier duality
 
-Extension of scalars carries a finite locally free bicommutative Hopf algebra over `R` to one
-over an `R`-algebra `S`, and `TauCeti.ConvolutionDual.baseChangeBialgEquiv` says that it commutes
+Extension of scalars carries a finite locally free bicommutative Hopf algebra over $`R` to one over
+an $`R`-algebra $`S`, and {name}`TauCeti.ConvolutionDual.baseChangeBialgEquiv` says that it commutes
 with finite dualization. This file records both facts in the category
-`TauCeti.FiniteLocallyFreeBicommutativeHopfAlgCat`, where Cartier duality lives. Compatibility with
-pullback of the base is what makes Cartier duality usable on fibres and after field extension.
+{name}`TauCeti.FiniteLocallyFreeBicommutativeHopfAlgCat`, where Cartier duality lives. Compatibility
+with pullback of the base is what makes Cartier duality usable on fibres and after field extension.
 
 ## Main declarations
 
-* `TauCeti.finiteLocallyFreeBicommutativeHopfAlgProperty_baseChange`: scalar extension preserves
-  finite local freeness and cocommutativity.
-* `TauCeti.FiniteLocallyFreeBicommutativeHopfAlgCat.baseChange` and
-  `TauCeti.FiniteLocallyFreeBicommutativeHopfAlgCat.baseChangeFunctor`: scalar extension of
+* {forward}`TauCeti.finiteLocallyFreeBicommutativeHopfAlgProperty_baseChange`: scalar extension
+  preserves finite local freeness and cocommutativity.
+* {forward}`TauCeti.FiniteLocallyFreeBicommutativeHopfAlgCat.baseChange` and
+  {forward}`TauCeti.FiniteLocallyFreeBicommutativeHopfAlgCat.baseChangeFunctor`: scalar extension of
   finite locally free bicommutative Hopf algebras, on objects and functorially.
-* `TauCeti.FiniteLocallyFreeBicommutativeHopfAlgCat.baseChangeDualIso`: the scalar extension of
-  a finite dual is the finite dual of the scalar extension, naturally by
-  `baseChangeDualIso_hom_naturality` and bundled as `baseChangeDualNatIso`.
+* {forward}`TauCeti.FiniteLocallyFreeBicommutativeHopfAlgCat.baseChangeDualIso`: the scalar
+  extension of a finite dual is the finite dual of the scalar extension, naturally by
+  {forward (full := TauCeti.FiniteLocallyFreeBicommutativeHopfAlgCat.baseChangeDualIso_hom_naturality)}`baseChangeDualIso_hom_naturality`
+  and bundled as
+  {forward (full := TauCeti.FiniteLocallyFreeBicommutativeHopfAlgCat.baseChangeDualNatIso)}`baseChangeDualNatIso`.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapter 2.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapter 2.
 -/
 
 public section
@@ -74,8 +79,8 @@ noncomputable abbrev baseChangeMap {H K : FiniteLocallyFreeBicommutativeHopfAlgC
   ObjectProperty.homMk (CommHopfAlgCat.baseChangeMap (K := S) f.hom)
 
 variable {R} in
-/-- The bialgebra morphism underlying `baseChangeMap` tensors the morphism with the identity on
-the new base. -/
+/-- The bialgebra morphism underlying {name}`baseChangeMap` tensors the morphism with the identity
+on the new base. -/
 @[simp]
 theorem toBialgHom_baseChangeMap {H K : FiniteLocallyFreeBicommutativeHopfAlgCat.{u} R}
     (f : H ⟶ K) :
@@ -85,9 +90,9 @@ theorem toBialgHom_baseChangeMap {H K : FiniteLocallyFreeBicommutativeHopfAlgCat
 
 /-- Scalar extension of finite locally free bicommutative Hopf algebras.
 
-The body is exposed so that `baseChangeFunctor R S ⋙ dualFunctor.rightOp` reduces to the finite
-dual of a scalar extension, without which the components of `baseChangeDualNatIso` do not
-typecheck. No other declaration here depends on that reduction. -/
+The body is exposed so that {lean}`baseChangeFunctor R S ⋙ dualFunctor.rightOp` reduces to the
+finite dual of a scalar extension, without which the components of {forward}`baseChangeDualNatIso`
+do not typecheck. No other declaration here depends on that reduction. -/
 @[expose]
 noncomputable def baseChangeFunctor :
     FiniteLocallyFreeBicommutativeHopfAlgCat.{u} R ⥤
@@ -97,14 +102,14 @@ noncomputable def baseChangeFunctor :
       CommHopfAlgCat.baseChangeFunctor (K := S))
     (finiteLocallyFreeBicommutativeHopfAlgProperty_baseChange R S)
 
-/-- The object part of `baseChangeFunctor` is scalar extension. -/
+/-- The object part of {name}`baseChangeFunctor` is scalar extension. -/
 @[simp]
 theorem baseChangeFunctor_obj (H : FiniteLocallyFreeBicommutativeHopfAlgCat.{u} R) :
     (baseChangeFunctor R S).obj H = baseChange S H :=
   (rfl)
 
 variable {R S} in
-/-- The morphism part of `baseChangeFunctor` is scalar extension of morphisms. -/
+/-- The morphism part of {name}`baseChangeFunctor` is scalar extension of morphisms. -/
 @[simp]
 theorem baseChangeFunctor_map {H K : FiniteLocallyFreeBicommutativeHopfAlgCat.{u} R}
     (f : H ⟶ K) :
@@ -130,16 +135,16 @@ noncomputable def baseChangeFunctorCompιIso :
 
 variable {R}
 
-/-- **Finite dualization commutes with extension of scalars.** -/
+/-- *Finite dualization commutes with extension of scalars.* -/
 noncomputable def baseChangeDualIso (H : FiniteLocallyFreeBicommutativeHopfAlgCat.{u} R) :
     baseChange S (dual H) ≅ dual (baseChange S H) :=
   ObjectProperty.isoMk (finiteLocallyFreeBicommutativeHopfAlgProperty S)
     (_root_.CommHopfAlgCat.isoMk (ConvolutionDual.baseChangeBialgEquiv R S H))
 
-/-- The forward map of `baseChangeDualIso` sends a scalar-extended functional to the
-scalar-extended evaluation it defines. This is not a `simp` lemma: the scalar-extended carrier
-`(baseChange S H).obj` and the tensor product `S ⊗[R] H` are the same type but not the same
-normal form, so the left-hand side is not in `simp`-normal form. -/
+/-- The forward map of {name}`baseChangeDualIso` sends a scalar-extended functional to the
+scalar-extended evaluation it defines. This is not a {tactic}`simp` lemma: the scalar-extended
+carrier {lean}`(baseChange S H).obj` and the tensor product $`S \otimes_{R} H` are the same type but
+not the same normal form, so the left-hand side is not in {tactic}`simp`-normal form. -/
 theorem baseChangeDualIso_hom_apply_tmul_apply_tmul
     (H : FiniteLocallyFreeBicommutativeHopfAlgCat.{u} R)
     (a b : S) (phi : ConvolutionDual R H) (x : H) :
@@ -157,7 +162,7 @@ theorem baseChangeDualIso_hom_naturality
   apply hom_ext
   exact (ConvolutionDual.baseChangeBialgEquiv_naturality (K := S) (toBialgHom f)).symm
 
-/-- The inverse form of `baseChangeDualIso_hom_naturality`. -/
+/-- The inverse form of {name}`baseChangeDualIso_hom_naturality`. -/
 @[reassoc (attr := simp)]
 theorem baseChangeDualIso_inv_naturality
     {H K : FiniteLocallyFreeBicommutativeHopfAlgCat.{u} R} (f : H ⟶ K) :
@@ -169,22 +174,24 @@ theorem baseChangeDualIso_inv_naturality
 variable (R)
 
 /-- Finite dualization commutes with scalar extension, as a natural isomorphism of functors
-`FiniteLocallyFreeBicommutativeHopfAlgCat R ⥤ (FiniteLocallyFreeBicommutativeHopfAlgCat S)ᵒᵖ`. -/
+{lean}`FiniteLocallyFreeBicommutativeHopfAlgCat R ⥤ (FiniteLocallyFreeBicommutativeHopfAlgCat S)ᵒᵖ`.
+-/
 noncomputable def baseChangeDualNatIso :
     (dualFunctor (k := R)).rightOp ⋙ (baseChangeFunctor R S).op ≅
       baseChangeFunctor R S ⋙ (dualFunctor (k := S)).rightOp :=
   NatIso.ofComponents (fun H => (baseChangeDualIso S H).symm.op) fun f =>
     Quiver.Hom.unop_inj (baseChangeDualIso_inv_naturality S f)
 
-/-- The components of `baseChangeDualNatIso` are the objectwise comparisons `baseChangeDualIso`.
-They appear inverted because the natural isomorphism lands in an opposite category. -/
+/-- The components of {name}`baseChangeDualNatIso` are the objectwise comparisons
+{name}`baseChangeDualIso`. They appear inverted because the natural isomorphism lands in an opposite
+category. -/
 @[simp]
 theorem baseChangeDualNatIso_hom_app (H : FiniteLocallyFreeBicommutativeHopfAlgCat.{u} R) :
     (baseChangeDualNatIso R S).hom.app H = (baseChangeDualIso S H).inv.op :=
   (rfl)
 
-/-- The inverse components of `baseChangeDualNatIso` are the objectwise comparisons
-`baseChangeDualIso`. -/
+/-- The inverse components of {name}`baseChangeDualNatIso` are the objectwise comparisons
+{name}`baseChangeDualIso`. -/
 @[simp]
 theorem baseChangeDualNatIso_inv_app (H : FiniteLocallyFreeBicommutativeHopfAlgCat.{u} R) :
     (baseChangeDualNatIso R S).inv.app H = (baseChangeDualIso S H).hom.op :=

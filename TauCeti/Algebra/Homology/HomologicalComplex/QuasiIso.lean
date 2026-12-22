@@ -19,6 +19,9 @@ public import TauCeti.CategoryTheory.MorphismProperty.Colimits
 import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.Subobject
 import TauCeti.Algebra.Homology.ShortComplex.LeftHomology
 import TauCeti.CategoryTheory.Limits.Shapes.Kernels
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stability of quasi-isomorphisms
@@ -29,33 +32,33 @@ exact, they are also stable under transfinite composition. These closure propert
 attachments by monomorphic quasi-isomorphisms in the construction of injective resolutions of
 unbounded complexes.
 
-Epimorphic quasi-isomorphisms are also stable under pullbacks, by the acyclicity of their
-kernels and Mathlib's kernel comparison isomorphism. The epimorphism hypothesis is essential:
-for the acyclic two-term cochain complex `D = (K --id--> K)` in degrees zero and one,
-`0 → D` is a quasi-isomorphism. Its pullback along the inclusion of the degree-one
-cycle complex `K[−1] → D` is `0 → K[−1]`, which is not a quasi-isomorphism for nonzero `K`.
+Epimorphic quasi-isomorphisms are also stable under pullbacks, by the acyclicity of their kernels
+and Mathlib's kernel comparison isomorphism. The epimorphism hypothesis is essential: for the
+acyclic two-term cochain complex $`D = (K --\operatorname{id}-\to K)` in degrees zero and one,
+$`0 \to D` is a quasi-isomorphism. Its pullback along the inclusion of the degree-one cycle complex
+$`K[-1] \to D` is $`0 \to K[-1]`, which is not a quasi-isomorphism for nonzero $`K`.
 
-The pushout assertion uses the acyclicity of the cokernel and the canonical
-isomorphism between the cokernels of parallel arrows of a pushout square.
-The colimit assertion uses preservation of homology by exact colimits; it applies
-to quasi-isomorphisms without a monomorphism hypothesis. The filtered-colimit
-instances combine with Mathlib's generic transfinite-composition instance, so no
-separate transfinite induction is needed here. In a Grothendieck abelian category, the
-supremum of a directed family of subcomplexes is their colimit, so it is included by a
-quasi-isomorphism when they all are (`HomologicalComplex.quasiIso_iSup_arrow`). A commutative
-square of quasi-isomorphisms between two monomorphisms induces a quasi-isomorphism of their
-cokernels (`HomologicalComplex.quasiIso_cokernel_map`), by the five lemma on the long exact
-homology sequences of the cokernel sequences.
+The pushout assertion uses the acyclicity of the cokernel and the canonical isomorphism between the
+cokernels of parallel arrows of a pushout square. The colimit assertion uses preservation of
+homology by exact colimits; it applies to quasi-isomorphisms without a monomorphism hypothesis. The
+filtered-colimit instances combine with Mathlib's generic transfinite-composition instance, so no
+separate transfinite induction is needed here. In a Grothendieck abelian category, the supremum of a
+directed family of subcomplexes is their colimit, so it is included by a quasi-isomorphism when they
+all are ({forward}`HomologicalComplex.quasiIso_iSup_arrow`). A commutative square of
+quasi-isomorphisms between two monomorphisms induces a quasi-isomorphism of their cokernels
+({forward}`HomologicalComplex.quasiIso_cokernel_map`), by the five lemma on the long exact homology
+sequences of the cokernel sequences.
 
-A map of nonnegative cochain complexes that induces isomorphisms in degree-zero cohomology
-before and after an additive functor transports the property that the functor preserves the
-kernel of the differential from degree zero to degree one
-(`CochainComplex.isIso_kernelComparison_d_zero_one_of_quasiIsoAt_zero`); the two comparison maps
-are isomorphic as arrows (`CategoryTheory.Functor.kernelComparisonArrowIsoOfQuasiIsoAtZero`).
+A map of nonnegative cochain complexes that induces isomorphisms in degree-zero cohomology before
+and after an additive functor transports the property that the functor preserves the kernel of the
+differential from degree zero to degree one
+({forward}`CochainComplex.isIso_kernelComparison_d_zero_one_of_quasiIsoAt_zero`); the two comparison
+maps are isomorphic as arrows
+({forward}`CategoryTheory.Functor.kernelComparisonArrowIsoOfQuasiIsoAtZero`).
 
 ## References
 
-* J. Lurie, *Higher Algebra*, §1.3.5, Proposition 1.3.5.3.
+* J. Lurie, _Higher Algebra_, §1.3.5, Proposition 1.3.5.3.
 
 The proofs use Mathlib's cokernel comparison for pushouts and transfinite-composition
 API, and Tau Ceti's homology-sequence and exact-colimit comparisons.
@@ -136,9 +139,10 @@ lemma quasiIso_kernel_map {K₁ L₁ K₂ L₂ : HomologicalComplex C c} (f₁ :
     (TauCeti.kernelSequence_shortExact f₁) (TauCeti.kernelSequence_shortExact f₂) ‹_› ‹_›
 
 variable {c} in
-/-- **Quasi-isomorphisms of subcomplexes and ambient complexes induce a quasi-isomorphism of the
-quotients.** Given monomorphisms of complexes `f₁ : K₁ ⟶ L₁` and `f₂ : K₂ ⟶ L₂` and a commutative
-square of quasi-isomorphisms `a : K₁ ⟶ K₂`, `b : L₁ ⟶ L₂`, the induced map of cokernels is a
+/-- *Quasi-isomorphisms of subcomplexes and ambient complexes induce a quasi-isomorphism of the
+quotients.* Given monomorphisms of complexes $`f_1 : K_1 \longrightarrow L_1` and
+$`f_2 : K_2 \longrightarrow L_2` and a commutative square of quasi-isomorphisms
+$`a : K_1 \longrightarrow K_2`, $`b : L_1 \longrightarrow L_2`, the induced map of cokernels is a
 quasi-isomorphism. -/
 lemma quasiIso_cokernel_map {K₁ L₁ K₂ L₂ : HomologicalComplex C c} (f₁ : K₁ ⟶ L₁)
     (f₂ : K₂ ⟶ L₂) [Mono f₁] [Mono f₂] (a : K₁ ⟶ K₂) (b : L₁ ⟶ L₂) (w : f₁ ≫ b = a ≫ f₂)
@@ -200,8 +204,8 @@ instance [HasFilteredColimitsOfSize.{w', w} C] [AB5OfSize.{w', w} C] :
 
 variable {c} in
 attribute [local instance] IsFiltered.isConnected in
-/-- In a Grothendieck abelian category, the supremum of a directed family of subcomplexes of `M`
-whose inclusions into `M` are quasi-isomorphisms is again included in `M` by a
+/-- In a Grothendieck abelian category, the supremum of a directed family of subcomplexes of
+{lean}`M` whose inclusions into {lean}`M` are quasi-isomorphisms is again included in {lean}`M` by a
 quasi-isomorphism. -/
 lemma quasiIso_iSup_arrow [IsGrothendieckAbelian.{w} C] [c.HasNoLoop] [Small.{w} I]
     {M : HomologicalComplex C c} {ι : Type w} [Preorder ι] [IsDirectedOrder ι] [Nonempty ι]
@@ -239,9 +243,10 @@ variable {C D : Type*} [Category C] [Abelian C] [Category D] [Abelian D] (F : C 
   [QuasiIsoAt ((F.mapHomologicalComplex (.up ℤ)).map f) 0] [K.IsStrictlyGE 0] [L.IsStrictlyGE 0]
 
 /-- A chain map of nonnegative cochain complexes inducing isomorphisms in degree-zero cohomology
-before and after applying an additive functor `F` identifies, as arrows, the comparison maps of
-`F` on the kernels of the differentials from degree zero to degree one. So `F` preserves one of
-these kernels, or preserves it up to an epimorphism, exactly when it does so for the other. -/
+before and after applying an additive functor {lean}`F` identifies, as arrows, the comparison maps
+of {lean}`F` on the kernels of the differentials from degree zero to degree one. So {lean}`F`
+preserves one of these kernels, or preserves it up to an epimorphism, exactly when it does so for
+the other. -/
 noncomputable def kernelComparisonArrowIsoOfQuasiIsoAtZero :
     Arrow.mk (kernelComparison (K.d 0 1) F) ≅ Arrow.mk (kernelComparison (L.d 0 1) F) := by
   have hK : K.d (-1) 0 = 0 := (K.isZero_of_isStrictlyGE 0 (-1) (by simp)).eq_of_src _ _

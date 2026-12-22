@@ -10,54 +10,60 @@ public import TauCeti.Algebra.Homology.ReidemeisterTorsion.Periodic.SignRefined
 import TauCeti.LinearAlgebra.Alternating.Append
 import TauCeti.LinearAlgebra.Basis.Basic
 import TauCeti.LinearAlgebra.Determinant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The torsion after rescaling the sources of one differential
 
-Let `C` and `D` be two-periodic complexes of vector spaces over a field `F`, with ordered bases
-`c i` and `e i` of the same lengths `n i`. Suppose that `D` has the even-to-odd differential of `C`,
-and the odd-to-even differential of `C` precomposed with the rescaling of each odd basis vector
-`j` by a unit `w j`:
+Let $`C` and $`D` be two-periodic complexes of vector spaces over a field $`F`, with ordered bases
+$`c(i)` and $`e(i)` of the same lengths $`n(i)`. Suppose that $`D` has the even-to-odd differential
+of $`C`, and the odd-to-even differential of $`C` precomposed with the rescaling of each odd basis
+vector $`j` by a unit $`w(j)`:
 
-`[D.d 0 1]_e = [C.d 0 1]_c`,  `[D.d 1 0]_e = [C.d 1 0]_c · diag(w)`.
+$`[d_D(0, 1)]_e = [d_C(0, 1)]_c`,  $`[d_D(1, 0)]_e = [d_C(1, 0)]_c \cdot \operatorname{diag}(w)`.
 
 This is not a change of basis: rescaling the odd basis vectors would also change the matrix of
-`D.d 0 1`. Still, `D` is acyclic exactly when `C` is
-(`HomologicalComplex.acyclic_iff_of_toMatrix_eq_mul_diagonal`), and the torsion of `D` is that of
-`C` divided by the product of the `w j` over some set `J` of odd indices
-(`HomologicalComplex.exists_parityTorsion_eq_inv_prod_mul_of_toMatrix_eq_mul_diagonal`):
+$`d_D(0, 1)`. Still, $`D` is acyclic exactly when $`C` is
+({forward}`HomologicalComplex.acyclic_iff_of_toMatrix_eq_mul_diagonal`), and the torsion of $`D` is
+that of $`C` divided by the product of the $`w(j)` over some set $`J` of odd indices
+({forward}`HomologicalComplex.exists_parityTorsion_eq_inv_prod_mul_of_toMatrix_eq_mul_diagonal`):
 
-`τ(D, e) = (∏_{j ∈ J} w j)⁻¹ · τ(C, c)`.
+$`\tau(D, e) = (\prod_{j \in J} w j)^{-1} \cdot \tau(C, c)`.
 
-Indeed, when `C` is acyclic, choose odd indices `j₁, …, j_p` whose images `d(c₁ jₗ)` form a basis
-of the even boundaries of `C`, with the lifts `c₁ jₗ`. In `D` the same boundaries have the lifts
-`(w jₗ)⁻¹ e₁ jₗ`, the boundaries of the other parity and their lifts are unchanged, so only the odd
-bracket changes, by the factor `∏ₗ (w jₗ)⁻¹`. The set `J` is the set of these `jₗ`. Both torsions
-vanish when `C` is not acyclic. The images of the differentials of `D` and of `C` correspond under
-the coordinate isomorphisms, so their ranks agree, and the sign-refined torsions satisfy the same
-formula.
+Indeed, when $`C` is acyclic, choose odd indices $`j_1, \ldots, j_p` whose images $`d(c_1 j_l)` form
+a basis of the even boundaries of $`C`, with the lifts $`c_1 j_l`. In $`D` the same boundaries have
+the lifts $`(w j_l)^{-1} e_1 j_l`, the boundaries of the other parity and their lifts are unchanged,
+so only the odd bracket changes, by the factor $`\prod_l (w(j_l))^{-1}`. The set $`J` is the set of
+these $`j_l`. Both torsions vanish when $`C` is not acyclic. The images of the differentials of $`D`
+and of $`C` correspond under the coordinate isomorphisms, so their ranks agree, and the sign-refined
+torsions satisfy the same formula.
 
 For instance, when the degrees of the generators of a Floer–Novikov parity complex lie in a
-fundamental interval `[0, ψ g)`, replacing the deck transformation `g` by `g + k₀`, with `k₀` in
-the kernel of `ψ`, rescales the differential out of the generators of degree `ψ g - 1` by the deck
-monomial `e^(-k₀)` (`TauCeti.NovikovSeries.parityMatrix_add_ker_of_mem_Ico`). This formula then
-computes the effect on the torsion in each residue field
-(`TauCeti.NovikovSeries.exists_mk_parityComplexTorsion_add_ker`).
+fundamental interval $`[0, \psi g)`, replacing the deck transformation $`g` by $`g + k_0`, with
+$`k_0` in the kernel of $`\psi`, rescales the differential out of the generators of degree
+$`\psi g - 1` by the deck monomial $`e^{-k_0}`
+({name (scope := "TauCeti.RingTheory.NovikovSeries.ParityComplex.Basic")}`TauCeti.NovikovSeries.parityMatrix_add_ker_of_mem_Ico`).
+This formula then computes the effect on the torsion in each residue field
+({name (scope := "TauCeti.RingTheory.NovikovSeries.ParityComplex.Torsion")}`TauCeti.NovikovSeries.exists_mk_parityComplexTorsion_add_ker`).
 
 ## Main results
 
-* `HomologicalComplex.acyclic_iff_of_toMatrix_eq_mul_diagonal`: `D` is acyclic exactly when `C` is.
-* `HomologicalComplex.exists_parityTorsion_eq_inv_prod_mul_of_toMatrix_eq_mul_diagonal`: the
-  torsion of `D` is that of `C` divided by the product of the `w j` over a set of odd indices.
-* `HomologicalComplex.exists_signRefinedParityTorsion_eq_inv_prod_mul_of_toMatrix_eq_mul_diagonal`:
+* {forward}`HomologicalComplex.acyclic_iff_of_toMatrix_eq_mul_diagonal`: $`D` is acyclic exactly
+  when $`C` is.
+* {forward}`HomologicalComplex.exists_parityTorsion_eq_inv_prod_mul_of_toMatrix_eq_mul_diagonal`:
+  the torsion of $`D` is that of $`C` divided by the product of the $`w(j)` over a set of odd
+  indices.
+* {forward}`HomologicalComplex.exists_signRefinedParityTorsion_eq_inv_prod_mul_of_toMatrix_eq_mul_diagonal`:
   the same for the sign-refined torsions.
 
 ## References
 
-* J. Milnor, *Whitehead torsion*, Bull. Amer. Math. Soc. 72 (1966), §3.
-* V. Turaev, *Introduction to combinatorial torsions*, Birkhäuser 2001, §I.18 (the sign-refined
+* J. Milnor, _Whitehead torsion_, Bull. Amer. Math. Soc. 72 (1966), §3.
+* V. Turaev, _Introduction to combinatorial torsions_, Birkhäuser 2001, §I.18 (the sign-refined
   torsion).
-* Y.-J. Lee, *Reidemeister torsion in Floer–Novikov theory and counting pseudo-holomorphic tori, I*,
+* Y.-J. Lee, _Reidemeister torsion in Floer–Novikov theory and counting pseudo-holomorphic tori, I_,
   J. Symplectic Geom. 3 (2005), §2.
 -/
 
@@ -73,7 +79,7 @@ variable {F : Type*} [Field F] {C D : HomologicalComplex (ModuleCat F) (ComplexS
   {n : ZMod 2 → ℕ} {c : ∀ i, Basis (Fin (n i)) F (C.X i)} {e : ∀ i, Basis (Fin (n i)) F (D.X i)}
   {w : Fin (n 1) → Fˣ}
 
-/-- The even-to-odd differential of `D` is that of `C`, read through the coordinate
+/-- The even-to-odd differential of {lean}`D` is that of {lean}`C`, read through the coordinate
 isomorphisms. -/
 private theorem d_zero_one_comp_basisEquiv
     (h₀₁ : LinearMap.toMatrix (e 0) (e 1) (D.d 0 1).hom =
@@ -85,8 +91,8 @@ private theorem d_zero_one_comp_basisEquiv
   rw [LinearMap.toMatrix_apply, LinearMap.toMatrix_apply] at h
   simpa using h
 
-/-- The odd-to-even differential of `D` sends the odd basis vector `e₁ j` to `w j` times the image
-of `c₁ j` under that of `C`, read through the coordinate isomorphism. -/
+/-- The odd-to-even differential of {lean}`D` sends the odd basis vector $`e_1 j` to {lean}`w j`
+times the image of $`c_1 j` under that of {lean}`C`, read through the coordinate isomorphism. -/
 private theorem d_one_zero_basis
     (h₁₀ : LinearMap.toMatrix (e 1) (e 0) (D.d 1 0).hom =
       LinearMap.toMatrix (c 1) (c 0) (C.d 1 0).hom * Matrix.diagonal fun j ↦ (w j : F))
@@ -98,7 +104,8 @@ private theorem d_one_zero_basis
   rw [Matrix.mul_diagonal, LinearMap.toMatrix_apply, LinearMap.toMatrix_apply] at h
   simp [h, mul_comm]
 
-/-- The odd boundaries of `D` are those of `C`, read through the coordinate isomorphism. -/
+/-- The odd boundaries of {lean}`D` are those of {lean}`C`, read through the coordinate isomorphism.
+-/
 private theorem range_d_zero_one
     (h₀₁ : LinearMap.toMatrix (e 0) (e 1) (D.d 0 1).hom =
       LinearMap.toMatrix (c 0) (c 1) (C.d 0 1).hom) :
@@ -107,8 +114,8 @@ private theorem range_d_zero_one
   rw [← LinearMap.range_comp_of_range_eq_top _ ((c 0).equiv (e 0) (Equiv.refl _)).range,
     d_zero_one_comp_basisEquiv h₀₁, LinearMap.range_comp]
 
-/-- The even boundaries of `D` are those of `C`, read through the coordinate isomorphism: the odd
-basis vectors `(w j)⁻¹ e₁ j` are sent to them. -/
+/-- The even boundaries of {lean}`D` are those of {lean}`C`, read through the coordinate
+isomorphism: the odd basis vectors $`(w j)^{-1} e_1 j` are sent to them. -/
 private theorem range_d_one_zero
     (h₁₀ : LinearMap.toMatrix (e 1) (e 0) (D.d 1 0).hom =
       LinearMap.toMatrix (c 1) (c 0) (C.d 1 0).hom * Matrix.diagonal fun j ↦ (w j : F)) :
@@ -123,9 +130,9 @@ private theorem range_d_one_zero
       simp [Λ, Basis.unitsSMul_apply, d_one_zero_basis h₁₀, Units.smul_def, smul_smul]
   rw [← LinearMap.range_comp_of_range_eq_top _ Λ.range, hΛ, LinearMap.range_comp]
 
-/-- **Acyclicity is unchanged.** If `D` has the even-to-odd differential of `C` and the odd-to-even
-differential of `C` precomposed with the rescaling of the odd basis vectors by units `w j`, then `D`
-is acyclic exactly when `C` is. -/
+/-- *Acyclicity is unchanged.* If {lean}`D` has the even-to-odd differential of {lean}`C` and the
+odd-to-even differential of {lean}`C` precomposed with the rescaling of the odd basis vectors by
+units $`w(j)`, then {lean}`D` is acyclic exactly when {lean}`C` is. -/
 theorem acyclic_iff_of_toMatrix_eq_mul_diagonal
     (h₀₁ : LinearMap.toMatrix (e 0) (e 1) (D.d 0 1).hom =
       LinearMap.toMatrix (c 0) (c 1) (C.d 0 1).hom)
@@ -136,10 +143,10 @@ theorem acyclic_iff_of_toMatrix_eq_mul_diagonal
     rw [range_d_one_zero h₁₀, range_d_zero_one h₀₁, LinearEquiv.finrank_map_eq,
       LinearEquiv.finrank_map_eq]
 
-/-- The torsion of `D` read off a basis `b₀` of the even boundaries of an acyclic `C` made of the
-images `d(c₁ (j l))` of odd basis vectors: it is that of `C` divided by the product of the
-`w (j l)`, since in `D` the lifts `c₁ (j l)` of the vectors of `b₀` become `(w (j l))⁻¹ e₁ (j l)`
-and the other boundaries and lifts are unchanged. -/
+/-- The torsion of {lean}`D` read off a basis {lean}`b₀` of the even boundaries of an acyclic
+{lean}`C` made of the images $`d(c_1(j(l)))` of odd basis vectors: it is that of {lean}`C` divided
+by the product of the $`w(j(l))`, since in {lean}`D` the lifts $`c_1(j(l))` of the vectors of
+{lean}`b₀` become $`(w (j l))^{-1} e_1 (j l)` and the other boundaries and lifts are unchanged. -/
 private theorem parityTorsion_eq_inv_prod_mul_of_basis
     (h₀₁ : LinearMap.toMatrix (e 0) (e 1) (D.d 0 1).hom =
       LinearMap.toMatrix (c 0) (c 1) (C.d 0 1).hom)
@@ -202,10 +209,10 @@ private theorem parityTorsion_eq_inv_prod_mul_of_basis
     Basis.det_equiv_comp, hsmul, smul_eq_mul, Finset.prod_inv_distrib]
   ring
 
-/-- **The torsion after rescaling the sources of the odd-to-even differential.** If `D` has the
-even-to-odd differential of `C` and the odd-to-even differential of `C` precomposed with the
-rescaling of each odd basis vector `j` by a unit `w j`, then the torsion of `D` is that of `C`
-divided by the product of the `w j` over some set `J` of odd indices. -/
+/-- *The torsion after rescaling the sources of the odd-to-even differential.* If {lean}`D` has the
+even-to-odd differential of {lean}`C` and the odd-to-even differential of {lean}`C` precomposed with
+the rescaling of each odd basis vector $`j` by a unit $`w(j)`, then the torsion of {lean}`D` is that
+of {lean}`C` divided by the product of the $`w(j)` over some set $`J` of odd indices. -/
 theorem exists_parityTorsion_eq_inv_prod_mul_of_toMatrix_eq_mul_diagonal
     (h₀₁ : LinearMap.toMatrix (e 0) (e 1) (D.d 0 1).hom =
       LinearMap.toMatrix (c 0) (c 1) (C.d 0 1).hom)
@@ -228,11 +235,12 @@ theorem exists_parityTorsion_eq_inv_prod_mul_of_toMatrix_eq_mul_diagonal
   rw [Finset.prod_image fun x _ y _ h ↦ (ha.comp σ.symm.injective) h,
     parityTorsion_eq_inv_prod_mul_of_basis h₀₁ h₁₀ hC (a ∘ σ.symm) b₀ fun l ↦ by simp [b₀]]
 
-/-- **The sign-refined torsion after rescaling the sources of the odd-to-even differential.** If
-`D` has the even-to-odd differential of `C` and the odd-to-even differential of `C` precomposed with
-the rescaling of each odd basis vector `j` by a unit `w j`, then the sign-refined torsion of `D` is
-that of `C` divided by the product of the `w j` over some set `J` of odd indices: the differentials
-of `D` have the ranks of those of `C`, so the signs refining the two torsions agree. -/
+/-- *The sign-refined torsion after rescaling the sources of the odd-to-even differential.* If
+{lean}`D` has the even-to-odd differential of {lean}`C` and the odd-to-even differential of
+{lean}`C` precomposed with the rescaling of each odd basis vector $`j` by a unit $`w(j)`, then the
+sign-refined torsion of {lean}`D` is that of {lean}`C` divided by the product of the $`w(j)` over
+some set $`J` of odd indices: the differentials of {lean}`D` have the ranks of those of {lean}`C`,
+so the signs refining the two torsions agree. -/
 theorem exists_signRefinedParityTorsion_eq_inv_prod_mul_of_toMatrix_eq_mul_diagonal
     (h₀₁ : LinearMap.toMatrix (e 0) (e 1) (D.d 0 1).hom =
       LinearMap.toMatrix (c 0) (c 1) (C.d 0 1).hom)

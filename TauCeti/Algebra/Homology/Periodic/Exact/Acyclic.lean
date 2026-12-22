@@ -7,52 +7,58 @@ module
 
 public import TauCeti.CategoryTheory.Exact.Acyclic
 public import TauCeti.Algebra.Homology.Periodic.Unfold
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exact-acyclic periodic complexes
 
-Let `E` be an exact structure on an additive category `C`. An `n`-periodic complex `K`, indexed by
-`ZMod n`, is **exact-acyclic** when in every residue class `r` its differential factors as a
-deflation `K^r ↠ Z^(r+1)` followed by an inflation `Z^(r+1) ↣ K^(r+1)`, through conflations
-`Z^r ↣ K^r ↠ Z^(r+1)` (`TauCeti.ExactStructure.periodicAcyclic`). This is the periodic form of
-Bühler's acyclic complexes over an exact category (`TauCeti.ExactStructure.acyclic`), and is the
-class of complexes killed in the periodic derived category of `E`.
+Let $`E` be an exact structure on an additive category $`C`. An $`n`-periodic complex $`K`, indexed
+by {forward_lean}`ZMod n`, is *exact-acyclic* when in every residue class $`r` its differential
+factors as a deflation $`K^r \twoheadrightarrow Z^{r+1}` followed by an inflation
+$`Z^{r+1} \rightarrowtail K^{r+1}`, through conflations
+$`Z^r \rightarrowtail K^r \twoheadrightarrow Z^{r+1}`
+({forward}`TauCeti.ExactStructure.periodicAcyclic`). This is the periodic form of Bühler's acyclic
+complexes over an exact category ({name}`TauCeti.ExactStructure.acyclic`), and is the class of
+complexes killed in the periodic derived category of $`E`.
 
 A periodic complex is exact-acyclic exactly when its unfolding along the integers
-(`TauCeti.PeriodicComplex.unfoldFunctor`) is acyclic
-(`TauCeti.ExactStructure.periodicAcyclic_iff_acyclic_unfoldFunctor_obj`). One direction repeats
-the cycles along the integers. For the other, the cycles of the unfolding at two congruent
+({name}`TauCeti.PeriodicComplex.unfoldFunctor`) is acyclic
+({forward}`TauCeti.ExactStructure.periodicAcyclic_iff_acyclic_unfoldFunctor_obj`). One direction
+repeats the cycles along the integers. For the other, the cycles of the unfolding at two congruent
 degrees are both kernels of the same differential, so they are canonically isomorphic, and the
 cycles at chosen representatives give periodic data.
 
-Unfolding commutes with shifts (`TauCeti.PeriodicComplex.unfoldFunctorObjShiftIso`) and with
-mapping cones (`TauCeti.PeriodicComplex.unfoldFunctorObjHomotopyCofiberIso`). Through these
+Unfolding commutes with shifts ({name}`TauCeti.PeriodicComplex.unfoldFunctorObjShiftIso`) and with
+mapping cones ({name}`TauCeti.PeriodicComplex.unfoldFunctorObjHomotopyCofiberIso`). Through these
 isomorphisms the closure properties of acyclic complexes of integers transfer: exact-acyclic
 periodic complexes contain zero and are closed under isomorphisms, shifts and direct sums, and
-**Neeman's lemma** holds, the mapping cone of a map between exact-acyclic periodic complexes is
-exact-acyclic (`TauCeti.ExactStructure.periodicAcyclic_homotopyCofiber`).
+*Neeman's lemma* holds, the mapping cone of a map between exact-acyclic periodic complexes is
+exact-acyclic ({forward}`TauCeti.ExactStructure.periodicAcyclic_homotopyCofiber`).
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.PeriodicAcyclicData`: a factorization of the differentials of a periodic
-  complex through conflations.
-* `TauCeti.ExactStructure.periodicAcyclic`: the exact-acyclic periodic complexes.
+* {forward}`TauCeti.ExactStructure.PeriodicAcyclicData`: a factorization of the differentials of a
+  periodic complex through conflations.
+* {forward}`TauCeti.ExactStructure.periodicAcyclic`: the exact-acyclic periodic complexes.
 
 ## Main results
 
-* `TauCeti.ExactStructure.periodicAcyclic_iff_acyclic_unfoldFunctor_obj`: a periodic complex is
-  exact-acyclic exactly when its unfolding is acyclic.
-* `TauCeti.ExactStructure.periodicAcyclic_homotopyCofiber`: Neeman's lemma for periodic complexes.
-* `TauCeti.ExactStructure.periodicAcyclic_biprod`, and instances for isomorphisms, shifts and
-  zero.
+* {forward}`TauCeti.ExactStructure.periodicAcyclic_iff_acyclic_unfoldFunctor_obj`: a periodic
+  complex is exact-acyclic exactly when its unfolding is acyclic.
+* {forward}`TauCeti.ExactStructure.periodicAcyclic_homotopyCofiber`: Neeman's lemma for periodic
+  complexes.
+* {forward}`TauCeti.ExactStructure.periodicAcyclic_biprod`, and instances for isomorphisms, shifts
+  and zero.
 
 ## References
 
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1--69,
-  <https://arxiv.org/abs/0811.1480>, Definition 10.1 and Lemma 10.3.
-* B. Keller, *Chain complexes and stable categories*, Manuscripta Mathematica **67** (1990),
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1--69,
+  {url}`https://arxiv.org/abs/0811.1480`, Definition 10.1 and Lemma 10.3.
+* B. Keller, _Chain complexes and stable categories_, Manuscripta Mathematica *67* (1990),
   379–417, Sections 1–4.
-* T. Stai, *The triangulated hull of periodic complexes*, Mathematical Research Letters **25**
+* T. Stai, _The triangulated hull of periodic complexes_, Mathematical Research Letters *25*
   (2018), 199–236, Sections 3.1–3.4.
 -/
 
@@ -73,9 +79,10 @@ open PeriodicComplex
 
 variable (E : ExactStructure C)
 
-/-- A witness that an `n`-periodic complex `K` is exact-acyclic for an exact structure `E`:
-objects `Z r` for `r : ZMod n` and a factorization `K.X r ↠ Z (r + 1) ↣ K.X (r + 1)` of each
-differential such that every `Z r ↣ K.X r ↠ Z (r + 1)` is a conflation. -/
+/-- A witness that an {lean}`n`-periodic complex {lean}`K` is exact-acyclic for an exact structure
+{lean}`E`: objects $`Z(r)` for $`r` in {lean}`ZMod n` and a factorization
+$`K^r \twoheadrightarrow Z(r + 1) \rightarrowtail K^{r + 1}` of each differential such that every
+$`Z(r) \rightarrowtail K^r \twoheadrightarrow Z(r + 1)` is a conflation. -/
 structure PeriodicAcyclicData (K : CochainComplex C (ZMod n)) where
   /-- The objects of cycles. -/
   Z : ZMod n → C
@@ -88,10 +95,10 @@ structure PeriodicAcyclicData (K : CochainComplex C (ZMod n)) where
   fac (r : ZMod n) : p r ≫ i (r + 1) = K.d r (r + 1)
 
 variable (n) in
-/-- An `n`-periodic complex is **exact-acyclic** for an exact structure `E` when each
+/-- An {lean}`n`-periodic complex is *exact-acyclic* for an exact structure {lean}`E` when each
 differential factors as a deflation followed by an inflation,
-`K.X r ↠ Z (r + 1) ↣ K.X (r + 1)`, such that every sequence `Z r ↣ K.X r ↠ Z (r + 1)` is a
-conflation. -/
+$`K^r \twoheadrightarrow Z(r + 1) \rightarrowtail K^{r + 1}`, such that every sequence
+$`Z(r) \rightarrowtail K^r \twoheadrightarrow Z(r + 1)` is a conflation. -/
 def periodicAcyclic : ObjectProperty (CochainComplex C (ZMod n)) :=
   fun K ↦ Nonempty (E.PeriodicAcyclicData K)
 
@@ -180,7 +187,7 @@ private theorem cyclesIso_hom_i {a b : ℤ} (e : (a : ZMod n) = b) :
   cyclesHom_i h e
 
 /-- Acyclicity data for the unfolding of a periodic complex give periodic acyclicity data: the
-cycles in the residue class `r` are those at an integer representative of `r`. -/
+cycles in the residue class $`r` are those at an integer representative of $`r`. -/
 noncomputable def periodic : E.PeriodicAcyclicData K where
   Z r := h.Z r.cast
   i r := h.i r.cast ≫ (K.XIsoOfEq (ZMod.intCast_zmod_cast r)).hom
@@ -195,8 +202,8 @@ noncomputable def periodic : E.PeriodicAcyclicData K where
 
 end AcyclicData
 
-/-- **A periodic complex is exact-acyclic exactly when its unfolding along the integers is
-acyclic.** -/
+/-- *A periodic complex is exact-acyclic exactly when its unfolding along the integers is
+acyclic.* -/
 theorem periodicAcyclic_iff_acyclic_unfoldFunctor_obj (K : CochainComplex C (ZMod n)) :
     E.periodicAcyclic n K ↔ E.acyclic ((unfoldFunctor C n).obj K) :=
   ⟨fun ⟨h⟩ ↦ h.unfold.acyclic,
@@ -231,7 +238,7 @@ theorem periodicAcyclic_biprod {K L : CochainComplex C (ZMod n)} (hK : E.periodi
       (E.acyclic_biprod ((E.periodicAcyclic_iff_acyclic_unfoldFunctor_obj _).1 hK)
         ((E.periodicAcyclic_iff_acyclic_unfoldFunctor_obj _).1 hL)))
 
-/-- **Neeman's lemma for periodic complexes**: the mapping cone of a map between exact-acyclic
+/-- *Neeman's lemma for periodic complexes*: the mapping cone of a map between exact-acyclic
 periodic complexes is exact-acyclic. -/
 theorem periodicAcyclic_homotopyCofiber {K L : CochainComplex C (ZMod n)} (f : K ⟶ L)
     (hK : E.periodicAcyclic n K) (hL : E.periodicAcyclic n L) :

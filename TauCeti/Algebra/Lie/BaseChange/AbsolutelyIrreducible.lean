@@ -11,50 +11,54 @@ public import TauCeti.Algebra.Lie.BaseChange.Range
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Density
 public import TauCeti.Algebra.Lie.Weights.Central
 import Mathlib.RingTheory.TensorProduct.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absolute irreducibility and scalar commutants of Lie modules
 
-Let `M` be a finite-dimensional Lie module over a field `K` and `A` an algebraically closed field
-extending `K`. Then `A ⊗[K] M` is irreducible over `A ⊗[K] L` exactly when `M` is irreducible
-and every Lie-module endomorphism of `M` is a scalar (`TauCeti.isIrreducible_baseChange_iff`).
-In that case `M` stays irreducible after every field extension, so irreducibility over one
-algebraically closed extension already gives absolute irreducibility
-(`TauCeti.isIrreducible_baseChange_of_isIrreducible_baseChange`).
+Let $`M` be a finite-dimensional Lie module over a field $`K` and $`A` an algebraically closed field
+extending $`K`. Then $`A \otimes_{K} M` is irreducible over $`A \otimes_{K} L` exactly when $`M` is
+irreducible and every Lie-module endomorphism of $`M` is a scalar
+({forward}`TauCeti.isIrreducible_baseChange_iff`). In that case $`M` stays irreducible after every
+field extension, so irreducibility over one algebraically closed extension already gives absolute
+irreducibility ({forward}`TauCeti.isIrreducible_baseChange_of_isIrreducible_baseChange`).
 
 One implication is
-`TauCeti.UniversalEnvelopingAlgebra.isIrreducible_baseChange_of_representation_surjective`
+{name}`TauCeti.UniversalEnvelopingAlgebra.isIrreducible_baseChange_of_representation_surjective`
 with the density theorem
-`TauCeti.UniversalEnvelopingAlgebra.representation_surjective_of_endomorphisms_eq_smul`. For the
-other, the scalar extension of an endomorphism `f` of `M` is a scalar `c ∈ A` by Schur's lemma
-over `A` (`TauCeti.exists_forall_apply_eq_smul`). Comparing a coordinate of `1 ⊗ f m` and of
-`c • (1 ⊗ m)` in a basis of `M` shows that `c` lies in `K`. Irreducibility of `M` follows from
-that of `A ⊗[K] M`, because faithfully flat extension of scalars (for instance to the field
-`A`) reflects equality of Lie submodules (`LieSubmodule.baseChange_inj`).
+{name}`TauCeti.UniversalEnvelopingAlgebra.representation_surjective_of_endomorphisms_eq_smul`. For
+the other, the scalar extension of an endomorphism $`f` of $`M` is a scalar $`c \in A` by Schur's
+lemma over $`A` ({name}`TauCeti.exists_forall_apply_eq_smul`). Comparing a coordinate of
+$`1 \otimes f m` and of $`c \cdot (1 \otimes m)` in a basis of $`M` shows that $`c` lies in $`K`.
+Irreducibility of $`M` follows from that of $`A \otimes_{K} M`, because faithfully flat extension of
+scalars (for instance to the field $`A`) reflects equality of Lie submodules
+({name}`LieSubmodule.baseChange_inj`).
 
 For a real Lie module the scalar-commutant condition implies the hypothesis of
-`TauCeti.UniversalEnvelopingAlgebra.centralCharacterOfForallExistsSmul`, which then gives a real
-central character. The real circle rotation module of
-`Examples/Geometry/Lie/EnvelopingAlgebra/RotationModule.lean` is irreducible, but its commutant is
-`ℂ`, so it is not absolutely irreducible.
+{name (scope := "TauCeti.Algebra.Lie.UniversalEnveloping.CentralCharacter")}`TauCeti.UniversalEnvelopingAlgebra.centralCharacterOfForallExistsSmul`,
+which then gives a real central character. The real circle rotation module of
+{module -checked}`TauCeti.Examples.Geometry.Lie.EnvelopingAlgebra.RotationModule` is irreducible,
+but its commutant is $`\mathbb{C}`, so it is not absolutely irreducible.
 
 ## Main results
 
-* `TauCeti.isIrreducible_of_isIrreducible_baseChange`: a Lie module is irreducible if some
+* {forward}`TauCeti.isIrreducible_of_isIrreducible_baseChange`: a Lie module is irreducible if some
   faithfully flat scalar extension of it is, for instance one to a field extension.
-* `TauCeti.exists_eq_smul_of_isIrreducible_baseChange`: if the scalar extension to an
+* {forward}`TauCeti.exists_eq_smul_of_isIrreducible_baseChange`: if the scalar extension to an
   algebraically closed field is irreducible, every endomorphism is a scalar.
-* `TauCeti.isIrreducible_baseChange_of_forall_eq_smul`: an irreducible module with scalar
+* {forward}`TauCeti.isIrreducible_baseChange_of_forall_eq_smul`: an irreducible module with scalar
   commutant stays irreducible after every field extension.
-* `TauCeti.isIrreducible_baseChange_iff`: irreducibility over an algebraically closed extension is
-  equivalent to irreducibility together with a scalar commutant.
-* `TauCeti.isIrreducible_baseChange_of_isIrreducible_baseChange`: irreducibility over one
+* {forward}`TauCeti.isIrreducible_baseChange_iff`: irreducibility over an algebraically closed
+  extension is equivalent to irreducibility together with a scalar commutant.
+* {forward}`TauCeti.isIrreducible_baseChange_of_isIrreducible_baseChange`: irreducibility over one
   algebraically closed extension gives irreducibility over every field extension.
 
 ## References
 
-* N. Jacobson, *Basic Algebra II*, Chapter 4 (the density theorem).
-* J. C. Jantzen, *Representations of Algebraic Groups*, Part II, §1.
+* N. Jacobson, _Basic Algebra II_, Chapter 4 (the density theorem).
+* J. C. Jantzen, _Representations of Algebraic Groups_, Part II, §1.
 -/
 
 public section
@@ -70,9 +74,9 @@ variable {R L M : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
   [AddCommGroup M] [Module R M] [LieRingModule L M] [LieModule R L M]
   (A : Type*) [CommRing A] [Algebra R A] [Module.FaithfullyFlat R A]
 
-/-- **A Lie module is irreducible if some faithfully flat scalar extension of it is.** This
-applies in particular to the scalar extension `A ⊗[K] M` along any field extension `A` of a
-field `K`. -/
+/-- *A Lie module is irreducible if some faithfully flat scalar extension of it is.* This applies in
+particular to the scalar extension $`A \otimes_{K} M` along any field extension {lean}`A` of a field
+$`K`. -/
 theorem isIrreducible_of_isIrreducible_baseChange
     [LieModule.IsIrreducible A (A ⊗[R] L) (A ⊗[R] M)] : LieModule.IsIrreducible R L M := by
   have hnt : Nontrivial (A ⊗[R] M) :=
@@ -93,10 +97,10 @@ variable {K L M : Type*} [Field K] [LieRing L] [LieAlgebra K L]
   [AddCommGroup M] [Module K M] [LieRingModule L M] [LieModule K L M]
   (A : Type*) [Field A] [Algebra K A]
 
-/-- **Irreducibility over an algebraically closed extension forces a scalar commutant.** For a
-finite-dimensional Lie module `M` over `K` and an algebraically closed field `A` extending `K`, if
-`A ⊗[K] M` is irreducible then every Lie-module endomorphism of `M` is `c • id` for some
-`c : K`. -/
+/-- *Irreducibility over an algebraically closed extension forces a scalar commutant.* For a
+finite-dimensional Lie module {lean}`M` over {lean}`K` and an algebraically closed field {lean}`A`
+extending {lean}`K`, if $`A \otimes_{K} M` is irreducible then every Lie-module endomorphism of
+{lean}`M` is $`c \cdot id` for some $`c : K`. -/
 theorem exists_eq_smul_of_isIrreducible_baseChange [IsAlgClosed A] [FiniteDimensional K M]
     [LieModule.IsIrreducible A (A ⊗[K] L) (A ⊗[K] M)] (f : M →ₗ⁅K,L⁆ M) :
     ∃ c : K, f = c • LieModuleHom.id := by
@@ -128,10 +132,10 @@ theorem exists_eq_smul_of_isIrreducible_baseChange [IsAlgClosed A] [FiniteDimens
   apply (algebraMap K A).injective
   simp [key, hc₀]
 
-/-- **An irreducible Lie module with scalar commutant is absolutely irreducible**: if a
-finite-dimensional Lie module `M` over `K` is irreducible and every Lie-module endomorphism of `M`
-is `c • id` for some `c : K`, then the scalar extension to every field extension `B` of `K` is
-irreducible. -/
+/-- *An irreducible Lie module with scalar commutant is absolutely irreducible*: if a
+finite-dimensional Lie module {lean}`M` over {lean}`K` is irreducible and every Lie-module
+endomorphism of {lean}`M` is $`c \cdot id` for some $`c : K`, then the scalar extension to every
+field extension {lean}`B` of {lean}`K` is irreducible. -/
 theorem isIrreducible_baseChange_of_forall_eq_smul [FiniteDimensional K M]
     [LieModule.IsIrreducible K L M]
     (h : ∀ f : M →ₗ⁅K,L⁆ M, ∃ c : K, f = c • LieModuleHom.id)
@@ -140,9 +144,10 @@ theorem isIrreducible_baseChange_of_forall_eq_smul [FiniteDimensional K M]
   exact UniversalEnvelopingAlgebra.isIrreducible_baseChange_of_representation_surjective
     (UniversalEnvelopingAlgebra.representation_surjective_of_endomorphisms_eq_smul h) B
 
-/-- **Absolute irreducibility of a Lie module.** For a finite-dimensional Lie module `M` over `K`
-and an algebraically closed field `A` extending `K`, the scalar extension `A ⊗[K] M` is
-irreducible exactly when `M` is irreducible and its Lie-module endomorphisms are scalars. -/
+/-- *Absolute irreducibility of a Lie module.* For a finite-dimensional Lie module {lean}`M` over
+{lean}`K` and an algebraically closed field {lean}`A` extending {lean}`K`, the scalar extension
+$`A \otimes_{K} M` is irreducible exactly when {lean}`M` is irreducible and its Lie-module
+endomorphisms are scalars. -/
 theorem isIrreducible_baseChange_iff [IsAlgClosed A] [FiniteDimensional K M] :
     LieModule.IsIrreducible A (A ⊗[K] L) (A ⊗[K] M) ↔
       LieModule.IsIrreducible K L M ∧ ∀ f : M →ₗ⁅K,L⁆ M, ∃ c : K, f = c • LieModuleHom.id := by
@@ -150,8 +155,8 @@ theorem isIrreducible_baseChange_iff [IsAlgClosed A] [FiniteDimensional K M] :
     exists_eq_smul_of_isIrreducible_baseChange A⟩,
     fun ⟨_, h⟩ => isIrreducible_baseChange_of_forall_eq_smul h A⟩
 
-/-- **Irreducibility over one algebraically closed extension gives absolute irreducibility**:
-the scalar extension to every field extension `B` of `K` is then irreducible. -/
+/-- *Irreducibility over one algebraically closed extension gives absolute irreducibility*:
+the scalar extension to every field extension {lean}`B` of {lean}`K` is then irreducible. -/
 theorem isIrreducible_baseChange_of_isIrreducible_baseChange [IsAlgClosed A]
     [FiniteDimensional K M] [LieModule.IsIrreducible A (A ⊗[K] L) (A ⊗[K] M)]
     (B : Type*) [Field B] [Algebra K B] : LieModule.IsIrreducible B (B ⊗[K] L) (B ⊗[K] M) :=

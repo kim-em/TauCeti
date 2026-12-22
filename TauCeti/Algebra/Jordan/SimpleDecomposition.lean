@@ -12,11 +12,14 @@ public import TauCeti.Algebra.Ring.IsFormallyReal
 import Mathlib.Algebra.CharP.Invertible
 import TauCeti.Algebra.Jordan.Euclidean
 import TauCeti.Algebra.Order.Ring.Ordering.Semireal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decomposition of a Euclidean Jordan algebra into minimal nonzero ideals
 
-`TauCeti.Jordan.simpleDecomposition` gives the internal direct sum over **all**
+{forward}`TauCeti.Jordan.simpleDecomposition` gives the internal direct sum over *all*
 minimal nonzero ideals of a finite-dimensional formally real Jordan algebra over
 a real closed field. The index set is finite and is empty for the zero algebra.
 
@@ -26,7 +29,7 @@ all left multiplications self-adjoint. No unit is required.
 
 ## References
 
-* J. Faraut and A. Korányi, *Analysis on Symmetric Cones*, Proposition III.4.4
+* J. Faraut and A. Korányi, _Analysis on Symmetric Cones_, Proposition III.4.4
   (the decomposition over the reals).
 -/
 

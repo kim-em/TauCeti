@@ -9,13 +9,17 @@ public import Mathlib.Algebra.Homology.Monoidal
 public import TauCeti.CategoryTheory.Functor.Currying
 public import Mathlib.Algebra.Homology.Additive
 
+set_option doc.verso true
+
 /-!
 # Cochain tensor comparison for the identity functor
 
-The degreewise identity functor commutes with the tensor product of unbounded cochain
-complexes through its native `mapHomologicalComplexIdIso`. This structural isomorphism
-specializes `Functor.bifunctorCompIsoOfIsoId` and is used to normalize tensor comparisons
-on derived categories.
+The degreewise identity functor commutes with the tensor product of unbounded cochain complexes
+through its native
+{name (full := CategoryTheory.Functor.mapHomologicalComplexIdIso)}`mapHomologicalComplexIdIso`. This
+structural isomorphism specializes
+{name (full := CategoryTheory.Functor.bifunctorCompIsoOfIsoId)}`Functor.bifunctorCompIsoOfIsoId` and
+is used to normalize tensor comparisons on derived categories.
 
 The construction adapts the identity comparison from
 [Tau Ceti PR #47483](https://github.com/TauCetiProject/TauCeti/pull/47483).
@@ -39,9 +43,10 @@ variable {C : Type*} [Category* C] [MonoidalCategory C] [Preadditive C]
 
 attribute [local instance] Functor.preservesInitialObject_of_preservesZeroMorphisms
 
-/-- The cochain tensor isomorphism for the identity functor, from the tensor product of the
-images of two complexes to the image of their tensor product, oriented like the cochain tensor
-map of `Functor.mapDerivedTensorComparison`. -/
+/-- The cochain tensor isomorphism for the identity functor, from the tensor product of the images
+of two complexes to the image of their tensor product, oriented like the cochain tensor map of
+{name (scope := "TauCeti.Algebra.Homology.Monoidal.KFlat.MapDerivedTensor.Basic")}`CategoryTheory.Functor.mapDerivedTensorComparison`.
+-/
 noncomputable def cochainTensorIdIso :
     (((whiskeringLeft₂ (CochainComplex C ℤ)).obj ((𝟭 C).mapHomologicalComplex (.up ℤ))).obj
       ((𝟭 C).mapHomologicalComplex (.up ℤ))).obj

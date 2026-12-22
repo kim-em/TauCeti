@@ -8,26 +8,32 @@ module
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 public import Mathlib.Algebra.Category.ModuleCat.Abelian
 import TauCeti.Algebra.Homology.ModuleCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chain complexes of modules shifted with negated differentials
 
-Let `C` and `D` be chain complexes of modules over a ring, and let `D` be `C` shifted up by one
-degree with negated differentials: isomorphisms `e i : D.X (i + 1) ≃ C.X i` turn the differential
-of `D` into the negative of that of `C`. Then `e` identifies the boundaries and the cycles of `D`
-with those of `C` one degree down (`HomologicalComplex.map_range_d_of_shift`,
-`HomologicalComplex.boundaryEquivOfShift`, `HomologicalComplex.map_ker_d_of_shift`), so `D` is
-exact in degree `i + 1 + 1` exactly when `C` is exact in degree `i + 1`
-(`HomologicalComplex.exactAt_iff_of_shift`), and `D` is acyclic exactly when `C` is
-(`HomologicalComplex.acyclic_iff_of_shift`). The identifications of boundaries and cycles are the
-case `u = -1` of the transport along linear equivalences intertwining the differentials up to a
-unit `u` (`HomologicalComplex.range_d_eq_map_of_linearEquiv`,
-`HomologicalComplex.boundaryEquivOfLinearEquiv`, `HomologicalComplex.ker_d_eq_map_of_linearEquiv`),
-and the exactness statement is the corresponding case of
-`HomologicalComplex.exactAt_iff_of_linearEquiv`.
+Let $`C` and $`D` be chain complexes of modules over a ring, and let $`D` be $`C` shifted up by one
+degree with negated differentials: isomorphisms $`e_i \colon D_{i + 1} \simeq C_i` turn the
+differential of $`D` into the negative of that of $`C`. Then $`e` identifies the boundaries and the
+cycles of $`D` with those of $`C` one degree down
+({forward}`HomologicalComplex.map_range_d_of_shift`,
+{forward}`HomologicalComplex.boundaryEquivOfShift`,
+{forward}`HomologicalComplex.map_ker_d_of_shift`), so $`D` is exact in degree $`i + 1 + 1` exactly
+when $`C` is exact in degree $`i + 1` ({forward}`HomologicalComplex.exactAt_iff_of_shift`), and $`D`
+is acyclic exactly when $`C` is ({forward}`HomologicalComplex.acyclic_iff_of_shift`). The
+identifications of boundaries and cycles are the case $`u = -1` of the transport along linear
+equivalences intertwining the differentials up to a unit $`u`
+({name}`HomologicalComplex.range_d_eq_map_of_linearEquiv`,
+{name}`HomologicalComplex.boundaryEquivOfLinearEquiv`,
+{name}`HomologicalComplex.ker_d_eq_map_of_linearEquiv`), and the exactness statement is the
+corresponding case of {name}`HomologicalComplex.exactAt_iff_of_linearEquiv`.
 
-The mapping cone of `K ⟶ 0` is such a shift of `K`; this is how the torsion of a mapping cone is
-computed in `TauCeti.Algebra.Homology.ReidemeisterTorsion.MappingCone`.
+The mapping cone of $`K \longrightarrow 0` is such a shift of $`K`; this is how the torsion of a
+mapping cone is computed in
+{module -checked}`TauCeti.Algebra.Homology.ReidemeisterTorsion.MappingCone`.
 -/
 
 public section
@@ -43,20 +49,20 @@ variable {R : Type*} [Ring R] {C D : ChainComplex (ModuleCat R) ℤ}
   (he : ∀ i x, e i ((D.d (i + 1 + 1) (i + 1)).hom x) = -(C.d (i + 1) i).hom (e (i + 1) x))
 
 include he in
-/-- Under a shift `e` with negated differentials, the boundaries of `D` in degree `i + 1` are
-sent to the boundaries of `C` in degree `i`. -/
+/-- Under a shift {lean}`e` with negated differentials, the boundaries of {lean}`D` in degree
+$`i + 1` are sent to the boundaries of {lean}`C` in degree {lean}`i`. -/
 theorem map_range_d_of_shift (i : ℤ) :
     (LinearMap.range (D.d (i + 1 + 1) (i + 1)).hom).map (e i : D.X (i + 1) →ₗ[R] C.X i) =
       LinearMap.range (C.d (i + 1) i).hom :=
   (range_d_eq_map_of_linearEquiv (e i) (e (i + 1)) isUnit_one.neg (by simp [he])).symm
 
-/-- The isomorphism between the boundaries of `D` in degree `i + 1` and those of `C` in degree `i`
-induced by a shift `e` with negated differentials. -/
+/-- The isomorphism between the boundaries of {lean}`D` in degree $`i + 1` and those of {lean}`C` in
+degree {lean}`i` induced by a shift {lean}`e` with negated differentials. -/
 def boundaryEquivOfShift (i : ℤ) :
     LinearMap.range (D.d (i + 1 + 1) (i + 1)).hom ≃ₗ[R] LinearMap.range (C.d (i + 1) i).hom :=
   boundaryEquivOfLinearEquiv (e i) (e (i + 1)) isUnit_one.neg (by simp [he])
 
-/-- The isomorphism `boundaryEquivOfShift` is the restriction of `e i`. -/
+/-- The isomorphism {name}`boundaryEquivOfShift` is the restriction of {lean}`e i`. -/
 @[simp]
 theorem coe_boundaryEquivOfShift (i : ℤ)
     (x : LinearMap.range (D.d (i + 1 + 1) (i + 1)).hom) :
@@ -64,8 +70,8 @@ theorem coe_boundaryEquivOfShift (i : ℤ)
   simp [boundaryEquivOfShift]
 
 include he in
-/-- Under a shift `e` with negated differentials, the cycles of `D` in degree `i + 1 + 1` are sent
-to the cycles of `C` in degree `i + 1`. -/
+/-- Under a shift {lean}`e` with negated differentials, the cycles of {lean}`D` in degree
+$`i + 1 + 1` are sent to the cycles of {lean}`C` in degree $`i + 1`. -/
 theorem map_ker_d_of_shift (i : ℤ) :
     (LinearMap.ker (D.d (i + 1 + 1) (i + 1)).hom).map
         (e (i + 1) : D.X (i + 1 + 1) →ₗ[R] C.X (i + 1)) =
@@ -73,16 +79,16 @@ theorem map_ker_d_of_shift (i : ℤ) :
   (ker_d_eq_map_of_linearEquiv (e (i + 1)) (e i) isUnit_one.neg (by simp [he])).symm
 
 include he in
-/-- Under a shift `e` with negated differentials, `D` is exact in degree `i + 1 + 1` exactly when
-`C` is exact in degree `i + 1`. -/
+/-- Under a shift {lean}`e` with negated differentials, {lean}`D` is exact in degree $`i + 1 + 1`
+exactly when {lean}`C` is exact in degree $`i + 1`. -/
 theorem exactAt_iff_of_shift (i : ℤ) : D.ExactAt (i + 1 + 1) ↔ C.ExactAt (i + 1) :=
   (exactAt_iff_of_linearEquiv (by simp) (by simp) (by simp) (by simp) (e (i + 1 + 1)) (e (i + 1))
     (e i) isUnit_one.neg isUnit_one.neg (by simp [he]) (by simp [he])).symm
 
 include he in
-/-- If the terms of `D` are those of `C` shifted up by one degree, through isomorphisms
-`e i : D.X (i + 1) ≃ C.X i` under which the differentials of `D` become the negatives of those of
-`C`, then `D` is acyclic exactly when `C` is. -/
+/-- If the terms of {lean}`D` are those of {lean}`C` shifted up by one degree, through isomorphisms
+$`e_i \colon D_{i + 1} \simeq C_i` under which the differentials of {lean}`D` become the negatives
+of those of {lean}`C`, then {lean}`D` is acyclic exactly when {lean}`C` is. -/
 theorem acyclic_iff_of_shift : D.Acyclic ↔ C.Acyclic := by
   refine ⟨fun h j ↦ ?_, fun h j ↦ ?_⟩
   · obtain ⟨i, rfl⟩ : ∃ i, j = i + 1 := ⟨j - 1, by omega⟩

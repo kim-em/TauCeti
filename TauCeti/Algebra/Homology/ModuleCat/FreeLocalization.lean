@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Homology.Embedding.CochainComplex
 public import TauCeti.RingTheory.Spectrum.Prime.FreeLocus
 import Mathlib.Data.Int.Interval
 
+set_option doc.verso true
+
 /-!
 # Local freeness of bounded complexes of projective modules
 

@@ -9,77 +9,93 @@ import Mathlib.CategoryTheory.Abelian.Refinements
 public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 public import Mathlib.Algebra.Homology.HomologySequenceLemmas
 public import TauCeti.Algebra.Homology.ShortComplex.ShortExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lemmas on the homology sequence of a short exact sequence of complexes
 
-Let `φ : S₁ ⟶ S₂` be a morphism between two short exact sequences of homological complexes in an
-abelian category. Mathlib's `HomologicalComplex.HomologySequence.quasiIso_τ₃` shows that `φ.τ₃`
-is a quasi-isomorphism when `φ.τ₁` and `φ.τ₂` are. This file proves the corresponding statement
-for the middle map: `φ.τ₂` is a quasi-isomorphism when `φ.τ₁` and `φ.τ₃` are. This lets one
-transfer a quasi-isomorphism to the middle terms of short exact sequences after comparing their
-outer terms, as for the short exact sequences associated with maps of mapping cones. It also proves
-the degreewise statements for the left map `φ.τ₁`, which are the dimension-shifting steps that
-compare the homology of a kernel with that of a cokernel one degree lower. For a single short
-exact sequence, it characterizes when either of its maps is a quasi-isomorphism by acyclicity of
-the opposite outer term, and, when every degree has a successor and a predecessor, the acyclicity
-of its middle term by the invertibility of its connecting maps.
+Let $`\varphi : S_1 \longrightarrow S_2` be a morphism between two short exact sequences of
+homological complexes in an abelian category. Mathlib's
+{name}`HomologicalComplex.HomologySequence.quasiIso_τ₃` shows that
+{name}`CategoryTheory.ShortComplex.Hom.τ₃` of φ is a quasi-isomorphism when
+{name}`CategoryTheory.ShortComplex.Hom.τ₁` of φ and {name}`CategoryTheory.ShortComplex.Hom.τ₂` of φ
+are. This file proves the corresponding statement for the middle map:
+{name}`CategoryTheory.ShortComplex.Hom.τ₂` of φ is a quasi-isomorphism when
+{name}`CategoryTheory.ShortComplex.Hom.τ₁` of φ and {name}`CategoryTheory.ShortComplex.Hom.τ₃` of φ
+are. This lets one transfer a quasi-isomorphism to the middle terms of short exact sequences after
+comparing their outer terms, as for the short exact sequences associated with maps of mapping cones.
+It also proves the degreewise statements for the left map {name}`CategoryTheory.ShortComplex.Hom.τ₁`
+of φ, which are the dimension-shifting steps that compare the homology of a kernel with that of a
+cokernel one degree lower. For a single short exact sequence, it characterizes when either of its
+maps is a quasi-isomorphism by acyclicity of the opposite outer term, and, when every degree has a
+successor and a predecessor, the acyclicity of its middle term by the invertibility of its
+connecting maps.
 
-Let `S : A ⟶ X ⟶ Q` be a short exact sequence of complexes and `b : X ⟶ Y` a quasi-isomorphism
-such that the composite `A ⟶ X ⟶ Y` is an epimorphism, with kernel `K` presented by a second short
-exact sequence `T : K ⟶ A ⟶ Y`. Then the connecting map `Hᵢ(Q) ⟶ Hⱼ(A)` of `S` lifts along
-`K ⟶ A` to an isomorphism `Hᵢ(Q) ≅ Hⱼ(K)`: it is the connecting map of the short exact sequence
-`K ⟶ ker b ⟶ Q` (`TauCeti.kernelCokernelCompSequence_shortExact_of_mono_of_epi`), whose middle
-term is acyclic because `b` is an epimorphic quasi-isomorphism. This computes the relative homology
-of a pair whose subspace maps surjectively on chains onto a space weakly equivalent to the ambient
-space, for instance when the subspace is a covering space of it with nonempty fibres: the relative
-homology is then the shifted homology of the kernel of that surjection.
+Let $`S : A \longrightarrow X \longrightarrow Q` be a short exact sequence of complexes and
+$`b : X \longrightarrow Y` a quasi-isomorphism such that the composite
+$`A \longrightarrow X \longrightarrow Y` is an epimorphism, with kernel $`K` presented by a second
+short exact sequence $`T : K \longrightarrow A \longrightarrow Y`. Then the connecting map
+$`H_i(Q) \longrightarrow H_j(A)` of $`S` lifts along $`K \longrightarrow A` to an isomorphism
+$`H_i(Q) \cong H_j(K)`: it is the connecting map of the short exact sequence
+$`K \longrightarrow \ker b \longrightarrow Q`
+({name}`TauCeti.kernelCokernelCompSequence_shortExact_of_mono_of_epi`), whose middle term is acyclic
+because $`b` is an epimorphic quasi-isomorphism. This computes the relative homology of a pair whose
+subspace maps surjectively on chains onto a space weakly equivalent to the ambient space, for
+instance when the subspace is a covering space of it with nonempty fibres: the relative homology is
+then the shifted homology of the kernel of that surjection.
 
 It computes the connecting map of a short exact sequence of complexes on all cycles of the third
 term at once: pulling back the degreewise epimorphism onto the third term along its cycles gives an
 epimorphism onto the cycles together with the lifts that the definition of the connecting map
 needs.
 
-It also proves that the connecting maps of a `3 × 3` diagram of complexes with short exact rows
-and short exact outer columns anticommute. The two composites from the homology of one corner to
-that of the opposite corner differ by a sign. Both composites factor through the connecting maps of
-two auxiliary short exact sequences, `ker (X₂₂ ⟶ X₃₃) ⟶ X₂₂ ⟶ X₃₃` and
-`X₁₁ ⟶ X₁₂ ⊞ X₂₁ ⟶ ker (X₂₂ ⟶ X₃₃)`, and the sign is that of the first map `(f, -f)` of the
-second one. This is the sign rule behind the compatibility of products with connecting maps in each
-variable, such as for the cup product in Tate cohomology.
+It also proves that the connecting maps of a $`3 \times 3` diagram of complexes with short exact
+rows and short exact outer columns anticommute. The two composites from the homology of one corner
+to that of the opposite corner differ by a sign. Both composites factor through the connecting maps
+of two auxiliary short exact sequences,
+$`\ker (X_{22} \longrightarrow X_{33}) \longrightarrow X_{22} \longrightarrow X_{33}` and
+$`X_{11} \longrightarrow X_{12} \boxplus X_{21} \longrightarrow \ker (X_{22} \longrightarrow X_{33})`,
+and the sign is that of the first map $`(f, -f)` of the second one. This is the sign rule behind the
+compatibility of products with connecting maps in each variable, such as for the cup product in Tate
+cohomology.
 
 ## Main results
 
-* `HomologicalComplex.HomologySequence.mono_homologyMap_τ₂`,
-  `HomologicalComplex.HomologySequence.epi_homologyMap_τ₂`,
-  `HomologicalComplex.HomologySequence.isIso_homologyMap_τ₂`: sufficient conditions for `φ.τ₂`
-  to induce a mono, epi or iso in a given degree.
-* `HomologicalComplex.HomologySequence.quasiIso_τ₂`: if `φ.τ₁` and `φ.τ₃` are
-  quasi-isomorphisms, so is `φ.τ₂`.
-* `HomologicalComplex.HomologySequence.mono_homologyMap_τ₁`,
-  `HomologicalComplex.HomologySequence.epi_homologyMap_τ₁`,
-  `HomologicalComplex.HomologySequence.isIso_homologyMap_τ₁`: sufficient conditions for `φ.τ₁`
-  to induce a mono, epi or iso in a given degree.
-* `HomologicalComplex.HomologySequence.quasiIso_τ₁`: if `φ.τ₂` and `φ.τ₃` are
-  quasi-isomorphisms, so is `φ.τ₁`.
-* `CategoryTheory.ShortComplex.ShortExact.quasiIso_f_iff`,
-  `CategoryTheory.ShortComplex.ShortExact.quasiIso_g_iff`: in a short exact sequence of
+* {forward}`HomologicalComplex.HomologySequence.mono_homologyMap_τ₂`,
+  {forward}`HomologicalComplex.HomologySequence.epi_homologyMap_τ₂`,
+  {forward}`HomologicalComplex.HomologySequence.isIso_homologyMap_τ₂`: sufficient conditions for
+  {name}`CategoryTheory.ShortComplex.Hom.τ₂` of φ to induce a mono, epi or iso in a given degree.
+* {forward}`HomologicalComplex.HomologySequence.quasiIso_τ₂`: if
+  {name}`CategoryTheory.ShortComplex.Hom.τ₁` of φ and {name}`CategoryTheory.ShortComplex.Hom.τ₃` of
+  φ are quasi-isomorphisms, so is {name}`CategoryTheory.ShortComplex.Hom.τ₂` of φ.
+* {forward}`HomologicalComplex.HomologySequence.mono_homologyMap_τ₁`,
+  {forward}`HomologicalComplex.HomologySequence.epi_homologyMap_τ₁`,
+  {forward}`HomologicalComplex.HomologySequence.isIso_homologyMap_τ₁`: sufficient conditions for
+  {name}`CategoryTheory.ShortComplex.Hom.τ₁` of φ to induce a mono, epi or iso in a given degree.
+* {forward}`HomologicalComplex.HomologySequence.quasiIso_τ₁`: if
+  {name}`CategoryTheory.ShortComplex.Hom.τ₂` of φ and {name}`CategoryTheory.ShortComplex.Hom.τ₃` of
+  φ are quasi-isomorphisms, so is {name}`CategoryTheory.ShortComplex.Hom.τ₁` of φ.
+* {forward}`CategoryTheory.ShortComplex.ShortExact.quasiIso_f_iff`,
+  {forward}`CategoryTheory.ShortComplex.ShortExact.quasiIso_g_iff`: in a short exact sequence of
   complexes, the first map is a quasi-isomorphism if and only if the third term is acyclic, and
   the second map is one if and only if the first term is acyclic.
-* `CategoryTheory.ShortComplex.ShortExact.quasiIsoAt_g`: the degreewise form, read off from the
-  long exact homology sequence: the second map is a quasi-isomorphism in degree `i` as soon as the
-  first term is exact in degree `i` and in the degree following `i`.
-* `CategoryTheory.ShortComplex.ShortExact.acyclic_X₂_iff_forall_isIso_δ`: when every degree has a
-  successor and a predecessor, the middle term is acyclic if and only if every connecting map is
-  an isomorphism.
-* `CategoryTheory.ShortComplex.ShortExact.exists_cycles_lift_δ`: the connecting map of a short
-  exact sequence of complexes, computed on all cycles at once through a pullback lift.
-* `CategoryTheory.ShortComplex.ShortExact.liftδIso`,
-  `CategoryTheory.ShortComplex.ShortExact.liftδIso_hom_comp_homologyMap`: the connecting map of a
-  short exact sequence `A ⟶ X ⟶ Q` lifts to an isomorphism `Hᵢ(Q) ≅ Hⱼ(K)` along the kernel
-  `K ⟶ A` of an epimorphism `A ⟶ Y` factoring through a quasi-isomorphism `X ⟶ Y`.
-* `HomologicalComplex.HomologySequence.δ_comp_δ_eq_neg`: the connecting maps of a `3 × 3` diagram
-  with short exact rows and short exact outer columns anticommute.
+* {forward}`CategoryTheory.ShortComplex.ShortExact.quasiIsoAt_g`: the degreewise form, read off from
+  the long exact homology sequence: the second map is a quasi-isomorphism in degree $`i` as soon as
+  the first term is exact in degree $`i` and in the degree following $`i`.
+* {forward}`CategoryTheory.ShortComplex.ShortExact.acyclic_X₂_iff_forall_isIso_δ`: when every degree
+  has a successor and a predecessor, the middle term is acyclic if and only if every connecting map
+  is an isomorphism.
+* {forward}`CategoryTheory.ShortComplex.ShortExact.exists_cycles_lift_δ`: the connecting map of a
+  short exact sequence of complexes, computed on all cycles at once through a pullback lift.
+* {forward}`CategoryTheory.ShortComplex.ShortExact.liftδIso`,
+  {forward}`CategoryTheory.ShortComplex.ShortExact.liftδIso_hom_comp_homologyMap`: the connecting
+  map of a short exact sequence $`A \longrightarrow X \longrightarrow Q` lifts to an isomorphism
+  $`H_i(Q) \cong H_j(K)` along the kernel $`K \longrightarrow A` of an epimorphism
+  $`A \longrightarrow Y` factoring through a quasi-isomorphism $`X \longrightarrow Y`.
+* {forward}`HomologicalComplex.HomologySequence.δ_comp_δ_eq_neg`: the connecting maps of a
+  $`3 \times 3` diagram with short exact rows and short exact outer columns anticommute.
 -/
 
 public section
@@ -96,8 +112,9 @@ namespace HomologySequence
 
 include hS₁ hS₂
 
-/-- The map `φ.τ₂` is injective on homology in degree `j` if `φ.τ₁` and `φ.τ₃` are injective in
-degree `j` and `φ.τ₃` is surjective in the degrees preceding `j`. -/
+/-- The map {lean}`φ.τ₂` is injective on homology in degree {lean}`j` if {lean}`φ.τ₁` and
+{lean}`φ.τ₃` are injective in degree {lean}`j` and {lean}`φ.τ₃` is surjective in the degrees
+preceding {lean}`j`. -/
 lemma mono_homologyMap_τ₂ (j : ι)
     (h₁ : ∀ i, c.Rel i j → Epi (homologyMap φ.τ₃ i))
     (h₂ : Mono (homologyMap φ.τ₁ j))
@@ -118,8 +135,9 @@ lemma mono_homologyMap_τ₂ (j : ι)
     exact mono_of_mono_of_mono_of_mono (mapComposableArrows₂ φ j)
       (composableArrows₂_exact hS₁ j) this h₂ h₃
 
-/-- The map `φ.τ₂` is surjective on homology in degree `j` if `φ.τ₁` and `φ.τ₃` are surjective in
-degree `j` and `φ.τ₁` is injective in the degrees following `j`. -/
+/-- The map {lean}`φ.τ₂` is surjective on homology in degree {lean}`j` if {lean}`φ.τ₁` and
+{lean}`φ.τ₃` are surjective in degree {lean}`j` and {lean}`φ.τ₁` is injective in the degrees
+following {lean}`j`. -/
 lemma epi_homologyMap_τ₂ (j : ι)
     (h₁ : Epi (homologyMap φ.τ₁ j))
     (h₂ : Epi (homologyMap φ.τ₃ j))
@@ -140,9 +158,9 @@ lemma epi_homologyMap_τ₂ (j : ι)
     exact epi_of_epi_of_epi_of_epi (mapComposableArrows₂ φ j)
       (composableArrows₂_exact hS₂ j) this h₁ h₂
 
-/-- The map `φ.τ₂` is an isomorphism on homology in degree `j` if `φ.τ₁` and `φ.τ₃` are
-isomorphisms in degree `j`, `φ.τ₃` is surjective in the degrees preceding `j`, and `φ.τ₁` is
-injective in the degrees following `j`. -/
+/-- The map {lean}`φ.τ₂` is an isomorphism on homology in degree {lean}`j` if {lean}`φ.τ₁` and
+{lean}`φ.τ₃` are isomorphisms in degree {lean}`j`, {lean}`φ.τ₃` is surjective in the degrees
+preceding {lean}`j`, and {lean}`φ.τ₁` is injective in the degrees following {lean}`j`. -/
 lemma isIso_homologyMap_τ₂ (j : ι)
     (h₁ : ∀ i, c.Rel i j → Epi (homologyMap φ.τ₃ i))
     (h₂ : IsIso (homologyMap φ.τ₁ j))
@@ -153,8 +171,9 @@ lemma isIso_homologyMap_τ₂ (j : ι)
   have := epi_homologyMap_τ₂ φ hS₁ hS₂ j inferInstance inferInstance h₄
   exact isIso_of_mono_of_epi _
 
-/-- **Two out of three for the middle map.** In a morphism of short exact sequences of complexes,
-if the outer maps `φ.τ₁` and `φ.τ₃` are quasi-isomorphisms, so is the middle map `φ.τ₂`. -/
+/-- *Two out of three for the middle map.* In a morphism of short exact sequences of complexes, if
+the outer maps {lean}`φ.τ₁` and {lean}`φ.τ₃` are quasi-isomorphisms, so is the middle map
+{lean}`φ.τ₂`. -/
 lemma quasiIso_τ₂ (h₁ : QuasiIso φ.τ₁) (h₃ : QuasiIso φ.τ₃) :
     QuasiIso φ.τ₂ := by
   rw [quasiIso_iff]
@@ -163,8 +182,9 @@ lemma quasiIso_τ₂ (h₁ : QuasiIso φ.τ₁) (h₃ : QuasiIso φ.τ₃) :
   apply isIso_homologyMap_τ₂ φ hS₁ hS₂
   all_goals infer_instance
 
-/-- The map `φ.τ₁` is injective on homology in degree `j` if `φ.τ₂` is injective in degree `j`,
-and in the degrees preceding `j` the map `φ.τ₂` is surjective and `φ.τ₃` is injective. -/
+/-- The map {lean}`φ.τ₁` is injective on homology in degree {lean}`j` if {lean}`φ.τ₂` is injective
+in degree {lean}`j`, and in the degrees preceding {lean}`j` the map {lean}`φ.τ₂` is surjective and
+{lean}`φ.τ₃` is injective. -/
 lemma mono_homologyMap_τ₁ (j : ι)
     (h₁ : ∀ i, c.Rel i j → Epi (homologyMap φ.τ₂ i))
     (h₂ : ∀ i, c.Rel i j → Mono (homologyMap φ.τ₃ i))
@@ -187,8 +207,9 @@ lemma mono_homologyMap_τ₁ (j : ι)
     simp only [homologyFunctor_map, homologyMap_comp] at h
     exact mono_of_mono_fac h
 
-/-- The map `φ.τ₁` is surjective on homology in degree `j` if `φ.τ₂` is surjective and `φ.τ₃` is
-injective in degree `j`, and `φ.τ₃` is surjective in the degrees preceding `j`. -/
+/-- The map {lean}`φ.τ₁` is surjective on homology in degree {lean}`j` if {lean}`φ.τ₂` is surjective
+and {lean}`φ.τ₃` is injective in degree {lean}`j`, and {lean}`φ.τ₃` is surjective in the degrees
+preceding {lean}`j`. -/
 lemma epi_homologyMap_τ₁ (j : ι)
     (h₁ : ∀ i, c.Rel i j → Epi (homologyMap φ.τ₃ i))
     (h₂ : Epi (homologyMap φ.τ₂ j))
@@ -209,9 +230,9 @@ lemma epi_homologyMap_τ₁ (j : ι)
     exact epi_of_mono_of_epi_of_mono (mapComposableArrows₂ φ j)
       (composableArrows₂_exact hS₁ j) (composableArrows₂_exact hS₂ j) this h₂ h₃
 
-/-- The map `φ.τ₁` is an isomorphism on homology in degree `j` if `φ.τ₂` is an isomorphism and
-`φ.τ₃` is injective in degree `j`, and in the degrees preceding `j` the map `φ.τ₂` is surjective
-and `φ.τ₃` is an isomorphism. -/
+/-- The map {lean}`φ.τ₁` is an isomorphism on homology in degree {lean}`j` if {lean}`φ.τ₂` is an
+isomorphism and {lean}`φ.τ₃` is injective in degree {lean}`j`, and in the degrees preceding
+{lean}`j` the map {lean}`φ.τ₂` is surjective and {lean}`φ.τ₃` is an isomorphism. -/
 lemma isIso_homologyMap_τ₁ (j : ι)
     (h₁ : ∀ i, c.Rel i j → Epi (homologyMap φ.τ₂ i))
     (h₂ : ∀ i, c.Rel i j → IsIso (homologyMap φ.τ₃ i))
@@ -224,8 +245,8 @@ lemma isIso_homologyMap_τ₁ (j : ι)
     inferInstance h₄
   exact isIso_of_mono_of_epi _
 
-/-- **Two out of three for the left map.** In a morphism of short exact sequences of complexes, if
-`φ.τ₂` and `φ.τ₃` are quasi-isomorphisms, so is the left map `φ.τ₁`. -/
+/-- *Two out of three for the left map.* In a morphism of short exact sequences of complexes, if
+{lean}`φ.τ₂` and {lean}`φ.τ₃` are quasi-isomorphisms, so is the left map {lean}`φ.τ₁`. -/
 lemma quasiIso_τ₁ (h₂ : QuasiIso φ.τ₂) (h₃ : QuasiIso φ.τ₃) :
     QuasiIso φ.τ₁ := by
   rw [quasiIso_iff]
@@ -262,8 +283,9 @@ lemma quasiIso_f_iff : _root_.QuasiIso S.f ↔ S.X₃.Acyclic := by
       exact mono_homologyMap_of_mono_of_not_rel S.f j hj
   exact isIso_of_mono_of_epi _
 
-/-- In a short exact sequence of complexes, the second map is a quasi-isomorphism in degree `i` as
-soon as the first term is exact in degree `i` and in the degree following `i`. -/
+/-- In a short exact sequence of complexes, the second map is a quasi-isomorphism in degree
+{lean}`i` as soon as the first term is exact in degree {lean}`i` and in the degree following
+{lean}`i`. -/
 lemma quasiIsoAt_g (i : ι) (h₁ : S.X₁.ExactAt i) (h₂ : ∀ j, c.Rel i j → S.X₁.ExactAt j) :
     QuasiIsoAt S.g i := by
   rw [quasiIsoAt_iff_isIso_homologyMap]
@@ -290,9 +312,9 @@ namespace CategoryTheory.ShortComplex.ShortExact
 
 variable {S : ShortComplex (HomologicalComplex C c)} (hS : S.ShortExact)
 
-/-- In a short exact sequence of complexes in which every degree has a successor and a
-predecessor, such as cochain complexes indexed by `ℤ`, the middle term is acyclic if and only if
-every connecting map is an isomorphism. -/
+/-- In a short exact sequence of complexes in which every degree has a successor and a predecessor,
+such as cochain complexes indexed by $`\mathbb{Z}`, the middle term is acyclic if and only if every
+connecting map is an isomorphism. -/
 lemma acyclic_X₂_iff_forall_isIso_δ (hsucc : ∀ i, ∃ j, c.Rel i j)
     (hpred : ∀ j, ∃ i, c.Rel i j) :
     S.X₂.Acyclic ↔ ∀ i j (hij : c.Rel i j), IsIso (hS.δ i j hij) := by
@@ -318,10 +340,11 @@ open HomologicalComplex Limits
 
 variable {S : ShortComplex (HomologicalComplex C c)} (hS : S.ShortExact)
 
-/-- The data computing the connecting map of a short exact sequence `S` of complexes on all
-cycles of `S.X₃` at once: the pullback of `S.X₂.X i ⟶ S.X₃.X i` along the cycles of `S.X₃` gives
-an epimorphism `a₃` onto the cycles, a lift `a₂` of it to `S.X₂`, and a lift `a₁` of the
-differential of `a₂` to `S.X₁`, whose class is the connecting map applied to `a₃`. -/
+/-- The data computing the connecting map of a short exact sequence {lean}`S` of complexes on all
+cycles of {lean}`S.X₃` at once: the pullback of {lean}`S.X₂.X i ⟶ S.X₃.X i` along the cycles of
+{lean}`S.X₃` gives an epimorphism $`a_3` onto the cycles, a lift $`a_2` of it to {lean}`S.X₂`, and a
+lift $`a_1` of the differential of $`a_2` to {lean}`S.X₁`, whose class is the connecting map applied
+to $`a_3`. -/
 lemma exists_cycles_lift_δ {i j : ι} (hij : c.Rel i j) :
     ∃ (P : C) (a₃ : P ⟶ S.X₃.cycles i) (a₂ : P ⟶ S.X₂.X i) (a₁ : P ⟶ S.X₁.X j)
       (_ : a₂ ≫ S.g.f i = a₃ ≫ S.X₃.iCycles i) (_ : a₁ ≫ S.f.f j = a₂ ≫ S.X₂.d i j)
@@ -362,7 +385,8 @@ open HomologicalComplex Limits
 variable {S T : ShortComplex (HomologicalComplex C c)} (hS : S.ShortExact) (hT : T.ShortExact)
   (e : T.X₂ ≅ S.X₁) (b : S.X₂ ⟶ T.X₃) (hb : e.hom ≫ S.f ≫ b = T.g)
 
-/-- The sequence `T.X₁ ⟶ kernel b ⟶ S.X₃`, through which the connecting map of `S` factors. -/
+/-- The sequence {lean}`T.X₁` ⟶ {lean}`kernel b` ⟶ {lean}`S.X₃`, through which the connecting map of
+{lean}`S` factors. -/
 private noncomputable abbrev kernelShortComplex : ShortComplex (HomologicalComplex C c) :=
   ShortComplex.mk (kernel.lift b (T.f ≫ e.hom ≫ S.f)
       (by rw [Category.assoc, Category.assoc, hb, T.zero])) (kernel.ι b ≫ S.g) (by simp)
@@ -404,23 +428,26 @@ private lemma acyclic_kernel : (kernel b).Acyclic := by
     exact epi_of_epi S.f b
   exact (TauCeti.kernelSequence_shortExact b).acyclic_X₁ hq
 
-/-- **The connecting map lifted along a kernel.** Let `S : A ⟶ X ⟶ Q` and `T : K ⟶ A' ⟶ Y` be
-short exact sequences of complexes, with an isomorphism `e : A' ≅ A`, and let `b : X ⟶ Y` be a
-quasi-isomorphism with `e ≫ S.f ≫ b = T.g`; so `K` is the kernel of the composite `A ⟶ X ⟶ Y`.
-Then `Hᵢ(Q) ≅ Hⱼ(K)` whenever `c.Rel i j`. Composed with the map `Hⱼ(K) ⟶ Hⱼ(A)`, it is the
-connecting map of `S` (`CategoryTheory.ShortComplex.ShortExact.liftδIso_hom_comp_homologyMap`).
+/-- *The connecting map lifted along a kernel.* Let $`S : A \longrightarrow X \longrightarrow Q` and
+$`T : K \longrightarrow A' \longrightarrow Y` be short exact sequences of complexes, with an
+isomorphism $`e : A' \cong A`, and let $`b : X \longrightarrow Y` be a quasi-isomorphism with
+{lean}`e.hom ≫ S.f ≫ b = T.g`; so $`K` is the kernel of the composite
+$`A \longrightarrow X \longrightarrow Y`. Then $`H_i(Q) \cong H_j(K)` whenever {lean}`c.Rel i j`.
+Composed with the map $`H_j(K) \longrightarrow H_j(A)`, it is the connecting map of {lean}`S`
+({forward}`CategoryTheory.ShortComplex.ShortExact.liftδIso_hom_comp_homologyMap`).
 
-For instance, if `S` is the short exact sequence of singular chains of a pair `(D, D₀)`, `b` is
-induced by a weak homotopy equivalence `D ⟶ B`, and the chain map induced by `D₀ ⟶ B` is
-surjective (for instance when `D₀ ⟶ B` is a surjective covering map), then the relative homology of
-the pair is the shifted homology of the kernel of that chain map. -/
+For instance, if {lean}`S` is the short exact sequence of singular chains of a pair $`(D, D_0)`,
+{lean}`b` is induced by a weak homotopy equivalence $`D \longrightarrow B`, and the chain map
+induced by $`D_0 \longrightarrow B` is surjective (for instance when $`D_0 \longrightarrow B` is a
+surjective covering map), then the relative homology of the pair is the shifted homology of the
+kernel of that chain map. -/
 noncomputable def liftδIso (i j : ι) (hij : c.Rel i j) : S.X₃.homology i ≅ T.X₁.homology j :=
   (kernelShortComplex_shortExact hS hT e b hb).δIso i j hij
     ((acyclic_kernel hT e b hb hq i).isZero_homology)
     ((acyclic_kernel hT e b hb hq j).isZero_homology)
 
-/-- The isomorphism `liftδIso`, followed by the map `Hⱼ(K) ⟶ Hⱼ(A)`, is the connecting map of
-`S`. -/
+/-- The isomorphism {name}`liftδIso`, followed by the map $`H_j(K) \longrightarrow H_j(A)`, is the
+connecting map of {lean}`S`. -/
 @[reassoc]
 lemma liftδIso_hom_comp_homologyMap (i j : ι) (hij : c.Rel i j) :
     (hS.liftδIso hT e b hb hq i j hij).hom ≫ HomologicalComplex.homologyMap (T.f ≫ e.hom) j =
@@ -436,7 +463,7 @@ lemma liftδIso_hom_comp_homologyMap (i j : ι) (hij : c.Rel i j) :
 end CategoryTheory.ShortComplex.ShortExact
 
 
-/-! ### Anticommutativity of the connecting maps of a `3 × 3` diagram -/
+/-! ### Anticommutativity of the connecting maps of a $`3 \times 3` diagram -/
 
 open Limits
 
@@ -447,7 +474,7 @@ section
 variable {A : Type*} [Category* A] [HasZeroMorphisms A] [HasKernels A]
   (D : ShortComplex (ShortComplex A))
 
-/-- The kernel of the diagonal `X₂₂ ⟶ X₃₃` of a `3 × 3` diagram. -/
+/-- The kernel of the diagonal $`X_{22} \longrightarrow X_{33}` of a $`3 \times 3` diagram. -/
 private noncomputable abbrev K : A := kernel (D.X₂.g ≫ D.g.τ₃)
 
 /-- The inclusion of the kernel of the diagonal. -/
@@ -460,7 +487,7 @@ section
 variable {A : Type*} [Category* A] [Preadditive A] [Balanced A] [HasKernels A]
   (D : ShortComplex (ShortComplex A))
 
-/-- The map from the kernel of the diagonal to `X₃₁`. -/
+/-- The map from the kernel of the diagonal to $`X_{31}`. -/
 private noncomputable def toX₃₁ (h₃ : D.X₃.ShortExact) : K D ⟶ D.X₃.X₁ :=
   have := h₃.mono_f
   h₃.exact.lift (incl D ≫ D.g.τ₂) (by rw [Category.assoc, D.g.comm₂₃, kernel.condition])
@@ -469,7 +496,7 @@ private lemma toX₃₁_f (h₃ : D.X₃.ShortExact) : toX₃₁ D h₃ ≫ D.X�
   have := h₃.mono_f
   h₃.exact.lift_f _ _
 
-/-- The map from the kernel of the diagonal to `X₁₃`. -/
+/-- The map from the kernel of the diagonal to $`X_{13}`. -/
 private noncomputable def toX₁₃ (h₃' : (D.map ShortComplex.π₃).ShortExact) : K D ⟶ D.X₁.X₃ :=
   have := h₃'.mono_f
   h₃'.exact.lift (incl D ≫ D.X₂.g)
@@ -507,7 +534,8 @@ section
 variable {A : Type*} [Category* A] [HasZeroMorphisms A] [HasBinaryBiproducts A] [HasKernels A]
   (D : ShortComplex (ShortComplex A))
 
-/-- The map `X₁₂ ⊞ X₂₁ ⟶ ker (X₂₂ ⟶ X₃₃)` induced by the sum of the two maps to `X₂₂`. -/
+/-- The map $`X_{12} \boxplus X_{21} \longrightarrow \ker (X_{22} \longrightarrow X_{33})` induced
+by the sum of the two maps to $`X_{22}`. -/
 private noncomputable def toK : D.X₁.X₂ ⊞ D.X₂.X₁ ⟶ K D :=
   kernel.lift _ (biprod.desc D.f.τ₂ D.X₂.f) (by
     ext
@@ -519,7 +547,9 @@ private lemma toK_incl : toK D ≫ incl D = biprod.desc D.f.τ₂ D.X₂.f := ke
 
 end
 
-/-- The short complex `X₁₁ ⟶ X₁₂ ⊞ X₂₁ ⟶ ker (X₂₂ ⟶ X₃₃)`, whose first map is `(f, -f)`. -/
+/-- The short complex
+$`X_{11} \longrightarrow X_{12} \boxplus X_{21} \longrightarrow \ker (X_{22} \longrightarrow X_{33})`,
+whose first map is $`(f, -f)`. -/
 private noncomputable abbrev crossSequence : ShortComplex A :=
   ShortComplex.mk (biprod.lift D.X₁.f (-D.f.τ₁)) (toK D) (by
     rw [← cancel_mono (incl D), Category.assoc, toK_incl, biprod.lift_desc, zero_comp,
@@ -563,8 +593,8 @@ private lemma crossSequence_shortExact (h₁ : D.X₁.ShortExact) (h₂ : D.X₂
   · rw [← cancel_mono D.X₂.f]
     simpa [D.f.comm₁₂] using eq_neg_of_add_eq_zero_right hx'
 
-/-- The morphism from the cross sequence to the first row: the identity on `X₁₁` and the first
-projection on `X₁₂ ⊞ X₂₁`. -/
+/-- The morphism from the cross sequence to the first row: the identity on $`X_{11}` and the first
+projection on $`X_{12} \boxplus X_{21}`. -/
 private noncomputable def crossSequenceToRow₁ (h₃' : (D.map ShortComplex.π₃).ShortExact) :
     crossSequence D ⟶ D.X₁ where
   τ₁ := 𝟙 _
@@ -579,8 +609,8 @@ private noncomputable def crossSequenceToRow₁ (h₃' : (D.map ShortComplex.π�
     · simp [← D.f.comm₂₃, ← Category.assoc, toK_incl]
     · simp [← Category.assoc, toK_incl]
 
-/-- The morphism from the cross sequence to the first column: minus the identity on `X₁₁` and the
-second projection on `X₁₂ ⊞ X₂₁`. -/
+/-- The morphism from the cross sequence to the first column: minus the identity on $`X_{11}` and
+the second projection on $`X_{12} \boxplus X_{21}`. -/
 private noncomputable def crossSequenceToCol₁ (h₃ : D.X₃.ShortExact) :
     crossSequence D ⟶ D.map ShortComplex.π₁ where
   τ₁ := -𝟙 _
@@ -603,12 +633,12 @@ end ThreeByThree
 namespace HomologicalComplex.HomologySequence
 
 open ThreeByThree in
-/-- **The connecting maps of a `3 × 3` diagram anticommute.** Let `D` be a `3 × 3` diagram of
-homological complexes in an abelian category, presented as a short complex `D.X₁ ⟶ D.X₂ ⟶ D.X₃`
-of short complexes. Suppose the three rows and the two outer columns are short exact. Then the two
-composites of connecting maps from the homology of the corner `X₃₃` to that of the corner `X₁₁`,
-through the third row and the first column, and through the third column and the first row,
-differ by a sign. -/
+/-- *The connecting maps of a $`3 \times 3` diagram anticommute.* Let {lean}`D` be a $`3 \times 3`
+diagram of homological complexes in an abelian category, presented as a short complex {lean}`D.X₁` ⟶
+{lean}`D.X₂` ⟶ {lean}`D.X₃` of short complexes. Suppose the three rows and the two outer columns are
+short exact. Then the two composites of connecting maps from the homology of the corner $`X_{33}` to
+that of the corner $`X_{11}`, through the third row and the first column, and through the third
+column and the first row, differ by a sign. -/
 lemma δ_comp_δ_eq_neg (D : ShortComplex (ShortComplex (HomologicalComplex C c)))
     (h₁ : D.X₁.ShortExact) (h₂ : D.X₂.ShortExact) (h₃ : D.X₃.ShortExact)
     (h₁' : (D.map ShortComplex.π₁).ShortExact)

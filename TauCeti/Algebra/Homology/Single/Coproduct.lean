@@ -8,13 +8,16 @@ module
 public import Mathlib.Algebra.Homology.HomologicalComplexLimits
 public import Mathlib.Algebra.Homology.Single
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complexes with zero differentials as coproducts of single complexes
 
-A homological complex whose differentials all vanish is the coproduct of its terms, each placed
-in its own degree as a single complex (`HomologicalComplex.isColimitCofanSingleOfDEqZero`). The
-legs of the coproduct are the morphisms from the single complexes given by the identity in each
+A homological complex whose differentials all vanish is the coproduct of its terms, each placed in
+its own degree as a single complex ({forward}`HomologicalComplex.isColimitCofanSingleOfDEqZero`).
+The legs of the coproduct are the morphisms from the single complexes given by the identity in each
 degree. Properties of complexes which are stable under coproducts, such as K-flatness when
 coproducts are exact, therefore pass from single complexes to complexes with zero differentials.
 -/

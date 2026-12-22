@@ -11,47 +11,53 @@ public import TauCeti.Algebra.HopfAlgebra.HopfModule.Dual
 public import TauCeti.Algebra.Algebra.Frobenius.Basic
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import TauCeti.Algebra.Module.Injective.Frobenius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius structure, integrals, and cointegrals of finite-dimensional Hopf algebras
 
 A nonzero right invariant functional on a finite-dimensional Hopf algebra is a Frobenius functional.
-Here right invariance means `(φ ⊗ id) Δ(x) = φ(x) 1`, agreeing with `TauCeti.IsRightCointegral`
-(`LinearMap.isRightInvariantIntegral_iff_isRightCointegral`). Left invariant functionals give
+Here right invariance means $`(\varphi \otimes id) \Delta(x) = \varphi(x) 1`, agreeing with
+{name}`TauCeti.IsRightCointegral`
+({name}`LinearMap.isRightInvariantIntegral_iff_isRightCointegral`). Left invariant functionals give
 Frobenius functionals as well.
 
 A Frobenius functional on a finite-dimensional bialgebra pairs nontrivially with both integral
 spaces: each has a unique element on which the functional is one, so both integral spaces have
-dimension `1`. For a right invariant functional on a Hopf algebra, strong invariance gives a
+dimension $`1`. For a right invariant functional on a Hopf algebra, strong invariance gives a
 reconstruction formula from the coproduct of its normalized left integral; for a left invariant
 functional, the same holds with its normalized right integral. Either forces the antipode to be
 bijective.
 
 Combining these consequences with the Larson–Sweedler cointegral decomposition
-`rightCointegrals k H ⊗[k] H ≃ₗ[k] Module.Dual k H` from
-`TauCeti.Algebra.HopfAlgebra.HopfModule.Dual` yields the unconditional **Larson–Sweedler theorems**
-for any finite-dimensional Hopf algebra `H` over a field `k`:
+{name}`TauCeti.rightCointegralsTensorEquivDual`, a $`k`-linear equivalence between
+{name}`TauCeti.rightCointegrals`$`(k, H) \otimes_k H` and the dual {name}`Module.Dual`$`(k, H)`,
+from {module}`TauCeti.Algebra.HopfAlgebra.HopfModule.Dual` yields the unconditional *Larson–Sweedler
+theorems* for any finite-dimensional Hopf algebra $`H` over a field $`k`:
 
-* `TauCeti.finrank_rightCointegrals` and `TauCeti.finrank_leftCointegrals`: the spaces of right and
-  left cointegrals on `H` are one-dimensional (a nonzero left cointegral exists already over any
-  nontrivial commutative semiring, `TauCeti.exists_isLeftCointegral_ne_zero` in
-  `TauCeti.Algebra.HopfAlgebra.Cointegral.Existence`);
-* `TauCeti.exists_isFrobeniusFunctional_of_hopfAlgebra`: `H` admits a Frobenius functional;
-* `TauCeti.finrank_leftIntegral` and `TauCeti.finrank_rightIntegral`: the spaces of left and right
-  integrals in `H` are one-dimensional;
-* `TauCeti.exists_isLeftCointegral_apply_eq_one`: every nonzero left integral is normalized by a
-  left cointegral;
-* `TauCeti.antipode_bijective`: the antipode of `H` is bijective;
-* `TauCeti.moduleInjective_self_of_hopfAlgebra` and
-  `TauCeti.moduleInjective_op_self_of_hopfAlgebra`: `H` is left and right self-injective.
-* `TauCeti.moduleProjective_iff_moduleInjective_of_hopfAlgebra`: projective and injective left
-  `H`-modules coincide.
+* {forward}`TauCeti.finrank_rightCointegrals` and {forward}`TauCeti.finrank_leftCointegrals`: the
+  spaces of right and left cointegrals on $`H` are one-dimensional (a nonzero left cointegral exists
+  already over any nontrivial commutative semiring, {name}`TauCeti.exists_isLeftCointegral_ne_zero`
+  in {module}`TauCeti.Algebra.HopfAlgebra.Cointegral.Existence`);
+* {forward}`TauCeti.exists_isFrobeniusFunctional_of_hopfAlgebra`: $`H` admits a Frobenius
+  functional;
+* {forward}`TauCeti.finrank_leftIntegral` and {forward}`TauCeti.finrank_rightIntegral`: the spaces
+  of left and right integrals in $`H` are one-dimensional;
+* {forward}`TauCeti.exists_isLeftCointegral_apply_eq_one`: every nonzero left integral is normalized
+  by a left cointegral;
+* {forward}`TauCeti.antipode_bijective`: the antipode of $`H` is bijective;
+* {forward}`TauCeti.moduleInjective_self_of_hopfAlgebra` and
+  {forward}`TauCeti.moduleInjective_op_self_of_hopfAlgebra`: $`H` is left and right self-injective.
+* {forward}`TauCeti.moduleProjective_iff_moduleInjective_of_hopfAlgebra`: projective and injective
+  left $`H`-modules coincide.
 
 ## References
 
-* R. G. Larson and M. E. Sweedler, *An associative orthogonal bilinear form for Hopf algebras*,
+* R. G. Larson and M. E. Sweedler, _An associative orthogonal bilinear form for Hopf algebras_,
   Amer. J. Math. 91 (1969), 75–94.
-* S. Montgomery, *Hopf Algebras and Their Actions on Rings*, Chapter 2, Theorem 2.1.3.
+* S. Montgomery, _Hopf Algebras and Their Actions on Rings_, Chapter 2, Theorem 2.1.3.
 -/
 
 public section
@@ -187,7 +193,7 @@ theorem IsRightInvariantIntegral.antipode_bijective [FiniteDimensional k H]
 
 /-- A nonzero left invariant functional makes the antipode surjective in finite
 dimension, via the normalized right integral's reconstruction formula
-`x = S (∑ φ (t₂ x) t₁)`. -/
+$`x = S\left(\sum \varphi(t_2 x)\, t_1\right)`. -/
 theorem IsLeftInvariantIntegral.antipode_surjective [FiniteDimensional k H]
     (hφ : φ.IsLeftInvariantIntegral) (h0 : φ ≠ 0) :
     Function.Surjective (antipode k : H → H) := by
@@ -228,7 +234,7 @@ theorem IsLeftCointegral.isFrobeniusFunctional {φ : Module.Dual k H}
 
 variable (k H)
 
-/-- **Larson–Sweedler Cointegral Theorem (right)**: the space of right cointegrals on a
+/-- *Larson–Sweedler Cointegral Theorem (right)*: the space of right cointegrals on a
 finite-dimensional Hopf algebra is one-dimensional. -/
 @[simp]
 theorem finrank_rightCointegrals : Module.finrank k (rightCointegrals k H) = 1 := by
@@ -248,21 +254,21 @@ cointegrals. -/
 theorem rightCointegrals_ne_bot : rightCointegrals k H ≠ ⊥ :=
   Submodule.one_le_finrank_iff.mp (finrank_rightCointegrals k H).ge
 
-/-- **Larson–Sweedler Frobenius Theorem**: every finite-dimensional Hopf algebra over a field
+/-- *Larson–Sweedler Frobenius Theorem*: every finite-dimensional Hopf algebra over a field
 admits a Frobenius functional. -/
 theorem exists_isFrobeniusFunctional_of_hopfAlgebra :
     ∃ φ : H →ₗ[k] k, φ.IsFrobeniusFunctional := by
   obtain ⟨φ, hφ, h0⟩ := exists_isRightCointegral_ne_zero k H
   exact ⟨φ, hφ.isFrobeniusFunctional h0⟩
 
-/-- **Larson–Sweedler Integral Theorem (left)**: the space of left integrals in a
+/-- *Larson–Sweedler Integral Theorem (left)*: the space of left integrals in a
 finite-dimensional Hopf algebra is one-dimensional. -/
 @[simp]
 theorem finrank_leftIntegral : Module.finrank k (leftIntegral k H) = 1 := by
   obtain ⟨_, hφ⟩ := exists_isFrobeniusFunctional_of_hopfAlgebra k H
   exact hφ.finrank_leftIntegral
 
-/-- **Larson–Sweedler Integral Theorem (right)**: the space of right integrals in a
+/-- *Larson–Sweedler Integral Theorem (right)*: the space of right integrals in a
 finite-dimensional Hopf algebra is one-dimensional. -/
 @[simp]
 theorem finrank_rightIntegral : Module.finrank k (rightIntegral k H) = 1 := by
@@ -287,7 +293,7 @@ theorem exists_leftIntegral_ne_zero : ∃ t : H, t ∈ leftIntegral k H ∧ t �
 theorem exists_rightIntegral_ne_zero : ∃ t : H, t ∈ rightIntegral k H ∧ t ≠ 0 := by
   simpa [Submodule.ne_bot_iff] using rightIntegral_ne_bot k H
 
-/-- **Larson–Sweedler Cointegral Theorem (left)**: the space of left cointegrals on a
+/-- *Larson–Sweedler Cointegral Theorem (left)*: the space of left cointegrals on a
 finite-dimensional Hopf algebra is one-dimensional. -/
 @[simp]
 theorem finrank_leftCointegrals : Module.finrank k (leftCointegrals k H) = 1 :=
@@ -300,8 +306,8 @@ theorem leftCointegrals_ne_bot : leftCointegrals k H ≠ ⊥ :=
   Submodule.one_le_finrank_iff.mp (finrank_leftCointegrals k H).ge
 
 variable {k H} in
-/-- On a finite-dimensional Hopf algebra, every nonzero left integral `Λ` is normalized by some
-left cointegral: there is a left cointegral `φ` with `φ Λ = 1`. -/
+/-- On a finite-dimensional Hopf algebra, every nonzero left integral {lean}`Λ` is normalized by
+some left cointegral: there is a left cointegral $`\varphi` with $`\varphi \Lambda = 1`. -/
 theorem exists_isLeftCointegral_apply_eq_one {Λ : H} (hΛ : Λ ∈ leftIntegral k H) (hΛ0 : Λ ≠ 0) :
     ∃ φ : Module.Dual k H, IsLeftCointegral φ ∧ φ Λ = 1 := by
   obtain ⟨φ, hφ, hφ0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot (leftCointegrals_ne_bot k H)
@@ -312,7 +318,7 @@ theorem exists_isLeftCointegral_apply_eq_one {Λ : H} (hΛ : Λ ∈ leftIntegral
       fun a ↦ by simp [(mem_leftIntegral_iff.mp hΛ) a, h]
   exact ⟨(φ Λ)⁻¹ • φ, (mem_leftCointegrals _).1 (Submodule.smul_mem _ _ hφ), by simp [hφΛ]⟩
 
-/-- **Larson–Sweedler Antipode Bijectivity Theorem**: the antipode of any finite-dimensional Hopf
+/-- *Larson–Sweedler Antipode Bijectivity Theorem*: the antipode of any finite-dimensional Hopf
 algebra over a field is bijective. -/
 theorem antipode_bijective : Function.Bijective (antipode k : H →ₗ[k] H) := by
   obtain ⟨φ, hφ, h0⟩ := exists_isRightCointegral_ne_zero k H

@@ -9,14 +9,17 @@ public import Mathlib.Algebra.Homology.TotalComplex
 public import Mathlib.Algebra.Homology.Homotopy
 import Mathlib.Tactic.Abel
 
+set_option doc.verso true
+
 /-!
 # Homotopies on total complexes
 
-A horizontal homotopy between bicomplex maps induces a homotopy between their total maps,
-for any compatible total complex shapes. On bidegree `(p,q)` its component is the original
-homotopy evaluated at `q`, multiplied by the horizontal totalization sign at `(c₁.prev p,q)`.
-For integer-graded cochain bicomplexes this sign is one: with the native differential
-`D = d₁ + (-1)^p d₂`, the vertical contributions cancel because the homotopy lowers `p`.
+A horizontal homotopy between bicomplex maps induces a homotopy between their total maps, for any
+compatible total complex shapes. On bidegree $`(p,q)` its component is the original homotopy
+evaluated at $`q`, multiplied by the horizontal totalization sign at
+$`(\operatorname{prev}_{c_1}(p), q)`. For integer-graded cochain bicomplexes this sign is one: with
+the native differential $`D = d_1 + (-1)^p d_2`, the vertical contributions cancel because the
+homotopy lowers $`p`.
 
 This applies, for example, to refinement prism homotopies in Čech double complexes and hence
 shows that homotopic refinements act identically on the cohomology of their totals. Only the
@@ -24,8 +27,8 @@ existence of the coproducts defining the two totals is assumed; no unbounded pro
 totalization is involved.
 
 The construction and its summandwise proof are adapted from Joël Riou's Mathlib construction
-`HomologicalComplex.mapBifunctorMapHomotopy₁`, without requiring the bicomplexes to arise from
-applying a bifunctor to two complexes.
+{name (scope := "Mathlib.Algebra.Homology.BifunctorHomotopy")}`HomologicalComplex.mapBifunctorMapHomotopy₁`,
+without requiring the bicomplexes to arise from applying a bifunctor to two complexes.
 -/
 
 public section

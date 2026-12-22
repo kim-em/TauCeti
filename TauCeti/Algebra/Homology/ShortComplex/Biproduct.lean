@@ -9,40 +9,47 @@ public import Mathlib.Algebra.Homology.ShortComplex.Limits
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.BinaryProducts
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products
 public import Mathlib.CategoryTheory.Limits.Shapes.BinaryBiproducts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Componentwise biproducts of short complexes
 
 Two short complexes in a category with zero morphisms have a componentwise binary direct sum,
-provided the three relevant binary biproducts exist. Its projections exhibit it as a product.
-For an indexed family, the three biproducts of its terms give a bicone of short complexes.
-Its projections and inclusions exhibit it as a limit and a colimit by
-`CategoryTheory.ShortComplex.isLimitOfIsLimitπ` and its colimit analogue. Consequently short
-complexes inherit binary biproducts, and a zero object, from the underlying category; together
-with the preadditive structure of `Mathlib/Algebra/Homology/ShortComplex/Preadditive`, this makes
-`ShortComplex C` an additive category when `C` is one, so that it can carry an exact structure.
+provided the three relevant binary biproducts exist. Its projections exhibit it as a product. For an
+indexed family, the three biproducts of its terms give a bicone of short complexes. Its projections
+and inclusions exhibit it as a limit and a colimit by
+{name}`CategoryTheory.ShortComplex.isLimitOfIsLimitπ` and its colimit analogue. Consequently short
+complexes inherit binary biproducts, and a zero object, from the underlying category; together with
+the preadditive structure of Mathlib's file on preadditive short complexes, this makes
+{name}`CategoryTheory.ShortComplex` $`C` an additive category when $`C` is one, so that it can carry
+an exact structure.
 
 ## Main definitions
 
-* `CategoryTheory.ShortComplex.biprod`: the componentwise binary direct sum of two short
+* {forward}`CategoryTheory.ShortComplex.biprod`: the componentwise binary direct sum of two short
   complexes.
-* `TauCeti.shortComplexBiproduct`: the componentwise direct sum of an indexed family.
-* `TauCeti.isBilimitShortComplexBiproductBicone`: the universal properties of this sum.
+* {forward}`TauCeti.shortComplexBiproduct`: the componentwise direct sum of an indexed family.
+* {forward}`TauCeti.isBilimitShortComplexBiproductBicone`: the universal properties of this sum.
 
 ## Main results
 
-* `CategoryTheory.ShortComplex.hasZeroObject`: short complexes in a category with a zero object
-  have a zero object.
-* `CategoryTheory.ShortComplex.hasBinaryBiproducts`: short complexes in a category with binary
-  biproducts have binary biproducts.
+* {forward}`CategoryTheory.ShortComplex.hasZeroObject`: short complexes in a category with a zero
+  object have a zero object.
+* {forward}`CategoryTheory.ShortComplex.hasBinaryBiproducts`: short complexes in a category with
+  binary biproducts have binary biproducts.
 
 ## Implementation notes
 
-`ShortComplex.biprod` is `@[expose]`d so that its objects are definitionally the corresponding
-biproducts outside this file. Without that, the type of `(S₁.biprod S₂).f` could not be seen to be
-`S₁.X₁ ⊞ S₂.X₁ ⟶ S₁.X₂ ⊞ S₂.X₂`, and the projection lemmas for the two maps would have to be stated
-with a heterogeneous equality. The indexed sum and its bicone likewise expose their terms so
-their projections and inclusions have the expected component types.
+{forward (full := CategoryTheory.ShortComplex.biprod)}`ShortComplex.biprod` is {attr}`@[expose]`d so
+that its objects are definitionally the corresponding biproducts outside this file. Without that,
+the type of the map {name (full := CategoryTheory.ShortComplex.f)}`f` of the biproduct
+$`S_1 \boxplus S_2` could not be seen to be
+$`X_1(S_1) \boxplus X_1(S_2) \longrightarrow X_2(S_1) \boxplus X_2(S_2)`, and the projection lemmas
+for the two maps would have to be stated with a heterogeneous equality. The indexed sum and its
+bicone likewise expose their terms so their projections and inclusions have the expected component
+types.
 -/
 
 public section
@@ -189,7 +196,7 @@ instance hasZeroObject [HasZeroObject C] : HasZeroObject (ShortComplex C) :=
   hasZeroObject_of_hasTerminal_object
 
 /-- Short complexes in a category with binary biproducts have binary biproducts, computed
-componentwise as the biproduct `TauCeti.shortComplexBiproduct` of the pair. -/
+componentwise as the biproduct {name}`TauCeti.shortComplexBiproduct` of the pair. -/
 instance hasBinaryBiproducts [HasBinaryBiproducts C] : HasBinaryBiproducts (ShortComplex C) where
   has_binary_biproduct S T := by
     -- Each component family of the pair is the pair of components, which has a biproduct.

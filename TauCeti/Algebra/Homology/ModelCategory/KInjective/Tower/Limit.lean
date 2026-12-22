@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Homology.ModelCategory.KInjective.Tower.Basic
 public import TauCeti.Algebra.Homology.ModelCategory.KInjective.ModelStructure
 public import TauCeti.CategoryTheory.LiftingProperties.OfOpSequence
 
+set_option doc.verso true
+
 /-!
 # Limits of towers of injective complexes
 
@@ -20,7 +22,7 @@ Spaltenstein's construction of unbounded K-injective replacements.
 
 ## References
 
-* N. Spaltenstein, *Resolutions of unbounded complexes*, Compositio Math. 65 (1988), 121–154, §3.
+* N. Spaltenstein, _Resolutions of unbounded complexes_, Compositio Math. 65 (1988), 121–154, §3.
 * [Stacks: Lemma 13.31.7](https://stacks.math.columbia.edu/tag/070K).
 -/
 
@@ -33,10 +35,10 @@ namespace CochainComplex
 variable {C : Type*} [Category* C] [Abelian C]
 
 open modelCategoryInjective in
-/-- **Limits of towers of injective complexes.** Let `p n : X (n + 1) ⟶ X n` be degreewise
-epimorphisms with injective kernels between complexes of injective objects, each vanishing in
-sufficiently negative degrees. Then a limit of the tower is a K-injective complex of injective
-objects, although it need not vanish in any degree. -/
+/-- *Limits of towers of injective complexes.* Let $`p n : X (n + 1) \longrightarrow X n` be
+degreewise epimorphisms with injective kernels between complexes of injective objects, each
+vanishing in sufficiently negative degrees. Then a limit of the tower is a K-injective complex of
+injective objects, although it need not vanish in any degree. -/
 theorem injective_X_and_isKInjective_of_isLimit_ofOpSequence {X : ℕ → CochainComplex C ℤ}
     (p : ∀ n, X (n + 1) ⟶ X n) (hp : ∀ n, degreewiseEpiWithInjectiveKernel (p n))
     (hX : ∀ n, ∃ d : ℤ, (X n).IsStrictlyGE d) (hX₀ : ∀ i, Injective ((X 0).X i))

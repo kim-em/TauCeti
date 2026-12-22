@@ -22,58 +22,62 @@ import TauCeti.Algebra.Homology.ModelCategory.Injective
 import TauCeti.Algebra.Homology.ShortComplex.Colimit
 import TauCeti.Algebra.Homology.ShortComplex.ShortExact
 import TauCeti.Algebra.Homology.Subobject
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Testing K-injectivity on small acyclic complexes
 
-Let `C` be a Grothendieck abelian category. A cochain complex `I` of injective objects of `C` is
-K-injective as soon as every `1`-cocycle from a complex in a suitable family of acyclic complexes
-to `I` is a coboundary, that is, every map from such a complex to `I[1]` is null-homotopic, rather
-than requiring this for every acyclic complex. Given a separator of `C`, the family can be chosen
-essentially small (`CategoryTheory.IsSeparator.exists_isKInjective_iff`). This reduces the
+Let $`C` be a Grothendieck abelian category. A cochain complex $`I` of injective objects of $`C` is
+K-injective as soon as every $`1`-cocycle from a complex in a suitable family of acyclic complexes
+to $`I` is a coboundary, that is, every map from such a complex to $`I[1]` is null-homotopic, rather
+than requiring this for every acyclic complex. Given a separator of $`C`, the family can be chosen
+essentially small ({forward}`CategoryTheory.IsSeparator.exists_isKInjective_iff`). This reduces the
 construction of K-injective replacements of unbounded complexes to a transfinite construction
 which only has to kill a set of maps.
 
-The family is described by a property `S` of complexes such that every nonzero acyclic complex
-contains a nonzero acyclic subcomplex satisfying `S`. If `G` is a separator of `C`, the bounded
+The family is described by a property $`S` of complexes such that every nonzero acyclic complex
+contains a nonzero acyclic subcomplex satisfying $`S`. If $`G` is a separator of $`C`, the bounded
 above acyclic complexes whose terms are quotients of a fixed sequence of objects form such a
-family (`CategoryTheory.IsSeparator.exists_bounded_nonzero_acyclic_subcomplex`).
+family ({name}`CategoryTheory.IsSeparator.exists_bounded_nonzero_acyclic_subcomplex`).
 
 ## Main results
 
-* `CochainComplex.exists_transfiniteCompositionOfShape_of_quasiIso`: every monomorphism of
-  cochain complexes which is a quasi-isomorphism is a transfinite composition of monomorphisms
-  whose cokernels satisfy `S` (the morphism property `S.monoWithCokernel`).
-* `CochainComplex.isKInjective_of_forall_eq_δ`: if `I` has injective terms and every `1`-cocycle
-  from a complex satisfying `S` to `I` is a coboundary, then `I` is K-injective.
-* `CategoryTheory.IsSeparator.exists_isKInjective_iff`: given a separator of `C`, there is a
-  sequence of objects `B j` such that a complex `I` of injective objects is K-injective if and
-  only if every map to `I[1]` from a bounded above acyclic complex whose terms are quotients of
-  objects `B j` is null-homotopic, that is, every such `1`-cocycle is a coboundary.
+* {forward}`CochainComplex.exists_transfiniteCompositionOfShape_of_quasiIso`: every monomorphism of
+  cochain complexes which is a quasi-isomorphism is a transfinite composition of monomorphisms whose
+  cokernels satisfy $`S` (the morphism property
+  {name}`CategoryTheory.ObjectProperty.monoWithCokernel` of $`S`).
+* {forward}`CochainComplex.isKInjective_of_forall_eq_δ`: if $`I` has injective terms and every
+  $`1`-cocycle from a complex satisfying $`S` to $`I` is a coboundary, then $`I` is K-injective.
+* {forward}`CategoryTheory.IsSeparator.exists_isKInjective_iff`: given a separator of $`C`, there is
+  a sequence of objects $`B(j)` such that a complex $`I` of injective objects is K-injective if and
+  only if every map to $`I[1]` from a bounded above acyclic complex whose terms are quotients of
+  objects $`B(j)` is null-homotopic, that is, every such $`1`-cocycle is a coboundary.
 
 ## Implementation notes
 
-For a complex `I` of injective objects, a morphism `I ⟶ 0` has the right lifting property with
-respect to a monomorphism `i` whose cokernel has only coboundaries as `1`-cocycles to `I`: the
-degreewise extensions of a map along `i` differ from a chain map by such a cocycle
-(`CochainComplex.hasLiftingProperty_of_forall_eq_δ`, built on Joël Riou's obstruction cocycle
-`CochainComplex.Lifting.cocycle₁`). The class of morphisms with the left lifting property with
-respect to `I ⟶ 0` is stable under transfinite composition, so it suffices to write a
-monomorphic quasi-isomorphism `A ⟶ X` as a transfinite composition of monomorphisms with
-cokernels satisfying `S`. Adapting Joël Riou's proof in Mathlib that Grothendieck abelian
-categories have enough injectives
-(`CategoryTheory.IsGrothendieckAbelian.generatingMonomorphisms_rlp`), this is done by a
-transfinite iteration in the lattice of subobjects of `X`: a subobject `A'` whose inclusion is
-a quasi-isomorphism and which is not `⊤` is enlarged by the preimage of a nonzero subcomplex
-satisfying `S` of the acyclic quotient `X / A'`. At limit stages, the inclusion of the union is
-again a quasi-isomorphism because homology commutes with filtered colimits. Finally, a complex of
-injective objects whose map to `0` lifts against all monomorphic quasi-isomorphisms is
-K-injective (`CochainComplex.rlp_monomorphisms_inf_quasiIso_iff_of_isZero`).
+For a complex $`I` of injective objects, a morphism $`I \longrightarrow 0` has the right lifting
+property with respect to a monomorphism $`i` whose cokernel has only coboundaries as $`1`-cocycles
+to $`I`: the degreewise extensions of a map along $`i` differ from a chain map by such a cocycle
+({name}`CochainComplex.hasLiftingProperty_of_forall_eq_δ`, built on Joël Riou's obstruction cocycle
+{name (scope := "Mathlib.Algebra.Homology.ModelCategory.Lifting")}`CochainComplex.Lifting.cocycle₁`).
+The class of morphisms with the left lifting property with respect to $`I \longrightarrow 0` is
+stable under transfinite composition, so it suffices to write a monomorphic quasi-isomorphism
+$`A \longrightarrow X` as a transfinite composition of monomorphisms with cokernels satisfying $`S`.
+Adapting Joël Riou's proof in Mathlib that Grothendieck abelian categories have enough injectives
+({name (scope := "Mathlib.CategoryTheory.Abelian.GrothendieckCategory.EnoughInjectives")}`CategoryTheory.IsGrothendieckAbelian.generatingMonomorphisms_rlp`),
+this is done by a transfinite iteration in the lattice of subobjects of $`X`: a subobject $`A'`
+whose inclusion is a quasi-isomorphism and which is not $`\top` is enlarged by the preimage of a
+nonzero subcomplex satisfying $`S` of the acyclic quotient $`X / A'`. At limit stages, the inclusion
+of the union is again a quasi-isomorphism because homology commutes with filtered colimits. Finally,
+a complex of injective objects whose map to $`0` lifts against all monomorphic quasi-isomorphisms is
+K-injective ({name}`CochainComplex.rlp_monomorphisms_inf_quasiIso_iff_of_isZero`).
 
 ## References
 
 * [Stacks: Lemma 079L](https://stacks.math.columbia.edu/tag/079L)
-* J. Lurie, *Higher Algebra*, Proposition 1.3.5.3.
+* J. Lurie, _Higher Algebra_, Proposition 1.3.5.3.
 -/
 
 public section
@@ -97,9 +101,9 @@ variable (hS : ∀ M : CochainComplex C ℤ, M.Acyclic → ¬ IsZero M →
 
 include hS
 
-/-- A proper subobject `A` of `X` whose inclusion is a quasi-isomorphism is contained in a strictly
-larger subobject `A'` whose inclusion is a quasi-isomorphism, such that the cokernel of the
-inclusion `A ⟶ A'` satisfies `S`. -/
+/-- A proper subobject {lean}`A` of {lean}`X` whose inclusion is a quasi-isomorphism is contained in
+a strictly larger subobject $`A'` whose inclusion is a quasi-isomorphism, such that the cokernel of
+the inclusion $`A \longrightarrow A'` satisfies {lean}`S`. -/
 private lemma exists_larger_subobject {X : CochainComplex C ℤ} (A : Subobject X) (hA : A ≠ ⊤)
     (hA' : QuasiIso A.arrow) :
     ∃ (A' : Subobject X) (h : A < A'), QuasiIso A'.arrow ∧
@@ -137,8 +141,8 @@ variable {X : CochainComplex C ℤ}
 
 open scoped Classical in
 /-- The enlargement step of the transfinite construction: a proper subobject whose inclusion is a
-quasi-isomorphism is sent to the subobject given by `exists_larger_subobject`, and every other
-subobject is sent to `⊤`. -/
+quasi-isomorphism is sent to the subobject given by {name}`exists_larger_subobject`, and every other
+subobject is sent to $`\top`. -/
 private noncomputable def largerSubobject (A : Subobject X) : Subobject X :=
   if h : A ≠ ⊤ ∧ QuasiIso A.arrow then (exists_larger_subobject hS A h.1 h.2).choose else ⊤
 
@@ -198,13 +202,13 @@ private lemma transfiniteIterate_mono {j j' : J} (h : j ≤ j') :
       supTransfiniteIterate (largerSubobject hS) j' A₀ :=
   supTransfiniteIterate_mono _ (le_largerSubobject hS) h
 
-/-- The transfinite iteration of `largerSubobject`, as a functor to `MonoOver X`. -/
+/-- The transfinite iteration of {name}`largerSubobject`, as a functor to {lean}`MonoOver X`. -/
 private noncomputable def functorToMonoOver : J ⥤ MonoOver X where
   obj j := MonoOver.mk (supTransfiniteIterate (largerSubobject hS) j A₀).arrow
   map {j j'} f := MonoOver.homMk (Subobject.ofLE _ _
       (transfiniteIterate_mono hS A₀ J (leOfHom f)))
 
-/-- The transfinite iteration of `largerSubobject`, as a functor to complexes. -/
+/-- The transfinite iteration of {name}`largerSubobject`, as a functor to complexes. -/
 private noncomputable abbrev functor : J ⥤ CochainComplex C ℤ :=
   functorToMonoOver hS A₀ J ⋙ MonoOver.forget _ ⋙ Over.forget _
 
@@ -263,8 +267,8 @@ private lemma quasiIso_transfiniteIterate_arrow (hA₀ : QuasiIso A₀.arrow) (j
     infer_instance
 
 variable {J} in
-/-- The transfinite iteration up to `j`, as a transfinite composition, provided it does not reach
-`⊤` before `j`. -/
+/-- The transfinite iteration up to {lean}`j`, as a transfinite composition, provided it does not
+reach $`\top` before {lean}`j`. -/
 private noncomputable def transfiniteCompositionOfShapeMapFromBot (hA₀ : QuasiIso A₀.arrow)
     (j : J) (hj : ∀ k < j, supTransfiniteIterate (largerSubobject hS) k A₀ ≠ ⊤) :
     S.monoWithCokernel.TransfiniteCompositionOfShape (Set.Iic j)
@@ -297,7 +301,7 @@ private noncomputable def transfiniteCompositionOfShapeMapFromBot (hA₀ : Quasi
         (quasiIso_transfiniteIterate_arrow hS A₀ J hA₀ k.val))
     exact (Category.id_comp _).trans (Subobject.ofLE_comp_ofLE _ _ _ _ _).symm
 
-/-- The transfinite iteration of `largerSubobject` reaches `⊤`. -/
+/-- The transfinite iteration of {name}`largerSubobject` reaches $`\top`. -/
 private lemma exists_ordinal :
     ∃ (o : Ordinal.{w}) (j : o.ToType), supTransfiniteIterate (largerSubobject hS) j A₀ = ⊤ := by
   let κ := Order.succ (Cardinal.mk (Shrink.{w} (Subobject X)))
@@ -314,10 +318,10 @@ end KInjectiveCriterion
 include hS
 
 open KInjectiveCriterion in
-/-- Let `S` be a property of cochain complexes in a Grothendieck abelian category such that every
-nonzero acyclic complex contains a nonzero acyclic subcomplex satisfying `S`. Then every
+/-- Let {lean}`S` be a property of cochain complexes in a Grothendieck abelian category such that
+every nonzero acyclic complex contains a nonzero acyclic subcomplex satisfying {lean}`S`. Then every
 monomorphism of cochain complexes which is a quasi-isomorphism is a transfinite composition of
-monomorphisms whose cokernels satisfy `S`. -/
+monomorphisms whose cokernels satisfy {lean}`S`. -/
 theorem exists_transfiniteCompositionOfShape_of_quasiIso {A X : CochainComplex C ℤ} (f : A ⟶ X)
     [Mono f] [QuasiIso f] :
     ∃ (J : Type w) (_ : LinearOrder J) (_ : OrderBot J) (_ : SuccOrder J) (_ : WellFoundedLT J),
@@ -348,10 +352,11 @@ theorem exists_transfiniteCompositionOfShape_of_quasiIso {A X : CochainComplex C
     Arrow.isoMk _ e₀ hw
   exact ⟨_, inferInstance, inferInstance, inferInstance, inferInstance, ⟨h.ofArrowIso e⟩⟩
 
-/-- **Testing K-injectivity on a family of acyclic complexes.** Let `S` be a property of cochain
+/-- *Testing K-injectivity on a family of acyclic complexes.* Let {lean}`S` be a property of cochain
 complexes in a Grothendieck abelian category such that every nonzero acyclic complex contains a
-nonzero acyclic subcomplex satisfying `S`. If `I` is a complex of injective objects such that every
-`1`-cocycle from a complex satisfying `S` to `I` is a coboundary, then `I` is K-injective. -/
+nonzero acyclic subcomplex satisfying {lean}`S`. If {lean}`I` is a complex of injective objects such
+that every $`1`-cocycle from a complex satisfying {lean}`S` to {lean}`I` is a coboundary, then
+{lean}`I` is K-injective. -/
 theorem isKInjective_of_forall_eq_δ (I : CochainComplex C ℤ) [∀ n, Injective (I.X n)]
     (hI : ∀ N, S N → ∀ z : Cocycle N I 1, ∃ α : Cochain N I 0, δ 0 1 α = z.val) :
     IsKInjective I := by
@@ -377,11 +382,11 @@ open CochainComplex HomComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [IsGrothendieckAbelian.{w} C]
 
-/-- **K-injectivity is tested on a set of small acyclic complexes.** Let `G` be a separator of a
-Grothendieck abelian category `C`. There is a sequence of objects `B j` of `C` such that a complex
-`I` of injective objects is K-injective if and only if every `1`-cocycle to `I` from a bounded
-above acyclic complex whose terms are quotients of objects `B j` is a coboundary, that is, every
-morphism from such a complex to `I[1]` is null-homotopic. -/
+/-- *K-injectivity is tested on a set of small acyclic complexes.* Let {lean}`G` be a separator of a
+Grothendieck abelian category {lean}`C`. There is a sequence of objects $`B(j)` of {lean}`C` such
+that a complex $`I` of injective objects is K-injective if and only if every $`1`-cocycle to $`I`
+from a bounded above acyclic complex whose terms are quotients of objects $`B(j)` is a coboundary,
+that is, every morphism from such a complex to $`I[1]` is null-homotopic. -/
 @[stacks 079L]
 theorem exists_isKInjective_iff {G : C} (hG : IsSeparator G) :
     ∃ B : ℕ → C, ∀ (I : CochainComplex C ℤ) [∀ n, Injective (I.X n)],

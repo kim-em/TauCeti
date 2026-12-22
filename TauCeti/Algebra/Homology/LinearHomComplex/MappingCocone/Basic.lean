@@ -8,23 +8,30 @@ module
 public import TauCeti.Algebra.Homology.LinearHomComplex.Basic
 public import TauCeti.Algebra.Homology.HomotopyCategory.MappingCocone.Basic
 
+set_option doc.verso true
+
 /-!
 # The linear Hom complex into a mapping cocone
 
-For a cochain map `f : X ⟶ Y`, the linear Hom complex from `Z` into `mappingCocone f` is naturally
-isomorphic to the mapping cocone of postcomposition by `f`. A degree-`n` cochain corresponds to its
-composites with `mappingCocone.fst f` and `mappingCocone.snd f`; no sign is needed for Mathlib's
-differentials. Thus the first coordinate of a cochain map `Z ⟶ mappingCocone f` is a cochain map
-`Z ⟶ X`, and minus its second coordinate is a null-homotopy of the composite `Z ⟶ X ⟶ Y`.
+For a cochain map $`f : X \longrightarrow Y`, the linear Hom complex from $`Z` into
+$`\operatorname{mappingCocone}(f)` is naturally isomorphic to the mapping cocone of postcomposition
+by $`f`. A degree-$`n` cochain corresponds to its composites with
+{name}`CochainComplex.mappingCocone.fst` of $`f` and {name}`CochainComplex.mappingCocone.snd` of
+$`f`; no sign is needed for Mathlib's differentials. Thus the first coordinate of a cochain map
+$`Z \longrightarrow \operatorname{mappingCocone}(f)` is a cochain map $`Z \longrightarrow X`, and
+minus its second coordinate is a null-homotopy of the composite
+$`Z \longrightarrow X \longrightarrow Y`.
 
-This is the counterpart for mapping cocones of `TauCeti.linearHomComplexMappingConeIso`. The Hom
-complex out of a mapping cocone is treated in
-`TauCeti.Algebra.Homology.LinearHomComplex.MappingCocone.Precomp`.
+This is the counterpart for mapping cocones of
+{name (scope := "TauCeti.Algebra.Homology.LinearHomComplex.MappingCone")}`TauCeti.linearHomComplexMappingConeIso`.
+The Hom complex out of a mapping cocone is treated in
+{module -checked}`TauCeti.Algebra.Homology.LinearHomComplex.MappingCocone.Precomp`.
 
 ## References
 
-* Joël Riou's `mappingCocone.liftCochain` and `mappingCocone.δ_liftCochain` in
-  `Mathlib/Algebra/Homology/HomotopyCategory/MappingCocone.lean`.
+* Joël Riou's {name (full := CochainComplex.mappingCocone.liftCochain)}`mappingCocone.liftCochain`
+  and {name (full := CochainComplex.mappingCocone.δ_liftCochain)}`mappingCocone.δ_liftCochain` in
+  {module}`Mathlib.Algebra.Homology.HomotopyCategory.MappingCocone`.
 -/
 
 public section
@@ -68,7 +75,7 @@ private def homCoconeEquiv (n m : ℤ) (hm : n + -1 = m) :
       mappingCocone.liftCochain_comp_snd, Cochain.smul_comp, map_smul, RingHom.id_apply]
 
 /-- The Hom complex into a mapping cocone is the mapping cocone of postcomposition. The direction
-of this isomorphism assembles a pair of cochains using `mappingCocone.liftCochain`. -/
+of this isomorphism assembles a pair of cochains using {name}`mappingCocone.liftCochain`. -/
 def linearHomComplexMappingCoconeIso :
     mappingCocone (linearHomComplexPostcomp R Z f) ≅ linearHomComplex R Z (mappingCocone f) :=
   HomologicalComplex.Hom.isoOfComponents
@@ -118,7 +125,7 @@ lemma linearHomComplexMappingCoconeIso_inv_f_apply (n : ℤ) (z : Cochain Z (map
           (z.comp (mappingCocone.snd f) rfl) :=
   (rfl)
 
-/-- The first coordinate of the comparison is postcomposition with the projection to `X`. -/
+/-- The first coordinate of the comparison is postcomposition with the projection to {name}`X`. -/
 @[reassoc (attr := simp)]
 lemma linearHomComplexMappingCoconeIso_hom_fst :
     (linearHomComplexMappingCoconeIso R f Z).hom ≫
@@ -129,8 +136,8 @@ lemma linearHomComplexMappingCoconeIso_hom_fst :
     linearHomComplexMappingCoconeIso_hom_f_apply, linearHomComplexPostcomp_f_apply,
     mappingCocone.liftCochain_comp_fst]
 
-/-- The second coordinate of the comparison is postcomposition with the degree `-1` projection
-to `Y`. -/
+/-- The second coordinate of the comparison is postcomposition with the degree $`-1` projection
+to {lean}`Y`. -/
 lemma linearHomComplexMappingCoconeIso_hom_f_comp_snd (n m : ℤ) (hm : n + -1 = m)
     (z : (mappingCocone (linearHomComplexPostcomp R Z f)).X n) :
     Cochain.comp (dsimp% only [linearHomComplex_X]
@@ -140,7 +147,7 @@ lemma linearHomComplexMappingCoconeIso_hom_f_comp_snd (n m : ℤ) (hm : n + -1 =
   rw [linearHomComplexMappingCoconeIso_hom_f_apply, mappingCocone.liftCochain_comp_snd]
 
 /-- For a cochain map into the mapping cocone, the second coordinate is the negative of the standard
-null-homotopy of its composite with `mappingCocone.fst f ≫ f`. -/
+null-homotopy of its composite with {lean}`mappingCocone.fst f ≫ f`. -/
 lemma linearHomComplexMappingCoconeIso_inv_f_snd_ofHom (g : Z ⟶ mappingCocone f) :
     dsimp% only [linearHomComplex_X]
       (((mappingCocone.snd (linearHomComplexPostcomp R Z f)).v 0 (-1) (by omega)).hom
@@ -154,7 +161,8 @@ lemma linearHomComplexMappingCoconeIso_inv_f_snd_ofHom (g : Z ⟶ mappingCocone 
   -- Only the identity of the degree-zero term of the Hom complex is left to apply to `g`.
   rfl
 
-/-- On the `Hom(Z, X)` summand, the comparison is postcomposition with the degree-zero inclusion. -/
+/-- On the $`\operatorname{Hom}(Z, X)` summand, the comparison is postcomposition with the
+degree-zero inclusion. -/
 lemma linearHomComplexMappingCoconeIso_hom_f_inl (n : ℤ) (a : Cochain Z X n) :
     (dsimp% only [linearHomComplex_X]
       ((linearHomComplexMappingCoconeIso R f Z).hom.f n).hom
@@ -164,8 +172,8 @@ lemma linearHomComplexMappingCoconeIso_hom_f_inl (n : ℤ) (a : Cochain Z X n) :
   apply (mappingCocone.ext_cochain_to_iff f n (n + -1) rfl).2
   constructor <;> simp
 
-/-- On the shifted `Hom(Z, Y)` summand, the comparison is postcomposition with the degree-one
-inclusion. -/
+/-- On the shifted $`\operatorname{Hom}(Z, Y)` summand, the comparison is postcomposition with the
+degree-one inclusion. -/
 lemma linearHomComplexMappingCoconeIso_hom_f_inr (n m : ℤ) (hm : m + 1 = n) (b : Cochain Z Y m) :
     (dsimp% only [linearHomComplex_X]
       ((linearHomComplexMappingCoconeIso R f Z).hom.f n).hom

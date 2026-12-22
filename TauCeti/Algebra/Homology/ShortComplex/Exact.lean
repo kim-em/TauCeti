@@ -6,32 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Homology.ShortComplex.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exactness under composition with epimorphisms and monomorphisms
 
-A short complex `X ⟶ Y ⟶ Z` stays exact, and reflects exactness, when its first map is
-precomposed with an epimorphism (`CategoryTheory.ShortComplex.exact_mk_epi_comp_iff`) or its second
-map is postcomposed with a monomorphism (`CategoryTheory.ShortComplex.exact_mk_comp_mono_iff`).
-Both are the case of `CategoryTheory.ShortComplex.exact_iff_of_epi_of_isIso_of_mono` in which the
-middle component is the identity.
+A short complex $`X \longrightarrow Y \longrightarrow Z` stays exact, and reflects exactness, when
+its first map is precomposed with an epimorphism
+({forward}`CategoryTheory.ShortComplex.exact_mk_epi_comp_iff`) or its second map is postcomposed
+with a monomorphism ({forward}`CategoryTheory.ShortComplex.exact_mk_comp_mono_iff`). Both are the
+case of {name}`CategoryTheory.ShortComplex.exact_iff_of_epi_of_isIso_of_mono` in which the middle
+component is the identity.
 
-Conversely, in a balanced preadditive category with a zero object, if `X ⟶ Y ⟶ Z` is exact with
-an epimorphism `g` as second map, and postcomposing `g` with `h` leaves it exact, then `h` is a
-monomorphism (`CategoryTheory.ShortComplex.Exact.mono_of_exact_comp`). Even without balance, the
-first map of an exact `X ⟶ Y ⟶ Z` lifts to an epimorphism onto any kernel of the second
-(`CategoryTheory.ShortComplex.Exact.epi_lift_of_isLimit`).
+Conversely, in a balanced preadditive category with a zero object, if
+$`X \longrightarrow Y \longrightarrow Z` is exact with an epimorphism $`g` as second map, and
+postcomposing $`g` with $`h` leaves it exact, then $`h` is a monomorphism
+({forward}`CategoryTheory.ShortComplex.Exact.mono_of_exact_comp`). Even without balance, the first
+map of an exact $`X \longrightarrow Y \longrightarrow Z` lifts to an epimorphism onto any kernel of
+the second ({forward}`CategoryTheory.ShortComplex.Exact.epi_lift_of_isLimit`).
 
 ## Main results
 
-* `CategoryTheory.ShortComplex.exact_mk_epi_comp_iff`: `X' ⟶ Y ⟶ Z` with first map `p ≫ f`, for an
-  epimorphism `p`, is exact exactly when `X ⟶ Y ⟶ Z` with first map `f` is.
-* `CategoryTheory.ShortComplex.exact_mk_comp_mono_iff`: `X ⟶ Y ⟶ Z'` with second map `g ≫ m`, for a
-  monomorphism `m`, is exact exactly when `X ⟶ Y ⟶ Z` with second map `g` is.
-* `CategoryTheory.ShortComplex.Exact.mono_of_exact_comp`: if `X ⟶ Y ⟶ Z` is exact with second map
-  an epimorphism `g`, and so is `X ⟶ Y ⟶ Z'` with second map `g ≫ h`, then `h` is a monomorphism.
-* `CategoryTheory.ShortComplex.Exact.epi_lift_of_isLimit`: the lift of the first map of an exact
-  short complex to a kernel of its second map is an epimorphism.
+* {forward}`CategoryTheory.ShortComplex.exact_mk_epi_comp_iff`:
+  $`X' \longrightarrow Y \longrightarrow Z` with first map $`p \gg f`, for an epimorphism $`p`, is
+  exact exactly when $`X \longrightarrow Y \longrightarrow Z` with first map $`f` is.
+* {forward}`CategoryTheory.ShortComplex.exact_mk_comp_mono_iff`:
+  $`X \longrightarrow Y \longrightarrow Z'` with second map $`g \gg m`, for a monomorphism $`m`, is
+  exact exactly when $`X \longrightarrow Y \longrightarrow Z` with second map $`g` is.
+* {forward}`CategoryTheory.ShortComplex.Exact.mono_of_exact_comp`: if
+  $`X \longrightarrow Y \longrightarrow Z` is exact with second map an epimorphism $`g`, and so is
+  $`X \longrightarrow Y \longrightarrow Z'` with second map $`g \gg h`, then $`h` is a monomorphism.
+* {forward}`CategoryTheory.ShortComplex.Exact.epi_lift_of_isLimit`: the lift of the first map of an
+  exact short complex to a kernel of its second map is an epimorphism.
 -/
 
 public section
@@ -67,8 +75,8 @@ section Preadditive
 
 variable [Preadditive C] [HasZeroObject C] {S : ShortComplex C}
 
-/-- If `X ⟶ Y ⟶ Z` is exact, then the lift of its first map to any kernel of its second map is an
-epimorphism. -/
+/-- If $`X \longrightarrow Y \longrightarrow Z` is exact, then the lift of its first map to any
+kernel of its second map is an epimorphism. -/
 theorem Exact.epi_lift_of_isLimit (hS : S.Exact) {kf : KernelFork S.g} (hkf : IsLimit kf) :
     Epi (hkf.lift (KernelFork.ofι S.f S.zero)) := by
   -- the lift is the map `f'` of the left homology data of `S` with cycles `kf`
@@ -78,8 +86,9 @@ theorem Exact.epi_lift_of_isLimit (hS : S.Exact) {kf : KernelFork S.g} (hkf : Is
       simpa using (hS.leftHomologyDataOfIsLimitKernelFork kf hkf).f'_i)
   exact e ▸ hS.epi_f' _
 
-/-- If `X ⟶ Y ⟶ Z` is exact with an epimorphism `g : Y ⟶ Z` as second map, and postcomposing `g`
-with `h : Z ⟶ Z'` leaves it exact, then `h` is a monomorphism. -/
+/-- If $`X \longrightarrow Y \longrightarrow Z` is exact with an epimorphism
+$`g : Y \longrightarrow Z` as second map, and postcomposing {name}`g` with
+$`h : Z \longrightarrow Z'` leaves it exact, then {lean}`h` is a monomorphism. -/
 theorem Exact.mono_of_exact_comp [Balanced C] (hS : S.Exact) [Epi S.g] {Z' : C} (h : S.X₃ ⟶ Z')
     (w : S.f ≫ S.g ≫ h = 0) (hS' : (ShortComplex.mk S.f (S.g ≫ h) w).Exact) : Mono h := by
   -- `h` is the map `g'` of the right homology data of `X ⟶ Y ⟶ Z'` with opcycles `g`

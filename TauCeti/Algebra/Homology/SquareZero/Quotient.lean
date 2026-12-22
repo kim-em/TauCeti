@@ -6,65 +6,77 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.SquareZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotienting a differential module by a null-homotopic regular endomorphism
 
-Let `d` be a square-zero linear endomorphism of a module `M`, and let `N` be a submodule with
-`d N ⊆ N`. Then `d` induces a square-zero endomorphism of `M ⧸ N`, whose homology is written
-`d.quotientHomology hd N hN`.
+Let $`d` be a square-zero linear endomorphism of a module $`M`, and let $`N` be a submodule with
+$`d N \subseteq N`. Then $`d` induces a square-zero endomorphism of $`M / N`, whose homology is
+written {forward}`LinearMap.quotientHomology` of $`d` with respect to $`hd`, $`N` and $`hN`.
 
-Suppose that `v` is an endomorphism of `M` which is null-homotopic modulo `N`,
-`d h + h d ≡ v (mod N)` for an endomorphism `h` with `h N ⊆ N`, and which is regular modulo `N`:
-`v m ∈ N` only for `m ∈ N`. Then passing from `M ⧸ N` to `M ⧸ (N ⊔ range v)` doubles the homology:
+Suppose that $`v` is an endomorphism of $`M` which is null-homotopic modulo $`N`,
+$`d(h) + h(d) \equiv v(\operatorname{mod}(N))` for an endomorphism $`h` with $`h N \subseteq N`, and
+which is regular modulo $`N`: $`v m \in N` only for $`m \in N`. Then passing from $`M / N` to
+$`M / (N + \operatorname{range}(v))` doubles the homology:
 
-`H(M ⧸ (N ⊔ range v)) ≅ H(M ⧸ N) × H(M ⧸ N)`,
+$`H(M / (N \sqcup \operatorname{range}(v))) \cong H(M / N) \times H(M / N)`,
 
-the first factor included by the quotient map and the second by `h`
-(`LinearMap.quotientHomologyProdEquiv`). This is the algebraic step behind the dependence of
-fully blocked grid homology on the grid size, where `v` is multiplication by a grid variable, which
-acts on the chain module freely and is null-homotopic on the simply blocked complex; it replaces
-the long exact sequence of `0 → M ⧸ N → M ⧸ N → M ⧸ (N ⊔ range v) → 0`, whose connecting map is
-surjective because `v` acts by zero on homology.
+the first factor included by the quotient map and the second by $`h`
+({forward}`LinearMap.quotientHomologyProdEquiv`). This is the algebraic step behind the dependence
+of fully blocked grid homology on the grid size, where $`v` is multiplication by a grid variable,
+which acts on the chain module freely and is null-homotopic on the simply blocked complex; it
+replaces the long exact sequence of
+$`0 \to M / N \to M / N \to M / (N \sqcup \operatorname{range}(v)) \to 0`, whose connecting map is
+surjective because $`v` acts by zero on homology.
 
-A surjection `π : N → P` with kernel `range f` for an injective chain map `f : M → N` makes
-`(a, b) ↦ π b` a quasi-isomorphism from `LinearMap.mappingCone d e f` to `P`
-(`LinearMap.mappingConeProjectionHomologyEquiv`). The underlying bijection on homology
-(`LinearMap.homologyMap_comp_snd_bijective`) allows `π` to be semilinear along a ring homomorphism
-`σ : S →+* T`, as for the reduction of coefficients modulo a nonzerodivisor `u` of `S` acting on
-free modules, where `f` is multiplication by `u`. Composing it with the mapping-cone shearing
-isomorphism `LinearMap.mappingConeHomologyEquivOfHomotopy` for a homotopy `e ∘ h + h ∘ d = f₁ - f₂`
-compares the quotients of `(N, e)` by homotopic injective chain maps `f₁, f₂ : M → N`
-(`LinearMap.homologyEquivOfHomotopicInjective`), sending `[π₁ b]` (for `f₁ a + e b = 0`) to
-`[π₂ (h a + b)]`.
+A surjection $`\pi : N \to P` with kernel $`\operatorname{range}(f)` for an injective chain map
+$`f : M \to N` makes $`(a, b) \mapsto \pi b` a quasi-isomorphism from
+{forward}`LinearMap.mappingCone` of $`d`, $`e` and $`f` to $`P`
+({forward}`LinearMap.mappingConeProjectionHomologyEquiv`). The underlying bijection on homology
+({forward}`LinearMap.homologyMap_comp_snd_bijective`) allows $`\pi` to be semilinear along a ring
+homomorphism $`\sigma : S \to_{+*} T`, as for the reduction of coefficients modulo a
+nonzerodivisor $`u` of $`S` acting on free modules, where $`f` is multiplication by $`u`.
+Composing it with the mapping-cone shearing isomorphism
+{name}`LinearMap.mappingConeHomologyEquivOfHomotopy` for a
+homotopy $`e \circ h + h \circ d = f_1 - f_2` compares the quotients of $`(N, e)` by homotopic
+injective chain maps $`f_1, f_2 : M \to N` ({forward}`LinearMap.homologyEquivOfHomotopicInjective`),
+sending $`[\pi_1 b]` (for $`f_1 a + e b = 0`) to $`[\pi_2(h a + b)]`.
 
-If every cycle of `d` lying in `N` is the image under `d` of an element of `N`, the quotient map
-`M → M ⧸ N` is a quasi-isomorphism (`LinearMap.toQuotientHomology_bijective`,
-`LinearMap.quotientHomologyEquivOfAcyclic`): quotienting by an acyclic subcomplex does not change
-the homology.
+If every cycle of $`d` lying in $`N` is the image under $`d` of an element of $`N`, the quotient map
+$`M \to M / N` is a quasi-isomorphism ({forward}`LinearMap.toQuotientHomology_bijective`,
+{forward}`LinearMap.quotientHomologyEquivOfAcyclic`): quotienting by an acyclic subcomplex does not
+change the homology.
 
-The restriction of `d` to such a submodule `N` squares to zero as well
-(`LinearMap.restrict_comp_restrict_eq_zero`), so `N` is a subcomplex with quotient complex
-`M ⧸ N`. If `d` also preserves `N'`, its restriction to `N'` preserves the trace of `N` on `N'`
-(`LinearMap.comap_subtype_le_comap_restrict`), which gives the subquotient complexes `N' ⧸ N`.
+The restriction of $`d` to such a submodule $`N` squares to zero as well
+({forward}`LinearMap.restrict_comp_restrict_eq_zero`), so $`N` is a subcomplex with quotient complex
+$`M / N`. If $`d` also preserves $`N'`, its restriction to $`N'` preserves the trace of $`N` on
+$`N'` ({forward}`LinearMap.comap_subtype_le_comap_restrict`), which gives the subquotient complexes
+$`N' / N`.
 
 ## Main definitions
 
-* `LinearMap.quotientHomology`: the homology of the endomorphism of `M ⧸ N` induced by `d`.
-* `LinearMap.quotientHomologyClass`: the class in it of an element `m` with `d m ∈ N`.
-* `LinearMap.quotientHomologyEquivOfSurjective`: its identification with the homology of `d'`
-  along a surjection with kernel `N`.
-* `LinearMap.quotientHomologyMapOfLE`: the map `H(M ⧸ N) → H(M ⧸ N')` induced by `N ≤ N'`.
-* `LinearMap.toQuotientHomology`: the map `H(M) → H(M ⧸ N)` induced by the quotient map.
-* `LinearMap.quotientHomologyEquivOfAcyclic`: the isomorphism it gives when `N` is acyclic.
-* `LinearMap.quotientHomologyProdEquiv`: `H(M ⧸ N) × H(M ⧸ N) ≃ H(M ⧸ (N ⊔ range v))`.
-* `LinearMap.mappingConeProjectionHomologyEquiv` and `LinearMap.homologyEquivOfHomotopicInjective`:
-  the mapping-cone quotient projection equivalence and resulting homology comparison of quotients
-  by homotopic injective chain maps.
+* {forward}`LinearMap.quotientHomology`: the homology of the endomorphism of $`M / N` induced by
+  $`d`.
+* {forward}`LinearMap.quotientHomologyClass`: the class in it of an element $`m` with $`d m \in N`.
+* {forward}`LinearMap.quotientHomologyEquivOfSurjective`: its identification with the homology of
+  $`d'` along a surjection with kernel $`N`.
+* {forward}`LinearMap.quotientHomologyMapOfLE`: the map $`H(M / N) \to H(M / N')` induced by
+  $`N \le N'`.
+* {forward}`LinearMap.toQuotientHomology`: the map $`H(M) \to H(M / N)` induced by the quotient map.
+* {forward}`LinearMap.quotientHomologyEquivOfAcyclic`: the isomorphism it gives when $`N` is
+  acyclic.
+* {forward}`LinearMap.quotientHomologyProdEquiv`:
+  $`H(M / N) \times H(M / N) \simeq H(M / (N \sqcup \operatorname{range}(v)))`.
+* {forward}`LinearMap.mappingConeProjectionHomologyEquiv` and
+  {forward}`LinearMap.homologyEquivOfHomotopicInjective`: the mapping-cone quotient projection
+  equivalence and resulting homology comparison of quotients by homotopic injective chain maps.
 
 ## References
 
-* P. Ozsváth, A. Stipsicz, Z. Szabó, *Grid Homology for Knots and Links*, AMS Mathematical Surveys
+* P. Ozsváth, A. Stipsicz, Z. Szabó, _Grid Homology for Knots and Links_, AMS Mathematical Surveys
   and Monographs 208, 2015, Section 4.6 (Propositions 4.6.13 and 4.6.15).
 -/
 
@@ -75,14 +87,14 @@ namespace Submodule
 variable {S M : Type*} [Ring S] [AddCommGroup M] [Module S M] {d : M →ₗ[S] M}
   {N : Submodule S M} {hN : N ≤ N.comap d}
 
-/-- The class of `m` lies in the kernel of the endomorphism induced on `M ⧸ N` exactly when
-`d m ∈ N`. -/
+/-- The class of {lean}`m` lies in the kernel of the endomorphism induced on $`M / N` exactly when
+{lean}`d m ∈ N`. -/
 theorem mk_mem_ker_mapQ_iff (m : M) :
     (Quotient.mk m : M ⧸ N) ∈ LinearMap.ker (N.mapQ N d hN) ↔ d m ∈ N := by
   rw [LinearMap.mem_ker, mapQ_apply, Quotient.mk_eq_zero]
 
-/-- The class of `m` lies in the image of the endomorphism induced on `M ⧸ N` exactly when `m`
-differs from a value of `d` by an element of `N`. -/
+/-- The class of {lean}`m` lies in the image of the endomorphism induced on $`M / N` exactly when
+{lean}`m` differs from a value of {lean}`d` by an element of {lean}`N`. -/
 theorem mk_mem_range_mapQ_iff (m : M) :
     (Quotient.mk m : M ⧸ N) ∈ LinearMap.range (N.mapQ N d hN) ↔ ∃ w, m - d w ∈ N := by
   constructor
@@ -105,55 +117,57 @@ section Quotient
 
 variable (d : M →ₗ[S] M) (hd : d ∘ₗ d = 0)
 
-/-- The endomorphism of `M ⧸ N` induced by a square-zero endomorphism `d` with `d N ⊆ N` squares to
-zero. -/
+/-- The endomorphism of $`M / N` induced by a square-zero endomorphism {lean}`d` with
+$`d N \subseteq N` squares to zero. -/
 theorem mapQ_comp_mapQ_eq_zero (hd : d ∘ₗ d = 0) (N : Submodule S M) (hN : N ≤ N.comap d) :
     N.mapQ N d hN ∘ₗ N.mapQ N d hN = 0 := by
   ext m
   simpa using congr(Submodule.Quotient.mk (p := N) ($hd m))
 
-/-- The restriction of a square-zero endomorphism `d` to a submodule `N` with `d N ⊆ N` squares to
-zero. -/
+/-- The restriction of a square-zero endomorphism {lean}`d` to a submodule {lean}`N` with
+$`d N \subseteq N` squares to zero. -/
 theorem restrict_comp_restrict_eq_zero (hd : d ∘ₗ d = 0) (N : Submodule S M)
     (hN : N ≤ N.comap d) : d.restrict hN ∘ₗ d.restrict hN = 0 := by
   ext m
   simpa using congr($hd m)
 
 variable {d} in
-/-- If an endomorphism `d` preserves the submodules `N` and `N'`, its restriction to `N'` preserves
-the trace `N ∩ N'` of `N` on `N'`. -/
+/-- If an endomorphism {lean}`d` preserves the submodules {lean}`N` and {lean}`N'`, its restriction
+to {lean}`N'` preserves the trace $`N \cap N'` of {lean}`N` on {lean}`N'`. -/
 theorem comap_subtype_le_comap_restrict {N N' : Submodule S M} (hN : N ≤ N.comap d)
     (hN' : N' ≤ N'.comap d) : N.comap N'.subtype ≤ (N.comap N'.subtype).comap (d.restrict hN') :=
   fun _ hx ↦ hN hx
 
-/-- The homology of the square-zero endomorphism of `M ⧸ N` induced by `d`, for a submodule `N`
-with `d N ⊆ N`. -/
+/-- The homology of the square-zero endomorphism of $`M / N` induced by {lean}`d`, for a submodule
+{lean}`N` with $`d N \subseteq N`. -/
 abbrev quotientHomology (N : Submodule S M) (hN : N ≤ N.comap d) : Type _ :=
   (N.mapQ N d hN).homology (d.mapQ_comp_mapQ_eq_zero hd N hN)
 
 variable {d} {N : Submodule S M} {hN : N ≤ N.comap d}
 
 variable (hN) in
-/-- The class in `d.quotientHomology hd N hN` of an element `m` with `d m ∈ N`. -/
+/-- The class in {lean}`d.quotientHomology hd N hN` of an element {lean}`m` with {lean}`d m ∈ N`. -/
 noncomputable def quotientHomologyClass (m : M) (hm : d m ∈ N) : d.quotientHomology hd N hN :=
   Submodule.Quotient.mk ⟨Submodule.Quotient.mk m, (Submodule.mk_mem_ker_mapQ_iff m).mpr hm⟩
 
-/-- The class of `m` is the class of the cycle `Submodule.Quotient.mk m` of `M ⧸ N`. -/
+/-- The class of {lean}`m` is the class of the cycle {lean}`(Submodule.Quotient.mk m : M ⧸ N)` of
+$`M / N`. -/
 @[simp]
 theorem quotientHomologyClass_def (m : M) (hm : d m ∈ N) :
     quotientHomologyClass hd hN m hm =
       Submodule.Quotient.mk ⟨Submodule.Quotient.mk m, (Submodule.mk_mem_ker_mapQ_iff m).mpr hm⟩ :=
   (rfl)
 
-/-- Every class in `d.quotientHomology hd N hN` is the class of some `m` with `d m ∈ N`. -/
+/-- Every class in {lean}`d.quotientHomology hd N hN` is the class of some $`m` with $`d m \in N`.
+-/
 theorem exists_quotientHomologyClass_eq (x : d.quotientHomology hd N hN) :
     ∃ m hm, quotientHomologyClass hd hN m hm = x := by
   obtain ⟨⟨q, hq⟩, rfl⟩ := Submodule.Quotient.mk_surjective _ x
   obtain ⟨m, rfl⟩ := Submodule.Quotient.mk_surjective N q
   exact ⟨m, (Submodule.mk_mem_ker_mapQ_iff m).mp hq, rfl⟩
 
-/-- The class of `m` vanishes exactly when `m` differs from a value of `d` by an element of
-`N`. -/
+/-- The class of {lean}`m` vanishes exactly when {lean}`m` differs from a value of {lean}`d` by an
+element of {lean}`N`. -/
 theorem quotientHomologyClass_eq_zero_iff (m : M) (hm : d m ∈ N) :
     quotientHomologyClass hd hN m hm = 0 ↔ ∃ w, m - d w ∈ N := by
   rw [quotientHomologyClass, Submodule.Quotient.mk_eq_zero, mem_boundariesInKer]
@@ -166,20 +180,20 @@ theorem quotientHomologyClass_add (m m' : M) (hm : d m ∈ N) (hm' : d m' ∈ N)
   (rfl)
 
 variable (hN) in
-/-- The map `H(M) → H(M ⧸ N)` induced by the quotient map `M → M ⧸ N`. -/
+/-- The map $`H(M) \to H(M / N)` induced by the quotient map $`M \to M / N`. -/
 noncomputable def toQuotientHomology : d.homology hd →ₗ[S] d.quotientHomology hd N hN :=
   homologyMap N.mkQ hd (d.mapQ_comp_mapQ_eq_zero hd N hN) (Submodule.mapQ_mkQ N N d).symm
 
-/-- The quotient map sends the class of a cycle `m` to its class modulo `N`. -/
+/-- The quotient map sends the class of a cycle $`m` to its class modulo {lean}`N`. -/
 @[simp]
 theorem toQuotientHomology_mk (z : ker d) :
     toQuotientHomology hd hN (Submodule.Quotient.mk z) =
       quotientHomologyClass hd hN z (by simp [mem_ker.mp z.property]) :=
   homologyMap_mk _ _ _ _ z
 
-/-- **Quotienting by an acyclic subcomplex is a quasi-isomorphism.** If every cycle of `d` lying
-in the `d`-stable submodule `N` is the image under `d` of an element of `N`, the quotient map
-`M → M ⧸ N` induces a bijection on homology. -/
+/-- *Quotienting by an acyclic subcomplex is a quasi-isomorphism.* If every cycle of {lean}`d` lying
+in the {lean}`d`-stable submodule {lean}`N` is the image under {lean}`d` of an element of {lean}`N`,
+the quotient map $`M \to M / N` induces a bijection on homology. -/
 theorem toQuotientHomology_bijective (hN₀ : ∀ x ∈ N, d x = 0 → ∃ y ∈ N, d y = x) :
     Function.Bijective (toQuotientHomology hd hN) := by
   refine ⟨(homologyMap_injective_iff _ _ _ _).mpr fun m hm hmN ↦ ?_,
@@ -196,14 +210,15 @@ theorem toQuotientHomology_bijective (hN₀ : ∀ x ∈ N, d x = 0 → ∃ y ∈
     simp [(Submodule.Quotient.mk_eq_zero N).mpr hyN]
 
 variable (hN) in
-/-- The isomorphism `H(M) ≃ H(M ⧸ N)` induced by the quotient map, for a submodule `N` on which
-every cycle is a boundary. -/
+/-- The isomorphism $`H(M) \simeq H(M / N)` induced by the quotient map, for a submodule {lean}`N`
+on which every cycle is a boundary. -/
 noncomputable def quotientHomologyEquivOfAcyclic
     (hN₀ : ∀ x ∈ N, d x = 0 → ∃ y ∈ N, d y = x) :
     d.homology hd ≃ₗ[S] d.quotientHomology hd N hN :=
   LinearEquiv.ofBijective _ (toQuotientHomology_bijective hd hN₀)
 
-/-- `quotientHomologyEquivOfAcyclic` sends the class of a cycle `m` to its class modulo `N`. -/
+/-- {name}`quotientHomologyEquivOfAcyclic` sends the class of a cycle $`m` to its class modulo
+{lean}`N`. -/
 @[simp]
 theorem quotientHomologyEquivOfAcyclic_mk (hN₀ : ∀ x ∈ N, d x = 0 → ∃ y ∈ N, d y = x)
     (z : ker d) :
@@ -218,8 +233,8 @@ section Transfer
 variable {M' : Type*} [AddCommGroup M'] [Module S M'] {d : M →ₗ[S] M} (hd : d ∘ₗ d = 0)
   {N : Submodule S M} (hN : N ≤ N.comap d) {d' : M' →ₗ[S] M'} (hd' : d' ∘ₗ d' = 0)
 
-/-- If `π : M → M'` is surjective with kernel `N` and `π ∘ d = d' ∘ π`, then the homology of `d`
-modulo `N` is the homology of `d'`. -/
+/-- If $`\pi : M \to M'` is surjective with kernel {lean}`N` and $`\pi \circ d = d' \circ \pi`, then
+the homology of {lean}`d` modulo {lean}`N` is the homology of {lean}`d'`. -/
 noncomputable def quotientHomologyEquivOfSurjective (π : M →ₗ[S] M') (hπ : Function.Surjective π)
     (hker : ker π = N) (hπd : π ∘ₗ d = d' ∘ₗ π) :
     d.quotientHomology hd N hN ≃ₗ[S] d'.homology hd' :=
@@ -229,7 +244,7 @@ noncomputable def quotientHomologyEquivOfSurjective (π : M →ₗ[S] M') (hπ :
       ext m
       exact congr($hπd m))
 
-/-- The identification along `π` sends the class of `m` to the class of `π m`. -/
+/-- The identification along {lean}`π` sends the class of {lean}`m` to the class of {lean}`π m`. -/
 @[simp]
 theorem quotientHomologyEquivOfSurjective_mk (π : M →ₗ[S] M') (hπ : Function.Surjective π)
     (hker : ker π = N) (hπd : π ∘ₗ d = d' ∘ₗ π) (m : M) (hm : d m ∈ N) :
@@ -248,14 +263,15 @@ section OfLE
 variable {d : M →ₗ[S] M} (hd : d ∘ₗ d = 0) {N N' : Submodule S M} (hN : N ≤ N.comap d)
   (hN' : N' ≤ N'.comap d) (hNN' : N ≤ N')
 
-/-- The map `H(M ⧸ N) → H(M ⧸ N')` induced by the quotient map `M ⧸ N → M ⧸ N'`, for `d`-stable
-submodules `N ≤ N'`. -/
+/-- The map $`H(M / N) \to H(M / N')` induced by the quotient map $`M / N \to M / N'`, for
+{lean}`d`-stable submodules $`N \le N'`. -/
 noncomputable def quotientHomologyMapOfLE :
     d.quotientHomology hd N hN →ₗ[S] d.quotientHomology hd N' hN' :=
   homologyMap (N.mapQ N' LinearMap.id hNN') (d.mapQ_comp_mapQ_eq_zero hd N hN)
     (d.mapQ_comp_mapQ_eq_zero hd N' hN') (Submodule.linearMap_qext _ rfl)
 
-/-- The map induced by `N ≤ N'` sends the class of `m` modulo `N` to its class modulo `N'`. -/
+/-- The map induced by $`N \le N'` sends the class of {lean}`m` modulo {lean}`N` to its class modulo
+{lean}`N'`. -/
 @[simp]
 theorem quotientHomologyMapOfLE_mk (m : M) (hm : d m ∈ N) :
     quotientHomologyMapOfLE hd hN hN' hNN'
@@ -265,8 +281,9 @@ theorem quotientHomologyMapOfLE_mk (m : M) (hm : d m ∈ N) :
         ⟨Submodule.Quotient.mk m, (Submodule.mk_mem_ker_mapQ_iff m).mpr (hNN' hm)⟩ :=
   homologyMap_mk _ _ _ _ _
 
-/-- `quotientHomologyMapOfLE_mk` stated with `quotientHomologyClass`, for rewriting; `simp` unfolds
-`quotientHomologyClass` and uses `quotientHomologyMapOfLE_mk` instead. -/
+/-- {name}`quotientHomologyMapOfLE_mk` stated with {name}`quotientHomologyClass`, for rewriting;
+{tactic}`simp` unfolds {name}`quotientHomologyClass` and uses {name}`quotientHomologyMapOfLE_mk`
+instead. -/
 theorem quotientHomologyMapOfLE_quotientHomologyClass (m : M) (hm : d m ∈ N) :
     quotientHomologyMapOfLE hd hN hN' hNN' (quotientHomologyClass hd hN m hm) =
       quotientHomologyClass hd hN' m (hNN' hm) :=
@@ -282,15 +299,17 @@ variable {d : M →ₗ[S] M} (hd : d ∘ₗ d = 0) {h v : M →ₗ[S] M} {N N' :
   (hreg : ∀ m, v m ∈ N → m ∈ N) (hhom : ∀ m, d (h m) + h (d m) - v m ∈ N)
 
 include hhom hh hNN' hvN' in
-/-- If `d m ∈ N` then `d (h m) ∈ N'`, for a homotopy `h` from `v` to zero modulo `N` with
-`v m ∈ N'` for every `m`: modulo `N`, `d (h m) = v m - h (d m)`. -/
+/-- If {lean}`d m ∈ N` then {lean}`d (h m) ∈ N'`, for a homotopy {lean}`h` from {lean}`v` to zero
+modulo {lean}`N` with {lean}`v m ∈ N'` for every {lean}`m`: modulo {lean}`N`,
+{lean}`d (h m) = v m - h (d m)`. -/
 theorem map_map_mem_of_homotopy {m : M} (hm : d m ∈ N) : d (h m) ∈ N' := by
   have : d (h m) = (d (h m) + h (d m) - v m) - h (d m) + v m := by abel
   rw [this]
   exact N'.add_mem (N'.sub_mem (hNN' (hhom m)) (hNN' (hh _ hm))) (hvN' m)
 
 include hhom hh hNN' hvN' in
-/-- If `b` is a boundary modulo `N`, then `h b` is a boundary modulo `N'`. -/
+/-- If {lean}`b` is a boundary modulo {lean}`N`, then {lean}`h b` is a boundary modulo {lean}`N'`.
+-/
 private theorem h_boundary {b w : M} (hbw : b - d w ∈ N) : h b - d (-h w) ∈ N' := by
   have : h b - d (-h w) = (d (h w) + h (d w) - v w) + v w + h (b - d w) := by
     simp only [map_neg, map_sub]
@@ -299,8 +318,8 @@ private theorem h_boundary {b w : M} (hbw : b - d w ∈ N) : h b - d (-h w) ∈ 
   exact N'.add_mem (N'.add_mem (hNN' (hhom w)) (hvN' w)) (hNN' (hh _ hbw))
 
 include hd hN hN'N hh hreg hhom in
-/-- If `a + h b` is a boundary modulo `N'` for cycles `a` and `b` modulo `N`, then `b` is a
-boundary modulo `N`. -/
+/-- If {lean}`a + h b` is a boundary modulo {lean}`N'` for cycles {lean}`a` and {lean}`b` modulo
+{lean}`N`, then {lean}`b` is a boundary modulo {lean}`N`. -/
 private theorem boundary_of_add_h {a b w : M} (ha : d a ∈ N) (hb : d b ∈ N)
     (habw : a + h b - d w ∈ N') : ∃ u, b - d u ∈ N := by
   obtain ⟨u, hu⟩ := hN'N _ habw
@@ -315,7 +334,8 @@ private theorem boundary_of_add_h {a b w : M} (ha : d a ∈ N) (hb : d b ∈ N)
     (hdd ▸ N.zero_mem)) (commutator_mem_of_homotopy hd hN hhom u)
 
 include hd hN hN'N hh hreg hhom in
-/-- A cycle modulo `N` which is a boundary modulo `N'` is a boundary modulo `N`. -/
+/-- A cycle modulo {lean}`N` which is a boundary modulo {lean}`N'` is a boundary modulo {lean}`N`.
+-/
 private theorem boundary_of_boundary {a w : M} (ha : d a ∈ N) (haw : a - d w ∈ N') :
     ∃ w', a - d w' ∈ N := by
   obtain ⟨u, hu⟩ := hN'N _ haw
@@ -334,7 +354,8 @@ private theorem boundary_of_boundary {a w : M} (ha : d a ∈ N) (haw : a - d w �
   exact N.add_mem (N.sub_mem hu (hhom u)) (hh _ hdu)
 
 include hd hN hN'N hh hreg hhom in
-/-- A cycle `c` modulo `N'` is `(c - h u) + h u` for cycles `c - h u` and `u` modulo `N`. -/
+/-- A cycle {lean}`c` modulo {lean}`N'` is $`(c - h(u)) + h(u)` for cycles $`c - h(u)` and $`u`
+modulo {lean}`N`. -/
 private theorem exists_eq_add_h {c : M} (hc : d c ∈ N') :
     ∃ u, d u ∈ N ∧ d (c - h u) ∈ N := by
   obtain ⟨u, hu⟩ := hN'N _ hc
@@ -353,7 +374,7 @@ private theorem exists_eq_add_h {c : M} (hc : d c ∈ N') :
   exact N.add_mem (N.sub_mem hu (hhom u)) (hh _ hdu)
 
 include hvN' hhom hh in
-/-- The map `H(M ⧸ N) → H(M ⧸ N')` induced by `h`. -/
+/-- The map $`H(M / N) \to H(M / N')` induced by {lean}`h`. -/
 private noncomputable def hHomology :
     d.quotientHomology hd N hN →ₗ[S] d.quotientHomology hd N' hN' :=
   Submodule.mapQ _ _ ((N.mapQ N' h fun m hm => hNN' (hh m hm)).restrict fun q hq => by
@@ -402,11 +423,12 @@ private theorem bijective_coprod_quotientHomologyMapOfLE_hHomology :
     exact sub_add_cancel c (h u)
 
 include hN'N hreg in
-/-- **Quotienting by a null-homotopic regular endomorphism doubles the homology.** Let `v` be
-regular modulo `N` (`v m ∈ N → m ∈ N`), and satisfy `d h + h d ≡ v` modulo `N` for an
-endomorphism `h` with `h N ⊆ N`, and let `N' = N ⊔ range v`, given by `N ≤ N'`, `range v ≤ N'` and
-`N' ≤ N ⊔ range v`. Then `H(M ⧸ N) × H(M ⧸ N) ≃ H(M ⧸ N')`, the class of `(a, b)` going to the
-class of `a + h b`. -/
+/-- *Quotienting by a null-homotopic regular endomorphism doubles the homology.* Let {lean}`v` be
+regular modulo {lean}`N` ($`v m \in N \to m \in N`), and satisfy $`d h + h d \equiv v` modulo
+{lean}`N` for an endomorphism {lean}`h` with $`h N \subseteq N`, and let {lean}`N' = N ⊔ range v`,
+given by $`N \le N'`, {lean}`range v ≤ N'` and {lean}`N' ≤ N ⊔ range v`. Then
+$`H(M / N) \times H(M / N) \simeq H(M / N')`, the class of $`(a, b)` going to the class of
+$`a + h(b)`. -/
 noncomputable def quotientHomologyProdEquiv :
     (d.quotientHomology hd N hN × d.quotientHomology hd N hN) ≃ₗ[S]
       d.quotientHomology hd N' hN' :=
@@ -414,8 +436,8 @@ noncomputable def quotientHomologyProdEquiv :
     (bijective_coprod_quotientHomologyMapOfLE_hHomology hd hN hN' hNN' hvN' hN'N hh hreg hhom)
 
 include hN'N hreg in
-/-- The splitting sends the classes of cycles `a` and `b` modulo `N` to the class of `a + h b`
-modulo `N'`. -/
+/-- The splitting sends the classes of cycles {lean}`a` and {lean}`b` modulo {lean}`N` to the class
+of {lean}`a + h b` modulo {lean}`N'`. -/
 @[simp]
 theorem quotientHomologyProdEquiv_mk (a b : M) (ha : d a ∈ N) (hb : d b ∈ N) :
     quotientHomologyProdEquiv hd hN hN' hNN' hvN' hN'N hh hreg hhom
@@ -444,8 +466,8 @@ variable {N T P : Type*} [AddCommGroup N] [Module S N] [Ring T] [AddCommGroup P]
   (hπe : π ∘ₛₗ e = q ∘ₛₗ π)
 
 include he hf hinj in
-/-- If `f` is injective with `f ∘ d = e ∘ f` and `e ∘ e = 0`, any `(a, b)` with `f a + e b = 0`
-has `d a = 0` and so is a cycle of `mappingCone d e f`. -/
+/-- If {lean}`f` is injective with $`f \circ d = e \circ f` and $`e \circ e = 0`, any $`(a, b)` with
+{lean}`f a + e b = 0` has {lean}`d a = 0` and so is a cycle of {lean}`mappingCone d e f`. -/
 theorem mem_ker_mappingCone_of_add_eq_zero {a : M} {b : N} (hab : f a + e b = 0) :
     (a, b) ∈ ker (mappingCone d e f) := by
   have hda : d a = 0 := hinj <| by
@@ -454,18 +476,19 @@ theorem mem_ker_mappingCone_of_add_eq_zero {a : M} {b : N} (hab : f a + e b = 0)
   simp [mem_ker, hda, hab]
 
 include hexact hπe in
-/-- `(a, b) ↦ π b` intertwines `mappingCone d e f` with `q` when `Exact f π` and `π ∘ e = q ∘ π`.
-The map `π` may be semilinear, for instance a change of coefficients along a ring homomorphism. -/
+/-- $`(a, b) \mapsto \pi b` intertwines {lean}`mappingCone d e f` with {lean}`q` when
+{lean}`Function.Exact f π` and $`\pi \circ e = q \circ \pi`. The map {lean}`π` may be semilinear,
+for instance a change of coefficients along a ring homomorphism. -/
 theorem comp_snd_comp_mappingCone :
     (π ∘ₛₗ snd S M N) ∘ₛₗ mappingCone d e f = q ∘ₛₗ (π ∘ₛₗ snd S M N) :=
   LinearMap.ext fun ⟨a, b⟩ => by
     simp [comp_apply, (hexact (f a)).mpr ⟨a, rfl⟩, (congr($hπe b) : π (e b) = q (π b))]
 
 include hinj hπ in
-/-- **The mapping cone of an injective chain map computes the homology of its cokernel.** When
-`0 → M --f--> N --π--> P → 0` is short exact on chains, with `π` possibly semilinear,
-`(a, b) ↦ π b` induces a bijection from the homology of `mappingCone d e f` onto the homology of
-`q`. -/
+/-- *The mapping cone of an injective chain map computes the homology of its cokernel.* When
+$`0 \to M --f-\to N --\pi-\to P \to 0` is short exact on chains, with {lean}`π` possibly semilinear,
+$`(a, b) \mapsto \pi b` induces a bijection from the homology of {lean}`mappingCone d e f` onto the
+homology of {lean}`q`. -/
 theorem homologyMap_comp_snd_bijective :
     Function.Bijective (homologyMap (π ∘ₛₗ snd S M N)
       (mappingCone_comp_self f hd he hf) hq (comp_snd_comp_mappingCone hexact hπe)) := by
@@ -496,13 +519,15 @@ variable {N P : Type*} [AddCommGroup N] [Module S N] [AddCommGroup P] [Module S 
   {π : N →ₗ[S] P} (hπ : Function.Surjective π) (hexact : Function.Exact f π)
   (hπe : π ∘ₗ e = q ∘ₗ π)
 
-/-- When `0 → M --f--> N --π--> P → 0` is short exact on chains, `(a, b) ↦ π b` induces an
-isomorphism from the homology of `mappingCone d e f` onto the homology of `q`. -/
+/-- When $`0 \to M --f-\to N --\pi-\to P \to 0` is short exact on chains, $`(a, b) \mapsto \pi b`
+induces an isomorphism from the homology of {lean}`mappingCone d e f` onto the homology of
+{lean}`q`. -/
 noncomputable def mappingConeProjectionHomologyEquiv :
     (mappingCone d e f).homology (mappingCone_comp_self f hd he hf) ≃ₗ[S] q.homology hq :=
   LinearEquiv.ofBijective _ (homologyMap_comp_snd_bijective hd he hq hf hinj hπ hexact hπe)
 
-/-- `mappingConeProjectionHomologyEquiv` sends the class of `(a, b)` to the class of `π b`. -/
+/-- {name}`mappingConeProjectionHomologyEquiv` sends the class of $`(a, b)` to the class of
+$`\pi b`. -/
 @[simp]
 theorem mappingConeProjectionHomologyEquiv_mk (z : ker (mappingCone d e f)) :
     mappingConeProjectionHomologyEquiv hd he hq hf hinj hπ hexact hπe (Submodule.Quotient.mk z) =
@@ -511,8 +536,8 @@ theorem mappingConeProjectionHomologyEquiv_mk (z : ker (mappingCone d e f)) :
   (LinearEquiv.ofBijective_apply _ _).trans <| (homologyMap_mk _ _ _ _ z).trans <|
     congrArg Submodule.Quotient.mk (Subtype.ext (by simp only [comp_apply, snd_apply]))
 
-/-- If `f a + e b = 0`, the inverse of `mappingConeProjectionHomologyEquiv` lifts the cycle class of
-`π b` to the mapping-cone cycle class of `(a, b)`. -/
+/-- If {lean}`f a + e b = 0`, the inverse of {name}`mappingConeProjectionHomologyEquiv` lifts the
+cycle class of {lean}`π b` to the mapping-cone cycle class of $`(a, b)`. -/
 theorem mappingConeProjectionHomologyEquiv_symm_mk {a : M} {b : N} (hab : f a + e b = 0)
     (hz : π b ∈ ker q) :
     (mappingConeProjectionHomologyEquiv hd he hq hf hinj hπ hexact hπe).symm
@@ -536,17 +561,19 @@ variable {N P₁ P₂ : Type*} [AddCommGroup N] [Module S N]
   (hexact₁ : Function.Exact f₁ π₁) (hexact₂ : Function.Exact f₂ π₂)
   (hπ₁e : π₁ ∘ₗ e = q₁ ∘ₗ π₁) (hπ₂e : π₂ ∘ₗ e = q₂ ∘ₗ π₂)
 
-/-- **Two quotients of a differential module by chain-homotopic injective maps have isomorphic
-homology.** Given injective chain maps `f₁, f₂ : M → N` with `e ∘ h + h ∘ d = f₁ - f₂` and
-surjections `π₁ : N → P₁`, `π₂ : N → P₂` with kernels `range f₁` and `range f₂`, gives an explicit
-linear equivalence between the homologies of `q₁` and `q₂`. -/
+/-- *Two quotients of a differential module by chain-homotopic injective maps have isomorphic
+homology.* Given injective chain maps $`f_1, f_2 : M \to N` with
+$`e \circ h + h \circ d = f_1 - f_2` and surjections $`\pi_1 : N \to P_1`, $`\pi_2 : N \to P_2` with
+kernels {lean}`range f₁` and {lean}`range f₂`, gives an explicit linear equivalence between the
+homologies of {lean}`q₁` and {lean}`q₂`. -/
 noncomputable def homologyEquivOfHomotopicInjective : q₁.homology hq₁ ≃ₗ[S] q₂.homology hq₂ :=
   (mappingConeProjectionHomologyEquiv hd he hq₁ hf₁ hinj₁ hπ₁ hexact₁ hπ₁e).symm.trans <|
     (mappingConeHomologyEquivOfHomotopy hd he hf₁ hf₂ hhom).trans
       (mappingConeProjectionHomologyEquiv hd he hq₂ hf₂ hinj₂ hπ₂ hexact₂ hπ₂e)
 
 include he hf₁ hinj₁ hhom hexact₂ hπ₂e in
-/-- If `f₁ a + e b = 0` and `e ∘ h + h ∘ d = f₁ - f₂`, then `π₂ (h a + b)` is a cycle of `q₂`. -/
+/-- If {lean}`f₁ a + e b = 0` and $`e \circ h + h \circ d = f_1 - f_2`, then {lean}`π₂ (h a + b)` is
+a cycle of {lean}`q₂`. -/
 theorem map_add_mem_ker_of_homotopy {a : M} {b : N} (hab : f₁ a + e b = 0) :
     π₂ (h a + b) ∈ ker q₂ := by
   simpa only [comp_apply, snd_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.skewProd_apply,
@@ -555,8 +582,8 @@ theorem map_add_mem_ker_of_homotopy {a : M} {b : N} (hab : f₁ a + e b = 0) :
       (map_mem_ker_of_comp_eq _ (refl_skewProd_refl_comp_mappingCone hhom)
         (mem_ker_mappingCone_of_add_eq_zero he hf₁ hinj₁ hab))
 
-/-- If `f₁ a + e b = 0`, then `homologyEquivOfHomotopicInjective` sends the homology class of `π₁ b`
-to the homology class of `π₂ (h a + b)`. -/
+/-- If {lean}`f₁ a + e b = 0`, then {name}`homologyEquivOfHomotopicInjective` sends the homology
+class of {lean}`π₁ b` to the homology class of {lean}`π₂ (h a + b)`. -/
 theorem homologyEquivOfHomotopicInjective_mk {a : M} {b : N} (hab : f₁ a + e b = 0)
     (hz₁ : π₁ b ∈ ker q₁) :
     homologyEquivOfHomotopicInjective hd he hq₁ hq₂ hf₁ hf₂ hinj₁ hinj₂ hhom

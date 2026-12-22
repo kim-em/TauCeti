@@ -10,24 +10,30 @@ public import TauCeti.Algebra.Lie.BaseChange.Hom
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.RingTheory.Flat.Basic
 import TauCeti.Algebra.Lie.Submodule.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension of scalars of a Lie subalgebra
 
-For a Lie subalgebra `H` of a Lie algebra `L` over `R` and an `R`-algebra `A`, the extension of
-scalars `H.baseChange A` is the Lie subalgebra of `A ⊗[R] L` over `A` spanned by the tensors
-`1 ⊗ h`, `h ∈ H`: the image of `A ⊗[R] H` under the extended inclusion `LieHom.baseChange`. Its
-underlying submodule is Mathlib's `Submodule.baseChange`. It is nilpotent when `H` is, and over
-fields it has the same dimension as `H`.
+For a Lie subalgebra $`H` of a Lie algebra $`L` over $`R` and an $`R`-algebra $`A`, the extension of
+scalars {forward}`LieSubalgebra.baseChange` of $`H` to $`A` is the Lie subalgebra of
+$`A \otimes_{R} L` over $`A` spanned by the tensors $`1 \otimes h`, $`h \in H`: the image of
+$`A \otimes_{R} H` under the extended inclusion {name}`LieHom.baseChange`. Its underlying submodule
+is Mathlib's {name}`Submodule.baseChange`. It is nilpotent when $`H` is, and over fields it has the
+same dimension as $`H`.
 
 ## Main definitions
 
-* `LieSubalgebra.baseChange`: the extension of scalars of a Lie subalgebra.
+* {forward}`LieSubalgebra.baseChange`: the extension of scalars of a Lie subalgebra.
 
 ## Main results
 
-* `LieSubalgebra.toSubmodule_baseChange`: its underlying submodule is `Submodule.baseChange`.
-* `LieSubalgebra.finrank_baseChange`: over fields, extension of scalars preserves dimension.
+* {forward}`LieSubalgebra.toSubmodule_baseChange`: its underlying submodule is
+  {name}`Submodule.baseChange`.
+* {forward}`LieSubalgebra.finrank_baseChange`: over fields, extension of scalars preserves
+  dimension.
 -/
 
 public section
@@ -41,13 +47,14 @@ section CommRing
 variable {R L : Type*} (A : Type*) [CommRing R] [CommRing A] [Algebra R A] [LieRing L]
   [LieAlgebra R L] (H : LieSubalgebra R L)
 
-/-- The extension of scalars `A ⊗ H` of a Lie subalgebra `H` of `L`, as a Lie subalgebra of
-`A ⊗[R] L` over `A`: the image of `A ⊗[R] H`, the `A`-span of the tensors `1 ⊗ h` for `h ∈ H`. -/
+/-- The extension of scalars $`A \otimes H` of a Lie subalgebra {lean}`H` of {lean}`L`, as a Lie
+subalgebra of $`A \otimes_{R} L` over {lean}`A`: the image of $`A \otimes_{R} H`, the {lean}`A`-span
+of the tensors $`1 \otimes h` for $`h \in H`. -/
 def baseChange : LieSubalgebra A (A ⊗[R] L) :=
   (H.incl.baseChange A).range
 
-/-- The underlying submodule of `H.baseChange A` is the extension of scalars
-`Submodule.baseChange` of the underlying submodule of `H`. -/
+/-- The underlying submodule of {lean}`H.baseChange A` is the extension of scalars
+{name}`Submodule.baseChange` of the underlying submodule of {lean}`H`. -/
 @[simp]
 theorem toSubmodule_baseChange : (H.baseChange A).toSubmodule = H.toSubmodule.baseChange A := by
   rw [baseChange, LieHom.range_toSubmodule, LieHom.coe_baseChange]
@@ -56,14 +63,14 @@ theorem toSubmodule_baseChange : (H.baseChange A).toSubmodule = H.toSubmodule.ba
   rfl
 
 variable {A H} in
-/-- Membership in `H.baseChange A` is membership in the extension of scalars of the underlying
-submodule of `H`. -/
+/-- Membership in {lean}`H.baseChange A` is membership in the extension of scalars of the underlying
+submodule of {lean}`H`. -/
 theorem mem_baseChange_iff {z : A ⊗[R] L} :
     z ∈ H.baseChange A ↔ z ∈ H.toSubmodule.baseChange A := by
   rw [← mem_toSubmodule, toSubmodule_baseChange]
 
 variable {A H} in
-/-- The tensor `a ⊗ x` lies in `H.baseChange A` for every `x ∈ H`. -/
+/-- The tensor $`a \otimes x` lies in {lean}`H.baseChange A` for every $`x \in H`. -/
 theorem tmul_mem_baseChange (a : A) {x : L} (hx : x ∈ H) : a ⊗ₜ[R] x ∈ H.baseChange A :=
   mem_baseChange_iff.mpr (Submodule.tmul_mem_baseChange_of_mem a hx)
 
@@ -78,8 +85,8 @@ section Field
 variable {K L : Type*} (A : Type*) [Field K] [Field A] [Algebra K A] [LieRing L] [LieAlgebra K L]
   (H : LieSubalgebra K L)
 
-/-- **Extension of scalars preserves dimension**: over fields, `H.baseChange A` has the same
-dimension over `A` as `H` over `K`. -/
+/-- *Extension of scalars preserves dimension*: over fields, {lean}`H.baseChange A` has the same
+dimension over {lean}`A` as {lean}`H` over {lean}`K`. -/
 @[simp]
 theorem finrank_baseChange : finrank A (H.baseChange A) = finrank K H := by
   rw [← finrank_toSubmodule, toSubmodule_baseChange,

@@ -9,34 +9,38 @@ public import TauCeti.Algebra.Homology.Embedding.StupidTrunc
 public import TauCeti.Algebra.Homology.HomotopyCategory.Bounded.Basic
 public import TauCeti.CategoryTheory.Triangulated.FullSubcategory
 public import Mathlib.Algebra.Homology.HomotopyCategory.DegreewiseSplit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded complexes are built from their terms
 
 In the bounded homotopy category, a triangulated subcategory closed under isomorphisms which
 contains the terms of a bounded complex, each placed in degree zero, contains the complex. Splitting
-off the top term (`CochainComplex.topShortComplexSplitting`) is a degreewise split short exact
+off the top term ({name}`CochainComplex.topShortComplexSplitting`) is a degreewise split short exact
 sequence, hence a distinguished triangle, and expresses a bounded complex as an extension of a
 shorter complex by a complex concentrated in one degree; induction on the length concludes.
 
-The induction is adapted from the proof of `TauCeti.TriangulatedK0.of_bounded_quotient_obj` in
-`TauCeti/CategoryTheory/GrothendieckGroup/BoundedHomotopy/Basic.lean`, which splits off the top
-term in the same way to express the class of a bounded complex in the triangulated Grothendieck
-group. Both results now use `CochainComplex.bounded_induction` and
-`TauCeti.HomotopyCategory.Bounded.exists_distTriang_top` from this file.
+The induction is adapted from the proof of
+{name (scope := "TauCeti.CategoryTheory.GrothendieckGroup.BoundedHomotopy.Basic")}`TauCeti.TriangulatedK0.of_bounded_quotient_obj`
+in {module -checked}`TauCeti.CategoryTheory.GrothendieckGroup.BoundedHomotopy.Basic`, which splits
+off the top term in the same way to express the class of a bounded complex in the triangulated
+Grothendieck group. Both results now use {forward}`CochainComplex.bounded_induction` and
+{forward}`TauCeti.HomotopyCategory.Bounded.exists_distTriang_top` from this file.
 
 ## Main results
 
-* `CochainComplex.bounded_induction`: induction on bounded complexes, from zero complexes and by
-  passing from the brutal truncation below the top degree to the complex.
-* `CochainComplex.nonempty_iso_quotient_obj_mappingCone_ιTop`: the mapping cone of the
+* {forward}`CochainComplex.bounded_induction`: induction on bounded complexes, from zero complexes
+  and by passing from the brutal truncation below the top degree to the complex.
+* {forward}`CochainComplex.nonempty_iso_quotient_obj_mappingCone_ιTop`: the mapping cone of the
   inclusion of the top term is the brutal truncation below it, in the homotopy category.
-* `TauCeti.HomotopyCategory.Bounded.ιTop`: the inclusion of the top term as a morphism of
-  `Kᵇ(C)`.
-* `TauCeti.HomotopyCategory.Bounded.exists_distTriang_top`: the distinguished triangle of the
-  bounded homotopy category splitting off the top term of a bounded complex.
-* `TauCeti.HomotopyCategory.Bounded.prop_quotient_obj`: a triangulated subcategory containing
-  every term of a bounded complex in degree zero contains the complex.
+* {forward}`TauCeti.HomotopyCategory.Bounded.ιTop`: the inclusion of the top term as a morphism of
+  $`K^b(C)`.
+* {forward}`TauCeti.HomotopyCategory.Bounded.exists_distTriang_top`: the distinguished triangle of
+  the bounded homotopy category splitting off the top term of a bounded complex.
+* {forward}`TauCeti.HomotopyCategory.Bounded.prop_quotient_obj`: a triangulated subcategory
+  containing every term of a bounded complex in degree zero contains the complex.
 -/
 
 public section
@@ -50,16 +54,16 @@ namespace CochainComplex
 
 variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [HasZeroObject C]
 
-/-- The brutal truncation of a bounded complex in degrees `≤ b` is bounded. -/
+/-- The brutal truncation of a bounded complex in degrees $`\le b` is bounded. -/
 lemma bounded_stupidTrunc_embeddingUpIntLE {K : CochainComplex C ℤ}
     (hK : CochainComplex.bounded C K) (b : ℤ) :
     CochainComplex.bounded C (K.stupidTrunc (ComplexShape.embeddingUpIntLE b)) := by
   obtain ⟨a, b', _, _⟩ := (CochainComplex.bounded_iff _ _).1 hK
   exact (CochainComplex.bounded_iff _ _).2 ⟨a, b, inferInstance, inferInstance⟩
 
-/-- **Induction on bounded complexes by their top term.** A property of cochain complexes that
-holds for zero complexes, and holds for a bounded complex vanishing above degree `b + 1` as soon
-as it holds for its brutal truncation in degrees `≤ b`, holds for every bounded complex. -/
+/-- *Induction on bounded complexes by their top term.* A property of cochain complexes that
+holds for zero complexes, and holds for a bounded complex vanishing above degree $`b + 1` as soon
+as it holds for its brutal truncation in degrees $`\le b`, holds for every bounded complex. -/
 theorem bounded_induction {motive : CochainComplex C ℤ → Prop}
     (zero : ∀ K, IsZero K → motive K)
     (step : ∀ (K : CochainComplex C ℤ) (b : ℤ), CochainComplex.bounded C K →
@@ -88,9 +92,9 @@ namespace CochainComplex
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasBinaryBiproducts C] [HasZeroObject C]
 
-/-- **The cone of the top term**: for a complex `K` vanishing above degree `b + 1`, the mapping cone
-of the inclusion `K.ιTop (b + 1)` of the top term is isomorphic in the homotopy category to the
-brutal truncation of `K` in degrees `≤ b`. -/
+/-- *The cone of the top term*: for a complex {lean}`K` vanishing above degree $`b + 1`, the mapping
+cone of the inclusion {lean}`K.ιTop (b + 1)` of the top term is isomorphic in the homotopy category
+to the brutal truncation of {lean}`K` in degrees $`\le b`. -/
 theorem nonempty_iso_quotient_obj_mappingCone_ιTop (K : CochainComplex C ℤ) (b : ℤ)
     [K.IsStrictlyLE (b + 1)] :
     Nonempty ((HomotopyCategory.quotient C (.up ℤ)).obj
@@ -123,9 +127,9 @@ namespace HomotopyCategory.Bounded
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasBinaryBiproducts C] [HasZeroObject C]
 
-/-- The inclusion `Kⁿ[-n] ⟶ K` of the top term of a bounded complex `K` vanishing above degree `n`,
-as a morphism of the bounded homotopy category from the top term placed in degree `n` to the class
-of `K`. -/
+/-- The inclusion $`K^n[-n] \longrightarrow K` of the top term of a bounded complex {lean}`K`
+vanishing above degree {lean}`n`, as a morphism of the bounded homotopy category from the top term
+placed in degree {lean}`n` to the class of {lean}`K`. -/
 noncomputable def ιTop (K : CochainComplex C ℤ) (n : ℤ) [K.IsStrictlyLE n]
     (hK : _root_.CochainComplex.bounded C K) :
     (singleFunctor C n).obj (K.X n) ⟶ (quotient C).obj ⟨K, hK⟩ :=
@@ -135,8 +139,8 @@ noncomputable def ιTop (K : CochainComplex C ℤ) (n : ℤ) [K.IsStrictlyLE n]
         eqToHom (quotient_obj_obj C ⟨K, hK⟩).symm)
 
 omit [HasBinaryBiproducts C] in
-/-- In the homotopy category, `ιTop` is the class of the inclusion of the top term, through the
-comparison of the single functors and of the quotients. -/
+/-- In the homotopy category, {name}`ιTop` is the class of the inclusion of the top term, through
+the comparison of the single functors and of the quotients. -/
 @[simp]
 theorem ιTop_hom (K : CochainComplex C ℤ) (n : ℤ) [K.IsStrictlyLE n]
     (hK : _root_.CochainComplex.bounded C K) :
@@ -146,9 +150,9 @@ theorem ιTop_hom (K : CochainComplex C ℤ) (n : ℤ) [K.IsStrictlyLE n]
           eqToHom (quotient_obj_obj C ⟨K, hK⟩).symm :=
   (rfl)
 
-/-- **Splitting off the top term**: for a bounded complex `K` vanishing above degree `b + 1`, there
-is a distinguished triangle of the bounded homotopy category whose vertices are the top term
-placed in degree `b + 1`, the complex `K`, and its brutal truncation in degrees `≤ b`. -/
+/-- *Splitting off the top term*: for a bounded complex {lean}`K` vanishing above degree $`b + 1`,
+there is a distinguished triangle of the bounded homotopy category whose vertices are the top term
+placed in degree $`b + 1`, the complex {lean}`K`, and its brutal truncation in degrees $`\le b`. -/
 theorem exists_distTriang_top (K : CochainComplex C ℤ) (hK : _root_.CochainComplex.bounded C K)
     (b : ℤ) [K.IsStrictlyLE (b + 1)] :
     ∃ T ∈ distTriang (HomotopyCategory.Bounded C),
@@ -183,7 +187,7 @@ private lemma prop_singleFunctor_obj (n : ℤ) {X : C}
   rw [← P.prop_shift_iff_of_isStableUnderShift _ n]
   exact P.prop_of_iso (((singleFunctors C).shiftIso n 0 n (add_zero n)).app X).symm hX
 
-/-- **A bounded complex lies in a triangulated subcategory containing its terms**: if a
+/-- *A bounded complex lies in a triangulated subcategory containing its terms*: if a
 triangulated subcategory of the bounded homotopy category, closed under isomorphisms, contains
 each term of a bounded complex placed in degree zero, then it contains the complex. -/
 theorem prop_quotient_obj (K : CochainComplex.Bounded C)

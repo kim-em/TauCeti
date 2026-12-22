@@ -11,35 +11,40 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.FiniteSupport.Basic
 import Mathlib.Logic.Equiv.Fin.Basic
 import TauCeti.Data.Fin.Tuple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reidemeister torsion of interleaved chain complexes
 
-Let `X₁`, `X₂`, `X₃` be three `ℤ`-indexed families of finite-dimensional vector spaces over a field
-`F` with maps `f q : X₁ q ⟶ X₂ q`, `g q : X₂ q ⟶ X₃ q`, and `δ q : X₃ (q + 1) ⟶ X₁ q` forming an
-interleaved chain complex `ChainComplex.interleave X₁ X₂ X₃ f g δ hfg hgδ hδf` with `X₁ q`, `X₂ q`
-and `X₃ q` in degrees `3q + 2`, `3q + 1` and `3q`, based by
-`ChainComplex.interleave.basis hfg hgδ hδf b₁ b₂ b₃`.
+Let $`X_1`, $`X_2`, $`X_3` be three $`\mathbb{Z}`-indexed families of finite-dimensional vector
+spaces over a field $`F` with maps $`f q : X_1 q \longrightarrow X_2 q`,
+$`g q : X_2 q \longrightarrow X_3 q`, and $`\delta q : X_3 (q + 1) \longrightarrow X_1 q` forming an
+interleaved chain complex {forward}`ChainComplex.interleave` applied to X₁, X₂, X₃, f, g, δ and the
+hypotheses hfg, hgδ, hδf with $`X_1 q`, $`X_2 q` and $`X_3 q` in degrees $`3q + 2`, $`3q + 1` and
+$`3q`, based by {forward}`ChainComplex.interleave.basis` applied to the hypotheses hfg, hgδ, hδf and
+the bases b₁, b₂, b₃.
 
-Replacing the bases `(b₁, b₂, b₃)` by `(b₁', b₂', b₃')` multiplies the Reidemeister torsion of the
-interleaved complex by the alternating product of the three families of basis-change determinants
-(`ChainComplex.reidemeisterTorsion_interleave_eq_mul_finprod_det`). When the interleaved complex is
-bounded and acyclic, and each basis `b₁ q`, `b₂ q`, `b₃ (q + 1)` is assembled from a basis of the
-image of the incoming differential followed by lifts of a basis of the image of the outgoing
-differential, the Reidemeister torsion equals `1`
-(`ChainComplex.reidemeisterTorsion_interleave_eq_one_of_exact`).
+Replacing the bases $`(b_1, b_2, b_3)` by $`(b_1', b_2', b_3')` multiplies the Reidemeister torsion
+of the interleaved complex by the alternating product of the three families of basis-change
+determinants ({forward}`ChainComplex.reidemeisterTorsion_interleave_eq_mul_finprod_det`). When the
+interleaved complex is bounded and acyclic, and each basis $`b_1 q`, $`b_2 q`, $`b_3 (q + 1)` is
+assembled from a basis of the image of the incoming differential followed by lifts of a basis of the
+image of the outgoing differential, the Reidemeister torsion equals $`1`
+({forward}`ChainComplex.reidemeisterTorsion_interleave_eq_one_of_exact`).
 
 ## Main declarations
 
-* `ChainComplex.reidemeisterTorsion_interleave_eq_mul_finprod_det`: the basis-change formula for
-  the torsion of an interleaved chain complex.
-* `ChainComplex.reidemeisterTorsion_interleave_eq_one_of_exact`: an acyclic bounded interleaved
-  complex based by boundary bases followed by their lifts has torsion `1`.
+* {forward}`ChainComplex.reidemeisterTorsion_interleave_eq_mul_finprod_det`: the basis-change
+  formula for the torsion of an interleaved chain complex.
+* {forward}`ChainComplex.reidemeisterTorsion_interleave_eq_one_of_exact`: an acyclic bounded
+  interleaved complex based by boundary bases followed by their lifts has torsion $`1`.
 
 ## References
 
-* J. Milnor, *Whitehead torsion*, Bull. Amer. Math. Soc. 72 (1966), §3.
-* V. Turaev, *Introduction to combinatorial torsions*, Birkhäuser 2001, §1.
+* J. Milnor, _Whitehead torsion_, Bull. Amer. Math. Soc. 72 (1966), §3.
+* V. Turaev, _Introduction to combinatorial torsions_, Birkhäuser 2001, §1.
 -/
 
 public section
@@ -56,10 +61,11 @@ variable {F : Type*} [Field F] {X₁ X₂ X₃ : ℤ → ModuleCat F} {f : ∀ q
   {g : ∀ q, X₂ q ⟶ X₃ q} {δ : ∀ q, X₃ (q + 1) ⟶ X₁ q} (hfg : ∀ q, f q ≫ g q = 0)
   (hgδ : ∀ q, g (q + 1) ≫ δ q = 0) (hδf : ∀ q, δ q ≫ f q = 0)
 
-/-- Replacing the bases `(b₁, b₂, b₃)` of an interleaved chain complex `ChainComplex.interleave` by
-`(b₁', b₂', b₃')` multiplies its Reidemeister torsion by the alternating determinants of the three
-families, with `X₁ q`, `X₂ q` and `X₃ q` carrying the signs of degrees `3q + 2`, `3q + 1` and `3q`
-respectively. Both sides vanish when the interleaved complex is unbounded or not acyclic. -/
+/-- Replacing the bases $`(b_1, b_2, b_3)` of an interleaved chain complex
+{name}`ChainComplex.interleave` by $`(b_1', b_2', b_3')` multiplies its Reidemeister torsion by the
+alternating determinants of the three families, with $`X_1 q`, $`X_2 q` and $`X_3 q` carrying the
+signs of degrees $`3q + 2`, $`3q + 1` and $`3q` respectively. Both sides vanish when the interleaved
+complex is unbounded or not acyclic. -/
 theorem reidemeisterTorsion_interleave_eq_mul_finprod_det {m₁ m₂ m₃ : ℤ → ℕ}
     (b₁ b₁' : ∀ q, Basis (Fin (m₁ q)) F (X₁ q))
     (b₂ b₂' : ∀ q, Basis (Fin (m₂ q)) F (X₂ q))
@@ -113,10 +119,12 @@ theorem reidemeisterTorsion_interleave_eq_mul_finprod_det {m₁ m₂ m₃ : ℤ 
   rw [h₀, h₁, h₂]
   ring
 
-/-- In a degree `n + 1` where `ChainComplex.interleave` is exact and identified via `e` with a
-module `Y`, if a family `b'` is the casted concatenation of `u'` and `s'`, and the images under `e`
-of `interleave.basis`, `interleave.boundaryBasis`, and `interleave.boundaryLift` agree with `b'`,
-`u'`, and `s'` up to `Fin.cast`, then the torsion bracket in degree `n + 1` equals `1`. -/
+/-- In a degree $`n + 1` where {name}`ChainComplex.interleave` is exact and identified via {lean}`e`
+with a module {lean}`Y`, if a family {lean}`b'` is the casted concatenation of {lean}`u'` and
+{lean}`s'`, and the images under {lean}`e` of {name}`interleave.basis`,
+{name}`interleave.boundaryBasis`, and {name}`interleave.boundaryLift` agree with {lean}`b'`,
+{lean}`u'`, and {lean}`s'` up to {name}`Fin.cast`, then the torsion bracket in degree $`n + 1`
+equals $`1`. -/
 private theorem interleave_bracket_eq_one {m₁ m₂ m₃ r₁ r₂ r₃ : ℤ → ℕ} {n : ℤ}
     {hL : (interleave X₁ X₂ X₃ f g δ hfg hgδ hδf).ExactAt (n + 1)}
     {b₁ : ∀ q, Basis (Fin (m₁ q)) F (X₁ q)}
@@ -165,9 +173,9 @@ private theorem interleave_bracket_eq_one {m₁ m₂ m₃ r₁ r₂ r₃ : ℤ �
       id_eq]
   rw [Fin.comp_append_comp_cast, hu_fn, hs_fn, ← hb', hb_fn]
 
-/-- An acyclic bounded interleaved chain complex whose bases `(b₁, b₂, b₃)` are formed in each
-degree from bases `(u₁, u₂, u₃)` of the images of `(δ, f, g)` followed by lifts `(s₁, s₂, s₃)` of
-those bases through `(f, g, δ)` has Reidemeister torsion `1`. -/
+/-- An acyclic bounded interleaved chain complex whose bases $`(b_1, b_2, b_3)` are formed in each
+degree from bases $`(u_1, u_2, u_3)` of the images of $`(\delta, f, g)` followed by lifts
+$`(s_1, s_2, s_3)` of those bases through $`(f, g, \delta)` has Reidemeister torsion $`1`. -/
 theorem reidemeisterTorsion_interleave_eq_one_of_exact {m₁ m₂ m₃ r₁ r₂ r₃ : ℤ → ℕ}
     (hrank : {n | interleave.rank m₁ m₂ m₃ n ≠ 0}.Finite)
     (hL : (interleave X₁ X₂ X₃ f g δ hfg hgδ hδf).Acyclic)

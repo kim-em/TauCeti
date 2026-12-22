@@ -9,28 +9,33 @@ public import TauCeti.Algebra.Lie.CartanInvolution.Basic
 public import TauCeti.Algebra.Lie.Prod
 import TauCeti.Algebra.Lie.CartanInvolution.Ideal
 import TauCeti.Algebra.Lie.Killing.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cartan involutions of a product of Lie algebras
 
-The Killing form of `L × L'` is the sum of the Killing forms of the factors
-(`LieAlgebra.killingForm_prod_apply`), so the product `θ × θ'` of Cartan involutions of
-finite-dimensional factors is a Cartan involution of the product, with `𝔨 = 𝔨_θ × 𝔨_θ'` and
-`𝔭 = 𝔭_θ × 𝔭_θ'`. Conversely, a Cartan involution of `L × L'` preserves the ideals `L × 0` and
-`0 × L'` (`LieEquiv.IsCartanInvolution.map_eq`), so it is such a product.
+The Killing form of $`L \times L'` is the sum of the Killing forms of the factors
+({name}`LieAlgebra.killingForm_prod_apply`), so the product $`\theta \times \theta'` of Cartan
+involutions of finite-dimensional factors is a Cartan involution of the product, with
+$`\mathfrak{k} = \mathfrak{k}_{\theta} \times \mathfrak{k}_{\theta}'` and
+$`\mathfrak{p} = \mathfrak{p}_{\theta} \times \mathfrak{p}_{\theta}'`. Conversely, a Cartan
+involution of $`L \times L'` preserves the ideals $`L \times 0` and $`0 \times L'`
+({name}`LieEquiv.IsCartanInvolution.map_eq`), so it is such a product.
 
 ## Main results
 
-* `LieEquiv.IsCartanInvolution.prodCongr`: the product of two Cartan involutions is a Cartan
-  involution of the product.
-* `LieEquiv.IsCartanInvolution.exists_eq_prodCongr`: every Cartan involution of the product is the
-  product of Cartan involutions of the factors.
-* `LieEquiv.mem_fixedSubalgebra_prodCongr`, `LieEquiv.mem_cartanP_prodCongr`: the fixed
-  subalgebra and the `-1`-eigenspace of a product are the products of those of the factors.
+* {forward}`LieEquiv.IsCartanInvolution.prodCongr`: the product of two Cartan involutions is a
+  Cartan involution of the product.
+* {forward}`LieEquiv.IsCartanInvolution.exists_eq_prodCongr`: every Cartan involution of the product
+  is the product of Cartan involutions of the factors.
+* {forward}`LieEquiv.mem_fixedSubalgebra_prodCongr`, {forward}`LieEquiv.mem_cartanP_prodCongr`: the
+  fixed subalgebra and the $`-1`-eigenspace of a product are the products of those of the factors.
 
 ## References
 
-* J.-H. Eschenburg, *Lecture Notes on Symmetric Spaces*, §7.
+* J.-H. Eschenburg, _Lecture Notes on Symmetric Spaces_, §7.
 -/
 
 public section
@@ -42,18 +47,18 @@ namespace LieEquiv
 variable {R L L' : Type*} [CommRing R] [LieRing L] [LieAlgebra R L] [LieRing L']
   [LieAlgebra R L'] {θ : L ≃ₗ⁅R⁆ L} {θ' : L' ≃ₗ⁅R⁆ L'}
 
-/-- The fixed subalgebra of `θ × θ'` is the product of the fixed subalgebras. -/
+/-- The fixed subalgebra of $`\theta \times \theta'` is the product of the fixed subalgebras. -/
 theorem mem_fixedSubalgebra_prodCongr {p : L × L'} :
     p ∈ (θ.prodCongr θ').toLieHom.fixedSubalgebra ↔
       p.1 ∈ θ.toLieHom.fixedSubalgebra ∧ p.2 ∈ θ'.toLieHom.fixedSubalgebra := by
   simp only [LieHom.mem_fixedSubalgebra, coe_toLieHom, prodCongr_apply, Prod.ext_iff]
 
-/-- The `-1`-eigenspace of `θ × θ'` is the product of the `-1`-eigenspaces. -/
+/-- The $`-1`-eigenspace of $`\theta \times \theta'` is the product of the $`-1`-eigenspaces. -/
 theorem mem_cartanP_prodCongr {p : L × L'} :
     p ∈ (θ.prodCongr θ').cartanP ↔ p.1 ∈ θ.cartanP ∧ p.2 ∈ θ'.cartanP := by
   simp only [mem_cartanP, prodCongr_apply, Prod.ext_iff, Prod.fst_neg, Prod.snd_neg]
 
-/-- **The product of two Cartan involutions is a Cartan involution** of the product of two
+/-- *The product of two Cartan involutions is a Cartan involution* of the product of two
 finite-dimensional Lie algebras over an ordered field. -/
 theorem IsCartanInvolution.prodCongr {K L L' : Type*} [Field K] [LinearOrder K]
     [IsStrictOrderedRing K] [LieRing L] [LieAlgebra K L] [LieRing L'] [LieAlgebra K L']
@@ -71,7 +76,7 @@ theorem IsCartanInvolution.prodCongr {K L L' : Type*} [Field K] [LinearOrder K]
   · exact add_neg_of_neg_of_nonpos (hθ.killingForm_apply_apply_neg h)
       (hθ'.killingForm_apply_apply_nonpos _)
 
-/-- **A Cartan involution of a product is a product of Cartan involutions** of the factors. -/
+/-- *A Cartan involution of a product is a product of Cartan involutions* of the factors. -/
 theorem IsCartanInvolution.exists_eq_prodCongr {K L L' : Type*} [Field K] [LinearOrder K]
     [IsStrictOrderedRing K] [LieRing L] [LieAlgebra K L] [LieRing L'] [LieAlgebra K L']
     {Θ : (L × L') ≃ₗ⁅K⁆ (L × L')} (hΘ : Θ.IsCartanInvolution) :

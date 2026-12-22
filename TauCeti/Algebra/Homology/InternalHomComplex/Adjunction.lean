@@ -11,47 +11,53 @@ public import TauCeti.Algebra.Homology.HomotopyCategory.Bifunctor
 public import TauCeti.Algebra.Homology.InternalHomComplex.Curry
 public import TauCeti.Algebra.Homology.InternalHomComplex.Homotopy
 public import TauCeti.Algebra.Homology.Monoidal.KFlat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tensor-Hom adjunction for the internal Hom complex
 
-Let `C` be a closed monoidal preadditive category with countable products in which all tensor
-products of cochain complexes exist, and let `P` be a cochain complex in `C`. Currying
-(`TauCeti.tensorObjInternalHomComplexHomEquiv`) makes tensoring on the left with `P` left adjoint
-to the internal Hom complex `𝓗om^•(P, -)` out of `P`
-(`TauCeti.tensorLeftInternalHomComplexAdjunction`). Currying also matches homotopies with
-homotopies (`TauCeti.tensorObjInternalHomComplexHomEquivHomotopy`), so the adjunction descends to
-homotopy categories (`TauCeti.tensorLeftInternalHomComplexHomotopyAdjunction`), where `P ⊗ -` is
-the totalized tensor bifunctor `CategoryTheory.Functor.map₂HomotopyCategory` and `𝓗om^•(P, -)` is
-`TauCeti.internalHomComplexHomotopyFunctor`.
+Let $`C` be a closed monoidal preadditive category with countable products in which all tensor
+products of cochain complexes exist, and let $`P` be a cochain complex in $`C`. Currying
+({name}`TauCeti.tensorObjInternalHomComplexHomEquiv`) makes tensoring on the left with $`P` left
+adjoint to the internal Hom complex $`\mathcal{H}om^\bullet(P, -)` out of $`P`
+({forward}`TauCeti.tensorLeftInternalHomComplexAdjunction`). Currying also matches homotopies with
+homotopies ({forward}`TauCeti.tensorObjInternalHomComplexHomEquivHomotopy`), so the adjunction
+descends to homotopy categories ({forward}`TauCeti.tensorLeftInternalHomComplexHomotopyAdjunction`),
+where $`P \otimes -` is the totalized tensor bifunctor
+{name}`CategoryTheory.Functor.map₂HomotopyCategory` and $`\mathcal{H}om^\bullet(P, -)` is
+{name}`TauCeti.internalHomComplexHomotopyFunctor`.
 
-If `C` is abelian, `P` is K-flat and `I` is K-injective, then `𝓗om^•(P, I)` is K-injective
-(`TauCeti.isKInjective_internalHomComplex`): a map from an acyclic complex `A` to `𝓗om^•(P, I)`
-uncurries to a map from the acyclic complex `P ⊗ A` to `I`. This is the input from which the
-derived tensor-Hom adjunction `L ⊗^L - ⊣ R𝓗om(L, -)` on the unbounded derived category is built.
+If $`C` is abelian, $`P` is K-flat and $`I` is K-injective, then $`\mathcal{H}om^\bullet(P, I)` is
+K-injective ({forward}`TauCeti.isKInjective_internalHomComplex`): a map from an acyclic complex $`A`
+to $`\mathcal{H}om^\bullet(P, I)` uncurries to a map from the acyclic complex $`P \otimes A` to
+$`I`. This is the input from which the derived tensor-Hom adjunction
+$`L \otimes^L - \dashv R\mathcal{H}om(L, -)` on the unbounded derived category is built.
 
 ## Main definitions
 
-* `TauCeti.tensorObjInternalHomComplexHomEquivHomotopy`: homotopies between morphisms
-  `P ⊗ L ⟶ M` correspond to homotopies between their curried forms `L ⟶ 𝓗om^•(P, M)`.
-* `TauCeti.tensorLeftInternalHomComplexAdjunction`: the adjunction `P ⊗ - ⊣ 𝓗om^•(P, -)` on
-  cochain complexes.
-* `TauCeti.tensorLeftInternalHomComplexHomotopyAdjunction`: the same adjunction on homotopy
+* {forward}`TauCeti.tensorObjInternalHomComplexHomEquivHomotopy`: homotopies between morphisms
+  $`P \otimes L \longrightarrow M` correspond to homotopies between their curried forms
+  $`L \longrightarrow \mathcal{H}om^\bullet(P, M)`.
+* {forward}`TauCeti.tensorLeftInternalHomComplexAdjunction`: the adjunction
+  $`P \otimes - \dashv \mathcal{H}om^\bullet(P, -)` on cochain complexes.
+* {forward}`TauCeti.tensorLeftInternalHomComplexHomotopyAdjunction`: the same adjunction on homotopy
   categories.
 
 ## Main results
 
-* `TauCeti.tensorLeftInternalHomComplexHomotopyAdjunction_homEquiv_quotient_map`: on homotopy
-  classes of chain maps, the adjunction on homotopy categories is currying.
-* `TauCeti.isKInjective_internalHomComplex`: the internal Hom complex from a K-flat complex to a
-  K-injective complex is K-injective.
+* {forward}`TauCeti.tensorLeftInternalHomComplexHomotopyAdjunction_homEquiv_quotient_map`: on
+  homotopy classes of chain maps, the adjunction on homotopy categories is currying.
+* {forward}`TauCeti.isKInjective_internalHomComplex`: the internal Hom complex from a K-flat complex
+  to a K-injective complex is K-injective.
 
 ## Implementation notes
 
 This file is the closed monoidal analogue of the adjunction part of
-`TauCeti/Algebra/Homology/LinearHomComplex/Curry.lean`. Since Mathlib's internal Hom is right
-adjoint to tensoring on the left, the curried variable is the second tensor factor, and K-flatness
-(tensoring on the left preserves acyclicity) is used without any braiding.
+{module -checked}`TauCeti.Algebra.Homology.LinearHomComplex.Curry`. Since Mathlib's internal Hom is
+right adjoint to tensoring on the left, the curried variable is the second tensor factor, and
+K-flatness (tensoring on the left preserves acyclicity) is used without any braiding.
 
 ## References
 
@@ -76,8 +82,8 @@ section Homotopy
 
 variable {K L M : CochainComplex C ℤ} [HasTensor K L]
 
-/-- Homotopies between morphisms `K ⊗ L ⟶ M` correspond to homotopies between their curried
-forms `L ⟶ 𝓗om^•(K, M)`. -/
+/-- Homotopies between morphisms $`K \otimes L \longrightarrow M` correspond to homotopies between
+their curried forms $`L \longrightarrow \mathcal{H}om^\bullet(K, M)`. -/
 def tensorObjInternalHomComplexHomEquivHomotopy (f g : tensorObj K L ⟶ M) :
     Homotopy f g ≃ Homotopy (tensorObjInternalHomComplexHomEquiv K L M f)
       (tensorObjInternalHomComplexHomEquiv K L M g) :=
@@ -90,7 +96,8 @@ def tensorObjInternalHomComplexHomEquivHomotopy (f g : tensorObj K L ⟶ M) :
         ← map_add, (Cochain.curryInternalHomAddEquiv K L M 0).injective.eq_iff]).trans
       (Cochain.equivHomotopy _ _).symm
 
-/-- `(tensorObjInternalHomComplexHomEquiv K L M).symm` is natural in the second tensor factor. -/
+/-- {lean}`(tensorObjInternalHomComplexHomEquiv K L M).symm` is natural in the second tensor factor.
+-/
 lemma tensorObjInternalHomComplexHomEquiv_symm_naturality_snd {L' : CochainComplex C ℤ}
     [HasTensor K L'] (g : L' ⟶ L) (f : L ⟶ internalHomComplex K M) :
     (tensorObjInternalHomComplexHomEquiv K L' M).symm (g ≫ f) =
@@ -104,9 +111,11 @@ section Adjunction
 
 variable [∀ K L : CochainComplex C ℤ, HasTensor K L] (P : CochainComplex C ℤ)
 
-/-- **Tensor–Hom adjunction for cochain complexes.** Tensoring on the left with `P` is left
-adjoint to the internal Hom complex `𝓗om^•(P, -)` out of `P`: morphisms `P ⊗ L ⟶ M` correspond to
-morphisms `L ⟶ 𝓗om^•(P, M)` by currying (`tensorObjInternalHomComplexHomEquiv`). -/
+/-- *Tensor–Hom adjunction for cochain complexes.* Tensoring on the left with {lean}`P` is left
+adjoint to the internal Hom complex $`\mathcal{H}om^\bullet(P, -)` out of {lean}`P`: morphisms
+$`P \otimes L \longrightarrow M` correspond to morphisms
+$`L \longrightarrow \mathcal{H}om^\bullet(P, M)` by currying
+({name}`tensorObjInternalHomComplexHomEquiv`). -/
 def tensorLeftInternalHomComplexAdjunction :
     ((curriedTensor C).map₂HomologicalComplex (.up ℤ) (.up ℤ) (.up ℤ)).obj P ⊣
       (internalHomComplexFunctor C).obj (Opposite.op P) :=
@@ -122,9 +131,9 @@ lemma tensorLeftInternalHomComplexAdjunction_homEquiv (L M : CochainComplex C �
       tensorObjInternalHomComplexHomEquiv P L M := by
   rw [tensorLeftInternalHomComplexAdjunction, Adjunction.mkOfHomEquiv_homEquiv]
 
-/-- On homotopy categories, tensoring on the left with the class of `P` is induced by tensoring
-complexes on the left with `P`. The square commutes on the nose, by
-`Functor.map₂HomotopyCategory`. -/
+/-- On homotopy categories, tensoring on the left with the class of {lean}`P` is induced by
+tensoring complexes on the left with {lean}`P`. The square commutes on the nose, by
+{name}`Functor.map₂HomotopyCategory`. -/
 private instance catCommSqTensorLeftQuotient :
     CatCommSq (((curriedTensor C).map₂HomologicalComplex (.up ℤ) (.up ℤ) (.up ℤ)).obj P)
       (HomotopyCategory.quotient C (.up ℤ)) (HomotopyCategory.quotient _ _)
@@ -132,9 +141,9 @@ private instance catCommSqTensorLeftQuotient :
         ((HomotopyCategory.quotient _ _).obj P)) :=
   ⟨Iso.refl _⟩
 
-/-- On homotopy categories, the internal Hom complex out of the class of `P` is induced by the
-internal Hom complex out of `P`. The square commutes on the nose, by
-`internalHomComplexHomotopyFunctor`. -/
+/-- On homotopy categories, the internal Hom complex out of the class of {lean}`P` is induced by the
+internal Hom complex out of {lean}`P`. The square commutes on the nose, by
+{name}`internalHomComplexHomotopyFunctor`. -/
 private instance catCommSqInternalHomComplexFunctorQuotient :
     CatCommSq ((internalHomComplexFunctor C).obj (Opposite.op P))
       (HomotopyCategory.quotient C (.up ℤ)) (HomotopyCategory.quotient _ _)
@@ -142,10 +151,11 @@ private instance catCommSqInternalHomComplexFunctorQuotient :
         (Opposite.op ((HomotopyCategory.quotient _ _).obj P))) :=
   ⟨Iso.refl _⟩
 
-/-- **Tensor–Hom adjunction on homotopy categories.** Tensoring on the left with the class of `P`
-is left adjoint to the internal Hom complex out of `P` on the homotopy category of complexes: it
-is the localization (`Adjunction.localization`) of `tensorLeftInternalHomComplexAdjunction` along
-`HomotopyCategory.quotient`, the localization at homotopy equivalences. -/
+/-- *Tensor–Hom adjunction on homotopy categories.* Tensoring on the left with the class of
+{lean}`P` is left adjoint to the internal Hom complex out of {lean}`P` on the homotopy category of
+complexes: it is the localization ({name}`Adjunction.localization`) of
+{name}`tensorLeftInternalHomComplexAdjunction` along {name}`HomotopyCategory.quotient`, the
+localization at homotopy equivalences. -/
 def tensorLeftInternalHomComplexHomotopyAdjunction :
     ((curriedTensor C).map₂HomotopyCategory (.up ℤ) (.up ℤ) (.up ℤ)).obj
         ((HomotopyCategory.quotient _ _).obj P) ⊣

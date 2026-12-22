@@ -11,52 +11,58 @@ public import TauCeti.Algebra.Homology.HomologySequenceLemmas
 public import TauCeti.Algebra.Homology.Bifunctor.Homotopy
 public import TauCeti.Algebra.Homology.Monoidal.Homology.Cross
 public import TauCeti.CategoryTheory.GradedObject.Monoidal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cross product and connecting morphisms
 
-Let `K` be a homological complex and `S : 0 ⟶ L₁ ⟶ L₂ ⟶ L₃ ⟶ 0` a short exact sequence of
-homological complexes in an abelian monoidal category `C`, with a shape `c` carrying tensor signs.
-Tensoring `S` on the left with `K` gives a short complex `K ⊗ L₁ ⟶ K ⊗ L₂ ⟶ K ⊗ L₃`
-(`HomologicalComplex.tensorLeftShortComplex`).  When it is again short exact, the connecting
-morphisms of the two long exact homology sequences are related by the homology cross product:
-for a class `x ∈ Hₚ(K)` and `y ∈ H_q(L₃)`,
+Let $`K` be a homological complex and
+$`S : 0 \longrightarrow L_1 \longrightarrow L_2 \longrightarrow L_3 \longrightarrow 0` a short exact
+sequence of homological complexes in an abelian monoidal category $`C`, with a shape $`c` carrying
+tensor signs. Tensoring $`S` on the left with $`K` gives a short complex
+$`K \otimes L_1 \longrightarrow K \otimes L_2 \longrightarrow K \otimes L_3`
+({forward}`HomologicalComplex.tensorLeftShortComplex`). When it is again short exact, the connecting
+morphisms of the two long exact homology sequences are related by the homology cross product: for a
+class $`x \in H_p(K)` and $`y \in H_q(L_3)`,
 
-`δ (x × y) = ε(p) • (x × δ y)`,
+$`\delta (x \times y) = \varepsilon(p) \cdot (x \times \delta y)`,
 
-where `ε(p)` is the sign of the vertical differential of the tensor product of complexes (so
-`(-1)^p` for chain complexes indexed by `ℕ`).  The sign arises because the differential of `K ⊗ L`
-acts on `x ⊗ y` by `d x ⊗ y + ε(p) • x ⊗ d y`.  Tensoring `S` on the right with `K` instead,
-the connecting morphism of `S ⊗ K` sends `x × y` to `δ x × y` for `x ∈ Hₚ(L₃)` and `y ∈ H_q(K)`,
-with no sign.
+where $`\varepsilon(p)` is the sign of the vertical differential of the tensor product of complexes
+(so $`(-1)^p` for chain complexes indexed by $`\mathbb{N}`). The sign arises because the
+differential of $`K \otimes L` acts on $`x \otimes y` by
+$`d x \otimes y + \varepsilon(p) \cdot x \otimes d y`. Tensoring $`S` on the right with $`K`
+instead, the connecting morphism of $`S \otimes K` sends $`x \times y` to $`\delta x \times y` for
+$`x \in H_p(L_3)` and $`y \in H_q(K)`, with no sign.
 
 This is the compatibility of the cross product with the boundary maps of a pair, and it is the
 input which identifies the connecting morphisms in the proof of the Künneth formula.
 
 ## Main definitions and results
 
-* `HomologicalComplex.tensorLeftShortComplex`: the short complex `K ⊗ S`.
-* `HomologicalComplex.shortExact_tensorLeftShortComplex`,
-  `HomologicalComplex.shortExact_tensorLeftShortComplex_of_degreewise`,
-  `HomologicalComplex.shortExact_tensorLeftShortComplex_of_preservesFiniteLimits`: `K ⊗ S` is
-  short exact when `S` is split in each degree, or when each pairwise tensor product
-  `K.X p ⊗ S.X q` (in particular, when tensoring with each term of `K` is exact) and the
-  coproducts forming each degree of `K ⊗ S` are exact.
-* `HomologicalComplex.tensorRightShortComplex`,
-  `HomologicalComplex.shortExact_tensorRightShortComplex`,
-  `HomologicalComplex.shortExact_tensorRightShortComplex_of_degreewise`, and
-  `HomologicalComplex.shortExact_tensorRightShortComplex_of_preservesFiniteLimits`: the
-  corresponding short complex `S ⊗ K` is short exact under the same conditions.
-* `HomologicalComplex.homologyCross_comp_δ`: the connecting morphism of `K ⊗ S` on a cross
-  product.
-* `HomologicalComplex.homologyCross_comp_δ_right`: the connecting morphism of `S ⊗ K` on a cross
-  product, `δ (x × y) = δ x × y`, with no sign.
+* {forward}`HomologicalComplex.tensorLeftShortComplex`: the short complex $`K \otimes S`.
+* {forward}`HomologicalComplex.shortExact_tensorLeftShortComplex`,
+  {forward}`HomologicalComplex.shortExact_tensorLeftShortComplex_of_degreewise`,
+  {forward}`HomologicalComplex.shortExact_tensorLeftShortComplex_of_preservesFiniteLimits`:
+  $`K \otimes S` is short exact when $`S` is split in each degree, or when each pairwise tensor
+  product $`K_p \otimes S_q` (in particular, when tensoring with each term of $`K` is exact) and the
+  coproducts forming each degree of $`K \otimes S` are exact.
+* {forward}`HomologicalComplex.tensorRightShortComplex`,
+  {forward}`HomologicalComplex.shortExact_tensorRightShortComplex`,
+  {forward}`HomologicalComplex.shortExact_tensorRightShortComplex_of_degreewise`, and
+  {forward}`HomologicalComplex.shortExact_tensorRightShortComplex_of_preservesFiniteLimits`: the
+  corresponding short complex $`S \otimes K` is short exact under the same conditions.
+* {forward}`HomologicalComplex.homologyCross_comp_δ`: the connecting morphism of $`K \otimes S` on a
+  cross product.
+* {forward}`HomologicalComplex.homologyCross_comp_δ_right`: the connecting morphism of
+  $`S \otimes K` on a cross product, $`\delta (x \times y) = \delta x \times y`, with no sign.
 
 ## References
 
-* C. Weibel, *An Introduction to Homological Algebra*, Section 3.6, proof of Theorem 3.6.3, where
+* C. Weibel, _An Introduction to Homological Algebra_, Section 3.6, proof of Theorem 3.6.3, where
   the connecting morphism is computed in the same way.
-* A. Hatcher, *Algebraic Topology*, Section 3.B, the relative cross product.
+* A. Hatcher, _Algebraic Topology_, Section 3.B, the relative cross product.
 -/
 
 public section
@@ -75,9 +81,10 @@ section ShortComplex
 variable (K : HomologicalComplex C c) (S : ShortComplex (HomologicalComplex C c))
   [HasTensor K S.X₁] [HasTensor K S.X₂] [HasTensor K S.X₃]
 
-/-- The short complex `K ⊗ S.X₁ ⟶ K ⊗ S.X₂ ⟶ K ⊗ S.X₃` obtained by tensoring a short complex
-of homological complexes on the left with `K`.  It is reducible, so that its terms are seen to be
-the tensor products `tensorObj K S.Xᵢ` when stating results about its homology. -/
+/-- The short complex {lean}`tensorObj K S.X₁` ⟶ {lean}`tensorObj K S.X₂` ⟶ {lean}`tensorObj K S.X₃`
+obtained by tensoring a short complex of homological complexes on the left with {lean}`K`. It is
+reducible, so that its terms are seen to be the tensor products $`\operatorname{tensorObj}(K, X_i)`
+when stating results about its homology. -/
 @[simps]
 abbrev tensorLeftShortComplex : ShortComplex (HomologicalComplex C c) :=
   ShortComplex.mk (tensorHom (𝟙 K) S.f) (tensorHom (𝟙 K) S.g) (by
@@ -86,8 +93,8 @@ abbrev tensorLeftShortComplex : ShortComplex (HomologicalComplex C c) :=
     simp)
 
 variable {S} in
-/-- Tensoring on the left with `K` preserves short exact sequences of complexes which are split in
-each degree. -/
+/-- Tensoring on the left with {lean}`K` preserves short exact sequences of complexes which are
+split in each degree. -/
 lemma shortExact_tensorLeftShortComplex (hS : S.ShortExact) [∀ q, IsSplitMono (S.f.f q)] :
     (tensorLeftShortComplex K S).ShortExact := by
   refine shortExact_of_degreewise_shortExact _ fun n ↦ ?_
@@ -113,9 +120,9 @@ lemma shortExact_tensorLeftShortComplex (hS : S.ShortExact) [∀ q, IsSplitMono 
         simpa using congrArg (fun φ ↦ K.X p ◁ φ ≫ ιTensorObj K S.X₂ p q n h) (σ q).id }
 
 variable {S} in
-/-- Tensoring on the left with `K` yields a short exact sequence of complexes when each pairwise
-tensor product `K.X p ⊗ S.X q` is short exact and the coproducts over the pairs `p + q = n`
-forming the tensor product are exact. -/
+/-- Tensoring on the left with {lean}`K` yields a short exact sequence of complexes when each
+pairwise tensor product $`K_p \otimes S_q` is short exact and the coproducts over the pairs
+$`p + q = n` forming the tensor product are exact. -/
 lemma shortExact_tensorLeftShortComplex_of_degreewise
     (h : ∀ p q, ((S.map (eval C c q)).map (tensorLeft (K.X p))).ShortExact)
     [∀ n, HasColimitsOfShape (Discrete (ComplexShape.π c c c ⁻¹' {n})) C]
@@ -152,10 +159,10 @@ lemma shortExact_tensorLeftShortComplex_of_degreewise
     rfl
 
 variable {S} in
-/-- Tensoring on the left with `K` preserves short exact sequences of complexes when tensoring with
-each term of `K` is exact and the coproducts over the pairs `p + q = n` forming the tensor product
-are exact; for instance for complexes of modules whose terms in `K` are flat, or when each degree
-of the tensor product has finitely many summands. -/
+/-- Tensoring on the left with {lean}`K` preserves short exact sequences of complexes when tensoring
+with each term of {lean}`K` is exact and the coproducts over the pairs $`p + q = n` forming the
+tensor product are exact; for instance for complexes of modules whose terms in {lean}`K` are flat,
+or when each degree of the tensor product has finitely many summands. -/
 lemma shortExact_tensorLeftShortComplex_of_preservesFiniteLimits (hS : S.ShortExact)
     [∀ p, PreservesFiniteLimits (tensorLeft (K.X p))]
     [∀ p, PreservesFiniteColimits (tensorLeft (K.X p))]
@@ -205,9 +212,9 @@ lemma shortExact_tensorRightShortComplex (hS : S.ShortExact) [∀ p, IsSplitMono
         simpa using congrArg (fun φ ↦ φ ▷ K.X q ≫ ιTensorObj S.X₂ K p q n h) (σ p).id }
 
 variable {S} in
-/-- Tensoring on the right with `K` yields a short exact sequence of complexes when each pairwise
-tensor product `S.X p ⊗ K.X q` is short exact and the coproducts over the pairs `p + q = n`
-forming the tensor product are exact. -/
+/-- Tensoring on the right with {lean}`K` yields a short exact sequence of complexes when each
+pairwise tensor product $`S_p \otimes K_q` is short exact and the coproducts over the pairs
+$`p + q = n` forming the tensor product are exact. -/
 lemma shortExact_tensorRightShortComplex_of_degreewise
     (h : ∀ p q, ((S.map (eval C c p)).map (tensorRight (K.X q))).ShortExact)
     [∀ n, HasColimitsOfShape (Discrete (ComplexShape.π c c c ⁻¹' {n})) C]
@@ -244,9 +251,10 @@ lemma shortExact_tensorRightShortComplex_of_degreewise
     rfl
 
 variable {S} in
-/-- Tensoring on the right with `K` preserves short exact sequences of complexes when tensoring
-with each term of `K` is exact and the coproducts over the pairs `p + q = n` forming the tensor
-product are exact; for instance for complexes of modules whose terms in `K` are flat. -/
+/-- Tensoring on the right with {lean}`K` preserves short exact sequences of complexes when
+tensoring with each term of {lean}`K` is exact and the coproducts over the pairs $`p + q = n`
+forming the tensor product are exact; for instance for complexes of modules whose terms in {lean}`K`
+are flat. -/
 lemma shortExact_tensorRightShortComplex_of_preservesFiniteLimits (hS : S.ShortExact)
     [∀ q, PreservesFiniteLimits (tensorRight (K.X q))]
     [∀ q, PreservesFiniteColimits (tensorRight (K.X q))]
@@ -266,10 +274,11 @@ variable (K : HomologicalComplex C c) {S : ShortComplex (HomologicalComplex C c)
   {p q q' : I} (hq : c.Rel q q') {n n' : I} (h : p + q = n) (h' : p + q' = n')
 
 include hq in
-/-- The connecting morphism of `K ⊗ S` computed on generalized elements: if `a₂` lifts the cycle
-`a₃` of `S.X₃` to `S.X₂`, and `a₁` lifts the differential of `a₂` to `S.X₁`, then the connecting
-morphism sends the class of `x ⊗ a₃` to `ε(p)` times the class of `x ⊗ a₁`, for a cycle `x` of
-`K` of degree `p`. -/
+/-- The connecting morphism of $`K \otimes S` computed on generalized elements: if {lean}`a₂` lifts
+the cycle {lean}`a₃` of {lean}`S.X₃` to {lean}`S.X₂`, and {lean}`a₁` lifts the differential of
+{lean}`a₂` to {lean}`S.X₁`, then the connecting morphism sends the class of $`x \otimes a_3` to
+$`\varepsilon(p)` times the class of $`x \otimes a_1`, for a cycle $`x` of {lean}`K` of degree
+{lean}`p`. -/
 private lemma cyclesCross_homologyπ_δ {P : C} (a₃ : P ⟶ S.X₃.cycles q) (a₂ : P ⟶ S.X₂.X q)
     (a₁ : P ⟶ S.X₁.X q') (h₂ : a₂ ≫ S.g.f q = a₃ ≫ S.X₃.iCycles q)
     (h₁ : a₁ ≫ S.f.f q' = a₂ ≫ S.X₂.d q q') (ha₁ : a₁ ≫ S.X₁.d q' (c.next q') = 0) :
@@ -318,9 +327,10 @@ variable [PreservesColimitsOfShape WalkingParallelPair (tensorLeft (K.homology p
   [PreservesColimitsOfShape WalkingParallelPair (tensorRight (S.X₁.X (c.prev q')))]
   [(tensorLeft (K.cycles p)).PreservesEpimorphisms]
 
-/-- **The connecting morphism on a cross product.**  If `S` is a short exact sequence of complexes
-and `K ⊗ S` is again short exact, then the connecting morphism of `K ⊗ S` sends `x × y` to
-`ε(p) • (x × δ y)` for `x ∈ Hₚ(K)` and `y ∈ H_q(S.X₃)`. -/
+/-- *The connecting morphism on a cross product.* If {lean}`S` is a short exact sequence of
+complexes and $`K \otimes S` is again short exact, then the connecting morphism of $`K \otimes S`
+sends $`x \times y` to $`\varepsilon(p) \cdot (x \times \delta y)` for $`x \in H_p(K)` and
+$`y \in H_q` of {lean}`S.X₃`. -/
 theorem homologyCross_comp_δ :
     homologyCross K S.X₃ p q n h ≫ hKS.δ n n' (h ▸ h' ▸ c.add_rel p hq) =
       (c.ε p : ℤ) • ((K.homology p ◁ hS.δ q q' hq) ≫ homologyCross K S.X₁ p q' n' h') := by
@@ -356,9 +366,10 @@ variable (K : HomologicalComplex C c) {S : ShortComplex (HomologicalComplex C c)
   {p p' q : I} (hp : c.Rel p p') {n n' : I} (h : p + q = n) (h' : p' + q = n')
 
 include hp in
-/-- The connecting morphism of `S ⊗ K` computed on generalized elements: if `a₂` lifts the cycle
-`a₃` of `S.X₃` to `S.X₂`, and `a₁` lifts the differential of `a₂` to `S.X₁`, then the connecting
-morphism sends the class of `a₃ ⊗ y` to the class of `a₁ ⊗ y`, for a cycle `y` of `K`. -/
+/-- The connecting morphism of $`S \otimes K` computed on generalized elements: if {lean}`a₂` lifts
+the cycle {lean}`a₃` of {lean}`S.X₃` to {lean}`S.X₂`, and {lean}`a₁` lifts the differential of
+{lean}`a₂` to {lean}`S.X₁`, then the connecting morphism sends the class of $`a_3 \otimes y` to the
+class of $`a_1 \otimes y`, for a cycle $`y` of {lean}`K`. -/
 private lemma cyclesCross_homologyπ_δ_right {P : C} (a₃ : P ⟶ S.X₃.cycles p)
     (a₂ : P ⟶ S.X₂.X p) (a₁ : P ⟶ S.X₁.X p') (h₂ : a₂ ≫ S.g.f p = a₃ ≫ S.X₃.iCycles p)
     (h₁ : a₁ ≫ S.f.f p' = a₂ ≫ S.X₂.d p p') (ha₁ : a₁ ≫ S.X₁.d p' (c.next p') = 0) :
@@ -408,10 +419,11 @@ variable [PreservesColimitsOfShape WalkingParallelPair (tensorLeft (S.X₃.homol
   [PreservesColimitsOfShape WalkingParallelPair (tensorRight (K.cycles q))]
   [PreservesColimitsOfShape WalkingParallelPair (tensorRight (K.X (c.prev q)))]
 
-/-- **The connecting morphism on a cross product, tensoring on the right.**  If `S` is a short
-exact sequence of complexes and `S ⊗ K` is again short exact, then the connecting morphism of
-`S ⊗ K` sends `x × y` to `δ x × y` for `x ∈ Hₚ(S.X₃)` and `y ∈ H_q(K)`.  Unlike for `K ⊗ S`
-(`HomologicalComplex.homologyCross_comp_δ`), no sign appears. -/
+/-- *The connecting morphism on a cross product, tensoring on the right.* If {lean}`S` is a short
+exact sequence of complexes and $`S \otimes K` is again short exact, then the connecting morphism of
+$`S \otimes K` sends $`x \times y` to $`\delta x \times y` for $`x \in H_p` of {lean}`S.X₃` and
+$`y \in H_q(K)`. Unlike for $`K \otimes S` ({name}`HomologicalComplex.homologyCross_comp_δ`), no
+sign appears. -/
 theorem homologyCross_comp_δ_right :
     homologyCross S.X₃ K p q n h ≫ hSK.δ n n' (h ▸ h' ▸ c.rel_add hp q) =
       (hS.δ p p' hp ▷ K.homology q) ≫ homologyCross S.X₁ K p' q n' h' := by

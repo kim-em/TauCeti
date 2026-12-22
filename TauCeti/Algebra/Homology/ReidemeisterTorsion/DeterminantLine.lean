@@ -19,145 +19,160 @@ import TauCeti.LinearAlgebra.Exact
 import TauCeti.LinearAlgebra.ExteriorPower.Basic
 import TauCeti.LinearAlgebra.LinearIndependent.Fin
 import TauCeti.RingTheory.PicardGroup.Contraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant line of a two-periodic or bounded complex
 
-Let `C` be a two-periodic complex of finite-dimensional vector spaces over a field `K`, a complex
-for the shape `ComplexShape.up (ZMod 2)` with differentials `d₀ : C₀ → C₁` and `d₁ : C₁ → C₀`.
-Write `Zᵢ`, `Bᵢ` and `Hᵢ` for its cycles, boundaries and homology, and `C₁ / B₁` for the opcycles
-in odd degree. The determinant lines `det V = ⋀^top V` (`TauCeti.detLine`) of its terms and of its
-homology are related by a canonical isomorphism, with no choice of bases,
+Let $`C` be a two-periodic complex of finite-dimensional vector spaces over a field $`K`, a complex
+for the shape {lean}`ComplexShape.up (ZMod 2)` with differentials $`d_0 : C_0 \to C_1` and
+$`d_1 : C_1 \to C_0`. Write $`Z_i`, $`B_i` and $`H_i` for its cycles, boundaries and homology, and
+$`C_1 / B_1` for the opcycles in odd degree. The determinant lines
+$`\det V = \bigwedge^{\mathrm{top}} V` ({name}`TauCeti.detLine`) of its terms and of its homology
+are related by a canonical isomorphism, with no choice of bases,
 
-`det C₀ ⊗ (det C₁)^* ≃ det H₀ ⊗ (det H₁)^*`
+$`\det C_0 \otimes (\det C_1)^* \simeq \det H_0 \otimes (\det H_1)^*`
 
-(`HomologicalComplex.parityDetLineEquiv`), the *determinant readout* of `C`, in the even-then-odd
-order. It comes from the two exact sequences
+({forward}`HomologicalComplex.parityDetLineEquiv`), the _determinant readout_ of $`C`, in the
+even-then-odd order. It comes from the two exact sequences
 
-`0 → Z₀ → C₀ → C₁ → C₁ / B₁ → 0` and `0 → H₁ → C₁ / B₁ → Z₀ → H₀ → 0`,
+$`0 \to Z_0 \to C_0 \to C_1 \to C_1 / B_1 \to 0` and
+$`0 \to H_1 \to C_1 / B_1 \to Z_0 \to H_0 \to 0`,
 
-the second being Mathlib's `HomologicalComplex.HomologySequence.composableArrows₃`. By
-`TauCeti.detLineFourTermEquiv` the first identifies `det C₀ ⊗ (det C₁)^*` with
-`det Z₀ ⊗ (det (C₁ / B₁))^*`, and the second identifies `det (C₁ / B₁) ⊗ (det Z₀)^*` with
-`det H₁ ⊗ (det H₀)^*`. The readout is the first isomorphism followed by the inverse transpose of
-the second, through the canonical isomorphisms `L ⊗ M^* ≃ (M ⊗ L^*)^*`
-(`TensorProduct.dualFlipEquiv`).
+the second being Mathlib's {name}`HomologicalComplex.HomologySequence.composableArrows₃`. By
+{name}`TauCeti.detLineFourTermEquiv` the first identifies $`\det C_0 \otimes (\det C_1)^*` with
+$`\det Z_0 \otimes (\det (C_1 / B_1))^*`, and the second identifies
+$`\det (C_1 / B_1) \otimes (\det Z_0)^*` with $`\det H_1 \otimes (\det H_0)^*`. The readout is the
+first isomorphism followed by the inverse transpose of the second, through the canonical
+isomorphisms $`L \otimes M^* \simeq (M \otimes L^*)^*` ({name}`TensorProduct.dualFlipEquiv`).
 
-The readout is computed by Milnor's recipe for torsion. Choose bases `b₀` of `B₀` and `b₁` of
-`B₁`, lifts `s₁ ∈ C₁` of `b₀` through `d₁` and `s₀ ∈ C₀` of `b₁` through `d₀`, and cycles `y₀`,
-`y₁` representing bases `h₀`, `h₁` of `H₀`, `H₁`. Then the readout sends
-`(b₀ ∧ y₀ ∧ s₀) ⊗ φ` to `φ (b₁ ∧ y₁ ∧ s₁) • (h₀ ⊗ ξ)`, where `ξ` is the functional on `det H₁`
-with `ξ h₁ = 1` (`HomologicalComplex.parityDetLineEquiv_tmul`). In particular, for ordered bases
-`c₀`, `c₁` of `C₀`, `C₁`, the readout of `c₀ ⊗ c₁^*` is the ratio
-`[b₁ y₁ s₁ / c₁] · [b₀ y₀ s₀ / c₀]⁻¹` of the odd bracket by the even bracket times `h₀ ⊗ h₁^*`.
+The readout is computed by Milnor's recipe for torsion. Choose bases $`b_0` of $`B_0` and $`b_1` of
+$`B_1`, lifts $`s_1 \in C_1` of $`b_0` through $`d_1` and $`s_0 \in C_0` of $`b_1` through $`d_0`,
+and cycles $`y_0`, $`y_1` representing bases $`h_0`, $`h_1` of $`H_0`, $`H_1`. Then the readout
+sends $`(b_0 \land y_0 \land s_0) \otimes \varphi` to
+$`\varphi (b_1 \land y_1 \land s_1) \cdot (h_0 \otimes \xi)`, where $`\xi` is the functional on
+$`\det H_1` with $`\xi h_1 = 1` ({forward}`HomologicalComplex.parityDetLineEquiv_tmul`). In
+particular, for ordered bases $`c_0`, $`c_1` of $`C_0`, $`C_1`, the readout of $`c_0 \otimes c_1^*`
+is the ratio $`[b_1 y_1 s_1 / c_1] \cdot [b_0 y_0 s_0 / c_0]^{-1}` of the odd bracket by the even
+bracket times $`h_0 \otimes h_1^*`.
 
-For ordered bases `c` of the chain spaces and `h` of the homology, the readout of `c₀ ⊗ c₁^*` is
-the torsion with based homology `HomologicalComplex.parityTorsionWithHomology` times `h₀ ⊗ h₁^*`
-(`HomologicalComplex.parityDetLineEquiv_tmul_eq_parityTorsionWithHomology_smul`). For an acyclic
-complex the homology vanishes, its determinant lines are `⋀⁰ = K`, and the readout of `c₀ ⊗ c₁^*`
-is the torsion `HomologicalComplex.parityTorsion` of the based complex
-(`HomologicalComplex.parityDetLineEquiv_tmul_eq_parityTorsion_smul`), normalized so that
-multiplication by `a` from the odd to the even degree has torsion `a⁻¹`. Unlike the torsion, which
-is `0` on a complex that is not acyclic, the readout is an isomorphism for every complex; it is the
-determinant-line refinement of the torsion of two-periodic complexes such as Floer–Novikov
-complexes, and the torsion with based homology is its value in bases. It is natural: an
-isomorphism of two-periodic complexes intertwines the readouts with the isomorphisms of determinant
-lines it induces on the terms and on the homology (`HomologicalComplex.parityDetLineEquiv_congr`).
+For ordered bases $`c` of the chain spaces and $`h` of the homology, the readout of
+$`c_0 \otimes c_1^*` is the torsion with based homology
+{name}`HomologicalComplex.parityTorsionWithHomology` times $`h_0 \otimes h_1^*`
+({forward}`HomologicalComplex.parityDetLineEquiv_tmul_eq_parityTorsionWithHomology_smul`). For an
+acyclic complex the homology vanishes, its determinant lines are $`\bigwedge^0 = K`, and the readout
+of $`c_0 \otimes c_1^*` is the torsion {name}`HomologicalComplex.parityTorsion` of the based complex
+({forward}`HomologicalComplex.parityDetLineEquiv_tmul_eq_parityTorsion_smul`), normalized so that
+multiplication by $`a` from the odd to the even degree has torsion $`a^{-1}`. Unlike the torsion,
+which is $`0` on a complex that is not acyclic, the readout is an isomorphism for every complex; it
+is the determinant-line refinement of the torsion of two-periodic complexes such as Floer–Novikov
+complexes, and the torsion with based homology is its value in bases. It is natural: an isomorphism
+of two-periodic complexes intertwines the readouts with the isomorphisms of determinant lines it
+induces on the terms and on the homology ({forward}`HomologicalComplex.parityDetLineEquiv_congr`).
 
-For a based two-periodic complex `C` over a commutative ring `A`, with bases `c`, and a ring
-homomorphism `φ : A →+* K`, the coordinate base change `HomologicalComplex.matrixBaseChange c φ`
-has a readout too. Changing the bases `c` to `c'` gives an isomorphic base change, through the
-coordinate base change of the identity of `C` (`HomologicalComplex.matrixBaseChangeMapIso`). By
-naturality, this isomorphism carries the readout of the standard bases for `c'` to
-`φ [c'₀ / c₀] · φ [c₁ / c'₁]` times the readout of the standard bases for `c`, where `[c'ᵢ / cᵢ]`
-is the determinant of `c' i` with respect to `c i`
-(`HomologicalComplex.parityDetLineEquiv_matrixBaseChange_eq_mul_det`). On an acyclic base change
-this is the basis-change formula for the torsion of a coordinate base change
-(`HomologicalComplex.parityTorsion_matrixBaseChange_eq_mul_det`); the formula for the readout also
-holds when the base change is not acyclic, where the torsion is `0` and records nothing.
+For a based two-periodic complex $`C` over a commutative ring $`A`, with bases $`c`, and a ring
+homomorphism $`\varphi` from $`A` to $`K`, the coordinate base change
+{name}`HomologicalComplex.matrixBaseChange` of $`C` along $`c` and $`\varphi` has a readout
+too. Changing the bases $`c` to $`c'` gives an isomorphic base change, through the
+coordinate base change of the identity of $`C`
+({name}`HomologicalComplex.matrixBaseChangeMapIso`). By naturality, this isomorphism carries the
+readout of the standard bases for $`c'` to $`\varphi [c'_0 / c_0] \cdot \varphi [c_1 / c'_1]` times
+the readout of the standard bases for $`c`, where $`[c'_i / c_i]` is the determinant of $`c'_i` with
+respect to $`c_i` ({forward}`HomologicalComplex.parityDetLineEquiv_matrixBaseChange_eq_mul_det`). On
+an acyclic base change this is the basis-change formula for the torsion of a coordinate base change
+({name (scope := "TauCeti.Algebra.Homology.ReidemeisterTorsion.MatrixBaseChange")}`HomologicalComplex.parityTorsion_matrixBaseChange_eq_mul_det`);
+the formula for the readout also holds when the base change is not acyclic, where the torsion is
+$`0` and records nothing.
 
-The readout of the dual complex is the inverse of the readout, up to sign. Let `(D, e)` be a based
-two-periodic complex whose differentials have, in the bases `e`, the transposes of the matrices of
-the differentials of `(C, c)` in the opposite directions, the dual complex with the dual bases in
-coordinates, and give the homology of `C` and of `D` bases represented by cycles that pair to the
-identity matrix. Then the readout of `D` sends `e₀ ⊗ e₁^*` to
-`(-1) ^ ((r₀ + r₁) (m₀ + m₁)) τ(C, c, h)⁻¹` times the homology bases, where `r₀`, `r₁` are the ranks
-of the differentials of `C` and `m₀`, `m₁` the dimensions of its homology
-(`HomologicalComplex.parityDetLineEquiv_tmul_of_toMatrix_eq_transpose`): this is the duality of
-the torsion with based homology,
-`HomologicalComplex.parityTorsionWithHomology_eq_of_toMatrix_eq_transpose`. Unlike the duality of
-the torsion, it says something on a complex that is not acyclic.
+The readout of the dual complex is the inverse of the readout, up to sign. Let $`(D, e)` be a based
+two-periodic complex whose differentials have, in the bases $`e`, the transposes of the matrices of
+the differentials of $`(C, c)` in the opposite directions, the dual complex with the dual bases in
+coordinates, and give the homology of $`C` and of $`D` bases represented by cycles that pair to the
+identity matrix. Then the readout of $`D` sends $`e_0 \otimes e_1^*` to
+$`(-1)^{(r_0 + r_1) (m_0 + m_1)} \tau(C, c, h)^{-1}` times the homology bases, where $`r_0`, $`r_1`
+are the ranks of the differentials of $`C` and $`m_0`, $`m_1` the dimensions of its homology
+({forward}`HomologicalComplex.parityDetLineEquiv_tmul_of_toMatrix_eq_transpose`): this is the
+duality of the torsion with based homology,
+{name}`HomologicalComplex.parityTorsionWithHomology_eq_of_toMatrix_eq_transpose`. Unlike the duality
+of the torsion, it says something on a complex that is not acyclic.
 
-A bounded `ℤ`-graded complex `C` of finite-dimensional spaces, vanishing outside a finite set `S`
-of degrees, has a determinant readout too. Its parity fold `ChainComplex.parityFold C S` is the
-two-periodic complex with the products `C_ev = ∏ C_j` over the even and `C_odd = ∏ C_j` over the
-odd degrees `j ∈ S` as terms, and its homology in each parity is the product of the homologies of
-`C` in the degrees of that parity (`ChainComplex.parityFoldHomologyEquiv`). Composing the readout
-of the fold with these identifications gives the canonical isomorphism
+A bounded $`\mathbb{Z}`-graded complex $`C` of finite-dimensional spaces, vanishing outside a finite
+set $`S` of degrees, has a determinant readout too. Its parity fold {name}`ChainComplex.parityFold`
+of $`C` and $`S` is the two-periodic complex with the products $`C_{\mathrm{ev}} = \prod C_j` over
+the even and $`C_{\mathrm{odd}} = \prod C_j` over the odd degrees $`j \in S` as terms, and its
+homology in each parity is the product of the homologies of $`C` in the degrees of that parity
+({name}`ChainComplex.parityFoldHomologyEquiv`). Composing the readout of the fold with these
+identifications gives the canonical isomorphism
 
-`det C_ev ⊗ (det C_odd)^* ≃ det (∏_(j even) H_j) ⊗ (det (∏_(j odd) H_j))^*`
+$`\det C_{\mathrm{ev}} \otimes (\det C_{\mathrm{odd}})^* \simeq \det\left(\prod_{j \text{ even}} H_j\right) \otimes \left(\det\left(\prod_{j \text{ odd}} H_j\right)\right)^*`
 
-(`ChainComplex.parityFoldDetLineEquiv`), defined for every bounded complex, acyclic or not. It sends
-the exterior products of chain bases built from bases of the `C_j` to the torsion with based
-homology `HomologicalComplex.reidemeisterTorsionWithHomology` of `C` times the exterior products of
-the homology bases built from bases of the `H_j`, up to a sign, which depends on the orders of
-those bases and on the dimensions of the boundaries and the homology
-(`ChainComplex.parityFoldDetLineEquiv_tmul_eq_reidemeisterTorsionWithHomology_smul_or_eq_neg_smul`).
-On an acyclic complex this is the Reidemeister torsion `HomologicalComplex.reidemeisterTorsion`
-(`ChainComplex.parityFoldDetLineEquiv_tmul_eq_reidemeisterTorsion_smul_or_eq_neg_smul`).
+({forward}`ChainComplex.parityFoldDetLineEquiv`), defined for every bounded complex, acyclic or not.
+It sends the exterior products of chain bases built from bases of the $`C_j` to the torsion with
+based homology {name}`HomologicalComplex.reidemeisterTorsionWithHomology` of $`C` times the exterior
+products of the homology bases built from bases of the $`H_j`, up to a sign, which depends on the
+orders of those bases and on the dimensions of the boundaries and the homology
+({forward}`ChainComplex.parityFoldDetLineEquiv_tmul_eq_reidemeisterTorsionWithHomology_smul_or_eq_neg_smul`).
+On an acyclic complex this is the Reidemeister torsion
+{name}`HomologicalComplex.reidemeisterTorsion`
+({forward}`ChainComplex.parityFoldDetLineEquiv_tmul_eq_reidemeisterTorsion_smul_or_eq_neg_smul`).
 
-A two-periodic complex with one vanishing differential is a two-term complex, and its readout is
-the determinant line `LinearMap.detLine d = det (ker d) ⊗ (det (coker d))^*` of the other
-differential `d`. If `d₁ = 0`, then `H₀ = ker d₀` and `H₁ = coker d₀`
-(`HomologicalComplex.homologyLinearEquivKerOfIncomingDEqZero`,
-`HomologicalComplex.homologyLinearEquivQuotOfOutgoingDEqZero`), and through these identifications
-the readout is the isomorphism `det C₀ ⊗ (det C₁)^* ≃ det d₀` of the exact sequence
-`0 → ker d₀ → C₀ → C₁ → coker d₀ → 0` (`HomologicalComplex.congr_parityDetLineEquiv_of_d_one_zero`).
-If `d₀ = 0`, then `H₀ = coker d₁` and `H₁ = ker d₁`, and the readout is the inverse transpose of the
-isomorphism `det C₁ ⊗ (det C₀)^* ≃ det d₁` of `0 → ker d₁ → C₁ → C₀ → coker d₁ → 0`, for the
-canonical pairings of `L ⊗ M^*` with `M ⊗ L^*`
-(`HomologicalComplex.dualFlipEquiv_parityDetLineEquiv_of_d_zero_one`). The second case is the
-two-term complex with its differential from degree `1` to degree `0`, whose torsion is the inverse
-determinant (`HomologicalComplex.parityTorsion_of_d_zero_one`). These comparisons relate the
-readout to determinant lines `LinearMap.detLine` of finite-dimensional maps, such as `1 - P` for
-the linearized return map `P` of a periodic orbit.
+A two-periodic complex with one vanishing differential is a two-term complex, and its readout is the
+determinant line {name}`LinearMap.detLine`
+$`d = \det(\ker d) \otimes (\det(\operatorname{coker}(d)))^*` of the other differential $`d`. If
+$`d_1 = 0`, then $`H_0 = \ker d_0` and $`H_1 = \operatorname{coker}(d_0)`
+({name}`HomologicalComplex.homologyLinearEquivKerOfIncomingDEqZero`,
+{name}`HomologicalComplex.homologyLinearEquivQuotOfOutgoingDEqZero`), and through these
+identifications the readout is the isomorphism $`\det C_0 \otimes (\det C_1)^* \simeq \det d_0` of
+the exact sequence $`0 \to \ker d_0 \to C_0 \to C_1 \to \operatorname{coker}(d_0) \to 0`
+({forward}`HomologicalComplex.congr_parityDetLineEquiv_of_d_one_zero`). If $`d_0 = 0`, then
+$`H_0 = \operatorname{coker}(d_1)` and $`H_1 = \ker d_1`, and the readout is the inverse transpose
+of the isomorphism $`\det C_1 \otimes (\det C_0)^* \simeq \det d_1` of
+$`0 \to \ker d_1 \to C_1 \to C_0 \to \operatorname{coker}(d_1) \to 0`, for the canonical pairings of
+$`L \otimes M^*` with $`M \otimes L^*`
+({forward}`HomologicalComplex.dualFlipEquiv_parityDetLineEquiv_of_d_zero_one`). The second case is
+the two-term complex with its differential from degree $`1` to degree $`0`, whose torsion is the
+inverse determinant ({name}`HomologicalComplex.parityTorsion_of_d_zero_one`). These comparisons
+relate the readout to determinant lines {name}`LinearMap.detLine` of finite-dimensional maps, such
+as $`1 - P` for the linearized return map $`P` of a periodic orbit.
 
 ## Main definitions
 
-* `HomologicalComplex.parityDetLineEquiv`: the determinant readout
-  `det C₀ ⊗ (det C₁)^* ≃ det H₀ ⊗ (det H₁)^*` of a two-periodic complex.
-* `ChainComplex.parityFoldDetLineEquiv`: the determinant readout of a bounded complex.
+* {forward}`HomologicalComplex.parityDetLineEquiv`: the determinant readout
+  $`\det C_0 \otimes (\det C_1)^* \simeq \det H_0 \otimes (\det H_1)^*` of a two-periodic complex.
+* {forward}`ChainComplex.parityFoldDetLineEquiv`: the determinant readout of a bounded complex.
 
 ## Main results
 
-* `HomologicalComplex.parityDetLineEquiv_tmul`: its value on exterior products of bases made of
-  boundaries, homology representatives and lifts.
-* `HomologicalComplex.parityDetLineEquiv_tmul_eq_parityTorsionWithHomology_smul`: the readout of
-  the chain bases is the torsion with based homology times the homology bases.
-* `HomologicalComplex.parityDetLineEquiv_tmul_eq_parityTorsion_smul`: on an acyclic complex, the
-  readout of the chain bases is the torsion.
-* `HomologicalComplex.parityDetLineEquiv_congr`: naturality of the readout under isomorphisms of
-  complexes.
-* `HomologicalComplex.congr_parityDetLineEquiv_of_d_one_zero`,
-  `HomologicalComplex.dualFlipEquiv_parityDetLineEquiv_of_d_zero_one`: the readout of a two-term
-  complex is the four-term isomorphism of its differential, with values in `LinearMap.detLine`, or
-  its inverse transpose.
-* `HomologicalComplex.parityDetLineEquiv_matrixBaseChange_eq_mul_det`: the basis-change formula for
-  the determinant readout of a coordinate base change.
-* `HomologicalComplex.parityDetLineEquiv_tmul_of_toMatrix_eq_transpose`: the dualization formula
-  for the determinant readout.
-* `ChainComplex.parityFoldDetLineEquiv_tmul_eq_reidemeisterTorsionWithHomology_smul_or_eq_neg_smul`:
-  on a bounded complex, the readout of the chain bases is the torsion with based homology times
-  the homology bases, up to sign.
-* `ChainComplex.parityFoldDetLineEquiv_tmul_eq_reidemeisterTorsion_smul_or_eq_neg_smul`: on an
-  acyclic bounded complex, the readout of the chain bases is the Reidemeister torsion up to sign.
+* {forward}`HomologicalComplex.parityDetLineEquiv_tmul`: its value on exterior products of bases
+  made of boundaries, homology representatives and lifts.
+* {forward}`HomologicalComplex.parityDetLineEquiv_tmul_eq_parityTorsionWithHomology_smul`: the
+  readout of the chain bases is the torsion with based homology times the homology bases.
+* {forward}`HomologicalComplex.parityDetLineEquiv_tmul_eq_parityTorsion_smul`: on an acyclic
+  complex, the readout of the chain bases is the torsion.
+* {forward}`HomologicalComplex.parityDetLineEquiv_congr`: naturality of the readout under
+  isomorphisms of complexes.
+* {forward}`HomologicalComplex.congr_parityDetLineEquiv_of_d_one_zero`,
+  {forward}`HomologicalComplex.dualFlipEquiv_parityDetLineEquiv_of_d_zero_one`: the readout of a
+  two-term complex is the four-term isomorphism of its differential, with values in
+  {name}`LinearMap.detLine`, or its inverse transpose.
+* {forward}`HomologicalComplex.parityDetLineEquiv_matrixBaseChange_eq_mul_det`: the basis-change
+  formula for the determinant readout of a coordinate base change.
+* {forward}`HomologicalComplex.parityDetLineEquiv_tmul_of_toMatrix_eq_transpose`: the dualization
+  formula for the determinant readout.
+* {forward}`ChainComplex.parityFoldDetLineEquiv_tmul_eq_reidemeisterTorsionWithHomology_smul_or_eq_neg_smul`:
+  on a bounded complex, the readout of the chain bases is the torsion with based homology times the
+  homology bases, up to sign.
+* {forward}`ChainComplex.parityFoldDetLineEquiv_tmul_eq_reidemeisterTorsion_smul_or_eq_neg_smul`: on
+  an acyclic bounded complex, the readout of the chain bases is the Reidemeister torsion up to sign.
 
 ## References
 
-* J. Milnor, *Whitehead torsion*, Bull. Amer. Math. Soc. 72 (1966), §3.
+* J. Milnor, _Whitehead torsion_, Bull. Amer. Math. Soc. 72 (1966), §3.
 * F. Knudsen, D. Mumford, *The projectivity of the moduli space of stable curves I: Preliminaries
   on "det" and "Div"*, Math. Scand. 39 (1976), 19–55 (determinant lines of complexes).
-* V. Turaev, *Introduction to combinatorial torsions*, Birkhäuser 2001, Chapter I.
+* V. Turaev, _Introduction to combinatorial torsions_, Birkhäuser 2001, Chapter I.
 * M. Hutchings, Y.-J. Lee, *Circle-valued Morse theory, Reidemeister torsion, and Seiberg–Witten
   invariants of 3-manifolds*, Topology 38 (1999), §2 (torsion of two-periodic complexes).
 -/
@@ -173,8 +188,9 @@ namespace HomologicalComplex
 
 variable {K : Type*} [Field K]
 
-/-- Transporting `x ⊗ ξQ` through the flips along an isomorphism `B : Q ⊗ Z^* ≃ H₁ ⊗ H₀^*` of
-tensor products of lines, from its values on `ωQ ⊗ φ'` with `ξQ ωQ = 1`. -/
+/-- Transporting {lean}`x ⊗ₜ[K] ξQ` through the flips along an isomorphism
+$`B : Q \otimes Z^* \simeq H_1 \otimes H_0^*` of tensor products of lines, from its values on
+$`\omega_Q \otimes \varphi'` with {lean}`ξQ ωQ = 1`. -/
 private theorem dualFlipEquiv_symm_dualMap_dualFlipEquiv_tmul {Z Q H₀ H₁ : Type*}
     [AddCommGroup Z] [Module K Z] [AddCommGroup Q] [Module K Q] [AddCommGroup H₀] [Module K H₀]
     [AddCommGroup H₁] [Module K H₁] [FiniteDimensional K Z] [FiniteDimensional K Q]
@@ -198,8 +214,8 @@ private theorem dualFlipEquiv_symm_dualMap_dualFlipEquiv_tmul {Z Q H₀ H₁ : T
 variable (C : HomologicalComplex (ModuleCat K) (ComplexShape.up (ZMod 2)))
   [FiniteDimensional K (C.X 0)] [FiniteDimensional K (C.X 1)]
 
-/-- The isomorphism `det C₀ ⊗ (det C₁)^* ≃ det Z₀ ⊗ (det (C₁ / B₁))^*` of the exact sequence
-`0 → Z₀ → C₀ → C₁ → C₁ / B₁ → 0`. -/
+/-- The isomorphism $`\det C_0 \otimes (\det C_1)^* \simeq \det Z_0 \otimes (\det (C_1 / B_1))^*` of
+the exact sequence $`0 \to Z_0 \to C_0 \to C_1 \to C_1 / B_1 \to 0`. -/
 private def evenFourTermEquiv :
     detLine K (C.X 0) ⊗[K] Dual K (detLine K (C.X 1)) ≃ₗ[K]
       detLine K (C.cycles 0) ⊗[K] Dual K (detLine K (C.opcycles 1)) :=
@@ -208,8 +224,8 @@ private def evenFourTermEquiv :
     (C.moduleCat_exact_d_pOpcycles prev_zmod_two_one)
     (C.moduleCat_pOpcycles_surjective 1)
 
-/-- The isomorphism `det (C₁ / B₁) ⊗ (det Z₀)^* ≃ det H₁ ⊗ (det H₀)^*` of the exact sequence
-`0 → H₁ → C₁ / B₁ → Z₀ → H₀ → 0`. -/
+/-- The isomorphism $`\det (C_1 / B_1) \otimes (\det Z_0)^* \simeq \det H_1 \otimes (\det H_0)^*` of
+the exact sequence $`0 \to H_1 \to C_1 / B_1 \to Z_0 \to H_0 \to 0`. -/
 private def oddFourTermEquiv :
     detLine K (C.opcycles 1) ⊗[K] Dual K (detLine K (C.cycles 0)) ≃ₗ[K]
       detLine K (C.homology 1) ⊗[K] Dual K (detLine K (C.homology 0)) :=
@@ -218,12 +234,13 @@ private def oddFourTermEquiv :
     (C.moduleCat_exact_opcyclesToCycles_homologyπ (by decide))
     (C.moduleCat_homologyπ_surjective 0)
 
-/-- The **determinant readout** of a two-periodic complex `C` of finite-dimensional vector spaces:
-the canonical isomorphism `det C₀ ⊗ (det C₁)^* ≃ det H₀ ⊗ (det H₁)^*`. It is the isomorphism of
-the exact sequence `0 → Z₀ → C₀ → C₁ → C₁ / B₁ → 0`, followed by the inverse transpose of that of
-`0 → H₁ → C₁ / B₁ → Z₀ → H₀ → 0`. Its value on exterior products is `parityDetLineEquiv_tmul`; on
-chain and homology bases it reads off the torsion with based homology
-(`parityDetLineEquiv_tmul_eq_parityTorsionWithHomology_smul`). -/
+/-- The *determinant readout* of a two-periodic complex {lean}`C` of finite-dimensional vector
+spaces: the canonical isomorphism
+$`\det C_0 \otimes (\det C_1)^* \simeq \det H_0 \otimes (\det H_1)^*`. It is the isomorphism of the
+exact sequence $`0 \to Z_0 \to C_0 \to C_1 \to C_1 / B_1 \to 0`, followed by the inverse transpose
+of that of $`0 \to H_1 \to C_1 / B_1 \to Z_0 \to H_0 \to 0`. Its value on exterior products is
+{forward}`parityDetLineEquiv_tmul`; on chain and homology bases it reads off the torsion with based
+homology ({forward}`parityDetLineEquiv_tmul_eq_parityTorsionWithHomology_smul`). -/
 def parityDetLineEquiv :
     detLine K (C.X 0) ⊗[K] Dual K (detLine K (C.X 1)) ≃ₗ[K]
       detLine K (C.homology 0) ⊗[K] Dual K (detLine K (C.homology 1)) :=
@@ -256,7 +273,7 @@ private theorem parityDetLineEquiv_tmul_of {β : detLine K (C.X 0)} {φ : Dual K
 /-! ### Dimensions -/
 
 omit [FiniteDimensional K (C.X 1)] in
-/-- `dim Z₀ = dim B₀ + dim H₀`. -/
+/-- $`\dim Z_0 = \dim B_0 + \dim H_0`. -/
 private theorem finrank_cycles_zero :
     finrank K (C.cycles 0) = finrank K (LinearMap.range (C.d 1 0).hom) +
       finrank K (C.homology 0) := by
@@ -267,7 +284,7 @@ private theorem finrank_cycles_zero :
   omega
 
 omit [FiniteDimensional K (C.X 0)] in
-/-- `dim (C₁ / B₁) = dim H₁ + dim B₀`. -/
+/-- $`\dim (C_1 / B_1) = \dim H_1 + \dim B_0`. -/
 private theorem finrank_opcycles_one :
     finrank K (C.opcycles 1) = finrank K (C.homology 1) +
       finrank K (LinearMap.range (C.d 1 0).hom) := by
@@ -278,7 +295,7 @@ private theorem finrank_opcycles_one :
   omega
 
 omit [FiniteDimensional K (C.X 0)] in
-/-- The image of `C₁ / B₁` in `Z₀` has the dimension of `B₀`. -/
+/-- The image of $`C_1 / B_1` in $`Z_0` has the dimension of $`B_0`. -/
 private theorem finrank_range_opcyclesToCycles :
     finrank K (LinearMap.range (C.opcyclesToCycles 1 0).hom) =
       finrank K (LinearMap.range (C.d 1 0).hom) := by
@@ -297,13 +314,13 @@ variable {p q m₀ m₁ : ℕ}
   {h₁ : Basis (Fin m₁) K (C.homology 1)} {y₁ : Fin m₁ → C.cycles 1}
 
 omit [FiniteDimensional K (C.X 0)] [FiniteDimensional K (C.X 1)] in
-/-- The boundaries of the lifts `s₁` are the cycles `b₀`. -/
+/-- The boundaries of the lifts {lean}`s₁` are the cycles {lean}`b₀`. -/
 private theorem iCycles_toCycles_apply (hs₁ : ∀ l, (C.d 1 0).hom (s₁ l) = b₀ l) (l : Fin p) :
     C.iCycles 0 (C.toCycles 1 0 (s₁ l)) = b₀ l :=
   (C.moduleCat_iCycles_toCycles_apply 0 1 (s₁ l)).trans (hs₁ l)
 
 omit [FiniteDimensional K (C.X 0)] [FiniteDimensional K (C.X 1)] in
-/-- The images in `C₁ / B₁` of odd cycles representing homology classes are the images of those
+/-- The images in $`C_1 / B_1` of odd cycles representing homology classes are the images of those
 classes. -/
 private theorem pOpcycles_comp_iCycles (hy₁ : ∀ k, C.homologyπ 1 (y₁ k) = h₁ k) :
     ((C.pOpcycles 1).hom ∘ fun k ↦ C.iCycles 1 (y₁ k)) = (C.homologyι 1).hom ∘ h₁ :=
@@ -312,7 +329,7 @@ private theorem pOpcycles_comp_iCycles (hy₁ : ∀ k, C.homologyπ 1 (y₁ k) =
     exact (C.moduleCat_homologyι_homologyπ_apply 1 (y₁ k)).symm
 
 omit [FiniteDimensional K (C.X 0)] [FiniteDimensional K (C.X 1)] in
-/-- The images in `C₁ / B₁` of the odd cycles `y₁` and of the lifts `s₁` are linearly
+/-- The images in $`C_1 / B_1` of the odd cycles {lean}`y₁` and of the lifts {lean}`s₁` are linearly
 independent. -/
 private theorem linearIndependent_pOpcycles_comp_append (hs₁ : ∀ l, (C.d 1 0).hom (s₁ l) = b₀ l)
     (hy₁ : ∀ k, C.homologyπ 1 (y₁ k) = h₁ k) :
@@ -413,12 +430,13 @@ private theorem oddFourTermEquiv_tmul (hy₀ : ∀ k, C.homologyπ 0 (y₀ k) = 
     funext k
     exact hy₀ (Fin.cast hm₀ k)
 
-/-- **The value of the determinant readout.** Let `b₀`, `b₁` be bases of the boundaries
-`B₀ = im d₁` and `B₁ = im d₀`, `s₁` lifts of `b₀` through `d₁` and `s₀` lifts of `b₁` through
-`d₀`, and `y₀`, `y₁` cycles representing bases `h₀`, `h₁` of the homology. Let `β ∈ det C₀` and
-`γ ∈ det C₁` be the exterior products of `(b₀, y₀, s₀)` and `(b₁, y₁, s₁)`, `η₀`, `η₁` those of
-`h₀`, `h₁`, and `ξ` a functional on `det H₁` with `ξ η₁ = 1`. Then the readout sends `β ⊗ φ` to
-`φ γ • (η₀ ⊗ ξ)`. -/
+/-- *The value of the determinant readout.* Let {lean}`b₀`, {lean}`b₁` be bases of the boundaries
+$`B_0 = im d_1` and $`B_1 = im d_0`, {lean}`s₁` lifts of {lean}`b₀` through $`d_1` and {lean}`s₀`
+lifts of {lean}`b₁` through $`d_0`, and {lean}`y₀`, {lean}`y₁` cycles representing bases {lean}`h₀`,
+{lean}`h₁` of the homology. Let $`\beta \in \det C_0` and $`\gamma \in \det C_1` be the exterior
+products of $`(b_0, y_0, s_0)` and $`(b_1, y_1, s_1)`, {lean}`η₀`, {lean}`η₁` those of {lean}`h₀`,
+{lean}`h₁`, and {lean}`ξ` a functional on $`\det H_1` with {lean}`ξ η₁ = 1`. Then the readout sends
+$`\beta \otimes \varphi` to $`\varphi \gamma \cdot (\eta_0 \otimes \xi)`. -/
 theorem parityDetLineEquiv_tmul (hs₀ : ∀ l, (C.d 0 1).hom (s₀ l) = b₁ l)
     (hs₁ : ∀ l, (C.d 1 0).hom (s₁ l) = b₀ l) (hy₀ : ∀ k, C.homologyπ 0 (y₀ k) = h₀ k)
     (hy₁ : ∀ k, C.homologyπ 1 (y₁ k) = h₁ k) {β : detLine K (C.X 0)}
@@ -480,13 +498,14 @@ private theorem ιMulti_append_eq_torsionBracketWithHomology_smul {n : ZMod 2 �
     ← TauCeti.ExteriorAlgebra.ιMulti_comp_cast hn]
   exact congrArg Subtype.val ((c j).exteriorPower_ιMulti_eq_det_smul _)
 
-/-- **The determinant readout is the torsion with based homology.** Let `ω₀`, `ω₁` be the exterior
-products of ordered bases `c 0`, `c 1` of `C₀`, `C₁`, and `ξ₁` the functional on `det C₁` with
-`ξ₁ ω₁ = 1`. Let `η₀`, `η₁` be the exterior products of ordered bases `h 0`, `h 1` of the homology
-`H₀`, `H₁`, and `ξ` the functional on `det H₁` with `ξ η₁ = 1`. Then the readout sends `ω₀ ⊗ ξ₁` to
-`τ(C, c, h) • (η₀ ⊗ ξ)`, where `τ(C, c, h)` is the torsion
-`HomologicalComplex.parityTorsionWithHomology` of the complex with based homology. This holds
-whether or not `C` is acyclic. -/
+/-- *The determinant readout is the torsion with based homology.* Let {lean}`ω₀`, {lean}`ω₁` be the
+exterior products of ordered bases {lean}`c 0`, {lean}`c 1` of $`C_0`, $`C_1`, and {lean}`ξ₁` the
+functional on $`\det C_1` with {lean}`ξ₁ ω₁ = 1`. Let {lean}`η₀`, {lean}`η₁` be the exterior
+products of ordered bases {lean}`h 0`, {lean}`h 1` of the homology $`H_0`, $`H_1`, and {lean}`ξ` the
+functional on $`\det H_1` with {lean}`ξ η₁ = 1`. Then the readout sends $`\omega_0 \otimes \xi_1` to
+$`\tau(C, c, h) \cdot (\eta_0 \otimes \xi)`, where $`\tau(C, c, h)` is the torsion
+{name}`HomologicalComplex.parityTorsionWithHomology` of the complex with based homology. This holds
+whether or not {lean}`C` is acyclic. -/
 theorem parityDetLineEquiv_tmul_eq_parityTorsionWithHomology_smul {n m : ZMod 2 → ℕ}
     (c : ∀ i, Basis (Fin (n i)) K (C.X i)) (h : ∀ i, Basis (Fin (m i)) K (C.homology i))
     {ω₀ : detLine K (C.X 0)}
@@ -531,12 +550,13 @@ theorem parityDetLineEquiv_tmul_eq_parityTorsionWithHomology_smul {n m : ZMod 2 
 
 /-! ### Acyclic complexes -/
 
-/-- **On an acyclic complex the determinant readout is the torsion.** Let `ω₀`, `ω₁` be the
-exterior products of ordered bases `c 0`, `c 1` of `C₀`, `C₁`, and `ξ₁` the functional on `det C₁`
-with `ξ₁ ω₁ = 1`. The homology of an acyclic complex vanishes; let `η₀ ∈ det H₀` and
-`η₁ ∈ det H₁` be the empty exterior products `1`, and `ξ` the functional on `det H₁` with
-`ξ η₁ = 1`. Then the readout sends `ω₀ ⊗ ξ₁` to `τ(C, c) • (η₀ ⊗ ξ)`, where `τ(C, c)` is the
-torsion `HomologicalComplex.parityTorsion`. -/
+/-- *On an acyclic complex the determinant readout is the torsion.* Let {lean}`ω₀`, {lean}`ω₁` be
+the exterior products of ordered bases {lean}`c 0`, {lean}`c 1` of $`C_0`, $`C_1`, and {lean}`ξ₁`
+the functional on $`\det C_1` with {lean}`ξ₁ ω₁ = 1`. The homology of an acyclic complex vanishes;
+let $`\eta_0 \in \det H_0` and $`\eta_1 \in \det H_1` be the empty exterior products $`1`, and
+{lean}`ξ` the functional on $`\det H_1` with {lean}`ξ η₁ = 1`. Then the readout sends
+$`\omega_0 \otimes \xi_1` to $`\tau(C, c) \cdot (\eta_0 \otimes \xi)`, where $`\tau(C, c)` is the
+torsion {name}`HomologicalComplex.parityTorsion`. -/
 theorem parityDetLineEquiv_tmul_eq_parityTorsion_smul (h : C.Acyclic) {n : ZMod 2 → ℕ}
     (c : ∀ i, Basis (Fin (n i)) K (C.X i)) {ω₀ : detLine K (C.X 0)}
     (hω₀ : (ω₀ : ExteriorAlgebra K (C.X 0)) = ExteriorAlgebra.ιMulti K (n 0) (c 0))
@@ -563,7 +583,7 @@ section Naturality
 variable {C' : HomologicalComplex (ModuleCat K) (ComplexShape.up (ZMod 2))}
   [FiniteDimensional K (C'.X 0)] [FiniteDimensional K (C'.X 1)] (e : C ≅ C')
 
-/-- Naturality of `evenFourTermEquiv` under an isomorphism of complexes. -/
+/-- Naturality of {name}`evenFourTermEquiv` under an isomorphism of complexes. -/
 private theorem evenFourTermEquiv_congr (t : detLine K (C.X 0) ⊗[K] Dual K (detLine K (C.X 1))) :
     evenFourTermEquiv C' (TensorProduct.congr (Hom.isoApp e 0).toLinearEquiv.detLineCongr
         (Hom.isoApp e 1).toLinearEquiv.detLineCongr.symm.dualMap t) =
@@ -574,7 +594,7 @@ private theorem evenFourTermEquiv_congr (t : detLine K (C.X 0) ⊗[K] Dual K (de
     (LinearMap.ext fun x ↦ ConcreteCategory.congr_hom (e.hom.comm 0 1) x)
     (LinearMap.ext fun x ↦ (ConcreteCategory.congr_hom (p_opcyclesMap e.hom 1) x).symm) t
 
-/-- Naturality of `oddFourTermEquiv` under an isomorphism of complexes. -/
+/-- Naturality of {name}`oddFourTermEquiv` under an isomorphism of complexes. -/
 private theorem oddFourTermEquiv_congr
     (t : detLine K (C.opcycles 1) ⊗[K] Dual K (detLine K (C.cycles 0))) :
     oddFourTermEquiv C' (TensorProduct.congr (opcyclesMapIso e 1).toLinearEquiv.detLineCongr
@@ -586,9 +606,9 @@ private theorem oddFourTermEquiv_congr
     (LinearMap.ext fun x ↦ ConcreteCategory.congr_hom (opcyclesToCycles_naturality e.hom 1 0) x)
     (LinearMap.ext fun x ↦ (ConcreteCategory.congr_hom (homologyπ_naturality e.hom 0) x).symm) t
 
-/-- **Naturality of the determinant readout.** An isomorphism `e : C ≅ C'` of two-periodic
+/-- *Naturality of the determinant readout.* An isomorphism $`e : C \cong C'` of two-periodic
 complexes intertwines their determinant readouts with the isomorphisms of determinant lines that
-`e` induces on the terms and on the homology. -/
+{lean}`e` induces on the terms and on the homology. -/
 theorem parityDetLineEquiv_congr (t : detLine K (C.X 0) ⊗[K] Dual K (detLine K (C.X 1))) :
     C'.parityDetLineEquiv (TensorProduct.congr (Hom.isoApp e 0).toLinearEquiv.detLineCongr
         (Hom.isoApp e 1).toLinearEquiv.detLineCongr.symm.dualMap t) =
@@ -618,8 +638,8 @@ end Naturality
 section TwoTerm
 
 omit [FiniteDimensional K (C.X 0)] [FiniteDimensional K (C.X 1)] in
-/-- If `d₁ = 0`, the identification `Z₀ ≃ H₀ ≃ ker d₀` is compatible with the inclusions into
-`C₀`. -/
+/-- If $`d_1 = 0`, the identification $`Z_0 \simeq H_0 \simeq \ker d_0` is compatible with the
+inclusions into $`C_0`. -/
 private theorem subtype_comp_homologyLinearEquivKerOfIncomingDEqZero (hd : C.d 1 0 = 0)
     (hπ : Function.Bijective (C.homologyπ 0).hom) :
     (LinearMap.ker (C.d 0 1).hom).subtype ∘ₗ (LinearEquiv.ofBijective _ hπ ≪≫ₗ
@@ -633,8 +653,8 @@ private theorem subtype_comp_homologyLinearEquivKerOfIncomingDEqZero (hd : C.d 1
     coe_moduleCatCyclesToKer]
 
 omit [FiniteDimensional K (C.X 0)] [FiniteDimensional K (C.X 1)] in
-/-- If `d₁ = 0`, the identification `C₁ / B₁ ≃ H₁ ≃ coker d₀` is compatible with the projections
-from `C₁`. -/
+/-- If $`d_1 = 0`, the identification $`C_1 / B_1 \simeq H_1 \simeq \operatorname{coker}(d_0)` is
+compatible with the projections from $`C_1`. -/
 private theorem mkQ_comp_homologyLinearEquivQuotOfOutgoingDEqZero (hd : C.d 1 0 = 0)
     (hι : Function.Bijective (C.homologyι 1).hom) :
     (LinearMap.range (C.d 0 1).hom).mkQ ∘ₗ (LinearEquiv.refl K (C.X 1)).toLinearMap =
@@ -651,7 +671,8 @@ private theorem mkQ_comp_homologyLinearEquivQuotOfOutgoingDEqZero (hd : C.d 1 0 
   rw [hx, LinearEquiv.apply_symm_apply, LinearEquiv.refl_apply, Submodule.mkQ_apply]
 
 omit [FiniteDimensional K (C.X 0)] [FiniteDimensional K (C.X 1)] in
-/-- If `d₀ = 0`, the identification `H₁ ≃ ker d₁` is compatible with `H₁ → C₁ / B₁ ≃ C₁`. -/
+/-- If $`d_0 = 0`, the identification $`H_1 \simeq \ker d_1` is compatible with
+$`H_1 \to C_1 / B_1 \simeq C_1`. -/
 private theorem subtype_comp_homologyLinearEquivKerOfIncomingDEqZero_eq (hd : C.d 0 1 = 0)
     (hp : Function.Bijective (C.pOpcycles 1).hom) :
     (LinearMap.ker (C.d 1 0).hom).subtype ∘ₗ
@@ -666,8 +687,8 @@ private theorem subtype_comp_homologyLinearEquivKerOfIncomingDEqZero_eq (hd : C.
     LinearEquiv.ofBijective_symm_apply_apply]
 
 omit [FiniteDimensional K (C.X 0)] [FiniteDimensional K (C.X 1)] in
-/-- The differential `d₁` is compatible with the map `C₁ / B₁ → Z₀` it induces, through
-`C₁ ≃ C₁ / B₁` and `Z₀ ≃ C₀` when these are isomorphisms. -/
+/-- The differential $`d_1` is compatible with the map $`C_1 / B_1 \to Z_0` it induces, through
+$`C_1 \simeq C_1 / B_1` and $`Z_0 \simeq C_0` when these are isomorphisms. -/
 private theorem d_comp_symm_eq_comp_opcyclesToCycles (hp : Function.Bijective (C.pOpcycles 1).hom)
     (hi : Function.Bijective (C.iCycles 0).hom) :
     (C.d 1 0).hom ∘ₗ (LinearEquiv.ofBijective _ hp).symm.toLinearMap =
@@ -678,11 +699,12 @@ private theorem d_comp_symm_eq_comp_opcyclesToCycles (hp : Function.Bijective (C
   rw [LinearEquiv.ofBijective_symm_apply_apply, C.moduleCat_opcyclesToCycles_pOpcycles_apply]
   exact (C.moduleCat_iCycles_toCycles_apply _ _ x).symm
 
-/-- **The determinant readout of a complex with `d₁ = 0`.** If `d₁ : C₁ → C₀` vanishes, then
-`H₀ = ker d₀` and `H₁ = coker d₀`, and the readout, read through these identifications, is the
-isomorphism `det C₀ ⊗ (det C₁)^* ≃ det (ker d₀) ⊗ (det (coker d₀))^*` of the exact sequence
-`0 → ker d₀ → C₀ → C₁ → coker d₀ → 0`, with values in the determinant line `LinearMap.detLine` of
-`d₀`. -/
+/-- *The determinant readout of a complex with $`d_1 = 0`.* If $`d_1 : C_1 \to C_0` vanishes, then
+$`H_0 = \ker d_0` and $`H_1 = \operatorname{coker}(d_0)`, and the readout, read through these
+identifications, is the isomorphism
+$`\det C_0 \otimes (\det C_1)^* \simeq \det(\ker d_0) \otimes (\det(\operatorname{coker}(d_0)))^*`
+of the exact sequence $`0 \to \ker d_0 \to C_0 \to C_1 \to \operatorname{coker}(d_0) \to 0`, with
+values in the determinant line {name}`LinearMap.detLine` of $`d_0`. -/
 theorem congr_parityDetLineEquiv_of_d_one_zero (hd : C.d 1 0 = 0)
     (t : detLine K (C.X 0) ⊗[K] Dual K (detLine K (C.X 1))) :
     TensorProduct.congr
@@ -730,13 +752,16 @@ theorem congr_parityDetLineEquiv_of_d_one_zero (hd : C.d 1 0 = 0)
   -- `evenFourTermEquiv C` is by definition the four-term isomorphism of the even sequence.
   exact hcongr.symm
 
-/-- **The determinant readout of a complex with `d₀ = 0`.** If `d₀ : C₀ → C₁` vanishes, then
-`H₀ = coker d₁` and `H₁ = ker d₁`, and the readout is the inverse transpose of the isomorphism
-`Φ : det C₁ ⊗ (det C₀)^* ≃ det (ker d₁) ⊗ (det (coker d₁))^*` of the exact sequence
-`0 → ker d₁ → C₁ → C₀ → coker d₁ → 0`, with values in the determinant line `LinearMap.detLine` of
-`d₁`. Precisely, under the canonical pairings `(L ⊗ M^*) × (M ⊗ L^*) → K`
-(`TensorProduct.dualFlipEquiv`), the readout of `t` pairs with `Φ w`, read in
-`det H₁ ⊗ (det H₀)^*` through `H₁ ≃ ker d₁` and `H₀ ≃ coker d₁`, as `t` pairs with `w`. -/
+/-- *The determinant readout of a complex with $`d_0 = 0`.* If $`d_0 : C_0 \to C_1` vanishes, then
+$`H_0 = \operatorname{coker}(d_1)` and $`H_1 = \ker d_1`, and the readout is the inverse transpose
+of the isomorphism
+$`\Phi : \det C_1 \otimes (\det C_0)^* \simeq \det(\ker d_1) \otimes (\det(\operatorname{coker}(d_1)))^*`
+of the exact sequence $`0 \to \ker d_1 \to C_1 \to C_0 \to \operatorname{coker}(d_1) \to 0`, with
+values in the determinant line {name}`LinearMap.detLine` of $`d_1`. Precisely, under the canonical
+pairings $`(L \otimes M^*) \times (M \otimes L^*) \to K` ({name}`TensorProduct.dualFlipEquiv`), the
+readout of {lean}`t` pairs with $`\Phi w`, read in $`\det H_1 \otimes (\det H_0)^*` through
+$`H_1 \simeq \ker d_1` and $`H_0 \simeq \operatorname{coker}(d_1)`, as {lean}`t` pairs with
+{lean}`w`. -/
 theorem dualFlipEquiv_parityDetLineEquiv_of_d_zero_one (hd : C.d 0 1 = 0)
     (t : detLine K (C.X 0) ⊗[K] Dual K (detLine K (C.X 1)))
     (w : detLine K (C.X 1) ⊗[K] Dual K (detLine K (C.X 0))) :
@@ -809,16 +834,17 @@ variable {K : Type*} [Field K] {C : ChainComplex (ModuleCat K) ℤ} {S : Finset 
   (hS : ∀ j ∉ S, IsZero (C.X j))
   [FiniteDimensional K ((C.parityFold S).X 0)] [FiniteDimensional K ((C.parityFold S).X 1)]
 
-/-- The **determinant readout** of a bounded complex `C` of finite-dimensional vector spaces,
-vanishing outside the finite set `S` of degrees: the canonical isomorphism
+/-- The *determinant readout* of a bounded complex {lean}`C` of finite-dimensional vector spaces,
+vanishing outside the finite set {lean}`S` of degrees: the canonical isomorphism
 
-`det C_ev ⊗ (det C_odd)^* ≃ det (∏_(j even) H_j) ⊗ (det (∏_(j odd) H_j))^*`,
+$`\det C_{\mathrm{ev}} \otimes (\det C_{\mathrm{odd}})^* \simeq \det\left(\prod_{j \text{ even}} H_j\right) \otimes \left(\det\left(\prod_{j \text{ odd}} H_j\right)\right)^*`,
 
-where `C_ev` and `C_odd`, the terms of the parity fold of `C`, are the products of the terms of `C`
-in the even and in the odd degrees of `S`, and `H_j` is the homology of `C` in degree `j`. It is
-the readout `HomologicalComplex.parityDetLineEquiv` of the parity fold, followed by the
-identification of the homology of the fold with the products of the homologies of `C`
-(`ChainComplex.parityFoldHomologyEquiv`). -/
+where $`C_{\mathrm{ev}}` and $`C_{\mathrm{odd}}`, the terms of the parity fold of {lean}`C`, are the
+products of the terms of {lean}`C` in the even and in the odd degrees of {lean}`S`, and $`H_j` is
+the homology of {lean}`C` in degree $`j`. It is the readout
+{name}`HomologicalComplex.parityDetLineEquiv` of the parity fold, followed by the identification of
+the homology of the fold with the products of the homologies of {lean}`C`
+({name}`ChainComplex.parityFoldHomologyEquiv`). -/
 def parityFoldDetLineEquiv :
     detLine K ((C.parityFold S).X 0) ⊗[K] Dual K (detLine K ((C.parityFold S).X 1)) ≃ₗ[K]
       detLine K (∀ j : parityFoldDegrees S 0, C.homology j) ⊗[K]
@@ -828,7 +854,7 @@ def parityFoldDetLineEquiv :
       (LinearEquiv.detLineCongr (parityFoldHomologyEquiv hS 1)).symm.dualMap
 
 /-- The determinant readout of a bounded complex is that of its parity fold, followed by the
-identification of the homology of the fold with the products of the homologies of `C`. -/
+identification of the homology of the fold with the products of the homologies of {lean}`C`. -/
 theorem parityFoldDetLineEquiv_apply
     (t : detLine K ((C.parityFold S).X 0) ⊗[K] Dual K (detLine K ((C.parityFold S).X 1))) :
     parityFoldDetLineEquiv hS t =
@@ -839,7 +865,7 @@ theorem parityFoldDetLineEquiv_apply
 
 omit [FiniteDimensional K ((C.parityFold S).X 0)] [FiniteDimensional K ((C.parityFold S).X 1)] in
 /-- The element of the determinant line of the homology of the parity fold corresponding to the
-exterior product of a basis of a product of homologies of `C` is the exterior product of the
+exterior product of a basis of a product of homologies of {lean}`C` is the exterior product of the
 corresponding basis of the homology of the fold. -/
 private theorem coe_detLineCongr_symm_parityFoldHomologyEquiv {k : ℤ → ℕ}
     (h : ∀ j, Basis (Fin (k j)) K (C.homology j)) {μ : ZMod 2 → ℕ}
@@ -856,16 +882,18 @@ private theorem coe_detLineCongr_symm_parityFoldHomologyEquiv {k : ℤ → ℕ}
   funext t
   simp
 
-/-- **The determinant readout of a bounded complex is its torsion with based homology, up to
-sign.** Let `ω₀`, `ω₁` be the exterior products of the bases `ChainComplex.parityFoldBasis S c e`
-of the even and odd terms of the parity fold of `C`, made of ordered bases `c j` of the terms of `C`
-in the orders `e`, and `ξ₁` the functional on `det C_odd` with `ξ₁ ω₁ = 1`. Let `η₀`, `η₁` be the
-exterior products of the bases of the products of the even and odd homologies of `C` made of
-ordered bases `h j` of the homologies in the orders `f`, and `ξ` the functional with `ξ η₁ = 1`.
-Then the readout sends `ω₀ ⊗ ξ₁` to `± τ(C, c, h) • (η₀ ⊗ ξ)`, where `τ(C, c, h)` is the torsion
-`HomologicalComplex.reidemeisterTorsionWithHomology` of `C` with based homology; the sign depends
-on the orders `e`, `f` and on the dimensions of the boundaries and the homology. This holds
-whether or not `C` is acyclic. -/
+/-- *The determinant readout of a bounded complex is its torsion with based homology, up to sign.*
+Let {lean}`ω₀`, {lean}`ω₁` be the exterior products of the bases
+{lean}`ChainComplex.parityFoldBasis S c e` of the even and odd terms of the parity fold of
+{lean}`C`, made of ordered bases $`c_j` of the terms of {lean}`C` in the orders {lean}`e`, and
+{lean}`ξ₁` the functional on $`\det C_{\mathrm{odd}}` with {lean}`ξ₁ ω₁ = 1`. Let {lean}`η₀`,
+{lean}`η₁` be the exterior products of the bases of the products of the even and odd homologies of
+{lean}`C` made of ordered bases $`h_j` of the homologies in the orders {lean}`f`, and {lean}`ξ` the
+functional with {lean}`ξ η₁ = 1`. Then the readout sends $`\omega_0 \otimes \xi_1` to
+$`\pm \tau(C, c, h) \cdot (\eta_0 \otimes \xi)`, where $`\tau(C, c, h)` is the torsion
+{name}`HomologicalComplex.reidemeisterTorsionWithHomology` of {lean}`C` with based homology; the
+sign depends on the orders {lean}`e`, {lean}`f` and on the dimensions of the boundaries and the
+homology. This holds whether or not {lean}`C` is acyclic. -/
 theorem parityFoldDetLineEquiv_tmul_eq_reidemeisterTorsionWithHomology_smul_or_eq_neg_smul
     {n : ℤ → ℕ} (c : ∀ j, Basis (Fin (n j)) K (C.X j)) {m : ZMod 2 → ℕ}
     (e : ∀ r, (Σ j : parityFoldDegrees S r, Fin (n j)) ≃ Fin (m r)) {k : ℤ → ℕ}
@@ -907,14 +935,15 @@ theorem parityFoldDetLineEquiv_tmul_eq_reidemeisterTorsionWithHomology_smul_or_e
   · exact Or.inl (by rw [hval, hτ])
   · exact Or.inr (by rw [hval, hτ])
 
-/-- **On an acyclic bounded complex the determinant readout is the Reidemeister torsion, up to
-sign.** Let `C` be acyclic, with ordered bases `c j` of its terms, and let `ω₀`, `ω₁` be the
-exterior products of the bases `ChainComplex.parityFoldBasis S c e` of the even and odd terms of
-its parity fold, made of the bases `c j` in the orders `e`, and `ξ₁` the functional on `det C_odd`
-with `ξ₁ ω₁ = 1`. The homology of `C` vanishes; let `η₀`, `η₁` be the empty exterior products `1`
-of the products of its even and odd homologies, and `ξ` the functional with `ξ η₁ = 1`. Then the
-readout sends `ω₀ ⊗ ξ₁` to `± τ(C, c) • (η₀ ⊗ ξ)`, where `τ(C, c)` is
-`HomologicalComplex.reidemeisterTorsion`; the sign depends on the orders `e` and on the
+/-- *On an acyclic bounded complex the determinant readout is the Reidemeister torsion, up to sign.*
+Let {lean}`C` be acyclic, with ordered bases $`c_j` of its terms, and let {lean}`ω₀`, {lean}`ω₁` be
+the exterior products of the bases {lean}`ChainComplex.parityFoldBasis S c e` of the even and odd
+terms of its parity fold, made of the bases $`c_j` in the orders {lean}`e`, and {lean}`ξ₁` the
+functional on $`\det C_{\mathrm{odd}}` with {lean}`ξ₁ ω₁ = 1`. The homology of {lean}`C` vanishes;
+let {lean}`η₀`, {lean}`η₁` be the empty exterior products $`1` of the products of its even and odd
+homologies, and {lean}`ξ` the functional with {lean}`ξ η₁ = 1`. Then the readout sends
+$`\omega_0 \otimes \xi_1` to $`\pm \tau(C, c) \cdot (\eta_0 \otimes \xi)`, where $`\tau(C, c)` is
+{name}`HomologicalComplex.reidemeisterTorsion`; the sign depends on the orders {lean}`e` and on the
 dimensions of the boundaries. -/
 theorem parityFoldDetLineEquiv_tmul_eq_reidemeisterTorsion_smul_or_eq_neg_smul (h : C.Acyclic)
     {n : ℤ → ℕ} (c : ∀ j, Basis (Fin (n j)) K (C.X j)) {m : ZMod 2 → ℕ}
@@ -952,14 +981,15 @@ namespace HomologicalComplex
 variable {A : Type*} [CommRing A] {C : HomologicalComplex (ModuleCat A) (ComplexShape.up (ZMod 2))}
   {n : ZMod 2 → ℕ} {K : Type*} [Field K] (φ : A →+* K) (c c' : ∀ i, Basis (Fin (n i)) A (C.X i))
 
-/-- **The basis-change formula for the determinant readout of a coordinate base change.** Let
-`ω₀`, `ω₁` be the exterior products of the standard bases of the coordinate base change of `C`
-along `φ : A →+* K` for the bases `c`, `ξ₁` the functional on its odd determinant line with
-`ξ₁ ω₁ = 1`, and `ω₀'`, `ω₁'`, `ξ₁'` the same for the bases `c'`. The isomorphism of the two
-coordinate base changes given by the coordinate base change of the identity of `C` carries the
-readout of `ω₀' ⊗ ξ₁'` to `φ [c'₀ / c₀] · φ [c₁ / c'₁]` times the readout of `ω₀ ⊗ ξ₁`, where
-`[c'ᵢ / cᵢ]` is the determinant of `c' i` with respect to `c i`. This holds whether or not the
-base changes are acyclic. -/
+/-- *The basis-change formula for the determinant readout of a coordinate base change.* Let
+{lean}`ω₀`, {lean}`ω₁` be the exterior products of the standard bases of the coordinate base change
+of {lean}`C` along {lean}`φ : A →+* K` for the bases {lean}`c`, {lean}`ξ₁` the functional on its odd
+determinant line with {lean}`ξ₁ ω₁ = 1`, and {lean}`ω₀'`, {lean}`ω₁'`, {lean}`ξ₁'` the same for the
+bases {lean}`c'`. The isomorphism of the two coordinate base changes given by the coordinate base
+change of the identity of {lean}`C` carries the readout of $`\omega_0' \otimes \xi_1'` to
+$`\varphi [c'_0 / c_0] \cdot \varphi [c_1 / c'_1]` times the readout of $`\omega_0 \otimes \xi_1`,
+where $`[c'_i / c_i]` is the determinant of $`c'_i` with respect to $`c_i`. This holds whether or
+not the base changes are acyclic. -/
 theorem parityDetLineEquiv_matrixBaseChange_eq_mul_det
     {ω₀ : detLine K ((C.matrixBaseChange c φ).X 0)}
     (hω₀ : (ω₀ : ExteriorAlgebra K _) =
@@ -1020,18 +1050,20 @@ variable {K : Type*} [Field K] {C D : HomologicalComplex (ModuleCat K) (ComplexS
   {c : ∀ i, Basis (Fin (n i)) K (C.X i)} {e : ∀ i, Basis (Fin (n i)) K (D.X i)}
 
 open scoped Matrix in
-/-- **The dualization formula for the determinant readout.** Let the differentials of a based
-two-periodic complex `(D, e)` have the transposes of the matrices of the differentials of `(C, c)`
+/-- *The dualization formula for the determinant readout.* Let the differentials of a based
+two-periodic complex $`(D, e)` have the transposes of the matrices of the differentials of $`(C, c)`
 in the opposite directions, the coordinate form of the dual complex with the dual bases, and let
-`h` and `h'` be bases of the homology of `C` and of `D` represented by cycles `z` and `z'` whose
-coordinates pair to the identity matrix. Let `ω₀`, `ω₁` be the exterior products of `e 0`, `e 1`,
-`ξ₁` the functional on `det D₁` with `ξ₁ ω₁ = 1`, `η₀`, `η₁` the exterior products of `h' 0`,
-`h' 1` and `ξ` the functional on `det H₁(D)` with `ξ η₁ = 1`. Then the readout of `D` sends
-`ω₀ ⊗ ξ₁` to `(-1) ^ ((r₀ + r₁) (m₀ + m₁)) τ(C, c, h)⁻¹ • (η₀ ⊗ ξ)`, where `τ(C, c, h)` is the
-value of the readout of `C` on its own bases
-(`parityDetLineEquiv_tmul_eq_parityTorsionWithHomology_smul`), `r₀`, `r₁` are the ranks of the
-differentials of `C` and `m₀`, `m₁` the dimensions of its homology. This holds whether or not `C` is
-acyclic. -/
+{lean}`h` and {lean}`h'` be bases of the homology of {lean}`C` and of {lean}`D` represented by
+cycles {lean}`z` and {lean}`z'` whose coordinates pair to the identity matrix. Let {lean}`ω₀`,
+{lean}`ω₁` be the exterior products of {lean}`e 0`, {lean}`e 1`, {lean}`ξ₁` the functional on
+$`\det D_1` with {lean}`ξ₁ ω₁ = 1`, {lean}`η₀`, {lean}`η₁` the exterior products of {lean}`h' 0`,
+{lean}`h' 1` and {lean}`ξ` the functional on $`\det H_1(D)` with {lean}`ξ η₁ = 1`. Then the readout
+of {lean}`D` sends $`\omega_0 \otimes \xi_1` to
+$`(-1)^{(r_0 + r_1) (m_0 + m_1)} \tau(C, c, h)^{-1} \cdot (\eta_0 \otimes \xi)`, where
+$`\tau(C, c, h)` is the value of the readout of {lean}`C` on its own bases
+({name}`parityDetLineEquiv_tmul_eq_parityTorsionWithHomology_smul`), $`r_0`, $`r_1` are the ranks of
+the differentials of {lean}`C` and $`m_0`, $`m_1` the dimensions of its homology. This holds whether
+or not {lean}`C` is acyclic. -/
 theorem parityDetLineEquiv_tmul_of_toMatrix_eq_transpose
     (h₀₁ : LinearMap.toMatrix (e 0) (e 1) (D.d 0 1).hom =
       (LinearMap.toMatrix (c 1) (c 0) (C.d 1 0).hom)ᵀ)

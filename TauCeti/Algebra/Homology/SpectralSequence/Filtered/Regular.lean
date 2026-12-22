@@ -10,76 +10,81 @@ public import TauCeti.Algebra.Homology.SpectralObject.Regular
 public import TauCeti.Algebra.Homology.ModuleCat.Cokernel
 public import TauCeti.Algebra.Homology.ModuleCat.Subobject
 public import TauCeti.LinearAlgebra.Submodule.CompleteFiltration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak convergence of the regular spectral sequence of a complete filtration
 
-Let `F` be an increasing filtration of a cochain complex of modules `K`, with spectral sequence
-`E`, and let `n = p + q`. The object at `(p, q)` on page `r` is
-`E^n(q - r + 2 ≤ q ≤ q + 1 ≤ q + r - 1)`, the image of `H^n(F_{q+1}/F_{q-r+2})` in
-`H^n(F_{q+r-1}/F_q)`. Its representatives in `H^n(F_{q+1}/F_q)` that come from
-`H^n(F_{q+1}/F_{q-r+2})` are the cycles `Z_r` of page `r`. The graded piece
-`F_{q+1} H^n / F_q H^n` of the abutment is `E^n(⊥ ≤ q ≤ q + 1 ≤ ⊤)`
-(`CategoryTheory.Abelian.SpectralObject.EInftyIsoCokernel`), whose representatives are the
-*permanent cycles*, the classes that come from `H^n(F_{q+1})` itself. When `F` is not bounded below,
-the permanent cycles can be strictly fewer than the classes lying in every `Z_r`. This file shows
-that they are not when the filtration is complete and the spectral sequence is regular, which is
-the weak convergence part of Weibel's Complete Convergence Theorem 5.5.10.
+Let $`F` be an increasing filtration of a cochain complex of modules $`K`, with spectral sequence
+$`E`, and let $`n = p + q`. The object at $`(p, q)` on page $`r` is
+$`E^n(q - r + 2 \le q \le q + 1 \le q + r - 1)`, the image of $`H^n(F_{q+1}/F_{q-r+2})` in
+$`H^n(F_{q+r-1}/F_q)`. Its representatives in $`H^n(F_{q+1}/F_q)` that come from
+$`H^n(F_{q+1}/F_{q-r+2})` are the cycles $`Z_r` of page $`r`. The graded piece
+$`F_{q+1} H^n / F_q H^n` of the abutment is $`E^n(\bot \le q \le q + 1 \le \top)`
+({name}`CategoryTheory.Abelian.SpectralObject.EInftyIsoCokernel`), whose representatives are the
+_permanent cycles_, the classes that come from $`H^n(F_{q+1})` itself. When $`F` is not bounded
+below, the permanent cycles can be strictly fewer than the classes lying in every $`Z_r`. This file
+shows that they are not when the filtration is complete and the spectral sequence is regular, which
+is the weak convergence part of Weibel's Complete Convergence Theorem 5.5.10.
 
-The spectral sequence is *regular* at `(n - t, t)` from `i₀` on when the cycles `Z_r` at that
-position are the same on all pages `r ≥ t - i₀ + 2`
-(`CategoryTheory.Abelian.SpectralObject.IsRegularAt`, in
-`TauCeti.Algebra.Homology.SpectralObject.Regular`). This holds as soon as the differentials
-leaving the object at `(n - t, t)` vanish on all late enough pages, which is Weibel's definition
-of regularity (`CategoryTheory.Abelian.SpectralObject.isRegularAt_of_page_d_eq_zero`). The proof
+The spectral sequence is _regular_ at $`(n - t, t)` from $`i_0` on when the cycles $`Z_r` at that
+position are the same on all pages $`r \ge t - i_0 + 2`
+({name}`CategoryTheory.Abelian.SpectralObject.IsRegularAt`, in
+{module}`TauCeti.Algebra.Homology.SpectralObject.Regular`). This holds as soon as the differentials
+leaving the object at $`(n - t, t)` vanish on all late enough pages, which is Weibel's definition of
+regularity ({name}`CategoryTheory.Abelian.SpectralObject.isRegularAt_of_page_d_eq_zero`). The proof
 of weak convergence has two steps.
 
-* **Mittag-Leffler.** Regularity at every position `t ≤ q` makes the tower of the modules
-  `H^n(F_{q+1}/F_s)`, `s ≤ q`, Mittag-Leffler
-  (`CategoryTheory.Abelian.SpectralObject.exists_rangeStableFrom_of_isRegularAt`). So a class of
-  `H^n(F_{q+1}/F_q)` lying in every `Z_r` extends to a compatible family of classes of all the
-  `H^n(F_{q+1}/F_s)`
-  (`CategoryTheory.Abelian.SpectralObject.exists_compatible_family_of_forall_mem_range`).
-* **Completeness.** If the stages `F_{q+1-k}` form a complete filtration of `K^n` and the
-  filtration of `K^{n+1}` is separated, a compatible family of classes of the `H^n(F_{q+1}/F_s)`
-  comes from `H^n(F_{q+1})`
-  (`CochainComplex.exists_spectralObject_H_map_eq_of_isCompleteFiltration`).
-  This is the surjectivity of `H^n(lim) ⟶ lim H^n` for the tower of quotients, proved by
+* *Mittag-Leffler.* Regularity at every position $`t \le q` makes the tower of the modules
+  $`H^n(F_{q+1}/F_s)`, $`s \le q`, Mittag-Leffler
+  ({name}`CategoryTheory.Abelian.SpectralObject.exists_rangeStableFrom_of_isRegularAt`). So a class
+  of $`H^n(F_{q+1}/F_q)` lying in every $`Z_r` extends to a compatible family of classes of all the
+  $`H^n(F_{q+1}/F_s)`
+  ({name}`CategoryTheory.Abelian.SpectralObject.exists_compatible_family_of_forall_mem_range`).
+* *Completeness.* If the stages $`F_{q+1-k}` form a complete filtration of $`K^n` and the filtration
+  of $`K^{n+1}` is separated, a compatible family of classes of the $`H^n(F_{q+1}/F_s)` comes from
+  $`H^n(F_{q+1})`
+  ({forward}`CochainComplex.exists_spectralObject_H_map_eq_of_isCompleteFiltration`). This is the
+  surjectivity of $`H^n(\lim) \longrightarrow \lim H^n` for the tower of quotients, proved by
   successive approximation of cocycle representatives.
 
 Together, the permanent cycles are the cycles of all late enough pages
-(`CochainComplex.exists_spectralObject_H_map_eq_of_isRegularAt`), so the canonical maps
-`E^n(⊥ ≤ q ≤ q + 1 ≤ j) ⟶ E^n(i ≤ q ≤ q + 1 ≤ j)` are isomorphisms for `i` small enough
-(`CochainComplex.isIso_mapFourδ₁Toδ₀'_of_isRegularAt`). For a filtration, the object at `(p, q)` on
-every late enough page `r` is therefore `E^n(⊥ ≤ q ≤ q + 1 ≤ q + r - 1)`
-(`CochainComplex.filtrationSpectralSequencePageXIsoEBotOfRegular`) and maps onto the graded piece
-`F_{q+1} H^n / F_q H^n` (`CochainComplex.filtrationSpectralSequencePageXToGradedOfRegular`). When
-the filtration is moreover exhaustive in degree `n - 1`, an element vanishes in the graded piece
-exactly when it vanishes on some later page
-(`CochainComplex.filtrationSpectralSequencePageXToGradedOfRegular_eq_zero_iff`): the graded piece
-is the direct limit of the pages, which is weak convergence. No boundedness of the filtration is
-assumed in any degree; the strong convergence statements of
-`TauCeti.Algebra.Homology.SpectralSequence.Filtered.Complete` need in addition the vanishing of the
-graded cohomology beyond a bound.
+({forward}`CochainComplex.exists_spectralObject_H_map_eq_of_isRegularAt`), so the canonical maps
+$`E^n(\bot \le q \le q + 1 \le j) \longrightarrow E^n(i \le q \le q + 1 \le j)` are isomorphisms for
+$`i` small enough ({forward}`CochainComplex.isIso_mapFourδ₁Toδ₀'_of_isRegularAt`). For a filtration,
+the object at $`(p, q)` on every late enough page $`r` is therefore
+$`E^n(\bot \le q \le q + 1 \le q + r - 1)`
+({forward}`CochainComplex.filtrationSpectralSequencePageXIsoEBotOfRegular`) and maps onto the graded
+piece $`F_{q+1} H^n / F_q H^n`
+({forward}`CochainComplex.filtrationSpectralSequencePageXToGradedOfRegular`). When the filtration is
+moreover exhaustive in degree $`n - 1`, an element vanishes in the graded piece exactly when it
+vanishes on some later page
+({forward}`CochainComplex.filtrationSpectralSequencePageXToGradedOfRegular_eq_zero_iff`): the graded
+piece is the direct limit of the pages, which is weak convergence. No boundedness of the filtration
+is assumed in any degree; the strong convergence statements of
+{module -checked}`TauCeti.Algebra.Homology.SpectralSequence.Filtered.Complete` need in addition the
+vanishing of the graded cohomology beyond a bound.
 
 ## Main definitions
 
-* `CochainComplex.filtrationSpectralSequencePageXIsoEBotOfRegular`,
-  `CochainComplex.filtrationSpectralSequencePageXToGradedOfRegular`: the late pages of a regular
-  spectral sequence of a complete filtration, and their epimorphisms onto the graded pieces.
+* {forward}`CochainComplex.filtrationSpectralSequencePageXIsoEBotOfRegular`,
+  {forward}`CochainComplex.filtrationSpectralSequencePageXToGradedOfRegular`: the late pages of a
+  regular spectral sequence of a complete filtration, and their epimorphisms onto the graded pieces.
 
 ## Main results
 
-* `CochainComplex.exists_spectralObject_H_map_eq_of_isCompleteFiltration`: compatible classes of
-  the quotients of a complete filtration lift.
-* `CochainComplex.isIso_mapFourδ₁Toδ₀'_of_isRegularAt`: for a complete filtration with regular
-  spectral sequence, the permanent cycles are the cycles of the late pages.
-* `CochainComplex.filtrationSpectralSequencePageXToGradedOfRegular_eq_zero_iff`: **weak
-  convergence** of the regular spectral sequence of a complete exhaustive filtration.
+* {forward}`CochainComplex.exists_spectralObject_H_map_eq_of_isCompleteFiltration`: compatible
+  classes of the quotients of a complete filtration lift.
+* {forward}`CochainComplex.isIso_mapFourδ₁Toδ₀'_of_isRegularAt`: for a complete filtration with
+  regular spectral sequence, the permanent cycles are the cycles of the late pages.
+* {forward}`CochainComplex.filtrationSpectralSequencePageXToGradedOfRegular_eq_zero_iff`: *weak
+  convergence* of the regular spectral sequence of a complete exhaustive filtration.
 
 ## References
 
-* C. A. Weibel, *An introduction to homological algebra*, Cambridge Studies in Advanced
+* C. A. Weibel, _An introduction to homological algebra_, Cambridge Studies in Advanced
   Mathematics 38, Cambridge University Press, 1994, §3.5 (towers and the Mittag-Leffler
   condition), §5.2 (regular and weakly convergent spectral sequences) and Theorem 5.5.10.
 -/
@@ -98,8 +103,8 @@ section Functor
 
 variable (G : EInt ⥤ CochainComplex (ModuleCat.{v} R) ℤ)
 
-/-- The maps between the quotients `G_a / G_s` induced by `G`, on homology classes of
-representatives in `G_a`. -/
+/-- The maps between the quotients $`G_a / G_s` induced by {lean}`G`, on homology classes of
+representatives in $`G_a`. -/
 private lemma homologyMap_cokernelMap_moduleCatKerHomologyClass {s s' a : EInt} (f : s ⟶ a)
     (g : s' ⟶ a)
     (u : s ⟶ s') (v : a ⟶ a) (w : G.map u ≫ G.map g = G.map f ≫ G.map v) (n : ℤ)
@@ -115,15 +120,15 @@ private lemma homologyMap_cokernelMap_moduleCatKerHomologyClass {s s' a : EInt} 
   convert HomologicalComplex.homologyMap_cokernel_map_moduleCatKerHomologyClass _ _ _ _ w _ y hy
     (by simpa using hy') using 3 <;> simp
 
-/-- The cochain `c` of `G_a` represents the class `ξ` of `H^n(G_a / G_s)`. -/
+/-- The cochain {lean}`c` of $`G_a` represents the class {lean}`ξ` of $`H^n(G_a / G_s)`. -/
 private def IsCokernelRep {s a : EInt} (f : s ⟶ a) {n : ℤ}
     (ξ : (cokernel (G.map f)).homology n) (c : (G.obj a).X n) : Prop :=
   ∃ hc : ((cokernel (G.map f)).d n (n + 1)) ((cokernel.π (G.map f)).f n c) = 0,
     (cokernel (G.map f)).moduleCatKerHomologyClass (CochainComplex.next ℤ n) ⟨_, hc⟩ = ξ
 
-/-- Let `s' ≤ s ≤ a`, and let `ξ` be the image of a class `ξ'` of `H^n(G_a / G_{s'})` in
-`H^n(G_a / G_s)`. A representative of `ξ` is corrected by an element of `G_s` to a representative
-of `ξ'`. -/
+/-- Let $`s' \le s \le a`, and let {lean}`ξ` be the image of a class {lean}`ξ'` of
+$`H^n(G_a / G_{s'})` in $`H^n(G_a / G_s)`. A representative of {lean}`ξ` is corrected by an element
+of $`G_s` to a representative of {lean}`ξ'`. -/
 private lemma exists_isCokernelRep_sub_mem_range {s' s a : EInt} (f' : s' ⟶ a) (f : s ⟶ a)
     (u : s' ⟶ s) {n : ℤ} (ξ' : (cokernel (G.map f')).homology n)
     (ξ : (cokernel (G.map f)).homology n)
@@ -151,10 +156,10 @@ private lemma exists_isCokernelRep_sub_mem_range {s' s a : EInt} (f' : s' ⟶ a)
       (CochainComplex.next ℤ n) (CochainComplex.prev ℤ n) c' e h₁ hc'₁, hc'₂]⟩,
     by rwa [sub_right_comm]⟩
 
-/-- The form of `CochainComplex.exists_spectralObject_H_map_eq_of_isCompleteFiltration` for the
-cohomology of the quotients `G_a / G_s`. The proof is by successive approximation: the
-representatives in `G_a` of the classes are corrected step by step so that consecutive ones agree
-modulo deeper and deeper stages, and their limit is a cocycle of `G_a` representing all of them. -/
+/-- The form of {forward}`CochainComplex.exists_spectralObject_H_map_eq_of_isCompleteFiltration` for
+the cohomology of the quotients $`G_a / G_s`. The proof is by successive approximation: the
+representatives in $`G_a` of the classes are corrected step by step so that consecutive ones agree
+modulo deeper and deeper stages, and their limit is a cocycle of $`G_a` representing all of them. -/
 private theorem exists_homologyMap_cokernelMap_eq {a n : ℤ}
     (hc : TauCeti.IsCompleteFiltration fun k : ℕ ↦ LinearMap.range
       ((G.map (homOfLE (WithBotTop.coe_le_coe.2 (by omega : a - k ≤ a)))).f n).hom)
@@ -222,12 +227,13 @@ private theorem exists_homologyMap_cokernelMap_eq {a n : ℤ}
 
 variable [∀ {a b : EInt} (f : a ⟶ b), Mono (G.map f)]
 
-/-- **Compatible classes of the quotients of a complete filtration lift.** Let `G` have monomorphic
-transition maps, and suppose that the stages `G_{a-k}` cut out a complete filtration of `G_a^n` and
-a separated filtration of `G_a^{n+1}`. Then a family of classes `x s ∈ H^n(s ≤ a)`, `s ≤ a`, of the
-quotients `G_a / G_s`, compatible under the maps `H^n(s ≤ a) ⟶ H^n(s' ≤ a)`, is the image of a
-single class of `H^n(⊥ ≤ a)`. This is the surjectivity of `H^n(lim) ⟶ lim H^n` for the tower of
-quotients of `G_a`, whose limit is `G_a` by completeness. -/
+/-- *Compatible classes of the quotients of a complete filtration lift.* Let {lean}`G` have
+monomorphic transition maps, and suppose that the stages $`G_{a-k}` cut out a complete filtration of
+$`G_a^n` and a separated filtration of $`G_a^{n+1}`. Then a family of classes
+$`x s \in H^n(s \le a)`, $`s \le a`, of the quotients $`G_a / G_s`, compatible under the maps
+$`H^n(s \le a) \longrightarrow H^n(s' \le a)`, is the image of a single class of $`H^n(\bot \le a)`.
+This is the surjectivity of $`H^n(\lim) \longrightarrow \lim H^n` for the tower of quotients of
+$`G_a`, whose limit is $`G_a` by completeness. -/
 theorem exists_spectralObject_H_map_eq_of_isCompleteFiltration {a n : ℤ}
     (hc : TauCeti.IsCompleteFiltration fun k : ℕ ↦ LinearMap.range
       ((G.map (homOfLE (WithBotTop.coe_le_coe.2 (by omega : a - k ≤ a)))).f n).hom)
@@ -257,12 +263,12 @@ theorem exists_spectralObject_H_map_eq_of_isCompleteFiltration {a n : ℤ}
     ConcreteCategory.comp_apply, Iso.inv_hom_id_apply]
   exact hy s hs _ _ _
 
-/-- **Permanent cycles of a regular spectral sequence of a complete filtration.** Suppose that the
-stages `G_{q+1-k}` cut out a complete filtration of `G_{q+1}^n` and a separated filtration of
-`G_{q+1}^{n+1}`, and that the spectral sequence is regular in total degree `n` at the position `q`
-from `i₀` on and at every position `t < q`. Then for `i ≤ i₀`, every class of `H^n(q ≤ q + 1)`
-coming from `H^n(i ≤ q + 1)` comes from `H^n(⊥ ≤ q + 1)`: the cycles of the object at
-`(n - q, q)` on the pages `r ≥ q - i₀ + 2` are permanent cycles. -/
+/-- *Permanent cycles of a regular spectral sequence of a complete filtration.* Suppose that the
+stages $`G_{q+1-k}` cut out a complete filtration of $`G_{q+1}^n` and a separated filtration of
+$`G_{q+1}^{n+1}`, and that the spectral sequence is regular in total degree {lean}`n` at the
+position {lean}`q` from {lean}`i₀` on and at every position $`t < q`. Then for $`i \le i_0`, every
+class of $`H^n(q \le q + 1)` coming from $`H^n(i \le q + 1)` comes from $`H^n(\bot \le q + 1)`: the
+cycles of the object at $`(n - q, q)` on the pages $`r \ge q - i_0 + 2` are permanent cycles. -/
 theorem exists_spectralObject_H_map_eq_of_isRegularAt {q n i₀ : ℤ}
     (hc : TauCeti.IsCompleteFiltration fun k : ℕ ↦ LinearMap.range
       ((G.map (homOfLE (WithBotTop.coe_le_coe.2 (by omega : q + 1 - k ≤ q + 1)))).f n).hom)
@@ -298,10 +304,12 @@ theorem exists_spectralObject_H_map_eq_of_isRegularAt {q n i₀ : ℤ}
   obtain ⟨y, hy⟩ := exists_spectralObject_H_map_eq_of_isCompleteFiltration G hc hs x hx
   exact ⟨y, (hy q (by omega)).trans hxq⟩
 
-/-- **The late pages of a regular spectral sequence of a complete filtration.** Under the
-hypotheses of `CochainComplex.exists_spectralObject_H_map_eq_of_isRegularAt`, for `i ≤ i₀` and
-`q + 1 ≤ j` the canonical map `E^n(⊥ ≤ q ≤ q + 1 ≤ j) ⟶ E^n(i ≤ q ≤ q + 1 ≤ j)` is an isomorphism.
-For `i = q - r + 2` and `j = q + r - 1`, its target is the object at `(n - q, q)` on page `r`. -/
+/-- *The late pages of a regular spectral sequence of a complete filtration.* Under the hypotheses
+of {name}`CochainComplex.exists_spectralObject_H_map_eq_of_isRegularAt`, for $`i \le i_0` and
+$`q + 1 \le j` the canonical map
+$`E^n(\bot \le q \le q + 1 \le j) \longrightarrow E^n(i \le q \le q + 1 \le j)` is an isomorphism.
+For $`i = q - r + 2` and $`j = q + r - 1`, its target is the object at $`(n - q, q)` on page $`r`.
+-/
 theorem isIso_mapFourδ₁Toδ₀'_of_isRegularAt {q n i₀ : ℤ}
     (hc : TauCeti.IsCompleteFiltration fun k : ℕ ↦ LinearMap.range
       ((G.map (homOfLE (WithBotTop.coe_le_coe.2 (by omega : q + 1 - k ≤ q + 1)))).f n).hom)
@@ -368,7 +376,7 @@ section Filtration
 
 variable {K : CochainComplex (ModuleCat.{v} R) ℤ} (F : ℤ → Subobject K) (hF : Monotone F)
 
-/-- Completeness of the stages `F_{a-k}` in `K^m` is completeness of their images in `G_a^m`. -/
+/-- Completeness of the stages $`F_{a-k}` in $`K^m` is completeness of their images in $`G_a^m`. -/
 lemma isCompleteFiltration_range_filtrationFunctor_map_f {a m : ℤ}
     (hc : TauCeti.IsCompleteFiltration fun k : ℕ ↦ LinearMap.range ((F (a - k)).arrow.f m).hom) :
     TauCeti.IsCompleteFiltration fun k : ℕ ↦ LinearMap.range
@@ -386,8 +394,8 @@ lemma isCompleteFiltration_range_filtrationFunctor_map_f {a m : ℤ}
       eqToHom_comp_filtrationFunctorArrow, ← ConcreteCategory.comp_apply,
       ← HomologicalComplex.comp_f, Subobject.ofLE_arrow]
 
-/-- Separatedness of the filtration of `K^m` gives separatedness of the stages `G_{a-k}` in
-`G_a^m`. -/
+/-- Separatedness of the filtration of $`K^m` gives separatedness of the stages $`G_{a-k}` in
+$`G_a^m`. -/
 lemma eq_zero_of_forall_mem_range_filtrationFunctor_map_f {a m : ℤ}
     (hs : ∀ x : K.X m, (∀ i, x ∈ LinearMap.range ((F i).arrow.f m).hom) → x = 0)
     (y : ((filtrationFunctor F hF).obj (a : EInt)).X m)
@@ -411,11 +419,12 @@ variable (r : ℤ) (hr : 2 ≤ r) (pq : ℤ × ℤ) {i₀ : ℤ}
     ∃ i₁, (spectralObject (filtrationFunctor F hF)).IsRegularAt (pq.1 + pq.2) t i₁)
   (hri : pq.2 - r + 2 ≤ i₀)
 
-/-- **The late pages of the regular spectral sequence of a complete filtration.** Let
-`pq = (p, q)` and `n = p + q`. Suppose that the stages `F_{q+1-k}` form a complete filtration of
-`K^n`, that the filtration of `K^{n+1}` is separated, and that the spectral sequence is regular in
-total degree `n` at the position `q` from `i₀` on and at every position `t < q`. Then on every
-page `r ≥ 2` with `q - r + 2 ≤ i₀`, the object at `(p, q)` is `E^n(⊥ ≤ q ≤ q + 1 ≤ q + r - 1)`. -/
+/-- *The late pages of the regular spectral sequence of a complete filtration.* Let {lean}`pq`
+$`= (p, q)` and $`n = p + q`. Suppose that the stages $`F_{q+1-k}` form a complete filtration of
+$`K^n`, that the filtration of $`K^{n+1}` is separated, and that the spectral sequence is regular in
+total degree $`n` at the position $`q` from {lean}`i₀` on and at every position $`t < q`. Then on
+every page $`r \ge 2` with $`q - r + 2 \le i_0`, the object at $`(p, q)` is
+$`E^n(\bot \le q \le q + 1 \le q + r - 1)`. -/
 noncomputable def filtrationSpectralSequencePageXIsoEBotOfRegular :
     ((spectralSequence (filtrationFunctor F hF)).page r).X pq ≅
       (spectralObject (filtrationFunctor F hF)).E (homOfLE (bot_le : (⊥ : EInt) ≤ pq.2))
@@ -435,9 +444,10 @@ noncomputable def filtrationSpectralSequencePageXIsoEBotOfRegular :
       (WithBotTop.coe_le_coe.2 (by omega)) (pq.1 + pq.2 - 1) (pq.1 + pq.2) (pq.1 + pq.2 + 1)
       _ _)).symm
 
-/-- The inverse of `CochainComplex.filtrationSpectralSequencePageXIsoEBotOfRegular` is the canonical
-map `E^n(⊥ ≤ q ≤ q + 1 ≤ q + r - 1) ⟶ E^n(q - r + 2 ≤ q ≤ q + 1 ≤ q + r - 1)` followed by the
-identification of the latter with the page object. -/
+/-- The inverse of {name}`CochainComplex.filtrationSpectralSequencePageXIsoEBotOfRegular` is the
+canonical map
+$`E^n(\bot \le q \le q + 1 \le q + r - 1) \longrightarrow E^n(q - r + 2 \le q \le q + 1 \le q + r - 1)`
+followed by the identification of the latter with the page object. -/
 lemma filtrationSpectralSequencePageXIsoEBotOfRegular_inv :
     (filtrationSpectralSequencePageXIsoEBotOfRegular F hF r hr pq hc hs hq hreg hri).inv =
       (spectralObject _).mapFourδ₁Toδ₀' ⊥ ((pq.2 - r + 2 : ℤ) : EInt) pq.2
@@ -451,10 +461,10 @@ lemma filtrationSpectralSequencePageXIsoEBotOfRegular_inv :
           (by omega)).inv :=
   (rfl)
 
-/-- **The late pages map onto the graded pieces.** Under the hypotheses of
-`CochainComplex.filtrationSpectralSequencePageXIsoEBotOfRegular`, the epimorphism from the object
-at `(p, q)` on page `r` onto the graded piece `F_{q+1} H^n / F_q H^n` of the filtration of
-`H^n(K)`, `n = p + q`, through `E^n(⊥ ≤ q ≤ q + 1 ≤ ⊤)`. -/
+/-- *The late pages map onto the graded pieces.* Under the hypotheses of
+{name}`CochainComplex.filtrationSpectralSequencePageXIsoEBotOfRegular`, the epimorphism from the
+object at $`(p, q)` on page {lean}`r` onto the graded piece $`F_{q+1} H^n / F_q H^n` of the
+filtration of $`H^n(K)`, $`n = p + q`, through $`E^n(\bot \le q \le q + 1 \le \top)`. -/
 noncomputable def filtrationSpectralSequencePageXToGradedOfRegular :
     ((spectralSequence (filtrationFunctor F hF)).page r).X pq ⟶
       cokernel ((spectralObject (filtrationFunctor F hF)).abutmentFiltrationMap pq.2
@@ -466,10 +476,10 @@ noncomputable def filtrationSpectralSequencePageXToGradedOfRegular :
       (pq.1 + pq.2 - 1) (pq.1 + pq.2) (pq.1 + pq.2 + 1) _ _ ≫
     ((spectralObject _).EInftyIsoCokernel _ _).hom
 
-/-- `CochainComplex.filtrationSpectralSequencePageXToGradedOfRegular` is
-`CochainComplex.filtrationSpectralSequencePageXIsoEBotOfRegular` followed by the canonical map
-`E^n(⊥ ≤ q ≤ q + 1 ≤ q + r - 1) ⟶ E^n(⊥ ≤ q ≤ q + 1 ≤ ⊤)` and the identification of the latter
-with the graded piece. -/
+/-- {name}`CochainComplex.filtrationSpectralSequencePageXToGradedOfRegular` is
+{name}`CochainComplex.filtrationSpectralSequencePageXIsoEBotOfRegular` followed by the canonical map
+$`E^n(\bot \le q \le q + 1 \le q + r - 1) \longrightarrow E^n(\bot \le q \le q + 1 \le \top)` and
+the identification of the latter with the graded piece. -/
 lemma filtrationSpectralSequencePageXToGradedOfRegular_def :
     filtrationSpectralSequencePageXToGradedOfRegular F hF r hr pq hc hs hq hreg hri =
       (filtrationSpectralSequencePageXIsoEBotOfRegular F hF r hr pq hc hs hq hreg hri).hom ≫
@@ -485,15 +495,16 @@ instance :
   rw [filtrationSpectralSequencePageXToGradedOfRegular_def]
   infer_instance
 
-/-- **Weak convergence of the regular spectral sequence of a complete exhaustive filtration**
-(Weibel, Theorem 5.5.10). Under the hypotheses of
-`CochainComplex.filtrationSpectralSequencePageXIsoEBotOfRegular`, suppose also that every element
-of `K^{n-1}` lies in some `F_i`, `n = p + q`. Then an element of the object at `(p, q)` on page `r`
-vanishes in the graded piece `F_{q+1} H^n / F_q H^n` exactly when it vanishes on some later page
-`r'`, under the canonical map `E^n(⊥ ≤ q ≤ q + 1 ≤ q + r - 1) ⟶ E^n(⊥ ≤ q ≤ q + 1 ≤ q + r' - 1)`
-read through `CochainComplex.filtrationSpectralSequencePageXIsoEBotOfRegular`. With the surjectivity
-of `CochainComplex.filtrationSpectralSequencePageXToGradedOfRegular`, the graded piece is the direct
-limit of the objects at `(p, q)` on the late pages. -/
+/-- *Weak convergence of the regular spectral sequence of a complete exhaustive filtration* (Weibel,
+Theorem 5.5.10). Under the hypotheses of
+{name}`CochainComplex.filtrationSpectralSequencePageXIsoEBotOfRegular`, suppose also that every
+element of $`K^{n-1}` lies in some $`F_i`, $`n = p + q`. Then an element of the object at $`(p, q)`
+on page {lean}`r` vanishes in the graded piece $`F_{q+1} H^n / F_q H^n` exactly when it vanishes on
+some later page $`r'`, under the canonical map
+$`E^n(\bot \le q \le q + 1 \le q + r - 1) \longrightarrow E^n(\bot \le q \le q + 1 \le q + r' - 1)`
+read through {name}`CochainComplex.filtrationSpectralSequencePageXIsoEBotOfRegular`. With the
+surjectivity of {name}`CochainComplex.filtrationSpectralSequencePageXToGradedOfRegular`, the graded
+piece is the direct limit of the objects at $`(p, q)` on the late pages. -/
 theorem filtrationSpectralSequencePageXToGradedOfRegular_eq_zero_iff
     (hex : ∀ x : K.X (pq.1 + pq.2 - 1), ∃ i,
       x ∈ LinearMap.range ((F i).arrow.f (pq.1 + pq.2 - 1)).hom)

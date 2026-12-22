@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Homology.Periodic.Suspension
 public import TauCeti.CategoryTheory.Exact.Stable.Shift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The periodic stable comparison commutes with integral shifts
@@ -17,15 +20,16 @@ This file extends that comparison coherently to every integer shift. The target 
 existing signed cyclic shift, including its addition constraints. This supplies the shift
 compatibility required to transport the stable triangulation to the homotopy category.
 
-The construction uses `stableSuspensionCompStableToHomotopyIso` and the sequence-model
-comparison
-`TauCeti.ExactStructure.IsFrobenius.commShiftOfIntertwiningStableSuspensionShift`.
+The construction uses
+{forward_lean (ns := TauCeti.PeriodicComplex)}`stableSuspensionCompStableToHomotopyIso` and the
+sequence-model comparison
+{name}`TauCeti.ExactStructure.IsFrobenius.commShiftOfIntertwiningStableSuspensionShift`.
 
 ## References
 
-* B. Keller, *Chain complexes and stable categories*, Manuscripta Mathematica **67**
+* B. Keller, _Chain complexes and stable categories_, Manuscripta Mathematica *67*
   (1990), 379–417, Section 1.
-* T. Stai, *The triangulated hull of periodic complexes*, Mathematical Research Letters **25**
+* T. Stai, _The triangulated hull of periodic complexes_, Mathematical Research Letters *25*
   (2018), 199–236, Section 3.
 -/
 

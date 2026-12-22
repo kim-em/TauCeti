@@ -9,6 +9,9 @@ public import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Augmentation
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 public import Mathlib.Topology.Connected.Basic
 import TauCeti.RingTheory.Idempotents.Connected.Spectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hopf ideals of Hopf algebras with preconnected spectrum
@@ -16,10 +19,10 @@ import TauCeti.RingTheory.Idempotents.Connected.Spectrum
 A finitely generated Hopf ideal of a Hopf algebra with preconnected spectrum is zero as soon as it
 is idempotent.
 
-* `TauCeti.HopfIdeal.eq_bot_of_isIdempotentElem`: a finitely generated idempotent Hopf ideal of a
-  Hopf algebra with preconnected spectrum is zero. The generator of such an ideal is an idempotent
-  element of the ring, hence `0` or `1`; the value `1` is excluded because every Hopf ideal lies in
-  the augmentation ideal.
+* {forward}`TauCeti.HopfIdeal.eq_bot_of_isIdempotentElem`: a finitely generated idempotent Hopf
+  ideal of a Hopf algebra with preconnected spectrum is zero. The generator of such an ideal is an
+  idempotent element of the ring, hence $`0` or $`1`; the value $`1` is excluded because every Hopf
+  ideal lies in the augmentation ideal.
 -/
 
 public section

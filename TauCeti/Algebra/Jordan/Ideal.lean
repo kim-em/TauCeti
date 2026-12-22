@@ -11,6 +11,9 @@ import TauCeti.Algebra.Module.Submodule.Finite
 import TauCeti.LinearAlgebra.BilinearForm.Orthogonal
 import TauCeti.LinearAlgebra.SesquilinearForm.AdjointPair
 import TauCeti.LinearAlgebra.Submodule.EqOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jordan ideals and their orthogonal complements
@@ -26,18 +29,17 @@ In a nonunital nonassociative commutative semiring where only zero has square ze
 these ideals are independent and there are finitely many of them whenever their
 sum is finitely generated.
 
-If left multiplications are self-adjoint for a sesquilinear pairing, the right
-orthogonal complement of an ideal or a sum of ideals is an ideal
-(`Submodule.IsJordanIdeal.orthogonalBilin` and `Submodule.IsJordanIdeal.orthogonalBilin_sSup`).
-For bilinear forms, `Submodule.IsJordanIdeal.orthogonal` and
-`Submodule.IsJordanIdeal.orthogonal_sSup` give these results for
-`LinearMap.BilinForm.orthogonal`. In finite dimension over a field, an anisotropic
-bilinear form with this property ensures that the minimal nonzero ideals span.
-Neither symmetry of the form nor the Jordan identity is required.
+If left multiplications are self-adjoint for a sesquilinear pairing, the right orthogonal complement
+of an ideal or a sum of ideals is an ideal ({forward}`Submodule.IsJordanIdeal.orthogonalBilin` and
+{forward}`Submodule.IsJordanIdeal.orthogonalBilin_sSup`). For bilinear forms,
+{forward}`Submodule.IsJordanIdeal.orthogonal` and {forward}`Submodule.IsJordanIdeal.orthogonal_sSup`
+give these results for {name}`LinearMap.BilinForm.orthogonal`. In finite dimension over a field, an
+anisotropic bilinear form with this property ensures that the minimal nonzero ideals span. Neither
+symmetry of the form nor the Jordan identity is required.
 
 ## References
 
-* J. Faraut and A. Korányi, *Analysis on Symmetric Cones*, Proposition III.4.4
+* J. Faraut and A. Korányi, _Analysis on Symmetric Cones_, Proposition III.4.4
   (the decomposition for Euclidean Jordan algebras).
 -/
 

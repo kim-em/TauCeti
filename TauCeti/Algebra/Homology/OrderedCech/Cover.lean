@@ -10,40 +10,46 @@ public import Mathlib.Algebra.Homology.Single
 public import TauCeti.Algebra.Homology.OrderedCech
 
 import TauCeti.Data.Finset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ordered Čech complex of a cover of a set
 
-Let `P : ι → Set A` be a family of subsets of a type `A`, indexed by a linearly ordered type, and
-let `R` be an object of a preadditive category with coproducts. The functor
-`TauCeti.freeCechFunctor R P` sends a finite set `s` of indices to the coproduct of copies of `R`
-indexed by the points of `⋂_{i ∈ s} P i`, and an inclusion of finite sets to the map induced by the
-inclusion of these intersections. Its ordered Čech complex has in degree `p` one copy of `R` for
-each pair of a set `s = {i₀ < ⋯ < iₚ}` and a point of `P i₀ ∩ ⋯ ∩ P iₚ`, and it is augmented to
-the coproduct of copies of `R` indexed by `A` (`TauCeti.freeCechAugmentation`).
+Let $`P : \iota \to \operatorname{Set}(A)` be a family of subsets of a type $`A`, indexed by a
+linearly ordered type, and let $`R` be an object of a preadditive category with coproducts. The
+functor {forward}`TauCeti.freeCechFunctor` applied to $`R` and $`P` sends a finite set $`s` of
+indices to the coproduct of copies of $`R` indexed by the points of $`\bigcap_{i \in s} P(i)`, and
+an inclusion of finite sets to the map induced by the inclusion of these intersections. Its ordered
+Čech complex has in degree $`p` one copy of $`R` for each pair of a set
+$`s = \{i_0 < \cdots < i_p\}` and a point of $`P i_0 \cap \cdots \cap P i_p`, and it is augmented to
+the coproduct of copies of $`R` indexed by $`A` ({forward}`TauCeti.freeCechAugmentation`).
 
-When the `P i` cover `A`, this augmentation is a chain homotopy equivalence
-(`TauCeti.freeCechHomotopyEquiv`): the ordered Čech complex is a resolution of the coproduct of
-copies of `R` indexed by `A`. Choosing for each point `a` an index `c a` with `a ∈ P (c a)`, the
-contracting homotopy sends the summand of `(s, a)` to `± (s ∪ {c a}, a)`, the cone with vertex
-`c a`, and the section of the augmentation sends `a` to `({c a}, a)`.
+When the $`P(i)` cover $`A`, this augmentation is a chain homotopy equivalence
+({forward}`TauCeti.freeCechHomotopyEquiv`): the ordered Čech complex is a resolution of the
+coproduct of copies of $`R` indexed by $`A`. Choosing for each point $`a` an index $`c(a)` with
+$`a \in P(c(a))`, the contracting homotopy sends the summand of $`(s, a)` to
+$`\pm (s \cup \{c(a)\}, a)`, the cone with vertex $`c(a)`, and the section of the augmentation sends
+$`a` to $`(\{c(a)\}, a)`.
 
-The main example is the `q`-th row of the Čech double complex of singular chains of an open cover,
-for which `A` is the set of singular `q`-simplices lying in some member of the cover and `P i` is
-the set of those lying in the `i`-th member.
+The main example is the $`q`-th row of the Čech double complex of singular chains of an open cover,
+for which $`A` is the set of singular $`q`-simplices lying in some member of the cover and $`P(i)`
+is the set of those lying in the $`i`-th member.
 
 ## Main definitions and results
 
-* `TauCeti.freeCechFunctor R P`: the functor `s ↦ ∐_{⋂_{i ∈ s} P i} R` on finite sets of indices.
-* `TauCeti.freeCechAugmentation R P`: the augmentation of its ordered Čech complex onto the
-  coproduct of copies of `R` indexed by `A`, sending the summand of `({i}, a)` to the summand of
-  `a` (`TauCeti.freeCechι_freeCechAugmentation_f_zero`).
-* `TauCeti.freeCechHomotopyEquiv R hP`: for a cover, the augmentation is a chain homotopy
-  equivalence.
+* {forward}`TauCeti.freeCechFunctor` applied to $`R` and $`P`: the functor
+  $`s \mapsto \coprod_{\bigcap_{i \in s} P(i)} R` on finite sets of indices.
+* {forward}`TauCeti.freeCechAugmentation` applied to $`R` and $`P`: the augmentation of its ordered
+  Čech complex onto the coproduct of copies of $`R` indexed by $`A`, sending the summand of
+  $`(\{i\}, a)` to the summand of $`a` ({forward}`TauCeti.freeCechι_freeCechAugmentation_f_zero`).
+* {forward}`TauCeti.freeCechHomotopyEquiv` applied to $`R` and $`hP`: for a cover, the augmentation
+  is a chain homotopy equivalence.
 
 ## References
 
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in
   Mathematics 82, Springer, 1982, §8, for the ordered Čech complex of a cover and the exactness of
   its augmentation (the generalized Mayer–Vietoris principle). There exactness is proved with a
   partition of unity; for a cover of a set the cone on a chosen member suffices.
@@ -62,12 +68,13 @@ namespace TauCeti
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C]
   {ι : Type w} {A : Type w} (R : C) (P : ι → Set A)
 
-/-- The coproduct of copies of `R` indexed by the points of `⋂_{i ∈ s} P i`, as a functor of the
-finite set `s` of indices; an inclusion `t ⊆ s` goes to the map induced by the inclusion of
-`⋂_{i ∈ s} P i` in `⋂_{i ∈ t} P i`. The empty set goes to the coproduct of copies of `R` indexed
-by all of `A`. It is `sigmaConst.obj R` applied to the functor `s ↦ ⋂_{i ∈ s} P i` to types. It
-is characterised by the summand inclusions `TauCeti.freeCechι`, which form a coproduct cocone
-(`TauCeti.isColimitFreeCechCofan`), and by `TauCeti.ι_freeCechFunctor_map`. -/
+/-- The coproduct of copies of {lean}`R` indexed by the points of $`\bigcap_{i \in s} P(i)`, as a
+functor of the finite set $`s` of indices; an inclusion $`t \subseteq s` goes to the map induced by
+the inclusion of $`\bigcap_{i \in s} P(i)` in $`\bigcap_{i \in t} P(i)`. The empty set goes to the
+coproduct of copies of {lean}`R` indexed by all of {lean}`A`. It is {lean}`sigmaConst.obj R` applied
+to the functor $`s \mapsto \bigcap_{i \in s} P(i)` to types. It is characterised by the summand
+inclusions {forward}`TauCeti.freeCechι`, which form a coproduct cocone
+({forward}`TauCeti.isColimitFreeCechCofan`), and by {forward}`TauCeti.ι_freeCechFunctor_map`. -/
 def freeCechFunctor : (Finset ι)ᵒᵖ ⥤ C :=
   { obj s := {a : A // ∀ i ∈ s.unop, a ∈ P i}
     map f := TypeCat.ofHom fun a ↦ ⟨a.val, fun i hi ↦ a.property i (leOfHom f.unop hi)⟩ } ⋙
@@ -75,40 +82,43 @@ def freeCechFunctor : (Finset ι)ᵒᵖ ⥤ C :=
 
 variable {P}
 
-/-- The inclusion of the summand of a point `a ∈ ⋂_{i ∈ s} P i` in the value of
-`TauCeti.freeCechFunctor R P` at `s`. -/
+/-- The inclusion of the summand of a point $`a \in \bigcap_{i \in s} P(i)` in the value of
+{lean}`TauCeti.freeCechFunctor R P` at {lean}`s`. -/
 def freeCechι {s : Finset ι} (a : A) (ha : ∀ i ∈ s, a ∈ P i) :
     R ⟶ (freeCechFunctor R P).obj (op s) :=
   Sigma.ι (fun _ : {a : A // ∀ i ∈ s, a ∈ P i} ↦ R) ⟨a, ha⟩
 
 variable (P) in
-/-- The summand inclusions `TauCeti.freeCechι` exhibit the value of `TauCeti.freeCechFunctor R P`
-at `s` as the coproduct of copies of `R` indexed by the points of `⋂_{i ∈ s} P i`. -/
+/-- The summand inclusions {name}`TauCeti.freeCechι` exhibit the value of
+{lean}`TauCeti.freeCechFunctor R P` at {lean}`s` as the coproduct of copies of {lean}`R` indexed by
+the points of $`\bigcap_{i \in s} P(i)`. -/
 def isColimitFreeCechCofan (s : Finset ι) :
     IsColimit (Cofan.mk ((freeCechFunctor R P).obj (op s))
       fun a : {a : A // ∀ i ∈ s, a ∈ P i} ↦ freeCechι R a.val a.property) :=
   coproductIsCoproduct _
 
-/-- The morphism out of the value of `TauCeti.freeCechFunctor R P` at `s` given on each summand. -/
+/-- The morphism out of the value of {lean}`TauCeti.freeCechFunctor R P` at {lean}`s` given on each
+summand. -/
 def freeCechDesc {s : Finset ι} {Y : C} (f : ∀ a : A, (∀ i ∈ s, a ∈ P i) → (R ⟶ Y)) :
     (freeCechFunctor R P).obj (op s) ⟶ Y :=
   Sigma.desc fun a ↦ f a.val a.property
 
-/-- The morphism `TauCeti.freeCechDesc R f` restricts to `f a ha` on the summand of `a`. -/
+/-- The morphism {lean}`TauCeti.freeCechDesc R f` restricts to {lean}`f a ha` on the summand of
+{lean}`a`. -/
 @[reassoc (attr := simp)]
 lemma ι_freeCechDesc {s : Finset ι} {Y : C} (f : ∀ a : A, (∀ i ∈ s, a ∈ P i) → (R ⟶ Y)) (a : A)
     (ha : ∀ i ∈ s, a ∈ P i) :
     freeCechι R a ha ≫ freeCechDesc R f = f a ha :=
   Sigma.ι_comp_desc _ _
 
-/-- Morphisms out of a value of `TauCeti.freeCechFunctor R P` agree when they agree on every
+/-- Morphisms out of a value of {lean}`TauCeti.freeCechFunctor R P` agree when they agree on every
 summand. -/
 @[ext]
 lemma freeCechFunctor_hom_ext {s : Finset ι} {Y : C} {f g : (freeCechFunctor R P).obj (op s) ⟶ Y}
     (h : ∀ a ha, freeCechι R a ha ≫ f = freeCechι R a ha ≫ g) : f = g :=
   Sigma.hom_ext _ _ fun a ↦ h a.val a.property
 
-/-- The map of `TauCeti.freeCechFunctor R P` induced by an inclusion of finite sets sends the
+/-- The map of {lean}`TauCeti.freeCechFunctor R P` induced by an inclusion of finite sets sends the
 summand of a point to the summand of the same point. -/
 @[reassoc (attr := simp)]
 lemma ι_freeCechFunctor_map {s t : Finset ι} (f : op s ⟶ op t) (a : A) (ha : ∀ i ∈ s, a ∈ P i) :
@@ -121,9 +131,9 @@ section
 variable [Preadditive C] [LinearOrder ι] [HasZeroObject C]
 
 variable (P) in
-/-- The augmentation of the ordered Čech complex of `TauCeti.freeCechFunctor R P` onto the
-coproduct of copies of `R` indexed by `A`: the summand of `({i}, a)` goes to the summand of `a`
-(`TauCeti.freeCechι_freeCechAugmentation_f_zero`). -/
+/-- The augmentation of the ordered Čech complex of {lean}`TauCeti.freeCechFunctor R P` onto the
+coproduct of copies of {lean}`R` indexed by {lean}`A`: the summand of $`(\{i\}, a)` goes to the
+summand of $`a` ({forward}`TauCeti.freeCechι_freeCechAugmentation_f_zero`). -/
 def freeCechAugmentation :
     (freeCechFunctor R P).orderedCechComplex ⟶ (ChainComplex.single₀ C).obj (∐ fun _ : A ↦ R) :=
   (ChainComplex.toSingle₀Equiv _ _).symm
@@ -132,8 +142,8 @@ def freeCechAugmentation :
       rw [(freeCechFunctor R P).orderedCechComplex_d_comp_orderedCechAugmentation_assoc,
         zero_comp]⟩
 
-/-- The augmentation sends the summand of a point `a` of `P i`, in the summand of `{i}`, to the
-summand of `a`. -/
+/-- The augmentation sends the summand of a point {lean}`a` of $`P(i)`, in the summand of $`\{i\}`,
+to the summand of {lean}`a`. -/
 @[reassoc (attr := simp)]
 lemma freeCechι_freeCechAugmentation_f_zero (s : {s : Finset ι // #s = 0 + 1}) (a : A)
     (ha : ∀ i ∈ s.val, a ∈ P i) :
@@ -154,16 +164,16 @@ namespace FreeCech
 
 /-! ### The contracting homotopy
 
-The proof works with the summand inclusions `single R p t a`, which are defined for every finite
-set `t` and vanish unless `t` has `p + 1` elements, so that sums over the elements of a set need no
-cardinality proofs. -/
+The proof works with the summand inclusions $`\operatorname{single}(R, p, t, a)`, which are defined
+for every finite set $`t` and vanish unless $`t` has $`p + 1` elements, so that sums over the
+elements of a set need no cardinality proofs. -/
 
 section
 
 variable [Preadditive C] [LinearOrder ι]
 
-/-- The inclusion of the summand of the point `a` and the set `t` in degree `p`; it vanishes when
-`t` does not have `p + 1` elements. -/
+/-- The inclusion of the summand of the point {lean}`a` and the set {lean}`t` in degree {lean}`p`;
+it vanishes when {lean}`t` does not have $`p + 1` elements. -/
 private def single (p : ℕ) (t : Finset ι) (a : A) (ha : ∀ i ∈ t, a ∈ P i) :
     R ⟶ (freeCechFunctor R P).orderedCechComplex.X p :=
   if ht : #t = p + 1 then freeCechι R a ha ≫ (freeCechFunctor R P).orderedCechComplexι ⟨t, ht⟩
@@ -201,7 +211,7 @@ private lemma single_d {p : ℕ} {s : Finset ι} (hs : #s = p + 1 + 1) {a : A}
     single_of_card_eq R _ (by rw [card_erase_of_mem i.property, hs, Nat.add_sub_cancel])]
 
 variable [HasZeroObject C] in
-/-- The augmentation on a summand inclusion of degree `0`. -/
+/-- The augmentation on a summand inclusion of degree $`0`. -/
 private lemma single_freeCechAugmentation {s : Finset ι} (hs : #s = 0 + 1) {a : A}
     (ha : ∀ i ∈ s, a ∈ P i) :
     single R 0 s a ha ≫ (freeCechAugmentation R P).f 0 ≫
@@ -216,7 +226,7 @@ end
 
 variable (hP : ⋃ i, P i = Set.univ)
 
-/-- A chosen member of the cover containing `a`. -/
+/-- A chosen member of the cover containing {lean}`a`. -/
 private def vertex (a : A) : ι :=
   (Set.mem_iUnion.1 (hP ▸ Set.mem_univ a)).choose
 
@@ -225,8 +235,10 @@ private lemma mem_vertex (a : A) : a ∈ P (vertex hP a) :=
 
 variable [Preadditive C] [LinearOrder ι]
 
-/-- The components of the contracting homotopy: the summand of `(s, a)` goes to `± (s ∪ {c}, a)`,
-for the chosen member `c` of the cover containing `a`. The sign makes `c` the vertex of a cone. -/
+/-- The components of the contracting homotopy: the summand of $`(s, a)` goes to
+$`\pm (s \cup \{c\}, a)`, for the chosen member $`c` of the cover containing $`a`. The sign makes
+$`c` the vertex of a cone.
+-/
 private def homotopy (p j : ℕ) :
     (freeCechFunctor R P).orderedCechComplex.X p ⟶ (freeCechFunctor R P).orderedCechComplex.X j :=
   Functor.orderedCechComplexDesc _ fun s ↦ freeCechDesc R fun a ha ↦
@@ -243,8 +255,9 @@ private lemma single_homotopy {p : ℕ} (j : ℕ) {s : Finset ι} (hs : #s = p +
   rw [single_of_card_eq R ha hs, Category.assoc, homotopy, Functor.ι_orderedCechComplexDesc,
     ι_freeCechDesc]
 
-/-- The sum `∑ₖ ± ((s ∖ {k}) ∪ {c}, a)` over `k ∈ s`, which is both the homotopy after the
-differential on `(s, a)` and the remainder of the differential after the homotopy. -/
+/-- The sum $`\sum_k \pm ((s \setminus \{k\}) \cup \{c\}, a)` over $`k \in s`, which is both the
+homotopy after the differential on $`(s, a)` and the remainder of the differential after the
+homotopy. -/
 private def coneFace (p : ℕ) (s : Finset ι) (a : A) (ha : ∀ i ∈ s, a ∈ P i) :
     R ⟶ (freeCechFunctor R P).orderedCechComplex.X p :=
   ∑ k ∈ s, ((-1 : ℤ) ^ #{j ∈ s | j < k} * (-1) ^ #{j ∈ s.erase k | j < vertex hP a}) •
@@ -296,7 +309,7 @@ private lemma coneFace_of_mem {p : ℕ} {s : Finset ι} (hs : #s = p + 1) {a : A
       smul_zero]
   · exact fun h ↦ (h hc).elim
 
-/-- In degree `0` the cone face of `({i}, a)` is the summand of `({c}, a)`. -/
+/-- In degree $`0` the cone face of $`(\{i\}, a)` is the summand of $`(\{c\}, a)`. -/
 private lemma coneFace_zero {s : Finset ι} (hs : #s = 0 + 1) {a : A} (ha : ∀ i ∈ s, a ∈ P i) :
     coneFace R hP 0 s a ha =
       single R 0 {vertex hP a} a (by simpa using mem_vertex hP a) := by
@@ -305,7 +318,7 @@ private lemma coneFace_zero {s : Finset ι} (hs : #s = 0 + 1) {a : A} (ha : ∀ 
 
 variable [HasZeroObject C]
 
-/-- The section of the augmentation: the summand of `a` goes to the summand of `({c}, a)`. -/
+/-- The section of the augmentation: the summand of $`a` goes to the summand of $`(\{c\}, a)`. -/
 private def section_ :
     (ChainComplex.single₀ C).obj (∐ fun _ : A ↦ R) ⟶ (freeCechFunctor R P).orderedCechComplex :=
   (ChainComplex.fromSingle₀Equiv _ _).symm
@@ -359,10 +372,10 @@ end FreeCech
 variable [Preadditive C] [LinearOrder ι] [HasZeroObject C]
 
 open FreeCech in
-/-- **The ordered Čech complex of a cover resolves the free object on the covered set.** When the
-subsets `P i` cover `A`, the augmentation of the ordered Čech complex of
-`TauCeti.freeCechFunctor R P` onto the coproduct of copies of `R` indexed by `A` is a chain
-homotopy equivalence. -/
+/-- *The ordered Čech complex of a cover resolves the free object on the covered set.* When the
+subsets $`P(i)` cover {lean}`A`, the augmentation of the ordered Čech complex of
+{lean}`TauCeti.freeCechFunctor R P` onto the coproduct of copies of {lean}`R` indexed by {lean}`A`
+is a chain homotopy equivalence. -/
 def freeCechHomotopyEquiv (hP : ⋃ i, P i = Set.univ) :
     HomotopyEquiv (freeCechFunctor R P).orderedCechComplex
       ((ChainComplex.single₀ C).obj (∐ fun _ : A ↦ R)) where
@@ -373,7 +386,7 @@ def freeCechHomotopyEquiv (hP : ⋃ i, P i = Set.univ) :
       (Homotopy.nullHomotopy' _))).symm
   homotopyInvHomId := Homotopy.ofEq (section_comp_freeCechAugmentation R hP)
 
-/-- The forward map of `TauCeti.freeCechHomotopyEquiv` is the augmentation. -/
+/-- The forward map of {name}`TauCeti.freeCechHomotopyEquiv` is the augmentation. -/
 @[simp]
 lemma freeCechHomotopyEquiv_hom (hP : ⋃ i, P i = Set.univ) :
     (freeCechHomotopyEquiv R hP).hom = freeCechAugmentation R P := (rfl)

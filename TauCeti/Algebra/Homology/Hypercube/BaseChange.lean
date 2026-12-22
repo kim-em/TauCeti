@@ -13,95 +13,102 @@ public import TauCeti.LinearAlgebra.TensorProduct.ScalarExtension
 import TauCeti.LinearAlgebra.TensorProduct.Pi.Basic
 import TauCeti.LinearAlgebra.TensorProduct.Quotient
 import TauCeti.LinearAlgebra.TensorProduct.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of coefficients for hypercubes of chain complexes
 
-Let `A` be an algebra over a commutative ring `R`, such as `R ⧸ (r)` or a field of fractions. The
+Let $`A` be an algebra over a commutative ring $`R`, such as $`R / (r)` or a field of fractions. The
 surgery hypercubes of Heegaard Floer theory are built with integral coefficients and signs, while
 many of their comparisons are proved modulo two. This file passes hypercubes, their maps and their
-homotopies to coefficients in `A` by extension of scalars, shows that this commutes with the
-homological perturbation transfer of `TauCeti.Algebra.Homology.Hypercube.Transfer`, and compares
-the homology of a hypercube with that of its reduction modulo a regular element.
+homotopies to coefficients in $`A` by extension of scalars, shows that this commutes with the
+homological perturbation transfer of {module}`TauCeti.Algebra.Homology.Hypercube.Transfer`, and
+compares the homology of a hypercube with that of its reduction modulo a regular element.
 
-**Base change.** The base change `H.baseChange A` of a hypercube `H` with modules `C S` at the
-vertices and arrows `D_{S,T}` is the hypercube over `A` with the modules `A ⊗[R] C S` and the
-arrows `D_{S,T}.baseChange A` (`TauCeti.ChainHypercube.baseChange`). Base change is additive and
-compatible with composition, so the hypercube relation passes to the base change; in the same way
-maps and homotopies of hypercubes base change (`TauCeti.ChainHypercube.Hom.baseChange`,
-`TauCeti.ChainHypercube.Hom.Homotopy.baseChange`), compatibly with identities and composition. For
-commutative `A`, Mathlib's isomorphism `TensorProduct.piRight` of `A ⊗[R] Π S, C S` with
-`Π S, A ⊗[R] C S` carries the base change of the total differential of `H` to the total
-differential of `H.baseChange A` (`TauCeti.ChainHypercube.piRight_comp_baseChange_total`), and
-likewise for total maps and homotopies. So the total complex of the base change is the base
-change of the total complex.
+*Base change.* The base change $`\operatorname{baseChange}(H, A)` of a hypercube $`H` with modules
+$`C(S)` at the vertices and arrows $`D_{S,T}` is the hypercube over $`A` with the modules
+$`A \otimes_{R} C S` and the arrows {name}`LinearMap.baseChange` applied to $`A` and $`D_{S,T}`
+({forward}`TauCeti.ChainHypercube.baseChange`). Base change is additive and compatible with
+composition, so the hypercube relation passes to the base change; in the same way maps and
+homotopies of hypercubes base change ({forward}`TauCeti.ChainHypercube.Hom.baseChange`,
+{forward}`TauCeti.ChainHypercube.Hom.Homotopy.baseChange`), compatibly with identities and
+composition. For commutative $`A`, Mathlib's isomorphism {name}`TensorProduct.piRight` of
+$`A \otimes_{R} \Pi S, C S` with $`\Pi S, A \otimes_{R} C S` carries the base change of the total
+differential of $`H` to the total differential of $`\operatorname{baseChange}(H, A)`
+({forward}`TauCeti.ChainHypercube.piRight_comp_baseChange_total`), and likewise for total maps and
+homotopies. So the total complex of the base change is the base change of the total complex.
 
-**Base change commutes with the transfer.** The components `X_{S,T}` of the perturbation operator
-are determined by the recursion `X_{S,T} = D_{S,T} - ∑_{S ⊂ U ⊂ T} D_{U,T} h_U X_{S,U}` along
-strictly increasing paths of the cube, a finite expression in the arrows and the homotopies of the
-vertex contractions. So the components for the base-changed data are the base changes of the
-`X_{S,T}` (`TauCeti.ChainHypercube.transferSeries_baseChange`): transferring the base change of
-`H` along the base changes of the vertex contractions
-(`TauCeti.LinearSpecialContraction.baseChange`) gives the base change of the transferred
-hypercube (`TauCeti.ChainHypercube.transfer_baseChange`), and the same holds for the inclusion,
-the projection and the homotopy relating a hypercube to its transfer. For instance a hypercube
-reduced over `ℤ` by Gaussian elimination at the vertices reduces modulo two to the hypercube
-obtained by reducing modulo two first.
+*Base change commutes with the transfer.* The components $`X_{S,T}` of the perturbation operator are
+determined by the recursion $`X_{S,T} = D_{S,T} - \sum_{S \subset U \subset T} D_{U,T} h_U X_{S,U}`
+along strictly increasing paths of the cube, a finite expression in the arrows and the homotopies of
+the vertex contractions. So the components for the base-changed data are the base changes of the
+$`X_{S,T}` ({forward}`TauCeti.ChainHypercube.transferSeries_baseChange`): transferring the base
+change of $`H` along the base changes of the vertex contractions
+({name}`TauCeti.LinearSpecialContraction.baseChange`) gives the base change of the transferred
+hypercube ({forward}`TauCeti.ChainHypercube.transfer_baseChange`), and the same holds for the
+inclusion, the projection and the homotopy relating a hypercube to its transfer. For instance a
+hypercube reduced over $`\mathbb{Z}` by Gaussian elimination at the vertices reduces modulo two to
+the hypercube obtained by reducing modulo two first.
 
-**Reduction modulo a regular element.** Reducing the coefficients does not commute with homology.
-Let `r : R` act injectively on every vertex module, and write `R ⧸ (r)` for
-`R ⧸ Ideal.span {r}`. The coefficient map `x ↦ (1 ⊗ x_S)_S`
-from the total complex of `H` to the total complex of `H.baseChange (R ⧸ (r))` is a chain map
-(`TauCeti.ChainHypercube.piRight_comp_mkSemilinear_comp_total`), onto and with kernel `r` times the
-total complex, so the total complexes form a short exact sequence
-`0 → Tot H --r--> Tot H → Tot (H.baseChange (R ⧸ (r))) → 0`. Its connecting map is the
-**Bockstein map** `TauCeti.ChainHypercube.bockstein`, and the exact triangle
+*Reduction modulo a regular element.* Reducing the coefficients does not commute with homology. Let
+$`r : R` act injectively on every vertex module, and write $`R / (r)` for
+$`R / \operatorname{span}\{r\}`. The coefficient map $`x \mapsto (1 \otimes x_S)_S` from the total
+complex of $`H` to the total complex of $`\operatorname{baseChange}(H, R / (r))` is a chain map
+({forward}`TauCeti.ChainHypercube.piRight_comp_mkSemilinear_comp_total`), onto and with kernel $`r`
+times the total complex, so the total complexes form a short exact sequence
+$`0 \to \operatorname{Tot}(H) \xrightarrow{r} \operatorname{Tot}(H) \to \operatorname{Tot}(\operatorname{baseChange}(H, R / (r))) \to 0`.
+Its connecting map is the *Bockstein map* {forward}`TauCeti.ChainHypercube.bockstein`, and the exact
+triangle
 
-`H(Tot H) --r--> H(Tot H) --> H(Tot (H.baseChange (R ⧸ (r)))) --β--> H(Tot H) --r--> H(Tot H)`
+$`H(\operatorname{Tot}(H)) \xrightarrow{r} H(\operatorname{Tot}(H)) \to H(\operatorname{Tot}(\operatorname{baseChange}(H, R / (r)))) \xrightarrow{\beta} H(\operatorname{Tot}(H)) \xrightarrow{r} H(\operatorname{Tot}(H))`
 
-(`TauCeti.ChainHypercube.exact_smul_homologyMap`,
-`TauCeti.ChainHypercube.exact_homologyMap_bockstein`, `TauCeti.ChainHypercube.exact_bockstein_smul`)
-is the universal coefficient sequence `0 → H ⧸ r H → H(reduced) → H[r] → 0`: the classes of the
-reduced hypercube which are not reductions of integral classes are measured by the `r`-torsion of
-the homology, which is `Tor₁(H, R ⧸ (r))` when `r` is moreover a nonzerodivisor of `R`. The
-reduction of homology classes is onto exactly when the homology of the total complex of `H` has no
-`r`-torsion (`TauCeti.ChainHypercube.homologyMap_surjective_iff_isSMulRegular`).
+({forward}`TauCeti.ChainHypercube.exact_smul_homologyMap`,
+{forward}`TauCeti.ChainHypercube.exact_homologyMap_bockstein`,
+{forward}`TauCeti.ChainHypercube.exact_bockstein_smul`) is the universal coefficient sequence
+$`0 \to H / r H \to H(\text{reduced}) \to H[r] \to 0`: the classes of the reduced hypercube which
+are not reductions of integral classes are measured by the $`r`-torsion of the homology, which is
+$`\operatorname{Tor}_1(H, R / (r))` when $`r` is moreover a nonzerodivisor of $`R`. The reduction of
+homology classes is onto exactly when the homology of the total complex of $`H` has no $`r`-torsion
+({forward}`TauCeti.ChainHypercube.homologyMap_surjective_iff_isSMulRegular`).
 
 ## Main definitions
 
-* `TauCeti.ChainHypercube.baseChange`: the base change of a hypercube.
-* `TauCeti.ChainHypercube.Hom.baseChange`: the base change of a map of hypercubes.
-* `TauCeti.ChainHypercube.Hom.Homotopy.baseChange`: the base change of a homotopy.
-* `TauCeti.ChainHypercube.bockstein`: the Bockstein map of the reduction of a hypercube modulo a
-  regular element.
+* {forward}`TauCeti.ChainHypercube.baseChange`: the base change of a hypercube.
+* {forward}`TauCeti.ChainHypercube.Hom.baseChange`: the base change of a map of hypercubes.
+* {forward}`TauCeti.ChainHypercube.Hom.Homotopy.baseChange`: the base change of a homotopy.
+* {forward}`TauCeti.ChainHypercube.bockstein`: the Bockstein map of the reduction of a hypercube
+  modulo a regular element.
 
 ## Main results
 
-* `TauCeti.ChainHypercube.piRight_comp_baseChange_total`,
-  `TauCeti.ChainHypercube.Hom.piRight_comp_baseChange_total`,
-  `TauCeti.ChainHypercube.Hom.Homotopy.piRight_comp_baseChange_total`: base change of the total
-  differential, of total maps and of total homotopies.
-* `TauCeti.ChainHypercube.Hom.baseChange_id`, `TauCeti.ChainHypercube.Hom.baseChange_comp`: base
-  change preserves identities and composition of maps.
-* `TauCeti.ChainHypercube.transferSeries_baseChange`, `TauCeti.ChainHypercube.transfer_baseChange`:
-  base change commutes with the transfer.
-* `TauCeti.ChainHypercube.piRight_comp_mkSemilinear_comp_total`,
-  `TauCeti.ChainHypercube.Hom.piRight_comp_mkSemilinear_comp_total`: the coefficient map is a chain
-  map, natural in maps of hypercubes.
-* `TauCeti.ChainHypercube.bockstein_homologyπ`: the Bockstein map on classes.
-* `TauCeti.ChainHypercube.exact_smul_homologyMap`,
-  `TauCeti.ChainHypercube.exact_homologyMap_bockstein`,
-  `TauCeti.ChainHypercube.exact_bockstein_smul`: the Bockstein triangle of the reduction modulo a
-  regular element.
-* `TauCeti.ChainHypercube.homologyMap_surjective_iff_isSMulRegular`: every class of the reduced
-  hypercube is the reduction of a class of `H` exactly when the homology of `H` has no
-  `r`-torsion.
+* {forward}`TauCeti.ChainHypercube.piRight_comp_baseChange_total`,
+  {forward}`TauCeti.ChainHypercube.Hom.piRight_comp_baseChange_total`,
+  {forward}`TauCeti.ChainHypercube.Hom.Homotopy.piRight_comp_baseChange_total`: base change of the
+  total differential, of total maps and of total homotopies.
+* {forward}`TauCeti.ChainHypercube.Hom.baseChange_id`,
+  {forward}`TauCeti.ChainHypercube.Hom.baseChange_comp`: base change preserves identities and
+  composition of maps.
+* {forward}`TauCeti.ChainHypercube.transferSeries_baseChange`,
+  {forward}`TauCeti.ChainHypercube.transfer_baseChange`: base change commutes with the transfer.
+* {forward}`TauCeti.ChainHypercube.piRight_comp_mkSemilinear_comp_total`,
+  {forward}`TauCeti.ChainHypercube.Hom.piRight_comp_mkSemilinear_comp_total`: the coefficient map is
+  a chain map, natural in maps of hypercubes.
+* {forward}`TauCeti.ChainHypercube.bockstein_homologyπ`: the Bockstein map on classes.
+* {forward}`TauCeti.ChainHypercube.exact_smul_homologyMap`,
+  {forward}`TauCeti.ChainHypercube.exact_homologyMap_bockstein`,
+  {forward}`TauCeti.ChainHypercube.exact_bockstein_smul`: the Bockstein triangle of the reduction
+  modulo a regular element.
+* {forward}`TauCeti.ChainHypercube.homologyMap_surjective_iff_isSMulRegular`: every class of the
+  reduced hypercube is the reduction of a class of $`H` exactly when the homology of $`H` has no
+  $`r`-torsion.
 
 ## References
 
-* C. Manolescu and P. Ozsváth, *Heegaard Floer homology and integer surgeries on links*,
+* C. Manolescu and P. Ozsváth, _Heegaard Floer homology and integer surgeries on links_,
   arXiv:1011.1317 (hypercubes of chain complexes and homological perturbation).
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge University Press, 1994,
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge University Press, 1994,
   Theorem 3.6.2 (the universal coefficient theorem).
 -/
 
@@ -120,9 +127,10 @@ variable {R ι : Type*} [CommSemiring R] (A : Type*) [Semiring A] [Algebra R A] 
   [∀ S, AddCommMonoid (C' S)] [∀ S, Module R (C' S)]
   [∀ S, AddCommMonoid (C'' S)] [∀ S, Module R (C'' S)]
 
-/-- The **base change of a hypercube** of chain complexes along an `R`-algebra `A`: the hypercube
-over `A` whose vertex modules are the base changes `A ⊗[R] C S` and whose arrows are the base
-changes `D_{S,T}.baseChange A` of the arrows of `H`. -/
+/-- The *base change of a hypercube* of chain complexes along an {lean}`R`-algebra {lean}`A`: the
+hypercube over {lean}`A` whose vertex modules are the base changes $`A \otimes_{R} C S` and whose
+arrows are the base changes {name}`LinearMap.baseChange` applied to $`A` and $`D_{S,T}` of the
+arrows of {lean}`H`. -/
 -- `@[expose]` is mandated by the module system: the exported transfer statements below take the
 -- base-changed vertex contractions `(c S).baseChange A`, contractions of
 -- `(H.arrow S S).baseChange A`, as contractions of the vertex differentials
@@ -146,9 +154,10 @@ namespace Hom
 
 variable {H : ChainHypercube R C} {H' : ChainHypercube R C'} {H'' : ChainHypercube R C''}
 
-/-- The **base change of a map of hypercubes** `F` from `H` to `H'` along an `R`-algebra `A`: the
-map from the base change of `H` to the base change of `H'` whose components are the base changes
-`F_{S,T}.baseChange A` of the components of `F`. -/
+/-- The *base change of a map of hypercubes* {lean}`F` from {lean}`H` to {lean}`H'` along an
+{lean}`R`-algebra {lean}`A`: the map from the base change of {lean}`H` to the base change of
+{lean}`H'` whose components are the base changes {name}`LinearMap.baseChange` applied to {lean}`A`
+and $`F_{S,T}` of the components of {lean}`F`. -/
 noncomputable def baseChange (F : Hom H H') : Hom (H.baseChange A) (H'.baseChange A) where
   arrow S T := (F.arrow S T).baseChange A
   arrow_eq_zero S T h := by rw [F.arrow_eq_zero h, LinearMap.baseChange_zero]
@@ -165,8 +174,8 @@ theorem arrow_baseChange (F : Hom H H') (S T : Finset ι) :
 variable [DecidableEq ι]
 
 variable (H) in
-/-- **Base change preserves identities**: the base change of the identity map of `H` is the
-identity map of the base change of `H`. -/
+/-- *Base change preserves identities*: the base change of the identity map of {lean}`H` is the
+identity map of the base change of {lean}`H`. -/
 @[simp]
 theorem baseChange_id : (Hom.id H).baseChange A = Hom.id (H.baseChange A) := by
   ext1
@@ -176,7 +185,7 @@ theorem baseChange_id : (Hom.id H).baseChange A = Hom.id (H.baseChange A) := by
     simp
   · rw [arrow_baseChange, arrow_id_of_ne h, arrow_id_of_ne h, LinearMap.baseChange_zero]
 
-/-- **Base change preserves composition**: the base change of a composite of maps of hypercubes is
+/-- *Base change preserves composition*: the base change of a composite of maps of hypercubes is
 the composite of their base changes. -/
 @[simp]
 theorem baseChange_comp (G : Hom H' H'') (F : Hom H H') :
@@ -201,9 +210,10 @@ namespace Hom.Homotopy
 
 variable {H : ChainHypercube R C} {H' : ChainHypercube R C'} {F G : Hom H H'}
 
-/-- The **base change of a homotopy** `K` between maps `F` and `G` of hypercubes along an
-`R`-algebra `A`: the homotopy between the base changes of `F` and `G` whose components are the
-base changes `K_{S,T}.baseChange A` of the components of `K`. -/
+/-- The *base change of a homotopy* {lean}`K` between maps {lean}`F` and {lean}`G` of hypercubes
+along an {lean}`R`-algebra {lean}`A`: the homotopy between the base changes of {lean}`F` and
+{lean}`G` whose components are the base changes {name}`LinearMap.baseChange` applied to {lean}`A`
+and $`K_{S,T}` of the components of {lean}`K`. -/
 noncomputable def baseChange (K : Homotopy F G) :
     Homotopy (F.baseChange A) (G.baseChange A) where
   arrow S T := (K.arrow S T).baseChange A
@@ -229,9 +239,9 @@ variable [DecidableEq ι] {N : Finset ι → Type*} [∀ S, AddCommGroup (N S)] 
   (H : ChainHypercube R C) {dN : ∀ S, Module.End R (N S)}
   (c : ∀ S, LinearSpecialContraction (H.arrow S S) (dN S))
 
-/-- **Base change commutes with the perturbation operator.** The components `X_{S,T}` of the
+/-- *Base change commutes with the perturbation operator.* The components $`X_{S,T}` of the
 perturbation operator of the base-changed hypercube, for the base-changed vertex contractions, are
-the base changes of the components of the perturbation operator of `H`. -/
+the base changes of the components of the perturbation operator of {lean}`H`. -/
 @[simp]
 theorem transferSeries_baseChange (S T : Finset ι) :
     (H.baseChange A).transferSeries (fun U ↦ (c U).baseChange A) S T =
@@ -246,8 +256,8 @@ theorem transferSeries_baseChange (S T : Finset ι) :
       refine congrArg₂ (· - ·) rfl (sum_congr rfl fun U hU ↦ ?_)
       simp [ih U (mem_Ioo.1 hU).2, LinearMap.baseChange_comp]
 
-/-- **Base change commutes with the transfer.** Transferring the base change of `H` along the base
-changes of the vertex contractions gives the base change of the hypercube transferred along the
+/-- *Base change commutes with the transfer.* Transferring the base change of {lean}`H` along the
+base changes of the vertex contractions gives the base change of the hypercube transferred along the
 vertex contractions. -/
 @[simp]
 theorem transfer_baseChange :
@@ -261,7 +271,7 @@ theorem transfer_baseChange :
       LinearMap.baseChange_comp]
 
 /-- The components of the inclusion of the transfer of the base-changed hypercube are the base
-changes of the components of the inclusion of the transfer of `H`. -/
+changes of the components of the inclusion of the transfer of {lean}`H`. -/
 @[simp]
 theorem arrow_transferIncl_baseChange (S T : Finset ι) :
     ((H.baseChange A).transferIncl (fun U ↦ (c U).baseChange A)).arrow S T =
@@ -274,7 +284,7 @@ theorem arrow_transferIncl_baseChange (S T : Finset ι) :
       LinearMap.baseChange_comp]
 
 /-- The components of the projection onto the transfer of the base-changed hypercube are the base
-changes of the components of the projection onto the transfer of `H`. -/
+changes of the components of the projection onto the transfer of {lean}`H`. -/
 @[simp]
 theorem arrow_transferProj_baseChange (S T : Finset ι) :
     ((H.baseChange A).transferProj (fun U ↦ (c U).baseChange A)).arrow S T =
@@ -287,7 +297,7 @@ theorem arrow_transferProj_baseChange (S T : Finset ι) :
       LinearMap.baseChange_comp]
 
 /-- The components of the homotopy relating the base-changed hypercube to its transfer are the
-base changes of the components of the homotopy relating `H` to its transfer. -/
+base changes of the components of the homotopy relating {lean}`H` to its transfer. -/
 @[simp]
 theorem arrow_transferHomotopy_baseChange (S T : Finset ι) :
     ((H.baseChange A).transferHomotopy (fun U ↦ (c U).baseChange A)).arrow S T =
@@ -311,17 +321,18 @@ variable {R ι : Type*} [CommSemiring R] (A : Type*) [CommSemiring A] [Algebra R
   [DecidableEq ι] {C C' : Finset ι → Type*} [∀ S, AddCommMonoid (C S)] [∀ S, Module R (C S)]
   [∀ S, AddCommMonoid (C' S)] [∀ S, Module R (C' S)]
 
-/-- **The total complex of the base change is the base change of the total complex**: the
-isomorphism `TensorProduct.piRight` of `A ⊗[R] Π S, C S` with `Π S, A ⊗[R] C S` carries the base
-change of the total differential of `H` to the total differential of `H.baseChange A`. -/
+/-- *The total complex of the base change is the base change of the total complex*: the isomorphism
+{name}`TensorProduct.piRight` of {lean}`A ⊗[R] Π S, C S` with {lean}`Π S, A ⊗[R] C S` carries the
+base change of the total differential of {lean}`H` to the total differential of
+{lean}`H.baseChange A`. -/
 theorem piRight_comp_baseChange_total (H : ChainHypercube R C) :
     (piRight R A A C).toLinearMap ∘ₗ H.total.baseChange A =
       (H.baseChange A).total ∘ₗ (piRight R A A C).toLinearMap := by
   rw [total_def, total_def]
   exact piRight_comp_baseChange_ofBlocks A H.arrow
 
-/-- The **coefficient map** `x ↦ (1 ⊗ x_S)_S` from the total complex of `H` to the total complex of
-its base change is a chain map. It is semilinear along `algebraMap R A`. -/
+/-- The *coefficient map* $`x \mapsto (1 \otimes x_S)_S` from the total complex of {lean}`H` to the
+total complex of its base change is a chain map. It is semilinear along {lean}`algebraMap R A`. -/
 theorem piRight_comp_mkSemilinear_comp_total (H : ChainHypercube R C) :
     (piRight R A A C).toLinearMap ∘ₛₗ mkSemilinear R A ∘ₛₗ H.total =
       (H.baseChange A).total ∘ₛₗ (piRight R A A C).toLinearMap ∘ₛₗ mkSemilinear R A := by
@@ -332,16 +343,16 @@ namespace Hom
 
 variable {H : ChainHypercube R C} {H' : ChainHypercube R C'}
 
-/-- The isomorphisms `TensorProduct.piRight` carry the base change of the total map of `F` to the
-total map of its base change. -/
+/-- The isomorphisms {name}`TensorProduct.piRight` carry the base change of the total map of
+{lean}`F` to the total map of its base change. -/
 theorem piRight_comp_baseChange_total (F : Hom H H') :
     (piRight R A A C').toLinearMap ∘ₗ F.total.baseChange A =
       (F.baseChange A).total ∘ₗ (piRight R A A C).toLinearMap := by
   rw [total_def, total_def]
   exact piRight_comp_baseChange_ofBlocks A F.arrow
 
-/-- **The coefficient map is natural**: it carries the total map of `F` to the total map of the
-base change of `F`. -/
+/-- *The coefficient map is natural*: it carries the total map of {lean}`F` to the total map of the
+base change of {lean}`F`. -/
 theorem piRight_comp_mkSemilinear_comp_total (F : Hom H H') :
     (piRight R A A C').toLinearMap ∘ₛₗ mkSemilinear R A ∘ₛₗ F.total =
       (F.baseChange A).total ∘ₛₗ (piRight R A A C).toLinearMap ∘ₛₗ mkSemilinear R A := by
@@ -359,8 +370,8 @@ variable {R ι : Type*} [CommRing R] (A : Type*) [CommRing A] [Algebra R A] [Fin
   [∀ S, AddCommGroup (C' S)] [∀ S, Module R (C' S)]
   {H : ChainHypercube R C} {H' : ChainHypercube R C'} {F G : Hom H H'}
 
-/-- The isomorphisms `TensorProduct.piRight` carry the base change of the total homotopy of `K` to
-the total homotopy of its base change. -/
+/-- The isomorphisms {name}`TensorProduct.piRight` carry the base change of the total homotopy of
+{lean}`K` to the total homotopy of its base change. -/
 theorem piRight_comp_baseChange_total (K : Homotopy F G) :
     (piRight R A A C').toLinearMap ∘ₗ K.total.baseChange A =
       (K.baseChange A).total ∘ₗ (piRight R A A C).toLinearMap := by
@@ -379,11 +390,12 @@ variable {R ι : Type*} [CommRing R] [Fintype ι] [DecidableEq ι] {C : Finset �
   [∀ S, AddCommGroup (C S)] [∀ S, Module R (C S)] (H : ChainHypercube R C) {r : R}
   (hr : ∀ S, IsSMulRegular (C S) r)
 
-/-- The **Bockstein map** of the reduction of a hypercube `H` modulo an element `r` regular on
-every vertex module: the connecting map `LinearMap.bockstein` from the homology of the total
-complex of `H.baseChange (R ⧸ (r))` to the homology of the total complex of `H`, of the short
-exact sequence `0 → Tot H --r--> Tot H → Tot (H.baseChange (R ⧸ (r))) → 0`. It sends the class of
-the reduction of a chain `b` with `D b = r a` to the class of `a`. -/
+/-- The *Bockstein map* of the reduction of a hypercube {lean}`H` modulo an element {lean}`r`
+regular on every vertex module: the connecting map {name}`LinearMap.bockstein` from the homology of
+the total complex of $`\operatorname{baseChange}(H, R / (r))` to the homology of the total complex
+of {lean}`H`, of the short exact sequence
+$`0 \to \operatorname{Tot}(H) \xrightarrow{r} \operatorname{Tot}(H) \to \operatorname{Tot}(\operatorname{baseChange}(H, R / (r))) \to 0`.
+It sends the class of the reduction of a chain $`b` with $`D(b) = r a` to the class of $`a`. -/
 noncomputable def bockstein :
     (H.baseChange (R ⧸ Ideal.span {r})).total.homology
         (H.baseChange (R ⧸ Ideal.span {r})).total_comp_total →+
@@ -393,8 +405,9 @@ noncomputable def bockstein :
     (exact_smul_piRight_comp_mkSemilinear r)
     (H.piRight_comp_mkSemilinear_comp_total (R ⧸ Ideal.span {r}))
 
-/-- **The Bockstein map on classes.** If `D b = r a` in the total complex of `H`, the Bockstein of
-the class of the reduction `(1 ⊗ b_S)_S` of `b` is the class of `a`. -/
+/-- *The Bockstein map on classes.* If $`D(b) = r a` in the total complex of {lean}`H`, the
+Bockstein of the class of the reduction $`(1 \otimes b_S)_S` of {lean}`b` is the class of {lean}`a`.
+-/
 theorem bockstein_homologyπ {a b : (S : Finset ι) → C S} (hab : H.total b = r • a)
     (hb : (fun S ↦ (1 : R ⧸ Ideal.span {r}) ⊗ₜ[R] b S) ∈
       ker (H.baseChange (R ⧸ Ideal.span {r})).total) (ha : a ∈ ker H.total) :
@@ -408,8 +421,8 @@ theorem bockstein_homologyπ {a b : (S : Finset ι) → C S} (hab : H.total b = 
   exact LinearMap.bockstein_homologyπ _ _ _ _ _ _ hab hb ha
 
 include hr in
-/-- **Exactness at the source of the reduction.** A class of the homology of the total complex of
-`H` reduces to zero modulo `r` exactly when it is divisible by `r`. -/
+/-- *Exactness at the source of the reduction.* A class of the homology of the total complex of
+{lean}`H` reduces to zero modulo {lean}`r` exactly when it is divisible by {lean}`r`. -/
 theorem exact_smul_homologyMap :
     Exact (r • · : H.total.homology H.total_comp_total → H.total.homology H.total_comp_total)
       (homologyMap ((piRight R (R ⧸ Ideal.span {r}) (R ⧸ Ideal.span {r}) C).toLinearMap ∘ₛₗ
@@ -419,8 +432,9 @@ theorem exact_smul_homologyMap :
   LinearMap.exact_smul_homologyMap _ _ (IsSMulRegular.pi hr)
     (surjective_piRight_comp_mkSemilinear _) (exact_smul_piRight_comp_mkSemilinear r) _
 
-/-- **Exactness at the reduced homology.** A class of the homology of the total complex of
-`H.baseChange (R ⧸ (r))` is the reduction of a class of `H` exactly when its Bockstein vanishes. -/
+/-- *Exactness at the reduced homology.* A class of the homology of the total complex of
+$`\operatorname{baseChange}(H, R / (r))` is the reduction of a class of {lean}`H` exactly when its
+Bockstein vanishes. -/
 theorem exact_homologyMap_bockstein :
     Exact (homologyMap ((piRight R (R ⧸ Ideal.span {r}) (R ⧸ Ideal.span {r}) C).toLinearMap ∘ₛₗ
           mkSemilinear R (R ⧸ Ideal.span {r}))
@@ -429,17 +443,18 @@ theorem exact_homologyMap_bockstein :
       (H.bockstein hr) :=
   LinearMap.exact_homologyMap_bockstein _ _ _ _ _ _
 
-/-- **Exactness at the target of the Bockstein map.** The Bocksteins are exactly the classes of the
-homology of the total complex of `H` killed by `r`. -/
+/-- *Exactness at the target of the Bockstein map.* The Bocksteins are exactly the classes of the
+homology of the total complex of {lean}`H` killed by {lean}`r`. -/
 theorem exact_bockstein_smul :
     Exact (H.bockstein hr)
       (r • · : H.total.homology H.total_comp_total → H.total.homology H.total_comp_total) :=
   LinearMap.exact_bockstein_smul _ _ _ _ _ _
 
 include hr in
-/-- **Reduction modulo `r` commutes with homology exactly when there is no `r`-torsion.** Every
-class of the homology of the total complex of `H.baseChange (R ⧸ (r))` is the reduction of a class
-of `H` exactly when `r` acts injectively on the homology of the total complex of `H`. -/
+/-- *Reduction modulo {lean}`r` commutes with homology exactly when there is no {lean}`r`-torsion.*
+Every class of the homology of the total complex of $`\operatorname{baseChange}(H, R / (r))` is the
+reduction of a class of {lean}`H` exactly when {lean}`r` acts injectively on the homology of the
+total complex of {lean}`H`. -/
 theorem homologyMap_surjective_iff_isSMulRegular :
     Surjective (homologyMap
         ((piRight R (R ⧸ Ideal.span {r}) (R ⧸ Ideal.span {r}) C).toLinearMap ∘ₛₗ

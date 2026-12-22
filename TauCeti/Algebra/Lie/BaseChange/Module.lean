@@ -6,26 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Lie.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension of scalars for Lie-module maps
 
-A Lie-module map `f : M →ₗ⁅R,L⁆ N` remains equivariant after extending scalars from `R` to an
-`R`-algebra `A` on both the Lie algebra and its modules, using Mathlib's Lie algebra structure on
-`A ⊗[R] L` and its action on `A ⊗[R] M`. This transports an equivariant map together with the
-action, for example from an integral form of a Lie algebra and its representations to their
-reductions modulo a prime.
+A Lie-module map $`f \colon M \to N` over the $`R`-Lie algebra $`L` remains equivariant after
+extending scalars from $`R` to an $`R`-algebra $`A` on both the Lie algebra and its modules,
+using Mathlib's Lie algebra structure on $`A \otimes_{R} L` and its action on $`A \otimes_{R} M`.
+This transports an equivariant map together with the action, for example from an integral form of
+a Lie algebra and its representations to their reductions modulo a prime.
 
 ## Main definitions
 
-* `LieModuleHom.baseChange`: the extension of scalars
-  `A ⊗[R] M →ₗ⁅A,A ⊗[R] L⁆ A ⊗[R] N` of a Lie-module map, with underlying linear map
-  `LinearMap.baseChange`.
+* {forward}`LieModuleHom.baseChange`: the extension of scalars
+  $`A \otimes_{R} M \to A \otimes_{R} N` of a Lie-module map, a Lie-module map over the
+  $`A`-Lie algebra $`A \otimes_{R} L`, with underlying linear map {name}`LinearMap.baseChange`.
 
 ## Main statements
 
-* `LieModuleHom.baseChange_id` and `LieModuleHom.baseChange_comp`: extension of scalars is
-  functorial.
+* {forward}`LieModuleHom.baseChange_id` and {forward}`LieModuleHom.baseChange_comp`: extension of
+  scalars is functorial.
 -/
 
 public section
@@ -64,9 +67,10 @@ def baseChange (f : M →ₗ⁅R,L⁆ N) :
     f.baseChange A (a ⊗ₜ[R] m) = a ⊗ₜ[R] f m :=
   (rfl)
 
-/-- As a function, scalar extension is the linear scalar extension. Not `@[simp]`: as for
-`LieHom.baseChange`, the simp normal form keeps `LieModuleHom.baseChange` and evaluates it on pure
-tensors by `LieModuleHom.baseChange_tmul`. -/
+/-- As a function, scalar extension is the linear scalar extension. Not {attr}`@[simp]`: as for
+{name (scope := "TauCeti.Algebra.Lie.BaseChange.Hom")}`LieHom.baseChange`, the simp normal form
+keeps {name}`LieModuleHom.baseChange` and evaluates it on pure tensors by
+{name}`LieModuleHom.baseChange_tmul`. -/
 theorem coe_baseChange (f : M →ₗ⁅R,L⁆ N) :
     ⇑(f.baseChange A) = ⇑(f.toLinearMap.baseChange A) :=
   (rfl)

@@ -10,70 +10,74 @@ public import TauCeti.Algebra.Homology.Periodic.Compression.FullyFaithful
 public import TauCeti.Algebra.Homology.Periodic.Compression.Gradable
 public import TauCeti.Algebra.Homology.Periodic.GlobalDimension
 public import TauCeti.CategoryTheory.ObjectProperty.FullSubcategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derived orbit functor in finite global dimension
 
-Let `C` be an abelian category with enough projectives in which every object has projective
-dimension `< d`, and let `n` be positive. Then the orbit functor
-`TauCeti.PeriodicComplex.orbitDerivedCompressionFunctor n : D^b(C)/[n] ⥤ D_n(C)`, the descent of
-compression `D^b(C) ⥤ D_n(C)` to the orbit category, is fully faithful
-(`TauCeti.PeriodicComplex.fullyFaithfulOrbitDerivedCompressionFunctor`):
+Let $`C` be an abelian category with enough projectives in which every object has projective
+dimension $`< d`, and let $`n` be positive. Then the orbit functor
+{name}`TauCeti.PeriodicComplex.orbitDerivedCompressionFunctor` $`n : D^b(C)/[n] \to D_n(C)`, the
+descent of compression $`D^b(C) \to D_n(C)` to the orbit category, is fully faithful
+({forward}`TauCeti.PeriodicComplex.fullyFaithfulOrbitDerivedCompressionFunctor`):
 
-`⨁_{j : ℤ} Hom_{D^b(C)}(X, Y⟦n * j⟧) ≅ Hom_{D_n(C)}(Δₙ X, Δₙ Y)`.
+$`\bigoplus_{j \in \mathbb{Z}} \operatorname{Hom}_{D^b(C)}(X, Y[n \cdot j]) \cong \operatorname{Hom}_{D_n(C)}(\Delta_n(X), \Delta_n(Y))`.
 
 For finitely generated modules over a finite-dimensional algebra of finite global dimension, this
 is Stai's Lemma 3.12.
 
-The proof reduces to the full faithfulness of the orbit functor `K^b(C)/[n] ⥤ K_n(C)` on homotopy
-categories, which holds without any hypothesis on `C`
-(`TauCeti.PeriodicComplex.full_orbitCompressionFunctor`). In finite global dimension:
+The proof reduces to the full faithfulness of the orbit functor $`K^b(C)/[n] \to K_n(C)` on homotopy
+categories, which holds without any hypothesis on $`C`
+({name}`TauCeti.PeriodicComplex.full_orbitCompressionFunctor`). In finite global dimension:
 
-* every object of `D^b(C)` is the image of a bounded complex of projectives
-  (`DerivedCategory.Bounded.exists_projective_Qh_obj_iso_of_hasProjectiveDimensionLT`);
-* the localization `K^b(C) ⥤ D^b(C)` is bijective on morphisms out of such a complex
-  (`TauCeti.DerivedCategory.Bounded.Qh_map_bijective_of_projective`), hence so is the induced
-  functor `K^b(C)/[n] ⥤ D^b(C)/[n]` on orbit morphisms
-  (`TauCeti.OrbitCategory.map_map_bijective_iff`);
-* the compression of a bounded complex of projectives is a periodic complex of projectives, so it
-  is homotopically projective (`TauCeti.PeriodicComplex.isHomotopicallyProjective_of_projective`)
-  and the localization `K_n(C) ⥤ D_n(C)` is bijective on morphisms out of it.
+* every object of $`D^b(C)` is the image of a bounded complex of projectives
+  ({name}`DerivedCategory.Bounded.exists_projective_Qh_obj_iso_of_hasProjectiveDimensionLT`);
+* the localization $`K^b(C) \to D^b(C)` is bijective on morphisms out of such a complex
+  ({name}`TauCeti.DerivedCategory.Bounded.Qh_map_bijective_of_projective`), hence so is the induced
+  functor $`K^b(C)/[n] \to D^b(C)/[n]` on orbit morphisms
+  ({name}`TauCeti.OrbitCategory.map_map_bijective_iff`);
+* the compression of a bounded complex of projectives is a periodic complex of projectives, so it is
+  homotopically projective ({name}`TauCeti.PeriodicComplex.isHomotopicallyProjective_of_projective`)
+  and the localization $`K_n(C) \to D_n(C)` is bijective on morphisms out of it.
 
-So, on the full subcategory of `K^b(C)/[n]` on the bounded complexes of projectives, the functor
-to `D^b(C)/[n]` is an equivalence, and the composite with the derived orbit functor is the
-homotopy orbit functor followed by `K_n(C) ⥤ D_n(C)`
-(`TauCeti.PeriodicComplex.orbitDerivedCompressionFunctorFactors`), which is fully faithful there.
+So, on the full subcategory of $`K^b(C)/[n]` on the bounded complexes of projectives, the functor to
+$`D^b(C)/[n]` is an equivalence, and the composite with the derived orbit functor is the homotopy
+orbit functor followed by $`K_n(C) \to D_n(C)`
+({name}`TauCeti.PeriodicComplex.orbitDerivedCompressionFunctorFactors`), which is fully faithful
+there.
 
 The finite global dimension hypothesis is used twice, for the bounded projective representatives
-in `D^b(C)` and for the homotopical projectivity of their compressions. The positivity of `n` is
+in $`D^b(C)` and for the homotopical projectivity of their compressions. The positivity of $`n` is
 needed already for the homotopy orbit functor.
 
 Since the essential image of the orbit functor is the class of gradable objects
-(`TauCeti.PeriodicComplex.essImage_orbitDerivedCompressionFunctor`), under the same hypotheses the
-orbit category is equivalent to the full subcategory of gradable objects of `D_n(C)`
-(`TauCeti.PeriodicComplex.orbitDerivedCompressionEquivalence`), and the orbit functor is an
-equivalence exactly when every object of `D_n(C)` is gradable
-(`TauCeti.PeriodicComplex.isEquivalence_orbitDerivedCompressionFunctor_iff`).
+({name}`TauCeti.PeriodicComplex.essImage_orbitDerivedCompressionFunctor`), under the same hypotheses
+the orbit category is equivalent to the full subcategory of gradable objects of $`D_n(C)`
+({forward}`TauCeti.PeriodicComplex.orbitDerivedCompressionEquivalence`), and the orbit functor is an
+equivalence exactly when every object of $`D_n(C)` is gradable
+({forward}`TauCeti.PeriodicComplex.isEquivalence_orbitDerivedCompressionFunctor_iff`).
 
 ## Main definitions
 
-* `TauCeti.PeriodicComplex.orbitDerivedCompressionEquivalence`: for positive `n`, in an abelian
-  category with enough projectives and a uniform finite bound on projective dimensions, the
-  equivalence between the orbit category `D^b(C)/[n]` and the gradable objects of `D_n(C)`.
+* {forward}`TauCeti.PeriodicComplex.orbitDerivedCompressionEquivalence`: for positive $`n`, in an
+  abelian category with enough projectives and a uniform finite bound on projective dimensions, the
+  equivalence between the orbit category $`D^b(C)/[n]` and the gradable objects of $`D_n(C)`.
 
 ## Main results
 
-* `TauCeti.PeriodicComplex.fullyFaithfulOrbitDerivedCompressionFunctor`: in finite global
-  dimension, the orbit functor `D^b(C)/[n] ⥤ D_n(C)` is fully faithful.
-* `TauCeti.PeriodicComplex.isEquivalence_orbitDerivedCompressionFunctor_iff`: for positive `n`,
-  in an abelian category with enough projectives and a uniform finite bound on projective
+* {forward}`TauCeti.PeriodicComplex.fullyFaithfulOrbitDerivedCompressionFunctor`: in finite global
+  dimension, the orbit functor $`D^b(C)/[n] \to D_n(C)` is fully faithful.
+* {forward}`TauCeti.PeriodicComplex.isEquivalence_orbitDerivedCompressionFunctor_iff`: for positive
+  $`n`, in an abelian category with enough projectives and a uniform finite bound on projective
   dimensions, the orbit functor is an equivalence exactly when every object is gradable.
 
 ## References
 
-* T. Stai, *The triangulated hull of periodic complexes*, Mathematical Research Letters **25**
+* T. Stai, _The triangulated hull of periodic complexes_, Mathematical Research Letters *25*
   (2018), 199–236, Section 3.3 and Lemma 3.12.
-* B. Keller, *On triangulated orbit categories*, Documenta Mathematica **10** (2005),
+* B. Keller, _On triangulated orbit categories_, Documenta Mathematica *10* (2005),
   551–581, Section 1.
 -/
 
@@ -91,7 +95,7 @@ variable {C : Type u} [Category.{v} C] [Abelian C] (n : ℕ)
 private abbrev BoundedProjective (C : Type u) [Category.{v} C] [Abelian C] :=
   {K : CochainComplex.Bounded C // ∀ i, Projective (K.obj.X i)}
 
-/-- The class of a bounded complex of projective objects, as an object of `K^b(C)/[n]`. -/
+/-- The class of a bounded complex of projective objects, as an object of $`K^b(C)/[n]`. -/
 private abbrev orbitObj (K : BoundedProjective C) :
     OrbitCategory (HomotopyCategory.Bounded C) n :=
   ⟨(HomotopyCategory.Bounded.quotient C).obj K.val⟩
@@ -112,7 +116,7 @@ private lemma leftOrthogonal_homotopyCompressionFunctor_obj [EnoughProjectives C
 variable [HasDerivedCategory.{w} C]
 
 open TauCeti.DerivedCategory.Bounded in
-/-- The functor `K^b(C)/[n] ⥤ D^b(C)/[n]` is bijective on orbit morphisms between bounded
+/-- The functor $`K^b(C)/[n] \to D^b(C)/[n]` is bijective on orbit morphisms between bounded
 complexes of projective objects. -/
 private lemma map_Qh_map_bijective (K L : BoundedProjective C) :
     Function.Bijective ((OrbitCategory.map (n := (n : ℤ)) (Qh C)).map :
@@ -126,19 +130,19 @@ private lemma map_Qh_map_bijective (K L : BoundedProjective C) :
   obtain ⟨f, hf⟩ := h.2 (g ≫ ((Qh C).commShiftIso _).inv.app _)
   exact ⟨f, by simp [ShiftedHom.map, hf]⟩
 
-/-- The functor from bounded complexes of projective objects to `D^b(C)/[n]`. -/
+/-- The functor from bounded complexes of projective objects to $`D^b(C)/[n]`. -/
 private noncomputable abbrev toOrbit :
     InducedCategory (OrbitCategory (HomotopyCategory.Bounded C) n) (orbitObj n) ⥤
       OrbitCategory (_root_.DerivedCategory.Bounded C) n :=
   inducedFunctor _ ⋙ OrbitCategory.map (TauCeti.DerivedCategory.Bounded.Qh C)
 
-/-- The functor from bounded complexes of projective objects to `D^b(C)/[n]` is fully
+/-- The functor from bounded complexes of projective objects to $`D^b(C)/[n]` is fully
 faithful. -/
 private noncomputable def fullyFaithfulToOrbit : (toOrbit (C := C) n).FullyFaithful :=
   Classical.choice <| (Functor.FullyFaithful.nonempty_iff_map_bijective _).2 fun K L ↦
     (map_Qh_map_bijective n K L).comp InducedCategory.homEquiv.bijective
 
-/-- In finite global dimension, every object of `D^b(C)/[n]` is the image of a bounded complex of
+/-- In finite global dimension, every object of $`D^b(C)/[n]` is the image of a bounded complex of
 projective objects. -/
 private lemma essSurj_toOrbit [EnoughProjectives C] (d : ℕ)
     (hd : ∀ X : C, HasProjectiveDimensionLT X d) : (toOrbit (C := C) n).EssSurj where
@@ -149,7 +153,7 @@ private lemma essSurj_toOrbit [EnoughProjectives C] (d : ℕ)
 
 /-- On bounded complexes of projective objects, the derived orbit functor is fully faithful, in
 finite global dimension: it is the homotopy orbit functor followed by the localization
-`K_n(C) ⥤ D_n(C)`, which is bijective on morphisms out of compressions of complexes of
+$`K_n(C) \to D_n(C)`, which is bijective on morphisms out of compressions of complexes of
 projectives. -/
 private noncomputable def fullyFaithfulToOrbitComp [EnoughProjectives C] [NeZero n] (d : ℕ)
     (hd : ∀ X : C, HasProjectiveDimensionLT X d) :
@@ -164,11 +168,12 @@ private noncomputable def fullyFaithfulToOrbitComp [EnoughProjectives C] [NeZero
       (((Functor.FullyFaithful.ofFullyFaithful (orbitCompressionFunctor (C := C) n)).map_bijective
         _ _).comp InducedCategory.homEquiv.bijective)
 
-/-- **The derived orbit functor is fully faithful in finite global dimension** (Stai,
-Lemma 3.12). Let `C` be an abelian category with enough projectives in which every object has
-projective dimension `< d`, and let `n` be positive. Then the orbit functor
-`D^b(C)/[n] ⥤ D_n(C)` induced by compression is fully faithful:
-`⨁_{j : ℤ} Hom_{D^b(C)}(X, Y⟦n * j⟧) ≅ Hom_{D_n(C)}(Δₙ X, Δₙ Y)`. -/
+/-- *The derived orbit functor is fully faithful in finite global dimension* (Stai, Lemma 3.12). Let
+{lean}`C` be an abelian category with enough projectives in which every object has projective
+dimension $`< d`, and let {lean}`n` be positive. Then the orbit functor $`D^b(C)/[n] \to D_n(C)`
+induced by compression is fully faithful:
+$`\bigoplus_{j \in \mathbb{Z}} \operatorname{Hom}_{D^b(C)}(X, Y[n \cdot j]) \cong \operatorname{Hom}_{D_n(C)}(\Delta_n(X), \Delta_n(Y))`.
+-/
 noncomputable def fullyFaithfulOrbitDerivedCompressionFunctor [EnoughProjectives C] [NeZero n]
     (d : ℕ) (hd : ∀ X : C, HasProjectiveDimensionLT X d) :
     (orbitDerivedCompressionFunctor (C := C) n).FullyFaithful :=
@@ -185,10 +190,10 @@ section Gradable
 
 variable [EnoughProjectives C] [NeZero n]
 
-/-- **The orbit category is the category of gradable objects** (Stai, Lemma 3.12). Let `C` be an
-abelian category with enough projectives in which every object has projective dimension `< d`,
-and let `n` be positive. Then the orbit functor identifies the orbit category `D^b(C)/[n]` with
-the full subcategory of gradable objects of `D_n(C)`. -/
+/-- *The orbit category is the category of gradable objects* (Stai, Lemma 3.12). Let {lean}`C` be an
+abelian category with enough projectives in which every object has projective dimension $`< d`, and
+let {lean}`n` be positive. Then the orbit functor identifies the orbit category $`D^b(C)/[n]` with
+the full subcategory of gradable objects of $`D_n(C)`. -/
 noncomputable def orbitDerivedCompressionEquivalence (d : ℕ)
     (hd : ∀ X : C, HasProjectiveDimensionLT X d) :
     OrbitCategory (_root_.DerivedCategory.Bounded C) n ≌ (gradable C n).FullSubcategory :=
@@ -205,8 +210,8 @@ noncomputable def orbitDerivedCompressionEquivalence (d : ℕ)
   have : G.IsEquivalence := {}
   G.asEquivalence
 
-/-- The functor of `orbitDerivedCompressionEquivalence` is the orbit functor, viewed as landing
-in the gradable objects. -/
+/-- The functor of {name}`orbitDerivedCompressionEquivalence` is the orbit functor, viewed as
+landing in the gradable objects. -/
 @[simp]
 theorem orbitDerivedCompressionEquivalence_functor (d : ℕ)
     (hd : ∀ X : C, HasProjectiveDimensionLT X d) :
@@ -220,10 +225,10 @@ instance (d : ℕ) (hd : ∀ X : C, HasProjectiveDimensionLT X d) :
   rw [orbitDerivedCompressionEquivalence_functor]
   infer_instance
 
-/-- **The orbit functor is an equivalence exactly when every object is gradable.** Let `C` be an
-abelian category with enough projectives in which every object has projective dimension `< d`,
-and let `n` be positive. Then the orbit functor `D^b(C)/[n] ⥤ D_n(C)` is an equivalence if and
-only if every object of `D_n(C)` is gradable. -/
+/-- *The orbit functor is an equivalence exactly when every object is gradable.* Let {lean}`C` be an
+abelian category with enough projectives in which every object has projective dimension $`< d`, and
+let {lean}`n` be positive. Then the orbit functor $`D^b(C)/[n] \to D_n(C)` is an equivalence if and
+only if every object of $`D_n(C)` is gradable. -/
 theorem isEquivalence_orbitDerivedCompressionFunctor_iff (d : ℕ)
     (hd : ∀ X : C, HasProjectiveDimensionLT X d) :
     (orbitDerivedCompressionFunctor (C := C) n).IsEquivalence ↔ gradable C n = ⊤ := by

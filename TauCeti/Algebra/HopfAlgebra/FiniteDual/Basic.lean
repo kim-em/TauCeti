@@ -10,39 +10,42 @@ public import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib.LinearAlgebra.TensorProduct.Projective
 import Mathlib.RingTheory.TensorProduct.Finite
 import TauCeti.Algebra.Coalgebra.Convolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite dual of a Hopf algebra
 
-For a finite projective bialgebra `H` over a commutative semiring `k`, the linear dual carries the
+For a finite projective bialgebra $`H` over a commutative semiring $`k`, the linear dual carries the
 transposed bialgebra structure. Its multiplication is convolution, while its comultiplication and
 counit are characterized by
 
-```text
+```
 Delta(phi)(x tensor y) = phi (x * y),        epsilon(phi) = phi(1).
 ```
 
-If `H` is a Hopf algebra, precomposition with its antipode is the antipode of the dual. This is
+If $`H` is a Hopf algebra, precomposition with its antipode is the antipode of the dual. This is
 the algebraic construction underlying Cartier duality for finite locally free commutative group
 schemes. The present file builds the finite locally free Hopf dual over a general affine base; the
 scheme-level duality remains a separate step.
 
 ## Main declarations
 
-* `TauCeti.ConvolutionDual`: the convolution algebra on the linear dual.
-* `TauCeti.ConvolutionDual.evalAlgEquiv`: evaluation identifies a finite projective algebra with
-  the convolution algebra of its dual coalgebra.
-* `TauCeti.ConvolutionDual.submodule_eq_top_of_forall_ofConv_eq_zero`: a submodule of a space
-  covered by finite duals is everything once it separates the points of the predual spaces.
-* `TauCeti.ConvolutionDual.instBialgebra`: the bialgebra obtained by transposing multiplication and
-  unit.
-* `TauCeti.ConvolutionDual.instHopfAlgebra`: the Hopf structure obtained by transposing the
+* {forward}`TauCeti.ConvolutionDual`: the convolution algebra on the linear dual.
+* {forward}`TauCeti.ConvolutionDual.evalAlgEquiv`: evaluation identifies a finite projective algebra
+  with the convolution algebra of its dual coalgebra.
+* {forward}`TauCeti.ConvolutionDual.submodule_eq_top_of_forall_ofConv_eq_zero`: a submodule of a
+  space covered by finite duals is everything once it separates the points of the predual spaces.
+* {forward}`TauCeti.ConvolutionDual.instBialgebra`: the bialgebra obtained by transposing
+  multiplication and unit.
+* {forward}`TauCeti.ConvolutionDual.instHopfAlgebra`: the Hopf structure obtained by transposing the
   antipode.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapter 2.
-* J. S. Milne, *Algebraic Groups* (2017), Section 11.c, with Aside 11.17 for a base ring.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapter 2.
+* J. S. Milne, _Algebraic Groups_ (2017), Section 11.c, with Aside 11.17 for a base ring.
 -/
 
 public section
@@ -56,7 +59,7 @@ universe u v
 /-- The linear dual, wrapped to select convolution multiplication when a coalgebra structure is
 available.
 
-The `WithConv` wrapper selects Mathlib's convolution multiplication on linear maps. -/
+The {name}`WithConv` wrapper selects Mathlib's convolution multiplication on linear maps. -/
 abbrev ConvolutionDual (k : Type u) (H : Type v) [CommSemiring k] [AddCommMonoid H]
     [Module k H] : Type _ :=
   WithConv (Module.Dual k H)
@@ -109,7 +112,7 @@ private noncomputable def tensorUnwrap :
 
 /-- A tensor of finite-dual functionals is equivalently a functional on the tensor square.
 
-This transports Mathlib's `TensorProduct.dualDistribEquiv` across the convolution wrappers. -/
+This transports Mathlib's {name}`TensorProduct.dualDistribEquiv` across the convolution wrappers. -/
 noncomputable def dualDistribEquiv :
     ConvolutionDual k H ⊗[k] ConvolutionDual k H ≃ₗ[k] Module.Dual k (H ⊗[k] H) :=
   (tensorUnwrap k H).trans (TensorProduct.dualDistribEquiv k H H)
@@ -164,7 +167,8 @@ private theorem evalTripleEquiv_assoc_tmul_apply
       rw [LinearEquiv.coe_toLinearMap, TensorProduct.assoc_tmul,
         evalTripleEquiv_tmul_tmul_apply, dualDistribEquiv_tmul_apply, mul_assoc]
 
-/-- `dualDistribEquiv` packaged in the convolution algebra on functionals on the tensor square. -/
+/-- {name}`dualDistribEquiv` packaged in the convolution algebra on functionals on the tensor
+square. -/
 private noncomputable def evalTensorConv :
     ConvolutionDual k H ⊗[k] ConvolutionDual k H →ₗ[k]
       WithConv (Module.Dual k (H ⊗[k] H)) :=
@@ -207,7 +211,8 @@ noncomputable instance instCoalgebraStruct : CoalgebraStruct k (ConvolutionDual 
     (LinearMap.mul' k H).dualMap ∘ₗ (WithConv.linearEquiv k _).toLinearMap
   counit := LinearMap.applyₗ (1 : H) ∘ₗ (WithConv.linearEquiv k _).toLinearMap
 
-/-- Evaluating the finite-dual comultiplication gives the transpose of multiplication on `H`. -/
+/-- Evaluating the finite-dual comultiplication gives the transpose of multiplication on {lean}`H`.
+-/
 @[simp, grind =]
 theorem dualDistribEquiv_comul (phi : ConvolutionDual k H) :
     dualDistribEquiv k H (Coalgebra.comul phi) =
@@ -334,11 +339,12 @@ private theorem evalLinearEquiv_apply_apply (x : H) (phi : ConvolutionDual k H) 
     (evalLinearEquiv k H x).ofConv phi = phi.ofConv x :=
   (rfl)
 
-/-- **A finite projective algebra is canonically isomorphic to the convolution algebra of its
-dual coalgebra.**
+/-- *A finite projective algebra is canonically isomorphic to the convolution algebra of its
+dual coalgebra.*
 
-The dual `ConvolutionDual k H` of a finite projective algebra `H` is a coalgebra, and the
-equivalence sends `x` to evaluation at `x`. Only the algebra structure of `H` is used. -/
+The dual {lean}`ConvolutionDual k H` of a finite projective algebra {lean}`H` is a coalgebra, and
+the equivalence sends $`x` to evaluation at $`x`. Only the algebra structure of {lean}`H` is used.
+-/
 noncomputable def evalAlgEquiv : H ≃ₐ[k] ConvolutionDual k (ConvolutionDual k H) :=
   AlgEquiv.ofLinearEquiv (evalLinearEquiv k H)
     (fun x y ↦ by
@@ -376,10 +382,12 @@ end AlgebraEvaluation
 
 section Spanning
 
-/-- **Separating submodules of a union of finite duals are everything.** Let
-`t i : ConvolutionDual K (A i) → C` be linear maps from the duals of finite-dimensional spaces
-`A i` that together cover `C`, and let `P` be a submodule of `C`. If for every `i` the only
-`a ∈ A i` killed by all functionals `x` with `t i x ∈ P` is `a = 0`, then `P = ⊤`. -/
+/-- *Separating submodules of a union of finite duals are everything.* Let
+$`t(i) : \operatorname{ConvolutionDual}(K, A(i)) \to C` be linear maps from the duals of
+finite-dimensional spaces $`A(i)` that together cover {lean}`C`, and let {lean}`P` be a submodule of
+{lean}`C`. If for every $`i` the only $`a \in A i` killed by all functionals $`x` with
+$`t i x \in P` is $`a = 0`, then $`P = \top`.
+-/
 theorem submodule_eq_top_of_forall_ofConv_eq_zero {K : Type*} [Field K] {ι : Type*}
     {A : ι → Type*} [∀ i, AddCommGroup (A i)] [∀ i, Module K (A i)]
     [∀ i, FiniteDimensional K (A i)] {C : Type*} [AddCommGroup C] [Module K C]

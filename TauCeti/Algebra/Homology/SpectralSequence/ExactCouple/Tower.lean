@@ -9,50 +9,57 @@ public import TauCeti.Algebra.Homology.SpectralSequence.ExactCouple.Power
 public import TauCeti.Algebra.Homology.SpectralSequence.LimitPage
 import TauCeti.CategoryTheory.Subobject.Image
 import TauCeti.Data.Int.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cycle and boundary towers of an exact couple
 
-Let `X` be an exact couple `D → D → E → D` in an abelian category, graded by an abelian group, with
-maps `i`, `j`, `k` of degrees `a`, `b`, `c`. Every page of its spectral sequence
-(`TauCeti.ExactCouple.spectralSequence`) is a subquotient `Z_r / B_r` of the first page `E`. This
-file computes these subobjects from the composites `iⁿ` (`TauCeti.ExactCouple.iPow`):
+Let $`X` be an exact couple $`D \to D \to E \to D` in an abelian category, graded by an abelian
+group, with maps $`i`, $`j`, $`k` of degrees $`a`, $`b`, $`c`. Every page of its spectral sequence
+({name}`TauCeti.ExactCouple.spectralSequence`) is a subquotient $`Z_r / B_r` of the first page $`E`.
+This file computes these subobjects from the composites $`i^n` ({name}`TauCeti.ExactCouple.iPow`):
 
-* `Z_{n+1}` at `y` is the preimage under `k : E y ⟶ D (y + c)` of the image of `iⁿ`;
-* `B_{n+1}` at `y` is the image under `j : D (y - b) ⟶ E y` of the kernel of `iⁿ`.
+* $`Z_{n+1}` at $`y` is the preimage under $`k : E y \longrightarrow D (y + c)` of the image of
+  $`i^n`;
+* $`B_{n+1}` at $`y` is the image under $`j : D (y - b) \longrightarrow E y` of the kernel of
+  $`i^n`.
 
-For the cohomological degrees `a = (-1, 1)`, `b = (0, 0)`, `c = (1, 0)` this reads
-`Z_{n+1} = k⁻¹ (im (iⁿ : D^{s+n+1,t-n} ⟶ D^{s+1,t}))` and
-`B_{n+1} = j (ker (iⁿ : D^{s,t} ⟶ D^{s-n,t+n}))` at `(s, t)`.
+For the cohomological degrees $`a = (-1, 1)`, $`b = (0, 0)`, $`c = (1, 0)` this reads
+$`Z_{n+1} = k^{-1} (im (i^n : D^{s+n+1,t-n} \longrightarrow D^{s+1,t}))` and
+$`B_{n+1} = j (\ker (i^n : D^{s,t} \longrightarrow D^{s-n,t+n}))` at $`(s, t)`.
 
 Passing to the meet of the images and the join of the kernels gives the infinite cycles and
-boundaries, hence the limit page. We also describe the differential of the page `n + 1`: it sends
-the class of `x` with `k x = iⁿ u` to the class of `j u`.
+boundaries, hence the limit page. We also describe the differential of the page $`n + 1`: it sends
+the class of $`x` with $`k x = i^n u` to the class of $`j u`.
 
-The proof presents the object `E y` of the `n`-th derived couple as a subquotient of `E y`
-(`TauCeti.ExactCouple.iteratePresentation`) by induction on `n`, using the description of the
-object `D y` as the image of `iⁿ` (`TauCeti.ExactCouple.imageSubobject_iPow`).
+The proof presents the object $`E y` of the $`n`-th derived couple as a subquotient of $`E y`
+({forward}`TauCeti.ExactCouple.iteratePresentation`) by induction on $`n`, using the description of
+the object $`D y` as the image of $`i^n` ({name}`TauCeti.ExactCouple.imageSubobject_iPow`).
 
-As in `TauCeti.ExactCouple`, maps take as argument a proof of the equation between their source and
-target indices. The objects of `X.iterate 0` and `X.iterate (n + 1)` are, by definition, those of
-`X` and of the derived couple of `X.iterate n` (`TauCeti.ExactCouple.iterate_zero_E`,
-`TauCeti.ExactCouple.iterate_succ`), the maps `i` and `k` of `X.iterate 0` are those of `X`
-(`TauCeti.ExactCouple.iterate_zero_i`, `TauCeti.ExactCouple.iterate_zero_k`), and the objects of
-the pages are the objects `E` of the iterated derived couples
-(`TauCeti.ExactCouple.spectralSequence_page_X`). Several proofs are therefore
-composed as terms, which are checked up to these definitional equalities; the inductive steps are
-first stated for a single couple, where no such identification is needed.
+As in {name}`TauCeti.ExactCouple`, maps take as argument a proof of the equation between their
+source and target indices. The objects of $`\operatorname{iterate}(X, 0)` and
+{name}`TauCeti.ExactCouple.iterate` of $`X` at $`n + 1` are, by definition, those of $`X` and of the
+derived couple of $`\operatorname{iterate}(X, n)` ({name}`TauCeti.ExactCouple.iterate_zero_E`,
+{name}`TauCeti.ExactCouple.iterate_succ`), the maps $`i` and $`k` of $`\operatorname{iterate}(X, 0)`
+are those of $`X` ({name}`TauCeti.ExactCouple.iterate_zero_i`,
+{name}`TauCeti.ExactCouple.iterate_zero_k`), and the objects of the pages are the objects $`E` of
+the iterated derived couples ({name}`TauCeti.ExactCouple.spectralSequence_page_X`). Several proofs
+are therefore composed as terms, which are checked up to these definitional equalities; the
+inductive steps are first stated for a single couple, where no such identification is needed.
 
 ## Main declarations
 
-* `TauCeti.ExactCouple.iteratePresentation`: the object `E y` of the `n`-th derived couple as a
-  subquotient of `E y`.
-* `TauCeti.ExactCouple.spectralSequence_cyclesSubobject`,
-  `TauCeti.ExactCouple.spectralSequence_boundariesSubobject`: the cycle and boundary towers.
-* `TauCeti.ExactCouple.hasLimitPageAt_spectralSequence`,
-  `TauCeti.ExactCouple.spectralSequence_infiniteCycles`,
-  `TauCeti.ExactCouple.spectralSequence_infiniteBoundaries`: the limit page.
-* `TauCeti.ExactCouple.π_comp_spectralSequence_page_d`: the differentials.
+* {forward}`TauCeti.ExactCouple.iteratePresentation`: the object $`E y` of the $`n`-th derived
+  couple as a subquotient of $`E y`.
+* {forward}`TauCeti.ExactCouple.spectralSequence_cyclesSubobject`,
+  {forward}`TauCeti.ExactCouple.spectralSequence_boundariesSubobject`: the cycle and boundary
+  towers.
+* {forward}`TauCeti.ExactCouple.hasLimitPageAt_spectralSequence`,
+  {forward}`TauCeti.ExactCouple.spectralSequence_infiniteCycles`,
+  {forward}`TauCeti.ExactCouple.spectralSequence_infiniteBoundaries`: the limit page.
+* {forward}`TauCeti.ExactCouple.π_comp_spectralSequence_page_d`: the differentials.
 
 ## References
 
@@ -78,9 +85,10 @@ section Abelian
 
 variable [Abelian C] {κ : Type*} [AddCommGroup κ] {a b c : κ} (X : ExactCouple C a b c)
 
-/-! ### The objects `E` of the iterated derived couples as subquotients -/
+/-! ### The objects {name}`E` of the iterated derived couples as subquotients -/
 
-/-- The presentation of the object `E y` of the `n`-th derived couple as a subquotient of `E y`. -/
+/-- The presentation of the object $`E y` of the {lean}`n`-th derived couple as a subquotient of
+$`E y`. -/
 def iteratePresentation (y : κ) :
     (n : ℕ) → SubquotientPresentation (X.E y) ((X.iterate n).E y)
   | 0 => SubquotientPresentation.refl _
@@ -91,8 +99,8 @@ lemma iteratePresentation_zero (y : κ) :
     X.iteratePresentation y 0 = SubquotientPresentation.refl _ :=
   (rfl)
 
-/-- The presentation for the `(n + 1)`-st derived couple is that of the homology of the `n`-th one,
-taken inside the presentation for the `n`-th one. -/
+/-- The presentation for the $`(n + 1)`-st derived couple is that of the homology of the
+{lean}`n`-th one, taken inside the presentation for the {lean}`n`-th one. -/
 lemma iteratePresentation_succ (y : κ) (n : ℕ) :
     X.iteratePresentation y (n + 1) =
       (X.iteratePresentation y n).trans ((X.iterate n).shortComplex y).homologyPresentation :=
@@ -102,16 +110,18 @@ end Abelian
 
 /-! ### One step of the towers
 
-The next lemmas pass from an exact couple `Y` to its derived couple. They are applied below to the
-iterated derived couples of `X`, for which `A = X.E y`. -/
+The next lemmas pass from an exact couple $`Y` to its derived couple. They are applied below to the
+iterated derived couples of $`X`, for which $`A` equal to the object {name}`TauCeti.ExactCouple.E`
+of $`X` at $`y`. -/
 
 section Step
 
 variable [Abelian C] {κ : Type*} [AddCommGroup κ] {a b c : κ} (Y : ExactCouple C a b c)
   {A D : C} {y z : κ} (P : SubquotientPresentation A (Y.E y))
 
-/-- If the map `k` of `Y`, followed by `ι`, is induced by a morphism `A ⟶ D`, so is the map `k` of
-the derived couple, followed by the inclusion and `ι`. -/
+/-- If the map {name}`k` of {lean}`Y`, followed by {lean}`ι`, is induced by a morphism
+$`A \longrightarrow D`, so is the map {name}`k` of the derived couple, followed by the inclusion and
+{lean}`ι`. -/
 private lemma trans_π_comp_derivedK (h : y + c = z) {k : A ⟶ D} {ι : Y.D z ⟶ D}
     (hk : P.π ≫ Y.k h ≫ ι = P.Z.arrow ≫ k) :
     (P.trans (Y.shortComplex y).homologyPresentation).π ≫ Y.derivedK h ≫ Y.derivedDι z ≫ ι =
@@ -120,8 +130,8 @@ private lemma trans_π_comp_derivedK (h : y + c = z) {k : A ⟶ D} {ι : Y.D z �
     Y.homologyπ_derivedK_ι_assoc h ι,
     ShortComplex.liftCycles_i_assoc, assoc, hk, Subobject.ofLE_arrow_assoc]
 
-/-- If `j ∘ ε` is induced by a morphism `D ⟶ A` with values in `P.Z`, so is the corresponding
-composite for the derived couple. -/
+/-- If $`j \circ \varepsilon` is induced by a morphism $`D \longrightarrow A` with values in
+{lean}`P.Z`, so is the corresponding composite for the derived couple. -/
 private lemma exists_comp_trans_π_eq {b' : κ} (hb : b' + a = b) {w x : κ} (hwx : w + a = x)
     (hxy : x + b' = y) (hwy : w + b = y) {j : D ⟶ A} {ε : D ⟶ Y.D w}
     (hj : ∃ v : D ⟶ P.Z, v ≫ P.Z.arrow = j ∧ v ≫ P.π = ε ≫ Y.j hwy) :
@@ -141,8 +151,8 @@ private lemma exists_comp_trans_π_eq {b' : κ} (hb : b' + a = b) {w x : κ} (hw
     ShortComplex.comp_liftCycles_assoc]
   simp only [reassoc_of% hv', hvπ]
 
-/-- The cycle step: if `P.Z` is the preimage of `Y.D z`, then the cycles of `d` correspond to the
-preimage of the object `D' z` of the derived couple. -/
+/-- The cycle step: if {lean}`P.Z` is the preimage of {lean}`Y.D z`, then the cycles of {name}`d`
+correspond to the preimage of the object $`D' z` of the derived couple. -/
 private lemma preimage_kernelSubobject_shortComplex_g (h : y + c = z) {k : A ⟶ D} {ι : Y.D z ⟶ D}
     [Mono ι] (hk : P.π ≫ Y.k h ≫ ι = P.Z.arrow ≫ k)
     (hZ : P.Z = (Subobject.pullback k).obj (Subobject.mk ι)) :
@@ -169,8 +179,8 @@ private lemma preimage_kernelSubobject_shortComplex_g (h : y + c = z) {k : A ⟶
     have hd : (Y.shortComplex y).g = Y.k h ≫ Y.j (by rw [← h, add_assoc]) := Y.d_eq _ h _
     rw [assoc, hd, reassoc_of% hw', derivedDι_comp_j, comp_zero]
 
-/-- The boundary step: if `P.B` is the image of the kernel of `ε`, then the boundaries of `d`
-correspond to the image of the kernel of `i ∘ ε`. -/
+/-- The boundary step: if {lean}`P.B` is the image of the kernel of {lean}`ε`, then the boundaries
+of {name}`d` correspond to the image of the kernel of $`i \circ \varepsilon`. -/
 private lemma preimage_imageSubobject_shortComplex_f {w x : κ} (hwy : w + b = y)
     (hwx : w + a = x) {j : D ⟶ A} {ε : D ⟶ Y.D w} [Epi ε]
     (hj : ∃ v : D ⟶ P.Z, v ≫ P.Z.arrow = j ∧ v ≫ P.π = ε ≫ Y.j hwy)
@@ -201,7 +211,7 @@ section Abelian
 
 variable [Abelian C] {κ : Type*} [AddCommGroup κ] {a b c : κ} (X : ExactCouple C a b c)
 
-/-- The map `k` of the `n`-th derived couple is induced by `k`. -/
+/-- The map {name}`k` of the {lean}`n`-th derived couple is induced by {name}`k`. -/
 @[reassoc]
 lemma iteratePresentation_π_comp_k (n : ℕ) ⦃y z : κ⦄ (h : y + c = z) :
     (X.iteratePresentation y n).π ≫ (X.iterate n).k h ≫ X.iterateDι n z =
@@ -215,9 +225,9 @@ lemma iteratePresentation_π_comp_k (n : ℕ) ⦃y z : κ⦄ (h : y + c = z) :
     rw [iterateDι_succ]
     exact trans_π_comp_derivedK _ _ h ih
 
-/-- The map `j : D x ⟶ E y` takes values in the cycles of every derived couple, and induces the
-map `j` of the `n`-th derived couple: for `z = x + n • a`, the class of `j(u)` is the image of
-`iⁿ(u)` under `j : D z ⟶ E y`. -/
+/-- The map $`j : D x \longrightarrow E y` takes values in the cycles of every derived couple, and
+induces the map {name}`j` of the {lean}`n`-th derived couple: for $`z = x + n \cdot a`, the class of
+$`j(u)` is the image of $`i^n(u)` under $`j : D z \longrightarrow E y`. -/
 lemma exists_comp_iteratePresentation_π_eq (n : ℕ) ⦃x y z : κ⦄ (h : x + b = y)
     (hxz : x + n • a = z) (hzy : z + (b - n • a) = y) :
     ∃ v : X.D x ⟶ (X.iteratePresentation y n).Z,
@@ -239,8 +249,9 @@ lemma exists_comp_iteratePresentation_π_eq (n : ℕ) ⦃x y z : κ⦄ (h : x + 
     rw [X.toIterateD_succ n hxz rfl hz]
     exact exists_comp_trans_π_eq _ _ _ hz hzy hy (ih rfl hy)
 
-/-- The larger subobject of the presentation of the object `E y` of the `n`-th derived couple is
-the preimage under `k : E y ⟶ D z` of the image of `iⁿ : D w ⟶ D z`. -/
+/-- The larger subobject of the presentation of the object $`E y` of the {lean}`n`-th derived couple
+is the preimage under $`k : E y \longrightarrow D z` of the image of
+$`i^n : D w \longrightarrow D z`. -/
 lemma iteratePresentation_Z (n : ℕ) ⦃w y z : κ⦄ (h : y + c = z) (hw : w + n • a = z) :
     (X.iteratePresentation y n).Z =
       (Subobject.pullback (X.k h)).obj (imageSubobject (X.iPow n hw)) := by
@@ -259,8 +270,10 @@ lemma iteratePresentation_Z (n : ℕ) ⦃w y z : κ⦄ (h : y + c = z) (hw : w +
     simp only [iterateDι_succ]
     exact preimage_kernelSubobject_shortComplex_g _ _ h (X.iteratePresentation_π_comp_k n h) ih
 
-/-- The smaller subobject of the presentation of the object `E y` of the `n`-th derived couple is
-the image under `j : D x ⟶ E y` of the kernel of `iⁿ : D x ⟶ D z`. -/
+/-- The smaller subobject of the presentation of the object $`E y` of the {lean}`n`-th derived
+couple is the image under $`j : D x \longrightarrow E y` of the kernel of
+$`i^n : D x \longrightarrow D z`.
+-/
 lemma iteratePresentation_B (n : ℕ) ⦃x y z : κ⦄ (h : x + b = y) (hz : x + n • a = z) :
     (X.iteratePresentation y n).B =
       (Subobject.exists (X.j h)).obj (kernelSubobject (X.iPow n hz)) := by
@@ -285,8 +298,8 @@ lemma iteratePresentation_B (n : ℕ) ⦃x y z : κ⦄ (h : x + b = y) (hz : x +
     exact preimage_imageSubobject_shortComplex_f _ _ hy hxz
       (X.exists_comp_iteratePresentation_π_eq n h rfl hy) hB
 
-/-- The differential of the `n`-th derived couple sends the class of `x` with `k x = iⁿ u` to the
-class of `j u`. -/
+/-- The differential of the {lean}`n`-th derived couple sends the class of {lean}`x` with
+$`k x = i^n u` to the class of $`j u`. -/
 lemma iteratePresentation_π_comp_d (n : ℕ) ⦃w y y' z : κ⦄ (h : y + c = z) (hw : w + n • a = z)
     (hwy : w + b = y') (hd : y + c + (b - n • a) = y') {T : C}
     (x : T ⟶ (X.iteratePresentation y n).Z) (x' : T ⟶ (X.iteratePresentation y' n).Z)
@@ -304,9 +317,9 @@ lemma iteratePresentation_π_comp_d (n : ℕ) ⦃w y y' z : κ⦄ (h : y + c = z
     rw [← cancel_mono (X.iteratePresentation y' n).Z.arrow, hx', assoc, hv]
   rw [(X.iterate n).d_eq hd h hzy, reassoc_of% hk, assoc, hvπ]
 
-/-- The isomorphism `TauCeti.ExactCouple.eComplexHomologyIso` identifies the presentation of the
-homology of `TauCeti.ExactCouple.eComplex` inside `E y` with that of the homology of
-`TauCeti.ExactCouple.shortComplex`. -/
+/-- The isomorphism {name}`TauCeti.ExactCouple.eComplexHomologyIso` identifies the presentation of
+the homology of {name}`TauCeti.ExactCouple.eComplex` inside $`E y` with that of the homology of
+{name}`TauCeti.ExactCouple.shortComplex`. -/
 lemma homologyPresentation_mapIso_eComplexHomologyIso (v : κ) (hv : c + b = v) (y : κ) :
     ((X.eComplex v hv).sc y).homologyPresentation.mapIso (X.eComplexHomologyIso v hv y) =
       (X.shortComplex y).homologyPresentation := by
@@ -319,15 +332,15 @@ lemma homologyPresentation_mapIso_eComplexHomologyIso (v : κ) (hv : c + b = v) 
   rw [X.eComplex_d v hv hrel₂ (add_assoc y c b)]
   rfl
 
-/-- Transport of `TauCeti.ExactCouple.iteratePresentation` along an equality of the number of
+/-- Transport of {name}`TauCeti.ExactCouple.iteratePresentation` along an equality of the number of
 derivations. -/
 private lemma iteratePresentation_mapIso_eqToIso (y : κ) ⦃m n : ℕ⦄ (h : m = n) :
     (X.iteratePresentation y m).mapIso (eqToIso (by rw [h])) = X.iteratePresentation y n := by
   subst h
   exact SubquotientPresentation.mapIso_refl _
 
-/-- The presentation of the object at `y` on the page `r` of the spectral sequence of an exact
-couple is that of the object `E y` of the `(r - 1)`-th derived couple. -/
+/-- The presentation of the object at {lean}`y` on the page {lean}`r` of the spectral sequence of an
+exact couple is that of the object $`E y` of the $`(r - 1)`-th derived couple. -/
 lemma spectralSequence_pagePresentation (y : κ) (r : ℤ) (hr : 1 ≤ r) :
     X.spectralSequence.pagePresentation y r hr = X.iteratePresentation y (r - 1).toNat := by
   induction r, hr using Int.leInduction with
@@ -346,8 +359,9 @@ lemma spectralSequence_pagePresentation (y : κ) (r : ℤ) (hr : 1 ≤ r) :
 
 /-! ### The towers of the spectral sequence -/
 
-/-- **The cycle tower of an exact couple.** On the page `r = n + 1`, the cycles `Z_{n+1}` at `y`
-are the preimage under `k : E y ⟶ D z` of the image of `iⁿ : D w ⟶ D z`. -/
+/-- *The cycle tower of an exact couple.* On the page $`r = n + 1`, the cycles $`Z_{n+1}` at
+{lean}`y` are the preimage under $`k : E y \longrightarrow D z` of the image of
+$`i^n : D w \longrightarrow D z`. -/
 theorem spectralSequence_cyclesSubobject ⦃r : ℤ⦄ ⦃n : ℕ⦄ (hn : n + 1 = r) ⦃w y z : κ⦄
     (h : y + c = z) (hw : w + n • a = z) :
     X.spectralSequence.cyclesSubobject y r =
@@ -356,8 +370,9 @@ theorem spectralSequence_cyclesSubobject ⦃r : ℤ⦄ ⦃n : ℕ⦄ (hn : n + 1
   exact (SpectralSequence.pagePresentation_Z _ _ _ _).symm.trans <| (congrArg (·.Z)
     (X.spectralSequence_pagePresentation y r (by lia))).trans (X.iteratePresentation_Z _ h hw)
 
-/-- **The boundary tower of an exact couple.** On the page `r = n + 1`, the boundaries `B_{n+1}` at
-`y` are the image under `j : D x ⟶ E y` of the kernel of `iⁿ : D x ⟶ D z`. -/
+/-- *The boundary tower of an exact couple.* On the page $`r = n + 1`, the boundaries $`B_{n+1}` at
+{lean}`y` are the image under $`j : D x \longrightarrow E y` of the kernel of
+$`i^n : D x \longrightarrow D z`. -/
 theorem spectralSequence_boundariesSubobject ⦃r : ℤ⦄ ⦃n : ℕ⦄ (hn : n + 1 = r) ⦃x y z : κ⦄
     (h : x + b = y) (hz : x + n • a = z) :
     X.spectralSequence.boundariesSubobject y r =
@@ -366,8 +381,8 @@ theorem spectralSequence_boundariesSubobject ⦃r : ℤ⦄ ⦃n : ℕ⦄ (hn : n
   exact (SpectralSequence.pagePresentation_B _ _ _ _).symm.trans <| (congrArg (·.B)
     (X.spectralSequence_pagePresentation y r (by lia))).trans (X.iteratePresentation_B _ h hz)
 
-/-- The meet of the images of the composites `iⁿ` ending at `D z`, pulled back along
-`k : E y ⟶ D z`, is the meet of the cycle tower at `y`. -/
+/-- The meet of the images of the composites $`i^n` ending at $`D z`, pulled back along
+$`k : E y \longrightarrow D z`, is the meet of the cycle tower at {lean}`y`. -/
 theorem isGLB_spectralSequence_cyclesSubobject ⦃y z : κ⦄ (h : y + c = z)
     {S : Subobject (X.D z)}
     (hS : IsGLB (Set.range fun n : ℕ ↦
@@ -383,8 +398,8 @@ theorem isGLB_spectralSequence_cyclesSubobject ⦃y z : κ⦄ (h : y + c = z)
     exact congrArg Set.range (funext fun n ↦ X.spectralSequence_cyclesSubobject rfl h _)
   exact hrange ▸ (Subobject.existsPullbackAdj (X.k h)).gc.isGLB_u_image hS
 
-/-- The join of the kernels of the composites `iⁿ` starting at `D x`, mapped along
-`j : D x ⟶ E y`, is the join of the boundary tower at `y`. -/
+/-- The join of the kernels of the composites $`i^n` starting at $`D x`, mapped along
+$`j : D x \longrightarrow E y`, is the join of the boundary tower at {lean}`y`. -/
 theorem isLUB_spectralSequence_boundariesSubobject ⦃x y : κ⦄ (h : x + b = y)
     {S : Subobject (X.D x)}
     (hS : IsLUB (Set.range fun n : ℕ ↦ kernelSubobject (X.iPow n (rfl : x + n • a = _))) S) :
@@ -399,24 +414,24 @@ theorem isLUB_spectralSequence_boundariesSubobject ⦃x y : κ⦄ (h : x + b = y
     exact congrArg Set.range (funext fun n ↦ X.spectralSequence_boundariesSubobject rfl h _)
   exact hrange ▸ (Subobject.existsPullbackAdj (X.j h)).gc.isLUB_l_image hS
 
-/-- If the images of the composites `iⁿ` ending at `D (y + c)` have a meet, the spectral sequence
-has infinite cycles at `y`. -/
+/-- If the images of the composites $`i^n` ending at $`D(y + c)` have a meet, the spectral sequence
+has infinite cycles at {lean}`y`. -/
 theorem hasInfiniteCyclesAt_spectralSequence ⦃y z : κ⦄ (h : y + c = z) {S : Subobject (X.D z)}
     (hS : IsGLB (Set.range fun n : ℕ ↦
       imageSubobject (X.iPow n (sub_add_cancel z (n • a)))) S) :
     X.spectralSequence.HasInfiniteCyclesAt y :=
   ⟨⟨_, X.isGLB_spectralSequence_cyclesSubobject h hS⟩⟩
 
-/-- If the kernels of the composites `iⁿ` starting at `D (y - b)` have a join, the spectral
-sequence has infinite boundaries at `y`. -/
+/-- If the kernels of the composites $`i^n` starting at $`D(y - b)` have a join, the spectral
+sequence has infinite boundaries at {lean}`y`. -/
 theorem hasInfiniteBoundariesAt_spectralSequence ⦃x y : κ⦄ (h : x + b = y)
     {S : Subobject (X.D x)}
     (hS : IsLUB (Set.range fun n : ℕ ↦ kernelSubobject (X.iPow n (rfl : x + n • a = _))) S) :
     X.spectralSequence.HasInfiniteBoundariesAt y :=
   ⟨⟨_, X.isLUB_spectralSequence_boundariesSubobject h hS⟩⟩
 
-/-- The spectral sequence of an exact couple has a limit page at `y` when the images of the
-composites `iⁿ` ending at `D (y + c)` have a meet and the kernels of those starting at `D (y - b)`
+/-- The spectral sequence of an exact couple has a limit page at {lean}`y` when the images of the
+composites $`i^n` ending at $`D(y + c)` have a meet and the kernels of those starting at $`D(y - b)`
 have a join. -/
 theorem hasLimitPageAt_spectralSequence ⦃x y z : κ⦄ (hz : y + c = z) (hx : x + b = y)
     {S : Subobject (X.D z)} {S' : Subobject (X.D x)}
@@ -427,8 +442,9 @@ theorem hasLimitPageAt_spectralSequence ⦃x y z : κ⦄ (hz : y + c = z) (hx : 
   toHasInfiniteCyclesAt := X.hasInfiniteCyclesAt_spectralSequence hz hS
   toHasInfiniteBoundariesAt := X.hasInfiniteBoundariesAt_spectralSequence hx hS'
 
-/-- The infinite cycles `Z_∞` at `y` are the preimage under `k : E y ⟶ D z` of the meet of the
-images of the composites `iⁿ` ending at `D z`. -/
+/-- The infinite cycles $`Z_{\infty}` at {lean}`y` are the preimage under
+$`k : E y \longrightarrow D z` of the meet of the images of the composites $`i^n` ending at $`D z`.
+-/
 theorem spectralSequence_infiniteCycles ⦃y z : κ⦄ [X.spectralSequence.HasInfiniteCyclesAt y]
     (h : y + c = z) {S : Subobject (X.D z)}
     (hS : IsGLB (Set.range fun n : ℕ ↦
@@ -436,8 +452,9 @@ theorem spectralSequence_infiniteCycles ⦃y z : κ⦄ [X.spectralSequence.HasIn
     X.spectralSequence.infiniteCycles y = (Subobject.pullback (X.k h)).obj S :=
   X.spectralSequence.infiniteCycles_eq_of_isGLB y (X.isGLB_spectralSequence_cyclesSubobject h hS)
 
-/-- The infinite boundaries `B_∞` at `y` are the image under `j : D x ⟶ E y` of the join of the
-kernels of the composites `iⁿ` starting at `D x`. -/
+/-- The infinite boundaries $`B_{\infty}` at {lean}`y` are the image under
+$`j : D x \longrightarrow E y` of the join of the kernels of the composites $`i^n` starting at
+$`D x`. -/
 theorem spectralSequence_infiniteBoundaries ⦃x y : κ⦄
     [X.spectralSequence.HasInfiniteBoundariesAt y] (h : x + b = y) {S : Subobject (X.D x)}
     (hS : IsLUB (Set.range fun n : ℕ ↦ kernelSubobject (X.iPow n (rfl : x + n • a = _))) S) :
@@ -445,7 +462,7 @@ theorem spectralSequence_infiniteBoundaries ⦃x y : κ⦄
   X.spectralSequence.infiniteBoundaries_eq_of_isLUB y
     (X.isLUB_spectralSequence_boundariesSubobject h hS)
 
-/-- If `k x = iⁿ u`, then `x` is a cycle on the page `n + 1`. -/
+/-- If $`k x = i^n u`, then {lean}`x` is a cycle on the page $`n + 1`. -/
 lemma factors_spectralSequence_cyclesSubobject ⦃r : ℤ⦄ ⦃n : ℕ⦄ (hn : n + 1 = r) ⦃w y z : κ⦄
     (h : y + c = z) (hw : w + n • a = z) {T : C} {x : T ⟶ X.E y} {u : T ⟶ X.D w}
     (hxu : x ≫ X.k h = u ≫ X.iPow n hw) :
@@ -455,15 +472,15 @@ lemma factors_spectralSequence_cyclesSubobject ⦃r : ℤ⦄ ⦃n : ℕ⦄ (hn :
     exact imageSubobject_factors_comp_self _ _
   exact Subobject.factors_of_le _ (X.spectralSequence_cyclesSubobject hn h hw).ge hx
 
-/-- The values of `j : D w ⟶ E y` are cycles on every page. -/
+/-- The values of $`j : D w \longrightarrow E y` are cycles on every page. -/
 lemma factors_spectralSequence_cyclesSubobject_comp_j ⦃r : ℤ⦄ (hr : 1 ≤ r) ⦃w y : κ⦄
     (h : w + b = y) {T : C} (u : T ⟶ X.D w) :
     (X.spectralSequence.cyclesSubobject y r).Factors (u ≫ X.j h) :=
   X.factors_spectralSequence_cyclesSubobject (n := (r - 1).toNat) (by lia) rfl
     (sub_add_cancel _ _) (x := u ≫ X.j h) (u := 0) (by simp)
 
-/-- **The differentials of an exact couple.** The differential of the page `r = n + 1` sends the
-class of a cycle `x` with `k x = iⁿ u` to the class of `j u`. -/
+/-- *The differentials of an exact couple.* The differential of the page $`r = n + 1` sends the
+class of a cycle {lean}`x` with $`k x = i^n u` to the class of $`j u`. -/
 theorem π_comp_spectralSequence_page_d ⦃r : ℤ⦄ ⦃n : ℕ⦄ (hn : n + 1 = r)
     ⦃w y y' z : κ⦄ (h : y + c = z) (hw : w + n • a = z) (hwy : w + b = y') {T : C}
     (x : T ⟶ (X.spectralSequence.pagePresentation y r).Z)

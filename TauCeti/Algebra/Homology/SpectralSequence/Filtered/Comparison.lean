@@ -10,31 +10,39 @@ public import TauCeti.Algebra.Homology.SpectralSequence.Filtered.Convergence
 public import TauCeti.Algebra.Homology.SpectralSequence.Filtered.Naturality
 import TauCeti.Algebra.Homology.HomologicalComplex.QuasiIso
 import TauCeti.Algebra.Homology.SpectralSequence.Comparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The comparison theorem for filtered complexes
 
-A morphism `α : filtrationFunctor F hF ⟶ filtrationFunctor G hG` of filtered complexes induces
-the morphism of spectral sequences `spectralSequenceMap coreE₂Cohomological (spectralObjectMap α)`.
-If the filtrations are finite and this morphism is an isomorphism on some page, then `α.app ⊤`
-induces isomorphisms in cohomology. The last step, from the abutments to the cohomology of the
-filtered complexes, holds for all filtrations.
+A morphism
+$`\alpha : \operatorname{filtrationFunctor}(F, hF) \longrightarrow \operatorname{filtrationFunctor}(G, hG)`
+of filtered complexes induces the morphism of spectral sequences
+$`\operatorname{spectralSequenceMap}(\operatorname{coreE_2Cohomological}, \operatorname{spectralObjectMap}(\alpha))`.
+If the filtrations are finite and this morphism is an isomorphism on some page, then the component
+$`\alpha_\top` of $`\alpha` at $`\top` (via {name}`CategoryTheory.NatTrans.app`) induces
+isomorphisms in cohomology. The last step, from the abutments to the cohomology of the filtered
+complexes, holds for all filtrations.
 
-Conversely, if `α` is a quasi-isomorphism `F_q ⟶ G_q` on every piece of the filtrations, it
-induces quasi-isomorphisms of the graded pieces `F_{q+1}/F_q ⟶ G_{q+1}/G_q`, so the morphism of
-spectral sequences is an isomorphism from the first page on. This holds for all filtrations.
+Conversely, if $`\alpha` is a quasi-isomorphism $`F_q \longrightarrow G_q` on every piece of the
+filtrations, it induces quasi-isomorphisms of the graded pieces
+$`F_{q+1}/F_q \longrightarrow G_{q+1}/G_q`, so the morphism of spectral sequences is an isomorphism
+from the first page on. This holds for all filtrations.
 
 ## Main results
 
-* `CochainComplex.isIso_spectralObjectMap_hom_app_abutment_of_isIso_spectralSequence_page`: for
-  finite filtrations, an isomorphism on some page gives an isomorphism on the abutments.
-* `CochainComplex.isIso_homologyMap_app_top_of_isIso_abutment`: an isomorphism on the abutments
-  gives an isomorphism in cohomology.
-* `CochainComplex.isIso_homologyMap_of_isIso_spectralSequence_page`: the comparison theorem.
-* `CochainComplex.quasiIso_of_isIso_spectralSequence_page`: the comparison theorem for a morphism
-  of complexes preserving finite filtrations.
-* `CochainComplex.isIso_spectralSequenceMap_hom_f_of_quasiIso`: a morphism of filtrations which
-  is a quasi-isomorphism on every piece induces isomorphisms on every page `r ≥ 2`.
+* {forward}`CochainComplex.isIso_spectralObjectMap_hom_app_abutment_of_isIso_spectralSequence_page`:
+  for finite filtrations, an isomorphism on some page gives an isomorphism on the abutments.
+* {forward}`CochainComplex.isIso_homologyMap_app_top_of_isIso_abutment`: an isomorphism on the
+  abutments gives an isomorphism in cohomology.
+* {forward}`CochainComplex.isIso_homologyMap_of_isIso_spectralSequence_page`: the comparison
+  theorem.
+* {forward}`CochainComplex.quasiIso_of_isIso_spectralSequence_page`: the comparison theorem for a
+  morphism of complexes preserving finite filtrations.
+* {forward}`CochainComplex.isIso_spectralSequenceMap_hom_f_of_quasiIso`: a morphism of filtrations
+  which is a quasi-isomorphism on every piece induces isomorphisms on every page $`r \ge 2`.
 -/
 
 public section
@@ -45,8 +53,8 @@ namespace CochainComplex
 
 variable {C : Type*} [Category* C] [Abelian C] {K L : CochainComplex C ℤ}
 
-/-- The map in cohomology induced by `α.app ⊤` is an isomorphism as soon as the morphism of
-spectral objects induced by `α` is an isomorphism on the abutment `H^n(⊥ ≤ ⊤)`. -/
+/-- The map in cohomology induced by {lean}`α.app ⊤` is an isomorphism as soon as the morphism of
+spectral objects induced by {lean}`α` is an isomorphism on the abutment $`H^n(\bot \le \top)`. -/
 lemma isIso_homologyMap_app_top_of_isIso_abutment {F : ℤ → Subobject K} {hF : Monotone F}
     {G : ℤ → Subobject L} {hG : Monotone G} (α : filtrationFunctor F hF ⟶ filtrationFunctor G hG)
     (n : ℤ)
@@ -75,11 +83,11 @@ lemma isIso_homologyMap_app_top_of_isIso_abutment {F : ℤ → Subobject K} {hF 
   exact IsIso.of_isIso_comp_right _ (HomologicalComplex.homologyMap
     (cokernel.π ((filtrationFunctor G hG).map (homOfLE (bot_le : (⊥ : EInt) ≤ ⊤)))) n)
 
-/-- **The comparison theorem for filtered complexes, on the abutments.** Let `α` be a morphism
-between the functors of finite increasing filtrations `F` of `K` and `G` of `L` (`F_a = ⊥`,
-`F_b = ⊤`, `G_{a'} = ⊥` and `G_{b'} = ⊤`). If the induced morphism of spectral sequences is an
-isomorphism on every object of some page `r ≥ 2`, then the induced morphism of spectral objects is
-an isomorphism on the abutment `H^n(⊥ ≤ ⊤)`. -/
+/-- *The comparison theorem for filtered complexes, on the abutments.* Let {lean}`α` be a morphism
+between the functors of finite increasing filtrations {lean}`F` of {lean}`K` and {lean}`G` of
+{lean}`L` ($`F_a = \bot`, $`F_b = \top`, $`G_{a'} = \bot` and $`G_{b'} = \top`). If the induced
+morphism of spectral sequences is an isomorphism on every object of some page $`r \ge 2`, then the
+induced morphism of spectral objects is an isomorphism on the abutment $`H^n(\bot \le \top)`. -/
 theorem isIso_spectralObjectMap_hom_app_abutment_of_isIso_spectralSequence_page
     (F : ℤ → Subobject K) (hF : Monotone F) (G : ℤ → Subobject L) (hG : Monotone G)
     (α : filtrationFunctor F hF ⟶ filtrationFunctor G hG) {a b a' b' : ℤ}
@@ -91,10 +99,11 @@ theorem isIso_spectralObjectMap_hom_app_abutment_of_isIso_spectralSequence_page
     (hasConvergenceBounds_spectralObject F hF hFa hFb n)
     (hasConvergenceBounds_spectralObject G hG hGa hGb n) r hr h
 
-/-- **The comparison theorem for filtered complexes.** Let `α` be a morphism between the
-functors of finite increasing filtrations `F` of `K` and `G` of `L` (`F_a = ⊥`, `F_b = ⊤`,
-`G_{a'} = ⊥` and `G_{b'} = ⊤`). If the induced morphism of spectral sequences is an isomorphism on
-every object of some page `r ≥ 2`, then `α.app ⊤` induces isomorphisms in cohomology. -/
+/-- *The comparison theorem for filtered complexes.* Let {lean}`α` be a morphism between the
+functors of finite increasing filtrations {lean}`F` of {lean}`K` and {lean}`G` of {lean}`L`
+($`F_a = \bot`, $`F_b = \top`, $`G_{a'} = \bot` and $`G_{b'} = \top`). If the induced morphism of
+spectral sequences is an isomorphism on every object of some page $`r \ge 2`, then {lean}`α.app ⊤`
+induces isomorphisms in cohomology. -/
 theorem isIso_homologyMap_of_isIso_spectralSequence_page (F : ℤ → Subobject K)
     (hF : Monotone F) (G : ℤ → Subobject L) (hG : Monotone G)
     (α : filtrationFunctor F hF ⟶ filtrationFunctor G hG) {a b a' b' : ℤ}
@@ -106,11 +115,11 @@ theorem isIso_homologyMap_of_isIso_spectralSequence_page (F : ℤ → Subobject 
     isIso_spectralObjectMap_hom_app_abutment_of_isIso_spectralSequence_page F hF G hG α hFa hGa
       hFb hGb r hr h n
 
-/-- **The comparison theorem for morphisms of filtered complexes.** Let `f : K ⟶ L` send each
-stage `F n` of a finite increasing filtration of `K` into the stage `G n` of a finite increasing
-filtration of `L` (`F_a = G_a = ⊥` and `F_b = G_b = ⊤`). If the induced morphism of spectral
-sequences is an isomorphism on every object of some page `r ≥ 2`, then `f` is a
-quasi-isomorphism. -/
+/-- *The comparison theorem for morphisms of filtered complexes.* Let $`f : K \longrightarrow L`
+send each stage $`F(n)` of a finite increasing filtration of {lean}`K` into the stage $`G(n)` of a
+finite increasing filtration of {lean}`L` ($`F_a = G_a = \bot` and $`F_b = G_b = \top`). If the
+induced morphism of spectral sequences is an isomorphism on every object of some page $`r \ge 2`,
+then {lean}`f` is a quasi-isomorphism. -/
 theorem quasiIso_of_isIso_spectralSequence_page (f : K ⟶ L) {F : ℤ → Subobject K}
     (hF : Monotone F) {G : ℤ → Subobject L} (hG : Monotone G)
     (hf : ∀ n, (G n).Factors ((F n).arrow ≫ f)) {a b : ℤ} (hFa : F a = ⊥) (hGa : G a = ⊥)
@@ -122,10 +131,10 @@ theorem quasiIso_of_isIso_spectralSequence_page (f : K ⟶ L) {F : ℤ → Subob
     (quasiIsoAt_iff_isIso_homologyMap _ n).2 <|
       isIso_homologyMap_of_isIso_spectralSequence_page F hF G hG _ hFa hGa hFb hGb r hr h n
 
-/-- **The comparison theorem for quasi-isomorphisms of filtrations.** A morphism `α` between the
-functors of increasing filtrations `F` of `K` and `G` of `L` which is a quasi-isomorphism
-`F_q ⟶ G_q` on every piece induces an isomorphism of spectral sequences on every object of every
-page `r ≥ 2`, that is, from the first page on. -/
+/-- *The comparison theorem for quasi-isomorphisms of filtrations.* A morphism {lean}`α` between the
+functors of increasing filtrations {lean}`F` of {lean}`K` and {lean}`G` of {lean}`L` which is a
+quasi-isomorphism $`F_q \longrightarrow G_q` on every piece induces an isomorphism of spectral
+sequences on every object of every page $`r \ge 2`, that is, from the first page on. -/
 theorem isIso_spectralSequenceMap_hom_f_of_quasiIso {F : ℤ → Subobject K} {hF : Monotone F}
     {G : ℤ → Subobject L} {hG : Monotone G} (α : filtrationFunctor F hF ⟶ filtrationFunctor G hG)
     (h : ∀ q : ℤ, QuasiIso (α.app q)) (r : ℤ) (hr : 2 ≤ r) (pq : ℤ × ℤ) :

@@ -8,51 +8,74 @@ module
 public import TauCeti.Algebra.Homology.SpectralObject.Basic
 public import TauCeti.Algebra.Homology.SpectralObject.Stabilization
 public import TauCeti.Algebra.Homology.ShortComplex.SubquotientPresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The abutment of a spectral object indexed by `EInt` and its filtration
+# The abutment of a spectral object indexed by {name}`EInt` and its filtration
 
-Let `X` be a spectral object in an abelian category, indexed by `EInt`. Its abutment in degree
-`n` is `H^n(⊥ ≤ ⊤)` (`X.abutment n`), for a filtered complex the cohomology of the complex. It is
-filtered by the images of the maps `H^n(⊥ ≤ q) ⟶ H^n(⊥ ≤ ⊤)`: the `q`th piece is
-`opZ^n(⊥ ≤ q, q ≤ ⊤)`, the cokernel of `δ : H^{n-1}(q ≤ ⊤) ⟶ H^n(⊥ ≤ q)`, embedded in the abutment
-by `X.abutmentFiltrationι q n` (a monomorphism, by exactness). The pieces increase with `q`
-(`X.abutmentFiltrationMap q n`, a monomorphism compatible with the embeddings), and the limit object
-`X.EInfty q n = E^n(⊥ ≤ q ≤ q + 1 ≤ ⊤)` of the spectral sequence is the graded piece: the cokernel
-of `F_q H^n ⟶ F_{q+1} H^n` (`X.EInftyIsoCokernel`), from Mathlib's short exact sequence
-`shortComplexOpcyclesThreeδ₂Toδ₁_shortExact`. Since `X.EInfty q n` is the homology of a short
-complex whose middle object is `H^n(q ≤ q + 1)`, the object at `(n - q, q)` on the first page of
-the spectral sequence, each graded piece is a subquotient of that first-page object
-(`nonempty_subquotientPresentation_page_two_X_cokernel_abutmentFiltrationMap`), whatever the
-filtration.
+Let $`X` be a spectral object in an abelian category, indexed by {name}`EInt`. Its abutment in
+degree $`n` is $`H^n(\bot \le \top)` ({forward}`CategoryTheory.Abelian.SpectralObject.abutment` of
+$`X` in degree $`n`), for a filtered complex the cohomology of the complex. It is filtered by the
+images of the maps $`H^n(\bot \le q) \longrightarrow H^n(\bot \le \top)`: the $`q`th piece is
+$`\operatorname{opZ}^n(\bot \le q, q \le \top)`, the cokernel of
+$`\delta : H^{n-1}(q \le \top) \longrightarrow H^n(\bot \le q)`, embedded in the abutment by
+{forward}`CategoryTheory.Abelian.SpectralObject.abutmentFiltrationι` of $`X`, $`q` and $`n` (a
+monomorphism, by exactness). The pieces increase with $`q`
+({forward}`CategoryTheory.Abelian.SpectralObject.abutmentFiltrationMap` of $`X`, $`q` and $`n`, a
+monomorphism compatible with the embeddings), and the limit object
+$`E^n(\bot \le q \le q + 1 \le \top)` of the spectral sequence is the graded piece: the cokernel of
+$`F_q H^n \longrightarrow F_{q+1} H^n`
+({forward}`CategoryTheory.Abelian.SpectralObject.EInftyIsoCokernel` of $`X`), from Mathlib's short
+exact sequence
+{name (full := CategoryTheory.Abelian.SpectralObject.shortComplexOpcyclesThreeδ₂Toδ₁_shortExact)}`shortComplexOpcyclesThreeδ₂Toδ₁_shortExact`.
+Since $`E^n(\bot \le q \le q + 1 \le \top)` is the homology of a short complex whose middle object
+is $`H^n(q \le q + 1)`, the object at $`(n - q, q)` on the first page of the spectral sequence, each
+graded piece is a subquotient of that first-page object
+({forward (full := CategoryTheory.Abelian.SpectralObject.nonempty_subquotientPresentation_page_two_X_cokernel_abutmentFiltrationMap)}`nonempty_subquotientPresentation_page_two_X_cokernel_abutmentFiltrationMap`),
+whatever the filtration.
 
-The filtration is bounded below and exhaustive in degree `n` as soon as `H^n(⊥ ≤ q)` vanishes for
-small `q` (`isZero_abutmentFiltration`) and `H^n(q ≤ ⊤)` vanishes for large `q`
-(`isIso_abutmentFiltrationι`); more generally, the `q`th piece is the whole abutment as soon
-as `H^n(⊥ ≤ q) ⟶ H^n(⊥ ≤ ⊤)` is an epimorphism (`isIso_abutmentFiltrationι_of_epi`). For
-`a ≤ b`, the pieces are compared by `abutmentFiltrationMapOfLE`, a monomorphism which is an
-isomorphism when the limit objects `X.EInfty s n` vanish for `a ≤ s < b`
-(`isIso_abutmentFiltrationMapOfLE_of_isZero_EInfty`); in particular, if `F_b H^n` is the whole
-abutment, so is `F_a H^n` (`isIso_abutmentFiltrationι_of_isZero_EInfty`). If `H^n(⊥ ≤ a)` and
-`H^n(b ≤ ⊤)` vanish for some `b ≤ a`, the abutment itself vanishes
-(`isZero_abutment_of_le`); this is the case `⊥ ≤ b ≤ a ≤ ⊤` of
-`isZero_H_obj_mk₁_of_isZero_of_isZero`, which holds for three composable morphisms in any index
-category.
+The filtration is bounded below and exhaustive in degree $`n` as soon as $`H^n(\bot \le q)` vanishes
+for small $`q`
+({forward (full := CategoryTheory.Abelian.SpectralObject.isZero_abutmentFiltration)}`isZero_abutmentFiltration`)
+and $`H^n(q \le \top)` vanishes for large $`q`
+({forward (full := CategoryTheory.Abelian.SpectralObject.isIso_abutmentFiltrationι)}`isIso_abutmentFiltrationι`);
+more generally, the $`q`th piece is the whole abutment as soon as
+$`H^n(\bot \le q) \longrightarrow H^n(\bot \le \top)` is an epimorphism
+({forward (full := CategoryTheory.Abelian.SpectralObject.isIso_abutmentFiltrationι_of_epi)}`isIso_abutmentFiltrationι_of_epi`).
+For $`a \le b`, the pieces are compared by
+{forward (full := CategoryTheory.Abelian.SpectralObject.abutmentFiltrationMapOfLE)}`abutmentFiltrationMapOfLE`,
+a monomorphism which is an isomorphism when the limit objects $`E^n(\bot \le s \le s + 1 \le \top)`
+vanish for $`a \le s < b`
+({forward (full := CategoryTheory.Abelian.SpectralObject.isIso_abutmentFiltrationMapOfLE_of_isZero_EInfty)}`isIso_abutmentFiltrationMapOfLE_of_isZero_EInfty`);
+in particular, if $`F_b H^n` is the whole abutment, so is $`F_a H^n`
+({forward (full := CategoryTheory.Abelian.SpectralObject.isIso_abutmentFiltrationι_of_isZero_EInfty)}`isIso_abutmentFiltrationι_of_isZero_EInfty`).
+If $`H^n(\bot \le a)` and $`H^n(b \le \top)` vanish for some $`b \le a`, the abutment itself
+vanishes
+({forward (full := CategoryTheory.Abelian.SpectralObject.isZero_abutment_of_le)}`isZero_abutment_of_le`);
+this is the case $`\bot \le b \le a \le \top` of
+{name (full := CategoryTheory.Abelian.SpectralObject.isZero_H_obj_mk₁_of_isZero_of_isZero)}`isZero_H_obj_mk₁_of_isZero_of_isZero`,
+which holds for three composable morphisms in any index category.
 
 ## Main definitions
 
-* `CategoryTheory.Abelian.SpectralObject.abutment X n`: the object `H^n(⊥ ≤ ⊤)`.
-* `CategoryTheory.Abelian.SpectralObject.abutmentFiltration X q n`: the `q`th filtration piece.
-* `CategoryTheory.Abelian.SpectralObject.EInftyIsoCokernel X q n`: `E∞` is the graded piece
-  (characterized by `opcyclesToE_EInftyIsoCokernel_hom`).
-* `CategoryTheory.Abelian.SpectralObject.abutmentFiltrationMapOfLE X a b n hab`: the comparison
-  `F_a H^n ⟶ F_b H^n`, an isomorphism under the vanishing of the limit objects between `a` and
-  `b` (`isIso_abutmentFiltrationMapOfLE_of_isZero_EInfty`).
+* {forward}`CategoryTheory.Abelian.SpectralObject.abutment` of $`X` in degree $`n`: the object
+  $`H^n(\bot \le \top)`.
+* {forward}`CategoryTheory.Abelian.SpectralObject.abutmentFiltration` of $`X`, $`q` and $`n`: the
+  $`q`th filtration piece.
+* {forward}`CategoryTheory.Abelian.SpectralObject.EInftyIsoCokernel` of $`X`, $`q` and $`n`:
+  $`E_\infty` is the graded piece (characterized by
+  {forward (full := CategoryTheory.Abelian.SpectralObject.opcyclesToE_EInftyIsoCokernel_hom)}`opcyclesToE_EInftyIsoCokernel_hom`).
+* {forward}`CategoryTheory.Abelian.SpectralObject.abutmentFiltrationMapOfLE` of $`X`, $`a`, $`b`,
+  $`n` and a proof hab of $`a \le b`: the comparison $`F_a H^n \longrightarrow F_b H^n`, an
+  isomorphism under the vanishing of the limit objects between $`a` and $`b`
+  ({forward (full := CategoryTheory.Abelian.SpectralObject.isIso_abutmentFiltrationMapOfLE_of_isZero_EInfty)}`isIso_abutmentFiltrationMapOfLE_of_isZero_EInfty`).
 
 ## Main results
 
-* `nonempty_subquotientPresentation_page_two_X_cokernel_abutmentFiltrationMap`: each graded piece
-  of the abutment is a subquotient of the corresponding first-page object.
+* {forward (full := CategoryTheory.Abelian.SpectralObject.nonempty_subquotientPresentation_page_two_X_cokernel_abutmentFiltrationMap)}`nonempty_subquotientPresentation_page_two_X_cokernel_abutmentFiltrationMap`:
+  each graded piece of the abutment is a subquotient of the corresponding first-page object.
 -/
 
 public section
@@ -63,17 +86,18 @@ open ComposableArrows Limits
 
 variable {C : Type*} [Category* C] [Abelian C] (X : SpectralObject C EInt)
 
-/-- The abutment `H^n(⊥ ≤ ⊤)` of a spectral object indexed by `EInt`. -/
+/-- The abutment $`H^n(\bot \le \top)` of a spectral object indexed by {name}`EInt`. -/
 noncomputable abbrev abutment (n : ℤ) : C :=
   (X.H n).obj (mk₁ (homOfLE (bot_le : (⊥ : EInt) ≤ ⊤)))
 
-/-- The `q`th piece `opZ^n(⊥ ≤ q, q ≤ ⊤)` of the filtration of the abutment in degree `n`: the
-cokernel of `δ : H^{n-1}(q ≤ ⊤) ⟶ H^n(⊥ ≤ q)`, that is, the image of `H^n(⊥ ≤ q)` in the
-abutment. -/
+/-- The {lean}`q`th piece $`\operatorname{opZ}^n(\bot \le q, q \le \top)` of the filtration of the
+abutment in degree {lean}`n`: the cokernel of
+$`\delta : H^{n-1}(q \le \top) \longrightarrow H^n(\bot \le q)`, that is, the image of
+$`H^n(\bot \le q)` in the abutment. -/
 noncomputable abbrev abutmentFiltration (q n : ℤ) : C :=
   X.opcycles (homOfLE (bot_le : (⊥ : EInt) ≤ q)) (homOfLE (le_top : (q : EInt) ≤ ⊤)) n
 
-/-- The embedding of the `q`th filtration piece into the abutment. -/
+/-- The embedding of the {lean}`q`th filtration piece into the abutment. -/
 noncomputable def abutmentFiltrationι (q n : ℤ) : X.abutmentFiltration q n ⟶ X.abutment n :=
   X.fromOpcycles _ _ _ (Subsingleton.elim _ _) n
 
@@ -82,7 +106,8 @@ lemma abutmentFiltrationι_eq (q n : ℤ) :
       (homOfLE (le_top : (q : EInt) ≤ ⊤)) (homOfLE bot_le) (Subsingleton.elim _ _) n := by
   rw [abutmentFiltrationι]
 
-/-- The embedding of the `q`th filtration piece is induced by the map `H^n(⊥ ≤ q) ⟶ H^n(⊥ ≤ ⊤)`. -/
+/-- The embedding of the {lean}`q`th filtration piece is induced by the map
+$`H^n(\bot \le q) \longrightarrow H^n(\bot \le \top)`. -/
 @[reassoc (attr := simp)]
 lemma pOpcycles_abutmentFiltrationι (q n : ℤ) :
     X.pOpcycles (homOfLE (bot_le : (⊥ : EInt) ≤ q)) (homOfLE (le_top : (q : EInt) ≤ ⊤)) n ≫
@@ -95,7 +120,7 @@ instance (q n : ℤ) : Mono (X.abutmentFiltrationι q n) :=
   (ShortComplex.exact_iff_mono_cokernel_desc _).1
     (X.exact₁ _ _ _ (Subsingleton.elim _ _) (n - 1) n)
 
-/-- The inclusion of the `q`th filtration piece into the `(q + 1)`st one. -/
+/-- The inclusion of the {lean}`q`th filtration piece into the $`(q + 1)`st one. -/
 noncomputable def abutmentFiltrationMap (q n : ℤ) :
     X.abutmentFiltration q n ⟶ X.abutmentFiltration (q + 1) n :=
   X.opcyclesMap _ _ _ _ (threeδ₂Toδ₁ (homOfLE (bot_le : (⊥ : EInt) ≤ q))
@@ -110,13 +135,13 @@ lemma abutmentFiltrationMap_ι (q n : ℤ) :
   rw [X.opcyclesMap_fromOpcycles _ _ _ _ _ _ _ _ _ (𝟙 _) n (by simp [threeδ₂Toδ₁])
     (by simp [threeδ₂Toδ₁]), CategoryTheory.Functor.map_id, Category.comp_id]
 
-/-- The inclusion of the `q`th piece of the filtration of the abutment into the `(q + 1)`st one is
-a monomorphism, since both embed into the abutment compatibly. -/
+/-- The inclusion of the {lean}`q`th piece of the filtration of the abutment into the $`(q + 1)`st
+one is a monomorphism, since both embed into the abutment compatibly. -/
 instance (q n : ℤ) : Mono (X.abutmentFiltrationMap q n) :=
   mono_of_mono_fac (X.abutmentFiltrationMap_ι q n)
 
-/-- The limit object `E^n(⊥ ≤ q ≤ q + 1 ≤ ⊤)` of the spectral sequence is the graded piece
-`F_{q+1} H^n / F_q H^n` of the filtration of the abutment. -/
+/-- The limit object $`E^n(\bot \le q \le q + 1 \le \top)` of the spectral sequence is the graded
+piece $`F_{q+1} H^n / F_q H^n` of the filtration of the abutment. -/
 noncomputable def EInftyIsoCokernel (q n : ℤ) :
     X.EInfty q n ≅ cokernel (X.abutmentFiltrationMap q n) :=
   (X.shortComplexOpcyclesThreeδ₂Toδ₁_shortExact (homOfLE (bot_le : (⊥ : EInt) ≤ q))
@@ -124,8 +149,9 @@ noncomputable def EInftyIsoCokernel (q n : ℤ) :
     (homOfLE bot_le) (homOfLE le_top) (Subsingleton.elim _ _) (Subsingleton.elim _ _)
     (n - 1) n (n + 1)).gIsCokernel.coconePointUniqueUpToIso (colimit.isColimit _)
 
-/-- Through `EInftyIsoCokernel`, the canonical map `opZ^n(⊥ ≤ q + 1, q + 1 ≤ ⊤) ⟶ E∞` is the
-projection to the cokernel of `F_q H^n ⟶ F_{q+1} H^n`. -/
+/-- Through {name}`EInftyIsoCokernel`, the canonical map
+$`\operatorname{opZ}^n(\bot \le q + 1, q + 1 \le \top) \longrightarrow E_\infty` is the projection
+to the cokernel of $`F_q H^n \longrightarrow F_{q+1} H^n`. -/
 @[reassoc (attr := simp)]
 lemma opcyclesToE_EInftyIsoCokernel_hom (q n : ℤ) :
     X.opcyclesToE (homOfLE (bot_le : (⊥ : EInt) ≤ q)) (homOfLE (coe_le_coe_add_one q))
@@ -137,10 +163,10 @@ lemma opcyclesToE_EInftyIsoCokernel_hom (q n : ℤ) :
     (X.shortComplexOpcyclesThreeδ₂Toδ₁_shortExact ..).gIsCokernel (colimit.isColimit _)
     WalkingParallelPair.one
 
-/-- **The graded pieces of the abutment are subquotients of the first page.** The graded piece
-`F_{q+1} H^{p+q} / F_q H^{p+q}` of the filtration of the abutment is a subquotient of the object at
-`pq = (p, q)` on the first page (numbered `2`) of the spectral sequence of `X`. No boundedness of
-the filtration is needed. -/
+/-- *The graded pieces of the abutment are subquotients of the first page.* The graded piece
+$`F_{q+1} H^{p+q} / F_q H^{p+q}` of the filtration of the abutment is a subquotient of the object at
+{lean}`pq` $`= (p, q)` on the first page (numbered $`2`) of the spectral sequence of {lean}`X`. No
+boundedness of the filtration is needed. -/
 lemma nonempty_subquotientPresentation_page_two_X_cokernel_abutmentFiltrationMap (pq : ℤ × ℤ) :
     Nonempty (TauCeti.SubquotientPresentation
       (((X.spectralSequence coreE₂Cohomological).page 2).X pq)
@@ -155,16 +181,16 @@ lemma nonempty_subquotientPresentation_page_two_X_cokernel_abutmentFiltrationMap
       (pq.1 + pq.2 + 1)).homologyPresentation.mapIso
       (X.EInftyIsoCokernel pq.2 (pq.1 + pq.2)))⟩
 
-/-- The limit object `E_∞^{p,q}` vanishes when the object at `pq = (p, q)` on the first page
-does, being a subquotient of it. -/
+/-- The limit object $`E_{\infty}^{p,q}` vanishes when the object at {lean}`pq` $`= (p, q)` on the
+first page does, being a subquotient of it. -/
 lemma isZero_EInfty_of_isZero_page_two (pq : ℤ × ℤ) (n : ℤ) (hn : n = pq.1 + pq.2)
     (h : IsZero (((X.spectralSequence coreE₂Cohomological).page 2).X pq)) :
     IsZero (X.EInfty pq.2 n) :=
   X.isZero_E_of_isZero_H _ _ _ _ _ _ (h.of_iso (X.spectralSequenceFirstPageXIso
     coreE₂Cohomological pq pq.2 ((pq.2 + 1 : ℤ) : EInt) rfl rfl n hn).symm)
 
-/-- The `q`th filtration piece vanishes when `H^n(⊥ ≤ q)` does: the filtration is bounded below
-in degree `n` when these vanish for small `q`. -/
+/-- The {lean}`q`th filtration piece vanishes when $`H^n(\bot \le q)` does: the filtration is
+bounded below in degree {lean}`n` when these vanish for small {lean}`q`. -/
 lemma isZero_abutmentFiltration {q n : ℤ}
     (h : IsZero ((X.H n).obj (mk₁ (homOfLE (bot_le : (⊥ : EInt) ≤ q))))) :
     IsZero (X.abutmentFiltration q n) :=
@@ -172,8 +198,8 @@ lemma isZero_abutmentFiltration {q n : ℤ}
       (homOfLE (le_top : (q : EInt) ≤ ⊤)) n) := inferInstanceAs (Epi (cokernel.π _))
   IsZero.of_epi (X.pOpcycles _ _ n) h
 
-/-- The `q`th filtration piece is the whole abutment when the map `H^n(⊥ ≤ q) ⟶ H^n(⊥ ≤ ⊤)` is
-an epimorphism. -/
+/-- The {lean}`q`th filtration piece is the whole abutment when the map
+$`H^n(\bot \le q) \longrightarrow H^n(\bot \le \top)` is an epimorphism. -/
 lemma isIso_abutmentFiltrationι_of_epi {q n : ℤ}
     [Epi ((X.H n).map (twoδ₂Toδ₁ (homOfLE (bot_le : (⊥ : EInt) ≤ q))
       (homOfLE (le_top : (q : EInt) ≤ ⊤)) (homOfLE bot_le) (Subsingleton.elim _ _)))] :
@@ -181,8 +207,8 @@ lemma isIso_abutmentFiltrationι_of_epi {q n : ℤ}
   have : Epi (X.abutmentFiltrationι q n) := epi_of_epi_fac (X.pOpcycles_abutmentFiltrationι q n)
   exact isIso_of_mono_of_epi _
 
-/-- The `q`th filtration piece is the whole abutment when `H^n(q ≤ ⊤)` vanishes: the filtration
-is exhaustive in degree `n` when these vanish for large `q`. -/
+/-- The {lean}`q`th filtration piece is the whole abutment when $`H^n(q \le \top)` vanishes: the
+filtration is exhaustive in degree {lean}`n` when these vanish for large {lean}`q`. -/
 lemma isIso_abutmentFiltrationι {q n : ℤ}
     (h : IsZero ((X.H n).obj (mk₁ (homOfLE (le_top : (q : EInt) ≤ ⊤))))) :
     IsIso (X.abutmentFiltrationι q n) :=
@@ -190,16 +216,16 @@ lemma isIso_abutmentFiltrationι {q n : ℤ}
     (homOfLE bot_le) (Subsingleton.elim _ _) h
   X.isIso_abutmentFiltrationι_of_epi
 
-/-- The comparison `F_a H^n ⟶ F_b H^n`, for `a ≤ b`, between two pieces of the filtration of the
-abutment. -/
+/-- The comparison $`F_a H^n \longrightarrow F_b H^n`, for $`a \le b`, between two pieces of the
+filtration of the abutment. -/
 noncomputable def abutmentFiltrationMapOfLE (a b n : ℤ) (hab : a ≤ b) :
     X.abutmentFiltration a n ⟶ X.abutmentFiltration b n :=
   X.opcyclesMap _ _ _ _ (threeδ₂Toδ₁ (homOfLE (bot_le : (⊥ : EInt) ≤ a))
     (homOfLE (WithBotTop.coe_le_coe.2 hab)) (homOfLE (le_top : (b : EInt) ≤ ⊤))
     (homOfLE bot_le) (homOfLE le_top) (Subsingleton.elim _ _) (Subsingleton.elim _ _)) n
 
-/-- The comparison `X.abutmentFiltrationMapOfLE a b n` is compatible with the embeddings of the
-pieces of the filtration into the abutment. -/
+/-- The comparison {lean}`X.abutmentFiltrationMapOfLE a b n` is compatible with the embeddings of
+the pieces of the filtration into the abutment. -/
 @[reassoc (attr := simp)]
 lemma abutmentFiltrationMapOfLE_ι (a b n : ℤ) (hab : a ≤ b) :
     X.abutmentFiltrationMapOfLE a b n hab ≫ X.abutmentFiltrationι b n =
@@ -208,26 +234,27 @@ lemma abutmentFiltrationMapOfLE_ι (a b n : ℤ) (hab : a ≤ b) :
     X.opcyclesMap_fromOpcycles _ _ _ _ _ _ _ _ _ (𝟙 _) n (by simp [threeδ₂Toδ₁])
     (by simp [threeδ₂Toδ₁]), CategoryTheory.Functor.map_id, Category.comp_id]
 
-/-- The comparison between the pieces `F_a H^n` and `F_a H^n` is the identity. -/
+/-- The comparison between the pieces $`F_a H^n` and $`F_a H^n` is the identity. -/
 @[simp]
 lemma abutmentFiltrationMapOfLE_refl (a n : ℤ) :
     X.abutmentFiltrationMapOfLE a a n le_rfl = 𝟙 _ := by
   rw [← cancel_mono (X.abutmentFiltrationι a n), abutmentFiltrationMapOfLE_ι, Category.id_comp]
 
-/-- The comparison `F_a H^n ⟶ F_b H^n` is a monomorphism, since both pieces embed into the
-abutment compatibly. -/
+/-- The comparison $`F_a H^n \longrightarrow F_b H^n` is a monomorphism, since both pieces embed
+into the abutment compatibly. -/
 instance (a b n : ℤ) (hab : a ≤ b) : Mono (X.abutmentFiltrationMapOfLE a b n hab) :=
   mono_of_mono_fac (X.abutmentFiltrationMapOfLE_ι a b n hab)
 
-/-- The comparison between `F_a H^n` and `F_{a+1} H^n` is the inclusion
-`X.abutmentFiltrationMap a n`. -/
+/-- The comparison between $`F_a H^n` and $`F_{a+1} H^n` is the inclusion
+{lean}`X.abutmentFiltrationMap a n`. -/
 lemma abutmentFiltrationMapOfLE_add_one (a n : ℤ) :
     X.abutmentFiltrationMapOfLE a (a + 1) n (by omega) = X.abutmentFiltrationMap a n := by
   rw [← cancel_mono (X.abutmentFiltrationι (a + 1) n), abutmentFiltrationMapOfLE_ι,
     abutmentFiltrationMap_ι]
 
-/-- The comparisons between the pieces of the filtration compose: for `a ≤ b ≤ c`, the
-comparison `F_a H^n ⟶ F_b H^n` followed by `F_b H^n ⟶ F_c H^n` is `F_a H^n ⟶ F_c H^n`. -/
+/-- The comparisons between the pieces of the filtration compose: for $`a \le b \le c`, the
+comparison $`F_a H^n \longrightarrow F_b H^n` followed by $`F_b H^n \longrightarrow F_c H^n` is
+$`F_a H^n \longrightarrow F_c H^n`. -/
 @[reassoc (attr := simp)]
 lemma abutmentFiltrationMapOfLE_trans (a b c n : ℤ) (hab : a ≤ b) (hbc : b ≤ c) :
     X.abutmentFiltrationMapOfLE a b n hab ≫ X.abutmentFiltrationMapOfLE b c n hbc =
@@ -235,17 +262,18 @@ lemma abutmentFiltrationMapOfLE_trans (a b c n : ℤ) (hab : a ≤ b) (hbc : b �
   rw [← cancel_mono (X.abutmentFiltrationι c n), Category.assoc, abutmentFiltrationMapOfLE_ι,
     abutmentFiltrationMapOfLE_ι, abutmentFiltrationMapOfLE_ι]
 
-/-- The comparison `F_a H^n ⟶ F_b H^n` is the inclusion `F_a H^n ⟶ F_{a+1} H^n` followed by the
-comparison `F_{a+1} H^n ⟶ F_b H^n`. -/
+/-- The comparison $`F_a H^n \longrightarrow F_b H^n` is the inclusion
+$`F_a H^n \longrightarrow F_{a+1} H^n` followed by the comparison
+$`F_{a+1} H^n \longrightarrow F_b H^n`. -/
 lemma abutmentFiltrationMap_comp_abutmentFiltrationMapOfLE (a b n : ℤ) (hab : a + 1 ≤ b) :
     X.abutmentFiltrationMap a n ≫ X.abutmentFiltrationMapOfLE (a + 1) b n hab =
       X.abutmentFiltrationMapOfLE a b n (by omega) := by
   rw [← cancel_mono (X.abutmentFiltrationι b n), Category.assoc, abutmentFiltrationMapOfLE_ι,
     abutmentFiltrationMap_ι, abutmentFiltrationMapOfLE_ι]
 
-/-- If the limit objects `X.EInfty s n` vanish for `a ≤ s < b`, the pieces `F_a H^n` and
-`F_b H^n` of the filtration of the abutment agree: the comparison `F_a H^n ⟶ F_b H^n` is an
-isomorphism. -/
+/-- If the limit objects $`E^n(\bot \le s \le s + 1 \le \top)` vanish for $`a \le s < b`, the pieces
+$`F_a H^n` and $`F_b H^n` of the filtration of the abutment agree: the comparison
+$`F_a H^n \longrightarrow F_b H^n` is an isomorphism. -/
 lemma isIso_abutmentFiltrationMapOfLE_of_isZero_EInfty {a b n : ℤ} (hab : a ≤ b)
     (h : ∀ s : ℤ, a ≤ s → s < b → IsZero (X.EInfty s n)) :
     IsIso (X.abutmentFiltrationMapOfLE a b n hab) := by
@@ -264,8 +292,8 @@ lemma isIso_abutmentFiltrationMapOfLE_of_isZero_EInfty {a b n : ℤ} (hab : a �
     rw [← X.abutmentFiltrationMap_comp_abutmentFiltrationMapOfLE a b n (by omega)]
     infer_instance
 
-/-- If the limit objects `X.EInfty s n` vanish for `a ≤ s < b` and `F_b H^n` is the whole
-abutment, so is `F_a H^n`. -/
+/-- If the limit objects $`E^n(\bot \le s \le s + 1 \le \top)` vanish for $`a \le s < b` and
+$`F_b H^n` is the whole abutment, so is $`F_a H^n`. -/
 lemma isIso_abutmentFiltrationι_of_isZero_EInfty {a b n : ℤ} (hab : a ≤ b)
     (hb : IsIso (X.abutmentFiltrationι b n)) (h : ∀ s : ℤ, a ≤ s → s < b → IsZero (X.EInfty s n)) :
     IsIso (X.abutmentFiltrationι a n) := by
@@ -273,8 +301,8 @@ lemma isIso_abutmentFiltrationι_of_isZero_EInfty {a b n : ℤ} (hab : a ≤ b)
   rw [← X.abutmentFiltrationMapOfLE_ι a b n hab]
   infer_instance
 
-/-- The abutment in degree `n` vanishes when its filtration vanishes at `a` and is the whole
-abutment at some `b ≤ a`: `F_b H^n ≅ H^n` is then a subobject of `F_a H^n = 0`. -/
+/-- The abutment in degree {lean}`n` vanishes when its filtration vanishes at {lean}`a` and is the
+whole abutment at some $`b \le a`: $`F_b H^n \cong H^n` is then a subobject of $`F_a H^n = 0`. -/
 lemma isZero_abutment_of_isZero_abutmentFiltration {a b n : ℤ} (hba : b ≤ a)
     (ha : IsZero (X.abutmentFiltration a n)) (hb : IsIso (X.abutmentFiltrationι b n)) :
     IsZero (X.abutment n) :=
@@ -282,8 +310,8 @@ lemma isZero_abutment_of_isZero_abutmentFiltration {a b n : ℤ} (hba : b ≤ a)
   (ha.of_mono (X.abutmentFiltrationMapOfLE b a n hba)).of_iso
     (asIso (X.abutmentFiltrationι b n)).symm
 
-/-- The abutment in degree `n` vanishes when `H^n(⊥ ≤ a)` and `H^n(b ≤ ⊤)` vanish for some
-`b ≤ a`: the filtration then starts above where it ends. -/
+/-- The abutment in degree {lean}`n` vanishes when $`H^n(\bot \le a)` and $`H^n(b \le \top)` vanish
+for some $`b \le a`: the filtration then starts above where it ends. -/
 lemma isZero_abutment_of_le {a b n : ℤ} (hba : b ≤ a)
     (ha : IsZero ((X.H n).obj (mk₁ (homOfLE (bot_le : (⊥ : EInt) ≤ a)))))
     (hb : IsZero ((X.H n).obj (mk₁ (homOfLE (le_top : (b : EInt) ≤ ⊤))))) :

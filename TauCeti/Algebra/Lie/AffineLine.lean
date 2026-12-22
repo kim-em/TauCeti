@@ -6,43 +6,50 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.Nilradical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The two-dimensional nonabelian Lie algebra
 
-`TauCeti.LieAlgebra.AffineLine K` is the Lie algebra of the group of affine transformations
-`t ↦ a * t + b` of the line: the free `K`-module on a dilation `x` and a translation `y`, with
-`⁅x, y⁆ = y`.  Over a field it is, up to isomorphism, the only nonabelian two-dimensional Lie
-algebra (a classification not carried out here), and it is the standard witness that the nilradical
-is strictly larger than Mathlib's `LieAlgebra.maxNilpotentIdeal`. Over any nontrivial commutative
-ring, its nonzero abelian ideal of translations is contained in the nilradical, while
-`maxNilpotentIdeal` is `⊥`. Over a reduced commutative ring, the nilradical is exactly the ideal
-of translations.
+{forward_lean}`TauCeti.LieAlgebra.AffineLine K` is the Lie algebra of the group of affine
+transformations $`t \mapsto a \cdot t + b` of the line: the free $`K`-module on a dilation $`x` and
+a translation $`y`, with $`[x, y] = y`. Over a field it is, up to isomorphism, the only nonabelian
+two-dimensional Lie algebra (a classification not carried out here), and it is the standard witness
+that the nilradical is strictly larger than Mathlib's {name}`LieAlgebra.maxNilpotentIdeal`. Over any
+nontrivial commutative ring, its nonzero abelian ideal of translations is contained in the
+nilradical, while {name (full := LieAlgebra.maxNilpotentIdeal)}`maxNilpotentIdeal` is $`\bot`. Over
+a reduced commutative ring, the nilradical is exactly the ideal of translations.
 
-The adjoint action of an element `u` is computed here too: it sends the dilation direction into
-the translation line and scales that line by the dilation coordinate `u.1`, so all of its positive
+The adjoint action of an element $`u` is computed here too: it sends the dilation direction into
+the translation line and scales that line by the dilation coordinate $`u_1`, so all of its positive
 powers are scalar multiples of it.  Over a field of positive characteristic that monic relation is
-what produces the explicit central `p`-polynomials of
-`TauCeti.Algebra.Lie.UniversalEnveloping.AffineLine`.
+what produces the explicit central $`p`-polynomials of
+{module -checked}`TauCeti.Algebra.Lie.UniversalEnveloping.AffineLine`.
 
 ## Main definitions
 
-* `TauCeti.LieAlgebra.AffineLine`: the two-dimensional nonabelian Lie algebra, with its `dilation`
-  `x`, its `translation` `y`, and its ideal `translationIdeal` of translations.
+* {forward}`TauCeti.LieAlgebra.AffineLine`: the two-dimensional nonabelian Lie algebra, with its
+  {forward (full := TauCeti.LieAlgebra.AffineLine.dilation)}`dilation` $`x`, its
+  {forward (full := TauCeti.LieAlgebra.AffineLine.translation)}`translation` $`y`, and its ideal
+  {forward (full := TauCeti.LieAlgebra.AffineLine.translationIdeal)}`translationIdeal` of
+  translations.
 
 ## Main statements
 
-* `TauCeti.LieAlgebra.AffineLine.ad_pow`: every positive power of the adjoint action of an
+* {forward}`TauCeti.LieAlgebra.AffineLine.ad_pow`: every positive power of the adjoint action of an
   element is a scalar multiple of it, the scalar being a power of the dilation coordinate.
-* `TauCeti.LieAlgebra.AffineLine.nilradical_eq_translationIdeal`: the nilradical is the ideal of
-  translations, the span of `y`.
-* `TauCeti.LieAlgebra.AffineLine.maxNilpotentIdeal_eq_bot`: Mathlib's `maxNilpotentIdeal` is `⊥`.
-* `TauCeti.LieAlgebra.AffineLine.maxNilpotentIdeal_lt_nilradical`: hence the containment
-  `TauCeti.LieAlgebra.maxNilpotentIdeal_le_nilradical` is strict in general.
+* {forward}`TauCeti.LieAlgebra.AffineLine.nilradical_eq_translationIdeal`: the nilradical is the
+  ideal of translations, the span of $`y`.
+* {forward}`TauCeti.LieAlgebra.AffineLine.maxNilpotentIdeal_eq_bot`: Mathlib's
+  {name (full := LieAlgebra.maxNilpotentIdeal)}`maxNilpotentIdeal` is $`\bot`.
+* {forward}`TauCeti.LieAlgebra.AffineLine.maxNilpotentIdeal_lt_nilradical`: hence the containment
+  {name}`TauCeti.LieAlgebra.maxNilpotentIdeal_le_nilradical` is strict in general.
 
 ## References
 
-* [N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 1-3*][bourbaki1975], Chapter I, §4.
+* {cite "bourbaki1975"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 1-3_], Chapter I, §4.
 -/
 
 public section
@@ -51,10 +58,10 @@ namespace TauCeti
 
 namespace LieAlgebra
 
-/-- **The two-dimensional nonabelian Lie algebra** over `K`, the Lie algebra of the group of
-affine transformations `t ↦ a * t + b` of the line: the `K`-module `K × K`, whose first coordinate
-is the dilation coordinate and whose second is the translation coordinate, with the bracket
-determined by `⁅x, y⁆ = y` for the basis `x = (1, 0)`, `y = (0, 1)`. -/
+/-- *The two-dimensional nonabelian Lie algebra* over {lean}`K`, the Lie algebra of the group of
+affine transformations $`t \mapsto a \cdot t + b` of the line: the {lean}`K`-module $`K \times K`,
+whose first coordinate is the dilation coordinate and whose second is the translation coordinate,
+with the bracket determined by $`[x, y] = y` for the basis $`x = (1, 0)`, $`y = (0, 1)`. -/
 @[expose, reducible] def AffineLine (K : Type*) : Type _ := K × K
 
 namespace AffineLine
@@ -88,10 +95,10 @@ instance instLieRing : LieRing (AffineLine K) where
 instance instLieAlgebra : LieAlgebra K (AffineLine K) where
   lie_smul c u v := by ext <;> simp; ring
 
-/-- The dilation `x = (1, 0)` of `AffineLine K`. -/
+/-- The dilation $`x = (1, 0)` of {lean}`AffineLine K`. -/
 def dilation (K : Type*) [CommRing K] : AffineLine K := (1, 0)
 
-/-- The translation `y = (0, 1)` of `AffineLine K`. -/
+/-- The translation $`y = (0, 1)` of {lean}`AffineLine K`. -/
 def translation (K : Type*) [CommRing K] : AffineLine K := (0, 1)
 
 @[simp] theorem fst_dilation : (dilation K).1 = 1 := (rfl)
@@ -102,11 +109,11 @@ def translation (K : Type*) [CommRing K] : AffineLine K := (0, 1)
 
 @[simp] theorem snd_translation : (translation K).2 = 1 := (rfl)
 
-/-- The defining relation `⁅x, y⁆ = y`. -/
+/-- The defining relation $`[x, y] = y`. -/
 @[simp] theorem lie_dilation_translation : ⁅dilation K, translation K⁆ = translation K := by
   ext <;> simp
 
-/-- The ideal of translations, the span of `y`: the elements whose dilation coordinate vanishes. -/
+/-- The ideal of translations, the span of $`y`: the elements whose dilation coordinate vanishes. -/
 def translationIdeal (K : Type*) [CommRing K] : LieIdeal K (AffineLine K) where
   carrier := {u | u.1 = 0}
   add_mem' {u v} hu hv := by
@@ -123,7 +130,7 @@ def translationIdeal (K : Type*) [CommRing K] : LieIdeal K (AffineLine K) where
 @[simp] theorem mem_translationIdeal {u : AffineLine K} :
     u ∈ translationIdeal K ↔ u.1 = 0 := (Iff.rfl)
 
-/-- The ideal of translations is the span of the translation `y`. -/
+/-- The ideal of translations is the span of the translation $`y`. -/
 theorem translationIdeal_toSubmodule :
     (translationIdeal K).toSubmodule = Submodule.span K {translation K} := by
   refine le_antisymm (fun u hu ↦ ?_) ?_
@@ -133,7 +140,7 @@ theorem translationIdeal_toSubmodule :
   · rw [Submodule.span_le, Set.singleton_subset_iff]
     exact fst_translation
 
-/-- The translation `y` is nonzero. -/
+/-- The translation $`y` is nonzero. -/
 theorem translation_ne_zero (K : Type*) [CommRing K] [Nontrivial K] : translation K ≠ 0 := by
   intro h
   have h2 := congrArg (fun u : AffineLine K ↦ u.2) h
@@ -164,11 +171,11 @@ instance isNilpotentTranslationIdeal : LieRing.IsNilpotent (translationIdeal K) 
   rw [LieIdeal.lcs_succ, LieIdeal.lcs_zero]
   exact LieSubmodule.lie_le_left _ _
 
-/-- **The adjoint action of any element squares to its dilation coordinate times itself.**  The
-operator `LieAlgebra.ad K (AffineLine K) u` sends the dilation direction into the translation
-line and scales that line by `u.1`, so composing it with itself only multiplies it by `u.1`.  In
-particular it is idempotent at the dilation `x`, where `u.1 = 1`, and squares to zero at the
-translation `y`, where `u.1 = 0`. -/
+/-- *The adjoint action of any element squares to its dilation coordinate times itself.* The
+operator {lean}`LieAlgebra.ad K (AffineLine K) u` sends the dilation direction into the translation
+line and scales that line by {lean}`u.1`, so composing it with itself only multiplies it by
+{lean}`u.1`. In particular it is idempotent at the dilation $`x`, where {lean}`u.1 = 1`, and squares
+to zero at the translation $`y`, where {lean}`u.1 = 0`. -/
 theorem ad_mul_ad_self (u : AffineLine K) :
     LieAlgebra.ad K (AffineLine K) u * LieAlgebra.ad K (AffineLine K) u =
       u.1 • LieAlgebra.ad K (AffineLine K) u := by
@@ -176,11 +183,12 @@ theorem ad_mul_ad_self (u : AffineLine K) :
   rw [mul_apply_eq_comp]
   ext <;> simp
 
-/-- **The monic relation satisfied by the adjoint action**: `T ^ n = u.1 ^ (n - 1) • T` for every
-`n ≠ 0`, where `T = LieAlgebra.ad K (AffineLine K) u`.  Every positive power of `T` is therefore a
-scalar multiple of it, the scalar being a power of the dilation coordinate.  Taking `n` to be a
-power of the characteristic turns this into a linearized relation, which is what produces a
-central `p`-polynomial in the universal enveloping algebra. -/
+/-- *The monic relation satisfied by the adjoint action*:
+{lean}`let T := LieAlgebra.ad K (AffineLine K) u; T ^ n = u.1 ^ (n - 1) • T` for every $`n \ne 0`,
+where $`T` = {lean}`LieAlgebra.ad K (AffineLine K) u`. Every positive power of $`T` is therefore a
+scalar multiple of it, the scalar being a power of the dilation coordinate. Taking {lean}`n` to be a
+power of the characteristic turns this into a linearized relation, which is what produces a central
+$`p`-polynomial in the universal enveloping algebra. -/
 theorem ad_pow (u : AffineLine K) {n : ℕ} (hn : n ≠ 0) :
     LieAlgebra.ad K (AffineLine K) u ^ n = u.1 ^ (n - 1) • LieAlgebra.ad K (AffineLine K) u := by
   have key : ∀ m : ℕ, LieAlgebra.ad K (AffineLine K) u ^ (m + 1) =
@@ -195,7 +203,7 @@ theorem ad_pow (u : AffineLine K) {n : ℕ} (hn : n ≠ 0) :
 
 variable (K)
 
-/-- The adjoint action of the translation `y` is nonzero: it sends the dilation `x` to `-y`. -/
+/-- The adjoint action of the translation $`y` is nonzero: it sends the dilation $`x` to $`-y`. -/
 theorem ad_translation_ne_zero [Nontrivial K] :
     LieAlgebra.ad K (AffineLine K) (translation K) ≠ 0 := by
   intro h
@@ -204,8 +212,8 @@ theorem ad_translation_ne_zero [Nontrivial K] :
   rw [h, LinearMap.zero_apply, eq_comm, neg_eq_zero] at hx
   exact translation_ne_zero K hx
 
-/-- The translation `y` survives in every term of the series `⁅N, ⁅N, … ⁆⁆` attached to an ideal
-`N` containing an element of dilation coordinate `1`, because `⁅x, y⁆ = y`. -/
+/-- The translation $`y` survives in every term of the series $`[N, [N, \ldots]]` attached to an
+ideal {lean}`N` containing an element of dilation coordinate $`1`, because $`[x, y] = y`. -/
 theorem translation_mem_lcs_self {N : LieIdeal K (AffineLine K)} {u : AffineLine K} (hu : u ∈ N)
     (hu1 : u.1 = 1) (k : ℕ) : translation K ∈ LieIdeal.lcs N (AffineLine K) k := by
   induction k with
@@ -221,7 +229,7 @@ section Field
 
 variable (K : Type*) [Field K]
 
-/-- Every nonzero ideal contains the translation `y`. -/
+/-- Every nonzero ideal contains the translation $`y`. -/
 theorem translation_mem_of_ne_bot {N : LieIdeal K (AffineLine K)} (h : N ≠ ⊥) :
     translation K ∈ N := by
   obtain ⟨u, hu, hu0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot
@@ -240,8 +248,8 @@ theorem translation_mem_of_ne_bot {N : LieIdeal K (AffineLine K)} (h : N ≠ ⊥
     have hmem : (-u.1)⁻¹ • ⁅translation K, u⁆ ∈ N := N.smul_mem _ (N.lie_mem hu)
     rwa [hlie, smul_smul, inv_mul_cancel₀ (neg_ne_zero.2 h1), one_smul] at hmem
 
-/-- The translation `y` survives in every term of the lower central series of a nonzero ideal for
-the adjoint action of the whole algebra, because `⁅x, y⁆ = y`. -/
+/-- The translation $`y` survives in every term of the lower central series of a nonzero ideal for
+the adjoint action of the whole algebra, because $`[x, y] = y`. -/
 theorem translation_mem_lcs {N : LieIdeal K (AffineLine K)} (h : N ≠ ⊥) (k : ℕ) :
     translation K ∈ LieSubmodule.lcs k N := by
   induction k with
@@ -285,16 +293,16 @@ theorem le_translationIdeal_of_isNilpotent [IsReduced K] {N : LieIdeal K (Affine
   simpa [ad_pow u (Nat.succ_ne_zero n), pow_succ] using
     congrArg (fun f : Module.End K (AffineLine K) ↦ (f (translation K)).2) hz
 
-/-- **The nilradical of the two-dimensional nonabelian Lie algebra is its ideal of translations**,
-the span of `y` (`translationIdeal_toSubmodule`), over any reduced commutative ring. -/
+/-- *The nilradical of the two-dimensional nonabelian Lie algebra is its ideal of translations*,
+the span of $`y` ({name}`translationIdeal_toSubmodule`), over any reduced commutative ring. -/
 @[simp] theorem nilradical_eq_translationIdeal [IsReduced K] :
     nilradical K (AffineLine K) = translationIdeal K :=
   le_antisymm ((nilradical_le_iff K (AffineLine K)).2 fun _ ↦
       le_translationIdeal_of_isNilpotent K)
     (LieIdeal.le_nilradical K (AffineLine K) (translationIdeal K) inferInstance)
 
-/-- **Mathlib's `LieAlgebra.maxNilpotentIdeal` of the two-dimensional nonabelian Lie algebra is
-`⊥`** over any commutative ring: dilation acts idempotently, and every nonzero ideal
+/-- *Mathlib's {name}`LieAlgebra.maxNilpotentIdeal` of the two-dimensional nonabelian Lie algebra is
+$`\bot`* over any commutative ring: dilation acts idempotently, and every nonzero ideal
 contains a translation on which it acts nontrivially. -/
 @[simp] theorem maxNilpotentIdeal_eq_bot : LieAlgebra.maxNilpotentIdeal K (AffineLine K) = ⊥ := by
   apply le_bot_iff.1
@@ -302,9 +310,9 @@ contains a translation on which it acts nontrivially. -/
   intro N hN
   exact le_of_eq (by_contra fun h ↦ not_isNilpotent_of_ne_bot K h hN)
 
-/-- **The containment `TauCeti.LieAlgebra.maxNilpotentIdeal_le_nilradical` is strict in general**:
-over any nontrivial commutative ring, the nilradical contains the nonzero ideal of translations,
-while Mathlib's `LieAlgebra.maxNilpotentIdeal` is `⊥`. -/
+/-- *The containment {name}`TauCeti.LieAlgebra.maxNilpotentIdeal_le_nilradical` is strict in
+general*: over any nontrivial commutative ring, the nilradical contains the nonzero ideal of
+translations, while Mathlib's {name}`LieAlgebra.maxNilpotentIdeal` is $`\bot`. -/
 theorem maxNilpotentIdeal_lt_nilradical [Nontrivial K] :
     LieAlgebra.maxNilpotentIdeal K (AffineLine K) < nilradical K (AffineLine K) := by
   rw [maxNilpotentIdeal_eq_bot]

@@ -10,25 +10,30 @@ public import Mathlib.Algebra.Homology.HomotopyCategory.DegreewiseSplit
 public import Mathlib.Algebra.Homology.HomotopyCategory.KInjective
 public import Mathlib.Algebra.Homology.HomotopyCategory.MappingCocone
 public import TauCeti.Algebra.Homology.LinearHomComplex.Cohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # K-injective cochain complexes: closure properties and Hom-complex criteria
 
-A cochain complex `L` in an abelian category is K-injective (Mathlib's
-`CochainComplex.IsKInjective`) if every morphism from an acyclic complex to `L` is null-homotopic.
-This file proves that contractible complexes are K-injective
-(`CochainComplex.isKInjective_of_homotopy_id_zero`), that a right adjoint whose left adjoint is
-exact preserves K-injective complexes (`CochainComplex.isKInjective_map_of_adjunction`), and
-closure properties of this class:
+A cochain complex $`L` in an abelian category is K-injective (Mathlib's
+{name}`CochainComplex.IsKInjective`) if every morphism from an acyclic complex to $`L` is
+null-homotopic. This file proves that contractible complexes are K-injective
+({forward}`CochainComplex.isKInjective_of_homotopy_id_zero`), that a right adjoint whose left
+adjoint is exact preserves K-injective complexes
+({forward}`CochainComplex.isKInjective_map_of_adjunction`), and closure properties of this class:
 
-* zero complexes, mapping cones and mapping cocones of maps between K-injective complexes
-  are K-injective (`CochainComplex.isKInjective_of_isZero`, `CochainComplex.isKInjective_zero`,
-  `CochainComplex.isKInjective_mappingCone`, `CochainComplex.isKInjective_mappingCocone`);
+* zero complexes, mapping cones and mapping cocones of maps between K-injective complexes are
+  K-injective ({forward}`CochainComplex.isKInjective_of_isZero`,
+  {forward}`CochainComplex.isKInjective_zero`, {forward}`CochainComplex.isKInjective_mappingCone`,
+  {forward}`CochainComplex.isKInjective_mappingCocone`);
 
-* a product of K-injective complexes is K-injective (`CochainComplex.isKInjective_of_isLimit_fan`);
-* in a degreewise split short exact sequence `0 → X₁ → X₂ → X₃ → 0` of cochain complexes with
-  `X₂` and `X₃` K-injective, the complex `X₁` is K-injective
-  (`CochainComplex.isKInjective_X₁_of_degreewiseSplit`).
+* a product of K-injective complexes is K-injective
+  ({forward}`CochainComplex.isKInjective_of_isLimit_fan`);
+* in a degreewise split short exact sequence $`0 \to X_1 \to X_2 \to X_3 \to 0` of cochain complexes
+  with $`X_2` and $`X_3` K-injective, the complex $`X_1` is K-injective
+  ({forward}`CochainComplex.isKInjective_X₁_of_degreewiseSplit`).
 
 The cone and degreewise split sequence statements hold because K-injective complexes form the
 right orthogonal of the acyclic complexes in the homotopy category, a triangulated subcategory,
@@ -46,12 +51,14 @@ coboundary criterion for K-injective targets.
 
 ## References
 
-* N. Spaltenstein, *Resolutions of unbounded complexes*, Compositio Math. 65 (1988), 121–154,
+* N. Spaltenstein, _Resolutions of unbounded complexes_, Compositio Math. 65 (1988), 121–154,
   Definition 1.1.
-* Stacks Project, *Derived Categories*, the section on K-injective complexes.
-* Joël Riou's `CochainComplex.IsKInjective`, `IsKInjective.eq_δ_of_cocycle`,
-  `HomComplex.homologyAddEquiv`, `CochainComplex.isKInjective_iff_rightOrthogonal`, and
-  `HomotopyCategory.mappingCone_triangleh_distinguished` in Mathlib.
+* Stacks Project, _Derived Categories_, the section on K-injective complexes.
+* Joël Riou's {name}`CochainComplex.IsKInjective`,
+  {name (full := CochainComplex.IsKInjective.eq_δ_of_cocycle)}`IsKInjective.eq_δ_of_cocycle`,
+  {name (full := CochainComplex.HomComplex.homologyAddEquiv)}`HomComplex.homologyAddEquiv`,
+  {name}`CochainComplex.isKInjective_iff_rightOrthogonal`, and
+  {name}`HomotopyCategory.mappingCone_triangleh_distinguished` in Mathlib.
 -/
 
 public section
@@ -92,7 +99,7 @@ instance isKInjective_mappingCocone {K L : CochainComplex C ℤ} (f : K ⟶ L)
   -- K-injectivity.
   inferInstanceAs ((mappingCone f)⟦(-1 : ℤ)⟧).IsKInjective
 
-/-- **Products of K-injective complexes are K-injective.** If `c` is a product of a family of
+/-- *Products of K-injective complexes are K-injective.* If {lean}`c` is a product of a family of
 K-injective cochain complexes, then its cone point is K-injective. -/
 theorem isKInjective_of_isLimit_fan {J : Type*}
     {X : J → CochainComplex C ℤ} {c : Fan X} (hc : IsLimit c) [∀ j, (X j).IsKInjective] :
@@ -124,9 +131,9 @@ theorem isKInjective_of_isLimit_fan {J : Type*}
       rw [← dNext_comp_right, ← prevD_comp_right, hfun]
       exact hj
 
-/-- **K-injectivity of the first term of a degreewise split sequence.** In a short complex
-`X₁ → X₂ → X₃` of cochain complexes that is split short exact in every degree, if `X₂` and `X₃`
-are K-injective, then so is `X₁`. -/
+/-- *K-injectivity of the first term of a degreewise split sequence.* In a short complex
+$`X_1 \to X_2 \to X_3` of cochain complexes that is split short exact in every degree, if $`X_2` and
+$`X_3` are K-injective, then so is $`X_1`. -/
 theorem isKInjective_X₁_of_degreewiseSplit (S : ShortComplex (CochainComplex C ℤ))
     (σ : ∀ n, (S.map (HomologicalComplex.eval C _ n)).Splitting)
     [S.X₂.IsKInjective] [S.X₃.IsKInjective] : S.X₁.IsKInjective := by
@@ -135,10 +142,11 @@ theorem isKInjective_X₁_of_degreewiseSplit (S : ShortComplex (CochainComplex C
     (trianglehOfDegreewiseSplit_distinguished S σ) (IsKInjective.rightOrthogonal S.X₂)
     (IsKInjective.rightOrthogonal S.X₃)
 
-/-- **Right adjoints with exact left adjoints preserve K-injectivity**: if `G : C ⥤ D` is right
-adjoint to a functor `L` preserving finite limits, then `G` applied termwise to a K-injective
-complex gives a K-injective complex. A morphism `K ⟶ G(I)` from an acyclic complex corresponds
-termwise to a morphism `L(K) ⟶ I`, and `L(K)` is acyclic because `L` is exact. -/
+/-- *Right adjoints with exact left adjoints preserve K-injectivity*: if {lean}`G : C ⥤ D` is right
+adjoint to a functor {lean}`L` preserving finite limits, then {lean}`G` applied termwise to a
+K-injective complex gives a K-injective complex. A morphism $`K \longrightarrow G(I)` from an
+acyclic complex corresponds termwise to a morphism $`L(K) \longrightarrow I`, and $`L(K)` is acyclic
+because {lean}`L` is exact. -/
 theorem isKInjective_map_of_adjunction {D : Type*} [Category* D] [Abelian D] {G : C ⥤ D}
     {L : D ⥤ C} (adj : L ⊣ G) [G.PreservesZeroMorphisms] [PreservesFiniteLimits L]
     (I : CochainComplex C ℤ) [I.IsKInjective] :
@@ -204,7 +212,7 @@ theorem isKInjective_iff_acyclic_homComplex :
 
 variable (R : Type w) [Ring R] [Linear R C]
 
-/-- The `R`-linear Hom complex from an acyclic complex to a K-injective complex is
+/-- The {lean}`R`-linear Hom complex from an acyclic complex to a K-injective complex is
 acyclic, without any commutativity assumption on the scalar ring. -/
 theorem acyclic_linearHomComplex_of_isKInjective [L.IsKInjective] (hK : K.Acyclic) :
     (CochainComplex.linearHomComplex R K L).Acyclic :=

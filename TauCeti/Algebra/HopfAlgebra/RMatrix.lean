@@ -7,22 +7,26 @@ module
 
 public import Mathlib.RingTheory.HopfAlgebra.Basic
 public import TauCeti.Algebra.Bialgebra.RMatrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The antipode formulas for R-matrices
 
-For an R-matrix `R` of a Hopf algebra `H` with antipode `S`, the antipode exchanges `R` and
-`R⁻¹` on each leg: `(S ⊗ id) R = R⁻¹` and `(id ⊗ S) R⁻¹ = R`. So `(S ⊗ S) R = R`.
+For an R-matrix $`R` of a Hopf algebra $`H` with antipode $`S`, the antipode exchanges $`R` and
+$`R^{-1}` on each leg: $`(S \otimes id) R = R^{-1}` and $`(id \otimes S) R^{-1} = R`. So
+$`(S \otimes S) R = R`.
 
 ## Main statements
 
-* `TauCeti.RMatrix.antipode_rTensor_R`: `(S ⊗ id) R = R⁻¹`.
-* `TauCeti.RMatrix.antipode_lTensor_R_inv`: `(id ⊗ S) R⁻¹ = R`.
-* `TauCeti.RMatrix.map_antipode_antipode_R`: `(S ⊗ S) R = R`.
+* {forward}`TauCeti.RMatrix.antipode_rTensor_R`: $`(S \otimes id) R = R^{-1}`.
+* {forward}`TauCeti.RMatrix.antipode_lTensor_R_inv`: $`(id \otimes S) R^{-1} = R`.
+* {forward}`TauCeti.RMatrix.map_antipode_antipode_R`: $`(S \otimes S) R = R`.
 
 ## References
 
-* C. Kassel, *Quantum Groups*, Graduate Texts in Mathematics 155, Springer, 1995, Chapter VIII.
+* C. Kassel, _Quantum Groups_, Graduate Texts in Mathematics 155, Springer, 1995, Chapter VIII.
 -/
 
 public noncomputable section
@@ -35,7 +39,7 @@ open _root_.Algebra.TensorProduct
 
 variable {k H : Type*} [CommSemiring k] [Semiring H] [HopfAlgebra k H]
 
-/-- The antipode formula `(S ⊗ id) R = R⁻¹` for an R-matrix of a Hopf algebra. -/
+/-- The antipode formula $`(S \otimes id) R = R^{-1}` for an R-matrix of a Hopf algebra. -/
 @[simp]
 theorem antipode_rTensor_R (r : RMatrix k H) :
     (HopfAlgebra.antipode k).rTensor H (r.R : H ⊗[k] H) = ↑r.R⁻¹ := by
@@ -61,7 +65,7 @@ theorem antipode_rTensor_R (r : RMatrix k H) :
   rw [hΔ, hm, projectRight_R, map_one] at h
   exact Units.eq_inv_of_mul_eq_one_right h.symm
 
-/-- The antipode formula `(id ⊗ S) R⁻¹ = R` for an R-matrix of a Hopf algebra. -/
+/-- The antipode formula $`(id \otimes S) R^{-1} = R` for an R-matrix of a Hopf algebra. -/
 @[simp]
 theorem antipode_lTensor_R_inv (r : RMatrix k H) :
     (HopfAlgebra.antipode k).lTensor H (↑r.R⁻¹ : H ⊗[k] H) = r.R := by
@@ -86,7 +90,7 @@ theorem antipode_lTensor_R_inv (r : RMatrix k H) :
   rw [hΔ, hm, projectLeft_R_inv, map_one] at h
   exact (Units.inv_mul_eq_one.1 h.symm).symm
 
-/-- The antipode formula `(S ⊗ S) R = R` for an R-matrix of a Hopf algebra. -/
+/-- The antipode formula $`(S \otimes S) R = R` for an R-matrix of a Hopf algebra. -/
 @[simp]
 theorem map_antipode_antipode_R (r : RMatrix k H) :
     TensorProduct.map (HopfAlgebra.antipode k) (HopfAlgebra.antipode k) (r.R : H ⊗[k] H) = r.R := by

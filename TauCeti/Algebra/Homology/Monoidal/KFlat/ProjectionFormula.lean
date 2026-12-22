@@ -10,25 +10,28 @@ public import TauCeti.Algebra.Homology.Monoidal.KFlat.Basic
 public import TauCeti.CategoryTheory.Monoidal.Closed.Functor
 import TauCeti.Algebra.Homology.HomologicalComplex.Basic
 import TauCeti.CategoryTheory.Monoidal.Closed.ProjectionFormula
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Preservation of K-flatness from a projection formula
 
-Let `G : C ⥤ D` preserve zero morphisms and let `L : D ⥤ C` be faithful, exact and additive
-between abelian monoidal categories with biadditive tensors. Assume both categories admit
-total tensor products for every pair of integer cochain complexes.
-If `L (G X ⊗ Y) ≅ X ⊗ L Y` naturally and `L` preserves the diagonal coproducts, then
-applying `G` degreewise preserves K-flat complexes.
+Let $`G \colon C \to D` preserve zero morphisms and let $`L \colon D \to C` be faithful, exact and
+additive between abelian monoidal categories with biadditive tensors. Assume both categories admit
+total tensor products for every pair of integer cochain complexes. If
+$`L(G(X) \otimes Y) \cong X \otimes L(Y)` naturally and $`L` preserves the diagonal coproducts, then
+applying $`G` degreewise preserves K-flat complexes.
 
-Exactness is expressed by `L.PreservesHomology`; preservation of finite limits and finite
-colimits by the additive functor `L` supplies this instance. A splitting `L ⋙ G ≅ 𝟭 D`
-supplies faithfulness of `L`. Neither an adjunction nor a monoidal structure on either functor is
-needed.
+Exactness is expressed by {name}`CategoryTheory.Functor.PreservesHomology` of $`L`; preservation of
+finite limits and finite colimits by the additive functor $`L` supplies this instance. A splitting
+$`G \circ L \cong \mathbf{1}_D` supplies faithfulness of $`L`. Neither an adjunction nor a monoidal
+structure on either functor is needed.
 
-When `L` is left adjoint to a lax monoidal functor `F` that preserves internal Hom, the projection
+When $`L` is left adjoint to a lax monoidal functor $`F` that preserves internal Hom, the projection
 formula and the preservation of coproducts are automatic
-(`CategoryTheory.Adjunction.isKFlat_mapHomologicalComplex_obj`). Restriction of module sheaves to
-an open subscheme, with extension by zero as left adjoint, is an example.
+({forward}`CategoryTheory.Adjunction.isKFlat_mapHomologicalComplex_obj`). Restriction of module
+sheaves to an open subscheme, with extension by zero as left adjoint, is an example.
 
 ## References
 
@@ -48,9 +51,9 @@ variable {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D]
   [∀ K E : CochainComplex D ℤ, HasTensor K E]
 
 /-- A zero-morphism-preserving functor preserves K-flat cochain complexes if it admits a
-projection formula with a faithful additive functor `L` preserving homology and the diagonal
+projection formula with a faithful additive functor {lean}`L` preserving homology and the diagonal
 coproducts. Both abelian categories must have biadditive tensors and total tensors for every
-pair of integer cochain complexes. Only `L` needs to preserve homology. -/
+pair of integer cochain complexes. Only {lean}`L` needs to preserve homology. -/
 theorem isKFlat_mapHomologicalComplex_obj_of_projectionFormula
     (G : C ⥤ D) (L : D ⥤ C) [G.PreservesZeroMorphisms] [L.Additive]
     [L.PreservesHomology] [L.Faithful]

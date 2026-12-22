@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Homology.SpectralSequence.Convergence.Basic
 public import TauCeti.CategoryTheory.Filtration.Finite
 
+set_option doc.verso true
+
 /-!
 # Weak convergence with finite abutment filtrations
 

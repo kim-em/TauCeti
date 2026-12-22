@@ -13,65 +13,74 @@ public import TauCeti.Algebra.Homology.SpectralSequence.Degeneration
 public import TauCeti.Algebra.Homology.SpectralSequence.NextPage
 public import TauCeti.Algebra.Homology.ShortComplex.ShortExact
 public import TauCeti.CategoryTheory.Filtration.Concentrated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The five-term exact sequence of a first-quadrant spectral sequence
 
-Let `E` be a cohomological spectral sequence starting on the page `2` whose page `2` vanishes
-unless `p ≥ 0` and `q ≥ 0`. If `E` converges weakly in degree `n` to a filtered object `H n`, with
-the cohomological bidegree assignment, the graded piece `gr^p H^n` is the object of a late enough
-page at `(p, n - p)` (`CategoryTheory.SpectralSequence.WeakConvergence.grIsoPageXOfFirstQuadrant`),
-so it vanishes unless `0 ≤ p ≤ n`
-(`CategoryTheory.SpectralSequence.WeakConvergence.isZero_gr_of_firstQuadrant`). With convergence,
-the filtration is `H^n = F^0 ⊇ ⋯ ⊇ F^{n+1} = 0`.
+Let $`E` be a cohomological spectral sequence starting on the page $`2` whose page $`2` vanishes
+unless $`p \ge 0` and $`q \ge 0`. If $`E` converges weakly in degree $`n` to a filtered object
+$`H(n)`, with the cohomological bidegree assignment, the graded piece $`gr^p H^n` is the object of a
+late enough page at $`(p, n - p)`
+({forward}`CategoryTheory.SpectralSequence.WeakConvergence.grIsoPageXOfFirstQuadrant`), so it
+vanishes unless $`0 \le p \le n`
+({forward}`CategoryTheory.SpectralSequence.WeakConvergence.isZero_gr_of_firstQuadrant`). With
+convergence, the filtration is $`H^n = F^0 \supseteq \cdots \supseteq F^{n+1} = 0`.
 
-In every degree `n`, no differential leaves the bottom row or enters the left column, so the
-limit page is a quotient of `E_2^{n,0}` and a subobject of `E_2^{0,n}`. This gives the edge
-morphisms `E_2^{n,0} ↠ E_∞^{n,0} ≅ F^n H^n ↪ H^n`
-(`CategoryTheory.SpectralSequence.Convergence.toAbutmentOfFirstQuadrant`) and
-`H^n ↠ H^n / F^1 H^n ≅ E_∞^{0,n} ↪ E_2^{0,n}`
-(`CategoryTheory.SpectralSequence.Convergence.fromAbutmentOfFirstQuadrant`), through the
-identifications `E_∞^{n,0} ≅ F^n H^n`
-(`CategoryTheory.SpectralSequence.Convergence.limitPageIsoStepOfFirstQuadrant`) and
-`H^n / F^1 H^n ≅ E_∞^{0,n}`
-(`CategoryTheory.SpectralSequence.Convergence.cokernelStepOneIsoLimitPageOfFirstQuadrant`).
+In every degree $`n`, no differential leaves the bottom row or enters the left column, so the
+limit page is a quotient of $`E_2^{n,0}` and a subobject of $`E_2^{0,n}`. This gives the edge
+morphisms $`E_2^{n,0} \twoheadrightarrow E_{\infty}^{n,0} \cong F^n H^n \hookrightarrow H^n`
+({forward}`CategoryTheory.SpectralSequence.Convergence.toAbutmentOfFirstQuadrant`) and
+$`H^n \twoheadrightarrow H^n / F^1 H^n \cong E_{\infty}^{0,n} \hookrightarrow E_2^{0,n}`
+({forward}`CategoryTheory.SpectralSequence.Convergence.fromAbutmentOfFirstQuadrant`), through the
+identifications $`E_{\infty}^{n,0} \cong F^n H^n`
+({forward}`CategoryTheory.SpectralSequence.Convergence.limitPageIsoStepOfFirstQuadrant`) and
+$`H^n / F^1 H^n \cong E_{\infty}^{0,n}`
+({forward}`CategoryTheory.SpectralSequence.Convergence.cokernelStepOneIsoLimitPageOfFirstQuadrant`).
 
-In low degrees only the page `2` matters. The position `(1, 0)` stabilises from the page `2`, so
-`E_2^{1,0} ≅ F^1 H^1`; the position `(0, 1)` stabilises from the page `3`, and `E_3^{0,1}` is the
-kernel of `d_2 : E_2^{0,1} ⟶ E_2^{2,0}`, so `H^1 / F^1 H^1 ≅ E_3^{0,1} ↪ E_2^{0,1}`; and the
-position `(2, 0)` stabilises from the page `3`, where `E_3^{2,0}` is the cokernel of the same
-`d_2`, so `E_2^{2,0} ↠ E_3^{2,0} ≅ F^2 H^2 ↪ H^2`. Splicing these gives the five-term exact
-sequence `0 ⟶ E_2^{1,0} ⟶ H^1 ⟶ E_2^{0,1} ⟶ E_2^{2,0} ⟶ H^2`
-(`CategoryTheory.SpectralSequence.Convergence.fiveTerm_exact` and
-`CategoryTheory.SpectralSequence.Convergence.mono_fiveTermToAbutmentOne`). Its edge maps are
-the edge morphisms above, taken in degrees `1` and `2`
-(`Convergence.toAbutmentOfFirstQuadrant_eq_fiveTermToAbutmentOne`,
-`Convergence.toAbutmentOfFirstQuadrant_eq_fiveTermToAbutmentTwo`,
-`Convergence.fromAbutmentOfFirstQuadrant_eq_fiveTermFromAbutmentOne`).
+In low degrees only the page $`2` matters. The position $`(1, 0)` stabilises from the page $`2`, so
+$`E_2^{1,0} \cong F^1 H^1`; the position $`(0, 1)` stabilises from the page $`3`, and $`E_3^{0,1}`
+is the kernel of $`d_2 : E_2^{0,1} \longrightarrow E_2^{2,0}`, so
+$`H^1 / F^1 H^1 \cong E_3^{0,1} \hookrightarrow E_2^{0,1}`; and the position $`(2, 0)` stabilises
+from the page $`3`, where $`E_3^{2,0}` is the cokernel of the same $`d_2`, so
+$`E_2^{2,0} \twoheadrightarrow E_3^{2,0} \cong F^2 H^2 \hookrightarrow H^2`. Splicing these gives
+the five-term exact sequence
+$`0 \longrightarrow E_2^{1,0} \longrightarrow H^1 \longrightarrow E_2^{0,1} \longrightarrow E_2^{2,0} \longrightarrow H^2`
+({forward}`CategoryTheory.SpectralSequence.Convergence.fiveTerm_exact` and
+{forward}`CategoryTheory.SpectralSequence.Convergence.mono_fiveTermToAbutmentOne`). Its edge maps
+are the edge morphisms above, taken in degrees $`1` and $`2`
+({forward (full := CategoryTheory.SpectralSequence.Convergence.toAbutmentOfFirstQuadrant_eq_fiveTermToAbutmentOne)}`Convergence.toAbutmentOfFirstQuadrant_eq_fiveTermToAbutmentOne`,
+{forward (full := CategoryTheory.SpectralSequence.Convergence.toAbutmentOfFirstQuadrant_eq_fiveTermToAbutmentTwo)}`Convergence.toAbutmentOfFirstQuadrant_eq_fiveTermToAbutmentTwo`,
+{forward (full := CategoryTheory.SpectralSequence.Convergence.fromAbutmentOfFirstQuadrant_eq_fiveTermFromAbutmentOne)}`Convergence.fromAbutmentOfFirstQuadrant_eq_fiveTermFromAbutmentOne`).
 
 ## Main declarations
 
-* `CategoryTheory.SpectralSequence.WeakConvergence.grIsoPageXOfFirstQuadrant`: `gr^p H^n` is the
-  object at `(p, n - p)` of every page `s > max p (n - p + 1)`.
-* `CategoryTheory.SpectralSequence.Convergence.step_zero_eq_top_of_firstQuadrant`,
-  `CategoryTheory.SpectralSequence.Convergence.step_add_one_eq_bot_of_firstQuadrant`: the abutment
-  filtration in degree `n` is `H^n = F^0 ⊇ F^{n+1} = 0`.
-* `CategoryTheory.SpectralSequence.Convergence.toAbutmentOfFirstQuadrant`,
-  `CategoryTheory.SpectralSequence.Convergence.fromAbutmentOfFirstQuadrant`: the edge morphisms
-  `E_2^{n,0} ⟶ H^n` with image `F^n H^n` and `H^n ⟶ E_2^{0,n}` with kernel `F^1 H^n`, in every
-  degree `n`; in degrees `1` and `2` they are the five-term edge maps below.
-* `CategoryTheory.SpectralSequence.Convergence.fiveTermToAbutmentOne`,
-  `CategoryTheory.SpectralSequence.Convergence.fiveTermFromAbutmentOne` and
-  `CategoryTheory.SpectralSequence.Convergence.fiveTermToAbutmentTwo`: the edge maps
-  `E_2^{1,0} ≅ F^1 H^1 ↪ H^1`, `H^1 ↠ H^1 / F^1 H^1 ≅ E_3^{0,1} ↪ E_2^{0,1}` and
-  `E_2^{2,0} ↠ E_3^{2,0} ≅ F^2 H^2 ↪ H^2`.
-* `CategoryTheory.SpectralSequence.Convergence.fiveTerm_exact`: the exact sequence
-  `E_2^{1,0} ⟶ H^1 ⟶ E_2^{0,1} ⟶ E_2^{2,0} ⟶ H^2`, whose first map is a monomorphism.
+* {forward}`CategoryTheory.SpectralSequence.WeakConvergence.grIsoPageXOfFirstQuadrant`: $`gr^p H^n`
+  is the object at $`(p, n - p)` of every page {forward_lean}`s > max p (n - p + 1)`.
+* {forward}`CategoryTheory.SpectralSequence.Convergence.step_zero_eq_top_of_firstQuadrant`,
+  {forward}`CategoryTheory.SpectralSequence.Convergence.step_add_one_eq_bot_of_firstQuadrant`: the
+  abutment filtration in degree $`n` is $`H^n = F^0 \supseteq F^{n+1} = 0`.
+* {forward}`CategoryTheory.SpectralSequence.Convergence.toAbutmentOfFirstQuadrant`,
+  {forward}`CategoryTheory.SpectralSequence.Convergence.fromAbutmentOfFirstQuadrant`: the edge
+  morphisms $`E_2^{n,0} \longrightarrow H^n` with image $`F^n H^n` and
+  $`H^n \longrightarrow E_2^{0,n}` with kernel $`F^1 H^n`, in every degree $`n`; in degrees $`1` and
+  $`2` they are the five-term edge maps below.
+* {forward}`CategoryTheory.SpectralSequence.Convergence.fiveTermToAbutmentOne`,
+  {forward}`CategoryTheory.SpectralSequence.Convergence.fiveTermFromAbutmentOne` and
+  {forward}`CategoryTheory.SpectralSequence.Convergence.fiveTermToAbutmentTwo`: the edge maps
+  $`E_2^{1,0} \cong F^1 H^1 \hookrightarrow H^1`,
+  $`H^1 \twoheadrightarrow H^1 / F^1 H^1 \cong E_3^{0,1} \hookrightarrow E_2^{0,1}` and
+  $`E_2^{2,0} \twoheadrightarrow E_3^{2,0} \cong F^2 H^2 \hookrightarrow H^2`.
+* {forward}`CategoryTheory.SpectralSequence.Convergence.fiveTerm_exact`: the exact sequence
+  $`E_2^{1,0} \longrightarrow H^1 \longrightarrow E_2^{0,1} \longrightarrow E_2^{2,0} \longrightarrow H^2`,
+  whose first map is a monomorphism.
 
 ## References
 
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge University Press, 1994, §5.2.
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge University Press, 2001,
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge University Press, 1994, §5.2.
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge University Press, 2001,
   Chapter 2.
 -/
 
@@ -97,9 +106,11 @@ variable (V : E.WeakConvergence (TauCeti.BidegreeAssignment.cohomological 2) I H
 
 include V hn
 
-/-- In a first-quadrant spectral sequence converging weakly in degree `n`, the graded piece
-`gr^p H^n` is the object at `pq = (p, n - p)` of every page `s > max p (n - p + 1)`, from which
-the spectral sequence stabilises at `pq` (`stabilisesAt_of_firstQuadrant`). -/
+/-- In a first-quadrant spectral sequence converging weakly in degree {lean}`n`, the graded piece
+$`gr^p H^n` is the object at {lean}`pq` $`= (p, n - p)` of every page
+{forward_lean}`s > max p (n - p + 1)`, from which the spectral sequence stabilises at {lean}`pq`
+({name}`stabilisesAt_of_firstQuadrant`).
+-/
 noncomputable def grIsoPageXOfFirstQuadrant (pq : ℤ × ℤ) (hpq : pq.1 + pq.2 = n) (s : ℤ)
     (hs : 2 ≤ s) (hps : max pq.1 (pq.2 + 1) < s) :
     (FilteredObject.gr pq.1).obj (H n) ≅ (E.page s hs).X pq :=
@@ -108,8 +119,8 @@ noncomputable def grIsoPageXOfFirstQuadrant (pq : ℤ × ℤ) (hpq : pq.1 + pq.2
     V.grIsoPageXOfStabilisesAt pq (by rwa [TauCeti.BidegreeAssignment.cohomological_deg, hpq])
       s hs (E.stabilisesAt_of_firstQuadrant hE pq s hs hps)
 
-/-- `grIsoPageXOfFirstQuadrant` is `WeakConvergence.grIsoPageXOfStabilisesAt` after identifying
-`H n` with `H (p + (n - p))`. -/
+/-- {name}`grIsoPageXOfFirstQuadrant` is {name}`WeakConvergence.grIsoPageXOfStabilisesAt` after
+identifying {lean}`H n` with $`H(p + (n - p))`. -/
 theorem grIsoPageXOfFirstQuadrant_def (pq : ℤ × ℤ) (hpq : pq.1 + pq.2 = n) (s : ℤ)
     (hs : 2 ≤ s) (hps : max pq.1 (pq.2 + 1) < s) :
     V.grIsoPageXOfFirstQuadrant hE hn pq hpq s hs hps =
@@ -120,8 +131,8 @@ theorem grIsoPageXOfFirstQuadrant_def (pq : ℤ × ℤ) (hpq : pq.1 + pq.2 = n) 
           s hs (E.stabilisesAt_of_firstQuadrant hE pq s hs hps) :=
   (rfl)
 
-/-- In a first-quadrant spectral sequence converging weakly in degree `n`, the graded piece
-`gr^p H^n` vanishes unless `0 ≤ p ≤ n`. -/
+/-- In a first-quadrant spectral sequence converging weakly in degree {lean}`n`, the graded piece
+$`gr^p H^n` vanishes unless $`0 \le p \le n`. -/
 lemma isZero_gr_of_firstQuadrant (p : ℤ) (hp : p < 0 ∨ n < p) :
     IsZero ((FilteredObject.gr p).obj (H n)) :=
   (E.isZero_page_X_of_le le_rfl (hE (p, n - p) (by simp only; lia))
@@ -141,13 +152,13 @@ variable {n : ℤ} (hn : n ∈ I)
 
 include V hn
 
-/-- In a first-quadrant spectral sequence converging in degree `n`, the step `F^0 H^n` is the whole
-abutment. -/
+/-- In a first-quadrant spectral sequence converging in degree {lean}`n`, the step $`F^0 H^n` is the
+whole abutment. -/
 lemma step_zero_eq_top_of_firstQuadrant : (H n).step (op 0) = ⊤ :=
   (V.isExhaustive _ hn).step_eq_top_of_forall_isZero_gr fun p hp ↦
     V.toWeakConvergence.isZero_gr_of_firstQuadrant hE hn p (Or.inl hp)
 
-/-- In a first-quadrant spectral sequence converging in degree `n`, the step `F^{n+1} H^n` is
+/-- In a first-quadrant spectral sequence converging in degree {lean}`n`, the step $`F^{n+1} H^n` is
 zero. -/
 lemma step_add_one_eq_bot_of_firstQuadrant : (H n).step (op (n + 1)) = ⊥ :=
   (V.isSeparated _ hn).step_eq_bot_of_forall_isZero_gr fun p hp ↦
@@ -161,16 +172,16 @@ variable (h₁ : 1 ∈ I)
 
 include V h₁
 
-/-- The identification `E_2^{1,0} ≅ F^1 H^1` in a first-quadrant spectral sequence converging in
-degree `1`: the position `(1, 0)` stabilises from the page `2`, and `F^2 H^1 = 0`. -/
+/-- The identification $`E_2^{1,0} \cong F^1 H^1` in a first-quadrant spectral sequence converging
+in degree $`1`: the position $`(1, 0)` stabilises from the page $`2`, and $`F^2 H^1 = 0`. -/
 noncomputable def pageTwoIsoStepOne :
     (E.page 2 le_rfl).X (1, 0) ≅ (H 1).filtration.obj (op 1) :=
   (V.grIsoPageXOfFirstQuadrant hE h₁ (1, 0) (by norm_num) 2 le_rfl
       (max_lt (by norm_num) (by norm_num))).symm ≪≫
     (H 1).grIsoOfStepEqBot 1 (V.step_add_one_eq_bot_of_firstQuadrant hE h₁)
 
-/-- `pageTwoIsoStepOne` is the inverse of `WeakConvergence.grIsoPageXOfFirstQuadrant` at `(1, 0)`
-followed by `FilteredObject.grIsoOfStepEqBot`. -/
+/-- {name}`pageTwoIsoStepOne` is the inverse of {name}`WeakConvergence.grIsoPageXOfFirstQuadrant` at
+$`(1, 0)` followed by {name}`FilteredObject.grIsoOfStepEqBot`. -/
 theorem pageTwoIsoStepOne_def :
     V.pageTwoIsoStepOne hE h₁ =
       (V.grIsoPageXOfFirstQuadrant hE h₁ (1, 0) (by norm_num) 2 le_rfl
@@ -178,17 +189,17 @@ theorem pageTwoIsoStepOne_def :
         (H 1).grIsoOfStepEqBot 1 (V.step_add_one_eq_bot_of_firstQuadrant hE h₁) :=
   (rfl)
 
-/-- The identification `H^1 / F^1 H^1 ≅ E_3^{0,1}` in a first-quadrant spectral sequence
-converging in degree `1`: `F^0 H^1 = H^1`, and the position `(0, 1)` stabilises from the
-page `3`. -/
+/-- The identification $`H^1 / F^1 H^1 \cong E_3^{0,1}` in a first-quadrant spectral sequence
+converging in degree $`1`: $`F^0 H^1 = H^1`, and the position $`(0, 1)` stabilises from the
+page $`3`. -/
 noncomputable def cokernelStepOneIsoPageThree :
     cokernel ((H 1).stepι (op 1)) ≅ (E.page 3).X (0, 1) :=
   ((H 1).grIsoOfStepEqTop 0 (V.step_zero_eq_top_of_firstQuadrant hE h₁)).symm ≪≫
     V.grIsoPageXOfFirstQuadrant hE h₁ (0, 1) (by norm_num) 3 (by norm_num)
       (max_lt (by norm_num) (by norm_num))
 
-/-- `cokernelStepOneIsoPageThree` is the inverse of `FilteredObject.grIsoOfStepEqTop` followed by
-`WeakConvergence.grIsoPageXOfFirstQuadrant` at `(0, 1)`. -/
+/-- {name}`cokernelStepOneIsoPageThree` is the inverse of {name}`FilteredObject.grIsoOfStepEqTop`
+followed by {name}`WeakConvergence.grIsoPageXOfFirstQuadrant` at $`(0, 1)`. -/
 theorem cokernelStepOneIsoPageThree_def :
     V.cokernelStepOneIsoPageThree hE h₁ =
       ((H 1).grIsoOfStepEqTop 0 (V.step_zero_eq_top_of_firstQuadrant hE h₁)).symm ≪≫
@@ -196,12 +207,13 @@ theorem cokernelStepOneIsoPageThree_def :
           (max_lt (by norm_num) (by norm_num)) :=
   (rfl)
 
-/-- **The edge map `E_2^{1,0} ⟶ H^1`.** In a first-quadrant spectral sequence converging in
-degree `1`, the composite `E_2^{1,0} ≅ F^1 H^1 ↪ H^1`. -/
+/-- *The edge map $`E_2^{1,0} \longrightarrow H^1`.* In a first-quadrant spectral sequence
+converging in degree $`1`, the composite $`E_2^{1,0} \cong F^1 H^1 \hookrightarrow H^1`. -/
 noncomputable def fiveTermToAbutmentOne : (E.page 2 le_rfl).X (1, 0) ⟶ (H 1).X :=
   (V.pageTwoIsoStepOne hE h₁).hom ≫ (H 1).stepι (op 1)
 
-/-- `fiveTermToAbutmentOne` is `pageTwoIsoStepOne` followed by the inclusion of `F^1 H^1`. -/
+/-- {name}`fiveTermToAbutmentOne` is {name}`pageTwoIsoStepOne` followed by the inclusion of
+$`F^1 H^1`. -/
 theorem fiveTermToAbutmentOne_def :
     V.fiveTermToAbutmentOne hE h₁ = (V.pageTwoIsoStepOne hE h₁).hom ≫ (H 1).stepι (op 1) :=
   (rfl)
@@ -210,16 +222,18 @@ instance mono_fiveTermToAbutmentOne : Mono (V.fiveTermToAbutmentOne hE h₁) := 
   rw [fiveTermToAbutmentOne_def]
   infer_instance
 
-/-- **The edge map `H^1 ⟶ E_2^{0,1}`.** In a first-quadrant spectral sequence converging in
-degree `1`, the composite `H^1 ↠ H^1 / F^1 H^1 ≅ E_3^{0,1} ↪ E_2^{0,1}`. -/
+/-- *The edge map $`H^1 \longrightarrow E_2^{0,1}`.* In a first-quadrant spectral sequence
+converging in degree $`1`, the composite
+$`H^1 \twoheadrightarrow H^1 / F^1 H^1 \cong E_3^{0,1} \hookrightarrow E_2^{0,1}`. -/
 noncomputable def fiveTermFromAbutmentOne : (H 1).X ⟶ (E.page 2 le_rfl).X (0, 1) :=
   cokernel.π ((H 1).stepι (op 1)) ≫ (V.cokernelStepOneIsoPageThree hE h₁).hom ≫
     E.nextPageXToPageX 2 3 (by lia) le_rfl (pq₀ := (-2, 2)) (pq := (0, 1))
       (ComplexShape.prev_eq' _ (ComplexShape.up'_rel_two (by lia) (by lia)))
       ((hE (-2, 2) (Or.inl (by norm_num))).eq_of_src _ _)
 
-/-- `fiveTermFromAbutmentOne` is the projection onto `H^1 / F^1 H^1` followed by
-`cokernelStepOneIsoPageThree` and `nextPageXToPageX` from the page `3` to the page `2`. -/
+/-- {name}`fiveTermFromAbutmentOne` is the projection onto $`H^1 / F^1 H^1` followed by
+{name}`cokernelStepOneIsoPageThree` and {name}`nextPageXToPageX` from the page $`3` to the page
+$`2`. -/
 theorem fiveTermFromAbutmentOne_def :
     V.fiveTermFromAbutmentOne hE h₁ =
       cokernel.π ((H 1).stepι (op 1)) ≫ (V.cokernelStepOneIsoPageThree hE h₁).hom ≫
@@ -228,14 +242,14 @@ theorem fiveTermFromAbutmentOne_def :
           ((hE (-2, 2) (Or.inl (by norm_num))).eq_of_src _ _) :=
   (rfl)
 
-/-- `fiveTermToAbutmentOne` followed by `fiveTermFromAbutmentOne` is zero. -/
+/-- {name}`fiveTermToAbutmentOne` followed by {name}`fiveTermFromAbutmentOne` is zero. -/
 @[reassoc (attr := simp)]
 lemma fiveTermToAbutmentOne_fiveTermFromAbutmentOne :
     V.fiveTermToAbutmentOne hE h₁ ≫ V.fiveTermFromAbutmentOne hE h₁ = 0 := by
   simp [fiveTermToAbutmentOne_def, fiveTermFromAbutmentOne_def]
 
-/-- `fiveTermFromAbutmentOne`, followed by a differential of the page `2` leaving `(0, 1)`, is
-zero. -/
+/-- {name}`fiveTermFromAbutmentOne`, followed by a differential of the page $`2` leaving $`(0, 1)`,
+is zero. -/
 @[reassoc (attr := simp)]
 lemma fiveTermFromAbutmentOne_d (pq : ℤ × ℤ) :
     V.fiveTermFromAbutmentOne hE h₁ ≫ (E.page 2 le_rfl).d (0, 1) pq = 0 := by
@@ -249,16 +263,16 @@ variable (h₂ : 2 ∈ I)
 
 include V h₂
 
-/-- The identification `E_3^{2,0} ≅ F^2 H^2` in a first-quadrant spectral sequence converging in
-degree `2`: the position `(2, 0)` stabilises from the page `3`, and `F^3 H^2 = 0`. -/
+/-- The identification $`E_3^{2,0} \cong F^2 H^2` in a first-quadrant spectral sequence converging
+in degree $`2`: the position $`(2, 0)` stabilises from the page $`3`, and $`F^3 H^2 = 0`. -/
 noncomputable def pageThreeIsoStepTwo :
     (E.page 3).X (2, 0) ≅ (H 2).filtration.obj (op 2) :=
   (V.grIsoPageXOfFirstQuadrant hE h₂ (2, 0) (by norm_num) 3 (by norm_num)
       (max_lt (by norm_num) (by norm_num))).symm ≪≫
     (H 2).grIsoOfStepEqBot 2 (V.step_add_one_eq_bot_of_firstQuadrant hE h₂)
 
-/-- `pageThreeIsoStepTwo` is the inverse of `WeakConvergence.grIsoPageXOfFirstQuadrant` at
-`(2, 0)` followed by `FilteredObject.grIsoOfStepEqBot`. -/
+/-- {name}`pageThreeIsoStepTwo` is the inverse of {name}`WeakConvergence.grIsoPageXOfFirstQuadrant`
+at $`(2, 0)` followed by {name}`FilteredObject.grIsoOfStepEqBot`. -/
 theorem pageThreeIsoStepTwo_def :
     V.pageThreeIsoStepTwo hE h₂ =
       (V.grIsoPageXOfFirstQuadrant hE h₂ (2, 0) (by norm_num) 3 (by norm_num)
@@ -266,16 +280,17 @@ theorem pageThreeIsoStepTwo_def :
         (H 2).grIsoOfStepEqBot 2 (V.step_add_one_eq_bot_of_firstQuadrant hE h₂) :=
   (rfl)
 
-/-- **The edge map `E_2^{2,0} ⟶ H^2`.** In a first-quadrant spectral sequence converging in
-degree `2`, the composite `E_2^{2,0} ↠ E_3^{2,0} ≅ F^2 H^2 ↪ H^2`. -/
+/-- *The edge map $`E_2^{2,0} \longrightarrow H^2`.* In a first-quadrant spectral sequence
+converging in degree $`2`, the composite
+$`E_2^{2,0} \twoheadrightarrow E_3^{2,0} \cong F^2 H^2 \hookrightarrow H^2`. -/
 noncomputable def fiveTermToAbutmentTwo : (E.page 2 le_rfl).X (2, 0) ⟶ (H 2).X :=
   E.pageXToNextPageX 2 3 (by lia) le_rfl (pq := (2, 0)) (pq' := (4, -1))
       (ComplexShape.next_eq' _ (ComplexShape.up'_rel_two (by lia) (by lia)))
       ((hE (4, -1) (Or.inr (by norm_num))).eq_of_tgt _ _) ≫
     (V.pageThreeIsoStepTwo hE h₂).hom ≫ (H 2).stepι (op 2)
 
-/-- `fiveTermToAbutmentTwo` is `pageXToNextPageX` from the page `2` to the page `3`, followed by
-`pageThreeIsoStepTwo` and the inclusion of `F^2 H^2`. -/
+/-- {name}`fiveTermToAbutmentTwo` is {name}`pageXToNextPageX` from the page $`2` to the page $`3`,
+followed by {name}`pageThreeIsoStepTwo` and the inclusion of $`F^2 H^2`. -/
 theorem fiveTermToAbutmentTwo_def :
     V.fiveTermToAbutmentTwo hE h₂ =
       E.pageXToNextPageX 2 3 (by lia) le_rfl (pq := (2, 0)) (pq' := (4, -1))
@@ -284,8 +299,8 @@ theorem fiveTermToAbutmentTwo_def :
         (V.pageThreeIsoStepTwo hE h₂).hom ≫ (H 2).stepι (op 2) :=
   (rfl)
 
-/-- A differential of the page `2` arriving at `(2, 0)`, followed by `fiveTermToAbutmentTwo`, is
-zero. -/
+/-- A differential of the page $`2` arriving at $`(2, 0)`, followed by
+{name}`fiveTermToAbutmentTwo`, is zero. -/
 @[reassoc (attr := simp)]
 lemma d_fiveTermToAbutmentTwo (pq : ℤ × ℤ) :
     (E.page 2 le_rfl).d pq (2, 0) ≫ V.fiveTermToAbutmentTwo hE h₂ = 0 := by
@@ -299,9 +314,9 @@ variable {n : ℤ} (hn : n ∈ I)
 
 include V hn
 
-/-- The identification `E_∞^{n,0} ≅ F^n H^n` in a first-quadrant spectral sequence converging in
-degree `n`: the comparison isomorphism `E_∞^{n,0} ≅ gr^n H^n` of the convergence, and
-`F^{n+1} H^n = 0`. -/
+/-- The identification $`E_{\infty}^{n,0} \cong F^n H^n` in a first-quadrant spectral sequence
+converging in degree {lean}`n`: the comparison isomorphism $`E_{\infty}^{n,0} \cong gr^n H^n` of the
+convergence, and $`F^{n+1} H^n = 0`. -/
 noncomputable def limitPageIsoStepOfFirstQuadrant :
     letI := V.hasLimitPageAt (n, 0) (by simpa using hn)
     E.limitPage (n, 0) ≅ (H n).filtration.obj (op n) :=
@@ -309,8 +324,8 @@ noncomputable def limitPageIsoStepOfFirstQuadrant :
   V.comparison (n, 0) (by simpa using hn) ≪≫ (FilteredObject.gr n).mapIso (eqToIso (by simp)) ≪≫
     (H n).grIsoOfStepEqBot n (V.step_add_one_eq_bot_of_firstQuadrant hE hn)
 
-/-- `limitPageIsoStepOfFirstQuadrant` is the comparison isomorphism of the convergence, followed by
-`FilteredObject.grIsoOfStepEqBot`. -/
+/-- {name}`limitPageIsoStepOfFirstQuadrant` is the comparison isomorphism of the convergence,
+followed by {name}`FilteredObject.grIsoOfStepEqBot`. -/
 theorem limitPageIsoStepOfFirstQuadrant_def :
     letI := V.hasLimitPageAt (n, 0) (by simpa using hn)
     V.limitPageIsoStepOfFirstQuadrant hE hn =
@@ -319,16 +334,17 @@ theorem limitPageIsoStepOfFirstQuadrant_def :
         (H n).grIsoOfStepEqBot n (V.step_add_one_eq_bot_of_firstQuadrant hE hn) :=
   (rfl)
 
-/-- **The edge map from the bottom row.** In a first-quadrant spectral sequence converging in
-degree `n`, the composite `E_2^{n,0} ↠ E_∞^{n,0} ≅ F^n H^n ↪ H^n`: no differential leaves
-`(n, 0)` (`pageXToLimitPage`), and `limitPageIsoStepOfFirstQuadrant`. -/
+/-- *The edge map from the bottom row.* In a first-quadrant spectral sequence converging in degree
+{lean}`n`, the composite
+$`E_2^{n,0} \twoheadrightarrow E_{\infty}^{n,0} \cong F^n H^n \hookrightarrow H^n`: no differential
+leaves $`(n, 0)` ({name}`pageXToLimitPage`), and {name}`limitPageIsoStepOfFirstQuadrant`. -/
 noncomputable def toAbutmentOfFirstQuadrant : (E.page 2 le_rfl).X (n, 0) ⟶ (H n).X :=
   letI := V.hasLimitPageAt (n, 0) (by simpa using hn)
   E.pageXToLimitPage (n, 0) (fun r hr ↦ E.page_dFrom_eq_zero_of_firstQuadrant hE n r hr) ≫
     (V.limitPageIsoStepOfFirstQuadrant hE hn).hom ≫ (H n).stepι (op n)
 
-/-- `toAbutmentOfFirstQuadrant` is `pageXToLimitPage`, followed by
-`limitPageIsoStepOfFirstQuadrant` and the inclusion of `F^n H^n`. -/
+/-- {name}`toAbutmentOfFirstQuadrant` is {name}`pageXToLimitPage`, followed by
+{name}`limitPageIsoStepOfFirstQuadrant` and the inclusion of $`F^n H^n`. -/
 theorem toAbutmentOfFirstQuadrant_def :
     letI := V.hasLimitPageAt (n, 0) (by simpa using hn)
     V.toAbutmentOfFirstQuadrant hE hn =
@@ -336,22 +352,22 @@ theorem toAbutmentOfFirstQuadrant_def :
         (V.limitPageIsoStepOfFirstQuadrant hE hn).hom ≫ (H n).stepι (op n) :=
   (rfl)
 
-/-- `toAbutmentOfFirstQuadrant` lands in `F^n H^n`: followed by the projection onto
-`H^n / F^n H^n`, it is zero. -/
+/-- {name}`toAbutmentOfFirstQuadrant` lands in $`F^n H^n`: followed by the projection onto
+$`H^n / F^n H^n`, it is zero. -/
 @[reassoc (attr := simp)]
 lemma toAbutmentOfFirstQuadrant_cokernel_π :
     V.toAbutmentOfFirstQuadrant hE hn ≫ cokernel.π ((H n).stepι (op n)) = 0 := by
   simp [toAbutmentOfFirstQuadrant_def]
 
-/-- A differential of the page `2` arriving at `(n, 0)`, followed by `toAbutmentOfFirstQuadrant`,
-is zero. -/
+/-- A differential of the page $`2` arriving at $`(n, 0)`, followed by
+{name}`toAbutmentOfFirstQuadrant`, is zero. -/
 @[reassoc (attr := simp)]
 lemma d_toAbutmentOfFirstQuadrant (pq : ℤ × ℤ) :
     (E.page 2 le_rfl).d pq (n, 0) ≫ V.toAbutmentOfFirstQuadrant hE hn = 0 := by
   simp [toAbutmentOfFirstQuadrant_def]
 
-/-- The image of `toAbutmentOfFirstQuadrant` is `F^n H^n`: the sequence
-`E_2^{n,0} ⟶ H^n ⟶ H^n / F^n H^n` is exact. -/
+/-- The image of {name}`toAbutmentOfFirstQuadrant` is $`F^n H^n`: the sequence
+$`E_2^{n,0} \longrightarrow H^n \longrightarrow H^n / F^n H^n` is exact. -/
 theorem exact_toAbutmentOfFirstQuadrant :
     (ShortComplex.mk (V.toAbutmentOfFirstQuadrant hE hn) (cokernel.π ((H n).stepι (op n)))
       (V.toAbutmentOfFirstQuadrant_cokernel_π hE hn)).Exact :=
@@ -362,9 +378,9 @@ theorem exact_toAbutmentOfFirstQuadrant :
     ((V.toAbutmentOfFirstQuadrant_def hE hn).trans (Category.assoc _ _ _).symm)
     (Category.comp_id _).symm _ (ShortComplex.cokernelSequence_exact _)
 
-/-- The identification `H^n / F^1 H^n ≅ E_∞^{0,n}` in a first-quadrant spectral sequence
-converging in degree `n`: `F^0 H^n = H^n`, and the comparison isomorphism `E_∞^{0,n} ≅ gr^0 H^n`
-of the convergence. -/
+/-- The identification $`H^n / F^1 H^n \cong E_{\infty}^{0,n}` in a first-quadrant spectral sequence
+converging in degree {lean}`n`: $`F^0 H^n = H^n`, and the comparison isomorphism
+$`E_{\infty}^{0,n} \cong gr^0 H^n` of the convergence. -/
 noncomputable def cokernelStepOneIsoLimitPageOfFirstQuadrant :
     letI := V.hasLimitPageAt (0, n) (by simpa using hn)
     cokernel ((H n).stepι (op 1)) ≅ E.limitPage (0, n) :=
@@ -373,9 +389,9 @@ noncomputable def cokernelStepOneIsoLimitPageOfFirstQuadrant :
     (FilteredObject.gr 0).mapIso (eqToIso (by simp)) ≪≫
     (V.comparison (0, n) (by simpa using hn)).symm
 
-/-- `cokernelStepOneIsoLimitPageOfFirstQuadrant` is the inverse of
-`FilteredObject.grIsoOfStepEqTop`, followed by the inverse of the comparison isomorphism of the
-convergence. -/
+/-- {name}`cokernelStepOneIsoLimitPageOfFirstQuadrant` is the inverse of
+{name}`FilteredObject.grIsoOfStepEqTop`, followed by the inverse of the comparison isomorphism of
+the convergence. -/
 theorem cokernelStepOneIsoLimitPageOfFirstQuadrant_def :
     letI := V.hasLimitPageAt (0, n) (by simpa using hn)
     V.cokernelStepOneIsoLimitPageOfFirstQuadrant hE hn =
@@ -384,17 +400,18 @@ theorem cokernelStepOneIsoLimitPageOfFirstQuadrant_def :
         (V.comparison (0, n) (by simpa using hn)).symm :=
   (rfl)
 
-/-- **The edge map to the left column.** In a first-quadrant spectral sequence converging in
-degree `n`, the composite `H^n ↠ H^n / F^1 H^n ≅ E_∞^{0,n} ↪ E_2^{0,n}`:
-`cokernelStepOneIsoLimitPageOfFirstQuadrant`, and no differential enters `(0, n)`
-(`limitPageToPageX`). -/
+/-- *The edge map to the left column.* In a first-quadrant spectral sequence converging in degree
+{lean}`n`, the composite
+$`H^n \twoheadrightarrow H^n / F^1 H^n \cong E_{\infty}^{0,n} \hookrightarrow E_2^{0,n}`:
+{name}`cokernelStepOneIsoLimitPageOfFirstQuadrant`, and no differential enters $`(0, n)`
+({name}`limitPageToPageX`). -/
 noncomputable def fromAbutmentOfFirstQuadrant : (H n).X ⟶ (E.page 2 le_rfl).X (0, n) :=
   letI := V.hasLimitPageAt (0, n) (by simpa using hn)
   cokernel.π ((H n).stepι (op 1)) ≫ (V.cokernelStepOneIsoLimitPageOfFirstQuadrant hE hn).hom ≫
     E.limitPageToPageX (0, n) (fun r hr ↦ E.page_dTo_eq_zero_of_firstQuadrant hE n r hr)
 
-/-- `fromAbutmentOfFirstQuadrant` is the projection onto `H^n / F^1 H^n`, followed by
-`cokernelStepOneIsoLimitPageOfFirstQuadrant` and `limitPageToPageX`. -/
+/-- {name}`fromAbutmentOfFirstQuadrant` is the projection onto $`H^n / F^1 H^n`, followed by
+{name}`cokernelStepOneIsoLimitPageOfFirstQuadrant` and {name}`limitPageToPageX`. -/
 theorem fromAbutmentOfFirstQuadrant_def :
     letI := V.hasLimitPageAt (0, n) (by simpa using hn)
     V.fromAbutmentOfFirstQuadrant hE hn =
@@ -402,21 +419,21 @@ theorem fromAbutmentOfFirstQuadrant_def :
         E.limitPageToPageX (0, n) (fun r hr ↦ E.page_dTo_eq_zero_of_firstQuadrant hE n r hr) :=
   (rfl)
 
-/-- `fromAbutmentOfFirstQuadrant` vanishes on `F^1 H^n`. -/
+/-- {name}`fromAbutmentOfFirstQuadrant` vanishes on $`F^1 H^n`. -/
 @[reassoc (attr := simp)]
 lemma stepι_fromAbutmentOfFirstQuadrant :
     (H n).stepι (op 1) ≫ V.fromAbutmentOfFirstQuadrant hE hn = 0 := by
   simp [fromAbutmentOfFirstQuadrant_def]
 
-/-- `fromAbutmentOfFirstQuadrant`, followed by a differential of the page `2` leaving `(0, n)`, is
-zero. -/
+/-- {name}`fromAbutmentOfFirstQuadrant`, followed by a differential of the page $`2` leaving
+$`(0, n)`, is zero. -/
 @[reassoc (attr := simp)]
 lemma fromAbutmentOfFirstQuadrant_d (pq : ℤ × ℤ) :
     V.fromAbutmentOfFirstQuadrant hE hn ≫ (E.page 2 le_rfl).d (0, n) pq = 0 := by
   simp [fromAbutmentOfFirstQuadrant_def]
 
-/-- The kernel of `fromAbutmentOfFirstQuadrant` is `F^1 H^n`: the sequence
-`F^1 H^n ⟶ H^n ⟶ E_2^{0,n}` is exact. -/
+/-- The kernel of {name}`fromAbutmentOfFirstQuadrant` is $`F^1 H^n`: the sequence
+$`F^1 H^n \longrightarrow H^n \longrightarrow E_2^{0,n}` is exact. -/
 theorem exact_fromAbutmentOfFirstQuadrant :
     (ShortComplex.mk ((H n).stepι (op 1)) (V.fromAbutmentOfFirstQuadrant hE hn)
       (V.stepι_fromAbutmentOfFirstQuadrant hE hn)).Exact :=
@@ -427,8 +444,9 @@ theorem exact_fromAbutmentOfFirstQuadrant :
     (Category.id_comp _).symm (V.fromAbutmentOfFirstQuadrant_def hE hn) _
     (ShortComplex.cokernelSequence_exact _)
 
-/-- In a positive degree `n`, `toAbutmentOfFirstQuadrant` followed by `fromAbutmentOfFirstQuadrant`
-is zero: the image `F^n H^n` of the first lies in the kernel `F^1 H^n` of the second. -/
+/-- In a positive degree {lean}`n`, {name}`toAbutmentOfFirstQuadrant` followed by
+{name}`fromAbutmentOfFirstQuadrant` is zero: the image $`F^n H^n` of the first lies in the kernel
+$`F^1 H^n` of the second. -/
 @[reassoc (attr := simp)]
 lemma toAbutmentOfFirstQuadrant_fromAbutmentOfFirstQuadrant (hn₁ : 1 ≤ n) :
     V.toAbutmentOfFirstQuadrant hE hn ≫ V.fromAbutmentOfFirstQuadrant hE hn = 0 := by
@@ -441,8 +459,8 @@ section EdgesInLowDegrees
 
 include V
 
-/-- In degree `1`, `toAbutmentOfFirstQuadrant` is the five-term edge map
-`fiveTermToAbutmentOne`. -/
+/-- In degree $`1`, {name}`toAbutmentOfFirstQuadrant` is the five-term edge map
+{name}`fiveTermToAbutmentOne`. -/
 theorem toAbutmentOfFirstQuadrant_eq_fiveTermToAbutmentOne (h₁ : 1 ∈ I) :
     V.toAbutmentOfFirstQuadrant hE h₁ = V.fiveTermToAbutmentOne hE h₁ := by
   let := V.hasLimitPageAt (1, 0) (by simpa using h₁)
@@ -456,8 +474,8 @@ theorem toAbutmentOfFirstQuadrant_eq_fiveTermToAbutmentOne (h₁ : 1 ∈ I) :
   exact (Category.assoc _ _ _).symm.trans
     (congrArg (· ≫ _) ((Category.assoc _ _ _).symm.trans (Category.assoc _ _ _).symm))
 
-/-- In degree `2`, `toAbutmentOfFirstQuadrant` is the five-term edge map
-`fiveTermToAbutmentTwo`. -/
+/-- In degree $`2`, {name}`toAbutmentOfFirstQuadrant` is the five-term edge map
+{name}`fiveTermToAbutmentTwo`. -/
 theorem toAbutmentOfFirstQuadrant_eq_fiveTermToAbutmentTwo (h₂ : 2 ∈ I) :
     V.toAbutmentOfFirstQuadrant hE h₂ = V.fiveTermToAbutmentTwo hE h₂ := by
   let := V.hasLimitPageAt (2, 0) (by simpa using h₂)
@@ -474,8 +492,8 @@ theorem toAbutmentOfFirstQuadrant_eq_fiveTermToAbutmentTwo (h₂ : 2 ∈ I) :
   exact (Category.assoc _ _ _).trans (congrArg (_ ≫ ·) ((Category.assoc _ _ _).symm.trans
     (congrArg (· ≫ _) ((Category.assoc _ _ _).symm.trans (Category.assoc _ _ _).symm))))
 
-/-- In degree `1`, `fromAbutmentOfFirstQuadrant` is the five-term edge map
-`fiveTermFromAbutmentOne`. -/
+/-- In degree $`1`, {name}`fromAbutmentOfFirstQuadrant` is the five-term edge map
+{name}`fiveTermFromAbutmentOne`. -/
 theorem fromAbutmentOfFirstQuadrant_eq_fiveTermFromAbutmentOne (h₁ : 1 ∈ I) :
     V.fromAbutmentOfFirstQuadrant hE h₁ = V.fiveTermFromAbutmentOne hE h₁ := by
   let := V.hasLimitPageAt (0, 1) (by simpa using h₁)
@@ -494,11 +512,13 @@ theorem fromAbutmentOfFirstQuadrant_eq_fiveTermFromAbutmentOne (h₁ : 1 ∈ I) 
 
 end EdgesInLowDegrees
 
-/-- **The five-term exact sequence.** In a cohomological spectral sequence whose page `2` vanishes
-unless `p ≥ 0` and `q ≥ 0`, converging in degrees `1` and `2`, the sequence
-`E_2^{1,0} ⟶ H^1 ⟶ E_2^{0,1} ⟶ E_2^{2,0} ⟶ H^2` of the edge maps and `d_2` is exact. Its first map
-is a monomorphism (`mono_fiveTermToAbutmentOne`), so
-`0 ⟶ E_2^{1,0} ⟶ H^1 ⟶ E_2^{0,1} ⟶ E_2^{2,0} ⟶ H^2` is exact. -/
+/-- *The five-term exact sequence.* In a cohomological spectral sequence whose page $`2` vanishes
+unless $`p \ge 0` and $`q \ge 0`, converging in degrees $`1` and $`2`, the sequence
+$`E_2^{1,0} \longrightarrow H^1 \longrightarrow E_2^{0,1} \longrightarrow E_2^{2,0} \longrightarrow H^2`
+of the edge maps and $`d_2` is exact. Its first map is a monomorphism
+({name}`mono_fiveTermToAbutmentOne`), so
+$`0 \longrightarrow E_2^{1,0} \longrightarrow H^1 \longrightarrow E_2^{0,1} \longrightarrow E_2^{2,0} \longrightarrow H^2`
+is exact. -/
 theorem fiveTerm_exact (h₁ : 1 ∈ I) (h₂ : 2 ∈ I) :
     (ComposableArrows.mk₄ (V.fiveTermToAbutmentOne hE h₁) (V.fiveTermFromAbutmentOne hE h₁)
       ((E.page 2 le_rfl).d (0, 1) (2, 0)) (V.fiveTermToAbutmentTwo hE h₂)).Exact := by

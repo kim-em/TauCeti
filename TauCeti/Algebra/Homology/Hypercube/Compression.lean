@@ -7,85 +7,91 @@ module
 
 public import TauCeti.Algebra.Homology.Hypercube.Hyperbox
 public import TauCeti.Algebra.Homology.Hypercube.MappingCone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compressing a hyperbox composes its maps of hypercubes
 
-Fix a direction `a` of a hyperbox of chain complexes `H` (`TauCeti.ChainHyperbox`). A unit cube of
-the box spanned by the other directions, at a fixed coordinate in the direction `a`, carries a
-hypercube of chain complexes indexed by the sets of the other directions, with the arrows of `H`
-(`TauCeti.ChainHyperbox.slice`). Two such cubes one layer apart, the bottom and the top face of a
-unit cube of the box, are joined by the arrows of `H` crossing that layer, which form a map of
-hypercubes from the negative of the lower one to the upper one
-(`TauCeti.ChainHyperbox.sliceHom`), with the components of the face map of the unit cube
-(`TauCeti.ChainHypercube.faceMap`). So a hyperbox of length `m` in the direction `a` gives, above
-each vertex at the layer `0`, a sequence of `m` maps of hypercubes.
+Fix a direction $`a` of a hyperbox of chain complexes $`H` ({name}`TauCeti.ChainHyperbox`). A unit
+cube of the box spanned by the other directions, at a fixed coordinate in the direction $`a`,
+carries a hypercube of chain complexes indexed by the sets of the other directions, with the arrows
+of $`H` ({forward}`TauCeti.ChainHyperbox.slice`). Two such cubes one layer apart, the bottom and the
+top face of a unit cube of the box, are joined by the arrows of $`H` crossing that layer, which form
+a map of hypercubes from the negative of the lower one to the upper one
+({forward}`TauCeti.ChainHyperbox.sliceHom`), with the components of the face map of the unit cube
+({name}`TauCeti.ChainHypercube.faceMap`). So a hyperbox of length $`m` in the direction $`a` gives,
+above each vertex at the layer $`0`, a sequence of $`m` maps of hypercubes.
 
 In the sense of Manolescu and Ozsváth, a map of hypercubes is a hypercube of one dimension more,
 and compressing a hyperbox along a direction composes the maps of hypercubes read off it. This file
-proves this for hyperboxes of every length. Let `H` have length `n + 1` in the direction `a`, let
-`v` be a vertex at the layer `0`, and write `e_a` for the unit vector in the direction `a`.
+proves this for hyperboxes of every length. Let $`H` have length $`n + 1` in the direction $`a`, let
+$`v` be a vertex at the layer $`0`, and write $`e_a` for the unit vector in the direction $`a`.
 
-* **Signs.** The compression multiplies the arrows within its top layer by `(-1)^n`
-  (`TauCeti.ChainHyperbox.arrow_compress_of_eq_one`). Accordingly the slice at the layer `j` is
-  read with the sign `(-1)^(j + 1)`, as a signed slice (`TauCeti.ChainHyperbox.signedSlice`), and
-  the arrows of `H` crossing a layer form a map between consecutive signed slices
-  (`TauCeti.ChainHyperbox.crossingHom`). For the signs `-1` and `1` of the bottom slice and the
-  next one, its components are those of the slice map.
-* **The composite.** The composite of these `n + 1` maps
-  (`TauCeti.ChainHyperbox.sliceComp`) runs from the negative of the bottom slice to the signed
-  slice of exponent `n` at the top layer. Its components are the composites of the arrows of `H`
-  across all `n + 1` layers (`TauCeti.ChainHyperbox.arrow_sliceComp`). This is the splitting of a
-  composite across `k + 2` layers at its last layer, a sum over the slice there
-  (`TauCeti.ChainHyperbox.compositeArrow_succ_eq_sum`), iterated.
-* **Compression.** The unit cube above `v` of the compression of `H` along `a`
-  (`TauCeti.ChainHyperbox.compress`) is the hypercube (`TauCeti.ChainHypercube.ofFaceMap`) of this
-  composite (`TauCeti.ChainHyperbox.cube_compress_eq_ofFaceMap_sliceComp`). Its `0`-face is the
-  bottom slice (`TauCeti.ChainHyperbox.faceZero_cube_compress`) and its `1`-face is the signed
-  slice of exponent `n` at the top layer
-  (`TauCeti.ChainHyperbox.faceOne_cube_compress_eq_signedSlice`).
+* *Signs.* The compression multiplies the arrows within its top layer by $`(-1)^n`
+  ({name}`TauCeti.ChainHyperbox.arrow_compress_of_eq_one`). Accordingly the slice at the layer $`j`
+  is read with the sign $`(-1)^{j + 1}`, as a signed slice
+  ({forward}`TauCeti.ChainHyperbox.signedSlice`), and the arrows of $`H` crossing a layer form a map
+  between consecutive signed slices ({forward}`TauCeti.ChainHyperbox.crossingHom`). For the signs
+  $`-1` and $`1` of the bottom slice and the next one, its components are those of the slice map.
+* *The composite.* The composite of these $`n + 1` maps ({forward}`TauCeti.ChainHyperbox.sliceComp`)
+  runs from the negative of the bottom slice to the signed slice of exponent $`n` at the top layer.
+  Its components are the composites of the arrows of $`H` across all $`n + 1` layers
+  ({forward}`TauCeti.ChainHyperbox.arrow_sliceComp`). This is the splitting of a composite across
+  $`k + 2` layers at its last layer, a sum over the slice there
+  ({forward}`TauCeti.ChainHyperbox.compositeArrow_succ_eq_sum`), iterated.
+* *Compression.* The unit cube above $`v` of the compression of $`H` along $`a`
+  ({name}`TauCeti.ChainHyperbox.compress`) is the hypercube
+  ({name}`TauCeti.ChainHypercube.ofFaceMap`) of this composite
+  ({forward}`TauCeti.ChainHyperbox.cube_compress_eq_ofFaceMap_sliceComp`). Its $`0`-face is the
+  bottom slice ({forward}`TauCeti.ChainHyperbox.faceZero_cube_compress`) and its $`1`-face is the
+  signed slice of exponent $`n` at the top layer
+  ({forward}`TauCeti.ChainHyperbox.faceOne_cube_compress_eq_signedSlice`).
 
-For a hyperbox of length two this reads more simply. With `F` and `G` the slice maps of the two
-unit cubes above `v` and above `v + e_a`, the unit cube above `v` of the compression is the
-hypercube of the composite of `F` and `G` (`TauCeti.ChainHyperbox.cube_compress_eq_ofFaceMap`).
-Here `G` is read as a map from the middle slice to the negative of the top one
-(`TauCeti.ChainHypercube.Hom.negEquiv`), and the `1`-face is the negative of the top slice
-(`TauCeti.ChainHyperbox.faceOne_cube_compress`). Over a ring of characteristic two all these signs
-disappear, and this is the statement of Manolescu and Ozsváth.
+For a hyperbox of length two this reads more simply. With $`F` and $`G` the slice maps of the two
+unit cubes above $`v` and above $`v + e_a`, the unit cube above $`v` of the compression is the
+hypercube of the composite of $`F` and $`G`
+({forward}`TauCeti.ChainHyperbox.cube_compress_eq_ofFaceMap`). Here $`G` is read as a map from the
+middle slice to the negative of the top one ({name}`TauCeti.ChainHypercube.Hom.negEquiv`), and the
+$`1`-face is the negative of the top slice ({forward}`TauCeti.ChainHyperbox.faceOne_cube_compress`).
+Over a ring of characteristic two all these signs disappear, and this is the statement of Manolescu
+and Ozsváth.
 
 The hypercubes are compared as equal, not merely isomorphic. To make this possible the slices are
-defined on an arbitrary family of vertices `p S` of the box equal to the vertices of a unit cube,
+defined on an arbitrary family of vertices $`p S` of the box equal to the vertices of a unit cube,
 so that each can be stated on the very family of vertices on which the compression places it.
 
 ## Main definitions
 
-* `TauCeti.ChainHyperbox.slice`: the hypercube of a hyperbox on a unit cube spanned by the
-  directions other than `a`, and `TauCeti.ChainHyperbox.signedSlice`, the same with its arrows
-  multiplied by a sign `(-1)^n`.
-* `TauCeti.ChainHyperbox.sliceHom`: the map of hypercubes given by the arrows from one such slice
-  to the next one in the direction `a`, and `TauCeti.ChainHyperbox.crossingHom`, the same between
-  signed slices of opposite signs.
-* `TauCeti.ChainHyperbox.sliceComp`: the composite of the maps between the signed slices of a
-  hyperbox across `n + 1` layers.
+* {forward}`TauCeti.ChainHyperbox.slice`: the hypercube of a hyperbox on a unit cube spanned by the
+  directions other than $`a`, and {forward}`TauCeti.ChainHyperbox.signedSlice`, the same with its
+  arrows multiplied by a sign $`(-1)^n`.
+* {forward}`TauCeti.ChainHyperbox.sliceHom`: the map of hypercubes given by the arrows from one such
+  slice to the next one in the direction $`a`, and {forward}`TauCeti.ChainHyperbox.crossingHom`, the
+  same between signed slices of opposite signs.
+* {forward}`TauCeti.ChainHyperbox.sliceComp`: the composite of the maps between the signed slices of
+  a hyperbox across $`n + 1` layers.
 
 ## Main results
 
-* `TauCeti.ChainHyperbox.slice_eq_faceZero`, `TauCeti.ChainHyperbox.slice_eq_faceOne`: the slices
-  on the vertices of a unit cube of the box are its two faces in the direction `a`.
-* `TauCeti.ChainHyperbox.faceZero_cube_compress`,
-  `TauCeti.ChainHyperbox.faceOne_cube_compress_eq_signedSlice`: the faces of a unit cube of the
-  compression along `a`.
-* `TauCeti.ChainHyperbox.compositeArrow_succ_eq_sum`: a composite across `k + 2` layers in the
-  direction `a` is a sum over the slice at its last layer.
-* `TauCeti.ChainHyperbox.arrow_sliceComp`: the components of the composite of the slice maps are
-  the composites of the arrows across all layers.
-* `TauCeti.ChainHyperbox.cube_compress_eq_ofFaceMap_sliceComp`: compressing a hyperbox of any
-  length in the direction `a` gives the hypercube of the composite of its slice maps, and
-  `TauCeti.ChainHyperbox.cube_compress_eq_ofFaceMap` its form for length two.
+* {forward}`TauCeti.ChainHyperbox.slice_eq_faceZero`,
+  {forward}`TauCeti.ChainHyperbox.slice_eq_faceOne`: the slices on the vertices of a unit cube of
+  the box are its two faces in the direction $`a`.
+* {forward}`TauCeti.ChainHyperbox.faceZero_cube_compress`,
+  {forward}`TauCeti.ChainHyperbox.faceOne_cube_compress_eq_signedSlice`: the faces of a unit cube of
+  the compression along $`a`.
+* {forward}`TauCeti.ChainHyperbox.compositeArrow_succ_eq_sum`: a composite across $`k + 2` layers in
+  the direction $`a` is a sum over the slice at its last layer.
+* {forward}`TauCeti.ChainHyperbox.arrow_sliceComp`: the components of the composite of the slice
+  maps are the composites of the arrows across all layers.
+* {forward}`TauCeti.ChainHyperbox.cube_compress_eq_ofFaceMap_sliceComp`: compressing a hyperbox of
+  any length in the direction $`a` gives the hypercube of the composite of its slice maps, and
+  {forward}`TauCeti.ChainHyperbox.cube_compress_eq_ofFaceMap` its form for length two.
 
 ## References
 
-* C. Manolescu and P. Ozsváth, *Heegaard Floer homology and integer surgeries on links*,
+* C. Manolescu and P. Ozsváth, _Heegaard Floer homology and integer surgeries on links_,
   arXiv:1011.1317, Section 3 (hyperboxes of chain complexes, their compression, and chain maps of
   hypercubes as hypercubes of one dimension more).
 -/
@@ -104,11 +110,12 @@ variable {R : Type*} {C : (ι → ℕ) → Type*} [Semiring R] [∀ v, AddCommMo
   [∀ v, Module R (C v)] [Fintype ι] {d : ι → ℕ} (H : ChainHyperbox R C d)
 
 variable (a) in
-/-- **The slice of a hyperbox on a unit cube spanned by the directions other than `a`**: the
-hypercube, indexed by the sets of the other directions, with the arrows `D_{p S, p T}` of `H`. The
-vertices `p S` are those of the unit cube above some vertex `v` of the box, `p S = v + 1_S`
-(`TauCeti.ChainHyperbox.arrow_slice`); they are taken as a parameter so that a slice can be stated
-on any family of vertices equal to these, such as those on which a compression places it. -/
+/-- *The slice of a hyperbox on a unit cube spanned by the directions other than {lean}`a`*: the
+hypercube, indexed by the sets of the other directions, with the arrows $`D_{p S, p T}` of
+{lean}`H`. The vertices $`p S` are those of the unit cube above some vertex $`v` of the box,
+$`p S = v + 1_S` ({forward}`TauCeti.ChainHyperbox.arrow_slice`); they are taken as a parameter so
+that a slice can be stated on any family of vertices equal to these, such as those on which a
+compression places it. -/
 def slice (p : Finset {b // b ≠ a} → ι → ℕ)
     (hp : ∃ v, ∀ S, p S = cubeVertex v (S.map (Embedding.subtype _))) :
     ChainHypercube R fun S ↦ C (p S) where
@@ -129,16 +136,16 @@ theorem arrow_slice (p : Finset {b // b ≠ a} → ι → ℕ)
     (H.slice a p hp).arrow S T = H.arrow (p S) (p T) :=
   (rfl)
 
-/-- The slice on the vertices `v + 1_S` is the `0`-face in the direction `a` of the unit cube above
-`v`. -/
+/-- The slice on the vertices $`v + 1_S` is the $`0`-face in the direction {lean}`a` of the unit
+cube above {lean}`v`. -/
 theorem slice_eq_faceZero (v : ι → ℕ) :
     H.slice a (fun S ↦ cubeVertex v (S.map (Embedding.subtype _))) ⟨v, fun _ ↦ rfl⟩ =
       (H.cube v).faceZero a := by
   ext S T : 3
   simp
 
-/-- The slice on the vertices `v + 1_{a ∪ S}` is the `1`-face in the direction `a` of the unit
-cube above `v`. -/
+/-- The slice on the vertices $`v + 1_{a \cup S}` is the $`1`-face in the direction {lean}`a` of the
+unit cube above {lean}`v`. -/
 theorem slice_eq_faceOne (v : ι → ℕ) :
     H.slice a (fun S ↦ cubeVertex v (insert a (S.map (Embedding.subtype _))))
         ⟨update v a (v a + 1), cubeVertex_insert_map_subtype v⟩ =
@@ -154,11 +161,11 @@ variable {R : Type*} {C : (ι → ℕ) → Type*} [Semiring R] [∀ v, AddCommGr
   [∀ v, Module R (C v)] [Fintype ι] {d : ι → ℕ} (H : ChainHyperbox R C d)
 
 variable (a) in
-/-- **The slice map** of a hyperbox from the slice on the vertices `p S = v + 1_S` to the slice on
-the vertices `q S = v + 1_{a ∪ S}` one layer up in the direction `a`: the map of hypercubes, from
-the negative of the lower slice to the upper one, whose components are the arrows `D_{p S, q T}`
-of `H` crossing the layer. These are the components of the face map in the direction `a` of the
-unit cube above `v` (`TauCeti.ChainHypercube.faceMap`). -/
+/-- *The slice map* of a hyperbox from the slice on the vertices $`p S = v + 1_S` to the slice on
+the vertices $`q S = v + 1_{a \cup S}` one layer up in the direction {lean}`a`: the map of
+hypercubes, from the negative of the lower slice to the upper one, whose components are the arrows
+$`D_{p S, q T}` of {lean}`H` crossing the layer. These are the components of the face map in the
+direction {lean}`a` of the unit cube above {lean}`v` ({name}`TauCeti.ChainHypercube.faceMap`). -/
 def sliceHom (p q : Finset {b // b ≠ a} → ι → ℕ) (v : ι → ℕ)
     (hp : ∀ S, p S = cubeVertex v (S.map (Embedding.subtype _)))
     (hq : ∀ S, q S = cubeVertex v (insert a (S.map (Embedding.subtype _)))) :
@@ -185,12 +192,12 @@ theorem arrow_sliceHom (p q : Finset {b // b ≠ a} → ι → ℕ) (v : ι → 
   (rfl)
 
 variable (a) in
-/-- **The signed slice** of a hyperbox on a unit cube spanned by the directions other than `a`:
-the slice `TauCeti.ChainHyperbox.slice` with its arrows multiplied by `(-1)^n`, again a hypercube
-since the hypercube relation is quadratic in the arrows. In a compression along `a` the slices at
-successive layers enter with alternating signs, and the top face of the compression of a box of
-length `n + 1` is the signed slice of exponent `n` of its top layer
-(`TauCeti.ChainHyperbox.faceOne_cube_compress_eq_signedSlice`). -/
+/-- *The signed slice* of a hyperbox on a unit cube spanned by the directions other than {lean}`a`:
+the slice {name}`TauCeti.ChainHyperbox.slice` with its arrows multiplied by $`(-1)^n`, again a
+hypercube since the hypercube relation is quadratic in the arrows. In a compression along {lean}`a`
+the slices at successive layers enter with alternating signs, and the top face of the compression of
+a box of length $`n + 1` is the signed slice of exponent {lean}`n` of its top layer
+({forward}`TauCeti.ChainHyperbox.faceOne_cube_compress_eq_signedSlice`). -/
 def signedSlice (p : Finset {b // b ≠ a} → ι → ℕ)
     (hp : ∃ v, ∀ S, p S = cubeVertex v (S.map (Embedding.subtype _))) (n : ℕ) :
     ChainHypercube R fun S ↦ C (p S) where
@@ -211,7 +218,7 @@ theorem arrow_signedSlice (p : Finset {b // b ≠ a} → ι → ℕ)
     (H.signedSlice a p hp n).arrow S T = (-1 : ℤ) ^ n • H.arrow (p S) (p T) :=
   (rfl)
 
-/-- The signed slice of exponent `0` is the slice. -/
+/-- The signed slice of exponent $`0` is the slice. -/
 @[simp]
 theorem signedSlice_zero (p : Finset {b // b ≠ a} → ι → ℕ)
     (hp : ∃ v, ∀ S, p S = cubeVertex v (S.map (Embedding.subtype _))) :
@@ -219,7 +226,7 @@ theorem signedSlice_zero (p : Finset {b // b ≠ a} → ι → ℕ)
   ext S T : 3
   simp
 
-/-- The signed slice of exponent `1` is the negative of the slice. -/
+/-- The signed slice of exponent $`1` is the negative of the slice. -/
 @[simp]
 theorem signedSlice_one (p : Finset {b // b ≠ a} → ι → ℕ)
     (hp : ∃ v, ∀ S, p S = cubeVertex v (S.map (Embedding.subtype _))) :
@@ -227,13 +234,14 @@ theorem signedSlice_one (p : Finset {b // b ≠ a} → ι → ℕ)
   ext S T : 3
   simp
 
-/-- **The map of hypercubes crossing a layer** of a hyperbox in the direction `a`, between
-hypercubes `A` and `B` on the slices at the vertices `p S = u + 1_S` and `q S = u + 1_{a ∪ S}` whose
-arrows are those of `H` with opposite signs `ε` and `-ε`: its components are the arrows
-`D_{p S, q T}` of `H` crossing the layer. For `ε = -1`, `A` the negative of the lower slice and `B`
-the upper slice, these are the components of the slice map `TauCeti.ChainHyperbox.sliceHom`; the
-other signs are those of the successive slice maps in a compression of any length
-(`TauCeti.ChainHyperbox.sliceComp`). -/
+/-- *The map of hypercubes crossing a layer* of a hyperbox in the direction {lean}`a`, between
+hypercubes {lean}`A` and {lean}`B` on the slices at the vertices $`p S = u + 1_S` and
+$`q S = u + 1_{a \cup S}` whose arrows are those of {lean}`H` with opposite signs {lean}`ε` and
+$`-\varepsilon`: its components are the arrows $`D_{p S, q T}` of {lean}`H` crossing the layer. For
+$`\varepsilon = -1`, {lean}`A` the negative of the lower slice and {lean}`B` the upper slice, these
+are the components of the slice map {name}`TauCeti.ChainHyperbox.sliceHom`; the other signs are
+those of the successive slice maps in a compression of any length
+({forward}`TauCeti.ChainHyperbox.sliceComp`). -/
 def crossingHom {p q : Finset {b // b ≠ a} → ι → ℕ} (u : ι → ℕ)
     (hp : ∀ S, p S = cubeVertex u (S.map (Embedding.subtype _)))
     (hq : ∀ S, q S = cubeVertex u (insert a (S.map (Embedding.subtype _))))
@@ -263,8 +271,8 @@ theorem arrow_crossingHom {p q : Finset {b // b ≠ a} → ι → ℕ} (u : ι �
 /-! ### The faces of a compression and composites across layers -/
 
 omit [Fintype ι] in
-/-- At the layer `0` in the direction `a`, the compression along `a` places the vertex `v + 1_S`
-of a unit cube spanned by the other directions at itself. -/
+/-- At the layer $`0` in the direction {lean}`a`, the compression along {lean}`a` places the vertex
+$`v + 1_S` of a unit cube spanned by the other directions at itself. -/
 theorem update_cubeVertex_map_subtype_of_eq_zero {v : ι → ℕ} (hv : v a = 0)
     (S : Finset {b // b ≠ a}) :
     update (cubeVertex v (S.map (Embedding.subtype _))) a
@@ -273,9 +281,9 @@ theorem update_cubeVertex_map_subtype_of_eq_zero {v : ι → ℕ} (hv : v a = 0)
   simp [hv, update_eq_self_iff]
 
 omit [Fintype ι] in
-/-- When the box has length `n + 1` in the direction `a`, the compression along `a` places the
-vertex `v + 1_{a ∪ S}` of the unit cube above a vertex `v` at the layer `0` at the vertex
-`v + n e_a + 1_{a ∪ S}` at the top layer. -/
+/-- When the box has length $`n + 1` in the direction {lean}`a`, the compression along {lean}`a`
+places the vertex $`v + 1_{a \cup S}` of the unit cube above a vertex {lean}`v` at the layer $`0` at
+the vertex $`v + n e_a + 1_{a \cup S}` at the top layer. -/
 theorem update_cubeVertex_insert_map_subtype_of_eq_add_one {n : ℕ} (hd : d a = n + 1) {v : ι → ℕ}
     (hv : v a = 0) (S : Finset {b // b ≠ a}) :
     update (cubeVertex v (insert a (S.map (Embedding.subtype _)))) a
@@ -287,11 +295,11 @@ theorem update_cubeVertex_insert_map_subtype_of_eq_add_one {n : ℕ} (hd : d a =
     simp [hv, hd]
   · simp [hj]
 
-/-- **A composite across `k + 2` layers splits at its last layer.** Let `w` lie one layer below `y`
-in the direction `a`, with `w ≤ x` and `y ≤ w + 1` in the other directions. The composites of the
-arrows of `H` from `x` to `y` across `k + 2` layers are the sum, over the vertices `w + 1_U` of the
-unit cube above `w` spanned by the other directions, of `D_{w + 1_U, y} ∘ P_{x, w + 1_U}`, where
-`P` are the composites across `k + 1` layers. -/
+/-- *A composite across $`k + 2` layers splits at its last layer.* Let {lean}`w` lie one layer below
+{lean}`y` in the direction {lean}`a`, with $`w \le x` and $`y \le w + 1` in the other directions.
+The composites of the arrows of {lean}`H` from {lean}`x` to {lean}`y` across $`k + 2` layers are the
+sum, over the vertices $`w + 1_U` of the unit cube above {lean}`w` spanned by the other directions,
+of $`D_{w + 1_U, y} \circ P_{x, w + 1_U}`, where $`P` are the composites across $`k + 1` layers. -/
 theorem compositeArrow_succ_eq_sum (k : ℕ) {x w y : ι → ℕ} (hy : w a + 1 = y a)
     (hxw : ∀ j, j ≠ a → w j ≤ x j) (hyw : ∀ j, j ≠ a → y j ≤ w j + 1) :
     H.compositeArrow a (k + 1) x y = ∑ U : Finset {b // b ≠ a},
@@ -332,11 +340,11 @@ theorem compositeArrow_succ_eq_sum (k : ℕ) {x w y : ι → ℕ} (hy : w a + 1 
       · rw [H.arrow_eq_zero_of_not_le h, LinearMap.zero_comp]
   · rw [H.crossingArrow_eq_zero_of_ne (by omega), LinearMap.zero_comp]
 
-/-- **A composite across two layers is a sum over the middle slice.** Let `x` lie one layer below
-`w` in the direction `a`, and `y` one layer above it, with `w ≤ x` and `y ≤ w + 1` in the other
-directions. The composites of the arrows of `H` from `x` to `y` across the two layers are the sum,
-over the vertices `w + 1_U` of the unit cube above `w` spanned by the other directions, of
-`D_{w + 1_U, y} ∘ D_{x, w + 1_U}`. -/
+/-- *A composite across two layers is a sum over the middle slice.* Let {lean}`x` lie one layer
+below {lean}`w` in the direction {lean}`a`, and {lean}`y` one layer above it, with $`w \le x` and
+$`y \le w + 1` in the other directions. The composites of the arrows of {lean}`H` from {lean}`x` to
+{lean}`y` across the two layers are the sum, over the vertices $`w + 1_U` of the unit cube above
+{lean}`w` spanned by the other directions, of $`D_{w + 1_U, y} \circ D_{x, w + 1_U}`. -/
 theorem compositeArrow_one_eq_sum {x w y : ι → ℕ} (hx : x a + 1 = w a)
     (hy : w a + 1 = y a) (hxw : ∀ j, j ≠ a → w j ≤ x j) (hyw : ∀ j, j ≠ a → y j ≤ w j + 1) :
     H.compositeArrow a 1 x y = ∑ U : Finset {b // b ≠ a},
@@ -346,9 +354,9 @@ theorem compositeArrow_one_eq_sum {x w y : ι → ℕ} (hx : x a + 1 = w a)
   refine sum_congr rfl fun U _ ↦ ?_
   rw [compositeArrow_zero, H.crossingArrow_eq_arrow (by rw [cubeVertex_map_subtype_self]; omega)]
 
-/-- **The `0`-face of a unit cube of the compression along `a`**, above a vertex `v` at the layer
-`0`, is the slice of `H` on the vertices of the unit cube above `v`, read on the vertices on which
-the compression places them. -/
+/-- *The $`0`-face of a unit cube of the compression along {lean}`a`*, above a vertex {lean}`v` at
+the layer $`0`, is the slice of {lean}`H` on the vertices of the unit cube above {lean}`v`, read on
+the vertices on which the compression places them. -/
 theorem faceZero_cube_compress (hi : 0 < d a) {v : ι → ℕ} (hv : v a = 0) :
     ((H.compress a hi).cube v).faceZero a =
       H.slice a (fun S ↦ update (cubeVertex v (S.map (Embedding.subtype _))) a
@@ -358,11 +366,11 @@ theorem faceZero_cube_compress (hi : 0 < d a) {v : ι → ℕ} (hv : v a = 0) :
   rw [ChainHypercube.arrow_faceZero, arrow_cube, arrow_slice]
   exact H.arrow_compress_of_eq_zero hi (by simp [hv])
 
-/-- **The `1`-face of a unit cube of the compression along `a`**, above a vertex `v` at the layer
-`0` when `H` has length `n + 1` in the direction `a`, is the signed slice of exponent `n` of `H` on
-the vertices of the unit cube above `v + n e_a`, read on the vertices on which the compression
-places them. The sign is that of the arrows of the compression within its top layer
-(`TauCeti.ChainHyperbox.arrow_compress_of_eq_one`). -/
+/-- *The $`1`-face of a unit cube of the compression along {lean}`a`*, above a vertex {lean}`v` at
+the layer $`0` when {lean}`H` has length $`n + 1` in the direction {lean}`a`, is the signed slice of
+exponent {lean}`n` of {lean}`H` on the vertices of the unit cube above $`v + n e_a`, read on the
+vertices on which the compression places them. The sign is that of the arrows of the compression
+within its top layer ({name}`TauCeti.ChainHyperbox.arrow_compress_of_eq_one`). -/
 theorem faceOne_cube_compress_eq_signedSlice {n : ℕ} (hd : d a = n + 1) {v : ι → ℕ}
     (hv : v a = 0) :
     ((H.compress a (by omega)).cube v).faceOne a =
@@ -374,10 +382,10 @@ theorem faceOne_cube_compress_eq_signedSlice {n : ℕ} (hd : d a = n + 1) {v : �
   rw [ChainHypercube.arrow_faceOne, ChainHyperbox.arrow_cube, H.arrow_compress_of_eq_one _ (by
     simp [hv]), arrow_signedSlice, (by omega : d a - 1 = n)]
 
-/-- **The `1`-face of a unit cube of the compression along `a`**, above a vertex `v` at the layer
-`0` when `H` has length `2` in the direction `a`, is the negative of the slice of `H` on the
-vertices of the unit cube above `v + e_a`, read on the vertices on which the compression places
-them. -/
+/-- *The $`1`-face of a unit cube of the compression along {lean}`a`*, above a vertex {lean}`v` at
+the layer $`0` when {lean}`H` has length $`2` in the direction {lean}`a`, is the negative of the
+slice of {lean}`H` on the vertices of the unit cube above $`v + e_a`, read on the vertices on which
+the compression places them. -/
 theorem faceOne_cube_compress (hd : d a = 2) {v : ι → ℕ} (hv : v a = 0) :
     ((H.compress a (by omega)).cube v).faceOne a =
       -H.slice a (fun S ↦ update (cubeVertex v (insert a (S.map (Embedding.subtype _)))) a
@@ -386,15 +394,16 @@ theorem faceOne_cube_compress (hd : d a = 2) {v : ι → ℕ} (hv : v a = 0) :
           (cubeVertex_insert_map_subtype _ S)⟩ := by
   rw [H.faceOne_cube_compress_eq_signedSlice hd hv, signedSlice_one]
 
-/-- **Compressing a hyperbox of length two composes its slice maps.** Let `H` have length `2` in
-the direction `a`, and let `v` be a vertex at the layer `0`. Write `F` for the slice map from the
-slice on the vertices `v + 1_S` to the slice on the vertices `v + e_a + 1_S`, and `G` for the slice
-map from the latter to the slice on the vertices `v + 2 e_a + 1_S`
-(`TauCeti.ChainHyperbox.sliceHom`). Then the unit cube above `v` of the compression of `H` along
-`a` is the hypercube (`TauCeti.ChainHypercube.ofFaceMap`) of the composite of `F` and `G`, with `G`
-read as a map from the middle slice to the negative of the top one
-(`TauCeti.ChainHypercube.Hom.negEquiv`): its `0`-face is the bottom slice, its `1`-face is the
-negative of the top slice, and its arrows from the one to the other are `∑_U G_{U,T} ∘ F_{S,U}`. -/
+/-- *Compressing a hyperbox of length two composes its slice maps.* Let {lean}`H` have length $`2`
+in the direction {lean}`a`, and let {lean}`v` be a vertex at the layer $`0`. Write $`F` for the
+slice map from the slice on the vertices $`v + 1_S` to the slice on the vertices $`v + e_a + 1_S`,
+and $`G` for the slice map from the latter to the slice on the vertices $`v + 2 e_a + 1_S`
+({name}`TauCeti.ChainHyperbox.sliceHom`). Then the unit cube above {lean}`v` of the compression of
+{lean}`H` along {lean}`a` is the hypercube ({name}`TauCeti.ChainHypercube.ofFaceMap`) of the
+composite of $`F` and $`G`, with $`G` read as a map from the middle slice to the negative of the top
+one ({name}`TauCeti.ChainHypercube.Hom.negEquiv`): its $`0`-face is the bottom slice, its $`1`-face
+is the negative of the top slice, and its arrows from the one to the other are
+$`\sum_U G_{U,T} \circ F_{S,U}`. -/
 theorem cube_compress_eq_ofFaceMap (hd : d a = 2) {v : ι → ℕ} (hv : v a = 0) :
     (H.compress a (by omega)).cube v =
       ChainHypercube.ofFaceMap
@@ -431,15 +440,16 @@ theorem cube_compress_eq_ofFaceMap (hd : d a = 2) {v : ι → ℕ} (hv : v a = 0
 /-! ### Compressing a hyperbox of any length -/
 
 variable (a) in
-/-- **The composite of the slice maps of a hyperbox** across `n + 1` layers in the direction `a`,
-above a vertex `v`. Relative to the layer of `v`, the slice at the layer `j` is read with the sign
-`(-1)^(j + 1)`: the composite runs from the negative of the bottom slice, on any family of vertices
-`p S = v + 1_S`, to the signed slice of exponent `n` at the layer `n + 1`, on any family of vertices
-`q S = v + n e_a + 1_{a ∪ S}`, through the signed slices at the intermediate layers, and each step
-is the map crossing a layer (`TauCeti.ChainHyperbox.crossingHom`). Its components are the
-composites of the arrows of `H` across the `n + 1` layers
-(`TauCeti.ChainHyperbox.arrow_sliceComp`), and compressing `H` along `a` gives the hypercube of
-this map (`TauCeti.ChainHyperbox.cube_compress_eq_ofFaceMap_sliceComp`). -/
+/-- *The composite of the slice maps of a hyperbox* across $`n + 1` layers in the direction
+{lean}`a`, above a vertex {lean}`v`. Relative to the layer of {lean}`v`, the slice at the layer $`j`
+is read with the sign $`(-1)^{j + 1}`: the composite runs from the negative of the bottom slice, on
+any family of vertices $`p S = v + 1_S`, to the signed slice of exponent {lean}`n` at the layer
+$`n + 1`, on any family of vertices $`q S = v + n e_a + 1_{a \cup S}`, through the signed slices at
+the intermediate layers, and each step is the map crossing a layer
+({name}`TauCeti.ChainHyperbox.crossingHom`). Its components are the composites of the arrows of
+{lean}`H` across the $`n + 1` layers ({forward}`TauCeti.ChainHyperbox.arrow_sliceComp`), and
+compressing {lean}`H` along {lean}`a` gives the hypercube of this map
+({forward}`TauCeti.ChainHyperbox.cube_compress_eq_ofFaceMap_sliceComp`). -/
 def sliceComp (v : ι → ℕ) (p : Finset {b // b ≠ a} → ι → ℕ)
     (hp : ∀ S, p S = cubeVertex v (S.map (Embedding.subtype _))) :
     (n : ℕ) → (q : Finset {b // b ≠ a} → ι → ℕ) →
@@ -455,10 +465,10 @@ def sliceComp (v : ι → ℕ) (p : Finset {b // b ≠ a} → ι → ℕ)
       (fun S ↦ cubeVertex (update v a (v a + (n + 1))) (S.map (Embedding.subtype _)))
       fun S ↦ (cubeVertex_update_insert_map_subtype v (v a + n) S).symm)
 
-/-- **The components of the composite of the slice maps across `n + 1` layers** are the sums, over
-the chains `p S ≤ u_1 ≤ ⋯ ≤ u_n ≤ q T` crossing one layer in direction `a` at each step, of the
-composites `D_{u_n, q T} ∘ ⋯ ∘ D_{u_1, u_2} ∘ D_{p S, u_1}` of the arrows of `H`
-(`TauCeti.ChainHyperbox.compositeArrow`). -/
+/-- *The components of the composite of the slice maps across $`n + 1` layers* are the sums, over
+the chains $`p S \le u_1 \le \cdots \le u_n \le q T` crossing one layer in direction {lean}`a` at
+each step, of the composites $`D_{u_n, q T} \circ \cdots \circ D_{u_1, u_2} \circ D_{p S, u_1}` of
+the arrows of {lean}`H` ({name}`TauCeti.ChainHyperbox.compositeArrow`). -/
 @[simp]
 theorem arrow_sliceComp (v : ι → ℕ) (p : Finset {b // b ≠ a} → ι → ℕ)
     (hp : ∀ S, p S = cubeVertex v (S.map (Embedding.subtype _))) (n : ℕ)
@@ -480,12 +490,13 @@ theorem arrow_sliceComp (v : ι → ℕ) (p : Finset {b // b ≠ a} → ι → �
     -- rewritten here because the proof arguments of `crossingHom` mention the recursive family).
     exact sum_congr rfl fun U _ ↦ by rw [ih]; rfl
 
-/-- **Compressing a hyperbox composes its slice maps.** Let `H` have length `n + 1` in the
-direction `a`, and let `v` be a vertex at the layer `0`. Then the unit cube above `v` of the
-compression of `H` along `a` is the hypercube (`TauCeti.ChainHypercube.ofFaceMap`) of the composite
-of the `n + 1` slice maps of `H` above `v` (`TauCeti.ChainHyperbox.sliceComp`): its `0`-face is the
-bottom slice, its `1`-face is the signed slice of exponent `n` at the top layer, and its arrows from
-the one to the other are the composites of the arrows of `H` across all layers. Over a ring of
+/-- *Compressing a hyperbox composes its slice maps.* Let {lean}`H` have length $`n + 1` in the
+direction {lean}`a`, and let {lean}`v` be a vertex at the layer $`0`. Then the unit cube above
+{lean}`v` of the compression of {lean}`H` along {lean}`a` is the hypercube
+({name}`TauCeti.ChainHypercube.ofFaceMap`) of the composite of the $`n + 1` slice maps of {lean}`H`
+above {lean}`v` ({name}`TauCeti.ChainHyperbox.sliceComp`): its $`0`-face is the bottom slice, its
+$`1`-face is the signed slice of exponent {lean}`n` at the top layer, and its arrows from the one to
+the other are the composites of the arrows of {lean}`H` across all layers. Over a ring of
 characteristic two the signs disappear, and this is the statement of Manolescu and Ozsváth that
 compressing a hyperbox along a direction composes the maps of hypercubes read off it. -/
 theorem cube_compress_eq_ofFaceMap_sliceComp {n : ℕ} (hd : d a = n + 1) {v : ι → ℕ}

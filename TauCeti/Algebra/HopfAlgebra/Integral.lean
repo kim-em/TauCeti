@@ -12,18 +12,22 @@ public import TauCeti.Algebra.Coalgebra.Basic
 public import TauCeti.Algebra.HopfAlgebra.Cointegral.Basic
 public import TauCeti.Algebra.HopfAlgebra.Integral.Basic
 import TauCeti.Algebra.HopfAlgebra.Antipode
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant integrals on Hopf algebras
 
 An invariant integral is a linear functional satisfying a Haar slice identity, agreeing over any
-bialgebra with `TauCeti.IsRightCointegral` and `TauCeti.IsLeftCointegral`
-(`LinearMap.isRightInvariantIntegral_iff_isRightCointegral`,
-`LinearMap.isLeftInvariantIntegral_iff_isLeftCointegral`). On any bialgebra, a left invariant
-integral `φ` and a right invariant integral `ψ` satisfy `φ a * ψ 1 = ψ a * φ 1`, so any normalized
-left invariant integral agrees with any normalized right invariant integral. On a Hopf algebra,
-precomposing with the antipode swaps left and right invariance, whence every normalized one-sided
-invariant integral is antipode-invariant and two-sided invariant.
+bialgebra with {name}`TauCeti.IsRightCointegral` and {name}`TauCeti.IsLeftCointegral`
+({forward}`LinearMap.isRightInvariantIntegral_iff_isRightCointegral`,
+{forward}`LinearMap.isLeftInvariantIntegral_iff_isLeftCointegral`). On any bialgebra, a left
+invariant integral $`\varphi` and a right invariant integral $`\psi` satisfy
+$`\varphi(a) \cdot \psi(1) = \psi(a) \cdot \varphi(1)`, so any normalized left invariant integral
+agrees with any normalized right invariant integral. On a Hopf algebra, precomposing with the
+antipode swaps left and right invariance, whence every normalized one-sided invariant integral is
+antipode-invariant and two-sided invariant.
 
 Over a field, a nonzero right invariant integral has a nondegenerate multiplication pairing in its
 first argument; a nonzero left invariant integral has a nondegenerate pairing in its second
@@ -33,7 +37,7 @@ and to the faithful algebraic GNS construction.
 
 ## References
 
-* T. Timmermann, *An Invitation to Quantum Groups and Duality*, Propositions 2.2.2 and 2.2.4,
+* T. Timmermann, _An Invitation to Quantum Groups and Duality_, Propositions 2.2.2 and 2.2.4,
   for uniqueness, antipode invariance, and algebraic faithfulness of invariant integrals.
 -/
 
@@ -49,11 +53,11 @@ section Bialgebra
 
 variable [CommSemiring R] [Semiring H] [Bialgebra R H]
 
-/-- Right invariance of an algebraic integral: `(h ⊗ id) Δ(a) = h(a) 1`. -/
+/-- Right invariance of an algebraic integral: $`(h \otimes id) \Delta(a) = h(a) 1`. -/
 def IsRightInvariantIntegral (h : H →ₗ[R] R) : Prop :=
   ∀ a, TensorProduct.lid R H (h.rTensor H (Coalgebra.comul a)) = h a • (1 : H)
 
-/-- Left invariance of an algebraic integral: `(id ⊗ h) Δ(a) = h(a) 1`. -/
+/-- Left invariance of an algebraic integral: $`(id \otimes h) \Delta(a) = h(a) 1`. -/
 def IsLeftInvariantIntegral (h : H →ₗ[R] R) : Prop :=
   ∀ a, TensorProduct.rid R H (h.lTensor H (Coalgebra.comul a)) = h a • (1 : H)
 
@@ -69,12 +73,12 @@ theorem isLeftInvariantIntegral_iff : h.IsLeftInvariantIntegral ↔
     ∀ a, TensorProduct.rid R H (h.lTensor H (Coalgebra.comul a)) = h a • (1 : H) :=
   Iff.rfl
 
-/-- `LinearMap.IsRightInvariantIntegral` agrees with `TauCeti.IsRightCointegral`. -/
+/-- {name}`LinearMap.IsRightInvariantIntegral` agrees with {name}`TauCeti.IsRightCointegral`. -/
 theorem isRightInvariantIntegral_iff_isRightCointegral :
     h.IsRightInvariantIntegral ↔ TauCeti.IsRightCointegral h := by
   rw [isRightInvariantIntegral_iff, TauCeti.isRightCointegral_def]
 
-/-- `LinearMap.IsLeftInvariantIntegral` agrees with `TauCeti.IsLeftCointegral`. -/
+/-- {name}`LinearMap.IsLeftInvariantIntegral` agrees with {name}`TauCeti.IsLeftCointegral`. -/
 theorem isLeftInvariantIntegral_iff_isLeftCointegral :
     h.IsLeftInvariantIntegral ↔ TauCeti.IsLeftCointegral h := by
   rw [isLeftInvariantIntegral_iff, TauCeti.isLeftCointegral_def]
@@ -105,8 +109,8 @@ theorem IsLeftInvariantIntegral.sum_sum_mul {a b : H} {ι κ : Type*}
       h (ra.right i * rb.right j) • (ra.left i * rb.left j) = h (a * b) • (1 : H) := by
   simpa [Finset.sum_product] using hh.sum_smul (ra.mul rb)
 
-/-- A left invariant integral `φ` and a right invariant integral `ψ` satisfy
-`φ a * ψ 1 = ψ a * φ 1` on every element `a`. -/
+/-- A left invariant integral {lean}`φ` and a right invariant integral {lean}`ψ` satisfy
+{lean}`φ a * ψ 1 = ψ a * φ 1` on every element {lean}`a`. -/
 theorem IsLeftInvariantIntegral.apply_mul_apply_one_comm {φ ψ : H →ₗ[R] R}
     (hφ : φ.IsLeftInvariantIntegral) (hψ : ψ.IsRightInvariantIntegral) (a : H) :
     φ a * ψ 1 = ψ a * φ 1 := by

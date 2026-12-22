@@ -13,51 +13,59 @@ public import TauCeti.RingTheory.MvPolynomial.Matrix.Exponential
 import Mathlib.Algebra.CharZero.Infinite
 import TauCeti.Algebra.Lie.Weights.Basic
 import TauCeti.LinearAlgebra.Matrix.ToLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root exponentials and the density of the conjugates of a Cartan subalgebra
 
-Let `L` be a finite-dimensional Lie algebra over a field `K` of characteristic zero whose Killing
-form is nondegenerate, and let `H` be a splitting Cartan subalgebra. Choose a nonzero vector
-`e_α` in each root space and list the roots in some order `α₁, …, α_m`. The **root-exponential
-map**
+Let $`L` be a finite-dimensional Lie algebra over a field $`K` of characteristic zero whose Killing
+form is nondegenerate, and let $`H` be a splitting Cartan subalgebra. Choose a nonzero vector
+$`e_{\alpha}` in each root space and list the roots in some order $`\alpha_1, \ldots, \alpha_m`. The
+*root-exponential map*
 
-`φ(t, h) = exp(t₁ ad e_{α₁}) ⋯ exp(t_m ad e_{α_m}) h`,  `t ∈ K^m`, `h ∈ H`,
+$`\varphi(t, h) = \exp(t_1 ad e_{\alpha_1}) \cdots \exp(t_m ad e_{\alpha_m}) h`, $`t \in K^m`,
+$`h \in H`,
 
-takes values in the conjugates `Int(L) · H` of `H` under the group `Int(L)` of inner automorphisms
-(`TauCeti.intLieAlgebra`). Each `ad e_α` is nilpotent, so each exponential is a finite sum and the
-coordinates of `φ` in a basis of `L` are polynomials in `t` and in the coordinates of `h`.
+takes values in the conjugates $`\operatorname{Int}(L) \cdot H` of $`H` under the group
+$`\operatorname{Int}(L)` of inner automorphisms ({name}`TauCeti.intLieAlgebra`). Each
+$`ad e_{\alpha}` is nilpotent, so each exponential is a finite sum and the coordinates of $`\varphi`
+in a basis of $`L` are polynomials in $`t` and in the coordinates of $`h`.
 
-At a point `(0, h₀)` the differential of `φ` sends `(τ, η)` to `η + ∑ τ_α ⁅e_α, h₀⁆`, and
-`⁅e_α, h₀⁆ = -α(h₀) e_α`. If no root vanishes at `h₀` (such an `h₀` exists because `K` is
-infinite) the image of the differential contains `H` and every root space, so by the root space
-decomposition it is all of `L`. A polynomial map whose differential is surjective at one point is
-dominant (`TauCeti.eq_zero_of_forall_eval_eq_zero_of_mulVec_surjective_jacobiMatrixAt`), so:
+At a point $`(0, h_0)` the differential of $`\varphi` sends $`(\tau, \eta)` to
+$`\eta + \sum \tau_{\alpha} [e_{\alpha}, h_0]`, and $`[e_{\alpha}, h_0] = -\alpha(h_0) e_{\alpha}`.
+If no root vanishes at $`h_0` (such an $`h_0` exists because $`K` is infinite) the image of the
+differential contains $`H` and every root space, so by the root space decomposition it is all of
+$`L`. A polynomial map whose differential is surjective at one point is dominant
+({name}`TauCeti.eq_zero_of_forall_eval_eq_zero_of_mulVec_surjective_jacobiMatrixAt`), so:
 
-**a polynomial function on `L` that vanishes on `Int(L) · H` is zero.**
+*a polynomial function on $`L` that vanishes on $`\operatorname{Int}(L) \cdot H` is zero.*
 
 This is the density statement on which the injectivity half of Chevalley's restriction theorem
-rests: an `Int(L)`-invariant polynomial function vanishing on `H` vanishes on `Int(L) · H`, hence
-everywhere.
+rests: an $`\operatorname{Int}(L)`-invariant polynomial function vanishing on $`H` vanishes on
+$`\operatorname{Int}(L) \cdot H`, hence everywhere.
 
 The differential is computed by evaluating the coordinate polynomials at a dual-number point
-(`TauCeti.jacobiMatrixAt_mulVec_apply_eq_snd_aeval`): every exponential becomes `1 + ε τ_α ad e_α`,
-and the product of these is `1 + ε ∑ τ_α ad e_α` because `ε² = 0`.
+({name}`TauCeti.jacobiMatrixAt_mulVec_apply_eq_snd_aeval`): every exponential becomes
+$`1 + \varepsilon \tau_{\alpha} ad e_{\alpha}`, and the product of these is
+$`1 + \varepsilon \sum \tau_{\alpha} \operatorname{ad} e_{\alpha}` because $`\varepsilon^2 = 0`.
 
 ## Main results
 
-* `LieSubalgebra.exists_rootExponentialPolynomialParametrization`: a polynomial family, in the
-  coordinates of a basis of `L`, whose values all lie in `Int(L) · H` and whose Jacobian matrix
-  is surjective at some point.
-* `LieSubalgebra.polynomial_eq_zero_of_intCartan`: a polynomial in the coordinates of a basis
-  of `L` that vanishes on `Int(L) · H` is zero.
-* `LieSubalgebra.polynomial_eq_zero_of_invariant_of_cartan`: an `Int(L)`-invariant polynomial
-  that vanishes on `H` is zero.
+* {forward}`LieSubalgebra.exists_rootExponentialPolynomialParametrization`: a polynomial family, in
+  the coordinates of a basis of $`L`, whose values all lie in $`\operatorname{Int}(L) \cdot H` and
+  whose Jacobian matrix is surjective at some point.
+* {forward}`LieSubalgebra.polynomial_eq_zero_of_intCartan`: a polynomial in the coordinates of a
+  basis of $`L` that vanishes on $`\operatorname{Int}(L) \cdot H` is zero.
+* {forward}`LieSubalgebra.polynomial_eq_zero_of_invariant_of_cartan`: an
+  $`\operatorname{Int}(L)`-invariant polynomial that vanishes on $`H` is zero.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §23.1, where
-  the injectivity of the Chevalley restriction map is proved by the density of `Int(L) · H`.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §23.1, where the
+  injectivity of the Chevalley restriction map is proved by the density of
+  $`\operatorname{Int}(L) \cdot H`.
 -/
 
 public section
@@ -74,12 +82,14 @@ variable (H : LieSubalgebra K L)
 variable [CharZero K] [LieAlgebra ℚ L] [FiniteDimensional K L] [LieAlgebra.IsKilling K L]
   [H.IsCartanSubalgebra] [IsTriangularizable K H L]
 
-/-- **The root-exponential parametrization of the conjugates of a Cartan subalgebra.** Given a
-basis `b` of `L` and a basis `bH` of the splitting Cartan subalgebra `H`, there is a family of
-polynomials in one variable for each root and one for each basis vector of `H`, with these two
-properties: its values, read in the coordinates of `b`, are all of the form `g h` with `g` in
-`Int(L)` and `h ∈ H`, and its Jacobian matrix is surjective at some point. The polynomials are the
-coordinates of `(t, h) ↦ ∏_α exp(t_α ad e_α) h` for chosen root vectors `e_α`. -/
+/-- *The root-exponential parametrization of the conjugates of a Cartan subalgebra.* Given a basis
+{lean}`b` of {lean}`L` and a basis {lean}`bH` of the splitting Cartan subalgebra {lean}`H`, there is
+a family of polynomials in one variable for each root and one for each basis vector of {lean}`H`,
+with these two properties: its values, read in the coordinates of {lean}`b`, are all of the form
+$`g h` with $`g` in $`\operatorname{Int}(L)` and $`h \in H`, and its Jacobian matrix is surjective
+at some point. The polynomials are the coordinates of
+$`(t, h) \mapsto \prod_{\alpha} \exp(t_{\alpha} ad e_{\alpha}) h` for chosen root vectors
+$`e_{\alpha}`. -/
 theorem exists_rootExponentialPolynomialParametrization {ι κ : Type*}
     [Finite ι] [Fintype κ] (b : Module.Basis ι K L) (bH : Module.Basis κ K H) :
     ∃ p : ι → MvPolynomial (H.root ⊕ κ) K,
@@ -139,9 +149,10 @@ theorem exists_rootExponentialPolynomialParametrization {ι κ : Type*}
       · simp [c, map_sum]
 
 omit [FiniteDimensional K L] in
-/-- **A polynomial vanishing on the conjugates of a Cartan subalgebra is zero.** In the coordinates
-of a basis `b` of `L`, a polynomial that vanishes at `g h` for every inner automorphism
-`g ∈ Int(L)` and every `h` in the splitting Cartan subalgebra `H` is the zero polynomial. -/
+/-- *A polynomial vanishing on the conjugates of a Cartan subalgebra is zero.* In the coordinates of
+a basis {lean}`b` of {lean}`L`, a polynomial that vanishes at $`g h` for every inner automorphism
+$`g \in \operatorname{Int}(L)` and every $`h` in the splitting Cartan subalgebra {lean}`H` is the
+zero polynomial. -/
 theorem polynomial_eq_zero_of_intCartan {ι : Type*} [Finite ι]
     (b : Module.Basis ι K L) {q : MvPolynomial ι K}
     (hq : ∀ g ∈ intLieAlgebra K L, ∀ h ∈ H, eval (b.equivFun (g • h)) q = 0) : q = 0 := by
@@ -154,9 +165,9 @@ theorem polynomial_eq_zero_of_intCartan {ι : Type*} [Finite ι]
   exact hq g hg h hh
 
 omit [FiniteDimensional K L] in
-/-- **Chevalley injectivity on polynomials.** In the coordinates of a basis `b` of `L`, a
-polynomial invariant under the inner automorphisms `Int(L)` that vanishes on the splitting Cartan
-subalgebra `H` is the zero polynomial. -/
+/-- *Chevalley injectivity on polynomials.* In the coordinates of a basis {lean}`b` of {lean}`L`, a
+polynomial invariant under the inner automorphisms $`\operatorname{Int}(L)` that vanishes on the
+splitting Cartan subalgebra {lean}`H` is the zero polynomial. -/
 theorem polynomial_eq_zero_of_invariant_of_cartan {ι : Type*} [Finite ι]
     (b : Module.Basis ι K L) {q : MvPolynomial ι K}
     (hinv : ∀ g ∈ intLieAlgebra K L, ∀ x : L, eval (b.equivFun (g • x)) q = eval (b.equivFun x) q)

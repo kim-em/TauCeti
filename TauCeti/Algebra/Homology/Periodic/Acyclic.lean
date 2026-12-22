@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 public import Mathlib.Algebra.Homology.HomologySequence
 public import Mathlib.CategoryTheory.Triangulated.HomologicalFunctor
 
+set_option doc.verso true
+
 /-!
 # Acyclic periodic complexes
 
@@ -18,13 +20,13 @@ with zero homology in every residue form a triangulated subcategory, closed unde
 This is the kernel used in the Verdier construction of the periodic derived category.
 
 The shift comparison follows Joël Riou's short-complex construction in
-`Mathlib.Algebra.Homology.HomotopyCategory.ShiftSequence`. The homological-functor argument
-follows `Mathlib.Algebra.Homology.HomotopyCategory.HomologicalFunctor`, using the
-componentwise split conflations that define the periodic triangulation.
+{module -checked}`Mathlib.Algebra.Homology.HomotopyCategory.ShiftSequence`. The homological-functor
+argument follows {module -checked}`Mathlib.Algebra.Homology.HomotopyCategory.HomologicalFunctor`,
+using the componentwise split conflations that define the periodic triangulation.
 
 ## References
 
-* T. Stai, *The triangulated hull of periodic complexes*, Sections 3.1–3.2.
+* T. Stai, _The triangulated hull of periodic complexes_, Sections 3.1–3.2.
 -/
 
 public section

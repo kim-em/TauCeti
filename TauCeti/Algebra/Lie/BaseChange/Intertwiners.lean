@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Lie.BaseChange.Module
 public import TauCeti.Algebra.Lie.BaseChange.MaxTrivSubmodule
 public import TauCeti.LinearAlgebra.TensorProduct.Hom
 
+set_option doc.verso true
+
 /-!
 # Scalar extension of Lie-module Hom spaces
 
@@ -19,13 +21,13 @@ representations to be compared with their scalar extensions without assuming tha
 intertwiners individually descend.
 
 The construction uses Mathlib's identification of Lie-module maps with invariant vectors in
-the linear-map module, together with `LinearMap.isBaseChange_baseChangeHom` and
-`LieModule.maxTrivSubmodule_baseChange`.
+the linear-map module, together with {name}`LinearMap.isBaseChange_baseChangeHom` and
+{name}`LieModule.maxTrivSubmodule_baseChange`.
 
 ## References
 
-* Bourbaki, *Lie Groups and Lie Algebras*, Chapter I, §2 (representations and scalar extension).
-* Jantzen, *Representations of Algebraic Groups*, II.1 (integral forms and scalar extension).
+* Bourbaki, _Lie Groups and Lie Algebras_, Chapter I, §2 (representations and scalar extension).
+* Jantzen, _Representations of Algebraic Groups_, II.1 (integral forms and scalar extension).
 -/
 
 public section

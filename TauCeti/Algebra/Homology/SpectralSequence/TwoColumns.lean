@@ -8,36 +8,41 @@ module
 public import TauCeti.Algebra.Homology.SpectralSequence.Convergence.Basic
 public import TauCeti.Algebra.Homology.SpectralSequence.Degeneration
 public import TauCeti.CategoryTheory.Filtration.Concentrated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Converging spectral sequences with two columns
 
-Let `E` be a cohomological spectral sequence starting on the page `2` whose page `2` vanishes
-outside the columns `p = p₀` and `p = p₀ + 1`. Then `E` degenerates at the page `2`
-(`CategoryTheory.SpectralSequence.degeneratesAt_two_of_twoColumns`).
+Let $`E` be a cohomological spectral sequence starting on the page $`2` whose page $`2` vanishes
+outside the columns $`p = p_0` and $`p = p_0 + 1`. Then $`E` degenerates at the page $`2`
+({name}`CategoryTheory.SpectralSequence.degeneratesAt_two_of_twoColumns`).
 
-If `E` converges in degree `n` to a filtered object `H n`, with the cohomological bidegree
-assignment, the graded pieces `gr^p H^n` vanish for `p ∉ {p₀, p₀ + 1}`, so the filtration is
-`H^n = F^{p₀} ⊇ F^{p₀+1} ⊇ F^{p₀+2} = 0`. The short exact sequence
-`0 ⟶ F^{p₀+1} H^n ⟶ H^n ⟶ H^n / F^{p₀+1} ⟶ 0` (`TauCeti.cokernelSequence_shortExact` of the
-inclusion `F^{p₀+1} H^n ⟶ H^n`) then reads `0 ⟶ E_2^{p₀+1,n-p₀-1} ⟶ H^n ⟶ E_2^{p₀,n-p₀} ⟶ 0`,
-through `CategoryTheory.SpectralSequence.Convergence.twoColumnsX₁Iso` and
-`CategoryTheory.SpectralSequence.Convergence.twoColumnsX₃Iso`.
+If $`E` converges in degree $`n` to a filtered object $`H(n)`, with the cohomological bidegree
+assignment, the graded pieces $`gr^p H^n` vanish for $`p \notin \{p_0, p_0 + 1\}`, so the filtration
+is $`H^n = F^{p_0} \supseteq F^{p_0+1} \supseteq F^{p_0+2} = 0`. The short exact sequence
+$`0 \longrightarrow F^{p_0+1} H^n \longrightarrow H^n \longrightarrow H^n / F^{p_0+1} \longrightarrow 0`
+({name (scope := "TauCeti.Algebra.Homology.ShortComplex.ShortExact")}`TauCeti.cokernelSequence_shortExact`
+of the inclusion $`F^{p_0+1} H^n \longrightarrow H^n`) then reads
+$`0 \longrightarrow E_2^{p_0+1,n-p_0-1} \longrightarrow H^n \longrightarrow E_2^{p_0,n-p_0} \longrightarrow 0`,
+through {forward}`CategoryTheory.SpectralSequence.Convergence.twoColumnsX₁Iso` and
+{forward}`CategoryTheory.SpectralSequence.Convergence.twoColumnsX₃Iso`.
 
 ## Main declarations
 
-* `CategoryTheory.SpectralSequence.Convergence.step_eq_top_of_twoColumns`,
-  `CategoryTheory.SpectralSequence.Convergence.step_add_two_eq_bot_of_twoColumns`: the abutment
-  filtration is `H^n = F^{p₀} ⊇ F^{p₀+1} ⊇ F^{p₀+2} = 0`.
-* `CategoryTheory.SpectralSequence.Convergence.twoColumnsX₁Iso`,
-  `CategoryTheory.SpectralSequence.Convergence.twoColumnsX₃Iso`: the identifications
-  `F^{p₀+1} H^n ≅ E_2^{p₀+1,n-p₀-1}` and `H^n / F^{p₀+1} H^n ≅ E_2^{p₀,n-p₀}`.
+* {forward}`CategoryTheory.SpectralSequence.Convergence.step_eq_top_of_twoColumns`,
+  {forward}`CategoryTheory.SpectralSequence.Convergence.step_add_two_eq_bot_of_twoColumns`: the
+  abutment filtration is $`H^n = F^{p_0} \supseteq F^{p_0+1} \supseteq F^{p_0+2} = 0`.
+* {forward}`CategoryTheory.SpectralSequence.Convergence.twoColumnsX₁Iso`,
+  {forward}`CategoryTheory.SpectralSequence.Convergence.twoColumnsX₃Iso`: the identifications
+  $`F^{p_0+1} H^n \cong E_2^{p_0+1,n-p_0-1}` and $`H^n / F^{p_0+1} H^n \cong E_2^{p_0,n-p_0}`.
 
 ## References
 
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge University Press, 1994, §5.2,
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge University Press, 1994, §5.2,
   the exercise on spectral sequences with two columns.
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge University Press, 2001,
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge University Press, 2001,
   Chapter 2.
 -/
 
@@ -61,8 +66,8 @@ variable (V : E.WeakConvergence (TauCeti.BidegreeAssignment.cohomological 2) I H
 
 include V hE hn
 
-/-- `WeakConvergence.grIsoPageXOfStabilisesAt` at the position `(p, n - p)`, where the
-spectral sequence degenerates by `degeneratesAt_two_of_twoColumns`. -/
+/-- {name}`WeakConvergence.grIsoPageXOfStabilisesAt` at the position $`(p, n - p)`, where the
+spectral sequence degenerates by {name}`degeneratesAt_two_of_twoColumns`. -/
 private noncomputable def grIsoPageTwoXOfTwoColumns (p : ℤ) :
     (FilteredObject.gr p).obj (H n) ≅ (E.page 2 le_rfl).X (p, n - p) :=
   (FilteredObject.gr p).mapIso (eqToIso (by
@@ -71,8 +76,8 @@ private noncomputable def grIsoPageTwoXOfTwoColumns (p : ℤ) :
       (by simpa only [TauCeti.BidegreeAssignment.cohomological_deg, add_sub_cancel] using hn)
       2 le_rfl ((E.degeneratesAt_two_of_twoColumns p₀ hE).stabilisesAt _)
 
-/-- In a weakly converging two-column spectral sequence, the graded pieces `gr^p H^n` vanish
-outside `p ∈ {p₀, p₀ + 1}`. -/
+/-- In a weakly converging two-column spectral sequence, the graded pieces $`gr^p H^n` vanish
+outside {lean}`p ∈ ({p₀, p₀ + 1} : Set ℤ)`. -/
 lemma isZero_gr_of_twoColumns (p : ℤ) (hp₀ : p ≠ p₀) (hp₁ : p ≠ p₀ + 1) :
     IsZero ((FilteredObject.gr p).obj (H n)) :=
   (hE (p, n - p) hp₀ hp₁).of_iso (V.grIsoPageTwoXOfTwoColumns p₀ hE hn p)
@@ -88,18 +93,18 @@ variable (V : E.Convergence (TauCeti.BidegreeAssignment.cohomological 2) I H) (p
 
 include V hE hn
 
-/-- In a converging two-column spectral sequence, the step `F^{p₀} H^n` is the whole abutment. -/
+/-- In a converging two-column spectral sequence, the step $`F^{p_0} H^n` is the whole abutment. -/
 lemma step_eq_top_of_twoColumns : (H n).step (op p₀) = ⊤ :=
   (V.isExhaustive n hn).step_eq_top_of_forall_isZero_gr fun p hp ↦
     V.toWeakConvergence.isZero_gr_of_twoColumns p₀ hE hn p (by lia) (by lia)
 
-/-- In a converging two-column spectral sequence, the step `F^{p₀+2} H^n` is zero. -/
+/-- In a converging two-column spectral sequence, the step $`F^{p_0+2} H^n` is zero. -/
 lemma step_add_two_eq_bot_of_twoColumns : (H n).step (op (p₀ + 2)) = ⊥ :=
   (V.isSeparated n hn).step_eq_bot_of_forall_isZero_gr fun p hp ↦
     V.toWeakConvergence.isZero_gr_of_twoColumns p₀ hE hn p (by lia) (by lia)
 
-/-- **Two columns, the subobject.** In a converging two-column spectral sequence, the step
-`F^{p₀+1} H^n` is the object `E_2^{p₀+1,n-p₀-1}` of the page `2`. -/
+/-- *Two columns, the subobject.* In a converging two-column spectral sequence, the step
+$`F^{p_0+1} H^n` is the object $`E_2^{p_0+1,n-p_0-1}` of the page $`2`. -/
 noncomputable def twoColumnsX₁Iso :
     (ShortComplex.cokernelSequence ((H n).stepι (op (p₀ + 1)))).X₁ ≅
       (E.page 2 le_rfl).X (p₀ + 1, n - (p₀ + 1)) :=
@@ -109,8 +114,8 @@ noncomputable def twoColumnsX₁Iso :
       exact V.step_add_two_eq_bot_of_twoColumns p₀ hE hn)).symm ≪≫
     V.toWeakConvergence.grIsoPageTwoXOfTwoColumns p₀ hE hn (p₀ + 1)
 
-/-- `twoColumnsX₁Iso` is the inverse of `FilteredObject.grIsoOfStepEqBot` followed by
-`WeakConvergence.grIsoPageXOfStabilisesAt` at the position `(p₀ + 1, n - (p₀ + 1))`. -/
+/-- {name}`twoColumnsX₁Iso` is the inverse of {name}`FilteredObject.grIsoOfStepEqBot` followed by
+{name}`WeakConvergence.grIsoPageXOfStabilisesAt` at the position $`(p_0 + 1, n - (p_0 + 1))`. -/
 theorem twoColumnsX₁Iso_def :
     V.twoColumnsX₁Iso p₀ hE hn =
       eqToIso (ShortComplex.cokernelSequence_X₁ _) ≪≫
@@ -124,8 +129,8 @@ theorem twoColumnsX₁Iso_def :
           2 le_rfl ((E.degeneratesAt_two_of_twoColumns p₀ hE).stabilisesAt _) :=
   (rfl)
 
-/-- **Two columns, the quotient.** In a converging two-column spectral sequence, the quotient
-`H^n / F^{p₀+1} H^n` is the object `E_2^{p₀,n-p₀}` of the page `2`. -/
+/-- *Two columns, the quotient.* In a converging two-column spectral sequence, the quotient
+$`H^n / F^{p_0+1} H^n` is the object $`E_2^{p_0,n-p_0}` of the page $`2`. -/
 noncomputable def twoColumnsX₃Iso :
     (ShortComplex.cokernelSequence ((H n).stepι (op (p₀ + 1)))).X₃ ≅
       (E.page 2 le_rfl).X (p₀, n - p₀) :=
@@ -133,8 +138,8 @@ noncomputable def twoColumnsX₃Iso :
     ((H n).grIsoOfStepEqTop p₀ (V.step_eq_top_of_twoColumns p₀ hE hn)).symm ≪≫
     V.toWeakConvergence.grIsoPageTwoXOfTwoColumns p₀ hE hn p₀
 
-/-- `twoColumnsX₃Iso` is the inverse of `FilteredObject.grIsoOfStepEqTop` followed by
-`WeakConvergence.grIsoPageXOfStabilisesAt` at the position `(p₀, n - p₀)`. -/
+/-- {name}`twoColumnsX₃Iso` is the inverse of {name}`FilteredObject.grIsoOfStepEqTop` followed by
+{name}`WeakConvergence.grIsoPageXOfStabilisesAt` at the position $`(p_0, n - p_0)`. -/
 theorem twoColumnsX₃Iso_def :
     V.twoColumnsX₃Iso p₀ hE hn =
       eqToIso (ShortComplex.cokernelSequence_X₃ _) ≪≫

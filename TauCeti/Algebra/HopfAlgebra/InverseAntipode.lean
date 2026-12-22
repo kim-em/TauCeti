@@ -7,25 +7,32 @@ module
 
 public import Mathlib.RingTheory.HopfAlgebra.Convolution
 public import TauCeti.Algebra.HopfAlgebra.Antipode
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inverse of a bijective antipode
 
-For a Hopf algebra with explicitly supplied bijective antipode, `inverseAntipode`
-is its inverse linear map. It reverses multiplication, and its two inverse laws
-allow the contragredient actions through `S` and `S⁻¹` to cancel on mixed double
-duals. No commutativity or star structure is assumed. In a finite representation
-`∑ a₁ ⊗ a₂` of the coproduct, its cancellation identities read `∑ S⁻¹(a₂) a₁ = ε(a)` and
-`∑ a₂ S⁻¹(a₁) = ε(a)`.
+For a Hopf algebra with explicitly supplied bijective antipode,
+{forward (full := TauCeti.HopfAlgebra.inverseAntipode)}`inverseAntipode` is its inverse linear map.
+It reverses multiplication, and its two inverse laws allow the contragredient actions through $`S`
+and $`S^{-1}` to cancel on mixed double duals. No commutativity or star structure is assumed. In a
+finite representation $`\sum a_1 \otimes a_2` of the coproduct, its cancellation identities read
+$`\sum S^{-1}(a_2) a_1 = \varepsilon(a)` and $`\sum a_2 S^{-1}(a_1) = \varepsilon(a)`.
 
-Bijectivity holds in particular when `S²` is an inner automorphism `a ↦ g a g⁻¹`
-(`antipode_bijective_of_antipode_antipode`), as for the group-like element `K⁻¹` of
-`U_q(sl₂)`, and when `S` is involutive, as in a cocommutative Hopf algebra, where
-`inverseAntipode` agrees with `antipode` (`inverseAntipode_eq_antipode_of_involutive` and
-`inverseAntipode_eq_antipode_of_isCocomm`).
+Bijectivity holds in particular when $`S^2` is an inner automorphism $`a \mapsto g a g^{-1}`
+({forward (full := TauCeti.HopfAlgebra.antipode_bijective_of_antipode_antipode)}`antipode_bijective_of_antipode_antipode`),
+as for the group-like element $`K^{-1}` of $`U_q(sl_2)`, and when $`S` is involutive, as in a
+cocommutative Hopf algebra, where
+{forward (full := TauCeti.HopfAlgebra.inverseAntipode)}`inverseAntipode` agrees with
+{name (full := HopfAlgebraStruct.antipode)}`antipode`
+({forward (full := TauCeti.HopfAlgebra.inverseAntipode_eq_antipode_of_involutive)}`inverseAntipode_eq_antipode_of_involutive`
+and
+{forward (full := TauCeti.HopfAlgebra.inverseAntipode_eq_antipode_of_isCocomm)}`inverseAntipode_eq_antipode_of_isCocomm`).
 
-The construction uses Mathlib's `LinearEquiv.ofBijective`. See C. Kassel,
-*Quantum Groups*, Chapter III, for inverse-antipode duality.
+The construction uses Mathlib's {name}`LinearEquiv.ofBijective`. See C. Kassel,
+_Quantum Groups_, Chapter III, for inverse-antipode duality.
 -/
 
 public noncomputable section
@@ -36,8 +43,8 @@ open _root_.HopfAlgebra
 
 variable {R H : Type*} [CommSemiring R] [Semiring H] [_root_.HopfAlgebra R H]
 
-/-- If the square of the antipode is the inner automorphism `a ↦ g a g⁻¹` of a unit `g`, then
-the antipode is bijective. -/
+/-- If the square of the antipode is the inner automorphism $`a \mapsto g a g^{-1}` of a unit
+{lean}`g`, then the antipode is bijective. -/
 theorem antipode_bijective_of_antipode_antipode {g : Hˣ}
     (hg : ∀ a : H, antipode R (antipode R a) = g * a * ↑g⁻¹) :
     Function.Bijective (antipode R : H →ₗ[R] H) := by
@@ -128,7 +135,8 @@ theorem mul_inverseAntipode_lTensor_comm_comul_apply
   rw [← ht, mul_antipode_lTensor_comul_apply, inverseAntipode_algebraMap]
 
 /-- The inverse antipode cancels the first leg of the reversed coproduct, in any finite
-representation `∑ᵢ a₁ᵢ ⊗ a₂ᵢ` of the coproduct of `a`: `∑ᵢ S⁻¹(a₂ᵢ) a₁ᵢ = ε(a)`. -/
+representation $`\sum_i a_{1i} \otimes a_{2i}` of the coproduct of {lean}`a`:
+$`\sum_i S^{-1}(a_{2i}) a_{1i} = \varepsilon(a)`. -/
 theorem sum_inverseAntipode_mul_eq_algebraMap_counit
     (hS : Function.Bijective (antipode R : H →ₗ[R] H)) {a : H} {ι : Type*}
     (𝓡 : Coalgebra.Repr R a ι) :
@@ -137,7 +145,8 @@ theorem sum_inverseAntipode_mul_eq_algebraMap_counit
   simpa [← 𝓡.eq, map_sum] using mul_inverseAntipode_rTensor_comm_comul_apply hS a
 
 /-- The inverse antipode cancels the second leg of the reversed coproduct, in any finite
-representation `∑ᵢ a₁ᵢ ⊗ a₂ᵢ` of the coproduct of `a`: `∑ᵢ a₂ᵢ S⁻¹(a₁ᵢ) = ε(a)`. -/
+representation $`\sum_i a_{1i} \otimes a_{2i}` of the coproduct of {lean}`a`:
+$`\sum_i a_{2i} S^{-1}(a_{1i}) = \varepsilon(a)`. -/
 theorem sum_mul_inverseAntipode_eq_algebraMap_counit
     (hS : Function.Bijective (antipode R : H →ₗ[R] H)) {a : H} {ι : Type*}
     (𝓡 : Coalgebra.Repr R a ι) :
@@ -146,8 +155,9 @@ theorem sum_mul_inverseAntipode_eq_algebraMap_counit
   simpa [← 𝓡.eq, map_sum] using mul_inverseAntipode_lTensor_comm_comul_apply hS a
 
 /-- Coassociativity and the inverse antipode cancel in the reversed first factor of an iterated
-coproduct: `∑ S⁻¹(a₂₁) a₁ ⊗ a₂₂ = 1 ⊗ a`, in finite representations `∑ᵢ a₁ᵢ ⊗ a₂ᵢ` of the
-coproduct of `a` and `∑ⱼ a₂ᵢ₁ⱼ ⊗ a₂ᵢ₂ⱼ` of the coproduct of each `a₂ᵢ`. -/
+coproduct: $`\sum S^{-1}(a_{21}) a_1 \otimes a_{22} = 1 \otimes a`, in finite representations
+$`\sum_i a_{1i} \otimes a_{2i}` of the coproduct of {lean}`a` and
+$`\sum_j a_{2i1j} \otimes a_{2i2j}` of the coproduct of each $`a_{2i}`. -/
 theorem sum_inverseAntipode_mul_tmul_eq
     (hS : Function.Bijective (antipode R : H →ₗ[R] H)) {a : H} {ι : Type*} {κ : ι → Type*}
     (𝓡 : Coalgebra.Repr R a ι) (𝓡₂ : (i : ι) → Coalgebra.Repr R (𝓡.right i) (κ i)) :
@@ -164,8 +174,9 @@ theorem sum_inverseAntipode_mul_tmul_eq
     Algebra.algebraMap_eq_smul_one, TensorProduct.smul_tmul'] using key.symm
 
 /-- Coassociativity and the inverse antipode cancel in the first factor of an iterated coproduct:
-`∑ a₂₁ S⁻¹(a₁) ⊗ a₂₂ = 1 ⊗ a`, in finite representations `∑ᵢ a₁ᵢ ⊗ a₂ᵢ` of the coproduct of `a`
-and `∑ⱼ a₂ᵢ₁ⱼ ⊗ a₂ᵢ₂ⱼ` of the coproduct of each `a₂ᵢ`. -/
+$`\sum a_{21} S^{-1}(a_1) \otimes a_{22} = 1 \otimes a`, in finite representations
+$`\sum_i a_{1i} \otimes a_{2i}` of the coproduct of {lean}`a` and
+$`\sum_j a_{2i1j} \otimes a_{2i2j}` of the coproduct of each $`a_{2i}`. -/
 theorem sum_mul_inverseAntipode_tmul_eq
     (hS : Function.Bijective (antipode R : H →ₗ[R] H)) {a : H} {ι : Type*} {κ : ι → Type*}
     (𝓡 : Coalgebra.Repr R a ι) (𝓡₂ : (i : ι) → Coalgebra.Repr R (𝓡.right i) (κ i)) :

@@ -10,99 +10,128 @@ public import Mathlib.Algebra.Homology.HomotopyCofiber
 public import TauCeti.Algebra.Homology.HomologySequenceLemmas
 public import TauCeti.Algebra.Homology.Homotopy
 public import TauCeti.Algebra.Homology.OneObject
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mapping cones of split monomorphisms, and maps of mapping cones
 
-Let `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` be a short complex of homological complexes which is split in the
-category of complexes: the retraction `r : X₂ ⟶ X₁` of `f` and the section `s : X₃ ⟶ X₂` of `g`
-are chain maps. Then the mapping cone `homotopyCofiber f` of `f` is homotopy equivalent to the
-cokernel `X₃`. The map from the cone is `homotopyCofiber.desc f g`, which exists because
-`f ≫ g = 0`, and its homotopy inverse is `s` followed by the inclusion `homotopyCofiber.inr f` of
-`X₂` into the cone. One composite is `s ≫ g = 𝟙`, and the other is homotopic to the identity
-through the homotopy which sends the `X₂`-summand of the cone to its `X₁`-summand by `-r`.
+Let $`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` be a short
+complex of homological complexes which is split in the category of complexes: the retraction
+$`r : X_2 \longrightarrow X_1` of $`f` and the section $`s : X_3 \longrightarrow X_2` of $`g` are
+chain maps. Then the mapping cone $`\operatorname{homotopyCofiber}(f)` of $`f` is homotopy
+equivalent to the cokernel $`X_3`. The map from the cone is
+{name (full := HomologicalComplex.homotopyCofiber.desc)}`homotopyCofiber.desc` applied to $`f` and
+$`g`, which exists because $`f \gg g = 0`, and its homotopy inverse is $`s` followed by the
+inclusion {name (full := HomologicalComplex.homotopyCofiber.inr)}`homotopyCofiber.inr` of $`X_2`
+into the cone for $`f`. One composite is $`s \gg g = 𝟙`, and the other is homotopic to the
+identity through the homotopy which sends the $`X_2`-summand of the cone to its $`X_1`-summand
+by $`-r`.
 
-We assume, as Mathlib's `homotopyCofiber.inrCompHomotopy` does, that every index of the complex
-shape is the target of some relation. This holds for `ComplexShape.up ℤ`, `ComplexShape.down ℤ`
-and the one-object shape `ComplexShape.refl Unit`.
+We assume, as Mathlib's
+{name (full := HomologicalComplex.homotopyCofiber.inrCompHomotopy)}`homotopyCofiber.inrCompHomotopy`
+does, that every index of the complex shape is the target of some relation. This holds for
+{lean}`ComplexShape.up ℤ`, {lean}`ComplexShape.down ℤ` and the one-object shape
+{lean}`ComplexShape.refl Unit`.
 
-The motivating example is multiplication by `X - a` on the polynomial extension `A[X] ⊗[A] K` of
-a complex `K` of `A`-modules, split by division by `X - a` and by the constant polynomials (see
-`TauCeti.Algebra.Homology.PolynomialExtension`). This is how the stabilization invariance of grid
-homology compares a grid complex with the mapping cone of `V₁ - V₂`.
+The motivating example is multiplication by $`X - a` on the polynomial extension
+$`A[X] \otimes_{A} K` of a complex $`K` of $`A`-modules, split by division by $`X - a` and by the
+constant polynomials (see {module -checked}`TauCeti.Algebra.Homology.PolynomialExtension`). This is
+how the stabilization invariance of grid homology compares a grid complex with the mapping cone of
+$`V_1 - V_2`.
 
-Conversely, a one-object complex (over the shape `ComplexShape.refl Unit`) whose object splits as
-a direct sum `K ⊕ L`, with `L` a subcomplex, is the mapping cone of the component `K ⟶ L` of its
-differential. This is how the unblocked complex of a stabilized grid diagram is presented as a
-mapping cone.
+Conversely, a one-object complex (over the shape {lean}`ComplexShape.refl Unit`) whose object splits
+as a direct sum $`K \oplus L`, with $`L` a subcomplex, is the mapping cone of the component
+$`K \longrightarrow L` of its differential. This is how the unblocked complex of a stabilized grid
+diagram is presented as a mapping cone.
 
-The mapping cone of an identity is contractible (`homotopyCofiber.homotopyToZeroOfId`), the
-analogue for `homotopyCofiber` of Mathlib's `CochainComplex.mappingCone.homotopyToZeroOfId`.
+The mapping cone of an identity is contractible
+({forward (full := HomologicalComplex.homotopyCofiber.homotopyToZeroOfId)}`homotopyCofiber.homotopyToZeroOfId`),
+the analogue for {name (full := HomologicalComplex.homotopyCofiber)}`homotopyCofiber` of Mathlib's
+{name (scope := "Mathlib.Algebra.Homology.HomotopyCategory.Pretriangulated")}`CochainComplex.mappingCone.homotopyToZeroOfId`.
 
-Finally, a morphism of arrows `α` from `φ : F ⟶ G` to `φ' : F' ⟶ G'` induces a map of mapping
-cones `homotopyCofiber.mapArrowHom φ φ' _ α`. If both components of `α` are
-quasi-isomorphisms, so is the induced map of cones; comparing with the acyclic cone of `𝟙 F`,
-the mapping cone of a quasi-isomorphism is acyclic. For grid stabilization, this transfers a
-quasi-isomorphism on the off-center states to the comparison map for the whole stabilized
-complex. Both cones sit in the degreewise split short exact sequences
-`G ⟶ homotopyCofiber φ ⟶ homotopyCofiber (F ⟶ 0)` (`homotopyCofiber.coneShortComplex`), whose
-last term is `F` shifted by one degree with negated differential; the same sequence computes the
-torsion of a mapping cone of based complexes.
+Finally, a morphism of arrows $`\alpha` from $`\varphi : F \longrightarrow G` to
+$`\varphi' : F' \longrightarrow G'` induces a map of mapping cones
+{name (full := HomologicalComplex.homotopyCofiber.mapArrowHom)}`homotopyCofiber.mapArrowHom`
+applied to $`\varphi`, $`\varphi'` and $`\alpha`. If both components of $`\alpha` are
+quasi-isomorphisms, so is the induced map of cones; comparing with the acyclic cone of
+$`\mathbb{1}_F`, the mapping cone of a quasi-isomorphism is acyclic. For grid stabilization, this
+transfers a quasi-isomorphism on the off-center states to the comparison map for the whole
+stabilized complex. Both cones sit in the degreewise split short exact sequences
+$`G \longrightarrow \operatorname{homotopyCofiber}(\varphi) \longrightarrow \operatorname{homotopyCofiber}(F \longrightarrow 0)`
+({forward (full := HomologicalComplex.homotopyCofiber.coneShortComplex)}`homotopyCofiber.coneShortComplex`),
+whose last term is $`F` shifted by one degree with negated differential; the same sequence computes
+the torsion of a mapping cone of based complexes.
 
 In an abelian category, the splitting hypothesis of the first paragraph can be dropped up to
-quasi-isomorphism: for every short exact sequence `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` of complexes, the map
-`homotopyCofiber.desc f g` from the mapping cone of `f` to `X₃` is a quasi-isomorphism. Its kernel
-is the contractible mapping cone of `𝟙 X₁`.
+quasi-isomorphism: for every short exact sequence
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` of complexes, the
+map {name (full := HomologicalComplex.homotopyCofiber.desc)}`homotopyCofiber.desc` applied to $`f`
+and $`g` from the mapping cone of $`f` to $`X_3` is a quasi-isomorphism. Its kernel is the
+contractible mapping cone of $`𝟙 X_1`.
 
 ## Main definitions
 
-* `CategoryTheory.ShortComplex.Splitting.homotopyCofiberHomotopyEquiv`: the homotopy equivalence
-  between the mapping cone of `S.f` and `S.X₃` for a split short complex of complexes `S`.
-* `HomologicalComplex.homotopyCofiber.isoOfSplitting`: a one-object complex with a block
+* {forward}`CategoryTheory.ShortComplex.Splitting.homotopyCofiberHomotopyEquiv`: the homotopy
+  equivalence between the mapping cone of {name (full := CategoryTheory.ShortComplex.f)}`f` of
+  $`S` and {name (full := CategoryTheory.ShortComplex.X₃)}`X₃` of $`S` for a split short complex
+  of complexes $`S`.
+* {forward}`HomologicalComplex.homotopyCofiber.isoOfSplitting`: a one-object complex with a block
   lower-triangular differential is isomorphic to the mapping cone of its off-diagonal block.
-* `HomologicalComplex.homotopyCofiber.homotopyToZeroOfId`: a contraction of the mapping cone of
-  an identity.
-* `HomologicalComplex.homotopyCofiber.acyclic_id`: the mapping cone of an identity is acyclic.
-* `HomologicalComplex.homotopyCofiber.coneShortComplex`: the degreewise split short complex
-  `G ⟶ homotopyCofiber φ ⟶ homotopyCofiber (F ⟶ 0)` of a mapping cone.
+* {forward}`HomologicalComplex.homotopyCofiber.homotopyToZeroOfId`: a contraction of the mapping
+  cone of an identity.
+* {forward}`HomologicalComplex.homotopyCofiber.acyclic_id`: the mapping cone of an identity is
+  acyclic.
+* {forward}`HomologicalComplex.homotopyCofiber.coneShortComplex`: the degreewise split short complex
+  $`G \longrightarrow \operatorname{homotopyCofiber}(\varphi) \longrightarrow \operatorname{homotopyCofiber}(F \longrightarrow 0)`
+  of a mapping cone.
 
 ## Main results
 
-* `HomologicalComplex.homotopyCofiber.fstX_inlX_add_sndX_inrX`: the projections and inclusions of
-  the summands of a term of a mapping cone decompose its identity.
-* `HomologicalComplex.homotopyCofiber.desc_ofEq_f`: the map out of a mapping cone induced by a
-  morphism with zero composite is that morphism on the second summand and zero on the first.
-* `HomologicalComplex.homotopyCofiber.XIsoBiprod_hom_snd`: under `XIsoBiprod`, the projection
-  `sndX` is the second biproduct projection.
-* `HomologicalComplex.homotopyCofiber.fstX_inlX_zero`: the term of the mapping cone of `F ⟶ 0` is
-  identified with a term of `F` by `fstX` and `inlX`.
-* `HomologicalComplex.homotopyCofiber.coneShortComplex_shortExact`: the short complex
-  `G ⟶ homotopyCofiber φ ⟶ homotopyCofiber (F ⟶ 0)` is short exact.
-* `CategoryTheory.ShortComplex.Splitting.quasiIso_homotopyCofiberDesc`: the map from the mapping
-  cone of `S.f` to `S.X₃` induced by `S.g` is a quasi-isomorphism.
-* `CategoryTheory.ShortComplex.ShortExact.shortExact_mapArrowHom_desc`: for a short exact sequence
-  `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` of complexes, the mapping cones of `𝟙 X₁` and `X₁ ⟶ X₂` and `X₃` form a
-  short exact sequence.
-* `CategoryTheory.ShortComplex.ShortExact.quasiIso_homotopyCofiberDesc`: the same holds for every
-  short exact sequence of complexes in an abelian category, split or not.
-* `HomologicalComplex.homotopyCofiber.inr_mapArrowHom`,
-  `HomologicalComplex.homotopyCofiber.inrX_mapArrowHom_f`,
-  `HomologicalComplex.homotopyCofiber.inlX_mapArrowHom_f`,
-  `HomologicalComplex.homotopyCofiber.mapArrowHom_f_sndX`,
-  `HomologicalComplex.homotopyCofiber.mapArrowHom_f_fstX`: the components of a map of cones.
-* `HomologicalComplex.homotopyCofiber.mono_mapArrowHom_f`: a map of cones induced by degreewise
-  monomorphisms is a degreewise monomorphism.
-* `HomologicalComplex.homotopyCofiber.quasiIso_mapArrowHom`: a map of mapping cones induced by
-  quasi-isomorphisms is a quasi-isomorphism.
-* `HomologicalComplex.homotopyCofiber.quasiIso_mapArrowHom_id`: any morphism induces a
+* {forward}`HomologicalComplex.homotopyCofiber.fstX_inlX_add_sndX_inrX`: the projections and
+  inclusions of the summands of a term of a mapping cone decompose its identity.
+* {forward}`HomologicalComplex.homotopyCofiber.desc_ofEq_f`: the map out of a mapping cone induced
+  by a morphism with zero composite is that morphism on the second summand and zero on the first.
+* {forward}`HomologicalComplex.homotopyCofiber.XIsoBiprod_hom_snd`: under
+  {name (full := HomologicalComplex.homotopyCofiber.XIsoBiprod)}`XIsoBiprod`, the projection
+  {name (full := HomologicalComplex.homotopyCofiber.sndX)}`sndX` is the second biproduct projection.
+* {forward}`HomologicalComplex.homotopyCofiber.fstX_inlX_zero`: the term of the mapping cone of
+  $`F \longrightarrow 0` is identified with a term of $`F` by
+  {name (full := HomologicalComplex.homotopyCofiber.fstX)}`fstX` and
+  {name (full := HomologicalComplex.homotopyCofiber.inlX)}`inlX`.
+* {forward}`HomologicalComplex.homotopyCofiber.coneShortComplex_shortExact`: the short complex
+  $`G \longrightarrow \operatorname{homotopyCofiber}(\varphi) \longrightarrow \operatorname{homotopyCofiber}(F \longrightarrow 0)`
+  is short exact.
+* {forward}`CategoryTheory.ShortComplex.Splitting.quasiIso_homotopyCofiberDesc`: the map from the
+  mapping cone of {name (full := CategoryTheory.ShortComplex.f)}`f` of $`S` to
+  {name (full := CategoryTheory.ShortComplex.X₃)}`X₃` of $`S` induced by
+  {name (full := CategoryTheory.ShortComplex.g)}`g` of $`S` is a quasi-isomorphism.
+* {forward}`CategoryTheory.ShortComplex.ShortExact.shortExact_mapArrowHom_desc`: for a short exact
+  sequence $`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` of
+  complexes, the mapping cones of $`𝟙 X_1` and $`X_1 \longrightarrow X_2` and $`X_3` form a short
+  exact sequence.
+* {forward}`CategoryTheory.ShortComplex.ShortExact.quasiIso_homotopyCofiberDesc`: the same holds for
+  every short exact sequence of complexes in an abelian category, split or not.
+* {forward}`HomologicalComplex.homotopyCofiber.inr_mapArrowHom`,
+  {forward}`HomologicalComplex.homotopyCofiber.inrX_mapArrowHom_f`,
+  {forward}`HomologicalComplex.homotopyCofiber.inlX_mapArrowHom_f`,
+  {forward}`HomologicalComplex.homotopyCofiber.mapArrowHom_f_sndX`,
+  {forward}`HomologicalComplex.homotopyCofiber.mapArrowHom_f_fstX`: the components of a map of
+  cones.
+* {forward}`HomologicalComplex.homotopyCofiber.mono_mapArrowHom_f`: a map of cones induced by
+  degreewise monomorphisms is a degreewise monomorphism.
+* {forward}`HomologicalComplex.homotopyCofiber.quasiIso_mapArrowHom`: a map of mapping cones induced
+  by quasi-isomorphisms is a quasi-isomorphism.
+* {forward}`HomologicalComplex.homotopyCofiber.quasiIso_mapArrowHom_id`: any morphism induces a
   quasi-isomorphism between the mapping cones of identities.
-* `HomologicalComplex.homotopyCofiber.acyclic_of_quasiIso`: the mapping cone of a
+* {forward}`HomologicalComplex.homotopyCofiber.acyclic_of_quasiIso`: the mapping cone of a
   quasi-isomorphism is acyclic.
 
 ## References
 
-* C. A. Weibel, *An introduction to homological algebra*, Section 1.5.
-* P. Ozsváth, A. Stipsicz, Z. Szabó, *Grid Homology for Knots and Links*, Section 5.2.
+* C. A. Weibel, _An introduction to homological algebra_, Section 1.5.
+* P. Ozsváth, A. Stipsicz, Z. Szabó, _Grid Homology for Knots and Links_, Section 5.2.
 -/
 
 public section
@@ -115,9 +144,10 @@ variable {C ι : Type*} [Category* C] [Preadditive C] {c : ComplexShape ι} [Dec
   {S : ShortComplex (HomologicalComplex C c)} (σ : S.Splitting) [HasHomotopyCofiber S.f]
   (hc : ∀ j, ∃ i, c.Rel i j)
 
-/-- For a short complex of complexes `S` split by chain maps, the mapping cone of `S.f` is
-homotopy equivalent to `S.X₃`. The map from the cone is induced by `S.g`, and its homotopy inverse
-is the section `σ.s` followed by the inclusion of `S.X₂` into the cone. -/
+/-- For a short complex of complexes {lean}`S` split by chain maps, the mapping cone of {lean}`S.f`
+is homotopy equivalent to {lean}`S.X₃`. The map from the cone is induced by {lean}`S.g`, and its
+homotopy inverse is the section {lean}`σ.s` followed by the inclusion of {lean}`S.X₂` into the cone.
+-/
 noncomputable def homotopyCofiberHomotopyEquiv :
     _root_.HomotopyEquiv (homotopyCofiber S.f) S.X₃ where
   hom := homotopyCofiber.desc S.f S.g (_root_.Homotopy.ofEq S.zero)
@@ -146,23 +176,24 @@ noncomputable def homotopyCofiberHomotopyEquiv :
       simp [homotopyCofiber.desc_f' _ _ _ _ hj, homotopyCofiber.inlX_d' S.f i j hij hj,
         reassoc_of% hrf]
 
-/-- The map from the mapping cone in `homotopyCofiberHomotopyEquiv` is induced by `S.g`. -/
+/-- The map from the mapping cone in {name}`homotopyCofiberHomotopyEquiv` is induced by {lean}`S.g`.
+-/
 @[simp]
 theorem homotopyCofiberHomotopyEquiv_hom :
     (σ.homotopyCofiberHomotopyEquiv hc).hom =
       homotopyCofiber.desc S.f S.g (_root_.Homotopy.ofEq S.zero) :=
   (rfl)
 
-/-- The homotopy inverse in `homotopyCofiberHomotopyEquiv` is the section `σ.s` followed by the
-inclusion of `S.X₂` into the mapping cone. -/
+/-- The homotopy inverse in {name}`homotopyCofiberHomotopyEquiv` is the section {lean}`σ.s` followed
+by the inclusion of {lean}`S.X₂` into the mapping cone. -/
 @[simp]
 theorem homotopyCofiberHomotopyEquiv_inv :
     (σ.homotopyCofiberHomotopyEquiv hc).inv = σ.s ≫ homotopyCofiber.inr S.f :=
   (rfl)
 
 include σ hc in
-/-- For a short complex of complexes `S` split by chain maps, the map from the mapping cone of
-`S.f` to `S.X₃` induced by `S.g` is a quasi-isomorphism. -/
+/-- For a short complex of complexes {lean}`S` split by chain maps, the map from the mapping cone of
+{lean}`S.f` to {lean}`S.X₃` induced by {lean}`S.g` is a quasi-isomorphism. -/
 theorem quasiIso_homotopyCofiberDesc [∀ i, (homotopyCofiber S.f).HasHomology i]
     [∀ i, S.X₃.HasHomology i] :
     _root_.QuasiIso (homotopyCofiber.desc S.f S.g (_root_.Homotopy.ofEq S.zero)) :=
@@ -183,13 +214,14 @@ variable {C : Type*} [Category* C] [Preadditive C]
   (hs : σ.s ≫ M.d () () = φ.f () ≫ inr - K.d () () ≫ σ.s)
   (hr : inr ≫ M.d () () = L.d () () ≫ inr)
 
-/-- **A triangular one-object complex is a mapping cone.** Let `M` be a one-object complex whose
-object is split as `M.X () = K.X () ⊕ L.X ()` by `σ`, with `inr` and `σ.s` the inclusions of the
-summands, in such a way that `L.X ()` is a subcomplex (`hr`) and the differential of `M` restricted
-to `K.X ()` is `φ - d_K` in block form (`hs`). Then `M` is the mapping cone of `φ`.
+/-- *A triangular one-object complex is a mapping cone.* Let {lean}`M` be a one-object complex whose
+object is split as $`X_M = X_K \oplus X_L` by {lean}`σ`, with {name}`inr` and {lean}`σ.s` the
+inclusions of the summands, in such a way that {lean}`L.X ()` is a subcomplex ({lean}`hr`) and the
+differential of {lean}`M` restricted to {lean}`K.X ()` is $`\varphi - d_K` in block form
+({lean}`hs`). Then {lean}`M` is the mapping cone of {lean}`φ`.
 
-The sign in `hs` is that of Mathlib's `homotopyCofiber`, whose differential is `-d_K` on the
-`K`-summand; over a ring of characteristic two it disappears. -/
+The sign in {lean}`hs` is that of Mathlib's {name}`homotopyCofiber`, whose differential is $`-d_K`
+on the {lean}`K`-summand; over a ring of characteristic two it disappears. -/
 noncomputable def isoOfSplitting : homotopyCofiber φ ≅ M :=
   Hom.isoOfComponents
     (fun _ =>
@@ -218,15 +250,16 @@ noncomputable def isoOfSplitting : homotopyCofiber φ ≅ M :=
       rw [← desc_f φ α h () () (ComplexShape.refl_rel_self ())]
       exact (desc φ α h).comm () ())
 
-/-- On the cone, `isoOfSplitting` is `σ.s` on the `K`-summand and `inr` on the `L`-summand. -/
+/-- On the cone, {name}`isoOfSplitting` is {lean}`σ.s` on the {lean}`K`-summand and {name}`inr` on
+the {lean}`L`-summand. -/
 @[simp]
 theorem isoOfSplitting_hom_f :
     (isoOfSplitting φ σ hs hr).hom.f () =
       fstX φ () () (ComplexShape.refl_rel_self ()) ≫ σ.s + sndX φ () ≫ inr :=
   (rfl)
 
-/-- The inverse of `isoOfSplitting` sends `M` into the cone through `fst` and the retraction
-`σ.r`. -/
+/-- The inverse of {name}`isoOfSplitting` sends {lean}`M` into the cone through {lean}`fst` and the
+retraction {lean}`σ.r`. -/
 @[simp]
 theorem isoOfSplitting_inv_f :
     (isoOfSplitting φ σ hs hr).inv.f () =
@@ -244,20 +277,23 @@ open Limits ZeroObject
 variable {C ι : Type*} [Category* C] [Preadditive C] {c : ComplexShape ι} [DecidableRel c.Rel]
   {F G : HomologicalComplex C c} (φ : F ⟶ G) [HasHomotopyCofiber φ]
 
-/-- In a degree `i` with `c.Rel i j`, the term of the mapping cone of `φ : F ⟶ G` is the biproduct
-of `F.X j` and `G.X i`: the projections `fstX`, `sndX` and the inclusions `inlX`, `inrX` decompose
-its identity. -/
+/-- In a degree {lean}`i` with {lean}`c.Rel i j`, the term of the mapping cone of
+$`\varphi : F \longrightarrow G` is the biproduct of {lean}`F.X j` and {lean}`G.X i`: the
+projections {name}`fstX`, {name}`sndX` and the inclusions {name}`inlX`, {name}`inrX` decompose its
+identity. -/
 lemma fstX_inlX_add_sndX_inrX (i j : ι) (hij : c.Rel i j) :
     fstX φ i j hij ≫ inlX φ j i hij + sndX φ i ≫ inrX φ i = 𝟙 _ :=
   ext_from_X φ j i hij (by simp) (by simp)
 
-/-- The inclusion `inr φ` of `G` into the mapping cone of `φ : F ⟶ G` is a monomorphism, since
-it is split in each degree by the projection `sndX`. -/
+/-- The inclusion {lean}`inr φ` of {lean}`G` into the mapping cone of
+$`\varphi : F \longrightarrow G` is a monomorphism, since it is split in each degree by the
+projection {name}`sndX`. -/
 instance mono_inr : Mono (inr φ) :=
   mono_of_mono_f _ fun i ↦ mono_of_mono_fac (inrX_sndX φ i)
 
-/-- The map out of the mapping cone of `φ` induced by `ψ` with `φ ≫ ψ = 0`, using the homotopy
-given by this equality, vanishes on the summand `F` and is `ψ` on the summand `G`. -/
+/-- The map out of the mapping cone of {lean}`φ` induced by {lean}`ψ` with $`\varphi \gg \psi = 0`,
+using the homotopy given by this equality, vanishes on the summand {lean}`F` and is {lean}`ψ` on the
+summand {lean}`G`. -/
 @[simp, reassoc]
 lemma desc_ofEq_f {K : HomologicalComplex C c} (ψ : G ⟶ K) (h : φ ≫ ψ = 0) (i : ι) :
     (desc φ ψ (Homotopy.ofEq h)).f i = sndX φ i ≫ ψ.f i := by
@@ -265,9 +301,9 @@ lemma desc_ofEq_f {K : HomologicalComplex C c} (ψ : G ⟶ K) (h : φ ≫ ψ = 0
   · simp [desc_f _ _ _ _ _ hi]
   · exact desc_f' _ _ _ _ hi
 
-/-- In a degree `i` with `c.Rel i j`, the second projection `sndX` is the second biproduct
-projection under the identification `XIsoBiprod` of the term of the mapping cone with
-`F.X j ⊞ G.X i`. -/
+/-- In a degree {lean}`i` with {lean}`c.Rel i j`, the second projection {name}`sndX` is the second
+biproduct projection under the identification {name}`XIsoBiprod` of the term of the mapping cone
+with $`F_j \boxplus G_i`. -/
 @[reassoc (attr := simp)]
 lemma XIsoBiprod_hom_snd (i j : ι) (hij : c.Rel i j) :
     haveI := HasHomotopyCofiber.hasBinaryBiproduct φ _ _ hij
@@ -276,8 +312,8 @@ lemma XIsoBiprod_hom_snd (i j : ι) (hij : c.Rel i j) :
   rw [← Category.id_comp (XIsoBiprod φ i j hij).hom, ← fstX_inlX_add_sndX_inrX φ i j hij]
   simp
 
-/-- In the mapping cone of `F ⟶ 0`, the composite of the projection `fstX` and the inclusion
-`inlX` is the identity, as the other summand vanishes. -/
+/-- In the mapping cone of $`F \longrightarrow 0`, the composite of the projection {name}`fstX` and
+the inclusion {name}`inlX` is the identity, as the other summand vanishes. -/
 lemma fstX_inlX_zero [HasZeroObject C] [HasHomotopyCofiber (0 : F ⟶ 0)] (i j : ι)
     (hij : c.Rel i j) : fstX (0 : F ⟶ 0) i j hij ≫ inlX (0 : F ⟶ 0) j i hij = 𝟙 _ := by
   have h₀ : IsZero ((0 : HomologicalComplex C c).X i) :=
@@ -296,10 +332,10 @@ open Limits
 variable {C ι : Type*} [Category* C] [Preadditive C] {c : ComplexShape ι} [DecidableRel c.Rel]
   (K : HomologicalComplex C c) [HasHomotopyCofiber (𝟙 K)]
 
-/-- **The mapping cone of an identity is contractible.** In the cone of `𝟙 K`, whose term in
-degree `i` is `K.X j ⊞ K.X i` for `c.Rel i j`, the contracting homotopy sends the second summand
-identically onto the first summand of the term in the previous degree. This needs every index
-of the complex shape to be the target of some relation. -/
+/-- *The mapping cone of an identity is contractible.* In the cone of {lean}`𝟙 K`, whose term in
+degree $`i` is $`K_j \boxplus K_i` for $`\operatorname{Rel}_c(i, j)`, the contracting homotopy sends
+the second summand identically onto the first summand of the term in the previous degree. This needs
+every index of the complex shape to be the target of some relation. -/
 noncomputable def homotopyToZeroOfId (hc : ∀ j, ∃ i, c.Rel i j) :
     Homotopy (𝟙 (homotopyCofiber (𝟙 K))) 0 where
   hom i j := if hij : c.Rel j i then sndX (𝟙 K) i ≫ inlX (𝟙 K) i j hij else 0
@@ -335,28 +371,28 @@ variable {C ι : Type*} [Category* C] [Preadditive C] {c : ComplexShape ι} [Dec
   {F G F' G' : HomologicalComplex C c} (φ : F ⟶ G) (φ' : F' ⟶ G') [HasHomotopyCofiber φ]
   [HasHomotopyCofiber φ'] (hc : ∀ j, ∃ i, c.Rel i j) (α : Arrow.mk φ ⟶ Arrow.mk φ')
 
-/-- The map of cones induced by a morphism of arrows `α` restricts to `α.right` on the inclusion
-of the target. -/
+/-- The map of cones induced by a morphism of arrows {lean}`α` restricts to {lean}`α.right` on the
+inclusion of the target. -/
 @[reassoc (attr := simp)]
 lemma inr_mapArrowHom : inr φ ≫ mapArrowHom φ φ' hc α = α.right ≫ inr φ' := by
   simp [mapArrowHom]
 
-/-- On the summand `G` of the mapping cone, the map of cones induced by a morphism of arrows `α`
-is `α.right`. -/
+/-- On the summand {lean}`G` of the mapping cone, the map of cones induced by a morphism of arrows
+{lean}`α` is {lean}`α.right`. -/
 @[reassoc (attr := simp)]
 lemma inrX_mapArrowHom_f (i : ι) :
     inrX φ i ≫ (mapArrowHom φ φ' hc α).f i = α.right.f i ≫ inrX φ' i := by
   simp [mapArrowHom]
 
-/-- On the summand `F` of the mapping cone, the map of cones induced by a morphism of arrows `α`
-is `α.left`. -/
+/-- On the summand {lean}`F` of the mapping cone, the map of cones induced by a morphism of arrows
+{lean}`α` is {lean}`α.left`. -/
 @[reassoc (attr := simp)]
 lemma inlX_mapArrowHom_f (i j : ι) (hij : c.Rel j i) :
     inlX φ i j hij ≫ (mapArrowHom φ φ' hc α).f j = α.left.f i ≫ inlX φ' i j hij := by
   simp [mapArrowHom, inrCompHomotopy_hom _ _ _ _ hij]
 
-/-- The projection of the map of cones induced by `α` onto the summand `G'` is `α.right` after
-the projection onto `G`. -/
+/-- The projection of the map of cones induced by {lean}`α` onto the summand {lean}`G'` is
+{lean}`α.right` after the projection onto {lean}`G`. -/
 @[reassoc (attr := simp)]
 lemma mapArrowHom_f_sndX (i : ι) :
     (mapArrowHom φ φ' hc α).f i ≫ sndX φ' i = sndX φ i ≫ α.right.f i := by
@@ -364,15 +400,15 @@ lemma mapArrowHom_f_sndX (i : ι) :
   · exact ext_from_X φ _ i hi (by simp) (by simp)
   · exact ext_from_X' φ i hi (by simp)
 
-/-- The projection of the map of cones induced by `α` onto the summand `F'` is `α.left` after
-the projection onto `F`. -/
+/-- The projection of the map of cones induced by {lean}`α` onto the summand {lean}`F'` is
+{lean}`α.left` after the projection onto {lean}`F`. -/
 @[reassoc (attr := simp)]
 lemma mapArrowHom_f_fstX (i j : ι) (hij : c.Rel i j) :
     (mapArrowHom φ φ' hc α).f i ≫ fstX φ' i j hij = fstX φ i j hij ≫ α.left.f j :=
   ext_from_X φ j i hij (by simp) (by simp)
 
-/-- The map of cones induced by `α` is a monomorphism in degree `i` when `α.left` is one in the
-next degree and `α.right` is one in degree `i`. -/
+/-- The map of cones induced by {lean}`α` is a monomorphism in degree {lean}`i` when {lean}`α.left`
+is one in the next degree and {lean}`α.right` is one in degree {lean}`i`. -/
 lemma mono_mapArrowHom_f (i : ι) [Mono (α.left.f (c.next i))] [Mono (α.right.f i)] :
     Mono ((mapArrowHom φ φ' hc α).f i) := by
   rw [Preadditive.mono_iff_cancel_zero]
@@ -412,14 +448,16 @@ section QuasiIso
 variable {C ι : Type*} [Category* C] [Abelian C] {c : ComplexShape ι} [DecidableRel c.Rel]
   {F G F' G' : HomologicalComplex C c} (φ : F ⟶ G) (φ' : F' ⟶ G') (hc : ∀ j, ∃ i, c.Rel i j)
 
-/-- The degreewise split short exact sequence `G ⟶ homotopyCofiber φ ⟶ homotopyCofiber (F ⟶ 0)`
-of a mapping cone: the inclusion of `G`, followed by the projection onto the mapping cone of
-`F ⟶ 0`, which forgets the summand `G`. -/
+/-- The degreewise split short exact sequence
+$`G \longrightarrow \operatorname{homotopyCofiber}(\varphi) \longrightarrow \operatorname{homotopyCofiber}(F \longrightarrow 0)`
+of a mapping cone: the inclusion of {lean}`G`, followed by the projection onto the mapping cone of
+$`F \longrightarrow 0`, which forgets the summand {lean}`G`. -/
 noncomputable abbrev coneShortComplex : ShortComplex (HomologicalComplex C c) :=
   ShortComplex.mk (inr φ) (mapArrowHom φ (0 : F ⟶ 0) hc (Arrow.homMk (𝟙 F) 0)) (by ext i; simp)
 
-/-- The sequence `G ⟶ homotopyCofiber φ ⟶ homotopyCofiber (F ⟶ 0)` of a mapping cone is short
-exact. -/
+/-- The sequence
+$`G \longrightarrow \operatorname{homotopyCofiber}(\varphi) \longrightarrow \operatorname{homotopyCofiber}(F \longrightarrow 0)`
+of a mapping cone is short exact. -/
 lemma coneShortComplex_shortExact : (coneShortComplex φ hc).ShortExact := by
   refine shortExact_of_degreewise_shortExact _ fun i => ?_
   have h₀ : IsZero ((0 : HomologicalComplex C c).X i) :=
@@ -440,9 +478,10 @@ lemma coneShortComplex_shortExact : (coneShortComplex φ hc).ShortExact := by
         s_g := hz.eq_of_src _ _
         id := by simpa using sndX_inrX φ i hi }
 
-/-- **Maps of mapping cones preserve quasi-isomorphisms.** If a morphism of arrows `α` from
-`φ : F ⟶ G` to `φ' : F' ⟶ G'` consists of quasi-isomorphisms, the induced map of mapping cones
-`homotopyCofiber φ ⟶ homotopyCofiber φ'` is a quasi-isomorphism. -/
+/-- *Maps of mapping cones preserve quasi-isomorphisms.* If a morphism of arrows {lean}`α` from
+$`\varphi : F \longrightarrow G` to $`\varphi' : F' \longrightarrow G'` consists of
+quasi-isomorphisms, the induced map of mapping cones {lean}`homotopyCofiber φ ⟶ homotopyCofiber φ'`
+is a quasi-isomorphism. -/
 lemma quasiIso_mapArrowHom (α : Arrow.mk φ ⟶ Arrow.mk φ') [QuasiIso α.left]
     [QuasiIso α.right] : QuasiIso (mapArrowHom φ φ' hc α) := by
   -- Compare the sequences `G ⟶ homotopyCofiber φ ⟶ homotopyCofiber (F ⟶ 0)` of `φ` and `φ'`.
@@ -475,8 +514,9 @@ lemma quasiIso_mapArrowHom (α : Arrow.mk φ ⟶ Arrow.mk φ') [QuasiIso α.left
     (coneShortComplex_shortExact φ hc) (coneShortComplex_shortExact φ' hc) inferInstance h₃
 
 include hc in
-/-- **The mapping cone of a quasi-isomorphism is acyclic.** The map to `homotopyCofiber φ` from
-the acyclic mapping cone of `𝟙 F`, induced by `𝟙 F` and `φ`, is a quasi-isomorphism. -/
+/-- *The mapping cone of a quasi-isomorphism is acyclic.* The map to {lean}`homotopyCofiber φ` from
+the acyclic mapping cone of {lean}`𝟙 F`, induced by {lean}`𝟙 F` and {lean}`φ`, is a
+quasi-isomorphism. -/
 lemma acyclic_of_quasiIso [QuasiIso φ] : (homotopyCofiber φ).Acyclic := by
   let α : Arrow.mk (𝟙 F) ⟶ Arrow.mk φ := Arrow.homMk (𝟙 F) φ (by simp)
   have : QuasiIso α.left := by
@@ -504,9 +544,11 @@ variable {C ι : Type*} [Category* C] [Abelian C] {c : ComplexShape ι} [Decidab
   {S : ShortComplex (HomologicalComplex C c)} (hS : S.ShortExact) (hc : ∀ j, ∃ i, c.Rel i j)
 
 include hS in
-/-- For a short exact sequence `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` of complexes, the map from the mapping cone
-of `𝟙 X₁` to the mapping cone of `X₁ ⟶ X₂` induced by `X₁ ⟶ X₂`, followed by the map from the
-latter to `X₃` induced by `X₂ ⟶ X₃`, is a short exact sequence. -/
+/-- For a short exact sequence
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` of complexes, the
+map from the mapping cone of $`𝟙 X_1` to the mapping cone of $`X_1 \longrightarrow X_2` induced by
+$`X_1 \longrightarrow X_2`, followed by the map from the latter to {name}`X₃` induced by
+$`X_2 \longrightarrow X_3`, is a short exact sequence. -/
 theorem shortExact_mapArrowHom_desc :
     (ShortComplex.mk (mapArrowHom (𝟙 S.X₁) S.f hc (Arrow.homMk (𝟙 S.X₁) S.f (by simp)))
       (desc S.f S.g (_root_.Homotopy.ofEq S.zero))
@@ -534,14 +576,15 @@ theorem shortExact_mapArrowHom_desc :
     simpa using hy
 
 include hS hc in
-/-- **The mapping cone of a monomorphism computes its cokernel.** For a short exact sequence
-`0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` of complexes, the map from the mapping cone of `X₁ ⟶ X₂` to `X₃`
-induced by `X₂ ⟶ X₃` is a quasi-isomorphism. This is the analogue for `homotopyCofiber`, and any
-complex shape in which every index is the target of a relation, of Mathlib's
-`CochainComplex.mappingCone.quasiIso_descShortComplex`.
+/-- *The mapping cone of a monomorphism computes its cokernel.* For a short exact sequence
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` of complexes, the
+map from the mapping cone of $`X_1 \longrightarrow X_2` to {name}`X₃` induced by
+$`X_2 \longrightarrow X_3` is a quasi-isomorphism. This is the analogue for {name}`homotopyCofiber`,
+and any complex shape in which every index is the target of a relation, of Mathlib's
+{name (scope := "Mathlib.Algebra.Homology.HomotopyCategory.ShortExact")}`CochainComplex.mappingCone.quasiIso_descShortComplex`.
 
 The map is the cokernel of the degreewise monomorphism from the contractible mapping cone of
-`𝟙 X₁` induced by `X₁ ⟶ X₂`, so its kernel is acyclic. -/
+$`𝟙 X_1` induced by $`X_1 \longrightarrow X_2`, so its kernel is acyclic. -/
 theorem quasiIso_homotopyCofiberDesc :
     _root_.QuasiIso (desc S.f S.g (_root_.Homotopy.ofEq S.zero)) :=
   (hS.shortExact_mapArrowHom_desc hc).quasiIso_g_iff.2 (acyclic_id S.X₁ hc)

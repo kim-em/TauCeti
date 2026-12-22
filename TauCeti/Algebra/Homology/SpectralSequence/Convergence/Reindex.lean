@@ -7,59 +7,69 @@ module
 
 public import TauCeti.Algebra.Homology.SpectralSequence.Convergence.Basic
 public import TauCeti.Algebra.Homology.SpectralSequence.Reindex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limit pages and convergence of reindexed spectral sequences
 
-Let `E` be a spectral sequence with first page `r₀`, and `E' = E.reindex d f hf hd` the same
-spectral sequence read through a shift `d` of the page numbers and a bijection `f : κ' ≃ κ` of the
-positions (`CategoryTheory.SpectralSequence.reindex`), starting on the page `r₀'` with
-`r₀ ≤ r₀' + d`. This file shows that reindexing changes nothing about limit pages and convergence.
+Let $`E` be a spectral sequence with first page $`r_0`, and
+$`E' = \operatorname{reindex}(E, d, f, hf, hd)` the same spectral sequence read through a shift $`d`
+of the page numbers and a bijection $`f : \kappa' \simeq \kappa` of the positions
+({name}`CategoryTheory.SpectralSequence.reindex`), starting on the page $`r_0'` with
+$`r_0 \le r_0' + d`. This file shows that reindexing changes nothing about limit pages and
+convergence.
 
-The object at `j` on the page `r` of `E'` is the object at `f j` on the page `r + d` of `E`, and the
-short complexes of the pages through these objects are identified with those of `E`
-(`HomologicalComplex.restrictionScIsoOfSurjective`). So, under the identification of the objects
-at `j` and `f j` on the first pages, the cycle and boundary towers of `E'` at `j` are those of `E`
-at `f j` from the page `r₀' + d` on, that is, those of the rebased spectral sequence
-`E.fromPage (r₀' + d)`
-(`CategoryTheory.SpectralSequence.cyclesSubobject_reindex`,
-`CategoryTheory.SpectralSequence.boundariesSubobject_reindex`). Hence `E'` has a limit page at `j`
-exactly when `E` has one at `f j` (`CategoryTheory.SpectralSequence.hasLimitPageAt_reindex_iff`),
-and the two limit pages are isomorphic (`CategoryTheory.SpectralSequence.reindexLimitPageIso`),
-naturally in the spectral sequence
-(`CategoryTheory.SpectralSequence.Hom.limitPageMap_comp_reindexLimitPageIso_hom`).
+The object at $`j` on the page $`r` of $`E'` is the object at $`f(j)` on the page $`r + d` of $`E`,
+and the short complexes of the pages through these objects are identified with those of $`E`
+({name}`HomologicalComplex.restrictionScIsoOfSurjective`). So, under the identification of the
+objects at $`j` and $`f(j)` on the first pages, the cycle and boundary towers of $`E'` at $`j` are
+those of $`E` at $`f(j)` from the page $`r_0' + d` on, that is, those of the rebased spectral
+sequence $`\operatorname{fromPage}(E, r_0' + d)`
+({forward}`CategoryTheory.SpectralSequence.cyclesSubobject_reindex`,
+{forward}`CategoryTheory.SpectralSequence.boundariesSubobject_reindex`). Hence $`E'` has a limit
+page at $`j` exactly when $`E` has one at $`f(j)`
+({forward}`CategoryTheory.SpectralSequence.hasLimitPageAt_reindex_iff`), and the two limit pages are
+isomorphic ({forward}`CategoryTheory.SpectralSequence.reindexLimitPageIso`), naturally in the
+spectral sequence
+({forward}`CategoryTheory.SpectralSequence.Hom.limitPageMap_comp_reindexLimitPageIso_hom`).
 
-A bidegree assignment `A` of `E` pulls back to the bidegree assignment `A.comap d f` of `E'`
-(`TauCeti.BidegreeAssignment.comap`), with the same filtration and total degrees read through `f`.
-Weak convergence, convergence and strong convergence of `E` with respect to `A` give the same
-structures for `E'` with respect to `A.comap d f`, with the same abutment
-(`CategoryTheory.SpectralSequence.WeakConvergence.reindex`,
-`CategoryTheory.SpectralSequence.Convergence.reindex`,
-`CategoryTheory.SpectralSequence.StrongConvergence.reindex`). A comparison of `E` that is natural
-in the spectral sequence stays natural after reindexing
-(`CategoryTheory.SpectralSequence.WeakConvergence.limitPageMap_comp_reindex_comparison_hom`).
+A bidegree assignment $`A` of $`E` pulls back to the bidegree assignment
+$`\operatorname{comap}(A, d, f)` of $`E'` ({name}`TauCeti.BidegreeAssignment.comap`), with the same
+filtration and total degrees read through $`f`. Weak convergence, convergence and strong convergence
+of $`E` with respect to $`A` give the same structures for $`E'` with respect to
+{name}`TauCeti.BidegreeAssignment.comap` of $`A` along $`d` and $`f`, with the same abutment
+({forward}`CategoryTheory.SpectralSequence.WeakConvergence.reindex`,
+{forward}`CategoryTheory.SpectralSequence.Convergence.reindex`,
+{forward}`CategoryTheory.SpectralSequence.StrongConvergence.reindex`). A comparison of $`E` that is
+natural in the spectral sequence stays natural after reindexing
+({forward}`CategoryTheory.SpectralSequence.WeakConvergence.limitPageMap_comp_reindex_comparison_hom`).
 This is how a convergence theorem proved in the native indexing of a spectral sequence, such as
 Mathlib's indexing of the spectral sequence of a filtered complex, is read in the classical
 homological or cohomological indexings.
 
 ## Main definitions
 
-* `CategoryTheory.SpectralSequence.reindexLimitPageIso`: the limit page of `E.reindex d f` at `j`
-  is the limit page of `E` at `f j`.
-* `CategoryTheory.SpectralSequence.WeakConvergence.reindex`,
-  `CategoryTheory.SpectralSequence.Convergence.reindex`,
-  `CategoryTheory.SpectralSequence.StrongConvergence.reindex`: convergence of a reindexed
+* {forward}`CategoryTheory.SpectralSequence.reindexLimitPageIso`: the limit page of
+  $`\operatorname{reindex}(E, d, f)` at $`j` is the limit page of $`E` at $`f(j)`.
+* {forward}`CategoryTheory.SpectralSequence.WeakConvergence.reindex`,
+  {forward}`CategoryTheory.SpectralSequence.Convergence.reindex`,
+  {forward}`CategoryTheory.SpectralSequence.StrongConvergence.reindex`: convergence of a reindexed
   spectral sequence.
 
 ## Main results
 
-* `CategoryTheory.SpectralSequence.cyclesSubobject_reindex`,
-  `CategoryTheory.SpectralSequence.boundariesSubobject_reindex`: the towers of `E.reindex d f`.
-* `CategoryTheory.SpectralSequence.hasLimitPageAt_reindex_iff`: `E.reindex d f` has a limit page at
-  `j` if and only if `E` has one at `f j`.
-* `CategoryTheory.SpectralSequence.Hom.limitPageMap_comp_reindexLimitPageIso_hom`: naturality of
-  `reindexLimitPageIso`.
-* `CategoryTheory.SpectralSequence.WeakConvergence.limitPageMap_comp_reindex_comparison_hom`:
+* {forward}`CategoryTheory.SpectralSequence.cyclesSubobject_reindex`,
+  {forward}`CategoryTheory.SpectralSequence.boundariesSubobject_reindex`: the towers of
+  $`\operatorname{reindex}(E, d, f)`.
+* {forward}`CategoryTheory.SpectralSequence.hasLimitPageAt_reindex_iff`:
+  {name}`CategoryTheory.SpectralSequence.reindex` of $`E` along $`d` and $`f` has a limit page at
+  $`j` if and only if $`E` has one at $`f(j)`.
+* {forward}`CategoryTheory.SpectralSequence.Hom.limitPageMap_comp_reindexLimitPageIso_hom`:
+  naturality of
+  {forward (full := CategoryTheory.SpectralSequence.reindexLimitPageIso)}`reindexLimitPageIso`.
+* {forward}`CategoryTheory.SpectralSequence.WeakConvergence.limitPageMap_comp_reindex_comparison_hom`:
   naturality of the comparison of a reindexed weak convergence structure.
 -/
 
@@ -78,8 +88,8 @@ variable {C : Type*} [Category* C] [Abelian C] {κ κ' : Type*} {c : ℤ → Com
 
 section Towers
 
-/-- The short complex through the object at `j` of the page `r` of `E.reindex d f` is the short
-complex through the object at `f j` of the page `r + d` of `E`. -/
+/-- The short complex through the object at {lean}`j` of the page {lean}`r` of {lean}`E.reindex d f`
+is the short complex through the object at {lean}`f j` of the page $`r + d` of {lean}`E`. -/
 private noncomputable def reindexPageScIso (r : ℤ) (hr : r₀' ≤ r) (j : κ') :
     ((E.reindex d f hf hd).page r hr).sc j ≅ (E.page (r + d)).sc (f j) :=
   (E.page (r + d)).restrictionScIsoOfSurjective
@@ -107,10 +117,11 @@ private lemma homologyMap_reindexPageScIso_hom (r : ℤ) (hr : r₀' ≤ r) (j :
         (ComplexShape.Embedding.mk' _ _ f f.injective (hf r)) f.surjective j (f j) rfl).hom :=
   HomologicalComplex.homologyMap_restrictionScIsoOfSurjective_hom _ _ _ _ _ _
 
-/-- The identification of the homology of the page `r` of `E.reindex d f` with the next page,
-followed by the identification of the objects with those of `E`, is the map in homology of
-`reindexPageScIso` followed by the identification `E.iso` for `E`, whichever way the index of the
-next page of `E` is written. -/
+/-- The identification of the homology of the page {lean}`r` of {lean}`E.reindex d f` with the next
+page, followed by the identification of the objects with those of {lean}`E`, is the map in homology
+of {name}`reindexPageScIso` followed by the identification
+{name}`CategoryTheory.SpectralSequence.iso` of $`E` for {lean}`E`, whichever way the index of the
+next page of {lean}`E` is written. -/
 private lemma reindex_iso_hom_reindexPageXIso_hom (r : ℤ) (hr : r₀' ≤ r) (j : κ') (t : ℤ)
     (ht : r + 1 + d = t) :
     ((E.reindex d f hf hd).iso r (r + 1) j rfl hr).hom ≫
@@ -121,8 +132,8 @@ private lemma reindex_iso_hom_reindexPageXIso_hom (r : ℤ) (hr : r₀' ≤ r) (
   rw [reindex_iso, Iso.trans_hom, homologyMap_reindexPageScIso_hom]
   exact (congrArg (_ ≫ ·) (reindexPageXIso_hom_self ..)).trans (Category.comp_id _)
 
-/-- The presentations of the pages of `E.reindex d f` at `j` are mapped to those of the pages of
-`E.fromPage (r₀' + d)` at `f j`, through the identifications of the objects. -/
+/-- The presentations of the pages of {lean}`E.reindex d f` at {lean}`j` are mapped to those of the
+pages of {lean}`E.fromPage (r₀' + d)` at {lean}`f j`, through the identifications of the objects. -/
 private theorem pagePresentation_reindex_mapsTo (j : κ') (r : ℤ) (hr : r₀' ≤ r) :
     ∀ (t : ℤ) (ht : r + d = t),
       ((E.reindex d f hf hd).pagePresentation j r hr).MapsTo
@@ -143,8 +154,9 @@ private theorem pagePresentation_reindex_mapsTo (j : κ') (r : ℤ) (hr : r₀' 
     refine ((ih (r + d) rfl).trans h).mapIso ?_
     rw [reindex_iso_hom_reindexPageXIso_hom, fromPage_iso]
 
-/-- The presentations of the pages of `E.fromPage (r₀' + d)` at `f j` are mapped to those of the
-pages of `E.reindex d f` at `j`, through the identifications of the objects. -/
+/-- The presentations of the pages of {lean}`E.fromPage (r₀' + d)` at {lean}`f j` are mapped to
+those of the pages of {lean}`E.reindex d f` at {lean}`j`, through the identifications of the
+objects. -/
 private theorem pagePresentation_fromPage_mapsTo_reindex (j : κ') (r : ℤ) (hr : r₀' ≤ r) :
     ∀ (t : ℤ) (ht : r + d = t),
       ((E.fromPage (r₀' + d) hd).pagePresentation (f j) t (by lia)).MapsTo
@@ -166,9 +178,10 @@ private theorem pagePresentation_fromPage_mapsTo_reindex (j : κ') (r : ℤ) (hr
     rw [Iso.eq_comp_inv, Category.assoc, reindex_iso_hom_reindexPageXIso_hom]
     simp [← ShortComplex.homologyMap_comp_assoc]
 
-/-- **The cycle tower of a reindexed spectral sequence.** The cycles of the page `r` of
-`E.reindex d f` at `j` are the pullback of the cycles of the page `r + d` of `E.fromPage (r₀' + d)`
-at `f j`, along the identification of the objects at `j` and `f j` on the first pages. -/
+/-- *The cycle tower of a reindexed spectral sequence.* The cycles of the page {lean}`r` of
+{lean}`E.reindex d f` at {lean}`j` are the pullback of the cycles of the page $`r + d` of
+{lean}`E.fromPage (r₀' + d)` at {lean}`f j`, along the identification of the objects at {lean}`j`
+and {lean}`f j` on the first pages. -/
 theorem cyclesSubobject_reindex (j : κ') (r : ℤ) (hr : r₀' ≤ r) :
     (E.reindex d f hf hd).cyclesSubobject j r hr =
       (Subobject.pullback
@@ -178,10 +191,10 @@ theorem cyclesSubobject_reindex (j : κ') (r : ℤ) (hr : r₀' ≤ r) :
     (pagePresentation_reindex_mapsTo d f hf hd E j r hr _ rfl).Z_le_pullback
     (pagePresentation_fromPage_mapsTo_reindex d f hf hd E j r hr _ rfl).Z_le_pullback).symm
 
-/-- **The boundary tower of a reindexed spectral sequence.** The boundaries of the page `r` of
-`E.reindex d f` at `j` are the pullback of the boundaries of the page `r + d` of
-`E.fromPage (r₀' + d)` at `f j`, along the identification of the objects at `j` and `f j` on the
-first pages. -/
+/-- *The boundary tower of a reindexed spectral sequence.* The boundaries of the page {lean}`r` of
+{lean}`E.reindex d f` at {lean}`j` are the pullback of the boundaries of the page $`r + d` of
+{lean}`E.fromPage (r₀' + d)` at {lean}`f j`, along the identification of the objects at {lean}`j`
+and {lean}`f j` on the first pages. -/
 theorem boundariesSubobject_reindex (j : κ') (r : ℤ) (hr : r₀' ≤ r) :
     (E.reindex d f hf hd).boundariesSubobject j r hr =
       (Subobject.pullback
@@ -191,9 +204,9 @@ theorem boundariesSubobject_reindex (j : κ') (r : ℤ) (hr : r₀' ≤ r) :
     (pagePresentation_reindex_mapsTo d f hf hd E j r hr _ rfl).B_le_pullback
     (pagePresentation_fromPage_mapsTo_reindex d f hf hd E j r hr _ rfl).B_le_pullback).symm
 
-/-- The presentation of the object at `f j` on the page `r₀' + d` of `E` by the identity of the
-object at `j` on the first page of `E.reindex d f`; its preimages are the pullbacks along the
-identification of the two objects. -/
+/-- The presentation of the object at {lean}`f j` on the page $`r_0' + d` of {lean}`E` by the
+identity of the object at {lean}`j` on the first page of {lean}`E.reindex d f`; its preimages are
+the pullbacks along the identification of the two objects. -/
 private noncomputable def reindexFirstPagePresentation (j : κ') :
     SubquotientPresentation (((E.reindex d f hf hd).page r₀').X j) ((E.page (r₀' + d)).X (f j)) :=
   (SubquotientPresentation.refl _).mapIso (E.reindexPageXIso d f hf hd r₀' (r₀' + d) le_rfl rfl j
@@ -249,7 +262,8 @@ end Towers
 
 section LimitPage
 
-/-- `E.reindex d f` has infinite cycles at `j` if and only if `E` has infinite cycles at `f j`. -/
+/-- {lean}`E.reindex d f` has infinite cycles at {lean}`j` if and only if {lean}`E` has infinite
+cycles at {lean}`f j`. -/
 theorem hasInfiniteCyclesAt_reindex_iff (j : κ') :
     (E.reindex d f hf hd).HasInfiniteCyclesAt j ↔ E.HasInfiniteCyclesAt (f j) := by
   rw [← E.hasInfiniteCyclesAt_fromPage_iff (f j) (r₀' + d) hd]
@@ -260,8 +274,8 @@ theorem hasInfiniteCyclesAt_reindex_iff (j : κ') :
   rw [← range_cyclesSubobject_reindex] at h
   exact ⟨fun ⟨z⟩ ↦ ⟨h.1 z⟩, fun ⟨z⟩ ↦ ⟨h.2 z⟩⟩
 
-/-- `E.reindex d f` has infinite boundaries at `j` if and only if `E` has infinite boundaries at
-`f j`. -/
+/-- {lean}`E.reindex d f` has infinite boundaries at {lean}`j` if and only if {lean}`E` has infinite
+boundaries at {lean}`f j`. -/
 theorem hasInfiniteBoundariesAt_reindex_iff (j : κ') :
     (E.reindex d f hf hd).HasInfiniteBoundariesAt j ↔ E.HasInfiniteBoundariesAt (f j) := by
   rw [← E.hasInfiniteBoundariesAt_fromPage_iff (f j) (r₀' + d) hd]
@@ -272,7 +286,8 @@ theorem hasInfiniteBoundariesAt_reindex_iff (j : κ') :
   rw [← range_boundariesSubobject_reindex] at h
   exact ⟨fun ⟨b⟩ ↦ ⟨h.1 b⟩, fun ⟨b⟩ ↦ ⟨h.2 b⟩⟩
 
-/-- `E.reindex d f` has a limit page at `j` if and only if `E` has a limit page at `f j`. -/
+/-- {lean}`E.reindex d f` has a limit page at {lean}`j` if and only if {lean}`E` has a limit page at
+{lean}`f j`. -/
 theorem hasLimitPageAt_reindex_iff (j : κ') :
     (E.reindex d f hf hd).HasLimitPageAt j ↔ E.HasLimitPageAt (f j) :=
   ⟨fun h ↦
@@ -290,8 +305,8 @@ instance hasLimitPageAt_reindex (j : κ') [E.HasLimitPageAt (f j)] :
     (E.reindex d f hf hd).HasLimitPageAt j :=
   (E.hasLimitPageAt_reindex_iff d f hf hd j).2 inferInstance
 
-/-- The infinite cycles of `E.reindex d f` at `j` are the pullback of those of
-`E.fromPage (r₀' + d)` at `f j`. -/
+/-- The infinite cycles of {lean}`E.reindex d f` at {lean}`j` are the pullback of those of
+{lean}`E.fromPage (r₀' + d)` at {lean}`f j`. -/
 theorem infiniteCycles_reindex (j : κ') [(E.reindex d f hf hd).HasInfiniteCyclesAt j]
     [(E.fromPage (r₀' + d) hd).HasInfiniteCyclesAt (f j)] :
     (E.reindex d f hf hd).infiniteCycles j =
@@ -304,8 +319,8 @@ theorem infiniteCycles_reindex (j : κ') [(E.reindex d f hf hd).HasInfiniteCycle
   exact ((reindexFirstPagePresentation d f hf hd E j).isGLB_preimage_iff
     (Set.range_nonempty _)).2 (isGLB_infiniteCycles _ _)
 
-/-- The infinite boundaries of `E.reindex d f` at `j` are the pullback of those of
-`E.fromPage (r₀' + d)` at `f j`. -/
+/-- The infinite boundaries of {lean}`E.reindex d f` at {lean}`j` are the pullback of those of
+{lean}`E.fromPage (r₀' + d)` at {lean}`f j`. -/
 theorem infiniteBoundaries_reindex (j : κ') [(E.reindex d f hf hd).HasInfiniteBoundariesAt j]
     [(E.fromPage (r₀' + d) hd).HasInfiniteBoundariesAt (f j)] :
     (E.reindex d f hf hd).infiniteBoundaries j =
@@ -334,9 +349,10 @@ private lemma reindexLimitPagePresentation_Z (j : κ') [(E.reindex d f hf hd).Ha
   rw [limitPagePresentation_Z, SubquotientPresentation.trans_Z, limitPagePresentation_Z,
     reindexFirstPagePresentation_preimage, infiniteCycles_reindex]
 
-/-- The limit page of `E.reindex d f` at `j` is the limit page of `E.fromPage (r₀' + d)` at `f j`:
-both are the quotient of the same infinite cycles by the same infinite boundaries, under the
-identification of the objects at `j` and `f j`. -/
+/-- The limit page of {lean}`E.reindex d f` at {lean}`j` is the limit page of
+{lean}`E.fromPage (r₀' + d)` at {lean}`f j`: both are the quotient of the same infinite cycles by
+the same infinite boundaries, under the identification of the objects at {lean}`j` and {lean}`f j`.
+-/
 private noncomputable def reindexLimitPageIsoFromPage (j : κ')
     [(E.reindex d f hf hd).HasLimitPageAt j] [(E.fromPage (r₀' + d) hd).HasLimitPageAt (f j)] :
     (E.reindex d f hf hd).limitPage j ≅ (E.fromPage (r₀' + d) hd).limitPage (f j) :=
@@ -346,7 +362,7 @@ private noncomputable def reindexLimitPageIsoFromPage (j : κ')
     (reindexLimitPagePresentation_B d f hf hd E j)
     (reindexLimitPagePresentation_Z d f hf hd E j)
 
-/-- `reindexLimitPageIsoFromPage` is natural in the spectral sequence. -/
+/-- {name}`reindexLimitPageIsoFromPage` is natural in the spectral sequence. -/
 private lemma limitPageMap_comp_reindexLimitPageIsoFromPage_hom {E E' : SpectralSequence C c r₀}
     (φ : E ⟶ E') (j : κ') [(E.reindex d f hf hd).HasLimitPageAt j]
     [(E.fromPage (r₀' + d) hd).HasLimitPageAt (f j)] [(E'.reindex d f hf hd).HasLimitPageAt j]
@@ -386,19 +402,20 @@ private lemma limitPageMap_comp_reindexLimitPageIsoFromPage_hom {E E' : Spectral
   simp only [Hom.fromPage_hom]
   exact congrArg (_ ≫ ·) (hmaps.mapInduced_eq _ _)
 
-/-- **The limit page of a reindexed spectral sequence.** The limit page of `E.reindex d f` at `j`
-is the limit page of `E` at `f j`: once `E` is rebased to the page `r₀' + d`
-(`CategoryTheory.SpectralSequence.limitPageIsoFromPage`), both are the quotient of the same infinite
-cycles by the same infinite boundaries, under the identification of the objects at `j` and `f j`. -/
+/-- *The limit page of a reindexed spectral sequence.* The limit page of {lean}`E.reindex d f` at
+{lean}`j` is the limit page of {lean}`E` at {lean}`f j`: once {lean}`E` is rebased to the page
+$`r_0' + d` ({name}`CategoryTheory.SpectralSequence.limitPageIsoFromPage`), both are the quotient of
+the same infinite cycles by the same infinite boundaries, under the identification of the objects at
+{lean}`j` and {lean}`f j`. -/
 noncomputable def reindexLimitPageIso (j : κ') [(E.reindex d f hf hd).HasLimitPageAt j]
     [E.HasLimitPageAt (f j)] :
     (E.reindex d f hf hd).limitPage j ≅ E.limitPage (f j) :=
   haveI := (E.hasLimitPageAt_fromPage_iff (f j) (r₀' + d) hd).2 inferInstance
   reindexLimitPageIsoFromPage d f hf hd E j ≪≫ (E.limitPageIsoFromPage (f j) (r₀' + d) hd).symm
 
-/-- The limit-page isomorphism `reindexLimitPageIso` is natural in the spectral sequence: it
-identifies the map on limit pages induced by `reindexMap d f φ` at `j` with the map induced by `φ`
-at `f j`. -/
+/-- The limit-page isomorphism {name}`reindexLimitPageIso` is natural in the spectral sequence: it
+identifies the map on limit pages induced by $`\operatorname{reindexMap}(d, f, \varphi)` at
+{lean}`j` with the map induced by {lean}`φ` at {lean}`f j`. -/
 @[reassoc]
 theorem Hom.limitPageMap_comp_reindexLimitPageIso_hom {E E' : SpectralSequence C c r₀}
     (φ : E ⟶ E') (j : κ') [(E.reindex d f hf hd).HasLimitPageAt j] [E.HasLimitPageAt (f j)]
@@ -421,10 +438,10 @@ variable {E} {I : Set ℤ} {H : ℤ → FilteredObject C ℤᵒᵖ} {A : Bidegre
 
 namespace WeakConvergence
 
-/-- **Weak convergence of a reindexed spectral sequence.** If `E` converges weakly in the degrees
-`I` to `H` with respect to the bidegree assignment `A`, then `E.reindex d f` converges weakly to
-`H` with respect to the pulled-back assignment `A.comap d f`, through the isomorphisms
-`reindexLimitPageIso` of the limit pages. -/
+/-- *Weak convergence of a reindexed spectral sequence.* If {lean}`E` converges weakly in the
+degrees {lean}`I` to {lean}`H` with respect to the bidegree assignment {lean}`A`, then
+{lean}`E.reindex d f` converges weakly to {lean}`H` with respect to the pulled-back assignment
+{lean}`A.comap d f`, through the isomorphisms {name}`reindexLimitPageIso` of the limit pages. -/
 noncomputable def reindex (V : E.WeakConvergence A I H) :
     (E.reindex d f hf hd).WeakConvergence
       (A.comap d f f.injective (fun r i j ↦ (hf r i j).1) hd) I H where
@@ -444,11 +461,13 @@ theorem reindex_comparison (V : E.WeakConvergence A I H) (j : κ')
     (V.reindex d f hf hd).comparison j hj =
       E.reindexLimitPageIso d f hf hd j ≪≫ V.comparison (f j) hj := (rfl)
 
-/-- **The comparison of a reindexed spectral sequence is natural.** Let `φ : E ⟶ E'` be a morphism
-of spectral sequences converging weakly through `V` and `V'`, and let `g` be a map of graded pieces
-of the abutments at `f j` such that the comparisons of `V` and `V'` at `f j` carry the map of limit
-pages induced by `φ` to `g`. Then the comparisons of the reindexed structures at `j` carry the map
-of limit pages induced by `reindexMap d f φ` to the same `g`. -/
+/-- *The comparison of a reindexed spectral sequence is natural.* Let
+$`\varphi : E \longrightarrow E'` be a morphism of spectral sequences converging weakly through
+{lean}`V` and {lean}`V'`, and let {lean}`g` be a map of graded pieces of the abutments at
+{lean}`f j` such that the comparisons of {lean}`V` and {lean}`V'` at {lean}`f j` carry the map of
+limit pages induced by {lean}`φ` to {lean}`g`. Then the comparisons of the reindexed structures at
+{lean}`j` carry the map of limit pages induced by $`\operatorname{reindexMap}(d, f, \varphi)` to the
+same {lean}`g`. -/
 @[reassoc]
 theorem limitPageMap_comp_reindex_comparison_hom {E E' : SpectralSequence C c r₀}
     (φ : E ⟶ E') {H' : ℤ → FilteredObject C ℤᵒᵖ} (V : E.WeakConvergence A I H)
@@ -474,7 +493,7 @@ theorem limitPageMap_comp_reindex_comparison_hom {E E' : SpectralSequence C c r�
 
 end WeakConvergence
 
-/-- **Convergence of a reindexed spectral sequence**, with respect to the pulled-back bidegree
+/-- *Convergence of a reindexed spectral sequence*, with respect to the pulled-back bidegree
 assignment and with the same abutment. -/
 noncomputable def Convergence.reindex (V : E.Convergence A I H) :
     (E.reindex d f hf hd).Convergence
@@ -483,7 +502,7 @@ noncomputable def Convergence.reindex (V : E.Convergence A I H) :
   isExhaustive := V.isExhaustive
   isSeparated := V.isSeparated
 
-/-- **Strong convergence of a reindexed spectral sequence**, with respect to the pulled-back
+/-- *Strong convergence of a reindexed spectral sequence*, with respect to the pulled-back
 bidegree assignment and with the same abutment. -/
 noncomputable def StrongConvergence.reindex (V : E.StrongConvergence A I H) :
     (E.reindex d f hf hd).StrongConvergence

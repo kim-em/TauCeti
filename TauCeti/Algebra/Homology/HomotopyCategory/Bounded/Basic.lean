@@ -13,6 +13,9 @@ public import TauCeti.Algebra.Homology.Embedding.CochainComplex
 public import TauCeti.CategoryTheory.ObjectProperty.Retract
 public import TauCeti.CategoryTheory.ObjectProperty.Small
 import Mathlib.CategoryTheory.Localization.OfQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homotopy category of bounded cochain complexes
@@ -24,54 +27,61 @@ essentially surjective.
 
 The boundedness predicate records both bounds at once. This matters for closure under cones: the
 mapping cone of a morphism between bounded complexes is bounded
-(`CochainComplex.bounded_mappingCone`), which needs only `[HasHomotopyCofiber f]`. Explicit bounds
-on the cone are given by `CochainComplex.isStrictlyLE_mappingCone` (also only
-`[HasHomotopyCofiber f]`) and, under `[HasBinaryBiproducts C]`, Mathlib's
-`CochainComplex.isStrictlyGE_mappingCone`. Consequently the full subcategory is stable under
+({forward}`CochainComplex.bounded_mappingCone`), which needs only
+{name (full := HomologicalComplex.HasHomotopyCofiber)}`HasHomotopyCofiber` for $`f`. Explicit bounds
+on the cone are given by {forward}`CochainComplex.isStrictlyLE_mappingCone` (also only
+{name (full := HomologicalComplex.HasHomotopyCofiber)}`HasHomotopyCofiber` for $`f`) and, under
+{name (full := CategoryTheory.Limits.HasBinaryBiproducts)}`HasBinaryBiproducts` for $`C`, Mathlib's
+{name}`CochainComplex.isStrictlyGE_mappingCone`. Consequently the full subcategory is stable under
 shifts and, up to isomorphism, under distinguished triangles (the representative of an object is
-remembered strictly, so the property itself is not closed under isomorphism). Complexes
-concentrated in one degree, or in two adjacent degrees, are bounded
-(`CochainComplex.bounded_single`, `CochainComplex.bounded_double`).
+remembered strictly, so the property itself is not closed under isomorphism). Complexes concentrated
+in one degree, or in two adjacent degrees, are bounded ({forward}`CochainComplex.bounded_single`,
+{forward}`CochainComplex.bounded_double`).
 
 Boundedness is stable under retracts. In particular, finite support passes to a retract
 componentwise. A complex with nonzero terms in all degrees at or below some fixed degree is
-unbounded (`CochainComplex.not_bounded_of_forall_le_not_isZero`).
+unbounded ({forward}`CochainComplex.not_bounded_of_forall_le_not_isZero`).
 
 The construction follows the organization of Mathlib's bounded-below category
-`HomotopyCategory.Plus`, replacing its one-sided support condition by two-sided boundedness.
+{name}`HomotopyCategory.Plus`, replacing its one-sided support condition by two-sided boundedness.
 
 ## Main definitions
 
-* `CochainComplex.bounded`: the property of being strictly bounded above and below.
-* `CochainComplex.Bounded`: the full subcategory of bounded cochain complexes.
-* `TauCeti.HomotopyCategory.bounded`: the corresponding property in the homotopy category.
-* `TauCeti.HomotopyCategory.Bounded`: the homotopy category of bounded cochain complexes.
-* `TauCeti.HomotopyCategory.Bounded.quotient`: the quotient functor from bounded complexes. It is
-  a localization functor with respect to the homotopy equivalences, so functors and their shift
-  compatibilities descend along it.
-* `TauCeti.HomotopyCategory.Bounded.toPlus`: the inclusion `Kᵇ(C) ⥤ K⁺(C)`.
-* `TauCeti.HomotopyCategory.Bounded.mk`: the class in `Kᵇ(C)` of a bounded cochain complex.
-* `TauCeti.HomotopyCategory.Bounded.rep`: the underlying cochain complex of an object of the
-  bounded homotopy category, strictly bounded below and above
-  (`TauCeti.HomotopyCategory.Bounded.exists_isStrictlyGE_isStrictlyLE`).
-* `TauCeti.HomotopyCategory.Bounded.quotientCompιIso`: the bounded quotient followed by the
+* {forward}`CochainComplex.bounded`: the property of being strictly bounded above and below.
+* {forward}`CochainComplex.Bounded`: the full subcategory of bounded cochain complexes.
+* {forward}`TauCeti.HomotopyCategory.bounded`: the corresponding property in the homotopy category.
+* {forward}`TauCeti.HomotopyCategory.Bounded`: the homotopy category of bounded cochain complexes.
+* {forward}`TauCeti.HomotopyCategory.Bounded.quotient`: the quotient functor from bounded complexes.
+  It is a localization functor with respect to the homotopy equivalences, so functors and their
+  shift compatibilities descend along it.
+* {forward}`TauCeti.HomotopyCategory.Bounded.toPlus`: the inclusion $`K^b(C) \to K^+(C)`.
+* {forward}`TauCeti.HomotopyCategory.Bounded.mk`: the class in $`K^b(C)` of a bounded cochain
+  complex.
+* {forward}`TauCeti.HomotopyCategory.Bounded.rep`: the underlying cochain complex of an object of
+  the bounded homotopy category, strictly bounded below and above
+  ({forward}`TauCeti.HomotopyCategory.Bounded.exists_isStrictlyGE_isStrictlyLE`).
+* {forward}`TauCeti.HomotopyCategory.Bounded.quotientCompιIso`: the bounded quotient followed by the
   inclusion agrees with the ordinary homotopy quotient.
-* `TauCeti.HomotopyCategory.Bounded.singleFunctors`: the single functors
-  `C ⥤ HomotopyCategory.Bounded C` with their shift compatibilities, with `singleFunctor` the
-  functor in degree `n` and `singleFunctorCompιIso` its comparison with
-  `HomotopyCategory.singleFunctor`.
+* {forward}`TauCeti.HomotopyCategory.Bounded.singleFunctors`: the single functors
+  $`C \to K^b(C)` with their shift compatibilities, with
+  {forward (full := TauCeti.HomotopyCategory.Bounded.singleFunctor)}`singleFunctor` the functor in
+  degree $`n` and
+  {forward (full := TauCeti.HomotopyCategory.Bounded.singleFunctorCompιIso)}`singleFunctorCompιIso`
+  its comparison with {name}`HomotopyCategory.singleFunctor`.
 
-The homotopy category of bounded complexes over an essentially small category is essentially
-small, which needs only `[Preadditive C]` (through `HomotopyCategory.essentiallySmall` and
-`CategoryTheory.ObjectProperty.essentiallySmall_of_ambient`). With `[HasZeroObject C]` and
-`[HasBinaryBiproducts C]` it is also a triangulated subcategory of the homotopy category, so it
-has a triangulated Grothendieck group.
+The homotopy category of bounded complexes over an essentially small category is essentially small,
+which needs only {name (full := CategoryTheory.Preadditive)}`Preadditive` for $`C` (through
+{name}`HomotopyCategory.essentiallySmall` and
+{name}`CategoryTheory.ObjectProperty.essentiallySmall_of_ambient`). With
+{name (full := CategoryTheory.Limits.HasZeroObject)}`HasZeroObject` for $`C` and
+{name (full := CategoryTheory.Limits.HasBinaryBiproducts)}`HasBinaryBiproducts` for $`C` it is also
+a triangulated subcategory of the homotopy category, so it has a triangulated Grothendieck group.
 
 ## References
 
-* Mathlib's `Mathlib/Algebra/Homology/HomotopyCategory/Plus.lean`, whose construction of the
+* Mathlib's {module}`Mathlib.Algebra.Homology.HomotopyCategory.Plus`, whose construction of the
   bounded-below homotopy category supplies the formal pattern used here.
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter II,
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter II,
   Exercise 9.15.
 -/
 
@@ -87,12 +97,12 @@ variable (C : Type u) [Category.{v} C]
 namespace CochainComplex
 
 /-- A cochain complex is bounded when it is strictly bounded both below and above: the meet of
-Mathlib's `CochainComplex.plus` and `CochainComplex.minus`. -/
+Mathlib's {name}`CochainComplex.plus` and {name}`CochainComplex.minus`. -/
 def bounded [HasZeroMorphisms C] : ObjectProperty (CochainComplex C ℤ) :=
   CochainComplex.plus C ⊓ CochainComplex.minus C
 
-/-- A cochain complex is bounded iff it is strictly bounded below by some `a` and strictly bounded
-above by some `b`. -/
+/-- A cochain complex is bounded iff it is strictly bounded below by some $`a` and strictly bounded
+above by some $`b`. -/
 lemma bounded_iff [HasZeroMorphisms C] (K : CochainComplex C ℤ) :
     CochainComplex.bounded C K ↔ ∃ a b : ℤ, K.IsStrictlyGE a ∧ K.IsStrictlyLE b :=
   exists_and_exists_comm
@@ -176,9 +186,9 @@ lemma bounded_cylinder {K : CochainComplex C ℤ} [∀ i, HasBinaryBiproduct (K.
     · simp only [ComplexShape.up_Rel] at hj
       exact K.isZero_of_isStrictlyLE b _ (by lia)
 
-/-- The mapping cone of a morphism `K ⟶ L` is strictly bounded above by `n` when `K` is strictly
-bounded above by `n + 1` and `L` by `n`. This is the upper-bound counterpart of Mathlib's
-`CochainComplex.isStrictlyGE_mappingCone`. -/
+/-- The mapping cone of a morphism $`K \longrightarrow L` is strictly bounded above by {lean}`n`
+when {lean}`K` is strictly bounded above by $`n + 1` and {lean}`L` by {lean}`n`. This is the
+upper-bound counterpart of Mathlib's {name}`CochainComplex.isStrictlyGE_mappingCone`. -/
 lemma isStrictlyLE_mappingCone {K L : CochainComplex C ℤ} (f : K ⟶ L) [HasHomotopyCofiber f]
     (n₁ n₂ n : ℤ) [K.IsStrictlyLE n₁] [L.IsStrictlyLE n₂] (hn₁ : n₁ ≤ n + 1 := by lia)
     (hn₂ : n₂ ≤ n := by lia) :
@@ -189,8 +199,8 @@ lemma isStrictlyLE_mappingCone {K L : CochainComplex C ℤ} (f : K ⟶ L) [HasHo
   exact ⟨K.isZero_of_isStrictlyLE n₁ (i + 1) (by lia), L.isZero_of_isStrictlyLE n₂ i (by lia)⟩
 
 /-- The mapping cone of a morphism between bounded cochain complexes is bounded. This needs only
-`[HasHomotopyCofiber f]`. For explicit bounds see `isStrictlyLE_mappingCone` and, under
-`[HasBinaryBiproducts C]`, Mathlib's `CochainComplex.isStrictlyGE_mappingCone`. -/
+{lean}`[HasHomotopyCofiber f]`. For explicit bounds see {name}`isStrictlyLE_mappingCone` and, under
+{lean}`[HasBinaryBiproducts C]`, Mathlib's {name}`CochainComplex.isStrictlyGE_mappingCone`. -/
 lemma bounded_mappingCone {K L : CochainComplex C ℤ} (f : K ⟶ L) [HasHomotopyCofiber f]
     (hK : CochainComplex.bounded C K) (hL : CochainComplex.bounded C L) :
     CochainComplex.bounded C (CochainComplex.mappingCone f) := by
@@ -228,8 +238,9 @@ namespace HomotopyCategory
 variable [Preadditive C]
 
 /-- The property of objects of the homotopy category which are represented by bounded cochain
-complexes. As for Mathlib's `HomotopyCategory.plus`, the representative is remembered strictly;
-the induced full subcategory is nevertheless closed under the pretriangulated operations. -/
+complexes. As for Mathlib's {name}`HomotopyCategory.plus`, the representative is remembered
+strictly; the induced full subcategory is nevertheless closed under the pretriangulated operations.
+-/
 def bounded : ObjectProperty (HomotopyCategory C (.up ℤ)) :=
   (CochainComplex.bounded C).strictMap (HomotopyCategory.quotient C (.up ℤ))
 
@@ -319,7 +330,7 @@ abbrev ι : HomotopyCategory.Bounded C ⥤ HomotopyCategory C (.up ℤ) :=
 abbrev fullyFaithfulι : (ι C).FullyFaithful :=
   ObjectProperty.fullyFaithfulι _
 
-/-- The inclusion `Kᵇ(C) ⥤ K⁺(C)` of bounded complexes into bounded below complexes. -/
+/-- The inclusion $`K^b(C) \to K^+(C)` of bounded complexes into bounded below complexes. -/
 abbrev toPlus : HomotopyCategory.Bounded C ⥤ _root_.HomotopyCategory.Plus C :=
   ObjectProperty.ιOfLE (bounded_le_plus C)
 
@@ -342,7 +353,7 @@ lemma bounded_rep (K : HomotopyCategory.Bounded C) : CochainComplex.bounded C (r
   exact K.property
 
 variable {C} in
-/-- The class in `Kᵇ(C)` of a bounded cochain complex. -/
+/-- The class in $`K^b(C)` of a bounded cochain complex. -/
 abbrev mk (K : CochainComplex C ℤ) (hK : CochainComplex.bounded C K) :
     HomotopyCategory.Bounded C :=
   ⟨_, (HomotopyCategory.bounded_quotient_obj_iff K).2 hK⟩
@@ -446,7 +457,7 @@ instance : (quotient C).Full := by
 variable (C) in
 /-- The quotient functor from bounded cochain complexes is a localization functor with respect to
 the homotopy equivalences. This is the bounded analogue of Mathlib's corresponding instance for
-`HomotopyCategory.Plus.quotient`. -/
+{name}`HomotopyCategory.Plus.quotient`. -/
 instance [HasBinaryBiproducts C] :
     (quotient C).IsLocalization
       ((homotopyEquivalences C (.up ℤ)).inverseImage (CochainComplex.Bounded.ι C)) :=
@@ -481,18 +492,18 @@ private noncomputable def singleFunctorLiftCompιIso (n : ℤ) :
     singleFunctorLift C n ⋙ ι C ≅ HomotopyCategory.singleFunctor C n :=
   Iso.refl _
 
-/-- The collection of all single functors `C ⥤ HomotopyCategory.Bounded C` for `n : ℤ`,
-along with their compatibilities with shifts. -/
+/-- The collection of all single functors {lean}`C ⥤ HomotopyCategory.Bounded C` for
+$`n : \mathbb{Z}`, along with their compatibilities with shifts. -/
 noncomputable def singleFunctors : SingleFunctors C (HomotopyCategory.Bounded C) ℤ :=
   SingleFunctors.lift (HomotopyCategory.singleFunctors C) (ι C)
     (singleFunctorLift C) (singleFunctorLiftCompιIso C)
 
-/-- The single functor `C ⥤ HomotopyCategory.Bounded C`. -/
+/-- The single functor {lean}`C ⥤ HomotopyCategory.Bounded C`. -/
 noncomputable abbrev singleFunctor (n : ℤ) : C ⥤ HomotopyCategory.Bounded C :=
   (singleFunctors C).functor n
 
 /-- The bounded single functor is induced by
-`HomotopyCategory.singleFunctor C n : C ⥤ HomotopyCategory C (.up ℤ)`. -/
+{lean}`HomotopyCategory.singleFunctor C n : C ⥤ HomotopyCategory C (.up ℤ)`. -/
 noncomputable def singleFunctorCompιIso (n : ℤ) :
     singleFunctor C n ⋙ ι C ≅ HomotopyCategory.singleFunctor C n :=
   (SingleFunctors.evaluation C (HomotopyCategory C (.up ℤ)) n).mapIso

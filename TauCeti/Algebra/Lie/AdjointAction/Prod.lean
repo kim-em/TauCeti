@@ -8,17 +8,22 @@ module
 public import Mathlib.Algebra.Lie.OfAssociative
 public import Mathlib.Algebra.Lie.Prod
 public import Mathlib.LinearAlgebra.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adjoint action of a product of Lie algebras
 
-The bracket on `L × L'` is computed coordinatewise, so the adjoint endomorphism of a pair is the
-product of the adjoint endomorphisms of its coordinates. This identity is what lets trace,
-nilpotence and semisimplicity statements about `ad` on a product be reduced to the factors.
+The bracket on $`L \times L'` is computed coordinatewise, so the adjoint endomorphism of a pair is
+the product of the adjoint endomorphisms of its coordinates. This identity is what lets trace,
+nilpotence and semisimplicity statements about {forward_lean (ns := LieAlgebra)}`ad` on a product be
+reduced to the factors.
 
 ## Main statements
 
-* `LieAlgebra.ad_prod`: `ad (x, x') = (ad x).prodMap (ad x')`.
+* {forward}`LieAlgebra.ad_prod`:
+  {forward_lean (ns := LieAlgebra)}`∀ {R L L' : Type} [CommRing R] [LieRing L] [LieAlgebra R L] [LieRing L'] [LieAlgebra R L'] (x : L) (x' : L'), ad R (L × L') (x, x') = (ad R L x).prodMap (ad R L' x')`.
 -/
 
 public section

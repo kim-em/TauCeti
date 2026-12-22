@@ -11,31 +11,40 @@ public import TauCeti.LinearAlgebra.Eigenspace.Semisimple
 import TauCeti.Algebra.Lie.AdjointAction.Basic
 import TauCeti.Algebra.Lie.Prod
 import TauCeti.Analysis.InnerProductSpace.Spectral.Relative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `ad X` is diagonalizable on `𝔭`
+# $`\operatorname{ad}(X)` is diagonalizable on $`\mathfrak{p}`
 
-Let `θ` be a Cartan involution of a real Lie algebra `𝔤₀`, with `-1`-eigenspace `𝔭`. For
-`X ∈ 𝔭`, `ad X` is self-adjoint for the positive definite twisted Killing form `B_θ`
-(`LieEquiv.ad_mem_selfAdjointSubmodule_twistedKillingForm`), so it is diagonalizable over `ℝ`: its
-eigenspaces span `𝔤₀`, and it is a semisimple endomorphism. This feeds the restricted root space
-decomposition `LieEquiv.IsCartanInvolution.iSup_restrictedRootSpace_eq_top`.
+Let $`\theta` be a Cartan involution of a real Lie algebra $`\mathfrak{g}_0`, with $`-1`-eigenspace
+$`\mathfrak{p}`. For $`X \in \mathfrak{p}`, $`\operatorname{ad}(X)` is self-adjoint for the positive
+definite twisted Killing form $`B_{\theta}`
+({name}`LieEquiv.ad_mem_selfAdjointSubmodule_twistedKillingForm`), so it is diagonalizable over
+$`\mathbb{R}`: its eigenspaces span $`\mathfrak{g}_0`, and it is a semisimple endomorphism. This
+feeds the restricted root space decomposition
+{name (scope := "TauCeti.Algebra.Lie.CartanInvolution.RestrictedRoot.Decomposition")}`LieEquiv.IsCartanInvolution.iSup_restrictedRootSpace_eq_top`.
 
-For a reductive Cartan involution of a real Lie algebra, whenever `θ x + x ∈ Z(L)`, splitting `x`
-into its central and derived components forces the derived component to lie in `𝔭` and decomposes
-`ad x` across `L = Z(L) ⊕ [L, L]`: it vanishes on `Z(L)` and diagonalizes on `[L, L]`, so `ad x`
-is diagonalizable and semisimple on all of `L` as well
-(`LieEquiv.IsReductiveCartanInvolution.iSup_eigenspace_ad_eq_top`,
-`LieEquiv.IsReductiveCartanInvolution.isSemisimple_ad`).
+For a reductive Cartan involution of a real Lie algebra, whenever $`\theta x + x \in Z(L)`,
+splitting $`x` into its central and derived components forces the derived component to lie in
+$`\mathfrak{p}` and decomposes $`\operatorname{ad}(x)` across $`L = Z(L) \oplus [L, L]`: it vanishes
+on $`Z(L)` and diagonalizes on $`[L, L]`, so $`\operatorname{ad}(x)` is diagonalizable and
+semisimple on all of $`L` as well
+({forward}`LieEquiv.IsReductiveCartanInvolution.iSup_eigenspace_ad_eq_top`,
+{forward}`LieEquiv.IsReductiveCartanInvolution.isSemisimple_ad`).
 
 ## Main results
 
-* `LieEquiv.IsCartanInvolution.iSup_eigenspace_ad_eq_top`: the eigenspaces of `ad X`, `X ∈ 𝔭`,
-  span `𝔤₀`.
-* `LieEquiv.IsCartanInvolution.isSemisimple_ad`: `ad X` is semisimple for `X ∈ 𝔭`.
-* `LieEquiv.IsReductiveCartanInvolution.iSup_eigenspace_ad_eq_top`,
-  `LieEquiv.IsReductiveCartanInvolution.isSemisimple_ad`: diagonalizability and semisimplicity of
-  `ad x` when `θ x + x ∈ center ℝ L` and `θ` is a reductive Cartan involution over `ℝ`.
+* {forward}`LieEquiv.IsCartanInvolution.iSup_eigenspace_ad_eq_top`: the eigenspaces of
+  $`\operatorname{ad}(X)`, $`X \in \mathfrak{p}`, span $`\mathfrak{g}_0`.
+* {forward}`LieEquiv.IsCartanInvolution.isSemisimple_ad`: $`\operatorname{ad}(X)` is semisimple for
+  $`X \in \mathfrak{p}`.
+* {forward}`LieEquiv.IsReductiveCartanInvolution.iSup_eigenspace_ad_eq_top`,
+  {forward}`LieEquiv.IsReductiveCartanInvolution.isSemisimple_ad`: diagonalizability and
+  semisimplicity of $`\operatorname{ad}(x)` when
+  $`\theta(x) + x \in \operatorname{center}(\mathbb{R}, L)` and $`\theta` is a reductive Cartan
+  involution over $`\mathbb{R}`.
 -/
 
 public section
@@ -48,8 +57,9 @@ namespace IsCartanInvolution
 
 variable {L : Type*} [LieRing L] [LieAlgebra ℝ L] {θ : L ≃ₗ⁅ℝ⁆ L} {x : L}
 
-/-- **`ad X` is diagonalizable over `ℝ` for `X ∈ 𝔭`.** The eigenspaces of `ad X` span the Lie
-algebra: `ad X` is self-adjoint for the positive definite twisted Killing form. -/
+/-- *{forward_lean}`ad X` is diagonalizable over $`\mathbb{R}` for $`X \in \mathfrak{p}`.* The
+eigenspaces of {forward_lean}`ad X` span the Lie algebra: {forward_lean}`ad X` is self-adjoint for
+the positive definite twisted Killing form. -/
 theorem iSup_eigenspace_ad_eq_top (hθ : θ.IsCartanInvolution) (hx : x ∈ θ.cartanP) :
     ⨆ μ : ℝ, (ad ℝ L x).eigenspace μ = ⊤ :=
   have := hθ.finiteDimensional
@@ -57,7 +67,7 @@ theorem iSup_eigenspace_ad_eq_top (hθ : θ.IsCartanInvolution) (hx : x ∈ θ.c
     (θ.ad_mem_selfAdjointSubmodule_twistedKillingForm hx)).iSup_eigenspace_eq_top
       hθ.posDef_twistedKillingForm
 
-/-- `ad X` is a semisimple endomorphism for `X ∈ 𝔭`. -/
+/-- {forward_lean}`ad X` is a semisimple endomorphism for $`X \in \mathfrak{p}`. -/
 theorem isSemisimple_ad (hθ : θ.IsCartanInvolution) (hx : x ∈ θ.cartanP) :
     (ad ℝ L x).IsSemisimple :=
   TauCeti.isSemisimple_of_iSup_eigenspace_eq_top (hθ.iSup_eigenspace_ad_eq_top hx)
@@ -68,8 +78,8 @@ namespace IsReductiveCartanInvolution
 
 variable {L : Type*} [LieRing L] [LieAlgebra ℝ L]
 
-/-- If `θ x + x` is central in `L = Z(L) ⊕ [L, L]`, then the `[L, L]`-component of `x` lies in
-`(θ.derivedSeriesCongr 1).cartanP`. -/
+/-- If {lean}`θ x + x` is central in $`L = Z(L) \oplus [L, L]`, then the $`[L, L]`-component of
+{lean}`x` lies in {lean}`(θ.derivedSeriesCongr 1).cartanP`. -/
 private theorem derivedComponent_mem_cartanP {R L' : Type*} [CommRing R] [LieRing L']
     [LieAlgebra R L'] (θ : L' ≃ₗ⁅R⁆ L') (hc : IsCompl (center R L') (derivedSeries R L' 1))
     {x : L'} (hx : θ x + x ∈ center R L') :
@@ -88,8 +98,9 @@ private theorem derivedComponent_mem_cartanP {R L' : Type*} [CommRing R] [LieRin
     rw [coe_derivedSeriesCongr, NegMemClass.coe_neg, eq_neg_iff_add_eq_zero]
     simpa using congrArg Subtype.val h2
 
-/-- **Diagonalizability of `ad x` for a reductive Cartan involution.** Over `ℝ`, whenever
-`θ x + x ∈ center ℝ L`, the eigenspaces of `ad x` span `L`. -/
+/-- *Diagonalizability of {forward_lean}`ad x` for a reductive Cartan involution.* Over
+$`\mathbb{R}`, whenever {lean}`θ x + x ∈ center ℝ L`, the eigenspaces of {forward_lean}`ad x` span
+{lean}`L`. -/
 theorem iSup_eigenspace_ad_eq_top {θ : L ≃ₗ⁅ℝ⁆ L} (hθ : θ.IsReductiveCartanInvolution)
     {x : L} (hx : θ x + x ∈ center ℝ L) :
     ⨆ μ : ℝ, Module.End.eigenspace (ad ℝ L x) μ = ⊤ := by
@@ -126,8 +137,8 @@ theorem iSup_eigenspace_ad_eq_top {θ : L ≃ₗ⁅ℝ⁆ L} (hθ : θ.IsReducti
   rw [eq_top_iff, ← (LieSubmodule.isCompl_toSubmodule.mpr hc).sup_eq_top]
   exact sup_le hZ hD
 
-/-- For a reductive Cartan involution of a real Lie algebra and every `x` with
-`θ x + x ∈ center ℝ L`, the adjoint operator `ad x` is semisimple. -/
+/-- For a reductive Cartan involution of a real Lie algebra and every {lean}`x` with
+{lean}`θ x + x ∈ center ℝ L`, the adjoint operator {forward_lean}`ad x` is semisimple. -/
 theorem isSemisimple_ad {θ : L ≃ₗ⁅ℝ⁆ L} (hθ : θ.IsReductiveCartanInvolution)
     {x : L} (hx : θ x + x ∈ center ℝ L) :
     (ad ℝ L x).IsSemisimple :=

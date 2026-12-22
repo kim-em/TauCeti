@@ -46,13 +46,20 @@ formulas for Yoneda powers $`x^n`.
 Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean at commit
 [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
 PBC), files [src/Lib/PadicComparison/HodgeTate/Map.lean][Map] (the source's definition
-New.Variety.HodgeTatePair.contractionPow, the source's lemma act_comp_contractionPow, the source's
-lemma scaleModule_comp_contractionPow, the source's lemma exists_contractionPow_eq_directSum_of) and
+[New.Variety.HodgeTatePair.contractionPow][Map-272], the source's lemma
+[act\_comp\_contractionPow][Map-290], the source's lemma
+[scaleModule\_comp\_contractionPow][Map-321], the source's lemma
+[exists\_contractionPow\_eq\_directSum\_of][Map-689]) and
 [src/Lib/PadicComparison/HodgeTate/GaloisWeight.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/src/Lib/PadicComparison/HodgeTate/GaloisWeight.lean)
-(the source's lemma New.Variety.HodgeTatePair.contractionPow_galTwist).
+(the source's lemma [New.Variety.HodgeTatePair.contractionPow\_galTwist][GaloisWeight-134]).
 
 [grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 [Map]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/HodgeTate/Map.lean
+[Map-272]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/HodgeTate/Map.lean#L272
+[Map-290]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/HodgeTate/Map.lean#L290
+[Map-321]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/HodgeTate/Map.lean#L321
+[Map-689]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/HodgeTate/Map.lean#L689
+[GaloisWeight-134]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/HodgeTate/GaloisWeight.lean#L134
 -/
 
 public section
@@ -114,7 +121,7 @@ theorem comp_pow_eq_pow_comp_comp_pow {X Y : C} {x : TotalExt.{w} X X} {y : Tota
 
 /-- *Weight-{lean}`n` scaling for projected Yoneda powers.* If {lean}`comp s y = comp (comp x s) m`,
 {lean}`Commute y m`, {lean}`comp s π = π'`, and {lean}`comp m π = comp π m'`, then
-`comp s (comp (y ^ n) π) = comp (comp (x ^ n) π') (m' ^ n)`. -/
+{lean}`comp s (comp (y ^ n) π) = comp (comp (x ^ n) π') (m' ^ n)`. -/
 theorem comp_pow_comp_eq_pow_comp_comp_pow {X Y Z : C} {x : TotalExt.{w} X X}
     {y m : TotalExt.{w} Y Y} {s : TotalExt.{w} X Y} {π : TotalExt.{w} Y Z}
     {π' : TotalExt.{w} X Z} {m' : TotalExt.{w} Z Z}
@@ -150,8 +157,9 @@ theorem comp_mk₀_comp_pow_comp_mk₀_of_anticomm {Λ S : C} {κ : TotalExt.{w}
   rw [hpow, map_zsmul, one_eq_mk₀_id, comp_mk₀_id]
 
 /-- *Exact-functor intertwining of projected Yoneda powers.* For an exact functor {lean}`G : C ⥤ D`,
-if {lean}`comp x' α = comp α (map G x)` and `comp α (comp (map G π) β) = π'`, then
-`comp α (comp (map G (comp (x ^ n) π)) β) = comp (x' ^ n) π'`. -/
+if {lean}`comp x' α = comp α (map G x)` and
+{lean}`comp α (comp (map G π) β) = π'`, then
+{lean}`comp α (comp (map G (comp (x ^ n) π)) β) = comp (x' ^ n) π'`. -/
 theorem comp_map_comp_pow_eq {D : Type u'} [Category.{v'} D] [Abelian D] [HasExt.{w'} D]
     (G : C ⥤ D) [G.Additive] [PreservesFiniteLimits G] [PreservesFiniteColimits G]
     {X Y : C} {X' Y' : D} {x : TotalExt.{w} X X} {x' : TotalExt.{w'} X' X'}

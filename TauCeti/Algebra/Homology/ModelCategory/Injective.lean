@@ -14,12 +14,15 @@ import TauCeti.Algebra.Homology.Disk
 import TauCeti.Algebra.Homology.HomologicalComplex.Basic
 import TauCeti.Algebra.Homology.HomotopyCofiber
 import TauCeti.CategoryTheory.Limits.Shapes.Pullback.Kernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting against monomorphic quasi-isomorphisms of unbounded complexes
 
-Let `C` be an abelian category. For a Grothendieck abelian category, the injective model
-structure on unbounded cochain complexes in `C` has the monomorphisms as cofibrations, the
+Let $`C` be an abelian category. For a Grothendieck abelian category, the injective model
+structure on unbounded cochain complexes in $`C` has the monomorphisms as cofibrations, the
 quasi-isomorphisms as weak equivalences, and as fibrations the morphisms with the right lifting
 property with respect to the monomorphic quasi-isomorphisms. This file identifies that lifting
 property without assuming a model structure, so that its fibrations and fibrant objects can be
@@ -27,30 +30,32 @@ recognized and used once a model structure or a factorization is available.
 
 ## Main results
 
-* `CochainComplex.rlp_monomorphisms_inf_quasiIso_iff`: a morphism `p : X ⟶ Y` has the right
-  lifting property with respect to every monomorphism which is a quasi-isomorphism if and only if
-  it is degreewise an epimorphism with an injective kernel and its kernel is K-injective.
-* `CochainComplex.nonempty_homotopy_zero_of_hasLiftingProperty`: a morphism to a zero complex
-  with the right lifting property against the inclusion of `A` into the mapping cone of `𝟙 A`
-  makes every map out of `A` null-homotopic.
-* `CochainComplex.rlp_monomorphisms_inf_quasiIso_iff_of_isZero`: the morphism from a complex `I`
-  to a zero complex has this lifting property if and only if `I` is a K-injective complex of
-  injective objects. No boundedness is assumed.
+* {forward}`CochainComplex.rlp_monomorphisms_inf_quasiIso_iff`: a morphism
+  $`p : X \longrightarrow Y` has the right lifting property with respect to every monomorphism which
+  is a quasi-isomorphism if and only if it is degreewise an epimorphism with an injective kernel and
+  its kernel is K-injective.
+* {forward}`CochainComplex.nonempty_homotopy_zero_of_hasLiftingProperty`: a morphism to a zero
+  complex with the right lifting property against the inclusion of $`A` into the mapping cone of
+  $`\mathbb{1}_A` makes every map out of $`A` null-homotopic.
+* {forward}`CochainComplex.rlp_monomorphisms_inf_quasiIso_iff_of_isZero`: the morphism from a
+  complex $`I` to a zero complex has this lifting property if and only if $`I` is a K-injective
+  complex of injective objects. No boundedness is assumed.
 
 ## Implementation notes
 
-The lifting criterion `CochainComplex.hasLiftingProperty_of_forall_eq_δ` corrects degreewise
-liftings by a coboundary, using Joël Riou's obstruction cocycle `CochainComplex.Lifting.cocycle₁`
-and `CochainComplex.Lifting.hasLift`. Applied to a K-injective kernel, it gives
-`CochainComplex.hasLiftingProperty_of_quasiIso`, the unbounded form of the lifting lemma for the
-model structure on bounded below complexes in `Mathlib.Algebra.Homology.ModelCategory.Injective`.
-Conversely, the terms are tested against the acyclic complexes `M --𝟙--> M` in two consecutive
-degrees, which corepresent evaluation in a degree, and K-injectivity is tested against the
-inclusion of an acyclic complex into the mapping cone of its identity.
+The lifting criterion {forward}`CochainComplex.hasLiftingProperty_of_forall_eq_δ` corrects
+degreewise liftings by a coboundary, using Joël Riou's obstruction cocycle
+{name}`CochainComplex.Lifting.cocycle₁` and {name}`CochainComplex.Lifting.hasLift`. Applied to a
+K-injective kernel, it gives {forward}`CochainComplex.hasLiftingProperty_of_quasiIso`, the unbounded
+form of the lifting lemma for the model structure on bounded below complexes in
+{module -checked}`Mathlib.Algebra.Homology.ModelCategory.Injective`. Conversely, the terms are
+tested against the acyclic complexes $`M --𝟙-\to M` in two consecutive degrees, which corepresent
+evaluation in a degree, and K-injectivity is tested against the inclusion of an acyclic complex into
+the mapping cone of its identity.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Proposition 1.3.5.3, Proposition 1.3.5.6 and Lemma 1.3.5.11.
+* J. Lurie, _Higher Algebra_, Proposition 1.3.5.3, Proposition 1.3.5.6 and Lemma 1.3.5.11.
 -/
 
 public section
@@ -61,9 +66,10 @@ open CategoryTheory Limits ZeroObject MorphismProperty HomComplex Abelian
 
 variable {C : Type*} [Category* C] [Abelian C]
 
-/-- Let `i` be a monomorphism of cochain complexes and `p` a morphism which is degreewise an
-epimorphism with an injective kernel, with kernel `K`. If every `1`-cocycle from the cokernel of `i`
-to `K` is a coboundary, then `p` has the right lifting property with respect to `i`. -/
+/-- Let {lean}`i` be a monomorphism of cochain complexes and {lean}`p` a morphism which is
+degreewise an epimorphism with an injective kernel, with kernel {lean}`K`. If every $`1`-cocycle
+from the cokernel of {lean}`i` to {lean}`K` is a coboundary, then {lean}`p` has the right lifting
+property with respect to {lean}`i`. -/
 theorem hasLiftingProperty_of_forall_eq_δ {A B X Y K : CochainComplex C ℤ} (i : A ⟶ B)
     (p : X ⟶ Y) [Mono i] (hp : degreewiseEpiWithInjectiveKernel p) {ι : K ⟶ X} {hι : ι ≫ p = 0}
     (hK : IsLimit (KernelFork.ofι ι hι))
@@ -138,9 +144,10 @@ theorem rlp_monomorphisms_f {X Y : CochainComplex C ℤ} {p : X ⟶ Y}
     rw [sq'.fac_right, Equiv.apply_symm_apply] at this
     exact this.symm
 
-/-- If a morphism `p` from a cochain complex `I` to a zero complex has the right lifting property
-with respect to the inclusion of a complex `A` into the contractible mapping cone of its identity,
-then every morphism `A ⟶ I` is null-homotopic: it extends over the cone. -/
+/-- If a morphism {lean}`p` from a cochain complex {lean}`I` to a zero complex has the right lifting
+property with respect to the inclusion of a complex {lean}`A` into the contractible mapping cone of
+its identity, then every morphism $`A \longrightarrow I` is null-homotopic: it extends over the
+cone. -/
 theorem nonempty_homotopy_zero_of_hasLiftingProperty {A I Z : CochainComplex C ℤ} (f : A ⟶ I)
     {p : I ⟶ Z} (hZ : IsZero Z)
     [HasLiftingProperty (HomologicalComplex.homotopyCofiber.inr (𝟙 A)) p] :
@@ -151,8 +158,9 @@ theorem nonempty_homotopy_zero_of_hasLiftingProperty {A I Z : CochainComplex C �
     (((HomologicalComplex.homotopyCofiber.inrCompHomotopy (𝟙 A) hc).compRight sq.lift).trans
       (Homotopy.ofEq (by simp)))⟩
 
-/-- If the morphism from a cochain complex `I` to a zero complex has the right lifting property
-with respect to every monomorphism which is a quasi-isomorphism, then `I` is K-injective. -/
+/-- If the morphism from a cochain complex {lean}`I` to a zero complex has the right lifting
+property with respect to every monomorphism which is a quasi-isomorphism, then {lean}`I` is
+K-injective. -/
 theorem isKInjective_of_rlp {I Z : CochainComplex C ℤ} {p : I ⟶ Z} (hZ : IsZero Z)
     (hp : (monomorphisms _ ⊓ HomologicalComplex.quasiIso C (.up ℤ)).rlp p) :
     I.IsKInjective where
@@ -164,7 +172,7 @@ theorem isKInjective_of_rlp {I Z : CochainComplex C ℤ} {p : I ⟶ Z} (hZ : IsZ
         (HomologicalComplex.homotopyCofiber.acyclic_id A hc)⟩
     exact nonempty_homotopy_zero_of_hasLiftingProperty f (p := p) hZ
 
-/-- **Fibrations of the injective model structure.** A morphism of cochain complexes has the
+/-- *Fibrations of the injective model structure.* A morphism of cochain complexes has the
 right lifting property with respect to every monomorphism which is a quasi-isomorphism if and
 only if it is degreewise an epimorphism with an injective kernel and its kernel is K-injective. -/
 theorem rlp_monomorphisms_inf_quasiIso_iff {X Y : CochainComplex C ℤ} (p : X ⟶ Y) :
@@ -176,9 +184,9 @@ theorem rlp_monomorphisms_inf_quasiIso_iff {X Y : CochainComplex C ℤ} (p : X �
   rintro ⟨hp, _⟩ A B i ⟨_ : Mono i, _ : QuasiIso i⟩
   exact hasLiftingProperty_of_quasiIso i p hp
 
-/-- **Fibrant objects of the injective model structure.** The morphism from a cochain complex `I`
-to a zero complex has the right lifting property with respect to every monomorphism which is a
-quasi-isomorphism if and only if `I` is a K-injective complex of injective objects. -/
+/-- *Fibrant objects of the injective model structure.* The morphism from a cochain complex
+{lean}`I` to a zero complex has the right lifting property with respect to every monomorphism which
+is a quasi-isomorphism if and only if {lean}`I` is a K-injective complex of injective objects. -/
 theorem rlp_monomorphisms_inf_quasiIso_iff_of_isZero {I Z : CochainComplex C ℤ} (p : I ⟶ Z)
     (hZ : IsZero Z) :
     (monomorphisms _ ⊓ HomologicalComplex.quasiIso C (.up ℤ)).rlp p ↔

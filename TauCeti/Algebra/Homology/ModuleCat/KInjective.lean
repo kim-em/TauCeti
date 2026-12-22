@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Homology.DerivedCategory.KInjective
 public import Mathlib.Algebra.Category.ModuleCat.EnoughInjectives
 public import TauCeti.Algebra.Homology.ModelCategory.KInjective.Tower.Basic
 
+set_option doc.verso true
+
 /-!
 # Unbounded K-injective replacements of module complexes
 
@@ -17,20 +19,20 @@ Every cochain complex of modules over an associative unital ring admits a quasi-
 into a K-injective complex. No boundedness assumption is imposed. This existence result allows
 one to compute morphisms in the unbounded derived category using homotopy classes of chain maps.
 
-The construction resolves the truncations `τ^{≥ -n} K` by bounded-below complexes of injectives,
-with degreewise split epimorphic transition maps. Their inverse limit is K-injective and the
-map from `K` to that limit is a quasi-isomorphism. We use Joël Riou's bounded-below factorization
-`CochainComplex.Plus.modelCategoryQuillen.cm5a` from Mathlib and the module tower limit and
-Milnor comparison in `TauCeti.Algebra.Category.ModuleCat.Tower.KInjective`.
+The construction resolves the truncations $`\tau^{\ge -n} K` by bounded-below complexes of
+injectives, with degreewise split epimorphic transition maps. Their inverse limit is K-injective and
+the map from $`K` to that limit is a quasi-isomorphism. We use Joël Riou's bounded-below
+factorization {name}`CochainComplex.Plus.modelCategoryQuillen.cm5a` from Mathlib and the module
+tower limit and Milnor comparison in {module}`TauCeti.Algebra.Category.ModuleCat.Tower.KInjective`.
 
-Hence module categories have K-injective resolutions (`TauCeti.HasKInjectiveResolutions`), so
-the replacement functor `TauCeti.kInjectiveReplacement` of
-`TauCeti.Algebra.Homology.DerivedCategory.KInjective` is defined on the unbounded derived
+Hence module categories have K-injective resolutions ({name}`TauCeti.HasKInjectiveResolutions`), so
+the replacement functor {name}`TauCeti.kInjectiveReplacement` of
+{module}`TauCeti.Algebra.Homology.DerivedCategory.KInjective` is defined on the unbounded derived
 category of modules, with values in the homotopy category.
 
 ## References
 
-* N. Spaltenstein, *Resolutions of unbounded complexes*, Compositio Math. 65 (1988), 121–154.
+* N. Spaltenstein, _Resolutions of unbounded complexes_, Compositio Math. 65 (1988), 121–154.
 * [Stacks Project, Tag 079P](https://stacks.math.columbia.edu/tag/079P).
 -/
 

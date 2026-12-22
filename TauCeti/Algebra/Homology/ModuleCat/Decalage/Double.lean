@@ -8,38 +8,45 @@ module
 public import TauCeti.Algebra.Homology.HomologicalComplex.Double
 public import TauCeti.Algebra.Homology.ModuleCat.Decalage.Basic
 public import TauCeti.Algebra.Homology.ModuleCat.Double
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The principal décalage of a two-term complex
 
-This file computes the principal décalage `E_f` on Mathlib's two-term complexes
-`HomologicalComplex.double φ h`, concentrated in two consecutive degrees `i₀` and `i₁ = i₀ + 1`
-(any pair of integers, negative ones included).
+This file computes the principal décalage $`E_f` on Mathlib's two-term complexes
+{name}`HomologicalComplex.double` on a map $`\varphi`, concentrated in two consecutive
+degrees $`i_0` and $`i_1 = i_0 + 1` (any pair of integers, negative ones included).
 
-An element `x` of the degree-`i₀` term lies in `E_f` exactly when `φ x` is divisible by `f`
-(`CochainComplex.mem_decalageSubmodule_double_iff`), so when some `φ x` is not divisible by `f`
-the décalage is genuinely smaller than the complex. When `φ = f • ψ`, the décalage of
-`[X₀ --f • ψ--> X₁]` is `[X₀ --ψ--> X₁]` in the same two degrees
-(`CochainComplex.principalDecalageDoubleSMulIso`): décalage divides the differential by `f`.
-For instance, for `f` regular, `[R --f²--> R]` has décalage `[R --f--> R]`. The examples at the
-end check, over `ℤ`, that `1` is not in degree `0` of `E_2([ℤ --1--> ℤ])`, and, for a general
-regular `f`, that the divided differential of `[R --f²--> R]` sends `1` to `f` and, when `f` is
-not a unit, that its décalage keeps the class of `1` in degree one. Read over `ℤ` with `f = 2`,
-the last says that décalage of `[ℤ --4--> ℤ]` removes the `2`-torsion `2ℤ/4ℤ ⊆ ℤ/4ℤ` of the
-cohomology, not all of its torsion.
+An element $`x` of the degree-$`i_0` term lies in $`E_f` exactly when $`\varphi x` is divisible by
+$`f` ({forward}`CochainComplex.mem_decalageSubmodule_double_iff`), so when some $`\varphi x` is not
+divisible by $`f` the décalage is genuinely smaller than the complex. When
+$`\varphi = f \cdot \psi`, the décalage of $`[X_0 --f \cdot \psi-\to X_1]` is
+$`[X_0 --\psi-\to X_1]` in the same two degrees
+({forward}`CochainComplex.principalDecalageDoubleSMulIso`): décalage divides the differential by
+$`f`. For instance, for $`f` regular, $`[R --f^2-\to R]` has décalage $`[R --f-\to R]`. The examples
+at the end check, over $`\mathbb{Z}`, that $`1` is not in degree $`0` of
+$`E_2([\mathbb{Z} --1-\to \mathbb{Z}])`, and, for a general regular $`f`, that the divided
+differential of $`[R --f^2-\to R]` sends $`1` to $`f` and, when $`f` is not a unit, that its
+décalage keeps the class of $`1` in degree one. Read over $`\mathbb{Z}` with $`f = 2`, the last says
+that décalage of $`[\mathbb{Z} --4-\to \mathbb{Z}]` removes the $`2`-torsion
+$`2\mathbb{Z}/4\mathbb{Z} \subseteq \mathbb{Z}/4\mathbb{Z}` of the cohomology, not all of its
+torsion.
 
 ## Main definitions
 
-* `CochainComplex.principalDecalageDoubleSMulIso`: `E_f([X₀ --f • ψ--> X₁]) ≅ [X₀ --ψ--> X₁]`.
+* {forward}`CochainComplex.principalDecalageDoubleSMulIso`:
+  $`E_f([X_0 --f \cdot \psi-\to X_1]) \cong [X_0 --\psi-\to X_1]`.
 
 ## Main results
 
-* `CochainComplex.mem_decalageSubmodule_double_iff`: the degree-`i₀` term of `E_f` of
-  `[X₀ --φ--> X₁]` consists of the `x` with `φ x ∈ f • X₁`.
+* {forward}`CochainComplex.mem_decalageSubmodule_double_iff`: the degree-$`i_0` term of $`E_f` of
+  $`[X_0 --\varphi-\to X_1]` consists of the $`x` with $`\varphi x \in f \cdot X_1`.
 
 ## References
 
-* B. Bhatt, M. Morrow, P. Scholze, *Integral `p`-adic Hodge theory*, Publ. Math. IHÉS 128 (2018),
+* B. Bhatt, M. Morrow, P. Scholze, _Integral $`p`-adic Hodge theory_, Publ. Math. IHÉS 128 (2018),
   arXiv:1602.03148, Definition 6.2, Remark 6.3 and Lemma 6.4.
 -/
 
@@ -56,8 +63,8 @@ open HomologicalComplex
 variable {R : Type u} [CommRing R] {X₀ X₁ : ModuleCat.{v} R} {i₀ i₁ : ℤ}
   (h : (ComplexShape.up ℤ).Rel i₀ i₁) (f : R)
 
-/-- An element of the degree-`i₀` term of `[X₀ --φ--> X₁]` lies in its décalage `E_f` exactly when
-its image under `φ` is divisible by `f`. -/
+/-- An element of the degree-{lean}`i₀` term of $`[X_0 --\varphi-\to X_1]` lies in its décalage
+$`E_f` exactly when its image under {lean}`φ` is divisible by {lean}`f`. -/
 lemma mem_decalageSubmodule_double_iff (φ : X₀ ⟶ X₁) {x : (double φ h).X i₀} :
     x ∈ decalageSubmodule (double φ h) f i₀ ↔ ∃ y : X₁, f • y = φ ((doubleXIso₀ φ h).hom x) := by
   have h' : i₀ + 1 = i₁ := h
@@ -70,14 +77,15 @@ lemma mem_decalageSubmodule_double_iff (φ : X₀ ⟶ X₁) {x : (double φ h).X
     simp
   · simp [← hy]
 
-/-- Away from degree `i₀`, every element of `[X₀ --φ--> X₁]` lies in its décalage `E_f`: the
-differential out of any other degree is zero. -/
+/-- Away from degree {lean}`i₀`, every element of $`[X_0 --\varphi-\to X_1]` lies in its décalage
+$`E_f`: the differential out of any other degree is zero. -/
 lemma decalageSubmodule_double_eq_top (φ : X₀ ⟶ X₁) {k : ℤ} (hk : k ≠ i₀) :
     decalageSubmodule (double φ h) f k = ⊤ :=
   decalageSubmodule_eq_top_of_d_eq_smul 0 (by rw [smul_zero, double_d_eq_zero₀ φ h _ _ hk])
 
-/-- The differential of `[X₀ --f • ψ--> X₁]` is `f` times that of `[X₀ --ψ--> X₁]` under the
-identity isomorphisms of their terms, in the form `principalDecalageIsoOfCompEqSMul` asks for. -/
+/-- The differential of $`[X_0 --f \cdot \psi-\to X_1]` is {lean}`f` times that of
+$`[X_0 --\psi-\to X_1]` under the identity isomorphisms of their terms, in the form
+{name}`principalDecalageIsoOfCompEqSMul` asks for. -/
 private lemma double_smul_d_comp_refl (ψ : X₀ ⟶ X₁) (i j : ℤ) :
     (double (f • ψ) h).d i j ≫ (Iso.refl ((double ψ h).X j)).hom =
       f • ((Iso.refl ((double ψ h).X i)).hom ≫ (double ψ h).d i j) := by
@@ -86,16 +94,17 @@ private lemma double_smul_d_comp_refl (ψ : X₀ ⟶ X₁) (i j : ℤ) :
   rw [double_smul_d]
   rfl
 
-/-- Décalage divides the differential of a two-term complex by `f`: the principal décalage of
-`[X₀ --f • ψ--> X₁]` is `[X₀ --ψ--> X₁]`, in the same two degrees. On underlying elements it is the
-identity. -/
+/-- Décalage divides the differential of a two-term complex by {lean}`f`: the principal décalage of
+$`[X_0 --f \cdot \psi-\to X_1]` is $`[X_0 --\psi-\to X_1]`, in the same two degrees. On underlying
+elements it is the identity. -/
 noncomputable def principalDecalageDoubleSMulIso (ψ : X₀ ⟶ X₁)
     (hC : ∀ n, IsSMulRegular ((double (f • ψ) h).X n) f) :
     principalDecalage (double (f • ψ) h) f hC ≅ double ψ h :=
   principalDecalageIsoOfCompEqSMul (D := double ψ h) hC (fun _ ↦ Iso.refl _)
     (double_smul_d_comp_refl h f ψ)
 
-/-- On underlying elements, `principalDecalageDoubleSMulIso` sends an element of `E_f` to itself. -/
+/-- On underlying elements, {name}`principalDecalageDoubleSMulIso` sends an element of $`E_f` to
+itself. -/
 @[simp]
 lemma principalDecalageDoubleSMulIso_hom_f_apply (ψ : X₀ ⟶ X₁)
     (hC : ∀ n, IsSMulRegular ((double (f • ψ) h).X n) f) (n : ℤ)
@@ -104,7 +113,8 @@ lemma principalDecalageDoubleSMulIso_hom_f_apply (ψ : X₀ ⟶ X₁)
   principalDecalageIsoOfCompEqSMul_hom_f_apply (D := double ψ h) hC (fun _ ↦ Iso.refl _)
     (double_smul_d_comp_refl h f ψ) n x
 
-/-- On underlying elements, the inverse of `principalDecalageDoubleSMulIso` is the identity. -/
+/-- On underlying elements, the inverse of {name}`principalDecalageDoubleSMulIso` is the identity.
+-/
 @[simp]
 lemma principalDecalageDoubleSMulIso_inv_f_apply (ψ : X₀ ⟶ X₁)
     (hC : ∀ n, IsSMulRegular ((double (f • ψ) h).X n) f) (n : ℤ) (y : (double ψ h).X n) :
@@ -112,7 +122,7 @@ lemma principalDecalageDoubleSMulIso_inv_f_apply (ψ : X₀ ⟶ X₁)
   principalDecalageIsoOfCompEqSMul_inv_f_apply (D := double ψ h) hC (fun _ ↦ Iso.refl _)
     (double_smul_d_comp_refl h f ψ) n y
 
-/-- The divided differential of the décalage `E_f([X₀ --f • ψ--> X₁])` is `ψ`. -/
+/-- The divided differential of the décalage $`E_f([X_0 --f \cdot \psi-\to X_1])` is {lean}`ψ`. -/
 lemma principalDecalageD_double_smul (ψ : X₀ ⟶ X₁) {n : ℤ}
     (h : (ComplexShape.up ℤ).Rel n (n + 1))
     (hC : ∀ k, IsSMulRegular ((double (f • ψ) h).X k) f)

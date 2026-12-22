@@ -11,34 +11,41 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.Homology.HomologicalComplex.Basic
 import TauCeti.LinearAlgebra.Basis.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schur complement of a cancelled differential
 
-Let `φ : D ⟶ C` be a chain map of homological complexes of modules over a commutative ring `R`,
-with ordered bases `ci`, `ci'` of `C` and `ei`, `ei'` of `D` in degrees `i` and `i'`. Suppose `φ`
-sends each `ei l` to `ci l.succ` up to a multiple of `ci 0`, and each `ei' l` to `ci' l.succ` up
-to a multiple of `d (ci 0)`, where the `(0, 0)`-entry `a` of the matrix of `C.d i i'` is
-invertible. Writing this matrix in block form `[[a, v], [w, N]]`, the matrix of `D.d i i'` in the
-bases `ei`, `ei'` is the Schur complement `N - w · ⅟a · v`
-(`HomologicalComplex.toMatrix_d_eq_of_cancel_of_invertible`). Over a field `F`, invertibility is
-simply nonvanishing of the `(0, 0)`-entry, giving `N - w · a⁻¹ · v`
-(`HomologicalComplex.toMatrix_d_eq_of_cancel`).
+Let $`\varphi : D \longrightarrow C` be a chain map of homological complexes of modules over a
+commutative ring $`R`, with ordered bases $`\operatorname{ci}`, $`\operatorname{ci}'` of $`C` and
+$`\operatorname{ei}`, $`\operatorname{ei}'` of $`D` in degrees $`i` and $`i'`. Suppose $`\varphi`
+sends each $`\operatorname{ei}(l)` to $`\operatorname{ci}(\operatorname{succ}(l))` up to a multiple
+of $`\operatorname{ci}(0)`, and each $`\operatorname{ei}'(l)` to
+$`\operatorname{ci}'(\operatorname{succ}(l))` up to a multiple of $`d(\operatorname{ci}(0))`, where
+the $`(0, 0)`-entry $`a` of the matrix of $`d^C_{i, i'}` is invertible. Writing this matrix in block
+form $`[[a, v], [w, N]]`, the matrix of $`d^D_{i, i'}` in the bases $`\operatorname{ei}`,
+$`\operatorname{ei}'` is the Schur complement $`N - w \cdot \text{⅟}a \cdot v`
+({forward}`HomologicalComplex.toMatrix_d_eq_of_cancel_of_invertible`). Over a field $`F`,
+invertibility is simply nonvanishing of the $`(0, 0)`-entry, giving $`N - w \cdot a^{-1} \cdot v`
+({forward}`HomologicalComplex.toMatrix_d_eq_of_cancel`).
 
 This is the algebraic cancellation formula for differentials of based complexes of any shape over
 commutative rings (such as Novikov rings with unit pivots) as well as fields; see
-`TauCeti.Algebra.Homology.ReidemeisterTorsion.Cancellation` for the accompanying acyclicity and
-two-periodic Reidemeister torsion identities.
+{module -checked}`TauCeti.Algebra.Homology.ReidemeisterTorsion.Cancellation` for the accompanying
+acyclicity and two-periodic Reidemeister torsion identities.
 
 ## Main results
 
-* `HomologicalComplex.toMatrix_d_eq_of_cancel_of_invertible`: over a commutative ring, the matrix of
-  the cancelled differential is the Schur complement of an invertible `(0, 0)`-entry.
-* `HomologicalComplex.toMatrix_d_eq_of_cancel`: the same over a field, for a nonzero `(0, 0)`-entry.
+* {forward}`HomologicalComplex.toMatrix_d_eq_of_cancel_of_invertible`: over a commutative ring, the
+  matrix of the cancelled differential is the Schur complement of an invertible $`(0, 0)`-entry.
+* {forward}`HomologicalComplex.toMatrix_d_eq_of_cancel`: the same over a field, for a nonzero
+  $`(0, 0)`-entry.
 
 ## References
 
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*, Forum Math. 14 (2002),
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_, Forum Math. 14 (2002),
   209–244, §3.
 * Y.-J. Lee, *Reidemeister torsion in Floer–Novikov theory and counting pseudo-holomorphic tori,
   I*, J. Symplectic Geom. 3 (2005), 221–311.
@@ -52,14 +59,17 @@ namespace HomologicalComplex
 
 variable {ι : Type*} {rel : ComplexShape ι} {i i' : ι} {m m' : ℕ}
 
-/-- **The cancelled differential is the Schur complement, over a commutative ring.** For any chain
-map `φ : D ⟶ C` of homological complexes of modules over a commutative ring `R` and ordered bases
-`ci, ci'` of `C` and `ei, ei'` of `D` in degrees `i` and `i'`, if `φ` sends `ei l` to `ci l.succ`
-up to a multiple of `ci 0` and `ei' l` to `ci' l.succ` up to a multiple of `d (ci 0)`, and the
-`(0, 0)`-entry `a` of the matrix of `C.d i i'` is invertible, then the matrix of `D.d i i'` in
-`ei, ei'` is the Schur complement `N - w · ⅟a · v`. In the matrix of `C.d i i'` in `ci, ci'`,
-`v` is the rest of row zero, `w` is the rest of column zero, and `N` is the block on successor
-rows and columns. -/
+/-- *The cancelled differential is the Schur complement, over a commutative ring.* For any chain map
+$`\varphi : D \longrightarrow C` of homological complexes of modules over a commutative ring
+{lean}`R` and ordered bases {lean}`ci`, {lean}`ci'` of {lean}`C` and {lean}`ei`, {lean}`ei'` of
+{lean}`D` in degrees {lean}`i` and {lean}`i'`, if {lean}`φ` sends $`\operatorname{ei}(l)` to
+$`\operatorname{ci}(\operatorname{succ}(l))` up to a multiple of {lean}`ci 0` and
+$`\operatorname{ei}'(l)` to $`\operatorname{ci}'(\operatorname{succ}(l))` up to a multiple of
+$`d(\operatorname{ci}(0))`, and the $`(0, 0)`-entry $`a` of the matrix of {lean}`C.d i i'` is
+invertible, then the matrix of {lean}`D.d i i'` in {lean}`ei`, {lean}`ei'` is the Schur complement
+$`N - w \cdot \text{⅟}a \cdot v`. In the matrix of {lean}`C.d i i'` in {lean}`ci`, {lean}`ci'`, $`v`
+is the rest of row zero, $`w` is the rest of column zero, and $`N` is the block on successor rows
+and columns. -/
 theorem toMatrix_d_eq_of_cancel_of_invertible {R : Type*} [CommRing R]
     {C D : HomologicalComplex (ModuleCat R) rel} {φ : D ⟶ C}
     {ci : Basis (Fin (m + 1)) R (C.X i)} {ci' : Basis (Fin (m' + 1)) R (C.X i')}
@@ -91,9 +101,9 @@ theorem toMatrix_d_eq_of_cancel_of_invertible {R : Type*} [CommRing R]
     add_apply, smul_apply, smul_eq_mul]
   linear_combination -t * (ci'.repr ((C.d i i').hom (ci 0)) r.succ) * hmul
 
-/-- **The cancelled differential is the Schur complement, over a field.** Specialization of
-`HomologicalComplex.toMatrix_d_eq_of_cancel_of_invertible` to a field `F`, where invertibility of
-the `(0, 0)`-entry reduces to nonvanishing. -/
+/-- *The cancelled differential is the Schur complement, over a field.* Specialization of
+{name}`HomologicalComplex.toMatrix_d_eq_of_cancel_of_invertible` to a field {lean}`F`, where
+invertibility of the $`(0, 0)`-entry reduces to nonvanishing. -/
 theorem toMatrix_d_eq_of_cancel {F : Type*} [Field F]
     {C D : HomologicalComplex (ModuleCat F) rel} {φ : D ⟶ C}
     {ci : Basis (Fin (m + 1)) F (C.X i)} {ci' : Basis (Fin (m' + 1)) F (C.X i')}

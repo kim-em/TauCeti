@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Homology.HomotopyCategory.MappingCocone.Relative
 
+set_option doc.verso true
+
 /-!
 # Fibre maps from specified square homotopies
 
@@ -15,13 +17,14 @@ of their mapping fibres. These maps compose using the sum of the transported squ
 homotopies. A specified second homotopy induces a homotopy of fibre maps; arbitrary choices
 of the first homotopy need not induce the same map.
 
-In relative coordinates, with differential `(x,y) ↦ (dx, f x - dy)`, a square homotopy
-`h : u ≫ f' ∼ f ≫ v` gives `(x,y) ↦ (u x, v y + h x)`.
+In relative coordinates, with differential $`(x,y) \mapsto (dx, f x - dy)`, a square homotopy
+$`h : u \gg f' \sim f \gg v` gives $`(x,y) \mapsto (u x, v y + h x)`.
 Applying this to the product difference maps of strict module towers gives maps of their
 homotopy limits, including the contribution of the specified square homotopy.
 
-The construction uses Joël Riou's `CochainComplex.mappingCone.mapOfHomotopy` and
-`mappingCone.descHomotopy`, rather than introducing another fibre complex.
+The construction uses Joël Riou's {name}`CochainComplex.mappingCone.mapOfHomotopy` and
+{name (full := CochainComplex.mappingCone.descHomotopy)}`mappingCone.descHomotopy`, rather than
+introducing another fibre complex.
 
 ## References
 
@@ -97,7 +100,7 @@ def mapOfHomotopyHomotopy (H H' : Homotopy (f₁ ≫ v) (u ≫ f₂))
   (mappingCone.mapOfHomotopyHomotopy H H' s hs).shift (-1)
 
 /-- The second homotopy of fibre maps has the negative sign introduced by shifting the
-cone homotopy by `-1`. -/
+cone homotopy by $`-1`. -/
 @[simp]
 lemma mapOfHomotopyHomotopy_hom (H H' : Homotopy (f₁ ≫ v) (u ≫ f₂))
     (s : Cochain K₁ L₂ (-2))
@@ -139,7 +142,7 @@ variable {R : Type*} [Ring R]
   {a : K ⟶ K'} {b : L ⟶ L'}
 
 /-- In relative coordinates the square homotopy contributes with positive sign when oriented
-from `a ≫ f'` to `f ≫ b`. -/
+from $`a \gg f'` to $`f \gg b`. -/
 @[simp]
 lemma relativeCoordinates_mapOfHomotopy (h : Homotopy (a ≫ f') (f ≫ b))
     (p q : ℤ) (hpq : p + -1 = q) (x : (mappingCocone f).X p) :

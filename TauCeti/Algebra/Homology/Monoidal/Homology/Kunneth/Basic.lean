@@ -20,92 +20,99 @@ public import TauCeti.Algebra.Homology.Semisimple
 public import TauCeti.CategoryTheory.GradedObject.Monoidal
 public import TauCeti.CategoryTheory.Monoidal.Preadditive
 import TauCeti.SetTheory.Cardinal.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Künneth map on the homology of a tensor product of complexes
 
-Let `K` and `L` be homological complexes in a preadditive monoidal category `C`, with a shape
-`c` carrying tensor signs.  The cross products `Hₚ(K) ⊗ H_q(L) ⟶ Hₙ(K ⊗ L)` for `p + q = n`
-(`HomologicalComplex.homologyCross`) assemble into the **Künneth map**
+Let $`K` and $`L` be homological complexes in a preadditive monoidal category $`C`, with a shape
+$`c` carrying tensor signs. The cross products
+$`H_p(K) \otimes H_q(L) \longrightarrow H_n(K \otimes L)` for $`p + q = n`
+({name}`HomologicalComplex.homologyCross`) assemble into the *Künneth map*
 
-`⨁_{p + q = n} Hₚ(K) ⊗ H_q(L) ⟶ Hₙ(K ⊗ L)`,
+$`\bigoplus_{p + q = n} H_p(K) \otimes H_q(L) \longrightarrow H_n(K \otimes L)`,
 
-whose source is the degree `n` part of the tensor product of the graded objects `H(K)` and `H(L)`.
-It is natural in both complexes.  The Künneth theorem for chain complexes of vector spaces over a
-field asserts that it is an isomorphism.  This file proves the two formal steps of that theorem
-which hold in any such category:
+whose source is the degree $`n` part of the tensor product of the graded objects $`H(K)` and
+$`H(L)`. It is natural in both complexes. The Künneth theorem for chain complexes of vector spaces
+over a field asserts that it is an isomorphism. This file proves the two formal steps of that
+theorem which hold in any such category:
 
-* when `K` and `L` have zero differentials, the Künneth map is an isomorphism, since then each
-  homology object is the corresponding term of the complex and `Hₙ(K ⊗ L)` is the coproduct of
-  the `K.X p ⊗ L.X q` with `p + q = n`;
-* the Künneth map of `K` and `L` is an isomorphism exactly when that of homotopy equivalent
-  complexes `K'` and `L'` is, because homotopy equivalences induce isomorphisms on homology and
-  their tensor product is again a homotopy equivalence (`HomotopyEquiv.mapBifunctor`).
+* when $`K` and $`L` have zero differentials, the Künneth map is an isomorphism, since then each
+  homology object is the corresponding term of the complex and $`H_n(K \otimes L)` is the coproduct
+  of the $`K_p \otimes L_q` with $`p + q = n`;
+* the Künneth map of $`K` and $`L` is an isomorphism exactly when that of homotopy equivalent
+  complexes $`K'` and $`L'` is, because homotopy equivalences induce isomorphisms on homology and
+  their tensor product is again a homotopy equivalence ({name}`HomotopyEquiv.mapBifunctor`).
 
-Combining the two, the Künneth map is an isomorphism whenever `K` and `L` are homotopy equivalent
-to complexes with zero differential.  A complex of modules is of this kind when its cycles split
-off its terms and its homology splits off its cycles
-(`HomologicalComplex.exists_homotopyEquiv_d_eq_zero`).  Every complex of semisimple modules, in
-particular every complex of vector spaces over a field, satisfies this, which gives the
-**Künneth theorem over a field**.  So does a complex whose cycles split off and whose homology is
-projective.  In particular, a complex of free modules over a principal ideal domain with free
-homology is of this kind, since its cycles split off
-(`HomologicalComplex.isSplitMono_iCycles_of_isPrincipalIdealRing`).
+Combining the two, the Künneth map is an isomorphism whenever $`K` and $`L` are homotopy equivalent
+to complexes with zero differential. A complex of modules is of this kind when its cycles split off
+its terms and its homology splits off its cycles
+({name}`HomologicalComplex.exists_homotopyEquiv_d_eq_zero`). Every complex of semisimple modules, in
+particular every complex of vector spaces over a field, satisfies this, which gives the *Künneth
+theorem over a field*. So does a complex whose cycles split off and whose homology is projective. In
+particular, a complex of free modules over a principal ideal domain with free homology is of this
+kind, since its cycles split off
+({name (scope := "TauCeti.Algebra.Homology.PrincipalIdealRing")}`HomologicalComplex.isSplitMono_iCycles_of_isPrincipalIdealRing`).
 
-When only the cycles of `K` and `L` split off, as for complexes of free modules over a principal
+When only the cycles of $`K` and $`L` split off, as for complexes of free modules over a principal
 ideal domain, the Künneth map is still a split monomorphism
-(`HomologicalComplex.isSplitMono_homologyKunneth`): by naturality it is split by the map induced
-by the projections onto the complexes of homology objects, which induce isomorphisms on homology
-(`HomologicalComplex.isIso_homologyMap_toHomologyComplex`).  This retraction need not be natural.
+({forward}`HomologicalComplex.isSplitMono_homologyKunneth`): by naturality it is split by the map
+induced by the projections onto the complexes of homology objects, which induce isomorphisms on
+homology ({name}`HomologicalComplex.isIso_homologyMap_toHomologyComplex`). This retraction need not
+be natural.
 
 When only one factor has zero differentials, the Künneth map is still an isomorphism provided that
-factor has flat terms (`HomologicalComplex.isIso_homologyKunneth_of_d_eq_zero_of_flat`), here
-for chain complexes of modules indexed by any additive right cancellative monoid `I` carrying
-tensor signs, such as `ℕ`, and an arbitrary second factor `L`.  Since the terms of `K` are flat,
-tensoring with `K` preserves the short exact sequence `0 ⟶ Z(L) ⟶ L ⟶ L / Z(L) ⟶ 0` of
-`HomologicalComplex.cyclesComplexShortComplex`, whose outer terms have zero differentials.  By
-`HomologicalComplex.homologyCross_comp_δ`, the connecting morphisms of the tensored sequence are,
-up to sign, the tensor products of the flat modules `Kₚ` with the connecting morphisms of the
-cycle sequence of `L`, which are monomorphisms.  The long exact homology sequence therefore
-identifies `Hₙ(K ⊗ L)` with a cokernel, which is `⨁ Kₚ ⊗ H_q(L)` by right exactness.  The same
-argument, tensoring the cycle sequence of `K` on the right with `L` and using
-`HomologicalComplex.homologyCross_comp_δ_right`, gives the theorem when the second factor has zero
-differentials and flat terms, for indices which in addition commute
-(`HomologicalComplex.isIso_homologyKunneth_of_d_eq_zero_of_flat_right`).
+factor has flat terms ({forward}`HomologicalComplex.isIso_homologyKunneth_of_d_eq_zero_of_flat`),
+here for chain complexes of modules indexed by any additive right cancellative monoid $`I` carrying
+tensor signs, such as $`\mathbb{N}`, and an arbitrary second factor $`L`. Since the terms of $`K`
+are flat, tensoring with $`K` preserves the short exact sequence
+$`0 \longrightarrow Z(L) \longrightarrow L \longrightarrow L / Z(L) \longrightarrow 0` of
+{name}`HomologicalComplex.cyclesComplexShortComplex`, whose outer terms have zero differentials. By
+{name}`HomologicalComplex.homologyCross_comp_δ`, the connecting morphisms of the tensored sequence
+are, up to sign, the tensor products of the flat modules $`K_p` with the connecting morphisms of the
+cycle sequence of $`L`, which are monomorphisms. The long exact homology sequence therefore
+identifies $`H_n(K \otimes L)` with a cokernel, which is $`\bigoplus K_p \otimes H_q(L)` by right
+exactness. The same argument, tensoring the cycle sequence of $`K` on the right with $`L` and using
+{name}`HomologicalComplex.homologyCross_comp_δ_right`, gives the theorem when the second factor has
+zero differentials and flat terms, for indices which in addition commute
+({forward}`HomologicalComplex.isIso_homologyKunneth_of_d_eq_zero_of_flat_right`).
 
 When the Künneth map is an isomorphism and the homology modules are free, the ranks of the homology
-of `K ⊗ L` follow from the ranks of the degree `n` part of a tensor product of graded modules
-(`CategoryTheory.GradedObject.Monoidal.rank_tensorObj`, and
-`CategoryTheory.GradedObject.Monoidal.finrank_tensorObj` for finite ranks):
-`rank Hₙ(K ⊗ L) = ∑_{p + q = n} rank Hₚ(K) · rank H_q(L)`.
+of $`K \otimes L` follow from the ranks of the degree $`n` part of a tensor product of graded
+modules ({forward}`CategoryTheory.GradedObject.Monoidal.rank_tensorObj`, and
+{forward}`CategoryTheory.GradedObject.Monoidal.finrank_tensorObj` for finite ranks):
+$`\operatorname{rank} H_n(K \otimes L) = \sum_{p + q = n} \operatorname{rank} H_p(K) \cdot \operatorname{rank} H_q(L)`.
 
 ## Main definitions and results
 
-* `HomologicalComplex.homologyKunneth`: the Künneth map, characterized on summands by
-  `HomologicalComplex.ι_homologyKunneth`.
-* `HomologicalComplex.homologyKunneth_naturality`: naturality in both complexes.
-* `HomologicalComplex.isIso_homologyKunneth_of_d_eq_zero`: the Künneth map is an isomorphism
-  for complexes with zero differentials.
-* `HomologicalComplex.isIso_homologyKunneth_iff_of_homotopyEquiv`: invariance of this property
-  under homotopy equivalences.
-* `HomologicalComplex.isIso_homologyKunneth_of_homotopyEquiv_of_d_eq_zero`: the Künneth map is
-  an isomorphism for complexes homotopy equivalent to complexes with zero differentials.
-* `HomologicalComplex.isIso_homologyKunneth_of_isSplitMono_of_isSplitEpi`: the Künneth theorem
-  for complexes of modules over a commutative ring whose cycles and homology split off, for
+* {forward}`HomologicalComplex.homologyKunneth`: the Künneth map, characterized on summands by
+  {forward}`HomologicalComplex.ι_homologyKunneth`.
+* {forward}`HomologicalComplex.homologyKunneth_naturality`: naturality in both complexes.
+* {forward}`HomologicalComplex.isIso_homologyKunneth_of_d_eq_zero`: the Künneth map is an
+  isomorphism for complexes with zero differentials.
+* {forward}`HomologicalComplex.isIso_homologyKunneth_iff_of_homotopyEquiv`: invariance of this
+  property under homotopy equivalences.
+* {forward}`HomologicalComplex.isIso_homologyKunneth_of_homotopyEquiv_of_d_eq_zero`: the Künneth map
+  is an isomorphism for complexes homotopy equivalent to complexes with zero differentials.
+* {forward}`HomologicalComplex.isIso_homologyKunneth_of_isSplitMono_of_isSplitEpi`: the Künneth
+  theorem for complexes of modules over a commutative ring whose cycles and homology split off, for
   instance complexes of vector spaces over a field.
-* `HomologicalComplex.isSplitMono_homologyKunneth`: the Künneth map is a split monomorphism for
-  complexes of modules whose cycles split off.
-* `HomologicalComplex.isIso_homologyKunneth_of_d_eq_zero_of_flat` and
-  `HomologicalComplex.isIso_homologyKunneth_of_d_eq_zero_of_flat_right`: the Künneth theorem when
-  the first, respectively the second, complex of modules has zero differentials and flat terms.
-* `CategoryTheory.GradedObject.Monoidal.rank_tensorObj`: the rank of the degree `n` part of the
-  tensor product of graded modules that are free in each degree.
-* `CategoryTheory.GradedObject.Monoidal.finrank_tensorObj`: the same for `Module.finrank`, when the
-  graded modules are moreover of finite rank in each degree.
+* {forward}`HomologicalComplex.isSplitMono_homologyKunneth`: the Künneth map is a split monomorphism
+  for complexes of modules whose cycles split off.
+* {forward}`HomologicalComplex.isIso_homologyKunneth_of_d_eq_zero_of_flat` and
+  {forward}`HomologicalComplex.isIso_homologyKunneth_of_d_eq_zero_of_flat_right`: the Künneth
+  theorem when the first, respectively the second, complex of modules has zero differentials and
+  flat terms.
+* {forward}`CategoryTheory.GradedObject.Monoidal.rank_tensorObj`: the rank of the degree $`n` part
+  of the tensor product of graded modules that are free in each degree.
+* {forward}`CategoryTheory.GradedObject.Monoidal.finrank_tensorObj`: the same for
+  {name}`Module.finrank`, when the graded modules are moreover of finite rank in each degree.
 
 ## References
 
-* C. Weibel, *An Introduction to Homological Algebra*, Section 3.6, the Künneth formula, and the
+* C. Weibel, _An Introduction to Homological Algebra_, Section 3.6, the Künneth formula, and the
   proof of Theorem 3.6.3 for the cycle sequence argument.
 -/
 
@@ -129,8 +136,10 @@ variable (K L : HomologicalComplex C c) [HasTensor K L] (n : I)
   [∀ q, PreservesColimitsOfShape WalkingParallelPair (tensorRight (L.X (c.prev q)))]
   [GradedObject.HasTensor (fun p ↦ K.homology p) (fun q ↦ L.homology q)]
 
-/-- **The Künneth map** `⨁_{p + q = n} Hₚ(K) ⊗ H_q(L) ⟶ Hₙ(K ⊗ L)`, whose restriction to the
-summand `Hₚ(K) ⊗ H_q(L)` is the cross product `HomologicalComplex.homologyCross`. -/
+/-- *The Künneth map*
+$`\bigoplus_{p + q = n} H_p(K) \otimes H_q(L) \longrightarrow H_n(K \otimes L)`, whose restriction
+to the summand $`H_p(K) \otimes H_q(L)` is the cross product
+{name}`HomologicalComplex.homologyCross`. -/
 def homologyKunneth :
     GradedObject.Monoidal.tensorObj (fun p ↦ K.homology p) (fun q ↦ L.homology q) n ⟶
       (tensorObj K L).homology n :=
@@ -160,7 +169,7 @@ variable {K L K' L' : HomologicalComplex C c} [HasTensor K L] [HasTensor K' L']
   [∀ q, PreservesColimitsOfShape WalkingParallelPair (tensorRight (L'.X (c.prev q)))]
   [GradedObject.HasTensor (fun p ↦ K'.homology p) (fun q ↦ L'.homology q)]
 
-/-- **Naturality of the Künneth map** in both complexes. -/
+/-- *Naturality of the Künneth map* in both complexes. -/
 @[reassoc]
 lemma homologyKunneth_naturality :
     GradedObject.Monoidal.tensorHom (fun p ↦ homologyMap φ p) (fun q ↦ homologyMap ψ q) n ≫
@@ -169,8 +178,8 @@ lemma homologyKunneth_naturality :
   ext p q h
   simp [homologyCross_naturality]
 
-/-- The Künneth map of `K` and `L` is an isomorphism if and only if the Künneth map of homotopy
-equivalent complexes `K'` and `L'` is. -/
+/-- The Künneth map of {lean}`K` and {lean}`L` is an isomorphism if and only if the Künneth map of
+homotopy equivalent complexes {lean}`K'` and {lean}`L'` is. -/
 theorem isIso_homologyKunneth_iff_of_homotopyEquiv (eK : HomotopyEquiv K K')
     (eL : HomotopyEquiv L L') :
     IsIso (homologyKunneth K L n) ↔ IsIso (homologyKunneth K' L' n) := by
@@ -191,7 +200,7 @@ section ZeroDifferential
 
 variable {K L : HomologicalComplex C c} [HasTensor K L]
 
-/-- If `K` and `L` have zero differentials, so does `K ⊗ L`. -/
+/-- If {lean}`K` and {lean}`L` have zero differentials, so does $`K \otimes L`. -/
 private lemma tensorObj_d_eq_zero (hK : ∀ i j, K.d i j = 0) (hL : ∀ i j, L.d i j = 0)
     (i j : I) : (tensorObj K L).d i j = 0 := by
   ext p q h
@@ -228,9 +237,9 @@ private lemma xIsoHomology_tensorHom_homologyCross (hK : ∀ i j, K.d i j = 0)
     simp [← cancel_mono ((tensorObj K L).iCycles n), tensorHom_comp_tensorHom_assoc]
   simp [← tensorHom_comp_tensorHom_assoc, reassoc_of% hcross]
 
-/-- **The Künneth map is an isomorphism for complexes with zero differentials**: then
-`Hₙ(K ⊗ L) = (K ⊗ L)ₙ` is the direct sum of the `K.X p ⊗ L.X q = Hₚ(K) ⊗ H_q(L)` with
-`p + q = n`. -/
+/-- *The Künneth map is an isomorphism for complexes with zero differentials*: then
+$`H_n(K \otimes L) = (K \otimes L)_n` is the direct sum of the
+$`K_p \otimes L_q = H_p(K) \otimes H_q(L)` with $`p + q = n`. -/
 theorem isIso_homologyKunneth_of_d_eq_zero (hK : ∀ i j, K.d i j = 0)
     (hL : ∀ i j, L.d i j = 0) : IsIso (homologyKunneth K L n) := by
   let e := (tensorObj K L).XIsoHomologyOfDEqZero n (tensorObj_d_eq_zero hK hL _ _)
@@ -264,8 +273,8 @@ variable {K L K' L' : HomologicalComplex C c} [HasTensor K L] [HasTensor K' L'] 
   [∀ q, PreservesColimitsOfShape WalkingParallelPair (tensorRight (L'.X (c.prev q)))]
   [GradedObject.HasTensor (fun p ↦ K'.homology p) (fun q ↦ L'.homology q)]
 
-/-- **The Künneth map is an isomorphism for complexes homotopy equivalent to complexes with zero
-differentials.**  Every chain complex of vector spaces over a field is of this kind, since its
+/-- *The Künneth map is an isomorphism for complexes homotopy equivalent to complexes with zero
+differentials.*  Every chain complex of vector spaces over a field is of this kind, since its
 cycles and boundaries split off as direct summands. -/
 theorem isIso_homologyKunneth_of_homotopyEquiv_of_d_eq_zero (eK : HomotopyEquiv K K')
     (eL : HomotopyEquiv L L') (hK' : ∀ i j, K'.d i j = 0) (hL' : ∀ i j, L'.d i j = 0) :
@@ -288,13 +297,14 @@ variable {R : Type u} [CommRing R] {I : Type*} [Small.{u} I] [AddMonoid I] {c : 
   [∀ i, IsSplitMono (K.iCycles i)] [∀ i, IsSplitEpi (K.homologyπ i)]
   [∀ i, IsSplitMono (L.iCycles i)] [∀ i, IsSplitEpi (L.homologyπ i)]
 
-/-- **The Künneth theorem for split complexes**: for complexes `K` and `L` of modules over a
-commutative ring `R` whose cycles split off their terms and whose homology splits off their cycles,
-the Künneth map `⨁_{p + q = n} Hₚ(K) ⊗ H_q(L) ⟶ Hₙ(K ⊗ L)` is an isomorphism.  This applies to
-complexes of semisimple modules, for instance of vector spaces over a field
-(`HomologicalComplex.isSplitMono_iCycles_of_isSemisimpleModule`), and to complexes whose cycles
-split off and whose homology is projective
-(`HomologicalComplex.isSplitEpi_homologyπ_of_projective`). -/
+/-- *The Künneth theorem for split complexes*: for complexes {lean}`K` and {lean}`L` of modules over
+a commutative ring {lean}`R` whose cycles split off their terms and whose homology splits off their
+cycles, the Künneth map
+$`\bigoplus_{p + q = n} H_p(K) \otimes H_q(L) \longrightarrow H_n(K \otimes L)` is an isomorphism.
+This applies to complexes of semisimple modules, for instance of vector spaces over a field
+({name}`HomologicalComplex.isSplitMono_iCycles_of_isSemisimpleModule`), and to complexes whose
+cycles split off and whose homology is projective
+({name}`HomologicalComplex.isSplitEpi_homologyπ_of_projective`). -/
 instance isIso_homologyKunneth_of_isSplitMono_of_isSplitEpi : IsIso (homologyKunneth K L n) := by
   obtain ⟨K', hK', ⟨eK⟩⟩ := K.exists_homotopyEquiv_d_eq_zero
   obtain ⟨L', hL', ⟨eL⟩⟩ := L.exists_homotopyEquiv_d_eq_zero
@@ -310,12 +320,13 @@ variable {R : Type u} [CommRing R] {I : Type*} [Small.{u} I] [AddMonoid I] {c : 
   [c.TensorSigns] [DecidableEq I] (K L : HomologicalComplex (ModuleCat.{u} R) c) (n : I)
   [∀ i, IsSplitMono (K.iCycles i)] [∀ i, IsSplitMono (L.iCycles i)]
 
-/-- **The Künneth map is a split monomorphism** for complexes `K` and `L` of modules over a
-commutative ring whose cycles split off their terms, for instance complexes of projective modules
-over a principal ideal domain (`HomologicalComplex.isSplitMono_iCycles_of_isPrincipalIdealRing`).
-A retraction is induced by the projections `K ⟶ H(K)` and `L ⟶ H(L)` onto the complexes of
-homology objects (`HomologicalComplex.toHomologyComplex`), which depend on the chosen splittings of
-the cycles, so it need not be natural in `K` and `L`. -/
+/-- *The Künneth map is a split monomorphism* for complexes {lean}`K` and {lean}`L` of modules over
+a commutative ring whose cycles split off their terms, for instance complexes of projective modules
+over a principal ideal domain
+({name (scope := "TauCeti.Algebra.Homology.PrincipalIdealRing")}`HomologicalComplex.isSplitMono_iCycles_of_isPrincipalIdealRing`).
+A retraction is induced by the projections $`K \longrightarrow H(K)` and $`L \longrightarrow H(L)`
+onto the complexes of homology objects ({name}`HomologicalComplex.toHomologyComplex`), which depend
+on the chosen splittings of the cycles, so it need not be natural in {lean}`K` and {lean}`L`. -/
 theorem isSplitMono_homologyKunneth : IsSplitMono (homologyKunneth K L n) := by
   have := isIso_homologyKunneth_of_d_eq_zero n (K := K.homologyComplex) (L := L.homologyComplex)
     (by simp) (by simp)
@@ -384,16 +395,17 @@ universe u
 variable {R : Type u} [CommRing R] {I : Type*} [Small.{u} I] [AddRightCancelMonoid I] [One I]
   [(ComplexShape.down I).TensorSigns] [DecidableEq I] (K L : ChainComplex (ModuleCat.{u} R) I)
 
-/-- The automorphism of the graded object `H(K)` which is multiplication by the sign `ε(p)` of the
-tensor product of chain complexes in degree `p`, for instance `(-1)ᵖ` for complexes indexed
-by `ℕ`. -/
+/-- The automorphism of the graded object $`H(K)` which is multiplication by the sign
+$`\varepsilon(p)` of the tensor product of chain complexes in degree $`p`, for instance $`(-1)^p`
+for complexes indexed by $`\mathbb{N}`. -/
 abbrev homologySign : (fun p ↦ K.homology p) ⟶ (fun p ↦ K.homology p) :=
   fun p ↦ ((ComplexShape.down I).ε p : ℤ) • 𝟙 (K.homology p)
 
 omit [DecidableEq I] in
-/-- On the summand `Hₚ(K) ⊗ H_{q + 1}(L / Z(L))`, the connecting morphism of
-`Z(L) ⟶ L ⟶ L / Z(L)` followed by the map `H(Z(L)) ⟶ H(L)` vanishes, and hence so does the
-composite of the corresponding maps of tensor products of graded objects. -/
+/-- On the summand $`H_p(K) \otimes H_{q + 1}(L / Z(L))`, the connecting morphism of
+$`Z(L) \longrightarrow L \longrightarrow L / Z(L)` followed by the map
+$`H(Z(L)) \longrightarrow H(L)` vanishes, and hence so does the composite of the corresponding maps
+of tensor products of graded objects. -/
 private lemma tensorHom_δ_comp_tensorHom (n : I) :
     GradedObject.Monoidal.tensorHom (homologySign K)
         (fun q ↦ L.cyclesComplexShortComplex_shortExact.δ (q + 1) q (by simp)) n ≫
@@ -406,10 +418,12 @@ private lemma tensorHom_δ_comp_tensorHom (n : I) :
     comp_zero]
 
 variable {K L} in
-/-- The connecting morphisms of `K ⊗ Z(L) ⟶ K ⊗ L ⟶ K ⊗ (L / Z(L))`, read through the Künneth
-maps, whenever this sequence is short exact: on the summand `Hₚ(K) ⊗ H_{q + 1}(L / Z(L))` it is
-`ε(p)` times `Hₚ(K)` tensored with the connecting morphism of `Z(L) ⟶ L ⟶ L / Z(L)`.  The summands
-`Hₚ(K) ⊗ H_q(L / Z(L))` with `q` not of the form `q' + 1` vanish. -/
+/-- The connecting morphisms of
+$`K \otimes Z(L) \longrightarrow K \otimes L \longrightarrow K \otimes (L / Z(L))`, read through the
+Künneth maps, whenever this sequence is short exact: on the summand
+$`H_p(K) \otimes H_{q + 1}(L / Z(L))` it is $`\varepsilon(p)` times $`H_p(K)` tensored with the
+connecting morphism of $`Z(L) \longrightarrow L \longrightarrow L / Z(L)`. The summands
+$`H_p(K) \otimes H_q(L / Z(L))` with $`q` not of the form $`q' + 1` vanish. -/
 lemma homologyKunneth_comp_δ
     (hKS : (tensorLeftShortComplex K L.cyclesComplexShortComplex).ShortExact) (m : I) :
     homologyKunneth K L.cyclesComplexShortComplex.X₃ (m + 1) ≫ hKS.δ (m + 1) m (by simp) =
@@ -432,8 +446,8 @@ lemma homologyKunneth_comp_δ
 
 variable [∀ p, Module.Flat R (K.X p)]
 
-/-- If `K` has flat terms, tensoring with `K` preserves the short exact sequence
-`0 ⟶ Z(L) ⟶ L ⟶ L / Z(L) ⟶ 0`. -/
+/-- If {lean}`K` has flat terms, tensoring with {lean}`K` preserves the short exact sequence
+$`0 \longrightarrow Z(L) \longrightarrow L \longrightarrow L / Z(L) \longrightarrow 0`. -/
 private lemma shortExact_tensorLeft_cyclesComplexShortComplex :
     (tensorLeftShortComplex K L.cyclesComplexShortComplex).ShortExact :=
   shortExact_tensorLeftShortComplex_of_preservesFiniteLimits K
@@ -442,8 +456,9 @@ private lemma shortExact_tensorLeft_cyclesComplexShortComplex :
 variable (hK : ∀ i j, K.d i j = 0)
 include hK
 
-/-- If `K` has zero differentials and flat terms, the connecting morphisms of
-`K ⊗ Z(L) ⟶ K ⊗ L ⟶ K ⊗ (L / Z(L))` are monomorphisms. -/
+/-- If {lean}`K` has zero differentials and flat terms, the connecting morphisms of
+$`K \otimes Z(L) \longrightarrow K \otimes L \longrightarrow K \otimes (L / Z(L))` are
+monomorphisms. -/
 private lemma mono_δ (m : I) :
     Mono ((shortExact_tensorLeft_cyclesComplexShortComplex K L).δ
       (m + 1) m (by simp)) := by
@@ -469,10 +484,10 @@ private lemma mono_δ (m : I) :
     homologyKunneth_comp_δ (shortExact_tensorLeft_cyclesComplexShortComplex K L)]
   infer_instance
 
-/-- If `K` has zero differentials and flat terms, the map `K ⊗ L ⟶ K ⊗ (L / Z(L))` induces zero
-on homology: in a degree `m + 1` it is followed by the monomorphism `δ`, and in a degree not of
-this form, such as degree zero for complexes indexed by `ℕ`, the target `Hₘ(K ⊗ (L / Z(L)))`
-vanishes. -/
+/-- If {lean}`K` has zero differentials and flat terms, the map
+$`K \otimes L \longrightarrow K \otimes (L / Z(L))` induces zero on homology: in a degree $`m + 1`
+it is followed by the monomorphism $`\delta`, and in a degree not of this form, such as degree zero
+for complexes indexed by $`\mathbb{N}`, the target $`H_m(K \otimes (L / Z(L)))` vanishes. -/
 private lemma homologyMap_tensorHom_g_eq_zero (m : I) :
     homologyMap (tensorHom (𝟙 K) L.cyclesComplexShortComplex.g) m = 0 := by
   by_cases hm : ∃ m', m' + 1 = m
@@ -493,11 +508,12 @@ private lemma homologyMap_tensorHom_g_eq_zero (m : I) :
     exact ((tensorLeft _).map_isZero
       (L.isZero_homology_cyclesComplexShortComplex_X₃_of_forall_add_one_ne hq)).eq_of_src _ _
 
-/-- **The Künneth theorem when one factor has zero differentials and flat terms.**  If `K` is a
-complex of flat modules with zero differentials, so that `Hₚ(K) = Kₚ`, then for every complex `L`
-the Künneth map `⨁_{p + q = n} Hₚ(K) ⊗ H_q(L) ⟶ Hₙ(K ⊗ L)` is an
-isomorphism.  For instance, for a flat module `M` placed in degree zero this says that tensoring
-`L` with `M` commutes with homology. -/
+/-- *The Künneth theorem when one factor has zero differentials and flat terms.* If {lean}`K` is a
+complex of flat modules with zero differentials, so that $`H_p(K) = K_p`, then for every complex
+{lean}`L` the Künneth map
+$`\bigoplus_{p + q = n} H_p(K) \otimes H_q(L) \longrightarrow H_n(K \otimes L)` is an isomorphism.
+For instance, for a flat module $`M` placed in degree zero this says that tensoring {lean}`L` with
+$`M` commutes with homology. -/
 theorem isIso_homologyKunneth_of_d_eq_zero_of_flat (n : I) : IsIso (homologyKunneth K L n) := by
   -- `L` is the middle term of `S = L.cyclesComplexShortComplex`; we write it as such so that the
   -- three terms of `S` appear uniformly
@@ -562,9 +578,10 @@ variable {R : Type u} [CommRing R] {I : Type*} [Small.{u} I] [AddCancelCommMonoi
   [(ComplexShape.down I).TensorSigns] [DecidableEq I] (K L : ChainComplex (ModuleCat.{u} R) I)
 
 omit [(ComplexShape.down I).TensorSigns] [DecidableEq I] in
-/-- On the summand `H_{p + 1}(K / Z(K)) ⊗ H_q(L)`, the connecting morphism of
-`Z(K) ⟶ K ⟶ K / Z(K)` followed by the map `H(Z(K)) ⟶ H(K)` vanishes, and hence so does the
-composite of the corresponding maps of tensor products of graded objects. -/
+/-- On the summand $`H_{p + 1}(K / Z(K)) \otimes H_q(L)`, the connecting morphism of
+$`Z(K) \longrightarrow K \longrightarrow K / Z(K)` followed by the map
+$`H(Z(K)) \longrightarrow H(K)` vanishes, and hence so does the composite of the corresponding maps
+of tensor products of graded objects. -/
 private lemma tensorHom_δ_comp_tensorHom_right (n : I) :
     GradedObject.Monoidal.tensorHom
         (fun p ↦ K.cyclesComplexShortComplex_shortExact.δ (p + 1) p (by simp))
@@ -577,10 +594,12 @@ private lemma tensorHom_δ_comp_tensorHom_right (n : I) :
     MonoidalPreadditive.zero_whiskerRight, zero_comp, comp_zero]
 
 variable {K L} in
-/-- The connecting morphisms of `Z(K) ⊗ L ⟶ K ⊗ L ⟶ (K / Z(K)) ⊗ L`, read through the Künneth
-maps, whenever this sequence is short exact: on the summand `H_{p + 1}(K / Z(K)) ⊗ H_q(L)` it is
-the connecting morphism of `Z(K) ⟶ K ⟶ K / Z(K)` tensored with `H_q(L)`.  The summands
-`Hₚ(K / Z(K)) ⊗ H_q(L)` with `p` not of the form `p' + 1` vanish. -/
+/-- The connecting morphisms of
+$`Z(K) \otimes L \longrightarrow K \otimes L \longrightarrow (K / Z(K)) \otimes L`, read through the
+Künneth maps, whenever this sequence is short exact: on the summand
+$`H_{p + 1}(K / Z(K)) \otimes H_q(L)` it is the connecting morphism of
+$`Z(K) \longrightarrow K \longrightarrow K / Z(K)` tensored with $`H_q(L)`. The summands
+$`H_p(K / Z(K)) \otimes H_q(L)` with $`p` not of the form $`p' + 1` vanish. -/
 lemma homologyKunneth_comp_δ_right
     (hSL : (tensorRightShortComplex L K.cyclesComplexShortComplex).ShortExact) (m : I) :
     homologyKunneth K.cyclesComplexShortComplex.X₃ L (m + 1) ≫ hSL.δ (m + 1) m (by simp) =
@@ -604,8 +623,8 @@ lemma homologyKunneth_comp_δ_right
 
 variable [∀ q, Module.Flat R (L.X q)]
 
-/-- If `L` has flat terms, tensoring on the right with `L` preserves the short exact sequence
-`0 ⟶ Z(K) ⟶ K ⟶ K / Z(K) ⟶ 0`. -/
+/-- If {lean}`L` has flat terms, tensoring on the right with {lean}`L` preserves the short exact
+sequence $`0 \longrightarrow Z(K) \longrightarrow K \longrightarrow K / Z(K) \longrightarrow 0`. -/
 private lemma shortExact_tensorRight_cyclesComplexShortComplex :
     (tensorRightShortComplex L K.cyclesComplexShortComplex).ShortExact :=
   shortExact_tensorRightShortComplex_of_preservesFiniteLimits L
@@ -614,8 +633,9 @@ private lemma shortExact_tensorRight_cyclesComplexShortComplex :
 variable (hL : ∀ i j, L.d i j = 0)
 include hL
 
-/-- If `L` has zero differentials and flat terms, the connecting morphisms of
-`Z(K) ⊗ L ⟶ K ⊗ L ⟶ (K / Z(K)) ⊗ L` are monomorphisms. -/
+/-- If {lean}`L` has zero differentials and flat terms, the connecting morphisms of
+$`Z(K) \otimes L \longrightarrow K \otimes L \longrightarrow (K / Z(K)) \otimes L` are
+monomorphisms. -/
 private lemma mono_δ_right (m : I) :
     Mono ((shortExact_tensorRight_cyclesComplexShortComplex K L).δ
       (m + 1) m (by simp)) := by
@@ -639,9 +659,10 @@ private lemma mono_δ_right (m : I) :
     homologyKunneth_comp_δ_right (shortExact_tensorRight_cyclesComplexShortComplex K L)]
   infer_instance
 
-/-- If `L` has zero differentials and flat terms, the map `K ⊗ L ⟶ (K / Z(K)) ⊗ L` induces zero
-on homology: in a degree `m + 1` it is followed by the monomorphism `δ`, and in a degree not of
-this form the target `Hₘ((K / Z(K)) ⊗ L)` vanishes. -/
+/-- If {lean}`L` has zero differentials and flat terms, the map
+$`K \otimes L \longrightarrow (K / Z(K)) \otimes L` induces zero on homology: in a degree $`m + 1`
+it is followed by the monomorphism $`\delta`, and in a degree not of this form the target
+$`H_m((K / Z(K)) \otimes L)` vanishes. -/
 private lemma homologyMap_tensorHom_g_eq_zero_right (m : I) :
     homologyMap (tensorHom K.cyclesComplexShortComplex.g (𝟙 L)) m = 0 := by
   by_cases hm : ∃ m', m' + 1 = m
@@ -662,8 +683,9 @@ private lemma homologyMap_tensorHom_g_eq_zero_right (m : I) :
     exact ((tensorRight _).map_isZero
       (K.isZero_homology_cyclesComplexShortComplex_X₃_of_forall_add_one_ne hp)).eq_of_src _ _
 
-/-- The connecting morphism `Hₙ₊₁((K / Z(K)) ⊗ L) ⟶ Hₙ(Z(K) ⊗ L)`, read through the Künneth
-isomorphism of `Z(K)` and `L`, is killed by the map induced by the inclusion `Z(K) ⟶ K`. -/
+/-- The connecting morphism $`H_{n+1}((K / Z(K)) \otimes L) \longrightarrow H_n(Z(K) \otimes L)`,
+read through the Künneth isomorphism of $`Z(K)` and {lean}`L`, is killed by the map induced by the
+inclusion $`Z(K) \longrightarrow K`. -/
 private lemma δ_comp_inv_homologyKunneth_comp_tensorHom_right (n : I) :
     (shortExact_tensorRight_cyclesComplexShortComplex K L).δ (n + 1) n (by simp) ≫
       (have := isIso_homologyKunneth_of_d_eq_zero n (K := K.cyclesComplexShortComplex.X₁)
@@ -678,11 +700,12 @@ private lemma δ_comp_inv_homologyKunneth_comp_tensorHom_right (n : I) :
       (shortExact_tensorRight_cyclesComplexShortComplex K L) n)]
   simp [tensorHom_δ_comp_tensorHom_right]
 
-/-- **The Künneth theorem when the second factor has zero differentials and flat terms.**  If `L`
-is a complex of flat modules with zero differentials, so that `H_q(L) = L_q`, then for every
-complex `K` the Künneth map `⨁_{p + q = n} Hₚ(K) ⊗ H_q(L) ⟶ Hₙ(K ⊗ L)` is an isomorphism.  This
-is `HomologicalComplex.isIso_homologyKunneth_of_d_eq_zero_of_flat` with the factors interchanged,
-proved by tensoring the cycle sequence of `K` on the right with `L`. -/
+/-- *The Künneth theorem when the second factor has zero differentials and flat terms.* If {lean}`L`
+is a complex of flat modules with zero differentials, so that $`H_q(L) = L_q`, then for every
+complex {lean}`K` the Künneth map
+$`\bigoplus_{p + q = n} H_p(K) \otimes H_q(L) \longrightarrow H_n(K \otimes L)` is an isomorphism.
+This is {name}`HomologicalComplex.isIso_homologyKunneth_of_d_eq_zero_of_flat` with the factors
+interchanged, proved by tensoring the cycle sequence of {lean}`K` on the right with {lean}`L`. -/
 theorem isIso_homologyKunneth_of_d_eq_zero_of_flat_right (n : I) :
     IsIso (homologyKunneth K L n) := by
   -- `K` is the middle term of `S = K.cyclesComplexShortComplex`; we write it as such so that the
@@ -748,9 +771,10 @@ variable {R : Type u} [CommRing R] {I : Type*} [AddMonoid I] {c : ComplexShape I
   [PreservesColimitsOfShape WalkingParallelPair (tensorRight (L.cycles q))]
   [PreservesColimitsOfShape WalkingParallelPair (tensorRight (L.X (c.prev q)))]
 
-/-- Element-wise form of `HomologicalComplex.homologyπ_tensorHom_homologyCross`, followed by a
-chain map `φ` out of the tensor product: `φ` sends the cross product of the classes of cycles `z`
-and `w` to the class of the image under `φ` of the cycle `z ⊗ w`. -/
+/-- Element-wise form of {name}`HomologicalComplex.homologyπ_tensorHom_homologyCross`, followed by a
+chain map {lean}`φ` out of the tensor product: {lean}`φ` sends the cross product of the classes of
+cycles {lean}`z` and {lean}`w` to the class of the image under {lean}`φ` of the cycle
+$`z \otimes w`. -/
 theorem moduleCat_homologyMap_homologyCross_tmul (φ : tensorObj K L ⟶ M) (z : K.cycles p)
     (w : L.cycles q) :
     (homologyMap φ n).hom
@@ -775,11 +799,12 @@ variable {k : Type u} [CommRing k] {I : Type v} [AddMonoid I] [Finset.HasAntidia
   (A B : GradedObject I (ModuleCat.{u} k)) [HasTensor A B]
   [∀ p, Module.Free k (A p)] [∀ q, Module.Free k (B q)]
 
-/-- **The rank of a tensor product of graded modules.** Over a nontrivial commutative ring, if `A`
-and `B` are free in each degree, then the degree `n` part `⨁_{p + q = n} Aₚ ⊗ B_q` of their tensor
-product has rank `∑_{p + q = n} rank Aₚ · rank B_q`, with no finiteness assumption.
-Composed with a Künneth isomorphism, this computes the ranks of the homology of a tensor product
-of complexes. -/
+/-- *The rank of a tensor product of graded modules.* Over a nontrivial commutative ring, if
+{lean}`A` and {lean}`B` are free in each degree, then the degree {lean}`n` part
+$`\bigoplus_{p + q = n} A_p \otimes B_q` of their tensor product has rank
+$`\sum_{p + q = n} \operatorname{rank} A_p \cdot \operatorname{rank} B_q`, with no finiteness
+assumption. Composed with a Künneth isomorphism, this computes the ranks of the homology of a tensor
+product of complexes. -/
 theorem rank_tensorObj [Nontrivial k] (n : I) :
     Module.rank k (tensorObj A B n : ModuleCat.{u} k) =
       ∑ x ∈ Finset.antidiagonal n, Module.rank k (A x.1) * Module.rank k (B x.2) := by
@@ -801,11 +826,11 @@ theorem rank_tensorObj [Nontrivial k] (n : I) :
 
 variable [∀ p, Module.Finite k (A p)] [∀ q, Module.Finite k (B q)]
 
-/-- **The finrank of a tensor product of graded modules.** Over a nontrivial commutative ring, if
-`A` and `B` are free of finite rank in each degree, then the degree `n` part
-`⨁_{p + q = n} Aₚ ⊗ B_q` of their tensor product has rank `∑_{p + q = n} rank Aₚ · rank B_q`.
-Composed with a Künneth isomorphism, this computes the ranks of the homology of a tensor product
-of complexes. -/
+/-- *The finrank of a tensor product of graded modules.* Over a nontrivial commutative ring, if
+{lean}`A` and {lean}`B` are free of finite rank in each degree, then the degree {lean}`n` part
+$`\bigoplus_{p + q = n} A_p \otimes B_q` of their tensor product has rank
+$`\sum_{p + q = n} \operatorname{rank} A_p \cdot \operatorname{rank} B_q`. Composed with a Künneth
+isomorphism, this computes the ranks of the homology of a tensor product of complexes. -/
 theorem finrank_tensorObj [Nontrivial k] (n : I) :
     Module.finrank k (tensorObj A B n : ModuleCat.{u} k) =
       ∑ x ∈ Finset.antidiagonal n, Module.finrank k (A x.1) * Module.finrank k (B x.2) := by

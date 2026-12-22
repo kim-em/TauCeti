@@ -13,6 +13,8 @@ public import Mathlib.GroupTheory.Finiteness
 public import Mathlib.RingTheory.HopfAlgebra.TensorProduct
 import TauCeti.Algebra.Bialgebra.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Finite fields of definition for characters
 
@@ -23,7 +25,7 @@ splitting fields for affine groups of multiplicative type.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §12.
+* J. S. Milne, _Algebraic Groups_ (2017), §12.
 -/
 
 public section

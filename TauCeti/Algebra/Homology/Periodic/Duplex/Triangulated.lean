@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Homology.Curved.Cone.Triangle
 public import TauCeti.Algebra.Homology.Periodic.ParityShift
 public import TauCeti.Algebra.Homology.Periodic.Triangulated
 
+set_option doc.verso true
+
 /-!
 # The triangle equivalence between duplexes and two-periodic complexes
 
@@ -22,8 +24,8 @@ categories.
 ## References
 
 * I. Frenkel, M. Khovanov, O. Schiffmann, *Homological realization of Nakajima varieties and
-  Weyl group actions*, Compos. Math. **141** (2005), 1479–1503, Sections 2–3.
-* T. Stai, *The triangulated hull of periodic complexes*, Math. Res. Lett. **25** (2018),
+  Weyl group actions*, Compos. Math. *141* (2005), 1479–1503, Sections 2–3.
+* T. Stai, _The triangulated hull of periodic complexes_, Math. Res. Lett. *25* (2018),
   199–236, Section 3.
 -/
 
@@ -246,8 +248,8 @@ noncomputable instance periodicComplexEquivalenceFunctorIsTriangulated :
       (PeriodicComplex.mappingCone_mem_distTriang ((CurvedDuplex.toPeriodicComplex C R).map f)) _
       ((periodicComplexEquivalence C R).functor.mapTriangle.mapIso e ≪≫ mapConeTriangleIso f)
 
-/-- **Curvature-zero duplexes and two-periodic complexes have triangle-equivalent homotopy
-categories.** The forward functor uses the explicit parity-shift comparison, and the inverse
+/-- *Curvature-zero duplexes and two-periodic complexes have triangle-equivalent homotopy
+categories.* The forward functor uses the explicit parity-shift comparison, and the inverse
 shift comparison is its canonical mate. -/
 theorem periodicComplexEquivalenceIsTriangulated :
     letI := (periodicComplexEquivalence C R).commShiftInverse ℤ

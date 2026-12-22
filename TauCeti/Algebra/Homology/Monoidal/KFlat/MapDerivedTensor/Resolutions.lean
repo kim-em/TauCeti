@@ -7,28 +7,38 @@ module
 
 public import TauCeti.Algebra.Homology.Monoidal.KFlat.MapDerivedTensor.Basic
 public import TauCeti.CategoryTheory.Functor.Currying
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exact functors and derived tensor products
 
-Let `F` be an exact additive functor and let `χ` be a natural isomorphism, on the product of the
-categories of unbounded cochain complexes, between the image of the tensor product and the tensor
-product of the images. When the canonical comparison `Functor.mapDerivedTensorComparison` of the
-associated cochain map `Functor.cochainTensorComparison` is invertible, its inverse is a natural
-isomorphism `Functor.mapDerivedTensorIso` on the product of the derived categories. This is the
-form of the comparison used when passing from modules to associated sheaves on an affine scheme.
+Let $`F` be an exact additive functor and let $`\chi` be a natural isomorphism, on the product of
+the categories of unbounded cochain complexes, between the image of the tensor product and the
+tensor product of the images. When the canonical comparison
+{name (full := CategoryTheory.Functor.mapDerivedTensorComparison)}`Functor.mapDerivedTensorComparison`
+of the associated cochain map
+{forward (full := CategoryTheory.Functor.cochainTensorComparison)}`Functor.cochainTensorComparison`
+is invertible, its inverse is a natural isomorphism
+{forward (full := CategoryTheory.Functor.mapDerivedTensorIso)}`Functor.mapDerivedTensorIso` on the
+product of the derived categories. This is the form of the comparison used when passing from modules
+to associated sheaves on an affine scheme.
 
 Invertibility holds as soon as every complex has a quasi-isomorphic replacement whose image is
-K-flat, by `isIso_mapDerivedTensorComparison_of_exists_quasiIso_isKFlat_map`. In particular it
-holds for a functorial resolution with K-flat images. The isomorphism itself does not depend on
-such a choice. A resolution which is K-flat before and after applying `F` computes it
-(`Functor.mapDerivedTensorIso_app_Q`) and characterizes it (`Functor.mapDerivedTensorIso_unique`).
+K-flat, by
+{name (full := CategoryTheory.Functor.isIso_mapDerivedTensorComparison_of_exists_quasiIso_isKFlat_map)}`isIso_mapDerivedTensorComparison_of_exists_quasiIso_isKFlat_map`.
+In particular it holds for a functorial resolution with K-flat images. The isomorphism itself does
+not depend on such a choice. A resolution which is K-flat before and after applying $`F` computes it
+({forward (full := CategoryTheory.Functor.mapDerivedTensorIso_app_Q)}`Functor.mapDerivedTensorIso_app_Q`)
+and characterizes it
+({forward (full := CategoryTheory.Functor.mapDerivedTensorIso_unique)}`Functor.mapDerivedTensorIso_unique`).
 Only the first variable is resolved; the second complex is arbitrary and unbounded.
 
 ## References
 
 * [Stacks Project, Tag 08DX](https://stacks.math.columbia.edu/tag/08DX).
-* N. Spaltenstein, *Resolutions of unbounded complexes*, Compositio Math. 65 (1988), 121–154.
+* N. Spaltenstein, _Resolutions of unbounded complexes_, Compositio Math. 65 (1988), 121–154.
 -/
 
 public section
@@ -68,9 +78,9 @@ variable (χ : uncurry.obj (MonoidalCategory.curriedTensor (CochainComplex C ℤ
   (F.mapHomologicalComplex (.up ℤ)).prod (F.mapHomologicalComplex (.up ℤ)) ⋙
     uncurry.obj (MonoidalCategory.curriedTensor (CochainComplex D ℤ)))
 
-/-- The natural map with components `F(K) ⊗ F(L) ⟶ F(K ⊗ L)` given by the inverse of a cochain
-tensor comparison on the product category. This is the input of
-`Functor.mapDerivedTensorComparison`. -/
+/-- The natural map with components $`F(K) \otimes F(L) \longrightarrow F(K \otimes L)` given by the
+inverse of a cochain tensor comparison on the product category. This is the input of
+{name}`Functor.mapDerivedTensorComparison`. -/
 def cochainTensorComparison :
     (((whiskeringLeft₂ (CochainComplex D ℤ)).obj (F.mapHomologicalComplex (.up ℤ))).obj
       (F.mapHomologicalComplex (.up ℤ))).obj
@@ -83,7 +93,7 @@ omit [BraidedCategory C] [(CochainComplex.KFlat.localizerMorphism C).IsLeftDeriv
   [HasDerivedCategory.{w₁} C] [BraidedCategory D]
   [(CochainComplex.KFlat.localizerMorphism D).IsLeftDerivabilityStructure]
   [HasDerivedCategory.{w₂} D] [PreservesFiniteLimits F] [PreservesFiniteColimits F] in
-/-- The components of `cochainTensorComparison` are those of the inverse of the given
+/-- The components of {name}`cochainTensorComparison` are those of the inverse of the given
 comparison. -/
 @[simp]
 lemma cochainTensorComparison_app_app (K L : CochainComplex C ℤ) :
@@ -105,7 +115,7 @@ instance : IsIso (F.cochainTensorComparison χ) := by
 
 /-- The tensor comparison on a left K-flat complex whose image is K-flat, from the image of the
 derived tensor product to the derived tensor product of the images: the inverse of the component
-of the canonical comparison of `cochainTensorComparison`. No resolution of the second input is
+of the canonical comparison of {name}`cochainTensorComparison`. No resolution of the second input is
 needed. -/
 def mapDerivedTensorKFlatLeftIso (K L : CochainComplex C ℤ) [K.IsKFlat]
     [CochainComplex.IsKFlat ((F.mapHomologicalComplex (.up ℤ)).obj K)] :
@@ -115,7 +125,8 @@ def mapDerivedTensorKFlatLeftIso (K L : CochainComplex C ℤ) [K.IsKFlat]
   (asIso (((F.mapDerivedTensorComparison (F.cochainTensorComparison χ)).app
     (DerivedCategory.Q.obj K)).app (DerivedCategory.Q.obj L))).symm
 
-/-- The inverse of `mapDerivedTensorKFlatLeftIso` is the component of the canonical comparison. -/
+/-- The inverse of {name}`mapDerivedTensorKFlatLeftIso` is the component of the canonical
+comparison. -/
 @[simp]
 lemma mapDerivedTensorKFlatLeftIso_inv (K L : CochainComplex C ℤ) [K.IsKFlat]
     [CochainComplex.IsKFlat ((F.mapHomologicalComplex (.up ℤ)).obj K)] :
@@ -123,8 +134,8 @@ lemma mapDerivedTensorKFlatLeftIso_inv (K L : CochainComplex C ℤ) [K.IsKFlat]
       ((F.mapDerivedTensorComparison (F.cochainTensorComparison χ)).app
         (DerivedCategory.Q.obj K)).app (DerivedCategory.Q.obj L) := (rfl)
 
-/-- The forward map of `mapDerivedTensorKFlatLeftIso`, expressed using the two tensor counits and
-the exact-functor and cochain comparison isomorphisms. -/
+/-- The forward map of {name}`mapDerivedTensorKFlatLeftIso`, expressed using the two tensor counits
+and the exact-functor and cochain comparison isomorphisms. -/
 @[simp]
 lemma mapDerivedTensorKFlatLeftIso_hom (K L : CochainComplex C ℤ) [K.IsKFlat]
     [CochainComplex.IsKFlat ((F.mapHomologicalComplex (.up ℤ)).obj K)] :
@@ -147,13 +158,13 @@ map is the inverse of that canonical comparison on the product of the derived ca
 def mapDerivedTensorIso : uncurry.obj (mapDerivedTensor F) ≅ uncurry.obj (derivedTensorOfMap F) :=
   (uncurry.mapIso (asIso (F.mapDerivedTensorComparison (F.cochainTensorComparison χ)))).symm
 
-/-- The inverse of `mapDerivedTensorIso` is the canonical comparison on the product of the derived
-categories. -/
+/-- The inverse of {name}`mapDerivedTensorIso` is the canonical comparison on the product of the
+derived categories. -/
 lemma mapDerivedTensorIso_inv :
     (F.mapDerivedTensorIso χ).inv =
       uncurry.map (F.mapDerivedTensorComparison (F.cochainTensorComparison χ)) := (rfl)
 
-/-- The components of the inverse of `mapDerivedTensorIso` are those of the canonical
+/-- The components of the inverse of {name}`mapDerivedTensorIso` are those of the canonical
 comparison. -/
 @[simp]
 lemma mapDerivedTensorIso_inv_app (X : DerivedCategory C × DerivedCategory C) :
@@ -171,7 +182,7 @@ lemma mapDerivedTensorIso_app_of_isKFlat (K L : CochainComplex C ℤ) [K.IsKFlat
 
 /-- On cochain representatives the comparison is computed by any replacement of the first input
 which is K-flat before and after applying the functor, using the K-flat tensor comparison there
-and transporting along the quasi-isomorphism `f`. -/
+and transporting along the quasi-isomorphism {lean}`f`. -/
 lemma mapDerivedTensorIso_app_Q {P K : CochainComplex C ℤ} (f : P ⟶ K) [QuasiIso f] [P.IsKFlat]
     [CochainComplex.IsKFlat ((F.mapHomologicalComplex (.up ℤ)).obj P)] (L : CochainComplex C ℤ) :
     let a : (DerivedCategory.Q.obj P, DerivedCategory.Q.obj L) ≅
@@ -184,10 +195,10 @@ lemma mapDerivedTensorIso_app_Q {P K : CochainComplex C ℤ} (f : P ⟶ K) [Quas
   rw [← mapDerivedTensorIso_app_of_isKFlat]
   exact Iso.ext (NatTrans.naturality_1 (F.mapDerivedTensorIso χ).hom a).symm
 
-/-- A natural isomorphism is `mapDerivedTensorIso` if it is given by the K-flat tensor comparison
-on some resolution of every first input which is K-flat before and after applying the functor. In
-particular, an isomorphism constructed from a functorial resolution of this kind is independent of
-the resolution, and its inverse is the canonical comparison. -/
+/-- A natural isomorphism is {name}`mapDerivedTensorIso` if it is given by the K-flat tensor
+comparison on some resolution of every first input which is K-flat before and after applying the
+functor. In particular, an isomorphism constructed from a functorial resolution of this kind is
+independent of the resolution, and its inverse is the canonical comparison. -/
 lemma mapDerivedTensorIso_unique
     (e : uncurry.obj (mapDerivedTensor F) ≅ uncurry.obj (derivedTensorOfMap F))
     (he : ∀ K : CochainComplex C ℤ, ∃ (P : CochainComplex C ℤ) (f : P ⟶ K) (_ : QuasiIso f)

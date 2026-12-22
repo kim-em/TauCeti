@@ -8,55 +8,59 @@ module
 public import TauCeti.Algebra.Homology.ModuleCat.Subobject
 public import TauCeti.Algebra.Homology.SpectralSequence.Filtered.Indexing
 public import TauCeti.LinearAlgebra.Submodule.CompleteFiltration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence for complete filtrations
 
-Let `F` be a filtration of a cochain complex of modules `K`. On the side where it is exhaustive,
-the vanishing of the graded cohomology propagates to the quotients `K/F` by a directed-union
-argument (`TauCeti.Algebra.Homology.SpectralSequence.Filtered.Exhaustive`). On the other side
-there is no such argument: the stages need not reach `0`, and in each degree they may be nonzero
-all the way down, as for the cochains of a Serre fibration filtered by the preimages of the
-skeleta of the base. What replaces the finiteness there is *completeness*: in the decreasing
-indexing, `K^n` is the inverse limit of the quotients `K^n/F^p K^n`, in the elementwise form of
-`TauCeti.IsCompleteFiltration`.
+Let $`F` be a filtration of a cochain complex of modules $`K`. On the side where it is exhaustive,
+the vanishing of the graded cohomology propagates to the quotients $`K/F` by a directed-union
+argument ({module}`TauCeti.Algebra.Homology.SpectralSequence.Filtered.Exhaustive`). On the other
+side there is no such argument: the stages need not reach $`0`, and in each degree they may be
+nonzero all the way down, as for the cochains of a Serre fibration filtered by the preimages of the
+skeleta of the base. What replaces the finiteness there is _completeness_: in the decreasing
+indexing, $`K^n` is the inverse limit of the quotients $`K^n/F^p K^n`, in the elementwise form of
+{name}`TauCeti.IsCompleteFiltration`.
 
 The main result is that the stages of a complete filtration whose graded pieces have vanishing
 cohomology are themselves acyclic
-(`CochainComplex.isZero_homology_of_isCompleteFiltration`,
-`CochainComplex.isZero_homology_of_antitone_of_isCompleteFiltration`). A cycle `x` of a stage is
-a boundary modulo the next stage, by the vanishing of the graded cohomology; correcting it step by
-step gives a series of elements going down the filtration, whose sum converges by completeness to
-an element whose boundary is `x`, by separatedness (`TauCeti.IsCompleteFiltration.surjOn`).
+({forward}`CochainComplex.isZero_homology_of_isCompleteFiltration`,
+{forward}`CochainComplex.isZero_homology_of_antitone_of_isCompleteFiltration`). A cycle $`x` of a
+stage is a boundary modulo the next stage, by the vanishing of the graded cohomology; correcting it
+step by step gives a series of elements going down the filtration, whose sum converges by
+completeness to an element whose boundary is $`x`, by separatedness
+({name}`TauCeti.IsCompleteFiltration.surjOn`).
 
 Combined with the convergence statements for exhaustive filtrations, this gives the strong form of
 Weibel's Complete Convergence Theorem 5.5.10 for complete exhaustive filtrations whose spectral
 sequence is degreewise bounded:
 
-* the filtration of the abutment `H^n(K)` vanishes from some stage on
-  (`CochainComplex.isZero_filtrationAbutmentFiltration_of_isCompleteFiltration`), and for a
-  complete first-quadrant decreasing filtration `F^p H^n = 0` for `n < p`
-  (`CochainComplex.isZero_filtrationAbutmentFiltration_of_antitone_of_firstQuadrant`);
+* the filtration of the abutment $`H^n(K)` vanishes from some stage on
+  ({forward}`CochainComplex.isZero_filtrationAbutmentFiltration_of_isCompleteFiltration`), and for a
+  complete first-quadrant decreasing filtration $`F^p H^n = 0` for $`n < p`
+  ({forward}`CochainComplex.isZero_filtrationAbutmentFiltration_of_antitone_of_firstQuadrant`);
 * the objects on late enough pages are the graded pieces of the filtration of the abutment
-  (`CochainComplex.filtrationSpectralSequencePageXIsoGradedOfComplete`, and
-  `CochainComplex.decreasingFiltrationSpectralSequencePageXIsoGradedOfComplete` in the classical
-  cohomological indexing of a decreasing filtration), in particular for a complete first-quadrant
-  decreasing filtration on every page `r` with `p < r` and `q + 1 < r`
-  (`CochainComplex.decreasingFiltrationSpectralSequencePageXIsoGradedOfFirstQuadrant`);
+  ({forward}`CochainComplex.filtrationSpectralSequencePageXIsoGradedOfComplete`, and
+  {forward}`CochainComplex.decreasingFiltrationSpectralSequencePageXIsoGradedOfComplete` in the
+  classical cohomological indexing of a decreasing filtration), in particular for a complete
+  first-quadrant decreasing filtration on every page $`r` with $`p < r` and $`q + 1 < r`
+  ({forward}`CochainComplex.decreasingFiltrationSpectralSequencePageXIsoGradedOfFirstQuadrant`);
 * a morphism of complete exhaustive filtered complexes which is an isomorphism on some page
   induces an isomorphism in cohomology
-  (`CochainComplex.isIso_homologyMap_of_isIso_spectralSequence_page_of_complete`, Weibel's
+  ({forward}`CochainComplex.isIso_homologyMap_of_isIso_spectralSequence_page_of_complete`, Weibel's
   Comparison Theorem 5.5.11).
 
 The degreewise boundedness of the spectral sequence is imposed through the vanishing of the
 graded cohomology at all indices beyond a bound, as in the exhaustive case. The successive
-approximation above is elementwise and uses no `lim¹` sequence. The weak convergence of a regular
+approximation above is elementwise and uses no $`\lim^1` sequence. The weak convergence of a regular
 spectral sequence that is not degreewise bounded is in
-`TauCeti.Algebra.Homology.SpectralSequence.Filtered.Regular`.
+{module -checked}`TauCeti.Algebra.Homology.SpectralSequence.Filtered.Regular`.
 
 ## References
 
-* C. A. Weibel, *An introduction to homological algebra*, Cambridge Studies in Advanced
+* C. A. Weibel, _An introduction to homological algebra_, Cambridge Studies in Advanced
   Mathematics 38, Cambridge University Press, 1994, Theorems 5.5.10 and 5.5.11.
 -/
 
@@ -74,11 +78,11 @@ section Increasing
 
 variable (F : ℤ → Subobject K) (hF : Monotone F)
 
-/-- **The stages of a complete filtration with vanishing graded cohomology are acyclic.** Let `F`
-be an increasing filtration of a complex of modules `K`. Suppose that the stages `F_{a-k}`,
-`k ≥ 0`, cut out a complete filtration of `K^{m-1}`, that the filtration of `K^m` is separated,
-and that the graded pieces `F_{i+1}/F_i` have vanishing `H^m` for all `i < a`. Then
-`H^m(F_a) = 0`. -/
+/-- *The stages of a complete filtration with vanishing graded cohomology are acyclic.* Let
+{lean}`F` be an increasing filtration of a complex of modules {lean}`K`. Suppose that the stages
+$`F_{a-k}`, $`k \ge 0`, cut out a complete filtration of $`K^{m-1}`, that the filtration of $`K^m`
+is separated, and that the graded pieces $`F_{i+1}/F_i` have vanishing $`H^m` for all $`i < a`. Then
+$`H^m(F_a) = 0`. -/
 theorem isZero_homology_of_isCompleteFiltration {a m : ℤ}
     (hc : TauCeti.IsCompleteFiltration fun k : ℕ ↦
       LinearMap.range ((F (a - k)).arrow.f (m - 1)).hom)
@@ -127,16 +131,17 @@ theorem isZero_homology_of_isCompleteFiltration {a m : ℤ}
   rw [← HomologicalComplex.Hom.comm_apply]
   simpa using hy
 
-/-- Completeness of the stages below `a` in degree `m` passes to the stages below any `i ≤ a`. -/
+/-- Completeness of the stages below {lean}`a` in degree {lean}`m` passes to the stages below any
+$`i \le a`. -/
 private lemma isCompleteFiltration_range_arrow_f_of_le {a i m : ℤ} (hia : i ≤ a)
     (hc : TauCeti.IsCompleteFiltration fun k : ℕ ↦ LinearMap.range ((F (a - k)).arrow.f m).hom) :
     TauCeti.IsCompleteFiltration fun k : ℕ ↦ LinearMap.range ((F (i - k)).arrow.f m).hom := by
   convert hc.comp_add_right (a - i).toNat using 2 with k
   exact congrArg (fun j ↦ LinearMap.range ((F j).arrow.f m).hom) (by lia)
 
-/-- **The filtration of the abutment of a complete filtration is separated at `a`.** Under the
-hypotheses of `CochainComplex.isZero_homology_of_isCompleteFiltration` in degree `n`, the `a`th
-piece `F_a H^n`, the image of `H^n(F_a) ⟶ H^n(K)`, vanishes. -/
+/-- *The filtration of the abutment of a complete filtration is separated at {lean}`a`.* Under the
+hypotheses of {name}`CochainComplex.isZero_homology_of_isCompleteFiltration` in degree {lean}`n`,
+the {lean}`a`th piece $`F_a H^n`, the image of $`H^n(F_a) \longrightarrow H^n(K)`, vanishes. -/
 theorem isZero_filtrationAbutmentFiltration_of_isCompleteFiltration {a n : ℤ}
     (hc : TauCeti.IsCompleteFiltration fun k : ℕ ↦
       LinearMap.range ((F (a - k)).arrow.f (n - 1)).hom)
@@ -148,13 +153,13 @@ theorem isZero_filtrationAbutmentFiltration_of_isCompleteFiltration {a n : ℤ}
   Abelian.SpectralObject.isZero_abutmentFiltration _
     (isZero_spectralObject_H_bot F hF a n (isZero_homology_of_isCompleteFiltration F hF hc hs h))
 
-/-- **Strong convergence for a complete exhaustive filtration.** Let `pq = (p, q)` and
-`n = p + q`. Suppose that every element of `K^{n-1}` lies in some `F_i` and that the graded pieces
-`F_{i+1}/F_i` have vanishing `H^{n-1}` for all `i ≥ q + r - 1`. Suppose also that the stages
-`F_{q-r+2-k}`, `k ≥ 0`, cut out a complete filtration of `K^n`, that the filtration of `K^{n+1}`
-is separated, and that the graded pieces have vanishing `H^{n+1}` for all `i < q - r + 2`. Then
-the object at `(p, q)` on page `r ≥ 2` is the graded piece `F_{q+1} H^n / F_q H^n` of the
-filtration of the abutment `H^n(K)`. -/
+/-- *Strong convergence for a complete exhaustive filtration.* Let {lean}`pq` $`= (p, q)` and
+$`n = p + q`. Suppose that every element of $`K^{n-1}` lies in some $`F_i` and that the graded
+pieces $`F_{i+1}/F_i` have vanishing $`H^{n-1}` for all $`i \ge q + r - 1`. Suppose also that the
+stages $`F_{q-r+2-k}`, $`k \ge 0`, cut out a complete filtration of $`K^n`, that the filtration of
+$`K^{n+1}` is separated, and that the graded pieces have vanishing $`H^{n+1}` for all
+$`i < q - r + 2`. Then the object at $`(p, q)` on page $`r \ge 2` is the graded piece
+$`F_{q+1} H^n / F_q H^n` of the filtration of the abutment $`H^n(K)`. -/
 noncomputable def filtrationSpectralSequencePageXIsoGradedOfComplete (r : ℤ) (hr : 2 ≤ r)
     (pq : ℤ × ℤ)
     (hex : ∀ x : K.X (pq.1 + pq.2 - 1), ∃ i,
@@ -175,14 +180,15 @@ noncomputable def filtrationSpectralSequencePageXIsoGradedOfComplete (r : ℤ) (
   filtrationSpectralSequencePageXIsoGradedOfExhaustive F hF r hr pq hex
     (isZero_homology_of_isCompleteFiltration F hF (by rwa [add_sub_cancel_right]) hs h₀) h₃
 
-/-- **The comparison theorem for complete exhaustive filtrations.** Let `α` be a morphism between
-the functors of filtrations `F` of `K` and `G` of `L`, and let `n` be a degree. Suppose that, in
-degrees `m = n` and `m = n + 1`, the stages below `a` of both filtrations cut out complete
-filtrations of the terms of degree `m - 1`, both filtrations are separated in degree `m`, and the
-graded pieces at all indices `i < a` have vanishing `H^m`. Suppose also that in degrees `n - 1`
-and `n` both filtrations are exhaustive and their graded pieces at all indices `i ≥ b` have
-vanishing cohomology. If the morphism of spectral sequences induced by `α` is an isomorphism on
-every object of some page `r ≥ 2`, then `α.app ⊤` induces an isomorphism on `H^n`. -/
+/-- *The comparison theorem for complete exhaustive filtrations.* Let {lean}`α` be a morphism
+between the functors of filtrations {lean}`F` of {lean}`K` and {lean}`G` of {lean}`L`, and let
+{lean}`n` be a degree. Suppose that, in degrees $`m = n` and $`m = n + 1`, the stages below
+{lean}`a` of both filtrations cut out complete filtrations of the terms of degree $`m - 1`, both
+filtrations are separated in degree $`m`, and the graded pieces at all indices $`i < a` have
+vanishing $`H^m`. Suppose also that in degrees $`n - 1` and {lean}`n` both filtrations are
+exhaustive and their graded pieces at all indices $`i \ge b` have vanishing cohomology. If the
+morphism of spectral sequences induced by {lean}`α` is an isomorphism on every object of some page
+$`r \ge 2`, then {lean}`α.app ⊤` induces an isomorphism on $`H^n`. -/
 theorem isIso_homologyMap_of_isIso_spectralSequence_page_of_complete
     {L : CochainComplex (ModuleCat R) ℤ} (G : ℤ → Subobject L) (hG : Monotone G)
     (α : filtrationFunctor F hF ⟶ filtrationFunctor G hG) (n : ℤ) {a b : ℤ}
@@ -229,11 +235,11 @@ section Decreasing
 
 variable (F : ℤ → Subobject K) (hF : Antitone F)
 
-/-- **The stages of a complete decreasing filtration with vanishing graded cohomology are
-acyclic.** Let `F` be a decreasing filtration of a complex of modules `K`. Suppose that the stages
-`F^{a+k}`, `k ≥ 0`, form a complete filtration of `K^{m-1}`, that the filtration of `K^m` is
-separated, and that the graded pieces `F^j/F^{j+1}` have vanishing `H^m` for all `j ≥ a`. Then
-`H^m(F^a) = 0`. -/
+/-- *The stages of a complete decreasing filtration with vanishing graded cohomology are acyclic.*
+Let {lean}`F` be a decreasing filtration of a complex of modules {lean}`K`. Suppose that the stages
+$`F^{a+k}`, $`k \ge 0`, form a complete filtration of $`K^{m-1}`, that the filtration of $`K^m` is
+separated, and that the graded pieces $`F^j/F^{j+1}` have vanishing $`H^m` for all $`j \ge a`. Then
+$`H^m(F^a) = 0`. -/
 theorem isZero_homology_of_antitone_of_isCompleteFiltration {a m : ℤ}
     (hc : TauCeti.IsCompleteFiltration fun k : ℕ ↦
       LinearMap.range ((F (a + k)).arrow.f (m - 1)).hom)
@@ -253,14 +259,14 @@ theorem isZero_homology_of_antitone_of_isCompleteFiltration {a m : ℤ}
         (Subobject.cokernelOfLEIsoOfEq (by rw [Function.comp_apply]; congr 1; lia)
           (by rw [Function.comp_apply]; congr 1; lia) _ _)))
 
-/-- **Strong convergence of the spectral sequence of a complete exhaustive decreasing
-filtration.** Let `F` be a decreasing filtration of a complex of modules. Suppose that every
-element of `K^{p+q-1}` lies in some `F^j` and that the graded pieces `F^j/F^{j+1}` have vanishing
-`H^{p+q-1}` for all `j ≤ p - r`. Suppose also that the stages `F^{p+r+k}`, `k ≥ 0`, form a
-complete filtration of `K^{p+q}`, that the filtration of `K^{p+q+1}` is separated, and that the
-graded pieces have vanishing `H^{p+q+1}` for all `j ≥ p + r`. Then the object at `(p, q)` on page
-`r ≥ 1` is the graded piece `F^p H^{p+q} / F^{p+1} H^{p+q}` of the induced filtration of
-`H^{p+q}(K)`. -/
+/-- *Strong convergence of the spectral sequence of a complete exhaustive decreasing filtration.*
+Let {lean}`F` be a decreasing filtration of a complex of modules. Suppose that every element of
+$`K^{p+q-1}` lies in some $`F^j` and that the graded pieces $`F^j/F^{j+1}` have vanishing
+$`H^{p+q-1}` for all $`j \le p - r`. Suppose also that the stages $`F^{p+r+k}`, $`k \ge 0`, form a
+complete filtration of $`K^{p+q}`, that the filtration of $`K^{p+q+1}` is separated, and that the
+graded pieces have vanishing $`H^{p+q+1}` for all $`j \ge p + r`. Then the object at $`(p, q)` on
+page $`r \ge 1` is the graded piece $`F^p H^{p+q} / F^{p+1} H^{p+q}` of the induced filtration of
+$`H^{p+q}(K)`. -/
 noncomputable def decreasingFiltrationSpectralSequencePageXIsoGradedOfComplete (r : ℤ)
     (hr : 1 ≤ r) (p q : ℤ)
     (hex : ∀ x : K.X (p + q - 1), ∃ j, x ∈ LinearMap.range ((F j).arrow.f (p + q - 1)).hom)
@@ -280,7 +286,7 @@ noncomputable def decreasingFiltrationSpectralSequencePageXIsoGradedOfComplete (
     (isZero_homology_of_antitone_of_isCompleteFiltration F hF (by rwa [add_sub_cancel_right]) hs
       h₀) h₃
 
-/-- In a complete first-quadrant decreasing filtration, `H^n(F^a) = 0` for `n < a`. -/
+/-- In a complete first-quadrant decreasing filtration, $`H^n(F^a) = 0` for $`n < a`. -/
 private lemma isZero_homology_of_antitone_of_firstQuadrant (hF₀ : F 0 = ⊤)
     (hc : ∀ n, TauCeti.IsCompleteFiltration fun k : ℕ ↦ LinearMap.range ((F k).arrow.f n).hom)
     (hq : ∀ j, 0 ≤ j → ∀ n, n < j →
@@ -301,11 +307,11 @@ private lemma isZero_homology_of_antitone_of_firstQuadrant (hF₀ : F 0 = ⊤)
     (fun x hx ↦ (hc n).eq_zero_of_forall_mem x fun k ↦ hx k)
     fun j hj ↦ hq j (by lia) n (by lia)
 
-/-- **The filtration of the abutment of a complete first-quadrant decreasing filtration is
-finite.** Let `F` be a decreasing filtration of a complex of modules with `F^0 = K`, degreewise
-complete and separated, such that `H^n(F^j/F^{j+1}) = 0` whenever `0 ≤ j` and `n < j`. Then the
-piece `F^p H^n` of the induced filtration of `H^n(K)` vanishes for `n < p`. At the other end,
-`F^p H^n = H^n(K)` for `p ≤ 0` by `CochainComplex.isIso_filtrationAbutmentFiltrationι`. -/
+/-- *The filtration of the abutment of a complete first-quadrant decreasing filtration is finite.*
+Let {lean}`F` be a decreasing filtration of a complex of modules with $`F^0 = K`, degreewise
+complete and separated, such that $`H^n(F^j/F^{j+1}) = 0` whenever $`0 \le j` and $`n < j`. Then the
+piece $`F^p H^n` of the induced filtration of $`H^n(K)` vanishes for $`n < p`. At the other end,
+$`F^p H^n = H^n(K)` for $`p \le 0` by {name}`CochainComplex.isIso_filtrationAbutmentFiltrationι`. -/
 theorem isZero_filtrationAbutmentFiltration_of_antitone_of_firstQuadrant (hF₀ : F 0 = ⊤)
     (hc : ∀ n, TauCeti.IsCompleteFiltration fun k : ℕ ↦ LinearMap.range ((F k).arrow.f n).hom)
     (hq : ∀ j, 0 ≤ j → ∀ n, n < j →
@@ -316,14 +322,14 @@ theorem isZero_filtrationAbutmentFiltration_of_antitone_of_firstQuadrant (hF₀ 
   Abelian.SpectralObject.isZero_abutmentFiltration _ (isZero_spectralObject_H_bot (F ∘ Neg.neg) _
     (-p) n (by simpa using isZero_homology_of_antitone_of_firstQuadrant F hF hF₀ hc hq hn))
 
-/-- **Strong convergence for a complete first-quadrant decreasing filtration.** Let `F` be a
-decreasing filtration of a complex of modules with `F^0 = K`, degreewise complete and separated,
-whose first page vanishes below the horizontal axis: `E₁^{j,n-j} = H^n(F^j/F^{j+1}) = 0` whenever
-`0 ≤ j` and `n < j`. Then on every page `r ≥ 1` with `p < r` and `q + 1 < r`, the object at
-`(p, q)` is the graded piece `F^p H^{p+q} / F^{p+1} H^{p+q}` of the induced filtration of
-`H^{p+q}(K)`. This filtration is finite in each degree
-(`CochainComplex.isZero_filtrationAbutmentFiltration_of_antitone_of_firstQuadrant`). No stage
-`F^j` need vanish in any degree, as for the filtration of singular cochains by vanishing on the
+/-- *Strong convergence for a complete first-quadrant decreasing filtration.* Let {lean}`F` be a
+decreasing filtration of a complex of modules with $`F^0 = K`, degreewise complete and separated,
+whose first page vanishes below the horizontal axis: $`E_1^{j,n-j} = H^n(F^j/F^{j+1}) = 0` whenever
+$`0 \le j` and $`n < j`. Then on every page $`r \ge 1` with $`p < r` and $`q + 1 < r`, the object at
+$`(p, q)` is the graded piece $`F^p H^{p+q} / F^{p+1} H^{p+q}` of the induced filtration of
+$`H^{p+q}(K)`. This filtration is finite in each degree
+({name}`CochainComplex.isZero_filtrationAbutmentFiltration_of_antitone_of_firstQuadrant`). No stage
+$`F^j` need vanish in any degree, as for the filtration of singular cochains by vanishing on the
 preimages of the skeleta of a CW base. -/
 noncomputable def decreasingFiltrationSpectralSequencePageXIsoGradedOfFirstQuadrant
     (hF₀ : F 0 = ⊤)

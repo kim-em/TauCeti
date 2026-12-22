@@ -7,65 +7,73 @@ module
 
 public import TauCeti.Algebra.Homology.Hypercube.Hom
 import TauCeti.Data.Finset.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting obstructions for maps of hypercubes of chain complexes
 
-A map of hypercubes of chain complexes `F : (C, D) → (C', D')` has a component
-`F_{S,T} : C S → C' T` for every pair of vertices `S ⊆ T`, subject to the relation
-`∑_U D'_{U,T} ∘ F_{S,U} = ∑_U F_{U,T} ∘ D_{S,U}` (`TauCeti.ChainHypercube.Hom`). The total map of
-`F` is filtered by the length `#(T \ S)` of its components: the components of length zero are
-chain maps between the vertex complexes, and those of length `k` are higher homotopies. This file
-develops the obstruction theory for building such a map one length at a time, which is how a
-comparison of total complexes is constructed from a leading identification of the vertices.
+A map of hypercubes of chain complexes $`F : (C, D) \to (C', D')` has a component
+$`F_{S,T} : C S \to C' T` for every pair of vertices $`S \subseteq T`, subject to the relation
+$`\sum_U D'_{U,T} \circ F_{S,U} = \sum_U F_{U,T} \circ D_{S,U}`
+({name}`TauCeti.ChainHypercube.Hom`). The total map of $`F` is filtered by the length
+$`\#(T \setminus S)` of its components: the components of length zero are chain maps between the
+vertex complexes, and those of length $`k` are higher homotopies. This file develops the obstruction
+theory for building such a map one length at a time, which is how a comparison of total complexes is
+constructed from a leading identification of the vertices.
 
-For an arbitrary family `f` of components, `TauCeti.ChainHypercube.homObstruction H H' f S T` is
-the failure `∑_U D'_{U,T} ∘ f_{S,U} - ∑_U f_{U,T} ∘ D_{S,U}` of the relation at `(S, T)`. Suppose
-that it vanishes on all pairs of length less than `k`. Then at each pair `(S, T)` of length `k`:
+For an arbitrary family $`f` of components, {forward}`TauCeti.ChainHypercube.homObstruction` applied
+to $`H`, $`H'`, $`f`, $`S` and $`T` is the failure
+$`\sum_U D'_{U,T} \circ f_{S,U} - \sum_U f_{U,T} \circ D_{S,U}` of the relation at $`(S, T)`.
+Suppose that it vanishes on all pairs of length less than $`k`. Then at each pair $`(S, T)` of
+length $`k`:
 
-* it is a cycle: `D'_{T,T} ∘ O + O ∘ D_{S,S} = 0` for `O = homObstruction H H' f S T`
-  (`TauCeti.ChainHypercube.arrow_comp_homObstruction_add_homObstruction_comp_arrow`);
-* changing the components of length `k` by `g` changes it by `D'_{T,T} ∘ g - g ∘ D_{S,S}`
-  (`TauCeti.ChainHypercube.homObstruction_eq_arrow_comp_sub_comp_arrow`);
-* so the components of length `k` can be changed to make the relation hold up to length `k`
-  exactly when every obstruction of length `k` has the form `D'_{T,T} ∘ g - g ∘ D_{S,S}`
-  (`TauCeti.ChainHypercube.exists_homObstruction_eq_zero_iff`).
+* it is a cycle: $`D'_{T,T} \circ O + O \circ D_{S,S} = 0` for
+  $`O = \operatorname{homObstruction}(H, H', f, S, T)`
+  ({forward}`TauCeti.ChainHypercube.arrow_comp_homObstruction_add_homObstruction_comp_arrow`);
+* changing the components of length $`k` by $`g` changes it by $`D'_{T,T} \circ g - g \circ D_{S,S}`
+  ({forward}`TauCeti.ChainHypercube.homObstruction_eq_arrow_comp_sub_comp_arrow`);
+* so the components of length $`k` can be changed to make the relation hold up to length $`k`
+  exactly when every obstruction of length $`k` has the form $`D'_{T,T} \circ g - g \circ D_{S,S}`
+  ({forward}`TauCeti.ChainHypercube.exists_homObstruction_eq_zero_iff`).
 
-In other words the obstruction is a cycle of the two-periodic complex of linear maps
-`C S → C' T` whose differentials are `g ↦ D'_{T,T} ∘ g + g ∘ D_{S,S}` and
-`g ↦ D'_{T,T} ∘ g - g ∘ D_{S,S}`, the latter being the differential whose cycles are the
-chain maps, and it must be a boundary for the lift to exist. Hypercubes carry no grading, so
-this is the ungraded form of the filtered `Hom` complex, with the signs absorbed into the
-relation as in Manolescu and Ozsváth. When these complexes have no homology in the relevant
-spot for all pairs of length at least `k`, every family satisfying the relation below length `k`
-extends to a map of hypercubes (`TauCeti.ChainHypercube.exists_hom_of_homObstruction_eq_zero`).
-In particular chain maps between the vertex complexes extend
-(`TauCeti.ChainHypercube.Hom.exists_arrow_self_eq`). When these vertex maps are
-quasi-isomorphisms, `TauCeti.ChainHypercube.Hom.bijective_homologyMap_total` applied to the
-extension shows that its total map is a quasi-isomorphism of the total complexes.
+In other words the obstruction is a cycle of the two-periodic complex of linear maps $`C S \to C' T`
+whose differentials are $`g \mapsto D'_{T,T} \circ g + g \circ D_{S,S}` and
+$`g \mapsto D'_{T,T} \circ g - g \circ D_{S,S}`, the latter being the differential whose cycles are
+the chain maps, and it must be a boundary for the lift to exist. Hypercubes carry no grading, so
+this is the ungraded form of the filtered $`\operatorname{Hom}` complex, with the signs absorbed
+into the relation as in Manolescu and Ozsváth. When these complexes have no homology in the relevant
+spot for all pairs of length at least $`k`, every family satisfying the relation below length $`k`
+extends to a map of hypercubes
+({forward}`TauCeti.ChainHypercube.exists_hom_of_homObstruction_eq_zero`). In particular chain maps
+between the vertex complexes extend ({forward}`TauCeti.ChainHypercube.Hom.exists_arrow_self_eq`).
+When these vertex maps are quasi-isomorphisms,
+{name (scope := "TauCeti.Algebra.Homology.Hypercube.QuasiIso")}`TauCeti.ChainHypercube.Hom.bijective_homologyMap_total`
+applied to the extension shows that its total map is a quasi-isomorphism of the total complexes.
 
 ## Main definitions
 
-* `TauCeti.ChainHypercube.homObstruction H H' f S T`: the obstruction to the relation of a map
-  of hypercubes at `(S, T)` for a family of components `f`.
+* {forward}`TauCeti.ChainHypercube.homObstruction` applied to $`H`, $`H'`, $`f`, $`S` and $`T`: the
+  obstruction to the relation of a map of hypercubes at $`(S, T)` for a family of components $`f`.
 
 ## Main results
 
-* `TauCeti.ChainHypercube.exists_hom_arrow_eq_iff`: a family of components vanishing off `S ⊆ T`
-  is the family of a map of hypercubes exactly when all its obstructions vanish.
-* `TauCeti.ChainHypercube.arrow_comp_homObstruction_add_homObstruction_comp_arrow`: the first
-  nonvanishing obstructions are cycles.
-* `TauCeti.ChainHypercube.exists_homObstruction_eq_zero_iff`: the components of the next length
-  can be chosen exactly when the obstructions of that length are boundaries.
-* `TauCeti.ChainHypercube.exists_hom_of_homObstruction_eq_zero`: if the obstruction complexes
-  have no homology from length `k` on, a family satisfying the relation below length `k` extends
-  to a map of hypercubes.
-* `TauCeti.ChainHypercube.Hom.exists_arrow_self_eq`: in that case chain maps between the vertex
-  complexes extend to maps of hypercubes.
+* {forward}`TauCeti.ChainHypercube.exists_hom_arrow_eq_iff`: a family of components vanishing off
+  $`S \subseteq T` is the family of a map of hypercubes exactly when all its obstructions vanish.
+* {forward}`TauCeti.ChainHypercube.arrow_comp_homObstruction_add_homObstruction_comp_arrow`: the
+  first nonvanishing obstructions are cycles.
+* {forward}`TauCeti.ChainHypercube.exists_homObstruction_eq_zero_iff`: the components of the next
+  length can be chosen exactly when the obstructions of that length are boundaries.
+* {forward}`TauCeti.ChainHypercube.exists_hom_of_homObstruction_eq_zero`: if the obstruction
+  complexes have no homology from length $`k` on, a family satisfying the relation below length $`k`
+  extends to a map of hypercubes.
+* {forward}`TauCeti.ChainHypercube.Hom.exists_arrow_self_eq`: in that case chain maps between the
+  vertex complexes extend to maps of hypercubes.
 
 ## References
 
-* C. Manolescu and P. Ozsváth, *Heegaard Floer homology and integer surgeries on links*,
+* C. Manolescu and P. Ozsváth, _Heegaard Floer homology and integer surgeries on links_,
   arXiv:1011.1317 (hypercubes of chain complexes and maps between them).
 -/
 
@@ -79,10 +87,11 @@ variable {R ι : Type*} [Semiring R] [Fintype ι] {C C' : Finset ι → Type*}
   [∀ S, AddCommGroup (C S)] [∀ S, Module R (C S)] [∀ S, AddCommGroup (C' S)]
   [∀ S, Module R (C' S)] (H : ChainHypercube R C) (H' : ChainHypercube R C')
 
-/-- The **obstruction** to the relation of a map of hypercubes from `H` to `H'` at the pair of
-vertices `(S, T)`, for a family `f` of components `f_{S,T} : C S → C' T`: the difference
-`∑_U D'_{U,T} ∘ f_{S,U} - ∑_U f_{U,T} ∘ D_{S,U}`. The family is the family of a map of hypercubes
-exactly when these all vanish (`TauCeti.ChainHypercube.exists_hom_arrow_eq_iff`). -/
+/-- The *obstruction* to the relation of a map of hypercubes from {lean}`H` to {lean}`H'` at the
+pair of vertices $`(S, T)`, for a family {lean}`f` of components $`f_{S,T} : C S \to C' T`: the
+difference $`\sum_U D'_{U,T} \circ f_{S,U} - \sum_U f_{U,T} \circ D_{S,U}`. The family is the family
+of a map of hypercubes exactly when these all vanish
+({forward}`TauCeti.ChainHypercube.exists_hom_arrow_eq_iff`). -/
 def homObstruction (f : ∀ S T, C S →ₗ[R] C' T) (S T : Finset ι) : C S →ₗ[R] C' T :=
   ∑ U, H'.arrow U T ∘ₗ f S U - ∑ U, f U T ∘ₗ H.arrow S U
 
@@ -92,7 +101,8 @@ theorem homObstruction_def (f : ∀ S T, C S →ₗ[R] C' T) (S T : Finset ι) :
     homObstruction H H' f S T = ∑ U, H'.arrow U T ∘ₗ f S U - ∑ U, f U T ∘ₗ H.arrow S U :=
   (rfl)
 
-/-- The obstruction of a family of components vanishing off `S ⊆ T` vanishes off `S ⊆ T`. -/
+/-- The obstruction of a family of components vanishing off $`S \subseteq T` vanishes off
+$`S \subseteq T`. -/
 theorem homObstruction_eq_zero_of_not_subset {f : ∀ S T, C S →ₗ[R] C' T}
     (hf : ∀ ⦃S T⦄, ¬S ⊆ T → f S T = 0) {S T : Finset ι} (h : ¬S ⊆ T) :
     homObstruction H H' f S T = 0 := by
@@ -130,16 +140,17 @@ theorem homObstruction_sub (f g : ∀ S T, C S →ₗ[R] C' T) :
 theorem Hom.homObstruction_arrow (F : Hom H H') : homObstruction H H' F.arrow = 0 :=
   funext₂ fun S T ↦ sub_eq_zero.2 (F.sum_comp_arrow_eq_sum_arrow_comp S T)
 
-/-- The obstructions are the components of `D' ∘ f - f ∘ D`, for the total differentials `D`
-and `D'` and the map `f` of total complexes assembled from the components. -/
+/-- The obstructions are the components of $`D' \circ f - f \circ D`, for the total differentials
+$`D` and $`D'` and the map {lean}`f` of total complexes assembled from the components. -/
 theorem ofBlocks_homObstruction (f : ∀ S T, C S →ₗ[R] C' T) :
     ofBlocks (homObstruction H H' f) = H'.total ∘ₗ ofBlocks f - ofBlocks f ∘ₗ H.total := by
   rw [total_def, total_def, ofBlocks_comp_ofBlocks, ofBlocks_comp_ofBlocks, ← ofBlocks_sub]
   exact congrArg ofBlocks (funext₂ fun S T ↦ by rw [homObstruction_def, Pi.sub_apply, Pi.sub_apply])
 
-/-- **The obstructions anticommute with the differentials**: for every family of components,
-`∑_U D'_{U,T} ∘ O_{S,U} + ∑_U O_{U,T} ∘ D_{S,U} = 0`, where `O` is the family of obstructions.
-This is the component form of `D' ∘ (D' ∘ f - f ∘ D) + (D' ∘ f - f ∘ D) ∘ D = 0`. -/
+/-- *The obstructions anticommute with the differentials*: for every family of components,
+$`\sum_U D'_{U,T} \circ O_{S,U} + \sum_U O_{U,T} \circ D_{S,U} = 0`, where $`O` is the family of
+obstructions. This is the component form of
+$`D' \circ (D' \circ f - f \circ D) + (D' \circ f - f \circ D) \circ D = 0`. -/
 theorem sum_arrow_comp_homObstruction_add_sum_homObstruction_comp_arrow
     (f : ∀ S T, C S →ₗ[R] C' T) (S T : Finset ι) :
     ∑ U, H'.arrow U T ∘ₗ homObstruction H H' f S U +
@@ -156,9 +167,9 @@ section Length
 
 variable [DecidableEq ι]
 
-/-- **The first obstructions are cycles**: if the obstructions of a family of components
-vanishing off `S ⊆ T` vanish on all pairs shorter than `(S, T)`, then the obstruction `O` at
-`(S, T)` satisfies `D'_{T,T} ∘ O + O ∘ D_{S,S} = 0`. -/
+/-- *The first obstructions are cycles*: if the obstructions of a family of components vanishing off
+$`S \subseteq T` vanish on all pairs shorter than $`(S, T)`, then the obstruction $`O` at $`(S, T)`
+satisfies $`D'_{T,T} \circ O + O \circ D_{S,S} = 0`. -/
 theorem arrow_comp_homObstruction_add_homObstruction_comp_arrow {f : ∀ S T, C S →ₗ[R] C' T}
     (hf : ∀ ⦃S T⦄, ¬S ⊆ T → f S T = 0) {S T : Finset ι}
     (hk : ∀ ⦃S' T'⦄, S' ⊆ T' → #(T' \ S') < #(T \ S) → homObstruction H H' f S' T' = 0) :
@@ -172,10 +183,11 @@ theorem arrow_comp_homObstruction_add_homObstruction_comp_arrow {f : ∀ S T, C 
     sum_comp_eq_comp_self H.arrow_eq_zero hO
       fun U hSU hUT ↦ hk hUT (card_sdiff_lt_card_sdiff_of_ssubset_left hSU hUT)]
 
-/-- **Changing the components of one length**: if the family `g` vanishes except on the pairs
-`S ⊆ T` of length `#(T \ S) = m`, then at a pair `(S, T)` with `#(T \ S) ≤ m` its obstruction is
-`D'_{T,T} ∘ g_{S,T} - g_{S,T} ∘ D_{S,S}`. So changing the components of length `m` of a family
-leaves the shorter obstructions unchanged and changes those of length `m` by such a term. -/
+/-- *Changing the components of one length*: if the family {lean}`g` vanishes except on the pairs
+$`S \subseteq T` of length {lean}`#(T \ S) = m`, then at a pair $`(S, T)` with {lean}`#(T \ S) ≤ m`
+its obstruction is $`D'_{T,T} \circ g_{S,T} - g_{S,T} \circ D_{S,S}`. So changing the components of
+length {lean}`m` of a family leaves the shorter obstructions unchanged and changes those of length
+{lean}`m` by such a term. -/
 theorem homObstruction_eq_arrow_comp_sub_comp_arrow {m : ℕ} {g : ∀ S T, C S →ₗ[R] C' T}
     (hg : ∀ ⦃S T⦄, ¬(S ⊆ T ∧ #(T \ S) = m) → g S T = 0) {S T : Finset ι} (hm : #(T \ S) ≤ m) :
     homObstruction H H' g S T = H'.arrow T T ∘ₗ g S T - g S T ∘ₗ H.arrow S S := by
@@ -188,10 +200,11 @@ theorem homObstruction_eq_arrow_comp_sub_comp_arrow {m : ℕ} {g : ∀ S T, C S 
       have := card_sdiff_lt_card_sdiff_of_ssubset_left hSU hUT
       omega]
 
-/-- **The lifting step**: suppose that the obstructions of a family `f` of components vanish on
-all pairs `S ⊆ T` of length less than `m`. Then the components of length `m` can be changed so
-that the obstructions vanish on all pairs of length at most `m` exactly when every obstruction
-`O` of length `m`, at `(S, T)`, has the form `D'_{T,T} ∘ g - g ∘ D_{S,S}`. -/
+/-- *The lifting step*: suppose that the obstructions of a family {lean}`f` of components vanish on
+all pairs $`S \subseteq T` of length less than {lean}`m`. Then the components of length {lean}`m`
+can be changed so that the obstructions vanish on all pairs of length at most {lean}`m` exactly when
+every obstruction $`O` of length {lean}`m`, at $`(S, T)`, has the form
+$`D'_{T,T} \circ g - g \circ D_{S,S}`. -/
 theorem exists_homObstruction_eq_zero_iff {m : ℕ} {f : ∀ S T, C S →ₗ[R] C' T}
     (hm : ∀ ⦃S T⦄, S ⊆ T → #(T \ S) < m → homObstruction H H' f S T = 0) :
     (∃ f' : ∀ S T, C S →ₗ[R] C' T, (∀ ⦃S T⦄, ¬(S ⊆ T ∧ #(T \ S) = m) → f' S T = f S T) ∧
@@ -225,11 +238,12 @@ theorem exists_homObstruction_eq_zero_iff {m : ℕ} {f : ∀ S T, C S →ₗ[R] 
     · rw [← hg S T hST hcard]
       simp [g', hST, hcard]
 
-/-- **Vanishing obstruction groups give lifts**: suppose that the obstructions of a family `f`
-of components vanishing off `S ⊆ T` vanish on all pairs of length less than `k`, and that for
-every pair `S ⊆ T` of length at least `k` each linear map `g : C S → C' T` with
-`D'_{T,T} ∘ g + g ∘ D_{S,S} = 0` has the form `D'_{T,T} ∘ h - h ∘ D_{S,S}`. Then there is a map
-of hypercubes from `H` to `H'` whose components of length less than `k` are those of `f`. -/
+/-- *Vanishing obstruction groups give lifts*: suppose that the obstructions of a family {lean}`f`
+of components vanishing off $`S \subseteq T` vanish on all pairs of length less than {lean}`k`, and
+that for every pair $`S \subseteq T` of length at least {lean}`k` each linear map
+$`g : C S \to C' T` with $`D'_{T,T} \circ g + g \circ D_{S,S} = 0` has the form
+$`D'_{T,T} \circ h - h \circ D_{S,S}`. Then there is a map of hypercubes from {lean}`H` to
+{lean}`H'` whose components of length less than {lean}`k` are those of {lean}`f`. -/
 theorem exists_hom_of_homObstruction_eq_zero (k : ℕ) {f : ∀ S T, C S →ₗ[R] C' T}
     (hf : ∀ ⦃S T⦄, ¬S ⊆ T → f S T = 0)
     (hk : ∀ ⦃S T⦄, S ⊆ T → #(T \ S) < k → homObstruction H H' f S T = 0)
@@ -260,8 +274,8 @@ theorem exists_hom_of_homObstruction_eq_zero (k : ℕ) {f : ∀ S T, C S →ₗ[
 
 end Length
 
-/-- **Maps of hypercubes are the families with no obstructions**: a family of components
-vanishing off `S ⊆ T` is the family of components of a map of hypercubes exactly when all its
+/-- *Maps of hypercubes are the families with no obstructions*: a family of components vanishing off
+$`S \subseteq T` is the family of components of a map of hypercubes exactly when all its
 obstructions vanish. -/
 theorem exists_hom_arrow_eq_iff {f : ∀ S T, C S →ₗ[R] C' T}
     (hf : ∀ ⦃S T⦄, ¬S ⊆ T → f S T = 0) :
@@ -273,11 +287,11 @@ theorem exists_hom_arrow_eq_iff {f : ∀ S T, C S →ₗ[R] C' T}
 
 namespace Hom
 
-/-- **Vertex chain maps extend to maps of hypercubes** when the obstruction complexes have no
-homology: if for every pair `S ⊂ T` each linear map `g : C S → C' T` with
-`D'_{T,T} ∘ g + g ∘ D_{S,S} = 0` has the form `D'_{T,T} ∘ h - h ∘ D_{S,S}`, then every family of
-chain maps `φ_S` between the vertex complexes is the family of vertex maps of a map of
-hypercubes. -/
+/-- *Vertex chain maps extend to maps of hypercubes* when the obstruction complexes have no
+homology: if for every pair $`S \subset T` each linear map $`g : C S \to C' T` with
+$`D'_{T,T} \circ g + g \circ D_{S,S} = 0` has the form $`D'_{T,T} \circ h - h \circ D_{S,S}`, then
+every family of chain maps $`\varphi_S` between the vertex complexes is the family of vertex maps of
+a map of hypercubes. -/
 theorem exists_arrow_self_eq (φ : ∀ S, C S →ₗ[R] C' S)
     (hφ : ∀ S, H'.arrow S S ∘ₗ φ S = φ S ∘ₗ H.arrow S S)
     (hH : ∀ ⦃S T⦄, S ⊂ T → ∀ g : C S →ₗ[R] C' T,

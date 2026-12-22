@@ -7,65 +7,86 @@ module
 
 public import TauCeti.Algebra.Lie.CartanInvolution.RestrictedRoot.Decomposition
 public import Mathlib.Algebra.Lie.Engel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The positive restricted root space `𝔫`
+# The positive restricted root space $`\mathfrak{n}`
 
-Let `𝔞` be a submodule of a Lie algebra `L` over an ordered ring and `H₀ ∈ 𝔞`. The restricted
-roots `λ` with `λ(H₀) > 0` form the positive system `Σ⁺` cut out by `H₀`, and the sum of their
-restricted root spaces is
+Let $`\mathfrak{a}` be a submodule of a Lie algebra $`L` over an ordered ring and
+$`H_0 \in \mathfrak{a}`. The restricted roots $`\lambda` with $`\lambda(H_0) > 0` form the positive
+system $`\Sigma^+` cut out by $`H_0`, and the sum of their restricted root spaces is
 
-`𝔫 = ⊕_{λ ∈ Σ⁺} 𝔤_λ` (`Submodule.positiveRestrictedRootSpace 𝔞 H₀`).
+$`\mathfrak{n} = \bigoplus_{\lambda \in \Sigma^+} \mathfrak{g}_{\lambda}`
+(`Submodule.positiveRestrictedRootSpace 𝔞 H₀`).
 
-Since `[𝔤_λ, 𝔤_μ] ⊆ 𝔤_{λ + μ}` and `λ(H₀) > 0`, `μ(H₀) ≥ 0` give `(λ + μ)(H₀) > 0`, the space `𝔫` is
-a Lie subalgebra (`Submodule.positiveRestrictedRootSubalgebra`), normalized by `𝔞` and by the
-centralizer `𝔤_0` of `𝔞`. If `L` is Noetherian, each `ad x`, `x ∈ 𝔫`, strictly raises the value at
-`H₀` of the restricted roots involved, which takes finitely many values, so a power of `ad x` kills
-`𝔫` and `𝔫` is a nilpotent Lie algebra. If moreover the restricted root spaces span `L`, `ad x` is
-nilpotent on `L`, and by Engel's theorem `𝔫` acts nilpotently on `L`. For an automorphism `θ`
-with `𝔞 ⊆ 𝔭`, `θ` maps `𝔫` onto the negative counterpart `𝔫⁻ = positiveRestrictedRootSpace 𝔞 (-H₀)`,
-and `𝔤_0 + 𝔫` meets `𝔫⁻` trivially.
+Since $`[\mathfrak{g}_{\lambda}, \mathfrak{g}_{\mu}] \subseteq \mathfrak{g}_{\lambda + \mu}` and
+$`\lambda(H_0) > 0`, $`\mu(H_0) \ge 0` give $`(\lambda + \mu)(H_0) > 0`, the space $`\mathfrak{n}`
+is a Lie subalgebra ({forward}`Submodule.positiveRestrictedRootSubalgebra`), normalized by
+$`\mathfrak{a}` and by the centralizer $`\mathfrak{g}_0` of $`\mathfrak{a}`. If $`L` is Noetherian,
+each $`\operatorname{ad}(x)`, $`x \in \mathfrak{n}`, strictly raises the value at $`H_0` of the
+restricted roots involved, which takes finitely many values, so a power of $`\operatorname{ad}(x)`
+kills $`\mathfrak{n}` and $`\mathfrak{n}` is a nilpotent Lie algebra. If moreover the restricted
+root spaces span $`L`, $`\operatorname{ad}(x)` is nilpotent on $`L`, and by Engel's theorem
+$`\mathfrak{n}` acts nilpotently on $`L`. For an automorphism $`\theta` with
+$`\mathfrak{a} \subseteq \mathfrak{p}`, $`\theta` maps $`\mathfrak{n}` onto the negative counterpart
+$`\mathfrak{n}^- = \operatorname{positiveRestrictedRootSpace}(\mathfrak{a}, -H_0)`, and
+$`\mathfrak{g}_0 + \mathfrak{n}` meets $`\mathfrak{n}^-` trivially.
 
-For a Cartan involution of a real Lie algebra and an abelian `𝔞 ⊆ 𝔭` these hypotheses hold. For
-`𝔞` maximal abelian and `H₀` regular, `𝔫` is the Lie algebra of the nilpotent factor `N` of the
-Iwasawa decomposition `G = KAN` of a real semisimple Lie group, and an ideal of the minimal
-parabolic subalgebra `𝔤_0 ⊕ 𝔫 = 𝔪 ⊕ 𝔞 ⊕ 𝔫`. The Lie algebra decompositions `𝔤₀ = 𝔫⁻ ⊕ 𝔤_0 ⊕ 𝔫`
-and `𝔤₀ = 𝔨 ⊕ 𝔞 ⊕ 𝔫` are in `TauCeti.Algebra.Lie.CartanInvolution.RestrictedRoot.Iwasawa`.
+For a Cartan involution of a real Lie algebra and an abelian $`\mathfrak{a} \subseteq \mathfrak{p}`
+these hypotheses hold. For $`\mathfrak{a}` maximal abelian and $`H_0` regular, $`\mathfrak{n}` is
+the Lie algebra of the nilpotent factor $`N` of the Iwasawa decomposition $`G = KAN` of a real
+semisimple Lie group, and an ideal of the minimal parabolic subalgebra
+$`\mathfrak{g}_0 \oplus \mathfrak{n} = \mathfrak{m} \oplus \mathfrak{a} \oplus \mathfrak{n}`. The
+Lie algebra decompositions
+$`\mathfrak{g}_0 = \mathfrak{n}^- \oplus \mathfrak{g}_0 \oplus \mathfrak{n}` and
+$`\mathfrak{g}_0 = \mathfrak{k} \oplus \mathfrak{a} \oplus \mathfrak{n}` are in
+{module -checked}`TauCeti.Algebra.Lie.CartanInvolution.RestrictedRoot.Iwasawa`.
 
 ## Main definitions
 
-* `Submodule.positiveRestrictedRootSpace`: the sum `𝔫` of the restricted root spaces of the
-  restricted roots positive at `H₀`.
-* `Submodule.positiveRestrictedRootSubalgebra`: `𝔫` as a Lie subalgebra.
+* {forward}`Submodule.positiveRestrictedRootSpace`: the sum $`\mathfrak{n}` of the restricted root
+  spaces of the restricted roots positive at $`H_0`.
+* {forward}`Submodule.positiveRestrictedRootSubalgebra`: $`\mathfrak{n}` as a Lie subalgebra.
 
 ## Main results
 
-* `Submodule.positiveRestrictedRootSpace_le_iff`: `𝔫 ≤ N` exactly when `𝔤_λ ≤ N` for every `λ`
-  with `λ(H₀) > 0`; `Submodule.apply_mem_of_mem_positiveRestrictedRootSpace` is its form for the
-  image of `𝔫` under a linear map.
-* `Submodule.lie_mem_positiveRestrictedRootSpace`: `[𝔫, 𝔫] ⊆ 𝔫`.
-* `Submodule.lie_mem_positiveRestrictedRootSpace_of_mem_restrictedRootSpace`: `[𝔤_μ, 𝔫] ⊆ 𝔫` for
-  `μ(H₀) ≥ 0`, in particular for `μ = 0`.
-* `Submodule.lie_mem_positiveRestrictedRootSpace_of_mem`: `[𝔞, 𝔫] ⊆ 𝔫`.
-* `Submodule.disjoint_restrictedRootSpace_zero_sup_positiveRestrictedRootSpace`: `𝔤_0 + 𝔫` and
-  `𝔫⁻` are independent; `Submodule.disjoint_restrictedRootSpace_zero_positiveRestrictedRootSpace`
-  and `Submodule.disjoint_positiveRestrictedRootSpace`: `𝔤_0 ∩ 𝔫 = 0`, and `𝔞 ∩ 𝔫 = 0` for abelian
-  `𝔞`.
-* `LieEquiv.map_positiveRestrictedRootSpace`: `θ 𝔫 = 𝔫⁻` for `𝔞 ⊆ 𝔭`.
-* `Submodule.lieRing_isNilpotent_positiveRestrictedRootSubalgebra`: `𝔫` is a nilpotent Lie
-  algebra if `L` is torsion-free and Noetherian over a linearly ordered commutative ring;
-  `LieEquiv.IsCartanInvolution.lieRing_isNilpotent_positiveRestrictedRootSubalgebra` is its form
-  for a Lie algebra with a Cartan involution.
-* `Submodule.isNilpotent_ad_of_mem_positiveRestrictedRootSpace`,
-  `Submodule.lieModule_isNilpotent_positiveRestrictedRootSubalgebra`: if moreover the restricted
-  root spaces span `L`, `ad x` is nilpotent for `x ∈ 𝔫` and `𝔫` acts nilpotently on `L`.
-* `LieEquiv.IsCartanInvolution.lieModule_isNilpotent_positiveRestrictedRootSubalgebra`: the same
-  for a Cartan involution of a real Lie algebra and an abelian `𝔞 ⊆ 𝔭`.
+* {forward}`Submodule.positiveRestrictedRootSpace_le_iff`: $`\mathfrak{n} \le N` exactly when
+  $`\mathfrak{g}_{\lambda} \le N` for every $`\lambda` with $`\lambda(H_0) > 0`;
+  {forward}`Submodule.apply_mem_of_mem_positiveRestrictedRootSpace` is its form for the image of
+  $`\mathfrak{n}` under a linear map.
+* {forward}`Submodule.lie_mem_positiveRestrictedRootSpace`:
+  $`[\mathfrak{n}, \mathfrak{n}] \subseteq \mathfrak{n}`.
+* {forward}`Submodule.lie_mem_positiveRestrictedRootSpace_of_mem_restrictedRootSpace`:
+  $`[\mathfrak{g}_{\mu}, \mathfrak{n}] \subseteq \mathfrak{n}` for $`\mu(H_0) \ge 0`, in particular
+  for $`\mu = 0`.
+* {forward}`Submodule.lie_mem_positiveRestrictedRootSpace_of_mem`:
+  $`[\mathfrak{a}, \mathfrak{n}] \subseteq \mathfrak{n}`.
+* {forward}`Submodule.disjoint_restrictedRootSpace_zero_sup_positiveRestrictedRootSpace`:
+  $`\mathfrak{g}_0 + \mathfrak{n}` and $`\mathfrak{n}^-` are independent;
+  {forward}`Submodule.disjoint_restrictedRootSpace_zero_positiveRestrictedRootSpace` and
+  {forward}`Submodule.disjoint_positiveRestrictedRootSpace`:
+  $`\mathfrak{g}_0 \cap \mathfrak{n} = 0`, and $`\mathfrak{a} \cap \mathfrak{n} = 0` for abelian
+  $`\mathfrak{a}`.
+* {forward}`LieEquiv.map_positiveRestrictedRootSpace`: $`\theta \mathfrak{n} = \mathfrak{n}^-` for
+  $`\mathfrak{a} \subseteq \mathfrak{p}`.
+* {forward}`Submodule.lieRing_isNilpotent_positiveRestrictedRootSubalgebra`: $`\mathfrak{n}` is a
+  nilpotent Lie algebra if $`L` is torsion-free and Noetherian over a linearly ordered commutative
+  ring; {forward}`LieEquiv.IsCartanInvolution.lieRing_isNilpotent_positiveRestrictedRootSubalgebra`
+  is its form for a Lie algebra with a Cartan involution.
+* {forward}`Submodule.isNilpotent_ad_of_mem_positiveRestrictedRootSpace`,
+  {forward}`Submodule.lieModule_isNilpotent_positiveRestrictedRootSubalgebra`: if moreover the
+  restricted root spaces span $`L`, $`\operatorname{ad}(x)` is nilpotent for $`x \in \mathfrak{n}`
+  and $`\mathfrak{n}` acts nilpotently on $`L`.
+* {forward}`LieEquiv.IsCartanInvolution.lieModule_isNilpotent_positiveRestrictedRootSubalgebra`: the
+  same for a Cartan involution of a real Lie algebra and an abelian
+  $`\mathfrak{a} \subseteq \mathfrak{p}`.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Chapter VI, §4, Proposition 6.40 and
-  the definition of `𝔫` before Proposition 6.43.
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, 2nd ed., Chapter VI, §4, Proposition 6.40 and
+  the definition of $`\mathfrak{n}` before Proposition 6.43.
 -/
 
 public section
@@ -79,13 +100,15 @@ section Preorder
 variable {R L : Type*} [CommRing R] [Preorder R] [LieRing L] [LieAlgebra R L]
   {𝔞 : Submodule R L} {H₀ : 𝔞} {μ : Dual R 𝔞} {x y : L}
 
-/-- The positive restricted root space `𝔫 = ⊕_{λ ∈ Σ⁺} 𝔤_λ` of a submodule `𝔞` and `H₀ ∈ 𝔞`: the
-sum of the restricted root spaces `𝔤_λ` of the restricted roots `λ` with `λ(H₀) > 0`. -/
+/-- The positive restricted root space
+$`\mathfrak{n} = \bigoplus_{\lambda \in \Sigma^+} \mathfrak{g}_{\lambda}` of a submodule {lean}`𝔞`
+and $`H_0 \in \mathfrak{a}`: the sum of the restricted root spaces $`\mathfrak{g}_{\lambda}` of the
+restricted roots $`\lambda` with $`\lambda(H_0) > 0`. -/
 def positiveRestrictedRootSpace (𝔞 : Submodule R L) (H₀ : 𝔞) : Submodule R L :=
   ⨆ (μ ∈ 𝔞.restrictedRoots) (_ : 0 < μ H₀), 𝔞.restrictedRootSpace μ
 
-/-- `𝔫` is the sum of the restricted root spaces of all functionals positive at `H₀`: those that
-are not restricted roots contribute `0`. -/
+/-- $`\mathfrak{n}` is the sum of the restricted root spaces of all functionals positive at
+{lean}`H₀`: those that are not restricted roots contribute $`0`. -/
 theorem positiveRestrictedRootSpace_eq_iSup :
     𝔞.positiveRestrictedRootSpace H₀ =
       ⨆ (μ : Dual R 𝔞) (_ : 0 < μ H₀), 𝔞.restrictedRootSpace μ := by
@@ -98,22 +121,23 @@ theorem positiveRestrictedRootSpace_eq_iSup :
     exact lt_irrefl _ h
   exact le_iSup₂_of_le μ (mem_restrictedRoots.mpr ⟨hμ, hbot⟩) (le_iSup_of_le h le_rfl)
 
-/-- `𝔫` contains the restricted root space of every functional positive at `H₀`. -/
+/-- $`\mathfrak{n}` contains the restricted root space of every functional positive at {lean}`H₀`.
+-/
 theorem restrictedRootSpace_le_positiveRestrictedRootSpace (h : 0 < μ H₀) :
     𝔞.restrictedRootSpace μ ≤ 𝔞.positiveRestrictedRootSpace H₀ := by
   rw [positiveRestrictedRootSpace_eq_iSup]
   exact le_iSup₂_of_le μ h le_rfl
 
-/-- `𝔫` lies in a submodule `N` exactly when `N` contains the restricted root space of every
-functional positive at `H₀`. -/
+/-- $`\mathfrak{n}` lies in a submodule {lean}`N` exactly when {lean}`N` contains the restricted
+root space of every functional positive at {lean}`H₀`. -/
 theorem positiveRestrictedRootSpace_le_iff {N : Submodule R L} :
     𝔞.positiveRestrictedRootSpace H₀ ≤ N ↔
       ∀ μ : Dual R 𝔞, 0 < μ H₀ → 𝔞.restrictedRootSpace μ ≤ N := by
   rw [positiveRestrictedRootSpace_eq_iSup]
   exact iSup₂_le_iff
 
-/-- A linear map sends `𝔫` into a submodule `N` when it sends the restricted root space of every
-functional positive at `H₀` into `N`. -/
+/-- A linear map sends $`\mathfrak{n}` into a submodule {lean}`N` when it sends the restricted root
+space of every functional positive at {lean}`H₀` into {lean}`N`. -/
 theorem apply_mem_of_mem_positiveRestrictedRootSpace {M : Type*} [AddCommGroup M] [Module R M]
     {N : Submodule R M} (f : L →ₗ[R] M)
     (hf : ∀ μ : Dual R 𝔞, 0 < μ H₀ → ∀ z ∈ 𝔞.restrictedRootSpace μ, f z ∈ N)
@@ -121,7 +145,8 @@ theorem apply_mem_of_mem_positiveRestrictedRootSpace {M : Type*} [AddCommGroup M
   mem_comap.mp <| positiveRestrictedRootSpace_le_iff.mpr
     (fun μ hμ z hz ↦ mem_comap.mpr (hf μ hμ z hz)) hy
 
-/-- **`𝔞` normalizes `𝔫`**: `[x, y] ∈ 𝔫` for `x ∈ 𝔞` and `y ∈ 𝔫`. -/
+/-- *{lean}`𝔞` normalizes $`\mathfrak{n}`*: $`[x, y] \in \mathfrak{n}` for $`x \in \mathfrak{a}` and
+$`y \in \mathfrak{n}`. -/
 theorem lie_mem_positiveRestrictedRootSpace_of_mem (hx : x ∈ 𝔞)
     (hy : y ∈ 𝔞.positiveRestrictedRootSpace H₀) :
     ⁅x, y⁆ ∈ 𝔞.positiveRestrictedRootSpace H₀ := by
@@ -130,13 +155,13 @@ theorem lie_mem_positiveRestrictedRootSpace_of_mem (hx : x ∈ 𝔞)
   rw [ad_apply, mem_restrictedRootSpace.mp hz ⟨x, hx⟩]
   exact smul_mem _ _ (restrictedRootSpace_le_positiveRestrictedRootSpace hμ hz)
 
-/-- The zero subspace has `𝔫 = 0`: it has no restricted roots. -/
+/-- The zero subspace has $`\mathfrak{n} = 0`: it has no restricted roots. -/
 @[simp]
 theorem positiveRestrictedRootSpace_bot (H₀ : (⊥ : Submodule R L)) :
     (⊥ : Submodule R L).positiveRestrictedRootSpace H₀ = ⊥ := by
   simp [positiveRestrictedRootSpace]
 
-/-- `𝔤_0` and `𝔫` are independent. -/
+/-- $`\mathfrak{g}_0` and $`\mathfrak{n}` are independent. -/
 theorem disjoint_restrictedRootSpace_zero_positiveRestrictedRootSpace [IsDomain R]
     [IsTorsionFree R L] :
     Disjoint (𝔞.restrictedRootSpace 0) (𝔞.positiveRestrictedRootSpace H₀) := by
@@ -144,7 +169,7 @@ theorem disjoint_restrictedRootSpace_zero_positiveRestrictedRootSpace [IsDomain 
     (by simp)).mono_right ?_
   exact positiveRestrictedRootSpace_le_iff.mpr fun μ hμ ↦ le_biSup _ hμ
 
-/-- An abelian submodule `𝔞` and `𝔫` are independent. -/
+/-- An abelian submodule {lean}`𝔞` and $`\mathfrak{n}` are independent. -/
 theorem disjoint_positiveRestrictedRootSpace [IsDomain R] [IsTorsionFree R L]
     (hab : ∀ x ∈ 𝔞, ∀ y ∈ 𝔞, ⁅x, y⁆ = 0) : Disjoint 𝔞 (𝔞.positiveRestrictedRootSpace H₀) :=
   disjoint_restrictedRootSpace_zero_positiveRestrictedRootSpace.mono_left
@@ -157,7 +182,8 @@ section OrderedRing
 variable {R L : Type*} [CommRing R] [PartialOrder R] [IsOrderedRing R] [LieRing L]
   [LieAlgebra R L] {𝔞 : Submodule R L} {H₀ : 𝔞} {μ : Dual R 𝔞} {x y : L}
 
-/-- **`[𝔤_μ, 𝔫] ⊆ 𝔫` for `μ(H₀) ≥ 0`**: the bracket raises the value at `H₀`. -/
+/-- *$`[\mathfrak{g}_{\mu}, \mathfrak{n}] \subseteq \mathfrak{n}` for $`\mu(H_0) \ge 0`*: the
+bracket raises the value at {lean}`H₀`. -/
 theorem lie_mem_positiveRestrictedRootSpace_of_mem_restrictedRootSpace (hμ : 0 ≤ μ H₀)
     (hx : x ∈ 𝔞.restrictedRootSpace μ) (hy : y ∈ 𝔞.positiveRestrictedRootSpace H₀) :
     ⁅x, y⁆ ∈ 𝔞.positiveRestrictedRootSpace H₀ := by
@@ -168,13 +194,13 @@ theorem lie_mem_positiveRestrictedRootSpace_of_mem_restrictedRootSpace (hμ : 0 
   rw [LinearMap.add_apply]
   exact add_pos_of_nonneg_of_pos hμ hν
 
-/-- **The centralizer `𝔤_0` of `𝔞` normalizes `𝔫`.** -/
+/-- *The centralizer $`\mathfrak{g}_0` of {lean}`𝔞` normalizes $`\mathfrak{n}`.* -/
 theorem lie_mem_positiveRestrictedRootSpace_of_mem_restrictedRootSpace_zero
     (hx : x ∈ 𝔞.restrictedRootSpace 0) (hy : y ∈ 𝔞.positiveRestrictedRootSpace H₀) :
     ⁅x, y⁆ ∈ 𝔞.positiveRestrictedRootSpace H₀ :=
   lie_mem_positiveRestrictedRootSpace_of_mem_restrictedRootSpace le_rfl hx hy
 
-/-- **`𝔫` is closed under the bracket.** -/
+/-- *$`\mathfrak{n}` is closed under the bracket.* -/
 theorem lie_mem_positiveRestrictedRootSpace (hx : x ∈ 𝔞.positiveRestrictedRootSpace H₀)
     (hy : y ∈ 𝔞.positiveRestrictedRootSpace H₀) : ⁅x, y⁆ ∈ 𝔞.positiveRestrictedRootSpace H₀ := by
   rw [← lie_skew, neg_mem_iff, ← ad_apply R]
@@ -183,7 +209,8 @@ theorem lie_mem_positiveRestrictedRootSpace (hx : x ∈ 𝔞.positiveRestrictedR
   exact lie_mem_positiveRestrictedRootSpace_of_mem_restrictedRootSpace hμ.le hz hy
 
 variable (𝔞 H₀) in
-/-- The positive restricted root space `𝔫 = ⊕_{λ ∈ Σ⁺} 𝔤_λ` as a Lie subalgebra. -/
+/-- The positive restricted root space
+$`\mathfrak{n} = \bigoplus_{\lambda \in \Sigma^+} \mathfrak{g}_{\lambda}` as a Lie subalgebra. -/
 def positiveRestrictedRootSubalgebra : LieSubalgebra R L where
   toSubmodule := 𝔞.positiveRestrictedRootSpace H₀
   lie_mem' := lie_mem_positiveRestrictedRootSpace
@@ -198,15 +225,15 @@ theorem mem_positiveRestrictedRootSubalgebra :
     x ∈ 𝔞.positiveRestrictedRootSubalgebra H₀ ↔ x ∈ 𝔞.positiveRestrictedRootSpace H₀ :=
   Iff.rfl
 
-/-- `𝔫⁻ = positiveRestrictedRootSpace 𝔞 (-H₀)` is the sum of the restricted root spaces of the
-functionals negative at `H₀`. -/
+/-- $`\mathfrak{n}^- = \operatorname{positiveRestrictedRootSpace}(\mathfrak{a}, -H_0)` is the sum of
+the restricted root spaces of the functionals negative at {lean}`H₀`. -/
 theorem positiveRestrictedRootSpace_neg_le_iff {N : Submodule R L} :
     𝔞.positiveRestrictedRootSpace (-H₀) ≤ N ↔
       ∀ μ : Dual R 𝔞, μ H₀ < 0 → 𝔞.restrictedRootSpace μ ≤ N := by
   simp only [positiveRestrictedRootSpace_le_iff, map_neg, neg_pos]
 
-/-- **`𝔤_0 + 𝔫` and `𝔫⁻` are independent**: the restricted root spaces of functionals with
-`λ(H₀) ≥ 0` and with `λ(H₀) < 0` are independent. -/
+/-- *$`\mathfrak{g}_0 + \mathfrak{n}` and $`\mathfrak{n}^-` are independent*: the restricted root
+spaces of functionals with $`\lambda(H_0) \ge 0` and with $`\lambda(H_0) < 0` are independent. -/
 theorem disjoint_restrictedRootSpace_zero_sup_positiveRestrictedRootSpace [IsDomain R]
     [IsTorsionFree R L] :
     Disjoint (𝔞.restrictedRootSpace 0 ⊔ 𝔞.positiveRestrictedRootSpace H₀)
@@ -220,15 +247,15 @@ theorem disjoint_restrictedRootSpace_zero_sup_positiveRestrictedRootSpace [IsDom
 
 end OrderedRing
 
-/-! ### Nilpotence of `𝔫` -/
+/-! ### Nilpotence of $`\mathfrak{n}` -/
 
 section LinearOrderedRing
 
 variable {K L : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [LieRing L]
   [LieAlgebra K L] {𝔞 : Submodule K L} {H₀ : 𝔞} {ν : Dual K 𝔞} {x z : L}
 
-/-- `ad x`, `x ∈ 𝔫`, carries `𝔤_ν` into the sum of the restricted root spaces of the functionals
-whose value at `H₀` exceeds `ν(H₀)`. -/
+/-- {forward_lean}`ad x`, $`x \in \mathfrak{n}`, carries $`\mathfrak{g}_{\nu}` into the sum of the
+restricted root spaces of the functionals whose value at {lean}`H₀` exceeds $`\nu(H_0)`. -/
 private theorem lie_mem_iSup_lt_of_mem_positiveRestrictedRootSpace
     (hx : x ∈ 𝔞.positiveRestrictedRootSpace H₀) (hz : z ∈ 𝔞.restrictedRootSpace ν) :
     ⁅x, z⁆ ∈ ⨆ (μ : Dual K 𝔞) (_ : ν H₀ < μ H₀), 𝔞.restrictedRootSpace μ := by
@@ -240,8 +267,8 @@ private theorem lie_mem_iSup_lt_of_mem_positiveRestrictedRootSpace
   rw [ad_apply]
   exact mem_iSup_of_mem (ν + μ) (mem_iSup_of_mem hlt (lie_mem_restrictedRootSpace hz hy))
 
-/-- `ad x`, `x ∈ 𝔫`, has a power killing the sum of the restricted root spaces of the functionals
-whose value at `H₀` exceeds `t`. -/
+/-- {forward_lean}`ad x`, $`x \in \mathfrak{n}`, has a power killing the sum of the restricted root
+spaces of the functionals whose value at {lean}`H₀` exceeds {lean}`t`. -/
 private theorem exists_iSup_lt_le_ker_ad_pow [IsTorsionFree K L] [IsNoetherian K L]
     (hx : x ∈ 𝔞.positiveRestrictedRootSpace H₀) (t : K) :
     ∃ n : ℕ, ⨆ (μ : Dual K 𝔞) (_ : t < μ H₀), 𝔞.restrictedRootSpace μ ≤
@@ -282,9 +309,10 @@ private theorem exists_iSup_lt_le_ker_ad_pow [IsTorsionFree K L] [IsNoetherian K
       exact LinearMap.mem_ker.mp hz'
   exact ⟨_, key _ t le_rfl⟩
 
-/-- **`ad x` is nilpotent for `x ∈ 𝔫`.** If the restricted root spaces of `𝔞` span a torsion-free
-Noetherian Lie algebra `L` over a linearly ordered commutative ring, then `ad x` is nilpotent for
-every `x` in the positive restricted root space `𝔫`. -/
+/-- *{forward_lean}`ad x` is nilpotent for $`x \in \mathfrak{n}`.* If the restricted root spaces of
+{lean}`𝔞` span a torsion-free Noetherian Lie algebra {lean}`L` over a linearly ordered commutative
+ring, then {forward_lean}`ad x` is nilpotent for every {lean}`x` in the positive restricted root
+space $`\mathfrak{n}`. -/
 theorem isNilpotent_ad_of_mem_positiveRestrictedRootSpace [IsTorsionFree K L] [IsNoetherian K L]
     (hspan : ⨆ μ : Dual K 𝔞, 𝔞.restrictedRootSpace μ = ⊤)
     (hx : x ∈ 𝔞.positiveRestrictedRootSpace H₀) : IsNilpotent (ad K L x) := by
@@ -301,9 +329,9 @@ theorem isNilpotent_ad_of_mem_positiveRestrictedRootSpace [IsTorsionFree K L] [I
   · exact hbot.le.trans bot_le
   exact le_iSup₂_of_le μ ((sub_one_lt b).trans_le (hb ⟨μ, hbot, rfl⟩)) le_rfl
 
-/-- **`𝔫` acts nilpotently on `L`.** If the restricted root spaces of `𝔞` span a torsion-free
-Noetherian Lie algebra `L` over a linearly ordered commutative ring, the positive restricted root
-subalgebra acts nilpotently on `L` by Engel's theorem. -/
+/-- *$`\mathfrak{n}` acts nilpotently on {lean}`L`.* If the restricted root spaces of {lean}`𝔞` span
+a torsion-free Noetherian Lie algebra {lean}`L` over a linearly ordered commutative ring, the
+positive restricted root subalgebra acts nilpotently on {lean}`L` by Engel's theorem. -/
 theorem lieModule_isNilpotent_positiveRestrictedRootSubalgebra [IsTorsionFree K L]
     [IsNoetherian K L] (hspan : ⨆ μ : Dual K 𝔞, 𝔞.restrictedRootSpace μ = ⊤) :
     LieModule.IsNilpotent (𝔞.positiveRestrictedRootSubalgebra H₀) L := by
@@ -312,9 +340,9 @@ theorem lieModule_isNilpotent_positiveRestrictedRootSubalgebra [IsTorsionFree K 
   ext y
   simp
 
-/-- **`𝔫` is a nilpotent Lie algebra.** For a torsion-free Noetherian Lie algebra `L` over a
-linearly ordered commutative ring, the positive restricted root subalgebra is nilpotent: for
-`x ∈ 𝔫`, a power of `ad x` kills `𝔫`. -/
+/-- *$`\mathfrak{n}` is a nilpotent Lie algebra.* For a torsion-free Noetherian Lie algebra
+{lean}`L` over a linearly ordered commutative ring, the positive restricted root subalgebra is
+nilpotent: for $`x \in \mathfrak{n}`, a power of {forward_lean}`ad x` kills $`\mathfrak{n}`. -/
 theorem lieRing_isNilpotent_positiveRestrictedRootSubalgebra [IsTorsionFree K L]
     [IsNoetherian K L] : LieRing.IsNilpotent (𝔞.positiveRestrictedRootSubalgebra H₀) := by
   refine (LieAlgebra.isNilpotent_iff_forall (R := K)).mpr fun x ↦ ?_
@@ -338,9 +366,9 @@ open Submodule
 variable {R L : Type*} [CommRing R] [Preorder R] [LieRing L] [LieAlgebra R L] {θ : L ≃ₗ⁅R⁆ L}
   {𝔞 : Submodule R L}
 
-/-- **`θ 𝔫 = 𝔫⁻`.** For `𝔞 ⊆ 𝔭`, an automorphism `θ` maps the positive restricted root space of
-`H₀` onto that of `-H₀`, the sum of the restricted root spaces of the functionals negative at
-`H₀`. -/
+/-- *$`\theta \mathfrak{n} = \mathfrak{n}^-`.* For $`\mathfrak{a} \subseteq \mathfrak{p}`, an
+automorphism {lean}`θ` maps the positive restricted root space of {lean}`H₀` onto that of $`-H_0`,
+the sum of the restricted root spaces of the functionals negative at {lean}`H₀`. -/
 theorem map_positiveRestrictedRootSpace (h𝔞 : 𝔞 ≤ θ.cartanP) (H₀ : 𝔞) :
     (𝔞.positiveRestrictedRootSpace H₀).map (θ : L →ₗ[R] L) =
       𝔞.positiveRestrictedRootSpace (-H₀) := by
@@ -358,9 +386,9 @@ section Real
 
 variable {L : Type*} [LieRing L] [LieAlgebra ℝ L] {θ : L ≃ₗ⁅ℝ⁆ L} {𝔞 : Submodule ℝ L}
 
-/-- **`𝔫` acts nilpotently.** For a Cartan involution `θ` of a real Lie algebra and an abelian
-subspace `𝔞` of `𝔭`, the positive restricted root subalgebra of any `H₀ ∈ 𝔞` acts nilpotently on
-the Lie algebra. -/
+/-- *$`\mathfrak{n}` acts nilpotently.* For a Cartan involution {lean}`θ` of a real Lie algebra and
+an abelian subspace {lean}`𝔞` of $`\mathfrak{p}`, the positive restricted root subalgebra of any
+$`H_0 \in \mathfrak{a}` acts nilpotently on the Lie algebra. -/
 theorem lieModule_isNilpotent_positiveRestrictedRootSubalgebra (hθ : θ.IsCartanInvolution)
     (h𝔞 : 𝔞 ≤ θ.cartanP) (hab : ∀ x ∈ 𝔞, ∀ y ∈ 𝔞, ⁅x, y⁆ = 0) (H₀ : 𝔞) :
     LieModule.IsNilpotent (𝔞.positiveRestrictedRootSubalgebra H₀) L :=
@@ -375,9 +403,9 @@ section LinearOrderedField
 variable {K L : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [LieRing L]
   [LieAlgebra K L] {θ : L ≃ₗ⁅K⁆ L} {𝔞 : Submodule K L}
 
-/-- **`𝔫` is a nilpotent Lie algebra.** For a Cartan involution `θ` of a Lie algebra over a
-linearly ordered field and any subspace `𝔞`, the positive restricted root subalgebra of any
-`H₀ ∈ 𝔞` is nilpotent. -/
+/-- *$`\mathfrak{n}` is a nilpotent Lie algebra.* For a Cartan involution {lean}`θ` of a Lie algebra
+over a linearly ordered field and any subspace {lean}`𝔞`, the positive restricted root subalgebra of
+any $`H_0 \in \mathfrak{a}` is nilpotent. -/
 theorem lieRing_isNilpotent_positiveRestrictedRootSubalgebra (hθ : θ.IsCartanInvolution)
     (H₀ : 𝔞) : LieRing.IsNilpotent (𝔞.positiveRestrictedRootSubalgebra H₀) :=
   have := hθ.finiteDimensional

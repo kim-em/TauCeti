@@ -10,34 +10,39 @@ public import Mathlib.RingTheory.Bialgebra.TensorProduct
 public import Mathlib.RingTheory.TensorProduct.Finite
 public import TauCeti.Algebra.HopfAlgebra.FiniteDual.Functoriality
 public import TauCeti.Algebra.HopfAlgebra.FiniteDual.BaseChange.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the finite dual
 
-The finite dual of a finite projective bialgebra commutes with extension of scalars. More
-precisely, for a map of commutative semirings `k → K` and a finite projective `k`-bialgebra `H`,
-there is a canonical `K`-bialgebra equivalence
+The finite dual of a finite projective bialgebra commutes with extension of scalars. More precisely,
+for a map of commutative semirings $`k \to K` and a finite projective $`k`-bialgebra $`H`, there is
+a canonical $`K`-bialgebra equivalence
 
-```text
+```
 K ⊗[k] ConvolutionDual k H ≃ₐc[K] ConvolutionDual K (K ⊗[k] H).
 ```
 
-On pure tensors this sends `a ⊗ φ` to the functional taking `b ⊗ x` to
-`a * b * algebraMap k K (φ x)`. This is the affine algebraic base-change square needed to
-transport Cartier duality for finite locally free commutative group schemes over a general base.
+On pure tensors this sends $`a \otimes \varphi` to the functional taking $`b \otimes x` to
+$`a \cdot b \cdot \operatorname{algebraMap}_{k,K}(\varphi(x))`. This is the affine algebraic
+base-change square needed to transport Cartier duality for finite locally free commutative group
+schemes over a general base.
 
 ## Main declarations
 
-* `TauCeti.ConvolutionDual.baseChangeBialgEquiv`: finite dualization commutes with extension of
-  scalars.
-* `TauCeti.ConvolutionDual.baseChangeBialgEquiv_tmul_apply_tmul`: the equivalence's value on pure
-  tensors.
-* `TauCeti.ConvolutionDual.baseChangeBialgEquiv_naturality`: compatibility with finite-dual maps.
+* {forward}`TauCeti.ConvolutionDual.baseChangeBialgEquiv`: finite dualization commutes with
+  extension of scalars.
+* {forward}`TauCeti.ConvolutionDual.baseChangeBialgEquiv_tmul_apply_tmul`: the equivalence's value
+  on pure tensors.
+* {forward}`TauCeti.ConvolutionDual.baseChangeBialgEquiv_naturality`: compatibility with finite-dual
+  maps.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapter 2.
-* J. S. Milne, *Algebraic Groups* (2017), Section 11.c, with Aside 11.17 for a base ring.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapter 2.
+* J. S. Milne, _Algebraic Groups_ (2017), Section 11.c, with Aside 11.17 for a base ring.
 -/
 
 public section

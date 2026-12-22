@@ -10,72 +10,79 @@ public import TauCeti.Algebra.Homology.ReidemeisterTorsion.Basic
 import Mathlib.Algebra.FiniteSupport.Basic
 import TauCeti.Algebra.BigOperators.Finprod
 import TauCeti.Algebra.Homology.ModuleCat.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The torsion of a based chain complex with based homology
 
-Let `C` be a `ℤ`-graded chain complex of vector spaces over a field `F`, with an ordered basis
-`c i` of each `C.X i` and an ordered basis `h i` of each homology group `Hᵢ(C)`. Write
-`Bⱼ ⊆ Zⱼ ⊆ Cⱼ` for the boundaries and the cycles. The sequences
+Let $`C` be a $`\mathbb{Z}`-graded chain complex of vector spaces over a field $`F`, with an ordered
+basis $`c_i` of each $`C_i` and an ordered basis $`h_i` of each homology group $`H_i(C)`. Write
+$`B_j \subseteq Z_j \subseteq C_j` for the boundaries and the cycles. The sequences
 
-`0 → Bⱼ₊₁ → Zⱼ₊₁ → Hⱼ₊₁ → 0` and `0 → Zⱼ₊₁ → Cⱼ₊₁ → Bⱼ → 0`
+$`0 \to B_{j+1} \to Z_{j+1} \to H_{j+1} \to 0` and $`0 \to Z_{j+1} \to C_{j+1} \to B_j \to 0`
 
-are short exact for every complex, so a basis `bⱼ₊₁` of `Bⱼ₊₁` and cycles `zⱼ₊₁` representing the
-basis `hⱼ₊₁` of `Hⱼ₊₁` give an ordered basis `(bⱼ₊₁, zⱼ₊₁)` of `Zⱼ₊₁`
-(`HomologicalComplex.kerBasisOfHomology`, from `TauCeti.Algebra.Homology.ModuleCat.Basis`), and
-together with lifts `sⱼ` through `d` of a basis `bⱼ` of `Bⱼ` they give an ordered basis
-`(bⱼ₊₁, zⱼ₊₁, sⱼ)` of `Cⱼ₊₁`. Its determinant with respect to `cⱼ₊₁` is the *bracket*
-`[bⱼ₊₁ zⱼ₊₁ sⱼ / cⱼ₊₁]` (`HomologicalComplex.torsionBracketWithHomology`), and the torsion of `C`
-with respect to the bases `c` and `h` is the alternating product
+are short exact for every complex, so a basis $`b_{j+1}` of $`B_{j+1}` and cycles $`z_{j+1}`
+representing the basis $`h_{j+1}` of $`H_{j+1}` give an ordered basis $`(b_{j+1}, z_{j+1})` of
+$`Z_{j+1}` ({name}`HomologicalComplex.kerBasisOfHomology`, from
+{module}`TauCeti.Algebra.Homology.ModuleCat.Basis`), and together with lifts $`s_j` through $`d` of
+a basis $`b_j` of $`B_j` they give an ordered basis $`(b_{j+1}, z_{j+1}, s_j)` of $`C_{j+1}`. Its
+determinant with respect to $`c_{j+1}` is the _bracket_ $`[b_{j+1} z_{j+1} s_j / c_{j+1}]`
+({forward}`HomologicalComplex.torsionBracketWithHomology`), and the torsion of $`C` with respect to
+the bases $`c` and $`h` is the alternating product
 
-`τ(C, c, h) = ∏ⱼ [bⱼ₊₁ zⱼ₊₁ sⱼ / cⱼ₊₁] ^ ((-1) ^ j)`
+$`\tau(C, c, h) = \prod_j [b_{j+1} z_{j+1} s_j / c_{j+1}]^{(-1)^j}`
 
-(`HomologicalComplex.reidemeisterTorsionWithHomology`), defined to be `0` when the complex is
-unbounded. The bracket in degree `i` carries the exponent `(-1) ^ (i + 1)`, as for the torsion
-`HomologicalComplex.reidemeisterTorsion` of an acyclic complex.
+({forward}`HomologicalComplex.reidemeisterTorsionWithHomology`), defined to be $`0` when the complex
+is unbounded. The bracket in degree $`i` carries the exponent $`(-1)^{i + 1}`, as for the torsion
+{name}`HomologicalComplex.reidemeisterTorsion` of an acyclic complex.
 
-Unlike the torsion of an acyclic complex, `τ(C, c, h)` is nonzero for every bounded complex
-(`HomologicalComplex.reidemeisterTorsionWithHomology_ne_zero`), so it retains information about
-complexes that are not acyclic: it compares the volume given by the chain bases with the
+Unlike the torsion of an acyclic complex, $`\tau(C, c, h)` is nonzero for every bounded complex
+({forward}`HomologicalComplex.reidemeisterTorsionWithHomology_ne_zero`), so it retains information
+about complexes that are not acyclic: it compares the volume given by the chain bases with the
 alternating volume given by the homology bases. For a bounded complex it does not depend on the
 boundary bases, the lifts, or the cycles chosen to represent the homology bases
-(`HomologicalComplex.reidemeisterTorsionWithHomology_eq_finprod`); for an acyclic complex it is
-the torsion `HomologicalComplex.reidemeisterTorsion`
-(`HomologicalComplex.reidemeisterTorsionWithHomology_eq_reidemeisterTorsion`).
+({forward}`HomologicalComplex.reidemeisterTorsionWithHomology_eq_finprod`); for an acyclic complex
+it is the torsion {name}`HomologicalComplex.reidemeisterTorsion`
+({forward}`HomologicalComplex.reidemeisterTorsionWithHomology_eq_reidemeisterTorsion`).
 
-Replacing the chain bases `c i` by `c' i` multiplies `τ(C, c, h)` by `∏ᵢ [c'ᵢ / cᵢ] ^ ((-1) ^ i)`
-(`HomologicalComplex.reidemeisterTorsionWithHomology_eq_mul_finprod_det`), and replacing the
-homology bases `h i` by `h' i` multiplies it by `∏ᵢ [h'ᵢ / hᵢ] ^ ((-1) ^ (i + 1))`
-(`HomologicalComplex.reidemeisterTorsionWithHomology_eq_mul_finprod_det_homology`), where `[x / y]`
-denotes the determinant of the basis `x` with respect to the basis `y`.
+Replacing the chain bases $`c_i` by $`c'_i` multiplies $`\tau(C, c, h)` by
+$`\prod_i [c'_i / c_i]^{(-1)^i}`
+({forward}`HomologicalComplex.reidemeisterTorsionWithHomology_eq_mul_finprod_det`), and replacing
+the homology bases $`h_i` by $`h'_i` multiplies it by $`\prod_i [h'_i / h_i]^{(-1)^{i+1}}`
+({forward}`HomologicalComplex.reidemeisterTorsionWithHomology_eq_mul_finprod_det_homology`), where
+$`[x / y]` denotes the determinant of the basis $`x` with respect to the basis $`y`.
 
-The bracket is defined for complexes of any shape, in a degree `j` between a previous degree `i`
-and a next degree `k`, so that it also gives the torsion with based homology of a two-periodic
-complex, `HomologicalComplex.parityTorsionWithHomology` in
-`TauCeti.Algebra.Homology.ReidemeisterTorsion.Periodic.Homology`.
+The bracket is defined for complexes of any shape, in a degree $`j` between a previous degree $`i`
+and a next degree $`k`, so that it also gives the torsion with based homology of a two-periodic
+complex,
+{name (scope := "TauCeti.Algebra.Homology.ReidemeisterTorsion.Periodic.Homology")}`HomologicalComplex.parityTorsionWithHomology`
+in {module -checked}`TauCeti.Algebra.Homology.ReidemeisterTorsion.Periodic.Homology`.
 
 ## Main declarations
 
-* `HomologicalComplex.torsionBracketWithHomology`: the bracket `[b z s / cⱼ]` of a degree `j`.
-* `HomologicalComplex.torsionBracketWithHomology_eq_det_append`: the bracket is the determinant of
-  the boundary basis followed by the homology representatives and the lifts.
-* `HomologicalComplex.torsionBracketWithHomology_eq_mul`: the change of a bracket under a change
-  of the boundary bases, the homology basis, the representatives and the lifts.
-* `HomologicalComplex.reidemeisterTorsionWithHomology`: the torsion `τ(C, c, h)`.
-* `HomologicalComplex.reidemeisterTorsionWithHomology_eq_finprod`: for a bounded complex, the
-  torsion is the alternating product of the brackets for any choices.
-* `HomologicalComplex.reidemeisterTorsionWithHomology_ne_zero`: the torsion of a bounded complex is
-  nonzero.
-* `HomologicalComplex.reidemeisterTorsionWithHomology_eq_reidemeisterTorsion`: for an acyclic
-  complex it is the torsion of the based acyclic complex.
-* `HomologicalComplex.reidemeisterTorsionWithHomology_eq_mul_finprod_det` and
-  `HomologicalComplex.reidemeisterTorsionWithHomology_eq_mul_finprod_det_homology`: the change of
-  the torsion under a change of the chain bases and of the homology bases.
+* {forward}`HomologicalComplex.torsionBracketWithHomology`: the bracket $`[b z s / c_j]` of a degree
+  $`j`.
+* {forward}`HomologicalComplex.torsionBracketWithHomology_eq_det_append`: the bracket is the
+  determinant of the boundary basis followed by the homology representatives and the lifts.
+* {forward}`HomologicalComplex.torsionBracketWithHomology_eq_mul`: the change of a bracket under a
+  change of the boundary bases, the homology basis, the representatives and the lifts.
+* {forward}`HomologicalComplex.reidemeisterTorsionWithHomology`: the torsion $`\tau(C, c, h)`.
+* {forward}`HomologicalComplex.reidemeisterTorsionWithHomology_eq_finprod`: for a bounded complex,
+  the torsion is the alternating product of the brackets for any choices.
+* {forward}`HomologicalComplex.reidemeisterTorsionWithHomology_ne_zero`: the torsion of a bounded
+  complex is nonzero.
+* {forward}`HomologicalComplex.reidemeisterTorsionWithHomology_eq_reidemeisterTorsion`: for an
+  acyclic complex it is the torsion of the based acyclic complex.
+* {forward}`HomologicalComplex.reidemeisterTorsionWithHomology_eq_mul_finprod_det` and
+  {forward}`HomologicalComplex.reidemeisterTorsionWithHomology_eq_mul_finprod_det_homology`: the
+  change of the torsion under a change of the chain bases and of the homology bases.
 
 ## References
 
-* J. Milnor, *Whitehead torsion*, Bull. Amer. Math. Soc. 72 (1966), §3.
-* V. Turaev, *Introduction to combinatorial torsions*, Birkhäuser 2001, §1.
+* J. Milnor, _Whitehead torsion_, Bull. Amer. Math. Soc. 72 (1966), §3.
+* V. Turaev, _Introduction to combinatorial torsions_, Birkhäuser 2001, §1.
 -/
 
 public section
@@ -99,9 +106,9 @@ variable {ι : Type*} {cs : ComplexShape ι} {C : HomologicalComplex (ModuleCat 
   (b₀ : Basis (Fin q) F (LinearMap.range (C.d j k).hom))
   (s : Fin q → C.X j) (hs : ∀ l, (C.d j k).hom (s l) = b₀ l)
 
-/-- The basis `(b₁, y, s)` of `Cⱼ` made of a basis `b₁` of the boundaries `Bⱼ`, cycles `y`
-representing a basis `h` of the homology `Hⱼ`, and lifts `s` of a basis `b₀` of the image of the
-differential to the next degree `k`. -/
+/-- The basis $`(b_1, y, s)` of $`C_j` made of a basis {lean}`b₁` of the boundaries $`B_j`, cycles
+{lean}`y` representing a basis {lean}`h` of the homology $`H_j`, and lifts {lean}`s` of a basis
+{lean}`b₀` of the image of the differential to the next degree {lean}`k`. -/
 private def bracketBasis : Basis ((Fin p ⊕ Fin m) ⊕ Fin q) F (C.X j) :=
   -- The sequence `Zⱼ → Cⱼ → Bₖ` is exact.
   Basis.ofExactLift (Submodule.injective_subtype _)
@@ -109,28 +116,31 @@ private def bracketBasis : Basis ((Fin p ⊕ Fin m) ⊕ Fin q) F (C.X j) :=
     (kerBasisOfHomology hi hk b₁ h y hy) b₀ s fun l ↦ Subtype.ext (hs l)
 
 include c hi hk b₁ h y hy b₀ s hs in
-/-- The dimension `n j` of `Cⱼ` is the sum of the dimensions `p`, `m` and `q` of the boundaries
-`Bⱼ`, the homology `Hⱼ` and the image of the differential to the next degree `k`. -/
+/-- The dimension {lean}`n j` of $`C_j` is the sum of the dimensions {lean}`p`, {lean}`m` and
+{lean}`q` of the boundaries $`B_j`, the homology $`H_j` and the image of the differential to the
+next degree {lean}`k`. -/
 theorem eq_add_add_of_homology : n j = p + m + q := by
   simpa using Fintype.card_congr ((c j).indexEquiv (bracketBasis hi hk b₁ h y hy b₀ s hs))
 
-/-- The reindexing of `Fin (p + m + q)` by `(Fin p ⊕ Fin m) ⊕ Fin q`, in increasing order. -/
+/-- The reindexing of {lean}`Fin (p + m + q)` by {lean}`(Fin p ⊕ Fin m) ⊕ Fin q`, in increasing
+order. -/
 private def finSumSumEquiv (hn : n j = p + m + q) : Fin (n j) ≃ (Fin p ⊕ Fin m) ⊕ Fin q :=
   (finCongr hn).trans (finSumFinEquiv.symm.trans (Equiv.sumCongr finSumFinEquiv.symm (.refl _)))
 
-/-- The bracket `[b₁ y s / cⱼ]`: the determinant, with respect to the basis `c j` of `Cⱼ`, of the
-family made of a basis `b₁` of the boundaries `Bⱼ ⊆ Cⱼ`, the image of the differential from the
-previous degree `i`, followed by cycles `y` representing a basis `h` of the homology `Hⱼ`, followed
-by lifts `s` of a basis `b₀` of the image of the differential from `Cⱼ` to the next degree `k`. For
-a chain complex graded by `ℤ` and `j + 1` in place of `j`, this is the bracket
-`[bⱼ₊₁ zⱼ₊₁ sⱼ / cⱼ₊₁]`. -/
+/-- The bracket $`[b_1 y s / c_j]`: the determinant, with respect to the basis {lean}`c j` of
+$`C_j`, of the family made of a basis {lean}`b₁` of the boundaries $`B_j \subseteq C_j`, the image
+of the differential from the previous degree {lean}`i`, followed by cycles {lean}`y` representing a
+basis {lean}`h` of the homology $`H_j`, followed by lifts {lean}`s` of a basis {lean}`b₀` of the
+image of the differential from $`C_j` to the next degree {lean}`k`. For a chain complex graded by
+$`\mathbb{Z}` and $`j + 1` in place of {lean}`j`, this is the bracket
+$`[b_{j+1} z_{j+1} s_j / c_{j+1}]`. -/
 def torsionBracketWithHomology : F :=
   ((c j).reindex (finSumSumEquiv (eq_add_add_of_homology c hi hk b₁ h y hy b₀ s hs))).det
     (bracketBasis hi hk b₁ h y hy b₀ s hs)
 
-/-- The bracket `[b₁ y s / cⱼ]` is the determinant, with respect to the basis `c j` of `Cⱼ`, of
-the family `(b₁, y, s)` obtained by appending to the basis `b₁` of the boundaries `Bⱼ` the cycles
-`y` representing the homology basis `h` and the lifts `s`. -/
+/-- The bracket $`[b_1 y s / c_j]` is the determinant, with respect to the basis {lean}`c j` of
+$`C_j`, of the family $`(b_1, y, s)` obtained by appending to the basis {lean}`b₁` of the boundaries
+$`B_j` the cycles {lean}`y` representing the homology basis {lean}`h` and the lifts {lean}`s`. -/
 theorem torsionBracketWithHomology_eq_det_append (hn : n j = p + m + q) :
     torsionBracketWithHomology c hi hk b₁ h y hy b₀ s hs =
       (c j).det (Fin.append (Fin.append (fun l ↦ (b₁ l : C.X j))
@@ -167,8 +177,8 @@ theorem torsionBracketWithHomology_eq_mul
   simp only [torsionBracketWithHomology, bracketBasis]
   rw [Basis.det_ofExactLift, kerBasisOfHomology_det_kerBasisOfHomology]
 
-/-- Replacing the basis `c j` of `Cⱼ` by `c' j` multiplies a bracket by the determinant of `c j`
-with respect to `c' j`. -/
+/-- Replacing the basis {lean}`c j` of $`C_j` by {lean}`c' j` multiplies a bracket by the
+determinant of {lean}`c j` with respect to {lean}`c' j`. -/
 theorem torsionBracketWithHomology_eq_det_mul (c' : ∀ i, Basis (Fin (n i)) F (C.X i)) :
     torsionBracketWithHomology c' hi hk b₁ h y hy b₀ s hs =
       (c' j).det (c j) * torsionBracketWithHomology c hi hk b₁ h y hy b₀ s hs := by
@@ -181,15 +191,16 @@ theorem torsionBracketWithHomology_ne_zero :
     torsionBracketWithHomology c hi hk b₁ h y hy b₀ s hs ≠ 0 :=
   (Basis.isUnit_det _ _).ne_zero
 
-/-- The bracket in a degree where the complex vanishes is `1`. -/
+/-- The bracket in a degree where the complex vanishes is $`1`. -/
 @[simp]
 theorem torsionBracketWithHomology_eq_one (hn : n j = 0) :
     torsionBracketWithHomology c hi hk b₁ h y hy b₀ s hs = 1 := by
   have : IsEmpty (Fin (n j)) := by rw [hn]; infer_instance
   simp [torsionBracketWithHomology, Basis.det_reindex]
 
-/-- In a degree `j` where `C` is exact, the homology basis `h` is empty and the bracket
-`[b₁ y s / cⱼ]` is the bracket `[b₁ s / cⱼ]` of `HomologicalComplex.torsionBracket`. -/
+/-- In a degree {lean}`j` where {lean}`C` is exact, the homology basis {lean}`h` is empty and the
+bracket $`[b_1 y s / c_j]` is the bracket $`[b_1 s / c_j]` of
+{name}`HomologicalComplex.torsionBracket`. -/
 theorem torsionBracketWithHomology_eq_torsionBracket (hC : C.ExactAt j) :
     torsionBracketWithHomology c hi hk b₁ h y hy b₀ s hs =
       torsionBracket c hi hk hC b₁ b₀ s hs := by
@@ -212,12 +223,12 @@ section Chosen
 variable {ι : Type*} {cs : ComplexShape ι} (C : HomologicalComplex (ModuleCat F) cs) {m : ι → ℕ}
   (h : ∀ i, Basis (Fin (m i)) F (C.homology i))
 
-/-- Cycles representing the homology basis `h i`, chosen by `Function.surjInv`, used to define the
-torsions with based homology. -/
+/-- Cycles representing the homology basis {lean}`h i`, chosen by {name}`Function.surjInv`, used to
+define the torsions with based homology. -/
 def chosenCycle (i : ι) (k : Fin (m i)) : C.cycles i :=
   Function.surjInv (C.moduleCat_homologyπ_surjective i) (h i k)
 
-/-- The cycles `chosenCycle C h i` represent the homology basis `h i`. -/
+/-- The cycles {lean}`chosenCycle C h i` represent the homology basis {lean}`h i`. -/
 theorem chosenCycle_spec (i : ι) (k : Fin (m i)) :
     C.homologyπ i (chosenCycle C h i k) = h i k :=
   Function.surjInv_eq (C.moduleCat_homologyπ_surjective i) _
@@ -232,12 +243,12 @@ variable (C)
 
 variable {m : ℤ → ℕ} (h : ∀ i, Basis (Fin (m i)) F (C.homology i))
 
-/-- The torsion `τ(C, c, h)` of a chain complex of vector spaces with ordered bases `c i` of each
-`C.X i` and ordered bases `h i` of each homology group `Hᵢ(C)`: the alternating product
-`∏ⱼ [bⱼ₊₁ zⱼ₊₁ sⱼ / cⱼ₊₁] ^ ((-1) ^ j)` of the brackets when `C` is bounded (only finitely many
-`n i` are nonzero), for a choice of bases `bⱼ` of the boundaries, of cycles `zⱼ` representing
-`h j`, and of lifts `sⱼ` of `bⱼ`, and `0` otherwise. The product does not depend on these
-choices (`reidemeisterTorsionWithHomology_eq_finprod`). -/
+/-- The torsion $`\tau(C, c, h)` of a chain complex of vector spaces with ordered bases $`c_i` of
+each $`C_i` and ordered bases $`h_i` of each homology group $`H_i(C)`: the alternating product
+$`\prod_j [b_{j+1} z_{j+1} s_j / c_{j+1}]^{(-1)^j}` of the brackets when {lean}`C` is bounded (only
+finitely many $`n_i` are nonzero), for a choice of bases $`b_j` of the boundaries, of cycles $`z_j`
+representing $`h_j`, and of lifts $`s_j` of $`b_j`, and $`0` otherwise. The product does not depend
+on these choices ({forward}`reidemeisterTorsionWithHomology_eq_finprod`). -/
 def reidemeisterTorsionWithHomology : F := by
   classical
   exact if {i | n i ≠ 0}.Finite then
@@ -248,7 +259,7 @@ def reidemeisterTorsionWithHomology : F := by
       (chosenBoundaryLift_spec C c (j + 1) j) ^ (j.negOnePow : ℤ)
   else 0
 
-/-- The torsion of an unbounded complex, one with infinitely many nonzero `n i`, is `0`. -/
+/-- The torsion of an unbounded complex, one with infinitely many nonzero $`n_i`, is $`0`. -/
 @[simp]
 theorem reidemeisterTorsionWithHomology_of_not_finite (hn : ¬{i | n i ≠ 0}.Finite) :
     C.reidemeisterTorsionWithHomology c h = 0 := by
@@ -295,10 +306,10 @@ private theorem finprod_torsionBracketWithHomology_eq
     (b j) (s j) (hs j), Basis.det_self, mul_one]
 
 include hn in
-/-- For a bounded complex, the torsion `τ(C, c, h)` is the alternating product
-`∏ⱼ [bⱼ₊₁ zⱼ₊₁ sⱼ / cⱼ₊₁] ^ ((-1) ^ j)` of the brackets, for any bases `bⱼ` of the boundaries, any
-cycles `zⱼ` representing the homology bases `h j` and any lifts `sⱼ` of `bⱼ`; the bases `bⱼ` may be
-indexed by any `Fin (r j)`. -/
+/-- For a bounded complex, the torsion $`\tau(C, c, h)` is the alternating product
+$`\prod_j [b_{j+1} z_{j+1} s_j / c_{j+1}]^{(-1)^j}` of the brackets, for any bases $`b_j` of the
+boundaries, any cycles $`z_j` representing the homology bases $`h_j` and any lifts $`s_j` of $`b_j`;
+the bases $`b_j` may be indexed by any $`\operatorname{Fin}(r(j))`. -/
 theorem reidemeisterTorsionWithHomology_eq_finprod {r : ℤ → ℕ}
     (b : ∀ j, Basis (Fin (r j)) F (LinearMap.range (C.d (j + 1) j).hom))
     (y : ∀ i, Fin (m i) → C.cycles i) (hy : ∀ i k, C.homologyπ i (y i k) = h i k)
@@ -316,7 +327,7 @@ theorem reidemeisterTorsionWithHomology_eq_finprod {r : ℤ → ℕ}
   exact finprod_congr fun j ↦ by rw [torsionBracketWithHomology_reindex]
 
 include hn in
-/-- The torsion `τ(C, c, h)` of a bounded complex is nonzero. -/
+/-- The torsion $`\tau(C, c, h)` of a bounded complex is nonzero. -/
 theorem reidemeisterTorsionWithHomology_ne_zero : C.reidemeisterTorsionWithHomology c h ≠ 0 := by
   rw [reidemeisterTorsionWithHomology, ite_eq_left hn]
   exact finprod_ne_zero fun j ↦
@@ -324,8 +335,8 @@ theorem reidemeisterTorsionWithHomology_ne_zero : C.reidemeisterTorsionWithHomol
 
 end Bounded
 
-/-- For an acyclic complex, whose homology bases are necessarily empty, the torsion `τ(C, c, h)` is
-the torsion `HomologicalComplex.reidemeisterTorsion` of the based acyclic complex. -/
+/-- For an acyclic complex, whose homology bases are necessarily empty, the torsion $`\tau(C, c, h)`
+is the torsion {name}`HomologicalComplex.reidemeisterTorsion` of the based acyclic complex. -/
 theorem reidemeisterTorsionWithHomology_eq_reidemeisterTorsion (hC : C.Acyclic) :
     C.reidemeisterTorsionWithHomology c h = C.reidemeisterTorsion c := by
   by_cases hn : {i | n i ≠ 0}.Finite
@@ -342,10 +353,10 @@ theorem reidemeisterTorsionWithHomology_eq_reidemeisterTorsion (hC : C.Acyclic) 
 
 section BasisChange
 
-/-- The basis-change formula for the chain bases: replacing the bases `c i` of `C` by `c' i`
-multiplies the torsion `τ(C, c, h)` by `∏ᵢ [c'ᵢ / cᵢ] ^ ((-1) ^ i)`, where `[c'ᵢ / cᵢ]` is the
-determinant of `c' i` with respect to `c i`. This holds for every complex, both sides being `0`
-when `C` is unbounded. -/
+/-- The basis-change formula for the chain bases: replacing the bases $`c_i` of {lean}`C` by $`c'_i`
+multiplies the torsion $`\tau(C, c, h)` by $`\prod_i [c'_i / c_i]^{(-1)^i}`, where $`[c'_i / c_i]`
+is the determinant of $`c'_i` with respect to $`c_i`. This holds for every complex, both sides being
+$`0` when {lean}`C` is unbounded. -/
 theorem reidemeisterTorsionWithHomology_eq_mul_finprod_det
     (c' : ∀ i, Basis (Fin (n i)) F (C.X i)) :
     C.reidemeisterTorsionWithHomology c' h =
@@ -382,10 +393,11 @@ theorem reidemeisterTorsionWithHomology_eq_mul_finprod_det
   rw [torsionBracketWithHomology_eq_det_mul c (c' := c'), hinv]
   simp [mul_zpow, Int.negOnePow_succ, mul_comm]
 
-/-- The basis-change formula for the homology bases: replacing the bases `h i` of the homology
-groups `Hᵢ(C)` by `h' i` multiplies the torsion `τ(C, c, h)` by `∏ᵢ [h'ᵢ / hᵢ] ^ ((-1) ^ (i + 1))`,
-where `[h'ᵢ / hᵢ]` is the determinant of `h' i` with respect to `h i`. This holds for every
-complex, both sides being `0` when `C` is unbounded. -/
+/-- The basis-change formula for the homology bases: replacing the bases $`h_i` of the homology
+groups $`H_i(C)` by $`h'_i` multiplies the torsion $`\tau(C, c, h)` by
+$`\prod_i [h'_i / h_i]^{(-1)^{i+1}}`, where $`[h'_i / h_i]` is the determinant of $`h'_i` with
+respect to $`h_i`. This holds for every complex, both sides being $`0` when {lean}`C` is unbounded.
+-/
 theorem reidemeisterTorsionWithHomology_eq_mul_finprod_det_homology
     (h' : ∀ i, Basis (Fin (m i)) F (C.homology i)) :
     C.reidemeisterTorsionWithHomology c h' =
@@ -422,7 +434,7 @@ theorem reidemeisterTorsionWithHomology_eq_mul_finprod_det_homology
   simp [Basis.det_self, mul_zpow, Int.negOnePow_succ]
 
 /-- Reindexing the homology bases along equalities of their ranks in each degree preserves the
-torsion `τ(C, c, h)`. -/
+torsion $`\tau(C, c, h)`. -/
 theorem reidemeisterTorsionWithHomology_reindex_homology
     (c : ∀ i, Basis (Fin (n i)) F (C.X i)) (h : ∀ i, Basis (Fin (m i)) F (C.homology i))
     {m' : ℤ → ℕ} (hm : ∀ i, m i = m' i) :

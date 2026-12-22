@@ -7,25 +7,28 @@ module
 
 public import TauCeti.Algebra.Homology.Monoidal.Braiding
 public import TauCeti.CategoryTheory.Monoidal.Rigid.Twisted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Koszul sign of a swapped twisted pairing of cochain complexes
 
-For cochain complexes with the Koszul braiding (`TauCeti.koszulBraidedCategory`), the swap
-`TauCeti.TwistedPairing.swap` of a pairing of `X` and `Y` twisted by `V` interchanges the two
-factors with the Koszul sign. On the summand `X^p ⊗ Y^q` of degree `j = p + q`, the evaluation of
-the swap is `(-1)^(p q)` times the coefficient braiding into `Y^q ⊗ X^p` followed by the
-evaluation of the original pairing (`TauCeti.TwistedPairing.ιTensorObj_swap_evaluation_f`).
-Over symmetric coefficients, when the coevaluation of the original pairing lands in the summand
-`X^p ⊗ Y^q` in degree `j`, the coevaluation of the swap lands in `Y^q ⊗ X^p`, again with the
-coefficient braiding and the sign `(-1)^(p q)`
-(`TauCeti.TwistedPairing.swap_coevaluation_f_of_coevaluation_f_eq`).
+For cochain complexes with the Koszul braiding ({name}`TauCeti.koszulBraidedCategory`), the swap
+{name}`TauCeti.TwistedPairing.swap` of a pairing of $`X` and $`Y` twisted by $`V` interchanges the
+two factors with the Koszul sign. On the summand $`X^p \otimes Y^q` of degree $`j = p + q`, the
+evaluation of the swap is $`(-1)^{p q}` times the coefficient braiding into $`Y^q \otimes X^p`
+followed by the evaluation of the original pairing
+({forward}`TauCeti.TwistedPairing.ιTensorObj_swap_evaluation_f`). Over symmetric coefficients, when
+the coevaluation of the original pairing lands in the summand $`X^p \otimes Y^q` in degree $`j`, the
+coevaluation of the swap lands in $`Y^q \otimes X^p`, again with the coefficient braiding and the
+sign $`(-1)^{p q}` ({forward}`TauCeti.TwistedPairing.swap_coevaluation_f_of_coevaluation_f_eq`).
 
 ## Main results
 
-* `TauCeti.TwistedPairing.ιTensorObj_swap_evaluation_f`: the Koszul sign of the evaluation of a
-  swapped twisted pairing.
-* `TauCeti.TwistedPairing.swap_coevaluation_f_of_coevaluation_f_eq`: the Koszul sign of the
+* {forward}`TauCeti.TwistedPairing.ιTensorObj_swap_evaluation_f`: the Koszul sign of the evaluation
+  of a swapped twisted pairing.
+* {forward}`TauCeti.TwistedPairing.swap_coevaluation_f_of_coevaluation_f_eq`: the Koszul sign of the
   coevaluation of a swapped twisted pairing.
 -/
 
@@ -50,9 +53,9 @@ section Braided
 
 variable [BraidedCategory C] {X Y V : CochainComplex C ℤ} (P : TwistedPairing X Y V)
 
-/-- **The Koszul sign of a swapped evaluation.** On the summand `X^p ⊗ Y^q` of degree `j = p + q`,
-the evaluation of the swap of `P` is `(-1)^(p q)` times the coefficient braiding into
-`Y^q ⊗ X^p` followed by the evaluation of `P`. -/
+/-- *The Koszul sign of a swapped evaluation.* On the summand $`X^p \otimes Y^q` of degree
+$`j = p + q`, the evaluation of the swap of {lean}`P` is $`(-1)^{p q}` times the coefficient
+braiding into $`Y^q \otimes X^p` followed by the evaluation of {lean}`P`. -/
 @[reassoc]
 theorem ιTensorObj_swap_evaluation_f (p q j : ℤ) (h : p + q = j) :
     HomologicalComplex.ιTensorObj X Y p q j h ≫ P.swap.evaluation.f j =
@@ -68,10 +71,11 @@ section Symmetric
 
 variable [SymmetricCategory C] {X Y V : CochainComplex C ℤ} (P : TwistedPairing X Y V)
 
-/-- **The Koszul sign of a swapped coevaluation.** Over symmetric coefficients, if the
-coevaluation of `P` in degree `j` is `g` followed by the inclusion of the summand `X^p ⊗ Y^q`, then
-the coevaluation of the swap of `P` in degree `j` is `(-1)^(p q)` times `g` followed by the
-coefficient braiding and the inclusion of the summand `Y^q ⊗ X^p`. -/
+/-- *The Koszul sign of a swapped coevaluation.* Over symmetric coefficients, if the coevaluation of
+{lean}`P` in degree {lean}`j` is {lean}`g` followed by the inclusion of the summand
+$`X^p \otimes Y^q`, then the coevaluation of the swap of {lean}`P` in degree {lean}`j` is
+$`(-1)^{p q}` times {lean}`g` followed by the coefficient braiding and the inclusion of the summand
+$`Y^q \otimes X^p`. -/
 theorem swap_coevaluation_f_of_coevaluation_f_eq (p q j : ℤ) (h : p + q = j)
     (g : V.X j ⟶ X.X p ⊗ Y.X q)
     (hg : P.coevaluation.f j = g ≫ HomologicalComplex.ιTensorObj X Y p q j h) :

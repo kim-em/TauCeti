@@ -6,48 +6,52 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.Periodic.Compression.Component
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The orbit functor `K^b(C)/[n] ⥤ K_n(C)` is fully faithful
+# The orbit functor $`K^b(C)/[n] \to K_n(C)` is fully faithful
 
-Let `C` be a preadditive category with finite coproducts and let `n` be positive. Compression
-`K^b(C) ⥤ K_n(C)` descends to the orbit functor
-`TauCeti.PeriodicComplex.orbitCompressionFunctor n : K^b(C)/[n] ⥤ K_n(C)`, which sends a
-homogeneous piece `f : X ⟶ Y⟦n * j⟧` of an orbit morphism to the compression of `f` followed by
-the `j`-th power of the periodicity isomorphism. This file proves that the orbit functor is fully
-faithful:
+Let $`C` be a preadditive category with finite coproducts and let $`n` be positive. Compression
+$`K^b(C) \to K_n(C)` descends to the orbit functor
+{name}`TauCeti.PeriodicComplex.orbitCompressionFunctor` $`n : K^b(C)/[n] \to K_n(C)`, which sends a
+homogeneous piece $`f : X \to Y[n \cdot j]` of an orbit morphism to the compression of $`f` followed
+by the $`j`-th power of the periodicity isomorphism. This file proves that the orbit functor is
+fully faithful:
 
-`⨁_{j : ℤ} Hom_{K^b(C)}(X, Y⟦n * j⟧) ≅ Hom_{K_n(C)}(Δₙ X, Δₙ Y)`.
+$`\bigoplus_{j \in \mathbb{Z}} \operatorname{Hom}_{K^b(C)}(X, Y[n \cdot j]) \cong \operatorname{Hom}_{K_n(C)}(\Delta_n X, \Delta_n Y)`.
 
-The `j`-th power of the periodicity isomorphism is, up to a sign, the periodicity isomorphism for
-the shift by `n * j` (`TauCeti.PeriodicComplex.exists_periodicityZPow_hom_app_eq`), because the
-periodicity isomorphisms compose up to the signs
-`TauCeti.PeriodicComplex.homotopyCompressionFunctorPeriodicityIso_shiftComp_hom_app`. Hence the
-image of an orbit morphism is represented by the sum of the compressions of its homogeneous pieces,
-transported along the periodicity isomorphisms. Faithfulness follows by extracting the components
-of degree `n * j` (`TauCeti.PeriodicComplex.compressionComponent`), which is compatible with
-homotopies, and fullness from the decomposition of every morphism between compressions of bounded
-complexes into its finitely many components. The hypothesis that `n` is nonzero is needed: for
-`n = 0` an orbit hom group is a direct sum of infinitely many copies of a hom group of `K^b(C)`,
-all sent to the same hom group of `K_0(C)`.
+The $`j`-th power of the periodicity isomorphism is, up to a sign, the periodicity isomorphism for
+the shift by $`n \cdot j` ({forward}`TauCeti.PeriodicComplex.exists_periodicityZPow_hom_app_eq`),
+because the periodicity isomorphisms compose up to the signs
+{name}`TauCeti.PeriodicComplex.homotopyCompressionFunctorPeriodicityIso_shiftComp_hom_app`. Hence
+the image of an orbit morphism is represented by the sum of the compressions of its homogeneous
+pieces, transported along the periodicity isomorphisms. Faithfulness follows by extracting the
+components of degree $`n \cdot j` ({name}`TauCeti.PeriodicComplex.compressionComponent`), which is
+compatible with homotopies, and fullness from the decomposition of every morphism between
+compressions of bounded complexes into its finitely many components. The hypothesis that $`n` is
+nonzero is needed: for $`n = 0` an orbit hom group is a direct sum of infinitely many copies of a
+hom group of $`K^b(C)`, all sent to the same hom group of $`K_0(C)`.
 
 For finitely generated modules over a finite-dimensional algebra of finite global dimension,
 bounded complexes of projectives model the bounded derived category and periodic complexes of
 projectives model the periodic derived category. This computation then underlies the full
-faithfulness of the derived orbit functor `D^b(C)/[n] ⥤ D_n(C)` (Stai, Lemma 3.12).
+faithfulness of the derived orbit functor $`D^b(C)/[n] \to D_n(C)` (Stai, Lemma 3.12).
 
 ## Main results
 
-* `TauCeti.PeriodicComplex.exists_periodicityZPow_hom_app_eq`: the powers of the periodicity
-  isomorphism are the periodicity isomorphisms for the multiples of `n`, up to signs.
-* `TauCeti.PeriodicComplex.faithful_orbitCompressionFunctor`: the orbit functor is faithful.
-* `TauCeti.PeriodicComplex.full_orbitCompressionFunctor`: the orbit functor is full.
+* {forward}`TauCeti.PeriodicComplex.exists_periodicityZPow_hom_app_eq`: the powers of the
+  periodicity isomorphism are the periodicity isomorphisms for the multiples of $`n`, up to signs.
+* {forward}`TauCeti.PeriodicComplex.faithful_orbitCompressionFunctor`: the orbit functor is
+  faithful.
+* {forward}`TauCeti.PeriodicComplex.full_orbitCompressionFunctor`: the orbit functor is full.
 
 ## References
 
-* T. Stai, *The triangulated hull of periodic complexes*, Mathematical Research Letters **25**
+* T. Stai, _The triangulated hull of periodic complexes_, Mathematical Research Letters *25*
   (2018), 199–236, Section 3.3 and Lemma 3.12.
-* B. Keller, *On triangulated orbit categories*, Documenta Mathematica **10** (2005),
+* B. Keller, _On triangulated orbit categories_, Documenta Mathematica *10* (2005),
   551–581, Section 1.
 -/
 
@@ -63,8 +67,9 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasFiniteCoproducts C] (
 
 open HomotopyCategory.Bounded (quotient quotient_obj_surjective)
 
-/-- The `j`-th power of the periodicity isomorphism of `K^b(C) ⥤ K_n(C)` for the shift by `n` is,
-up to a sign independent of the object, the periodicity isomorphism for the shift by `n * j`. -/
+/-- The {lean}`j`-th power of the periodicity isomorphism of $`K^b(C) \to K_n(C)` for the shift by
+{lean}`n` is, up to a sign independent of the object, the periodicity isomorphism for the shift by
+$`n \cdot j`. -/
 lemma exists_periodicityZPow_hom_app_eq (j : ℤ) :
     ∃ ε : ℤˣ, ∀ X : HomotopyCategory.Bounded C,
       ((homotopyCompressionFunctorPeriodicityIso n n (by simp)).periodicityZPow j).hom.app X =
@@ -117,11 +122,11 @@ lemma exists_periodicityZPow_hom_app_eq (j : ℤ) :
       Linear.units_smul_comp]
 
 variable {n} in
-/-- If the `j`-th power of the periodicity isomorphism is `ε` times the periodicity isomorphism for
-the shift by `n * j`, the orbit functor sends the homogeneous piece of degree `j` given by a map
-`f : K ⟶ L⟦n * j⟧` of bounded complexes to `ε` times the class of the compression of `f` followed
-by the periodicity isomorphism, up to the identifications of the descended compression on classes
-of bounded complexes. -/
+/-- If the {lean}`j`-th power of the periodicity isomorphism is {lean}`ε` times the periodicity
+isomorphism for the shift by $`n \cdot j`, the orbit functor sends the homogeneous piece of degree
+{lean}`j` given by a map {lean}`f : K ⟶ L⟦n * j⟧` of bounded complexes to {lean}`ε` times the class
+of the compression of {lean}`f` followed by the periodicity isomorphism, up to the identifications
+of the descended compression on classes of bounded complexes. -/
 private lemma orbitCompressionFunctor_map_homOf {K L : CochainComplex.Bounded C} {j : ℤ}
     {ε : ℤˣ} (hε : ∀ X : HomotopyCategory.Bounded C,
       ((homotopyCompressionFunctorPeriodicityIso n n (by simp)).periodicityZPow j).hom.app X =
@@ -143,9 +148,9 @@ private lemma orbitCompressionFunctor_map_homOf {K L : CochainComplex.Bounded C}
 
 variable {n} in
 /-- The orbit functor sends a finite sum of homogeneous pieces given by maps
-`f j : K ⟶ L⟦n * j⟧` of bounded complexes to the class of the signed sum of their compressions,
-each followed by the periodicity isomorphism, up to the identifications of the descended
-compression on classes of bounded complexes. -/
+$`f(j) : K \to L[n \cdot j]` of bounded complexes to the class of the signed sum of their
+compressions, each followed by the periodicity isomorphism, up to the identifications of the
+descended compression on classes of bounded complexes. -/
 private lemma orbitCompressionFunctor_map_sum_homOf {K L : CochainComplex.Bounded C}
     (S : Finset ℤ) {ε : ℤ → ℤˣ} (hε : ∀ (j : ℤ) (X : HomotopyCategory.Bounded C),
       ((homotopyCompressionFunctorPeriodicityIso n n (by simp)).periodicityZPow j).hom.app X =
@@ -165,9 +170,10 @@ private lemma orbitCompressionFunctor_map_sum_homOf {K L : CochainComplex.Bounde
   simp [Functor.map_units_smul]
 
 variable {n} in
-/-- If the class of a finite signed sum of the compressions of maps `f j : K ⟶ L⟦n * j⟧` of bounded
-complexes, each followed by the periodicity isomorphism, vanishes, then every `f j` vanishes in the
-bounded homotopy category: its class is the component of degree `n * j` of that sum. -/
+/-- If the class of a finite signed sum of the compressions of maps {lean}`f j : K ⟶ L⟦n * j⟧` of
+bounded complexes, each followed by the periodicity isomorphism, vanishes, then every {lean}`f j`
+vanishes in the bounded homotopy category: its class is the component of degree $`n \cdot j` of that
+sum. -/
 private lemma quotient_map_eq_zero_of_quotient_map_sum_eq_zero [NeZero n]
     {K L : CochainComplex.Bounded C} (S : Finset ℤ) (ε : ℤ → ℤˣ)
     (f : ∀ j : ℤ, K ⟶ L⟦(n : ℤ) * j⟧)
@@ -190,7 +196,7 @@ private lemma quotient_map_eq_zero_of_quotient_map_sum_eq_zero [NeZero n]
       compressionComponent_compressionMap_comp_compressionPeriodicityIso_hom_of_ne _ _
         (by simpa [NeZero.ne n] using hlj.symm), smul_zero]
 
-/-- For positive `n`, the orbit functor `K^b(C)/[n] ⥤ K_n(C)` is faithful. -/
+/-- For positive {lean}`n`, the orbit functor $`K^b(C)/[n] \to K_n(C)` is faithful. -/
 instance faithful_orbitCompressionFunctor [NeZero n] :
     (orbitCompressionFunctor (C := C) n).Faithful where
   map_injective {X Y} x y hxy := by
@@ -244,7 +250,7 @@ instance faithful_orbitCompressionFunctor [NeZero n] :
         hj, Limits.zero_comp, DFinsupp.zero_apply]
     · exact DFinsupp.notMem_support_iff.mp hj
 
-/-- For positive `n`, the orbit functor `K^b(C)/[n] ⥤ K_n(C)` is full. -/
+/-- For positive {lean}`n`, the orbit functor $`K^b(C)/[n] \to K_n(C)` is full. -/
 instance full_orbitCompressionFunctor [NeZero n] :
     (orbitCompressionFunctor (C := C) n).Full where
   map_surjective {X Y} φ := by

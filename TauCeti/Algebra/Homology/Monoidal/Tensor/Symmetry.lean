@@ -10,57 +10,65 @@ public import Mathlib.Algebra.Homology.Monoidal
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 public import Mathlib.CategoryTheory.Monoidal.Preadditive
 public import TauCeti.Algebra.Homology.Monoidal.Summand
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The signed interchange of tensor products of homological complexes
 
-Let `c` be a complex shape with tensor signs, so that homological complexes of shape `c` in a
-monoidal preadditive category `C` have totalized tensor products `K ⊗ L`, and suppose the signs
-come with a `TotalComplexShapeSymmetry c c c`: units `σ p q` relating the Leibniz signs of
-`K ⊗ L` and `L ⊗ K`. If `C` is braided, the tensor products `K ⊗ L` and `L ⊗ K` are isomorphic
-through the map `HomologicalComplex.tensorBraiding K L`, which on the summand `K_p ⊗ L_q` is the
-braiding of `C` multiplied by `σ p q`
-(`HomologicalComplex.ιTensorObj_tensorBraiding_hom_f`). For cochain complexes indexed by `ℤ` the
-unit `σ p q` is the Koszul sign `(-1)^(p q)`, and so it is for chain complexes indexed by `ℤ`
-(`ComplexShape.σ_down_ℤ`); for modules the interchange is `x ⊗ y ↦ (-1)^(|x| |y|) y ⊗ x`.
+Let $`c` be a complex shape with tensor signs, so that homological complexes of shape $`c` in a
+monoidal preadditive category $`C` have totalized tensor products $`K \otimes L`, and suppose the
+signs come with a {name}`TotalComplexShapeSymmetry` for the shapes $`c`, $`c`, $`c`: units
+$`\sigma p q` relating the Leibniz signs of $`K \otimes L` and $`L \otimes K`. If $`C` is braided,
+the tensor products $`K \otimes L` and $`L \otimes K` are isomorphic through the map
+{forward}`HomologicalComplex.tensorBraiding` of $`K` and $`L`, which on the summand
+$`K_p \otimes L_q` is the braiding of $`C` multiplied by $`\sigma p q`
+({forward}`HomologicalComplex.ιTensorObj_tensorBraiding_hom_f`). For cochain complexes indexed by
+$`\mathbb{Z}` the unit $`\sigma p q` is the Koszul sign $`(-1)^{p q}`, and so it is for chain
+complexes indexed by $`\mathbb{Z}`
+({name (scope := "TauCeti.Algebra.Homology.ComplexShape.Signs")}`ComplexShape.σ_down_ℤ`); for
+modules the interchange is $`x \otimes y \mapsto (-1)^{|x| |y|} y \otimes x`.
 
 The interchange is built from Mathlib's identification
-`HomologicalComplex.mapBifunctorFlipIso` of the total complex of a bifunctor with that of its
+{name}`HomologicalComplex.mapBifunctorFlipIso` of the total complex of a bifunctor with that of its
 flip, which carries the signs, followed by the map of total complexes induced by the braiding of
-`C`, which carries no sign. It requires only the tensor products of the two complexes, not a
+$`C`, which carries no sign. It requires only the tensor products of the two complexes, not a
 monoidal structure on the whole category of complexes. The interchange and its inverse are natural
-(`HomologicalComplex.tensorBraiding_hom_naturality`,
-`HomologicalComplex.tensorBraiding_inv_naturality`), and when `C` is symmetric and the signs are
-symmetric (`TotalComplexShapeSymmetrySymmetry`) interchanging twice is the identity
-(`HomologicalComplex.tensorBraiding_hom_comp_tensorBraiding_hom`).
+({forward}`HomologicalComplex.tensorBraiding_hom_naturality`,
+{forward}`HomologicalComplex.tensorBraiding_inv_naturality`), and when $`C` is symmetric and the
+signs are symmetric ({name}`TotalComplexShapeSymmetrySymmetry`) interchanging twice is the identity
+({forward}`HomologicalComplex.tensorBraiding_hom_comp_tensorBraiding_hom`).
 
-The interchange of chain complexes indexed by `ℤ` is the exchange of the inputs of a product on
-Floer complexes, which are graded by an index; its compatibility with the cohomological
-regrading `C^k = CF_(n-k)` is `ChainComplex.regradeTensorHom_comp_restrictionMap_tensorBraiding`.
+The interchange of chain complexes indexed by $`\mathbb{Z}` is the exchange of the inputs of a
+product on Floer complexes, which are graded by an index; its compatibility with the cohomological
+regrading $`C^k = CF_{n-k}` is
+{name (scope := "TauCeti.Algebra.Homology.Monoidal.Tensor.Regrade")}`ChainComplex.regradeTensorHom_comp_restrictionMap_tensorBraiding`.
 
 ## Main definitions
 
-* `HomologicalComplex.tensorBraiding K L`: the signed interchange `K ⊗ L ≅ L ⊗ K`.
+* {forward}`HomologicalComplex.tensorBraiding` of $`K` and $`L`: the signed interchange
+  $`K \otimes L \cong L \otimes K`.
 
 ## Main results
 
-* `HomologicalComplex.ιTensorObj_tensorBraiding_hom_f`,
-  `HomologicalComplex.ιTensorObj_tensorBraiding_inv_f`: the interchange and its inverse on
+* {forward}`HomologicalComplex.ιTensorObj_tensorBraiding_hom_f`,
+  {forward}`HomologicalComplex.ιTensorObj_tensorBraiding_inv_f`: the interchange and its inverse on
   summands.
-* `HomologicalComplex.tensorBraiding_hom_naturality`,
-  `HomologicalComplex.tensorBraiding_inv_naturality`: naturality of the interchange and of its
-  inverse in both complexes.
-* `HomologicalComplex.tensorBraiding_inv_eq_reverseBraiding`: with symmetric signs, the inverse
-  interchange is the interchange of the swapped complexes for the reversed braiding of `C`.
-* `HomologicalComplex.tensorBraiding_inv`: over symmetric coefficients with symmetric signs, the
-  inverse interchange is the interchange of the swapped complexes.
+* {forward}`HomologicalComplex.tensorBraiding_hom_naturality`,
+  {forward}`HomologicalComplex.tensorBraiding_inv_naturality`: naturality of the interchange and of
+  its inverse in both complexes.
+* {forward}`HomologicalComplex.tensorBraiding_inv_eq_reverseBraiding`: with symmetric signs, the
+  inverse interchange is the interchange of the swapped complexes for the reversed braiding of $`C`.
+* {forward}`HomologicalComplex.tensorBraiding_inv`: over symmetric coefficients with symmetric
+  signs, the inverse interchange is the interchange of the swapped complexes.
 
 ## References
 
-* The total complex of the flip of a bicomplex, `HomologicalComplex₂.totalFlipIso` in
-  `Mathlib/Algebra/Homology/TotalComplexSymmetry.lean`, and its form for bifunctors in
-  `Mathlib/Algebra/Homology/BifunctorFlip.lean`, by Joël Riou.
-* C. Weibel, *An Introduction to Homological Algebra*, Section 2.7, for the Koszul sign of the
+* The total complex of the flip of a bicomplex, {name}`HomologicalComplex₂.totalFlipIso` in
+  {module}`Mathlib.Algebra.Homology.TotalComplexSymmetry`, and its form for bifunctors in
+  {module}`Mathlib.Algebra.Homology.BifunctorFlip`, by Joël Riou.
+* C. Weibel, _An Introduction to Homological Algebra_, Section 2.7, for the Koszul sign of the
   interchange of tensor products of complexes.
 -/
 
@@ -80,10 +88,10 @@ section Braided
 
 variable [BraidedCategory C]
 
-/-- The braiding of `C` on the summands of `K_p ⊗ L_q`, as an isomorphism from the bicomplex
-`(q, p) ↦ K_p ⊗ L_q` whose total complex is that of the flipped tensor bifunctor to the bicomplex
-`(q, p) ↦ L_q ⊗ K_p` whose total complex is `L ⊗ K`. It commutes with both differentials by
-naturality of the braiding, and carries no sign. -/
+/-- The braiding of {lean}`C` on the summands of $`K_p \otimes L_q`, as an isomorphism from the
+bicomplex $`(q, p) \mapsto K_p \otimes L_q` whose total complex is that of the flipped tensor
+bifunctor to the bicomplex $`(q, p) \mapsto L_q \otimes K_p` whose total complex is $`L \otimes K`.
+It commutes with both differentials by naturality of the braiding, and carries no sign. -/
 private def braidingBicomplexIso (K L : HomologicalComplex C c) :
     (((curriedTensor C).flip.mapBifunctorHomologicalComplex c c).obj L).obj K ≅
       (((curriedTensor C).mapBifunctorHomologicalComplex c c).obj L).obj K where
@@ -98,16 +106,17 @@ private def braidingBicomplexIso (K L : HomologicalComplex C c) :
 
 variable (K L : HomologicalComplex C c) [K.HasTensor L] [L.HasTensor K]
 
-/-- The **signed interchange** `K ⊗ L ≅ L ⊗ K` of the tensor product of two homological
-complexes over a braided coefficient category: on the summand `K_p ⊗ L_q` it is the braiding of
-`C` multiplied by the sign `σ p q` of the `TotalComplexShapeSymmetry c c c`, which is the Koszul
-sign `(-1)^(p q)` for complexes indexed by `ℤ`. -/
+/-- The *signed interchange* $`K \otimes L \cong L \otimes K` of the tensor product of two
+homological complexes over a braided coefficient category: on the summand $`K_p \otimes L_q` it is
+the braiding of {lean}`C` multiplied by the sign $`\sigma p q` of the
+{lean}`TotalComplexShapeSymmetry c c c`, which is the Koszul sign $`(-1)^{p q}` for complexes
+indexed by $`\mathbb{Z}`. -/
 def tensorBraiding : tensorObj K L ≅ tensorObj L K :=
   (mapBifunctorFlipIso K L (curriedTensor C) c).symm ≪≫
     HomologicalComplex₂.total.mapIso (braidingBicomplexIso K L) c
 
-/-- On the summand `K_p ⊗ L_q`, the signed interchange is `σ p q` times the braiding of `C`,
-followed by the inclusion of the summand `L_q ⊗ K_p`. -/
+/-- On the summand $`K_p \otimes L_q`, the signed interchange is $`\sigma p q` times the braiding of
+{lean}`C`, followed by the inclusion of the summand $`L_q \otimes K_p`. -/
 @[reassoc (attr := simp)]
 lemma ιTensorObj_tensorBraiding_hom_f (p q j : I) (h : p + q = j) :
     ιTensorObj K L p q j h ≫ (tensorBraiding K L).hom.f j =
@@ -119,8 +128,8 @@ lemma ιTensorObj_tensorBraiding_hom_f (p q j : I) (h : p + q = j) :
   -- underlying bicomplex, and the summand component of the braiding bicomplex map is `β_`.
   exact congrArg _ (HomologicalComplex₂.ιTotal_map _ _ (braidingBicomplexIso K L).hom c q p j _)
 
-/-- On the summand `L_q ⊗ K_p`, the inverse of the signed interchange is `σ p q` times the inverse
-braiding of `C`, followed by the inclusion of the summand `K_p ⊗ L_q`. -/
+/-- On the summand $`L_q \otimes K_p`, the inverse of the signed interchange is $`\sigma p q` times
+the inverse braiding of {lean}`C`, followed by the inclusion of the summand $`K_p \otimes L_q`. -/
 @[reassoc (attr := simp)]
 lemma ιTensorObj_tensorBraiding_inv_f (p q j : I) (h : q + p = j) :
     ιTensorObj L K q p j h ≫ (tensorBraiding K L).inv.f j =
@@ -154,9 +163,9 @@ lemma tensorBraiding_inv_naturality {K' L' : HomologicalComplex C c} [K'.HasTens
   (CommSq.vert_inv (g := tensorBraiding K L) (h := tensorBraiding K' L')
     ⟨tensorBraiding_hom_naturality f g⟩).w
 
-/-- With symmetric signs, the inverse of the signed interchange of `K ⊗ L` is the signed
-interchange of `L ⊗ K` for the reversed braiding of `C`: on each summand both are the inverse
-braiding of `C` with the sign `σ p q = σ q p`. -/
+/-- With symmetric signs, the inverse of the signed interchange of $`K \otimes L` is the signed
+interchange of $`L \otimes K` for the reversed braiding of {lean}`C`: on each summand both are the
+inverse braiding of {lean}`C` with the sign $`\sigma p q = \sigma q p`. -/
 lemma tensorBraiding_inv_eq_reverseBraiding [TotalComplexShapeSymmetrySymmetry c c c] :
     (tensorBraiding K L).inv = (letI := reverseBraiding C; tensorBraiding L K).hom := by
   ext j : 1
@@ -174,7 +183,7 @@ variable [SymmetricCategory C] [TotalComplexShapeSymmetrySymmetry c c c]
   (K L : HomologicalComplex C c) [K.HasTensor L] [L.HasTensor K]
 
 /-- Over symmetric coefficients with symmetric signs, the inverse of the signed interchange of
-`K ⊗ L` is the signed interchange of `L ⊗ K`. -/
+$`K \otimes L` is the signed interchange of $`L \otimes K`. -/
 @[simp]
 lemma tensorBraiding_inv : (tensorBraiding K L).inv = (tensorBraiding L K).hom := by
   rw [tensorBraiding_inv_eq_reverseBraiding, SymmetricCategory.reverseBraiding_eq]

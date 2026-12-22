@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.HopfAlgebra.Convolution
 public import TauCeti.Algebra.Lie.Derivation.Basic
 import Mathlib.Tactic.NoncommRing
 
+set_option doc.verso true
+
 /-!
 # Antipode convolution with a derivation
 
@@ -21,9 +23,12 @@ on words as iterated brackets when the derivation preserves the generators.
 The construction uses Mathlib's convolution of linear maps and Tau Ceti's
 bundled derivations of noncommutative algebras.
 
-Adapted from `Mei/RingTheory/HopfAlgebra/Dynkin.lean` in
+Adapted from [Mei/RingTheory/HopfAlgebra/Dynkin.lean][Dynkin] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `97304cc1bd51a202db1a705709fb4763f61e190a` (Apache 2.0).
+commit [97304cc1bd51a202db1a705709fb4763f61e190a][Mei-97304cc] (Apache 2.0).
+
+[Dynkin]: https://github.com/yuma-mizuno-lean/Mei/blob/97304cc1bd51a202db1a705709fb4763f61e190a/Mei/RingTheory/HopfAlgebra/Dynkin.lean
+[Mei-97304cc]: https://github.com/yuma-mizuno-lean/Mei/tree/97304cc1bd51a202db1a705709fb4763f61e190a
 -/
 
 public section

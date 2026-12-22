@@ -16,50 +16,64 @@ public import TauCeti.Algebra.Homology.HomotopyCategory.MappingCone
 public import TauCeti.Algebra.Homology.HomotopyCategory.ShiftSequence
 public import TauCeti.Algebra.Homology.ShortComplex.ShortExact
 public import TauCeti.CategoryTheory.Limits.Shapes.Biproduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mapping cones and short exact sequences of cochain complexes
 
-For composable morphisms `a : X ⟶ Y` and `b : Y ⟶ Z` of cochain complexes in an abelian category,
-Mathlib's triangle of mapping cones `cone a ⟶ cone (a ≫ b) ⟶ cone b ⟶ (cone a)⟦1⟧`
-(`mappingConeCompTriangle a b`) is compared with the sequence of cokernels
-`cokernel a ⟶ cokernel (a ≫ b) ⟶ cokernel b` through the canonical maps
-`mappingCone.descShortComplex` from the mapping cones to the cokernels. When `b` is a
-monomorphism, the latter sequence is short exact, and the map in cohomology induced by the third
-morphism of the triangle is the connecting map of that short exact sequence
-(`CochainComplex.mappingCone.shiftMap_mappingConeCompTriangle_mor₃`). This extends Mathlib's
-`mappingCone.homologySequenceδ_triangleh`, which is the case `a = 0`.
+For composable morphisms $`a : X \longrightarrow Y` and $`b : Y \longrightarrow Z` of cochain
+complexes in an abelian category, Mathlib's triangle of mapping cones
+$`\operatorname{cone}(a) \longrightarrow \operatorname{cone}(a \gg b) \longrightarrow \operatorname{cone}(b) \longrightarrow \operatorname{cone}(a)[1]`
+($`\operatorname{mappingConeCompTriangle}(a, b)`) is compared with the sequence of cokernels
+$`\operatorname{cokernel}(a) \longrightarrow \operatorname{cokernel}(a \gg b) \longrightarrow \operatorname{cokernel}(b)`
+through the canonical maps
+{name (full := CochainComplex.mappingCone.descShortComplex)}`mappingCone.descShortComplex` from the
+mapping cones to the cokernels. When $`b` is a monomorphism, the latter sequence is short exact, and
+the map in cohomology induced by the third morphism of the triangle is the connecting map of that
+short exact sequence ({forward}`CochainComplex.mappingCone.shiftMap_mappingConeCompTriangle_mor₃`).
+This extends Mathlib's
+{name (full := CochainComplex.mappingCone.homologySequenceδ_triangleh)}`mappingCone.homologySequenceδ_triangleh`,
+which is the case $`a = 0`.
 
-The file also records a form of Mathlib's `mappingCone.quasiIso_descShortComplex` for maps out of
-the mapping cone that are only known to factor through the cokernel: for a short exact sequence
-`0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0`, a map `mappingCone (X₁ ⟶ X₂) ⟶ W` vanishing on `X₁` and given on `X₂` by
-`X₂ ⟶ X₃ ⟶ W` for a quasi-isomorphism `X₃ ⟶ W` is a quasi-isomorphism
-(`CochainComplex.mappingCone.quasiIso_desc_of_shortExact`). This is how a three-term sequence
-which is short exact only up to a quasi-isomorphism, such as a Mayer–Vietoris sequence of singular
-chains, is shown to have acyclic total complex. In particular, extension by zero along an
-embedding into `ComplexShape.up ℤ` carries a sequence `P₄ ⟶ P₂ ⊞ P₃ ⟶ P₁` of homological
-complexes, with monomorphic first map `(f₂, -f₃)` and second map `g₂ + g₃` inducing a
-quasi-isomorphism from its cokernel, to one whose Mayer–Vietoris map out of the mapping cone of
-`(f₂, f₃)` is a quasi-isomorphism
-(`CochainComplex.mappingCone.quasiIso_desc_extendMap_of_quasiIso_cokernelDesc`).
+The file also records a form of Mathlib's
+{name (full := CochainComplex.mappingCone.quasiIso_descShortComplex)}`mappingCone.quasiIso_descShortComplex`
+for maps out of the mapping cone that are only known to factor through the cokernel: for a short
+exact sequence $`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0`, a
+map $`\operatorname{mappingCone}(X_1 \longrightarrow X_2) \longrightarrow W` vanishing on $`X_1` and
+given on $`X_2` by $`X_2 \longrightarrow X_3 \longrightarrow W` for a quasi-isomorphism
+$`X_3 \longrightarrow W` is a quasi-isomorphism
+({forward}`CochainComplex.mappingCone.quasiIso_desc_of_shortExact`). This is how a three-term
+sequence which is short exact only up to a quasi-isomorphism, such as a Mayer–Vietoris sequence of
+singular chains, is shown to have acyclic total complex. In particular, extension by zero along an
+embedding into {lean}`ComplexShape.up ℤ` carries a sequence
+$`P_4 \longrightarrow P_2 \boxplus P_3 \longrightarrow P_1` of homological complexes, with
+monomorphic first map $`(f_2, -f_3)` and second map $`g_2 + g_3` inducing a quasi-isomorphism from
+its cokernel, to one whose Mayer–Vietoris map out of the mapping cone of $`(f_2, f_3)` is a
+quasi-isomorphism
+({forward}`CochainComplex.mappingCone.quasiIso_desc_extendMap_of_quasiIso_cokernelDesc`).
 
 Finally, mapping cones carry short exact sequences to short exact sequences. For a morphism
-`φ : S₁ ⟶ S₂` of short exact sequences of cochain complexes, the mapping cones of its three
-components, with the maps of mapping cones induced by `S₁` and `S₂`, form a short exact sequence
-(`CochainComplex.mappingCone.shortExact_mapShortComplex`): in degree `n` it is the direct sum of
-the sequences of `S₁` in degree `n + 1` and of `S₂` in degree `n`. And for a natural
-transformation `τ : F ⟶ G` of functors with values in cochain complexes, Mathlib's degreewise split
-short exact sequences `L ⟶ cone φ ⟶ K⟦1⟧` (`CochainComplex.mappingCone.triangleRotateShortComplex`)
-of the components of `τ` form the short exact sequence `G ⟶ cone τ ⟶ F⟦1⟧` of functors
-(`CategoryTheory.NatTrans.shortExact_mappingConeInrShortComplex`).
+$`\varphi : S_1 \longrightarrow S_2` of short exact sequences of cochain complexes, the mapping
+cones of its three components, with the maps of mapping cones induced by $`S_1` and $`S_2`, form a
+short exact sequence ({forward}`CochainComplex.mappingCone.shortExact_mapShortComplex`): in degree
+$`n` it is the direct sum of the sequences of $`S_1` in degree $`n + 1` and of $`S_2` in degree
+$`n`. And for a natural transformation $`\tau : F \longrightarrow G` of functors with values in
+cochain complexes, Mathlib's degreewise split short exact sequences
+$`L \longrightarrow \operatorname{cone}(\varphi) \longrightarrow K[1]`
+({name}`CochainComplex.mappingCone.triangleRotateShortComplex`) of the components of $`\tau` form
+the short exact sequence $`G \longrightarrow \operatorname{cone}(\tau) \longrightarrow F[1]` of
+functors ({forward}`CategoryTheory.NatTrans.shortExact_mappingConeInrShortComplex`).
 
-The long exact cohomology sequence of `L ⟶ cone φ ⟶ K⟦1⟧` shows that the mapping cone of
-`φ : K ⟶ L` is exact in degree `i` as soon as `L` is exact in degree `i` and `K` is exact in
-degree `i + 1` (`CochainComplex.exactAt_mappingCone`). This is how a lower bound on the degrees in
-which `K` and `L` have cohomology passes to the mapping cone, lowered by one.
-More precisely, `CochainComplex.exactAt_mappingCone_iff` detects exactness from epimorphicity
-and monomorphicity of the two adjacent cohomology maps (adapted from Christian Merten's
-[Tau Ceti #43025](https://github.com/TauCetiProject/TauCeti/pull/43025)).
+The long exact cohomology sequence of
+$`L \longrightarrow \operatorname{cone}(\varphi) \longrightarrow K[1]` shows that the mapping cone
+of $`\varphi : K \longrightarrow L` is exact in degree $`i` as soon as $`L` is exact in degree $`i`
+and $`K` is exact in degree $`i + 1` ({forward}`CochainComplex.exactAt_mappingCone`). This is how a
+lower bound on the degrees in which $`K` and $`L` have cohomology passes to the mapping cone,
+lowered by one. More precisely, {forward}`CochainComplex.exactAt_mappingCone_iff` detects exactness
+from epimorphicity and monomorphicity of the two adjacent cohomology maps (adapted from Christian
+Merten's [Tau Ceti #43025](https://github.com/TauCetiProject/TauCeti/pull/43025)).
 -/
 
 public section
@@ -71,10 +85,15 @@ namespace CochainComplex.mappingCone
 variable {C : Type*} [Category* C] [Abelian C] {X Y Z : CochainComplex C ℤ} (a : X ⟶ Y)
   (b : Y ⟶ Z) [Mono b]
 
-/-- The map in cohomology induced by the third morphism `cone b ⟶ (cone a)⟦1⟧` of the triangle of
-mapping cones of `a` and `b`, read through the canonical maps `cone a ⟶ cokernel a` and
-`cone b ⟶ cokernel b` (the latter a quasi-isomorphism, as `b` is a monomorphism), is the
-connecting map of the short exact sequence `cokernel a ⟶ cokernel (a ≫ b) ⟶ cokernel b`. -/
+/-- The map in cohomology induced by the third morphism
+$`\operatorname{cone}(b) \longrightarrow \operatorname{cone}(a)[1]` of the triangle of mapping cones
+of {lean}`a` and {lean}`b`, read through the canonical maps
+$`\operatorname{cone}(a) \longrightarrow \operatorname{cokernel}(a)` and
+$`\operatorname{cone}(b) \longrightarrow \operatorname{cokernel}(b)` (the latter a
+quasi-isomorphism, as {lean}`b` is a monomorphism), is the connecting map of the short exact
+sequence
+$`\operatorname{cokernel}(a) \longrightarrow \operatorname{cokernel}(a \gg b) \longrightarrow \operatorname{cokernel}(b)`.
+-/
 lemma shiftMap_mappingConeCompTriangle_mor₃ (n₀ n₁ : ℤ) (h : 1 + n₀ = n₁) :
     (HomologicalComplex.homologyFunctor C (ComplexShape.up ℤ) 0).shiftMap
         (mappingConeCompTriangle a b).mor₃ n₀ n₁ h ≫
@@ -133,9 +152,12 @@ open HomComplex
 
 variable {C : Type*} [Category* C] [Abelian C] {S : ShortComplex (CochainComplex C ℤ)}
 
-/-- For a short exact sequence `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` of cochain complexes and a
-quasi-isomorphism `h : X₃ ⟶ W`, the map `mappingCone (X₁ ⟶ X₂) ⟶ W` which vanishes on `X₁` and is
-`X₂ ⟶ X₃ ⟶ W` on `X₂` is a quasi-isomorphism: it is `descShortComplex S ≫ h`. -/
+/-- For a short exact sequence
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` of cochain
+complexes and a quasi-isomorphism $`h : X_3 \longrightarrow W`, the map
+$`\operatorname{mappingCone}(X_1 \longrightarrow X_2) \longrightarrow W` which vanishes on $`X_1`
+and is $`X_2 \longrightarrow X_3 \longrightarrow W` on $`X_2` is a quasi-isomorphism: it is
+{lean}`descShortComplex S ≫ h`. -/
 lemma quasiIso_desc_of_shortExact (hS : S.ShortExact) {W : CochainComplex C ℤ} (h : S.X₃ ⟶ W)
     [QuasiIso h] {ψ : S.X₂ ⟶ W} (hψ : S.g ≫ h = ψ)
     (eq : δ (-1) 0 (0 : Cochain S.X₁ W (-1)) = Cochain.ofHom (S.f ≫ ψ)) :
@@ -148,11 +170,13 @@ lemma quasiIso_desc_of_shortExact (hS : S.ShortExact) {W : CochainComplex C ℤ}
   rw [hd]
   infer_instance
 
-/-- Extension by zero along `e` carries a three-term sequence `P₄ ⟶ P₂ ⊞ P₃ ⟶ P₁` of homological
-complexes, with monomorphic first map `(f₂, -f₃)` and second map `g₂ + g₃` inducing a
-quasi-isomorphism from its cokernel, to one whose Mayer–Vietoris map
-`mappingCone (E f₂, E f₃) ⟶ E P₁`, given by `(E g₂, -E g₃)` as in
-`TopCat.KPresheaf.mayerVietorisDesc`, is a quasi-isomorphism. -/
+/-- Extension by zero along {lean}`e` carries a three-term sequence
+$`P_4 \longrightarrow P_2 \boxplus P_3 \longrightarrow P_1` of homological complexes, with
+monomorphic first map $`(f_2, -f_3)` and second map $`g_2 + g_3` inducing a quasi-isomorphism from
+its cokernel, to one whose Mayer–Vietoris map
+$`\operatorname{mappingCone}(E(f_2), E(f_3)) \longrightarrow E(P_1)`, given by $`(E g_2, -E g_3)` as
+in {name (scope := "TauCeti.Topology.Sheaves.KSheaf.Homotopy")}`TopCat.KPresheaf.mayerVietorisDesc`,
+is a quasi-isomorphism. -/
 lemma quasiIso_desc_extendMap_of_quasiIso_cokernelDesc {ι : Type*} {c : ComplexShape ι}
     {P₁ P₂ P₃ P₄ : HomologicalComplex C c} (e : c.Embedding (ComplexShape.up ℤ))
     {f₂ : P₄ ⟶ P₂} {f₃ : P₄ ⟶ P₃} {g₂ : P₂ ⟶ P₁} {g₃ : P₃ ⟶ P₁} {a : P₄ ⟶ P₂ ⊞ P₃}
@@ -192,7 +216,7 @@ lemma quasiIso_desc_extendMap_of_quasiIso_cokernelDesc {ι : Type*} {c : Complex
 
 end CochainComplex.mappingCone
 
-/-! ### Short exact sequences of mapping cones -/
+/-! ## Short exact sequences of mapping cones -/
 
 namespace CochainComplex.mappingCone
 
@@ -207,9 +231,10 @@ section Preadditive
 variable [Preadditive C] [HasBinaryBiproducts C] {S₁ S₂ : ShortComplex (CochainComplex C ℤ)}
   (φ : S₁ ⟶ S₂)
 
-/-- The mapping cones `cone φ.τ₁ ⟶ cone φ.τ₂ ⟶ cone φ.τ₃` of the components of a morphism
-`φ : S₁ ⟶ S₂` of short complexes of cochain complexes, with the maps of mapping cones induced by
-the maps of `S₁` and `S₂`. -/
+/-- The mapping cones
+$`\operatorname{cone}(\varphi_1) \longrightarrow \operatorname{cone}(\varphi_2) \longrightarrow \operatorname{cone}(\varphi_3)`
+of the components of a morphism $`\varphi : S_1 \longrightarrow S_2` of short complexes of cochain
+complexes, with the maps of mapping cones induced by the maps of {lean}`S₁` and {lean}`S₂`. -/
 @[expose, simps]
 noncomputable def mapShortComplex : ShortComplex (CochainComplex C ℤ) :=
   ShortComplex.mk (map φ.τ₁ φ.τ₂ S₁.f S₂.f φ.comm₁₂) (map φ.τ₂ φ.τ₃ S₁.g S₂.g φ.comm₂₃) (by
@@ -224,9 +249,9 @@ end Preadditive
 
 variable [Abelian C] {S₁ S₂ : ShortComplex (CochainComplex C ℤ)} (φ : S₁ ⟶ S₂)
 
-/-- **Mapping cones of a morphism of short exact sequences form a short exact sequence.** In degree
-`n` the sequence of mapping cones is the direct sum of the sequences of `S₁` in degree `n + 1` and
-of `S₂` in degree `n`. -/
+/-- *Mapping cones of a morphism of short exact sequences form a short exact sequence.* In degree
+$`n` the sequence of mapping cones is the direct sum of the sequences of {lean}`S₁` in degree
+$`n + 1` and of {lean}`S₂` in degree $`n`. -/
 lemma shortExact_mapShortComplex (h₁ : S₁.ShortExact) (h₂ : S₂.ShortExact) :
     (mapShortComplex φ).ShortExact := by
   refine HomologicalComplex.shortExact_of_degreewise_shortExact _ fun n ↦ ?_
@@ -286,8 +311,8 @@ open HomologicalComplex
 
 variable {C : Type*} [Category* C] [Abelian C]
 
-/-- The mapping cone of `φ : K ⟶ L` is exact at degree `n` if and only if `φ` induces an
-epimorphism on `H^n` and a monomorphism on `H^{n+1}`. -/
+/-- The mapping cone of $`\varphi : K \longrightarrow L` is exact at degree {lean}`n` if and only if
+{lean}`φ` induces an epimorphism on $`H^n` and a monomorphism on $`H^{n+1}`. -/
 theorem exactAt_mappingCone_iff {K L : CochainComplex C ℤ} (φ : K ⟶ L) (n : ℤ) :
     (mappingCone φ).ExactAt n ↔
       Epi (HomologicalComplex.homologyMap φ n) ∧
@@ -315,8 +340,8 @@ theorem exactAt_mappingCone_iff {K L : CochainComplex C ℤ} (φ : K ⟶ L) (n :
       (Arrow.isoOfNatIso (hnat (n + 1)) (Arrow.mk φ))
   rw [← hzero, hzero_iff, hepi, hmono]
 
-/-- The mapping cone of `φ : K ⟶ L` is exact in degree `i` if `L` is exact in degree `i` and `K`
-is exact in degree `j = i + 1`. -/
+/-- The mapping cone of $`\varphi : K \longrightarrow L` is exact in degree {lean}`i` if {lean}`L`
+is exact in degree {lean}`i` and {lean}`K` is exact in degree $`j = i + 1`. -/
 theorem exactAt_mappingCone {K L : CochainComplex C ℤ} (φ : K ⟶ L) {i j : ℤ} (hij : i + 1 = j)
     (hL : L.ExactAt i) (hK : K.ExactAt j) : (mappingCone φ).ExactAt i :=
   (shortExact_of_degreewise_shortExact (mappingCone.triangleRotateShortComplex φ)
@@ -335,10 +360,11 @@ section Preadditive
 
 variable [Preadditive C] [HasBinaryBiproducts C] {F G : D ⥤ CochainComplex C ℤ} (τ : F ⟶ G)
 
-/-- For a natural transformation `τ : F ⟶ G` of functors with values in cochain complexes, the
-sequence `G ⟶ cone τ ⟶ F⟦1⟧` of functors: objectwise, the rotation
-`CochainComplex.mappingCone.triangleRotateShortComplex` of the mapping cone triangle, that is, the
-inclusion of `G` in the mapping cone followed by the projection onto the shift of `F`. -/
+/-- For a natural transformation $`\tau : F \longrightarrow G` of functors with values in cochain
+complexes, the sequence $`G \longrightarrow \operatorname{cone}(\tau) \longrightarrow F[1]` of
+functors: objectwise, the rotation {name}`CochainComplex.mappingCone.triangleRotateShortComplex` of
+the mapping cone triangle, that is, the inclusion of {lean}`G` in the mapping cone followed by the
+projection onto the shift of {lean}`F`. -/
 @[expose, simps]
 noncomputable def mappingConeInrShortComplex : ShortComplex (D ⥤ CochainComplex C ℤ) where
   X₁ := G
@@ -362,9 +388,10 @@ end Preadditive
 
 variable [Abelian C] {F G : D ⥤ CochainComplex C ℤ} (τ : F ⟶ G)
 
-/-- For a natural transformation `τ : F ⟶ G` of functors with values in cochain complexes, the
-sequence `G ⟶ cone τ ⟶ F⟦1⟧` of functors is short exact: objectwise it is the degreewise split
-sequence `CochainComplex.mappingCone.triangleRotateShortComplex`. -/
+/-- For a natural transformation $`\tau : F \longrightarrow G` of functors with values in cochain
+complexes, the sequence $`G \longrightarrow \operatorname{cone}(\tau) \longrightarrow F[1]` of
+functors is short exact: objectwise it is the degreewise split sequence
+{name}`CochainComplex.mappingCone.triangleRotateShortComplex`. -/
 lemma shortExact_mappingConeInrShortComplex : (mappingConeInrShortComplex τ).ShortExact :=
   ShortComplex.shortExact_of_forall_evaluation _ fun X ↦
     HomologicalComplex.shortExact_of_degreewise_shortExact

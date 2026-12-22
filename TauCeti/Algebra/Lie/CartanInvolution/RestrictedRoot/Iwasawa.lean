@@ -6,44 +6,57 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.CartanInvolution.RestrictedRoot.Positive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The triangular and Iwasawa decompositions of a real Lie algebra
 
-Let `θ` be a Cartan involution of a real Lie algebra `𝔤₀`, with fixed subalgebra `𝔨` and
-`-1`-eigenspace `𝔭`, let `𝔞` be an abelian subspace of `𝔭` and `H₀ ∈ 𝔞` a regular element, one on
-which no restricted root vanishes. With `𝔫 = positiveRestrictedRootSpace 𝔞 H₀` the sum of the
-restricted root spaces of the roots positive at `H₀` and `𝔫⁻ = θ 𝔫` that of the negative ones,
-the restricted root space decomposition gives the *triangular decomposition*
+Let $`\theta` be a Cartan involution of a real Lie algebra $`\mathfrak{g}_0`, with fixed subalgebra
+$`\mathfrak{k}` and $`-1`-eigenspace $`\mathfrak{p}`, let $`\mathfrak{a}` be an abelian subspace of
+$`\mathfrak{p}` and $`H_0 \in \mathfrak{a}` a regular element, one on which no restricted root
+vanishes. With $`\mathfrak{n} = \operatorname{positiveRestrictedRootSpace}(\mathfrak{a}, H_0)` the
+sum of the restricted root spaces of the roots positive at $`H_0` and
+$`\mathfrak{n}^- = \theta \mathfrak{n}` that of the negative ones, the restricted root space
+decomposition gives the _triangular decomposition_
 
-`𝔤₀ = 𝔫⁻ ⊕ 𝔤_0 ⊕ 𝔫`,
+$`\mathfrak{g}_0 = \mathfrak{n}^- \oplus \mathfrak{g}_0 \oplus \mathfrak{n}`,
 
-where `𝔤_0 ⊕ 𝔫` is the minimal parabolic subalgebra. When `𝔞` is maximal abelian in `𝔭`, so that
-`𝔤_0 = 𝔪 ⊕ 𝔞` with `𝔪 ⊆ 𝔨`, this yields the *Iwasawa decomposition* of the Lie algebra
+where $`\mathfrak{g}_0 \oplus \mathfrak{n}` is the minimal parabolic subalgebra. When
+$`\mathfrak{a}` is maximal abelian in $`\mathfrak{p}`, so that
+$`\mathfrak{g}_0 = \mathfrak{m} \oplus \mathfrak{a}` with $`\mathfrak{m} \subseteq \mathfrak{k}`,
+this yields the _Iwasawa decomposition_ of the Lie algebra
 
-`𝔤₀ = 𝔨 ⊕ 𝔞 ⊕ 𝔫`:
+$`\mathfrak{g}_0 = \mathfrak{k} \oplus \mathfrak{a} \oplus \mathfrak{n}`:
 
-every `X ∈ 𝔫⁻` is `(X + θ X) - θ X` with `X + θ X ∈ 𝔨` and `θ X ∈ 𝔫`, and if `k = a + n` with
-`k ∈ 𝔨`, `a ∈ 𝔞`, `n ∈ 𝔫`, applying `θ` gives `θ n = 2a + n ∈ 𝔫⁻ ∩ (𝔤_0 ⊕ 𝔫) = 0`. This is the Lie
-algebra form of the decomposition `G = KAN` of a real semisimple Lie group.
+every $`X \in \mathfrak{n}^-` is $`(X + \theta X) - \theta X` with $`X + \theta X \in \mathfrak{k}`
+and $`\theta X \in \mathfrak{n}`, and if $`k = a + n` with $`k \in \mathfrak{k}`,
+$`a \in \mathfrak{a}`, $`n \in \mathfrak{n}`, applying $`\theta` gives
+$`\theta n = 2a + n \in \mathfrak{n}^- \cap (\mathfrak{g}_0 \oplus \mathfrak{n}) = 0`. This is the
+Lie algebra form of the decomposition $`G = KAN` of a real semisimple Lie group.
 
 The independence statements need neither regularity nor a Cartan involution, and hold for any
 torsion-free Lie algebra over a linearly ordered commutative ring.
 
 ## Main results
 
-* `LieEquiv.disjoint_fixedSubalgebra_sup_positiveRestrictedRootSpace`: `𝔨 ∩ (𝔞 + 𝔫) = 0` for an
-  automorphism `θ` and an abelian `𝔞 ⊆ 𝔭`.
-* `LieEquiv.IsCartanInvolution.isCompl_restrictedRootSpace_zero_sup_positiveRestrictedRootSpace`:
-  the triangular decomposition `𝔤₀ = (𝔤_0 ⊕ 𝔫) ⊕ 𝔫⁻`.
-* `LieEquiv.IsMaximalAbelianInP.isCompl_fixedSubalgebra_sup_positiveRestrictedRootSpace`: the
-  Iwasawa decomposition `𝔤₀ = 𝔨 ⊕ (𝔞 ⊕ 𝔫)`; with `Submodule.disjoint_positiveRestrictedRootSpace`
-  the sum `𝔞 + 𝔫` is direct.
+* {forward}`LieEquiv.disjoint_fixedSubalgebra_sup_positiveRestrictedRootSpace`:
+  $`\mathfrak{k} \cap (\mathfrak{a} + \mathfrak{n}) = 0` for an automorphism $`\theta` and an
+  abelian $`\mathfrak{a} \subseteq \mathfrak{p}`.
+* {forward}`LieEquiv.IsCartanInvolution.isCompl_restrictedRootSpace_zero_sup_positiveRestrictedRootSpace`:
+  the triangular decomposition
+  $`\mathfrak{g}_0 = (\mathfrak{g}_0 \oplus \mathfrak{n}) \oplus \mathfrak{n}^-`.
+* {forward}`LieEquiv.IsMaximalAbelianInP.isCompl_fixedSubalgebra_sup_positiveRestrictedRootSpace`:
+  the Iwasawa decomposition
+  $`\mathfrak{g}_0 = \mathfrak{k} \oplus (\mathfrak{a} \oplus \mathfrak{n})`; with
+  {name}`Submodule.disjoint_positiveRestrictedRootSpace` the sum $`\mathfrak{a} + \mathfrak{n}` is
+  direct.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Chapter VI, §4, Proposition 6.43.
-* S. Helgason, *Differential Geometry, Lie Groups, and Symmetric Spaces*, Chapter VI, §3,
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, 2nd ed., Chapter VI, §4, Proposition 6.43.
+* S. Helgason, _Differential Geometry, Lie Groups, and Symmetric Spaces_, Chapter VI, §3,
   Theorem 3.4.
 -/
 
@@ -58,8 +71,9 @@ open Submodule
 variable {K L : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [LieRing L]
   [LieAlgebra K L] [IsTorsionFree K L] {θ : L ≃ₗ⁅K⁆ L} {𝔞 : Submodule K L}
 
-/-- **`𝔨 ∩ (𝔞 + 𝔫) = 0`.** For an automorphism `θ`, an abelian subspace `𝔞` of its
-`-1`-eigenspace `𝔭` and any `H₀ ∈ 𝔞`, the fixed subalgebra `𝔨` of `θ` meets `𝔞 + 𝔫` trivially. -/
+/-- *$`\mathfrak{k} \cap (\mathfrak{a} + \mathfrak{n}) = 0`.* For an automorphism {lean}`θ`, an
+abelian subspace {lean}`𝔞` of its $`-1`-eigenspace $`\mathfrak{p}` and any $`H_0 \in \mathfrak{a}`,
+the fixed subalgebra $`\mathfrak{k}` of {lean}`θ` meets $`\mathfrak{a} + \mathfrak{n}` trivially. -/
 theorem disjoint_fixedSubalgebra_sup_positiveRestrictedRootSpace (h𝔞 : 𝔞 ≤ θ.cartanP)
     (hab : ∀ x ∈ 𝔞, ∀ y ∈ 𝔞, ⁅x, y⁆ = 0) (H₀ : 𝔞) :
     Disjoint θ.toLieHom.fixedSubalgebra.toSubmodule (𝔞 ⊔ 𝔞.positiveRestrictedRootSpace H₀) := by
@@ -90,10 +104,13 @@ namespace IsCartanInvolution
 
 variable {L : Type*} [LieRing L] [LieAlgebra ℝ L] {θ : L ≃ₗ⁅ℝ⁆ L} {𝔞 : Submodule ℝ L} {H₀ : 𝔞}
 
-/-- **The triangular decomposition `𝔤₀ = 𝔫⁻ ⊕ 𝔤_0 ⊕ 𝔫`.** For a Cartan involution `θ` of a real
-Lie algebra, an abelian subspace `𝔞` of `𝔭` and `H₀ ∈ 𝔞` on which no restricted root vanishes, the
-sum `𝔤_0 ⊕ 𝔫` of the centralizer of `𝔞` and the positive restricted root space is a complement of
-the negative restricted root space `𝔫⁻ = positiveRestrictedRootSpace 𝔞 (-H₀)`. -/
+/-- *The triangular decomposition
+$`\mathfrak{g}_0 = \mathfrak{n}^- \oplus \mathfrak{g}_0 \oplus \mathfrak{n}`.* For a Cartan
+involution {lean}`θ` of a real Lie algebra, an abelian subspace {lean}`𝔞` of $`\mathfrak{p}` and
+$`H_0 \in \mathfrak{a}` on which no restricted root vanishes, the sum
+$`\mathfrak{g}_0 \oplus \mathfrak{n}` of the centralizer of {lean}`𝔞` and the positive restricted
+root space is a complement of the negative restricted root space
+$`\mathfrak{n}^- = \operatorname{positiveRestrictedRootSpace}(\mathfrak{a}, -H_0)`. -/
 theorem isCompl_restrictedRootSpace_zero_sup_positiveRestrictedRootSpace
     (hθ : θ.IsCartanInvolution) (h𝔞 : 𝔞 ≤ θ.cartanP) (hab : ∀ x ∈ 𝔞, ∀ y ∈ 𝔞, ⁅x, y⁆ = 0)
     (hH₀ : ∀ μ ∈ 𝔞.restrictedRoots, μ H₀ ≠ 0) :
@@ -114,10 +131,13 @@ namespace IsMaximalAbelianInP
 
 variable {L : Type*} [LieRing L] [LieAlgebra ℝ L] {θ : L ≃ₗ⁅ℝ⁆ L} {𝔞 : Submodule ℝ L} {H₀ : 𝔞}
 
-/-- **The Iwasawa decomposition `𝔤₀ = 𝔨 ⊕ 𝔞 ⊕ 𝔫`.** For a Cartan involution `θ` of a real Lie
-algebra, a maximal abelian subspace `𝔞` of `𝔭` and `H₀ ∈ 𝔞` on which no restricted root vanishes,
-the fixed subalgebra `𝔨` of `θ` is a complement of `𝔞 ⊕ 𝔫`, with `𝔫` the positive restricted
-root space of `H₀`. The sum `𝔞 + 𝔫` is direct by `Submodule.disjoint_positiveRestrictedRootSpace`.
+/-- *The Iwasawa decomposition
+$`\mathfrak{g}_0 = \mathfrak{k} \oplus \mathfrak{a} \oplus \mathfrak{n}`.* For a Cartan involution
+{lean}`θ` of a real Lie algebra, a maximal abelian subspace {lean}`𝔞` of $`\mathfrak{p}` and
+$`H_0 \in \mathfrak{a}` on which no restricted root vanishes, the fixed subalgebra $`\mathfrak{k}`
+of {lean}`θ` is a complement of $`\mathfrak{a} \oplus \mathfrak{n}`, with $`\mathfrak{n}` the
+positive restricted root space of {lean}`H₀`. The sum $`\mathfrak{a} + \mathfrak{n}` is direct by
+{name}`Submodule.disjoint_positiveRestrictedRootSpace`.
 -/
 theorem isCompl_fixedSubalgebra_sup_positiveRestrictedRootSpace (h𝔞 : θ.IsMaximalAbelianInP 𝔞)
     (hθ : θ.IsCartanInvolution) (hH₀ : ∀ μ ∈ 𝔞.restrictedRoots, μ H₀ ≠ 0) :

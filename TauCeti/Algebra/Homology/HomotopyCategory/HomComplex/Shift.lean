@@ -6,37 +6,42 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Homology.HomotopyCategory.HomComplexShift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalized identification of cochains between shifted complexes
 
-For cochain complexes `K` and `L` and shifts `r` and `s`, the cochains of degree `n + (s - r)`
-from `K` to `L` are identified with the cochains of degree `n` from `K⟦r⟧` to `L⟦s⟧`.  This file
-records the **normalized** such identification: it sends a cochain `z` to the cochain whose
-component `K⟦r⟧^i ⟶ L⟦s⟧^j` is `(-1)^(r * n)` times the component `K^(i + r) ⟶ L^(j + s)` of
-`z`, and it intertwines the differential `δ` of the target with `(-1)^(s - r) δ` on the source.
+For cochain complexes $`K` and $`L` and shifts $`r` and $`s`, the cochains of degree $`n + (s - r)`
+from $`K` to $`L` are identified with the cochains of degree $`n` from $`K[\![r]\!]` to
+$`L[\![s]\!]`. This file records the *normalized* such identification: it sends a cochain $`z` to
+the cochain whose component $`K[\![r]\!]^i \longrightarrow L[\![s]\!]^j` is $`(-1)^{r \cdot n}`
+times the component $`K^{i + r} \longrightarrow L^{j + s}` of $`z`, and it intertwines the
+differential $`\delta` of the target with $`(-1)^{s - r} \delta` on the source.
 
-It is assembled from Mathlib's `CochainComplex.HomComplex.Cochain.rightShift` and
-`CochainComplex.HomComplex.Cochain.leftShift`, which together differ from it by the sign
-`(-1)^(r * (r - 1) / 2)` depending only on the source shift.  This is the sign convention of the
+It is assembled from Mathlib's {name}`CochainComplex.HomComplex.Cochain.rightShift` and
+{name}`CochainComplex.HomComplex.Cochain.leftShift`, which together differ from it by the sign
+$`(-1)^{r \cdot (r - 1) / 2}` depending only on the source shift. This is the sign convention of the
 shift closure of a differential graded category.
 
 ## Main definitions
 
-* `TauCeti.cochainShiftLinearEquiv`: the normalized identification
-  `Cochain K L (n + (s - r)) ≃ₗ[R] Cochain (K⟦r⟧) (L⟦s⟧) n`.
+* {forward}`TauCeti.cochainShiftLinearEquiv`: the normalized identification an $`R`-linear
+  equivalence between $`\operatorname{Cochain}(K, L, n + (s - r))` and
+  $`\operatorname{Cochain}(K[\![r]\!], L[\![s]\!], n)`.
 
 ## Main results
 
-* `TauCeti.cochainShiftLinearEquiv_v`: the identification multiplies the underlying components
-  by `(-1)^(r * n)`.
-* `TauCeti.δ_cochainShiftLinearEquiv`: the identification intertwines `δ` with
-  `(-1)^(s - r) δ`.
+* {forward}`TauCeti.cochainShiftLinearEquiv_v`: the identification multiplies the underlying
+  components by $`(-1)^{r \cdot n}`.
+* {forward}`TauCeti.δ_cochainShiftLinearEquiv`: the identification intertwines $`\delta` with
+  $`(-1)^{s - r} \delta`.
 
 ## References
 
-* A. I. Bondal and M. M. Kapranov, *Enhanced triangulated categories*, Section 1.
-* B. Keller, *Deriving DG categories*, Section 1.
+* A. I. Bondal and M. M. Kapranov, _Enhanced triangulated categories_, Section 1.
+* B. Keller, _Deriving DG categories_, Section 1.
 -/
 
 public section
@@ -62,18 +67,19 @@ universe v u
 
 variable (R : Type*) [Ring R] {V : Type u} [Category.{v} V] [Preadditive V] [Linear R V]
 
-/-- The **normalized identification** of the cochains of degree `n + (s - r)` from `K` to `L`
-with the cochains of degree `n` from `K⟦r⟧` to `L⟦s⟧`, assembled from Mathlib's right and left
-shifts of cochains and the sign `(-1)^(r * (r - 1) / 2)`.  Its components are computed by
-`TauCeti.cochainShiftLinearEquiv_v`. -/
+/-- The *normalized identification* of the cochains of degree $`n + (s - r)` from {lean}`K` to
+{lean}`L` with the cochains of degree {lean}`n` from {lean}`K⟦r⟧` to {lean}`L⟦s⟧`, assembled from
+Mathlib's right and left shifts of cochains and the sign $`(-1)^{r \cdot (r - 1) / 2}`. Its
+components are computed by {forward}`TauCeti.cochainShiftLinearEquiv_v`. -/
 noncomputable def cochainShiftLinearEquiv (K L : CochainComplex V ℤ) (r s n : ℤ) :
     Cochain K L (n + (s - r)) ≃ₗ[R] Cochain (K⟦r⟧) (L⟦s⟧) n :=
   ((Cochain.rightShiftLinearEquiv R K L (n + (s - r)) s (n - r) (by omega)).trans
     (Cochain.leftShiftLinearEquiv R K (L⟦s⟧) (n - r) r n (by omega))).trans
       (DistribMulAction.toLinearEquiv R _ (r * (r - 1) / 2).negOnePow)
 
-/-- The normalized identification multiplies the underlying cochain by `(-1)^(r * n)`: its
-component `K⟦r⟧^i ⟶ L⟦s⟧^j` is `(-1)^(r * n)` times the component `K^(i + r) ⟶ L^(j + s)`. -/
+/-- The normalized identification multiplies the underlying cochain by $`(-1)^{r \cdot n}`: its
+component $`K[\![r]\!]^i \longrightarrow L[\![s]\!]^j` is $`(-1)^{r \cdot n}` times the component
+$`K^{i + r} \longrightarrow L^{j + s}`. -/
 @[simp]
 theorem cochainShiftLinearEquiv_v (K L : CochainComplex V ℤ) (r s n : ℤ)
     (z : Cochain K L (n + (s - r))) (i j : ℤ) (hij : i + n = j) :
@@ -91,8 +97,8 @@ theorem cochainShiftLinearEquiv_v (K L : CochainComplex V ℤ) (r s n : ℤ)
     exact ⟨r * (r - 1) / 2, by ring⟩
   · exact Category.id_comp _
 
-/-- The normalized identification intertwines the differential `δ` of cochains between the
-shifted complexes with `(-1)^(s - r) δ` on cochains between the unshifted ones. -/
+/-- The normalized identification intertwines the differential {name}`δ` of cochains between the
+shifted complexes with $`(-1)^{s - r} \delta` on cochains between the unshifted ones. -/
 theorem δ_cochainShiftLinearEquiv (K L : CochainComplex V ℤ) (r s n m : ℤ)
     (z : Cochain K L (n + (s - r))) :
     δ n m (cochainShiftLinearEquiv R K L r s n z) =

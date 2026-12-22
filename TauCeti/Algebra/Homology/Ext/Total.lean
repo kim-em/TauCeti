@@ -18,55 +18,65 @@ set_option doc.verso true
 /-!
 # Total Ext groups and the Yoneda product
 
-For objects `X` and `Y` of an abelian category, the _total Ext group_
-`CategoryTheory.Abelian.TotalExt X Y` is the direct sum `⨁ n, Extⁿ(X, Y)`. The Yoneda composition
-of homogeneous classes extends biadditively to a product
-`TotalExt X Y →+ TotalExt Y Z →+ TotalExt X Z` (`CategoryTheory.Abelian.TotalExt.comp`), written in
-diagram order: `comp x y` is `x` followed by `y`. It is associative and unital, and a morphism
-`f : X ⟶ Y` gives the class `TotalExt.mk₀ f` of degree zero, so that pull-back and push-forward
-become products with classes of degree zero and degrees need no tracking.
+For objects $`X` and $`Y` of an abelian category, the _total Ext group_
+$`\operatorname{TotalExt}(X, Y)` ({forward}`CategoryTheory.Abelian.TotalExt`) is the direct sum
+$`\bigoplus_n \operatorname{Ext}^n(X, Y)`. The Yoneda composition of homogeneous classes extends
+biadditively to a product
+$`\operatorname{TotalExt}(X, Y) \to_{+} \operatorname{TotalExt}(Y, Z) \to_{+} \operatorname{TotalExt}(X, Z)`
+({forward}`CategoryTheory.Abelian.TotalExt.comp`), written in diagram order:
+$`\operatorname{comp}(x, y)` is $`x` followed by $`y`. It is associative and unital, and a morphism
+$`f : X \longrightarrow Y` gives the class $`\operatorname{mk}_0(f)` of degree zero
+({forward}`CategoryTheory.Abelian.TotalExt.mk₀`), so that pull-back and push-forward become
+products with classes of degree zero and degrees need no tracking.
 
-When `X` is projective, higher Ext groups vanish and `TotalExt.mk₀` is an additive isomorphism
-`(X ⟶ Y) ≃+ TotalExt X Y` (`CategoryTheory.Abelian.TotalExt.addEquivOfProjective`).
+When $`X` is projective, higher Ext groups vanish and
+{forward}`CategoryTheory.Abelian.TotalExt.mk₀` is an additive isomorphism
+$`(X \longrightarrow Y) \simeq_{+} \operatorname{TotalExt}(X, Y)`
+({forward}`CategoryTheory.Abelian.TotalExt.addEquivOfProjective`).
 
-On endomorphism groups `TotalExt X X`, the Yoneda product gives `fun n : ℕ ↦ Ext X X n` a graded
-ring structure (`CategoryTheory.Abelian.Ext.gRing`), inducing the `Ring` structure on
-`TotalExt X X` via `DirectSum.ring`, with degree-zero ring homomorphism
-`CategoryTheory.Abelian.TotalExt.mk₀RingHom`.
+On endomorphism groups $`\operatorname{TotalExt}(X, X)`, the Yoneda product gives
+$`n \mapsto \operatorname{Ext}^n(X, X)` (for $`n \in \mathbb{N}`) a graded ring structure
+({forward}`CategoryTheory.Abelian.Ext.gRing`), inducing the {name}`Ring` structure on
+$`\operatorname{TotalExt}(X, X)` via {name}`DirectSum.ring`, with degree-zero ring homomorphism
+{forward}`CategoryTheory.Abelian.TotalExt.mk₀RingHom`.
 
-An exact functor `G` acts on total Ext groups (`CategoryTheory.Abelian.TotalExt.map`) compatibly
-with products (`CategoryTheory.Abelian.TotalExt.map_comp`), giving a ring homomorphism
-`CategoryTheory.Abelian.TotalExt.mapRingHom` on `TotalExt X X`, and compatibly with composition of
-functors and natural transformations (`CategoryTheory.Abelian.TotalExt.comp_map_mk₀`).
+An exact functor $`G` acts on total Ext groups ({forward}`CategoryTheory.Abelian.TotalExt.map`)
+compatibly with products ({forward}`CategoryTheory.Abelian.TotalExt.map_comp`), giving a ring
+homomorphism {forward}`CategoryTheory.Abelian.TotalExt.mapRingHom` on
+$`\operatorname{TotalExt}(X, X)`, and compatibly with composition of functors and natural
+transformations ({forward}`CategoryTheory.Abelian.TotalExt.comp_map_mk₀`).
 
-The long exact sequence of a short exact sequence `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` in the first variable
-becomes, in all degrees at once, an exact triangle
-`TotalExt X₃ Y ⟶ TotalExt X₂ Y ⟶ TotalExt X₁ Y ⟶ TotalExt X₃ Y` of the two pull-backs and of the
-product with the extension class (`CategoryTheory.Abelian.TotalExt.exact_triangle`). When two short
-exact sequences `0 → I → W → B → 0` and `0 → K → P → I → 0` meet at `I` and the composite
-`P ⟶ I ⟶ W` induces a bijection on `TotalExt (-, F)`,
-the Yoneda product of their extension classes also induces a bijection on `TotalExt (-, F)`
-(`CategoryTheory.Abelian.TotalExt.bijective_comp_extClass_comp_extClass` and
-`CategoryTheory.Abelian.TotalExt.bijective_comp_map_extClass_comp_extClass`). When the two
-sequences map to short exact sequences `S` and `T` compatibly with `n : S₁ ⟶ T₃`, the product of
-their classes is natural (`CategoryTheory.Abelian.TotalExt.comp_extClass_comp_extClass_mk₀`).
+The long exact sequence of a short exact sequence
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` in the first
+variable becomes, in all degrees at once, an exact triangle
+$`\operatorname{TotalExt}(X_3, Y) \longrightarrow \operatorname{TotalExt}(X_2, Y) \longrightarrow \operatorname{TotalExt}(X_1, Y) \longrightarrow \operatorname{TotalExt}(X_3, Y)`
+of the two pull-backs and of the product with the extension class
+({forward}`CategoryTheory.Abelian.TotalExt.exact_triangle`). When two short exact sequences
+$`0 \to I \to W \to B \to 0` and $`0 \to K \to P \to I \to 0` meet at $`I` and the composite
+$`P \longrightarrow I \longrightarrow W` induces a bijection on $`\operatorname{TotalExt}(-, F)`,
+the Yoneda product of their extension classes also induces a bijection on
+$`\operatorname{TotalExt}(-, F)`
+({forward}`CategoryTheory.Abelian.TotalExt.bijective_comp_extClass_comp_extClass` and
+{forward}`CategoryTheory.Abelian.TotalExt.bijective_comp_map_extClass_comp_extClass`). When the
+two sequences map to short exact sequences $`S` and $`T` compatibly with
+$`n : S_1 \longrightarrow T_3`, the product of their classes is natural
+({forward}`CategoryTheory.Abelian.TotalExt.comp_extClass_comp_extClass_mk₀`).
 
 ## References
 
-* ShortProof: `grh-lean`, https://github.com/lsernau/grh-lean, file
-  `src/Lib/Cohomology/Hodge/CupProduct.lean` (declarations `New.Variety.TotalH`,
-  `New.Variety.TotalH.comp`, `New.Variety.TotalH.comp_assoc`, `New.Variety.TotalH.map`,
-  `New.Variety.TotalH.map_comp`, `New.Variety.TotalH.naturality`,
-  `New.Variety.TotalH.exact_precomp`, `New.Variety.TotalH.exact_triangle`); Apache 2.0,
-  Copyright 2026 Anthropic, PBC. The definitions and results are adapted from these declarations,
-  stated here for an arbitrary abelian category.
+* ShortProof: the grh-lean project, https://github.com/lsernau/grh-lean, file
+  src/Lib/Cohomology/Hodge/CupProduct.lean (the source's total cohomology groups, their product,
+  its associativity, the action of a functor, its compatibility with products, its naturality,
+  the exactness of pull-back and the exact triangle); Apache 2.0, Copyright 2026 Anthropic, PBC.
+  The definitions and results are adapted from these declarations, stated here for an arbitrary
+  abelian category.
   The bijectivity of the product of two connecting classes
-  (`CategoryTheory.Abelian.TotalExt.bijective_comp_extClass_comp_extClass`) is adapted from the
-  coimage-splitting step of `New.Variety.exists_isTodaCancellation`, and the naturality of
-  that product (`CategoryTheory.Abelian.TotalExt.comp_extClass_comp_extClass_mk₀`) from the same
-  proof, in
-  `src/Lib/Cohomology/ProjectiveLine/TiltedLineFormula.lean` of the same repository (Apache 2.0,
-  Copyright 2026 Anthropic, PBC).
+  ({forward}`CategoryTheory.Abelian.TotalExt.bijective_comp_extClass_comp_extClass`) is adapted
+  from the coimage-splitting step of the source's existence lemma for Toda cancellation data, and
+  the naturality of that product
+  ({forward}`CategoryTheory.Abelian.TotalExt.comp_extClass_comp_extClass_mk₀`) from the same
+  proof, in src/Lib/Cohomology/ProjectiveLine/TiltedLineFormula.lean of the same repository
+  (Apache 2.0, Copyright 2026 Anthropic, PBC).
 * C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge Studies in Advanced
   Mathematics 38, Cambridge University Press, 1994, Section 3.4 (Yoneda Ext and its products).
 -/

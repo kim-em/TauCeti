@@ -14,39 +14,50 @@ public import Mathlib.CategoryTheory.Preadditive.Basic
 public import Mathlib.Data.Fintype.BigOperators
 
 import TauCeti.Data.Finset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ordered Čech complex of a functor on finite sets
 
-Let `ι` be a linearly ordered type and let `F : (Finset ι)ᵒᵖ ⥤ C` be a functor to a preadditive
-category with coproducts, so that `F` assigns an object `F(s)` to every finite set `s` of indices
-and a restriction `F(s) ⟶ F(t)` to every inclusion `t ⊆ s`. The ordered Čech complex of `F` is the
-chain complex whose degree `p` term is the coproduct of the `F(s)` over the sets
-`s = {i₀ < ⋯ < iₚ}` with `p + 1` elements, and whose differential is the alternating sum
-`d = ∑ₖ (-1)ᵏ rₖ` of the restrictions `rₖ : F({i₀ < ⋯ < iₚ}) ⟶ F({i₀ < ⋯ < îₖ < ⋯ < iₚ})`.
-In terms of the deleted index `i ∈ s`, the sign is `(-1)` to the number of elements of `s` below
-`i`.
+Let $`\iota` be a linearly ordered type and let
+$`F \colon \operatorname{Finset}(\iota)^{\mathrm{op}} \to C` be a functor to a preadditive category
+with coproducts, so that $`F` assigns an object $`F(s)` to every finite set $`s` of indices and a
+restriction $`F(s) \longrightarrow F(t)` to every inclusion $`t \subseteq s`. The ordered Čech
+complex of $`F` is the chain complex whose degree $`p` term is the coproduct of the $`F(s)` over the
+sets $`s = \{i_0 < \cdots < i_p\}` with $`p + 1` elements, and whose differential is the alternating
+sum $`d = \sum_k (-1)^k r_k` of the restrictions
+$`r_k \colon F(\{i_0 < \cdots < i_p\}) \longrightarrow F(\{i_0 < \cdots < \hat{i}_k < \cdots < i_p\})`.
+In terms of the deleted index $`i \in s`, the sign is $`(-1)` to the number of elements of $`s`
+below $`i`.
 
 The main example is a covariant theory evaluated on the finite intersections of an open cover
-`U : ι → Opens X`, `s ↦ C(⋂_{i ∈ s} U i)`: for singular chains this gives the Čech double complex
-of the cover. Unlike Mathlib's Čech complex `CategoryTheory.cechComplexFunctor`, which is indexed
-by all tuples `Fin (p + 1) → ι`, the ordered complex only involves strictly increasing tuples, so
-it vanishes above the cardinality of a finite index type. The value `F(∅)` receives the
-augmentation `∑ᵢ F({i}) ⟶ F(∅)`.
+$`U \colon \iota \to \operatorname{Opens}(X)`, $`s \mapsto C(\bigcap_{i \in s} U(i))`: for singular
+chains this gives the Čech double complex of the cover. Unlike Mathlib's Čech complex
+{name (scope := "Mathlib.CategoryTheory.Sites.SheafCohomology.Cech")}`CategoryTheory.cechComplexFunctor`,
+which is indexed by all tuples {forward_lean}`Fin (p + 1) → ι`, the ordered complex only involves
+strictly increasing tuples, so it vanishes above the cardinality of a finite index type. The value
+$`F(\emptyset)` receives the augmentation $`\sum_i F(\{i\}) \longrightarrow F(\emptyset)`.
 
 ## Main definitions
 
-* `CategoryTheory.Functor.orderedCechComplex F`: the ordered Čech complex of `F`; its terms are
-  coproducts (`Functor.isColimitOrderedCechComplexCofan`), its differential is characterised on
-  summands by `Functor.ι_orderedCechComplex_d`, and it vanishes from the cardinality of a finite
-  index type on (`Functor.isZero_orderedCechComplex_X`).
-* `CategoryTheory.orderedCechComplexFunctor C ι`: the ordered Čech complex as a functor of `F`.
-* `CategoryTheory.Functor.orderedCechAugmentation F`: the augmentation to `F(∅)`, placed in
-  degree `0`, which restricts each summand `F({i})` to `F(∅)`.
+* {forward}`CategoryTheory.Functor.orderedCechComplex` of $`F`: the ordered Čech complex of $`F`;
+  its terms are coproducts
+  ({forward (full := CategoryTheory.Functor.isColimitOrderedCechComplexCofan)}`Functor.isColimitOrderedCechComplexCofan`),
+  its differential is characterised on summands by
+  {forward (full := CategoryTheory.Functor.ι_orderedCechComplex_d)}`Functor.ι_orderedCechComplex_d`,
+  and it vanishes from the cardinality of a finite index type on
+  ({forward (full := CategoryTheory.Functor.isZero_orderedCechComplex_X)}`Functor.isZero_orderedCechComplex_X`).
+* {forward_lean}`CategoryTheory.orderedCechComplexFunctor C ι`: the ordered Čech complex as a
+  functor of $`F`.
+* {forward_lean}`CategoryTheory.Functor.orderedCechAugmentation F`: the augmentation to
+  $`F(\emptyset)`, placed in degree $`0`, which restricts each summand $`F(\{i\})` to
+  $`F(\emptyset)`.
 
 ## References
 
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in
   Mathematics 82, Springer, 1982, §8 (the generalized Mayer–Vietoris principle).
 -/
 
@@ -67,8 +78,9 @@ namespace Functor
 
 variable (F : (Finset ι)ᵒᵖ ⥤ C)
 
-/-- The restriction from the summand `F(s)` to the summand `F(t)` of the coproduct of the values
-of `F` on the sets of size `n + 1`, for a subset `t ⊆ s`; it vanishes when `t` has another size. -/
+/-- The restriction from the summand $`F(s)` to the summand $`F(t)` of the coproduct of the values
+of {lean}`F` on the sets of size $`n + 1`, for a subset $`t \subseteq s`; it vanishes when {lean}`t`
+has another size. -/
 private def orderedCechRestrict (n : ℕ) {s t : Finset ι} (h : t ⊆ s) :
     F.obj (op s) ⟶ ∐ fun u : {u : Finset ι // #u = n + 1} ↦ F.obj (op u.val) :=
   if ht : #t = n + 1 then
@@ -81,8 +93,8 @@ private lemma orderedCechRestrict_congr (n : ℕ) {s t t' : Finset ι} (h : t �
   subst e
   rfl
 
-/-- The ordered Čech differential, sending the summand `F(s)` to the alternating sum of its
-restrictions to the sets `s \ {i}`. -/
+/-- The ordered Čech differential, sending the summand $`F(s)` to the alternating sum of its
+restrictions to the sets $`s \setminus \{i\}`. -/
 private def orderedCechD (n : ℕ) :
     (∐ fun s : {s : Finset ι // #s = n + 1 + 1} ↦ F.obj (op s.val)) ⟶
       ∐ fun s : {s : Finset ι // #s = n + 1} ↦ F.obj (op s.val) :=
@@ -139,28 +151,31 @@ private lemma orderedCechD_comp_orderedCechD (n : ℕ) :
   · rintro ⟨i, j⟩ _
     rfl
 
-/-- The ordered Čech complex of a functor `F` on finite sets of indices: in degree `p` it is the
-coproduct of the `F(s)` over the sets `s = {i₀ < ⋯ < iₚ}` with `p + 1` elements, with differential
-`∑ₖ (-1)ᵏ` times the restriction deleting `iₖ`. It is characterised by the inclusions
-`Functor.orderedCechComplexι` of the summands, which are a coproduct cocone, and by
-`Functor.ι_orderedCechComplex_d`. -/
+/-- The ordered Čech complex of a functor {lean}`F` on finite sets of indices: in degree $`p` it is
+the coproduct of the $`F(s)` over the sets $`s = \{i_0 < \cdots < i_p\}` with $`p + 1` elements,
+with differential $`\sum_k (-1)^k` times the restriction deleting $`i_k`. It is characterised by the
+inclusions {forward}`Functor.orderedCechComplexι` of the summands, which are a coproduct cocone, and
+by {forward}`Functor.ι_orderedCechComplex_d`. -/
 def orderedCechComplex : ChainComplex C ℕ :=
   ChainComplex.of (fun p ↦ ∐ fun s : {s : Finset ι // #s = p + 1} ↦ F.obj (op s.val))
     F.orderedCechD F.orderedCechD_comp_orderedCechD
 
-/-- The inclusion of the summand `F(s)` into the degree `p` term of the ordered Čech complex, for
-a set `s` with `p + 1` elements. -/
+/-- The inclusion of the summand $`F(s)` into the degree {lean}`p` term of the ordered Čech complex,
+for a set {lean}`s` with $`p + 1` elements. -/
 def orderedCechComplexι {p : ℕ} (s : {s : Finset ι // #s = p + 1}) :
     F.obj (op s.val) ⟶ F.orderedCechComplex.X p :=
   Sigma.ι (fun s : {s : Finset ι // #s = p + 1} ↦ F.obj (op s.val)) s
 
-/-- The morphism out of the degree `p` term of the ordered Čech complex given on each summand. -/
+/-- The morphism out of the degree {lean}`p` term of the ordered Čech complex given on each summand.
+-/
 def orderedCechComplexDesc {p : ℕ} {A : C}
     (f : ∀ s : {s : Finset ι // #s = p + 1}, F.obj (op s.val) ⟶ A) :
     F.orderedCechComplex.X p ⟶ A :=
   Sigma.desc f
 
-/-- The morphism `Functor.orderedCechComplexDesc f` restricts to `f s` on the summand `F(s)`. -/
+/-- The morphism {name}`Functor.orderedCechComplexDesc` applied to {lean}`f` restricts to
+{lean}`f s` on the summand $`F(s)`.
+-/
 @[reassoc (attr := simp)]
 lemma ι_orderedCechComplexDesc {p : ℕ} {A : C}
     (f : ∀ s : {s : Finset ι // #s = p + 1}, F.obj (op s.val) ⟶ A)
@@ -168,8 +183,9 @@ lemma ι_orderedCechComplexDesc {p : ℕ} {A : C}
     F.orderedCechComplexι s ≫ F.orderedCechComplexDesc f = f s :=
   Sigma.ι_comp_desc f s
 
-/-- The summand inclusions `Functor.orderedCechComplexι` exhibit the degree `p` term of the ordered
-Čech complex as the coproduct of the `F(s)` over the sets `s` with `p + 1` elements. -/
+/-- The summand inclusions {name}`Functor.orderedCechComplexι` exhibit the degree {lean}`p` term of
+the ordered Čech complex as the coproduct of the $`F(s)` over the sets $`s` with $`p + 1` elements.
+-/
 def isColimitOrderedCechComplexCofan (p : ℕ) :
     IsColimit (Cofan.mk (F.orderedCechComplex.X p) (F.orderedCechComplexι (p := p))) :=
   coproductIsCoproduct _
@@ -180,8 +196,8 @@ lemma orderedCechComplex_hom_ext {p : ℕ} {A : C} {f g : F.orderedCechComplex.X
     (h : ∀ s, F.orderedCechComplexι s ≫ f = F.orderedCechComplexι s ≫ g) : f = g :=
   Sigma.hom_ext _ _ h
 
-/-- The ordered Čech complex vanishes in the degrees `p` at least the cardinality of a finite index
-type, as there is no set of `p + 1` indices. -/
+/-- The ordered Čech complex vanishes in the degrees {lean}`p` at least the cardinality of a finite
+index type, as there is no set of $`p + 1` indices. -/
 lemma isZero_orderedCechComplex_X [Fintype ι] {p : ℕ} (hp : Fintype.card ι ≤ p) :
     IsZero (F.orderedCechComplex.X p) := by
   rw [IsZero.iff_id_eq_zero]
@@ -195,9 +211,9 @@ private lemma orderedCechComplex_d (p : ℕ) :
   exact ChainComplex.of_d (fun p ↦ ∐ fun s : {s : Finset ι // #s = p + 1} ↦ F.obj (op s.val))
     F.orderedCechD p
 
-/-- The ordered Čech differential on the summand of `s = {i₀ < ⋯ < iₚ₊₁}` is the alternating sum
-of the restrictions deleting one index `i`, with sign `(-1)` to the number of elements of `s`
-below `i`. -/
+/-- The ordered Čech differential on the summand of $`s = \{i_0 < \cdots < i_{p+1}\}` is the
+alternating sum of the restrictions deleting one index $`i`, with sign $`(-1)` to the number of
+elements of {lean}`s` below $`i`. -/
 @[reassoc]
 lemma ι_orderedCechComplex_d {p : ℕ} (s : {s : Finset ι // #s = p + 1 + 1}) :
     F.orderedCechComplexι s ≫ F.orderedCechComplex.d (p + 1) p =
@@ -222,8 +238,8 @@ private lemma map_comp_orderedCechComplexι_congr {p : ℕ} {s t t' : Finset ι}
   subst e
   rfl
 
-/-- On the summand of a pair `{a < b}`, the ordered Čech differential is the restriction to `F({b})`
-minus the restriction to `F({a})`. -/
+/-- On the summand of a pair $`\{a < b\}`, the ordered Čech differential is the restriction to
+$`F(\{b\})` minus the restriction to $`F(\{a\})`. -/
 @[reassoc]
 lemma ι_orderedCechComplex_d_pair {a b : ι} (hab : a < b) :
     F.orderedCechComplexι (p := 0 + 1) ⟨{a, b}, card_pair hab.ne⟩ ≫ F.orderedCechComplex.d 1 0 =
@@ -248,14 +264,16 @@ lemma ι_orderedCechComplex_d_pair {a b : ι} (hab : a < b) :
     simp only [mem_insert, mem_singleton] at hx'
     exact (hx'.elim hx.1 hx.2).elim
 
-/-- The augmentation of the ordered Čech complex: the summand `F({i})` of the degree `0` term is
-restricted to `F(∅)`. It vanishes on the boundaries
-(`Functor.orderedCechComplex_d_comp_orderedCechAugmentation`), so it augments the complex by
-`F(∅)` in the sense of `ChainComplex.augment`. -/
+/-- The augmentation of the ordered Čech complex: the summand $`F(\{i\})` of the degree $`0` term is
+restricted to $`F(\emptyset)`. It vanishes on the boundaries
+({forward}`Functor.orderedCechComplex_d_comp_orderedCechAugmentation`), so it augments the complex
+by $`F(\emptyset)` in the sense of
+{name (scope := "Mathlib.Algebra.Homology.Augment")}`ChainComplex.augment`. -/
 def orderedCechAugmentation : F.orderedCechComplex.X 0 ⟶ F.obj (op ∅) :=
   F.orderedCechComplexDesc fun s ↦ F.map (homOfLE s.val.empty_subset).op
 
-/-- The augmentation restricts the summand `F({i})` of the degree `0` term to `F(∅)`. -/
+/-- The augmentation restricts the summand $`F(\{i\})` of the degree $`0` term to $`F(\emptyset)`.
+-/
 @[reassoc (attr := simp)]
 lemma ι_orderedCechAugmentation (s : {s : Finset ι // #s = 0 + 1}) :
     F.orderedCechComplexι s ≫ F.orderedCechAugmentation = F.map (homOfLE s.val.empty_subset).op :=
@@ -288,7 +306,7 @@ namespace NatTrans
 variable {F G H : (Finset ι)ᵒᵖ ⥤ C}
 
 /-- The chain map of ordered Čech complexes induced by a natural transformation, acting summand by
-summand (`NatTrans.ι_orderedCechComplexMap_f`). -/
+summand ({forward}`NatTrans.ι_orderedCechComplexMap_f`). -/
 def orderedCechComplexMap (α : F ⟶ G) : F.orderedCechComplex ⟶ G.orderedCechComplex where
   f p := F.orderedCechComplexDesc fun s ↦ α.app (op s.val) ≫ G.orderedCechComplexι s
   comm' := by
@@ -300,7 +318,7 @@ def orderedCechComplexMap (α : F ⟶ G) : F.orderedCechComplex ⟶ G.orderedCec
     rw [Preadditive.comp_zsmul, Preadditive.zsmul_comp, Category.assoc,
       Functor.ι_orderedCechComplexDesc, NatTrans.naturality_assoc]
 
-/-- The chain map induced by `α` restricts to `α` on the summand `F(s)`. -/
+/-- The chain map induced by {lean}`α` restricts to {lean}`α` on the summand $`F(s)`. -/
 @[reassoc (attr := simp)]
 lemma ι_orderedCechComplexMap_f (α : F ⟶ G) {p : ℕ} (s : {s : Finset ι // #s = p + 1}) :
     F.orderedCechComplexι s ≫ (orderedCechComplexMap α).f p =
@@ -319,7 +337,7 @@ lemma orderedCechComplexMap_comp (α : F ⟶ G) (β : G ⟶ H) :
   ext p s
   simp
 
-/-- The augmentation is natural in `F`. -/
+/-- The augmentation is natural in {lean}`F`. -/
 @[reassoc (attr := simp)]
 lemma orderedCechComplexMap_f_zero_comp_orderedCechAugmentation (α : F ⟶ G) :
     (orderedCechComplexMap α).f 0 ≫ G.orderedCechAugmentation =
@@ -330,7 +348,7 @@ lemma orderedCechComplexMap_f_zero_comp_orderedCechAugmentation (α : F ⟶ G) :
 end NatTrans
 
 variable (C ι) in
-/-- The ordered Čech complex `Functor.orderedCechComplex` as a functor of `F`. -/
+/-- The ordered Čech complex {name}`Functor.orderedCechComplex` as a functor of $`F`. -/
 @[expose, simps]
 def orderedCechComplexFunctor : ((Finset ι)ᵒᵖ ⥤ C) ⥤ ChainComplex C ℕ where
   obj F := F.orderedCechComplex

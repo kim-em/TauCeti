@@ -10,18 +10,21 @@ public import TauCeti.LinearAlgebra.Pi.Blocks
 public import TauCeti.LinearAlgebra.Pi.Idempotent
 public import TauCeti.RingTheory.Idempotents.Triangular
 import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hypercubes of chain complexes
 
-A hypercube of chain complexes, in the sense of Manolescu and Ozsváth, has a module `C S` at
-every vertex `S` of the cube, the subsets `S` of a finite set `ι` of directions ordered by
-inclusion, and an arrow `D_{S,T} : C S → C T` for every pair of vertices `S ⊆ T`, subject to
-the relation
+A hypercube of chain complexes, in the sense of Manolescu and Ozsváth, has a module $`C(S)` at every
+vertex $`S` of the cube, the subsets $`S` of a finite set $`\iota` of directions ordered by
+inclusion, and an arrow $`D_{S,T} : C S \to C T` for every pair of vertices $`S \subseteq T`,
+subject to the relation
 
-`∑_{S ⊆ U ⊆ T} D_{U,T} ∘ D_{S,U} = 0` for all `S ⊆ T`.
+$`\sum_{S \subseteq U \subseteq T} D_{U,T} \circ D_{S,U} = 0` for all $`S \subseteq T`.
 
-The diagonal arrows `D_{S,S}` make each vertex a chain complex; the arrows `D_{S, S ∪ {a}}`
+The diagonal arrows $`D_{S,S}` make each vertex a chain complex; the arrows $`D_{S, S \cup \{a\}}`
 along the edges are chain maps, up to the sign convention; the arrow along the diagonal of a
 square face is a null-homotopy of the sum of the two composites of edge maps around the face; and
 the arrows along higher-dimensional diagonals are the higher homotopies. These are the
@@ -32,39 +35,42 @@ squares to zero.
 
 ## Main definitions
 
-* `TauCeti.ChainHypercube R C`: the hypercube structures on the family `C` of `R`-modules indexed
-  by `Finset ι`. The arrows are recorded for all pairs of vertices and vanish unless `S ⊆ T`, so
-  that the structure is determined by its arrows (`TauCeti.ChainHypercube.ext`).
-* `TauCeti.ChainHypercube.total`: the total differential on `Π S, C S`, the sum of all arrows.
-* `TauCeti.ChainHypercube.ofTotal`: the hypercube whose arrows are the components of a
-  square-zero endomorphism of `Π S, C S` that does not decrease the vertex.
-* `TauCeti.ChainHypercube.vertexDifferential`: the direct sum of the vertex differentials.
-* The negative `-H` of a hypercube `H`, with the arrows `-D_{S,T}`
-  (`TauCeti.ChainHypercube.arrow_neg`).
+* {forward}`TauCeti.ChainHypercube` $`R` $`C`: the hypercube structures on the family $`C` of
+  $`R`-modules indexed by {forward_lean}`Finset ι`. The arrows are recorded for all pairs of
+  vertices and vanish unless $`S \subseteq T`, so that the structure is determined by its arrows
+  ({forward}`TauCeti.ChainHypercube.ext`).
+* {forward}`TauCeti.ChainHypercube.total`: the total differential on $`\Pi S, C S`, the sum of all
+  arrows.
+* {forward}`TauCeti.ChainHypercube.ofTotal`: the hypercube whose arrows are the components of a
+  square-zero endomorphism of $`\Pi S, C S` that does not decrease the vertex.
+* {forward}`TauCeti.ChainHypercube.vertexDifferential`: the direct sum of the vertex differentials.
+* The negative $`-H` of a hypercube $`H`, with the arrows $`-D_{S,T}`
+  ({forward}`TauCeti.ChainHypercube.arrow_neg`).
 
 ## Main results
 
-* `TauCeti.ChainHypercube.total_comp_total`: the total differential squares to zero, and
-  `TauCeti.ChainHypercube.totalEquiv` identifies hypercubes with square-zero endomorphisms of
-  `Π S, C S` that do not decrease the vertex.
-* `TauCeti.ChainHypercube.sum_powerset_arrow_comp_arrow`: the relation in the form of Manolescu
-  and Ozsváth, a sum over the vertices `S ∪ V` for `V ⊆ T \ S`.
-* `TauCeti.ChainHypercube.arrow_comp_arrow_self`,
-  `TauCeti.ChainHypercube.arrow_comp_arrow_add_arrow_comp_arrow_of_covBy`,
-  `TauCeti.ChainHypercube.arrow_comp_arrow_add_arrow_comp_arrow_add_of_insert_insert`: the relation
-  on the vertices, along the edges and on the square faces of the cube.
-* `TauCeti.ChainHypercube.arrow_comp_arrow_comm_of_insert_insert`: in characteristic two, the edge
-  maps around a square face whose corner vertices have no differential commute.
-* `TauCeti.ChainHypercube.isStrictlyTriangular_total_sub_vertexDifferential`: the arrows between
-  distinct vertices form an endomorphism that is strictly triangular with respect to the
-  coordinate idempotents of `Π S, C S` (`LinearMap.completeOrthogonalIdempotents_single_comp_proj`).
-  So for a contraction whose homotopy commutes with these idempotents, homological perturbation
-  along them is a finite computation
-  (`TauCeti.LinearSpecialContraction.perturbationSeries_eq_sum_of_isStrictlyTriangular`).
+* {forward}`TauCeti.ChainHypercube.total_comp_total`: the total differential squares to zero, and
+  {forward}`TauCeti.ChainHypercube.totalEquiv` identifies hypercubes with square-zero endomorphisms
+  of $`\Pi S, C S` that do not decrease the vertex.
+* {forward}`TauCeti.ChainHypercube.sum_powerset_arrow_comp_arrow`: the relation in the form of
+  Manolescu and Ozsváth, a sum over the vertices $`S \cup V` for $`V \subseteq T \setminus S`.
+* {forward}`TauCeti.ChainHypercube.arrow_comp_arrow_self`,
+  {forward}`TauCeti.ChainHypercube.arrow_comp_arrow_add_arrow_comp_arrow_of_covBy`,
+  {forward}`TauCeti.ChainHypercube.arrow_comp_arrow_add_arrow_comp_arrow_add_of_insert_insert`: the
+  relation on the vertices, along the edges and on the square faces of the cube.
+* {forward}`TauCeti.ChainHypercube.arrow_comp_arrow_comm_of_insert_insert`: in characteristic two,
+  the edge maps around a square face whose corner vertices have no differential commute.
+* {forward}`TauCeti.ChainHypercube.isStrictlyTriangular_total_sub_vertexDifferential`: the arrows
+  between distinct vertices form an endomorphism that is strictly triangular with respect to the
+  coordinate idempotents of $`\Pi S, C S`
+  ({name}`LinearMap.completeOrthogonalIdempotents_single_comp_proj`). So for a contraction whose
+  homotopy commutes with these idempotents, homological perturbation along them is a finite
+  computation
+  ({name (scope := "TauCeti.Algebra.Homology.Contraction.Perturbation.Triangular")}`TauCeti.LinearSpecialContraction.perturbationSeries_eq_sum_of_isStrictlyTriangular`).
 
 ## References
 
-* C. Manolescu and P. Ozsváth, *Heegaard Floer homology and integer surgeries on links*,
+* C. Manolescu and P. Ozsváth, _Heegaard Floer homology and integer surgeries on links_,
   arXiv:1011.1317 (hypercubes and hyperboxes of chain complexes).
 -/
 
@@ -77,13 +83,15 @@ namespace TauCeti
 variable (R : Type*) {ι : Type*} [Fintype ι] (C : Finset ι → Type*) [Semiring R]
   [∀ S, AddCommMonoid (C S)] [∀ S, Module R (C S)]
 
-/-- A **hypercube of chain complexes** on the modules `C S` at the vertices `S ⊆ ι`: arrows
-`D_{S,T} : C S → C T`, vanishing unless `S ⊆ T`, such that `∑_{S ⊆ U ⊆ T} D_{U,T} ∘ D_{S,U} = 0`
-for all `S ⊆ T` (Manolescu–Ozsváth). The arrows are recorded for all pairs of vertices, so that a
-hypercube is determined by its arrows. -/
+/-- A *hypercube of chain complexes* on the modules $`C(S)` at the vertices $`S \subseteq \iota`:
+arrows $`D_{S,T} : C S \to C T`, vanishing unless $`S \subseteq T`, such that
+$`\sum_{S \subseteq U \subseteq T} D_{U,T} \circ D_{S,U} = 0` for all $`S \subseteq T`
+(Manolescu–Ozsváth). The arrows are recorded for all pairs of vertices, so that a hypercube is
+determined by its arrows. -/
 @[ext]
 structure ChainHypercube where
-  /-- The arrow from the vertex `S` to the vertex `T`; it vanishes unless `S ⊆ T`. -/
+  /-- The arrow from the vertex {lean}`S` to the vertex {lean}`T`; it vanishes unless
+  $`S \subseteq T`. -/
   arrow (S T : Finset ι) : C S →ₗ[R] C T
   arrow_eq_zero ⦃S T : Finset ι⦄ : ¬S ⊆ T → arrow S T = 0
   sum_arrow_comp_arrow_of_subset ⦃S T : Finset ι⦄ : S ⊆ T → ∑ U, arrow U T ∘ₗ arrow S U = 0
@@ -97,30 +105,31 @@ variable {R C} {C' C'' : Finset ι → Type*} [∀ S, AddCommMonoid (C' S)] [∀
   {g : ∀ S T, C' S →ₗ[R] C'' T}
 
 omit [Fintype ι] in
-/-- For two families of maps between the vertices that vanish unless `S ⊆ T`, the composite
-`g_{U,T} ∘ f_{S,U}` vanishes unless `U` lies between `S` and `T`. -/
+/-- For two families of maps between the vertices that vanish unless $`S \subseteq T`, the composite
+$`g_{U,T} \circ f_{S,U}` vanishes unless {lean}`U` lies between {lean}`S` and {lean}`T`. -/
 theorem comp_eq_zero_of_not_subset (hf : ∀ ⦃S T⦄, ¬S ⊆ T → f S T = 0)
     (hg : ∀ ⦃S T⦄, ¬S ⊆ T → g S T = 0) {S U T : Finset ι} (h : ¬(S ⊆ U ∧ U ⊆ T)) :
     g U T ∘ₗ f S U = 0 := by
   rcases not_and_or.1 h with h | h <;> simp [hf h, hg h]
 
-/-- For two families of maps between the vertices that vanish unless `S ⊆ T`, the sum
-`∑_U g_{U,T} ∘ f_{S,U}` vanishes unless `S ⊆ T`. -/
+/-- For two families of maps between the vertices that vanish unless $`S \subseteq T`, the sum
+$`\sum_U g_{U,T} \circ f_{S,U}` vanishes unless $`S \subseteq T`. -/
 theorem sum_comp_eq_zero_of_not_subset (hf : ∀ ⦃S T⦄, ¬S ⊆ T → f S T = 0)
     (hg : ∀ ⦃S T⦄, ¬S ⊆ T → g S T = 0) {S T : Finset ι} (h : ¬S ⊆ T) :
     ∑ U, g U T ∘ₗ f S U = 0 :=
   Finset.sum_eq_zero fun _ _ ↦ comp_eq_zero_of_not_subset hf hg fun h' ↦ h (h'.1.trans h'.2)
 
-/-- For two families of maps between the vertices that vanish unless `S ⊆ T`, the sum
-`∑_U g_{U,S} ∘ f_{S,U}` from a vertex to itself is the single term `g_{S,S} ∘ f_{S,S}`. -/
+/-- For two families of maps between the vertices that vanish unless $`S \subseteq T`, the sum
+$`\sum_U g_{U,S} \circ f_{S,U}` from a vertex to itself is the single term $`g_{S,S} \circ f_{S,S}`.
+-/
 theorem sum_comp_self (hf : ∀ ⦃S T⦄, ¬S ⊆ T → f S T = 0) (hg : ∀ ⦃S T⦄, ¬S ⊆ T → g S T = 0)
     (S : Finset ι) : ∑ U, g U S ∘ₗ f S U = g S S ∘ₗ f S S :=
   Fintype.sum_eq_single S fun _ hU ↦
     comp_eq_zero_of_not_subset hf hg fun h ↦ hU (h.2.antisymm h.1)
 
-/-- For two families of maps between the vertices that vanish unless `S ⊆ T`, if `f_{S,U}`
-vanishes for every `S ⊆ U ⊂ T`, the sum `∑_U g_{U,T} ∘ f_{S,U}` is the single term
-`g_{T,T} ∘ f_{S,T}`. -/
+/-- For two families of maps between the vertices that vanish unless $`S \subseteq T`, if $`f_{S,U}`
+vanishes for every $`S \subseteq U \subset T`, the sum $`\sum_U g_{U,T} \circ f_{S,U}` is the single
+term $`g_{T,T} \circ f_{S,T}`. -/
 theorem sum_comp_eq_self_comp (hf : ∀ ⦃S T⦄, ¬S ⊆ T → f S T = 0)
     (hg : ∀ ⦃S T⦄, ¬S ⊆ T → g S T = 0) {S T : Finset ι}
     (h : ∀ ⦃U⦄, S ⊆ U → U ⊂ T → f S U = 0) : ∑ U, g U T ∘ₗ f S U = g T T ∘ₗ f S T :=
@@ -131,9 +140,9 @@ theorem sum_comp_eq_self_comp (hf : ∀ ⦃S T⦄, ¬S ⊆ T → f S T = 0)
       · exact comp_eq_zero_of_not_subset hf hg fun h' ↦ hSU h'.1
     · exact comp_eq_zero_of_not_subset hf hg fun h' ↦ hUT h'.2
 
-/-- For two families of maps between the vertices that vanish unless `S ⊆ T`, if `g_{U,T}`
-vanishes for every `S ⊂ U ⊆ T`, the sum `∑_U g_{U,T} ∘ f_{S,U}` is the single term
-`g_{S,T} ∘ f_{S,S}`. -/
+/-- For two families of maps between the vertices that vanish unless $`S \subseteq T`, if $`g_{U,T}`
+vanishes for every $`S \subset U \subseteq T`, the sum $`\sum_U g_{U,T} \circ f_{S,U}` is the single
+term $`g_{S,T} \circ f_{S,S}`. -/
 theorem sum_comp_eq_comp_self (hf : ∀ ⦃S T⦄, ¬S ⊆ T → f S T = 0)
     (hg : ∀ ⦃S T⦄, ¬S ⊆ T → g S T = 0) {S T : Finset ι}
     (h : ∀ ⦃U⦄, S ⊂ U → U ⊆ T → g U T = 0) : ∑ U, g U T ∘ₗ f S U = g S T ∘ₗ f S S :=
@@ -153,21 +162,24 @@ theorem arrow_comp_arrow_eq_zero {S U T : Finset ι} (h : ¬(S ⊆ U ∧ U ⊆ T
     H.arrow U T ∘ₗ H.arrow S U = 0 :=
   comp_eq_zero_of_not_subset H.arrow_eq_zero H.arrow_eq_zero h
 
-/-- **The hypercube relation**: `∑_U D_{U,T} ∘ D_{S,U} = 0` for all vertices `S` and `T`. -/
+/-- *The hypercube relation*: $`\sum_U D_{U,T} \circ D_{S,U} = 0` for all vertices {lean}`S` and
+{lean}`T`. -/
 theorem sum_arrow_comp_arrow (S T : Finset ι) : ∑ U, H.arrow U T ∘ₗ H.arrow S U = 0 := by
   by_cases hST : S ⊆ T
   · exact H.sum_arrow_comp_arrow_of_subset hST
   · exact sum_comp_eq_zero_of_not_subset H.arrow_eq_zero H.arrow_eq_zero hST
 
-/-- The hypercube relation as a sum over the vertices between `S` and `T`. -/
+/-- The hypercube relation as a sum over the vertices between {lean}`S` and {lean}`T`. -/
 theorem sum_Icc_arrow_comp_arrow [DecidableEq ι] (S T : Finset ι) :
     ∑ U ∈ Icc S T, H.arrow U T ∘ₗ H.arrow S U = 0 := by
   rw [← H.sum_arrow_comp_arrow S T]
   exact sum_subset (subset_univ _) fun U _ hU ↦
     H.arrow_comp_arrow_eq_zero (by simpa using hU)
 
-/-- **The hypercube relation in the form of Manolescu and Ozsváth**: for `S ⊆ T`, the sum over
-the vertices `S ∪ V` with `V ⊆ T \ S` of `D_{S ∪ V, T} ∘ D_{S, S ∪ V}` vanishes. -/
+/-- *The hypercube relation in the form of Manolescu and Ozsváth*: for $`S \subseteq T`, the sum
+over the vertices $`S \cup V` with $`V \subseteq T \setminus S` of
+$`D_{S \cup V, T} \circ D_{S, S \cup V}` vanishes.
+-/
 theorem sum_powerset_arrow_comp_arrow [DecidableEq ι] {S T : Finset ι} (hST : S ⊆ T) :
     ∑ V ∈ (T \ S).powerset, H.arrow (S ∪ V) T ∘ₗ H.arrow S (S ∪ V) = 0 := by
   rw [← H.sum_Icc_arrow_comp_arrow S T, Icc_eq_image_powerset hST, sum_image]
@@ -176,19 +188,19 @@ theorem sum_powerset_arrow_comp_arrow [DecidableEq ι] {S T : Finset ι} (hST : 
   rw [← union_sdiff_cancel_left (disjoint_sdiff.mono_right hV), hVW,
     union_sdiff_cancel_left (disjoint_sdiff.mono_right hW)]
 
-/-- **Vertices are chain complexes**: the diagonal arrow `D_{S,S}` squares to zero. -/
+/-- *Vertices are chain complexes*: the diagonal arrow $`D_{S,S}` squares to zero. -/
 @[simp]
 theorem arrow_comp_arrow_self (S : Finset ι) : H.arrow S S ∘ₗ H.arrow S S = 0 := by
   rw [← H.sum_arrow_comp_arrow S S, sum_comp_self H.arrow_eq_zero H.arrow_eq_zero]
 
-/-- Elementwise form of `ChainHypercube.arrow_comp_arrow_self`: `D_{S,S} (D_{S,S} x) = 0`. -/
+/-- Elementwise form of {name}`ChainHypercube.arrow_comp_arrow_self`: $`D_{S,S} (D_{S,S} x) = 0`. -/
 @[simp]
 theorem arrow_comp_arrow_self_apply (S : Finset ι) (x : C S) : H.arrow S S (H.arrow S S x) = 0 :=
   LinearMap.congr_fun (H.arrow_comp_arrow_self S) x
 
-/-- **Edges are chain maps**: along an edge `S ⋖ T` of the cube, that is `T = S ∪ {a}` for some
-`a ∉ S`, the edge arrow `D_{S,T}` anticommutes with the vertex differentials,
-`D_{T,T} ∘ D_{S,T} + D_{S,T} ∘ D_{S,S} = 0`. -/
+/-- *Edges are chain maps*: along an edge {lean}`S ⋖ T` of the cube, that is $`T = S \cup \{a\}` for
+some $`a \notin S`, the edge arrow $`D_{S,T}` anticommutes with the vertex differentials,
+$`D_{T,T} \circ D_{S,T} + D_{S,T} \circ D_{S,S} = 0`. -/
 theorem arrow_comp_arrow_add_arrow_comp_arrow_of_covBy {S T : Finset ι} (hST : S ⋖ T) :
     H.arrow T T ∘ₗ H.arrow S T + H.arrow S T ∘ₗ H.arrow S S = 0 := by
   rw [← H.sum_arrow_comp_arrow S T, Fintype.sum_eq_add T S hST.ne']
@@ -196,10 +208,11 @@ theorem arrow_comp_arrow_add_arrow_comp_arrow_of_covBy {S T : Finset ι} (hST : 
   refine H.arrow_comp_arrow_eq_zero fun h ↦ ?_
   rcases hST.wcovBy.eq_or_eq h.1 h.2 with rfl | rfl <;> simp_all
 
-/-- **The relation on a square face**: from `S` to `T = S ∪ {a, b}`, for distinct `a, b ∉ S`, the
-two composites of edge arrows around the square, `D_{S ∪ {a},T} ∘ D_{S,S ∪ {a}}` and
-`D_{S ∪ {b},T} ∘ D_{S,S ∪ {b}}`, sum to minus the terms `D_{T,T} ∘ D_{S,T} + D_{S,T} ∘ D_{S,S}`, so
-the diagonal arrow `D_{S,T}` is a null-homotopy of the sum of the two composites. -/
+/-- *The relation on a square face*: from {lean}`S` to $`T = S \cup \{a, b\}`, for distinct
+$`a, b \notin S`, the two composites of edge arrows around the square,
+$`D_{S \cup \{a\},T} \circ D_{S,S \cup \{a\}}` and $`D_{S \cup \{b\},T} \circ D_{S,S \cup \{b\}}`,
+sum to minus the terms $`D_{T,T} \circ D_{S,T} + D_{S,T} \circ D_{S,S}`, so the diagonal arrow
+$`D_{S,T}` is a null-homotopy of the sum of the two composites. -/
 theorem arrow_comp_arrow_add_arrow_comp_arrow_add_of_insert_insert [DecidableEq ι] {S : Finset ι}
     {a b : ι} (ha : a ∉ S) (hb : b ∉ S) (hab : a ≠ b) :
     H.arrow (insert a S) (insert a (insert b S)) ∘ₗ H.arrow S (insert a S) +
@@ -218,9 +231,9 @@ theorem arrow_comp_arrow_add_arrow_comp_arrow_add_of_insert_insert [DecidableEq 
     (H.sum_powerset_arrow_comp_arrow ((subset_insert _ _).trans (subset_insert _ _)))]
   ac_rfl
 
-/-- **Edge maps around a square anticommute when the corner vertices have no differential**: from
-`S` to `T = S ∪ {a, b}`, for distinct `a, b ∉ S`, if `D_{S,S} = 0` and `D_{T,T} = 0` then the two
-composites of edge arrows around the square sum to zero. -/
+/-- *Edge maps around a square anticommute when the corner vertices have no differential*: from
+{lean}`S` to $`T = S \cup \{a, b\}`, for distinct $`a, b \notin S`, if $`D_{S,S} = 0` and
+$`D_{T,T} = 0` then the two composites of edge arrows around the square sum to zero. -/
 theorem arrow_comp_arrow_add_arrow_comp_arrow_of_insert_insert [DecidableEq ι] {S : Finset ι}
     {a b : ι} (ha : a ∉ S) (hb : b ∉ S) (hab : a ≠ b) (hS : H.arrow S S = 0)
     (hT : H.arrow (insert a (insert b S)) (insert a (insert b S)) = 0) :
@@ -228,9 +241,10 @@ theorem arrow_comp_arrow_add_arrow_comp_arrow_of_insert_insert [DecidableEq ι] 
       H.arrow (insert b S) (insert a (insert b S)) ∘ₗ H.arrow S (insert b S) = 0 := by
   simpa [hS, hT] using H.arrow_comp_arrow_add_arrow_comp_arrow_add_of_insert_insert ha hb hab
 
-/-- **Edge maps around a square commute in characteristic two when the corner vertices have no
-differential**: over a ring with `2 = 0`, from `S` to `T = S ∪ {a, b}`, for distinct `a, b ∉ S`, if
-`D_{S,S} = 0` and `D_{T,T} = 0` then the two composites of edge arrows around the square agree. -/
+/-- *Edge maps around a square commute in characteristic two when the corner vertices have no
+differential*: over a ring with $`2 = 0`, from {lean}`S` to $`T = S \cup \{a, b\}`, for distinct
+$`a, b \notin S`, if $`D_{S,S} = 0` and $`D_{T,T} = 0` then the two composites of edge arrows around
+the square agree. -/
 theorem arrow_comp_arrow_comm_of_insert_insert [DecidableEq ι] (h2 : (2 : R) = 0) {S : Finset ι}
     {a b : ι} (ha : a ∉ S) (hb : b ∉ S) (hab : a ≠ b) (hS : H.arrow S S = 0)
     (hT : H.arrow (insert a (insert b S)) (insert a (insert b S)) = 0) :
@@ -247,13 +261,14 @@ theorem arrow_comp_arrow_comm_of_insert_insert [DecidableEq ι] (h2 : (2 : R) = 
 
 /-! ### The total complex -/
 
-/-- The **total differential** of a hypercube: the endomorphism of `Π S, C S` whose component from
-`S` to `T` is the arrow `D_{S,T}`, assembled from the arrows by `LinearMap.ofBlocks`. -/
+/-- The *total differential* of a hypercube: the endomorphism of {lean}`Π S, C S` whose component
+from $`S` to $`T` is the arrow $`D_{S,T}`, assembled from the arrows by {name}`LinearMap.ofBlocks`.
+-/
 def total : Module.End R ((S : Finset ι) → C S) :=
   LinearMap.ofBlocks H.arrow
 
 /-- The total differential is the endomorphism assembled from the arrows by
-`LinearMap.ofBlocks`. -/
+{name}`LinearMap.ofBlocks`. -/
 theorem total_def : H.total = LinearMap.ofBlocks H.arrow :=
   (rfl)
 
@@ -262,7 +277,7 @@ theorem total_apply (x : (S : Finset ι) → C S) (T : Finset ι) :
     H.total x T = ∑ S, H.arrow S T (x S) :=
   LinearMap.ofBlocks_apply _ _ _
 
-/-- The component of the total differential from `S` to `T` is the arrow `D_{S,T}`. -/
+/-- The component of the total differential from {lean}`S` to {lean}`T` is the arrow $`D_{S,T}`. -/
 @[simp]
 theorem proj_comp_total_comp_single [DecidableEq ι] (S T : Finset ι) :
     LinearMap.proj T ∘ₗ H.total ∘ₗ LinearMap.single R C S = H.arrow S T :=
@@ -272,14 +287,14 @@ theorem proj_comp_total_comp_single [DecidableEq ι] (S T : Finset ι) :
 theorem total_injective : Function.Injective (total : ChainHypercube R C → _) :=
   fun _ _ h ↦ ChainHypercube.ext (LinearMap.ofBlocks_injective h)
 
-/-- **The total differential squares to zero**, so `Π S, C S` with the total differential is a
+/-- *The total differential squares to zero*, so {lean}`Π S, C S` with the total differential is a
 chain complex, the total complex of the hypercube. -/
 @[simp]
 theorem total_comp_total : H.total ∘ₗ H.total = 0 := by
   rw [total_def, LinearMap.ofBlocks_comp_ofBlocks, ← LinearMap.ofBlocks_zero]
   exact congrArg LinearMap.ofBlocks (funext₂ H.sum_arrow_comp_arrow)
 
-/-- Elementwise form of `ChainHypercube.total_comp_total`: `D (D x) = 0`. -/
+/-- Elementwise form of {name}`ChainHypercube.total_comp_total`: $`D(D(x)) = 0`. -/
 @[simp]
 theorem total_comp_total_apply (x : (S : Finset ι) → C S) : H.total (H.total x) = 0 :=
   LinearMap.congr_fun H.total_comp_total x
@@ -288,8 +303,8 @@ section OfTotal
 
 variable [DecidableEq ι]
 
-/-- The hypercube whose arrows are the components of a square-zero endomorphism `δ` of
-`Π S, C S` whose component from `S` to `T` vanishes unless `S ⊆ T`. -/
+/-- The hypercube whose arrows are the components of a square-zero endomorphism {lean}`δ` of
+{lean}`Π S, C S` whose component from $`S` to $`T` vanishes unless $`S \subseteq T`. -/
 def ofTotal (δ : Module.End R ((S : Finset ι) → C S))
     (hδ : ∀ ⦃S T : Finset ι⦄, ¬S ⊆ T → LinearMap.proj T ∘ₗ δ ∘ₗ LinearMap.single R C S = 0)
     (hδδ : δ ∘ₗ δ = 0) : ChainHypercube R C where
@@ -319,9 +334,9 @@ theorem ofTotal_total [DecidableEq ι] :
   ext S T : 3
   simp
 
-/-- **Hypercubes are square-zero endomorphisms that do not decrease the vertex**: a hypercube
-structure on `C` is the same as a square-zero endomorphism of `Π S, C S` whose component from `S`
-to `T` vanishes unless `S ⊆ T`, through the total differential. -/
+/-- *Hypercubes are square-zero endomorphisms that do not decrease the vertex*: a hypercube
+structure on {lean}`C` is the same as a square-zero endomorphism of {lean}`Π S, C S` whose component
+from $`S` to $`T` vanishes unless $`S \subseteq T`, through the total differential. -/
 def totalEquiv [DecidableEq ι] : ChainHypercube R C ≃
     {δ : Module.End R ((S : Finset ι) → C S) //
       (∀ ⦃S T : Finset ι⦄, ¬S ⊆ T → LinearMap.proj T ∘ₗ δ ∘ₗ LinearMap.single R C S = 0) ∧
@@ -345,7 +360,7 @@ theorem totalEquiv_symm_apply [DecidableEq ι]
 
 /-! ### The vertex differentials and the arrows between distinct vertices -/
 
-/-- The direct sum of the **vertex differentials** `D_{S,S}`, the diagonal part of the total
+/-- The direct sum of the *vertex differentials* $`D_{S,S}`, the diagonal part of the total
 differential. -/
 def vertexDifferential : Module.End R ((S : Finset ι) → C S) :=
   LinearMap.piMap fun S ↦ H.arrow S S
@@ -359,7 +374,7 @@ theorem vertexDifferential_apply (x : (S : Finset ι) → C S) (S : Finset ι) :
     H.vertexDifferential x S = H.arrow S S (x S) := by
   simp [vertexDifferential]
 
-/-- The diagonal component of the vertex differential at `S` is the arrow `D_{S,S}`. -/
+/-- The diagonal component of the vertex differential at {lean}`S` is the arrow $`D_{S,S}`. -/
 @[simp]
 theorem proj_comp_vertexDifferential_comp_single_self [DecidableEq ι] (S : Finset ι) :
     LinearMap.proj S ∘ₗ H.vertexDifferential ∘ₗ LinearMap.single R C S = H.arrow S S := by
@@ -379,7 +394,7 @@ theorem vertexDifferential_comp_vertexDifferential :
   ext x S
   exact congr($(H.arrow_comp_arrow_self S) (x S))
 
-/-- Elementwise form of `ChainHypercube.vertexDifferential_comp_vertexDifferential`. -/
+/-- Elementwise form of {name}`ChainHypercube.vertexDifferential_comp_vertexDifferential`. -/
 @[simp]
 theorem vertexDifferential_comp_vertexDifferential_apply (x : (S : Finset ι) → C S) :
     H.vertexDifferential (H.vertexDifferential x) = 0 :=
@@ -397,9 +412,9 @@ theorem commute_single_comp_proj_vertexDifferential [DecidableEq ι] (S : Finset
     · simp [Pi.single_eq_of_ne' hT]
   · simp [Pi.single_eq_of_ne h]
 
-/-- **The arrows between distinct vertices are strictly triangular**: the total differential
-minus the vertex differentials only has components from `S` to `T` for `S ⊂ T`, with respect to
-the coordinate idempotents of `Π S, C S`. -/
+/-- *The arrows between distinct vertices are strictly triangular*: the total differential minus the
+vertex differentials only has components from $`S` to $`T` for $`S \subset T`, with respect to the
+coordinate idempotents of {lean}`Π S, C S`. -/
 theorem isStrictlyTriangular_total_sub_vertexDifferential {R : Type*} [Semiring R]
     [DecidableEq ι] {C : Finset ι → Type*} [∀ S, AddCommGroup (C S)] [∀ S, Module R (C S)]
     (H : ChainHypercube R C) :
@@ -414,8 +429,8 @@ theorem isStrictlyTriangular_total_sub_vertexDifferential {R : Type*} [Semiring 
   · rw [H.arrow_eq_zero fun h' ↦ hST (lt_of_le_of_ne h' h),
       H.proj_comp_vertexDifferential_comp_single_of_ne h]
 
-/-- The component from `S` to `T` of the arrows between distinct vertices vanishes unless
-`S ⊂ T`. -/
+/-- The component from {lean}`S` to {lean}`T` of the arrows between distinct vertices vanishes
+unless $`S \subset T`. -/
 theorem proj_comp_total_sub_vertexDifferential_comp_single_of_not_ssubset {R : Type*} [Semiring R]
     [DecidableEq ι] {C : Finset ι → Type*} [∀ S, AddCommGroup (C S)] [∀ S, Module R (C S)]
     (H : ChainHypercube R C) {S T : Finset ι} (h : ¬S ⊂ T) :
@@ -424,7 +439,7 @@ theorem proj_comp_total_sub_vertexDifferential_comp_single_of_not_ssubset {R : T
     (H.isStrictlyTriangular_total_sub_vertexDifferential.mul_mul_eq_zero h)
 
 /-- Between distinct vertices, the component of the arrows between distinct vertices is the arrow
-of `H`. -/
+of {lean}`H`. -/
 theorem proj_comp_total_sub_vertexDifferential_comp_single_of_ne {R : Type*} [Semiring R]
     [DecidableEq ι] {C : Finset ι → Type*} [∀ S, AddCommGroup (C S)] [∀ S, Module R (C S)]
     (H : ChainHypercube R C) {S T : Finset ι} (h : S ≠ T) :
@@ -444,7 +459,7 @@ namespace TauCeti.ChainHypercube
 variable {R ι : Type*} [Semiring R] [Fintype ι] {C : Finset ι → Type*} [∀ S, AddCommGroup (C S)]
   [∀ S, Module R (C S)]
 
-/-- The **negative** of a hypercube has the arrows `-D_{S,T}`. The hypercube relation is
+/-- The *negative* of a hypercube has the arrows $`-D_{S,T}`. The hypercube relation is
 quadratic in the arrows, so they satisfy it again. Its vertex complexes are those of the
 hypercube with the differentials negated. -/
 instance : Neg (ChainHypercube R C) where

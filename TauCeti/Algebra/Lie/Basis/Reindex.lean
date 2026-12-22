@@ -6,25 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Lie.Basis.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Renumbering the nodes of a Lie algebra basis
 
-A `LieAlgebra.Basis ι H` is a Chevalley-style presentation of a Lie algebra: a Cartan matrix
-indexed by `ι`, three families `h`, `e`, `f` of elements indexed by `ι`, and the relations between
-them. Nothing in the structure depends on which index type is used, so a bijection `ι ≃ ι'`
-transports the whole package.
+A {name}`LieAlgebra.Basis` ι H is a Chevalley-style presentation of a Lie algebra: a Cartan matrix
+indexed by $`\iota`, three families $`h`, $`e`, $`f` of elements indexed by $`\iota`, and the
+relations between them. Nothing in the structure depends on which index type is used, so a bijection
+$`\iota \simeq \iota'` transports the whole package.
 
 This is what lets a construction whose index set arises from the construction itself — Geck's, for
 instance, whose nodes are the support of a base, a subtype of the root index type — be read against
-an index type fixed in advance, such as `Fin n` in a pinned Bourbaki numbering. The Cartan matrix
-is renumbered by `Matrix.submatrix`, so the entry at renumbered nodes is by definition the entry at
-the corresponding original nodes and no reindexed copy of the matrix has to be compared with the
-original one.
+an index type fixed in advance, such as {forward_lean}`Fin n` in a pinned Bourbaki numbering. The
+Cartan matrix is renumbered by {name}`Matrix.submatrix`, so the entry at renumbered nodes is by
+definition the entry at the corresponding original nodes and no reindexed copy of the matrix has to
+be compared with the original one.
 
 ## Main definitions
 
-* `LieAlgebra.Basis.reindex`: the basis obtained by renumbering the nodes along a bijection.
+* {forward}`LieAlgebra.Basis.reindex`: the basis obtained by renumbering the nodes along a
+  bijection.
 -/
 
 public section
@@ -34,9 +38,9 @@ namespace LieAlgebra.Basis
 variable {ι ι' R L : Type*} [Finite ι] [Finite ι']
   [CommRing R] [LieRing L] [LieAlgebra R L] {H : LieSubalgebra R L}
 
-/-- **Renumber the nodes of a Lie algebra basis along a bijection.** The Cartan matrix is
-renumbered by `Matrix.submatrix`, and each of the three families of elements is precomposed with
-the bijection. -/
+/-- *Renumber the nodes of a Lie algebra basis along a bijection.* The Cartan matrix is renumbered
+by {name}`Matrix.submatrix`, and each of the three families of elements is precomposed with the
+bijection. -/
 def reindex (b : Basis ι H) (σ : ι ≃ ι') : Basis ι' H where
   A := b.A.submatrix σ.symm σ.symm
   h := b.h ∘ σ.symm

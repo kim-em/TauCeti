@@ -7,40 +7,44 @@ module
 
 public import TauCeti.Algebra.Homology.SpectralObject.Edge
 public import TauCeti.Algebra.Homology.SpectralSequence.Filtered.Convergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The edge map of the spectral sequence of a filtered complex
 
-Let `F : ℤ → Subobject K` be an increasing filtration of a cochain complex `K`, and `q` an index
-such that `H^{n+1}(F_q)` and the piece `F_q H^n` of the induced filtration of `H^n(K)` vanish, as
-happens for the lowest nonzero piece `F_{q+1}` of a filtration bounded below. The first page of
-the spectral sequence at `(p, q)`, `n = p + q`, is `H^n(F_{q+1}/F_q)`
-(`CochainComplex.spectralSequenceFirstPageXIsoCokernel`), and it maps onto the limit object
-`E^n(⊥ ≤ q ≤ q + 1 ≤ ⊤)`, which is the bottom piece `F_{q+1} H^n` of `H^n(K)`. The resulting edge
-map into `H^n(K)` has image this bottom piece `F_{q+1} H^n`. It is computed on the classes coming
-from `H^n(F_{q+1})`: composed with the map `H^n(F_{q+1}) ⟶ H^n(F_{q+1}/F_q)`, it is the map
-`H^n(F_{q+1}) ⟶ H^n(K)` induced by the inclusion
-(`CochainComplex.homologyMap_comp_spectralSequencePageXToEInfty_EInftyToAbutment`). When moreover
-`F_q = ⊥`, so that `H^n(F_{q+1}/F_q)` is `H^n(F_{q+1})`, the edge map is the map
-`H^n(F_{q+1}/F_q) ⟶ H^n(K)` induced by the inclusion of `F_{q+1}`
-(`spectralSequenceFirstPageXIsoCokernel_inv_spectralSequencePageXToEInfty_EInftyToAbutment`).
+Let $`F \colon \mathbb{Z} \to \operatorname{Subobject}(K)` be an increasing filtration of a cochain
+complex $`K`, and $`q` an index such that $`H^{n+1}(F_q)` and the piece $`F_q H^n` of the induced
+filtration of $`H^n(K)` vanish, as happens for the lowest nonzero piece $`F_{q+1}` of a filtration
+bounded below. The first page of the spectral sequence at $`(p, q)`, $`n = p + q`, is
+$`H^n(F_{q+1}/F_q)` ({name}`CochainComplex.spectralSequenceFirstPageXIsoCokernel`), and it maps onto
+the limit object $`E^n(\bot \le q \le q + 1 \le \top)`, which is the bottom piece $`F_{q+1} H^n` of
+$`H^n(K)`. The resulting edge map into $`H^n(K)` has image this bottom piece $`F_{q+1} H^n`. It is
+computed on the classes coming from $`H^n(F_{q+1})`: composed with the map
+$`H^n(F_{q+1}) \longrightarrow H^n(F_{q+1}/F_q)`, it is the map
+$`H^n(F_{q+1}) \longrightarrow H^n(K)` induced by the inclusion
+({forward}`CochainComplex.homologyMap_comp_spectralSequencePageXToEInfty_EInftyToAbutment`). When
+moreover $`F_q = \bot`, so that $`H^n(F_{q+1}/F_q)` is $`H^n(F_{q+1})`, the edge map is the map
+$`H^n(F_{q+1}/F_q) \longrightarrow H^n(K)` induced by the inclusion of $`F_{q+1}`
+({forward (full := CochainComplex.spectralSequenceFirstPageXIsoCokernel_inv_spectralSequencePageXToEInfty_EInftyToAbutment)}`spectralSequenceFirstPageXIsoCokernel_inv_spectralSequencePageXToEInfty_EInftyToAbutment`).
 
-When only `H^{n+1}(F_{q-1})` vanishes, as for the filtration of a complex by its brutal
-truncations, the first page does not map to the limit object, but the second page does. The
-classes coming from `H^n(F_{q+1})` are cycles of the first page
-(`CochainComplex.homologyMap_comp_spectralSequenceFirstPageXIsoCokernel_inv_d`), and their classes
-on the second page, sent to the limit object and into `H^n(K)`, are again given by the inclusion
-(`CochainComplex.liftCycles_homologyMap_homologyπ_iso_hom_EInftyToAbutment`).
+When only $`H^{n+1}(F_{q-1})` vanishes, as for the filtration of a complex by its brutal
+truncations, the first page does not map to the limit object, but the second page does. The classes
+coming from $`H^n(F_{q+1})` are cycles of the first page
+({forward}`CochainComplex.homologyMap_comp_spectralSequenceFirstPageXIsoCokernel_inv_d`), and their
+classes on the second page, sent to the limit object and into $`H^n(K)`, are again given by the
+inclusion ({forward}`CochainComplex.liftCycles_homologyMap_homologyπ_iso_hom_EInftyToAbutment`).
 
 ## Main results
 
-* `CochainComplex.homologyMap_comp_spectralSequencePageXToEInfty_EInftyToAbutment`: the edge map
-  from the first page into `H^n(K)`, whose image is the bottom piece `F_{q+1} H^n` of the
-  filtration, on the classes coming from `H^n(F_{q+1})`.
-* `spectralSequenceFirstPageXIsoCokernel_inv_spectralSequencePageXToEInfty_EInftyToAbutment`:
-  the edge map from the first page into `H^n(K)` when `F_q = ⊥`.
-* `CochainComplex.liftCycles_homologyMap_homologyπ_iso_hom_EInftyToAbutment`: the edge map from
-  the second page into `H^n(K)`, on the classes coming from `H^n(F_{q+1})`.
+* {forward}`CochainComplex.homologyMap_comp_spectralSequencePageXToEInfty_EInftyToAbutment`: the
+  edge map from the first page into $`H^n(K)`, whose image is the bottom piece $`F_{q+1} H^n` of the
+  filtration, on the classes coming from $`H^n(F_{q+1})`.
+* {forward (full := CochainComplex.spectralSequenceFirstPageXIsoCokernel_inv_spectralSequencePageXToEInfty_EInftyToAbutment)}`spectralSequenceFirstPageXIsoCokernel_inv_spectralSequencePageXToEInfty_EInftyToAbutment`:
+  the edge map from the first page into $`H^n(K)` when $`F_q = \bot`.
+* {forward}`CochainComplex.liftCycles_homologyMap_homologyπ_iso_hom_EInftyToAbutment`: the edge map
+  from the second page into $`H^n(K)`, on the classes coming from $`H^n(F_{q+1})`.
 -/
 
 public section
@@ -52,9 +56,10 @@ namespace CochainComplex
 variable {C : Type*} [Category* C] [Abelian C] {K : CochainComplex C ℤ} (F : ℤ → Subobject K)
   (hF : Monotone F)
 
-/-- The map `H^n(F_{q+1}) ⟶ H^n(F_{q+1}/F_q)`, followed by the identification of
-`H^n(F_{q+1}/F_q)` with `H^n(q ≤ q + 1)`, is the map `H^n(⊥ ≤ q + 1) ⟶ H^n(q ≤ q + 1)` of the
-spectral object, read on `H^n(F_{q+1}) = H^n(F_{q+1}/F_⊥)`. -/
+/-- The map $`H^n(F_{q+1}) \longrightarrow H^n(F_{q+1}/F_q)`, followed by the identification of
+$`H^n(F_{q+1}/F_q)` with $`H^n(q \le q + 1)`, is the map
+$`H^n(\bot \le q + 1) \longrightarrow H^n(q \le q + 1)` of the spectral object, read on
+$`H^n(F_{q+1}) = H^n(F_{q+1}/F_\bot)`. -/
 private lemma homologyMap_cokernel_π_spectralObjectHIsoCokernel_inv (q n : ℤ) :
     HomologicalComplex.homologyMap (eqToHom (filtrationFunctor_obj_coe F hF (q + 1)).symm ≫
         cokernel.π ((filtrationFunctor F hF).map
@@ -74,10 +79,10 @@ private lemma homologyMap_cokernel_π_spectralObjectHIsoCokernel_inv (q n : ℤ)
   congr 1
   simp
 
-/-- The map `H^n(F_{q+1}) ⟶ H^n(F_{q+1}/F_q)`, followed by the identification with the first page
-at `pq = (p, q)`, `n = p + q`, is the map `H^n(⊥ ≤ q + 1) ⟶ H^n(q ≤ q + 1)` of the spectral
-object, followed by the identification of the latter with the first page, read on
-`H^n(F_{q+1}) = H^n(F_{q+1}/F_⊥)`. -/
+/-- The map $`H^n(F_{q+1}) \longrightarrow H^n(F_{q+1}/F_q)`, followed by the identification with
+the first page at {lean}`pq` $`= (p, q)`, $`n = p + q`, is the map
+$`H^n(\bot \le q + 1) \longrightarrow H^n(q \le q + 1)` of the spectral object, followed by the
+identification of the latter with the first page, read on $`H^n(F_{q+1}) = H^n(F_{q+1}/F_\bot)`. -/
 private lemma homologyMap_cokernel_π_spectralSequenceFirstPageXIsoCokernel_inv (pq : ℤ × ℤ)
     (n : ℤ) (hn : n = pq.1 + pq.2) :
     HomologicalComplex.homologyMap (eqToHom (filtrationFunctor_obj_coe F hF (pq.2 + 1)).symm ≫
@@ -100,9 +105,11 @@ private lemma homologyMap_cokernel_π_spectralSequenceFirstPageXIsoCokernel_inv 
     homologyMap_cokernel_π_spectralObjectHIsoCokernel_inv]
   simp only [Category.assoc]
 
-/-- The map `H^n(F_{q+1}) ⟶ H^n(F_{q+1}/F_q)`, followed by the identification with the first page
-at `pq = (p, q)`, `n = p + q`, lands in the cycles of the first page. The indices `q` and `q + 1`
-are given as `i₁` and `i₂` together with equations, for flexibility. -/
+/-- The map $`H^n(F_{q+1}) \longrightarrow H^n(F_{q+1}/F_q)`, followed by the identification with
+the first page at {lean}`pq` $`= (p, q)`, $`n = p + q`, lands in the cycles of the first page. The
+indices $`q` and $`q + 1` are given as {lean}`i₁` and {lean}`i₂` together with equations, for
+flexibility.
+-/
 @[reassoc (attr := simp)]
 lemma homologyMap_comp_spectralSequenceFirstPageXIsoCokernel_inv_d (pq pq' : ℤ × ℤ) (i₁ i₂ : ℤ)
     (hi₁ : i₁ = pq.2) (hi₂ : i₂ = pq.2 + 1) (n : ℤ) (hn : n = pq.1 + pq.2) :
@@ -115,17 +122,18 @@ lemma homologyMap_comp_spectralSequenceFirstPageXIsoCokernel_inv_d (pq pq' : ℤ
   rw [reassoc_of% homologyMap_cokernel_π_spectralSequenceFirstPageXIsoCokernel_inv,
     Abelian.SpectralObject.H_map_comp_spectralSequenceFirstPageXIso_inv_d, comp_zero, comp_zero]
 
-/-- **The edge map from the second page of the spectral sequence of a filtered complex.** Let
-`pq = (p, q)` and `n = p + q`, and suppose that `H^{n+1}(F_{q-1})` and the piece `F_q H^n` of the
-filtration of `H^n(K)` vanish. The map `H^n(F_{q+1}) ⟶ H^n(F_{q+1}/F_q)`, followed by the
-identification with the first page at `pq`, lands in the cycles of the first page
-(`CochainComplex.homologyMap_comp_spectralSequenceFirstPageXIsoCokernel_inv_d`). Its class in the
-homology of the first page, sent to the second page, onto `E^n(⊥ ≤ q ≤ q + 1 ≤ ⊤)`, into the
-abutment by the edge map and to `H^n(K)`, is the map `H^n(F_{q+1}) ⟶ H^n(K)` induced by the
-inclusion.
+/-- *The edge map from the second page of the spectral sequence of a filtered complex.* Let
+{lean}`pq` $`= (p, q)` and $`n = p + q`, and suppose that $`H^{n+1}(F_{q-1})` and the piece
+$`F_q H^n` of the filtration of $`H^n(K)` vanish. The map
+$`H^n(F_{q+1}) \longrightarrow H^n(F_{q+1}/F_q)`, followed by the identification with the first page
+at {lean}`pq`, lands in the cycles of the first page
+({name}`CochainComplex.homologyMap_comp_spectralSequenceFirstPageXIsoCokernel_inv_d`). Its class in
+the homology of the first page, sent to the second page, onto $`E^n(\bot \le q \le q + 1 \le \top)`,
+into the abutment by the edge map and to $`H^n(K)`, is the map
+$`H^n(F_{q+1}) \longrightarrow H^n(K)` induced by the inclusion.
 
-Unlike `CochainComplex.homologyMap_comp_spectralSequencePageXToEInfty_EInftyToAbutment`, this does
-not ask `H^{n+1}(F_q)` to vanish. -/
+Unlike {forward}`CochainComplex.homologyMap_comp_spectralSequencePageXToEInfty_EInftyToAbutment`,
+this does not ask $`H^{n+1}(F_q)` to vanish. -/
 @[reassoc]
 theorem liftCycles_homologyMap_homologyπ_iso_hom_EInftyToAbutment (pq pq' : ℤ × ℤ)
     (hpq' : (ComplexShape.up' (⟨2, 1 - 2⟩ : ℤ × ℤ)).next pq = pq') (i₁ i₂ : ℤ) (hi₁ : i₁ = pq.2)
@@ -179,12 +187,13 @@ theorem liftCycles_homologyMap_homologyπ_iso_hom_EInftyToAbutment (pq pq' : ℤ
   congr 1
   simp
 
-/-- **The edge map of the spectral sequence of a filtered complex.** Let `pq = (p, q)` and
-`n = p + q`, and suppose that `H^{n+1}(F_q)` and the piece `F_q H^n` of the filtration of
-`H^n(K)` vanish. The map `H^n(F_{q+1}) ⟶ H^n(F_{q+1}/F_q)`, followed by the identification with
-the first page at `pq`, the map onto `E^n(⊥ ≤ q ≤ q + 1 ≤ ⊤)`, its embedding into the abutment and
-the identification of the abutment with `H^n(K)`, is the map `H^n(F_{q+1}) ⟶ H^n(K)` induced by
-the inclusion. -/
+/-- *The edge map of the spectral sequence of a filtered complex.* Let {lean}`pq` $`= (p, q)` and
+$`n = p + q`, and suppose that $`H^{n+1}(F_q)` and the piece $`F_q H^n` of the filtration of
+$`H^n(K)` vanish. The map $`H^n(F_{q+1}) \longrightarrow H^n(F_{q+1}/F_q)`, followed by the
+identification with the first page at {lean}`pq`, the map onto
+$`E^n(\bot \le q \le q + 1 \le \top)`, its embedding into the abutment and the identification of the
+abutment with $`H^n(K)`, is the map $`H^n(F_{q+1}) \longrightarrow H^n(K)` induced by the inclusion.
+-/
 @[reassoc]
 theorem homologyMap_comp_spectralSequencePageXToEInfty_EInftyToAbutment (pq : ℤ × ℤ) (n : ℤ)
     (hn : n = pq.1 + pq.2) (h₀ : IsZero ((F (pq.2 - 2 + 2) : CochainComplex C ℤ).homology (n + 1)))
@@ -208,11 +217,12 @@ theorem homologyMap_comp_spectralSequencePageXToEInfty_EInftyToAbutment (pq : �
   congr 1
   simp
 
-/-- **The edge map on the first page, for a filtration starting at `F_{q+1}`.** Let
-`pq = (p, q)` and `n = p + q`, and suppose that `F_q = ⊥`, so that `F_{q+1}/F_q` is `F_{q+1}`.
-The identification of `H^n(F_{q+1}/F_q)` with the first page at `pq`, followed by the map onto
-`E^n(⊥ ≤ q ≤ q + 1 ≤ ⊤)`, its embedding into the abutment and the identification of the abutment
-with `H^n(K)`, is the map `H^n(F_{q+1}/F_q) ⟶ H^n(K)` induced by the inclusion of `F_{q+1}`. -/
+/-- *The edge map on the first page, for a filtration starting at $`F_{q+1}`.* Let {lean}`pq`
+$`= (p, q)` and $`n = p + q`, and suppose that $`F_q = \bot`, so that $`F_{q+1}/F_q` is $`F_{q+1}`.
+The identification of $`H^n(F_{q+1}/F_q)` with the first page at {lean}`pq`, followed by the map
+onto $`E^n(\bot \le q \le q + 1 \le \top)`, its embedding into the abutment and the identification
+of the abutment with $`H^n(K)`, is the map $`H^n(F_{q+1}/F_q) \longrightarrow H^n(K)` induced by the
+inclusion of $`F_{q+1}`. -/
 @[reassoc]
 theorem spectralSequenceFirstPageXIsoCokernel_inv_spectralSequencePageXToEInfty_EInftyToAbutment
     (pq : ℤ × ℤ) (n : ℤ) (hn : n = pq.1 + pq.2) (hq : F pq.2 = ⊥) :

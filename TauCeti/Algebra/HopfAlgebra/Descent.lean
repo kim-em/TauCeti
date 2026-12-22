@@ -11,17 +11,20 @@ import TauCeti.Algebra.Coalgebra.BaseChange
 import TauCeti.LinearAlgebra.TensorProduct.Descent
 import TauCeti.RingTheory.TensorProduct.Maps
 
+set_option doc.verso true
+
 /-!
 # Pullback of Hopf subalgebras under scalar extension
 
-Let `K` be a field and `L` a commutative `K`-algebra. If `D` is a Hopf subalgebra of
-`L ⊗[K] H`, its inverse image under `h ↦ 1 ⊗ h` is a Hopf subalgebra of `H`. This does not
-require that `D` descend to `K`.
+Let $`K` be a field and $`L` a commutative $`K`-algebra. If $`D` is a Hopf subalgebra of
+$`L \otimes_{K} H`, its inverse image under $`h \mapsto 1 \otimes h` is a Hopf subalgebra of $`H`.
+This does not require that $`D` descend to $`K`.
 
-If `L` is a field and `D` is finite-dimensional over `L`, its pullback is finite-dimensional over
-`K`, by `Submodule.finite_comap_mk_one` in `TauCeti.LinearAlgebra.TensorProduct.Finiteness`. This
-allows finite quotients and their coefficient functions to be found over `K` after first
-constructing them over a larger field.
+If $`L` is a field and $`D` is finite-dimensional over $`L`, its pullback is finite-dimensional over
+$`K`, by
+{name (scope := "TauCeti.LinearAlgebra.TensorProduct.Finiteness")}`Submodule.finite_comap_mk_one` in
+{module -checked}`TauCeti.LinearAlgebra.TensorProduct.Finiteness`. This allows finite quotients and
+their coefficient functions to be found over $`K` after first constructing them over a larger field.
 -/
 
 public section

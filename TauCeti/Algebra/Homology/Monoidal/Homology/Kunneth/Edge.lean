@@ -8,77 +8,86 @@ module
 public import TauCeti.Algebra.Homology.Monoidal.Homology.Kunneth.SpectralSequence
 public import TauCeti.Algebra.Homology.SpectralSequence.Bicomplex.Edge
 public import TauCeti.CategoryTheory.Monoidal.Tor.LowDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The edge map of the Künneth spectral sequence
 
-Let `K` and `L` be chain complexes of modules over a commutative ring `R`, indexed by `ℕ`. The
-Künneth spectral sequence `HomologicalComplex.kunnethSpectralSequence K L` is the spectral sequence
-of the column filtration of the Künneth bicomplex, whose total complex maps to `K ⊗ L` by the
-augmentation `HomologicalComplex.kunnethBicomplexAugmentation`, a quasi-isomorphism when the terms
-of `K` are flat. Its **edge map** `HomologicalComplex.kunnethEdge K L r hr q` goes from the column
-`0` of the page `r ≥ 2`, in degree `q`, to `H_q(K ⊗ L)`: it is the edge map
-`HomologicalComplex₂.columnFiltrationEdge` of the column filtration, followed by the augmentation.
+Let $`K` and $`L` be chain complexes of modules over a commutative ring $`R`, indexed by
+$`\mathbb{N}`. The Künneth spectral sequence {name}`HomologicalComplex.kunnethSpectralSequence` of
+$`K` and $`L` is the spectral sequence of the column filtration of the Künneth bicomplex, whose
+total complex maps to $`K \otimes L` by the augmentation
+{name}`HomologicalComplex.kunnethBicomplexAugmentation`, a quasi-isomorphism when the terms of $`K`
+are flat. Its *edge map* {forward}`HomologicalComplex.kunnethEdge` of $`K`, $`L`, $`r`, $`q` (with
+hr a proof of $`r \ge 2`) goes from the column $`0` of the page $`r \ge 2`, in degree $`q`, to
+$`H_q(K \otimes L)`: it is the edge map {name}`HomologicalComplex₂.columnFiltrationEdge` of the
+column filtration, followed by the augmentation.
 
-On the second page (numbered `3`), whose column `0` in degree `q` is
-`⨁_{i + j = q} Tor₀(Hᵢ(K), Hⱼ(L)) ≅ ⨁_{i + j = q} Hᵢ(K) ⊗ Hⱼ(L)`
-(`HomologicalComplex.kunnethSpectralSequenceSecondPageXIso`,
-`CategoryTheory.GradedObject.mapBifunctorMapObjTorZeroIso`), the edge map is the Künneth map
-`HomologicalComplex.homologyKunneth K L q`
-(`HomologicalComplex.kunnethSpectralSequenceSecondPageXIso_inv_kunnethEdge`). No flatness
+On the second page (numbered $`3`), whose column $`0` in degree $`q` is
+$`\bigoplus_{i + j = q} \operatorname{Tor}_0(H_i(K), H_j(L)) \cong \bigoplus_{i + j = q} H_i(K) \otimes H_j(L)`
+({name}`HomologicalComplex.kunnethSpectralSequenceSecondPageXIso`,
+{name}`CategoryTheory.GradedObject.mapBifunctorMapObjTorZeroIso`), the edge map is the Künneth map
+{name}`HomologicalComplex.homologyKunneth` of $`K`, $`L` and $`q`
+({forward}`HomologicalComplex.kunnethSpectralSequenceSecondPageXIso_inv_kunnethEdge`). No flatness
 assumption is needed for this identification.
 
-The proof computes both sides on the classes of the cycles of the first page. On the first page,
-the edge map is the map induced by the augmentation `K ⊗ Q.X 0 ⟶ K ⊗ L` of the column `0`, which
-by naturality of the Künneth map is the Künneth map of `K` and `L` after the maps
-`Hⱼ(Q.X 0) ⟶ Hⱼ(L)` (`HomologicalComplex.kunnethSpectralSequenceFirstPageXIso_inv_kunnethEdge`).
-On the other side, the identification of the second page with `Tor₀` is, in degree `0` of the
-complexes `HomologicalComplex.kunnethTorSumComplex K L q`, induced by these same maps
-(`HomologicalComplex.homologyπ_kunnethTorSumComplexHomologyIso_hom_torZero`).
+The proof computes both sides on the classes of the cycles of the first page. On the first page, the
+edge map is the map induced by the augmentation $`K \otimes Q_0 \to K \otimes L` of the column $`0`,
+which by naturality of the Künneth map is the Künneth map of $`K` and $`L` after the maps
+$`H_j(Q_0) \to H_j(L)`
+({forward}`HomologicalComplex.kunnethSpectralSequenceFirstPageXIso_inv_kunnethEdge`). On the other
+side, the identification of the second page with $`\operatorname{Tor}_0` is, in degree $`0` of the
+complexes {name}`HomologicalComplex.kunnethTorSumComplex` of $`K`, $`L` and $`q`, induced by these
+same maps ({forward}`HomologicalComplex.homologyπ_kunnethTorSumComplexHomologyIso_hom_torZero`).
 
-**Collapse.** Suppose that the terms of `K` are flat, so that the augmentation is a
+*Collapse.* Suppose that the terms of $`K` are flat, so that the augmentation is a
 quasi-isomorphism.
 
-* If `Torₚ(Hᵢ(K), Hⱼ(L))` vanishes for all `p ≥ 1`, for instance over a field, the second page
-  vanishes in the columns `≥ 1` (`HomologicalComplex.isZero_kunnethSpectralSequence_page_X`),
-  the edge map is an isomorphism (`HomologicalComplex.isIso_kunnethEdge_of_isZero_Tor`), and so is
-  the Künneth map (`HomologicalComplex.isIso_homologyKunneth_of_isZero_Tor`).
-* If `Torₚ(Hᵢ(K), Hⱼ(L))` vanishes for all `p ≥ 2`, for instance over a hereditary ring, the
-  spectral sequence lives in the columns `0` and `1` from the second page on, and gives the short
-  exact sequence
-  `0 ⟶ ⨁_{i + j = n + 1} Hᵢ(K) ⊗ Hⱼ(L) ⟶ H_{n+1}(K ⊗ L)`
-  `    ⟶ ⨁_{i + j = n} Tor₁(Hᵢ(K), Hⱼ(L)) ⟶ 0`
-  whose first map is the Künneth map and whose second map `HomologicalComplex.kunnethToTorOne` is
-  the projection onto the column `1`
-  (`HomologicalComplex.homologyKunneth_kunnethToTorOne_shortExact`). This is the case when the
-  homology of `L` has projective dimension at most one, for instance over a hereditary ring
-  (`HomologicalComplex.homologyKunneth_kunnethToTorOne_shortExact_of_hasProjectiveDimensionLE_one`).
+* If $`\operatorname{Tor}_p(H_i(K), H_j(L))` vanishes for all $`p \ge 1`, for instance over a field,
+  the second page vanishes in the columns $`\ge 1`
+  ({forward}`HomologicalComplex.isZero_kunnethSpectralSequence_page_X`), the edge map is an
+  isomorphism ({forward}`HomologicalComplex.isIso_kunnethEdge_of_isZero_Tor`), and so is the Künneth
+  map ({forward}`HomologicalComplex.isIso_homologyKunneth_of_isZero_Tor`).
+* If $`\operatorname{Tor}_p(H_i(K), H_j(L))` vanishes for all $`p \ge 2`, for instance over a
+  hereditary ring, the spectral sequence lives in the columns $`0` and $`1` from the second page on,
+  and gives the short exact sequence
+  $`0 \to \bigoplus_{i + j = n + 1} H_i(K) \otimes H_j(L) \to H_{n+1}(K \otimes L)`
+  $`\to \bigoplus_{i + j = n} \operatorname{Tor}_1(H_i(K), H_j(L)) \to 0` whose first map is the
+  Künneth map and whose second map {forward}`HomologicalComplex.kunnethToTorOne` is the projection
+  onto the column $`1` ({forward}`HomologicalComplex.homologyKunneth_kunnethToTorOne_shortExact`).
+  This is the case when the homology of $`L` has projective dimension at most one, for instance over
+  a hereditary ring
+  ({forward}`HomologicalComplex.homologyKunneth_kunnethToTorOne_shortExact_of_hasProjectiveDimensionLE_one`).
 
 ## Main definitions and results
 
-* `HomologicalComplex.kunnethEdge`: the edge map of the Künneth spectral sequence.
-* `HomologicalComplex.kunnethSpectralSequenceFirstPageXIso_inv_kunnethEdge`: on the first page,
-  the edge map is the Künneth map after the augmentation of the Cartan–Eilenberg resolution.
-* `HomologicalComplex.kunnethSpectralSequenceSecondPageXIso_inv_kunnethEdge`: on the second page,
-  the edge map is the Künneth map.
-* `HomologicalComplex.homologyπ_kunnethTorSumComplexHomologyIso_hom_torZero`: the identification
-  of `H₀` of `HomologicalComplex.kunnethTorSumComplex K L q` with `⨁_{i + j = q} Hᵢ(K) ⊗ Hⱼ(L)`.
-* `HomologicalComplex.isZero_kunnethSpectralSequence_page_X`: the pages `r ≥ 3` vanish in the
-  columns `≥ s` when the `Torₚ`, `p ≥ s`, of the homology vanish.
-* `HomologicalComplex.isIso_kunnethEdge_of_isZero_Tor`,
-  `HomologicalComplex.isIso_homologyKunneth_of_isZero_Tor`: collapse when the higher `Tor` vanish.
-* `HomologicalComplex.kunnethToTorOne`,
-  `HomologicalComplex.homologyKunneth_kunnethToTorOne_shortExact`,
-  `HomologicalComplex.homologyKunneth_kunnethToTorOne_shortExact_of_hasProjectiveDimensionLE_one`:
-  the Künneth short exact sequence when `Torₚ` vanishes for `p ≥ 2`, for instance over a
-  hereditary ring.
+* {forward}`HomologicalComplex.kunnethEdge`: the edge map of the Künneth spectral sequence.
+* {forward}`HomologicalComplex.kunnethSpectralSequenceFirstPageXIso_inv_kunnethEdge`: on the first
+  page, the edge map is the Künneth map after the augmentation of the Cartan–Eilenberg resolution.
+* {forward}`HomologicalComplex.kunnethSpectralSequenceSecondPageXIso_inv_kunnethEdge`: on the second
+  page, the edge map is the Künneth map.
+* {forward}`HomologicalComplex.homologyπ_kunnethTorSumComplexHomologyIso_hom_torZero`: the
+  identification of $`H_0` of {name}`HomologicalComplex.kunnethTorSumComplex` for $`K`, $`L` in
+  degree $`q` with $`\bigoplus_{i + j = q} H_i(K) \otimes H_j(L)`.
+* {forward}`HomologicalComplex.isZero_kunnethSpectralSequence_page_X`: the pages $`r \ge 3` vanish
+  in the columns $`\ge s` when the $`\operatorname{Tor}_p`, $`p \ge s`, of the homology vanish.
+* {forward}`HomologicalComplex.isIso_kunnethEdge_of_isZero_Tor`,
+  {forward}`HomologicalComplex.isIso_homologyKunneth_of_isZero_Tor`: collapse when the higher
+  $`\operatorname{Tor}` vanish.
+* {forward}`HomologicalComplex.kunnethToTorOne`,
+  {forward}`HomologicalComplex.homologyKunneth_kunnethToTorOne_shortExact`,
+  {forward}`HomologicalComplex.homologyKunneth_kunnethToTorOne_shortExact_of_hasProjectiveDimensionLE_one`:
+  the Künneth short exact sequence when $`\operatorname{Tor}_p` vanishes for $`p \ge 2`, for
+  instance over a hereditary ring.
 
 ## References
 
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge University Press, 1994,
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge University Press, 1994,
   Theorem 5.6.4 (the Künneth spectral sequence), Section 5.2 (edge maps and collapse) and
   Theorem 3.6.3 (the Künneth formula).
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge University Press, 2001,
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge University Press, 2001,
   Theorem 2.20 (the algebraic Künneth spectral sequence).
 -/
 
@@ -96,11 +105,13 @@ attribute [local instance] Abelian.hasFiniteBiproducts
 
 variable {R : Type u} [CommRing R] (K L : ChainComplex (ModuleCat.{u} R) ℕ)
 
-/-- **`H₀` of the complexes computing `Tor`.** In degree `0`, every element of
-`HomologicalComplex.kunnethTorSumComplex K L q` is a cycle, and its class, identified with an
-element of `⨁_{i + j = q} Tor₀(Hᵢ(K), Hⱼ(L)) ≅ ⨁_{i + j = q} Hᵢ(K) ⊗ Hⱼ(L)`, is its image in
-`⨁_{i + j = q} Hᵢ(K) ⊗ Hⱼ(Q.X 0)` followed by the maps `Hᵢ(K) ⊗ Hⱼ(Q.X 0) ⟶ Hᵢ(K) ⊗ Hⱼ(L)`
-induced by the augmentation of the Cartan–Eilenberg resolution `Q` of `L`. -/
+/-- *$`H_0` of the complexes computing {name}`Tor`.* In degree $`0`, every element of
+{lean}`HomologicalComplex.kunnethTorSumComplex K L q` is a cycle, and its class, identified with an
+element of
+$`\bigoplus_{i + j = q} \operatorname{Tor}_0(H_i(K), H_j(L)) \cong \bigoplus_{i + j = q} H_i(K) \otimes H_j(L)`,
+is its image in $`\bigoplus_{i + j = q} H_i(K) \otimes H_j(Q_0)` followed by the maps
+$`H_i(K) \otimes H_j(Q_0) \to H_i(K) \otimes H_j(L)` induced by the augmentation of the
+Cartan–Eilenberg resolution $`Q` of {lean}`L`. -/
 @[reassoc]
 lemma homologyπ_kunnethTorSumComplexHomologyIso_hom_torZero (q : ℕ) :
     (kunnethTorSumComplex K L q).homologyπ 0 ≫ (kunnethTorSumComplexHomologyIso K L q 0).hom ≫
@@ -146,27 +157,28 @@ lemma homologyπ_kunnethTorSumComplexHomologyIso_hom_torZero (q : ℕ) :
   -- identity of `(kunnethTorComplex K L i j).X 0` is that of `Hᵢ(K) ⊗ Hⱼ(Q.X 0)`, by definition
   exact (Category.id_comp _).trans (congrArg (· ≫ _) (id_tensorHom _ _).symm)
 
-/-- **The edge map of the Künneth spectral sequence.** From the column `0` of the page `r ≥ 2`, in
-degree `q`, it is the edge map `HomologicalComplex₂.columnFiltrationEdge` of the column filtration
-of the Künneth bicomplex onto the homology of its total complex, followed by the map induced by the
-augmentation `HomologicalComplex.kunnethBicomplexAugmentation` to `K ⊗ L`. -/
+/-- *The edge map of the Künneth spectral sequence.* From the column $`0` of the page $`r \ge 2`, in
+degree {lean}`q`, it is the edge map {name}`HomologicalComplex₂.columnFiltrationEdge` of the column
+filtration of the Künneth bicomplex onto the homology of its total complex, followed by the map
+induced by the augmentation {name}`HomologicalComplex.kunnethBicomplexAugmentation` to
+$`K \otimes L`. -/
 def kunnethEdge (r : ℤ) (hr : 2 ≤ r) (q : ℕ) :
     ((kunnethSpectralSequence K L).page r).X (-(q : ℤ) - 2 * ((0 : ℕ) : ℤ), ((0 : ℕ) : ℤ)) ⟶
       (K ⊗ L).homology q :=
   (kunnethBicomplex K L).columnFiltrationEdge r hr _ q (Prod.ext (by simp) (by simp)) ≫
     homologyMap (kunnethBicomplexAugmentation K L) q
 
-/-- The edge map `HomologicalComplex.kunnethEdge` is the edge map of the column filtration of the
-Künneth bicomplex, followed by the map induced by the augmentation. -/
+/-- The edge map {name}`HomologicalComplex.kunnethEdge` is the edge map of the column filtration of
+the Künneth bicomplex, followed by the map induced by the augmentation. -/
 lemma kunnethEdge_def (r : ℤ) (hr : 2 ≤ r) (q : ℕ) :
     kunnethEdge K L r hr q =
       (kunnethBicomplex K L).columnFiltrationEdge r hr _ q (Prod.ext (by simp) (by simp)) ≫
         homologyMap (kunnethBicomplexAugmentation K L) q :=
   (rfl)
 
-/-- The Künneth map of `K` and the row `0` of the Cartan–Eilenberg resolution `Q` of `L`, followed
-by the map induced by the augmentation `K ⊗ Q.X 0 ⟶ K ⊗ L`, is the Künneth map of `K` and `L`
-after the maps `Hⱼ(Q.X 0) ⟶ Hⱼ(L)`. -/
+/-- The Künneth map of {lean}`K` and the row $`0` of the Cartan–Eilenberg resolution $`Q` of
+{lean}`L`, followed by the map induced by the augmentation $`K \otimes Q_0 \to K \otimes L`, is the
+Künneth map of {lean}`K` and {lean}`L` after the maps $`H_j(Q_0) \to H_j(L)`. -/
 private lemma kunnethColumnHomologyKunneth_zero_homologyMap_kunnethBicomplexε (q : ℕ) :
     kunnethColumnHomologyKunneth K L 0 q ≫ homologyMap (kunnethBicomplexε K L) q =
       GradedObject.Monoidal.whiskerLeft (fun i ↦ K.homology i)
@@ -183,10 +195,11 @@ private lemma kunnethColumnHomologyKunneth_zero_homologyMap_kunnethBicomplexε (
   exact h.symm
 
 open HomologicalComplex₂ in
-/-- **The edge map of the Künneth spectral sequence on the first page.** Under the identification
-of the column `0` of the first page in degree `q` with `⨁_{i + j = q} Hᵢ(K) ⊗ Hⱼ(Q.X 0)`, for the
-Cartan–Eilenberg resolution `Q` of `L`, the edge map onto `H_q(K ⊗ L)` is the Künneth map of `K`
-and `L` after the maps `Hⱼ(Q.X 0) ⟶ Hⱼ(L)` induced by the augmentation of `Q`. -/
+/-- *The edge map of the Künneth spectral sequence on the first page.* Under the identification of
+the column $`0` of the first page in degree {lean}`q` with
+$`\bigoplus_{i + j = q} H_i(K) \otimes H_j(Q_0)`, for the Cartan–Eilenberg resolution $`Q` of
+{lean}`L`, the edge map onto $`H_q(K \otimes L)` is the Künneth map of {lean}`K` and {lean}`L` after
+the maps $`H_j(Q_0) \to H_j(L)` induced by the augmentation of $`Q`. -/
 @[reassoc]
 theorem kunnethSpectralSequenceFirstPageXIso_inv_kunnethEdge (q : ℕ) :
     (kunnethSpectralSequenceFirstPageXIso K L 0 q).inv ≫ kunnethEdge K L 2 le_rfl q =
@@ -202,10 +215,11 @@ theorem kunnethSpectralSequenceFirstPageXIso_inv_kunnethEdge (q : ℕ) :
   apply
 columnFiltrationSpectralSequenceFirstPageXIso_inv_columnFiltrationEdge_homologyMap_totalAugmentation
 
-/-- **The edge map of the Künneth spectral sequence is the Künneth map.** Under the identification
-of the column `0` of the second page in degree `q` with
-`⨁_{i + j = q} Tor₀(Hᵢ(K), Hⱼ(L)) ≅ ⨁_{i + j = q} Hᵢ(K) ⊗ Hⱼ(L)`, the edge map onto `H_q(K ⊗ L)` is
-the Künneth map `HomologicalComplex.homologyKunneth K L q`. -/
+/-- *The edge map of the Künneth spectral sequence is the Künneth map.* Under the identification of
+the column $`0` of the second page in degree {lean}`q` with
+$`\bigoplus_{i + j = q} \operatorname{Tor}_0(H_i(K), H_j(L)) \cong \bigoplus_{i + j = q} H_i(K) \otimes H_j(L)`,
+the edge map onto $`H_q(K \otimes L)` is the Künneth map
+{lean}`HomologicalComplex.homologyKunneth K L q`. -/
 @[reassoc]
 theorem kunnethSpectralSequenceSecondPageXIso_inv_kunnethEdge (q : ℕ) :
     (kunnethSpectralSequenceSecondPageXIso K L 0 q).inv ≫ kunnethEdge K L 3 (by norm_num) q =
@@ -227,8 +241,9 @@ theorem kunnethSpectralSequenceSecondPageXIso_inv_kunnethEdge (q : ℕ) :
   rw [← Iso.inv_comp_eq, ← kunnethEdge_def]
   exact kunnethSpectralSequenceFirstPageXIso_inv_kunnethEdge K L q
 
-/-- If `Torₚ(Hᵢ(K), Hⱼ(L))` vanishes for all `p ≥ s`, the pages `r ≥ 3` of the Künneth spectral
-sequence, from the second one (numbered `3`) on, vanish in the columns `≥ s`. -/
+/-- If $`\operatorname{Tor}_p(H_i(K), H_j(L))` vanishes for all $`p \ge s`, the pages $`r \ge 3` of
+the Künneth spectral sequence, from the second one (numbered $`3`) on, vanish in the columns
+$`\ge s`. -/
 lemma isZero_kunnethSpectralSequence_page_X (r : ℤ) (hr : 3 ≤ r) (s : ℕ) (pq : ℤ × ℤ)
     (hpq : s ≤ pq.2) (h : ∀ p i j : ℕ, s ≤ p →
       IsZero (((Tor (ModuleCat.{u} R) p).obj (K.homology i)).obj (L.homology j))) :
@@ -247,9 +262,9 @@ lemma isZero_kunnethSpectralSequence_page_X (r : ℤ) (hr : 3 ≤ r) (s : ℕ) (
   · exact (kunnethBicomplex K L).flip.isZero_rowFiltrationSpectralSequence_page_X 3 (by norm_num)
       _ _ (Or.inr (by omega))
 
-/-- **Collapse of the Künneth spectral sequence.** If the terms of `K` are flat and
-`Torₚ(Hᵢ(K), Hⱼ(L))` vanishes for all `p ≥ 1`, for instance over a field, the edge map from the
-page `r ≥ 3` onto `H_q(K ⊗ L)` is an isomorphism. -/
+/-- *Collapse of the Künneth spectral sequence.* If the terms of {lean}`K` are flat and
+$`\operatorname{Tor}_p(H_i(K), H_j(L))` vanishes for all $`p \ge 1`, for instance over a field, the
+edge map from the page $`r \ge 3` onto $`H_q(K \otimes L)` is an isomorphism. -/
 theorem isIso_kunnethEdge_of_isZero_Tor [∀ p, Module.Flat R (K.X p)] (r : ℤ) (hr : 3 ≤ r)
     (q : ℕ) (h : ∀ p i j : ℕ, 1 ≤ p →
       IsZero (((Tor (ModuleCat.{u} R) p).obj (K.homology i)).obj (L.homology j))) :
@@ -261,9 +276,10 @@ theorem isIso_kunnethEdge_of_isZero_Tor [∀ p, Module.Flat R (K.X p)] (r : ℤ)
   rw [kunnethEdge_def]
   infer_instance
 
-/-- **The Künneth theorem from the Künneth spectral sequence.** If the terms of `K` are flat and
-`Torₚ(Hᵢ(K), Hⱼ(L))` vanishes for all `p ≥ 1`, for instance over a field, the Künneth map
-`⨁_{i + j = q} Hᵢ(K) ⊗ Hⱼ(L) ⟶ H_q(K ⊗ L)` is an isomorphism. -/
+/-- *The Künneth theorem from the Künneth spectral sequence.* If the terms of {lean}`K` are flat and
+$`\operatorname{Tor}_p(H_i(K), H_j(L))` vanishes for all $`p \ge 1`, for instance over a field, the
+Künneth map $`\bigoplus_{i + j = q} H_i(K) \otimes H_j(L) \to H_q(K \otimes L)` is an isomorphism.
+-/
 theorem isIso_homologyKunneth_of_isZero_Tor [∀ p, Module.Flat R (K.X p)] (q : ℕ)
     (h : ∀ p i j : ℕ, 1 ≤ p →
       IsZero (((Tor (ModuleCat.{u} R) p).obj (K.homology i)).obj (L.homology j))) :
@@ -278,12 +294,13 @@ section ShortExact
 
 variable [∀ p, Module.Flat R (K.X p)]
 
-/-- **The map onto `Tor₁` from the Künneth spectral sequence.** If the terms of `K` are flat and
-`Torₚ(Hᵢ(K), Hⱼ(L))` vanishes for all `p ≥ 2`, for instance over a hereditary ring, the map
-`H_{n+1}(K ⊗ L) ⟶ ⨁_{i + j = n} Tor₁(Hᵢ(K), Hⱼ(L))`: through the augmentation, it is the map
-`HomologicalComplex₂.columnFiltrationToColumnOne` of the Künneth bicomplex onto the column `1` of
-the second page, identified with `Tor₁` by
-`HomologicalComplex.kunnethSpectralSequenceSecondPageXIso`. -/
+/-- *The map onto $`\operatorname{Tor}_1` from the Künneth spectral sequence.* If the terms of
+{lean}`K` are flat and $`\operatorname{Tor}_p(H_i(K), H_j(L))` vanishes for all $`p \ge 2`, for
+instance over a hereditary ring, the map
+$`H_{n+1}(K \otimes L) \to \bigoplus_{i + j = n} \operatorname{Tor}_1(H_i(K), H_j(L))`: through the
+augmentation, it is the map {name}`HomologicalComplex₂.columnFiltrationToColumnOne` of the Künneth
+bicomplex onto the column $`1` of the second page, identified with $`\operatorname{Tor}_1` by
+{name}`HomologicalComplex.kunnethSpectralSequenceSecondPageXIso`. -/
 def kunnethToTorOne (n : ℕ)
     (h : ∀ p i j : ℕ, 2 ≤ p →
       IsZero (((Tor (ModuleCat.{u} R) p).obj (K.homology i)).obj (L.homology j))) :
@@ -300,9 +317,9 @@ def kunnethToTorOne (n : ℕ)
       (Prod.ext (by simp; omega) (by simp))).hom ≫
     (kunnethSpectralSequenceSecondPageXIso K L 1 n).hom
 
-/-- The map `HomologicalComplex.kunnethToTorOne` is the inverse of the map induced by the
-augmentation, followed by the map onto the column `1` of the column filtration and the
-identification of the column `1` of the second page with `Tor₁`. -/
+/-- The map {name}`HomologicalComplex.kunnethToTorOne` is the inverse of the map induced by the
+augmentation, followed by the map onto the column $`1` of the column filtration and the
+identification of the column $`1` of the second page with $`\operatorname{Tor}_1`. -/
 lemma kunnethToTorOne_def (n : ℕ)
     (h : ∀ p i j : ℕ, 2 ≤ p →
       IsZero (((Tor (ModuleCat.{u} R) p).obj (K.homology i)).obj (L.homology j))) :
@@ -319,7 +336,7 @@ lemma kunnethToTorOne_def (n : ℕ)
         (kunnethSpectralSequenceSecondPageXIso K L 1 n).hom :=
   (rfl)
 
-/-- The Künneth map followed by `HomologicalComplex.kunnethToTorOne` vanishes. -/
+/-- The Künneth map followed by {name}`HomologicalComplex.kunnethToTorOne` vanishes. -/
 @[reassoc (attr := simp)]
 lemma homologyKunneth_kunnethToTorOne (n : ℕ)
     (h : ∀ p i j : ℕ, 2 ≤ p →
@@ -330,13 +347,13 @@ lemma homologyKunneth_kunnethToTorOne (n : ℕ)
     (kunnethSpectralSequenceSecondPageXIso_inv_kunnethEdge K L (n + 1)).symm, kunnethEdge_def]
   simp [kunnethToTorOne_def]
 
-/-- **The Künneth short exact sequence from the Künneth spectral sequence.** If the terms of `K` are
-flat and `Torₚ(Hᵢ(K), Hⱼ(L))` vanishes for all `p ≥ 2`, for instance over a hereditary ring, the
-sequence
+/-- *The Künneth short exact sequence from the Künneth spectral sequence.* If the terms of {lean}`K`
+are flat and $`\operatorname{Tor}_p(H_i(K), H_j(L))` vanishes for all $`p \ge 2`, for instance over
+a hereditary ring, the sequence
 
-`0 ⟶ ⨁_{i + j = n + 1} Hᵢ(K) ⊗ Hⱼ(L) ⟶ H_{n+1}(K ⊗ L) ⟶ ⨁_{i + j = n} Tor₁(Hᵢ(K), Hⱼ(L)) ⟶ 0`
+$`0 \to \bigoplus_{i + j = n + 1} H_i(K) \otimes H_j(L) \to H_{n+1}(K \otimes L) \to \bigoplus_{i + j = n} \operatorname{Tor}_1(H_i(K), H_j(L)) \to 0`
 
-of the Künneth map and of `HomologicalComplex.kunnethToTorOne` is short exact. -/
+of the Künneth map and of {name}`HomologicalComplex.kunnethToTorOne` is short exact. -/
 theorem homologyKunneth_kunnethToTorOne_shortExact (n : ℕ)
     (h : ∀ p i j : ℕ, 2 ≤ p →
       IsZero (((Tor (ModuleCat.{u} R) p).obj (K.homology i)).obj (L.homology j))) :
@@ -356,14 +373,14 @@ theorem homologyKunneth_kunnethToTorOne_shortExact (n : ℕ)
     simp only [Iso.trans_hom, Category.assoc, asIso_hom, ← e, kunnethEdge_def]
   · simp [kunnethToTorOne_def]
 
-/-- **The Künneth short exact sequence over a hereditary ring**, from the Künneth spectral
-sequence: if the terms of `K` are flat and the homology of `L` has projective dimension at most
-one, for instance over a hereditary ring, the higher `Torₚ(Hᵢ(K), Hⱼ(L))`, `p ≥ 2`, vanish, and the
-sequence
+/-- *The Künneth short exact sequence over a hereditary ring*, from the Künneth spectral sequence:
+if the terms of {lean}`K` are flat and the homology of {lean}`L` has projective dimension at most
+one, for instance over a hereditary ring, the higher $`\operatorname{Tor}_p(H_i(K), H_j(L))`,
+$`p \ge 2`, vanish, and the sequence
 
-`0 ⟶ ⨁_{i + j = n + 1} Hᵢ(K) ⊗ Hⱼ(L) ⟶ H_{n+1}(K ⊗ L) ⟶ ⨁_{i + j = n} Tor₁(Hᵢ(K), Hⱼ(L)) ⟶ 0`
+$`0 \to \bigoplus_{i + j = n + 1} H_i(K) \otimes H_j(L) \to H_{n+1}(K \otimes L) \to \bigoplus_{i + j = n} \operatorname{Tor}_1(H_i(K), H_j(L)) \to 0`
 
-of `HomologicalComplex.homologyKunneth_kunnethToTorOne_shortExact` is short exact. -/
+of {name}`HomologicalComplex.homologyKunneth_kunnethToTorOne_shortExact` is short exact. -/
 theorem homologyKunneth_kunnethToTorOne_shortExact_of_hasProjectiveDimensionLE_one
     [∀ j, HasProjectiveDimensionLE (L.homology j) 1] (n : ℕ) :
     (ShortComplex.mk _ _ (homologyKunneth_kunnethToTorOne K L n (fun p _ _ hp ↦ by

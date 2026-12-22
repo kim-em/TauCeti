@@ -7,49 +7,56 @@ module
 
 public import TauCeti.Algebra.Homology.TotallyAcyclic.Abelian.Singularity
 public import TauCeti.CategoryTheory.Exact.Stable.Pretriangulated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chen's functor is a triangle functor
 
-Let `C` be an abelian category. Chen's functor `F : stable(Gproj C) ⥤ D_sg(C)` from the stable
-category of Gorenstein-projective objects, triangulated by Happel's theorem, to the singularity
-category `D_sg(C) = Dᵇ(C) / Perf(C)` places an object in degree zero. It commutes with the shifts
-and sends Happel's standard triangles to distinguished triangles. Over an Iwanaga–Gorenstein ring it
-is an equivalence (`TauCeti.IsIwanagaGorenstein.isEquivalence_toSingularityCategory`), hence a
-triangle equivalence: this is Buchweitz's theorem.
+Let $`C` be an abelian category. Chen's functor
+$`F : \operatorname{stable}(\operatorname{Gproj} C) \to D_{\mathrm{sg}}(C)` from the stable category
+of Gorenstein-projective objects, triangulated by Happel's theorem, to the singularity category
+$`D_{\mathrm{sg}}(C) = D^b(C) / \operatorname{Perf}(C)` places an object in degree zero. It commutes
+with the shifts and sends Happel's standard triangles to distinguished triangles. Over an
+Iwanaga–Gorenstein ring it is an equivalence
+({name (scope := "TauCeti.Algebra.Homology.GorensteinProjective.Buchweitz")}`TauCeti.IsIwanagaGorenstein.isEquivalence_toSingularityCategory`),
+hence a triangle equivalence: this is Buchweitz's theorem.
 
-For a Gorenstein-projective object `A` with suspension presentation `A ↣ I(A) ↠ ΣA`, the connecting
-morphism `ΣA ⟶ A⟦1⟧` of the triangle of this short exact sequence in `Dᵇ(C)` becomes invertible in
-`D_sg(C)`, since `I(A)` is projective. These isomorphisms `F(ΣA) ≅ F(A)⟦1⟧` are natural, by the
-naturality of connecting morphisms, and make `F` commute with the shifts. The image of the standard
-triangle of a conflation `S` is then the image in `D_sg(C)` of the triangle of `S` in `Dᵇ(C)`: the
-connecting map `Z ⟶ ΣX` of `S` is a morphism from `S` to the suspension presentation of `X`.
-This is the comparison of Keller–Vossieck's Example 2.3, specialized to an abelian category.
+For a Gorenstein-projective object $`A` with suspension presentation
+$`A \rightarrowtail I(A) \twoheadrightarrow \Sigma A`, the connecting morphism $`\Sigma A \to A[1]`
+of the triangle of this short exact sequence in $`D^b(C)` becomes invertible in
+$`D_{\mathrm{sg}}(C)`, since $`I(A)` is projective. These isomorphisms $`F(\Sigma A) \cong F(A)[1]`
+are natural, by the naturality of connecting morphisms, and make $`F` commute with the shifts. The
+image of the standard triangle of a conflation $`S` is then the image in $`D_{\mathrm{sg}}(C)` of
+the triangle of $`S` in $`D^b(C)`: the connecting map $`Z \to \Sigma X` of $`S` is a morphism from
+$`S` to the suspension presentation of $`X`. This is the comparison of Keller–Vossieck's Example
+2.3, specialized to an abelian category.
 
 ## Main definitions
 
-* `CategoryTheory.GorensteinProjective.stableSuspensionCompToSingularityCategoryIso`: the comparison
-  `F ∘ Σ ≅ ⟦1⟧ ∘ F`.
-* `CategoryTheory.GorensteinProjective.toSingularityCategoryCommShift`: the induced commutation of
-  `F` with the shifts.
+* {forward}`CategoryTheory.GorensteinProjective.stableSuspensionCompToSingularityCategoryIso`: the
+  comparison $`F \circ \Sigma \cong [1] \circ F`.
+* {forward}`CategoryTheory.GorensteinProjective.toSingularityCategoryCommShift`: the induced
+  commutation of $`F` with the shifts.
 
 ## Main results
 
-* `CategoryTheory.GorensteinProjective.toSingularityCategory_commShiftIso_one_hom_app`: the
+* {forward}`CategoryTheory.GorensteinProjective.toSingularityCategory_commShiftIso_one_hom_app`: the
   commutation with the shift in degree one.
-* `CategoryTheory.GorensteinProjective.toSingularityCategory_isTriangulated`: Chen's functor is a
-  triangle functor.
+* {forward}`CategoryTheory.GorensteinProjective.toSingularityCategory_isTriangulated`: Chen's
+  functor is a triangle functor.
 
 ## References
 
-* Ragnar-Olaf Buchweitz, *Maximal Cohen–Macaulay Modules and Tate Cohomology*, Mathematical
-  Surveys and Monographs **262**, American Mathematical Society (2021), Theorem 4.4.1.
-* Xiao-Wu Chen, *Relative singularity categories and Gorenstein-projective modules*, Math. Nachr.
-  **284** (2011), 199–212.
+* Ragnar-Olaf Buchweitz, _Maximal Cohen–Macaulay Modules and Tate Cohomology_, Mathematical
+  Surveys and Monographs *262*, American Mathematical Society (2021), Theorem 4.4.1.
+* Xiao-Wu Chen, _Relative singularity categories and Gorenstein-projective modules_, Math. Nachr.
+  *284* (2011), 199–212.
 * Dieter Happel, *Triangulated Categories in the Representation Theory of Finite Dimensional
   Algebras*, Chapter I, Section 2.
-* Bernhard Keller, Dieter Vossieck, *Sous les catégories dérivées*, C. R. Acad. Sci. Paris Sér. I
-  Math. **305** (1987), 225–228, Example 2.3.
+* Bernhard Keller, Dieter Vossieck, _Sous les catégories dérivées_, C. R. Acad. Sci. Paris Sér. I
+  Math. *305* (1987), 225–228, Example 2.3.
 -/
 
 public section
@@ -64,8 +71,8 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
 
 local notation "hF" => (exactStructure_isFrobenius (C := C))
 
-/-- The suspension presentation `A ↣ I(A) ↠ ΣA` of a Gorenstein-projective object, as a short
-complex of `C`. -/
+/-- The suspension presentation $`A \rightarrowtail I(A) \twoheadrightarrow \Sigma A` of a
+Gorenstein-projective object, as a short complex of {lean}`C`. -/
 private noncomputable abbrev suspensionShortComplex (A : GorensteinProjective C) : ShortComplex C :=
   (ShortComplex.mk ((hF).suspensionInflation A) ((hF).suspensionDeflation A)
     ((hF).suspensionPresentation A).zero).map (isGorensteinProjective C).ι
@@ -76,8 +83,9 @@ private theorem shortExact_suspensionShortComplex (A : GorensteinProjective C) :
   (exactStructure_conflation_iff _).1 ((hF).suspensionPresentation A).conflation
 
 variable (C) in
-/-- The comparison `F(ΣA) ⟶ F(A)⟦1⟧`: the connecting morphism of the suspension presentation of
-`A`, in the singularity category. Here `F(X)` is `X` placed in degree zero. -/
+/-- The comparison $`F(\Sigma A) \to F(A)[1]`: the connecting morphism of the suspension
+presentation of {lean}`A`, in the singularity category. Here $`F(X)` is $`X` placed in degree zero.
+-/
 noncomputable def toSingularityCategoryFunctorSuspensionMap (A : GorensteinProjective C) :
     (SingularityCategory.Q C).obj
         ((DerivedCategory.Bounded.singleFunctor C 0).obj ((hF).suspensionObj A).obj) ⟶
@@ -86,8 +94,8 @@ noncomputable def toSingularityCategoryFunctorSuspensionMap (A : GorensteinProje
   (SingularityCategory.Q C).map (shortExact_suspensionShortComplex A).boundedSingleTriangle.mor₃ ≫
     ((SingularityCategory.Q C).commShiftIso (1 : ℤ)).hom.app _
 
-/-- The comparison `F(ΣA) ⟶ F(A)⟦1⟧` is the image in the singularity category of the connecting
-morphism of the triangle of the suspension presentation of `A` in `Dᵇ(C)`. -/
+/-- The comparison $`F(\Sigma A) \to F(A)[1]` is the image in the singularity category of the
+connecting morphism of the triangle of the suspension presentation of {lean}`A` in $`D^b(C)`. -/
 theorem toSingularityCategoryFunctorSuspensionMap_def (A : GorensteinProjective C) :
     toSingularityCategoryFunctorSuspensionMap C A =
       (SingularityCategory.Q C).map ((exactStructure_conflation_iff _).1
@@ -103,7 +111,7 @@ instance isIso_toSingularityCategoryFunctorSuspensionMap (A : GorensteinProjecti
     (exactStructure_isProjective_iff _).1 ((hF).isProjective_I ((hF).suspensionPresentation A))
   exact (Triangle.isZero₂_iff_isIso₃ _ hT).1 (SingularityCategory.isZero_Q_obj_singleFunctor_obj hI)
 
-/-- The comparison `F(ΣA) ⟶ F(A)⟦1⟧` is natural. -/
+/-- The comparison $`F(\Sigma A) \to F(A)[1]` is natural. -/
 @[reassoc]
 theorem toSingularityCategoryFunctorSuspensionMap_naturality {A B : GorensteinProjective C}
     (f : A ⟶ B) :
@@ -128,7 +136,7 @@ theorem toSingularityCategoryFunctorSuspensionMap_naturality {A B : GorensteinPr
     ((SingularityCategory.Q C).commShiftIso (1 : ℤ)).hom.app _
 
 variable (C) in
-/-- **Chen's functor intertwines the stable suspension with the shift**: `F(ΣX) ≅ F(X)⟦1⟧`,
+/-- *Chen's functor intertwines the stable suspension with the shift*: $`F(\Sigma X) \cong F(X)[1]`,
 naturally. -/
 noncomputable def stableSuspensionCompToSingularityCategoryIso :
     (hF).stableSuspension ⋙ toSingularityCategory C ≅
@@ -147,8 +155,8 @@ noncomputable def stableSuspensionCompToSingularityCategoryIso :
       -- Chen's functor on the class of a morphism is that morphism placed in degree zero.
       exact eqToHom _ ≫= toSingularityCategoryFunctorSuspensionMap_naturality f))
 
-/-- On the image of a Gorenstein-projective object `A`, the comparison is the connecting morphism
-`F(ΣA) ⟶ F(A)⟦1⟧` of its suspension presentation. -/
+/-- On the image of a Gorenstein-projective object {lean}`A`, the comparison is the connecting
+morphism $`F(\Sigma A) \to F(A)[1]` of its suspension presentation. -/
 @[simp]
 theorem stableSuspensionCompToSingularityCategoryIso_hom_app (A : GorensteinProjective C) :
     (stableSuspensionCompToSingularityCategoryIso C).hom.app
@@ -158,8 +166,8 @@ theorem stableSuspensionCompToSingularityCategoryIso_hom_app (A : GorensteinProj
           toSingularityCategoryFunctorSuspensionMap C A :=
   (rfl)
 
-/-- On the image of a Gorenstein-projective object `A`, the inverse comparison is the inverse of
-the connecting morphism `F(ΣA) ⟶ F(A)⟦1⟧` of its suspension presentation. -/
+/-- On the image of a Gorenstein-projective object {lean}`A`, the inverse comparison is the inverse
+of the connecting morphism $`F(\Sigma A) \to F(A)[1]` of its suspension presentation. -/
 @[simp]
 theorem stableSuspensionCompToSingularityCategoryIso_inv_app (A : GorensteinProjective C) :
     (stableSuspensionCompToSingularityCategoryIso C).inv.app
@@ -179,7 +187,8 @@ noncomputable def toSingularityCategoryCommShift :
     (stableSuspensionCompToSingularityCategoryIso C)
 
 /-- In degree one, the commutation of Chen's functor with the shifts is the identification
-`Σ ≅ ⟦1⟧` of the stable category followed by the comparison `F ∘ Σ ≅ ⟦1⟧ ∘ F`. -/
+$`\Sigma \cong [1]` of the stable category followed by the comparison
+$`F \circ \Sigma \cong [1] \circ F`. -/
 theorem toSingularityCategory_commShiftIso_one_hom_app
     (X : (exactStructure C).ProjectiveStableCategory) :
     letI := (hF).stableHasShift
@@ -193,8 +202,9 @@ theorem toSingularityCategory_commShiftIso_one_hom_app
     (stableSuspensionCompToSingularityCategoryIso C)]
 
 /-- In the singularity category, the connecting morphism of a short exact sequence
-`X ↣ Y ↠ Z` of Gorenstein-projective objects, followed by the commutation of `Q` with the shift,
-is its connecting map `Z ⟶ ΣX` followed by the comparison `F(ΣX) ⟶ F(X)⟦1⟧`. -/
+$`X \rightarrowtail Y \twoheadrightarrow Z` of Gorenstein-projective objects, followed by the
+commutation of $`Q` with the shift, is its connecting map $`Z \to \Sigma X` followed by the
+comparison $`F(\Sigma X) \to F(X)[1]`. -/
 private theorem Q_map_boundedSingleTriangle_mor₃_comp_commShiftIso_one_hom_app
     {S : ShortComplex (GorensteinProjective C)} (hS : (exactStructure C).Conflation S) :
     (SingularityCategory.Q C).map
@@ -217,9 +227,10 @@ private theorem Q_map_boundedSingleTriangle_mor₃_comp_commShiftIso_one_hom_app
     ((SingularityCategory.Q C).commShiftIso (1 : ℤ)).hom.app _).symm
 
 /-- In the singularity category, the image under Chen's functor of the third morphism
-`Z ⟶ ΣX ≅ X⟦1⟧` of the stable conflation triangle of a conflation `S`
-(`ExactStructure.IsFrobenius.stableConflationTriangle_eq_mk`), followed by the commutation of
-Chen's functor with the shift, is the connecting morphism of the triangle of `S` in `Dᵇ(C)`. -/
+$`Z \to \Sigma X \cong X[1]` of the stable conflation triangle of a conflation {lean}`S`
+({name}`ExactStructure.IsFrobenius.stableConflationTriangle_eq_mk`), followed by the commutation of
+Chen's functor with the shift, is the connecting morphism of the triangle of {lean}`S` in $`D^b(C)`.
+-/
 private theorem toSingularityCategory_map_connectingMap_comp_commShiftIso_one_hom_app
     {S : ShortComplex (GorensteinProjective C)} (hS : (exactStructure C).Conflation S) :
     letI := (hF).stableHasShift
@@ -249,7 +260,8 @@ private theorem toSingularityCategory_map_connectingMap_comp_commShiftIso_one_ho
     Category.assoc, Category.assoc, Iso.inv_hom_id_app_map_assoc, k]
   exact (Q_map_boundedSingleTriangle_mor₃_comp_commShiftIso_one_hom_app hS).symm
 
-/-- **Chen's functor is a triangle functor**: `F : stable(Gproj C) ⥤ D_sg(C)` sends Happel's
+/-- *Chen's functor is a triangle functor*:
+$`F : \operatorname{stable}(\operatorname{Gproj} C) \to D_{\mathrm{sg}}(C)` sends Happel's
 distinguished triangles to distinguished triangles. -/
 theorem toSingularityCategory_isTriangulated :
     let := (hF).stableHasShift

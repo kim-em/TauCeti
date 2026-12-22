@@ -9,34 +9,43 @@ public import TauCeti.Algebra.HopfAlgebra.FiniteDual.Basic
 public import TauCeti.Algebra.HopfAlgebra.Integral.Basic
 public import TauCeti.LinearAlgebra.TensorProduct.Basic
 public import Mathlib.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cointegrals
 
-A right cointegral is a functional `φ` satisfying `∑ φ(h₁) • h₂ = φ(h) • 1`.
-Left cointegrals satisfy the reflected equation. The predicates include the zero functional;
-the corresponding submodules are the spaces whose nonzero elements are usually called
-cointegrals. Only a coalgebra with a distinguished element `1` is needed for these
-definitions; no compatibility between a multiplication and the coproduct is assumed.
+A right cointegral is a functional $`\varphi` satisfying
+$`\sum \varphi(h_1) \bullet h_2 = \varphi(h) \bullet 1`. Left cointegrals satisfy the reflected
+equation. The predicates include the zero functional; the corresponding submodules are the spaces
+whose nonzero elements are usually called cointegrals. Only a coalgebra with a distinguished element
+$`1` is needed for these definitions; no compatibility between a multiplication and the coproduct is
+assumed.
 
-The defining equations use contraction of the coproduct, not a chosen representation.
-We also give their Sweedler-sum forms for any `Coalgebra.Repr`. On a projective module,
-the equations are equivalent to the right and left integral equations for convolution.
-For finite projective bialgebras the scalar in these equations is precisely the counit
-of `TauCeti.ConvolutionDual`, so `rightCointegralsConvEquiv` and `leftCointegralsConvEquiv`
-identify right and left cointegrals with right and left integrals in `ConvolutionDual`.
+The defining equations use contraction of the coproduct, not a chosen representation. We also give
+their Sweedler-sum forms for any {name}`Coalgebra.Repr`. On a projective module, the equations are
+equivalent to the right and left integral equations for convolution. For finite projective
+bialgebras the scalar in these equations is precisely the counit of {name}`TauCeti.ConvolutionDual`,
+so {forward (full := TauCeti.rightCointegralsConvEquiv)}`rightCointegralsConvEquiv` and
+{forward (full := TauCeti.leftCointegralsConvEquiv)}`leftCointegralsConvEquiv` identify right and
+left cointegrals with right and left integrals in
+{forward_lean (ns := TauCeti.IsLeftCointegral)}`ConvolutionDual`.
 
-Right and left cointegrals are preserved under `ᵐᵒᵖ`
-(`isRightCointegral_comp_opLinearEquiv_symm_iff`, `isLeftCointegral_comp_opLinearEquiv_symm_iff`)
-and swapped under `TauCeti.Coop` and `(TauCeti.Coop ·)ᵐᵒᵖ`
-(`isLeftCointegral_comp_coopLinearEquiv_iff`, `isRightCointegral_comp_coopLinearEquiv_iff`,
-`isRightCointegral_comp_coopUnopLinearEquiv_iff`, `isLeftCointegral_comp_coopUnopLinearEquiv_iff`,
+Right and left cointegrals are preserved under $`(\cdot)^{mop}`
+({forward (full := TauCeti.isRightCointegral_comp_opLinearEquiv_symm_iff)}`isRightCointegral_comp_opLinearEquiv_symm_iff`,
+{forward (full := TauCeti.isLeftCointegral_comp_opLinearEquiv_symm_iff)}`isLeftCointegral_comp_opLinearEquiv_symm_iff`)
+and swapped under {name}`TauCeti.Coop` and $`\operatorname{Coop}(\cdot)^{mop}`
+({forward (full := TauCeti.isLeftCointegral_comp_coopLinearEquiv_iff)}`isLeftCointegral_comp_coopLinearEquiv_iff`,
+{forward (full := TauCeti.isRightCointegral_comp_coopLinearEquiv_iff)}`isRightCointegral_comp_coopLinearEquiv_iff`,
+{forward (full := TauCeti.isRightCointegral_comp_coopUnopLinearEquiv_iff)}`isRightCointegral_comp_coopUnopLinearEquiv_iff`,
+{forward (full := TauCeti.isLeftCointegral_comp_coopUnopLinearEquiv_iff)}`isLeftCointegral_comp_coopUnopLinearEquiv_iff`,
 together with their one-directional variants), which are used to derive the dual-basis partner
 reconstruction formulas.
 
 ## References
 
-* S. Montgomery, *Hopf Algebras and Their Actions on Rings*, Chapter 2.
+* S. Montgomery, _Hopf Algebras and Their Actions on Rings_, Chapter 2.
 -/
 
 public section
@@ -203,16 +212,16 @@ section ConvolutionDual
 variable {R H : Type*} [CommSemiring R] [Semiring H] [Bialgebra R H]
   [Module.Finite R H] [Module.Projective R H]
 
-/-- Under `WithConv.toConv`, right integrals in `ConvolutionDual R H` are precisely right
-cointegrals on `H`. -/
+/-- Under {name}`WithConv.toConv`, right integrals in {lean}`ConvolutionDual R H` are precisely
+right cointegrals on {lean}`H`. -/
 @[simp]
 theorem toConv_mem_rightIntegral_iff (φ : Module.Dual R H) :
     WithConv.toConv φ ∈ rightIntegral R (ConvolutionDual R H) ↔ IsRightCointegral φ := by
   rw [mem_rightIntegral_iff, isRightCointegral_iff_convMul]
   simp only [ConvolutionDual.counit_apply]
 
-/-- Under `WithConv.toConv`, left integrals in `ConvolutionDual R H` are precisely left
-cointegrals on `H`. -/
+/-- Under {name}`WithConv.toConv`, left integrals in {lean}`ConvolutionDual R H` are precisely left
+cointegrals on {lean}`H`. -/
 @[simp]
 theorem toConv_mem_leftIntegral_iff (φ : Module.Dual R H) :
     WithConv.toConv φ ∈ leftIntegral R (ConvolutionDual R H) ↔ IsLeftCointegral φ := by
@@ -220,8 +229,8 @@ theorem toConv_mem_leftIntegral_iff (φ : Module.Dual R H) :
   simp only [ConvolutionDual.counit_apply]
 
 variable (R H) in
-/-- `WithConv.toConv` restricts to an `R`-linear equivalence between right cointegrals on `H` and
-right integrals in `ConvolutionDual R H`. -/
+/-- {name}`WithConv.toConv` restricts to an {lean}`R`-linear equivalence between right cointegrals
+on {lean}`H` and right integrals in {lean}`ConvolutionDual R H`. -/
 noncomputable def rightCointegralsConvEquiv :
     rightCointegrals R H ≃ₗ[R] rightIntegral R (ConvolutionDual R H) :=
   (WithConv.linearEquiv R (Module.Dual R H)).symm.ofSubmodules _ _ <| by
@@ -230,8 +239,8 @@ noncomputable def rightCointegralsConvEquiv :
     exact (toConv_mem_rightIntegral_iff ψ.ofConv).symm
 
 variable (R H) in
-/-- `WithConv.toConv` restricts to an `R`-linear equivalence between left cointegrals on `H` and
-left integrals in `ConvolutionDual R H`. -/
+/-- {name}`WithConv.toConv` restricts to an {lean}`R`-linear equivalence between left cointegrals on
+{lean}`H` and left integrals in {lean}`ConvolutionDual R H`. -/
 noncomputable def leftCointegralsConvEquiv :
     leftCointegrals R H ≃ₗ[R] leftIntegral R (ConvolutionDual R H) :=
   (WithConv.linearEquiv R (Module.Dual R H)).symm.ofSubmodules _ _ <| by
@@ -299,8 +308,9 @@ private theorem cointegral_comp_iff {K H : Type*} [AddCommMonoid K] [One K] [Mod
   rw [← e.injective.eq_iff, hlid, ← hcomul x]
   simp [he1]
 
-/-- Precomposing with `MulOpposite.opLinearEquiv.symm` preserves and reflects right
-cointegrals: a functional on `H` is a right cointegral iff its pushforward to `Hᵐᵒᵖ` is. -/
+/-- Precomposing with {lean}`(MulOpposite.opLinearEquiv k (M := H)).symm` preserves and reflects
+right cointegrals: a functional on {lean}`H` is a right cointegral iff its pushforward to $`H^{mop}`
+is. -/
 @[simp]
 theorem isRightCointegral_comp_opLinearEquiv_symm_iff (φ : Module.Dual k H) :
     IsRightCointegral (φ ∘ₗ (MulOpposite.opLinearEquiv k).symm.toLinearMap) ↔
@@ -309,13 +319,14 @@ theorem isRightCointegral_comp_opLinearEquiv_symm_iff (φ : Module.Dual k H) :
     (by simp only [MulOpposite.coe_opLinearEquiv_symm, MulOpposite.unop_one])
     LinearMap.id LinearMap.id MulOpposite.comul_opLinearEquiv_symm φ
 
-/-- Pushing a right cointegral on `H` forward to `Hᵐᵒᵖ` yields a right cointegral. -/
+/-- Pushing a right cointegral on {lean}`H` forward to $`H^{mop}` yields a right cointegral. -/
 theorem IsRightCointegral.op {φ : Module.Dual k H} (hφ : IsRightCointegral φ) :
     IsRightCointegral (φ ∘ₗ (MulOpposite.opLinearEquiv k).symm.toLinearMap) :=
   (isRightCointegral_comp_opLinearEquiv_symm_iff φ).mpr hφ
 
-/-- Precomposing with `MulOpposite.opLinearEquiv.symm` preserves and reflects left
-cointegrals: a functional on `H` is a left cointegral iff its pushforward to `Hᵐᵒᵖ` is. -/
+/-- Precomposing with {lean}`(MulOpposite.opLinearEquiv k (M := H)).symm` preserves and reflects
+left cointegrals: a functional on {lean}`H` is a left cointegral iff its pushforward to $`H^{mop}`
+is. -/
 @[simp]
 theorem isLeftCointegral_comp_opLinearEquiv_symm_iff (φ : Module.Dual k H) :
     IsLeftCointegral (φ ∘ₗ (MulOpposite.opLinearEquiv k).symm.toLinearMap) ↔
@@ -329,12 +340,12 @@ theorem isLeftCointegral_comp_opLinearEquiv_symm_iff (φ : Module.Dual k H) :
       rw [MulOpposite.comul_opLinearEquiv_symm, TensorProduct.map_comm])
     φ
 
-/-- Pushing a left cointegral on `H` forward to `Hᵐᵒᵖ` yields a left cointegral. -/
+/-- Pushing a left cointegral on {lean}`H` forward to $`H^{mop}` yields a left cointegral. -/
 theorem IsLeftCointegral.op {φ : Module.Dual k H} (hφ : IsLeftCointegral φ) :
     IsLeftCointegral (φ ∘ₗ (MulOpposite.opLinearEquiv k).symm.toLinearMap) :=
   (isLeftCointegral_comp_opLinearEquiv_symm_iff φ).mpr hφ
 
-/-- A functional on `H` is a right cointegral iff its pullback to `Coop H` is a left
+/-- A functional on {lean}`H` is a right cointegral iff its pullback to {lean}`Coop H` is a left
 cointegral. -/
 @[simp]
 theorem isLeftCointegral_comp_coopLinearEquiv_iff (φ : Module.Dual k H) :
@@ -345,12 +356,12 @@ theorem isLeftCointegral_comp_coopLinearEquiv_iff (φ : Module.Dual k H) :
     (TensorProduct.comm k (Coop H) (Coop H)).toLinearMap LinearMap.id
     Coop.comul_linearEquiv φ
 
-/-- Pulling a right cointegral on `H` back to `Coop H` yields a left cointegral. -/
+/-- Pulling a right cointegral on {lean}`H` back to {lean}`Coop H` yields a left cointegral. -/
 theorem IsRightCointegral.coop {φ : Module.Dual k H} (hφ : IsRightCointegral φ) :
     IsLeftCointegral (φ ∘ₗ (Coop.linearEquiv k H).toLinearMap) :=
   (isLeftCointegral_comp_coopLinearEquiv_iff φ).mpr hφ
 
-/-- A functional on `H` is a left cointegral iff its pullback to `Coop H` is a right
+/-- A functional on {lean}`H` is a left cointegral iff its pullback to {lean}`Coop H` is a right
 cointegral. -/
 @[simp]
 theorem isRightCointegral_comp_coopLinearEquiv_iff (φ : Module.Dual k H) :
@@ -365,13 +376,13 @@ theorem isRightCointegral_comp_coopLinearEquiv_iff (φ : Module.Dual k H) :
       simp)
     φ
 
-/-- Pulling a left cointegral on `H` back to `Coop H` yields a right cointegral. -/
+/-- Pulling a left cointegral on {lean}`H` back to {lean}`Coop H` yields a right cointegral. -/
 theorem IsLeftCointegral.coop {φ : Module.Dual k H} (hφ : IsLeftCointegral φ) :
     IsRightCointegral (φ ∘ₗ (Coop.linearEquiv k H).toLinearMap) :=
   (isRightCointegral_comp_coopLinearEquiv_iff φ).mpr hφ
 
-/-- A functional on `H` is a left cointegral iff its transfer to `(Coop H)ᵐᵒᵖ` is a right
-cointegral. -/
+/-- A functional on {lean}`H` is a left cointegral iff its transfer to {lean}`(Coop H)ᵐᵒᵖ` is a
+right cointegral. -/
 @[simp]
 theorem isRightCointegral_comp_coopUnopLinearEquiv_iff (φ : Module.Dual k H) :
     IsRightCointegral (φ ∘ₗ (Coop.unopLinearEquiv k H).toLinearMap) ↔ IsLeftCointegral φ := by
@@ -380,13 +391,13 @@ theorem isRightCointegral_comp_coopUnopLinearEquiv_iff (φ : Module.Dual k H) :
     (φ ∘ₗ (Coop.linearEquiv k H).toLinearMap)).trans
     (isRightCointegral_comp_coopLinearEquiv_iff φ)
 
-/-- Transferring a left cointegral on `H` to `(Coop H)ᵐᵒᵖ` yields a right cointegral. -/
+/-- Transferring a left cointegral on {lean}`H` to {lean}`(Coop H)ᵐᵒᵖ` yields a right cointegral. -/
 theorem IsLeftCointegral.opCoop {φ : Module.Dual k H} (hφ : IsLeftCointegral φ) :
     IsRightCointegral (φ ∘ₗ (Coop.unopLinearEquiv k H).toLinearMap) :=
   (isRightCointegral_comp_coopUnopLinearEquiv_iff φ).mpr hφ
 
-/-- A functional on `H` is a right cointegral iff its transfer to `(Coop H)ᵐᵒᵖ` is a left
-cointegral. -/
+/-- A functional on {lean}`H` is a right cointegral iff its transfer to {lean}`(Coop H)ᵐᵒᵖ` is a
+left cointegral. -/
 @[simp]
 theorem isLeftCointegral_comp_coopUnopLinearEquiv_iff (φ : Module.Dual k H) :
     IsLeftCointegral (φ ∘ₗ (Coop.unopLinearEquiv k H).toLinearMap) ↔ IsRightCointegral φ := by
@@ -395,7 +406,7 @@ theorem isLeftCointegral_comp_coopUnopLinearEquiv_iff (φ : Module.Dual k H) :
     (φ ∘ₗ (Coop.linearEquiv k H).toLinearMap)).trans
     (isLeftCointegral_comp_coopLinearEquiv_iff φ)
 
-/-- Transferring a right cointegral on `H` to `(Coop H)ᵐᵒᵖ` yields a left cointegral. -/
+/-- Transferring a right cointegral on {lean}`H` to {lean}`(Coop H)ᵐᵒᵖ` yields a left cointegral. -/
 theorem IsRightCointegral.opCoop {φ : Module.Dual k H} (hφ : IsRightCointegral φ) :
     IsLeftCointegral (φ ∘ₗ (Coop.unopLinearEquiv k H).toLinearMap) :=
   (isLeftCointegral_comp_coopUnopLinearEquiv_iff φ).mpr hφ

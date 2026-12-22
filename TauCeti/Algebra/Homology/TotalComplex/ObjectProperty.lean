@@ -9,32 +9,38 @@ public import Mathlib.CategoryTheory.ObjectProperty.ContainsZero
 public import Mathlib.CategoryTheory.ObjectProperty.Extensions
 public import TauCeti.Algebra.Homology.Embedding.StupidTrunc
 public import TauCeti.Algebra.Homology.TotalComplex.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Total complexes of diagrams whose columns satisfy a property
 
-Let `P` be a property of diagrams `J ⥤ CochainComplex C ℤ` of cochain complexes in an abelian
-category which is closed under isomorphisms and extensions, holds for the zero diagram, and is
-preserved by the shifts. If a diagram `F` of double complexes indexed by `ℤ × ℤ` has finitely many
-nonzero columns `j ↦ (F j).X p`, all of them satisfying `P`, then its diagram of total complexes
-satisfies `P` (`CategoryTheory.ObjectProperty.prop_totalComplex`).
+Let $`P` be a property of diagrams functors $`J \to` {name}`CochainComplex` $`C` $`\mathbb{Z}` of
+cochain complexes in an abelian category which is closed under isomorphisms and extensions, holds
+for the zero diagram, and is preserved by the shifts. If a diagram $`F` of double complexes indexed
+by $`\mathbb{Z} \times \mathbb{Z}` has finitely many nonzero columns $`j \mapsto F(j)_p`, all of
+them satisfying $`P`, then its diagram of total complexes satisfies $`P`
+({forward}`CategoryTheory.ObjectProperty.prop_totalComplex`).
 
-The proof is an induction on the number of columns. The brutal truncations of `F` in its columns
-give the short exact sequence `σ^{≥ a + 1} F ⟶ F ⟶ σ^{≤ a} F`
-(`CategoryTheory.Functor.stupidTruncShortComplex`), split in each bidegree, hence a short exact
-sequence of diagrams of total complexes (`CategoryTheory.ShortComplex.shortExact_totalComplex`).
-The total complex of the last term, concentrated in the column `a`, is that column shifted by `-a`
-(`CategoryTheory.Functor.shiftIsoTotalComplexOfIsZero`).
+The proof is an induction on the number of columns. The brutal truncations of $`F` in its columns
+give the short exact sequence
+$`\sigma^{\ge a + 1} F \longrightarrow F \longrightarrow \sigma^{\le a} F`
+({name}`CategoryTheory.Functor.stupidTruncShortComplex`), split in each bidegree, hence a short
+exact sequence of diagrams of total complexes
+({name}`CategoryTheory.ShortComplex.shortExact_totalComplex`). The total complex of the last term,
+concentrated in the column $`a`, is that column shifted by $`-a`
+({name}`CategoryTheory.Functor.shiftIsoTotalComplexOfIsZero`).
 
-Preservation by all shifts follows from preservation by the shift by `1` and its converse
-(`CategoryTheory.ObjectProperty.prop_comp_shiftFunctor`). For K-presheaves of cochain complexes,
-this applies to homotopy K-sheaves (Pardon, Lemma A.2.11) and to K-presheaves satisfying only the
-Mayer–Vietoris axiom.
+Preservation by all shifts follows from preservation by the shift by $`1` and its converse
+({name (scope := "TauCeti.CategoryTheory.ObjectProperty.FunctorCategory.Shift")}`CategoryTheory.ObjectProperty.prop_comp_shiftFunctor`).
+For K-presheaves of cochain complexes, this applies to homotopy K-sheaves (Pardon, Lemma A.2.11) and
+to K-presheaves satisfying only the Mayer–Vietoris axiom.
 
 ## Main results
 
-* `CategoryTheory.ObjectProperty.prop_totalComplex`: the total complex of a diagram of double
-  complexes with finitely many nonzero columns satisfying such a property satisfies it.
+* {forward}`CategoryTheory.ObjectProperty.prop_totalComplex`: the total complex of a diagram of
+  double complexes with finitely many nonzero columns satisfying such a property satisfies it.
 
 ## References
 
@@ -57,8 +63,8 @@ variable {J C : Type*} [Category* J] [Category* C] [Abelian C]
 include hshift
 
 omit [P.ContainsZero] [P.IsClosedUnderExtensions] in
-/-- A diagram of double complexes concentrated in the column `c`, which satisfies `P`, has a total
-complex satisfying `P`: the column shifted by `-c`. -/
+/-- A diagram of double complexes concentrated in the column {lean}`c`, which satisfies {lean}`P`,
+has a total complex satisfying {lean}`P`: the column shifted by $`-c`. -/
 private theorem prop_totalComplex_of_isZero
     (F : J ⥤ HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ))
     [∀ j, (F.obj j).HasTotal (ComplexShape.up ℤ)] (c : ℤ)
@@ -67,7 +73,7 @@ private theorem prop_totalComplex_of_isZero
     P (F.totalComplex (ComplexShape.up ℤ)) :=
   P.prop_of_iso (F.shiftIsoTotalComplexOfIsZero c hF) (hshift _ (-c) hc)
 
-/-- `prop_totalComplex` for the columns `[a, a + k]`, by induction on `k`. -/
+/-- {forward}`prop_totalComplex` for the columns $`[a, a + k]`, by induction on {lean}`k`. -/
 private theorem prop_totalComplex_aux (k : ℕ) :
     ∀ (a : ℤ) (F : J ⥤ HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ))
       [∀ j, (F.obj j).HasTotal (ComplexShape.up ℤ)],
@@ -120,12 +126,13 @@ private theorem prop_totalComplex_aux (k : ℕ) :
     rw [hS, Functor.stupidTruncShortComplex_map_evaluation]
     exact (CochainComplex.stupidTruncShortComplexSplitting (F.obj j) a p).map _
 
-/-- Let `P` be a property of diagrams of cochain complexes which is closed under isomorphisms and
-extensions, holds for the zero diagram, and is preserved by the shifts. Let `F` be a diagram of
-double complexes indexed by `ℤ × ℤ`, that is a sequence `⋯ ⟶ F_p ⟶ F_(p+1) ⟶ ⋯` of diagrams of
-cochain complexes `F_p = (F -).X p` whose adjacent maps compose to zero, and suppose that
-`F_p = 0` for `p ∉ [a, b]`. If every `F_p` with `a ≤ p ≤ b` satisfies `P`, then so does the
-diagram of total complexes `j ↦ Tot (F j)`. -/
+/-- Let {lean}`P` be a property of diagrams of cochain complexes which is closed under isomorphisms
+and extensions, holds for the zero diagram, and is preserved by the shifts. Let {lean}`F` be a
+diagram of double complexes indexed by $`\mathbb{Z} \times \mathbb{Z}`, that is a sequence
+$`\cdots \longrightarrow F_p \longrightarrow F_{p+1} \longrightarrow \cdots` of diagrams of cochain
+complexes $`F_p = F(-)_p` whose adjacent maps compose to zero, and suppose that $`F_p = 0` for
+$`p \notin [a, b]`. If every $`F_p` with $`a \le p \le b` satisfies {lean}`P`, then so does the
+diagram of total complexes $`j \mapsto \operatorname{Tot}(F(j))`. -/
 theorem prop_totalComplex
     (F : J ⥤ HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ))
     [∀ j, (F.obj j).HasTotal (ComplexShape.up ℤ)] (a b : ℤ)

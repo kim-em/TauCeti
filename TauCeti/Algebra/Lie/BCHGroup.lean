@@ -12,70 +12,81 @@ public import TauCeti.Algebra.Lie.LowerCentralSeries
 public import TauCeti.Algebra.Lie.Rat
 public import TauCeti.Algebra.Lie.RestrictScalars
 import TauCeti.LinearAlgebra.End.Exponential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Baker–Campbell–Hausdorff group of a nilpotent Lie algebra
 
-Let `L` be a nilpotent Lie algebra over `ℚ`, of class at most `c`, so that
-`lowerCentralSeries ℚ L L c = ⊥`. Evaluating the universal Baker–Campbell–Hausdorff element
-`TauCeti.FreeLieAlgebra.bchElement c` of the free nilpotent Lie algebra on two generators at a
-pair `(x, y)` gives the BCH product `TauCeti.bch x y`; it does not depend on the bound `c`. This
-file proves that the BCH product is a group law on the underlying set of `L`, with identity `0`
-and inverse `x ↦ -x`, and packages it as the group `TauCeti.BCHGroup L`, with the identity maps
-`BCHGroup.exp : L ≃ BCHGroup L` and `BCHGroup.log` as exponential and logarithm. Lie
-homomorphisms preserve the BCH product, so `BCHGroup` is a functor to groups. A Lie subalgebra is
-a subgroup, a Lie ideal is a normal subgroup, and the quotient group is the BCH group of the
-quotient Lie algebra. The isomorphism `BCHGroup.restrictScalarsEquiv` is induced by
-`RestrictScalars.ratLieEquiv` via `BCHGroup.mapEquiv`; its naturality is expressed using
-`RestrictScalars.lieHom`.
+Let $`L` be a nilpotent Lie algebra over $`\mathbb{Q}`, of class at most $`c`, so that
+$`\operatorname{lowerCentralSeries}(\mathbb{Q}, L, L, c) = \bot`. Evaluating the universal
+Baker–Campbell–Hausdorff element {forward_lean}`TauCeti.FreeLieAlgebra.bchElement c` of the free
+nilpotent Lie algebra on two generators at a pair $`(x, y)` gives the BCH product
+$`\operatorname{bch}(x, y)`; it does not depend on the bound $`c`. This file proves that the BCH
+product is a group law on the underlying set of $`L`, with identity $`0` and inverse
+$`x \mapsto -x`, and packages it as the group {forward_lean}`TauCeti.BCHGroup L`, with the identity
+maps {forward (full := TauCeti.BCHGroup.exp)}`BCHGroup.exp`, an equivalence from $`L` to
+{forward (full := TauCeti.BCHGroup)}`BCHGroup` $`L`, and
+{forward (full := TauCeti.BCHGroup.log)}`BCHGroup.log` as exponential and logarithm. Lie
+homomorphisms preserve the BCH product, so {forward (full := TauCeti.BCHGroup)}`BCHGroup` is a
+functor to groups. A Lie subalgebra is a subgroup, a Lie ideal is a normal subgroup, and the
+quotient group is the BCH group of the quotient Lie algebra. The isomorphism
+{forward (full := TauCeti.BCHGroup.restrictScalarsEquiv)}`BCHGroup.restrictScalarsEquiv` is induced
+by {name}`RestrictScalars.ratLieEquiv` via
+{forward (full := TauCeti.BCHGroup.mapEquiv)}`BCHGroup.mapEquiv`; its naturality is expressed using
+{name}`RestrictScalars.lieHom`.
 
-Associativity is proved universally. For any Lie algebra `L` over `ℚ`, the image of the BCH
-product of two classes of `L ⧸ lowerCentralSeries c` in the truncated enveloping algebra
-`U(L) ⧸ U⁺(L) ^ (c + 1)` has as exponential the product of their exponentials
-(`TauCeti.exp_lowerCentralQuotientι_bch`). On the free nilpotent Lie algebra on three generators
-this map is injective, which gives associativity there; evaluating the three generators at
-`x`, `y` and `z` gives associativity everywhere. Through degree two, the BCH elements give
-`bch x y = x + y + ½ ⁅x, y⁆` when `⁅x, y⁆` commutes with `x` and `y`, and in particular
-`bch x y = x + y` when `⁅x, y⁆ = 0`; these give the identity and inverse laws, the powers
-`exp (n • x) = exp x ^ n`, and the commutator formula `exp x * exp y = exp y * exp ⁅x, y⁆ * exp x`.
+Associativity is proved universally. For any Lie algebra $`L` over $`\mathbb{Q}`, the image of the
+BCH product of two classes of $`L / \operatorname{lowerCentralSeries}(c)` in the truncated
+enveloping algebra $`U(L) / U^+(L)^{c + 1}` has as exponential the product of their exponentials
+({forward}`TauCeti.exp_lowerCentralQuotientι_bch`). On the free nilpotent Lie algebra on three
+generators this map is injective, which gives associativity there; evaluating the three generators
+at $`x`, $`y` and $`z` gives associativity everywhere. Through degree two, the BCH elements give
+$`\operatorname{bch}(x, y) = x + y + \frac{1}{2}[x, y]` when $`[x, y]` commutes with $`x` and $`y`,
+and in particular $`\operatorname{bch}(x, y) = x + y` when $`[x, y] = 0`; these give the identity
+and inverse laws, the powers $`\exp (n \cdot x) = \exp x^n`, and the commutator formula
+$`\exp x \cdot \exp y = \exp y \cdot \exp [x, y] \cdot \exp x`.
 
 ## Main definitions
 
-* `TauCeti.bch`: the Baker–Campbell–Hausdorff product of a nilpotent Lie algebra over `ℚ`.
-* `TauCeti.BCHGroup`: the group structure it defines on the underlying set, with
-  `TauCeti.BCHGroup.exp` and `TauCeti.BCHGroup.log`.
-* `TauCeti.BCHGroup.map`: the group homomorphism induced by a Lie homomorphism.
-* `LieSubalgebra.bchSubgroup`: the subgroup of exponentials of a Lie subalgebra; it is normal for
-  a Lie ideal (`LieIdeal.bchSubgroup_normal`).
-* `LieIdeal.bchQuotientEquiv`: the quotient by the subgroup of a Lie ideal is the BCH group of the
-  quotient Lie algebra.
+* {forward}`TauCeti.bch`: the Baker–Campbell–Hausdorff product of a nilpotent Lie algebra over
+  $`\mathbb{Q}`.
+* {forward}`TauCeti.BCHGroup`: the group structure it defines on the underlying set, with
+  {forward}`TauCeti.BCHGroup.exp` and {forward}`TauCeti.BCHGroup.log`.
+* {forward}`TauCeti.BCHGroup.map`: the group homomorphism induced by a Lie homomorphism.
+* {forward}`LieSubalgebra.bchSubgroup`: the subgroup of exponentials of a Lie subalgebra; it is
+  normal for a Lie ideal ({forward}`LieIdeal.bchSubgroup_normal`).
+* {forward}`LieIdeal.bchQuotientEquiv`: the quotient by the subgroup of a Lie ideal is the BCH group
+  of the quotient Lie algebra.
 
 ## Main results
 
-* `TauCeti.bch_eq_liftQ`: the BCH product is the evaluation of the BCH element of any class
+* {forward}`TauCeti.bch_eq_liftQ`: the BCH product is the evaluation of the BCH element of any class
   whose lower central term is killed by the evaluation.
-* `LieHom.map_bch`: Lie homomorphisms preserve the BCH product.
-* `TauCeti.exp_lowerCentralQuotientι_bch`: in a truncated enveloping algebra, the BCH product
-  exponentiates to the product of exponentials.
-* `TauCeti.bch_assoc`: the BCH product is associative.
-* `TauCeti.bch_eq_of_lie_lie_eq_zero` and `TauCeti.bch_eq_add_of_lie_eq_zero`: the BCH product
-  of elements whose bracket commutes with both, and of commuting elements.
-* `TauCeti.bch_mem`: Lie subalgebras are closed under the BCH product.
-* `TauCeti.BCHGroup.mem_map_map_iff`: the image of a subgroup cut out by a Lie subalgebra under
-  the map induced by a Lie homomorphism is cut out by the image of that Lie subalgebra.
-* `TauCeti.BCHGroup.exp_mul_exp_eq_exp_mul_exp_lie_mul_exp`: the commutator formula.
-* `TauCeti.BCHGroup.commutatorElement_exp_exp` gives `⁅exp x, exp y⁆ = exp ⁅x, y⁆` when
-  `⁅x, y⁆` commutes with both `x` and `y`.
-* `TauCeti.BCHGroup.conj_exp_exp`: conjugation by `exp x` acts on logarithms by `expAd x`,
-  using the associative conjugation formula `TauCeti.exp_mul_exp_mul_exp_neg_eq_exp_expAd`.
+* {forward}`LieHom.map_bch`: Lie homomorphisms preserve the BCH product.
+* {forward}`TauCeti.exp_lowerCentralQuotientι_bch`: in a truncated enveloping algebra, the BCH
+  product exponentiates to the product of exponentials.
+* {forward}`TauCeti.bch_assoc`: the BCH product is associative.
+* {forward}`TauCeti.bch_eq_of_lie_lie_eq_zero` and {forward}`TauCeti.bch_eq_add_of_lie_eq_zero`: the
+  BCH product of elements whose bracket commutes with both, and of commuting elements.
+* {forward}`TauCeti.bch_mem`: Lie subalgebras are closed under the BCH product.
+* {forward}`TauCeti.BCHGroup.mem_map_map_iff`: the image of a subgroup cut out by a Lie subalgebra
+  under the map induced by a Lie homomorphism is cut out by the image of that Lie subalgebra.
+* {forward}`TauCeti.BCHGroup.exp_mul_exp_eq_exp_mul_exp_lie_mul_exp`: the commutator formula.
+* {forward}`TauCeti.BCHGroup.commutatorElement_exp_exp` gives $`[\exp x, \exp y] = \exp [x, y]` when
+  $`[x, y]` commutes with both $`x` and $`y`.
+* {forward}`TauCeti.BCHGroup.conj_exp_exp`: conjugation by $`\exp x` acts on logarithms by
+  $`\operatorname{expAd}(x)`, using the associative conjugation formula
+  {name}`TauCeti.exp_mul_exp_mul_exp_neg_eq_exp_expAd`.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 1–3*, Springer (1989), Chapter II, §6,
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 1–3_, Springer (1989), Chapter II, §6,
   no. 5, for the group defined by a nilpotent Lie algebra.
-* C. Reutenauer, *Free Lie Algebras*, Oxford University Press (1993), §3.1.
-* The central quotient product calculations adapt
-  [Mei's CentralExtension](https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Algebra/Lie/BCH/CentralExtension.lean)
+* C. Reutenauer, _Free Lie Algebras_, Oxford University Press (1993), §3.1.
+* The central quotient product calculations adapt [Mei's
+  CentralExtension](https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Algebra/Lie/BCH/CentralExtension.lean)
   (Apache-2.0, copyright 2026 Mei contributors).
 -/
 
@@ -107,15 +118,16 @@ private theorem liftQ_bchElement_of_le (φ : 𝔣 →ₗ⁅ℚ⁆ L) {c d : ℕ}
 
 variable [LieRing.IsNilpotent L]
 
-/-- The **Baker–Campbell–Hausdorff product** in a nilpotent Lie algebra over `ℚ`: the evaluation
-of the BCH element `bchElement c` at `(x, y)`, for any `c` bounding the nilpotency class. -/
+/-- The *Baker–Campbell–Hausdorff product* in a nilpotent Lie algebra over $`\mathbb{Q}`: the
+evaluation of the BCH element $`\operatorname{bchElement}(c)` at $`(x, y)`, for any $`c` bounding
+the nilpotency class. -/
 noncomputable def bch (x y : L) : L :=
   LieIdeal.liftQ _ (_root_.FreeLieAlgebra.lift ℚ ![x, y])
     (LieHom.lowerCentralSeries_le_ker _ (LieModule.IsNilpotent.nilpotent ℚ L L).choose_spec)
     (FreeLieAlgebra.bchElement (LieModule.IsNilpotent.nilpotent ℚ L L).choose)
 
-/-- The BCH product is the evaluation at `(x, y)` of the BCH element of any class `c` whose
-`c`-th lower central term is killed by the evaluation map. -/
+/-- The BCH product is the evaluation at $`(x, y)` of the BCH element of any class {lean}`c` whose
+{lean}`c`-th lower central term is killed by the evaluation map. -/
 theorem bch_eq_liftQ {c : ℕ} (x y : L)
     (h : lcs 𝔣 𝔣 c ≤ (_root_.FreeLieAlgebra.lift ℚ ![x, y]).ker) :
     bch x y = LieIdeal.liftQ _ _ h (FreeLieAlgebra.bchElement c) := by
@@ -147,9 +159,10 @@ end Product
 section Enveloping
 
 variable (L) in
-/-- **The BCH product exponentiates to the product.** For a Lie algebra `L` over `ℚ`, the
-exponential of the image of the BCH product of two classes in `L ⧸ lowerCentralSeries c` in the
-truncated enveloping algebra `U(L) ⧸ U⁺(L) ^ (c + 1)` is the product of their exponentials. -/
+/-- *The BCH product exponentiates to the product.* For a Lie algebra {lean}`L` over $`\mathbb{Q}`,
+the exponential of the image of the BCH product of two classes in
+$`L / \operatorname{lowerCentralSeries}(c)` in the truncated enveloping algebra
+$`U(L) / U^+(L)^{c + 1}` is the product of their exponentials. -/
 theorem exp_lowerCentralQuotientι_bch (c : ℕ) (x y : L ⧸ LieModule.lowerCentralSeries ℚ L L c) :
     IsNilpotent.exp (UniversalEnvelopingAlgebra.lowerCentralQuotientι ℚ L c (bch x y)) =
       IsNilpotent.exp (UniversalEnvelopingAlgebra.lowerCentralQuotientι ℚ L c x) *
@@ -179,11 +192,15 @@ open scoped Pointwise in
 open TauCeti.UniversalEnvelopingAlgebra in
 open _root_.UniversalEnvelopingAlgebra (ι lift lift_ι_apply) in
 /-- The associative exponential preserves BCH products if the representation kills all
-products of `c + 1` represented Lie elements.
+products of $`c + 1` represented Lie elements.
 
-Adapted from `Mei/Algebra/Lie/BCH/Exp.lean` in
+Adapted from [Mei/Algebra/Lie/BCH/Exp.lean][Exp] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0). -/
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
+
+[Exp]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Algebra/Lie/BCH/Exp.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
+-/
 theorem _root_.LieHom.exp_map_bch [LieRing.IsNilpotent L]
     {A : Type*} [Ring A] [Algebra ℚ A] (f : L →ₗ⁅ℚ⁆ A) {c : ℕ}
     (hf : Set.range f ^ (c + 1) ⊆ {0}) (x y : L) :
@@ -229,7 +246,7 @@ private theorem bch_assoc_free (c : ℕ) (x y z : 𝔣₃ ⧸ LieModule.lowerCen
     exp_lowerCentralQuotientι_bch, exp_lowerCentralQuotientι_bch, exp_lowerCentralQuotientι_bch,
     exp_lowerCentralQuotientι_bch, mul_assoc]
 
-/-- **Associativity of the BCH product.** -/
+/-- *Associativity of the BCH product.* -/
 theorem bch_assoc [LieRing.IsNilpotent L] (x y z : L) : bch (bch x y) z = bch x (bch y z) := by
   obtain ⟨c, hc⟩ := LieModule.IsNilpotent.nilpotent ℚ L L
   -- Evaluate the associativity law of the free nilpotent Lie algebra on three generators.
@@ -241,8 +258,8 @@ theorem bch_assoc [LieRing.IsNilpotent L] (x y z : L) : bch (bch x y) z = bch x 
   rw [← hx, ← hy, ← hz, ← g.map_bch, ← g.map_bch, ← g.map_bch, ← g.map_bch,
     bch_assoc_free]
 
-/-- The BCH product of `x` and `y` is `x + y + ½ ⁅x, y⁆` when `⁅x, y⁆` commutes with `x` and
-`y`. -/
+/-- The BCH product of {lean}`x` and {lean}`y` is $`x + y + \frac{1}{2}[x, y]` when {lean}`⁅x, y⁆`
+commutes with {lean}`x` and {lean}`y`. -/
 theorem bch_eq_of_lie_lie_eq_zero [LieRing.IsNilpotent L] {x y : L} (hx : ⁅x, ⁅x, y⁆⁆ = 0)
     (hy : ⁅y, ⁅x, y⁆⁆ = 0) : bch x y = x + y + (1 / 2 : ℚ) • ⁅x, y⁆ := by
   rw [bch_eq_liftQ x y (FreeLieAlgebra.lowerCentralSeries_two_le_ker_lift hx hy),
@@ -263,12 +280,12 @@ theorem bch_mem [LieRing.IsNilpotent L] {K : LieSubalgebra ℚ L} {x y : L} (hx 
   have h := (bch (⟨x, hx⟩ : K) ⟨y, hy⟩).property
   rwa [← LieSubalgebra.coe_incl, K.incl.map_bch] at h
 
-/-- `0` is a right identity for the BCH product. -/
+/-- $`0` is a right identity for the BCH product. -/
 @[simp]
 theorem bch_zero [LieRing.IsNilpotent L] (x : L) : bch x 0 = x := by
   rw [bch_eq_add_of_lie_eq_zero (lie_zero x), add_zero]
 
-/-- `0` is a left identity for the BCH product. -/
+/-- $`0` is a left identity for the BCH product. -/
 @[simp]
 theorem zero_bch [LieRing.IsNilpotent L] (x : L) : bch 0 x = x := by
   rw [bch_eq_add_of_lie_eq_zero (zero_lie x), zero_add]
@@ -277,20 +294,21 @@ end Laws
 
 end BCH
 
-/-- The **Baker–Campbell–Hausdorff group** of a Lie algebra `L` over `ℚ`: a type synonym for `L`
-which, when `L` is nilpotent, is a group under the BCH product `TauCeti.bch`, with identity `0`
-and inverse `-x`. The identity maps `BCHGroup.exp : L ≃ BCHGroup L` and
-`BCHGroup.log : BCHGroup L ≃ L` are the exponential and the logarithm. -/
+/-- The *Baker–Campbell–Hausdorff group* of a Lie algebra {lean}`L` over $`\mathbb{Q}`: a type
+synonym for {lean}`L` which, when {lean}`L` is nilpotent, is a group under the BCH product
+{name}`TauCeti.bch`, with identity $`0` and inverse $`-x`. The identity maps
+{lean}`BCHGroup.exp : L ≃ BCHGroup L` and {lean}`BCHGroup.log : BCHGroup L ≃ L` are the exponential
+and the logarithm. -/
 @[expose] def BCHGroup (L : Type*) : Type _ := L
 
 namespace BCHGroup
 
 variable {L : Type*}
 
-/-- The exponential `L ≃ BCHGroup L`, the identity on the underlying set. -/
+/-- The exponential {lean}`L ≃ BCHGroup L`, the identity on the underlying set. -/
 def exp : L ≃ BCHGroup L := Equiv.refl L
 
-/-- The logarithm `BCHGroup L ≃ L`, the identity on the underlying set. -/
+/-- The logarithm {lean}`BCHGroup L ≃ L`, the identity on the underlying set. -/
 def log : BCHGroup L ≃ L := Equiv.refl L
 
 @[simp]
@@ -319,7 +337,7 @@ theorem log_one : log (1 : BCHGroup L) = 0 := (rfl)
 @[simp]
 theorem log_inv (a : BCHGroup L) : log a⁻¹ = -log a := (rfl)
 
-/-- The identity of the BCH group is the exponential of `0`. -/
+/-- The identity of the BCH group is the exponential of $`0`. -/
 @[simp]
 theorem exp_zero : exp (0 : L) = 1 :=
   log.injective (by simp)
@@ -358,7 +376,7 @@ theorem exp_mul_exp (x y : L) : exp x * exp y = exp (bch x y) :=
 theorem exp_add_of_lie_eq_zero {x y : L} (h : ⁅x, y⁆ = 0) : exp (x + y) = exp x * exp y := by
   rw [exp_mul_exp, bch_eq_add_of_lie_eq_zero h]
 
-/-- The exponential of `n • x` is the `n`-th power of `exp x`. -/
+/-- The exponential of $`n \cdot x` is the {lean}`n`-th power of {lean}`exp x`. -/
 @[simp]
 theorem exp_nsmul (n : ℕ) (x : L) : exp (n • x) = exp x ^ n := by
   induction n with
@@ -366,7 +384,8 @@ theorem exp_nsmul (n : ℕ) (x : L) : exp (n • x) = exp x ^ n := by
   | succ n ih =>
     rw [succ_nsmul, exp_add_of_lie_eq_zero (by rw [nsmul_lie, lie_self, smul_zero]), ih, pow_succ]
 
-/-- The exponential of `n • x` is the `n`-th power of `exp x`, for an integer `n`. -/
+/-- The exponential of $`n \cdot x` is the {lean}`n`-th power of {lean}`exp x`, for an integer
+{lean}`n`. -/
 @[simp]
 theorem exp_zsmul (n : ℤ) (x : L) : exp (n • x) = exp x ^ n := by
   cases n with
@@ -383,8 +402,8 @@ theorem log_pow (a : BCHGroup L) (n : ℕ) : log (a ^ n) = n • log a := by
 theorem log_zpow (a : BCHGroup L) (n : ℤ) : log (a ^ n) = n • log a := by
   rw [← exp_log a, ← exp_zsmul, log_exp, log_exp]
 
-/-- The group homomorphism `BCHGroup L →* BCHGroup L'` induced by a Lie algebra homomorphism of
-nilpotent Lie algebras: the same map on the underlying sets. -/
+/-- The group homomorphism {lean}`BCHGroup L →* BCHGroup L'` induced by a Lie algebra homomorphism
+of nilpotent Lie algebras: the same map on the underlying sets. -/
 noncomputable def map [LieRing.IsNilpotent L'] (f : L →ₗ⁅ℚ⁆ L') : BCHGroup L →* BCHGroup L' where
   toFun a := exp (f (log a))
   map_one' := congrArg exp f.map_zero
@@ -398,11 +417,11 @@ theorem map_exp [LieRing.IsNilpotent L'] (f : L →ₗ⁅ℚ⁆ L') (x : L) :
 theorem log_map [LieRing.IsNilpotent L'] (f : L →ₗ⁅ℚ⁆ L') (a : BCHGroup L) :
     log (map f a) = f (log a) := (rfl)
 
-/-- `BCHGroup.map` sends the identity to the identity. -/
+/-- {name}`BCHGroup.map` sends the identity to the identity. -/
 @[simp]
 theorem map_id : map (LieHom.id : L →ₗ⁅ℚ⁆ L) = MonoidHom.id (BCHGroup L) := (rfl)
 
-/-- `BCHGroup.map` respects composition of Lie homomorphisms. -/
+/-- {name}`BCHGroup.map` respects composition of Lie homomorphisms. -/
 theorem map_comp {L'' : Type*} [LieRing L''] [LieAlgebra ℚ L''] [LieRing.IsNilpotent L']
     [LieRing.IsNilpotent L''] (g : L' →ₗ⁅ℚ⁆ L'') (f : L →ₗ⁅ℚ⁆ L') :
     map (g.comp f) = (map g).comp (map f) := (rfl)
@@ -413,12 +432,13 @@ noncomputable def mapEquiv [LieRing.IsNilpotent L'] (e : L ≃ₗ⁅ℚ⁆ L') :
     (by rw [← map_comp, LieEquiv.symm_comp, map_id])
     (by rw [← map_comp, LieEquiv.comp_symm, map_id])
 
-/-- Applying `mapEquiv` agrees with applying `map` to the underlying Lie homomorphism. -/
+/-- Applying {name}`mapEquiv` agrees with applying {name}`map` to the underlying Lie homomorphism.
+-/
 @[simp]
 theorem mapEquiv_apply [LieRing.IsNilpotent L'] (e : L ≃ₗ⁅ℚ⁆ L') (a : BCHGroup L) :
     mapEquiv e a = map e.toLieHom a := (rfl)
 
-/-- The inverse of `mapEquiv` is induced by the inverse Lie equivalence. -/
+/-- The inverse of {name}`mapEquiv` is induced by the inverse Lie equivalence. -/
 @[simp]
 theorem mapEquiv_symm_apply [LieRing.IsNilpotent L'] (e : L ≃ₗ⁅ℚ⁆ L') (a : BCHGroup L') :
     (mapEquiv e).symm a = map e.symm.toLieHom a := (rfl)
@@ -436,7 +456,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 local notation "𝔣" => _root_.FreeLieAlgebra ℚ (Fin 2)
 local notation "Q[" c "]" => 𝔣 ⧸ LieModule.lowerCentralSeries ℚ 𝔣 𝔣 c
 
-/-- Conjugation on the free nilpotent Lie algebra of class at most `c`, as detected in the
+/-- Conjugation on the free nilpotent Lie algebra of class at most {lean}`c`, as detected in the
 truncation of the enveloping algebra of the free Lie algebra. -/
 private theorem conj_exp_exp_free (c : ℕ) (x y : Q[c]) :
     MulAut.conj (exp x) (exp y) =
@@ -462,8 +482,8 @@ private theorem conj_exp_exp_free (c : ℕ) (x y : Q[c]) :
   apply log.injective
   simpa only [MulAut.conj_apply, log_mul, log_inv, log_exp] using hι h
 
-/-- In the BCH group of a nilpotent rational Lie algebra, conjugation by `exp x` carries
-`exp y` to the exponential of `exp (ad x) y`. -/
+/-- In the BCH group of a nilpotent rational Lie algebra, conjugation by {lean}`exp x` carries
+{lean}`exp y` to the exponential of $`\exp(\operatorname{ad} x)(y)`. -/
 theorem conj_exp_exp (x y : L) :
     MulAut.conj (exp x) (exp y) =
       exp (expAd x
@@ -531,8 +551,8 @@ theorem log_mul_of_lie_log_eq_zero {a b : BCHGroup L} (h : ⁅log a, log b⁆ = 
     log (a * b) = log a + log b := by
   rw [log_mul, bch_eq_add_of_lie_eq_zero h]
 
-/-- **The commutator formula.** If `z = ⁅x, y⁆` commutes with `x` and `y`, then
-`exp x * exp y = exp y * exp z * exp x`. -/
+/-- *The commutator formula.* If $`z = [x, y]` commutes with {lean}`x` and {lean}`y`, then
+$`\exp x \cdot \exp y = \exp y \cdot \exp z \cdot \exp x`. -/
 theorem exp_mul_exp_eq_exp_mul_exp_lie_mul_exp {x y : L} (hx : ⁅x, ⁅x, y⁆⁆ = 0)
     (hy : ⁅y, ⁅x, y⁆⁆ = 0) : exp x * exp y = exp y * exp ⁅x, y⁆ * exp x := by
   have hyx : ⁅y + ⁅x, y⁆, x⁆ = -⁅x, y⁆ := by
@@ -713,14 +733,15 @@ theorem log_restrictScalarsEquiv_symm (a : BCHGroup (RestrictScalars R S L)) :
   rw [restrictScalarsEquiv, mapEquiv_symm_apply, log_map, LieEquiv.coe_toLieHom,
     RestrictScalars.ratLieEquiv_symm_apply]
 
-/-- The BCH comparison sends `exp x` to the exponential of the corresponding restricted element. -/
+/-- The BCH comparison sends {lean}`exp x` to the exponential of the corresponding restricted
+element. -/
 @[simp]
 theorem restrictScalarsEquiv_exp (x : L) :
     restrictScalarsEquiv R S (exp x) = exp ((RestrictScalars.addEquiv R S L).symm x) := by
   rw [restrictScalarsEquiv, mapEquiv_apply, map_exp, LieEquiv.coe_toLieHom,
     RestrictScalars.ratLieEquiv_apply]
 
-/-- The inverse BCH comparison sends `exp x` to the exponential of the corresponding original
+/-- The inverse BCH comparison sends {lean}`exp x` to the exponential of the corresponding original
 element. -/
 @[simp]
 theorem restrictScalarsEquiv_symm_exp (x : RestrictScalars R S L) :
@@ -732,8 +753,8 @@ variable {S} {L' : Type*} [CommRing R] [CommRing S] [Algebra R S]
   [LieAlgebra S L] [LieRing L'] [LieAlgebra S L'] [LieAlgebra ℚ L']
   [LieRing.IsNilpotent L'] [LieAlgebra ℚ (RestrictScalars R S L')]
 
-/-- The BCH comparison commutes with the maps induced by an `S`-linear Lie homomorphism
-and by its restriction to `R`. -/
+/-- The BCH comparison commutes with the maps induced by an {lean}`S`-linear Lie homomorphism
+and by its restriction to {lean}`R`. -/
 @[simp]
 theorem restrictScalarsEquiv_map (f : L →ₗ⁅S⁆ L') (a : BCHGroup L) :
     restrictScalarsEquiv R S (map f.toRatLieHom a) =
@@ -752,9 +773,9 @@ variable {R L L' : Type*} [CommRing R] [SMul ℚ R] [LieRing L] [LieAlgebra R L]
   [IsScalarTower ℚ R L] [LieRing.IsNilpotent L] [LieRing L'] [LieAlgebra R L'] [LieAlgebra ℚ L']
   [IsScalarTower ℚ R L'] [LieRing.IsNilpotent L']
 
-/-- If membership in `H` is detected by the logarithm lying in `K`, then membership in the image
-of `H` under the BCH map induced by a Lie homomorphism `f` is detected by the logarithm lying in
-the image of `K` under `f`. -/
+/-- If membership in {lean}`H` is detected by the logarithm lying in {lean}`K`, then membership in
+the image of {lean}`H` under the BCH map induced by a Lie homomorphism {lean}`f` is detected by the
+logarithm lying in the image of {lean}`K` under {lean}`f`. -/
 theorem mem_map_map_iff (f : L →ₗ⁅R⁆ L') {H : Subgroup (BCHGroup L)} {K : LieSubalgebra R L}
     (hH : ∀ b, b ∈ H ↔ log b ∈ K) {a : BCHGroup L'} :
     a ∈ H.map (map (f.restrictScalars ℚ)) ↔ log a ∈ K.map f := by

@@ -9,65 +9,73 @@ public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 public import Mathlib.Algebra.Homology.HomologySequenceLemmas
 public import TauCeti.Algebra.Homology.Embedding.Restriction.Surjective
 public import TauCeti.Algebra.Homology.MixedComplex.NegativeCyclic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The long exact sequence of negative cyclic homology
 
-For a mixed complex `(M, b, B)`, multiplication by `u` identifies the negative cyclic complex
-`CC⁻(M) = (M⟦u⟧, b + u B)`, reindexed by `n ↦ n + 2`, with the subcomplex `u CC⁻(M)` of families
-whose `u ^ 0`-coefficient vanishes, and the quotient by it is the `u ^ 0`-coefficient, the
-`b`-complex `(M, b)`. This gives a short exact sequence of chain complexes
-`0 ⟶ CC⁻(M)[-2] ⟶ CC⁻(M) ⟶ (M, b) ⟶ 0`, split in each degree. Its long exact homology sequence
-is
-`⋯ ⟶ HC⁻_n(M) ⟶ HC⁻_{n - 2}(M) ⟶ HH_{n - 2}(M) ⟶ HC⁻_{n - 1}(M) ⟶ HC⁻_{n - 3}(M) ⟶ ⋯`,
-with `HH_n(M)` the `b`-homology. The first map is induced by multiplication by `u`, the second by
-the projection onto the `u ^ 0`-coefficient, and the connecting map
-`HH_{n - 1}(M) ⟶ HC⁻_n(M)` is induced by Connes' operator: it sends the class of a `b`-cycle `x`
-to the class of the family with `u ^ 0`-coefficient `B x` and all other coefficients zero. All
-three maps are natural in `M`.
+For a mixed complex $`(M, b, B)`, multiplication by $`u` identifies the negative cyclic complex
+$`\mathrm{CC}^-(M) = (M[\![u]\!], b + u B)`, reindexed by $`n \mapsto n + 2`, with the subcomplex
+$`u \, \mathrm{CC}^-(M)` of families whose $`u^0`-coefficient vanishes, and the quotient by it is
+the $`u^0`-coefficient, the $`b`-complex $`(M, b)`. This gives a short exact sequence of chain
+complexes $`0 \to \mathrm{CC}^-(M)[-2] \to \mathrm{CC}^-(M) \to (M, b) \to 0`, split in each degree.
+Its long exact homology sequence is
+$`\cdots \to \mathrm{HC}^-_n(M) \to \mathrm{HC}^-_{n - 2}(M) \to \mathrm{HH}_{n - 2}(M) \to \mathrm{HC}^-_{n - 1}(M) \to \mathrm{HC}^-_{n - 3}(M) \to \cdots`,
+with $`\mathrm{HH}_n(M)` the $`b`-homology. The first map is induced by multiplication by $`u`, the
+second by the projection onto the $`u^0`-coefficient, and the connecting map
+$`\mathrm{HH}_{n - 1}(M) \to \mathrm{HC}^-_n(M)` is induced by Connes' operator: it sends the class
+of a $`b`-cycle $`x` to the class of the family with $`u^0`-coefficient $`B(x)` and all other
+coefficients zero. All three maps are natural in $`M`.
 
-Multiplication by `u` is therefore injective on `HC⁻_n(M)` when `HH_{n - 1}(M)` vanishes,
-surjective onto `HC⁻_{n - 2}(M)` when `HH_{n - 2}(M)` vanishes, and an isomorphism when both do.
+Multiplication by $`u` is therefore injective on $`\mathrm{HC}^-_n(M)` when
+$`\mathrm{HH}_{n - 1}(M)` vanishes, surjective onto $`\mathrm{HC}^-_{n - 2}(M)` when
+$`\mathrm{HH}_{n - 2}(M)` vanishes, and an isomorphism when both do.
 
 ## Main definitions
 
-* `TauCeti.MixedComplex.negativeCyclicShiftTwo`: the complex `CC⁻(M)[-2]`, with `CC⁻(M)_{n + 2}`
-  in degree `n`, the restriction of `CC⁻(M)` along the renumbering `n ↦ n + 2`.
-* `TauCeti.MixedComplex.negativeCyclicU`: the chain map `CC⁻(M)[-2] ⟶ CC⁻(M)`, multiplication
-  by `u`.
-* `TauCeti.MixedComplex.negativeCyclicιZero`: the inclusion `M_n ⟶ CC⁻(M)_n` of the
-  `u ^ 0`-coefficient.
-* `TauCeti.MixedComplex.fromNegativeCyclic`: the projection `CC⁻(M) ⟶ (M, b)` onto the
-  `u ^ 0`-coefficient.
-* `TauCeti.MixedComplex.negativeCyclicShortComplex`: the short complex
-  `CC⁻(M)[-2] ⟶ CC⁻(M) ⟶ (M, b)`.
-* `TauCeti.MixedComplex.negativeCyclicHomologyU`: the map `u : HC⁻_n(M) ⟶ HC⁻_{n - 2}(M)`.
-* `TauCeti.MixedComplex.negativeCyclicHomologyB`: the connecting map
-  `HH_{n - 1}(M) ⟶ HC⁻_n(M)`.
+* {forward}`TauCeti.MixedComplex.negativeCyclicShiftTwo`: the complex $`\mathrm{CC}^-(M)[-2]`, with
+  $`\mathrm{CC}^-(M)_{n + 2}` in degree $`n`, the restriction of $`\mathrm{CC}^-(M)` along the
+  renumbering $`n \mapsto n + 2`.
+* {forward}`TauCeti.MixedComplex.negativeCyclicU`: the chain map
+  $`\mathrm{CC}^-(M)[-2] \to \mathrm{CC}^-(M)`, multiplication by $`u`.
+* {forward}`TauCeti.MixedComplex.negativeCyclicιZero`: the inclusion $`M_n \to \mathrm{CC}^-(M)_n`
+  of the $`u^0`-coefficient.
+* {forward}`TauCeti.MixedComplex.fromNegativeCyclic`: the projection $`\mathrm{CC}^-(M) \to (M, b)`
+  onto the $`u^0`-coefficient.
+* {forward}`TauCeti.MixedComplex.negativeCyclicShortComplex`: the short complex
+  $`\mathrm{CC}^-(M)[-2] \to \mathrm{CC}^-(M) \to (M, b)`.
+* {forward}`TauCeti.MixedComplex.negativeCyclicHomologyU`: the map
+  $`u : \mathrm{HC}^-_n(M) \to \mathrm{HC}^-_{n - 2}(M)`.
+* {forward}`TauCeti.MixedComplex.negativeCyclicHomologyB`: the connecting map
+  $`\mathrm{HH}_{n - 1}(M) \to \mathrm{HC}^-_n(M)`.
 
 ## Main results
 
-* `TauCeti.MixedComplex.negativeCyclicShortComplex_shortExact`: the short complex is short exact.
-* `TauCeti.MixedComplex.exact_negativeCyclicHomologyU_homologyMap_fromNegativeCyclic`,
-  `TauCeti.MixedComplex.exact_homologyMap_fromNegativeCyclic_negativeCyclicHomologyB`,
-  `TauCeti.MixedComplex.exact_negativeCyclicHomologyB_negativeCyclicHomologyU`: exactness of the
-  sequence at `HC⁻_{n - 2}(M)`, at `HH_{n - 1}(M)` and at `HC⁻_n(M)`.
-* `TauCeti.MixedComplex.liftCycles_homologyπ_negativeCyclicHomologyU`: `u` sends the class of a
-  cycle `z` to the class of `u z`.
-* `TauCeti.MixedComplex.liftCycles_homologyπ_negativeCyclicHomologyB`: the connecting map sends
-  the class of a `b`-cycle `x` to the class of `B x` in the `u ^ 0`-coefficient.
-* `TauCeti.MixedComplex.negativeCyclicHomologyU_naturality`,
-  `TauCeti.MixedComplex.negativeCyclicHomologyB_naturality`: naturality.
-* `TauCeti.MixedComplex.mono_negativeCyclicHomologyU`,
-  `TauCeti.MixedComplex.epi_negativeCyclicHomologyU`,
-  `TauCeti.MixedComplex.isIso_negativeCyclicHomologyU`: `u` is injective, surjective or bijective
-  when the adjacent Hochschild homology vanishes.
+* {forward}`TauCeti.MixedComplex.negativeCyclicShortComplex_shortExact`: the short complex is short
+  exact.
+* {forward}`TauCeti.MixedComplex.exact_negativeCyclicHomologyU_homologyMap_fromNegativeCyclic`,
+  {forward}`TauCeti.MixedComplex.exact_homologyMap_fromNegativeCyclic_negativeCyclicHomologyB`,
+  {forward}`TauCeti.MixedComplex.exact_negativeCyclicHomologyB_negativeCyclicHomologyU`: exactness
+  of the sequence at $`\mathrm{HC}^-_{n - 2}(M)`, at $`\mathrm{HH}_{n - 1}(M)` and at
+  $`\mathrm{HC}^-_n(M)`.
+* {forward}`TauCeti.MixedComplex.liftCycles_homologyπ_negativeCyclicHomologyU`: $`u` sends the class
+  of a cycle $`z` to the class of $`u z`.
+* {forward}`TauCeti.MixedComplex.liftCycles_homologyπ_negativeCyclicHomologyB`: the connecting map
+  sends the class of a $`b`-cycle $`x` to the class of $`B(x)` in the $`u^0`-coefficient.
+* {forward}`TauCeti.MixedComplex.negativeCyclicHomologyU_naturality`,
+  {forward}`TauCeti.MixedComplex.negativeCyclicHomologyB_naturality`: naturality.
+* {forward}`TauCeti.MixedComplex.mono_negativeCyclicHomologyU`,
+  {forward}`TauCeti.MixedComplex.epi_negativeCyclicHomologyU`,
+  {forward}`TauCeti.MixedComplex.isIso_negativeCyclicHomologyU`: $`u` is injective, surjective or
+  bijective when the adjacent Hochschild homology vanishes.
 
 ## References
 
-* J.-L. Loday and D. Quillen, *Cyclic homology and the Lie algebra homology of matrices*,
+* J.-L. Loday and D. Quillen, _Cyclic homology and the Lie algebra homology of matrices_,
   Comment. Math. Helv. 59 (1984), Theorem 1.6 and its proof, p. 570.
-* M. Hoyois, *The homotopy fixed points of the circle action on Hochschild homology*,
+* M. Hoyois, _The homotopy fixed points of the circle action on Hochschild homology_,
   arXiv:1506.07123v2, §2, pp. 4–5.
 -/
 
@@ -86,15 +94,16 @@ section Preadditive
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasProductsOfShape ℕ C]
   (M : MixedComplex C)
 
-/-- The complex `CC⁻(M)[-2]`: its term in degree `n` is `CC⁻(M)_{n + 2}`, with the differential
-of `CC⁻(M)`. It is the restriction of `CC⁻(M)` along the renumbering `n ↦ n + 2` of chain
-complexes indexed by `ℤ`, and the source of multiplication by `u`. It is an abbreviation, so that
-its terms and differentials unfold to those of `CC⁻(M)`. -/
+/-- The complex $`\mathrm{CC}^-(M)[-2]`: its term in degree $`n` is $`\mathrm{CC}^-(M)_{n + 2}`,
+with the differential of $`\mathrm{CC}^-(M)`. It is the restriction of $`\mathrm{CC}^-(M)` along the
+renumbering $`n \mapsto n + 2` of chain complexes indexed by $`\mathbb{Z}`, and the source of
+multiplication by $`u`. It is an abbreviation, so that its terms and differentials unfold to those
+of $`\mathrm{CC}^-(M)`. -/
 noncomputable abbrev negativeCyclicShiftTwo : ChainComplex C ℤ :=
   M.negativeCyclic.restriction (ComplexShape.embeddingDown'Add 1 2)
 
-/-- Multiplication by `u`, the chain map `CC⁻(M)[-2] ⟶ CC⁻(M)` with zero `u ^ 0`-coefficient,
-moving the coefficient of `u ^ i` to that of `u ^ (i + 1)`. -/
+/-- Multiplication by $`u`, the chain map $`\mathrm{CC}^-(M)[-2] \to \mathrm{CC}^-(M)` with zero
+$`u^0`-coefficient, moving the coefficient of $`u^i` to that of $`u^{i + 1}`. -/
 noncomputable def negativeCyclicU : M.negativeCyclicShiftTwo ⟶ M.negativeCyclic where
   f n := M.negativeCyclicLift n fun i ↦ match i with
     | 0 => 0
@@ -109,40 +118,40 @@ noncomputable def negativeCyclicU : M.negativeCyclicShiftTwo ⟶ M.negativeCycli
         HomologicalComplex.XIsoOfEq_hom_comp_d, HomologicalComplex.d_comp_XIsoOfEq_hom,
         XIsoOfEq_hom_comp_B, B_comp_XIsoOfEq_hom]
 
-/-- Multiplication by `u` has zero `u ^ 0`-coefficient. -/
+/-- Multiplication by $`u` has zero $`u^0`-coefficient. -/
 @[reassoc (attr := simp)]
 lemma negativeCyclicU_f_π_zero (n : ℤ) :
     M.negativeCyclicU.f n ≫ M.negativeCyclicπ n 0 = 0 :=
   M.negativeCyclicLift_π _ _ _
 
-/-- Multiplication by `u` moves the coefficient of `u ^ i` to that of `u ^ (i + 1)`. -/
+/-- Multiplication by $`u` moves the coefficient of $`u^i` to that of $`u^{i + 1}`. -/
 @[reassoc (attr := simp)]
 lemma negativeCyclicU_f_π_succ (n : ℤ) (i : ℕ) :
     M.negativeCyclicU.f n ≫ M.negativeCyclicπ n (i + 1) =
       M.negativeCyclicπ (n + 2) i ≫ (M.complex.XIsoOfEq (by omega)).hom :=
   M.negativeCyclicLift_π _ _ _
 
-/-- The inclusion `M_n ⟶ CC⁻(M)_n` of the `u ^ 0`-coefficient: the family with `u ^ 0`-coefficient
-the given element and all other coefficients zero. -/
+/-- The inclusion $`M_n \to \mathrm{CC}^-(M)_n` of the $`u^0`-coefficient: the family with
+$`u^0`-coefficient the given element and all other coefficients zero. -/
 noncomputable def negativeCyclicιZero (n : ℤ) : M.complex.X n ⟶ M.negativeCyclic.X n :=
   M.negativeCyclicLift _ fun i ↦ match i with
     | 0 => (M.complex.XIsoOfEq (by simp)).hom
     | _ + 1 => 0
 
-/-- The `u ^ 0`-coefficient of `negativeCyclicιZero` is the identity. -/
+/-- The $`u^0`-coefficient of {name}`negativeCyclicιZero` is the identity. -/
 @[reassoc (attr := simp)]
 lemma negativeCyclicιZero_π_zero (n : ℤ) :
     M.negativeCyclicιZero n ≫ M.negativeCyclicπ n 0 = (M.complex.XIsoOfEq (by simp)).hom :=
   M.negativeCyclicLift_π _ _ _
 
-/-- The coefficients of `negativeCyclicιZero` at `u ^ (i + 1)` vanish. -/
+/-- The coefficients of {name}`negativeCyclicιZero` at $`u^{i + 1}` vanish. -/
 @[reassoc (attr := simp)]
 lemma negativeCyclicιZero_π_succ (n : ℤ) (i : ℕ) :
     M.negativeCyclicιZero n ≫ M.negativeCyclicπ n (i + 1) = 0 :=
   M.negativeCyclicLift_π _ _ _
 
 /-- Transporting along an equality of degrees commutes with the inclusion of the
-`u ^ 0`-coefficient. -/
+$`u^0`-coefficient. -/
 @[reassoc]
 lemma negativeCyclicιZero_XIsoOfEq_hom {n n' : ℤ} (h : n = n') :
     M.negativeCyclicιZero n ≫ (M.negativeCyclic.XIsoOfEq h).hom =
@@ -150,41 +159,41 @@ lemma negativeCyclicιZero_XIsoOfEq_hom {n n' : ℤ} (h : n = n') :
   subst h
   simp
 
-/-- The projection `CC⁻(M) ⟶ (M, b)` onto the `u ^ 0`-coefficient, a chain map since the
-`u ^ 0`-coefficient of `b + u B` is `b`. -/
+/-- The projection $`\mathrm{CC}^-(M) \to (M, b)` onto the $`u^0`-coefficient, a chain map since the
+$`u^0`-coefficient of $`b + u B` is $`b`. -/
 noncomputable def fromNegativeCyclic : M.negativeCyclic ⟶ M.complex where
   f n := M.negativeCyclicπ n 0 ≫ (M.complex.XIsoOfEq (by simp)).hom
   comm' n m _ := by
     rw [Category.assoc, HomologicalComplex.XIsoOfEq_hom_comp_d, negativeCyclic_d_π_zero_assoc,
       HomologicalComplex.d_comp_XIsoOfEq_hom]
 
-/-- The component of `fromNegativeCyclic` in degree `n`. -/
+/-- The component of {name}`fromNegativeCyclic` in degree {lean}`n`. -/
 @[simp, reassoc]
 lemma fromNegativeCyclic_f (n : ℤ) :
     M.fromNegativeCyclic.f n =
       M.negativeCyclicπ n 0 ≫ (M.complex.XIsoOfEq (by simp)).hom :=
   (rfl)
 
-/-- The projection onto the `u ^ 0`-coefficient is a retraction of its inclusion. -/
+/-- The projection onto the $`u^0`-coefficient is a retraction of its inclusion. -/
 @[reassoc]
 lemma negativeCyclicιZero_fromNegativeCyclic_f (n : ℤ) :
     M.negativeCyclicιZero n ≫ M.fromNegativeCyclic.f n = 𝟙 _ := by
   simp [fromNegativeCyclic_f]
 
-/-- Projecting onto the `u ^ 0`-coefficient after multiplying by `u` gives zero. -/
+/-- Projecting onto the $`u^0`-coefficient after multiplying by $`u` gives zero. -/
 @[reassoc (attr := simp)]
 lemma negativeCyclicU_fromNegativeCyclic : M.negativeCyclicU ≫ M.fromNegativeCyclic = 0 := by
   ext n : 1
   simp [fromNegativeCyclic_f]
 
-/-- The short complex `CC⁻(M)[-2] ⟶ CC⁻(M) ⟶ (M, b)` of chain complexes, given by multiplication
-by `u` and the projection onto the `u ^ 0`-coefficient. -/
+/-- The short complex $`\mathrm{CC}^-(M)[-2] \to \mathrm{CC}^-(M) \to (M, b)` of chain complexes,
+given by multiplication by $`u` and the projection onto the $`u^0`-coefficient. -/
 noncomputable abbrev negativeCyclicShortComplex : ShortComplex (ChainComplex C ℤ) :=
   ShortComplex.mk M.negativeCyclicU M.fromNegativeCyclic M.negativeCyclicU_fromNegativeCyclic
 
-/-- The inverse of multiplication by `u` in degree `n`, the morphism `CC⁻(M)_n ⟶ CC⁻(M)_{n + 2}`
-moving the coefficient of `u ^ (i + 1)` to that of `u ^ i` and forgetting the
-`u ^ 0`-coefficient. -/
+/-- The inverse of multiplication by $`u` in degree {lean}`n`, the morphism
+$`\mathrm{CC}^-(M)_n \to \mathrm{CC}^-(M)_{n + 2}` moving the coefficient of $`u^{i + 1}` to that of
+$`u^i` and forgetting the $`u^0`-coefficient. -/
 private noncomputable def negativeCyclicShiftTwoπ (n : ℤ) :
     M.negativeCyclic.X n ⟶ M.negativeCyclic.X (n + 2) :=
   M.negativeCyclicLift _ fun i ↦ M.negativeCyclicπ n (i + 1) ≫
@@ -196,8 +205,8 @@ private lemma negativeCyclicShiftTwoπ_π (n : ℤ) (i : ℕ) :
       M.negativeCyclicπ n (i + 1) ≫ (M.complex.XIsoOfEq (by omega)).hom :=
   M.negativeCyclicLift_π _ _ _
 
-/-- In each degree, the short complex `CC⁻(M)[-2] ⟶ CC⁻(M) ⟶ (M, b)` is split by the inverse of
-multiplication by `u` and the inclusion of the `u ^ 0`-coefficient. -/
+/-- In each degree, the short complex $`\mathrm{CC}^-(M)[-2] \to \mathrm{CC}^-(M) \to (M, b)` is
+split by the inverse of multiplication by $`u` and the inclusion of the $`u^0`-coefficient. -/
 private noncomputable def negativeCyclicShortComplexSplitting (n : ℤ) :
     (ShortComplex.mk (M.negativeCyclicU.f n) (M.fromNegativeCyclic.f n)
       (by rw [← HomologicalComplex.comp_f, negativeCyclicU_fromNegativeCyclic,
@@ -212,8 +221,8 @@ private noncomputable def negativeCyclicShortComplexSplitting (n : ℤ) :
     refine M.negativeCyclic_hom_ext fun i ↦ ?_
     rcases i with _ | i <;> simp [fromNegativeCyclic_f, Preadditive.add_comp]
 
-/-- For a `b`-cycle `x` of `M_{n - 1}`, the family with `u ^ 0`-coefficient `B x` and all other
-coefficients zero is a cycle of `CC⁻(M)_n`. -/
+/-- For a $`b`-cycle {lean}`x` of $`M_{n - 1}`, the family with $`u^0`-coefficient $`B(x)` and all
+other coefficients zero is a cycle of $`\mathrm{CC}^-(M)_n`. -/
 lemma comp_B_negativeCyclicιZero_d_eq_zero {n : ℤ} {A : C} (x : A ⟶ M.complex.X (n - 1))
     (hx : x ≫ M.complex.d (n - 1) (n - 2) = 0) :
     (x ≫ M.B (n - 1) n ≫ M.negativeCyclicιZero n) ≫ M.negativeCyclic.d n (n - 1) = 0 := by
@@ -228,7 +237,8 @@ lemma comp_B_negativeCyclicιZero_d_eq_zero {n : ℤ} {A : C} (x : A ⟶ M.compl
   · -- the `u ^ 1`-coefficient is `B B x = 0`, and the higher ones vanish
     rcases i with _ | i <;> simp
 
-/-- For a cycle `z` of `CC⁻(M)_n`, its image `u z` in `CC⁻(M)_{n - 2}` is a cycle. -/
+/-- For a cycle {lean}`z` of $`\mathrm{CC}^-(M)_n`, its image $`u z` in $`\mathrm{CC}^-(M)_{n - 2}`
+is a cycle. -/
 lemma comp_negativeCyclicU_f_d_eq_zero {n : ℤ} {A : C} (z : A ⟶ M.negativeCyclic.X n)
     (hz : z ≫ M.negativeCyclic.d n (n - 1) = 0) :
     (z ≫ (M.negativeCyclic.XIsoOfEq (by omega : n = n - 2 + 2)).hom ≫
@@ -242,8 +252,8 @@ lemma comp_negativeCyclicU_f_d_eq_zero {n : ℤ} {A : C} (z : A ⟶ M.negativeCy
 
 variable {M} {N P : MixedComplex C}
 
-/-- Multiplication by `u` is natural: `CC⁻(f)[-2] ≫ u_N = u_M ≫ CC⁻(f)`, where `CC⁻(f)[-2]` is
-the restriction of `CC⁻(f)`. -/
+/-- Multiplication by $`u` is natural: $`\mathrm{CC}^-(f)[-2] \gg u_N = u_M \gg \mathrm{CC}^-(f)`,
+where $`\mathrm{CC}^-(f)[-2]` is the restriction of $`\mathrm{CC}^-(f)`. -/
 @[reassoc]
 lemma negativeCyclicU_naturality (f : M ⟶ N) :
     HomologicalComplex.restrictionMap (negativeCyclicMap f) _ ≫ N.negativeCyclicU =
@@ -253,7 +263,8 @@ lemma negativeCyclicU_naturality (f : M ⟶ N) :
   rcases i with _ | i <;>
     simp [negativeCyclicMap_f_π_assoc, HomologicalComplex.XIsoOfEq_hom_naturality]
 
-/-- The projection onto the `u ^ 0`-coefficient is natural: `CC⁻(f) ≫ π₀ = π₀ ≫ f`. -/
+/-- The projection onto the $`u^0`-coefficient is natural:
+$`\mathrm{CC}^-(f) \gg \pi_0 = \pi_0 \gg f`. -/
 @[reassoc]
 lemma fromNegativeCyclic_naturality (f : M ⟶ N) :
     negativeCyclicMap f ≫ N.fromNegativeCyclic = M.fromNegativeCyclic ≫ f.hom := by
@@ -268,8 +279,9 @@ section Homology
 variable {C : Type u} [Category.{v} C] [Preadditive C] [CategoryWithHomology C]
   [HasProductsOfShape ℕ C] (M : MixedComplex C)
 
-/-- The map `u : HC⁻_n(M) ⟶ HC⁻_{n - 2}(M)` induced by multiplication by `u`, through the
-identification of `HC⁻_n(M)` with the homology of `CC⁻(M)[-2]` in degree `n - 2`. -/
+/-- The map $`u : \mathrm{HC}^-_n(M) \to \mathrm{HC}^-_{n - 2}(M)` induced by multiplication by
+$`u`, through the identification of $`\mathrm{HC}^-_n(M)` with the homology of
+$`\mathrm{CC}^-(M)[-2]` in degree $`n - 2`. -/
 noncomputable def negativeCyclicHomologyU (n : ℤ) :
     M.negativeCyclic.homology n ⟶ M.negativeCyclic.homology (n - 2) :=
   (M.negativeCyclic.restrictionAddHomologyIso 2 (n - 2) n (sub_add_cancel n 2)).inv ≫
@@ -281,8 +293,8 @@ lemma negativeCyclicHomologyU_homologyMap_fromNegativeCyclic (n : ℤ) :
       0 := by
   simp [negativeCyclicHomologyU, ← HomologicalComplex.homologyMap_comp]
 
-/-- The map `u : HC⁻_n(M) ⟶ HC⁻_{n - 2}(M)` sends the class of a cycle `z` of `CC⁻(M)_n` to the
-class of `u z`. -/
+/-- The map $`u : \mathrm{HC}^-_n(M) \to \mathrm{HC}^-_{n - 2}(M)` sends the class of a cycle
+{lean}`z` of $`\mathrm{CC}^-(M)_n` to the class of $`u z`. -/
 theorem liftCycles_homologyπ_negativeCyclicHomologyU {n : ℤ} {A : C}
     (z : A ⟶ M.negativeCyclic.X n) (hz : z ≫ M.negativeCyclic.d n (n - 1) = 0) :
     M.negativeCyclic.liftCycles z (n - 1) (by simp) hz ≫ M.negativeCyclic.homologyπ n ≫
@@ -299,7 +311,7 @@ theorem liftCycles_homologyπ_negativeCyclicHomologyU {n : ℤ} {A : C}
 
 variable {M} {N : MixedComplex C}
 
-/-- The map `u` on negative cyclic homology is natural in `M`. -/
+/-- The map $`u` on negative cyclic homology is natural in {lean}`M`. -/
 @[reassoc]
 theorem negativeCyclicHomologyU_naturality (f : M ⟶ N) (n : ℤ) :
     M.negativeCyclicHomologyU n ≫ HomologicalComplex.homologyMap (negativeCyclicMap f) (n - 2) =
@@ -316,16 +328,17 @@ section Abelian
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasProductsOfShape ℕ C]
   (M : MixedComplex C)
 
-/-- The short complex `0 ⟶ CC⁻(M)[-2] ⟶ CC⁻(M) ⟶ (M, b) ⟶ 0` is short exact: multiplication by
-`u` is a kernel of the projection onto the `u ^ 0`-coefficient, which is surjective. -/
+/-- The short complex $`0 \to \mathrm{CC}^-(M)[-2] \to \mathrm{CC}^-(M) \to (M, b) \to 0` is short
+exact: multiplication by $`u` is a kernel of the projection onto the $`u^0`-coefficient, which is
+surjective. -/
 lemma negativeCyclicShortComplex_shortExact : M.negativeCyclicShortComplex.ShortExact :=
   HomologicalComplex.shortExact_of_degreewise_shortExact _ fun n ↦
     (M.negativeCyclicShortComplexSplitting n).shortExact
 
-/-- The connecting map `HH_{n - 1}(M) ⟶ HC⁻_n(M)` of the short exact sequence
-`0 ⟶ CC⁻(M)[-2] ⟶ CC⁻(M) ⟶ (M, b) ⟶ 0`. By
-`TauCeti.MixedComplex.liftCycles_homologyπ_negativeCyclicHomologyB` it sends the class of a
-`b`-cycle `x` to the class of `B x` in the `u ^ 0`-coefficient. -/
+/-- The connecting map $`\mathrm{HH}_{n - 1}(M) \to \mathrm{HC}^-_n(M)` of the short exact sequence
+$`0 \to \mathrm{CC}^-(M)[-2] \to \mathrm{CC}^-(M) \to (M, b) \to 0`. By
+{forward}`TauCeti.MixedComplex.liftCycles_homologyπ_negativeCyclicHomologyB` it sends the class of a
+$`b`-cycle $`x` to the class of $`B(x)` in the $`u^0`-coefficient. -/
 noncomputable def negativeCyclicHomologyB (n : ℤ) :
     M.complex.homology (n - 1) ⟶ M.negativeCyclic.homology n :=
   M.negativeCyclicShortComplex_shortExact.δ (n - 1) (n - 2) (by simp; omega) ≫
@@ -344,7 +357,8 @@ lemma negativeCyclicHomologyB_negativeCyclicHomologyU (n : ℤ) :
   rw [negativeCyclicHomologyB, negativeCyclicHomologyU, Category.assoc, Iso.hom_inv_id_assoc]
   exact M.negativeCyclicShortComplex_shortExact.δ_comp _ _ _
 
-/-- Exactness at `HC⁻_{n - 2}(M)`: `HC⁻_n(M) ⟶ HC⁻_{n - 2}(M) ⟶ HH_{n - 2}(M)`. -/
+/-- Exactness at $`\mathrm{HC}^-_{n - 2}(M)`:
+$`\mathrm{HC}^-_n(M) \to \mathrm{HC}^-_{n - 2}(M) \to \mathrm{HH}_{n - 2}(M)`. -/
 lemma exact_negativeCyclicHomologyU_homologyMap_fromNegativeCyclic (n : ℤ) :
     (ShortComplex.mk _ _ (M.negativeCyclicHomologyU_homologyMap_fromNegativeCyclic n)).Exact := by
   refine ShortComplex.exact_of_iso ?_
@@ -354,7 +368,8 @@ lemma exact_negativeCyclicHomologyU_homologyMap_fromNegativeCyclic (n : ℤ) :
     (Iso.refl _)
     (by simp [negativeCyclicHomologyU]) (by simp)
 
-/-- Exactness at `HH_{n - 1}(M)`: `HC⁻_{n - 1}(M) ⟶ HH_{n - 1}(M) ⟶ HC⁻_n(M)`. -/
+/-- Exactness at $`\mathrm{HH}_{n - 1}(M)`:
+$`\mathrm{HC}^-_{n - 1}(M) \to \mathrm{HH}_{n - 1}(M) \to \mathrm{HC}^-_n(M)`. -/
 lemma exact_homologyMap_fromNegativeCyclic_negativeCyclicHomologyB (n : ℤ) :
     (ShortComplex.mk _ _ (M.homologyMap_fromNegativeCyclic_negativeCyclicHomologyB n)).Exact := by
   refine ShortComplex.exact_of_iso ?_
@@ -363,7 +378,8 @@ lemma exact_homologyMap_fromNegativeCyclic_negativeCyclicHomologyB (n : ℤ) :
     (M.negativeCyclic.restrictionAddHomologyIso 2 (n - 2) n (sub_add_cancel n 2))
     (by simp) (by simp [negativeCyclicHomologyB])
 
-/-- Exactness at `HC⁻_n(M)`: `HH_{n - 1}(M) ⟶ HC⁻_n(M) ⟶ HC⁻_{n - 2}(M)`. -/
+/-- Exactness at $`\mathrm{HC}^-_n(M)`:
+$`\mathrm{HH}_{n - 1}(M) \to \mathrm{HC}^-_n(M) \to \mathrm{HC}^-_{n - 2}(M)`. -/
 lemma exact_negativeCyclicHomologyB_negativeCyclicHomologyU (n : ℤ) :
     (ShortComplex.mk _ _ (M.negativeCyclicHomologyB_negativeCyclicHomologyU n)).Exact := by
   refine ShortComplex.exact_of_iso ?_
@@ -372,9 +388,9 @@ lemma exact_negativeCyclicHomologyB_negativeCyclicHomologyU (n : ℤ) :
     (M.negativeCyclic.restrictionAddHomologyIso 2 (n - 2) n (sub_add_cancel n 2)) (Iso.refl _)
     (by simp [negativeCyclicHomologyB]) (by simp [negativeCyclicHomologyU])
 
-/-- The connecting map `HH_{n - 1}(M) ⟶ HC⁻_n(M)` is induced by Connes' operator: it sends the
-class of a `b`-cycle `x` of `M_{n - 1}` to the class of the family with `u ^ 0`-coefficient `B x`
-and all other coefficients zero. -/
+/-- The connecting map $`\mathrm{HH}_{n - 1}(M) \to \mathrm{HC}^-_n(M)` is induced by Connes'
+operator: it sends the class of a $`b`-cycle {lean}`x` of $`M_{n - 1}` to the class of the family
+with $`u^0`-coefficient $`B(x)` and all other coefficients zero. -/
 theorem liftCycles_homologyπ_negativeCyclicHomologyB {n : ℤ} {A : C}
     (x : A ⟶ M.complex.X (n - 1)) (hx : x ≫ M.complex.d (n - 1) (n - 2) = 0) :
     M.complex.liftCycles x (n - 2) (by simp; omega) hx ≫ M.complex.homologyπ (n - 1) ≫
@@ -405,7 +421,7 @@ theorem liftCycles_homologyπ_negativeCyclicHomologyB {n : ℤ} {A : C}
 
 variable {M} {N : MixedComplex C}
 
-/-- The connecting map `HH_{n - 1}(M) ⟶ HC⁻_n(M)` is natural in `M`. -/
+/-- The connecting map $`\mathrm{HH}_{n - 1}(M) \to \mathrm{HC}^-_n(M)` is natural in {lean}`M`. -/
 @[reassoc]
 theorem negativeCyclicHomologyB_naturality (f : M ⟶ N) (n : ℤ) :
     M.negativeCyclicHomologyB n ≫ HomologicalComplex.homologyMap (negativeCyclicMap f) n =
@@ -425,18 +441,20 @@ theorem negativeCyclicHomologyB_naturality (f : M ⟶ N) (n : ℤ) :
 
 variable (M)
 
-/-- If `HH_{n - 1}(M)` vanishes, then `u : HC⁻_n(M) ⟶ HC⁻_{n - 2}(M)` is a monomorphism. -/
+/-- If $`\mathrm{HH}_{n - 1}(M)` vanishes, then
+$`u : \mathrm{HC}^-_n(M) \to \mathrm{HC}^-_{n - 2}(M)` is a monomorphism. -/
 lemma mono_negativeCyclicHomologyU {n : ℤ} (h : IsZero (M.complex.homology (n - 1))) :
     Mono (M.negativeCyclicHomologyU n) :=
   (M.exact_negativeCyclicHomologyB_negativeCyclicHomologyU n).mono_g (h.eq_of_src _ _)
 
-/-- If `HH_{n - 2}(M)` vanishes, then `u : HC⁻_n(M) ⟶ HC⁻_{n - 2}(M)` is an epimorphism. -/
+/-- If $`\mathrm{HH}_{n - 2}(M)` vanishes, then
+$`u : \mathrm{HC}^-_n(M) \to \mathrm{HC}^-_{n - 2}(M)` is an epimorphism. -/
 lemma epi_negativeCyclicHomologyU {n : ℤ} (h : IsZero (M.complex.homology (n - 2))) :
     Epi (M.negativeCyclicHomologyU n) :=
   (M.exact_negativeCyclicHomologyU_homologyMap_fromNegativeCyclic n).epi_f (h.eq_of_tgt _ _)
 
-/-- If `HH_{n - 1}(M)` and `HH_{n - 2}(M)` vanish, then `u : HC⁻_n(M) ⟶ HC⁻_{n - 2}(M)` is an
-isomorphism. -/
+/-- If $`\mathrm{HH}_{n - 1}(M)` and $`\mathrm{HH}_{n - 2}(M)` vanish, then
+$`u : \mathrm{HC}^-_n(M) \to \mathrm{HC}^-_{n - 2}(M)` is an isomorphism. -/
 lemma isIso_negativeCyclicHomologyU {n : ℤ} (h₁ : IsZero (M.complex.homology (n - 1)))
     (h₂ : IsZero (M.complex.homology (n - 2))) : IsIso (M.negativeCyclicHomologyU n) :=
   have := M.mono_negativeCyclicHomologyU h₁

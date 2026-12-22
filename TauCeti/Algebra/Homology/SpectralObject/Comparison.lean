@@ -6,27 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.SpectralObject.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The comparison theorem for spectral objects indexed by `EInt`
+# The comparison theorem for spectral objects indexed by {name}`EInt`
 
-A morphism `φ : X ⟶ Y` of spectral objects induces maps on the objects `opZ^n(f, g)`
-(`CategoryTheory.Abelian.SpectralObject.opcyclesMapOfHom`), compatible with Mathlib's short exact
-sequences `0 ⟶ opZ^n(f₁, f₂ ≫ f₃) ⟶ opZ^n(f₁ ≫ f₂, f₃) ⟶ E^n(f₁, f₂, f₃) ⟶ 0`
-(`isIso_opcyclesMapOfHom_of_isIso`). For `EInt`, these are the extensions
-`0 ⟶ F_q H^n ⟶ F_{q+1} H^n ⟶ E∞ ⟶ 0` of the filtration of the abutment `H^n(⊥ ≤ ⊤)`; by induction on
-`q` and the three-lemma, an isomorphism on `E∞` gives one on the abutment when the filtration
-vanishes at `a` and is the whole abutment at `b`. The comparison theorem on a page, under
-convergence bounds, is `CategoryTheory.Abelian.SpectralObject.isIso_hom_app_abutment_of_isIso_page`
-in `TauCeti.Algebra.Homology.SpectralObject.ConvergingComparison`.
+A morphism $`\varphi : X \longrightarrow Y` of spectral objects induces maps on the objects
+$`\operatorname{opZ}^n(f, g)` ({name}`CategoryTheory.Abelian.SpectralObject.opcyclesMapOfHom`),
+compatible with Mathlib's short exact sequences
+$`0 \longrightarrow \operatorname{opZ}^n(f_1, f_2 \gg f_3) \longrightarrow \operatorname{opZ}^n(f_1 \gg f_2, f_3) \longrightarrow E^n(f_1, f_2, f_3) \longrightarrow 0`
+({name (full := CategoryTheory.Abelian.SpectralObject.isIso_opcyclesMapOfHom_of_isIso)}`isIso_opcyclesMapOfHom_of_isIso`).
+For {name}`EInt`, these are the extensions
+$`0 \longrightarrow F_q H^n \longrightarrow F_{q+1} H^n \longrightarrow E_\infty \longrightarrow 0`
+of the filtration of the abutment $`H^n(\bot \le \top)`; by induction on $`q` and the three-lemma,
+an isomorphism on $`E_\infty` gives one on the abutment when the filtration vanishes at $`a` and is
+the whole abutment at $`b`. The comparison theorem on a page, under convergence bounds, is
+{name (scope := "TauCeti.Algebra.Homology.SpectralObject.ConvergingComparison")}`CategoryTheory.Abelian.SpectralObject.isIso_hom_app_abutment_of_isIso_page`
+in {module -checked}`TauCeti.Algebra.Homology.SpectralObject.ConvergingComparison`.
 
 ## Main results
 
-* `CategoryTheory.Abelian.SpectralObject.isIso_hom_app_abutment`: the comparison theorem on `E∞`.
+* {forward}`CategoryTheory.Abelian.SpectralObject.isIso_hom_app_abutment`: the comparison theorem on
+  $`E_\infty`.
 
 ## References
 
-* C. A. Weibel, *An Introduction to Homological Algebra*, Theorem 5.2.12 (comparison theorem).
+* C. A. Weibel, _An Introduction to Homological Algebra_, Theorem 5.2.12 (comparison theorem).
 -/
 
 public section
@@ -37,11 +44,12 @@ open ComposableArrows Limits
 
 variable {C : Type*} [Category* C] [Abelian C] {X Y : SpectralObject C EInt} (φ : X ⟶ Y)
 
-/-- **The comparison theorem on `E∞`.** Let `φ : X ⟶ Y` be a morphism of spectral objects
-indexed by `EInt` and integers `a`, `b` such that, for `X` and `Y`, the filtration `F_a H^n` of
-the abutment in degree `n` vanishes and `F_b H^n ⟶ H^n` is an isomorphism (if `b < a` the
-abutments vanish). If `φ` is an isomorphism on `EInfty q n` for `a ≤ q < b`, then it is an
-isomorphism on the abutment `H^n(⊥ ≤ ⊤)`. -/
+/-- *The comparison theorem on $`E_\infty`.* Let $`\varphi : X \longrightarrow Y` be a morphism of
+spectral objects indexed by {name}`EInt` and integers {lean}`a`, {lean}`b` such that, for {lean}`X`
+and {lean}`Y`, the filtration $`F_a H^n` of the abutment in degree {lean}`n` vanishes and
+$`F_b H^n \longrightarrow H^n` is an isomorphism (if $`b < a` the abutments vanish). If {lean}`φ` is
+an isomorphism on {name}`EInfty` in bidegree $`(q, n)` for $`a \le q < b`, then it is an isomorphism
+on the abutment $`H^n(\bot \le \top)`. -/
 theorem isIso_hom_app_abutment {a b n : ℤ}
     (hXa : IsZero (X.abutmentFiltration a n)) (hYa : IsZero (Y.abutmentFiltration a n))
     (hXb : IsIso (X.abutmentFiltrationι b n)) (hYb : IsIso (Y.abutmentFiltrationι b n))

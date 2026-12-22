@@ -7,50 +7,53 @@ module
 
 public import TauCeti.Algebra.Homology.ReidemeisterTorsion.Periodic.SquareMinor
 public import TauCeti.Algebra.Homology.ReidemeisterTorsion.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of the torsion of a based two-periodic complex
 
-Consider based two-periodic complexes over a topological field `F`, complexes for the shape
-`ComplexShape.up (ZMod 2)` with ordered bases of fixed dimensions `n 0` and `n 1`. If the matrices
-of their two differentials converge, and a fixed square-minor splitting
-(`HomologicalComplex.parityTorsionMinor`) is invertible in the limit, then the same splitting is
-eventually invertible. Consequently the complexes are eventually acyclic
-(`HomologicalComplex.eventually_acyclic_of_tendsto_parityTorsionMinor`) and their torsions
-`HomologicalComplex.parityTorsion` converge to the limiting torsion
-(`HomologicalComplex.tendsto_parityTorsion_of_det_parityTorsionMinor_ne_zero`): by the square-minor
-formula, near the limit the torsion is the rational function `det (A₁) · det (A₀)⁻¹` of the
-coefficients of the differentials. The bases and the underlying vector spaces may vary: only their
-coordinate matrices enter the convergence hypotheses.
+Consider based two-periodic complexes over a topological field $`F`, complexes for the shape
+{lean}`ComplexShape.up (ZMod 2)` with ordered bases of fixed dimensions $`n(0)` and $`n(1)`. If the
+matrices of their two differentials converge, and a fixed square-minor splitting
+({name}`HomologicalComplex.parityTorsionMinor`) is invertible in the limit, then the same splitting
+is eventually invertible. Consequently the complexes are eventually acyclic
+({forward}`HomologicalComplex.eventually_acyclic_of_tendsto_parityTorsionMinor`) and their torsions
+{name}`HomologicalComplex.parityTorsion` converge to the limiting torsion
+({forward}`HomologicalComplex.tendsto_parityTorsion_of_det_parityTorsionMinor_ne_zero`): by the
+square-minor formula, near the limit the torsion is the rational function
+$`\det (A_1) \cdot \det (A_0)^{-1}` of the coefficients of the differentials. The bases and the
+underlying vector spaces may vary: only their coordinate matrices enter the convergence hypotheses.
 
 This is a local statement on a nonvanishing minor chart, not continuity of the torsion, which is
-`0` on complexes that are not acyclic, across a loss of acyclicity. Since every acyclic complex has
+$`0` on complexes that are not acyclic, across a loss of acyclicity. Since every acyclic complex has
 such a chart after its bases are reordered, the torsions converge at every acyclic limit
-(`HomologicalComplex.tendsto_parityTorsion_of_acyclic`). It applies to nonarchimedean
+({forward}`HomologicalComplex.tendsto_parityTorsion_of_acyclic`). It applies to nonarchimedean
 fields, such as the fields of Novikov series in which the torsions of Floer–Novikov complexes take
 their values, as well as to real and complex fields; neither completeness nor a norm is needed.
 It is the two-periodic counterpart of
-`HomologicalComplex.tendsto_reidemeisterTorsion_of_det_torsionMinor_ne_zero` for bounded
-`ℤ`-graded complexes; with only two degrees, no boundedness hypothesis is needed.
+{name}`HomologicalComplex.tendsto_reidemeisterTorsion_of_det_torsionMinor_ne_zero` for bounded
+$`\mathbb{Z}`-graded complexes; with only two degrees, no boundedness hypothesis is needed.
 
 ## Main results
 
-* `HomologicalComplex.eventually_det_parityTorsionMinor_ne_zero`: nonvanishing of the limiting
-  square minors persists.
-* `HomologicalComplex.eventually_acyclic_of_tendsto_parityTorsionMinor`: the complexes are
+* {forward}`HomologicalComplex.eventually_det_parityTorsionMinor_ne_zero`: nonvanishing of the
+  limiting square minors persists.
+* {forward}`HomologicalComplex.eventually_acyclic_of_tendsto_parityTorsionMinor`: the complexes are
   eventually acyclic.
-* `HomologicalComplex.tendsto_parityTorsion_of_det_parityTorsionMinor_ne_zero`: the torsions
-  converge.
-* `HomologicalComplex.tendsto_parityTorsion_of_acyclic`: the torsions converge at an acyclic
-  limit, with no chart given.
-* `HomologicalComplex.continuousAt_parityTorsion_of_det_parityTorsionMinor_ne_zero`: the torsion of
-  a continuous family is continuous on a nonvanishing minor chart.
+* {forward}`HomologicalComplex.tendsto_parityTorsion_of_det_parityTorsionMinor_ne_zero`: the
+  torsions converge.
+* {forward}`HomologicalComplex.tendsto_parityTorsion_of_acyclic`: the torsions converge at an
+  acyclic limit, with no chart given.
+* {forward}`HomologicalComplex.continuousAt_parityTorsion_of_det_parityTorsionMinor_ne_zero`: the
+  torsion of a continuous family is continuous on a nonvanishing minor chart.
 
 ## References
 
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*, Forum Math. 14 (2002),
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_, Forum Math. 14 (2002),
   Lemma 2.8 (continuity through nonvanishing minors).
-* V. Turaev, *Introduction to Combinatorial Torsions*, Chapter I, Section 2.
+* V. Turaev, _Introduction to Combinatorial Torsions_, Chapter I, Section 2.
 -/
 
 public section
@@ -121,11 +124,11 @@ theorem tendsto_parityTorsion_of_det_parityTorsionMinor_ne_zero
   filter_upwards [eventually_det_parityTorsionMinor_ne_zero hd hA] with a ha
   rw [parityTorsion_eq_det_parityTorsionMinor_mul_inv ha]
 
-/-- **The torsion of two-periodic complexes converges at an acyclic limit.** If the matrices of
-the two differentials of based two-periodic complexes converge to those of an acyclic complex
-`C₀`, then their torsions converge to the torsion of `C₀`. No square-minor chart is given: one
-exists after reordering the bases of `C₀`
-(`HomologicalComplex.acyclic_iff_exists_det_parityTorsionMinor_ne_zero`), and reordering all
+/-- *The torsion of two-periodic complexes converges at an acyclic limit.* If the matrices of the
+two differentials of based two-periodic complexes converge to those of an acyclic complex
+{lean}`C₀`, then their torsions converge to the torsion of {lean}`C₀`. No square-minor chart is
+given: one exists after reordering the bases of {lean}`C₀`
+({name}`HomologicalComplex.acyclic_iff_exists_det_parityTorsionMinor_ne_zero`), and reordering all
 bases in the same way multiplies every torsion by the same sign. -/
 theorem tendsto_parityTorsion_of_acyclic
     (hd : ∀ i r k, Tendsto

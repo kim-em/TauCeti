@@ -8,18 +8,21 @@ module
 public import Mathlib.Algebra.Homology.Additive
 public import Mathlib.Algebra.Homology.QuasiIso
 
+set_option doc.verso true
+
 /-!
 # Presentations from augmented chain complexes
 
-For a nonnegative chain complex augmented to `M`, an isomorphism on zeroth homology
-identifies `M` with the cokernel of the first differential. No projectivity of the terms
+For a nonnegative chain complex augmented to $`M`, an isomorphism on zeroth homology
+identifies $`M` with the cokernel of the first differential. No projectivity of the terms
 or exactness in positive degrees is needed. This extracts presentations from resolutions
 in categories where the resolving objects need not be projective.
 
 Cokernel-preserving functors therefore preserve the degree-zero quasi-isomorphism of an
 augmentation, even when they do not preserve exactness in positive degrees.
 
-The argument uses Mathlib's `ShortComplex.quasiIso_iff_of_zeros'`.
+The argument uses Mathlib's
+{name (full := CategoryTheory.ShortComplex.quasiIso_iff_of_zeros')}`ShortComplex.quasiIso_iff_of_zeros'`.
 -/
 
 public section

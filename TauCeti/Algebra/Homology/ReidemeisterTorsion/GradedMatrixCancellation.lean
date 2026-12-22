@@ -7,58 +7,62 @@ module
 
 public import TauCeti.Algebra.Homology.ModuleCat.GradedMatrix
 public import TauCeti.Algebra.Homology.ReidemeisterTorsion.Cancellation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 
 /-!
 # The torsion after cancelling a pair of generators of a graded matrix complex
 
-Let `D : Matrix ι ι R` be a square matrix over a commutative ring, read by rows as the
-differential of a complex of free modules on the generators `ι` graded by `ZMod 2`
-(`TauCeti.gradedMatrixComplex`), and let `p`, `q` be two generators whose entry `a = D p q` is a
-unit. Gaussian elimination cancels the pair: the complex of the Schur complement
-`Matrix.cancelPair D p q` on the remaining generators maps to the complex of `D` by the chain map
-`TauCeti.gradedMatrixComplexCancelPairHom`, which sends each remaining generator `j` to
-`j - D j q a⁻¹ p`.
+Let $`D : \operatorname{Matrix}(\iota, \iota, R)` be a square matrix over a commutative ring, read
+by rows as the differential of a complex of free modules on the generators $`\iota` graded by
+{lean}`ZMod 2` ({name}`TauCeti.gradedMatrixComplex`), and let $`p`, $`q` be two generators whose
+entry $`a = D(p, q)` is a unit. Gaussian elimination cancels the pair: the complex of the Schur
+complement {name}`Matrix.cancelPair` of $`D`, $`p` and $`q` on the remaining generators maps to the
+complex of $`D` by the chain map {name}`TauCeti.gradedMatrixComplexCancelPairHom`, which sends each
+remaining generator $`j` to $`j - D j q a^{-1} p`.
 
 This is the elementary change of a two-periodic Floer–Novikov or Morse–Novikov complex when two
-generators are born or die in a one-parameter family, the entry `a` collecting the trajectories
+generators are born or die in a one-parameter family, the entry $`a` collecting the trajectories
 between them. The componentwise torsions of the two complexes, in any enumerations of their
-generators, differ by `a⁻¹` when `p` is odd and by `a` when `p` is even, up to an element `ε` with
-`ε * ε = 1`
-(`TauCeti.exists_componentwiseParityTorsion_gradedMatrixComplex_eq_of_cancel_odd`,
-`TauCeti.exists_componentwiseParityTorsion_gradedMatrixComplex_eq_of_cancel_even`).
+generators, differ by $`a^{-1}` when $`p` is odd and by $`a` when $`p` is even, up to an element
+$`\varepsilon` with $`\varepsilon \cdot \varepsilon = 1`
+({forward}`TauCeti.exists_componentwiseParityTorsion_gradedMatrixComplex_eq_of_cancel_odd`,
+{forward}`TauCeti.exists_componentwiseParityTorsion_gradedMatrixComplex_eq_of_cancel_even`).
 
-The element `ε` is a sign in each residue field of `Q`, and these signs can differ between residue
-fields. The componentwise sign-refined torsions
-(`HomologicalComplex.componentwiseSignRefinedParityTorsion`) differ by the same factor `a⁻¹` or `a`
-up to a single sign `s = ±1` of `ℤ`, the same in every residue field
-(`TauCeti.exists_componentwiseSignRefinedParityTorsion_gradedMatrixComplex_eq_of_cancel_odd`,
-`TauCeti.exists_componentwiseSignRefinedParityTorsion_gradedMatrixComplex_eq_of_cancel_even`). This
-follows from the exact cancellation theorems for the sign-refined torsion of based two-periodic
-complexes (`HomologicalComplex.componentwiseSignRefinedParityTorsion_eq_of_cancel_one_zero`,
-`HomologicalComplex.componentwiseSignRefinedParityTorsion_eq_of_cancel_zero_one`), applied in the
-bases of generators enumerated with the cancelled generator first; changing to any other
-enumeration multiplies the sign-refined torsion by a sign of `ℤ`
-(`HomologicalComplex.componentwiseSignRefinedParityTorsion_reindex_eq_reindex_mul_sign`). The
+The element $`\varepsilon` is a sign in each residue field of $`Q`, and these signs can differ
+between residue fields. The componentwise sign-refined torsions
+({name}`HomologicalComplex.componentwiseSignRefinedParityTorsion`) differ by the same factor
+$`a^{-1}` or $`a` up to a single sign $`s = \pm1` of $`\mathbb{Z}`, the same in every residue field
+({forward}`TauCeti.exists_componentwiseSignRefinedParityTorsion_gradedMatrixComplex_eq_of_cancel_odd`,
+{forward}`TauCeti.exists_componentwiseSignRefinedParityTorsion_gradedMatrixComplex_eq_of_cancel_even`).
+This follows from the exact cancellation theorems for the sign-refined torsion of based two-periodic
+complexes ({name}`HomologicalComplex.componentwiseSignRefinedParityTorsion_eq_of_cancel_one_zero`,
+{name}`HomologicalComplex.componentwiseSignRefinedParityTorsion_eq_of_cancel_zero_one`), applied in
+the bases of generators enumerated with the cancelled generator first; changing to any other
+enumeration multiplies the sign-refined torsion by a sign of $`\mathbb{Z}`
+({name}`HomologicalComplex.componentwiseSignRefinedParityTorsion_reindex_eq_reindex_mul_sign`). The
 identities for the torsions follow, since each sign-refined torsion is the torsion times an element
-`ε` with `ε * ε = 1` (`HomologicalComplex.exists_componentwiseParityTorsion_eq_mul_of_signRefined`).
+$`\varepsilon` with $`\varepsilon \cdot \varepsilon = 1`
+({name}`HomologicalComplex.exists_componentwiseParityTorsion_eq_mul_of_signRefined`).
 
 ## Main results
 
-* `TauCeti.exists_componentwiseParityTorsion_gradedMatrixComplex_eq_of_cancel_odd`,
-  `TauCeti.exists_componentwiseParityTorsion_gradedMatrixComplex_eq_of_cancel_even`: the
+* {forward}`TauCeti.exists_componentwiseParityTorsion_gradedMatrixComplex_eq_of_cancel_odd`,
+  {forward}`TauCeti.exists_componentwiseParityTorsion_gradedMatrixComplex_eq_of_cancel_even`: the
   componentwise torsions before and after cancelling a pair.
-* `TauCeti.exists_componentwiseSignRefinedParityTorsion_gradedMatrixComplex_eq_of_cancel_odd`,
-  `TauCeti.exists_componentwiseSignRefinedParityTorsion_gradedMatrixComplex_eq_of_cancel_even`: the
-  componentwise sign-refined torsions before and after cancelling a pair, up to a global sign.
+* {forward}`TauCeti.exists_componentwiseSignRefinedParityTorsion_gradedMatrixComplex_eq_of_cancel_odd`,
+  {forward}`TauCeti.exists_componentwiseSignRefinedParityTorsion_gradedMatrixComplex_eq_of_cancel_even`:
+  the componentwise sign-refined torsions before and after cancelling a pair, up to a global sign.
 
 ## References
 
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*, Forum Math. 14 (2002),
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_, Forum Math. 14 (2002),
   209–244, §3.
 * Y.-J. Lee, *Reidemeister torsion in Floer–Novikov theory and counting pseudo-holomorphic tori,
   I*, J. Symplectic Geom. 3 (2005), 221–311.
-* V. Turaev, *Introduction to combinatorial torsions*, Birkhäuser 2001, §I.18 (sign-refined
+* V. Turaev, _Introduction to combinatorial torsions_, Birkhäuser 2001, §I.18 (sign-refined
   torsions).
 -/
 
@@ -79,18 +83,19 @@ universe u v
 variable {R : Type u} [CommRing R] {ι : Type v} [Fintype ι] [DecidableEq ι] {e : ι → ZMod 2}
   {D : Matrix ι ι R} {hD : ∀ i k, D i k ≠ 0 → e k = e i + 1} {hDD : D * D = 0} {p q : ι}
 
-/-- Every degree is that of `p` or that of `q`, which follows it. -/
+/-- Every degree is that of $`p` or that of $`q`, which follows it. -/
 private theorem eq_or_eq_add_one_of_ne {a b : ZMod 2} (h : b ≠ a) : b = a + 1 := by
   revert a b
   decide
 
-/-- The degrees of `p` and of `q`, which follows it, are distinct. -/
+/-- The degrees of $`p` and of $`q`, which follows it, are distinct. -/
 private theorem ne_add_one_self (a : ZMod 2) : a ≠ a + 1 := by
   revert a
   decide
 
 variable (e p q) in
-/-- The one of `p` and `q` that has degree `k`, when `q` has the degree following that of `p`. -/
+/-- The one of {lean}`p` and {lean}`q` that has degree {lean}`k`, when {lean}`q` has the degree
+following that of {lean}`p`. -/
 private def pivot (k : ZMod 2) : ι := if e p = k then p else q
 
 omit [Fintype ι] [DecidableEq ι] in
@@ -113,8 +118,8 @@ private theorem ne_pivot {k : ZMod 2} (j : {j // j ≠ p ∧ j ≠ q}) :
   · rw [pivot_eq_left hk]; exact j.property.left
   · rw [pivot_eq_right hk]; exact j.property.right
 
-/-- The generators of degree `k`: the pivot of degree `k` and the remaining generators of
-degree `k`. -/
+/-- The generators of degree {lean}`k`: the pivot of degree {lean}`k` and the remaining generators
+of degree {lean}`k`. -/
 private def pivotEquiv (hpq : e q = e p + 1) (k : ZMod 2) :
     Option {j : {j // j ≠ p ∧ j ≠ q} // e j = k} ≃ {i // e i = k} where
   toFun x := x.elim ⟨pivot e p q k, degree_pivot hpq k⟩ fun j ↦ ⟨j.val, j.property⟩
@@ -133,7 +138,7 @@ private def pivotEquiv (hpq : e q = e p + 1) (k : ZMod 2) :
       exact Subtype.ext h.symm
     · simp [h]
 
-/-- An enumeration of the generators of degree `k` beginning with the pivot. -/
+/-- An enumeration of the generators of degree {lean}`k` beginning with the pivot. -/
 private def pivotEnum (hpq : e q = e p + 1) (k : ZMod 2) :
     {i // e i = k} ≃ Fin (Fintype.card {j : {j // j ≠ p ∧ j ≠ q} // e j = k} + 1) :=
   (pivotEquiv hpq k).symm.trans ((Equiv.optionCongr (Fintype.equivFin _)).trans
@@ -150,7 +155,8 @@ private theorem pivotEnum_symm_succ (hpq : e q = e p + 1) (k : ZMod 2)
         ((Fintype.equivFin _).symm l).property⟩ := by
   simp [pivotEnum, pivotEquiv, ← Equiv.optionCongr_symm]
 
-/-- The comparison map sends a remaining generator `j` to `j` minus a multiple of `p`. -/
+/-- The comparison map sends a remaining generator {lean}`j` to {lean}`j` minus a multiple of
+{lean}`p`. -/
 private theorem cancelPairHom_f_basis (ha : IsUnit (D p q)) (k : ZMod 2)
     (j : {j : {j // j ≠ p ∧ j ≠ q} // e j = k}) :
     ((gradedMatrixComplexCancelPairHom hD hDD ha).f k).hom (gradedMatrixComplexBasis _ _ _ _ k j) -
@@ -163,8 +169,8 @@ private theorem cancelPairHom_f_basis (ha : IsUnit (D p q)) (k : ZMod 2)
     rw [ite_eq_right fun h ↦ hm (Subtype.ext h.symm), zero_smul]) (by simp)]
   simp
 
-/-- In the degree of `p`, the comparison map sends a remaining generator `j` to `j` up to a
-multiple of `p`. -/
+/-- In the degree of {lean}`p`, the comparison map sends a remaining generator {lean}`j` to
+{lean}`j` up to a multiple of {lean}`p`. -/
 private theorem cancelPairHom_f_basis_sub_mem (ha : IsUnit (D p q)) (hpq : e q = e p + 1)
     {k : ZMod 2} (hk : e p = k) (j : {j : {j // j ≠ p ∧ j ≠ q} // e j = k}) :
     ((gradedMatrixComplexCancelPairHom hD hDD ha).f k).hom (gradedMatrixComplexBasis _ _ _ _ k j) -
@@ -180,7 +186,8 @@ private theorem cancelPairHom_f_basis_sub_mem (ha : IsUnit (D p q)) (hpq : e q =
   · rw [zero_smul]
     exact zero_mem _
 
-/-- In the degree of `q`, the comparison map sends a remaining generator `j` to `j`. -/
+/-- In the degree of {lean}`q`, the comparison map sends a remaining generator {lean}`j` to
+{lean}`j`. -/
 private theorem cancelPairHom_f_basis_sub_eq_zero (ha : IsUnit (D p q)) {k : ZMod 2}
     (hk : e p ≠ k) (j : {j : {j // j ≠ p ∧ j ≠ q} // e j = k}) :
     ((gradedMatrixComplexCancelPairHom hD hDD ha).f k).hom (gradedMatrixComplexBasis _ _ _ _ k j) -
@@ -190,7 +197,8 @@ private theorem cancelPairHom_f_basis_sub_eq_zero (ha : IsUnit (D p q)) {k : ZMo
   rw [ite_eq_right fun (hm : (m : ι) = p) ↦ hk (hm ▸ m.property), zero_smul]
 
 omit [DecidableEq ι] in
-/-- The coordinate along the pivot `q` of the differential of the pivot `p` is the entry `D p q`. -/
+/-- The coordinate along the pivot {lean}`q` of the differential of the pivot {lean}`p` is the entry
+{lean}`D p q`. -/
 private theorem repr_d_basis_pivot (hpq : e q = e p + 1) {k k' : ZMod 2} (hk : e p = k)
     (hk' : e q = k') :
     (gradedMatrixComplexBasis e D hD hDD k').repr
@@ -214,8 +222,9 @@ variable {S : Matrix {j // j ≠ p ∧ j ≠ q} {j // j ≠ p ∧ j ≠ q} R}
 omit [DecidableEq ι] in
 /-- The hypotheses of the cancellation theorems for based two-periodic complexes, in the bases
 enumerated with the pivots first: the comparison map sends each remaining generator to itself up to
-a multiple of `p` in the degree `k` of `p`, and exactly to itself in the degree `k'` of `q`, and the
-coordinate along `q` of the differential of `p` is `D p q`. -/
+a multiple of {lean}`p` in the degree {lean}`k` of {lean}`p`, and exactly to itself in the degree
+{lean}`k'` of {lean}`q`, and the coordinate along {lean}`q` of the differential of {lean}`p` is
+{lean}`D p q`. -/
 private theorem cancelPairHom_hypotheses [DecidableEq ι] (ha : IsUnit (D p q))
     (hpq : e q = e p + 1) {k k' : ZMod 2} (hk : e p = k) (hk' : e q = k') :
     (∀ l, ((gradedMatrixComplexCancelPairHom hD hDD ha).f k).hom
@@ -270,11 +279,12 @@ private theorem exists_componentwiseSignRefinedParityTorsion_eq_of_pivot (hpq : 
       x * (y * ((s' : ℤ) : Q)) * ((s : ℤ) : Q) = ((s'' : ℤ) : Q) * x * y from key _ _ _
   exact fun s s' y ↦ ⟨s' * s, by push_cast; ring⟩
 
-/-- **The sign-refined torsion after cancelling a pair joined by the odd-to-even differential.**
-Let the generator `p` be odd and let the entry `a = D p q` be a unit. Then, for the componentwise
-sign-refined torsions along `f` of the complex of `D` and of the complex of the Schur complement
-`S` of `a`, in any enumerations of their generators, `τ'(D) = s · f a⁻¹ · τ'(S)` for a sign
-`s = ±1`, the same in every residue field of `Q`. -/
+/-- *The sign-refined torsion after cancelling a pair joined by the odd-to-even differential.* Let
+the generator {lean}`p` be odd and let the entry $`a = D(p, q)` be a unit. Then, for the
+componentwise sign-refined torsions along {lean}`f` of the complex of {lean}`D` and of the complex
+of the Schur complement {lean}`S` of $`a`, in any enumerations of their generators,
+$`\tau'(D) = s \cdot f a^{-1} \cdot \tau'(S)` for a sign $`s = \pm1`, the same in every residue
+field of {lean}`Q`. -/
 theorem exists_componentwiseSignRefinedParityTorsion_gradedMatrixComplex_eq_of_cancel_odd
     (hSD : S = D.cancelPair p q) (ha : IsUnit (D p q)) (hp : e p = 1) :
     ∃ s : ℤˣ, (gradedMatrixComplex e D hD hDD).componentwiseSignRefinedParityTorsion
@@ -305,11 +315,12 @@ theorem exists_componentwiseSignRefinedParityTorsion_gradedMatrixComplex_eq_of_c
   refine (Units.eq_inv_of_mul_eq_one_left ?_).symm
   rw [IsUnit.unit_spec, hrepr, ← map_mul, Ring.mul_inverse_cancel _ ha, map_one]
 
-/-- **The sign-refined torsion after cancelling a pair joined by the even-to-odd differential.**
-Let the generator `p` be even and let the entry `a = D p q` be a unit. Then, for the componentwise
-sign-refined torsions along `f` of the complex of `D` and of the complex of the Schur complement
-`S` of `a`, in any enumerations of their generators, `τ'(D) = s · f a · τ'(S)` for a sign
-`s = ±1`, the same in every residue field of `Q`. -/
+/-- *The sign-refined torsion after cancelling a pair joined by the even-to-odd differential.* Let
+the generator {lean}`p` be even and let the entry $`a = D(p, q)` be a unit. Then, for the
+componentwise sign-refined torsions along {lean}`f` of the complex of {lean}`D` and of the complex
+of the Schur complement {lean}`S` of $`a`, in any enumerations of their generators,
+$`\tau'(D) = s \cdot f a \cdot \tau'(S)` for a sign $`s = \pm1`, the same in every residue field of
+{lean}`Q`. -/
 theorem exists_componentwiseSignRefinedParityTorsion_gradedMatrixComplex_eq_of_cancel_even
     (hSD : S = D.cancelPair p q) (ha : IsUnit (D p q)) (hp : e p = 0) :
     ∃ s : ℤˣ, (gradedMatrixComplex e D hD hDD).componentwiseSignRefinedParityTorsion
@@ -336,10 +347,11 @@ theorem exists_componentwiseSignRefinedParityTorsion_gradedMatrixComplex_eq_of_c
 
 /-! ### The torsion after cancelling a pair -/
 
-/-- **The torsion after cancelling a pair joined by the odd-to-even differential.** Let the
-generator `p` be odd and let the entry `a = D p q` be a unit. Then, for the componentwise torsions
-along `f` of the complex of `D` and of the complex of the Schur complement `S` of `a`, in any
-enumerations of their generators, `τ(D) = ε · f a⁻¹ · τ(S)` for some `ε` with `ε * ε = 1`. -/
+/-- *The torsion after cancelling a pair joined by the odd-to-even differential.* Let the generator
+{lean}`p` be odd and let the entry $`a = D(p, q)` be a unit. Then, for the componentwise torsions
+along {lean}`f` of the complex of {lean}`D` and of the complex of the Schur complement {lean}`S` of
+$`a`, in any enumerations of their generators, $`\tau(D) = \varepsilon \cdot f a^{-1} \cdot \tau(S)`
+for some $`\varepsilon` with $`\varepsilon \cdot \varepsilon = 1`. -/
 theorem exists_componentwiseParityTorsion_gradedMatrixComplex_eq_of_cancel_odd
     (hSD : S = D.cancelPair p q) (ha : IsUnit (D p q)) (hp : e p = 1) :
     ∃ ε : Q, ε * ε = 1 ∧ (gradedMatrixComplex e D hD hDD).componentwiseParityTorsion
@@ -351,10 +363,11 @@ theorem exists_componentwiseParityTorsion_gradedMatrixComplex_eq_of_cancel_odd
     (exists_componentwiseSignRefinedParityTorsion_gradedMatrixComplex_eq_of_cancel_odd σ τ f hSD ha
       hp)
 
-/-- **The torsion after cancelling a pair joined by the even-to-odd differential.** Let the
-generator `p` be even and let the entry `a = D p q` be a unit. Then, for the componentwise torsions
-along `f` of the complex of `D` and of the complex of the Schur complement `S` of `a`, in any
-enumerations of their generators, `τ(D) = ε · f a · τ(S)` for some `ε` with `ε * ε = 1`. -/
+/-- *The torsion after cancelling a pair joined by the even-to-odd differential.* Let the generator
+{lean}`p` be even and let the entry $`a = D(p, q)` be a unit. Then, for the componentwise torsions
+along {lean}`f` of the complex of {lean}`D` and of the complex of the Schur complement {lean}`S` of
+$`a`, in any enumerations of their generators, $`\tau(D) = \varepsilon \cdot f a \cdot \tau(S)` for
+some $`\varepsilon` with $`\varepsilon \cdot \varepsilon = 1`. -/
 theorem exists_componentwiseParityTorsion_gradedMatrixComplex_eq_of_cancel_even
     (hSD : S = D.cancelPair p q) (ha : IsUnit (D p q)) (hp : e p = 0) :
     ∃ ε : Q, ε * ε = 1 ∧ (gradedMatrixComplex e D hD hDD).componentwiseParityTorsion

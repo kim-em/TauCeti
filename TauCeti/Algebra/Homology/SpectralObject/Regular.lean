@@ -8,53 +8,58 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Tower.MittagLeffler.Basic
 public import TauCeti.Algebra.Homology.SpectralObject.Image
 public import TauCeti.Algebra.Homology.SpectralObject.ModuleCat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Regular spectral sequences of spectral objects of modules indexed by `EInt`
+# Regular spectral sequences of spectral objects of modules indexed by {name}`EInt`
 
-Let `X` be a spectral object in `ModuleCat R` indexed by `EInt`, with spectral sequence
-`X.spectralSequence coreE₂Cohomological`, and let `n = p + q`. The object at `(p, q)` on page `r`
-is `E^n(q - r + 2 ≤ q ≤ q + 1 ≤ q + r - 1)`, the image of `H^n(q - r + 2 ≤ q + 1)` in
-`H^n(q ≤ q + r - 1)`. Its representatives in `H^n(q ≤ q + 1)` that come from
-`H^n(q - r + 2 ≤ q + 1)` are the cycles `Z_r` of page `r`.
+Let $`X` be a spectral object in {name}`ModuleCat` $`R` indexed by {name}`EInt`, with spectral
+sequence {name}`CategoryTheory.Abelian.SpectralObject.spectralSequence` of $`X` for
+{name}`CategoryTheory.Abelian.SpectralObject.coreE₂Cohomological`, and let $`n = p + q`. The object
+at $`(p, q)` on page $`r` is $`E^n(q - r + 2 \le q \le q + 1 \le q + r - 1)`, the image of
+$`H^n(q - r + 2 \le q + 1)` in $`H^n(q \le q + r - 1)`. Its representatives in $`H^n(q \le q + 1)`
+that come from $`H^n(q - r + 2 \le q + 1)` are the cycles $`Z_r` of page $`r`.
 
-The spectral sequence is *regular* at `(n - t, t)` from `i₀` on when the cycles `Z_r` at that
-position are the same on all pages `r ≥ t - i₀ + 2`
-(`CategoryTheory.Abelian.SpectralObject.IsRegularAt`). This holds as soon as the differentials
-leaving the object at `(n - t, t)` vanish on all late enough pages, which is Weibel's definition
-of regularity (`CategoryTheory.Abelian.SpectralObject.isRegularAt_of_page_d_eq_zero`).
+The spectral sequence is _regular_ at $`(n - t, t)` from $`i_0` on when the cycles $`Z_r` at that
+position are the same on all pages $`r \ge t - i_0 + 2`
+({forward}`CategoryTheory.Abelian.SpectralObject.IsRegularAt`). This holds as soon as the
+differentials leaving the object at $`(n - t, t)` vanish on all late enough pages, which is Weibel's
+definition of regularity
+({forward}`CategoryTheory.Abelian.SpectralObject.isRegularAt_of_page_d_eq_zero`).
 
-Regularity at every position `t ≤ q` makes the tower of the modules `H^n(s ≤ q + 1)`, `s ≤ q`,
-Mittag-Leffler: the images in each `H^n(s ≤ q + 1)` stabilize
-(`CategoryTheory.Abelian.SpectralObject.RangeStableFrom`,
-`CategoryTheory.Abelian.SpectralObject.exists_rangeStableFrom_of_isRegularAt`).
-So a class of `H^n(q ≤ q + 1)` lying in every `Z_r` extends to a compatible family of classes of
-all the `H^n(s ≤ q + 1)`
-(`CategoryTheory.Abelian.SpectralObject.exists_compatible_family_of_forall_mem_range`). For the
-spectral sequence of a filtered complex,
-`TauCeti.Algebra.Homology.SpectralSequence.Filtered.Regular` lifts such families to the cohomology
-of the complex when the filtration is complete, which gives the weak convergence of Weibel's
-Complete Convergence Theorem 5.5.10.
+Regularity at every position $`t \le q` makes the tower of the modules $`H^n(s \le q + 1)`,
+$`s \le q`, Mittag-Leffler: the images in each $`H^n(s \le q + 1)` stabilize
+({forward}`CategoryTheory.Abelian.SpectralObject.RangeStableFrom`,
+{forward}`CategoryTheory.Abelian.SpectralObject.exists_rangeStableFrom_of_isRegularAt`). So a class
+of $`H^n(q \le q + 1)` lying in every $`Z_r` extends to a compatible family of classes of all the
+$`H^n(s \le q + 1)`
+({forward}`CategoryTheory.Abelian.SpectralObject.exists_compatible_family_of_forall_mem_range`). For
+the spectral sequence of a filtered complex,
+{module -checked}`TauCeti.Algebra.Homology.SpectralSequence.Filtered.Regular` lifts such families to
+the cohomology of the complex when the filtration is complete, which gives the weak convergence of
+Weibel's Complete Convergence Theorem 5.5.10.
 
 ## Main definitions
 
-* `CategoryTheory.Abelian.SpectralObject.RangeStableFrom`: the images of the maps
-  `H^n(i ≤ b) ⟶ H^n(s ≤ b)` are the same for all `i ≤ m`.
-* `CategoryTheory.Abelian.SpectralObject.IsRegularAt`: regularity at a position, through the
-  stabilization of the cycles.
+* {forward}`CategoryTheory.Abelian.SpectralObject.RangeStableFrom`: the images of the maps
+  $`H^n(i \le b) \longrightarrow H^n(s \le b)` are the same for all $`i \le m`.
+* {forward}`CategoryTheory.Abelian.SpectralObject.IsRegularAt`: regularity at a position, through
+  the stabilization of the cycles.
 
 ## Main results
 
-* `CategoryTheory.Abelian.SpectralObject.isRegularAt_of_page_d_eq_zero`: vanishing of the
+* {forward}`CategoryTheory.Abelian.SpectralObject.isRegularAt_of_page_d_eq_zero`: vanishing of the
   differentials leaving a position gives regularity there.
-* `CategoryTheory.Abelian.SpectralObject.exists_rangeStableFrom_of_isRegularAt`: regularity makes
-  the tower `s ↦ H^n(s ≤ q + 1)` Mittag-Leffler.
-* `CategoryTheory.Abelian.SpectralObject.exists_compatible_family_of_forall_mem_range`: lifting
-  along this Mittag-Leffler tower.
+* {forward}`CategoryTheory.Abelian.SpectralObject.exists_rangeStableFrom_of_isRegularAt`: regularity
+  makes the tower $`s \mapsto H^n(s \le q + 1)` Mittag-Leffler.
+* {forward}`CategoryTheory.Abelian.SpectralObject.exists_compatible_family_of_forall_mem_range`:
+  lifting along this Mittag-Leffler tower.
 
 ## References
 
-* C. A. Weibel, *An introduction to homological algebra*, Cambridge Studies in Advanced
+* C. A. Weibel, _An introduction to homological algebra_, Cambridge Studies in Advanced
   Mathematics 38, Cambridge University Press, 1994, §3.5 (towers and the Mittag-Leffler
   condition), §5.2 (regular and weakly convergent spectral sequences) and Theorem 5.5.10.
 -/
@@ -71,9 +76,9 @@ variable {R : Type*} [Ring R] (X : SpectralObject (ModuleCat.{v} R) EInt)
 
 /-! ### Regularity -/
 
-/-- The images of the maps `H^n(i ≤ b) ⟶ H^n(s ≤ b)`, which decrease as `i` decreases, are the
-same for all `i ≤ m`, where `m ≤ s ≤ b`: the tower `i ↦ H^n(i ≤ b)` satisfies the Mittag-Leffler
-condition at `s` from `m` on. -/
+/-- The images of the maps $`H^n(i \le b) \longrightarrow H^n(s \le b)`, which decrease as $`i`
+decreases, are the same for all $`i \le m`, where $`m \le s \le b`: the tower
+$`i \mapsto H^n(i \le b)` satisfies the Mittag-Leffler condition at {lean}`s` from {lean}`m` on. -/
 def RangeStableFrom (n s b m : ℤ) : Prop :=
   ∃ (hm : m ≤ s) (hsb : s ≤ b), ∀ (i : ℤ) (hi : i ≤ m),
     LinearMap.range ((X.H n).map (twoδ₁Toδ₀' (m : EInt) (s : EInt) (b : EInt)
@@ -81,20 +86,22 @@ def RangeStableFrom (n s b m : ℤ) : Prop :=
       LinearMap.range ((X.H n).map (twoδ₁Toδ₀' (i : EInt) (s : EInt) (b : EInt)
         (WithBotTop.coe_le_coe.2 (hi.trans hm)) (WithBotTop.coe_le_coe.2 hsb))).hom
 
-/-- The spectral sequence of `X` is **regular in total degree `n` at the position `t` from `i₀`
-on** when the images of the maps `H^n(i ≤ t + 1) ⟶ H^n(t ≤ t + 1)` are the same for all `i ≤ i₀`.
-For `i = t - r + 2` this image is the module of cycles `Z_r` of the object at `(n - t, t)` on
-page `r` (the elements represented by `H^n(t - r + 2 ≤ t + 1)`), so this says that
-`Z_r = Z_{t - i₀ + 2}` for all `r ≥ t - i₀ + 2`. Weibel calls a spectral sequence regular when the
-differentials leaving each object vanish on all late enough pages; that implies this property
-(`CategoryTheory.Abelian.SpectralObject.isRegularAt_of_page_d_eq_zero`). -/
+/-- The spectral sequence of {lean}`X` is *regular in total degree {lean}`n` at the position
+{lean}`t` from {lean}`i₀` on* when the images of the maps
+$`H^n(i \le t + 1) \longrightarrow H^n(t \le t + 1)` are the same for all $`i \le i_0`. For
+$`i = t - r + 2` this image is the module of cycles $`Z_r` of the object at $`(n - t, t)` on page
+$`r` (the elements represented by $`H^n(t - r + 2 \le t + 1)`), so this says that
+$`Z_r = Z_{t - i_0 + 2}` for all $`r \ge t - i_0 + 2`. Weibel calls a spectral sequence regular when
+the differentials leaving each object vanish on all late enough pages; that implies this property
+({forward}`CategoryTheory.Abelian.SpectralObject.isRegularAt_of_page_d_eq_zero`). -/
 def IsRegularAt (n t i₀ : ℤ) : Prop :=
   X.RangeStableFrom n t (t + 1) i₀
 
 variable {X}
 
-/-- The characteristic property of `RangeStableFrom`: `m ≤ s ≤ b`, and the image of
-`H^n(m ≤ b) ⟶ H^n(s ≤ b)` lies in the image of `H^n(i ≤ b) ⟶ H^n(s ≤ b)` for every `i ≤ m`. -/
+/-- The characteristic property of {name}`RangeStableFrom`: $`m \le s \le b`, and the image of
+$`H^n(m \le b) \longrightarrow H^n(s \le b)` lies in the image of
+$`H^n(i \le b) \longrightarrow H^n(s \le b)` for every $`i \le m`. -/
 lemma rangeStableFrom_iff {n s b m : ℤ} :
     X.RangeStableFrom n s b m ↔ ∃ (hm : m ≤ s) (hsb : s ≤ b), ∀ (i : ℤ) (hi : i ≤ m),
       LinearMap.range ((X.H n).map (twoδ₁Toδ₀' (m : EInt) (s : EInt) (b : EInt)
@@ -103,14 +110,15 @@ lemma rangeStableFrom_iff {n s b m : ℤ} :
           (WithBotTop.coe_le_coe.2 (hi.trans hm)) (WithBotTop.coe_le_coe.2 hsb))).hom :=
   Iff.rfl
 
-/-- The stage `m` from which the images in `H^n(s ≤ b)` stabilize is at most `s`. -/
+/-- The stage {lean}`m` from which the images in $`H^n(s \le b)` stabilize is at most {lean}`s`. -/
 lemma RangeStableFrom.le {n s b m : ℤ} (h : X.RangeStableFrom n s b m) : m ≤ s := h.1
 
-/-- The images in `H^n(s ≤ b)` can only stabilize when `s ≤ b`. -/
+/-- The images in $`H^n(s \le b)` can only stabilize when $`s \le b`. -/
 lemma RangeStableFrom.le_bound {n s b m : ℤ} (h : X.RangeStableFrom n s b m) : s ≤ b := h.2.1
 
-/-- The defining property of `RangeStableFrom`: the image of `H^n(m ≤ b) ⟶ H^n(s ≤ b)` lies in
-the image of `H^n(i ≤ b) ⟶ H^n(s ≤ b)` for every `i ≤ m`. -/
+/-- The defining property of {name}`RangeStableFrom`: the image of
+$`H^n(m \le b) \longrightarrow H^n(s \le b)` lies in the image of
+$`H^n(i \le b) \longrightarrow H^n(s \le b)` for every $`i \le m`. -/
 lemma RangeStableFrom.range_le {n s b m : ℤ} (h : X.RangeStableFrom n s b m) (i : ℤ)
     (hi : i ≤ m) :
     LinearMap.range ((X.H n).map (twoδ₁Toδ₀' (m : EInt) (s : EInt) (b : EInt)
@@ -119,8 +127,9 @@ lemma RangeStableFrom.range_le {n s b m : ℤ} (h : X.RangeStableFrom n s b m) (
         (WithBotTop.coe_le_coe.2 (hi.trans h.le)) (WithBotTop.coe_le_coe.2 h.le_bound))).hom :=
   h.2.2 i hi
 
-/-- The images in `H^n(s ≤ b)` stabilizing from `m` on are equal for all `i ≤ m`: the image of
-`H^n(i ≤ b) ⟶ H^n(s ≤ b)` is the image of `H^n(m ≤ b) ⟶ H^n(s ≤ b)`. -/
+/-- The images in $`H^n(s \le b)` stabilizing from {lean}`m` on are equal for all $`i \le m`: the
+image of $`H^n(i \le b) \longrightarrow H^n(s \le b)` is the image of
+$`H^n(m \le b) \longrightarrow H^n(s \le b)`. -/
 lemma RangeStableFrom.range_eq {n s b m : ℤ} (h : X.RangeStableFrom n s b m) (i : ℤ)
     (hi : i ≤ m) :
     LinearMap.range ((X.H n).map (twoδ₁Toδ₀' (i : EInt) (s : EInt) (b : EInt)
@@ -129,19 +138,22 @@ lemma RangeStableFrom.range_eq {n s b m : ℤ} (h : X.RangeStableFrom n s b m) (
         (WithBotTop.coe_le_coe.2 h.le) (WithBotTop.coe_le_coe.2 h.le_bound))).hom :=
   le_antisymm (X.range_H_map_twoδ₁Toδ₀'_le (WithBotTop.coe_le_coe.2 hi) _ _) (h.range_le i hi)
 
-/-- If the images in `H^n(s ≤ b)` stabilize from `m` on, they stabilize from any `m' ≤ m` on. -/
+/-- If the images in $`H^n(s \le b)` stabilize from {lean}`m` on, they stabilize from any
+$`m' \le m` on. -/
 lemma RangeStableFrom.mono {n s b m m' : ℤ} (h : X.RangeStableFrom n s b m) (hm' : m' ≤ m) :
     X.RangeStableFrom n s b m' :=
   ⟨hm'.trans h.le, h.le_bound, fun i hi ↦
     (X.range_H_map_twoδ₁Toδ₀'_le (WithBotTop.coe_le_coe.2 hm') _ _).trans
       (h.range_le i (hi.trans hm'))⟩
 
-/-- The stage `i₀` from which a spectral sequence is regular at the position `t` is at most `t`. -/
+/-- The stage {lean}`i₀` from which a spectral sequence is regular at the position {lean}`t` is at
+most {lean}`t`. -/
 lemma IsRegularAt.le {n t i₀ : ℤ} (h : X.IsRegularAt n t i₀) : i₀ ≤ t :=
   RangeStableFrom.le h
 
-/-- The defining property of `IsRegularAt`: the image of `H^n(i₀ ≤ t + 1) ⟶ H^n(t ≤ t + 1)` lies
-in the image of `H^n(i ≤ t + 1) ⟶ H^n(t ≤ t + 1)` for every `i ≤ i₀`. -/
+/-- The defining property of {name}`IsRegularAt`: the image of
+$`H^n(i_0 \le t + 1) \longrightarrow H^n(t \le t + 1)` lies in the image of
+$`H^n(i \le t + 1) \longrightarrow H^n(t \le t + 1)` for every $`i \le i_0`. -/
 lemma IsRegularAt.range_le {n t i₀ : ℤ} (h : X.IsRegularAt n t i₀) (i : ℤ) (hi : i ≤ i₀) :
     LinearMap.range ((X.H n).map (twoδ₁Toδ₀' (i₀ : EInt) (t : EInt) ((t + 1 : ℤ) : EInt)
         (WithBotTop.coe_le_coe.2 h.le) (WithBotTop.coe_le_coe.2 (by lia)))).hom ≤
@@ -149,9 +161,10 @@ lemma IsRegularAt.range_le {n t i₀ : ℤ} (h : X.IsRegularAt n t i₀) (i : �
         (WithBotTop.coe_le_coe.2 (hi.trans h.le)) (WithBotTop.coe_le_coe.2 (by lia)))).hom :=
   RangeStableFrom.range_le h i hi
 
-/-- The images in `H^n(t ≤ t + 1)` of a spectral sequence regular at the position `t` from `i₀` on
-are equal for all `i ≤ i₀`: the image of `H^n(i ≤ t + 1) ⟶ H^n(t ≤ t + 1)` is the image of
-`H^n(i₀ ≤ t + 1) ⟶ H^n(t ≤ t + 1)`. -/
+/-- The images in $`H^n(t \le t + 1)` of a spectral sequence regular at the position {lean}`t` from
+{lean}`i₀` on are equal for all $`i \le i_0`: the image of
+$`H^n(i \le t + 1) \longrightarrow H^n(t \le t + 1)` is the image of
+$`H^n(i_0 \le t + 1) \longrightarrow H^n(t \le t + 1)`. -/
 lemma IsRegularAt.range_eq {n t i₀ : ℤ} (h : X.IsRegularAt n t i₀) (i : ℤ) (hi : i ≤ i₀) :
     LinearMap.range ((X.H n).map (twoδ₁Toδ₀' (i : EInt) (t : EInt) ((t + 1 : ℤ) : EInt)
         (WithBotTop.coe_le_coe.2 (hi.trans h.le)) (WithBotTop.coe_le_coe.2 (by lia)))).hom =
@@ -159,23 +172,23 @@ lemma IsRegularAt.range_eq {n t i₀ : ℤ} (h : X.IsRegularAt n t i₀) (i : �
         (WithBotTop.coe_le_coe.2 h.le) (WithBotTop.coe_le_coe.2 (by lia)))).hom :=
   RangeStableFrom.range_eq h i hi
 
-/-- The characteristic property of `IsRegularAt`: the images in `H^n(t ≤ t + 1)` stabilize from
-`i₀` on. -/
+/-- The characteristic property of {name}`IsRegularAt`: the images in $`H^n(t \le t + 1)` stabilize
+from {lean}`i₀` on. -/
 lemma isRegularAt_iff {n t i₀ : ℤ} : X.IsRegularAt n t i₀ ↔ X.RangeStableFrom n t (t + 1) i₀ :=
   Iff.rfl
 
-/-- A spectral sequence regular at the position `t` from `i₀` on is regular there from any
-`i₁ ≤ i₀` on. -/
+/-- A spectral sequence regular at the position {lean}`t` from {lean}`i₀` on is regular there from
+any $`i_1 \le i_0` on. -/
 lemma IsRegularAt.mono {n t i₀ i₁ : ℤ} (h : X.IsRegularAt n t i₀) (hi : i₁ ≤ i₀) :
     X.IsRegularAt n t i₁ :=
   RangeStableFrom.mono h hi
 
 variable (X)
 
-/-- **Cycles surviving a vanishing differential.** If the differential leaving the object at
-`(n - t, t)` on page `r` vanishes, then every class of `H^n(t ≤ t + 1)` coming from
-`H^n(t - r + 2 ≤ t + 1)`, that is a cycle of page `r`, comes from `H^n(t - r + 1 ≤ t + 1)`: it is
-a cycle of page `r + 1`. -/
+/-- *Cycles surviving a vanishing differential.* If the differential leaving the object at
+$`(n - t, t)` on page {lean}`r` vanishes, then every class of $`H^n(t \le t + 1)` coming from
+$`H^n(t - r + 2 \le t + 1)`, that is a cycle of page {lean}`r`, comes from
+$`H^n(t - r + 1 \le t + 1)`: it is a cycle of page $`r + 1`. -/
 theorem range_le_range_of_page_d_eq_zero {n t r : ℤ} (hr : 2 ≤ r)
     (hd : ((X.spectralSequence coreE₂Cohomological).page r).d (n - t, t)
       (n - t + r, t - r + 1) = 0) :
@@ -218,9 +231,9 @@ theorem range_le_range_of_page_d_eq_zero {n t r : ℤ} (hr : 2 ≤ r)
     (WithBotTop.coe_le_coe.2 (by omega)) (WithBotTop.coe_le_coe.2 (by omega))
     (WithBotTop.coe_le_coe.2 (by omega)) _ x h₂
 
-/-- **Regularity in the sense of Weibel.** If the differentials leaving the object at
-`(n - t, t)` vanish on every page `r ≥ r₀`, the spectral sequence is regular in total degree `n`
-at the position `t` from `t - r₀ + 2` on. -/
+/-- *Regularity in the sense of Weibel.* If the differentials leaving the object at $`(n - t, t)`
+vanish on every page $`r \ge r_0`, the spectral sequence is regular in total degree {lean}`n` at the
+position {lean}`t` from $`t - r_0 + 2` on. -/
 theorem isRegularAt_of_page_d_eq_zero {n t r₀ : ℤ} (hr₀ : 2 ≤ r₀)
     (hd : ∀ (r : ℤ) (hr : r₀ ≤ r), ((X.spectralSequence coreE₂Cohomological).page r).d (n - t, t)
       (n - t + r, t - r + 1) = 0) :
@@ -244,9 +257,9 @@ theorem isRegularAt_of_page_d_eq_zero {n t r₀ : ℤ} (hr₀ : 2 ≤ r₀)
 
 /-! ### The Mittag-Leffler property -/
 
-/-- One step of the Mittag-Leffler induction: if the images in `H^n(s ≤ b)` stabilize from `m₁`
-on and the spectral sequence is regular at `s' = s - 1` from `i₁` on, then the images in
-`H^n(s' ≤ b)` stabilize from any `m ≤ m₁, i₁` on. -/
+/-- One step of the Mittag-Leffler induction: if the images in $`H^n(s \le b)` stabilize from
+{lean}`m₁` on and the spectral sequence is regular at $`s' = s - 1` from {lean}`i₁` on, then the
+images in $`H^n(s' \le b)` stabilize from any $`m \le m_1, i_1` on. -/
 private lemma rangeStableFrom_of_isRegularAt_of_rangeStableFrom {n s' s b : ℤ} (hs : s' + 1 = s)
     {m₁ : ℤ} (hml : X.RangeStableFrom n s b m₁) {i₁ : ℤ} (hreg : X.IsRegularAt n s' i₁) {m : ℤ}
     (hmm₁ : m ≤ m₁) (hmi₁ : m ≤ i₁) :
@@ -303,18 +316,18 @@ private lemma exists_rangeStableFrom_of_isRegularAt_aux {n q : ℤ} (k : ℕ)
     exact ⟨min m₁ i₁, X.rangeStableFrom_of_isRegularAt_of_rangeStableFrom (by push_cast; ring) hml
       h₁ (min_le_left _ _) (min_le_right _ _)⟩
 
-/-- **Regularity makes the tower `s ↦ H^n(s ≤ q + 1)` Mittag-Leffler.** If the spectral sequence
-is regular in total degree `n` at every position `t` with `s ≤ t ≤ q`, then the images of the maps
-`H^n(i ≤ q + 1) ⟶ H^n(s ≤ q + 1)` stabilize: they are the same for all `i ≤ m`, for some
-`m ≤ s`. -/
+/-- *Regularity makes the tower $`s \mapsto H^n(s \le q + 1)` Mittag-Leffler.* If the spectral
+sequence is regular in total degree {lean}`n` at every position $`t` with $`s \le t \le q`, then the
+images of the maps $`H^n(i \le q + 1) \longrightarrow H^n(s \le q + 1)` stabilize: they are the same
+for all $`i \le m`, for some $`m \le s`. -/
 theorem exists_rangeStableFrom_of_isRegularAt {n q s : ℤ} (hs : s ≤ q)
     (hreg : ∀ t, s ≤ t → t ≤ q → ∃ i₀, X.IsRegularAt n t i₀) :
     ∃ m, X.RangeStableFrom n s (q + 1) m := by
   obtain ⟨k, rfl⟩ : ∃ k : ℕ, s = q - k := ⟨(q - s).toNat, by lia⟩
   exact X.exists_rangeStableFrom_of_isRegularAt_aux k hreg
 
-/-- The tower `k ↦ H^n(q - k ≤ b)`, with the maps `H^n(q - k' ≤ b) ⟶ H^n(q - k ≤ b)` for
-`k ≤ k'`. -/
+/-- The tower $`k \mapsto H^n(q - k \le b)`, with the maps
+$`H^n(q - k' \le b) \longrightarrow H^n(q - k \le b)` for $`k \le k'`. -/
 private noncomputable def hTower (n q b : ℤ) (hqb : q ≤ b) : TauCeti.ModuleTower.{v} R :=
   { obj k := mk₁ (homOfLE (WithBotTop.coe_le_coe.2 (by omega : q - k.unop ≤ b)))
     map {k k'} f := twoδ₁Toδ₀' ((q - k.unop : ℤ) : EInt) ((q - k'.unop : ℤ) : EInt) (b : EInt)
@@ -323,17 +336,19 @@ private noncomputable def hTower (n q b : ℤ) (hqb : q ≤ b) : TauCeti.ModuleT
     map_id _ := Subsingleton.elim _ _
     map_comp _ _ := Subsingleton.elim _ _ } ⋙ X.H n
 
-/-- The composite transitions of `hTower` are the maps `H^n(q - k' ≤ b) ⟶ H^n(q - k ≤ b)`. -/
+/-- The composite transitions of {name}`hTower` are the maps
+$`H^n(q - k' \le b) \longrightarrow H^n(q - k \le b)`. -/
 private lemma hTower_transitionOfLE (n q b : ℤ) (hqb : q ≤ b) {k k' : ℕ} (h : k ≤ k') :
     (X.hTower n q b hqb).transitionOfLE h = ((X.H n).map (twoδ₁Toδ₀' ((q - k' : ℤ) : EInt)
       ((q - k : ℤ) : EInt) (b : EInt) (WithBotTop.coe_le_coe.2 (by omega))
       (WithBotTop.coe_le_coe.2 (by omega)))).hom :=
   TauCeti.ModuleTower.transitionOfLE_def _ h
 
-/-- A sequence of elements `g k ∈ H^n(q - k ≤ b)` compatible under all the maps
-`H^n(q - j ≤ b) ⟶ H^n(q - k ≤ b)`, `k ≤ j`, gives a family of elements of all the `H^n(s ≤ b)`,
-`s ≤ b`, compatible under all the maps `H^n(s ≤ b) ⟶ H^n(s' ≤ b)`, whose element at `q` is the
-image of `g 0`. -/
+/-- A sequence of elements $`g k \in H^n(q - k \le b)` compatible under all the maps
+$`H^n(q - j \le b) \longrightarrow H^n(q - k \le b)`, $`k \le j`, gives a family of elements of all
+the $`H^n(s \le b)`, $`s \le b`, compatible under all the maps
+$`H^n(s \le b) \longrightarrow H^n(s' \le b)`, whose element at {lean}`q` is the image of
+{lean}`g 0`. -/
 private lemma exists_compatible_family_of_compatible_seq {n q b : ℤ} (hqb : q ≤ b)
     (g : ∀ k : ℕ, (X.H n).obj (mk₁ (homOfLE (WithBotTop.coe_le_coe.2 (by omega : q - k ≤ b)))))
     (hg : ∀ (j k : ℕ) (hkj : k ≤ j), (X.H n).map (twoδ₁Toδ₀' ((q - j : ℤ) : EInt)
@@ -357,13 +372,13 @@ private lemma exists_compatible_family_of_compatible_seq {n q b : ℤ} (hqb : q 
   · dsimp only
     rw [← hg (q - q).toNat 0 (by omega), X.H_map_map_apply]
 
-/-- **Lifting along a Mittag-Leffler tower.** Suppose that the images of the maps
-`H^n(i ≤ q + 1) ⟶ H^n(s ≤ q + 1)` stabilize for every `s ≤ q`. Then every element `z` of
-`H^n(q ≤ q + 1)` that comes from every `H^n(i ≤ q + 1)`, `i ≤ q`, is the image of a family of
-elements `x s ∈ H^n(s ≤ q + 1)`, `s ≤ q + 1`, compatible under the maps
-`H^n(s ≤ q + 1) ⟶ H^n(s' ≤ q + 1)`, with `x q = z`. This is
-`TauCeti.ModuleTower.exists_limπ_eq_of_forall_mem_range` for the Mittag-Leffler tower
-`k ↦ H^n(q - k ≤ q + 1)`. -/
+/-- *Lifting along a Mittag-Leffler tower.* Suppose that the images of the maps
+$`H^n(i \le q + 1) \longrightarrow H^n(s \le q + 1)` stabilize for every $`s \le q`. Then every
+element {lean}`z` of $`H^n(q \le q + 1)` that comes from every $`H^n(i \le q + 1)`, $`i \le q`, is
+the image of a family of elements $`x s \in H^n(s \le q + 1)`, $`s \le q + 1`, compatible under the
+maps $`H^n(s \le q + 1) \longrightarrow H^n(s' \le q + 1)`, with $`x(q) = z`. This is
+{name}`TauCeti.ModuleTower.exists_limπ_eq_of_forall_mem_range` for the Mittag-Leffler tower
+$`k \mapsto H^n(q - k \le q + 1)`. -/
 theorem exists_compatible_family_of_forall_mem_range {n q : ℤ}
     (hml : ∀ (s : ℤ) (hs : s ≤ q), ∃ m, X.RangeStableFrom n s (q + 1) m)
     (z : (X.H n).obj (mk₁ (homOfLE (WithBotTop.coe_le_coe.2 (by omega : q ≤ q + 1)))))

@@ -6,17 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Lie.Abelian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The abelian Lie algebra on a module
 
-`TauCeti.AbelianLieAlgebra M` equips an additive group with the zero Lie bracket, retaining
-its module structure. This allows a vector space, for example a space of extra central
+{forward_lean}`TauCeti.AbelianLieAlgebra M` equips an additive group with the zero Lie bracket,
+retaining its module structure. This allows a vector space, for example a space of extra central
 directions, to occur as an abelian factor in a product of Lie algebras.
 
-`TauCeti.isLieAbelian_of_commRing` records that a commutative ring is an abelian Lie algebra
-under the commutator bracket `LieRing.ofAssociativeRing`. A Lie algebra linearly equivalent to
-its scalar ring is abelian by `TauCeti.isLieAbelian_of_linearEquiv_self`.
+{forward}`TauCeti.isLieAbelian_of_commRing` records that a commutative ring is an abelian Lie
+algebra under the commutator bracket {name}`LieRing.ofAssociativeRing`. A Lie algebra linearly
+equivalent to its scalar ring is abelian by {forward}`TauCeti.isLieAbelian_of_linearEquiv_self`.
 -/
 
 public section
@@ -67,8 +70,8 @@ section CommRing
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 /-- A commutative ring is an abelian Lie algebra under the commutator bracket. Since
-`LieRing.ofAssociativeRing` is not a global instance, neither is this; enable it with
-`attribute [local instance]` where that bracket is in use. -/
+{name}`LieRing.ofAssociativeRing` is not a global instance, neither is this; enable it with
+{lit}`attribute [local instance]` where that bracket is in use. -/
 theorem isLieAbelian_of_commRing (R : Type*) [CommRing R] : IsLieAbelian R :=
   isMulCommutative_iff_isLieAbelian.mp inferInstance
 

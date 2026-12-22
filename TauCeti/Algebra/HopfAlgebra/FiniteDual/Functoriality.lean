@@ -9,6 +9,9 @@ public import Mathlib.RingTheory.Bialgebra.Equiv
 public import TauCeti.Algebra.HopfAlgebra.FiniteDual.Basic
 public import TauCeti.LinearAlgebra.TensorProduct.Basic
 import TauCeti.LinearAlgebra.TensorProduct.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality and reflexivity of the finite Hopf dual
@@ -19,31 +22,33 @@ bialgebra morphism gives a bialgebra morphism. Evaluation identifies a finite pr
 with the convolution algebra of its dual coalgebra, and a finite projective bialgebra with its
 double convolution dual, compatibly with multiplication, comultiplication, unit, and counit.
 
-These are the algebraic functoriality and involutivity statements needed to promote the finite
-Hopf dual constructed in `TauCeti.Algebra.HopfAlgebra.FiniteDual.Basic` to Cartier duality. The
+These are the algebraic functoriality and involutivity statements needed to promote the finite Hopf
+dual constructed in {module}`TauCeti.Algebra.HopfAlgebra.FiniteDual.Basic` to Cartier duality. The
 scheme-level duality remains a separate step.
 
 ## Main declarations
 
-* `TauCeti.ConvolutionDual.coalgMap`: the contravariant coalgebra map on finite projective
+* {forward}`TauCeti.ConvolutionDual.coalgMap`: the contravariant coalgebra map on finite projective
   algebras.
-* `TauCeti.ConvolutionDual.map`: the contravariant map on finite projective bialgebras.
-* `TauCeti.ConvolutionDual.map_id` and `TauCeti.ConvolutionDual.map_comp`: its functoriality laws.
-* `TauCeti.ConvolutionDual.mapEquiv`: the contravariant equivalence induced by a bialgebra
+* {forward}`TauCeti.ConvolutionDual.map`: the contravariant map on finite projective bialgebras.
+* {forward}`TauCeti.ConvolutionDual.map_id` and {forward}`TauCeti.ConvolutionDual.map_comp`: its
+  functoriality laws.
+* {forward}`TauCeti.ConvolutionDual.mapEquiv`: the contravariant equivalence induced by a bialgebra
   equivalence.
-* `TauCeti.ConvolutionDual.ofConv_evalAlgEquiv_comp_coalgMap`: naturality of the algebra
-  evaluation `TauCeti.ConvolutionDual.evalAlgEquiv` from
-  `TauCeti.Algebra.HopfAlgebra.FiniteDual.Basic`.
-* `TauCeti.ConvolutionDual.tensor_eq_of_forall_tensorComponent_evalAlgEquiv_eq`: contractions
-  against evaluation at the elements of the algebra detect equality of tensors with its dual.
-* `TauCeti.ConvolutionDual.evalBialgEquiv`: evaluation as a bialgebra equivalence with the double
-  convolution dual.
-* `TauCeti.ConvolutionDual.evalBialgEquiv_naturality`: naturality of evaluation.
+* {forward}`TauCeti.ConvolutionDual.ofConv_evalAlgEquiv_comp_coalgMap`: naturality of the algebra
+  evaluation {name}`TauCeti.ConvolutionDual.evalAlgEquiv` from
+  {module}`TauCeti.Algebra.HopfAlgebra.FiniteDual.Basic`.
+* {forward}`TauCeti.ConvolutionDual.tensor_eq_of_forall_tensorComponent_evalAlgEquiv_eq`:
+  contractions against evaluation at the elements of the algebra detect equality of tensors with its
+  dual.
+* {forward}`TauCeti.ConvolutionDual.evalBialgEquiv`: evaluation as a bialgebra equivalence with the
+  double convolution dual.
+* {forward}`TauCeti.ConvolutionDual.evalBialgEquiv_naturality`: naturality of evaluation.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapter 2.
-* J. S. Milne, *Algebraic Groups* (2017), Section 11.c, with Aside 11.17 for a base ring.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapter 2.
+* J. S. Milne, _Algebraic Groups_ (2017), Section 11.c, with Aside 11.17 for a base ring.
 -/
 
 public section
@@ -78,8 +83,8 @@ private theorem dualDistribEquiv_tensor_map_apply (f : H →ₐ[k] K)
       simpa only [map_add, LinearMap.add_apply] using congrArg₂ (fun a b => a + b) hz₁ hz₂
   | tmul phi psi => simp
 
-/-- **The finite dual coalgebra is contravariantly functorial.** An algebra morphism `H → K`
-between finite projective algebras induces the coalgebra morphism `K* → H*` given by
+/-- *The finite dual coalgebra is contravariantly functorial.* An algebra morphism $`H \to K`
+between finite projective algebras induces the coalgebra morphism $`K^* \to H^*` given by
 precomposition. -/
 noncomputable def coalgMap (f : H →ₐ[k] K) :
     ConvolutionDual k K →ₗc[k] ConvolutionDual k H where
@@ -135,9 +140,9 @@ variable [Semiring K] [Bialgebra k K]
 variable [Module.Finite k H] [Module.Projective k H]
 variable [Module.Finite k K] [Module.Projective k K]
 
-/-- **The finite dual is contravariantly functorial.** A bialgebra morphism `H → K` induces
-the bialgebra morphism `K* → H*` given by precomposition. Its coalgebra morphism is
-`coalgMap`. -/
+/-- *The finite dual is contravariantly functorial.* A bialgebra morphism $`H \to K` induces
+the bialgebra morphism $`K^* \to H^*` given by precomposition. Its coalgebra morphism is
+{name}`coalgMap`. -/
 noncomputable def map (f : H →ₐc[k] K) :
     ConvolutionDual k K →ₐc[k] ConvolutionDual k H :=
   { coalgMap k (f : H →ₐ[k] K), f.toCoalgHom.convPrecomp with }
@@ -199,8 +204,8 @@ section AlgebraEvaluation
 variable (k : Type u) [CommSemiring k]
 variable (H : Type v) [Semiring H] [Algebra k H] [Module.Finite k H] [Module.Projective k H]
 
-/-- Evaluation at `x` after the dual coalgebra morphism of `f` is evaluation at `f x`. This is the
-naturality of `evalAlgEquiv`. -/
+/-- Evaluation at {lean}`x` after the dual coalgebra morphism of {lean}`f` is evaluation at
+{lean}`f x`. This is the naturality of {name}`evalAlgEquiv`. -/
 theorem ofConv_evalAlgEquiv_comp_coalgMap {K : Type w} [Semiring K] [Algebra k K]
     [Module.Finite k K] [Module.Projective k K] (f : H →ₐ[k] K) (x : H) :
     (evalAlgEquiv k H x).ofConv ∘ₗ (coalgMap k f).toLinearMap =
@@ -287,9 +292,9 @@ private noncomputable def evalBialgHom :
     H →ₐc[k] ConvolutionDual k (ConvolutionDual k H) :=
   { evalCoalgHom k H, (evalAlgEquiv k H).toAlgHom with }
 
-/-- **A finite projective bialgebra is canonically isomorphic to its double finite dual.**
+/-- *A finite projective bialgebra is canonically isomorphic to its double finite dual.*
 
-The equivalence sends `x` to evaluation at `x`. -/
+The equivalence sends $`x` to evaluation at $`x`. -/
 noncomputable def evalBialgEquiv :
     H ≃ₐc[k] ConvolutionDual k (ConvolutionDual k H) := by
   let bH : Bialgebra k H := inferInstance

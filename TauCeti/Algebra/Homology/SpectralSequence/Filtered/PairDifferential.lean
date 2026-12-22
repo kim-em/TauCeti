@@ -7,34 +7,39 @@ module
 
 public import TauCeti.Algebra.Homology.PairSequence
 public import TauCeti.Algebra.Homology.SpectralSequence.Filtered.Indexing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first differential of a filtered complex through the connecting map of a pair
 
-For an increasing filtration `F` of a chain complex, regarded as a cochain complex `K` with
-`K^{-n} = C_n`, the first differential `d¹ : E¹_{p,q} ⟶ E¹_{p-1,q}` of the homological spectral
-sequence is the connecting map `H_{p+q}(F_p/F_{p-1}) ⟶ H_{p+q-1}(F_{p-1}/F_{p-2})` of the short
-exact sequence of quotients `F_{p-1}/F_{p-2} ⟶ F_p/F_{p-2} ⟶ F_p/F_{p-1}`
-(`CochainComplex.homologicalFiltrationSpectralSequence_first_page_d_eq`). This file factors it
-through the connecting map `H_{p+q}(K/F_{p-1}) ⟶ H_{p+q-1}(F_{p-1})` of the pair `F_{p-1} ⊆ K`, the
-short exact sequence `F_{p-1} ⟶ K ⟶ K/F_{p-1}` (`HomologicalComplex.pairSequence`): `d¹` is the map
-`F_p/F_{p-1} ⟶ K/F_{p-1}` induced by the inclusion of `F_p`, followed by that connecting map and the
-projection `F_{p-1} ⟶ F_{p-1}/F_{p-2}`
-(`CochainComplex.homologicalFiltrationSpectralSequence_first_page_d_eq_δ`).
+For an increasing filtration $`F` of a chain complex, regarded as a cochain complex $`K` with
+$`K^{-n} = C_n`, the first differential $`d^1 : E^1_{p,q} \longrightarrow E^1_{p-1,q}` of the
+homological spectral sequence is the connecting map
+$`H_{p+q}(F_p/F_{p-1}) \longrightarrow H_{p+q-1}(F_{p-1}/F_{p-2})` of the short exact sequence of
+quotients $`F_{p-1}/F_{p-2} \longrightarrow F_p/F_{p-2} \longrightarrow F_p/F_{p-1}`
+({name}`CochainComplex.homologicalFiltrationSpectralSequence_first_page_d_eq`). This file factors it
+through the connecting map $`H_{p+q}(K/F_{p-1}) \longrightarrow H_{p+q-1}(F_{p-1})` of the pair
+$`F_{p-1} \subseteq K`, the short exact sequence
+$`F_{p-1} \longrightarrow K \longrightarrow K/F_{p-1}` ({name}`HomologicalComplex.pairSequence`):
+$`d^1` is the map $`F_p/F_{p-1} \longrightarrow K/F_{p-1}` induced by the inclusion of $`F_p`,
+followed by that connecting map and the projection $`F_{p-1} \longrightarrow F_{p-1}/F_{p-2}`
+({forward}`CochainComplex.homologicalFiltrationSpectralSequence_first_page_d_eq_δ`).
 
-This is the case `X = F_{p-2}`, `Y = F_{p-1}`, `Z = F_p` of the factorization of the connecting
-map of `Y/X ⟶ Z/X ⟶ Z/Y` through that of the pair `Y ⊆ K`
-(`HomologicalComplex.δ_cokernelCompSequence_ofLE`). When `F_{p-2} = 0` and `F_p = K`, the two
-outer maps are isomorphisms, and `d¹` is the connecting map of the pair itself.
+This is the case $`X = F_{p-2}`, $`Y = F_{p-1}`, $`Z = F_p` of the factorization of the connecting
+map of $`Y/X \longrightarrow Z/X \longrightarrow Z/Y` through that of the pair $`Y \subseteq K`
+({name}`HomologicalComplex.δ_cokernelCompSequence_ofLE`). When $`F_{p-2} = 0` and $`F_p = K`, the
+two outer maps are isomorphisms, and $`d^1` is the connecting map of the pair itself.
 
 ## Main results
 
-* `CochainComplex.homologicalFiltrationSpectralSequence_first_page_d_eq_δ`: the first differential
-  of a filtered complex through the connecting map of the pair `F_{p-1} ⊆ K`.
+* {forward}`CochainComplex.homologicalFiltrationSpectralSequence_first_page_d_eq_δ`: the first
+  differential of a filtered complex through the connecting map of the pair $`F_{p-1} \subseteq K`.
 
 ## References
 
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge University Press, 2001,
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge University Press, 2001,
   §2.2.
 -/
 
@@ -50,11 +55,11 @@ variable {C : Type*} [Category* C] [Abelian C] {K : CochainComplex C ℤ}
 
 variable (F : ℤ → Subobject K) (hF : Monotone F)
 
-/-- **The first differential of a filtered complex through the connecting map of a pair.** The
-differential `d¹ : E¹_{p,q} ⟶ E¹_{p-1,q}`, from `H_{p+q}(F_p/F_{p-1})` to
-`H_{p+q-1}(F_{p-1}/F_{p-2})`, is the map `F_p/F_{p-1} ⟶ K/F_{p-1}` induced by the inclusion
-`F_p ⊆ K`, followed by the connecting map of the pair `F_{p-1} ⊆ K` and the projection
-`F_{p-1} ⟶ F_{p-1}/F_{p-2}`. -/
+/-- *The first differential of a filtered complex through the connecting map of a pair.* The
+differential $`d^1 : E^1_{p,q} \longrightarrow E^1_{p-1,q}`, from $`H_{p+q}(F_p/F_{p-1})` to
+$`H_{p+q-1}(F_{p-1}/F_{p-2})`, is the map $`F_p/F_{p-1} \longrightarrow K/F_{p-1}` induced by the
+inclusion $`F_p \subseteq K`, followed by the connecting map of the pair $`F_{p-1} \subseteq K` and
+the projection $`F_{p-1} \longrightarrow F_{p-1}/F_{p-2}`. -/
 theorem homologicalFiltrationSpectralSequence_first_page_d_eq_δ (p q : ℤ) :
     ((homologicalFiltrationSpectralSequence F hF).page 1).d (p, q) (p - 1, q) =
       (homologicalFiltrationSpectralSequenceFirstPageXIso F hF p q).hom ≫

@@ -9,31 +9,36 @@ public import Mathlib.Algebra.Homology.HomotopyCategory
 public import TauCeti.Algebra.Homology.Bifunctor.Associator
 public import TauCeti.Algebra.Homology.Bifunctor.Homotopy
 public import TauCeti.Algebra.Homology.Bifunctor.Unitor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bifunctors on homotopy categories
 
-Let `F : C₁ ⥤ C₂ ⥤ D` be a bifunctor which is additive in each variable. Mathlib's
-`CategoryTheory.Functor.map₂HomologicalComplex` sends complexes `K₁` and `K₂` to the total
-complex `mapBifunctor K₁ K₂ F c`, and `HomologicalComplex.mapBifunctorMapHomotopy₁` and
-`HomologicalComplex.mapBifunctorMapHomotopy₂` show that `mapBifunctorMap f₁ f₂ F c` only depends
-on the homotopy classes of `f₁` and `f₂`. Hence the totalized bifunctor descends to a bifunctor
+Let $`F \colon C_1 \to C_2 \to D` be a bifunctor which is additive in each variable. Mathlib's
+{name}`CategoryTheory.Functor.map₂HomologicalComplex` sends complexes $`K_1` and $`K_2` to the total
+complex $`\operatorname{mapBifunctor}(K_1, K_2, F, c)`, and
+{name}`HomologicalComplex.mapBifunctorMapHomotopy₁` and
+{name}`HomologicalComplex.mapBifunctorMapHomotopy₂` show that
+$`\operatorname{mapBifunctorMap}(f_1, f_2, F, c)` only depends on the homotopy classes of $`f_1` and
+$`f_2`. Hence the totalized bifunctor descends to a bifunctor
 
-```text
+```
 F.map₂HomotopyCategory c₁ c₂ c : K(C₁) ⥤ K(C₂) ⥤ K(D)
 ```
 
 on homotopy categories, which agrees with the totalized bifunctor on the images of complexes.
 In particular a homotopy equivalence in either variable becomes an isomorphism.
 
-If `F.obj X ≅ 𝟭 D` for an object `X` of `C₁`, then the left unitor
-`CategoryTheory.Functor.mapBifunctorLeftUnitor : mapBifunctor X[0] K F c ≅ K` on complexes
-descends to an isomorphism between the functor of the homotopy category given by `X[0]` and the
-identity functor.
+If $`F(X) \cong \mathbf{1}_D` for an object $`X` of $`C_1`, then the left unitor
+{name}`CategoryTheory.Functor.mapBifunctorLeftUnitor`, an isomorphism
+$`\operatorname{mapBifunctor}(X[0], K, F, c) \cong K` on complexes descends to an isomorphism
+between the functor of the homotopy category given by $`X[0]` and the identity functor.
 
 Similarly, an associator between two composite trifunctors induces, through Mathlib's
-`HomologicalComplex.mapBifunctorAssociator`, an isomorphism between acting by a total complex
-`mapBifunctor K₁ K₂ F₁₂ c₁₂` and acting by `K₂` and then by `K₁`.
+{name}`HomologicalComplex.mapBifunctorAssociator`, an isomorphism between acting by a total complex
+$`\operatorname{mapBifunctor}(K_1, K_2, F_{12}, c_{12})` and acting by $`K_2` and then by $`K_1`.
 
 These constructions turn a complex of bimodules into an endofunctor of the homotopy category of
 modules: this is how complexes of bimodules, such as the braid complexes of a zigzag algebra, act
@@ -41,12 +46,13 @@ on homotopy categories.
 
 ## Main definitions
 
-* `CategoryTheory.Functor.map₂HomotopyCategory`: the bifunctor on homotopy categories induced by
-  a bifunctor `F`.
-* `CategoryTheory.Functor.map₂HomotopyCategoryLeftUnitor`: the descent of the left unitor
-  `CategoryTheory.Functor.mapBifunctorLeftUnitor`, an isomorphism between
-  `(F.map₂HomotopyCategory c c c).obj X[0]` and the identity functor of `K(D)`.
-* `CategoryTheory.Functor.map₂HomotopyCategoryAssociator`: the descent of the totalized
+* {forward}`CategoryTheory.Functor.map₂HomotopyCategory`: the bifunctor on homotopy categories
+  induced by a bifunctor $`F`.
+* {forward}`CategoryTheory.Functor.map₂HomotopyCategoryLeftUnitor`: the descent of the left unitor
+  {name}`CategoryTheory.Functor.mapBifunctorLeftUnitor`, an isomorphism between the image of $`X[0]`
+  under the functor {forward}`CategoryTheory.Functor.map₂HomotopyCategory` of $`F` with complex
+  shapes $`c`, $`c`, $`c` and the identity functor of $`K(D)`.
+* {forward}`CategoryTheory.Functor.map₂HomotopyCategoryAssociator`: the descent of the totalized
   associator to homotopy categories.
 -/
 
@@ -71,9 +77,9 @@ variable {C₁ : Type u₁} {C₂ : Type u₂} {D : Type u₃}
 
 open HomologicalComplex
 
-/-- The bifunctor on homotopy categories induced by a bifunctor `F` which is additive in each
-variable. On the images of complexes `K₁` and `K₂` it is the total complex
-`mapBifunctor K₁ K₂ F c`. -/
+/-- The bifunctor on homotopy categories induced by a bifunctor {lean}`F` which is additive in each
+variable. On the images of complexes $`K_1` and $`K_2` it is the total complex
+$`\operatorname{mapBifunctor}(K_1, K_2, F, c)`. -/
 -- Expose the object assignment so that actions on images of complexes have computed types.
 @[expose]
 def map₂HomotopyCategory :
@@ -138,8 +144,8 @@ variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D]
 
 open HomologicalComplex
 
-/-- On homotopy categories, the complex `X[0]` acts as the identity functor when
-`e : F.obj X ≅ 𝟭 D`. -/
+/-- On homotopy categories, the complex $`X[0]` acts as the identity functor when
+{lean}`e : F.obj X ≅ 𝟭 D`. -/
 def map₂HomotopyCategoryLeftUnitor :
     (F.map₂HomotopyCategory c c c).obj
         ((HomotopyCategory.quotient C c).obj ((single C c 0).obj X)) ≅
@@ -205,10 +211,10 @@ variable {C₁ C₂ C₃ C₁₂ C₂₃ C₄ : Type*} [Category* C₁] [Categor
 
 open HomologicalComplex
 
-/-- On homotopy categories, acting by the total complex `mapBifunctor K₁ K₂ F₁₂ c₁₂` through `G`
-is isomorphic to acting first by `K₂` through `G₂₃` and then by `K₁` through `F`, given an
-`associator` between the two composite trifunctors. The components are the images of Mathlib's
-`HomologicalComplex.mapBifunctorAssociator`. -/
+/-- On homotopy categories, acting by the total complex {lean}`mapBifunctor K₁ K₂ F₁₂ c₁₂` through
+{lean}`G` is isomorphic to acting first by {lean}`K₂` through {lean}`G₂₃` and then by {lean}`K₁`
+through {lean}`F`, given an {name}`associator` between the two composite trifunctors. The components
+are the images of Mathlib's {name}`HomologicalComplex.mapBifunctorAssociator`. -/
 def map₂HomotopyCategoryAssociator (K₁ : HomologicalComplex C₁ c₁)
     (K₂ : HomologicalComplex C₂ c₂) :
     (G.map₂HomotopyCategory c₁₂ c₃ c₄).obj

@@ -13,41 +13,46 @@ public import TauCeti.Algebra.Homology.ModuleCat.Finrank
 public import TauCeti.Algebra.Homology.SpectralSequence.Convergence.Basic
 public import TauCeti.Algebra.Homology.SpectralSequence.LimitPage
 import TauCeti.Algebra.Homology.SpectralSequence.ModuleCat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dimension count for spectral sequences of vector spaces
 
-Let `K` be a division ring. Each page of a spectral sequence in `ModuleCat K` is the homology of the
-previous one, and the homology of a complex of vector spaces in a degree with finite-dimensional
-term has dimension at most that of the term (`HomologicalComplex.finrank_homology_le_finrank_X`),
-with equality exactly when both differentials at that degree vanish
-(`HomologicalComplex.finrank_homology_eq_finrank_X_iff`). So at a position `pq` whose object
-on the page `r` is finite-dimensional, the dimensions on the pages `r' ≥ r` decrease, and the page
-of least dimension is one from which `E` stabilises at `pq`
-(`CategoryTheory.SpectralSequence.exists_stabilisesAt_of_module_finite`). Hence the limit page has
-dimension at most that of the page `r`, with equality exactly when `E` stabilises at `pq` from the
-page `r`, that is, when every differential of every page `r' ≥ r` leaving or entering `pq`
-vanishes (`CategoryTheory.SpectralSequence.finrank_limitPage_le`,
-`CategoryTheory.SpectralSequence.finrank_limitPage_eq_iff`).
+Let $`K` be a division ring. Each page of a spectral sequence in {name}`ModuleCat` over $`K` is the
+homology of the previous one, and the homology of a complex of vector spaces in a degree with
+finite-dimensional term has dimension at most that of the term
+({name}`HomologicalComplex.finrank_homology_le_finrank_X`), with equality exactly when both
+differentials at that degree vanish ({name}`HomologicalComplex.finrank_homology_eq_finrank_X_iff`).
+So at a position $`pq` whose object on the page $`r` is finite-dimensional, the dimensions on the
+pages $`r' \ge r` decrease, and the page of least dimension is one from which $`E` stabilises at
+$`pq` ({forward}`CategoryTheory.SpectralSequence.exists_stabilisesAt_of_module_finite`). Hence the
+limit page has dimension at most that of the page $`r`, with equality exactly when $`E` stabilises
+at $`pq` from the page $`r`, that is, when every differential of every page $`r' \ge r` leaving or
+entering $`pq` vanishes ({forward}`CategoryTheory.SpectralSequence.finrank_limitPage_le`,
+{forward}`CategoryTheory.SpectralSequence.finrank_limitPage_eq_iff`).
 
-Consider a spectral sequence converging in degree `n` for a bidegree assignment `A`, with every
-`E_r^{pq}` of total degree `A.deg pq = n` finite-dimensional and zero outside a finite set `t`.
-The graded pieces of `H^n` are then those of the limit page, so the dimension of a finitely
-filtered vector space (`CategoryTheory.FilteredObject.finite_and_finrank_eq_sum_finrank_gr`)
-gives the dimension count `dim H^n = Σ_{pq ∈ t} dim E_∞^{pq} ≤ Σ_{pq ∈ t} dim E_r^{pq}`
-(`CategoryTheory.SpectralSequence.Convergence.finrank_abutment_eq_sum_finrank_gr`,
-`CategoryTheory.SpectralSequence.Convergence.finrank_gr_eq_finrank_limitPage`,
-`CategoryTheory.SpectralSequence.Convergence.finrank_abutment_le_sum`), with equality exactly when
-every differential of every page `r' ≥ r` leaving or entering a position of total degree `n`
-vanishes (`CategoryTheory.SpectralSequence.Convergence.finrank_abutment_eq_sum_iff`). For a
-cohomological spectral sequence (`TauCeti.BidegreeAssignment.cohomological`) the positions of total
-degree `n` are the `(p, n - p)`, and this is
-`dim H^n = Σ_p dim E_∞^{p,n-p} ≤ Σ_p dim E_r^{p,n-p}`.
+Consider a spectral sequence converging in degree $`n` for a bidegree assignment $`A`, with every
+$`E_r^{pq}` of total degree {name}`TauCeti.BidegreeAssignment.deg` of $`A` at $`pq` equal to $`n`
+finite-dimensional and zero outside a finite set $`t`. The graded pieces of $`H^n` are then those of
+the limit page, so the dimension of a finitely filtered vector space
+({name}`CategoryTheory.FilteredObject.finite_and_finrank_eq_sum_finrank_gr`) gives the dimension
+count $`\dim H^n = \Sigma_{pq \in t} \dim E_{\infty}^{pq} \le \Sigma_{pq \in t} \dim E_r^{pq}`
+({forward}`CategoryTheory.SpectralSequence.Convergence.finrank_abutment_eq_sum_finrank_gr`,
+{forward}`CategoryTheory.SpectralSequence.Convergence.finrank_gr_eq_finrank_limitPage`,
+{forward}`CategoryTheory.SpectralSequence.Convergence.finrank_abutment_le_sum`), with equality
+exactly when every differential of every page $`r' \ge r` leaving or entering a position of total
+degree $`n` vanishes
+({forward}`CategoryTheory.SpectralSequence.Convergence.finrank_abutment_eq_sum_iff`). For a
+cohomological spectral sequence ({name}`TauCeti.BidegreeAssignment.cohomological`) the positions of
+total degree $`n` are the $`(p, n - p)`, and this is
+$`\dim H^n = \Sigma_p \dim E_{\infty}^{p,n-p} \le \Sigma_p \dim E_r^{p,n-p}`.
 
 ## References
 
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge University Press, 1994, §5.2.
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge University Press, 2001,
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge University Press, 1994, §5.2.
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge University Press, 2001,
   Chapter 2.
 -/
 
@@ -93,8 +98,8 @@ lemma finrank_page_X_le_of_le {r : ℤ} (hr : r₀ ≤ r) (pq : κ)
     have := E.finite_page_X_of_le hr ‹_› t hrt
     exact (E.finrank_page_X_add_one_le (hr.trans hrt) pq).trans ih
 
-/-- If from the page `s` on the dimension at `pq` does not change, `E` stabilises at `pq` from the
-page `s`. -/
+/-- If from the page {lean}`s` on the dimension at {lean}`pq` does not change, {lean}`E` stabilises
+at {lean}`pq` from the page {lean}`s`. -/
 private lemma stabilisesAt_of_forall_finrank_eq {s : ℤ} (hs : r₀ ≤ s) (pq : κ)
     [Module.Finite K ((E.page s hs).X pq)]
     (h : ∀ t (hst : s ≤ t), finrank K ((E.page t (hs.trans hst)).X pq) =
@@ -105,9 +110,9 @@ private lemma stabilisesAt_of_forall_finrank_eq {s : ℤ} (hs : r₀ ≤ s) (pq 
   have h' := (h (t + 1) (by lia)).trans (h t hst).symm
   exact ((E.finrank_page_X_add_one_eq_iff (hs.trans hst) pq).1 h').symm
 
-/-- **Finite-dimensional positions stabilise.** If the object at `pq` of the page `r` is
-finite-dimensional, there is a page `s ≥ r` of least dimension at `pq` among the pages `t ≥ r`, and
-`E` stabilises at `pq` from the page `s`. -/
+/-- *Finite-dimensional positions stabilise.* If the object at {lean}`pq` of the page {lean}`r` is
+finite-dimensional, there is a page $`s \ge r` of least dimension at {lean}`pq` among the pages
+$`t \ge r`, and {lean}`E` stabilises at {lean}`pq` from the page $`s`. -/
 theorem exists_stabilisesAt_of_module_finite {r : ℤ} (hr : r₀ ≤ r) (pq : κ)
     [Module.Finite K ((E.page r hr).X pq)] :
     ∃ s, ∃ hrs : r ≤ s, E.StabilisesAt pq s (hr.trans hrs) ∧
@@ -122,7 +127,7 @@ theorem exists_stabilisesAt_of_module_finite {r : ℤ} (hr : r₀ ≤ r) (pq : �
   refine ⟨s, hrs, E.stabilisesAt_of_forall_finrank_eq _ pq fun t hst ↦ ?_, hmin⟩
   exact le_antisymm (E.finrank_page_X_le_of_le _ pq t hst) (hmin t (hrs.trans hst))
 
-/-- The limit page at a position whose object on the page `r` is finite-dimensional is
+/-- The limit page at a position whose object on the page {lean}`r` is finite-dimensional is
 finite-dimensional. -/
 theorem finite_limitPage {r : ℤ} (hr : r₀ ≤ r) (pq : κ) [Module.Finite K ((E.page r hr).X pq)] :
     Module.Finite K (E.limitPage pq) := by
@@ -130,17 +135,18 @@ theorem finite_limitPage {r : ℤ} (hr : r₀ ≤ r) (pq : κ) [Module.Finite K 
   have := E.finite_page_X_of_le hr ‹_› s hrs
   exact Module.Finite.equiv (E.limitPageIsoPageX pq s _ hstab).toLinearEquiv.symm
 
-/-- **The limit page is no larger than any page.** At a position whose object on the page `r` is
-finite-dimensional, the limit page has dimension at most that of the page `r`. -/
+/-- *The limit page is no larger than any page.* At a position whose object on the page {lean}`r` is
+finite-dimensional, the limit page has dimension at most that of the page {lean}`r`. -/
 theorem finrank_limitPage_le {r : ℤ} (hr : r₀ ≤ r) (pq : κ) [Module.Finite K ((E.page r hr).X pq)] :
     finrank K (E.limitPage pq) ≤ finrank K ((E.page r hr).X pq) := by
   obtain ⟨s, hrs, hstab, -⟩ := E.exists_stabilisesAt_of_module_finite hr pq
   rw [(E.limitPageIsoPageX pq s _ hstab).toLinearEquiv.finrank_eq]
   exact E.finrank_page_X_le_of_le hr pq s hrs
 
-/-- At a position whose object on the page `r` is finite-dimensional, the limit page has the
-dimension of the page `r` exactly when `E` stabilises at the position from the page `r`, that is,
-when every differential of every page `r' ≥ r` leaving or entering it vanishes. -/
+/-- At a position whose object on the page {lean}`r` is finite-dimensional, the limit page has the
+dimension of the page {lean}`r` exactly when {lean}`E` stabilises at the position from the page
+{lean}`r`, that is, when every differential of every page $`r' \ge r` leaving or entering it
+vanishes. -/
 theorem finrank_limitPage_eq_iff {r : ℤ} (hr : r₀ ≤ r) (pq : κ)
     [Module.Finite K ((E.page r hr).X pq)] :
     finrank K (E.limitPage pq) = finrank K ((E.page r hr).X pq) ↔ E.StabilisesAt pq r hr := by
@@ -161,16 +167,16 @@ variable {κ : Type*} {c : ℤ → ComplexShape κ} {r₀ : ℤ}
 
 include V hn
 
-/-- The comparison of `gr^{A.fil pq} H^n` with the limit page at a position `pq` of total degree
-`n`. -/
+/-- The comparison of $`\operatorname{gr}^{\operatorname{fil}_A(pq)} H^n` with the limit page at a
+position {lean}`pq` of total degree {lean}`n`. -/
 private noncomputable def grIsoLimitPage {pq : κ} (hpq : A.deg pq = n) :
     (FilteredObject.gr (C := ModuleCat.{v} K) (A.fil pq)).obj (H n) ≅ E.limitPage pq :=
   (FilteredObject.gr (C := ModuleCat.{v} K) (A.fil pq)).mapIso (eqToIso (congrArg H hpq.symm)) ≪≫
     (V.comparison pq (show A.deg pq ∈ I from hpq ▸ hn)).symm
 
-/-- **The graded pieces of the abutment are the limit page.** For a spectral sequence of vector
-spaces converging in degree `n`, at a position `pq` of total degree `n` the graded piece
-`gr^{A.fil pq} H^n` has the dimension of `E_∞^{pq}`. -/
+/-- *The graded pieces of the abutment are the limit page.* For a spectral sequence of vector spaces
+converging in degree {lean}`n`, at a position {lean}`pq` of total degree {lean}`n` the graded piece
+$`\operatorname{gr}^{\operatorname{fil}_A(pq)} H^n` has the dimension of $`E_{\infty}^{pq}`. -/
 theorem finrank_gr_eq_finrank_limitPage {pq : κ} (hpq : A.deg pq = n) :
     finrank K ((FilteredObject.gr (C := ModuleCat.{v} K) (A.fil pq)).obj (H n)) =
       finrank K (E.limitPage pq) :=
@@ -183,14 +189,15 @@ variable {r : ℤ} (hr : r₀ ≤ r) (t : Finset κ) (ht : ∀ pq ∈ t, A.deg p
 include hfin hzero
 
 omit V hn in
-/-- Every `E_r^{pq}` of total degree `n` is finite-dimensional. -/
+/-- Every $`E_r^{pq}` of total degree {lean}`n` is finite-dimensional. -/
 private lemma finite_page {pq : κ} (hpq : A.deg pq = n) :
     Module.Finite K ((E.page r hr).X pq) := by
   by_cases hpt : pq ∈ t
   · exact hfin pq hpt
   · exact ModuleCat.finite_of_isZero (hzero pq hpq hpt)
 
-/-- The graded pieces `gr^{A.fil pq} H^n` with `A.deg pq = n` are finite-dimensional. -/
+/-- The graded pieces $`\operatorname{gr}^{\operatorname{fil}_A(pq)} H^n` with {lean}`A.deg pq = n`
+are finite-dimensional. -/
 private lemma finite_gr {pq : κ} (hpq : A.deg pq = n) :
     Module.Finite K ((FilteredObject.gr (C := ModuleCat.{v} K) (A.fil pq)).obj (H n)) := by
   have := finite_page hr t hfin hzero hpq
@@ -198,7 +205,8 @@ private lemma finite_gr {pq : κ} (hpq : A.deg pq = n) :
   exact Module.Finite.equiv (V.grIsoLimitPage hn hpq).toLinearEquiv.symm
 
 omit hfin in
-/-- The graded pieces `gr^p H^n` with `p` not the filtration degree of a position of `t` vanish. -/
+/-- The graded pieces $`gr^p H^n` with {lean}`p` not the filtration degree of a position of
+{lean}`t` vanish. -/
 private lemma isZero_gr_of_notMem (p : ℤ) (hp : p ∉ t.image A.fil) :
     IsZero ((FilteredObject.gr (C := ModuleCat.{v} K) p).obj (H n)) := by
   by_cases h : ∃ pq, A.fil pq = p ∧ A.deg pq = n
@@ -210,7 +218,8 @@ private lemma isZero_gr_of_notMem (p : ℤ) (hp : p ∉ t.image A.fil) :
 
 include ht
 
-/-- The abutment `H^n` is finite-dimensional, of dimension `Σ_{pq ∈ t} dim gr^{A.fil pq} H^n`. -/
+/-- The abutment $`H^n` is finite-dimensional, of dimension
+$`\Sigma_{pq \in t} \dim \operatorname{gr}^{\operatorname{fil}_A(pq)} H^n`. -/
 private lemma finite_and_finrank_abutment :
     Module.Finite K (H n).X ∧
       finrank K (H n).X =
@@ -226,23 +235,26 @@ private lemma finite_and_finrank_abutment :
     (V.isZero_gr_of_notMem hn hr t hzero) hfin' (V.isExhaustive n hn) (V.isSeparated n hn)
   exact ⟨hfinH, hrank.trans (Finset.sum_image hinj)⟩
 
-/-- **Dimension of the abutment.** For a spectral sequence of vector spaces converging in degree
-`n`, with every `E_r^{pq}` of total degree `n` finite-dimensional and zero for `pq ∉ t`, the
-abutment `H^n` is finite-dimensional. -/
+/-- *Dimension of the abutment.* For a spectral sequence of vector spaces converging in degree
+{lean}`n`, with every $`E_r^{pq}` of total degree {lean}`n` finite-dimensional and zero for
+$`pq \notin t`, the abutment $`H^n` is finite-dimensional. -/
 theorem finite_abutment : Module.Finite K (H n).X :=
   (V.finite_and_finrank_abutment hn hr t ht hfin hzero).1
 
-/-- **Dimension count, the limit page.** For a spectral sequence of vector spaces converging in
-degree `n`, with every `E_r^{pq}` of total degree `n` finite-dimensional and zero for `pq ∉ t`,
-`dim H^n = Σ_{pq ∈ t} dim gr^{A.fil pq} H^n`, and `dim gr^{A.fil pq} H^n = dim E_∞^{pq}`
-(`finrank_gr_eq_finrank_limitPage`). -/
+/-- *Dimension count, the limit page.* For a spectral sequence of vector spaces converging in degree
+{lean}`n`, with every $`E_r^{pq}` of total degree {lean}`n` finite-dimensional and zero for
+$`pq \notin t`,
+$`\dim H^n = \Sigma_{pq \in t} \dim \operatorname{gr}^{\operatorname{fil}_A(pq)} H^n`, and
+$`\dim \operatorname{gr}^{\operatorname{fil}_A(pq)} H^n = \dim E_{\infty}^{pq}`
+({name}`finrank_gr_eq_finrank_limitPage`). -/
 theorem finrank_abutment_eq_sum_finrank_gr :
     finrank K (H n).X =
       ∑ pq ∈ t, finrank K ((FilteredObject.gr (C := ModuleCat.{v} K) (A.fil pq)).obj (H n)) :=
   (V.finite_and_finrank_abutment hn hr t ht hfin hzero).2
 
 omit ht in
-/-- `dim gr^{A.fil pq} H^n ≤ dim E_r^{pq}` at a position `pq` of total degree `n`. -/
+/-- $`\dim \operatorname{gr}^{\operatorname{fil}_A(pq)} H^n \le \dim E_r^{pq}` at a position
+{lean}`pq` of total degree {lean}`n`. -/
 private lemma finrank_gr_le {pq : κ} (hpq : A.deg pq = n) :
     finrank K ((FilteredObject.gr (C := ModuleCat.{v} K) (A.fil pq)).obj (H n)) ≤
       finrank K ((E.page r hr).X pq) := by
@@ -250,19 +262,19 @@ private lemma finrank_gr_le {pq : κ} (hpq : A.deg pq = n) :
   rw [V.finrank_gr_eq_finrank_limitPage hn hpq]
   exact E.finrank_limitPage_le hr pq
 
-/-- **Dimension count, the inequality.** For a spectral sequence of vector spaces converging in
-degree `n`, with every `E_r^{pq}` of total degree `n` finite-dimensional and zero for `pq ∉ t`,
-`dim H^n ≤ Σ_{pq ∈ t} dim E_r^{pq}`. -/
+/-- *Dimension count, the inequality.* For a spectral sequence of vector spaces converging in degree
+{lean}`n`, with every $`E_r^{pq}` of total degree {lean}`n` finite-dimensional and zero for
+$`pq \notin t`, $`\dim H^n \le \Sigma_{pq \in t} \dim E_r^{pq}`. -/
 theorem finrank_abutment_le_sum :
     finrank K (H n).X ≤ ∑ pq ∈ t, finrank K ((E.page r hr).X pq) := by
   rw [V.finrank_abutment_eq_sum_finrank_gr hn hr t ht hfin hzero]
   exact Finset.sum_le_sum fun pq hpt ↦ V.finrank_gr_le hn hr t hfin hzero (ht pq hpt)
 
-/-- **Dimension count, the equality case.** For a spectral sequence of vector spaces converging in
-degree `n`, with every `E_r^{pq}` of total degree `n` finite-dimensional and zero for `pq ∉ t`,
-`dim H^n = Σ_{pq ∈ t} dim E_r^{pq}` exactly when `E` stabilises from the page `r` at every
-position of total degree `n`, that is, when every differential of every page `r' ≥ r` leaving or
-entering a position of total degree `n` vanishes. -/
+/-- *Dimension count, the equality case.* For a spectral sequence of vector spaces converging in
+degree {lean}`n`, with every $`E_r^{pq}` of total degree {lean}`n` finite-dimensional and zero for
+$`pq \notin t`, $`\dim H^n = \Sigma_{pq \in t} \dim E_r^{pq}` exactly when {lean}`E` stabilises from
+the page {lean}`r` at every position of total degree {lean}`n`, that is, when every differential of
+every page $`r' \ge r` leaving or entering a position of total degree {lean}`n` vanishes. -/
 theorem finrank_abutment_eq_sum_iff :
     finrank K (H n).X = ∑ pq ∈ t, finrank K ((E.page r hr).X pq) ↔
       ∀ pq, A.deg pq = n → E.StabilisesAt pq r hr := by

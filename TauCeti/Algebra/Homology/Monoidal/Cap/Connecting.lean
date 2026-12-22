@@ -9,41 +9,48 @@ public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 public import Mathlib.Algebra.Homology.HomologySequence
 public import Mathlib.CategoryTheory.Abelian.Refinements
 public import TauCeti.Algebra.Homology.Monoidal.Cap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cap products and connecting morphisms
 
-Let `0 ⟶ E₁ ⟶ E₂ ⟶ E₃ ⟶ 0` and `0 ⟶ B₁' ⟶ B₂' ⟶ B₃' ⟶ 0` be short exact sequences of chain
-complexes in a `k`-linear abelian monoidal category, and suppose that each `Eᵢ` caps cochains to
-`Bᵢ'` along a diagonal `Dᵢ` and an action `aᵢ` (`TauCeti.ChainComplex.cap`), compatibly with the
-maps of the two sequences: `E₂` and `E₃` cap cochains on the same complex `A`, and `E₁` caps
-cochains on a complex `A₁` mapping to `A` by `f`. This is the situation of the cap product with an
-absolute cohomology class on the long exact sequence of a pair of spaces `(X, A)`: there
-`Eᵢ` and `Bᵢ'` are the chains of `A`, of `X` and of the pair, and `f` is the inclusion of the
-chains of `A` into those of `X`.
+Let $`0 \longrightarrow E_1 \longrightarrow E_2 \longrightarrow E_3 \longrightarrow 0` and
+$`0 \longrightarrow B_1' \longrightarrow B_2' \longrightarrow B_3' \longrightarrow 0` be short exact
+sequences of chain complexes in a $`k`-linear abelian monoidal category, and suppose that each
+$`E_i` caps cochains to $`B_i'` along a diagonal $`D_i` and an action $`a_i`
+({name}`TauCeti.ChainComplex.cap`), compatibly with the maps of the two sequences: $`E_2` and $`E_3`
+cap cochains on the same complex $`A`, and $`E_1` caps cochains on a complex $`A_1` mapping to $`A`
+by $`f`. This is the situation of the cap product with an absolute cohomology class on the long
+exact sequence of a pair of spaces $`(X, A)`: there $`E_i` and $`B_i'` are the chains of $`A`, of
+$`X` and of the pair, and $`f` is the inclusion of the chains of $`A` into those of $`X`.
 
-Then capping with a class `α` of degree `p` commutes with the two connecting morphisms up to the
-sign `(-1)^p` (`TauCeti.ChainComplex.cap_comp_δ`):
+Then capping with a class $`\alpha` of degree $`p` commutes with the two connecting morphisms up to
+the sign $`(-1)^p` ({forward}`TauCeti.ChainComplex.cap_comp_δ`):
 
-`δ'(x ⌢ α) = (-1)^p δx ⌢ f^*α`.
+$`\delta'(x \frown \alpha) = (-1)^p \delta x \frown f^*\alpha`.
 
-On chains: if a cycle `x` of `E₃` lifts to a chain `y` of `E₂` with `∂y` coming from the chain
-`z` of `E₁`, so that `δ[x] = [z]`, then `y ⌢ φ` lifts `x ⌢ φ`, and by the boundary formula for a
-cocycle `φ`, `∂(y ⌢ φ) = (-1)^p ∂y ⌢ φ`, which comes from `(-1)^p z ⌢ f^*φ`. In a general abelian
-category the lift `y` exists only after a refinement of the cycles, which does not affect the
-argument.
+On chains: if a cycle $`x` of $`E_3` lifts to a chain $`y` of $`E_2` with $`\partial y` coming from
+the chain $`z` of $`E_1`, so that $`\delta[x] = [z]`, then $`y \frown \varphi` lifts
+$`x \frown \varphi`, and by the boundary formula for a cocycle $`\varphi`,
+$`\partial(y \frown \varphi) = (-1)^p \partial y \frown \varphi`, which comes from
+$`(-1)^p z \frown f^*\varphi`. In a general abelian category the lift $`y` exists only after a
+refinement of the cycles, which does not affect the argument.
 
-For singular chains this is `TopPair.absoluteSingularCap_comp_singularHomologyδ`: the connecting
-morphism of a pair `(X, A)` sends `x ⌢ α` to `(-1)^p ∂x ⌢ α|_A`.
+For singular chains this is
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.Cap.AbsoluteRelative")}`TauCeti.TopPair.absoluteSingularCap_comp_singularHomologyδ`:
+the connecting morphism of a pair $`(X, A)` sends $`x \frown \alpha` to
+$`(-1)^p \partial x \frown \alpha|_A`.
 
 ## Main results
 
-* `TauCeti.ChainComplex.cap_comp_δ`: the cap product commutes with connecting morphisms up to the
-  sign `(-1)^p`.
+* {forward}`TauCeti.ChainComplex.cap_comp_δ`: the cap product commutes with connecting morphisms up
+  to the sign $`(-1)^p`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3, the cap product, its boundary formula, and its compatibility with the long exact
   sequences of pairs used for Lefschetz duality.
 -/
@@ -72,10 +79,10 @@ variable {C : Type*} [Category* C] [Abelian C] [MonoidalCategory C] [MonoidalPre
   (ha₂ : a₂ ≫ S'.g = ((tensorLeft M).mapHomologicalComplex _).map g₂ ≫ a₃)
 
 include hD₁ ha₁ hD₂ ha₂ in
-/-- The connecting morphism of `S'` on a capped cycle, on generalized elements: if the chain `x₂`
-of `E₂` lifts the cycle `c₃` of `E₃` and the boundary of `x₂` comes from the cycle `c₁` of `E₁`,
-then the connecting morphism sends the class of `c₃ ⌢ φ` to `(-1)^p` times the class of
-`c₁ ⌢ f^*φ`. -/
+/-- The connecting morphism of {lean}`S'` on a capped cycle, on generalized elements: if the chain
+{lean}`x₂` of $`E_2` lifts the cycle {lean}`c₃` of $`E_3` and the boundary of {lean}`x₂` comes from
+the cycle {lean}`c₁` of $`E_1`, then the connecting morphism sends the class of
+$`c_3 \frown \varphi` to $`(-1)^p` times the class of $`c_1 \frown f^*\varphi`. -/
 private lemma capCycles_homologyπ_δ (p q n : ℕ) (h : p + q = n)
     (φ : (A.linearYonedaObj k M).cycles p) {Z : C} (c₃ : Z ⟶ S.X₃.cycles (n + 1))
     (x₂ : Z ⟶ S.X₂.X (n + 1)) (c₁ : Z ⟶ S.X₁.cycles n)
@@ -113,15 +120,17 @@ private lemma capCycles_homologyπ_δ (p q n : ℕ) (h : p + q = n)
     erw [iCycles_cyclesMap_linearYonedaFunctor_map_apply]
 
 include hD₁ ha₁ hD₂ ha₂ in
-/-- **The cap product commutes with connecting morphisms**, up to the sign `(-1)^p`. Let
-`S : E₁ ⟶ E₂ ⟶ E₃` and `S' : B₁' ⟶ B₂' ⟶ B₃'` be short exact sequences of chain complexes, let
-`Dᵢ` and `aᵢ` be diagonals and actions capping cochains on `E₁` to `B₁'`, on `E₂` to `B₂'` and on
-`E₃` to `B₃'`, where `E₂` and `E₃` cap cochains of `A` and `E₁` caps cochains of `A₁`, and suppose
-that the maps of the two sequences, together with chain maps `f : A₁ ⟶ A`, `g₁ : B₁ ⟶ B₂` and
-`g₂ : B₂ ⟶ B₃`, are compatible with the diagonals and actions. Then for a class `α` of degree `p`,
-capping a class of `E₃` of degree `n'` with `α` and applying the connecting morphism of `S'` is
-`(-1)^p` times applying the connecting morphism of `S` and capping with `f^*α`, where
-`p + q = n`, `q + 1 = q'` and `n + 1 = n'`. -/
+/-- *The cap product commutes with connecting morphisms*, up to the sign $`(-1)^p`. Let
+$`S : E_1 \longrightarrow E_2 \longrightarrow E_3` and
+$`S' : B_1' \longrightarrow B_2' \longrightarrow B_3'` be short exact sequences of chain complexes,
+let $`D_i` and $`a_i` be diagonals and actions capping cochains on $`E_1` to $`B_1'`, on $`E_2` to
+$`B_2'` and on $`E_3` to $`B_3'`, where $`E_2` and $`E_3` cap cochains of {lean}`A` and $`E_1` caps
+cochains of {lean}`A₁`, and suppose that the maps of the two sequences, together with chain maps
+$`f : A_1 \longrightarrow A`, $`g_1 : B_1 \longrightarrow B_2` and $`g_2 : B_2 \longrightarrow B_3`,
+are compatible with the diagonals and actions. Then for a class {lean}`α` of degree {lean}`p`,
+capping a class of $`E_3` of degree {lean}`n'` with {lean}`α` and applying the connecting morphism
+of {lean}`S'` is $`(-1)^p` times applying the connecting morphism of {lean}`S` and capping with
+$`f^*\alpha`, where $`p + q = n`, $`q + 1 = q'` and $`n + 1 = n'`. -/
 theorem cap_comp_δ (p q n q' n' : ℕ) (h : p + q = n) (h' : p + q' = n')
     (α : (A.linearYonedaObj k M).homology p) (hq : q + 1 = q' := by lia)
     (hn : n + 1 = n' := by lia) :

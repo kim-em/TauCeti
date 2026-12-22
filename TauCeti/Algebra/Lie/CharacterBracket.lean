@@ -11,16 +11,18 @@ public import Mathlib.Algebra.Module.NatInt
 
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Bracket characters of logarithmic fields
 
 The character of a bracket is obtained by evaluating each input character on the other
 field's tangent direction. This is the logarithmic bracket in Mandel,
-*Scattering diagrams, theta functions, and refined tropical curve counts*, Example 2.1(i).
+_Scattering diagrams, theta functions, and refined tropical curve counts_, Example 2.1(i).
 For integral characters it gives the contracted normal of a bracket of directed walls.
 
-Adapted from `Mei/Geometry/ScatteringDiagram/WallSpace/Basic.lean` at commit
-`7f1e4c7714fb020473694755ad8748c8f15d0e7f` (Apache 2.0).
+Adapted from Mei/Geometry/ScatteringDiagram/WallSpace/Basic.lean at commit
+7f1e4c7714fb020473694755ad8748c8f15d0e7f (Apache 2.0).
 -/
 
 public section
@@ -56,7 +58,8 @@ theorem bracketCharacter_zsmul {R Γ : Type*} [CommRing R] [AddCommGroup Γ]
     simpa [zsmul_eq_mul] using (χ.comp ρ).map_zsmul k d
   simp [bracketCharacter_def, scale]
 
-/-- Rescaling the two input characters by `a` and `b` rescales the bracket character by `a * b`. -/
+/-- Rescaling the two input characters by {lean}`a` and {lean}`b` rescales the bracket character by
+$`a \cdot b`. -/
 theorem bracketCharacter_smul_smul {R : Type*} [CommRing R] (ρ : Γ →+ Λ) (n n' : Γ)
     (m m' : Λ →+ R) (a b : R) :
     bracketCharacter ρ n n' (a • m) (b • m') = (a * b) • bracketCharacter ρ n n' m m' := by
@@ -72,7 +75,7 @@ theorem inf_ker_le_ker_bracketCharacter {R Λ : Type*} [CommRing R] [AddCommGrou
   obtain ⟨hm, hm'⟩ := AddSubgroup.mem_inf.mp hv
   simp [AddMonoidHom.mem_ker, AddMonoidHom.mem_ker.mp hm, AddMonoidHom.mem_ker.mp hm']
 
-/-- The bracket character with both directions equal to `n` vanishes at `ρ n`. -/
+/-- The bracket character with both directions equal to {lean}`n` vanishes at {lean}`ρ n`. -/
 @[simp↓]
 theorem bracketCharacter_apply_same {R : Type*} [CommRing R] (ρ : Γ →+ Λ) (n : Γ)
     (m m' : Λ →+ R) : bracketCharacter ρ n n m m' (ρ n) = 0 := by

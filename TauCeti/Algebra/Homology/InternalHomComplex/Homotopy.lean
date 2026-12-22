@@ -9,35 +9,45 @@ public import Mathlib.Algebra.Homology.Additive
 public import Mathlib.Algebra.Homology.HomotopyCategory
 public import TauCeti.Algebra.Homology.HomotopyCategory.HomComplex.Tensor
 public import TauCeti.Algebra.Homology.InternalHomComplex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy invariance of the internal Hom complex
 
-Let `C` be a closed monoidal preadditive category with countable products. Pre- and
-postcomposition by homotopic maps of cochain complexes induce homotopic maps of internal Hom
-complexes `CochainComplex.internalHomComplex K L`. Under the identification of morphisms
-`T ⟶ 𝓗om^n(K, L)` with degree `n` cochains `K ⊗ T ⟶ L`, a homotopy `h` from `g` to `g'` in the
-target acts by `z ↦ z ∘ h`, and a homotopy `h` from `f` to `f'` in the source acts by
-`z ↦ (-1)ⁿ (h ⊗ T) ∘ z`, exactly as for Hom complexes of abelian groups.
+Let $`C` be a closed monoidal preadditive category with countable products. Pre- and postcomposition
+by homotopic maps of cochain complexes induce homotopic maps of internal Hom complexes
+{name}`CochainComplex.internalHomComplex` applied to $`K` and $`L`. Under the identification of
+morphisms $`T \longrightarrow \mathcal{H}om^n(K, L)` with degree $`n` cochains
+$`K \otimes T \longrightarrow L`, a homotopy $`h` from $`g` to $`g'` in the target acts by
+$`z \mapsto z \circ h`, and a homotopy $`h` from $`f` to $`f'` in the source acts by
+$`z \mapsto (-1)^n (h \otimes T) \circ z`, exactly as for Hom complexes of abelian groups.
 
 Hence the internal Hom complex descends to a bifunctor
-`TauCeti.internalHomComplexHomotopyFunctor C : K(C)ᵒᵖ ⥤ K(C) ⥤ K(C)` on homotopy categories,
+{forward}`TauCeti.internalHomComplexHomotopyFunctor`, applied to $`C` a functor
+$`K(C)^{\mathrm{op}} \longrightarrow (K(C) \longrightarrow K(C))` on homotopy categories,
 contravariant in the source and covariant in the target. Composed with K-injective replacements,
 this bifunctor defines the derived internal Hom.
 
 ## Main definitions
 
-* `TauCeti.internalHomComplexPrecompHomotopy` and `TauCeti.internalHomComplexPostcompHomotopy`:
-  the homotopies induced by a homotopy in the source or in the target.
-* `TauCeti.internalHomComplexHomotopyFunctor`: the internal Hom complex on homotopy categories.
+* {forward}`TauCeti.internalHomComplexPrecompHomotopy` and
+  {forward}`TauCeti.internalHomComplexPostcompHomotopy`: the homotopies induced by a homotopy in the
+  source or in the target.
+* {forward}`TauCeti.internalHomComplexHomotopyFunctor`: the internal Hom complex on homotopy
+  categories.
 
 ## References
 
 * [Stacks Project, Section 20.41 (0A8K)](https://stacks.math.columbia.edu/tag/0A8K): the Hom
-  complex of complexes of `𝒪_X`-modules.
+  complex of complexes of $`\mathcal{O}_X`-modules.
 * The construction of the homotopies and of the bifunctor on homotopy categories follows
-  `TauCeti.linearHomComplexPrecompHomotopy`, `TauCeti.linearHomComplexPostcompHomotopy` and
-  `TauCeti.linearHomComplexHomotopyFunctor` for the `R`-linear Hom complex.
+  {name (scope := "TauCeti.Algebra.Homology.LinearHomComplex.Homotopy")}`TauCeti.linearHomComplexPrecompHomotopy`,
+  {name (scope := "TauCeti.Algebra.Homology.LinearHomComplex.Homotopy")}`TauCeti.linearHomComplexPostcompHomotopy`
+  and
+  {name (scope := "TauCeti.Algebra.Homology.LinearHomComplex.Homotopy")}`TauCeti.linearHomComplexHomotopyFunctor`
+  for the $`R`-linear Hom complex.
 -/
 
 public section
@@ -55,9 +65,10 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [MonoidalCategory C]
 
 variable {K₁ K₂ L₁ L₂ : CochainComplex C ℤ}
 
-/-- The degree `0` component of the differential of a degree `-1` cochain `H` between internal
-Hom complexes, transported to cochains: on `φ : T ⟶ 𝓗om^p(K₁, L₁)` it is the differential of
-`φ ≫ H` plus `H` applied to the differential of `φ`. -/
+/-- The degree $`0` component of the differential of a degree $`-1` cochain {lean}`H` between
+internal Hom complexes, transported to cochains: on
+$`\varphi : T \longrightarrow \mathcal{H}om^p(K_1, L_1)` it is the differential of $`\varphi \gg H`
+plus {lean}`H` applied to the differential of {lean}`φ`. -/
 private lemma internalHomComplexHomEquiv_comp_δ_v
     (H : Cochain (internalHomComplex K₁ L₁) (internalHomComplex K₂ L₂) (-1)) {T : C} (p : ℤ)
     (φ : T ⟶ (internalHomComplex K₁ L₁).X p) :
@@ -71,8 +82,8 @@ private lemma internalHomComplexHomEquiv_comp_δ_v
 
 section Postcomp
 
-/-- The components `z ↦ z ∘ h` of the homotopy induced by a degree `-1` cochain `h` in the
-target. -/
+/-- The components $`z \mapsto z \circ h` of the homotopy induced by a degree $`-1` cochain
+{lean}`h` in the target. -/
 private def postcompHomotopyHom (K : CochainComplex C ℤ) (h : Cochain L₁ L₂ (-1)) (p q : ℤ)
     (hpq : p + -1 = q) :
     (internalHomComplex K L₁).X p ⟶ (internalHomComplex K L₂).X q :=
@@ -88,8 +99,8 @@ private lemma internalHomComplexHomEquiv_comp_postcompHomotopyHom (K : CochainCo
     ← Cochain.comp_assoc_of_first_is_zero_cochain, ← internalHomComplexHomEquiv_comp,
     Category.comp_id]
 
-/-- A homotopy between `g` and `g'` induces a homotopy between postcomposition by `g` and
-postcomposition by `g'` on internal Hom complexes. -/
+/-- A homotopy between {lean}`g` and {lean}`g'` induces a homotopy between postcomposition by
+{lean}`g` and postcomposition by {lean}`g'` on internal Hom complexes. -/
 def internalHomComplexPostcompHomotopy (K : CochainComplex C ℤ) {g g' : L₁ ⟶ L₂}
     (h : Homotopy g g') :
     Homotopy (internalHomComplexPostcomp K g) (internalHomComplexPostcomp K g') :=
@@ -111,8 +122,8 @@ end Postcomp
 
 section Precomp
 
-/-- The components `z ↦ (-1)ᵖ (h ⊗ T) ∘ z` of the homotopy induced by a homotopy `h` in the
-source, on the degree `p` term. -/
+/-- The components $`z \mapsto (-1)^p (h \otimes T) \circ z` of the homotopy induced by a homotopy
+{lean}`h` in the source, on the degree {lean}`p` term. -/
 private def precompHomotopyHom {f f' : K₁ ⟶ K₂} (h : Homotopy f f') (L : CochainComplex C ℤ)
     (p q : ℤ) (hpq : p + -1 = q) :
     (internalHomComplex K₂ L).X p ⟶ (internalHomComplex K₁ L).X q :=
@@ -132,8 +143,8 @@ private lemma internalHomComplexHomEquiv_comp_precompHomotopyHom {f f' : K₁ �
     Cochain.comp_assoc _ _ _ (add_zero (-1)) (zero_add p) (by omega),
     ← internalHomComplexHomEquiv_comp, Category.comp_id]
 
-/-- A homotopy between `f` and `f'` induces a homotopy between precomposition by `f` and
-precomposition by `f'` on internal Hom complexes. -/
+/-- A homotopy between {lean}`f` and {lean}`f'` induces a homotopy between precomposition by
+{lean}`f` and precomposition by {lean}`f'` on internal Hom complexes. -/
 def internalHomComplexPrecompHomotopy {f f' : K₁ ⟶ K₂} (h : Homotopy f f')
     (L : CochainComplex C ℤ) :
     Homotopy (internalHomComplexPrecomp f L) (internalHomComplexPrecomp f' L) :=
@@ -157,8 +168,8 @@ end Precomp
 
 variable (C) in
 /-- The internal Hom complex as a bifunctor on homotopy categories, contravariant in the source
-and covariant in the target. On the images of complexes `K` and `L` it is the image of
-`CochainComplex.internalHomComplex K L`. -/
+and covariant in the target. On the images of complexes $`K` and $`L` it is the image of
+{name}`CochainComplex.internalHomComplex` applied to $`K` and $`L`. -/
 -- Expose the object assignment so that the values on images of complexes have computed types.
 @[expose]
 def internalHomComplexHomotopyFunctor :

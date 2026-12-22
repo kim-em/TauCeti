@@ -7,19 +7,24 @@ module
 
 public import TauCeti.Algebra.Category.ModuleCat.Monoidal.ChangeOfRings
 public import TauCeti.Algebra.Homology.Bifunctor.TwoTermSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degreewise extension of scalars on module cochain complexes
 
-For a homomorphism `f : R →+* S` of commutative rings, `TauCeti.complexBaseChange f` applies
-`ModuleCat.extendScalars f` degreewise to cochain complexes of `R`-modules. Composing it with
-degreewise restriction of scalars identifies naturally with left tensoring by `S` concentrated in
-degree `0` (`TauCeti.complexBaseChangeCompRestrictScalarsIso`).
+For a homomorphism $`f` from $`R` to $`S` of commutative rings, {forward}`TauCeti.complexBaseChange`
+applied to $`f` applies {name}`ModuleCat.extendScalars` along $`f` degreewise to cochain complexes
+of $`R`-modules. Composing it with degreewise restriction of scalars identifies naturally with left
+tensoring by $`S` concentrated in degree $`0`
+({forward}`TauCeti.complexBaseChangeCompRestrictScalarsIso`).
 
-This provides the complex-level functor derived to `- ⊗^L_R S` on unbounded derived categories:
-since degreewise restriction of scalars preserves and reflects quasi-isomorphisms,
-`TauCeti.complexBaseChangeCompRestrictScalarsIso` reduces preservation of quasi-isomorphisms
-between K-flat complexes by `TauCeti.complexBaseChange f` to left tensoring with `S[0]`.
+This provides the complex-level functor derived to $`- \otimes^{L}_{R} S` on unbounded derived
+categories: since degreewise restriction of scalars preserves and reflects quasi-isomorphisms,
+{forward}`TauCeti.complexBaseChangeCompRestrictScalarsIso` reduces preservation of
+quasi-isomorphisms between K-flat complexes by {forward_lean}`TauCeti.complexBaseChange f` to left
+tensoring with $`S[0]`.
 -/
 
 public section
@@ -33,14 +38,15 @@ open scoped MonoidalCategory
 
 namespace TauCeti
 
-/-- Ordinary extension of scalars along `f : R →+* S` applied degreewise to cochain complexes. -/
+/-- Ordinary extension of scalars along {lean}`f : R →+* S` applied degreewise to cochain complexes.
+-/
 abbrev complexBaseChange {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S) :
     CochainComplex (ModuleCat.{u} R) ℤ ⥤ CochainComplex (ModuleCat.{u} S) ℤ :=
   (ModuleCat.extendScalars f).mapHomologicalComplex (ComplexShape.up ℤ)
 
-/-- Natural isomorphism identifying degreewise scalar extension along `f : R →+* S` followed by
-degreewise scalar restriction with left tensoring by
-`(ModuleCat.restrictScalars f).obj (𝟙_ (ModuleCat S))` concentrated in degree `0`. -/
+/-- Natural isomorphism identifying degreewise scalar extension along {lean}`f : R →+* S` followed
+by degreewise scalar restriction with left tensoring by
+{lean}`(ModuleCat.restrictScalars f).obj (𝟙_ (ModuleCat S))` concentrated in degree $`0`. -/
 def complexBaseChangeCompRestrictScalarsIso {R S : Type u} [CommRing R] [CommRing S]
     (f : R →+* S) :
     complexBaseChange f ⋙
@@ -54,8 +60,9 @@ def complexBaseChangeCompRestrictScalarsIso {R S : Type u} [CommRing R] [CommRin
     ((MonoidalCategory.curriedTensor (ModuleCat.{u} R)).mapBifunctorSingleRowZeroNatIso
       ((ModuleCat.restrictScalars f).obj (𝟙_ (ModuleCat.{u} S)))).symm
 
-/-- In degree `j`, the forward comparison `complexBaseChangeCompRestrictScalarsIso` applies
-`ModuleCat.extendScalarsCompRestrictScalarsIso` and includes the degree-`(0, j)` summand. -/
+/-- In degree {lean}`j`, the forward comparison {name}`complexBaseChangeCompRestrictScalarsIso`
+applies {name}`ModuleCat.extendScalarsCompRestrictScalarsIso` and includes the degree-$`(0, j)`
+summand. -/
 @[reassoc, simp]
 theorem complexBaseChangeCompRestrictScalarsIso_hom_app_f
     {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S)
@@ -71,9 +78,10 @@ theorem complexBaseChangeCompRestrictScalarsIso_hom_app_f
           (zero_add j) := by
   simp [complexBaseChangeCompRestrictScalarsIso]
 
-/-- On the degree-`(0, j)` summand, the inverse comparison `complexBaseChangeCompRestrictScalarsIso`
-identifies the degree-`0` term of the single complex on the left factor via `singleObjXSelf` and
-applies `(ModuleCat.extendScalarsCompRestrictScalarsIso f).inv`. -/
+/-- On the degree-$`(0, j)` summand, the inverse comparison
+{name}`complexBaseChangeCompRestrictScalarsIso` identifies the degree-$`0` term of the single
+complex on the left factor via {name}`singleObjXSelf` and applies
+{lean}`(ModuleCat.extendScalarsCompRestrictScalarsIso f).inv`. -/
 @[reassoc (attr := simp), simp]
 theorem ι_complexBaseChangeCompRestrictScalarsIso_inv_app_f
     {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S)

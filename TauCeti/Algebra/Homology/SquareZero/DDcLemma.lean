@@ -7,14 +7,16 @@ module
 
 public import Mathlib.Algebra.Module.Submodule.Range
 
-/-!
-# The algebraic `ddᶜ`-lemma
+set_option doc.verso true
 
-For anticommuting square-zero linear maps `d` and `dᶜ`, the `ddᶜ`-lemma says that a
-common cycle exact for either map is in the image of their composite. Every `d`-cycle
-then has a common-cycle representative differing by a `d`-boundary. A common cycle
-which is a `d`-boundary has a primitive killed by `dᶜ`. These are the cycle and
-primitive steps for the inclusion of `ker dᶜ` in the `d`-complex.
+/-!
+# The algebraic $`dd^c`-lemma
+
+For anticommuting square-zero linear maps $`d` and $`d^c`, the $`dd^c`-lemma says that a
+common cycle exact for either map is in the image of their composite. Every $`d`-cycle
+then has a common-cycle representative differing by a $`d`-boundary. A common cycle
+which is a $`d`-boundary has a primitive killed by $`d^c`. These are the cycle and
+primitive steps for the inclusion of $`\ker d^c` in the $`d`-complex.
 
 The predicate, its submodule characterization, and the representative and primitive
 constructions work for semimodules. Additive inverses give the subtraction form of
@@ -24,7 +26,7 @@ the two notions of exactness agree on common cycles, also over semimodules.
 ## References
 
 * P. Deligne, P. Griffiths, J. Morgan and D. Sullivan, *Real homotopy theory of
-  Kähler manifolds*, §6, the `dᶜ`-diagram argument.
+  Kähler manifolds*, §6, the $`d^c`-diagram argument.
 -/
 
 public section
@@ -34,7 +36,7 @@ section AddCommMonoid
 variable {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
   {d dc : M →ₗ[R] M}
 
-/-- The `ddᶜ`-lemma: a common cycle exact for either differential is `ddᶜ`-exact.
+/-- The $`dd^c`-lemma: a common cycle exact for either differential is $`dd^c`-exact.
 Square-zero and anticommutation conditions are supplied to its consequences separately. -/
 def LinearMap.HasDDcLemma (d dc : M →ₗ[R] M) : Prop :=
   ∀ z, d z = 0 → dc z = 0 →
@@ -42,13 +44,13 @@ def LinearMap.HasDDcLemma (d dc : M →ₗ[R] M) : Prop :=
 
 namespace LinearMap.HasDDcLemma
 
-/-- Characterization of the `ddᶜ`-lemma in terms of primitives. -/
+/-- Characterization of the $`dd^c`-lemma in terms of primitives. -/
 theorem iff_forall_exists : HasDDcLemma d dc ↔
     ∀ z, d z = 0 → dc z = 0 →
       (z ∈ LinearMap.range d ∨ z ∈ LinearMap.range dc) → ∃ e, d (dc e) = z := by
   simp only [HasDDcLemma, LinearMap.mem_range, LinearMap.comp_apply]
 
-/-- The `ddᶜ`-lemma is the pair of inclusions of exact common cycles into the composite range. -/
+/-- The $`dd^c`-lemma is the pair of inclusions of exact common cycles into the composite range. -/
 theorem iff_submodule_le : HasDDcLemma d dc ↔
     ((LinearMap.ker d ⊓ LinearMap.ker dc) ⊓ LinearMap.range d ≤
       LinearMap.range (d ∘ₗ dc)) ∧
@@ -61,8 +63,8 @@ end LinearMap.HasDDcLemma
 
 namespace TauCeti
 
-/-- A `d`-cycle admits a common-cycle representative from the range-`dᶜ` half of the
-`ddᶜ` condition. -/
+/-- A {lean}`d`-cycle admits a common-cycle representative from the range-$`d^c` half of the
+$`dd^c` condition. -/
 theorem exists_common_cycle_eq_add_of_range_le
     (h : (LinearMap.ker d ⊓ LinearMap.ker dc) ⊓ LinearMap.range dc ≤
       LinearMap.range (d ∘ₗ dc))
@@ -78,8 +80,8 @@ theorem exists_common_cycle_eq_add_of_range_le
   · rw [map_add, ← he]
     exact hanti e
 
-/-- A common cycle which is a `d`-boundary has a `dᶜ`-closed primitive from the
-range-`d` half of the `ddᶜ` condition. -/
+/-- A common cycle which is a {lean}`d`-boundary has a $`d^c`-closed primitive from the
+range-{lean}`d` half of the $`dd^c` condition. -/
 theorem exists_dc_closed_primitive_of_range_le
     (h : (LinearMap.ker d ⊓ LinearMap.ker dc) ⊓ LinearMap.range d ≤
       LinearMap.range (d ∘ₗ dc))
@@ -95,7 +97,7 @@ end TauCeti
 
 namespace LinearMap.HasDDcLemma
 
-/-- With `dᶜ = 0`, the `ddᶜ`-lemma forces a square-zero `d` to vanish. -/
+/-- With $`d^c = 0`, the $`dd^c`-lemma forces a square-zero {lean}`d` to vanish. -/
 @[simp]
 theorem zero_right_iff (hd : ∀ a, d (d a) = 0) : HasDDcLemma d 0 ↔ d = 0 := by
   constructor
@@ -166,8 +168,8 @@ section AddCommGroup
 variable {R M : Type*} [Semiring R] [AddCommGroup M] [Module R M]
   {d dc : M →ₗ[R] M}
 
-/-- A `d`-cycle has a common-cycle representative modulo `d`-boundaries from the
-range-`dᶜ` half of the `ddᶜ` condition. -/
+/-- A {lean}`d`-cycle has a common-cycle representative modulo {lean}`d`-boundaries from the
+range-$`d^c` half of the $`dd^c` condition. -/
 theorem exists_common_cycle_sub_mem_range_of_range_le
     (h : (LinearMap.ker d ⊓ LinearMap.ker dc) ⊓ LinearMap.range dc ≤
       LinearMap.range (d ∘ₗ dc))

@@ -10,53 +10,64 @@ public import Mathlib.Algebra.Module.BigOperators
 public import TauCeti.Algebra.HopfAlgebra.InverseAntipode
 public import Mathlib.RingTheory.Finiteness.Basic
 import TauCeti.Algebra.Coalgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The internal Hom of modules over a Hopf algebra
 
-Let `H` be a Hopf algebra over a commutative semiring `R` whose antipode `S` is bijective. For two
-`H`-modules `M` and `N`, the `R`-linear maps `M → N` form an `H`-module under Qi's action
+Let $`H` be a Hopf algebra over a commutative semiring $`R` whose antipode $`S` is bijective. For
+two $`H`-modules $`M` and $`N`, the $`R`-linear maps $`M \to N` form an $`H`-module under Qi's
+action
 
-  `(h • f)(m) = ∑ h₂ • f(S⁻¹(h₁) • m)`,
+  $`(h \cdot f)(m) = \sum h_2 \cdot f(S^{-1}(h_1) \cdot m)`,
 
-where `∑ h₁ ⊗ h₂` is the coproduct of `h`. With this action, `Hom_R(M, -)` is right adjoint to the
-coproduct tensor product `M ⊗ -`: an `H`-linear map `M ⊗ X → N` is the same as an `H`-linear map
-`X → Hom_R(M, N)`. The fixed points of the action, the `f` with `h • f = ε(h) f`, are exactly the
-`H`-linear maps.
+where $`\sum h_1 \otimes h_2` is the coproduct of $`h`. With this action,
+$`\operatorname{Hom}_R(M, -)` is right adjoint to the coproduct tensor product $`M \otimes -`: an
+$`H`-linear map $`M \otimes X \to N` is the same as an $`H`-linear map
+$`X \to \operatorname{Hom}_R(M, N)`. The fixed points of the action, the $`f` with
+$`h \cdot f = \varepsilon(h) f`, are exactly the $`H`-linear maps.
 
-This is the internal Hom of the monoidal category of all `H`-modules. For finite-dimensional `M`
-its action is that of `*M ⊗ N`, for the left dual `*M` through `S⁻¹`; the formula
-`∑ h₁ • f(S(h₂) • m)` is the action of `N ⊗ M*` through the right dual, a different module structure
-on the same space, and is not used.
+This is the internal Hom of the monoidal category of all $`H`-modules. For finite-dimensional $`M`
+its action is that of $`\cdot M \otimes N`, for the left dual $`\cdot M` through $`S^{-1}`; the
+formula $`\sum h_1 \cdot f(S(h_2) \cdot m)` is the action of $`N \otimes M^*` through the right
+dual, a different module structure on the same space, and is not used.
 
-`AlgHom.hopfLinHom` is the action on linear maps between two representations, built from the
-coproduct and the two commuting actions by pre- and postcomposition. For modules,
-`TauCeti.BialgebraModule.LinHom` is a type synonym of `M →ₗ[R] N` carrying this action, with
-`linHomEquiv` identifying it with the native type of linear maps.
+{forward}`AlgHom.hopfLinHom` is the action on linear maps between two representations, built from
+the coproduct and the two commuting actions by pre- and postcomposition. For modules,
+{forward}`TauCeti.BialgebraModule.LinHom` is a type synonym of the $`R`-linear maps from $`M` to
+$`N` carrying this action, with {forward (full := TauCeti.BialgebraModule.linHomEquiv)}`linHomEquiv`
+identifying it with the native type of linear maps.
 
 ## Main declarations
 
-* `AlgHom.hopfLinHom`: the representation of `H` on linear maps between two representations.
-* `TauCeti.BialgebraModule.LinHom`: linear maps with Qi's action.
-* `TauCeti.BialgebraModule.linHomEquiv_smul_apply_eq_sum`: the action in a representation of the
-  coproduct.
-* `TauCeti.BialgebraModule.linHomEval`: evaluation `M ⊗ Hom_R(M, N) → N`, which is `H`-linear.
-* `TauCeti.BialgebraModule.linHomCoeval`: the map `X → Hom_R(M, M ⊗ X)`, `x ↦ (m ↦ m ⊗ x)`, which is
-  `H`-linear.
-* `TauCeti.BialgebraModule.linHomPostcomp`, `TauCeti.BialgebraModule.linHomPrecomp`: post- and
-  precomposition with an `H`-linear map.
-* `TauCeti.BialgebraModule.tensorLinHomEquiv`: the tensor-Hom adjunction
-  `Hom_H(M ⊗ X, N) ≃ Hom_H(X, Hom_R(M, N))`.
-* `TauCeti.BialgebraModule.LinHom.forall_smul_eq_counit_smul_iff`: the fixed points of the action
-  are the `H`-linear maps.
+* {forward}`AlgHom.hopfLinHom`: the representation of $`H` on linear maps between two
+  representations.
+* {forward}`TauCeti.BialgebraModule.LinHom`: linear maps with Qi's action.
+* {forward}`TauCeti.BialgebraModule.linHomEquiv_smul_apply_eq_sum`: the action in a representation
+  of the coproduct.
+* {forward}`TauCeti.BialgebraModule.linHomEval`: evaluation
+  $`M \otimes \operatorname{Hom}_R(M, N) \to N`, which is $`H`-linear.
+* {forward}`TauCeti.BialgebraModule.linHomCoeval`: the map
+  $`X \to \operatorname{Hom}_R(M, M \otimes X)`, $`x \mapsto (m \mapsto m \otimes x)`, which is
+  $`H`-linear.
+* {forward}`TauCeti.BialgebraModule.linHomPostcomp`,
+  {forward}`TauCeti.BialgebraModule.linHomPrecomp`: post- and precomposition with an $`H`-linear
+  map.
+* {forward}`TauCeti.BialgebraModule.tensorLinHomEquiv`: the tensor-Hom adjunction
+  $`\operatorname{Hom}_H(M \otimes X, N) \simeq \operatorname{Hom}_H(X, \operatorname{Hom}_R(M, N))`.
+* {forward}`TauCeti.BialgebraModule.LinHom.forall_smul_eq_counit_smul_iff`: the fixed points of the
+  action are the $`H`-linear maps.
 
 ## References
 
-* Y. Qi, *Hopfological algebra*, Compos. Math. 150 (2014), Lemma 2.3 and Definition 5.1.
-* C. Kassel, *Quantum Groups*, Chapter III, for duals of modules over Hopf algebras.
+* Y. Qi, _Hopfological algebra_, Compos. Math. 150 (2014), Lemma 2.3 and Definition 5.1.
+* C. Kassel, _Quantum Groups_, Chapter III, for duals of modules over Hopf algebras.
 
-The construction follows Mathlib's `Representation.linHom` and the closed structure on `Rep`,
-with the coproduct and the inverse antipode in place of the group inverse.
+The construction follows Mathlib's representation on linear maps and the closed structure on the
+category of representations, with the coproduct and the inverse antipode in place of the group
+inverse.
 -/
 
 public noncomputable section
@@ -69,7 +80,7 @@ namespace AlgHom
 variable {R H V W : Type*} [CommSemiring R] [Semiring H] [HopfAlgebra R H]
   [AddCommMonoid V] [Module R V] [AddCommMonoid W] [Module R W]
 
-/-- Precomposition with the inverse antipode action, `a • f = f ∘ ρ(S⁻¹(a))`. -/
+/-- Precomposition with the inverse antipode action, $`a \cdot f = f \circ \rho(S^{-1}(a))`. -/
 private def hopfLinHomPre (ρ : H →ₐ[R] Module.End R V)
     (hS : Function.Bijective (HopfAlgebra.antipode R : H →ₗ[R] H)) :
     H →ₐ[R] Module.End R (V →ₗ[R] W) :=
@@ -77,7 +88,7 @@ private def hopfLinHomPre (ρ : H →ₐ[R] Module.End R V)
     (by ext f v; simp [inverseAntipode_one])
     (fun a b => by ext f v; simp [inverseAntipode_mul])
 
-/-- Postcomposition with an action, `a • f = σ(a) ∘ f`. -/
+/-- Postcomposition with an action, $`a \cdot f = \sigma(a) \circ f`. -/
 private def hopfLinHomPost (σ : H →ₐ[R] Module.End R W) :
     H →ₐ[R] Module.End R (V →ₗ[R] W) :=
   .ofLinearMap ((LinearMap.llcomp R V W W).comp σ.toLinearMap)
@@ -85,7 +96,7 @@ private def hopfLinHomPost (σ : H →ₐ[R] Module.End R W) :
     (fun a b => by ext f v; simp)
 
 /-- The representation of a Hopf algebra with bijective antipode on linear maps between two
-representations, `(a f)(v) = ∑ σ(a₂) (f (ρ(S⁻¹(a₁)) v))`. -/
+representations, $`(a f)(v) = \sum \sigma(a_2)(f(\rho(S^{-1}(a_1))(v)))`. -/
 def hopfLinHom (ρ : H →ₐ[R] Module.End R V) (σ : H →ₐ[R] Module.End R W)
     (hS : Function.Bijective (HopfAlgebra.antipode R : H →ₗ[R] H)) :
     H →ₐ[R] Module.End R (V →ₗ[R] W) :=
@@ -101,19 +112,21 @@ theorem hopfLinHom_apply_eq_sum (ρ : H →ₐ[R] Module.End R V) (σ : H →ₐ
   ext v
   simp [hopfLinHom, ← 𝓡.eq, hopfLinHomPre, hopfLinHomPost]
 
-/-- An element whose coproduct is a pure tensor `b ⊗ c` acts on linear maps by
-`f ↦ σ(c) ∘ f ∘ ρ(S⁻¹(b))`. For instance, an element `g` with coproduct `g ⊗ g` acts by
-`f ↦ σ(g) ∘ f ∘ ρ(S⁻¹(g))`. -/
+/-- An element whose coproduct is a pure tensor $`b \otimes c` acts on linear maps by
+$`f \mapsto \sigma(c) \circ f \circ \rho(S^{-1}(b))`. For instance, an element $`g` with coproduct
+$`g \otimes g` acts by $`f \mapsto \sigma(g) \circ f \circ \rho(S^{-1}(g))`. -/
 theorem hopfLinHom_apply_of_comul_eq_tmul (ρ : H →ₐ[R] Module.End R V)
     (σ : H →ₐ[R] Module.End R W) (hS : Function.Bijective (HopfAlgebra.antipode R : H →ₗ[R] H))
     {a b c : H} (ha : comul (R := R) a = b ⊗ₜ[R] c) (f : V →ₗ[R] W) :
     ρ.hopfLinHom σ hS a f = σ c ∘ₗ f ∘ₗ ρ (inverseAntipode hS b) := by
   simpa using ρ.hopfLinHom_apply_eq_sum σ hS ⟨{()}, fun _ => b, fun _ => c, by simp [ha]⟩ f
 
-/-- An element whose coproduct is a sum of two pure tensors `b₁ ⊗ c₁ + b₂ ⊗ c₂` acts on linear
-maps by `f ↦ σ(c₁) ∘ f ∘ ρ(S⁻¹(b₁)) + σ(c₂) ∘ f ∘ ρ(S⁻¹(b₂))`. For instance, an element `d` with
-coproduct `d ⊗ 1 + 1 ⊗ d` acts by `f ↦ f ∘ ρ(S⁻¹(d)) + σ(d) ∘ f`, precomposition with
-`ρ(S⁻¹(d))` plus postcomposition with `σ(d)`. -/
+/-- An element whose coproduct is a sum of two pure tensors $`b_1 \otimes c_1 + b_2 \otimes c_2`
+acts on linear maps by
+$`f \mapsto \sigma(c_1) \circ f \circ \rho(S^{-1}(b_1)) + \sigma(c_2) \circ f \circ \rho(S^{-1}(b_2))`.
+For instance, an element $`d` with coproduct $`d \otimes 1 + 1 \otimes d` acts by
+$`f \mapsto f \circ \rho(S^{-1}(d)) + \sigma(d) \circ f`, precomposition with $`\rho(S^{-1}(d))`
+plus postcomposition with $`\sigma(d)`. -/
 theorem hopfLinHom_apply_of_comul_eq_tmul_add_tmul (ρ : H →ₐ[R] Module.End R V)
     (σ : H →ₐ[R] Module.End R W) (hS : Function.Bijective (HopfAlgebra.antipode R : H →ₗ[R] H))
     {a b₁ c₁ b₂ c₂ : H} (ha : comul (R := R) a = b₁ ⊗ₜ[R] c₁ + b₂ ⊗ₜ[R] c₂) (f : V →ₗ[R] W) :
@@ -126,12 +139,15 @@ end AlgHom
 
 namespace TauCeti.BialgebraModule
 
-/-- The `R`-linear maps between two modules over a Hopf algebra `H` with bijective antipode, with
-a separate carrier for Qi's action `(h • f)(m) = ∑ h₂ • f(S⁻¹(h₁) • m)`.
+/-- The {lean}`R`-linear maps between two modules over a Hopf algebra {lean}`H` with bijective
+antipode, with a separate carrier for Qi's action
+$`(h \cdot f)(m) = \sum h_2 \cdot f(S^{-1}(h_1) \cdot m)`.
 
-As for `Dual` and `LeftDual`, the synonym keeps the `H`-action apart from other actions on the
-native type of linear maps, the base action is restriction of the `H`-action along the algebra
-map, and `linHomEquiv` identifies it with the native type. -/
+As for the dual and
+{name (scope := "TauCeti.Algebra.HopfAlgebra.Module.LeftDual")}`TauCeti.BialgebraModule.LeftDual`,
+the synonym keeps the {lean}`H`-action apart from other actions on the native type of linear maps,
+the base action is restriction of the {lean}`H`-action along the algebra map, and
+{forward}`linHomEquiv` identifies it with the native type. -/
 def LinHom (R H M N : Type*) [CommSemiring R] [Semiring H] [HopfAlgebra R H]
     [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
     (_hS : Function.Bijective (HopfAlgebra.antipode R : H →ₗ[R] H)) :=
@@ -167,7 +183,7 @@ noncomputable instance (priority := 1100) : Module R (LinHom R H M N hS) :=
 instance : IsScalarTower R H (LinHom R H M N hS) :=
   IsScalarTower.of_compHom R H (LinHom R H M N hS)
 
-/-- The underlying `R`-linear identification with the native type of linear maps. -/
+/-- The underlying {lean}`R`-linear identification with the native type of linear maps. -/
 noncomputable def linHomEquiv : LinHom R H M N hS ≃ₗ[R] (M →ₗ[R] N) :=
   let e : LinHom R H M N hS ≃+ (M →ₗ[R] N) := AddEquiv.refl _
   e.toLinearEquiv fun r f =>
@@ -194,31 +210,32 @@ theorem LinHom.ext {f g : LinHom R H M N hS}
     (h : ∀ m, linHomEquiv R H M N hS f m = linHomEquiv R H M N hS g m) : f = g :=
   (linHomEquiv R H M N hS).injective (LinearMap.ext h)
 
-/-- Under the identification with linear maps, `H` acts through `AlgHom.hopfLinHom`. -/
+/-- Under the identification with linear maps, {lean}`H` acts through {name}`AlgHom.hopfLinHom`. -/
 theorem linHomEquiv_smul (h : H) (f : LinHom R H M N hS) :
     linHomEquiv R H M N hS (h • f) =
       (Algebra.lsmul R R M).hopfLinHom (Algebra.lsmul R R N) hS h (linHomEquiv R H M N hS f) :=
   (rfl)
 
-/-- Qi's action in any finite representation `∑ᵢ h₁ᵢ ⊗ h₂ᵢ` of the coproduct of `h`:
-`(h • f)(m) = ∑ᵢ h₂ᵢ • f(S⁻¹(h₁ᵢ) • m)`. -/
+/-- Qi's action in any finite representation $`\sum_i h_{1i} \otimes h_{2i}` of the coproduct of
+{lean}`h`: $`(h \cdot f)(m) = \sum_i h_{2i} \cdot f(S^{-1}(h_{1i}) \cdot m)`. -/
 theorem linHomEquiv_smul_apply_eq_sum {h : H} {ι : Type*} (𝓡 : Repr R h ι)
     (f : LinHom R H M N hS) (m : M) :
     linHomEquiv R H M N hS (h • f) m =
       ∑ i ∈ 𝓡.index, 𝓡.right i • linHomEquiv R H M N hS f (inverseAntipode hS (𝓡.left i) • m) := by
   simp [linHomEquiv_smul, AlgHom.hopfLinHom_apply_eq_sum _ _ hS 𝓡]
 
-/-- An element whose coproduct is a pure tensor `b ⊗ c` acts by
-`(a • f)(m) = c • f(S⁻¹(b) • m)`. For instance, an element `g` with coproduct `g ⊗ g` acts by
-`(g • f)(m) = g • f(S⁻¹(g) • m)`. -/
+/-- An element whose coproduct is a pure tensor $`b \otimes c` acts by
+$`(a \cdot f)(m) = c \cdot f(S^{-1}(b) \cdot m)`. For instance, an element $`g` with coproduct
+$`g \otimes g` acts by $`(g \cdot f)(m) = g \cdot f(S^{-1}(g) \cdot m)`. -/
 theorem linHomEquiv_smul_apply_of_comul_eq_tmul {a b c : H} (ha : comul (R := R) a = b ⊗ₜ[R] c)
     (f : LinHom R H M N hS) (m : M) :
     linHomEquiv R H M N hS (a • f) m = c • linHomEquiv R H M N hS f (inverseAntipode hS b • m) := by
   simp [linHomEquiv_smul, AlgHom.hopfLinHom_apply_of_comul_eq_tmul _ _ hS ha]
 
-/-- An element whose coproduct is a sum of two pure tensors `b₁ ⊗ c₁ + b₂ ⊗ c₂` acts by
-`(a • f)(m) = c₁ • f(S⁻¹(b₁) • m) + c₂ • f(S⁻¹(b₂) • m)`. For instance, an element `d` with
-coproduct `d ⊗ 1 + 1 ⊗ d` acts by `(d • f)(m) = f(S⁻¹(d) • m) + d • f(m)`. -/
+/-- An element whose coproduct is a sum of two pure tensors $`b_1 \otimes c_1 + b_2 \otimes c_2`
+acts by $`(a \cdot f)(m) = c_1 \cdot f(S^{-1}(b_1) \cdot m) + c_2 \cdot f(S^{-1}(b_2) \cdot m)`. For
+instance, an element $`d` with coproduct $`d \otimes 1 + 1 \otimes d` acts by
+$`(d \cdot f)(m) = f(S^{-1}(d) \cdot m) + d \cdot f(m)`. -/
 theorem linHomEquiv_smul_apply_of_comul_eq_tmul_add_tmul {a b₁ c₁ b₂ c₂ : H}
     (ha : comul (R := R) a = b₁ ⊗ₜ[R] c₁ + b₂ ⊗ₜ[R] c₂) (f : LinHom R H M N hS) (m : M) :
     linHomEquiv R H M N hS (a • f) m =
@@ -229,7 +246,7 @@ theorem linHomEquiv_smul_apply_of_comul_eq_tmul_add_tmul {a b₁ c₁ b₂ c₂ 
 /-! ### Evaluation -/
 
 variable (R H M N hS) in
-/-- Evaluation `m ⊗ f ↦ f m`, as an `R`-linear map. -/
+/-- Evaluation $`m \otimes f \mapsto f m`, as an {lean}`R`-linear map. -/
 private noncomputable def linHomEvalAux : Tensor R H M (LinHom R H M N hS) →ₗ[R] N :=
   TensorProduct.lift (linHomEquiv R H M N hS).toLinearMap.flip ∘ₗ
     (tensorEquiv R H M (LinHom R H M N hS)).toLinearMap
@@ -256,8 +273,8 @@ private theorem linHomEvalAux_smul (h : H) (x : Tensor R H M (LinHom R H M N hS)
   | hadd x y hx hy => rw [smul_add, map_add, map_add, hx, hy, smul_add]
 
 variable (R H M N hS) in
-/-- Evaluation `M ⊗ Hom_R(M, N) → N`, `m ⊗ f ↦ f m`. It is `H`-linear for the coproduct action on
-the tensor product and Qi's action on linear maps. -/
+/-- Evaluation $`M \otimes \operatorname{Hom}_R(M, N) \to N`, $`m \otimes f \mapsto f m`. It is
+{lean}`H`-linear for the coproduct action on the tensor product and Qi's action on linear maps. -/
 noncomputable def linHomEval : Tensor R H M (LinHom R H M N hS) →ₗ[H] N where
   __ := linHomEvalAux R H M N hS
   map_smul' := linHomEvalAux_smul
@@ -271,7 +288,7 @@ theorem linHomEval_tmul (m : M) (f : LinHom R H M N hS) :
 /-! ### Coevaluation -/
 
 variable (R H M X hS) in
-/-- The map `x ↦ (m ↦ m ⊗ x)`, as an `R`-linear map. -/
+/-- The map $`x \mapsto (m \mapsto m \otimes x)`, as an {lean}`R`-linear map. -/
 private noncomputable def linHomCoevalAux : X →ₗ[R] LinHom R H M (Tensor R H M X) hS :=
   (linHomEquiv R H M (Tensor R H M X) hS).symm.toLinearMap ∘ₗ
     LinearMap.llcomp R M (M ⊗[R] X) (Tensor R H M X) (tensorEquiv R H M X).symm.toLinearMap ∘ₗ
@@ -295,13 +312,14 @@ private theorem linHomCoevalAux_smul (h : H) (x : X) :
     mul_smul] using (congrArg Φ (sum_mul_inverseAntipode_tmul_eq hS 𝓡 𝓡₂)).symm
 
 variable (R H M X hS) in
-/-- Coevaluation `X → Hom_R(M, M ⊗ X)`, `x ↦ (m ↦ m ⊗ x)`. It is `H`-linear for Qi's action on
-linear maps and the coproduct action on the tensor product. -/
+/-- Coevaluation $`X \to \operatorname{Hom}_R(M, M \otimes X)`,
+$`x \mapsto (m \mapsto m \otimes x)`. It is {lean}`H`-linear for Qi's action on linear maps and the
+coproduct action on the tensor product. -/
 noncomputable def linHomCoeval : X →ₗ[H] LinHom R H M (Tensor R H M X) hS where
   __ := linHomCoevalAux R H M X hS
   map_smul' := linHomCoevalAux_smul
 
-/-- Coevaluation sends `x` to the linear map `m ↦ m ⊗ x`. -/
+/-- Coevaluation sends {lean}`x` to the linear map $`m \mapsto m \otimes x`. -/
 @[simp]
 theorem linHomEquiv_linHomCoeval_apply (x : X) (m : M) :
     linHomEquiv R H M (Tensor R H M X) hS (linHomCoeval R H M X hS x) m = tmul R H m x :=
@@ -310,8 +328,8 @@ theorem linHomEquiv_linHomCoeval_apply (x : X) (m : M) :
 /-! ### Postcomposition -/
 
 variable (M hS) in
-/-- Postcomposition with an `H`-linear map `g : N → N'`, as an `H`-linear map
-`Hom_R(M, N) → Hom_R(M, N')`. -/
+/-- Postcomposition with an {lean}`H`-linear map $`g : N \to N'`, as an {lean}`H`-linear map
+$`\operatorname{Hom}_R(M, N) \to \operatorname{Hom}_R(M, N')`. -/
 noncomputable def linHomPostcomp (g : N →ₗ[H] N') : LinHom R H M N hS →ₗ[H] LinHom R H M N' hS where
   toFun f := (linHomEquiv R H M N' hS).symm
     ((g.restrictScalars R).comp (linHomEquiv R H M N hS f))
@@ -320,7 +338,7 @@ noncomputable def linHomPostcomp (g : N →ₗ[H] N') : LinHom R H M N hS →ₗ
     ext m
     simp [linHomEquiv_smul_apply_eq_sum (Repr.arbitrary R h)]
 
-/-- Postcomposition applies the `H`-linear map after the linear map. -/
+/-- Postcomposition applies the {lean}`H`-linear map after the linear map. -/
 @[simp]
 theorem linHomEquiv_linHomPostcomp_apply (g : N →ₗ[H] N') (f : LinHom R H M N hS) (m : M) :
     linHomEquiv R H M N' hS (linHomPostcomp M hS g f) m = g (linHomEquiv R H M N hS f m) := by
@@ -343,13 +361,13 @@ theorem linHomPostcomp_comp {N'' : Type*} [AddCommMonoid N''] [Module R N''] [Mo
 theorem linHomPostcomp_zero : linHomPostcomp M hS (0 : N →ₗ[H] N') = 0 := by
   ext; simp
 
-/-- Postcomposition is additive in the `H`-linear map. -/
+/-- Postcomposition is additive in the {lean}`H`-linear map. -/
 @[simp]
 theorem linHomPostcomp_add (g g' : N →ₗ[H] N') :
     linHomPostcomp M hS (g + g') = linHomPostcomp M hS g + linHomPostcomp M hS g' := by
   ext; simp
 
-/-- Postcomposition is `R`-linear in the `H`-linear map. -/
+/-- Postcomposition is {lean}`R`-linear in the {lean}`H`-linear map. -/
 @[simp]
 theorem linHomPostcomp_smul (r : R) (g : N →ₗ[H] N') :
     linHomPostcomp M hS (r • g) = r • linHomPostcomp M hS g := by
@@ -358,8 +376,8 @@ theorem linHomPostcomp_smul (r : R) (g : N →ₗ[H] N') :
 /-! ### Precomposition -/
 
 variable (N hS) in
-/-- Precomposition with an `H`-linear map `g : M' → M`, as an `H`-linear map
-`Hom_R(M, N) → Hom_R(M', N)`. -/
+/-- Precomposition with an {lean}`H`-linear map $`g : M' \to M`, as an {lean}`H`-linear map
+$`\operatorname{Hom}_R(M, N) \to \operatorname{Hom}_R(M', N)`. -/
 noncomputable def linHomPrecomp (g : M' →ₗ[H] M) : LinHom R H M N hS →ₗ[H] LinHom R H M' N hS where
   toFun f := (linHomEquiv R H M' N hS).symm
     ((linHomEquiv R H M N hS f).comp (g.restrictScalars R))
@@ -368,7 +386,7 @@ noncomputable def linHomPrecomp (g : M' →ₗ[H] M) : LinHom R H M N hS →ₗ[
     ext m
     simp [linHomEquiv_smul_apply_eq_sum (Repr.arbitrary R h)]
 
-/-- Precomposition applies the linear map after the `H`-linear map. -/
+/-- Precomposition applies the linear map after the {lean}`H`-linear map. -/
 @[simp]
 theorem linHomEquiv_linHomPrecomp_apply (g : M' →ₗ[H] M) (f : LinHom R H M N hS) (m : M') :
     linHomEquiv R H M' N hS (linHomPrecomp N hS g f) m = linHomEquiv R H M N hS f (g m) := by
@@ -391,13 +409,13 @@ theorem linHomPrecomp_comp {M'' : Type*} [AddCommMonoid M''] [Module R M''] [Mod
 theorem linHomPrecomp_zero : linHomPrecomp N hS (0 : M' →ₗ[H] M) = 0 := by
   ext; simp
 
-/-- Precomposition is additive in the `H`-linear map. -/
+/-- Precomposition is additive in the {lean}`H`-linear map. -/
 @[simp]
 theorem linHomPrecomp_add (g g' : M' →ₗ[H] M) :
     linHomPrecomp N hS (g + g') = linHomPrecomp N hS g + linHomPrecomp N hS g' := by
   ext; simp
 
-/-- Precomposition is `R`-linear in the `H`-linear map. -/
+/-- Precomposition is {lean}`R`-linear in the {lean}`H`-linear map. -/
 @[simp]
 theorem linHomPrecomp_smul (r : R) (g : M' →ₗ[H] M) :
     linHomPrecomp N hS (r • g) = r • linHomPrecomp N hS g := by
@@ -406,9 +424,10 @@ theorem linHomPrecomp_smul (r : R) (g : M' →ₗ[H] M) :
 /-! ### The tensor-Hom adjunction -/
 
 variable (R H M X N hS) in
-/-- The tensor-Hom adjunction for modules over a Hopf algebra with bijective antipode: `H`-linear
-maps `M ⊗ X → N` correspond to `H`-linear maps `X → Hom_R(M, N)` by currying,
-`g ↦ (x ↦ (m ↦ g (m ⊗ x)))`. -/
+/-- The tensor-Hom adjunction for modules over a Hopf algebra with bijective antipode:
+{lean}`H`-linear maps $`M \otimes X \to N` correspond to {lean}`H`-linear maps
+$`X \to \operatorname{Hom}_R(M, N)` by currying,
+$`g \mapsto (x \mapsto (m \mapsto g (m \otimes x)))`. -/
 noncomputable def tensorLinHomEquiv :
     (Tensor R H M X →ₗ[H] N) ≃ₗ[R] (X →ₗ[H] LinHom R H M N hS) where
   toFun g := linHomPostcomp M hS g ∘ₗ linHomCoeval R H M X hS
@@ -432,8 +451,8 @@ theorem tensorLinHomEquiv_symm_apply_tmul (φ : X →ₗ[H] LinHom R H M N hS) (
 
 /-! ### Invariants -/
 
-/-- The fixed points of Qi's action are the `H`-linear maps: `h • f = ε(h) f` for every `h`
-exactly when `f (h • m) = h • f m` for every `h` and `m`. -/
+/-- The fixed points of Qi's action are the {lean}`H`-linear maps: $`h \cdot f = \varepsilon(h) f`
+for every $`h` exactly when $`f (h \cdot m) = h \cdot f m` for every $`h` and $`m`. -/
 theorem LinHom.forall_smul_eq_counit_smul_iff (f : LinHom R H M N hS) :
     (∀ h : H, h • f = counit (R := R) h • f) ↔
       ∀ (h : H) (m : M), linHomEquiv R H M N hS f (h • m) = h • linHomEquiv R H M N hS f m := by

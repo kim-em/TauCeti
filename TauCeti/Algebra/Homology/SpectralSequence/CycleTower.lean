@@ -9,28 +9,31 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Countable
 public import TauCeti.Algebra.Homology.SpectralSequence.Tower
 public import TauCeti.CategoryTheory.Functor.MittagLefflerTower
 public import TauCeti.CategoryTheory.Preadditive.Tower.Lim
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cycle tower of a spectral sequence at an Artinian position
 
-For a spectral sequence `E` with first page `r₀` and a position `pq`, the cycle subobjects
-`Z_r(pq)` (`CategoryTheory.SpectralSequence.cyclesSubobject`) decrease with `r`. We package them,
-indexed by `n ↦ Z_{r₀ + n}(pq)` with the inclusions as transitions, as a tower
-`CategoryTheory.SpectralSequence.cycleTower`. When `E` is regular at `pq`, in particular when the
-first-page object `(E.page r₀).X pq` is Artinian, the tower is eventually constant, so its `lim¹`
-vanishes and it is Mittag–Leffler, since its transitions are eventually isomorphisms.
+For a spectral sequence $`E` with first page $`r_0` and a position $`pq`, the cycle subobjects
+$`Z_r(pq)` ({name}`CategoryTheory.SpectralSequence.cyclesSubobject`) decrease with $`r`. We package
+them, indexed by $`n \mapsto Z_{r_0 + n}(pq)` with the inclusions as transitions, as a tower
+{forward}`CategoryTheory.SpectralSequence.cycleTower`. When $`E` is regular at $`pq`, in particular
+when the first-page object $`E_{r_0}(pq)` is Artinian, the tower is eventually constant, so its
+$`\lim^1` vanishes and it is Mittag–Leffler, since its transitions are eventually isomorphisms.
 
 ## Main declarations
 
-* `CategoryTheory.SpectralSequence.cycleTower`: the tower `n ↦ Z_{r₀ + n}(pq)`.
-* `CategoryTheory.SpectralSequence.isRegularAt_of_isArtinianObject`: `E` is regular at a position
-  whose first-page object is Artinian.
-* `CategoryTheory.SpectralSequence.exists_isIso_cycleTower_map`: at a regular position the
+* {forward}`CategoryTheory.SpectralSequence.cycleTower`: the tower $`n \mapsto Z_{r_0 + n}(pq)`.
+* {forward}`CategoryTheory.SpectralSequence.isRegularAt_of_isArtinianObject`: $`E` is regular at a
+  position whose first-page object is Artinian.
+* {forward}`CategoryTheory.SpectralSequence.exists_isIso_cycleTower_map`: at a regular position the
   transitions of the cycle tower are isomorphisms from some index on.
-* `CategoryTheory.SpectralSequence.isZero_towerLimOne_cycleTower`: at a regular position the
-  cycle tower has `lim¹ = 0`.
-* `CategoryTheory.SpectralSequence.isMittagLefflerTower_cycleTower`: at a regular position the
-  cycle tower is Mittag–Leffler.
+* {forward}`CategoryTheory.SpectralSequence.isZero_towerLimOne_cycleTower`: at a regular position
+  the cycle tower has $`\lim^1 = 0`.
+* {forward}`CategoryTheory.SpectralSequence.isMittagLefflerTower_cycleTower`: at a regular position
+  the cycle tower is Mittag–Leffler.
 -/
 
 @[expose] public section
@@ -46,8 +49,8 @@ universe v u
 variable {C : Type u} [Category.{v} C] [Abelian C] {κ : Type*} {c : ℤ → ComplexShape κ} {r₀ : ℤ}
   (E : SpectralSequence C c r₀) (pq : κ)
 
-/-- The *cycle tower* `n ↦ Z_{r₀ + n}(pq)` of a spectral sequence at a position `pq`, with the
-inclusions of subobjects of the first-page object as transitions. -/
+/-- The _cycle tower_ $`n \mapsto Z_{r_0 + n}(pq)` of a spectral sequence at a position {lean}`pq`,
+with the inclusions of subobjects of the first-page object as transitions. -/
 def cycleTower : ℕᵒᵖ ⥤ C :=
   (orderDualEquivalence ℕ).inverse ⋙
     (Antitone.dual_left (f := fun n : ℕ ↦ E.cyclesSubobject pq (r₀ + n) (by lia))
@@ -59,8 +62,8 @@ lemma cycleTower_obj (n : ℕ) :
     (E.cycleTower pq).obj (op n) = (E.cyclesSubobject pq (r₀ + n) : C) :=
   rfl
 
-/-- The transition `Z_{r₀ + n}(pq) ⟶ Z_{r₀ + m}(pq)` of the cycle tower, for `m ≤ n`, is the
-inclusion of subobjects. -/
+/-- The transition $`Z_{r_0 + n}(pq) \longrightarrow Z_{r_0 + m}(pq)` of the cycle tower, for
+$`m \le n`, is the inclusion of subobjects. -/
 @[simp]
 lemma cycleTower_map {m n : ℕ} (h : m ≤ n) :
     (E.cycleTower pq).map (homOfLE h).op =
@@ -69,7 +72,7 @@ lemma cycleTower_map {m n : ℕ} (h : m ≤ n) :
   rfl
 
 /-- At a regular position the transitions of the cycle tower are isomorphisms from some index on:
-the decreasing chain `Z_r(pq)` is eventually constant. -/
+the decreasing chain $`Z_r(pq)` is eventually constant. -/
 theorem exists_isIso_cycleTower_map (h : E.IsRegularAt pq) :
     ∃ N, ∀ n, N ≤ n → IsIso ((E.cycleTower pq).map (homOfLE (Nat.le_add_right n 1)).op) := by
   obtain ⟨s, hs, hZ⟩ := (E.isRegularAt_iff_eventually_const_cyclesSubobject pq).1 h
@@ -79,7 +82,7 @@ theorem exists_isIso_cycleTower_map (h : E.IsRegularAt pq) :
   rw [cycleTower_map]
   exact (Subobject.isoOfEq _ _ h).isIso_hom
 
-/-- At a regular position the cycle tower has `lim¹ = 0`: its transitions are eventually
+/-- At a regular position the cycle tower has $`\lim^1 = 0`: its transitions are eventually
 isomorphisms. -/
 theorem isZero_towerLimOne_cycleTower [HasCountableProducts C] (h : E.IsRegularAt pq) :
     IsZero (E.cycleTower pq).towerLimOne := by
@@ -93,8 +96,8 @@ theorem isMittagLefflerTower_cycleTower (h : E.IsRegularAt pq) :
   obtain ⟨N, hN⟩ := E.exists_isIso_cycleTower_map pq h
   exact Functor.isMittagLefflerTower_of_isIso_of_le N hN
 
-/-- `E` is regular at a position whose first-page object is Artinian: the decreasing chain
-`Z_r(pq)` of its subobjects stabilises. -/
+/-- {lean}`E` is regular at a position whose first-page object is Artinian: the decreasing chain
+$`Z_r(pq)` of its subobjects stabilises. -/
 theorem isRegularAt_of_isArtinianObject [IsArtinianObject ((E.page r₀).X pq)] :
     E.IsRegularAt pq := by
   let f : ℕ →o (Subobject ((E.page r₀).X pq))ᵒᵈ :=

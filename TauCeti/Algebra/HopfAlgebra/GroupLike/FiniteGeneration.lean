@@ -14,6 +14,9 @@ import TauCeti.Algebra.Bialgebra.GroupLike.Evaluation
 import TauCeti.Algebra.Bialgebra.GroupLike.Map
 import TauCeti.Algebra.Coalgebra.Comodule.Weight.Regular
 import TauCeti.GroupTheory.Finiteness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite generation of group-like elements
@@ -31,26 +34,26 @@ is automatic when the carrier is torsion-free.
 Conversely, a bialgebra spanned by a finitely generated monoid of group-like elements is of
 finite type, being a quotient of a finitely generated monoid algebra. Over a field this gives the
 finiteness half of the statement that a quotient group of a diagonalizable group is
-diagonalizable: a Hopf algebra `H` that embeds in a finite-type commutative Hopf algebra `K`
+diagonalizable: a Hopf algebra $`H` that embeds in a finite-type commutative Hopf algebra $`K`
 spanned by its group-like elements is spanned by its own group-like elements, which form a
-subgroup of the finitely generated commutative group of group-like elements of `K`, so `H` is of
-finite type. No reducedness of `K` is needed.
+subgroup of the finitely generated commutative group of group-like elements of $`K`, so $`H` is of
+finite type. No reducedness of $`K` is needed.
 
 ## Main declarations
 
-* `TauCeti.GroupLike.fg_of_finiteType_of_linearIndependent_of_groupLikeSetSpan_eq_top`: finite
-  generation when the group-like elements are linearly independent and span.
-* `TauCeti.GroupLike.fg_of_finiteType_of_groupLikeSetSpan_eq_top`: the domain specialization for
-  a torsion-free carrier.
-* `TauCeti.GroupLike.finiteType_of_fg_of_groupLikeSetSpan_eq_top`: a bialgebra spanned by a
+* {forward}`TauCeti.GroupLike.fg_of_finiteType_of_linearIndependent_of_groupLikeSetSpan_eq_top`:
+  finite generation when the group-like elements are linearly independent and span.
+* {forward}`TauCeti.GroupLike.fg_of_finiteType_of_groupLikeSetSpan_eq_top`: the domain
+  specialization for a torsion-free carrier.
+* {forward}`TauCeti.GroupLike.finiteType_of_fg_of_groupLikeSetSpan_eq_top`: a bialgebra spanned by a
   finitely generated monoid of group-like elements is of finite type.
-* `BialgHom.finiteType_of_injective_of_groupLikeSetSpan_eq_top`: over a field, a Hopf algebra
-  embedding in a finite-type commutative Hopf algebra spanned by its group-like elements is of
-  finite type.
+* {forward}`BialgHom.finiteType_of_injective_of_groupLikeSetSpan_eq_top`: over a field, a Hopf
+  algebra embedding in a finite-type commutative Hopf algebra spanned by its group-like elements is
+  of finite type.
 
 ## References
 
-See Milne, *Algebraic Groups*, Proposition 4.23 and Theorems 12.8--12.9.
+See Milne, _Algebraic Groups_, Proposition 4.23 and Theorems 12.8--12.9.
 -/
 
 public section
@@ -101,7 +104,7 @@ theorem fg_of_finiteType_of_groupLikeSetSpan_eq_top
 /-- A bialgebra spanned by its group-like elements is of finite type as soon as they form a
 finitely generated monoid. For a Hopf algebra the group-like elements form a group, and it
 suffices that this group be finitely generated. This is the converse of
-`fg_of_finiteType_of_linearIndependent_of_groupLikeSetSpan_eq_top`, and needs no linear
+{name}`fg_of_finiteType_of_linearIndependent_of_groupLikeSetSpan_eq_top`, and needs no linear
 independence. -/
 theorem finiteType_of_fg_of_groupLikeSetSpan_eq_top
     (R : Type u) (H : Type v) [CommSemiring R] [Semiring H] [Bialgebra R H]
@@ -126,8 +129,8 @@ namespace BialgHom
 
 variable {k H K : Type*} [Field k] [Ring H] [HopfAlgebra k H] [CommRing K] [HopfAlgebra k K]
 
-/-- **Over a field, a Hopf algebra that embeds in a finite-type commutative Hopf algebra spanned
-by its group-like elements is of finite type.** Contravariantly, a quotient group of a
+/-- *Over a field, a Hopf algebra that embeds in a finite-type commutative Hopf algebra spanned
+by its group-like elements is of finite type.* Contravariantly, a quotient group of a
 diagonalizable group of finite type is of finite type. The ambient Hopf algebra need not be
 reduced. -/
 theorem finiteType_of_injective_of_groupLikeSetSpan_eq_top [Algebra.FiniteType k K]

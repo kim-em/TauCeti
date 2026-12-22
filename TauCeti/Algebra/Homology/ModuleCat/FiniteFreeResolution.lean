@@ -19,50 +19,54 @@ import Mathlib.Algebra.Homology.HomologicalComplexBiprod
 import Mathlib.Algebra.Homology.HomotopyCategory.Pretriangulated
 import Mathlib.RingTheory.Finiteness.Prod
 import TauCeti.Algebra.Module.Projective.FreeComplement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite free resolutions of complexes
 
-Let `R` be a (left) Noetherian ring. A complex of `R`-modules whose homology is finitely
+Let $`R` be a (left) Noetherian ring. A complex of $`R`-modules whose homology is finitely
 generated in every degree, and vanishes in high cohomological degrees, receives a
-quasi-isomorphism from a complex of finitely generated free `R`-modules with the same bound:
+quasi-isomorphism from a complex of finitely generated free $`R`-modules with the same bound:
 
-* `ChainComplex.exists_quasiIso_finite_free`: every chain complex `K` of `R`-modules indexed by
-  `ℕ` with finitely generated homology admits a quasi-isomorphism `L ⟶ K` from a chain complex `L`
-  of finitely generated free modules;
-* `CochainComplex.exists_quasiIso_finite_free`: every cochain complex `K` of `R`-modules indexed
-  by `ℤ` with finitely generated cohomology and `Hⁱ(K) = 0` for `i > n` admits a
-  quasi-isomorphism `L ⟶ K` from a cochain complex `L` of finitely generated free modules with
-  `Lⁱ = 0` for `i > n`.
+* {forward}`ChainComplex.exists_quasiIso_finite_free`: every chain complex $`K` of $`R`-modules
+  indexed by $`\mathbb{N}` with finitely generated homology admits a quasi-isomorphism
+  $`L \longrightarrow K` from a chain complex $`L` of finitely generated free modules;
+* {forward}`CochainComplex.exists_quasiIso_finite_free`: every cochain complex $`K` of $`R`-modules
+  indexed by $`\mathbb{Z}` with finitely generated cohomology and $`H^i(K) = 0` for $`i > n` admits
+  a quasi-isomorphism $`L \longrightarrow K` from a cochain complex $`L` of finitely generated free
+  modules with $`L^i = 0` for $`i > n`.
 
-The terms of `K` themselves need not be finitely generated. This is the first step of the lemma
-of Mumford and Grothendieck on cohomology and base change: for a proper morphism `X ⟶ Spec R` and
-a coherent sheaf on `X` flat over `R`, the Čech complex of the sheaf has finitely generated
-cohomology and flat terms, and it is replaced by such a complex `L` of finite free modules.
+The terms of $`K` themselves need not be finitely generated. This is the first step of the lemma of
+Mumford and Grothendieck on cohomology and base change: for a proper morphism
+$`X \longrightarrow \operatorname{Spec} R` and a coherent sheaf on $`X` flat over $`R`, the Čech
+complex of the sheaf has finitely generated cohomology and flat terms, and it is replaced by such a
+complex $`L` of finite free modules.
 
-The chain complex `L` is built one degree at a time, as in Hartshorne's proof. Suppose that
-`L₀, …, L_k` and the components `g_i : L_i → K_i` of the chain map are constructed, with
-`H_i(g)` bijective for `i < k`, and every cycle of `K_k` the sum of a boundary and the image of
-an element of the submodule `Z ⊆ L_k` of cycles of `L`. Choose finitely many generators of the
-submodule of those `z ∈ Z` with `g_k z` a boundary of `K`, which is finitely generated because
-`R` is Noetherian, together with elements of `K_{k+1}` whose boundaries are their images, and
-finitely many cycles of `K_{k+1}` representing generators of `H_{k+1}(K)`. The free module
-`L_{k+1}` on these generators, with the evident maps to `L_k` and `K_{k+1}`, makes `H_k(g)`
-injective, and every cycle of `K_{k+1}` the sum of a boundary and the image of a cycle of
-`L_{k+1}`, so that `H_{k+1}(g)` will be surjective onto `H_{k+1}(K)`. The cochain complex
-version follows by applying the chain complex version to the canonical truncation of `K` in
-degrees `≤ n`, reindexed by `ℕ`.
+The chain complex $`L` is built one degree at a time, as in Hartshorne's proof. Suppose that
+$`L_0, \ldots, L_k` and the components $`g_i : L_i \to K_i` of the chain map are constructed, with
+$`H_i(g)` bijective for $`i < k`, and every cycle of $`K_k` the sum of a boundary and the image of
+an element of the submodule $`Z \subseteq L_k` of cycles of $`L`. Choose finitely many generators of
+the submodule of those $`z \in Z` with $`g_k z` a boundary of $`K`, which is finitely generated
+because $`R` is Noetherian, together with elements of $`K_{k+1}` whose boundaries are their images,
+and finitely many cycles of $`K_{k+1}` representing generators of $`H_{k+1}(K)`. The free module
+$`L_{k+1}` on these generators, with the evident maps to $`L_k` and $`K_{k+1}`, makes $`H_k(g)`
+injective, and every cycle of $`K_{k+1}` the sum of a boundary and the image of a cycle of
+$`L_{k+1}`, so that $`H_{k+1}(g)` will be surjective onto $`H_{k+1}(K)`. The cochain complex version
+follows by applying the chain complex version to the canonical truncation of $`K` in degrees
+$`\le n`, reindexed by $`\mathbb{N}`.
 
-Over an arbitrary ring, a bounded above complex of finitely generated projective modules is
-homotopy equivalent to one of finitely generated free modules
-(`CochainComplex.exists_homotopyEquiv_finite_free`). Its direct sum with the contractible mapping
-cone of the identity of a suitable complex of projective complements, chosen by descending
+Over an arbitrary ring, a bounded above complex of finitely generated projective modules is homotopy
+equivalent to one of finitely generated free modules
+({forward}`CochainComplex.exists_homotopyEquiv_finite_free`). Its direct sum with the contractible
+mapping cone of the identity of a suitable complex of projective complements, chosen by descending
 induction on the degree, has finitely generated free terms.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Lemma III.12.3.
-* D. Mumford, *Abelian Varieties*, Tata Institute, 1970, §5, the lemma on cohomology and base
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Lemma III.12.3.
+* D. Mumford, _Abelian Varieties_, Tata Institute, 1970, §5, the lemma on cohomology and base
   change.
 -/
 
@@ -80,16 +84,18 @@ namespace FiniteFreeResolution
 
 variable (K : ChainComplex (ModuleCat.{u} R) ℕ)
 
-/-- A finite free resolution of `K` constructed up to degree `k`: the free module `L_k` on the
-finite type `ι`, the degree-`k` component `g` of the chain map, and the submodule `Z` of cycles of
-`L_k`, such that every cycle of `K_k` is the image of a cycle in `Z` up to a boundary. -/
+/-- A finite free resolution of {lean}`K` constructed up to degree {lean}`k`: the free module $`L_k`
+on the finite type $`\iota`, the degree-{lean}`k` component $`g` of the chain map, and the submodule
+{forward}`ChainComplex.FiniteFreeResolution.Stage.Z` of cycles of $`L_k`, such that every cycle of
+$`K_k` is the image of a cycle in {forward}`ChainComplex.FiniteFreeResolution.Stage.Z` up to a
+boundary. -/
 private structure Stage (k : ℕ) where
-  /-- The index type of the basis of `L_k`. -/
+  /-- The index type of the basis of $`L_k`. -/
   ι : Type
   [fintype : Fintype ι]
-  /-- The degree-`k` component of the chain map. -/
+  /-- The degree-{lean}`k` component of the chain map. -/
   g : (ι → R) →ₗ[R] K.X k
-  /-- The cycles of `L_k`. -/
+  /-- The cycles of $`L_k`. -/
   Z : Submodule R (ι → R)
   surj : ∀ x : K.X k, (∀ l, K.d k l x = 0) →
     ∃ z ∈ Z, ∃ y : K.X (k + 1), g z + K.d (k + 1) k y = x
@@ -98,17 +104,18 @@ attribute [instance] Stage.fintype
 
 variable {K}
 
-/-- The next degree `L_{k+1}` of a finite free resolution: the differential `δ` to `L_k` and the
-component `g` of the chain map, compatible with each other, such that the boundaries of `L_k`
-are the cycles of `Z` sent to boundaries, and every cycle of `K_{k+1}` comes from a cycle of
-`L_{k+1}` up to a boundary. -/
+/-- The next degree $`L_{k+1}` of a finite free resolution: the differential
+{forward}`ChainComplex.FiniteFreeResolution.Stage.Extension.δ` to $`L_k` and the component $`g` of
+the chain map, compatible with each other, such that the boundaries of $`L_k` are the cycles of
+{name (full := ChainComplex.FiniteFreeResolution.Stage.Z)}`Z` sent to boundaries, and every cycle of
+$`K_{k+1}` comes from a cycle of $`L_{k+1}` up to a boundary. -/
 private structure Stage.Extension {k : ℕ} (S : Stage K k) where
-  /-- The index type of the basis of `L_{k+1}`. -/
+  /-- The index type of the basis of $`L_{k+1}`. -/
   ι : Type
   [fintype : Fintype ι]
-  /-- The differential `L_{k+1} → L_k`. -/
+  /-- The differential $`L_{k+1} \to L_k`. -/
   δ : (ι → R) →ₗ[R] (S.ι → R)
-  /-- The degree-`(k + 1)` component of the chain map. -/
+  /-- The degree-$`(k + 1)` component of the chain map. -/
   g : (ι → R) →ₗ[R] K.X (k + 1)
   range_le : LinearMap.range δ ≤ S.Z
   comm : ∀ v, K.d (k + 1) k (g v) = S.g (δ v)
@@ -118,7 +125,7 @@ private structure Stage.Extension {k : ℕ} (S : Stage K k) where
 
 attribute [instance] Stage.Extension.fintype
 
-/-- The stage in degree `k + 1` given by an extension. -/
+/-- The stage in degree $`k + 1` given by an extension. -/
 private def Stage.Extension.toStage {k : ℕ} {S : Stage K k} (E : S.Extension) :
     Stage K (k + 1) where
   ι := E.ι
@@ -126,8 +133,8 @@ private def Stage.Extension.toStage {k : ℕ} {S : Stage K k} (E : S.Extension) 
   Z := LinearMap.ker E.δ
   surj x hx := E.surj x (hx k)
 
-/-- Over a Noetherian ring, a stage extends to the next degree when the homology of `K` there is
-finitely generated. -/
+/-- Over a Noetherian ring, a stage extends to the next degree when the homology of {lean}`K` there
+is finitely generated. -/
 private lemma Stage.nonempty_extension [IsNoetherianRing R] {k : ℕ} (S : Stage K k)
     (hK : Module.Finite R (K.homology (k + 1))) : Nonempty S.Extension := by
   classical
@@ -167,7 +174,7 @@ private noncomputable def Stage.extension [IsNoetherianRing R] {k : ℕ} (S : St
 variable (K)
 
 /-- The stage in degree zero: the free module on finitely many cycles representing generators of
-`H₀(K)`, all of whose elements are cycles. -/
+$`H_0(K)`, all of whose elements are cycles. -/
 private noncomputable def stageZero (hK : Module.Finite R (K.homology 0)) : Stage K 0 where
   ι := Fin (K.exists_fin_moduleCat_cycles_generating hK (ChainComplex.prev ℕ 0)).choose
   g := Fintype.linearCombination R
@@ -188,18 +195,18 @@ private noncomputable def stage : (k : ℕ) → Stage K k
 /-- Every element of the free module in degree zero is a cycle. -/
 private lemma stage_zero_Z : (stage K hK 0).Z = ⊤ := rfl
 
-/-- The stage in degree `k + 1` is, by definition, the stage of the chosen extension of the stage
-in degree `k`: its basis is the extension's basis, so `L_{k+1}` is the free module on it, and its
-chain map component is that of the extension. -/
+/-- The stage in degree $`k + 1` is, by definition, the stage of the chosen extension of the stage
+in degree {lean}`k`: its basis is the extension's basis, so $`L_{k+1}` is the free module on it, and
+its chain map component is that of the extension. -/
 private lemma stage_succ_g (k : ℕ) :
     (stage K hK (k + 1)).g = ((stage K hK k).extension (hK (k + 1))).g := rfl
 
-/-- The cycles of `L_{k+1}` are the kernel of the extension's differential to `L_k`. -/
+/-- The cycles of $`L_{k+1}` are the kernel of the extension's differential to $`L_k`. -/
 private lemma stage_succ_Z (k : ℕ) :
     (stage K hK (k + 1)).Z = LinearMap.ker ((stage K hK k).extension (hK (k + 1))).δ := rfl
 
-/-- The finite free resolution of `K`. It is reducible so that its terms are seen to be the free
-modules `ι → R` of the stages. -/
+/-- The finite free resolution of {lean}`K`. It is reducible so that its terms are seen to be the
+free modules $`\iota \to R` of the stages. -/
 private noncomputable abbrev resolution : ChainComplex (ModuleCat.{u} R) ℕ :=
   ChainComplex.of (fun k ↦ ModuleCat.of R ((stage K hK k).ι → R))
     (fun k ↦ ModuleCat.ofHom ((stage K hK k).extension (hK (k + 1))).δ)
@@ -211,7 +218,7 @@ private lemma resolution_d_apply (k : ℕ) (z : (resolution K hK).X (k + 1)) :
   simp only [resolution, ChainComplex.of_d]
   exact ModuleCat.ofHom_apply _ z
 
-/-- The quasi-isomorphism from the finite free resolution to `K`. -/
+/-- The quasi-isomorphism from the finite free resolution to {lean}`K`. -/
 private noncomputable def toComplex : resolution K hK ⟶ K where
   f k := ModuleCat.ofHom (stage K hK k).g
   comm' := by
@@ -221,7 +228,8 @@ private noncomputable def toComplex : resolution K hK ⟶ K where
     rw [stage_succ_g, resolution_d_apply]
     exact ((stage K hK k).extension (hK (k + 1))).comm z
 
-/-- The submodule `Z` of a stage consists of the cycles of the resolution. -/
+/-- The submodule {name (full := ChainComplex.FiniteFreeResolution.Stage.Z)}`Z` of a stage consists
+of the cycles of the resolution. -/
 private lemma mem_Z_iff (k : ℕ) (z : (stage K hK k).ι → R) :
     z ∈ (stage K hK k).Z ↔ (resolution K hK).d k ((ComplexShape.down ℕ).next k) z = 0 := by
   cases k with
@@ -275,8 +283,8 @@ private lemma quasiIsoAt_toComplex (k : ℕ) : QuasiIsoAt (toComplex K hK) k := 
 end FiniteFreeResolution
 
 open FiniteFreeResolution in
-/-- Over a Noetherian ring, every chain complex of modules indexed by `ℕ` whose homology is
-finitely generated in every degree receives a quasi-isomorphism from a chain complex of finitely
+/-- Over a Noetherian ring, every chain complex of modules indexed by $`\mathbb{N}` whose homology
+is finitely generated in every degree receives a quasi-isomorphism from a chain complex of finitely
 generated free modules. -/
 theorem exists_quasiIso_finite_free [IsNoetherianRing R] (K : ChainComplex (ModuleCat.{u} R) ℕ)
     (hK : ∀ k, Module.Finite R (K.homology k)) :
@@ -296,9 +304,10 @@ open HomologicalComplex
 
 variable {R : Type u} [Ring R]
 
-/-- Over a Noetherian ring, every cochain complex `K` of modules indexed by `ℤ` whose cohomology
-is finitely generated in every degree and vanishes in degrees `> n` receives a quasi-isomorphism
-from a cochain complex of finitely generated free modules that vanishes in degrees `> n`. -/
+/-- Over a Noetherian ring, every cochain complex {lean}`K` of modules indexed by $`\mathbb{Z}`
+whose cohomology is finitely generated in every degree and vanishes in degrees $`> n` receives a
+quasi-isomorphism from a cochain complex of finitely generated free modules that vanishes in degrees
+$`> n`. -/
 theorem exists_quasiIso_finite_free [IsNoetherianRing R] (K : CochainComplex (ModuleCat.{u} R) ℤ)
     (n : ℤ) [K.IsLE n] (hK : ∀ i, Module.Finite R (K.homology i)) :
     ∃ (L : CochainComplex (ModuleCat.{u} R) ℤ) (φ : L ⟶ K), L.IsStrictlyLE n ∧ QuasiIso φ ∧
@@ -325,8 +334,8 @@ theorem exists_quasiIso_finite_free [IsNoetherianRing R] (K : CochainComplex (Mo
 
 namespace FiniteFreeReplacement
 
-/-- `Module.Projective.exists_prod_linearEquiv_fin`, with the complement bundled as a module and
-the finite free module forgotten. -/
+/-- {name}`Module.Projective.exists_prod_linearEquiv_fin`, with the complement bundled as a module
+and the finite free module forgotten. -/
 private theorem exists_free_prod (M : Type u) [AddCommGroup M] [Module R M] [Module.Finite R M]
     [Module.Projective R M] :
     ∃ N : ModuleCat.{u} R, Module.Finite R N ∧ Module.Projective R N ∧ Module.Free R (M × N) := by
@@ -336,9 +345,9 @@ private theorem exists_free_prod (M : Type u) [AddCommGroup M] [Module R M] [Mod
 variable (P : CochainComplex (ModuleCat.{u} R) ℤ) (b : ℤ)
   (hP : ∀ i, Module.Finite R (P.X i) ∧ Module.Projective R (P.X i))
 
-/-- The complements added to `P` in degree `b - k`: `complement P b hP 0` is zero, and
-`complement P b hP (k + 1)` is a finitely generated projective module whose product with
-`P^{b-k} × complement P b hP k` is free. -/
+/-- The complements added to {lean}`P` in degree $`b - k`: {lean}`complement P b hP 0` is zero, and
+$`\operatorname{complement}(P, b, hP, k + 1)` is a finitely generated projective module whose
+product with $`P^{b-k} \times \operatorname{complement}(P, b, hP, k)` is free. -/
 private noncomputable def complement :
     ℕ → {N : ModuleCat.{u} R // Module.Finite R N ∧ Module.Projective R N}
   | 0 => ⟨.of R (Fin 0 → R), inferInstance, inferInstance⟩
@@ -361,8 +370,8 @@ private theorem free_prod_complement (k : ℕ) :
   exact (exists_free_prod (R := R) (P.X (b - k) × (complement P b hP k).val)).choose_spec.right
     |>.right
 
-/-- The complex with zero differential whose term in degree `i` is the complement
-`complement P b hP (b + 1 - i)`, which vanishes in degrees `i > b`. -/
+/-- The complex with zero differential whose term in degree $`i` is the complement
+$`\operatorname{complement}(P, b, hP, b + 1 - i)`, which vanishes in degrees $`i > b`. -/
 private noncomputable def gradedComplement : CochainComplex (ModuleCat.{u} R) ℤ :=
   CochainComplex.of (fun i ↦ (complement P b hP (b + 1 - i).toNat).val) (fun _ ↦ 0)
     fun _ ↦ zero_comp
@@ -374,8 +383,8 @@ private theorem gradedComplement_X (i : ℤ) :
 end FiniteFreeReplacement
 
 open FiniteFreeReplacement in
-/-- Every bounded above cochain complex `P` of finitely generated projective modules is homotopy
-equivalent to a cochain complex of finitely generated free modules with the same bound. -/
+/-- Every bounded above cochain complex {lean}`P` of finitely generated projective modules is
+homotopy equivalent to a cochain complex of finitely generated free modules with the same bound. -/
 theorem exists_homotopyEquiv_finite_free (P : CochainComplex (ModuleCat.{u} R) ℤ) (b : ℤ)
     [P.IsStrictlyLE b] (hP : ∀ i, Module.Finite R (P.X i) ∧ Module.Projective R (P.X i)) :
     ∃ L : CochainComplex (ModuleCat.{u} R) ℤ, Nonempty (HomotopyEquiv P L) ∧ L.IsStrictlyLE b ∧

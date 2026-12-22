@@ -10,59 +10,67 @@ public import TauCeti.Algebra.Homology.LinearHomComplex.Curry
 public import TauCeti.Algebra.Homology.LinearHomComplex.DualTensor
 public import TauCeti.Algebra.Homology.LinearHomComplex.Tensor.Basic
 public import TauCeti.Algebra.Homology.ModuleCat.Tensor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Reading functionals on `A ⊗ B∨` as operators from `A` to `B`
+# Reading functionals on $`A \otimes B\lor` as operators from $`A` to $`B`
 
-Let `A` and `B` be cochain complexes of modules over a commutative ring `R`, with dual complexes
-`A∨ = Hom(A, R[0])` and `B∨`, the `R`-linear Hom complexes into the tensor unit. An operation
-from `A` to `B` is often recorded as a functional on the external kernel `A ⊗ B∨`, for instance
-when it counts points of zero-dimensional moduli spaces whose orientation lines are tensor
-products of the lines of the inputs with the duals of the lines of the outputs. This file
-identifies such functionals with operators, with the Koszul signs of Mathlib's totalized tensor
-product and Hom complex, and compares the two standard ways of doing so.
+Let $`A` and $`B` be cochain complexes of modules over a commutative ring $`R`, with dual complexes
+$`A\lor = \operatorname{Hom}(A, R[0])` and $`B\lor`, the $`R`-linear Hom complexes into the tensor
+unit. An operation from $`A` to $`B` is often recorded as a functional on the external kernel
+$`A \otimes B\lor`, for instance when it counts points of zero-dimensional moduli spaces whose
+orientation lines are tensor products of the lines of the inputs with the duals of the lines of the
+outputs. This file identifies such functionals with operators, with the Koszul signs of Mathlib's
+totalized tensor product and Hom complex, and compares the two standard ways of doing so.
 
-**Currying and the bidual map.** Currying identifies `(A ⊗ B∨)∨` with `Hom(A, B∨∨)`
-(`TauCeti.linearHomComplexCurryIso`), and the chain-compatible bidual map
-`j : B ⟶ B∨∨` (`CochainComplex.bidualHom`) is an isomorphism when every term of `B` is reflexive.
-Together they give the isomorphism of complexes
+*Currying and the bidual map.* Currying identifies $`(A \otimes B\lor)\lor` with
+$`\operatorname{Hom}(A, B\lor\lor)` ({name}`TauCeti.linearHomComplexCurryIso`), and the
+chain-compatible bidual map $`j : B \longrightarrow B\lor\lor` ({name}`CochainComplex.bidualHom`) is
+an isomorphism when every term of $`B` is reflexive. Together they give the isomorphism of complexes
 
-`TauCeti.linearHomComplexTensorDualIso A B : (A ⊗ B∨)∨ ≅ Hom(A, B)`,
+{forward}`TauCeti.linearHomComplexTensorDualIso` $`A` $`B` :
+$`(A \otimes B\lor)\lor \cong \operatorname{Hom}(A, B)`,
 
-defined in `TauCeti.Algebra.Homology.LinearHomComplex.DualTensor`; this file computes its signs.
+defined in {module}`TauCeti.Algebra.Homology.LinearHomComplex.DualTensor`; this file computes its
+signs.
 
-On a functional `w` of degree `n`, an element `a` of `Aᵖ` and a form `φ` on `B^(p + n)`, the
-operator `T` of `w` satisfies
-`φ (T a) = (-1)^(p + n) w (a ⊗ φ)`
-(`TauCeti.linearDualXEquiv_linearHomComplexTensorDualIso_hom_f_apply`); the sign is the sign of
-`j` in degree `p + n`, and it is what makes `w ↦ T` commute with the differentials, so that
-`linearHomComplexTensorDualIso` is an isomorphism of complexes. Degree-zero cocycles are morphisms
-of complexes, so a chain map `A ⊗ B∨ ⟶ R[0]` is read as a chain map `A ⟶ B`
-(`TauCeti.linearHomComplexTensorDualHomEquiv`).
+On a functional $`w` of degree $`n`, an element $`a` of $`A^p` and a form $`\varphi` on
+$`B^{p + n}`, the operator $`T` of $`w` satisfies
+$`\varphi (T a) = (-1)^{p + n} w (a \otimes \varphi)`
+({forward}`TauCeti.linearDualXEquiv_linearHomComplexTensorDualIso_hom_f_apply`); the sign is the
+sign of $`j` in degree $`p + n`, and it is what makes $`w \mapsto T` commute with the differentials,
+so that {forward}`TauCeti.linearHomComplexTensorDualIso` is an isomorphism of complexes. Degree-zero
+cocycles are morphisms of complexes, so a chain map $`A \otimes B\lor \longrightarrow R[0]` is read
+as a chain map $`A \longrightarrow B` ({forward}`TauCeti.linearHomComplexTensorDualHomEquiv`).
 
-**Through the dual of a tensor product.** The other reading inverts the comparison
-`B∨∨ ⊗ A∨ ⟶ (A ⊗ B∨)∨` (`TauCeti.linearHomComplexDualDistrib`), then inverts `j` on the first
-factor and contracts with the dual-tensor comparison `B ⊗ A∨ ⟶ Hom(A, B)`
-(`TauCeti.linearHomComplexDualTensor`). The comparison of the dual of a tensor product is the
-dual-tensor comparison into `B∨` followed by uncurrying
-(`TauCeti.linearHomComplexDualDistrib_comp_linearHomComplexCurryIso_hom`). Consequently:
+*Through the dual of a tensor product.* The other reading inverts the comparison
+$`B\lor\lor \otimes A\lor \longrightarrow (A \otimes B\lor)\lor`
+({name}`TauCeti.linearHomComplexDualDistrib`), then inverts $`j` on the first factor and contracts
+with the dual-tensor comparison $`B \otimes A\lor \longrightarrow \operatorname{Hom}(A, B)`
+({name}`TauCeti.linearHomComplexDualTensor`). The comparison of the dual of a tensor product is the
+dual-tensor comparison into $`B\lor` followed by uncurrying
+({forward}`TauCeti.linearHomComplexDualDistrib_comp_linearHomComplexCurryIso_hom`). Consequently:
 
-* `B∨ ⊗ A∨ ⟶ (A ⊗ B)∨` is an isomorphism for every `B` as soon as `A` has finitely many nonzero
-  terms, all finitely generated projective (`TauCeti.isIso_linearHomComplexDualDistrib`, in
-  `TauCeti.Algebra.Homology.LinearHomComplex.DualTensor`);
-* the two readings agree: the dual-tensor comparison is `j ⊗ A∨`, then the comparison and then
-  `linearHomComplexTensorDualIso`
-  (`TauCeti.linearHomComplexDualTensor_eq_comp_linearHomComplexTensorDualIso_hom`). So when the
-  comparison is invertible, `linearHomComplexTensorDualIso` is its inverse, then the inverse of
-  `j` on the first factor, then the dual-tensor comparison
-  (`TauCeti.linearHomComplexTensorDualIso_hom_eq_inv_comp`), and that reading of a functional
-  carries the sign given above.
+* $`B\lor \otimes A\lor \longrightarrow (A \otimes B)\lor` is an isomorphism for every $`B` as soon
+  as $`A` has finitely many nonzero terms, all finitely generated projective
+  ({name}`TauCeti.isIso_linearHomComplexDualDistrib`, in
+  {module}`TauCeti.Algebra.Homology.LinearHomComplex.DualTensor`);
+* the two readings agree: the dual-tensor comparison is $`j \otimes A\lor`, then the comparison and
+  then {forward}`TauCeti.linearHomComplexTensorDualIso`
+  ({forward}`TauCeti.linearHomComplexDualTensor_eq_comp_linearHomComplexTensorDualIso_hom`). So when
+  the comparison is invertible, {forward}`TauCeti.linearHomComplexTensorDualIso` is its inverse,
+  then the inverse of $`j` on the first factor, then the dual-tensor comparison
+  ({forward}`TauCeti.linearHomComplexTensorDualIso_hom_eq_inv_comp`), and that reading of a
+  functional carries the sign given above.
 
 ## References
 
-* C. A. Weibel, *An introduction to homological algebra*, Section 2.7, on the Hom and tensor
+* C. A. Weibel, _An introduction to homological algebra_, Section 2.7, on the Hom and tensor
   complexes and their sign conventions.
-* Mathlib's `TensorProduct.dualDistrib` and `dualTensorHom` for the degreewise comparisons.
+* Mathlib's {name}`TensorProduct.dualDistrib` and {name}`dualTensorHom` for the degreewise
+  comparisons.
 -/
 
 public section
@@ -80,9 +88,11 @@ section DualDistrib
 
 variable (R) (A B : CochainComplex (ModuleCat.{v} R) ℤ)
 
-/-- **The dual of a tensor product through currying.** The comparison `B∨ ⊗ A∨ ⟶ (A ⊗ B)∨`,
-`(g ⊗ f)(a ⊗ b) = f(a) g(b)`, followed by currying `(A ⊗ B)∨ ≅ Hom(A, B∨)`, is the dual-tensor
-comparison `B∨ ⊗ A∨ ⟶ Hom(A, B∨)`, `g ⊗ f ↦ (a ↦ f(a) • g)`. -/
+/-- *The dual of a tensor product through currying.* The comparison
+$`B\lor \otimes A\lor \longrightarrow (A \otimes B)\lor`, $`(g \otimes f)(a \otimes b) = f(a) g(b)`,
+followed by currying $`(A \otimes B)\lor \cong \operatorname{Hom}(A, B\lor)`, is the dual-tensor
+comparison $`B\lor \otimes A\lor \longrightarrow \operatorname{Hom}(A, B\lor)`,
+$`g \otimes f \mapsto (a \mapsto f(a) \cdot g)`. -/
 theorem linearHomComplexDualDistrib_comp_linearHomComplexCurryIso_hom :
     linearHomComplexDualDistrib R A B ≫ (linearHomComplexCurryIso A B (𝟙_ _)).hom =
       linearHomComplexDualTensor R A (linearHomComplex R B (𝟙_ _)) := by
@@ -126,9 +136,10 @@ section TensorDual
 
 variable {A B : CochainComplex (ModuleCat.{v} R) ℤ} [∀ p, Module.IsReflexive R (B.X p)]
 
-/-- **The sign of the operator of a functional.** The operator `T` of a functional `w` of degree
-`n` on `A ⊗ B∨` satisfies `φ (T a) = (-1)^(p + n) w (a ⊗ φ)` for `a` in `Aᵖ` and a form `φ` on
-`B^(p + n)`, of degree `q = -(p + n)`. -/
+/-- *The sign of the operator of a functional.* The operator $`T` of a functional {lean}`w` of
+degree {lean}`n` on $`A \otimes B\lor` satisfies
+$`\varphi (T a) = (-1)^{p + n} w (a \otimes \varphi)` for {lean}`a` in $`A^p` and a form {lean}`φ`
+on $`B^{p + n}`, of degree $`q = -(p + n)`. -/
 theorem linearDualXEquiv_linearHomComplexTensorDualIso_hom_f_apply {n p q : ℤ} (hpq : p + n + q = 0)
     (w : (linearDual R (A ⊗ linearDual R B)).X n) (a : A.X p) (φ : (linearDual R B).X q) :
     linearDualXEquiv B hpq φ
@@ -144,9 +155,10 @@ theorem linearDualXEquiv_linearHomComplexTensorDualIso_hom_f_apply {n p q : ℤ}
     ModuleCat.hom_comp, LinearMap.comp_apply, Cochain.curry_v_hom_apply_v_hom_apply _ rfl a _ φ rfl,
     linearDualXEquiv_apply, Cochain.toSingleEquiv_apply, ModuleCat.hom_comp, LinearMap.comp_apply]
 
-/-- **The functional of an operator.** The functional `w` of an operator `T` of degree `n` from
-`A` to `B` takes the value `w (a ⊗ φ) = (-1)^(p + n) φ (T a)` on `a` in `Aᵖ` and a form `φ` on
-`B^(p + n)`. -/
+/-- *The functional of an operator.* The functional $`w` of an operator {lean}`T` of degree
+{lean}`n` from {lean}`A` to {lean}`B` takes the value
+$`w (a \otimes \varphi) = (-1)^{p + n} \varphi (T a)` on {lean}`a` in $`A^p` and a form {lean}`φ` on
+$`B^{p + n}`. -/
 @[simp]
 theorem linearDualXEquiv_linearHomComplexTensorDualIso_inv_f_apply {n p q : ℤ} (hpq : p + n + q = 0)
     (T : (linearHomComplex R A B).X n) (a : A.X p) (φ : (linearDual R B).X q) :
@@ -166,9 +178,10 @@ theorem linearDualXEquiv_linearHomComplexTensorDualIso_inv_f_apply {n p q : ℤ}
 
 variable (R A B)
 
-/-- **The two readings of a functional agree.** The dual-tensor comparison `B ⊗ A∨ ⟶ Hom(A, B)`
-is the bidual map `j` on the first factor, then the comparison `B∨∨ ⊗ A∨ ⟶ (A ⊗ B∨)∨`, then
-`TauCeti.linearHomComplexTensorDualIso`. -/
+/-- *The two readings of a functional agree.* The dual-tensor comparison
+$`B \otimes A\lor \longrightarrow \operatorname{Hom}(A, B)` is the bidual map $`j` on the first
+factor, then the comparison $`B\lor\lor \otimes A\lor \longrightarrow (A \otimes B\lor)\lor`, then
+{name}`TauCeti.linearHomComplexTensorDualIso`. -/
 theorem linearHomComplexDualTensor_eq_comp_linearHomComplexTensorDualIso_hom :
     linearHomComplexDualTensor R A B =
       bidualHom B ▷ linearHomComplex R A (𝟙_ _) ≫
@@ -178,11 +191,13 @@ theorem linearHomComplexDualTensor_eq_comp_linearHomComplexTensorDualIso_hom :
     ← comp_whiskerRight_assoc, IsIso.inv_hom_id, id_whiskerRight, Category.id_comp]
   exact (linearHomComplexDualDistrib_comp_linearHomComplexTensorDualIso_hom A B).symm
 
-/-- **Reading a functional through the dual of a tensor product.** When the comparison
-`B∨∨ ⊗ A∨ ⟶ (A ⊗ B∨)∨` is an isomorphism, for instance when `A` has finitely many nonzero terms,
-all finitely generated projective (`TauCeti.isIso_linearHomComplexDualDistrib`), the isomorphism
-`TauCeti.linearHomComplexTensorDualIso` is its inverse, followed by the inverse of the bidual map
-`j` on the first factor and the dual-tensor comparison `B ⊗ A∨ ⟶ Hom(A, B)`. -/
+/-- *Reading a functional through the dual of a tensor product.* When the comparison
+$`B\lor\lor \otimes A\lor \longrightarrow (A \otimes B\lor)\lor` is an isomorphism, for instance
+when {lean}`A` has finitely many nonzero terms, all finitely generated projective
+({name}`TauCeti.isIso_linearHomComplexDualDistrib`), the isomorphism
+{name}`TauCeti.linearHomComplexTensorDualIso` is its inverse, followed by the inverse of the bidual
+map $`j` on the first factor and the dual-tensor comparison
+$`B \otimes A\lor \longrightarrow \operatorname{Hom}(A, B)`. -/
 theorem linearHomComplexTensorDualIso_hom_eq_inv_comp
     [IsIso (linearHomComplexDualDistrib R A (linearDual R B))] :
     (linearHomComplexTensorDualIso A B).hom =
@@ -192,10 +207,10 @@ theorem linearHomComplexTensorDualIso_hom_eq_inv_comp
     ← Category.assoc (inv (bidualHom B) ▷ _), ← comp_whiskerRight, IsIso.inv_hom_id,
     id_whiskerRight, Category.id_comp, IsIso.inv_hom_id_assoc]
 
-/-- **Chain maps out of `A ⊗ B∨` into `R[0]` are chain maps from `A` to `B`**, when every term of
-`B` is reflexive: currying, followed by the inverse of the chain-compatible bidual map. On
-elements it is characterized by
-`TauCeti.linearDualXEquiv_linearHomComplexTensorDualHomEquiv_f_apply`. -/
+/-- *Chain maps out of $`A \otimes B\lor` into $`R[0]` are chain maps from {lean}`A` to {lean}`B`*,
+when every term of {lean}`B` is reflexive: currying, followed by the inverse of the chain-compatible
+bidual map. On elements it is characterized by
+{forward}`TauCeti.linearDualXEquiv_linearHomComplexTensorDualHomEquiv_f_apply`. -/
 noncomputable def linearHomComplexTensorDualHomEquiv :
     (A ⊗ linearDual R B ⟶ 𝟙_ _) ≃ (A ⟶ B) :=
   (linearHomComplexHomEquiv A (linearDual R B) (𝟙_ _)).trans
@@ -203,22 +218,23 @@ noncomputable def linearHomComplexTensorDualHomEquiv :
 
 variable {R A B}
 
-/-- `TauCeti.linearHomComplexTensorDualHomEquiv` is the curried morphism followed by the inverse
-of the bidual map. -/
+/-- {name}`TauCeti.linearHomComplexTensorDualHomEquiv` is the curried morphism followed by the
+inverse of the bidual map. -/
 theorem linearHomComplexTensorDualHomEquiv_apply (F : A ⊗ linearDual R B ⟶ 𝟙_ _) :
     linearHomComplexTensorDualHomEquiv R A B F =
       linearHomComplexHomEquiv A (linearDual R B) (𝟙_ _) F ≫ inv (bidualHom B) := by
   simp [linearHomComplexTensorDualHomEquiv]
 
-/-- `TauCeti.linearHomComplexTensorDualHomEquiv` sends a chain map `T : A ⟶ B` back to the
-uncurried form of `T` followed by the bidual map. -/
+/-- {name}`TauCeti.linearHomComplexTensorDualHomEquiv` sends a chain map $`T : A \longrightarrow B`
+back to the uncurried form of {lean}`T` followed by the bidual map. -/
 theorem linearHomComplexTensorDualHomEquiv_symm_apply (T : A ⟶ B) :
     (linearHomComplexTensorDualHomEquiv R A B).symm T =
       (linearHomComplexHomEquiv A (linearDual R B) (𝟙_ _)).symm (T ≫ bidualHom B) := by
   simp [linearHomComplexTensorDualHomEquiv]
 
-/-- The chain map `T` read from a chain map `F : A ⊗ B∨ ⟶ R[0]` satisfies
-`φ (T a) = (-1)^p F (a ⊗ φ)` for `a` in `Aᵖ` and a form `φ` on `Bᵖ`, of degree `-p`. -/
+/-- The chain map $`T` read from a chain map $`F : A \otimes B\lor \longrightarrow R[0]` satisfies
+$`\varphi (T a) = (-1)^p F (a \otimes \varphi)` for {lean}`a` in $`A^p` and a form {lean}`φ` on
+$`B^p`, of degree $`-p`. -/
 @[simp]
 theorem linearDualXEquiv_linearHomComplexTensorDualHomEquiv_f_apply
     (F : A ⊗ linearDual R B ⟶ 𝟙_ _) {p : ℤ} (a : A.X p) (φ : (linearDual R B).X (-p)) :
@@ -232,9 +248,10 @@ theorem linearDualXEquiv_linearHomComplexTensorDualHomEquiv_f_apply
     Cochain.toSingleEquiv_apply, ModuleCat.hom_comp, LinearMap.comp_apply]
   exact congrArg _ (linearHomComplexHomEquiv_f_hom_apply_v_hom_apply F a (neg_add_cancel p) φ)
 
-/-- **Reading a functional transported along an isomorphism.** For an isomorphism
-`e : K ≅ A ⊗ B∨` and a chain map `F : K ⟶ R[0]`, the chain map `T` read from `e⁻¹ ≫ F` satisfies
-`φ (T a) = (-1)^p F z` whenever `e` sends `z` to `a ⊗ φ`. -/
+/-- *Reading a functional transported along an isomorphism.* For an isomorphism
+$`e : K \cong A \otimes B\lor` and a chain map $`F : K \longrightarrow R[0]`, the chain map $`T`
+read from $`e^{-1} \gg F` satisfies $`\varphi (T a) = (-1)^p F z` whenever {lean}`e` sends {lean}`z`
+to $`a \otimes \varphi`. -/
 theorem linearDualXEquiv_linearHomComplexTensorDualHomEquiv_inv_comp_f_apply
     {K : CochainComplex (ModuleCat.{v} R) ℤ} (e : K ≅ A ⊗ linearDual R B) (F : K ⟶ 𝟙_ _)
     {p : ℤ} (a : A.X p) (φ : (linearDual R B).X (-p)) (z : K.X 0)
@@ -249,8 +266,9 @@ theorem linearDualXEquiv_linearHomComplexTensorDualHomEquiv_inv_comp_f_apply
   congr 3
   exact Iso.hom_inv_id_apply (HomologicalComplex.Hom.isoApp e 0) z
 
-/-- The chain map `F : A ⊗ B∨ ⟶ R[0]` of a chain map `T : A ⟶ B` takes the value
-`F (a ⊗ φ) = (-1)^p φ (T a)` on `a` in `Aᵖ` and a form `φ` on `Bᵖ`, of degree `-p`. -/
+/-- The chain map $`F : A \otimes B\lor \longrightarrow R[0]` of a chain map
+$`T : A \longrightarrow B` takes the value $`F (a \otimes \varphi) = (-1)^p \varphi (T a)` on
+{lean}`a` in $`A^p` and a form {lean}`φ` on $`B^p`, of degree $`-p`. -/
 @[simp]
 theorem singleObjXSelf_hom_linearHomComplexTensorDualHomEquiv_symm_f_apply (T : A ⟶ B) {p : ℤ}
     (a : A.X p) (φ : (linearDual R B).X (-p)) :

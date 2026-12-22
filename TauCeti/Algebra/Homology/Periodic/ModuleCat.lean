@@ -13,37 +13,41 @@ public import TauCeti.Algebra.Homology.ModuleCat.Basic
 public import TauCeti.Algebra.Homology.Periodic.Shift
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import TauCeti.Algebra.Homology.Periodic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exactness and shifts of periodic complexes of modules
 
-A two-periodic complex `C` of modules, a complex for the shape `ComplexShape.up (ZMod 2)`, has two
-differentials `C.d 0 1 : C₀ → C₁` and `C.d 1 0 : C₁ → C₀`. In this shape the degree preceding `j`
-is also the degree following it, since `ZMod 2` has characteristic two, so exactness in degree `j`
-compares the image of the differential into `Cⱼ` with the kernel of the differential out of `Cⱼ`,
-both involving the same other degree. So over a field the two terms of an acyclic complex have the
-same dimension, the sum of the ranks of the two differentials.
+A two-periodic complex $`C` of modules, a complex for the shape {lean}`ComplexShape.up (ZMod 2)`,
+has two differentials the differential $`d_{0,1} : C_0 \to C_1` of $`C` and the differential
+$`d_{1,0} : C_1 \to C_0` of $`C`. In this shape the degree preceding $`j` is also the degree
+following it, since {lean}`ZMod 2` has characteristic two, so exactness in degree $`j` compares the
+image of the differential into $`C_j` with the kernel of the differential out of $`C_j`, both
+involving the same other degree. So over a field the two terms of an acyclic complex have the same
+dimension, the sum of the ranks of the two differentials.
 
-For a periodic complex of modules graded by any `ZMod p`, with ordered bases `c i` of its terms,
-the shift `C⟦k⟧` has the bases `c (i + k)` of its terms `C⟦k⟧ᵢ = Cᵢ₊ₖ`, and in these bases the
-matrices of its differentials are those of `C` multiplied by the sign `(-1) ^ k`; the images of the
-differentials therefore keep their ranks.
+For a periodic complex of modules graded by any {forward_lean}`ZMod p`, with ordered bases $`c(i)`
+of its terms, the shift $`C[k]` has the bases $`c(i + k)` of its terms $`C[k]_i = C_{i+k}`, and in
+these bases the matrices of its differentials are those of $`C` multiplied by the sign $`(-1)^k`;
+the images of the differentials therefore keep their ranks.
 
 ## Main results
 
-* `HomologicalComplex.exactAt_iff_range_eq_ker_zmod_two`: exactness in a degree.
-* `HomologicalComplex.acyclic_iff_range_eq_ker_zmod_two`: a two-periodic complex of modules is
-  acyclic exactly when the image of each differential is the kernel of the other.
-* `HomologicalComplex.acyclic_iff_of_linearEquiv_zmod_two`: linear equivalences intertwining the
-  differentials of two two-periodic complexes up to a unit, preserving or exchanging the parities,
-  preserve acyclicity.
-* `HomologicalComplex.finrank_X_zero_eq_finrank_X_one_of_acyclic`: the even and odd terms of an
-  acyclic two-periodic complex of vector spaces with finite-dimensional even term have the same
-  dimension.
-* `HomologicalComplex.toMatrix_shift_d`: the matrices of the differentials of a shifted periodic
-  complex of modules.
-* `HomologicalComplex.finrank_range_shift_d`: the differentials of a shifted periodic complex of
-  modules have images of the same ranks as those of the complex.
+* {forward}`HomologicalComplex.exactAt_iff_range_eq_ker_zmod_two`: exactness in a degree.
+* {forward}`HomologicalComplex.acyclic_iff_range_eq_ker_zmod_two`: a two-periodic complex of modules
+  is acyclic exactly when the image of each differential is the kernel of the other.
+* {forward}`HomologicalComplex.acyclic_iff_of_linearEquiv_zmod_two`: linear equivalences
+  intertwining the differentials of two two-periodic complexes up to a unit, preserving or
+  exchanging the parities, preserve acyclicity.
+* {forward}`HomologicalComplex.finrank_X_zero_eq_finrank_X_one_of_acyclic`: the even and odd terms
+  of an acyclic two-periodic complex of vector spaces with finite-dimensional even term have the
+  same dimension.
+* {forward}`HomologicalComplex.toMatrix_shift_d`: the matrices of the differentials of a shifted
+  periodic complex of modules.
+* {forward}`HomologicalComplex.finrank_range_shift_d`: the differentials of a shifted periodic
+  complex of modules have images of the same ranks as those of the complex.
 -/
 
 public section
@@ -54,8 +58,8 @@ namespace HomologicalComplex
 
 variable {R : Type*} [Ring R] (C : HomologicalComplex (ModuleCat R) (ComplexShape.up (ZMod 2)))
 
-/-- A two-periodic complex of modules is exact in degree `j` exactly when the image of the
-differential into degree `j` is the kernel of the differential out of degree `j`. -/
+/-- A two-periodic complex of modules is exact in degree {lean}`j` exactly when the image of the
+differential into degree {lean}`j` is the kernel of the differential out of degree {lean}`j`. -/
 theorem exactAt_iff_range_eq_ker_zmod_two {j k : ZMod 2} (hjk : j + 1 = k) :
     C.ExactAt j ↔ LinearMap.range (C.d k j).hom = LinearMap.ker (C.d j k).hom :=
   C.exactAt_iff_range_eq_ker ((ComplexShape.up _).prev_eq' (hjk ▸ CharTwo.add_cancel_right j 1))
@@ -72,8 +76,8 @@ theorem acyclic_iff_range_eq_ker_zmod_two :
   fin_cases i
   exacts [h.1, h.2]
 
-/-- A two-periodic complex of modules whose differential `C.d i i'` vanishes is acyclic exactly
-when the other differential `C.d i' i` is bijective. -/
+/-- A two-periodic complex of modules whose differential {lean}`C.d i i'` vanishes is acyclic
+exactly when the other differential {lean}`C.d i' i` is bijective. -/
 theorem acyclic_iff_bijective_of_d_eq_zero {i i' : ZMod 2} (hii' : i + 1 = i')
     (hd : C.d i i' = 0) : C.Acyclic ↔ Function.Bijective (C.d i' i).hom := by
   have hi : C.ExactAt i ↔ Function.Surjective (C.d i' i).hom := by
@@ -88,7 +92,7 @@ theorem acyclic_iff_bijective_of_d_eq_zero {i i' : ZMod 2} (hii' : i + 1 = i')
   obtain rfl | rfl : m = i ∨ m = i' := hii' ▸ hm i m
   exacts [h.2, h.1]
 
-/-- **The Euler characteristic of an acyclic two-periodic complex vanishes.** The even and odd
+/-- *The Euler characteristic of an acyclic two-periodic complex vanishes.* The even and odd
 terms of an acyclic two-periodic complex of vector spaces with finite-dimensional even term have
 the same dimension, the sum of the ranks of the two differentials. -/
 theorem finrank_X_zero_eq_finrank_X_one_of_acyclic {F : Type*} [DivisionRing F]
@@ -116,9 +120,9 @@ namespace HomologicalComplex
 variable {R : Type*} [Ring R]
   {C D : HomologicalComplex (ModuleCat R) (ComplexShape.up (ZMod 2))}
 
-/-- Linear equivalences `e₀ : Cⱼ ≃ D₀` and `e₁ : Cₖ ≃ D₁`, for `{j, k} = {0, 1}`, intertwining the
-differentials of two-periodic complexes `C` and `D` up to a unit make `D` acyclic exactly when `C`
-is. -/
+/-- Linear equivalences $`e_0 : C_j \simeq D_0` and $`e_1 : C_k \simeq D_1`, for
+$`\{j, k\} = \{0, 1\}`, intertwining the differentials of two-periodic complexes {lean}`C` and
+{lean}`D` up to a unit make {lean}`D` acyclic exactly when {lean}`C` is. -/
 theorem acyclic_iff_of_linearEquiv_zmod_two {j k : ZMod 2} (hjk : j + 1 = k)
     (e₀ : C.X j ≃ₗ[R] D.X 0) (e₁ : C.X k ≃ₗ[R] D.X 1) {u : R} (hu : IsUnit u)
     (h₀₁ : ∀ x, (D.d 0 1).hom (e₀ x) = u • e₁ ((C.d j k).hom x))
@@ -148,9 +152,9 @@ namespace HomologicalComplex
 
 variable {A : Type*} [CommRing A]
 
-/-- The matrices of the differentials of the shift `C⟦k⟧` of a periodic complex of modules, in the
-bases `c (i + k)` of its terms `C⟦k⟧ᵢ = Cᵢ₊ₖ`, are those of `C` multiplied by the sign
-`(-1) ^ k`. -/
+/-- The matrices of the differentials of the shift {lean}`C⟦k⟧` of a periodic complex of modules, in
+the bases {lean}`c (i + k)` of its terms $`C[k]_i = C_{i+k}`, are those of {lean}`C` multiplied by
+the sign $`(-1)^k`. -/
 theorem toMatrix_shift_d {p : ℕ} {C : HomologicalComplex (ModuleCat A) (ComplexShape.up (ZMod p))}
     {r : ZMod p → ℕ} (c : ∀ i, Module.Basis (Fin (r i)) A (C.X i)) (k : ℤ) (i j : ZMod p) :
     LinearMap.toMatrix (c (i + k)) (c (j + k)) ((C⟦k⟧).d i j).hom =
@@ -158,9 +162,9 @@ theorem toMatrix_shift_d {p : ℕ} {C : HomologicalComplex (ModuleCat A) (Comple
         (C.d (i + k) (j + k)).hom) := by
   rw [TauCeti.PeriodicComplex.shiftFunctor_obj_d', Units.smul_def, ModuleCat.hom_zsmul, map_zsmul]
 
-/-- The differentials of the shift `C⟦k⟧` of a periodic complex of modules have images of the
-same ranks as the corresponding differentials of `C`, from which they differ by the sign
-`(-1) ^ k`. -/
+/-- The differentials of the shift {lean}`C⟦k⟧` of a periodic complex of modules have images of the
+same ranks as the corresponding differentials of {lean}`C`, from which they differ by the sign
+$`(-1)^k`. -/
 theorem finrank_range_shift_d {R : Type*} [Ring R] {p : ℕ}
     (C : HomologicalComplex (ModuleCat R) (ComplexShape.up (ZMod p))) (k : ℤ) (i j : ZMod p) :
     Module.finrank R (LinearMap.range ((C⟦k⟧).d i j).hom) =

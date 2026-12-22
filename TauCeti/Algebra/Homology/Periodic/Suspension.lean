@@ -9,14 +9,16 @@ public import TauCeti.Algebra.Homology.Periodic.Cone
 public import TauCeti.CategoryTheory.Exact.HomologicalComplex.HomotopyCategory
 public import TauCeti.CategoryTheory.Exact.Stable.Suspension
 
+set_option doc.verso true
+
 /-!
 # Stable suspension is the signed periodic shift
 
-The componentwise split exact category of cyclic cochain complexes is Frobenius. Its
-suspension can be computed from the conflation `X ⟶ cone(id_X) ⟶ X⟦1⟧`: the middle term is
-contractible, hence relatively injective and projective. The resulting identification is
-natural, since a chain map induces a map of these cone sequences whose cokernel component
-is its signed shift.
+The componentwise split exact category of cyclic cochain complexes is Frobenius. Its suspension can
+be computed from the conflation $`X \to \operatorname{cone}(\mathrm{id}_X) \to X[1]`: the middle
+term is contractible, hence relatively injective and projective. The resulting identification is
+natural, since a chain map induces a map of these cone sequences whose cokernel component is its
+signed shift.
 
 This file identifies stable suspension with the signed cyclic shift and shows that the
 canonical stable-to-homotopy equivalence intertwines suspension with the existing shift by
@@ -29,14 +31,15 @@ to integer-indexed cochain complexes.
 
 ## References
 
-* B. Keller, *Chain complexes and stable categories*, Manuscripta Mathematica **67**
+* B. Keller, _Chain complexes and stable categories_, Manuscripta Mathematica *67*
   (1990), 379–417, Section 1.
-* T. Stai, *The triangulated hull of periodic complexes*, Mathematical Research Letters **25**
+* T. Stai, _The triangulated hull of periodic complexes_, Mathematical Research Letters *25*
   (2018), 199–236, Section 3.
 
 The natural isomorphism is built with
-`ExactStructure.IsFrobenius.stableSuspensionIsoOfPresentations`, and its transport to the
-homotopy category with `ExactStructure.IsFrobenius.stableSuspensionCompIsoOfFactorization`.
+{name (full := TauCeti.ExactStructure.IsFrobenius.stableSuspensionIsoOfPresentations)}`ExactStructure.IsFrobenius.stableSuspensionIsoOfPresentations`,
+and its transport to the homotopy category with
+{name (full := TauCeti.ExactStructure.IsFrobenius.stableSuspensionCompIsoOfFactorization)}`ExactStructure.IsFrobenius.stableSuspensionCompIsoOfFactorization`.
 -/
 
 public section

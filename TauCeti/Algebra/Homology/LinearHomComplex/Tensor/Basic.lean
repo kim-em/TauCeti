@@ -8,67 +8,82 @@ module
 public import TauCeti.Algebra.Homology.LinearHomComplex.Composition
 public import TauCeti.Algebra.Homology.Monoidal.Tensor.Differential
 public import TauCeti.CategoryTheory.Monoidal.Preadditive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tensor product of cochains and of linear Hom complexes
 
-Let `X₁`, `X₂`, `Y₁` and `Y₂` be cochain complexes of modules over a commutative ring `R`. A
-cochain `z₁ : X₁ ⟶ Y₁` of degree `p` and a cochain `z₂ : X₂ ⟶ Y₂` of degree `q` have a tensor
-product `z₁.tensor z₂ : X₁ ⊗ X₂ ⟶ Y₁ ⊗ Y₂` of degree `p + q`, given on homogeneous elements by
-the Koszul rule
+Let $`X_1`, $`X_2`, $`Y_1` and $`Y_2` be cochain complexes of modules over a commutative ring $`R`.
+A cochain $`z_1 : X_1 \longrightarrow Y_1` of degree $`p` and a cochain
+$`z_2 : X_2 \longrightarrow Y_2` of degree $`q` have a tensor product
+$`z_1 \otimes z_2 : X_1 \otimes X_2 \longrightarrow Y_1 \otimes Y_2`
+({forward}`CochainComplex.HomComplex.Cochain.tensor`) of degree $`p + q`, given on homogeneous
+elements by the Koszul rule
 
-`(z₁ ⊗ z₂)(x ⊗ y) = (-1)^(q |x|) z₁(x) ⊗ z₂(y)`,
+$`(z_1 \otimes z_2)(x \otimes y) = (-1)^{q |x|} z_1(x) \otimes z_2(y)`,
 
-the sign coming from moving `z₂` past `x`. With Mathlib's differential
-`δ z = d ∘ z - (-1)^|z| z ∘ d` on cochains and the Koszul differential of `X ⊗ Y`, it satisfies the
-Leibniz rule `δ (z₁ ⊗ z₂) = δ z₁ ⊗ z₂ + (-1)^p z₁ ⊗ δ z₂`
-(`CochainComplex.HomComplex.Cochain.δ_tensor`). So the tensor product is a morphism of complexes
+the sign coming from moving $`z_2` past $`x`. With Mathlib's differential
+$`\delta z = d \circ z - (-1)^{|z|} z \circ d` on cochains and the Koszul differential of
+$`X \otimes Y`, it satisfies the Leibniz rule
+$`\delta (z_1 \otimes z_2) = \delta z_1 \otimes z_2 + (-1)^p z_1 \otimes \delta z_2`
+({forward}`CochainComplex.HomComplex.Cochain.δ_tensor`). So the tensor product is a morphism of
+complexes
 
-`Hom(X₁, Y₁) ⊗ Hom(X₂, Y₂) ⟶ Hom(X₁ ⊗ X₂, Y₁ ⊗ Y₂)`
+$`\operatorname{Hom}(X_1, Y_1) \otimes \operatorname{Hom}(X_2, Y_2) \longrightarrow \operatorname{Hom}(X_1 \otimes X_2, Y_1 \otimes Y_2)`
 
-of `R`-linear Hom complexes (`TauCeti.linearHomComplexTensor`). On chain maps it is the tensor
-product of morphisms of complexes (`CochainComplex.HomComplex.Cochain.ofHom_tensor_ofHom`), it obeys
-the interchange law with composition, up to the Koszul sign of the two middle factors
-(`CochainComplex.HomComplex.Cochain.tensor_comp_tensor`), and it is natural in all four complexes.
+of $`R`-linear Hom complexes ({forward}`TauCeti.linearHomComplexTensor`). On chain maps it is the
+tensor product of morphisms of complexes
+({forward}`CochainComplex.HomComplex.Cochain.ofHom_tensor_ofHom`), it obeys the interchange law with
+composition, up to the Koszul sign of the two middle factors
+({forward}`CochainComplex.HomComplex.Cochain.tensor_comp_tensor`), and it is natural in all four
+complexes.
 
-For duals `A∨ = Hom(A, R[0])`, with the dual differential `d f = (-1)^(|f| + 1) f ∘ d`, the tensor
-product, the Koszul braiding and the unitor `R[0] ⊗ R[0] ≅ R[0]` give the comparison
+For duals $`A\lor = \operatorname{Hom}(A, R[0])`, with the dual differential
+$`d f = (-1)^{|f| + 1} f \circ d`, the tensor product, the Koszul braiding and the unitor
+$`R[0] \otimes R[0] \cong R[0]` give the comparison
 
-`B∨ ⊗ A∨ ⟶ (A ⊗ B)∨`, `(g ⊗ f)(a ⊗ b) = f(a) g(b)`
+$`B\lor \otimes A\lor \longrightarrow (A \otimes B)\lor`, $`(g \otimes f)(a \otimes b) = f(a) g(b)`
 
-(`TauCeti.linearHomComplexDualDistrib`), a complex-level form of `TensorProduct.dualDistrib` with
-the factors in the reverse order. In this order, in which the inner factors `f` and `a` are paired
-first, it carries no sign (`CochainComplex.HomComplex.Cochain.ιTensorObj_dualDistrib_v`). Applied to
-`A` and `B∨` it is the comparison `B∨∨ ⊗ A∨ ⟶ (A ⊗ B∨)∨`, which sends tensors to functionals on
-`A ⊗ B∨`. It is an isomorphism when `A` is a finite complex of finitely generated projective
-modules (`TauCeti.isIso_linearHomComplexDualDistrib`, in
-`TauCeti.Algebra.Homology.LinearHomComplex.DualTensor`), and its inverse then converts such
-functionals back into tensors.
+({forward}`TauCeti.linearHomComplexDualDistrib`), a complex-level form of
+{name (scope := "Mathlib.LinearAlgebra.Dual.Lemmas")}`TensorProduct.dualDistrib` with the factors in
+the reverse order. In this order, in which the inner factors $`f` and $`a` are paired first, it
+carries no sign ({forward}`CochainComplex.HomComplex.Cochain.ιTensorObj_dualDistrib_v`). Applied to
+$`A` and $`B\lor` it is the comparison
+$`B\lor\lor \otimes A\lor \longrightarrow (A \otimes B\lor)\lor`, which sends tensors to functionals
+on $`A \otimes B\lor`. It is an isomorphism when $`A` is a finite complex of finitely generated
+projective modules
+({name (scope := "TauCeti.Algebra.Homology.LinearHomComplex.DualTensor")}`TauCeti.isIso_linearHomComplexDualDistrib`,
+in {module -checked}`TauCeti.Algebra.Homology.LinearHomComplex.DualTensor`), and its inverse then
+converts such functionals back into tensors.
 
 ## Main definitions
 
-* `CochainComplex.HomComplex.Cochain.tensor`: the tensor product of cochains.
-* `TauCeti.linearHomComplexTensor`: the tensor product as a morphism of linear Hom complexes.
-* `CochainComplex.HomComplex.Cochain.dualDistrib` and `TauCeti.linearHomComplexDualDistrib`: the
-  pairing of dual cochains and the comparison `B∨ ⊗ A∨ ⟶ (A ⊗ B)∨`.
+* {forward}`CochainComplex.HomComplex.Cochain.tensor`: the tensor product of cochains.
+* {forward}`TauCeti.linearHomComplexTensor`: the tensor product as a morphism of linear Hom
+  complexes.
+* {forward}`CochainComplex.HomComplex.Cochain.dualDistrib` and
+  {forward}`TauCeti.linearHomComplexDualDistrib`: the pairing of dual cochains and the comparison
+  $`B\lor \otimes A\lor \longrightarrow (A \otimes B)\lor`.
 
 ## Main results
 
-* `CochainComplex.HomComplex.Cochain.ιTensorObj_tensor_v`: the tensor product of cochains on a
-  homogeneous summand.
-* `CochainComplex.HomComplex.Cochain.δ_tensor`: the Leibniz rule.
-* `CochainComplex.HomComplex.Cochain.tensor_comp_tensor`: the interchange law.
-* `TauCeti.linearHomComplexTensor_naturality_source` and
-  `TauCeti.linearHomComplexTensor_naturality_target`: naturality.
+* {forward}`CochainComplex.HomComplex.Cochain.ιTensorObj_tensor_v`: the tensor product of cochains
+  on a homogeneous summand.
+* {forward}`CochainComplex.HomComplex.Cochain.δ_tensor`: the Leibniz rule.
+* {forward}`CochainComplex.HomComplex.Cochain.tensor_comp_tensor`: the interchange law.
+* {forward}`TauCeti.linearHomComplexTensor_naturality_source` and
+  {forward}`TauCeti.linearHomComplexTensor_naturality_target`: naturality.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Ann. Sci. École Norm. Sup. **27** (1994), Section 1, for
+* B. Keller, _Deriving DG categories_, Ann. Sci. École Norm. Sup. *27* (1994), Section 1, for
   the Koszul sign rule on tensor products of graded maps.
-* Joël Riou's cochain and `δ` API in `Mathlib/Algebra/Homology/HomotopyCategory/HomComplex.lean`
-  and the totalized monoidal structure of Joël Riou and Kim Morrison in
-  `Mathlib/Algebra/Homology/Monoidal.lean`, whose sign conventions this file inherits; the
-  construction follows `TauCeti.linearHomComplexComp`.
+* Joël Riou's cochain and $`\delta` API in
+  {module}`Mathlib.Algebra.Homology.HomotopyCategory.HomComplex` and the totalized monoidal
+  structure of Joël Riou and Kim Morrison in {module}`Mathlib.Algebra.Homology.Monoidal`, whose sign
+  conventions this file inherits; the construction follows {name}`TauCeti.linearHomComplexComp`.
 -/
 
 public section
@@ -81,18 +96,21 @@ namespace CochainComplex.HomComplex.Cochain
 
 variable {R : Type v} [CommRing R] {X₁ X₂ Y₁ Y₂ : CochainComplex (ModuleCat.{v} R) ℤ}
 
-/-- The tensor product of a cochain `z₁ : X₁ ⟶ Y₁` of degree `p` and a cochain `z₂ : X₂ ⟶ Y₂` of
-degree `q`, a cochain `X₁ ⊗ X₂ ⟶ Y₁ ⊗ Y₂` of degree `n = p + q`. On the summand `X₁.X a ⊗ X₂.X b`
-it is `(-1)^(q a) (z₁ ⊗ z₂)` (`CochainComplex.HomComplex.Cochain.ιTensorObj_tensor_v`). -/
+/-- The tensor product of a cochain $`z_1 : X_1 \longrightarrow Y_1` of degree {lean}`p` and a
+cochain $`z_2 : X_2 \longrightarrow Y_2` of degree {lean}`q`, a cochain
+$`X_1 \otimes X_2 \longrightarrow Y_1 \otimes Y_2` of degree $`n = p + q`. On the summand the tensor
+product of the degree-$`a` object of {lean}`X₁` and the degree-$`b` object of {lean}`X₂` it is
+$`(-1)^{q a} (z_1 \otimes z_2)` ({forward}`CochainComplex.HomComplex.Cochain.ιTensorObj_tensor_v`).
+-/
 noncomputable def tensor {p q : ℤ} (z₁ : Cochain X₁ Y₁ p) (z₂ : Cochain X₂ Y₂ q) (n : ℤ)
     (h : p + q = n) : Cochain (X₁ ⊗ X₂) (Y₁ ⊗ Y₂) n :=
   Cochain.mk fun i j hij ↦ mapBifunctorDesc fun a b hab ↦
     (q * a).negOnePow • ((z₁.v a (a + p) rfl ⊗ₘ z₂.v b (b + q) rfl) ≫
       ιTensorObj Y₁ Y₂ (a + p) (b + q) j (by dsimp at hab; omega))
 
-/-- The tensor product of cochains on the summand `X₁.X a ⊗ X₂.X b`: the tensor product of the
-components, with the Koszul sign `(-1)^(q a)`, followed by the inclusion of the summand
-`Y₁.X a' ⊗ Y₂.X b'`. The target degrees `a' = a + p` and `b' = b + q` are passed as separate
+/-- The tensor product of cochains on the summand {lean}`X₁.X a ⊗ X₂.X b`: the tensor product of the
+components, with the Koszul sign $`(-1)^{q a}`, followed by the inclusion of the summand
+{lean}`Y₁.X a' ⊗ Y₂.X b'`. The target degrees $`a' = a + p` and $`b' = b + q` are passed as separate
 variables so that callers need not rewrite them. -/
 @[reassoc]
 lemma ιTensorObj_tensor_v {p q n : ℤ} (z₁ : Cochain X₁ Y₁ p) (z₂ : Cochain X₂ Y₂ q)
@@ -113,8 +131,9 @@ lemma ext_tensorObj {K : CochainComplex (ModuleCat.{v} R) ℤ} {n : ℤ}
     z = z' :=
   Cochain.ext _ _ fun i j hij ↦ mapBifunctor.hom_ext fun a b hab ↦ h a b i j hab hij
 
-/-- **The Leibniz rule for the tensor product of cochains.**
-`δ (z₁ ⊗ z₂) = δ z₁ ⊗ z₂ + (-1)^p z₁ ⊗ δ z₂` for `z₁` of degree `p`. -/
+/-- *The Leibniz rule for the tensor product of cochains.*
+$`\delta (z_1 \otimes z_2) = \delta z_1 \otimes z_2 + (-1)^p z_1 \otimes \delta z_2` for {lean}`z₁`
+of degree {lean}`p`. -/
 lemma δ_tensor {p q n m : ℤ} (z₁ : Cochain X₁ Y₁ p) (z₂ : Cochain X₂ Y₂ q)
     (h : p + q = n) (hnm : n + 1 = m) :
     δ n m (z₁.tensor z₂ n h) =
@@ -174,7 +193,7 @@ lemma tensor_add (z₁ : Cochain X₁ Y₁ p) (z₂ z₂' : Cochain X₂ Y₂ q)
     simp only [add_v, Preadditive.comp_add, ιTensorObj_tensor_v _ _ h a b i j _ _ hab hij rfl rfl,
       MonoidalPreadditive.tensor_add, Preadditive.add_comp, smul_add]
 
-/-- The tensor product of cochains is `R`-linear in the first factor. -/
+/-- The tensor product of cochains is {lean}`R`-linear in the first factor. -/
 @[simp]
 lemma smul_tensor (r : R) (z₁ : Cochain X₁ Y₁ p) (z₂ : Cochain X₂ Y₂ q) (h : p + q = n) :
     (r • z₁).tensor z₂ n h = r • z₁.tensor z₂ n h :=
@@ -182,7 +201,7 @@ lemma smul_tensor (r : R) (z₁ : Cochain X₁ Y₁ p) (z₂ : Cochain X₂ Y₂
     simp only [smul_v, Linear.comp_smul, ιTensorObj_tensor_v _ _ h a b i j _ _ hab hij rfl rfl,
       tensorHom_def, MonoidalLinear.smul_whiskerRight, Linear.smul_comp, smul_comm r]
 
-/-- The tensor product of cochains is `R`-linear in the second factor. -/
+/-- The tensor product of cochains is {lean}`R`-linear in the second factor. -/
 @[simp]
 lemma tensor_smul (r : R) (z₁ : Cochain X₁ Y₁ p) (z₂ : Cochain X₂ Y₂ q) (h : p + q = n) :
     z₁.tensor (r • z₂) n h = r • z₁.tensor z₂ n h :=
@@ -244,9 +263,9 @@ lemma ofHom_tensor_ofHom (f₁ : X₁ ⟶ Y₁) (f₂ : X₂ ⟶ Y₂) :
     rw [ofHom_v, ofHom_v, ofHom_v, zero_mul, Int.negOnePow_zero, one_smul]
     exact (ι_tensorHom f₁ f₂ a b i hab).symm
 
-/-- **The interchange law.** Composing tensor products of cochains is the tensor product of the
-composites, up to the Koszul sign `(-1)^(q' p)` of moving `w₂`, of degree `q'`, past `z₁`, of
-degree `p`. -/
+/-- *The interchange law.* Composing tensor products of cochains is the tensor product of the
+composites, up to the Koszul sign $`(-1)^{q' p}` of moving {lean}`w₂`, of degree {lean}`q'`, past
+{lean}`z₁`, of degree {lean}`p`. -/
 lemma tensor_comp_tensor {Z₁ Z₂ : CochainComplex (ModuleCat.{v} R) ℤ} {p' q' n' m : ℤ}
     (z₁ : Cochain X₁ Y₁ p) (z₂ : Cochain X₂ Y₂ q) (w₁ : Cochain Y₁ Z₁ p')
     (w₂ : Cochain Y₂ Z₂ q') (h : p + q = n) (h' : p' + q' = n') (hm : n + n' = m) {r₁ r₂ : ℤ}
@@ -294,25 +313,26 @@ section Dual
 
 variable {A B : CochainComplex (ModuleCat.{v} R) ℤ} {i j : ℤ}
 
-/-- The pairing of a cochain `g : B ⟶ R[0]` of degree `i` and a cochain `f : A ⟶ R[0]` of degree
-`j` into a cochain `A ⊗ B ⟶ R[0]` of degree `n = i + j`: on homogeneous elements it is
-`a ⊗ b ↦ f(a) g(b)`, with no sign (`Cochain.ιTensorObj_dualDistrib_v`). It is the tensor product
-`f.tensor g` followed by the unitor `R[0] ⊗ R[0] ≅ R[0]`, corrected by the Koszul sign
-`(-1)^(i j)` of the reversed order of the factors. -/
+/-- The pairing of a cochain $`g : B \longrightarrow R[0]` of degree {lean}`i` and a cochain
+$`f : A \longrightarrow R[0]` of degree {lean}`j` into a cochain $`A \otimes B \longrightarrow R[0]`
+of degree $`n = i + j`: on homogeneous elements it is $`a \otimes b \mapsto f(a) g(b)`, with no sign
+({forward}`Cochain.ιTensorObj_dualDistrib_v`). It is the tensor product {lean}`f.tensor g` followed
+by the unitor $`R[0] \otimes R[0] \cong R[0]`, corrected by the Koszul sign $`(-1)^{i j}` of the
+reversed order of the factors. -/
 noncomputable def dualDistrib (g : Cochain B (𝟙_ _) i) (f : Cochain A (𝟙_ _) j) (n : ℤ)
     (h : i + j = n) : Cochain (A ⊗ B) (𝟙_ _) n :=
   (i * j).negOnePow • (f.tensor g n (by omega)).comp (ofHom (λ_ _).hom) (add_zero n)
 
-/-- `Cochain.dualDistrib` is the tensor product `f.tensor g` followed by the unitor
-`R[0] ⊗ R[0] ≅ R[0]`, corrected by the Koszul sign `(-1)^(i j)`. -/
+/-- {name}`Cochain.dualDistrib` is the tensor product {lean}`f.tensor g` followed by the unitor
+$`R[0] \otimes R[0] \cong R[0]`, corrected by the Koszul sign $`(-1)^{i j}`. -/
 lemma dualDistrib_def (g : Cochain B (𝟙_ _) i) (f : Cochain A (𝟙_ _) j) (n : ℤ)
     (h : i + j = n) :
     g.dualDistrib f n h =
       (i * j).negOnePow • (f.tensor g n (by omega)).comp (ofHom (λ_ _).hom) (add_zero n) :=
   (rfl)
 
-/-- **`Cochain.dualDistrib` has no sign.** On the summand `A.X a ⊗ B.X b`, the pairing of `g` and
-`f` is `f ⊗ g` followed by the unitor of the tensor unit. -/
+/-- *{name}`Cochain.dualDistrib` has no sign.* On the summand {lean}`A.X a ⊗ B.X b`, the pairing of
+{lean}`g` and {lean}`f` is $`f \otimes g` followed by the unitor of the tensor unit. -/
 lemma ιTensorObj_dualDistrib_v (g : Cochain B (𝟙_ _) i) (f : Cochain A (𝟙_ _) j) {n : ℤ}
     (h : i + j = n) (a b k l a' b' : ℤ) (hab : a + b = k) (hkl : k + n = l) (ha : a + j = a')
     (hb : b + i = b') :
@@ -339,9 +359,10 @@ open CochainComplex CochainComplex.HomComplex
 
 variable (R : Type v) [CommRing R] (X₁ Y₁ X₂ Y₂ : CochainComplex (ModuleCat.{v} R) ℤ)
 
-/-- The tensor product of a degree-`p` cochain from `X₁` to `Y₁` with a degree-`q` cochain from
-`X₂` to `Y₂`, as a map out of the tensor product of the two cochain modules. This is the
-bidegree-`(p, q)` component of `TauCeti.linearHomComplexTensor`. -/
+/-- The tensor product of a degree-{lean}`p` cochain from {lean}`X₁` to {lean}`Y₁` with a
+degree-{lean}`q` cochain from {lean}`X₂` to {lean}`Y₂`, as a map out of the tensor product of the
+two cochain modules. This is the bidegree-$`(p, q)` component of
+{forward}`TauCeti.linearHomComplexTensor`. -/
 noncomputable def cochainTensorTensor (p q j : ℤ)
     (h : ComplexShape.π (ComplexShape.up ℤ) (ComplexShape.up ℤ) (ComplexShape.up ℤ) (p, q) = j) :
     (linearHomComplex R X₁ Y₁).X p ⊗ (linearHomComplex R X₂ Y₂).X q ⟶
@@ -353,8 +374,8 @@ noncomputable def cochainTensorTensor (p q j : ℤ)
     (fun _ _ _ => Cochain.tensor_add _ _ _ _)
     (fun _ _ _ => Cochain.tensor_smul _ _ _ _)
 
-/-- On a pure tensor, `cochainTensorTensor` sends `z₁ ⊗ₜ z₂` to the tensor product of cochains
-`z₁.tensor z₂`. -/
+/-- On a pure tensor, {name}`cochainTensorTensor` sends $`z_1 \otimes z_2` to the tensor product of
+cochains {lean}`z₁.tensor z₂`. -/
 @[simp]
 lemma cochainTensorTensor_tmul (p q j : ℤ)
     (h : ComplexShape.π (ComplexShape.up ℤ) (ComplexShape.up ℤ) (ComplexShape.up ℤ) (p, q) = j)
@@ -392,10 +413,10 @@ private lemma cochainTensorTensor_d (p q j : ℤ)
   simp only [CochainComplex.linearHomComplex_d_hom_apply, cochainTensorTensor_tmul]
   exact (Cochain.δ_tensor z₁ z₂ h (by omega)).symm
 
-/-- **The tensor product of cochains is a closed degree-zero map.** It assembles into a morphism
-of cochain complexes of `R`-modules
-`Hom(X₁, Y₁) ⊗ Hom(X₂, Y₂) ⟶ Hom(X₁ ⊗ X₂, Y₁ ⊗ Y₂)`; the Leibniz rule `Cochain.δ_tensor` is
-precisely the condition for this to be a chain map. -/
+/-- *The tensor product of cochains is a closed degree-zero map.* It assembles into a morphism of
+cochain complexes of {lean}`R`-modules
+$`\operatorname{Hom}(X_1, Y_1) \otimes \operatorname{Hom}(X_2, Y_2) \longrightarrow \operatorname{Hom}(X_1 \otimes X_2, Y_1 \otimes Y_2)`;
+the Leibniz rule {name}`Cochain.δ_tensor` is precisely the condition for this to be a chain map. -/
 noncomputable def linearHomComplexTensor :
     linearHomComplex R X₁ Y₁ ⊗ linearHomComplex R X₂ Y₂ ⟶
       linearHomComplex R (X₁ ⊗ X₂) (Y₁ ⊗ Y₂) where
@@ -409,16 +430,16 @@ noncomputable def linearHomComplexTensor :
     rw [HomologicalComplex.ι_mapBifunctorDesc_assoc]
     exact (cochainTensorTensor_d R X₁ Y₁ X₂ Y₂ p q j h).symm
 
-/-- The degree-`j` component of `linearHomComplexTensor` is induced by its maps on the bidegree
-summands of the totalized tensor product. -/
+/-- The degree-{lean}`j` component of {name}`linearHomComplexTensor` is induced by its maps on the
+bidegree summands of the totalized tensor product. -/
 private lemma linearHomComplexTensor_f (j : ℤ) :
     (linearHomComplexTensor R X₁ Y₁ X₂ Y₂).f j =
       HomologicalComplex.mapBifunctorDesc (cochainTensorTensor R X₁ Y₁ X₂ Y₂ · · j ·) :=
   rfl
 
-/-- The degree-`j` component of `linearHomComplexTensor` restricted to the bidegree-`(p, q)`
-summand is `cochainTensorTensor`; see `cochainTensorTensor_tmul` for its value on pure
-tensors. -/
+/-- The degree-{lean}`j` component of {name}`linearHomComplexTensor` restricted to the
+bidegree-$`(p, q)` summand is {name}`cochainTensorTensor`; see {name}`cochainTensorTensor_tmul` for
+its value on pure tensors. -/
 @[reassoc (attr := simp)]
 lemma ι_linearHomComplexTensor (p q j : ℤ)
     (h : ComplexShape.π (ComplexShape.up ℤ) (ComplexShape.up ℤ) (ComplexShape.up ℤ) (p, q) = j) :
@@ -429,8 +450,9 @@ lemma ι_linearHomComplexTensor (p q j : ℤ)
   rw [linearHomComplexTensor_f]
   apply HomologicalComplex.ι_mapBifunctorDesc
 
-/-- On a pure tensor `z₁ ⊗ₜ z₂` of the bidegree-`(p, q)` summand, the degree-`j` component of
-`linearHomComplexTensor` is the tensor product of cochains `z₁.tensor z₂`. -/
+/-- On a pure tensor $`z_1 \otimes z_2` of the bidegree-$`(p, q)` summand, the degree-{lean}`j`
+component of {name}`linearHomComplexTensor` is the tensor product of cochains {lean}`z₁.tensor z₂`.
+-/
 lemma ι_linearHomComplexTensor_tmul (p q j : ℤ)
     (h : ComplexShape.π (ComplexShape.up ℤ) (ComplexShape.up ℤ) (ComplexShape.up ℤ) (p, q) = j)
     (z₁ : ModuleCat.of R (Cochain X₁ Y₁ p)) (z₂ : ModuleCat.of R (Cochain X₂ Y₂ q)) :
@@ -445,7 +467,7 @@ lemma ι_linearHomComplexTensor_tmul (p q j : ℤ)
 
 variable {X₁ Y₁ X₂ Y₂}
 
-/-- `TauCeti.linearHomComplexTensor` is natural in the targets. -/
+/-- {name}`TauCeti.linearHomComplexTensor` is natural in the targets. -/
 @[reassoc]
 lemma linearHomComplexTensor_naturality_target {Z₁ Z₂ : CochainComplex (ModuleCat.{v} R) ℤ}
     (g₁ : Y₁ ⟶ Z₁) (g₂ : Y₂ ⟶ Z₂) :
@@ -465,7 +487,7 @@ lemma linearHomComplexTensor_naturality_target {Z₁ Z₂ : CochainComplex (Modu
     linearHomComplexPostcomp_f_apply]
   exact Cochain.comp_ofHom_tensor_comp_ofHom z₁ z₂ g₁ g₂ h
 
-/-- `TauCeti.linearHomComplexTensor` is natural in the sources. -/
+/-- {name}`TauCeti.linearHomComplexTensor` is natural in the sources. -/
 @[reassoc]
 lemma linearHomComplexTensor_naturality_source {W₁ W₂ : CochainComplex (ModuleCat.{v} R) ℤ}
     (f₁ : W₁ ⟶ X₁) (f₂ : W₂ ⟶ X₂) :
@@ -487,29 +509,33 @@ lemma linearHomComplexTensor_naturality_source {W₁ W₂ : CochainComplex (Modu
 
 variable (X₁ Y₁ X₂ Y₂)
 
-/-- The comparison `B∨ ⊗ A∨ ⟶ (A ⊗ B)∨` between the tensor product of the dual complexes
-`A∨ = Hom(A, R[0])` and the dual of a tensor product, in the order in which the pairing
-`(g ⊗ f)(a ⊗ b) = f(a) g(b)` evaluates the inner factors first and carries no sign
-(`CochainComplex.HomComplex.Cochain.ιTensorObj_dualDistrib_v`). This is the reverse of the order
-of the factors in `TensorProduct.dualDistrib`. It is the Koszul braiding
-followed by `TauCeti.linearHomComplexTensor` and the unitor `R[0] ⊗ R[0] ≅ R[0]`, so it is a
-morphism of complexes for the dual differential `d f = (-1)^(|f| + 1) f ∘ d`. -/
+/-- The comparison $`B\lor \otimes A\lor \longrightarrow (A \otimes B)\lor` between the tensor
+product of the dual complexes $`A\lor = \operatorname{Hom}(A, R[0])` and the dual of a tensor
+product, in the order in which the pairing $`(g \otimes f)(a \otimes b) = f(a) g(b)` evaluates the
+inner factors first and carries no sign
+({name}`CochainComplex.HomComplex.Cochain.ιTensorObj_dualDistrib_v`). This is the reverse of the
+order of the factors in
+{name (scope := "Mathlib.LinearAlgebra.Dual.Lemmas")}`TensorProduct.dualDistrib`. It is the Koszul
+braiding followed by {name}`TauCeti.linearHomComplexTensor` and the unitor
+$`R[0] \otimes R[0] \cong R[0]`, so it is a morphism of complexes for the dual differential
+$`d f = (-1)^{|f| + 1} f \circ d`. -/
 noncomputable def linearHomComplexDualDistrib (A B : CochainComplex (ModuleCat.{v} R) ℤ) :
     linearHomComplex R B (𝟙_ _) ⊗ linearHomComplex R A (𝟙_ _) ⟶
       linearHomComplex R (A ⊗ B) (𝟙_ _) :=
   (HomologicalComplex.tensorBraiding _ _).hom ≫ linearHomComplexTensor R A (𝟙_ _) B (𝟙_ _) ≫
     linearHomComplexPostcomp R (A ⊗ B) (λ_ (𝟙_ _)).hom
 
-/-- `TauCeti.linearHomComplexDualDistrib` is the Koszul braiding followed by
-`TauCeti.linearHomComplexTensor` and postcomposition with the unitor `R[0] ⊗ R[0] ≅ R[0]`. -/
+/-- {name}`TauCeti.linearHomComplexDualDistrib` is the Koszul braiding followed by
+{name}`TauCeti.linearHomComplexTensor` and postcomposition with the unitor
+$`R[0] \otimes R[0] \cong R[0]`. -/
 lemma linearHomComplexDualDistrib_def (A B : CochainComplex (ModuleCat.{v} R) ℤ) :
     linearHomComplexDualDistrib R A B =
       (HomologicalComplex.tensorBraiding _ _).hom ≫ linearHomComplexTensor R A (𝟙_ _) B (𝟙_ _) ≫
         linearHomComplexPostcomp R (A ⊗ B) (λ_ (𝟙_ _)).hom :=
   (rfl)
 
-/-- On the bidegree-`(i, j)` summand, `TauCeti.linearHomComplexDualDistrib` sends `g ⊗ₜ f` to the
-pairing `g.dualDistrib f`. -/
+/-- On the bidegree-$`(i, j)` summand, {name}`TauCeti.linearHomComplexDualDistrib` sends
+$`g \otimes f` to the pairing {lean}`g.dualDistrib f`. -/
 lemma ι_linearHomComplexDualDistrib_tmul (A B : CochainComplex (ModuleCat.{v} R) ℤ) (i j n : ℤ)
     (h : ComplexShape.π (ComplexShape.up ℤ) (ComplexShape.up ℤ) (ComplexShape.up ℤ) (i, j) = n)
     (g : ModuleCat.of R (Cochain B (𝟙_ _) i)) (f : ModuleCat.of R (Cochain A (𝟙_ _) j)) :

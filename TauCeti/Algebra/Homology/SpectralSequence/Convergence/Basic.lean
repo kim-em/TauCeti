@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Homology.SpectralSequence.LimitPage
 public import TauCeti.CategoryTheory.Filtration.Decreasing
 import TauCeti.CategoryTheory.Filtration.Iso
 
+set_option doc.verso true
+
 /-!
 # Convergence of spectral sequences
 
@@ -17,7 +19,7 @@ Weak convergence records the comparison between the limit page and the associate
 of a filtered abutment in a specified set of total degrees. Convergence adds an exhaustive
 and separated filtration. Strong convergence further requires completeness.
 
-See Helle and Rognes, *Boardman's whole-plane obstruction group for Cartan–Eilenberg systems*,
+See Helle and Rognes, _Boardman's whole-plane obstruction group for Cartan–Eilenberg systems_,
 Definition 2.7, and the Stacks Project, Tag 012U, for the filtered-complex form.
 -/
 
@@ -32,7 +34,7 @@ namespace CategoryTheory.SpectralSequence
 variable {C : Type u} [Category.{v} C] [Abelian C] {κ : Type w}
   {c : ℤ → ComplexShape κ} {r₀ : ℤ}
 
-/-- Weak convergence in degrees `I` identifies the limit page with the graded abutment and
+/-- Weak convergence in degrees {lean}`I` identifies the limit page with the graded abutment and
 requires the unrepresented graded pieces to vanish. -/
 @[ext]
 structure WeakConvergence (E : SpectralSequence C c r₀) (A : TauCeti.BidegreeAssignment c r₀)
@@ -80,8 +82,8 @@ def empty : E.WeakConvergence A ∅ H where
   comparison _ h := h.elim
   isZero_gr _ h := h.elim
 
-/-- The zero spectral sequence converges weakly, in degrees `I`, to any family of filtered objects
-whose graded pieces vanish in the degrees of `I`. -/
+/-- The zero spectral sequence converges weakly, in degrees {lean}`I`, to any family of filtered
+objects whose graded pieces vanish in the degrees of {lean}`I`. -/
 noncomputable def zero (hH : ∀ n ∈ I, ∀ s, IsZero ((FilteredObject.gr s).obj (H n))) :
     (SpectralSequence.zero C c r₀).WeakConvergence A I H where
   hasLimitPageAt pq _ := hasLimitPageAt_zero pq
@@ -177,9 +179,9 @@ theorem ofFromPage_comparison (s : ℤ) (hs : r₀ ≤ s)
     (ofFromPage s hs V).comparison pq hp =
       E.limitPageIsoFromPage pq s hs ≪≫ V.comparison pq hp := (rfl)
 
-/-- If the spectral sequence stabilises at `pq` from the page `r`, for instance because it
-degenerates at the page `r`, the associated graded piece of the abutment at `pq` is the object at
-`pq` of the page `r`. -/
+/-- If the spectral sequence stabilises at {lean}`pq` from the page {lean}`r`, for instance because
+it degenerates at the page {lean}`r`, the associated graded piece of the abutment at {lean}`pq` is
+the object at {lean}`pq` of the page {lean}`r`. -/
 noncomputable def grIsoPageXOfStabilisesAt (V : E.WeakConvergence A I H) (pq : κ)
     (hp : A.deg pq ∈ I) (r : ℤ) (hr : r₀ ≤ r) (hs : E.StabilisesAt pq r hr) :
     (FilteredObject.gr (A.fil pq)).obj (H (A.deg pq)) ≅ (E.page r hr).X pq :=

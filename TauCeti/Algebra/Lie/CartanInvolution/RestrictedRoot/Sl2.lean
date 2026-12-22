@@ -10,52 +10,65 @@ public import TauCeti.Algebra.Lie.Sl2.Spectrum
 public import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Reflection
 import TauCeti.LinearAlgebra.BilinearForm.Coroot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `𝔰𝔩₂` triple of a restricted root and integrality
+# The $`\mathfrak{sl}_2` triple of a restricted root and integrality
 
-Let `θ` be a Cartan involution of a Lie algebra `𝔤₀` over an ordered field `K`, `𝔞` a maximal
-abelian subspace of its `-1`-eigenspace `𝔭`, and `λ` a restricted root of `(𝔤₀, 𝔞)`. With
-`H_λ ∈ 𝔞` the vector representing `λ` under the Killing form `B` on `𝔞`
-(`LieEquiv.IsCartanInvolution.killingEquivDual`), the *restricted coroot* is
-`H'_λ = 2 H_λ / λ(H_λ) = 2 H_λ / B(H_λ, H_λ)`, so that `λ(H'_λ) = 2`.
+Let $`\theta` be a Cartan involution of a Lie algebra $`\mathfrak{g}_0` over an ordered field $`K`,
+$`\mathfrak{a}` a maximal abelian subspace of its $`-1`-eigenspace $`\mathfrak{p}`, and $`\lambda` a
+restricted root of $`(\mathfrak{g}_0, \mathfrak{a})`. With $`H_{\lambda} \in \mathfrak{a}` the
+vector representing $`\lambda` under the Killing form $`B` on $`\mathfrak{a}`
+({name}`LieEquiv.IsCartanInvolution.killingEquivDual`), the _restricted coroot_ is
+$`H'_{\lambda} = 2 H_{\lambda} / \lambda(H_{\lambda}) = 2 H_{\lambda} / B(H_{\lambda}, H_{\lambda})`,
+so that $`\lambda(H'_{\lambda}) = 2`.
 
-For nonzero `E ∈ 𝔤_λ`, `B(E, θE) < 0`, `[E, θE] = B(E, θE) H_λ`, and `θE ∈ 𝔤_{-λ}`, so
-`(H'_λ, E, c θE)` with `c = 2 / (B(E, θE) λ(H_λ))` is an `𝔰𝔩₂` triple
-(`LieEquiv.IsCartanInvolution.isSl2Triple_restrictedCoroot`). Over `ℝ`, rescaling `E` to
-`E' = √(-c) E` gives the triple `(H'_λ, E', -θE')` used to realize the reflection `s_λ` inside
-`K_θ` (Knapp, Ch. VI, Prop. 6.52; `LieEquiv.IsCartanInvolution.exists_isSl2Triple_neg_apply`).
+For nonzero $`E \in \mathfrak{g}_{\lambda}`, $`B(E, \theta E) < 0`,
+$`[E, \theta E] = B(E, \theta E) H_{\lambda}`, and $`\theta E \in \mathfrak{g}_{-\lambda}`, so
+$`(H'_{\lambda}, E, c\, \theta E)` with $`c = 2 / (B(E, \theta E) \lambda(H_{\lambda}))` is an
+$`\mathfrak{sl}_2` triple ({forward}`LieEquiv.IsCartanInvolution.isSl2Triple_restrictedCoroot`).
+Over $`\mathbb{R}`, rescaling $`E` to $`E' = \sqrt{-c} E` gives the triple
+$`(H'_{\lambda}, E', -\theta E')` used to realize the reflection $`s_{\lambda}` inside $`K_{\theta}`
+(Knapp, Ch. VI, Prop. 6.52; {forward}`LieEquiv.IsCartanInvolution.exists_isSl2Triple_neg_apply`).
 
-The adjoint action of this triple on the finite-dimensional `𝔤₀` has integer `H'_λ`-eigenvalues,
-so `ν(H'_λ) ∈ ℤ` whenever `𝔤_ν ≠ 0`
-(`LieEquiv.IsCartanInvolution.exists_int_apply_restrictedCoroot`): the restricted roots are
-crystallographic for the pairing with the coroots. Applying this to `λ` and `cλ` in both
-directions, the multiples of a restricted root that are restricted roots are among `±λ/2`, `±λ`,
-`±2λ` (`LieEquiv.IsCartanInvolution.mem_of_smul_mem_restrictedRoots`).
+The adjoint action of this triple on the finite-dimensional $`\mathfrak{g}_0` has integer
+$`H'_{\lambda}`-eigenvalues, so $`\nu(H'_{\lambda}) \in \mathbb{Z}` whenever
+$`\mathfrak{g}_{\nu} \ne 0`
+({forward}`LieEquiv.IsCartanInvolution.exists_int_apply_restrictedCoroot`): the restricted roots are
+crystallographic for the pairing with the coroots. Applying this to $`\lambda` and $`c\lambda` in
+both directions, the multiples of a restricted root that are restricted roots are among
+$`\pm\lambda/2`, $`\pm\lambda`, $`\pm 2\lambda`
+({forward}`LieEquiv.IsCartanInvolution.mem_of_smul_mem_restrictedRoots`).
 
 ## Main definitions
 
-* `LieEquiv.IsCartanInvolution.restrictedCoroot`: the coroot `H'_λ = 2 H_λ / λ(H_λ)` in `𝔞`.
+* {forward}`LieEquiv.IsCartanInvolution.restrictedCoroot`: the coroot
+  $`H'_{\lambda} = 2 H_{\lambda} / \lambda(H_{\lambda})` in $`\mathfrak{a}`.
 
 ## Main results
 
-* `LieEquiv.IsCartanInvolution.apply_restrictedCoroot`: `λ(H'_λ) = 2` for `λ ≠ 0`.
-* `LieEquiv.IsCartanInvolution.restrictedCoroot_injective`: distinct functionals have distinct
-  coroots.
-* `LieEquiv.IsCartanInvolution.isSl2Triple_restrictedCoroot`: `(H'_λ, E, c θE)` is an `𝔰𝔩₂`
-  triple for nonzero `E ∈ 𝔤_λ`.
-* `LieEquiv.IsCartanInvolution.exists_isSl2Triple_restrictedCoroot`: some `F ∈ 𝔤_{-λ}` completes
-  `(H'_λ, E)` to an `𝔰𝔩₂` triple.
-* `LieEquiv.IsCartanInvolution.exists_isSl2Triple_neg_apply`: over `ℝ`, a positive multiple `E'`
-  of `E` gives the `𝔰𝔩₂` triple `(H'_λ, E', -θE')`.
-* `LieEquiv.IsCartanInvolution.exists_int_apply_restrictedCoroot`: `ν(H'_λ) ∈ ℤ` for every `ν`
-  with `𝔤_ν ≠ 0`.
-* `LieEquiv.IsCartanInvolution.mem_of_smul_mem_restrictedRoots`: if `λ` and `cλ` are restricted
-  roots, then `c ∈ {±1/2, ±1, ±2}`.
+* {forward}`LieEquiv.IsCartanInvolution.apply_restrictedCoroot`: $`\lambda(H'_{\lambda}) = 2` for
+  $`\lambda \ne 0`.
+* {forward}`LieEquiv.IsCartanInvolution.restrictedCoroot_injective`: distinct functionals have
+  distinct coroots.
+* {forward}`LieEquiv.IsCartanInvolution.isSl2Triple_restrictedCoroot`:
+  $`(H'_{\lambda}, E, c\, \theta E)` is an $`\mathfrak{sl}_2` triple for nonzero
+  $`E \in \mathfrak{g}_{\lambda}`.
+* {forward}`LieEquiv.IsCartanInvolution.exists_isSl2Triple_restrictedCoroot`: some
+  $`F \in \mathfrak{g}_{-\lambda}` completes $`(H'_{\lambda}, E)` to an $`\mathfrak{sl}_2` triple.
+* {forward}`LieEquiv.IsCartanInvolution.exists_isSl2Triple_neg_apply`: over $`\mathbb{R}`, a
+  positive multiple $`E'` of $`E` gives the $`\mathfrak{sl}_2` triple
+  $`(H'_{\lambda}, E', -\theta E')`.
+* {forward}`LieEquiv.IsCartanInvolution.exists_int_apply_restrictedCoroot`:
+  $`\nu(H'_{\lambda}) \in \mathbb{Z}` for every $`\nu` with $`\mathfrak{g}_{\nu} \ne 0`.
+* {forward}`LieEquiv.IsCartanInvolution.mem_of_smul_mem_restrictedRoots`: if $`\lambda` and
+  $`c\lambda` are restricted roots, then $`c \in \{\pm 1/2, \pm 1, \pm 2\}`.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Chapter VI, §4, Proposition 6.52.
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, 2nd ed., Chapter VI, §4, Proposition 6.52.
 -/
 
 public section
@@ -73,10 +86,12 @@ section Coroot
 
 variable (hθ : θ.IsCartanInvolution) (h𝔞 : 𝔞 ≤ θ.cartanP)
 
-/-- The **restricted coroot** `H'_λ = 2 H_λ / λ(H_λ)` of a functional `λ` on `𝔞`, where `H_λ ∈ 𝔞`
-represents `λ` under the Killing form (`LieEquiv.IsCartanInvolution.killingEquivDual`). Since
-`λ(H_λ) = B(H_λ, H_λ)`, this is `2 H_λ / B(H_λ, H_λ)`: the coroot `LinearMap.BilinForm.coroot` of
-`λ` for the Killing form, which is positive definite on `𝔞`. -/
+/-- The *restricted coroot* $`H'_{\lambda} = 2 H_{\lambda} / \lambda(H_{\lambda})` of a functional
+$`\lambda` on {lean}`𝔞`, where $`H_{\lambda} \in \mathfrak{a}` represents $`\lambda` under the
+Killing form ({name}`LieEquiv.IsCartanInvolution.killingEquivDual`). Since
+$`\lambda(H_{\lambda}) = B(H_{\lambda}, H_{\lambda})`, this is
+$`2 H_{\lambda} / B(H_{\lambda}, H_{\lambda})`: the coroot {name}`LinearMap.BilinForm.coroot` of
+$`\lambda` for the Killing form, which is positive definite on {lean}`𝔞`. -/
 noncomputable def restrictedCoroot (μ : Dual K 𝔞) : 𝔞 :=
   have := hθ.finiteDimensional
   (killingForm K L).coroot (hθ.posDef_killingForm_restrict h𝔞).anisotropic μ
@@ -88,15 +103,17 @@ theorem restrictedCoroot_def (μ : Dual K 𝔞) :
   rw [restrictedCoroot, LinearMap.BilinForm.coroot_eq_of_forall_apply_eq _
     (hθ.killingForm_killingEquivDual_symm h𝔞 μ), killingForm_killingEquivDual_symm]
 
-/-- **`λ(H'_λ) = 2`** for `λ ≠ 0`. -/
+/-- *$`\lambda(H'_{\lambda}) = 2`* for $`\lambda \ne 0`. -/
 @[simp]
 theorem apply_restrictedCoroot {μ : Dual K 𝔞} (hμ : μ ≠ 0) :
     μ (hθ.restrictedCoroot h𝔞 μ) = 2 :=
   have := hθ.finiteDimensional
   LinearMap.BilinForm.apply_coroot hμ
 
-/-- The reflection `s_λ ν = ν - ν(H'_λ) λ` is an involution of `𝔞*`: `s_λ (s_λ ν) = ν`. This is
-Mathlib's `Module.involutive_reflection` for the reflection in `λ` along evaluation at `H'_λ`. -/
+/-- The reflection $`s_{\lambda}(\nu) = \nu - \nu(H'_{\lambda}) \lambda` is an involution of
+$`\mathfrak{a}^*`: $`s_{\lambda}(s_{\lambda}(\nu)) = \nu`. This is Mathlib's
+{name}`Module.involutive_reflection` for the reflection in $`\lambda` along evaluation at
+$`H'_{\lambda}`. -/
 theorem sub_smul_sub_smul_restrictedCoroot {μ : Dual K 𝔞} (hμ : μ ≠ 0) (ν : Dual K 𝔞) :
     (ν - ν (hθ.restrictedCoroot h𝔞 μ) • μ) -
         (ν - ν (hθ.restrictedCoroot h𝔞 μ) • μ) (hθ.restrictedCoroot h𝔞 μ) • μ = ν := by
@@ -110,21 +127,22 @@ theorem restrictedCoroot_ne_zero {μ : Dual K 𝔞} (hμ : μ ≠ 0) :
   have := hθ.finiteDimensional
   LinearMap.BilinForm.coroot_ne_zero hμ
 
-/-- The restricted coroot of `cλ` is `c⁻¹ H'_λ`. -/
+/-- The restricted coroot of $`c\lambda` is $`c^{-1} H'_{\lambda}`. -/
 @[simp]
 theorem restrictedCoroot_smul (μ : Dual K 𝔞) (c : K) :
     hθ.restrictedCoroot h𝔞 (c • μ) = c⁻¹ • hθ.restrictedCoroot h𝔞 μ :=
   have := hθ.finiteDimensional
   LinearMap.BilinForm.coroot_smul c μ
 
-/-- The restricted coroot of `-λ` is `-H'_λ`. -/
+/-- The restricted coroot of $`-\lambda` is $`-H'_{\lambda}`. -/
 @[simp]
 theorem restrictedCoroot_neg (μ : Dual K 𝔞) :
     hθ.restrictedCoroot h𝔞 (-μ) = -hθ.restrictedCoroot h𝔞 μ :=
   have := hθ.finiteDimensional
   LinearMap.BilinForm.coroot_neg μ
 
-/-- A functional is recovered from its coroot: `λ = (2 / B(H'_λ, H'_λ)) B(H'_λ, ·)`. -/
+/-- A functional is recovered from its coroot:
+$`\lambda = (2 / B(H'_{\lambda}, H'_{\lambda})) B(H'_{\lambda}, \cdot)`. -/
 theorem eq_smul_killingEquivDual_restrictedCoroot (μ : Dual K 𝔞) :
     μ = (2 / killingForm K L (hθ.restrictedCoroot h𝔞 μ) (hθ.restrictedCoroot h𝔞 μ)) •
       hθ.killingEquivDual h𝔞 (hθ.restrictedCoroot h𝔞 μ) := by
@@ -135,13 +153,14 @@ theorem eq_smul_killingEquivDual_restrictedCoroot (μ : Dual K 𝔞) :
   rw [LinearMap.smul_apply, killingEquivDual_apply_apply, smul_eq_mul]
   exact LinearMap.BilinForm.apply_eq_div_mul_coroot hμ H
 
-/-- **Distinct functionals have distinct coroots.** -/
+/-- *Distinct functionals have distinct coroots.* -/
 theorem restrictedCoroot_injective : Function.Injective (hθ.restrictedCoroot h𝔞) :=
   fun μ ν h ↦ by
     rw [hθ.eq_smul_killingEquivDual_restrictedCoroot h𝔞 μ,
       hθ.eq_smul_killingEquivDual_restrictedCoroot h𝔞 ν, h]
 
-/-- On the restricted root space `𝔤_ν`, the coroot `H'_λ` acts by `ν(H'_λ)`. -/
+/-- On the restricted root space $`\mathfrak{g}_{\nu}`, the coroot $`H'_{\lambda}` acts by
+$`\nu(H'_{\lambda})`. -/
 theorem restrictedCoroot_lie_eq_smul_of_mem_restrictedRootSpace {ν : Dual K 𝔞} (μ : Dual K 𝔞)
     {x : L} (hx : x ∈ 𝔞.restrictedRootSpace ν) :
     ⁅(hθ.restrictedCoroot h𝔞 μ : L), x⁆ =
@@ -150,15 +169,16 @@ theorem restrictedCoroot_lie_eq_smul_of_mem_restrictedRootSpace {ν : Dual K �
 
 end Coroot
 
-/-! ### The `𝔰𝔩₂` triple of a restricted root -/
+/-! ### The $`\mathfrak{sl}_2` triple of a restricted root -/
 
 section Sl2
 
 variable (hθ : θ.IsCartanInvolution) (h𝔞 : θ.IsMaximalAbelianInP 𝔞)
 
-/-- **The `𝔰𝔩₂` triple of a restricted root.** For a nonzero `E` in the root space `𝔤_λ` of a
-nonzero `λ`, `(H'_λ, E, c θE)` with `c = 2 / (B(E, θE) λ(H_λ))` is an `𝔰𝔩₂` triple
-(Knapp, Prop. 6.52). -/
+/-- *The $`\mathfrak{sl}_2` triple of a restricted root.* For a nonzero {lean}`E` in the root space
+$`\mathfrak{g}_{\lambda}` of a nonzero $`\lambda`, $`(H'_{\lambda}, E, c\, \theta E)` with
+$`c = 2 / (B(E, \theta E) \lambda(H_{\lambda}))` is an $`\mathfrak{sl}_2` triple (Knapp, Prop.
+6.52). -/
 theorem isSl2Triple_restrictedCoroot {μ : Dual K 𝔞} (hμ : μ ≠ 0) {E : L}
     (hE : E ∈ 𝔞.restrictedRootSpace μ) (hE0 : E ≠ 0) :
     IsSl2Triple (hθ.restrictedCoroot h𝔞.le_cartanP μ : L) E
@@ -181,8 +201,9 @@ theorem isSl2Triple_restrictedCoroot {μ : Dual K 𝔞} (hμ : μ ≠ 0) {E : L}
     simp only [LinearMap.neg_apply, h2, two_nsmul]
     module
 
-/-- For a nonzero `E` in the root space `𝔤_λ` of a nonzero `λ`, some `F ∈ 𝔤_{-λ}` completes
-`(H'_λ, E)` to an `𝔰𝔩₂` triple. -/
+/-- For a nonzero {lean}`E` in the root space $`\mathfrak{g}_{\lambda}` of a nonzero $`\lambda`,
+some $`F \in \mathfrak{g}_{-\lambda}` completes $`(H'_{\lambda}, E)` to an $`\mathfrak{sl}_2`
+triple. -/
 theorem exists_isSl2Triple_restrictedCoroot {μ : Dual K 𝔞} (hμ : μ ≠ 0) {E : L}
     (hE : E ∈ 𝔞.restrictedRootSpace μ) (hE0 : E ≠ 0) :
     ∃ F ∈ 𝔞.restrictedRootSpace (-μ),
@@ -190,9 +211,9 @@ theorem exists_isSl2Triple_restrictedCoroot {μ : Dual K 𝔞} (hμ : μ ≠ 0) 
   ⟨_, Submodule.smul_mem _ _ (apply_mem_restrictedRootSpace_neg h𝔞.le_cartanP hE),
     hθ.isSl2Triple_restrictedCoroot h𝔞 hμ hE hE0⟩
 
-/-- **The symmetric `𝔰𝔩₂` triple of a restricted root**, over `ℝ`: for a nonzero `E ∈ 𝔤_λ`,
-`λ ≠ 0`, some positive multiple `E'` of `E` gives the `𝔰𝔩₂` triple `(H'_λ, E', -θE')`
-(Knapp, Prop. 6.52). -/
+/-- *The symmetric $`\mathfrak{sl}_2` triple of a restricted root*, over $`\mathbb{R}`: for a
+nonzero $`E \in \mathfrak{g}_{\lambda}`, $`\lambda \ne 0`, some positive multiple $`E'` of {lean}`E`
+gives the $`\mathfrak{sl}_2` triple $`(H'_{\lambda}, E', -\theta E')` (Knapp, Prop. 6.52). -/
 theorem exists_isSl2Triple_neg_apply {L : Type*} [LieRing L] [LieAlgebra ℝ L]
     {θ : L ≃ₗ⁅ℝ⁆ L} {𝔞 : Submodule ℝ L} (hθ : θ.IsCartanInvolution)
     (h𝔞 : θ.IsMaximalAbelianInP 𝔞) {μ : Dual ℝ 𝔞} (hμ : μ ≠ 0) {E : L}
@@ -221,9 +242,10 @@ theorem exists_isSl2Triple_neg_apply {L : Type*} [LieRing L] [LieAlgebra ℝ L]
 
 /-! ### Integrality -/
 
-/-- **Integrality of restricted roots.** If `λ` is a restricted root and `𝔤_ν ≠ 0`, then
-`ν(H'_λ)` is an integer: the `H'_λ`-eigenvalues of the adjoint action of the `𝔰𝔩₂` triple of `λ`
-on the finite-dimensional `𝔤₀` are integers. -/
+/-- *Integrality of restricted roots.* If $`\lambda` is a restricted root and
+$`\mathfrak{g}_{\nu} \ne 0`, then $`\nu(H'_{\lambda})` is an integer: the
+$`H'_{\lambda}`-eigenvalues of the adjoint action of the $`\mathfrak{sl}_2` triple of $`\lambda` on
+the finite-dimensional $`\mathfrak{g}_0` are integers. -/
 theorem exists_int_apply_restrictedCoroot {μ ν : Dual K 𝔞} (hμ : μ ∈ 𝔞.restrictedRoots)
     (hν : 𝔞.restrictedRootSpace ν ≠ ⊥) :
     ∃ z : ℤ, ν (hθ.restrictedCoroot h𝔞.le_cartanP μ) = z := by
@@ -236,8 +258,9 @@ theorem exists_int_apply_restrictedCoroot {μ ν : Dual K 𝔞} (hμ : μ ∈ �
     (hθ.restrictedCoroot_lie_eq_smul_of_mem_restrictedRootSpace h𝔞.le_cartanP μ hX) hX0
 
 include hθ h𝔞 in
-/-- **The multiples of a restricted root.** If `λ` and `cλ` are restricted roots, then
-`c ∈ {±1/2, ±1, ±2}`: both `(cλ)(H'_λ) = 2c` and `λ(H'_{cλ}) = 2/c` are integers. -/
+/-- *The multiples of a restricted root.* If $`\lambda` and $`c\lambda` are restricted roots, then
+$`c \in \{\pm 1/2, \pm 1, \pm 2\}`: both $`(c\lambda)(H'_{\lambda}) = 2c` and
+$`\lambda(H'_{c\lambda}) = 2/c` are integers. -/
 theorem mem_of_smul_mem_restrictedRoots {μ : Dual K 𝔞} (hμ : μ ∈ 𝔞.restrictedRoots) {c : K}
     (hc : c • μ ∈ 𝔞.restrictedRoots) :
     c ∈ ({1 / 2, -(1 / 2), 1, -1, 2, -2} : Set K) := by

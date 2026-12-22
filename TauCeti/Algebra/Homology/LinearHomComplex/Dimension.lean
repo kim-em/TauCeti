@@ -6,50 +6,60 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.LinearHomComplex.Sewing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dimension of a complex of modules and lines of even degree
 
-Let `V` be a cochain complex of modules over a commutative ring `R` with a coevaluation
-`R[0] ⟶ V ⊗ V∨` (`TauCeti.linearHomComplexCoevaluation`), for instance a finite complex of finitely
-generated projective modules, and let `V ⊗ V∨ ⟶ R[0]` be its right evaluation
-(`TauCeti.linearHomComplexRightEvaluation`), `a ⊗ φ ↦ (-1)^p φ(a)` for `a` in `Vᵖ`. Their composite
-`R[0] ⟶ R[0]` is the **dimension** of `V` in the symmetric monoidal category of complexes, the
-closed loop on `V`. This file computes it and records the two identities that make an oriented line
-of even degree invertible.
+Let $`V` be a cochain complex of modules over a commutative ring $`R` with a coevaluation
+$`R[0] \longrightarrow V \otimes V\lor` ({name}`TauCeti.linearHomComplexCoevaluation`), for instance
+a finite complex of finitely generated projective modules, and let
+$`V \otimes V\lor \longrightarrow R[0]` be its right evaluation
+({name}`TauCeti.linearHomComplexRightEvaluation`), $`a \otimes \varphi \mapsto (-1)^p \varphi(a)`
+for $`a` in $`V^p`. Their composite $`R[0] \longrightarrow R[0]` is the *dimension* of $`V` in the
+symmetric monoidal category of complexes, the closed loop on $`V`. This file computes it and records
+the two identities that make an oriented line of even degree invertible.
 
-* **The dimension is the Euler characteristic.** If `V` has a finite basis in each degree and only
-  finitely many nonzero terms, the dimension is multiplication by `∑ₚ (-1)^p rank Vᵖ`
-  (`TauCeti.linearHomComplexCoevaluation_comp_linearHomComplexRightEvaluation`): the coevaluation
-  sends `1` to `∑ e ⊗ e*` over a basis, and each term contributes the Koszul sign `(-1)^p`.
-* **Lines of even degree.** If `V` is free of rank one in an even degree and zero elsewhere, the
+* *The dimension is the Euler characteristic.* If $`V` has a finite basis in each degree and only
+  finitely many nonzero terms, the dimension is multiplication by
+  $`\sum_p (-1)^p \operatorname{rank} V^p`
+  ({forward}`TauCeti.linearHomComplexCoevaluation_comp_linearHomComplexRightEvaluation`): the
+  coevaluation sends $`1` to $`\sum e \otimes e^*` over a basis, and each term contributes the
+  Koszul sign $`(-1)^p`.
+* *Lines of even degree.* If $`V` is free of rank one in an even degree and zero elsewhere, the
   dimension is one
-  (`TauCeti.linearHomComplexCoevaluation_comp_linearHomComplexRightEvaluation_of_even`), and the
-  right evaluation followed by the coevaluation is the identity of `V ⊗ V∨`
-  (`TauCeti.linearHomComplexRightEvaluation_comp_linearHomComplexCoevaluation_of_even`), so the
-  right evaluation is an isomorphism (`TauCeti.isIso_linearHomComplexRightEvaluation_of_even`). A
-  line of odd degree has dimension `-1` instead.
+  ({forward}`TauCeti.linearHomComplexCoevaluation_comp_linearHomComplexRightEvaluation_of_even`),
+  and the right evaluation followed by the coevaluation is the identity of $`V \otimes V\lor`
+  ({forward}`TauCeti.linearHomComplexRightEvaluation_comp_linearHomComplexCoevaluation_of_even`), so
+  the right evaluation is an isomorphism
+  ({forward}`TauCeti.isIso_linearHomComplexRightEvaluation_of_even`). A line of odd degree has
+  dimension $`-1` instead.
 
 The complex orientation line of a tangent space of a symplectic manifold, or of any complex vector
 space, is a line of even degree. Its right evaluation is the even evaluation by which a dual factor
-`V∨` of an orientation kernel is cancelled against a factor `V`, and its dimension one is what makes
-a pairing twisted by `V` untwist into an exact pairing (`TauCeti.TwistedPairing.untwist`).
+$`V\lor` of an orientation kernel is cancelled against a factor $`V`, and its dimension one is what
+makes a pairing twisted by $`V` untwist into an exact pairing
+({name (scope := "TauCeti.CategoryTheory.Monoidal.Rigid.Untwist")}`TauCeti.TwistedPairing.untwist`).
 
 ## Main results
 
-* `TauCeti.exactPairing_coevaluation_comp_braiding_comp_evaluation`: the dimension computed through
-  the exact pairing of `V` with `V∨` is the coevaluation followed by the right evaluation.
-* `TauCeti.linearHomComplexCoevaluation_comp_linearHomComplexRightEvaluation`: the dimension of a
-  finite free complex is its Euler characteristic.
-* `TauCeti.linearHomComplexCoevaluation_comp_linearHomComplexRightEvaluation_of_even` and
-  `TauCeti.isIso_linearHomComplexRightEvaluation_of_even`: a line of even degree has dimension one,
-  and its right evaluation is an isomorphism with inverse the coevaluation;
-  `TauCeti.exactPairing_coevaluation_comp_braiding_comp_evaluation_of_even` is its dimension one in
-  the form used by `TauCeti.TwistedPairing.untwist`.
+* {forward}`TauCeti.exactPairing_coevaluation_comp_braiding_comp_evaluation`: the dimension computed
+  through the exact pairing of $`V` with $`V\lor` is the coevaluation followed by the right
+  evaluation.
+* {forward}`TauCeti.linearHomComplexCoevaluation_comp_linearHomComplexRightEvaluation`: the
+  dimension of a finite free complex is its Euler characteristic.
+* {forward}`TauCeti.linearHomComplexCoevaluation_comp_linearHomComplexRightEvaluation_of_even` and
+  {forward}`TauCeti.isIso_linearHomComplexRightEvaluation_of_even`: a line of even degree has
+  dimension one, and its right evaluation is an isomorphism with inverse the coevaluation;
+  {forward}`TauCeti.exactPairing_coevaluation_comp_braiding_comp_evaluation_of_even` is its
+  dimension one in the form used by
+  {name (scope := "TauCeti.CategoryTheory.Monoidal.Rigid.Untwist")}`TauCeti.TwistedPairing.untwist`.
 
 ## References
 
-* P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor categories*, Mathematical Surveys and
+* P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, _Tensor categories_, Mathematical Surveys and
   Monographs 205, AMS, 2015, Section 4.7, on dimensions in symmetric categories and the dimension
   of a super vector space.
 -/
@@ -67,9 +77,11 @@ universe v
 variable {R : Type v} [CommRing R] {V : CochainComplex (ModuleCat.{v} R) ℤ}
   [IsIso (linearHomComplexDualTensor R V V)]
 
-/-- The dimension `𝟙 ⟶ V ⊗ V∨ ⟶ V∨ ⊗ V ⟶ 𝟙` of `V` computed through its exact pairing with the
-dual complex, in the form required to untwist a pairing (`TauCeti.TwistedPairing.untwist`), is the
-coevaluation followed by the right evaluation. -/
+/-- The dimension
+$`𝟙 \longrightarrow V \otimes V\lor \longrightarrow V\lor \otimes V \longrightarrow 𝟙` of {lean}`V`
+computed through its exact pairing with the dual complex, in the form required to untwist a pairing
+({name (scope := "TauCeti.CategoryTheory.Monoidal.Rigid.Untwist")}`TauCeti.TwistedPairing.untwist`),
+is the coevaluation followed by the right evaluation. -/
 theorem exactPairing_coevaluation_comp_braiding_comp_evaluation :
     @ExactPairing.coevaluation _ _ _ V (linearDual R V) (exactPairingLinearHomComplex V) ≫
         (β_ V (linearDual R V)).hom ≫
@@ -83,10 +95,11 @@ theorem exactPairing_coevaluation_comp_braiding_comp_evaluation :
 
 variable {ι : ℤ → Type*} [∀ p, Fintype (ι p)]
 
-/-- **The dimension of a finite free complex is its Euler characteristic.** Let `V` have a finite
-basis `b p` of each term `Vᵖ` and vanish outside the finite set of degrees `S`. Then the
-coevaluation `R[0] ⟶ V ⊗ V∨` followed by the right evaluation `V ⊗ V∨ ⟶ R[0]` is multiplication
-by `∑ₚ (-1)^p rank Vᵖ`. -/
+/-- *The dimension of a finite free complex is its Euler characteristic.* Let {lean}`V` have a
+finite basis $`b(p)` of each term $`V^p` and vanish outside the finite set of degrees {lean}`S`.
+Then the coevaluation $`R[0] \longrightarrow V \otimes V\lor` followed by the right evaluation
+$`V \otimes V\lor \longrightarrow R[0]` is multiplication by
+$`\sum_p (-1)^p \operatorname{rank} V^p`. -/
 theorem linearHomComplexCoevaluation_comp_linearHomComplexRightEvaluation
     (b : ∀ p, Module.Basis (ι p) R (V.X p)) (S : Finset ℤ) (hS : ∀ p ∉ S, IsZero (V.X p)) :
     linearHomComplexCoevaluation R V ≫ linearHomComplexRightEvaluation R V =
@@ -112,9 +125,10 @@ variable {ι : ℤ → Type*} [∀ p, Fintype (ι p)] (b : ∀ p, Module.Basis (
   (hd : Fintype.card (ι d) = 1) (hV : ∀ p ≠ d, IsZero (V.X p))
 
 include b hd hV in
-/-- **A line of even degree has dimension one.** If `V` is free of rank one in an even degree `d`
-and vanishes in every other degree, the coevaluation `R[0] ⟶ V ⊗ V∨` followed by the right
-evaluation `V ⊗ V∨ ⟶ R[0]` is the identity. -/
+/-- *A line of even degree has dimension one.* If {lean}`V` is free of rank one in an even degree
+{lean}`d` and vanishes in every other degree, the coevaluation
+$`R[0] \longrightarrow V \otimes V\lor` followed by the right evaluation
+$`V \otimes V\lor \longrightarrow R[0]` is the identity. -/
 theorem linearHomComplexCoevaluation_comp_linearHomComplexRightEvaluation_of_even
     (hd' : Even d) :
     linearHomComplexCoevaluation R V ≫ linearHomComplexRightEvaluation R V = 𝟙 _ := by
@@ -124,8 +138,9 @@ theorem linearHomComplexCoevaluation_comp_linearHomComplexRightEvaluation_of_eve
   simp
 
 include b hd hV in
-/-- A line of even degree has dimension one in the form required to untwist a pairing twisted by
-it (`TauCeti.TwistedPairing.untwist`). -/
+/-- A line of even degree has dimension one in the form required to untwist a pairing twisted by it
+({name (scope := "TauCeti.CategoryTheory.Monoidal.Rigid.Untwist")}`TauCeti.TwistedPairing.untwist`).
+-/
 theorem exactPairing_coevaluation_comp_braiding_comp_evaluation_of_even (hd' : Even d) :
     @ExactPairing.coevaluation _ _ _ V (linearDual R V) (exactPairingLinearHomComplex V) ≫
         (β_ V (linearDual R V)).hom ≫
@@ -135,10 +150,11 @@ theorem exactPairing_coevaluation_comp_braiding_comp_evaluation_of_even (hd' : E
     linearHomComplexCoevaluation_comp_linearHomComplexRightEvaluation_of_even b hd hV hd']
 
 include b hd hV in
-/-- **The right evaluation of a line of even degree is inverse to its coevaluation.** If `V` is
-free of rank one in an even degree `d` and vanishes in every other degree, the right evaluation
-`V ⊗ V∨ ⟶ R[0]` followed by the coevaluation `R[0] ⟶ V ⊗ V∨` is the identity: `a ⊗ φ` and
-`φ(a) e ⊗ e*` agree for a basis vector `e` of `Vᵈ`. -/
+/-- *The right evaluation of a line of even degree is inverse to its coevaluation.* If {lean}`V` is
+free of rank one in an even degree {lean}`d` and vanishes in every other degree, the right
+evaluation $`V \otimes V\lor \longrightarrow R[0]` followed by the coevaluation
+$`R[0] \longrightarrow V \otimes V\lor` is the identity: $`a \otimes \varphi` and
+$`\varphi(a) e \otimes e^*` agree for a basis vector $`e` of $`V^d`. -/
 theorem linearHomComplexRightEvaluation_comp_linearHomComplexCoevaluation_of_even
     (hd' : Even d) :
     linearHomComplexRightEvaluation R V ≫ linearHomComplexCoevaluation R V = 𝟙 _ := by
@@ -186,9 +202,9 @@ theorem linearHomComplexRightEvaluation_comp_linearHomComplexCoevaluation_of_eve
   rw [map_smul, smul_eq_mul, mul_comm]
 
 include b hd hV in
-/-- **The right evaluation of a line of even degree is an isomorphism**, with inverse the
-coevaluation, when `V` is free of rank one in an even degree `d` and vanishes in every other
-degree. -/
+/-- *The right evaluation of a line of even degree is an isomorphism*, with inverse the
+coevaluation, when {lean}`V` is free of rank one in an even degree {lean}`d` and vanishes in every
+other degree. -/
 theorem isIso_linearHomComplexRightEvaluation_of_even (hd' : Even d) :
     IsIso (linearHomComplexRightEvaluation R V) :=
   ⟨linearHomComplexCoevaluation R V,

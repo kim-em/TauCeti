@@ -17,28 +17,31 @@ import TauCeti.Algebra.Homology.HomologicalComplex.Basic
 import TauCeti.Algebra.Homology.ModuleCat.Cokernel
 
 import TauCeti.Algebra.Homology.HomologicalComplex.Subobject
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Factoring through subcomplexes of complexes of modules
 
-A subcomplex `S` of a homological complex `L` of modules is recorded degreewise by the range of
-the components of `S.arrow`. A morphism of complexes into `L` factors through `S` as soon as it
-does degreewise, that is, as soon as each of its components lands in the range of the
-corresponding component of `S.arrow` (`CategoryTheory.Subobject.factors_of_forall_mem_range`).
+A subcomplex $`S` of a homological complex $`L` of modules is recorded degreewise by the range of
+the components of $`S \to L`. A morphism of complexes into $`L` factors through $`S` as soon as it
+does degreewise, that is, as soon as each of its components lands in the range of the corresponding
+component of $`S \to L` ({forward}`CategoryTheory.Subobject.factors_of_forall_mem_range`).
 
 The degreewise ranges are monotone in the subcomplex
-(`CategoryTheory.Subobject.range_arrow_f_hom_le`) and stable under the differentials of `L`
-(`CategoryTheory.Subobject.d_mem_range_arrow_f_hom`). When `S ≤ T` and the quotient complex `T/S`
-is exact in degree `j`, a cycle of `L` lying in `T` is a boundary of an element of `T` up to an
-element of `S`
-(`CategoryTheory.Subobject.exists_sub_d_mem_range_arrow_f_hom_of_isZero_homology_cokernel`).
+({forward}`CategoryTheory.Subobject.range_arrow_f_hom_le`) and stable under the differentials of
+$`L` ({forward}`CategoryTheory.Subobject.d_mem_range_arrow_f_hom`). When $`S \le T` and the quotient
+complex $`T/S` is exact in degree $`j`, a cycle of $`L` lying in $`T` is a boundary of an element of
+$`T` up to an element of $`S`
+({forward}`CategoryTheory.Subobject.exists_sub_d_mem_range_arrow_f_hom_of_isZero_homology_cokernel`).
 
 ## Main results
 
-* `CategoryTheory.Subobject.factors_iff_forall_mem_range`: a morphism factors through a subcomplex
-  exactly when it does degreewise.
-* `CategoryTheory.Subobject.exists_comp_arrow_f_eq_of_forall_mem_range`: a morphism into a single
-  term factors through the subcomplex in that degree as soon as its values do.
+* {forward}`CategoryTheory.Subobject.factors_iff_forall_mem_range`: a morphism factors through a
+  subcomplex exactly when it does degreewise.
+* {forward}`CategoryTheory.Subobject.exists_comp_arrow_f_eq_of_forall_mem_range`: a morphism into a
+  single term factors through the subcomplex in that degree as soon as its values do.
 -/
 
 public section
@@ -85,8 +88,8 @@ theorem range_arrow_f_hom_le {T : Subobject L} (h : S ≤ T) (n : ι) :
     rw [← LinearMap.comp_apply, ← ModuleCat.hom_comp, ← HomologicalComplex.comp_f,
       Subobject.ofLE_arrow]⟩
 
-/-- The differentials of `L` send the degreewise range of the inclusion of a subcomplex into the
-range in the next degree. -/
+/-- The differentials of {lean}`L` send the degreewise range of the inclusion of a subcomplex into
+the range in the next degree. -/
 theorem d_mem_range_arrow_f_hom (i j : ι) {x : L.X i}
     (hx : x ∈ LinearMap.range (S.arrow.f i).hom) :
     (L.d i j).hom x ∈ LinearMap.range (S.arrow.f j).hom := by
@@ -95,8 +98,9 @@ theorem d_mem_range_arrow_f_hom (i j : ι) {x : L.X i}
     rw [← HomologicalComplex.Hom.comm_apply]⟩
 
 variable {S} in
-/-- The elementwise form of the vanishing of `H^j(T/S)` for subcomplexes `S ≤ T`: a cycle of `L`
-lying in `T` is, up to an element of `S`, the boundary of an element of `T`. -/
+/-- The elementwise form of the vanishing of $`H^j(T/S)` for subcomplexes $`S \le T`: a cycle of
+{lean}`L` lying in {lean}`T` is, up to an element of {lean}`S`, the boundary of an element of
+{lean}`T`. -/
 theorem exists_sub_d_mem_range_arrow_f_hom_of_isZero_homology_cokernel {T : Subobject L}
     (h : S ≤ T) {i j k : ι} (hi : c.prev j = i) (hk : c.next j = k)
     (hH : IsZero ((cokernel (Subobject.ofLE S T h)).homology j))

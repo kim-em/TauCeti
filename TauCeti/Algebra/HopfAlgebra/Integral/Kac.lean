@@ -11,42 +11,47 @@ import TauCeti.Algebra.Coalgebra.Comodule.Schur
 import TauCeti.Algebra.Coalgebra.Comodule.Unitary.SchurOrthogonality
 import TauCeti.Algebra.HopfAlgebra.Integral.CompactType
 import TauCeti.LinearAlgebra.Matrix.PosDef.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kac equivalence for algebraic Haar functionals
 
-Let `h` be an algebraic Haar functional (`TauCeti.AlgebraicHaar`) on a complex Hopf star algebra
-`A`. Then `h` is a trace, `h (a * b) = h (b * a)`, exactly when the antipode `S` is involutive,
-`S (S a) = a` (`TauCeti.haar_trace_iff_antipode_involutive`). Compact quantum groups with these
-properties are said to be of Kac type; the classical example is the algebra of representative
-functions on a compact group, where `h` is the Haar integral and `S f (g) = f (g⁻¹)`.
+Let $`h` be an algebraic Haar functional ({name}`TauCeti.AlgebraicHaar`) on a complex Hopf star
+algebra $`A`. Then $`h` is a trace, $`h(a \cdot b) = h(b \cdot a)`, exactly when the antipode $`S`
+is involutive, $`S(S(a)) = a` ({forward}`TauCeti.haar_trace_iff_antipode_involutive`). Compact
+quantum groups with these properties are said to be of Kac type; the classical example is the
+algebra of representative functions on a compact group, where $`h` is the Haar integral and
+$`S f (g) = f (g^{-1})`.
 
-Both conditions are detected on the coefficient matrix `u` of a simple comodule, in a basis where
-`u` is unitary, by the normalized unitarizing matrix `Ft` of weighted Schur orthogonality:
+Both conditions are detected on the coefficient matrix $`u` of a simple comodule, in a basis where
+$`u` is unitary, by the normalized unitarizing matrix $`F_t` of weighted Schur orthogonality:
 
-* `Ft` transposed intertwines `u` with `S² u`, so by Schur's lemma `S² u = u` exactly when `Ft` is a
-  scalar matrix, and the normalization `Tr Ft = Tr Ft⁻¹` makes this scalar one
-  (`TauCeti.AlgebraicHaar.unitarizingMatrix_eq_one_iff`);
-* if `h` is a trace then comparing the two Schur orthogonality relations forces `Ft = 1`
-  (`TauCeti.AlgebraicHaar.unitarizingMatrix_eq_one_of_apply_mul_comm`), and conversely `Ft = 1`
-  makes the modular automorphism `θ(u) = Ftᵀ u Ftᵀ` trivial on `u`.
+* $`F_t` transposed intertwines $`u` with $`S^2 u`, so by Schur's lemma $`S^2 u = u` exactly when
+  $`F_t` is a scalar matrix, and the normalization
+  $`\operatorname{Tr} F_t = \operatorname{Tr} F_t^{-1}` makes this scalar one
+  ({forward}`TauCeti.AlgebraicHaar.unitarizingMatrix_eq_one_iff`);
+* if $`h` is a trace then comparing the two Schur orthogonality relations forces $`F_t = 1`
+  ({forward}`TauCeti.AlgebraicHaar.unitarizingMatrix_eq_one_of_apply_mul_comm`), and conversely
+  $`F_t = 1` makes the modular automorphism $`\theta(u) = F_t^{T} u F_t^{T}` trivial on $`u`.
 
-Since the coefficient spaces of simple comodules span `A`, these block statements give the
+Since the coefficient spaces of simple comodules span $`A`, these block statements give the
 equivalence.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicHaar.unitarizingMatrix_eq_one_iff`: on a unitary coefficient matrix `u` of a
-  simple comodule, `Ft = 1` if and only if `S² u = u`.
-* `TauCeti.AlgebraicHaar.unitarizingMatrix_eq_one_of_apply_mul_comm`: if `h` is a trace, then
-  `Ft = 1` on every unitary coefficient matrix of a simple comodule.
-* `TauCeti.haar_trace_iff_antipode_involutive`: the Kac equivalence.
+* {forward}`TauCeti.AlgebraicHaar.unitarizingMatrix_eq_one_iff`: on a unitary coefficient matrix
+  $`u` of a simple comodule, $`F_t = 1` if and only if $`S^2 u = u`.
+* {forward}`TauCeti.AlgebraicHaar.unitarizingMatrix_eq_one_of_apply_mul_comm`: if $`h` is a trace,
+  then $`F_t = 1` on every unitary coefficient matrix of a simple comodule.
+* {forward}`TauCeti.haar_trace_iff_antipode_involutive`: the Kac equivalence.
 
 ## References
 
-* S. Neshveyev and L. Tuset, *Compact Quantum Groups and Their Representation Categories*, SMF,
+* S. Neshveyev and L. Tuset, _Compact Quantum Groups and Their Representation Categories_, SMF,
   2013, Proposition 1.7.7.
-* T. Timmermann, *An Invitation to Quantum Groups and Duality*, EMS, 2008, Section 3.2.
+* T. Timmermann, _An Invitation to Quantum Groups and Duality_, EMS, 2008, Section 3.2.
 -/
 
 public section
@@ -77,8 +82,8 @@ private theorem unitarizingMatrix_eq_one_of_eq_smul (b : Basis ι ℂ M) {c : �
 
 variable [IsSimpleOrder (Subcomodule ℂ A M)]
 
-/-- On the unitary coefficient matrix `u` of a simple comodule, the normalized unitarizing matrix
-`Ft` is the identity if and only if the square of the antipode fixes `u`. -/
+/-- On the unitary coefficient matrix $`u` of a simple comodule, the normalized unitarizing matrix
+$`F_t` is the identity if and only if the square of the antipode fixes $`u`. -/
 theorem unitarizingMatrix_eq_one_iff (b : Basis ι ℂ M)
     (hu : coefficientMatrix (C := A) b ∈ unitary (Matrix ι ι A)) :
     unitarizingMatrix h.toLinearMap b = 1 ↔
@@ -121,8 +126,8 @@ end CoefficientMatrix
 end AlgebraicHaar
 
 open AlgebraicHaar in
-/-- **The Kac equivalence.** An algebraic Haar functional `h` on a complex Hopf star algebra is a
-trace, `h (a * b) = h (b * a)`, if and only if the antipode is involutive. -/
+/-- *The Kac equivalence.* An algebraic Haar functional {lean}`h` on a complex Hopf star algebra is
+a trace, $`h(a \cdot b) = h(b \cdot a)`, if and only if the antipode is involutive. -/
 theorem haar_trace_iff_antipode_involutive (h : AlgebraicHaar A) :
     (∀ a b : A, h (a * b) = h (b * a)) ↔
       Function.Involutive (HopfAlgebra.antipode ℂ : A → A) := by

@@ -8,38 +8,47 @@ module
 public import TauCeti.Algebra.Lie.CartanInvolution.RestrictedRoot.Decomposition
 public import TauCeti.Algebra.Lie.CartanInvolution.RestrictedRoot.Sl2
 public import TauCeti.Algebra.Lie.Sl2.Weyl.Automorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reflections of restricted roots
 
-Let `θ` be a Cartan involution of a real Lie algebra `𝔤₀`, `𝔞` a maximal abelian subspace of its
-`-1`-eigenspace `𝔭`, and `λ` a restricted root with coroot `H'_λ`
-(`LieEquiv.IsCartanInvolution.restrictedCoroot`). The reflection
+Let $`\theta` be a Cartan involution of a real Lie algebra $`\mathfrak{g}_0`, $`\mathfrak{a}` a
+maximal abelian subspace of its $`-1`-eigenspace $`\mathfrak{p}`, and $`\lambda` a restricted root
+with coroot $`H'_{\lambda}` ({name}`LieEquiv.IsCartanInvolution.restrictedCoroot`). The reflection
 
-`s_λ ν = ν - ν(H'_λ) λ`
+$`s_{\lambda}(\nu) = \nu - \nu(H'_{\lambda}) \lambda`
 
-of `𝔞*` is realized by an automorphism of `𝔤₀`. For nonzero `E ∈ 𝔤_λ`, the operators `ad E` and
-`ad F` of the `𝔰𝔩₂` triple `(H'_λ, E, F)` of `λ`
-(`LieEquiv.IsCartanInvolution.isSl2Triple_restrictedCoroot`) are nilpotent
-(`LieEquiv.IsCartanInvolution.isNilpotent_ad_of_mem_restrictedRootSpace`), and its Weyl
-automorphism `exp(ad E) exp(-ad F) exp(ad E)` (`TauCeti.weylAut`) carries `𝔤_ν` into `𝔤_{s_λ ν}`.
-Consequently `s_λ` permutes the restricted roots and preserves their multiplicities
-`m_ν = dim 𝔤_ν`. This is the reflection step of the restricted root system (Knapp, Ch. VI,
-Prop. 6.52, realizes `s_λ` inside `K_θ` by `e^{ad((π/2)(E' + θE'))}`; the Weyl automorphism of the
-triple used here is a product of three exponentials of nilpotent operators, following Humphreys,
-§14.3, and the root-space version `TauCeti.exists_lieEquiv_forall_mem_rootSpace`).
+of $`\mathfrak{a}^*` is realized by an automorphism of $`\mathfrak{g}_0`. For nonzero
+$`E \in \mathfrak{g}_{\lambda}`, the operators $`\operatorname{ad}(E)` and $`\operatorname{ad}(F)`
+of the $`\mathfrak{sl}_2` triple $`(H'_{\lambda}, E, F)` of $`\lambda`
+({name}`LieEquiv.IsCartanInvolution.isSl2Triple_restrictedCoroot`) are nilpotent
+({name}`LieEquiv.IsCartanInvolution.isNilpotent_ad_of_mem_restrictedRootSpace`), and its Weyl
+automorphism $`\exp(\operatorname{ad}(E)) \exp(-\operatorname{ad}(F)) \exp(\operatorname{ad}(E))`
+({name}`TauCeti.weylAut`) carries $`\mathfrak{g}_{\nu}` into $`\mathfrak{g}_{s_{\lambda}(\nu)}`.
+Consequently $`s_{\lambda}` permutes the restricted roots and preserves their multiplicities
+$`m_{\nu} = \dim \mathfrak{g}_{\nu}`. This is the reflection step of the restricted root system
+(Knapp, Ch. VI, Prop. 6.52, realizes $`s_{\lambda}` inside $`K_{\theta}` by
+$`e^{\operatorname{ad}((\pi/2)(E' + \theta E'))}`; the Weyl automorphism of the triple used here is
+a product of three exponentials of nilpotent operators, following Humphreys, §14.3, and the
+root-space version {name}`TauCeti.exists_lieEquiv_forall_mem_rootSpace`).
 
 ## Main results
 
-* `LieEquiv.IsCartanInvolution.exists_lieEquiv_forall_mem_restrictedRootSpace`: an automorphism
-  of `𝔤₀` carrying each `𝔤_ν` into `𝔤_{s_λ ν}`.
-* `LieEquiv.IsCartanInvolution.sub_smul_mem_restrictedRoots`: `s_λ` maps `Σ` to `Σ`.
-* `LieEquiv.IsCartanInvolution.finrank_restrictedRootSpace_sub_smul`: `m_{s_λ ν} = m_ν`.
+* {forward}`LieEquiv.IsCartanInvolution.exists_lieEquiv_forall_mem_restrictedRootSpace`: an
+  automorphism of $`\mathfrak{g}_0` carrying each $`\mathfrak{g}_{\nu}` into
+  $`\mathfrak{g}_{s_{\lambda}(\nu)}`.
+* {forward}`LieEquiv.IsCartanInvolution.sub_smul_mem_restrictedRoots`: $`s_{\lambda}` maps $`\Sigma`
+  to $`\Sigma`.
+* {forward}`LieEquiv.IsCartanInvolution.finrank_restrictedRootSpace_sub_smul`:
+  $`m_{s_{\lambda}(\nu)} = m_{\nu}`.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Chapter VI, §4, Proposition 6.52.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §14.3.
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, 2nd ed., Chapter VI, §4, Proposition 6.52.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §14.3.
 -/
 
 public section
@@ -51,10 +60,11 @@ namespace LieEquiv.IsCartanInvolution
 variable {L : Type*} [LieRing L] [LieAlgebra ℝ L] {θ : L ≃ₗ⁅ℝ⁆ L} {𝔞 : Submodule ℝ L}
   (hθ : θ.IsCartanInvolution) (h𝔞 : θ.IsMaximalAbelianInP 𝔞)
 
-/-- **The reflection of a restricted root is realized by an automorphism.** For a restricted root
-`λ` there is an automorphism of `𝔤₀` carrying every `𝔤_ν` into `𝔤_{s_λ ν}`, where
-`s_λ ν = ν - ν(H'_λ) λ`: the Weyl automorphism of the `𝔰𝔩₂` triple of `λ`. Adapted from
-`TauCeti.exists_lieEquiv_forall_mem_rootSpace` for root spaces of a Cartan subalgebra. -/
+/-- *The reflection of a restricted root is realized by an automorphism.* For a restricted root
+$`\lambda` there is an automorphism of $`\mathfrak{g}_0` carrying every $`\mathfrak{g}_{\nu}` into
+$`\mathfrak{g}_{s_{\lambda}(\nu)}`, where $`s_{\lambda}(\nu) = \nu - \nu(H'_{\lambda}) \lambda`: the
+Weyl automorphism of the $`\mathfrak{sl}_2` triple of $`\lambda`. Adapted from
+{name}`TauCeti.exists_lieEquiv_forall_mem_rootSpace` for root spaces of a Cartan subalgebra. -/
 theorem exists_lieEquiv_forall_mem_restrictedRootSpace {μ : Dual ℝ 𝔞}
     (hμ : μ ∈ 𝔞.restrictedRoots) :
     ∃ τ : L ≃ₗ⁅ℝ⁆ L, ∀ (ν : Dual ℝ 𝔞) (z : L), z ∈ 𝔞.restrictedRootSpace ν →
@@ -77,8 +87,9 @@ theorem exists_lieEquiv_forall_mem_restrictedRootSpace {μ : Dual ℝ 𝔞}
     (hθ.restrictedCoroot_lie_eq_smul_of_mem_restrictedRootSpace h𝔞.le_cartanP μ hz)]
   simp only [LinearMap.sub_apply, LinearMap.smul_apply, smul_eq_mul, mul_comm]
 
-/-- **The multiplicities are invariant under reflections**: `dim 𝔤_{s_λ ν} = dim 𝔤_ν` for a
-restricted root `λ` and every `ν ∈ 𝔞*`. -/
+/-- *The multiplicities are invariant under reflections*:
+$`\dim \mathfrak{g}_{s_{\lambda}(\nu)} = \dim \mathfrak{g}_{\nu}` for a restricted root $`\lambda`
+and every $`\nu \in \mathfrak{a}^*`. -/
 theorem finrank_restrictedRootSpace_sub_smul {μ : Dual ℝ 𝔞} (hμ : μ ∈ 𝔞.restrictedRoots)
     (ν : Dual ℝ 𝔞) :
     finrank ℝ (𝔞.restrictedRootSpace (ν - ν (hθ.restrictedCoroot h𝔞.le_cartanP μ) • μ)) =
@@ -95,8 +106,8 @@ theorem finrank_restrictedRootSpace_sub_smul {μ : Dual ℝ 𝔞} (hμ : μ ∈ 
   rwa [hθ.sub_smul_sub_smul_restrictedCoroot h𝔞.le_cartanP
     (Submodule.mem_restrictedRoots.mp hμ).1] at h
 
-/-- **Reflections permute the restricted roots**: if `λ` and `ν` are restricted roots, so is
-`s_λ ν = ν - ν(H'_λ) λ`. -/
+/-- *Reflections permute the restricted roots*: if $`\lambda` and {lean}`ν` are restricted roots, so
+is $`s_{\lambda}(\nu) = \nu - \nu(H'_{\lambda}) \lambda`. -/
 theorem sub_smul_mem_restrictedRoots {μ ν : Dual ℝ 𝔞} (hμ : μ ∈ 𝔞.restrictedRoots)
     (hν : ν ∈ 𝔞.restrictedRoots) :
     ν - ν (hθ.restrictedCoroot h𝔞.le_cartanP μ) • μ ∈ 𝔞.restrictedRoots := by

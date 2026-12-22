@@ -8,58 +8,67 @@ module
 public import TauCeti.Algebra.Homology.SquareZero
 public import TauCeti.RingTheory.AdicCompletion.Exactness
 public import TauCeti.RingTheory.AdicCompletion.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homology of adic completions of finite complexes
 
-Let `I` be an ideal of a Noetherian commutative ring `R`, and let `d` be a square-zero endomorphism
-of a finite `R`-module `M`. The completion `AdicCompletion.map I d` is a square-zero endomorphism
-of `AdicCompletion I M` over `AdicCompletion I R`, and this file identifies its homology with the
-completion of the homology `ker d ⧸ im d` of `d` (`LinearMap.homologyAdicCompletionEquiv`). The
-cycles of the completion are the images of the completed cycles of `d`, and on these the
-isomorphism is the completion of the class map `LinearMap.homologyπ`
-(`LinearMap.homologyAdicCompletionEquiv_mk`); on the image of a cycle of `d` it is the
-canonical map to the completion (`LinearMap.homologyAdicCompletionEquiv_mk_of`).
+Let $`I` be an ideal of a Noetherian commutative ring $`R`, and let $`d` be a square-zero
+endomorphism of a finite $`R`-module $`M`. The completion {name}`AdicCompletion.map` of $`I` and
+$`d` is a square-zero endomorphism of $`\operatorname{AdicCompletion}(I, M)` over
+$`\operatorname{AdicCompletion}(I, R)`, and this file identifies its homology with the completion
+of the homology $`\ker d / im d` of $`d`
+({forward}`LinearMap.homologyAdicCompletionEquiv`). The cycles of the completion are the images of
+the completed cycles of $`d`, and on these the isomorphism is the completion of the class map
+{name}`LinearMap.homologyπ` ({forward}`LinearMap.homologyAdicCompletionEquiv_mk`); on the image of a
+cycle of $`d` it is the canonical map to the completion
+({forward}`LinearMap.homologyAdicCompletionEquiv_mk_of`).
 
 The proof uses that adic completion is exact on finite modules over a Noetherian ring, through the
-Artin–Rees bound `AdicCompletion.exists_comap_pow_add_smul_top_le` and the filtration-shift
-criteria of `TauCeti.RingTheory.AdicCompletion.Exactness`; unlike Mathlib's
-`AdicCompletion.map_exact`, these put no universe constraint on the modules. Completing
-`0 → ker d → M → im d → 0` identifies the completed cycles with the cycles of the completion
-(`AdicCompletion.range_map_ker_subtype`); the completion of `M → im d` is onto, so the boundaries
-of the completion are the completed boundaries (`AdicCompletion.range_map_eq_range_map_subtype`);
-and completing `0 → im d → ker d → H → 0` computes the completion of the homology `H`.
+Artin–Rees bound {name}`AdicCompletion.exists_comap_pow_add_smul_top_le` and the filtration-shift
+criteria of {module}`TauCeti.RingTheory.AdicCompletion.Exactness`; unlike Mathlib's
+{name}`AdicCompletion.map_exact`, these put no universe constraint on the modules. Completing
+$`0 \to \ker d \to M \to im d \to 0` identifies the completed cycles with the cycles of the
+completion ({name}`AdicCompletion.range_map_ker_subtype`); the completion of $`M \to im d` is onto,
+so the boundaries of the completion are the completed boundaries
+({name}`AdicCompletion.range_map_eq_range_map_subtype`); and completing
+$`0 \to im d \to \ker d \to H \to 0` computes the completion of the homology $`H`.
 
-For `R = 𝔽₂[U]` and `I = (U)`, whose completion is the power series ring `𝔽₂[[U]]`, this passes
-from the homology of a finitely generated complex over `𝔽₂[U]` to the homology of its completion,
-as for the minus flavours of Heegaard Floer homology. Finite generation is what makes completion
-exact; complexes that are not finitely generated, such as the lattice complexes of negative-definite
-plumbings, need a separate comparison of the two.
+For $`R = \mathbb{F}_2[U]` and $`I = (U)`, whose completion is the power series ring
+$`\mathbb{F}_2[[U]]`, this passes from the homology of a finitely generated complex over
+$`\mathbb{F}_2[U]` to the homology of its completion, as for the minus flavours of Heegaard Floer
+homology. Finite generation is what makes completion exact; complexes that are not finitely
+generated, such as the lattice complexes of negative-definite plumbings, need a separate comparison
+of the two.
 
-The isomorphism is natural in chain maps (`LinearMap.homologyAdicCompletionEquiv_comp_homologyMap`),
-so a chain map between finite complexes inducing a bijection on homology still does so after
-completion (`LinearMap.bijective_homologyMap_adicCompletionMap`).
+The isomorphism is natural in chain maps
+({forward}`LinearMap.homologyAdicCompletionEquiv_comp_homologyMap`), so a chain map between finite
+complexes inducing a bijection on homology still does so after completion
+({forward}`LinearMap.bijective_homologyMap_adicCompletionMap`).
 
 ## Main definitions
 
-* `LinearMap.homologyAdicCompletionEquiv`: the homology of the completion of a square-zero
+* {forward}`LinearMap.homologyAdicCompletionEquiv`: the homology of the completion of a square-zero
   endomorphism of a finite module over a Noetherian ring is the completion of its homology.
 
 ## Main results
 
-* `LinearMap.homologyAdicCompletionEquiv_mk`: the isomorphism on classes of images of completed
-  cycles.
-* `LinearMap.homologyAdicCompletionEquiv_mk_of`: the isomorphism on classes of images of cycles of
-  `d`.
-* `LinearMap.homologyAdicCompletionEquiv_symm_map_homologyπ`,
-  `LinearMap.homologyAdicCompletionEquiv_symm_of`: the inverse isomorphism on the same classes.
-* `LinearMap.homologyAdicCompletionEquiv_comp_homologyMap`: naturality in chain maps.
-* `LinearMap.bijective_homologyMap_adicCompletionMap`: completion preserves quasi-isomorphisms of
-  finite complexes.
+* {forward}`LinearMap.homologyAdicCompletionEquiv_mk`: the isomorphism on classes of images of
+  completed cycles.
+* {forward}`LinearMap.homologyAdicCompletionEquiv_mk_of`: the isomorphism on classes of images of
+  cycles of $`d`.
+* {forward}`LinearMap.homologyAdicCompletionEquiv_symm_map_homologyπ`,
+  {forward}`LinearMap.homologyAdicCompletionEquiv_symm_of`: the inverse isomorphism on the same
+  classes.
+* {forward}`LinearMap.homologyAdicCompletionEquiv_comp_homologyMap`: naturality in chain maps.
+* {forward}`LinearMap.bijective_homologyMap_adicCompletionMap`: completion preserves
+  quasi-isomorphisms of finite complexes.
 
 ## References
 
-* M. F. Atiyah and I. G. Macdonald, *Introduction to commutative algebra*, Addison-Wesley, 1969,
+* M. F. Atiyah and I. G. Macdonald, _Introduction to commutative algebra_, Addison-Wesley, 1969,
   Proposition 10.12 (exactness of completion on finite modules over a Noetherian ring).
 -/
 
@@ -72,8 +81,9 @@ namespace LinearMap
 variable {R : Type*} [CommRing R] (I : Ideal R) {M N : Type*} [AddCommGroup M] [Module R M]
   [AddCommGroup N] [Module R N] {d : M →ₗ[R] M} {e : N →ₗ[R] N}
 
-/-- The boundaries of the completion of `d` are the image, under the completion of the inclusion of
-the cycles of `d`, of the completion of the inclusion of the boundaries of `d`. -/
+/-- The boundaries of the completion of {lean}`d` are the image, under the completion of the
+inclusion of the cycles of {lean}`d`, of the completion of the inclusion of the boundaries of
+{lean}`d`. -/
 private theorem range_adicCompletionMap_eq_map (hd : d ∘ₗ d = 0) :
     range (AdicCompletion.map I d) =
       (range (AdicCompletion.map I d.boundariesInKer.subtype)).map
@@ -90,7 +100,7 @@ private theorem range_adicCompletionMap_eq_map (hd : d ∘ₗ d = 0) :
 variable [IsNoetherianRing R] [Module.Finite R M] [Module.Finite R N]
 
 /-- Over a Noetherian ring, completing the short exact sequence of the boundaries, the cycles and
-the homology of `d` gives an exact sequence. -/
+the homology of {lean}`d` gives an exact sequence. -/
 private theorem exact_adicCompletionMap_subtype_homologyπ (hd : d ∘ₗ d = 0) :
     Exact (AdicCompletion.map I d.boundariesInKer.subtype)
       (AdicCompletion.map I (d.homologyπ hd)) :=
@@ -99,8 +109,8 @@ private theorem exact_adicCompletionMap_subtype_homologyπ (hd : d ∘ₗ d = 0)
   AdicCompletion.map_exact_of_comap_pow_smul_top_le (d.exact_subtype_boundariesInKer_homologyπ hd)
     (d.homologyπ_surjective hd) hk
 
-/-- The boundaries of the completion of `d`, inside its cycles, correspond to the completed
-boundaries of `d` under `AdicCompletion.kerEquiv`. -/
+/-- The boundaries of the completion of {lean}`d`, inside its cycles, correspond to the completed
+boundaries of {lean}`d` under {name}`AdicCompletion.kerEquiv`. -/
 private theorem map_boundariesInKer_kerEquiv_symm (hd : d ∘ₗ d = 0) :
     (AdicCompletion.map I d).boundariesInKer.map (AdicCompletion.kerEquiv I d).symm.toLinearMap =
       range (AdicCompletion.map I d.boundariesInKer.subtype) := by
@@ -111,10 +121,10 @@ private theorem map_boundariesInKer_kerEquiv_symm (hd : d ∘ₗ d = 0) :
     Submodule.comap_map_eq_of_injective
       (AdicCompletion.map_injective_of_injective I (ker d).injective_subtype)]
 
-/-- **Homology commutes with adic completion of finite complexes.** For a square-zero
-endomorphism `d` of a finite module `M` over a Noetherian ring `R` and an ideal `I` of `R`, the
-homology of the completion `AdicCompletion.map I d` is the completion of the homology of `d`, as
-modules over `AdicCompletion I R`. -/
+/-- *Homology commutes with adic completion of finite complexes.* For a square-zero endomorphism
+{lean}`d` of a finite module {lean}`M` over a Noetherian ring {lean}`R` and an ideal {lean}`I` of
+{lean}`R`, the homology of the completion {lean}`AdicCompletion.map I d` is the completion of the
+homology of {lean}`d`, as modules over {lean}`AdicCompletion I R`. -/
 noncomputable def homologyAdicCompletionEquiv (hd : d ∘ₗ d = 0) :
     (AdicCompletion.map I d).homology (AdicCompletion.map_comp_map_eq_zero I hd) ≃ₗ[
       AdicCompletion I R] AdicCompletion I (d.homology hd) :=
@@ -123,8 +133,9 @@ noncomputable def homologyAdicCompletionEquiv (hd : d ∘ₗ d = 0) :
     ((exact_adicCompletionMap_subtype_homologyπ I hd).linearEquivOfSurjective
       (AdicCompletion.map_surjective I (d.homologyπ_surjective hd)))
 
-/-- On the class of the image of a completed cycle `k` of `d`, the isomorphism
-`homologyAdicCompletionEquiv` is the completion of the class map `LinearMap.homologyπ`. -/
+/-- On the class of the image of a completed cycle {lean}`k` of {lean}`d`, the isomorphism
+{name}`homologyAdicCompletionEquiv` is the completion of the class map {name}`LinearMap.homologyπ`.
+-/
 @[simp]
 theorem homologyAdicCompletionEquiv_mk (hd : d ∘ₗ d = 0) (k : AdicCompletion I (ker d))
     (hk : AdicCompletion.map I (ker d).subtype k ∈ ker (AdicCompletion.map I d)) :
@@ -138,9 +149,9 @@ theorem homologyAdicCompletionEquiv_mk (hd : d ∘ₗ d = 0) (k : AdicCompletion
     LinearEquiv.symm_apply_apply, Function.Exact.linearEquivOfSurjective_apply]
   exact Submodule.liftQ_apply _ _ _
 
-/-- On the class of a cycle `z` of `d`, the isomorphism `homologyAdicCompletionEquiv` is the
-canonical map to the completion: it sends the class of the image of `z` in the completion to the
-image of the class of `z`. -/
+/-- On the class of a cycle {lean}`z` of {lean}`d`, the isomorphism
+{name}`homologyAdicCompletionEquiv` is the canonical map to the completion: it sends the class of
+the image of {lean}`z` in the completion to the image of the class of {lean}`z`. -/
 @[simp]
 theorem homologyAdicCompletionEquiv_mk_of (hd : d ∘ₗ d = 0) {z : M} (hz : z ∈ ker d)
     (hz' : AdicCompletion.of I M z ∈ ker (AdicCompletion.map I d)) :
@@ -150,8 +161,8 @@ theorem homologyAdicCompletionEquiv_mk_of (hd : d ∘ₗ d = 0) {z : M} (hz : z 
       AdicCompletion.of I M z := AdicCompletion.map_of _ _ _
   simp_rw [← h, homologyAdicCompletionEquiv_mk, AdicCompletion.map_of, homologyπ_apply]
 
-/-- The inverse of `homologyAdicCompletionEquiv` sends the completed class of a completed cycle `k`
-of `d` to the class of its image in the completion. -/
+/-- The inverse of {name}`homologyAdicCompletionEquiv` sends the completed class of a completed
+cycle {lean}`k` of {lean}`d` to the class of its image in the completion. -/
 @[simp]
 theorem homologyAdicCompletionEquiv_symm_map_homologyπ (hd : d ∘ₗ d = 0)
     (k : AdicCompletion I (ker d)) :
@@ -161,8 +172,8 @@ theorem homologyAdicCompletionEquiv_symm_map_homologyπ (hd : d ∘ₗ d = 0)
           AdicCompletion.range_map_ker_subtype I d ▸ mem_range_self _ k⟩ := by
   rw [LinearEquiv.symm_apply_eq, homologyAdicCompletionEquiv_mk]
 
-/-- The inverse of `homologyAdicCompletionEquiv` sends the image in the completion of the class of
-a cycle `z` of `d` to the class of the image of `z` in the completion. -/
+/-- The inverse of {name}`homologyAdicCompletionEquiv` sends the image in the completion of the
+class of a cycle {lean}`z` of {lean}`d` to the class of the image of {lean}`z` in the completion. -/
 @[simp]
 theorem homologyAdicCompletionEquiv_symm_of (hd : d ∘ₗ d = 0) {z : M} (hz : z ∈ ker d) :
     (d.homologyAdicCompletionEquiv I hd).symm
@@ -171,9 +182,9 @@ theorem homologyAdicCompletionEquiv_symm_of (hd : d ∘ₗ d = 0) {z : M} (hz : 
         rw [mem_ker, AdicCompletion.map_of, mem_ker.1 hz, _root_.map_zero]⟩ := by
   rw [LinearEquiv.symm_apply_eq, homologyAdicCompletionEquiv_mk_of]
 
-/-- **Naturality of `homologyAdicCompletionEquiv`.** For a chain map `f` from `(M, d)` to `(N, e)`,
-the isomorphisms `homologyAdicCompletionEquiv` carry the map induced on homology by the completion
-of `f` to the completion of the map induced by `f`. -/
+/-- *Naturality of {name}`homologyAdicCompletionEquiv`.* For a chain map {lean}`f` from $`(M, d)` to
+$`(N, e)`, the isomorphisms {name}`homologyAdicCompletionEquiv` carry the map induced on homology by
+the completion of {lean}`f` to the completion of the map induced by {lean}`f`. -/
 theorem homologyAdicCompletionEquiv_comp_homologyMap (f : M →ₗ[R] N) (hd : d ∘ₗ d = 0)
     (he : e ∘ₗ e = 0) (hf : f ∘ₗ d = e ∘ₗ f) :
     (e.homologyAdicCompletionEquiv I he).toLinearMap ∘ₗ
@@ -199,8 +210,8 @@ theorem homologyAdicCompletionEquiv_comp_homologyMap (f : M →ₗ[R] N) (hd : d
   simp only [homologyπ_apply, homologyAdicCompletionEquiv_mk]
   simp_rw [hfk, homologyAdicCompletionEquiv_mk, AdicCompletion.map_comp_apply, hπ]
 
-/-- **Completion preserves quasi-isomorphisms of finite complexes.** If a chain map `f` from
-`(M, d)` to `(N, e)` induces a bijection on homology, so does its completion. -/
+/-- *Completion preserves quasi-isomorphisms of finite complexes.* If a chain map {lean}`f` from
+$`(M, d)` to $`(N, e)` induces a bijection on homology, so does its completion. -/
 theorem bijective_homologyMap_adicCompletionMap (f : M →ₗ[R] N) (hd : d ∘ₗ d = 0)
     (he : e ∘ₗ e = 0) (hf : f ∘ₗ d = e ∘ₗ f) (hbij : Bijective (homologyMap f hd he hf)) :
     Bijective (homologyMap (AdicCompletion.map I f) (AdicCompletion.map_comp_map_eq_zero I hd)

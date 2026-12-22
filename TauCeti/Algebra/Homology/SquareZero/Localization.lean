@@ -7,35 +7,38 @@ module
 
 public import Mathlib.Algebra.Module.LocalizedModule.Basic
 public import TauCeti.Algebra.Homology.SquareZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homology commutes with localization
 
-Let `S` be a submonoid of a commutative ring `R`, and let `f : M → N` be a localization of
-`R`-modules at `S` (`IsLocalizedModule S f`) which is a chain map between square-zero
-endomorphisms `d` of `M` and `e` of `N`, that is `f ∘ d = e ∘ f`. Then the map induced by `f` on
-homology, `LinearMap.homologyMap`, is again a localization at `S`
-(`LinearMap.isLocalizedModule_homologyMap`): the homology of `S⁻¹ M` is `S⁻¹ H(M)`.
+Let $`S` be a submonoid of a commutative ring $`R`, and let $`f : M \to N` be a localization of
+$`R`-modules at $`S` ({name}`IsLocalizedModule` of $`S` and $`f`) which is a chain map between
+square-zero endomorphisms $`d` of $`M` and $`e` of $`N`, that is $`f \circ d = e \circ f`. Then the
+map induced by $`f` on homology, {name}`LinearMap.homologyMap`, is again a localization at $`S`
+({forward}`LinearMap.isLocalizedModule_homologyMap`): the homology of $`S^{-1} M` is $`S^{-1} H(M)`.
 
-This is the exactness of localization, stated for the concrete homology `ker e ⧸ im e` of
-`LinearMap.homology`:
+This is the exactness of localization, stated for the concrete homology $`\ker e / im e` of
+{name}`LinearMap.homology`:
 
-* the elements of `S` act bijectively on `N`, and `e` commutes with their action, so they act
-  bijectively on the homology of `e` (`LinearMap.bijective_smul_homology`);
-* a cycle `n` of `e` has `s • n = f m` for some `s ∈ S`; then `f (d m) = 0`, so `t • d m = 0`
-  for some `t ∈ S`, and `t s • n` is the image of the cycle `t • m`;
-* a cycle `m` of `d` whose image `f m = e n'` is a boundary has `s • n' = f m'`, so
-  `f (s • m) = f (d m')` and `t s • m = d (t • m')` for some `t ∈ S`.
+* the elements of $`S` act bijectively on $`N`, and $`e` commutes with their action, so they act
+  bijectively on the homology of $`e` ({forward}`LinearMap.bijective_smul_homology`);
+* a cycle $`n` of $`e` has $`s \cdot n = f m` for some $`s \in S`; then $`f(d(m)) = 0`, so
+  $`t \cdot d m = 0` for some $`t \in S`, and $`t s \cdot n` is the image of the cycle $`t \cdot m`;
+* a cycle $`m` of $`d` whose image $`f(m) = e(n')` is a boundary has $`s \cdot n' = f m'`, so
+  $`f(s \cdot m) = f(d(m'))` and $`t s \cdot m = d (t \cdot m')` for some $`t \in S`.
 
-For instance, the homology of the Heegaard Floer complex `CF^∞`, whose coefficients are Laurent
-polynomials in `U`, is the localization of the homology of `CF⁻` at the powers of `U`.
+For instance, the homology of the Heegaard Floer complex $`CF^\infty`, whose coefficients are
+Laurent polynomials in $`U`, is the localization of the homology of $`CF^-` at the powers of $`U`.
 
 ## Main results
 
-* `LinearMap.bijective_smul_homology`: an element of the ring acting bijectively on a differential
-  module acts bijectively on its homology.
-* `LinearMap.isLocalizedModule_homologyMap`: the map induced on homology by a localization which
-  is a chain map is a localization.
+* {forward}`LinearMap.bijective_smul_homology`: an element of the ring acting bijectively on a
+  differential module acts bijectively on its homology.
+* {forward}`LinearMap.isLocalizedModule_homologyMap`: the map induced on homology by a localization
+  which is a chain map is a localization.
 -/
 
 public section
@@ -46,9 +49,9 @@ section Ring
 
 variable {R N : Type*} [Ring R] [AddCommGroup N] [Module R N] {e : N →ₗ[R] N}
 
-/-- If multiplication by `r` is bijective on `N`, it is bijective on the homology of every
-square-zero endomorphism `e` of `N`: `e` commutes with it, so it preserves cycles and boundaries
-and so does its inverse. -/
+/-- If multiplication by {lean}`r` is bijective on {lean}`N`, it is bijective on the homology of
+every square-zero endomorphism {lean}`e` of {lean}`N`: {lean}`e` commutes with it, so it preserves
+cycles and boundaries and so does its inverse. -/
 theorem bijective_smul_homology {r : R} (hr : Function.Bijective fun n : N ↦ r • n)
     (he : e ∘ₗ e = 0) : Function.Bijective fun c : e.homology he ↦ r • c := by
   refine ⟨fun c₁ c₂ hc ↦ ?_, fun c ↦ ?_⟩
@@ -77,9 +80,10 @@ section CommRing
 variable {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
   (S : Submonoid R) {d : M →ₗ[R] M} {e : N →ₗ[R] N}
 
-/-- **Homology commutes with localization.** If `f : M → N` is a localization at `S` which
-intertwines square-zero endomorphisms `d` of `M` and `e` of `N`, then the map it induces from the
-homology of `d` to the homology of `e` is a localization at `S`. -/
+/-- *Homology commutes with localization.* If $`f : M \to N` is a localization at {lean}`S` which
+intertwines square-zero endomorphisms {lean}`d` of {lean}`M` and {lean}`e` of {lean}`N`, then the
+map it induces from the homology of {lean}`d` to the homology of {lean}`e` is a localization at
+{lean}`S`. -/
 theorem isLocalizedModule_homologyMap (f : M →ₗ[R] N) [IsLocalizedModule S f]
     (hd : d ∘ₗ d = 0) (he : e ∘ₗ e = 0) (hf : f ∘ₗ d = e ∘ₗ f) :
     IsLocalizedModule S (homologyMap f hd he hf) := by

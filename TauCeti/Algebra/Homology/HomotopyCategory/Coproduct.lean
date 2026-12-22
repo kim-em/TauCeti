@@ -8,23 +8,26 @@ module
 public import Mathlib.Algebra.Homology.HomologicalComplexLimits
 public import Mathlib.Algebra.Homology.HomotopyCategory
 public import TauCeti.Algebra.Homology.Homotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coproducts in the homotopy category
 
-Let `C` be a preadditive category. Coproducts of homological complexes are computed degreewise,
-and homotopies between maps out of a coproduct can be chosen on each summand and glued
-(`Homotopy.ofIsColimit`, in `TauCeti.Algebra.Homology.Homotopy`). Hence the quotient functor from
-complexes to the homotopy category preserves coproducts, and the homotopy category has all
-coproducts that `C` has (`HomotopyCategory.quotient` preserves colimits of every discrete shape
-`Discrete J` for which `C` has colimits).
+Let $`C` be a preadditive category. Coproducts of homological complexes are computed degreewise, and
+homotopies between maps out of a coproduct can be chosen on each summand and glued
+({name}`Homotopy.ofIsColimit`, in {module}`TauCeti.Algebra.Homology.Homotopy`). Hence the quotient
+functor from complexes to the homotopy category preserves coproducts, and the homotopy category has
+all coproducts that $`C` has ({name}`HomotopyCategory.quotient` preserves colimits of every discrete
+shape {name}`CategoryTheory.Discrete` on an index type $`J` for which $`C` has colimits).
 
 A finite biproduct of contractible complexes is contractible
-(`HomologicalComplex.nonempty_homotopy_id_zero_biproduct`), since its image in the homotopy
+({forward}`HomologicalComplex.nonempty_homotopy_id_zero_biproduct`), since its image in the homotopy
 category is a biproduct of zero objects.
 
 Together with K-injective resolutions, this gives coproducts in unbounded derived categories,
-see `TauCeti.Algebra.Homology.DerivedCategory.Coproduct`.
+see {module -checked}`TauCeti.Algebra.Homology.DerivedCategory.Coproduct`.
 -/
 
 public section
@@ -71,7 +74,7 @@ instance : PreservesColimitsOfShape (Discrete J) (quotient C c) where
     (isColimitMapCoconeQuotient (colimit.isColimit K)
       (fun _ ↦ isColimitOfPreserves _ (colimit.isColimit K)))
 
-/-- The homotopy category has the coproducts which exist in `C`. -/
+/-- The homotopy category has the coproducts which exist in {lean}`C`. -/
 instance : HasColimitsOfShape (Discrete J) (HomotopyCategory C c) where
   has_colimit G := by
     let K : Discrete J ⥤ HomologicalComplex C c := Discrete.functor fun j ↦ (G.obj ⟨j⟩).as
@@ -83,7 +86,7 @@ end HomotopyCategory
 
 namespace HomologicalComplex
 
-/-- **A finite biproduct of contractible complexes is contractible.** -/
+/-- *A finite biproduct of contractible complexes is contractible.* -/
 theorem nonempty_homotopy_id_zero_biproduct {J : Type*} [Finite J]
     (F : J → HomologicalComplex C c) [HasBiproduct F]
     (h : ∀ j, Nonempty (Homotopy (𝟙 (F j)) 0)) : Nonempty (Homotopy (𝟙 (⨁ F)) 0) := by

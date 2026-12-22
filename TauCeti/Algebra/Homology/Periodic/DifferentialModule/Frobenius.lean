@@ -8,51 +8,54 @@ module
 public import TauCeti.Algebra.Homology.Periodic.DifferentialModule.Basic
 public import TauCeti.CategoryTheory.Exact.Equivalence
 public import TauCeti.CategoryTheory.Exact.HomologicalComplex.HomotopyCategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differential modules form a Frobenius exact category
 
-Let `E` be a Quillen exact structure on an additive category `C`. The category
-`DifferentialModule C` of objects with a square-zero endomorphism carries the **componentwise**
-exact structure `E.differentialModule`: a short complex of differential modules is a conflation
-when its underlying short complex in `C` is a conflation of `E`, with no compatibility with the
-differentials required of the splittings or of the exactness data. It is obtained by transporting
-the degreewise exact structure on one-periodic complexes along
-`TauCeti.DifferentialModule.onePeriodicComplexEquivalence`, so it is the exact structure under
-which differential modules and one-periodic complexes are the same exact category.
+Let $`E` be a Quillen exact structure on an additive category $`C`. The category
+{name}`TauCeti.DifferentialModule` $`C` of objects with a square-zero endomorphism carries the
+*componentwise* exact structure {forward}`TauCeti.ExactStructure.differentialModule` of $`E`: a
+short complex of differential modules is a conflation when its underlying short complex in $`C` is a
+conflation of $`E`, with no compatibility with the differentials required of the splittings or of
+the exactness data. It is obtained by transporting the degreewise exact structure on one-periodic
+complexes along {name}`TauCeti.DifferentialModule.onePeriodicComplexEquivalence`, so it is the exact
+structure under which differential modules and one-periodic complexes are the same exact category.
 
-For the split exact structure on `C`, the result is a Frobenius exact category whose
-projective-injective objects are the **contractible** differential modules, those `M` admitting
-`h : M.X ⟶ M.X` with `d h + h d = 1`. A morphism factors through such an object exactly when it
-is null-homotopic, `φ = d h + h d`. These are the inputs for identifying the stable category of
-differential modules with their homotopy category.
+For the split exact structure on $`C`, the result is a Frobenius exact category whose
+projective-injective objects are the *contractible* differential modules, those $`M` admitting an
+endomorphism $`h` of the underlying object of $`M` with $`d h + h d = 1`. A morphism factors through
+such an object exactly when it is null-homotopic, $`\varphi = d h + h d`. These are the inputs for
+identifying the stable category of differential modules with their homotopy category.
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.differentialModule`: the componentwise exact structure on
-  `DifferentialModule C`.
+* {forward}`TauCeti.ExactStructure.differentialModule`: the componentwise exact structure on
+  {name}`TauCeti.DifferentialModule` $`C`.
 
 ## Main results
 
-* `TauCeti.ExactStructure.differentialModule_conflation_iff`,
-  `TauCeti.ExactStructure.differentialModule_isInflation_iff` and
-  `TauCeti.ExactStructure.differentialModule_isDeflation_iff`: conflations, inflations and
+* {forward}`TauCeti.ExactStructure.differentialModule_conflation_iff`,
+  {forward}`TauCeti.ExactStructure.differentialModule_isInflation_iff` and
+  {forward}`TauCeti.ExactStructure.differentialModule_isDeflation_iff`: conflations, inflations and
   deflations are detected on underlying objects.
-* `TauCeti.ExactStructure.differentialModule_split_isProjective_iff` and
-  `TauCeti.ExactStructure.differentialModule_split_isInjective_iff`: for the componentwise split
-  structure, the relatively projective and the relatively injective differential modules are
+* {forward}`TauCeti.ExactStructure.differentialModule_split_isProjective_iff` and
+  {forward}`TauCeti.ExactStructure.differentialModule_split_isInjective_iff`: for the componentwise
+  split structure, the relatively projective and the relatively injective differential modules are
   the contractible ones.
-* `TauCeti.ExactStructure.differentialModule_split_isFrobenius`: the componentwise split
+* {forward}`TauCeti.ExactStructure.differentialModule_split_isFrobenius`: the componentwise split
   structure on differential modules is Frobenius.
-* `TauCeti.ExactStructure.differentialModule_split_factorsThrough_iff`: a morphism factors
+* {forward}`TauCeti.ExactStructure.differentialModule_split_factorsThrough_iff`: a morphism factors
   through a relative projective exactly when it is null-homotopic.
 
 ## References
 
 * Luchezar L. Avramov, Ragnar-Olaf Buchweitz and Srikanth Iyengar, *Class and rank of
-  differential modules*, Invent. Math. **169** (2007), 1–35, Section 1.
-* Torkil Stai, *The triangulated hull of periodic complexes*, Mathematical Research Letters
-  **25** (2018), 199–236, Section 3.
+  differential modules*, Invent. Math. *169* (2007), 1–35, Section 1.
+* Torkil Stai, _The triangulated hull of periodic complexes_, Mathematical Research Letters
+  *25* (2018), 199–236, Section 3.
 * Dieter Happel, *Triangulated Categories in the Representation Theory of Finite Dimensional
   Algebras*, Chapter I, Section 2, for the Frobenius exact category of complexes with degreewise
   split conflations.
@@ -79,11 +82,11 @@ private instance : (onePeriodicComplexEquivalence C).symm.functor.Additive :=
 
 variable (E : ExactStructure C)
 
-/-- The **componentwise exact structure** on differential modules: a short complex of
-differential modules is a conflation when its underlying short complex is a conflation of `E`
-(`TauCeti.ExactStructure.differentialModule_conflation_iff`). It is the degreewise exact
+/-- The *componentwise exact structure* on differential modules: a short complex of
+differential modules is a conflation when its underlying short complex is a conflation of {lean}`E`
+({forward}`TauCeti.ExactStructure.differentialModule_conflation_iff`). It is the degreewise exact
 structure on one-periodic complexes, transported along
-`TauCeti.DifferentialModule.onePeriodicComplexEquivalence`. -/
+{name}`TauCeti.DifferentialModule.onePeriodicComplexEquivalence`. -/
 noncomputable def differentialModule : ExactStructure (DifferentialModule C) :=
   (E.homologicalComplex (ComplexShape.up (ZMod 1))).transport
     (onePeriodicComplexEquivalence C).symm
@@ -137,14 +140,14 @@ theorem isConflationExact_ofOnePeriodicComplex_differentialModule :
   ⟨fun hS ↦ (E.differentialModule_conflation_iff _).2
     ((homologicalComplex_conflation_iff _ _ _).1 hS 0)⟩
 
-/-- The functor of `onePeriodicComplexEquivalence` preserves conflations. -/
+/-- The functor of {name}`onePeriodicComplexEquivalence` preserves conflations. -/
 theorem isConflationExact_onePeriodicComplexEquivalence_functor :
     E.differentialModule.IsConflationExact (E.homologicalComplex (ComplexShape.up (ZMod 1)))
       (onePeriodicComplexEquivalence C).functor :=
   E.isConflationExact_toOnePeriodicComplex_differentialModule.of_iso
     (eqToIso onePeriodicComplexEquivalence_functor.symm)
 
-/-- The inverse of `onePeriodicComplexEquivalence` preserves conflations. -/
+/-- The inverse of {name}`onePeriodicComplexEquivalence` preserves conflations. -/
 theorem isConflationExact_onePeriodicComplexEquivalence_inverse :
     (E.homologicalComplex (ComplexShape.up (ZMod 1))).IsConflationExact E.differentialModule
       (onePeriodicComplexEquivalence C).inverse :=
@@ -187,8 +190,8 @@ private theorem isProjective_ofOnePeriodicComplex_obj
   exact h.2 hQ
 
 omit [HasZeroObject C] [HasBinaryBiproducts C] in
-/-- The one-periodic complex of a differential module `M` is contractible exactly when `M` admits
-a contraction `h` with `d h + h d = 1`. -/
+/-- The one-periodic complex of a differential module {lean}`M` is contractible exactly when
+{lean}`M` admits a contraction $`h` with $`d h + h d = 1`. -/
 private theorem nonempty_homotopy_id_zero_iff (M : DifferentialModule C) :
     Nonempty (Homotopy (𝟙 ((toOnePeriodicComplex C).obj M)) 0) ↔
       ∃ h : M.X ⟶ M.X, M.d ≫ h + h ≫ M.d = 𝟙 M.X := by
@@ -196,9 +199,10 @@ private theorem nonempty_homotopy_id_zero_iff (M : DifferentialModule C) :
     nonempty_homotopy_toOnePeriodicComplex_map_iff]
   simp only [id_f, zero_f, add_zero, eq_comm]
 
-/-- **The relatively projective differential modules are the contractible ones.** For the
-componentwise split exact structure, a differential module `M` is relatively projective exactly
-when there is `h : M.X ⟶ M.X` with `d h + h d = 1`. -/
+/-- *The relatively projective differential modules are the contractible ones.* For the
+componentwise split exact structure, a differential module {lean}`M` is relatively projective
+exactly when there is an endomorphism $`h` of the underlying object of $`M` with $`d h + h d = 1`.
+-/
 theorem differentialModule_split_isProjective_iff (M : DifferentialModule C) :
     (split C).differentialModule.isProjective M ↔
       ∃ h : M.X ⟶ M.X, M.d ≫ h + h ≫ M.d = 𝟙 M.X := by
@@ -206,9 +210,9 @@ theorem differentialModule_split_isProjective_iff (M : DifferentialModule C) :
     homologicalComplex_split_isProjective_iff (fun i ↦ ⟨i, Subsingleton.elim _ _⟩),
     nonempty_homotopy_id_zero_iff]
 
-/-- **The relatively injective differential modules are the contractible ones.** For the
-componentwise split exact structure, a differential module `M` is relatively injective exactly
-when there is `h : M.X ⟶ M.X` with `d h + h d = 1`. -/
+/-- *The relatively injective differential modules are the contractible ones.* For the
+componentwise split exact structure, a differential module {lean}`M` is relatively injective exactly
+when there is an endomorphism $`h` of the underlying object of $`M` with $`d h + h d = 1`. -/
 theorem differentialModule_split_isInjective_iff (M : DifferentialModule C) :
     (split C).differentialModule.isInjective M ↔
       ∃ h : M.X ⟶ M.X, M.d ≫ h + h ≫ M.d = 𝟙 M.X := by
@@ -216,9 +220,9 @@ theorem differentialModule_split_isInjective_iff (M : DifferentialModule C) :
     homologicalComplex_split_isInjective_iff (fun i ↦ ⟨i, Subsingleton.elim _ _⟩),
     nonempty_homotopy_id_zero_iff]
 
-/-- **Differential modules form a Frobenius exact category.** The componentwise split exact
-structure on `DifferentialModule C` is Frobenius, and its projective-injective objects are the
-contractible differential modules (`differentialModule_split_isProjective_iff`). -/
+/-- *Differential modules form a Frobenius exact category.* The componentwise split exact
+structure on {lean}`DifferentialModule C` is Frobenius, and its projective-injective objects are the
+contractible differential modules ({name}`differentialModule_split_isProjective_iff`). -/
 theorem differentialModule_split_isFrobenius : (split C).differentialModule.IsFrobenius :=
   (homologicalComplex_split_isFrobenius (fun j ↦ ⟨j, Subsingleton.elim _ _⟩)
     (fun i ↦ ⟨i, Subsingleton.elim _ _⟩)).of_equivalence
@@ -226,9 +230,9 @@ theorem differentialModule_split_isFrobenius : (split C).differentialModule.IsFr
     (split C).isConflationExact_onePeriodicComplexEquivalence_inverse
     (split C).isConflationExact_onePeriodicComplexEquivalence_functor
 
-/-- For the componentwise split exact structure, a morphism `φ : M ⟶ N` of differential modules
-factors through a relatively projective differential module exactly when it is null-homotopic:
-`φ = d h + h d` for some `h : M.X ⟶ N.X`. -/
+/-- For the componentwise split exact structure, a morphism $`\varphi : M \longrightarrow N` of
+differential modules factors through a relatively projective differential module exactly when it is
+null-homotopic: $`\varphi = d h + h d` for some morphism $`h` from {lean}`M.X` to {lean}`N.X`. -/
 theorem differentialModule_split_factorsThrough_iff {M N : DifferentialModule C} (φ : M ⟶ N) :
     (split C).differentialModule.isProjective.FactorsThrough φ ↔
       ∃ h : M.X ⟶ N.X, φ.f = M.d ≫ h + h ≫ N.d := by

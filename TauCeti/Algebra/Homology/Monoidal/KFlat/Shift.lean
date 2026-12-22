@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Homology.Monoidal.KFlat.DerivedTensor
 public import Mathlib.Algebra.Homology.BifunctorShift
 
+set_option doc.verso true
+
 /-!
 # Shifts of tensor functors computed by K-flat models
 
@@ -18,9 +20,10 @@ Shifting the K-flat model itself also shifts the output, naturally in the derive
 These are the shift comparisons needed for exactness of derived tensor products.
 
 The comparisons use the signed totalization isomorphisms in Joël Riou's
-`Mathlib.Algebra.Homology.BifunctorShift` and Mathlib's localization of functors with
-`Functor.CommShift`. In particular the right-variable comparison retains the Koszul sign;
-it is not the unsigned reindexing of the summands of the total complex.
+{module}`Mathlib.Algebra.Homology.BifunctorShift` and Mathlib's localization of functors with
+{name (full := CategoryTheory.Functor.CommShift)}`Functor.CommShift`. In particular the
+right-variable comparison retains the Koszul sign; it is not the unsigned reindexing of the summands
+of the total complex.
 
 ## References
 

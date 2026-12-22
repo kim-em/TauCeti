@@ -14,39 +14,48 @@ import TauCeti.Algebra.AlgebraicGroup.BaseChange.Basic
 import TauCeti.Algebra.AlgebraicGroup.Hopf.LeftTranslation
 import TauCeti.Algebra.AlgebraicGroup.Tangent.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Unit fibers of translated morphisms to an affine group
 
-Let `G = Spec H` be an affine group over a commutative ring `R`, let `X = Spec B` be an affine
-scheme over `R`, and let `X → G` be a morphism, given by an algebra map `f : H → B`. This file
-studies the translated morphism `X × G → G`, `(x, g) ↦ f(x) * g`. It is the automorphism
-`(x, g) ↦ (x, f(x) * g)` of `X × G`, followed by the second projection. So the translated morphism
-is flat if `X` is flat over `R`. Its fiber over the unit is `X`, embedded by `x ↦ (x, f(x)⁻¹)`.
+Let $`G = \operatorname{Spec} H` be an affine group over a commutative ring $`R`, let
+$`X = \operatorname{Spec} B` be an affine scheme over $`R`, and let $`X \to G` be a morphism, given
+by an algebra map $`f : H \to B`. This file studies the translated morphism $`X \times G \to G`,
+$`(x, g) \mapsto f(x) \cdot g`. It is the automorphism $`(x, g) \mapsto (x, f(x) \cdot g)` of
+$`X \times G`, followed by the second projection. So the translated morphism is flat if $`X` is flat
+over $`R`. Its fiber over the unit is $`X`, embedded by $`x \mapsto (x, f(x)^{-1})`.
 
 On coordinate rings the order is reversed: the algebra map of the translated morphism is the second
-inclusion `H → B ⊗ H`, followed by the automorphism `AlgHom.translationAlgEquiv f` of `B ⊗ H`. This
-automorphism is the left translation of the base-changed Hopf algebra `B ⊗ H` by the `B`-point `f`.
+inclusion $`H \to B \otimes H`, followed by the automorphism
+{forward_lean}`AlgHom.translationAlgEquiv f` of $`B \otimes H`. This automorphism is the left
+translation of the base-changed Hopf algebra $`B \otimes H` by the $`B`-point $`f`.
 
-For the identity morphism of `G`, the translated morphism is the multiplication `G × G → G`. Its
-unit fiber is the set of the pairs `(g, g⁻¹)`. If `G` is flat over `R`, then the multiplication is
-flat, and its derived fiber over the unit is the ordinary fiber.
+For the identity morphism of $`G`, the translated morphism is the multiplication
+$`G \times G \to G`. Its unit fiber is the set of the pairs $`(g, g^{-1})`. If $`G` is flat over
+$`R`, then the multiplication is flat, and its derived fiber over the unit is the ordinary fiber.
 
 ## Main definitions and results
 
-* `AlgHom.translationAlgEquiv`: the automorphism of `B ⊗ H` that carries the second inclusion to
-  `AlgHom.translatedAlgHom f`, the algebra map of the translated morphism.
-* `AlgHom.flat_translatedAlgHom`: the translated morphism is flat if `X` is flat over `R`.
-* `AlgHom.ker_unitFiberAlgHom`: the equations of the unit fiber.
-* `AlgHom.unitFiberEquiv`: the unit fiber is `X`.
-* `TauCeti.HopfAlgebra.flat_comulAlgHom`: the multiplication of a flat affine group is flat.
+* {forward}`AlgHom.translationAlgEquiv`: the automorphism of $`B \otimes H` that carries the second
+  inclusion to {forward_lean}`AlgHom.translatedAlgHom f`, the algebra map of the translated
+  morphism.
+* {forward}`AlgHom.flat_translatedAlgHom`: the translated morphism is flat if $`X` is flat over
+  $`R`.
+* {forward}`AlgHom.ker_unitFiberAlgHom`: the equations of the unit fiber.
+* {forward}`AlgHom.unitFiberEquiv`: the unit fiber is $`X`.
+* {forward}`TauCeti.HopfAlgebra.flat_comulAlgHom`: the multiplication of a flat affine group is
+  flat.
 
 ## References
 
-* [L. Fargues, P. Scholze, *Geometrization of the local Langlands correspondence*,
+* [L. Fargues, P. Scholze, _Geometrization of the local Langlands correspondence_,
   Proposition VIII.5.13](https://arxiv.org/abs/2102.13459)
-* Formal precursor: `TauCeti.HopfAlgebra.tensorShearMulRight` is the automorphism
-  `(g, h) ↦ (g, g * h)` of `G × G`. `AlgHom.translationAlgEquiv` generalizes it from the
-  universal `H`-valued point `AlgHom.id R H` of `G` to an arbitrary point `f`.
+* Formal precursor:
+  {name (scope := "TauCeti.Algebra.HopfAlgebra.TensorShear")}`TauCeti.HopfAlgebra.tensorShearMulRight`
+  is the automorphism $`(g, h) \mapsto (g, g \cdot h)` of $`G \times G`.
+  {forward}`AlgHom.translationAlgEquiv` generalizes it from the universal $`H`-valued point
+  {forward_lean}`AlgHom.id R H` of $`G` to an arbitrary point $`f`.
 -/
 
 public section
@@ -63,14 +72,14 @@ section Translation
 variable {R H B : Type*} [CommSemiring R] [CommSemiring H] [HopfAlgebra R H] [CommSemiring B]
   [Algebra R B]
 
-/-- The algebra map of the automorphism `(x, g) ↦ (x, f(x) * g)` of `X × G`. It is the left
-translation of the Hopf algebra `B ⊗ H` by the `B`-point `f`. -/
+/-- The algebra map of the automorphism $`(x, g) \mapsto (x, f(x) \cdot g)` of $`X \times G`. It is
+the left translation of the Hopf algebra $`B \otimes H` by the {lean}`B`-point {lean}`f`. -/
 noncomputable def translationAlgEquiv (f : H →ₐ[R] B) : B ⊗[R] H ≃ₐ[B] B ⊗[R] H :=
   TauCeti.HopfAlgebra.leftTranslationAlgEquiv (R := B) (H := B ⊗[R] H)
     (TauCeti.AlgHom.baseChangePointsMulEquiv (K := B) (toConv f))
 
-/-- The second inclusion, followed by the automorphism `translationAlgEquiv f`, is the algebra map
-of the translated morphism. -/
+/-- The second inclusion, followed by the automorphism {lean}`translationAlgEquiv f`, is the algebra
+map of the translated morphism. -/
 @[simp]
 theorem translationAlgEquiv_one_tmul (f : H →ₐ[R] B) (h : H) :
     f.translationAlgEquiv (1 ⊗ₜ[R] h) = f.translatedAlgHom h := by
@@ -88,14 +97,15 @@ theorem translationAlgEquiv_one_tmul (f : H →ₐ[R] B) (h : H) :
   rw [map_mul, hp, hid, ← toConv_translatedAlgHom] at key
   simpa [e, p, translationAlgEquiv] using DFunLike.congr_fun (congrArg ofConv key) h
 
-/-- The inverse of the translation by `f` is the translation by the inverse point `x ↦ f(x)⁻¹`. -/
+/-- The inverse of the translation by {lean}`f` is the translation by the inverse point
+$`x \mapsto f(x)^{-1}`. -/
 theorem translationAlgEquiv_symm (f : H →ₐ[R] B) :
     f.translationAlgEquiv.symm = ((toConv f)⁻¹).ofConv.translationAlgEquiv := by
   rw [translationAlgEquiv, translationAlgEquiv, toConv_ofConv, map_inv,
     TauCeti.HopfAlgebra.leftTranslationAlgEquiv_inv, AlgEquiv.aut_inv]
 
-/-- The inverse of the translation by `f` carries the second inclusion to the algebra map of
-`(x, g) ↦ f(x)⁻¹ * g`. -/
+/-- The inverse of the translation by {lean}`f` carries the second inclusion to the algebra map of
+$`(x, g) \mapsto f(x)^{-1} \cdot g`. -/
 @[simp]
 theorem translationAlgEquiv_symm_one_tmul (f : H →ₐ[R] B) (h : H) :
     f.translationAlgEquiv.symm (1 ⊗ₜ[R] h) = ((toConv f)⁻¹).ofConv.translatedAlgHom h := by
@@ -110,7 +120,8 @@ section UnitFiber
 variable {R H B : Type*} [CommSemiring R] [Semiring H] [HopfAlgebra R H] [CommSemiring B]
   [Algebra R B]
 
-/-- The embedding `x ↦ (x, f(x)⁻¹)` of the unit fiber, as the algebra map `b ⊗ h ↦ b * f(S h)`. -/
+/-- The embedding $`x \mapsto (x, f(x)^{-1})` of the unit fiber, as the algebra map
+$`b \otimes h \mapsto b \cdot f(S(h))`. -/
 noncomputable def unitFiberAlgHom (f : H →ₐ[R] B) : B ⊗[R] H →ₐ[B] B :=
   ((TauCeti.AlgHom.baseChangePointsMulEquiv (K := B) (toConv f))⁻¹).ofConv
 
@@ -119,7 +130,7 @@ theorem unitFiberAlgHom_tmul (f : H →ₐ[R] B) (b : B) (h : H) :
     f.unitFiberAlgHom (b ⊗ₜ[R] h) = b * f (HopfAlgebraStruct.antipode R h) :=
   TauCeti.AlgHom.baseChangePointsMulEquiv_inv_apply_tmul (toConv f) b h
 
-/-- On the unit fiber, the translated morphism is the unit of `G`. -/
+/-- On the unit fiber, the translated morphism is the unit of $`G`. -/
 @[simp]
 theorem unitFiberAlgHom_translatedAlgHom (f : H →ₐ[R] B) (h : H) :
     f.unitFiberAlgHom (f.translatedAlgHom h) = algebraMap R B (Coalgebra.counit h) := by
@@ -137,13 +148,13 @@ end UnitFiber
 variable {R H B : Type*} [CommRing R] [CommRing H] [HopfAlgebra R H] [CommRing B] [Algebra R B]
 
 /-- The algebra map of the translated morphism is the second inclusion, followed by the
-automorphism `translationAlgEquiv f`. -/
+automorphism {lean}`translationAlgEquiv f`. -/
 private theorem translatedAlgHom_eq_comp (f : H →ₐ[R] B) : (f.translatedAlgHom : H →+* B ⊗[R] H) =
     (f.translationAlgEquiv : B ⊗[R] H →+* B ⊗[R] H).comp includeRightRingHom :=
   RingHom.ext fun h ↦ by simp
 
-/-- **Translated morphisms are flat.** If `X` is flat over `R`, then `(x, g) ↦ f(x) * g` is a flat
-morphism `X × G → G`. -/
+/-- *Translated morphisms are flat.* If $`X` is flat over {lean}`R`, then
+$`(x, g) \mapsto f(x) \cdot g` is a flat morphism $`X \times G \to G`. -/
 theorem flat_translatedAlgHom [Module.Flat R B] (f : H →ₐ[R] B) :
     (f.translatedAlgHom : H →+* B ⊗[R] H).Flat := by
   rw [translatedAlgHom_eq_comp]
@@ -155,7 +166,7 @@ theorem flat_translatedAlgHom [Module.Flat R B] (f : H →ₐ[R] B) :
   exact (RingHom.flat_algebraMap_iff.mpr inferInstance).comp
     (RingHom.Flat.of_bijective (Algebra.TensorProduct.comm R H B).bijective)
 
-/-- The embedding of the unit fiber, after the translation, is the counit of `B ⊗ H`. -/
+/-- The embedding of the unit fiber, after the translation, is the counit of $`B \otimes H`. -/
 private theorem unitFiberAlgHom_comp_translationAlgEquiv (f : H →ₐ[R] B) :
     f.unitFiberAlgHom.comp f.translationAlgEquiv.toAlgHom =
       Bialgebra.counitAlgHom B (B ⊗[R] H) := by
@@ -163,8 +174,8 @@ private theorem unitFiberAlgHom_comp_translationAlgEquiv (f : H →ₐ[R] B) :
   ext h
   simp
 
-/-- **The equations of the unit fiber.** The ideal of the unit fiber of `(x, g) ↦ f(x) * g` is
-generated by the image of the augmentation ideal of `H`. -/
+/-- *The equations of the unit fiber.* The ideal of the unit fiber of $`(x, g) \mapsto f(x) \cdot g`
+is generated by the image of the augmentation ideal of {lean}`H`. -/
 theorem ker_unitFiberAlgHom (f : H →ₐ[R] B) : RingHom.ker (f.unitFiberAlgHom : B ⊗[R] H →+* B) =
     (RingHom.ker (Bialgebra.counitAlgHom R H : H →+* R)).map
       (f.translatedAlgHom : H →+* B ⊗[R] H) := by
@@ -177,7 +188,7 @@ theorem ker_unitFiberAlgHom (f : H →ₐ[R] B) : RingHom.ker (f.unitFiberAlgHom
   rw [translatedAlgHom_eq_comp, ← Ideal.map_map, ← hker]
   exact (Ideal.map_comap_of_surjective _ f.translationAlgEquiv.surjective _).symm
 
-/-- **The unit fiber.** The fiber of `(x, g) ↦ f(x) * g` over the unit of `G` is `X`. -/
+/-- *The unit fiber.* The fiber of $`(x, g) \mapsto f(x) \cdot g` over the unit of $`G` is $`X`. -/
 noncomputable def unitFiberEquiv (f : H →ₐ[R] B) :
     ((B ⊗[R] H) ⧸ (RingHom.ker (Bialgebra.counitAlgHom R H : H →+* R)).map
       (f.translatedAlgHom : H →+* B ⊗[R] H)) ≃ₐ[B] B :=
@@ -195,7 +206,7 @@ namespace TauCeti.HopfAlgebra
 
 variable (R H : Type*) [CommRing R] [CommRing H] [HopfAlgebra R H]
 
-/-- The multiplication `G × G → G` of a flat affine group is a flat morphism. -/
+/-- The multiplication $`G \times G \to G` of a flat affine group is a flat morphism. -/
 theorem flat_comulAlgHom [Module.Flat R H] :
     (Bialgebra.comulAlgHom R H : H →+* H ⊗[R] H).Flat := by
   rw [← AlgHom.translatedAlgHom_id]

@@ -8,36 +8,43 @@ module
 public import TauCeti.Algebra.Homology.ShortComplex.ShortExact
 public import TauCeti.Algebra.Homology.TotalComplex.AcyclicAssembly
 public import TauCeti.Algebra.Homology.TotalComplex.Additive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Total complexes of diagrams of double complexes
 
-Mathlib's total complex functor `HomologicalComplex₂.totalFunctor` needs every double complex of
-the shape to have a total complex, which in general asks for infinite coproducts. A diagram
-`G : J ⥤ HomologicalComplex₂ C c₁ c₂` all of whose values have total complexes still has a
-diagram of total complexes `G.totalComplex c₁₂ : J ⥤ HomologicalComplex C c₁₂`, with the maps
-`HomologicalComplex₂.total.map (G.map f) c₁₂`. This is the case, for instance, of a diagram of
-double complexes indexed by `ℤ × ℤ` whose columns vanish outside a fixed finite range
-(`HomologicalComplex₂.hasTotal_of_isZero_X`), in a category with finite coproducts only.
+Mathlib's total complex functor {name}`HomologicalComplex₂.totalFunctor` needs every double complex
+of the shape to have a total complex, which in general asks for infinite coproducts. A diagram $`G`
+from $`J` to double complexes in $`C` of shape $`c_1`, $`c_2` ({name}`HomologicalComplex₂`) all of
+whose values have total complexes still has a diagram of total complexes
+{forward}`CategoryTheory.Functor.totalComplex`, a functor from $`J` to the complexes
+({name}`HomologicalComplex`) in $`C` of shape $`c_{12}`, whose map at a morphism $`f` of $`J` is
+{name}`HomologicalComplex₂.total.map` applied to $`G(f)`. This is the case, for instance, of a
+diagram of double complexes indexed by $`\mathbb{Z} \times \mathbb{Z}` whose columns vanish
+outside a fixed finite range ({name}`HomologicalComplex₂.hasTotal_of_isZero_X`), in a category
+with finite coproducts only.
 
 A morphism of such diagrams induces a morphism of their diagrams of total complexes
-(`CategoryTheory.NatTrans.totalComplex`), and a short complex of such diagrams which is split in
-each bidegree at each object of `J` induces a short exact sequence of diagrams of total complexes
-(`CategoryTheory.ShortComplex.shortExact_totalComplex`), objectwise the short exact sequence
-`HomologicalComplex₂.totalShortComplex_shortExact`.
+({forward}`CategoryTheory.NatTrans.totalComplex`), and a short complex of such diagrams which is
+split in each bidegree at each object of $`J` induces a short exact sequence of diagrams of total
+complexes ({forward}`CategoryTheory.ShortComplex.shortExact_totalComplex`), objectwise the short
+exact sequence {name}`HomologicalComplex₂.totalShortComplex_shortExact`.
 
 ## Main definitions and results
 
-* `CategoryTheory.Functor.totalComplex`: the diagram of total complexes of a diagram of double
-  complexes.
-* `CategoryTheory.NatTrans.totalComplex`: the morphism of diagrams of total complexes induced by a
-  morphism of diagrams of double complexes.
-* `CategoryTheory.ShortComplex.totalComplex`, `CategoryTheory.ShortComplex.shortExact_totalComplex`:
-  the short complex of diagrams of total complexes of a short complex of diagrams of double
-  complexes, short exact when the latter is split in each bidegree.
-* `CategoryTheory.Functor.shiftIsoTotalComplexOfIsZero`: for a diagram of double complexes
-  indexed by `ℤ × ℤ` concentrated in the column `c`, the diagram of total complexes is the diagram
-  of the columns `c` shifted by `-c`.
+* {forward}`CategoryTheory.Functor.totalComplex`: the diagram of total complexes of a diagram of
+  double complexes.
+* {forward}`CategoryTheory.NatTrans.totalComplex`: the morphism of diagrams of total complexes
+  induced by a morphism of diagrams of double complexes.
+* {forward}`CategoryTheory.ShortComplex.totalComplex`,
+  {forward}`CategoryTheory.ShortComplex.shortExact_totalComplex`: the short complex of diagrams of
+  total complexes of a short complex of diagrams of double complexes, short exact when the latter is
+  split in each bidegree.
+* {forward}`CategoryTheory.Functor.shiftIsoTotalComplexOfIsZero`: for a diagram of double complexes
+  indexed by $`\mathbb{Z} \times \mathbb{Z}` concentrated in the column $`c`, the diagram of total
+  complexes is the diagram of the columns $`c` shifted by $`-c`.
 -/
 
 public section
@@ -54,8 +61,8 @@ section Preadditive
 
 variable [Preadditive C]
 
-/-- The diagram of total complexes `j ↦ (G.obj j).total c₁₂` of a diagram `G` of double
-complexes all of which have total complexes. -/
+/-- The diagram of total complexes {lean}`fun j ↦ (G.obj j).total c₁₂` of a diagram {lean}`G` of
+double complexes all of which have total complexes. -/
 @[expose, simps]
 noncomputable def Functor.totalComplex (G : J ⥤ HomologicalComplex₂ C c₁ c₂)
     [∀ j, (G.obj j).HasTotal c₁₂] : J ⥤ HomologicalComplex C c₁₂ where
@@ -64,8 +71,8 @@ noncomputable def Functor.totalComplex (G : J ⥤ HomologicalComplex₂ C c₁ c
   map_id j := by simp
   map_comp f g := by simp [HomologicalComplex₂.total.map_comp]
 
-/-- The morphism of diagrams of total complexes induced by a morphism `τ : G ⟶ G'` of diagrams of
-double complexes all of which have total complexes. -/
+/-- The morphism of diagrams of total complexes induced by a morphism $`\tau : G \longrightarrow G'`
+of diagrams of double complexes all of which have total complexes. -/
 @[expose, simps]
 noncomputable def NatTrans.totalComplex {G G' : J ⥤ HomologicalComplex₂ C c₁ c₂}
     [∀ j, (G.obj j).HasTotal c₁₂] [∀ j, (G'.obj j).HasTotal c₁₂] (τ : G ⟶ G') :
@@ -97,8 +104,8 @@ theorem NatTrans.totalComplex_zero (G G' : J ⥤ HomologicalComplex₂ C c₁ c�
   ext j : 2
   exact HomologicalComplex₂.total.map_zero (G.obj j) (G'.obj j) c₁₂
 
-/-- The short complex of diagrams of total complexes of a short complex `S` of diagrams of double
-complexes all of which have total complexes. -/
+/-- The short complex of diagrams of total complexes of a short complex {lean}`S` of diagrams of
+double complexes all of which have total complexes. -/
 noncomputable abbrev ShortComplex.totalComplex
     (S : ShortComplex (J ⥤ HomologicalComplex₂ C c₁ c₂)) [∀ j, (S.X₁.obj j).HasTotal c₁₂]
     [∀ j, (S.X₂.obj j).HasTotal c₁₂] [∀ j, (S.X₃.obj j).HasTotal c₁₂] :
@@ -111,9 +118,10 @@ section Int
 variable (G : J ⥤ HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ))
   [∀ j, (G.obj j).HasTotal (ComplexShape.up ℤ)]
 
-/-- For a diagram of double complexes indexed by `ℤ × ℤ` and concentrated in the column `c`, the
-diagram of total complexes is the diagram of the columns `c` shifted by `-c`: objectwise, the
-isomorphism `HomologicalComplex₂.shiftIsoTotalOfIsZero`, the inclusion of the terms `(c, n - c)`. -/
+/-- For a diagram of double complexes indexed by $`\mathbb{Z} \times \mathbb{Z}` and concentrated in
+the column {lean}`c`, the diagram of total complexes is the diagram of the columns {lean}`c` shifted
+by $`-c`: objectwise, the isomorphism {name}`HomologicalComplex₂.shiftIsoTotalOfIsZero`, the
+inclusion of the terms $`(c, n - c)`. -/
 noncomputable def Functor.shiftIsoTotalComplexOfIsZero (c : ℤ)
     (hG : ∀ j p, p ≠ c → IsZero ((G.obj j).X p)) :
     (G ⋙ HomologicalComplex.eval _ _ c) ⋙ shiftFunctor (CochainComplex C ℤ) (-c) ≅
@@ -135,7 +143,7 @@ end Preadditive
 variable [Abelian C]
 
 /-- A short complex of diagrams of double complexes which is split in each bidegree at each object
-of `J` induces a short exact sequence of diagrams of total complexes. -/
+of {lean}`J` induces a short exact sequence of diagrams of total complexes. -/
 theorem ShortComplex.shortExact_totalComplex
     (S : ShortComplex (J ⥤ HomologicalComplex₂ C c₁ c₂)) [∀ j, (S.X₁.obj j).HasTotal c₁₂]
     [∀ j, (S.X₂.obj j).HasTotal c₁₂] [∀ j, (S.X₃.obj j).HasTotal c₁₂]

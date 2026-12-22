@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Projective.MinimalResolution.Uniqueness
 public import TauCeti.Algebra.Homology.Periodic.Resolution
 
+set_option doc.verso true
+
 /-!
 # Homotopy invariance of minimal periodic tails
 
@@ -24,7 +26,7 @@ dimension or a bound on the lengths of the resolutions.
 ## References
 
 * D. Eisenbud, *Homological algebra on a complete intersection, with an application to group
-  representations*, Trans. Amer. Math. Soc. **260** (1980), Section 5 and Theorem 6.1.
+  representations*, Trans. Amer. Math. Soc. *260* (1980), Section 5 and Theorem 6.1.
 -/
 
 public section

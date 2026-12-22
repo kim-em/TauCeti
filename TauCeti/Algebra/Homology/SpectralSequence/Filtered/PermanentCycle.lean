@@ -6,44 +6,49 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.SpectralSequence.Filtered.Page
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vanishing of higher differentials from liftable first-page cycles
 
-Let `G : EInt ⥤ CochainComplex C ℤ` be a functor whose transition maps are monomorphisms, for
-instance the functor of an increasing filtration of a cochain complex, and write `G_b/G_a` for the
-cokernel of `G_a ⟶ G_b`. The cycles of the first differential at `(p, q)` are the image of
-`H^n(G_{q+1}/G_{q-1}) ⟶ H^n(G_{q+1}/G_q)`, where `n = p + q`. Suppose that each of them lifts
-to `H^n(G_{q+1}/G_a)` for some `a ≤ q - r + 1`. Then the differential `d_r` of page `r ≥ 3` out of
-`(p, q)` vanishes (`CochainComplex.spectralSequence_page_d_eq_zero_of_forall_comp_eq_zero`).
+Let $`G` : {name}`EInt` ⥤ {name}`CochainComplex` $`C` $`\mathbb{Z}` be a functor whose transition
+maps are monomorphisms, for instance the functor of an increasing filtration of a cochain complex,
+and write $`G_b/G_a` for the cokernel of $`G_a \longrightarrow G_b`. The cycles of the first
+differential at $`(p, q)` are the image of $`H^n(G_{q+1}/G_{q-1}) \longrightarrow H^n(G_{q+1}/G_q)`,
+where $`n = p + q`. Suppose that each of them lifts to $`H^n(G_{q+1}/G_a)` for some
+$`a \le q - r + 1`. Then the differential $`d_r` of page $`r \ge 3` out of $`(p, q)` vanishes
+({forward}`CochainComplex.spectralSequence_page_d_eq_zero_of_forall_comp_eq_zero`).
 
-The lifting hypothesis is stated without elements: every morphism out of `H^n(G_{q+1}/G_q)` that
-vanishes on the image of `H^n(G_{q+1}/G_a)` vanishes on the image of `H^n(G_{q+1}/G_{q-1})`. These
-images are taken along the maps `G_c/G_a ⟶ G_c/G_b` of quotients for `a ≤ b ≤ c`
-(`CochainComplex.cokernelMapOfLE`).
+The lifting hypothesis is stated without elements: every morphism out of $`H^n(G_{q+1}/G_q)` that
+vanishes on the image of $`H^n(G_{q+1}/G_a)` vanishes on the image of $`H^n(G_{q+1}/G_{q-1})`. These
+images are taken along the maps $`G_c/G_a \longrightarrow G_c/G_b` of quotients for $`a \le b \le c`
+({name}`CochainComplex.cokernelMapOfLE`).
 
-The proof computes `d_r` through the monomorphism `CochainComplex.fromSpectralSequencePageX`
-(`CochainComplex.d_fromSpectralSequencePageX`): on the element represented by
-`x ∈ H^n(G_{q+1}/G_{q-r+2})`, it is the connecting map
-`H^n(G_{q+r-1}/G_q) ⟶ H^{n+1}(G_q/G_{q-r+1})` applied to the image of `x`. By naturality of
-connecting maps this is the connecting map `H^n(G_{q+1}/G_q) ⟶ H^{n+1}(G_q/G_a)` applied to the
-image of `x` in `H^n(G_{q+1}/G_q)`, followed by a map. For `r ≥ 3` that image comes from
-`H^n(G_{q+1}/G_{q-1})`, so it is a first-page cycle, which lifts to `H^n(G_{q+1}/G_a)`, and the
+The proof computes $`d_r` through the monomorphism {name}`CochainComplex.fromSpectralSequencePageX`
+({name}`CochainComplex.d_fromSpectralSequencePageX`): on the element represented by
+$`x \in H^n(G_{q+1}/G_{q-r+2})`, it is the connecting map
+$`H^n(G_{q+r-1}/G_q) \longrightarrow H^{n+1}(G_q/G_{q-r+1})` applied to the image of $`x`. By
+naturality of connecting maps this is the connecting map
+$`H^n(G_{q+1}/G_q) \longrightarrow H^{n+1}(G_q/G_a)` applied to the image of $`x` in
+$`H^n(G_{q+1}/G_q)`, followed by a map. For $`r \ge 3` that image comes from
+$`H^n(G_{q+1}/G_{q-1})`, so it is a first-page cycle, which lifts to $`H^n(G_{q+1}/G_a)`, and the
 connecting map vanishes on such lifts by exactness.
 
-For a filtered space, the hypothesis says that the classes of `H_n(X_{q+1}, X_q)` coming from
-`H_n(X_{q+1}, X_{q-1})` come from `H_n(X_{q+1}, X_a)`. This is how the higher differentials of the
+For a filtered space, the hypothesis says that the classes of $`H_n(X_{q+1}, X_q)` coming from
+$`H_n(X_{q+1}, X_{q-1})` come from $`H_n(X_{q+1}, X_a)`. This is how the higher differentials of the
 Serre spectral sequence of a product vanish.
 
 ## Main results
 
-* `CochainComplex.spectralSequence_page_d_eq_zero_of_forall_comp_eq_zero`: if the cycles of the
-  first differential at `(p, q)` lift to `H^n(G_{q+1}/G_a)`, the differential `d_r` out of `(p, q)`
-  vanishes for `3 ≤ r ≤ q - a + 1`.
+* {forward}`CochainComplex.spectralSequence_page_d_eq_zero_of_forall_comp_eq_zero`: if the cycles of
+  the first differential at $`(p, q)` lift to $`H^n(G_{q+1}/G_a)`, the differential $`d_r` out of
+  $`(p, q)` vanishes for $`3 \le r \le q - a + 1`.
 
 ## References
 
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge Studies in Advanced
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge Studies in Advanced
   Mathematics 58, Cambridge University Press, 2001, §2.2, proof of Theorem 2.6.
 -/
 
@@ -58,9 +63,9 @@ namespace CochainComplex
 variable {C : Type*} [Category* C] [Abelian C] (G : EInt ⥤ CochainComplex C ℤ)
   [∀ {a b : EInt} (f : a ⟶ b), Mono (G.map f)]
 
-/-- If every first-page cycle at `(p, q)` lifts to `H^n(G_{q+1}/G_a)`, the connecting map
-`H^n(G_{q+1}/G_q) ⟶ H^{n+1}(G_q/G_a)` vanishes on the image of `H^n(G_{q+1}/G_{q-1})`: it vanishes
-on the lifts by exactness. -/
+/-- If every first-page cycle at $`(p, q)` lifts to $`H^n(G_{q+1}/G_a)`, the connecting map
+$`H^n(G_{q+1}/G_q) \longrightarrow H^{n+1}(G_q/G_a)` vanishes on the image of
+$`H^n(G_{q+1}/G_{q-1})`: it vanishes on the lifts by exactness. -/
 private lemma homologyMap_cokernelMap_comp_δ_eq_zero (q a n : ℤ) (ha : a ≤ q)
     (h : ∀ ⦃Z : C⦄ (φ : (cokernel (G.map (eIntHomOfLE (show q ≤ q + 1 by lia)))).homology n ⟶ Z),
       HomologicalComplex.homologyMap (cokernelMapOfLE G ha (show q ≤ q + 1 by lia)) n ≫ φ = 0 →
@@ -83,11 +88,12 @@ private lemma homologyMap_cokernelMap_comp_δ_eq_zero (q a n : ℤ) (ha : a ≤ 
     simp
   rw [he, HomologicalComplex.homologyMap_comp, Category.assoc, hS.comp_δ n (n + 1) rfl, comp_zero]
 
-/-- For `r ≥ 3` and `a ≤ q - r + 1`, if the connecting map `H^n(G_{q+1}/G_q) ⟶ H^{n+1}(G_q/G_a)`
-vanishes on the image of `H^n(G_{q+1}/G_{q-1})`, then the connecting map
-`H^n(G_{q+r-1}/G_q) ⟶ H^{n+1}(G_q/G_{q-r+1})` vanishes on the image of `H^n(G_{q+1}/G_{q-r+2})`:
-the map between these quotients factors through `H^n(G_{q+1}/G_{q-1})`, and the two connecting maps
-are compared by naturality. -/
+/-- For $`r \ge 3` and $`a \le q - r + 1`, if the connecting map
+$`H^n(G_{q+1}/G_q) \longrightarrow H^{n+1}(G_q/G_a)` vanishes on the image of
+$`H^n(G_{q+1}/G_{q-1})`, then the connecting map
+$`H^n(G_{q+r-1}/G_q) \longrightarrow H^{n+1}(G_q/G_{q-r+1})` vanishes on the image of
+$`H^n(G_{q+1}/G_{q-r+2})`: the map between these quotients factors through $`H^n(G_{q+1}/G_{q-1})`,
+and the two connecting maps are compared by naturality. -/
 private lemma homologyMap_cokernelMap_comp_δ_eq_zero_of_le (r : ℤ) (hr : 3 ≤ r) (q a n : ℤ)
     (ha : a ≤ q - r + 1)
     (h : HomologicalComplex.homologyMap
@@ -143,11 +149,11 @@ private lemma homologyMap_cokernelMap_comp_δ_eq_zero_of_le (r : ℤ) (hr : 3 �
   rw [reassoc_of% h]
   simp
 
-/-- **Liftable first-page cycles have vanishing higher differentials.** Let `r ≥ 3` and
-`a ≤ q - r + 1`. Suppose that every morphism out of `H^n(G_{q+1}/G_q)`, `n = p + q`, which vanishes
-on the image of `H^n(G_{q+1}/G_a)` vanishes on the image of `H^n(G_{q+1}/G_{q-1})`, that is, every
-cycle of the first differential at `(p, q)` lifts to `H^n(G_{q+1}/G_a)`. Then the differential of
-page `r` from `(p, q)` to `(p + r, q - r + 1)` vanishes. -/
+/-- *Liftable first-page cycles have vanishing higher differentials.* Let $`r \ge 3` and
+$`a \le q - r + 1`. Suppose that every morphism out of $`H^n(G_{q+1}/G_q)`, $`n = p + q`, which
+vanishes on the image of $`H^n(G_{q+1}/G_a)` vanishes on the image of $`H^n(G_{q+1}/G_{q-1})`, that
+is, every cycle of the first differential at $`(p, q)` lifts to $`H^n(G_{q+1}/G_a)`. Then the
+differential of page {lean}`r` from $`(p, q)` to $`(p + r, q - r + 1)` vanishes. -/
 theorem spectralSequence_page_d_eq_zero_of_forall_comp_eq_zero (r : ℤ) (hr : 3 ≤ r)
     (p q a n : ℤ) (ha : a ≤ q - r + 1) (hn : n = p + q)
     (h : ∀ ⦃Z : C⦄ (φ : (cokernel (G.map (eIntHomOfLE (show q ≤ q + 1 by lia)))).homology n ⟶ Z),

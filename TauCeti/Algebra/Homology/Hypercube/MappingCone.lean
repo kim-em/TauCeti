@@ -9,85 +9,100 @@ public import Mathlib.LinearAlgebra.Pi
 public import TauCeti.Algebra.Homology.Hypercube.Hom
 public import TauCeti.Algebra.Homology.SquareZero.ShortExact
 public import TauCeti.Data.Finset.SubtypeNe
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The total complex of a hypercube as a mapping cone
 
-Let `H` be a hypercube of chain complexes with modules `C S` at the subsets `S` of a finite set
-`ι` of directions, and fix a direction `a`. The vertices of `H` split into the `0`-face, the
-vertices avoiding `a`, and the `1`-face, the vertices containing `a`. Both are hypercubes indexed
-by the other directions `{b // b ≠ a}`, and the arrows of `H` from the `0`-face to the `1`-face
-form a map of hypercubes between them, up to a sign. The total complex of `H` is the mapping cone
-of the total map of this face map.
+Let $`H` be a hypercube of chain complexes with modules $`C(S)` at the subsets $`S` of a finite set
+$`\iota` of directions, and fix a direction $`a`. The vertices of $`H` split into the $`0`-face, the
+vertices avoiding $`a`, and the $`1`-face, the vertices containing $`a`. Both are hypercubes indexed
+by the other directions {forward_lean}`{b // b ≠ a}`, and the arrows of $`H` from the $`0`-face to
+the $`1`-face form a map of hypercubes between them, up to a sign. The total complex of $`H` is the
+mapping cone of the total map of this face map.
 
-Precisely, write `↑S` for a set `S` of the other directions read in `ι`, and `a ↑S` for it with
-`a` inserted. The hypercube relation of `H` from `↑S` to `a ↑T` reads
+Precisely, write {forward_lean}`↑S` for a set $`S` of the other directions read in $`\iota`, and
+$`a \uparrow S` for it with $`a` inserted. The hypercube relation of $`H` from {forward_lean}`↑S` to
+$`a \uparrow T` reads
 
-`∑_V D_{a ↑V, a ↑T} ∘ D_{↑S, a ↑V} + ∑_V D_{↑V, a ↑T} ∘ D_{↑S, ↑V} = 0`,
+$`\sum_V D_{a \uparrow V, a \uparrow T} \circ D_{\uparrow S, a \uparrow V} + \sum_V D_{\uparrow V, a \uparrow T} \circ D_{\uparrow S, \uparrow V} = 0`,
 
-so the arrows `F_{S,T} = D_{↑S, a ↑T}` are a map from the negative of the `0`-face
-(`TauCeti.ChainHypercube.faceZero`), with the arrows `-D_{↑S, ↑T}`, to the `1`-face
-(`TauCeti.ChainHypercube.faceOne`). This is the face map `TauCeti.ChainHypercube.faceMap`.
-Splitting `Π S, C S` into the products over the two faces
-(`TauCeti.ChainHypercube.vertexEquivProd`), the total differential of `H` becomes
-`(m, n) ↦ (D⁰ m, F m + D¹ n)`, the mapping cone of `F` in the convention of
-`LinearMap.mappingCone` (`TauCeti.ChainHypercube.total_eq_symm_comp_mappingCone_comp`).
+so the arrows $`F_{S,T} = D_{\uparrow S, a \uparrow T}` are a map from the negative of the $`0`-face
+({forward}`TauCeti.ChainHypercube.faceZero`), with the arrows $`-D_{\uparrow S, \uparrow T}`, to the
+$`1`-face ({forward}`TauCeti.ChainHypercube.faceOne`). This is the face map
+{forward}`TauCeti.ChainHypercube.faceMap`. Splitting $`\Pi S, C S` into the products over the two
+faces ({forward}`TauCeti.ChainHypercube.vertexEquivProd`), the total differential of $`H` becomes
+$`(m, n) \mapsto (D^0 m, F m + D^1 n)`, the mapping cone of $`F` in the convention of
+{name}`LinearMap.mappingCone`
+({forward}`TauCeti.ChainHypercube.total_eq_symm_comp_mappingCone_comp`).
 
-Equivalently, the total complex of the `1`-face is a subcomplex of the total complex of `H` with
-quotient the total complex of the `0`-face, through the inclusion
-`TauCeti.ChainHypercube.inclFaceOne` and the projection `TauCeti.ChainHypercube.projFaceZero`
-(`TauCeti.ChainHypercube.isShortExactDifferential_inclFaceOne_projFaceZero`), and the maps they
-induce on homology are exact at the homology of `H`
-(`TauCeti.ChainHypercube.exact_homologyMap_inclFaceOne_homologyMap_projFaceZero`). For a
-one-dimensional hypercube, whose edge `D_{∅,{a}}` is a chain map from `C ∅` with its differential
-negated to `C {a}`, the total complex is the mapping cone of that edge map. For the surgery
-hypercubes of a link, splitting along one component compares the total complex with the total
-complexes of the two faces, which are hypercubes for the remaining components.
+Equivalently, the total complex of the $`1`-face is a subcomplex of the total complex of $`H` with
+quotient the total complex of the $`0`-face, through the inclusion
+{forward}`TauCeti.ChainHypercube.inclFaceOne` and the projection
+{forward}`TauCeti.ChainHypercube.projFaceZero`
+({forward}`TauCeti.ChainHypercube.isShortExactDifferential_inclFaceOne_projFaceZero`), and the maps
+they induce on homology are exact at the homology of $`H`
+({forward}`TauCeti.ChainHypercube.exact_homologyMap_inclFaceOne_homologyMap_projFaceZero`). For a
+one-dimensional hypercube, whose edge $`D_{\emptyset, \{a\}}` is a chain map from $`C \emptyset`
+with its differential negated to $`C(\{a\})`, the total complex is the mapping cone of that edge
+map. For the surgery hypercubes of a link, splitting along one component compares the total complex
+with the total complexes of the two faces, which are hypercubes for the remaining components.
 
 A hypercube is determined by its two faces and its face map in any direction
-(`TauCeti.ChainHypercube.ext_face`). Conversely, any two hypercubes `H₀` and `H₁` in the other
-directions, on the modules at the vertices `↑S` and `a ↑S`, together with a map of hypercubes `F`
-from `-H₀` to `H₁`, are the faces and the face map of a hypercube in the directions `ι`
-(`TauCeti.ChainHypercube.ofFaceMap`), whose total complex is the mapping cone of the total map of
-`F`. So a map of hypercubes is the same as a hypercube of one dimension more, as in Manolescu and
-Ozsváth: the hypercubes in the directions `ι` correspond to the triples `(H₀, H₁, F)`, through
-`TauCeti.ChainHypercube.ofFaceMap` and its inverse `H ↦ (faceZero H a, faceOne H a, faceMap H a)`
-(`TauCeti.ChainHypercube.ofFaceMap_faceMap`, `TauCeti.ChainHypercube.faceZero_ofFaceMap`,
-`TauCeti.ChainHypercube.faceOne_ofFaceMap`, `TauCeti.ChainHypercube.arrow_faceMap_ofFaceMap`).
+({forward}`TauCeti.ChainHypercube.ext_face`). Conversely, any two hypercubes $`H_0` and $`H_1` in
+the other directions, on the modules at the vertices {forward_lean}`↑S` and $`a \uparrow S`,
+together with a map of hypercubes $`F` from $`-H_0` to $`H_1`, are the faces and the face map of a
+hypercube in the directions $`\iota` ({forward}`TauCeti.ChainHypercube.ofFaceMap`), whose total
+complex is the mapping cone of the total map of $`F`. So a map of hypercubes is the same as a
+hypercube of one dimension more, as in Manolescu and Ozsváth: the hypercubes in the directions
+$`\iota` correspond to the triples $`(H_0, H_1, F)`, through
+{forward}`TauCeti.ChainHypercube.ofFaceMap` and its inverse
+$`H \mapsto (\operatorname{faceZero}(H, a), \operatorname{faceOne}(H, a), \operatorname{faceMap}(H, a))`
+({forward}`TauCeti.ChainHypercube.ofFaceMap_faceMap`,
+{forward}`TauCeti.ChainHypercube.faceZero_ofFaceMap`,
+{forward}`TauCeti.ChainHypercube.faceOne_ofFaceMap`,
+{forward}`TauCeti.ChainHypercube.arrow_faceMap_ofFaceMap`).
 
 ## Main definitions
 
-* `TauCeti.ChainHypercube.vertexEquivProd R C a`: the splitting of `Π S, C S` into the products
-  over the two faces in the direction `a`.
-* `TauCeti.ChainHypercube.faceZero H a`, `TauCeti.ChainHypercube.faceOne H a`: the faces of `H`
-  avoiding and containing `a`, as hypercubes indexed by `{b // b ≠ a}`.
-* `TauCeti.ChainHypercube.faceMap H a`: the map of hypercubes from `-faceZero H a` to
-  `faceOne H a` given by the arrows of `H` from the `0`-face to the `1`-face.
-* `TauCeti.ChainHypercube.inclFaceOne R C a`, `TauCeti.ChainHypercube.projFaceZero R C a`: the
-  inclusion of the product over the `1`-face and the projection onto the product over the
-  `0`-face.
-* `TauCeti.ChainHypercube.ofFaceMap F`: the hypercube whose faces in the direction `a` are `H₀` and
-  `H₁` and whose face map is `F : Hom (-H₀) H₁`.
+* {forward}`TauCeti.ChainHypercube.vertexEquivProd` applied to $`R`, $`C` and $`a`: the splitting of
+  $`\Pi S, C S` into the products over the two faces in the direction $`a`.
+* {forward}`TauCeti.ChainHypercube.faceZero` applied to $`H` and $`a`,
+  {forward}`TauCeti.ChainHypercube.faceOne` applied to $`H` and $`a`: the faces of $`H` avoiding and
+  containing $`a`, as hypercubes indexed by {forward_lean}`{b // b ≠ a}`.
+* {forward}`TauCeti.ChainHypercube.faceMap` applied to $`H` and $`a`: the map of hypercubes from
+  $`-\operatorname{faceZero}(H, a)` to $`\operatorname{faceOne}(H, a)` given by the arrows of $`H`
+  from the $`0`-face to the $`1`-face.
+* {forward}`TauCeti.ChainHypercube.inclFaceOne` applied to $`R`, $`C` and $`a`,
+  {forward}`TauCeti.ChainHypercube.projFaceZero` applied to $`R`, $`C` and $`a`: the inclusion of
+  the product over the $`1`-face and the projection onto the product over the $`0`-face.
+* {forward}`TauCeti.ChainHypercube.ofFaceMap` applied to $`F`: the hypercube whose faces in the
+  direction $`a` are $`H_0` and $`H_1` and whose face map is $`F : \operatorname{Hom} (-H_0) H_1`.
 
 ## Main results
 
-* `TauCeti.ChainHypercube.total_eq_symm_comp_mappingCone_comp`: the total differential of `H` is
-  the mapping cone of the total map of the face map, read through the splitting along `a`.
-* `TauCeti.ChainHypercube.isShortExactDifferential_inclFaceOne_projFaceZero`: the total complexes
-  of the `1`-face, of `H` and of the `0`-face form a short exact sequence.
-* `TauCeti.ChainHypercube.exact_homologyMap_inclFaceOne_homologyMap_projFaceZero`: the induced
-  maps on homology are exact at the homology of `H`.
-* `TauCeti.ChainHypercube.ext_face`: a hypercube is determined by its faces and its face map.
-* `TauCeti.ChainHypercube.faceZero_ofFaceMap`, `TauCeti.ChainHypercube.faceOne_ofFaceMap`,
-  `TauCeti.ChainHypercube.arrow_faceMap_ofFaceMap`: the faces and the face map of `ofFaceMap F` are
-  `H₀`, `H₁` and `F`.
-* `TauCeti.ChainHypercube.ofFaceMap_faceMap`: every hypercube is the hypercube of its face map.
-* `TauCeti.ChainHypercube.total_ofFaceMap`: the total complex of `ofFaceMap F` is the mapping
-  cone of the total map of `F`.
+* {forward}`TauCeti.ChainHypercube.total_eq_symm_comp_mappingCone_comp`: the total differential of
+  $`H` is the mapping cone of the total map of the face map, read through the splitting along $`a`.
+* {forward}`TauCeti.ChainHypercube.isShortExactDifferential_inclFaceOne_projFaceZero`: the total
+  complexes of the $`1`-face, of $`H` and of the $`0`-face form a short exact sequence.
+* {forward}`TauCeti.ChainHypercube.exact_homologyMap_inclFaceOne_homologyMap_projFaceZero`: the
+  induced maps on homology are exact at the homology of $`H`.
+* {forward}`TauCeti.ChainHypercube.ext_face`: a hypercube is determined by its faces and its face
+  map.
+* {forward}`TauCeti.ChainHypercube.faceZero_ofFaceMap`,
+  {forward}`TauCeti.ChainHypercube.faceOne_ofFaceMap`,
+  {forward}`TauCeti.ChainHypercube.arrow_faceMap_ofFaceMap`: the faces and the face map of
+  $`\operatorname{ofFaceMap}(F)` are $`H_0`, $`H_1` and $`F`.
+* {forward}`TauCeti.ChainHypercube.ofFaceMap_faceMap`: every hypercube is the hypercube of its face
+  map.
+* {forward}`TauCeti.ChainHypercube.total_ofFaceMap`: the total complex of
+  $`\operatorname{ofFaceMap}(F)` is the mapping cone of the total map of $`F`.
 
 ## References
 
-* C. Manolescu and P. Ozsváth, *Heegaard Floer homology and integer surgeries on links*,
+* C. Manolescu and P. Ozsváth, _Heegaard Floer homology and integer surgeries on links_,
   arXiv:1011.1317 (hypercubes of chain complexes, and maps of hypercubes as hypercubes of one
   dimension more).
 -/
@@ -111,8 +126,9 @@ section Splitting
 variable (a : ι)
 
 variable (R C) in
-/-- The splitting of `Π S, C S` along the direction `a` into the product over the vertices `↑S`
-of the `0`-face and the product over the vertices `a ↑S` of the `1`-face. -/
+/-- The splitting of {lean}`Π S, C S` along the direction {lean}`a` into the product over the
+vertices {forward_lean}`↑S` of the $`0`-face and the product over the vertices $`a \uparrow S` of
+the $`1`-face. -/
 noncomputable def vertexEquivProd : ((S : Finset ι) → C S) ≃ₗ[R]
     ((S : Finset {b // b ≠ a}) → C (S.map (Embedding.subtype _))) ×
       ((S : Finset {b // b ≠ a}) → C (insert a (S.map (Embedding.subtype _)))) :=
@@ -143,15 +159,16 @@ theorem vertexEquivProd_symm_apply_insert_map_subtype
   congr_fun congr($((vertexEquivProd R C a).apply_symm_apply y).2) S
 
 variable (R C) in
-/-- The inclusion of the product over the vertices `a ↑S` of the `1`-face into `Π S, C S`, by
-zero on the `0`-face. -/
+/-- The inclusion of the product over the vertices $`a \uparrow S` of the $`1`-face into
+{lean}`Π S, C S`, by zero on the $`0`-face. -/
 noncomputable def inclFaceOne :
     ((S : Finset {b // b ≠ a}) → C (insert a (S.map (Embedding.subtype _)))) →ₗ[R]
       ((S : Finset ι) → C S) :=
   (vertexEquivProd R C a).symm.toLinearMap ∘ₗ inr R _ _
 
 variable (R C) in
-/-- The projection of `Π S, C S` onto the product over the vertices `↑S` of the `0`-face. -/
+/-- The projection of {lean}`Π S, C S` onto the product over the vertices {forward_lean}`↑S` of the
+$`0`-face. -/
 noncomputable def projFaceZero :
     ((S : Finset ι) → C S) →ₗ[R] ((S : Finset {b // b ≠ a}) → C (S.map (Embedding.subtype _))) :=
   fst R _ _ ∘ₗ (vertexEquivProd R C a).toLinearMap
@@ -179,8 +196,8 @@ theorem projFaceZero_apply (x : (S : Finset ι) → C S) :
     projFaceZero R C a x = fun S : Finset {b // b ≠ a} ↦ x (S.map (Embedding.subtype _)) :=
   (rfl)
 
-/-- The splitting along `a` sends an element at a vertex `↑S` of the `0`-face to that element at
-the vertex `S` of the product over the `0`-face. -/
+/-- The splitting along {lean}`a` sends an element at a vertex {lean}`↑S` of the $`0`-face to that
+element at the vertex {lean}`S` of the product over the $`0`-face. -/
 theorem vertexEquivProd_single_map_subtype (S : Finset {b // b ≠ a})
     (x : C (S.map (Embedding.subtype _))) :
     vertexEquivProd R C a (Pi.single (S.map (Embedding.subtype _)) x) = (Pi.single S x, 0) := by
@@ -190,8 +207,8 @@ theorem vertexEquivProd_single_map_subtype (S : Finset {b // b ≠ a})
     (funext fun T ↦
       Pi.single_eq_of_ne (fun h ↦ not_insert_map_subtype_subset_map_subtype h.subset) x)
 
-/-- The splitting along `a` sends an element at a vertex `a ↑S` of the `1`-face to that element at
-the vertex `S` of the product over the `1`-face. -/
+/-- The splitting along {lean}`a` sends an element at a vertex $`a \uparrow S` of the $`1`-face to
+that element at the vertex {lean}`S` of the product over the $`1`-face. -/
 theorem vertexEquivProd_single_insert_map_subtype (S : Finset {b // b ≠ a})
     (x : C (insert a (S.map (Embedding.subtype _)))) :
     vertexEquivProd R C a (Pi.single (insert a (S.map (Embedding.subtype _))) x) =
@@ -211,8 +228,9 @@ variable [Fintype ι] (H : ChainHypercube R C) (a : ι)
 
 /-! ### The two faces and the face map -/
 
-/-- The **`0`-face** of `H` in the direction `a`: the vertices `↑S` avoiding `a`, for the sets
-`S` of the other directions, with the arrows `D_{↑S, ↑T}` of `H`. -/
+/-- The *$`0`-face* of {lean}`H` in the direction {lean}`a`: the vertices {forward_lean}`↑S`
+avoiding {lean}`a`, for the sets $`S` of the other directions, with the arrows
+$`D_{\uparrow S, \uparrow T}` of {lean}`H`. -/
 def faceZero : ChainHypercube R fun S : Finset {b // b ≠ a} ↦ C (S.map (Embedding.subtype _)) where
   arrow S T := H.arrow _ _
   arrow_eq_zero S T h := H.arrow_eq_zero (by rwa [map_subset_map])
@@ -228,8 +246,10 @@ theorem arrow_faceZero (S T : Finset {b // b ≠ a}) :
       H.arrow (S.map (Embedding.subtype _)) (T.map (Embedding.subtype _)) :=
   (rfl)
 
-/-- The **`1`-face** of `H` in the direction `a`: the vertices `a ↑S` containing `a`, for the sets
-`S` of the other directions, with the arrows `D_{a ↑S, a ↑T}` of `H`. -/
+/-- The *$`1`-face* of {lean}`H` in the direction {lean}`a`: the vertices $`a \uparrow S` containing
+{lean}`a`, for the sets $`S` of the other directions, with the arrows
+$`D_{a \uparrow S, a \uparrow T}` of {lean}`H`.
+-/
 def faceOne :
     ChainHypercube R fun S : Finset {b // b ≠ a} ↦ C (insert a (S.map (Embedding.subtype _))) where
   arrow S T := H.arrow _ _
@@ -249,8 +269,8 @@ theorem arrow_faceOne (S T : Finset {b // b ≠ a}) :
 
 /-! ### The inclusion and the projection as chain maps -/
 
-/-- The inclusion of the `1`-face is a chain map from the total complex of the `1`-face to the
-total complex of `H`. -/
+/-- The inclusion of the $`1`-face is a chain map from the total complex of the $`1`-face to the
+total complex of {lean}`H`. -/
 theorem inclFaceOne_comp_total :
     inclFaceOne R C a ∘ₗ (H.faceOne a).total = H.total ∘ₗ inclFaceOne R C a := by
   refine LinearMap.ext fun y ↦ (vertexEquivProd R C a).injective <|
@@ -265,8 +285,8 @@ theorem inclFaceOne_comp_total :
     rw [Fintype.sum_finset_eq_sum_map_subtype_add_sum_insert a]
     simp
 
-/-- The projection onto the `0`-face is a chain map from the total complex of `H` to the total
-complex of the `0`-face. -/
+/-- The projection onto the $`0`-face is a chain map from the total complex of {lean}`H` to the
+total complex of the $`0`-face. -/
 theorem projFaceZero_comp_total :
     projFaceZero R C a ∘ₗ H.total = (H.faceZero a).total ∘ₗ projFaceZero R C a := by
   refine LinearMap.ext fun x ↦ funext fun T ↦ ?_
@@ -282,10 +302,11 @@ section AddCommGroup
 variable [∀ S, AddCommGroup (C S)] [∀ S, Module R (C S)] [Fintype ι] (H : ChainHypercube R C)
   (a : ι)
 
-/-- The **face map** of `H` in the direction `a`: the arrows `D_{↑S, a ↑T}` of `H` from the
-`0`-face to the `1`-face, as a map of hypercubes from the negative of the `0`-face to the
-`1`-face. The sign makes the hypercube relation of `H` between the two faces the chain map
-relation; over a ring of characteristic two it plays no role. -/
+/-- The *face map* of {lean}`H` in the direction {lean}`a`: the arrows
+$`D_{\uparrow S, a \uparrow T}` of {lean}`H` from the $`0`-face to the $`1`-face, as a map of
+hypercubes from the negative of the $`0`-face to the $`1`-face. The sign makes the hypercube
+relation of {lean}`H` between the two faces the chain map relation; over a ring of characteristic
+two it plays no role. -/
 def faceMap : Hom (-H.faceZero a) (H.faceOne a) where
   arrow S T := H.arrow (S.map (Embedding.subtype _)) (insert a (T.map (Embedding.subtype _)))
   arrow_eq_zero S T h := H.arrow_eq_zero (by rwa [map_subtype_subset_insert_map_subtype_iff])
@@ -304,8 +325,8 @@ theorem arrow_faceMap (S T : Finset {b // b ≠ a}) :
 
 /-! ### The total complex as a mapping cone -/
 
-/-- The splitting along `a` carries the total differential of `H` to the mapping cone
-`(m, n) ↦ (D⁰ m, F m + D¹ n)` of the total map `F` of the face map. -/
+/-- The splitting along {lean}`a` carries the total differential of {lean}`H` to the mapping cone
+$`(m, n) \mapsto (D^0 m, F m + D^1 n)` of the total map $`F` of the face map. -/
 theorem mappingCone_comp_vertexEquivProd :
     mappingCone (-H.faceZero a).total (H.faceOne a).total (H.faceMap a).total ∘ₗ
         (vertexEquivProd R C a).toLinearMap =
@@ -321,10 +342,10 @@ theorem mappingCone_comp_vertexEquivProd :
       arrow_faceOne]
     rw [Fintype.sum_finset_eq_sum_map_subtype_add_sum_insert a]
 
-/-- **The total complex of a hypercube is a mapping cone.** Under the splitting of `Π S, C S`
-along the direction `a`, the total differential of `H` is the mapping cone
-`(m, n) ↦ (D⁰ m, F m + D¹ n)` of the total map `F` of the face map, from the total complex of the
-`0`-face, with its differential negated, to the total complex of the `1`-face. -/
+/-- *The total complex of a hypercube is a mapping cone.* Under the splitting of {lean}`Π S, C S`
+along the direction {lean}`a`, the total differential of {lean}`H` is the mapping cone
+$`(m, n) \mapsto (D^0 m, F m + D^1 n)` of the total map $`F` of the face map, from the total complex
+of the $`0`-face, with its differential negated, to the total complex of the $`1`-face. -/
 theorem total_eq_symm_comp_mappingCone_comp :
     H.total = (vertexEquivProd R C a).symm.toLinearMap ∘ₗ
       mappingCone (-H.faceZero a).total (H.faceOne a).total (H.faceMap a).total ∘ₗ
@@ -332,7 +353,7 @@ theorem total_eq_symm_comp_mappingCone_comp :
   rw [mappingCone_comp_vertexEquivProd, ← LinearMap.comp_assoc, LinearEquiv.symm_comp,
     LinearMap.id_comp]
 
-/-- **A hypercube is determined by its faces and its face map** in any direction `a`. -/
+/-- *A hypercube is determined by its faces and its face map* in any direction {lean}`a`. -/
 theorem ext_face {H H' : ChainHypercube R C} (h₀ : H.faceZero a = H'.faceZero a)
     (h₁ : H.faceOne a = H'.faceOne a)
     (hF : ∀ S T, (H.faceMap a).arrow S T = (H'.faceMap a).arrow S T) : H = H' := by
@@ -351,7 +372,7 @@ variable {H₀ : ChainHypercube R fun S : Finset {b // b ≠ a} ↦ C (S.map (Em
   {H₁ : ChainHypercube R fun S : Finset {b // b ≠ a} ↦ C (insert a (S.map (Embedding.subtype _)))}
   (F : Hom (-H₀) H₁)
 
-/-- Within the `0`-face, the components of the cone of `F` are the arrows of `H₀`. -/
+/-- Within the $`0`-face, the components of the cone of {lean}`F` are the arrows of {lean}`H₀`. -/
 private theorem proj_comp_conjRingEquiv_comp_single_map_subtype_map_subtype
     (S T : Finset {b // b ≠ a}) :
     proj (T.map (Embedding.subtype _)) ∘ₗ (vertexEquivProd R C a).symm.conjRingEquiv
@@ -363,7 +384,8 @@ private theorem proj_comp_conjRingEquiv_comp_single_map_subtype_map_subtype
   simp [-vertexEquivProd_apply, vertexEquivProd_single_map_subtype,
     -proj_comp_total_comp_single]
 
-/-- From the `0`-face to the `1`-face, the components of the cone of `F` are those of `F`. -/
+/-- From the $`0`-face to the $`1`-face, the components of the cone of {lean}`F` are those of
+{lean}`F`. -/
 private theorem proj_comp_conjRingEquiv_comp_single_map_subtype_insert_map_subtype
     (S T : Finset {b // b ≠ a}) :
     proj (insert a (T.map (Embedding.subtype _))) ∘ₗ (vertexEquivProd R C a).symm.conjRingEquiv
@@ -375,7 +397,7 @@ private theorem proj_comp_conjRingEquiv_comp_single_map_subtype_insert_map_subty
   simp [-vertexEquivProd_apply, vertexEquivProd_single_map_subtype,
     -Hom.proj_comp_total_comp_single]
 
-/-- From the `1`-face to the `0`-face, the components of the cone of `F` vanish. -/
+/-- From the $`1`-face to the $`0`-face, the components of the cone of {lean}`F` vanish. -/
 private theorem proj_comp_conjRingEquiv_comp_single_insert_map_subtype_map_subtype
     (S T : Finset {b // b ≠ a}) :
     proj (T.map (Embedding.subtype _)) ∘ₗ (vertexEquivProd R C a).symm.conjRingEquiv
@@ -384,7 +406,7 @@ private theorem proj_comp_conjRingEquiv_comp_single_insert_map_subtype_map_subty
   ext x
   simp [-vertexEquivProd_apply, vertexEquivProd_single_insert_map_subtype]
 
-/-- Within the `1`-face, the components of the cone of `F` are the arrows of `H₁`. -/
+/-- Within the $`1`-face, the components of the cone of {lean}`F` are the arrows of {lean}`H₁`. -/
 private theorem proj_comp_conjRingEquiv_comp_single_insert_map_subtype_insert_map_subtype
     (S T : Finset {b // b ≠ a}) :
     proj (insert a (T.map (Embedding.subtype _))) ∘ₗ (vertexEquivProd R C a).symm.conjRingEquiv
@@ -396,13 +418,16 @@ private theorem proj_comp_conjRingEquiv_comp_single_insert_map_subtype_insert_ma
   simp [-vertexEquivProd_apply, vertexEquivProd_single_insert_map_subtype,
     -proj_comp_total_comp_single]
 
-/-- **The hypercube of a map of hypercubes.** Given hypercubes `H₀` and `H₁` in the directions
-other than `a`, on the modules at the vertices `↑S` and `a ↑S` respectively, and a map `F` from
-`-H₀` to `H₁`, this is the hypercube in the directions `ι` whose `0`-face in the direction `a` is
-`H₀`, whose `1`-face is `H₁`, and whose face map is `F`: its arrows are `D_{↑S, ↑T} = D⁰_{S,T}`,
-`D_{a ↑S, a ↑T} = D¹_{S,T}` and `D_{↑S, a ↑T} = F_{S,T}`. Its total complex is the mapping cone of
-the total map of `F` (`TauCeti.ChainHypercube.total_ofFaceMap`). This is the converse of
-`TauCeti.ChainHypercube.faceMap`: a map of hypercubes is a hypercube of one dimension more. -/
+/-- *The hypercube of a map of hypercubes.* Given hypercubes {lean}`H₀` and {lean}`H₁` in the
+directions other than {lean}`a`, on the modules at the vertices {forward_lean}`↑S` and
+$`a \uparrow S` respectively, and a map {lean}`F` from $`-H_0` to {lean}`H₁`, this is the hypercube
+in the directions {lean}`ι` whose $`0`-face in the direction {lean}`a` is {lean}`H₀`, whose
+$`1`-face is {lean}`H₁`, and whose face map is {lean}`F`: its arrows are
+$`D_{\uparrow S, \uparrow T} = D^0_{S,T}`, $`D_{a \uparrow S, a \uparrow T} = D^1_{S,T}` and
+$`D_{\uparrow S, a \uparrow T} = F_{S,T}`. Its total complex is the mapping cone of the total map of
+{lean}`F` ({forward}`TauCeti.ChainHypercube.total_ofFaceMap`). This is the converse of
+{name}`TauCeti.ChainHypercube.faceMap`: a map of hypercubes is a hypercube of one dimension more.
+-/
 noncomputable def ofFaceMap : ChainHypercube R C :=
   ofTotal ((vertexEquivProd R C a).symm.conjRingEquiv (mappingCone (-H₀).total H₁.total F.total))
     (by
@@ -425,29 +450,30 @@ noncomputable def ofFaceMap : ChainHypercube R C :=
       rw [← Module.End.mul_eq_comp, ← map_mul, Module.End.mul_eq_comp, mappingCone_comp_self
         F.total (-H₀).total_comp_total H₁.total_comp_total F.total_comm.symm, map_zero])
 
-/-- **The total complex of the hypercube of a map is its mapping cone**: under the splitting along
-`a`, the total differential of `ofFaceMap F` is the mapping cone `(m, n) ↦ (D⁰ m, F m + D¹ n)` of
-the total map of `F`. -/
+/-- *The total complex of the hypercube of a map is its mapping cone*: under the splitting along
+{lean}`a`, the total differential of {lean}`ofFaceMap F` is the mapping cone
+$`(m, n) \mapsto (D^0 m, F m + D^1 n)` of the total map of {lean}`F`. -/
 theorem total_ofFaceMap :
     (ofFaceMap F).total = (vertexEquivProd R C a).symm.toLinearMap ∘ₗ
       mappingCone (-H₀).total H₁.total F.total ∘ₗ (vertexEquivProd R C a).toLinearMap :=
   total_ofTotal _ _ _
 
-/-- Within the `0`-face, the arrows of `ofFaceMap F` are those of `H₀`. -/
+/-- Within the $`0`-face, the arrows of {lean}`ofFaceMap F` are those of {lean}`H₀`. -/
 @[simp]
 theorem arrow_ofFaceMap_map_subtype_map_subtype (S T : Finset {b // b ≠ a}) :
     (ofFaceMap F).arrow (S.map (Embedding.subtype _)) (T.map (Embedding.subtype _)) =
       H₀.arrow S T := by
   rw [ofFaceMap, arrow_ofTotal, proj_comp_conjRingEquiv_comp_single_map_subtype_map_subtype]
 
-/-- From the `0`-face to the `1`-face, the arrows of `ofFaceMap F` are the components of `F`. -/
+/-- From the $`0`-face to the $`1`-face, the arrows of {lean}`ofFaceMap F` are the components of
+{lean}`F`. -/
 @[simp]
 theorem arrow_ofFaceMap_map_subtype_insert_map_subtype (S T : Finset {b // b ≠ a}) :
     (ofFaceMap F).arrow (S.map (Embedding.subtype _)) (insert a (T.map (Embedding.subtype _))) =
       F.arrow S T := by
   rw [ofFaceMap, arrow_ofTotal, proj_comp_conjRingEquiv_comp_single_map_subtype_insert_map_subtype]
 
-/-- Within the `1`-face, the arrows of `ofFaceMap F` are those of `H₁`. -/
+/-- Within the $`1`-face, the arrows of {lean}`ofFaceMap F` are those of {lean}`H₁`. -/
 @[simp]
 theorem arrow_ofFaceMap_insert_map_subtype_insert_map_subtype (S T : Finset {b // b ≠ a}) :
     (ofFaceMap F).arrow (insert a (S.map (Embedding.subtype _)))
@@ -456,19 +482,20 @@ theorem arrow_ofFaceMap_insert_map_subtype_insert_map_subtype (S T : Finset {b /
   rw [ofFaceMap, arrow_ofTotal,
     proj_comp_conjRingEquiv_comp_single_insert_map_subtype_insert_map_subtype]
 
-/-- The `0`-face of `ofFaceMap F` in the direction `a` is `H₀`. -/
+/-- The $`0`-face of {lean}`ofFaceMap F` in the direction {lean}`a` is {lean}`H₀`. -/
 @[simp]
 theorem faceZero_ofFaceMap : (ofFaceMap F).faceZero a = H₀ := by
   ext S T : 3
   simp
 
-/-- The `1`-face of `ofFaceMap F` in the direction `a` is `H₁`. -/
+/-- The $`1`-face of {lean}`ofFaceMap F` in the direction {lean}`a` is {lean}`H₁`. -/
 @[simp]
 theorem faceOne_ofFaceMap : (ofFaceMap F).faceOne a = H₁ := by
   ext S T : 3
   simp
 
-/-- The face map of `ofFaceMap F` in the direction `a` has the components of `F`. -/
+/-- The face map of {lean}`ofFaceMap F` in the direction {lean}`a` has the components of {lean}`F`.
+-/
 theorem arrow_faceMap_ofFaceMap (S T : Finset {b // b ≠ a}) :
     ((ofFaceMap F).faceMap a).arrow S T = F.arrow S T := by
   simp
@@ -479,7 +506,7 @@ theorem ofFaceMap_injective : Function.Injective (ofFaceMap : Hom (-H₀) H₁ �
     rw [← arrow_ofFaceMap_map_subtype_insert_map_subtype F,
       ← arrow_ofFaceMap_map_subtype_insert_map_subtype G, h]
 
-/-- **A hypercube is the hypercube of its face map** in any direction `a`. -/
+/-- *A hypercube is the hypercube of its face map* in any direction {lean}`a`. -/
 @[simp]
 theorem ofFaceMap_faceMap (H : ChainHypercube R C) (a : ι) : ofFaceMap (H.faceMap a) = H :=
   total_injective <| by rw [total_ofFaceMap, ← total_eq_symm_comp_mappingCone_comp]
@@ -488,9 +515,9 @@ end OfFaceMap
 
 /-! ### The short exact sequence of the faces -/
 
-/-- **The faces of a hypercube form a short exact sequence** of total complexes
-`0 → Tot(faceOne H a) → Tot(H) → Tot(faceZero H a) → 0`, through the inclusion of the `1`-face and
-the projection onto the `0`-face. -/
+/-- *The faces of a hypercube form a short exact sequence* of total complexes
+$`0 \to \operatorname{Tot}(\operatorname{faceOne}(H, a)) \to \operatorname{Tot}(H) \to \operatorname{Tot}(\operatorname{faceZero}(H, a)) \to 0`,
+through the inclusion of the $`1`-face and the projection onto the $`0`-face. -/
 theorem isShortExactDifferential_inclFaceOne_projFaceZero :
     (inclFaceOne R C a).toAddMonoidHom.IsShortExactDifferential
       (projFaceZero R C a).toAddMonoidHom (H.faceOne a).total.toAddMonoidHom
@@ -507,9 +534,9 @@ theorem isShortExactDifferential_inclFaceOne_projFaceZero :
   comm_left y := congr($(H.inclFaceOne_comp_total a) y).symm
   comm_right x := congr($(H.projFaceZero_comp_total a) x)
 
-/-- **The long exact sequence of the faces is exact at the total complex of `H`**: a class in the
-homology of the total complex of `H` projects to zero in the homology of the `0`-face exactly
-when it comes from the homology of the `1`-face. -/
+/-- *The long exact sequence of the faces is exact at the total complex of {lean}`H`*: a class in
+the homology of the total complex of {lean}`H` projects to zero in the homology of the $`0`-face
+exactly when it comes from the homology of the $`1`-face. -/
 theorem exact_homologyMap_inclFaceOne_homologyMap_projFaceZero {R : Type*} [Ring R]
     {C : Finset ι → Type*} [∀ S, AddCommGroup (C S)] [∀ S, Module R (C S)]
     (H : ChainHypercube R C) (a : ι) :

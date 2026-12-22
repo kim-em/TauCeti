@@ -7,39 +7,46 @@ module
 
 public import TauCeti.Algebra.HopfAlgebra.Integral
 public import TauCeti.Algebra.HopfAlgebra.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basis-free Frobenius dual-basis reconstruction from integrals and cointegrals
 
-Over an arbitrary commutative semiring, normalized integrals and cointegrals on a Hopf algebra `H`
+Over an arbitrary commutative semiring, normalized integrals and cointegrals on a Hopf algebra $`H`
 satisfy explicit basis-free Frobenius dual-basis reconstruction formulas (and their partner
 formulas) without assuming finite-dimensionality, the Orzech property, or a base field.
 
 ## Main results
 
-* `TauCeti.IsRightCointegral.sum_apply_mul_smul_antipode`:
-  `∑ φ (x * t₁) • S(t₂) = x` for a right cointegral `φ` and normalized left integral `t`.
-* `TauCeti.IsLeftCointegral.sum_apply_mul_smul_antipode`:
-  `∑ φ (t₂ * x) • S(t₁) = x` for a left cointegral `φ` and normalized right integral `t`.
-* `TauCeti.IsRightCointegral.sum_apply_mul_smul_eq_antipode`:
-  `∑ φ (t₁ * x) • t₂ = S(x)` for a right cointegral `φ` and normalized right integral `t`.
-* `TauCeti.IsLeftCointegral.sum_apply_mul_smul_eq_antipode`:
-  `∑ φ (x * t₂) • t₁ = S(x)` for a left cointegral `φ` and normalized left integral `t`.
-* `TauCeti.IsRightCointegral.sum_apply_mul_smul_inverseAntipode`:
-  `∑ φ (t₁ * x) • S⁻¹(t₂) = x` when `S` is bijective.
-* `TauCeti.IsLeftCointegral.sum_apply_mul_smul_inverseAntipode`:
-  `∑ φ (x * t₂) • S⁻¹(t₁) = x` when `S` is bijective.
-* `TauCeti.IsRightCointegral.sum_apply_antipode_mul_smul`,
-  `TauCeti.IsLeftCointegral.sum_apply_mul_antipode_smul`,
-  `TauCeti.IsRightCointegral.sum_apply_mul_inverseAntipode_smul`,
-  `TauCeti.IsLeftCointegral.sum_apply_inverseAntipode_mul_smul`: dual-basis partner formulas over
-  an arbitrary commutative semiring.
+* {forward}`TauCeti.IsRightCointegral.sum_apply_mul_smul_antipode`:
+  $`\sum \varphi(x t_1) \cdot S(t_2) = x` for a right cointegral $`\varphi` and normalized left
+  integral $`t`.
+* {forward}`TauCeti.IsLeftCointegral.sum_apply_mul_smul_antipode`:
+  $`\sum \varphi(t_2 x) \cdot S(t_1) = x` for a left cointegral $`\varphi` and normalized right
+  integral $`t`.
+* {forward}`TauCeti.IsRightCointegral.sum_apply_mul_smul_eq_antipode`:
+  $`\sum \varphi(t_1 x) \cdot t_2 = S(x)` for a right cointegral $`\varphi` and normalized right
+  integral $`t`.
+* {forward}`TauCeti.IsLeftCointegral.sum_apply_mul_smul_eq_antipode`:
+  $`\sum \varphi(x t_2) \cdot t_1 = S(x)` for a left cointegral $`\varphi` and normalized left
+  integral $`t`.
+* {forward}`TauCeti.IsRightCointegral.sum_apply_mul_smul_inverseAntipode`:
+  $`\sum \varphi(t_1 x) \cdot S^{-1}(t_2) = x` when $`S` is bijective.
+* {forward}`TauCeti.IsLeftCointegral.sum_apply_mul_smul_inverseAntipode`:
+  $`\sum \varphi(x t_2) \cdot S^{-1}(t_1) = x` when $`S` is bijective.
+* {forward}`TauCeti.IsRightCointegral.sum_apply_antipode_mul_smul`,
+  {forward}`TauCeti.IsLeftCointegral.sum_apply_mul_antipode_smul`,
+  {forward}`TauCeti.IsRightCointegral.sum_apply_mul_inverseAntipode_smul`,
+  {forward}`TauCeti.IsLeftCointegral.sum_apply_inverseAntipode_mul_smul`: dual-basis partner
+  formulas over an arbitrary commutative semiring.
 
 ## References
 
-* R. G. Larson and M. E. Sweedler, *An associative orthogonal bilinear form for Hopf algebras*,
+* R. G. Larson and M. E. Sweedler, _An associative orthogonal bilinear form for Hopf algebras_,
   Amer. J. Math. 91 (1969), 75–94.
-* S. Montgomery, *Hopf Algebras and Their Actions on Rings*, AMS, 1993, Chapter 2.
+* S. Montgomery, _Hopf Algebras and Their Actions on Rings_, AMS, 1993, Chapter 2.
 * D. Fischman, S. Montgomery, and H.-J. Schneider, *Frobenius extensions of subalgebras of Hopf
   algebras*, Trans. Amer. Math. Soc. 349 (1997), 4857–4895, Lemma 1.5.
 -/
@@ -67,7 +74,7 @@ private theorem apply_mul_of_mem_rightIntegral {φ : Module.Dual R H} {t : H}
   simp [(mem_rightIntegral_iff.mp ht) y, htφ]
 
 /-- Reconstruction from a right cointegral and a normalized left integral:
-`∑ φ (x * t₁) • S(t₂) = x`. -/
+$`\sum \varphi(x t_1) \cdot S(t_2) = x`. -/
 theorem IsRightCointegral.sum_apply_mul_smul_antipode {φ : Module.Dual R H}
     (hφ : IsRightCointegral φ) {t : H} (ht : t ∈ leftIntegral R H) (htφ : φ t = 1)
     {ι : Type*} (r : Coalgebra.Repr R t ι) (x : H) :
@@ -78,7 +85,7 @@ theorem IsRightCointegral.sum_apply_mul_smul_antipode {φ : Module.Dual R H}
   simpa only [apply_mul_of_mem_leftIntegral ht htφ] using Coalgebra.sum_counit_smul (ℛ R x)
 
 /-- Reconstruction from a left cointegral and a normalized right integral:
-`∑ φ (t₂ * x) • S(t₁) = x`. -/
+$`\sum \varphi(t_2 x) \cdot S(t_1) = x`. -/
 theorem IsLeftCointegral.sum_apply_mul_smul_antipode {φ : Module.Dual R H}
     (hφ : IsLeftCointegral φ) {t : H} (ht : t ∈ rightIntegral R H) (htφ : φ t = 1)
     {ι : Type*} (r : Coalgebra.Repr R t ι) (x : H) :
@@ -89,7 +96,7 @@ theorem IsLeftCointegral.sum_apply_mul_smul_antipode {φ : Module.Dual R H}
   simpa only [apply_mul_of_mem_rightIntegral ht htφ] using Coalgebra.sum_smul_counit (ℛ R x)
 
 /-- Applying strong right invariance to a normalized right integral yields the antipode:
-`∑ φ (t₁ * x) • t₂ = S(x)`. -/
+$`\sum \varphi(t_1 x) \cdot t_2 = S(x)`. -/
 theorem IsRightCointegral.sum_apply_mul_smul_eq_antipode {φ : Module.Dual R H}
     (hφ : IsRightCointegral φ) {t : H} (ht : t ∈ rightIntegral R H) (htφ : φ t = 1)
     {ι : Type*} (r : Coalgebra.Repr R t ι) (x : H) :
@@ -101,7 +108,7 @@ theorem IsRightCointegral.sum_apply_mul_smul_eq_antipode {φ : Module.Dual R H}
     congrArg (HopfAlgebra.antipode R) (Coalgebra.sum_counit_smul (ℛ R x))
 
 /-- Applying strong left invariance to a normalized left integral yields the antipode:
-`∑ φ (x * t₂) • t₁ = S(x)`. -/
+$`\sum \varphi(x t_2) \cdot t_1 = S(x)`. -/
 theorem IsLeftCointegral.sum_apply_mul_smul_eq_antipode {φ : Module.Dual R H}
     (hφ : IsLeftCointegral φ) {t : H} (ht : t ∈ leftIntegral R H) (htφ : φ t = 1)
     {ι : Type*} (r : Coalgebra.Repr R t ι) (x : H) :
@@ -113,7 +120,7 @@ theorem IsLeftCointegral.sum_apply_mul_smul_eq_antipode {φ : Module.Dual R H}
     congrArg (HopfAlgebra.antipode R) (Coalgebra.sum_smul_counit (ℛ R x))
 
 /-- Reconstruction from a right cointegral and a normalized right integral using the inverse
-antipode: `∑ φ (t₁ * x) • S⁻¹(t₂) = x`. -/
+antipode: $`\sum \varphi(t_1 x) \cdot S^{-1}(t_2) = x`. -/
 theorem IsRightCointegral.sum_apply_mul_smul_inverseAntipode {φ : Module.Dual R H}
     (hφ : IsRightCointegral φ) {t : H} (ht : t ∈ rightIntegral R H) (htφ : φ t = 1)
     (hS : Function.Bijective (HopfAlgebra.antipode R : H →ₗ[R] H))
@@ -124,7 +131,7 @@ theorem IsRightCointegral.sum_apply_mul_smul_inverseAntipode {φ : Module.Dual R
   simpa only [map_sum, map_smul, TauCeti.HopfAlgebra.inverseAntipode_antipode] using h
 
 /-- Reconstruction from a left cointegral and a normalized left integral using the inverse
-antipode: `∑ φ (x * t₂) • S⁻¹(t₁) = x`. -/
+antipode: $`\sum \varphi(x t_2) \cdot S^{-1}(t_1) = x`. -/
 theorem IsLeftCointegral.sum_apply_mul_smul_inverseAntipode {φ : Module.Dual R H}
     (hφ : IsLeftCointegral φ) {t : H} (ht : t ∈ leftIntegral R H) (htφ : φ t = 1)
     (hS : Function.Bijective (HopfAlgebra.antipode R : H →ₗ[R] H))
@@ -161,8 +168,8 @@ private theorem IsRightCointegral.sum_apply_antipode_mul_smul_eq {φ : Module.Du
     simp [map_sum]
   rw [← hR, ← rTensor_mulLeft_lTensor_antipode_comul_of_mem_leftIntegral ht y, hL]
 
-/-- For a right cointegral `φ` and a left integral `t` such that `φ t` is a unit,
-`φ (S t) = φ t`. -/
+/-- For a right cointegral {lean}`φ` and a left integral {lean}`t` such that {lean}`φ t` is a unit,
+$`\varphi(S(t)) = \varphi(t)`. -/
 theorem IsRightCointegral.map_antipode_of_mem_leftIntegral_of_isUnit {φ : Module.Dual R H}
     (hφ : IsRightCointegral φ) {t : H} (ht : t ∈ leftIntegral R H) (hu : IsUnit (φ t)) :
     φ (HopfAlgebra.antipode R t) = φ t := by
@@ -181,8 +188,10 @@ theorem IsRightCointegral.map_antipode_of_mem_leftIntegral_of_isUnit {φ : Modul
   simp only [map_smul, smul_eq_mul] at hφ_eq
   exact hu.mul_right_cancel hφ_eq.symm
 
-/-- Dual-basis partner of `IsRightCointegral.sum_apply_mul_smul_antipode`: for a right cointegral
-`φ` and a left integral `t` with `φ t = 1`, `∑ φ (S(t₂) * x) • t₁ = x`. -/
+/-- Dual-basis partner of {name}`IsRightCointegral.sum_apply_mul_smul_antipode`: for a right
+cointegral {lean}`φ` and a left integral {lean}`t` with {lean}`φ t = 1`,
+$`\sum \varphi(S(t_2) x) \cdot t_1 = x`.
+-/
 theorem IsRightCointegral.sum_apply_antipode_mul_smul {φ : Module.Dual R H}
     (hφ : IsRightCointegral φ) {t : H} (ht : t ∈ leftIntegral R H) (htφ : φ t = 1)
     {ι : Type*} (r : Coalgebra.Repr R t ι) (x : H) :
@@ -191,8 +200,9 @@ theorem IsRightCointegral.sum_apply_antipode_mul_smul {φ : Module.Dual R H}
     (hφ.map_antipode_of_mem_leftIntegral_of_isUnit ht (htφ ▸ isUnit_one)).trans htφ
   simpa [hSt] using hφ.sum_apply_antipode_mul_smul_eq ht r x
 
-/-- Dual-basis partner of `IsLeftCointegral.sum_apply_mul_smul_antipode`: for a left cointegral
-`φ` and a right integral `t` with `φ t = 1`, `∑ φ (x * S(t₁)) • t₂ = x`. -/
+/-- Dual-basis partner of {name}`IsLeftCointegral.sum_apply_mul_smul_antipode`: for a left
+cointegral {lean}`φ` and a right integral {lean}`t` with {lean}`φ t = 1`,
+$`\sum \varphi(x S(t_1)) \cdot t_2 = x`. -/
 theorem IsLeftCointegral.sum_apply_mul_antipode_smul {φ : Module.Dual R H}
     (hφ : IsLeftCointegral φ) {t : H} (ht : t ∈ rightIntegral R H) (htφ : φ t = 1)
     {ι : Type*} (r : Coalgebra.Repr R t ι) (x : H) :
@@ -205,8 +215,9 @@ theorem IsLeftCointegral.sum_apply_mul_antipode_smul {φ : Module.Dual R H}
   have hres := congrArg f (hφ'.sum_apply_antipode_mul_smul ht' htφ' r.coop.op (f.symm x))
   simpa [f, φ', map_sum, map_smul, ← MulOpposite.op_mul, ← Coop.mk_mul] using hres
 
-/-- Dual-basis partner of `IsRightCointegral.sum_apply_mul_smul_inverseAntipode`: for a right
-cointegral `φ` and a right integral `t` with `φ t = 1`, `∑ φ (x * S⁻¹(t₂)) • t₁ = x`. -/
+/-- Dual-basis partner of {name}`IsRightCointegral.sum_apply_mul_smul_inverseAntipode`: for a right
+cointegral {lean}`φ` and a right integral {lean}`t` with {lean}`φ t = 1`,
+$`\sum \varphi(x S^{-1}(t_2)) \cdot t_1 = x`. -/
 theorem IsRightCointegral.sum_apply_mul_inverseAntipode_smul {φ : Module.Dual R H}
     (hφ : IsRightCointegral φ) {t : H} (ht : t ∈ rightIntegral R H) (htφ : φ t = 1)
     (hS : Function.Bijective (HopfAlgebra.antipode R : H →ₗ[R] H))
@@ -222,8 +233,9 @@ theorem IsRightCointegral.sum_apply_mul_inverseAntipode_smul {φ : Module.Dual R
   simpa [φ', map_sum, map_smul, ← MulOpposite.op_mul,
     MulOpposite.antipode_op_hopfAlgebra hS] using hres
 
-/-- Dual-basis partner of `IsLeftCointegral.sum_apply_mul_smul_inverseAntipode`: for a left
-cointegral `φ` and a left integral `t` with `φ t = 1`, `∑ φ (S⁻¹(t₁) * x) • t₂ = x`. -/
+/-- Dual-basis partner of {name}`IsLeftCointegral.sum_apply_mul_smul_inverseAntipode`: for a left
+cointegral {lean}`φ` and a left integral {lean}`t` with {lean}`φ t = 1`,
+$`\sum \varphi(S^{-1}(t_1) x) \cdot t_2 = x`. -/
 theorem IsLeftCointegral.sum_apply_inverseAntipode_mul_smul {φ : Module.Dual R H}
     (hφ : IsLeftCointegral φ) {t : H} (ht : t ∈ leftIntegral R H) (htφ : φ t = 1)
     (hS : Function.Bijective (HopfAlgebra.antipode R : H →ₗ[R] H))

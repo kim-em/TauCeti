@@ -12,15 +12,18 @@ public import Mathlib.RingTheory.Noetherian.Defs
 
 import TauCeti.Algebra.Category.FGModuleCat.Basic
 import TauCeti.Algebra.Homology.SpectralSequence.SerreClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectral sequences of modules
 
-This file records lightweight persistence results for spectral sequences in `ModuleCat R`,
+This file records lightweight persistence results for spectral sequences in {name}`ModuleCat` $`R`,
 independent of Euler characteristics.
 
-* `CategoryTheory.SpectralSequence.finite_page_X_of_le`: over a Noetherian ring `R`, finite
-  generation of an object on page `r` persists to every later page `r' ≥ r`.
+* {forward}`CategoryTheory.SpectralSequence.finite_page_X_of_le`: over a Noetherian ring $`R`,
+  finite generation of an object on page $`r` persists to every later page $`r' \ge r`.
 -/
 
 public section
@@ -32,8 +35,8 @@ universe v u
 variable {R : Type u} [Ring R] [IsNoetherianRing R] {κ : Type*} {c : ℤ → ComplexShape κ}
   {r₀ : ℤ}
 
-/-- Over a Noetherian ring, finite generation of an object on page `r` persists to every later
-page `r' ≥ r`. -/
+/-- Over a Noetherian ring, finite generation of an object on page {lean}`r` persists to every later
+page $`r' \ge r`. -/
 lemma finite_page_X_of_le (E : SpectralSequence (ModuleCat.{v} R) c r₀)
     {r : ℤ} (hr : r₀ ≤ r) {pq : κ} (h : Module.Finite R ((E.page r hr).X pq))
     (r' : ℤ) (hrr' : r ≤ r') :

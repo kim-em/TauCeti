@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Algebra.Frobenius.Symmetric
 public import TauCeti.Algebra.HopfAlgebra.Antipode
 public import TauCeti.Algebra.HopfAlgebra.Integral.Modular
 
+set_option doc.verso true
+
 /-!
 # Symmetric finite-dimensional Hopf algebras
 

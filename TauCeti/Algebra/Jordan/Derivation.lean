@@ -7,42 +7,46 @@ module
 
 public import TauCeti.Algebra.Jordan.Basic
 public import TauCeti.Algebra.Lie.Derivation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inner derivations of a commutative Jordan algebra
 
-In a commutative Jordan algebra `A` over a ring in which `2` is invertible, the commutator
-`⁅L_a, L_b⁆ = L_a L_b - L_b L_a` of two multiplication operators is a derivation. These are the
-**inner derivations** of `A`. For the split Albert algebra they supply the derivations that
-`TauCeti/Algebra/AlbertAlgebra/Derivation/Finrank.lean` uses to show that its derivation algebra has
-dimension `52`.
+In a commutative Jordan algebra $`A` over a ring in which $`2` is invertible, the commutator
+$`[L_a, L_b] = L_a L_b - L_b L_a` of two multiplication operators is a derivation. These are the
+*inner derivations* of $`A`. For the split Albert algebra they supply the derivations that
+{module -checked}`TauCeti.Algebra.AlbertAlgebra.Derivation.Finrank` uses to show that its derivation
+algebra has dimension $`52`.
 
 ## Main definitions
 
-* `TauCeti.jordanInnerDerivation R a b`: the inner derivation `⁅L_a, L_b⁆`, bundled as an element
-  of `TauCeti.derivationLieAlgebra R A`.
+* {forward}`TauCeti.jordanInnerDerivation` applied to $`R`, $`a` and $`b`: the inner derivation
+  $`[L_a, L_b]`, bundled as an element of
+  {name}`TauCeti.derivationLieAlgebra` applied to $`R` and $`A`.
 
 ## Main results
 
-* `TauCeti.lie_mulLeft_mulLeft_mem_derivationLieAlgebra`: `⁅L_a, L_b⁆` is a derivation.
+* {forward}`TauCeti.lie_mulLeft_mulLeft_mem_derivationLieAlgebra`: $`[L_a, L_b]` is a derivation.
 
 ## The argument
 
-Mathlib's fully linearized Jordan identity `two_nsmul_lie_lmul_lmul_add_add_eq_zero` says that
-`⁅L_a, L_{bc}⁆ + ⁅L_b, L_{ca}⁆ + ⁅L_c, L_{ab}⁆` is killed by `2`, so vanishes once `2` is
+Mathlib's fully linearized Jordan identity {name}`two_nsmul_lie_lmul_lmul_add_add_eq_zero` says that
+$`[L_a, L_{bc}] + [L_b, L_{ca}] + [L_c, L_{ab}]` is killed by $`2`, so vanishes once $`2` is
 invertible. Evaluated at a fourth element and read as an identity of operators in a different
 variable it becomes
 
-`L_{(bc)d} = L_{bc} L_d + L_{bd} L_c + L_{cd} L_b - L_b L_d L_c - L_c L_d L_b`,
+$`L_{(bc)d} = L_{bc} L_d + L_{bd} L_c + L_{cd} L_b - L_b L_d L_c - L_c L_d L_b`,
 
-and the difference of two instances of this is `⁅⁅L_a, L_b⁆, L_c⁆ = L_{a(bc) - b(ac)}`. That is the
-Leibniz rule for `⁅L_a, L_b⁆` applied to a product `c x`.
+and the difference of two instances of this is $`[[L_a, L_b], L_c] = L_{a(bc) - b(ac)}`. That is the
+Leibniz rule for $`[L_a, L_b]` applied to a product $`c x`.
 
 ## References
 
-* N. Jacobson, *Structure and Representations of Jordan Algebras*, AMS Colloquium Publications 39
+* N. Jacobson, _Structure and Representations of Jordan Algebras_, AMS Colloquium Publications 39
   (1968), Chapter I.
-* R. D. Schafer, *An Introduction to Nonassociative Algebras*, Academic Press (1966), Chapter IV.
+* R. D. Schafer, _An Introduction to Nonassociative Algebras_, Academic Press (1966), Chapter IV.
 -/
 
 public section
@@ -53,8 +57,8 @@ variable {R A : Type*} [CommRing R] [NonUnitalNonAssocCommRing A] [Module R A]
   [SMulCommClass R A A] [IsScalarTower R A A] [IsCommJordan A] [Invertible (2 : R)]
 
 variable (R) in
-/-- **The commutator of two multiplication operators of a commutative Jordan algebra is a
-derivation**: `⁅L_a, L_b⁆ = L_a L_b - L_b L_a`, the inner derivation of `a` and `b`. -/
+/-- *The commutator of two multiplication operators of a commutative Jordan algebra is a
+derivation*: $`[L_a, L_b] = L_a L_b - L_b L_a`, the inner derivation of {lean}`a` and {lean}`b`. -/
 theorem lie_mulLeft_mulLeft_mem_derivationLieAlgebra (a b : A) :
     ⁅(LinearMap.mulLeft R a : Module.End R A), LinearMap.mulLeft R b⁆ ∈
       derivationLieAlgebra R A := by
@@ -85,8 +89,8 @@ theorem lie_mulLeft_mulLeft_mem_derivationLieAlgebra (a b : A) :
   rw [key, h₁, h₂, neg_zero, add_zero]
 
 variable (R) in
-/-- **The inner derivation** `⁅L_a, L_b⁆ = L_a L_b - L_b L_a` of two elements `a` and `b` of a
-commutative Jordan algebra, as an element of the derivation algebra. -/
+/-- *The inner derivation* $`[L_a, L_b] = L_a L_b - L_b L_a` of two elements {lean}`a` and {lean}`b`
+of a commutative Jordan algebra, as an element of the derivation algebra. -/
 def jordanInnerDerivation (a b : A) : derivationLieAlgebra R A :=
   ⟨⁅(LinearMap.mulLeft R a : Module.End R A), LinearMap.mulLeft R b⁆,
     lie_mulLeft_mulLeft_mem_derivationLieAlgebra R a b⟩

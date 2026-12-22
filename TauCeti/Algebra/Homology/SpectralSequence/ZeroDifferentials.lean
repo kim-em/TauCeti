@@ -7,21 +7,25 @@ module
 
 public import TauCeti.Algebra.Homology.HomologicalComplex.ZeroDifferential
 public import TauCeti.Algebra.Homology.SpectralSequence.LimitPage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectral sequences with zero differentials
 
-A family `X` of objects indexed by `κ` is a spectral sequence with zero differentials
-(`CategoryTheory.SpectralSequence.ofZeroDifferentials`): every page is
-`HomologicalComplex.graded`, that is `X` with zero differentials, and the homology of a page is
-identified with `X` through `HomologicalComplex.XIsoHomologyOfDEqZero`. A family of morphisms
-`X pq ⟶ Y pq` is a morphism of such spectral sequences
-(`CategoryTheory.SpectralSequence.ofZeroDifferentialsMap`, through `HomologicalComplex.gradedMap`).
-Every position stabilises from the first page
-(`CategoryTheory.SpectralSequence.stabilisesAt_ofZeroDifferentials`), so the limit page exists
-everywhere and is `X` (`CategoryTheory.SpectralSequence.limitPageIsoOfZeroDifferentials`), with the
-limit-page map of a family of morphisms being that family
-(`CategoryTheory.SpectralSequence.limitPageMap_ofZeroDifferentialsMap`).
+A family $`X` of objects indexed by $`\kappa` is a spectral sequence with zero differentials
+({forward}`CategoryTheory.SpectralSequence.ofZeroDifferentials`): every page is
+{name}`HomologicalComplex.graded`, that is $`X` with zero differentials, and the homology of a page
+is identified with $`X` through {name}`HomologicalComplex.XIsoHomologyOfDEqZero`. A family of
+morphisms $`X pq \longrightarrow Y pq` is a morphism of such spectral sequences
+({forward}`CategoryTheory.SpectralSequence.ofZeroDifferentialsMap`, through
+{name}`HomologicalComplex.gradedMap`). Every position stabilises from the first page
+({forward}`CategoryTheory.SpectralSequence.stabilisesAt_ofZeroDifferentials`), so the limit page
+exists everywhere and is $`X`
+({forward}`CategoryTheory.SpectralSequence.limitPageIsoOfZeroDifferentials`), with the limit-page
+map of a family of morphisms being that family
+({forward}`CategoryTheory.SpectralSequence.limitPageMap_ofZeroDifferentialsMap`).
 -/
 
 public section
@@ -35,9 +39,9 @@ variable {C : Type*} [Category* C] [Abelian C] {κ : Type*} {c : ℤ → Complex
 variable (c r₀) in
 -- Exposed so that its pages are `HomologicalComplex.graded (c r) X` by definition, which the
 -- statements of `ofZeroDifferentialsMap_hom` and `limitPageIsoOfZeroDifferentials` use.
-/-- The spectral sequence with every page `X` and zero differentials: every page is
-`HomologicalComplex.graded (c r) X`, and the homology of each page is identified with `X` through
-`HomologicalComplex.XIsoHomologyOfDEqZero`. -/
+/-- The spectral sequence with every page {lean}`X` and zero differentials: every page is
+{name}`HomologicalComplex.graded` of {lean}`X` for the complex shape $`c(r)`, and the homology of
+each page is identified with {lean}`X` through {name}`HomologicalComplex.XIsoHomologyOfDEqZero`. -/
 @[expose]
 noncomputable def ofZeroDifferentials (X : κ → C) : SpectralSequence C c r₀ where
   page r _ := HomologicalComplex.graded (c r) X
@@ -74,7 +78,7 @@ noncomputable def ofZeroDifferentialsMap {X Y : κ → C} (f : ∀ pq, X pq ⟶ 
 lemma ofZeroDifferentialsMap_hom {X Y : κ → C} (f : ∀ pq, X pq ⟶ Y pq) (r : ℤ) (hr : r₀ ≤ r) :
     (ofZeroDifferentialsMap c r₀ f).hom r hr = HomologicalComplex.gradedMap (c r) f := (rfl)
 
-/-- `ofZeroDifferentialsMap` sends identity morphisms to the identity. -/
+/-- {name}`ofZeroDifferentialsMap` sends identity morphisms to the identity. -/
 @[simp]
 lemma ofZeroDifferentialsMap_id (X : κ → C) :
     ofZeroDifferentialsMap c r₀ (fun pq ↦ 𝟙 (X pq)) = 𝟙 (ofZeroDifferentials c r₀ X) := by
@@ -83,7 +87,7 @@ lemma ofZeroDifferentialsMap_id (X : κ → C) :
   -- the page `r` of `ofZeroDifferentials c r₀ X` is `HomologicalComplex.graded (c r) X`
   rfl
 
-/-- `ofZeroDifferentialsMap` commutes with composition of families of morphisms. -/
+/-- {name}`ofZeroDifferentialsMap` commutes with composition of families of morphisms. -/
 @[reassoc (attr := simp)]
 lemma ofZeroDifferentialsMap_comp {X Y Z : κ → C} (f : ∀ pq, X pq ⟶ Y pq)
     (g : ∀ pq, Y pq ⟶ Z pq) :
@@ -112,7 +116,7 @@ noncomputable def limitPageIsoOfZeroDifferentials (X : κ → C) (pq : κ) :
   (ofZeroDifferentials c r₀ X).limitPageIsoPageX pq r₀ le_rfl
     (stabilisesAt_ofZeroDifferentials X pq)
 
-/-- Through `limitPageIsoOfZeroDifferentials`, the map induced on limit pages by a family of
+/-- Through {name}`limitPageIsoOfZeroDifferentials`, the map induced on limit pages by a family of
 morphisms is that family. -/
 @[simp]
 lemma limitPageMap_ofZeroDifferentialsMap {X Y : κ → C} (f : ∀ pq, X pq ⟶ Y pq) (pq : κ) :

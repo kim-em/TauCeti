@@ -9,18 +9,21 @@ public import Mathlib.Algebra.Category.Grp.Abelian
 public import Mathlib.Algebra.Homology.ShortComplex.Ab
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 public import Mathlib.CategoryTheory.Abelian.FunctorCategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cycles of complexes of functors, elementwise
 
-For a homological complex `K` in a functor category `C ⥤ D` with concrete `D`, for instance a
-complex of presheaves of abelian groups, this file records how the cycles of `K` look on the
-elements of the values `(K.X i).obj U`:
+For a homological complex $`K` in a functor category $`C \rightarrow D` with concrete $`D`, for
+instance a complex of presheaves of abelian groups, this file records how the cycles of $`K` look on
+the elements of the values $`K_i(U)`:
 
-* `HomologicalComplex.iCycles_app_toCycles_app`: the cycle `toCycles x` of an element `x` is
-  the element `d x`.
-* `HomologicalComplex.exists_iCycles_app_eq`: when `D` is the category of abelian groups, an
-  element killed by the differential comes from a cycle.
+* {forward}`HomologicalComplex.iCycles_app_toCycles_app`: the cycle $`\operatorname{toCycles}(x)` of
+  an element $`x` is the element $`d(x)`.
+* {forward}`HomologicalComplex.exists_iCycles_app_eq`: when $`D` is the category of abelian groups,
+  an element killed by the differential comes from a cycle.
 -/
 
 public section
@@ -37,7 +40,8 @@ variable {D : Type*} [Category* D] [HasZeroMorphisms D] {FD : D → D → Type*}
   [∀ X Y, FunLike (FD X Y) (CD X) (CD Y)] [ConcreteCategory D FD]
   (K : HomologicalComplex (C ⥤ D) c)
 
-/-- The cycle `toCycles x` of an element `x` of a complex of functors is the element `d x`. -/
+/-- The cycle $`\operatorname{toCycles}(x)` of an element {lean}`x` of a complex of functors is the
+element $`d(x)`. -/
 lemma iCycles_app_toCycles_app (i j : ι) [K.HasHomology j] {U : C} (x : ToType ((K.X i).obj U)) :
     (K.iCycles j).app U ((K.toCycles i j).app U x) = (K.d i j).app U x := by
   rw [← ConcreteCategory.comp_apply, ← NatTrans.comp_app, toCycles_i]

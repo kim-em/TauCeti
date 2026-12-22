@@ -7,38 +7,42 @@ module
 
 public import TauCeti.Algebra.Homology.SquareZero.AdicCompletion
 public import TauCeti.RingTheory.MvPowerSeries.LinearMap.AdicCompletion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homology of finite free polynomial complexes read over power series
 
-Let `R` be a Noetherian commutative ring, `σ` a finite set of variables, and `d` a square-zero
-endomorphism of a finite free module `ι →₀ R[X_i]`, such as the differential of a Heegaard Floer
-complex over `𝔽₂[U_i]`. Its matrix read over power series gives the square-zero endomorphism
-`d.toMvPowerSeries` of `ι → R⟦X_i⟧`, the completed complex. This file shows that the homology of
-the completed complex is the adic completion of the homology of `d` along the ideal of the
-variables (`LinearMap.toMvPowerSeriesHomologyEquiv`): completing does not change homology beyond
-completing it. The isomorphism is semilinear over the ring isomorphism between `R⟦X_i⟧` and the
-completion of `R[X_i]`, and on the class of a polynomial cycle it is the canonical map to the
-completion (`LinearMap.toMvPowerSeriesHomologyEquiv_mk_coe`).
+Let $`R` be a Noetherian commutative ring, $`\sigma` a finite set of variables, and $`d` a
+square-zero endomorphism of a finite free module $`\iota \to_0 R[X_i]`, such as the differential of
+a Heegaard Floer complex over $`\mathbb{F}_2[U_i]`. Its matrix read over power series gives the
+square-zero endomorphism {name}`LinearMap.toMvPowerSeries` of $`d` on $`\iota \to R[[X_i]]`, the
+completed complex. This file shows that the homology of the completed complex is the adic
+completion of the homology of $`d` along the ideal of the variables
+({forward}`LinearMap.toMvPowerSeriesHomologyEquiv`): completing does not change homology beyond
+completing it. The isomorphism is semilinear over the ring isomorphism between $`R[[X_i]]` and the
+completion of $`R[X_i]`, and on the class of a polynomial cycle it is the canonical map to the
+completion ({forward}`LinearMap.toMvPowerSeriesHomologyEquiv_mk_coe`).
 
 The completed complex is the adic completion of the polynomial one
-(`MvPolynomial.adicCompletionFinsuppEquiv_map`), and adic completion is exact on finite modules
-over a Noetherian ring (`LinearMap.homologyAdicCompletionEquiv`). Finite generation is essential:
-the comparison is not asserted for complexes with infinitely many generators.
+({name}`MvPolynomial.adicCompletionFinsuppEquiv_map`), and adic completion is exact on finite
+modules over a Noetherian ring ({name}`LinearMap.homologyAdicCompletionEquiv`). Finite generation is
+essential: the comparison is not asserted for complexes with infinitely many generators.
 
 ## Main definitions
 
-* `LinearMap.toMvPowerSeriesHomologyEquiv`: the homology of `d.toMvPowerSeries` is the adic
-  completion of the homology of `d`.
+* {forward}`LinearMap.toMvPowerSeriesHomologyEquiv`: the homology of
+  {name}`LinearMap.toMvPowerSeries` of $`d` is the adic completion of the homology of $`d`.
 
 ## Main results
 
-* `LinearMap.toMvPowerSeriesHomologyEquiv_mk_coe`: on the class of a polynomial cycle it is
+* {forward}`LinearMap.toMvPowerSeriesHomologyEquiv_mk_coe`: on the class of a polynomial cycle it is
   the canonical map to the completion.
 
 ## References
 
-* M. F. Atiyah and I. G. Macdonald, *Introduction to commutative algebra*, Addison-Wesley, 1969,
+* M. F. Atiyah and I. G. Macdonald, _Introduction to commutative algebra_, Addison-Wesley, 1969,
   Proposition 10.12 (exactness of completion on finite modules over a Noetherian ring).
 -/
 
@@ -53,11 +57,11 @@ variable {σ R : Type*} [Finite σ] [CommRing R] [IsNoetherianRing R] {ι : Type
 
 attribute [local instance] RingHomInvPair.of_ringEquiv RingHomInvPair.of_ringEquiv_symm
 
-/-- **The homology of the completed complex is the completed homology.** For a square-zero
-endomorphism `d` of a finite free module over `R[X_i]`, with `R` Noetherian and finitely many
-variables, the homology of `d.toMvPowerSeries` over `R⟦X_i⟧` is the adic completion of the homology
-of `d` along the ideal of the variables, semilinearly over the isomorphism
-`MvPowerSeries.toAdicCompletionAlgEquiv`. -/
+/-- *The homology of the completed complex is the completed homology.* For a square-zero
+endomorphism {lean}`d` of a finite free module over $`R[X_i]`, with {lean}`R` Noetherian and
+finitely many variables, the homology of {lean}`d.toMvPowerSeries` over $`R[[X_i]]` is the adic
+completion of the homology of {lean}`d` along the ideal of the variables, semilinearly over the
+isomorphism {name}`MvPowerSeries.toAdicCompletionAlgEquiv`. -/
 noncomputable def toMvPowerSeriesHomologyEquiv (hd : d ∘ₗ d = 0) :
     d.toMvPowerSeries.homology (toMvPowerSeries_comp_self_eq_zero hd) ≃ₛₗ[
       ((toAdicCompletionAlgEquiv σ R).symm.toRingEquiv.symm :
@@ -68,9 +72,9 @@ noncomputable def toMvPowerSeriesHomologyEquiv (hd : d ∘ₗ d = 0) :
       (adicCompletionFinsuppEquiv_symm_comp_toMvPowerSeries d)).trans
     (homologyAdicCompletionEquiv (idealOfVars σ R) hd)
 
-/-- On the class of a polynomial cycle `z`, read as a function to power series, the isomorphism
-`LinearMap.toMvPowerSeriesHomologyEquiv` is the canonical map to the completion of the class of
-`z`. -/
+/-- On the class of a polynomial cycle {lean}`z`, read as a function to power series, the
+isomorphism {name}`LinearMap.toMvPowerSeriesHomologyEquiv` is the canonical map to the completion of
+the class of {lean}`z`. -/
 @[simp]
 theorem toMvPowerSeriesHomologyEquiv_mk_coe (hd : d ∘ₗ d = 0) {z : ι →₀ MvPolynomial σ R}
     (hz : (fun x => (z x : MvPowerSeries σ R)) ∈ ker d.toMvPowerSeries) :

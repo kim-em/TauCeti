@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Homology.GorensteinProjective.CompleteResolution
 public import TauCeti.Algebra.Homology.TotallyAcyclic.Stable.Cycles
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stable category of Gorenstein-projective modules as a homotopy category
@@ -17,28 +20,28 @@ modules is an equivalence, in every degree. It is faithful because a map of tota
 complexes inducing a stably zero map on cycles is null-homotopic, and full because every map of
 cycles lifts to a map of complexes; both are the comparison theorem for complete resolutions in the
 Frobenius category of Gorenstein-projective modules. Other degrees reduce to degree zero through
-the shift of totally acyclic complexes (`TauCeti.TotallyAcyclicComplex.shiftCyclesIso`). The
+the shift of totally acyclic complexes ({name}`TauCeti.TotallyAcyclicComplex.shiftCyclesIso`). The
 inverse sends a module to a complete resolution of it.
 
 No noetherian hypothesis is needed. The triangulated structure of this homotopy category and the
 triangle equivalence are not treated here; for a general Frobenius exact category they are
-`TauCeti.ExactStructure.IsFrobenius.stableToCompleteResolutionHomotopyCategory_isTriangulated`.
+{name (scope := "TauCeti.CategoryTheory.Exact.Resolution.Complete.Triangulated")}`TauCeti.ExactStructure.IsFrobenius.stableToCompleteResolutionHomotopyCategory_isTriangulated`.
 
 ## Main definitions
 
-* `TauCeti.TotallyAcyclicComplex.stableCyclesEquivalence`: the equivalence given by the stable
-  cycles in degree zero.
+* {forward}`TauCeti.TotallyAcyclicComplex.stableCyclesEquivalence`: the equivalence given by the
+  stable cycles in degree zero.
 
 ## Main results
 
-* `TauCeti.TotallyAcyclicComplex.ker_stableCycles_le_homotopyIdeal`: a map whose stable cycle map
-  in some degree vanishes is null-homotopic.
-* `TauCeti.TotallyAcyclicComplex.stableCyclesFunctor` is full, faithful and an equivalence in
+* {forward}`TauCeti.TotallyAcyclicComplex.ker_stableCycles_le_homotopyIdeal`: a map whose stable
+  cycle map in some degree vanishes is null-homotopic.
+* {name}`TauCeti.TotallyAcyclicComplex.stableCyclesFunctor` is full, faithful and an equivalence in
   every degree.
 
 ## References
 
-* Ragnar-Olaf Buchweitz, *Maximal Cohen–Macaulay Modules and Tate Cohomology*, Section 4.
+* Ragnar-Olaf Buchweitz, _Maximal Cohen–Macaulay Modules and Tate Cohomology_, Section 4.
 -/
 
 public section
@@ -96,8 +99,8 @@ theorem cyclesFunctor_map_lift {P Q : TotallyAcyclicComplex.{v} A}
   ext : 1
   exact CochainComplex.IsTotallyAcyclic.cyclesMap_lift _ _ _
 
-/-- Every stable map of cycles in degree `n` comes from a chain map: lift it on the shift by `n`,
-where it becomes a map of cycles in degree zero, and shift back. -/
+/-- Every stable map of cycles in degree {lean}`n` comes from a chain map: lift it on the shift by
+{lean}`n`, where it becomes a map of cycles in degree zero, and shift back. -/
 instance (n : ℤ) : (stableCyclesFunctor.{v} A n).Full where
   map_surjective {P Q} g := by
     obtain ⟨g₀, rfl⟩ :=
@@ -116,13 +119,13 @@ instance (n : ℤ) : (stableCyclesFunctor.{v} A n).Full where
     simp [g₁]
 
 /-- Stable cycles in any degree are an equivalence; essential surjectivity is
-`TauCeti.TotallyAcyclicComplex.cyclesFunctor_essSurj`. -/
+{name}`TauCeti.TotallyAcyclicComplex.cyclesFunctor_essSurj`. -/
 instance (n : ℤ) : (stableCyclesFunctor.{v} A n).IsEquivalence where
 
-/-- **The stable category of finitely generated Gorenstein-projective modules is equivalent to
-the homotopy category of totally acyclic complexes of finitely generated projective modules**, by
+/-- *The stable category of finitely generated Gorenstein-projective modules is equivalent to
+the homotopy category of totally acyclic complexes of finitely generated projective modules*, by
 cycles in degree zero. The inverse sends a module to a complete resolution of it, chosen through
-`TauCeti.TotallyAcyclicComplex.cyclesFunctor_essSurj`. -/
+{name}`TauCeti.TotallyAcyclicComplex.cyclesFunctor_essSurj`. -/
 abbrev stableCyclesEquivalence : HomotopyCategory.{v} A ≌
     (GorensteinProjectiveModuleCat.exactStructure.{v} A).ProjectiveStableCategory :=
   (stableCyclesFunctor.{v} A 0).asEquivalence

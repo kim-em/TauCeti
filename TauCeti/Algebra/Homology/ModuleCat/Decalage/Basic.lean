@@ -10,67 +10,78 @@ public import Mathlib.Algebra.Module.Torsion.Basic
 public import TauCeti.Algebra.Homology.CochainComplex.NormalizedDecalage.Basic
 public import TauCeti.Algebra.Homology.ModuleCat.Basic
 public import TauCeti.Algebra.Regular.NatCast
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The principal décalage of a cochain complex of modules
 
-Let `R` be a commutative ring, `f ∈ R`, and `C` a `ℤ`-graded cochain complex of `R`-modules. The
-*divisibility submodule* `E_f(C)ⁿ ⊆ Cⁿ` consists of the `x` whose differential is divisible by `f`,
-that is `f • y = d x` for some `y`. When multiplication by `f` is injective on every term of `C`,
-the element `y` is unique, it is again in `E_f(C)ⁿ⁺¹`, and `x ↦ y` is an `R`-linear map `δ`,
-the *divided differential*, with `δ ∘ δ = 0`. The resulting complex `E_f(C)` is the *principal
-décalage* of `C`. Multiplication by `fⁿ` in degree `n` identifies it with the subcomplex
-`η_f C ⊆ C[1/f]`, `(η_f C)ⁿ = {x ∈ fⁿ Cⁿ | d x ∈ fⁿ⁺¹ Cⁿ⁺¹}`; the comparison in all integer
-degrees is constructed in `TauCeti.Algebra.Homology.ModuleCat.Decalage.Localization`.
+Let $`R` be a commutative ring, $`f \in R`, and $`C` a $`\mathbb{Z}`-graded cochain complex of
+$`R`-modules. The _divisibility submodule_ $`E_f(C)^n \subseteq C^n` consists of the $`x` whose
+differential is divisible by $`f`, that is $`f \cdot y = d x` for some $`y`. When multiplication by
+$`f` is injective on every term of $`C`, the element $`y` is unique, it is again in $`E_f(C)^{n+1}`,
+and $`x \mapsto y` is an $`R`-linear map $`\delta`, the _divided differential_, with
+$`\delta \circ \delta = 0`. The resulting complex $`E_f(C)` is the *principal décalage* of $`C`.
+Multiplication by $`f^n` in degree $`n` identifies it with the subcomplex
+$`\eta_f C \subseteq C[1/f]`, $`(\eta_f C)^n = \{x \in f^n C^n \mid d x \in f^{n+1} C^{n+1}\}`; the
+comparison in all integer degrees is constructed in
+{module -checked}`TauCeti.Algebra.Homology.ModuleCat.Decalage.Localization`.
 
-A cocycle of `E_f(C)` is the same as a cocycle of `C`, and a cocycle `z` is a coboundary of
-`E_f(C)` exactly when `f • z` is a coboundary of `C`. So sending the class of a cocycle of `C` to
-its class in `E_f(C)` is a surjection `Hⁿ(C) ⟶ Hⁿ(E_f(C))` with kernel the `f`-torsion
-`Hⁿ(C)[f]`, natural in `C`: décalage removes exactly the `f`-torsion of the cohomology, and it
-preserves quasi-isomorphisms between complexes with `f`-torsion-free terms. This is the input
-for deriving `E_f` and for the décalage functors `Lη_f` of integral `p`-adic Hodge theory, such as
-`Lη_μ` over `A_inf`. When the differential of `C` is `f` times that of a complex `D` with the
-same terms, décalage divides the differential by `f`: `E_f(C) ≅ D`. For `f = p` a natural number,
-the underlying complex of abelian groups of `E_p(C)` is the normalized décalage
-`CochainComplex.normalizedDecalage` of the underlying complex of abelian groups of `C`
-(`CochainComplex.forget₂PrincipalDecalageIso`).
+A cocycle of $`E_f(C)` is the same as a cocycle of $`C`, and a cocycle $`z` is a coboundary of
+$`E_f(C)` exactly when $`f \cdot z` is a coboundary of $`C`. So sending the class of a cocycle of
+$`C` to its class in $`E_f(C)` is a surjection $`H^n(C) \longrightarrow H^n(E_f(C))` with kernel the
+$`f`-torsion $`H^n(C)[f]`, natural in $`C`: décalage removes exactly the $`f`-torsion of the
+cohomology, and it preserves quasi-isomorphisms between complexes with $`f`-torsion-free terms. This
+is the input for deriving $`E_f` and for the décalage functors $`L\eta_f` of integral $`p`-adic
+Hodge theory, such as $`L\eta_\mu` over $`A_{\inf}`. When the differential of $`C` is $`f` times
+that of a complex $`D` with the same terms, décalage divides the differential by $`f`:
+$`E_f(C) \cong D`. For $`f = p` a natural number, the underlying complex of abelian groups of
+$`E_p(C)` is the normalized décalage {name}`CochainComplex.normalizedDecalage` of the underlying
+complex of abelian groups of $`C` ({forward}`CochainComplex.forget₂PrincipalDecalageIso`).
 
 ## Main definitions
 
-* `CochainComplex.decalageSubmodule C f n`: the elements of `Cⁿ` whose differential is divisible
-  by `f`.
-* `CochainComplex.principalDecalageD`: the divided differential `δ`, with `f • δ x = d x`.
-* `CochainComplex.principalDecalage C f hC`: the complex `E_f(C)`.
-* `CochainComplex.principalDecalageMap`: the cochain map `E_f(C) ⟶ E_f(D)` restricting a cochain
-  map `C ⟶ D`.
-* `CochainComplex.principalDecalageCyclesIso`: the cocycles of `E_f(C)` are those of `C`.
-* `CochainComplex.homologyToPrincipalDecalage`: the map `Hⁿ(C) ⟶ Hⁿ(E_f(C))`.
-* `CochainComplex.homologyPrincipalDecalageEquiv`: `Hⁿ(C) ⧸ Hⁿ(C)[f] ≃ₗ[R] Hⁿ(E_f(C))`.
-* `CochainComplex.principalDecalageIsoOfCompEqSMul`: if, under termwise isomorphisms, the
-  differential of `C` is `f` times that of `D`, then `E_f(C) ≅ D`.
-* `CochainComplex.forget₂PrincipalDecalageIso`: for `f = p` a natural number, `E_p(C)` and the
-  normalized décalage have the same underlying complex of abelian groups.
+* {forward}`CochainComplex.decalageSubmodule` applied to $`C`, $`f` and $`n`: the elements of $`C^n`
+  whose differential is divisible by $`f`.
+* {forward}`CochainComplex.principalDecalageD`: the divided differential $`\delta`, with
+  $`f \cdot \delta x = d x`.
+* {forward}`CochainComplex.principalDecalage` applied to $`C`, $`f` and a proof that $`f` is
+  regular on each $`C^n`: the complex $`E_f(C)`.
+* {forward}`CochainComplex.principalDecalageMap`: the cochain map $`E_f(C) \longrightarrow E_f(D)`
+  restricting a cochain map $`C \longrightarrow D`.
+* {forward}`CochainComplex.principalDecalageCyclesIso`: the cocycles of $`E_f(C)` are those of $`C`.
+* {forward}`CochainComplex.homologyToPrincipalDecalage`: the map
+  $`H^n(C) \longrightarrow H^n(E_f(C))`.
+* {forward}`CochainComplex.homologyPrincipalDecalageEquiv`:
+  $`H^n(C) / H^n(C)[f] \simeq_{R} H^n(E_f(C))`.
+* {forward}`CochainComplex.principalDecalageIsoOfCompEqSMul`: if, under termwise isomorphisms, the
+  differential of $`C` is $`f` times that of $`D`, then $`E_f(C) \cong D`.
+* {forward}`CochainComplex.forget₂PrincipalDecalageIso`: for $`f = p` a natural number, $`E_p(C)`
+  and the normalized décalage have the same underlying complex of abelian groups.
 
 ## Main results
 
-* `CochainComplex.smul_principalDecalageD`, `CochainComplex.principalDecalageD_eq_iff`: `δ x` is
-  the unique `y` with `f • y = d x`.
-* `CochainComplex.coe_principalDecalageD_mk_smul`: `δ (f • w) = d w`.
-* `CochainComplex.principalDecalageD_eq_zero_iff`: the cocycles of `E_f(C)` are those of `C`.
-* `CochainComplex.exists_principalDecalage_d_eq_iff`: an element `z` is a coboundary of `E_f(C)`
-  exactly when `f • z` is a coboundary of `C`.
-* `CochainComplex.homologyToPrincipalDecalage_surjective`,
-  `CochainComplex.ker_homologyToPrincipalDecalage`: `Hⁿ(C) ⟶ Hⁿ(E_f(C))` is surjective with
-  kernel `Hⁿ(C)[f]`.
-* `CochainComplex.exactAt_principalDecalage_iff`: `E_f(C)` is exact in degree `n` exactly when
-  `f` annihilates `Hⁿ(C)`.
-* `CochainComplex.homologyMap_comp_homologyToPrincipalDecalage`,
-  `CochainComplex.homologyPrincipalDecalageEquiv_naturality`: naturality of these maps.
-* `CochainComplex.quasiIso_principalDecalageMap`: `E_f` preserves quasi-isomorphisms.
+* {forward}`CochainComplex.smul_principalDecalageD`,
+  {forward}`CochainComplex.principalDecalageD_eq_iff`: $`\delta x` is the unique $`y` with
+  $`f \cdot y = d x`.
+* {forward}`CochainComplex.coe_principalDecalageD_mk_smul`: $`\delta (f \cdot w) = d w`.
+* {forward}`CochainComplex.principalDecalageD_eq_zero_iff`: the cocycles of $`E_f(C)` are those of
+  $`C`.
+* {forward}`CochainComplex.exists_principalDecalage_d_eq_iff`: an element $`z` is a coboundary of
+  $`E_f(C)` exactly when $`f \cdot z` is a coboundary of $`C`.
+* {forward}`CochainComplex.homologyToPrincipalDecalage_surjective`,
+  {forward}`CochainComplex.ker_homologyToPrincipalDecalage`: $`H^n(C) \longrightarrow H^n(E_f(C))`
+  is surjective with kernel $`H^n(C)[f]`.
+* {forward}`CochainComplex.exactAt_principalDecalage_iff`: $`E_f(C)` is exact in degree $`n` exactly
+  when $`f` annihilates $`H^n(C)`.
+* {forward}`CochainComplex.homologyMap_comp_homologyToPrincipalDecalage`,
+  {forward}`CochainComplex.homologyPrincipalDecalageEquiv_naturality`: naturality of these maps.
+* {forward}`CochainComplex.quasiIso_principalDecalageMap`: $`E_f` preserves quasi-isomorphisms.
 
 ## References
 
-* B. Bhatt, M. Morrow, P. Scholze, *Integral `p`-adic Hodge theory*, Publ. Math. IHÉS 128 (2018),
+* B. Bhatt, M. Morrow, P. Scholze, _Integral $`p`-adic Hodge theory_, Publ. Math. IHÉS 128 (2018),
   arXiv:1602.03148, Definition 6.2, Remark 6.3 and Lemma 6.4.
 -/
 
@@ -88,8 +99,8 @@ section Submodule
 
 variable (C : CochainComplex (ModuleCat.{v} R) ℤ) (f : R)
 
-/-- The elements of `C.X n` whose differential is divisible by `f`: the degree-`n` term of the
-principal décalage `E_f(C)`. -/
+/-- The elements of {lean}`C.X n` whose differential is divisible by {lean}`f`: the degree-{lean}`n`
+term of the principal décalage $`E_f(C)`. -/
 def decalageSubmodule (n : ℤ) : Submodule R (C.X n) :=
   (LinearMap.range (LinearMap.lsmul R (C.X (n + 1)) f)).comap (C.d n (n + 1)).hom
 
@@ -99,23 +110,23 @@ lemma mem_decalageSubmodule_iff {n : ℤ} {x : C.X n} :
   simp [decalageSubmodule]
 
 variable {C f} in
-/-- An element whose differential is `f • y` lies in `E_f(C)`. -/
+/-- An element whose differential is $`f \cdot y` lies in $`E_f(C)`. -/
 lemma mem_decalageSubmodule_of_smul_eq {n : ℤ} {x : C.X n} {y : C.X (n + 1)}
     (h : f • y = C.d n (n + 1) x) : x ∈ C.decalageSubmodule f n :=
   (C.mem_decalageSubmodule_iff f).2 ⟨y, h⟩
 
 variable {C} in
-/-- Every cocycle lies in `E_f(C)`. -/
+/-- Every cocycle lies in $`E_f(C)`. -/
 lemma mem_decalageSubmodule_of_d_eq_zero {n : ℤ} {x : C.X n} (hx : C.d n (n + 1) x = 0) :
     x ∈ C.decalageSubmodule f n :=
   mem_decalageSubmodule_of_smul_eq (y := 0) (by rw [smul_zero, hx])
 
 variable {C} in
-/-- Every multiple of `f` lies in `E_f(C)`, since `d (f • x) = f • d x`. -/
+/-- Every multiple of {lean}`f` lies in $`E_f(C)`, since $`d (f \cdot x) = f \cdot d x`. -/
 lemma smul_mem_decalageSubmodule {n : ℤ} (x : C.X n) : f • x ∈ C.decalageSubmodule f n :=
   mem_decalageSubmodule_of_smul_eq (y := C.d n (n + 1) x) (map_smul _ f x).symm
 
-/-- For `f = 0`, `E_f(C)ⁿ` consists of the cocycles. -/
+/-- For $`f = 0`, $`E_f(C)^n` consists of the cocycles. -/
 @[simp]
 lemma decalageSubmodule_zero (n : ℤ) :
     C.decalageSubmodule 0 n = LinearMap.ker (C.d n (n + 1)).hom := by
@@ -123,13 +134,13 @@ lemma decalageSubmodule_zero (n : ℤ) :
   simp [eq_comm]
 
 variable {C f} in
-/-- If the differential out of degree `n` is `f` times a map `g`, every element of `Cⁿ` lies in
-`E_f(C)ⁿ`. -/
+/-- If the differential out of degree {lean}`n` is {lean}`f` times a map {lean}`g`, every element of
+$`C^n` lies in $`E_f(C)^n`. -/
 lemma decalageSubmodule_eq_top_of_d_eq_smul {n : ℤ} (g : C.X n ⟶ C.X (n + 1))
     (h : C.d n (n + 1) = f • g) : C.decalageSubmodule f n = ⊤ :=
   eq_top_iff.2 fun x _ ↦ mem_decalageSubmodule_of_smul_eq (y := g x) (by simp [h])
 
-/-- For a unit `f`, every element lies in `E_f(C)`. -/
+/-- For a unit {lean}`f`, every element lies in $`E_f(C)`. -/
 lemma decalageSubmodule_eq_top_of_isUnit {f : R} (hf : IsUnit f) (n : ℤ) :
     C.decalageSubmodule f n = ⊤ :=
   decalageSubmodule_eq_top_of_d_eq_smul ((↑hf.unit⁻¹ : R) • C.d n (n + 1))
@@ -145,7 +156,7 @@ variable {C : CochainComplex (ModuleCat.{v} R) ℤ} {f : R} (hC : ∀ n, IsSMulR
 
 section DividedDifferential
 
-/-- The map `x ↦ d x / f` on `E_f(C)ⁿ`, with values in `Cⁿ⁺¹`. -/
+/-- The map $`x \mapsto d x / f` on $`E_f(C)^n`, with values in $`C^{n+1}`. -/
 private noncomputable def divD (n : ℤ) : C.decalageSubmodule f n →ₗ[R] C.X (n + 1) :=
   (LinearEquiv.ofInjective (LinearMap.lsmul R (C.X (n + 1)) f) (hC (n + 1))).symm.toLinearMap ∘ₗ
     ((C.d n (n + 1)).hom ∘ₗ (C.decalageSubmodule f n).subtype).codRestrict _ fun x ↦ x.property
@@ -161,23 +172,23 @@ private lemma d_divD (n : ℤ) (x : C.decalageSubmodule f n) :
   beta_reduce
   rw [smul_zero, ← map_smul, smul_divD, HomologicalComplex.d_comp_d_apply]
 
-/-- The divided differential `δ : E_f(C)ⁿ → E_f(C)ⁿ⁺¹`, `x ↦ d x / f`. -/
+/-- The divided differential $`\delta : E_f(C)^n \to E_f(C)^{n+1}`, $`x \mapsto d x / f`. -/
 noncomputable def principalDecalageD (n : ℤ) :
     C.decalageSubmodule f n →ₗ[R] C.decalageSubmodule f (n + 1) :=
   (divD hC n).codRestrict _ fun x ↦ C.mem_decalageSubmodule_of_d_eq_zero f (d_divD hC n x)
 
-/-- The divisibility equation `f • δ x = d x`. -/
+/-- The divisibility equation $`f \cdot \delta x = d x`. -/
 lemma smul_principalDecalageD (n : ℤ) (x : C.decalageSubmodule f n) :
     f • (principalDecalageD hC n x : C.X (n + 1)) = C.d n (n + 1) x :=
   smul_divD hC n x
 
-/-- `δ x` is the unique `y` with `f • y = d x`. -/
+/-- $`\delta x` is the unique {lean}`y` with $`f \cdot y = d x`. -/
 lemma principalDecalageD_eq_iff {n : ℤ} {x : C.decalageSubmodule f n} {y : C.X (n + 1)} :
     (principalDecalageD hC n x : C.X (n + 1)) = y ↔ f • y = C.d n (n + 1) x :=
   ⟨fun h ↦ h ▸ smul_principalDecalageD hC n x,
     fun h ↦ hC (n + 1) ((smul_principalDecalageD hC n x).trans h.symm)⟩
 
-/-- The divided differential takes values in the cocycles of `C`. -/
+/-- The divided differential takes values in the cocycles of {lean}`C`. -/
 @[simp]
 lemma d_principalDecalageD (n : ℤ) (x : C.decalageSubmodule f n) :
     C.d (n + 1) (n + 1 + 1) (principalDecalageD hC n x) = 0 :=
@@ -190,27 +201,29 @@ lemma principalDecalageD_comp_principalDecalageD (n : ℤ) :
   ext x
   exact (principalDecalageD_eq_iff hC).2 (by simp)
 
-/-- An element of `E_f(C)` is killed by `δ` exactly when it is a cocycle of `C`. -/
+/-- An element of $`E_f(C)` is killed by $`\delta` exactly when it is a cocycle of {lean}`C`. -/
 @[simp]
 lemma principalDecalageD_eq_zero_iff {n : ℤ} {x : C.decalageSubmodule f n} :
     principalDecalageD hC n x = 0 ↔ C.d n (n + 1) x = 0 := by
   rw [← Submodule.coe_eq_zero, principalDecalageD_eq_iff, smul_zero, eq_comm]
 
-/-- The kernel of `δ` is the preimage of the cocycles of `C` under the inclusion `E_f(C)ⁿ ⊆ Cⁿ`. -/
+/-- The kernel of $`\delta` is the preimage of the cocycles of {lean}`C` under the inclusion
+$`E_f(C)^n \subseteq C^n`. -/
 lemma ker_principalDecalageD (n : ℤ) :
     LinearMap.ker (principalDecalageD hC n) =
       (LinearMap.ker (C.d n (n + 1)).hom).comap (C.decalageSubmodule f n).subtype := by
   ext x
   exact principalDecalageD_eq_zero_iff hC
 
-/-- For `f = 1` the divided differential is the differential of `C`. -/
+/-- For $`f = 1` the divided differential is the differential of {lean}`C`. -/
 @[simp]
 lemma coe_principalDecalageD_one (hC : ∀ n, IsSMulRegular (C.X n) (1 : R)) (n : ℤ)
     (x : C.decalageSubmodule 1 n) :
     (principalDecalageD hC n x : C.X (n + 1)) = C.d n (n + 1) x :=
   (principalDecalageD_eq_iff hC).2 (one_smul R _)
 
-/-- The divided differential sends the multiple `f • w ∈ E_f(C)ⁿ` of any `w ∈ Cⁿ` to `d w`. -/
+/-- The divided differential sends the multiple $`f \cdot w \in E_f(C)^n` of any $`w \in C^n` to
+$`d w`. -/
 @[simp]
 lemma coe_principalDecalageD_mk_smul {n : ℤ} (w : C.X n) :
     (principalDecalageD hC n ⟨f • w, smul_mem_decalageSubmodule f w⟩ : C.X (n + 1)) =
@@ -222,9 +235,9 @@ end DividedDifferential
 section Complex
 
 variable (C f) in
-/-- The principal décalage `E_f(C)` of a cochain complex of `R`-modules on whose terms
-multiplication by `f` is injective: the elements `x` with `d x` divisible by `f`, with
-differential `x ↦ d x / f`. -/
+/-- The principal décalage $`E_f(C)` of a cochain complex of {lean}`R`-modules on whose terms
+multiplication by {lean}`f` is injective: the elements $`x` with $`d x` divisible by {lean}`f`, with
+differential $`x \mapsto d x / f`. -/
 noncomputable abbrev principalDecalage : CochainComplex (ModuleCat.{v} R) ℤ :=
   CochainComplex.of (fun n ↦ ModuleCat.of R (C.decalageSubmodule f n))
     (fun n ↦ ModuleCat.ofHom (principalDecalageD hC n))
@@ -234,12 +247,12 @@ lemma principalDecalage_d_apply (n : ℤ) (x : C.decalageSubmodule f n) :
     (C.principalDecalage f hC).d n (n + 1) x = principalDecalageD hC n x := by
   simp only [principalDecalage, CochainComplex.of_d, ModuleCat.hom_ofHom]
 
-/-- The cocycles of `E_f(C)` are the elements of `E_f(C)` that are cocycles of `C`. -/
+/-- The cocycles of $`E_f(C)` are the elements of $`E_f(C)` that are cocycles of {lean}`C`. -/
 lemma principalDecalage_d_eq_zero_iff {n : ℤ} {x : C.decalageSubmodule f n} :
     (C.principalDecalage f hC).d n (n + 1) x = 0 ↔ C.d n (n + 1) x = 0 := by
   rw [principalDecalage_d_apply, principalDecalageD_eq_zero_iff]
 
-/-- The differential of `E_f(C)` multiplied by `f` is the differential of `C`. -/
+/-- The differential of $`E_f(C)` multiplied by {lean}`f` is the differential of {lean}`C`. -/
 lemma smul_principalDecalage_d (i j : ℤ) (x : C.decalageSubmodule f i) :
     f • Subtype.val ((C.principalDecalage f hC).d i j x) = C.d i j x := by
   by_cases hij : i + 1 = j
@@ -248,12 +261,12 @@ lemma smul_principalDecalage_d (i j : ℤ) (x : C.decalageSubmodule f i) :
   · rw [(C.principalDecalage f hC).shape i j hij, C.shape i j hij]
     simp
 
-/-- Multiplication by `f` is injective on every term of `E_f(C)`. -/
+/-- Multiplication by {lean}`f` is injective on every term of $`E_f(C)`. -/
 lemma isSMulRegular_principalDecalage (n : ℤ) :
     IsSMulRegular ((C.principalDecalage f hC).X n) f :=
   (hC n).of_injective (C.decalageSubmodule f n).subtype Subtype.val_injective
 
-/-- A zero term of `C` gives a zero term of `E_f(C)`. -/
+/-- A zero term of {lean}`C` gives a zero term of $`E_f(C)`. -/
 lemma isZero_principalDecalage_X {n : ℤ} (h : Limits.IsZero (C.X n)) :
     Limits.IsZero ((C.principalDecalage f hC).X n) :=
   have := ModuleCat.isZero_iff_subsingleton.1 h
@@ -265,8 +278,8 @@ lemma isZero_principalDecalage (h : Limits.IsZero C) :
   (Limits.IsZero.iff_id_eq_zero _).2 <| HomologicalComplex.hom_ext _ _ fun n ↦
     (isZero_principalDecalage_X hC ((HomologicalComplex.eval _ _ n).map_isZero h)).eq_of_src _ _
 
-/-- An element `z` of `Cʲ` is the differential of an element of `E_f(C)ⁱ` exactly when `f • z` is
-the differential of an element of `Cⁱ`. -/
+/-- An element {lean}`z` of $`C^j` is the differential of an element of $`E_f(C)^i` exactly when
+$`f \cdot z` is the differential of an element of $`C^i`. -/
 lemma exists_principalDecalage_d_eq_iff {i j : ℤ} (hij : i + 1 = j) (z : C.X j) :
     (∃ y : C.decalageSubmodule f i, Subtype.val ((C.principalDecalage f hC).d i j y) = z) ↔
       ∃ y : C.X i, C.d i j y = f • z := by
@@ -283,14 +296,14 @@ section Map
 variable {D : CochainComplex (ModuleCat.{v} R) ℤ} (hD : ∀ n, IsSMulRegular (D.X n) f)
 
 variable (f) in
-/-- A cochain map sends `E_f(C)` into `E_f(D)`. -/
+/-- A cochain map sends $`E_f(C)` into $`E_f(D)`. -/
 lemma map_mem_decalageSubmodule (φ : C ⟶ D) {n : ℤ} {x : C.X n}
     (hx : x ∈ C.decalageSubmodule f n) : φ.f n x ∈ D.decalageSubmodule f n := by
   obtain ⟨y, hy⟩ := (C.mem_decalageSubmodule_iff f).1 hx
   exact mem_decalageSubmodule_of_smul_eq (y := φ.f (n + 1) y) (by
     rw [← map_smul, hy, HomologicalComplex.Hom.comm_apply])
 
-/-- The degree-`n` component of `principalDecalageMap`. -/
+/-- The degree-{lean}`n` component of {forward}`principalDecalageMap`. -/
 private noncomputable def principalDecalageMapF (φ : C ⟶ D) (n : ℤ) :
     (C.principalDecalage f hC).X n ⟶ (D.principalDecalage f hD).X n :=
   ModuleCat.ofHom (((φ.f n).hom ∘ₗ (C.decalageSubmodule f n).subtype).codRestrict _
@@ -301,8 +314,8 @@ private lemma principalDecalageMapF_apply (φ : C ⟶ D) (n : ℤ)
     Subtype.val (principalDecalageMapF hC hD φ n x) = φ.f n x.val :=
   rfl
 
-/-- The cochain map `E_f(C) ⟶ E_f(D)` induced by a cochain map `φ : C ⟶ D`: it is `φ` on
-elements. -/
+/-- The cochain map $`E_f(C) \longrightarrow E_f(D)` induced by a cochain map
+$`\varphi : C \longrightarrow D`: it is {lean}`φ` on elements. -/
 noncomputable def principalDecalageMap (φ : C ⟶ D) :
     C.principalDecalage f hC ⟶ D.principalDecalage f hD :=
   CochainComplex.ofHom (principalDecalageMapF hC hD φ) fun n ↦ by
@@ -340,25 +353,25 @@ end Map
 
 section SMulDifferential
 
-/-! ### Complexes whose differential is divisible by `f`
+/-! ### Complexes whose differential is divisible by $`f`
 
-If `C` has the terms of a complex `D` and `f` times its differential, then every element of `C`
-lies in `E_f(C)`, the divided differential is the differential of `D`, and `E_f(C) ≅ D`. -/
+If $`C` has the terms of a complex $`D` and $`f` times its differential, then every element of $`C`
+lies in $`E_f(C)`, the divided differential is the differential of $`D`, and $`E_f(C) \cong D`. -/
 
 variable {D : CochainComplex (ModuleCat.{v} R) ℤ} (e : ∀ n, C.X n ≅ D.X n)
   (he : ∀ i j, C.d i j ≫ (e j).hom = f • ((e i).hom ≫ D.d i j))
 
 include he in
-/-- If, under termwise isomorphisms, the differential of `C` is `f` times that of `D`, then every
-element of `C` lies in `E_f(C)`. -/
+/-- If, under termwise isomorphisms, the differential of {lean}`C` is {lean}`f` times that of
+{lean}`D`, then every element of {lean}`C` lies in $`E_f(C)`. -/
 lemma decalageSubmodule_eq_top_of_comp_eq_smul (n : ℤ) : C.decalageSubmodule f n = ⊤ :=
   decalageSubmodule_eq_top_of_d_eq_smul ((e n).hom ≫ D.d n (n + 1) ≫ (e (n + 1)).inv) (by
     rw [← cancel_mono (e (n + 1)).hom, he]
     simp)
 
 include he in
-/-- If, under termwise isomorphisms, the differential of `C` is `f` times that of `D`, then the
-divided differential of `E_f(C)` is the differential of `D`. -/
+/-- If, under termwise isomorphisms, the differential of {lean}`C` is {lean}`f` times that of
+{lean}`D`, then the divided differential of $`E_f(C)` is the differential of {lean}`D`. -/
 lemma hom_principalDecalageD_of_comp_eq_smul (n : ℤ) (x : C.decalageSubmodule f n) :
     (e (n + 1)).hom (principalDecalageD hC n x) = D.d n (n + 1) ((e n).hom x) := by
   refine ((hC (n + 1)).of_injective (e (n + 1)).symm.toLinearEquiv
@@ -367,9 +380,9 @@ lemma hom_principalDecalageD_of_comp_eq_smul (n : ℤ) (x : C.decalageSubmodule 
   simp only [ModuleCat.comp_apply, ModuleCat.hom_smul, LinearMap.smul_apply] at h
   simp [← map_smul, ← h, smul_principalDecalageD]
 
-/-- The principal décalage divides the differential by `f`: if, under termwise isomorphisms
-`e n : Cⁿ ≅ Dⁿ`, the differential of `C` is `f` times that of `D`, then `E_f(C) ≅ D`, by `e n` on
-underlying elements. -/
+/-- The principal décalage divides the differential by {lean}`f`: if, under termwise isomorphisms
+$`e n : C^n \cong D^n`, the differential of {lean}`C` is {lean}`f` times that of {lean}`D`, then
+$`E_f(C) \cong D`, by $`e(n)` on underlying elements. -/
 noncomputable def principalDecalageIsoOfCompEqSMul : C.principalDecalage f hC ≅ D :=
   HomologicalComplex.Hom.isoOfComponents
     (fun n ↦ (LinearEquiv.ofTop _ (decalageSubmodule_eq_top_of_comp_eq_smul e he n)).toModuleIso ≪≫
@@ -395,7 +408,7 @@ end SMulDifferential
 section Homology
 
 variable (f) in
-/-- A cocycle of `C`, as an element of `E_f(C)`. -/
+/-- A cocycle of {lean}`C`, as an element of $`E_f(C)`. -/
 private noncomputable def cyclesToDecalage (n : ℤ) : C.cycles n →ₗ[R] C.decalageSubmodule f n :=
   (C.iCycles n).hom.codRestrict _ fun z ↦
     C.mem_decalageSubmodule_of_d_eq_zero f (C.moduleCat_d_iCycles_apply n (n + 1) z)
@@ -410,8 +423,8 @@ private lemma d_cyclesToDecalage (n : ℤ) (z : C.cycles n) :
   exact C.moduleCat_d_iCycles_apply n (n + 1) z
 
 variable (f) in
-/-- The cocycles of the principal décalage `E_f(C)` are the cocycles of `C`: an element of
-`E_f(C)ⁿ` is killed by `δ` exactly when it is killed by `d`. -/
+/-- The cocycles of the principal décalage $`E_f(C)` are the cocycles of {lean}`C`: an element of
+$`E_f(C)^n` is killed by $`\delta` exactly when it is killed by $`d`. -/
 noncomputable def principalDecalageCyclesIso (n : ℤ) :
     (C.principalDecalage f hC).cycles n ≅ C.cycles n where
   hom := C.liftCycles ((C.principalDecalage f hC).iCycles n ≫
@@ -439,7 +452,7 @@ noncomputable def principalDecalageCyclesIso (n : ℤ) :
       ((congrArg Subtype.val (ConcreteCategory.congr_hom
         ((C.principalDecalage f hC).liftCycles_i _ _ _ _) z)).trans (cyclesToDecalage_apply _ z))
 
-/-- `principalDecalageCyclesIso` does not change the underlying element of a cocycle. -/
+/-- {name}`principalDecalageCyclesIso` does not change the underlying element of a cocycle. -/
 @[simp]
 lemma iCycles_principalDecalageCyclesIso_hom_apply (n : ℤ)
     (z : (C.principalDecalage f hC).cycles n) :
@@ -448,7 +461,7 @@ lemma iCycles_principalDecalageCyclesIso_hom_apply (n : ℤ)
   dsimp only [principalDecalageCyclesIso]
   exact ConcreteCategory.congr_hom (C.liftCycles_i _ _ _ _) z
 
-/-- The inverse of `principalDecalageCyclesIso` does not change the underlying element of a
+/-- The inverse of {name}`principalDecalageCyclesIso` does not change the underlying element of a
 cocycle. -/
 @[simp]
 lemma iCycles_principalDecalageCyclesIso_inv_apply (n : ℤ) (z : C.cycles n) :
@@ -458,14 +471,14 @@ lemma iCycles_principalDecalageCyclesIso_inv_apply (n : ℤ) (z : C.cycles n) :
   exact congrArg Subtype.val
     (ConcreteCategory.congr_hom ((C.principalDecalage f hC).liftCycles_i _ _ _ _) z)
 
-/-- The class in `Hⁿ(E_f(C))` of a cocycle of `C`. -/
+/-- The class in $`H^n(E_f(C))` of a cocycle of {lean}`C`. -/
 private noncomputable def cyclesToHomologyPrincipalDecalage (n : ℤ) :
     C.cycles n →ₗ[R] (C.principalDecalage f hC).homology n :=
   (C.principalDecalage f hC).moduleCatHomologyClass (CochainComplex.next ℤ n)
     (cyclesToDecalage f n) (d_cyclesToDecalage hC n)
 
-/-- A cocycle `z` of `C` has zero class in `Hⁿ(E_f(C))` exactly when `f • z` is a coboundary
-of `C`. -/
+/-- A cocycle {lean}`z` of {lean}`C` has zero class in $`H^n(E_f(C))` exactly when $`f \cdot z` is a
+coboundary of {lean}`C`. -/
 private lemma cyclesToHomologyPrincipalDecalage_eq_zero_iff {n : ℤ} (z : C.cycles n) :
     cyclesToHomologyPrincipalDecalage hC n z = 0 ↔
       ∃ y : C.X (n - 1), C.d (n - 1) n y = f • C.iCycles n z := by
@@ -481,8 +494,9 @@ private lemma cyclesToHomologyPrincipalDecalage_surjective (n : ℤ) :
       Subtype.ext (C.iCycles_moduleCatCyclesMk _ _ _ _ _)⟩
 
 variable (f) in
-/-- The map `Hⁿ(C) ⟶ Hⁿ(E_f(C))` sending the class of a cocycle of `C` to its class as a cocycle
-of the principal décalage `E_f(C)`. It is surjective, with kernel the `f`-torsion of `Hⁿ(C)`. -/
+/-- The map $`H^n(C) \longrightarrow H^n(E_f(C))` sending the class of a cocycle of {lean}`C` to its
+class as a cocycle of the principal décalage $`E_f(C)`. It is surjective, with kernel the
+{lean}`f`-torsion of $`H^n(C)`. -/
 noncomputable def homologyToPrincipalDecalage (n : ℤ) :
     C.homology n ⟶ (C.principalDecalage f hC).homology n :=
   (C.homologyIsCokernel (n - 1) n (CochainComplex.prev ℤ n)).desc (Limits.CokernelCofork.ofπ
@@ -499,8 +513,8 @@ private lemma homologyToPrincipalDecalage_homologyπ (n : ℤ) (z : C.cycles n) 
   exact ConcreteCategory.congr_hom
     (Limits.Cofork.IsColimit.π_desc (C.homologyIsCokernel (n - 1) n (CochainComplex.prev ℤ n))) z
 
-/-- `homologyToPrincipalDecalage` sends the class of a cocycle of `C` to the class of the same
-cocycle of `E_f(C)`. -/
+/-- {name}`homologyToPrincipalDecalage` sends the class of a cocycle of {lean}`C` to the class of
+the same cocycle of $`E_f(C)`. -/
 @[simp]
 lemma homologyToPrincipalDecalage_homologyπ_apply (n : ℤ) (z : C.cycles n) :
     C.homologyToPrincipalDecalage f hC n (C.homologyπ n z) =
@@ -512,8 +526,8 @@ lemma homologyToPrincipalDecalage_homologyπ_apply (n : ℤ) (z : C.cycles n) :
   rw [HomologicalComplex.iCycles_moduleCatCyclesMk, iCycles_principalDecalageCyclesIso_inv_apply,
     cyclesToDecalage_apply]
 
-/-- `homologyToPrincipalDecalage` sends the class of a cocycle of `C` to the class of the same
-cocycle of `E_f(C)`. -/
+/-- {name}`homologyToPrincipalDecalage` sends the class of a cocycle of {lean}`C` to the class of
+the same cocycle of $`E_f(C)`. -/
 @[reassoc (attr := simp)]
 lemma homologyπ_homologyToPrincipalDecalage (n : ℤ) :
     C.homologyπ n ≫ C.homologyToPrincipalDecalage f hC n =
@@ -521,8 +535,8 @@ lemma homologyπ_homologyToPrincipalDecalage (n : ℤ) :
   ext z : 2
   exact homologyToPrincipalDecalage_homologyπ_apply hC n z
 
-/-- `homologyToPrincipalDecalage` sends the class of a cocycle of `C` lying in `E_f(C)` to its
-class as a cocycle of `E_f(C)`. -/
+/-- {name}`homologyToPrincipalDecalage` sends the class of a cocycle of {lean}`C` lying in $`E_f(C)`
+to its class as a cocycle of $`E_f(C)`. -/
 lemma homologyToPrincipalDecalage_homologyπ_moduleCatCyclesMk {n : ℤ}
     (x : C.decalageSubmodule f n) (hx : (C.principalDecalage f hC).d n (n + 1) x = 0) :
     C.homologyToPrincipalDecalage f hC n (C.homologyπ n (C.moduleCatCyclesMk x.val (n + 1)
@@ -535,14 +549,14 @@ lemma homologyToPrincipalDecalage_homologyπ_moduleCatCyclesMk {n : ℤ}
   congr
   exact Subtype.ext (C.iCycles_moduleCatCyclesMk _ _ _ _ _)
 
-/-- Every cohomology class of `E_f(C)` is the class of a cocycle of `C`. -/
+/-- Every cohomology class of $`E_f(C)` is the class of a cocycle of {lean}`C`. -/
 lemma homologyToPrincipalDecalage_surjective (n : ℤ) :
     Function.Surjective (C.homologyToPrincipalDecalage f hC n) := by
   intro x
   obtain ⟨z, rfl⟩ := cyclesToHomologyPrincipalDecalage_surjective hC n x
   exact ⟨C.homologyπ n z, homologyToPrincipalDecalage_homologyπ hC n z⟩
 
-/-- A class of `Hⁿ(C)` vanishes in `Hⁿ(E_f(C))` exactly when it is killed by `f`. -/
+/-- A class of $`H^n(C)` vanishes in $`H^n(E_f(C))` exactly when it is killed by {lean}`f`. -/
 lemma homologyToPrincipalDecalage_apply_eq_zero_iff {n : ℤ} (x : C.homology n) :
     C.homologyToPrincipalDecalage f hC n x = 0 ↔ f • x = 0 := by
   obtain ⟨z, rfl⟩ := C.moduleCat_homologyπ_surjective n x
@@ -551,7 +565,8 @@ lemma homologyToPrincipalDecalage_apply_eq_zero_iff {n : ℤ} (x : C.homology n)
   refine exists_congr fun y ↦ ?_
   rw [← (C.moduleCat_iCycles_injective n).eq_iff, C.moduleCat_iCycles_toCycles_apply, map_smul]
 
-/-- The kernel of `Hⁿ(C) ⟶ Hⁿ(E_f(C))` is the `f`-torsion submodule `Hⁿ(C)[f]`. -/
+/-- The kernel of $`H^n(C) \longrightarrow H^n(E_f(C))` is the {lean}`f`-torsion submodule
+$`H^n(C)[f]`. -/
 lemma ker_homologyToPrincipalDecalage (n : ℤ) :
     LinearMap.ker (C.homologyToPrincipalDecalage f hC n).hom =
       Submodule.torsionBy R (C.homology n) f := by
@@ -560,23 +575,24 @@ lemma ker_homologyToPrincipalDecalage (n : ℤ) :
   exact homologyToPrincipalDecalage_apply_eq_zero_iff hC x
 
 variable (f) in
-/-- The cohomology of the principal décalage: `Hⁿ(C) ⧸ Hⁿ(C)[f] ≃ₗ[R] Hⁿ(E_f(C))`, induced by
-sending a cocycle of `C` to its class as a cocycle of `E_f(C)`. -/
+/-- The cohomology of the principal décalage: $`H^n(C) / H^n(C)[f] \simeq_{R} H^n(E_f(C))`, induced
+by sending a cocycle of {lean}`C` to its class as a cocycle of $`E_f(C)`. -/
 noncomputable def homologyPrincipalDecalageEquiv (n : ℤ) :
     (C.homology n ⧸ Submodule.torsionBy R (C.homology n) f) ≃ₗ[R]
       (C.principalDecalage f hC).homology n :=
   (Submodule.quotEquivOfEq _ _ (C.ker_homologyToPrincipalDecalage hC n).symm).trans
     (LinearMap.quotKerEquivOfSurjective _ (C.homologyToPrincipalDecalage_surjective hC n))
 
-/-- `homologyPrincipalDecalageEquiv` sends the class of `x` modulo `f`-torsion to the image of `x`
-under `homologyToPrincipalDecalage`. -/
+/-- {name}`homologyPrincipalDecalageEquiv` sends the class of {lean}`x` modulo {lean}`f`-torsion to
+the image of {lean}`x` under {name}`homologyToPrincipalDecalage`. -/
 @[simp]
 lemma homologyPrincipalDecalageEquiv_mk {n : ℤ} (x : C.homology n) :
     C.homologyPrincipalDecalageEquiv f hC n (Submodule.Quotient.mk x) =
       C.homologyToPrincipalDecalage f hC n x := by
   simp [homologyPrincipalDecalageEquiv, LinearMap.quotKerEquivOfSurjective]
 
-/-- The principal décalage `E_f(C)` is exact in degree `n` exactly when `f` annihilates `Hⁿ(C)`. -/
+/-- The principal décalage $`E_f(C)` is exact in degree {lean}`n` exactly when {lean}`f` annihilates
+$`H^n(C)`. -/
 lemma exactAt_principalDecalage_iff {n : ℤ} :
     (C.principalDecalage f hC).ExactAt n ↔ ∀ x : C.homology n, f • x = 0 := by
   rw [HomologicalComplex.exactAt_iff_isZero_homology, ModuleCat.isZero_iff_subsingleton]
@@ -591,7 +607,8 @@ section Naturality
 
 variable {D : CochainComplex (ModuleCat.{v} R) ℤ} (hD : ∀ n, IsSMulRegular (D.X n) f)
 
-/-- The identification of the cocycles of `E_f(C)` with those of `C` is natural in `C`. -/
+/-- The identification of the cocycles of $`E_f(C)` with those of {lean}`C` is natural in {lean}`C`.
+-/
 @[reassoc]
 lemma cyclesMap_comp_principalDecalageCyclesIso_inv (φ : C ⟶ D) (n : ℤ) :
     HomologicalComplex.cyclesMap φ n ≫ (D.principalDecalageCyclesIso f hD n).inv =
@@ -604,7 +621,7 @@ lemma cyclesMap_comp_principalDecalageCyclesIso_inv (φ : C ⟶ D) (n : ℤ) :
     HomologicalComplex.moduleCat_iCycles_cyclesMap_apply, principalDecalageMap_f_apply,
     iCycles_principalDecalageCyclesIso_inv_apply]
 
-/-- The map `Hⁿ(C) ⟶ Hⁿ(E_f(C))` is natural in `C`. -/
+/-- The map $`H^n(C) \longrightarrow H^n(E_f(C))` is natural in {lean}`C`. -/
 @[reassoc, elementwise]
 lemma homologyMap_comp_homologyToPrincipalDecalage (φ : C ⟶ D) (n : ℤ) :
     HomologicalComplex.homologyMap φ n ≫ D.homologyToPrincipalDecalage f hD n =
@@ -615,7 +632,7 @@ lemma homologyMap_comp_homologyToPrincipalDecalage (φ : C ⟶ D) (n : ℤ) :
     cyclesMap_comp_principalDecalageCyclesIso_inv_assoc hC hD,
     HomologicalComplex.homologyπ_naturality]
 
-/-- The identification `Hⁿ(C) ⧸ Hⁿ(C)[f] ≃ₗ[R] Hⁿ(E_f(C))` is natural in `C`. -/
+/-- The identification $`H^n(C) / H^n(C)[f] \simeq_{R} H^n(E_f(C))` is natural in {lean}`C`. -/
 lemma homologyPrincipalDecalageEquiv_naturality (φ : C ⟶ D) (n : ℤ) :
     (HomologicalComplex.homologyMap (principalDecalageMap hC hD φ) n).hom ∘ₗ
         (C.homologyPrincipalDecalageEquiv f hC n).toLinearMap =
@@ -657,8 +674,8 @@ section NatCast
 variable {p : ℕ} (hC : ∀ n, IsSMulRegular (C.X n) (p : R))
 
 variable (C p) in
-/-- For a natural number `p`, the divisibility submodule `E_p(C)ⁿ` of `C` is the divisibility
-subgroup of the underlying complex of abelian groups. -/
+/-- For a natural number {lean}`p`, the divisibility submodule $`E_p(C)^n` of {lean}`C` is the
+divisibility subgroup of the underlying complex of abelian groups. -/
 lemma toAddSubgroup_decalageSubmodule_natCast (n : ℤ) :
     (C.decalageSubmodule (p : R) n).toAddSubgroup =
       decalageAddSubgroup
@@ -669,9 +686,9 @@ lemma toAddSubgroup_decalageSubmodule_natCast (n : ℤ) :
     (((forget₂ (ModuleCat.{v} R) AddCommGrpCat.{v}).mapHomologicalComplex _).obj C) p
     (x := x)).symm
 
-/-- For a natural number `p`, the underlying complex of abelian groups of the principal décalage
-`E_p(C)` is the normalized décalage of the underlying complex of abelian groups of `C`. Both are
-`x ↦ d x / p` on the same elements. -/
+/-- For a natural number {lean}`p`, the underlying complex of abelian groups of the principal
+décalage $`E_p(C)` is the normalized décalage of the underlying complex of abelian groups of
+{lean}`C`. Both are $`x \mapsto d x / p` on the same elements. -/
 noncomputable def forget₂PrincipalDecalageIso :
     ((forget₂ (ModuleCat.{v} R) AddCommGrpCat.{v}).mapHomologicalComplex _).obj
         (C.principalDecalage (p : R) hC) ≅
@@ -690,12 +707,12 @@ noncomputable def forget₂PrincipalDecalageIso :
       exact ((Nat.cast_smul_eq_nsmul R p _).symm.trans
         (smul_principalDecalage_d hC n (n + 1) x)).symm)
 
-/-- `forget₂PrincipalDecalageIso` does not change the underlying elements. -/
+/-- {name}`forget₂PrincipalDecalageIso` does not change the underlying elements. -/
 lemma forget₂PrincipalDecalageIso_hom_f_apply (n : ℤ) (x : C.decalageSubmodule (p : R) n) :
     Subtype.val (((forget₂PrincipalDecalageIso hC).hom.f n).hom x) = x.val :=
   (rfl)
 
-/-- The inverse of `forget₂PrincipalDecalageIso` does not change the underlying elements. -/
+/-- The inverse of {name}`forget₂PrincipalDecalageIso` does not change the underlying elements. -/
 lemma forget₂PrincipalDecalageIso_inv_f_apply (n : ℤ)
     (x : decalageAddSubgroup
       (((forget₂ (ModuleCat.{v} R) AddCommGrpCat.{v}).mapHomologicalComplex _).obj C) p n) :

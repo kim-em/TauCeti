@@ -7,42 +7,47 @@ module
 
 public import TauCeti.Algebra.Homology.ModuleCat.GradedMatrix
 public import TauCeti.Algebra.Homology.Periodic.Compression.Homology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compression of complexes of graded matrices
 
-Let `ι` be a finite set of generators with integer degrees `e : ι → ℤ`, and let `D` be a square
-matrix raising degrees by one with `D * D = 0`, so that `K = gradedMatrixComplex e D` is a bounded
-integer-graded complex of free modules. Reading the degrees modulo `n` gives a second graded
-matrix complex, `gradedMatrixComplex (fun i ↦ (e i : ZMod n)) D`, with the same generators and the
-same matrix. It is the `n`-periodic compression `Δₙ K` of `K`
-(`TauCeti.PeriodicComplex.compressionGradedMatrixComplexIso`): the term of residue `r` of `Δₙ K`
-is the sum of the free modules on the generators of the degrees congruent to `r`, which is the free
-module on the generators whose degree is congruent to `r`.
+Let $`\iota` be a finite set of generators with integer degrees $`e : \iota \to \mathbb{Z}`, and let
+$`D` be a square matrix raising degrees by one with $`D \cdot D = 0`, so that
+$`K = \operatorname{gradedMatrixComplex}(e, D)` is a bounded integer-graded complex of free modules.
+Reading the degrees modulo $`n` gives a second graded matrix complex,
+$`\operatorname{gradedMatrixComplex}(i \mapsto (e(i) : \operatorname{ZMod} n), D)`, with the same
+generators and the same matrix. It is the $`n`-periodic compression $`\Delta_n K` of $`K`
+({forward}`TauCeti.PeriodicComplex.compressionGradedMatrixComplexIso`): the term of residue $`r` of
+$`\Delta_n K` is the sum of the free modules on the generators of the degrees congruent to $`r`,
+which is the free module on the generators whose degree is congruent to $`r`.
 
-Combined with the homology of the compression, this computes the homology of the reduced complex:
-in residue `r` it is the direct sum of the homology of `K` in the degrees congruent to `r`
-(`TauCeti.PeriodicComplex.homologyGradedMatrixComplexIntCastIso`), and over a field its total
-dimension is the total dimension of the homology of `K`
-(`TauCeti.PeriodicComplex.sum_finrank_homology_gradedMatrixComplex_intCast`).
+Combined with the homology of the compression, this computes the homology of the reduced complex: in
+residue $`r` it is the direct sum of the homology of $`K` in the degrees congruent to $`r`
+({forward}`TauCeti.PeriodicComplex.homologyGradedMatrixComplexIntCastIso`), and over a field its
+total dimension is the total dimension of the homology of $`K`
+({forward}`TauCeti.PeriodicComplex.sum_finrank_homology_gradedMatrixComplex_intCast`).
 
 This is the computation of the homology of a Morse complex whose grading is read modulo twice the
-minimal Chern number, as it appears after the specialization `t ↦ 1` of the Laurent coefficients
-of monotone Hamiltonian Floer theory.
+minimal Chern number, as it appears after the specialization $`t \mapsto 1` of the Laurent
+coefficients of monotone Hamiltonian Floer theory.
 
 ## Main results
 
-* `TauCeti.PeriodicComplex.compressionGradedMatrixComplexIso`: `Δₙ (gradedMatrixComplex e D)` is
-  isomorphic to `gradedMatrixComplex (fun i ↦ (e i : ZMod n)) D`.
-* `TauCeti.PeriodicComplex.homologyGradedMatrixComplexIntCastIso`: the homology of the reduced
-  complex in residue `r` is the direct sum of the homology of `gradedMatrixComplex e D` in the
-  degrees congruent to `r`.
-* `TauCeti.PeriodicComplex.sum_finrank_homology_gradedMatrixComplex_intCast`: over a field the two
-  complexes have homology of the same total dimension.
+* {forward}`TauCeti.PeriodicComplex.compressionGradedMatrixComplexIso`:
+  $`\Delta_n(\operatorname{gradedMatrixComplex}(e, D))` is isomorphic to
+  $`\operatorname{gradedMatrixComplex}(i \mapsto (e(i) : \operatorname{ZMod} n), D)`.
+* {forward}`TauCeti.PeriodicComplex.homologyGradedMatrixComplexIntCastIso`: the homology of the
+  reduced complex in residue $`r` is the direct sum of the homology of
+  $`\operatorname{gradedMatrixComplex}(e, D)` in the degrees congruent to $`r`.
+* {forward}`TauCeti.PeriodicComplex.sum_finrank_homology_gradedMatrixComplex_intCast`: over a field
+  the two complexes have homology of the same total dimension.
 
 ## References
 
-* T. Stai, *The triangulated hull of periodic complexes*, Mathematical Research Letters **25**
+* T. Stai, _The triangulated hull of periodic complexes_, Mathematical Research Letters *25*
   (2018), 199–236, Section 3.3.
 -/
 
@@ -63,8 +68,8 @@ section Compression
 variable {R : Type u} [CommRing R] {ι : Type v} [Fintype ι] (n : ℕ) (e : ι → ℤ)
   (D : Matrix ι ι R) (hD : ∀ i k, D i k ≠ 0 → e k = e i + 1) (hDD : D * D = 0)
 
-/-- The generators of degree `j` go to the generators of their residue, and to zero in the other
-residues. -/
+/-- The generators of degree {lean}`j` go to the generators of their residue, and to zero in the
+other residues. -/
 private def toResidue (j : ℤ) (r : ZMod n) :
     (gradedMatrixComplex e D hD hDD).X j ⟶
       (gradedMatrixComplex (fun i ↦ (e i : ZMod n)) D
@@ -80,7 +85,8 @@ private theorem toResidue_basis (j : ℤ) (r : ZMod n) (i : {i // e i = j})
   rw [toResidue, ModuleCat.hom_ofHom, Basis.constr_basis]
   simp [h]
 
-/-- The generators of residue `r` go to the same generators in the summands of their degrees. -/
+/-- The generators of residue {lean}`r` go to the same generators in the summands of their degrees.
+-/
 private def fromResidue (r : ZMod n) :
     (gradedMatrixComplex (fun i ↦ (e i : ZMod n)) D
         (gradedMatrix_degree_intCast hD) hDD).X r ⟶
@@ -106,8 +112,9 @@ private theorem compressionDesc_toResidue_basis (j : ℤ) (r : ZMod n) (hj : (j 
   rw [← LinearMap.comp_apply, ← ModuleCat.hom_comp, ιCompression_compressionDesc]
   exact toResidue_basis n e D hD hDD j r i _
 
-/-- The term of residue `r` of the compression of `gradedMatrixComplex e D` is the term of residue
-`r` of the reduced complex: the generators of a summand go to the same generators. -/
+/-- The term of residue {lean}`r` of the compression of {lean}`gradedMatrixComplex e D` is the term
+of residue {lean}`r` of the reduced complex: the generators of a summand go to the same generators.
+-/
 private def compressionXIso (r : ZMod n) :
     (compression n (gradedMatrixComplex e D hD hDD)).X r ≅
       (gradedMatrixComplex (fun i ↦ (e i : ZMod n)) D
@@ -125,10 +132,11 @@ private def compressionXIso (r : ZMod n) :
     rw [ModuleCat.hom_comp, LinearMap.comp_apply, fromResidue_basis,
       compressionDesc_toResidue_basis, ModuleCat.hom_id, LinearMap.id_apply]
 
-/-- **The compression of the complex of a graded matrix** is the complex of the same matrix with
-the degrees read modulo `n`: `Δₙ (gradedMatrixComplex e D) ≅ gradedMatrixComplex (e mod n) D`.
+/-- *The compression of the complex of a graded matrix* is the complex of the same matrix with the
+degrees read modulo {lean}`n`:
+$`\Delta_n(\operatorname{gradedMatrixComplex}(e, D)) \cong \operatorname{gradedMatrixComplex}(e \bmod n, D)`.
 The generators of each summand go to the same generators
-(`TauCeti.PeriodicComplex.compressionGradedMatrixComplexIso_hom_f_ιCompression`). -/
+({forward}`TauCeti.PeriodicComplex.compressionGradedMatrixComplexIso_hom_f_ιCompression`). -/
 def compressionGradedMatrixComplexIso :
     compression n (gradedMatrixComplex e D hD hDD) ≅
       gradedMatrixComplex (fun i ↦ (e i : ZMod n)) D
@@ -153,7 +161,7 @@ def compressionGradedMatrixComplexIso :
       exact hk ⟨⟨k, hD i k h⟩, rfl⟩
     rw [this, zero_smul]
 
-/-- The isomorphism `compressionGradedMatrixComplexIso` sends a generator of a summand of the
+/-- The isomorphism {name}`compressionGradedMatrixComplexIso` sends a generator of a summand of the
 compression to the same generator of the reduced complex. -/
 @[simp]
 theorem compressionGradedMatrixComplexIso_hom_f_ιCompression (j : ℤ) (r : ZMod n)
@@ -167,8 +175,8 @@ theorem compressionGradedMatrixComplexIso_hom_f_ιCompression (j : ℤ) (r : ZMo
     compressionXIso]
   exact compressionDesc_toResidue_basis n e D hD hDD j r hj i
 
-/-- The inverse of `compressionGradedMatrixComplexIso` sends a generator of residue `r` to the same
-generator in the summand of its degree. -/
+/-- The inverse of {name}`compressionGradedMatrixComplexIso` sends a generator of residue {lean}`r`
+to the same generator in the summand of its degree. -/
 @[simp]
 theorem compressionGradedMatrixComplexIso_inv_f_basis (r : ZMod n)
     (i : {i // (e i : ZMod n) = r}) :
@@ -180,10 +188,10 @@ theorem compressionGradedMatrixComplexIso_inv_f_basis (r : ZMod n)
     compressionXIso]
   exact fromResidue_basis n e D hD hDD r i
 
-/-- **The homology of the complex of a graded matrix with degrees read modulo `n`.** If the
-degrees of the generators lie in `[a, b]`, the homology of the reduced complex in residue `r` is
-the direct sum of the homology of `gradedMatrixComplex e D` in the degrees of `[a, b]` congruent to
-`r`. -/
+/-- *The homology of the complex of a graded matrix with degrees read modulo {lean}`n`.* If the
+degrees of the generators lie in $`[a, b]`, the homology of the reduced complex in residue {lean}`r`
+is the direct sum of the homology of {lean}`gradedMatrixComplex e D` in the degrees of $`[a, b]`
+congruent to {lean}`r`. -/
 def homologyGradedMatrixComplexIntCastIso (a b : ℤ) (ha : ∀ i, a ≤ e i) (hb : ∀ i, e i ≤ b)
     (r : ZMod n) :
     (gradedMatrixComplex (fun i ↦ (e i : ZMod n)) D
@@ -203,8 +211,9 @@ section Finrank
 variable {k : Type u} [Field k] {ι : Type v} [Fintype ι] (n : ℕ) [NeZero n] (e : ι → ℤ)
   (D : Matrix ι ι k) (hD : ∀ i k, D i k ≠ 0 → e k = e i + 1) (hDD : D * D = 0)
 
-/-- Over a field, reading the degrees of a graded matrix complex modulo a positive `n` does not
-change the total dimension of its homology, if the degrees of the generators lie in `[a, b]`. -/
+/-- Over a field, reading the degrees of a graded matrix complex modulo a positive {lean}`n` does
+not change the total dimension of its homology, if the degrees of the generators lie in $`[a, b]`.
+-/
 theorem sum_finrank_homology_gradedMatrixComplex_intCast (a b : ℤ) (ha : ∀ i, a ≤ e i)
     (hb : ∀ i, e i ≤ b) :
     ∑ r : ZMod n, finrank k ((gradedMatrixComplex (fun i ↦ (e i : ZMod n)) D

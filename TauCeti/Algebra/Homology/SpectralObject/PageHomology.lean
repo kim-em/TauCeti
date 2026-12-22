@@ -13,67 +13,87 @@ public import Mathlib.Algebra.Homology.SpectralObject.SpectralSequence
 -- The statement of `SpectralObject.spectralSequence_iso` refers to private auxiliary proofs of
 -- this file, so that it may only be used with access to its private declarations.
 import all Mathlib.Algebra.Homology.SpectralObject.SpectralSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The passage from a page of a spectral sequence to the next page, on cycles
 
-Let `X` be a spectral object in an abelian category, and `data` a recipe for spectral sequences
-with `X.HasSpectralSequence data`. The object at `pq` on page `r` of `X.spectralSequence data` is
-`E^n(i₀ ≤ i₁ ≤ i₂ ≤ i₃)`, and on page `r' = r + 1` it is `E^n(i₀' ≤ i₁ ≤ i₂ ≤ i₃')`, with
-`i₀' ≤ i₀` and `i₃ ≤ i₃'`. Mathlib identifies the homology of page `r` at `pq` with the object at
-`pq` on page `r'` (`(X.spectralSequence data).iso r r' pq`) through a homology data whose cycles
-are `E^n(i₀' ≤ i₁ ≤ i₂ ≤ i₃)`
-(`CategoryTheory.Abelian.SpectralObject.spectralSequenceHomologyData`).
-This file records what the identification does to these cycles. The canonical map
-`E^n(i₀' ≤ i₁ ≤ i₂ ≤ i₃) ⟶ E^n(i₀ ≤ i₁ ≤ i₂ ≤ i₃)` to page `r` lands in the cycles
-(`mapFourδ₁Toδ₀'_spectralSequencePageXIso_inv_d`), its lift to the cycles is an isomorphism
-(`isIso_liftCycles_mapFourδ₁Toδ₀'_spectralSequencePageXIso_inv`), inverse to the identification
-of the cycles of page `r` with those of the homology data
-(`liftCycles_cyclesIsoSc'_hom_cyclesIso_hom`), and the class in the homology of page `r` of
-its lift is sent to the canonical map `E^n(i₀' ≤ i₁ ≤ i₂ ≤ i₃) ⟶ E^n(i₀' ≤ i₁ ≤ i₂ ≤ i₃')` to
-page `r'` (`liftCycles_homologyπ_spectralSequence_iso_hom`).
+Let $`X` be a spectral object in an abelian category, and $`\mathit{data}` a recipe for spectral
+sequences with {name}`CategoryTheory.Abelian.SpectralObject.HasSpectralSequence` for $`X` and
+$`\mathit{data}`. The object at $`pq` on page $`r` of the spectral sequence
+{name}`CategoryTheory.Abelian.SpectralObject.spectralSequence` of $`X` and $`\mathit{data}` is
+$`E^n(i_0 \le i_1 \le i_2 \le i_3)`, and on page $`r' = r + 1` it is
+$`E^n(i_0' \le i_1 \le i_2 \le i_3')`, with $`i_0' \le i_0` and $`i_3 \le i_3'`. Mathlib identifies
+the homology of page $`r` at $`pq` with the object at $`pq` on page $`r'`
+({name}`CategoryTheory.SpectralSequence.iso` of
+{name}`CategoryTheory.Abelian.SpectralObject.spectralSequence` of $`X` and $`\mathit{data}`, at
+$`r`, $`r'` and $`pq`) through a homology data whose cycles are $`E^n(i_0' \le i_1 \le i_2 \le i_3)`
+({name}`CategoryTheory.Abelian.SpectralObject.spectralSequenceHomologyData`). This file records what
+the identification does to these cycles. The canonical map
+$`E^n(i_0' \le i_1 \le i_2 \le i_3) \longrightarrow E^n(i_0 \le i_1 \le i_2 \le i_3)` to page $`r`
+lands in the cycles
+({forward (full := CategoryTheory.Abelian.SpectralObject.mapFourδ₁Toδ₀'_spectralSequencePageXIso_inv_d)}`mapFourδ₁Toδ₀'_spectralSequencePageXIso_inv_d`),
+its lift to the cycles is an isomorphism
+({forward (full := CategoryTheory.Abelian.SpectralObject.isIso_liftCycles_mapFourδ₁Toδ₀'_spectralSequencePageXIso_inv)}`isIso_liftCycles_mapFourδ₁Toδ₀'_spectralSequencePageXIso_inv`),
+inverse to the identification of the cycles of page $`r` with those of the homology data
+({forward (full := CategoryTheory.Abelian.SpectralObject.liftCycles_cyclesIsoSc'_hom_cyclesIso_hom)}`liftCycles_cyclesIsoSc'_hom_cyclesIso_hom`),
+and the class in the homology of page $`r` of its lift is sent to the canonical map
+$`E^n(i_0' \le i_1 \le i_2 \le i_3) \longrightarrow E^n(i_0' \le i_1 \le i_2 \le i_3')` to page
+$`r'`
+({forward (full := CategoryTheory.Abelian.SpectralObject.liftCycles_homologyπ_spectralSequence_iso_hom)}`liftCycles_homologyπ_spectralSequence_iso_hom`).
 
-For a spectral object indexed by `EInt` and its `E₂` cohomological spectral sequence, suppose that
-`H^{n+1}(⊥ ≤ q - r + 2)` and `H^{n+1}(⊥ ≤ q - r' + 2)` vanish, where `n = p + q`, as happens for
-large `r` for a filtration bounded below. Then the map `X.spectralSequencePageXToPageX r r'` from
-the object at `(p, q)` on page `r` to the object on page `r'`, induced by the canonical map
-`E^n(⊥ ≤ q ≤ q + 1 ≤ q + r - 1) ⟶ E^n(⊥ ≤ q ≤ q + 1 ≤ q + r' - 1)`
-(`TauCeti.Algebra.Homology.SpectralObject.Stabilization`), is the map of the spectral sequence:
-on cycles it is the projection onto the homology of page `r` followed by Mathlib's identification
-of that homology with page `r'` (`iCycles_spectralSequencePageXToPageX`). So the direct limit of
-the pages along the maps `spectralSequencePageXToPageX`, which is the graded piece of the abutment
-for an exhaustive filtration bounded below
-(`TauCeti.Algebra.Homology.SpectralSequence.Filtered.BoundedBelow`), is the direct limit along the
-maps `E_r ⟶ E_{r+1}` of the spectral sequence itself.
+For a spectral object indexed by {name}`EInt` and its $`E_2` cohomological spectral sequence,
+suppose that $`H^{n+1}(\bot \le q - r + 2)` and $`H^{n+1}(\bot \le q - r' + 2)` vanish, where
+$`n = p + q`, as happens for large $`r` for a filtration bounded below. Then the map
+{name}`CategoryTheory.Abelian.SpectralObject.spectralSequencePageXToPageX` of $`X` for $`r` and
+$`r'` from the object at $`(p, q)` on page $`r` to the object on page $`r'`, induced by the
+canonical map
+$`E^n(\bot \le q \le q + 1 \le q + r - 1) \longrightarrow E^n(\bot \le q \le q + 1 \le q + r' - 1)`
+({module}`TauCeti.Algebra.Homology.SpectralObject.Stabilization`), is the map of the spectral
+sequence: on cycles it is the projection onto the homology of page $`r` followed by Mathlib's
+identification of that homology with page $`r'`
+({forward (full := CategoryTheory.Abelian.SpectralObject.iCycles_spectralSequencePageXToPageX)}`iCycles_spectralSequencePageXToPageX`).
+So the direct limit of the pages along the maps
+{name (full := CategoryTheory.Abelian.SpectralObject.spectralSequencePageXToPageX)}`spectralSequencePageXToPageX`,
+which is the graded piece of the abutment for an exhaustive filtration bounded below
+({module -checked}`TauCeti.Algebra.Homology.SpectralSequence.Filtered.BoundedBelow`), is the direct
+limit along the maps $`E_r \longrightarrow E_{r+1}` of the spectral sequence itself.
 
 ## Main results
 
-* `CategoryTheory.Abelian.SpectralObject.liftCycles_homologyπ_spectralSequence_iso_hom`: the
-  identification of the homology of a page with the next page, on the cycles
-  `E^n(i₀' ≤ i₁ ≤ i₂ ≤ i₃)`.
-* `CategoryTheory.Abelian.SpectralObject.iCycles_spectralSequencePageXToPageX`: the canonical
-  maps between pages of `X.spectralSequence coreE₂Cohomological` are the maps of the spectral
-  sequence, and when the differential leaving the position vanishes they are its quotient maps
-  `pageXToNextPageX`
-  (`CategoryTheory.Abelian.SpectralObject.pageXToNextPageX_eq_spectralSequencePageXToPageX`).
-* `CategoryTheory.Abelian.SpectralObject.isIso_spectralSequencePageXToEInfty_of_d_eq_zero` and
-  `CategoryTheory.Abelian.SpectralObject.isIso_spectralSequencePageXToEInfty_of_isZero`:
-  stabilization by degeneration. The map from the page `r` onto `X.EInfty q n` is an isomorphism
-  as soon as the differentials at `(p, q)` vanish on the pages `r ≤ r' < r₁`, where `r₁` is a page
-  from which the object is known to be the limit object, for instance when their sources and
-  targets vanish on the page `r`.
-* `CategoryTheory.Abelian.SpectralObject.isIso_spectralSequencePageXToEInfty_of_mono`:
-  stabilization at the top. The map from the page `r` onto `X.EInfty q n` is an isomorphism as
-  soon as `H^n(⊥ ≤ q + r - 1) ⟶ H^n(⊥ ≤ ⊤)` is a monomorphism.
-* `CategoryTheory.Abelian.SpectralObject.page_d_eq_zero_of_isIso_spectralSequencePageXToPageX`:
-  conversely to stabilization by degeneration, when the map from the page `r` to the page `r + 1`
-  at `(p, q)` is an isomorphism, both differentials at `(p, q)` vanish on the page `r`.
+* {forward}`CategoryTheory.Abelian.SpectralObject.liftCycles_homologyπ_spectralSequence_iso_hom`:
+  the identification of the homology of a page with the next page, on the cycles
+  $`E^n(i_0' \le i_1 \le i_2 \le i_3)`.
+* {forward}`CategoryTheory.Abelian.SpectralObject.iCycles_spectralSequencePageXToPageX`: the
+  canonical maps between pages of the spectral sequence
+  {name}`CategoryTheory.Abelian.SpectralObject.spectralSequence` of $`X` and
+  {name}`CategoryTheory.Abelian.SpectralObject.coreE₂Cohomological` are the maps of the
+  spectral sequence, and when the differential leaving the position vanishes they are its quotient
+  maps {name (full := CategoryTheory.SpectralSequence.pageXToNextPageX)}`pageXToNextPageX`
+  ({forward}`CategoryTheory.Abelian.SpectralObject.pageXToNextPageX_eq_spectralSequencePageXToPageX`).
+* {forward}`CategoryTheory.Abelian.SpectralObject.isIso_spectralSequencePageXToEInfty_of_d_eq_zero`
+  and
+  {forward}`CategoryTheory.Abelian.SpectralObject.isIso_spectralSequencePageXToEInfty_of_isZero`:
+  stabilization by degeneration. The map from the page $`r` onto
+  {name}`CategoryTheory.Abelian.SpectralObject.EInfty` of $`X` at $`q` and $`n` is an isomorphism as
+  soon as the differentials at $`(p, q)` vanish on the pages $`r \le r' < r_1`, where $`r_1` is a
+  page from which the object is known to be the limit object, for instance when their sources and
+  targets vanish on the page $`r`.
+* {forward}`CategoryTheory.Abelian.SpectralObject.isIso_spectralSequencePageXToEInfty_of_mono`:
+  stabilization at the top. The map from the page $`r` onto
+  {name}`CategoryTheory.Abelian.SpectralObject.EInfty` of $`X` at $`q` and $`n` is an isomorphism as
+  soon as $`H^n(\bot \le q + r - 1) \longrightarrow H^n(\bot \le \top)` is a monomorphism.
+* {forward}`CategoryTheory.Abelian.SpectralObject.page_d_eq_zero_of_isIso_spectralSequencePageXToPageX`:
+  conversely to stabilization by degeneration, when the map from the page $`r` to the page $`r + 1`
+  at $`(p, q)` is an isomorphism, both differentials at $`(p, q)` vanish on the page $`r`.
 
 ## References
 
-* C. A. Weibel, *An introduction to homological algebra*, Cambridge Studies in Advanced
+* C. A. Weibel, _An introduction to homological algebra_, Cambridge Studies in Advanced
   Mathematics 38, Cambridge University Press, 1994, Definition 5.2.11 and Theorem 5.5.1.
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge University Press,
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge University Press,
   2001, §2.2.
 -/
 
@@ -92,9 +112,10 @@ variable {C ι κ : Type*} [Category* C] [Abelian C] [Preorder ι] {c : ℤ → 
 -- Mathlib's `SpectralSequence.HomologyData.kf_w` is stated for the auxiliary pages from which the
 -- sealed `spectralSequence` is built; this restates it for the pages of `X.spectralSequence data`.
 unseal spectralSequence in
-/-- The canonical map `E^n(i₀' ≤ i₁ ≤ i₂ ≤ i₃) ⟶ E^n(i₀ ≤ i₁ ≤ i₂ ≤ i₃)` to the object at `pq` on
-page `r`, where `i₀'` is the lowest index of the object at `pq` on page `r' = r + 1`, is a cycle of
-page `r`. -/
+/-- The canonical map
+$`E^n(i_0' \le i_1 \le i_2 \le i_3) \longrightarrow E^n(i_0 \le i_1 \le i_2 \le i_3)` to the object
+at {lean}`pq` on page {lean}`r`, where {lean}`i₀'` is the lowest index of the object at {lean}`pq`
+on page $`r' = r + 1`, is a cycle of page {lean}`r`. -/
 @[reassoc]
 lemma mapFourδ₁Toδ₀'_spectralSequencePageXIso_inv_d (r r' : ℤ) (hrr' : r + 1 = r')
     (hr : r₀ ≤ r) (pq pq'' : κ) (i₀' i₀ i₁ i₂ i₃ : ι) (hi₀' : i₀' = data.i₀ r' pq)
@@ -109,10 +130,11 @@ lemma mapFourδ₁Toδ₀'_spectralSequencePageXIso_inv_d (r r' : ℤ) (hrr' : r
   SpectralSequence.HomologyData.kf_w X data r r' hrr' hr pq pq'' i₀' i₀ i₁ i₂ i₃ hi₀' hi₀ hi₁ hi₂
     hi₃ n₀ n₁ n₂ hn₁'
 
-/-- The lift to the cycles of page `r` of the cycle
-`E^n(i₀' ≤ i₁ ≤ i₂ ≤ i₃) ⟶ E^n(i₀ ≤ i₁ ≤ i₂ ≤ i₃)` of
-`mapFourδ₁Toδ₀'_spectralSequencePageXIso_inv_d` is inverse to the identification of these
-cycles with the cycles `E^n(i₀' ≤ i₁ ≤ i₂ ≤ i₃)` of `X.spectralSequenceHomologyData`. -/
+/-- The lift to the cycles of page {lean}`r` of the cycle
+$`E^n(i_0' \le i_1 \le i_2 \le i_3) \longrightarrow E^n(i_0 \le i_1 \le i_2 \le i_3)` of
+{name}`mapFourδ₁Toδ₀'_spectralSequencePageXIso_inv_d` is inverse to the identification of these
+cycles with the cycles $`E^n(i_0' \le i_1 \le i_2 \le i_3)` of
+{name}`spectralSequenceHomologyData` of {lean}`X`. -/
 @[reassoc]
 lemma liftCycles_cyclesIsoSc'_hom_cyclesIso_hom (r r' : ℤ) (hrr' : r + 1 = r')
     (hr : r₀ ≤ r) (pq pq'' : κ) (hpq : (c r).next pq = pq'')
@@ -138,9 +160,9 @@ lemma liftCycles_cyclesIsoSc'_hom_cyclesIso_hom (r r' : ℤ) (hrr' : r + 1 = r')
   exact ((Category.id_comp _).trans (X.spectralSequenceHomologyData_left_i data r r' hrr' hr _
     pq pq'' rfl hpq i₀' i₀ i₁ i₂ i₃ i₃' hi₀' hi₀ hi₁ hi₂ hi₃ hi₃' n₀ n₁ n₂ hn₁')).symm
 
-/-- The lift to the cycles of page `r` of the cycle
-`E^n(i₀' ≤ i₁ ≤ i₂ ≤ i₃) ⟶ E^n(i₀ ≤ i₁ ≤ i₂ ≤ i₃)` of
-`mapFourδ₁Toδ₀'_spectralSequencePageXIso_inv_d` is an isomorphism. -/
+/-- The lift to the cycles of page {lean}`r` of the cycle
+$`E^n(i_0' \le i_1 \le i_2 \le i_3) \longrightarrow E^n(i_0 \le i_1 \le i_2 \le i_3)` of
+{name}`mapFourδ₁Toδ₀'_spectralSequencePageXIso_inv_d` is an isomorphism. -/
 lemma isIso_liftCycles_mapFourδ₁Toδ₀'_spectralSequencePageXIso_inv (r r' : ℤ)
     (hrr' : r + 1 = r') (hr : r₀ ≤ r) (pq pq'' : κ) (hpq : (c r).next pq = pq'')
     (i₀' i₀ i₁ i₂ i₃ : ι) (hi₀' : i₀' = data.i₀ r' pq) (hi₀ : i₀ = data.i₀ r pq)
@@ -160,11 +182,13 @@ lemma isIso_liftCycles_mapFourδ₁Toδ₀'_spectralSequencePageXIso_inv (r r' :
     (IsIso.id _) (X.liftCycles_cyclesIsoSc'_hom_cyclesIso_hom data r r' hrr' hr pq pq'' hpq
       i₀' i₀ i₁ i₂ i₃ _ hi₀' hi₀ hi₁ hi₂ hi₃ rfl n₀ n₁ n₂ hn₁')
 
-/-- The identification `(X.spectralSequence data).iso r r' pq` of the homology at `pq` of page `r`
-with the object at `pq` on page `r' = r + 1`, on cycles: the class of the cycle
-`E^n(i₀' ≤ i₁ ≤ i₂ ≤ i₃) ⟶ E^n(i₀ ≤ i₁ ≤ i₂ ≤ i₃)` is the canonical map
-`E^n(i₀' ≤ i₁ ≤ i₂ ≤ i₃) ⟶ E^n(i₀' ≤ i₁ ≤ i₂ ≤ i₃')`, where `i₀ ≤ i₁ ≤ i₂ ≤ i₃` and
-`i₀' ≤ i₁ ≤ i₂ ≤ i₃'` are the indices of the objects at `pq` on pages `r` and `r'`. -/
+/-- The identification {lean}`(X.spectralSequence data).iso r r' pq` of the homology at {lean}`pq`
+of page {lean}`r` with the object at {lean}`pq` on page $`r' = r + 1`, on cycles: the class of the
+cycle $`E^n(i_0' \le i_1 \le i_2 \le i_3) \longrightarrow E^n(i_0 \le i_1 \le i_2 \le i_3)` is the
+canonical map
+$`E^n(i_0' \le i_1 \le i_2 \le i_3) \longrightarrow E^n(i_0' \le i_1 \le i_2 \le i_3')`, where
+$`i_0 \le i_1 \le i_2 \le i_3` and $`i_0' \le i_1 \le i_2 \le i_3'` are the indices of the objects
+at {lean}`pq` on pages {lean}`r` and {lean}`r'`. -/
 @[reassoc]
 lemma liftCycles_homologyπ_spectralSequence_iso_hom (r r' : ℤ) (hrr' : r + 1 = r')
     (hr : r₀ ≤ r) (pq pq'' : κ) (hpq : (c r).next pq = pq'')
@@ -202,11 +226,12 @@ section EInt
 
 variable {C : Type*} [Category* C] [Abelian C] (X : SpectralObject C EInt)
 
-/-- When `H^{n+1}(⊥ ≤ q - r + 2)` and `H^{n+1}(⊥ ≤ q - r' + 2)` vanish, `n = p + q` and
-`r' = r + 1`, the canonical map `X.spectralSequencePageXToPageX r r'` from the object at
-`pq = (p, q)` on page `r` to the object at `pq` on page `r'` is the map of the spectral sequence:
-on cycles, it is the projection onto the homology of page `r` followed by the identification
-`(X.spectralSequence coreE₂Cohomological).iso r r' pq` of that homology with page `r'`. -/
+/-- When $`H^{n+1}(\bot \le q - r + 2)` and $`H^{n+1}(\bot \le q - r' + 2)` vanish, $`n = p + q` and
+$`r' = r + 1`, the canonical map {lean}`X.spectralSequencePageXToPageX r r'` from the object at
+$`pq = (p, q)` on page {lean}`r` to the object at {lean}`pq` on page {lean}`r'` is the map of the
+spectral sequence: on cycles, it is the projection onto the homology of page {lean}`r` followed by
+the identification {lean}`(X.spectralSequence coreE₂Cohomological).iso r r' pq` of that homology
+with page {lean}`r'`. -/
 @[reassoc]
 lemma iCycles_spectralSequencePageXToPageX (r r' : ℤ) (hrr' : r + 1 = r') (hr : 2 ≤ r)
     (pq : ℤ × ℤ) (n : ℤ) (hn : n = pq.1 + pq.2)
@@ -247,11 +272,11 @@ lemma iCycles_spectralSequencePageXToPageX (r r' : ℤ) (hrr' : r + 1 = r') (hr 
   simp [spectralSequencePageXToPageX_def, spectralSequencePageXIsoEBot_inv,
     mapFourδ₁Toδ₀'_mapFourδ₃Toδ₃'_assoc, mapFourδ₁Toδ₀'_comp_assoc, reassoc_of% hE]
 
-/-- When moreover the differential of the page `r` leaving `pq = (p, q)` vanishes, the canonical
-map `X.spectralSequencePageXToPageX r r'` to the page `r' = r + 1` is the quotient map
-`pageXToNextPageX` of the spectral sequence: both are the projection of the cycles, which are the
-whole object, onto the homology of the page `r`, followed by its identification with the page
-`r'`. -/
+/-- When moreover the differential of the page {lean}`r` leaving $`pq = (p, q)` vanishes, the
+canonical map {lean}`X.spectralSequencePageXToPageX r r'` to the page $`r' = r + 1` is the quotient
+map {name (full := CategoryTheory.SpectralSequence.pageXToNextPageX)}`pageXToNextPageX` of the
+spectral sequence: both are the projection of the cycles, which are the whole object, onto the
+homology of the page {lean}`r`, followed by its identification with the page {lean}`r'`. -/
 lemma pageXToNextPageX_eq_spectralSequencePageXToPageX (r r' : ℤ) (hrr' : r + 1 = r')
     (hr : 2 ≤ r) (pq pq' : ℤ × ℤ) (hpq' : (ComplexShape.up' (⟨r, 1 - r⟩ : ℤ × ℤ)).next pq = pq')
     (hd : ((X.spectralSequence coreE₂Cohomological).page r hr).d pq pq' = 0) (n : ℤ)
@@ -268,12 +293,14 @@ lemma pageXToNextPageX_eq_spectralSequencePageXToPageX (r r' : ℤ) (hrr' : r + 
     SpectralSequence.pageXToNextPageX_def, ← HomologicalComplex.homology_π_ι_assoc,
     ← HomologicalComplex.isoHomologyι_hom _ pq pq' hpq' hd, Iso.hom_inv_id_assoc]
 
-/-- **Stabilization by degeneration.** Let `pq = (p, q)` and `n = p + q`, and `r ≤ r₁` two pages.
-Suppose that `H^{n+1}(⊥ ≤ q - r' + 2)` vanishes for `r ≤ r' ≤ r₁`, and that
-`H^{n-1}(q + r₁ - 1 ≤ ⊤)` vanishes, so that the object at `pq` is the limit object
-`X.EInfty q n` from the page `r₁` on. If on each page `r ≤ r' < r₁` the two differentials at `pq`
-vanish, then the map `spectralSequencePageXToEInfty` from the page `r` onto `X.EInfty q n` is
-already an isomorphism. -/
+/-- *Stabilization by degeneration.* Let $`pq = (p, q)` and $`n = p + q`, and $`r \le r_1` two
+pages. Suppose that $`H^{n+1}(\bot \le q - r' + 2)` vanishes for $`r \le r' \le r_1`, and that
+$`H^{n-1}(q + r_1 - 1 \le \top)` vanishes, so that the object at {lean}`pq` is the limit object
+{name}`CategoryTheory.Abelian.SpectralObject.EInfty` of $`X` at $`q` and $`n` from the page
+{lean}`r₁` on. If on each page $`r \le r' < r_1` the two differentials at {lean}`pq` vanish, then
+the map {name}`spectralSequencePageXToEInfty` from the page {lean}`r` onto
+{name}`CategoryTheory.Abelian.SpectralObject.EInfty` of $`X` at $`q` and $`n` is already an
+isomorphism. -/
 theorem isIso_spectralSequencePageXToEInfty_of_d_eq_zero (r₁ : ℤ) (pq : ℤ × ℤ) (n : ℤ)
     (hn : n = pq.1 + pq.2) (r : ℤ) (hr : 2 ≤ r) (hrr₁ : r ≤ r₁)
     (h₀ : ∀ r' : ℤ, r ≤ r' → r' ≤ r₁ → IsZero ((X.H (n + 1)).obj
@@ -312,10 +339,11 @@ theorem isIso_spectralSequencePageXToEInfty_of_d_eq_zero (r₁ : ℤ) (pq : ℤ 
       hn (h₀ r le_rfl hrr₁) (h₀ (r + 1) (by omega) (by omega)), hPP]
     infer_instance
 
-/-- **Stabilization by degeneration, from vanishing objects.** The special case of
-`isIso_spectralSequencePageXToEInfty_of_d_eq_zero` where the sources and targets of the
-differentials at `pq` of the pages `r ≤ r' < r₁` already vanish on the page `r`: the map
-`spectralSequencePageXToEInfty` from the page `r` onto `X.EInfty q n` is an isomorphism. -/
+/-- *Stabilization by degeneration, from vanishing objects.* The special case of
+{name}`isIso_spectralSequencePageXToEInfty_of_d_eq_zero` where the sources and targets of the
+differentials at {lean}`pq` of the pages $`r \le r' < r_1` already vanish on the page {lean}`r`: the
+map {name}`spectralSequencePageXToEInfty` from the page {lean}`r` onto
+{name}`CategoryTheory.Abelian.SpectralObject.EInfty` of $`X` at $`q` and $`n` is an isomorphism. -/
 theorem isIso_spectralSequencePageXToEInfty_of_isZero (r₁ : ℤ) (pq : ℤ × ℤ) (n : ℤ)
     (hn : n = pq.1 + pq.2) (r : ℤ) (hr : 2 ≤ r) (hrr₁ : r ≤ r₁)
     (h₀ : ∀ r' : ℤ, r ≤ r' → r' ≤ r₁ → IsZero ((X.H (n + 1)).obj
@@ -333,10 +361,13 @@ theorem isIso_spectralSequencePageXToEInfty_of_isZero (r₁ : ℤ) (pq : ℤ × 
         (X.spectralSequence coreE₂Cohomological).page_d_eq_zero_of_le hr
           (Or.inr (hd r' hr' hr'₁).2) r' hr'⟩
 
-/-- **Stabilization at the top.** Let `pq = (p, q)` and `n = p + q`. When `H^{n+1}(⊥ ≤ q - r + 2)`
-vanishes and the map `H^n(⊥ ≤ q + r - 1) ⟶ H^n(⊥ ≤ ⊤)` is a monomorphism, the epimorphism
-`spectralSequencePageXToEInfty` from the page `r` onto `X.EInfty q n` is an isomorphism. This
-weakens the vanishing of `H^{n-1}(q + r - 1 ≤ ⊤)` assumed by `spectralSequencePageXIsoEInfty`. -/
+/-- *Stabilization at the top.* Let $`pq = (p, q)` and $`n = p + q`. When
+$`H^{n+1}(\bot \le q - r + 2)` vanishes and the map
+$`H^n(\bot \le q + r - 1) \longrightarrow H^n(\bot \le \top)` is a monomorphism, the epimorphism
+{name}`spectralSequencePageXToEInfty` from the page {lean}`r` onto
+{name}`CategoryTheory.Abelian.SpectralObject.EInfty` of $`X` at $`q` and $`n` is an isomorphism.
+This weakens the vanishing of $`H^{n-1}(q + r - 1 \le \top)` assumed by
+{name}`spectralSequencePageXIsoEInfty`. -/
 theorem isIso_spectralSequencePageXToEInfty_of_mono (r : ℤ) (hr : 2 ≤ r) (pq : ℤ × ℤ) (n : ℤ)
     (hn : n = pq.1 + pq.2)
     (h₀ : IsZero ((X.H (n + 1)).obj
@@ -352,11 +383,11 @@ theorem isIso_spectralSequencePageXToEInfty_of_mono (r : ℤ) (hr : 2 ≤ r) (pq
   rw [spectralSequencePageXToEInfty_def]
   infer_instance
 
-/-- **Degeneration from stabilization.** Let `pq = (p, q)` and `n = p + q`. When
-`H^{n+1}(⊥ ≤ q - r + 2)` and `H^{n+1}(⊥ ≤ q - r + 1)` vanish and the canonical map
-`X.spectralSequencePageXToPageX r (r + 1)` at `pq` is an isomorphism, both differentials at `pq`
-vanish on the page `r`. This is the converse of the inductive step of
-`isIso_spectralSequencePageXToEInfty_of_d_eq_zero`. -/
+/-- *Degeneration from stabilization.* Let $`pq = (p, q)` and $`n = p + q`. When
+$`H^{n+1}(\bot \le q - r + 2)` and $`H^{n+1}(\bot \le q - r + 1)` vanish and the canonical map
+{lean}`X.spectralSequencePageXToPageX r (r + 1)` at {lean}`pq` is an isomorphism, both differentials
+at {lean}`pq` vanish on the page {lean}`r`. This is the converse of the inductive step of
+{name}`isIso_spectralSequencePageXToEInfty_of_d_eq_zero`. -/
 theorem page_d_eq_zero_of_isIso_spectralSequencePageXToPageX (r : ℤ) (hr : 2 ≤ r) (pq : ℤ × ℤ)
     (n : ℤ) (hn : n = pq.1 + pq.2)
     (h₀ : IsZero ((X.H (n + 1)).obj

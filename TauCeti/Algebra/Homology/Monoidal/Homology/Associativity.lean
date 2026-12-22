@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Homology.Monoidal.Homology.Cross
 
+set_option doc.verso true
+
 /-!
 # Associativity of the homology cross product
 
@@ -23,12 +25,12 @@ so the statements can be used without transporting homology objects across degre
 
 ## References
 
-* C. Weibel, *An Introduction to Homological Algebra*, Section 3.6.
-* A. Hatcher, *Algebraic Topology*, Section 3.B.
+* C. Weibel, _An Introduction to Homological Algebra_, Section 3.6.
+* A. Hatcher, _Algebraic Topology_, Section 3.B.
 
 The tensor associator and its homogeneous-summand formula are Mathlib's
-`HomologicalComplex.mapBifunctorAssociator` and
-`HomologicalComplex.ι_mapBifunctorAssociatorX_hom`.
+{name}`HomologicalComplex.mapBifunctorAssociator` and
+{name}`HomologicalComplex.ι_mapBifunctorAssociatorX_hom`.
 -/
 
 public section
@@ -100,8 +102,8 @@ variable
   [PreservesColimitsOfShape WalkingParallelPair (tensorRight ((tensorObj L M).cycles qr))]
   [PreservesColimitsOfShape WalkingParallelPair (tensorRight ((tensorObj L M).X (c.prev qr)))]
 
-/-- The homology cross product is associative: `(a × b) × d` becomes `a × (b × d)`
-under the tensor associator of complexes, with no sign correction. -/
+/-- The homology cross product is associative: $`(a \times b) \times d` becomes
+$`a \times (b \times d)` under the tensor associator of complexes, with no sign correction. -/
 @[reassoc]
 lemma homologyCross_assoc :
     (homologyCross K L p q pq hpq ▷ M.homology r) ≫

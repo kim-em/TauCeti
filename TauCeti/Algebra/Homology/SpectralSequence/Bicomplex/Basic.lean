@@ -9,85 +9,93 @@ public import TauCeti.Algebra.Homology.Embedding.ExtendHomology.Sequence
 public import TauCeti.Algebra.Homology.SpectralSequence.Degeneration
 public import TauCeti.Algebra.Homology.SpectralSequence.Filtered.Convergence
 public import TauCeti.Algebra.Homology.TotalComplex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectral sequence of a first-quadrant bicomplex filtered by rows
 
-Let `K` be a first-quadrant bicomplex, with homological differentials, in an abelian category.
-Its row `q` is the complex `⋯ ⟶ (K.X 1).X q ⟶ (K.X 0).X q` formed by the horizontal
-differentials. The vertical differentials lower the row index, so the rows `< q` span a subcomplex
-of the total complex, and these subcomplexes form an increasing filtration
-(`HomologicalComplex₂.rowFiltration`) whose graded pieces are the rows. This file constructs the
-spectral sequence of that filtration (`HomologicalComplex₂.rowFiltrationSpectralSequence`): its
-first page is the homology of the rows, and it converges to the homology of the total complex.
-Applied to the flipped bicomplex `K.flip`, whose rows are the columns `K.X p` of `K`, it gives a
-spectral sequence whose first page is the vertical homology of `K` and which converges to the
-homology of the total complex of `K.flip`.
+Let $`K` be a first-quadrant bicomplex, with homological differentials, in an abelian category. Its
+row $`q` is the complex $`\cdots \to K_{1,q} \to K_{0,q}` formed by the horizontal differentials.
+The vertical differentials lower the row index, so the rows $`< q` span a subcomplex of the total
+complex, and these subcomplexes form an increasing filtration
+({forward}`HomologicalComplex₂.rowFiltration`) whose graded pieces are the rows. This file
+constructs the spectral sequence of that filtration
+({forward}`HomologicalComplex₂.rowFiltrationSpectralSequence`): its first page is the homology of
+the rows, and it converges to the homology of the total complex. Applied to the flipped bicomplex
+{name}`HomologicalComplex₂.flip` of $`K`, whose rows are the columns $`K_p` of $`K`, it gives a
+spectral sequence whose first page is the vertical homology of $`K` and which converges to the
+homology of the total complex of the flipped bicomplex.
 
-The quotient of the total complex by the rows `< s` is built by induction on `s`: it is the total
-complex of the rows `≥ s` (`HomologicalComplex₂.totalRowsGE`), obtained by dropping the row `0` of
-the bicomplex `HomologicalComplex₂.rowsSucc K` of the rows `≥ 1` of `K` and placing the result one
-degree higher. The degreewise split short exact sequences `row s ⟶ Tot (rows ≥ s) ⟶
-Tot (rows ≥ s + 1)` (`HomologicalComplex₂.totalRowShortComplex_shortExact`) come from
-`HomologicalComplex₂.rowZeroShortComplex_shortExact`, and identify the graded pieces of the
-filtration with the rows (`HomologicalComplex₂.rowFiltrationGradedIso`).
+The quotient of the total complex by the rows $`< s` is built by induction on $`s`: it is the total
+complex of the rows $`\ge s` ({forward}`HomologicalComplex₂.totalRowsGE`), obtained by dropping the
+row $`0` of the bicomplex {name}`HomologicalComplex₂.rowsSucc` of the rows $`\ge 1` of $`K` and
+placing the result one degree higher. The degreewise split short exact sequences
+$`\operatorname{row}(s) \to \operatorname{Tot}(\operatorname{rows} \ge s) \to \operatorname{Tot}(\operatorname{rows} \ge s + 1)`
+({forward}`HomologicalComplex₂.totalRowShortComplex_shortExact`) come from
+{name}`HomologicalComplex₂.rowZeroShortComplex_shortExact`, and identify the graded pieces of the
+filtration with the rows ({forward}`HomologicalComplex₂.rowFiltrationGradedIso`).
 
 ## Indexing
 
-The spectral sequences of filtered complexes in `TauCeti.Algebra.Homology.SpectralSequence.Filtered`
-are those of cochain complexes indexed by `ℤ`, with Mathlib's numbering `coreE₂Cohomological`, in
-which the first page is numbered `2`. The total complex is therefore regarded as a cochain complex,
-the chain degree `n` being placed in degree `-n`. The object at `(p, q)` on the first page is then
-the homology of the row `q` in degree `k`, where `p + 2q + k = 0`
-(`HomologicalComplex₂.rowFiltrationSpectralSequenceFirstPageXIso`), and it vanishes outside this
-range. The abutment in degree `-n` is the homology of the total complex in degree `n`
-(`HomologicalComplex₂.rowFiltrationAbutmentIso`). The filtration is finite in each degree, so each
-object stabilizes after finitely many pages to the corresponding graded piece of the abutment
-(`HomologicalComplex₂.rowFiltrationSpectralSequencePageXIsoEInfty`).
+The spectral sequences of filtered complexes ({name}`CochainComplex.spectralSequence`, from
+{module}`TauCeti.Algebra.Homology.SpectralSequence.Filtered.SpectralObject`) are those of cochain
+complexes indexed by $`\mathbb{Z}`, with Mathlib's numbering
+{name (full := CategoryTheory.Abelian.SpectralObject.coreE₂Cohomological)}`coreE₂Cohomological`, in
+which the first page is numbered $`2`. The total complex is therefore regarded as a cochain complex,
+the chain degree $`n` being placed in degree $`-n`. The object at $`(p, q)` on the first page is
+then the homology of the row $`q` in degree $`k`, where $`p + 2q + k = 0`
+({forward}`HomologicalComplex₂.rowFiltrationSpectralSequenceFirstPageXIso`), and it vanishes outside
+this range. The abutment in degree $`-n` is the homology of the total complex in degree $`n`
+({forward}`HomologicalComplex₂.rowFiltrationAbutmentIso`). The filtration is finite in each degree,
+so each object stabilizes after finitely many pages to the corresponding graded piece of the
+abutment ({forward}`HomologicalComplex₂.rowFiltrationSpectralSequencePageXIsoEInfty`).
 
 ## Main definitions and results
 
-* `HomologicalComplex₂.mapTotalRowsGE`: the morphism of the total complexes of the rows `≥ s`
-  induced by a morphism of bicomplexes, compatible with the projections from the total complexes
-  and between the rows (`HomologicalComplex₂.toTotalRowsGE_naturality`,
-  `HomologicalComplex₂.totalRowsGEMap_naturality`).
-* `HomologicalComplex₂.mapTotalRow`: the morphism of the rows `s`, placed in the degrees of the
-  total complexes, induced by a morphism of bicomplexes, compatible with the inclusions of the rows
-  (`HomologicalComplex₂.totalRowι_naturality`) and with the identifications of their homology
-  (`HomologicalComplex₂.totalRowHomologyIso_hom_naturality`).
-* `HomologicalComplex₂.rowFiltration`: the filtration of the total complex by rows.
-* `HomologicalComplex₂.ιTotalRowsGE`: the summand inclusions of the total complex of the rows
-  `≥ s`, which describe the projection `HomologicalComplex₂.toTotalRowsGE` onto it.
-* `HomologicalComplex₂.totalRowCyclesIso`, `HomologicalComplex₂.totalRowHomologyIso`: the cycles
-  and the homology of a row placed in the degrees of the total complex are those of the row.
-* `HomologicalComplex₂.rowFiltrationGradedIso`: the graded pieces of the row filtration are the
-  rows.
-* `HomologicalComplex₂.rowFiltrationSpectralObject`,
-  `HomologicalComplex₂.rowFiltrationSpectralSequence`: its spectral object and its spectral
+* {forward}`HomologicalComplex₂.mapTotalRowsGE`: the morphism of the total complexes of the rows
+  $`\ge s` induced by a morphism of bicomplexes, compatible with the projections from the total
+  complexes and between the rows ({forward}`HomologicalComplex₂.toTotalRowsGE_naturality`,
+  {forward}`HomologicalComplex₂.totalRowsGEMap_naturality`).
+* {forward}`HomologicalComplex₂.mapTotalRow`: the morphism of the rows $`s`, placed in the degrees
+  of the total complexes, induced by a morphism of bicomplexes, compatible with the inclusions of
+  the rows ({forward}`HomologicalComplex₂.totalRowι_naturality`) and with the identifications of
+  their homology ({forward}`HomologicalComplex₂.totalRowHomologyIso_hom_naturality`).
+* {forward}`HomologicalComplex₂.rowFiltration`: the filtration of the total complex by rows.
+* {forward}`HomologicalComplex₂.ιTotalRowsGE`: the summand inclusions of the total complex of the
+  rows $`\ge s`, which describe the projection {forward}`HomologicalComplex₂.toTotalRowsGE` onto it.
+* {forward}`HomologicalComplex₂.totalRowCyclesIso`,
+  {forward}`HomologicalComplex₂.totalRowHomologyIso`: the cycles and the homology of a row placed in
+  the degrees of the total complex are those of the row.
+* {forward}`HomologicalComplex₂.rowFiltrationGradedIso`: the graded pieces of the row filtration are
+  the rows.
+* {forward}`HomologicalComplex₂.rowFiltrationSpectralObject`,
+  {forward}`HomologicalComplex₂.rowFiltrationSpectralSequence`: its spectral object and its spectral
   sequence.
-* `HomologicalComplex₂.rowFiltrationSpectralSequenceFirstPageXIso`: the first page is the homology
-  of the rows.
-* `HomologicalComplex₂.columnFiltrationSpectralSequenceFirstPageXIso`: the first page of the row
-  filtration of the flipped bicomplex is the homology of the original columns.
-* `HomologicalComplex₂.isZero_rowFiltrationSpectralSequence_page_two_X_of_pos`,
-  `HomologicalComplex₂.isZero_rowFiltrationSpectralSequence_page_two_X_of_neg`: the first page
-  vanishes outside the range of the rows, and hence so does every later page
-  (`HomologicalComplex₂.isZero_rowFiltrationSpectralSequence_page_X`).
-* `HomologicalComplex₂.rowFiltrationAbutmentIso`,
-  `HomologicalComplex₂.rowFiltrationSpectralSequencePageXIsoEInfty`,
-  `HomologicalComplex₂.isZero_rowFiltration_abutmentFiltration`,
-  `HomologicalComplex₂.isZero_rowFiltrationSpectralObject_H_bot`,
-  `HomologicalComplex₂.isIso_rowFiltration_abutmentFiltrationι`: convergence to the homology of the
-  total complex.
-* `HomologicalComplex₂.isIso_rowFiltrationSpectralSequencePageXToEInfty_of_isZero`,
-  `HomologicalComplex₂.isIso_rowFiltration_abutmentFiltrationι_of_isZero`: degeneration when a
-  page vanishes in the rows `≥ s` along one total degree.
+* {forward}`HomologicalComplex₂.rowFiltrationSpectralSequenceFirstPageXIso`: the first page is the
+  homology of the rows.
+* {forward}`HomologicalComplex₂.columnFiltrationSpectralSequenceFirstPageXIso`: the first page of
+  the row filtration of the flipped bicomplex is the homology of the original columns.
+* {forward}`HomologicalComplex₂.isZero_rowFiltrationSpectralSequence_page_two_X_of_pos`,
+  {forward}`HomologicalComplex₂.isZero_rowFiltrationSpectralSequence_page_two_X_of_neg`: the first
+  page vanishes outside the range of the rows, and hence so does every later page
+  ({forward}`HomologicalComplex₂.isZero_rowFiltrationSpectralSequence_page_X`).
+* {forward}`HomologicalComplex₂.rowFiltrationAbutmentIso`,
+  {forward}`HomologicalComplex₂.rowFiltrationSpectralSequencePageXIsoEInfty`,
+  {forward}`HomologicalComplex₂.isZero_rowFiltration_abutmentFiltration`,
+  {forward}`HomologicalComplex₂.isZero_rowFiltrationSpectralObject_H_bot`,
+  {forward}`HomologicalComplex₂.isIso_rowFiltration_abutmentFiltrationι`: convergence to the
+  homology of the total complex.
+* {forward}`HomologicalComplex₂.isIso_rowFiltrationSpectralSequencePageXToEInfty_of_isZero`,
+  {forward}`HomologicalComplex₂.isIso_rowFiltration_abutmentFiltrationι_of_isZero`: degeneration
+  when a page vanishes in the rows $`\ge s` along one total degree.
 
 ## References
 
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge University Press, 1994,
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge University Press, 1994,
   Section 5.6.
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge University Press, 2001,
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge University Press, 2001,
   Theorem 2.15.
 -/
 
@@ -103,42 +111,43 @@ section Preadditive
 
 variable {C : Type*} [Category* C] [Preadditive C] [HasFiniteCoproducts C] [HasZeroObject C]
 
-/-- The total complex of the rows `≥ s` of `K`, placed in the degrees they occupy in the total
-complex of `K`. It is the quotient of the total complex of `K` by its rows `< s`. It is an
-abbreviation so that, for `s + 1`, it is reducibly the extension of the total complex of the rows
-`≥ s` of `K.rowsSucc`, which lets `simp` compose the maps into it. -/
+/-- The total complex of the rows $`\ge s` of {lean}`K`, placed in the degrees they occupy in the
+total complex of {lean}`K`. It is the quotient of the total complex of {lean}`K` by its rows $`< s`.
+It is an abbreviation so that, for $`s + 1`, it is reducibly the extension of the total complex of
+the rows $`\ge s` of {lean}`K.rowsSucc`, which lets {tactic}`simp` compose the maps into it. -/
 abbrev totalRowsGE (K : HomologicalComplex₂ C (down ℕ) (down ℕ)) : ℕ → ChainComplex C ℕ
   | 0 => K.total (down ℕ)
   | s + 1 => (totalRowsGE K.rowsSucc s).extend (embeddingDownNatAdd 1)
 
-/-- The projection of the total complex of `K` onto the total complex of its rows `≥ s`. -/
+/-- The projection of the total complex of {lean}`K` onto the total complex of its rows $`\ge s`. -/
 def toTotalRowsGE (K : HomologicalComplex₂ C (down ℕ) (down ℕ)) :
     (s : ℕ) → K.total (down ℕ) ⟶ K.totalRowsGE s
   | 0 => 𝟙 _
   | s + 1 => K.dropRowZero ≫
       HomologicalComplex.extendMap (toTotalRowsGE K.rowsSucc s) (embeddingDownNatAdd 1)
 
-/-- The projection of the total complex of the rows `≥ s` onto that of the rows `≥ s + 1`. -/
+/-- The projection of the total complex of the rows $`\ge s` onto that of the rows $`\ge s + 1`. -/
 def totalRowsGEMap (K : HomologicalComplex₂ C (down ℕ) (down ℕ)) :
     (s : ℕ) → K.totalRowsGE s ⟶ K.totalRowsGE (s + 1)
   | 0 => K.dropRowZero
   | s + 1 => HomologicalComplex.extendMap (totalRowsGEMap K.rowsSucc s) (embeddingDownNatAdd 1)
 
-/-- The row `s` of `K`, placed in the degrees it occupies in the total complex of `K`: its term
-in degree `p + s` is `(K.X p).X s`. It is an abbreviation for the same reason as
-`HomologicalComplex₂.totalRowsGE`. -/
+/-- The row $`s` of {lean}`K`, placed in the degrees it occupies in the total complex of {lean}`K`:
+its term in degree $`p + s` is $`K_{p,s}`. It is an abbreviation for the same reason as
+{name}`HomologicalComplex₂.totalRowsGE`. -/
 abbrev totalRow (K : HomologicalComplex₂ C (down ℕ) (down ℕ)) : ℕ → ChainComplex C ℕ
   | 0 => ((HomologicalComplex.eval C (down ℕ) 0).mapHomologicalComplex (down ℕ)).obj K
   | s + 1 => (totalRow K.rowsSucc s).extend (embeddingDownNatAdd 1)
 
-/-- The inclusion of the row `s` into the total complex of the rows `≥ s`, as its bottom row. -/
+/-- The inclusion of the row {lean}`s` into the total complex of the rows $`\ge s`, as its bottom
+row. -/
 def totalRowι (K : HomologicalComplex₂ C (down ℕ) (down ℕ)) :
     (s : ℕ) → K.totalRow s ⟶ K.totalRowsGE s
   | 0 => K.rowZeroι
   | s + 1 => HomologicalComplex.extendMap (totalRowι K.rowsSucc s) (embeddingDownNatAdd 1)
 
-/-- The term of the row `s` placed in the degrees of the total complex, in degree `p + s`, is
-`(K.X p).X s`. -/
+/-- The term of the row {lean}`s` placed in the degrees of the total complex, in degree $`p + s`, is
+{lean}`(K.X p).X s`. -/
 def totalRowXIso (K : HomologicalComplex₂ C (down ℕ) (down ℕ)) :
     (s p : ℕ) → (K.totalRow s).X (p + s) ≅ (K.X p).X s
   | 0, _ => Iso.refl _
@@ -149,7 +158,7 @@ def totalRowXIso (K : HomologicalComplex₂ C (down ℕ) (down ℕ)) :
       totalRowXIso K.rowsSucc s p
 
 omit [HasFiniteCoproducts C] in
-/-- The identification of the terms of the row `0` placed in the degrees of the total complex is
+/-- The identification of the terms of the row $`0` placed in the degrees of the total complex is
 the identity. -/
 @[simp]
 lemma totalRowXIso_zero (K : HomologicalComplex₂ C (down ℕ) (down ℕ)) (p : ℕ) :
@@ -157,16 +166,16 @@ lemma totalRowXIso_zero (K : HomologicalComplex₂ C (down ℕ) (down ℕ)) (p :
   (rfl)
 
 omit [HasFiniteCoproducts C] in
-/-- The identification of the terms of the row `s + 1` placed in the degrees of the total complex
-goes through the row `s` of `K.rowsSucc`. -/
+/-- The identification of the terms of the row $`s + 1` placed in the degrees of the total complex
+goes through the row {lean}`s` of {lean}`K.rowsSucc`. -/
 lemma totalRowXIso_succ (K : HomologicalComplex₂ C (down ℕ) (down ℕ)) (s p : ℕ) :
     K.totalRowXIso (s + 1) p =
       (K.rowsSucc.totalRow s).extendXIso (embeddingDownNatAdd 1)
         (embeddingDownNatAdd_f 1 (p + s)) ≪≫ K.rowsSucc.totalRowXIso s p :=
   (rfl)
 
-/-- The inclusion of the summand `(K.X p).X q`, for `s ≤ q`, into the total complex of the rows
-`≥ s` in degree `n = p + q`. -/
+/-- The inclusion of the summand {lean}`(K.X p).X q`, for $`s \le q`, into the total complex of the
+rows $`\ge s` in degree $`n = p + q`. -/
 def ιTotalRowsGE (K : HomologicalComplex₂ C (down ℕ) (down ℕ)) :
     (s p q n : ℕ) → s ≤ q → p + q = n → ((K.X p).X q ⟶ (K.totalRowsGE s).X n)
   | 0, p, q, n, _, h => K.ιTotal (down ℕ) p q n h
@@ -180,9 +189,10 @@ def ιTotalRowsGE (K : HomologicalComplex₂ C (down ℕ) (down ℕ)) :
 
 variable (K : HomologicalComplex₂ C (down ℕ) (down ℕ))
 
-/-- The inclusion of a summand into the total complex of the rows `≥ s + 1` is that of the bicomplex
-of rows `≥ 1` into its rows `≥ s`, placed one degree higher. Unfolding `ιTotalRowsGE` by `simp`
-would loop, as its only equation lemma is the unfolding of its recursive definition. -/
+/-- The inclusion of a summand into the total complex of the rows $`\ge s + 1` is that of the
+bicomplex of rows $`\ge 1` into its rows $`\ge s`, placed one degree higher. Unfolding
+{name}`ιTotalRowsGE` by {tactic}`simp` would loop, as its only equation lemma is the unfolding of
+its recursive definition. -/
 lemma ιTotalRowsGE_succ (s p q n : ℕ) (hs : s + 1 ≤ q + 1) (h : p + (q + 1) = n + 1) :
     K.ιTotalRowsGE (s + 1) p (q + 1) (n + 1) hs h =
       K.rowsSucc.ιTotalRowsGE s p q n (by omega) (by omega) ≫
@@ -190,35 +200,35 @@ lemma ιTotalRowsGE_succ (s p q n : ℕ) (hs : s + 1 ≤ q + 1) (h : p + (q + 1)
           (embeddingDownNatAdd_f 1 n)).inv := by
   rw [ιTotalRowsGE]
 
-/-- The projection onto the total complex of the rows `≥ 0` is the identity. -/
+/-- The projection onto the total complex of the rows $`\ge 0` is the identity. -/
 @[simp]
 lemma toTotalRowsGE_zero : K.toTotalRowsGE 0 = 𝟙 _ := (rfl)
 
-/-- The inclusion of the row `0` into the total complex of the rows `≥ 0` is the inclusion
-`HomologicalComplex₂.rowZeroι` of the row `0` into the total complex. -/
+/-- The inclusion of the row $`0` into the total complex of the rows $`\ge 0` is the inclusion
+{name}`HomologicalComplex₂.rowZeroι` of the row $`0` into the total complex. -/
 @[simp]
 lemma totalRowι_zero : K.totalRowι 0 = K.rowZeroι := (rfl)
 
-/-- The projection of the total complex onto the rows `≥ 1` drops row `0`. -/
+/-- The projection of the total complex onto the rows $`\ge 1` drops row $`0`. -/
 @[simp]
 lemma totalRowsGEMap_zero : K.totalRowsGEMap 0 = K.dropRowZero := (rfl)
 
-/-- The projection of the rows `≥ s + 1` onto the rows `≥ s + 2` is that of the rows `≥ s` of the
-bicomplex of rows `≥ 1` onto its rows `≥ s + 1`, placed one degree higher. -/
+/-- The projection of the rows $`\ge s + 1` onto the rows $`\ge s + 2` is that of the rows $`\ge s`
+of the bicomplex of rows $`\ge 1` onto its rows $`\ge s + 1`, placed one degree higher. -/
 lemma totalRowsGEMap_succ (s : ℕ) :
     K.totalRowsGEMap (s + 1) =
       HomologicalComplex.extendMap (K.rowsSucc.totalRowsGEMap s) (embeddingDownNatAdd 1) :=
   (rfl)
 
-/-- The projection onto the total complex of the rows `≥ s + 1` drops row `0` and then projects
-the rows `≥ 1` onto their rows `≥ s`. -/
+/-- The projection onto the total complex of the rows $`\ge s + 1` drops row $`0` and then projects
+the rows $`\ge 1` onto their rows $`\ge s`. -/
 lemma toTotalRowsGE_succ (s : ℕ) :
     K.toTotalRowsGE (s + 1) = K.dropRowZero ≫
       HomologicalComplex.extendMap (K.rowsSucc.toTotalRowsGE s) (embeddingDownNatAdd 1) :=
   (rfl)
 
-/-- The projection onto the total complex of the rows `≥ s` is the identity on the summands of the
-rows `≥ s`. -/
+/-- The projection onto the total complex of the rows $`\ge s` is the identity on the summands of
+the rows $`\ge s`. -/
 @[reassoc (attr := simp)]
 lemma ιTotal_toTotalRowsGE_f (s p q n : ℕ) (hs : s ≤ q) (h : p + q = n) :
     K.ιTotal (down ℕ) p q n h ≫ (K.toTotalRowsGE s).f n = K.ιTotalRowsGE s p q n hs h := by
@@ -231,7 +241,7 @@ lemma ιTotal_toTotalRowsGE_f (s p q n : ℕ) (hs : s ≤ q) (h : p + q = n) :
       HomologicalComplex.extendMap_f _ (embeddingDownNatAdd 1) (embeddingDownNatAdd_f 1 n),
       reassoc_of% (ih K.rowsSucc q n (by omega) (by omega))]
 
-/-- The projection onto the total complex of the rows `≥ s` vanishes on the rows `< s`. -/
+/-- The projection onto the total complex of the rows $`\ge s` vanishes on the rows $`< s`. -/
 @[reassoc (attr := simp)]
 lemma ιTotal_toTotalRowsGE_f_of_lt (s p q n : ℕ) (hq : q < s) (h : p + q = n) :
     K.ιTotal (down ℕ) p q n h ≫ (K.toTotalRowsGE s).f n = 0 := by
@@ -245,8 +255,8 @@ lemma ιTotal_toTotalRowsGE_f_of_lt (s p q n : ℕ) (hq : q < s) (h : p + q = n)
         HomologicalComplex.extendMap_f _ (embeddingDownNatAdd 1) (embeddingDownNatAdd_f 1 n),
         reassoc_of% (ih K.rowsSucc q n (by omega) (by omega))]
 
-/-- The inclusion of the row `s` into the total complex of the rows `≥ s` is the inclusion of the
-summands `(K.X p).X s`. -/
+/-- The inclusion of the row {lean}`s` into the total complex of the rows $`\ge s` is the inclusion
+of the summands {lean}`(K.X p).X s`. -/
 @[reassoc (attr := simp)]
 lemma totalRowXIso_inv_totalRowι_f (s p : ℕ) :
     (K.totalRowXIso s p).inv ≫ (K.totalRowι s).f (p + s) =
@@ -261,7 +271,8 @@ lemma totalRowXIso_inv_totalRowι_f (s p : ℕ) :
         (embeddingDownNatAdd_f 1 (p + s)),
       reassoc_of% (ih K.rowsSucc)]
 
-/-- The projections onto the total complexes of the rows `≥ s` and `≥ s + 1` are compatible. -/
+/-- The projections onto the total complexes of the rows $`\ge s` and $`\ge s + 1` are compatible.
+-/
 @[reassoc (attr := simp)]
 lemma toTotalRowsGE_comp_totalRowsGEMap (s : ℕ) :
     K.toTotalRowsGE s ≫ K.totalRowsGEMap s = K.toTotalRowsGE (s + 1) := by
@@ -270,8 +281,8 @@ lemma toTotalRowsGE_comp_totalRowsGEMap (s : ℕ) :
   | succ s ih =>
     simp [toTotalRowsGE, totalRowsGEMap, ← HomologicalComplex.extendMap_comp, ih]
 
-/-- The projection of the total complex of the rows `≥ s` onto that of the rows `≥ s + 1` is the
-identity on the summands of the rows `≥ s + 1`. -/
+/-- The projection of the total complex of the rows $`\ge s` onto that of the rows $`\ge s + 1` is
+the identity on the summands of the rows $`\ge s + 1`. -/
 @[reassoc (attr := simp)]
 lemma ιTotalRowsGE_totalRowsGEMap_f (s p q n : ℕ) (hs : s + 1 ≤ q) (h : p + q = n) :
     K.ιTotalRowsGE s p q n (by omega) h ≫ (K.totalRowsGEMap s).f n =
@@ -279,15 +290,16 @@ lemma ιTotalRowsGE_totalRowsGEMap_f (s p q n : ℕ) (hs : s + 1 ≤ q) (h : p +
   simp only [← K.ιTotal_toTotalRowsGE_f, Category.assoc, ← HomologicalComplex.comp_f,
     toTotalRowsGE_comp_totalRowsGEMap]
 
-/-- The projection of the total complex of the rows `≥ s` onto that of the rows `≥ s + 1` vanishes
-on the summands of the row `s`. -/
+/-- The projection of the total complex of the rows $`\ge s` onto that of the rows $`\ge s + 1`
+vanishes on the summands of the row {lean}`s`. -/
 @[reassoc (attr := simp)]
 lemma ιTotalRowsGE_self_totalRowsGEMap_f (s p n : ℕ) (h : p + s = n) :
     K.ιTotalRowsGE s p s n le_rfl h ≫ (K.totalRowsGEMap s).f n = 0 := by
   simp only [← K.ιTotal_toTotalRowsGE_f, Category.assoc, ← HomologicalComplex.comp_f,
     toTotalRowsGE_comp_totalRowsGEMap, K.ιTotal_toTotalRowsGE_f_of_lt (s + 1) p s n (by omega)]
 
-/-- The row `s` is killed by the projection onto the total complex of the rows `≥ s + 1`. -/
+/-- The row {lean}`s` is killed by the projection onto the total complex of the rows $`\ge s + 1`.
+-/
 @[reassoc (attr := simp)]
 lemma totalRowι_comp_totalRowsGEMap (s : ℕ) :
     K.totalRowι s ≫ K.totalRowsGEMap s = 0 := by
@@ -295,7 +307,7 @@ lemma totalRowι_comp_totalRowsGEMap (s : ℕ) :
   | zero => exact K.rowZeroι_dropRowZero
   | succ s ih => simp [totalRowι, totalRowsGEMap, ← HomologicalComplex.extendMap_comp, ih]
 
-/-- The total complex of the rows `≥ s` vanishes below degree `s`. -/
+/-- The total complex of the rows $`\ge s` vanishes below degree {lean}`s`. -/
 lemma isZero_totalRowsGE_X (s n : ℕ) (hn : n < s) : IsZero ((K.totalRowsGE s).X n) := by
   induction s generalizing K n with
   | zero => omega
@@ -307,7 +319,9 @@ lemma isZero_totalRowsGE_X (s n : ℕ) (hn : n < s) : IsZero ((K.totalRowsGE s).
         ((K.rowsSucc.totalRowsGE s).extendXIso (embeddingDownNatAdd 1)
           (embeddingDownNatAdd_f 1 n))
 
-/-- The short complex `row s ⟶ Tot (rows ≥ s) ⟶ Tot (rows ≥ s + 1)`. -/
+/-- The short complex
+$`\operatorname{row}(s) \to \operatorname{Tot}(\operatorname{rows} \ge s) \to \operatorname{Tot}(\operatorname{rows} \ge s + 1)`.
+-/
 abbrev totalRowShortComplex (s : ℕ) : ShortComplex (ChainComplex C ℕ) :=
   ShortComplex.mk (K.totalRowι s) (K.totalRowsGEMap s) (K.totalRowι_comp_totalRowsGEMap s)
 
@@ -319,7 +333,8 @@ variable {C : Type*} [Category* C] [Preadditive C] [HasFiniteCoproducts C] [HasZ
 
 /-! ### Morphisms of bicomplexes -/
 
-/-- The morphism of the total complexes of the rows `≥ s` induced by a morphism of bicomplexes. -/
+/-- The morphism of the total complexes of the rows $`\ge s` induced by a morphism of bicomplexes.
+-/
 def mapTotalRowsGE : (s : ℕ) → {K L : HomologicalComplex₂ C (down ℕ) (down ℕ)} → (K ⟶ L) →
     (K.totalRowsGE s ⟶ L.totalRowsGE s)
   | 0, _, _, φ => total.map φ (down ℕ)
@@ -328,12 +343,12 @@ def mapTotalRowsGE : (s : ℕ) → {K L : HomologicalComplex₂ C (down ℕ) (do
 
 variable {K L M : HomologicalComplex₂ C (down ℕ) (down ℕ)} (φ : K ⟶ L) (ψ : L ⟶ M)
 
-/-- On the rows `≥ 0`, the morphism of total complexes is that of the whole total complexes. -/
+/-- On the rows $`\ge 0`, the morphism of total complexes is that of the whole total complexes. -/
 @[simp]
 lemma mapTotalRowsGE_zero : mapTotalRowsGE 0 φ = total.map φ (down ℕ) := (rfl)
 
-/-- On the rows `≥ s + 1`, the morphism of total complexes is that of the rows `≥ s` of the
-bicomplexes of rows `≥ 1`, placed one degree higher. -/
+/-- On the rows $`\ge s + 1`, the morphism of total complexes is that of the rows $`\ge s` of the
+bicomplexes of rows $`\ge 1`, placed one degree higher. -/
 lemma mapTotalRowsGE_succ (s : ℕ) :
     mapTotalRowsGE (s + 1) φ =
       HomologicalComplex.extendMap (mapTotalRowsGE s (rowsSuccMap φ)) (embeddingDownNatAdd 1) :=
@@ -353,7 +368,7 @@ lemma mapTotalRowsGE_comp (s : ℕ) :
   | succ s ih =>
     simp only [mapTotalRowsGE_succ, rowsSuccMap_comp, ih, HomologicalComplex.extendMap_comp]
 
-/-- The projections onto the total complexes of the rows `≥ s` are natural. -/
+/-- The projections onto the total complexes of the rows $`\ge s` are natural. -/
 @[reassoc]
 lemma toTotalRowsGE_naturality (s : ℕ) :
     K.toTotalRowsGE s ≫ mapTotalRowsGE s φ = total.map φ (down ℕ) ≫ L.toTotalRowsGE s := by
@@ -364,7 +379,7 @@ lemma toTotalRowsGE_naturality (s : ℕ) :
       ← HomologicalComplex.extendMap_comp, ih]
     rw [HomologicalComplex.extendMap_comp, dropRowZero_naturality_assoc]
 
-/-- The projections of the total complexes of the rows `≥ s` onto the rows `≥ s + 1` are
+/-- The projections of the total complexes of the rows $`\ge s` onto the rows $`\ge s + 1` are
 natural. -/
 @[reassoc]
 lemma totalRowsGEMap_naturality (s : ℕ) :
@@ -376,8 +391,8 @@ lemma totalRowsGEMap_naturality (s : ℕ) :
   | succ s ih =>
     simp only [mapTotalRowsGE_succ, totalRowsGEMap_succ, ← HomologicalComplex.extendMap_comp, ih]
 
-/-- On the summand `(K.X p).X q`, `s ≤ q`, the morphism of the total complexes of the rows `≥ s`
-is the component `(φ.f p).f q`. -/
+/-- On the summand {lean}`(K.X p).X q`, $`s \le q`, the morphism of the total complexes of the rows
+$`\ge s` is the component {lean}`(φ.f p).f q`. -/
 @[reassoc (attr := simp)]
 lemma ιTotalRowsGE_mapTotalRowsGE_f (s p q n : ℕ) (hs : s ≤ q) (h : p + q = n) :
     K.ιTotalRowsGE s p q n hs h ≫ (mapTotalRowsGE s φ).f n =
@@ -386,7 +401,7 @@ lemma ιTotalRowsGE_mapTotalRowsGE_f (s p q n : ℕ) (hs : s ≤ q) (h : p + q =
     ← HomologicalComplex.comp_f, toTotalRowsGE_naturality, HomologicalComplex.comp_f,
     ιTotal_map_assoc]
 
-/-- The morphism of the rows `s`, placed in the degrees they occupy in the total complexes,
+/-- The morphism of the rows {lean}`s`, placed in the degrees they occupy in the total complexes,
 induced by a morphism of bicomplexes. -/
 def mapTotalRow : (s : ℕ) → {K L : HomologicalComplex₂ C (down ℕ) (down ℕ)} → (K ⟶ L) →
     (K.totalRow s ⟶ L.totalRow s)
@@ -395,7 +410,7 @@ def mapTotalRow : (s : ℕ) → {K L : HomologicalComplex₂ C (down ℕ) (down 
     HomologicalComplex.extendMap (mapTotalRow s (rowsSuccMap φ)) (embeddingDownNatAdd 1)
 
 omit [HasFiniteCoproducts C] in
-/-- On the row `0`, the morphism of rows is the morphism induced by `φ` on the rows `0`. -/
+/-- On the row $`0`, the morphism of rows is the morphism induced by {lean}`φ` on the rows $`0`. -/
 @[simp]
 lemma mapTotalRow_zero :
     mapTotalRow 0 φ =
@@ -403,8 +418,8 @@ lemma mapTotalRow_zero :
   (rfl)
 
 omit [HasFiniteCoproducts C] in
-/-- On the row `s + 1`, the morphism of rows is that of the rows `s` of the bicomplexes of rows
-`≥ 1`, placed one degree higher. -/
+/-- On the row $`s + 1`, the morphism of rows is that of the rows {lean}`s` of the bicomplexes of
+rows $`\ge 1`, placed one degree higher. -/
 lemma mapTotalRow_succ (s : ℕ) :
     mapTotalRow (s + 1) φ =
       HomologicalComplex.extendMap (mapTotalRow s (rowsSuccMap φ)) (embeddingDownNatAdd 1) :=
@@ -428,7 +443,8 @@ lemma mapTotalRow_comp (s : ℕ) :
   | succ s ih =>
     simp only [mapTotalRow_succ, rowsSuccMap_comp, ih, HomologicalComplex.extendMap_comp]
 
-/-- The inclusions of the rows `s` into the total complexes of the rows `≥ s` are natural. -/
+/-- The inclusions of the rows {lean}`s` into the total complexes of the rows $`\ge s` are natural.
+-/
 @[reassoc]
 lemma totalRowι_naturality (s : ℕ) :
     K.totalRowι s ≫ mapTotalRowsGE s φ = mapTotalRow s φ ≫ L.totalRowι s := by
@@ -446,14 +462,15 @@ section Abelian
 
 variable {C : Type*} [Category* C] [Abelian C] (K : HomologicalComplex₂ C (down ℕ) (down ℕ))
 
-/-- The short complex `row s ⟶ Tot (rows ≥ s) ⟶ Tot (rows ≥ s + 1)` is short exact; it is split
-in each degree. -/
+/-- The short complex
+$`\operatorname{row}(s) \to \operatorname{Tot}(\operatorname{rows} \ge s) \to \operatorname{Tot}(\operatorname{rows} \ge s + 1)`
+is short exact; it is split in each degree. -/
 lemma totalRowShortComplex_shortExact (s : ℕ) : (K.totalRowShortComplex s).ShortExact := by
   induction s generalizing K with
   | zero => exact K.rowZeroShortComplex_shortExact
   | succ s ih => exact (ih K.rowsSucc).extend (embeddingDownNatAdd 1)
 
-/-- The total complex of the rows `≥ s` is a quotient of the total complex. -/
+/-- The total complex of the rows $`\ge s` is a quotient of the total complex. -/
 instance epi_toTotalRowsGE (s : ℕ) : Epi (K.toTotalRowsGE s) := by
   induction s with
   | zero => rw [toTotalRowsGE_zero]; infer_instance
@@ -462,8 +479,8 @@ instance epi_toTotalRowsGE (s : ℕ) : Epi (K.toTotalRowsGE s) := by
     rw [← toTotalRowsGE_comp_totalRowsGEMap]
     infer_instance
 
-/-- The homology of the row `s` placed in the degrees of the total complex: in degree `k + s` it
-is the homology of the row `s` in degree `k`. -/
+/-- The homology of the row {lean}`s` placed in the degrees of the total complex: in degree $`k + s`
+it is the homology of the row {lean}`s` in degree {lean}`k`. -/
 def totalRowHomologyIso (K : HomologicalComplex₂ C (down ℕ) (down ℕ)) : (s k : ℕ) →
     (K.totalRow s).homology (k + s) ≅
       (((HomologicalComplex.eval C (down ℕ) s).mapHomologicalComplex (down ℕ)).obj K).homology k
@@ -474,22 +491,22 @@ def totalRowHomologyIso (K : HomologicalComplex₂ C (down ℕ) (down ℕ)) : (s
       (embeddingDownNatAdd_f 1 (k + s)) ≪≫
       totalRowHomologyIso K.rowsSucc s k
 
-/-- The identification of the homology of the row `0` placed in the degrees of the total complex
+/-- The identification of the homology of the row $`0` placed in the degrees of the total complex
 is the identity. -/
 @[simp]
 lemma totalRowHomologyIso_zero (k : ℕ) : K.totalRowHomologyIso 0 k = Iso.refl _ :=
   (rfl)
 
-/-- The identification of the homology of the row `s + 1` placed in the degrees of the total
-complex goes through the row `s` of `K.rowsSucc`. -/
+/-- The identification of the homology of the row $`s + 1` placed in the degrees of the total
+complex goes through the row {lean}`s` of {lean}`K.rowsSucc`. -/
 lemma totalRowHomologyIso_succ (s k : ℕ) :
     K.totalRowHomologyIso (s + 1) k =
       (K.rowsSucc.totalRow s).extendHomologyIso (embeddingDownNatAdd 1)
         (embeddingDownNatAdd_f 1 (k + s)) ≪≫ K.rowsSucc.totalRowHomologyIso s k :=
   (rfl)
 
-/-- The cycles of the row `s` placed in the degrees of the total complex: in degree `k + s` they
-are the cycles of the row `s` in degree `k`. -/
+/-- The cycles of the row {lean}`s` placed in the degrees of the total complex: in degree $`k + s`
+they are the cycles of the row {lean}`s` in degree {lean}`k`. -/
 def totalRowCyclesIso (K : HomologicalComplex₂ C (down ℕ) (down ℕ)) : (s k : ℕ) →
     (K.totalRow s).cycles (k + s) ≅
       (((HomologicalComplex.eval C (down ℕ) s).mapHomologicalComplex (down ℕ)).obj K).cycles k
@@ -500,8 +517,8 @@ def totalRowCyclesIso (K : HomologicalComplex₂ C (down ℕ) (down ℕ)) : (s k
       (embeddingDownNatAdd_f 1 (k + s)) ≪≫
       totalRowCyclesIso K.rowsSucc s k
 
-/-- The identification `HomologicalComplex₂.totalRowCyclesIso` is compatible with the inclusions
-of the cycles and with `HomologicalComplex₂.totalRowXIso`. -/
+/-- The identification {name}`HomologicalComplex₂.totalRowCyclesIso` is compatible with the
+inclusions of the cycles and with {name}`HomologicalComplex₂.totalRowXIso`. -/
 @[reassoc (attr := simp)]
 lemma totalRowCyclesIso_hom_iCycles (s k : ℕ) :
     (K.totalRowCyclesIso s k).hom ≫
@@ -515,9 +532,9 @@ lemma totalRowCyclesIso_hom_iCycles (s k : ℕ) :
     exact (congrArg _ (ih K.rowsSucc)).trans
       (HomologicalComplex.extendCyclesIso_hom_iCycles_assoc _ _ _ _)
 
-/-- The identifications `HomologicalComplex₂.totalRowCyclesIso` and
-`HomologicalComplex₂.totalRowHomologyIso` are compatible with the projections of the cycles onto
-the homology. -/
+/-- The identifications {name}`HomologicalComplex₂.totalRowCyclesIso` and
+{name}`HomologicalComplex₂.totalRowHomologyIso` are compatible with the projections of the cycles
+onto the homology. -/
 @[reassoc]
 lemma homologyπ_totalRowHomologyIso_hom (s k : ℕ) :
     (K.totalRow s).homologyπ (k + s) ≫ (K.totalRowHomologyIso s k).hom =
@@ -532,7 +549,8 @@ lemma homologyπ_totalRowHomologyIso_hom (s k : ℕ) :
     exact (HomologicalComplex.homologyπ_extendHomologyIso_hom_assoc _ _ _ _).trans
       (congrArg _ (ih K.rowsSucc))
 
-/-- The row `s` placed in the degrees of the total complex has no homology below degree `s`. -/
+/-- The row {lean}`s` placed in the degrees of the total complex has no homology below degree
+{lean}`s`. -/
 lemma isZero_totalRow_homology (s n : ℕ) (hn : n < s) : IsZero ((K.totalRow s).homology n) := by
   induction s generalizing K n with
   | zero => omega
@@ -546,21 +564,22 @@ lemma isZero_totalRow_homology (s n : ℕ) (hn : n < s) : IsZero ((K.totalRow s)
 
 /-! ### The row filtration of the total complex -/
 
-/-- The filtration of the total complex of `K` by its rows `< q`, a subcomplex since the vertical
-differentials lower the row index. The total complex is regarded as a cochain complex indexed by
-`ℤ`, the chain degree `n` being placed in degree `-n`, as the spectral sequences of filtered
-complexes are cohomological. -/
+/-- The filtration of the total complex of {lean}`K` by its rows $`< q`, a subcomplex since the
+vertical differentials lower the row index. The total complex is regarded as a cochain complex
+indexed by $`\mathbb{Z}`, the chain degree $`n` being placed in degree $`-n`, as the spectral
+sequences of filtered complexes are cohomological. -/
 def rowFiltration (q : ℤ) : Subobject ((K.total (down ℕ)).extend embeddingDownNat) :=
   kernelSubobject (HomologicalComplex.extendMap (K.toTotalRowsGE q.toNat) embeddingDownNat)
 
-/-- The rows `< s` form the kernel of the projection onto the total complex of the rows `≥ s`. -/
+/-- The rows $`< s` form the kernel of the projection onto the total complex of the rows $`\ge s`.
+-/
 lemma rowFiltration_natCast (s : ℕ) :
     K.rowFiltration s =
       kernelSubobject (HomologicalComplex.extendMap (K.toTotalRowsGE s) embeddingDownNat) := by
   simp [rowFiltration]
 
-/-- The rows `< s + 1` form the kernel of the projection onto the total complex of the rows
-`≥ s + 1`, which factors through that onto the rows `≥ s`. -/
+/-- The rows $`< s + 1` form the kernel of the projection onto the total complex of the rows
+$`\ge s + 1`, which factors through that onto the rows $`\ge s`. -/
 lemma rowFiltration_natCast_add_one (s : ℕ) :
     K.rowFiltration (s + 1) =
       kernelSubobject (HomologicalComplex.extendMap (K.toTotalRowsGE s) embeddingDownNat ≫
@@ -578,29 +597,29 @@ lemma monotone_rowFiltration : Monotone K.rowFiltration := by
         rw [← HomologicalComplex.extendMap_comp, toTotalRowsGE_comp_totalRowsGEMap])
   exact this.comp fun _ _ h ↦ Int.toNat_le_toNat h
 
-/-- The row filtration at `q` only depends on `q.toNat`. -/
+/-- The row filtration at {lean}`q` only depends on {lean}`q.toNat`. -/
 lemma rowFiltration_toNat (q : ℤ) : K.rowFiltration q = K.rowFiltration q.toNat := by
   simp [rowFiltration]
 
-/-- The kernel of the projection of the total complex of the rows `≥ s` onto that of the rows
-`≥ s + 1` is the row `s`, placed in the degrees it occupies in the total complex. -/
+/-- The kernel of the projection of the total complex of the rows $`\ge s` onto that of the rows
+$`\ge s + 1` is the row {lean}`s`, placed in the degrees it occupies in the total complex. -/
 def kernelTotalRowsGEMapIso (s : ℕ) :
     kernel (HomologicalComplex.extendMap (K.totalRowsGEMap s) embeddingDownNat) ≅
       (K.totalRow s).extend embeddingDownNat :=
   (kernelIsKernel _).conePointUniqueUpToIso
     ((K.totalRowShortComplex_shortExact s).extend embeddingDownNat).fIsKernel
 
-/-- The isomorphism `HomologicalComplex₂.kernelTotalRowsGEMapIso` is compatible with the inclusion
-of the row `s`. -/
+/-- The isomorphism {name}`HomologicalComplex₂.kernelTotalRowsGEMapIso` is compatible with the
+inclusion of the row {lean}`s`. -/
 @[reassoc (attr := simp)]
 lemma kernelTotalRowsGEMapIso_hom_totalRowι (s : ℕ) :
     (K.kernelTotalRowsGEMapIso s).hom ≫
       HomologicalComplex.extendMap (K.totalRowι s) embeddingDownNat = kernel.ι _ :=
   (kernelIsKernel _).conePointUniqueUpToIso_hom_comp _ WalkingParallelPair.zero
 
-/-- The quotient of the rows `< s + 1` by the rows `< s` of the total complex of `K` is the row
-`s`, placed in the degrees it occupies in the total complex
-(`HomologicalComplex₂.π_rowFiltrationGradedIso_hom_totalRowι`). -/
+/-- The quotient of the rows $`< s + 1` by the rows $`< s` of the total complex of {lean}`K` is the
+row {lean}`s`, placed in the degrees it occupies in the total complex
+({forward}`HomologicalComplex₂.π_rowFiltrationGradedIso_hom_totalRowι`). -/
 def rowFiltrationGradedIso (s : ℕ) :
     cokernel ((CochainComplex.filtrationFunctor K.rowFiltration K.monotone_rowFiltration).map
       (homOfLE (CochainComplex.coe_le_coe_of_eq_add_one (rfl : (s : ℤ) = s) rfl))) ≅
@@ -613,9 +632,9 @@ def rowFiltrationGradedIso (s : ℕ) :
       (by rw [CochainComplex.filtrationEInt_coe, rowFiltration_natCast_add_one]) _ ≪≫
     K.kernelTotalRowsGEMapIso s
 
-/-- The identification `HomologicalComplex₂.rowFiltrationGradedIso` of the graded piece with the
-row `s` is induced by the projection of the rows `< s + 1` onto the total complex of the rows
-`≥ s`. -/
+/-- The identification {name}`HomologicalComplex₂.rowFiltrationGradedIso` of the graded piece with
+the row {lean}`s` is induced by the projection of the rows $`< s + 1` onto the total complex of the
+rows $`\ge s`. -/
 @[reassoc (attr := simp)]
 lemma π_rowFiltrationGradedIso_hom_totalRowι (s : ℕ) :
     cokernel.π _ ≫ (K.rowFiltrationGradedIso s).hom ≫
@@ -626,14 +645,14 @@ lemma π_rowFiltrationGradedIso_hom_totalRowι (s : ℕ) :
       HomologicalComplex.extendMap (K.toTotalRowsGE s) embeddingDownNat := by
   simp [rowFiltrationGradedIso]
 
-/-- The row filtration is trivial in the rows `≤ 0`. -/
+/-- The row filtration is trivial in the rows $`\le 0`. -/
 lemma rowFiltration_eq_bot (q : ℤ) (hq : q ≤ 0) : K.rowFiltration q = ⊥ := by
   rw [rowFiltration_toNat, show q.toNat = 0 by omega, rowFiltration_natCast, toTotalRowsGE_zero,
     HomologicalComplex.extendMap_id]
   exact Subobject.mk_eq_bot_iff_zero.2 (kernel.ι_of_mono _)
 
-/-- The summand `(K.X p).X q` of the total complex in degree `n`, placed in degree `-n`, lies in
-the rows `< b` when `q < b`. -/
+/-- The summand {lean}`(K.X p).X q` of the total complex in degree {lean}`n`, placed in degree
+$`-n`, lies in the rows $`< b` when $`q < b`. -/
 lemma exists_lift_ιTotal_rowFiltration (b : ℤ) (p q n : ℕ) (hq : (q : ℤ) < b) (h : p + q = n) :
     ∃ g : (K.X p).X q ⟶ (K.rowFiltration b : CochainComplex C ℤ).X (-n),
       g ≫ (K.rowFiltration b).arrow.f (-n) = K.ιTotal (down ℕ) p q n h ≫
@@ -649,8 +668,8 @@ lemma exists_lift_ιTotal_rowFiltration (b : ℤ) (p q n : ℕ) (hq : (q : ℤ) 
   refine ⟨l ≫ (kernelSubobjectIso a).inv.f (-n), ?_⟩
   simpa [← HomologicalComplex.comp_f] using hl
 
-/-- The quotient of the total complex of `K` by its rows `< b` has no cohomology in degrees
-`> -b`: it is the total complex of the rows `≥ b`, which lives in the chain degrees `≥ b`. -/
+/-- The quotient of the total complex of {lean}`K` by its rows $`< b` has no cohomology in degrees
+$`> -b`: it is the total complex of the rows $`\ge b`, which lives in the chain degrees $`\ge b`. -/
 lemma isZero_homology_cokernel_rowFiltration_arrow (b m : ℤ) (hm : -b < m) :
     IsZero ((cokernel (K.rowFiltration b).arrow).homology m) := by
   have hX : IsZero (((K.totalRowsGE b.toNat).extend embeddingDownNat).X m) := by
@@ -667,34 +686,36 @@ lemma isZero_homology_cokernel_rowFiltration_arrow (b m : ℤ) (hm : -b < m) :
 
 /-! ### The spectral sequence -/
 
-/-- The spectral object of the filtration of the total complex of `K` (extended to `ℤ`) by its
-rows. Its spectral sequence is `HomologicalComplex₂.rowFiltrationSpectralSequence`, its abutment
-is the homology of the total complex (`HomologicalComplex₂.rowFiltrationAbutmentIso`), and its
-limit objects and abutment filtration give the convergence of that spectral sequence. -/
+/-- The spectral object of the filtration of the total complex of {lean}`K` (extended to
+$`\mathbb{Z}`) by its rows. Its spectral sequence is
+{forward}`HomologicalComplex₂.rowFiltrationSpectralSequence`, its abutment is the homology of the
+total complex ({forward}`HomologicalComplex₂.rowFiltrationAbutmentIso`), and its limit objects and
+abutment filtration give the convergence of that spectral sequence. -/
 abbrev rowFiltrationSpectralObject :=
   CochainComplex.spectralObject
     (CochainComplex.filtrationFunctor K.rowFiltration K.monotone_rowFiltration)
 
-/-- The spectral sequence of the filtration of the total complex of `K` by its rows. It uses
-Mathlib's cohomological indexing, in which the first page is numbered `2`: its object at `(p, q)`
-is `H_k` of the row `q` with `p = -(k + 2q)`
-(`HomologicalComplex₂.rowFiltrationSpectralSequenceFirstPageXIso`). -/
+/-- The spectral sequence of the filtration of the total complex of {lean}`K` by its rows. It uses
+Mathlib's cohomological indexing, in which the first page is numbered $`2`: its object at $`(p, q)`
+is $`H_k` of the row $`q` with $`p = -(k + 2q)`
+({forward}`HomologicalComplex₂.rowFiltrationSpectralSequenceFirstPageXIso`). -/
 abbrev rowFiltrationSpectralSequence :=
   CochainComplex.spectralSequence
     (CochainComplex.filtrationFunctor K.rowFiltration K.monotone_rowFiltration)
 
-/-- The object at `(p, s)` on the first page (numbered `2`) of the spectral sequence of the row
-filtration is the cohomology in degree `p + s` of the row `s`, placed in the degrees it occupies
-in the total complex. -/
+/-- The object at $`(p, s)` on the first page (numbered $`2`) of the spectral sequence of the row
+filtration is the cohomology in degree $`p + s` of the row {lean}`s`, placed in the degrees it
+occupies in the total complex. -/
 def rowFiltrationSpectralSequenceFirstPageXIsoTotalRow (p : ℤ) (s : ℕ) :
     (K.rowFiltrationSpectralSequence.page 2).X (p, s) ≅
       ((K.totalRow s).extend embeddingDownNat).homology (p + s) :=
   CochainComplex.spectralSequenceFirstPageXIsoCokernel _ (p, s) s (s + 1) rfl rfl (p + s) rfl ≪≫
     (HomologicalComplex.homologyFunctor C (up ℤ) (p + s)).mapIso (K.rowFiltrationGradedIso s)
 
-/-- The identification `HomologicalComplex₂.rowFiltrationSpectralSequenceFirstPageXIsoTotalRow` is
-that of the first page with the cohomology of the graded pieces, followed by
-`HomologicalComplex₂.rowFiltrationGradedIso`. -/
+/-- The identification
+{name}`HomologicalComplex₂.rowFiltrationSpectralSequenceFirstPageXIsoTotalRow` is that of the first
+page with the cohomology of the graded pieces, followed by
+{name}`HomologicalComplex₂.rowFiltrationGradedIso`. -/
 lemma rowFiltrationSpectralSequenceFirstPageXIsoTotalRow_eq (p : ℤ) (s : ℕ) :
     K.rowFiltrationSpectralSequenceFirstPageXIsoTotalRow p s =
       CochainComplex.spectralSequenceFirstPageXIsoCokernel _ (p, s) s (s + 1) rfl rfl (p + s)
@@ -702,9 +723,10 @@ lemma rowFiltrationSpectralSequenceFirstPageXIsoTotalRow_eq (p : ℤ) (s : ℕ) 
       HomologicalComplex.homologyMapIso (K.rowFiltrationGradedIso s) (p + s) :=
   (rfl)
 
-/-- **The first page of the spectral sequence of the row filtration** is the homology of the rows:
-its object at `(p, s)`, with `p + 2s + k = 0`, is the homology in degree `k` of the row `s`
-`⋯ ⟶ (K.X 1).X s ⟶ (K.X 0).X s` of `K`, formed by the horizontal differentials. -/
+/-- *The first page of the spectral sequence of the row filtration* is the homology of the rows: its
+object at $`(p, s)`, with $`p + 2s + k = 0`, is the homology in degree {lean}`k` of the row
+{lean}`s` of {lean}`K`, the complex ending in {lean}`(K.X 1).X s ⟶ (K.X 0).X s` formed by the
+horizontal differentials. -/
 def rowFiltrationSpectralSequenceFirstPageXIso (p : ℤ) (s k : ℕ) (hp : p + 2 * s + k = 0) :
     (K.rowFiltrationSpectralSequence.page 2).X (p, s) ≅
       (((HomologicalComplex.eval C (down ℕ) s).mapHomologicalComplex (down ℕ)).obj K).homology k :=
@@ -712,8 +734,8 @@ def rowFiltrationSpectralSequenceFirstPageXIso (p : ℤ) (s k : ℕ) (hp : p + 2
     (K.totalRow s).extendHomologyIso embeddingDownNat (j := k + s) (by simp; omega) ≪≫
     K.totalRowHomologyIso s k
 
-/-- The identification `HomologicalComplex₂.rowFiltrationSpectralSequenceFirstPageXIso` is
-`HomologicalComplex₂.rowFiltrationSpectralSequenceFirstPageXIsoTotalRow` followed by the
+/-- The identification {name}`HomologicalComplex₂.rowFiltrationSpectralSequenceFirstPageXIso` is
+{name}`HomologicalComplex₂.rowFiltrationSpectralSequenceFirstPageXIsoTotalRow` followed by the
 identifications of the homology of the row placed in the degrees of the total complex. -/
 lemma rowFiltrationSpectralSequenceFirstPageXIso_eq (p : ℤ) (s k : ℕ) (hp : p + 2 * s + k = 0) :
     K.rowFiltrationSpectralSequenceFirstPageXIso p s k hp =
@@ -733,37 +755,38 @@ def flipRowIso (p : ℕ) :
 first page is the vertical homology of the original bicomplex. -/
 abbrev columnFiltrationSpectralSequence := K.flip.rowFiltrationSpectralSequence
 
-/-- **The first page of the column-filtration spectral sequence** is the vertical homology of the
-columns: its object at `(-k - 2p, p)` is the degree-`k` homology of the column `K.X p`. -/
+/-- *The first page of the column-filtration spectral sequence* is the vertical homology of the
+columns: its object at $`(-k - 2p, p)` is the degree-{lean}`k` homology of the column {lean}`K.X p`.
+-/
 def columnFiltrationSpectralSequenceFirstPageXIso (p k : ℕ) :
     (K.columnFiltrationSpectralSequence.page 2).X (-(k : ℤ) - 2 * p, p) ≅
       (K.X p).homology k :=
   K.flip.rowFiltrationSpectralSequenceFirstPageXIso (-(k : ℤ) - 2 * p) p k (by omega) ≪≫
     HomologicalComplex.homologyMapIso (K.flipRowIso p) k
 
-/-- The identification `HomologicalComplex₂.columnFiltrationSpectralSequenceFirstPageXIso` is that
-of the first page of the row filtration of `K.flip`, the rows of `K.flip` being the columns of
-`K`. -/
+/-- The identification {name}`HomologicalComplex₂.columnFiltrationSpectralSequenceFirstPageXIso` is
+that of the first page of the row filtration of {lean}`K.flip`, the rows of {lean}`K.flip` being the
+columns of {lean}`K`. -/
 lemma columnFiltrationSpectralSequenceFirstPageXIso_eq (p k : ℕ) :
     K.columnFiltrationSpectralSequenceFirstPageXIso p k =
       K.flip.rowFiltrationSpectralSequenceFirstPageXIso (-(k : ℤ) - 2 * p) p k (by omega) ≪≫
         HomologicalComplex.homologyMapIso (K.flipRowIso p) k :=
   (rfl)
 
-/-- The identification of a row of the flipped bicomplex with a column of `K` is the identity in
-each degree. -/
+/-- The identification of a row of the flipped bicomplex with a column of {lean}`K` is the identity
+in each degree. -/
 @[simp]
 lemma flipRowIso_hom_f (p q : ℕ) : (K.flipRowIso p).hom.f q = 𝟙 _ :=
   (rfl)
 
-/-- The inverse of the identification of a row of the flipped bicomplex with a column of `K` is the
-identity in each degree. -/
+/-- The inverse of the identification of a row of the flipped bicomplex with a column of {lean}`K`
+is the identity in each degree. -/
 @[simp]
 lemma flipRowIso_inv_f (p q : ℕ) : (K.flipRowIso p).inv.f q = 𝟙 _ :=
   (rfl)
 
-/-- The first page of the spectral sequence of the row filtration vanishes at `(p, s)` when
-`p + 2s > 0`: the row `s` contributes nothing in total degree `-(p + s) < s`. -/
+/-- The first page of the spectral sequence of the row filtration vanishes at $`(p, s)` when
+$`p + 2s > 0`: the row {lean}`s` contributes nothing in total degree $`-(p + s) < s`. -/
 lemma isZero_rowFiltrationSpectralSequence_page_two_X_of_pos (p : ℤ) (s : ℕ)
     (h : 0 < p + 2 * s) : IsZero ((K.rowFiltrationSpectralSequence.page 2).X (p, s)) := by
   refine IsZero.of_iso ?_ (K.rowFiltrationSpectralSequenceFirstPageXIsoTotalRow p s)
@@ -784,10 +807,11 @@ lemma isZero_rowFiltrationSpectralSequence_page_two_X_of_neg (p q : ℤ) (hq : q
   rw [CochainComplex.filtrationEInt_coe, K.rowFiltration_eq_bot _ (by omega)]
   exact IsZero.of_iso (isZero_zero _) Subobject.botCoeIsoZero
 
-/-- **The spectral sequence of the row filtration lives in the first quadrant.** The object at
-`(p, q)` comes from the row `q` in the row-internal homological degree `k = -(p + 2q)`, that is,
-in the total homological degree `q + k = -(p + q)`. On every page `r ≥ 2` it vanishes outside the
-first quadrant of the coordinates `(q, k)`: when `q < 0` or `k < 0`, that is, `0 < p + 2q`. -/
+/-- *The spectral sequence of the row filtration lives in the first quadrant.* The object at
+$`(p, q)` comes from the row {lean}`q` in the row-internal homological degree $`k = -(p + 2q)`, that
+is, in the total homological degree $`q + k = -(p + q)`. On every page $`r \ge 2` it vanishes
+outside the first quadrant of the coordinates $`(q, k)`: when $`q < 0` or $`k < 0`, that is,
+$`0 < p + 2q`. -/
 lemma isZero_rowFiltrationSpectralSequence_page_X (r : ℤ) (hr : 2 ≤ r) (p q : ℤ)
     (h : q < 0 ∨ 0 < p + 2 * q) : IsZero ((K.rowFiltrationSpectralSequence.page r).X (p, q)) := by
   refine K.rowFiltrationSpectralSequence.isZero_page_X_of_le le_rfl ?_ r hr
@@ -796,17 +820,18 @@ lemma isZero_rowFiltrationSpectralSequence_page_X (r : ℤ) (hr : 2 ≤ r) (p q 
   · obtain ⟨s, rfl⟩ : ∃ s : ℕ, q = s := ⟨q.toNat, by omega⟩
     exact K.isZero_rowFiltrationSpectralSequence_page_two_X_of_pos p s (by omega)
 
-/-- The abutment of the spectral sequence of the row filtration in degree `-n` is the homology of
-the total complex of `K` in degree `n`. -/
+/-- The abutment of the spectral sequence of the row filtration in degree $`-n` is the homology of
+the total complex of {lean}`K` in degree {lean}`n`. -/
 def rowFiltrationAbutmentIso (n : ℕ) :
     K.rowFiltrationSpectralObject.abutment (-n) ≅ (K.total (down ℕ)).homology n :=
   CochainComplex.filtrationAbutmentIso _ _ _ ≪≫
     (K.total (down ℕ)).extendHomologyIso embeddingDownNat (by simp)
 
-/-- The identification `HomologicalComplex₂.rowFiltrationAbutmentIso` is the identification
-`CochainComplex.filtrationAbutmentIso` of the abutment with the cohomology in degree `-n` of the
-total complex extended to `ℤ`, followed by the reindexing `extendHomologyIso` of that cohomology
-with the homology of the total complex in degree `n`. -/
+/-- The identification {name}`HomologicalComplex₂.rowFiltrationAbutmentIso` is the identification
+{name}`CochainComplex.filtrationAbutmentIso` of the abutment with the cohomology in degree $`-n` of
+the total complex extended to $`\mathbb{Z}`, followed by the reindexing
+{name (full := HomologicalComplex.extendHomologyIso)}`extendHomologyIso` of that cohomology with the
+homology of the total complex in degree {lean}`n`. -/
 lemma rowFiltrationAbutmentIso_hom (n : ℕ) :
     (K.rowFiltrationAbutmentIso n).hom =
       (CochainComplex.filtrationAbutmentIso _ K.monotone_rowFiltration (-n)).hom ≫
@@ -820,10 +845,10 @@ def columnFiltrationAbutmentIso (n : ℕ) :
   K.flip.rowFiltrationAbutmentIso n ≪≫
     HomologicalComplex.homologyMapIso (K.totalFlipIso (down ℕ)) n
 
-/-- The identification `HomologicalComplex₂.columnFiltrationAbutmentIso` is the identification
-`HomologicalComplex₂.rowFiltrationAbutmentIso` for the flipped bicomplex, followed by the map
-induced on homology by the signed isomorphism `HomologicalComplex₂.totalFlipIso` between the total
-complexes of `K.flip` and `K`. -/
+/-- The identification {name}`HomologicalComplex₂.columnFiltrationAbutmentIso` is the identification
+{name}`HomologicalComplex₂.rowFiltrationAbutmentIso` for the flipped bicomplex, followed by the map
+induced on homology by the signed isomorphism {name}`HomologicalComplex₂.totalFlipIso` between the
+total complexes of {lean}`K.flip` and {lean}`K`. -/
 lemma columnFiltrationAbutmentIso_hom (n : ℕ) :
     (K.columnFiltrationAbutmentIso n).hom =
       (K.flip.rowFiltrationAbutmentIso n).hom ≫
@@ -832,12 +857,12 @@ lemma columnFiltrationAbutmentIso_hom (n : ℕ) :
 
 /-! ### Convergence -/
 
-/-- **Convergence of the spectral sequence of the row filtration.** On every page `r ≥ 2` with
-`q + 2 ≤ r` and `p + 2q + r > 2`, the object at `(p, q)` is the limit object
-`E^n(⊥ ≤ q ≤ q + 1 ≤ ⊤)`, `n = p + q`, which is the `q`th graded piece of the filtration of the
-abutment (`CategoryTheory.Abelian.SpectralObject.EInftyIsoCokernel`). In particular the object at
-a fixed position stabilizes after finitely many pages. The degree `n` is a parameter, so that it
-can be given in any form equal to `p + q`. -/
+/-- *Convergence of the spectral sequence of the row filtration.* On every page $`r \ge 2` with
+$`q + 2 \le r` and $`p + 2q + r > 2`, the object at $`(p, q)` is the limit object
+$`E^n(\bot \le q \le q + 1 \le \top)`, $`n = p + q`, which is the $`q`th graded piece of the
+filtration of the abutment ({name}`CategoryTheory.Abelian.SpectralObject.EInftyIsoCokernel`). In
+particular the object at a fixed position stabilizes after finitely many pages. The degree {lean}`n`
+is a parameter, so that it can be given in any form equal to $`p + q`. -/
 def rowFiltrationSpectralSequencePageXIsoEInfty (r : ℤ) (hr : 2 ≤ r) (pq : ℤ × ℤ) (n : ℤ)
     (hn : n = pq.1 + pq.2) (h₀ : pq.2 + 2 ≤ r) (h₃ : 2 < pq.1 + 2 * pq.2 + r) :
     (K.rowFiltrationSpectralSequence.page r).X pq ≅
@@ -846,8 +871,10 @@ def rowFiltrationSpectralSequencePageXIsoEInfty (r : ℤ) (hr : 2 ≤ r) (pq : �
     (Subobject.isZero_homology_of_eq_bot _ (K.rowFiltration_eq_bot _ (by omega)) _)
     (K.isZero_homology_cokernel_rowFiltration_arrow _ _ (by omega))
 
-/-- The isomorphism `HomologicalComplex₂.rowFiltrationSpectralSequencePageXIsoEInfty` is the
-epimorphism `spectralSequencePageXToEInfty` from the page object onto `E^n(⊥ ≤ q ≤ q + 1 ≤ ⊤)`. -/
+/-- The isomorphism {name}`HomologicalComplex₂.rowFiltrationSpectralSequencePageXIsoEInfty` is the
+epimorphism
+{name (full := CategoryTheory.Abelian.SpectralObject.spectralSequencePageXToEInfty)}`spectralSequencePageXToEInfty`
+from the page object onto $`E^n(\bot \le q \le q + 1 \le \top)`. -/
 lemma rowFiltrationSpectralSequencePageXIsoEInfty_hom (r : ℤ) (hr : 2 ≤ r) (pq : ℤ × ℤ) (n : ℤ)
     (hn : n = pq.1 + pq.2) (h₀ : pq.2 + 2 ≤ r) (h₃ : 2 < pq.1 + 2 * pq.2 + r) :
     (K.rowFiltrationSpectralSequencePageXIsoEInfty r hr pq n hn h₀ h₃).hom =
@@ -857,13 +884,13 @@ lemma rowFiltrationSpectralSequencePageXIsoEInfty_hom (r : ℤ) (hr : 2 ≤ r) (
   CochainComplex.filtrationSpectralSequencePageXIsoEInfty_hom ..
 
 /-- The filtration of the abutment of the spectral sequence of the row filtration vanishes at
-every `p ≤ 0`, the `p`th piece coming from the rows `< p`. -/
+every $`p \le 0`, the {lean}`p`th piece coming from the rows $`< p`. -/
 lemma isZero_rowFiltration_abutmentFiltration (p : ℤ) (hp : p ≤ 0) (n : ℤ) :
     IsZero (K.rowFiltrationSpectralObject.abutmentFiltration p n) :=
   CochainComplex.isZero_filtrationAbutmentFiltration _ _ (K.rowFiltration_eq_bot p hp) n
 
-/-- The spectral object of the row filtration has vanishing `H^n(⊥ ≤ a)` for `a ≤ 0`, since the
-rows `< 0` vanish. -/
+/-- The spectral object of the row filtration has vanishing $`H^n(\bot \le a)` for $`a \le 0`, since
+the rows $`< 0` vanish. -/
 lemma isZero_rowFiltrationSpectralObject_H_bot (a n : ℤ) (ha : a ≤ 0) :
     IsZero ((K.rowFiltrationSpectralObject.H n).obj
       (ComposableArrows.mk₁ (homOfLE (bot_le : (⊥ : EInt) ≤ (a : EInt))))) :=
@@ -871,20 +898,21 @@ lemma isZero_rowFiltrationSpectralObject_H_bot (a n : ℤ) (ha : a ≤ 0) :
     (Subobject.isZero_homology_of_eq_bot _ (K.rowFiltration_eq_bot _ ha) _)
 
 /-- The filtration of the abutment of the spectral sequence of the row filtration is exhaustive
-in each degree: its `b`th piece in degree `n` is everything when `-b < n`. -/
+in each degree: its {lean}`b`th piece in degree {lean}`n` is everything when $`-b < n`. -/
 lemma isIso_rowFiltration_abutmentFiltrationι (b n : ℤ) (h : -b < n) :
     IsIso (K.rowFiltrationSpectralObject.abutmentFiltrationι b n) :=
   Abelian.SpectralObject.isIso_abutmentFiltrationι _
     (CochainComplex.isZero_spectralObject_H_top _ _ b n
       (K.isZero_homology_cokernel_rowFiltration_arrow b n h))
 
-/-- A page `r₁ ≥ r` from which the object at `pq` of the spectral sequence of the row filtration
-is its limit object (`HomologicalComplex₂.rowFiltrationSpectralSequencePageXIsoEInfty`). -/
+/-- A page $`r_1 \ge r` from which the object at {lean}`pq` of the spectral sequence of the row
+filtration is its limit object
+({name}`HomologicalComplex₂.rowFiltrationSpectralSequencePageXIsoEInfty`). -/
 private lemma exists_rowFiltration_stable_page (r : ℤ) (hr : 2 ≤ r) (pq : ℤ × ℤ) :
     ∃ r₁ : ℤ, r ≤ r₁ ∧ pq.2 + 2 ≤ r₁ ∧ 2 < pq.1 + 2 * pq.2 + r₁ :=
   ⟨r + 1 + pq.1.natAbs + 2 * pq.2.natAbs, by omega, by omega, by omega⟩
 
-/-- An object of the page `r ≥ 2` of the spectral sequence of the row filtration which vanishes
+/-- An object of the page $`r \ge 2` of the spectral sequence of the row filtration which vanishes
 has vanishing limit object: the limit object is a subquotient of it. -/
 lemma isZero_rowFiltrationSpectralObject_EInfty_of_isZero (r : ℤ) (hr : 2 ≤ r) (pq : ℤ × ℤ)
     (h : IsZero ((K.rowFiltrationSpectralSequence.page r).X pq)) :
@@ -893,11 +921,13 @@ lemma isZero_rowFiltrationSpectralObject_EInfty_of_isZero (r : ℤ) (hr : 2 ≤ 
   exact (K.rowFiltrationSpectralSequence.isZero_page_X_of_le hr h r₁ h₁).of_iso
     (K.rowFiltrationSpectralSequencePageXIsoEInfty r₁ (by omega) pq _ rfl h₂ h₃).symm
 
-/-- **Degeneration in the rows `< s`.** Let `pq = (p, q)` with `0 ≤ q < s` and `n = p + q`. If the
-page `r ≥ s + 1` of the spectral sequence of the row filtration vanishes in total degree `n - 1`
-in the rows `≥ s`, then no differential from the page `r` on reaches `pq` (the differentials
-leaving it land in the rows `< 0`), so the object at `pq` on the page `r` is the limit object: the
-map `spectralSequencePageXToEInfty` from the page `r` is an isomorphism. -/
+/-- *Degeneration in the rows $`< s`.* Let {lean}`pq` $`= (p, q)` with $`0 \le q < s` and
+$`n = p + q`. If the page $`r \ge s + 1` of the spectral sequence of the row filtration vanishes in
+total degree $`n - 1` in the rows $`\ge s`, then no differential from the page {name}`r` on reaches
+{lean}`pq` (the differentials leaving it land in the rows $`< 0`), so the object at {lean}`pq` on
+the page {name}`r` is the limit object: the map
+{name (full := CategoryTheory.Abelian.SpectralObject.spectralSequencePageXToEInfty)}`spectralSequencePageXToEInfty`
+from the page {name}`r` is an isomorphism. -/
 lemma isIso_rowFiltrationSpectralSequencePageXToEInfty_of_isZero (r s : ℤ) (hr : s + 1 ≤ r)
     (pq : ℤ × ℤ) (n : ℤ) (hn : n = pq.1 + pq.2) (hpq₀ : 0 ≤ pq.2) (hpq₁ : pq.2 < s)
     (h : ∀ q' : ℤ, s ≤ q' →
@@ -915,9 +945,9 @@ lemma isIso_rowFiltrationSpectralSequencePageXToEInfty_of_isZero (r s : ℤ) (hr
         omega,
       K.isZero_rowFiltrationSpectralSequence_page_X r (by omega) _ _ (Or.inl (by omega))⟩)
 
-/-- If the page `r ≥ 2` of the spectral sequence of the row filtration vanishes in total degree
-`n` in the rows `≥ s`, then the piece `F_s H^n` of the filtration of the abutment coming from the
-rows `< s` is everything. -/
+/-- If the page $`r \ge 2` of the spectral sequence of the row filtration vanishes in total degree
+{lean}`n` in the rows $`\ge s`, then the piece $`F_s H^n` of the filtration of the abutment coming
+from the rows $`< s` is everything. -/
 lemma isIso_rowFiltration_abutmentFiltrationι_of_isZero (r : ℤ) (hr : 2 ≤ r) (s n : ℤ)
     (h : ∀ q' : ℤ, s ≤ q' → IsZero ((K.rowFiltrationSpectralSequence.page r).X (n - q', q'))) :
     IsIso (K.rowFiltrationSpectralObject.abutmentFiltrationι s n) :=
@@ -936,7 +966,7 @@ section MapAbelian
 variable {C : Type*} [Category* C] [Abelian C] {K L : HomologicalComplex₂ C (down ℕ) (down ℕ)}
   (φ : K ⟶ L)
 
-/-- The identifications `HomologicalComplex₂.totalRowHomologyIso` of the homology of the rows
+/-- The identifications {name}`HomologicalComplex₂.totalRowHomologyIso` of the homology of the rows
 placed in the degrees of the total complexes with the homology of the rows are natural. -/
 @[reassoc]
 lemma totalRowHomologyIso_hom_naturality (s k : ℕ) :

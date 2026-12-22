@@ -11,40 +11,46 @@ public import Mathlib.Algebra.Homology.Additive
 public import Mathlib.Algebra.Polynomial.Eval.SMul
 public import Mathlib.Algebra.Polynomial.RingDivision
 public import TauCeti.Algebra.Homology.HomotopyCofiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Mapping cones of `X - a` on a polynomial extension of a complex
+# Mapping cones of $`X - a` on a polynomial extension of a complex
 
-Let `K` be a complex of modules over a commutative ring `A`. Its polynomial extension
-`K[X] = A[X] ⊗[A] K` is again a complex of `A`-modules, and multiplication by any polynomial
-`p : A[X]` is a chain endomorphism of it. For `a : A`, the mapping cone of multiplication by
-`X - a` on `K[X]` is homotopy equivalent to `K`.
+Let $`K` be a complex of modules over a commutative ring $`A`. Its polynomial extension
+$`K[X] = A[X] \otimes_{A} K` is again a complex of $`A`-modules, and multiplication by any
+polynomial $`p : A[X]` is a chain endomorphism of it. For $`a : A`, the mapping cone of
+multiplication by $`X - a` on $`K[X]` is homotopy equivalent to $`K`.
 
-The reason is that the short exact sequence of `A`-modules
+The reason is that the short exact sequence of $`A`-modules
 
-`0 ⟶ A[X] ⟶ A[X] ⟶ A ⟶ 0`,
+$`0 \longrightarrow A[X] \longrightarrow A[X] \longrightarrow A \longrightarrow 0`,
 
-given by multiplication by `X - a` followed by evaluation at `a`, is split by division by `X - a`
-and by the inclusion of constants. Tensoring with `K` keeps it split in the category of complexes,
-so `CategoryTheory.ShortComplex.Splitting.homotopyCofiberHomotopyEquiv` applies.
+given by multiplication by $`X - a` followed by evaluation at $`a`, is split by division by $`X - a`
+and by the inclusion of constants. Tensoring with $`K` keeps it split in the category of complexes,
+so {name}`CategoryTheory.ShortComplex.Splitting.homotopyCofiberHomotopyEquiv` applies.
 
 This is the algebra behind the stabilization invariance of grid homology: the complex of a
-stabilized grid diagram is identified with the mapping cone of `V₁ - V₂` on the polynomial
-extension `GC⁻(G)[V₁]` of the complex of the original diagram, and the homotopy equivalence here
-compares that cone with `GC⁻(G)` itself.
+stabilized grid diagram is identified with the mapping cone of $`V_1 - V_2` on the polynomial
+extension $`GC^-(G)[V_1]` of the complex of the original diagram, and the homotopy equivalence here
+compares that cone with $`GC^-(G)` itself.
 
 ## Main definitions
 
-* `HomologicalComplex.polynomialExtension`: the complex `A[X] ⊗[A] K`.
-* `HomologicalComplex.polynomialExtensionMul`: multiplication by a polynomial on `A[X] ⊗[A] K`.
-* `HomologicalComplex.polynomialExtensionEval`: evaluation at `a`, a chain map `A[X] ⊗[A] K ⟶ K`.
-* `HomologicalComplex.polynomialExtensionConst`: the inclusion `K ⟶ A[X] ⊗[A] K` of constants.
-* `HomologicalComplex.polynomialExtensionMulXSubCHomotopyEquiv`: the homotopy equivalence between
-  the mapping cone of multiplication by `X - C a` and `K`.
+* {forward}`HomologicalComplex.polynomialExtension`: the complex $`A[X] \otimes_{A} K`.
+* {forward}`HomologicalComplex.polynomialExtensionMul`: multiplication by a polynomial on
+  $`A[X] \otimes_{A} K`.
+* {forward}`HomologicalComplex.polynomialExtensionEval`: evaluation at $`a`, a chain map
+  $`A[X] \otimes_{A} K \longrightarrow K`.
+* {forward}`HomologicalComplex.polynomialExtensionConst`: the inclusion
+  $`K \longrightarrow A[X] \otimes_{A} K` of constants.
+* {forward}`HomologicalComplex.polynomialExtensionMulXSubCHomotopyEquiv`: the homotopy equivalence
+  between the mapping cone of multiplication by $`X - C(a)` and $`K`.
 
 ## References
 
-* P. Ozsváth, A. Stipsicz, Z. Szabó, *Grid Homology for Knots and Links*, Section 5.2.
+* P. Ozsváth, A. Stipsicz, Z. Szabó, _Grid Homology for Knots and Links_, Section 5.2.
 -/
 
 public section
@@ -58,18 +64,19 @@ namespace HomologicalComplex
 variable {A : Type u} [CommRing A] {ι : Type*} {c : ComplexShape ι}
   (K : HomologicalComplex (ModuleCat.{u} A) c)
 
-/-- The polynomial extension `A[X] ⊗[A] K` of a complex `K` of `A`-modules: its terms are
-`A[X] ⊗[A] K.X i` and its differentials are `A[X] ⊗ K.d i j`. -/
+/-- The polynomial extension $`A[X] \otimes_{A} K` of a complex {lean}`K` of {lean}`A`-modules: its
+terms are $`A[X] \otimes_{A} K_i` and its differentials are $`A[X] \otimes d^K_{i j}`. -/
 noncomputable abbrev polynomialExtension : HomologicalComplex (ModuleCat.{u} A) c :=
   ((tensorLeft (ModuleCat.of A A[X])).mapHomologicalComplex c).obj K
 
-/-- Multiplication by a polynomial `p : A[X]` on the polynomial extension `A[X] ⊗[A] K`. -/
+/-- Multiplication by a polynomial $`p : A[X]` on the polynomial extension $`A[X] \otimes_{A} K`. -/
 noncomputable def polynomialExtensionMul (p : A[X]) :
     K.polynomialExtension ⟶ K.polynomialExtension :=
   (NatTrans.mapHomologicalComplex
     ((curriedTensor _).map (ModuleCat.ofHom (LinearMap.mulLeft A p))) c).app K
 
-/-- Multiplication by `p` acts on `A[X] ⊗ K.X i` through the first factor. -/
+/-- Multiplication by {lean}`p` acts on {lean}`ModuleCat.of A A[X] ⊗ K.X i` through the first
+factor. -/
 @[simp]
 theorem polynomialExtensionMul_f (p : A[X]) (i : ι) :
     (K.polynomialExtensionMul p).f i = ModuleCat.ofHom (LinearMap.mulLeft A p) ▷ K.X i :=
@@ -81,7 +88,7 @@ theorem polynomialExtensionMul_zero : K.polynomialExtensionMul 0 = 0 := by
   ext i : 1
   simp
 
-/-- Multiplication by the constant polynomial `1` is the identity chain map. -/
+/-- Multiplication by the constant polynomial $`1` is the identity chain map. -/
 @[simp]
 theorem polynomialExtensionMul_one : K.polynomialExtensionMul 1 = 𝟙 _ := by
   ext i : 1
@@ -121,7 +128,7 @@ theorem polynomialExtensionMul_comp (p q : A[X]) :
       ac_rfl
   simp [← comp_whiskerRight, h]
 
-/-- Evaluation at `a : A`, as the chain map `A[X] ⊗[A] K ⟶ K`. -/
+/-- Evaluation at $`a : A`, as the chain map $`A[X] \otimes_{A} K \longrightarrow K`. -/
 noncomputable def polynomialExtensionEval (a : A) : K.polynomialExtension ⟶ K where
   f i := ModuleCat.ofHom (Polynomial.leval a) ▷ K.X i ≫ (λ_ (K.X i)).hom
   comm' i j _ := by
@@ -129,14 +136,15 @@ noncomputable def polynomialExtensionEval (a : A) : K.polynomialExtension ⟶ K 
     rw [← leftUnitor_naturality]
     exact (whisker_exchange_assoc _ _ _).symm
 
-/-- Evaluation at `a` evaluates the first tensor factor of `A[X] ⊗ K.X i`. -/
+/-- Evaluation at {lean}`a` evaluates the first tensor factor of
+{lean}`ModuleCat.of A A[X] ⊗ K.X i`. -/
 @[simp]
 theorem polynomialExtensionEval_f (a : A) (i : ι) :
     (K.polynomialExtensionEval a).f i =
       ModuleCat.ofHom (Polynomial.leval a) ▷ K.X i ≫ (λ_ (K.X i)).hom :=
   (rfl)
 
-/-- The inclusion of `K` into `A[X] ⊗[A] K` as the constant polynomials. -/
+/-- The inclusion of {lean}`K` into $`A[X] \otimes_{A} K` as the constant polynomials. -/
 noncomputable def polynomialExtensionConst : K ⟶ K.polynomialExtension where
   f i := (λ_ (K.X i)).inv ≫ ModuleCat.ofHom (Algebra.linearMap A A[X]) ▷ K.X i
   comm' i j _ := by
@@ -144,14 +152,14 @@ noncomputable def polynomialExtensionConst : K ⟶ K.polynomialExtension where
     rw [leftUnitor_inv_naturality_assoc]
     exact _ ≫= (whisker_exchange _ _).symm
 
-/-- The inclusion of constants sends `x : K.X i` to `1 ⊗ x`. -/
+/-- The inclusion of constants sends $`x` in {lean}`K.X i` to $`1 \otimes x`. -/
 @[simp]
 theorem polynomialExtensionConst_f (i : ι) :
     K.polynomialExtensionConst.f i =
       (λ_ (K.X i)).inv ≫ ModuleCat.ofHom (Algebra.linearMap A A[X]) ▷ K.X i :=
   (rfl)
 
-/-- Evaluation at `a` kills the multiples of `X - C a`. -/
+/-- Evaluation at {lean}`a` kills the multiples of {lean}`(Polynomial.X - C a : A[X])`. -/
 @[reassoc (attr := simp)]
 theorem polynomialExtensionMul_X_sub_C_comp_polynomialExtensionEval (a : A) :
     K.polynomialExtensionMul (Polynomial.X - C a) ≫ K.polynomialExtensionEval a = 0 := by
@@ -171,12 +179,14 @@ theorem polynomialExtensionConst_comp_polynomialExtensionEval (a : A) :
     ModuleCat.hom_ext <| LinearMap.ext fun r ↦ by simp
   simp [← comp_whiskerRight_assoc, this]
 
-/-- Multiplication by `X - C a` followed by evaluation at `a`, as a short complex of complexes. -/
+/-- Multiplication by {lean}`(Polynomial.X - C a : A[X])` followed by evaluation at {lean}`a`, as a
+short complex of complexes. -/
 private noncomputable abbrev evalShortComplex (a : A) :
     ShortComplex (HomologicalComplex (ModuleCat.{u} A) c) :=
   ShortComplex.mk _ _ (K.polynomialExtensionMul_X_sub_C_comp_polynomialExtensionEval a)
 
-/-- The splitting of `evalShortComplex K a` by division by `X - C a` and by constants. -/
+/-- The splitting of {lean}`evalShortComplex K a` by division by {lean}`(Polynomial.X - C a : A[X])`
+and by constants. -/
 private noncomputable def evalShortComplexSplitting (a : A) : (K.evalShortComplex a).Splitting where
   r := (NatTrans.mapHomologicalComplex
     ((curriedTensor _).map (ModuleCat.ofHom (divByMonicHom (Polynomial.X - C a)))) c).app K
@@ -200,17 +210,17 @@ private noncomputable def evalShortComplexSplitting (a : A) : (K.evalShortComple
           modByMonic_add_div p (Polynomial.X - C a)
     simp [← comp_whiskerRight, ← MonoidalPreadditive.add_whiskerRight, this]
 
-/-- The mapping cone of multiplication by `X - C a` on the polynomial extension `A[X] ⊗[A] K` is
-homotopy equivalent to `K`, provided every index of the complex shape is the target of a
-relation. The map from the cone is induced by evaluation at `a`, and its homotopy inverse is the
-inclusion of the constant polynomials. -/
+/-- The mapping cone of multiplication by {lean}`(Polynomial.X - C a : A[X])` on the polynomial
+extension $`A[X] \otimes_{A} K` is homotopy equivalent to {lean}`K`, provided every index of the
+complex shape is the target of a relation. The map from the cone is induced by evaluation at
+{lean}`a`, and its homotopy inverse is the inclusion of the constant polynomials. -/
 noncomputable def polynomialExtensionMulXSubCHomotopyEquiv [DecidableRel c.Rel]
     (hc : ∀ j, ∃ i, c.Rel i j) (a : A) :
     HomotopyEquiv (homotopyCofiber (K.polynomialExtensionMul (Polynomial.X - C a))) K :=
   (K.evalShortComplexSplitting a).homotopyCofiberHomotopyEquiv hc
 
-/-- The map from the mapping cone in `polynomialExtensionMulXSubCHomotopyEquiv` is induced by
-evaluation at `a`. -/
+/-- The map from the mapping cone in {name}`polynomialExtensionMulXSubCHomotopyEquiv` is induced by
+evaluation at {lean}`a`. -/
 @[simp]
 theorem polynomialExtensionMulXSubCHomotopyEquiv_hom [DecidableRel c.Rel]
     (hc : ∀ j, ∃ i, c.Rel i j) (a : A) :
@@ -219,8 +229,8 @@ theorem polynomialExtensionMulXSubCHomotopyEquiv_hom [DecidableRel c.Rel]
         (Homotopy.ofEq (K.polynomialExtensionMul_X_sub_C_comp_polynomialExtensionEval a)) :=
   (K.evalShortComplexSplitting a).homotopyCofiberHomotopyEquiv_hom hc
 
-/-- The homotopy inverse in `polynomialExtensionMulXSubCHomotopyEquiv` is the inclusion of the
-constant polynomials into the `A[X] ⊗[A] K`-summand of the mapping cone. -/
+/-- The homotopy inverse in {name}`polynomialExtensionMulXSubCHomotopyEquiv` is the inclusion of the
+constant polynomials into the $`A[X] \otimes_{A} K`-summand of the mapping cone. -/
 @[simp]
 theorem polynomialExtensionMulXSubCHomotopyEquiv_inv [DecidableRel c.Rel]
     (hc : ∀ j, ∃ i, c.Rel i j) (a : A) :

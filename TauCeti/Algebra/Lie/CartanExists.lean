@@ -10,46 +10,51 @@ public import Mathlib.Algebra.Lie.Weights.RootSystem
 public import Mathlib.LinearAlgebra.Eigenspace.Semisimple
 public import Mathlib.LinearAlgebra.RootSystem.BaseExists
 import TauCeti.Algebra.Lie.Subalgebra.Engel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A semisimple element lies in a Cartan subalgebra
 
-Let `L` be a finite-dimensional Lie algebra over an infinite field. Mathlib proves that `L` has a
+Let $`L` be a finite-dimensional Lie algebra over an infinite field. Mathlib proves that $`L` has a
 Cartan subalgebra, namely the Engel subalgebra of a regular element
-(`LieAlgebra.exists_isCartanSubalgebra_engel`). This file proves that every element `x` with
+({name}`LieAlgebra.exists_isCartanSubalgebra_engel`). This file proves that every element $`x` with
 semisimple adjoint action lies in some Cartan subalgebra
-(`TauCeti.exists_isCartanSubalgebra_mem_of_isSemisimple_ad`).
+({forward}`TauCeti.exists_isCartanSubalgebra_mem_of_isSemisimple_ad`).
 
-The Cartan subalgebra is a Cartan subalgebra of the Engel subalgebra `engel K x`, viewed inside
-`L`. This is the step that places the neutral element of an `sl₂` triple in a Cartan subalgebra.
+The Cartan subalgebra is a Cartan subalgebra of the Engel subalgebra $`\operatorname{engel}(K, x)`,
+viewed inside $`L`. This is the step that places the neutral element of an $`sl_2` triple in a
+Cartan subalgebra.
 
-Over an algebraically closed field of characteristic zero, when the Killing form of `L` is
+Over an algebraically closed field of characteristic zero, when the Killing form of $`L` is
 nondegenerate, a Cartan subalgebra comes with a base of its root system
-(`TauCeti.exists_isCartanSubalgebra_base`). This is the choice behind statements that mention
-neither.
+({forward}`TauCeti.exists_isCartanSubalgebra_base`). This is the choice behind statements that
+mention neither.
 
-Mathlib's existence proof shows that the Engel subalgebra of an element that is regular in the
-sense of `LieAlgebra.IsRegular` is a Cartan subalgebra, but records only the existence. This file
-states it for every regular element (`LieAlgebra.IsRegular.isCartanSubalgebra_engel`), following
-the same argument: the Engel subalgebra of a regular element has the minimal dimension
-`LieAlgebra.rank K L`, so by Barnes's lemma `LieAlgebra.engel_isBot_of_isMin` it lies in the
-Engel subalgebra of each of its elements, and is therefore nilpotent and self-normalizing.
+Mathlib's existence proof shows that the Engel subalgebra of an element that is regular in the sense
+of {name}`LieAlgebra.IsRegular` is a Cartan subalgebra, but records only the existence. This file
+states it for every regular element ({forward}`LieAlgebra.IsRegular.isCartanSubalgebra_engel`),
+following the same argument: the Engel subalgebra of a regular element has the minimal dimension
+{name}`LieAlgebra.rank` of $`L` over $`K`, so by Barnes's lemma
+{name}`LieAlgebra.engel_isBot_of_isMin` it lies in the Engel subalgebra of each of its elements, and
+is therefore nilpotent and self-normalizing.
 
 ## Main results
 
-* `TauCeti.exists_isCartanSubalgebra_mem_of_isSemisimple_ad`: an element with semisimple adjoint
-  action lies in a Cartan subalgebra.
-* `TauCeti.exists_isCartanSubalgebra_base`: a Lie algebra with nondegenerate Killing form has a
-  Cartan subalgebra whose root system has a base.
-* `LieAlgebra.IsRegular.isCartanSubalgebra_engel_of_finrank_le_card` and
-  `LieAlgebra.IsRegular.isCartanSubalgebra_engel`: the Engel subalgebra of a regular element is a
-  Cartan subalgebra.
+* {forward}`TauCeti.exists_isCartanSubalgebra_mem_of_isSemisimple_ad`: an element with semisimple
+  adjoint action lies in a Cartan subalgebra.
+* {forward}`TauCeti.exists_isCartanSubalgebra_base`: a Lie algebra with nondegenerate Killing form
+  has a Cartan subalgebra whose root system has a base.
+* {forward}`LieAlgebra.IsRegular.isCartanSubalgebra_engel_of_finrank_le_card` and
+  {forward}`LieAlgebra.IsRegular.isCartanSubalgebra_engel`: the Engel subalgebra of a regular
+  element is a Cartan subalgebra.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, Springer GTM 9
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, Springer GTM 9
   (1972), §15.
-* D. W. Barnes, *On Cartan subalgebras of Lie algebras*, Math. Z. **101** (1967), 350–355.
+* D. W. Barnes, _On Cartan subalgebras of Lie algebras_, Math. Z. *101* (1967), 350–355.
 -/
 
 public section
@@ -60,7 +65,7 @@ namespace TauCeti
 
 variable {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
 
-/-- **A semisimple element lies in a Cartan subalgebra.** In a finite-dimensional Lie algebra over
+/-- *A semisimple element lies in a Cartan subalgebra.* In a finite-dimensional Lie algebra over
 an infinite field, an element whose adjoint action is semisimple lies in some Cartan
 subalgebra. -/
 theorem exists_isCartanSubalgebra_mem_of_isSemisimple_ad [Infinite K] [FiniteDimensional K L]
@@ -107,7 +112,7 @@ theorem exists_isCartanSubalgebra_mem_of_isSemisimple_ad [Infinite K] [FiniteDim
     exact (mem_normalizer_iff (C.map E.incl) z).mp hz w (hmemC.mpr hw)
 
 variable (K L) in
-/-- **A Cartan subalgebra with a base of its root system.** A finite-dimensional Lie algebra with
+/-- *A Cartan subalgebra with a base of its root system.* A finite-dimensional Lie algebra with
 nondegenerate Killing form over an algebraically closed field of characteristic zero has a Cartan
 subalgebra, and the root system of a Cartan subalgebra has a base. -/
 theorem exists_isCartanSubalgebra_base [CharZero K] [IsAlgClosed K] [FiniteDimensional K L]
@@ -126,9 +131,9 @@ open Cardinal
 
 variable {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L] [FiniteDimensional K L] {x : L}
 
-/-- **The Engel subalgebra of a regular element is a Cartan subalgebra**, over a field with at
-least `finrank K L` elements: if `x` is regular in Mathlib's sense, then `engel K x` is a Cartan
-subalgebra of `L`. -/
+/-- *The Engel subalgebra of a regular element is a Cartan subalgebra*, over a field with at least
+{lean}`finrank K L` elements: if {lean}`x` is regular in Mathlib's sense, then {lean}`engel K x` is
+a Cartan subalgebra of {lean}`L`. -/
 theorem IsRegular.isCartanSubalgebra_engel_of_finrank_le_card (hx : IsRegular K x)
     (hLK : finrank K L ≤ #K) : (engel K x).IsCartanSubalgebra := by
   refine ⟨isNilpotent_of_forall_le_engel _ fun y hy ↦ ?_, normalizer_engel _ _⟩
@@ -143,7 +148,7 @@ theorem IsRegular.isCartanSubalgebra_engel_of_finrank_le_card (hx : IsRegular K 
   rw [(isRegular_iff_finrank_engel_eq_rank K x).mp hx]
   exact rank_le_finrank_engel K y
 
-/-- **The Engel subalgebra of a regular element is a Cartan subalgebra**, over an infinite
+/-- *The Engel subalgebra of a regular element is a Cartan subalgebra*, over an infinite
 field. -/
 theorem IsRegular.isCartanSubalgebra_engel [Infinite K] (hx : IsRegular K x) :
     (engel K x).IsCartanSubalgebra :=

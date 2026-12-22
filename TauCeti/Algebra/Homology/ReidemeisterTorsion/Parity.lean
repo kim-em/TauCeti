@@ -10,62 +10,67 @@ public import TauCeti.Algebra.Homology.ModuleCat.Finrank
 public import TauCeti.Algebra.Homology.ModuleCat.Parity
 public import TauCeti.Algebra.Homology.ReidemeisterTorsion.Basic
 import TauCeti.LinearAlgebra.Determinant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The torsion of a based parity complex over a field
 
-A *parity complex* over a field `F` is a chain complex `C` indexed by `ZMod 2`: an even space
-`C₀`, an odd space `C₁`, and differentials `C₁ → C₀` and `C₀ → C₁` whose composites vanish.
-Floer complexes whose grading is only defined modulo two, such as the Floer–Novikov complexes of a
-symplectomorphism, are of this kind. They are not bounded integer complexes, so the torsion
-`HomologicalComplex.reidemeisterTorsion` of a based `ℤ`-graded complex does not apply to them;
-this file defines their torsion with the same brackets. The chain-complex API lives in
-`ChainComplex`; the ascending two-periodic API lives in `HomologicalComplex` in
-`TauCeti.Algebra.Homology.ReidemeisterTorsion.Periodic.Basic`.
+A _parity complex_ over a field $`F` is a chain complex $`C` indexed by {lean}`ZMod 2`: an even
+space $`C_0`, an odd space $`C_1`, and differentials $`C_1 \to C_0` and $`C_0 \to C_1` whose
+composites vanish. Floer complexes whose grading is only defined modulo two, such as the
+Floer–Novikov complexes of a symplectomorphism, are of this kind. They are not bounded integer
+complexes, so the torsion {name}`HomologicalComplex.reidemeisterTorsion` of a based
+$`\mathbb{Z}`-graded complex does not apply to them; this file defines their torsion with the same
+brackets. The chain-complex API lives in {name}`ChainComplex`; the ascending two-periodic API lives
+in {name}`HomologicalComplex` in
+{module -checked}`TauCeti.Algebra.Homology.ReidemeisterTorsion.Periodic.Basic`.
 
-Let `C` have ordered bases `c 0` of `C₀` and `c 1` of `C₁`. Write `Bᵢ ⊆ Cᵢ` for the boundaries,
-the images of the differentials into `Cᵢ`. When `C` is acyclic, a basis `bᵢ` of `Bᵢ` and lifts
-`sᵢ` of `bᵢ` through the differential into `Cᵢ` give the brackets
-`[b₁ s₀ / c₁]` and `[b₀ s₁ / c₀]` of `HomologicalComplex.torsionBracket`, the determinants of the
-bases `(b₁, s₀)` of `C₁` and `(b₀, s₁)` of `C₀`. The torsion of `C` is
+Let $`C` have ordered bases $`c(0)` of $`C_0` and $`c(1)` of $`C_1`. Write $`B_i \subseteq C_i` for
+the boundaries, the images of the differentials into $`C_i`. When $`C` is acyclic, a basis $`b_i` of
+$`B_i` and lifts $`s_i` of $`b_i` through the differential into $`C_i` give the brackets
+$`[b_1 s_0 / c_1]` and $`[b_0 s_1 / c_0]` of {name}`HomologicalComplex.torsionBracket`, the
+determinants of the bases $`(b_1, s_0)` of $`C_1` and $`(b_0, s_1)` of $`C_0`. The torsion of $`C`
+is
 
-`τ(C) = [b₁ s₀ / c₁] · [b₀ s₁ / c₀]⁻¹`
+$`\tau(C) = [b_1 s_0 / c_1] \cdot [b_0 s_1 / c_0]^{-1}`
 
-(`ChainComplex.parityTorsion`), and `0` when `C` is not acyclic. As for `ℤ`-graded
-complexes, the bracket of an odd degree enters with exponent `1` and that of an even degree with
-exponent `-1`. The value does not depend on the bases of the boundaries nor on the lifts
-(`ChainComplex.parityTorsion_eq_mul_inv`): changing `b₀` or `b₁` multiplies both brackets
-by the same determinant.
+({forward}`ChainComplex.parityTorsion`), and $`0` when $`C` is not acyclic. As for
+$`\mathbb{Z}`-graded complexes, the bracket of an odd degree enters with exponent $`1` and that of
+an even degree with exponent $`-1`. The value does not depend on the bases of the boundaries nor on
+the lifts ({forward}`ChainComplex.parityTorsion_eq_mul_inv`): changing $`b_0` or $`b_1` multiplies
+both brackets by the same determinant.
 
-With this normalization the complex `F → F` given by multiplication by `a ≠ 0` from the odd to
-the even space has torsion `a⁻¹`, and the same map from the even to the odd space has torsion `a`
-(`ChainComplex.parityTorsion_eq_inv_det`, `ChainComplex.parityTorsion_eq_det`). The
-zero complex is acyclic and has torsion `1` (`ChainComplex.parityTorsion_eq_one`), whereas
-a complex with nonzero homology, such as `F` placed in even degree, has torsion `0`
-(`ChainComplex.parityTorsion_eq_zero_iff`).
+With this normalization the complex $`F \to F` given by multiplication by $`a \ne 0` from the odd to
+the even space has torsion $`a^{-1}`, and the same map from the even to the odd space has torsion
+$`a` ({forward}`ChainComplex.parityTorsion_eq_inv_det`,
+{forward}`ChainComplex.parityTorsion_eq_det`). The zero complex is acyclic and has torsion $`1`
+({forward}`ChainComplex.parityTorsion_eq_one`), whereas a complex with nonzero homology, such as
+$`F` placed in even degree, has torsion $`0` ({forward}`ChainComplex.parityTorsion_eq_zero_iff`).
 
 ## Main declarations
 
-* `ChainComplex.parityTorsion`: the torsion of a based parity complex.
-* `ChainComplex.parityTorsion_eq_mul_inv`: for an acyclic complex, the torsion is the ratio
+* {forward}`ChainComplex.parityTorsion`: the torsion of a based parity complex.
+* {forward}`ChainComplex.parityTorsion_eq_mul_inv`: for an acyclic complex, the torsion is the ratio
   of the brackets for any bases of the boundaries and any lifts.
-* `ChainComplex.parityTorsion_eq_zero_iff`: the torsion vanishes exactly when the complex is
-  not acyclic.
-* `ChainComplex.parityTorsion_eq_mul_det`: replacing the bases `c i` by `c' i` multiplies
-  the torsion by `[c'₀ / c₀] · [c'₁ / c₁]⁻¹`.
-* `ChainComplex.parityTorsion_reindex`, `ChainComplex.parityTorsion_unitsSMul`: the
-  effect of reordering and of rescaling the bases.
-* `ChainComplex.parityTorsion_eq_inv_det`, `ChainComplex.parityTorsion_eq_det`: when
-  one differential vanishes and the other one is bijective, the torsion is the determinant of the
-  bijective differential, inverted when it goes from odd to even degree. Such a complex is acyclic
-  by `HomologicalComplex.acyclic_iff_bijective_d_one_zero` and
-  `HomologicalComplex.acyclic_iff_bijective_d_zero_one`.
-* `ChainComplex.parityTorsion_eq_one`: the torsion of the zero complex is `1`.
+* {forward}`ChainComplex.parityTorsion_eq_zero_iff`: the torsion vanishes exactly when the complex
+  is not acyclic.
+* {forward}`ChainComplex.parityTorsion_eq_mul_det`: replacing the bases $`c(i)` by $`c'(i)`
+  multiplies the torsion by $`[c'_0 / c_0] \cdot [c'_1 / c_1]^{-1}`.
+* {forward}`ChainComplex.parityTorsion_reindex`, {forward}`ChainComplex.parityTorsion_unitsSMul`:
+  the effect of reordering and of rescaling the bases.
+* {forward}`ChainComplex.parityTorsion_eq_inv_det`, {forward}`ChainComplex.parityTorsion_eq_det`:
+  when one differential vanishes and the other one is bijective, the torsion is the determinant of
+  the bijective differential, inverted when it goes from odd to even degree. Such a complex is
+  acyclic by {name}`HomologicalComplex.acyclic_iff_bijective_d_one_zero` and
+  {name}`HomologicalComplex.acyclic_iff_bijective_d_zero_one`.
+* {forward}`ChainComplex.parityTorsion_eq_one`: the torsion of the zero complex is $`1`.
 
 ## References
 
-* J. Milnor, *Whitehead torsion*, Bull. Amer. Math. Soc. 72 (1966), §3.
-* V. Turaev, *Introduction to combinatorial torsions*, Birkhäuser 2001, §1.
+* J. Milnor, _Whitehead torsion_, Bull. Amer. Math. Soc. 72 (1966), §3.
+* V. Turaev, _Introduction to combinatorial torsions_, Birkhäuser 2001, §1.
 -/
 
 public section
@@ -81,8 +86,8 @@ open HomologicalComplex
 variable {F : Type*} [Field F] (C : ChainComplex (ModuleCat F) (ZMod 2))
   {n : ZMod 2 → ℕ} (c : ∀ i, Basis (Fin (n i)) F (C.X i))
 
-/-- The ratio of the brackets of an acyclic parity complex, for the bases `chosenBoundaryBasis` of
-the boundaries and the lifts `chosenBoundaryLift`. -/
+/-- The ratio of the brackets of an acyclic parity complex, for the bases
+{name}`chosenBoundaryBasis` of the boundaries and the lifts {name}`chosenBoundaryLift`. -/
 private def parityTorsionOfAcyclic (h : C.Acyclic) : F :=
   torsionBracket c ((ComplexShape.down _).prev_eq' rfl) ((ComplexShape.down _).next_eq' rfl)
     (h (0 + 1)) (chosenBoundaryBasis C c ((0 + 1) + 1) (0 + 1)) (chosenBoundaryBasis C c (0 + 1) 0)
@@ -92,16 +97,16 @@ private def parityTorsionOfAcyclic (h : C.Acyclic) : F :=
       (chosenBoundaryBasis C c (1 + 1) 1)
       (chosenBoundaryLift C c (1 + 1) 1) (chosenBoundaryLift_spec C c (1 + 1) 1))⁻¹
 
-/-- The torsion of a parity complex of vector spaces with ordered bases `c 0` of its even space and
-`c 1` of its odd space: when `C` is acyclic, the ratio `[b₁ s₀ / c₁] · [b₀ s₁ / c₀]⁻¹` of the
-brackets of its odd and even degrees, for a choice of bases `bᵢ` of the boundaries and lifts `sᵢ`
-of `bᵢ`, and `0` otherwise. The ratio does not depend on these choices
-(`parityTorsion_eq_mul_inv`). -/
+/-- The torsion of a parity complex of vector spaces with ordered bases {lean}`c 0` of its even
+space and {lean}`c 1` of its odd space: when {lean}`C` is acyclic, the ratio
+$`[b_1 s_0 / c_1] \cdot [b_0 s_1 / c_0]^{-1}` of the brackets of its odd and even degrees, for a
+choice of bases $`b_i` of the boundaries and lifts $`s_i` of $`b_i`, and $`0` otherwise. The ratio
+does not depend on these choices ({forward}`parityTorsion_eq_mul_inv`). -/
 def parityTorsion : F := by
   classical
   exact if h : C.Acyclic then parityTorsionOfAcyclic C c h else 0
 
-/-- The torsion of a parity complex that is not acyclic is `0`. -/
+/-- The torsion of a parity complex that is not acyclic is $`0`. -/
 @[simp]
 theorem parityTorsion_of_not_acyclic (h : ¬C.Acyclic) : C.parityTorsion c = 0 := by
   simp [parityTorsion, h]
@@ -118,9 +123,10 @@ theorem parityTorsion_eq_zero_iff : C.parityTorsion c = 0 ↔ ¬C.Acyclic :=
 
 variable {C c}
 
-/-- For an acyclic parity complex, the torsion is the ratio `[b₁ s₀ / c₁] · [b₀ s₁ / c₀]⁻¹` of the
-brackets for any bases `bⱼ` of the boundaries and any lifts `sⱼ` of `bⱼ`; the bases `bⱼ` may be
-indexed by any `Fin (r j)`. -/
+/-- For an acyclic parity complex, the torsion is the ratio
+$`[b_1 s_0 / c_1] \cdot [b_0 s_1 / c_0]^{-1}` of the brackets for any bases $`b_j` of the boundaries
+and any lifts $`s_j` of $`b_j`; the bases $`b_j` may be indexed by any $`\operatorname{Fin}(r(j))`.
+-/
 theorem parityTorsion_eq_mul_inv (h : C.Acyclic) {r : ZMod 2 → ℕ}
     (b : ∀ j, Basis (Fin (r j)) F (LinearMap.range (C.d (j + 1) j).hom))
     (s : ∀ j, Fin (r j) → C.X (j + 1)) (hs : ∀ j k, (C.d (j + 1) j).hom (s j k) = b j k) :
@@ -162,10 +168,10 @@ theorem parityTorsion_eq_mul_inv (h : C.Acyclic) {r : ZMod 2 → ℕ}
   field_simp [torsionBracket_ne_zero]
 
 variable (c) in
-/-- The basis-change formula for the torsion of a parity complex: replacing the bases `c i` by
-`c' i` multiplies the torsion by `[c'₀ / c₀] · [c'₁ / c₁]⁻¹`, where `[c'ᵢ / cᵢ]` is the
-determinant of `c' i` with respect to `c i`. This holds for every complex, both sides being `0`
-when `C` is not acyclic. -/
+/-- The basis-change formula for the torsion of a parity complex: replacing the bases $`c(i)` by
+$`c'(i)` multiplies the torsion by $`[c'_0 / c_0] \cdot [c'_1 / c_1]^{-1}`, where $`[c'_i / c_i]` is
+the determinant of $`c'(i)` with respect to $`c(i)`. This holds for every complex, both sides being
+$`0` when {lean}`C` is not acyclic. -/
 theorem parityTorsion_eq_mul_det (c' : ∀ i, Basis (Fin (n i)) F (C.X i)) :
     C.parityTorsion c' = C.parityTorsion c * ((c 0).det (c' 0) * ((c 1).det (c' 1))⁻¹) := by
   by_cases h : C.Acyclic
@@ -190,8 +196,8 @@ theorem parityTorsion_eq_mul_det (c' : ∀ i, Basis (Fin (n i)) F (C.X i)) :
   field_simp [torsionBracket_ne_zero]
 
 variable (c) in
-/-- Reordering the bases `c i` of a parity complex by permutations `σ i` multiplies the torsion by
-the product of the signs of `σ 0` and `σ 1`. -/
+/-- Reordering the bases $`c(i)` of a parity complex by permutations $`\sigma i` multiplies the
+torsion by the product of the signs of {lean}`σ 0` and {lean}`σ 1`. -/
 theorem parityTorsion_reindex (σ : ∀ i, Equiv.Perm (Fin (n i))) :
     C.parityTorsion (fun i ↦ (c i).reindex (σ i)) =
       C.parityTorsion c * (((Equiv.Perm.sign (σ 0) * Equiv.Perm.sign (σ 1) : ℤˣ) : ℤ) : F) := by
@@ -200,8 +206,8 @@ theorem parityTorsion_reindex (σ : ∀ i, Equiv.Perm (Fin (n i))) :
   rcases Int.units_eq_one_or (Equiv.Perm.sign (σ 1)) with h₁ | h₁ <;> simp [h₁]
 
 variable (c) in
-/-- Rescaling the vectors of the bases `c i` of a parity complex by units `w i k` multiplies the
-torsion by `(∏ₖ w 0 k) · (∏ₖ w 1 k)⁻¹`. -/
+/-- Rescaling the vectors of the bases $`c(i)` of a parity complex by units $`w(i, k)` multiplies
+the torsion by $`\left(\prod_k w(0, k)\right) \cdot \left(\prod_k w(1, k)\right)^{-1}`. -/
 theorem parityTorsion_unitsSMul (w : ∀ i, Fin (n i) → Fˣ) :
     C.parityTorsion (fun i ↦ (c i).unitsSMul (w i)) =
       C.parityTorsion c * ((∏ k, (w 0 k : F)) * (∏ k, (w 1 k : F))⁻¹) := by
@@ -211,7 +217,7 @@ theorem parityTorsion_unitsSMul (w : ∀ i, Fin (n i) → Fˣ) :
 /-! ### Elementary complexes -/
 
 /-- The bracket of a parity complex for the chosen bases of the boundaries and the chosen lifts
-depends only on the index `j`, not on how it is written. -/
+depends only on the index {lean}`j`, not on how it is written. -/
 private theorem torsionBracket_chosen_congr (h : C.Acyclic) {j j' : ZMod 2} (hj : j = j') :
     torsionBracket c ((ComplexShape.down _).prev_eq' rfl) ((ComplexShape.down _).next_eq' rfl)
       (h (j + 1)) (chosenBoundaryBasis C c ((j + 1) + 1) (j + 1))
@@ -223,8 +229,8 @@ private theorem torsionBracket_chosen_congr (h : C.Acyclic) {j j' : ZMod 2} (hj 
         (chosenBoundaryLift_spec C c (j' + 1) j') := by
   subst hj; rfl
 
-/-- The determinant of the chosen basis of the boundaries `Bⱼ` depends only on the index `j`, not
-on how it is written. -/
+/-- The determinant of the chosen basis of the boundaries $`B_j` depends only on the index
+{lean}`j`, not on how it is written. -/
 private theorem det_chosenBoundaryBasis_congr {j j' : ZMod 2} (hj : j = j')
     (hj₁ : n j = finrank F (LinearMap.range (C.d (j + 1) j).hom))
     (hj₂ : n j' = finrank F (LinearMap.range (C.d (j' + 1) j').hom)) :
@@ -232,16 +238,17 @@ private theorem det_chosenBoundaryBasis_congr {j j' : ZMod 2} (hj : j = j')
       (c j').det fun k ↦ (chosenBoundaryBasis C c (j' + 1) j' (Fin.cast hj₂ k) : C.X j') := by
   subst hj; rfl
 
-/-- The determinant of the images of the basis `c j` under the differential into `Cᵢ` depends only
-on the index `j`, not on how it is written. -/
+/-- The determinant of the images of the basis {lean}`c j` under the differential into $`C_i`
+depends only on the index {lean}`j`, not on how it is written. -/
 private theorem det_d_congr {i j j' : ZMod 2} (hj : j = j') (h₁ : n i = n j) (h₂ : n i = n j') :
     ((c i).det fun k ↦ (C.d j i).hom (c j (Fin.cast h₁ k))) =
       (c i).det fun k ↦ (C.d j' i).hom (c j' (Fin.cast h₂ k)) := by
   subst hj; rfl
 
-/-- In an acyclic parity complex where `C.d (j + 1 + 1) (j + 1)` vanishes and `C.d (j + 1) j` is
-bijective, the bracket in degree `j + 1 + 1 = j` is the bracket in degree `j + 1` times the
-determinant of `C.d (j + 1) j` in the bases `c (j + 1)` and `c j`. -/
+/-- In an acyclic parity complex where {lean}`C.d (j + 1 + 1) (j + 1)` vanishes and
+{lean}`C.d (j + 1) j` is bijective, the bracket in degree $`j + 1 + 1 = j` is the bracket in degree
+$`j + 1` times the determinant of {lean}`C.d (j + 1) j` in the bases {lean}`c (j + 1)` and
+{lean}`c j`. -/
 private theorem torsionBracket_chosen_eq_det_mul {j : ZMod 2} (h : C.Acyclic)
     (hd : C.d (j + 1 + 1) (j + 1) = 0) (hbij : Function.Bijective (C.d (j + 1) j).hom) :
     torsionBracket c ((ComplexShape.down _).prev_eq' rfl) ((ComplexShape.down _).next_eq' rfl)
@@ -295,9 +302,9 @@ private theorem torsionBracket_chosen_eq_det_mul {j : ZMod 2} (h : C.Acyclic)
   rw [hs, hc]
 
 /-- The torsion of an acyclic parity complex whose even-to-odd differential vanishes: its
-odd-to-even differential `C₁ → C₀` is then an isomorphism, and the torsion is the inverse of the
-determinant of that differential in the bases `c 1` and `c 0`. For instance multiplication by
-`a ≠ 0` on `F`, from the odd to the even space, has torsion `a⁻¹`. -/
+odd-to-even differential $`C_1 \to C_0` is then an isomorphism, and the torsion is the inverse of
+the determinant of that differential in the bases {lean}`c 1` and {lean}`c 0`. For instance
+multiplication by $`a \ne 0` on {lean}`F`, from the odd to the even space, has torsion $`a^{-1}`. -/
 theorem parityTorsion_eq_inv_det (hd : C.d 0 1 = 0) (hbij : Function.Bijective (C.d 1 0).hom) :
     C.parityTorsion c = ((c 0).det fun k ↦
       (C.d 1 0).hom (c 1 (Fin.cast (card_eq_card_of_bijective_d (c 1) (c 0) hbij).symm k)))⁻¹ := by
@@ -312,9 +319,9 @@ theorem parityTorsion_eq_inv_det (hd : C.d 0 1 = 0) (hbij : Function.Bijective (
     mul_inv_cancel_left₀ (torsionBracket_ne_zero c _ _ _ _ _ _ _)]
 
 /-- The torsion of an acyclic parity complex whose odd-to-even differential vanishes: its
-even-to-odd differential `C₀ → C₁` is then an isomorphism, and the torsion is the determinant of
-that differential in the bases `c 0` and `c 1`. For instance multiplication by `a ≠ 0` on `F`, from
-the even to the odd space, has torsion `a`. -/
+even-to-odd differential $`C_0 \to C_1` is then an isomorphism, and the torsion is the determinant
+of that differential in the bases {lean}`c 0` and {lean}`c 1`. For instance multiplication by
+$`a \ne 0` on {lean}`F`, from the even to the odd space, has torsion $`a`. -/
 theorem parityTorsion_eq_det (hd : C.d 1 0 = 0) (hbij : Function.Bijective (C.d 0 1).hom) :
     C.parityTorsion c = (c 1).det fun k ↦
       (C.d 0 1).hom (c 0 (Fin.cast (card_eq_card_of_bijective_d (c 0) (c 1) hbij).symm k)) := by
@@ -329,7 +336,7 @@ theorem parityTorsion_eq_det (hd : C.d 1 0 = 0) (hbij : Function.Bijective (C.d 
     mul_inv_cancel_right₀ (torsionBracket_ne_zero c _ _ _ _ _ _ _)]
 
 variable (c) in
-/-- The zero parity complex, with empty bases, is acyclic and has torsion `1`. -/
+/-- The zero parity complex, with empty bases, is acyclic and has torsion $`1`. -/
 theorem parityTorsion_eq_one (h₀ : n 0 = 0) (h₁ : n 1 = 0) : C.parityTorsion c = 1 := by
   have hn (i : ZMod 2) : n i = 0 := by
     fin_cases i

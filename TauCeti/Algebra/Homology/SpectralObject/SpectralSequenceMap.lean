@@ -13,44 +13,57 @@ public import TauCeti.Algebra.Homology.ShortComplex.LeftHomology
 -- The statement of `SpectralObject.spectralSequence_iso` refers to private auxiliary proofs of
 -- this file, so that it may only be used with access to its private declarations.
 import all Mathlib.Algebra.Homology.SpectralObject.SpectralSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The morphism of spectral sequences induced by a morphism of spectral objects
 
-Let `φ : X ⟶ Y` be a morphism of spectral objects indexed by a preorder `ι`, and `data` a recipe
-for spectral sequences such that `X.HasSpectralSequence data` and `Y.HasSpectralSequence data`.
-On each page, `φ` induces a morphism of homological complexes
-`CategoryTheory.Abelian.SpectralObject.spectralSequencePageMap data φ r`, given on the object at
-`pq` by `EMap` through Mathlib's identifications `spectralSequencePageXIso`, and these morphisms
-are compatible with the isomorphisms between the homology of a page and the next page. They form
-the morphism of spectral sequences `CategoryTheory.Abelian.SpectralObject.spectralSequenceMap`,
-which is functorial in `φ`.
+Let $`\varphi : X \longrightarrow Y` be a morphism of spectral objects indexed by a preorder
+$`\iota`, and $`\mathit{data}` a recipe for spectral sequences such that both $`X` and $`Y`
+satisfy {name}`CategoryTheory.Abelian.SpectralObject.HasSpectralSequence` for $`\mathit{data}`. On
+each page, $`\varphi` induces a
+morphism of homological complexes
+{forward}`CategoryTheory.Abelian.SpectralObject.spectralSequencePageMap` applied to data, φ and r,
+given on the object at $`pq` by {name}`CategoryTheory.Abelian.SpectralObject.EMap` through Mathlib's
+identifications {name}`CategoryTheory.Abelian.SpectralObject.spectralSequencePageXIso`, and these
+morphisms are compatible with the isomorphisms between the homology of a page and the next page.
+They form the morphism of spectral sequences
+{forward}`CategoryTheory.Abelian.SpectralObject.spectralSequenceMap`, which is functorial in
+$`\varphi`.
 
 ## Main definitions
 
-* `CategoryTheory.Abelian.SpectralObject.spectralSequencePageMap data φ r`: the morphism of pages.
-* `CategoryTheory.Abelian.SpectralObject.spectralSequenceMap data φ`: the morphism of spectral
-  sequences.
+* {forward}`CategoryTheory.Abelian.SpectralObject.spectralSequencePageMap` applied to data, φ and r:
+  the morphism of pages.
+* {forward}`CategoryTheory.Abelian.SpectralObject.spectralSequenceMap` applied to data and φ: the
+  morphism of spectral sequences.
 
 ## Main results
 
-* `CategoryTheory.Abelian.SpectralObject.homologyMap_spectralSequencePageMap_comp_iso_hom`: the
-  morphisms of pages are compatible with the identification of the homology of a page with the
+* {forward}`CategoryTheory.Abelian.SpectralObject.homologyMap_spectralSequencePageMap_comp_iso_hom`:
+  the morphisms of pages are compatible with the identification of the homology of a page with the
   next page.
-* `CategoryTheory.Abelian.SpectralObject.spectralSequenceMap_id`,
-  `CategoryTheory.Abelian.SpectralObject.spectralSequenceMap_comp`: functoriality.
-* `CategoryTheory.Abelian.SpectralObject.isIso_spectralSequenceMap`: an isomorphism of spectral
-  objects induces isomorphisms of pages and of spectral sequences.
-* `spectralSequencePageXMap_comp_spectralSequenceFirstPageXIso_hom`: on the first page, identified
-  with objects `H^n(f)`, the morphism is the component of `φ`.
+* {forward}`CategoryTheory.Abelian.SpectralObject.spectralSequenceMap_id`,
+  {forward}`CategoryTheory.Abelian.SpectralObject.spectralSequenceMap_comp`: functoriality.
+* {forward}`CategoryTheory.Abelian.SpectralObject.isIso_spectralSequenceMap`: an isomorphism of
+  spectral objects induces isomorphisms of pages and of spectral sequences.
+* {forward (full := CategoryTheory.Abelian.SpectralObject.spectralSequencePageXMap_comp_spectralSequenceFirstPageXIso_hom)}`spectralSequencePageXMap_comp_spectralSequenceFirstPageXIso_hom`:
+  on the first page, identified with objects $`H^n(f)`, the morphism is the component of $`\varphi`.
 
 ## Implementation notes
 
-The explicit description `SpectralObject.spectralSequence_iso` of the isomorphisms between the
-homology of a page and the next page refers to private auxiliary proofs of its file, so that this
-file imports all of `Mathlib.Algebra.Homology.SpectralObject.SpectralSequence`. The comparison
-with `spectralSequenceHomologyData` uses `unseal spectralSequence`, like the proofs of Mathlib's
-`spectralSequenceHomologyData_left_i` and `_left_π`.
+The explicit description
+{name (full := CategoryTheory.Abelian.SpectralObject.spectralSequence_iso)}`SpectralObject.spectralSequence_iso`
+of the isomorphisms between the homology of a page and the next page refers to private auxiliary
+proofs of its file, so that this file imports all of
+{module}`Mathlib.Algebra.Homology.SpectralObject.SpectralSequence`. The comparison with
+{name}`CategoryTheory.Abelian.SpectralObject.spectralSequenceHomologyData` unseals
+{name}`CategoryTheory.Abelian.SpectralObject.spectralSequence`, as do the proofs of Mathlib's
+{name (full := CategoryTheory.Abelian.SpectralObject.spectralSequenceHomologyData_left_i)}`spectralSequenceHomologyData_left_i`
+and
+{name (full := CategoryTheory.Abelian.SpectralObject.spectralSequenceHomologyData_left_π)}`spectralSequenceHomologyData_left_π`.
 -/
 
 public section
@@ -64,8 +77,9 @@ variable {C ι κ : Type*} [Category* C] [Abelian C] [Preorder ι] {c : ℤ → 
   {X Y Z : SpectralObject C ι} (φ : X ⟶ Y) (ψ : Y ⟶ Z)
   [X.HasSpectralSequence data] [Y.HasSpectralSequence data] [Z.HasSpectralSequence data]
 
-/-- The morphism between the objects at `pq` on the `r`th pages of the spectral sequences of `X`
-and `Y`, through Mathlib's identifications of these objects with objects `E`. -/
+/-- The morphism between the objects at {lean}`pq` on the {lean}`r`th pages of the spectral
+sequences of {lean}`X` and {lean}`Y`, through Mathlib's identifications of these objects with
+objects {name}`E`. -/
 noncomputable def spectralSequencePageXMap (r : ℤ) (hr : r₀ ≤ r) (pq : κ) :
     ((X.spectralSequence data).page r).X pq ⟶ ((Y.spectralSequence data).page r).X pq :=
   (X.spectralSequencePageXIso data r hr pq _ _ _ _ rfl rfl rfl rfl (data.deg pq - 1) _
@@ -74,8 +88,8 @@ noncomputable def spectralSequencePageXMap (r : ℤ) (hr : r₀ ≤ r) (pq : κ)
       (Y.spectralSequencePageXIso data r hr pq _ _ _ _ rfl rfl rfl rfl (data.deg pq - 1) _
         (data.deg pq + 1) rfl (by lia) rfl).inv
 
-/-- The morphism `spectralSequencePageXMap` may be computed through any choice of indices
-equal to those of the recipe `data`. -/
+/-- The morphism {name}`spectralSequencePageXMap` may be computed through any choice of indices
+equal to those of the recipe {lean}`data`. -/
 lemma spectralSequencePageXMap_eq (r : ℤ) (hr : r₀ ≤ r) (pq : κ)
     (i₀ i₁ i₂ i₃ : ι) (h₀ : i₀ = data.i₀ r pq) (h₁ : i₁ = data.i₁ pq) (h₂ : i₂ = data.i₂ pq)
     (h₃ : i₃ = data.i₃ r pq) (n₀ n₁ n₂ : ℤ) (h : n₁ = data.deg pq)
@@ -117,7 +131,7 @@ lemma EMap_comp_spectralSequencePageXIso_inv :
 
 end
 
-/-- The morphisms `spectralSequencePageXMap` commute with the differentials of the pages. -/
+/-- The morphisms {name}`spectralSequencePageXMap` commute with the differentials of the pages. -/
 @[reassoc]
 lemma spectralSequence_page_d_comp_spectralSequencePageXMap (r : ℤ) (hr : r₀ ≤ r) (pq pq' : κ) :
     ((X.spectralSequence data).page r).d pq pq' ≫ spectralSequencePageXMap data φ r hr pq' =
@@ -143,8 +157,8 @@ lemma spectralSequence_page_d_comp_spectralSequencePageXMap (r : ℤ) (hr : r₀
   simp only [spectralSequencePageXMap, Category.assoc, Iso.inv_hom_id_assoc]
   rw [d_EMap_assoc]
 
-/-- The morphism between the `r`th pages of the spectral sequences of `X` and `Y` induced by a
-morphism `φ : X ⟶ Y` of spectral objects. -/
+/-- The morphism between the {lean}`r`th pages of the spectral sequences of {lean}`X` and {lean}`Y`
+induced by a morphism $`\varphi : X \longrightarrow Y` of spectral objects. -/
 noncomputable def spectralSequencePageMap (r : ℤ) (hr : r₀ ≤ r) :
     (X.spectralSequence data).page r ⟶ (Y.spectralSequence data).page r where
   f := spectralSequencePageXMap data φ r hr
@@ -157,13 +171,18 @@ lemma spectralSequencePageMap_f (r : ℤ) (hr : r₀ ≤ r) (pq : κ) :
   rw [spectralSequencePageMap]
 
 unseal spectralSequence in
-/-- The left homology map data, between the homology data `spectralSequenceHomologyData` of the
-`r`th pages of the spectral sequences of `X` and `Y`, given by the maps `EMap φ`. Its
-compatibilities with `i` and `π` are instances of `map_EMap`; they are stated with the composites
-`mapFourδ₁Toδ₀' ≫ inv` and `mapFourδ₄Toδ₃'`, which are `left.i` and `left.π` by `rfl` after
-`unseal spectralSequence` (rewriting with `spectralSequenceHomologyData_left_i` fails, as the
-objects `left.K` and `X.E …` agree only up to unfolding). Its type mentions private proofs of
-Mathlib's `SpectralSequence.lean`, hence it is private. -/
+/-- The left homology map data, between the homology data {name}`spectralSequenceHomologyData` of
+the {lean}`r`th pages of the spectral sequences of {lean}`X` and {lean}`Y`, given by the maps
+{lean}`EMap φ`. Its compatibilities with $`i` and $`\pi` are instances of {name}`map_EMap`; they are
+stated with the composites the composite of {name}`mapFourδ₁Toδ₀'` with {name}`inv` and
+{name}`mapFourδ₄Toδ₃'`, which are the {name}`CategoryTheory.ShortComplex.LeftHomologyData.i` of the
+left homology data and the {name}`CategoryTheory.ShortComplex.LeftHomologyData.π` of the left
+homology data by {name}`rfl` after unsealing {name}`spectralSequence` (rewriting with
+{name}`spectralSequenceHomologyData_left_i` fails, as the objects the
+{name}`CategoryTheory.ShortComplex.LeftHomologyData.K` of the left homology data and the objects
+{name}`CategoryTheory.Abelian.SpectralObject.E` of $`X` agree only up to unfolding). Its type
+mentions private proofs of Mathlib's
+{module}`Mathlib.Algebra.Homology.SpectralObject.SpectralSequence`, hence it is private. -/
 private noncomputable abbrev spectralSequenceHomologyDataLeftHomologyMapData (r r' : ℤ)
     (hrr' : r + 1 = r') (hr : r₀ ≤ r) (pq : κ) :
     ShortComplex.LeftHomologyMapData ((HomologicalComplex.shortComplexFunctor' C (c r) _ pq
@@ -204,8 +223,8 @@ private noncomputable abbrev spectralSequenceHomologyDataLeftHomologyMapData (r 
         rfl rfl rfl rfl (data.deg pq - 1) (data.deg pq) (data.deg pq + 1) rfl).left hi
     commπ := hπ }
 
-/-- The morphisms of pages `spectralSequencePageMap` are compatible with the isomorphisms between
-the homology of a page and the next page. -/
+/-- The morphisms of pages {name}`spectralSequencePageMap` are compatible with the isomorphisms
+between the homology of a page and the next page. -/
 @[reassoc]
 lemma homologyMap_spectralSequencePageMap_comp_iso_hom (r r' : ℤ) (hrr' : r + 1 = r')
     (hr : r₀ ≤ r) (hr' : r₀ ≤ r') (pq : κ) :
@@ -308,10 +327,10 @@ section FirstPage
 
 variable [data.HasFirstPageComputation]
 
-/-- **The morphism of spectral sequences on the first page.** On the first page, whose objects are
-identified with objects `H^n(f)` of the spectral objects by Mathlib's
-`spectralSequenceFirstPageXIso`, the morphism of spectral sequences induced by `φ` is the
-component of `φ` on `H^n(f)`. -/
+/-- *The morphism of spectral sequences on the first page.* On the first page, whose objects are
+identified with objects $`H^n(f)` of the spectral objects by Mathlib's
+{name}`spectralSequenceFirstPageXIso`, the morphism of spectral sequences induced by {lean}`φ` is
+the component of {lean}`φ` on $`H^n(f)`. -/
 @[reassoc]
 lemma spectralSequencePageXMap_comp_spectralSequenceFirstPageXIso_hom (pq : κ) (i₁ i₂ : ι)
     (hi₁ : i₁ = data.i₁ pq) (hi₂ : i₂ = data.i₂ pq) (n : ℤ) (hn : n = data.deg pq) :

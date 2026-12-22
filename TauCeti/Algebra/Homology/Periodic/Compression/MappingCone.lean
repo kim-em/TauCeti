@@ -8,33 +8,37 @@ module
 public import TauCeti.Algebra.Homology.HomotopyCategory.MappingCone
 public import TauCeti.Algebra.Homology.Periodic.Compression.Shift
 public import TauCeti.Algebra.Homology.Periodic.Triangulated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compression of mapping cones
 
-The `n`-periodic compression `Δₙ` of the mapping cone of a morphism `φ : K ⟶ L` of
-integer-indexed cochain complexes is the periodic mapping cone of `Δₙ φ`. In residue degree `r`,
-the summand `K^(i+1) ⊞ L^i` of `Δₙ (cone φ)`, for `i ≡ r` modulo `n`, goes to the summands of
-degrees `i + 1` and `i` of `(Δₙ K)^(r+1) ⊞ (Δₙ L)^r`. No signs are introduced: the cone
-differentials on both sides are `[[-d, 0], [φ, d]]`.
+The $`n`-periodic compression $`\Delta_n` of the mapping cone of a morphism
+$`\varphi : K \longrightarrow L` of integer-indexed cochain complexes is the periodic mapping cone
+of $`\Delta_n \varphi`. In residue degree $`r`, the summand $`K^{i+1} \boxplus L^i` of
+$`\Delta_n(\operatorname{cone}(\varphi))`, for $`i \equiv r` modulo $`n`, goes to the summands of
+degrees $`i + 1` and $`i` of $`(\Delta_n K)^{r+1} \boxplus (\Delta_n L)^r`. No signs are introduced:
+the cone differentials on both sides are $`[[-d, 0], [\varphi, d]]`.
 
-The comparison is `TauCeti.PeriodicComplex.compressionMappingConeIso`. Its inverse is the morphism
-out of the periodic cone determined by the compression of `inr φ` and the compression of the
-standard null-homotopy of `φ ≫ inr φ`. Together with the comparison
-`TauCeti.PeriodicComplex.compressionShiftIso` of compression with the shift, it identifies the
-compression of Mathlib's mapping-cone triangle `CochainComplex.mappingCone.triangle φ` with the
-periodic mapping-cone triangle of `Δₙ φ`
-(`TauCeti.PeriodicComplex.compressionMappingConeTriangleIso`). Consequently the image of the
-compressed triangle in the periodic homotopy category is distinguished
-(`TauCeti.PeriodicComplex.compressionMappingConeTriangle_mem_distTriang`).
+The comparison is {forward}`TauCeti.PeriodicComplex.compressionMappingConeIso`. Its inverse is the
+morphism out of the periodic cone determined by the compression of $`\operatorname{inr}(\varphi)`
+and the compression of the standard null-homotopy of $`\varphi \gg \operatorname{inr}(\varphi)`.
+Together with the comparison {name}`TauCeti.PeriodicComplex.compressionShiftIso` of compression with
+the shift, it identifies the compression of Mathlib's mapping-cone triangle
+{name}`CochainComplex.mappingCone.triangle` of $`\varphi` with the periodic mapping-cone triangle of
+$`\Delta_n \varphi` ({forward}`TauCeti.PeriodicComplex.compressionMappingConeTriangleIso`).
+Consequently the image of the compressed triangle in the periodic homotopy category is distinguished
+({forward}`TauCeti.PeriodicComplex.compressionMappingConeTriangle_mem_distTriang`).
 
 The results hold for every morphism between complexes whose compressions exist, for instance
-bounded complexes: the degree-`r` term of the periodic cone exhibits the required coproduct for
-the mapping cone (`TauCeti.PeriodicComplex.hasCompression_mappingCone`).
+bounded complexes: the degree-$`r` term of the periodic cone exhibits the required coproduct for
+the mapping cone ({forward}`TauCeti.PeriodicComplex.hasCompression_mappingCone`).
 
 ## References
 
-* T. Stai, *The triangulated hull of periodic complexes*, Mathematical Research Letters **25**
+* T. Stai, _The triangulated hull of periodic complexes_, Mathematical Research Letters *25*
   (2018), 199–236, Section 3.3.
 -/
 
@@ -51,8 +55,8 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasBinaryBiproducts C] (
 
 open CochainComplex
 
-/-- The inclusion of the summand `K^(i+1) ⊞ L^i` of the mapping cone into the degree-`r` term of
-the periodic mapping cone of the compressed map, for `i ≡ r`. -/
+/-- The inclusion of the summand $`K^{i+1} \boxplus L^i` of the mapping cone into the
+degree-{lean}`r` term of the periodic mapping cone of the compressed map, for $`i \equiv r`. -/
 private noncomputable def coneInj (r : ZMod n) (i : ℤ) (hi : (i : ZMod n) = r) :
     (mappingCone φ).X i ⟶ (homotopyCofiber (compressionMap n φ)).X r :=
   (mappingCone.fst φ).val.v i (i + 1) rfl ≫ ιCompression n K (i + 1) (r + 1) (by simp [hi]) ≫
@@ -87,8 +91,9 @@ private lemma inr_f_coneInj (i : ℤ) (r : ZMod n) (hi : (i : ZMod n) = r) :
       ιCompression n L i r hi ≫ homotopyCofiber.inrX (compressionMap n φ) r := by
   simp [coneInj]
 
-/-- The morphism out of the degree-`r` term of the periodic mapping cone of the compressed map
-induced by a family of morphisms out of the terms `(mappingCone φ).X i` with `i ≡ r`. -/
+/-- The morphism out of the degree-{lean}`r` term of the periodic mapping cone of the compressed map
+induced by a family of morphisms out of the terms {lean}`(mappingCone φ).X` at $`i` with
+$`i \equiv r`. -/
 private noncomputable def coneDesc (r : ZMod n) {A : C}
     (f : ∀ (i : ℤ) (_ : (i : ZMod n) = r), (mappingCone φ).X i ⟶ A) :
     (homotopyCofiber (compressionMap n φ)).X r ⟶ A :=
@@ -125,8 +130,8 @@ private lemma ιCompression_inrX_coneDesc (i : ℤ) (r : ZMod n) (hi : (i : ZMod
       (mappingCone.inr φ).f i ≫ f i hi := by
   simp [coneDesc]
 
-/-- The degree-`r` term of the periodic mapping cone of the compressed map is a coproduct of the
-terms of the mapping cone in the degrees congruent to `r`. -/
+/-- The degree-{lean}`r` term of the periodic mapping cone of the compressed map is a coproduct of
+the terms of the mapping cone in the degrees congruent to {lean}`r`. -/
 private noncomputable def isColimitConeCofan (r : ZMod n) :
     IsColimit (Cofan.mk (f := GradedObject.mapObjFun (mappingCone φ).X (fun i : ℤ ↦ (i : ZMod n)) r)
       ((homotopyCofiber (compressionMap n φ)).X r) fun i ↦
@@ -153,14 +158,14 @@ private noncomputable def isColimitConeCofan (r : ZMod n) :
           ← hm ⟨i, Set.mem_preimage.mpr (Set.mem_singleton_iff.mpr hi)⟩, cofan_mk_inj,
           inr_f_coneInj_assoc n φ i r hi])
 
-/-- The mapping cone of a morphism of complexes with `n`-periodic compressions has an `n`-periodic
-compression: in each residue class, the coproduct is the corresponding term of the periodic
-mapping cone of the compressed map. -/
+/-- The mapping cone of a morphism of complexes with {lean}`n`-periodic compressions has an
+{lean}`n`-periodic compression: in each residue class, the coproduct is the corresponding term of
+the periodic mapping cone of the compressed map. -/
 instance hasCompression_mappingCone : HasCompression n (mappingCone φ) := fun r ↦
   ⟨⟨⟨_, isColimitConeCofan n φ r⟩⟩⟩
 
-/-- The compression of `φ ≫ inr φ` is null-homotopic, by the compression of the standard
-null-homotopy of `φ ≫ inr φ`. -/
+/-- The compression of $`\varphi \gg \operatorname{inr}(\varphi)` is null-homotopic, by the
+compression of the standard null-homotopy of $`\varphi \gg \operatorname{inr}(\varphi)`. -/
 noncomputable def compressionMappingConeInrHomotopy :
     Homotopy (compressionMap n φ ≫ compressionMap n (mappingCone.inr φ)) 0 :=
   (Homotopy.ofEq (compressionMap_comp n _ _).symm).trans
@@ -179,8 +184,8 @@ lemma ιCompression_compressionMappingConeInrHomotopy_hom (i j : ℤ) (hij : j +
     mappingCone.inrCompHomotopy_hom φ i j hij]
 
 /-- The comparison from the periodic mapping cone of the compressed map to the compression of the
-mapping cone. It is induced by the compressed inclusion `inr φ` and the compressed null-homotopy
-of `φ ≫ inr φ`. -/
+mapping cone. It is induced by the compressed inclusion {lean}`mappingCone.inr φ` and the compressed
+null-homotopy of $`\varphi \gg \operatorname{inr}(\varphi)`. -/
 private noncomputable def coneToCompression :
     homotopyCofiber (compressionMap n φ) ⟶ compression n (mappingCone φ) :=
   homotopyCofiber.desc _ (compressionMap n (mappingCone.inr φ))
@@ -199,7 +204,7 @@ private lemma inrX_coneToCompression_f (r : ZMod n) :
       (compressionMap n (mappingCone.inr φ)).f r :=
   homotopyCofiber.inrX_desc_f _ _ _ r
 
-/-- The degreewise inverse of `coneToCompression`, defined summand by summand. -/
+/-- The degreewise inverse of {name}`coneToCompression`, defined summand by summand. -/
 private noncomputable def compressionToConeX (r : ZMod n) :
     (compression n (mappingCone φ)).X r ⟶ (homotopyCofiber (compressionMap n φ)).X r :=
   compressionDesc n (mappingCone φ) (coneInj n φ r)
@@ -235,17 +240,18 @@ private noncomputable def coneToCompressionXIso (r : ZMod n) :
     · simp [ιCompression_compressionToConeX_assoc, inr_f_coneInj_assoc,
         inrX_coneToCompression_f]
 
-/-- **Compression of mapping cones.** The compression of the mapping cone of `φ` is isomorphic to
-the periodic mapping cone of the compression of `φ`. In residue degree `r`, the summand
-`K^(i+1) ⊞ L^i` of the left side, for `i ≡ r`, is sent to the summands of degrees `i + 1` and `i`
-of `(Δₙ K)^(r+1) ⊞ (Δₙ L)^r`. -/
+/-- *Compression of mapping cones.* The compression of the mapping cone of {lean}`φ` is isomorphic
+to the periodic mapping cone of the compression of {lean}`φ`. In residue degree $`r`, the summand
+$`K^{i+1} \boxplus L^i` of the left side, for $`i \equiv r`, is sent to the summands of degrees
+$`i + 1` and $`i` of $`(\Delta_n K)^{r+1} \boxplus (\Delta_n L)^r`. -/
 noncomputable def compressionMappingConeIso :
     compression n (mappingCone φ) ≅ homotopyCofiber (compressionMap n φ) :=
   (Hom.isoOfComponents (coneToCompressionXIso n φ)
     (fun r s _ ↦ (coneToCompression n φ).comm r s)).symm
 
-/-- The inverse comparison is the morphism out of the periodic cone determined by the compression
-of `inr φ` and the compressed null-homotopy of `φ ≫ inr φ`. -/
+/-- The inverse comparison is the morphism out of the periodic cone determined by the compression of
+{lean}`mappingCone.inr φ` and the compressed null-homotopy of
+$`\varphi \gg \operatorname{inr}(\varphi)`. -/
 lemma compressionMappingConeIso_inv :
     (compressionMappingConeIso n φ).inv =
       homotopyCofiber.desc _ (compressionMap n (mappingCone.inr φ))
@@ -253,8 +259,8 @@ lemma compressionMappingConeIso_inv :
   ext r
   rfl
 
-/-- On the summand of degree `i`, the comparison is given by the two projections of the mapping
-cone followed by the inclusions into the compressions. -/
+/-- On the summand of degree {lean}`i`, the comparison is given by the two projections of the
+mapping cone followed by the inclusions into the compressions. -/
 @[reassoc]
 lemma ιCompression_compressionMappingConeIso_hom_f (i j : ℤ) (hij : i + 1 = j) (r s : ZMod n)
     (hi : (i : ZMod n) = r) (hs : (ComplexShape.up (ZMod n)).Rel r s) :
@@ -267,7 +273,7 @@ lemma ιCompression_compressionMappingConeIso_hom_f (i j : ℤ) (hij : i + 1 = j
   (ιCompression_compressionToConeX n φ i r hi).trans (coneInj_eq n φ i j hij r s hi hs)
 
 /-- On the left summand of the periodic cone, the inverse comparison is the compression of the
-left inclusion `inl φ` of the mapping cone. -/
+left inclusion {lean}`mappingCone.inl φ` of the mapping cone. -/
 @[reassoc]
 lemma ιCompression_inlX_compressionMappingConeIso_inv_f (i j : ℤ) (hij : i + 1 = j)
     (r s : ZMod n) (hi : (i : ZMod n) = r) (hs : (ComplexShape.up (ZMod n)).Rel r s) :
@@ -280,7 +286,7 @@ lemma ιCompression_inlX_compressionMappingConeIso_inv_f (i j : ℤ) (hij : i + 
     (ιCompression_compressionMappingConeInrHomotopy_hom n φ j i hij s r _ hi)
 
 /-- On the right summand of the periodic cone, the inverse comparison is the compression of the
-right inclusion `inr φ` of the mapping cone. -/
+right inclusion {lean}`mappingCone.inr φ` of the mapping cone. -/
 @[reassoc (attr := simp)]
 lemma ιCompression_inrX_compressionMappingConeIso_inv_f (i : ℤ) (r : ZMod n)
     (hi : (i : ZMod n) = r) :
@@ -291,15 +297,15 @@ lemma ιCompression_inrX_compressionMappingConeIso_inv_f (i : ℤ) (r : ZMod n)
     ιCompression_compressionMap_f]
 
 /-- The right inclusion of the periodic cone followed by the inverse comparison is the
-compression of `inr φ`. -/
+compression of {lean}`mappingCone.inr φ`. -/
 @[reassoc (attr := simp)]
 lemma inr_comp_compressionMappingConeIso_inv :
     homotopyCofiber.inr (compressionMap n φ) ≫ (compressionMappingConeIso n φ).inv =
       compressionMap n (mappingCone.inr φ) := by
   rw [compressionMappingConeIso_inv, homotopyCofiber.inr_desc]
 
-/-- The compression of the inclusion `inr φ` corresponds to the inclusion of the periodic
-cone. -/
+/-- The compression of the inclusion {lean}`mappingCone.inr φ` corresponds to the inclusion of the
+periodic cone. -/
 @[reassoc (attr := simp)]
 lemma compressionMap_inr_comp_compressionMappingConeIso_hom :
     compressionMap n (mappingCone.inr φ) ≫ (compressionMappingConeIso n φ).hom =
@@ -320,7 +326,7 @@ private lemma ιCompression_inlX_fstX (j : ℤ) (r s t : ZMod n)
   subst hs' ht'
   simp
 
-/-- The compression of the third morphism of the mapping-cone triangle of `φ`, followed by the
+/-- The compression of the third morphism of the mapping-cone triangle of {lean}`φ`, followed by the
 comparison of compression with the shift, corresponds to minus the projection of the periodic
 cone. -/
 @[reassoc]
@@ -349,10 +355,12 @@ lemma compressionMappingConeIso_hom_comp_coneProjection :
       ιCompression_compressionMappingConeIso_hom_f_assoc n φ i (i + 1) rfl r (r + 1) hi (by simp),
       reassoc_of% h₂]
 
-/-- The compression of the mapping-cone triangle `K ⟶ L ⟶ mappingCone φ ⟶ K⟦1⟧` of `φ`: its
-morphisms are the compressions of `φ`, of `inr φ` and of the third morphism of
-`mappingCone.triangle φ` (the morphism induced by the cocycle `-fst φ`), the last followed by the
-comparison `compressionShiftIso` of compression with the shift. -/
+/-- The compression of the mapping-cone triangle
+$`K \longrightarrow L \longrightarrow \operatorname{mappingCone}(\varphi) \longrightarrow K[\![1]\!]`
+of {lean}`φ`: its morphisms are the compressions of {lean}`φ`, of {lean}`mappingCone.inr φ` and of
+the third morphism of {lean}`mappingCone.triangle φ` (the morphism induced by the cocycle
+{lean}`-(mappingCone.fst φ)`), the last followed by the comparison {name}`compressionShiftIso` of
+compression with the shift. -/
 -- The morphisms are typed by the vertices, so the vertices must compute for consumers.
 @[expose, implicit_reducible, simps! obj₁ obj₂ obj₃ mor₁ mor₂ mor₃]
 noncomputable def compressionMappingConeTriangle : Triangle (CochainComplex C (ZMod n)) :=
@@ -361,9 +369,9 @@ noncomputable def compressionMappingConeTriangle : Triangle (CochainComplex C (Z
         (HomComplex.Cocycle.homOf ((-mappingCone.fst φ).rightShift 1 0 (zero_add 1))) ≫
       (compressionShiftIso n K 1).hom)
 
-/-- **Compression preserves mapping-cone triangles.** The compression of the mapping-cone triangle
-of `φ` is isomorphic to the periodic mapping-cone triangle of the compression of `φ`, by the
-identity on the first two vertices and `compressionMappingConeIso` on the cone. -/
+/-- *Compression preserves mapping-cone triangles.* The compression of the mapping-cone triangle of
+{lean}`φ` is isomorphic to the periodic mapping-cone triangle of the compression of {lean}`φ`, by
+the identity on the first two vertices and {name}`compressionMappingConeIso` on the cone. -/
 noncomputable def compressionMappingConeTriangleIso :
     compressionMappingConeTriangle n φ ≅
       Triangle.mk (compressionMap n φ) (homotopyCofiber.inr (compressionMap n φ))

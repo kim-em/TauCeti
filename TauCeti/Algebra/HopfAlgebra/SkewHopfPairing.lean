@@ -10,45 +10,54 @@ public import TauCeti.Algebra.Bialgebra.ModuleAlgebra.TensorProduct
 public import TauCeti.Algebra.Coalgebra.Comodule.Convolution.Basic
 public import TauCeti.Algebra.HopfAlgebra.Antipode
 import TauCeti.Algebra.Coalgebra.Contraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Skew-Hopf pairings
 
-A skew-Hopf pairing of bialgebras `A` and `B` over `R` is a bilinear form `φ : A × B → R` with
+A skew-Hopf pairing of bialgebras $`A` and $`B` over $`R` is a bilinear form
+$`\varphi : A \times B \to R` with
 
-* `φ(1, b) = ε(b)` and `φ(a, 1) = ε(a)`;
-* `φ(a a', b) = Σ φ(a', b₁) φ(a, b₂)`;
-* `φ(a, b b') = Σ φ(a₁, b) φ(a₂, b')`.
+* $`\varphi(1, b) = \varepsilon(b)` and $`\varphi(a, 1) = \varepsilon(a)`;
+* $`\varphi(a a', b) = \Sigma \varphi(a', b_1) \varphi(a, b_2)`;
+* $`\varphi(a, b b') = \Sigma \varphi(a_1, b) \varphi(a_2, b')`.
 
-Equivalently, `φ` is a Hopf pairing of `A` with the co-opposite of `B`. This is the datum along
-which the Drinfeld double of `A` and `B` is formed (Heckenberger, §4.1, following Joseph's book).
-Heckenberger also lists `φ(S a, b) = φ(a, S⁻¹ b)` among the axioms; the double does not use it,
-and it is not required here.
+Equivalently, $`\varphi` is a Hopf pairing of $`A` with the co-opposite of $`B`. This is the datum
+along which the Drinfeld double of $`A` and $`B` is formed (Heckenberger, §4.1, following Joseph's
+book). Heckenberger also lists $`\varphi(S a, b) = \varphi(a, S^{-1} b)` among the axioms; the
+double does not use it, and it is not required here.
 
-When `B` is a Hopf algebra, `(a, b) ↦ φ(a, S b)` is a two-sided convolution inverse of `φ`
-(`SkewHopfPairing.sum_apply_mul_apply_antipode`, `SkewHopfPairing.sum_apply_antipode_mul_apply`).
+When $`B` is a Hopf algebra, $`(a, b) \mapsto \varphi(a, S b)` is a two-sided convolution inverse of
+$`\varphi`
+({forward (full := TauCeti.SkewHopfPairing.sum_apply_mul_apply_antipode)}`SkewHopfPairing.sum_apply_mul_apply_antipode`,
+{forward (full := TauCeti.SkewHopfPairing.sum_apply_antipode_mul_apply)}`SkewHopfPairing.sum_apply_antipode_mul_apply`).
 
-The pairing makes `A` a module algebra in two ways, by contracting one leg of the coproduct of
-`A` against `B`:
+The pairing makes $`A` a module algebra in two ways, by contracting one leg of the coproduct of
+$`A` against $`B`:
 
-* `b ⇀ a = Σ a₁ φ(a₂, b)`, a module algebra over the co-opposite of `B`
-  (`SkewHopfPairing.contractRight`). This is the convolution action
-  (`TauCeti.Comodule.convolutionAction`) on the regular comodule `A`, pulled back along the
-  algebra map `b ↦ φ(·, b)` into the convolution dual of `A` (`SkewHopfPairing.toConvAlgHom`);
-* `b · a = Σ φ(a₁, S b) a₂`, a module algebra over `B` when `B` is a Hopf algebra
-  (`SkewHopfPairing.contractLeft`).
+* $`b \rightharpoonup a = \Sigma a_1 \varphi(a_2, b)`, a module algebra over the co-opposite of $`B`
+  ({forward (full := TauCeti.SkewHopfPairing.contractRight)}`SkewHopfPairing.contractRight`). This
+  is the convolution action ({name}`TauCeti.Comodule.convolutionAction`) on the regular comodule
+  $`A`, pulled back along the algebra map $`b \mapsto \varphi(\cdot, b)` into the convolution dual
+  of $`A` ({forward (full := TauCeti.SkewHopfPairing.toConvAlgHom)}`SkewHopfPairing.toConvAlgHom`);
+* $`b \cdot a = \Sigma \varphi(a_1, S b) a_2`, a module algebra over $`B` when $`B` is a Hopf
+  algebra ({forward (full := TauCeti.SkewHopfPairing.contractLeft)}`SkewHopfPairing.contractLeft`).
 
-The two actions commute, so together they make `A` a module algebra over `B ⊗ Bᶜᵒᵖ`
-(`SkewHopfPairing.contractBoth`), with `(x ⊗ z) · a = Σ φ(a₁, S x) a₂ φ(a₃, z)`. This is the
-action through which the double of `A` and `B` embeds in a smash product.
+The two actions commute, so together they make $`A` a module algebra over $`B \otimes B^{cop}`
+({forward (full := TauCeti.SkewHopfPairing.contractBoth)}`SkewHopfPairing.contractBoth`), with
+$`(x \otimes z) \cdot a = \Sigma \varphi(a_1, S x) a_2 \varphi(a_3, z)`. This is the action through
+which the double of $`A` and $`B` embeds in a smash product.
 
 ## Main definitions
 
-* `TauCeti.SkewHopfPairing R A B`: skew-Hopf pairings of `A` and `B`.
-* `TauCeti.SkewHopfPairing.toConvAlgHom`: the algebra map `b ↦ φ(·, b)` from `B` into the
-  convolution algebra of the linear dual of `A`.
-* `TauCeti.SkewHopfPairing.contractRight`, `TauCeti.SkewHopfPairing.contractLeft` and
-  `TauCeti.SkewHopfPairing.contractBoth`: the module algebra structures on `A` described above.
+* {forward}`TauCeti.SkewHopfPairing` $`R` $`A` $`B`: skew-Hopf pairings of $`A` and $`B`.
+* {forward}`TauCeti.SkewHopfPairing.toConvAlgHom`: the algebra map $`b \mapsto \varphi(\cdot, b)`
+  from $`B` into the convolution algebra of the linear dual of $`A`.
+* {forward}`TauCeti.SkewHopfPairing.contractRight`, {forward}`TauCeti.SkewHopfPairing.contractLeft`
+  and {forward}`TauCeti.SkewHopfPairing.contractBoth`: the module algebra structures on $`A`
+  described above.
 
 ## References
 
@@ -68,20 +77,21 @@ section
 variable (R A B : Type*) [CommSemiring R] [Semiring A] [Bialgebra R A] [Semiring B]
   [Bialgebra R B]
 
-/-- A skew-Hopf pairing of bialgebras `A` and `B`: a bilinear form `φ` with
-`φ(1, b) = ε(b)`, `φ(a, 1) = ε(a)`, `φ(a a', b) = Σ φ(a', b₁) φ(a, b₂)` and
-`φ(a, b b') = Σ φ(a₁, b) φ(a₂, b')`. -/
+/-- A skew-Hopf pairing of bialgebras {lean}`A` and {lean}`B`: a bilinear form $`\varphi` with
+$`\varphi(1, b) = \varepsilon(b)`, $`\varphi(a, 1) = \varepsilon(a)`,
+$`\varphi(a a', b) = \Sigma \varphi(a', b_1) \varphi(a, b_2)` and
+$`\varphi(a, b b') = \Sigma \varphi(a_1, b) \varphi(a_2, b')`. -/
 structure SkewHopfPairing where
   /-- The underlying bilinear form. -/
   toLinearMap : A →ₗ[R] B →ₗ[R] R
-  /-- Pairing with the unit of `A` is the counit of `B`. -/
+  /-- Pairing with the unit of {lean}`A` is the counit of {lean}`B`. -/
   one_left : ∀ b, toLinearMap 1 b = counit b
-  /-- Pairing with the unit of `B` is the counit of `A`. -/
+  /-- Pairing with the unit of {lean}`B` is the counit of {lean}`A`. -/
   one_right : ∀ a, toLinearMap a 1 = counit a
-  /-- A product in `A` pairs with the reversed coproduct of `B`. -/
+  /-- A product in {lean}`A` pairs with the reversed coproduct of {lean}`B`. -/
   mul_left : ∀ a a' b, toLinearMap (a * a') b =
     LinearMap.mul' R R (TensorProduct.map (toLinearMap a') (toLinearMap a) (comul b))
-  /-- A product in `B` pairs with the coproduct of `A`. -/
+  /-- A product in {lean}`B` pairs with the coproduct of {lean}`A`. -/
   mul_right : ∀ a b b', toLinearMap a (b * b') =
     LinearMap.mul' R R (TensorProduct.map (toLinearMap.flip b) (toLinearMap.flip b') (comul a))
 
@@ -89,9 +99,10 @@ end
 
 namespace SkewHopfPairing
 
-/-- Shared `action_mul` step for both contractions: if `act` contracts one leg of `Δ` against
-coefficients `c` that split products via `Δ h`, then `act` satisfies the module-algebra product
-law at `h`. -/
+/-- Shared {name (full := TauCeti.LeftModuleAlgebra.action_mul)}`action_mul` step for both
+contractions: if {lean}`act` contracts one leg of $`\Delta` against coefficients {lean}`c` that
+split products via $`\Delta h`, then {lean}`act` satisfies the module-algebra product law at
+{lean}`h`. -/
 private theorem action_mul_of_contraction {R A H ι ι' κ : Type*}
     [CommSemiring R] [Semiring A] [Algebra R A] [Semiring H] [Bialgebra R H]
     (act : H →ₐ[R] Module.End R A) (c : A → H → R)
@@ -159,13 +170,15 @@ theorem apply_one_left (b : B) : φ 1 b = counit b :=
 theorem apply_one_right (a : A) : φ a 1 = counit a :=
   φ.one_right a
 
-/-- `φ(a a', b) = Σ φ(a', b₁) φ(a, b₂)` in any representation of `Δ b`. -/
+/-- $`\varphi(a a', b) = \Sigma \varphi(a', b_1) \varphi(a, b_2)` in any representation of
+$`\Delta b`. -/
 theorem apply_mul_left {b : B} {ι : Type*} (r : Repr R b ι) (a a' : A) :
     φ (a * a') b = ∑ i ∈ r.index, φ a' (r.left i) * φ a (r.right i) := by
   rw [← toLinearMap_apply, φ.mul_left, ← r.eq]
   simp [map_sum]
 
-/-- `φ(a, b b') = Σ φ(a₁, b) φ(a₂, b')` in any representation of `Δ a`. -/
+/-- $`\varphi(a, b b') = \Sigma \varphi(a_1, b) \varphi(a_2, b')` in any representation of
+$`\Delta a`. -/
 theorem apply_mul_right {a : A} {ι : Type*} (r : Repr R a ι) (b b' : B) :
     φ a (b * b') = ∑ i ∈ r.index, φ (r.left i) b * φ (r.right i) b' := by
   rw [← toLinearMap_apply, φ.mul_right, ← r.eq]
@@ -173,8 +186,9 @@ theorem apply_mul_right {a : A} {ι : Type*} (r : Repr R a ι) (b b' : B) :
 
 /-! ### Contracting the right leg -/
 
-/-- The pairing as the algebra map `b ↦ φ(·, b)` from `B` into the convolution algebra of the
-linear dual of `A`. It is multiplicative because `φ(a, b b') = Σ φ(a₁, b) φ(a₂, b')`. -/
+/-- The pairing as the algebra map $`b \mapsto \varphi(\cdot, b)` from {lean}`B` into the
+convolution algebra of the linear dual of {lean}`A`. It is multiplicative because
+$`\varphi(a, b b') = \Sigma \varphi(a_1, b) \varphi(a_2, b')`. -/
 noncomputable def toConvAlgHom : B →ₐ[R] WithConv (A →ₗ[R] R) :=
   AlgHom.ofLinearMap
     ((WithConv.linearEquiv R (A →ₗ[R] R)).symm.toLinearMap ∘ₗ φ.toLinearMap.flip)
@@ -191,8 +205,9 @@ private theorem convolutionAction_toConvAlgHom {a : A} {ι : Type*} (r : Repr R 
       ∑ i ∈ r.index, φ (r.right i) b • r.left i := by
   simp [← r.eq, map_sum]
 
-/-- The module algebra structure `b ⇀ a = Σ a₁ φ(a₂, b)` on `A` over the co-opposite of `B`:
-the convolution action of `φ(·, b)` on the regular comodule `A`. -/
+/-- The module algebra structure $`b \rightharpoonup a = \Sigma a_1 \varphi(a_2, b)` on {lean}`A`
+over the co-opposite of {lean}`B`: the convolution action of $`\varphi(\cdot, b)` on the regular
+comodule {lean}`A`. -/
 noncomputable def contractRight : LeftModuleAlgebra R (Coop B) A where
   action := (Comodule.convolutionAction (R := R) (C := A) (M := A)).comp
     (φ.toConvAlgHom.comp (Coop.algEquiv R B).toAlgHom)
@@ -210,18 +225,19 @@ noncomputable def contractRight : LeftModuleAlgebra R (Coop B) A where
     · intro y; simpa using φ.convolutionAction_toConvAlgHom ra' y.val
     · simpa using φ.apply_mul_left (ℛ R b) x x'
 
-/-- `b ⇀ ·` is the convolution action of `φ(·, b)` on the regular comodule `A`. -/
+/-- $`b \rightharpoonup \cdot` is the convolution action of $`\varphi(\cdot, b)` on the regular
+comodule {lean}`A`. -/
 theorem contractRight_action_eq_convolutionAction (b : B) :
     φ.contractRight.action (Coop.mk b) =
       Comodule.convolutionAction (R := R) (C := A) (M := A) (φ.toConvAlgHom b) := by
   simp [contractRight]
 
-/-- `b ⇀ a = Σ a₁ φ(a₂, b)` in any representation of `Δ a`. -/
+/-- $`b \rightharpoonup a = \Sigma a_1 \varphi(a_2, b)` in any representation of $`\Delta a`. -/
 theorem contractRight_action {a : A} {ι : Type*} (r : Repr R a ι) (b : B) :
     φ.contractRight.action (Coop.mk b) a = ∑ i ∈ r.index, φ (r.right i) b • r.left i := by
   rw [contractRight_action_eq_convolutionAction, φ.convolutionAction_toConvAlgHom r]
 
-/-- `Δ(b ⇀ a) = a₁ ⊗ (b ⇀ a₂)`. -/
+/-- $`\Delta(b \rightharpoonup a) = a_1 \otimes (b \rightharpoonup a_2)`. -/
 theorem comul_contractRight_action (b : B) (a : A) :
     comul (R := R) (φ.contractRight.action (Coop.mk b) a) =
       (φ.contractRight.action (Coop.mk b)).lTensor A (comul a) := by
@@ -246,8 +262,8 @@ variable {R A B : Type*} [CommSemiring R] [Semiring A] [Bialgebra R A] [Semiring
 
 /-! ### Convolution inverse -/
 
-/-- `Σ φ(a₁, b₁) φ(a₂, S b₂) = ε(a) ε(b)`: the form `(a, b) ↦ φ(a, S b)` is a right convolution
-inverse of `φ`. -/
+/-- $`\Sigma \varphi(a_1, b_1) \varphi(a_2, S b_2) = \varepsilon(a) \varepsilon(b)`: the form
+$`(a, b) \mapsto \varphi(a, S b)` is a right convolution inverse of {lean}`φ`. -/
 theorem sum_apply_mul_apply_antipode {a : A} {b : B} {ι κ : Type*} (ra : Repr R a ι)
     (rb : Repr R b κ) :
     ∑ i ∈ ra.index, ∑ j ∈ rb.index,
@@ -257,8 +273,8 @@ theorem sum_apply_mul_apply_antipode {a : A} {b : B} {ι κ : Type*} (ra : Repr 
   simp_rw [← φ.apply_mul_right ra, ← map_sum, HopfAlgebra.sum_mul_antipode_eq_smul rb]
   simp [mul_comm]
 
-/-- `Σ φ(a₁, S b₁) φ(a₂, b₂) = ε(a) ε(b)`: the form `(a, b) ↦ φ(a, S b)` is a left convolution
-inverse of `φ`. -/
+/-- $`\Sigma \varphi(a_1, S b_1) \varphi(a_2, b_2) = \varepsilon(a) \varepsilon(b)`: the form
+$`(a, b) \mapsto \varphi(a, S b)` is a left convolution inverse of {lean}`φ`. -/
 theorem sum_apply_antipode_mul_apply {a : A} {b : B} {ι κ : Type*} (ra : Repr R a ι)
     (rb : Repr R b κ) :
     ∑ i ∈ ra.index, ∑ j ∈ rb.index,
@@ -271,7 +287,7 @@ theorem sum_apply_antipode_mul_apply {a : A} {b : B} {ι κ : Type*} (ra : Repr 
 
 /-! ### Contracting the left leg against the antipode -/
 
-/-- The bilinear map `(b, a) ↦ Σ φ(a₁, S b) a₂`. -/
+/-- The bilinear map $`(b, a) \mapsto \Sigma \varphi(a_1, S b) a_2`. -/
 private noncomputable def contractLeftₗ : B →ₗ[R] Module.End R A :=
   LinearMap.mk₂ R (fun b a ↦ TensorProduct.lid R A
       ((φ.toLinearMap.flip (HopfAlgebra.antipode R b)).rTensor A (comul a)))
@@ -309,7 +325,8 @@ private theorem contractLeftₗ_one : φ.contractLeftₗ 1 = 1 := by
   ext a
   simp [φ.contractLeftₗ_apply (ℛ R a), sum_counit_smul]
 
-/-- The module algebra structure `b · a = Σ φ(a₁, S b) a₂` on `A` over `B`. -/
+/-- The module algebra structure $`b \cdot a = \Sigma \varphi(a_1, S b) a_2` on {lean}`A` over
+{lean}`B`. -/
 noncomputable def contractLeft : LeftModuleAlgebra R B A where
   action := AlgHom.ofLinearMap φ.contractLeftₗ φ.contractLeftₗ_one φ.contractLeftₗ_mul
   action_one b := by
@@ -324,13 +341,13 @@ noncomputable def contractLeft : LeftModuleAlgebra R B A where
     · intro y; exact φ.contractLeftₗ_apply ra' y
     · simpa using φ.apply_mul_left (ℛ R b).antipode x x'
 
-/-- `b · a = Σ φ(a₁, S b) a₂` in any representation of `Δ a`. -/
+/-- $`b \cdot a = \Sigma \varphi(a_1, S b) a_2` in any representation of $`\Delta a`. -/
 theorem contractLeft_action {a : A} {ι : Type*} (r : Repr R a ι) (b : B) :
     φ.contractLeft.action b a =
       ∑ i ∈ r.index, φ (r.left i) (HopfAlgebra.antipode R b) • r.right i := by
   simp [contractLeft, φ.contractLeftₗ_apply r]
 
-/-- `Δ(b · a) = (b · a₁) ⊗ a₂`. -/
+/-- $`\Delta(b \cdot a) = (b \cdot a_1) \otimes a_2`. -/
 theorem comul_contractLeft_action (b : B) (a : A) :
     comul (R := R) (φ.contractLeft.action b a) =
       (φ.contractLeft.action b).rTensor A (comul a) :=
@@ -345,8 +362,8 @@ theorem commute_contractLeft_contractRight (x : B) (z : Coop B) :
   rw [contractLeftₗ_def, contractLeftₗ_def, comul_contractRight_action,
     ← LinearMap.lTensor_rTensor_comm, LinearMap.lid_lTensor_apply]
 
-/-- The module algebra structure on `A` over `B ⊗ Bᶜᵒᵖ` combining the two contractions:
-`(x ⊗ z) · a = Σ φ(a₁, S x) a₂ φ(a₃, z)`. -/
+/-- The module algebra structure on {lean}`A` over $`B \otimes B^{cop}` combining the two
+contractions: $`(x \otimes z) \cdot a = \Sigma \varphi(a_1, S x) a_2 \varphi(a_3, z)`. -/
 noncomputable def contractBoth : LeftModuleAlgebra R (B ⊗[R] Coop B) A :=
   φ.contractLeft.tensorLift φ.contractRight φ.commute_contractLeft_contractRight
 
@@ -356,8 +373,8 @@ theorem contractBoth_action_tmul (x : B) (z : Coop B) (a : A) :
       φ.contractLeft.action x (φ.contractRight.action z a) := by
   simp [contractBoth]
 
-/-- `(x ⊗ z) · a = Σ φ(a₁, S x) a₂ φ(a₃, z)`, for a representation `r` of `Δ a` and
-representations `s i` of the coproducts of its right legs. -/
+/-- $`(x \otimes z) \cdot a = \Sigma \varphi(a_1, S x) a_2 \varphi(a_3, z)`, for a representation
+{lean}`r` of $`\Delta a` and representations $`s(i)` of the coproducts of its right legs. -/
 theorem contractBoth_action_tmul_mk {a : A} {ι : Type*} (r : Repr R a ι) {κ : ι → Type*}
     (s : ∀ i, Repr R (r.right i) (κ i)) (x z : B) :
     φ.contractBoth.action (x ⊗ₜ[R] Coop.mk z) a =

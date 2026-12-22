@@ -14,53 +14,61 @@ import TauCeti.CategoryTheory.Abelian.GrothendieckAxioms.Colim
 import TauCeti.CategoryTheory.ObjectProperty.FunctorCategory.PreservesLimits
 import TauCeti.CategoryTheory.Monoidal.Limits
 import Mathlib.Algebra.Homology.HomotopyCategory.Pretriangulated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # K-flat resolutions of unbounded complexes
 
-Let `C` be an abelian monoidal category in which every object is a quotient of a flat object, in
+Let $`C` be an abelian monoidal category in which every object is a quotient of a flat object, in
 which sequential colimits are exact, and in which sequential colimits and countable coproducts
 commute with tensor products. Exactness of countable coproducts then follows
-(`CategoryTheory.hasExactColimitsOfShape_discrete_of_nat`). Every cochain complex `K` in `C`,
-without any boundedness assumption, receives a quasi-isomorphism from a K-flat complex
-(`CochainComplex.exists_quasiIso_isKFlat`). In particular every complex of modules over a
-commutative ring has a K-flat resolution (`CochainComplex.exists_quasiIso_isKFlat_moduleCat`).
+({name}`CategoryTheory.hasExactColimitsOfShape_discrete_of_nat`). Every cochain complex $`K` in
+$`C`, without any boundedness assumption, receives a quasi-isomorphism from a K-flat complex
+({forward}`CochainComplex.exists_quasiIso_isKFlat`). In particular every complex of modules over a
+commutative ring has a K-flat resolution
+({name (scope := "TauCeti.Algebra.Homology.ModuleCat.KFlat.Resolution")}`CochainComplex.exists_quasiIso_isKFlat_moduleCat`).
 These resolutions compute derived tensor products of unbounded complexes.
 
-The resolution is built by attaching cells. Start with a complex `P₀` with zero differentials,
-whose term in degree `n` is a flat object mapping onto the cycles of `K` in degree `n`; the map
-`P₀ ⟶ K` is surjective on cohomology. Given `f : P ⟶ K`, let `W n` be the object of pairs
-`(c, b)` of a cycle `c` of `P` in degree `n` and an element `b` of `K` in degree `n - 1` with
-`f c = d b`, the pullback of `cyclesMap f n` along `K.toCycles (n - 1) n`. Choose flat objects
-`E n` mapping onto `W n` and let `φ` map the complex `E` with zero differentials to `P` through
-the first component. The components `b` form a null-homotopy of `φ ≫ f`, so `f` extends to the
-mapping cone of `φ`, and every cohomology class of `P` which `f` sends to zero dies in the
-cone. The cone is an extension of the shift of `E` by `P`, split in each degree, so it is
-again K-flat. The colimit of the resulting sequence is K-flat, and its map to `K` is a
-quasi-isomorphism because cohomology commutes with sequential colimits.
+The resolution is built by attaching cells. Start with a complex $`P_0` with zero differentials,
+whose term in degree $`n` is a flat object mapping onto the cycles of $`K` in degree $`n`; the map
+$`P_0 \longrightarrow K` is surjective on cohomology. Given $`f : P \longrightarrow K`, let $`W(n)`
+be the object of pairs $`(c, b)` of a cycle $`c` of $`P` in degree $`n` and an element $`b` of $`K`
+in degree $`n - 1` with $`f(c) = d(b)`, the pullback of $`\operatorname{cyclesMap}(f, n)` along
+{name}`HomologicalComplex.toCycles` for $`K` from degree $`n - 1` to degree $`n`. Choose flat
+objects $`E(n)` mapping onto $`W(n)` and let $`\varphi` map the complex $`E` with zero differentials
+to $`P` through the first component. The components $`b` form a null-homotopy of $`\varphi \gg f`,
+so $`f` extends to the mapping cone of $`\varphi`, and every cohomology class of $`P` which $`f`
+sends to zero dies in the cone. The cone is an extension of the shift of $`E` by $`P`, split in each
+degree, so it is again K-flat. The colimit of the resulting sequence is K-flat, and its map to $`K`
+is a quasi-isomorphism because cohomology commutes with sequential colimits.
 
-Given morphisms `p X : E X ⟶ X` for all objects `X`, this colimit is
-`CochainComplex.kFlatResolution`, with the morphism `CochainComplex.kFlatResolution.π` to `K`. It
-is a quasi-isomorphism when every `p X` is an epimorphism and sequential colimits are exact, and
-the colimit is K-flat when every `E X` is flat and the conditions above hold. Every
-term of every stage is built from the objects `E X` by binary biproducts
-(`CochainComplex.kFlatResolution.prop_sequence_obj_X`), so the terms of the colimit are flat
-when every `E X` is flat
-(`CochainComplex.preservesFiniteLimits_tensorLeft_kFlatResolution_X`). The stages, their
-transition maps and their morphisms to `K` are computed by
-`CochainComplex.kFlatResolution.sequence_obj_succ`,
-`CochainComplex.kFlatResolution.sequence_map_succ` and
-`CochainComplex.kFlatResolution.toComplex_app_succ`, in terms of the public cell-attachment step
-`CochainComplex.kFlatResolution.attachingMap` and `CochainComplex.kFlatResolution.attachDesc`.
+Given morphisms $`p X : E X \longrightarrow X` for all objects $`X`, this colimit is
+{forward}`CochainComplex.kFlatResolution`, with the morphism
+{forward}`CochainComplex.kFlatResolution.π` to $`K`. It is a quasi-isomorphism when every $`p(X)` is
+an epimorphism and sequential colimits are exact, and the colimit is K-flat when every $`E(X)` is
+flat and the conditions above hold. Every term of every stage is built from the objects $`E(X)` by
+binary biproducts ({forward}`CochainComplex.kFlatResolution.prop_sequence_obj_X`), so the terms of
+the colimit are flat when every $`E(X)` is flat
+({forward}`CochainComplex.preservesFiniteLimits_tensorLeft_kFlatResolution_X`). The stages, their
+transition maps and their morphisms to $`K` are computed by
+{forward}`CochainComplex.kFlatResolution.sequence_obj_succ`,
+{forward}`CochainComplex.kFlatResolution.sequence_map_succ` and
+{forward}`CochainComplex.kFlatResolution.toComplex_app_succ`, in terms of the public cell-attachment
+step {forward}`CochainComplex.kFlatResolution.attachingMap` and
+{forward}`CochainComplex.kFlatResolution.attachDesc`.
 
-When `(E, p)` is functorial (`E : C ⥤ C` and `p : E ⟶ 𝟭 C`), each morphism of complexes `g : K ⟶ L`
-induces a morphism `CochainComplex.kFlatResolution.map E p g` compatible with `π`, assembling into
-the resolution functor `CochainComplex.kFlatResolutionFunctor E p` and natural augmentation
-`CochainComplex.kFlatResolutionNatTrans E p`.
+When $`(E, p)` is functorial ($`E` a functor from $`C` to $`C` and $`p : E \longrightarrow 𝟭 C`),
+each morphism of complexes $`g : K \longrightarrow L` induces a morphism
+{forward}`CochainComplex.kFlatResolution.map` applied to $`E`, $`p` and $`g` compatible with
+{forward (full := CochainComplex.kFlatResolution.π)}`π`, assembling into the resolution functor
+{forward}`CochainComplex.kFlatResolutionFunctor` applied to $`E` and $`p` and natural augmentation
+{forward}`CochainComplex.kFlatResolutionNatTrans` applied to $`E` and $`p`.
 
 ## References
 
-* N. Spaltenstein, *Resolutions of unbounded complexes*, Compositio Math. 65 (1988), 121–154,
+* N. Spaltenstein, _Resolutions of unbounded complexes_, Compositio Math. 65 (1988), 121–154,
   where K-flat complexes and resolutions of unbounded complexes are introduced.
 * The Stacks Project, More on Algebra, Section 15.60, K-flat complexes.
 * The Stacks Project, Cohomology on Sites, Section 21.17, Flat resolutions.
@@ -82,25 +90,25 @@ section Step
 
 variable {P K : CochainComplex C ℤ} (f : P ⟶ K)
 
-/-- The cycles of `P` in degree `n` whose image under `f` is a boundary, together with a
-primitive of that image. -/
+/-- The cycles of {lean}`P` in degree {lean}`n` whose image under {lean}`f` is a boundary, together
+with a primitive of that image. -/
 public abbrev boundaryPairs {P K : CochainComplex C ℤ} (f : P ⟶ K) (n : ℤ) : C :=
   pullback (cyclesMap f n) (K.toCycles (n - 1) n)
 
 variable {E : ℤ → C} (e : ∀ n, E n ⟶ boundaryPairs f n)
 
-/-- The cells attached to `P`: the cycle components of the pairs parametrized by `E`. -/
+/-- The cells attached to {lean}`P`: the cycle components of the pairs parametrized by {lean}`E`. -/
 public abbrev attachingMap {P K : CochainComplex C ℤ} (f : P ⟶ K) {E : ℤ → C}
     (e : ∀ n, E n ⟶ boundaryPairs f n) : graded (.up ℤ) E ⟶ P :=
   P.fromGraded fun n ↦ e n ≫ pullback.fst _ _
 
-/-- The boundary components of the pairs parametrized by `E`, a null-homotopy of
-`attachingMap f e ≫ f`. -/
+/-- The boundary components of the pairs parametrized by {lean}`E`, a null-homotopy of
+{lean}`attachingMap f e ≫ f`. -/
 public abbrev boundaryPrimitive {P K : CochainComplex C ℤ} (f : P ⟶ K) {E : ℤ → C}
     (e : ∀ n, E n ⟶ boundaryPairs f n) : Cochain (graded (.up ℤ) E) K (-1) :=
   Cochain.mk fun p q hpq ↦ e p ≫ pullback.snd _ _ ≫ (K.XIsoOfEq (by lia)).hom
 
-/-- The boundary components form a null-homotopy of `attachingMap f e ≫ f`. -/
+/-- The boundary components form a null-homotopy of {lean}`attachingMap f e ≫ f`. -/
 public lemma δ_boundaryPrimitive :
     δ (-1) 0 (boundaryPrimitive f e) = Cochain.ofHom (attachingMap f e ≫ f) := by
   ext p
@@ -109,18 +117,19 @@ public lemma δ_boundaryPrimitive :
     smul_zero, add_zero, Cochain.ofHom_v, comp_f, Category.assoc]
   rw [← K.toCycles_i (p - 1) p, ← pullback.condition_assoc, cyclesMap_i]
 
-/-- The extension of `f` to the complex obtained by attaching the cells parametrized by `E`. -/
+/-- The extension of {lean}`f` to the complex obtained by attaching the cells parametrized by
+{lean}`E`. -/
 public abbrev attachDesc {P K : CochainComplex C ℤ} (f : P ⟶ K) {E : ℤ → C}
     (e : ∀ n, E n ⟶ boundaryPairs f n) : mappingCone (attachingMap f e) ⟶ K :=
   mappingCone.desc _ (boundaryPrimitive f e) f (δ_boundaryPrimitive f e)
 
-/-- The morphism `attachDesc f e` extends `f`. -/
+/-- The morphism {lean}`attachDesc f e` extends {lean}`f`. -/
 @[reassoc]
 public lemma inr_attachDesc : mappingCone.inr (attachingMap f e) ≫ attachDesc f e = f :=
   mappingCone.inr_desc ..
 
-/-- If every `e n` is an epimorphism, then every cohomology class of `P` that `f` sends to zero
-becomes zero after attaching the cells parametrized by `E`. -/
+/-- If every {lean}`e n` is an epimorphism, then every cohomology class of {lean}`P` that {lean}`f`
+sends to zero becomes zero after attaching the cells parametrized by {lean}`E`. -/
 public lemma comp_homologyMap_inr_eq_zero [∀ n, Epi (e n)] {n : ℤ} {X : C}
     (g : X ⟶ P.homology n) (hg : g ≫ homologyMap f n = 0) :
     g ≫ homologyMap (mappingCone.inr (attachingMap f e)) n = 0 := by
@@ -156,37 +165,39 @@ section Sequence
 
 variable (E : C → C) (p : ∀ X, E X ⟶ X) (K : CochainComplex C ℤ)
 
-/-- The stages of the resolution, each with its morphism to `K`: first the complex with zero
-differentials of the objects `E (K.cycles n)`, mapping to `K` through `p`, then repeatedly the
-complex obtained by attaching cells along the morphisms `p` to the objects of pairs of a cycle
-and a primitive of its image. -/
+/-- The stages of the resolution, each with its morphism to {lean}`K`: first the complex with zero
+differentials of the objects $`E` applied to {name}`HomologicalComplex.cycles` of {lean}`K` in
+degree $`n`, mapping to {lean}`K` through {lean}`p`, then repeatedly the complex obtained by
+attaching cells along the morphisms {lean}`p` to the objects of pairs of a cycle and a primitive of
+its image. -/
 @[expose] public def stage : ℕ → Σ P : CochainComplex C ℤ, P ⟶ K
   | 0 => ⟨graded (.up ℤ) fun n ↦ E (K.cycles n), K.fromGraded fun n ↦ p (K.cycles n)⟩
   | k + 1 => ⟨mappingCone (attachingMap (stage k).2 fun n ↦ p (boundaryPairs (stage k).2 n)),
       attachDesc (stage k).2 fun n ↦ p (boundaryPairs (stage k).2 n)⟩
 
-/-- The sequence of stages of the resolution `kFlatResolution E p K`: first the complex with
-zero differentials of the objects `E (K.cycles n)`, then repeatedly the complex obtained by
-attaching cells along the morphisms `p` to the objects of pairs of a cycle and a primitive of its
-image in `K`. -/
+/-- The sequence of stages of the resolution {forward}`CochainComplex.kFlatResolution` applied to
+{lean}`E`, {lean}`p` and {lean}`K`: first the complex with zero differentials of the objects $`E`
+applied to {name}`HomologicalComplex.cycles` of {lean}`K` in degree $`n`, then repeatedly the
+complex obtained by attaching cells along the morphisms {lean}`p` to the objects of pairs of a cycle
+and a primitive of its image in {lean}`K`. -/
 @[expose] public def sequence : ℕ ⥤ CochainComplex C ℤ :=
   Functor.ofSequence (X := fun k ↦ (stage E p K k).1) fun k ↦ mappingCone.inr
     (attachingMap (stage E p K k).2 fun n ↦ p (boundaryPairs (stage E p K k).2 n))
 
-/-- The morphisms from the stages of the resolution to `K`. -/
+/-- The morphisms from the stages of the resolution to {lean}`K`. -/
 @[expose] public def toComplex : sequence E p K ⟶ (CategoryTheory.Functor.const ℕ).obj K :=
   NatTrans.ofSequence (fun k ↦ (stage E p K k).2) fun k ↦
     (congrArg (· ≫ _) (CategoryTheory.Functor.ofSequence_map_homOfLE_succ _ k)).trans
       ((inr_attachDesc _ _).trans (Category.comp_id _).symm)
 
 /-- The initial stage of the resolution is the complex with zero differentials of the covers of
-the cycles of `K`. -/
+the cycles of {lean}`K`. -/
 public lemma sequence_obj_zero :
     (sequence E p K).obj 0 = graded (.up ℤ) fun n ↦ E (K.cycles n) :=
   rfl
 
-/-- The morphism from the initial stage of the resolution to `K` is induced by the covers of the
-cycles of `K`. -/
+/-- The morphism from the initial stage of the resolution to {lean}`K` is induced by the covers of
+the cycles of {lean}`K`. -/
 public lemma toComplex_app_zero :
     (toComplex E p K).app 0 = K.fromGraded fun n ↦ p (K.cycles n) :=
   rfl
@@ -198,7 +209,7 @@ public lemma sequence_obj_succ (k : ℕ) :
       fun n ↦ p (boundaryPairs ((toComplex E p K).app k) n)) :=
   rfl
 
-/-- The morphism from each stage of the resolution after the first to `K` extends the morphism
+/-- The morphism from each stage of the resolution after the first to {lean}`K` extends the morphism
 from the previous stage over the attached cells. -/
 public lemma toComplex_app_succ (k : ℕ) :
     (toComplex E p K).app (k + 1) = attachDesc ((toComplex E p K).app k)
@@ -238,8 +249,8 @@ lemma quasiIso_colimit_desc [HasColimitsOfShape ℕ C] [HasExactColimitsOfShape 
       exact this
   exact isIso_of_mono_of_epi _
 
-/-- Every term of every stage of the resolution is built from objects `E X` by binary
-biproducts. Hence it satisfies every property of objects which holds for the objects `E X` and
+/-- Every term of every stage of the resolution is built from objects $`E(X)` by binary
+biproducts. Hence it satisfies every property of objects which holds for the objects $`E(X)` and
 is closed under isomorphisms and binary products, such as flatness. -/
 public lemma prop_sequence_obj_X (Q : ObjectProperty C) [Q.IsClosedUnderIsomorphisms]
     [Q.IsClosedUnderBinaryProducts] (hE : ∀ X, Q (E X)) :
@@ -259,35 +270,36 @@ section Resolution
 
 variable [HasColimitsOfShape ℕ C] (E : C → C) (p : ∀ X, E X ⟶ X) (K : CochainComplex C ℤ)
 
-/-- The colimit of the stages `kFlatResolution.sequence E p K`, obtained by attaching cells along
-the morphisms `p X : E X ⟶ X`. It is K-flat when every `E X` is flat, sequential colimits are
-exact, and sequential colimits and countable coproducts commute with tensor products
-(`CochainComplex.isKFlat_kFlatResolution`), and it resolves `K` when every `p X` is an
-epimorphism and sequential colimits are exact (`CochainComplex.kFlatResolution.quasiIso_π`). -/
+/-- The colimit of the stages {lean}`kFlatResolution.sequence E p K`, obtained by attaching cells
+along the morphisms $`p X : E X \longrightarrow X`. It is K-flat when every $`E(X)` is flat,
+sequential colimits are exact, and sequential colimits and countable coproducts commute with tensor
+products ({forward}`CochainComplex.isKFlat_kFlatResolution`), and it resolves {lean}`K` when every
+$`p(X)` is an epimorphism and sequential colimits are exact
+({forward}`CochainComplex.kFlatResolution.quasiIso_π`). -/
 public abbrev kFlatResolution : CochainComplex C ℤ :=
   colimit (kFlatResolution.sequence E p K)
 
-/-- The morphism from `kFlatResolution E p K` to `K`, a quasi-isomorphism when sequential
-colimits in `C` are exact and every `p X` is an epimorphism
-(`CochainComplex.kFlatResolution.quasiIso_π`). -/
+/-- The morphism from {lean}`kFlatResolution E p K` to {lean}`K`, a quasi-isomorphism when
+sequential colimits in {lean}`C` are exact and every $`p(X)` is an epimorphism
+({forward}`CochainComplex.kFlatResolution.quasiIso_π`). -/
 public def kFlatResolution.π : kFlatResolution E p K ⟶ K :=
   colimit.desc _ (Cocone.mk K (kFlatResolution.toComplex E p K))
 
-/-- The morphism `kFlatResolution.π` restricts to the given morphisms on the stages. -/
+/-- The morphism {name}`kFlatResolution.π` restricts to the given morphisms on the stages. -/
 @[reassoc (attr := simp)]
 public lemma kFlatResolution.ι_π (k : ℕ) :
     colimit.ι (kFlatResolution.sequence E p K) k ≫ kFlatResolution.π E p K =
       (kFlatResolution.toComplex E p K).app k :=
   colimit.ι_desc ..
 
-/-- If sequential colimits in `C` are exact and every `p X` is an epimorphism, then the K-flat
-resolution of `K` is quasi-isomorphic to `K`. -/
+/-- If sequential colimits in {lean}`C` are exact and every $`p(X)` is an epimorphism, then the
+K-flat resolution of {lean}`K` is quasi-isomorphic to {lean}`K`. -/
 public instance kFlatResolution.quasiIso_π [HasExactColimitsOfShape ℕ C] [∀ X, Epi (p X)] :
     QuasiIso (kFlatResolution.π E p K) :=
   kFlatResolution.quasiIso_colimit_desc E p K
 
-/-- The terms of the resolution `kFlatResolution E p K` are flat when the objects `E X` are flat,
-and sequential colimits are exact and commute with tensoring by each object. -/
+/-- The terms of the resolution {lean}`kFlatResolution E p K` are flat when the objects $`E(X)` are
+flat, and sequential colimits are exact and commute with tensoring by each object. -/
 public instance preservesFiniteLimits_tensorLeft_kFlatResolution_X [MonoidalCategory C]
     [MonoidalPreadditive C] [HasExactColimitsOfShape ℕ C]
     [∀ X : C, PreservesColimitsOfShape ℕ (tensorRight X)]
@@ -353,7 +365,7 @@ section Resolution
 
 variable [HasColimitsOfShape ℕ C] (E : C → C) (p : ∀ X, E X ⟶ X) (K : CochainComplex C ℤ)
 
-/-- The resolution `kFlatResolution E p K` is K-flat when the objects `E X` are flat,
+/-- The resolution {lean}`kFlatResolution E p K` is K-flat when the objects $`E(X)` are flat,
 sequential colimits are exact, and sequential colimits and countable coproducts commute with
 tensoring by each object. -/
 public instance isKFlat_kFlatResolution [MonoidalCategory C] [MonoidalPreadditive C]
@@ -374,10 +386,10 @@ public instance isKFlat_kFlatResolution [MonoidalCategory C] [MonoidalPreadditiv
 
 end Resolution
 
-/-- **K-flat resolutions of unbounded complexes.** Let `C` be an abelian monoidal category in which
-every object is a quotient of a flat object, in which sequential colimits are exact, and in which
-sequential colimits and countable coproducts commute with tensoring by each object. Then every
-cochain complex `K` in `C` receives a quasi-isomorphism from a K-flat complex. -/
+/-- *K-flat resolutions of unbounded complexes.* Let {lean}`C` be an abelian monoidal category in
+which every object is a quotient of a flat object, in which sequential colimits are exact, and in
+which sequential colimits and countable coproducts commute with tensoring by each object. Then every
+cochain complex {lean}`K` in {lean}`C` receives a quasi-isomorphism from a K-flat complex. -/
 public theorem exists_quasiIso_isKFlat [MonoidalCategory C] [MonoidalPreadditive C]
     [∀ K L : CochainComplex C ℤ, HasTensor K L]
     [HasColimitsOfShape ℕ C] [HasExactColimitsOfShape ℕ C]
@@ -539,8 +551,8 @@ private lemma sequenceMap_toComplex_app {K L : CochainComplex C ℤ} (g : K ⟶ 
 
 variable [HasColimitsOfShape ℕ C]
 
-/-- The morphism on K-flat resolutions induced by a morphism of complexes `g : K ⟶ L` when the
-covering data `(E, p)` is functorial. -/
+/-- The morphism on K-flat resolutions induced by a morphism of complexes $`g : K \longrightarrow L`
+when the covering data $`(E, p)` is functorial. -/
 public def map {K L : CochainComplex C ℤ} (g : K ⟶ L) :
     kFlatResolution E.obj p.app K ⟶ kFlatResolution E.obj p.app L :=
   colimMap (sequenceMap E p g)
@@ -569,9 +581,9 @@ variable (E : C ⥤ C) (p : E ⟶ 𝟭 C) [HasColimitsOfShape ℕ C]
 -- (`kFlatResolutionFunctor_map` and `kFlatResolutionNatTrans_app`); `kFlatResolution.map` (like
 -- `kFlatResolution.π`) remains an unexposed `public def`, while `stageMap` and `sequenceMap` are
 -- `private`.
-/-- The functorial cell-attachment resolution associated to a functor `E : C ⥤ C` and a natural
-transformation `p : E ⟶ 𝟭 C`. Its value on a complex `K` is
-`CochainComplex.kFlatResolution E.obj p.app K`. -/
+/-- The functorial cell-attachment resolution associated to a functor {lean}`E : C ⥤ C` and a
+natural transformation $`p : E \longrightarrow 𝟭 C`. Its value on a complex $`K` is
+{lean}`CochainComplex.kFlatResolution E.obj p.app` applied to $`K`. -/
 @[expose]
 public def kFlatResolutionFunctor : CochainComplex C ℤ ⥤ CochainComplex C ℤ where
   obj K := kFlatResolution E.obj p.app K
@@ -585,9 +597,9 @@ public lemma kFlatResolutionFunctor_obj (K : CochainComplex C ℤ) :
 public lemma kFlatResolutionFunctor_map {K L : CochainComplex C ℤ} (g : K ⟶ L) :
     (kFlatResolutionFunctor E p).map g = kFlatResolution.map E p g := rfl
 
-/-- When the covering objects `E.obj X` are flat, sequential colimits are exact, and sequential
+/-- When the covering objects $`E(X)` are flat, sequential colimits are exact, and sequential
 colimits and countable coproducts commute with tensoring on the right, every value of
-`kFlatResolutionFunctor E p` is K-flat. -/
+{lean}`kFlatResolutionFunctor E p` is K-flat. -/
 public instance isKFlat_kFlatResolutionFunctor_obj [MonoidalCategory C] [MonoidalPreadditive C]
     [∀ K L : CochainComplex C ℤ, HasTensor K L]
     [HasExactColimitsOfShape ℕ C] [∀ X : C, PreservesColimitsOfShape ℕ (tensorRight X)]
@@ -600,8 +612,8 @@ public instance isKFlat_kFlatResolutionFunctor_obj [MonoidalCategory C] [Monoida
   rw [kFlatResolutionFunctor_obj]
   infer_instance
 
-/-- The natural augmentation from `kFlatResolutionFunctor E p` to the identity functor, whose
-component at `K` is `kFlatResolution.π E.obj p.app K`. -/
+/-- The natural augmentation from {lean}`kFlatResolutionFunctor E p` to the identity functor, whose
+component at $`K` is {lean}`kFlatResolution.π E.obj p.app` applied to $`K`. -/
 public def kFlatResolutionNatTrans : kFlatResolutionFunctor E p ⟶ 𝟭 (CochainComplex C ℤ) where
   app K := kFlatResolution.π E.obj p.app K
   naturality _ _ g := kFlatResolution.map_π E p g
@@ -611,8 +623,8 @@ public lemma kFlatResolutionNatTrans_app (K : CochainComplex C ℤ) :
     (kFlatResolutionNatTrans E p).app K = kFlatResolution.π E.obj p.app K := by
   rfl
 
-/-- If sequential colimits in `C` are exact and every `p.app X` is an epimorphism, then every
-component of `kFlatResolutionNatTrans E p` is a quasi-isomorphism. -/
+/-- If sequential colimits in {lean}`C` are exact and every {lean}`p.app` at an object $`X` is an
+epimorphism, then every component of {lean}`kFlatResolutionNatTrans E p` is a quasi-isomorphism. -/
 public instance quasiIso_kFlatResolutionNatTrans_app
     [HasExactColimitsOfShape ℕ C] [∀ X : C, Epi (p.app X)] (K : CochainComplex C ℤ) :
     QuasiIso ((kFlatResolutionNatTrans E p).app K) := by

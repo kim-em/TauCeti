@@ -10,64 +10,73 @@ public import Mathlib.LinearAlgebra.RootSystem.Finite.Nondegenerate
 public import Mathlib.LinearAlgebra.RootSystem.Basic
 public import TauCeti.LinearAlgebra.RootSystem.Indivisible
 import TauCeti.LinearAlgebra.RootSystem.Weyl.PositiveSystem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The restricted root pairing
 
-Let `θ` be a Cartan involution of a real Lie algebra `𝔤₀` and `𝔞` a maximal abelian subspace of
-its `-1`-eigenspace `𝔭`. The restricted roots `Σ ⊆ 𝔞*`, with the coroots
-`H'_λ = 2 H_λ / B(H_λ, H_λ)` (`LieEquiv.IsCartanInvolution.restrictedCoroot`), form a
-crystallographic root system for the evaluation pairing of `𝔞*` with `𝔞`, possibly nonreduced
-(Knapp, Ch. VI, §4, Corollary 6.53; Helgason, Ch. VII, §2). This is the `RootPairing` packaging
-of the restricted root system (`LieEquiv.IsCartanInvolution.restrictedRootPairing`).
+Let $`\theta` be a Cartan involution of a real Lie algebra $`\mathfrak{g}_0` and $`\mathfrak{a}` a
+maximal abelian subspace of its $`-1`-eigenspace $`\mathfrak{p}`. The restricted roots
+$`\Sigma \subseteq \mathfrak{a}^*`, with the coroots
+$`H'_\lambda = 2 H_\lambda / B(H_\lambda, H_\lambda)`
+({name}`LieEquiv.IsCartanInvolution.restrictedCoroot`), form a crystallographic root system for the
+evaluation pairing of $`\mathfrak{a}^*` with $`\mathfrak{a}`, possibly nonreduced (Knapp, Ch. VI,
+§4, Corollary 6.53; Helgason, Ch. VII, §2). This is the {name}`RootPairing` packaging of the
+restricted root system ({forward}`LieEquiv.IsCartanInvolution.restrictedRootPairing`).
 
 The ingredients are:
 
-* the reflections `s_λ ν = ν - ν(H'_λ) λ` permute `Σ`
-  (`LieEquiv.IsCartanInvolution.sub_smul_mem_restrictedRoots`);
-* the pairings `ν(H'_λ)` are integers
-  (`LieEquiv.IsCartanInvolution.exists_int_apply_restrictedCoroot`);
-* the roots span `𝔞*`: an `H ∈ 𝔞` on which every restricted root vanishes acts by `0` on every
-  restricted root space, hence is central, hence `B(H, H) = 0` and `H = 0`
-  (`LieEquiv.IsCartanInvolution.span_restrictedRoots_eq_top`).
+* the reflections $`s_\lambda(\nu) = \nu - \nu(H'_\lambda) \lambda` permute $`\Sigma`
+  ({name}`LieEquiv.IsCartanInvolution.sub_smul_mem_restrictedRoots`);
+* the pairings $`\nu(H'_\lambda)` are integers
+  ({name}`LieEquiv.IsCartanInvolution.exists_int_apply_restrictedCoroot`);
+* the roots span $`\mathfrak{a}^*`: an $`H \in \mathfrak{a}` on which every restricted root vanishes
+  acts by $`0` on every restricted root space, hence is central, hence $`B(H, H) = 0` and $`H = 0`
+  ({forward}`LieEquiv.IsCartanInvolution.span_restrictedRoots_eq_top`).
 
 Over a field of characteristic zero, these imply that the coroots are compatible with the
-reflections and span `𝔞` (`RootPairing.mk''`, `RootPairing.isRootSystem_mk''`).
+reflections and span $`\mathfrak{a}` ({name}`RootPairing.mk''`,
+{name}`RootPairing.isRootSystem_mk''`).
 
-The indivisible restricted roots, the `λ ∈ Σ` with `λ / 2 ∉ Σ`
-(`LieEquiv.IsCartanInvolution.isIndivisible_restrictedRootPairing_iff`), form a reduced root
-system with the same Weyl group (`RootPairing.indivisible`). For a regular `H₀ ∈ 𝔞`, one on which
-no restricted root vanishes, the positive system `Σ⁺ = {λ ∈ Σ | λ(H₀) > 0}` is the set of
-restricted roots that are nonnegative integer combinations of the simple roots of a base of this
-reduced root system, and every base arises from some regular `H₀` in this way. The Weyl group
-`W(Σ)` of the restricted root pairing acts simply transitively on these positive systems.
+The indivisible restricted roots, the $`\lambda \in \Sigma` with $`\lambda / 2 \notin \Sigma`
+({forward}`LieEquiv.IsCartanInvolution.isIndivisible_restrictedRootPairing_iff`), form a reduced
+root system with the same Weyl group ({name}`RootPairing.indivisible`). For a regular
+$`H_0 \in \mathfrak{a}`, one on which no restricted root vanishes, the positive system
+$`\Sigma^+ = \{\lambda \in \Sigma \mid \lambda(H_0) > 0\}` is the set of restricted roots that are
+nonnegative integer combinations of the simple roots of a base of this reduced root system, and
+every base arises from some regular $`H_0` in this way. The Weyl group $`W(\Sigma)` of the
+restricted root pairing acts simply transitively on these positive systems.
 
 ## Main definitions
 
-* `LieEquiv.IsCartanInvolution.restrictedRootPairing`: the restricted root pairing, a
-  `RootPairing` indexed by `Σ` on `(𝔞*, 𝔞)`.
+* {forward}`LieEquiv.IsCartanInvolution.restrictedRootPairing`: the restricted root pairing, a
+  {name}`RootPairing` indexed by $`\Sigma` on $`(\mathfrak{a}^*, \mathfrak{a})`.
 
 ## Main results
 
-* `LieEquiv.IsCartanInvolution.span_restrictedRoots_eq_top`: the restricted roots of an abelian
-  subspace of `𝔭` span `𝔞*`.
-* `LieEquiv.IsCartanInvolution.isCrystallographic_restrictedRootPairing`,
-  `LieEquiv.IsCartanInvolution.isRootSystem_restrictedRootPairing`: the restricted root pairing
-  is crystallographic and a root system.
-* `LieEquiv.IsCartanInvolution.exists_restrictedRootPairing`: the restricted roots carry a
-  crystallographic root system structure for the evaluation pairing of `𝔞*` with `𝔞`.
-* `LieEquiv.IsCartanInvolution.exists_base_restrictedRootPairing_indivisible_forall_pos_iff`:
-  the positive system of a regular `H₀` is cut out by a base of the indivisible restricted roots.
-* `LieEquiv.IsCartanInvolution.exists_forall_restrictedRoots_apply_pos_iff_mem_closure`: every
-  base of the indivisible restricted roots is the base of the positive system of a regular `H₀`.
-* `LieEquiv.IsCartanInvolution.existsUnique_weylGroup_forall_restrictedRoots_pos_iff`: the Weyl
-  group `W(Σ)` acts simply transitively on the positive systems.
+* {forward}`LieEquiv.IsCartanInvolution.span_restrictedRoots_eq_top`: the restricted roots of an
+  abelian subspace of $`\mathfrak{p}` span $`\mathfrak{a}^*`.
+* {forward}`LieEquiv.IsCartanInvolution.isCrystallographic_restrictedRootPairing`,
+  {forward}`LieEquiv.IsCartanInvolution.isRootSystem_restrictedRootPairing`: the restricted root
+  pairing is crystallographic and a root system.
+* {forward}`LieEquiv.IsCartanInvolution.exists_restrictedRootPairing`: the restricted roots carry a
+  crystallographic root system structure for the evaluation pairing of $`\mathfrak{a}^*` with
+  $`\mathfrak{a}`.
+* {forward}`LieEquiv.IsCartanInvolution.exists_base_restrictedRootPairing_indivisible_forall_pos_iff`:
+  the positive system of a regular $`H_0` is cut out by a base of the indivisible restricted roots.
+* {forward}`LieEquiv.IsCartanInvolution.exists_forall_restrictedRoots_apply_pos_iff_mem_closure`:
+  every base of the indivisible restricted roots is the base of the positive system of a regular
+  $`H_0`.
+* {forward}`LieEquiv.IsCartanInvolution.existsUnique_weylGroup_forall_restrictedRoots_pos_iff`: the
+  Weyl group $`W(\Sigma)` acts simply transitively on the positive systems.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Chapter VI, §4, Corollary 6.53 and
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, 2nd ed., Chapter VI, §4, Corollary 6.53 and
   §5.
-* S. Helgason, *Differential Geometry, Lie Groups, and Symmetric Spaces*, Chapter VII, §2.
+* S. Helgason, _Differential Geometry, Lie Groups, and Symmetric Spaces_, Chapter VII, §2.
 -/
 
 public section
@@ -112,7 +121,8 @@ variable {L : Type*} [LieRing L] [LieAlgebra ℝ L] {θ : L ≃ₗ⁅ℝ⁆ L} {
   (hθ : θ.IsCartanInvolution) (h𝔞 : 𝔞 ≤ θ.cartanP) (hab : ∀ x ∈ 𝔞, ∀ y ∈ 𝔞, ⁅x, y⁆ = 0)
 
 include hθ h𝔞 hab in
-/-- An element of an abelian subspace `𝔞 ⊆ 𝔭` on which every restricted root vanishes is zero. -/
+/-- An element of an abelian subspace $`\mathfrak{a} \subseteq \mathfrak{p}` on which every
+restricted root vanishes is zero. -/
 theorem eq_zero_of_forall_restrictedRoots_apply_eq_zero {H : 𝔞}
     (hH : ∀ μ ∈ 𝔞.restrictedRoots, μ H = 0) : H = 0 := by
   have had : toEnd ℝ L L (H : L) = 0 := by
@@ -139,7 +149,8 @@ theorem eq_zero_of_forall_restrictedRoots_apply_eq_zero {H : 𝔞}
   exact lt_irrefl _ hpos
 
 include hθ h𝔞 hab in
-/-- **The restricted roots span `𝔞*`** for an abelian subspace `𝔞` of `𝔭`. -/
+/-- *The restricted roots span $`\mathfrak{a}^*`* for an abelian subspace {lean}`𝔞` of
+$`\mathfrak{p}`. -/
 theorem span_restrictedRoots_eq_top : Submodule.span ℝ 𝔞.restrictedRoots = ⊤ := by
   have := hθ.finiteDimensional
   apply Submodule.eq_top_of_finrank_eq
@@ -161,16 +172,16 @@ variable {L : Type*} [LieRing L] [LieAlgebra ℝ L] {θ : L ≃ₗ⁅ℝ⁆ L} {
   (hθ : θ.IsCartanInvolution) (h𝔞 : θ.IsMaximalAbelianInP 𝔞)
 
 include hθ h𝔞 in
-/-- The span of the restricted roots, in the form `RootPairing.mk''` takes it. -/
+/-- The span of the restricted roots, in the form {name}`RootPairing.mk''` takes it. -/
 private theorem span_range_restrictedRoots_eq_top :
     Submodule.span ℝ (range (Function.Embedding.subtype (· ∈ 𝔞.restrictedRoots))) = ⊤ := by
   rw [Function.Embedding.coe_subtype, Subtype.range_coe]
   exact hθ.span_restrictedRoots_eq_top h𝔞.le_cartanP fun _ hx _ hy ↦ h𝔞.lie_eq_zero hx hy
 
-/-- **The restricted root pairing.** For a Cartan involution `θ` of a real Lie algebra and a
-maximal abelian subspace `𝔞` of `𝔭`, the root pairing indexed by the restricted roots `Σ`, on
-`(𝔞*, 𝔞)` with the evaluation pairing, with roots `λ` and coroots
-`H'_λ = 2 H_λ / B(H_λ, H_λ)`. -/
+/-- *The restricted root pairing.* For a Cartan involution {lean}`θ` of a real Lie algebra and a
+maximal abelian subspace {lean}`𝔞` of $`\mathfrak{p}`, the root pairing indexed by the restricted
+roots $`\Sigma`, on $`(\mathfrak{a}^*, \mathfrak{a})` with the evaluation pairing, with roots
+$`\lambda` and coroots $`H'_\lambda = 2 H_\lambda / B(H_\lambda, H_\lambda)`. -/
 noncomputable def restrictedRootPairing : RootPairing 𝔞.restrictedRoots ℝ (Dual ℝ 𝔞) 𝔞 :=
   have := hθ.finiteDimensional
   have : Finite 𝔞.restrictedRoots := (hθ.finite_restrictedRoots 𝔞).to_subtype
@@ -200,14 +211,14 @@ theorem restrictedRootPairing_coroot (μ : 𝔞.restrictedRoots) :
     (hθ.restrictedRootPairing h𝔞).coroot μ = hθ.restrictedCoroot h𝔞.le_cartanP μ :=
   (rfl)
 
-/-- The pairing of `λ` with the coroot of `μ` is `λ(H'_μ)`. -/
+/-- The pairing of $`\lambda` with the coroot of {lean}`μ` is $`\lambda(H'_\mu)`. -/
 @[simp]
 theorem restrictedRootPairing_pairing (μ ν : 𝔞.restrictedRoots) :
     (hθ.restrictedRootPairing h𝔞).pairing μ ν =
       (μ : Dual ℝ 𝔞) (hθ.restrictedCoroot h𝔞.le_cartanP ν) :=
   (rfl)
 
-/-- **The restricted root pairing is crystallographic**: `λ(H'_μ) ∈ ℤ`. -/
+/-- *The restricted root pairing is crystallographic*: $`\lambda(H'_\mu) \in \mathbb{Z}`. -/
 instance isCrystallographic_restrictedRootPairing :
     (hθ.restrictedRootPairing h𝔞).IsCrystallographic := by
   refine ⟨fun μ ν ↦ ?_⟩
@@ -215,8 +226,8 @@ instance isCrystallographic_restrictedRootPairing :
     (Submodule.mem_restrictedRoots.mp μ.property).2
   exact ⟨z, by simp [hz]⟩
 
-/-- **The restricted root pairing is a root system**: the roots span `𝔞*` and the coroots span
-`𝔞`. -/
+/-- *The restricted root pairing is a root system*: the roots span $`\mathfrak{a}^*` and the coroots
+span {lean}`𝔞`. -/
 instance isRootSystem_restrictedRootPairing :
     (hθ.restrictedRootPairing h𝔞).IsRootSystem := by
   have := hθ.finiteDimensional
@@ -225,9 +236,9 @@ instance isRootSystem_restrictedRootPairing :
     (hθ.isCrystallographic_restrictedRootPairing h𝔞).exists_value
 
 include hθ h𝔞 in
-/-- **The restricted root system**: the restricted roots of a Cartan involution of a real Lie
+/-- *The restricted root system*: the restricted roots of a Cartan involution of a real Lie
 algebra form a crystallographic root system, possibly nonreduced, for the evaluation pairing of
-`𝔞*` with `𝔞`. -/
+$`\mathfrak{a}^*` with {lean}`𝔞`. -/
 theorem exists_restrictedRootPairing :
     ∃ P : RootPairing 𝔞.restrictedRoots ℝ (Dual ℝ 𝔞) 𝔞,
       (∀ (f : Dual ℝ 𝔞) (x : 𝔞), P.toLinearMap f x = f x) ∧
@@ -238,8 +249,8 @@ theorem exists_restrictedRootPairing :
 
 /-! ### Indivisible restricted roots and positive systems -/
 
-/-- A restricted root `λ` is indivisible in the restricted root pairing exactly when `λ / 2` is
-not a restricted root. -/
+/-- A restricted root $`\lambda` is indivisible in the restricted root pairing exactly when
+$`\lambda / 2` is not a restricted root. -/
 @[simp]
 theorem isIndivisible_restrictedRootPairing_iff (μ : 𝔞.restrictedRoots) :
     (hθ.restrictedRootPairing h𝔞).IsIndivisible μ ↔
@@ -252,10 +263,10 @@ theorem isIndivisible_restrictedRootPairing_iff (μ : 𝔞.restrictedRoots) :
   · rw [smul_smul, mul_inv_cancel₀ two_ne_zero, one_smul]
 
 include hθ h𝔞 in
-/-- **The base of a positive system of restricted roots.** For a regular `H₀ ∈ 𝔞`, on which no
-restricted root vanishes, there is a base of the indivisible restricted roots, those `λ ∈ Σ` with
-`λ / 2 ∉ Σ`, such that the restricted roots positive at `H₀` are exactly the nonnegative integer
-combinations of its simple roots. -/
+/-- *The base of a positive system of restricted roots.* For a regular $`H_0 \in \mathfrak{a}`, on
+which no restricted root vanishes, there is a base of the indivisible restricted roots, those
+$`\lambda \in \Sigma` with $`\lambda / 2 \notin \Sigma`, such that the restricted roots positive at
+{lean}`H₀` are exactly the nonnegative integer combinations of its simple roots. -/
 theorem exists_base_restrictedRootPairing_indivisible_forall_pos_iff {H₀ : 𝔞}
     (hH₀ : ∀ μ ∈ 𝔞.restrictedRoots, μ H₀ ≠ 0) :
     ∃ b : (hθ.restrictedRootPairing h𝔞).indivisible.Base, ∀ μ ∈ 𝔞.restrictedRoots,
@@ -267,9 +278,9 @@ theorem exists_base_restrictedRootPairing_indivisible_forall_pos_iff {H₀ : �
   exact ⟨b, fun μ hμ ↦ by simpa using hb ⟨μ, hμ⟩⟩
 
 include hθ h𝔞 in
-/-- **The positive system of a base of restricted roots.** Every base of the indivisible
-restricted roots comes from a regular element: there is `H₀ ∈ 𝔞`, on which no restricted root
-vanishes, such that the restricted roots positive at `H₀` are exactly the nonnegative integer
+/-- *The positive system of a base of restricted roots.* Every base of the indivisible restricted
+roots comes from a regular element: there is $`H_0 \in \mathfrak{a}`, on which no restricted root
+vanishes, such that the restricted roots positive at $`H_0` are exactly the nonnegative integer
 combinations of the simple roots. -/
 theorem exists_forall_restrictedRoots_apply_pos_iff_mem_closure
     (b : (hθ.restrictedRootPairing h𝔞).indivisible.Base) :
@@ -285,10 +296,12 @@ theorem exists_forall_restrictedRoots_apply_pos_iff_mem_closure
   · simpa using hf ⟨μ, hμ⟩
 
 include hθ h𝔞 in
-/-- **The Weyl group acts simply transitively on the positive systems of restricted roots.** For
-regular `H₀, H₁ ∈ 𝔞`, on which no restricted root vanishes, exactly one element `w` of the Weyl
-group `W(Σ)` of the restricted root pairing carries the positive system `{λ ∈ Σ | λ(H₀) > 0}` onto
-`{λ ∈ Σ | λ(H₁) > 0}`: `(w λ)(H₁) > 0` exactly when `λ(H₀) > 0`. -/
+/-- *The Weyl group acts simply transitively on the positive systems of restricted roots.* For
+regular $`H_0, H_1 \in \mathfrak{a}`, on which no restricted root vanishes, exactly one element $`w`
+of the Weyl group $`W(\Sigma)` of the restricted root pairing carries the positive system
+$`\{\lambda \in \Sigma \mid \lambda(H_0) > 0\}` onto
+$`\{\lambda \in \Sigma \mid \lambda(H_1) > 0\}`: $`(w \lambda)(H_1) > 0` exactly when
+$`\lambda(H_0) > 0`. -/
 theorem existsUnique_weylGroup_forall_restrictedRoots_pos_iff {H₀ H₁ : 𝔞}
     (hH₀ : ∀ μ ∈ 𝔞.restrictedRoots, μ H₀ ≠ 0) (hH₁ : ∀ μ ∈ 𝔞.restrictedRoots, μ H₁ ≠ 0) :
     ∃! w : (hθ.restrictedRootPairing h𝔞).weylGroup,

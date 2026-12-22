@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Homology.Monoidal.KFlat.LeftDerivedTensor
 public import Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor
 
+set_option doc.verso true
+
 /-!
 # The canonical comparison for an exact functor and derived tensor
 
@@ -15,18 +17,19 @@ An exact additive functor equipped with a comparison for unbounded cochain tenso
 has a canonical morphism from the derived tensor of its images to the image of the derived
 tensor. The universal property of the absolute left derived tensor defines this morphism
 without choosing resolutions. The supplied cochain comparison has components
-`F(K) ⊗ F(L) ⟶ F(K ⊗ L)` and need not be invertible.
+$`F(K) \otimes F(L) \longrightarrow F(K \otimes L)` and need not be invertible.
 
 For the derived comparison to be invertible, it suffices to choose, for each left input, a
-quasi-isomorphic replacement `P` such that `F(P)` is K-flat and the component map
-`F(P) ⊗ F(L) ⟶ F(P ⊗ L)` is a quasi-isomorphism for every K-flat second input `L`. The complex
-`P` itself need not be K-flat.
+quasi-isomorphic replacement $`P` such that $`F(P)` is K-flat and the component map
+$`F(P) \otimes F(L) \longrightarrow F(P \otimes L)` is a quasi-isomorphism for every K-flat second
+input $`L`. The complex $`P` itself need not be K-flat.
 
 ## References
 
 * [Stacks Project, Tag 08DX](https://stacks.math.columbia.edu/tag/08DX).
-* The construction uses Mathlib's `Functor.leftDerived₂Lift` and Tau Ceti's absolute
-  left derived tensor and its K-flat computation isomorphisms.
+* The construction uses Mathlib's
+  {name (full := CategoryTheory.Functor.leftDerived₂Lift)}`Functor.leftDerived₂Lift` and Tau Ceti's
+  absolute left derived tensor and its K-flat computation isomorphisms.
 * Adapted from the retained canonical comparison in
   [Tau Ceti PR #47483](https://github.com/TauCetiProject/TauCeti/pull/47483).
 -/
@@ -115,9 +118,9 @@ variable (χ :
   MonoidalCategory.curriedTensor (CochainComplex C ℤ) ⋙
     (whiskeringRight _ _ _).obj (F.mapHomologicalComplex (.up ℤ)))
 
-/-- The derived tensor counit of the target category `D`, evaluated on the images and
-transported using the cochain tensor map `χ` to the cochain bifunctor of
-`mapDerivedTensorCounit`. -/
+/-- The derived tensor counit of the target category {lean}`D`, evaluated on the images and
+transported using the cochain tensor map {lean}`χ` to the cochain bifunctor of
+{name}`mapDerivedTensorCounit`. -/
 def derivedTensorOfMapToCochain :
     (((whiskeringLeft₂ (DerivedCategory D)).obj DerivedCategory.Q).obj
       DerivedCategory.Q).obj (derivedTensorOfMap F) ⟶ mapDerivedTensorCochain F := by
@@ -136,7 +139,7 @@ def derivedTensorOfMapToCochain :
 
 omit [BraidedCategory C]
   [(CochainComplex.KFlat.localizerMorphism C).IsLeftDerivabilityStructure] in
-/-- Component formula for `derivedTensorOfMapToCochain`. -/
+/-- Component formula for {name}`derivedTensorOfMapToCochain`. -/
 @[simp]
 lemma derivedTensorOfMapToCochain_app_app (K L : CochainComplex C ℤ) :
     ((derivedTensorOfMapToCochain F χ).app K).app L =
@@ -148,16 +151,16 @@ lemma derivedTensorOfMapToCochain_app_app (K L : CochainComplex C ℤ) :
   simp [derivedTensorOfMapToCochain]
 
 /-- The canonical comparison from the derived tensor of the images to the image of the
-unbounded derived tensor. The cochain map `χ` has components
-`F(K) ⊗ F(L) ⟶ F(K ⊗ L)` and need not be invertible. No compatible K-flat
+unbounded derived tensor. The cochain map {lean}`χ` has components
+$`F(K) \otimes F(L) \longrightarrow F(K \otimes L)` and need not be invertible. No compatible K-flat
 replacement is needed to define the comparison. -/
 def mapDerivedTensorComparison : derivedTensorOfMap F ⟶ mapDerivedTensor F :=
   leftDerived₂Lift (mapDerivedTensor F) (mapDerivedTensorCounit F)
     (quasiIso C (.up ℤ)) (quasiIso C (.up ℤ)) (derivedTensorOfMap F)
     (derivedTensorOfMapToCochain F χ)
 
-/-- Whiskering the comparison by `Q` in both variables and composing with the source tensor
-counit gives `derivedTensorOfMapToCochain`. -/
+/-- Whiskering the comparison by $`Q` in both variables and composing with the source tensor
+counit gives {name}`derivedTensorOfMapToCochain`. -/
 @[reassoc (attr := simp)]
 lemma mapDerivedTensorComparison_fac :
     (((whiskeringLeft₂ (DerivedCategory D)).obj DerivedCategory.Q).obj
@@ -166,7 +169,7 @@ lemma mapDerivedTensorComparison_fac :
   leftDerived₂_fac _ _ _ _ _ _
 
 /-- On localized complexes, the canonical comparison followed by the image of the source tensor
-counit is the component of `derivedTensorOfMapToCochain`. -/
+counit is the component of {name}`derivedTensorOfMapToCochain`. -/
 @[reassoc (attr := simp)]
 lemma mapDerivedTensorComparison_fac_app_app (K L : CochainComplex C ℤ) :
     ((F.mapDerivedTensorComparison χ).app (DerivedCategory.Q.obj K)).app
@@ -190,8 +193,8 @@ lemma mapDerivedTensorComparison_unique (γ : derivedTensorOfMap F ⟶ mapDerive
   ext K L
   exact (hγ K L).trans (F.mapDerivedTensorComparison_fac_app_app χ K L).symm
 
-/-- Where the image under `F.mapDerivedCategory` of the source tensor counit is invertible, the
-comparison is the supplied map to the cochain tensor followed by the inverse of that image. This
+/-- Where the image under {lean}`F.mapDerivedCategory` of the source tensor counit is invertible,
+the comparison is the supplied map to the cochain tensor followed by the inverse of that image. This
 holds in particular when the source tensor counit itself is invertible. -/
 lemma mapDerivedTensorComparison_app_app_of_isIso_map_derivedTensorCounit
     (K L : CochainComplex C ℤ)
@@ -222,11 +225,11 @@ lemma mapDerivedTensorComparison_app_app_of_isKFlat_left_of_isKFlat_map
   rw [mapDerivedTensorComparison_app_app_of_isIso_map_derivedTensorCounit]
   simp [Category.assoc]
 
-/-- If the component map of `χ` is a quasi-isomorphism, the image under `F.mapDerivedCategory`
-of the source tensor counit is invertible and the target tensor counit is invertible, then the
-canonical component is invertible. The counit instances for K-flat complexes supply the last two
-hypotheses when either factor is K-flat before applying `F` and either factor, possibly the other
-one, is K-flat after applying `F`. -/
+/-- If the component map of {lean}`χ` is a quasi-isomorphism, the image under
+{lean}`F.mapDerivedCategory` of the source tensor counit is invertible and the target tensor counit
+is invertible, then the canonical component is invertible. The counit instances for K-flat complexes
+supply the last two hypotheses when either factor is K-flat before applying {lean}`F` and either
+factor, possibly the other one, is K-flat after applying {lean}`F`. -/
 instance isIso_mapDerivedTensorComparison_app_app
     (K L : CochainComplex C ℤ) [QuasiIso ((χ.app K).app L)]
     [IsIso (F.mapDerivedCategory.map (((TauCeti.derivedTensorCounit C).app K).app L))]
@@ -239,10 +242,10 @@ instance isIso_mapDerivedTensorComparison_app_app
     derivedTensorOfMapToCochain_app_app]
   infer_instance
 
-/-- Suppose every left input has a replacement whose image under `F` is K-flat, and for which the
-component map of `χ` is a quasi-isomorphism for every K-flat second input. Then the derived
-comparison is an isomorphism. The replacements need neither be functorial nor K-flat before
-applying `F`, and the images of the second inputs need not be K-flat. -/
+/-- Suppose every left input has a replacement whose image under {lean}`F` is K-flat, and for which
+the component map of {lean}`χ` is a quasi-isomorphism for every K-flat second input. Then the
+derived comparison is an isomorphism. The replacements need neither be functorial nor K-flat before
+applying {lean}`F`, and the images of the second inputs need not be K-flat. -/
 theorem isIso_mapDerivedTensorComparison_of_exists_quasiIso_isKFlat_map
     (h : ∀ K : CochainComplex C ℤ, ∃ (P : CochainComplex C ℤ) (f : P ⟶ K),
       QuasiIso f ∧

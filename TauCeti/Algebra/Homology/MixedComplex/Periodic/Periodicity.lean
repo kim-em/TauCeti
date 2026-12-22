@@ -8,59 +8,66 @@ module
 public import TauCeti.Algebra.Homology.Embedding.Restriction.Colimits
 public import TauCeti.Algebra.Homology.Embedding.Restriction.Surjective
 public import TauCeti.Algebra.Homology.MixedComplex.Periodic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The periodicity of periodic cyclic homology
 
-For a mixed complex `(M, b, B)`, multiplication by the formal variable `u` of degree `-2` is
+For a mixed complex $`(M, b, B)`, multiplication by the formal variable $`u` of degree $`-2` is
 invertible on Laurent series. So it is an isomorphism of chain complexes from the periodic cyclic
-complex `CP(M) = (M((u)), b + u B)`, reindexed by `n ↦ n + 2`, onto `CP(M)` itself, and it
-induces an isomorphism `u : HP_n(M) ≅ HP_{n - 2}(M)` for every `n ∈ ℤ`, naturally in `M`.
+complex $`\operatorname{CP}(M) = (M((u)), b + u B)`, reindexed by $`n \mapsto n + 2`, onto
+$`\operatorname{CP}(M)` itself, and it induces an isomorphism
+$`u : \operatorname{HP}_n(M) \cong \operatorname{HP}_{n - 2}(M)` for every $`n \in \mathbb{Z}`,
+naturally in $`M`.
 
-On the stage `u ^ (-r) CC⁻(M)` of `CP(M)`, multiplication by `u` moves the coefficient of
-`u ^ (i - r)` to that of `u ^ (i + 1 - r)` (`TauCeti.MixedComplex.periodicCyclicStageU`). Unlike
-on `CC⁻(M)`, it does not lose the coefficient of the lowest power: its inverse sends the stage `r`
-to the stage `r + 1`, reindexed by `n ↦ n + 2`, renumbering the coefficients
-(`TauCeti.MixedComplex.periodicCyclicStageUInv`). The inverse followed by multiplication by
-`u` is the inclusion of the stage `r` into the stage `r + 1`, and multiplication by `u` followed
-by the inverse is that inclusion reindexed by `n ↦ n + 2`. Passing to the colimit over `r`, the
-two maps are mutually inverse isomorphisms of chain complexes. The reindexed complex `CP(M)[-2]`
-is the colimit of the reindexed stages since restriction of complexes preserves colimits
-(`HomologicalComplex.isColimitRestrictionCocone`).
+On the stage $`u^{-r} \operatorname{CC}^-(M)` of $`\operatorname{CP}(M)`, multiplication by $`u`
+moves the coefficient of $`u^{i - r}` to that of $`u^{i + 1 - r}`
+({forward}`TauCeti.MixedComplex.periodicCyclicStageU`). Unlike on $`\operatorname{CC}^-(M)`, it does
+not lose the coefficient of the lowest power: its inverse sends the stage $`r` to the stage
+$`r + 1`, reindexed by $`n \mapsto n + 2`, renumbering the coefficients
+({forward}`TauCeti.MixedComplex.periodicCyclicStageUInv`). The inverse followed by multiplication by
+$`u` is the inclusion of the stage $`r` into the stage $`r + 1`, and multiplication by $`u` followed
+by the inverse is that inclusion reindexed by $`n \mapsto n + 2`. Passing to the colimit over $`r`,
+the two maps are mutually inverse isomorphisms of chain complexes. The reindexed complex
+$`\operatorname{CP}(M)[-2]` is the colimit of the reindexed stages since restriction of complexes
+preserves colimits ({name}`HomologicalComplex.isColimitRestrictionCocone`).
 
 ## Main definitions
 
-* `TauCeti.MixedComplex.periodicCyclicStageU`: multiplication by `u` on the stage
-  `u ^ (-r) CC⁻(M)`.
-* `TauCeti.MixedComplex.periodicCyclicStageUInv`: the inverse of multiplication by `u`, from the
-  stage `r` to the stage `r + 1` reindexed by `n ↦ n + 2`.
-* `TauCeti.MixedComplex.periodicCyclicShiftTwo`: the complex `CP(M)[-2]`, with `CP(M)_{n + 2}` in
-  degree `n`.
-* `TauCeti.MixedComplex.periodicCyclicShiftTwoDesc`: the chain map out of `CP(M)[-2]` given by
-  compatible chain maps out of the reindexed stages.
-* `TauCeti.MixedComplex.periodicCyclicU`: multiplication by `u`, the chain map
-  `CP(M)[-2] ⟶ CP(M)`.
-* `TauCeti.MixedComplex.periodicCyclicUIso`: multiplication by `u` as an isomorphism of chain
-  complexes.
-* `TauCeti.MixedComplex.periodicCyclicHomologyU`: the map `u : HP_n(M) ⟶ HP_{n - 2}(M)`.
-* `TauCeti.MixedComplex.periodicCyclicHomologyUIso`: the periodicity isomorphism
-  `HP_n(M) ≅ HP_{n - 2}(M)`.
+* {forward}`TauCeti.MixedComplex.periodicCyclicStageU`: multiplication by $`u` on the stage
+  $`u^{-r} \operatorname{CC}^-(M)`.
+* {forward}`TauCeti.MixedComplex.periodicCyclicStageUInv`: the inverse of multiplication by $`u`,
+  from the stage $`r` to the stage $`r + 1` reindexed by $`n \mapsto n + 2`.
+* {forward}`TauCeti.MixedComplex.periodicCyclicShiftTwo`: the complex $`\operatorname{CP}(M)[-2]`,
+  with $`\operatorname{CP}(M)_{n + 2}` in degree $`n`.
+* {forward}`TauCeti.MixedComplex.periodicCyclicShiftTwoDesc`: the chain map out of
+  $`\operatorname{CP}(M)[-2]` given by compatible chain maps out of the reindexed stages.
+* {forward}`TauCeti.MixedComplex.periodicCyclicU`: multiplication by $`u`, the chain map
+  $`\operatorname{CP}(M)[-2] \longrightarrow \operatorname{CP}(M)`.
+* {forward}`TauCeti.MixedComplex.periodicCyclicUIso`: multiplication by $`u` as an isomorphism of
+  chain complexes.
+* {forward}`TauCeti.MixedComplex.periodicCyclicHomologyU`: the map
+  $`u : \operatorname{HP}_n(M) \longrightarrow \operatorname{HP}_{n - 2}(M)`.
+* {forward}`TauCeti.MixedComplex.periodicCyclicHomologyUIso`: the periodicity isomorphism
+  $`\operatorname{HP}_n(M) \cong \operatorname{HP}_{n - 2}(M)`.
 
 ## Main results
 
-* `TauCeti.MixedComplex.toPeriodicCyclicShiftTwo_periodicCyclicU`: multiplication by `u` on
-  `CP(M)` restricts to multiplication by `u` on each stage.
-* `TauCeti.MixedComplex.periodicCyclicU_naturality`,
-  `TauCeti.MixedComplex.periodicCyclicHomologyU_naturality`: naturality in `M`.
-* `TauCeti.MixedComplex.homologyMap_toPeriodicCyclic_periodicCyclicHomologyU`: on the classes
-  coming from the stage `r`, the map `u` on `HP` is induced by multiplication by `u` on that
-  stage.
+* {forward}`TauCeti.MixedComplex.toPeriodicCyclicShiftTwo_periodicCyclicU`: multiplication by $`u`
+  on $`\operatorname{CP}(M)` restricts to multiplication by $`u` on each stage.
+* {forward}`TauCeti.MixedComplex.periodicCyclicU_naturality`,
+  {forward}`TauCeti.MixedComplex.periodicCyclicHomologyU_naturality`: naturality in $`M`.
+* {forward}`TauCeti.MixedComplex.homologyMap_toPeriodicCyclic_periodicCyclicHomologyU`: on the
+  classes coming from the stage $`r`, the map $`u` on $`\operatorname{HP}` is induced by
+  multiplication by $`u` on that stage.
 
 ## References
 
-* J.-L. Loday and D. Quillen, *Cyclic homology and the Lie algebra homology of matrices*,
+* J.-L. Loday and D. Quillen, _Cyclic homology and the Lie algebra homology of matrices_,
   Comment. Math. Helv. 59 (1984), Definition, p. 568.
-* M. Hoyois, *The homotopy fixed points of the circle action on Hochschild homology*,
+* M. Hoyois, _The homotopy fixed points of the circle action on Hochschild homology_,
   arXiv:1506.07123v2, §2, p. 4.
 -/
 
@@ -79,9 +86,9 @@ section Stages
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasProductsOfShape ℕ C]
   (M : MixedComplex C)
 
-/-- Multiplication by `u` on the stage `u ^ (-r) CC⁻(M)`, the chain map from the stage reindexed by
-`n ↦ n + 2` to the stage. It moves the coefficient of `u ^ (i - r)` to that of `u ^ (i + 1 - r)`,
-the new coefficient of `u ^ (-r)` being zero. -/
+/-- Multiplication by $`u` on the stage $`u^{-r} \operatorname{CC}^-(M)`, the chain map from the
+stage reindexed by $`n \mapsto n + 2` to the stage. It moves the coefficient of $`u^{i - r}` to that
+of $`u^{i + 1 - r}`, the new coefficient of $`u^{-r}` being zero. -/
 noncomputable def periodicCyclicStageU (r : ℕ) :
     (M.periodicCyclicStage r).restriction (ComplexShape.embeddingDown'Add 1 2) ⟶
       M.periodicCyclicStage r where
@@ -91,23 +98,24 @@ noncomputable def periodicCyclicStageU (r : ℕ) :
   comm' n m _ := by
     ext (_ | _ | i) <;> simp
 
-/-- The `u ^ (-r)`-coefficient of multiplication by `u` on the stage `r` is zero. -/
+/-- The $`u^{-r}`-coefficient of multiplication by $`u` on the stage {lean}`r` is zero. -/
 @[reassoc (attr := simp)]
 lemma periodicCyclicStageU_f_π_zero (r : ℕ) (n : ℤ) :
     (M.periodicCyclicStageU r).f n ≫ M.periodicCyclicStageπ r n 0 = 0 :=
   M.periodicCyclicStageLift_π _ 0
 
-/-- Multiplication by `u` on the stage `r` moves the coefficient of `u ^ (i - r)` to that of
-`u ^ (i + 1 - r)`. -/
+/-- Multiplication by $`u` on the stage {lean}`r` moves the coefficient of $`u^{i - r}` to that of
+$`u^{i + 1 - r}`. -/
 @[reassoc (attr := simp)]
 lemma periodicCyclicStageU_f_π_succ (r : ℕ) (n : ℤ) (i : ℕ) :
     (M.periodicCyclicStageU r).f n ≫ M.periodicCyclicStageπ r n (i + 1) =
       M.periodicCyclicStageπ r (n + 2) i ≫ (M.complex.XIsoOfEq (by omega)).hom :=
   M.periodicCyclicStageLift_π _ (i + 1)
 
-/-- The inverse of multiplication by `u`, from the stage `u ^ (-r) CC⁻(M)` to the stage
-`u ^ (-(r + 1)) CC⁻(M)` reindexed by `n ↦ n + 2`. Both have `CC⁻(M)_{n - 2 r}` in degree `n`, and
-the coefficient of `u ^ (i - r)` is sent to that of `u ^ (i - (r + 1))`. -/
+/-- The inverse of multiplication by $`u`, from the stage $`u^{-r} \operatorname{CC}^-(M)` to the
+stage $`u^{-(r + 1)} \operatorname{CC}^-(M)` reindexed by $`n \mapsto n + 2`. Both have
+$`\operatorname{CC}^-(M)_{n - 2 r}` in degree $`n`, and the coefficient of $`u^{i - r}` is sent to
+that of $`u^{i - (r + 1)}`. -/
 noncomputable def periodicCyclicStageUInv (r : ℕ) :
     M.periodicCyclicStage r ⟶
       (M.periodicCyclicStage (r + 1)).restriction (ComplexShape.embeddingDown'Add 1 2) where
@@ -117,16 +125,16 @@ noncomputable def periodicCyclicStageUInv (r : ℕ) :
     refine M.periodicCyclicStage_hom_ext (r := r + 1) (n := m + 2) fun i ↦ ?_
     rcases i with _ | i <;> simp
 
-/-- The inverse of multiplication by `u` sends the coefficient of `u ^ (i - r)` on the stage `r`
-to that of `u ^ (i - (r + 1))` on the stage `r + 1`. -/
+/-- The inverse of multiplication by $`u` sends the coefficient of $`u^{i - r}` on the stage
+{lean}`r` to that of $`u^{i - (r + 1)}` on the stage $`r + 1`. -/
 @[reassoc (attr := simp)]
 lemma periodicCyclicStageUInv_f_π (r : ℕ) (n : ℤ) (i : ℕ) :
     (M.periodicCyclicStageUInv r).f n ≫ M.periodicCyclicStageπ (r + 1) (n + 2) i =
       M.periodicCyclicStageπ r n i ≫ (M.complex.XIsoOfEq (by omega)).hom :=
   M.periodicCyclicStageLift_π _ i
 
-/-- The inverse of multiplication by `u`, followed by multiplication by `u`, is the inclusion of
-the stage `r` into the stage `r + 1`. -/
+/-- The inverse of multiplication by $`u`, followed by multiplication by $`u`, is the inclusion of
+the stage {lean}`r` into the stage $`r + 1`. -/
 @[reassoc (attr := simp)]
 lemma periodicCyclicStageUInv_comp_periodicCyclicStageU (r : ℕ) :
     M.periodicCyclicStageUInv r ≫ M.periodicCyclicStageU (r + 1) =
@@ -134,8 +142,8 @@ lemma periodicCyclicStageUInv_comp_periodicCyclicStageU (r : ℕ) :
   ext n : 1
   ext (_ | i) <;> simp
 
-/-- Multiplication by `u`, followed by its inverse, is the inclusion of the stage `r` into the
-stage `r + 1`, reindexed by `n ↦ n + 2`. -/
+/-- Multiplication by $`u`, followed by its inverse, is the inclusion of the stage {lean}`r` into
+the stage $`r + 1`, reindexed by $`n \mapsto n + 2`. -/
 @[reassoc (attr := simp)]
 lemma periodicCyclicStageU_comp_periodicCyclicStageUInv (r : ℕ) :
     M.periodicCyclicStageU r ≫ M.periodicCyclicStageUInv r =
@@ -144,7 +152,7 @@ lemma periodicCyclicStageU_comp_periodicCyclicStageUInv (r : ℕ) :
   refine M.periodicCyclicStage_hom_ext (r := r + 1) (n := n + 2) fun i ↦ ?_
   rcases i with _ | i <;> simp
 
-/-- The inverse of multiplication by `u` commutes with the stage inclusions. -/
+/-- The inverse of multiplication by $`u` commutes with the stage inclusions. -/
 @[reassoc]
 lemma periodicCyclicStageInclusion_comp_periodicCyclicStageUInv (r : ℕ) :
     M.periodicCyclicStageInclusion r ≫ M.periodicCyclicStageUInv (r + 1) =
@@ -156,7 +164,7 @@ lemma periodicCyclicStageInclusion_comp_periodicCyclicStageUInv (r : ℕ) :
 
 variable {M} {N : MixedComplex C}
 
-/-- Multiplication by `u` on the stages is natural in the mixed complex. -/
+/-- Multiplication by $`u` on the stages is natural in the mixed complex. -/
 @[reassoc]
 lemma periodicCyclicStageU_naturality (f : M ⟶ N) (r : ℕ) :
     HomologicalComplex.restrictionMap (periodicCyclicStageMap f r) _ ≫ N.periodicCyclicStageU r =
@@ -171,20 +179,22 @@ section Colimit
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasProductsOfShape ℕ C]
   [HasColimitsOfShape ℕ C] (M : MixedComplex C)
 
-/-- The complex `CP(M)[-2]`: its term in degree `n` is `CP(M)_{n + 2}`, with the differential of
-`CP(M)`. It is the restriction of `CP(M)` along the renumbering `n ↦ n + 2` of chain complexes
-indexed by `ℤ`, and the source of multiplication by `u`. -/
+/-- The complex $`\operatorname{CP}(M)[-2]`: its term in degree $`n` is
+$`\operatorname{CP}(M)_{n + 2}`, with the differential of $`\operatorname{CP}(M)`. It is the
+restriction of $`\operatorname{CP}(M)` along the renumbering $`n \mapsto n + 2` of chain complexes
+indexed by $`\mathbb{Z}`, and the source of multiplication by $`u`. -/
 noncomputable abbrev periodicCyclicShiftTwo : ChainComplex C ℤ :=
   M.periodicCyclic.restriction (ComplexShape.embeddingDown'Add 1 2)
 
-/-- The map from the stage `u ^ (-r) CC⁻(M)`, reindexed by `n ↦ n + 2`, to `CP(M)[-2]`. -/
+/-- The map from the stage $`u^{-r} \operatorname{CC}^-(M)`, reindexed by $`n \mapsto n + 2`, to
+$`\operatorname{CP}(M)[-2]`. -/
 noncomputable abbrev toPeriodicCyclicShiftTwo (r : ℕ) :
     (M.periodicCyclicStage r).restriction (ComplexShape.embeddingDown'Add 1 2) ⟶
       M.periodicCyclicShiftTwo :=
   HomologicalComplex.restrictionMap (M.toPeriodicCyclic r) _
 
-/-- The maps from the reindexed stages to `CP(M)[-2]` are compatible with the reindexed stage
-inclusions. -/
+/-- The maps from the reindexed stages to $`\operatorname{CP}(M)[-2]` are compatible with the
+reindexed stage inclusions. -/
 @[reassoc (attr := simp)]
 lemma restrictionMap_periodicCyclicStageInclusion_comp_toPeriodicCyclicShiftTwo (r : ℕ) :
     HomologicalComplex.restrictionMap (M.periodicCyclicStageInclusion r)
@@ -192,19 +202,20 @@ lemma restrictionMap_periodicCyclicStageInclusion_comp_toPeriodicCyclicShiftTwo 
       M.toPeriodicCyclicShiftTwo r := by
   rw [← HomologicalComplex.restrictionMap_comp, periodicCyclicStageInclusion_comp_toPeriodicCyclic]
 
-/-- `CP(M)[-2]` is the colimit of the stages reindexed by `n ↦ n + 2`. -/
+/-- $`\operatorname{CP}(M)[-2]` is the colimit of the stages reindexed by $`n \mapsto n + 2`. -/
 noncomputable def isColimitPeriodicCyclicShiftTwo :
     IsColimit (HomologicalComplex.restrictionCocone (ComplexShape.embeddingDown'Add 1 2)
       (colimit.cocone M.periodicCyclicDiagram)) :=
   HomologicalComplex.isColimitRestrictionCocone _ (colimit.isColimit _)
 
-/-- Two chain maps out of `CP(M)[-2]` agreeing on every reindexed stage are equal. -/
+/-- Two chain maps out of $`\operatorname{CP}(M)[-2]` agreeing on every reindexed stage are equal.
+-/
 lemma periodicCyclicShiftTwo_hom_ext {K : ChainComplex C ℤ} {f g : M.periodicCyclicShiftTwo ⟶ K}
     (h : ∀ r, M.toPeriodicCyclicShiftTwo r ≫ f = M.toPeriodicCyclicShiftTwo r ≫ g) : f = g :=
   M.isColimitPeriodicCyclicShiftTwo.hom_ext h
 
-/-- The chain map out of `CP(M)[-2]` given by chain maps out of the reindexed stages compatible
-with the reindexed stage inclusions. -/
+/-- The chain map out of $`\operatorname{CP}(M)[-2]` given by chain maps out of the reindexed stages
+compatible with the reindexed stage inclusions. -/
 noncomputable def periodicCyclicShiftTwoDesc {K : ChainComplex C ℤ}
     (g : ∀ r, (M.periodicCyclicStage r).restriction (ComplexShape.embeddingDown'Add 1 2) ⟶ K)
     (hg : ∀ r, HomologicalComplex.restrictionMap (M.periodicCyclicStageInclusion r) _ ≫
@@ -215,8 +226,8 @@ noncomputable def periodicCyclicShiftTwoDesc {K : ChainComplex C ℤ}
         rw [HomologicalComplex.restrictionDiagram_map, periodicCyclicDiagram_map_succ]
         exact (hg r).trans (Category.comp_id _).symm }
 
-/-- The chain map out of `CP(M)[-2]` built from chain maps out of the reindexed stages restricts
-to them. -/
+/-- The chain map out of $`\operatorname{CP}(M)[-2]` built from chain maps out of the reindexed
+stages restricts to them. -/
 @[reassoc (attr := simp)]
 lemma toPeriodicCyclicShiftTwo_periodicCyclicShiftTwoDesc {K : ChainComplex C ℤ}
     (g : ∀ r, (M.periodicCyclicStage r).restriction (ComplexShape.embeddingDown'Add 1 2) ⟶ K)
@@ -225,8 +236,9 @@ lemma toPeriodicCyclicShiftTwo_periodicCyclicShiftTwoDesc {K : ChainComplex C �
     M.toPeriodicCyclicShiftTwo r ≫ M.periodicCyclicShiftTwoDesc g hg = g r :=
   M.isColimitPeriodicCyclicShiftTwo.fac _ r
 
-/-- Multiplication by `u`, the chain map `CP(M)[-2] ⟶ CP(M)`, acting on each stage
-`u ^ (-r) CC⁻(M)` by `TauCeti.MixedComplex.periodicCyclicStageU`. -/
+/-- Multiplication by $`u`, the chain map
+$`\operatorname{CP}(M)[-2] \longrightarrow \operatorname{CP}(M)`, acting on each stage
+$`u^{-r} \operatorname{CC}^-(M)` by {name}`TauCeti.MixedComplex.periodicCyclicStageU`. -/
 noncomputable def periodicCyclicU : M.periodicCyclicShiftTwo ⟶ M.periodicCyclic :=
   M.periodicCyclicShiftTwoDesc (fun r ↦ M.periodicCyclicStageU r ≫ M.toPeriodicCyclic r)
     fun r ↦ by
@@ -234,30 +246,33 @@ noncomputable def periodicCyclicU : M.periodicCyclicShiftTwo ⟶ M.periodicCycli
         periodicCyclicStageUInv_comp_periodicCyclicStageU_assoc,
         periodicCyclicStageInclusion_comp_toPeriodicCyclic]
 
-/-- Multiplication by `u` on `CP(M)` restricts to multiplication by `u` on each stage. -/
+/-- Multiplication by $`u` on $`\operatorname{CP}(M)` restricts to multiplication by $`u` on each
+stage. -/
 @[reassoc (attr := simp)]
 lemma toPeriodicCyclicShiftTwo_periodicCyclicU (r : ℕ) :
     M.toPeriodicCyclicShiftTwo r ≫ M.periodicCyclicU =
       M.periodicCyclicStageU r ≫ M.toPeriodicCyclic r :=
   M.toPeriodicCyclicShiftTwo_periodicCyclicShiftTwoDesc _ _ r
 
-/-- The inverse of multiplication by `u`, the chain map `CP(M) ⟶ CP(M)[-2]`, sending the stage
-`r` to the stage `r + 1` by `TauCeti.MixedComplex.periodicCyclicStageUInv`. -/
+/-- The inverse of multiplication by $`u`, the chain map
+$`\operatorname{CP}(M) \longrightarrow \operatorname{CP}(M)[-2]`, sending the stage $`r` to the
+stage $`r + 1` by {name}`TauCeti.MixedComplex.periodicCyclicStageUInv`. -/
 noncomputable def periodicCyclicUInv : M.periodicCyclic ⟶ M.periodicCyclicShiftTwo :=
   M.periodicCyclicDesc (fun r ↦ M.periodicCyclicStageUInv r ≫ M.toPeriodicCyclicShiftTwo (r + 1))
     fun r ↦ by
       rw [periodicCyclicStageInclusion_comp_periodicCyclicStageUInv_assoc,
         restrictionMap_periodicCyclicStageInclusion_comp_toPeriodicCyclicShiftTwo]
 
-/-- The inverse of multiplication by `u` on `CP(M)` restricts to that on each stage. -/
+/-- The inverse of multiplication by $`u` on $`\operatorname{CP}(M)` restricts to that on each
+stage. -/
 @[reassoc (attr := simp)]
 lemma toPeriodicCyclic_periodicCyclicUInv (r : ℕ) :
     M.toPeriodicCyclic r ≫ M.periodicCyclicUInv =
       M.periodicCyclicStageUInv r ≫ M.toPeriodicCyclicShiftTwo (r + 1) :=
   M.toPeriodicCyclic_periodicCyclicDesc _ _ r
 
-/-- Multiplication by `u` is an isomorphism of chain complexes `CP(M)[-2] ≅ CP(M)`: on Laurent
-series, `u` is invertible. -/
+/-- Multiplication by $`u` is an isomorphism of chain complexes
+$`\operatorname{CP}(M)[-2] \cong \operatorname{CP}(M)`: on Laurent series, $`u` is invertible. -/
 @[expose, simps]
 noncomputable def periodicCyclicUIso : M.periodicCyclicShiftTwo ≅ M.periodicCyclic where
   hom := M.periodicCyclicU
@@ -276,8 +291,9 @@ instance : IsIso M.periodicCyclicU :=
 
 variable {M} {N : MixedComplex C}
 
-/-- The restriction of `CP(f)` to `CP(M)[-2] ⟶ CP(N)[-2]` restricts to the map induced by `f` on
-each reindexed stage. -/
+/-- The restriction of $`\operatorname{CP}(f)` to
+$`\operatorname{CP}(M)[-2] \longrightarrow \operatorname{CP}(N)[-2]` restricts to the map induced by
+{lean}`f` on each reindexed stage. -/
 @[reassoc (attr := simp)]
 lemma toPeriodicCyclicShiftTwo_comp_restrictionMap_periodicCyclicMap (f : M ⟶ N) (r : ℕ) :
     M.toPeriodicCyclicShiftTwo r ≫
@@ -288,8 +304,9 @@ lemma toPeriodicCyclicShiftTwo_comp_restrictionMap_periodicCyclicMap (f : M ⟶ 
   rw [← HomologicalComplex.restrictionMap_comp, toPeriodicCyclic_comp_periodicCyclicMap,
     HomologicalComplex.restrictionMap_comp]
 
-/-- Multiplication by `u` is natural: `CP(f)[-2] ≫ u_N = u_M ≫ CP(f)`, where `CP(f)[-2]` is the
-restriction of `CP(f)`. -/
+/-- Multiplication by $`u` is natural:
+$`\operatorname{CP}(f)[-2] \gg u_N = u_M \gg \operatorname{CP}(f)`, where
+$`\operatorname{CP}(f)[-2]` is the restriction of $`\operatorname{CP}(f)`. -/
 @[reassoc]
 lemma periodicCyclicU_naturality (f : M ⟶ N) :
     HomologicalComplex.restrictionMap (periodicCyclicMap f) _ ≫ N.periodicCyclicU =
@@ -306,16 +323,18 @@ section Homology
 variable {C : Type u} [Category.{v} C] [Preadditive C] [CategoryWithHomology C]
   [HasProductsOfShape ℕ C] [HasColimitsOfShape ℕ C] (M : MixedComplex C)
 
-/-- The map `u : HP_n(M) ⟶ HP_{n - 2}(M)` induced by multiplication by `u`, through the
-identification of `HP_n(M)` with the homology of `CP(M)[-2]` in degree `n - 2`. It is an
-isomorphism, `TauCeti.MixedComplex.periodicCyclicHomologyUIso`. -/
+/-- The map $`u : \operatorname{HP}_n(M) \longrightarrow \operatorname{HP}_{n - 2}(M)` induced by
+multiplication by $`u`, through the identification of $`\operatorname{HP}_n(M)` with the homology of
+$`\operatorname{CP}(M)[-2]` in degree $`n - 2`. It is an isomorphism,
+{forward}`TauCeti.MixedComplex.periodicCyclicHomologyUIso`. -/
 noncomputable def periodicCyclicHomologyU (n : ℤ) :
     M.periodicCyclic.homology n ⟶ M.periodicCyclic.homology (n - 2) :=
   (M.periodicCyclic.restrictionAddHomologyIso 2 (n - 2) n (sub_add_cancel n 2)).inv ≫
     HomologicalComplex.homologyMap M.periodicCyclicU (n - 2)
 
-/-- The map `u : HP_n(M) ⟶ HP_{n - 2}(M)` is the map induced by multiplication by `u` on homology,
-through the identification of `HP_n(M)` with the homology of `CP(M)[-2]` in degree `n - 2`. -/
+/-- The map $`u : \operatorname{HP}_n(M) \longrightarrow \operatorname{HP}_{n - 2}(M)` is the map
+induced by multiplication by $`u` on homology, through the identification of
+$`\operatorname{HP}_n(M)` with the homology of $`\operatorname{CP}(M)[-2]` in degree $`n - 2`. -/
 lemma periodicCyclicHomologyU_def (n : ℤ) :
     M.periodicCyclicHomologyU n =
       (M.periodicCyclic.restrictionAddHomologyIso 2 (n - 2) n (sub_add_cancel n 2)).inv ≫
@@ -326,8 +345,8 @@ instance (n : ℤ) : IsIso (M.periodicCyclicHomologyU n) := by
   rw [periodicCyclicHomologyU_def]
   infer_instance
 
-/-- The **periodicity of periodic cyclic homology**: multiplication by `u` is an isomorphism
-`HP_n(M) ≅ HP_{n - 2}(M)` for every `n ∈ ℤ`. -/
+/-- The *periodicity of periodic cyclic homology*: multiplication by $`u` is an isomorphism
+$`\operatorname{HP}_n(M) \cong \operatorname{HP}_{n - 2}(M)` for every $`n \in \mathbb{Z}`. -/
 noncomputable def periodicCyclicHomologyUIso (n : ℤ) :
     M.periodicCyclic.homology n ≅ M.periodicCyclic.homology (n - 2) :=
   asIso (M.periodicCyclicHomologyU n)
@@ -337,8 +356,8 @@ lemma periodicCyclicHomologyUIso_hom (n : ℤ) :
     (M.periodicCyclicHomologyUIso n).hom = M.periodicCyclicHomologyU n := by
   rw [periodicCyclicHomologyUIso, asIso_hom]
 
-/-- The inverse of the periodicity isomorphism is induced by the inverse of multiplication by `u`
-on `CP(M)`. -/
+/-- The inverse of the periodicity isomorphism is induced by the inverse of multiplication by $`u`
+on $`\operatorname{CP}(M)`. -/
 lemma periodicCyclicHomologyUIso_inv (n : ℤ) :
     (M.periodicCyclicHomologyUIso n).inv =
       HomologicalComplex.homologyMap M.periodicCyclicUInv (n - 2) ≫
@@ -348,8 +367,9 @@ lemma periodicCyclicHomologyUIso_inv (n : ℤ) :
     ← HomologicalComplex.homologyMap_comp_assoc, ← periodicCyclicUIso_hom, ← periodicCyclicUIso_inv,
     Iso.hom_inv_id, HomologicalComplex.homologyMap_id, Category.id_comp, Iso.inv_hom_id]
 
-/-- On the classes coming from the stage `u ^ (-r) CC⁻(M)`, the map `u : HP_n(M) ⟶ HP_{n - 2}(M)`
-is induced by multiplication by `u` on that stage. -/
+/-- On the classes coming from the stage $`u^{-r} \operatorname{CC}^-(M)`, the map
+$`u : \operatorname{HP}_n(M) \longrightarrow \operatorname{HP}_{n - 2}(M)` is induced by
+multiplication by $`u` on that stage. -/
 @[reassoc]
 theorem homologyMap_toPeriodicCyclic_periodicCyclicHomologyU (r : ℕ) (n : ℤ) :
     HomologicalComplex.homologyMap (M.toPeriodicCyclic r) n ≫ M.periodicCyclicHomologyU n =
@@ -362,7 +382,7 @@ theorem homologyMap_toPeriodicCyclic_periodicCyclicHomologyU (r : ℕ) (n : ℤ)
 
 variable {M} {N : MixedComplex C}
 
-/-- The map `u` on periodic cyclic homology is natural in `M`. -/
+/-- The map $`u` on periodic cyclic homology is natural in {lean}`M`. -/
 @[reassoc]
 theorem periodicCyclicHomologyU_naturality (f : M ⟶ N) (n : ℤ) :
     M.periodicCyclicHomologyU n ≫ HomologicalComplex.homologyMap (periodicCyclicMap f) (n - 2) =

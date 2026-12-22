@@ -9,49 +9,64 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Dual
 public import TauCeti.Algebra.HopfAlgebra.Cointegral.Basic
 public import TauCeti.Algebra.HopfAlgebra.HopfModule.Basic
 import TauCeti.LinearAlgebra.Dual.RightAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dual Hopf module and the cointegral decomposition
 
-For a finite projective Hopf algebra `H` over a commutative semiring `R`, the linear dual
-`Module.Dual R H` is a right `H`-Hopf module:
+For a finite projective Hopf algebra $`H` over a commutative semiring $`R`, the linear dual
+$`\operatorname{Module.Dual}(R, H)` is a right $`H`-Hopf module:
 
-* its right `H`-module structure (`dualRightModule`) is precomposition with left multiplication,
-  `(op h • φ) y = φ (h * y)` (matching Mathlib's `DomMulAct.mk h • φ`);
-* its right `H`-comodule structure is `Comodule.dual R H H` for the regular right comodule `H`,
-  characterized by `dualTensorHom R H H (dualCoact φ) y = S(matrixCoefficient φ y)`.
+* its right $`H`-module structure
+  ({forward (full := TauCeti.RightHopfModule.dualRightModule)}`dualRightModule`) is precomposition
+  with left multiplication, $`(op h \cdot \varphi)(y) = \varphi(h \cdot y)` (matching Mathlib's
+  $`\operatorname{DomMulAct.mk}(h) \bullet \varphi`);
+* its right $`H`-comodule structure is $`\operatorname{Comodule.dual}(R, H, H)`
+  ({name (full := TauCeti.Comodule.dual)}`Comodule.dual`) for the regular right comodule $`H`,
+  characterized by
+  $`\operatorname{dualTensorHom}(R, H, H, \operatorname{dualCoact}(\varphi), y) = S(\operatorname{matrixCoefficient}(\varphi, y))`.
 
-Both the right Hopf-module compatibility (`isRightHopfModule_dual`) and the identification of the
-coinvariant subcomodule with `rightCointegrals R H` (`mem_fixedSubcomodule_dual_iff`) hold over any
-commutative semiring `R`, without assuming bijectivity of the antipode or choosing a basis.
-Specializing the Fundamental Theorem of Hopf Modules (`RightHopfModule.coinvariantTensorEquiv`) to
-`Module.Dual R H` yields Larson and Sweedler's **cointegral decomposition**
-(`rightCointegralsTensorEquivDual`):
+Both the right Hopf-module compatibility
+({forward (full := TauCeti.RightHopfModule.isRightHopfModule_dual)}`isRightHopfModule_dual`) and the
+identification of the coinvariant subcomodule with $`\operatorname{rightCointegrals}(R, H)`
+({forward (full := TauCeti.RightHopfModule.mem_fixedSubcomodule_dual_iff)}`mem_fixedSubcomodule_dual_iff`)
+hold over any commutative semiring $`R`, without assuming bijectivity of the antipode or choosing a
+basis. Specializing the Fundamental Theorem of Hopf Modules
+({name (full := TauCeti.RightHopfModule.coinvariantTensorEquiv)}`RightHopfModule.coinvariantTensorEquiv`)
+to $`\operatorname{Module.Dual}(R, H)` yields Larson and Sweedler's *cointegral decomposition*
+({forward (full := TauCeti.rightCointegralsTensorEquivDual)}`rightCointegralsTensorEquivDual`):
 
-`rightCointegrals R H ⊗[R] H ≃ₗ[R] Module.Dual R H`,
+$$`\operatorname{rightCointegrals}(R, H) \otimes_R H \simeq \operatorname{Module.Dual}(R, H)`
 
-sending `φ ⊗ h` to `DomMulAct.mk h • φ` (`x ↦ φ (h * x)`). As an immediate consequence over any
-commutative semiring `R`, `rightCointegrals R H` is a finitely generated projective `R`-module.
+an $`R`-linear isomorphism sending $`\varphi \otimes h` to
+$`\operatorname{DomMulAct.mk}(h) \bullet \varphi` ($`x \mapsto \varphi(h \cdot x)`). As an immediate
+consequence over any commutative semiring $`R`, $`\operatorname{rightCointegrals}(R, H)` is a
+finitely generated projective $`R`-module.
 
 ## Main declarations
 
-* `TauCeti.RightHopfModule.dualRightModule`, `TauCeti.RightHopfModule.isRightHopfModule_dual`: the
-  right `H`-Hopf module structure on `Module.Dual R H`.
-* `TauCeti.RightHopfModule.mem_fixedSubcomodule_dual_iff` and
-  `TauCeti.RightHopfModule.dualFixedEquivRightCointegrals`: coinvariants of `Module.Dual R H` are
-  precisely the right cointegrals on `H`.
-* `TauCeti.rightCointegralsTensorEquivDual`: the canonical `R`-linear isomorphism
-  `rightCointegrals R H ⊗[R] H ≃ₗ[R] Module.Dual R H`, equivariant for right `H`-multiplication.
-* `TauCeti.instModuleProjectiveRightCointegrals`, `TauCeti.instModuleFiniteRightCointegrals`:
-  `rightCointegrals R H` is finitely generated and projective over `R`.
-* `TauCeti.exists_isRightCointegral_ne_zero`: existence of a nonzero right cointegral over any
-  nontrivial commutative semiring.
+* {forward}`TauCeti.RightHopfModule.dualRightModule`,
+  {forward}`TauCeti.RightHopfModule.isRightHopfModule_dual`: the right $`H`-Hopf module structure on
+  $`\operatorname{Module.Dual}(R, H)`.
+* {forward}`TauCeti.RightHopfModule.mem_fixedSubcomodule_dual_iff` and
+  {forward}`TauCeti.RightHopfModule.dualFixedEquivRightCointegrals`: coinvariants of
+  $`\operatorname{Module.Dual}(R, H)` are precisely the right cointegrals on $`H`.
+* {forward}`TauCeti.rightCointegralsTensorEquivDual`: the canonical $`R`-linear isomorphism
+  $`\operatorname{rightCointegrals}(R, H) \otimes_R H \simeq \operatorname{Module.Dual}(R, H)`,
+  equivariant for right $`H`-multiplication.
+* {forward}`TauCeti.instModuleProjectiveRightCointegrals`,
+  {forward}`TauCeti.instModuleFiniteRightCointegrals`: $`\operatorname{rightCointegrals}(R, H)` is
+  finitely generated and projective over $`R`.
+* {forward}`TauCeti.exists_isRightCointegral_ne_zero`: existence of a nonzero right cointegral over
+  any nontrivial commutative semiring.
 
 ## References
 
-* R. G. Larson and M. E. Sweedler, *An associative orthogonal bilinear form for Hopf algebras*,
+* R. G. Larson and M. E. Sweedler, _An associative orthogonal bilinear form for Hopf algebras_,
   Amer. J. Math. 91 (1969), 75–94, Proposition 1 and Theorem 1.
-* S. Montgomery, *Hopf Algebras and Their Actions on Rings*, CBMS Regional Conference Series in
+* S. Montgomery, _Hopf Algebras and Their Actions on Rings_, CBMS Regional Conference Series in
   Mathematics 82, 1993, Theorem 2.1.3.
 -/
 
@@ -69,11 +84,11 @@ section DualHopfModule
 
 variable (R : Type u) (H : Type v) [CommSemiring R] [Semiring H]
 
-/-- The right `H`-module structure on `Module.Dual R H` dual to left multiplication on `H`:
-`(op h • φ) y = φ (h * y)`.
+/-- The right {lean}`H`-module structure on {lean}`Module.Dual R H` dual to left multiplication on
+{lean}`H`: $`(op h \cdot \varphi)(y) = \varphi(h \cdot y)`.
 
-Like `Comodule.dual`, this is an explicit definition rather than a global instance so it does not
-compete with other `Hᵐᵒᵖ`-actions on linear-map spaces. -/
+Like {name}`Comodule.dual`, this is an explicit definition rather than a global instance so it does
+not compete with other $`H^{mop}`-actions on linear-map spaces. -/
 @[implicit_reducible]
 def dualRightModule [Algebra R H] : Module Hᵐᵒᵖ (Module.Dual R H) :=
   have : SMulCommClass H R H := SMulCommClass.symm R H H
@@ -86,7 +101,8 @@ variable [Algebra R H]
 attribute [local instance] dualRightModule
 
 variable {R H} in
-/-- Pointwise formula for the right `H`-action on `Module.Dual R H`: `(op h • φ) y = φ (h * y)`. -/
+/-- Pointwise formula for the right {lean}`H`-action on {lean}`Module.Dual R H`:
+$`(op h \cdot \varphi)(y) = \varphi(h \cdot y)`. -/
 @[simp]
 theorem dualRightModule_op_smul_apply (h : H) (φ : Module.Dual R H) (y : H) :
     (MulOpposite.op h • φ) y = φ (h * y) := by
@@ -94,14 +110,14 @@ theorem dualRightModule_op_smul_apply (h : H) (φ : Module.Dual R H) (y : H) :
   exact linearMapOpAction_apply_apply R H R (MulOpposite.op h) φ y
 
 variable {R H} in
-/-- The right `H`-action `op h • φ` on `Module.Dual R H` agrees with Mathlib's domain action
-`DomMulAct.mk h • φ`. -/
+/-- The right {lean}`H`-action $`op h \cdot \varphi` on {lean}`Module.Dual R H` agrees with
+Mathlib's domain action {lean}`DomMulAct.mk h • φ`. -/
 theorem dualRightModule_op_smul_eq_domMulAct (h : H) (φ : Module.Dual R H) :
     MulOpposite.op h • φ = DomMulAct.mk h • φ :=
   LinearMap.ext fun y => by
     rw [dualRightModule_op_smul_apply, DomMulAct.mk_smul_linearMap_apply, smul_eq_mul]
 
-/-- Scalar compatibility of `dualRightModule` with `R`. -/
+/-- Scalar compatibility of {name}`dualRightModule` with {lean}`R`. -/
 instance dualRightIsScalarTower : IsScalarTower R Hᵐᵒᵖ (Module.Dual R H) :=
   IsScalarTower.of_algebraMap_smul fun r φ => LinearMap.ext fun y => by
     rw [MulOpposite.algebraMap_apply, dualRightModule_op_smul_apply, ← Algebra.smul_def,
@@ -133,8 +149,9 @@ private theorem dualTensorHom_rTensor_opSMulTensor_tensorCombine
     | tmul h₁ h₂ =>
       simp [dualTensorHom_apply]
 
-/-- Universal cancellation for matrix coefficients of the regular right `H`-comodule:
-`∑ S(matrixCoefficient φ x₁) * x₂ = ∑ φ(x₁) • (S(x₂₁) * x₂₂) = φ(x) • 1`. -/
+/-- Universal cancellation for matrix coefficients of the regular right {lean}`H`-comodule:
+$`\sum S(\operatorname{matrixCoefficient}(\varphi, x_1)) \, x_2 = \sum \varphi(x_1) \cdot (S(x_{21}) \, x_{22}) = \varphi(x) \cdot 1`.
+-/
 private theorem mul_rTensor_antipode_comp_matrixCoefficientLinear_comul
     (φ : Module.Dual R H) (x : H) :
     LinearMap.mul' R H
@@ -171,8 +188,8 @@ private theorem mul_rTensor_antipode_comp_matrixCoefficientLinear_comul
 
 variable [Module.Finite R H] [Module.Projective R H]
 
-/-- The linear dual `Module.Dual R H` of a finite projective Hopf algebra `H` is a right
-`H`-Hopf module for `dualRightModule` and `Comodule.dual R H H`. -/
+/-- The linear dual {lean}`Module.Dual R H` of a finite projective Hopf algebra {lean}`H` is a right
+{lean}`H`-Hopf module for {name}`dualRightModule` and {lean}`Comodule.dual R H H`. -/
 theorem isRightHopfModule_dual : IsRightHopfModule R H (Module.Dual R H) where
   coact_op_smul h φ := by
     apply (dualTensorHom_bijective (R := R) (M := H) (N := H)).1
@@ -224,8 +241,9 @@ theorem isRightHopfModule_dual : IsRightHopfModule R H (Module.Dual R H) where
       simp
 
 variable {R H} in
-/-- Coinvariants of the dual right `H`-comodule `Module.Dual R H` are precisely right cointegrals on
-`H`. Neither subtraction on `R` nor bijectivity of the antipode is needed. -/
+/-- Coinvariants of the dual right {lean}`H`-comodule {lean}`Module.Dual R H` are precisely right
+cointegrals on {lean}`H`. Neither subtraction on {lean}`R` nor bijectivity of the antipode is
+needed. -/
 theorem mem_fixedSubcomodule_dual_iff (φ : Module.Dual R H) :
     φ ∈ Comodule.fixedSubcomodule R H (Module.Dual R H) ↔ IsRightCointegral φ := by
   rw [Comodule.mem_fixedSubcomodule, Comodule.dual_coact, isRightCointegral_def,
@@ -251,8 +269,8 @@ theorem mem_fixedSubcomodule_dual_iff (φ : Module.Dual R H) :
     rw [Comodule.matrixCoefficient_def, Comodule.instSelf_coact, ← LinearMap.rTensor_def, hφ y,
       map_smul, _root_.HopfAlgebra.antipode_one]
 
-/-- The fixed subcomodule of `Module.Dual R H` is `R`-linearly equivalent to `rightCointegrals R H`
-via the identity on underlying functionals. -/
+/-- The fixed subcomodule of {lean}`Module.Dual R H` is {lean}`R`-linearly equivalent to
+{lean}`rightCointegrals R H` via the identity on underlying functionals. -/
 def dualFixedEquivRightCointegrals :
     Comodule.fixedSubcomodule R H (Module.Dual R H) ≃ₗ[R] rightCointegrals R H :=
   LinearEquiv.ofEq (Comodule.fixedSubcomodule R H (Module.Dual R H)).toSubmodule
@@ -260,7 +278,7 @@ def dualFixedEquivRightCointegrals :
     (Submodule.ext fun φ => (mem_fixedSubcomodule_dual_iff φ).trans (mem_rightCointegrals φ).symm)
 
 variable {R H} in
-/-- `dualFixedEquivRightCointegrals` preserves the underlying linear functional. -/
+/-- {name}`dualFixedEquivRightCointegrals` preserves the underlying linear functional. -/
 @[simp]
 theorem coe_dualFixedEquivRightCointegrals
     (φ : Comodule.fixedSubcomodule R H (Module.Dual R H)) :
@@ -268,7 +286,7 @@ theorem coe_dualFixedEquivRightCointegrals
   LinearEquiv.coe_ofEq_apply _ φ
 
 variable {R H} in
-/-- `(dualFixedEquivRightCointegrals R H).symm` preserves the underlying linear functional. -/
+/-- {lean}`(dualFixedEquivRightCointegrals R H).symm` preserves the underlying linear functional. -/
 @[simp]
 theorem coe_dualFixedEquivRightCointegrals_symm (φ : rightCointegrals R H) :
     ((dualFixedEquivRightCointegrals R H).symm φ : Module.Dual R H) = φ :=
@@ -286,9 +304,11 @@ section CointegralDecomposition
 variable (R : Type u) (H : Type v) [CommSemiring R] [Semiring H] [_root_.HopfAlgebra R H]
   [Module.Finite R H] [Module.Projective R H]
 
-/-- **Larson–Sweedler Cointegral Decomposition**: for any finite projective Hopf algebra `H` over a
-commutative semiring `R`, the right-action map `φ ⊗ h ↦ DomMulAct.mk h • φ` (`x ↦ φ (h * x)`) is an
-`R`-linear equivalence `rightCointegrals R H ⊗[R] H ≃ₗ[R] Module.Dual R H`. -/
+/-- *Larson–Sweedler Cointegral Decomposition*: for any finite projective Hopf algebra {lean}`H`
+over a commutative semiring {lean}`R`, the right-action map
+$`\varphi \otimes h \mapsto \operatorname{DomMulAct.mk}(h) \bullet \varphi`
+($`x \mapsto \varphi(h \cdot x)`) is an {lean}`R`-linear equivalence
+{lean}`rightCointegrals R H ⊗[R] H ≃ₗ[R] Module.Dual R H`. -/
 def rightCointegralsTensorEquivDual :
     rightCointegrals R H ⊗[R] H ≃ₗ[R] Module.Dual R H :=
   letI := Comodule.dual R H H
@@ -300,8 +320,8 @@ def rightCointegralsTensorEquivDual :
 
 variable {R H}
 
-/-- On pure tensors, `rightCointegralsTensorEquivDual` translates the cointegral by
-`DomMulAct.mk h`. -/
+/-- On pure tensors, {name}`rightCointegralsTensorEquivDual` translates the cointegral by
+{lean}`DomMulAct.mk h`. -/
 @[simp]
 theorem rightCointegralsTensorEquivDual_tmul (φ : rightCointegrals R H) (h : H) :
     rightCointegralsTensorEquivDual R H (φ ⊗ₜ[R] h) = DomMulAct.mk h • (φ : Module.Dual R H) := by
@@ -310,14 +330,14 @@ theorem rightCointegralsTensorEquivDual_tmul (φ : rightCointegrals R H) (h : H)
   have := RightHopfModule.isRightHopfModule_dual R H
   simp [rightCointegralsTensorEquivDual, RightHopfModule.dualRightModule_op_smul_eq_domMulAct]
 
-/-- Pointwise evaluation of `rightCointegralsTensorEquivDual` on a pure tensor:
-`rightCointegralsTensorEquivDual (φ ⊗ h) x = φ (h * x)`. -/
+/-- Pointwise evaluation of {name}`rightCointegralsTensorEquivDual` on a pure tensor:
+{lean}`rightCointegralsTensorEquivDual R H (φ ⊗ₜ[R] h) x = (φ : Module.Dual R H) (h * x)`. -/
 theorem rightCointegralsTensorEquivDual_tmul_apply (φ : rightCointegrals R H) (h x : H) :
     rightCointegralsTensorEquivDual R H (φ ⊗ₜ[R] h) x = (φ : Module.Dual R H) (h * x) := by
   rw [rightCointegralsTensorEquivDual_tmul, DomMulAct.mk_smul_linearMap_apply, smul_eq_mul]
 
-/-- `rightCointegralsTensorEquivDual` is equivariant for right multiplication on the `H` factor and
-`DomMulAct` on `Module.Dual R H`. -/
+/-- {name}`rightCointegralsTensorEquivDual` is equivariant for right multiplication on the {lean}`H`
+factor and {name}`DomMulAct` on {lean}`Module.Dual R H`. -/
 theorem rightCointegralsTensorEquivDual_tmul_mul (φ : rightCointegrals R H) (x h : H) :
     rightCointegralsTensorEquivDual R H (φ ⊗ₜ[R] (x * h)) =
       DomMulAct.mk h • rightCointegralsTensorEquivDual R H (φ ⊗ₜ[R] x) := by
@@ -325,8 +345,8 @@ theorem rightCointegralsTensorEquivDual_tmul_mul (φ : rightCointegrals R H) (x 
   rw [rightCointegralsTensorEquivDual_tmul_apply, DomMulAct.mk_smul_linearMap_apply,
     rightCointegralsTensorEquivDual_tmul_apply, smul_eq_mul, mul_assoc]
 
-/-- The right-cointegral submodule of a finite projective `R`-Hopf algebra is projective over
-`R`. -/
+/-- The right-cointegral submodule of a finite projective {lean}`R`-Hopf algebra is projective over
+{lean}`R`. -/
 instance instModuleProjectiveRightCointegrals : Module.Projective R (rightCointegrals R H) :=
   letI := Comodule.dual R H H
   letI := RightHopfModule.dualRightModule R H
@@ -334,8 +354,8 @@ instance instModuleProjectiveRightCointegrals : Module.Projective R (rightCointe
   haveI := RightHopfModule.projective_fixedSubcomodule R H (Module.Dual R H)
   Module.Projective.of_equiv (RightHopfModule.dualFixedEquivRightCointegrals R H)
 
-/-- The right-cointegral submodule of a finite projective `R`-Hopf algebra is finitely generated
-over `R`. -/
+/-- The right-cointegral submodule of a finite projective {lean}`R`-Hopf algebra is finitely
+generated over {lean}`R`. -/
 instance instModuleFiniteRightCointegrals : Module.Finite R (rightCointegrals R H) :=
   letI := Comodule.dual R H H
   letI := RightHopfModule.dualRightModule R H

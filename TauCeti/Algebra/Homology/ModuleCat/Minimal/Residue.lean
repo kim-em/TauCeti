@@ -17,60 +17,65 @@ import TauCeti.Algebra.Category.ModuleCat.ExtendScalars.Quotient
 import TauCeti.Algebra.Homology.HomotopyCategory.MappingCone
 import TauCeti.Algebra.Homology.ModuleCat.Finrank
 import TauCeti.Algebra.Homology.ModuleCat.Minimal.Retract
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimal complexes and their reduction to the residue field
 
-Let `(R, 𝔪, k)` be a local ring. A complex `K` of `R`-modules is minimal when every differential
-lands in `𝔪` times its target (`HomologicalComplex.IsMinimal`). This file shows that minimality is
-detected after reducing to the residue field, and that the ranks of a minimal complex of free
-modules are read off from the homology of its reduction:
+Let $`(R, \mathfrak{m}, k)` be a local ring. A complex $`K` of $`R`-modules is minimal when every
+differential lands in $`\mathfrak{m}` times its target ({name}`HomologicalComplex.IsMinimal`). This
+file shows that minimality is detected after reducing to the residue field, and that the ranks of a
+minimal complex of free modules are read off from the homology of its reduction:
 
-* `K` is minimal exactly when the complex `k ⊗_R K` has zero differentials
-  (`HomologicalComplex.isMinimal_iff_extendScalars_residueField_d_eq_zero`);
-* if `K` is minimal and `Kⁱ` is free, then `dim_k Hⁱ(k ⊗_R K) = rank_R Kⁱ`
-  (`HomologicalComplex.IsMinimal.finrank_homology_extendScalars_residueField`);
-* consequently, if a minimal complex `N` of free modules is homotopy equivalent to a complex `C`,
-  then `rank_R Nⁱ = dim_k Hⁱ(k ⊗_R C)`
-  (`HomologicalComplex.IsMinimal.finrank_X_eq_finrank_homology_extendScalars_residueField`).
+* $`K` is minimal exactly when the complex $`k \otimes_R K` has zero differentials
+  ({forward}`HomologicalComplex.isMinimal_iff_extendScalars_residueField_d_eq_zero`);
+* if $`K` is minimal and $`K^i` is free, then
+  $`\dim_k H^i(k \otimes_R K) = \operatorname{rank}_R K^i`
+  ({forward}`HomologicalComplex.IsMinimal.finrank_homology_extendScalars_residueField`);
+* consequently, if a minimal complex $`N` of free modules is homotopy equivalent to a complex $`C`,
+  then $`\operatorname{rank}_R N^i = \dim_k H^i(k \otimes_R C)`
+  ({forward}`HomologicalComplex.IsMinimal.finrank_X_eq_finrank_homology_extendScalars_residueField`).
 
-When `C` is a K-flat cochain complex, for instance a bounded-above complex of projective
-modules, the complex `k ⊗_R C` computes the derived tensor product `C ⊗ᴸ_R k`, so the ranks of
-a minimal model are the dimensions `dim_k Hⁱ(C ⊗ᴸ_R k)`
-(`HomologicalComplex.IsMinimal.finrank_X_eq_finrank_homology_derivedExtendScalars`). In
+When $`C` is a K-flat cochain complex, for instance a bounded-above complex of projective modules,
+the complex $`k \otimes_R C` computes the derived tensor product $`C \otimes^{\mathbf{L}}_R k`, so
+the ranks of a minimal model are the dimensions $`\dim_k H^i(C \otimes^{\mathbf{L}}_R k)`
+({forward}`HomologicalComplex.IsMinimal.finrank_X_eq_finrank_homology_derivedExtendScalars`). In
 particular these ranks do not depend on the minimal model, and together with
-`CochainComplex.exists_isMinimal_homotopyEquiv` they compute the ranks of the minimal deformation
-retract of a bounded complex of finite projective modules.
+{name}`CochainComplex.exists_isMinimal_homotopyEquiv` they compute the ranks of the minimal
+deformation retract of a bounded complex of finite projective modules.
 
-Over a field, the identity map of `k` placed in two adjacent degrees is a nonzero complex whose
+Over a field, the identity map of $`k` placed in two adjacent degrees is a nonzero complex whose
 reduction is acyclic. For complexes of finite projective modules with finitely many nonzero terms,
-acyclicity of the reduction to `k` characterizes contractibility: the minimal deformation retract
+acyclicity of the reduction to $`k` characterizes contractibility: the minimal deformation retract
 then has rank zero in every degree, so it vanishes
-(`HomologicalComplex.nonempty_homotopy_id_zero_iff_acyclic_extendScalars_residueField`). The
-finiteness hypotheses are needed: the fraction field of a discrete valuation ring, placed in one
+({forward}`HomologicalComplex.nonempty_homotopy_id_zero_iff_acyclic_extendScalars_residueField`).
+The finiteness hypotheses are needed: the fraction field of a discrete valuation ring, placed in one
 degree, has zero reduction but is not contractible. Applied to mapping cones, this shows that a
 morphism of bounded complexes of finite projective modules which becomes a quasi-isomorphism after
-reduction to `k` is a homotopy equivalence
-(`CochainComplex.exists_homotopyEquiv_hom_eq_of_quasiIso_extendScalars_residueField`).
+reduction to $`k` is a homotopy equivalence
+({forward}`CochainComplex.exists_homotopyEquiv_hom_eq_of_quasiIso_extendScalars_residueField`).
 
 ## Main results
 
-* `HomologicalComplex.isMinimal_iff_extendScalars_residueField_d_eq_zero`: minimality is the
-  vanishing of the residual differentials.
-* `HomologicalComplex.IsMinimal.finrank_X_eq_finrank_homology_extendScalars_residueField`: the
-  ranks of a minimal free model are the dimensions of the residual homology.
-* `HomologicalComplex.IsMinimal.finrank_X_eq_finrank_homology_derivedExtendScalars`: the same with
-  the derived tensor product `C ⊗ᴸ_R k`, for a K-flat cochain complex `C`.
-* `HomologicalComplex.nonempty_homotopy_id_zero_iff_acyclic_extendScalars_residueField`: a complex
-  of finite projective modules with finitely many nonzero terms is contractible exactly when its
-  reduction to the residue field is acyclic.
-* `CochainComplex.exists_homotopyEquiv_hom_eq_of_quasiIso_extendScalars_residueField`: a morphism
-  of such cochain complexes whose reduction to the residue field is a quasi-isomorphism is a
-  homotopy equivalence.
+* {forward}`HomologicalComplex.isMinimal_iff_extendScalars_residueField_d_eq_zero`: minimality is
+  the vanishing of the residual differentials.
+* {forward}`HomologicalComplex.IsMinimal.finrank_X_eq_finrank_homology_extendScalars_residueField`:
+  the ranks of a minimal free model are the dimensions of the residual homology.
+* {forward}`HomologicalComplex.IsMinimal.finrank_X_eq_finrank_homology_derivedExtendScalars`: the
+  same with the derived tensor product $`C \otimes^{\mathbf{L}}_R k`, for a K-flat cochain complex
+  $`C`.
+* {forward}`HomologicalComplex.nonempty_homotopy_id_zero_iff_acyclic_extendScalars_residueField`: a
+  complex of finite projective modules with finitely many nonzero terms is contractible exactly when
+  its reduction to the residue field is acyclic.
+* {forward}`CochainComplex.exists_homotopyEquiv_hom_eq_of_quasiIso_extendScalars_residueField`: a
+  morphism of such cochain complexes whose reduction to the residue field is a quasi-isomorphism is
+  a homotopy equivalence.
 
 ## References
 
-* D. Eisenbud, *Commutative Algebra with a View Toward Algebraic Geometry*, Section 20.
+* D. Eisenbud, _Commutative Algebra with a View Toward Algebraic Geometry_, Section 20.
 * The Stacks Project, Lemma 15.77.6 (0BCC), for finite free complexes whose reduction to the
   residue field controls the complex.
 -/
@@ -89,8 +94,8 @@ section Minimal
 
 variable {K : HomologicalComplex (ModuleCat.{v} R) c}
 
-/-- A complex over a local ring is minimal exactly when its reduction `k ⊗_R K` to the residue
-field `k` has zero differentials. -/
+/-- A complex over a local ring is minimal exactly when its reduction $`k \otimes_R K` to the
+residue field $`k` has zero differentials. -/
 theorem isMinimal_iff_extendScalars_residueField_d_eq_zero :
     K.IsMinimal ↔ ∀ i j,
       (((ModuleCat.extendScalars.{u, u, v} (algebraMap R (ResidueField R))).mapHomologicalComplex
@@ -107,8 +112,9 @@ theorem IsMinimal.extendScalars_residueField_d_eq_zero (hK : K.IsMinimal) (i j :
       c).obj K).d i j = 0 :=
   isMinimal_iff_extendScalars_residueField_d_eq_zero.1 hK i j
 
-/-- If `K` is a minimal complex over a local ring `R` with residue field `k` and `Kⁱ` is free,
-then the homology of `k ⊗_R K` in degree `i` has dimension the rank of `Kⁱ`. -/
+/-- If {lean}`K` is a minimal complex over a local ring {lean}`R` with residue field $`k` and $`K^i`
+is free, then the homology of $`k \otimes_R K` in degree {lean}`i` has dimension the rank of $`K^i`.
+-/
 theorem IsMinimal.finrank_homology_extendScalars_residueField (hK : K.IsMinimal) (i : ι)
     [Module.Free R (K.X i)] :
     finrank (ResidueField R)
@@ -119,9 +125,9 @@ theorem IsMinimal.finrank_homology_extendScalars_residueField (hK : K.IsMinimal)
     (ModuleCat.extendScalarsAlgebraMapIso (K.X i)).toLinearEquiv.finrank_eq,
     Module.finrank_baseChange]
 
-/-- **Minimal ranks are residual homology dimensions.** If a minimal complex `N` of free modules
-over a local ring `R` with residue field `k` is homotopy equivalent to a complex `C`, then the rank
-of `Nⁱ` is the dimension of the homology of `k ⊗_R C` in degree `i`. -/
+/-- *Minimal ranks are residual homology dimensions.* If a minimal complex {lean}`N` of free modules
+over a local ring {lean}`R` with residue field $`k` is homotopy equivalent to a complex {lean}`C`,
+then the rank of $`N^i` is the dimension of the homology of $`k \otimes_R C` in degree {lean}`i`. -/
 theorem IsMinimal.finrank_X_eq_finrank_homology_extendScalars_residueField
     {N C : HomologicalComplex (ModuleCat.{v} R) c} (hN : N.IsMinimal) (e : HomotopyEquiv N C)
     (i : ι) [Module.Free R (N.X i)] :
@@ -133,10 +139,10 @@ theorem IsMinimal.finrank_X_eq_finrank_homology_extendScalars_residueField
 
 end Minimal
 
-/-- **Residual acyclicity gives a contraction.** Let `C` be a complex of finite projective modules
-over a local ring `R` with residue field `k`, with finitely many nonzero terms and indexed by a
-shape without loops. Then the identity of `C` is null-homotopic exactly when the complex
-`k ⊗_R C` is acyclic. -/
+/-- *Residual acyclicity gives a contraction.* Let {lean}`C` be a complex of finite projective
+modules over a local ring {lean}`R` with residue field $`k`, with finitely many nonzero terms and
+indexed by a shape without loops. Then the identity of {lean}`C` is null-homotopic exactly when the
+complex $`k \otimes_R C` is acyclic. -/
 theorem nonempty_homotopy_id_zero_iff_acyclic_extendScalars_residueField
     (hc : ∀ k, ¬ c.Rel k k) (C : HomologicalComplex (ModuleCat.{v} R) c)
     [∀ k, Module.Projective R (C.X k)] [∀ k, Module.Finite R (C.X k)]
@@ -173,10 +179,10 @@ section Derived
 variable [HasDerivedCategory.{w} (ModuleCat.{u} R)]
   [HasDerivedCategory.{w'} (ModuleCat.{u} (ResidueField R))]
 
-/-- **Minimal ranks are derived residual dimensions.** Let `C` be a K-flat cochain complex over a
-local ring `R` with residue field `k`, for instance a bounded-above complex of projective modules.
-If a minimal complex `N` of free modules is homotopy equivalent to `C`, then the rank of `Nⁱ` is
-the dimension of `Hⁱ(C ⊗ᴸ_R k)`. -/
+/-- *Minimal ranks are derived residual dimensions.* Let {lean}`C` be a K-flat cochain complex over
+a local ring {lean}`R` with residue field $`k`, for instance a bounded-above complex of projective
+modules. If a minimal complex {lean}`N` of free modules is homotopy equivalent to {lean}`C`, then
+the rank of $`N^i` is the dimension of $`H^i(C \otimes^{\mathbf{L}}_R k)`. -/
 theorem IsMinimal.finrank_X_eq_finrank_homology_derivedExtendScalars
     {N C : CochainComplex (ModuleCat.{u} R) ℤ} [C.IsKFlat] (hN : N.IsMinimal)
     (e : HomotopyEquiv N C) (i : ℤ) [Module.Free R (N.X i)] :
@@ -200,10 +206,10 @@ open HomologicalComplex
 
 variable {R : Type u} [CommRing R] [IsLocalRing R]
 
-/-- **Residual quasi-isomorphisms are homotopy equivalences.** Let `f : C ⟶ D` be a morphism of
-cochain complexes of finite projective modules over a local ring `R` with residue field `k`, each
-with finitely many nonzero terms. If `k ⊗_R f` is a quasi-isomorphism, then `f` is a homotopy
-equivalence. -/
+/-- *Residual quasi-isomorphisms are homotopy equivalences.* Let $`f : C \longrightarrow D` be a
+morphism of cochain complexes of finite projective modules over a local ring {lean}`R` with residue
+field $`k`, each with finitely many nonzero terms. If $`k \otimes_R f` is a quasi-isomorphism, then
+{lean}`f` is a homotopy equivalence. -/
 theorem exists_homotopyEquiv_hom_eq_of_quasiIso_extendScalars_residueField
     {C D : CochainComplex (ModuleCat.{v} R) ℤ} (f : C ⟶ D)
     [∀ k, Module.Projective R (C.X k)] [∀ k, Module.Finite R (C.X k)]

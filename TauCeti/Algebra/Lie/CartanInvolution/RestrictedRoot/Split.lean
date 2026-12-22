@@ -7,38 +7,47 @@ module
 
 public import TauCeti.Algebra.Lie.CartanInvolution.RestrictedRoot.WeightSpace
 public import Mathlib.Algebra.Lie.Weights.Cartan
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# When a maximal abelian subspace of `𝔭` is a Cartan subalgebra
+# When a maximal abelian subspace of $`\mathfrak{p}` is a Cartan subalgebra
 
-Let `θ` be a Cartan involution of a real Lie algebra `L` over an ordered field, with fixed
-subalgebra `𝔨` and `-1`-eigenspace `𝔭`, and let `𝔞` be a maximal abelian subspace of `𝔭`
-(`LieEquiv.IsMaximalAbelianInP`), with centralizer `𝔤_0 = 𝔪 ⊕ 𝔞`, where `𝔪 = 𝔤_0 ∩ 𝔨`. This file
-proves that `𝔞` is a Cartan subalgebra of `L` (Mathlib's `LieSubalgebra.IsCartanSubalgebra`)
-exactly when `𝔤_0 = 𝔞`, exactly when `𝔪 = 0`. The first equivalence holds for every Lie
-subalgebra `𝔞` contained in `𝔭`.
+Let $`\theta` be a Cartan involution of a real Lie algebra $`L` over an ordered field, with fixed
+subalgebra $`\mathfrak{k}` and $`-1`-eigenspace $`\mathfrak{p}`, and let $`\mathfrak{a}` be a
+maximal abelian subspace of $`\mathfrak{p}` ({name}`LieEquiv.IsMaximalAbelianInP`), with centralizer
+$`\mathfrak{g}_0 = \mathfrak{m} \oplus \mathfrak{a}`, where
+$`\mathfrak{m} = \mathfrak{g}_0 \cap \mathfrak{k}`. This file proves that $`\mathfrak{a}` is a
+Cartan subalgebra of $`L` (Mathlib's {name}`LieSubalgebra.IsCartanSubalgebra`) exactly when
+$`\mathfrak{g}_0 = \mathfrak{a}`, exactly when $`\mathfrak{m} = 0`. The first equivalence holds for
+every Lie subalgebra $`\mathfrak{a}` contained in $`\mathfrak{p}`.
 
-The proof identifies `𝔤_0` with the zero root space of `𝔞` acting on `L`: the operators `ad H`,
-`H ∈ 𝔞`, are self-adjoint for `B_θ`, so generalized weight spaces are weight spaces
-(`LieEquiv.IsCartanInvolution.toSubmodule_genWeightSpace_eq_restrictedRootSpace`), and a nilpotent
-subalgebra is a Cartan subalgebra exactly when it is its own zero root space
-(`LieAlgebra.zeroRootSubalgebra_eq_iff_is_cartan`). Then `𝔤_0 = 𝔞` is equivalent to `𝔪 = 0`
-(`LieEquiv.IsMaximalAbelianInP.restrictedRootSpace_zero_eq_iff`), because `𝔤_0 = 𝔪 + 𝔞` and
-`𝔞 ∩ 𝔨 ⊆ 𝔭 ∩ 𝔨 = 0`.
+The proof identifies $`\mathfrak{g}_0` with the zero root space of $`\mathfrak{a}` acting on $`L`:
+the operators $`\operatorname{ad}(H)`, $`H \in \mathfrak{a}`, are self-adjoint for $`B_{\theta}`, so
+generalized weight spaces are weight spaces
+({name}`LieEquiv.IsCartanInvolution.toSubmodule_genWeightSpace_eq_restrictedRootSpace`), and a
+nilpotent subalgebra is a Cartan subalgebra exactly when it is its own zero root space
+({name}`LieAlgebra.zeroRootSubalgebra_eq_iff_is_cartan`). Then $`\mathfrak{g}_0 = \mathfrak{a}` is
+equivalent to $`\mathfrak{m} = 0`
+({name}`LieEquiv.IsMaximalAbelianInP.restrictedRootSpace_zero_eq_iff`), because
+$`\mathfrak{g}_0 = \mathfrak{m} + \mathfrak{a}` and
+$`\mathfrak{a} \cap \mathfrak{k} \subseteq \mathfrak{p} \cap \mathfrak{k} = 0`.
 
 This is the characterization of split real forms, apart from the comparison of real and complex
 ranks.
 
 ## Main results
 
-* `LieEquiv.IsCartanInvolution.isCartanSubalgebra_iff_restrictedRootSpace_zero_eq`: a Lie
-  subalgebra `𝔞` of `𝔭` is a Cartan subalgebra exactly when `𝔤_0 = 𝔞`.
-* `LieEquiv.IsMaximalAbelianInP.isCartanSubalgebra_iff`: `𝔞` is a Cartan subalgebra exactly when
-  `𝔪 = 0`.
+* {forward}`LieEquiv.IsCartanInvolution.isCartanSubalgebra_iff_restrictedRootSpace_zero_eq`: a Lie
+  subalgebra $`\mathfrak{a}` of $`\mathfrak{p}` is a Cartan subalgebra exactly when
+  $`\mathfrak{g}_0 = \mathfrak{a}`.
+* {forward}`LieEquiv.IsMaximalAbelianInP.isCartanSubalgebra_iff`: $`\mathfrak{a}` is a Cartan
+  subalgebra exactly when $`\mathfrak{m} = 0`.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Chapter VI, §§5–6.
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, 2nd ed., Chapter VI, §§5–6.
 -/
 
 public section
@@ -50,8 +59,8 @@ variable {K L : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [LieRin
 
 namespace LieEquiv.IsCartanInvolution
 
-/-- **A Lie subalgebra `𝔥` of `𝔭` is a Cartan subalgebra exactly when it is its own centralizer
-`𝔤_0`**, the zero restricted root space of `𝔥`. -/
+/-- *A Lie subalgebra {lean}`𝔥` of $`\mathfrak{p}` is a Cartan subalgebra exactly when it is its own
+centralizer $`\mathfrak{g}_0`*, the zero restricted root space of {lean}`𝔥`. -/
 theorem isCartanSubalgebra_iff_restrictedRootSpace_zero_eq (hθ : θ.IsCartanInvolution)
     {𝔥 : LieSubalgebra K L} (h𝔥 : 𝔥.toSubmodule ≤ θ.cartanP) :
     𝔥.IsCartanSubalgebra ↔ 𝔥.toSubmodule.restrictedRootSpace 0 = 𝔥.toSubmodule := by
@@ -66,8 +75,9 @@ end LieEquiv.IsCartanInvolution
 
 namespace LieEquiv.IsMaximalAbelianInP
 
-/-- **A maximal abelian subspace `𝔞` of `𝔭` is a Cartan subalgebra exactly when `𝔪 = 0`**, where
-`𝔪 = 𝔤_0 ∩ 𝔨` is the centralizer of `𝔞` in `𝔨`. -/
+/-- *A maximal abelian subspace $`\mathfrak{a}` of $`\mathfrak{p}` is a Cartan subalgebra exactly
+when $`\mathfrak{m} = 0`*, where $`\mathfrak{m} = \mathfrak{g}_0 \cap \mathfrak{k}` is the
+centralizer of $`\mathfrak{a}` in $`\mathfrak{k}`. -/
 theorem isCartanSubalgebra_iff (hθ : θ.IsCartanInvolution) {𝔥 : LieSubalgebra K L}
     (h𝔥 : θ.IsMaximalAbelianInP 𝔥.toSubmodule) :
     𝔥.IsCartanSubalgebra ↔

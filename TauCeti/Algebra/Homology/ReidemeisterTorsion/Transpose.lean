@@ -17,57 +17,63 @@ import TauCeti.LinearAlgebra.Matrix.Dual.Basic
 import TauCeti.LinearAlgebra.Matrix.Rank
 import TauCeti.LinearAlgebra.Matrix.Triangular
 import TauCeti.LinearAlgebra.Span.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The torsion of the transpose of a based two-periodic complex
 
-Let `C` and `D` be two-periodic complexes of vector spaces over a field `F`, with ordered bases
-`c i` and `e i` of the same lengths `n i`, such that the matrix of each differential of `D` is
-the transpose of the matrix of the other differential of `C`:
+Let $`C` and $`D` be two-periodic complexes of vector spaces over a field $`F`, with ordered bases
+$`c_i` and $`e_i` of the same lengths $`n_i`, such that the matrix of each differential of $`D` is
+the transpose of the matrix of the other differential of $`C`:
 
-`[D.d 0 1]_e = ([C.d 1 0]_c)ᵀ`,  `[D.d 1 0]_e = ([C.d 0 1]_c)ᵀ`.
+$`[d^D_{0,1}]_e = ([d^C_{1,0}]_c)^{\top}`,  $`[d^D_{1,0}]_e = ([d^C_{0,1}]_c)^{\top}`.
 
-This is how the based dual complex looks in coordinates: if `D` is the dual of `C`, with the
-dual bases `e i` of the `c i` and each differential of `D` the transpose of the differential of
-`C` in the opposite direction, then the matrices satisfy these equations. In a two-periodic
+This is how the based dual complex looks in coordinates: if $`D` is the dual of $`C`, with the
+dual bases $`e_i` of the $`c_i` and each differential of $`D` the transpose of the differential of
+$`C` in the opposite direction, then the matrices satisfy these equations. In a two-periodic
 complex the transposes run again from even to odd and from odd to even degree, so the dual is
 again a two-periodic complex, with no parity shift.
 
-The homology of `D` is dual to that of `C`: a cycle of `D` and a cycle of `C` pair by the dot
-product of their coordinates in `e i` and `c i`, and a boundary pairs to `0` with every cycle.
-Choose bases `h i` of the homology of `C` and `h' i` of the homology of `D` represented by cycles
-`z i` and `z' i` whose coordinates pair to the identity matrix. Then the torsion with based homology
-(`HomologicalComplex.parityTorsionWithHomology`) of the dual complex is the inverse of that of `C`,
-up to a sign
-(`HomologicalComplex.parityTorsionWithHomology_eq_of_toMatrix_eq_transpose`):
+The homology of $`D` is dual to that of $`C`: a cycle of $`D` and a cycle of $`C` pair by the dot
+product of their coordinates in $`e_i` and $`c_i`, and a boundary pairs to $`0` with every cycle.
+Choose bases $`h_i` of the homology of $`C` and $`h'_i` of the homology of $`D` represented by
+cycles $`z_i` and $`z'_i` whose coordinates pair to the identity matrix. Then the torsion with based
+homology ({name}`HomologicalComplex.parityTorsionWithHomology`) of the dual complex is the inverse
+of that of $`C`, up to a sign
+({forward}`HomologicalComplex.parityTorsionWithHomology_eq_of_toMatrix_eq_transpose`):
 
-`τ(D, e, h') = (-1) ^ ((r₀ + r₁) (m₀ + m₁)) · τ(C, c, h)⁻¹`,
+$`\tau(D, e, h') = (-1)^{(r_0 + r_1) (m_0 + m_1)} \cdot \tau(C, c, h)^{-1}`,
 
-where `r₀` and `r₁` are the ranks of the two differentials of `C` and `m₀`, `m₁` the dimensions of
-its homology. Choose bases `b₀`, `b₁` of the boundaries of `C`, lifts `s₀`, `s₁` and cycles `z₀`,
-`z₁` representing the homology bases, so that `u₀ = (b₀, z₀, s₀)` and `u₁ = (b₁, z₁, s₁)` are bases
-of `C₀` and `C₁` in which the differentials send `s₀ ↦ b₁` and `s₁ ↦ b₀` and kill the rest. In the
-dual bases `(β₀, ζ₀, σ₀)` and `(β₁, ζ₁, σ₁)` of `D₀` and `D₁` the transposed differentials send
-`β₁ ↦ σ₀` and `β₀ ↦ σ₁` and kill the rest. So the `σ` span the boundaries of `D`, the `β` are
-lifts, and the brackets of `D` are the determinants of `(σⱼ, z'ⱼ, βⱼ)`. The values of these
-families on `(sⱼ, zⱼ, bⱼ)` form a lower unitriangular matrix, since `z'ⱼ` kills the boundaries `bⱼ`
-and pairs with `zⱼ` to the identity, so each bracket of `D` is the inverse of the determinant of
-`(sⱼ, zⱼ, bⱼ)`. Reversing the three blocks costs `(-1) ^ (r₁ m₀ + r₁ r₀ + m₀ r₀)` in even degree and
-`(-1) ^ (r₀ m₁ + r₀ r₁ + m₁ r₁)` in odd degree, and the quotient of the two signs is the sign of
-the formula. For the complex with `C₀ = F` and `C₁ = 0`, `τ(C, c, h) = [z₀ / c₀]⁻¹`, the dual
-homology basis is represented by `[z₀ / c₀]⁻¹`, and `τ(D, e, h') = [z₀ / c₀] = τ(C, c, h)⁻¹`.
+where $`r_0` and $`r_1` are the ranks of the two differentials of $`C` and $`m_0`, $`m_1` the
+dimensions of its homology. Choose bases $`b_0`, $`b_1` of the boundaries of $`C`, lifts $`s_0`,
+$`s_1` and cycles $`z_0`, $`z_1` representing the homology bases, so that $`u_0 = (b_0, z_0, s_0)`
+and $`u_1 = (b_1, z_1, s_1)` are bases of $`C_0` and $`C_1` in which the differentials send
+$`s_0 \mapsto b_1` and $`s_1 \mapsto b_0` and kill the rest. In the dual bases
+$`(\beta_0, \zeta_0, \sigma_0)` and $`(\beta_1, \zeta_1, \sigma_1)` of $`D_0` and $`D_1` the
+transposed differentials send $`\beta_1 \mapsto \sigma_0` and $`\beta_0 \mapsto \sigma_1` and kill
+the rest. So the $`\sigma` span the boundaries of $`D`, the $`\beta` are lifts, and the brackets of
+$`D` are the determinants of $`(\sigma_j, z'_j, \beta_j)`. The values of these families on
+$`(s_j, z_j, b_j)` form a lower unitriangular matrix, since $`z'_j` kills the boundaries $`b_j` and
+pairs with $`z_j` to the identity, so each bracket of $`D` is the inverse of the determinant of
+$`(s_j, z_j, b_j)`. Reversing the three blocks costs $`(-1)^{r_1 m_0 + r_1 r_0 + m_0 r_0}` in even
+degree and $`(-1)^{r_0 m_1 + r_0 r_1 + m_1 r_1}` in odd degree, and the quotient of the two signs is
+the sign of the formula. For the complex with $`C_0 = F` and $`C_1 = 0`,
+$`\tau(C, c, h) = [z_0 / c_0]^{-1}`, the dual homology basis is represented by $`[z_0 / c_0]^{-1}`,
+and $`\tau(D, e, h') = [z_0 / c_0] = \tau(C, c, h)^{-1}`.
 
-On an acyclic complex the homology vanishes and the sign is `1`, so the torsion of the dual complex
-is the inverse of the torsion of `C`
-(`HomologicalComplex.parityTorsion_eq_inv_of_toMatrix_eq_transpose`):
+On an acyclic complex the homology vanishes and the sign is $`1`, so the torsion of the dual complex
+is the inverse of the torsion of $`C`
+({forward}`HomologicalComplex.parityTorsion_eq_inv_of_toMatrix_eq_transpose`):
 
-`τ(D, e) = τ(C, c)⁻¹`.
+$`\tau(D, e) = \tau(C, c)^{-1}`.
 
-Both sides vanish when `C` is not acyclic, because `D` is acyclic exactly when `C` is
-(`HomologicalComplex.acyclic_iff_of_toMatrix_eq_transpose`): transposition preserves the rank of
-each differential. For instance the complex `F → F` given by multiplication by `a ≠ 0` from the odd
-to the even degree has torsion `a⁻¹`, and its dual, multiplication by `a` from the even to the odd
-degree, has torsion `a`.
+Both sides vanish when $`C` is not acyclic, because $`D` is acyclic exactly when $`C` is
+({forward}`HomologicalComplex.acyclic_iff_of_toMatrix_eq_transpose`): transposition preserves the
+rank of each differential. For instance the complex $`F \to F` given by multiplication by $`a \ne 0`
+from the odd to the even degree has torsion $`a^{-1}`, and its dual, multiplication by $`a` from the
+even to the odd degree, has torsion $`a`.
 
 A Floer complex can be read through its dual complex, for instance when the roles of the input
 and output ends of the trajectories are exchanged; these formulas are the effect of that
@@ -75,18 +81,18 @@ dualization on the torsion of a based parity complex.
 
 ## Main results
 
-* `HomologicalComplex.acyclic_iff_of_toMatrix_eq_transpose`: a based two-periodic complex whose
-  differentials have the transposed matrices of those of `C` is acyclic exactly when `C` is.
-* `HomologicalComplex.parityTorsionWithHomology_eq_of_toMatrix_eq_transpose`: with dual homology
-  bases, its torsion with based homology is the inverse of that of `C`, up to the sign
-  `(-1) ^ ((r₀ + r₁) (m₀ + m₁))`.
-* `HomologicalComplex.parityTorsion_eq_inv_of_toMatrix_eq_transpose`: its torsion is the
-  inverse of the torsion of `C`.
+* {forward}`HomologicalComplex.acyclic_iff_of_toMatrix_eq_transpose`: a based two-periodic complex
+  whose differentials have the transposed matrices of those of $`C` is acyclic exactly when $`C` is.
+* {forward}`HomologicalComplex.parityTorsionWithHomology_eq_of_toMatrix_eq_transpose`: with dual
+  homology bases, its torsion with based homology is the inverse of that of $`C`, up to the sign
+  $`(-1)^{(r_0 + r_1) (m_0 + m_1)}`.
+* {forward}`HomologicalComplex.parityTorsion_eq_inv_of_toMatrix_eq_transpose`: its torsion is the
+  inverse of the torsion of $`C`.
 
 ## References
 
-* J. Milnor, *Whitehead torsion*, Bull. Amer. Math. Soc. 72 (1966), §3.
-* V. Turaev, *Introduction to combinatorial torsions*, Birkhäuser 2001, §1.
+* J. Milnor, _Whitehead torsion_, Bull. Amer. Math. Soc. 72 (1966), §3.
+* V. Turaev, _Introduction to combinatorial torsions_, Birkhäuser 2001, §1.
 * Y.-J. Lee, *Reidemeister torsion in Floer–Novikov theory and counting pseudo-holomorphic tori,
   I*, J. Symplectic Geom. 3 (2005), §2.
 -/
@@ -107,16 +113,17 @@ section LinearAlgebra
 variable {ι V W : Type*} [Fintype ι] [DecidableEq ι]
   [AddCommGroup V] [Module F V] [AddCommGroup W] [Module F W]
 
-/-- The identification of `W` with the dual of `V` sending the basis `e` to the dual basis of
-`c`. -/
+/-- The identification of {lean}`W` with the dual of {lean}`V` sending the basis {lean}`e` to the
+dual basis of {lean}`c`. -/
 private abbrev pairingEquiv (c : Basis ι F V) (e : Basis ι F W) : W ≃ₗ[F] Dual F V :=
   e.equiv c.dualBasis (Equiv.refl ι)
 
-/-- Let `U = (β, ζ, σ)` be a basis of `V` in three blocks of lengths `p`, `m` and `q`, and let `φ`
-be a family of functionals in three blocks: the dual functionals of the `σ`, then functionals
-killing the `β` and dual to the `ζ`, then the dual functionals of the `β`. The matrix of values
-of `φ` on the reversed basis `(σ, ζ, β)` is lower unitriangular, so the determinant of `φ` in a
-dual basis is the inverse of the determinant of `(σ, ζ, β)`. -/
+/-- Let $`U = (\beta, \zeta, \sigma)` be a basis of {lean}`V` in three blocks of lengths {lean}`p`,
+{lean}`m` and {lean}`q`, and let {lean}`φ` be a family of functionals in three blocks: the dual
+functionals of the $`\sigma`, then functionals killing the $`\beta` and dual to the $`\zeta`, then
+the dual functionals of the $`\beta`. The matrix of values of {lean}`φ` on the reversed basis
+$`(\sigma, \zeta, \beta)` is lower unitriangular, so the determinant of {lean}`φ` in a dual basis is
+the inverse of the determinant of $`(\sigma, \zeta, \beta)`. -/
 private theorem dualBasis_det_mul_det_rev {p m q : ℕ} (b : Basis (Fin (q + m + p)) F V)
     (U : Basis (Fin (p + m + q)) F V) (φ : Fin (q + m + p) → Dual F V)
     (hσ : ∀ a, φ (Fin.castAdd p (Fin.castAdd m a)) = U.dualBasis (Fin.natAdd (p + m) a))
@@ -144,10 +151,11 @@ private theorem dualBasis_det_mul_det_rev {p m q : ℕ} (b : Basis (Fin (q + m +
   rw [Basis.dualBasis_det_mul_det]
   exact Matrix.det_eq_one_of_apply_eq_ite_of_le (fun i ↦ i) hφ
 
-/-- The determinant, in a basis `e` identified with the dual basis of `c`, of the family
-`(σ, w, β)` is `(-1) ^ (p * m + p * q + m * q)` times the inverse of the determinant of `U` in `c`.
-Here `U = (b, z, s)` is a basis in three blocks of lengths `p`, `m` and `q`, `σ` and `β` are the
-blocks of its dual basis dual to `s` and `b`, and `w` is a family killing `b` and dual to `z`. -/
+/-- The determinant, in a basis {lean}`e` identified with the dual basis of {lean}`c`, of the family
+$`(\sigma, w, \beta)` is $`(-1)^{p \cdot m + p \cdot q + m \cdot q}` times the inverse of the
+determinant of {lean}`U` in {lean}`c`. Here $`U = (b, z, s)` is a basis in three blocks of lengths
+{lean}`p`, {lean}`m` and {lean}`q`, $`\sigma` and $`\beta` are the blocks of its dual basis dual to
+$`s` and $`b`, and {lean}`w` is a family killing $`b` and dual to $`z`. -/
 private theorem det_dualBasis_rev {N p m q : ℕ} (c : Basis (Fin N) F V) (e : Basis (Fin N) F W)
     (U : Basis (Fin (p + m + q)) F V) (w : Fin m → W)
     (hwb : ∀ k l, pairingEquiv c e (w k) (U (Fin.castAdd q (Fin.castAdd m l))) = 0)
@@ -214,8 +222,8 @@ variable {V W V' W' : Type*}
   [AddCommGroup V'] [Module F V'] [AddCommGroup W'] [Module F W']
   {Ψ : W ≃ₗ[F] Dual F V} {Ψ' : W' ≃ₗ[F] Dual F V'} {f : V →ₗ[F] V'} {g : W' →ₗ[F] W}
 
-/-- If `g` sends the first block of a basis `X` in three blocks to `y` and kills its other two
-blocks, its image is spanned by `y`. -/
+/-- If {lean}`g` sends the first block of a basis {name}`X` in three blocks to {lean}`y` and kills
+its other two blocks, its image is spanned by {lean}`y`. -/
 private theorem span_eq_range_blocks {r a b : ℕ} (X : Basis (Fin (r + a + b)) F W')
     (y : Fin r → W) (h₁ : ∀ l, g (X (Fin.castAdd b (Fin.castAdd a l))) = y l)
     (h₂ : ∀ l, g (X (Fin.castAdd b (Fin.natAdd r l))) = 0)
@@ -231,16 +239,17 @@ private theorem span_eq_range_blocks {r a b : ℕ} (X : Basis (Fin (r + a + b)) 
       | right l => exact h₂ l
     | right l => exact h₃ l
 
-/-- If `g` is the transpose of `f` under identifications `Ψ`, `Ψ'` with duals, a vector killed by
-`g` pairs to `0` with every vector in the image of `f`. -/
+/-- If {lean}`g` is the transpose of {lean}`f` under identifications {lean}`Ψ`, {lean}`Ψ'` with
+duals, a vector killed by {lean}`g` pairs to $`0` with every vector in the image of {lean}`f`. -/
 private theorem apply_map_eq_zero_of_map_eq_zero (hfg : ∀ y, Ψ (g y) = (Ψ' y).comp f) {y : W'}
     (hy : g y = 0) (v : V) : Ψ' y (f v) = 0 := by
   rw [← LinearMap.comp_apply, ← hfg, hy, map_zero, LinearMap.zero_apply]
 
-/-- Let `g` be the transpose of `f` under identifications `Ψ`, `Ψ'` with duals, and let
-`U = (b, z, s)` and `U' = (b', z', s')` be bases in three blocks. If `f` kills `b` and `z` and sends
-`s` to `b'`, then `g` sends the block of the dual basis of `U'` dual to `b'` to the block of the
-dual basis of `U` dual to `s`, and kills the other two blocks. -/
+/-- Let {lean}`g` be the transpose of {lean}`f` under identifications {lean}`Ψ`, {lean}`Ψ'` with
+duals, and let $`U = (b, z, s)` and $`U' = (b', z', s')` be bases in three blocks. If {lean}`f`
+kills $`b` and $`z` and sends $`s` to $`b'`, then {lean}`g` sends the block of the dual basis of
+{lean}`U'` dual to $`b'` to the block of the dual basis of {lean}`U` dual to $`s`, and kills the
+other two blocks. -/
 private theorem map_dualBasis_blocks {p m q m' p' : ℕ} (hfg : ∀ y, Ψ (g y) = (Ψ' y).comp f)
     (U : Basis (Fin (p + m + q)) F V) (U' : Basis (Fin (q + m' + p')) F V')
     (hb : ∀ l, f (U (Fin.castAdd q (Fin.castAdd m l))) = 0)
@@ -265,8 +274,9 @@ end DualBlocks
 variable {C D : HomologicalComplex (ModuleCat F) (ComplexShape.up (ZMod 2))} {n : ZMod 2 → ℕ}
   {c : ∀ i, Basis (Fin (n i)) F (C.X i)} {e : ∀ i, Basis (Fin (n i)) F (D.X i)}
 
-/-- A based two-periodic complex `D` whose differentials have, in the bases `e`, the transposes
-of the matrices of the differentials of `C` in the bases `c` is acyclic exactly when `C` is. -/
+/-- A based two-periodic complex {lean}`D` whose differentials have, in the bases {lean}`e`, the
+transposes of the matrices of the differentials of {lean}`C` in the bases {lean}`c` is acyclic
+exactly when {lean}`C` is. -/
 theorem acyclic_iff_of_toMatrix_eq_transpose
     (h₀₁ : LinearMap.toMatrix (e 0) (e 1) (D.d 0 1).hom =
       (LinearMap.toMatrix (c 1) (c 0) (C.d 1 0).hom)ᵀ)
@@ -278,10 +288,10 @@ theorem acyclic_iff_of_toMatrix_eq_transpose
     rw [LinearMap.finrank_range_eq_of_toMatrix_eq_transpose h₀₁,
       LinearMap.finrank_range_eq_of_toMatrix_eq_transpose h₁₀, add_comm]
 
-/-- A based two-periodic complex `C` with based homology has bases `U₀ = (b₀, z₀, s₀)` of `C₀` and
-`U₁ = (b₁, z₁, s₁)` of `C₁`, made of bases of the boundaries, cycles representing the homology
-bases and lifts, in which the torsion is the ratio of the determinants of `U₁` and `U₀` and the
-differentials send the lifts to the boundary bases. -/
+/-- A based two-periodic complex {lean}`C` with based homology has bases $`U_0 = (b_0, z_0, s_0)` of
+$`C_0` and $`U_1 = (b_1, z_1, s_1)` of $`C_1`, made of bases of the boundaries, cycles representing
+the homology bases and lifts, in which the torsion is the ratio of the determinants of $`U_1` and
+$`U_0` and the differentials send the lifts to the boundary bases. -/
 private theorem exists_adaptedBasisWithHomology {m : ZMod 2 → ℕ}
     (h : ∀ i, Basis (Fin (m i)) F (C.homology i)) (z : ∀ i, Fin (m i) → C.cycles i)
     (hz : ∀ i l, C.homologyπ i (z i l) = h i l) :
@@ -332,9 +342,10 @@ private theorem exists_adaptedBasisWithHomology {m : ZMod 2 → ℕ}
   · rw [hU₀, hU₁, Fin.append_right, Fin.append_left, Fin.append_left, hs₀]
   · rw [hU₀, hU₁, Fin.append_right, Fin.append_left, Fin.append_left, hs₁]
 
-/-- The torsion with based homology of the dual complex `D`, computed in bases `U₀`, `U₁` of `C`
-as in `exists_adaptedBasisWithHomology`, for cycles `z'` of `D` pairing to the identity with the
-cycles `z` that `U₀` and `U₁` contain. -/
+/-- The torsion with based homology of the dual complex {lean}`D`, computed in bases {lean}`U₀`,
+{lean}`U₁` of {lean}`C` as in {name}`exists_adaptedBasisWithHomology`, for cycles {lean}`z'` of
+{lean}`D` pairing to the identity with the cycles {lean}`z` that {lean}`U₀` and {lean}`U₁` contain.
+-/
 private theorem parityTorsionWithHomology_eq_det_mul_det
     (h₀₁ : LinearMap.toMatrix (e 0) (e 1) (D.d 0 1).hom =
       (LinearMap.toMatrix (c 1) (c 0) (C.d 1 0).hom)ᵀ)
@@ -398,14 +409,16 @@ private theorem parityTorsionWithHomology_eq_det_mul_det
         rw [hz₁, Basis.equiv_dualBasis_apply_apply, Equiv.coe_refl, Function.comp_id]
         exact hzz' 1 k l) hnD₁ hn₁]
 
-/-- **The torsion with based homology of the dual complex.** Let the differentials of a based
-two-periodic complex `(D, e)` have the transposes of the matrices of the differentials of `(C, c)`
-in the opposite directions, and let `h` and `h'` be bases of the homology of `C` and of `D`
-represented by cycles `z` and `z'` whose coordinates pair to the identity matrix: the dot product of
-the coordinates of `z' i k` in `e i` and of `z i l` in `c i` is `1` if `k = l` and `0` otherwise.
-Then the torsion with based homology of `D` is the inverse of that of `C`, up to the sign
-`(-1) ^ ((r₀ + r₁) (m₀ + m₁))`, where `r₀`, `r₁` are the ranks of the differentials of `C` and
-`m₀`, `m₁` the dimensions of its homology. -/
+/-- *The torsion with based homology of the dual complex.* Let the differentials of a based
+two-periodic complex $`(D, e)` have the transposes of the matrices of the differentials of $`(C, c)`
+in the opposite directions, and let {lean}`h` and {lean}`h'` be bases of the homology of {lean}`C`
+and of {lean}`D` represented by cycles {lean}`z` and {lean}`z'` whose coordinates pair to the
+identity matrix: the dot product of the coordinates of $`z'_i(k)` in $`e_i` and of $`z_i(l)` in
+$`c_i` is $`1` if $`k = l` and $`0` otherwise. Then the torsion with based homology of {lean}`D` is
+the inverse of that of {lean}`C`, up to the sign $`(-1)^{(r_0 + r_1) (m_0 + m_1)}`, where $`r_0`,
+$`r_1` are the ranks of the differentials of {lean}`C` and $`m_0`, $`m_1` the dimensions of its
+homology.
+-/
 theorem parityTorsionWithHomology_eq_of_toMatrix_eq_transpose
     (h₀₁ : LinearMap.toMatrix (e 0) (e 1) (D.d 0 1).hom =
       (LinearMap.toMatrix (c 1) (c 0) (C.d 1 0).hom)ᵀ)
@@ -434,10 +447,10 @@ theorem parityTorsionWithHomology_eq_of_toMatrix_eq_transpose
   rw [← hsign]
   ring
 
-/-- **The torsion of the dual complex.** If the differentials of a based two-periodic complex
-`(D, e)` have the transposes of the matrices of the differentials of `(C, c)` in the opposite
-directions, then the torsion of `D` is the inverse of the torsion of `C`. Both sides vanish when
-`C` is not acyclic. -/
+/-- *The torsion of the dual complex.* If the differentials of a based two-periodic complex
+$`(D, e)` have the transposes of the matrices of the differentials of $`(C, c)` in the opposite
+directions, then the torsion of {lean}`D` is the inverse of the torsion of {lean}`C`. Both sides
+vanish when {lean}`C` is not acyclic. -/
 theorem parityTorsion_eq_inv_of_toMatrix_eq_transpose
     (h₀₁ : LinearMap.toMatrix (e 0) (e 1) (D.d 0 1).hom =
       (LinearMap.toMatrix (c 1) (c 0) (C.d 1 0).hom)ᵀ)

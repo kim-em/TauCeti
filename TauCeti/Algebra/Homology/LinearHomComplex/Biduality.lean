@@ -12,27 +12,30 @@ public import TauCeti.Algebra.Module.Injective.Bidual
 
 import Mathlib.Algebra.Category.ModuleCat.Injective
 import TauCeti.Algebra.Homology.LinearHomComplex.Single
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Biduality on the cohomology of complexes
 
 For self-injective commutative coefficients, the Kronecker equivalence identifies the
 cohomology of the dual complex with the dual of cohomology in the opposite degree. Applied
-twice, it identifies `CochainComplex.bidualHom` on cohomology with signed evaluation.
+twice, it identifies {name}`CochainComplex.bidualHom` on cohomology with signed evaluation.
 Consequently this map is a quasi-isomorphism precisely when every cohomology module is
 reflexive. Finitely presented cohomology suffices over a self-injective ring, as does finitely
 generated cohomology over a Noetherian self-injective ring.
-Since the coefficient complex `R[0]` is bounded below and consists of injectives, it is
+Since the coefficient complex $`R[0]` is bounded below and consists of injectives, it is
 K-injective, so this dual complex computes the derived coefficient dual.
 
-The public equivalence `CochainComplex.linearDualHomologyEquiv` and its cocycle equation
-`CochainComplex.linearDualHomologyEquiv_homologyπ` use
-`CochainComplex.linearHomComplexSingleKroneckerEquiv` and its computation on cocycle classes.
-The instance `CochainComplex.quasiIso_bidualHom` applies whenever the cohomology modules are
-reflexive, including the finite-presentation and finite-module cases through
-`Module.IsReflexive.of_injective_of_finitePresentation` and
-`Module.IsReflexive.of_injective_of_finite`. This is the coefficient calculation underlying
-biduality at a geometric point in SGA 4½, [Dualité], 1.1–1.4.
+The public equivalence {forward}`CochainComplex.linearDualHomologyEquiv` and its cocycle equation
+{forward}`CochainComplex.linearDualHomologyEquiv_homologyπ` use
+{name}`CochainComplex.linearHomComplexSingleKroneckerEquiv` and its computation on cocycle classes.
+The instance {forward}`CochainComplex.quasiIso_bidualHom` applies whenever the cohomology modules
+are reflexive, including the finite-presentation and finite-module cases through
+{name}`Module.IsReflexive.of_injective_of_finitePresentation` and
+{name}`Module.IsReflexive.of_injective_of_finite`. This is the coefficient calculation underlying
+biduality at a geometric point in SGA 4½, \[Dualité\], 1.1–1.4.
 -/
 
 public section
@@ -48,8 +51,8 @@ namespace CochainComplex
 variable {R : Type u} [CommRing R] [Module.Injective R R]
   (K : CochainComplex (ModuleCat.{u} R) ℤ)
 
-/-- Over self-injective coefficients, cohomology of the dual complex in degree `n` is the
-dual of cohomology in degree `p = -n`. -/
+/-- Over self-injective coefficients, cohomology of the dual complex in degree {lean}`n` is the
+dual of cohomology in degree $`p = -n`. -/
 def linearDualHomologyEquiv (p n : ℤ) (h : p + n = 0) :
     (linearDual R K).homology n ≃ₗ[R] Module.Dual R (K.homology p) :=
   letI := Module.injective_object_of_injective_module R R
@@ -111,7 +114,7 @@ private lemma dualHomologyEquiv_homologyMap_bidualHom (i : ℤ)
     linearDualHomologyEquiv_homologyπ]
 
 /-- Under the double Kronecker equivalence, the map on cohomology induced by the
-chain-compatible bidual map is evaluation multiplied by `(-1)^i`. -/
+chain-compatible bidual map is evaluation multiplied by $`(-1)^i`. -/
 @[simp]
 theorem bidualHomologyEquiv_homologyMap_bidualHom (i : ℤ) (x : K.homology i) :
     bidualHomologyEquiv K i (homologyMap (bidualHom K) i x) =
@@ -121,7 +124,7 @@ theorem bidualHomologyEquiv_homologyMap_bidualHom (i : ℤ) (x : K.homology i) :
     dualHomologyEquiv_homologyMap_bidualHom, LinearEquiv.apply_symm_apply,
     LinearMap.smul_apply, Module.Dual.eval_apply]
 
-/-- The bidual map is a quasi-isomorphism in degree `i` exactly when the cohomology
+/-- The bidual map is a quasi-isomorphism in degree {lean}`i` exactly when the cohomology
 module in that degree is reflexive. -/
 theorem quasiIsoAt_bidualHom_iff (i : ℤ) :
     QuasiIsoAt (bidualHom K) i ↔ Module.IsReflexive R (K.homology i) := by

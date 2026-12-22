@@ -7,15 +7,18 @@ module
 
 public import TauCeti.Algebra.Homology.Periodic.Compression.Basic
 public import TauCeti.Algebra.Homology.HomologicalComplex.ZeroDifferential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded lifts of periodic complexes with zero differential
 
-For positive `n`, a `ZMod n`-graded family has a bounded integer-graded lift: put its term of
-residue `r` in degree `r.val` and put zero in all other degrees. Equip this lift with zero
-differential. Its compression is canonically isomorphic to the original family with zero
-differential. Thus every periodic complex with zero differential is gradable, already at the
-level of complexes, not just up to homotopy or quasi-isomorphism.
+For positive $`n`, a {forward_lean}`ZMod n`-graded family has a bounded integer-graded lift: put its
+term of residue $`r` in degree {forward_lean}`(r : ZMod n).val` and put zero in all other degrees.
+Equip this lift with zero differential. Its compression is canonically isomorphic to the original
+family with zero differential. Thus every periodic complex with zero differential is gradable,
+already at the level of complexes, not just up to homotopy or quasi-isomorphism.
 
 These are the gradable layers in projective flags. They provide the starting objects for
 generation of periodic derived categories by compressions of bounded complexes. No abelianity or
@@ -24,7 +27,7 @@ the lift has finite support.
 
 ## References
 
-* T. Stai, *The triangulated hull of periodic complexes*, Mathematical Research Letters **25**
+* T. Stai, _The triangulated hull of periodic complexes_, Mathematical Research Letters *25*
   (2018), 199–236, Sections 3.3–4, especially Theorem 4.3.
 -/
 
@@ -39,8 +42,8 @@ namespace TauCeti.PeriodicComplex
 variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [HasZeroObject C]
   {n : ℕ} [NeZero n]
 
-/-- The bounded lift of a cyclic graded family with zero differential. The term of residue `r`
-is placed in integer degree `r.val`, and every other degree is zero. -/
+/-- The bounded lift of a cyclic graded family with zero differential. The term of residue $`r`
+is placed in integer degree {forward_lean}`(r : ZMod n).val`, and every other degree is zero. -/
 noncomputable def boundedGradedLift (E : ZMod n → C) : CochainComplex.Bounded C := by
   classical
   let K := graded (ComplexShape.up ℤ) fun i ↦
@@ -67,7 +70,7 @@ lemma isZero_boundedGradedLift_X (E : ZMod n → C) (i : ℤ)
   classical
   simpa only [boundedGradedLift, graded_X, ite_eq_right hi] using isZero_zero C
 
-/-- In the representative degree `r.val`, the bounded lift recovers `E r`. -/
+/-- In the representative degree {lean}`r.val`, the bounded lift recovers {lean}`E r`. -/
 noncomputable def boundedGradedLiftXIso (E : ZMod n → C) (r : ZMod n) :
     (boundedGradedLift E).obj.X r.val ≅ E r :=
   eqToIso (by simp [boundedGradedLift])
@@ -75,7 +78,7 @@ noncomputable def boundedGradedLiftXIso (E : ZMod n → C) (r : ZMod n) :
 variable [HasFiniteCoproducts C]
 
 /-- The componentwise identification of the compressed bounded lift with its original family.
-All summands except the one in degree `r.val` vanish. -/
+All summands except the one in degree {lean}`r.val` vanish. -/
 private noncomputable def compressionBoundedGradedLiftXIso (E : ZMod n → C) (r : ZMod n) :
     (compression n (boundedGradedLift E).obj).X r ≅ E r := by
   classical

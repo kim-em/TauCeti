@@ -7,46 +7,63 @@ module
 
 public import TauCeti.Algebra.Homology.SpectralObject.Edge
 public import TauCeti.Algebra.Homology.SpectralObject.SpectralSequenceMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The edge map from the abutment to the first page
 
-Let `X` be a spectral object in an abelian category, indexed by `EInt`, with its `E₂` cohomological
-spectral sequence, whose first page (numbered `2`) has at `(p, q)` the object `H^n(q ≤ q + 1)`,
-`n = p + q`. Suppose that `H^{n-1}(q + 1 ≤ ⊤)` and `H^n(q + 1 ≤ ⊤)` vanish: no differential
-reaches the object at `(p, q)` on any page, and the piece `F_{q+1} H^n` of the filtration of the
-abutment is the whole abutment. For a first-quadrant spectral object this is the case of the column
-`p = 0`, that is `q = n`.
+Let $`X` be a spectral object in an abelian category, indexed by {name}`EInt`, with its $`E_2`
+cohomological spectral sequence, whose first page (numbered $`2`) has at $`(p, q)` the object
+$`H^n(q \le q + 1)`, $`n = p + q`. Suppose that $`H^{n-1}(q + 1 \le \top)` and
+$`H^n(q + 1 \le \top)` vanish: no differential reaches the object at $`(p, q)` on any page, and the
+piece $`F_{q+1} H^n` of the filtration of the abutment is the whole abutment. For a first-quadrant
+spectral object this is the case of the column $`p = 0`, that is $`q = n`.
 
-Then `H^n(q ≤ q + 1) ⟶ H^n(q ≤ ⊤)` is an isomorphism, and the **edge map**
-`X.abutmentToFirstPageX pq n` from the abutment `H^n(⊥ ≤ ⊤)` to the object at `pq = (p, q)` on the
-first page is the map `H^n(⊥ ≤ ⊤) ⟶ H^n(q ≤ ⊤)` followed by the inverse of this isomorphism and by
-the identification of `H^n(q ≤ q + 1)` with the first page. On the classes coming from
-`H^n(⊥ ≤ q + 1)` it is the map `H^n(⊥ ≤ q + 1) ⟶ H^n(q ≤ q + 1)`
-(`H_map_comp_abutmentToFirstPageX`), its kernel is the piece `F_q H^n` of the filtration
-(`abutmentToFirstPageX_exact`), and it is natural in `X` (`abutmentToFirstPageX_naturality`).
+Then $`H^n(q \le q + 1) \longrightarrow H^n(q \le \top)` is an isomorphism, and the *edge map*
+{forward (full := CategoryTheory.Abelian.SpectralObject.abutmentToFirstPageX)}`abutmentToFirstPageX`
+of $`X`, $`pq` and $`n` from the abutment $`H^n(\bot \le \top)` to the object at $`pq = (p, q)` on
+the first page is the map $`H^n(\bot \le \top) \longrightarrow H^n(q \le \top)` followed by the
+inverse of this isomorphism and by the identification of $`H^n(q \le q + 1)` with the first page. On
+the classes coming from $`H^n(\bot \le q + 1)` it is the map
+$`H^n(\bot \le q + 1) \longrightarrow H^n(q \le q + 1)`
+({forward (full := CategoryTheory.Abelian.SpectralObject.H_map_comp_abutmentToFirstPageX)}`H_map_comp_abutmentToFirstPageX`),
+its kernel is the piece $`F_q H^n` of the filtration
+({forward (full := CategoryTheory.Abelian.SpectralObject.abutmentToFirstPageX_exact)}`abutmentToFirstPageX_exact`),
+and it is natural in $`X`
+({forward (full := CategoryTheory.Abelian.SpectralObject.abutmentToFirstPageX_naturality)}`abutmentToFirstPageX_naturality`).
 
-It factors as the projection `X.abutmentToEInfty q n` of the abutment onto the graded piece
-`E_∞ = F_{q+1} H^n / F_q H^n`, followed by a monomorphism `X.EInftyToFirstPageX pq n` from `E_∞`
-to the first page (`abutmentToEInfty_EInftyToFirstPageX`): this is the classical description
-`H^n ↠ E_∞^{p,q} ↪ E₂^{p,q}` of the edge map onto a column which no differential reaches.
+It factors as the projection
+{name (full := CategoryTheory.Abelian.SpectralObject.abutmentToEInfty)}`abutmentToEInfty` of $`X`,
+$`q` and $`n` from the abutment onto the graded piece $`E_{\infty} = F_{q+1} H^n / F_q H^n`,
+followed by a monomorphism
+{forward (full := CategoryTheory.Abelian.SpectralObject.EInftyToFirstPageX)}`EInftyToFirstPageX` of
+$`X`, $`pq` and $`n` from $`E_{\infty}` to the first page
+({forward (full := CategoryTheory.Abelian.SpectralObject.abutmentToEInfty_EInftyToFirstPageX)}`abutmentToEInfty_EInftyToFirstPageX`):
+this is the classical description
+$`H^n \twoheadrightarrow E_{\infty}^{p,q} \hookrightarrow E_2^{p,q}` of the edge map onto a column
+which no differential reaches.
 
-This is the edge map dual to the edge map `X.EInftyToAbutment` from the bottom row into the
-abutment, of `TauCeti.Algebra.Homology.SpectralObject.Edge`.
+This is the edge map dual to the edge map
+{name (scope := "TauCeti.Algebra.Homology.SpectralObject.Edge")}`CategoryTheory.Abelian.SpectralObject.EInftyToAbutment`
+of $`X` from the bottom row into the abutment, of
+{module}`TauCeti.Algebra.Homology.SpectralObject.Edge`.
 
 ## Main definitions and results
 
-* `CategoryTheory.Abelian.SpectralObject.abutmentToFirstPageX`: the edge map
-  `H^n(⊥ ≤ ⊤) ⟶ E₂^{p,q}`, characterized by `H_map_comp_abutmentToFirstPageX`.
-* `CategoryTheory.Abelian.SpectralObject.abutmentToFirstPageX_exact`: the sequence
-  `F_q H^n ⟶ H^n(⊥ ≤ ⊤) ⟶ E₂^{p,q}` is exact.
-* `CategoryTheory.Abelian.SpectralObject.abutmentToFirstPageX_naturality`: naturality.
-* `CategoryTheory.Abelian.SpectralObject.EInftyToFirstPageX`: the monomorphism
-  `E_∞^{p,q} ⟶ E₂^{p,q}` through which the edge map factors.
+* {forward}`CategoryTheory.Abelian.SpectralObject.abutmentToFirstPageX`: the edge map
+  $`H^n(\bot \le \top) \longrightarrow E_2^{p,q}`, characterized by
+  {forward (full := CategoryTheory.Abelian.SpectralObject.H_map_comp_abutmentToFirstPageX)}`H_map_comp_abutmentToFirstPageX`.
+* {forward}`CategoryTheory.Abelian.SpectralObject.abutmentToFirstPageX_exact`: the sequence
+  $`F_q H^n \longrightarrow H^n(\bot \le \top) \longrightarrow E_2^{p,q}` is exact.
+* {forward}`CategoryTheory.Abelian.SpectralObject.abutmentToFirstPageX_naturality`: naturality.
+* {forward}`CategoryTheory.Abelian.SpectralObject.EInftyToFirstPageX`: the monomorphism
+  $`E_{\infty}^{p,q} \longrightarrow E_2^{p,q}` through which the edge map factors.
 
 ## References
 
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge University Press, 1994,
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge University Press, 1994,
   Section 5.2, for the edge maps of a first-quadrant spectral sequence.
 -/
 
@@ -65,16 +82,17 @@ variable (pq : ℤ × ℤ) (n : ℤ) (hn : n = pq.1 + pq.2)
   (h₁ : IsZero ((X.H n).obj (mk₁ (homOfLE (le_top : ((pq.2 + 1 : ℤ) : EInt) ≤ ⊤)))))
 
 include h₀ h₁ in
-/-- When `H^{n-1}(q + 1 ≤ ⊤)` and `H^n(q + 1 ≤ ⊤)` vanish, the map
-`H^n(q ≤ q + 1) ⟶ H^n(q ≤ ⊤)` is an isomorphism. -/
+/-- When $`H^{n-1}(q + 1 \le \top)` and $`H^n(q + 1 \le \top)` vanish, the map
+$`H^n(q \le q + 1) \longrightarrow H^n(q \le \top)` is an isomorphism. -/
 private lemma isIso_H_map_twoδ₂Toδ₁_of_isZero :
     IsIso ((X.H n).map (twoδ₂Toδ₁ (homOfLE (coe_le_coe_add_one pq.2))
       (homOfLE (le_top : ((pq.2 + 1 : ℤ) : EInt) ≤ ⊤)) (homOfLE le_top) (Subsingleton.elim _ _))) :=
   X.isIso_H_map_twoδ₂Toδ₁ (n - 1) n (by omega) _ _ _ _ h₀ h₁
 
-/-- **The edge map from the abutment to the first page.** When `H^{n-1}(q + 1 ≤ ⊤)` and
-`H^n(q + 1 ≤ ⊤)` vanish, the map `H^n(⊥ ≤ ⊤) ⟶ H^n(q ≤ ⊤) ≅ H^n(q ≤ q + 1)` to the object at
-`pq = (p, q)`, `n = p + q`, on the first page (numbered `2`) of the spectral sequence. -/
+/-- *The edge map from the abutment to the first page.* When $`H^{n-1}(q + 1 \le \top)` and
+$`H^n(q + 1 \le \top)` vanish, the map
+$`H^n(\bot \le \top) \longrightarrow H^n(q \le \top) \cong H^n(q \le q + 1)` to the object at
+$`pq = (p, q)`, $`n = p + q`, on the first page (numbered $`2`) of the spectral sequence. -/
 noncomputable def abutmentToFirstPageX :
     X.abutment n ⟶ ((X.spectralSequence coreE₂Cohomological).page 2).X pq :=
   have := X.isIso_H_map_twoδ₂Toδ₁_of_isZero pq n h₀ h₁
@@ -85,8 +103,9 @@ noncomputable def abutmentToFirstPageX :
     (X.spectralSequenceFirstPageXIso coreE₂Cohomological pq pq.2 ((pq.2 + 1 : ℤ) : EInt)
       rfl rfl n hn).inv
 
-/-- The edge map `X.abutmentToFirstPageX`, followed by the identification of the first page with
-`H^n(q ≤ q + 1)` and by `H^n(q ≤ q + 1) ⟶ H^n(q ≤ ⊤)`, is the map `H^n(⊥ ≤ ⊤) ⟶ H^n(q ≤ ⊤)`. -/
+/-- The edge map {lean}`X.abutmentToFirstPageX`, followed by the identification of the first page
+with $`H^n(q \le q + 1)` and by $`H^n(q \le q + 1) \longrightarrow H^n(q \le \top)`, is the map
+$`H^n(\bot \le \top) \longrightarrow H^n(q \le \top)`. -/
 @[reassoc]
 lemma abutmentToFirstPageX_comp_spectralSequenceFirstPageXIso_hom_comp_H_map :
     X.abutmentToFirstPageX pq n hn h₀ h₁ ≫
@@ -99,11 +118,11 @@ lemma abutmentToFirstPageX_comp_spectralSequenceFirstPageXIso_hom_comp_H_map :
         (homOfLE (le_top : (pq.2 : EInt) ≤ ⊤)) (homOfLE bot_le) (Subsingleton.elim _ _)) := by
   simp [abutmentToFirstPageX]
 
-/-- **The edge map on the classes coming from `H^n(⊥ ≤ q + 1)`.** The map
-`H^n(⊥ ≤ q + 1) ⟶ H^n(⊥ ≤ ⊤)` followed by the edge map `X.abutmentToFirstPageX` is the map
-`H^n(⊥ ≤ q + 1) ⟶ H^n(q ≤ q + 1)` followed by the identification with the first page. Since the
-first map is an epimorphism (`F_{q+1} H^n` is the whole abutment), this characterizes the edge
-map. -/
+/-- *The edge map on the classes coming from $`H^n(\bot \le q + 1)`.* The map
+$`H^n(\bot \le q + 1) \longrightarrow H^n(\bot \le \top)` followed by the edge map
+{lean}`X.abutmentToFirstPageX` is the map $`H^n(\bot \le q + 1) \longrightarrow H^n(q \le q + 1)`
+followed by the identification with the first page. Since the first map is an epimorphism
+($`F_{q+1} H^n` is the whole abutment), this characterizes the edge map. -/
 @[reassoc]
 lemma H_map_comp_abutmentToFirstPageX :
     (X.H n).map (twoδ₂Toδ₁ (homOfLE (bot_le : (⊥ : EInt) ≤ ((pq.2 + 1 : ℤ) : EInt)))
@@ -123,7 +142,8 @@ lemma H_map_comp_abutmentToFirstPageX :
   -- both sides are induced by the unique morphism from `⊥ ≤ q + 1` to `q ≤ ⊤`
   congr 1
 
-/-- The edge map `X.abutmentToFirstPageX` vanishes on the piece `F_q H^n` of the filtration. -/
+/-- The edge map {lean}`X.abutmentToFirstPageX` vanishes on the piece $`F_q H^n` of the filtration.
+-/
 @[reassoc (attr := simp)]
 lemma abutmentFiltrationι_abutmentToFirstPageX :
     X.abutmentFiltrationι pq.2 n ≫ X.abutmentToFirstPageX pq n hn h₀ h₁ = 0 := by
@@ -131,9 +151,9 @@ lemma abutmentFiltrationι_abutmentToFirstPageX :
     (homOfLE (le_top : (pq.2 : EInt) ≤ ⊤)) n), pOpcycles_abutmentFiltrationι_assoc,
     abutmentToFirstPageX, X.zero₂_assoc, zero_comp, comp_zero]
 
-/-- **The kernel of the edge map.** The sequence `F_q H^n ⟶ H^n(⊥ ≤ ⊤) ⟶ E₂^{p,q}`, the embedding
-of the piece `F_q H^n` of the filtration followed by the edge map `X.abutmentToFirstPageX`, is
-exact. -/
+/-- *The kernel of the edge map.* The sequence
+$`F_q H^n \longrightarrow H^n(\bot \le \top) \longrightarrow E_2^{p,q}`, the embedding of the piece
+$`F_q H^n` of the filtration followed by the edge map {lean}`X.abutmentToFirstPageX`, is exact. -/
 theorem abutmentToFirstPageX_exact :
     (ShortComplex.mk _ _ (X.abutmentFiltrationι_abutmentToFirstPageX pq n hn h₀ h₁)).Exact := by
   have := X.isIso_H_map_twoδ₂Toδ₁_of_isZero pq n h₀ h₁
@@ -154,8 +174,8 @@ variable {Y : SpectralObject C EInt} (φ : X ⟶ Y)
   (h₀' : IsZero ((Y.H (n - 1)).obj (mk₁ (homOfLE (le_top : ((pq.2 + 1 : ℤ) : EInt) ≤ ⊤)))))
   (h₁' : IsZero ((Y.H n).obj (mk₁ (homOfLE (le_top : ((pq.2 + 1 : ℤ) : EInt) ≤ ⊤)))))
 
-/-- **Naturality of the edge map.** The edge maps `abutmentToFirstPageX` commute with the maps
-induced by a morphism `φ` of spectral objects on the abutments and on the first pages. -/
+/-- *Naturality of the edge map.* The edge maps {name}`abutmentToFirstPageX` commute with the maps
+induced by a morphism {lean}`φ` of spectral objects on the abutments and on the first pages. -/
 @[reassoc]
 lemma abutmentToFirstPageX_naturality :
     (φ.hom n).app (mk₁ (homOfLE (bot_le : (⊥ : EInt) ≤ ⊤))) ≫
@@ -180,9 +200,9 @@ variable (pq : ℤ × ℤ) (n : ℤ) (hn : n = pq.1 + pq.2)
   (h₀ : IsZero ((X.H (n - 1)).obj (mk₁ (homOfLE (le_top : ((pq.2 + 1 : ℤ) : EInt) ≤ ⊤)))))
   (h₁ : IsZero ((X.H n).obj (mk₁ (homOfLE (le_top : ((pq.2 + 1 : ℤ) : EInt) ≤ ⊤)))))
 
-/-- The monomorphism `E_∞^{p,q} ⟶ E₂^{p,q}` from the graded piece `F_{q+1} H^n / F_q H^n` of the
-abutment to the first page, when `H^{n-1}(q + 1 ≤ ⊤)` vanishes: invert the top-index comparison,
-then apply the bottom-index monomorphism. -/
+/-- The monomorphism $`E_{\infty}^{p,q} \longrightarrow E_2^{p,q}` from the graded piece
+$`F_{q+1} H^n / F_q H^n` of the abutment to the first page, when $`H^{n-1}(q + 1 \le \top)`
+vanishes: invert the top-index comparison, then apply the bottom-index monomorphism. -/
 noncomputable def EInftyToFirstPageX :
     X.EInfty pq.2 n ⟶ ((X.spectralSequence coreE₂Cohomological).page 2).X pq :=
   (X.isoMapFourδ₄Toδ₃' ⊥ pq.2 ((pq.2 + 1 : ℤ) : EInt) ((pq.2 + 1 : ℤ) : EInt) ⊤
@@ -193,8 +213,9 @@ noncomputable def EInftyToFirstPageX :
       ((pq.2 + 1 : ℤ) : EInt) ((pq.2 + 1 : ℤ) : EInt) (congrArg _ (by omega)) rfl rfl
       (congrArg _ (by omega)) (n - 1) n (n + 1) hn).inv
 
-/-- The inclusion from `E_∞` to the first page is the inverse top-index comparison followed by
-the bottom-index comparison and the page identification, assuming only `H^{n-1}(q + 1 ≤ ⊤) = 0`.
+/-- The inclusion from $`E_{\infty}` to the first page is the inverse top-index comparison followed
+by the bottom-index comparison and the page identification, assuming only
+$`H^{n-1}(q + 1 \le \top) = 0`.
 -/
 lemma EInftyToFirstPageX_def :
     X.EInftyToFirstPageX pq n hn h₀ =
@@ -206,14 +227,16 @@ lemma EInftyToFirstPageX_def :
           ((pq.2 + 1 : ℤ) : EInt) ((pq.2 + 1 : ℤ) : EInt) (congrArg _ (by omega)) rfl rfl
           (congrArg _ (by omega)) (n - 1) n (n + 1) hn).inv := (rfl)
 
-/-- The map `X.EInftyToFirstPageX` from `E_∞^{p,q}` to the first page is a monomorphism. -/
+/-- The map {lean}`X.EInftyToFirstPageX` from $`E_{\infty}^{p,q}` to the first page is a
+monomorphism. -/
 instance mono_EInftyToFirstPageX : Mono (X.EInftyToFirstPageX pq n hn h₀) := by
   dsimp [EInftyToFirstPageX]
   infer_instance
 
-/-- **The edge map factors through `E_∞`.** The edge map `X.abutmentToFirstPageX` is the
-projection `X.abutmentToEInfty q n` of the abutment onto `E_∞^{p,q}`, followed by the
-monomorphism `X.EInftyToFirstPageX` into the first page. -/
+/-- *The edge map factors through $`E_{\infty}`.* The edge map {lean}`X.abutmentToFirstPageX` is the
+projection {name (full := CategoryTheory.Abelian.SpectralObject.abutmentToEInfty)}`abutmentToEInfty`
+of the abutment onto $`E_{\infty}^{p,q}`, followed by the monomorphism
+{lean}`X.EInftyToFirstPageX` into the first page. -/
 @[reassoc]
 lemma abutmentToEInfty_EInftyToFirstPageX :
     have := X.isIso_abutmentFiltrationι h₁
@@ -243,8 +266,8 @@ lemma abutmentToEInfty_EInftyToFirstPageX :
   -- The remaining bottom-index comparison is the first-page map on these classes.
   exact (X.H_map_comp_spectralSequenceFirstPageXIso_inv pq n hn).symm
 
-/-- The edge map from `E_∞^{n-a,a}` into the abutment, for `a < q` with `F_a H^n = 0`, followed by
-the edge map `X.abutmentToFirstPageX` to `E₂^{p,q}`, vanishes. -/
+/-- The edge map from $`E_{\infty}^{n-a,a}` into the abutment, for $`a < q` with $`F_a H^n = 0`,
+followed by the edge map {lean}`X.abutmentToFirstPageX` to $`E_2^{p,q}`, vanishes. -/
 @[reassoc (attr := simp)]
 lemma EInftyToAbutment_abutmentToFirstPageX (a : ℤ) (h : IsZero (X.abutmentFiltration a n))
     (ha : a < pq.2) :
@@ -254,12 +277,14 @@ lemma EInftyToAbutment_abutmentToFirstPageX (a : ℤ) (h : IsZero (X.abutmentFil
     ← X.abutmentFiltrationMapOfLE_ι (a + 1) pq.2 n (by omega)]
   simp only [Category.assoc, abutmentFiltrationι_abutmentToFirstPageX, comp_zero]
 
-/-- **Exactness at the abutment of the two edge maps.** Let `a < q` be such that the piece
-`F_a H^n` of the filtration vanishes, and the objects `E₂^{n-s,s}` of the first page vanish for
-`a < s < q`. Then the edge map `E_∞^{n-a,a} ⟶ H^n(⊥ ≤ ⊤)` (`X.EInftyToAbutment`), followed by the
-edge map `H^n(⊥ ≤ ⊤) ⟶ E₂^{p,q}` (`X.abutmentToFirstPageX`), is exact. For a first-quadrant
-spectral object, with `a = 0` and `q = n ≥ 1`, this is the exactness of
-`E_∞^{n,0} ⟶ H^n ⟶ E₂^{0,n}` when `E₂^{n-s,s} = 0` for `0 < s < n`. -/
+/-- *Exactness at the abutment of the two edge maps.* Let $`a < q` be such that the piece $`F_a H^n`
+of the filtration vanishes, and the objects $`E_2^{n-s,s}` of the first page vanish for
+$`a < s < q`. Then the edge map $`E_{\infty}^{n-a,a} \longrightarrow H^n(\bot \le \top)`
+({lean}`X.EInftyToAbutment`), followed by the edge map
+$`H^n(\bot \le \top) \longrightarrow E_2^{p,q}` ({lean}`X.abutmentToFirstPageX`), is exact. For a
+first-quadrant spectral object, with $`a = 0` and $`q = n \ge 1`, this is the exactness of
+$`E_{\infty}^{n,0} \longrightarrow H^n \longrightarrow E_2^{0,n}` when $`E_2^{n-s,s} = 0` for
+$`0 < s < n`. -/
 theorem EInftyToAbutment_abutmentToFirstPageX_exact (a : ℤ)
     (h : IsZero (X.abutmentFiltration a n)) (ha : a < pq.2)
     (hE : ∀ s : ℤ, a < s → s < pq.2 →

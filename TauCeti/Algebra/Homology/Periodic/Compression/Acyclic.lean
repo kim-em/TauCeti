@@ -8,25 +8,29 @@ module
 public import TauCeti.Algebra.Homology.HomologicalComplex.Basic
 public import TauCeti.Algebra.Homology.Periodic.Compression.Basic
 public import TauCeti.Algebra.Homology.ShortComplex.Preadditive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compression detects acyclicity
 
-In a preadditive category with homology, a strictly bounded cochain complex `K` is acyclic exactly
-when its `n`-periodic compression `Δₙ K` is acyclic
-(`TauCeti.PeriodicComplex.compression_acyclic_iff`). Exactness of the compression at the residue
-of `i` implies exactness of `K` at `i`, assuming only zero morphisms, a compression, and homology
-of `K` at `i` (`TauCeti.PeriodicComplex.exactAt_of_compression_exactAt`). Reflection of acyclicity
-follows degreewise (`TauCeti.PeriodicComplex.acyclic_of_compression_acyclic`).
-Both directions rest on the short complexes of `K` and of `Δₙ K`. The summand inclusions and
-projections are morphisms of short complexes
-(`TauCeti.PeriodicComplex.compressionScι`, `TauCeti.PeriodicComplex.compressionScπ`) because the
-differential of `Δₙ K` is induced summand by summand by the differential of `K`. Each short
-complex of `K` is a retract of the short complex of `Δₙ K` at its residue, the retractions of
-different degrees are orthogonal, and for a strictly bounded `K` the identity of the short complex
-of `Δₙ K` is the finite sum of their composites. The resulting decomposition of the homology of
-`Δₙ K` as a direct sum of homology objects of `K` is in
-`TauCeti.Algebra.Homology.Periodic.Compression.Homology`.
+In a preadditive category with homology, a strictly bounded cochain complex $`K` is acyclic exactly
+when its $`n`-periodic compression $`\Delta_n K` is acyclic
+({forward}`TauCeti.PeriodicComplex.compression_acyclic_iff`). Exactness of the compression at the
+residue of $`i` implies exactness of $`K` at $`i`, assuming only zero morphisms, a compression, and
+homology of $`K` at $`i` ({forward}`TauCeti.PeriodicComplex.exactAt_of_compression_exactAt`).
+Reflection of acyclicity follows degreewise
+({forward}`TauCeti.PeriodicComplex.acyclic_of_compression_acyclic`). Both directions rest on the
+short complexes of $`K` and of $`\Delta_n K`. The summand inclusions and projections are morphisms
+of short complexes ({forward}`TauCeti.PeriodicComplex.compressionScι`,
+{forward}`TauCeti.PeriodicComplex.compressionScπ`) because the differential of $`\Delta_n K` is
+induced summand by summand by the differential of $`K`. Each short complex of $`K` is a retract of
+the short complex of $`\Delta_n K` at its residue, the retractions of different degrees are
+orthogonal, and for a strictly bounded $`K` the identity of the short complex of $`\Delta_n K` is
+the finite sum of their composites. The resulting decomposition of the homology of $`\Delta_n K` as
+a direct sum of homology objects of $`K` is in
+{module -checked}`TauCeti.Algebra.Homology.Periodic.Compression.Homology`.
 
 This is the input needed to descend compression from bounded homotopy categories to bounded and
 periodic derived categories: compression preserves and reflects quasi-isomorphisms of bounded
@@ -34,7 +38,7 @@ complexes.
 
 ## References
 
-* T. Stai, *The triangulated hull of periodic complexes*, Mathematical Research Letters **25**
+* T. Stai, _The triangulated hull of periodic complexes_, Mathematical Research Letters *25*
   (2018), 199–236, Section 3.3.
 -/
 
@@ -52,9 +56,9 @@ section HasZeroMorphisms
 
 variable [HasZeroMorphisms C] (n : ℕ) (K : CochainComplex C ℤ) [HasCompression n K]
 
-/-- The projection of the short complex of the compression at `r`, with explicit neighbouring
-residues, onto the short complex of `K` at `i`, with explicit neighbouring degrees. It is zero
-when `i` does not lie in the residue class `r`. -/
+/-- The projection of the short complex of the compression at {lean}`r`, with explicit neighbouring
+residues, onto the short complex of {lean}`K` at {lean}`i`, with explicit neighbouring degrees. It
+is zero when {lean}`i` does not lie in the residue class {lean}`r`. -/
 noncomputable def compressionScπ (r : ZMod n) (i : ℤ) :
     (compression n K).sc' (r - 1) r (r + 1) ⟶ K.sc' (i - 1) i (i + 1) where
   τ₁ := πCompression n K (r - 1) (i - 1)
@@ -63,9 +67,9 @@ noncomputable def compressionScπ (r : ZMod n) (i : ℤ) :
   comm₁₂ := (d_πCompression n K _ _ (sub_add_cancel r 1) _ _ (sub_add_cancel i 1)).symm
   comm₂₃ := (d_πCompression n K _ _ rfl _ _ rfl).symm
 
-/-- The inclusion of the short complex of `K` at `i`, with explicit neighbouring degrees, into the
-short complex of the compression at `r`, with explicit neighbouring residues. It is zero when `i`
-does not lie in the residue class `r`. -/
+/-- The inclusion of the short complex of {lean}`K` at {lean}`i`, with explicit neighbouring
+degrees, into the short complex of the compression at {lean}`r`, with explicit neighbouring
+residues. It is zero when {lean}`i` does not lie in the residue class {lean}`r`. -/
 noncomputable def compressionScι (r : ZMod n) (i : ℤ) :
     K.sc' (i - 1) i (i + 1) ⟶ (compression n K).sc' (r - 1) r (r + 1) where
   τ₁ := ιCompressionOrZero n K (i - 1) (r - 1)
@@ -74,8 +78,8 @@ noncomputable def compressionScι (r : ZMod n) (i : ℤ) :
   comm₁₂ := ιCompressionOrZero_d n K _ _ (sub_add_cancel r 1) _ _ (sub_add_cancel i 1)
   comm₂₃ := ιCompressionOrZero_d n K _ _ rfl _ _ rfl
 
-/-- The projection of the short complex of the compression onto that of `K` vanishes in degrees
-outside the residue class. -/
+/-- The projection of the short complex of the compression onto that of {lean}`K` vanishes in
+degrees outside the residue class. -/
 @[simp]
 lemma compressionScπ_eq_zero (r : ZMod n) (i : ℤ) (hi : (i : ZMod n) ≠ r) :
     compressionScπ n K r i = 0 := by
@@ -84,7 +88,7 @@ lemma compressionScπ_eq_zero (r : ZMod n) (i : ℤ) (hi : (i : ZMod n) ≠ r) :
   · exact πCompression_eq_zero n K _ _ hi
   · exact πCompression_eq_zero n K _ _ fun h ↦ hi (by simpa using h)
 
-/-- The inclusion of the short complex of `K` into that of the compression vanishes in degrees
+/-- The inclusion of the short complex of {lean}`K` into that of the compression vanishes in degrees
 outside the residue class. -/
 @[simp]
 lemma compressionScι_eq_zero (r : ZMod n) (i : ℤ) (hi : (i : ZMod n) ≠ r) :
@@ -94,8 +98,8 @@ lemma compressionScι_eq_zero (r : ZMod n) (i : ℤ) (hi : (i : ZMod n) ≠ r) :
   · exact ιCompressionOrZero_eq_zero n K _ _ hi
   · exact ιCompressionOrZero_eq_zero n K _ _ fun h ↦ hi (by simpa using h)
 
-/-- The short complex of `K` at `i` is a retract of the short complex of the compression at the
-residue of `i`. -/
+/-- The short complex of {lean}`K` at {lean}`i` is a retract of the short complex of the compression
+at the residue of {lean}`i`. -/
 @[reassoc]
 lemma compressionScι_compressionScπ (r : ZMod n) (i : ℤ) (hi : (i : ZMod n) = r) :
     compressionScι n K r i ≫ compressionScπ n K r i = 𝟙 _ := by
@@ -105,8 +109,8 @@ lemma compressionScι_compressionScπ (r : ZMod n) (i : ℤ) (hi : (i : ZMod n) 
   · exact ιCompressionOrZero_πCompression n K _ _ rfl
   · exact ιCompressionOrZero_πCompression n K _ _ (by rw [Int.cast_add, Int.cast_one])
 
-/-- The retractions of the short complexes of `K` in two different degrees onto the short complex
-of the compression are orthogonal. -/
+/-- The retractions of the short complexes of {lean}`K` in two different degrees onto the short
+complex of the compression are orthogonal. -/
 @[reassoc]
 lemma compressionScι_compressionScπ_of_ne (r : ZMod n) {i j : ℤ} (hij : i ≠ j) :
     compressionScι n K r i ≫ compressionScπ n K r j = 0 := by
@@ -115,8 +119,8 @@ lemma compressionScι_compressionScπ_of_ne (r : ZMod n) {i j : ℤ} (hij : i �
   · exact ιCompressionOrZero_πCompression_of_ne n K _ hij
   · exact ιCompressionOrZero_πCompression_of_ne n K _ (by omega)
 
-/-- A cochain complex with homology at `i` is exact there when its `n`-periodic compression
-is exact at the residue of `i`. This holds in any category with zero morphisms. -/
+/-- A cochain complex with homology at {lean}`i` is exact there when its {lean}`n`-periodic
+compression is exact at the residue of {lean}`i`. This holds in any category with zero morphisms. -/
 theorem exactAt_of_compression_exactAt (i : ℤ) [K.HasHomology i]
     (h : (compression n K).ExactAt (i : ZMod n)) : K.ExactAt i := by
   have : (K.sc' (i - 1) i (i + 1)).HasHomology :=
@@ -132,7 +136,7 @@ theorem exactAt_of_compression_exactAt (i : ℤ) [K.HasHomology i]
     hZ.eq_of_tgt (ShortComplex.homologyMap (compressionScι n K i i)) 0, zero_comp] at this
   exact this.symm
 
-/-- A cochain complex with homology in every degree is acyclic when its `n`-periodic
+/-- A cochain complex with homology in every degree is acyclic when its {lean}`n`-periodic
 compression is acyclic. This holds in any category with zero morphisms. -/
 theorem acyclic_of_compression_acyclic [∀ i, K.HasHomology i]
     (h : (compression n K).Acyclic) : K.Acyclic :=
@@ -144,8 +148,9 @@ section Preadditive
 
 variable [Preadditive C] (n : ℕ) (K : CochainComplex C ℤ) [HasCompression n K]
 
-/-- The identity of the short complex of the compression at `r` is the sum over the degrees in
-`[a - 1, b + 1]` of the projections onto the short complexes of `K` followed by the inclusions. -/
+/-- The identity of the short complex of the compression at {lean}`r` is the sum over the degrees in
+$`[a - 1, b + 1]` of the projections onto the short complexes of {lean}`K` followed by the
+inclusions. -/
 lemma sum_compressionScπ_compressionScι (a b : ℤ) [K.IsStrictlyGE a] [K.IsStrictlyLE b]
     (r : ZMod n) :
     ∑ i ∈ Finset.Icc (a - 1) (b + 1), compressionScπ n K r i ≫ compressionScι n K r i = 𝟙 _ := by
@@ -174,7 +179,7 @@ lemma sum_compressionScπ_compressionScι (a b : ℤ) [K.IsStrictlyGE a] [K.IsSt
 
 variable [CategoryWithHomology C]
 
-/-- A strictly bounded cochain complex is acyclic exactly when its `n`-periodic compression is
+/-- A strictly bounded cochain complex is acyclic exactly when its {lean}`n`-periodic compression is
 acyclic. -/
 theorem compression_acyclic_iff (a b : ℤ) [K.IsStrictlyGE a] [K.IsStrictlyLE b] :
     (compression n K).Acyclic ↔ K.Acyclic := by

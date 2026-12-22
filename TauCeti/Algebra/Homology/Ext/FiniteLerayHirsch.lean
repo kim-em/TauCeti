@@ -21,9 +21,11 @@ set_option doc.verso true
 
 Given an exact functor $`\Phi : C \to D` between abelian categories, objects $`L : C` and $`F : D`,
 and a family of classes $`\theta : I \to \operatorname{TotalExt}(\Phi(L), F)`, the _Leray–Hirsch
-map_ `lerayHirsch Φ θ N : (⨁ _ : I, TotalExt N L) →+ TotalExt (Φ.obj N) F` sends $`of_i w` to
-`TotalExt.comp (TotalExt.map Φ w) (θ i)`. An object $`N : C` satisfies
-$`\operatorname{IsFiniteLerayHirsch}(\Phi, \theta, N)` if
+map_ {forward_lean (ns := CategoryTheory.Abelian)}`TotalExt.lerayHirsch Φ θ N`, of type
+{forward_lean (ns := CategoryTheory.Abelian)}`(⨁ _ : I, TotalExt N L) →+ TotalExt (Φ.obj N) F`,
+sends $`of_i w` to
+{forward_lean (ns := CategoryTheory.Abelian)}`TotalExt.comp (TotalExt.map Φ w) (θ i)`. An object
+$`N : C` satisfies $`\operatorname{IsFiniteLerayHirsch}(\Phi, \theta, N)` if
 $`\operatorname{lerayHirsch}(\Phi, \theta, N)` is bijective and $`\operatorname{TotalExt}(N, L)` is
 finite.
 
@@ -94,7 +96,7 @@ section LerayHirsch
 variable {I : Type uI} {L : C} {F : D} (θ : I → TotalExt.{w'} (Φ.obj L) F)
 
 /-- The Leray–Hirsch map {lean}`⨁ _ : I, TotalExt N L →+ TotalExt (Φ.obj N) F` sending $`of_i w` to
-`comp (map Φ w) (θ i)`. -/
+{forward_lean}`comp (map Φ w) (θ i)`. -/
 noncomputable def lerayHirsch (N : C) :
     (⨁ _ : I, TotalExt.{w} N L) →+ TotalExt.{w'} (Φ.obj N) F :=
   letI := Classical.decEq I

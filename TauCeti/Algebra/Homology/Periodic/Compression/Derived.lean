@@ -10,42 +10,48 @@ public import TauCeti.Algebra.Homology.Periodic.Compression.Acyclic
 public import TauCeti.Algebra.Homology.Periodic.Compression.Periodicity
 public import TauCeti.Algebra.Homology.Periodic.Compression.Triangulated
 public import TauCeti.Algebra.Homology.Periodic.Derived
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compression on derived categories
 
-Let `C` be an abelian category. The `n`-periodic compression `K^b(C) ⥤ K_n(C)` from the bounded
-homotopy category to the `n`-periodic homotopy category preserves and reflects
-quasi-isomorphisms (`TauCeti.PeriodicComplex.quasiIso_iff_trW_homotopyCompressionFunctor_map`):
-it is a triangle functor, and a bounded complex is acyclic exactly when its compression is.
-Since `K^b(C) ⥤ D^b(C)` is a localization at the quasi-isomorphisms, compression descends to a
-triangle functor `TauCeti.PeriodicComplex.derivedCompressionFunctor : D^b(C) ⥤ D_n(C)` from the
-bounded derived category to the `n`-periodic derived category, compatible with the localization
-functors up to the natural isomorphism
-`TauCeti.PeriodicComplex.derivedCompressionFunctorFactors`.
+Let $`C` be an abelian category. The $`n`-periodic compression $`K^b(C) \to K_n(C)` from the bounded
+homotopy category to the $`n`-periodic homotopy category preserves and reflects quasi-isomorphisms
+({forward}`TauCeti.PeriodicComplex.quasiIso_iff_trW_homotopyCompressionFunctor_map`): it is a
+triangle functor, and a bounded complex is acyclic exactly when its compression is. Since
+$`K^b(C) \to D^b(C)` is a localization at the quasi-isomorphisms, compression descends to a triangle
+functor {forward}`TauCeti.PeriodicComplex.derivedCompressionFunctor` $`\colon D^b(C) \to D_n(C)`
+from the bounded derived category to the $`n`-periodic derived category, compatible with the
+localization functors up to the natural isomorphism
+{forward}`TauCeti.PeriodicComplex.derivedCompressionFunctorFactors`.
 
-Compression on derived categories is invariant under the shift by any multiple `k` of `n`
-(`TauCeti.PeriodicComplex.derivedCompressionFunctorPeriodicityIso`): the periodicity isomorphism
-of `K^b(C) ⥤ K_n(C)` descends along `K^b(C) ⥤ D^b(C)`. Taking `k = n`, Keller's universal
-property of the orbit category descends compression to the orbit functor
-`D^b(C)/[n] ⥤ D_n(C)` (`TauCeti.PeriodicComplex.orbitDerivedCompressionFunctor`), which
-restricts to compression along the projection `D^b(C) ⥤ D^b(C)/[n]`. It is induced by the orbit
-functor `K^b(C)/[n] ⥤ K_n(C)`: the induced functor `K^b(C)/[n] ⥤ D^b(C)/[n]` followed by the
-derived orbit functor is the homotopy orbit functor followed by `K_n(C) ⥤ D_n(C)`
-(`TauCeti.PeriodicComplex.orbitDerivedCompressionFunctorFactors`). No hypothesis on `C` beyond
-abelianity is needed for these constructions. In finite global dimension the derived orbit functor
-is fully faithful (`TauCeti.PeriodicComplex.fullyFaithfulOrbitDerivedCompressionFunctor`, in
-`TauCeti.Algebra.Homology.Periodic.Compression.GlobalDimension`), generalizing Stai's Lemma 3.12.
+Compression on derived categories is invariant under the shift by any multiple $`k` of $`n`
+({forward}`TauCeti.PeriodicComplex.derivedCompressionFunctorPeriodicityIso`): the periodicity
+isomorphism of $`K^b(C) \to K_n(C)` descends along $`K^b(C) \to D^b(C)`. Taking $`k = n`, Keller's
+universal property of the orbit category descends compression to the orbit functor
+$`D^b(C)/[n] \to D_n(C)` ({forward}`TauCeti.PeriodicComplex.orbitDerivedCompressionFunctor`), which
+restricts to compression along the projection $`D^b(C) \to D^b(C)/[n]`. It is induced by the orbit
+functor $`K^b(C)/[n] \to K_n(C)`: the induced functor $`K^b(C)/[n] \to D^b(C)/[n]` followed by the
+derived orbit functor is the homotopy orbit functor followed by $`K_n(C) \to D_n(C)`
+({forward}`TauCeti.PeriodicComplex.orbitDerivedCompressionFunctorFactors`). No hypothesis on $`C`
+beyond abelianity is needed for these constructions. In finite global dimension the derived orbit
+functor is fully faithful
+({name (scope := "TauCeti.Algebra.Homology.Periodic.Compression.GlobalDimension")}`TauCeti.PeriodicComplex.fullyFaithfulOrbitDerivedCompressionFunctor`,
+in {module -checked}`TauCeti.Algebra.Homology.Periodic.Compression.GlobalDimension`), generalizing
+Stai's Lemma 3.12.
 
 ## References
 
-* B. Keller, *On triangulated orbit categories*, Documenta Mathematica **10** (2005),
+* B. Keller, _On triangulated orbit categories_, Documenta Mathematica *10* (2005),
   551–581, Section 1.
-* T. Stai, *The triangulated hull of periodic complexes*, Mathematical Research Letters **25**
+* T. Stai, _The triangulated hull of periodic complexes_, Mathematical Research Letters *25*
   (2018), 199–236, Section 3.3.
-* `derivedCompressionFunctorPeriodicityIso` is descended along the localization functor like
-  `TauCeti.PeriodicComplex.homotopyCompressionFunctorPeriodicityIso`
-  (`TauCeti.Algebra.Homology.Periodic.Compression.Periodicity`).
+* {forward (full := TauCeti.PeriodicComplex.derivedCompressionFunctorPeriodicityIso)}`derivedCompressionFunctorPeriodicityIso`
+  is descended along the localization functor like
+  {name}`TauCeti.PeriodicComplex.homotopyCompressionFunctorPeriodicityIso`
+  ({module}`TauCeti.Algebra.Homology.Periodic.Compression.Periodicity`).
 -/
 
 public section
@@ -72,7 +78,7 @@ theorem homotopyCompressionFunctor_obj_mem_subcategoryAcyclic_iff
     _root_.HomotopyCategory.quotient_obj_mem_subcategoryAcyclic_iff_acyclic]
 
 /-- The acyclic objects of the bounded homotopy category are the inverse image of the acyclic
-objects of the `n`-periodic homotopy category under compression. -/
+objects of the {lean}`n`-periodic homotopy category under compression. -/
 theorem subcategoryAcyclic_inverseImage_homotopyCompressionFunctor :
     (subcategoryAcyclic C n).inverseImage (homotopyCompressionFunctor n) =
       HomotopyCategory.Bounded.subcategoryAcyclic C :=
@@ -100,14 +106,14 @@ lemma homotopyCompressionFunctor_comp_Qh_inverts_quasiIso :
 
 variable [HasDerivedCategory.{w} C]
 
-/-- The `n`-periodic compression `D^b(C) ⥤ D_n(C)` from the bounded derived category to the
-`n`-periodic derived category, induced by the compression of bounded complexes. -/
+/-- The {lean}`n`-periodic compression $`D^b(C) \to D_n(C)` from the bounded derived category to the
+{lean}`n`-periodic derived category, induced by the compression of bounded complexes. -/
 noncomputable def derivedCompressionFunctor :
     _root_.DerivedCategory.Bounded C ⥤ DerivedCategory C n :=
   Localization.lift _ (homotopyCompressionFunctor_comp_Qh_inverts_quasiIso n)
     (TauCeti.DerivedCategory.Bounded.Qh C)
 
-/-- The compression `D^b(C) ⥤ D_n(C)` is induced by the compression `K^b(C) ⥤ K_n(C)`. -/
+/-- The compression $`D^b(C) \to D_n(C)` is induced by the compression $`K^b(C) \to K_n(C)`. -/
 noncomputable def derivedCompressionFunctorFactors :
     TauCeti.DerivedCategory.Bounded.Qh C ⋙ derivedCompressionFunctor (C := C) n ≅
       homotopyCompressionFunctor n ⋙ DerivedCategory.Qh C n :=
@@ -130,7 +136,7 @@ instance : NatTrans.CommShift (derivedCompressionFunctorFactors (C := C) n).hom 
     (homotopyCompressionFunctor n ⋙ DerivedCategory.Qh C n)
     (derivedCompressionFunctor n)).hom ℤ)
 
-/-- **Compression is a triangle functor on derived categories.** -/
+/-- *Compression is a triangle functor on derived categories.* -/
 instance : (derivedCompressionFunctor (C := C) n).IsTriangulated :=
   Functor.isTriangulated_of_precomp_iso (derivedCompressionFunctorFactors n)
 
@@ -139,9 +145,9 @@ section Periodicity
 variable (k : ℤ) (hk : (k : ZMod n) = 0)
 
 open TauCeti.DerivedCategory.Bounded in
-/-- The compression functor `D^b(C) ⥤ D_n(C)` is invariant under the shift by a multiple `k` of
-`n`. It is induced, along the localization functor `K^b(C) ⥤ D^b(C)`, by the periodicity
-isomorphism of the compression functor `K^b(C) ⥤ K_n(C)`. -/
+/-- The compression functor $`D^b(C) \to D_n(C)` is invariant under the shift by a multiple
+{lean}`k` of {lean}`n`. It is induced, along the localization functor $`K^b(C) \to D^b(C)`, by the
+periodicity isomorphism of the compression functor $`K^b(C) \to K_n(C)`. -/
 noncomputable def derivedCompressionFunctorPeriodicityIso :
     CategoryTheory.shiftFunctor (_root_.DerivedCategory.Bounded C) k ⋙ derivedCompressionFunctor n ≅
       derivedCompressionFunctor n :=
@@ -157,9 +163,9 @@ noncomputable def derivedCompressionFunctorPeriodicityIso :
       (derivedCompressionFunctorFactors n).symm)
 
 open TauCeti.DerivedCategory.Bounded in
-/-- On the image of a bounded homotopy class, the periodicity isomorphism of `D^b(C) ⥤ D_n(C)`
-is the image of the periodicity isomorphism of `K^b(C) ⥤ K_n(C)`, conjugated by the
-identifications `derivedCompressionFunctorFactors` of the two compressions. -/
+/-- On the image of a bounded homotopy class, the periodicity isomorphism of $`D^b(C) \to D_n(C)`
+is the image of the periodicity isomorphism of $`K^b(C) \to K_n(C)`, conjugated by the
+identifications {name}`derivedCompressionFunctorFactors` of the two compressions. -/
 @[simp]
 lemma derivedCompressionFunctorPeriodicityIso_hom_app_Qh_obj (K : HomotopyCategory.Bounded C) :
     (derivedCompressionFunctorPeriodicityIso n k hk).hom.app ((Qh C).obj K) =
@@ -172,8 +178,9 @@ lemma derivedCompressionFunctorPeriodicityIso_hom_app_Qh_obj (K : HomotopyCatego
 
 open TauCeti.DerivedCategory.Bounded in
 /-- On the image of a bounded homotopy class, the inverse of the periodicity isomorphism of
-`D^b(C) ⥤ D_n(C)` is the image of the inverse periodicity isomorphism of `K^b(C) ⥤ K_n(C)`,
-conjugated by the identifications `derivedCompressionFunctorFactors` of the two compressions. -/
+$`D^b(C) \to D_n(C)` is the image of the inverse periodicity isomorphism of $`K^b(C) \to K_n(C)`,
+conjugated by the identifications {name}`derivedCompressionFunctorFactors` of the two compressions.
+-/
 @[simp]
 lemma derivedCompressionFunctorPeriodicityIso_inv_app_Qh_obj (K : HomotopyCategory.Bounded C) :
     (derivedCompressionFunctorPeriodicityIso n k hk).inv.app ((Qh C).obj K) =
@@ -184,20 +191,21 @@ lemma derivedCompressionFunctorPeriodicityIso_inv_app_Qh_obj (K : HomotopyCatego
             (derivedCompressionFunctor n).map (((Qh C).commShiftIso k).hom.app K) := by
   simp [derivedCompressionFunctorPeriodicityIso]
 
-/-- The orbit functor `D^b(C)/[n] ⥤ D_n(C)`: the descent of the compression functor
-`D^b(C) ⥤ D_n(C)` to the orbit category, along its periodicity isomorphism for the shift by `n`.
-It restricts to compression along the projection `D^b(C) ⥤ D^b(C)/[n]`
-(`TauCeti.OrbitCategory.projectionCompLift`). -/
+/-- The orbit functor $`D^b(C)/[n] \to D_n(C)`: the descent of the compression functor
+$`D^b(C) \to D_n(C)` to the orbit category, along its periodicity isomorphism for the shift by
+{lean}`n`. It restricts to compression along the projection $`D^b(C) \to D^b(C)/[n]`
+({name}`TauCeti.OrbitCategory.projectionCompLift`). -/
 noncomputable abbrev orbitDerivedCompressionFunctor :
     OrbitCategory (_root_.DerivedCategory.Bounded C) n ⥤ DerivedCategory C n :=
   OrbitCategory.lift (derivedCompressionFunctor n)
     (derivedCompressionFunctorPeriodicityIso n n (by simp))
 
 open TauCeti.DerivedCategory.Bounded in
-/-- The orbit functor `D^b(C)/[n] ⥤ D_n(C)` is induced by the orbit functor
-`K^b(C)/[n] ⥤ K_n(C)`: the functor `K^b(C)/[n] ⥤ D^b(C)/[n]` induced by the localization
-`K^b(C) ⥤ D^b(C)`, followed by the derived orbit functor, is the homotopy orbit functor followed
-by the localization `K_n(C) ⥤ D_n(C)`. On components it is `derivedCompressionFunctorFactors`. -/
+/-- The orbit functor $`D^b(C)/[n] \to D_n(C)` is induced by the orbit functor
+$`K^b(C)/[n] \to K_n(C)`: the functor $`K^b(C)/[n] \to D^b(C)/[n]` induced by the localization
+$`K^b(C) \to D^b(C)`, followed by the derived orbit functor, is the homotopy orbit functor followed
+by the localization $`K_n(C) \to D_n(C)`. On components it is
+{name}`derivedCompressionFunctorFactors`. -/
 noncomputable def orbitDerivedCompressionFunctorFactors :
     OrbitCategory.map (Qh C) ⋙ orbitDerivedCompressionFunctor (C := C) n ≅
       orbitCompressionFunctor n ⋙ DerivedCategory.Qh C n :=
@@ -205,8 +213,8 @@ noncomputable def orbitDerivedCompressionFunctorFactors :
     simp [← Functor.map_comp_assoc]) ≪≫
     (OrbitCategory.liftCompIso _ _ _).symm
 
-/-- The component of `orbitDerivedCompressionFunctorFactors` at a bounded homotopy class is the
-component of `derivedCompressionFunctorFactors`. -/
+/-- The component of {name}`orbitDerivedCompressionFunctorFactors` at a bounded homotopy class is
+the component of {name}`derivedCompressionFunctorFactors`. -/
 @[simp]
 lemma orbitDerivedCompressionFunctorFactors_hom_app (K : HomotopyCategory.Bounded C) :
     (orbitDerivedCompressionFunctorFactors (C := C) n).hom.app ⟨K⟩ =
@@ -217,8 +225,8 @@ lemma orbitDerivedCompressionFunctorFactors_hom_app (K : HomotopyCategory.Bounde
   -- those of `Qh C` only after unfolding `map` and `lift`, so `simp` cannot cancel it.
   exact Category.comp_id _
 
-/-- The inverse component of `orbitDerivedCompressionFunctorFactors` at a bounded homotopy class
-is the inverse component of `derivedCompressionFunctorFactors`. -/
+/-- The inverse component of {name}`orbitDerivedCompressionFunctorFactors` at a bounded homotopy
+class is the inverse component of {name}`derivedCompressionFunctorFactors`. -/
 @[simp]
 lemma orbitDerivedCompressionFunctorFactors_inv_app (K : HomotopyCategory.Bounded C) :
     (orbitDerivedCompressionFunctorFactors (C := C) n).inv.app ⟨K⟩ =

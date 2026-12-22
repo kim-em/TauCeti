@@ -11,6 +11,9 @@ public import TauCeti.CategoryTheory.Exact.ExtensionClosed
 public import TauCeti.CategoryTheory.Exact.HomologicalComplex
 public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extensions of totally acyclic complexes
@@ -25,16 +28,16 @@ resolutions, its middle resolution is again complete.
 
 ## Main result
 
-* `CochainComplex.IsTotallyAcyclic.of_degreewise_split`: the middle complex in a degreewise split
-  extension of totally acyclic complexes is totally acyclic.
-* `CochainComplex.IsTotallyAcyclic.isExtensionClosed`: totally acyclic complexes form an
+* {forward}`CochainComplex.IsTotallyAcyclic.of_degreewise_split`: the middle complex in a degreewise
+  split extension of totally acyclic complexes is totally acyclic.
+* {forward}`CochainComplex.IsTotallyAcyclic.isExtensionClosed`: totally acyclic complexes form an
   extension-closed property for the componentwise split exact structure.
 
 ## References
 
-* Ragnar-Olaf Buchweitz, *Maximal Cohen--Macaulay Modules and Tate Cohomology*, Mathematical
-  Surveys and Monographs **262**, American Mathematical Society (2021), Section 4.
-* Charles A. Weibel, *An Introduction to Homological Algebra*, Lemma 2.2.8.
+* Ragnar-Olaf Buchweitz, _Maximal Cohen--Macaulay Modules and Tate Cohomology_, Mathematical
+  Surveys and Monographs *262*, American Mathematical Society (2021), Section 4.
+* Charles A. Weibel, _An Introduction to Homological Algebra_, Lemma 2.2.8.
 -/
 
 public section

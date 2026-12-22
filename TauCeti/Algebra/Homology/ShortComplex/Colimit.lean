@@ -9,29 +9,32 @@ public import Mathlib.Algebra.Homology.HomologicalComplexLimits
 public import Mathlib.Algebra.Homology.QuasiIso
 public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HomologyFunctorAccessible
 public import TauCeti.CategoryTheory.Limits.Shapes.Products
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homology and exact colimits
 
 Mathlib shows that homology of short complexes in an abelian category commutes with colimits of
 every shape whose colimits are exact (an instance of
-`Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HomologyFunctorAccessible`), and that taking
-the short complex of a homological complex at one degree preserves all existing colimits. This
-file deduces that homology of homological complexes commutes with such colimits, and reads off
+{module}`Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HomologyFunctorAccessible`), and that
+taking the short complex of a homological complex at one degree preserves all existing colimits.
+This file deduces that homology of homological complexes commutes with such colimits, and reads off
 quasi-isomorphisms out of a coproduct, coproducts of quasi-isomorphisms and, more generally,
 colimits of quasi-isomorphisms.
 
 ## Main results
 
-* `TauCeti.homologicalComplexHomologyFunctor_preservesColimitsOfShape`: homology of homological
-  complexes preserves colimits of any exact shape.
-* `TauCeti.quasiIsoAt_sigmaDesc_iff`: a map out of a coproduct is a quasi-isomorphism in a degree
-  exactly when its restrictions exhibit the homology of the target as the coproduct of the
+* {forward}`TauCeti.homologicalComplexHomologyFunctor_preservesColimitsOfShape`: homology of
+  homological complexes preserves colimits of any exact shape.
+* {forward}`TauCeti.quasiIsoAt_sigmaDesc_iff`: a map out of a coproduct is a quasi-isomorphism in a
+  degree exactly when its restrictions exhibit the homology of the target as the coproduct of the
   homologies of the summands.
-* `TauCeti.quasiIsoAt_sigmaMap_iff`: a coproduct of maps is a quasi-isomorphism in a degree exactly
-  when every map is.
-* `TauCeti.quasiIso_of_isColimit`: a morphism of colimits of diagrams of homological complexes
-  induced by an objectwise quasi-isomorphism is a quasi-isomorphism.
+* {forward}`TauCeti.quasiIsoAt_sigmaMap_iff`: a coproduct of maps is a quasi-isomorphism in a degree
+  exactly when every map is.
+* {forward}`TauCeti.quasiIso_of_isColimit`: a morphism of colimits of diagrams of homological
+  complexes induced by an objectwise quasi-isomorphism is a quasi-isomorphism.
 -/
 
 public section
@@ -58,10 +61,10 @@ section Coproduct
 variable {β : Type w} [HasColimitsOfShape (Discrete β) C] [HasExactColimitsOfShape (Discrete β) C]
   {c q} {K : β → HomologicalComplex C c} {L : HomologicalComplex C c}
 
-/-- **Quasi-isomorphisms out of a coproduct.** When coproducts indexed by `β` are exact, a map out
-of the coproduct of a family of homological complexes is a quasi-isomorphism in degree `q` exactly
-when its restrictions to the summands exhibit the homology of the target in degree `q` as the
-coproduct of the homologies of the summands. -/
+/-- *Quasi-isomorphisms out of a coproduct.* When coproducts indexed by {lean}`β` are exact, a map
+out of the coproduct of a family of homological complexes is a quasi-isomorphism in degree {lean}`q`
+exactly when its restrictions to the summands exhibit the homology of the target in degree {lean}`q`
+as the coproduct of the homologies of the summands. -/
 theorem quasiIsoAt_sigmaDesc_iff (f : ∀ b, K b ⟶ L) :
     QuasiIsoAt (Sigma.desc f) q ↔ Nonempty (IsColimit
       (Cofan.mk (L.homology q) fun b ↦ HomologicalComplex.homologyMap (f b) q)) := by
@@ -70,10 +73,10 @@ theorem quasiIsoAt_sigmaDesc_iff (f : ∀ b, K b ⟶ L) :
   rw [quasiIsoAt_iff_isIso_homologyMap, Cofan.nonempty_isColimit_iff_isIso_sigmaDesc]
   exact (isIso_comp_left_iff (sigmaComparison _ K) _).symm.trans (iff_of_eq (congrArg IsIso h))
 
-/-- **Coproducts of quasi-isomorphisms.** When coproducts indexed by `β` are exact, the coproduct
-of a family of maps of homological complexes is a quasi-isomorphism in degree `q` exactly when
-every map of the family is. Each map of the family is a retract of the coproduct, which gives one
-direction; homology commutes with the coproduct, which gives the other. -/
+/-- *Coproducts of quasi-isomorphisms.* When coproducts indexed by {lean}`β` are exact, the
+coproduct of a family of maps of homological complexes is a quasi-isomorphism in degree {lean}`q`
+exactly when every map of the family is. Each map of the family is a retract of the coproduct, which
+gives one direction; homology commutes with the coproduct, which gives the other. -/
 theorem quasiIsoAt_sigmaMap_iff {K L : β → HomologicalComplex C c} (f : ∀ b, K b ⟶ L b) :
     QuasiIsoAt (Limits.Sigma.map f) q ↔ ∀ b, QuasiIsoAt (f b) q := by
   classical
@@ -105,7 +108,7 @@ section Diagram
 
 variable {c} {F G : J ⥤ HomologicalComplex C c}
 
-/-- **Colimits of quasi-isomorphisms.** When colimits of shape `J` are exact, a morphism between
+/-- *Colimits of quasi-isomorphisms.* When colimits of shape {lean}`J` are exact, a morphism between
 the points of colimit cocones over two diagrams of homological complexes is a quasi-isomorphism
 as soon as it is compatible with a morphism of diagrams which is a quasi-isomorphism at every
 object: homology commutes with the two colimits. -/

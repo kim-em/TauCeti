@@ -6,31 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One-object homological complexes
 
-A square-zero endomorphism of an object in a category with zero morphisms determines a
-homological complex indexed by `Unit`, using the circular shape `ComplexShape.refl Unit`. This
-file provides that construction and records its unique object and differential.
+A square-zero endomorphism of an object in a category with zero morphisms determines a homological
+complex indexed by {name}`Unit`, using the circular shape {lean}`ComplexShape.refl Unit`. This file
+provides that construction and records its unique object and differential.
 
 ## Main definitions
 
-* `TauCeti.oneObjectHomologicalComplex`: the homological complex associated to a square-zero
-  endomorphism.
+* {forward}`TauCeti.oneObjectHomologicalComplex`: the homological complex associated to a
+  square-zero endomorphism.
 -/
 
 public section
 
 open CategoryTheory CategoryTheory.Limits
 
-/-- Membership in the relation of the one-object-per-index shape `ComplexShape.refl ι` is
+/-- Membership in the relation of the one-object-per-index shape {lean}`ComplexShape.refl ι` is
 decidable when equality of indices is. -/
 instance ComplexShape.refl.decidableRel {ι : Type*} [DecidableEq ι] :
     DecidableRel (ComplexShape.refl ι).Rel :=
   fun i j => inferInstanceAs (Decidable (i = j))
 
-/-- Every index of `ComplexShape.refl ι` is related to itself. -/
+/-- Every index of {lean}`ComplexShape.refl ι` is related to itself. -/
 theorem ComplexShape.refl_rel_self {ι : Type*} (i : ι) : (ComplexShape.refl ι).Rel i i :=
   rfl
 

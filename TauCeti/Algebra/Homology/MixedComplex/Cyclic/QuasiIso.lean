@@ -8,58 +8,70 @@ module
 public import TauCeti.Algebra.Homology.HomologySequenceLemmas
 public import TauCeti.Algebra.Homology.MixedComplex.SBI
 public import TauCeti.Algebra.Homology.ShortComplex.Colimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasi-isomorphism invariance of cyclic homology
 
-A morphism `f : M ⟶ N` of mixed complexes is a quasi-isomorphism when it induces isomorphisms on
-`b`-homology. This file shows that it then induces isomorphisms on cyclic homology: the chain map
-`CC(f) : CC(M) ⟶ CC(N)` is a quasi-isomorphism. Conversely, by Connes' `SBI` sequence, `f` is a
-quasi-isomorphism as soon as `CC(f)` is one.
+A morphism $`f : M \longrightarrow N` of mixed complexes is a quasi-isomorphism when it induces
+isomorphisms on $`b`-homology. This file shows that it then induces isomorphisms on cyclic homology:
+the chain map $`\operatorname{CC}(f) : \operatorname{CC}(M) \longrightarrow \operatorname{CC}(N)` is
+a quasi-isomorphism. Conversely, by Connes' $`SBI` sequence, $`f` is a quasi-isomorphism as soon as
+$`\operatorname{CC}(f)` is one.
 
 The mixed complexes are unbounded in both directions, so an induction on the degree is not
-available. Instead `CC(M)` is filtered by its columns: the subcomplex `F_p CC(M)` consists of the
-columns of `u ^ 0, …, u ^ (-(p - 1))`, so that its term in degree `n` is `⊕_{i < p} M_{n - 2 i}`.
-These subcomplexes are related by short exact sequences `0 ⟶ F_p ⟶ F_{p + 1} ⟶ M[2 p] ⟶ 0`,
-whose quotient is the column of `u ^ (-p)`, the `b`-complex `M` renumbered by `n ↦ n - 2 p`. By
-induction on `p`, the map induced by `f` on `F_p` is a quasi-isomorphism. The complex `CC(M)` is
-the colimit of the `F_p`, and in an abelian category in which colimits indexed by `ℕ` are exact,
-homology commutes with this colimit. This is the bounded-below column filtration argument of the
-classical proof. The exactness of sequential colimits holds for instance for modules over a ring.
+available. Instead $`\operatorname{CC}(M)` is filtered by its columns: the subcomplex
+$`F_p \operatorname{CC}(M)` consists of the columns of $`u^0, \ldots, u^{-(p - 1)}`, so that its
+term in degree $`n` is $`\bigoplus_{i < p} M_{n - 2 i}`. These subcomplexes are related by short
+exact sequences
+$`0 \longrightarrow F_p \longrightarrow F_{p + 1} \longrightarrow M[2 p] \longrightarrow 0`, whose
+quotient is the column of $`u^{-p}`, the $`b`-complex $`M` renumbered by $`n \mapsto n - 2 p`. By
+induction on $`p`, the map induced by $`f` on $`F_p` is a quasi-isomorphism. The complex
+$`\operatorname{CC}(M)` is the colimit of the $`F_p`, and in an abelian category in which colimits
+indexed by $`\mathbb{N}` are exact, homology commutes with this colimit. This is the bounded-below
+column filtration argument of the classical proof. The exactness of sequential colimits holds for
+instance for modules over a ring.
 
 ## Main definitions
 
-* `TauCeti.MixedComplex.cyclicTrunc`: the subcomplex `F_p CC(M)` of the first `p` columns, with
-  column inclusions `TauCeti.MixedComplex.cyclicTruncι`.
-* `TauCeti.MixedComplex.cyclicTruncToCyclic`: its inclusion into `CC(M)`.
-* `TauCeti.MixedComplex.cyclicTruncMapOfLE`: the inclusion `F_p CC(M) ⟶ F_q CC(M)` for `p ≤ q`.
-* `TauCeti.MixedComplex.cyclicTruncMap`: the map on `F_p` induced by a morphism of mixed
+* {forward}`TauCeti.MixedComplex.cyclicTrunc`: the subcomplex $`F_p \operatorname{CC}(M)` of the
+  first $`p` columns, with column inclusions {forward}`TauCeti.MixedComplex.cyclicTruncι`.
+* {forward}`TauCeti.MixedComplex.cyclicTruncToCyclic`: its inclusion into $`\operatorname{CC}(M)`.
+* {forward}`TauCeti.MixedComplex.cyclicTruncMapOfLE`: the inclusion
+  $`F_p \operatorname{CC}(M) \longrightarrow F_q \operatorname{CC}(M)` for $`p \le q`.
+* {forward}`TauCeti.MixedComplex.cyclicTruncMap`: the map on $`F_p` induced by a morphism of mixed
   complexes.
-* `TauCeti.MixedComplex.cyclicTruncDiagram`, `TauCeti.MixedComplex.cyclicTruncCocone`: the
-  filtration as a diagram indexed by `ℕ`, and its cocone with point `CC(M)`.
-* `TauCeti.MixedComplex.cyclicColumn`: the column of `u ^ (-p)` as a complex, `M[2 p]`.
-* `TauCeti.MixedComplex.cyclicTruncToCyclicColumn`: the projection `F_{p + 1} CC(M) ⟶ M[2 p]`.
-* `TauCeti.MixedComplex.cyclicTruncShortComplex`: the short complex
-  `F_p CC(M) ⟶ F_{p + 1} CC(M) ⟶ M[2 p]`.
+* {forward}`TauCeti.MixedComplex.cyclicTruncDiagram`,
+  {forward}`TauCeti.MixedComplex.cyclicTruncCocone`: the filtration as a diagram indexed by
+  $`\mathbb{N}`, and its cocone with point $`\operatorname{CC}(M)`.
+* {forward}`TauCeti.MixedComplex.cyclicColumn`: the column of $`u^{-p}` as a complex, $`M[2 p]`.
+* {forward}`TauCeti.MixedComplex.cyclicTruncToCyclicColumn`: the projection
+  $`F_{p + 1} \operatorname{CC}(M) \longrightarrow M[2 p]`.
+* {forward}`TauCeti.MixedComplex.cyclicTruncShortComplex`: the short complex
+  $`F_p \operatorname{CC}(M) \longrightarrow F_{p + 1} \operatorname{CC}(M) \longrightarrow M[2 p]`.
 
 ## Main results
 
-* `TauCeti.MixedComplex.isColimitCyclicTruncCocone`: `CC(M)` is the colimit of the `F_p`.
-* `TauCeti.MixedComplex.cyclicTruncShortComplex_shortExact`: the short complex is short exact.
-* `TauCeti.MixedComplex.quasiIso_cyclicTruncMap`: a quasi-isomorphism of mixed complexes induces
-  quasi-isomorphisms on every `F_p`.
-* `TauCeti.MixedComplex.quasiIso_cyclicMap`: a quasi-isomorphism of mixed complexes induces a
-  quasi-isomorphism of cyclic complexes, that is, isomorphisms on cyclic homology.
-* `TauCeti.MixedComplex.quasiIso_of_quasiIso_cyclicMap`: conversely, a morphism inducing a
+* {forward}`TauCeti.MixedComplex.isColimitCyclicTruncCocone`: $`\operatorname{CC}(M)` is the colimit
+  of the $`F_p`.
+* {forward}`TauCeti.MixedComplex.cyclicTruncShortComplex_shortExact`: the short complex is short
+  exact.
+* {forward}`TauCeti.MixedComplex.quasiIso_cyclicTruncMap`: a quasi-isomorphism of mixed complexes
+  induces quasi-isomorphisms on every $`F_p`.
+* {forward}`TauCeti.MixedComplex.quasiIso_cyclicMap`: a quasi-isomorphism of mixed complexes induces
+  a quasi-isomorphism of cyclic complexes, that is, isomorphisms on cyclic homology.
+* {forward}`TauCeti.MixedComplex.quasiIso_of_quasiIso_cyclicMap`: conversely, a morphism inducing a
   quasi-isomorphism of cyclic complexes is a quasi-isomorphism, in any abelian category with
   countable coproducts.
-* `TauCeti.MixedComplex.quasiIso_cyclicMap_iff`: the two statements together.
+* {forward}`TauCeti.MixedComplex.quasiIso_cyclicMap_iff`: the two statements together.
 
 ## References
 
-* J.-L. Loday and D. Quillen, *Cyclic homology and the Lie algebra homology of matrices*,
-  Comment. Math. Helv. 59 (1984), §1, pp. 568–570 (Theorem 1.6 for the `SBI` sequence).
-* M. Hoyois, *The homotopy fixed points of the circle action on Hochschild homology*,
+* J.-L. Loday and D. Quillen, _Cyclic homology and the Lie algebra homology of matrices_,
+  Comment. Math. Helv. 59 (1984), §1, pp. 568–570 (Theorem 1.6 for the $`SBI` sequence).
+* M. Hoyois, _The homotopy fixed points of the circle action on Hochschild homology_,
   arXiv:1506.07123v2, §2.
 -/
 
@@ -78,12 +90,13 @@ section Preadditive
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasCoproductsOfShape ℕ C]
   [HasFiniteCoproducts C] (M : MixedComplex C)
 
-/-- The term `⊕_{i < p} M_{n - 2 i}` of the subcomplex of the first `p` columns of `CC(M)`. -/
+/-- The term $`\bigoplus_{i < p} M_{n - 2 i}` of the subcomplex of the first {lean}`p` columns of
+$`\operatorname{CC}(M)`. -/
 private noncomputable abbrev cyclicTruncX (p : ℕ) (n : ℤ) : C :=
   ∐ fun i : Fin p ↦ M.complex.X (n - 2 * (i : ℕ))
 
-/-- The inclusion `M_{n - 2 i} ⟶ ⊕_{j < p} M_{n - 2 j}` of the column of `u ^ (-i)`, for
-`i < p`. -/
+/-- The inclusion $`M_{n - 2 i} \longrightarrow \bigoplus_{j < p} M_{n - 2 j}` of the column of
+$`u^{-i}`, for $`i < p`. -/
 private noncomputable def cyclicTruncXι {p : ℕ} (n : ℤ) (i : ℕ) (hi : i < p) :
     M.complex.X (n - 2 * i) ⟶ M.cyclicTruncX p n :=
   Sigma.ι (fun j : Fin p ↦ M.complex.X (n - 2 * (j : ℕ))) ⟨i, hi⟩
@@ -93,12 +106,13 @@ private lemma cyclicTruncX_hom_ext {p : ℕ} {n : ℤ} {Z : C} {f g : M.cyclicTr
     (h : ∀ i (hi : i < p), M.cyclicTruncXι n i hi ≫ f = M.cyclicTruncXι n i hi ≫ g) : f = g :=
   Sigma.hom_ext _ _ fun ⟨i, hi⟩ ↦ h i hi
 
-/-- The inclusion of the first `p` columns, `⊕_{i < p} M_{n - 2 i} ⟶ CC(M)_n`. -/
+/-- The inclusion of the first {lean}`p` columns,
+$`\bigoplus_{i < p} M_{n - 2 i} \longrightarrow \operatorname{CC}(M)_n`. -/
 private noncomputable def cyclicTruncIncl (p : ℕ) (n : ℤ) : M.cyclicTruncX p n ⟶ M.cyclic.X n :=
   Sigma.desc fun i ↦ M.cyclicι n i
 
-/-- The projection `CC(M)_n ⟶ ⊕_{i < p} M_{n - 2 i}` onto the first `p` columns, killing the
-others. It is not a chain map. -/
+/-- The projection $`\operatorname{CC}(M)_n \longrightarrow \bigoplus_{i < p} M_{n - 2 i}` onto the
+first {lean}`p` columns, killing the others. It is not a chain map. -/
 private noncomputable def cyclicTruncProj (p : ℕ) (n : ℤ) : M.cyclic.X n ⟶ M.cyclicTruncX p n :=
   M.cyclicDesc n fun i ↦ if hi : i < p then M.cyclicTruncXι n i hi else 0
 
@@ -125,7 +139,8 @@ private lemma cyclicTruncIncl_cyclicTruncProj_cyclicTruncIncl {p q : ℕ} (h : p
     simp (disch := omega) only [cyclicTruncXι_cyclicTruncIncl_assoc,
       cyclicι_cyclicTruncProj_of_lt_assoc, cyclicTruncXι_cyclicTruncIncl]
 
-/-- The differential of `CC(M)` maps the first `p` columns to the first `p` columns. -/
+/-- The differential of $`\operatorname{CC}(M)` maps the first {lean}`p` columns to the first
+{lean}`p` columns. -/
 @[reassoc]
 private lemma cyclicTruncIncl_d_cyclicTruncProj_cyclicTruncIncl (p : ℕ) (n m : ℤ) :
     M.cyclicTruncIncl p n ≫ M.cyclic.d n m ≫ M.cyclicTruncProj p m ≫ M.cyclicTruncIncl p m =
@@ -138,9 +153,9 @@ private lemma cyclicTruncIncl_d_cyclicTruncProj_cyclicTruncIncl (p : ℕ) (n m :
       cyclicι_d_succ, Preadditive.add_comp, Category.assoc, cyclicι_cyclicTruncProj_of_lt_assoc,
       cyclicTruncXι_cyclicTruncIncl]
 
-/-- The subcomplex `F_p CC(M)` of the cyclic complex consisting of the columns of
-`u ^ 0, …, u ^ (-(p - 1))`: its term in degree `n` is `⊕_{i < p} M_{n - 2 i}`, and its
-differential is the restriction of `b + u B`. -/
+/-- The subcomplex $`F_p \operatorname{CC}(M)` of the cyclic complex consisting of the columns of
+$`u^0, \ldots, u^{-(p - 1)}`: its term in degree $`n` is $`\bigoplus_{i < p} M_{n - 2 i}`, and its
+differential is the restriction of $`b + u B`. -/
 noncomputable def cyclicTrunc (p : ℕ) : ChainComplex C ℤ where
   X := M.cyclicTruncX p
   d n m := M.cyclicTruncIncl p n ≫ M.cyclic.d n m ≫ M.cyclicTruncProj p m
@@ -150,23 +165,25 @@ noncomputable def cyclicTrunc (p : ℕ) : ChainComplex C ℤ where
     rw [M.cyclicTruncIncl_d_cyclicTruncProj_cyclicTruncIncl_assoc]
     simp
 
-/-- The term of `F_p CC(M)` in degree `n` is `⊕_{i < p} M_{n - 2 i}`. -/
+/-- The term of $`F_p \operatorname{CC}(M)` in degree {lean}`n` is $`\bigoplus_{i < p} M_{n - 2 i}`.
+-/
 lemma cyclicTrunc_X (p : ℕ) (n : ℤ) :
     (M.cyclicTrunc p).X n = ∐ fun i : Fin p ↦ M.complex.X (n - 2 * (i : ℕ)) :=
   (rfl)
 
-/-- The inclusion `M_{n - 2 i} ⟶ F_p CC(M)_n` of the column of `u ^ (-i)`, for `i < p`. -/
+/-- The inclusion $`M_{n - 2 i} \longrightarrow F_p \operatorname{CC}(M)_n` of the column of
+$`u^{-i}`, for $`i < p`. -/
 noncomputable def cyclicTruncι {p : ℕ} (n : ℤ) (i : ℕ) (hi : i < p) :
     M.complex.X (n - 2 * i) ⟶ (M.cyclicTrunc p).X n :=
   M.cyclicTruncXι n i hi
 
-/-- Two morphisms out of `F_p CC(M)_n` agreeing on every column are equal. -/
+/-- Two morphisms out of $`F_p \operatorname{CC}(M)_n` agreeing on every column are equal. -/
 @[ext]
 lemma cyclicTrunc_hom_ext {p : ℕ} {n : ℤ} {Z : C} {f g : (M.cyclicTrunc p).X n ⟶ Z}
     (h : ∀ i (hi : i < p), M.cyclicTruncι n i hi ≫ f = M.cyclicTruncι n i hi ≫ g) : f = g :=
   M.cyclicTruncX_hom_ext h
 
-/-- On the `u ^ 0`-column the differential of `F_p CC(M)` is `b`. -/
+/-- On the $`u^0`-column the differential of $`F_p \operatorname{CC}(M)` is $`b`. -/
 @[reassoc (attr := simp)]
 lemma cyclicTruncι_d_zero {p : ℕ} (n m : ℤ) (hp : 0 < p) :
     M.cyclicTruncι n 0 hp ≫ (M.cyclicTrunc p).d n m =
@@ -175,8 +192,8 @@ lemma cyclicTruncι_d_zero {p : ℕ} (n m : ℤ) (hp : 0 < p) :
   simp (disch := omega) only [cyclicTruncXι_cyclicTruncIncl_assoc, cyclicι_d_zero_assoc,
     cyclicι_cyclicTruncProj_of_lt]
 
-/-- On the `u ^ (-(i + 1))`-column the differential of `F_p CC(M)` is `b` into the same column
-plus `B` into the column of `u ^ (-i)`. -/
+/-- On the $`u^{-(i + 1)}`-column the differential of $`F_p \operatorname{CC}(M)` is $`b` into the
+same column plus {name}`B` into the column of $`u^{-i}`. -/
 @[reassoc (attr := simp)]
 lemma cyclicTruncι_d_succ {p : ℕ} (n m : ℤ) (i : ℕ) (hi : i + 1 < p) :
     M.cyclicTruncι n (i + 1) hi ≫ (M.cyclicTrunc p).d n m =
@@ -192,21 +209,23 @@ lemma cyclicTruncι_d_succ {p : ℕ} (n m : ℤ) (i : ℕ) (hi : i + 1 < p) :
   -- (reducible transparency) does not take.
   rfl
 
-/-- The inclusion `F_p CC(M) ⟶ CC(M)` of the first `p` columns. -/
+/-- The inclusion $`F_p \operatorname{CC}(M) \longrightarrow \operatorname{CC}(M)` of the first
+{lean}`p` columns. -/
 noncomputable def cyclicTruncToCyclic (p : ℕ) : M.cyclicTrunc p ⟶ M.cyclic where
   f n := M.cyclicTruncIncl p n
   comm' n m _ := by
     simp only [cyclicTrunc, Category.assoc]
     rw [M.cyclicTruncIncl_d_cyclicTruncProj_cyclicTruncIncl]
 
-/-- The inclusion `F_p CC(M) ⟶ CC(M)` is the identity on each column. -/
+/-- The inclusion $`F_p \operatorname{CC}(M) \longrightarrow \operatorname{CC}(M)` is the identity
+on each column. -/
 @[reassoc (attr := simp)]
 lemma cyclicTruncι_cyclicTruncToCyclic_f {p : ℕ} (n : ℤ) (i : ℕ) (hi : i < p) :
     M.cyclicTruncι n i hi ≫ (M.cyclicTruncToCyclic p).f n = M.cyclicι n i :=
   M.cyclicTruncXι_cyclicTruncIncl n i hi
 
-/-- The inclusion `F_p CC(M) ⟶ F_q CC(M)` of the first `p` columns into the first `q` columns,
-for `p ≤ q`. -/
+/-- The inclusion $`F_p \operatorname{CC}(M) \longrightarrow F_q \operatorname{CC}(M)` of the first
+{lean}`p` columns into the first {lean}`q` columns, for $`p \le q`. -/
 noncomputable def cyclicTruncMapOfLE {p q : ℕ} (h : p ≤ q) :
     M.cyclicTrunc p ⟶ M.cyclicTrunc q where
   f n := M.cyclicTruncIncl p n ≫ M.cyclicTruncProj q n
@@ -215,21 +234,25 @@ noncomputable def cyclicTruncMapOfLE {p q : ℕ} (h : p ≤ q) :
     rw [M.cyclicTruncIncl_d_cyclicTruncProj_cyclicTruncIncl_assoc,
       M.cyclicTruncIncl_cyclicTruncProj_cyclicTruncIncl_assoc h]
 
-/-- The inclusion `F_p CC(M) ⟶ F_q CC(M)` is the identity on each column. -/
+/-- The inclusion $`F_p \operatorname{CC}(M) \longrightarrow F_q \operatorname{CC}(M)` is the
+identity on each column. -/
 @[reassoc (attr := simp)]
 lemma cyclicTruncι_cyclicTruncMapOfLE_f {p q : ℕ} (h : p ≤ q) (n : ℤ) (i : ℕ) (hi : i < p) :
     M.cyclicTruncι n i hi ≫ (M.cyclicTruncMapOfLE h).f n =
       M.cyclicTruncι n i (lt_of_lt_of_le hi h) :=
   (M.cyclicTruncXι_cyclicTruncIncl_assoc n i hi _).trans (M.cyclicι_cyclicTruncProj_of_lt n _)
 
-/-- The inclusions of the filtration are compatible with the inclusions into `CC(M)`. -/
+/-- The inclusions of the filtration are compatible with the inclusions into
+$`\operatorname{CC}(M)`. -/
 @[reassoc (attr := simp)]
 lemma cyclicTruncMapOfLE_cyclicTruncToCyclic {p q : ℕ} (h : p ≤ q) :
     M.cyclicTruncMapOfLE h ≫ M.cyclicTruncToCyclic q = M.cyclicTruncToCyclic p := by
   ext n i hi
   simp
 
-/-- The column filtration `F_0 CC(M) ⟶ F_1 CC(M) ⟶ ⋯` as a diagram indexed by `ℕ`. -/
+/-- The column filtration
+$`F_0 \operatorname{CC}(M) \longrightarrow F_1 \operatorname{CC}(M) \longrightarrow \cdots` as a
+diagram indexed by $`\mathbb{N}`. -/
 @[expose, simps]
 noncomputable def cyclicTruncDiagram : ℕ ⥤ ChainComplex C ℤ where
   obj p := M.cyclicTrunc p
@@ -241,7 +264,8 @@ noncomputable def cyclicTruncDiagram : ℕ ⥤ ChainComplex C ℤ where
     ext n i hi
     simp
 
-/-- The cocone over the column filtration given by the inclusions `F_p CC(M) ⟶ CC(M)`. -/
+/-- The cocone over the column filtration given by the inclusions
+$`F_p \operatorname{CC}(M) \longrightarrow \operatorname{CC}(M)`. -/
 @[expose, simps]
 noncomputable def cyclicTruncCocone : Cocone M.cyclicTruncDiagram where
   pt := M.cyclic
@@ -250,9 +274,9 @@ noncomputable def cyclicTruncCocone : Cocone M.cyclicTruncDiagram where
       naturality _ _ φ :=
         (M.cyclicTruncMapOfLE_cyclicTruncToCyclic (leOfHom φ)).trans (Category.comp_id _).symm }
 
-/-- The cyclic complex `CC(M)` is the colimit of its column filtration `F_p CC(M)`: in each
-degree, the coproduct `⊕_{i ≥ 0} M_{n - 2 i}` is the union of the finite coproducts
-`⊕_{i < p} M_{n - 2 i}`. -/
+/-- The cyclic complex $`\operatorname{CC}(M)` is the colimit of its column filtration
+$`F_p \operatorname{CC}(M)`: in each degree, the coproduct $`\bigoplus_{i \ge 0} M_{n - 2 i}` is the
+union of the finite coproducts $`\bigoplus_{i < p} M_{n - 2 i}`. -/
 noncomputable def isColimitCyclicTruncCocone : IsColimit M.cyclicTruncCocone :=
   HomologicalComplex.isColimitOfEval _ _ fun n ↦
     { desc s := M.cyclicDesc n fun i ↦ M.cyclicTruncι n i (Nat.lt_succ_self i) ≫ s.ι.app (i + 1)
@@ -276,7 +300,8 @@ noncomputable def isColimitCyclicTruncCocone : IsColimit M.cyclicTruncCocone :=
 
 variable {M} {N P : MixedComplex C}
 
-/-- The component in degree `n` of the map `F_p CC(M) ⟶ F_p CC(N)` induced by a morphism of mixed
+/-- The component in degree {lean}`n` of the map
+$`F_p \operatorname{CC}(M) \longrightarrow F_p \operatorname{CC}(N)` induced by a morphism of mixed
 complexes, acting on each column. -/
 private noncomputable def cyclicTruncMapF (f : M ⟶ N) (p : ℕ) (n : ℤ) :
     (M.cyclicTrunc p).X n ⟶ (N.cyclicTrunc p).X n :=
@@ -287,8 +312,8 @@ private lemma cyclicTruncι_cyclicTruncMapF (f : M ⟶ N) {p : ℕ} (n : ℤ) (i
     M.cyclicTruncι n i hi ≫ cyclicTruncMapF f p n = f.hom.f _ ≫ N.cyclicTruncι n i hi :=
   Limits.Sigma.ι_map (fun i : Fin p ↦ f.hom.f (n - 2 * (i : ℕ))) ⟨i, hi⟩
 
-/-- The chain map `F_p CC(M) ⟶ F_p CC(N)` induced by a morphism of mixed complexes, acting on each
-column. -/
+/-- The chain map $`F_p \operatorname{CC}(M) \longrightarrow F_p \operatorname{CC}(N)` induced by a
+morphism of mixed complexes, acting on each column. -/
 noncomputable def cyclicTruncMap (f : M ⟶ N) (p : ℕ) : M.cyclicTrunc p ⟶ N.cyclicTrunc p where
   f n := cyclicTruncMapF f p n
   comm' n m _ := by
@@ -298,19 +323,19 @@ noncomputable def cyclicTruncMap (f : M ⟶ N) (p : ℕ) : M.cyclicTrunc p ⟶ N
     · simp [cyclicTruncι_cyclicTruncMapF_assoc, cyclicTruncι_cyclicTruncMapF,
         Preadditive.add_comp, Preadditive.comp_add]
 
-/-- The components of the chain map induced on `F_p` by a morphism of mixed complexes. -/
+/-- The components of the chain map induced on $`F_p` by a morphism of mixed complexes. -/
 @[reassoc (attr := simp)]
 lemma cyclicTruncι_cyclicTruncMap_f (f : M ⟶ N) {p : ℕ} (n : ℤ) (i : ℕ) (hi : i < p) :
     M.cyclicTruncι n i hi ≫ (cyclicTruncMap f p).f n = f.hom.f _ ≫ N.cyclicTruncι n i hi :=
   cyclicTruncι_cyclicTruncMapF f n i hi
 
-/-- The identity of a mixed complex induces the identity of `F_p CC`. -/
+/-- The identity of a mixed complex induces the identity of $`F_p \operatorname{CC}`. -/
 @[simp]
 lemma cyclicTruncMap_id (p : ℕ) : cyclicTruncMap (𝟙 M) p = 𝟙 (M.cyclicTrunc p) := by
   ext n i hi
   simp
 
-/-- `F_p CC` takes composites of morphisms of mixed complexes to composites. -/
+/-- $`F_p \operatorname{CC}` takes composites of morphisms of mixed complexes to composites. -/
 @[simp]
 lemma cyclicTruncMap_comp (f : M ⟶ N) (g : N ⟶ P) (p : ℕ) :
     cyclicTruncMap (f ≫ g) p = cyclicTruncMap f p ≫ cyclicTruncMap g p := by
@@ -324,7 +349,8 @@ lemma cyclicTruncMapOfLE_naturality (f : M ⟶ N) {p q : ℕ} (h : p ≤ q) :
   ext n i hi
   simp
 
-/-- The inclusions `F_p CC ⟶ CC` are natural in the mixed complex. -/
+/-- The inclusions $`F_p \operatorname{CC} \longrightarrow \operatorname{CC}` are natural in the
+mixed complex. -/
 @[reassoc]
 lemma cyclicTruncToCyclic_naturality (f : M ⟶ N) (p : ℕ) :
     cyclicTruncMap f p ≫ N.cyclicTruncToCyclic p = M.cyclicTruncToCyclic p ≫ cyclicMap f := by
@@ -340,14 +366,14 @@ noncomputable def cyclicTruncDiagramMap (f : M ⟶ N) :
 
 variable (M)
 
-/-- The `b`-complex `M[2 p]`: its term in degree `n` is `M_{n - 2 p}`, with the differential `b`.
-It is the restriction of `(M, b)` along the renumbering `n ↦ n - 2 p`, and the quotient
-`F_{p + 1} CC(M) / F_p CC(M)`, the column of `u ^ (-p)`. -/
+/-- The $`b`-complex $`M[2 p]`: its term in degree $`n` is $`M_{n - 2 p}`, with the differential
+$`b`. It is the restriction of $`(M, b)` along the renumbering $`n \mapsto n - 2 p`, and the
+quotient $`F_{p + 1} \operatorname{CC}(M) / F_p \operatorname{CC}(M)`, the column of $`u^{-p}`. -/
 noncomputable abbrev cyclicColumn (p : ℕ) : ChainComplex C ℤ :=
   M.complex.restriction (ComplexShape.embeddingDown'Add 1 (-(2 * p : ℤ)))
 
-/-- The component in degree `n` of the projection `F_{p + 1} CC(M) ⟶ M[2 p]` onto the column of
-`u ^ (-p)`. -/
+/-- The component in degree {lean}`n` of the projection
+$`F_{p + 1} \operatorname{CC}(M) \longrightarrow M[2 p]` onto the column of $`u^{-p}`. -/
 private noncomputable def cyclicTruncToCyclicColumnF (p : ℕ) (n : ℤ) :
     (M.cyclicTrunc (p + 1)).X n ⟶ (M.cyclicColumn p).X n :=
   Sigma.desc fun i : Fin (p + 1) ↦
@@ -367,8 +393,9 @@ private lemma cyclicTruncι_cyclicTruncToCyclicColumnF_self (p : ℕ) (n : ℤ) 
         (by rw [ComplexShape.embeddingDown'Add_f]; omega : _ = n - 2 * (p : ℤ))).inv :=
   (Sigma.ι_comp_desc _ (⟨p, Nat.lt_succ_self p⟩ : Fin (p + 1))).trans (dite_eq_left rfl)
 
-/-- The projection `F_{p + 1} CC(M) ⟶ M[2 p]` onto the column of `u ^ (-p)`, a chain map since the
-differential of `CC(M)` only moves columns towards `u ^ 0`. -/
+/-- The projection $`F_{p + 1} \operatorname{CC}(M) \longrightarrow M[2 p]` onto the column of
+$`u^{-p}`, a chain map since the differential of $`\operatorname{CC}(M)` only moves columns towards
+$`u^0`. -/
 noncomputable def cyclicTruncToCyclicColumn (p : ℕ) :
     M.cyclicTrunc (p + 1) ⟶ M.cyclicColumn p where
   f n := M.cyclicTruncToCyclicColumnF p n
@@ -394,14 +421,16 @@ noncomputable def cyclicTruncToCyclicColumn (p : ℕ) :
           cyclicTruncι_cyclicTruncToCyclicColumnF_self_assoc,
           cyclicTruncι_cyclicTruncToCyclicColumnF_of_lt, comp_zero, add_zero, Iso.inv_hom_id_assoc]
 
-/-- The projection `F_{p + 1} CC(M) ⟶ M[2 p]` vanishes on the columns of `u ^ (-i)` for `i < p`. -/
+/-- The projection $`F_{p + 1} \operatorname{CC}(M) \longrightarrow M[2 p]` vanishes on the columns
+of $`u^{-i}` for $`i < p`. -/
 @[reassoc (attr := simp)]
 lemma cyclicTruncι_cyclicTruncToCyclicColumn_f_of_lt {p : ℕ} (n : ℤ) (i : ℕ) (hi : i < p) :
     M.cyclicTruncι n i (by omega) ≫ (M.cyclicTruncToCyclicColumn p).f n = 0 :=
   M.cyclicTruncι_cyclicTruncToCyclicColumnF_of_lt n i hi
 
-/-- On the column of `u ^ (-p)`, the projection `F_{p + 1} CC(M) ⟶ M[2 p]` is the identification
-of `M_{n - 2 p}` with the term of `M[2 p]` in degree `n`. -/
+/-- On the column of $`u^{-p}`, the projection
+$`F_{p + 1} \operatorname{CC}(M) \longrightarrow M[2 p]` is the identification of $`M_{n - 2 p}`
+with the term of $`M[2 p]` in degree {lean}`n`. -/
 @[reassoc (attr := simp)]
 lemma cyclicTruncι_cyclicTruncToCyclicColumn_f_self (p : ℕ) (n : ℤ) :
     M.cyclicTruncι n p (Nat.lt_succ_self p) ≫ (M.cyclicTruncToCyclicColumn p).f n =
@@ -409,8 +438,8 @@ lemma cyclicTruncι_cyclicTruncToCyclicColumn_f_self (p : ℕ) (n : ℤ) :
         (by rw [ComplexShape.embeddingDown'Add_f]; omega : _ = n - 2 * (p : ℤ))).inv :=
   M.cyclicTruncι_cyclicTruncToCyclicColumnF_self p n
 
-/-- Including the first `p` columns into the first `p + 1` columns and then projecting onto the
-column of `u ^ (-p)` gives zero. -/
+/-- Including the first {lean}`p` columns into the first $`p + 1` columns and then projecting onto
+the column of $`u^{-p}` gives zero. -/
 @[reassoc (attr := simp)]
 lemma cyclicTruncMapOfLE_cyclicTruncToCyclicColumn (p : ℕ) :
     M.cyclicTruncMapOfLE (Nat.le_succ p) ≫ M.cyclicTruncToCyclicColumn p = 0 := by
@@ -419,14 +448,16 @@ lemma cyclicTruncMapOfLE_cyclicTruncToCyclicColumn (p : ℕ) :
     HomologicalComplex.zero_f, comp_zero]
   exact M.cyclicTruncι_cyclicTruncToCyclicColumn_f_of_lt n i hi
 
-/-- The short complex `F_p CC(M) ⟶ F_{p + 1} CC(M) ⟶ M[2 p]`, given by the inclusion of the first
-`p` columns and the projection onto the column of `u ^ (-p)`. -/
+/-- The short complex
+$`F_p \operatorname{CC}(M) \longrightarrow F_{p + 1} \operatorname{CC}(M) \longrightarrow M[2 p]`,
+given by the inclusion of the first {lean}`p` columns and the projection onto the column of
+$`u^{-p}`. -/
 noncomputable abbrev cyclicTruncShortComplex (p : ℕ) : ShortComplex (ChainComplex C ℤ) :=
   ShortComplex.mk _ _ (M.cyclicTruncMapOfLE_cyclicTruncToCyclicColumn p)
 
-/-- The projection `CC(M)_n ⟶ F_p CC(M)_n` onto the first `p` columns, killing the others: the
-projection `cyclicTruncProj`, with its target written as the term of `F_p CC(M)`. It is not a
-chain map. -/
+/-- The projection $`\operatorname{CC}(M)_n \longrightarrow F_p \operatorname{CC}(M)_n` onto the
+first {lean}`p` columns, killing the others: the projection {name}`cyclicTruncProj`, with its target
+written as the term of $`F_p \operatorname{CC}(M)`. It is not a chain map. -/
 private noncomputable def cyclicTruncπ (p : ℕ) (n : ℤ) : M.cyclic.X n ⟶ (M.cyclicTrunc p).X n :=
   M.cyclicTruncProj p n
 
@@ -440,8 +471,10 @@ private lemma cyclicι_cyclicTruncπ_of_le {p : ℕ} (n : ℤ) {i : ℕ} (hi : p
     M.cyclicι n i ≫ M.cyclicTruncπ p n = 0 :=
   M.cyclicι_cyclicTruncProj_of_le n hi
 
-/-- In each degree, the short complex `F_p CC(M) ⟶ F_{p + 1} CC(M) ⟶ M[2 p]` is split by the
-projection onto the first `p` columns and the inclusion of the column of `u ^ (-p)`. -/
+/-- In each degree, the short complex
+$`F_p \operatorname{CC}(M) \longrightarrow F_{p + 1} \operatorname{CC}(M) \longrightarrow M[2 p]` is
+split by the projection onto the first {lean}`p` columns and the inclusion of the column of
+$`u^{-p}`. -/
 private noncomputable def cyclicTruncShortComplexSplitting (p : ℕ) (n : ℤ) :
     ((M.cyclicTruncShortComplex p).map (HomologicalComplex.eval C _ n)).Splitting where
   r := (M.cyclicTruncToCyclic (p + 1)).f n ≫ M.cyclicTruncπ p n
@@ -473,7 +506,7 @@ private noncomputable def cyclicTruncShortComplexSplitting (p : ℕ) (n : ℤ) :
 
 variable {M} {N : MixedComplex C}
 
-/-- The projection onto the column of `u ^ (-p)` is natural in the mixed complex. -/
+/-- The projection onto the column of $`u^{-p}` is natural in the mixed complex. -/
 @[reassoc]
 lemma cyclicTruncToCyclicColumn_naturality (f : M ⟶ N) (p : ℕ) :
     cyclicTruncMap f (p + 1) ≫ N.cyclicTruncToCyclicColumn p =
@@ -502,14 +535,15 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasCoproductsOfShape ℕ C]
   {M N : MixedComplex C}
 
 variable (M) in
-/-- The short complex `0 ⟶ F_p CC(M) ⟶ F_{p + 1} CC(M) ⟶ M[2 p] ⟶ 0` is short exact: it is split
-in each degree. -/
+/-- The short complex
+$`0 \longrightarrow F_p \operatorname{CC}(M) \longrightarrow F_{p + 1} \operatorname{CC}(M) \longrightarrow M[2 p] \longrightarrow 0`
+is short exact: it is split in each degree. -/
 lemma cyclicTruncShortComplex_shortExact (p : ℕ) : (M.cyclicTruncShortComplex p).ShortExact :=
   HomologicalComplex.shortExact_of_degreewise_shortExact _ fun n ↦
     (M.cyclicTruncShortComplexSplitting p n).shortExact
 
 /-- A quasi-isomorphism of mixed complexes induces a quasi-isomorphism on each subcomplex
-`F_p CC` of the first `p` columns of the cyclic complexes. -/
+$`F_p \operatorname{CC}` of the first {lean}`p` columns of the cyclic complexes. -/
 theorem quasiIso_cyclicTruncMap {f : M ⟶ N} (hf : quasiIso C f) (p : ℕ) :
     QuasiIso (cyclicTruncMap f p) := by
   induction p with
@@ -536,10 +570,11 @@ theorem quasiIso_cyclicTruncMap {f : M ⟶ N} (hf : quasiIso C f) (p : ℕ) :
     exact HomologicalComplex.HomologySequence.quasiIso_τ₂ φ
       (M.cyclicTruncShortComplex_shortExact p) (N.cyclicTruncShortComplex_shortExact p) ih this
 
-/-- **Quasi-isomorphism invariance of cyclic homology.** In an abelian category with countable
-coproducts in which colimits indexed by `ℕ` are exact (for instance modules over a ring), a
-quasi-isomorphism of mixed complexes induces a quasi-isomorphism of cyclic complexes
-`CC(f) : CC(M) ⟶ CC(N)`, that is, isomorphisms `HC_n(M) ≅ HC_n(N)` in every degree. -/
+/-- *Quasi-isomorphism invariance of cyclic homology.* In an abelian category with countable
+coproducts in which colimits indexed by $`\mathbb{N}` are exact (for instance modules over a ring),
+a quasi-isomorphism of mixed complexes induces a quasi-isomorphism of cyclic complexes
+$`\operatorname{CC}(f) : \operatorname{CC}(M) \longrightarrow \operatorname{CC}(N)`, that is,
+isomorphisms $`\operatorname{HC}_n(M) \cong \operatorname{HC}_n(N)` in every degree. -/
 theorem quasiIso_cyclicMap [HasColimitsOfShape ℕ C] [HasExactColimitsOfShape ℕ C]
     {f : M ⟶ N} (hf : quasiIso C f) : QuasiIso (cyclicMap f) := by
   have (p : ℕ) : QuasiIso ((cyclicTruncDiagramMap f).app p) := quasiIso_cyclicTruncMap hf p
@@ -547,8 +582,8 @@ theorem quasiIso_cyclicMap [HasColimitsOfShape ℕ C] [HasExactColimitsOfShape �
     (cyclicTruncDiagramMap f) (cyclicMap f) fun p ↦ (cyclicTruncToCyclic_naturality f p).symm
 
 /-- A morphism of mixed complexes inducing a quasi-isomorphism of cyclic complexes is a
-quasi-isomorphism: by Connes' `SBI` sequence, `b`-homology is determined by `CC` and its
-renumbering `CC[2]`. -/
+quasi-isomorphism: by Connes' $`SBI` sequence, $`b`-homology is determined by $`\operatorname{CC}`
+and its renumbering $`\operatorname{CC}[2]`. -/
 theorem quasiIso_of_quasiIso_cyclicMap {f : M ⟶ N} (hf : QuasiIso (cyclicMap f)) :
     quasiIso C f := by
   have : QuasiIso (HomologicalComplex.restrictionMap (cyclicMap f)
@@ -566,7 +601,7 @@ theorem quasiIso_of_quasiIso_cyclicMap {f : M ⟶ N} (hf : QuasiIso (cyclicMap f
 
 /-- A morphism of mixed complexes is a quasi-isomorphism if and only if it induces a
 quasi-isomorphism of cyclic complexes, in an abelian category with countable coproducts in which
-colimits indexed by `ℕ` are exact. -/
+colimits indexed by $`\mathbb{N}` are exact. -/
 theorem quasiIso_cyclicMap_iff [HasColimitsOfShape ℕ C] [HasExactColimitsOfShape ℕ C]
     (f : M ⟶ N) : QuasiIso (cyclicMap f) ↔ quasiIso C f :=
   ⟨quasiIso_of_quasiIso_cyclicMap, quasiIso_cyclicMap⟩

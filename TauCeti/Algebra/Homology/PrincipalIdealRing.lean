@@ -10,41 +10,46 @@ public import Mathlib.Algebra.Category.ModuleCat.Projective
 public import TauCeti.Algebra.Homology.Boundaries
 public import TauCeti.LinearAlgebra.FreeModule.PID
 import TauCeti.Algebra.Homology.Split
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complexes of projective modules over a principal ideal domain
 
-Let `K` be a homological complex of modules over a principal ideal ring `k` without zero divisors,
-of any shape.  Every module injecting into a projective `k`-module is free
-(`Module.Free.of_injective_of_projective_of_isPrincipalIdealRing`).  So when the term `Kᵢ` is
-projective, its cycles `Zᵢ` are free, hence projective.  When the term `Kⱼ` after `Kᵢ` is
-projective, the boundaries `Bⱼ ⊆ Kⱼ` are projective, so the short exact sequence
-`0 ⟶ Zᵢ ⟶ Kᵢ ⟶ Bⱼ ⟶ 0` splits and the cycles split off `Kᵢ`.
+Let $`K` be a homological complex of modules over a principal ideal ring $`k` without zero divisors,
+of any shape. Every module injecting into a projective $`k`-module is free
+({name}`Module.Free.of_injective_of_projective_of_isPrincipalIdealRing`). So when the term $`K_i` is
+projective, its cycles $`Z_i` are free, hence projective. When the term $`K_j` after $`K_i` is
+projective, the boundaries $`B_j \subseteq K_j` are projective, so the short exact sequence
+$`0 \longrightarrow Z_i \longrightarrow K_i \longrightarrow B_j \longrightarrow 0` splits and the
+cycles split off $`K_i`.
 
 These are the hypotheses of the universal coefficient sequence
-(`TauCeti.ChainComplex.exact_extToHomology_kronecker`), so it applies to every complex of free
-abelian groups, for instance to singular chains with integer coefficients.  The splitting of
-complexes (`HomologicalComplex.exists_homotopyEquiv_d_eq_zero`) additionally needs the homology to
-split off the cycles, which holds when the homology is projective
-(`HomologicalComplex.isSplitEpi_homologyπ_of_projective`).  Over a field the cycles split off for
-the simpler reason that all modules are semisimple (`TauCeti.Algebra.Homology.Semisimple`).
+({name (scope := "TauCeti.Algebra.Homology.UniversalCoefficient.Basic")}`TauCeti.ChainComplex.exact_extToHomology_kronecker`),
+so it applies to every complex of free abelian groups, for instance to singular chains with integer
+coefficients. The splitting of complexes ({name}`HomologicalComplex.exists_homotopyEquiv_d_eq_zero`)
+additionally needs the homology to split off the cycles, which holds when the homology is projective
+({name}`HomologicalComplex.isSplitEpi_homologyπ_of_projective`). Over a field the cycles split off
+for the simpler reason that all modules are semisimple
+({module -checked}`TauCeti.Algebra.Homology.Semisimple`).
 
 ## Main results
 
-* `HomologicalComplex.free_cycles_of_isPrincipalIdealRing`: the cycles of a projective term are
-  free.
-* `HomologicalComplex.isSplitMono_iCycles_of_isPrincipalIdealRing`: the cycles split off a term
-  when the next term is projective.
-* `HomologicalComplex.free_cokernel_iCycles_of_isPrincipalIdealRing`: the quotient of a term by
-  its cycles is free when the next term is projective.
-* `HomologicalComplex.free_homology_of_d_eq_zero` and
-  `ChainComplex.free_homology_of_isZero_X_succ`: when the incoming differential into a projective
-  term vanishes, its homology coincides with its cycles and is free, without any finiteness
-  assumption on rank.
+* {forward}`HomologicalComplex.free_cycles_of_isPrincipalIdealRing`: the cycles of a projective term
+  are free.
+* {forward}`HomologicalComplex.isSplitMono_iCycles_of_isPrincipalIdealRing`: the cycles split off a
+  term when the next term is projective.
+* {forward}`HomologicalComplex.free_cokernel_iCycles_of_isPrincipalIdealRing`: the quotient of a
+  term by its cycles is free when the next term is projective.
+* {forward}`HomologicalComplex.free_homology_of_d_eq_zero` and
+  {forward}`ChainComplex.free_homology_of_isZero_X_succ`: when the incoming differential into a
+  projective term vanishes, its homology coincides with its cycles and is free, without any
+  finiteness assumption on rank.
 
 ## References
 
-* C. Weibel, *An Introduction to Homological Algebra*, Section 3.6, where the same splitting
+* C. Weibel, _An Introduction to Homological Algebra_, Section 3.6, where the same splitting
   gives the Künneth and universal coefficient theorems for complexes of free abelian groups.
 -/
 
@@ -90,9 +95,10 @@ instance free_cokernel_iCycles_of_isPrincipalIdealRing [Module.Projective k (K.X
     (cokernel.desc (K.iCycles i) (K.d i (c.next i)) (K.iCycles_d _ _)).hom
     ((ModuleCat.mono_iff_injective _).mp inferInstance)
 
-/-- Over a principal ideal ring without zero divisors, if every differential into `K.X i` vanishes
-and `K.X i` is projective, then `K.homology i` is free: with no incoming boundaries, `K.homologyπ i`
-is an isomorphism from the free module of cycles `K.cycles i`. -/
+/-- Over a principal ideal ring without zero divisors, if every differential into {lean}`K.X i`
+vanishes and {lean}`K.X i` is projective, then {lean}`K.homology i` is free: with no incoming
+boundaries, {lean}`K.homologyπ i` is an isomorphism from the free module of cycles
+{lean}`K.cycles i`. -/
 theorem free_homology_of_d_eq_zero [Module.Projective k (K.X i)]
     (h : ∀ j, c.Rel j i → K.d j i = 0) : Module.Free k (K.homology i) := by
   have hd : K.d (c.prev i) i = 0 := by
@@ -102,7 +108,7 @@ theorem free_homology_of_d_eq_zero [Module.Projective k (K.X i)]
   exact .of_equiv (K.isoHomologyπ (c.prev i) i rfl hd).toLinearEquiv
 
 /-- Over a principal ideal ring without zero divisors, if every term with a differential into
-`K.X i` is zero and `K.X i` is projective, then `K.homology i` is free. -/
+{lean}`K.X i` is zero and {lean}`K.X i` is projective, then {lean}`K.homology i` is free. -/
 theorem free_homology_of_isZero_X [Module.Projective k (K.X i)]
     (h : ∀ j, c.Rel j i → IsZero (K.X j)) : Module.Free k (K.homology i) :=
   K.free_homology_of_d_eq_zero i fun j hj ↦ (h j hj).eq_of_src _ _
@@ -115,14 +121,14 @@ variable {k : Type u} [CommRing k] [NoZeroDivisors k] [IsPrincipalIdealRing k]
   {α : Type*} [AddRightCancelSemigroup α] [One α]
   (K : ChainComplex (ModuleCat.{v} k) α) (n : α)
 
-/-- Over a principal ideal ring without zero divisors, if `K.d (n + 1) n = 0` and `K.X n` is
-projective, then `K.homology n` is free. -/
+/-- Over a principal ideal ring without zero divisors, if {lean}`K.d (n + 1) n = 0` and
+{lean}`K.X n` is projective, then {lean}`K.homology n` is free. -/
 theorem free_homology_of_d_eq_zero [Module.Projective k (K.X n)] (h : K.d (n + 1) n = 0) :
     Module.Free k (K.homology n) :=
   HomologicalComplex.free_homology_of_d_eq_zero K n fun _ hj ↦ hj ▸ h
 
-/-- Over a principal ideal ring without zero divisors, if `K.X (n + 1)` is zero and `K.X n` is
-projective, then `K.homology n` is free. -/
+/-- Over a principal ideal ring without zero divisors, if {lean}`K.X (n + 1)` is zero and
+{lean}`K.X n` is projective, then {lean}`K.homology n` is free. -/
 theorem free_homology_of_isZero_X_succ [Module.Projective k (K.X n)] (h : IsZero (K.X (n + 1))) :
     Module.Free k (K.homology n) :=
   K.free_homology_of_d_eq_zero n (h.eq_of_src _ _)

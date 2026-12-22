@@ -11,48 +11,52 @@ public import TauCeti.Algebra.Homology.ModelCategory.MonoQuasiIso
 
 import TauCeti.Algebra.Homology.HomologicalComplex.QuasiIso
 import TauCeti.CategoryTheory.Abelian.GrothendieckCategory.SmallObjectArgument
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # K-injective resolutions in Grothendieck abelian categories
 
-Let `C` be a Grothendieck abelian category. Every morphism of unbounded cochain complexes in `C`
+Let $`C` be a Grothendieck abelian category. Every morphism of unbounded cochain complexes in $`C`
 factors functorially as a monomorphic quasi-isomorphism followed by a morphism with the right
-lifting property with respect to all monomorphic quasi-isomorphisms; these are the factorizations
-of the injective model structure on unbounded complexes. Applied to the morphism from a complex
-`K` to zero, this gives a monomorphic quasi-isomorphism from `K` to a K-injective complex of
-injective objects, functorial in `K`. Hence `C` has K-injective resolutions
-(`TauCeti.HasKInjectiveResolutions`), with no boundedness assumption. This applies to sheaves of
-modules over a sheaf of rings on a small site, which form a Grothendieck abelian category.
+lifting property with respect to all monomorphic quasi-isomorphisms; these are the factorizations of
+the injective model structure on unbounded complexes. Applied to the morphism from a complex $`K` to
+zero, this gives a monomorphic quasi-isomorphism from $`K` to a K-injective complex of injective
+objects, functorial in $`K`. Hence $`C` has K-injective resolutions
+({name}`TauCeti.HasKInjectiveResolutions`), with no boundedness assumption. This applies to sheaves
+of modules over a sheaf of rings on a small site, which form a Grothendieck abelian category.
 
 ## Main results
 
-* `CochainComplex.llp_rlp_monomorphisms_inf_quasiIso`: a morphism has the left lifting property
-  with respect to the morphisms which have the right lifting property with respect to the
+* {forward}`CochainComplex.llp_rlp_monomorphisms_inf_quasiIso`: a morphism has the left lifting
+  property with respect to the morphisms which have the right lifting property with respect to the
   monomorphic quasi-isomorphisms if and only if it is a monomorphic quasi-isomorphism.
-* `CochainComplex.exists_hasSmallObjectArgument_le_monomorphisms_inf_quasiIso_and_rlp_eq`: a
-  family of monomorphic quasi-isomorphisms to which the small object argument applies, with the
+* {forward}`CochainComplex.exists_hasSmallObjectArgument_le_monomorphisms_inf_quasiIso_and_rlp_eq`:
+  a family of monomorphic quasi-isomorphisms to which the small object argument applies, with the
   same right lifting property as all monomorphic quasi-isomorphisms.
-* `CochainComplex.monoQuasiIsoMapFactorizationDataRlp`: the functorial factorization.
-* `TauCeti.hasKInjectiveResolutions_of_isGrothendieckAbelian`: Grothendieck abelian categories
-  have K-injective resolutions.
-* `TauCeti.injectiveReplacement` and `TauCeti.ιInjectiveReplacement`: the resulting functorial
-  K-injective replacement, with its natural monomorphic quasi-isomorphism. A morphism is a
-  quasi-isomorphism exactly when its replacement is
-  (`TauCeti.quasiIso_injectiveReplacement_map_iff`).
+* {forward}`CochainComplex.monoQuasiIsoMapFactorizationDataRlp`: the functorial factorization.
+* {forward}`TauCeti.hasKInjectiveResolutions_of_isGrothendieckAbelian`: Grothendieck abelian
+  categories have K-injective resolutions.
+* {forward}`TauCeti.injectiveReplacement` and {forward}`TauCeti.ιInjectiveReplacement`: the
+  resulting functorial K-injective replacement, with its natural monomorphic quasi-isomorphism. A
+  morphism is a quasi-isomorphism exactly when its replacement is
+  ({forward}`TauCeti.quasiIso_injectiveReplacement_map_iff`).
 
 ## Implementation notes
 
-The small object argument is applied to a `w`-small family of monomorphic quasi-isomorphisms
-with the same right lifting property as all monomorphic quasi-isomorphisms
-(`CochainComplex.exists_isSmall_le_monomorphisms_inf_quasiIso_and_rlp_eq`). Its relative cell
+The small object argument is applied to a $`w`-small family of monomorphic quasi-isomorphisms with
+the same right lifting property as all monomorphic quasi-isomorphisms
+({name}`CochainComplex.exists_isSmall_le_monomorphisms_inf_quasiIso_and_rlp_eq`). Its relative cell
 complexes are monomorphic quasi-isomorphisms because these are stable under coproducts, pushouts,
 transfinite compositions and retracts. The argument follows the proof that Grothendieck abelian
 categories have enough injectives in Mathlib's
-`Mathlib.CategoryTheory.Abelian.GrothendieckCategory.EnoughInjectives`, by Joël Riou.
+{module -checked}`Mathlib.CategoryTheory.Abelian.GrothendieckCategory.EnoughInjectives`, by Joël
+Riou.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Proposition 1.3.5.3.
+* J. Lurie, _Higher Algebra_, Proposition 1.3.5.3.
 * [Stacks: Theorem 079P](https://stacks.math.columbia.edu/tag/079P).
 -/
 
@@ -161,10 +165,10 @@ private noncomputable def arrowToZero : CochainComplex C ℤ ⥤ Arrow (CochainC
   map f := Arrow.homMk f (𝟙 0)
 
 variable (C) in
-/-- The **functorial K-injective replacement** of unbounded complexes in a Grothendieck abelian
+/-- The *functorial K-injective replacement* of unbounded complexes in a Grothendieck abelian
 category: the middle object of the functorial factorization of the morphism from a complex to zero.
 It is a K-injective complex of injective objects, receiving a monomorphic quasi-isomorphism
-`TauCeti.ιInjectiveReplacement C` from the complex. -/
+{lean}`TauCeti.ιInjectiveReplacement C` from the complex. -/
 noncomputable def injectiveReplacement : CochainComplex C ℤ ⥤ CochainComplex C ℤ :=
   arrowToZero ⋙ (functorialFactorizationData
     (monomorphisms (CochainComplex C ℤ) ⊓ HomologicalComplex.quasiIso C (.up ℤ))

@@ -7,89 +7,102 @@ module
 
 public import Mathlib.LinearAlgebra.Quotient.Bilinear
 public import TauCeti.Algebra.Ring.NegOnePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degree-wise cohomology of a linear endomorphism and products on it
 
-Let `D` be a linear endomorphism of a module `M`, and let `G : ℤ → Submodule R M` be a family of
-homogeneous pieces. The degree-`i` cocycles of `D` are the elements of `G i` killed by `D`, the
-degree-`i` coboundaries are the images under `D` of elements of `G (i - 1)`, and the degree-`i`
-cohomology is the quotient of the first by the second (`LinearMap.cohomology`). This is the
-cohomology of the cochain convention, in which a differential raises degree by one.
+Let $`D` be a linear endomorphism of a module $`M`, and let
+$`G : \mathbb{Z} \to \operatorname{Submodule}(R, M)` be a family of homogeneous pieces. The
+degree-$`i` cocycles of $`D` are the elements of $`G(i)` killed by $`D`, the degree-$`i`
+coboundaries are the images under $`D` of elements of $`G(i - 1)`, and the degree-$`i` cohomology is
+the quotient of the first by the second ({forward}`LinearMap.cohomology`). This is the cohomology of
+the cochain convention, in which a differential raises degree by one.
 
-The definitions need no hypothesis on `D` or `G`; in particular `M` need not be the direct sum of
-the pieces `G i`. This covers completed modules, in which a completed combination need not be a
-sum of homogeneous ones. Unlike `TauCeti.gradedCochainComplex`, which assembles a differential of
-degree one into a cochain complex for Mathlib's categorical homology, these are concrete quotients
-whose elements are classes of elements of `M`, in the manner of `LinearMap.homology` (the homology
-of a square-zero endomorphism, in `TauCeti.Algebra.Homology.SquareZero`).
+The definitions need no hypothesis on $`D` or $`G`; in particular $`M` need not be the direct sum of
+the pieces $`G(i)`. This covers completed modules, in which a completed combination need not be a
+sum of homogeneous ones. Unlike
+{name (scope := "TauCeti.Algebra.Homology.GradedCochainComplex")}`TauCeti.gradedCochainComplex`,
+which assembles a differential of degree one into a cochain complex for Mathlib's categorical
+homology, these are concrete quotients whose elements are classes of elements of $`M`, in the manner
+of {name (scope := "TauCeti.Algebra.Homology.SquareZero")}`LinearMap.homology` (the homology of a
+square-zero endomorphism, in {module -checked}`TauCeti.Algebra.Homology.SquareZero`).
 
-A bilinear map `μ : M₁ → M₂ → M₀` which shifts degree by `ε` and obeys the Leibniz rule
-`D₀ (μ a b) = μ (D₁ a) b + (-1)^i μ a (D₂ b)` for `a` of degree `i` sends two cocycles to a
-cocycle, and a cocycle and a coboundary, in either order, to a coboundary. Hence it descends to a
-bilinear map `H^i × H^j → H^k` for `k = i + j + ε` (`LinearMap.cohomologyProduct`).
+A bilinear map $`\mu : M_1 \to M_2 \to M_0` which shifts degree by $`\varepsilon` and obeys the
+Leibniz rule $`D_0 (\mu a b) = \mu (D_1 a) b + (-1)^i \mu a (D_2 b)` for $`a` of degree $`i` sends
+two cocycles to a cocycle, and a cocycle and a coboundary, in either order, to a coboundary. Hence
+it descends to a bilinear map $`H^i \times H^j \to H^k` for $`k = i + j + \varepsilon`
+({forward}`LinearMap.cohomologyProduct`).
 
-A linear map `f : M₁ → M₀` which preserves degrees and commutes with the endomorphisms on
-homogeneous elements, `D₀ (f a) = f (D₁ a)`, sends cocycles to cocycles and coboundaries to
-coboundaries, so it induces a linear map on cohomology in each degree (`LinearMap.cohomologyMap`).
-Chain homotopic maps induce the same map on cohomology (`LinearMap.cohomologyMap_eq_of_homotopy`),
-so a chain homotopy equivalence induces an isomorphism of cohomology in each degree
-(`LinearMap.cohomologyEquiv`); for this it suffices that the two composites are the identity up to
-coboundaries on cocycles (`LinearMap.leftInverse_cohomologyMap`).
-If three such maps intertwine two products up to coboundaries on cocycles, then the induced maps
-intertwine the products on cohomology (`LinearMap.cohomologyMap_cohomologyProduct`), and so do
-one-sided inverses on cohomology of such maps, in the other direction
-(`LinearMap.cohomologyMap_cohomologyProduct_of_leftInverse`).
-Likewise, if the two composites `μ' (μ a b) c` and `ν' a (ν b c)` of products differ by a
-coboundary on cocycles, then the induced products on cohomology are associative
-(`LinearMap.cohomologyProduct_assoc`), and if `μ a b - (-1)^(i j) μ' b a` is a coboundary on
-cocycles of degrees `i` and `j`, then they are graded commutative
-(`LinearMap.cohomologyProduct_eq_negOnePowCast_smul_cohomologyProduct`). Two products which agree
-up to coboundaries on cocycles induce the same product on cohomology
-(`LinearMap.cohomologyProduct_eq_of_sub_mem_coboundaries`).
+A linear map $`f : M_1 \to M_0` which preserves degrees and commutes with the endomorphisms on
+homogeneous elements, $`D_0(f(a)) = f(D_1(a))`, sends cocycles to cocycles and coboundaries to
+coboundaries, so it induces a linear map on cohomology in each degree
+({forward}`LinearMap.cohomologyMap`). Chain homotopic maps induce the same map on cohomology
+({forward}`LinearMap.cohomologyMap_eq_of_homotopy`), so a chain homotopy equivalence induces an
+isomorphism of cohomology in each degree ({forward}`LinearMap.cohomologyEquiv`); for this it
+suffices that the two composites are the identity up to coboundaries on cocycles
+({forward}`LinearMap.leftInverse_cohomologyMap`). If three such maps intertwine two products up to
+coboundaries on cocycles, then the induced maps intertwine the products on cohomology
+({forward}`LinearMap.cohomologyMap_cohomologyProduct`), and so do one-sided inverses on cohomology
+of such maps, in the other direction
+({forward}`LinearMap.cohomologyMap_cohomologyProduct_of_leftInverse`). Likewise, if the two
+composites $`\mu'(\mu(a, b), c)` and $`\nu'(a, \nu(b, c))` of products differ by a coboundary on
+cocycles, then the induced products on cohomology are associative
+({forward}`LinearMap.cohomologyProduct_assoc`), and if $`\mu a b - (-1)^{i j} \mu' b a` is a
+coboundary on cocycles of degrees $`i` and $`j`, then they are graded commutative
+({forward}`LinearMap.cohomologyProduct_eq_negOnePowCast_smul_cohomologyProduct`). Two products which
+agree up to coboundaries on cocycles induce the same product on cohomology
+({forward}`LinearMap.cohomologyProduct_eq_of_sub_mem_coboundaries`).
 
 ## Main definitions
 
-* `LinearMap.cocycles`, `LinearMap.coboundaries`: the degree-`i` cocycles and coboundaries of a
-  linear endomorphism with respect to a family of homogeneous pieces.
-* `LinearMap.cohomology`: the degree-`i` cohomology.
-* `LinearMap.cohomologyProduct`: the product on cohomology induced by a bilinear map obeying the
-  Leibniz rule.
-* `LinearMap.cohomologyMap`: the map on cohomology induced by a degree-preserving linear map
-  commuting with the endomorphisms.
-* `LinearMap.cohomologyEquiv`: the isomorphism on cohomology induced by a homotopy equivalence.
+* {forward}`LinearMap.cocycles`, {forward}`LinearMap.coboundaries`: the degree-$`i` cocycles and
+  coboundaries of a linear endomorphism with respect to a family of homogeneous pieces.
+* {forward}`LinearMap.cohomology`: the degree-$`i` cohomology.
+* {forward}`LinearMap.cohomologyProduct`: the product on cohomology induced by a bilinear map
+  obeying the Leibniz rule.
+* {forward}`LinearMap.cohomologyMap`: the map on cohomology induced by a degree-preserving linear
+  map commuting with the endomorphisms.
+* {forward}`LinearMap.cohomologyEquiv`: the isomorphism on cohomology induced by a homotopy
+  equivalence.
 
 ## Main results
 
-* `LinearMap.coboundaries_le_cocycles`: coboundaries are cocycles for a differential of degree
-  one.
-* `LinearMap.cohomology_mk_eq_zero_iff`, `LinearMap.cohomology_mk_eq_mk_iff`: when the class of
-  a cocycle vanishes, and when two classes are equal.
-* `LinearMap.apply_mem_cocycles`, `LinearMap.apply_mem_coboundaries_of_left`,
-  `LinearMap.apply_mem_coboundaries_of_right`: products of cocycles are cocycles, and products
-  with a coboundary are coboundaries.
-* `LinearMap.cohomologyProduct_mk`: the product on cohomology is computed on representing
+* {forward}`LinearMap.coboundaries_le_cocycles`: coboundaries are cocycles for a differential of
+  degree one.
+* {forward}`LinearMap.cohomology_mk_eq_zero_iff`, {forward}`LinearMap.cohomology_mk_eq_mk_iff`: when
+  the class of a cocycle vanishes, and when two classes are equal.
+* {forward}`LinearMap.apply_mem_cocycles`, {forward}`LinearMap.apply_mem_coboundaries_of_left`,
+  {forward}`LinearMap.apply_mem_coboundaries_of_right`: products of cocycles are cocycles, and
+  products with a coboundary are coboundaries.
+* {forward}`LinearMap.cohomologyProduct_mk`: the product on cohomology is computed on representing
   cocycles.
-* `LinearMap.cohomologyMap_mk`: the induced map on cohomology is computed on representing cocycles.
-* `LinearMap.cohomologyMap_id`, `LinearMap.cohomologyMap_comp`: functoriality of the induced maps.
-* `LinearMap.cohomologyMap_comp_cohomologyMap`, `LinearMap.cohomologyMap_cohomologyMap`: composites
-  of induced maps, in the orientation used by `simp`.
-* `LinearMap.sub_mem_coboundaries_of_homotopy`,
-  `LinearMap.cohomologyMap_eq_of_sub_mem_coboundaries`, `LinearMap.cohomologyMap_eq_of_homotopy`:
-  homotopy invariance of the induced maps.
-* `LinearMap.leftInverse_cohomologyMap`: a left inverse up to coboundaries on cocycles induces a
-  left inverse on cohomology.
-* `LinearMap.bijective_cohomologyMap`: a homotopy equivalence induces bijections on cohomology.
-* `LinearMap.cohomologyMap_cohomologyProduct`: maps intertwining two products up to coboundaries
-  intertwine the products on cohomology.
-* `LinearMap.cohomologyMap_cohomologyProduct_of_leftInverse`: one-sided inverses of maps
-  intertwining the products on cohomology intertwine them in the other direction.
-* `LinearMap.cohomologyProduct_assoc`: products whose two composites differ by coboundaries on
-  cocycles induce associative products on cohomology.
-* `LinearMap.cohomologyProduct_eq_negOnePowCast_smul_cohomologyProduct`: products which commute
-  up to the Koszul sign and coboundaries on cocycles induce graded-commutative products on
+* {forward}`LinearMap.cohomologyMap_mk`: the induced map on cohomology is computed on representing
+  cocycles.
+* {forward}`LinearMap.cohomologyMap_id`, {forward}`LinearMap.cohomologyMap_comp`: functoriality of
+  the induced maps.
+* {forward}`LinearMap.cohomologyMap_comp_cohomologyMap`,
+  {forward}`LinearMap.cohomologyMap_cohomologyMap`: composites of induced maps, in the orientation
+  used by {tactic}`simp`.
+* {forward}`LinearMap.sub_mem_coboundaries_of_homotopy`,
+  {forward}`LinearMap.cohomologyMap_eq_of_sub_mem_coboundaries`,
+  {forward}`LinearMap.cohomologyMap_eq_of_homotopy`: homotopy invariance of the induced maps.
+* {forward}`LinearMap.leftInverse_cohomologyMap`: a left inverse up to coboundaries on cocycles
+  induces a left inverse on cohomology.
+* {forward}`LinearMap.bijective_cohomologyMap`: a homotopy equivalence induces bijections on
   cohomology.
-* `LinearMap.cohomologyProduct_eq_of_sub_mem_coboundaries`: products which agree up to
+* {forward}`LinearMap.cohomologyMap_cohomologyProduct`: maps intertwining two products up to
+  coboundaries intertwine the products on cohomology.
+* {forward}`LinearMap.cohomologyMap_cohomologyProduct_of_leftInverse`: one-sided inverses of maps
+  intertwining the products on cohomology intertwine them in the other direction.
+* {forward}`LinearMap.cohomologyProduct_assoc`: products whose two composites differ by coboundaries
+  on cocycles induce associative products on cohomology.
+* {forward}`LinearMap.cohomologyProduct_eq_negOnePowCast_smul_cohomologyProduct`: products which
+  commute up to the Koszul sign and coboundaries on cocycles induce graded-commutative products on
+  cohomology.
+* {forward}`LinearMap.cohomologyProduct_eq_of_sub_mem_coboundaries`: products which agree up to
   coboundaries on cocycles induce the same product on cohomology.
 -/
 
@@ -106,30 +119,30 @@ section Semiring
 variable {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
   (D : M →ₗ[R] M) (G : ℤ → Submodule R M) (i : ℤ)
 
-/-- The degree-`i` cocycles of an endomorphism `D` with respect to homogeneous pieces `G`: the
-elements of `G i` which `D` sends to zero. -/
+/-- The degree-{lean}`i` cocycles of an endomorphism {lean}`D` with respect to homogeneous pieces
+{lean}`G`: the elements of {lean}`G i` which {lean}`D` sends to zero. -/
 def cocycles : Submodule R M :=
   ker D ⊓ G i
 
-/-- The degree-`i` coboundaries of an endomorphism `D` with respect to homogeneous pieces `G`: the
-images under `D` of the elements of `G (i - 1)`. -/
+/-- The degree-{lean}`i` coboundaries of an endomorphism {lean}`D` with respect to homogeneous
+pieces {lean}`G`: the images under {lean}`D` of the elements of {lean}`G (i - 1)`. -/
 def coboundaries : Submodule R M :=
   (G (i - 1)).map D
 
 variable {D G i}
 
-/-- A cocycle of degree `i` is an element of `G i` killed by `D`. -/
+/-- A cocycle of degree {lean}`i` is an element of {lean}`G i` killed by {lean}`D`. -/
 @[simp]
 theorem mem_cocycles_iff {a : M} : a ∈ D.cocycles G i ↔ D a = 0 ∧ a ∈ G i :=
   Iff.rfl
 
-/-- A coboundary of degree `i` is the image of an element of `G (i - 1)`. -/
+/-- A coboundary of degree {lean}`i` is the image of an element of {lean}`G (i - 1)`. -/
 @[simp]
 theorem mem_coboundaries_iff {a : M} : a ∈ D.coboundaries G i ↔ ∃ x ∈ G (i - 1), D x = a :=
   Iff.rfl
 
-/-- If `D` squares to zero and raises degrees by one on `G (i - 1)`, as a differential of degree
-one does, then every degree-`i` coboundary is a cocycle. -/
+/-- If {lean}`D` squares to zero and raises degrees by one on {lean}`G (i - 1)`, as a differential
+of degree one does, then every degree-{lean}`i` coboundary is a cocycle. -/
 theorem coboundaries_le_cocycles (hD : ∀ x ∈ G (i - 1), D (D x) = 0)
     (hdeg : ∀ x ∈ G (i - 1), D x ∈ G i) :
     D.coboundaries G i ≤ D.cocycles G i := by
@@ -143,8 +156,8 @@ section Ring
 variable {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
   (D : M →ₗ[R] M) (G : ℤ → Submodule R M) (i : ℤ)
 
-/-- The degree-`i` cohomology of an endomorphism `D` with respect to homogeneous pieces `G`: its
-degree-`i` cocycles modulo those which are degree-`i` coboundaries. -/
+/-- The degree-{lean}`i` cohomology of an endomorphism {lean}`D` with respect to homogeneous pieces
+{lean}`G`: its degree-{lean}`i` cocycles modulo those which are degree-{lean}`i` coboundaries. -/
 abbrev cohomology : Type _ :=
   D.cocycles G i ⧸ (D.coboundaries G i).comap (D.cocycles G i).subtype
 
@@ -212,9 +225,9 @@ theorem apply_mem_coboundaries_of_right {a : M₁} {b : M₂} (ha : a ∈ D₁.c
   · rw [map_smul, hL ha.2, ha.1, smul_add, negOnePowCast_smul_negOnePowCast_smul]
     simp
 
-/-- **The product on cohomology.** A bilinear map of degree shift `ε` obeying the Leibniz rule
-with the endomorphisms induces a bilinear map from degree-`i` and degree-`j` cohomology to
-degree-`k` cohomology, for `k = i + j + ε`. -/
+/-- *The product on cohomology.* A bilinear map of degree shift {lean}`ε` obeying the Leibniz rule
+with the endomorphisms induces a bilinear map from degree-{lean}`i` and degree-{lean}`j` cohomology
+to degree-{lean}`k` cohomology, for $`k = i + j + \varepsilon`. -/
 def cohomologyProduct :
     D₁.cohomology G₁ i →ₗ[R] D₂.cohomology G₂ j →ₗ[R] D₀.cohomology G₀ k :=
   liftQ₂ _ _
@@ -262,8 +275,8 @@ theorem apply_mem_coboundaries_of_mem_coboundaries {a : M₁} (ha : a ∈ D₁.c
   exact mem_coboundaries_iff.2 ⟨f x, hdeg hx, hD hx⟩
 
 variable (i) in
-/-- **The map on cohomology.** A linear map which preserves degrees and commutes with the
-endomorphisms on homogeneous elements induces a linear map on degree-`i` cohomology. -/
+/-- *The map on cohomology.* A linear map which preserves degrees and commutes with the
+endomorphisms on homogeneous elements induces a linear map on degree-{lean}`i` cohomology. -/
 def cohomologyMap : D₁.cohomology G₁ i →ₗ[R] D₀.cohomology G₀ i :=
   Submodule.mapQ _ _ (f.restrict fun _ ha => apply_mem_cocycles_of_mem_cocycles f hdeg hD ha)
     fun _ ha => apply_mem_coboundaries_of_mem_coboundaries (i := i) f hdeg hD ha
@@ -300,9 +313,9 @@ theorem cohomologyMap_comp {hgfdeg : ∀ {i : ℤ} {a : M₁}, a ∈ G₁ i → 
 include hgdeg hgD
 
 /-- The composite of two induced maps on cohomology is the map induced by the composite. This is
-`cohomologyMap_comp` read right to left, the orientation usable by `simp`: its left-hand side
-mentions the intermediate grading `G₀` and endomorphism `D₀`, which the left-hand side of
-`cohomologyMap_comp` does not. -/
+{name}`cohomologyMap_comp` read right to left, the orientation usable by {tactic}`simp`: its
+left-hand side mentions the intermediate grading {lean}`G₀` and endomorphism {lean}`D₀`, which the
+left-hand side of {name}`cohomologyMap_comp` does not. -/
 @[simp]
 theorem cohomologyMap_comp_cohomologyMap :
     cohomologyMap g hgdeg hgD i ∘ₗ cohomologyMap f hdeg hD i =
@@ -327,8 +340,9 @@ variable {R M₁ M₀ : Type*} [Ring R] [AddCommGroup M₁] [Module R M₁] [Add
   [Module R M₀] {D₁ : M₁ →ₗ[R] M₁} {D₀ : M₀ →ₗ[R] M₀}
   {G₁ : ℤ → Submodule R M₁} {G₀ : ℤ → Submodule R M₀} {f g : M₁ →ₗ[R] M₀} {i : ℤ}
 
-/-- **A homotopy on cocycles.** If `f - g = D₀ h + h D₁` on degree-`i` elements, for a map `h`
-lowering their degree by one, then `f a - g a` is a coboundary for every degree-`i` cocycle `a`. -/
+/-- *A homotopy on cocycles.* If $`f - g = D_0 h + h D_1` on degree-{lean}`i` elements, for a map
+{lean}`h` lowering their degree by one, then {lean}`f a - g a` is a coboundary for every
+degree-{lean}`i` cocycle {lean}`a`. -/
 theorem sub_mem_coboundaries_of_homotopy (h : M₁ →ₗ[R] M₀)
     (hh : ∀ {a : M₁}, a ∈ G₁ i → h a ∈ G₀ (i - 1))
     (hfg : ∀ {a : M₁}, a ∈ G₁ i → f a - g a = D₀ (h a) + h (D₁ a))
@@ -341,8 +355,8 @@ variable {hfdeg : ∀ {i : ℤ} {a : M₁}, a ∈ G₁ i → f a ∈ G₀ i}
   {hgdeg : ∀ {i : ℤ} {a : M₁}, a ∈ G₁ i → g a ∈ G₀ i}
   {hgD : ∀ {i : ℤ} {a : M₁}, a ∈ G₁ i → D₀ (g a) = g (D₁ a)}
 
-/-- Two maps which agree up to coboundaries on degree-`i` cocycles induce the same map on
-degree-`i` cohomology. -/
+/-- Two maps which agree up to coboundaries on degree-{lean}`i` cocycles induce the same map on
+degree-{lean}`i` cohomology. -/
 theorem cohomologyMap_eq_of_sub_mem_coboundaries
     (hfg : ∀ {a : M₁}, a ∈ D₁.cocycles G₁ i → f a - g a ∈ D₀.coboundaries G₀ i) :
     cohomologyMap (G₁ := G₁) (G₀ := G₀) f hfdeg hfD i =
@@ -352,9 +366,9 @@ theorem cohomologyMap_eq_of_sub_mem_coboundaries
   rw [cohomologyMap_mk, cohomologyMap_mk, cohomology_mk_eq_mk_iff]
   exact hfg a.property
 
-/-- **Homotopy invariance.** Chain homotopic maps induce the same map on cohomology: if
-`f - g = D₀ h + h D₁` on degree-`i` elements, for a map `h` lowering their degree by one, then `f`
-and `g` induce the same map on degree-`i` cohomology. -/
+/-- *Homotopy invariance.* Chain homotopic maps induce the same map on cohomology: if
+$`f - g = D_0 h + h D_1` on degree-{lean}`i` elements, for a map {lean}`h` lowering their degree by
+one, then {lean}`f` and {lean}`g` induce the same map on degree-{lean}`i` cohomology. -/
 theorem cohomologyMap_eq_of_homotopy (h : M₁ →ₗ[R] M₀)
     (hh : ∀ {a : M₁}, a ∈ G₁ i → h a ∈ G₀ (i - 1))
     (hfg : ∀ {a : M₁}, a ∈ G₁ i → f a - g a = D₀ (h a) + h (D₁ a)) :
@@ -377,10 +391,10 @@ variable {R M₁ M₀ : Type*} [Ring R] [AddCommGroup M₁] [Module R M₁] [Add
   (hfg : ∀ {a : M₀}, a ∈ D₀.cocycles G₀ i → f (g a) - a ∈ D₀.coboundaries G₀ i)
 
 include hgf in
-/-- **A left inverse on cohomology.** If `g (f a) - a` is a coboundary for every degree-`i`
-cocycle `a`, as when `g ∘ f` is chain homotopic to the identity
-(`LinearMap.sub_mem_coboundaries_of_homotopy`), then the map induced by `g` on degree-`i`
-cohomology is a left inverse of the map induced by `f`. -/
+/-- *A left inverse on cohomology.* If $`g(f(a)) - a` is a coboundary for every degree-{lean}`i`
+cocycle $`a`, as when $`g \circ f` is chain homotopic to the identity
+({name}`LinearMap.sub_mem_coboundaries_of_homotopy`), then the map induced by {lean}`g` on
+degree-{lean}`i` cohomology is a left inverse of the map induced by {lean}`f`. -/
 theorem leftInverse_cohomologyMap :
     Function.LeftInverse (cohomologyMap (G₁ := G₀) (G₀ := G₁) g hgdeg hgD i)
       (cohomologyMap (G₁ := G₁) (G₀ := G₀) f hfdeg hfD i) := by
@@ -389,10 +403,10 @@ theorem leftInverse_cohomologyMap :
   rw [cohomologyMap_mk, cohomologyMap_mk, cohomology_mk_eq_mk_iff]
   exact hgf a.property
 
-/-- **The isomorphism on cohomology of a homotopy equivalence.** Let `f` and `g` be
-degree-preserving maps in opposite directions commuting with the endomorphisms, each a left
-inverse of the other up to coboundaries on degree-`i` cocycles, as for a chain homotopy
-equivalence (`LinearMap.sub_mem_coboundaries_of_homotopy`). Then the maps they induce on degree-`i`
+/-- *The isomorphism on cohomology of a homotopy equivalence.* Let {lean}`f` and {lean}`g` be
+degree-preserving maps in opposite directions commuting with the endomorphisms, each a left inverse
+of the other up to coboundaries on degree-{lean}`i` cocycles, as for a chain homotopy equivalence
+({name}`LinearMap.sub_mem_coboundaries_of_homotopy`). Then the maps they induce on degree-{lean}`i`
 cohomology are mutually inverse isomorphisms. -/
 def cohomologyEquiv : D₁.cohomology G₁ i ≃ₗ[R] D₀.cohomology G₀ i where
   __ := cohomologyMap f hfdeg hfD i
@@ -414,7 +428,7 @@ theorem cohomologyEquiv_symm_apply (x : D₀.cohomology G₀ i) :
   (rfl)
 
 include hgdeg hgD hgf hfg in
-/-- The map induced on degree-`i` cohomology by a homotopy equivalence is bijective. -/
+/-- The map induced on degree-{lean}`i` cohomology by a homotopy equivalence is bijective. -/
 theorem bijective_cohomologyMap :
     Function.Bijective (cohomologyMap (G₁ := G₁) (G₀ := G₀) f hfdeg hfD i) :=
   (cohomologyEquiv f g hfdeg hfD hgdeg hgD hgf hfg).bijective
@@ -446,10 +460,10 @@ variable {R M₁ M₂ M₀ N₁ N₂ N₀ : Type*} [CommRing R]
   {hf₀ : ∀ {i : ℤ} {a : M₀}, a ∈ G₀ i → f₀ a ∈ H₀ i}
   {hf₀D : ∀ {i : ℤ} {a : M₀}, a ∈ G₀ i → E₀ (f₀ a) = f₀ (D₀ a)}
 
-/-- **Naturality of the product on cohomology.** Let `μ` and `ν` be products inducing products on
-cohomology, and let `f₁`, `f₂`, `f₀` be degree-preserving maps commuting with the endomorphisms.
-If `f₀ (μ a b) - ν (f₁ a) (f₂ b)` is a coboundary for all cocycles `a` and `b`, then the induced
-maps on cohomology intertwine the two products. -/
+/-- *Naturality of the product on cohomology.* Let {lean}`μ` and {lean}`ν` be products inducing
+products on cohomology, and let {lean}`f₁`, {lean}`f₂`, {lean}`f₀` be degree-preserving maps
+commuting with the endomorphisms. If $`f_0(\mu(a, b)) - \nu(f_1(a), f_2(b))` is a coboundary for all
+cocycles $`a` and $`b`, then the induced maps on cohomology intertwine the two products. -/
 theorem cohomologyMap_cohomologyProduct {i j k : ℤ} (hk : i + j + ε = k)
     (hnat : ∀ {a : M₁} {b : M₂}, a ∈ D₁.cocycles G₁ i → b ∈ D₂.cocycles G₂ j →
       f₀ (μ a b) - ν (f₁ a) (f₂ b) ∈ E₀.coboundaries H₀ k)
@@ -471,11 +485,12 @@ variable {g₁ : N₁ →ₗ[R] M₁} {g₂ : N₂ →ₗ[R] M₂} {g₀ : N₀ 
   {hg₀ : ∀ {i : ℤ} {a : N₀}, a ∈ H₀ i → g₀ a ∈ G₀ i}
   {hg₀D : ∀ {i : ℤ} {a : N₀}, a ∈ H₀ i → D₀ (g₀ a) = g₀ (E₀ a)}
 
-/-- **Naturality of the product on cohomology for one-sided inverses.** Let `f₁`, `f₂`, `f₀`
-induce maps on cohomology intertwining the products induced by `μ` and `ν`, and let `g₁`, `g₂`
-induce right inverses of the maps induced by `f₁`, `f₂` and `g₀` a left inverse of the map induced
-by `f₀`, as for homotopy inverses (`LinearMap.leftInverse_cohomologyMap`). Then the maps induced by
-`g₁`, `g₂`, `g₀` intertwine the products in the other direction. -/
+/-- *Naturality of the product on cohomology for one-sided inverses.* Let {lean}`f₁`, {lean}`f₂`,
+{lean}`f₀` induce maps on cohomology intertwining the products induced by {lean}`μ` and {lean}`ν`,
+and let {lean}`g₁`, {lean}`g₂` induce right inverses of the maps induced by {lean}`f₁`, {lean}`f₂`
+and {lean}`g₀` a left inverse of the map induced by {lean}`f₀`, as for homotopy inverses
+({name}`LinearMap.leftInverse_cohomologyMap`). Then the maps induced by {lean}`g₁`, {lean}`g₂`,
+{lean}`g₀` intertwine the products in the other direction. -/
 theorem cohomologyMap_cohomologyProduct_of_leftInverse {i j k : ℤ} (hk : i + j + ε = k)
     (hfg₁ : Function.RightInverse (cohomologyMap (G₁ := H₁) (G₀ := G₁) g₁ hg₁ hg₁D i)
       (cohomologyMap (G₁ := G₁) (G₀ := H₁) f₁ hf₁ hf₁D i))
@@ -521,10 +536,11 @@ variable {R M₁ M₂ M₃ M₁₂ M₂₃ M₀ : Type*} [CommRing R]
   {hν'L : ∀ {i : ℤ} {a : M₁}, a ∈ G₁ i → ∀ b,
     D₀ (ν' a b) = ν' (D₁ a) b + negOnePowCast R i • ν' a (D₂₃ b)}
 
-/-- **Associativity on cohomology.** Let `μ`, `μ'` and `ν`, `ν'` be products inducing products on
-cohomology, composed in the two orders `μ' (μ a b) c` and `ν' a (ν b c)`. If the two composites
-differ by a coboundary on cocycles of degrees `i`, `j`, `k`, then the induced products on
-cohomology are associative: `([a] [b]) [c] = [a] ([b] [c])`. -/
+/-- *Associativity on cohomology.* Let {lean}`μ`, {lean}`μ'` and {lean}`ν`, {lean}`ν'` be products
+inducing products on cohomology, composed in the two orders $`\mu'(\mu(a, b), c)` and
+$`\nu'(a, \nu(b, c))`. If the two composites differ by a coboundary on cocycles of degrees
+{lean}`i`, {lean}`j`, {lean}`k`, then the induced products on cohomology are associative:
+$`([a][b])[c] = [a]([b][c])`. -/
 theorem cohomologyProduct_assoc {i j k l l' m : ℤ} (hl : i + j + ε = l) (hm : l + k + ε' = m)
     (hl' : j + k + η = l') (hm' : i + l' + η' = m)
     (hassoc : ∀ {a : M₁} {b : M₂} {c : M₃}, a ∈ D₁.cocycles G₁ i → b ∈ D₂.cocycles G₂ j →
@@ -555,10 +571,10 @@ variable {R M₁ M₂ M₀ : Type*} [CommRing R]
   {hμ'L : ∀ {i : ℤ} {a : M₂}, a ∈ G₂ i → ∀ b,
     D₀ (μ' a b) = μ' (D₂ a) b + negOnePowCast R i • μ' a (D₁ b)}
 
-/-- **Graded commutativity on cohomology.** Let `μ` and `μ'` be products inducing products on
-cohomology, with their inputs in the two orders. If `μ a b - (-1)^(i j) μ' b a` is a coboundary
-for all cocycles `a` and `b` of degrees `i` and `j`, then the induced products on cohomology
-satisfy `[a] [b] = (-1)^(i j) [b] [a]`. -/
+/-- *Graded commutativity on cohomology.* Let {lean}`μ` and {lean}`μ'` be products inducing products
+on cohomology, with their inputs in the two orders. If $`\mu a b - (-1)^{i j} \mu' b a` is a
+coboundary for all cocycles $`a` and $`b` of degrees {lean}`i` and {lean}`j`, then the induced
+products on cohomology satisfy $`[a] [b] = (-1)^{i j} [b] [a]`. -/
 theorem cohomologyProduct_eq_negOnePowCast_smul_cohomologyProduct {i j k : ℤ}
     (hk : i + j + ε = k) (hk' : j + i + ε' = k)
     (hcomm : ∀ {a : M₁} {b : M₂}, a ∈ D₁.cocycles G₁ i → b ∈ D₂.cocycles G₂ j →
@@ -588,10 +604,10 @@ variable {R M₁ M₂ M₀ : Type*} [CommRing R]
   {hμ'L : ∀ {i : ℤ} {a : M₁}, a ∈ G₁ i → ∀ b,
     D₀ (μ' a b) = μ' (D₁ a) b + negOnePowCast R i • μ' a (D₂ b)}
 
-/-- **Products agreeing up to coboundaries induce the same product on cohomology.** Let `μ` and
-`μ'` be products between the same modules inducing products on cohomology. If `μ a b - μ' a b` is
-a coboundary for all cocycles `a` and `b` of degrees `i` and `j`, then the induced products
-`H^i × H^j → H^k` are equal. -/
+/-- *Products agreeing up to coboundaries induce the same product on cohomology.* Let {lean}`μ` and
+{lean}`μ'` be products between the same modules inducing products on cohomology. If
+$`\mu a b - \mu' a b` is a coboundary for all cocycles $`a` and $`b` of degrees {lean}`i` and
+{lean}`j`, then the induced products $`H^i \times H^j \to H^k` are equal. -/
 theorem cohomologyProduct_eq_of_sub_mem_coboundaries {i j k : ℤ} (hk : i + j + ε = k)
     (hk' : i + j + ε' = k)
     (hsub : ∀ {a : M₁} {b : M₂}, a ∈ D₁.cocycles G₁ i → b ∈ D₂.cocycles G₂ j →

@@ -8,31 +8,35 @@ module
 public import TauCeti.Algebra.Homology.ComplexShape.Signs
 public import TauCeti.Algebra.Homology.Monoidal.Homology.Kunneth.Basic
 public import TauCeti.Algebra.Homology.Monoidal.Tensor.Symmetry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Künneth map and the interchange of factors
 
-For nonnegative chain complexes `K` and `L` in a braided preadditive monoidal category, the Koszul
-interchange `K ⊗ L ⟶ L ⊗ K` (`HomologicalComplex.tensorBraiding`) sends the tensor
-product `x ⊗ y` of cycles of degrees `p` and `q` to `(-1)^(p * q) • y ⊗ x`.  So on homology it
-sends the cross product `x × y` to `(-1)^(p * q) • y × x`
-(`ChainComplex.homologyCross_comp_homologyMap_tensorBraiding_hom`).
+For nonnegative chain complexes $`K` and $`L` in a braided preadditive monoidal category, the Koszul
+interchange $`K \otimes L \longrightarrow L \otimes K` ({name}`HomologicalComplex.tensorBraiding`)
+sends the tensor product $`x \otimes y` of cycles of degrees $`p` and $`q` to
+$`(-1)^{p \cdot q} \cdot y \otimes x`. So on homology it sends the cross product $`x \times y` to
+$`(-1)^{p \cdot q} \cdot y \times x`
+({forward}`ChainComplex.homologyCross_comp_homologyMap_tensorBraiding_hom`).
 
-In a braided category, the signed interchange of the summands `Hₚ(K) ⊗ H_q(L)` is an
-isomorphism of the sources of the Künneth maps, so the Künneth map of `K` and `L` is an
-isomorphism exactly when that of `L` and `K` is
-(`ChainComplex.isIso_homologyKunneth_comm`).
+In a braided category, the signed interchange of the summands $`H_p(K) \otimes H_q(L)` is an
+isomorphism of the sources of the Künneth maps, so the Künneth map of $`K` and $`L` is an
+isomorphism exactly when that of $`L` and $`K` is
+({forward}`ChainComplex.isIso_homologyKunneth_comm`).
 
 ## Main results
 
-* `ChainComplex.cyclesCross_comp_cyclesMap_tensorBraiding_hom` and
-  `ChainComplex.homologyCross_comp_homologyMap_tensorBraiding_hom`: interchange on
+* {forward}`ChainComplex.cyclesCross_comp_cyclesMap_tensorBraiding_hom` and
+  {forward}`ChainComplex.homologyCross_comp_homologyMap_tensorBraiding_hom`: interchange on
   tensor products of cycles and on cross products.
-* `ChainComplex.isIso_homologyKunneth_comm`: symmetry of the Künneth theorem.
+* {forward}`ChainComplex.isIso_homologyKunneth_comm`: symmetry of the Künneth theorem.
 
 ## References
 
-* C. Weibel, *An Introduction to Homological Algebra*, Section 3.6, the Künneth formula.
+* C. Weibel, _An Introduction to Homological Algebra_, Section 3.6, the Künneth formula.
 -/
 
 public section
@@ -55,7 +59,8 @@ section Cycles
 variable (p q n : ℕ) (h : p + q = n) [K.HasHomology p] [L.HasHomology q]
   [(tensorObj K L).HasHomology n]
 
-/-- Koszul interchange sends the tensor product of cycles `x ⊗ y` to `(-1)^(p*q) • y ⊗ x`. -/
+/-- Koszul interchange sends the tensor product of cycles $`x \otimes y` to
+$`(-1)^{p\cdot q} \cdot y \otimes x`. -/
 @[reassoc]
 lemma cyclesCross_comp_cyclesMap_tensorBraiding_hom :
     haveI : (tensorObj L K).HasHomology n := hasHomology_of_iso (tensorBraiding K L) n
@@ -79,8 +84,8 @@ variable (p q n : ℕ) (h : p + q = n) [K.HasHomology p] [L.HasHomology q]
   [PreservesColimitsOfShape WalkingParallelPair (tensorRight (K.cycles p))]
   [PreservesColimitsOfShape WalkingParallelPair (tensorRight (K.X ((ComplexShape.down ℕ).prev p)))]
 
-/-- Koszul interchange on homology: the cross product `x × y` is sent to
-`(-1)^(p*q) • y × x`. -/
+/-- Koszul interchange on homology: the cross product $`x \times y` is sent to
+$`(-1)^{p\cdot q} \cdot y \times x`. -/
 @[reassoc]
 lemma homologyCross_comp_homologyMap_tensorBraiding_hom :
     haveI : (tensorObj L K).HasHomology n := hasHomology_of_iso (tensorBraiding K L) n
@@ -113,8 +118,9 @@ variable (n : ℕ) [∀ p, K.HasHomology p] [∀ q, L.HasHomology q]
   [GradedObject.HasTensor (fun p ↦ K.homology p) (fun q ↦ L.homology q)]
   [GradedObject.HasTensor (fun q ↦ L.homology q) (fun p ↦ K.homology p)]
 
-/-- **The Künneth map is symmetric**: in a braided category, the Künneth map of `K` and `L`
-is an isomorphism exactly when that of `L` and `K` is, since Koszul interchange identifies them. -/
+/-- *The Künneth map is symmetric*: in a braided category, the Künneth map of {lean}`K` and
+{lean}`L` is an isomorphism exactly when that of {lean}`L` and {lean}`K` is, since Koszul
+interchange identifies them. -/
 theorem isIso_homologyKunneth_comm :
     haveI : (tensorObj L K).HasHomology n := hasHomology_of_iso (tensorBraiding K L) n
     IsIso (homologyKunneth K L n) ↔ IsIso (homologyKunneth L K n) := by

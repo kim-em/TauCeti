@@ -13,18 +13,21 @@ public import Mathlib.CategoryTheory.Monoidal.Preadditive
 public import Mathlib.Algebra.Homology.Additive
 import Mathlib.CategoryTheory.Linear.LinearFunctor
 
+set_option doc.verso true
+
 /-!
 # Additive monoidal functors and tensor products of cochain complexes
 
-An additive strong monoidal functor that preserves the coproducts indexed by the
-antidiagonals of `ℤ × ℤ` commutes with tensor products of unbounded cochain complexes.
-The comparison uses the functor's tensor comparison on each homogeneous summand.
-It preserves the Koszul signs in Mathlib's tensor differential.
-Together with the comparison of the unit complexes it is compatible with the unitors.
+An additive strong monoidal functor that preserves the coproducts indexed by the antidiagonals of
+$`\mathbb{Z} \times \mathbb{Z}` commutes with tensor products of unbounded cochain complexes. The
+comparison uses the functor's tensor comparison on each homogeneous summand. It preserves the Koszul
+signs in Mathlib's tensor differential. Together with the comparison of the unit complexes it is
+compatible with the unitors.
 
-The construction uses `Functor.Monoidal.μIso`, the coproduct comparison
-`Limits.PreservesCoproduct.iso`, and the summand differential formula
-`HomologicalComplex.ιTensorObj_tensor_d`.
+The construction uses {name (full := CategoryTheory.Functor.Monoidal.μIso)}`Functor.Monoidal.μIso`,
+the coproduct comparison
+{name (full := CategoryTheory.Limits.PreservesCoproduct.iso)}`Limits.PreservesCoproduct.iso`, and
+the summand differential formula {name}`HomologicalComplex.ιTensorObj_tensor_d`.
 -/
 
 public section
@@ -146,15 +149,15 @@ def mapCochainTensorIso (K L : CochainComplex C ℤ) :
     obtain rfl : j = i + 1 := ((ComplexShape.up_Rel _ _ _).mp hij).symm
     exact F.mapCochainTensorXIso_hom_comm K L i)
 
-/-- The degree-`n` component of the forward cochain comparison is the degreewise tensor
-comparison `mapCochainTensorXIso`. -/
+/-- The degree-{lean}`n` component of the forward cochain comparison is the degreewise tensor
+comparison {name}`mapCochainTensorXIso`. -/
 @[simp]
 lemma mapCochainTensorIso_hom_f (K L : CochainComplex C ℤ) (n : ℤ) :
     (F.mapCochainTensorIso K L).hom.f n = (F.mapCochainTensorXIso K L n).hom :=
   (rfl)
 
-/-- The degree-`n` component of the inverse cochain comparison is the inverse degreewise
-tensor comparison `mapCochainTensorXIso`. -/
+/-- The degree-{lean}`n` component of the inverse cochain comparison is the inverse degreewise
+tensor comparison {name}`mapCochainTensorXIso`. -/
 @[simp]
 lemma mapCochainTensorIso_inv_f (K L : CochainComplex C ℤ) (n : ℤ) :
     (F.mapCochainTensorIso K L).inv.f n = (F.mapCochainTensorXIso K L n).inv :=
@@ -208,7 +211,7 @@ lemma mapCochainTensorNatIso_inv_app (K L : CochainComplex C ℤ) :
   (rfl)
 
 /-- The unit complex is the image of the unit complex under the degreewise functor of a
-monoidal functor. In degree `0` this is the unit comparison of the functor. -/
+monoidal functor. In degree $`0` this is the unit comparison of the functor. -/
 def mapCochainUnitIso :
     𝟙_ (CochainComplex D ℤ) ≅ (F.mapHomologicalComplex (.up ℤ)).obj (𝟙_ (CochainComplex C ℤ)) :=
   (single D (.up ℤ) 0).mapIso (Monoidal.εIso F) ≪≫
@@ -216,7 +219,7 @@ def mapCochainUnitIso :
 
 omit [∀ n : ℤ, PreservesColimitsOfShape
   (Discrete {pq : ℤ × ℤ // pq.1 + pq.2 = n}) F] in
-/-- The comparison of unit complexes is the unit comparison of `F`, placed in degree `0`,
+/-- The comparison of unit complexes is the unit comparison of {lean}`F`, placed in degree $`0`,
 followed by the comparison of single complexes. -/
 lemma mapCochainUnitIso_hom :
     F.mapCochainUnitIso.hom = (single D (.up ℤ) 0).map (LaxMonoidal.ε F) ≫
@@ -226,7 +229,7 @@ lemma mapCochainUnitIso_hom :
 omit [∀ n : ℤ, PreservesColimitsOfShape
   (Discrete {pq : ℤ × ℤ // pq.1 + pq.2 = n}) F] in
 /-- The inverse comparison of unit complexes is the comparison of single complexes, followed by
-the inverse unit comparison of `F`, placed in degree `0`. -/
+the inverse unit comparison of {lean}`F`, placed in degree $`0`. -/
 lemma mapCochainUnitIso_inv :
     F.mapCochainUnitIso.inv = (singleMapHomologicalComplex F (.up ℤ) 0).hom.app (𝟙_ C) ≫
       (single D (.up ℤ) 0).map (OplaxMonoidal.η F) :=
@@ -234,7 +237,7 @@ lemma mapCochainUnitIso_inv :
 
 omit [∀ n : ℤ, PreservesColimitsOfShape
   (Discrete {pq : ℤ × ℤ // pq.1 + pq.2 = n}) F] in
-/-- The component of the comparison of unit complexes in degree `0`. -/
+/-- The component of the comparison of unit complexes in degree $`0`. -/
 @[simp]
 lemma mapCochainUnitIso_hom_f_zero :
     F.mapCochainUnitIso.hom.f 0 = (singleObjXSelf (.up ℤ) 0 (𝟙_ D)).hom ≫

@@ -11,6 +11,9 @@ public import TauCeti.CategoryTheory.Preadditive.Compact.Basic
 import Mathlib.Algebra.Category.ModuleCat.Biproducts
 import Mathlib.Algebra.Homology.DerivedCategory.FullyFaithful
 import Mathlib.RingTheory.Finiteness.Cardinality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact regular stalks in derived categories of modules
@@ -18,7 +21,7 @@ import Mathlib.RingTheory.Finiteness.Cardinality
 The regular module in any single degree is compact in the unbounded derived category of modules.
 A finitely generated projective module is a direct summand of a finite free module, so placed in
 any degree it is a direct summand of a finite coproduct of copies of the regular stalk, and is
-compact as well (`ModuleCat.isCompactForCoproducts_singleFunctor_obj`).
+compact as well ({forward}`ModuleCat.isCompactForCoproducts_singleFunctor_obj`).
 Over the integers, a countable coproduct of copies of the regular stalk is noncompact.
 -/
 

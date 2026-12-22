@@ -7,88 +7,108 @@ module
 
 public import TauCeti.Algebra.Homology.ModuleCat.HomologyImage
 public import TauCeti.Algebra.Homology.SpectralSequence.Filtered.Multiplicative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The induced filtration of the cohomology and the limit of the pages, with products
 
-Let `K` be an `ℕ`-indexed cochain complex of modules over a commutative ring `R` with a decreasing
-filtration `F^s K`, `s ∈ ℤ`, by subcomplexes (`CochainComplex.SubmoduleFiltration`), and let
-`E_r^{s,n}` be the pages of its spectral sequence built from almost cycles
-(`CochainComplex.SubmoduleFiltration.page`). This file identifies the pages, at the positions where
-they have stopped changing, with the graded pieces of the cohomology of `K`, compatibly with
-products.
+Let $`K` be an $`\mathbb{N}`-indexed cochain complex of modules over a commutative ring $`R` with a
+decreasing filtration $`F^s K`, $`s \in \mathbb{Z}`, by subcomplexes
+({name}`CochainComplex.SubmoduleFiltration`), and let $`E_r^{s,n}` be the pages of its spectral
+sequence built from almost cycles ({name}`CochainComplex.SubmoduleFiltration.page`). This file
+identifies the pages, at the positions where they have stopped changing, with the graded pieces of
+the cohomology of $`K`, compatibly with products.
 
-The **induced filtration** of the cohomology is
+The *induced filtration* of the cohomology is
 
-`F^s Hⁿ(K) = im (Hⁿ(F^s K) → Hⁿ(K))`   (`CochainComplex.SubmoduleFiltration.homologyFiltration`),
+$`F^s H^n(K) = im (H^n(F^s K) \to H^n(K))`
+({forward}`CochainComplex.SubmoduleFiltration.homologyFiltration`),
 
-the classes of the cocycles of filtration `s`, `Z_∞^{s,n} = F^s Kⁿ ∩ ker d`
-(`CochainComplex.SubmoduleFiltration.filtrationCycles`), that is, the classes represented in
-`F^s Kⁿ` (`HomologicalComplex.moduleCatHomologyImage`). Its graded piece
-`gr^s Hⁿ(K) = F^s Hⁿ(K) / F^{s+1} Hⁿ(K)` (`CochainComplex.SubmoduleFiltration.homologyGr`) is the
-quotient of `Z_∞^{s,n}` by `Z_∞^{s+1,n} + B_∞^{s,n}`, where `B_∞^{s,n} = F^s Kⁿ ∩ d K^{n-1}` are the
-coboundaries of filtration `s` (`CochainComplex.SubmoduleFiltration.filtrationBoundaries`,
-`CochainComplex.SubmoduleFiltration.toHomologyGr_eq_zero_iff`).
+the classes of the cocycles of filtration $`s`, $`Z_{\infty}^{s,n} = F^s K^n \cap \ker d`
+({forward}`CochainComplex.SubmoduleFiltration.filtrationCycles`), that is, the classes represented
+in $`F^s K^n` ({name}`HomologicalComplex.moduleCatHomologyImage`). Its graded piece
+$`gr^s H^n(K) = F^s H^n(K) / F^{s+1} H^n(K)`
+({forward}`CochainComplex.SubmoduleFiltration.homologyGr`) is the quotient of $`Z_{\infty}^{s,n}` by
+$`Z_{\infty}^{s+1,n} + B_{\infty}^{s,n}`, where $`B_{\infty}^{s,n} = F^s K^n \cap d K^{n-1}` are the
+coboundaries of filtration $`s` ({forward}`CochainComplex.SubmoduleFiltration.filtrationBoundaries`,
+{forward}`CochainComplex.SubmoduleFiltration.toHomologyGr_eq_zero_iff`).
 
-Page `r` is `E_r^{s,n} = Z_r^{s,n} / (Z_{r-1}^{s+1,n} + B_{r-1}^{s,n})`. Two conditions make it the
-graded piece `gr^s Hⁿ(K)`:
+Page $`r` is $`E_r^{s,n} = Z_r^{s,n} / (Z_{r-1}^{s+1,n} + B_{r-1}^{s,n})`. Two conditions make it
+the graded piece $`gr^s H^n(K)`:
 
-* if the differential sends no nonzero element of `F^s Kⁿ` into `F^{s+r} K^{n+1}`, then the almost
-  cycles `Z_r^{s,n}` and `Z_{r-1}^{s+1,n}` are cocycles, all differentials `d_{r'}`, `r' ≥ r`, out
-  of `(s, n)` vanish, and the class of an almost cycle defines a surjection
-  `E_r^{s,n} → gr^s Hⁿ(K)` (`CochainComplex.SubmoduleFiltration.pageToHomologyGr`,
-  `CochainComplex.SubmoduleFiltration.pageToHomologyGr_surjective`);
-* if moreover every coboundary of filtration `s` lies in `Z_{r-1}^{s+1,n} + B_{r-1}^{s,n}`, so that
-  no differential `d_{r'}`, `r' ≥ r`, reaches `(s, n)`, this surjection is an isomorphism
-  (`CochainComplex.SubmoduleFiltration.pageToHomologyGr_injective`,
-  `CochainComplex.SubmoduleFiltration.pageEquivHomologyGr`). This holds when
-  `F^{s-r+1} K^{n-1} = K^{n-1}`
-  (`CochainComplex.SubmoduleFiltration.filtrationBoundaries_le_almostBoundaries`).
+* if the differential sends no nonzero element of $`F^s K^n` into $`F^{s+r} K^{n+1}`, then the
+  almost cycles $`Z_r^{s,n}` and $`Z_{r-1}^{s+1,n}` are cocycles, all differentials $`d_{r'}`,
+  $`r' \ge r`, out of $`(s, n)` vanish, and the class of an almost cycle defines a surjection
+  $`E_r^{s,n} \to gr^s H^n(K)` ({forward}`CochainComplex.SubmoduleFiltration.pageToHomologyGr`,
+  {forward}`CochainComplex.SubmoduleFiltration.pageToHomologyGr_surjective`);
+* if moreover every coboundary of filtration $`s` lies in $`Z_{r-1}^{s+1,n} + B_{r-1}^{s,n}`, so
+  that no differential $`d_{r'}`, $`r' \ge r`, reaches $`(s, n)`, this surjection is an isomorphism
+  ({forward}`CochainComplex.SubmoduleFiltration.pageToHomologyGr_injective`,
+  {forward}`CochainComplex.SubmoduleFiltration.pageEquivHomologyGr`). This holds when
+  $`F^{s-r+1} K^{n-1} = K^{n-1}`
+  ({forward}`CochainComplex.SubmoduleFiltration.filtrationBoundaries_le_almostBoundaries`).
 
-For a filtration that is finite in each degree, both conditions hold on every page `r` large
-compared with `s` and `n`, and `E_r^{s,n}` is the limit page `E_∞^{s,n} ≅ gr^s Hⁿ(K)`.
+For a filtration that is finite in each degree, both conditions hold on every page $`r` large
+compared with $`s` and $`n`, and $`E_r^{s,n}` is the limit page
+$`E_{\infty}^{s,n} \cong gr^s H^n(K)`.
 
-**Products.** Let `μ : K₁ × K₂ → K₀` be a family of bilinear products obeying the Leibniz rule and
-multiplicative for the filtrations, `μ (F^s K₁) (F^t K₂) ⊆ F^{s+t} K₀`, as in
-`TauCeti.Algebra.Homology.SpectralSequence.Filtered.Multiplicative`. The product it induces on
-cohomology (`TauCeti.CochainComplex.moduleCatHomologyMap₂`) respects the induced filtrations
-(`CochainComplex.SubmoduleFiltration.moduleCatHomologyMap₂_mem_homologyFiltration`), so it induces
-products `gr^s Hᵖ(K₁) × gr^t H^q(K₂) → gr^{s+t} H^{p+q}(K₀)` of the graded pieces
-(`CochainComplex.SubmoduleFiltration.homologyGrProduct`). Where the pages have stopped changing,
-the product on page `r` (`CochainComplex.SubmoduleFiltration.pageProduct`) is this product of
-graded pieces (`CochainComplex.SubmoduleFiltration.pageToHomologyGr_pageProduct`): the product on
-the limit page is the one induced by the product on cohomology.
+*Products.* Let $`\mu : K_1 \times K_2 \to K_0` be a family of bilinear products obeying the Leibniz
+rule and multiplicative for the filtrations, $`\mu(F^s K_1, F^t K_2) \subseteq F^{s+t} K_0`, as in
+{module}`TauCeti.Algebra.Homology.SpectralSequence.Filtered.Multiplicative`. The product it induces
+on cohomology ({name}`TauCeti.CochainComplex.moduleCatHomologyMap₂`) respects the induced
+filtrations
+({forward}`CochainComplex.SubmoduleFiltration.moduleCatHomologyMap₂_mem_homologyFiltration`), so it
+induces products $`gr^s H^p(K_1) \times gr^t H^q(K_2) \to gr^{s+t} H^{p+q}(K_0)` of the graded
+pieces ({forward}`CochainComplex.SubmoduleFiltration.homologyGrProduct`). Where the pages have
+stopped changing, the product on page $`r` ({name}`CochainComplex.SubmoduleFiltration.pageProduct`)
+is this product of graded pieces
+({forward}`CochainComplex.SubmoduleFiltration.pageToHomologyGr_pageProduct`): the product on the
+limit page is the one induced by the product on cohomology.
 
 ## Main definitions
 
-In the namespace `CochainComplex.SubmoduleFiltration`:
+In the namespace {name}`CochainComplex.SubmoduleFiltration`:
 
-* `filtrationCycles`, `filtrationBoundaries`: the cocycles `Z_∞^{s,n}` and coboundaries
-  `B_∞^{s,n}` of filtration `s`.
-* `toHomology`: the cohomology class of a cocycle of filtration `s`.
-* `homologyFiltration`: the induced filtration `F^s Hⁿ(K)`.
-* `homologyGr`: its graded piece `gr^s Hⁿ(K)`, and `toHomologyGr`, the class there of a cocycle of
-  filtration `s`.
-* `pageToHomologyGr`: the map `E_r^{s,n} → gr^s Hⁿ(K)` once the differentials out of `(s, n)`
-  vanish, and `pageEquivHomologyGr`, the isomorphism once those into `(s, n)` vanish too.
-* `homologyGrProduct`: the product of graded pieces of the cohomology.
+* {forward (full := CochainComplex.SubmoduleFiltration.filtrationCycles)}`filtrationCycles`,
+  {forward (full := CochainComplex.SubmoduleFiltration.filtrationBoundaries)}`filtrationBoundaries`:
+  the cocycles $`Z_{\infty}^{s,n}` and coboundaries $`B_{\infty}^{s,n}` of filtration $`s`.
+* {forward (full := CochainComplex.SubmoduleFiltration.toHomology)}`toHomology`: the cohomology
+  class of a cocycle of filtration $`s`.
+* {forward (full := CochainComplex.SubmoduleFiltration.homologyFiltration)}`homologyFiltration`: the
+  induced filtration $`F^s H^n(K)`.
+* {forward (full := CochainComplex.SubmoduleFiltration.homologyGr)}`homologyGr`: its graded piece
+  $`gr^s H^n(K)`, and
+  {forward (full := CochainComplex.SubmoduleFiltration.toHomologyGr)}`toHomologyGr`, the class there
+  of a cocycle of filtration $`s`.
+* {forward (full := CochainComplex.SubmoduleFiltration.pageToHomologyGr)}`pageToHomologyGr`: the map
+  $`E_r^{s,n} \to gr^s H^n(K)` once the differentials out of $`(s, n)` vanish, and
+  {forward (full := CochainComplex.SubmoduleFiltration.pageEquivHomologyGr)}`pageEquivHomologyGr`,
+  the isomorphism once those into $`(s, n)` vanish too.
+* {forward (full := CochainComplex.SubmoduleFiltration.homologyGrProduct)}`homologyGrProduct`: the
+  product of graded pieces of the cohomology.
 
 ## Main results
 
-* `toHomologyGr_eq_zero_iff`: `gr^s Hⁿ(K) = Z_∞^{s,n} / (Z_∞^{s+1,n} + B_∞^{s,n})`.
-* `pageToHomologyGr_surjective`, `pageToHomologyGr_injective`: the limit page is the graded piece.
-* `moduleCatHomologyMap₂_mem_homologyFiltration`: the product on cohomology respects the induced
-  filtrations.
-* `pageToHomologyGr_pageProduct`: the product on the limit page is the product of graded pieces.
+* {forward (full := CochainComplex.SubmoduleFiltration.toHomologyGr_eq_zero_iff)}`toHomologyGr_eq_zero_iff`:
+  $`gr^s H^n(K) = Z_{\infty}^{s,n} / (Z_{\infty}^{s+1,n} + B_{\infty}^{s,n})`.
+* {forward (full := CochainComplex.SubmoduleFiltration.pageToHomologyGr_surjective)}`pageToHomologyGr_surjective`,
+  {forward (full := CochainComplex.SubmoduleFiltration.pageToHomologyGr_injective)}`pageToHomologyGr_injective`:
+  the limit page is the graded piece.
+* {forward (full := CochainComplex.SubmoduleFiltration.moduleCatHomologyMap₂_mem_homologyFiltration)}`moduleCatHomologyMap₂_mem_homologyFiltration`:
+  the product on cohomology respects the induced filtrations.
+* {forward (full := CochainComplex.SubmoduleFiltration.pageToHomologyGr_pageProduct)}`pageToHomologyGr_pageProduct`:
+  the product on the limit page is the product of graded pieces.
 
 ## References
 
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge Studies in Advanced
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge Studies in Advanced
   Mathematics 58, Cambridge University Press, 2001, §2.2, Theorem 2.6 and the products of
   Theorem 2.14.
-* J. P. May, *A primer on spectral sequences*: the spectral sequence of a filtered complex and its
+* J. P. May, _A primer on spectral sequences_: the spectral sequence of a filtered complex and its
   products.
-* The Stacks Project, Tag 012K, Section 12.24, *Spectral sequences: filtered complexes*.
+* The Stacks Project, Tag 012K, Section 12.24, _Spectral sequences: filtered complexes_.
 -/
 
 public section
@@ -113,7 +133,7 @@ variable {K : CochainComplex (ModuleCat.{v} R) ℕ} (𝓕 : SubmoduleFiltration 
 
 /-! ### Cocycles and coboundaries of a given filtration -/
 
-/-- The **cocycles of filtration `s`** `Z_∞^{s,n} = F^s Kⁿ ∩ ker d`. -/
+/-- The *cocycles of filtration {lean}`s`* $`Z_{\infty}^{s,n} = F^s K^n \cap \ker d`. -/
 def filtrationCycles (s : ℤ) (n : ℕ) : Submodule R (K.X n) :=
   𝓕.F s n ⊓ LinearMap.ker (K.d n (n + 1)).hom
 
@@ -121,20 +141,20 @@ theorem mem_filtrationCycles_iff {s : ℤ} {n : ℕ} {x : K.X n} :
     x ∈ 𝓕.filtrationCycles s n ↔ x ∈ 𝓕.F s n ∧ (K.d n (n + 1)).hom x = 0 :=
   Iff.rfl
 
-/-- The cocycles of filtration `s'` are cocycles of filtration `s ≤ s'`. -/
+/-- The cocycles of filtration {lean}`s'` are cocycles of filtration $`s \le s'`. -/
 theorem filtrationCycles_le_filtrationCycles {s s' : ℤ} (h : s ≤ s') (n : ℕ) :
     𝓕.filtrationCycles s' n ≤ 𝓕.filtrationCycles s n :=
   inf_le_inf_right _ (𝓕.antitone n h)
 
-/-- A cocycle of filtration `s` is an almost cycle of filtration `s` and every depth. -/
+/-- A cocycle of filtration {lean}`s` is an almost cycle of filtration {lean}`s` and every depth. -/
 theorem filtrationCycles_le_almostCycles (r s : ℤ) (n : ℕ) :
     𝓕.filtrationCycles s n ≤ 𝓕.almostCycles r s n := fun x hx ↦
   𝓕.mem_almostCycles_iff.2 ⟨hx.1, by
     rw [(𝓕.mem_filtrationCycles_iff.1 hx).2]
     exact zero_mem _⟩
 
-/-- If the differential sends no nonzero element of `F^s Kⁿ` into `F^t K^{n+1}`, `t = s + r`, every
-almost cycle of filtration `s` and depth `r` in degree `n` is a cocycle. -/
+/-- If the differential sends no nonzero element of $`F^s K^n` into $`F^t K^{n+1}`, $`t = s + r`,
+every almost cycle of filtration {lean}`s` and depth {lean}`r` in degree {lean}`n` is a cocycle. -/
 theorem almostCycles_le_filtrationCycles {r s t : ℤ} (hst : s + r = t) {n : ℕ}
     (hZ : 𝓕.F t (n + 1) ⊓ (𝓕.F s n).map (K.d n (n + 1)).hom = ⊥) :
     𝓕.almostCycles r s n ≤ 𝓕.filtrationCycles s n := fun _ hx ↦
@@ -143,8 +163,8 @@ theorem almostCycles_le_filtrationCycles {r s t : ℤ} (hst : s + r = t) {n : �
       ⟨hst ▸ 𝓕.d_mem_F_of_mem_almostCycles hx,
         Submodule.mem_map_of_mem (𝓕.mem_F_of_mem_almostCycles hx)⟩⟩
 
-/-- The **coboundaries of filtration `s`** `B_∞^{s,n} = F^s Kⁿ ∩ d K^{n-1}`. There are none in
-degree `0`. -/
+/-- The *coboundaries of filtration {lean}`s`* $`B_{\infty}^{s,n} = F^s K^n \cap d K^{n-1}`. There
+are none in degree $`0`. -/
 def filtrationBoundaries (s : ℤ) : ∀ n : ℕ, Submodule R (K.X n)
   | 0 => ⊥
   | n + 1 => 𝓕.F s (n + 1) ⊓ LinearMap.range (K.d n (n + 1)).hom
@@ -157,7 +177,7 @@ theorem filtrationBoundaries_succ (s : ℤ) (n : ℕ) :
     𝓕.filtrationBoundaries s (n + 1) = 𝓕.F s (n + 1) ⊓ LinearMap.range (K.d n (n + 1)).hom :=
   (rfl)
 
-/-- Coboundaries of filtration `s` are cocycles of filtration `s`. -/
+/-- Coboundaries of filtration {lean}`s` are cocycles of filtration {lean}`s`. -/
 theorem filtrationBoundaries_le_filtrationCycles (s : ℤ) (n : ℕ) :
     𝓕.filtrationBoundaries s n ≤ 𝓕.filtrationCycles s n := by
   cases n with
@@ -166,7 +186,7 @@ theorem filtrationBoundaries_le_filtrationCycles (s : ℤ) (n : ℕ) :
     rintro _ ⟨hy, z, rfl⟩
     exact 𝓕.mem_filtrationCycles_iff.2 ⟨hy, K.d_comp_d_apply n (n + 1) (n + 1 + 1) z⟩
 
-/-- Almost boundaries of filtration `s` are coboundaries of filtration `s`. -/
+/-- Almost boundaries of filtration {lean}`s` are coboundaries of filtration {lean}`s`. -/
 theorem almostBoundaries_le_filtrationBoundaries (r s : ℤ) (n : ℕ) :
     𝓕.almostBoundaries r s n ≤ 𝓕.filtrationBoundaries s n := by
   cases n with
@@ -176,8 +196,8 @@ theorem almostBoundaries_le_filtrationBoundaries (r s : ℤ) (n : ℕ) :
     obtain ⟨z, -, rfl⟩ := (𝓕.mem_almostBoundaries_succ_iff).1 hy
     exact ⟨𝓕.mem_F_of_mem_almostBoundaries hy, LinearMap.mem_range_self _ z⟩
 
-/-- If `F^{s-r+1} K^{n-1} = K^{n-1}`, every coboundary of filtration `s` is an almost boundary of
-depth `r - 1`. -/
+/-- If $`F^{s-r+1} K^{n-1} = K^{n-1}`, every coboundary of filtration {lean}`s` is an almost
+boundary of depth $`r - 1`. -/
 theorem filtrationBoundaries_le_almostBoundaries {r s : ℤ} {n : ℕ}
     (h : ∀ m, m + 1 = n → 𝓕.F (s - r + 1) m = ⊤) :
     𝓕.filtrationBoundaries s n ≤ 𝓕.almostBoundaries (r - 1) s n := by
@@ -192,7 +212,7 @@ theorem filtrationBoundaries_le_almostBoundaries {r s : ℤ} {n : ℕ}
 
 /-! ### The induced filtration of the cohomology -/
 
-/-- The **cohomology class** in `Hⁿ(K)` of a cocycle of filtration `s`. -/
+/-- The *cohomology class* in $`H^n(K)` of a cocycle of filtration {lean}`s`. -/
 def toHomology (s : ℤ) (n : ℕ) : 𝓕.filtrationCycles s n →ₗ[R] K.homology n :=
   K.moduleCatHomologyClass (CochainComplex.next ℕ n) (𝓕.filtrationCycles s n).subtype
     fun x ↦ (𝓕.mem_filtrationCycles_iff.1 x.property).2
@@ -216,8 +236,8 @@ theorem toHomology_inclusion {s s' : ℤ} (h : s ≤ s') (n : ℕ) (x : 𝓕.fil
       𝓕.toHomology s' n x :=
   𝓕.toHomology_eq_toHomology_of_coe_eq rfl
 
-/-- Two cocycles of filtrations `s` and `t` have the same cohomology class exactly when their
-difference is a coboundary. -/
+/-- Two cocycles of filtrations {lean}`s` and {lean}`t` have the same cohomology class exactly when
+their difference is a coboundary. -/
 theorem toHomology_eq_toHomology_iff {s t : ℤ} {n : ℕ} (x : 𝓕.filtrationCycles s n)
     (y : 𝓕.filtrationCycles t n) :
     𝓕.toHomology s n x = 𝓕.toHomology t n y ↔
@@ -225,7 +245,8 @@ theorem toHomology_eq_toHomology_iff {s t : ℤ} {n : ℕ} (x : 𝓕.filtrationC
   rw [toHomology_apply, toHomology_apply, K.moduleCat_homologyπ_eq_iff rfl,
     iCycles_moduleCatCyclesMk, iCycles_moduleCatCyclesMk]
 
-/-- The coboundaries of filtration `s` are the coboundaries lying in `F^s Kⁿ`, in every degree. -/
+/-- The coboundaries of filtration {lean}`s` are the coboundaries lying in $`F^s K^n`, in every
+degree. -/
 theorem mem_filtrationBoundaries_iff {s : ℤ} {n : ℕ} {x : K.X n} :
     x ∈ 𝓕.filtrationBoundaries s n ↔
       x ∈ 𝓕.F s n ∧ ∃ z : K.X ((ComplexShape.up ℕ).prev n), (K.d _ n).hom z = x := by
@@ -240,8 +261,8 @@ theorem mem_filtrationBoundaries_iff {s : ℤ} {n : ℕ} {x : K.X n} :
     rw [CochainComplex.prev_nat_succ]
     exact Iff.rfl
 
-/-- The **induced filtration** `F^s Hⁿ(K) = im (Hⁿ(F^s K) → Hⁿ(K))`: the classes represented by a
-cocycle of filtration `s` (`HomologicalComplex.moduleCatHomologyImage`). -/
+/-- The *induced filtration* $`F^s H^n(K) = im (H^n(F^s K) \to H^n(K))`: the classes represented by
+a cocycle of filtration {lean}`s` ({name}`HomologicalComplex.moduleCatHomologyImage`). -/
 abbrev homologyFiltration (s : ℤ) (n : ℕ) : Submodule R (K.homology n) :=
   K.moduleCatHomologyImage n (𝓕.F s n)
 
@@ -250,7 +271,7 @@ theorem toHomology_mem_homologyFiltration (s : ℤ) (n : ℕ) (x : 𝓕.filtrati
   rw [toHomology_apply]
   exact homologyπ_mem_moduleCatHomologyImage (by rw [iCycles_moduleCatCyclesMk]; exact x.property.1)
 
-/-- The induced filtration consists of the classes of the cocycles of filtration `s`. -/
+/-- The induced filtration consists of the classes of the cocycles of filtration {lean}`s`. -/
 theorem range_toHomology (s : ℤ) (n : ℕ) :
     LinearMap.range (𝓕.toHomology s n) = 𝓕.homologyFiltration s n := by
   refine le_antisymm ?_ ?_
@@ -268,12 +289,12 @@ theorem homologyFiltration_le_homologyFiltration {s s' : ℤ} (h : s ≤ s') (n 
     𝓕.homologyFiltration s' n ≤ 𝓕.homologyFiltration s n :=
   moduleCatHomologyImage_mono K n (𝓕.antitone n h)
 
-/-- The **graded piece** `gr^s Hⁿ(K) = F^s Hⁿ(K) / F^{s+1} Hⁿ(K)` of the induced filtration. -/
+/-- The *graded piece* $`gr^s H^n(K) = F^s H^n(K) / F^{s+1} H^n(K)` of the induced filtration. -/
 abbrev homologyGr (s : ℤ) (n : ℕ) : Type v :=
   𝓕.homologyFiltration s n ⧸
     (𝓕.homologyFiltration (s + 1) n).comap (𝓕.homologyFiltration s n).subtype
 
-/-- The class in `gr^s Hⁿ(K)` of a cocycle of filtration `s`. -/
+/-- The class in $`gr^s H^n(K)` of a cocycle of filtration {lean}`s`. -/
 def toHomologyGr (s : ℤ) (n : ℕ) : 𝓕.filtrationCycles s n →ₗ[R] 𝓕.homologyGr s n :=
   Submodule.mkQ _ ∘ₗ
     (𝓕.toHomology s n).codRestrict _ (𝓕.toHomology_mem_homologyFiltration s n)
@@ -288,9 +309,10 @@ theorem toHomologyGr_surjective (s : ℤ) (n : ℕ) : Function.Surjective (𝓕.
     obtain ⟨x, hx⟩ := (𝓕.range_toHomology s n).ge c.property
     exact ⟨x, Subtype.ext hx⟩
 
-/-- **The graded piece through cocycles**: a cocycle of filtration `s` has zero class in
-`gr^s Hⁿ(K)` exactly when it is the sum of a cocycle of filtration `s + 1` and a coboundary of
-filtration `s`, so that `gr^s Hⁿ(K) = Z_∞^{s,n} / (Z_∞^{s+1,n} + B_∞^{s,n})`. -/
+/-- *The graded piece through cocycles*: a cocycle of filtration {lean}`s` has zero class in
+$`gr^s H^n(K)` exactly when it is the sum of a cocycle of filtration $`s + 1` and a coboundary of
+filtration {lean}`s`, so that
+$`gr^s H^n(K) = Z_{\infty}^{s,n} / (Z_{\infty}^{s+1,n} + B_{\infty}^{s,n})`. -/
 theorem toHomologyGr_eq_zero_iff {s : ℤ} {n : ℕ} (x : 𝓕.filtrationCycles s n) :
     𝓕.toHomologyGr s n x = 0 ↔
       (x : K.X n) ∈ 𝓕.filtrationCycles (s + 1) n ⊔ 𝓕.filtrationBoundaries s n := by
@@ -312,8 +334,8 @@ theorem toHomologyGr_eq_zero_iff {s : ℤ} {n : ℕ} (x : 𝓕.filtrationCycles 
 /-! ### The limit of the pages -/
 
 variable {𝓕} in
-/-- An almost cycle of depth `r` vanishing on page `r` has zero class in `gr^s Hⁿ(K)`, when the
-differential sends no nonzero element of `F^s Kⁿ` into `F^{s+r} K^{n+1}`. -/
+/-- An almost cycle of depth {lean}`r` vanishing on page {lean}`r` has zero class in $`gr^s H^n(K)`,
+when the differential sends no nonzero element of $`F^s K^n` into $`F^{s+r} K^{n+1}`. -/
 private lemma toHomologyGr_eq_zero_of_mem_sup {r s : ℤ} {n : ℕ}
     (hZ : 𝓕.F (s + r) (n + 1) ⊓ (𝓕.F s n).map (K.d n (n + 1)).hom = ⊥)
     (x : 𝓕.filtrationCycles s n)
@@ -325,10 +347,10 @@ private lemma toHomologyGr_eq_zero_of_mem_sup {r s : ℤ} {n : ℕ}
       ((inf_le_inf_left _ (Submodule.map_mono (𝓕.antitone n (by omega)))).trans hZ.le)))
     (𝓕.almostBoundaries_le_filtrationBoundaries (r - 1) s n) hx)
 
-/-- **The limit of the pages**: when the differential sends no nonzero element of `F^s Kⁿ` into
-`F^{s+r} K^{n+1}`, so that the differentials `d_{r'}`, `r' ≥ r`, out of `(s, n)` vanish, the class
-in `gr^s Hⁿ(K)` of an almost cycle of depth `r`, which is then a cocycle, induces a map
-`E_r^{s,n} → gr^s Hⁿ(K)`. -/
+/-- *The limit of the pages*: when the differential sends no nonzero element of $`F^s K^n` into
+$`F^{s+r} K^{n+1}`, so that the differentials $`d_{r'}`, $`r' \ge r`, out of $`(s, n)` vanish, the
+class in $`gr^s H^n(K)` of an almost cycle of depth {lean}`r`, which is then a cocycle, induces a
+map $`E_r^{s,n} \to gr^s H^n(K)`. -/
 def pageToHomologyGr {r s : ℤ} {n : ℕ}
     (hZ : 𝓕.F (s + r) (n + 1) ⊓ (𝓕.F s n).map (K.d n (n + 1)).hom = ⊥) :
     𝓕.page r s n →ₗ[R] 𝓕.homologyGr s n :=
@@ -336,8 +358,8 @@ def pageToHomologyGr {r s : ℤ} {n : ℕ}
     (𝓕.toHomologyGr s n ∘ₗ Submodule.inclusion (𝓕.almostCycles_le_filtrationCycles rfl hZ))
     fun _ hx ↦ toHomologyGr_eq_zero_of_mem_sup hZ _ hx
 
-/-- The map from page `r` to `gr^s Hⁿ(K)` sends the class of an almost cycle to the class of its
-cohomology class. -/
+/-- The map from page {lean}`r` to $`gr^s H^n(K)` sends the class of an almost cycle to the class of
+its cohomology class. -/
 @[simp]
 theorem pageToHomologyGr_mk {r s : ℤ} {n : ℕ}
     (hZ : 𝓕.F (s + r) (n + 1) ⊓ (𝓕.F s n).map (K.d n (n + 1)).hom = ⊥)
@@ -346,8 +368,8 @@ theorem pageToHomologyGr_mk {r s : ℤ} {n : ℕ}
       𝓕.toHomologyGr s n (Submodule.inclusion (𝓕.almostCycles_le_filtrationCycles rfl hZ) x) :=
   (rfl)
 
-/-- Every class of `gr^s Hⁿ(K)` lives on page `r`, once the differentials out of `(s, n)` vanish
-from page `r` on. -/
+/-- Every class of $`gr^s H^n(K)` lives on page {lean}`r`, once the differentials out of $`(s, n)`
+vanish from page {lean}`r` on. -/
 theorem pageToHomologyGr_surjective {r s : ℤ} {n : ℕ}
     (hZ : 𝓕.F (s + r) (n + 1) ⊓ (𝓕.F s n).map (K.d n (n + 1)).hom = ⊥) :
     Function.Surjective (𝓕.pageToHomologyGr hZ) := by
@@ -356,8 +378,9 @@ theorem pageToHomologyGr_surjective {r s : ℤ} {n : ℕ}
   exact ⟨Submodule.Quotient.mk
     (Submodule.inclusion (𝓕.filtrationCycles_le_almostCycles r s n) x), rfl⟩
 
-/-- The map from page `r` to `gr^s Hⁿ(K)` is injective when moreover every coboundary of
-filtration `s` vanishes on page `r`, so that no differential `d_{r'}`, `r' ≥ r`, reaches `(s, n)`.
+/-- The map from page {lean}`r` to $`gr^s H^n(K)` is injective when moreover every coboundary of
+filtration {lean}`s` vanishes on page {lean}`r`, so that no differential $`d_{r'}`, $`r' \ge r`,
+reaches $`(s, n)`.
 -/
 theorem pageToHomologyGr_injective {r s : ℤ} {n : ℕ}
     (hZ : 𝓕.F (s + r) (n + 1) ⊓ (𝓕.F s n).map (K.d n (n + 1)).hom = ⊥)
@@ -373,9 +396,9 @@ theorem pageToHomologyGr_injective {r s : ℤ} {n : ℕ}
   -- `x = a + b` with `a` a cocycle of filtration `s + 1` and `b` a coboundary of filtration `s`.
   exact sup_le (le_sup_left.trans' (𝓕.filtrationCycles_le_almostCycles (r - 1) (s + 1) n)) hB hx
 
-/-- **The limit page is the graded piece of the cohomology**: when the differential sends no nonzero
-element of `F^s Kⁿ` into `F^{s+r} K^{n+1}` and every coboundary of filtration `s` vanishes on page
-`r`, `E_r^{s,n} ≅ gr^s Hⁿ(K)`. -/
+/-- *The limit page is the graded piece of the cohomology*: when the differential sends no nonzero
+element of $`F^s K^n` into $`F^{s+r} K^{n+1}` and every coboundary of filtration {lean}`s` vanishes
+on page {lean}`r`, $`E_r^{s,n} \cong gr^s H^n(K)`. -/
 def pageEquivHomologyGr {r s : ℤ} {n : ℕ}
     (hZ : 𝓕.F (s + r) (n + 1) ⊓ (𝓕.F s n).map (K.d n (n + 1)).hom = ⊥)
     (hB : 𝓕.filtrationBoundaries s n ≤
@@ -411,8 +434,8 @@ variable {K₁ K₂ K₀ : CochainComplex (ModuleCat.{v} R) ℕ}
     a ∈ 𝓕₁.F s p → b ∈ 𝓕₂.F t q → μ p q n h a b ∈ 𝓕₀.F (s + t) n)
 
 include hμ hμF in
-/-- The product of cocycles of filtrations `s` and `t` is a cocycle of every filtration
-`u ≤ s + t`. -/
+/-- The product of cocycles of filtrations {lean}`s` and {lean}`t` is a cocycle of every filtration
+$`u \le s + t`. -/
 theorem product_mem_filtrationCycles {s t u : ℤ} (hu : u ≤ s + t) {p q n : ℕ} (h : p + q = n)
     {a : K₁.X p} {b : K₂.X q} (ha : a ∈ 𝓕₁.filtrationCycles s p)
     (hb : b ∈ 𝓕₂.filtrationCycles t q) : μ p q n h a b ∈ 𝓕₀.filtrationCycles u n :=
@@ -420,8 +443,8 @@ theorem product_mem_filtrationCycles {s t u : ℤ} (hu : u ≤ s + t) {p q n : �
     rw [hμ, (𝓕₁.mem_filtrationCycles_iff.1 ha).2, (𝓕₂.mem_filtrationCycles_iff.1 hb).2]
     simp⟩
 
-/-- The product on cohomology of the classes of two cocycles of filtrations `s` and `t` is the class
-of their product, a cocycle of filtration `u ≤ s + t`. -/
+/-- The product on cohomology of the classes of two cocycles of filtrations {lean}`s` and {lean}`t`
+is the class of their product, a cocycle of filtration $`u \le s + t`. -/
 theorem moduleCatHomologyMap₂_toHomology {s t u : ℤ} (hu : u ≤ s + t) {p q n : ℕ}
     (h : p + q = n) (x : 𝓕₁.filtrationCycles s p) (y : 𝓕₂.filtrationCycles t q) :
     moduleCatHomologyMap₂ μ hμ p q n h (𝓕₁.toHomology s p x) (𝓕₂.toHomology t q y) =
@@ -431,8 +454,8 @@ theorem moduleCatHomologyMap₂_toHomology {s t u : ℤ} (hu : u ≤ s + t) {p q
     moduleCatHomologyMap₂_homologyπ_moduleCatCyclesMk]
 
 include hμF in
-/-- **The product on cohomology respects the induced filtrations**:
-`F^s Hᵖ(K₁) · F^t H^q(K₂) ⊆ F^u H^{p+q}(K₀)` for `u ≤ s + t`. -/
+/-- *The product on cohomology respects the induced filtrations*:
+$`F^s H^p(K_1) \cdot F^t H^q(K_2) \subseteq F^u H^{p+q}(K_0)` for $`u \le s + t`. -/
 theorem moduleCatHomologyMap₂_mem_homologyFiltration {s t u : ℤ} (hu : u ≤ s + t) {p q n : ℕ}
     (h : p + q = n) {a : K₁.homology p} {b : K₂.homology q}
     (ha : a ∈ 𝓕₁.homologyFiltration s p) (hb : b ∈ 𝓕₂.homologyFiltration t q) :
@@ -443,8 +466,8 @@ theorem moduleCatHomologyMap₂_mem_homologyFiltration {s t u : ℤ} (hu : u ≤
   rw [moduleCatHomologyMap₂_toHomology μ hμ hμF hu]
   exact 𝓕₀.toHomology_mem_homologyFiltration u n _
 
-/-- The product `F^s Hᵖ(K₁) × F^t H^q(K₂) → F^u H^{p+q}(K₀)` of the induced filtrations, for
-`u ≤ s + t`. -/
+/-- The product $`F^s H^p(K_1) \times F^t H^q(K_2) \to F^u H^{p+q}(K_0)` of the induced filtrations,
+for $`u \le s + t`. -/
 def homologyFiltrationProduct {s t u : ℤ} (hu : u ≤ s + t) (p q n : ℕ) (h : p + q = n) :
     𝓕₁.homologyFiltration s p →ₗ[R] 𝓕₂.homologyFiltration t q →ₗ[R] 𝓕₀.homologyFiltration u n :=
   LinearMap.mk₂ R
@@ -460,8 +483,8 @@ theorem coe_homologyFiltrationProduct_apply {s t u : ℤ} (hu : u ≤ s + t) (p 
       moduleCatHomologyMap₂ μ hμ p q n h a b :=
   (rfl)
 
-/-- **The product of graded pieces** `gr^s Hᵖ(K₁) × gr^t H^q(K₂) → gr^u H^n(K₀)`, for `u = s + t`
-and `n = p + q`, induced by the product on cohomology. -/
+/-- *The product of graded pieces* $`gr^s H^p(K_1) \times gr^t H^q(K_2) \to gr^u H^n(K_0)`, for
+$`u = s + t` and $`n = p + q`, induced by the product on cohomology. -/
 def homologyGrProduct (s t u : ℤ) (hu : s + t = u) (p q n : ℕ) (h : p + q = n) :
     𝓕₁.homologyGr s p →ₗ[R] 𝓕₂.homologyGr t q →ₗ[R] 𝓕₀.homologyGr u n :=
   LinearMap.liftQ₂ _ _
@@ -492,11 +515,11 @@ theorem homologyGrProduct_toHomologyGr (s t u : ℤ) (hu : s + t = u) (p q n : �
   congr 1
   exact Subtype.ext (moduleCatHomologyMap₂_toHomology μ hμ hμF hu.ge h x y)
 
-/-- **The product on the limit page is induced by the product on cohomology**: where the
-differentials send no nonzero element of filtration `s`, `t`, respectively `u = s + t` into
-filtration `s + r`, `t + r`, respectively `u + r`, the maps from page `r` to the graded pieces of
-the cohomology (`CochainComplex.SubmoduleFiltration.pageToHomologyGr`) carry the product on page
-`r` to the product of graded pieces. -/
+/-- *The product on the limit page is induced by the product on cohomology*: where the differentials
+send no nonzero element of filtration {lean}`s`, {lean}`t`, respectively $`u = s + t` into
+filtration $`s + r`, $`t + r`, respectively $`u + r`, the maps from page {lean}`r` to the graded
+pieces of the cohomology ({name}`CochainComplex.SubmoduleFiltration.pageToHomologyGr`) carry the
+product on page {lean}`r` to the product of graded pieces. -/
 theorem pageToHomologyGr_pageProduct {r s t u : ℤ} (hu : s + t = u) {p q n : ℕ} (h : p + q = n)
     (hZ₁ : 𝓕₁.F (s + r) (p + 1) ⊓ (𝓕₁.F s p).map (K₁.d p (p + 1)).hom = ⊥)
     (hZ₂ : 𝓕₂.F (t + r) (q + 1) ⊓ (𝓕₂.F t q).map (K₂.d q (q + 1)).hom = ⊥)

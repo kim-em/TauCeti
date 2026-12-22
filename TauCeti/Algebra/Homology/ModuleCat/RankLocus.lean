@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Homology.EulerCharacteristic.Fiber
 public import TauCeti.Algebra.Homology.ModuleCat.FiberVanishing
 import Mathlib.Topology.Semicontinuity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Single-degree homology rank loci
@@ -21,19 +24,19 @@ over nonreduced rings.
 
 ## Main results
 
-* `HomologicalComplex.singleDegreeHomologyRankLocus`: the locus defined by the fibre ranks.
-* `CochainComplex.isOpen_singleDegreeHomologyRankLocus`: openness for bounded complexes of
+* {forward}`HomologicalComplex.singleDegreeHomologyRankLocus`: the locus defined by the fibre ranks.
+* {forward}`CochainComplex.isOpen_singleDegreeHomologyRankLocus`: openness for bounded complexes of
   finite projectives.
-* `HomologicalComplex.finite_projective_homology_and_rankAtStalk_eq_of_adjacent_fiber_rank`:
+* {forward}`HomologicalComplex.finite_projective_homology_and_rankAtStalk_eq_of_adjacent_fiber_rank`:
   finite projectivity and stalk rank from the three neighbouring maximal-fibre ranks.
-* `CochainComplex.finite_projective_homology_of_forall_mem_singleDegreeHomologyRankLocus`:
+* {forward}`CochainComplex.finite_projective_homology_of_forall_mem_singleDegreeHomologyRankLocus`:
   finite projectivity, vanishing in other degrees, and base change when all maximal ideals
   lie in the locus.
 
 ## References
 
-* D. Mumford, *Abelian Varieties*, §5.
-* R. Hartshorne, *Algebraic Geometry*, Theorem III.12.8.
+* D. Mumford, _Abelian Varieties_, §5.
+* R. Hartshorne, _Algebraic Geometry_, Theorem III.12.8.
 * Stacks Project, Lemma 36.31.3, Tag 0BDK, for the scheme-theoretic rank locus.
 -/
 
@@ -57,7 +60,7 @@ private theorem finrank_fiber_homology_eq_of_fiberHomologyRank_eq
 
 variable [DecidableEq ι]
 
-/-- The locus where fibre homology has rank `r` in degree `j` and vanishes in all other
+/-- The locus where fibre homology has rank {lean}`r` in degree {lean}`j` and vanishes in all other
 degrees. Membership uses cardinal rank, so it excludes infinite-dimensional fibre homology. -/
 def singleDegreeHomologyRankLocus (j : ι) (r : ℕ) : Set (PrimeSpectrum R) :=
   {p | ∀ i, K.fiberHomologyRank i p = if i = j then (r : Cardinal) else 0}
@@ -187,9 +190,9 @@ namespace HomologicalComplex
 variable {R : Type u} [CommRing R] {ι : Type*} {c : ComplexShape ι}
   (K : HomologicalComplex (ModuleCat.{u} R) c)
 
-/-- Vanishing in the two adjacent maximal fibres and rank `r` in the middle maximal fibre
-give finite projective homology of rank `r` at every prime. The terms in degrees
-`i, j, k` are finite and those in degrees `j, k, k'` are projective. -/
+/-- Vanishing in the two adjacent maximal fibres and rank {lean}`r` in the middle maximal fibre
+give finite projective homology of rank {lean}`r` at every prime. The terms in degrees
+$`i, j, k` are finite and those in degrees $`j, k, k'` are projective. -/
 theorem finite_projective_homology_and_rankAtStalk_eq_of_adjacent_fiber_rank {i j k k' : ι}
     (hij : c.next i = j) (hi : c.prev j = i) (hk : c.next j = k)
     (hjk : c.prev k = j) (hk' : c.next k = k') (r : ℕ)
@@ -221,9 +224,9 @@ namespace CochainComplex
 
 variable {R S : Type u} [CommRing R] [CommRing S] (K : CochainComplex (ModuleCat.{u} R) ℤ)
 
-/-- If all maximal ideals lie in the single-degree rank locus, a complex of finite projectives
-has finite projective homology of rank `r` in degree `j`, with vanishing in other degrees
-and bijective degree-`j` base-change comparison. -/
+/-- If all maximal ideals lie in the single-degree rank locus, a complex of finite projectives has
+finite projective homology of rank {lean}`r` in degree {lean}`j`, with vanishing in other degrees
+and bijective degree-{lean}`j` base-change comparison. -/
 theorem finite_projective_homology_of_forall_mem_singleDegreeHomologyRankLocus
     (hfin : ∀ i, Module.Finite R (K.X i)) (hproj : ∀ i, Module.Projective R (K.X i))
     (j : ℤ) (r : ℕ) (h : ∀ (I : Ideal R) [I.IsMaximal],
@@ -264,9 +267,10 @@ theorem finite_projective_homology_of_forall_mem_singleDegreeHomologyRankLocus
   exact K.subsingleton_homology_of_forall_subsingleton
     (CochainComplex.prev ℤ i) (CochainComplex.next ℤ i) (hzero i hi)
 
-/-- If the maximal ideals of `S` map into the rank locus of `K`, the scalar extension of `K`
-has finite projective `S`-homology of rank `r` at every prime in degree `j`. Its other homology
-groups vanish, and its degree-`j` comparison is bijective under further scalar extension. -/
+/-- If the maximal ideals of {lean}`S` map into the rank locus of {lean}`K`, the scalar extension of
+{lean}`K` has finite projective {lean}`S`-homology of rank {lean}`r` at every prime in degree
+{lean}`j`. Its other homology groups vanish, and its degree-{lean}`j` comparison is bijective under
+further scalar extension. -/
 theorem finite_projective_homology_extendScalars_of_forall_comap_mem_singleDegreeHomologyRankLocus
     (hfin : ∀ i, Module.Finite R (K.X i)) (hproj : ∀ i, Module.Projective R (K.X i))
     (f : R →+* S) (j : ℤ) (r : ℕ)

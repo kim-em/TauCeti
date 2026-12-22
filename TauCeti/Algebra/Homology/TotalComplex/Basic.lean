@@ -13,78 +13,88 @@ public import TauCeti.Algebra.Homology.ComplexShape.Signs
 public import TauCeti.Algebra.Homology.Embedding.DownNatAdd
 public import TauCeti.Algebra.Homology.Embedding.ExtendHomology.Basic
 public import TauCeti.Algebra.Homology.HomologySequenceLemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Total complexes of first-quadrant bicomplexes
 
-A bicomplex indexed by `ℕ × ℕ` with homological differentials has only finitely many terms
-`(K.X p).X q` with `p + q = n`, so its total complex exists in any preadditive category with finite
-coproducts. Its differential is `d₁ + (-1)ᵖ d₂` on the summand `(K.X p).X q`, by Mathlib's sign
-convention `TotalComplexShape (ComplexShape.down ℕ) (ComplexShape.down ℕ) (ComplexShape.down ℕ)`.
-The symmetry between the total complexes of a bicomplex and its flip is given by the instance
-`HomologicalComplex₂.totalComplexShapeSymmetryDownNat` from
-`TauCeti.Algebra.Homology.ComplexShape.Signs`.
+A bicomplex indexed by $`\mathbb{N} \times \mathbb{N}` with homological differentials has only
+finitely many terms $`(K_p)_q` with $`p + q = n`, so its total complex exists in any preadditive
+category with finite coproducts. Its differential is $`d_1 + (-1)^p d_2` on the summand
+$`(K_p)_q`, by Mathlib's sign convention
+{lean}`TotalComplexShape (ComplexShape.down ℕ) (ComplexShape.down ℕ) (ComplexShape.down ℕ)`. The
+symmetry between the total complexes of a bicomplex and its flip is given by the instance
+{name}`HomologicalComplex₂.totalComplexShapeSymmetryDownNat` from
+{module}`TauCeti.Algebra.Homology.ComplexShape.Signs`.
 
-An augmentation `ε : K.X 0 ⟶ E` of the column `0` by a chain complex `E`, that is a chain map
-vanishing on the image of the horizontal differential `K.d 1 0`, induces a chain map
-`HomologicalComplex₂.totalAugmentation` from the total complex to `E`. For the bicomplex whose
-only column is `E`, in degree `0`, this map is an isomorphism.
+An augmentation $`\varepsilon : K_0 \longrightarrow E` of the column $`0` by a chain complex $`E`,
+that is a chain map vanishing on the image of the horizontal differential
+$`d : K_1 \longrightarrow K_0`, induces a chain map {forward}`HomologicalComplex₂.totalAugmentation`
+from the total complex to $`E`. For the bicomplex whose only column is $`E`, in degree $`0`, this
+map is an isomorphism.
 
-When `C` is abelian, a map of first-quadrant bicomplexes which is a quasi-isomorphism on every row
-`⋯ ⟶ (K.X 1).X q ⟶ (K.X 0).X q` induces a quasi-isomorphism of total complexes. Applied to a map
-to the bicomplex with the single column `E`, this says that exactness of the augmented rows
-`⋯ ⟶ (K.X 1).X q ⟶ (K.X 0).X q ⟶ E.X q ⟶ 0` makes the augmentation of the total complex a
-quasi-isomorphism, as for the Čech complex of a cover or an acyclic resolution. The converse fails
-in general. The proof filters the total complex by rows: row `0` is a subcomplex, the quotient is
-the total complex of the remaining rows placed one degree higher, and an induction on the degree
-compares the homology sequences of these short exact sequences.
+When $`C` is abelian, a map of first-quadrant bicomplexes which is a quasi-isomorphism on every row
+$`\cdots \longrightarrow (K_1)_q \longrightarrow (K_0)_q` induces a quasi-isomorphism of total
+complexes. Applied to a map to the bicomplex with the single column $`E`, this says that exactness
+of the augmented rows
+$`\cdots \longrightarrow (K_1)_q \longrightarrow (K_0)_q \longrightarrow E_q \longrightarrow 0`
+makes the augmentation of the total complex a quasi-isomorphism, as for the Čech complex of a cover
+or an acyclic resolution. The converse fails in general. The proof filters the total complex by
+rows: row $`0` is a subcomplex, the quotient is the total complex of the remaining rows placed one
+degree higher, and an induction on the degree compares the homology sequences of these short exact
+sequences.
 
 ## Main definitions and results
 
-* `HomologicalComplex₂.mono_ιTotal`: the inclusion of a summand into a total complex is a
+* {forward}`HomologicalComplex₂.mono_ιTotal`: the inclusion of a summand into a total complex is a
   monomorphism.
-* `HomologicalComplex₂.hasTotal_down_nat`: first-quadrant bicomplexes have total complexes.
-* `HomologicalComplex₂.totalAugmentation`: the chain map from the total complex induced by an
-  augmentation of the column `0`.
-* `HomologicalComplex₂.total_map_totalAugmentation`: naturality of the augmentation under maps
-  of bicomplexes.
-* `HomologicalComplex₂.isIso_totalAugmentation_single`: the total complex of a bicomplex with a
-  single column is that column.
-* `HomologicalComplex₂.isIso_totalAugmentation_of_isZero`: the same for any bicomplex whose
-  columns `p + 1` vanish, augmented by an isomorphism.
-* `HomologicalComplex₂.rowZeroShortComplex`: the degreewise split short exact sequence
-  `row 0 ⟶ Tot K ⟶ Tot (rowsSucc K)[1]`, where `HomologicalComplex₂.rowsSucc K` is the bicomplex
-  of the rows `≥ 1` of `K`, a functor of `K` (`HomologicalComplex₂.rowsSuccFunctor`); the
-  inclusion `HomologicalComplex₂.rowZeroι` and the projection `HomologicalComplex₂.dropRowZero`
-  are natural (`HomologicalComplex₂.rowZeroι_naturality`,
-  `HomologicalComplex₂.dropRowZero_naturality`) along the morphisms
-  `HomologicalComplex₂.rowsSuccMap` of the bicomplexes of rows `≥ 1`.
-* `HomologicalComplex₂.total_map_flip_totalFlipIso_hom`,
-  `HomologicalComplex₂.total_map_totalFlipIso_inv`: naturality of the signed isomorphism
+* {forward}`HomologicalComplex₂.hasTotal_down_nat`: first-quadrant bicomplexes have total complexes.
+* {forward}`HomologicalComplex₂.totalAugmentation`: the chain map from the total complex induced by
+  an augmentation of the column $`0`.
+* {forward}`HomologicalComplex₂.total_map_totalAugmentation`: naturality of the augmentation under
+  maps of bicomplexes.
+* {forward}`HomologicalComplex₂.isIso_totalAugmentation_single`: the total complex of a bicomplex
+  with a single column is that column.
+* {forward}`HomologicalComplex₂.isIso_totalAugmentation_of_isZero`: the same for any bicomplex whose
+  columns $`p + 1` vanish, augmented by an isomorphism.
+* {forward}`HomologicalComplex₂.rowZeroShortComplex`: the degreewise split short exact sequence
+  $`\operatorname{row}(0) \longrightarrow \operatorname{Tot}(K) \longrightarrow \operatorname{Tot}(\operatorname{rowsSucc}(K))[1]`,
+  where {forward}`HomologicalComplex₂.rowsSucc` of $`K` is the bicomplex of the rows $`\ge 1` of
+  $`K`, a functor of $`K` ({forward}`HomologicalComplex₂.rowsSuccFunctor`); the inclusion
+  {forward}`HomologicalComplex₂.rowZeroι` and the projection
+  {forward}`HomologicalComplex₂.dropRowZero` are natural
+  ({forward}`HomologicalComplex₂.rowZeroι_naturality`,
+  {forward}`HomologicalComplex₂.dropRowZero_naturality`) along the morphisms
+  {forward}`HomologicalComplex₂.rowsSuccMap` of the bicomplexes of rows $`\ge 1`.
+* {forward}`HomologicalComplex₂.total_map_flip_totalFlipIso_hom`,
+  {forward}`HomologicalComplex₂.total_map_totalFlipIso_inv`: naturality of the signed isomorphism
   between the total complexes of a bicomplex and of its flip, for any total complex shape with a
   symmetry.
-* `HomologicalComplex₂.quasiIso_total_map_flip_iff`: a map of bicomplexes induces a
+* {forward}`HomologicalComplex₂.quasiIso_total_map_flip_iff`: a map of bicomplexes induces a
   quasi-isomorphism of total complexes if and only if its flip does.
-* `HomologicalComplex₂.quasiIso_flipFunctor_map_f_iff`,
-  `HomologicalComplex₂.quasiIso_flipFunctor_map_flipFunctor_map_f_iff`: the rows of the flip of a
-  map of bicomplexes are, by definition, its images under the evaluations of the columns, and the
-  rows of the flip of its flip are its columns.
-* `HomologicalComplex₂.quasiIso_total_map_of_rows`: a map of bicomplexes which is a
+* {forward}`HomologicalComplex₂.quasiIso_flipFunctor_map_f_iff`,
+  {forward}`HomologicalComplex₂.quasiIso_flipFunctor_map_flipFunctor_map_f_iff`: the rows of the
+  flip of a map of bicomplexes are, by definition, its images under the evaluations of the columns,
+  and the rows of the flip of its flip are its columns.
+* {forward}`HomologicalComplex₂.quasiIso_total_map_of_rows`: a map of bicomplexes which is a
   quasi-isomorphism on every row induces a quasi-isomorphism of total complexes.
-* `HomologicalComplex₂.exactAt_total_of_rows`: rows exact along the diagonal `p + q = n` make the
-  total complex exact in degree `n`.
-* `HomologicalComplex₂.quasiIso_totalAugmentation_of_rows`: exact augmented rows make the
+* {forward}`HomologicalComplex₂.exactAt_total_of_rows`: rows exact along the diagonal $`p + q = n`
+  make the total complex exact in degree $`n`.
+* {forward}`HomologicalComplex₂.quasiIso_totalAugmentation_of_rows`: exact augmented rows make the
   augmentation of the total complex a quasi-isomorphism, and so does any augmentation through
   which such an augmentation factors by a quasi-isomorphism
-  (`HomologicalComplex₂.quasiIso_totalAugmentation_of_rows_of_quasiIso`).
-* `HomologicalComplex₂.quasiIso_totalAugmentation_of_quasiIso_rows`: the same statement for an
-  augmentation `ε : K.X 0 ⟶ E` of the column `0`, asking that each row `q` resolve `E.X q` through
-  `ε.f q`; `HomologicalComplex₂.map_eval_toSingle₀Equiv_symm` identifies the rows of the induced
-  map to the single column `E`.
+  ({forward}`HomologicalComplex₂.quasiIso_totalAugmentation_of_rows_of_quasiIso`).
+* {forward}`HomologicalComplex₂.quasiIso_totalAugmentation_of_quasiIso_rows`: the same statement for
+  an augmentation $`\varepsilon : K_0 \longrightarrow E` of the column $`0`, asking that each row
+  $`q` resolve $`E_q` through $`\varepsilon_q`;
+  {forward}`HomologicalComplex₂.map_eval_toSingle₀Equiv_symm` identifies the rows of the induced map
+  to the single column $`E`.
 
 ## References
 
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge University Press, 1994,
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge University Press, 1994,
   Section 2.7, for the acyclic assembly lemma, of which the statement on rows is the relative form.
 -/
 
@@ -122,7 +132,8 @@ instance hasTotal_down_nat [HasFiniteCoproducts C]
 variable (K : HomologicalComplex₂ C (ComplexShape.down ℕ) (ComplexShape.down ℕ))
   [K.HasTotal (ComplexShape.down ℕ)] {E : ChainComplex C ℕ} (ε : K.X 0 ⟶ E) (hε : K.d 1 0 ≫ ε = 0)
 
-/-- The components of `totalAugmentation`: `ε` on the column `0` and zero on the other columns. -/
+/-- The components of {forward}`totalAugmentation`: {lean}`ε` on the column $`0` and zero on the
+other columns. -/
 private def totalAugmentationAux (n p q : ℕ)
     (h : ComplexShape.π (ComplexShape.down ℕ) (ComplexShape.down ℕ) (ComplexShape.down ℕ)
       (p, q) = n) :
@@ -131,9 +142,10 @@ private def totalAugmentationAux (n p q : ℕ)
   | 0, h => ε.f q ≫ (E.XIsoOfEq (by simpa using h)).hom
   | _ + 1, _ => 0
 
-/-- The chain map from the total complex of a first-quadrant bicomplex `K` to a chain complex `E`
-induced by an augmentation `ε : K.X 0 ⟶ E` of the column `0` vanishing on the image of the
-horizontal differential: it is `ε` on the summands `(K.X 0).X q` and zero on the other columns. -/
+/-- The chain map from the total complex of a first-quadrant bicomplex {lean}`K` to a chain complex
+{lean}`E` induced by an augmentation {lean}`ε : K.X 0 ⟶ E` of the column $`0` vanishing on the image
+of the horizontal differential: it is {lean}`ε` on the summands $`(K_0)_q` and zero on the other
+columns. -/
 def totalAugmentation : K.total (ComplexShape.down ℕ) ⟶ E where
   f n := K.totalDesc (totalAugmentationAux K ε n)
   comm' := by
@@ -165,15 +177,15 @@ def totalAugmentation : K.total (ComplexShape.down ℕ) ⟶ E where
       · simp [totalAugmentationAux, ← HomologicalComplex.comp_f_assoc, hε]
       · simp [totalAugmentationAux]
 
-/-- On the summand `(K.X 0).X q`, the augmentation of the total complex is the component of `ε` in
-degree `q`. -/
+/-- On the summand {lean}`(K.X 0).X q`, the augmentation of the total complex is the component of
+{lean}`ε` in degree {lean}`q`. -/
 @[reassoc (attr := simp)]
 lemma ιTotal_totalAugmentation_f_zero (q : ℕ) :
     K.ιTotal (ComplexShape.down ℕ) 0 q q (zero_add q) ≫ (K.totalAugmentation ε hε).f q =
       ε.f q := by
   simp [totalAugmentation, totalAugmentationAux]
 
-/-- The augmentation of the total complex vanishes on the columns `p + 1`. -/
+/-- The augmentation of the total complex vanishes on the columns $`p + 1`. -/
 @[reassoc (attr := simp)]
 lemma ιTotal_totalAugmentation_f_succ (p q n : ℕ)
     (h : ComplexShape.π (ComplexShape.down ℕ) (ComplexShape.down ℕ) (ComplexShape.down ℕ)
@@ -181,8 +193,8 @@ lemma ιTotal_totalAugmentation_f_succ (p q n : ℕ)
     K.ιTotal (ComplexShape.down ℕ) (p + 1) q n h ≫ (K.totalAugmentation ε hε).f n = 0 := by
   simp [totalAugmentation, totalAugmentationAux]
 
-/-- Composing the augmentation of the total complex with a chain map `g` gives the augmentation
-induced by `ε ≫ g`. -/
+/-- Composing the augmentation of the total complex with a chain map {lean}`g` gives the
+augmentation induced by $`\varepsilon \gg g`. -/
 lemma totalAugmentation_comp {E' : ChainComplex C ℕ} (g : E ⟶ E') :
     K.totalAugmentation ε hε ≫ g =
       K.totalAugmentation (ε ≫ g) (by rw [← Category.assoc, hε, zero_comp]) := by
@@ -207,9 +219,9 @@ lemma total_map_totalAugmentation
     simp
   · simp
 
-/-- **A bicomplex concentrated in the column `0` has that column as its total complex.** If every
-column `p + 1` of `K` vanishes, the augmentation of the total complex by an isomorphism
-`ε : K.X 0 ≅ E` is an isomorphism. -/
+/-- *A bicomplex concentrated in the column $`0` has that column as its total complex.* If every
+column $`p + 1` of {lean}`K` vanishes, the augmentation of the total complex by an isomorphism
+{lean}`ε : K.X 0 ≅ E` is an isomorphism. -/
 lemma isIso_totalAugmentation_of_isZero (hK : ∀ p q, IsZero ((K.X (p + 1)).X q)) [IsIso ε] :
     IsIso (K.totalAugmentation ε hε) := by
   -- The inverse in degree `n` is `ε⁻¹` followed by the inclusion of the summand `(K.X 0).X n`.
@@ -230,7 +242,8 @@ section Single
 
 variable [HasZeroObject C] (E : ChainComplex C ℕ)
 
-/-- The identity of `E` is an augmentation of the bicomplex with the single column `E`. -/
+/-- The identity of {lean}`E` is an augmentation of the bicomplex with the single column {lean}`E`.
+-/
 lemma single_d_comp_singleObjXSelf_hom :
     ((HomologicalComplex.single _ (ComplexShape.down ℕ) 0).obj E).d 1 0 ≫
       (HomologicalComplex.singleObjXSelf _ 0 E).hom = 0 := by
@@ -239,8 +252,8 @@ lemma single_d_comp_singleObjXSelf_hom :
 variable [HasTotal ((HomologicalComplex.single _ (ComplexShape.down ℕ) 0).obj E)
   (ComplexShape.down ℕ)]
 
-/-- The total complex of the bicomplex with the single column `E` in degree `0` is `E`: its
-augmentation by the identity of `E` is an isomorphism. -/
+/-- The total complex of the bicomplex with the single column {lean}`E` in degree $`0` is {lean}`E`:
+its augmentation by the identity of {lean}`E` is an isomorphism. -/
 lemma isIso_totalAugmentation_single :
     IsIso (totalAugmentation ((HomologicalComplex.single _ (ComplexShape.down ℕ) 0).obj E)
       (HomologicalComplex.singleObjXSelf _ 0 E).hom (single_d_comp_singleObjXSelf_hom E)) :=
@@ -252,8 +265,9 @@ variable {E}
 omit [K.HasTotal (ComplexShape.down ℕ)]
   [HasTotal ((HomologicalComplex.single _ (ComplexShape.down ℕ) 0).obj E)
     (ComplexShape.down ℕ)] in
-/-- The column `0` of a map `φ` from `K` to the bicomplex with the single column `E` is an
-augmentation of `K`: it vanishes on the image of the horizontal differential `K.d 1 0`. -/
+/-- The column $`0` of a map {lean}`φ` from {lean}`K` to the bicomplex with the single column
+{lean}`E` is an augmentation of {lean}`K`: it vanishes on the image of the horizontal differential
+{lean}`K.d 1 0`. -/
 lemma d_comp_f_zero_singleObjXSelf_hom
     (φ : K ⟶ (HomologicalComplex.single _ (ComplexShape.down ℕ) 0).obj E) :
     K.d 1 0 ≫ φ.f 0 ≫ (HomologicalComplex.singleObjXSelf _ 0 E).hom = 0 := by
@@ -269,11 +283,11 @@ variable {I₁ I₂ J : Type*} {c₁ : ComplexShape I₁} {c₂ : ComplexShape I
   [DecidableEq J] [K.HasTotal c] [L.HasTotal c]
 
 /-- The flip of a bicomplex with a total complex has a total complex, also when the flip is
-written as the image of the bicomplex under `HomologicalComplex₂.flipFunctor`. -/
+written as the image of the bicomplex under {name}`HomologicalComplex₂.flipFunctor`. -/
 instance : ((flipFunctor C c₁ c₂).obj K).HasTotal c := inferInstanceAs (K.flip.HasTotal c)
 
-/-- The signed isomorphism `HomologicalComplex₂.totalFlipIso` between the total complexes of the
-flip and of a bicomplex is natural. -/
+/-- The signed isomorphism {name}`HomologicalComplex₂.totalFlipIso` between the total complexes of
+the flip and of a bicomplex is natural. -/
 @[reassoc]
 lemma total_map_flip_totalFlipIso_hom :
     total.map ((flipFunctor C c₁ c₂).map φ) c ≫ (L.totalFlipIso c).hom =
@@ -281,7 +295,7 @@ lemma total_map_flip_totalFlipIso_hom :
   ext j i₂ i₁ h
   simp [ιTotal_totalFlipIso_f_hom_assoc]
 
-/-- The inverse of the signed isomorphism `HomologicalComplex₂.totalFlipIso` is natural. -/
+/-- The inverse of the signed isomorphism {name}`HomologicalComplex₂.totalFlipIso` is natural. -/
 @[reassoc]
 lemma total_map_totalFlipIso_inv :
     total.map φ c ≫ (L.totalFlipIso c).inv =
@@ -295,16 +309,17 @@ lemma quasiIso_total_map_flip_iff [CategoryWithHomology C] :
   rw [← quasiIso_iff_comp_right _ (L.totalFlipIso c).hom, total_map_flip_totalFlipIso_hom,
     quasiIso_iff_comp_left]
 
-/-- The row `i₂` of a morphism `φ` of bicomplexes, the component
-`((flipFunctor C c₁ c₂).map φ).f i₂` of its flip, is by definition the image of `φ` under the
-evaluation at `i₂` of the columns; so one is a quasi-isomorphism exactly when the other is. -/
+/-- The row {lean}`i₂` of a morphism {lean}`φ` of bicomplexes, the component
+{lean}`((flipFunctor C c₁ c₂).map φ).f i₂` of its flip, is by definition the image of {lean}`φ`
+under the evaluation at {lean}`i₂` of the columns; so one is a quasi-isomorphism exactly when the
+other is. -/
 lemma quasiIso_flipFunctor_map_f_iff [CategoryWithHomology C] (i₂ : I₂) :
     QuasiIso (((flipFunctor C c₁ c₂).map φ).f i₂) ↔
       QuasiIso (((HomologicalComplex.eval C c₂ i₂).mapHomologicalComplex c₁).map φ) :=
   Iff.rfl
 
-/-- The row `i₁` of the flip of a morphism `φ` of bicomplexes is by definition the column
-`φ.f i₁`; so one is a quasi-isomorphism exactly when the other is. -/
+/-- The row {lean}`i₁` of the flip of a morphism {lean}`φ` of bicomplexes is by definition the
+column {lean}`φ.f i₁`; so one is a quasi-isomorphism exactly when the other is. -/
 lemma quasiIso_flipFunctor_map_flipFunctor_map_f_iff [CategoryWithHomology C] (i₁ : I₁) :
     QuasiIso (((flipFunctor C c₂ c₁).map ((flipFunctor C c₁ c₂).map φ)).f i₁) ↔
       QuasiIso (φ.f i₁) :=
@@ -316,14 +331,16 @@ end HomologicalComplex₂
 
 /-! ### Rows and quasi-isomorphisms
 
-Let `φ : K ⟶ L` be a map of first-quadrant bicomplexes in an abelian category which is a
-quasi-isomorphism on every row. Row `0` is a subcomplex of the total complex, and the quotient is
-the total complex of the rows `≥ 1`, reindexed and placed one degree higher. The short exact
-sequence `row 0 ⟶ Tot K ⟶ Tot K⁺[1]` is split in each degree and natural in `φ`, and the
-reindexed bicomplex `K⁺` again satisfies the hypothesis. Comparing the homology sequences shows,
-by induction on `Q`, that `Tot φ` is an isomorphism in homology below `Q` and an epimorphism in
-degree `Q`: the epimorphism in degree `Q + 1` on the quotient term is what the five lemma needs
-in degree `Q`. -/
+Let $`\varphi : K \longrightarrow L` be a map of first-quadrant bicomplexes in an abelian category
+which is a quasi-isomorphism on every row. Row $`0` is a subcomplex of the total complex, and the
+quotient is the total complex of the rows $`\ge 1`, reindexed and placed one degree higher. The
+short exact sequence
+$`\operatorname{row}(0) \longrightarrow \operatorname{Tot}(K) \longrightarrow \operatorname{Tot}(K^+)[1]`
+is split in each degree and natural in $`\varphi`, and the reindexed bicomplex $`K^+` again
+satisfies the hypothesis. Comparing the homology sequences shows, by induction on $`Q`, that
+$`\operatorname{Tot}(\varphi)` is an isomorphism in homology below $`Q` and an epimorphism in degree
+$`Q`: the epimorphism in degree $`Q + 1` on the quotient term is what the five lemma needs in degree
+$`Q`. -/
 
 namespace HomologicalComplex₂
 
@@ -336,15 +353,15 @@ variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C]
   (K : HomologicalComplex₂ C (ComplexShape.down ℕ) (ComplexShape.down ℕ))
   {E : ChainComplex C ℕ} (ε : K.X 0 ⟶ E)
 
-/-- In each degree `q`, an augmentation `ε : K.X 0 ⟶ E` of the column `0` restricts to an
-augmentation `ε.f q : (K.X 0).X q ⟶ E.X q` of the row `q`. -/
+/-- In each degree {lean}`q`, an augmentation {lean}`ε : K.X 0 ⟶ E` of the column $`0` restricts to
+an augmentation {lean}`ε.f q : (K.X 0).X q ⟶ E.X q` of the row {lean}`q`. -/
 lemma row_d_comp_f_eq_zero (hε : K.d 1 0 ≫ ε = 0) (q : ℕ) :
     (((eval C _ q).mapHomologicalComplex _).obj K).d 1 0 ≫ ε.f q = 0 := by
   rw [Functor.mapHomologicalComplex_obj_d, eval_map, ← comp_f, hε, zero_f]
 
-/-- The row `q` of the map from `K` to the bicomplex with the single column `E` given by an
-augmentation `ε` is, up to the identification of the row `q` of that single column with
-`E.X q` in degree `0`, the augmentation `ε.f q` of the row `q`. -/
+/-- The row {lean}`q` of the map from {lean}`K` to the bicomplex with the single column {lean}`E`
+given by an augmentation {lean}`ε` is, up to the identification of the row {lean}`q` of that single
+column with {lean}`E.X q` in degree $`0`, the augmentation {lean}`ε.f q` of the row {lean}`q`. -/
 lemma map_eval_toSingle₀Equiv_symm [HasZeroObject C] (hε : K.d 1 0 ≫ ε = 0) (q : ℕ) :
     ((eval C _ q).mapHomologicalComplex _).map ((ChainComplex.toSingle₀Equiv K E).symm ⟨ε, hε⟩) ≫
         (singleMapHomologicalComplex (eval C _ q) _ 0).hom.app E =
@@ -365,9 +382,9 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasFiniteCoproducts C]
 variable (K : HomologicalComplex₂ C (ComplexShape.down ℕ) (ComplexShape.down ℕ))
 
 omit [HasFiniteCoproducts C] in
-/-- The rows `≥ 1` of `K`, reindexed so that row `q + 1` of `K` is row `q`. The summands are
-`(K.X p).X (q + 1)` up to reducible unfolding, which lets rewriting identify them with those of
-`K`. -/
+/-- The rows $`\ge 1` of {lean}`K`, reindexed so that row $`q + 1` of {lean}`K` is row $`q`. The
+summands are $`(K_p)_{q + 1}` up to reducible unfolding, which lets rewriting identify them with
+those of {lean}`K`. -/
 abbrev rowsSucc : HomologicalComplex₂ C (ComplexShape.down ℕ) (ComplexShape.down ℕ) where
   X p :=
     { X q := (K.X p).X (q + 1)
@@ -378,7 +395,7 @@ abbrev rowsSucc : HomologicalComplex₂ C (ComplexShape.down ℕ) (ComplexShape.
   d_comp_d' p p' p'' _ _ := by
     ext q; exact HomologicalComplex.congr_hom (K.d_comp_d p p' p'') (q + 1)
 
-/-- The inclusion of row `0` into the total complex. -/
+/-- The inclusion of row $`0` into the total complex. -/
 noncomputable def rowZeroι :
     ((eval C (ComplexShape.down ℕ) 0).mapHomologicalComplex (ComplexShape.down ℕ)).obj K ⟶
       K.total (ComplexShape.down ℕ) where
@@ -389,15 +406,15 @@ noncomputable def rowZeroι :
       d₁_eq K _ (ComplexShape.down_mk _ _ rfl) 0 n (by simp)]
     simp
 
-/-- The inclusion of row `0` sends the summand `(K.X n).X 0` into the total complex in degree
-`n`. -/
+/-- The inclusion of row $`0` sends the summand {lean}`(K.X n).X 0` into the total complex in degree
+{lean}`n`. -/
 @[simp]
 lemma rowZeroι_f (n : ℕ) :
     (rowZeroι K).f n = K.ιTotal (ComplexShape.down ℕ) n 0 n (by simp) :=
   (rfl)
 
-/-- The projection of the total complex in degree `n + 1` onto the total complex of `rowsSucc K`
-in degree `n`, killing row `0`. -/
+/-- The projection of the total complex in degree $`n + 1` onto the total complex of
+{lean}`rowsSucc K` in degree {lean}`n`, killing row $`0`. -/
 private noncomputable def dropRowZeroX (n : ℕ) :
     (K.total (ComplexShape.down ℕ)).X (n + 1) ⟶ ((rowsSucc K).total (ComplexShape.down ℕ)).X n :=
   K.totalDesc fun p q h ↦ match q, h with
@@ -459,8 +476,8 @@ private lemma d₂_dropRowZeroX_succ (p q n : ℕ) :
       Linear.units_smul_comp, Category.assoc, ιTotalOrZero_dropRowZeroX_succ]
     simp
 
-/-- The projection killing row `0`, as a chain map out of the total complex restricted to the
-degrees `≥ 1`. -/
+/-- The projection killing row $`0`, as a chain map out of the total complex restricted to the
+degrees $`\ge 1`. -/
 private noncomputable def dropRowZeroAux :
     (K.total (ComplexShape.down ℕ)).restriction (embeddingDownNatAdd 1) ⟶
       (rowsSucc K).total (ComplexShape.down ℕ) where
@@ -481,7 +498,7 @@ private noncomputable def dropRowZeroAux :
         Preadditive.comp_add, ι_D₁_assoc, ι_D₂_assoc, ι_D₁, ι_D₂, d₁_dropRowZeroX_succ,
         d₂_dropRowZeroX_succ]
 
-/-- The retraction of the total complex onto row `0` in degree `n`. -/
+/-- The retraction of the total complex onto row $`0` in degree {lean}`n`. -/
 private noncomputable def rowZeroπX (n : ℕ) : (K.total (ComplexShape.down ℕ)).X n ⟶ (K.X n).X 0 :=
   K.totalDesc fun p q h ↦ match q, h with
     | 0, h => (K.XXIsoOfEq _ _ _ (by simpa using h) rfl).hom
@@ -498,7 +515,7 @@ private lemma ιTotal_rowZeroπX_succ (p q n : ℕ) (h) :
     K.ιTotal (ComplexShape.down ℕ) p (q + 1) n h ≫ rowZeroπX K n = 0 := by
   simp [rowZeroπX]
 
-/-- The section of `dropRowZeroX K n`. -/
+/-- The section of {lean}`dropRowZeroX K n`. -/
 private noncomputable def dropRowZeroSectionX (n : ℕ) :
     ((rowsSucc K).total (ComplexShape.down ℕ)).X n ⟶ (K.total (ComplexShape.down ℕ)).X (n + 1) :=
   (rowsSucc K).totalDesc fun p q h ↦ K.ιTotal (ComplexShape.down ℕ) p (q + 1) (n + 1)
@@ -520,7 +537,7 @@ section HasZeroObject
 
 variable [HasZeroObject C]
 
-/-- The projection of the total complex onto the total complex of the rows `≥ 1`, placed one
+/-- The projection of the total complex onto the total complex of the rows $`\ge 1`, placed one
 degree higher. -/
 noncomputable def dropRowZero :
     K.total (ComplexShape.down ℕ) ⟶
@@ -535,7 +552,7 @@ private lemma dropRowZero_f_succ (n : ℕ) :
   rw [dropRowZero, (embeddingDownNatAdd 1).liftExtend_f _ _ (embeddingDownNatAdd_f 1 n)]
   simp [dropRowZeroAux]
 
-/-- The projection killing row `0` vanishes on the summands of row `0`. -/
+/-- The projection killing row $`0` vanishes on the summands of row $`0`. -/
 @[reassoc (attr := simp)]
 lemma ιTotal_dropRowZero_f_zero (p n : ℕ) (h) :
     K.ιTotal (ComplexShape.down ℕ) p 0 n h ≫ (dropRowZero K).f n = 0 := by
@@ -543,8 +560,9 @@ lemma ιTotal_dropRowZero_f_zero (p n : ℕ) (h) :
   · exact (isZero_extend_X _ _ 0 fun _ ↦ by simp).eq_of_tgt _ _
   · simp [dropRowZero_f_succ]
 
-/-- The projection killing row `0` sends the summand `(K.X p).X (q + 1)` of the total complex in
-degree `n + 1` to the same summand of the total complex of `rowsSucc K` in degree `n`. -/
+/-- The projection killing row $`0` sends the summand {lean}`(K.X p).X (q + 1)` of the total complex
+in degree $`n + 1` to the same summand of the total complex of {lean}`rowsSucc K` in degree
+{lean}`n`. -/
 @[reassoc (attr := simp)]
 lemma ιTotal_dropRowZero_f_succ (p q n : ℕ) (h) :
     K.ιTotal (ComplexShape.down ℕ) p (q + 1) (n + 1) h ≫ (dropRowZero K).f (n + 1) =
@@ -559,19 +577,21 @@ lemma rowZeroι_dropRowZero : rowZeroι K ≫ dropRowZero K = 0 := by
   · exact (isZero_extend_X _ _ 0 fun _ ↦ by simp).eq_of_tgt _ _
   · simp [dropRowZero_f_succ]
 
-/-- The short complex `row 0 ⟶ Tot K ⟶ Tot (rowsSucc K)[1]`. It is an abbreviation so that its
-objects are reducibly those of `K`. -/
+/-- The short complex
+$`\operatorname{row}(0) \longrightarrow \operatorname{Tot}(K) \longrightarrow \operatorname{Tot}(\operatorname{rowsSucc}(K))[1]`.
+It is an abbreviation so that its objects are reducibly those of {lean}`K`. -/
 noncomputable abbrev rowZeroShortComplex :
     ShortComplex (HomologicalComplex C (ComplexShape.down ℕ)) :=
   ShortComplex.mk (rowZeroι K) (dropRowZero K) (rowZeroι_dropRowZero K)
 
-/-- The short complex `rowZeroShortComplex K` in degree `n`, as a short complex in `C`. -/
+/-- The short complex {lean}`rowZeroShortComplex K` in degree {lean}`n`, as a short complex in
+{lean}`C`. -/
 private noncomputable abbrev rowZeroShortComplexX (n : ℕ) : ShortComplex C :=
   ShortComplex.mk ((rowZeroι K).f n) ((dropRowZero K).f n)
     (by rw [← HomologicalComplex.comp_f, rowZeroι_dropRowZero, HomologicalComplex.zero_f])
 
-/-- The splitting of `rowZeroShortComplex K` in degree `n`: the retraction onto row `0` and, in
-positive degrees, the inclusion of the rows `≥ 1`. -/
+/-- The splitting of {lean}`rowZeroShortComplex K` in degree {lean}`n`: the retraction onto row $`0`
+and, in positive degrees, the inclusion of the rows $`\ge 1`. -/
 private noncomputable def rowZeroShortComplexXSplitting (n : ℕ) :
     (rowZeroShortComplexX K n).Splitting :=
   match n with
@@ -603,13 +623,14 @@ end HasZeroObject
 variable {K} {L : HomologicalComplex₂ C (ComplexShape.down ℕ) (ComplexShape.down ℕ)} (φ : K ⟶ L)
 
 omit [HasFiniteCoproducts C] in
-/-- The map of the bicomplexes of rows `≥ 1` induced by `φ`. It is an abbreviation so that its
-components are reducibly those of `φ`. -/
+/-- The map of the bicomplexes of rows $`\ge 1` induced by {lean}`φ`. It is an abbreviation so that
+its components are reducibly those of {lean}`φ`. -/
 abbrev rowsSuccMap : rowsSucc K ⟶ rowsSucc L where
   f p := { f q := (φ.f p).f (q + 1) }
 
 omit [HasFiniteCoproducts C] in
-/-- The components of the map of the bicomplexes of rows `≥ 1` are those of `φ`, one row up. -/
+/-- The components of the map of the bicomplexes of rows $`\ge 1` are those of {lean}`φ`, one row
+up. -/
 @[simp]
 lemma rowsSuccMap_f_f (p q : ℕ) : ((rowsSuccMap φ).f p).f q = (φ.f p).f (q + 1) := (rfl)
 
@@ -624,8 +645,8 @@ lemma rowsSuccMap_comp {M : HomologicalComplex₂ C (ComplexShape.down ℕ) (Com
 
 omit [HasFiniteCoproducts C] in
 variable (C) in
-/-- The bicomplex of the rows `≥ 1` of a first-quadrant bicomplex, reindexed so that row `q + 1`
-becomes row `q`, as a functor of the bicomplex. -/
+/-- The bicomplex of the rows $`\ge 1` of a first-quadrant bicomplex, reindexed so that row $`q + 1`
+becomes row $`q`, as a functor of the bicomplex. -/
 -- The body is exposed so that its values and maps are reducibly `rowsSucc` and `rowsSuccMap`,
 -- whose terms are those of the bicomplex one row up.
 @[expose, simps! obj map]
@@ -635,7 +656,7 @@ def rowsSuccFunctor :
   obj := rowsSucc
   map := rowsSuccMap
 
-/-- The inclusion of the row `0` in the total complex is natural. -/
+/-- The inclusion of the row $`0` in the total complex is natural. -/
 @[reassoc]
 lemma rowZeroι_naturality :
     ((eval C (ComplexShape.down ℕ) 0).mapHomologicalComplex _).map φ ≫ rowZeroι L =
@@ -654,7 +675,7 @@ private lemma dropRowZeroX_naturality (n : ℕ) :
       ιTotal_dropRowZeroX_succ]
 
 variable [HasZeroObject C] in
-/-- The map of short complexes induced by `φ`. -/
+/-- The map of short complexes induced by {lean}`φ`. -/
 private noncomputable def rowZeroShortComplexMap :
     rowZeroShortComplex K ⟶ rowZeroShortComplex L where
   τ₁ := ((eval C (ComplexShape.down ℕ) 0).mapHomologicalComplex _).map φ
@@ -671,7 +692,7 @@ private noncomputable def rowZeroShortComplexMap :
       rw [dropRowZeroX_naturality_assoc]
 
 variable [HasZeroObject C] in
-/-- The projection killing row `0` is natural. -/
+/-- The projection killing row $`0` is natural. -/
 @[reassoc]
 lemma dropRowZero_naturality :
     total.map φ (ComplexShape.down ℕ) ≫ dropRowZero L =
@@ -683,8 +704,9 @@ end Preadditive
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
-/-- The short complex `row 0 ⟶ Tot K ⟶ Tot (rowsSucc K)[1]` is short exact; it is split in each
-degree. -/
+/-- The short complex
+$`\operatorname{row}(0) \longrightarrow \operatorname{Tot}(K) \longrightarrow \operatorname{Tot}(\operatorname{rowsSucc}(K))[1]`
+is short exact; it is split in each degree. -/
 lemma rowZeroShortComplex_shortExact
     (K : HomologicalComplex₂ C (ComplexShape.down ℕ) (ComplexShape.down ℕ)) :
     (rowZeroShortComplex K).ShortExact :=
@@ -693,8 +715,8 @@ lemma rowZeroShortComplex_shortExact
 variable {K L : HomologicalComplex₂ C (ComplexShape.down ℕ) (ComplexShape.down ℕ)} (φ : K ⟶ L)
 
 open HomologySequence in
-/-- If `φ` is a quasi-isomorphism on every row, then `Tot φ` is an isomorphism in homology below
-`Q` and an epimorphism in degree `Q`. -/
+/-- If {lean}`φ` is a quasi-isomorphism on every row, then $`\operatorname{Tot}(\varphi)` is an
+isomorphism in homology below {lean}`Q` and an epimorphism in degree {lean}`Q`. -/
 private lemma total_map_aux (Q : ℕ) :
     ∀ {K L : HomologicalComplex₂ C (ComplexShape.down ℕ) (ComplexShape.down ℕ)} (φ : K ⟶ L),
       (∀ q, QuasiIso (((eval C _ q).mapHomologicalComplex _).map φ)) →
@@ -735,9 +757,9 @@ private lemma total_map_aux (Q : ℕ) :
         ((epi_homologyMap_extendMap_iff _ (embeddingDownNatAdd_f 1 Q)).2 ih₂)
         fun _ _ ↦ inferInstance
 
-/-- **A map of first-quadrant bicomplexes which is a quasi-isomorphism on every row induces a
-quasi-isomorphism of total complexes.** Here the row `q` of a bicomplex `K` is the complex
-`⋯ ⟶ (K.X 1).X q ⟶ (K.X 0).X q` formed by the horizontal differentials. -/
+/-- *A map of first-quadrant bicomplexes which is a quasi-isomorphism on every row induces a
+quasi-isomorphism of total complexes.* Here the row $`q` of a bicomplex {lean}`K` is the complex
+$`\cdots \longrightarrow (K_1)_q \longrightarrow (K_0)_q` formed by the horizontal differentials. -/
 theorem quasiIso_total_map_of_rows
     (hφ : ∀ q, QuasiIso (((eval C _ q).mapHomologicalComplex _).map φ)) :
     QuasiIso (total.map φ (ComplexShape.down ℕ)) := by
@@ -746,11 +768,12 @@ theorem quasiIso_total_map_of_rows
   rw [quasiIsoAt_iff_isIso_homologyMap]
   exact (total_map_aux (m + 1) φ hφ).1 m (Nat.lt_succ_self m)
 
-/-- **Rows exact along a diagonal give a total complex exact in that degree.** If the row `q` of a
-first-quadrant bicomplex `K`, the complex `⋯ ⟶ (K.X 1).X q ⟶ (K.X 0).X q`, is exact in degree `p`
-whenever `p + q = n`, then the total complex of `K` is exact in degree `n`. In the spectral
-sequence of the row filtration, the first page then vanishes on the diagonal of total degree `n`,
-and so does the abutment. -/
+/-- *Rows exact along a diagonal give a total complex exact in that degree.* If the row $`q` of a
+first-quadrant bicomplex {lean}`K`, the complex
+$`\cdots \longrightarrow (K_1)_q \longrightarrow (K_0)_q`, is exact in degree $`p` whenever
+$`p + q = n`, then the total complex of {lean}`K` is exact in degree {lean}`n`. In the spectral
+sequence of the row filtration, the first page then vanishes on the diagonal of total degree
+{lean}`n`, and so does the abutment. -/
 theorem exactAt_total_of_rows
     (K : HomologicalComplex₂ C (ComplexShape.down ℕ) (ComplexShape.down ℕ)) (n : ℕ)
     (hK : ∀ p q, p + q = n → (((eval C _ q).mapHomologicalComplex _).obj K).ExactAt p) :
@@ -772,12 +795,13 @@ theorem exactAt_total_of_rows
 
 variable {E : ChainComplex C ℕ}
 
-/-- **Exact augmented rows give a quasi-isomorphism from the total complex.** Let `φ` be a map
-from a first-quadrant bicomplex `K` to the bicomplex with the single column `E`, that is an
-augmentation `K.X 0 ⟶ E` vanishing on the image of `K.d 1 0`. If on every row `q` the map
-`⋯ ⟶ (K.X 1).X q ⟶ (K.X 0).X q` to `E.X q` is a quasi-isomorphism, equivalently the augmented
-row `⋯ ⟶ (K.X 0).X q ⟶ E.X q ⟶ 0` is exact, then the induced augmentation of the total complex
-is a quasi-isomorphism. -/
+/-- *Exact augmented rows give a quasi-isomorphism from the total complex.* Let {lean}`φ` be a map
+from a first-quadrant bicomplex {lean}`K` to the bicomplex with the single column {lean}`E`, that is
+an augmentation {lean}`K.X 0 ⟶ E` vanishing on the image of {lean}`K.d 1 0`. If on every row $`q`
+the map $`\cdots \longrightarrow (K_1)_q \longrightarrow (K_0)_q` to $`E_q` is a quasi-isomorphism,
+equivalently the augmented row
+$`\cdots \longrightarrow (K_0)_q \longrightarrow E_q \longrightarrow 0` is exact, then the induced
+augmentation of the total complex is a quasi-isomorphism. -/
 theorem quasiIso_totalAugmentation_of_rows
     (φ : K ⟶ (HomologicalComplex.single _ (ComplexShape.down ℕ) 0).obj E)
     (hφ : ∀ q, QuasiIso (((eval C _ q).mapHomologicalComplex _).map φ)) :
@@ -788,10 +812,11 @@ theorem quasiIso_totalAugmentation_of_rows
   rw [← total_map_totalAugmentation K φ _ (single_d_comp_singleObjXSelf_hom E)]
   infer_instance
 
-/-- **Exact augmented rows followed by a quasi-isomorphism.** If the augmented rows of a map `φ`
-from `K` to the bicomplex with the single column `E` are exact, and an augmentation `ε` of `K`
-factors as the column `0` of `φ` followed by a quasi-isomorphism `g : E ⟶ E'`, then the induced
-augmentation of the total complex is a quasi-isomorphism. -/
+/-- *Exact augmented rows followed by a quasi-isomorphism.* If the augmented rows of a map {lean}`φ`
+from {lean}`K` to the bicomplex with the single column {lean}`E` are exact, and an augmentation
+{lean}`ε` of {lean}`K` factors as the column $`0` of {lean}`φ` followed by a quasi-isomorphism
+$`g : E \longrightarrow E'`, then the induced augmentation of the total complex is a
+quasi-isomorphism. -/
 theorem quasiIso_totalAugmentation_of_rows_of_quasiIso
     (φ : K ⟶ (HomologicalComplex.single _ (ComplexShape.down ℕ) 0).obj E)
     (hφ : ∀ q, QuasiIso (((eval C _ q).mapHomologicalComplex _).map φ)) {E' : ChainComplex C ℕ}
@@ -805,10 +830,11 @@ theorem quasiIso_totalAugmentation_of_rows_of_quasiIso
 
 variable (K) (ε : K.X 0 ⟶ E)
 
-/-- **Exact augmented rows, stated through the augmentation.** If for every `q` the augmented row
-`⋯ ⟶ (K.X 1).X q ⟶ (K.X 0).X q ⟶ E.X q ⟶ 0` is exact, that is the map of the row `q` to `E.X q`
-in degree `0` induced by `ε.f q` is a quasi-isomorphism, then the augmentation of the total complex
-induced by `ε` is a quasi-isomorphism. -/
+/-- *Exact augmented rows, stated through the augmentation.* If for every $`q` the augmented row
+$`\cdots \longrightarrow (K_1)_q \longrightarrow (K_0)_q \longrightarrow E_q \longrightarrow 0` is
+exact, that is the map of the row $`q` to $`E_q` in degree $`0` induced by $`\varepsilon_q` is a
+quasi-isomorphism, then the augmentation of the total complex induced by {lean}`ε` is a
+quasi-isomorphism. -/
 theorem quasiIso_totalAugmentation_of_quasiIso_rows (hε : K.d 1 0 ≫ ε = 0)
     (h : ∀ q, QuasiIso ((ChainComplex.toSingle₀Equiv
       (((eval C _ q).mapHomologicalComplex _).obj K) (E.X q)).symm

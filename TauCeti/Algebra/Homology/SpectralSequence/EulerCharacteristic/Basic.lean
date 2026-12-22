@@ -25,27 +25,34 @@ import TauCeti.Algebra.Homology.SpectralSequence.SerreClass
 import TauCeti.CategoryTheory.ObjectProperty.ContainsZero
 import TauCeti.CategoryTheory.ObjectProperty.Homology
 import TauCeti.CategoryTheory.ObjectProperty.Kernels
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euler characteristics of pages of a spectral sequence
 
-Let `E : SpectralSequence C c r₀` be a spectral sequence in an abelian category with a bidegree
-assignment `A : TauCeti.BidegreeAssignment c r₀`, let `P : ObjectProperty C` contain zero and be
+Let $`E`, a {name}`CategoryTheory.SpectralSequence` on $`C`, $`c` and $`r_0`, be a spectral sequence
+in an abelian category with a bidegree assignment $`A`, a {name}`TauCeti.BidegreeAssignment` for
+$`c` and $`r_0`, let $`P`, a {name}`CategoryTheory.ObjectProperty` of $`C`, contain zero and be
 closed under kernels and cokernels (for instance a weak Serre class or a Serre class), and let
-`v : C → G` be a function into an abelian group that is additive on short exact sequences in `P`.
+$`v : C \to G` be a function into an abelian group that is additive on short exact sequences in
+$`P`.
 
-If page `r` vanishes outside a finite set `s : Finset κ` and every term in `s` lies in `P`, then:
+If page $`r` vanishes outside a finite set $`s`, a {name}`Finset` of $`\kappa` and every term in
+$`s` lies in $`P`, then:
 
-* the alternating sum of `v` weighted by `(-1)^(A.deg pq)` is invariant on passing from page `r` to
-  page `r + 1` (`CategoryTheory.SpectralSequence.sum_negOnePow_page_eq_sum_negOnePow_page_add_one`),
-  and hence to any later page `r' ≥ r`
-  (`CategoryTheory.SpectralSequence.sum_negOnePow_page_eq_sum_negOnePow_page_of_le`).
+* the alternating sum of $`v` weighted by $`(-1)^{\deg_A(pq)}` is invariant on passing from page
+  $`r` to page $`r + 1`
+  ({forward}`CategoryTheory.SpectralSequence.sum_negOnePow_page_eq_sum_negOnePow_page_add_one`), and
+  hence to any later page $`r' \ge r`
+  ({forward}`CategoryTheory.SpectralSequence.sum_negOnePow_page_eq_sum_negOnePow_page_of_le`).
 
-Specializing to `P = ⊤` yields the identity for any `TauCeti.AbelianK0.AdditiveInvariant`, and
-specializing to `ModuleCat R` over a Noetherian ring with rank-nullity (such as a field or `ℤ`)
-shows invariance of Mathlib's `HomologicalComplex.eulerChar` across pages
-(`CategoryTheory.SpectralSequence.eulerChar_page_eq_eulerChar_page_add_one`,
-`CategoryTheory.SpectralSequence.eulerChar_page_eq_eulerChar_page_of_le`).
+Specializing to $`P = \top` yields the identity for any {name}`TauCeti.AbelianK0.AdditiveInvariant`,
+and specializing to {name}`ModuleCat` $`R` over a Noetherian ring with rank-nullity (such as a field
+or $`\mathbb{Z}`) shows invariance of Mathlib's {name}`HomologicalComplex.eulerChar` across pages
+({forward}`CategoryTheory.SpectralSequence.eulerChar_page_eq_eulerChar_page_add_one`,
+{forward}`CategoryTheory.SpectralSequence.eulerChar_page_eq_eulerChar_page_of_le`).
 
 ## References
 
@@ -66,16 +73,17 @@ section Abelian
 variable {C : Type u} [Category.{v} C] [Abelian C] {κ : Type*} {c : ℤ → ComplexShape κ}
   {r₀ : ℤ}
 
-/-- **The Euler characteristic of a page equals that of the next page** (Stacks Project, Tag 0BDW).
-Let `A` be a bidegree assignment, `P` a property containing zero and closed under kernels and
-cokernels (in particular, any weak Serre class), and `v : C → G` a function into an abelian group
-that is additive on short exact sequences in `P`. If page `r` vanishes outside a finite set `s` and
-its terms in `s` lie in `P`, then
+/-- *The Euler characteristic of a page equals that of the next page* (Stacks Project, Tag 0BDW).
+Let {lean}`A` be a bidegree assignment, {lean}`P` a property containing zero and closed under
+kernels and cokernels (in particular, any weak Serre class), and $`v : C \to G` a function into an
+abelian group that is additive on short exact sequences in {lean}`P`. If page {lean}`r` vanishes
+outside a finite set {lean}`s` and its terms in {lean}`s` lie in {lean}`P`, then
 
-```text
-∑ pq ∈ s, (-1)^(A.deg pq) • v ((E.page r hr).X pq) =
-  ∑ pq ∈ s, (-1)^(A.deg pq) • v ((E.page (r + 1)).X pq).
-``` -/
+```leanTerm
+∑ pq ∈ s, ((A.deg pq).negOnePow : ℤ) • v ((E.page r hr).X pq) =
+  ∑ pq ∈ s, ((A.deg pq).negOnePow : ℤ) • v ((E.page (r + 1)).X pq)
+```
+-/
 theorem sum_negOnePow_page_eq_sum_negOnePow_page_add_one
     (E : SpectralSequence C c r₀) (A : BidegreeAssignment c r₀)
     (P : ObjectProperty C) [P.ContainsZero] [P.IsClosedUnderKernels]
@@ -94,9 +102,9 @@ theorem sum_negOnePow_page_eq_sum_negOnePow_page_add_one
   rw [hv.eq_of_iso (E.iso r (r + 1) pq rfl hr)
     (P.prop_homology_of_prop_X_prev_X_next (E.page r hr) pq (hP _) (hP _) (hP _))]
 
-/-- **Invariance of the page Euler characteristic across later pages.** Under the hypotheses of
-`sum_negOnePow_page_eq_sum_negOnePow_page_add_one`, the alternating sum over `s` is unchanged on
-every later page `r' ≥ r`. -/
+/-- *Invariance of the page Euler characteristic across later pages.* Under the hypotheses of
+{name}`sum_negOnePow_page_eq_sum_negOnePow_page_add_one`, the alternating sum over {lean}`s` is
+unchanged on every later page $`r' \ge r`. -/
 theorem sum_negOnePow_page_eq_sum_negOnePow_page_of_le
     (E : SpectralSequence C c r₀) (A : BidegreeAssignment c r₀)
     (P : ObjectProperty C) [P.ContainsZero] [P.IsClosedUnderKernels]
@@ -115,8 +123,8 @@ theorem sum_negOnePow_page_eq_sum_negOnePow_page_of_le
       (fun pq hpq ↦ E.isZero_page_X_of_le hr (hs pq hpq) t hrt)
       (fun pq _ ↦ E.prop_page_X_of_forall P hr (P.prop_of_mem_or_isZero hs hsP) t hrt pq))
 
-/-- Specialization of `sum_negOnePow_page_eq_sum_negOnePow_page_add_one` to a
-`TauCeti.AbelianK0.AdditiveInvariant`, taking `P = ⊤`. -/
+/-- Specialization of {name}`sum_negOnePow_page_eq_sum_negOnePow_page_add_one` to a
+{name}`TauCeti.AbelianK0.AdditiveInvariant`, taking $`P = \top`. -/
 theorem sum_negOnePow_obj_page_eq_sum_negOnePow_obj_page_add_one
     (E : SpectralSequence C c r₀) (A : BidegreeAssignment c r₀)
     {G : Type*} [AddCommGroup G] (v : TauCeti.AbelianK0.AdditiveInvariant C G)
@@ -127,8 +135,8 @@ theorem sum_negOnePow_obj_page_eq_sum_negOnePow_obj_page_add_one
   E.sum_negOnePow_page_eq_sum_negOnePow_page_add_one A ⊤ v.obj (v.isAdditiveOn ⊤)
     r hr s hs (fun _ _ ↦ trivial)
 
-/-- Specialization of `sum_negOnePow_page_eq_sum_negOnePow_page_of_le` to a
-`TauCeti.AbelianK0.AdditiveInvariant`, taking `P = ⊤`. -/
+/-- Specialization of {name}`sum_negOnePow_page_eq_sum_negOnePow_page_of_le` to a
+{name}`TauCeti.AbelianK0.AdditiveInvariant`, taking $`P = \top`. -/
 theorem sum_negOnePow_obj_page_eq_sum_negOnePow_obj_page_of_le
     (E : SpectralSequence C c r₀) (A : BidegreeAssignment c r₀)
     {G : Type*} [AddCommGroup G] (v : TauCeti.AbelianK0.AdditiveInvariant C G)
@@ -147,11 +155,11 @@ section ModuleCat
 variable {R : Type u} [Ring R] [IsNoetherianRing R] {κ : Type*} {c : ℤ → ComplexShape κ}
   {r₀ : ℤ}
 
-/-- **Invariance of Mathlib's `HomologicalComplex.eulerChar` across one page** for a spectral
-sequence of modules over a Noetherian ring with rank-nullity (such as a field or `ℤ`). When the
-signs of `c r` and `c (r + 1)` agree — which holds automatically by `simp` for all standard
-cohomological and homological spectral sequence shapes — the `eulerChar` of page `r` equals that
-of page `r + 1`. -/
+/-- *Invariance of Mathlib's {name}`HomologicalComplex.eulerChar` across one page* for a spectral
+sequence of modules over a Noetherian ring with rank-nullity (such as a field or $`\mathbb{Z}`).
+When the signs of {lean}`c r` and {lean}`c (r + 1)` agree — which holds automatically by
+{tactic}`simp` for all standard cohomological and homological spectral sequence shapes — the
+{name}`HomologicalComplex.eulerChar` of page {lean}`r` equals that of page $`r + 1`. -/
 theorem eulerChar_page_eq_eulerChar_page_add_one [HasRankNullity.{v} R]
     (E : SpectralSequence (ModuleCat.{v} R) c r₀) (r : ℤ) (hr : r₀ ≤ r)
     [(c r).EulerCharSigns] [(c (r + 1)).EulerCharSigns]
@@ -168,9 +176,9 @@ theorem eulerChar_page_eq_eulerChar_page_add_one [HasRankNullity.{v} R]
   exact Finset.sum_congr rfl fun pq _ ↦ by
     rw [hχ pq, (E.iso r (r + 1) pq rfl hr).toLinearEquiv.finrank_eq]
 
-/-- **Invariance of Mathlib's `HomologicalComplex.eulerChar` across later pages** for a spectral
+/-- *Invariance of Mathlib's {name}`HomologicalComplex.eulerChar` across later pages* for a spectral
 sequence of modules over a Noetherian ring with rank-nullity, when signs agree on pages
-`t ∈ [r, r')`. -/
+$`t \in [r, r')`. -/
 theorem eulerChar_page_eq_eulerChar_page_of_le [HasRankNullity.{v} R]
     (E : SpectralSequence (ModuleCat.{v} R) c r₀) [∀ t, (c t).EulerCharSigns]
     (r : ℤ) (hr : r₀ ≤ r)

@@ -10,18 +10,23 @@ public import TauCeti.Algebra.Homology.TotalComplex.MappingCone
 import TauCeti.Algebra.Homology.ComplexShape.Signs
 import TauCeti.Algebra.Homology.TotalComplex.AcyclicAssembly
 import TauCeti.Algebra.Homology.TotalComplex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coaugmentations of integer-indexed total complexes
 
 A coaugmentation of column zero induces a map to the total complex with its native differential
-`d₁ + (-1)^p d₂`. Exact coaugmented rows make this map a quasi-isomorphism whenever each
+$`d_1 + (-1)^p d_2`. Exact coaugmented rows make this map a quasi-isomorphism whenever each
 antidiagonal has only finitely many nonzero terms. In particular this applies when the horizontal
-index is nonnegative and the vertical complexes have a common lower bound, of any integer value.
-The construction is the integer-indexed analogue of `HomologicalComplex₂.totalCoaugmentation`
-from `TauCeti.Algebra.Homology.TotalComplex.UpNat`, with the same native total differential.
-For a bicomplex with just column zero, `HomologicalComplex₂.isIso_totalCoaugmentationUpInt_single`
-identifies the total complex with that column.
+index is nonnegative and the vertical complexes have a common lower bound, of any integer value. The
+construction is the integer-indexed analogue of
+{name (scope := "TauCeti.Algebra.Homology.TotalComplex.UpNat")}`HomologicalComplex₂.totalCoaugmentation`
+from {module -checked}`TauCeti.Algebra.Homology.TotalComplex.UpNat`, with the same native total
+differential. For a bicomplex with just column zero,
+{forward}`HomologicalComplex₂.isIso_totalCoaugmentationUpInt_single` identifies the total complex
+with that column.
 -/
 
 public section
@@ -50,14 +55,14 @@ def totalCoaugmentationUpInt : E ⟶ K.total (ComplexShape.up ℤ) where
     simp [reassoc_of% h₁]
 
 /-- The total coaugmentation is the given column coaugmentation followed by the inclusion of
-bidegree `(0,n)`. -/
+bidegree $`(0,n)`. -/
 @[simp]
 lemma totalCoaugmentationUpInt_f (n : ℤ) :
     (K.totalCoaugmentationUpInt η hη).f n =
       η.f n ≫ K.ιTotal (ComplexShape.up ℤ) 0 n n (by simp) := by rfl
 
-/-- Precomposing the coaugmentation of the total complex with a cochain map `g` gives the
-coaugmentation induced by `g ≫ η`. -/
+/-- Precomposing the coaugmentation of the total complex with a cochain map {lean}`g` gives the
+coaugmentation induced by $`g \gg \eta`. -/
 lemma comp_totalCoaugmentationUpInt {E' : CochainComplex C ℤ} (g : E' ⟶ E) :
     g ≫ K.totalCoaugmentationUpInt η hη =
       K.totalCoaugmentationUpInt (g ≫ η) (by rw [Category.assoc, hη, comp_zero]) := by
@@ -125,10 +130,10 @@ variable {C : Type*} [Category* C] [Abelian C]
   (K : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ))
   [K.HasTotal (ComplexShape.up ℤ)] {E : CochainComplex C ℤ}
 
-/-- Let `φ` be a morphism of bicomplexes to `K` from the bicomplex with just column zero, the
-complex `E`. If `φ` is a quasi-isomorphism on every row and every antidiagonal of `K` has finitely
-many nonzero terms, then the coaugmentation `E ⟶ Tot K` induced by the column zero of `φ` is a
-quasi-isomorphism. -/
+/-- Let {lean}`φ` be a morphism of bicomplexes to {lean}`K` from the bicomplex with just column
+zero, the complex {lean}`E`. If {lean}`φ` is a quasi-isomorphism on every row and every antidiagonal
+of {lean}`K` has finitely many nonzero terms, then the coaugmentation $`E \to \operatorname{Tot}(K)`
+induced by the column zero of {lean}`φ` is a quasi-isomorphism. -/
 theorem quasiIso_totalCoaugmentationUpInt_of_rows
     (φ : (HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj E ⟶ K)
     (hfin : ∀ n : ℤ, {p : ℤ | ¬ IsZero ((K.X p).X (n - p))}.Finite)
@@ -151,10 +156,10 @@ theorem quasiIso_totalCoaugmentationUpInt_of_rows
     (by rw [HomologicalComplex.single_obj_d, comp_zero])]
   infer_instance
 
-/-- Let `φ` be a morphism of bicomplexes to `K` from the bicomplex with just column zero, the
-complex `E`, which is a quasi-isomorphism of complexes of columns. If every antidiagonal of `K`
-has finitely many nonzero terms, then the coaugmentation `E ⟶ Tot K` induced by the column zero
-of `φ` is a quasi-isomorphism. -/
+/-- Let {lean}`φ` be a morphism of bicomplexes to {lean}`K` from the bicomplex with just column
+zero, the complex {lean}`E`, which is a quasi-isomorphism of complexes of columns. If every
+antidiagonal of {lean}`K` has finitely many nonzero terms, then the coaugmentation
+$`E \to \operatorname{Tot}(K)` induced by the column zero of {lean}`φ` is a quasi-isomorphism. -/
 theorem quasiIso_totalCoaugmentationUpInt_of_quasiIso
     (φ : (HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj E ⟶ K) [QuasiIso φ]
     (hfin : ∀ n : ℤ, {p : ℤ | ¬ IsZero ((K.X p).X (n - p))}.Finite) :

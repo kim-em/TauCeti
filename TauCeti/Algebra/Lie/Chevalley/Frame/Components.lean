@@ -11,6 +11,8 @@ public import TauCeti.Algebra.Lie.Pi.Basic
 
 import TauCeti.LinearAlgebra.RootSystem.PairingInvariance
 
+set_option doc.verso true
+
 /-!
 # The normalized rational components of a full Chevalley frame
 
@@ -19,15 +21,16 @@ rational Chevalley Lie algebra. Their inclusions send coroots into the original 
 lattice. The integral frame is recovered by placing the whole cocharacter lattice in the
 resulting toral space, together with the normalized root lines.
 
-The component tables are those of `RootPairing.Base.chevalleyConstants`, and the individual
-rational comparisons use `IsChevalleySystem.fullFrameEquiv`. The numbered root vectors are the
-family `TauCeti.DynkinType.chevalleySystem`, which is built from Geck's generators by Tau Ceti's
-choice of signs at the nonsimple roots.
+The component tables are those of {name}`RootPairing.Base.chevalleyConstants`, and the individual
+rational comparisons use
+{name (full := TauCeti.IsChevalleySystem.fullFrameEquiv)}`IsChevalleySystem.fullFrameEquiv`. The
+numbered root vectors are the family {name}`TauCeti.DynkinType.chevalleySystem`, which is built from
+Geck's generators by Tau Ceti's choice of signs at the nonsimple roots.
 
 ## References
 
-* M. Geck, *On the construction of semisimple Lie algebras and Chevalley groups*,
-  Proc. Amer. Math. Soc. **145** (2017), 3233--3247.
+* M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_,
+  Proc. Amer. Math. Soc. *145* (2017), 3233--3247.
 -/
 
 public section
@@ -339,7 +342,7 @@ def geckFrameEquiv : A₀ ≃ₗ⁅ℚ⁆ center ℚ A₀ × (∀ C : P.Componen
   simp [geckFrameEquiv]
 
 /-- The semisimple coordinates are those of the derived-ideal component under the inverse of
-`RootPairing.Base.geckDerivedEquiv`. -/
+{name}`RootPairing.Base.geckDerivedEquiv`. -/
 @[simp] theorem geckFrameEquiv_snd (z : A₀) :
     (b.geckFrameEquiv z).2 = b.geckDerivedEquiv.symm (centerDerivedEquiv C₀ ℚ z).2 := by
   simp [geckFrameEquiv]

@@ -7,15 +7,18 @@ module
 
 public import Mathlib.Algebra.Homology.HomotopyCategory.HomComplex
 public import Mathlib.Algebra.Homology.Embedding.CochainComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eventually null-homotopic maps of cochain complexes
 
-A map `f : A ⟶ B` of `ℤ`-indexed cochain complexes is **eventually null-homotopic** when, in all
-sufficiently large degrees, it is the differential `δ z = d ∘ z + z ∘ d` of a cochain `z` of
-degree `-1`. A map homotopic to an eventually null-homotopic map is eventually null-homotopic, and
-a map which factors, up to homotopy, through a complex vanishing in high degrees is eventually
-null-homotopic.
+A map $`f : A \longrightarrow B` of $`\mathbb{Z}`-indexed cochain complexes is *eventually
+null-homotopic* when, in all sufficiently large degrees, it is the differential
+$`\delta z = d \circ z + z \circ d` of a cochain $`z` of degree $`-1`. A map homotopic to an
+eventually null-homotopic map is eventually null-homotopic, and a map which factors, up to homotopy,
+through a complex vanishing in high degrees is eventually null-homotopic.
 
 In the Keller–Vossieck theorem, a morphism vanishing in the singularity category gives a map of
 injective resolutions factoring through a bounded complex, hence an eventually null-homotopic
@@ -23,21 +26,28 @@ map.
 
 ## Main definitions
 
-* `CochainComplex.IsEventuallyNullHomotopic`: eventually null-homotopic maps.
+* {forward}`CochainComplex.IsEventuallyNullHomotopic`: eventually null-homotopic maps.
 
 ## Main results
 
-* `CochainComplex.IsEventuallyNullHomotopic.of_homotopy`, `iff_of_homotopy`: invariance under
-  homotopy; `of_homotopy_zero`: null-homotopic maps are eventually null-homotopic.
-* `CochainComplex.IsEventuallyNullHomotopic.add`, `neg`, `sub`, `comp_left`, `comp_right`:
-  eventually null-homotopic maps form an ideal of the category of cochain complexes.
-* `CochainComplex.isEventuallyNullHomotopic_of_quotient_map_eq_comp`: a map whose homotopy class
-  factors through a complex vanishing in high degrees is eventually null-homotopic.
+* {forward}`CochainComplex.IsEventuallyNullHomotopic.of_homotopy`,
+  {forward (full := CochainComplex.IsEventuallyNullHomotopic.iff_of_homotopy)}`iff_of_homotopy`:
+  invariance under homotopy;
+  {forward (full := CochainComplex.IsEventuallyNullHomotopic.of_homotopy_zero)}`of_homotopy_zero`:
+  null-homotopic maps are eventually null-homotopic.
+* {forward}`CochainComplex.IsEventuallyNullHomotopic.add`,
+  {forward (full := CochainComplex.IsEventuallyNullHomotopic.neg)}`neg`,
+  {forward (full := CochainComplex.IsEventuallyNullHomotopic.sub)}`sub`,
+  {forward (full := CochainComplex.IsEventuallyNullHomotopic.comp_left)}`comp_left`,
+  {forward (full := CochainComplex.IsEventuallyNullHomotopic.comp_right)}`comp_right`: eventually
+  null-homotopic maps form an ideal of the category of cochain complexes.
+* {forward}`CochainComplex.isEventuallyNullHomotopic_of_quotient_map_eq_comp`: a map whose homotopy
+  class factors through a complex vanishing in high degrees is eventually null-homotopic.
 
 ## References
 
-* Bernhard Keller, Dieter Vossieck, *Sous les catégories dérivées*, C. R. Acad. Sci. Paris
-  **305** (1987), 225--228, Example 2.3.
+* Bernhard Keller, Dieter Vossieck, _Sous les catégories dérivées_, C. R. Acad. Sci. Paris
+  *305* (1987), 225--228, Example 2.3.
 -/
 
 public section
@@ -48,8 +58,8 @@ open CategoryTheory CategoryTheory.Limits HomComplex
 
 variable {C : Type*} [Category* C] [Preadditive C] {A B D : CochainComplex C ℤ}
 
-/-- A map of cochain complexes is **eventually null-homotopic** when, in all degrees `≥ n` for some
-`n`, it equals `δ z` for a cochain `z` of degree `-1`. -/
+/-- A map of cochain complexes is *eventually null-homotopic* when, in all degrees $`\ge n` for some
+$`n`, it equals $`\delta z` for a cochain $`z` of degree $`-1`. -/
 def IsEventuallyNullHomotopic (f : A ⟶ B) : Prop :=
   ∃ (n : ℤ) (z : Cochain A B (-1)), ∀ p, n ≤ p → f.f p = (δ (-1) 0 z).v p p (add_zero p)
 
@@ -61,7 +71,7 @@ theorem isEventuallyNullHomotopic_iff (f : A ⟶ B) :
 
 namespace IsEventuallyNullHomotopic
 
-/-- A map vanishing in all degrees `≥ n` is eventually null-homotopic. -/
+/-- A map vanishing in all degrees $`\ge n` is eventually null-homotopic. -/
 theorem of_eventually_eq_zero {f : A ⟶ B} (n : ℤ) (h : ∀ p, n ≤ p → f.f p = 0) :
     IsEventuallyNullHomotopic f :=
   ⟨n, 0, fun p hp ↦ by simpa using h p hp⟩
@@ -134,8 +144,8 @@ theorem comp_left {f : A ⟶ B} (hf : IsEventuallyNullHomotopic f) (g : D ⟶ A)
 
 end IsEventuallyNullHomotopic
 
-/-- **Maps factoring through a complex bounded above are eventually null-homotopic**: if the
-homotopy class of `f` factors through a complex vanishing in degrees `> b`, then `f` is
+/-- *Maps factoring through a complex bounded above are eventually null-homotopic*: if the
+homotopy class of {lean}`f` factors through a complex vanishing in degrees $`> b`, then {lean}`f` is
 eventually null-homotopic. -/
 theorem isEventuallyNullHomotopic_of_quotient_map_eq_comp {f : A ⟶ B} (b : ℤ)
     [D.IsStrictlyLE b] (u : (HomotopyCategory.quotient C (.up ℤ)).obj A ⟶

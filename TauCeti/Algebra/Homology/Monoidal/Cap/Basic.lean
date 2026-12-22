@@ -11,54 +11,65 @@ public import TauCeti.Algebra.Homology.CapProduct
 public import TauCeti.Algebra.Homology.LinearYoneda
 public import TauCeti.Algebra.Homology.ModuleCat.Basic
 public import TauCeti.Algebra.Homology.Monoidal.Tensor.Cochain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cap products of chains and cochains along a diagonal
 
-Let `C` be a `k`-linear preadditive monoidal category, let `A`, `B`, `B'` and `E` be chain
-complexes in `C` indexed by `ℕ` such that the tensor product `A ⊗ B` exists, let
-`D : E ⟶ A ⊗ B` be a chain map (a
-*diagonal*), and let `a : M ⊗ B ⟶ B'` be a chain map from the complex `B` tensored on the left by
-an object `M` (an *action* of the coefficient object `M` on `B`).  A cochain `φ : A_p ⟶ M` then
-caps a chain of `E` of degree `n = p + q` to a chain of `B'` of degree `q`: the cap product
-`E_n ⟶ B'_q` is the degree-`n` component of `D`, followed by the projection of `(A ⊗ B)_n` onto
-its summand `A_p ⊗ B_q`, by `φ ▷ B_q` and by `a`.  In terms of the tensor product of cochains
-`TauCeti.ChainComplex.tensorCochain`, it is `D ≫ tensorCochain a φ (𝟙 B_q)`.
+Let $`C` be a $`k`-linear preadditive monoidal category, let $`A`, $`B`, $`B'` and $`E` be chain
+complexes in $`C` indexed by $`\mathbb{N}` such that the tensor product $`A \otimes B` exists, let
+$`D : E \longrightarrow A \otimes B` be a chain map (a _diagonal_), and let
+$`a : M \otimes B \longrightarrow B'` be a chain map from the complex $`B` tensored on the left by
+an object $`M` (an _action_ of the coefficient object $`M` on $`B`). A cochain
+$`\varphi : A_p \longrightarrow M` then caps a chain of $`E` of degree $`n = p + q` to a chain of
+$`B'` of degree $`q`: the cap product $`E_n \longrightarrow B'_q` is the degree-$`n` component of
+$`D`, followed by the projection of $`(A \otimes B)_n` onto its summand $`A_p \otimes B_q`, by
+$`\varphi \triangleright B_q` and by $`a`. In terms of the tensor product of cochains
+{name}`TauCeti.ChainComplex.tensorCochain`, it is
+$`D \gg \operatorname{tensorCochain}(a, \varphi, 𝟙 B_q)`.
 
-Since `D` and `a` are chain maps and the tensor product carries the Koszul signs, the cap product
-satisfies the boundary formula `∂(x ⌢ φ) = (-1)^p (∂x ⌢ φ - x ⌢ δφ)`, where `δφ = φ ∘ ∂`.  When `C`
-is moreover abelian, capping with a cocycle sends cycles to cycles and boundaries to boundaries,
-capping with a coboundary is zero on homology, and the cap product descends to a `k`-linear map
-`Hᵖ(Hom(A, M)) ⟶ (Hₙ(E) ⟶ H_q(B'))` from the cohomology of `ChainComplex.linearYonedaObj`.  It is
-natural along maps of diagonals and actions.
+Since $`D` and $`a` are chain maps and the tensor product carries the Koszul signs, the cap product
+satisfies the boundary formula
+$`\partial(x \frown \varphi) = (-1)^p (\partial x \frown \varphi - x \frown \delta\varphi)`, where
+$`\delta\varphi = \varphi \circ \partial`. When $`C` is moreover abelian, capping with a cocycle
+sends cycles to cycles and boundaries to boundaries, capping with a coboundary is zero on homology,
+and the cap product descends to a $`k`-linear map
+$`H^p(\operatorname{Hom}(A, M)) \longrightarrow (H_n(E) \longrightarrow H_q(B'))` from the
+cohomology of {name}`ChainComplex.linearYonedaObj`. It is natural along maps of diagonals and
+actions.
 
-The singular cap product is the case where `D` is the Alexander–Whitney map precomposed with the
-diagonal of a space, and `a` lets a coefficient pairing act on singular chains; there `x ⌢ φ`
-evaluates `φ` on the front `p`-face of a singular simplex and keeps its back `q`-face.
+The singular cap product is the case where $`D` is the Alexander–Whitney map precomposed with the
+diagonal of a space, and $`a` lets a coefficient pairing act on singular chains; there
+$`x \frown \varphi` evaluates $`\varphi` on the front $`p`-face of a singular simplex and keeps its
+back $`q`-face.
 
 ## Main definitions and results
 
-* `TauCeti.ChainComplex.capChain`: the cap product of a chain and a cochain.
-* `TauCeti.ChainComplex.capChain_comp_d`: the boundary formula.
-* `TauCeti.ChainComplex.capChain_d_comp`: the cap product with a coboundary.
-* `TauCeti.ChainComplex.capChain_comp_d_of_cycles`: the boundary formula for a cocycle.
-* `TauCeti.ChainComplex.capChain_naturality`: naturality along maps of diagonals and actions.
-* `TauCeti.ChainComplex.capProduct`: the cap product as a `TauCeti.CapProduct`,
+* {forward}`TauCeti.ChainComplex.capChain`: the cap product of a chain and a cochain.
+* {forward}`TauCeti.ChainComplex.capChain_comp_d`: the boundary formula.
+* {forward}`TauCeti.ChainComplex.capChain_d_comp`: the cap product with a coboundary.
+* {forward}`TauCeti.ChainComplex.capChain_comp_d_of_cycles`: the boundary formula for a cocycle.
+* {forward}`TauCeti.ChainComplex.capChain_naturality`: naturality along maps of diagonals and
+  actions.
+* {forward}`TauCeti.ChainComplex.capProduct`: the cap product as a {name}`TauCeti.CapProduct`,
   through which it descends to homology.
-* `TauCeti.ChainComplex.capCycles`: the cap product of a cycle and a cocycle.
-* `TauCeti.ChainComplex.cap`: the cap product on homology, with
-  `TauCeti.ChainComplex.cap_homologyπ` computing it on classes of cycles and cocycles and
-  `TauCeti.ChainComplex.cap_naturality` its naturality.
-* `TauCeti.ChainComplex.capChain_coefficient_naturality`,
-  `TauCeti.ChainComplex.capCycles_coefficient_naturality` and
-  `TauCeti.ChainComplex.cap_coefficient_naturality`: simultaneous transport of the diagonal,
-  its two factors, the cochain value object and the cap output object along compatible maps.
-* `TauCeti.ChainComplex.capChain_coefficient_naturality_comp_d`: this transport preserves the
-  boundary formula, including its degree sign.
+* {forward}`TauCeti.ChainComplex.capCycles`: the cap product of a cycle and a cocycle.
+* {forward}`TauCeti.ChainComplex.cap`: the cap product on homology, with
+  {forward}`TauCeti.ChainComplex.cap_homologyπ` computing it on classes of cycles and cocycles and
+  {forward}`TauCeti.ChainComplex.cap_naturality` its naturality.
+* {forward}`TauCeti.ChainComplex.capChain_coefficient_naturality`,
+  {forward}`TauCeti.ChainComplex.capCycles_coefficient_naturality` and
+  {forward}`TauCeti.ChainComplex.cap_coefficient_naturality`: simultaneous transport of the
+  diagonal, its two factors, the cochain value object and the cap output object along compatible
+  maps.
+* {forward}`TauCeti.ChainComplex.capChain_coefficient_naturality_comp_d`: this transport preserves
+  the boundary formula, including its degree sign.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3, the cap product and its boundary formula.
 -/
 
@@ -80,24 +91,28 @@ variable [Preadditive C] [MonoidalCategory C] [MonoidalPreadditive C] {A B B' E 
   (a : ((tensorLeft M).mapHomologicalComplex _).obj B ⟶ B')
 
 variable (k) in
-/-- **The cap product of chains and cochains** along the diagonal `D : E ⟶ A ⊗ B` and the action
-`a : M ⊗ B ⟶ B'`: for `p + q = n`, the `k`-linear map sending a cochain `φ : A_p ⟶ M` to the
-morphism `E_n ⟶ (A ⊗ B)_n ⟶ B'_q`, the component of `D` followed by the projection onto the summand
-`A_p ⊗ B_q`, by `φ ▷ B_q` and by the component of `a`. -/
+/-- *The cap product of chains and cochains* along the diagonal $`D : E \longrightarrow A \otimes B`
+and the action $`a : M \otimes B \longrightarrow B'`: for $`p + q = n`, the {lean}`k`-linear map
+sending a cochain $`\varphi : A_p \longrightarrow M` to the morphism
+$`E_n \longrightarrow (A \otimes B)_n \longrightarrow B'_q`, the component of {lean}`D` followed by
+the projection onto the summand $`A_p \otimes B_q`, by $`\varphi \triangleright B_q` and by the
+component of {lean}`a`.
+-/
 def capChain (p q n : ℕ) (_ : p + q = n) : (A.X p ⟶ M) →ₗ[k] (E.X n ⟶ B'.X q) where
   toFun φ := D.f n ≫ tensorCochain (a.f q) φ (𝟙 (B.X q)) n
   map_add' φ φ' := by rw [tensorCochain_add_left, Preadditive.comp_add]
   map_smul' r φ := by rw [tensorCochain_smul_left, Linear.comp_smul, RingHom.id_apply]
 
 /-- The cap product is the component of the diagonal followed by the tensor product of cochains of
-`φ` and the identity of `B_q`, along the action `a`. -/
+{lean}`φ` and the identity of $`B_q`, along the action {lean}`a`. -/
 @[simp]
 lemma capChain_apply (p q n : ℕ) (h : p + q = n) (φ : A.X p ⟶ M) :
     capChain k D a p q n h φ = D.f n ≫ tensorCochain (a.f q) φ (𝟙 (B.X q)) n :=
   (rfl)
 
-/-- **The boundary formula for the cap product**: `∂(x ⌢ φ) = (-1)^p (∂x ⌢ φ - x ⌢ (φ ∘ ∂))` for a
-cochain `φ` of degree `p`. -/
+/-- *The boundary formula for the cap product*:
+$`\partial(x \frown \varphi) = (-1)^p (\partial x \frown \varphi - x \frown (\varphi \circ \partial))`
+for a cochain {lean}`φ` of degree {lean}`p`. -/
 lemma capChain_comp_d (p q n : ℕ) (h : p + q = n) (φ : A.X p ⟶ M) :
     capChain k D a p (q + 1) (n + 1) (by omega) φ ≫ B'.d (q + 1) q =
       ((-1 : ℤ) ^ p) • (E.d (n + 1) n ≫ capChain k D a p q n h φ -
@@ -117,9 +132,10 @@ lemma capChain_comp_d (p q n : ℕ) (h : p + q = n) (φ : A.X p ⟶ M) :
   rw [hd, hL, add_sub_cancel_left]
   simp [smul_smul, ← mul_pow]
 
-/-- **The cap product with a coboundary**: `x ⌢ (η ∘ ∂) = ∂x ⌢ η - (-1)^r ∂(x ⌢ η)` for a
-cochain `η` of degree `r`, the boundary formula `TauCeti.ChainComplex.capChain_comp_d` solved for
-the coboundary term. -/
+/-- *The cap product with a coboundary*:
+$`x \frown (\eta \circ \partial) = \partial x \frown \eta - (-1)^r \partial(x \frown \eta)` for a
+cochain {lean}`η` of degree {lean}`r`, the boundary formula
+{name}`TauCeti.ChainComplex.capChain_comp_d` solved for the coboundary term. -/
 lemma capChain_d_comp (r q n : ℕ) (h : r + q = n) (η : A.X r ⟶ M) :
     capChain k D a (r + 1) q (n + 1) (by omega) (A.d (r + 1) r ≫ η) =
       E.d (n + 1) n ≫ capChain k D a r q n h η -
@@ -127,11 +143,12 @@ lemma capChain_d_comp (r q n : ℕ) (h : r + q = n) (η : A.X r ⟶ M) :
   rw [capChain_comp_d D a r q n h η, smul_smul, ← mul_pow, neg_one_mul, neg_neg, one_pow, one_smul,
     sub_sub_cancel]
 
-/-- **Naturality of the cap product of chains and cochains** along maps of diagonals and actions:
-if chain maps `e : E' ⟶ E`, `f : A' ⟶ A`, `g : B₁ ⟶ B` and `g' : B₁' ⟶ B'` satisfy
-`e ≫ D = D' ≫ (f ⊗ g)` and `a' ≫ g' = (M ◁ g) ≫ a`, then pushing forward along `g'` the cap
-product along `D'` and `a'` with the pulled-back cochain is the cap product along `D` and `a` of
-the pushed-forward chain. -/
+/-- *Naturality of the cap product of chains and cochains* along maps of diagonals and actions: if
+chain maps $`e : E' \longrightarrow E`, $`f : A' \longrightarrow A`, $`g : B_1 \longrightarrow B`
+and $`g' : B_1' \longrightarrow B'` satisfy $`e \gg D = D' \gg (f \otimes g)` and
+$`a' \gg g' = (M \triangleleft g) \gg a`, then pushing forward along {lean}`g'` the cap product
+along {lean}`D'` and {lean}`a'` with the pulled-back cochain is the cap product along {lean}`D` and
+{lean}`a` of the pushed-forward chain. -/
 lemma capChain_naturality {A' B₁ B₁' E' : ChainComplex C ℕ} [A'.HasTensor B₁]
     (D' : E' ⟶ HomologicalComplex.tensorObj A' B₁)
     (a' : ((tensorLeft M).mapHomologicalComplex _).obj B₁ ⟶ B₁') (e : E' ⟶ E) (f : A' ⟶ A)
@@ -162,8 +179,9 @@ variable {A' B₁ E' N : ChainComplex C ℕ} [A'.HasTensor B₁] {M' : C}
   (ha : ∀ q, (v ▷ B₁.X q) ≫ a'.f q = (M ◁ g.f q) ≫ a.f q ≫ e.f q)
 
 include hD ha in
-/-- If the diagonal and action squares commute, cap sends cochain pullback along `f` and
-value postcomposition by `v` to chain precomposition by `c` and output postcomposition by `e`. -/
+/-- If the diagonal and action squares commute, cap sends cochain pullback along {lean}`f` and value
+postcomposition by {lean}`v` to chain precomposition by {lean}`c` and output postcomposition by
+{lean}`e`. -/
 theorem capChain_coefficient_naturality (p q n : ℕ) (h : p + q = n)
     (φ : A.X p ⟶ M) :
     capChain k D' a' p q n h (f.f p ≫ φ ≫ v) =
@@ -186,7 +204,7 @@ theorem capChain_coefficient_naturality (p q n : ℕ) (h : p + q = n)
     _ = _ := by rw [← hd, ← tensorCochain_comp]; simp only [Category.assoc]
 
 include hD ha in
-/-- Coefficient transport preserves the cap boundary formula, with degree sign `(-1)^p`. -/
+/-- Coefficient transport preserves the cap boundary formula, with degree sign $`(-1)^p`. -/
 theorem capChain_coefficient_naturality_comp_d (p q n : ℕ) (h : p + q = n) (φ : A.X p ⟶ M) :
     capChain k D' a' p (q + 1) (n + 1) (by omega) (f.f p ≫ φ ≫ v) ≫ N.d (q + 1) q =
       ((-1 : ℤ) ^ p) •
@@ -213,15 +231,16 @@ variable [Abelian C] [MonoidalCategory C] [MonoidalPreadditive C] {A B B' E : Ch
   (a : ((tensorLeft M).mapHomologicalComplex _).obj B ⟶ B')
 
 variable (k) in
-/-- The cap product along the diagonal `D` and the action `a`, as a cap product of the cochain
-complex `Hom(A, M)` on `E` and `B'`: its boundary formula is
-`TauCeti.ChainComplex.capChain_comp_d`, so it descends to homology. -/
+/-- The cap product along the diagonal {lean}`D` and the action {lean}`a`, as a cap product of the
+cochain complex $`\operatorname{Hom}(A, M)` on {lean}`E` and {lean}`B'`: its boundary formula is
+{name}`TauCeti.ChainComplex.capChain_comp_d`, so it descends to homology. -/
 def capProduct : CapProduct k (A.linearYonedaObj k M) E B' where
   capChain := capChain k D a
   capChain_comp_d p q n h φ := by
     rw [capChain_comp_d D a p q n h φ, linearYonedaObj_d_apply]
 
-/-- The boundary formula for the cap product with a cocycle: `∂(x ⌢ φ) = (-1)^p ∂x ⌢ φ`. -/
+/-- The boundary formula for the cap product with a cocycle:
+$`\partial(x \frown \varphi) = (-1)^p \partial x \frown \varphi`. -/
 lemma capChain_comp_d_of_cycles (p q n : ℕ) (h : p + q = n)
     (φ : (A.linearYonedaObj k M).cycles p) :
     capChain k D a p (q + 1) (n + 1) (by omega) ((A.linearYonedaObj k M).iCycles p φ) ≫
@@ -231,15 +250,16 @@ lemma capChain_comp_d_of_cycles (p q n : ℕ) (h : p + q = n)
   (capProduct k D a).capChain_comp_d_of_cycles p q n h φ
 
 variable (k) in
-/-- **The cap product of a cycle and a cocycle**: capping with a cocycle of degree `p` sends the
-cycles of `E` of degree `n = p + q` to cycles of `B'` of degree `q`, by the boundary formula
-`TauCeti.ChainComplex.capChain_comp_d`; this is `k`-linear in the cocycle. -/
+/-- *The cap product of a cycle and a cocycle*: capping with a cocycle of degree {lean}`p` sends the
+cycles of {lean}`E` of degree $`n = p + q` to cycles of {lean}`B'` of degree {lean}`q`, by the
+boundary formula {name}`TauCeti.ChainComplex.capChain_comp_d`; this is {lean}`k`-linear in the
+cocycle. -/
 def capCycles (p q n : ℕ) (h : p + q = n) :
     (A.linearYonedaObj k M).cycles p →ₗ[k] (E.cycles n ⟶ B'.cycles q) :=
   (capProduct k D a).capCycles p q n h
 
-/-- The cap product of a cycle and a cocycle is that of `TauCeti.ChainComplex.capProduct`, so the
-laws of `TauCeti.CapProduct` apply to it. -/
+/-- The cap product of a cycle and a cocycle is that of {name}`TauCeti.ChainComplex.capProduct`, so
+the laws of {name}`TauCeti.CapProduct` apply to it. -/
 lemma capCycles_eq_capProduct_capCycles (p q n : ℕ) (h : p + q = n) :
     capCycles k D a p q n h = (capProduct k D a).capCycles p q n h :=
   (rfl)
@@ -253,31 +273,34 @@ lemma capCycles_i (p q n : ℕ) (h : p + q = n) (φ : (A.linearYonedaObj k M).cy
   (capProduct k D a).capCycles_i p q n h φ
 
 variable (k) in
-/-- **The cap product on homology**, `Hᵖ(Hom(A, M)) ⟶ (Hₙ(E) ⟶ H_q(B'))` for `p + q = n`, along
-the diagonal `D : E ⟶ A ⊗ B` and the action `a : M ⊗ B ⟶ B'`: on the classes of a cocycle `φ` and
-a cycle `x`, the class of `x ⌢ φ` (`TauCeti.ChainComplex.cap_homologyπ`). -/
+/-- *The cap product on homology*,
+$`H^p(\operatorname{Hom}(A, M)) \longrightarrow (H_n(E) \longrightarrow H_q(B'))` for $`p + q = n`,
+along the diagonal $`D : E \longrightarrow A \otimes B` and the action
+$`a : M \otimes B \longrightarrow B'`: on the classes of a cocycle $`\varphi` and a cycle $`x`, the
+class of $`x \frown \varphi` ({forward}`TauCeti.ChainComplex.cap_homologyπ`). -/
 def cap (p q n : ℕ) (h : p + q = n) :
     (A.linearYonedaObj k M).homology p →ₗ[k] (E.homology n ⟶ B'.homology q) :=
   (capProduct k D a).cap p q n h
 
-/-- The cap product on homology is that of `TauCeti.ChainComplex.capProduct`, so the laws of
-`TauCeti.CapProduct` apply to it. -/
+/-- The cap product on homology is that of {name}`TauCeti.ChainComplex.capProduct`, so the laws of
+{name}`TauCeti.CapProduct` apply to it. -/
 lemma cap_eq_capProduct_cap (p q n : ℕ) (h : p + q = n) :
     cap k D a p q n h = (capProduct k D a).cap p q n h :=
   (rfl)
 
-/-- **The cap product on classes**: capping the class of a cycle with the class of a cocycle `φ`
-is the class of the cap product of the cycle with `φ`. -/
+/-- *The cap product on classes*: capping the class of a cycle with the class of a cocycle {lean}`φ`
+is the class of the cap product of the cycle with {lean}`φ`. -/
 @[reassoc (attr := simp)]
 lemma cap_homologyπ (p q n : ℕ) (h : p + q = n) (φ : (A.linearYonedaObj k M).cycles p) :
     E.homologyπ n ≫ cap k D a p q n h ((A.linearYonedaObj k M).homologyπ p φ) =
       capCycles k D a p q n h φ ≫ B'.homologyπ q :=
   (capProduct k D a).cap_homologyπ p q n h φ
 
-/-- **Naturality of the cap product on homology** along maps of diagonals and actions: if chain
-maps `e : E' ⟶ E`, `f : A' ⟶ A`, `g : B₁ ⟶ B` and `g' : B₁' ⟶ B'` satisfy
-`e ≫ D = D' ≫ (f ⊗ g)` and `a' ≫ g' = (M ◁ g) ≫ a`, then capping with the pulled-back class and
-pushing forward along `g'` is pushing forward along `e` and capping with the class. -/
+/-- *Naturality of the cap product on homology* along maps of diagonals and actions: if chain maps
+$`e : E' \longrightarrow E`, $`f : A' \longrightarrow A`, $`g : B_1 \longrightarrow B` and
+$`g' : B_1' \longrightarrow B'` satisfy $`e \gg D = D' \gg (f \otimes g)` and
+$`a' \gg g' = (M \triangleleft g) \gg a`, then capping with the pulled-back class and pushing
+forward along {lean}`g'` is pushing forward along {lean}`e` and capping with the class. -/
 lemma cap_naturality {A' B₁ B₁' E' : ChainComplex C ℕ} [A'.HasTensor B₁]
     (D' : E' ⟶ HomologicalComplex.tensorObj A' B₁)
     (a' : ((tensorLeft M).mapHomologicalComplex _).obj B₁ ⟶ B₁') (e : E' ⟶ E) (f : A' ⟶ A)
@@ -303,7 +326,7 @@ variable {A' B₁ E' N : ChainComplex C ℕ} [A'.HasTensor B₁] {M' : C}
 
 include hD ha in
 /-- The coefficient square for cap restricts to cycles: cochain pullback and value postcomposition
-commute with the cycle maps of `c` and `e`. -/
+commute with the cycle maps of {lean}`c` and {lean}`e`. -/
 theorem capCycles_coefficient_naturality (p q n : ℕ) (h : p + q = n)
     (φ : (A.linearYonedaObj k M).cycles p) :
     capCycles k D' a' p q n h
@@ -338,8 +361,8 @@ theorem capCycles_coefficient_naturality (p q n : ℕ) (h : p + q = n)
   exact hc
 
 include hD ha in
-/-- The coefficient square for cap descends to homology, using cochain pullback along `f` and
-value postcomposition by `v`, and homology maps of `c` and `e`. -/
+/-- The coefficient square for cap descends to homology, using cochain pullback along {lean}`f` and
+value postcomposition by {lean}`v`, and homology maps of {lean}`c` and {lean}`e`. -/
 theorem cap_coefficient_naturality (p q n : ℕ) (h : p + q = n)
     (α : (A.linearYonedaObj k M).homology p) :
     cap k D' a' p q n h

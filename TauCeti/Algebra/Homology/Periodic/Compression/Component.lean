@@ -7,39 +7,45 @@ module
 
 public import TauCeti.Algebra.Homology.Periodic.Compression.Periodicity
 public import TauCeti.Algebra.Homology.Periodic.Unfold
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous components of morphisms between compressions
 
-A morphism `g : Δₙ K ⟶ Δₙ L` between the `n`-periodic compressions of two integer-indexed
-complexes sends the summand `Kⁱ` of `(Δₙ K)^r` into the summands `L^(i + k)` with `k` divisible
-by `n`. For a fixed `k`, these pieces form a chain map `K ⟶ L⟦k⟧` after the sign `(-1)^(k * i)`
-on the summand of degree `i`: this is the component `TauCeti.PeriodicComplex.compressionComponent`
-of degree `k` of `g`. It factors as the inclusion of `K` into the unfolding of its compression,
-the unfolding of `g`, and a projection from the unfolding of `Δₙ L` onto `L⟦k⟧`, so it is additive
-and carries homotopies to homotopies.
+A morphism $`g : \Delta_n K \longrightarrow \Delta_n L` between the $`n`-periodic compressions of
+two integer-indexed complexes sends the summand $`K^i` of $`(\Delta_n K)^r` into the summands
+$`L^{i + k}` with $`k` divisible by $`n`. For a fixed $`k`, these pieces form a chain map
+$`K \longrightarrow L[\![k]\!]` after the sign $`(-1)^{k \cdot i}` on the summand of degree $`i`:
+this is the component {forward}`TauCeti.PeriodicComplex.compressionComponent` of degree $`k` of
+$`g`. It factors as the inclusion of $`K` into the unfolding of its compression, the unfolding of
+$`g`, and a projection from the unfolding of $`\Delta_n L` onto $`L[\![k]\!]`, so it is additive and
+carries homotopies to homotopies.
 
-The component of degree `k'` of `Δₙ f` followed by the periodicity isomorphism
-`Δₙ (L⟦k⟧) ≅ Δₙ L` is `f` when `k' = k` and zero otherwise
-(`TauCeti.PeriodicComplex.compressionComponent_compressionMap_comp_compressionPeriodicityIso_hom`).
-Conversely, when only finitely many components can be nonzero, for instance for bounded `K` and
-`L` and positive `n`, every morphism `Δₙ K ⟶ Δₙ L` is the sum of its components, transported back
-along compression and periodicity
-(`TauCeti.PeriodicComplex.sum_compressionMap_compressionComponent_comp`). Thus the morphisms
-`Δₙ K ⟶ Δₙ L` are the finite sums of compressions of morphisms `K ⟶ L⟦n * j⟧`, and the same holds
-up to homotopy. This is the computation behind the full faithfulness of the orbit functor
-`K^b(C)/[n] ⥤ K_n(C)`.
+The component of degree $`k'` of $`\Delta_n f` followed by the periodicity isomorphism
+$`\Delta_n(L[\![k]\!]) \cong \Delta_n L` is $`f` when $`k' = k` and zero otherwise
+({forward}`TauCeti.PeriodicComplex.compressionComponent_compressionMap_comp_compressionPeriodicityIso_hom`).
+Conversely, when only finitely many components can be nonzero, for instance for bounded $`K` and
+$`L` and positive $`n`, every morphism $`\Delta_n K \longrightarrow \Delta_n L` is the sum of its
+components, transported back along compression and periodicity
+({forward}`TauCeti.PeriodicComplex.sum_compressionMap_compressionComponent_comp`). Thus the
+morphisms $`\Delta_n K \longrightarrow \Delta_n L` are the finite sums of compressions of morphisms
+$`K \longrightarrow L[\![n \cdot j]\!]`, and the same holds up to homotopy. This is the computation
+behind the full faithfulness of the orbit functor $`K^b(C)/[n] \longrightarrow K_n(C)`.
 
 ## Main definitions
 
-* `TauCeti.PeriodicComplex.toUnfoldCompression`: the inclusion `K ⟶ unfold (Δₙ K)`.
-* `TauCeti.PeriodicComplex.fromUnfoldCompression`: the signed projection `unfold (Δₙ L) ⟶ L⟦k⟧`.
-* `TauCeti.PeriodicComplex.compressionComponent`: the component of degree `k` of a morphism
-  between compressions.
+* {forward}`TauCeti.PeriodicComplex.toUnfoldCompression`: the inclusion
+  $`K \longrightarrow \operatorname{unfold}(\Delta_n(K))`.
+* {forward}`TauCeti.PeriodicComplex.fromUnfoldCompression`: the signed projection
+  $`\operatorname{unfold}(\Delta_n L) \longrightarrow L[\![k]\!]`.
+* {forward}`TauCeti.PeriodicComplex.compressionComponent`: the component of degree $`k` of a
+  morphism between compressions.
 
 ## References
 
-* T. Stai, *The triangulated hull of periodic complexes*, Mathematical Research Letters **25**
+* T. Stai, _The triangulated hull of periodic complexes_, Mathematical Research Letters *25*
   (2018), 199–236, Section 3.3.
 -/
 
@@ -57,8 +63,8 @@ section Unfold
 
 variable (K L : CochainComplex C ℤ) [HasCompression n K] [HasCompression n L]
 
-/-- The inclusion of a complex into the unfolding of its compression: in degree `i`, the
-inclusion of the summand of degree `i` into the term of residue `i` of the compression. -/
+/-- The inclusion of a complex into the unfolding of its compression: in degree $`i`, the
+inclusion of the summand of degree $`i` into the term of residue $`i` of the compression. -/
 noncomputable def toUnfoldCompression : K ⟶ (unfoldFunctor C n).obj (compression n K) where
   f i := ιCompression n K i i rfl
   comm' i j hij := by
@@ -71,9 +77,9 @@ lemma toUnfoldCompression_f (i : ℤ) :
     (toUnfoldCompression n K).f i = ιCompression n K i i rfl :=
   (rfl)
 
-/-- The projection of the unfolding of the compression of `L` onto `L⟦k⟧`: in degree `i`, the
-projection of the term of residue `i` onto the summand of degree `i + k`, with the sign
-`(-1)^(k * i)`. It is zero in every degree when `k` is not divisible by `n`. -/
+/-- The projection of the unfolding of the compression of {lean}`L` onto {lean}`L⟦k⟧`: in degree
+$`i`, the projection of the term of residue $`i` onto the summand of degree $`i + k`, with the sign
+$`(-1)^{k \cdot i}`. It is zero in every degree when {lean}`k` is not divisible by {lean}`n`. -/
 noncomputable def fromUnfoldCompression (k : ℤ) :
     (unfoldFunctor C n).obj (compression n L) ⟶ L⟦k⟧ where
   f i := (k * i).negOnePow •
@@ -100,18 +106,20 @@ section Component
 
 variable {K L : CochainComplex C ℤ} [HasCompression n K] [HasCompression n L]
 
-/-- The component of degree `k` of a morphism `g : Δₙ K ⟶ Δₙ L` between compressions: the chain
-map `K ⟶ L⟦k⟧` whose component in degree `i` is the piece `Kⁱ ⟶ L^(i + k)` of `g`, with the sign
-`(-1)^(k * i)`. It is the inclusion of `K` into the unfolding of its compression, followed by the
-unfolding of `g` and the projection onto `L⟦k⟧`. -/
+/-- The component of degree {lean}`k` of a morphism $`g : \Delta_n K \longrightarrow \Delta_n L`
+between compressions: the chain map {lean}`K ⟶ L⟦k⟧` whose component in degree $`i` is the piece
+$`K^i \longrightarrow L^{i + k}` of $`g`, with the sign $`(-1)^{k \cdot i}`. It is the inclusion of
+{lean}`K` into the unfolding of its compression, followed by the unfolding of $`g` and the
+projection onto {lean}`L⟦k⟧`. -/
 noncomputable def compressionComponent (k : ℤ) :
     (compression n K ⟶ compression n L) →+ (K ⟶ L⟦k⟧) :=
   AddMonoidHom.mk' (fun g ↦ toUnfoldCompression n K ≫ (unfoldFunctor C n).map g ≫
     fromUnfoldCompression n L k) (fun g g' ↦ by
       simp only [Functor.map_add, Preadditive.add_comp, Preadditive.comp_add])
 
-/-- The component of degree `k` of `g` restricts, on the summand of degree `i`, to the piece of
-`g` with values in the summand of degree `i + k`, with the sign `(-1)^(k * i)`. -/
+/-- The component of degree {lean}`k` of {lean}`g` restricts, on the summand of degree {lean}`i`, to
+the piece of {lean}`g` with values in the summand of degree $`i + k`, with the sign
+$`(-1)^{k \cdot i}`. -/
 lemma compressionComponent_f (k : ℤ) (g : compression n K ⟶ compression n L) (i : ℤ) :
     (compressionComponent n k g).f i = (k * i).negOnePow •
       (ιCompression n K i i rfl ≫ g.f i ≫ πCompression n L i (i + k) ≫
@@ -126,8 +134,8 @@ noncomputable def compressionComponentHomotopy (k : ℤ)
   (h.unfoldPeriodic.compRight _).compLeft _
 
 variable {n} in
-/-- The component of degree `k'` of the compression of `f : K ⟶ L⟦k⟧`, followed by the
-periodicity isomorphism, vanishes unless `k' = k`. -/
+/-- The component of degree {lean}`k'` of the compression of {lean}`f : K ⟶ L⟦k⟧`, followed by the
+periodicity isomorphism, vanishes unless $`k' = k`. -/
 @[simp]
 lemma compressionComponent_compressionMap_comp_compressionPeriodicityIso_hom_of_ne
     {k k' : ℤ} (hk : (k : ZMod n) = 0) (f : K ⟶ L⟦k⟧) (hkk' : k' ≠ k) :
@@ -138,8 +146,8 @@ lemma compressionComponent_compressionMap_comp_compressionPeriodicityIso_hom_of_
   simp [compressionComponent_f, hne]
 
 variable {n} in
-/-- The component of degree `k` of the compression of `f : K ⟶ L⟦k⟧`, followed by the
-periodicity isomorphism `Δₙ (L⟦k⟧) ≅ Δₙ L`, is `f`. -/
+/-- The component of degree {lean}`k` of the compression of {lean}`f : K ⟶ L⟦k⟧`, followed by the
+periodicity isomorphism $`\Delta_n(L[\![k]\!]) \cong \Delta_n L`, is {lean}`f`. -/
 @[simp]
 lemma compressionComponent_compressionMap_comp_compressionPeriodicityIso_hom
     {k : ℤ} (hk : (k : ZMod n) = 0) (f : K ⟶ L⟦k⟧) :
@@ -148,9 +156,10 @@ lemma compressionComponent_compressionMap_comp_compressionPeriodicityIso_hom
   ext i
   simp [compressionComponent_f, smul_smul, CochainComplex.shiftFunctorObjXIso]
 
-/-- If the pieces `Kⁱ ⟶ L^(i + n * j)` can only be nonzero for `j` in a finite set `J`, a
-morphism `Δₙ K ⟶ Δₙ L` between compressions is the sum over `J` of the compressions of its
-components of degree `n * j`, followed by the periodicity isomorphisms. -/
+/-- If the pieces $`K^i \longrightarrow L^{i + n \cdot j}` can only be nonzero for $`j` in a finite
+set {lean}`J`, a morphism $`\Delta_n K \longrightarrow \Delta_n L` between compressions is the sum
+over {lean}`J` of the compressions of its components of degree $`n \cdot j`, followed by the
+periodicity isomorphisms. -/
 lemma sum_compressionMap_compressionComponent_comp [NeZero n]
     (g : compression n K ⟶ compression n L) (J : Finset ℤ)
     (hJ : ∀ i j : ℤ, ¬IsZero (K.X i) → ¬IsZero (L.X (i + n * j)) → j ∈ J) :
@@ -179,8 +188,9 @@ lemma sum_compressionMap_compressionComponent_comp [NeZero n]
   cases hi
   rfl
 
-/-- A morphism `Δₙ K ⟶ Δₙ L` between the compressions of bounded complexes is a finite sum of the
-compressions of its components of degrees `n * j`, followed by the periodicity isomorphisms. -/
+/-- A morphism $`\Delta_n K \longrightarrow \Delta_n L` between the compressions of bounded
+complexes is a finite sum of the compressions of its components of degrees $`n \cdot j`, followed by
+the periodicity isomorphisms. -/
 lemma exists_sum_compressionMap_compressionComponent_comp [NeZero n]
     (hK : CochainComplex.bounded C K) (hL : CochainComplex.bounded C L)
     (g : compression n K ⟶ compression n L) :

@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.Preadditive.Projective.Resolution
 public import TauCeti.Algebra.Homology.HomologicalComplex.Basic
 public import TauCeti.Algebra.Homology.HomotopyCofiber
 public import TauCeti.CategoryTheory.ObjectProperty.Syzygy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective cycles and contractible complexes
@@ -18,18 +21,20 @@ This file collects the facts about cycles of complexes that are needed to show t
 projectives are homotopically projective in finite global dimension. The complexes may have any
 shape, possibly unbounded in both directions or cyclic.
 
-* The cycles of a contractible complex are retracts of its terms; so they are projective when
-  the terms are. This only needs a preadditive category. (A contractible complex is acyclic,
-  `Homotopy.acyclic`; conversely, an acyclic complex whose cycles are projective is contractible,
-  `HomologicalComplex.Acyclic.nonempty_homotopy_id_zero_of_projective_cycles` in
-  `TauCeti.Algebra.Homology.Split`.)
-* In an abelian category, a short exact sequence `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` of complexes with `X₃`
-  exact at a degree `j` induces a short exact sequence of cycles in degree `j`. When the cycles
-  of `X₂` in degree `j` have projective dimension `< n`, those of `X₁` do as soon as those of `X₃`
-  have projective dimension `< n + 1`. In particular, when the cycles of `X₂` are projective,
-  those of `X₁` are syzygies of those of `X₃`, and their projective dimension drops by one.
-  Likewise, along an exact range of projectives the projective dimension of the cycles drops by
-  one in each degree.
+* The cycles of a contractible complex are retracts of its terms; so they are projective when the
+  terms are. This only needs a preadditive category. (A contractible complex is acyclic,
+  {name}`Homotopy.acyclic`; conversely, an acyclic complex whose cycles are projective is
+  contractible,
+  {name (scope := "TauCeti.Algebra.Homology.Split")}`HomologicalComplex.Acyclic.nonempty_homotopy_id_zero_of_projective_cycles`
+  in {module -checked}`TauCeti.Algebra.Homology.Split`.)
+* In an abelian category, a short exact sequence
+  $`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` of complexes
+  with $`X_3` exact at a degree $`j` induces a short exact sequence of cycles in degree $`j`. When
+  the cycles of $`X_2` in degree $`j` have projective dimension $`< n`, those of $`X_1` do as soon
+  as those of $`X_3` have projective dimension $`< n + 1`. In particular, when the cycles of $`X_2`
+  are projective, those of $`X_1` are syzygies of those of $`X_3`, and their projective dimension
+  drops by one. Likewise, along an exact range of projectives the projective dimension of the cycles
+  drops by one in each degree.
 * With enough projectives, and when every index is both the source and the target of a relation
   of the shape, every complex receives a degreewise epimorphism from a contractible complex with
   projective terms, the mapping cone of the identity of a complex with zero differential made of
@@ -38,37 +43,44 @@ shape, possibly unbounded in both directions or cyclic.
 Iterating the last two points replaces an acyclic complex by acyclic complexes whose cycles have
 smaller and smaller projective dimension, until the cycles are projective.
 
-The same dimension shifting, along the syzygies `K.opcycles k` of an `ℕ`-indexed chain complex
-`K` of projectives exact in positive degrees, such as a projective resolution, characterizes
-projective dimension: an object `X` with a projective resolution `P` has projective dimension
-`≤ n` exactly when the `n`-th syzygy `P.complex.opcycles n` is projective.
+The same dimension shifting, along the syzygies $`\operatorname{opcycles}(K, k)` of an
+$`\mathbb{N}`-indexed chain complex $`K` of projectives exact in positive degrees, such as a
+projective resolution, characterizes projective dimension: an object $`X` with a projective
+resolution $`P` has projective dimension $`\le n` exactly when the $`n`-th syzygy
+{name}`HomologicalComplex.opcycles` $`n` of {name}`CategoryTheory.ProjectiveResolution.complex` of
+$`P` is projective.
 
-Dually, the cycle sequences `0 ⟶ Zʲ ⟶ Kʲ ⟶ Zʲ⁺¹ ⟶ 0` with projective middle terms show that the
-cycles of a complex of projectives exact in degrees `j + 1, …, j + d` are `d`-th syzygies; in
-particular they have no higher extensions into objects of injective dimension at most `d`
-(`CategoryTheory.ObjectProperty.IsSyzygy.ext_eq_zero_of_hasInjectiveDimensionLE`).
+Dually, the cycle sequences
+$`0 \longrightarrow Z^j \longrightarrow K^j \longrightarrow Z^{j+1} \longrightarrow 0` with
+projective middle terms show that the cycles of a complex of projectives exact in degrees
+$`j + 1, \ldots, j + d` are $`d`-th syzygies; in particular they have no higher extensions into
+objects of injective dimension at most $`d`
+({name (scope := "TauCeti.Algebra.Homology.Ext.Syzygy")}`CategoryTheory.ObjectProperty.IsSyzygy.ext_eq_zero_of_hasInjectiveDimensionLE`).
 
 ## Main results
 
-* `Homotopy.projective_cycles`: the cycles of a contractible complex of projectives are projective.
-* `CategoryTheory.ShortComplex.ShortExact.hasProjectiveDimensionLT_cycles_X₁`: dimension shifting
-  for the cycles of a short exact sequence of complexes.
-* `HomologicalComplex.exists_projective_contractible_epi_f`: when every index is both the source
-  and the target of a relation, every complex is the target of a degreewise epimorphism from a
-  contractible complex with projective terms.
-* `CochainComplex.hasProjectiveDimensionLT_cycles_of_add`: dimension shifting for the projective
-  dimension of the cycles along an exact range of projectives.
-* `CochainComplex.isSyzygy_cycles`: the cycles of an exact range of projectives are syzygies.
-* `ChainComplex.hasProjectiveDimensionLT_opcycles_zero_iff`: dimension shifting along the
-  syzygies `K.opcycles k` of a chain complex `K` of projectives exact in positive degrees.
-* `CategoryTheory.ProjectiveResolution.hasProjectiveDimensionLE_iff_projective_opcycles`: an
-  object has projective dimension `≤ n` exactly when the `n`-th syzygy of a projective
+* {forward}`Homotopy.projective_cycles`: the cycles of a contractible complex of projectives are
+  projective.
+* {forward}`CategoryTheory.ShortComplex.ShortExact.hasProjectiveDimensionLT_cycles_X₁`: dimension
+  shifting for the cycles of a short exact sequence of complexes.
+* {forward}`HomologicalComplex.exists_projective_contractible_epi_f`: when every index is both the
+  source and the target of a relation, every complex is the target of a degreewise epimorphism from
+  a contractible complex with projective terms.
+* {forward}`CochainComplex.hasProjectiveDimensionLT_cycles_of_add`: dimension shifting for the
+  projective dimension of the cycles along an exact range of projectives.
+* {forward}`CochainComplex.isSyzygy_cycles`: the cycles of an exact range of projectives are
+  syzygies.
+* {forward}`ChainComplex.hasProjectiveDimensionLT_opcycles_zero_iff`: dimension shifting along the
+  syzygies $`\operatorname{opcycles}(K, k)` of a chain complex $`K` of projectives exact in positive
+  degrees.
+* {forward}`CategoryTheory.ProjectiveResolution.hasProjectiveDimensionLE_iff_projective_opcycles`:
+  an object has projective dimension $`\le n` exactly when the $`n`-th syzygy of a projective
   resolution is projective.
 
 ## References
 
-* C. Weibel, *An Introduction to Homological Algebra*, Section 4.1 (dimension shifting).
-* H. Cartan and S. Eilenberg, *Homological algebra*, Princeton University Press, 1956,
+* C. Weibel, _An Introduction to Homological Algebra_, Section 4.1 (dimension shifting).
+* H. Cartan and S. Eilenberg, _Homological algebra_, Princeton University Press, 1956,
   Chapter VI, Proposition 2.1, p. 110, for the syzygy characterization of projective dimension.
 -/
 
@@ -83,8 +95,8 @@ namespace Homotopy
 variable [Preadditive C] {K : HomologicalComplex C c} (h : Homotopy (𝟙 K) 0)
 include h
 
-/-- In a contractible complex, the cycles in degree `j` are a retract of the term in degree `i`
-for every relation `i → j`; in particular they are projective when that term is. -/
+/-- In a contractible complex, the cycles in degree {lean}`j` are a retract of the term in degree
+{lean}`i` for every relation $`i \to j`; in particular they are projective when that term is. -/
 lemma projective_cycles {i j : ι} (hij : c.Rel i j) [K.HasHomology j] [Projective (K.X i)] :
     Projective (K.cycles j) :=
   Retract.projective (Y := K.X i) ⟨K.iCycles j ≫ h.hom j i, K.toCycles i j, by
@@ -97,11 +109,12 @@ end Homotopy
 
 variable [Abelian C]
 
-/-- Let `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` be a short exact sequence of complexes where `X₃` is exact at
-the degree `j`. It gives a short exact sequence
-`0 ⟶ Z(X₁) ⟶ Z(X₂) ⟶ Z(X₃) ⟶ 0` of cycles in degree `j`, so the cycles of `X₁` have projective
-dimension `< n` when those of `X₂` have projective dimension `< n` and those of `X₃` have
-projective dimension `< n + 1`. -/
+/-- Let $`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` be a
+short exact sequence of complexes where $`X_3` is exact at the degree {lean}`j`. It gives a short
+exact sequence
+$`0 \longrightarrow Z(X_1) \longrightarrow Z(X_2) \longrightarrow Z(X_3) \longrightarrow 0` of
+cycles in degree {lean}`j`, so the cycles of $`X_1` have projective dimension $`< n` when those of
+$`X_2` have projective dimension $`< n` and those of $`X_3` have projective dimension $`< n + 1`. -/
 lemma CategoryTheory.ShortComplex.ShortExact.hasProjectiveDimensionLT_cycles_X₁
     {S : ShortComplex (HomologicalComplex C c)} (hS : S.ShortExact) {j : ι}
     (h₃ : S.X₃.ExactAt j) (n : ℕ) (h₂ : HasProjectiveDimensionLT (S.X₂.cycles j) n)
@@ -120,7 +133,7 @@ lemma CategoryTheory.ShortComplex.ShortExact.hasProjectiveDimensionLT_cycles_X�
 /-- In an abelian category with enough projectives, every complex is the target of a morphism
 which is an epimorphism in every degree, from a contractible complex with projective terms. The
 source is the mapping cone of the identity of a complex with zero differential, whose term in
-degree `j` is a projective presentation of `Lᵢ` for the relation `i → j`. Every index must be
+degree $`j` is a projective presentation of $`L_i` for the relation $`i \to j`. Every index must be
 both the source and the target of a relation of the shape. -/
 theorem HomologicalComplex.exists_projective_contractible_epi_f [EnoughProjectives C]
     (hc : ∀ i, ∃ j, c.Rel i j) (hc' : ∀ j, ∃ i, c.Rel i j) (L : HomologicalComplex C c) :
@@ -143,10 +156,11 @@ theorem HomologicalComplex.exists_projective_contractible_epi_f [EnoughProjectiv
     refine epi_of_epi_fac (f := homotopyCofiber.inlX (𝟙 G) j i hij) (h := h j i hij) ?_
     simp [hα, h, dite_eq_left hij]
 
-/-- **Dimension shifting for the cycles**: if `K` has projective terms in degrees
-`j, …, j + k - 1` and is exact in degrees `j + 1, …, j + k`, then the cycles of `K` in degree `j`
-have projective dimension `< p + 1` whenever those in degree `j + k` have projective dimension
-`< p + 1 + k`, along the short exact sequences `0 ⟶ Zⁱ ⟶ Kⁱ ⟶ Zⁱ⁺¹ ⟶ 0`. -/
+/-- *Dimension shifting for the cycles*: if {lean}`K` has projective terms in degrees
+$`j, \ldots, j + k - 1` and is exact in degrees $`j + 1, \ldots, j + k`, then the cycles of
+{lean}`K` in degree {lean}`j` have projective dimension $`< p + 1` whenever those in degree $`j + k`
+have projective dimension $`< p + 1 + k`, along the short exact sequences
+$`0 \longrightarrow Z^i \longrightarrow K^i \longrightarrow Z^{i+1} \longrightarrow 0`. -/
 theorem CochainComplex.hasProjectiveDimensionLT_cycles_of_add {K : CochainComplex C ℤ} (j : ℤ)
     (k : ℕ) (hproj : ∀ l : ℕ, l < k → Projective (K.X (j + l)))
     (hexact : ∀ l : ℕ, l < k → K.ExactAt (j + l + 1)) (p : ℕ)
@@ -169,9 +183,10 @@ theorem CochainComplex.hasProjectiveDimensionLT_cycles_of_add {K : CochainComple
     · rw [hj, show p + 1 + 1 + k = p + 1 + (k + 1) by lia]
       exact h
 
-/-- **Cycles of an exact range of projectives are syzygies**: if `K` has projective terms in
-degrees `j, …, j + d - 1` and is exact in degrees `j + 1, …, j + d`, then `Zʲ` is a `d`-th syzygy
-relative to the projective objects, along the short exact sequences `0 ⟶ Zˡ ⟶ Kˡ ⟶ Zˡ⁺¹ ⟶ 0`. -/
+/-- *Cycles of an exact range of projectives are syzygies*: if {lean}`K` has projective terms in
+degrees $`j, \ldots, j + d - 1` and is exact in degrees $`j + 1, \ldots, j + d`, then $`Z^j` is a
+{lean}`d`-th syzygy relative to the projective objects, along the short exact sequences
+$`0 \longrightarrow Z^l \longrightarrow K^l \longrightarrow Z^{l+1} \longrightarrow 0`. -/
 theorem CochainComplex.isSyzygy_cycles {K : CochainComplex C ℤ} (j : ℤ) (d : ℕ)
     (hproj : ∀ l : ℕ, l < d → Projective (K.X (j + l)))
     (hexact : ∀ l : ℕ, l < d → K.ExactAt (j + l + 1)) :
@@ -190,10 +205,12 @@ theorem CochainComplex.isSyzygy_cycles {K : CochainComplex C ℤ} (j : ℤ) (d :
     · rw [hj]
       exact hexact (l + 1) (by lia)
 
-/-- **Dimension shifting along syzygies**: let `K` be a chain complex of projective objects which
-is exact in every positive degree. Then its cokernel in degree `0`, `K.opcycles 0`, has projective
-dimension `< i + k + 1` exactly when its `k`-th syzygy `K.opcycles k` has projective dimension
-`< i + 1`, along the short exact sequences `0 ⟶ K.opcycles (l + 1) ⟶ K.X l ⟶ K.opcycles l ⟶ 0`. -/
+/-- *Dimension shifting along syzygies*: let {lean}`K` be a chain complex of projective objects
+which is exact in every positive degree. Then its cokernel in degree $`0`, {lean}`K.opcycles 0`, has
+projective dimension $`< i + k + 1` exactly when its {lean}`k`-th syzygy {lean}`K.opcycles k` has
+projective dimension $`< i + 1`, along the short exact sequences
+$`0 \longrightarrow \operatorname{opcycles}(K, l + 1) \longrightarrow K_l \longrightarrow \operatorname{opcycles}(K, l) \longrightarrow 0`.
+-/
 theorem ChainComplex.hasProjectiveDimensionLT_opcycles_zero_iff {K : ChainComplex C ℕ}
     (hproj : ∀ l, Projective (K.X l)) (hexact : ∀ l, K.ExactAt (l + 1)) (i k : ℕ) :
     HasProjectiveDimensionLT (K.opcycles 0) (i + k + 1) ↔
@@ -208,9 +225,9 @@ theorem ChainComplex.hasProjectiveDimensionLT_opcycles_zero_iff {K : ChainComple
     rw [hidx, ih (i + 1)]
     exact hS.hasProjectiveDimensionLT_X₃_iff i (hproj k)
 
-/-- **Syzygy characterization of projective dimension**: for a projective resolution `P` of `X`,
-the object `X` has projective dimension at most `n` exactly when the `n`-th syzygy
-`P.complex.opcycles n` of `P` is projective. -/
+/-- *Syzygy characterization of projective dimension*: for a projective resolution {lean}`P` of
+{lean}`X`, the object {lean}`X` has projective dimension at most {lean}`n` exactly when the
+{lean}`n`-th syzygy {lean}`P.complex.opcycles n` of {lean}`P` is projective. -/
 theorem CategoryTheory.ProjectiveResolution.hasProjectiveDimensionLE_iff_projective_opcycles
     {X : C} (P : ProjectiveResolution X) (n : ℕ) :
     HasProjectiveDimensionLE X n ↔ Projective (P.complex.opcycles n) := by

@@ -8,34 +8,40 @@ module
 public import TauCeti.Algebra.Homology.LinearHomComplex.Basic
 public import Mathlib.Algebra.Homology.HomotopyCategory
 import TauCeti.Algebra.Homology.Homotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy invariance of the linear Hom complex
 
-Let `C` be an `R`-linear preadditive category. Pre- and postcomposition by homotopic cochain
-maps induce homotopic maps of `R`-linear Hom complexes `CochainComplex.linearHomComplex R F G`.
-If `h` is a homotopy from `ψ` to `ψ'`, viewed as a degree `-1` cochain with `δ h = ψ - ψ'`, then
-`z ↦ z ∘ h` is a homotopy from postcomposition by `ψ` to postcomposition by `ψ'`. Dually, if `h`
-is a homotopy from `φ` to `φ'`, then `z ↦ (-1)ᵖ h ∘ z` on cochains of degree `p` is a homotopy
-from precomposition by `φ` to precomposition by `φ'`. In particular the linear Hom complexes out of
-and into a contractible complex are acyclic
-(`TauCeti.acyclic_linearHomComplex_of_homotopy_id_zero_left`,
-`TauCeti.acyclic_linearHomComplex_of_homotopy_id_zero_right`).
+Let $`C` be an $`R`-linear preadditive category. Pre- and postcomposition by homotopic cochain maps
+induce homotopic maps of $`R`-linear Hom complexes {name}`CochainComplex.linearHomComplex` applied
+to $`R`, $`F` and $`G`. If $`h` is a homotopy from $`\psi` to $`\psi'`, viewed as a degree $`-1`
+cochain with $`\delta h = \psi - \psi'`, then $`z \mapsto z \circ h` is a homotopy from
+postcomposition by $`\psi` to postcomposition by $`\psi'`. Dually, if $`h` is a homotopy from
+$`\varphi` to $`\varphi'`, then $`z \mapsto (-1)^p h \circ z` on cochains of degree $`p` is a
+homotopy from precomposition by $`\varphi` to precomposition by $`\varphi'`. In particular the
+linear Hom complexes out of and into a contractible complex are acyclic
+({forward}`TauCeti.acyclic_linearHomComplex_of_homotopy_id_zero_left`,
+{forward}`TauCeti.acyclic_linearHomComplex_of_homotopy_id_zero_right`).
 
 Hence the linear Hom complex descends to a bifunctor
-`TauCeti.linearHomComplexHomotopyFunctor R C : K(C)ᵒᵖ ⥤ K(C) ⥤ K(R)` on homotopy categories,
-contravariant in the source and covariant in the target. Composed with a K-injective
-replacement in the target, this bifunctor computes derived `Hom` complexes.
+{forward}`TauCeti.linearHomComplexHomotopyFunctor`
+$`K(C)^{\mathrm{op}} \to K(C) \to K(R)` on homotopy categories, contravariant in the source
+and covariant in the target. Composed with a K-injective replacement in the target, this
+bifunctor computes derived $`\operatorname{Hom}` complexes.
 
 ## Main definitions
 
-* `TauCeti.linearHomComplexPrecompHomotopy` and `TauCeti.linearHomComplexPostcompHomotopy`:
-  the homotopies induced by a homotopy in the source or in the target.
-* `TauCeti.linearHomComplexHomotopyFunctor`: the linear Hom complex on homotopy categories.
+* {forward}`TauCeti.linearHomComplexPrecompHomotopy` and
+  {forward}`TauCeti.linearHomComplexPostcompHomotopy`: the homotopies induced by a homotopy in the
+  source or in the target.
+* {forward}`TauCeti.linearHomComplexHomotopyFunctor`: the linear Hom complex on homotopy categories.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Section 2.2.
+* B. Keller, _Deriving DG categories_, Section 2.2.
 -/
 
 public section
@@ -52,7 +58,7 @@ section Homotopy
 
 variable {F₁ F₂ G₁ G₂ : CochainComplex C ℤ}
 
-/-- Postcomposition by a degree `-1` cochain, as a degree `-1` cochain between linear Hom
+/-- Postcomposition by a degree $`-1` cochain, as a degree $`-1` cochain between linear Hom
 complexes. -/
 private def postcompCochain (F : CochainComplex C ℤ) (h : Cochain G₁ G₂ (-1)) :
     Cochain (linearHomComplex R F G₁) (linearHomComplex R F G₂) (-1) :=
@@ -61,8 +67,8 @@ private def postcompCochain (F : CochainComplex C ℤ) (h : Cochain G₁ G₂ (-
       map_add' z z' := Cochain.add_comp z z' h hpq
       map_smul' r z := Cochain.smul_comp r z h hpq }
 
-/-- Precomposition by a degree `-1` cochain, with the sign `(-1)ᵖ` on cochains of degree `p`, as
-a degree `-1` cochain between linear Hom complexes. -/
+/-- Precomposition by a degree $`-1` cochain, with the sign $`(-1)^p` on cochains of degree $`p`, as
+a degree $`-1` cochain between linear Hom complexes. -/
 private def precompCochain (h : Cochain F₁ F₂ (-1)) (G : CochainComplex C ℤ) :
     Cochain (linearHomComplex R F₂ G) (linearHomComplex R F₁ G) (-1) :=
   Cochain.mk fun p q hpq ↦ ModuleCat.ofHom
@@ -71,8 +77,8 @@ private def precompCochain (h : Cochain F₁ F₂ (-1)) (G : CochainComplex C �
       map_smul' r z := by
         rw [Cochain.comp_smul, RingHom.id_apply, smul_comm] }
 
-/-- A homotopy between `ψ` and `ψ'` induces a homotopy between postcomposition by `ψ` and
-postcomposition by `ψ'` on linear Hom complexes. -/
+/-- A homotopy between {lean}`ψ` and {lean}`ψ'` induces a homotopy between postcomposition by
+{lean}`ψ` and postcomposition by {lean}`ψ'` on linear Hom complexes. -/
 def linearHomComplexPostcompHomotopy (F : CochainComplex C ℤ) {ψ ψ' : G₁ ⟶ G₂}
     (h : Homotopy ψ ψ') :
     Homotopy (linearHomComplexPostcomp R F ψ) (linearHomComplexPostcomp R F ψ') :=
@@ -89,8 +95,8 @@ def linearHomComplexPostcompHomotopy (F : CochainComplex C ℤ) {ψ ψ' : G₁ �
       δ_ofHomotopy, Cochain.comp_sub]
     simp⟩
 
-/-- A homotopy between `φ` and `φ'` induces a homotopy between precomposition by `φ` and
-precomposition by `φ'` on linear Hom complexes. -/
+/-- A homotopy between {lean}`φ` and {lean}`φ'` induces a homotopy between precomposition by
+{lean}`φ` and precomposition by {lean}`φ'` on linear Hom complexes. -/
 def linearHomComplexPrecompHomotopy {φ φ' : F₁ ⟶ F₂} (h : Homotopy φ φ')
     (G : CochainComplex C ℤ) :
     Homotopy (linearHomComplexPrecomp R φ G) (linearHomComplexPrecomp R φ' G) :=
@@ -125,9 +131,9 @@ theorem acyclic_linearHomComplex_of_homotopy_id_zero_right {G : CochainComplex C
 end Homotopy
 
 variable (C) in
-/-- The `R`-linear Hom complex as a bifunctor on homotopy categories, contravariant in the source
-and covariant in the target. On the images of complexes `F` and `G` it is the image of
-`CochainComplex.linearHomComplex R F G`. -/
+/-- The {lean}`R`-linear Hom complex as a bifunctor on homotopy categories, contravariant in the
+source and covariant in the target. On the images of complexes $`F` and $`G` it is the image of
+{name}`CochainComplex.linearHomComplex` applied to $`R`, $`F` and $`G`. -/
 -- Expose the object assignment so that the values on images of complexes have computed types.
 @[expose]
 def linearHomComplexHomotopyFunctor :

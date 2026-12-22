@@ -6,39 +6,45 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.LinearYoneda
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms out of a complex of projectives that is exact in low degrees
 
-Let `K` be a chain complex indexed by `ℕ` in a `k`-linear abelian category, whose terms `Kᵢ` with
-`i ≤ n` are projective. If `K` is exact in every degree `i ≤ n`, then the cochain complex
-`Hom(K, Y)` of morphisms into any object `Y` is exact in every degree `i ≤ n`
-(`ChainComplex.exactAt_linearYonedaObj_of_projective`). Exactness in degree `n` of `Hom(K, Y)` uses
-exactness and projectivity of `K` in degrees `≤ n` only, not in degree `n + 1`.
+Let $`K` be a chain complex indexed by $`\mathbb{N}` in a $`k`-linear abelian category, whose terms
+$`K_i` with $`i \le n` are projective. If $`K` is exact in every degree $`i \le n`, then the cochain
+complex $`\operatorname{Hom}(K, Y)` of morphisms into any object $`Y` is exact in every degree
+$`i \le n` ({forward}`ChainComplex.exactAt_linearYonedaObj_of_projective`). Exactness in degree $`n`
+of $`\operatorname{Hom}(K, Y)` uses exactness and projectivity of $`K` in degrees $`\le n` only, not
+in degree $`n + 1`.
 
-The proof constructs a contracting homotopy in degrees `≤ n` one degree at a time. Exactness in
-degree `0` makes `K₁ ⟶ K₀` an epimorphism, and projectivity of `K₀` gives `s₀ : K₀ ⟶ K₁` with
-`s₀ ≫ d = 𝟙`. Given `sᵢ : Kᵢ ⟶ Kᵢ₊₁` with `d ≫ sᵢ ≫ d = d`, the map `𝟙 - d ≫ sᵢ` of `Kᵢ₊₁` is a
-cycle, so by exactness in degree `i + 1` and projectivity of `Kᵢ₊₁` it lifts to
-`sᵢ₊₁ : Kᵢ₊₁ ⟶ Kᵢ₊₂` with `sᵢ₊₁ ≫ d + d ≫ sᵢ = 𝟙`
-(`ChainComplex.exists_comp_d_eq_sub_d_comp_of_projective`), which again satisfies `d ≫ sᵢ₊₁ ≫ d = d`
-(`ChainComplex.exists_d_comp_comp_d_eq_d_of_projective`). A cocycle `f : Kᵢ₊₁ ⟶ Y`, one with
-`d ≫ f = 0`, is then the coboundary `f = d ≫ sᵢ ≫ f`.
+The proof constructs a contracting homotopy in degrees $`\le n` one degree at a time. Exactness in
+degree $`0` makes $`K_1 \longrightarrow K_0` an epimorphism, and projectivity of $`K_0` gives
+$`s_0 : K_0 \longrightarrow K_1` with $`s_0 \gg d = 𝟙`. Given $`s_i : K_i \longrightarrow K_{i+1}`
+with $`d \gg s_i \gg d = d`, the map $`𝟙 - d \gg s_i` of $`K_{i+1}` is a cycle, so by exactness in
+degree $`i + 1` and projectivity of $`K_{i+1}` it lifts to
+$`s_{i+1} : K_{i+1} \longrightarrow K_{i+2}` with $`s_{i+1} \gg d + d \gg s_i = 𝟙`
+({forward}`ChainComplex.exists_comp_d_eq_sub_d_comp_of_projective`), which again satisfies
+$`d \gg s_{i+1} \gg d = d` ({forward}`ChainComplex.exists_d_comp_comp_d_eq_d_of_projective`). A
+cocycle $`f : K_{i+1} \longrightarrow Y`, one with $`d \gg f = 0`, is then the coboundary
+$`f = d \gg s_i \gg f`.
 
-Applied to the relative singular chains of a pair that is homologically `n`-connected, this makes
-its relative singular cohomology vanish up to degree `n`, with values in any coefficient object.
+Applied to the relative singular chains of a pair that is homologically $`n`-connected, this makes
+its relative singular cohomology vanish up to degree $`n`, with values in any coefficient object.
 
 ## Main results
 
-* `ChainComplex.exactAt_linearYonedaObj_of_projective`: `Hom(K, Y)` is exact in degrees `≤ n` when
-  `K` has projective terms and is exact in degrees `≤ n`.
-* `ChainComplex.exists_comp_d_eq_id_of_projective`,
-  `ChainComplex.exists_comp_d_eq_sub_d_comp_of_projective` and
-  `ChainComplex.exists_d_comp_comp_d_eq_d_of_projective`: the partial contracting homotopy.
+* {forward}`ChainComplex.exactAt_linearYonedaObj_of_projective`: $`\operatorname{Hom}(K, Y)` is
+  exact in degrees $`\le n` when $`K` has projective terms and is exact in degrees $`\le n`.
+* {forward}`ChainComplex.exists_comp_d_eq_id_of_projective`,
+  {forward}`ChainComplex.exists_comp_d_eq_sub_d_comp_of_projective` and
+  {forward}`ChainComplex.exists_d_comp_comp_d_eq_d_of_projective`: the partial contracting homotopy.
 
 ## References
 
-* C. Weibel, *An Introduction to Homological Algebra*, Section 2.2 (Comparison Theorem 2.2.6, whose
+* C. Weibel, _An Introduction to Homological Algebra_, Section 2.2 (Comparison Theorem 2.2.6, whose
   inductive construction this follows).
 -/
 
@@ -52,8 +58,9 @@ variable {C : Type*} [Category* C] [Abelian C] (k : Type*) [Ring k] [Linear k C]
   (K : ChainComplex C ℕ) (Y : C)
 
 variable {K} in
-/-- **The first step of a contraction.** If a chain complex `K` is exact in degree `0` and `K₀` is
-projective, then `K₁ ⟶ K₀` has a section `s₀ : K₀ ⟶ K₁`. -/
+/-- *The first step of a contraction.* If a chain complex {lean}`K` is exact in degree $`0` and
+$`K_0` is projective, then $`K_1 \longrightarrow K_0` has a section
+$`s_0 : K_0 \longrightarrow K_1`. -/
 theorem exists_comp_d_eq_id_of_projective [Projective (K.X 0)] (hK : K.ExactAt 0) :
     ∃ s : K.X 0 ⟶ K.X 1, s ≫ K.d 1 0 = 𝟙 _ := by
   rw [HomologicalComplex.exactAt_iff' K 1 0 0 (by simp) (by simp)] at hK
@@ -62,9 +69,9 @@ theorem exists_comp_d_eq_id_of_projective [Projective (K.X 0)] (hK : K.ExactAt 0
   exact K.shape 0 0 (by simp)
 
 variable {K} in
-/-- **The inductive step of a contraction.** If a chain complex `K` is exact in degree `i + 1`,
-`Kᵢ₊₁` is projective and `sᵢ : Kᵢ ⟶ Kᵢ₊₁` satisfies `d ≫ sᵢ ≫ d = d`, then there is
-`sᵢ₊₁ : Kᵢ₊₁ ⟶ Kᵢ₊₂` with `sᵢ₊₁ ≫ d = 𝟙 - d ≫ sᵢ`. -/
+/-- *The inductive step of a contraction.* If a chain complex {lean}`K` is exact in degree $`i + 1`,
+$`K_{i+1}` is projective and $`s_i : K_i \longrightarrow K_{i+1}` satisfies $`d \gg s_i \gg d = d`,
+then there is $`s_{i+1} : K_{i+1} \longrightarrow K_{i+2}` with $`s_{i+1} \gg d = 𝟙 - d \gg s_i`. -/
 theorem exists_comp_d_eq_sub_d_comp_of_projective {i : ℕ} [Projective (K.X (i + 1))]
     (hK : K.ExactAt (i + 1))
     (s : K.X i ⟶ K.X (i + 1)) (hs : K.d (i + 1) i ≫ s ≫ K.d (i + 1) i = K.d (i + 1) i) :
@@ -76,9 +83,9 @@ theorem exists_comp_d_eq_sub_d_comp_of_projective {i : ℕ} [Projective (K.X (i 
     Category.assoc, hs, sub_self]
 
 variable {K} in
-/-- In a chain complex whose terms in degrees `≤ n` are projective and which is exact in degrees
-`≤ n`, every term `Kᵢ` with `i ≤ n` has a map `sᵢ : Kᵢ ⟶ Kᵢ₊₁` with `d ≫ sᵢ ≫ d = d`, where
-`d : Kᵢ₊₁ ⟶ Kᵢ`. -/
+/-- In a chain complex whose terms in degrees $`\le n` are projective and which is exact in degrees
+$`\le n`, every term $`K_i` with $`i \le n` has a map $`s_i : K_i \longrightarrow K_{i+1}` with
+$`d \gg s_i \gg d = d`, where $`d : K_{i+1} \longrightarrow K_i`. -/
 theorem exists_d_comp_comp_d_eq_d_of_projective {n : ℕ} (hP : ∀ i ≤ n, Projective (K.X i))
     (hK : ∀ i ≤ n, K.ExactAt i) :
     ∀ i ≤ n, ∃ s : K.X i ⟶ K.X (i + 1), K.d (i + 1) i ≫ s ≫ K.d (i + 1) i = K.d (i + 1) i
@@ -93,10 +100,10 @@ theorem exists_d_comp_comp_d_eq_d_of_projective {n : ℕ} (hP : ∀ i ≤ n, Pro
     refine ⟨s', ?_⟩
     rw [hs', Preadditive.comp_sub, Category.comp_id, K.d_comp_d_assoc, zero_comp, sub_zero]
 
-/-- **Morphisms out of a complex of projectives exact in low degrees.** If a chain complex `K`
-indexed by `ℕ` has projective terms and is exact in every degree `≤ n`, then the cochain complex
-`Hom(K, Y)` is exact in every degree `≤ n`, for every object `Y`. Only the terms of `K` in degrees
-`≤ n` need to be projective. -/
+/-- *Morphisms out of a complex of projectives exact in low degrees.* If a chain complex {lean}`K`
+indexed by $`\mathbb{N}` has projective terms and is exact in every degree $`\le n`, then the
+cochain complex $`\operatorname{Hom}(K, Y)` is exact in every degree $`\le n`, for every object
+{lean}`Y`. Only the terms of {lean}`K` in degrees $`\le n` need to be projective. -/
 theorem exactAt_linearYonedaObj_of_projective {n : ℕ} (hP : ∀ i ≤ n, Projective (K.X i))
     (hK : ∀ i ≤ n, K.ExactAt i) {i : ℕ} (hi : i ≤ n) : (K.linearYonedaObj k Y).ExactAt i := by
   have := hP 0 (Nat.zero_le n)

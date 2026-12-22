@@ -14,94 +14,108 @@ public import TauCeti.Algebra.Homology.TotalComplex.Additive
 public import TauCeti.Algebra.Homology.TotalComplex.Basic
 public import TauCeti.Order.Extension.Linear
 import TauCeti.Data.Finset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interval diagrams and their flag totals
 
-Let `S` be a partially ordered set. An *interval diagram* `A` on `S` (`TauCeti.IntervalDiagram`)
-assigns an object `A[s, t]` to every interval `s ≤ t` of `S`, and an arrow `A[s, t] ⟶ A[s', t']`
-to every inclusion `s ≤ s' ≤ t' ≤ t` of intervals, functorially. A *flag* of `S` is a chain
-`s₀ < ⋯ < sₚ`; it spans the interval `[s₀, sₚ]`. For an interval diagram of chain complexes the
-*total* (Pardon, Definition A.7.2) is the complex
+Let $`S` be a partially ordered set. An _interval diagram_ $`A` on $`S`
+({forward}`TauCeti.IntervalDiagram`) assigns an object $`A[s, t]` to every interval $`s \le t` of
+$`S`, and an arrow $`A[s, t] \longrightarrow A[s', t']` to every inclusion $`s \le s' \le t' \le t`
+of intervals, functorially. A _flag_ of $`S` is a chain $`s_0 < \cdots < s_p`; it spans the interval
+$`[s_0, s_p]`. For an interval diagram of chain complexes the _total_ (Pardon, Definition A.7.2) is
+the complex
 
-`Tot A = ⨁ₚ ⨁_{s₀ < ⋯ < sₚ} A[s₀, sₚ][p]`
+$`\operatorname{Tot} A = \bigoplus_p \bigoplus_{s_0 < \cdots < s_p} A[s_0, s_p][p]`
 
-whose differential is the alternating sum `∑ₖ (-1)ᵏ` of the arrows of `A` to the flags with `sₖ`
-deleted plus `(-1)ᵖ` times the internal differential, following the sign convention of Mathlib's
-total complexes. Implicit atlases glue local virtual chain complexes with
-this finite homotopy colimit over the subsets of an index set.
+whose differential is the alternating sum $`\sum_k (-1)^k` of the arrows of $`A` to the flags with
+$`s_k` deleted plus $`(-1)^p` times the internal differential, following the sign convention of
+Mathlib's total complexes. Implicit atlases glue local virtual chain complexes with this finite
+homotopy colimit over the subsets of an index set.
 
 The construction here proceeds in two steps.
 
-* The *flag complex* `IntervalDiagram.flagComplex A` is the chain complex whose degree `p` term is
-  the coproduct of the `A[s₀, sₚ]` over the flags with `p + 1` vertices, with the alternating
-  deletion differential (`IntervalDiagram.flagComplexι_d`). It is the ordered Čech complex
-  (`CategoryTheory.Functor.orderedCechComplex`) of the functor on finite sets of vertices which
-  sends a flag to `A[s₀, sₚ]` and every other set to the empty coproduct
-  (`IntervalDiagram.flagFunctor`). Ordered Čech complexes need a linear order on the vertices, and
-  flags are recorded as finite sets of the linear extension `LinearExtension S`, which lists the
-  vertices of every flag in the order of `S` (`IntervalDiagram.IsFlag.le_iff`). The sign `(-1)ᵏ`
-  is the orientation of a simplex by the order of its vertices.
-* For an interval diagram of chain complexes the flag complex is a first-quadrant bicomplex, and
-  the total `IntervalDiagram.total A` is its total complex: flags with `p + 1` vertices sit in
-  column `p`, raising the degree by `p`. The complexes are `ℕ`-graded chain complexes. A cochain
-  complex bounded above, such as the relative chains `C_(d - q)` indexed by `q`, is one after
-  reindexing, and then flag length `p` lowers the cochain degree by `p`, as in Pardon.
+* The _flag complex_
+  {forward (full := TauCeti.IntervalDiagram.flagComplex)}`IntervalDiagram.flagComplex` of $`A` is
+  the chain complex whose degree $`p` term is the coproduct of the $`A[s_0, s_p]` over the flags
+  with $`p + 1` vertices, with the alternating deletion differential
+  ({forward (full := TauCeti.IntervalDiagram.flagComplexι_d)}`IntervalDiagram.flagComplexι_d`). It
+  is the ordered Čech complex ({name}`CategoryTheory.Functor.orderedCechComplex`) of the functor on
+  finite sets of vertices which sends a flag to $`A[s_0, s_p]` and every other set to the empty
+  coproduct ({forward (full := TauCeti.IntervalDiagram.flagFunctor)}`IntervalDiagram.flagFunctor`).
+  Ordered Čech complexes need a linear order on the vertices, and flags are recorded as finite sets
+  of the linear extension {forward_lean}`LinearExtension S`, which lists the vertices of every flag
+  in the order of $`S`
+  ({forward (full := TauCeti.IntervalDiagram.IsFlag.le_iff)}`IntervalDiagram.IsFlag.le_iff`). The
+  sign $`(-1)^k` is the orientation of a simplex by the order of its vertices.
+* For an interval diagram of chain complexes the flag complex is a first-quadrant bicomplex, and the
+  total {forward (full := TauCeti.IntervalDiagram.total)}`IntervalDiagram.total` of $`A` is its
+  total complex: flags with $`p + 1` vertices sit in column $`p`, raising the degree by $`p`. The
+  complexes are $`\mathbb{N}`-graded chain complexes. A cochain complex bounded above, such as the
+  relative chains $`C_{d - q}` indexed by $`q`, is one after reindexing, and then flag length $`p`
+  lowers the cochain degree by $`p`, as in Pardon.
 
 The two results are Pardon's Lemmas A.7.4 and A.7.3.
 
-* **Quasi-isomorphisms of diagrams** (`IntervalDiagram.quasiIso_totalMap`). On a finite poset, a map
-  of interval diagrams which is a quasi-isomorphism on every interval induces a
-  quasi-isomorphism of totals. The map is a quasi-isomorphism on every column of the flag
+* *Quasi-isomorphisms of diagrams*
+  ({forward (full := TauCeti.IntervalDiagram.quasiIso_totalMap)}`IntervalDiagram.quasiIso_totalMap`).
+  On a finite poset, a map of interval diagrams which is a quasi-isomorphism on every interval
+  induces a quasi-isomorphism of totals. The map is a quasi-isomorphism on every column of the flag
   bicomplexes, since homology preserves finite coproducts
-  (`HomologicalComplex.quasiIso_of_isColimit_cofan`), and the comparison of total complexes with
-  quasi-isomorphic rows (`HomologicalComplex₂.quasiIso_total_map_of_rows`) applies to the flipped
-  bicomplexes.
-* **A greatest value computes the total** (`IntervalDiagram.quasiIso_vertexι`). Let `T ⊆ S` be
-  order-connected with a greatest element `m`, and let `A` be acyclic on the intervals not
-  contained in `T`. If every arrow `A[s, t] ⟶ A[s, t']` shrinking an interval in `T` at its upper
-  end is a quasi-isomorphism, then the inclusion `IntervalDiagram.vertexι A m` of `A[m, m]` in the
-  total, as the summand of the one-vertex flag `m`, is a quasi-isomorphism. For `T = S` with a
-  greatest element `⊤` this is Pardon's Lemma A.7.3 (`IntervalDiagram.quasiIso_vertexι_top`); the
-  relative form computes the total of a diagram that is acyclic away from `T`, such as the stalk
-  at a point of a diagram of sheaves supported on the members of an open cover. The cone diagram,
-  `[s, t] ↦ A[s, m]` on the intervals in `T` and zero elsewhere, maps to `A` by the arrows
-  `A[s, m] ⟶ A[s, t]` on the intervals in `T` and by the zero map into an acyclic complex
-  elsewhere. Both are quasi-isomorphisms, so its total is quasi-isomorphic to that of `A` by the
-  first result. In the cone diagram, adjoining `m` to a flag does not change its value, so its
-  flag complex is the ordered Čech complex of a cone with vertex `m`, and `σ ↦ ± (σ ∪ {m})`
-  contracts every row of its flag bicomplex onto `A[m, m]`
-  (`CategoryTheory.Functor.orderedCechHomotopyEquivOfVertex`).
+  ({name}`HomologicalComplex.quasiIso_of_isColimit_cofan`), and the comparison of total complexes
+  with quasi-isomorphic rows ({name}`HomologicalComplex₂.quasiIso_total_map_of_rows`) applies to the
+  flipped bicomplexes.
+* *A greatest value computes the total*
+  ({forward (full := TauCeti.IntervalDiagram.quasiIso_vertexι)}`IntervalDiagram.quasiIso_vertexι`).
+  Let $`T \subseteq S` be order-connected with a greatest element $`m`, and let $`A` be acyclic on
+  the intervals not contained in $`T`. If every arrow $`A[s, t] \longrightarrow A[s, t']` shrinking
+  an interval in $`T` at its upper end is a quasi-isomorphism, then the inclusion
+  {forward_lean (ns := TauCeti)}`IntervalDiagram.vertexι A m` of $`A[m, m]` in the total, as the
+  summand of the one-vertex flag $`m`, is a quasi-isomorphism. For $`T = S` with a greatest
+  element $`\top` this is Pardon's Lemma A.7.3
+  ({forward (full := TauCeti.IntervalDiagram.quasiIso_vertexι_top)}`IntervalDiagram.quasiIso_vertexι_top`);
+  the relative form computes the total of a diagram that is acyclic away from $`T`, such as the
+  stalk at a point of a diagram of sheaves supported on the members of an open cover. The cone
+  diagram, $`[s, t] \mapsto A[s, m]` on the intervals in $`T` and zero elsewhere, maps to $`A` by
+  the arrows $`A[s, m] \longrightarrow A[s, t]` on the intervals in $`T` and by the zero map into an
+  acyclic complex elsewhere. Both are quasi-isomorphisms, so its total is quasi-isomorphic to that
+  of $`A` by the first result. In the cone diagram, adjoining $`m` to a flag does not change its
+  value, so its flag complex is the ordered Čech complex of a cone with vertex $`m`, and
+  $`\sigma \mapsto \pm(\sigma \cup \{m\})` contracts every row of its flag bicomplex onto $`A[m, m]`
+  ({name}`CategoryTheory.Functor.orderedCechHomotopyEquivOfVertex`).
 
 ## Main definitions
 
-* `TauCeti.IntervalDiagram S C`: interval diagrams on `S` with values in `C`.
-* `TauCeti.IntervalDiagram.IsFlag`, `TauCeti.IntervalDiagram.flagInterval`: flags and the
-  intervals they span.
-* `TauCeti.IntervalDiagram.flagComplex`, `TauCeti.IntervalDiagram.flagComplexι`: the flag complex
-  and its summand inclusions, which exhibit each of its terms as a coproduct
-  (`TauCeti.IntervalDiagram.isColimitFlagComplexCofan`); the flag complex as a functor
-  (`TauCeti.IntervalDiagram.flagComplexFunctor`).
-* `TauCeti.IntervalDiagram.total`, `TauCeti.IntervalDiagram.totalMap`: the total and the maps
-  induced on it by maps of interval diagrams, together the functor
-  `TauCeti.IntervalDiagram.totalFunctor`, isomorphic to the total complex of the flipped flag
-  complex (`TauCeti.IntervalDiagram.totalFunctorIsoFlip`).
-* `TauCeti.IntervalDiagram.vertexι`: the inclusion of the value `A[m, m]` in the total.
-* `TauCeti.IntervalDiagram.totalDesc`: the chain map from the total to the point of a cocone over
-  `A`, given by the legs on the one-vertex flags and by zero on the longer flags. Pardon's global
-  trace of an implicit atlas is of this form.
+* {forward}`TauCeti.IntervalDiagram` applied to $`S` and $`C`: interval diagrams on $`S` with values
+  in $`C`.
+* {forward}`TauCeti.IntervalDiagram.IsFlag`, {forward}`TauCeti.IntervalDiagram.flagInterval`: flags
+  and the intervals they span.
+* {forward}`TauCeti.IntervalDiagram.flagComplex`, {forward}`TauCeti.IntervalDiagram.flagComplexι`:
+  the flag complex and its summand inclusions, which exhibit each of its terms as a coproduct
+  ({forward}`TauCeti.IntervalDiagram.isColimitFlagComplexCofan`); the flag complex as a functor
+  ({forward}`TauCeti.IntervalDiagram.flagComplexFunctor`).
+* {forward}`TauCeti.IntervalDiagram.total`, {forward}`TauCeti.IntervalDiagram.totalMap`: the total
+  and the maps induced on it by maps of interval diagrams, together the functor
+  {forward}`TauCeti.IntervalDiagram.totalFunctor`, isomorphic to the total complex of the flipped
+  flag complex ({forward}`TauCeti.IntervalDiagram.totalFunctorIsoFlip`).
+* {forward}`TauCeti.IntervalDiagram.vertexι`: the inclusion of the value $`A[m, m]` in the total.
+* {forward}`TauCeti.IntervalDiagram.totalDesc`: the chain map from the total to the point of a
+  cocone over $`A`, given by the legs on the one-vertex flags and by zero on the longer flags.
+  Pardon's global trace of an implicit atlas is of this form.
 
 ## Main results
 
-* `TauCeti.IntervalDiagram.flagComplexι_d`: the alternating deletion differential.
-* `TauCeti.IntervalDiagram.quasiIso_totalMap`: Pardon, Lemma A.7.4.
-* `TauCeti.IntervalDiagram.quasiIso_vertexι`, `TauCeti.IntervalDiagram.quasiIso_vertexι_top`:
-  Pardon, Lemma A.7.3.
+* {forward}`TauCeti.IntervalDiagram.flagComplexι_d`: the alternating deletion differential.
+* {forward}`TauCeti.IntervalDiagram.quasiIso_totalMap`: Pardon, Lemma A.7.4.
+* {forward}`TauCeti.IntervalDiagram.quasiIso_vertexι`,
+  {forward}`TauCeti.IntervalDiagram.quasiIso_vertexι_top`: Pardon, Lemma A.7.3.
 
 ## References
 
 * J. Pardon, *An algebraic approach to virtual fundamental cycles on moduli spaces of
-  pseudo-holomorphic curves*, Geom. Topol. **20** (2016), 779–1034, Appendix A.7 (interval
+  pseudo-holomorphic curves*, Geom. Topol. *20* (2016), 779–1034, Appendix A.7 (interval
   diagrams, Definitions A.7.1–A.7.2, and Lemmas A.7.3–A.7.4).
 -/
 
@@ -119,10 +133,10 @@ namespace IntervalDiagram
 
 variable {S : Type w} [PartialOrder S]
 
-/-- A *flag* of `S` is a nonempty finite chain `s₀ < ⋯ < sₚ`. Flags are recorded as finite sets of
-the linear extension `LinearExtension S`, whose order agrees with that of `S` on a chain
-(`IntervalDiagram.IsFlag.le_iff`), so that the vertices of a flag are listed in the same order by
-both. -/
+/-- A _flag_ of {lean}`S` is a nonempty finite chain $`s_0 < \cdots < s_p`. Flags are recorded as
+finite sets of the linear extension {lean}`LinearExtension S`, whose order agrees with that of
+{lean}`S` on a chain ({forward}`IntervalDiagram.IsFlag.le_iff`), so that the vertices of a flag are
+listed in the same order by both. -/
 structure IsFlag (s : Finset (LinearExtension S)) : Prop where
   nonempty : s.Nonempty
   total : ∀ a ∈ s, ∀ b ∈ s, ofLinearExtension a ≤ ofLinearExtension b ∨
@@ -132,7 +146,7 @@ namespace IsFlag
 
 variable {s t : Finset (LinearExtension S)}
 
-/-- On a flag the order of the linear extension is the order of `S`. -/
+/-- On a flag the order of the linear extension is the order of {lean}`S`. -/
 lemma le_iff (hs : IsFlag s) {a b : LinearExtension S} (ha : a ∈ s) (hb : b ∈ s) :
     a ≤ b ↔ ofLinearExtension a ≤ ofLinearExtension b := by
   refine ⟨fun hab ↦ ?_, le_of_ofLinearExtension_le⟩
@@ -149,19 +163,19 @@ lemma mono (hs : IsFlag s) (hts : t ⊆ s) (ht : t.Nonempty) : IsFlag t :=
 lemma singleton (a : LinearExtension S) : IsFlag {a} :=
   ⟨singleton_nonempty a, by simp⟩
 
-/-- The least vertex of a flag is below each of its vertices in the order of `S`. -/
+/-- The least vertex of a flag is below each of its vertices in the order of {lean}`S`. -/
 lemma min'_le (hs : IsFlag s) {a : LinearExtension S} (ha : a ∈ s) :
     ofLinearExtension (s.min' hs.nonempty) ≤ ofLinearExtension a :=
   (hs.le_iff (s.min'_mem hs.nonempty) ha).1 (s.min'_le a ha)
 
-/-- The greatest vertex of a flag is above each of its vertices in the order of `S`. -/
+/-- The greatest vertex of a flag is above each of its vertices in the order of {lean}`S`. -/
 lemma le_max' (hs : IsFlag s) {a : LinearExtension S} (ha : a ∈ s) :
     ofLinearExtension a ≤ ofLinearExtension (s.max' hs.nonempty) :=
   (hs.le_iff ha (s.max'_mem hs.nonempty)).1 (s.le_max' a ha)
 
 end IsFlag
 
-/-- The interval `[s₀, sₚ]` spanned by a flag `s₀ < ⋯ < sₚ`. -/
+/-- The interval $`[s_0, s_p]` spanned by a flag $`s_0 < \cdots < s_p`. -/
 def flagInterval {s : Finset (LinearExtension S)} (hs : IsFlag s) : NonemptyInterval S :=
   ⟨(ofLinearExtension (s.min' hs.nonempty), ofLinearExtension (s.max' hs.nonempty)),
     hs.min'_le (s.max'_mem hs.nonempty)⟩
@@ -180,7 +194,8 @@ lemma flagInterval_mono {s t : Finset (LinearExtension S)} (hs : IsFlag s) (ht :
   NonemptyInterval.le_def.2 ⟨hs.min'_le (hts (t.min'_mem ht.nonempty)),
     hs.le_max' (hts (t.max'_mem ht.nonempty))⟩
 
-/-- The interval of the singleton flag `{a}` is the one-point interval `[a, a]`. -/
+/-- The interval of the singleton flag {lean}`({a} : Finset (LinearExtension S))` is the one-point
+interval $`[a, a]`. -/
 @[simp]
 lemma flagInterval_singleton (a : LinearExtension S) :
     flagInterval (IsFlag.singleton a) = NonemptyInterval.pure (ofLinearExtension a) := by
@@ -188,11 +203,11 @@ lemma flagInterval_singleton (a : LinearExtension S) :
 
 end IntervalDiagram
 
-/-- An *interval diagram* on a partially ordered set `S` with values in a category `C` assigns an
-object `A[s, t]` to each interval `s ≤ t` of `S`, and a morphism `A[s, t] ⟶ A[s', t']` to each
-inclusion `s ≤ s' ≤ t' ≤ t` of intervals, functorially (Pardon, Definition A.7.1). Intervals are
-ordered by inclusion (`NonemptyInterval.le_def`), so an interval diagram is a contravariant functor
-on them. -/
+/-- An _interval diagram_ on a partially ordered set {lean}`S` with values in a category {lean}`C`
+assigns an object $`A[s, t]` to each interval $`s \le t` of {lean}`S`, and a morphism
+$`A[s, t] \longrightarrow A[s', t']` to each inclusion $`s \le s' \le t' \le t` of intervals,
+functorially (Pardon, Definition A.7.1). Intervals are ordered by inclusion
+({name}`NonemptyInterval.le_def`), so an interval diagram is a contravariant functor on them. -/
 abbrev IntervalDiagram (S : Type w) [PartialOrder S] (C : Type u) [Category.{v} C] :=
   (NonemptyInterval S)ᵒᵖ ⥤ C
 
@@ -210,11 +225,11 @@ otherwise. -/
 
 variable [HasCoproducts.{w} C] {P : Prop}
 
-/-- The coproduct of the objects `X h` over the proofs `h` of a proposition `P`. -/
+/-- The coproduct of the objects $`X(h)` over the proofs $`h` of a proposition {lean}`P`. -/
 private abbrev propCoprod (X : P → C) : C :=
   ∐ fun h : ULift.{w} (PLift P) ↦ X h.down.down
 
-/-- The inclusion of `X h` in the coproduct over the proofs of `P`. -/
+/-- The inclusion of {lean}`X h` in the coproduct over the proofs of {lean}`P`. -/
 private def propCoprodι (X : P → C) (h : P) : X h ⟶ propCoprod X :=
   Sigma.ι (fun h : ULift.{w} (PLift P) ↦ X h.down.down) ⟨⟨h⟩⟩
 
@@ -222,7 +237,7 @@ private lemma propCoprod_hom_ext {X : P → C} {Y : C} {f g : propCoprod X ⟶ Y
     (h : ∀ h : P, propCoprodι X h ≫ f = propCoprodι X h ≫ g) : f = g :=
   Sigma.hom_ext _ _ fun h' ↦ h h'.down.down
 
-/-- The morphism out of the coproduct over the proofs of `P` given on each `X h`. -/
+/-- The morphism out of the coproduct over the proofs of {lean}`P` given on each $`X(h)`. -/
 private def propCoprodDesc {X : P → C} {Y : C} (f : ∀ h : P, X h ⟶ Y) : propCoprod X ⟶ Y :=
   Sigma.desc fun h ↦ f h.down.down
 
@@ -231,13 +246,13 @@ private lemma propCoprodι_propCoprodDesc {X : P → C} {Y : C} (f : ∀ h : P, 
     propCoprodι X h ≫ propCoprodDesc f = f h :=
   Sigma.ι_comp_desc (fun h : ULift.{w} (PLift P) ↦ f h.down.down) ⟨⟨h⟩⟩
 
-/-- If `P` holds, the inclusion of `X h` in the coproduct over the proofs of `P` is an
-isomorphism. -/
+/-- If {lean}`P` holds, the inclusion of {lean}`X h` in the coproduct over the proofs of {lean}`P`
+is an isomorphism. -/
 private lemma isIso_propCoprodι (X : P → C) (h : P) : IsIso (propCoprodι X h) :=
   ⟨propCoprodDesc (Y := X h) fun _ ↦ 𝟙 _, by simp, propCoprod_hom_ext fun h' ↦ by
     rw [propCoprodι_propCoprodDesc_assoc, Category.id_comp, Category.comp_id]⟩
 
-/-- If `P` fails, the coproduct over the proofs of `P` is a zero object. -/
+/-- If {lean}`P` fails, the coproduct over the proofs of {lean}`P` is a zero object. -/
 private lemma isZero_propCoprod [HasZeroMorphisms C] {X : P → C} (h : ¬ P) :
     IsZero (propCoprod X) :=
   (IsZero.iff_id_eq_zero _).2 (propCoprod_hom_ext fun h' ↦ (h h').elim)
@@ -248,25 +263,25 @@ section Flags
 
 variable [HasCoproducts.{w} C]
 
-/-- The value of an interval diagram on a finite set `s` of vertices: `A[s₀, sₚ]` if `s` is a flag
-`s₀ < ⋯ < sₚ`, and the empty coproduct otherwise. It is a coproduct indexed by the proofs that
-`s` is a flag. -/
+/-- The value of an interval diagram on a finite set {lean}`s` of vertices: $`A[s_0, s_p]` if
+{lean}`s` is a flag $`s_0 < \cdots < s_p`, and the empty coproduct otherwise. It is a coproduct
+indexed by the proofs that {lean}`s` is a flag. -/
 def flagObj (A : IntervalDiagram S C) (s : Finset (LinearExtension S)) : C :=
   propCoprod fun hs : IsFlag s ↦ A.obj (op (flagInterval hs))
 
-/-- The inclusion of `A[s₀, sₚ]` in `IntervalDiagram.flagObj A s` for a flag `s`. -/
+/-- The inclusion of $`A[s_0, s_p]` in {lean}`IntervalDiagram.flagObj A s` for a flag {lean}`s`. -/
 def flagObjι (A : IntervalDiagram S C) {s : Finset (LinearExtension S)} (hs : IsFlag s) :
     A.obj (op (flagInterval hs)) ⟶ A.flagObj s :=
   propCoprodι (fun hs : IsFlag s ↦ A.obj (op (flagInterval hs))) hs
 
-/-- Morphisms out of `IntervalDiagram.flagObj A s` are determined on the summand of a flag. -/
+/-- Morphisms out of {lean}`IntervalDiagram.flagObj A s` are determined on the summand of a flag. -/
 @[ext]
 lemma flagObj_hom_ext (A : IntervalDiagram S C) {s : Finset (LinearExtension S)} {Y : C}
     {f g : A.flagObj s ⟶ Y} (h : ∀ hs : IsFlag s, A.flagObjι hs ≫ f = A.flagObjι hs ≫ g) :
     f = g :=
   propCoprod_hom_ext (X := fun hs : IsFlag s ↦ A.obj (op (flagInterval hs))) h
 
-/-- The morphism out of `IntervalDiagram.flagObj A s` given on the summand of a flag. -/
+/-- The morphism out of {lean}`IntervalDiagram.flagObj A s` given on the summand of a flag. -/
 def flagObjDesc (A : IntervalDiagram S C) {s : Finset (LinearExtension S)} {Y : C}
     (f : ∀ hs : IsFlag s, A.obj (op (flagInterval hs)) ⟶ Y) : A.flagObj s ⟶ Y :=
   propCoprodDesc f
@@ -277,8 +292,9 @@ lemma flagObjι_flagObjDesc (A : IntervalDiagram S C) {s : Finset (LinearExtensi
     A.flagObjι hs ≫ A.flagObjDesc f = f hs :=
   propCoprodι_propCoprodDesc f hs
 
-/-- On a flag `s` the summand inclusion `A[s₀, sₚ] ⟶ IntervalDiagram.flagObj A s` is an
-isomorphism, as the coproduct is indexed by the proofs that `s` is a flag. -/
+/-- On a flag {lean}`s` the summand inclusion $`A[s_0, s_p]` into
+{lean}`IntervalDiagram.flagObj A s` is an isomorphism, as the coproduct is indexed by the proofs
+that {lean}`s` is a flag. -/
 instance isIso_flagObjι (A : IntervalDiagram S C) {s : Finset (LinearExtension S)}
     (hs : IsFlag s) : IsIso (A.flagObjι hs) :=
   isIso_propCoprodι (fun hs : IsFlag s ↦ A.obj (op (flagInterval hs))) hs
@@ -291,8 +307,8 @@ lemma flagObjDesc_zero (A : IntervalDiagram S C) {s : Finset (LinearExtension S)
   ext
   simp
 
-/-- The restriction `A[s₀, sₚ] ⟶ A[t₀, t_q]` from a flag `s` to a subset `t ⊆ s`, which is zero when
-`t` is empty. -/
+/-- The restriction $`A[s_0, s_p] \longrightarrow A[t_0, t_q]` from a flag {lean}`s` to a subset
+$`t \subseteq s`, which is zero when {lean}`t` is empty. -/
 def flagRestrict (A : IntervalDiagram S C) {s t : Finset (LinearExtension S)} (hs : IsFlag s)
     (hts : t ⊆ s) : A.obj (op (flagInterval hs)) ⟶ A.flagObj t :=
   if ht : t.Nonempty then
@@ -306,9 +322,9 @@ lemma flagRestrict_of_isFlag (A : IntervalDiagram S C) {s t : Finset (LinearExte
       A.map (homOfLE (flagInterval_mono hs ht hts)).op ≫ A.flagObjι ht := by
   simp [flagRestrict, ht.nonempty]
 
-/-- The functor `s ↦ IntervalDiagram.flagObj A s` on finite sets of vertices, whose ordered Čech
-complex is the flag complex of `A`. An inclusion `t ⊆ s` of flags goes to the arrow of `A` for the
-inclusion of their intervals. -/
+/-- The functor {lean}`fun s => IntervalDiagram.flagObj A s` on finite sets of vertices, whose
+ordered Čech complex is the flag complex of {lean}`A`. An inclusion $`t \subseteq s` of flags goes
+to the arrow of {lean}`A` for the inclusion of their intervals. -/
 abbrev flagFunctor (A : IntervalDiagram S C) : (Finset (LinearExtension S))ᵒᵖ ⥤ C where
   obj s := A.flagObj s.unop
   map f := A.flagObjDesc fun hs ↦ A.flagRestrict hs (leOfHom f.unop)
@@ -342,16 +358,16 @@ section Complex
 
 variable [Preadditive C] [HasCoproducts.{w} C]
 
-/-- The *flag complex* of an interval diagram `A`: in degree `p` it is the coproduct of the
-`A[s₀, sₚ]` over the flags `s₀ < ⋯ < sₚ` of `S`, and its differential sends the summand of a flag
-to the alternating sum `∑ₖ (-1)ᵏ` of the arrows of `A` to the flags with `sₖ` deleted
-(`IntervalDiagram.flagComplexι_d`). It is the ordered Čech complex of
-`IntervalDiagram.flagFunctor A`. -/
+/-- The _flag complex_ of an interval diagram {lean}`A`: in degree $`p` it is the coproduct of the
+$`A[s_0, s_p]` over the flags $`s_0 < \cdots < s_p` of {lean}`S`, and its differential sends the
+summand of a flag to the alternating sum $`\sum_k (-1)^k` of the arrows of {lean}`A` to the flags
+with $`s_k` deleted ({forward}`IntervalDiagram.flagComplexι_d`). It is the ordered Čech complex of
+{lean}`IntervalDiagram.flagFunctor A`. -/
 abbrev flagComplex (A : IntervalDiagram S C) : ChainComplex C ℕ :=
   A.flagFunctor.orderedCechComplex
 
-/-- The inclusion of the summand `A[s₀, sₚ]` of a flag `s` with `p + 1` vertices in the degree `p`
-term of the flag complex. -/
+/-- The inclusion of the summand $`A[s_0, s_p]` of a flag {lean}`s` with $`p + 1` vertices in the
+degree {lean}`p` term of the flag complex. -/
 def flagComplexι (A : IntervalDiagram S C) {p : ℕ} {s : Finset (LinearExtension S)}
     (hs : IsFlag s) (hp : #s = p + 1) : A.obj (op (flagInterval hs)) ⟶ A.flagComplex.X p :=
   A.flagObjι hs ≫ A.flagFunctor.orderedCechComplexι ⟨s, hp⟩
@@ -366,9 +382,9 @@ lemma flagComplex_hom_ext (A : IntervalDiagram S C) {p : ℕ} {Y : C}
   refine Functor.orderedCechComplex_hom_ext _ fun ⟨s, hp⟩ ↦ A.flagObj_hom_ext fun hs ↦ ?_
   simpa only [flagComplexι, Category.assoc] using h s hs hp
 
-/-- The flag complex differential on the summand of a flag `s = {s₀ < ⋯ < sₚ₊₁}` is the
-alternating sum of the arrows of `A` to the flags `s ∖ {sₖ}`, with sign `(-1)ᵏ`, where `k` is the
-number of vertices of `s` below the deleted one. -/
+/-- The flag complex differential on the summand of a flag $`s = \{s_0 < \cdots < s_{p+1}\}` is the
+alternating sum of the arrows of {lean}`A` to the flags $`s \setminus \{s_k\}`, with sign $`(-1)^k`,
+where $`k` is the number of vertices of {lean}`s` below the deleted one. -/
 @[reassoc]
 lemma flagComplexι_d (A : IntervalDiagram S C) {p : ℕ} {s : Finset (LinearExtension S)}
     (hs : IsFlag s) (hp : #s = p + 1 + 1) :
@@ -389,8 +405,8 @@ section Desc
 
 variable [Preadditive C] [HasCoproducts.{w} C]
 
-/-- The morphism out of the degree `p` term of the flag complex given on the summand of every
-flag with `p + 1` vertices. -/
+/-- The morphism out of the degree {lean}`p` term of the flag complex given on the summand of every
+flag with $`p + 1` vertices. -/
 def flagComplexDesc (A : IntervalDiagram S C) {p : ℕ} {Y : C}
     (f : ∀ (s : Finset (LinearExtension S)) (hs : IsFlag s), #s = p + 1 →
       (A.obj (op (flagInterval hs)) ⟶ Y)) : A.flagComplex.X p ⟶ Y :=
@@ -405,8 +421,9 @@ lemma flagComplexι_flagComplexDesc (A : IntervalDiagram S C) {p : ℕ} {Y : C}
   simp only [flagComplexι, flagComplexDesc, Category.assoc, Functor.ι_orderedCechComplexDesc]
   exact A.flagObjι_flagObjDesc _ hs
 
-/-- The summand inclusions `IntervalDiagram.flagComplexι` exhibit the degree `p` term of the flag
-complex as the coproduct of the `A[s₀, sₚ]` over the flags `s₀ < ⋯ < sₚ` with `p + 1` vertices. -/
+/-- The summand inclusions {name}`IntervalDiagram.flagComplexι` exhibit the degree {lean}`p` term of
+the flag complex as the coproduct of the $`A[s_0, s_p]` over the flags $`s_0 < \cdots < s_p` with
+$`p + 1` vertices. -/
 def isColimitFlagComplexCofan (A : IntervalDiagram S C) (p : ℕ) :
     IsColimit (Cofan.mk (A.flagComplex.X p)
       fun s : {s : Finset (LinearExtension S) // IsFlag s ∧ #s = p + 1} ↦
@@ -459,7 +476,7 @@ section ComplexMap
 variable [Preadditive C] [HasCoproducts.{w} C] {A B E : IntervalDiagram S C}
 
 /-- The chain map of flag complexes induced by a map of interval diagrams, acting summand by
-summand (`IntervalDiagram.flagComplexι_flagComplexMap_f`). -/
+summand ({forward}`IntervalDiagram.flagComplexι_flagComplexMap_f`). -/
 def flagComplexMap (α : A ⟶ B) : A.flagComplex ⟶ B.flagComplex :=
   NatTrans.orderedCechComplexMap (flagFunctorMap α)
 
@@ -488,9 +505,9 @@ lemma flagComplexMap_zero : flagComplexMap (0 : A ⟶ B) = 0 := by
   simp
 
 variable (S C) in
-/-- **The flag complex, as a functor**: an interval diagram goes to its flag complex
-(`IntervalDiagram.flagComplex`), and a map of interval diagrams to the induced chain map
-(`IntervalDiagram.flagComplexMap`). -/
+/-- *The flag complex, as a functor*: an interval diagram goes to its flag complex
+({name}`IntervalDiagram.flagComplex`), and a map of interval diagrams to the induced chain map
+({name}`IntervalDiagram.flagComplexMap`). -/
 -- The body is exposed so that its values and maps are definitionally the flag complexes and the
 -- maps of flag complexes (`flagComplexFunctor_obj`, `flagComplexFunctor_map`).
 @[expose, simps]
@@ -505,11 +522,12 @@ section Total
 variable {D : Type u} [Category.{v} D] [Preadditive D] [HasFiniteCoproducts D]
   [HasCoproducts.{w} D] {A B E : IntervalDiagram S (ChainComplex D ℕ)}
 
-/-- The *total* of an interval diagram `A` of chain complexes (Pardon, Definition A.7.2): in degree
-`n` it is the direct sum of the degree `q` terms of `A[s₀, sₚ]` over the flags `s₀ < ⋯ < sₚ` of
-`S` and the degrees with `p + q = n`. It is the total complex of the flag complex, a first-quadrant
-bicomplex whose column `p` collects the flags with `p + 1` vertices, so on column `p` the
-differential is the alternating deletion sum plus `(-1)ᵖ` times the internal differential. -/
+/-- The _total_ of an interval diagram {lean}`A` of chain complexes (Pardon, Definition A.7.2): in
+degree $`n` it is the direct sum of the degree $`q` terms of $`A[s_0, s_p]` over the flags
+$`s_0 < \cdots < s_p` of {lean}`S` and the degrees with $`p + q = n`. It is the total complex of the
+flag complex, a first-quadrant bicomplex whose column $`p` collects the flags with $`p + 1`
+vertices, so on column $`p` the differential is the alternating deletion sum plus $`(-1)^p` times
+the internal differential. -/
 abbrev total (A : IntervalDiagram S (ChainComplex D ℕ)) : ChainComplex D ℕ :=
   HomologicalComplex₂.total A.flagComplex (ComplexShape.down ℕ)
 
@@ -517,8 +535,8 @@ abbrev total (A : IntervalDiagram S (ChainComplex D ℕ)) : ChainComplex D ℕ :
 def totalMap (α : A ⟶ B) : A.total ⟶ B.total :=
   HomologicalComplex₂.total.map (flagComplexMap α) (ComplexShape.down ℕ)
 
-/-- The chain map of totals induced by `α` acts on the summand of each flag and degree by the
-component of `α`. -/
+/-- The chain map of totals induced by {lean}`α` acts on the summand of each flag and degree by the
+component of {lean}`α`. -/
 @[reassoc (attr := simp)]
 lemma ιTotal_totalMap (α : A ⟶ B) (p q n : ℕ)
     (h : ComplexShape.π (ComplexShape.down ℕ) (ComplexShape.down ℕ) (ComplexShape.down ℕ) (p, q) =
@@ -542,10 +560,10 @@ lemma totalMap_zero : totalMap (0 : A ⟶ B) = 0 := by
   rw [totalMap, flagComplexMap_zero, HomologicalComplex₂.total.map_zero]
 
 variable (S D) in
-/-- **The total of interval diagrams of chain complexes, as a functor**: an interval diagram goes
-to its total (`IntervalDiagram.total`), and a map of interval diagrams to the induced chain map of
-totals (`IntervalDiagram.totalMap`). Applied to a diagram of presheaves of chain complexes, after
-`CategoryTheory.Functor.flip`, it forms the totals pointwise. -/
+/-- *The total of interval diagrams of chain complexes, as a functor*: an interval diagram goes to
+its total ({name}`IntervalDiagram.total`), and a map of interval diagrams to the induced chain map
+of totals ({name}`IntervalDiagram.totalMap`). Applied to a diagram of presheaves of chain complexes,
+after {name}`CategoryTheory.Functor.flip`, it forms the totals pointwise. -/
 -- The body is exposed so that its values and maps are definitionally the totals and the maps of
 -- totals (`totalFunctor_obj`, `totalFunctor_map`).
 @[expose, simps]
@@ -561,10 +579,10 @@ lemma isZero_total (h : ∀ I, IsZero (A.obj I)) : IsZero A.total :=
   (totalFunctor S D).map_isZero (Functor.isZero A h)
 
 variable (S D) in
-/-- **The flag total is the total complex of the flipped flag complex.** The flag total of an
-interval diagram is naturally isomorphic, through the signed isomorphism
-`HomologicalComplex₂.totalFlipIso`, to the total complex of the flip of its flag complex, whose
-rows are the columns of the flag complex. -/
+/-- *The flag total is the total complex of the flipped flag complex.* The flag total of an interval
+diagram is naturally isomorphic, through the signed isomorphism
+{name}`HomologicalComplex₂.totalFlipIso`, to the total complex of the flip of its flag complex,
+whose rows are the columns of the flag complex. -/
 def totalFunctorIsoFlip :
     totalFunctor S D ≅ flagComplexFunctor S (ChainComplex D ℕ) ⋙
       HomologicalComplex₂.flipFunctor D (ComplexShape.down ℕ) (ComplexShape.down ℕ) ⋙
@@ -595,20 +613,20 @@ section Vertex
 variable {D : Type u} [Category.{v} D] [Preadditive D] [HasFiniteCoproducts D]
   [HasCoproducts.{w} D]
 
-/-- The interval of the one-vertex flag `m` is the one-point interval `[m, m]`. -/
+/-- The interval of the one-vertex flag {lean}`m` is the one-point interval $`[m, m]`. -/
 lemma flagInterval_singleton_toLinearExtension (m : S) :
     flagInterval (IsFlag.singleton (toLinearExtension m)) = NonemptyInterval.pure m := by
   simp
 
-/-- The inclusion of `A[m, m]` as the summand of the one-vertex flag `m` in the column `0` of the
-flag complex. -/
+/-- The inclusion of $`A[m, m]` as the summand of the one-vertex flag {lean}`m` in the column $`0`
+of the flag complex. -/
 private def vertexFlagι (A : IntervalDiagram S (ChainComplex D ℕ)) (m : S) :
     A.obj (op (NonemptyInterval.pure m)) ⟶ A.flagComplex.X 0 :=
   A.map (homOfLE (flagInterval_singleton_toLinearExtension m).le).op ≫
     A.flagComplexι (IsFlag.singleton (toLinearExtension m)) (card_singleton _)
 
-/-- The inclusion of `A[m, m]` in the total of an interval diagram, as the summand of the
-one-vertex flag `m`. -/
+/-- The inclusion of $`A[m, m]` in the total of an interval diagram, as the summand of the
+one-vertex flag {lean}`m`. -/
 def vertexι (A : IntervalDiagram S (ChainComplex D ℕ)) (m : S) :
     A.obj (op (NonemptyInterval.pure m)) ⟶ A.total where
   f q := (vertexFlagι A m).f q ≫
@@ -647,16 +665,17 @@ section Cone
 
 /-! ### The cone on a greatest vertex
 
-Let `T ⊆ S` be order-connected with a greatest element `m`. The *cone diagram* of an interval
-diagram `A` sends an interval `[s, t]` inside `T` to `A[s, m]`, and every other interval to the
-empty coproduct. It maps to `A` by the arrows `A[s, m] ⟶ A[s, t]` on the intervals in `T`, and by
-zero elsewhere. Adjoining `m` to a flag does not change its value in the cone diagram, so its flag
-complex is the ordered Čech complex of a cone with vertex `m`, which is chain homotopy equivalent to
-its value on the one-vertex flag `m` (`CategoryTheory.Functor.orderedCechHomotopyEquivOfVertex`). -/
+Let $`T \subseteq S` be order-connected with a greatest element $`m`. The _cone diagram_ of an
+interval diagram $`A` sends an interval $`[s, t]` inside $`T` to $`A[s, m]`, and every other
+interval to the empty coproduct. It maps to $`A` by the arrows $`A[s, m] \longrightarrow A[s, t]` on
+the intervals in $`T`, and by zero elsewhere. Adjoining $`m` to a flag does not change its value in
+the cone diagram, so its flag complex is the ordered Čech complex of a cone with vertex $`m`, which
+is chain homotopy equivalent to its value on the one-vertex flag $`m`
+({name}`CategoryTheory.Functor.orderedCechHomotopyEquivOfVertex`). -/
 
 variable [HasCoproducts.{w} C] (A : IntervalDiagram S C) {T : Set S} {m : S}
 
-/-- An interval lies in `T` if both of its ends do. -/
+/-- An interval lies in {lean}`T` if both of its ends do. -/
 private def IsIn (T : Set S) (I : NonemptyInterval S) : Prop :=
   I.fst ∈ T ∧ I.snd ∈ T
 
@@ -673,7 +692,7 @@ private lemma IsIn.mem_of_mem (hT : T.OrdConnected) {σ : Finset (LinearExtensio
     ofLinearExtension a ∈ T :=
   hT.out h.1 h.2 ⟨hσ.min'_le ha, hσ.le_max' ha⟩
 
-/-- The interval `[s, m]` with the same lower end as an interval `[s, t]` in `T`. -/
+/-- The interval $`[s, m]` with the same lower end as an interval $`[s, t]` in {lean}`T`. -/
 private def coneInterval (hm : IsGreatest T m) {I : NonemptyInterval S} (hI : IsIn T I) :
     NonemptyInterval S :=
   ⟨(I.fst, m), hm.2 hI.1⟩
@@ -686,18 +705,21 @@ private lemma coneInterval_mono (hm : IsGreatest T m) {I J : NonemptyInterval S}
     (hI : IsIn T I) (hJ : IsIn T J) : coneInterval hm hI ≤ coneInterval hm hJ :=
   NonemptyInterval.le_def.2 ⟨(NonemptyInterval.le_def.1 h).1, le_rfl⟩
 
-/-- The value of the cone diagram on an interval `I = [s, t]`: `A[s, m]` if `I` lies in `T`, and
-the empty coproduct otherwise. It is a coproduct indexed by the proofs that `I` lies in `T`. -/
+/-- The value of the cone diagram on an interval $`I = [s, t]`: $`A[s, m]` if {lean}`I` lies in
+{lean}`T`, and the empty coproduct otherwise. It is a coproduct indexed by the proofs that {lean}`I`
+lies in {lean}`T`. -/
 private abbrev coneObj (hm : IsGreatest T m) (I : NonemptyInterval S) : C :=
   propCoprod fun hI : IsIn T I ↦ A.obj (op (coneInterval hm hI))
 
-/-- The inclusion of `A[s, m]` in the value of the cone diagram on an interval `[s, t]` in `T`. -/
+/-- The inclusion of $`A[s, m]` in the value of the cone diagram on an interval $`[s, t]` in
+{lean}`T`. -/
 private abbrev coneObjι (hm : IsGreatest T m) {I : NonemptyInterval S} (hI : IsIn T I) :
     A.obj (op (coneInterval hm hI)) ⟶ coneObj A hm I :=
   propCoprodι (fun hI : IsIn T I ↦ A.obj (op (coneInterval hm hI))) hI
 
-/-- The *cone diagram* `[s, t] ↦ A[s, m]` on the intervals in `T`, which is the empty coproduct on
-the other intervals. Its arrows between intervals in `T` are those of `A`. -/
+/-- The _cone diagram_ $`[s, t] \mapsto A[s, m]` on the intervals in {lean}`T`, which is the empty
+coproduct on the other intervals. Its arrows between intervals in {lean}`T` are those of {lean}`A`.
+-/
 private def cone (hT : T.OrdConnected) (hm : IsGreatest T m) : IntervalDiagram S C where
   obj I := coneObj A hm I.unop
   map {I J} f := propCoprodDesc fun hI ↦
@@ -709,13 +731,13 @@ private def cone (hT : T.OrdConnected) (hm : IsGreatest T m) : IntervalDiagram S
       ← A.map_comp_assoc, ← op_comp, homOfLE_comp]
 
 /-- The values of the cone diagram, stated so that proofs rewrite with it instead of unfolding
-`cone`. -/
+{name}`cone`. -/
 private lemma cone_obj (hT : T.OrdConnected) (hm : IsGreatest T m) (I : (NonemptyInterval S)ᵒᵖ) :
     (cone A hT hm).obj I = coneObj A hm I.unop :=
   rfl
 
 /-- The arrows of the cone diagram, stated so that proofs rewrite with it instead of unfolding
-`cone`. -/
+{name}`cone`. -/
 private lemma cone_map (hT : T.OrdConnected) (hm : IsGreatest T m)
     {I J : (NonemptyInterval S)ᵒᵖ} (f : I ⟶ J) :
     (cone A hT hm).map f = propCoprodDesc fun hI ↦
@@ -731,8 +753,8 @@ private lemma coneObjι_cone_map (hT : T.OrdConnected) (hm : IsGreatest T m)
   rw [cone_map]
   exact propCoprodι_propCoprodDesc _ _
 
-/-- The map `A[s, m] ⟶ A[s, t]` from the cone diagram to `A`, which is zero on the intervals not
-in `T`. -/
+/-- The map $`A[s, m] \longrightarrow A[s, t]` from the cone diagram to {lean}`A`, which is zero on
+the intervals not in {lean}`T`. -/
 private def coneπ (hT : T.OrdConnected) (hm : IsGreatest T m) : cone A hT hm ⟶ A where
   app I := propCoprodDesc fun hI ↦ A.map (homOfLE (le_coneInterval hm hI)).op
   naturality I J f := by
@@ -748,7 +770,7 @@ private lemma coneObjι_coneπ_app (hT : T.OrdConnected) (hm : IsGreatest T m)
     coneObjι A hm hI ≫ (coneπ A hT hm).app (op I) = A.map (homOfLE (le_coneInterval hm hI)).op := by
   simp [coneπ]
 
-/-- A flag with all its vertices below `m` stays a flag when `m` is adjoined. -/
+/-- A flag with all its vertices below {lean}`m` stays a flag when {lean}`m` is adjoined. -/
 private lemma IsFlag.insert_of_le {σ : Finset (LinearExtension S)} (hσ : IsFlag σ)
     (h : ∀ a ∈ σ, ofLinearExtension a ≤ m) : IsFlag (insert (toLinearExtension m) σ) where
   nonempty := insert_nonempty _ _
@@ -760,14 +782,15 @@ private lemma IsFlag.insert_of_le {σ : Finset (LinearExtension S)} (hσ : IsFla
     · exact Or.inl (by simpa [hb] using h a ha)
     · exact hσ.total a ha b hb
 
-/-- The cone diagram vanishes on a set of vertices none of whose flag intervals lies in `T`. -/
+/-- The cone diagram vanishes on a set of vertices none of whose flag intervals lies in {lean}`T`.
+-/
 private lemma isZero_cone_flagObj [HasZeroMorphisms C] (hT : T.OrdConnected)
     (hm : IsGreatest T m) {τ : Finset (LinearExtension S)}
     (hτ : ∀ hτ : IsFlag τ, ¬ IsIn T (flagInterval hτ)) : IsZero ((cone A hT hm).flagObj τ) :=
   (IsZero.iff_id_eq_zero _).2 (flagObj_hom_ext _ fun h ↦
     IsZero.eq_of_src (by rw [cone_obj]; exact isZero_propCoprod (hτ h)) _ _)
 
-/-- Adjoining `m` to a flag `σ` in `T` does not lower its least vertex. -/
+/-- Adjoining {lean}`m` to a flag {lean}`σ` in {lean}`T` does not lower its least vertex. -/
 private lemma flagInterval_insert_fst (hm : IsGreatest T m) {σ : Finset (LinearExtension S)}
     {hσ : IsFlag σ} (hI : IsIn T (flagInterval hσ))
     (hins : IsFlag (insert (toLinearExtension m) σ)) :
@@ -779,7 +802,7 @@ private lemma flagInterval_insert_fst (hm : IsGreatest T m) {σ : Finset (Linear
     simpa using hm.2 hI.1
   · exact hσ.min'_le h
 
-/-- Adjoining `m` to a flag `σ` in `T` gives a flag in `T`. -/
+/-- Adjoining {lean}`m` to a flag {lean}`σ` in {lean}`T` gives a flag in {lean}`T`. -/
 private lemma IsIn.flagInterval_insert (hT : T.OrdConnected) (hm : IsGreatest T m)
     {σ : Finset (LinearExtension S)} {hσ : IsFlag σ} (hI : IsIn T (flagInterval hσ))
     (hins : IsFlag (insert (toLinearExtension m) σ)) : IsIn T (flagInterval hins) := by
@@ -791,9 +814,9 @@ private lemma IsIn.flagInterval_insert (hT : T.OrdConnected) (hm : IsGreatest T 
 
 variable [HasZeroMorphisms C]
 
-/-- Restricting the cone diagram from `σ ∪ {m}` to a nonempty set `σ` of vertices is an
-isomorphism. If `σ` is a flag in `T`, both have the value `A[σ₀, m]`; otherwise neither is a flag in
-`T`, and both values vanish. -/
+/-- Restricting the cone diagram from {lean}`σ ∪ {m}` to a nonempty set {lean}`σ` of vertices is an
+isomorphism. If {lean}`σ` is a flag in {lean}`T`, both have the value $`A[\sigma_0, m]`; otherwise
+neither is a flag in {lean}`T`, and both values vanish. -/
 private lemma isIso_cone_flagFunctor_map (hT : T.OrdConnected) (hm : IsGreatest T m)
     (σ : Finset (LinearExtension S)) (hσ : σ.Nonempty) :
     IsIso ((cone A hT hm).flagFunctor.map
@@ -830,23 +853,23 @@ section CoconeDesc
 variable {D : Type u} [Category.{v} D] [Preadditive D] [HasCoproducts.{w} D]
   {A : IntervalDiagram S (ChainComplex D ℕ)}
 
-/-- For a cocone `c` over an interval diagram `A` of chain complexes, the chain map from column `0`
-of the flag complex, the coproduct of the values `A[s, s]` of the one-vertex flags, to the cocone
-point, given on each summand by the leg of `c`. -/
+/-- For a cocone {lean}`c` over an interval diagram {lean}`A` of chain complexes, the chain map from
+column $`0` of the flag complex, the coproduct of the values $`A[s, s]` of the one-vertex flags, to
+the cocone point, given on each summand by the leg of {lean}`c`. -/
 def flagComplexDescCocone (c : Cocone A) : A.flagComplex.X 0 ⟶ c.pt :=
   A.flagComplexDesc fun _ hs _ ↦ c.ι.app (op (flagInterval hs))
 
-/-- On the summand `A[s, s]` of a one-vertex flag `s`, the map of column `0` given by the legs of a
-cocone is the leg at `[s, s]`. -/
+/-- On the summand $`A[s, s]` of a one-vertex flag {lean}`s`, the map of column $`0` given by the
+legs of a cocone is the leg at $`[s, s]`. -/
 @[reassoc (attr := simp)]
 lemma flagComplexι_flagComplexDescCocone (c : Cocone A)
     {s : Finset (LinearExtension S)} (hs : IsFlag s) (hp : #s = 0 + 1) :
     A.flagComplexι hs hp ≫ flagComplexDescCocone c = c.ι.app (op (flagInterval hs)) :=
   A.flagComplexι_flagComplexDesc _ hs hp
 
-/-- The legs of a cocone kill the boundaries of the two-vertex flags: on the summand `A[s₀, s₁]`
-the differential is the difference of the arrows to `A[s₁, s₁]` and `A[s₀, s₀]`, which the legs
-send to the same map. -/
+/-- The legs of a cocone kill the boundaries of the two-vertex flags: on the summand $`A[s_0, s_1]`
+the differential is the difference of the arrows to $`A[s_1, s_1]` and $`A[s_0, s_0]`, which the
+legs send to the same map. -/
 @[reassoc (attr := simp)]
 lemma flagComplex_d_flagComplexDescCocone (c : Cocone A) :
     A.flagComplex.d 1 0 ≫ flagComplexDescCocone c = 0 := by
@@ -858,25 +881,26 @@ lemma flagComplex_d_flagComplexDescCocone (c : Cocone A) :
 
 variable [HasFiniteCoproducts D]
 
-/-- **The map from the total to the point of a cocone.** A cocone `c` over an interval diagram `A`
-of chain complexes induces a chain map `Tot A ⟶ c.pt`, the augmentation of the total complex
-(`HomologicalComplex₂.totalAugmentation`) by the map of column `0` given by the legs of `c`. On the
-summand `A[s, s]` of a one-vertex flag `s` it is the leg of `c` at `[s, s]`
-(`IntervalDiagram.flagComplexι_f_ιTotal_totalDesc_f`), and it vanishes on the summands of the flags
-with at least two vertices (`IntervalDiagram.ιTotal_totalDesc_f_succ`). -/
+/-- *The map from the total to the point of a cocone.* A cocone {lean}`c` over an interval diagram
+{lean}`A` of chain complexes induces a chain map $`\operatorname{Tot} A` to {lean}`c.pt`, the
+augmentation of the total complex ({name}`HomologicalComplex₂.totalAugmentation`) by the map of
+column $`0` given by the legs of {lean}`c`. On the summand $`A[s, s]` of a one-vertex flag $`s` it
+is the leg of {lean}`c` at $`[s, s]` ({forward}`IntervalDiagram.flagComplexι_f_ιTotal_totalDesc_f`),
+and it vanishes on the summands of the flags with at least two vertices
+({forward}`IntervalDiagram.ιTotal_totalDesc_f_succ`). -/
 def totalDesc (c : Cocone A) : A.total ⟶ c.pt :=
   HomologicalComplex₂.totalAugmentation A.flagComplex (flagComplexDescCocone c)
     (flagComplex_d_flagComplexDescCocone c)
 
 /-- The map from the total to the point of a cocone is the augmentation of the total complex by the
-map of column `0` given by the legs of the cocone. -/
+map of column $`0` given by the legs of the cocone. -/
 lemma totalDesc_def (c : Cocone A) :
     totalDesc c = HomologicalComplex₂.totalAugmentation A.flagComplex (flagComplexDescCocone c)
       (flagComplex_d_flagComplexDescCocone c) :=
   (rfl)
 
-/-- Composing the map from the total to the point of a cocone with a chain map `f` out of the point
-gives the map induced by the extended cocone. -/
+/-- Composing the map from the total to the point of a cocone with a chain map {lean}`f` out of the
+point gives the map induced by the extended cocone. -/
 @[reassoc]
 lemma totalDesc_comp (c : Cocone A) {X : ChainComplex D ℕ} (f : c.pt ⟶ X) :
     totalDesc c ≫ f = totalDesc (c.extend f) := by
@@ -884,9 +908,9 @@ lemma totalDesc_comp (c : Cocone A) {X : ChainComplex D ℕ} (f : c.pt ⟶ X) :
   congr 1
   exact A.flagComplex_hom_ext fun s hs hp ↦ by simp
 
-/-- The map from the total to the point of a cocone `c` over `B`, precomposed with the map of totals
-induced by `α : A ⟶ B`, is the map induced by the cocone over `A` obtained by precomposing `c` with
-`α`. -/
+/-- The map from the total to the point of a cocone {lean}`c` over {lean}`B`, precomposed with the
+map of totals induced by $`\alpha : A \longrightarrow B`, is the map induced by the cocone over
+{lean}`A` obtained by precomposing {lean}`c` with {lean}`α`. -/
 @[reassoc]
 lemma totalMap_totalDesc {B : IntervalDiagram S (ChainComplex D ℕ)} (α : A ⟶ B) (c : Cocone B) :
     totalMap α ≫ totalDesc c = totalDesc ((Cocone.precompose α).obj c) := by
@@ -894,8 +918,8 @@ lemma totalMap_totalDesc {B : IntervalDiagram S (ChainComplex D ℕ)} (α : A �
   congr 1
   exact A.flagComplex_hom_ext fun s hs hp ↦ by simp
 
-/-- On the summand `A[s, s]` of a one-vertex flag `s`, the map from the total to the point of a
-cocone is the leg of the cocone. -/
+/-- On the summand $`A[s, s]` of a one-vertex flag {lean}`s`, the map from the total to the point of
+a cocone is the leg of the cocone. -/
 @[reassoc (attr := simp)]
 lemma flagComplexι_f_ιTotal_totalDesc_f (c : Cocone A) {s : Finset (LinearExtension S)}
     (hs : IsFlag s) (hp : #s = 0 + 1) (q : ℕ) :
@@ -906,7 +930,7 @@ lemma flagComplexι_f_ιTotal_totalDesc_f (c : Cocone A) {s : Finset (LinearExte
   rw [totalDesc_def, HomologicalComplex₂.ιTotal_totalAugmentation_f_zero,
     ← HomologicalComplex.comp_f, flagComplexι_flagComplexDescCocone]
 
-/-- The map from the total to the point of a cocone vanishes on the columns `p + 1` of the flag
+/-- The map from the total to the point of a cocone vanishes on the columns $`p + 1` of the flag
 complex, the summands of the flags with at least two vertices. -/
 @[reassoc (attr := simp)]
 lemma ιTotal_totalDesc_f_succ (c : Cocone A) (p q n : ℕ)
@@ -916,7 +940,7 @@ lemma ιTotal_totalDesc_f_succ (c : Cocone A) (p q n : ℕ)
         (totalDesc c).f n = 0 :=
   HomologicalComplex₂.ιTotal_totalAugmentation_f_succ _ _ _ p q n h
 
-/-- The map from the total to the point of a cocone restricts on the value `A[m, m]` of a
+/-- The map from the total to the point of a cocone restricts on the value $`A[m, m]` of a
 one-point interval to the leg of the cocone. -/
 @[reassoc (attr := simp)]
 lemma vertexι_totalDesc (c : Cocone A) (m : S) :
@@ -949,8 +973,8 @@ lemma quasiIso_flagComplexMap_f (α : A ⟶ B) [∀ I, QuasiIso (α.app I)] (p :
     (fun s : {s : Finset (LinearExtension S) // #s = p + 1} ↦ (flagFunctorMap α).app (op s.val)) _
     fun s ↦ NatTrans.ι_orderedCechComplexMap_f (flagFunctorMap α) s
 
-/-- **A map of interval diagrams which is a quasi-isomorphism on every interval induces a
-quasi-isomorphism of totals** (Pardon, Lemma A.7.4). On a finite poset, a map of interval diagrams
+/-- *A map of interval diagrams which is a quasi-isomorphism on every interval induces a
+quasi-isomorphism of totals* (Pardon, Lemma A.7.4). On a finite poset, a map of interval diagrams
 of chain complexes in an abelian category which is a quasi-isomorphism on every interval induces a
 quasi-isomorphism of their totals. -/
 theorem quasiIso_totalMap (α : A ⟶ B) [∀ I, QuasiIso (α.app I)] : QuasiIso (totalMap α) := by
@@ -973,9 +997,9 @@ section Vertex
 variable {T : Set S} {m : S}
 
 omit [Finite S] in
-/-- The map from the cone diagram to `A` is a quasi-isomorphism on every interval: on an interval
-`[s, t]` in `T` it is the arrow `A[s, m] ⟶ A[s, t]`, and on the other intervals its source vanishes
-and its target is acyclic. -/
+/-- The map from the cone diagram to {lean}`A` is a quasi-isomorphism on every interval: on an
+interval $`[s, t]` in {lean}`T` it is the arrow $`A[s, m] \longrightarrow A[s, t]`, and on the other
+intervals its source vanishes and its target is acyclic. -/
 private lemma quasiIso_coneπ_app (A : IntervalDiagram S (ChainComplex D ℕ))
     (hT : T.OrdConnected) (hm : IsGreatest T m)
     (hA₀ : ∀ I : NonemptyInterval S, ¬ (I.fst ∈ T ∧ I.snd ∈ T) → (A.obj (op I)).Acyclic)
@@ -993,8 +1017,8 @@ private lemma quasiIso_coneπ_app (A : IntervalDiagram S (ChainComplex D ℕ))
     exact ⟨fun i ↦ (quasiIsoAt_iff_exactAt _ i (h₀ i)).2 (hA₀ I.unop hI i)⟩
 
 omit [Finite S] in
-/-- The inclusion of `A[m, m]` in the total of the cone diagram is a quasi-isomorphism: the flag
-complex of the cone diagram is the ordered Čech complex of a cone with vertex `m`. -/
+/-- The inclusion of $`A[m, m]` in the total of the cone diagram is a quasi-isomorphism: the flag
+complex of the cone diagram is the ordered Čech complex of a cone with vertex {lean}`m`. -/
 private lemma quasiIso_cone_vertexι (A : IntervalDiagram S (ChainComplex D ℕ))
     (hT : T.OrdConnected) (hm : IsGreatest T m) : QuasiIso ((cone A hT hm).vertexι m) := by
   let e := (cone A hT hm).flagFunctor.orderedCechHomotopyEquivOfVertex (toLinearExtension m)
@@ -1021,12 +1045,13 @@ private lemma quasiIso_cone_vertexι (A : IntervalDiagram S (ChainComplex D ℕ)
       (HomologicalComplex₂.d_comp_f_zero_singleObjXSelf_hom _ e.hom)), hid]
   infer_instance
 
-/-- **The value at a greatest vertex computes the total** (Pardon, Lemma A.7.3, relative to an
-order-connected subset). Let `S` be a finite poset, `T ⊆ S` an order-connected subset with a
-greatest element `m`, and `A` an interval diagram of chain complexes on `S` which is acyclic on
-the intervals `[s, t]` not contained in `T` and whose arrows `A[s, t] ⟶ A[s, t']` shrinking an
-interval in `T` at its upper end are quasi-isomorphisms. Then the inclusion of `A[m, m]` in the
-total of `A`, as the summand of the one-vertex flag `m`, is a quasi-isomorphism. -/
+/-- *The value at a greatest vertex computes the total* (Pardon, Lemma A.7.3, relative to an
+order-connected subset). Let {lean}`S` be a finite poset, $`T \subseteq S` an order-connected subset
+with a greatest element {lean}`m`, and {lean}`A` an interval diagram of chain complexes on {lean}`S`
+which is acyclic on the intervals $`[s, t]` not contained in {lean}`T` and whose arrows
+$`A[s, t] \longrightarrow A[s, t']` shrinking an interval in {lean}`T` at its upper end are
+quasi-isomorphisms. Then the inclusion of $`A[m, m]` in the total of {lean}`A`, as the summand of
+the one-vertex flag {lean}`m`, is a quasi-isomorphism. -/
 theorem quasiIso_vertexι (A : IntervalDiagram S (ChainComplex D ℕ)) (hT : T.OrdConnected)
     (hm : IsGreatest T m)
     (hA₀ : ∀ I : NonemptyInterval S, ¬ (I.fst ∈ T ∧ I.snd ∈ T) → (A.obj (op I)).Acyclic)
@@ -1040,10 +1065,11 @@ theorem quasiIso_vertexι (A : IntervalDiagram S (ChainComplex D ℕ)) (hT : T.O
     ← vertexι_totalMap]
   infer_instance
 
-/-- **The top value of an interval diagram computes its total** (Pardon, Lemma A.7.3). Let `S` be a
-finite poset with a greatest element `⊤`, and let `A` be an interval diagram of chain complexes on
-`S` whose arrows `A[s, t] ⟶ A[s, t']` shrinking an interval at its upper end are
-quasi-isomorphisms. Then the inclusion of `A[⊤, ⊤]` in the total of `A` is a quasi-isomorphism. -/
+/-- *The top value of an interval diagram computes its total* (Pardon, Lemma A.7.3). Let {lean}`S`
+be a finite poset with a greatest element $`\top`, and let {lean}`A` be an interval diagram of chain
+complexes on {lean}`S` whose arrows $`A[s, t] \longrightarrow A[s, t']` shrinking an interval at its
+upper end are quasi-isomorphisms. Then the inclusion of $`A[\top, \top]` in the total of {lean}`A`
+is a quasi-isomorphism. -/
 theorem quasiIso_vertexι_top [OrderTop S] (A : IntervalDiagram S (ChainComplex D ℕ))
     (hA : ∀ ⦃I J : NonemptyInterval S⦄ (h : I ≤ J), I.fst = J.fst →
       QuasiIso (A.map (homOfLE h).op)) : QuasiIso (A.vertexι ⊤) :=

@@ -9,51 +9,61 @@ public import TauCeti.Algebra.Lie.CartanInvolution.RestrictedRoot.Regular
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import TauCeti.Analysis.Calculus.LocalExtr.Exponential
 import TauCeti.Analysis.InnerProductSpace.Operator.BilinearAutomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Conjugacy of maximal abelian subspaces of `𝔭`
+# Conjugacy of maximal abelian subspaces of $`\mathfrak{p}`
 
-Let `θ` be a Cartan involution of a real Lie algebra `𝔤₀`, with `-1`-eigenspace `𝔭` and fixed
-subalgebra `𝔨`, and let `𝔞` be a maximal abelian subspace of `𝔭`. Every element `Y` of `𝔭` is
-carried into `𝔞` by an automorphism of `𝔤₀` commuting with `θ`, so `𝔭` is the union of the images
-of `𝔞` under such automorphisms. Consequently any two maximal abelian subspaces of `𝔭` are carried
-onto each other by an automorphism commuting with `θ`, and they have the same dimension: for a
-fixed Cartan involution, `finrank ℝ 𝔞` does not depend on the choice of `𝔞`. This is the
-independence of the real rank from `𝔞`; its independence from `θ` is the separate conjugacy of
-Cartan involutions.
+Let $`\theta` be a Cartan involution of a real Lie algebra $`\mathfrak{g}_0`, with $`-1`-eigenspace
+$`\mathfrak{p}` and fixed subalgebra $`\mathfrak{k}`, and let $`\mathfrak{a}` be a maximal abelian
+subspace of $`\mathfrak{p}`. Every element $`Y` of $`\mathfrak{p}` is carried into $`\mathfrak{a}`
+by an automorphism of $`\mathfrak{g}_0` commuting with $`\theta`, so $`\mathfrak{p}` is the union of
+the images of $`\mathfrak{a}` under such automorphisms. Consequently any two maximal abelian
+subspaces of $`\mathfrak{p}` are carried onto each other by an automorphism commuting with
+$`\theta`, and they have the same dimension: for a fixed Cartan involution,
+$`\operatorname{finrank}(\mathbb{R}, \mathfrak{a})` does not depend on the choice of
+$`\mathfrak{a}`. This is the independence of the real rank from $`\mathfrak{a}`; its independence
+from $`\theta` is the separate conjugacy of Cartan involutions.
 
-The proof is the nearest-point argument on a compact orbit. Make `𝔤₀` an inner product space with
-the twisted Killing form `B_θ(x, y) = -B(x, θ y)`. Among the `B_θ`-unitary operators, those
-preserving the bracket and commuting with `θ` form a compact set `S`
-(`ContinuousLinearMap.isCompact_setOf_mem_unitary_map_apply_apply_commute`), and `S` is stable
-under left multiplication by `exp (ad X)` for `X ∈ 𝔨`, because `ad X` is a `B_θ`-skew derivation
-commuting with `θ` (`ContinuousLinearMap.exp_mul_mem_setOf_mem_unitary_map_apply_apply_commute`).
-For `H ∈ 𝔭`, a maximizer `u ∈ S` of `B_θ(H, u Y)` is critical along these one-parameter groups
-(`IsMaxOn.hasFDerivAt_apply_mul_eq_zero`): `B([X, u Y], H) = 0` for every `X ∈ 𝔨`. So `u Y`
-commutes with `H` (`LieEquiv.IsCartanInvolution.lie_eq_zero_of_forall_killingForm_lie_eq_zero`:
-taking `X = [u Y, H] ∈ 𝔨` gives `B(X, X) = 0`, and the Killing form is negative definite on `𝔨`).
-For `H` regular in `𝔞`, whose centralizer in `𝔭` is `𝔞`, this puts `u Y` in `𝔞`.
+The proof is the nearest-point argument on a compact orbit. Make $`\mathfrak{g}_0` an inner product
+space with the twisted Killing form $`B_{\theta}(x, y) = -B(x, \theta y)`. Among the
+$`B_{\theta}`-unitary operators, those preserving the bracket and commuting with $`\theta` form a
+compact set $`S` ({name}`ContinuousLinearMap.isCompact_setOf_mem_unitary_map_apply_apply_commute`),
+and $`S` is stable under left multiplication by $`\exp(\operatorname{ad}(X))` for
+$`X \in \mathfrak{k}`, because $`\operatorname{ad}(X)` is a $`B_{\theta}`-skew derivation commuting
+with $`\theta` ({name}`ContinuousLinearMap.exp_mul_mem_setOf_mem_unitary_map_apply_apply_commute`).
+For $`H \in \mathfrak{p}`, a maximizer $`u \in S` of $`B_{\theta}(H, u Y)` is critical along these
+one-parameter groups ({name}`IsMaxOn.hasFDerivAt_apply_mul_eq_zero`): $`B([X, u Y], H) = 0` for
+every $`X \in \mathfrak{k}`. So $`u Y` commutes with $`H`
+({name}`LieEquiv.IsCartanInvolution.lie_eq_zero_of_forall_killingForm_lie_eq_zero`: taking
+$`X = [u Y, H] \in \mathfrak{k}` gives $`B(X, X) = 0`, and the Killing form is negative definite on
+$`\mathfrak{k}`). For $`H` regular in $`\mathfrak{a}`, whose centralizer in $`\mathfrak{p}` is
+$`\mathfrak{a}`, this puts $`u Y` in $`\mathfrak{a}`.
 
-The automorphisms obtained this way commute with `θ`; this file does not show that they lie in
-the identity component `K_θ` of that group inside the inner automorphism group `Int(𝔤₀)`.
+The automorphisms obtained this way commute with $`\theta`; this file does not show that they lie in
+the identity component $`K_{\theta}` of that group inside the inner automorphism group
+$`\operatorname{Int}(\mathfrak{g}_0)`.
 
 ## Main results
 
-* `LieEquiv.IsCartanInvolution.exists_lieEquiv_lie_eq_zero`: for `Y, H ∈ 𝔭`, some automorphism
-  `k` commuting with `θ` makes `k Y` commute with `H`.
-* `LieEquiv.IsMaximalAbelianInP.exists_lieEquiv_apply_mem`: every element of `𝔭` is carried into
-  a maximal abelian subspace `𝔞` by an automorphism commuting with `θ`.
-* `LieEquiv.IsMaximalAbelianInP.exists_lieEquiv_map_eq`: two maximal abelian subspaces of `𝔭`
-  are carried onto each other by an automorphism commuting with `θ`.
-* `LieEquiv.IsMaximalAbelianInP.finrank_eq`: two maximal abelian subspaces of `𝔭` have the same
-  dimension.
+* {forward}`LieEquiv.IsCartanInvolution.exists_lieEquiv_lie_eq_zero`: for $`Y, H \in \mathfrak{p}`,
+  some automorphism $`k` commuting with $`\theta` makes $`k Y` commute with $`H`.
+* {forward}`LieEquiv.IsMaximalAbelianInP.exists_lieEquiv_apply_mem`: every element of
+  $`\mathfrak{p}` is carried into a maximal abelian subspace $`\mathfrak{a}` by an automorphism
+  commuting with $`\theta`.
+* {forward}`LieEquiv.IsMaximalAbelianInP.exists_lieEquiv_map_eq`: two maximal abelian subspaces of
+  $`\mathfrak{p}` are carried onto each other by an automorphism commuting with $`\theta`.
+* {forward}`LieEquiv.IsMaximalAbelianInP.finrank_eq`: two maximal abelian subspaces of
+  $`\mathfrak{p}` have the same dimension.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Chapter VI, Theorem 6.51, whose proof
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, 2nd ed., Chapter VI, Theorem 6.51, whose proof
   is the argument followed here.
-* S. Helgason, *Differential Geometry, Lie Groups, and Symmetric Spaces*, Chapter V, §6.
-* J.-H. Eschenburg, *Lecture Notes on Symmetric Spaces*, §9, Theorem 9 and the Lemma after it.
+* S. Helgason, _Differential Geometry, Lie Groups, and Symmetric Spaces_, Chapter V, §6.
+* J.-H. Eschenburg, _Lecture Notes on Symmetric Spaces_, §9, Theorem 9 and the Lemma after it.
 -/
 
 public section
@@ -64,9 +74,9 @@ namespace LieEquiv.IsCartanInvolution
 
 variable {L : Type*} [LieRing L] [LieAlgebra ℝ L] {θ : L ≃ₗ⁅ℝ⁆ L}
 
-/-- **Moving an element of `𝔭` to commute with another.** For a Cartan involution `θ` and
-elements `Y` and `H` of `𝔭`, some automorphism `k` of the Lie algebra commuting with `θ` makes
-`k Y` commute with `H`. -/
+/-- *Moving an element of $`\mathfrak{p}` to commute with another.* For a Cartan involution
+{lean}`θ` and elements {lean}`Y` and {lean}`H` of $`\mathfrak{p}`, some automorphism $`k` of the Lie
+algebra commuting with {lean}`θ` makes $`k Y` commute with {lean}`H`. -/
 theorem exists_lieEquiv_lie_eq_zero (hθ : θ.IsCartanInvolution) {Y H : L} (hY : Y ∈ θ.cartanP)
     (hH : H ∈ θ.cartanP) : ∃ k : L ≃ₗ⁅ℝ⁆ L, k.conj θ = θ ∧ ⁅k Y, H⁆ = 0 := by
   -- The proof runs in the inner product space structure `B_θ` on `L`, which exists only inside
@@ -149,9 +159,10 @@ namespace LieEquiv.IsMaximalAbelianInP
 
 variable {L : Type*} [LieRing L] [LieAlgebra ℝ L] {θ : L ≃ₗ⁅ℝ⁆ L} {𝔞 𝔞' : Submodule ℝ L}
 
-/-- **`𝔭` is the union of the conjugates of `𝔞`.** For a Cartan involution `θ` and a maximal
-abelian subspace `𝔞` of `𝔭`, every element `Y` of `𝔭` is carried into `𝔞` by an automorphism of
-the Lie algebra commuting with `θ`. -/
+/-- *$`\mathfrak{p}` is the union of the conjugates of {lean}`𝔞`.* For a Cartan involution {lean}`θ`
+and a maximal abelian subspace {lean}`𝔞` of $`\mathfrak{p}`, every element {lean}`Y` of
+$`\mathfrak{p}` is carried into {lean}`𝔞` by an automorphism of the Lie algebra commuting with
+{lean}`θ`. -/
 theorem exists_lieEquiv_apply_mem (h𝔞 : θ.IsMaximalAbelianInP 𝔞) (hθ : θ.IsCartanInvolution)
     {Y : L} (hY : Y ∈ θ.cartanP) : ∃ k : L ≃ₗ⁅ℝ⁆ L, k.conj θ = θ ∧ k Y ∈ 𝔞 := by
   -- Move `Y` to commute with a regular `H ∈ 𝔞`, whose centralizer in `𝔭` is `𝔞`.
@@ -162,9 +173,9 @@ theorem exists_lieEquiv_apply_mem (h𝔞 : θ.IsMaximalAbelianInP 𝔞) (hθ : �
   · rw [← hk, cartanP_conj]
     exact Submodule.mem_map_of_mem hY
 
-/-- **Conjugacy of maximal abelian subspaces of `𝔭`.** For a Cartan involution `θ`, any two
-maximal abelian subspaces `𝔞` and `𝔞'` of `𝔭` are carried onto each other by an automorphism of
-the Lie algebra commuting with `θ`. -/
+/-- *Conjugacy of maximal abelian subspaces of $`\mathfrak{p}`.* For a Cartan involution {lean}`θ`,
+any two maximal abelian subspaces {lean}`𝔞` and {lean}`𝔞'` of $`\mathfrak{p}` are carried onto each
+other by an automorphism of the Lie algebra commuting with {lean}`θ`. -/
 theorem exists_lieEquiv_map_eq (h𝔞 : θ.IsMaximalAbelianInP 𝔞) (hθ : θ.IsCartanInvolution)
     (h𝔞' : θ.IsMaximalAbelianInP 𝔞') : ∃ k : L ≃ₗ⁅ℝ⁆ L, k.conj θ = θ ∧
       𝔞.map (k.toLinearEquiv : L →ₗ[ℝ] L) = 𝔞' := by
@@ -173,8 +184,8 @@ theorem exists_lieEquiv_map_eq (h𝔞 : θ.IsMaximalAbelianInP 𝔞) (hθ : θ.I
   obtain ⟨k, hk, hkH⟩ := h𝔞'.exists_lieEquiv_apply_mem hθ (h𝔞.le_cartanP hH𝔞)
   exact ⟨k, hk, h𝔞.map_eq_of_apply_mem hH.le k (by rwa [hk]) hkH⟩
 
-/-- **Maximal abelian subspaces of `𝔭` have the same dimension.** For a Cartan involution `θ`,
-any two maximal abelian subspaces of `𝔭` have the same dimension. -/
+/-- *Maximal abelian subspaces of $`\mathfrak{p}` have the same dimension.* For a Cartan involution
+{lean}`θ`, any two maximal abelian subspaces of $`\mathfrak{p}` have the same dimension. -/
 theorem finrank_eq (h𝔞 : θ.IsMaximalAbelianInP 𝔞) (hθ : θ.IsCartanInvolution)
     (h𝔞' : θ.IsMaximalAbelianInP 𝔞') : Module.finrank ℝ 𝔞 = Module.finrank ℝ 𝔞' := by
   obtain ⟨k, -, hk⟩ := h𝔞.exists_lieEquiv_map_eq hθ h𝔞'

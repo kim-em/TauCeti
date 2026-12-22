@@ -6,31 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.HomotopyCategory.Bounded.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classes of explicit bounded complexes in the bounded homotopy category
 
-For a bounded cochain complex `K`, `TauCeti.HomotopyCategory.Bounded.mk K hK` is its class in
-`Kᵇ(C)` (`TauCeti/Algebra/Homology/HomotopyCategory/Bounded/Basic.lean`), whose underlying object of
-the homotopy category is the class of `K` itself. This file adds
-`TauCeti.HomotopyCategory.Bounded.mkMap`, the class of a map of bounded complexes. With these,
-statements about explicit complexes and chain maps are made in `Kᵇ(C)` without the comparison
-isomorphisms of `TauCeti.HomotopyCategory.Bounded.quotient`. An object placed in degree `n` is
-naturally isomorphic to the class of the complex concentrated in degree `n`, and the class of
-`A` in degree `a` is the shift by `n` of the class of `A` in degree `n + a`.
+For a bounded cochain complex $`K`, {name}`TauCeti.HomotopyCategory.Bounded.mk` applied to $`K` and
+$`hK` is its class in $`K^b(C)` ({module}`TauCeti.Algebra.Homology.HomotopyCategory.Bounded.Basic`),
+whose underlying object of the homotopy category is the class of $`K` itself. This file adds
+{forward}`TauCeti.HomotopyCategory.Bounded.mkMap`, the class of a map of bounded complexes. With
+these, statements about explicit complexes and chain maps are made in $`K^b(C)` without the
+comparison isomorphisms of {name}`TauCeti.HomotopyCategory.Bounded.quotient`. An object placed in
+degree $`n` is naturally isomorphic to the class of the complex concentrated in degree $`n`, and the
+class of $`A` in degree $`a` is the shift by $`n` of the class of $`A` in degree $`n + a`.
 
 ## Main definitions
 
-* `TauCeti.HomotopyCategory.Bounded.mkMap`: the class of a map of bounded complexes.
-* `TauCeti.HomotopyCategory.Bounded.singleFunctorObjIsoMk`: an object placed in degree `n` is the
-  class of the complex concentrated in degree `n`.
-* `TauCeti.HomotopyCategory.Bounded.mkSingleIsoShift`: the class of `A` in degree `a` is the shift
-  by `n` of the class of `A` in degree `n + a`.
+* {forward}`TauCeti.HomotopyCategory.Bounded.mkMap`: the class of a map of bounded complexes.
+* {forward}`TauCeti.HomotopyCategory.Bounded.singleFunctorObjIsoMk`: an object placed in degree $`n`
+  is the class of the complex concentrated in degree $`n`.
+* {forward}`TauCeti.HomotopyCategory.Bounded.mkSingleIsoShift`: the class of $`A` in degree $`a` is
+  the shift by $`n` of the class of $`A` in degree $`n + a`.
 
 ## Main results
 
-* `TauCeti.HomotopyCategory.Bounded.mkMap_id`, `mkMap_comp`, `mkMap_zero`, `mkMap_add`,
-  `mkMap_neg` and `ι_map_mkMap`: `mkMap` is a functorial, additive lift of the quotient map.
+* {forward}`TauCeti.HomotopyCategory.Bounded.mkMap_id`,
+  {forward (full := TauCeti.HomotopyCategory.Bounded.mkMap_comp)}`mkMap_comp`,
+  {forward (full := TauCeti.HomotopyCategory.Bounded.mkMap_zero)}`mkMap_zero`,
+  {forward (full := TauCeti.HomotopyCategory.Bounded.mkMap_add)}`mkMap_add`,
+  {forward (full := TauCeti.HomotopyCategory.Bounded.mkMap_neg)}`mkMap_neg` and
+  {forward (full := TauCeti.HomotopyCategory.Bounded.ι_map_mkMap)}`ι_map_mkMap`:
+  {forward (full := TauCeti.HomotopyCategory.Bounded.mkMap)}`mkMap` is a functorial, additive lift
+  of the quotient map.
 -/
 
 public section
@@ -45,7 +54,7 @@ namespace TauCeti.HomotopyCategory.Bounded
 
 variable [Preadditive C]
 
-/-- The class in `Kᵇ(C)` of a map of bounded cochain complexes. -/
+/-- The class in $`K^b(C)` of a map of bounded cochain complexes. -/
 abbrev mkMap {K L : CochainComplex C ℤ} {hK : CochainComplex.bounded C K}
     {hL : CochainComplex.bounded C L} (φ : K ⟶ L) : mk K hK ⟶ mk L hL :=
   ObjectProperty.homMk ((_root_.HomotopyCategory.quotient C (.up ℤ)).map φ)
@@ -86,8 +95,8 @@ end mkMap
 
 variable [HasZeroObject C]
 
-/-- An object placed in degree `n` of `Kᵇ(C)` is the class of the complex concentrated in
-degree `n`. -/
+/-- An object placed in degree {lean}`n` of $`K^b(C)` is the class of the complex concentrated in
+degree {lean}`n`. -/
 noncomputable def singleFunctorObjIsoMk (n : ℤ) (A : C) :
     (singleFunctor C n).obj A ≅ mk _ (CochainComplex.bounded_single n A) :=
   (fullyFaithfulι C).preimageIso ((singleFunctorCompιIso C n).app A)
@@ -96,7 +105,7 @@ lemma ι_map_singleFunctorObjIsoMk_hom (n : ℤ) (A : C) :
     (ι C).map (singleFunctorObjIsoMk n A).hom = (singleFunctorCompιIso C n).hom.app A :=
   (fullyFaithfulι C).map_preimage _
 
-/-- The comparison `singleFunctorObjIsoMk` is natural. -/
+/-- The comparison {name}`singleFunctorObjIsoMk` is natural. -/
 @[reassoc]
 lemma singleFunctor_map_comp_singleFunctorObjIsoMk_hom (n : ℤ) {A B : C} (a : A ⟶ B) :
     (singleFunctor C n).map a ≫ (singleFunctorObjIsoMk n B).hom =
@@ -107,8 +116,8 @@ lemma singleFunctor_map_comp_singleFunctorObjIsoMk_hom (n : ℤ) {A B : C} (a : 
     ι_map_singleFunctorObjIsoMk_hom]
   exact (singleFunctorCompιIso C n).hom.naturality a
 
-/-- The class of `A` in degree `a` is the shift by `n` of the class of `A` in degree `a'`, for
-`n + a = a'`. -/
+/-- The class of {lean}`A` in degree {lean}`a` is the shift by {lean}`n` of the class of {lean}`A`
+in degree {lean}`a'`, for $`n + a = a'`. -/
 noncomputable def mkSingleIsoShift (n a a' : ℤ) (h : n + a = a') (A : C) :
     mk _ (CochainComplex.bounded_single a A) ≅ (mk _ (CochainComplex.bounded_single a' A))⟦n⟧ :=
   (fullyFaithfulι C).preimageIso
@@ -125,7 +134,7 @@ lemma ι_map_mkSingleIsoShift_hom (n a a' : ℤ) (h : n + a = a') (A : C) :
       ((ι C).commShiftIso n).inv.app (mk _ (CochainComplex.bounded_single a' A)) :=
   (fullyFaithfulι C).map_preimage _
 
-/-- The comparison `mkSingleIsoShift` is natural. -/
+/-- The comparison {name}`mkSingleIsoShift` is natural. -/
 @[reassoc]
 lemma mkMap_single_comp_mkSingleIsoShift_hom (n a a' : ℤ) (h : n + a = a') {A B : C}
     (f : A ⟶ B) :

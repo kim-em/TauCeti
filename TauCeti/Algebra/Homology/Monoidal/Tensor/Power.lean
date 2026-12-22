@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Homology.Monoidal
 public import Mathlib.CategoryTheory.Monoidal.Preadditive
 public import TauCeti.Algebra.Homology.Bifunctor.Homotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor powers of homotopy equivalences
@@ -23,8 +26,8 @@ introduced.
 
 ## Main definitions
 
-* `HomologicalComplex.tensorPower`: the right-associated tensor power of a complex.
-* `HomotopyEquiv.tensorPower`: the tensor power of a homotopy equivalence.
+* {forward}`HomologicalComplex.tensorPower`: the right-associated tensor power of a complex.
+* {forward}`HomotopyEquiv.tensorPower`: the tensor power of a homotopy equivalence.
 -/
 
 public section
@@ -40,7 +43,7 @@ variable {C I : Type*} [Category* C] [Preadditive C] [MonoidalCategory C]
   {c : ComplexShape I} [c.TensorSigns] [DecidableEq I]
   [∀ K L : HomologicalComplex C c, HasTensor K L]
 
-/-- The right-associated `n`-fold tensor power of a homological complex.  The zeroth tensor power
+/-- The right-associated $`n`-fold tensor power of a homological complex.  The zeroth tensor power
 is the tensor unit. -/
 noncomputable def tensorPower (K : HomologicalComplex C c) :
     ℕ → HomologicalComplex C c
@@ -69,7 +72,7 @@ variable {C I : Type*} [Category* C] [Preadditive C] [MonoidalCategory C]
   [∀ K L : HomologicalComplex C c, HasTensor K L]
   {K L : HomologicalComplex C c}
 
-/-- Tensoring a homotopy equivalence with itself `n` times gives a homotopy equivalence of
+/-- Tensoring a homotopy equivalence with itself {lean}`n` times gives a homotopy equivalence of
 tensor powers. -/
 noncomputable def tensorPower (e : HomotopyEquiv K L) :
     (n : ℕ) → HomotopyEquiv (K.tensorPower n) (L.tensorPower n)
@@ -77,19 +80,19 @@ noncomputable def tensorPower (e : HomotopyEquiv K L) :
   | n + 1 => mapBifunctor (MonoidalCategory.curriedTensor C) c e (tensorPower e n)
 
 /-- The forward map on the zeroth tensor power is the identity of the tensor unit, transported
-along `tensorPower_zero`. -/
+along {name}`tensorPower_zero`. -/
 @[simp] theorem tensorPower_hom_zero (e : HomotopyEquiv K L) :
     (e.tensorPower 0).hom = eqToHom (K.tensorPower_zero.trans L.tensorPower_zero.symm) :=
   (rfl)
 
 /-- The inverse map on the zeroth tensor power is the identity of the tensor unit, transported
-along `tensorPower_zero`. -/
+along {name}`tensorPower_zero`. -/
 @[simp] theorem tensorPower_inv_zero (e : HomotopyEquiv K L) :
     (e.tensorPower 0).inv = eqToHom (L.tensorPower_zero.trans K.tensorPower_zero.symm) :=
   (rfl)
 
 /-- The forward map on a successor tensor power is the tensor product of the forward maps,
-transported along `tensorPower_succ`. -/
+transported along {name}`tensorPower_succ`. -/
 @[simp] theorem tensorPower_hom_succ (e : HomotopyEquiv K L) (n : ℕ) :
     (e.tensorPower (n + 1)).hom = eqToHom (K.tensorPower_succ n) ≫
       tensorHom e.hom (e.tensorPower n).hom ≫ eqToHom (L.tensorPower_succ n).symm := by
@@ -100,7 +103,7 @@ transported along `tensorPower_succ`. -/
     exact mapBifunctor_hom e (e.tensorPower n)
 
 /-- The inverse map on a successor tensor power is the tensor product of the inverse maps,
-transported along `tensorPower_succ`. -/
+transported along {name}`tensorPower_succ`. -/
 @[simp] theorem tensorPower_inv_succ (e : HomotopyEquiv K L) (n : ℕ) :
     (e.tensorPower (n + 1)).inv = eqToHom (L.tensorPower_succ n) ≫
       tensorHom e.inv (e.tensorPower n).inv ≫ eqToHom (K.tensorPower_succ n).symm := by

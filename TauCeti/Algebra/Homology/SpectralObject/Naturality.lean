@@ -7,45 +7,58 @@ module
 
 public import TauCeti.Algebra.Homology.SpectralObject.Abutment
 public import TauCeti.Algebra.Homology.SpectralObject.SpectralSequenceMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Naturality of the abutment and of the limit objects of spectral objects indexed by `EInt`
+# Naturality of the abutment and of the limit objects of spectral objects indexed by {name}`EInt`
 
-Let `φ : X ⟶ Y` be a morphism of spectral objects indexed by `EInt`. On the abutments
-`H^n(⊥ ≤ ⊤)` it is the component `(φ.hom n).app` at `⊥ ≤ ⊤`, and on the pieces
-`F_q H^n = opZ^n(⊥ ≤ q, q ≤ ⊤)` of their filtrations it is `opcyclesMapOfHom φ`. These maps are
-compatible with the embeddings of the pieces and with the inclusions `F_q H^n ⟶ F_{q+1} H^n`
-(`abutmentFiltrationι_naturality`, `abutmentFiltrationMap_naturality`), so `φ` induces maps
-`abutmentGradedMap φ q n` on the graded pieces `F_{q+1} H^n / F_q H^n`.
+Let $`\varphi : X \longrightarrow Y` be a morphism of spectral objects indexed by {name}`EInt`. On
+the abutments $`H^n(\bot \le \top)` it is the component $`\varphi_n` at $`\bot \le \top`, and on the
+pieces $`F_q H^n = \operatorname{opZ}^n(\bot \le q, q \le \top)` of their filtrations it is
+$`\operatorname{opcyclesMapOfHom}(\varphi)`. These maps are compatible with the embeddings of the
+pieces and with the inclusions $`F_q H^n \longrightarrow F_{q+1} H^n`
+({forward (full := CategoryTheory.Abelian.SpectralObject.abutmentFiltrationι_naturality)}`abutmentFiltrationι_naturality`,
+{forward (full := CategoryTheory.Abelian.SpectralObject.abutmentFiltrationMap_naturality)}`abutmentFiltrationMap_naturality`),
+so $`\varphi` induces maps $`\operatorname{abutmentGradedMap}(\varphi, q, n)` on the graded pieces
+$`F_{q+1} H^n / F_q H^n`.
 
-The convergence data of the spectral sequence are natural in `φ`, with the morphism of spectral
-sequences `spectralSequencePageXMap coreE₂Cohomological φ` on the pages and `EInftyMap φ q n`, the
-map `EMap φ` on the limit objects `E^n(⊥ ≤ q ≤ q + 1 ≤ ⊤)`:
+The convergence data of the spectral sequence are natural in $`\varphi`, with the morphism of
+spectral sequences
+$`\operatorname{spectralSequencePageXMap}(\operatorname{coreE_2Cohomological}, \varphi)` on the
+pages and $`\operatorname{EInftyMap}(\varphi, q, n)`, the map $`\operatorname{EMap}(\varphi)` on the
+limit objects $`E^n(\bot \le q \le q + 1 \le \top)`:
 
-* the identification of `E^n(⊥ ≤ q ≤ q + 1 ≤ ⊤)` with the graded piece
-  (`EInftyIsoCokernel_hom_naturality`);
-* the identification of a page object with `E^n(⊥ ≤ q ≤ q + 1 ≤ q + r - 1)` when the filtration
-  is bounded below (`spectralSequencePageXIsoEBot_hom_naturality`);
-* the epimorphisms from the pages onto `E^n(⊥ ≤ q ≤ q + 1 ≤ ⊤)` and the maps to the later pages
-  (`spectralSequencePageXToEInfty_naturality`, `spectralSequencePageXToPageX_naturality`).
+* the identification of $`E^n(\bot \le q \le q + 1 \le \top)` with the graded piece
+  ({forward (full := CategoryTheory.Abelian.SpectralObject.EInftyIsoCokernel_hom_naturality)}`EInftyIsoCokernel_hom_naturality`);
+* the identification of a page object with $`E^n(\bot \le q \le q + 1 \le q + r - 1)` when the
+  filtration is bounded below
+  ({forward (full := CategoryTheory.Abelian.SpectralObject.spectralSequencePageXIsoEBot_hom_naturality)}`spectralSequencePageXIsoEBot_hom_naturality`);
+* the epimorphisms from the pages onto $`E^n(\bot \le q \le q + 1 \le \top)` and the maps to the
+  later pages
+  ({forward (full := CategoryTheory.Abelian.SpectralObject.spectralSequencePageXToEInfty_naturality)}`spectralSequencePageXToEInfty_naturality`,
+  {forward (full := CategoryTheory.Abelian.SpectralObject.spectralSequencePageXToPageX_naturality)}`spectralSequencePageXToPageX_naturality`).
 
 ## Main definitions
 
-* `CategoryTheory.Abelian.SpectralObject.EInftyMap φ q n`: the map
-  `X.EInfty q n ⟶ Y.EInfty q n` on the limit objects.
-* `CategoryTheory.Abelian.SpectralObject.abutmentGradedMap φ q n`: the map
-  `F_{q+1} H^n / F_q H^n ⟶ F_{q+1} H^n / F_q H^n` on the graded pieces of the abutments.
+* $`\operatorname{EInftyMap}(\varphi, q, n)`: the map
+  $`\operatorname{EInfty}(X, q, n) \longrightarrow \operatorname{EInfty}(Y, q, n)` on the limit
+  objects.
+* $`\operatorname{abutmentGradedMap}(\varphi, q, n)`: the map
+  $`F_{q+1} H^n / F_q H^n \longrightarrow F_{q+1} H^n / F_q H^n` on the graded pieces of the
+  abutments.
 
 ## Main results
 
-* `CategoryTheory.Abelian.SpectralObject.EInftyIsoCokernel_hom_naturality`: `E∞` is naturally
-  the graded piece of the abutment.
-* `CategoryTheory.Abelian.SpectralObject.spectralSequencePageXToEInfty_naturality`: the maps from
-  the pages onto `E∞` are natural.
-* `spectralSequencePageXToEInfty_comp_EInftyIsoCokernel_hom_naturality`: the maps from the pages
-  onto the graded pieces are natural.
-* `CategoryTheory.Abelian.SpectralObject.spectralSequencePageXToPageX_naturality`: the maps to
-  the later pages are natural.
+* {forward}`CategoryTheory.Abelian.SpectralObject.EInftyIsoCokernel_hom_naturality`: $`E_\infty` is
+  naturally the graded piece of the abutment.
+* {forward}`CategoryTheory.Abelian.SpectralObject.spectralSequencePageXToEInfty_naturality`: the
+  maps from the pages onto $`E_\infty` are natural.
+* {forward (full := CategoryTheory.Abelian.SpectralObject.spectralSequencePageXToEInfty_comp_EInftyIsoCokernel_hom_naturality)}`spectralSequencePageXToEInfty_comp_EInftyIsoCokernel_hom_naturality`:
+  the maps from the pages onto the graded pieces are natural.
+* {forward}`CategoryTheory.Abelian.SpectralObject.spectralSequencePageXToPageX_naturality`: the maps
+  to the later pages are natural.
 -/
 
 public section
@@ -59,8 +72,8 @@ variable {C : Type*} [Category* C] [Abelian C] {X Y Z : SpectralObject C EInt} (
 
 section Abutment
 
-/-- The embeddings `F_q H^n ⟶ H^n(⊥ ≤ ⊤)` of the pieces of the filtrations of the abutments are
-natural. -/
+/-- The embeddings $`F_q H^n \longrightarrow H^n(\bot \le \top)` of the pieces of the filtrations of
+the abutments are natural. -/
 @[reassoc]
 lemma abutmentFiltrationι_naturality (q n : ℤ) :
     opcyclesMapOfHom φ (homOfLE (bot_le : (⊥ : EInt) ≤ q)) (homOfLE (le_top : (q : EInt) ≤ ⊤))
@@ -68,8 +81,8 @@ lemma abutmentFiltrationι_naturality (q n : ℤ) :
       X.abutmentFiltrationι q n ≫ (φ.hom n).app (mk₁ (homOfLE (bot_le : (⊥ : EInt) ≤ ⊤))) := by
   rw [abutmentFiltrationι_eq, abutmentFiltrationι_eq, opcyclesMapOfHom_fromOpcycles]
 
-/-- The inclusions `F_q H^n ⟶ F_{q+1} H^n` of the pieces of the filtrations of the abutments are
-natural. -/
+/-- The inclusions $`F_q H^n \longrightarrow F_{q+1} H^n` of the pieces of the filtrations of the
+abutments are natural. -/
 @[reassoc]
 lemma abutmentFiltrationMap_naturality (q n : ℤ) :
     X.abutmentFiltrationMap q n ≫
@@ -81,13 +94,13 @@ lemma abutmentFiltrationMap_naturality (q n : ℤ) :
     abutmentFiltrationι_naturality, abutmentFiltrationMap_ι_assoc, abutmentFiltrationMap_ι,
     abutmentFiltrationι_naturality]
 
-/-- The map `F_{q+1} H^n / F_q H^n ⟶ F_{q+1} H^n / F_q H^n` on the graded pieces of the
-filtrations of the abutments induced by a morphism of spectral objects. -/
+/-- The map $`F_{q+1} H^n / F_q H^n \longrightarrow F_{q+1} H^n / F_q H^n` on the graded pieces of
+the filtrations of the abutments induced by a morphism of spectral objects. -/
 noncomputable def abutmentGradedMap (q n : ℤ) :
     cokernel (X.abutmentFiltrationMap q n) ⟶ cokernel (Y.abutmentFiltrationMap q n) :=
   cokernel.map _ _ _ _ (abutmentFiltrationMap_naturality φ q n).symm
 
-/-- The map on the graded pieces is induced by the map on the pieces `F_{q+1} H^n`. -/
+/-- The map on the graded pieces is induced by the map on the pieces $`F_{q+1} H^n`. -/
 @[reassoc (attr := simp)]
 lemma π_abutmentGradedMap (q n : ℤ) :
     cokernel.π (X.abutmentFiltrationMap q n) ≫ abutmentGradedMap φ q n =
@@ -107,15 +120,15 @@ lemma abutmentGradedMap_comp (q n : ℤ) :
     abutmentGradedMap (φ ≫ ψ) q n = abutmentGradedMap φ q n ≫ abutmentGradedMap ψ q n :=
   coequalizer.hom_ext (by simp)
 
-/-- The map `X.EInfty q n ⟶ Y.EInfty q n` on the limit objects `E^n(⊥ ≤ q ≤ q + 1 ≤ ⊤)` induced
-by a morphism of spectral objects. -/
+/-- The map {lean}`X.EInfty q n ⟶ Y.EInfty q n` on the limit objects
+$`E^n(\bot \le q \le q + 1 \le \top)` induced by a morphism of spectral objects. -/
 noncomputable abbrev EInftyMap (q n : ℤ) : X.EInfty q n ⟶ Y.EInfty q n :=
   EMap φ (homOfLE (bot_le : (⊥ : EInt) ≤ q)) (homOfLE (coe_le_coe_add_one q))
     (homOfLE (le_top : ((q + 1 : ℤ) : EInt) ≤ ⊤)) (n - 1) n (n + 1) (sub_add_cancel n 1) rfl
 
-/-- **`E∞` is naturally the graded piece of the abutment.** Through `EInftyIsoCokernel`, the map
-induced by `φ` on `E^n(⊥ ≤ q ≤ q + 1 ≤ ⊤)` is the map on the graded pieces
-`F_{q+1} H^n / F_q H^n`. -/
+/-- *$`E_\infty` is naturally the graded piece of the abutment.* Through {name}`EInftyIsoCokernel`,
+the map induced by {lean}`φ` on $`E^n(\bot \le q \le q + 1 \le \top)` is the map on the graded
+pieces $`F_{q+1} H^n / F_q H^n`. -/
 @[reassoc]
 lemma EInftyIsoCokernel_hom_naturality (q n : ℤ) :
     EInftyMap φ q n ≫ (Y.EInftyIsoCokernel q n).hom =
@@ -132,8 +145,8 @@ section Pages
 
 variable (r : ℤ) (hr : 2 ≤ r) (pq : ℤ × ℤ) (n : ℤ) (hn : n = pq.1 + pq.2)
 
-/-- The identification `spectralSequencePageXIsoEBot` of the object at `pq = (p, q)` on page `r`
-with `E^n(⊥ ≤ q ≤ q + 1 ≤ q + r - 1)` is natural. -/
+/-- The identification {name}`spectralSequencePageXIsoEBot` of the object at {lean}`pq` $`= (p, q)`
+on page {lean}`r` with $`E^n(\bot \le q \le q + 1 \le q + r - 1)` is natural. -/
 @[reassoc]
 lemma spectralSequencePageXIsoEBot_hom_naturality
     (hX₀ : IsZero ((X.H (n + 1)).obj
@@ -156,9 +169,10 @@ lemma spectralSequencePageXIsoEBot_hom_naturality
     spectralSequencePageXMap_eq coreE₂Cohomological φ r hr pq _ _ _ _ e₀ e₁ e₂ e₃ (n - 1) n
       (n + 1) hn (sub_add_cancel n 1) rfl, Iso.inv_hom_id_assoc, map_EMap_assoc]
 
-/-- **The maps from the pages onto `E∞` are natural.** When `H^{n+1}(⊥ ≤ q - r + 2)` vanishes for
-`X` and `Y`, the epimorphisms `spectralSequencePageXToEInfty` from the objects at `pq = (p, q)` on
-page `r` onto `E^n(⊥ ≤ q ≤ q + 1 ≤ ⊤)` commute with the maps induced by `φ`. -/
+/-- *The maps from the pages onto $`E_\infty` are natural.* When $`H^{n+1}(\bot \le q - r + 2)`
+vanishes for {lean}`X` and {lean}`Y`, the epimorphisms {name}`spectralSequencePageXToEInfty` from
+the objects at {lean}`pq` $`= (p, q)` on page {lean}`r` onto $`E^n(\bot \le q \le q + 1 \le \top)`
+commute with the maps induced by {lean}`φ`. -/
 @[reassoc]
 lemma spectralSequencePageXToEInfty_naturality
     (hX₀ : IsZero ((X.H (n + 1)).obj
@@ -172,11 +186,11 @@ lemma spectralSequencePageXToEInfty_naturality
     spectralSequencePageXIsoEBot_hom_naturality_assoc φ r hr pq n hn hX₀ hY₀, Category.assoc,
     map_EMap]
 
-/-- **The maps from the pages onto the graded pieces are natural.** When `H^{n+1}(⊥ ≤ q - r + 2)`
-vanishes for `X` and `Y`, the epimorphisms `spectralSequencePageXToEInfty` followed by
-`EInftyIsoCokernel`, from the objects at `pq = (p, q)` on page `r` onto the graded pieces
-`F_{q+1} H^n / F_q H^n`, intertwine `spectralSequencePageXMap coreE₂Cohomological φ` with
-`abutmentGradedMap φ`. -/
+/-- *The maps from the pages onto the graded pieces are natural.* When
+$`H^{n+1}(\bot \le q - r + 2)` vanishes for {lean}`X` and {lean}`Y`, the epimorphisms
+{name}`spectralSequencePageXToEInfty` followed by {name}`EInftyIsoCokernel`, from the objects at
+{lean}`pq` $`= (p, q)` on page {lean}`r` onto the graded pieces $`F_{q+1} H^n / F_q H^n`, intertwine
+{lean}`spectralSequencePageXMap coreE₂Cohomological φ` with {lean}`abutmentGradedMap φ`. -/
 @[reassoc]
 lemma spectralSequencePageXToEInfty_comp_EInftyIsoCokernel_hom_naturality
     (hX₀ : IsZero ((X.H (n + 1)).obj
@@ -190,10 +204,10 @@ lemma spectralSequencePageXToEInfty_comp_EInftyIsoCokernel_hom_naturality
   rw [spectralSequencePageXToEInfty_naturality_assoc φ r hr pq n hn hX₀ hY₀,
     EInftyIsoCokernel_hom_naturality]
 
-/-- **The maps to the later pages are natural.** When `H^{n+1}(⊥ ≤ q - r + 2)` and
-`H^{n+1}(⊥ ≤ q - r' + 2)` vanish for `X` and `Y`, the maps `spectralSequencePageXToPageX` from
-the objects at `pq = (p, q)` on page `r` to those on page `r' ≥ r` commute with the maps induced
-by `φ`. -/
+/-- *The maps to the later pages are natural.* When $`H^{n+1}(\bot \le q - r + 2)` and
+$`H^{n+1}(\bot \le q - r' + 2)` vanish for {lean}`X` and {lean}`Y`, the maps
+{name}`spectralSequencePageXToPageX` from the objects at {lean}`pq` $`= (p, q)` on page {lean}`r` to
+those on page $`r' \ge r` commute with the maps induced by {lean}`φ`. -/
 @[reassoc]
 lemma spectralSequencePageXToPageX_naturality (r' : ℤ) (hrr' : r ≤ r')
     (hX₀ : IsZero ((X.H (n + 1)).obj

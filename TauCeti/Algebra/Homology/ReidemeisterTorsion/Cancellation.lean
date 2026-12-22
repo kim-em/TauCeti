@@ -13,115 +13,124 @@ import TauCeti.Algebra.Ring.Parity
 import TauCeti.LinearAlgebra.Basis.Basic
 import TauCeti.LinearAlgebra.Determinant.Cons
 import TauCeti.RingTheory.Artinian.EquivPi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cancelling a pair of generators of a based two-periodic complex
 
-Let `C` be a two-periodic complex of vector spaces over a field `F` with ordered bases `c`, and
-let `i` and `i' = i + 1` be its two degrees. Suppose that the entry `a` of the matrix of the
-differential `d : Cᵢ → Cᵢ'` at the first basis vectors `z⁺ = c i 0` and `z⁻ = c i' 0` is nonzero.
-Writing this matrix in the block form `[[a, v], [w, N]]`, Gaussian elimination cancels the pair
-`(z⁺, z⁻)`: the reduced complex `D` keeps the remaining basis vectors, and its differential
-`Dᵢ → Dᵢ'` is the Schur complement `N - w a⁻¹ v`. This is how the based Floer and Morse–Novikov
-complexes change when two generators are born or die in a generic one-parameter family, the
-return trajectories between them making up the entry `a`.
+Let $`C` be a two-periodic complex of vector spaces over a field $`F` with ordered bases $`c`, and
+let $`i` and $`i' = i + 1` be its two degrees. Suppose that the entry $`a` of the matrix of the
+differential $`d : C_i \to C_i'` at the first basis vectors $`z^+ = c i 0` and $`z^- = c i' 0` is
+nonzero. Writing this matrix in the block form $`[[a, v], [w, N]]`, Gaussian elimination cancels the
+pair $`(z^+, z^-)`: the reduced complex $`D` keeps the remaining basis vectors, and its differential
+$`D_i \to D_i'` is the Schur complement $`N - w a^{-1} v`. This is how the based Floer and
+Morse–Novikov complexes change when two generators are born or die in a generic one-parameter
+family, the return trajectories between them making up the entry $`a`.
 
-The reduced complex is described here by a chain map `φ : D ⟶ C` with bases `e` of `D`, sending
-`e i l` to `c i l.succ` up to a multiple of `z⁺` and `e i' l` to `c i' l.succ` up to a multiple of
-`d z⁺` (the hypotheses `hφ` and `hφ'` below). Then:
+The reduced complex is described here by a chain map $`\varphi : D \longrightarrow C` with bases
+$`e` of $`D`, sending $`e(i, l)` to $`c(i, l + 1)` up to a multiple of $`z^+` and $`e(i', l)` to
+$`c(i', l + 1)` up to a multiple of $`d z^+` (the hypotheses hφ and hφ' below). Then:
 
-* `C` is acyclic exactly when `D` is (`HomologicalComplex.acyclic_iff_of_cancel`);
-* the matrix of `D.d i i'` in the bases `e` is the Schur complement of `a` in the matrix of
-  `C.d i i'` in the bases `c` (proved in greater generality for any complex shape over a
-  commutative ring in `TauCeti.Algebra.Homology.ModuleCat.Cancellation`, as
-  `HomologicalComplex.toMatrix_d_eq_of_cancel_of_invertible` and
-  `HomologicalComplex.toMatrix_d_eq_of_cancel`);
-* the torsions differ by the factor `a`, inverted when the pair is joined by the odd-to-even
-  differential, and by the sign `(-1) ^ q`, where `q` is the dimension of the image of the other
-  differential `D.d i' i` (`HomologicalComplex.parityTorsion_eq_of_cancel_one_zero` and
-  `HomologicalComplex.parityTorsion_eq_of_cancel_zero_one`). So
-  `τ(C) = (-1) ^ q · a⁻¹ · τ(D)` when `z⁺` is odd, and `τ(C) = (-1) ^ q · a · τ(D)` when `z⁺` is
-  even, both sides vanishing when the complexes are not acyclic.
+* $`C` is acyclic exactly when $`D` is ({forward}`HomologicalComplex.acyclic_iff_of_cancel`);
+* the matrix of $`d_D : D_i \to D_{i'}` in the bases $`e` is the Schur complement of $`a` in the
+  matrix of $`d_C : C_i \to C_{i'}` in the bases $`c` (proved in greater generality for any complex
+  shape over a commutative ring in
+  {module -checked}`TauCeti.Algebra.Homology.ModuleCat.Cancellation`, as
+  {name (scope := "TauCeti.Algebra.Homology.ModuleCat.Cancellation")}`HomologicalComplex.toMatrix_d_eq_of_cancel_of_invertible`
+  and
+  {name (scope := "TauCeti.Algebra.Homology.ModuleCat.Cancellation")}`HomologicalComplex.toMatrix_d_eq_of_cancel`);
+* the torsions differ by the factor $`a`, inverted when the pair is joined by the odd-to-even
+  differential, and by the sign $`(-1)^q`, where $`q` is the dimension of the image of the other
+  differential $`d_D : D_{i'} \to D_i`
+  ({forward}`HomologicalComplex.parityTorsion_eq_of_cancel_one_zero` and
+  {forward}`HomologicalComplex.parityTorsion_eq_of_cancel_zero_one`). So
+  $`\tau(C) = (-1)^q \cdot a^{-1} \cdot \tau(D)` when $`z^+` is odd, and
+  $`\tau(C) = (-1)^q \cdot a \cdot \tau(D)` when $`z^+` is even, both sides vanishing when the
+  complexes are not acyclic.
 
-The proof changes the bases `c` by unitriangular matrices, which do not change the torsion, into
-bases in which `C` is the direct sum of `D` and the elementary complex `z⁺ ↦ a • z⁻`. Its brackets
-are then those of `D`, times `a` in the degree of `z⁻` and times the sign of moving `z⁺` past the
-boundaries in its own degree.
+The proof changes the bases $`c` by unitriangular matrices, which do not change the torsion, into
+bases in which $`C` is the direct sum of $`D` and the elementary complex $`z^+ \mapsto a \cdot z^-`.
+Its brackets are then those of $`D`, times $`a` in the degree of $`z^-` and times the sign of moving
+$`z^+` past the boundaries in its own degree.
 
-The same identity holds componentwise over a commutative ring `A`, such as a Novikov ring, where the
-torsion of a based two-periodic complex is read in a reduced Artinian ring `Q`, for instance the
-total quotient ring of `A`, through a ring homomorphism `f : A →+* Q`
-(`HomologicalComplex.componentwiseParityTorsion`). Suppose that `C` and `D` are based
-two-periodic complexes over `A` and that `φ : D ⟶ C` satisfies the hypotheses above over `A`. The
-coordinate base changes of `C`, `D` and `φ` to a field `K` along any `g : A →+* K` satisfy them over
-`K`, because the coordinate maps `C.X k → Kⁿ⁽ᵏ⁾` intertwine the differentials and the chain maps
-(`HomologicalComplex.matrixBaseChange_d_apply_semilinearMap`,
-`HomologicalComplex.matrixBaseChangeMap_f_apply_semilinearMap`). So in each residue field `Q ⧸ m`
-where the image of `a` is nonzero the torsions of the base changes differ by the image of `a`,
-inverted when `z⁺` is odd, and by a sign
-(`HomologicalComplex.mk_componentwiseParityTorsion_eq_of_cancel_one_zero`,
-`HomologicalComplex.mk_componentwiseParityTorsion_eq_of_cancel_zero_one`). When `f a` is a unit of
-`Q`, the componentwise torsions differ by `(f a)⁻¹`, respectively `f a`, and by an element `ε` of
-`Q` with `ε * ε = 1`
-(`HomologicalComplex.exists_componentwiseParityTorsion_eq_of_cancel_one_zero`,
-`HomologicalComplex.exists_componentwiseParityTorsion_eq_of_cancel_zero_one`). In each component
-where the complexes are acyclic, `ε` is necessarily `(-1) ^ q`, where `q` is the rank of the base
-change of `D.d i' i` there, so `ε` need not be a global sign; in the other components both
-torsions vanish and the identity does not constrain `ε`. This is the form of the birth/death
-identity for the torsion of a Floer–Novikov complex over a Novikov ring: at a death the entry `a`
-is `1 + b`, a unit of the Novikov ring, and the componentwise torsions of the complexes before
-and after the death differ by `(1 + b)^(±1)` up to the sign `(-1) ^ q` in every field component
-of the total quotient ring, including the components where both complexes are not acyclic and
-both torsions vanish.
+The same identity holds componentwise over a commutative ring $`A`, such as a Novikov ring, where
+the torsion of a based two-periodic complex is read in a reduced Artinian ring $`Q`, for instance
+the total quotient ring of $`A`, through a ring homomorphism $`f : A \to Q`
+({name}`HomologicalComplex.componentwiseParityTorsion`). Suppose that $`C` and $`D` are based
+two-periodic complexes over $`A` and that $`\varphi : D \longrightarrow C` satisfies the hypotheses
+above over $`A`. The coordinate base changes of $`C`, $`D` and $`\varphi` to a field $`K` along any
+ring homomorphism $`g : A \to K` satisfy them over $`K`, because the coordinate maps
+$`C_k \to K^{n(k)}` intertwine the differentials and the chain maps
+({name}`HomologicalComplex.matrixBaseChange_d_apply_semilinearMap`,
+{name}`HomologicalComplex.matrixBaseChangeMap_f_apply_semilinearMap`). So in each residue field
+$`Q / m` where the image of $`a` is nonzero the torsions of the base changes differ by the image of
+$`a`, inverted when $`z^+` is odd, and by a sign
+({forward}`HomologicalComplex.mk_componentwiseParityTorsion_eq_of_cancel_one_zero`,
+{forward}`HomologicalComplex.mk_componentwiseParityTorsion_eq_of_cancel_zero_one`). When $`f(a)` is
+a unit of $`Q`, the componentwise torsions differ by $`(f a)^{-1}`, respectively $`f(a)`, and by an
+element $`\varepsilon` of $`Q` with $`\varepsilon \cdot \varepsilon = 1`
+({forward}`HomologicalComplex.exists_componentwiseParityTorsion_eq_of_cancel_one_zero`,
+{forward}`HomologicalComplex.exists_componentwiseParityTorsion_eq_of_cancel_zero_one`). In each
+component where the complexes are acyclic, $`\varepsilon` is necessarily $`(-1)^q`, where $`q` is
+the rank of the base change of $`d_D : D_{i'} \to D_i` there, so $`\varepsilon` need not be a global
+sign; in the other components both torsions vanish and the identity does not constrain
+$`\varepsilon`. This is the form of the birth/death identity for the torsion of a Floer–Novikov
+complex over a Novikov ring: at a death the entry $`a` is $`1 + b`, a unit of the Novikov ring, and
+the componentwise torsions of the complexes before and after the death differ by $`(1 + b)^{\pm1}`
+up to the sign $`(-1)^q` in every field component of the total quotient ring, including the
+components where both complexes are not acyclic and both torsions vanish.
 
-The sign comes from the ranks of the differentials: the differential `C.d i i'` joining the pair
-has rank one more than `D.d i i'`, and the other differentials have the same rank `q`
-(`HomologicalComplex.finrank_range_d_eq_add_one_of_cancel`,
-`HomologicalComplex.finrank_range_d_eq_of_cancel`). So the sign-refined torsion
-`τ' = (-1) ^ (r₀ r₁) · τ` (`HomologicalComplex.signRefinedParityTorsion`), whose sign
-`(-1) ^ (r₀ r₁)` for `C` is `(-1) ^ q` times that for `D`, satisfies the identities exactly:
-`τ'(C) = a⁻¹ · τ'(D)` when `z⁺` is odd and `τ'(C) = a · τ'(D)` when `z⁺` is even
-(`HomologicalComplex.signRefinedParityTorsion_eq_of_cancel_one_zero`,
-`HomologicalComplex.signRefinedParityTorsion_eq_of_cancel_zero_one`). Over a commutative ring, the
-componentwise sign-refined torsions of the complexes before and after a death therefore differ by
-exactly `(f a)⁻¹`, respectively `f a`, in the whole reduced Artinian ring `Q`, with no
-componentwise sign
-(`HomologicalComplex.componentwiseSignRefinedParityTorsion_eq_of_cancel_one_zero`,
-`HomologicalComplex.componentwiseSignRefinedParityTorsion_eq_of_cancel_zero_one`). With
-`a = 1 + b` at a death, `τ'₋ = τ'(C)` before it and `τ'₊ = τ'(D)` after it, these are the
-multiplication identities `τ'₊ = (1 + b) τ'₋` when `z⁺` is odd and `τ'₊ = (1 + b)⁻¹ τ'₋` when `z⁺`
-is even; read backwards, they are the identities at a birth.
+The sign comes from the ranks of the differentials: the differential $`d_C : C_i \to C_{i'}` joining
+the pair has rank one more than $`d_D : D_i \to D_{i'}`, and the other differentials have the same
+rank $`q` ({forward}`HomologicalComplex.finrank_range_d_eq_add_one_of_cancel`,
+{forward}`HomologicalComplex.finrank_range_d_eq_of_cancel`). So the sign-refined torsion
+$`\tau' = (-1)^{r_0 r_1} \cdot \tau` ({name}`HomologicalComplex.signRefinedParityTorsion`), whose
+sign $`(-1)^{r_0 r_1}` for $`C` is $`(-1)^q` times that for $`D`, satisfies the identities exactly:
+$`\tau'(C) = a^{-1} \cdot \tau'(D)` when $`z^+` is odd and $`\tau'(C) = a \cdot \tau'(D)` when
+$`z^+` is even ({forward}`HomologicalComplex.signRefinedParityTorsion_eq_of_cancel_one_zero`,
+{forward}`HomologicalComplex.signRefinedParityTorsion_eq_of_cancel_zero_one`). Over a commutative
+ring, the componentwise sign-refined torsions of the complexes before and after a death therefore
+differ by exactly $`(f a)^{-1}`, respectively $`f(a)`, in the whole reduced Artinian ring $`Q`, with
+no componentwise sign
+({forward}`HomologicalComplex.componentwiseSignRefinedParityTorsion_eq_of_cancel_one_zero`,
+{forward}`HomologicalComplex.componentwiseSignRefinedParityTorsion_eq_of_cancel_zero_one`). With
+$`a = 1 + b` at a death, $`\tau'_- = \tau'(C)` before it and $`\tau'_+ = \tau'(D)` after it, these
+are the multiplication identities $`\tau'_+ = (1 + b) \tau'_-` when $`z^+` is odd and
+$`\tau'_+ = (1 + b)^{-1} \tau'_-` when $`z^+` is even; read backwards, they are the identities at a
+birth.
 
 ## Main results
 
-* `HomologicalComplex.acyclic_iff_of_cancel`: cancellation preserves acyclicity.
-* `HomologicalComplex.parityTorsion_eq_of_cancel_one_zero`,
-  `HomologicalComplex.parityTorsion_eq_of_cancel_zero_one`: the torsion after cancelling a pair,
-  over a field.
-* `HomologicalComplex.acyclic_matrixBaseChange_iff_of_cancel`,
-  `HomologicalComplex.parityTorsion_matrixBaseChange_eq_of_cancel_one_zero`,
-  `HomologicalComplex.parityTorsion_matrixBaseChange_eq_of_cancel_zero_one`: the same for the
-  coordinate base changes to a field of complexes over a commutative ring.
-* `HomologicalComplex.mk_componentwiseParityTorsion_eq_of_cancel_one_zero`,
-  `HomologicalComplex.exists_componentwiseParityTorsion_eq_of_cancel_one_zero` and their
+* {forward}`HomologicalComplex.acyclic_iff_of_cancel`: cancellation preserves acyclicity.
+* {forward}`HomologicalComplex.parityTorsion_eq_of_cancel_one_zero`,
+  {forward}`HomologicalComplex.parityTorsion_eq_of_cancel_zero_one`: the torsion after cancelling a
+  pair, over a field.
+* {forward}`HomologicalComplex.acyclic_matrixBaseChange_iff_of_cancel`,
+  {forward}`HomologicalComplex.parityTorsion_matrixBaseChange_eq_of_cancel_one_zero`,
+  {forward}`HomologicalComplex.parityTorsion_matrixBaseChange_eq_of_cancel_zero_one`: the same for
+  the coordinate base changes to a field of complexes over a commutative ring.
+* {forward}`HomologicalComplex.mk_componentwiseParityTorsion_eq_of_cancel_one_zero`,
+  {forward}`HomologicalComplex.exists_componentwiseParityTorsion_eq_of_cancel_one_zero` and their
   even-to-odd versions: the componentwise torsion after cancelling a pair.
-* `HomologicalComplex.finrank_range_d_eq_add_one_of_cancel`,
-  `HomologicalComplex.finrank_range_d_eq_of_cancel`: the ranks of the differentials after
+* {forward}`HomologicalComplex.finrank_range_d_eq_add_one_of_cancel`,
+  {forward}`HomologicalComplex.finrank_range_d_eq_of_cancel`: the ranks of the differentials after
   cancelling a pair.
-* `HomologicalComplex.signRefinedParityTorsion_eq_of_cancel_one_zero`,
-  `HomologicalComplex.signRefinedParityTorsion_matrixBaseChange_eq_of_cancel_one_zero`,
-  `HomologicalComplex.mk_componentwiseSignRefinedParityTorsion_eq_of_cancel_one_zero`,
-  `HomologicalComplex.componentwiseSignRefinedParityTorsion_eq_of_cancel_one_zero` and their
-  even-to-odd versions: the sign-refined torsion after cancelling a pair changes by exactly `a⁻¹`,
-  respectively `a`.
+* {forward}`HomologicalComplex.signRefinedParityTorsion_eq_of_cancel_one_zero`,
+  {forward}`HomologicalComplex.signRefinedParityTorsion_matrixBaseChange_eq_of_cancel_one_zero`,
+  {forward}`HomologicalComplex.mk_componentwiseSignRefinedParityTorsion_eq_of_cancel_one_zero`,
+  {forward}`HomologicalComplex.componentwiseSignRefinedParityTorsion_eq_of_cancel_one_zero` and
+  their even-to-odd versions: the sign-refined torsion after cancelling a pair changes by exactly
+  $`a^{-1}`, respectively $`a`.
 
 ## References
 
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*, Forum Math. 14 (2002),
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_, Forum Math. 14 (2002),
   209–244, §3.
 * Y.-J. Lee, *Reidemeister torsion in Floer–Novikov theory and counting pseudo-holomorphic tori,
   I*, J. Symplectic Geom. 3 (2005), 221–311.
-* J. Milnor, *Whitehead torsion*, Bull. Amer. Math. Soc. 72 (1966), §3.
+* J. Milnor, _Whitehead torsion_, Bull. Amer. Math. Soc. 72 (1966), §3.
 -/
 
 public section
@@ -140,8 +149,8 @@ variable {F : Type*} [Field F]
   {C D : HomologicalComplex (ModuleCat F) (ComplexShape.up (ZMod 2))} {n : ZMod 2 → ℕ}
   {c : ∀ k, Basis (Fin (n k + 1)) F (C.X k)} {e : ∀ k, Basis (Fin (n k)) F (D.X k)} {φ : D ⟶ C}
 
-/-- The two degrees `i` and `i' = i + 1` of a two-periodic complex are distinct, and every degree
-is one of them. -/
+/-- The two degrees {lean}`i` and $`i' = i + 1` of a two-periodic complex are distinct, and every
+degree is one of them. -/
 private theorem ne_and_eq_or_eq {i i' : ZMod 2} (hii' : i + 1 = i') :
     i ≠ i' ∧ ∀ k, k = i ∨ k = i' := by
   subst hii'
@@ -164,8 +173,8 @@ private theorem injective_f (k : ZMod 2) : Function.Injective (φ.f k).hom := by
   exact LinearMap.injective_of_linearIndependent (e k).span_eq
     (h ▸ (c k).linearIndependent.comp _ (Fin.succ_injective _))
 
-/-- The image of the differential of `C` out of degree `k` is spanned by the image of `c k 0` and
-the image under `φ` of the image of the differential of `D`. -/
+/-- The image of the differential of {lean}`C` out of degree {lean}`k` is spanned by the image of
+{lean}`c k 0` and the image under {lean}`φ` of the image of the differential of {lean}`D`. -/
 private theorem range_d_eq (k k' : ZMod 2) :
     LinearMap.range (C.d k k').hom =
       F ∙ (C.d k k').hom (c k 0) ⊔ (LinearMap.range (D.d k k').hom).map (φ.f k').hom := by
@@ -175,7 +184,7 @@ private theorem range_d_eq (k k' : ZMod 2) :
   ext l
   induction l using Fin.cases <;> simp [hc, Hom.comm_apply]
 
-/-- The vector `c k 0` does not lie in the image of `φ`. -/
+/-- The vector {lean}`c k 0` does not lie in the image of {lean}`φ`. -/
 private theorem notMem_range_f (k : ZMod 2) : c k 0 ∉ LinearMap.range (φ.f k).hom := by
   have h := (c k).linearIndependent
   rw [← Fin.cons_self_tail ⇑(c k), linearIndependent_finCons] at h
@@ -187,8 +196,9 @@ private theorem notMem_range_f (k : ZMod 2) : c k 0 ∉ LinearMap.range (φ.f k)
   rw [hr]
   exact h.2
 
-/-- The boundaries of `C` into the degree of `c i' 0`: the image of the pair differential is
-spanned by `a • c i' 0` and the image under `φ` of the boundaries of `D`. -/
+/-- The boundaries of {lean}`C` into the degree of {lean}`c i' 0`: the image of the pair
+differential is spanned by {lean}`a • c i' 0` and the image under {lean}`φ` of the boundaries of
+{lean}`D`. -/
 private theorem span_cons_eq_range {i i' : ZMod 2} {a : F}
     (hd : (C.d i i').hom (c i 0) = a • c i' 0) {p : ℕ}
     (bD : Basis (Fin p) F (LinearMap.range (D.d i i').hom)) :
@@ -208,7 +218,8 @@ private theorem linearIndependent_cons {i i' : ZMod 2} {a : F} (ha : a ≠ 0) {p
   rw [inv_smul_smul₀ ha] at this
   exact notMem_range_f hc i' this
 
-/-- The boundaries of `C` into the degree of `c i 0` are the image under `φ` of those of `D`. -/
+/-- The boundaries of {lean}`C` into the degree of {lean}`c i 0` are the image under {lean}`φ` of
+those of {lean}`D`. -/
 private theorem span_image_eq_range {i i' : ZMod 2} {a : F} (ha : a ≠ 0)
     (hd : (C.d i i').hom (c i 0) = a • c i' 0) {p : ℕ}
     (bD : Basis (Fin p) F (LinearMap.range (D.d i' i).hom)) :
@@ -216,8 +227,9 @@ private theorem span_image_eq_range {i i' : ZMod 2} {a : F} (ha : a ≠ 0)
   rw [Basis.span_range_map_coe, range_d_eq hc, d_apply_eq_zero ha hd,
     Submodule.span_singleton_eq_bot.2 rfl, bot_sup_eq]
 
-/-- The bracket in the degree `i'` of `c i' 0`: the boundaries there are spanned by `a • c i' 0`
-and the image of those of `D`, and the bracket is `a` times that of `D`. -/
+/-- The bracket in the degree {lean}`i'` of {lean}`c i' 0`: the boundaries there are spanned by
+{lean}`a • c i' 0` and the image of those of {lean}`D`, and the bracket is {lean}`a` times that of
+{lean}`D`. -/
 private theorem torsionBracket_cons {i i' : ZMod 2} {a : F}
     (hi : (ComplexShape.up (ZMod 2)).prev i' = i)
     (hk : (ComplexShape.up (ZMod 2)).next i' = i) (hC : C.ExactAt i') (hD : D.ExactAt i')
@@ -236,9 +248,9 @@ private theorem torsionBracket_cons {i i' : ZMod 2} {a : F}
     torsionBracket_eq_det_append e hi hk hD _ _ _ _ hn', hb₁,
     (c i').det_append_cons_smul_comp (e i') (hc i') a _ _ hn hn']
 
-/-- The bracket in the degree `i` of `c i 0`: the lifts there are `c i 0` followed by the image
-of lifts in `D`, and the bracket is `(-1) ^ q` times that of `D`, `q` being the dimension of the
-boundaries. -/
+/-- The bracket in the degree {lean}`i` of {lean}`c i 0`: the lifts there are {lean}`c i 0` followed
+by the image of lifts in {lean}`D`, and the bracket is $`(-1)^q` times that of {lean}`D`, {lean}`q`
+being the dimension of the boundaries. -/
 private theorem torsionBracket_image {i i' : ZMod 2}
     (hi : (ComplexShape.up (ZMod 2)).prev i = i')
     (hk : (ComplexShape.up (ZMod 2)).next i = i') (hC : C.ExactAt i) (hD : D.ExactAt i)
@@ -259,7 +271,7 @@ private theorem torsionBracket_image {i i' : ZMod 2}
     (c i).det_append_cons_comp (e i) (hc i) _ _ hn hn']
 
 /-- The differential joining the pair has rank one more than the corresponding differential of
-`D`. -/
+{lean}`D`. -/
 private theorem finrank_range_d_eq_add_one_of_block {i i' : ZMod 2} {a : F} (ha : a ≠ 0)
     (hd : (C.d i i').hom (c i 0) = a • c i' 0) :
     finrank F (LinearMap.range (C.d i i').hom) =
@@ -267,7 +279,7 @@ private theorem finrank_range_d_eq_add_one_of_block {i i' : ZMod 2} {a : F} (ha 
   rw [← span_cons_eq_range hc hd (chosenBoundaryBasis D e i i'),
     finrank_span_eq_card (linearIndependent_cons hc ha _), Fintype.card_fin]
 
-/-- The other differential has the same rank as the corresponding differential of `D`. -/
+/-- The other differential has the same rank as the corresponding differential of {lean}`D`. -/
 private theorem finrank_range_d_eq_of_block {i i' : ZMod 2} {a : F} (ha : a ≠ 0)
     (hd : (C.d i i').hom (c i 0) = a • c i' 0) :
     finrank F (LinearMap.range (C.d i' i).hom) = finrank F (LinearMap.range (D.d i' i).hom) := by
@@ -300,10 +312,10 @@ private theorem acyclic_iff_of_block {i i' : ZMod 2} {a : F} (ha : a ≠ 0)
   · exact key (h ▸ hii') (h ▸ hii) (.inl ⟨h, rfl⟩)
   · exact key (h ▸ hii) (h ▸ hii') (.inr ⟨h, rfl⟩)
 
-/-- The brackets of `C` in both degrees, for boundary bases and lifts built from the chosen ones of
-`D` with `φ`: in the degree `i'` of `c i' 0` the bracket is `a` times that of `D`, and in the degree
-`i` of `c i 0` it is `(-1) ^ q` times that of `D`, `q` being the dimension of the image of
-`D.d i' i`. -/
+/-- The brackets of {lean}`C` in both degrees, for boundary bases and lifts built from the chosen
+ones of {lean}`D` with {lean}`φ`: in the degree {lean}`i'` of {lean}`c i' 0` the bracket is
+{lean}`a` times that of {lean}`D`, and in the degree {lean}`i` of {lean}`c i 0` it is $`(-1)^q`
+times that of {lean}`D`, $`q` being the dimension of the image of {lean}`D.d i' i`. -/
 private theorem exists_torsionBracket_eq {i i' : ZMod 2} {a : F} (ha : a ≠ 0)
     (hd : (C.d i i').hom (c i 0) = a • c i' 0) (hC : C.Acyclic) (hD : D.Acyclic) :
     ∃ (b₁ : Basis (Fin (finrank F (LinearMap.range (D.d i i').hom) + 1)) F
@@ -376,8 +388,8 @@ private theorem parityTorsion_eq_of_block_zero_one {a : F} (ha : a ≠ 0)
 
 end Block
 
-/-- The bases adapted to the cancellation: `c i 0` and `a⁻¹ • d (c i 0)` followed by the images
-of the bases `e`. They differ from `c` by unitriangular changes of basis. -/
+/-- The bases adapted to the cancellation: {lean}`c i 0` and $`a^{-1} \cdot d(c(i, 0))` followed by
+the images of the bases {lean}`e`. They differ from {lean}`c` by unitriangular changes of basis. -/
 private theorem exists_adapted {i i' : ZMod 2}
     (hφ : ∀ l, (φ.f i).hom (e i l) - c i l.succ ∈ F ∙ c i 0)
     (hφ' : ∀ l, (φ.f i').hom (e i' l) - c i' l.succ ∈ F ∙ (C.d i i').hom (c i 0))
@@ -421,10 +433,11 @@ private theorem exists_adapted {i i' : ZMod 2}
     · rw [hβ, Basis.coe_mk, hdet]
     · rw [hβ', Basis.coe_mk, hdet']
 
-/-- **Cancelling a pair of generators preserves acyclicity.** Let `φ : D ⟶ C` send each basis
-vector `e i l` to `c i l.succ` up to a multiple of `c i 0`, and each `e i' l` to `c i' l.succ` up
-to a multiple of `d (c i 0)`, where the coordinate of `d (c i 0)` along `c i' 0` is nonzero. Then
-`C` is acyclic exactly when `D` is. -/
+/-- *Cancelling a pair of generators preserves acyclicity.* Let $`\varphi : D \longrightarrow C`
+send each basis vector $`e(i, l)` to $`c(i, l + 1)` up to a multiple of {lean}`c i 0`, and each
+$`e(i', l)` to $`c(i', l + 1)` up to a multiple of $`d(c(i, 0))`, where the coordinate of
+$`d(c(i, 0))` along {lean}`c i' 0` is nonzero. Then {lean}`C` is acyclic exactly when {lean}`D` is.
+-/
 theorem acyclic_iff_of_cancel {i i' : ZMod 2}
     (hφ : ∀ l, (φ.f i).hom (e i l) - c i l.succ ∈ F ∙ c i 0)
     (hφ' : ∀ l, (φ.f i').hom (e i' l) - c i' l.succ ∈ F ∙ (C.d i i').hom (c i 0))
@@ -432,9 +445,9 @@ theorem acyclic_iff_of_cancel {i i' : ZMod 2}
   obtain ⟨c', hc', hd', -⟩ := exists_adapted hφ hφ' ha
   exact acyclic_iff_of_block hc' ha hd'
 
-/-- **Cancelling a pair lowers the rank of the differential joining it by one.** Under the
-hypotheses of `HomologicalComplex.acyclic_iff_of_cancel`, the image of the differential
-`C.d i i'` joining the cancelled pair has dimension one more than that of `D.d i i'`. -/
+/-- *Cancelling a pair lowers the rank of the differential joining it by one.* Under the
+hypotheses of {name}`HomologicalComplex.acyclic_iff_of_cancel`, the image of the differential
+{lean}`C.d i i'` joining the cancelled pair has dimension one more than that of {lean}`D.d i i'`. -/
 theorem finrank_range_d_eq_add_one_of_cancel {i i' : ZMod 2}
     (hφ : ∀ l, (φ.f i).hom (e i l) - c i l.succ ∈ F ∙ c i 0)
     (hφ' : ∀ l, (φ.f i').hom (e i' l) - c i' l.succ ∈ F ∙ (C.d i i').hom (c i 0))
@@ -444,9 +457,9 @@ theorem finrank_range_d_eq_add_one_of_cancel {i i' : ZMod 2}
   obtain ⟨c', hc', hd', -⟩ := exists_adapted hφ hφ' ha
   exact finrank_range_d_eq_add_one_of_block hc' ha hd'
 
-/-- **Cancelling a pair keeps the rank of the other differential.** Under the hypotheses of
-`HomologicalComplex.acyclic_iff_of_cancel`, the images of the differentials `C.d i' i` and
-`D.d i' i`, going the other way, have the same dimension. -/
+/-- *Cancelling a pair keeps the rank of the other differential.* Under the hypotheses of
+{name}`HomologicalComplex.acyclic_iff_of_cancel`, the images of the differentials {lean}`C.d i' i`
+and {lean}`D.d i' i`, going the other way, have the same dimension. -/
 theorem finrank_range_d_eq_of_cancel {i i' : ZMod 2}
     (hφ : ∀ l, (φ.f i).hom (e i l) - c i l.succ ∈ F ∙ c i 0)
     (hφ' : ∀ l, (φ.f i').hom (e i' l) - c i' l.succ ∈ F ∙ (C.d i i').hom (c i 0))
@@ -455,11 +468,12 @@ theorem finrank_range_d_eq_of_cancel {i i' : ZMod 2}
   obtain ⟨c', hc', hd', -⟩ := exists_adapted hφ hφ' ha
   exact finrank_range_d_eq_of_block hc' ha hd'
 
-/-- **The torsion after cancelling a pair joined by the odd-to-even differential.** Let `φ : D ⟶ C`
-send each `e 1 l` to `c 1 l.succ` up to a multiple of `c 1 0`, and each `e 0 l` to `c 0 l.succ` up
-to a multiple of `d (c 1 0)`, and let the coordinate `a` of `d (c 1 0)` along `c 0 0` be nonzero.
-Then `τ(C) = (-1) ^ q · a⁻¹ · τ(D)`, where `q` is the dimension of the image of the even-to-odd
-differential of `D`. Both sides vanish when the complexes are not acyclic. -/
+/-- *The torsion after cancelling a pair joined by the odd-to-even differential.* Let
+$`\varphi : D \longrightarrow C` send each $`e(1, l)` to $`c(1, l + 1)` up to a multiple of
+{lean}`c 1 0`, and each $`e(0, l)` to $`c(0, l + 1)` up to a multiple of $`d(c(1, 0))`, and let the
+coordinate $`a` of $`d(c(1, 0))` along {lean}`c 0 0` be nonzero. Then
+$`\tau(C) = (-1)^q \cdot a^{-1} \cdot \tau(D)`, where $`q` is the dimension of the image of the
+even-to-odd differential of {lean}`D`. Both sides vanish when the complexes are not acyclic. -/
 theorem parityTorsion_eq_of_cancel_one_zero
     (hφ : ∀ l, (φ.f 1).hom (e 1 l) - c 1 l.succ ∈ F ∙ c 1 0)
     (hφ' : ∀ l, (φ.f 0).hom (e 0 l) - c 0 l.succ ∈ F ∙ (C.d 1 0).hom (c 1 0))
@@ -470,11 +484,12 @@ theorem parityTorsion_eq_of_cancel_one_zero
   rw [← parityTorsion_eq_of_block_one_zero hc' ha hd', parityTorsion_eq_mul_det c c', hdet, hdet]
   simp
 
-/-- **The torsion after cancelling a pair joined by the even-to-odd differential.** Let `φ : D ⟶ C`
-send each `e 0 l` to `c 0 l.succ` up to a multiple of `c 0 0`, and each `e 1 l` to `c 1 l.succ` up
-to a multiple of `d (c 0 0)`, and let the coordinate `a` of `d (c 0 0)` along `c 1 0` be nonzero.
-Then `τ(C) = (-1) ^ q · a · τ(D)`, where `q` is the dimension of the image of the odd-to-even
-differential of `D`. Both sides vanish when the complexes are not acyclic. -/
+/-- *The torsion after cancelling a pair joined by the even-to-odd differential.* Let
+$`\varphi : D \longrightarrow C` send each $`e(0, l)` to $`c(0, l + 1)` up to a multiple of
+{lean}`c 0 0`, and each $`e(1, l)` to $`c(1, l + 1)` up to a multiple of $`d(c(0, 0))`, and let the
+coordinate $`a` of $`d(c(0, 0))` along {lean}`c 1 0` be nonzero. Then
+$`\tau(C) = (-1)^q \cdot a \cdot \tau(D)`, where $`q` is the dimension of the image of the
+odd-to-even differential of {lean}`D`. Both sides vanish when the complexes are not acyclic. -/
 theorem parityTorsion_eq_of_cancel_zero_one
     (hφ : ∀ l, (φ.f 0).hom (e 0 l) - c 0 l.succ ∈ F ∙ c 0 0)
     (hφ' : ∀ l, (φ.f 1).hom (e 1 l) - c 1 l.succ ∈ F ∙ (C.d 0 1).hom (c 0 0))
@@ -485,10 +500,11 @@ theorem parityTorsion_eq_of_cancel_zero_one
   rw [← parityTorsion_eq_of_block_zero_one hc' ha hd', parityTorsion_eq_mul_det c c', hdet, hdet]
   simp
 
-/-- **The sign-refined torsion after cancelling a pair joined by the odd-to-even differential.**
-Under the hypotheses of `HomologicalComplex.parityTorsion_eq_of_cancel_one_zero`, with `a` the
-coordinate of `d (c 1 0)` along `c 0 0`, the sign-refined torsions satisfy `τ'(C) = a⁻¹ · τ'(D)`,
-with no sign. Both sides vanish when the complexes are not acyclic. -/
+/-- *The sign-refined torsion after cancelling a pair joined by the odd-to-even differential.* Under
+the hypotheses of {name}`HomologicalComplex.parityTorsion_eq_of_cancel_one_zero`, with $`a` the
+coordinate of $`d(c(1, 0))` along {lean}`c 0 0`, the sign-refined torsions satisfy
+$`\tau'(C) = a^{-1} \cdot \tau'(D)`, with no sign. Both sides vanish when the complexes are not
+acyclic. -/
 theorem signRefinedParityTorsion_eq_of_cancel_one_zero
     (hφ : ∀ l, (φ.f 1).hom (e 1 l) - c 1 l.succ ∈ F ∙ c 1 0)
     (hφ' : ∀ l, (φ.f 0).hom (e 0 l) - c 0 l.succ ∈ F ∙ (C.d 1 0).hom (c 1 0))
@@ -502,10 +518,11 @@ theorem signRefinedParityTorsion_eq_of_cancel_one_zero
   simp only [mul_assoc, TauCeti.neg_one_pow_mul_neg_one_pow_mul]
   ring
 
-/-- **The sign-refined torsion after cancelling a pair joined by the even-to-odd differential.**
-Under the hypotheses of `HomologicalComplex.parityTorsion_eq_of_cancel_zero_one`, with `a` the
-coordinate of `d (c 0 0)` along `c 1 0`, the sign-refined torsions satisfy `τ'(C) = a · τ'(D)`,
-with no sign. Both sides vanish when the complexes are not acyclic. -/
+/-- *The sign-refined torsion after cancelling a pair joined by the even-to-odd differential.* Under
+the hypotheses of {name}`HomologicalComplex.parityTorsion_eq_of_cancel_zero_one`, with $`a` the
+coordinate of $`d(c(0, 0))` along {lean}`c 1 0`, the sign-refined torsions satisfy
+$`\tau'(C) = a \cdot \tau'(D)`, with no sign. Both sides vanish when the complexes are not acyclic.
+-/
 theorem signRefinedParityTorsion_eq_of_cancel_zero_one
     (hφ : ∀ l, (φ.f 0).hom (e 0 l) - c 0 l.succ ∈ F ∙ c 0 0)
     (hφ' : ∀ l, (φ.f 1).hom (e 1 l) - c 1 l.succ ∈ F ∙ (C.d 0 1).hom (c 0 0))
@@ -531,7 +548,7 @@ variable {A : Type*} [CommRing A]
   {C D : HomologicalComplex (ModuleCat A) (ComplexShape.up (ZMod 2))} {n : ZMod 2 → ℕ}
   {c : ∀ k, Basis (Fin (n k + 1)) A (C.X k)} {e : ∀ k, Basis (Fin (n k)) A (D.X k)} {φ : D ⟶ C}
 
-/-- The first cancellation hypothesis passes to the coordinate base changes along `g`. -/
+/-- The first cancellation hypothesis passes to the coordinate base changes along {lean}`g`. -/
 private theorem matrixBaseChangeMap_sub_mem_span_basis {K : Type*} [CommRing K] (g : A →+* K)
     {i : ZMod 2} {l : Fin (n i)} (hφ : (φ.f i).hom (e i l) - c i l.succ ∈ A ∙ c i 0) :
     ((matrixBaseChangeMap c g e φ).f i).hom (D.matrixBaseChangeBasis e g i l) -
@@ -542,7 +559,7 @@ private theorem matrixBaseChangeMap_sub_mem_span_basis {K : Type*} [CommRing K] 
   obtain ⟨t, ht⟩ := Submodule.mem_span_singleton.1 hφ
   exact Submodule.mem_span_singleton.2 ⟨g t, by rw [← ht, map_smulₛₗ]⟩
 
-/-- The second cancellation hypothesis passes to the coordinate base changes along `g`. -/
+/-- The second cancellation hypothesis passes to the coordinate base changes along {lean}`g`. -/
 private theorem matrixBaseChangeMap_sub_mem_span_d {K : Type*} [CommRing K] (g : A →+* K)
     {i i' : ZMod 2} {l : Fin (n i')}
     (hφ' : (φ.f i').hom (e i' l) - c i' l.succ ∈ A ∙ (C.d i i').hom (c i 0)) :
@@ -556,7 +573,7 @@ private theorem matrixBaseChangeMap_sub_mem_span_d {K : Type*} [CommRing K] (g :
   exact Submodule.mem_span_singleton.2 ⟨g t, by rw [← ht, map_smulₛₗ]⟩
 
 /-- The entry of the matrix of the differential of the coordinate base change at the cancelled pair
-is the image under `g` of the corresponding entry for `C`. -/
+is the image under {lean}`g` of the corresponding entry for {lean}`C`. -/
 private theorem repr_matrixBaseChange_d_basis {K : Type*} [CommRing K] (g : A →+* K)
     {i i' : ZMod 2} :
     (C.matrixBaseChangeBasis c g i').repr
@@ -565,11 +582,12 @@ private theorem repr_matrixBaseChange_d_basis {K : Type*} [CommRing K] (g : A �
   rw [← (c i).semilinearMap_apply_self g _ 0, matrixBaseChange_d_apply_semilinearMap,
     Basis.repr_semilinearMap_apply]
 
-/-- **Cancellation preserves acyclicity in every field component.** Let `φ : D ⟶ C` satisfy the
-cancellation hypotheses of `HomologicalComplex.acyclic_iff_of_cancel` over the commutative ring
-`A`, and let `g : A →+* K` be a ring homomorphism into a field which does not kill the entry of the
-differential at the cancelled pair. Then the coordinate base changes of `C` and `D` along `g` are
-acyclic together. -/
+/-- *Cancellation preserves acyclicity in every field component.* Let
+$`\varphi : D \longrightarrow C` satisfy the cancellation hypotheses of
+{name}`HomologicalComplex.acyclic_iff_of_cancel` over the commutative ring {lean}`A`, and let
+{lean}`g : A →+* K` be a ring homomorphism into a field which does not kill the entry of the
+differential at the cancelled pair. Then the coordinate base changes of {lean}`C` and {lean}`D`
+along {lean}`g` are acyclic together. -/
 theorem acyclic_matrixBaseChange_iff_of_cancel {i i' : ZMod 2}
     (hφ : ∀ l, (φ.f i).hom (e i l) - c i l.succ ∈ A ∙ c i 0)
     (hφ' : ∀ l, (φ.f i').hom (e i' l) - c i' l.succ ∈ A ∙ (C.d i i').hom (c i 0))
@@ -585,12 +603,13 @@ variable (hφ : ∀ l, (φ.f 1).hom (e 1 l) - c 1 l.succ ∈ A ∙ c 1 0)
   (hφ' : ∀ l, (φ.f 0).hom (e 0 l) - c 0 l.succ ∈ A ∙ (C.d 1 0).hom (c 1 0))
 include hφ hφ'
 
-/-- **The torsion after cancelling a pair joined by the odd-to-even differential, over a ring.**
-Let `φ : D ⟶ C` satisfy the hypotheses of `HomologicalComplex.parityTorsion_eq_of_cancel_one_zero`
-over the commutative ring `A`, with `a` the entry of the matrix of `C.d 1 0` at the cancelled pair,
-and let `g : A →+* K` be a ring homomorphism into a field with `g a ≠ 0`. Then the torsions of the
-coordinate base changes along `g` satisfy `τ(C) = (-1) ^ q · (g a)⁻¹ · τ(D)`, where `q` is the
-dimension of the image of the base change of `D.d 0 1`. -/
+/-- *The torsion after cancelling a pair joined by the odd-to-even differential, over a ring.* Let
+$`\varphi : D \longrightarrow C` satisfy the hypotheses of
+{name}`HomologicalComplex.parityTorsion_eq_of_cancel_one_zero` over the commutative ring {lean}`A`,
+with $`a` the entry of the matrix of {lean}`C.d 1 0` at the cancelled pair, and let
+{lean}`g : A →+* K` be a ring homomorphism into a field with $`g a \ne 0`. Then the torsions of the
+coordinate base changes along {lean}`g` satisfy $`\tau(C) = (-1)^q \cdot (g a)^{-1} \cdot \tau(D)`,
+where $`q` is the dimension of the image of the base change of {lean}`D.d 0 1`. -/
 theorem parityTorsion_matrixBaseChange_eq_of_cancel_one_zero {K : Type*} [Field K] (g : A →+* K)
     (ha : g ((c 0).repr ((C.d 1 0).hom (c 1 0)) 0) ≠ 0) :
     (C.matrixBaseChange c g).parityTorsion (C.matrixBaseChangeBasis c g) =
@@ -604,13 +623,14 @@ theorem parityTorsion_matrixBaseChange_eq_of_cancel_one_zero {K : Type*} [Field 
 
 variable {Q : Type*} [CommRing Q] [IsArtinianRing Q] [IsReduced Q] (f : A →+* Q)
 
-/-- **The componentwise torsion after cancelling a pair joined by the odd-to-even differential.**
-Let `φ : D ⟶ C` satisfy the hypotheses of `HomologicalComplex.parityTorsion_eq_of_cancel_one_zero`
-over the commutative ring `A`, with `a` the entry of the matrix of `C.d 1 0` at the cancelled pair.
-In every residue field `Q ⧸ m` of the reduced Artinian ring `Q` where the image of `f a` is
-nonzero, the components of the componentwise torsions along `f` satisfy
-`τ(C) = (-1) ^ q · (f a)⁻¹ · τ(D)`, where `q` is the dimension of the image of the base change of
-`D.d 0 1` to `Q ⧸ m`. -/
+/-- *The componentwise torsion after cancelling a pair joined by the odd-to-even differential.* Let
+$`\varphi : D \longrightarrow C` satisfy the hypotheses of
+{name}`HomologicalComplex.parityTorsion_eq_of_cancel_one_zero` over the commutative ring {lean}`A`,
+with $`a` the entry of the matrix of {lean}`C.d 1 0` at the cancelled pair. In every residue field
+$`Q / m` of the reduced Artinian ring {lean}`Q` where the image of $`f(a)` is nonzero, the
+components of the componentwise torsions along {lean}`f` satisfy
+$`\tau(C) = (-1)^q \cdot (f a)^{-1} \cdot \tau(D)`, where $`q` is the dimension of the image of the
+base change of {lean}`D.d 0 1` to $`Q / m`. -/
 theorem mk_componentwiseParityTorsion_eq_of_cancel_one_zero (m : MaximalSpectrum Q)
     (ha : Ideal.Quotient.mk m.asIdeal (f ((c 0).repr ((C.d 1 0).hom (c 1 0)) 0)) ≠ 0) :
     Ideal.Quotient.mk m.asIdeal (C.componentwiseParityTorsion c f) =
@@ -621,15 +641,17 @@ theorem mk_componentwiseParityTorsion_eq_of_cancel_one_zero (m : MaximalSpectrum
   rw [mk_componentwiseParityTorsion, mk_componentwiseParityTorsion]
   exact parityTorsion_matrixBaseChange_eq_of_cancel_one_zero hφ hφ' _ ha
 
-/-- **The componentwise torsion after cancelling a pair joined by the odd-to-even differential,
-in the whole reduced Artinian ring.** Let `φ : D ⟶ C` satisfy the hypotheses of
-`HomologicalComplex.parityTorsion_eq_of_cancel_one_zero` over the commutative ring `A`, and let the
-entry `a` of the matrix of `C.d 1 0` at the cancelled pair map to a unit of `Q`. Then
-`τ(C) = ε · (f a)⁻¹ · τ(D)` for the componentwise torsions along `f` and some `ε : Q` with
-`ε * ε = 1`, so that `ε` is `±1` in each residue field of `Q`. In each residue field where the
-complexes are acyclic, `HomologicalComplex.mk_componentwiseParityTorsion_eq_of_cancel_one_zero`
-forces this sign to be `(-1) ^ q`; in the other residue fields both torsions vanish and `ε` is
-unconstrained there. -/
+/-- *The componentwise torsion after cancelling a pair joined by the odd-to-even differential, in
+the whole reduced Artinian ring.* Let $`\varphi : D \longrightarrow C` satisfy the hypotheses of
+{name}`HomologicalComplex.parityTorsion_eq_of_cancel_one_zero` over the commutative ring {lean}`A`,
+and let the entry $`a` of the matrix of {lean}`C.d 1 0` at the cancelled pair map to a unit of
+{lean}`Q`. Then $`\tau(C) = \varepsilon \cdot (f a)^{-1} \cdot \tau(D)` for the componentwise
+torsions along {lean}`f` and some $`\varepsilon : Q` with $`\varepsilon \cdot \varepsilon = 1`, so
+that $`\varepsilon` is $`\pm1` in each residue field of {lean}`Q`. In each residue field where the
+complexes are acyclic,
+{name}`HomologicalComplex.mk_componentwiseParityTorsion_eq_of_cancel_one_zero` forces this sign to
+be $`(-1)^q`; in the other residue fields both torsions vanish and $`\varepsilon` is unconstrained
+there. -/
 theorem exists_componentwiseParityTorsion_eq_of_cancel_one_zero
     (ha : IsUnit (f ((c 0).repr ((C.d 1 0).hom (c 1 0)) 0))) :
     ∃ ε : Q, ε * ε = 1 ∧
@@ -640,10 +662,11 @@ theorem exists_componentwiseParityTorsion_eq_of_cancel_one_zero
       (ha.map (Ideal.Quotient.mk m.asIdeal)).ne_zero).trans <| by
         rw [mul_assoc, map_mul, map_units_inv, IsUnit.unit_spec]
 
-/-- **The sign-refined torsion after cancelling a pair joined by the odd-to-even differential,
-over a ring.** Under the hypotheses of
-`HomologicalComplex.parityTorsion_matrixBaseChange_eq_of_cancel_one_zero`, the sign-refined
-torsions of the coordinate base changes along `g` satisfy `τ'(C) = (g a)⁻¹ · τ'(D)`. -/
+/-- *The sign-refined torsion after cancelling a pair joined by the odd-to-even differential, over a
+ring.* Under the hypotheses of
+{name}`HomologicalComplex.parityTorsion_matrixBaseChange_eq_of_cancel_one_zero`, the sign-refined
+torsions of the coordinate base changes along {lean}`g` satisfy
+$`\tau'(C) = (g a)^{-1} \cdot \tau'(D)`. -/
 theorem signRefinedParityTorsion_matrixBaseChange_eq_of_cancel_one_zero {K : Type*} [Field K]
     (g : A →+* K) (ha : g ((c 0).repr ((C.d 1 0).hom (c 1 0)) 0) ≠ 0) :
     (C.matrixBaseChange c g).signRefinedParityTorsion (C.matrixBaseChangeBasis c g) =
@@ -654,10 +677,10 @@ theorem signRefinedParityTorsion_matrixBaseChange_eq_of_cancel_one_zero {K : Typ
     (fun l ↦ matrixBaseChangeMap_sub_mem_span_basis g (hφ l))
     (fun l ↦ matrixBaseChangeMap_sub_mem_span_d g (hφ' l)) ha
 
-/-- **The componentwise sign-refined torsion after cancelling a pair joined by the odd-to-even
-differential.** In every residue field `Q ⧸ m` where the image of the entry `f a` is nonzero, the
-components of the componentwise sign-refined torsions satisfy `τ'(C) = (f a)⁻¹ · τ'(D)`, with no
-sign. -/
+/-- *The componentwise sign-refined torsion after cancelling a pair joined by the odd-to-even
+differential.* In every residue field $`Q / m` where the image of the entry $`f(a)` is nonzero, the
+components of the componentwise sign-refined torsions satisfy
+$`\tau'(C) = (f a)^{-1} \cdot \tau'(D)`, with no sign. -/
 theorem mk_componentwiseSignRefinedParityTorsion_eq_of_cancel_one_zero (m : MaximalSpectrum Q)
     (ha : Ideal.Quotient.mk m.asIdeal (f ((c 0).repr ((C.d 1 0).hom (c 1 0)) 0)) ≠ 0) :
     Ideal.Quotient.mk m.asIdeal (C.componentwiseSignRefinedParityTorsion c f) =
@@ -666,12 +689,12 @@ theorem mk_componentwiseSignRefinedParityTorsion_eq_of_cancel_one_zero (m : Maxi
   rw [mk_componentwiseSignRefinedParityTorsion, mk_componentwiseSignRefinedParityTorsion]
   exact signRefinedParityTorsion_matrixBaseChange_eq_of_cancel_one_zero hφ hφ' _ ha
 
-/-- **The death identity for the componentwise sign-refined torsion, for a pair joined by the
-odd-to-even differential.** If the entry `a` of the matrix of `C.d 1 0` at the cancelled pair maps
-to a unit of `Q`, then `τ'(C) = (f a)⁻¹ · τ'(D)` in the whole reduced Artinian ring `Q`, with no
-sign: unlike the componentwise torsion
-(`HomologicalComplex.exists_componentwiseParityTorsion_eq_of_cancel_one_zero`), the sign-refined
-torsion changes by exactly `(f a)⁻¹`. -/
+/-- *The death identity for the componentwise sign-refined torsion, for a pair joined by the
+odd-to-even differential.* If the entry $`a` of the matrix of {lean}`C.d 1 0` at the cancelled pair
+maps to a unit of {lean}`Q`, then $`\tau'(C) = (f a)^{-1} \cdot \tau'(D)` in the whole reduced
+Artinian ring {lean}`Q`, with no sign: unlike the componentwise torsion
+({name}`HomologicalComplex.exists_componentwiseParityTorsion_eq_of_cancel_one_zero`), the
+sign-refined torsion changes by exactly $`(f a)^{-1}`. -/
 theorem componentwiseSignRefinedParityTorsion_eq_of_cancel_one_zero
     (ha : IsUnit (f ((c 0).repr ((C.d 1 0).hom (c 1 0)) 0))) :
     C.componentwiseSignRefinedParityTorsion c f =
@@ -689,12 +712,13 @@ variable (hφ : ∀ l, (φ.f 0).hom (e 0 l) - c 0 l.succ ∈ A ∙ c 0 0)
   (hφ' : ∀ l, (φ.f 1).hom (e 1 l) - c 1 l.succ ∈ A ∙ (C.d 0 1).hom (c 0 0))
 include hφ hφ'
 
-/-- **The torsion after cancelling a pair joined by the even-to-odd differential, over a ring.**
-Let `φ : D ⟶ C` satisfy the hypotheses of `HomologicalComplex.parityTorsion_eq_of_cancel_zero_one`
-over the commutative ring `A`, with `a` the entry of the matrix of `C.d 0 1` at the cancelled pair,
-and let `g : A →+* K` be a ring homomorphism into a field with `g a ≠ 0`. Then the torsions of the
-coordinate base changes along `g` satisfy `τ(C) = (-1) ^ q · g a · τ(D)`, where `q` is the
-dimension of the image of the base change of `D.d 1 0`. -/
+/-- *The torsion after cancelling a pair joined by the even-to-odd differential, over a ring.* Let
+$`\varphi : D \longrightarrow C` satisfy the hypotheses of
+{name}`HomologicalComplex.parityTorsion_eq_of_cancel_zero_one` over the commutative ring {lean}`A`,
+with $`a` the entry of the matrix of {lean}`C.d 0 1` at the cancelled pair, and let
+{lean}`g : A →+* K` be a ring homomorphism into a field with $`g a \ne 0`. Then the torsions of the
+coordinate base changes along {lean}`g` satisfy $`\tau(C) = (-1)^q \cdot g a \cdot \tau(D)`, where
+$`q` is the dimension of the image of the base change of {lean}`D.d 1 0`. -/
 theorem parityTorsion_matrixBaseChange_eq_of_cancel_zero_one {K : Type*} [Field K] (g : A →+* K)
     (ha : g ((c 1).repr ((C.d 0 1).hom (c 0 0)) 0) ≠ 0) :
     (C.matrixBaseChange c g).parityTorsion (C.matrixBaseChangeBasis c g) =
@@ -708,13 +732,14 @@ theorem parityTorsion_matrixBaseChange_eq_of_cancel_zero_one {K : Type*} [Field 
 
 variable {Q : Type*} [CommRing Q] [IsArtinianRing Q] [IsReduced Q] (f : A →+* Q)
 
-/-- **The componentwise torsion after cancelling a pair joined by the even-to-odd differential.**
-Let `φ : D ⟶ C` satisfy the hypotheses of `HomologicalComplex.parityTorsion_eq_of_cancel_zero_one`
-over the commutative ring `A`, with `a` the entry of the matrix of `C.d 0 1` at the cancelled pair.
-In every residue field `Q ⧸ m` of the reduced Artinian ring `Q` where the image of `f a` is
-nonzero, the components of the componentwise torsions along `f` satisfy
-`τ(C) = (-1) ^ q · f a · τ(D)`, where `q` is the dimension of the image of the base change of
-`D.d 1 0` to `Q ⧸ m`. -/
+/-- *The componentwise torsion after cancelling a pair joined by the even-to-odd differential.* Let
+$`\varphi : D \longrightarrow C` satisfy the hypotheses of
+{name}`HomologicalComplex.parityTorsion_eq_of_cancel_zero_one` over the commutative ring {lean}`A`,
+with $`a` the entry of the matrix of {lean}`C.d 0 1` at the cancelled pair. In every residue field
+$`Q / m` of the reduced Artinian ring {lean}`Q` where the image of $`f(a)` is nonzero, the
+components of the componentwise torsions along {lean}`f` satisfy
+$`\tau(C) = (-1)^q \cdot f a \cdot \tau(D)`, where $`q` is the dimension of the image of the base
+change of {lean}`D.d 1 0` to $`Q / m`. -/
 theorem mk_componentwiseParityTorsion_eq_of_cancel_zero_one (m : MaximalSpectrum Q)
     (ha : Ideal.Quotient.mk m.asIdeal (f ((c 1).repr ((C.d 0 1).hom (c 0 0)) 0)) ≠ 0) :
     Ideal.Quotient.mk m.asIdeal (C.componentwiseParityTorsion c f) =
@@ -725,15 +750,17 @@ theorem mk_componentwiseParityTorsion_eq_of_cancel_zero_one (m : MaximalSpectrum
   rw [mk_componentwiseParityTorsion, mk_componentwiseParityTorsion]
   exact parityTorsion_matrixBaseChange_eq_of_cancel_zero_one hφ hφ' _ ha
 
-/-- **The componentwise torsion after cancelling a pair joined by the even-to-odd differential,
-in the whole reduced Artinian ring.** Let `φ : D ⟶ C` satisfy the hypotheses of
-`HomologicalComplex.parityTorsion_eq_of_cancel_zero_one` over the commutative ring `A`, and let the
-entry `a` of the matrix of `C.d 0 1` at the cancelled pair map to a unit of `Q`. Then
-`τ(C) = ε · f a · τ(D)` for the componentwise torsions along `f` and some `ε : Q` with
-`ε * ε = 1`, so that `ε` is `±1` in each residue field of `Q`. In each residue field where the
-complexes are acyclic, `HomologicalComplex.mk_componentwiseParityTorsion_eq_of_cancel_zero_one`
-forces this sign to be `(-1) ^ q`; in the other residue fields both torsions vanish and `ε` is
-unconstrained there. -/
+/-- *The componentwise torsion after cancelling a pair joined by the even-to-odd differential, in
+the whole reduced Artinian ring.* Let $`\varphi : D \longrightarrow C` satisfy the hypotheses of
+{name}`HomologicalComplex.parityTorsion_eq_of_cancel_zero_one` over the commutative ring {lean}`A`,
+and let the entry $`a` of the matrix of {lean}`C.d 0 1` at the cancelled pair map to a unit of
+{lean}`Q`. Then $`\tau(C) = \varepsilon \cdot f a \cdot \tau(D)` for the componentwise torsions
+along {lean}`f` and some $`\varepsilon : Q` with $`\varepsilon \cdot \varepsilon = 1`, so that
+$`\varepsilon` is $`\pm1` in each residue field of {lean}`Q`. In each residue field where the
+complexes are acyclic,
+{name}`HomologicalComplex.mk_componentwiseParityTorsion_eq_of_cancel_zero_one` forces this sign to
+be $`(-1)^q`; in the other residue fields both torsions vanish and $`\varepsilon` is unconstrained
+there. -/
 theorem exists_componentwiseParityTorsion_eq_of_cancel_zero_one
     (ha : IsUnit (f ((c 1).repr ((C.d 0 1).hom (c 0 0)) 0))) :
     ∃ ε : Q, ε * ε = 1 ∧ C.componentwiseParityTorsion c f =
@@ -743,10 +770,10 @@ theorem exists_componentwiseParityTorsion_eq_of_cancel_zero_one
     (mk_componentwiseParityTorsion_eq_of_cancel_zero_one hφ hφ' f m
       (ha.map (Ideal.Quotient.mk m.asIdeal)).ne_zero).trans <| by rw [mul_assoc, map_mul]
 
-/-- **The sign-refined torsion after cancelling a pair joined by the even-to-odd differential,
-over a ring.** Under the hypotheses of
-`HomologicalComplex.parityTorsion_matrixBaseChange_eq_of_cancel_zero_one`, the sign-refined
-torsions of the coordinate base changes along `g` satisfy `τ'(C) = g a · τ'(D)`. -/
+/-- *The sign-refined torsion after cancelling a pair joined by the even-to-odd differential,
+over a ring.* Under the hypotheses of
+{name}`HomologicalComplex.parityTorsion_matrixBaseChange_eq_of_cancel_zero_one`, the sign-refined
+torsions of the coordinate base changes along {lean}`g` satisfy $`\tau'(C) = g a \cdot \tau'(D)`. -/
 theorem signRefinedParityTorsion_matrixBaseChange_eq_of_cancel_zero_one {K : Type*} [Field K]
     (g : A →+* K) (ha : g ((c 1).repr ((C.d 0 1).hom (c 0 0)) 0) ≠ 0) :
     (C.matrixBaseChange c g).signRefinedParityTorsion (C.matrixBaseChangeBasis c g) =
@@ -757,10 +784,10 @@ theorem signRefinedParityTorsion_matrixBaseChange_eq_of_cancel_zero_one {K : Typ
     (fun l ↦ matrixBaseChangeMap_sub_mem_span_basis g (hφ l))
     (fun l ↦ matrixBaseChangeMap_sub_mem_span_d g (hφ' l)) ha
 
-/-- **The componentwise sign-refined torsion after cancelling a pair joined by the even-to-odd
-differential.** In every residue field `Q ⧸ m` where the image of the entry `f a` is nonzero, the
-components of the componentwise sign-refined torsions satisfy `τ'(C) = f a · τ'(D)`, with no
-sign. -/
+/-- *The componentwise sign-refined torsion after cancelling a pair joined by the even-to-odd
+differential.* In every residue field $`Q / m` where the image of the entry $`f(a)` is nonzero, the
+components of the componentwise sign-refined torsions satisfy $`\tau'(C) = f a \cdot \tau'(D)`, with
+no sign. -/
 theorem mk_componentwiseSignRefinedParityTorsion_eq_of_cancel_zero_one (m : MaximalSpectrum Q)
     (ha : Ideal.Quotient.mk m.asIdeal (f ((c 1).repr ((C.d 0 1).hom (c 0 0)) 0)) ≠ 0) :
     Ideal.Quotient.mk m.asIdeal (C.componentwiseSignRefinedParityTorsion c f) =
@@ -769,12 +796,12 @@ theorem mk_componentwiseSignRefinedParityTorsion_eq_of_cancel_zero_one (m : Maxi
   rw [mk_componentwiseSignRefinedParityTorsion, mk_componentwiseSignRefinedParityTorsion]
   exact signRefinedParityTorsion_matrixBaseChange_eq_of_cancel_zero_one hφ hφ' _ ha
 
-/-- **The death identity for the componentwise sign-refined torsion, for a pair joined by the
-even-to-odd differential.** If the entry `a` of the matrix of `C.d 0 1` at the cancelled pair maps
-to a unit of `Q`, then `τ'(C) = f a · τ'(D)` in the whole reduced Artinian ring `Q`, with no
-sign: unlike the componentwise torsion
-(`HomologicalComplex.exists_componentwiseParityTorsion_eq_of_cancel_zero_one`), the sign-refined
-torsion changes by exactly `f a`. -/
+/-- *The death identity for the componentwise sign-refined torsion, for a pair joined by the
+even-to-odd differential.* If the entry $`a` of the matrix of {lean}`C.d 0 1` at the cancelled pair
+maps to a unit of {lean}`Q`, then $`\tau'(C) = f a \cdot \tau'(D)` in the whole reduced Artinian
+ring {lean}`Q`, with no sign: unlike the componentwise torsion
+({name}`HomologicalComplex.exists_componentwiseParityTorsion_eq_of_cancel_zero_one`), the
+sign-refined torsion changes by exactly $`f(a)`. -/
 theorem componentwiseSignRefinedParityTorsion_eq_of_cancel_zero_one
     (ha : IsUnit (f ((c 1).repr ((C.d 0 1).hom (c 0 0)) 0))) :
     C.componentwiseSignRefinedParityTorsion c f =

@@ -7,15 +7,18 @@ module
 
 public import TauCeti.Algebra.Homology.Monoidal.KFlat.Basic
 public import Mathlib.Algebra.Homology.DerivedCategory.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensoring derived objects with a K-flat complex
 
-Tensoring with a fixed K-flat complex preserves quasi-isomorphisms, hence descends to an
-endofunctor of the unbounded derived category. `CochainComplex.kFlatTensor` is this functor;
-`CochainComplex.kFlatTensorModelIso` identifies its value on a complex with the usual
-direct-sum total tensor product. Maps between K-flat complexes induce natural transformations,
-with identity and composition laws and a formula on complex models.
+Tensoring with a fixed K-flat complex preserves quasi-isomorphisms, hence descends to an endofunctor
+of the unbounded derived category. {forward}`CochainComplex.kFlatTensor` is this functor;
+{forward}`CochainComplex.kFlatTensorModelIso` identifies its value on a complex with the usual
+direct-sum total tensor product. Maps between K-flat complexes induce natural transformations, with
+identity and composition laws and a formula on complex models.
 
 Only the fixed left factor is required to be K-flat. No boundedness or termwise flatness
 is required of the right factor. This is the model computation used to construct derived
@@ -25,7 +28,8 @@ tensor products, not a choice of a K-flat replacement for every derived object.
 
 * The Stacks Project, More on Algebra, Section 15.60, Tags 064L and 064M.
 
-The descent uses Mathlib's `Localization.lift` and `Localization.liftNatTrans`.
+The descent uses Mathlib's {name (full := CategoryTheory.Localization.lift)}`Localization.lift` and
+{name (full := CategoryTheory.Localization.liftNatTrans)}`Localization.liftNatTrans`.
 -/
 
 public section

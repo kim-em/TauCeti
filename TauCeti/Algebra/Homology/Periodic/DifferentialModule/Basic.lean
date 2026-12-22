@@ -10,58 +10,69 @@ public import Mathlib.Algebra.Homology.Homotopy
 public import Mathlib.CategoryTheory.DifferentialObject
 public import Mathlib.CategoryTheory.Preadditive.Biproducts
 public import Mathlib.Data.ZMod.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differential modules
 
-A **differential module** in a category `C` with zero morphisms is an object `X` together with an
-endomorphism `d : X ⟶ X` such that `d ≫ d = 0`. For `C = ModuleCat Rᵐᵒᵖ` this is a right
-`R`-module with a square-zero right-linear endomorphism, in the sense of Avramov, Buchweitz and
-Iyengar. A differential module is a *one-periodic* object: there is a single object and a single
-differential, with no grading.
+A *differential module* in a category $`C` with zero morphisms is an object
+{forward (full := TauCeti.DifferentialModule.X)}`X` together with an endomorphism
+$`d : X \longrightarrow X` such that $`d \gg d = 0`. For
+$`C = \operatorname{ModuleCat}(R^{\mathrm{mop}})` this is a right $`R`-module with a square-zero
+right-linear endomorphism, in the sense of Avramov, Buchweitz and Iyengar. A differential module is
+a _one-periodic_ object: there is a single object and a single differential, with no grading.
 
 This file builds the category of differential modules, with its preadditive and linear structures
 and its forgetful functor, and relates it to the neighbouring notions without identifying them:
 
-* `DifferentialModule.onePeriodicComplexEquivalence`: differential modules are equivalent to
-  homological complexes of shape `ComplexShape.up (ZMod 1)`, the one-periodic complexes, so that
-  Mathlib's homotopies, homotopy category and homology of complexes, and the periodic shift of
-  `TauCeti.PeriodicComplex`, apply to differential modules through this equivalence (the
-  one-object complex `TauCeti.oneObjectHomologicalComplex` uses the shape
-  `ComplexShape.refl Unit` instead, which carries no periodic shift); in particular a homotopy
-  between the one-periodic complexes of `φ ψ : M ⟶ N` is a single `h : M.X ⟶ N.X` with
-  `φ - ψ = d h + h d` (`DifferentialModule.nonempty_homotopy_toOnePeriodicComplex_map_iff`), and
-  the zero object and binary biproducts of differential modules are obtained through it;
-* `DifferentialModule.differentialObjectEquivalence`: for a shift on `C` together with a natural
-  isomorphism `e : shiftFunctor C 1 ≅ 𝟭 C`, differential modules are equivalent to Mathlib's
-  differential objects `DifferentialObject S C`, whose differentials are `d : X ⟶ X⟦1⟧` with
-  `d ≫ d⟦1⟧' = 0`; the shifted-square law is derived from `d ≫ d = 0` using naturality of `e`;
-* `DifferentialModule.forgetParity`: forgetting the parity of a two-periodic complex
-  `X₀ ⇄ X₁` gives the differential module `X₀ ⊞ X₁` whose differential has off-diagonal
-  components the two differentials of the complex.
+* {forward (full := TauCeti.DifferentialModule.onePeriodicComplexEquivalence)}`DifferentialModule.onePeriodicComplexEquivalence`:
+  differential modules are equivalent to homological complexes of shape
+  {lean}`ComplexShape.up (ZMod 1)`, the one-periodic complexes, so that Mathlib's homotopies,
+  homotopy category and homology of complexes, and the periodic shift of
+  {forward}`TauCeti.PeriodicComplex`, apply to differential modules through this equivalence (the
+  one-object complex
+  {name (scope := "TauCeti.Algebra.Homology.OneObject")}`TauCeti.oneObjectHomologicalComplex` uses
+  the shape {lean}`ComplexShape.refl Unit` instead, which carries no periodic shift); in particular
+  a homotopy between the one-periodic complexes of $`\varphi \psi : M \longrightarrow N` is a single
+  $`h` from the object of $`M` to the object of $`N` with $`\varphi - \psi = d h + h d`
+  ({forward (full := TauCeti.DifferentialModule.nonempty_homotopy_toOnePeriodicComplex_map_iff)}`DifferentialModule.nonempty_homotopy_toOnePeriodicComplex_map_iff`),
+  and the zero object and binary biproducts of differential modules are obtained through it;
+* {forward (full := TauCeti.DifferentialModule.differentialObjectEquivalence)}`DifferentialModule.differentialObjectEquivalence`:
+  for a shift on $`C` together with a natural isomorphism
+  $`e : \operatorname{shiftFunctor}(C, 1) \cong 𝟭 C`, differential modules are equivalent to
+  Mathlib's differential objects {name}`CategoryTheory.DifferentialObject` with grading $`S` in
+  $`C`, whose differentials are $`d : X \longrightarrow X[\![1]\!]` with $`d \gg d[\![1]\!]' = 0`;
+  the shifted-square law is derived from $`d \gg d = 0` using naturality of $`e`;
+* {forward (full := TauCeti.DifferentialModule.forgetParity)}`DifferentialModule.forgetParity`:
+  forgetting the parity of a two-periodic complex $`X_0 \rightleftarrows X_1` gives the differential
+  module $`X_0 \boxplus X_1` whose differential has off-diagonal components the two differentials of
+  the complex.
 
-A two-periodic complex is a different object from a differential module: `forgetParity`
-forgets the decomposition of the underlying object into its even and odd parts, which a
-differential module does not carry.
+A two-periodic complex is a different object from a differential module:
+{forward (full := TauCeti.DifferentialModule.forgetParity)}`forgetParity` forgets the decomposition
+of the underlying object into its even and odd parts, which a differential module does not carry.
 
 ## Main definitions
 
-* `TauCeti.DifferentialModule`: an object with a square-zero endomorphism.
-* `TauCeti.DifferentialModule.forget`: the underlying object.
-* `TauCeti.DifferentialModule.onePeriodicComplexEquivalence`: the equivalence with one-periodic
-  complexes.
-* `TauCeti.DifferentialModule.differentialObjectEquivalence`: the equivalence with differential
-  objects for a shift whose shift by `1` is identified with the identity.
-* `TauCeti.DifferentialModule.forgetParity`: the differential module of a two-periodic complex.
+* {forward}`TauCeti.DifferentialModule`: an object with a square-zero endomorphism.
+* {forward}`TauCeti.DifferentialModule.forget`: the underlying object.
+* {forward}`TauCeti.DifferentialModule.onePeriodicComplexEquivalence`: the equivalence with
+  one-periodic complexes.
+* {forward}`TauCeti.DifferentialModule.differentialObjectEquivalence`: the equivalence with
+  differential objects for a shift whose shift by $`1` is identified with the identity.
+* {forward}`TauCeti.DifferentialModule.forgetParity`: the differential module of a two-periodic
+  complex.
 
 ## References
 
 * Luchezar L. Avramov, Ragnar-Olaf Buchweitz and Srikanth Iyengar, *Class and rank of
-  differential modules*, Invent. Math. **169** (2007), 1–35, Section 1.
-* Torkil Stai, *The triangulated hull of periodic complexes*, Mathematical Research Letters
-  **25** (2018), 199–236, Section 3.
-* The category structure follows Kim Morrison's `CategoryTheory.DifferentialObject` in
-  `Mathlib.CategoryTheory.DifferentialObject`.
+  differential modules*, Invent. Math. *169* (2007), 1–35, Section 1.
+* Torkil Stai, _The triangulated hull of periodic complexes_, Mathematical Research Letters
+  *25* (2018), 199–236, Section 3.
+* The category structure follows Kim Morrison's {name}`CategoryTheory.DifferentialObject` in
+  {module}`Mathlib.CategoryTheory.DifferentialObject`.
 -/
 
 public section
@@ -74,8 +85,9 @@ open CategoryTheory Category Limits Preadditive
 
 variable (C : Type u) [Category.{v} C]
 
-/-- A **differential module** in a category `C` with zero morphisms: an object `X` with an
-endomorphism `d : X ⟶ X` such that `d ≫ d = 0`. -/
+/-- A *differential module* in a category {lean}`C` with zero morphisms: an object
+{forward (full := TauCeti.DifferentialModule.X)}`X` with an endomorphism $`d : X \longrightarrow X`
+such that $`d \gg d = 0`. -/
 structure DifferentialModule [HasZeroMorphisms C] where
   /-- The underlying object. -/
   X : C
@@ -255,7 +267,7 @@ variable [HasZeroMorphisms C]
 
 variable (C) in
 /-- The one-periodic complex of a differential module: the object and the differential in the
-unique degree of `ZMod 1`. -/
+unique degree of {lean}`ZMod 1`. -/
 @[expose, implicit_reducible, simps]
 def toOnePeriodicComplex :
     DifferentialModule C ⥤ HomologicalComplex C (ComplexShape.up (ZMod 1)) where
@@ -269,8 +281,9 @@ def toOnePeriodicComplex :
       comm' := fun _ _ _ ↦ φ.comm }
 
 variable (C) in
-/-- The differential module of a one-periodic complex `K`: the object `K.X 0` with the
-differential `K.d 0 0`. -/
+/-- The differential module of a one-periodic complex $`K`: the object
+{lean}`fun K : HomologicalComplex C (ComplexShape.up (ZMod 1)) => K.X 0` with the differential
+{lean}`fun K : HomologicalComplex C (ComplexShape.up (ZMod 1)) => K.d 0 0`. -/
 @[expose, implicit_reducible, simps]
 def ofOnePeriodicComplex :
     HomologicalComplex C (ComplexShape.up (ZMod 1)) ⥤ DifferentialModule C where
@@ -284,7 +297,7 @@ def ofOnePeriodicComplex :
 
 variable (C) in
 /-- Differential modules are equivalent to one-periodic complexes, that is to homological
-complexes of shape `ComplexShape.up (ZMod 1)`. -/
+complexes of shape {lean}`ComplexShape.up (ZMod 1)`. -/
 def onePeriodicComplexEquivalence :
     DifferentialModule C ≌ HomologicalComplex C (ComplexShape.up (ZMod 1)) where
   functor := toOnePeriodicComplex C
@@ -346,8 +359,9 @@ instance [HasBinaryBiproducts C] : HasBinaryBiproducts (DifferentialModule C) :=
     (onePeriodicComplexEquivalence C).functor
   HasBinaryBiproducts.of_hasBinaryProducts
 
-/-- A homotopy between the one-periodic complexes of two morphisms `φ ψ : M ⟶ N` of differential
-modules is a single morphism `h : M.X ⟶ N.X` with `φ - ψ = d h + h d`. -/
+/-- A homotopy between the one-periodic complexes of two morphisms
+$`\varphi \psi : M \longrightarrow N` of differential modules is a single morphism $`h` from the
+object of $`M` to the object of $`N` with $`\varphi - \psi = d h + h d`. -/
 theorem nonempty_homotopy_toOnePeriodicComplex_map_iff {M N : DifferentialModule C}
     (φ ψ : M ⟶ N) :
     Nonempty (Homotopy ((toOnePeriodicComplex C).map φ) ((toOnePeriodicComplex C).map ψ)) ↔
@@ -372,9 +386,10 @@ section DifferentialObject
 variable [HasZeroMorphisms C] {S : Type*} [AddMonoidWithOne S] [HasShift C S]
   (e : shiftFunctor C (1 : S) ≅ 𝟭 C)
 
-/-- The differential object of a differential module `M`, for a natural isomorphism
-`e : shiftFunctor C 1 ≅ 𝟭 C`: the differential is `M.d ≫ e.inv.app M.X : M.X ⟶ M.X⟦1⟧`, and its
-shifted square vanishes because `M.d ≫ M.d = 0`. -/
+/-- The differential object of a differential module $`M`, for a natural isomorphism
+{lean}`e : shiftFunctor C 1 ≅ 𝟭 C`: the differential is
+{lean}`fun M : DifferentialModule C => (M.d ≫ e.inv.app M.X : M.X ⟶ M.X⟦1⟧)`, and its shifted square
+vanishes because {lean}`∀ M : DifferentialModule C, M.d ≫ M.d = 0`. -/
 @[expose, implicit_reducible, simps]
 def toDifferentialObject : DifferentialModule C ⥤ DifferentialObject S C where
   obj M :=
@@ -389,8 +404,9 @@ def toDifferentialObject : DifferentialModule C ⥤ DifferentialObject S C where
         rw [assoc, ← e.inv.naturality]
         simp }
 
-/-- The differential module of a differential object `Y`, for a natural isomorphism
-`e : shiftFunctor C 1 ≅ 𝟭 C`: the differential is `Y.d ≫ e.hom.app Y.obj : Y.obj ⟶ Y.obj`. -/
+/-- The differential module of a differential object $`Y`, for a natural isomorphism
+{lean}`e : shiftFunctor C 1 ≅ 𝟭 C`: the differential is
+{lean}`fun Y : DifferentialObject S C => (Y.d ≫ e.hom.app Y.obj : Y.obj ⟶ Y.obj)`. -/
 @[expose, implicit_reducible, simps]
 def ofDifferentialObject : DifferentialObject S C ⥤ DifferentialModule C where
   obj Y :=
@@ -407,8 +423,8 @@ def ofDifferentialObject : DifferentialObject S C ⥤ DifferentialModule C where
         simp only [Functor.id_obj, Functor.id_map] at this
         rw [assoc, ← this, DifferentialObject.Hom.comm_assoc] }
 
-/-- For a natural isomorphism `e : shiftFunctor C 1 ≅ 𝟭 C`, differential modules are equivalent to
-Mathlib's differential objects `DifferentialObject S C`. -/
+/-- For a natural isomorphism {lean}`e : shiftFunctor C 1 ≅ 𝟭 C`, differential modules are
+equivalent to Mathlib's differential objects {lean}`DifferentialObject S C`. -/
 def differentialObjectEquivalence : DifferentialModule C ≌ DifferentialObject S C where
   functor := toDifferentialObject e
   inverse := ofDifferentialObject e
@@ -433,9 +449,11 @@ section ForgetParity
 variable [HasZeroMorphisms C] [HasBinaryBiproducts C]
 
 variable (C) in
-/-- The differential module obtained by forgetting the parity of a two-periodic complex `K`: the
-object `K.X 0 ⊞ K.X 1`, with the differential whose components are `K.d 0 1 : K.X 0 ⟶ K.X 1`
-and `K.d 1 0 : K.X 1 ⟶ K.X 0`. -/
+/-- The differential module obtained by forgetting the parity of a two-periodic complex $`K`: the
+object {lean}`fun K : HomologicalComplex C (ComplexShape.up (ZMod 2)) => K.X 0 ⊞ K.X 1`, with the
+differential whose components are
+{lean}`fun K : HomologicalComplex C (ComplexShape.up (ZMod 2)) => (K.d 0 1 : K.X 0 ⟶ K.X 1)` and
+{lean}`fun K : HomologicalComplex C (ComplexShape.up (ZMod 2)) => (K.d 1 0 : K.X 1 ⟶ K.X 0)`. -/
 @[expose, implicit_reducible, simps obj_X map_f]
 noncomputable def forgetParity :
     HomologicalComplex C (ComplexShape.up (ZMod 2)) ⥤ DifferentialModule C where

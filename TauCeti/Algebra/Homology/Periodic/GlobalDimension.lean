@@ -9,47 +9,51 @@ public import TauCeti.Algebra.Homology.Homotopy
 public import TauCeti.Algebra.Homology.HomologicalComplex.Projective.Cycles
 public import TauCeti.Algebra.Homology.Split
 public import TauCeti.Algebra.Homology.Periodic.HomotopicallyProjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Periodic complexes of projectives in finite global dimension
 
 In an abelian category with enough projectives in which every object has projective dimension
-`< d`, every periodic complex with projective terms is homotopically projective
-(`TauCeti.PeriodicComplex.isHomotopicallyProjective_of_projective`). Morphisms out of it into an
-acyclic periodic complex are null-homotopic, so the periodic Verdier localization is bijective on
-morphisms out of it, and quasi-isomorphisms between such complexes are homotopy equivalences
-(`TauCeti.PeriodicComplex.IsHomotopicallyProjective.quasiIso_iff`).
+$`< d`, every periodic complex with projective terms is homotopically projective
+({forward}`TauCeti.PeriodicComplex.isHomotopicallyProjective_of_projective`). Morphisms out of it
+into an acyclic periodic complex are null-homotopic, so the periodic Verdier localization is
+bijective on morphisms out of it, and quasi-isomorphisms between such complexes are homotopy
+equivalences ({name}`TauCeti.PeriodicComplex.IsHomotopicallyProjective.quasiIso_iff`).
 
-The bound on projective dimensions cannot be dropped: over the dual numbers `k[ε]`, which have
-infinite global dimension, multiplication by `ε` on `k[ε]` is a periodic complex with free terms
-which is not homotopically projective
-(`TauCeti.not_isHomotopicallyProjective_dualNumberPeriodicComplex`).
+The bound on projective dimensions cannot be dropped: over the dual numbers $`k[\varepsilon]`, which
+have infinite global dimension, multiplication by $`\varepsilon` on $`k[\varepsilon]` is a periodic
+complex with free terms which is not homotopically projective
+({name (scope := "TauCeti.Algebra.Homology.Periodic.Examples")}`TauCeti.not_isHomotopicallyProjective_dualNumberPeriodicComplex`).
 
-The proof inducts on a bound `< m + 1` for the projective dimensions of the cycles of the acyclic
-target `L` (`TauCeti.PeriodicComplex.nonempty_homotopy_zero_of_hasProjectiveDimensionLT`).
-When the cycles of `L` are projective, `L` itself is contractible. Otherwise, choose a
-degreewise epimorphism `π : Q ⟶ L` from a contractible complex with projective terms. Its kernel
-`N` is acyclic, and the cycles of `N` are syzygies of those of `L`, so they satisfy the bound
-`< m`. Given `f : K ⟶ L`, lift it degreewise along `π` to `g : Kⁱ ⟶ Qⁱ`. The failure of `g` to
-commute with the differentials is a chain map `K⟦-1⟧ ⟶ N`, null-homotopic by induction, and the
-homotopy corrects `g` into a chain map `K ⟶ Q` lifting `f`. Since `Q` is contractible, `f` is
-null-homotopic (`TauCeti.PeriodicComplex.nonempty_homotopy_zero_of_epi`). No positivity of the
-period is needed. At period zero, where `ZMod 0` is integer indexing, this is the
-K-projectivity of unbounded complexes of projectives in finite global dimension.
+The proof inducts on a bound $`< m + 1` for the projective dimensions of the cycles of the acyclic
+target $`L` ({forward}`TauCeti.PeriodicComplex.nonempty_homotopy_zero_of_hasProjectiveDimensionLT`).
+When the cycles of $`L` are projective, $`L` itself is contractible. Otherwise, choose a degreewise
+epimorphism $`\pi : Q \longrightarrow L` from a contractible complex with projective terms. Its
+kernel $`N` is acyclic, and the cycles of $`N` are syzygies of those of $`L`, so they satisfy the
+bound $`< m`. Given $`f : K \longrightarrow L`, lift it degreewise along $`\pi` to
+$`g : K^i \longrightarrow Q^i`. The failure of $`g` to commute with the differentials is a chain map
+$`K[-1] \longrightarrow N`, null-homotopic by induction, and the homotopy corrects $`g` into a chain
+map $`K \longrightarrow Q` lifting $`f`. Since $`Q` is contractible, $`f` is null-homotopic
+({name}`TauCeti.PeriodicComplex.nonempty_homotopy_zero_of_epi`). No positivity of the period is
+needed. At period zero, where {lean}`ZMod 0` is integer indexing, this is the K-projectivity of
+unbounded complexes of projectives in finite global dimension.
 
 ## Main results
 
-* `TauCeti.PeriodicComplex.nonempty_homotopy_zero_of_hasProjectiveDimensionLT`: a morphism from a
-  periodic complex of projectives to an acyclic periodic complex whose cycles have bounded
+* {forward}`TauCeti.PeriodicComplex.nonempty_homotopy_zero_of_hasProjectiveDimensionLT`: a morphism
+  from a periodic complex of projectives to an acyclic periodic complex whose cycles have bounded
   projective dimension is null-homotopic.
-* `TauCeti.PeriodicComplex.isHomotopicallyProjective_of_projective`: in finite global dimension,
-  periodic complexes of projectives are homotopically projective.
+* {forward}`TauCeti.PeriodicComplex.isHomotopicallyProjective_of_projective`: in finite global
+  dimension, periodic complexes of projectives are homotopically projective.
 
 ## References
 
-* T. Stai, *The triangulated hull of periodic complexes*, Mathematical Research Letters **25**
+* T. Stai, _The triangulated hull of periodic complexes_, Mathematical Research Letters *25*
   (2018), 199–236, Section 3, Proposition 3.10.
-* N. Spaltenstein, *Resolutions of unbounded complexes*, Compositio Mathematica **65** (1988),
+* N. Spaltenstein, _Resolutions of unbounded complexes_, Compositio Mathematica *65* (1988),
   121–154, for K-projectivity of complexes of projectives in finite global dimension.
 -/
 
@@ -97,7 +101,7 @@ private lemma nonempty_homotopy_zero_of_hasProjectiveDimensionLT_succ (m : ℕ) 
     exact nonempty_homotopy_zero_of_epi π hQ (ih hN hNZ) f
 
 /-- A morphism from a periodic complex of projectives to an acyclic periodic complex whose cycles
-all have projective dimension `< d` is null-homotopic. -/
+all have projective dimension $`< d` is null-homotopic. -/
 theorem nonempty_homotopy_zero_of_hasProjectiveDimensionLT {K L : CochainComplex C (ZMod n)}
     [∀ i, Projective (K.X i)] (hL : L.Acyclic) (d : ℕ)
     (hd : ∀ i, HasProjectiveDimensionLT (L.cycles i) d) (f : K ⟶ L) :
@@ -106,7 +110,7 @@ theorem nonempty_homotopy_zero_of_hasProjectiveDimensionLT {K L : CochainComplex
     (fun i ↦ hasProjectiveDimensionLT_of_ge _ d (d + 1) (by lia)) f
 
 /-- In an abelian category with enough projectives in which every object has projective dimension
-`< d`, every periodic complex of projectives is homotopically projective. -/
+$`< d`, every periodic complex of projectives is homotopically projective. -/
 theorem isHomotopicallyProjective_of_projective (d : ℕ)
     (hd : ∀ X : C, HasProjectiveDimensionLT X d) (K : CochainComplex C (ZMod n))
     [∀ i, Projective (K.X i)] : IsHomotopicallyProjective K where

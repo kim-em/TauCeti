@@ -10,52 +10,56 @@ public import TauCeti.RingTheory.Spectrum.Prime.Grauert
 
 import TauCeti.Algebra.Category.ModuleCat.ExtendScalars.Kernel
 import TauCeti.RingTheory.Flat.Reduced.ConstantRank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Grauert's theorem for a complex of modules
 
-Let `R` be a reduced ring and `K` a complex of `R`-modules, and fix a degree `j` with previous
-degree `i` and next degree `k`. Suppose that `K.X i` is finite, `K.X j` finitely presented and
-`K.X k` finite projective, and that the dimension of the homology in degree `j` of the fibre
-`κ(p) ⊗_R K` is a locally constant function of `p ∈ Spec R`. Then:
+Let $`R` be a reduced ring and $`K` a complex of $`R`-modules, and fix a degree $`j` with previous
+degree $`i` and next degree $`k`. Suppose that $`K_i` is finite, $`K_j` finitely presented and
+$`K_k` finite projective, and that the dimension of the homology in degree $`j` of the fibre
+$`\kappa(p) \otimes_R K` is a locally constant function of $`p \in \operatorname{Spec} R`. Then:
 
-* the homology `H_j(K)` is a finite projective `R`-module
-  (`HomologicalComplex.projective_homology_of_isLocallyConstant`,
-  `HomologicalComplex.finite_homology_of_isLocallyConstant`), whose rank at `p` is the dimension
-  of the fibre homology at `p`
-  (`HomologicalComplex.rankAtStalk_homology_eq_finrank_fiber_homology_of_isLocallyConstant`);
-* its formation commutes with every base change: for every `R`-algebra `S`,
-  `S ⊗_R H_j(K) ≅ H_j(S ⊗_R K)`
-  (`HomologicalComplex.homologyBaseChange_bijective_of_isLocallyConstant`);
-* so does the homology in the previous degree `i`, when `K.X j` is flat:
-  `S ⊗_R H_i(K) ≅ H_i(S ⊗_R K)`
-  (`HomologicalComplex.homologyBaseChange_bijective_prev_of_isLocallyConstant`);
-  if moreover `K.X i` is flat and the differential into degree `i` is zero, `H_i(K)` is flat
-  (`HomologicalComplex.flat_homology_prev_of_isLocallyConstant`).
+* the homology $`H_j(K)` is a finite projective $`R`-module
+  ({forward}`HomologicalComplex.projective_homology_of_isLocallyConstant`,
+  {forward}`HomologicalComplex.finite_homology_of_isLocallyConstant`), whose rank at $`p` is the
+  dimension of the fibre homology at $`p`
+  ({forward}`HomologicalComplex.rankAtStalk_homology_eq_finrank_fiber_homology_of_isLocallyConstant`);
+* its formation commutes with every base change: for every $`R`-algebra $`S`,
+  $`S \otimes_R H_j(K) \cong H_j(S \otimes_R K)`
+  ({forward}`HomologicalComplex.homologyBaseChange_bijective_of_isLocallyConstant`);
+* so does the homology in the previous degree $`i`, when $`K_j` is flat:
+  $`S \otimes_R H_i(K) \cong H_i(S \otimes_R K)`
+  ({forward}`HomologicalComplex.homologyBaseChange_bijective_prev_of_isLocallyConstant`); if
+  moreover $`K_i` is flat and the differential into degree $`i` is zero, $`H_i(K)` is flat
+  ({forward}`HomologicalComplex.flat_homology_prev_of_isLocallyConstant`).
 
-The last two hold whenever the cokernel `K.X j ⧸ range d` of the differential into degree `j` is
-flat (`HomologicalComplex.homologyBaseChange_bijective_of_flat_quotient`,
-`HomologicalComplex.flat_homology_prev_of_flat_quotient` in
-`TauCeti.Algebra.Homology.ModuleCat.FlatQuotient`), with no hypothesis on `R`.
+The last two hold whenever the cokernel $`K_j / \operatorname{range}(d)` of the differential into
+degree $`j` is flat ({name}`HomologicalComplex.homologyBaseChange_bijective_of_flat_quotient`,
+{name}`HomologicalComplex.flat_homology_prev_of_flat_quotient` in
+{module}`TauCeti.Algebra.Homology.ModuleCat.FlatQuotient`), with no hypothesis on $`R`.
 
 This is the form in which the algebraic Grauert theorem
-`LinearMap.homologyBaseChange_bijective_of_isLocallyConstant_finrank_fiber_homology` applies to a
-complex in `ModuleCat R`, whose base change is taken with `ModuleCat.extendScalars`, as for the
-finite projective complex computing the cohomology of every base change of a flat family of
-coherent sheaves (`TauCeti.AlgebraicGeometry.exists_finite_projective_complex_cohomology_pullback`).
-The homology of `K` and of `S ⊗_R K` is identified with kernels modulo images by
-`HomologicalComplex.homologyLinearEquiv` and
-`HomologicalComplex.homologyExtendScalarsLinearEquiv`.
+{name}`LinearMap.homologyBaseChange_bijective_of_isLocallyConstant_finrank_fiber_homology` applies
+to a complex of $`R`-modules in {name}`ModuleCat`, whose base change is taken with
+{name}`ModuleCat.extendScalars`, as for the finite projective complex computing the cohomology of
+every base change of a flat family of coherent sheaves
+({name (scope := "TauCeti.AlgebraicGeometry.Cohomology.Cech.FiniteProjective")}`TauCeti.AlgebraicGeometry.exists_finite_projective_complex_cohomology_pullback`).
+The homology of $`K` and of $`S \otimes_R K` is identified with kernels modulo images by
+{name}`HomologicalComplex.homologyLinearEquiv` and
+{name}`HomologicalComplex.homologyExtendScalarsLinearEquiv`.
 
 For a cochain complex, the fibre-dimension hypothesis at degree zero also identifies the
 kernel of the differential from degree zero to degree one after arbitrary extension of scalars
 via the canonical kernel comparison
-(`HomologicalComplex.isIso_kernelComparison_d_zero_one_of_isLocallyConstant`).
+({forward}`HomologicalComplex.isIso_kernelComparison_d_zero_one_of_isLocallyConstant`).
 
 ## References
 
-* D. Mumford, *Abelian Varieties*, §5, Corollary 2.
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Theorem III.12.9.
+* D. Mumford, _Abelian Varieties_, §5, Corollary 2.
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Theorem III.12.9.
 -/
 
 public section
@@ -88,9 +92,10 @@ lemma isLocallyConstant_finrank_fiber_homology_of_isLocallyConstant :
   convert h using 2 with p
   exact (K.finrank_homology_extendScalars_eq hi hk p).symm
 
-/-- **Grauert's theorem: homology is finite.** Over a reduced ring, if `K.X j` is finite and
-`K.X k` finite projective and the homology of the fibres `κ(p) ⊗_R K` in degree `j` has locally
-constant dimension, then the homology of `K` in degree `j` is a finite `R`-module. -/
+/-- *Grauert's theorem: homology is finite.* Over a reduced ring, if {lean}`K.X j` is finite and
+{lean}`K.X k` finite projective and the homology of the fibres $`\kappa(p) \otimes_R K` in degree
+{lean}`j` has locally constant dimension, then the homology of {lean}`K` in degree {lean}`j` is a
+finite {lean}`R`-module. -/
 theorem finite_homology_of_isLocallyConstant [Module.Finite R (K.X j)] [Module.Finite R (K.X k)]
     [Module.Projective R (K.X k)] : Module.Finite R (K.homology j) := by
   let e := K.homologyLinearEquiv hi hk
@@ -99,10 +104,10 @@ theorem finite_homology_of_isLocallyConstant [Module.Finite R (K.X j)] [Module.F
     (K.isLocallyConstant_finrank_fiber_homology_of_isLocallyConstant hi hk h)
   exact Module.Finite.equiv e.symm
 
-/-- **Grauert's theorem: homology is projective.** Over a reduced ring, if `K.X i` is finite,
-`K.X j` finitely presented and `K.X k` finite projective, and the homology of the fibres
-`κ(p) ⊗_R K` in degree `j` has locally constant dimension, then the homology of `K` in degree `j`
-is a projective `R`-module. -/
+/-- *Grauert's theorem: homology is projective.* Over a reduced ring, if {lean}`K.X i` is finite,
+{lean}`K.X j` finitely presented and {lean}`K.X k` finite projective, and the homology of the fibres
+$`\kappa(p) \otimes_R K` in degree {lean}`j` has locally constant dimension, then the homology of
+{lean}`K` in degree {lean}`j` is a projective {lean}`R`-module. -/
 theorem projective_homology_of_isLocallyConstant [Module.Finite R (K.X i)]
     [Module.FinitePresentation R (K.X j)] [Module.Finite R (K.X k)]
     [Module.Projective R (K.X k)] : Module.Projective R (K.homology j) := by
@@ -112,10 +117,11 @@ theorem projective_homology_of_isLocallyConstant [Module.Finite R (K.X i)]
     (K.isLocallyConstant_finrank_fiber_homology_of_isLocallyConstant hi hk h)
   exact Module.Projective.of_equiv e.symm
 
-/-- **Grauert's theorem: homology commutes with base change.** Over a reduced ring, if `K.X j` is
-finite and `K.X k` finite projective, and the homology of the fibres `κ(p) ⊗_R K` in degree `j`
-has locally constant dimension, then for every `R`-algebra `S` the canonical comparison
-`S ⊗_R H_j(K) → H_j(S ⊗_R K)` is bijective. -/
+/-- *Grauert's theorem: homology commutes with base change.* Over a reduced ring, if {lean}`K.X j`
+is finite and {lean}`K.X k` finite projective, and the homology of the fibres
+$`\kappa(p) \otimes_R K` in degree {lean}`j` has locally constant dimension, then for every
+{lean}`R`-algebra {lean}`S` the canonical comparison $`S \otimes_R H_j(K) \to H_j(S \otimes_R K)` is
+bijective. -/
 theorem homologyBaseChange_bijective_of_isLocallyConstant
     [Module.Finite R (K.X j)] [Module.Finite R (K.X k)]
     [Module.Projective R (K.X k)] (S : Type u) [CommRing S] [Algebra R S] :
@@ -125,10 +131,10 @@ theorem homologyBaseChange_bijective_of_isLocallyConstant
       K.hom_d_comp_hom_d
       (K.isLocallyConstant_finrank_fiber_homology_of_isLocallyConstant hi hk h))
 
-/-- **Grauert's theorem: the rank of homology.** Over a reduced ring, if `K.X j` is finite and
-`K.X k` finite projective, and the homology of the fibres `κ(p) ⊗_R K` in degree `j` has locally
-constant dimension, then the rank of `H_j(K)` at `p` is the dimension of the homology in degree
-`j` of the fibre `κ(p) ⊗_R K`. -/
+/-- *Grauert's theorem: the rank of homology.* Over a reduced ring, if {lean}`K.X j` is finite and
+{lean}`K.X k` finite projective, and the homology of the fibres $`\kappa(p) \otimes_R K` in degree
+{lean}`j` has locally constant dimension, then the rank of $`H_j(K)` at {lean}`p` is the dimension
+of the homology in degree {lean}`j` of the fibre $`\kappa(p) \otimes_R K`. -/
 theorem rankAtStalk_homology_eq_finrank_fiber_homology_of_isLocallyConstant
     [Module.Finite R (K.X j)] [Module.Finite R (K.X k)] [Module.Projective R (K.X k)]
     (p : PrimeSpectrum R) :
@@ -140,11 +146,12 @@ theorem rankAtStalk_homology_eq_finrank_fiber_homology_of_isLocallyConstant
   exact LinearMap.rankAtStalk_homology_eq_finrank_fiber_homology K.hom_d_comp_hom_d
     (K.isLocallyConstant_finrank_fiber_homology_of_isLocallyConstant hi hk h) p
 
-/-- **Grauert's theorem: the previous homology commutes with base change.** Over a reduced ring,
-if `K.X j` is finite and `K.X k` finite projective, and the homology of the fibres `κ(p) ⊗_R K` in
-degree `j` has locally constant dimension and `K.X j` is flat, then for every `R`-algebra `S` the
-canonical comparison `S ⊗_R H_i(K) → H_i(S ⊗_R K)` in the degree `i` before `j` is bijective.
-No finiteness is needed in degree `i` or below. -/
+/-- *Grauert's theorem: the previous homology commutes with base change.* Over a reduced ring, if
+{lean}`K.X j` is finite and {lean}`K.X k` finite projective, and the homology of the fibres
+$`\kappa(p) \otimes_R K` in degree {lean}`j` has locally constant dimension and {lean}`K.X j` is
+flat, then for every {lean}`R`-algebra {lean}`S` the canonical comparison
+$`S \otimes_R H_i(K) \to H_i(S \otimes_R K)` in the degree {lean}`i` before {lean}`j` is bijective.
+No finiteness is needed in degree {lean}`i` or below. -/
 theorem homologyBaseChange_bijective_prev_of_isLocallyConstant {i' : ι} (hi' : c.prev i = i')
     (hij : c.next i = j) [Module.Finite R (K.X j)] [Module.Flat R (K.X j)]
     [Module.Finite R (K.X k)] [Module.Projective R (K.X k)]
@@ -156,11 +163,12 @@ theorem homologyBaseChange_bijective_prev_of_isLocallyConstant {i' : ι} (hi' : 
     (K.isLocallyConstant_finrank_fiber_homology_of_isLocallyConstant hi hk h)
   exact K.homologyBaseChange_bijective_of_flat_quotient hi' hij S
 
-/-- **Grauert's theorem: the previous homology is flat when it is a kernel.** Over a reduced ring,
-if `K.X j` is finite and `K.X k` finite projective, and the homology of the fibres `κ(p) ⊗_R K` in
-degree `j` has locally constant dimension, and `K.X i`, `K.X j` are flat and the differential into
-degree `i` is zero, then the homology of `K` in degree `i`, the kernel of `d : K.X i → K.X j`, is
-flat. This applies to the lowest degree of a complex concentrated in nonnegative degrees. -/
+/-- *Grauert's theorem: the previous homology is flat when it is a kernel.* Over a reduced ring, if
+{lean}`K.X j` is finite and {lean}`K.X k` finite projective, and the homology of the fibres
+$`\kappa(p) \otimes_R K` in degree {lean}`j` has locally constant dimension, and {lean}`K.X i`,
+{lean}`K.X j` are flat and the differential into degree {lean}`i` is zero, then the homology of
+{lean}`K` in degree {lean}`i`, the kernel of {lean}`(K.d i j : K.X i ⟶ K.X j)`, is flat. This
+applies to the lowest degree of a complex concentrated in nonnegative degrees. -/
 theorem flat_homology_prev_of_isLocallyConstant {i' : ι} (hi' : c.prev i = i')
     (hij : c.next i = j) (hd : K.d i' i = 0) [Module.Flat R (K.X i)] [Module.Finite R (K.X j)]
     [Module.Flat R (K.X j)] [Module.Finite R (K.X k)] [Module.Projective R (K.X k)] :

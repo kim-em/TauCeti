@@ -8,52 +8,74 @@ module
 public import TauCeti.Algebra.Lie.CartanInvolution.RealRank
 public import TauCeti.Algebra.Lie.CartanInvolution.Reductive.Basic
 public import TauCeti.Algebra.Lie.CartanInvolution.RestrictedRoot.Center
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Maximal abelian subspaces of `𝔭` for a reductive Lie algebra
+# Maximal abelian subspaces of $`\mathfrak{p}` for a reductive Lie algebra
 
-Let `θ` be an automorphism of a Lie algebra `𝔤₀ = 𝔷(𝔤₀) ⊕ [𝔤₀, 𝔤₀]`, for instance a reductive
-Cartan involution of a reductive Lie algebra, with `-1`-eigenspace `𝔭`. Every automorphism
-preserves the centre and the derived algebra, so `θ` restricts to an automorphism
-`θ_D = θ.derivedSeriesCongr 1` of `[𝔤₀, 𝔤₀]`, and `𝔭` splits as `(𝔭 ∩ 𝔷(𝔤₀)) ⊕ (𝔭 ∩ [𝔤₀, 𝔤₀])`,
-the second summand being the `-1`-eigenspace of `θ_D`.
+Let $`\theta` be an automorphism of a Lie algebra
+$`\mathfrak{g}_0 = \mathfrak{z}(\mathfrak{g}_0) \oplus [\mathfrak{g}_0, \mathfrak{g}_0]`, for
+instance a reductive Cartan involution of a reductive Lie algebra, with $`-1`-eigenspace
+$`\mathfrak{p}`. Every automorphism preserves the centre and the derived algebra, so $`\theta`
+restricts to an automorphism $`\theta_D`, obtained by applying {name}`LieEquiv.derivedSeriesCongr`
+to $`\theta` with $`1`, of $`[\mathfrak{g}_0, \mathfrak{g}_0]`, and $`\mathfrak{p}` splits as
+$`(\mathfrak{p} \cap \mathfrak{z}(\mathfrak{g}_0)) \oplus (\mathfrak{p} \cap [\mathfrak{g}_0, \mathfrak{g}_0])`,
+the second summand being the $`-1`-eigenspace of $`\theta_D`.
 
-The maximal abelian subspaces of `𝔭` split in the same way. A maximal abelian subspace `𝔞` of `𝔭`
-contains `𝔭 ∩ 𝔷(𝔤₀)`, which is central, so `𝔞 = (𝔭 ∩ 𝔷(𝔤₀)) ⊕ (𝔞 ∩ [𝔤₀, 𝔤₀])`, and
-`𝔞 ∩ [𝔤₀, 𝔤₀]` is a maximal abelian subspace of the `-1`-eigenspace of `θ_D`. Conversely, for
-every maximal abelian subspace `𝔞'` of the `-1`-eigenspace of `θ_D`, `(𝔭 ∩ 𝔷(𝔤₀)) ⊕ 𝔞'` is a
-maximal abelian subspace of `𝔭`. Hence `dim 𝔞 = dim (𝔭 ∩ 𝔷(𝔤₀)) + dim 𝔞'`.
+The maximal abelian subspaces of $`\mathfrak{p}` split in the same way. A maximal abelian subspace
+$`\mathfrak{a}` of $`\mathfrak{p}` contains $`\mathfrak{p} \cap \mathfrak{z}(\mathfrak{g}_0)`, which
+is central, so
+$`\mathfrak{a} = (\mathfrak{p} \cap \mathfrak{z}(\mathfrak{g}_0)) \oplus (\mathfrak{a} \cap [\mathfrak{g}_0, \mathfrak{g}_0])`,
+and $`\mathfrak{a} \cap [\mathfrak{g}_0, \mathfrak{g}_0]` is a maximal abelian subspace of the
+$`-1`-eigenspace of $`\theta_D`. Conversely, for every maximal abelian subspace $`\mathfrak{a}'` of
+the $`-1`-eigenspace of $`\theta_D`,
+$`(\mathfrak{p} \cap \mathfrak{z}(\mathfrak{g}_0)) \oplus \mathfrak{a}'` is a maximal abelian
+subspace of $`\mathfrak{p}`. Hence
+$`\dim \mathfrak{a} = \dim (\mathfrak{p} \cap \mathfrak{z}(\mathfrak{g}_0)) + \dim \mathfrak{a}'`.
 
-For a reductive Cartan involution `θ` of a real Lie algebra, `θ_D` is a Cartan involution of the
-semisimple algebra `[𝔤₀, 𝔤₀]`, so `dim 𝔞' ≤ realRank [𝔤₀, 𝔤₀]`, and the split centre `𝔭 ∩ 𝔷(𝔤₀)`
-is counted on top of it. The second summand depends on `θ`: on the abelian Lie algebra `ℝ`, the
-identity gives `𝔭 = 0` and `-1` gives `𝔭 = ℝ`. This is why the real rank is defined through
-Cartan involutions of semisimple algebras only.
+For a reductive Cartan involution $`\theta` of a real Lie algebra, $`\theta_D` is a Cartan
+involution of the semisimple algebra $`[\mathfrak{g}_0, \mathfrak{g}_0]`, so
+$`\dim \mathfrak{a}' \le \operatorname{realRank}([\mathfrak{g}_0, \mathfrak{g}_0])`, and the split
+centre $`\mathfrak{p} \cap \mathfrak{z}(\mathfrak{g}_0)` is counted on top of it. The second summand
+depends on $`\theta`: on the abelian Lie algebra $`\mathbb{R}`, the identity gives
+$`\mathfrak{p} = 0` and $`-1` gives $`\mathfrak{p} = \mathbb{R}`. This is why the real rank is
+defined through Cartan involutions of semisimple algebras only.
 
-The splitting of `𝔭` itself (`LieEquiv.cartanP_inf_center_sup_cartanP_inf_derivedSeries`) and the
-description of the `-1`-eigenspace of `θ_D` (`LieEquiv.cartanP_derivedSeriesCongr`) are in
-`TauCeti.Algebra.Lie.CartanInvolution.Reductive.Basic`.
+The splitting of $`\mathfrak{p}` itself
+({name}`LieEquiv.cartanP_inf_center_sup_cartanP_inf_derivedSeries`) and the description of the
+$`-1`-eigenspace of $`\theta_D` ({name}`LieEquiv.cartanP_derivedSeriesCongr`) are in
+{module}`TauCeti.Algebra.Lie.CartanInvolution.Reductive.Basic`.
 
 ## Main results
 
-* `LieEquiv.IsMaximalAbelianInP.cartanP_inf_center_sup_inf_derivedSeries`:
-  `𝔞 = (𝔭 ∩ 𝔷(𝔤₀)) + (𝔞 ∩ [𝔤₀, 𝔤₀])` for a maximal abelian subspace `𝔞` of `𝔭`.
-* `LieEquiv.IsMaximalAbelianInP.comap_subtype_derivedSeries`: `𝔞 ∩ [𝔤₀, 𝔤₀]` is a maximal abelian
-  subspace of the `-1`-eigenspace of `θ_D`.
-* `LieEquiv.isMaximalAbelianInP_cartanP_inf_center_sup_map`: conversely `(𝔭 ∩ 𝔷(𝔤₀)) + 𝔞'` is
-  a maximal abelian subspace of `𝔭` for every maximal abelian subspace `𝔞'` of the
-  `-1`-eigenspace of `θ_D`.
-* `LieEquiv.comap_subtype_cartanP_inf_center_sup_map`: the part of `(𝔭 ∩ 𝔷(𝔤₀)) + 𝔞'` in
-  `[𝔤₀, 𝔤₀]` is `𝔞'`.
-* `LieEquiv.isMaximalAbelianInP_iff_existsUnique_eq_cartanP_inf_center_sup_map`: the maximal
-  abelian subspaces of `𝔭` are exactly the subspaces `(𝔭 ∩ 𝔷(𝔤₀)) + 𝔞'`, each for a unique `𝔞'`.
-* `LieEquiv.IsMaximalAbelianInP.finrank_eq_add`: `dim 𝔞 = dim (𝔭 ∩ 𝔷(𝔤₀)) + dim (𝔞 ∩ [𝔤₀, 𝔤₀])`.
-* `LieEquiv.IsMaximalAbelianInP.finrank_le_realRank_add`: for a reductive Cartan involution of
-  a finite-dimensional real Lie algebra, `dim 𝔞 ≤ realRank [𝔤₀, 𝔤₀] + dim (𝔭 ∩ 𝔷(𝔤₀))`.
+* {forward}`LieEquiv.IsMaximalAbelianInP.cartanP_inf_center_sup_inf_derivedSeries`:
+  $`\mathfrak{a} = (\mathfrak{p} \cap \mathfrak{z}(\mathfrak{g}_0)) + (\mathfrak{a} \cap [\mathfrak{g}_0, \mathfrak{g}_0])`
+  for a maximal abelian subspace $`\mathfrak{a}` of $`\mathfrak{p}`.
+* {forward}`LieEquiv.IsMaximalAbelianInP.comap_subtype_derivedSeries`:
+  $`\mathfrak{a} \cap [\mathfrak{g}_0, \mathfrak{g}_0]` is a maximal abelian subspace of the
+  $`-1`-eigenspace of $`\theta_D`.
+* {forward}`LieEquiv.isMaximalAbelianInP_cartanP_inf_center_sup_map`: conversely
+  $`(\mathfrak{p} \cap \mathfrak{z}(\mathfrak{g}_0)) + \mathfrak{a}'` is a maximal abelian subspace
+  of $`\mathfrak{p}` for every maximal abelian subspace $`\mathfrak{a}'` of the $`-1`-eigenspace of
+  $`\theta_D`.
+* {forward}`LieEquiv.comap_subtype_cartanP_inf_center_sup_map`: the part of
+  $`(\mathfrak{p} \cap \mathfrak{z}(\mathfrak{g}_0)) + \mathfrak{a}'` in
+  $`[\mathfrak{g}_0, \mathfrak{g}_0]` is $`\mathfrak{a}'`.
+* {forward}`LieEquiv.isMaximalAbelianInP_iff_existsUnique_eq_cartanP_inf_center_sup_map`: the
+  maximal abelian subspaces of $`\mathfrak{p}` are exactly the subspaces
+  $`(\mathfrak{p} \cap \mathfrak{z}(\mathfrak{g}_0)) + \mathfrak{a}'`, each for a unique
+  $`\mathfrak{a}'`.
+* {forward}`LieEquiv.IsMaximalAbelianInP.finrank_eq_add`:
+  $`\dim \mathfrak{a} = \dim (\mathfrak{p} \cap \mathfrak{z}(\mathfrak{g}_0)) + \dim (\mathfrak{a} \cap [\mathfrak{g}_0, \mathfrak{g}_0])`.
+* {forward}`LieEquiv.IsMaximalAbelianInP.finrank_le_realRank_add`: for a reductive Cartan involution
+  of a finite-dimensional real Lie algebra,
+  $`\dim \mathfrak{a} \le \operatorname{realRank}([\mathfrak{g}_0, \mathfrak{g}_0]) + \dim (\mathfrak{p} \cap \mathfrak{z}(\mathfrak{g}_0))`.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Progress in Mathematics 140,
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, 2nd ed., Progress in Mathematics 140,
   Birkhäuser, 2002, Chapter VI, §4 and Chapter VII, §2.
 -/
 
@@ -68,8 +90,10 @@ variable {R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L] {θ : L ≃ₗ�
 variable (hc : IsCompl (center R L) (derivedSeries R L 1))
 
 include hc in
-/-- A submodule `𝔟` of `𝔭` containing `𝔭 ∩ 𝔷(𝔤₀)` is `(𝔭 ∩ 𝔷(𝔤₀)) + (𝔟 ∩ [𝔤₀, 𝔤₀])`, by the
-modular law. -/
+/-- A submodule {lean}`𝔟` of $`\mathfrak{p}` containing
+$`\mathfrak{p} \cap \mathfrak{z}(\mathfrak{g}_0)` is
+$`(\mathfrak{p} \cap \mathfrak{z}(\mathfrak{g}_0)) + (\mathfrak{b} \cap [\mathfrak{g}_0, \mathfrak{g}_0])`,
+by the modular law. -/
 private theorem cartanP_inf_center_sup_inf_derivedSeries_of_le {𝔟 : Submodule R L}
     (h𝔟 : 𝔟 ≤ θ.cartanP) (hZ : θ.cartanP ⊓ (center R L).toSubmodule ≤ 𝔟) :
     θ.cartanP ⊓ (center R L).toSubmodule ⊔ 𝔟 ⊓ (derivedSeries R L 1).toSubmodule = 𝔟 := by
@@ -84,7 +108,8 @@ private theorem cartanP_inf_center_sup_inf_derivedSeries_of_le {𝔟 : Submodule
         (sup_inf_assoc_of_le _ hZ).symm
     _ = 𝔟 := inf_eq_right.mpr h𝔟le
 
-/-- The preimage in `[𝔤₀, 𝔤₀]` of an abelian subspace of `𝔤₀` is abelian. -/
+/-- The preimage in $`[\mathfrak{g}_0, \mathfrak{g}_0]` of an abelian subspace of $`\mathfrak{g}_0`
+is abelian. -/
 private theorem lie_eq_zero_of_mem_comap_subtype {𝔟 : Submodule R L}
     (hab : ∀ x ∈ 𝔟, ∀ y ∈ 𝔟, ⁅x, y⁆ = 0) {x y : derivedSeries R L 1}
     (hx : x ∈ 𝔟.comap (derivedSeries R L 1).toSubmodule.subtype)
@@ -95,8 +120,8 @@ private theorem lie_eq_zero_of_mem_comap_subtype {𝔟 : Submodule R L}
     rw [Submodule.subtype_apply, Submodule.subtype_apply] at h
     rwa [map_zero, LieHom.map_lie, LieIdeal.incl_apply, LieIdeal.incl_apply]
 
-/-- The sum of a central subspace `S` and the image of an abelian subspace of `[𝔤₀, 𝔤₀]` is
-abelian. -/
+/-- The sum of a central subspace {lean}`S` and the image of an abelian subspace of
+$`[\mathfrak{g}_0, \mathfrak{g}_0]` is abelian. -/
 private theorem lie_eq_zero_of_mem_sup_map {S : Submodule R L}
     (hS : S ≤ (center R L).toSubmodule) {𝔟 : Submodule R (derivedSeries R L 1)}
     (hab : ∀ x ∈ 𝔟, ∀ y ∈ 𝔟, ⁅x, y⁆ = 0) {x y : L}
@@ -117,16 +142,21 @@ namespace IsMaximalAbelianInP
 variable {𝔞 : Submodule R L}
 
 include hc in
-/-- **`𝔞 = (𝔭 ∩ 𝔷(𝔤₀)) + (𝔞 ∩ [𝔤₀, 𝔤₀])`** for a maximal abelian subspace `𝔞` of `𝔭`, when
-`𝔤₀ = 𝔷(𝔤₀) ⊕ [𝔤₀, 𝔤₀]`. The two summands meet trivially. -/
+/-- *$`\mathfrak{a} = (\mathfrak{p} \cap \mathfrak{z}(\mathfrak{g}_0)) + (\mathfrak{a} \cap [\mathfrak{g}_0, \mathfrak{g}_0])`*
+for a maximal abelian subspace {lean}`𝔞` of $`\mathfrak{p}`, when
+$`\mathfrak{g}_0 = \mathfrak{z}(\mathfrak{g}_0) \oplus [\mathfrak{g}_0, \mathfrak{g}_0]`. The two
+summands meet trivially. -/
 theorem cartanP_inf_center_sup_inf_derivedSeries (h𝔞 : θ.IsMaximalAbelianInP 𝔞) :
     θ.cartanP ⊓ (center R L).toSubmodule ⊔ 𝔞 ⊓ (derivedSeries R L 1).toSubmodule = 𝔞 :=
   cartanP_inf_center_sup_inf_derivedSeries_of_le hc h𝔞.le_cartanP h𝔞.cartanP_inf_center_le
 
 include hc in
-/-- **The derived part of a maximal abelian subspace of `𝔭` is maximal abelian.** For a maximal
-abelian subspace `𝔞` of `𝔭`, when `𝔤₀ = 𝔷(𝔤₀) ⊕ [𝔤₀, 𝔤₀]`, the subspace `𝔞 ∩ [𝔤₀, 𝔤₀]` of
-`[𝔤₀, 𝔤₀]` is a maximal abelian subspace of the `-1`-eigenspace of the restriction of `θ`. -/
+/-- *The derived part of a maximal abelian subspace of $`\mathfrak{p}` is maximal abelian.* For a
+maximal abelian subspace {lean}`𝔞` of $`\mathfrak{p}`, when
+$`\mathfrak{g}_0 = \mathfrak{z}(\mathfrak{g}_0) \oplus [\mathfrak{g}_0, \mathfrak{g}_0]`, the
+subspace $`\mathfrak{a} \cap [\mathfrak{g}_0, \mathfrak{g}_0]` of
+$`[\mathfrak{g}_0, \mathfrak{g}_0]` is a maximal abelian subspace of the $`-1`-eigenspace of the
+restriction of {lean}`θ`. -/
 theorem comap_subtype_derivedSeries (h𝔞 : θ.IsMaximalAbelianInP 𝔞) :
     (θ.derivedSeriesCongr 1).IsMaximalAbelianInP
       (𝔞.comap (derivedSeries R L 1).toSubmodule.subtype) := by
@@ -148,10 +178,12 @@ theorem comap_subtype_derivedSeries (h𝔞 : θ.IsMaximalAbelianInP 𝔞) :
 end IsMaximalAbelianInP
 
 include hc in
-/-- **Maximal abelian subspaces of `𝔭` from those of the derived algebra.** When
-`𝔤₀ = 𝔷(𝔤₀) ⊕ [𝔤₀, 𝔤₀]` and `𝔞'` is a maximal abelian subspace of the `-1`-eigenspace of the
-restriction of `θ` to `[𝔤₀, 𝔤₀]`, the subspace `(𝔭 ∩ 𝔷(𝔤₀)) + 𝔞'` is a maximal abelian subspace
-of `𝔭`. -/
+/-- *Maximal abelian subspaces of $`\mathfrak{p}` from those of the derived algebra.* When
+$`\mathfrak{g}_0 = \mathfrak{z}(\mathfrak{g}_0) \oplus [\mathfrak{g}_0, \mathfrak{g}_0]` and
+{lean}`𝔞'` is a maximal abelian subspace of the $`-1`-eigenspace of the restriction of {lean}`θ` to
+$`[\mathfrak{g}_0, \mathfrak{g}_0]`, the subspace
+$`(\mathfrak{p} \cap \mathfrak{z}(\mathfrak{g}_0)) + \mathfrak{a}'` is a maximal abelian subspace of
+$`\mathfrak{p}`. -/
 theorem isMaximalAbelianInP_cartanP_inf_center_sup_map {𝔞' : Submodule R (derivedSeries R L 1)}
     (h𝔞' : (θ.derivedSeriesCongr 1).IsMaximalAbelianInP 𝔞') :
     θ.IsMaximalAbelianInP
@@ -176,8 +208,9 @@ theorem isMaximalAbelianInP_cartanP_inf_center_sup_map {𝔞' : Submodule R (der
   exact sup_le_sup_left (map_mono h𝔟D) _
 
 include hc in
-/-- The derived part of `(𝔭 ∩ 𝔷(𝔤₀)) + 𝔞'` is `𝔞'`, for a subspace `𝔞'` of `[𝔤₀, 𝔤₀]`, when
-`𝔤₀ = 𝔷(𝔤₀) ⊕ [𝔤₀, 𝔤₀]`. -/
+/-- The derived part of $`(\mathfrak{p} \cap \mathfrak{z}(\mathfrak{g}_0)) + \mathfrak{a}'` is
+{lean}`𝔞'`, for a subspace {lean}`𝔞'` of $`[\mathfrak{g}_0, \mathfrak{g}_0]`, when
+$`\mathfrak{g}_0 = \mathfrak{z}(\mathfrak{g}_0) \oplus [\mathfrak{g}_0, \mathfrak{g}_0]`. -/
 theorem comap_subtype_cartanP_inf_center_sup_map (𝔞' : Submodule R (derivedSeries R L 1)) :
     (θ.cartanP ⊓ (center R L).toSubmodule ⊔
         𝔞'.map (derivedSeries R L 1).toSubmodule.subtype).comap
@@ -188,10 +221,13 @@ theorem comap_subtype_cartanP_inf_center_sup_map (𝔞' : Submodule R (derivedSe
     ((disjoint_iff_comap_eq_bot.mp (hcs.symm.disjoint.mono_right inf_le_right)).trans_le bot_le)
 
 include hc in
-/-- **The maximal abelian subspaces of `𝔭` for `𝔤₀ = 𝔷(𝔤₀) ⊕ [𝔤₀, 𝔤₀]`.** A subspace `𝔞` is a
-maximal abelian subspace of `𝔭` exactly when `𝔞 = (𝔭 ∩ 𝔷(𝔤₀)) + 𝔞'` for a maximal abelian
-subspace `𝔞'` of the `-1`-eigenspace of the restriction of `θ` to `[𝔤₀, 𝔤₀]`; this `𝔞'` is
-unique, namely `𝔞 ∩ [𝔤₀, 𝔤₀]`. -/
+/-- *The maximal abelian subspaces of $`\mathfrak{p}` for
+$`\mathfrak{g}_0 = \mathfrak{z}(\mathfrak{g}_0) \oplus [\mathfrak{g}_0, \mathfrak{g}_0]`.* A
+subspace {lean}`𝔞` is a maximal abelian subspace of $`\mathfrak{p}` exactly when
+$`\mathfrak{a} = (\mathfrak{p} \cap \mathfrak{z}(\mathfrak{g}_0)) + \mathfrak{a}'` for a maximal
+abelian subspace $`\mathfrak{a}'` of the $`-1`-eigenspace of the restriction of {lean}`θ` to
+$`[\mathfrak{g}_0, \mathfrak{g}_0]`; this $`\mathfrak{a}'` is unique, namely
+$`\mathfrak{a} \cap [\mathfrak{g}_0, \mathfrak{g}_0]`. -/
 theorem isMaximalAbelianInP_iff_existsUnique_eq_cartanP_inf_center_sup_map
     {𝔞 : Submodule R L} :
     θ.IsMaximalAbelianInP 𝔞 ↔ ∃! 𝔞' : Submodule R (derivedSeries R L 1),
@@ -208,10 +244,12 @@ namespace IsMaximalAbelianInP
 
 variable {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L] {θ : L ≃ₗ⁅K⁆ L} {𝔞 : Submodule K L}
 
-/-- **`dim 𝔞 = dim (𝔭 ∩ 𝔷(𝔤₀)) + dim (𝔞 ∩ [𝔤₀, 𝔤₀])`** for a finite-dimensional maximal abelian
-subspace `𝔞` of `𝔭`, when `𝔤₀ = 𝔷(𝔤₀) ⊕ [𝔤₀, 𝔤₀]`; the second summand is the dimension of a
-maximal abelian subspace of the `-1`-eigenspace of the restriction of `θ` to `[𝔤₀, 𝔤₀]`
-(`LieEquiv.IsMaximalAbelianInP.comap_subtype_derivedSeries`). -/
+/-- *$`\dim \mathfrak{a} = \dim (\mathfrak{p} \cap \mathfrak{z}(\mathfrak{g}_0)) + \dim (\mathfrak{a} \cap [\mathfrak{g}_0, \mathfrak{g}_0])`*
+for a finite-dimensional maximal abelian subspace {lean}`𝔞` of $`\mathfrak{p}`, when
+$`\mathfrak{g}_0 = \mathfrak{z}(\mathfrak{g}_0) \oplus [\mathfrak{g}_0, \mathfrak{g}_0]`; the second
+summand is the dimension of a maximal abelian subspace of the $`-1`-eigenspace of the restriction of
+{lean}`θ` to $`[\mathfrak{g}_0, \mathfrak{g}_0]`
+({name}`LieEquiv.IsMaximalAbelianInP.comap_subtype_derivedSeries`). -/
 theorem finrank_eq_add (hc : IsCompl (center K L) (derivedSeries K L 1))
     (h𝔞 : θ.IsMaximalAbelianInP 𝔞) [FiniteDimensional K 𝔞] :
     finrank K 𝔞 = finrank K ↥(θ.cartanP ⊓ (center K L).toSubmodule) +
@@ -229,10 +267,12 @@ theorem finrank_eq_add (hc : IsCompl (center K L) (derivedSeries K L 1))
   rw [h, inf_comm 𝔞, ← map_comap_subtype (derivedSeries K L 1).toSubmodule 𝔞,
     finrank_map_subtype_eq]
 
-/-- **The dimension of a maximal abelian subspace of `𝔭` for a reductive Cartan involution.** If
-`θ` is a reductive Cartan involution of a real Lie algebra `𝔤₀`, then every maximal abelian
-subspace `𝔞` of `𝔭` has `dim 𝔞 ≤ realRank [𝔤₀, 𝔤₀] + dim (𝔭 ∩ 𝔷(𝔤₀))`: the part of `𝔞` in
-`[𝔤₀, 𝔤₀]` is a maximal abelian subspace for the Cartan involution that `θ` restricts to. -/
+/-- *The dimension of a maximal abelian subspace of $`\mathfrak{p}` for a reductive Cartan
+involution.* If {lean}`θ` is a reductive Cartan involution of a real Lie algebra $`\mathfrak{g}_0`,
+then every maximal abelian subspace {lean}`𝔞` of $`\mathfrak{p}` has
+$`\dim \mathfrak{a} \le \operatorname{realRank}([\mathfrak{g}_0, \mathfrak{g}_0]) + \dim (\mathfrak{p} \cap \mathfrak{z}(\mathfrak{g}_0))`:
+the part of {lean}`𝔞` in $`[\mathfrak{g}_0, \mathfrak{g}_0]` is a maximal abelian subspace for the
+Cartan involution that {lean}`θ` restricts to. -/
 theorem finrank_le_realRank_add {L : Type*} [LieRing L] [LieAlgebra ℝ L] {θ : L ≃ₗ⁅ℝ⁆ L}
     {𝔞 : Submodule ℝ L} (hθ : θ.IsReductiveCartanInvolution) (h𝔞 : θ.IsMaximalAbelianInP 𝔞) :
     finrank ℝ 𝔞 ≤

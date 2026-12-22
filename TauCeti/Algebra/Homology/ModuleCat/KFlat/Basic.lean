@@ -11,18 +11,21 @@ public import Mathlib.RingTheory.Flat.Basic
 public import Mathlib.CategoryTheory.Monoidal.Closed.Braided
 import TauCeti.Algebra.Category.ModuleCat.AB
 import Mathlib.RingTheory.Flat.CategoryTheory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # K-flat complexes of flat modules
 
-Over a commutative ring `R`, specializing `TauCeti.Algebra.Homology.Monoidal.KFlat.Basic` via
-`Module.Flat` shows that any flat `R`-module in a single cohomological degree is K-flat
-(`CochainComplex.isKFlat_single_of_flat_moduleCat`), and any bounded-above cochain complex of flat
-`R`-modules is K-flat (`CochainComplex.isKFlat_of_boundedAbove_flat_moduleCat`).
+Over a commutative ring $`R`, specializing {module}`TauCeti.Algebra.Homology.Monoidal.KFlat.Basic`
+via {name}`Module.Flat` shows that any flat $`R`-module in a single cohomological degree is K-flat
+({forward}`CochainComplex.isKFlat_single_of_flat_moduleCat`), and any bounded-above cochain complex
+of flat $`R`-modules is K-flat ({forward}`CochainComplex.isKFlat_of_boundedAbove_flat_moduleCat`).
 
 ## References
 
-* N. Spaltenstein, *Resolutions of unbounded complexes*, Compositio Math. 65 (1988), 121–154.
+* N. Spaltenstein, _Resolutions of unbounded complexes_, Compositio Math. 65 (1988), 121–154.
 * [Stacks Project, Tag 064K](https://stacks.math.columbia.edu/tag/064K).
 -/
 
@@ -36,12 +39,12 @@ universe u
 
 variable {R : Type u} [CommRing R]
 
-/-- A flat `R`-module placed in a single cohomological degree `n` is K-flat. -/
+/-- A flat {lean}`R`-module placed in a single cohomological degree {lean}`n` is K-flat. -/
 instance isKFlat_single_of_flat_moduleCat (M : ModuleCat.{u} R) [Module.Flat R M] (n : ℤ) :
     IsKFlat ((single (ModuleCat.{u} R) (.up ℤ) n).obj M) :=
   isKFlat_single_of_flat M n
 
-/-- A bounded-above cochain complex of flat `R`-modules is K-flat. -/
+/-- A bounded-above cochain complex of flat {lean}`R`-modules is K-flat. -/
 theorem isKFlat_of_boundedAbove_flat_moduleCat (P : CochainComplex (ModuleCat.{u} R) ℤ) (b : ℤ)
     [P.IsStrictlyLE b] (hP : ∀ n, Module.Flat R (P.X n)) : P.IsKFlat :=
   letI := hP

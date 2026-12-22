@@ -11,23 +11,28 @@ public import Mathlib.LinearAlgebra.QuadraticForm.Basic
 import Mathlib.Algebra.CharP.Invertible
 import TauCeti.Algebra.Algebra.Unitization
 import TauCeti.Algebra.Jordan.Unitization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euclidean condition for Jordan algebras
 
-Over a real closed field, a finite-dimensional Jordan algebra is formally real exactly
-when its trace form is positive definite (`isFormallyReal_iff_posDef_traceForm`).
-For a unital algebra under the same hypotheses, this is also equivalent to the
-existence of a positive definite symmetric associative form
-(`formallyReal_iff_exists_associativeForm`).
+Over a real closed field, a finite-dimensional Jordan algebra is formally real exactly when its
+trace form is positive definite
+({forward (full := TauCeti.Jordan.isFormallyReal_iff_posDef_traceForm)}`isFormallyReal_iff_posDef_traceForm`).
+For a unital algebra under the same hypotheses, this is also equivalent to the existence of a
+positive definite symmetric associative form
+({forward (full := TauCeti.Jordan.formallyReal_iff_exists_associativeForm)}`formallyReal_iff_exists_associativeForm`).
 
-The trace of an element is the unnormalized trace of left multiplication. Adjoining a
-unit preserves this trace and lets us apply `spectralResolution` even in the nonunital
-case. In a complete system, `IsCompleteSystem.traceForm_sum_smul_sum_smul` pairs
-two linear combinations using the multiplication traces as weights. The Peirce
-dimensions give these weights in the spectral resolution.
-For the corresponding theory over the reals, see
-Faraut and Korányi, *Analysis on Symmetric Cones*, §III.1 and Proposition VIII.4.2.
+The trace of an element is the unnormalized trace of left multiplication. Adjoining a unit preserves
+this trace and lets us apply
+{forward_lean (ns := TauCeti.Jordan.IsCompleteSystem)}`spectralResolution` even in the nonunital
+case. In a complete system,
+{forward (full := TauCeti.Jordan.IsCompleteSystem.traceForm_sum_smul_sum_smul)}`IsCompleteSystem.traceForm_sum_smul_sum_smul`
+pairs two linear combinations using the multiplication traces as weights. The Peirce dimensions give
+these weights in the spectral resolution. For the corresponding theory over the reals, see Faraut
+and Korányi, _Analysis on Symmetric Cones_, §III.1 and Proposition VIII.4.2.
 -/
 
 public section
@@ -79,7 +84,7 @@ theorem isFormallyReal_iff_posDef_traceForm :
 
 end Positivity
 
-/-- **The Euclidean condition.** A finite-dimensional unital Jordan algebra over a real
+/-- *The Euclidean condition.* A finite-dimensional unital Jordan algebra over a real
 closed field is formally real exactly when it admits a positive definite symmetric
 bilinear form for which left multiplications are self-adjoint. -/
 theorem formallyReal_iff_exists_associativeForm

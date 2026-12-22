@@ -8,23 +8,28 @@ module
 public import TauCeti.Algebra.Homology.LinearHomComplex.Basic
 public import TauCeti.Algebra.Homology.HomotopyCategory.MappingCocone.Basic
 
+set_option doc.verso true
+
 /-!
 # The linear Hom complex out of a mapping cocone
 
-For a cochain map `f : X ⟶ Y`, restriction along the two inclusions identifies
-`linearHomComplex R (mappingCocone f) Z` with the mapping cone of precomposition by `f`. In degree
-`n` the coordinates are restriction along `mappingCocone.inl f` to a degree-`n` cochain on `X`, and
-`(-1) ^ n` times restriction along the degree-one inclusion `mappingCocone.inr f` to a
-degree-`(n + 1)` cochain on `Y`. The sign makes this an isomorphism for Mathlib's differentials.
+For a cochain map $`f : X \longrightarrow Y`, restriction along the two inclusions identifies
+$`\operatorname{linearHomComplex}(R, \operatorname{mappingCocone}(f), Z)` with the mapping cone of
+precomposition by $`f`. In degree $`n` the coordinates are restriction along
+{name}`CochainComplex.mappingCocone.inl` of $`f` to a degree-$`n` cochain on $`X`, and $`(-1)^n`
+times restriction along the degree-one inclusion {name}`CochainComplex.mappingCocone.inr` of $`f` to
+a degree-$`(n + 1)` cochain on $`Y`. The sign makes this an isomorphism for Mathlib's differentials.
 
-This is the counterpart for mapping cocones of `TauCeti.linearHomComplexMappingConePrecompIso`. The
-Hom complex into a mapping cocone is treated in
-`TauCeti.Algebra.Homology.LinearHomComplex.MappingCocone.Basic`.
+This is the counterpart for mapping cocones of
+{name (scope := "TauCeti.Algebra.Homology.LinearHomComplex.MappingConePrecomp")}`TauCeti.linearHomComplexMappingConePrecompIso`.
+The Hom complex into a mapping cocone is treated in
+{module -checked}`TauCeti.Algebra.Homology.LinearHomComplex.MappingCocone.Basic`.
 
 ## References
 
-* Joël Riou's `mappingCocone.descCochain` and `mappingCocone.δ_descCochain` in
-  `Mathlib/Algebra/Homology/HomotopyCategory/MappingCocone.lean`.
+* Joël Riou's {name (full := CochainComplex.mappingCocone.descCochain)}`mappingCocone.descCochain`
+  and {name (full := CochainComplex.mappingCocone.δ_descCochain)}`mappingCocone.δ_descCochain` in
+  {module}`Mathlib.Algebra.Homology.HomotopyCategory.MappingCocone`.
 -/
 
 public section
@@ -100,8 +105,9 @@ private lemma coconePrecompEquiv_symm_d (n : ℤ)
       Int.negOnePow_succ, Units.neg_smul, smul_neg, neg_neg]
     exact (δ_units_smul (n := n + 1) (m := n + 1 + 1) n.negOnePow _).symm
 
-/-- Restriction to `X` and signed restriction to the shifted `Y` summand identify the linear Hom
-complex out of `mappingCocone f` with the mapping cone of precomposition by `f`. -/
+/-- Restriction to {name}`X` and signed restriction to the shifted {lean}`Y` summand identify the
+linear Hom complex out of {lean}`mappingCocone f` with the mapping cone of precomposition by
+{lean}`f`. -/
 def linearHomComplexMappingCoconePrecompIso :
     linearHomComplex R (mappingCocone f) Z ≅ mappingCone (linearHomComplexPrecomp R f Z) :=
   HomologicalComplex.Hom.isoOfComponents (fun n ↦ (coconePrecompEquiv R f Z n).toModuleIso) (by
@@ -132,7 +138,7 @@ lemma linearHomComplexMappingCoconePrecompIso_inv_f_apply (n : ℤ)
           ((mappingCone.fst (linearHomComplexPrecomp R f Z)).val.v n (n + 1) rfl).hom z) rfl) :=
   (rfl)
 
-/-- The second coordinate is restriction along the degree-zero inclusion of `X`. -/
+/-- The second coordinate is restriction along the degree-zero inclusion of {name}`X`. -/
 @[simp]
 lemma linearHomComplexMappingCoconePrecompIso_hom_f_snd (n : ℤ)
     (z : Cochain (mappingCocone f) Z n) :
@@ -146,7 +152,7 @@ lemma linearHomComplexMappingCoconePrecompIso_hom_f_snd (n : ℤ)
     LinearEquiv.coe_symm_mk, mappingCocone.inl_comp_descCochain] using
     congrArg (fun w ↦ (mappingCocone.inl f).comp w (zero_add n)) h
 
-/-- The first coordinate is signed restriction along the degree-one inclusion of `Y`. -/
+/-- The first coordinate is signed restriction along the degree-one inclusion of {lean}`Y`. -/
 @[simp]
 lemma linearHomComplexMappingCoconePrecompIso_hom_f_fst (n m : ℤ) (hm : n + 1 = m)
     (z : Cochain (mappingCocone f) Z n) :
@@ -162,7 +168,7 @@ lemma linearHomComplexMappingCoconePrecompIso_hom_f_fst (n m : ℤ) (hm : n + 1 
     one_smul] using
     congrArg (fun w ↦ n.negOnePow • (mappingCocone.inr f).val.comp w (add_comm 1 n)) h
 
-/-- The comparison sends restriction along the projection `mappingCocone f ⟶ X` to the right
+/-- The comparison sends restriction along the projection {lean}`mappingCocone f ⟶ X` to the right
 inclusion of the mapping cone. -/
 @[reassoc (attr := simp)]
 lemma linearHomComplexPrecomp_fst_comp_linearHomComplexMappingCoconePrecompIso_hom :
@@ -176,9 +182,9 @@ lemma linearHomComplexPrecomp_fst_comp_linearHomComplexMappingCoconePrecompIso_h
   apply (mappingCocone.ext_cochain_from_iff f n (n + 1) (add_comm 1 n)).2
   constructor <;> simp
 
-/-- On the shifted `Hom(Y, Z)` summand of the mapping cone (the source of precomposition by `f`),
-the inverse comparison is signed precomposition with the degree `-1` projection
-`mappingCocone.snd f`. -/
+/-- On the shifted $`\operatorname{Hom}(Y, Z)` summand of the mapping cone (the source of
+precomposition by {lean}`f`), the inverse comparison is signed precomposition with the degree $`-1`
+projection {lean}`mappingCocone.snd f`. -/
 lemma linearHomComplexMappingCoconePrecompIso_inv_f_inl (n m : ℤ) (hm : m + -1 = n)
     (b : Cochain Y Z m) :
     dsimp% only [linearHomComplex_X]

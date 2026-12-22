@@ -11,29 +11,31 @@ public import Mathlib.Algebra.Homology.QuasiIso
 public import Mathlib.Data.ZMod.Basic
 public import TauCeti.Algebra.Homology.Periodic.Shift
 public import TauCeti.Data.Int.Cast.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unfolding periodic complexes
 
-Unfolding repeats a cyclically indexed complex along the integers. In degree `i`, the
-unfolded complex has the term indexed by the residue of `i`, and its differential is the
+Unfolding repeats a cyclically indexed complex along the integers. In degree $`i`, the
+unfolded complex has the term indexed by the residue of $`i`, and its differential is the
 corresponding cyclic differential. Differentials between nonconsecutive integers are zero,
 even if their residues are consecutive.
 
-The unfolding functor preserves homotopies and compares ordinary homology in degree `i`
-with cyclic homology in degree `i mod n`. It preserves and reflects acyclicity and
-quasi-isomorphisms. This allows an exact periodic tail to be used as an ordinary complex.
-Unfolding commutes with shifts (`TauCeti.PeriodicComplex.unfoldFunctorObjShiftIso`) and with
-mapping cones (`TauCeti.PeriodicComplex.unfoldFunctorObjHomotopyCofiberIso`).
-The construction also works for `n = 0`, when `ZMod 0` is integer indexing; only positive
-`n` describes a finite period.
+The unfolding functor preserves homotopies and compares ordinary homology in degree $`i` with cyclic
+homology in degree $`i \bmod n`. It preserves and reflects acyclicity and quasi-isomorphisms. This
+allows an exact periodic tail to be used as an ordinary complex. Unfolding commutes with shifts
+({forward}`TauCeti.PeriodicComplex.unfoldFunctorObjShiftIso`) and with mapping cones
+({forward}`TauCeti.PeriodicComplex.unfoldFunctorObjHomotopyCofiberIso`). The construction also works
+for $`n = 0`, when {lean}`ZMod 0` is integer indexing; only positive $`n` describes a finite period.
 
 ## References
 
-* T. Stai, *The triangulated hull of periodic complexes*, Sections 3.1–3.2.
+* T. Stai, _The triangulated hull of periodic complexes_, Sections 3.1–3.2.
 
 The complex constructor and short-complex homology comparisons are Mathlib's
-`CochainComplex.of` and `HomologicalComplex.homologyFunctorIso'`.
+{name}`CochainComplex.of` and {name}`HomologicalComplex.homologyFunctorIso'`.
 -/
 
 public section
@@ -50,7 +52,7 @@ section
 
 variable [HasZeroMorphisms C]
 
-/-- Repeat a `ZMod n`-indexed complex along the integers, retaining only consecutive
+/-- Repeat a {lean}`ZMod n`-indexed complex along the integers, retaining only consecutive
 integer differentials. -/
 -- Expose the object builder so the dependent component formulas have literal endpoints.
 @[expose, implicit_reducible]
@@ -189,7 +191,7 @@ namespace Homotopy
 variable {C : Type u} [Category.{v} C] [Preadditive C] {n : ℕ}
   {K L : HomologicalComplex C (ComplexShape.up (ZMod n))} {f g : K ⟶ L}
 
-/-- Repeat a cyclic homotopy along the integers, with zero components outside degree `-1`.
+/-- Repeat a cyclic homotopy along the integers, with zero components outside degree $`-1`.
 The resulting homotopy witnesses invariance of unfolding under cyclic chain homotopies. -/
 noncomputable def unfoldPeriodic (h : Homotopy f g) :
     Homotopy ((TauCeti.PeriodicComplex.unfoldFunctor C n).map f)
@@ -266,9 +268,9 @@ namespace TauCeti.PeriodicComplex
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] {n : ℕ}
 
-/-- **Unfolding commutes with shifts**: the unfolding of the shift `K⟦a⟧` of a periodic complex
-is the shift by `a` of the unfolding of `K`, through the identifications of the terms
-`K.X (i + a) = K.X ((i + a : ℤ))`. -/
+/-- *Unfolding commutes with shifts*: the unfolding of the shift {lean}`K⟦a⟧` of a periodic complex
+is the shift by {lean}`a` of the unfolding of {lean}`K`, through the identifications of the terms
+{lean}`∀ i : ℤ, K.X ((i : ZMod n) + (a : ZMod n)) = K.X ((i + a : ℤ))`. -/
 noncomputable def unfoldFunctorObjShiftIso (K : CochainComplex C (ZMod n)) (a : ℤ) :
     (unfoldFunctor C n).obj (K⟦a⟧) ≅ ((unfoldFunctor C n).obj K)⟦a⟧ :=
   Hom.isoOfComponents (fun i ↦ K.XIsoOfEq (Int.cast_add i a).symm) (by
@@ -276,13 +278,13 @@ noncomputable def unfoldFunctorObjShiftIso (K : CochainComplex C (ZMod n)) (a : 
     simp [CochainComplex.shiftFunctor_obj_d', shiftFunctor_obj_d',
       unfoldFunctor_obj_d_of_add_one_eq C n K (show i + a + 1 = i + 1 + a by lia)])
 
-/-- The components of `unfoldFunctorObjShiftIso` are the identifications of terms. -/
+/-- The components of {name}`unfoldFunctorObjShiftIso` are the identifications of terms. -/
 @[simp]
 theorem unfoldFunctorObjShiftIso_hom_f (K : CochainComplex C (ZMod n)) (a i : ℤ) :
     (unfoldFunctorObjShiftIso K a).hom.f i = (K.XIsoOfEq (Int.cast_add i a).symm).hom :=
   (rfl)
 
-/-- The components of the inverse of `unfoldFunctorObjShiftIso` are the identifications of
+/-- The components of the inverse of {name}`unfoldFunctorObjShiftIso` are the identifications of
 terms. -/
 @[simp]
 theorem unfoldFunctorObjShiftIso_inv_f (K : CochainComplex C (ZMod n)) (a i : ℤ) :
@@ -294,7 +296,7 @@ section HomotopyCofiber
 variable [HasBinaryBiproducts C] {K L : CochainComplex C (ZMod n)} (f : K ⟶ L)
 
 /-- The terms of the unfolded mapping cone and of the mapping cone of the unfolded map are both
-`K.X (i + 1) ⊞ L.X i`. -/
+{lean}`K.X (i + 1) ⊞ L.X i`. -/
 private noncomputable def unfoldHomotopyCofiberXIso (i : ℤ) :
     ((unfoldFunctor C n).obj (homotopyCofiber f)).X i ≅
       (homotopyCofiber ((unfoldFunctor C n).map f)).X i :=
@@ -317,9 +319,9 @@ private theorem inrX_unfoldHomotopyCofiberXIso_hom (i : ℤ) :
     homotopyCofiber.inrX_XIsoBiprod_hom_assoc]
   exact homotopyCofiber.inr_XIsoBiprod_inv ((unfoldFunctor C n).map f) (i + 1) i rfl
 
-/-- **Unfolding commutes with mapping cones**: the unfolding of the mapping cone of a map `f` of
-periodic complexes is the mapping cone of the unfolding of `f`. In degree `i` both are
-`K.X (i + 1) ⊞ L.X i`. -/
+/-- *Unfolding commutes with mapping cones*: the unfolding of the mapping cone of a map {lean}`f` of
+periodic complexes is the mapping cone of the unfolding of {lean}`f`. In degree $`i` both are
+{lean}`fun i : ℤ ↦ K.X (i + 1) ⊞ L.X i` evaluated at $`i`. -/
 noncomputable def unfoldFunctorObjHomotopyCofiberIso :
     (unfoldFunctor C n).obj (homotopyCofiber f) ≅
       CochainComplex.mappingCone ((unfoldFunctor C n).map f) :=
@@ -333,8 +335,8 @@ noncomputable def unfoldFunctorObjHomotopyCofiberIso :
     · simp [homotopyCofiber.inrX_d, homotopyCofiber.inrX_d_assoc]) :
       _ ≅ homotopyCofiber ((unfoldFunctor C n).map f))
 
-/-- In each degree, `unfoldFunctorObjHomotopyCofiberIso` is compatible with the inclusions of the
-shifted source into the mapping cones. -/
+/-- In each degree, {name}`unfoldFunctorObjHomotopyCofiberIso` is compatible with the inclusions of
+the shifted source into the mapping cones. -/
 @[reassoc (attr := simp)]
 theorem inlX_comp_unfoldFunctorObjHomotopyCofiberIso_hom_f (i : ℤ) :
     homotopyCofiber.inlX f _ _ (Int.cast_add_one i).symm ≫
@@ -342,16 +344,16 @@ theorem inlX_comp_unfoldFunctorObjHomotopyCofiberIso_hom_f (i : ℤ) :
       homotopyCofiber.inlX ((unfoldFunctor C n).map f) (i + 1) i rfl :=
   inlX_unfoldHomotopyCofiberXIso_hom f i
 
-/-- In each degree, `unfoldFunctorObjHomotopyCofiberIso` is compatible with the inclusions of the
-target into the mapping cones. -/
+/-- In each degree, {name}`unfoldFunctorObjHomotopyCofiberIso` is compatible with the inclusions of
+the target into the mapping cones. -/
 @[reassoc (attr := simp)]
 theorem inrX_comp_unfoldFunctorObjHomotopyCofiberIso_hom_f (i : ℤ) :
     homotopyCofiber.inrX f (i : ZMod n) ≫ (unfoldFunctorObjHomotopyCofiberIso f).hom.f i =
       homotopyCofiber.inrX ((unfoldFunctor C n).map f) i :=
   inrX_unfoldHomotopyCofiberXIso_hom f i
 
-/-- The isomorphism `unfoldFunctorObjHomotopyCofiberIso` is compatible with the inclusions of the
-target into the mapping cones. -/
+/-- The isomorphism {name}`unfoldFunctorObjHomotopyCofiberIso` is compatible with the inclusions of
+the target into the mapping cones. -/
 @[reassoc (attr := simp)]
 theorem unfoldFunctor_map_inr_comp_unfoldFunctorObjHomotopyCofiberIso_hom :
     (unfoldFunctor C n).map (homotopyCofiber.inr f) ≫

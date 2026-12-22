@@ -7,21 +7,25 @@ module
 
 public import Mathlib.Algebra.Homology.HomotopyCategory.HomComplex
 public import Mathlib.Algebra.Homology.Embedding.CochainComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps out of complexes bounded above, through a map that is invertible in low degrees
 
-Let `j : T ⟶ I` be a map of `ℤ`-indexed cochain complexes in a preadditive category which is an
-isomorphism in degrees `≤ n` and a monomorphism in degree `n + 1`. For a complex `M` vanishing in
-degrees `> n`, composition with `j` induces a bijection on homotopy classes of maps
+Let $`j : T \longrightarrow I` be a map of $`\mathbb{Z}`-indexed cochain complexes in a preadditive
+category which is an isomorphism in degrees $`\le n` and a monomorphism in degree $`n + 1`. For a
+complex $`M` vanishing in degrees $`> n`, composition with $`j` induces a bijection on homotopy
+classes of maps
 
-```text
+```
 Hom_K(M, T) ≃ Hom_K(M, I).
 ```
 
-Cochains `M ⟶ I` of degree `d ≤ 0` lift through `j`, degree by degree through the
-isomorphisms `jᵏ`, `k ≤ n`. A lift of a cocycle of degree `0` is a cocycle, by cancelling the
-monomorphisms `jᵏ⁺¹`, `k ≤ n`; and a homotopy, a cochain of degree `-1`, lifts as well. No
+Cochains $`M \longrightarrow I` of degree $`d \le 0` lift through $`j`, degree by degree through the
+isomorphisms $`j^k`, $`k \le n`. A lift of a cocycle of degree $`0` is a cocycle, by cancelling the
+monomorphisms $`j^{k+1}`, $`k \le n`; and a homotopy, a cochain of degree $`-1`, lifts as well. No
 exactness or boundedness below is needed.
 
 This is used to compare a complex with a truncation of it at a high degree, for instance a bounded
@@ -29,8 +33,8 @@ truncation of an injective resolution of a bounded complex.
 
 ## Main results
 
-* `CochainComplex.bijective_comp_quotient_map_of_isIso_of_mono`: the bijection on morphisms of the
-  homotopy category.
+* {forward}`CochainComplex.bijective_comp_quotient_map_of_isIso_of_mono`: the bijection on morphisms
+  of the homotopy category.
 -/
 
 public section
@@ -43,8 +47,9 @@ variable {C : Type*} [Category* C] [Preadditive C] {M T I : CochainComplex C ℤ
   (n : ℤ) (hiso : ∀ k ≤ n, IsIso (j.f k)) [M.IsStrictlyLE n]
 
 include hiso in
-/-- The lift through `j` of a cochain `M ⟶ I` of degree `d ≤ 0`: in degrees `p ≤ n` it is the
-composite with the inverse of `jᵠ`, `q = p + d ≤ n`, and it vanishes above, where `M` is zero. -/
+/-- The lift through {lean}`j` of a cochain $`M \longrightarrow I` of degree $`d \le 0`: in degrees
+$`p \le n` it is the composite with the inverse of $`j^q`, $`q = p + d \le n`, and it vanishes
+above, where {lean}`M` is zero. -/
 private noncomputable def liftCochain {d : ℤ} (hd : d ≤ 0) (α : Cochain M I d) : Cochain M T d :=
   Cochain.mk fun p q hpq ↦
     if hp : p ≤ n then
@@ -61,8 +66,8 @@ private theorem liftCochain_comp {d : ℤ} (hd : d ≤ 0) (α : Cochain M I d) :
   · exact (M.isZero_of_isStrictlyLE n p (by lia)).eq_of_src _ _
 
 omit hiso in
-/-- Composition with `j` is injective on cochains `M ⟶ T` of degree `d` when `j` is a
-monomorphism in the degrees `≤ n + d` that can be reached from `M`. -/
+/-- Composition with {lean}`j` is injective on cochains $`M \longrightarrow T` of degree {lean}`d`
+when {lean}`j` is a monomorphism in the degrees $`\le n + d` that can be reached from {lean}`M`. -/
 private theorem comp_ofHom_injective {d : ℤ} (hmono : ∀ q ≤ n + d, Mono (j.f q))
     {α β : Cochain M T d}
     (h : α.comp (Cochain.ofHom j) (add_zero d) = β.comp (Cochain.ofHom j) (add_zero d)) :
@@ -75,9 +80,9 @@ private theorem comp_ofHom_injective {d : ℤ} (hmono : ∀ q ≤ n + d, Mono (j
   · exact (M.isZero_of_isStrictlyLE n p (by lia)).eq_of_src _ _
 
 include hiso in
-/-- **Maps out of a complex vanishing above `n` through a map that is an isomorphism in degrees
-`≤ n` and a monomorphism in degree `n + 1`**: composition with `j` is a bijection on homotopy
-classes. -/
+/-- *Maps out of a complex vanishing above {lean}`n` through a map that is an isomorphism in degrees
+$`\le n` and a monomorphism in degree $`n + 1`*: composition with {lean}`j` is a bijection on
+homotopy classes. -/
 theorem bijective_comp_quotient_map_of_isIso_of_mono (hmono : Mono (j.f (n + 1))) :
     Function.Bijective fun g : (HomotopyCategory.quotient C (.up ℤ)).obj M ⟶
         (HomotopyCategory.quotient C (.up ℤ)).obj T ↦

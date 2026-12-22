@@ -7,23 +7,27 @@ module
 
 public import TauCeti.Algebra.Lie.Basis.Root
 public import TauCeti.Algebra.Lie.Weights.Borel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Borels from a Lie algebra basis
 
-This file connects a `LieAlgebra.Basis` to the positive nilradical and Borel subalgebra determined
-by its root-system base. The positive nilradical is generated as a Lie algebra by the raising
-operators `eᵢ`, so the corresponding Borel is the Cartan subalgebra together with their Lie span.
+This file connects a {name}`LieAlgebra.Basis` to the positive nilradical and Borel subalgebra
+determined by its root-system base. The positive nilradical is generated as a Lie algebra by the
+raising operators $`e_i`, so the corresponding Borel is the Cartan subalgebra together with their
+Lie span.
 
 The construction follows the simple-root presentation in Meinolf Geck, *On the construction of
 semisimple Lie algebras and Chevalley groups*, and the positive-root generation argument of
-Humphreys, *Introduction to Lie Algebras and Representation Theory*, §10.
+Humphreys, _Introduction to Lie Algebras and Representation Theory_, §10.
 
 ## Main results
 
-* `LieAlgebra.Basis.positiveNilradical_eq_lieSpan_e` identifies the positive nilradical with the
-  Lie span of the raising operators.
-* `LieAlgebra.Basis.borelSubalgebra_eq_sup_lieSpan_e` gives the corresponding Borel.
+* {forward}`LieAlgebra.Basis.positiveNilradical_eq_lieSpan_e` identifies the positive nilradical
+  with the Lie span of the raising operators.
+* {forward}`LieAlgebra.Basis.borelSubalgebra_eq_sup_lieSpan_e` gives the corresponding Borel.
 -/
 
 public section

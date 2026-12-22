@@ -6,82 +6,87 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.ModuleCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products on the cohomology of cochain complexes of modules
 
-Let `K₁`, `K₂` and `K₀` be `ℕ`-indexed cochain complexes of modules over a commutative ring `R`,
-and let `μ p q n h : K₁ᵖ → K₂^q → K₀ⁿ`, for `h : p + q = n`, be a family of bilinear maps obeying
-the **Leibniz rule**
+Let $`K_1`, $`K_2` and $`K_0` be $`\mathbb{N}`-indexed cochain complexes of modules over a
+commutative ring $`R`, and let $`\mu p q n h : K_1^p \to K_2^q \to K_0^n`, for $`h : p + q = n`, be
+a family of bilinear maps obeying the *Leibniz rule*
 
-`d (μ a b) = μ (d a) b + (-1) ^ p μ a (d b)`  for `a` of degree `p`.
+$`d (\mu a b) = \mu (d a) b + (-1)^p \mu a (d b)`  for $`a` of degree $`p`.
 
 Such families are the products of cochains: cup products of singular, Čech or Hochschild cochains,
 and the multiplication of a differential graded algebra. The Leibniz rule makes the product of two
-cocycles a cocycle (`TauCeti.CochainComplex.moduleCatCyclesMap₂`), and the product of a coboundary
-and a cocycle, in either order, a coboundary. So the product descends to an `R`-bilinear map
-`Hᵖ(K₁) × H^q(K₂) → Hⁿ(K₀)` on cohomology (`TauCeti.CochainComplex.moduleCatHomologyMap₂`),
-computed on classes of cocycles by the product of representatives
-(`TauCeti.CochainComplex.moduleCatHomologyMap₂_homologyπ`). Associativity, units and graded
-commutativity of products of cochains pass to the products on cohomology, and cochain maps which
-intertwine two such products intertwine the products on cohomology
-(`TauCeti.CochainComplex.homologyMap_moduleCatHomologyMap₂`), as do cochain maps intertwining them
-up to coboundaries on cocycles, as provided by a cochain homotopy
-(`TauCeti.CochainComplex.homologyMap_moduleCatHomologyMap₂_of_sub_mem_range`). Associativity up
-to coboundaries on cocycles, as provided by an associativity homotopy, is enough for associativity
-on cohomology (`TauCeti.CochainComplex.moduleCatHomologyMap₂_assoc_of_sub_mem_range`), and
-commutativity up to coboundaries on cocycles, as provided by a commutativity homotopy such as
-Steenrod's cup-one product, for commutativity on cohomology
-(`TauCeti.CochainComplex.moduleCatHomologyMap₂_comm_of_sub_mem_range`).
+cocycles a cocycle ({forward}`TauCeti.CochainComplex.moduleCatCyclesMap₂`), and the product of a
+coboundary and a cocycle, in either order, a coboundary. So the product descends to an $`R`-bilinear
+map $`H^p(K_1) \times H^q(K_2) \to H^n(K_0)` on cohomology
+({forward}`TauCeti.CochainComplex.moduleCatHomologyMap₂`), computed on classes of cocycles by the
+product of representatives ({forward}`TauCeti.CochainComplex.moduleCatHomologyMap₂_homologyπ`).
+Associativity, units and graded commutativity of products of cochains pass to the products on
+cohomology, and cochain maps which intertwine two such products intertwine the products on
+cohomology ({forward}`TauCeti.CochainComplex.homologyMap_moduleCatHomologyMap₂`), as do cochain maps
+intertwining them up to coboundaries on cocycles, as provided by a cochain homotopy
+({forward}`TauCeti.CochainComplex.homologyMap_moduleCatHomologyMap₂_of_sub_mem_range`).
+Associativity up to coboundaries on cocycles, as provided by an associativity homotopy, is enough
+for associativity on cohomology
+({forward}`TauCeti.CochainComplex.moduleCatHomologyMap₂_assoc_of_sub_mem_range`), and commutativity
+up to coboundaries on cocycles, as provided by a commutativity homotopy such as Steenrod's cup-one
+product, for commutativity on cohomology
+({forward}`TauCeti.CochainComplex.moduleCatHomologyMap₂_comm_of_sub_mem_range`).
 
 Connecting maps of short exact sequences are derivations of compatible products
-(`TauCeti.CochainComplex.δ_moduleCatHomologyMap₂`). If a product of the middle terms of three
-short exact sequences `0 ⟶ S.X₁ ⟶ S.X₂ ⟶ S.X₃ ⟶ 0` induces a product of the quotients, and its
-products with elements of the kernels lie in the kernel, then
+({forward}`TauCeti.CochainComplex.δ_moduleCatHomologyMap₂`). If a product of the middle terms of
+three short exact sequences
+$`0 \longrightarrow S.X_1 \longrightarrow S.X_2 \longrightarrow S.X_3 \longrightarrow 0` induces a
+product of the quotients, and its products with elements of the kernels lie in the kernel, then
 
-`δ (x y) = (δ x) y + (-1)ᵖ x (δ y)`  for `x` of degree `p`.
+$`\delta (x y) = (\delta x) y + (-1)^p x (\delta y)`  for $`x` of degree $`p`.
 
-Two cases of this are the Leibniz rule for the Bockstein homomorphism of a sequence of
-coefficients, and the Leibniz rule for the differential `d₁` of the spectral sequence of a
-multiplicatively filtered complex `K`, which is the connecting map of the sequence
-`0 ⟶ F^(s+1) K / F^(s+2) K ⟶ F^s K / F^(s+2) K ⟶ F^s K / F^(s+1) K ⟶ 0`.
+Two cases of this are the Leibniz rule for the Bockstein homomorphism of a sequence of coefficients,
+and the Leibniz rule for the differential $`d_1` of the spectral sequence of a multiplicatively
+filtered complex $`K`, which is the connecting map of the sequence
+$`0 \longrightarrow F^{s+1} K / F^{s+2} K \longrightarrow F^s K / F^{s+2} K \longrightarrow F^s K / F^{s+1} K \longrightarrow 0`.
 
 ## Main definitions
 
-* `TauCeti.CochainComplex.moduleCatCyclesMap₂`: the product of cocycles.
-* `TauCeti.CochainComplex.moduleCatHomologyMap₂`: the product on cohomology.
+* {forward}`TauCeti.CochainComplex.moduleCatCyclesMap₂`: the product of cocycles.
+* {forward}`TauCeti.CochainComplex.moduleCatHomologyMap₂`: the product on cohomology.
 
 ## Main results
 
-* `TauCeti.CochainComplex.iCycles_moduleCatCyclesMap₂`: the product of cocycles is the product of
-  the underlying cochains.
-* `TauCeti.CochainComplex.moduleCatHomologyMap₂_homologyπ`: the product of the classes of two
-  cocycles is the class of their product.
-* `TauCeti.CochainComplex.moduleCatHomologyMap₂_homologyπ_moduleCatCyclesMk`: the same for cocycles
-  given as elements of the cochain modules.
-* `TauCeti.CochainComplex.moduleCatHomologyMap₂_unit_left`,
-  `TauCeti.CochainComplex.moduleCatHomologyMap₂_unit_right`: the class of a `0`-cocycle which is a
-  unit for the product of cochains is a unit for the product on cohomology.
-* `TauCeti.CochainComplex.moduleCatHomologyMap₂_assoc`: associativity of products of cochains gives
-  associativity of the products on cohomology.
-* `TauCeti.CochainComplex.moduleCatHomologyMap₂_assoc_of_sub_mem_range`: so does associativity up
-  to coboundaries on cocycles.
-* `TauCeti.CochainComplex.moduleCatHomologyMap₂_comm`: two products of cochains related by
-  `μ' b a = c • μ a b` induce products on cohomology related in the same way.
-* `TauCeti.CochainComplex.moduleCatHomologyMap₂_comm_of_sub_mem_range`: so does that relation up
-  to coboundaries on cocycles.
-* `TauCeti.CochainComplex.homologyMap_moduleCatHomologyMap₂`: naturality under cochain maps
+* {forward}`TauCeti.CochainComplex.iCycles_moduleCatCyclesMap₂`: the product of cocycles is the
+  product of the underlying cochains.
+* {forward}`TauCeti.CochainComplex.moduleCatHomologyMap₂_homologyπ`: the product of the classes of
+  two cocycles is the class of their product.
+* {forward}`TauCeti.CochainComplex.moduleCatHomologyMap₂_homologyπ_moduleCatCyclesMk`: the same for
+  cocycles given as elements of the cochain modules.
+* {forward}`TauCeti.CochainComplex.moduleCatHomologyMap₂_unit_left`,
+  {forward}`TauCeti.CochainComplex.moduleCatHomologyMap₂_unit_right`: the class of a $`0`-cocycle
+  which is a unit for the product of cochains is a unit for the product on cohomology.
+* {forward}`TauCeti.CochainComplex.moduleCatHomologyMap₂_assoc`: associativity of products of
+  cochains gives associativity of the products on cohomology.
+* {forward}`TauCeti.CochainComplex.moduleCatHomologyMap₂_assoc_of_sub_mem_range`: so does
+  associativity up to coboundaries on cocycles.
+* {forward}`TauCeti.CochainComplex.moduleCatHomologyMap₂_comm`: two products of cochains related by
+  $`\mu' b a = c \cdot \mu a b` induce products on cohomology related in the same way.
+* {forward}`TauCeti.CochainComplex.moduleCatHomologyMap₂_comm_of_sub_mem_range`: so does that
+  relation up to coboundaries on cocycles.
+* {forward}`TauCeti.CochainComplex.homologyMap_moduleCatHomologyMap₂`: naturality under cochain maps
   intertwining the products.
-* `TauCeti.CochainComplex.homologyMap_moduleCatHomologyMap₂_of_sub_mem_range`: so does naturality
-  up to coboundaries on cocycles.
-* `TauCeti.CochainComplex.δ_moduleCatHomologyMap₂`: the connecting map of a short exact sequence
-  is a derivation of compatible products.
+* {forward}`TauCeti.CochainComplex.homologyMap_moduleCatHomologyMap₂_of_sub_mem_range`: so does
+  naturality up to coboundaries on cocycles.
+* {forward}`TauCeti.CochainComplex.δ_moduleCatHomologyMap₂`: the connecting map of a short exact
+  sequence is a derivation of compatible products.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.2, Lemma 3.6 (the coboundary of a cup product).
-* A. Hatcher, *Spectral Sequences in Algebraic Topology*, Chapter 1, the multiplicative structure
+* A. Hatcher, _Spectral Sequences in Algebraic Topology_, Chapter 1, the multiplicative structure
   of the cohomological Serre spectral sequence after Theorem 1.14, whose differentials are
   derivations.
 -/
@@ -112,7 +117,7 @@ private lemma d_apply_μ_iCycles {p q n : ℕ} (h : p + q = n) (a : K₁.cycles 
   rw [hμ]
   simp
 
-/-- **The product of cocycles**: for a family of products obeying the Leibniz rule, the product of
+/-- *The product of cocycles*: for a family of products obeying the Leibniz rule, the product of
 the underlying cochains of two cocycles, as a cocycle. -/
 def moduleCatCyclesMap₂ (p q n : ℕ) (h : p + q = n) :
     K₁.cycles p →ₗ[R] K₂.cycles q →ₗ[R] K₀.cycles n :=
@@ -209,16 +214,16 @@ private lemma toCycles_comp_moduleCatHomologyMap₂Cycles (p q n : ℕ) (h : p +
   exact (moduleCatHomologyMap₂Left_homologyπ μ hμ p q n h _ b).trans
     (homologyπ_moduleCatCyclesMap₂_toCycles_left μ hμ h _ y b)
 
-/-- **The product on cohomology** `Hᵖ(K₁) × H^q(K₂) → Hⁿ(K₀)`, `p + q = n`, of a family of products
-of cochains obeying the Leibniz rule: the class of the product of representing cocycles
-(`TauCeti.CochainComplex.moduleCatHomologyMap₂_homologyπ`). -/
+/-- *The product on cohomology* $`H^p(K_1) \times H^q(K_2) \to H^n(K_0)`, $`p + q = n`, of a family
+of products of cochains obeying the Leibniz rule: the class of the product of representing cocycles
+({forward}`TauCeti.CochainComplex.moduleCatHomologyMap₂_homologyπ`). -/
 def moduleCatHomologyMap₂ (p q n : ℕ) (h : p + q = n) :
     K₁.homology p →ₗ[R] K₂.homology q →ₗ[R] K₀.homology n :=
   (CokernelCofork.IsColimit.desc' (K₁.homologyIsCokernel _ p rfl)
     (moduleCatHomologyMap₂Cycles μ hμ p q n h)
     (toCycles_comp_moduleCatHomologyMap₂Cycles μ hμ p q n h)).val.hom
 
-/-- **The product on classes**: the product of the classes of two cocycles is the class of their
+/-- *The product on classes*: the product of the classes of two cocycles is the class of their
 product. -/
 @[simp]
 theorem moduleCatHomologyMap₂_homologyπ (p q n : ℕ) (h : p + q = n) (a : K₁.cycles p)
@@ -231,7 +236,7 @@ theorem moduleCatHomologyMap₂_homologyπ (p q n : ℕ) (h : p + q = n) (a : K�
   rw [moduleCatHomologyMap₂, ← moduleCatHomologyMap₂Left_homologyπ]
   exact LinearMap.congr_fun hfac _
 
-/-- **The product on classes of elements**: the product of the classes of two cocycles given as
+/-- *The product on classes of elements*: the product of the classes of two cocycles given as
 elements of the cochain modules is the class of their product. -/
 theorem moduleCatHomologyMap₂_homologyπ_moduleCatCyclesMk {p q n : ℕ} (h : p + q = n)
     (x : K₁.X p) (m₁ : ℕ) (hm₁ : (ComplexShape.up ℕ).next p = m₁) (hx : (K₁.d p m₁).hom x = 0)
@@ -256,8 +261,8 @@ variable
         (-1 : ℤ) ^ p • ε p (q + 1) (n + 1) ((Nat.add_succ p q).trans (congrArg Nat.succ h)) a
           ((K₂.d q (q + 1)).hom b))
 
-/-- **Left unit on cohomology.** If a `0`-cocycle `e` is a left unit for a product of cochains
-`K₁ × K₂ → K₂`, then its class is a left unit for the product on cohomology. -/
+/-- *Left unit on cohomology.* If a $`0`-cocycle {lean}`e` is a left unit for a product of cochains
+$`K_1 \times K_2 \to K_2`, then its class is a left unit for the product on cohomology. -/
 theorem moduleCatHomologyMap₂_unit_left (e : K₁.X 0) (he : (K₁.d 0 1).hom e = 0) {q : ℕ}
     (heε : ∀ b : K₂.X q, ε 0 q q (zero_add q) e b = b) (β : K₂.homology q) :
     moduleCatHomologyMap₂ ε hε 0 q q (zero_add q)
@@ -281,8 +286,8 @@ variable
         (-1 : ℤ) ^ p • ε p (q + 1) (n + 1) ((Nat.add_succ p q).trans (congrArg Nat.succ h)) a
           ((K₂.d q (q + 1)).hom b))
 
-/-- **Right unit on cohomology.** If a `0`-cocycle `e` is a right unit for a product of cochains
-`K₁ × K₂ → K₁`, then its class is a right unit for the product on cohomology. -/
+/-- *Right unit on cohomology.* If a $`0`-cocycle {lean}`e` is a right unit for a product of
+cochains $`K_1 \times K_2 \to K_1`, then its class is a right unit for the product on cohomology. -/
 theorem moduleCatHomologyMap₂_unit_right (e : K₂.X 0) (he : (K₂.d 0 1).hom e = 0) {p : ℕ}
     (heε : ∀ a : K₁.X p, ε p 0 p (add_zero p) a e = a) (α : K₁.homology p) :
     moduleCatHomologyMap₂ ε hε p 0 p (add_zero p) α
@@ -327,15 +332,17 @@ variable {K₃ K₁₂ K₂₃ : CochainComplex (ModuleCat.{v} R) ℕ}
         (-1 : ℤ) ^ p • μ₁₂₃' p (q + 1) (n + 1) ((Nat.add_succ p q).trans (congrArg Nat.succ h)) a
           ((K₂₃.d q (q + 1)).hom b))
 
-/-- **Associativity on cohomology, up to coboundaries.** Products of cochains
-`μ₁₂ : K₁ × K₂ → K₁₂`, `μ₂₃ : K₂ × K₃ → K₂₃`, `μ₁₂₃ : K₁₂ × K₃ → K₀` and
-`μ₁₂₃' : K₁ × K₂₃ → K₀` such that, for all cocycles `a`, `b` and `c`, the difference
-`μ₁₂₃ (μ₁₂ a b) c - μ₁₂₃' a (μ₂₃ b c)` is a coboundary `d x`, induce products on cohomology with
-`μ₁₂₃ (μ₁₂ α β) γ = μ₁₂₃' α (μ₂₃ β γ)`. This is the case when the two bracketings are related by
-a cochain homotopy `H` of degree `-1`, with
-`μ₁₂₃ (μ₁₂ a b) c - μ₁₂₃' a (μ₂₃ b c) = d H(a, b, c) ± H(d a, b, c) ± H(a, d b, c) ± H(a, b, d c)`.
-The coboundary may be taken from any degree `k`; the differential `d k n` vanishes unless
-`k + 1 = n`. -/
+/-- *Associativity on cohomology, up to coboundaries.* Products of cochains
+$`\mu_{12} : K_1 \times K_2 \to K_{12}`, $`\mu_{23} : K_2 \times K_3 \to K_{23}`,
+$`\mu_{123} : K_{12} \times K_3 \to K_0` and $`\mu_{123}' : K_1 \times K_{23} \to K_0` such that,
+for all cocycles $`a`, $`b` and $`c`, the difference
+$`\mu_{123}(\mu_{12}(a, b), c) - \mu_{123}'(a, \mu_{23}(b, c))` is a coboundary $`d(x)`, induce
+products on cohomology with
+$`\mu_{123}(\mu_{12}(\alpha, \beta), \gamma) = \mu_{123}'(\alpha, \mu_{23}(\beta, \gamma))`. This is
+the case when the two bracketings are related by a cochain homotopy $`H` of degree $`-1`, with
+$`\mu_{123}(\mu_{12}(a, b), c) - \mu_{123}'(a, \mu_{23}(b, c)) = d H(a, b, c) \pm H(d a, b, c) \pm H(a, d b, c) \pm H(a, b, d c)`.
+The coboundary may be taken from any degree {lean}`k`; the differential $`d(k, n)` vanishes unless
+$`k + 1 = n`. -/
 theorem moduleCatHomologyMap₂_assoc_of_sub_mem_range {p q r m l n : ℕ} (k : ℕ) (h₁ : p + q = m)
     (h₂ : m + r = n) (h₃ : q + r = l) (h₄ : p + l = n)
     (hassoc : ∀ (a : K₁.X p) (b : K₂.X q) (c : K₃.X r), (K₁.d p (p + 1)).hom a = 0 →
@@ -354,10 +361,11 @@ theorem moduleCatHomologyMap₂_assoc_of_sub_mem_range {p q r m l n : ℕ} (k : 
   simp only [moduleCatHomologyMap₂_homologyπ]
   exact K₀.moduleCat_homologyπ_eq_of_iCycles_sub_eq_d x (by simp [hx])
 
-/-- **Associativity on cohomology.** Products of cochains `μ₁₂ : K₁ × K₂ → K₁₂`,
-`μ₂₃ : K₂ × K₃ → K₂₃`, `μ₁₂₃ : K₁₂ × K₃ → K₀` and `μ₁₂₃' : K₁ × K₂₃ → K₀` with
-`μ₁₂₃ (μ₁₂ a b) c = μ₁₂₃' a (μ₂₃ b c)` induce products on cohomology satisfying the same
-identity. -/
+/-- *Associativity on cohomology.* Products of cochains $`\mu_{12} : K_1 \times K_2 \to K_{12}`,
+$`\mu_{23} : K_2 \times K_3 \to K_{23}`, $`\mu_{123} : K_{12} \times K_3 \to K_0` and
+$`\mu_{123}' : K_1 \times K_{23} \to K_0` with
+$`\mu_{123}(\mu_{12}(a, b), c) = \mu_{123}'(a, \mu_{23}(b, c))` induce products on cohomology
+satisfying the same identity. -/
 theorem moduleCatHomologyMap₂_assoc {p q r m l n : ℕ} (h₁ : p + q = m) (h₂ : m + r = n)
     (h₃ : q + r = l) (h₄ : p + l = n)
     (hassoc : ∀ (a : K₁.X p) (b : K₂.X q) (c : K₃.X r),
@@ -382,13 +390,14 @@ variable
         (-1 : ℤ) ^ p • μ' p (q + 1) (n + 1) ((Nat.add_succ p q).trans (congrArg Nat.succ h)) b
           ((K₁.d q (q + 1)).hom a))
 
-/-- **Commutativity on cohomology, up to coboundaries.** If products of cochains
-`μ : K₁ × K₂ → K₀` and `μ' : K₂ × K₁ → K₀` are such that, for all cocycles `a` of degree `p` and
-`b` of degree `q`, the difference `μ' b a - c • μ a b` is a coboundary `d x`, then the induced
-products on cohomology satisfy `μ' β α = c • μ α β` on classes of the same degrees. This is the
-case when the two products are related by a cochain homotopy `H` of degree `-1`, such as
-Steenrod's cup-one product for the cup product, with `c = (-1) ^ (p q)`. The coboundary may be
-taken from any degree `k`; the differential `d k n` vanishes unless `k + 1 = n`. -/
+/-- *Commutativity on cohomology, up to coboundaries.* If products of cochains
+$`\mu : K_1 \times K_2 \to K_0` and $`\mu' : K_2 \times K_1 \to K_0` are such that, for all cocycles
+$`a` of degree {lean}`p` and $`b` of degree {lean}`q`, the difference $`\mu' b a - c \cdot \mu a b`
+is a coboundary $`d(x)`, then the induced products on cohomology satisfy
+$`\mu' \beta \alpha = c \cdot \mu \alpha \beta` on classes of the same degrees. This is the case
+when the two products are related by a cochain homotopy $`H` of degree $`-1`, such as Steenrod's
+cup-one product for the cup product, with $`c = (-1)^{p q}`. The coboundary may be taken from any
+degree {lean}`k`; the differential $`d(k, n)` vanishes unless $`k + 1 = n`. -/
 theorem moduleCatHomologyMap₂_comm_of_sub_mem_range {p q n : ℕ} (k : ℕ) (h : p + q = n) (c : R)
     (hcomm : ∀ (a : K₁.X p) (b : K₂.X q), (K₁.d p (p + 1)).hom a = 0 →
       (K₂.d q (q + 1)).hom b = 0 →
@@ -402,10 +411,11 @@ theorem moduleCatHomologyMap₂_comm_of_sub_mem_range {p q n : ℕ} (k : ℕ) (h
   simp only [moduleCatHomologyMap₂_homologyπ, ← map_smul]
   exact K₀.moduleCat_homologyπ_eq_of_iCycles_sub_eq_d x (by simp [hx])
 
-/-- **Commutativity on cohomology.** If products of cochains `μ : K₁ × K₂ → K₀` and
-`μ' : K₂ × K₁ → K₀` satisfy `μ' b a = c • μ a b` on cochains `a` of degree `p` and `b` of degree
-`q`, then the induced products on cohomology satisfy `μ' β α = c • μ α β` on classes of the same
-degrees. For `c = (-1) ^ (p q)` this is graded commutativity. -/
+/-- *Commutativity on cohomology.* If products of cochains $`\mu : K_1 \times K_2 \to K_0` and
+$`\mu' : K_2 \times K_1 \to K_0` satisfy $`\mu' b a = c \cdot \mu a b` on cochains $`a` of degree
+{lean}`p` and $`b` of degree {lean}`q`, then the induced products on cohomology satisfy
+$`\mu' \beta \alpha = c \cdot \mu \alpha \beta` on classes of the same degrees. For
+$`c = (-1)^{p q}` this is graded commutativity. -/
 theorem moduleCatHomologyMap₂_comm {p q n : ℕ} (h : p + q = n) (c : R)
     (hcomm : ∀ (a : K₁.X p) (b : K₂.X q),
       μ' q p n ((add_comm q p).trans h) b a = c • μ p q n h a b)
@@ -429,12 +439,13 @@ variable {L₁ L₂ L₀ : CochainComplex (ModuleCat.{v} R) ℕ}
           ((L₂.d q (q + 1)).hom b))
   (f₁ : K₁ ⟶ L₁) (f₂ : K₂ ⟶ L₂) (f₀ : K₀ ⟶ L₀)
 
-/-- **Naturality of the product on cohomology, up to coboundaries.** Cochain maps `f₁`, `f₂` and
-`f₀` such that, for all cocycles `a` and `b`, the difference `f₀ (μ a b) - ν (f₁ a) (f₂ b)` is a
-coboundary `d x` intertwine the induced products on cohomology. This is the case when the two
-composites are related by a cochain homotopy `K` of degree `-1`, with
-`f₀ (μ a b) - ν (f₁ a) (f₂ b) = d K(a, b) ± K(d a, b) ± K(a, d b)`. The coboundary may be taken from
-any degree `k`; the differential `d k n` vanishes unless `k + 1 = n`. -/
+/-- *Naturality of the product on cohomology, up to coboundaries.* Cochain maps {lean}`f₁`,
+{lean}`f₂` and {lean}`f₀` such that, for all cocycles $`a` and $`b`, the difference
+$`f_0(\mu(a, b)) - \nu(f_1(a), f_2(b))` is a coboundary $`d(x)` intertwine the induced products on
+cohomology. This is the case when the two composites are related by a cochain homotopy $`K` of
+degree $`-1`, with $`f_0(\mu(a, b)) - \nu(f_1(a), f_2(b)) = d K(a, b) \pm K(d a, b) \pm K(a, d b)`.
+The coboundary may be taken from any degree {lean}`k`; the differential $`d(k, n)` vanishes unless
+$`k + 1 = n`. -/
 theorem homologyMap_moduleCatHomologyMap₂_of_sub_mem_range {p q n : ℕ} (k : ℕ) (h : p + q = n)
     (hf : ∀ (a : K₁.X p) (b : K₂.X q), (K₁.d p (p + 1)).hom a = 0 → (K₂.d q (q + 1)).hom b = 0 →
       (f₀.f n).hom (μ p q n h a b) - ν p q n h ((f₁.f p).hom a) ((f₂.f q).hom b) ∈
@@ -448,8 +459,10 @@ theorem homologyMap_moduleCatHomologyMap₂_of_sub_mem_range {p q n : ℕ} (k : 
   simp only [moduleCat_homologyMap_homologyπ, moduleCatHomologyMap₂_homologyπ]
   exact L₀.moduleCat_homologyπ_eq_of_iCycles_sub_eq_d x (by simp [hx])
 
-/-- **Naturality of the product on cohomology.** Cochain maps `f₁`, `f₂` and `f₀` such that
-`f₀ (μ a b) = ν (f₁ a) (f₂ b)` on cochains intertwine the induced products on cohomology. -/
+/-- *Naturality of the product on cohomology.* Cochain maps {lean}`f₁`, {lean}`f₂` and {lean}`f₀`
+such that $`f_0(\mu(a, b)) = \nu(f_1(a), f_2(b))` on cochains intertwine the induced products on
+cohomology.
+-/
 theorem homologyMap_moduleCatHomologyMap₂
     (hf : ∀ (p q n : ℕ) (h : p + q = n) (a : K₁.X p) (b : K₂.X q),
       (f₀.f n).hom (μ p q n h a b) = ν p q n h ((f₁.f p).hom a) ((f₂.f q).hom b))
@@ -495,17 +508,22 @@ variable {S₁ S₂ S₀ : ShortComplex (CochainComplex (ModuleCat.{v} R) ℕ)}
           ((S₂.X₁.d q (q + 1)).hom b))
 
 include hμ₂₂ in
-/-- **The connecting map is a derivation.** Let `0 ⟶ S₁.X₁ ⟶ S₁.X₂ ⟶ S₁.X₃ ⟶ 0`,
-`0 ⟶ S₂.X₁ ⟶ S₂.X₂ ⟶ S₂.X₃ ⟶ 0` and `0 ⟶ S₀.X₁ ⟶ S₀.X₂ ⟶ S₀.X₃ ⟶ 0` be short exact sequences of
-cochain complexes of modules, with connecting maps `δ`. Let `μ₂₂ : S₁.X₂ × S₂.X₂ → S₀.X₂` be a
-product of cochains obeying the Leibniz rule which is compatible with three further such
-products: it induces `μ₃₃ : S₁.X₃ × S₂.X₃ → S₀.X₃` on the quotients, and its products with an
-element of a kernel lie in the kernel `S₀.X₁`, through `μ₁₃ : S₁.X₁ × S₂.X₃ → S₀.X₁` on the left and
-`μ₃₁ : S₁.X₃ × S₂.X₁ → S₀.X₁` on the right. Then for `x ∈ Hᵖ(S₁.X₃)` and `y ∈ H^q(S₂.X₃)`,
+/-- *The connecting map is a derivation.* Let $`0 \longrightarrow` {lean}`S₁.X₁` $`\longrightarrow`
+{lean}`S₁.X₂` $`\longrightarrow` {lean}`S₁.X₃` $`\longrightarrow 0`, $`0 \longrightarrow`
+{lean}`S₂.X₁` $`\longrightarrow` {lean}`S₂.X₂` $`\longrightarrow` {lean}`S₂.X₃` $`\longrightarrow 0`
+and $`0 \longrightarrow` {lean}`S₀.X₁` $`\longrightarrow` {lean}`S₀.X₂` $`\longrightarrow`
+{lean}`S₀.X₃` $`\longrightarrow 0` be short exact sequences of cochain complexes of modules, with
+connecting maps $`\delta`. Let $`\mu_{22} :` {lean}`S₁.X₂` $`\times` {lean}`S₂.X₂` $`\to`
+{lean}`S₀.X₂` be a product of cochains obeying the Leibniz rule which is compatible with three
+further such products: it induces $`\mu_{33} :` {lean}`S₁.X₃` $`\times` {lean}`S₂.X₃` $`\to`
+{lean}`S₀.X₃` on the quotients, and its products with an element of a kernel lie in the kernel
+{lean}`S₀.X₁`, through $`\mu_{13} :` {lean}`S₁.X₁` $`\times` {lean}`S₂.X₃` $`\to` {lean}`S₀.X₁` on
+the left and $`\mu_{31} :` {lean}`S₁.X₃` $`\times` {lean}`S₂.X₁` $`\to` {lean}`S₀.X₁` on the right.
+Then for $`x \in H^p(`{lean}`S₁.X₃`$`)` and $`y \in H^q(`{lean}`S₂.X₃`$`)`,
 
-`δ (x y) = (δ x) y + (-1)ᵖ x (δ y)`   in `H^(p + q + 1)(S₀.X₁)`,
+$`\delta (x y) = (\delta x) y + (-1)^p x (\delta y)`   in $`H^{p + q + 1}(`{lean}`S₀.X₁`$`)`,
 
-the three products on cohomology being induced by `μ₃₃`, `μ₁₃` and `μ₃₁`. -/
+the three products on cohomology being induced by {lean}`μ₃₃`, {lean}`μ₁₃` and {lean}`μ₃₁`. -/
 theorem δ_moduleCatHomologyMap₂
     (hg : ∀ (p q n : ℕ) (h : p + q = n) (a : S₁.X₂.X p) (b : S₂.X₂.X q),
       (S₀.g.f n).hom (μ₂₂ p q n h a b) = μ₃₃ p q n h ((S₁.g.f p).hom a) ((S₂.g.f q).hom b))

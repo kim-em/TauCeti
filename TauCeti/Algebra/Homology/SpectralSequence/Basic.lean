@@ -6,25 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Homology.SpectralSequence.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms, isomorphisms, and rebasing of spectral sequences
 
-The components of an isomorphism `e : E ≅ E'` of spectral sequences at each position of each page
-are inverse to each other (`CategoryTheory.SpectralSequence.hom_inv_id_hom_f`,
-`CategoryTheory.SpectralSequence.inv_hom_id_hom_f`). Any isomorphism of spectral sequences
-induces isomorphisms on every page (`CategoryTheory.SpectralSequence.isIso_hom_of_isIso`), and a
-morphism of spectral sequences commutes with the inverses of the isomorphisms between the
-homology of a page and the next page (`CategoryTheory.SpectralSequence.Hom.hom_f_comp_iso_inv`).
-Isomorphic spectral sequences have the same vanishing differentials on every page
-(`CategoryTheory.SpectralSequence.page_d_eq_zero_iff_of_iso`).
+The components of an isomorphism $`e : E \cong E'` of spectral sequences at each position of each
+page are inverse to each other ({forward}`CategoryTheory.SpectralSequence.hom_inv_id_hom_f`,
+{forward}`CategoryTheory.SpectralSequence.inv_hom_id_hom_f`). Any isomorphism of spectral sequences
+induces isomorphisms on every page ({forward}`CategoryTheory.SpectralSequence.isIso_hom_of_isIso`),
+and a morphism of spectral sequences commutes with the inverses of the isomorphisms between the
+homology of a page and the next page
+({forward}`CategoryTheory.SpectralSequence.Hom.hom_f_comp_iso_inv`). Isomorphic spectral sequences
+have the same vanishing differentials on every page
+({forward}`CategoryTheory.SpectralSequence.page_d_eq_zero_iff_of_iso`).
 
-This file also defines rebasing a spectral sequence to start at a later page `s ≥ r₀`
-(`CategoryTheory.SpectralSequence.fromPage`, `CategoryTheory.SpectralSequence.Hom.fromPage`,
-`CategoryTheory.SpectralSequence.fromPageFunctor`), and the zero spectral sequence
-(`CategoryTheory.SpectralSequence.zero`), every page of which is the zero complex
-(`CategoryTheory.SpectralSequence.isZero_zero_page`) and which is a zero object
-(`CategoryTheory.SpectralSequence.isZero_zero`).
+This file also defines rebasing a spectral sequence to start at a later page $`s \ge r_0`
+({forward}`CategoryTheory.SpectralSequence.fromPage`,
+{forward}`CategoryTheory.SpectralSequence.Hom.fromPage`,
+{forward}`CategoryTheory.SpectralSequence.fromPageFunctor`), and the zero spectral sequence
+({forward}`CategoryTheory.SpectralSequence.zero`), every page of which is the zero complex
+({forward}`CategoryTheory.SpectralSequence.isZero_zero_page`) and which is a zero object
+({forward}`CategoryTheory.SpectralSequence.isZero_zero`).
 -/
 
 public section
@@ -38,16 +43,16 @@ universe v u
 variable {C κ : Type*} [Category* C] [Abelian C] {c : ℤ → ComplexShape κ} {r₀ : ℤ}
   {E E' : SpectralSequence C c r₀}
 
-/-- The component of `e.hom` at `pq` on the page `r` followed by that of `e.inv` is the
-identity. -/
+/-- The component of {lean}`e.hom` at {lean}`pq` on the page {lean}`r` followed by that of
+{lean}`e.inv` is the identity. -/
 @[reassoc (attr := simp)]
 lemma hom_inv_id_hom_f (e : E ≅ E') (r : ℤ) (hr : r₀ ≤ r) (pq : κ) :
     (e.hom.hom r hr).f pq ≫ (e.inv.hom r hr).f pq = 𝟙 _ := by
   rw [← HomologicalComplex.comp_f, ← comp_hom _ _ r hr, e.hom_inv_id, id_hom,
     HomologicalComplex.id_f]
 
-/-- The component of `e.inv` at `pq` on the page `r` followed by that of `e.hom` is the
-identity. -/
+/-- The component of {lean}`e.inv` at {lean}`pq` on the page {lean}`r` followed by that of
+{lean}`e.hom` is the identity. -/
 @[reassoc (attr := simp)]
 lemma inv_hom_id_hom_f (e : E ≅ E') (r : ℤ) (hr : r₀ ≤ r) (pq : κ) :
     (e.inv.hom r hr).f pq ≫ (e.hom.hom r hr).f pq = 𝟙 _ := by
@@ -60,7 +65,7 @@ instance isIso_hom_of_isIso (f : E ⟶ E') [IsIso f] (r : ℤ) (hr : r₀ ≤ r)
   Functor.map_isIso (pageFunctor C c r₀ r hr) f
 
 /-- A morphism of spectral sequences commutes with the inverses of the isomorphisms between the
-homology of a page and the next page: this is the inverse form of `Hom.comm`. -/
+homology of a page and the next page: this is the inverse form of {name}`Hom.comm`. -/
 @[reassoc]
 lemma Hom.hom_f_comp_iso_inv (f : E ⟶ E') (r r' : ℤ) (pq : κ) (hrr' : r + 1 = r' := by lia)
     (hr : r₀ ≤ r := by lia) :
@@ -79,7 +84,8 @@ section FromPage
 
 variable (E : SpectralSequence C c r₀)
 
-/-- Rebase a spectral sequence `E` starting at page `r₀` to start at a later page `s ≥ r₀`. -/
+/-- Rebase a spectral sequence {lean}`E` starting at page {lean}`r₀` to start at a later page
+$`s \ge r_0`. -/
 abbrev fromPage (s : ℤ) (hs : r₀ ≤ s := by lia) : SpectralSequence C c s where
   page r hr := E.page r (hs.trans hr)
   iso r r' pq hrr' hr := E.iso r r' pq hrr' (hs.trans hr)
@@ -92,7 +98,7 @@ lemma fromPage_page (s : ℤ) (hs : r₀ ≤ s) (r : ℤ) (hr : s ≤ r) :
 lemma fromPage_iso (s : ℤ) (hs : r₀ ≤ s) (r r' : ℤ) (pq : κ) (hrr' : r + 1 = r') (hr : s ≤ r) :
     (E.fromPage s hs).iso r r' pq hrr' hr = E.iso r r' pq hrr' (hs.trans hr) := rfl
 
-/-- Restrict a morphism of spectral sequences to start at a later page `s ≥ r₀`. -/
+/-- Restrict a morphism of spectral sequences to start at a later page $`s \ge r_0`. -/
 def Hom.fromPage {E E' : SpectralSequence C c r₀} (f : E ⟶ E') (s : ℤ)
     (hs : r₀ ≤ s := by lia) : E.fromPage s hs ⟶ E'.fromPage s hs where
   hom r hr := f.hom r (hs.trans hr)
@@ -102,7 +108,7 @@ def Hom.fromPage {E E' : SpectralSequence C c r₀} (f : E ⟶ E') (s : ℤ)
 lemma Hom.fromPage_hom {E E' : SpectralSequence C c r₀} (f : E ⟶ E') (s : ℤ) (hs : r₀ ≤ s)
     (r : ℤ) (hr : s ≤ r) : (f.fromPage s hs).hom r hr = f.hom r (hs.trans hr) := (rfl)
 
-/-- Rebasing spectral sequences from page `r₀` to page `s ≥ r₀`, as a functor. -/
+/-- Rebasing spectral sequences from page {lean}`r₀` to page $`s \ge r_0`, as a functor. -/
 @[expose, simps]
 def fromPageFunctor (C : Type u) [Category.{v} C] [Abelian C] {κ : Type*}
     (c : ℤ → ComplexShape κ) (r₀ s : ℤ) (hs : r₀ ≤ s := by lia) :
@@ -118,7 +124,7 @@ end FromPage
 section Zero
 
 variable (C c r₀) in
-/-- The **zero spectral sequence**: every page is the zero complex. -/
+/-- The *zero spectral sequence*: every page is the zero complex. -/
 noncomputable def zero : SpectralSequence C c r₀ where
   page _ _ := HomologicalComplex.zero
   iso r _ pq _ _ :=

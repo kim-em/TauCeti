@@ -9,57 +9,62 @@ public import Mathlib.Algebra.Homology.SpectralSequence.Basic
 public import TauCeti.Algebra.Homology.ShortComplex.SerreClass
 
 import TauCeti.CategoryTheory.ObjectProperty.Kernels
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectral sequences modulo a Serre class
 
-Let `P` be a Serre class in an abelian category `C`: a class of objects containing zero and
+Let $`P` be a Serre class in an abelian category $`C`: a class of objects containing zero and
 closed under subobjects, quotients and extensions, for instance the torsion abelian groups or the
 abelian groups killed by some power of a fixed integer. Serre's theory of classes of abelian
-groups computes in spectral sequences modulo `P`. This file proves the facts about the pages of a
+groups computes in spectral sequences modulo $`P`. This file proves the facts about the pages of a
 spectral sequence on which those computations rest.
 
-* **Survival.** Each page is the homology of the previous one, so its objects are subquotients
-  of those of every earlier page. Hence an object which lies in `P` on some page lies in `P` on
-  every later page (`CategoryTheory.SpectralSequence.prop_page_X_of_le`). For the Serre class of
-  zero objects this is `CategoryTheory.SpectralSequence.isZero_page_X_of_le`. More generally, for
-  a class closed under kernels and cokernels (such as a weak Serre class), if every object on a
-  page lies in `P`, then every object on every later page lies in `P`
-  (`CategoryTheory.SpectralSequence.prop_page_X_of_forall`).
-* **Recovery from a later page.** Conversely, suppose that every object joined to the position
-  `pq` by a differential of one of the pages `r ≤ s < r'` lies in `P` on the page `r`. Then the
-  object at `pq` lies in `P` on the page `r` exactly when it does on the page `r'`
-  (`CategoryTheory.SpectralSequence.prop_page_X_iff_of_forall`): on each page in between the
-  object is an extension of its homology by objects of `P`. For instance, in a first-quadrant
-  homological spectral sequence whose objects off the bottom row of the page `r ≥ 2` lie in `P`,
-  an object of the bottom row lies in `P` on the page `r` as soon as it does on some later page,
-  for instance once it has stabilized to a vanishing limit term. This is the argument by which
-  the second part of Proposition 5.11 of Barraud–Damian–Humilière–Oancea shows, through the
-  path-loop fibration `Ω²Q → P Ω₀Q → Ω₀Q`, that the positive-degree homology of `Ω₀Q` is
-  torsion of a bounded power of `d` when the positive homology of `Ω²Q` is.
-* **Comparison.** A morphism of spectral sequences which is an isomorphism modulo `P` on every
-  object of the page `r` is an isomorphism modulo `P` on every object of every later page
-  (`CategoryTheory.SpectralSequence.Hom.isoModSerre_hom_f_of_le`), by the five lemma modulo a
-  Serre class (`CategoryTheory.ObjectProperty.isoModSerre_homologyMap`). This is the comparison
-  theorem modulo `P`; for `P` the class of zero objects, isomorphisms modulo `P` are the
-  isomorphisms and it recovers `CategoryTheory.SpectralSequence.Hom.isIso_hom_f_of_le`.
+* *Survival.* Each page is the homology of the previous one, so its objects are subquotients of
+  those of every earlier page. Hence an object which lies in $`P` on some page lies in $`P` on every
+  later page ({forward}`CategoryTheory.SpectralSequence.prop_page_X_of_le`). For the Serre class of
+  zero objects this is
+  {name (scope := "TauCeti.Algebra.Homology.SpectralSequence.Degeneration")}`CategoryTheory.SpectralSequence.isZero_page_X_of_le`.
+  More generally, for a class closed under kernels and cokernels (such as a weak Serre class), if
+  every object on a page lies in $`P`, then every object on every later page lies in $`P`
+  ({forward}`CategoryTheory.SpectralSequence.prop_page_X_of_forall`).
+* *Recovery from a later page.* Conversely, suppose that every object joined to the position $`pq`
+  by a differential of one of the pages $`r \le s < r'` lies in $`P` on the page $`r`. Then the
+  object at $`pq` lies in $`P` on the page $`r` exactly when it does on the page $`r'`
+  ({forward}`CategoryTheory.SpectralSequence.prop_page_X_iff_of_forall`): on each page in between
+  the object is an extension of its homology by objects of $`P`. For instance, in a first-quadrant
+  homological spectral sequence whose objects off the bottom row of the page $`r \ge 2` lie in $`P`,
+  an object of the bottom row lies in $`P` on the page $`r` as soon as it does on some later page,
+  for instance once it has stabilized to a vanishing limit term. This is the argument by which the
+  second part of Proposition 5.11 of Barraud–Damian–Humilière–Oancea shows, through the path-loop
+  fibration $`\Omega^2Q \to P \Omega_0Q \to \Omega_0Q`, that the positive-degree homology of
+  $`\Omega_0Q` is torsion of a bounded power of $`d` when the positive homology of $`\Omega^2Q` is.
+* *Comparison.* A morphism of spectral sequences which is an isomorphism modulo $`P` on every object
+  of the page $`r` is an isomorphism modulo $`P` on every object of every later page
+  ({forward}`CategoryTheory.SpectralSequence.Hom.isoModSerre_hom_f_of_le`), by the five lemma modulo
+  a Serre class ({name}`CategoryTheory.ObjectProperty.isoModSerre_homologyMap`). This is the
+  comparison theorem modulo $`P`; for $`P` the class of zero objects, isomorphisms modulo $`P` are
+  the isomorphisms and it recovers
+  {name (scope := "TauCeti.Algebra.Homology.SpectralSequence.Comparison")}`CategoryTheory.SpectralSequence.Hom.isIso_hom_f_of_le`.
 
 ## Main results
 
-* `CategoryTheory.SpectralSequence.prop_page_X_of_le`: an object in `P` stays in `P` on later
-  pages; this only uses closure under subobjects and quotients.
-* `CategoryTheory.SpectralSequence.prop_page_X_of_forall`: an entire page in a class
+* {forward}`CategoryTheory.SpectralSequence.prop_page_X_of_le`: an object in $`P` stays in $`P` on
+  later pages; this only uses closure under subobjects and quotients.
+* {forward}`CategoryTheory.SpectralSequence.prop_page_X_of_forall`: an entire page in a class
   closed under kernels and cokernels stays in the class on later pages.
-* `CategoryTheory.SpectralSequence.prop_page_X_of_prop_page_X_add_one`: an object whose
-  neighbours on the page `s` lie in `P` lies in `P` if it does on the page `s + 1`.
-* `CategoryTheory.SpectralSequence.prop_page_X_iff_of_forall`: an object whose neighbours lie in
-  `P` on the page `r` lies in `P` on the page `r` exactly when it does on a later page.
-* `CategoryTheory.SpectralSequence.Hom.isoModSerre_hom_f_of_le`: the comparison theorem modulo a
-  Serre class.
+* {forward}`CategoryTheory.SpectralSequence.prop_page_X_of_prop_page_X_add_one`: an object whose
+  neighbours on the page $`s` lie in $`P` lies in $`P` if it does on the page $`s + 1`.
+* {forward}`CategoryTheory.SpectralSequence.prop_page_X_iff_of_forall`: an object whose neighbours
+  lie in $`P` on the page $`r` lies in $`P` on the page $`r` exactly when it does on a later page.
+* {forward}`CategoryTheory.SpectralSequence.Hom.isoModSerre_hom_f_of_le`: the comparison theorem
+  modulo a Serre class.
 
 ## References
 
-* J.-P. Serre, *Groupes d'homotopie et classes de groupes abéliens*, Ann. of Math. 58 (1953),
+* J.-P. Serre, _Groupes d'homotopie et classes de groupes abéliens_, Ann. of Math. 58 (1953),
   258–294.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, Theorem 5.12 and Proposition 5.11.
@@ -74,9 +79,9 @@ open Limits
 variable {C κ : Type*} [Category* C] [Abelian C] {c : ℤ → ComplexShape κ} {r₀ : ℤ}
   (E : SpectralSequence C c r₀) (P : ObjectProperty C)
 
-/-- **Objects in a Serre class stay in it.** If the object at `pq` lies in a class `P` closed
-under subobjects and quotients, for instance a Serre class, on the page `r`, it lies in `P` on
-every later page `r' ≥ r`, since each page is the homology of the previous one. -/
+/-- *Objects in a Serre class stay in it.* If the object at {lean}`pq` lies in a class {lean}`P`
+closed under subobjects and quotients, for instance a Serre class, on the page {lean}`r`, it lies in
+{lean}`P` on every later page $`r' \ge r`, since each page is the homology of the previous one. -/
 lemma prop_page_X_of_le [P.IsClosedUnderSubobjects] [P.IsClosedUnderQuotients] {r : ℤ}
     (hr : r₀ ≤ r) {pq : κ} (h : P ((E.page r).X pq)) (r' : ℤ) (hrr' : r ≤ r') :
     P ((E.page r' (hr.trans hrr')).X pq) := by
@@ -86,9 +91,9 @@ lemma prop_page_X_of_le [P.IsClosedUnderSubobjects] [P.IsClosedUnderQuotients] {
     exact P.prop_of_iso (E.iso r' (r' + 1) pq rfl (hr.trans hrr'))
       (P.prop_homology_of_prop_X₂ (S := (E.page r' (hr.trans hrr')).sc pq) ih)
 
-/-- **Persistence of a kernel/cokernel-closed class across pages.** If every object of page `r`
-lies in a class `P` closed under kernels and cokernels (such as a weak Serre class), then
-every object of every later page `r' ≥ r` lies in `P`. -/
+/-- *Persistence of a kernel/cokernel-closed class across pages.* If every object of page {lean}`r`
+lies in a class {lean}`P` closed under kernels and cokernels (such as a weak Serre class), then
+every object of every later page $`r' \ge r` lies in {lean}`P`. -/
 lemma prop_page_X_of_forall [P.IsClosedUnderKernels] [P.IsClosedUnderCokernels]
     {r : ℤ} (hr : r₀ ≤ r) (h : ∀ pq : κ, P ((E.page r hr).X pq))
     (r' : ℤ) (hrr' : r ≤ r') (pq : κ) :
@@ -101,9 +106,10 @@ lemma prop_page_X_of_forall [P.IsClosedUnderKernels] [P.IsClosedUnderCokernels]
 
 variable [P.IsSerreClass]
 
-/-- **One page back.** If every object joined to the position `pq` by a differential of the page
-`s` lies in a Serre class `P`, then the object at `pq` on the page `s` lies in `P` as soon as it
-does on the page `s + 1`: it is an extension of its homology by objects of `P`. -/
+/-- *One page back.* If every object joined to the position {lean}`pq` by a differential of the page
+{lean}`s` lies in a Serre class {lean}`P`, then the object at {lean}`pq` on the page {lean}`s` lies
+in {lean}`P` as soon as it does on the page $`s + 1`: it is an extension of its homology by objects
+of {lean}`P`. -/
 lemma prop_page_X_of_prop_page_X_add_one {s : ℤ} (hs : r₀ ≤ s) {pq : κ}
     (h : ∀ pq', (c s).Rel pq pq' ∨ (c s).Rel pq' pq → P ((E.page s).X pq'))
     (h' : P ((E.page (s + 1)).X pq)) : P ((E.page s).X pq) := by
@@ -116,10 +122,10 @@ lemma prop_page_X_of_prop_page_X_add_one {s : ℤ} (hs : r₀ ≤ s) {pq : κ}
     · exact Or.inr (h _ (Or.inl hrel))
     · exact Or.inl ((E.page s).shape _ _ hrel)
 
-/-- **Objects with neighbours in a Serre class.** Suppose that on the page `r` every object
-joined to the position `pq` by a differential of one of the pages `s` with `r ≤ s < r'` lies in a
-Serre class `P`. Then the object at `pq` lies in `P` on the page `r'` exactly when it does on the
-page `r`. -/
+/-- *Objects with neighbours in a Serre class.* Suppose that on the page {lean}`r` every object
+joined to the position {lean}`pq` by a differential of one of the pages $`s` with $`r \le s < r'`
+lies in a Serre class {lean}`P`. Then the object at {lean}`pq` lies in {lean}`P` on the page
+{lean}`r'` exactly when it does on the page {lean}`r`. -/
 lemma prop_page_X_iff_of_forall {r : ℤ} (hr : r₀ ≤ r) {pq : κ} (r' : ℤ) (hrr' : r ≤ r')
     (h : ∀ s, r ≤ s → s < r' → ∀ pq', (c s).Rel pq pq' ∨ (c s).Rel pq' pq →
       P ((E.page r).X pq')) :
@@ -138,9 +144,9 @@ namespace Hom
 
 variable {E} {E' : SpectralSequence C c r₀} (f : E ⟶ E')
 
-/-- **The comparison theorem modulo a Serre class.** A morphism of spectral sequences which is an
-isomorphism modulo a Serre class `P` on every object of the page `r` is an isomorphism modulo `P`
-on every object of every page `r' ≥ r`. -/
+/-- *The comparison theorem modulo a Serre class.* A morphism of spectral sequences which is an
+isomorphism modulo a Serre class {lean}`P` on every object of the page {lean}`r` is an isomorphism
+modulo {lean}`P` on every object of every page $`r' \ge r`. -/
 lemma isoModSerre_hom_f_of_le (r : ℤ) (hr : r₀ ≤ r)
     (h : ∀ pq, P.isoModSerre ((f.hom r hr).f pq)) (r' : ℤ) (hrr' : r ≤ r') (pq : κ) :
     P.isoModSerre ((f.hom r' (hr.trans hrr')).f pq) := by

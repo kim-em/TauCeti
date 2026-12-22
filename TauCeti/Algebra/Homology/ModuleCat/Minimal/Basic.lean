@@ -13,6 +13,8 @@ public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 import TauCeti.Algebra.Module.LinearMap.EndQuotient
 import TauCeti.CategoryTheory.EpiMono
 
+set_option doc.verso true
+
 /-!
 # Minimal complexes of modules
 
@@ -29,7 +31,7 @@ tails, to be recovered from minimal representatives in the homotopy category.
 
 ## References
 
-* D. Eisenbud, *Commutative Algebra with a View Toward Algebraic Geometry*, Section 20:
+* D. Eisenbud, _Commutative Algebra with a View Toward Algebraic Geometry_, Section 20:
   minimal free resolutions and their uniqueness.
 -/
 

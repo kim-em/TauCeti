@@ -9,32 +9,37 @@ public import TauCeti.Algebra.Coalgebra.Comodule.LinearlyReductive.Decomposition
 public import TauCeti.Algebra.HopfAlgebra.Integral
 import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Matrix
 import TauCeti.Algebra.Coalgebra.Subcomodule.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sweedler's invariant integral on cosemisimple bialgebras
 
-Every bialgebra `A` over a field `k` that is spanned by its simple matrix-coefficient submodules—in
-particular, every linearly reductive bialgebra—is the internal direct sum of its distinct simple
-coefficient spaces, with the line `k · 1` appearing as the coefficient space of the trivial
-rank-one comodule (`TauCeti.Comodule.span_singleton_one_mem_simpleCoefficientSubmodules`).
-Projecting onto `k · 1` via the counit and annihilating all nontrivial simple blocks defines
-Sweedler's normalized two-sided invariant integral `TauCeti.sweedlerIntegral`.
+Every bialgebra $`A` over a field $`k` that is spanned by its simple matrix-coefficient
+submodules—in particular, every linearly reductive bialgebra—is the internal direct sum of its
+distinct simple coefficient spaces, with the line $`k \cdot 1` appearing as the coefficient space of
+the trivial rank-one comodule
+({name}`TauCeti.Comodule.span_singleton_one_mem_simpleCoefficientSubmodules`). Projecting onto
+$`k \cdot 1` via the counit and annihilating all nontrivial simple blocks defines Sweedler's
+normalized two-sided invariant integral {forward}`TauCeti.sweedlerIntegral`.
 
 ## Main declarations
 
-* `TauCeti.sweedlerIntegral`: the normalized two-sided invariant integral on a bialgebra over a
-  field spanned by its simple coefficient submodules, with
-  `TauCeti.isLeftInvariantIntegral_sweedlerIntegral` and
-  `TauCeti.isRightInvariantIntegral_sweedlerIntegral`.
-* `existsUnique_isLeftInvariantIntegral_and_isRightInvariantIntegral_and_map_one_of_sSup_eq_top`
-  (in `TauCeti`) and `existsUnique_isLeftInvariantIntegral_and_isRightInvariantIntegral_and_map_one`
-  (in `TauCeti.Coalgebra.IsLinearlyReductive`): existence and uniqueness of a normalized two-sided
-  invariant integral on a bialgebra spanned by its simple coefficient submodules (in particular, on
-  any linearly reductive bialgebra).
+* {forward}`TauCeti.sweedlerIntegral`: the normalized two-sided invariant integral on a bialgebra
+  over a field spanned by its simple coefficient submodules, with
+  {forward}`TauCeti.isLeftInvariantIntegral_sweedlerIntegral` and
+  {forward}`TauCeti.isRightInvariantIntegral_sweedlerIntegral`.
+* {forward (full := TauCeti.existsUnique_isLeftInvariantIntegral_and_isRightInvariantIntegral_and_map_one_of_sSup_eq_top)}`existsUnique_isLeftInvariantIntegral_and_isRightInvariantIntegral_and_map_one_of_sSup_eq_top`
+  (in the top-level project namespace) and
+  {forward (full := TauCeti.Coalgebra.IsLinearlyReductive.existsUnique_isLeftInvariantIntegral_and_isRightInvariantIntegral_and_map_one)}`existsUnique_isLeftInvariantIntegral_and_isRightInvariantIntegral_and_map_one`
+  (in {name}`TauCeti.Coalgebra.IsLinearlyReductive`): existence and uniqueness of a normalized
+  two-sided invariant integral on a bialgebra spanned by its simple coefficient submodules (in
+  particular, on any linearly reductive bialgebra).
 
 ## References
 
-* M. Sweedler, *Hopf Algebras*, W. A. Benjamin, 1969, Chapter XIV.
+* M. Sweedler, _Hopf Algebras_, W. A. Benjamin, 1969, Chapter XIV.
 -/
 
 public noncomputable section
@@ -48,9 +53,10 @@ universe u v
 
 variable {k : Type u} [Field k] {A : Type v} [Ring A] [Bialgebra k A]
 
-/-- **Sweedler's invariant integral** on a bialgebra `A` over a field `k` whose simple coefficient
-submodules span `A`: the `k`-linear functional equal to `Coalgebra.counit` on `k · 1` and `0` on
-every nontrivial simple coefficient submodule. -/
+/-- *Sweedler's invariant integral* on a bialgebra {lean}`A` over a field {lean}`k` whose simple
+coefficient submodules span {lean}`A`: the {lean}`k`-linear functional equal to
+{name}`Coalgebra.counit` on $`k \cdot 1` and $`0` on every nontrivial simple coefficient submodule.
+-/
 def sweedlerIntegral (hspan : sSup (simpleCoefficientSubmodules k A) = ⊤) : A →ₗ[k] k :=
   (Coalgebra.counit (R := k) (A := A) ∘ₗ (Submodule.span k ({1} : Set A)).subtype) ∘ₗ
     DirectSum.component k (simpleCoefficientSubmodules k A) (fun P ↦ (P.val : Submodule k A))
@@ -59,7 +65,7 @@ def sweedlerIntegral (hspan : sSup (simpleCoefficientSubmodules k A) = ⊤) : A 
       (DirectSum.coeLinearMap fun P : simpleCoefficientSubmodules k A ↦ (P.val : Submodule k A))
       (isInternal_of_sSup_simpleCoefficientSubmodules_eq_top hspan)).symm.toLinearMap
 
-/-- On `k · 1`, `sweedlerIntegral` agrees with the counit. -/
+/-- On $`k \cdot 1`, {name}`sweedlerIntegral` agrees with the counit. -/
 theorem sweedlerIntegral_apply_of_mem_span_one (hspan : sSup (simpleCoefficientSubmodules k A) = ⊤)
     {x : A} (hx : x ∈ Submodule.span k ({1} : Set A)) :
     sweedlerIntegral hspan x = Coalgebra.counit (R := k) x := by
@@ -70,7 +76,8 @@ theorem sweedlerIntegral_apply_of_mem_span_one (hspan : sSup (simpleCoefficientS
   simpa [sweedlerIntegral, P₁, ← DirectSum.apply_eq_component] using
     congrArg (fun y : P₁.val ↦ Coalgebra.counit (R := k) (y : A)) hcomp
 
-/-- On every simple coefficient submodule distinct from `k · 1`, `sweedlerIntegral` vanishes. -/
+/-- On every simple coefficient submodule distinct from $`k \cdot 1`, {name}`sweedlerIntegral`
+vanishes. -/
 theorem sweedlerIntegral_apply_of_mem_of_ne (hspan : sSup (simpleCoefficientSubmodules k A) = ⊤)
     {P : Submodule k A} (hP : P ∈ simpleCoefficientSubmodules k A)
     (hPne : P ≠ Submodule.span k ({1} : Set A)) {x : A} (hx : x ∈ P) :
@@ -83,14 +90,14 @@ theorem sweedlerIntegral_apply_of_mem_of_ne (hspan : sSup (simpleCoefficientSubm
   simpa [sweedlerIntegral, P₁, ← DirectSum.apply_eq_component] using
     congrArg (fun y : P₁.val ↦ Coalgebra.counit (R := k) (y : A)) hcomp
 
-/-- `sweedlerIntegral` evaluates to `1` at `1`. -/
+/-- {name}`sweedlerIntegral` evaluates to $`1` at $`1`. -/
 @[simp]
 theorem sweedlerIntegral_one (hspan : sSup (simpleCoefficientSubmodules k A) = ⊤) :
     sweedlerIntegral hspan 1 = 1 := by
   rw [sweedlerIntegral_apply_of_mem_span_one hspan (Submodule.subset_span (Set.mem_singleton 1)),
     Bialgebra.counit_one]
 
-/-- `sweedlerIntegral` recovers scalar multiples of `1`. -/
+/-- {name}`sweedlerIntegral` recovers scalar multiples of $`1`. -/
 @[simp]
 theorem sweedlerIntegral_algebraMap (hspan : sSup (simpleCoefficientSubmodules k A) = ⊤) (c : k) :
     sweedlerIntegral hspan (algebraMap k A c) = c := by
@@ -119,7 +126,7 @@ private theorem linearMap_eq_of_sweedlerIntegral
     exact b.matrixCoefficientSubmodule_le_of_coefficientMatrix_mem fun i j ↦
       LinearMap.mem_eqLocus.mpr (hmat b hzero i j)
 
-/-- `sweedlerIntegral` is a left invariant integral. -/
+/-- {name}`sweedlerIntegral` is a left invariant integral. -/
 theorem isLeftInvariantIntegral_sweedlerIntegral
     (hspan : sSup (simpleCoefficientSubmodules k A) = ⊤) :
     (sweedlerIntegral hspan).IsLeftInvariantIntegral :=
@@ -130,7 +137,7 @@ theorem isLeftInvariantIntegral_sweedlerIntegral
       (by simp [Bialgebra.comul_one, Algebra.TensorProduct.one_def])
       (fun b hzero i j ↦ by simp [comul_coefficientMatrix_eq_sum b i j, hzero]) a
 
-/-- `sweedlerIntegral` is a right invariant integral. -/
+/-- {name}`sweedlerIntegral` is a right invariant integral. -/
 theorem isRightInvariantIntegral_sweedlerIntegral
     (hspan : sSup (simpleCoefficientSubmodules k A) = ⊤) :
     (sweedlerIntegral hspan).IsRightInvariantIntegral :=
@@ -142,7 +149,7 @@ theorem isRightInvariantIntegral_sweedlerIntegral
       (fun b hzero i j ↦ by simp [comul_coefficientMatrix_eq_sum b i j, hzero]) a
 
 /-- Every bialgebra over a field whose simple coefficient submodules span the bialgebra admits a
-unique normalized two-sided invariant integral, given by `sweedlerIntegral`. -/
+unique normalized two-sided invariant integral, given by {name}`sweedlerIntegral`. -/
 theorem existsUnique_isLeftInvariantIntegral_and_isRightInvariantIntegral_and_map_one_of_sSup_eq_top
     (hspan : sSup (simpleCoefficientSubmodules k A) = ⊤) :
     ∃! h : A →ₗ[k] k, h.IsLeftInvariantIntegral ∧ h.IsRightInvariantIntegral ∧ h 1 = 1 :=
@@ -151,7 +158,7 @@ theorem existsUnique_isLeftInvariantIntegral_and_isRightInvariantIntegral_and_ma
     fun _ ⟨hl', _, h1'⟩ ↦ hl'.eq_of_isRightInvariantIntegral
       (isRightInvariantIntegral_sweedlerIntegral hspan) h1' (sweedlerIntegral_one hspan)⟩
 
-/-- On a Hopf algebra over a field, `sweedlerIntegral` is invariant under the antipode. -/
+/-- On a Hopf algebra over a field, {name}`sweedlerIntegral` is invariant under the antipode. -/
 @[simp]
 theorem sweedlerIntegral_antipode {H : Type v} [Ring H] [HopfAlgebra k H]
     (hspan : sSup (simpleCoefficientSubmodules k H) = ⊤) (a : H) :

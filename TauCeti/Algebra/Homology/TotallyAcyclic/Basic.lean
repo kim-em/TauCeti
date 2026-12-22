@@ -19,65 +19,75 @@ public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.LinearAlgebra.BilinearMap
 public import Mathlib.RingTheory.Finiteness.Basic
 public import Mathlib.RingTheory.Finiteness.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Totally acyclic complexes and Gorenstein-projective modules
 
-Let `A` be a ring. A cochain complex `P` of `A`-modules is **totally acyclic** when every term
-`Pⁿ` is finitely generated and projective, `P` is acyclic, and the dual complex
-`Hom_A(P, A)` is acyclic as well. A module is **Gorenstein-projective** when it is isomorphic to
-the degree-zero cycles `Z⁰(P)` of a totally acyclic complex `P`; the complex is then a *complete
-resolution* of the module.
+Let $`A` be a ring. A cochain complex $`P` of $`A`-modules is *totally acyclic* when every term
+$`P^n` is finitely generated and projective, $`P` is acyclic, and the dual complex
+$`\operatorname{Hom}_A(P, A)` is acyclic as well. A module is *Gorenstein-projective* when it is
+isomorphic to the degree-zero cycles $`Z^0(P)` of a totally acyclic complex $`P`; the complex is
+then a *complete resolution* of the module.
 
-Right modules over a ring `R` are the case `A = Rᵐᵒᵖ`, where `Hom_{Rᵐᵒᵖ}(P, Rᵐᵒᵖ)` is the usual
-`R`-dual of a complex of right `R`-modules.
+Right modules over a ring $`R` are the case $`A = R^{mop}`, where
+$`\operatorname{Hom}_{R^{mop}}(P, R^{mop})` is the usual $`R`-dual of a complex of right
+$`R`-modules.
 
-The dual of `Pⁿ` is `Pⁿ →ₗ[A] A`, which is a right `A`-module, that is, an `Aᵐᵒᵖ`-module, through
-right multiplication on the target. The dual differential `Hom_A(Pᵏ, A) → Hom_A(Pʲ, A)` is
-precomposition with `d : Pʲ ⟶ Pᵏ`, which is `LinearMap.lcomp Aᵐᵒᵖ A`. Dual acyclicity is
-therefore recorded as exactness of the composable pairs of these precomposition maps.
+The dual of $`P^n` is the module of $`A`-linear maps from $`P^n` to $`A`, which is a right
+$`A`-module, that is, an $`A^{mop}`-module, through right multiplication on the target. The dual
+differential $`\operatorname{Hom}_A(P^k, A) \to \operatorname{Hom}_A(P^j, A)` is precomposition with
+$`d : P^j \longrightarrow P^k`, which is {name}`LinearMap.lcomp` with scalars $`A^{mop}` and
+target $`A`. Dual acyclicity is therefore recorded as exactness of the composable pairs of these
+precomposition maps.
 
-Finite generation is required of *every* term of the complex. It is not implied by finite
-generation of a single module of cycles: adding a contractible complex `F --𝟙--> F` on an
-infinitely generated free module `F` away from degree zero preserves acyclicity, dual acyclicity
-and `Z⁰(P)`.
+Finite generation is required of _every_ term of the complex. It is not implied by finite
+generation of a single module of cycles: adding a contractible complex $`F --𝟙-\to F` on an
+infinitely generated free module $`F` away from degree zero preserves acyclicity, dual acyclicity
+and $`Z^0(P)`.
 
 ## Main definitions
 
-* `CochainComplex.IsTotallyAcyclic`: a totally acyclic complex of finitely generated projective
-  modules.
-* `TauCeti.TotallyAcyclicComplex`: the full subcategory of totally acyclic complexes of finitely
-  generated projective modules.
-* `TauCeti.IsGorensteinProjective`: the modules isomorphic to the degree-zero cycles of a totally
-  acyclic complex.
-* `TauCeti.alternatingMulRightComplex`: the two-periodic complex `⋯ → A --·a--> A --·b--> A → ⋯`
-  for `a * b = 0` and `b * a = 0`.
+* {forward}`CochainComplex.IsTotallyAcyclic`: a totally acyclic complex of finitely generated
+  projective modules.
+* {forward}`TauCeti.TotallyAcyclicComplex`: the full subcategory of totally acyclic complexes of
+  finitely generated projective modules.
+* {forward}`TauCeti.IsGorensteinProjective`: the modules isomorphic to the degree-zero cycles of a
+  totally acyclic complex.
+* {forward}`TauCeti.alternatingMulRightComplex`: the two-periodic complex
+  $`\cdots \to A --\cdot a-\to A --\cdot b-\to A \to \cdots` for $`a \cdot b = 0` and
+  $`b \cdot a = 0`.
 
 ## Main results
 
-* `CochainComplex.IsTotallyAcyclic.of_iso` and `CochainComplex.IsTotallyAcyclic.shift`: total
-  acyclicity is invariant under isomorphisms and shifts of complexes.
-* `CochainComplex.IsTotallyAcyclic.biprod`: binary biproducts preserve total acyclicity.
-* `CochainComplex.IsTotallyAcyclic.isGorensteinProjective_cycles`: the cycles of a totally
-  acyclic complex in *every* degree are Gorenstein-projective, so the syzygies and cosyzygies of a
+* {forward}`CochainComplex.IsTotallyAcyclic.of_iso` and
+  {forward}`CochainComplex.IsTotallyAcyclic.shift`: total acyclicity is invariant under isomorphisms
+  and shifts of complexes.
+* {forward}`CochainComplex.IsTotallyAcyclic.biprod`: binary biproducts preserve total acyclicity.
+* {forward}`CochainComplex.IsTotallyAcyclic.isGorensteinProjective_cycles`: the cycles of a totally
+  acyclic complex in _every_ degree are Gorenstein-projective, so the syzygies and cosyzygies of a
   Gorenstein-projective module in a complete resolution are Gorenstein-projective.
-* `TauCeti.IsGorensteinProjective.finite`: Gorenstein-projective modules are finitely generated.
-* `TauCeti.isGorensteinProjective_of_projective`: a finitely generated projective module is
-  Gorenstein-projective, with complete resolution `M --𝟙--> M` in degrees `-1` and `0`.
-* `TauCeti.isTotallyAcyclic_alternatingMulRightComplex` and
-  `TauCeti.isGorensteinProjective_span_singleton`: for an exact pair of zero-divisors `a, b`, the
-  two-periodic complex `⋯ → A --·a--> A --·b--> A → ⋯` is totally acyclic, so the left ideal `A b`
-  is Gorenstein-projective. For `A = k[x]/(xⁿ)`, `a = xⁱ` and `b = xⁿ⁻ⁱ`, this is the two-periodic
-  complete resolution of `A b ≅ A/(xⁱ)`; such modules need not be projective.
+* {forward}`TauCeti.IsGorensteinProjective.finite`: Gorenstein-projective modules are finitely
+  generated.
+* {forward}`TauCeti.isGorensteinProjective_of_projective`: a finitely generated projective module is
+  Gorenstein-projective, with complete resolution $`M --𝟙-\to M` in degrees $`-1` and $`0`.
+* {forward}`TauCeti.isTotallyAcyclic_alternatingMulRightComplex` and
+  {forward}`TauCeti.isGorensteinProjective_span_singleton`: for an exact pair of zero-divisors
+  $`a, b`, the two-periodic complex $`\cdots \to A --\cdot a-\to A --\cdot b-\to A \to \cdots` is
+  totally acyclic, so the left ideal $`A b` is Gorenstein-projective. For $`A = k[x]/(x^n)`,
+  $`a = x^i` and $`b = x^{n-i}`, this is the two-periodic complete resolution of
+  $`A b \cong A/(x^i)`; such modules need not be projective.
 
 ## References
 
-* Ragnar-Olaf Buchweitz, *Maximal Cohen–Macaulay Modules and Tate Cohomology*, Mathematical
-  Surveys and Monographs **262**, American Mathematical Society (2021), Section 4.
-* Edgar E. Enochs and Overtoun M. G. Jenda, *Relative Homological Algebra*, de Gruyter
-  Expositions in Mathematics **30** (2000), Section 10.2.
-* Inês B. Henriques and Liana M. Sega, *Free resolutions over short Gorenstein local rings*,
-  Mathematische Zeitschrift **267** (2011), 645–663: exact pairs of zero-divisors.
+* Ragnar-Olaf Buchweitz, _Maximal Cohen–Macaulay Modules and Tate Cohomology_, Mathematical
+  Surveys and Monographs *262*, American Mathematical Society (2021), Section 4.
+* Edgar E. Enochs and Overtoun M. G. Jenda, _Relative Homological Algebra_, de Gruyter
+  Expositions in Mathematics *30* (2000), Section 10.2.
+* Inês B. Henriques and Liana M. Sega, _Free resolutions over short Gorenstein local rings_,
+  Mathematische Zeitschrift *267* (2011), 645–663: exact pairs of zero-divisors.
 -/
 
 public section
@@ -90,10 +100,11 @@ namespace CochainComplex
 
 variable {A : Type u} [Ring A]
 
-/-- A cochain complex `P` of `A`-modules is **totally acyclic** when its terms are finitely
-generated projective modules, it is acyclic, and its `A`-dual `Hom_A(P, A)` is acyclic: for
-`i + 1 = j` and `j + 1 = k`, the precomposition maps
-`Hom_A(Pᵏ, A) → Hom_A(Pʲ, A) → Hom_A(Pⁱ, A)` are exact. -/
+/-- A cochain complex {lean}`P` of {lean}`A`-modules is *totally acyclic* when its terms are
+finitely generated projective modules, it is acyclic, and its {lean}`A`-dual
+$`\operatorname{Hom}_A(P, A)` is acyclic: for $`i + 1 = j` and $`j + 1 = k`, the precomposition maps
+$`\operatorname{Hom}_A(P^k, A) \to \operatorname{Hom}_A(P^j, A) \to \operatorname{Hom}_A(P^i, A)`
+are exact. -/
 structure IsTotallyAcyclic (P : CochainComplex (ModuleCat.{v} A) ℤ) : Prop where
   /-- Every term is a finitely generated module. -/
   finite (n : ℤ) : Module.Finite A (P.X n)
@@ -101,7 +112,7 @@ structure IsTotallyAcyclic (P : CochainComplex (ModuleCat.{v} A) ℤ) : Prop whe
   projective (n : ℤ) : Projective (P.X n)
   /-- The complex is acyclic. -/
   acyclic : P.Acyclic
-  /-- The `A`-dual of the complex is acyclic. -/
+  /-- The {lean}`A`-dual of the complex is acyclic. -/
   exact_dual (i j k : ℤ) (hij : i + 1 = j) (hjk : j + 1 = k) :
     Function.Exact (LinearMap.lcomp Aᵐᵒᵖ A (P.d j k).hom)
       (LinearMap.lcomp Aᵐᵒᵖ A (P.d i j).hom)
@@ -239,8 +250,8 @@ instance (A : Type u) [Ring A] : ObjectProperty.IsStableUnderShift
 
 variable (A : Type u) [Ring A]
 
-/-- A module `M` is **Gorenstein-projective** when it is isomorphic to the degree-zero cycles
-`Z⁰(P)` of a totally acyclic complex `P`, a *complete resolution* of `M`. -/
+/-- A module $`M` is *Gorenstein-projective* when it is isomorphic to the degree-zero cycles
+$`Z^0(P)` of a totally acyclic complex $`P`, a _complete resolution_ of $`M`. -/
 def IsGorensteinProjective : ObjectProperty (ModuleCat.{v} A) := fun M ↦
   ∃ P : CochainComplex (ModuleCat.{v} A) ℤ, P.IsTotallyAcyclic ∧ Nonempty (P.cycles 0 ≅ M)
 
@@ -256,7 +267,7 @@ instance : (IsGorensteinProjective.{v} A).IsClosedUnderIsomorphisms where
   of_iso e := fun ⟨P, hP, ⟨e'⟩⟩ ↦ ⟨P, hP, ⟨e' ≪≫ e⟩⟩
 
 /-- A Gorenstein-projective module is finitely generated: the degree-zero cycles of an acyclic
-complex are a quotient of the term in degree `-1`. -/
+complex are a quotient of the term in degree $`-1`. -/
 theorem IsGorensteinProjective.finite {M : ModuleCat.{v} A} (hM : IsGorensteinProjective A M) :
     Module.Finite A M := by
   obtain ⟨P, hP, ⟨e⟩⟩ := hM
@@ -273,8 +284,8 @@ namespace CochainComplex.IsTotallyAcyclic
 
 variable {A : Type u} [Ring A] {P : CochainComplex (ModuleCat.{v} A) ℤ}
 
-/-- The cycles of a totally acyclic complex in any degree `n` are Gorenstein-projective: the
-shift `P⟦n⟧` is a complete resolution of `Zⁿ(P)`. -/
+/-- The cycles of a totally acyclic complex in any degree {lean}`n` are Gorenstein-projective: the
+shift {lean}`P⟦n⟧` is a complete resolution of $`Z^n(P)`. -/
 theorem isGorensteinProjective_cycles (hP : P.IsTotallyAcyclic) (n : ℤ) :
     TauCeti.IsGorensteinProjective A (P.cycles n) :=
   ⟨P⟦n⟧, hP.shift n, ⟨P.shiftCyclesIso n 0 n (add_zero n)⟩⟩
@@ -329,8 +340,8 @@ private lemma isTotallyAcyclic_disk [Module.Finite A M] [Projective M] :
 
 end Disk
 
-/-- A finitely generated projective module `M` is Gorenstein-projective: the complex
-`M --𝟙--> M`, concentrated in degrees `-1` and `0`, is a complete resolution of `M`. -/
+/-- A finitely generated projective module {lean}`M` is Gorenstein-projective: the complex
+$`M --𝟙-\to M`, concentrated in degrees $`-1` and $`0`, is a complete resolution of {lean}`M`. -/
 theorem isGorensteinProjective_of_projective (M : ModuleCat.{v} A) [Module.Finite A M]
     [Projective M] : IsGorensteinProjective A M :=
   ⟨CochainComplex.disk M, isTotallyAcyclic_disk M, ⟨CochainComplex.diskCyclesIso M⟩⟩
@@ -339,9 +350,9 @@ section ExactPair
 
 variable (a b : A)
 
-/-- The two-periodic complex `⋯ → A --·a--> A --·b--> A --·a--> ⋯` of free `A`-modules of rank
-one: every term is `A`, and the differential out of degree `n` is right multiplication by `a` for
-even `n` and by `b` for odd `n`. -/
+/-- The two-periodic complex $`\cdots \to A --\cdot a-\to A --\cdot b-\to A --\cdot a-\to \cdots` of
+free {lean}`A`-modules of rank one: every term is {lean}`A`, and the differential out of degree $`n`
+is right multiplication by {lean}`a` for even $`n` and by {lean}`b` for odd $`n`. -/
 noncomputable abbrev alternatingMulRightComplex (hab : a * b = 0) (hba : b * a = 0) :
     CochainComplex (ModuleCat.{u} A) ℤ :=
   CochainComplex.of (fun _ ↦ ModuleCat.of A A)
@@ -354,14 +365,14 @@ noncomputable abbrev alternatingMulRightComplex (hab : a * b = 0) (hba : b * a =
 
 variable {a b} (hab : a * b = 0) (hba : b * a = 0)
 
-/-- Every term of `TauCeti.alternatingMulRightComplex a b` is `A`. -/
+/-- Every term of {lean}`TauCeti.alternatingMulRightComplex a b` is {lean}`A`. -/
 @[simp]
 lemma alternatingMulRightComplex_X (n : ℤ) :
     (alternatingMulRightComplex a b hab hba).X n = ModuleCat.of A A :=
   rfl
 
-/-- The differential of `TauCeti.alternatingMulRightComplex a b` out of degree `i` is right
-multiplication by `a` for even `i` and by `b` for odd `i`. -/
+/-- The differential of {lean}`TauCeti.alternatingMulRightComplex a b` out of degree {lean}`i` is
+right multiplication by {lean}`a` for even {lean}`i` and by {lean}`b` for odd {lean}`i`. -/
 lemma alternatingMulRightComplex_d {i j : ℤ} (h : i + 1 = j) :
     (alternatingMulRightComplex a b hab hba).d i j =
       ModuleCat.ofHom (LinearMap.toSpanSingleton A A (if Even i then a else b)) := by
@@ -375,10 +386,11 @@ lemma alternatingMulRightComplex_d_apply {i j : ℤ} (h : i + 1 = j) (r : A) :
   by_cases hi : Even i <;> simp [hi]
 
 variable {hab hba} in
-/-- Let `a, b : A` be an *exact pair of zero-divisors*: the left annihilator of `a` is `A b`, the
-left annihilator of `b` is `A a`, the right annihilator of `a` is `b A` and the right annihilator
-of `b` is `a A`. Then the two-periodic complex `⋯ → A --·a--> A --·b--> A → ⋯` is totally
-acyclic. For example, over `k[x]/(xⁿ)` the pair `a = xⁱ`, `b = xⁿ⁻ⁱ` with `0 < i < n` is exact. -/
+/-- Let $`a, b : A` be an _exact pair of zero-divisors_: the left annihilator of {lean}`a` is
+$`A b`, the left annihilator of {lean}`b` is $`A a`, the right annihilator of {lean}`a` is $`b A`
+and the right annihilator of {lean}`b` is $`a A`. Then the two-periodic complex
+$`\cdots \to A --\cdot a-\to A --\cdot b-\to A \to \cdots` is totally acyclic. For example, over
+$`k[x]/(x^n)` the pair $`a = x^i`, $`b = x^{n-i}` with $`0 < i < n` is exact. -/
 theorem isTotallyAcyclic_alternatingMulRightComplex
     (hla : ∀ r : A, r * a = 0 ↔ ∃ t, t * b = r) (hlb : ∀ r : A, r * b = 0 ↔ ∃ t, t * a = r)
     (hra : ∀ s : A, a * s = 0 ↔ ∃ t, b * t = s) (hrb : ∀ s : A, b * s = 0 ↔ ∃ t, a * t = s) :
@@ -426,9 +438,10 @@ theorem isTotallyAcyclic_alternatingMulRightComplex
       simpa only [hj, hj', ↓reduceIte] using key hra
 
 variable {hab hba} in
-/-- For an exact pair of zero-divisors `a, b : A`, the left ideal `A b` is Gorenstein-projective,
-with complete resolution the two-periodic complex `⋯ → A --·a--> A --·b--> A → ⋯`, whose
-degree-zero cycles are the left annihilator `A b` of `a`. -/
+/-- For an exact pair of zero-divisors $`a, b : A`, the left ideal $`A b` is Gorenstein-projective,
+with complete resolution the two-periodic complex
+$`\cdots \to A --\cdot a-\to A --\cdot b-\to A \to \cdots`, whose degree-zero cycles are the left
+annihilator $`A b` of {lean}`a`. -/
 theorem isGorensteinProjective_span_singleton
     (hla : ∀ r : A, r * a = 0 ↔ ∃ t, t * b = r) (hlb : ∀ r : A, r * b = 0 ↔ ∃ t, t * a = r)
     (hra : ∀ s : A, a * s = 0 ↔ ∃ t, b * t = s) (hrb : ∀ s : A, b * s = 0 ↔ ∃ t, a * t = s) :

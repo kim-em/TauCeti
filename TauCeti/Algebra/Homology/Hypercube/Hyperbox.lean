@@ -7,78 +7,87 @@ module
 
 public import Mathlib.Data.Pi.Interval
 public import TauCeti.Algebra.Homology.Hypercube.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hyperboxes of chain complexes and their compression
 
-A hyperbox of chain complexes of size `d ∈ ℕ^ι`, in the sense of Manolescu and Ozsváth, has a
-module `C v` at every lattice point `v` of the box `0 ≤ v ≤ d`, and an arrow `D_{v,w} : C v → C w`
-for every pair of vertices of a unit cube of the box, `v ≤ w ≤ v + 1`, subject to the hypercube
-relation on every unit cube:
+A hyperbox of chain complexes of size $`d \in \mathbb{N}^{\iota}`, in the sense of Manolescu and
+Ozsváth, has a module $`C(v)` at every lattice point $`v` of the box $`0 \le v \le d`, and an arrow
+$`D_{v,w} : C v \to C w` for every pair of vertices of a unit cube of the box, $`v \le w \le v + 1`,
+subject to the hypercube relation on every unit cube:
 
-`∑_{v ≤ u ≤ w} D_{u,w} ∘ D_{v,u} = 0` for all `v ≤ w ≤ v + 1` with `w ≤ d`.
+$`\sum_{v \le u \le w} D_{u,w} \circ D_{v,u} = 0` for all $`v \le w \le v + 1` with $`w \le d`.
 
 So a hyperbox is a family of hypercubes of chain complexes, one on each unit cube of the box, which
 agree on their common faces. Surgery hypercubes of link Floer homology are built from hyperboxes:
 their arrows count holomorphic polygons in sequences of Heegaard diagrams that are only related by
-elementary moves one step at a time, and the hypercube of a surgery is obtained by *compressing*
+elementary moves one step at a time, and the hypercube of a surgery is obtained by _compressing_
 the hyperbox, composing the arrows along each direction.
 
-**Unit cubes.** The unit cube of the box above a vertex `v` is a hypercube of chain complexes on
-the vertices `v + 1_S`, `S ⊆ ι` (`TauCeti.ChainHyperbox.cube`, with the vertices
-`TauCeti.ChainHyperbox.cubeVertex v S`), with the arrows of the hyperbox
-(`TauCeti.ChainHyperbox.sum_Icc_arrow_comp_arrow`). A hyperbox of size `1` is a hypercube, its unit
-cube at the origin.
+*Unit cubes.* The unit cube of the box above a vertex $`v` is a hypercube of chain complexes on the
+vertices $`v + 1_S`, $`S \subseteq \iota` ({forward}`TauCeti.ChainHyperbox.cube`, with the vertices
+{forward}`TauCeti.ChainHyperbox.cubeVertex` applied to $`v` and $`S`), with the arrows of the
+hyperbox ({forward}`TauCeti.ChainHyperbox.sum_Icc_arrow_comp_arrow`). A hyperbox of size $`1` is a
+hypercube, its unit cube at the origin.
 
-**Compression along one direction.** Let `i` be a direction with `m = d i > 0`. The arrows crossing
-one layer in direction `i` (`TauCeti.ChainHyperbox.crossingArrow`) compose along chains of
-vertices `v = u₀ ≤ u₁ ≤ ⋯ ≤ uₖ ≤ w` crossing `k + 1` successive layers
-(`TauCeti.ChainHyperbox.compositeArrow`). The compression of `H` along `i`
-(`TauCeti.ChainHyperbox.compress`) is the hyperbox of size `d` with `d i` replaced by `1`, whose
-vertices at the layers `0` and `1` in direction `i` are those of `H` at the layers `0` and `m`. Its
-arrows within the layer `0` are those of `H`, its arrows within the layer `1` are those of `H`
-within the layer `m` multiplied by the sign `(-1)^(m - 1)`, and its arrows from the layer `0` to
-the layer `1` are the composites across all `m` layers; in one dimension it is the single composite
-`D_{m-1,m} ∘ ⋯ ∘ D_{0,1}`. The sign appears because composites of arrows that anticommute with the
-vertex differentials commute with them when there is an even number of them
-(`TauCeti.ChainHyperbox.arrow_compress_of_eq_one`). Over a ring of characteristic two this sign is
-`1`, and the compression is that of Manolescu and Ozsváth, who work over `𝔽₂`.
+*Compression along one direction.* Let $`i` be a direction with $`m = d(i) > 0`. The arrows crossing
+one layer in direction $`i` ({forward}`TauCeti.ChainHyperbox.crossingArrow`) compose along chains of
+vertices $`v = u_0 \le u_1 \le \cdots \le u_k \le w` crossing $`k + 1` successive layers
+({forward}`TauCeti.ChainHyperbox.compositeArrow`). The compression of $`H` along $`i`
+({forward}`TauCeti.ChainHyperbox.compress`) is the hyperbox of size $`d` with $`d(i)` replaced by
+$`1`, whose vertices at the layers $`0` and $`1` in direction $`i` are those of $`H` at the layers
+$`0` and $`m`. Its arrows within the layer $`0` are those of $`H`, its arrows within the layer $`1`
+are those of $`H` within the layer $`m` multiplied by the sign $`(-1)^{m - 1}`, and its arrows from
+the layer $`0` to the layer $`1` are the composites across all $`m` layers; in one dimension it is
+the single composite $`D_{m-1,m} \circ \cdots \circ D_{0,1}`. The sign appears because composites of
+arrows that anticommute with the vertex differentials commute with them when there is an even number
+of them ({forward}`TauCeti.ChainHyperbox.arrow_compress_of_eq_one`). Over a ring of characteristic
+two this sign is $`1`, and the compression is that of Manolescu and Ozsváth, who work over
+$`\mathbb{F}_2`.
 
-**Compression into a hypercube.** Compressing along the directions of a list `l`, in order
-(`TauCeti.ChainHyperbox.compressList`), gives a hyperbox whose size is `1` in each direction of `l`
-(`TauCeti.ChainHyperbox.sizeList_apply`), with the vertices of the original box at the
-corresponding corners (`TauCeti.ChainHyperbox.stretchList_apply`). When `l` lists every
-direction, its unit cube at the origin is the compression of `H` into a hypercube of chain
-complexes (`TauCeti.ChainHyperbox.compression`). The result may depend on the order of the
-directions, through the chains that the successive composites count.
+*Compression into a hypercube.* Compressing along the directions of a list $`l`, in order
+({forward}`TauCeti.ChainHyperbox.compressList`), gives a hyperbox whose size is $`1` in each
+direction of $`l` ({forward}`TauCeti.ChainHyperbox.sizeList_apply`), with the vertices of the
+original box at the corresponding corners ({forward}`TauCeti.ChainHyperbox.stretchList_apply`). When
+$`l` lists every direction, its unit cube at the origin is the compression of $`H` into a hypercube
+of chain complexes ({forward}`TauCeti.ChainHyperbox.compression`). The result may depend on the
+order of the directions, through the chains that the successive composites count.
 
 ## Main definitions
 
-* `TauCeti.ChainHyperbox R C d`: the hyperbox structures of size `d` on the modules `C v`.
-* `TauCeti.ChainHyperbox.cube`: the hypercube on the unit cube above a vertex.
-* `TauCeti.ChainHyperbox.crossingArrow`, `TauCeti.ChainHyperbox.compositeArrow`: the arrows
-  crossing one layer in a direction, and their composites across several layers.
-* `TauCeti.ChainHyperbox.compress`: the compression along one direction.
-* `TauCeti.ChainHyperbox.compressList`, `TauCeti.ChainHyperbox.compression`: the compression along
-  several directions, and into a hypercube.
+* {forward}`TauCeti.ChainHyperbox` over $`R`, with modules $`C` and size $`d`: the hyperbox
+  structures of size $`d` on the modules $`C(v)`.
+* {forward}`TauCeti.ChainHyperbox.cube`: the hypercube on the unit cube above a vertex.
+* {forward}`TauCeti.ChainHyperbox.crossingArrow`, {forward}`TauCeti.ChainHyperbox.compositeArrow`:
+  the arrows crossing one layer in a direction, and their composites across several layers.
+* {forward}`TauCeti.ChainHyperbox.compress`: the compression along one direction.
+* {forward}`TauCeti.ChainHyperbox.compressList`, {forward}`TauCeti.ChainHyperbox.compression`: the
+  compression along several directions, and into a hypercube.
 
 ## Main results
 
-* `TauCeti.ChainHyperbox.sum_Icc_arrow_comp_arrow`: the hyperbox relation on every unit cube.
-* `TauCeti.ChainHyperbox.arrow_comp_arrow_self`: the vertices of a hyperbox are chain complexes.
-* `TauCeti.ChainHyperbox.compositeArrow_eq_zero`: a composite across `k + 1` layers vanishes
-  unless it goes up by exactly `k + 1` in its direction and ends in the box.
-* `TauCeti.ChainHyperbox.sum_compositeArrow_arrow_add_zsmul_sum_arrow_compositeArrow`: the
-  compression identity, the relation between the composites across `k + 1` layers and the arrows.
-* `TauCeti.ChainHyperbox.sizeList_eq_one`, `TauCeti.ChainHyperbox.stretchList_cubeVertex_zero`: the
-  compression along every direction has size one, and its vertices are the corners of the box.
-* `TauCeti.ChainHyperbox.arrow_compress_of_eq_zero`,
-  `TauCeti.ChainHyperbox.arrow_compress_of_eq_one`,
-  `TauCeti.ChainHyperbox.arrow_compress_of_eq_zero_of_eq_one`: the arrows of the compression.
+* {forward}`TauCeti.ChainHyperbox.sum_Icc_arrow_comp_arrow`: the hyperbox relation on every unit
+  cube.
+* {forward}`TauCeti.ChainHyperbox.arrow_comp_arrow_self`: the vertices of a hyperbox are chain
+  complexes.
+* {forward}`TauCeti.ChainHyperbox.compositeArrow_eq_zero`: a composite across $`k + 1` layers
+  vanishes unless it goes up by exactly $`k + 1` in its direction and ends in the box.
+* {forward}`TauCeti.ChainHyperbox.sum_compositeArrow_arrow_add_zsmul_sum_arrow_compositeArrow`: the
+  compression identity, the relation between the composites across $`k + 1` layers and the arrows.
+* {forward}`TauCeti.ChainHyperbox.sizeList_eq_one`,
+  {forward}`TauCeti.ChainHyperbox.stretchList_cubeVertex_zero`: the compression along every
+  direction has size one, and its vertices are the corners of the box.
+* {forward}`TauCeti.ChainHyperbox.arrow_compress_of_eq_zero`,
+  {forward}`TauCeti.ChainHyperbox.arrow_compress_of_eq_one`,
+  {forward}`TauCeti.ChainHyperbox.arrow_compress_of_eq_zero_of_eq_one`: the arrows of the
+  compression.
 
 ## References
 
-* C. Manolescu and P. Ozsváth, *Heegaard Floer homology and integer surgeries on links*,
+* C. Manolescu and P. Ozsváth, _Heegaard Floer homology and integer surgeries on links_,
   arXiv:1011.1317, Section 3 (hyperboxes of chain complexes and their compression).
 -/
 
@@ -97,15 +106,15 @@ section Hyperbox
 variable [Fintype ι] (R : Type*) (C : (ι → ℕ) → Type*) [Semiring R] [∀ v, AddCommMonoid (C v)]
   [∀ v, Module R (C v)]
 
-/-- A **hyperbox of chain complexes** of size `d` on the modules `C v` at the lattice points `v` of
-the box `0 ≤ v ≤ d`: arrows `D_{v,w} : C v → C w`, vanishing unless `v ≤ w ≤ v + 1` and `w ≤ d`,
-such that `∑_{v ≤ u ≤ w} D_{u,w} ∘ D_{v,u} = 0` on every unit cube `v ≤ w ≤ v + 1` of the box
-(Manolescu–Ozsváth). The arrows are recorded for all pairs of lattice points, so that a hyperbox is
-determined by its arrows. -/
+/-- A *hyperbox of chain complexes* of size {lean}`d` on the modules $`C(v)` at the lattice points
+$`v` of the box $`0 \le v \le d`: arrows $`D_{v,w} : C v \to C w`, vanishing unless
+$`v \le w \le v + 1` and $`w \le d`, such that $`\sum_{v \le u \le w} D_{u,w} \circ D_{v,u} = 0` on
+every unit cube $`v \le w \le v + 1` of the box (Manolescu–Ozsváth). The arrows are recorded for all
+pairs of lattice points, so that a hyperbox is determined by its arrows. -/
 @[ext]
 structure ChainHyperbox (d : ι → ℕ) where
-  /-- The arrow from the vertex `v` to the vertex `w`; it vanishes unless `v ≤ w ≤ v + 1` and
-  `w ≤ d`. -/
+  /-- The arrow from the vertex {lean}`v` to the vertex {lean}`w`; it vanishes unless
+  $`v \le w \le v + 1` and $`w \le d`. -/
   arrow (v w : ι → ℕ) : C v →ₗ[R] C w
   arrow_eq_zero ⦃v w : ι → ℕ⦄ : ¬(v ≤ w ∧ w ≤ v + 1 ∧ w ≤ d) → arrow v w = 0
   sum_Icc_arrow_comp_arrow_of_le ⦃v w : ι → ℕ⦄ : v ≤ w → w ≤ v + 1 → w ≤ d →
@@ -117,8 +126,8 @@ namespace ChainHyperbox
 
 /-! ### The vertices of a unit cube -/
 
-/-- The vertex `v + 1_S` of the unit cube above `v` given by a set `S` of directions: the
-coordinates in `S` are raised by one. -/
+/-- The vertex $`v + 1_S` of the unit cube above {lean}`v` given by a set {lean}`S` of directions:
+the coordinates in {lean}`S` are raised by one. -/
 def cubeVertex (v : ι → ℕ) (S : Finset ι) : ι → ℕ :=
   fun j ↦ if j ∈ S then v j + 1 else v j
 
@@ -152,13 +161,13 @@ theorem cubeVertex_le_cubeVertex_iff {v : ι → ℕ} {S T : Finset ι} :
 theorem cubeVertex_injective (v : ι → ℕ) : Function.Injective (cubeVertex v) := fun _ _ h ↦
   (cubeVertex_le_cubeVertex_iff.1 h.le).antisymm (cubeVertex_le_cubeVertex_iff.1 h.ge)
 
-/-- The vertices of a unit cube spanned by the directions other than `a` keep the coordinate of
-their base in the direction `a`. -/
+/-- The vertices of a unit cube spanned by the directions other than {lean}`a` keep the coordinate
+of their base in the direction {lean}`a`. -/
 theorem cubeVertex_map_subtype_self {a : ι} (v : ι → ℕ) (S : Finset {b // b ≠ a}) :
     cubeVertex v (S.map (Function.Embedding.subtype _)) a = v a := by
   simp [S.notMem_map_subtype_of_not_property (not_not_intro rfl)]
 
-/-- Raising a vertex of a unit cube in the direction `a` moves it to the cube one layer up. -/
+/-- Raising a vertex of a unit cube in the direction {lean}`a` moves it to the cube one layer up. -/
 theorem cubeVertex_insert_map_subtype {a : ι} (v : ι → ℕ) (S : Finset {b // b ≠ a}) :
     cubeVertex v (insert a (S.map (Function.Embedding.subtype _))) =
       cubeVertex (Function.update v a (v a + 1)) (S.map (Function.Embedding.subtype _)) := by
@@ -168,23 +177,25 @@ theorem cubeVertex_insert_map_subtype {a : ι} (v : ι → ℕ) (S : Finset {b /
     simp
   · simp [hj]
 
-/-- Raising a vertex of the unit cube above `v` with its `a`-coordinate set to `j` in the
-direction `a` moves it to the cube above `v` with its `a`-coordinate set to `j + 1`. -/
+/-- Raising a vertex of the unit cube above {lean}`v` with its {lean}`a`-coordinate set to {lean}`j`
+in the direction {lean}`a` moves it to the cube above {lean}`v` with its {lean}`a`-coordinate set to
+$`j + 1`. -/
 theorem cubeVertex_update_insert_map_subtype {a : ι} (v : ι → ℕ) (j : ℕ)
     (S : Finset {b // b ≠ a}) :
     cubeVertex (Function.update v a j) (insert a (S.map (Function.Embedding.subtype _))) =
       cubeVertex (Function.update v a (j + 1)) (S.map (Function.Embedding.subtype _)) := by
   rw [cubeVertex_insert_map_subtype, Function.update_self, Function.update_idem]
 
-/-- The vertex of the unit cube above `v` given by the empty set of directions is `v`. -/
+/-- The vertex of the unit cube above {lean}`v` given by the empty set of directions is {lean}`v`.
+-/
 @[simp]
 theorem cubeVertex_empty (v : ι → ℕ) : cubeVertex v ∅ = v :=
   funext fun j ↦ by simp
 
 variable [Fintype ι]
 
-/-- The coordinates of the vertex `v + 1_S` of the unit cube above `v` sum to those of `v` plus the
-number of directions in `S`. -/
+/-- The coordinates of the vertex $`v + 1_S` of the unit cube above {lean}`v` sum to those of
+{lean}`v` plus the number of directions in {lean}`S`. -/
 theorem sum_cubeVertex (v : ι → ℕ) (S : Finset ι) : ∑ j, cubeVertex v S j = ∑ j, v j + #S := by
   have h (j : ι) : cubeVertex v S j = v j + if j ∈ S then 1 else 0 := by
     simp only [cubeVertex_apply]
@@ -193,7 +204,8 @@ theorem sum_cubeVertex (v : ι → ℕ) (S : Finset ι) : ∑ j, cubeVertex v S 
   simp
 
 omit [Fintype ι] in
-/-- Every lattice point between `v` and `v + 1` is a vertex of the unit cube above `v`. -/
+/-- Every lattice point between {lean}`v` and $`v + 1` is a vertex of the unit cube above {lean}`v`.
+-/
 theorem exists_cubeVertex_eq [Finite ι] {v u : ι → ℕ} (hvu : v ≤ u) (hu : u ≤ v + 1) :
     ∃ S, cubeVertex v S = u := by
   have := Fintype.ofFinite ι
@@ -204,8 +216,9 @@ theorem exists_cubeVertex_eq [Finite ι] {v u : ι → ℕ} (hvu : v ≤ u) (hu 
   split_ifs <;> omega
 
 omit [Fintype ι] in
-/-- A lattice point between a vertex `w` and `w + 1` with the same coordinate as `w` in the
-direction `a` is a vertex of the unit cube above `w` spanned by the other directions. -/
+/-- A lattice point between a vertex {lean}`w` and $`w + 1` with the same coordinate as {lean}`w` in
+the direction {lean}`a` is a vertex of the unit cube above {lean}`w` spanned by the other
+directions. -/
 theorem exists_cubeVertex_map_subtype_eq [Finite ι] {a : ι} {w u : ι → ℕ} (hwu : w ≤ u)
     (huw : u ≤ w + 1) (ha : u a = w a) :
     ∃ U : Finset {b // b ≠ a}, cubeVertex w (U.map (Function.Embedding.subtype _)) = u := by
@@ -215,8 +228,8 @@ theorem exists_cubeVertex_map_subtype_eq [Finite ι] {a : ι} {w u : ι → ℕ}
     rw [subtype_map_of_mem fun _ hb ↦ ne_of_mem_of_not_mem hb haS]⟩
 
 omit [Fintype ι] [DecidableEq ι] in
-/-- A lattice point `w` lies below `v + 1` if it does so in a direction `i` and in every other
-direction. -/
+/-- A lattice point {lean}`w` lies below $`v + 1` if it does so in a direction {lean}`i` and in
+every other direction. -/
 private theorem le_add_one_of_forall_ne {i : ι} {v w : ι → ℕ} (hw : ∀ j, j ≠ i → w j ≤ v j + 1)
     (hi : w i ≤ v i + 1) : w ≤ v + 1 := fun j ↦ by
   by_cases hj : j = i
@@ -233,8 +246,8 @@ variable {R : Type*} {C : (ι → ℕ) → Type*} [Semiring R] [∀ v, AddCommMo
 theorem arrow_eq_zero_of_not_le {v w : ι → ℕ} (h : ¬v ≤ w) : H.arrow v w = 0 :=
   H.arrow_eq_zero fun h' ↦ h h'.1
 
-/-- **The hyperbox relation** on every unit cube `v ≤ w ≤ v + 1`; it holds trivially when `w`
-does not lie in the box, since all arrows to `w` vanish. -/
+/-- *The hyperbox relation* on every unit cube $`v \le w \le v + 1`; it holds trivially when
+{lean}`w` does not lie in the box, since all arrows to {lean}`w` vanish. -/
 theorem sum_Icc_arrow_comp_arrow {v w : ι → ℕ} (hw : w ≤ v + 1) :
     ∑ u ∈ Icc v w, H.arrow u w ∘ₗ H.arrow v u = 0 := by
   by_cases hvw : v ≤ w
@@ -244,25 +257,26 @@ theorem sum_Icc_arrow_comp_arrow {v w : ι → ℕ} (hw : w ≤ v + 1) :
         rw [H.arrow_eq_zero fun h ↦ hwd h.2.2, LinearMap.zero_comp]
   · rw [Icc_eq_empty hvw, sum_empty]
 
-/-- Elementwise form of `TauCeti.ChainHyperbox.sum_Icc_arrow_comp_arrow`. -/
+/-- Elementwise form of {name}`TauCeti.ChainHyperbox.sum_Icc_arrow_comp_arrow`. -/
 theorem sum_Icc_arrow_comp_arrow_apply {v w : ι → ℕ} (hw : w ≤ v + 1) (x : C v) :
     ∑ u ∈ Icc v w, H.arrow u w (H.arrow v u x) = 0 := by
   simpa using LinearMap.congr_fun (H.sum_Icc_arrow_comp_arrow hw) x
 
-/-- **The vertices of a hyperbox are chain complexes**: the arrow `D_{v,v}` squares to zero. -/
+/-- *The vertices of a hyperbox are chain complexes*: the arrow $`D_{v,v}` squares to zero. -/
 @[simp]
 theorem arrow_comp_arrow_self (v : ι → ℕ) : H.arrow v v ∘ₗ H.arrow v v = 0 := by
   simpa using H.sum_Icc_arrow_comp_arrow (v := v) (w := v) fun j ↦ by simp
 
-/-- Elementwise form of `TauCeti.ChainHyperbox.arrow_comp_arrow_self`: `D_{v,v} (D_{v,v} x) = 0`. -/
+/-- Elementwise form of {name}`TauCeti.ChainHyperbox.arrow_comp_arrow_self`:
+$`D_{v,v} (D_{v,v} x) = 0`. -/
 @[simp]
 theorem arrow_comp_arrow_self_apply (v : ι → ℕ) (x : C v) : H.arrow v v (H.arrow v v x) = 0 :=
   LinearMap.congr_fun (H.arrow_comp_arrow_self v) x
 
 /-! ### Unit cubes -/
 
-/-- **The unit cube of a hyperbox above a vertex `v`** is a hypercube of chain complexes on the
-vertices `v + 1_S`, with the arrows of the hyperbox. If the unit cube does not lie in the box, the
+/-- *The unit cube of a hyperbox above a vertex {lean}`v`* is a hypercube of chain complexes on the
+vertices $`v + 1_S`, with the arrows of the hyperbox. If the unit cube does not lie in the box, the
 arrows to its vertices outside the box vanish. -/
 def cube (v : ι → ℕ) : ChainHypercube R (fun S ↦ C (cubeVertex v S)) where
   arrow S T := H.arrow (cubeVertex v S) (cubeVertex v T)
@@ -291,14 +305,15 @@ theorem arrow_cube (v : ι → ℕ) (S T : Finset ι) :
 
 variable (i : ι)
 
-/-- The arrows of a hyperbox **crossing one layer in direction `i`**: the arrow `D_{v,w}` when
-`w i = v i + 1`, and `0` otherwise. -/
+/-- The arrows of a hyperbox *crossing one layer in direction {lean}`i`*: the arrow $`D_{v,w}` when
+{lean}`w i = v i + 1`, and $`0` otherwise. -/
 def crossingArrow (v w : ι → ℕ) : C v →ₗ[R] C w :=
   if w i = v i + 1 then H.arrow v w else 0
 
-/-- The **composites across `k + 1` layers in direction `i`**: the sum of the composites
-`D_{u_k,w} ∘ ⋯ ∘ D_{u_1,u_2} ∘ D_{v,u_1}` over the chains `v ≤ u_1 ≤ ⋯ ≤ u_k ≤ w` of vertices
-each of whose steps crosses one layer in direction `i`. -/
+/-- The *composites across $`k + 1` layers in direction {lean}`i`*: the sum of the composites
+$`D_{u_k,w} \circ \cdots \circ D_{u_1,u_2} \circ D_{v,u_1}` over the chains
+$`v \le u_1 \le \cdots \le u_k \le w` of vertices each of whose steps crosses one layer in direction
+{lean}`i`. -/
 def compositeArrow : ℕ → (v w : ι → ℕ) → C v →ₗ[R] C w
   | 0, v, w => H.crossingArrow i v w
   | k + 1, v, w => ∑ u ∈ Icc v w, H.crossingArrow i u w ∘ₗ compositeArrow k v u
@@ -328,8 +343,8 @@ theorem crossingArrow_eq_zero_of_not_le {v w : ι → ℕ} (h : ¬v ≤ w) :
     H.crossingArrow i v w = 0 := by
   rw [crossingArrow, H.arrow_eq_zero_of_not_le h, ite_self]
 
-/-- **A composite across `k + 1` layers goes up by exactly `k + 1` in its direction**: it vanishes
-unless `v ≤ w`, `w` lies in the box and `w i = v i + k + 1`. -/
+/-- *A composite across $`k + 1` layers goes up by exactly $`k + 1` in its direction*: it vanishes
+unless $`v \le w`, {lean}`w` lies in the box and {lean}`w i = v i + k + 1`. -/
 theorem compositeArrow_eq_zero {k : ℕ} {v w : ι → ℕ}
     (h : ¬(v ≤ w ∧ w ≤ d ∧ w i = v i + k + 1)) : H.compositeArrow i k v w = 0 := by
   induction k generalizing w with
@@ -348,9 +363,9 @@ theorem compositeArrow_eq_zero {k : ℕ} {v w : ι → ℕ}
       · rw [LinearMap.zero_comp]
     · rw [ih fun h' ↦ hk ⟨h'.2.2, h'.2.1⟩, LinearMap.comp_zero]
 
-/-- Inside a unit cube of the box crossing one layer in direction `i`, from `v` to `w`, every
-composite of two arrows splits as the part crossing the layer on its second step and the part
-crossing it on its first. -/
+/-- Inside a unit cube of the box crossing one layer in direction {lean}`i`, from {lean}`v` to
+{lean}`w`, every composite of two arrows splits as the part crossing the layer on its second step
+and the part crossing it on its first. -/
 private theorem arrow_arrow_eq_crossingArrow_add_crossingArrow {v u w : ι → ℕ} (hvu : v ≤ u)
     (huw : u ≤ w) (hw : w i = v i + 1) (x : C v) :
     H.arrow u w (H.arrow v u x) =
@@ -363,7 +378,7 @@ private theorem arrow_arrow_eq_crossingArrow_add_crossingArrow {v u w : ι → �
   · rw [H.crossingArrow_eq_zero_of_ne (by omega), H.crossingArrow_eq_arrow h, LinearMap.zero_apply,
       zero_add]
 
-/-- **The hyperbox relation on a unit cube crossing one layer in direction `i`**, split by the
+/-- *The hyperbox relation on a unit cube crossing one layer in direction {lean}`i`*, split by the
 step on which the layer is crossed. -/
 private theorem sum_crossingArrow_arrow_add_sum_arrow_crossingArrow {v w : ι → ℕ}
     (hw : ∀ j, j ≠ i → w j ≤ v j + 1) (hwi : w i = v i + 1) (x : C v) :
@@ -375,23 +390,24 @@ private theorem sum_crossingArrow_arrow_add_sum_arrow_crossingArrow {v w : ι �
     (H.arrow_arrow_eq_crossingArrow_add_crossingArrow (mem_Icc.1 hu).1 (mem_Icc.1 hu).2 hwi
       x).symm
 
-/-- A sum over the lattice points between `a` and `c` of a function vanishing at the points not
-above `b ≥ a` is the sum over the lattice points between `b` and `c`. -/
+/-- A sum over the lattice points between {lean}`a` and {lean}`c` of a function vanishing at the
+points not above $`b \ge a` is the sum over the lattice points between {lean}`b` and {lean}`c`. -/
 private theorem sum_Icc_eq_sum_Icc_left {M : Type*} [AddCommMonoid M] {a b c : ι → ℕ}
     (hab : a ≤ b) {f : (ι → ℕ) → M} (hf : ∀ x, ¬b ≤ x → f x = 0) :
     ∑ x ∈ Icc b c, f x = ∑ x ∈ Icc a c, f x :=
   sum_subset (Icc_subset_Icc_left hab) fun x hx hx' ↦
     hf x fun h ↦ hx' (mem_Icc.2 ⟨h, (mem_Icc.1 hx).2⟩)
 
-/-- A sum over the lattice points between `a` and `c` of a function vanishing at the points not
-below `b ≤ c` is the sum over the lattice points between `a` and `b`. -/
+/-- A sum over the lattice points between {lean}`a` and {lean}`c` of a function vanishing at the
+points not below $`b \le c` is the sum over the lattice points between {lean}`a` and {lean}`b`. -/
 private theorem sum_Icc_eq_sum_Icc_right {M : Type*} [AddCommMonoid M] {a b c : ι → ℕ}
     (hbc : b ≤ c) {f : (ι → ℕ) → M} (hf : ∀ x, ¬x ≤ b → f x = 0) :
     ∑ x ∈ Icc a b, f x = ∑ x ∈ Icc a c, f x :=
   sum_subset (Icc_subset_Icc_right hbc) fun x hx hx' ↦
     hf x fun h ↦ hx' (mem_Icc.2 ⟨(mem_Icc.1 hx).1, h⟩)
 
-/-- Expanding the composites across `k + 2` layers into `v`'s outgoing arrows by their last step. -/
+/-- Expanding the composites across $`k + 2` layers into {lean}`v`'s outgoing arrows by their last
+step. -/
 private theorem sum_compositeArrow_succ_arrow (k : ℕ) {v w : ι → ℕ} (x : C v) :
     ∑ u ∈ Icc v w, H.compositeArrow i (k + 1) u w (H.arrow v u x) =
       ∑ u' ∈ Icc v w, H.crossingArrow i u' w
@@ -404,8 +420,8 @@ private theorem sum_compositeArrow_succ_arrow (k : ℕ) {v w : ι → ℕ} (x : 
   exact sum_Icc_eq_sum_Icc_left (mem_Icc.1 hu).1 fun u' hu' ↦ by
     rw [H.compositeArrow_eq_zero fun h ↦ hu' h.1, LinearMap.zero_apply, map_zero]
 
-/-- A composite across `k + 2` layers from `v` to `u' ≤ w`, as a sum over the lattice points
-between `v` and `w`. -/
+/-- A composite across $`k + 2` layers from {lean}`v` to $`u' \le w`, as a sum over the lattice
+points between {lean}`v` and {lean}`w`. -/
 private theorem compositeArrow_succ_apply (k : ℕ) {v u' w : ι → ℕ} (hu'w : u' ≤ w) (x : C v) :
     H.compositeArrow i (k + 1) v u' x =
       ∑ u ∈ Icc v w, H.crossingArrow i u u' (H.compositeArrow i k v u x) := by
@@ -423,11 +439,12 @@ section AddCommGroup
 variable {R : Type*} {C : (ι → ℕ) → Type*} [Semiring R] [∀ v, AddCommGroup (C v)]
   [∀ v, Module R (C v)] {d : ι → ℕ} (H : ChainHyperbox R C d) {i : ι}
 
-/-- **The compression identity.** Let `v` and `w` be lattice points with `w ≤ v + 1` in every
-direction other than `i`, and `w i = v i + k + 1`. Then the composites across the `k + 1` layers
-from `v` to `w` satisfy
-`∑_u P_{u,w} ∘ D_{v,u} + (-1)^k ∑_u D_{u,w} ∘ P_{v,u} = 0`, where `P = H.compositeArrow i k`
-and `D = H.arrow`. For `k = 0` this is the hyperbox relation on the unit cube from `v` to `w`. -/
+/-- *The compression identity.* Let {lean}`v` and {lean}`w` be lattice points with $`w \le v + 1` in
+every direction other than {lean}`i`, and {lean}`w i = v i + k + 1`. Then the composites across the
+$`k + 1` layers from {lean}`v` to {lean}`w` satisfy
+$`\sum_u P_{u,w} \circ D_{v,u} + (-1)^k \sum_u D_{u,w} \circ P_{v,u} = 0`, where $`P` =
+{lean}`H.compositeArrow i k` and $`D` = {lean}`H.arrow`. For $`k = 0` this is the hyperbox relation
+on the unit cube from {lean}`v` to {lean}`w`. -/
 theorem sum_compositeArrow_arrow_add_zsmul_sum_arrow_compositeArrow (k : ℕ)
     {v w : ι → ℕ} (hw : ∀ j, j ≠ i → w j ≤ v j + 1) (hk : w i = v i + k + 1) (x : C v) :
     ∑ u ∈ Icc v w, H.compositeArrow i k u w (H.arrow v u x) +
@@ -485,15 +502,15 @@ theorem sum_compositeArrow_arrow_add_zsmul_sum_arrow_compositeArrow (k : ℕ)
 /-! ### Compression along one direction -/
 
 variable (i) in
-/-- The arrows of the compression along `i`, read on the vertices of `H` at the layers `0` and
-`d i` in direction `i`: the arrows of `H` within the layer `0`, those within the layer `d i` with
-the sign `(-1)^(d i - 1)`, and the composites across all layers from the layer `0` to the layer
-`d i`. -/
+/-- The arrows of the compression along {lean}`i`, read on the vertices of {lean}`H` at the layers
+$`0` and {lean}`d i` in direction {lean}`i`: the arrows of {lean}`H` within the layer $`0`, those
+within the layer {lean}`d i` with the sign {lean}`(-1)^(d i - 1)`, and the composites across all
+layers from the layer $`0` to the layer {lean}`d i`. -/
 private def compressArrow (v w : ι → ℕ) : C v →ₗ[R] C w :=
   if v i = w i then (if v i = 0 then H.arrow v w else (-1 : ℤ) ^ (d i - 1) • H.arrow v w)
   else if v i = 0 ∧ w i = d i then H.compositeArrow i (d i - 1) v w else 0
 
-/-- The hyperbox relation for the arrows of the compression, on the vertices of `H`. -/
+/-- The hyperbox relation for the arrows of the compression, on the vertices of {lean}`H`. -/
 private theorem sum_Icc_compressArrow_compressArrow (hi : 0 < d i) {a b : ι → ℕ} (hab : a ≤ b)
     (hb : ∀ j, j ≠ i → b j ≤ a j + 1) (ha : a i = 0 ∨ a i = d i)
     (hb' : b i = 0 ∨ b i = d i) (x : C a) :
@@ -531,7 +548,7 @@ private theorem sum_Icc_compressArrow_compressArrow (hi : 0 < d i) {a b : ι →
       · simp [compressArrow, ha₀, hu₀, hud, hbd', hP₁ hu₀, hP₂ hud]
 
 omit [Fintype ι] in
-/-- Stretching by `d i` in direction `i` is monotone. -/
+/-- Stretching by {lean}`d i` in direction {lean}`i` is monotone. -/
 private theorem update_mul_le_update_mul {u u' : ι → ℕ} (h : u ≤ u') :
     Function.update u i (u i * d i) ≤ Function.update u' i (u' i * d i) :=
   update_le_update_iff.2 ⟨Nat.mul_le_mul_right _ (h i), fun j _ ↦ h j⟩
@@ -561,9 +578,10 @@ private theorem le_update_one_of_update_mul_le (hi : 0 < d i) {w : ι → ℕ}
   obtain ⟨h₁, h₂⟩ := update_le_iff.1 h
   exact le_update_iff.2 ⟨Nat.le_of_mul_le_mul_right (by rwa [one_mul]) hi, h₂⟩
 
-/-- Summing over the lattice points between `v` and `w` the values of a function at their
-stretches by `d i` in direction `i` is summing it over the lattice points between the stretches of
-`v` and `w`, if it vanishes at the points whose `i`-th coordinate is not a multiple of `d i`. -/
+/-- Summing over the lattice points between {lean}`v` and {lean}`w` the values of a function at
+their stretches by {lean}`d i` in direction {lean}`i` is summing it over the lattice points between
+the stretches of {lean}`v` and {lean}`w`, if it vanishes at the points whose {lean}`i`-th coordinate
+is not a multiple of {lean}`d i`. -/
 private theorem sum_Icc_update_mul {M : Type*} [AddCommMonoid M] (hi : 0 < d i) (v w : ι → ℕ)
     {f : (ι → ℕ) → M} (hf : ∀ u ∈ Icc (Function.update v i (v i * d i))
       (Function.update w i (w i * d i)), ¬d i ∣ u i → f u = 0) :
@@ -585,14 +603,15 @@ private theorem sum_Icc_update_mul {M : Type*} [AddCommMonoid M] (hi : 0 < d i) 
   · exact le_antisymm (le_of_update_mul_le hi h.le) (le_of_update_mul_le hi h.ge)
 
 variable (i) in
-/-- **The compression of a hyperbox along the direction `i`**, for `d i > 0`: the hyperbox of size
-`d` with `d i` replaced by `1`, whose vertex `v` is the vertex of `H` with the same coordinates
-except the `i`-th, multiplied by `d i`. So its layers `0` and `1` in direction `i` are the layers
-`0` and `d i` of `H`. Its arrows within the layer `0` are those of `H`
-(`TauCeti.ChainHyperbox.arrow_compress_of_eq_zero`), those within the layer `1` are those of `H`
-with the sign `(-1)^(d i - 1)` (`TauCeti.ChainHyperbox.arrow_compress_of_eq_one`), and those from
-the layer `0` to the layer `1` are the composites of the arrows of `H` across all `d i` layers
-(`TauCeti.ChainHyperbox.arrow_compress_of_eq_zero_of_eq_one`). -/
+/-- *The compression of a hyperbox along the direction {lean}`i`*, for {lean}`d i > 0`: the hyperbox
+of size {lean}`d` with {lean}`d i` replaced by $`1`, whose vertex $`v` is the vertex of {lean}`H`
+with the same coordinates except the {lean}`i`-th, multiplied by {lean}`d i`. So its layers $`0` and
+$`1` in direction {lean}`i` are the layers $`0` and {lean}`d i` of {lean}`H`. Its arrows within the
+layer $`0` are those of {lean}`H` ({forward}`TauCeti.ChainHyperbox.arrow_compress_of_eq_zero`),
+those within the layer $`1` are those of {lean}`H` with the sign {lean}`(-1)^(d i - 1)`
+({forward}`TauCeti.ChainHyperbox.arrow_compress_of_eq_one`), and those from the layer $`0` to the
+layer $`1` are the composites of the arrows of {lean}`H` across all {lean}`d i` layers
+({forward}`TauCeti.ChainHyperbox.arrow_compress_of_eq_zero_of_eq_one`). -/
 def compress (hi : 0 < d i) :
     ChainHyperbox R (fun v ↦ C (Function.update v i (v i * d i))) (Function.update d i 1) where
   arrow v w := if v ≤ w ∧ w ≤ v + 1 ∧ w ≤ Function.update d i 1 then
@@ -631,7 +650,7 @@ private theorem arrow_compress_of_le (hi : 0 < d i) {v w : ι → ℕ} (hvw : v 
       (Function.update w i (w i * d i)) := by
   simp only [compress, hvw, hwv, hwd, and_self, ↓reduceIte]
 
-/-- The arrows of the compression along `i` within the layer `0` are those of `H`. -/
+/-- The arrows of the compression along {lean}`i` within the layer $`0` are those of {lean}`H`. -/
 theorem arrow_compress_of_eq_zero (hi : 0 < d i) {v w : ι → ℕ} (hw : w i = 0) :
     (H.compress i hi).arrow v w =
       H.arrow (Function.update v i (v i * d i)) (Function.update w i (w i * d i)) := by
@@ -642,8 +661,8 @@ theorem arrow_compress_of_eq_zero (hi : 0 < d i) {v w : ι → ℕ} (hw : w i = 
       ⟨le_of_update_mul_le hi h.1, le_add_one_of_update_mul_le hi h.2.1,
         le_update_one_of_update_mul_le hi h.2.2⟩]
 
-/-- The arrows of the compression along `i` within the layer `1` are those of `H` within the layer
-`d i`, with the sign `(-1)^(d i - 1)`. -/
+/-- The arrows of the compression along {lean}`i` within the layer $`1` are those of {lean}`H`
+within the layer {lean}`d i`, with the sign {lean}`(-1)^(d i - 1)`. -/
 theorem arrow_compress_of_eq_one (hi : 0 < d i) {v w : ι → ℕ} (hv : v i = 1) :
     (H.compress i hi).arrow v w = (-1 : ℤ) ^ (d i - 1) •
       H.arrow (Function.update v i (v i * d i)) (Function.update w i (w i * d i)) := by
@@ -654,8 +673,8 @@ theorem arrow_compress_of_eq_one (hi : 0 < d i) {v w : ι → ℕ} (hv : v i = 1
       ⟨le_of_update_mul_le hi h.1, le_add_one_of_update_mul_le hi h.2.1,
         le_update_one_of_update_mul_le hi h.2.2⟩, smul_zero]
 
-/-- The arrows of the compression along `i` from the layer `0` to the layer `1` are the composites
-of the arrows of `H` across all `d i` layers in direction `i`. -/
+/-- The arrows of the compression along {lean}`i` from the layer $`0` to the layer $`1` are the
+composites of the arrows of {lean}`H` across all {lean}`d i` layers in direction {lean}`i`. -/
 theorem arrow_compress_of_eq_zero_of_eq_one (hi : 0 < d i) {v w : ι → ℕ} (hwv : w ≤ v + 1)
     (hv : v i = 0) (hw : w i = 1) :
     (H.compress i hi).arrow v w = H.compositeArrow i (d i - 1)
@@ -669,18 +688,18 @@ end AddCommGroup
 
 /-! ### Compression along several directions -/
 
-/-- The vertex of the box of size `d` corresponding to the vertex `v` of its compression along the
-directions of `l`, in order: the coordinate in each direction `i ∈ l` is multiplied by `d i`
-(`TauCeti.ChainHyperbox.stretchList_apply`). The body is exposed because the vertex modules of the
-compression are those of `H` at these vertices, which consumers must be able to unfold. -/
+/-- The vertex of the box of size $`d` corresponding to the vertex $`v` of its compression along the
+directions of $`l`, in order: the coordinate in each direction $`i \in l` is multiplied by $`d(i)`
+({forward}`TauCeti.ChainHyperbox.stretchList_apply`). The body is exposed because the vertex modules
+of the compression are those of $`H` at these vertices, which consumers must be able to unfold. -/
 @[expose] def stretchList : List ι → (ι → ℕ) → (ι → ℕ) → ι → ℕ
   | [], _, v => v
   | i :: l, d, v => Function.update (stretchList l (Function.update d i 1) v) i
       (stretchList l (Function.update d i 1) v i * d i)
 
-/-- The size of the compression of a box of size `d` along the directions of `l`: the size in each
-direction of `l` becomes `1` (`TauCeti.ChainHyperbox.sizeList_apply`). The body is exposed for the
-same reason as that of `TauCeti.ChainHyperbox.stretchList`. -/
+/-- The size of the compression of a box of size $`d` along the directions of $`l`: the size in each
+direction of $`l` becomes $`1` ({forward}`TauCeti.ChainHyperbox.sizeList_apply`). The body is
+exposed for the same reason as that of {name}`TauCeti.ChainHyperbox.stretchList`. -/
 @[expose] def sizeList : List ι → (ι → ℕ) → ι → ℕ
   | [], d => d
   | i :: l, d => sizeList l (Function.update d i 1)
@@ -699,7 +718,8 @@ theorem sizeList_apply (l : List ι) (d : ι → ℕ) (j : ι) :
     · simp [hj]
 
 omit [Fintype ι] in
-/-- When `l` lists every direction, the compression along `l` has size `1` in every direction. -/
+/-- When {lean}`l` lists every direction, the compression along {lean}`l` has size $`1` in every
+direction. -/
 theorem sizeList_eq_one {l : List ι} (hl : ∀ i, i ∈ l) (d : ι → ℕ) : sizeList l d = 1 :=
   funext fun j ↦ by simp [hl j]
 
@@ -721,9 +741,10 @@ universe u
 
 variable {R : Type*} [Semiring R]
 
-/-- **The compression of a hyperbox along the directions of a list `l`, in order**: compress along
-the first direction of `l` (`TauCeti.ChainHyperbox.compress`), then along the others. Its vertex
-`v` is the vertex `stretchList l d v` of `H`, and its size is `1` in each direction of `l`. -/
+/-- *The compression of a hyperbox along the directions of a list {lean}`l`, in order*: compress
+along the first direction of {lean}`l` ({name}`TauCeti.ChainHyperbox.compress`), then along the
+others. Its vertex $`v` is the vertex $`\operatorname{stretchList}(l, d, v)` of $`H`, and its size
+is $`1` in each direction of {lean}`l`. -/
 def compressList : (l : List ι) → {C : (ι → ℕ) → Type u} → [∀ v, AddCommGroup (C v)] →
     [∀ v, Module R (C v)] → {d : ι → ℕ} → ChainHyperbox R C d → (∀ i ∈ l, 0 < d i) →
     ChainHyperbox R (fun v ↦ C (stretchList l d v)) (sizeList l d)
@@ -746,16 +767,18 @@ theorem compressList_cons (i : ι) (l : List ι) (hd : ∀ j ∈ i :: l, 0 < d j
     H.compressList (i :: l) hd = (H.compress i hi).compressList l hd' :=
   (rfl)
 
-/-- The unit cube at the origin of the compression `H.compressList l` along the directions of a
-list `l`, in order. Its vertex at `S ⊆ ι` is the vertex `stretchList l d (cubeVertex 0 S)` of `H`:
-in a direction `j ∈ l` its coordinate is `d j` if `j ∈ S` and `0` otherwise, while in a direction
-`j ∉ l`, which is not compressed, it is `1` if `j ∈ S` and `0` otherwise.
+/-- The unit cube at the origin of the compression {lean}`H.compressList l` along the directions of
+a list {lean}`l`, in order. Its vertex at $`S \subseteq \iota` is the vertex
+$`\operatorname{stretchList}(l, d, \operatorname{cubeVertex}(0, S))` of {lean}`H`: in a direction
+$`j \in l` its coordinate is $`d(j)` if $`j \in S` and $`0` otherwise, while in a direction
+$`j \notin l`, which is not compressed, it is $`1` if $`j \in S` and $`0` otherwise.
 
-When `l` lists every direction, this is **the compression of `H` into a hypercube**: the
-compression along `l` then has size `1` in every direction
-(`TauCeti.ChainHyperbox.sizeList_eq_one`), so this hypercube is all of it, and its vertex at
-`S ⊆ ι` is the corner of the box of `H` with the coordinates `d j` for `j ∈ S` and `0` for `j ∉ S`
-(`TauCeti.ChainHyperbox.stretchList_cubeVertex_zero`). -/
+When {lean}`l` lists every direction, this is *the compression of {lean}`H` into a hypercube*: the
+compression along {lean}`l` then has size $`1` in every direction
+({name}`TauCeti.ChainHyperbox.sizeList_eq_one`), so this hypercube is all of it, and its vertex at
+$`S \subseteq \iota` is the corner of the box of {lean}`H` with the coordinates $`d(j)` for
+$`j \in S` and $`0` for $`j \notin S`
+({forward}`TauCeti.ChainHyperbox.stretchList_cubeVertex_zero`). -/
 def compression (l : List ι) (hd : ∀ i ∈ l, 0 < d i) :
     ChainHypercube R (fun S ↦ C (stretchList l d (cubeVertex 0 S))) :=
   (H.compressList l hd).cube 0
@@ -767,8 +790,9 @@ theorem arrow_compression (l : List ι) (hd : ∀ i ∈ l, 0 < d i) (S T : Finse
   (rfl)
 
 omit [Fintype ι] in
-/-- When `l` lists every direction, the vertex of the compression along `l` at `S ⊆ ι` is the
-corner of the box with the coordinates `d j` for `j ∈ S` and `0` for `j ∉ S`. -/
+/-- When {lean}`l` lists every direction, the vertex of the compression along {lean}`l` at
+$`S \subseteq \iota` is the corner of the box with the coordinates $`d(j)` for $`j \in S` and $`0`
+for $`j \notin S`. -/
 theorem stretchList_cubeVertex_zero {l : List ι} (hl : ∀ i, i ∈ l) (S : Finset ι) :
     stretchList l d (cubeVertex 0 S) = fun j ↦ if j ∈ S then d j else 0 :=
   funext fun j ↦ by by_cases hj : j ∈ S <;> simp [hl j, hj]

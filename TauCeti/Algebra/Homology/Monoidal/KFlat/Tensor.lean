@@ -8,31 +8,37 @@ module
 public import TauCeti.Algebra.Homology.Monoidal.KFlat.DerivabilityStructure
 public import TauCeti.Algebra.Homology.Monoidal.KFlat.DerivedTensor
 public import TauCeti.Algebra.Homology.Monoidal.Braiding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bilateral quasi-isomorphism invariance of K-flat tensor products
 
-In an abelian braided monoidal preadditive category `C` satisfying the graded-tensor hypotheses of
-`HomologicalComplex.monoidalCategory`, the Koszul braiding exchanges the two factors of the
-totalized tensor product on `CochainComplex C ℤ`, so tensoring on the right with a K-flat complex
-also preserves quasi-isomorphisms (`CochainComplex.quasiIso_tensorHom_id`,
-`CochainComplex.quasiIso_whiskerRight`). Hence the tensor product of two quasi-isomorphisms
-`f : K₁ ⟶ L₁` and `g : K₂ ⟶ L₂` is a quasi-isomorphism whenever `L₁` and `K₂` are K-flat
-(`CochainComplex.quasiIso_tensorHom_of_isKFlat_right_left`) or `K₁` and `L₂` are K-flat
-(`CochainComplex.quasiIso_tensorHom_of_isKFlat_left_right`).
+In an abelian braided monoidal preadditive category $`C` satisfying the graded-tensor hypotheses of
+{name}`HomologicalComplex.monoidalCategory`, the Koszul braiding exchanges the two factors of the
+totalized tensor product on {name}`CochainComplex` with objects in $`C` indexed by ℤ, so tensoring
+on the right with a K-flat complex also preserves quasi-isomorphisms
+({forward}`CochainComplex.quasiIso_tensorHom_id`, {forward}`CochainComplex.quasiIso_whiskerRight`).
+Hence the tensor product of two quasi-isomorphisms $`f : K_1 \longrightarrow L_1` and
+$`g : K_2 \longrightarrow L_2` is a quasi-isomorphism whenever $`L_1` and $`K_2` are K-flat
+({forward}`CochainComplex.quasiIso_tensorHom_of_isKFlat_right_left`) or $`K_1` and $`L_2` are K-flat
+({forward}`CochainComplex.quasiIso_tensorHom_of_isKFlat_left_right`).
 
-When in addition `(CochainComplex.KFlat.localizerMorphism C).HasLeftResolutions` holds, every
+When in addition {name}`CategoryTheory.LocalizerMorphism.HasLeftResolutions` (written
+HasLeftResolutions) for {name}`CochainComplex.KFlat.localizerMorphism` of $`C` holds, every
 arbitrary cochain complex admits a left resolution by a K-flat complex, so any quasi-isomorphism
-between K-flat complexes remains a quasi-isomorphism after tensoring on either side with any
-complex (`CochainComplex.quasiIso_tensorHom_id_of_isKFlat`,
-`CochainComplex.quasiIso_id_tensorHom_of_isKFlat`), after tensoring with another quasi-isomorphism
-(`CochainComplex.quasiIso_tensorHom_of_isKFlat_left`,
-`CochainComplex.quasiIso_tensorHom_of_isKFlat_right`), and under termwise left or right tensoring
-by any object of `C` (`CochainComplex.quasiIso_mapHomologicalComplex_tensorLeft_of_isKFlat`,
-`CochainComplex.quasiIso_mapHomologicalComplex_tensorRight_of_isKFlat`). Consequently, when
-`HasDerivedCategory C` also holds, any quasi-isomorphism between K-flat complexes induces a natural
-isomorphism of derived tensor endofunctors `CochainComplex.kFlatTensor`
-(`CochainComplex.isIso_kFlatTensorMap`).
+between K-flat complexes remains a quasi-isomorphism after tensoring on either side with any complex
+({forward}`CochainComplex.quasiIso_tensorHom_id_of_isKFlat`,
+{forward}`CochainComplex.quasiIso_id_tensorHom_of_isKFlat`), after tensoring with another
+quasi-isomorphism ({forward}`CochainComplex.quasiIso_tensorHom_of_isKFlat_left`,
+{forward}`CochainComplex.quasiIso_tensorHom_of_isKFlat_right`), and under termwise left or right
+tensoring by any object of $`C`
+({forward}`CochainComplex.quasiIso_mapHomologicalComplex_tensorLeft_of_isKFlat`,
+{forward}`CochainComplex.quasiIso_mapHomologicalComplex_tensorRight_of_isKFlat`). Consequently, when
+{name}`HasDerivedCategory` for $`C` also holds, any quasi-isomorphism between K-flat complexes
+induces a natural isomorphism of derived tensor endofunctors {name}`CochainComplex.kFlatTensor`
+({forward}`CochainComplex.isIso_kFlatTensorMap`).
 
 No boundedness or termwise flatness is required of either input. Complexes of modules over a
 commutative ring and complexes of sheaves of modules over a sheaf of commutative rings satisfy
@@ -60,7 +66,7 @@ variable {C : Type*} [Category* C] [Abelian C] [MonoidalCategory C] [MonoidalPre
   [∀ (X₁ X₂ X₃ : GradedObject ℤ C), GradedObject.HasGoodTensor₁₂Tensor X₁ X₂ X₃]
   [∀ (X₁ X₂ X₃ : GradedObject ℤ C), GradedObject.HasGoodTensorTensor₂₃ X₁ X₂ X₃]
 
-/-- Tensoring a quasi-isomorphism on the left with a K-flat complex via `◁` is a
+/-- Tensoring a quasi-isomorphism on the left with a K-flat complex via {lean}`P ◁ f` is a
 quasi-isomorphism. -/
 instance quasiIso_whiskerLeft (P : CochainComplex C ℤ) [P.IsKFlat]
     {A B : CochainComplex C ℤ} (f : A ⟶ B) [QuasiIso f] :
@@ -81,7 +87,7 @@ instance quasiIso_tensorHom_id (A : CochainComplex C ℤ) [A.IsKFlat]
     (Arrow.isoMk (HomologicalComplex.tensorBraiding A K) (HomologicalComplex.tensorBraiding A L)
       (HomologicalComplex.tensorBraiding_hom_naturality (𝟙 A) f).symm)
 
-/-- Tensoring a quasi-isomorphism on the right with a K-flat complex via `▷` is a
+/-- Tensoring a quasi-isomorphism on the right with a K-flat complex via {lean}`f ▷ Q` is a
 quasi-isomorphism. -/
 instance quasiIso_whiskerRight (Q : CochainComplex C ℤ) [Q.IsKFlat]
     {K L : CochainComplex C ℤ} (f : K ⟶ L) [QuasiIso f] :
@@ -89,8 +95,9 @@ instance quasiIso_whiskerRight (Q : CochainComplex C ℤ) [Q.IsKFlat]
   rw [whiskerRight_eq_mapBifunctorMap]
   exact inferInstanceAs (QuasiIso (tensorHom f (𝟙 Q)))
 
-/-- The tensor product of two quasi-isomorphisms `f : K₁ ⟶ L₁` and `g : K₂ ⟶ L₂` is a
-quasi-isomorphism whenever `L₁` and `K₂` are K-flat. -/
+/-- The tensor product of two quasi-isomorphisms $`f : K_1 \longrightarrow L_1` and
+$`g : K_2 \longrightarrow L_2` is a quasi-isomorphism whenever {lean}`L₁` and {lean}`K₂` are K-flat.
+-/
 lemma quasiIso_tensorHom_of_isKFlat_right_left
     {K₁ L₁ K₂ L₂ : CochainComplex C ℤ} [L₁.IsKFlat] [K₂.IsKFlat]
     (f : K₁ ⟶ L₁) (g : K₂ ⟶ L₂) [QuasiIso f] [QuasiIso g] :
@@ -100,8 +107,9 @@ lemma quasiIso_tensorHom_of_isKFlat_right_left
   rw [h]
   infer_instance
 
-/-- The tensor product of two quasi-isomorphisms `f : K₁ ⟶ L₁` and `g : K₂ ⟶ L₂` is a
-quasi-isomorphism whenever `K₁` and `L₂` are K-flat. -/
+/-- The tensor product of two quasi-isomorphisms $`f : K_1 \longrightarrow L_1` and
+$`g : K_2 \longrightarrow L_2` is a quasi-isomorphism whenever {lean}`K₁` and {lean}`L₂` are K-flat.
+-/
 lemma quasiIso_tensorHom_of_isKFlat_left_right
     {K₁ L₁ K₂ L₂ : CochainComplex C ℤ} [K₁.IsKFlat] [L₂.IsKFlat]
     (f : K₁ ⟶ L₁) (g : K₂ ⟶ L₂) [QuasiIso f] [QuasiIso g] :
@@ -134,7 +142,7 @@ instance quasiIso_tensorHom_id_of_isKFlat
   infer_instance
 
 /-- A quasi-isomorphism between K-flat complexes remains a quasi-isomorphism after tensoring on the
-left with any, possibly unbounded, complex `A`. -/
+left with any, possibly unbounded, complex {lean}`A`. -/
 instance quasiIso_id_tensorHom_of_isKFlat (A : CochainComplex C ℤ)
     {P Q : CochainComplex C ℤ} [P.IsKFlat] [Q.IsKFlat]
     (f : P ⟶ Q) [QuasiIso f] :
@@ -187,7 +195,7 @@ lemma quasiIso_tensorHom_of_isKFlat_right
   rw [h]
   infer_instance
 
-/-- Termwise left tensoring by an arbitrary object of `C` preserves quasi-isomorphisms between
+/-- Termwise left tensoring by an arbitrary object of {lean}`C` preserves quasi-isomorphisms between
 K-flat complexes. -/
 instance quasiIso_mapHomologicalComplex_tensorLeft_of_isKFlat (M : C)
     {P Q : CochainComplex C ℤ} [P.IsKFlat] [Q.IsKFlat]
@@ -199,8 +207,8 @@ instance quasiIso_mapHomologicalComplex_tensorLeft_of_isKFlat (M : C)
     (((MonoidalCategory.tensorLeft M).mapHomologicalComplex (.up ℤ)).map g)
     (Arrow.isoMk (e.app P) (e.app Q) (e.hom.naturality g).symm)
 
-/-- Termwise right tensoring by an arbitrary object of `C` preserves quasi-isomorphisms between
-K-flat complexes. -/
+/-- Termwise right tensoring by an arbitrary object of {lean}`C` preserves quasi-isomorphisms
+between K-flat complexes. -/
 instance quasiIso_mapHomologicalComplex_tensorRight_of_isKFlat (M : C)
     {P Q : CochainComplex C ℤ} [P.IsKFlat] [Q.IsKFlat]
     (g : P ⟶ Q) [QuasiIso g] :

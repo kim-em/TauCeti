@@ -7,77 +7,106 @@ module
 
 public import Mathlib.Algebra.Homology.SpectralObject.SpectralSequence
 public import TauCeti.Algebra.Homology.SpectralObject.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The objects and differentials of a spectral object through representatives
 
-Let `X` be a spectral object in an abelian category `C`, indexed by a category `ι`, and let
-`f₁ : i₀ ⟶ i₁`, `f₂ : i₁ ⟶ i₂` and `f₃ : i₂ ⟶ i₃` be composable, with composites
-`f₁₂ = f₁ ≫ f₂` and `f₂₃ = f₂ ≫ f₃`. The object `E^n(f₁, f₂, f₃)` is defined as the homology of
-`H^{n-1}(f₃) ⟶ H^n(f₂) ⟶ H^{n+1}(f₁)`. It is also the image of the map
-`H^n(f₁₂) ⟶ H^n(f₂₃)` induced by the morphism of arrows `(f₁, f₃) : f₁₂ ⟶ f₂₃`: this map is the
-composite of the epimorphism `X.toE : H^n(f₁₂) ⟶ E^n(f₁, f₂, f₃)` and of the monomorphism
-`X.fromE : E^n(f₁, f₂, f₃) ⟶ H^n(f₂₃)` (`X.toE_fromE`), so that
-`E^n(f₁, f₂, f₃) ≅ image (H^n(f₁₂) ⟶ H^n(f₂₃))` (`X.EIsoImage`). The elements of `H^n(f₁₂)` are
-thus representatives of the elements of `E^n(f₁, f₂, f₃)`, two representatives giving the same
-element exactly when they have the same image in `H^n(f₂₃)`. Both maps are natural for the maps
-`E^n(f₁, f₂, f₃) ⟶ E^n(f₁', f₂', f₃')` induced by morphisms in `ComposableArrows ι 3`
-(`X.toE_map`, `X.map_fromE`).
+Let $`X` be a spectral object in an abelian category $`C`, indexed by a category $`\iota`, and let
+$`f_1 : i_0 \longrightarrow i_1`, $`f_2 : i_1 \longrightarrow i_2` and
+$`f_3 : i_2 \longrightarrow i_3` be composable, with composites $`f_{12} = f_1 \gg f_2` and
+$`f_{23} = f_2 \gg f_3`. The object $`E^n(f_1, f_2, f_3)` is defined as the homology of
+$`H^{n-1}(f_3) \longrightarrow H^n(f_2) \longrightarrow H^{n+1}(f_1)`. It is also the image of the
+map $`H^n(f_{12}) \longrightarrow H^n(f_{23})` induced by the morphism of arrows
+$`(f_1, f_3) : f_{12} \longrightarrow f_{23}`: this map is the composite of the epimorphism
+$`\operatorname{toE} : H^n(f_{12}) \longrightarrow E^n(f_1, f_2, f_3)` of $`X` and of the
+monomorphism $`\operatorname{fromE} : E^n(f_1, f_2, f_3) \longrightarrow H^n(f_{23})` of $`X`
+({forward}`CategoryTheory.Abelian.SpectralObject.toE_fromE` for $`X`), so that
+$`E^n(f_1, f_2, f_3) \cong \operatorname{image}(H^n(f_{12}) \longrightarrow H^n(f_{23}))`
+({forward}`CategoryTheory.Abelian.SpectralObject.EIsoImage` of $`X`). The elements of $`H^n(f_{12})`
+are thus representatives of the elements of $`E^n(f_1, f_2, f_3)`, two representatives giving the
+same element exactly when they have the same image in $`H^n(f_{23})`. Both maps are natural for the
+maps $`E^n(f_1, f_2, f_3) \longrightarrow E^n(f_1', f_2', f_3')` induced by morphisms in
+$`\operatorname{ComposableArrows}(\iota, 3)`
+({forward}`CategoryTheory.Abelian.SpectralObject.toE_map` for $`X`,
+{forward}`CategoryTheory.Abelian.SpectralObject.map_fromE` for $`X`).
 
-The differentials are computed on representatives by the connecting maps of `X`: for five
-composable morphisms `f₁, …, f₅`, the differential `d : E^n(f₃, f₄, f₅) ⟶ E^{n+1}(f₁, f₂, f₃)`
-sends the element represented by `x ∈ H^n(f₃ ≫ f₄)` to the element represented by
-`δ x ∈ H^{n+1}(f₁ ≫ f₂)` (`X.toE_d`). Dually, `X.d_fromE` computes `d` followed by
-`X.fromE` through `δ : H^n(f₄ ≫ f₅) ⟶ H^{n+1}(f₂ ≫ f₃)`.
+The differentials are computed on representatives by the connecting maps of $`X`: for five
+composable morphisms $`f_1, \ldots, f_5`, the differential
+$`d : E^n(f_3, f_4, f_5) \longrightarrow E^{n+1}(f_1, f_2, f_3)` sends the element represented by
+$`x \in H^n(f_3 \gg f_4)` to the element represented by $`\delta x \in H^{n+1}(f_1 \gg f_2)`
+({forward}`CategoryTheory.Abelian.SpectralObject.toE_d` for $`X`). Dually,
+{forward}`CategoryTheory.Abelian.SpectralObject.d_fromE` for $`X` computes $`d` followed by
+{forward}`CategoryTheory.Abelian.SpectralObject.fromE` of $`X` through
+$`\delta : H^n(f_4 \gg f_5) \longrightarrow H^{n+1}(f_2 \gg f_3)`.
 
-The same descriptions hold for the pages of the spectral sequence of `X` attached to any
-`SpectralSequenceDataCore` (`X.spectralSequencePageXIsoImage`, `X.toE_spectralSequence_page_d`,
-`X.spectralSequence_page_d_fromE`).
-For the spectral object of a filtered complex, `H^n(f₁₂)` and `H^n(f₂₃)` are the cohomology of the
-quotients `F_{i₂}/F_{i₀}` and `F_{i₃}/F_{i₁}`, and this is the classical description of the page
-objects as images and of the differentials as connecting maps on representatives.
+The same descriptions hold for the pages of the spectral sequence of $`X` attached to any
+{forward_lean (ns := CategoryTheory.Abelian.SpectralObject)}`SpectralSequenceDataCore`
+({forward}`CategoryTheory.Abelian.SpectralObject.spectralSequencePageXIsoImage`,
+{forward}`CategoryTheory.Abelian.SpectralObject.toE_spectralSequence_page_d` and
+{forward}`CategoryTheory.Abelian.SpectralObject.spectralSequence_page_d_fromE`).
+For the spectral object of a filtered complex, $`H^n(f_{12})` and $`H^n(f_{23})` are the
+cohomology of the quotients $`F_{i_2}/F_{i_0}` and $`F_{i_3}/F_{i_1}`,
+and this is the classical description of the page objects as images and of the differentials as
+connecting maps on representatives.
 
 ## Main definitions
 
-* `CategoryTheory.Abelian.SpectralObject.toE`: the epimorphism `H^n(f₁ ≫ f₂) ⟶ E^n(f₁, f₂, f₃)`.
-* `CategoryTheory.Abelian.SpectralObject.fromE`: the monomorphism `E^n(f₁, f₂, f₃) ⟶ H^n(f₂ ≫ f₃)`.
-* `CategoryTheory.Abelian.SpectralObject.EIsoImage`: `E^n(f₁, f₂, f₃)` is the image of
-  `H^n(f₁ ≫ f₂) ⟶ H^n(f₂ ≫ f₃)`.
-* `CategoryTheory.Abelian.SpectralObject.spectralSequencePageXIsoImage`: the same for the objects
-  of the pages of the spectral sequence of `X`.
+* {forward}`CategoryTheory.Abelian.SpectralObject.toE`: the epimorphism
+  $`H^n(f_1 \gg f_2) \longrightarrow E^n(f_1, f_2, f_3)`.
+* {forward}`CategoryTheory.Abelian.SpectralObject.fromE`: the monomorphism
+  $`E^n(f_1, f_2, f_3) \longrightarrow H^n(f_2 \gg f_3)`.
+* {forward}`CategoryTheory.Abelian.SpectralObject.EIsoImage`: $`E^n(f_1, f_2, f_3)` is the image of
+  $`H^n(f_1 \gg f_2) \longrightarrow H^n(f_2 \gg f_3)`.
+* {forward}`CategoryTheory.Abelian.SpectralObject.spectralSequencePageXIsoImage`: the same for the
+  objects of the pages of the spectral sequence of $`X`.
 
 ## Main results
 
-* `CategoryTheory.Abelian.SpectralObject.toCycles_πE`,
-  `CategoryTheory.Abelian.SpectralObject.ιE_fromOpcycles`: `X.toE` and `X.fromE` through Mathlib's
-  `toCycles`, `πE`, `ιE` and `fromOpcycles`.
-* `CategoryTheory.Abelian.SpectralObject.toE_descE`,
-  `CategoryTheory.Abelian.SpectralObject.liftE_fromE`: Mathlib's `X.descE` and `X.liftE` factor
-  through `X.toE` and `X.fromE`.
-* `CategoryTheory.Abelian.SpectralObject.toE_fromE`: `X.toE ≫ X.fromE` is the map
-  `H^n(f₁ ≫ f₂) ⟶ H^n(f₂ ≫ f₃)`.
-* `CategoryTheory.Abelian.SpectralObject.toE_map`,
-  `CategoryTheory.Abelian.SpectralObject.map_fromE`: the maps between the objects `E` induced by
-  morphisms in `ComposableArrows ι 3`, on representatives and through the embeddings;
-  `CategoryTheory.Abelian.SpectralObject.mapFourδ₄Toδ₃'_fromE` and
-  `CategoryTheory.Abelian.SpectralObject.mapFourδ₁Toδ₀'_fromE` are the cases of the canonical maps
-  `E^n(i₀ ≤ i₁ ≤ i₂ ≤ i₃) ⟶ E^n(i₀ ≤ i₁ ≤ i₂ ≤ i₄)` and
-  `E^n(i₀ ≤ i₂ ≤ i₃ ≤ i₄) ⟶ E^n(i₁ ≤ i₂ ≤ i₃ ≤ i₄)` for an index preorder.
-* `CategoryTheory.Abelian.SpectralObject.EIsoH_hom_eq_fromE`: Mathlib's identification `X.EIsoH`
-  of `E^n(𝟙, f, 𝟙)` with `H^n(f)` is `X.fromE`.
-* `CategoryTheory.Abelian.SpectralObject.toE_EMap`,
-  `CategoryTheory.Abelian.SpectralObject.EMap_fromE`: the representatives and the embeddings are
-  natural in the spectral object.
-* `CategoryTheory.Abelian.SpectralObject.toE_d`, `CategoryTheory.Abelian.SpectralObject.d_fromE`:
-  the differentials on representatives.
-* `CategoryTheory.Abelian.SpectralObject.toE_spectralSequence_page_d`,
-  `CategoryTheory.Abelian.SpectralObject.spectralSequence_page_d_fromE`: the differentials of the
-  pages of the spectral sequence on representatives.
+* {forward}`CategoryTheory.Abelian.SpectralObject.toCycles_πE`,
+  {forward}`CategoryTheory.Abelian.SpectralObject.ιE_fromOpcycles`:
+  {forward}`CategoryTheory.Abelian.SpectralObject.toE` of $`X` and
+  {forward}`CategoryTheory.Abelian.SpectralObject.fromE` of $`X` through Mathlib's
+  {name}`CategoryTheory.Abelian.SpectralObject.toCycles`,
+  {name}`CategoryTheory.Abelian.SpectralObject.πE`, {name}`CategoryTheory.Abelian.SpectralObject.ιE`
+  and {name}`CategoryTheory.Abelian.SpectralObject.fromOpcycles`.
+* {forward}`CategoryTheory.Abelian.SpectralObject.toE_descE`,
+  {forward}`CategoryTheory.Abelian.SpectralObject.liftE_fromE`: Mathlib's
+  {name}`CategoryTheory.Abelian.SpectralObject.descE` of $`X` and
+  {name}`CategoryTheory.Abelian.SpectralObject.liftE` of $`X` factor through
+  {forward}`CategoryTheory.Abelian.SpectralObject.toE` of $`X` and
+  {forward}`CategoryTheory.Abelian.SpectralObject.fromE` of $`X`.
+* {forward}`CategoryTheory.Abelian.SpectralObject.toE_fromE`:
+  {forward}`CategoryTheory.Abelian.SpectralObject.toE` followed by
+  {forward}`CategoryTheory.Abelian.SpectralObject.fromE` (for $`X`) is the map
+  $`H^n(f_1 \gg f_2) \longrightarrow H^n(f_2 \gg f_3)`.
+* {forward}`CategoryTheory.Abelian.SpectralObject.toE_map`,
+  {forward}`CategoryTheory.Abelian.SpectralObject.map_fromE`: the maps between the objects $`E`
+  induced by morphisms in $`\operatorname{ComposableArrows}(\iota, 3)`, on representatives and
+  through the embeddings; {forward}`CategoryTheory.Abelian.SpectralObject.mapFourδ₄Toδ₃'_fromE` and
+  {forward}`CategoryTheory.Abelian.SpectralObject.mapFourδ₁Toδ₀'_fromE` are the cases of the
+  canonical maps
+  $`E^n(i_0 \le i_1 \le i_2 \le i_3) \longrightarrow E^n(i_0 \le i_1 \le i_2 \le i_4)` and
+  $`E^n(i_0 \le i_2 \le i_3 \le i_4) \longrightarrow E^n(i_1 \le i_2 \le i_3 \le i_4)` for an index
+  preorder.
+* {forward}`CategoryTheory.Abelian.SpectralObject.EIsoH_hom_eq_fromE`: Mathlib's identification
+  {name (full := CategoryTheory.Abelian.SpectralObject.EIsoH)}`EIsoH` of $`E^n(𝟙, f, 𝟙)`
+  with $`H^n(f)` is {forward}`CategoryTheory.Abelian.SpectralObject.fromE` of $`X`.
+* {forward}`CategoryTheory.Abelian.SpectralObject.toE_EMap`,
+  {forward}`CategoryTheory.Abelian.SpectralObject.EMap_fromE`: the representatives and the
+  embeddings are natural in the spectral object.
+* {forward}`CategoryTheory.Abelian.SpectralObject.toE_d`,
+  {forward}`CategoryTheory.Abelian.SpectralObject.d_fromE`: the differentials on representatives.
+* {forward}`CategoryTheory.Abelian.SpectralObject.toE_spectralSequence_page_d`,
+  {forward}`CategoryTheory.Abelian.SpectralObject.spectralSequence_page_d_fromE`: the differentials
+  of the pages of the spectral sequence on representatives.
 
 ## References
 
-* J.-L. Verdier, *Des catégories dérivées des catégories abéliennes*, Astérisque 239 (1996), II.4.
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge Studies in Advanced
+* J.-L. Verdier, _Des catégories dérivées des catégories abéliennes_, Astérisque 239 (1996), II.4.
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge Studies in Advanced
   Mathematics 58, Cambridge University Press, 2001, §2.2.
 -/
 
@@ -96,14 +125,17 @@ variable {ι : Type*} [Category* ι] (X : SpectralObject C ι)
   (f₁₂ : i₀ ⟶ i₂) (h₁₂ : f₁ ≫ f₂ = f₁₂) (f₂₃ : i₁ ⟶ i₃) (h₂₃ : f₂ ≫ f₃ = f₂₃)
   (n₀ n₁ n₂ : ℤ)
 
-/-- The epimorphism `H^{n₁}(f₁₂) ⟶ E^{n₁}(f₁, f₂, f₃)` for `f₁₂ = f₁ ≫ f₂`: the elements of
-`H^{n₁}(f₁₂)` represent the elements of `E^{n₁}(f₁, f₂, f₃)`. It is the second map of Mathlib's
-exact sequence `X.cokernelSequenceE`, named here as a morphism in its own right. -/
+/-- The epimorphism $`H^{n_1}(f_{12}) \longrightarrow E^{n_1}(f_1, f_2, f_3)` for
+$`f_{12} = f_1 \gg f_2`: the elements of $`H^{n_1}(f_{12})` represent the elements of
+$`E^{n_1}(f_1, f_2, f_3)`. It is the second map of Mathlib's exact sequence
+{name}`CategoryTheory.Abelian.SpectralObject.cokernelSequenceE` of $`X`, named here as a morphism in
+its own right. -/
 noncomputable def toE (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :
     (X.H n₁).obj (mk₁ f₁₂) ⟶ X.E f₁ f₂ f₃ n₀ n₁ n₂ hn₁ hn₂ :=
   X.toCycles f₁ f₂ f₁₂ h₁₂ n₁ ≫ X.πE f₁ f₂ f₃ n₀ n₁ n₂ hn₁ hn₂
 
-/-- The composite `X.toCycles ≫ X.πE` of Mathlib's API is the epimorphism `X.toE`. -/
+/-- The composite of {name}`toCycles` and {name}`πE` of Mathlib's API is the epimorphism
+{forward}`CategoryTheory.Abelian.SpectralObject.toE` of $`X`. -/
 @[reassoc]
 lemma toCycles_πE (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :
     X.toCycles f₁ f₂ f₁₂ h₁₂ n₁ ≫ X.πE f₁ f₂ f₃ n₀ n₁ n₂ hn₁ hn₂ =
@@ -115,7 +147,8 @@ instance (hn₁ : n₀ + 1 = n₁) (hn₂ : n₁ + 1 = n₂) :
   rw [toE]
   infer_instance
 
-/-- Mathlib's `X.descE` is the factorization of a morphism through the epimorphism `X.toE`. -/
+/-- Mathlib's {name}`CategoryTheory.Abelian.SpectralObject.descE` of $`X` is the factorization of a
+morphism through the epimorphism {forward}`CategoryTheory.Abelian.SpectralObject.toE` of $`X`. -/
 @[reassoc (attr := simp)]
 lemma toE_descE {A : C} (x : (X.H n₁).obj (mk₁ f₁₂) ⟶ A)
     (h : (X.H n₁).map (twoδ₂Toδ₁ f₁ f₂ f₁₂ h₁₂) ≫ x = 0) (hn₁ : n₀ + 1 = n₁)
@@ -124,13 +157,16 @@ lemma toE_descE {A : C} (x : (X.H n₁).obj (mk₁ f₁₂) ⟶ A)
       X.descE f₁ f₂ f₃ f₁₂ h₁₂ n₀ n₁ n₂ x h hn₁ h' hn₂ = x := by
   simp [toE]
 
-/-- The monomorphism `E^{n₁}(f₁, f₂, f₃) ⟶ H^{n₁}(f₂₃)` for `f₂₃ = f₂ ≫ f₃`. It is the first map
-of Mathlib's exact sequence `X.kernelSequenceE`, named here as a morphism in its own right. -/
+/-- The monomorphism $`E^{n_1}(f_1, f_2, f_3) \longrightarrow H^{n_1}(f_{23})` for
+$`f_{23} = f_2 \gg f_3`. It is the first map of Mathlib's exact sequence
+{name}`CategoryTheory.Abelian.SpectralObject.kernelSequenceE` of $`X`, named here as a morphism in
+its own right. -/
 noncomputable def fromE (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :
     X.E f₁ f₂ f₃ n₀ n₁ n₂ hn₁ hn₂ ⟶ (X.H n₁).obj (mk₁ f₂₃) :=
   X.ιE f₁ f₂ f₃ n₀ n₁ n₂ hn₁ hn₂ ≫ X.fromOpcycles f₂ f₃ f₂₃ h₂₃ n₁
 
-/-- The composite `X.ιE ≫ X.fromOpcycles` of Mathlib's API is the monomorphism `X.fromE`. -/
+/-- The composite of {name}`ιE` and {name}`fromOpcycles` of Mathlib's API is the monomorphism
+{forward}`CategoryTheory.Abelian.SpectralObject.fromE` of $`X`. -/
 @[reassoc]
 lemma ιE_fromOpcycles (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :
     X.ιE f₁ f₂ f₃ n₀ n₁ n₂ hn₁ hn₂ ≫ X.fromOpcycles f₂ f₃ f₂₃ h₂₃ n₁ =
@@ -142,7 +178,8 @@ instance (hn₁ : n₀ + 1 = n₁) (hn₂ : n₁ + 1 = n₂) :
   rw [fromE]
   infer_instance
 
-/-- Mathlib's `X.liftE` is the factorization of a morphism through the monomorphism `X.fromE`. -/
+/-- Mathlib's {name}`CategoryTheory.Abelian.SpectralObject.liftE` of $`X` is the factorization of a
+morphism through the monomorphism {forward}`CategoryTheory.Abelian.SpectralObject.fromE` of $`X`. -/
 @[reassoc (attr := simp)]
 lemma liftE_fromE {A : C} (x : A ⟶ (X.H n₁).obj (mk₁ f₂₃))
     (h : x ≫ (X.H n₁).map (twoδ₁Toδ₀ f₂ f₃ f₂₃ h₂₃) = 0) (hn₂ : n₁ + 1 = n₂)
@@ -151,23 +188,28 @@ lemma liftE_fromE {A : C} (x : A ⟶ (X.H n₁).obj (mk₁ f₂₃))
       X.fromE f₁ f₂ f₃ f₂₃ h₂₃ n₀ n₁ n₂ hn₁ hn₂ = x := by
   simp [fromE]
 
-/-- The epimorphism `X.toE` followed by the monomorphism `X.fromE` is the map
-`H^{n₁}(f₁₂) ⟶ H^{n₁}(f₂₃)` induced by the morphism of arrows `(f₁, f₃) : f₁₂ ⟶ f₂₃`. -/
+/-- The epimorphism {forward}`CategoryTheory.Abelian.SpectralObject.toE` of $`X` followed by the
+monomorphism {forward}`CategoryTheory.Abelian.SpectralObject.fromE` of $`X` is the map
+$`H^{n_1}(f_{12}) \longrightarrow H^{n_1}(f_{23})` induced by the morphism of arrows
+$`(f_1, f_3) : f_{12} \longrightarrow f_{23}`. -/
 @[reassoc (attr := simp)]
 lemma toE_fromE (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :
     X.toE f₁ f₂ f₃ f₁₂ h₁₂ n₀ n₁ n₂ hn₁ hn₂ ≫ X.fromE f₁ f₂ f₃ f₂₃ h₂₃ n₀ n₁ n₂ hn₁ hn₂ =
       (X.H n₁).map (twoδ₁Toδ₀ f₁ f₂ f₁₂ h₁₂ ≫ twoδ₂Toδ₁ f₂ f₃ f₂₃ h₂₃) := by
   simp [toE, fromE]
 
-/-- **`E^{n₁}(f₁, f₂, f₃)` is the image of `H^{n₁}(f₁ ≫ f₂) ⟶ H^{n₁}(f₂ ≫ f₃)`**, the map
-induced by the morphism of arrows `(f₁, f₃) : f₁ ≫ f₂ ⟶ f₂ ≫ f₃`. -/
+/-- *$`E^{n_1}(f_1, f_2, f_3)` is the image of
+$`H^{n_1}(f_1 \gg f_2) \longrightarrow H^{n_1}(f_2 \gg f_3)`*, the map induced by the morphism of
+arrows $`(f_1, f_3) : f_1 \gg f_2 \longrightarrow f_2 \gg f_3`. -/
 noncomputable def EIsoImage (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :
     X.E f₁ f₂ f₃ n₀ n₁ n₂ hn₁ hn₂ ≅
       Limits.image ((X.H n₁).map (twoδ₁Toδ₀ f₁ f₂ f₁₂ h₁₂ ≫ twoδ₂Toδ₁ f₂ f₃ f₂₃ h₂₃)) :=
   have := strongEpi_of_epi (X.toE f₁ f₂ f₃ f₁₂ h₁₂ n₀ n₁ n₂ hn₁ hn₂)
   image.isoStrongEpiMono _ _ (X.toE_fromE f₁ f₂ f₃ f₁₂ h₁₂ f₂₃ h₂₃ n₀ n₁ n₂ hn₁ hn₂)
 
-/-- Through `X.EIsoImage`, the epimorphism `X.toE` is the factorization through the image. -/
+/-- Through {forward}`CategoryTheory.Abelian.SpectralObject.EIsoImage` of $`X`, the epimorphism
+{forward}`CategoryTheory.Abelian.SpectralObject.toE` of $`X` is the factorization through the image.
+-/
 @[reassoc (attr := simp)]
 lemma toE_EIsoImage_hom (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :
     X.toE f₁ f₂ f₃ f₁₂ h₁₂ n₀ n₁ n₂ hn₁ hn₂ ≫
@@ -175,7 +217,8 @@ lemma toE_EIsoImage_hom (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = 
       factorThruImage _ := by
   simp [← cancel_mono (Limits.image.ι _), EIsoImage]
 
-/-- Through `X.EIsoImage`, the monomorphism `X.fromE` is the inclusion of the image. -/
+/-- Through {forward}`CategoryTheory.Abelian.SpectralObject.EIsoImage` of $`X`, the monomorphism
+{forward}`CategoryTheory.Abelian.SpectralObject.fromE` of $`X` is the inclusion of the image. -/
 @[reassoc (attr := simp)]
 lemma EIsoImage_hom_ι (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :
     (X.EIsoImage f₁ f₂ f₃ f₁₂ h₁₂ f₂₃ h₂₃ n₀ n₁ n₂ hn₁ hn₂).hom ≫ Limits.image.ι _ =
@@ -185,7 +228,8 @@ lemma EIsoImage_hom_ι (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n
 
 end
 
-/-- The identification `X.EIsoH` of `E^n(𝟙, f, 𝟙)` with `H^n(f)` is the embedding `X.fromE`. -/
+/-- The identification {name}`EIsoH` of $`E^n(𝟙, f, 𝟙)` with $`H^n(f)` is the embedding
+{forward}`CategoryTheory.Abelian.SpectralObject.fromE` of $`X`. -/
 lemma EIsoH_hom_eq_fromE {ι : Type*} [Category* ι] (X : SpectralObject C ι) {i j : ι}
     (f : i ⟶ j) (n₀ n₁ n₂ : ℤ) (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :
     (X.EIsoH f n₀ n₁ n₂ hn₁ hn₂).hom =
@@ -203,9 +247,10 @@ variable {ι : Type*} [Category* ι] (X : SpectralObject C ι)
   (f₁₂' : i₀' ⟶ i₂') (h₁₂' : f₁' ≫ f₂' = f₁₂') (f₂₃' : i₁' ⟶ i₃') (h₂₃' : f₂' ≫ f₃' = f₂₃')
   (α : mk₃ f₁ f₂ f₃ ⟶ mk₃ f₁' f₂' f₃') (n₀ n₁ n₂ : ℤ)
 
-/-- **Naturality of the representatives.** The map `E^{n₁}(f₁, f₂, f₃) ⟶ E^{n₁}(f₁', f₂', f₃')`
-induced by `α` sends the element represented by `x ∈ H^{n₁}(f₁ ≫ f₂)` to the element represented
-by the image of `x` in `H^{n₁}(f₁' ≫ f₂')`. -/
+/-- *Naturality of the representatives.* The map
+$`E^{n_1}(f_1, f_2, f_3) \longrightarrow E^{n_1}(f_1', f_2', f_3')` induced by {lean}`α` sends the
+element represented by $`x \in H^{n_1}(f_1 \gg f_2)` to the element represented by the image of $`x`
+in $`H^{n_1}(f_1' \gg f_2')`. -/
 @[reassoc]
 lemma toE_map (β : mk₁ f₁₂ ⟶ mk₁ f₁₂') (hβ₀ : β.app 0 = α.app 0 := by cat_disch)
     (hβ₁ : β.app 1 = α.app 2 := by cat_disch)
@@ -217,9 +262,11 @@ lemma toE_map (β : mk₁ f₁₂ ⟶ mk₁ f₁₂') (hβ₀ : β.app 0 = α.ap
       (naturality' α 0 1) (naturality' α 1 2)) n₀ n₁ n₂ rfl hn₁ hn₂,
     X.toCycles_cyclesMap_assoc (β := β) (hβ₀ := hβ₀) (hβ₁ := hβ₁)]
 
-/-- **Naturality of the embedding into `H^{n₁}(f₂ ≫ f₃)`.** The map
-`E^{n₁}(f₁, f₂, f₃) ⟶ E^{n₁}(f₁', f₂', f₃')` induced by `α`, followed by `X.fromE`, is `X.fromE`
-followed by the map `H^{n₁}(f₂ ≫ f₃) ⟶ H^{n₁}(f₂' ≫ f₃')` induced by `α`. -/
+/-- *Naturality of the embedding into $`H^{n_1}(f_2 \gg f_3)`.* The map
+$`E^{n_1}(f_1, f_2, f_3) \longrightarrow E^{n_1}(f_1', f_2', f_3')` induced by {lean}`α`, followed
+by {forward}`CategoryTheory.Abelian.SpectralObject.fromE` of $`X`, is
+{forward}`CategoryTheory.Abelian.SpectralObject.fromE` of $`X` followed by the map
+$`H^{n_1}(f_2 \gg f_3) \longrightarrow H^{n_1}(f_2' \gg f_3')` induced by {lean}`α`. -/
 @[reassoc]
 lemma map_fromE (β : mk₁ f₂₃ ⟶ mk₁ f₂₃') (hβ₀ : β.app 0 = α.app 1 := by cat_disch)
     (hβ₁ : β.app 1 = α.app 3 := by cat_disch)
@@ -231,10 +278,10 @@ lemma map_fromE (β : mk₁ f₂₃ ⟶ mk₁ f₂₃') (hβ₀ : β.app 0 = α.
       (naturality' α 1 2) (naturality' α 2 3)) n₀ n₁ n₂ rfl hn₁ hn₂, Category.assoc,
     X.opcyclesMap_fromOpcycles (β := β) (hβ₀ := hβ₀) (hβ₁ := hβ₁)]
 
-/-- **Naturality of the representatives in the spectral object.** The map
-`E^{n₁}(f₁, f₂, f₃) ⟶ E^{n₁}(f₁, f₂, f₃)` of a morphism of spectral objects `φ : X ⟶ Y` sends the
-element represented by `x ∈ H^{n₁}(f₁ ≫ f₂)` to the element represented by the image of `x` under
-`φ`. -/
+/-- *Naturality of the representatives in the spectral object.* The map
+$`E^{n_1}(f_1, f_2, f_3) \longrightarrow E^{n_1}(f_1, f_2, f_3)` of a morphism of spectral objects
+$`\varphi : X \longrightarrow Y` sends the element represented by $`x \in H^{n_1}(f_1 \gg f_2)` to
+the element represented by the image of $`x` under {lean}`φ`. -/
 @[reassoc (attr := simp)]
 lemma toE_EMap {Y : SpectralObject C ι} (φ : X ⟶ Y) (hn₁ : n₀ + 1 = n₁ := by lia)
     (hn₂ : n₁ + 1 = n₂ := by lia) :
@@ -242,9 +289,11 @@ lemma toE_EMap {Y : SpectralObject C ι} (φ : X ⟶ Y) (hn₁ : n₀ + 1 = n₁
       (φ.hom n₁).app (mk₁ f₁₂) ≫ Y.toE f₁ f₂ f₃ f₁₂ h₁₂ n₀ n₁ n₂ hn₁ hn₂ := by
   simp only [toE, Category.assoc, πE_EMap, toCycles_cyclesMapOfHom_assoc]
 
-/-- **Naturality of the embedding in the spectral object.** The map
-`E^{n₁}(f₁, f₂, f₃) ⟶ E^{n₁}(f₁, f₂, f₃)` of a morphism of spectral objects `φ : X ⟶ Y`, followed
-by `Y.fromE`, is `X.fromE` followed by the component of `φ` at `f₂ ≫ f₃`. -/
+/-- *Naturality of the embedding in the spectral object.* The map
+$`E^{n_1}(f_1, f_2, f_3) \longrightarrow E^{n_1}(f_1, f_2, f_3)` of a morphism of spectral objects
+$`\varphi : X \longrightarrow Y`, followed by {name}`CategoryTheory.Abelian.SpectralObject.fromE` of
+$`Y`, is {forward}`CategoryTheory.Abelian.SpectralObject.fromE` of $`X` followed by the component of
+{lean}`φ` at $`f_2 \gg f_3`. -/
 @[reassoc (attr := simp)]
 lemma EMap_fromE {Y : SpectralObject C ι} (φ : X ⟶ Y) (hn₁ : n₀ + 1 = n₁ := by lia)
     (hn₂ : n₁ + 1 = n₂ := by lia) :
@@ -263,8 +312,11 @@ section Preorder
 variable {ι : Type*} [Preorder ι] (X : SpectralObject C ι) (i₀ i₁ i₂ i₃ i₄ : ι)
   (hi₀₁ : i₀ ≤ i₁) (hi₁₂ : i₁ ≤ i₂) (hi₂₃ : i₂ ≤ i₃) (hi₃₄ : i₃ ≤ i₄) (n₀ n₁ n₂ : ℤ)
 
-/-- The canonical map `E^{n₁}(i₀ ≤ i₁ ≤ i₂ ≤ i₃) ⟶ E^{n₁}(i₀ ≤ i₁ ≤ i₂ ≤ i₄)`, followed by
-`X.fromE`, is `X.fromE` followed by the map `H^{n₁}(i₁ ≤ i₃) ⟶ H^{n₁}(i₁ ≤ i₄)`. -/
+/-- The canonical map
+$`E^{n_1}(i_0 \le i_1 \le i_2 \le i_3) \longrightarrow E^{n_1}(i_0 \le i_1 \le i_2 \le i_4)`,
+followed by {forward}`CategoryTheory.Abelian.SpectralObject.fromE` of $`X`, is
+{forward}`CategoryTheory.Abelian.SpectralObject.fromE` of $`X` followed by the map
+$`H^{n_1}(i_1 \le i_3) \longrightarrow H^{n_1}(i_1 \le i_4)`. -/
 @[reassoc]
 lemma mapFourδ₄Toδ₃'_fromE (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :
     X.mapFourδ₄Toδ₃' i₀ i₁ i₂ i₃ i₄ hi₀₁ hi₁₂ hi₂₃ hi₃₄ n₀ n₁ n₂ hn₁ hn₂ ≫
@@ -276,8 +328,10 @@ lemma mapFourδ₄Toδ₃'_fromE (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n�
   X.map_fromE _ _ _ _ rfl _ _ _ _ rfl _ n₀ n₁ n₂ _ (Subsingleton.elim _ _) (Subsingleton.elim _ _)
     hn₁ hn₂
 
-/-- The canonical map `E^{n₁}(i₀ ≤ i₂ ≤ i₃ ≤ i₄) ⟶ E^{n₁}(i₁ ≤ i₂ ≤ i₃ ≤ i₄)` for `i₀ ≤ i₁`
-commutes with the embeddings `X.fromE` into `H^{n₁}(i₂ ≤ i₄)`. -/
+/-- The canonical map
+$`E^{n_1}(i_0 \le i_2 \le i_3 \le i_4) \longrightarrow E^{n_1}(i_1 \le i_2 \le i_3 \le i_4)` for
+$`i_0 \le i_1` commutes with the embeddings {forward}`CategoryTheory.Abelian.SpectralObject.fromE`
+of $`X` into $`H^{n_1}(i_2 \le i_4)`. -/
 @[reassoc]
 lemma mapFourδ₁Toδ₀'_fromE (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :
     X.mapFourδ₁Toδ₀' i₀ i₁ i₂ i₃ i₄ hi₀₁ hi₁₂ hi₂₃ hi₃₄ n₀ n₁ n₂ hn₁ hn₂ ≫
@@ -302,10 +356,10 @@ variable {ι : Type*} [Category* ι] (X : SpectralObject C ι)
   (f₂₃ : i₁ ⟶ i₃) (h₂₃ : f₂ ≫ f₃ = f₂₃) (f₃₄ : i₂ ⟶ i₄) (h₃₄ : f₃ ≫ f₄ = f₃₄)
   (f₄₅ : i₃ ⟶ i₅) (h₄₅ : f₄ ≫ f₅ = f₄₅) (n₀ n₁ n₂ n₃ : ℤ)
 
-/-- **The differentials on representatives.** The differential
-`d : E^{n₁}(f₃, f₄, f₅) ⟶ E^{n₂}(f₁, f₂, f₃)` sends the element represented by
-`x ∈ H^{n₁}(f₃ ≫ f₄)` to the element represented by the image `δ x ∈ H^{n₂}(f₁ ≫ f₂)` of `x` under
-the connecting map of `X`. -/
+/-- *The differentials on representatives.* The differential
+$`d : E^{n_1}(f_3, f_4, f_5) \longrightarrow E^{n_2}(f_1, f_2, f_3)` sends the element represented
+by $`x \in H^{n_1}(f_3 \gg f_4)` to the element represented by the image
+$`\delta x \in H^{n_2}(f_1 \gg f_2)` of $`x` under the connecting map of {lean}`X`. -/
 @[reassoc]
 lemma toE_d (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia)
     (hn₃ : n₂ + 1 = n₃ := by lia) :
@@ -314,9 +368,11 @@ lemma toE_d (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by l
   simp only [toE, Category.assoc]
   exact X.toCycles_πE_d f₁ f₂ f₃ f₄ f₅ f₁₂ h₁₂ f₃₄ h₃₄ n₀ n₁ n₂ n₃ hn₁ hn₂ hn₃
 
-/-- **The differentials, dually.** The differential `d : E^{n₁}(f₃, f₄, f₅) ⟶ E^{n₂}(f₁, f₂, f₃)`
-followed by `X.fromE : E^{n₂}(f₁, f₂, f₃) ⟶ H^{n₂}(f₂ ≫ f₃)` is `X.fromE` followed by the
-connecting map `δ : H^{n₁}(f₄ ≫ f₅) ⟶ H^{n₂}(f₂ ≫ f₃)` of `X`. -/
+/-- *The differentials, dually.* The differential
+$`d : E^{n_1}(f_3, f_4, f_5) \longrightarrow E^{n_2}(f_1, f_2, f_3)` followed by
+$`\operatorname{fromE} : E^{n_2}(f_1, f_2, f_3) \longrightarrow H^{n_2}(f_2 \gg f_3)` is
+{forward}`CategoryTheory.Abelian.SpectralObject.fromE` of $`X` followed by the connecting map
+$`\delta : H^{n_1}(f_4 \gg f_5) \longrightarrow H^{n_2}(f_2 \gg f_3)` of {lean}`X`. -/
 @[reassoc]
 lemma d_fromE (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia)
     (hn₃ : n₂ + 1 = n₃ := by lia) :
@@ -333,9 +389,12 @@ variable {ι κ : Type*} [Preorder ι] (X : SpectralObject C ι)
   {c : ℤ → ComplexShape κ} {r₀ : ℤ} (data : SpectralSequenceDataCore ι c r₀)
   [X.HasSpectralSequence data]
 
-/-- **The objects of the pages of the spectral sequence as images.** On page `r`, the object at
-`pq` is the image of the map `H^n(i₀ ≤ i₂) ⟶ H^n(i₁ ≤ i₃)`, where `i₀ ≤ i₁ ≤ i₂ ≤ i₃` are the
-indices `data.i₀ r pq ≤ data.i₁ pq ≤ data.i₂ pq ≤ data.i₃ r pq` of `pq` and `n = data.deg pq`. -/
+/-- *The objects of the pages of the spectral sequence as images.* On page {lean}`r`, the object at
+{lean}`pq` is the image of the map $`H^n(i_0 \le i_2) \longrightarrow H^n(i_1 \le i_3)`, where
+$`i_0 \le i_1 \le i_2 \le i_3` are the indices {lean}`data.i₀ r pq ≤ data.i₁ pq`,
+{lean}`data.i₁ pq ≤ data.i₂ pq`, {lean}`data.i₂ pq ≤ data.i₃ r pq` of {lean}`pq` and
+{lean}`n = data.deg pq`.
+-/
 noncomputable def spectralSequencePageXIsoImage (r : ℤ) (hr : r₀ ≤ r) (pq : κ)
     (i₀ i₁ i₂ i₃ : ι) (h₀ : i₀ = data.i₀ r pq) (h₁ : i₁ = data.i₁ pq) (h₂ : i₂ = data.i₂ pq)
     (h₃ : i₃ = data.i₃ r pq) (n : ℤ) (hn : n = data.deg pq) :
@@ -348,8 +407,8 @@ noncomputable def spectralSequencePageXIsoImage (r : ℤ) (hr : r₀ ≤ r) (pq 
   X.spectralSequencePageXIso data r hr pq i₀ i₁ i₂ i₃ h₀ h₁ h₂ h₃ (n - 1) n (n + 1) hn ≪≫
     X.EIsoImage _ _ _ _ rfl _ rfl (n - 1) n (n + 1)
 
-/-- The isomorphism `spectralSequencePageXIsoImage` is the identification of the page object with
-`E^n(i₀ ≤ i₁ ≤ i₂ ≤ i₃)` followed by `EIsoImage`. -/
+/-- The isomorphism {name}`spectralSequencePageXIsoImage` is the identification of the page object
+with $`E^n(i_0 \le i_1 \le i_2 \le i_3)` followed by {name}`EIsoImage`. -/
 lemma spectralSequencePageXIsoImage_hom (r : ℤ) (hr : r₀ ≤ r) (pq : κ)
     (i₀ i₁ i₂ i₃ : ι) (h₀ : i₀ = data.i₀ r pq) (h₁ : i₁ = data.i₁ pq) (h₂ : i₂ = data.i₂ pq)
     (h₃ : i₃ = data.i₃ r pq) (n : ℤ) (hn : n = data.deg pq) :
@@ -358,11 +417,12 @@ lemma spectralSequencePageXIsoImage_hom (r : ℤ) (hr : r₀ ≤ r) (pq : κ)
         (X.EIsoImage _ _ _ _ rfl _ rfl (n - 1) n (n + 1)).hom :=
   (rfl)
 
-/-- **The differentials of the pages of the spectral sequence on representatives.** Let
-`(c r).Rel pq pq'` and let `i₀ ≤ ⋯ ≤ i₅` be the indices with `i₂ ≤ i₃ ≤ i₄ ≤ i₅` those of `pq`
-and `i₀ ≤ i₁ ≤ i₂ ≤ i₃` those of `pq'` on page `r`. The differential from `pq` to `pq'` sends the
-element represented by `x ∈ H^n(i₂ ≤ i₄)` to the element represented by the image
-`δ x ∈ H^{n+1}(i₀ ≤ i₂)` of `x` under the connecting map of `X`. -/
+/-- *The differentials of the pages of the spectral sequence on representatives.* Let
+{lean}`(c r).Rel pq pq'` and let $`i_0 \le \cdots \le i_5` be the indices with
+$`i_2 \le i_3 \le i_4 \le i_5` those of {lean}`pq` and $`i_0 \le i_1 \le i_2 \le i_3` those of
+{lean}`pq'` on page {lean}`r`. The differential from {lean}`pq` to {lean}`pq'` sends the element
+represented by $`x \in H^n(i_2 \le i_4)` to the element represented by the image
+$`\delta x \in H^{n+1}(i_0 \le i_2)` of $`x` under the connecting map of {lean}`X`. -/
 @[reassoc]
 lemma toE_spectralSequence_page_d (r : ℤ) (hr : r₀ ≤ r) (pq pq' : κ) (hpq : (c r).Rel pq pq')
     {i₀ i₁ i₂ i₃ i₄ i₅ : ι} (f₁ : i₀ ⟶ i₁) (f₂ : i₁ ⟶ i₂) (f₃ : i₂ ⟶ i₃)
@@ -389,10 +449,11 @@ lemma toE_spectralSequence_page_d (r : ℤ) (hr : r₀ ≤ r) (pq pq' : κ) (hpq
     Iso.inv_hom_id_assoc]
   exact X.toE_d_assoc f₁ f₂ _ _ _ f₁₂ _ f₃₄ _ n₀ n₁ n₂ n₃ hn₁ hn₂ hn₃ _
 
-/-- **The differentials of the pages of the spectral sequence, dually.** With the indices of
-`toE_spectralSequence_page_d`, the differential from `pq` to `pq'` followed by
-`X.fromE : E^{n+1}(i₀ ≤ i₁ ≤ i₂ ≤ i₃) ⟶ H^{n+1}(i₁ ≤ i₃)` is `X.fromE` followed by the connecting
-map `δ : H^n(i₃ ≤ i₅) ⟶ H^{n+1}(i₁ ≤ i₃)` of `X`. -/
+/-- *The differentials of the pages of the spectral sequence, dually.* With the indices of
+{name}`toE_spectralSequence_page_d`, the differential from {lean}`pq` to {lean}`pq'` followed by
+$`\operatorname{fromE} : E^{n+1}(i_0 \le i_1 \le i_2 \le i_3) \to H^{n+1}(i_1 \le i_3)` is
+{forward}`CategoryTheory.Abelian.SpectralObject.fromE` of $`X` followed by the connecting map
+$`\delta : H^n(i_3 \le i_5) \longrightarrow H^{n+1}(i_1 \le i_3)` of {lean}`X`. -/
 @[reassoc]
 lemma spectralSequence_page_d_fromE (r : ℤ) (hr : r₀ ≤ r) (pq pq' : κ)
     (hpq : (c r).Rel pq pq') {i₀ i₁ i₂ i₃ i₄ i₅ : ι} (f₁ : i₀ ⟶ i₁) (f₂ : i₁ ⟶ i₂)

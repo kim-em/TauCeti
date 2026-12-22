@@ -19,59 +19,64 @@ import TauCeti.Algebra.Homology.HomologicalComplex.Projective.Truncation
 import TauCeti.Algebra.Homology.LinearYoneda
 import TauCeti.Algebra.Module.Projective.Complement
 import TauCeti.Algebra.Module.StablyFree.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely generated projective models of bounded width
 
-Let `K` be a bounded chain complex of finitely generated projective modules over a ring `R`, and
-let `k` and `l` be integers. Then `K` is homotopy equivalent to a complex
-`0 ⟶ Lₗ ⟶ ⋯ ⟶ Lₖ ⟶ 0` of finitely generated projective modules if and only if `K` is exact in
-degrees `< k` and the dual complex `Hom(K, R)` is exact in degrees `> l`. The ring need not be
-commutative, and `k ≤ l` is not needed: for `l < k` both conditions say that `K` is contractible.
-One-sidedly, `K` is exact in degrees `< k` if and only if it is homotopy equivalent to a bounded
-complex of finitely generated projective modules which vanishes in degrees `< k`.
+Let $`K` be a bounded chain complex of finitely generated projective modules over a ring $`R`, and
+let $`k` and $`l` be integers. Then $`K` is homotopy equivalent to a complex
+$`0 \longrightarrow L_l \longrightarrow \cdots \longrightarrow L_k \longrightarrow 0` of finitely
+generated projective modules if and only if $`K` is exact in degrees $`< k` and the dual complex
+$`\operatorname{Hom}(K, R)` is exact in degrees $`> l`. The ring need not be commutative, and
+$`k \le l` is not needed: for $`l < k` both conditions say that $`K` is contractible. One-sidedly,
+$`K` is exact in degrees $`< k` if and only if it is homotopy equivalent to a bounded complex of
+finitely generated projective modules which vanishes in degrees $`< k`.
 
-The lower end of `K` is cut off by `ChainComplex.exists_homotopyEquiv_of_exactAt_lt`. For the
-upper end, exactness of `Hom(K, R)` in degree `j` says that every linear form on `Kⱼ` killed by the
-differential from `Kⱼ₊₁` factors through the differential to `Kⱼ₋₁`. So if the cokernel `Qⱼ` of
-`Kⱼ₊₁ ⟶ Kⱼ` is finitely generated projective, every linear form on `Qⱼ` extends along the induced
-map `Qⱼ ⟶ Kⱼ₋₁`, which therefore has a left inverse
-(`LinearMap.exists_leftInverse_of_surjective_comp`). Hence `K` is exact in degree `j`, and `Qⱼ₋₁`
-is a direct summand of `Kⱼ₋₁`. By descending induction from the top of `K`, the complex `K` is
-exact in degrees `> l` and `Qₗ` is finitely generated projective
-(`ChainComplex.exactAt_gt_and_finite_projective_opcycles_of_exactAt_linearYonedaObj`), so
-`ChainComplex.exists_homotopyEquiv_of_exactAt_gt` cuts off the upper end.
+The lower end of $`K` is cut off by {name}`ChainComplex.exists_homotopyEquiv_of_exactAt_lt`. For the
+upper end, exactness of $`\operatorname{Hom}(K, R)` in degree $`j` says that every linear form on
+$`K_j` killed by the differential from $`K_{j+1}` factors through the differential to $`K_{j-1}`. So
+if the cokernel $`Q_j` of $`K_{j+1} \longrightarrow K_j` is finitely generated projective, every
+linear form on $`Q_j` extends along the induced map $`Q_j \longrightarrow K_{j-1}`, which therefore
+has a left inverse ({name}`LinearMap.exists_leftInverse_of_surjective_comp`). Hence $`K` is exact in
+degree $`j`, and $`Q_{j-1}` is a direct summand of $`K_{j-1}`. By descending induction from the top
+of $`K`, the complex $`K` is exact in degrees $`> l` and $`Q_l` is finitely generated projective
+({forward}`ChainComplex.exactAt_gt_and_finite_projective_opcycles_of_exactAt_linearYonedaObj`), so
+{name}`ChainComplex.exists_homotopyEquiv_of_exactAt_gt` cuts off the upper end.
 
-If the terms of `K` are finitely generated and stably free, for instance finitely generated free,
+If the terms of $`K` are finitely generated and stably free, for instance finitely generated free,
 then the same criteria give models with finitely generated stably free terms. The truncations keep
-the terms of `K` away from the cuts and put the cycles `Zₖ` and the opcycles `Qₗ` at the cuts, and
-these are stably free since they are built from the terms of `K` by split short exact sequences.
-The terms of the model cannot be made free in general.
+the terms of $`K` away from the cuts and put the cycles $`Z_k` and the opcycles $`Q_l` at the cuts,
+and these are stably free since they are built from the terms of $`K` by split short exact
+sequences. The terms of the model cannot be made free in general.
 
 ## Main results
 
-* `ChainComplex.exists_homotopyEquiv_finite_projective_iff_exactAt_lt`: a bounded complex of
-  finitely generated projective modules is exact in degrees `< k` if and only if it is homotopy
-  equivalent to such a complex which vanishes in degrees `< k`.
-* `ChainComplex.exactAt_gt_and_finite_projective_opcycles_of_exactAt_linearYonedaObj`: a complex
-  bounded above, with finitely generated projective terms in degrees `≥ l`, whose dual is exact in
-  degrees `> l` is exact in degrees `> l`, and its opcycles in degree `l` are finitely generated
-  projective.
-* `ChainComplex.exists_homotopyEquiv_finite_projective_iff`: it is homotopy equivalent to such a
-  complex concentrated in degrees `[k, l]` if and only if it is exact in degrees `< k` and its dual
-  is exact in degrees `> l`.
-* `ChainComplex.finite_isStablyFree_cycles_of_exactAt_lt` and
-  `ChainComplex.isStablyFree_opcycles_of_exactAt_linearYonedaObj`: the cycles `Zₖ` above an exact
-  lower end, and the opcycles of a complex whose dual is exact above `l`, are stably free when the
-  terms are finitely generated and stably free.
-* `ChainComplex.exists_homotopyEquiv_finite_isStablyFree_iff_exactAt_lt` and
-  `ChainComplex.exists_homotopyEquiv_finite_isStablyFree_iff`: the one-sided and the bounded width
-  criteria for complexes of finitely generated stably free modules, with stably free models.
+* {forward}`ChainComplex.exists_homotopyEquiv_finite_projective_iff_exactAt_lt`: a bounded complex
+  of finitely generated projective modules is exact in degrees $`< k` if and only if it is homotopy
+  equivalent to such a complex which vanishes in degrees $`< k`.
+* {forward}`ChainComplex.exactAt_gt_and_finite_projective_opcycles_of_exactAt_linearYonedaObj`: a
+  complex bounded above, with finitely generated projective terms in degrees $`\ge l`, whose dual is
+  exact in degrees $`> l` is exact in degrees $`> l`, and its opcycles in degree $`l` are finitely
+  generated projective.
+* {forward}`ChainComplex.exists_homotopyEquiv_finite_projective_iff`: it is homotopy equivalent to
+  such a complex concentrated in degrees $`[k, l]` if and only if it is exact in degrees $`< k` and
+  its dual is exact in degrees $`> l`.
+* {forward}`ChainComplex.finite_isStablyFree_cycles_of_exactAt_lt` and
+  {forward}`ChainComplex.isStablyFree_opcycles_of_exactAt_linearYonedaObj`: the cycles $`Z_k` above
+  an exact lower end, and the opcycles of a complex whose dual is exact above $`l`, are stably free
+  when the terms are finitely generated and stably free.
+* {forward}`ChainComplex.exists_homotopyEquiv_finite_isStablyFree_iff_exactAt_lt` and
+  {forward}`ChainComplex.exists_homotopyEquiv_finite_isStablyFree_iff`: the one-sided and the
+  bounded width criteria for complexes of finitely generated stably free modules, with stably free
+  models.
 
 ## References
 
 * B. Calmès, E. Dotto, Y. Harpaz, F. Hebestreit, M. Land, K. Moi, D. Nardin, T. Nikolaus and
-  W. Steimle, *Hermitian K-theory for stable ∞-categories III: Grothendieck–Witt groups of rings*,
+  W. Steimle, _Hermitian K-theory for stable ∞-categories III: Grothendieck–Witt groups of rings_,
   arXiv:2009.07225v4, Lemma 1.1.6 and Remarks 1.1.7–1.1.8.
 * @sqrt-of-2, [Tau Ceti PR #44576](https://github.com/TauCetiProject/TauCeti/pull/44576): the
   one-sided statement is adapted from it.
@@ -87,8 +92,9 @@ namespace ChainComplex
 
 variable {R : Type u} [Ring R]
 
-/-- If the opcycles `Qⱼ` of `K` are finitely generated projective and `Hom(K, R)` is exact in
-degree `j`, then the map `Qⱼ ⟶ Kⱼ₋₁` induced by the differential is a split monomorphism. -/
+/-- If the opcycles $`Q_j` of {lean}`K` are finitely generated projective and
+$`\operatorname{Hom}(K, R)` is exact in degree {lean}`j`, then the map
+$`Q_j \longrightarrow K_{j-1}` induced by the differential is a split monomorphism. -/
 private lemma isSplitMono_fromOpcycles (K : ChainComplex (ModuleCat.{u} R) ℤ) (j : ℤ)
     [Module.Finite R (K.opcycles j)] [Module.Projective R (K.opcycles j)]
     (hK : (K.linearYonedaObj ℤ (ModuleCat.of R R)).ExactAt j) :
@@ -106,9 +112,10 @@ private lemma isSplitMono_fromOpcycles (K : ChainComplex (ModuleCat.{u} R) ℤ) 
       exact ⟨ψ.hom, congrArg ModuleCat.Hom.hom hψ⟩
   exact ⟨⟨ModuleCat.ofHom g, ModuleCat.hom_ext hg⟩⟩
 
-/-- One step of the descending induction: if the opcycles `Qⱼ` of `K` and the term `Kⱼ₋₁` are
-finitely generated projective and `Hom(K, R)` is exact in degree `j`, then `K` is exact in degree
-`j` and `Qⱼ₋₁` is finitely generated projective. -/
+/-- One step of the descending induction: if the opcycles $`Q_j` of {lean}`K` and the term
+$`K_{j-1}` are finitely generated projective and $`\operatorname{Hom}(K, R)` is exact in degree
+{lean}`j`, then {lean}`K` is exact in degree {lean}`j` and $`Q_{j-1}` is finitely generated
+projective. -/
 private lemma exactAt_and_finite_projective_opcycles_sub_one
     (K : ChainComplex (ModuleCat.{u} R) ℤ) (j : ℤ) [Module.Finite R (K.opcycles j)]
     [Module.Projective R (K.opcycles j)] [Module.Finite R (K.X (j - 1))]
@@ -128,10 +135,11 @@ private lemma exactAt_and_finite_projective_opcycles_sub_one
   let r : Retract (K.opcycles (j - 1)) (K.X (j - 1)) := ⟨σ.s, _, σ.s_g⟩
   exact ⟨hj, r.moduleFinite, r.moduleProjective⟩
 
-/-- **The upper end from the dual.** Let `K` be a complex of modules which vanishes above `b` and
-whose terms in degrees `≥ l` are finitely generated projective. If the dual complex `Hom(K, R)` is
-exact in degrees `> l`, then `K` is exact in degrees `> l` and its opcycles `K.opcycles l`, the
-cokernel of the differential into degree `l`, are finitely generated projective. -/
+/-- *The upper end from the dual.* Let {lean}`K` be a complex of modules which vanishes above
+{lean}`b` and whose terms in degrees $`\ge l` are finitely generated projective. If the dual complex
+$`\operatorname{Hom}(K, R)` is exact in degrees $`> l`, then {lean}`K` is exact in degrees $`> l`
+and its opcycles {lean}`K.opcycles l`, the cokernel of the differential into degree {lean}`l`, are
+finitely generated projective. -/
 theorem exactAt_gt_and_finite_projective_opcycles_of_exactAt_linearYonedaObj
     (K : ChainComplex (ModuleCat.{u} R) ℤ) {b : ℤ} (hb : ∀ i, b < i → IsZero (K.X i)) (l : ℤ)
     (hP : ∀ i, l ≤ i → Module.Finite R (K.X i) ∧ Module.Projective R (K.X i))
@@ -161,10 +169,10 @@ theorem exactAt_gt_and_finite_projective_opcycles_of_exactAt_linearYonedaObj
     · exact hj'
     · exact hex i hi
 
-/-- **Finitely generated projective models vanishing below `k`.** A bounded complex `K` of finitely
-generated projective modules is exact in degrees `< k` if and only if it is homotopy equivalent to
-a complex of finitely generated projective modules which vanishes in degrees `< k` and above the
-upper bound `b` of `K`. -/
+/-- *Finitely generated projective models vanishing below {lean}`k`.* A bounded complex {lean}`K` of
+finitely generated projective modules is exact in degrees $`< k` if and only if it is homotopy
+equivalent to a complex of finitely generated projective modules which vanishes in degrees $`< k`
+and above the upper bound {lean}`b` of {lean}`K`. -/
 theorem exists_homotopyEquiv_finite_projective_iff_exactAt_lt
     (K : ChainComplex (ModuleCat.{v} R) ℤ) [∀ i, Module.Finite R (K.X i)]
     [∀ i, Module.Projective R (K.X i)] {a b : ℤ} (ha : ∀ i < a, IsZero (K.X i))
@@ -179,10 +187,11 @@ theorem exists_homotopyEquiv_finite_projective_iff_exactAt_lt
   exact ⟨L, fun i hi ↦ hi.elim (hL i) fun hi ↦ (hb i hi).of_mono (hLK i).some.i,
     fun i ↦ ⟨(hLK i).some.moduleFinite, (hLK i).some.moduleProjective⟩, ⟨e⟩⟩
 
-/-- **Finitely generated projective models of bounded width.** A bounded complex `K` of finitely
-generated projective modules is homotopy equivalent to a complex `0 ⟶ Lₗ ⟶ ⋯ ⟶ Lₖ ⟶ 0` of finitely
-generated projective modules if and only if `K` is exact in degrees `< k` and the dual complex
-`Hom(K, R)` is exact in degrees `> l`. -/
+/-- *Finitely generated projective models of bounded width.* A bounded complex {lean}`K` of finitely
+generated projective modules is homotopy equivalent to a complex
+$`0 \longrightarrow L_l \longrightarrow \cdots \longrightarrow L_k \longrightarrow 0` of finitely
+generated projective modules if and only if {lean}`K` is exact in degrees $`< k` and the dual
+complex $`\operatorname{Hom}(K, R)` is exact in degrees $`> l`. -/
 theorem exists_homotopyEquiv_finite_projective_iff (K : ChainComplex (ModuleCat.{u} R) ℤ)
     [∀ i, Module.Finite R (K.X i)] [∀ i, Module.Projective R (K.X i)] {a b : ℤ}
     (ha : ∀ i < a, IsZero (K.X i)) (hb : ∀ i, b < i → IsZero (K.X i)) (k l : ℤ) :
@@ -217,15 +226,17 @@ theorem exists_homotopyEquiv_finite_projective_iff (K : ChainComplex (ModuleCat.
 
 /-! ### Stably free models
 
-If the terms of `K` are finitely generated and stably free, for instance finitely generated free,
+If the terms of $`K` are finitely generated and stably free, for instance finitely generated free,
 then the models above can be chosen with finitely generated stably free terms. Cutting off an exact
-end keeps the terms away from the cut, and puts in degree `k` the cycles `Zₖ` of `K`, respectively
-in degree `l` the opcycles `Qₗ`. Along the split short exact sequences `0 ⟶ Zⱼ₊₁ ⟶ Kⱼ₊₁ ⟶ Zⱼ ⟶ 0`
-and `0 ⟶ Qⱼ ⟶ Kⱼ₋₁ ⟶ Qⱼ₋₁ ⟶ 0` these stay stably free (`Module.IsStablyFree.of_exact_left` and
-`Module.IsStablyFree.of_exact_right`). In general they cannot be made free: if `P × Rⁿ ≃ Rᵐ` with
-`P` not free, the projection `Rᵐ ⟶ Rⁿ` placed in degrees `1` and `0` is a complex of finitely
-generated free modules which is exact in degree `0`, and every model concentrated in degree `1` has
-its homology `P` there.
+end keeps the terms away from the cut, and puts in degree $`k` the cycles $`Z_k` of $`K`,
+respectively in degree $`l` the opcycles $`Q_l`. Along the split short exact sequences
+$`0 \longrightarrow Z_{j+1} \longrightarrow K_{j+1} \longrightarrow Z_j \longrightarrow 0` and
+$`0 \longrightarrow Q_j \longrightarrow K_{j-1} \longrightarrow Q_{j-1} \longrightarrow 0` these
+stay stably free ({name}`Module.IsStablyFree.of_exact_left` and
+{name}`Module.IsStablyFree.of_exact_right`). In general they cannot be made free: if
+$`P \times R^n \simeq R^m` with $`P` not free, the projection $`R^m \longrightarrow R^n` placed in
+degrees $`1` and $`0` is a complex of finitely generated free modules which is exact in degree $`0`,
+and every model concentrated in degree $`1` has its homology $`P` there.
 -/
 
 section StablyFree
@@ -246,9 +257,9 @@ private lemma finite_isStablyFree_of_isZero {M : ModuleCat.{v} R} (h : IsZero M)
   have := ModuleCat.subsingleton_of_isZero h
   ⟨inferInstance, inferInstance⟩
 
-/-- **Stably free cycles above an exact lower end.** If `K` vanishes below `a`, is exact in degrees
-`< k` and has finitely generated stably free terms in degrees `≤ k`, then its cycles in degree `k`
-are finitely generated and stably free. -/
+/-- *Stably free cycles above an exact lower end.* If {lean}`K` vanishes below {lean}`a`, is exact
+in degrees $`< k` and has finitely generated stably free terms in degrees $`\le k`, then its cycles
+in degree {lean}`k` are finitely generated and stably free. -/
 theorem finite_isStablyFree_cycles_of_exactAt_lt (K : ChainComplex (ModuleCat.{v} R) ℤ) {a : ℤ}
     (ha : ∀ i < a, IsZero (K.X i)) (k : ℤ) (hK : ∀ i < k, K.ExactAt i)
     (hP : ∀ i ≤ k, Module.Finite R (K.X i) ∧ IsStablyFree R (K.X i)) :
@@ -271,11 +282,12 @@ theorem finite_isStablyFree_cycles_of_exactAt_lt (K : ChainComplex (ModuleCat.{v
     exact ⟨r.moduleFinite, .of_exact_left hS.moduleCat_injective_f hS.moduleCat_surjective_g
       ((ShortComplex.ShortExact.moduleCat_exact_iff_function_exact _).1 hS.exact)⟩
 
-/-- **Stably free opcycles from the dual.** Let `K` be a complex of modules which vanishes above `b`
-and whose terms in degrees `≥ l` are finitely generated and stably free. If the dual complex
-`Hom(K, R)` is exact in degrees `> l`, then the opcycles `K.opcycles l`, the cokernel of the
-differential into degree `l`, are stably free. They are finitely generated by
-`ChainComplex.exactAt_gt_and_finite_projective_opcycles_of_exactAt_linearYonedaObj`. -/
+/-- *Stably free opcycles from the dual.* Let {lean}`K` be a complex of modules which vanishes above
+{lean}`b` and whose terms in degrees $`\ge l` are finitely generated and stably free. If the dual
+complex $`\operatorname{Hom}(K, R)` is exact in degrees $`> l`, then the opcycles
+{lean}`K.opcycles l`, the cokernel of the differential into degree {lean}`l`, are stably free. They
+are finitely generated by
+{name}`ChainComplex.exactAt_gt_and_finite_projective_opcycles_of_exactAt_linearYonedaObj`. -/
 theorem isStablyFree_opcycles_of_exactAt_linearYonedaObj
     (K : ChainComplex (ModuleCat.{u} R) ℤ) {b : ℤ} (hb : ∀ i, b < i → IsZero (K.X i)) (l : ℤ)
     (hP : ∀ i, l ≤ i → Module.Finite R (K.X i) ∧ IsStablyFree R (K.X i))
@@ -309,10 +321,10 @@ theorem isStablyFree_opcycles_of_exactAt_linearYonedaObj
     exact .of_exact_right hS.moduleCat_injective_f hS.moduleCat_surjective_g
       ((ShortComplex.ShortExact.moduleCat_exact_iff_function_exact _).1 hS.exact)
 
-/-- **Finitely generated stably free models vanishing below `k`.** A bounded complex `K` of finitely
-generated stably free modules is exact in degrees `< k` if and only if it is homotopy equivalent to
-a complex of finitely generated stably free modules which vanishes in degrees `< k` and above the
-upper bound `b` of `K`. -/
+/-- *Finitely generated stably free models vanishing below {lean}`k`.* A bounded complex {lean}`K`
+of finitely generated stably free modules is exact in degrees $`< k` if and only if it is homotopy
+equivalent to a complex of finitely generated stably free modules which vanishes in degrees $`< k`
+and above the upper bound {lean}`b` of {lean}`K`. -/
 theorem exists_homotopyEquiv_finite_isStablyFree_iff_exactAt_lt
     (K : ChainComplex (ModuleCat.{v} R) ℤ) [∀ i, Module.Finite R (K.X i)]
     [∀ i, IsStablyFree R (K.X i)] {a b : ℤ} (ha : ∀ i < a, IsZero (K.X i))
@@ -332,10 +344,12 @@ theorem exists_homotopyEquiv_finite_isStablyFree_iff_exactAt_lt
       (K.finite_isStablyFree_cycles_of_exactAt_lt ha i hk fun _ _ ↦ ⟨inferInstance, inferInstance⟩)
   · exact finite_isStablyFree_of_iso (hLK' i hi).some ⟨inferInstance, inferInstance⟩
 
-/-- **Finitely generated stably free models of bounded width.** A bounded complex `K` of finitely
-generated stably free modules, for instance of finitely generated free modules, is homotopy
-equivalent to a complex `0 ⟶ Lₗ ⟶ ⋯ ⟶ Lₖ ⟶ 0` of finitely generated stably free modules if and
-only if `K` is exact in degrees `< k` and the dual complex `Hom(K, R)` is exact in degrees `> l`. -/
+/-- *Finitely generated stably free models of bounded width.* A bounded complex {lean}`K` of
+finitely generated stably free modules, for instance of finitely generated free modules, is homotopy
+equivalent to a complex
+$`0 \longrightarrow L_l \longrightarrow \cdots \longrightarrow L_k \longrightarrow 0` of finitely
+generated stably free modules if and only if {lean}`K` is exact in degrees $`< k` and the dual
+complex $`\operatorname{Hom}(K, R)` is exact in degrees $`> l`. -/
 theorem exists_homotopyEquiv_finite_isStablyFree_iff (K : ChainComplex (ModuleCat.{u} R) ℤ)
     [∀ i, Module.Finite R (K.X i)] [∀ i, IsStablyFree R (K.X i)] {a b : ℤ}
     (ha : ∀ i < a, IsZero (K.X i)) (hb : ∀ i, b < i → IsZero (K.X i)) (k l : ℤ) :

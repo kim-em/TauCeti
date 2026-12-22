@@ -10,40 +10,48 @@ import TauCeti.Algebra.Coalgebra.Comodule.LinearlyReductive.PositiveIntegral
 import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Transport
 import TauCeti.Algebra.Coalgebra.Subcomodule.Finite
 import TauCeti.Algebra.HopfAlgebra.Integral.Sweedler
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact-type Hopf star algebras
 
-Combining Sweedler's invariant integral (`TauCeti.sweedlerIntegral`) with unitarization, complete
-reducibility of unitary comodules, cross-orthogonality, and weighted Schur orthogonality yields the
-Dijkhuizen–Koornwinder characterization (`TauCeti.compactType_iff`) of compact-type Hopf star
-algebras: a complex Hopf star algebra admits an algebraic Haar functional (`TauCeti.AlgebraicHaar`)
-if and only if it is spanned as a complex vector space by the matrix entries of its
-finite-dimensional unitary matrix corepresentations (`TauCeti.unitaryCoefficientSet`).
+Combining Sweedler's invariant integral ({name}`TauCeti.sweedlerIntegral`) with unitarization,
+complete reducibility of unitary comodules, cross-orthogonality, and weighted Schur orthogonality
+yields the Dijkhuizen–Koornwinder characterization ({forward}`TauCeti.compactType_iff`) of
+compact-type Hopf star algebras: a complex Hopf star algebra admits an algebraic Haar functional
+({name}`TauCeti.AlgebraicHaar`) if and only if it is spanned as a complex vector space by the matrix
+entries of its finite-dimensional unitary matrix corepresentations
+({name}`TauCeti.unitaryCoefficientSet`).
 
 ## Main declarations
 
-* `TauCeti.AlgebraicHaar.sSup_simpleCoefficientSubmodules_eq_top` and
-  `TauCeti.AlgebraicHaar.induction_simpleCoefficientSubmodules`: if `A` admits an `AlgebraicHaar`
-  functional, then its simple coefficient spaces span `A`.
-* `TauCeti.AlgebraicHaar.map_star_mul_eq_zero_of_mem_simpleCoefficientSubmodules`: Haar
+* {forward}`TauCeti.AlgebraicHaar.sSup_simpleCoefficientSubmodules_eq_top` and
+  {forward}`TauCeti.AlgebraicHaar.induction_simpleCoefficientSubmodules`: if $`A` admits an
+  {forward_lean (ns := TauCeti.AlgebraicHaar)}`AlgebraicHaar` functional, then its simple
+  coefficient spaces span $`A`.
+* {forward}`TauCeti.AlgebraicHaar.map_star_mul_eq_zero_of_mem_simpleCoefficientSubmodules`: Haar
   orthogonality of distinct simple coefficient spaces.
-* `TauCeti.AlgebraicHaar.span_unitaryCoefficientSet_eq_top`: if `A` admits an `AlgebraicHaar`
-  functional, then `unitaryCoefficientSet A` spans `A` over `ℂ`.
-* `TauCeti.AlgebraicHaar.linearMap_ext`: if `A` admits an `AlgebraicHaar` functional, then linear
-  maps out of `A` are determined by their values on unitary coefficient matrices of simple
-  comodules.
-* `TauCeti.nonempty_algebraicHaar_of_span_unitaryCoefficientSet_eq_top`: if
-  `unitaryCoefficientSet A` spans `A` over `ℂ`, then `A` admits an `AlgebraicHaar` functional.
-* `TauCeti.compactType_iff`: Dijkhuizen–Koornwinder equivalence between existence of an
-  `AlgebraicHaar` functional and spanning by unitary matrix coefficients.
+* {forward}`TauCeti.AlgebraicHaar.span_unitaryCoefficientSet_eq_top`: if $`A` admits an
+  {forward_lean (ns := TauCeti.AlgebraicHaar)}`AlgebraicHaar` functional, then
+  $`\operatorname{unitaryCoefficientSet}(A)` spans $`A` over $`\mathbb{C}`.
+* {forward}`TauCeti.AlgebraicHaar.linearMap_ext`: if $`A` admits an
+  {forward_lean (ns := TauCeti.AlgebraicHaar)}`AlgebraicHaar` functional, then linear maps out of
+  $`A` are determined by their values on unitary coefficient matrices of simple comodules.
+* {forward}`TauCeti.nonempty_algebraicHaar_of_span_unitaryCoefficientSet_eq_top`: if
+  $`\operatorname{unitaryCoefficientSet}(A)` spans $`A` over $`\mathbb{C}`, then $`A` admits an
+  {forward_lean (ns := TauCeti.AlgebraicHaar)}`AlgebraicHaar` functional.
+* {forward}`TauCeti.compactType_iff`: Dijkhuizen–Koornwinder equivalence between existence of an
+  {forward_lean (ns := TauCeti.AlgebraicHaar)}`AlgebraicHaar` functional and spanning by unitary
+  matrix coefficients.
 
 ## References
 
 * M. S. Dijkhuizen and T. H. Koornwinder, *CQG algebras: a direct algebraic approach to compact
   quantum groups*, Lett. Math. Phys. 32 (1994), 315–330.
-* T. Timmermann, *An Invitation to Quantum Groups and Duality*, EMS, 2008, Theorem 3.2.12.
-* S. Neshveyev and L. Tuset, *Compact Quantum Groups and Their Representation Categories*, SMF,
+* T. Timmermann, _An Invitation to Quantum Groups and Duality_, EMS, 2008, Theorem 3.2.12.
+* S. Neshveyev and L. Tuset, _Compact Quantum Groups and Their Representation Categories_, SMF,
   2013, Theorem 1.6.6.
 -/
 
@@ -115,7 +123,7 @@ theorem sSup_simpleCoefficientSubmodules_eq_top :
 include h in
 /-- Induction over the simple coefficient spaces of a Hopf star algebra with an algebraic Haar
 functional: a property preserved by addition and holding on every simple coefficient space holds
-on `A`. -/
+on {lean}`A`. -/
 @[elab_as_elim]
 theorem induction_simpleCoefficientSubmodules {motive : A → Prop} (x : A)
     (mem : ∀ P ∈ simpleCoefficientSubmodules ℂ A, ∀ x ∈ P, motive x) (zero : motive 0)
@@ -126,8 +134,9 @@ theorem induction_simpleCoefficientSubmodules {motive : A → Prop} (x : A)
   exact Submodule.iSup_induction (motive := motive) _ hx (fun P x hx ↦ mem P.val P.property x hx)
       zero add
 
-/-- **Haar orthogonality of simple coefficient spaces.** If `P` and `Q` are distinct coefficient
-spaces of simple comodules, then `h (star x * y) = 0` for `x ∈ P` and `y ∈ Q`. -/
+/-- *Haar orthogonality of simple coefficient spaces.* If {lean}`P` and {lean}`Q` are distinct
+coefficient spaces of simple comodules, then {lean}`h (star x * y) = 0` for $`x \in P` and
+$`y \in Q`. -/
 theorem map_star_mul_eq_zero_of_mem_simpleCoefficientSubmodules {P Q : Submodule ℂ A}
     (hP : P ∈ simpleCoefficientSubmodules ℂ A) (hQ : Q ∈ simpleCoefficientSubmodules ℂ A)
     (hPQ : P ≠ Q) {x y : A} (hx : x ∈ P) (hy : y ∈ Q) : h (star x * y) = 0 := by
@@ -144,8 +153,8 @@ theorem map_star_mul_eq_zero_of_mem_simpleCoefficientSubmodules {P Q : Submodule
     (fun g ↦ by_contra fun hg ↦ hPQ (matrixCoefficientSubmodule_eq_of_ne_zero hg).symm) hx hy
 
 include h in
-/-- If a complex Hopf star algebra admits an `AlgebraicHaar` functional, then the matrix entries of
-its finite-dimensional unitary comodules span `A`. -/
+/-- If a complex Hopf star algebra admits an {name}`AlgebraicHaar` functional, then the matrix
+entries of its finite-dimensional unitary comodules span {lean}`A`. -/
 theorem span_unitaryCoefficientSet_eq_top :
     Submodule.span ℂ (unitaryCoefficientSet A) = ⊤ := by
   rw [eq_top_iff, ← h.sSup_simpleCoefficientSubmodules_eq_top]
@@ -159,9 +168,9 @@ theorem span_unitaryCoefficientSet_eq_top :
     Submodule.subset_span (b.coefficientMatrix_mem_unitaryCoefficientSet hb i j)
 
 include h in
-/-- If a complex Hopf star algebra `A` admits an `AlgebraicHaar` functional, then two linear maps
-out of `A` agree once they agree on the entries of every unitary coefficient matrix of a simple
-comodule. -/
+/-- If a complex Hopf star algebra {lean}`A` admits an {name}`AlgebraicHaar` functional, then two
+linear maps out of {lean}`A` agree once they agree on the entries of every unitary coefficient
+matrix of a simple comodule. -/
 theorem linearMap_ext {N : Type*} [AddCommGroup N] [Module ℂ N] {f g : A →ₗ[ℂ] N}
     (H : ∀ (M : Type u) [AddCommGroup M] [Module ℂ M] [Comodule ℂ A M]
       [IsSimpleOrder (Subcomodule ℂ A M)] (b : Basis (Fin (finrank ℂ M)) ℂ M),
@@ -287,7 +296,7 @@ private theorem map_star_mul_eq_zero_of_mem_simpleCoefficientSubmodules_ne
     (fun g ↦ by_contra fun hg ↦ hPQ (matrixCoefficientSubmodule_eq_of_ne_zero hg).symm) hx hy
 
 /-- If the matrix entries of finite-dimensional unitary comodules span a complex Hopf star algebra
-`A`, then `A` admits an `AlgebraicHaar` functional. -/
+{lean}`A`, then {lean}`A` admits an {name}`AlgebraicHaar` functional. -/
 theorem nonempty_algebraicHaar_of_span_unitaryCoefficientSet_eq_top
     (hspan : Submodule.span ℂ (unitaryCoefficientSet A) = ⊤) : Nonempty (AlgebraicHaar A) := by
   classical
@@ -318,9 +327,9 @@ theorem nonempty_algebraicHaar_of_span_unitaryCoefficientSet_eq_top
   exact map_star_mul_self_nonneg_of_mem_simpleCoefficientSubmodules hSU_span hr h1 P.property
       (d P).property
 
-/-- **Dijkhuizen–Koornwinder compact-type equivalence.** A complex Hopf star algebra admits an
+/-- *Dijkhuizen–Koornwinder compact-type equivalence.* A complex Hopf star algebra admits an
 algebraic Haar functional if and only if the matrix entries of its finite-dimensional unitary
-comodules span the algebra over `ℂ`. -/
+comodules span the algebra over $`\mathbb{C}`. -/
 theorem compactType_iff :
     Nonempty (AlgebraicHaar A) ↔ Submodule.span ℂ (unitaryCoefficientSet A) = ⊤ :=
   ⟨fun ⟨h⟩ ↦ h.span_unitaryCoefficientSet_eq_top,

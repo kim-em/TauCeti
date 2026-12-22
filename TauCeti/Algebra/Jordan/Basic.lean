@@ -8,32 +8,39 @@ module
 public import Mathlib.Algebra.Jordan.Basic
 public import Mathlib.Algebra.Regular.SMul
 public import TauCeti.Algebra.Regular.SMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linearized Jordan identity
 
 The four-variable Jordan identity follows from Mathlib's operator linearization
-`two_nsmul_lie_lmul_lmul_add_add_eq_zero` after cancelling `2`. It requires only absence of
-`2`-torsion, and supplies the common algebraic identity used for Peirce products and inner
+{name}`two_nsmul_lie_lmul_lmul_add_add_eq_zero` after cancelling $`2`. It requires only absence of
+$`2`-torsion, and supplies the common algebraic identity used for Peirce products and inner
 derivations.
 
 The commutation and annihilation laws at an idempotent,
-`mul_left_comm_of_mul_eq_self_or_zero`, `mul_eq_zero_of_mul_eq_self_of_mul_eq_zero` and
-`mul_left_comm_of_mul_eq_self_of_mul_eq_zero`, are adapted from Bryan Ehrlich's
-euclidean-jordan (https://github.com/ehrlich-b/euclidean-jordan),
-`EuclideanJordan/PeirceMul.lean` at a83407e4.
+{forward (full := TauCeti.Jordan.mul_left_comm_of_mul_eq_self_or_zero)}`mul_left_comm_of_mul_eq_self_or_zero`,
+{forward (full := TauCeti.Jordan.mul_eq_zero_of_mul_eq_self_of_mul_eq_zero)}`mul_eq_zero_of_mul_eq_self_of_mul_eq_zero`
+and
+{forward (full := TauCeti.Jordan.mul_left_comm_of_mul_eq_self_of_mul_eq_zero)}`mul_left_comm_of_mul_eq_self_of_mul_eq_zero`,
+are adapted from Bryan Ehrlich's euclidean-jordan (https://github.com/ehrlich-b/euclidean-jordan),
+[EuclideanJordan/PeirceMul.lean][PeirceMul] at a83407e4.
 
 ## References
 
-* Faraut and Korányi, *Analysis on Symmetric Cones*, Proposition IV.1.1.
-* McCrimmon, *A Taste of Jordan Algebras*, §II.8.
+* Faraut and Korányi, _Analysis on Symmetric Cones_, Proposition IV.1.1.
+* McCrimmon, _A Taste of Jordan Algebras_, §II.8.
+
+[PeirceMul]: https://github.com/ehrlich-b/euclidean-jordan/blob/a83407e4dbf73c77c31a2291c02f20b37a5ebbaf/EuclideanJordan/PeirceMul.lean
 -/
 
 public section
 
 namespace TauCeti.Jordan
 
-/-- The evaluated four-variable linearized Jordan identity, with no `2`-torsion. -/
+/-- The evaluated four-variable linearized Jordan identity, with no $`2`-torsion. -/
 theorem mul_mul_mul_sub_add_add_eq_zero {J : Type*} [NonUnitalNonAssocCommRing J]
     [IsCommJordan J] (h2 : IsSMulRegular J (2 : ℕ)) (a b c d : J) :
     a * (b * c * d) - b * c * (a * d) + (b * (c * a * d) - c * a * (b * d)) +
@@ -44,7 +51,7 @@ theorem mul_mul_mul_sub_add_add_eq_zero {J : Type*} [NonUnitalNonAssocCommRing J
   -- Evaluation of AddMonoid.End respects its pointwise operations and composition by definition.
   exact h.trans (smul_zero _).symm
 
-/-- Left multiplication by an element in the `1`- or `0`-space commutes with an idempotent. -/
+/-- Left multiplication by an element in the $`1`- or $`0`-space commutes with an idempotent. -/
 theorem mul_left_comm_of_mul_eq_self_or_zero {J : Type*} [NonUnitalNonAssocCommRing J]
     [IsCommJordan J] (h2 : IsSMulRegular J (2 : ℕ)) {c x : J} (hc : c * c = c)
     (hx : c * x = x ∨ c * x = 0) (w : J) : c * (x * w) = x * (c * w) := by
@@ -56,7 +63,7 @@ theorem mul_left_comm_of_mul_eq_self_or_zero {J : Type*} [NonUnitalNonAssocCommR
   · simpa only [hc, mul_comm x c, hx, zero_mul, mul_zero, sub_self, zero_add,
       sub_eq_zero, eq_comm] using h
 
-/-- The `1`- and `0`-eigenspaces of multiplication by an idempotent annihilate one another. -/
+/-- The $`1`- and $`0`-eigenspaces of multiplication by an idempotent annihilate one another. -/
 theorem mul_eq_zero_of_mul_eq_self_of_mul_eq_zero {J : Type*} [NonUnitalNonAssocCommRing J]
     [IsCommJordan J] (h2 : IsSMulRegular J (2 : ℕ)) {c x y : J} (hc : c * c = c)
     (hx : c * x = x) (hy : c * y = 0) : x * y = 0 := by
@@ -66,7 +73,7 @@ theorem mul_eq_zero_of_mul_eq_self_of_mul_eq_zero {J : Type*} [NonUnitalNonAssoc
     rw [mul_comm x y, mul_left_comm_of_mul_eq_self_or_zero h2 hc (Or.inr hy), hx, mul_comm y x]
   exact h₁.symm.trans h₀
 
-/-- The multiplication operators of `1`- and `0`-eigenvectors at an idempotent commute. -/
+/-- The multiplication operators of $`1`- and $`0`-eigenvectors at an idempotent commute. -/
 theorem mul_left_comm_of_mul_eq_self_of_mul_eq_zero {J : Type*} [NonUnitalNonAssocCommRing J]
     [IsCommJordan J] (h2 : IsSMulRegular J (2 : ℕ)) {c x y : J} (hc : c * c = c)
     (hx : c * x = x) (hy : c * y = 0) (w : J) : x * (y * w) = y * (x * w) := by

@@ -12,6 +12,9 @@ public import TauCeti.Algebra.Homology.ModuleCat.Shift.Basic
 import TauCeti.Algebra.Homology.ModuleCat.Finrank
 import TauCeti.LinearAlgebra.Alternating.Append
 import TauCeti.LinearAlgebra.Determinant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torsion of shifted complexes and of mapping cones
@@ -20,82 +23,91 @@ The torsion of based chain complexes over a field is not invariant under quasi-i
 even under chain homotopy equivalences, of based complexes: it changes by the torsion of the
 mapping cone. This file proves this transformation law.
 
-Let `C` be a based chain complex and let `D` be `C` shifted up by one degree with negated
-differentials: isomorphisms `e i : D.X (i + 1) ≃ C.X i` turn the differential of `D` into the
-negative of that of `C`, and carry the basis of `D.X (i + 1)` to that of `C.X i`. Then `D` is
-acyclic exactly when `C` is (`HomologicalComplex.acyclic_iff_of_shift`, from
-`TauCeti.Algebra.Homology.ModuleCat.Shift.Basic`), and `τ(D) = ε · τ(C)⁻¹` with
-`ε = ∏ⱼ (-1) ^ (dim Bⱼ)`, where `Bⱼ ⊆ Cⱼ` is the space of boundaries
-(`HomologicalComplex.reidemeisterTorsion_eq_mul_inv_of_shift`). Indeed the brackets of `D` are
-those of `C` in the previous degree, up to the sign coming from the negated lifts, and they enter
-the torsion with the opposite exponents.
+Let $`C` be a based chain complex and let $`D` be $`C` shifted up by one degree with negated
+differentials: isomorphisms $`e(i) : D_{i+1} \simeq C_i` turn the differential of $`D` into the
+negative of that of $`C`, and carry the basis of $`D_{i+1}` to that of $`C_i`. Then $`D` is
+acyclic exactly when $`C` is ({name}`HomologicalComplex.acyclic_iff_of_shift`, from
+{module}`TauCeti.Algebra.Homology.ModuleCat.Shift.Basic`), and
+$`\tau(D) = \varepsilon \cdot \tau(C)^{-1}` with $`\varepsilon = \prod_j (-1)^{\dim B_j}`, where
+$`B_j \subseteq C_j` is the space of boundaries
+({forward}`HomologicalComplex.reidemeisterTorsion_eq_mul_inv_of_shift`). Indeed the brackets of $`D`
+are those of $`C` in the previous degree, up to the sign coming from the negated lifts, and they
+enter the torsion with the opposite exponents.
 
-The mapping cone `homotopyCofiber φ` of a chain map `φ : K ⟶ L` has the term
-`K.X (i - 1) ⊞ L.X i` in degree `i`. Bases of `K` and `L` give it the basis
-`HomologicalComplex.homotopyCofiber.basis`, from
-`TauCeti.Algebra.Homology.ModuleCat.HomotopyCofiber`: the basis of `L.X i` followed by that of
-`K.X (i - 1)`. The cone sits in the degreewise split short exact sequence
-`L ⟶ cone φ ⟶ cone (K ⟶ 0)`, whose last term is `K` shifted up by one degree with negated
-differentials, and whose bases are compatible. The multiplicativity of the torsion and the shift
-formula give, for `K` acyclic, `τ(cone φ) = ε · τ(L) · τ(K)⁻¹` with the sign
-`ε = ∏ⱼ (-1) ^ (dim B(K)ⱼ · (dim B(L)ⱼ + 1))`
-(`HomologicalComplex.reidemeisterTorsion_homotopyCofiber`). For a quasi-isomorphism `φ` with `K`
-bounded, this reads `τ(L) = ε · τ(cone φ) · τ(K)`
-(`HomologicalComplex.reidemeisterTorsion_eq_mul_of_quasiIso`); the cone of a quasi-isomorphism is
-acyclic, so this compares the torsions of `K` and `L` through the torsion of the cone, which is
-in general not `±1`.
+The mapping cone $`\operatorname{homotopyCofiber}(\varphi)` of a chain map
+$`\varphi : K \longrightarrow L` has the term $`K_{i-1} \oplus L_i` in degree $`i`. Bases of $`K`
+and $`L` give it the basis {name}`HomologicalComplex.homotopyCofiber.basis`, from
+{module}`TauCeti.Algebra.Homology.ModuleCat.HomotopyCofiber`: the basis of $`L_i` followed by that
+of $`K_{i-1}`. The cone sits in the degreewise split short exact sequence
+$`L \longrightarrow \operatorname{cone}(\varphi) \longrightarrow \operatorname{cone}(K \longrightarrow 0)`,
+whose last term is $`K` shifted up by one degree with negated differentials, and whose bases are
+compatible. The multiplicativity of the torsion and the shift formula give, for $`K` acyclic,
+$`\tau(\operatorname{cone}(\varphi)) = \varepsilon \cdot \tau(L) \cdot \tau(K)^{-1}` with the sign
+$`\varepsilon = \prod_j (-1)^{\dim B(K)_j \cdot (\dim B(L)_j + 1)}`
+({forward}`HomologicalComplex.reidemeisterTorsion_homotopyCofiber`). For a quasi-isomorphism
+$`\varphi` with $`K` bounded, this reads
+$`\tau(L) = \varepsilon \cdot \tau(\operatorname{cone}(\varphi)) \cdot \tau(K)`
+({forward}`HomologicalComplex.reidemeisterTorsion_eq_mul_of_quasiIso`); the cone of a
+quasi-isomorphism is acyclic, so this compares the torsions of $`K` and $`L` through the torsion of
+the cone, which is in general not $`\pm1`.
 
-A complex `C` that is not acyclic has torsion `0`, but a choice of bases `h i` of its homology
-groups gives the torsion `τ(C, c, h)` (`HomologicalComplex.reidemeisterTorsionWithHomology`),
-nonzero for a bounded complex. This is the torsion of an acyclic mapping cone. Let `G` be a
-complex with zero differential and bases `g i` of `G.X i`, and let `ζ : G ⟶ C` be a chain map
-carrying each `g i k` to a cycle representing `h i k`; for instance `G` may be the complex of
-homology groups of `C`, with `g = h`. Every cycle of `C` is then a boundary plus a value of `ζ`,
-and a value of `ζ` is a boundary only if it is zero, so the mapping cone of `ζ` is acyclic. This
-holds over any ring and needs no bases: the mapping cone of a chain map from a complex with zero
+A complex $`C` that is not acyclic has torsion $`0`, but a choice of bases $`h(i)` of its homology
+groups gives the torsion $`\tau(C, c, h)`
+({name}`HomologicalComplex.reidemeisterTorsionWithHomology`), nonzero for a bounded complex. This is
+the torsion of an acyclic mapping cone. Let $`G` be a complex with zero differential and bases
+$`g(i)` of $`G_i`, and let $`\zeta : G \longrightarrow C` be a chain map carrying each $`g(i, k)` to
+a cycle representing $`h(i, k)`; for instance $`G` may be the complex of homology groups of $`C`,
+with $`g = h`. Every cycle of $`C` is then a boundary plus a value of $`\zeta`, and a value of
+$`\zeta` is a boundary only if it is zero, so the mapping cone of $`\zeta` is acyclic. This holds
+over any ring and needs no bases: the mapping cone of a chain map from a complex with zero
 differential is acyclic as soon as the chain map induces bijections from the terms of that complex
-onto the homology groups of its target (`HomologicalComplex.acyclic_homotopyCofiber_of_bijective`,
-from `TauCeti.Algebra.Homology.ModuleCat.HomotopyCofiber`); here the bijections hold because `ζ`
-carries the bases `g i` to cycles representing the bases `h i`
-(`HomologicalComplex.moduleCatHomologyClass_bijective_of_basis`). The boundaries of the cone of
-`ζ` in degree `j` are the cycles `Zⱼ` of `C`, based by a basis of the boundaries `Bⱼ` followed by
-the representatives `ζ (g j)`, and these lift to the lifts of the basis of `Bⱼ` followed by the
-basis `g j`. So the brackets of the cone are exactly the brackets `[bⱼ₊₁ zⱼ₊₁ sⱼ / cⱼ₊₁]` of `C`
-with its homology bases, and `τ(cone ζ) = τ(C, c, h)`, with no sign
-(`HomologicalComplex.reidemeisterTorsion_homotopyCofiber_eq_reidemeisterTorsionWithHomology`).
-The torsion of a complex with based homology is thereby the torsion of a based acyclic complex,
-to which the formulas for acyclic complexes apply.
+onto the homology groups of its target
+({name}`HomologicalComplex.acyclic_homotopyCofiber_of_bijective`, from
+{module}`TauCeti.Algebra.Homology.ModuleCat.HomotopyCofiber`); here the bijections hold because
+$`\zeta` carries the bases $`g(i)` to cycles representing the bases $`h(i)`
+({name}`HomologicalComplex.moduleCatHomologyClass_bijective_of_basis`). The boundaries of the cone
+of $`\zeta` in degree $`j` are the cycles $`Z_j` of $`C`, based by a basis of the boundaries $`B_j`
+followed by the representatives $`\zeta(g(j))`, and these lift to the lifts of the basis of $`B_j`
+followed by the basis $`g(j)`. So the brackets of the cone are exactly the brackets
+$`[b_{j+1} z_{j+1} s_j / c_{j+1}]` of $`C` with its homology bases, and
+$`\tau(\operatorname{cone}(\zeta)) = \tau(C, c, h)`, with no sign
+({forward}`HomologicalComplex.reidemeisterTorsion_homotopyCofiber_eq_reidemeisterTorsionWithHomology`).
+The torsion of a complex with based homology is thereby the torsion of a based acyclic complex, to
+which the formulas for acyclic complexes apply.
 
-If `ψ : K ⟶ L` is bijective in every degree, its mapping cone is acyclic
-(`HomologicalComplex.homotopyCofiber.acyclic_of_quasiIso`) whether or not `K` and `L` are, and its
-torsion is computed directly from its brackets. Writing a basis of `L.X j` as `cL j`, the
-boundaries of the cone in degree `j` have the basis `d (inlX (ψ⁻¹ (cL j)))`, with the lifts
-`inlX (ψ⁻¹ (cL j))`. In degree `j + 1` the boundary basis is `inrX (cL (j + 1))` plus vectors of
-`inlX (K.X j)`, which the lifts span, so the bracket is block triangular, with the determinant
-`det (ψⱼ)⁻¹` of `ψ⁻¹ (cL j)` in the basis `cK j` on its diagonal
-(`AlternatingMap.map_append_add_of_mem_span`). Hence
-`τ(cone ψ) = ∏ⱼ det (ψⱼ) ^ (-(-1) ^ j)`, with no sign
-(`HomologicalComplex.reidemeisterTorsion_homotopyCofiber_of_forall_bijective`). For instance the
-cone of `1 - t φ`, for a chain endomorphism `φ`, is the algebraic mapping torus of `φ` (see
-`TauCeti.Algebra.Homology.ReidemeisterTorsion.MappingTorus`).
+If $`\psi : K \longrightarrow L` is bijective in every degree, its mapping cone is acyclic
+({name}`HomologicalComplex.homotopyCofiber.acyclic_of_quasiIso`) whether or not $`K` and $`L` are,
+and its torsion is computed directly from its brackets. Writing a basis of $`L_j` as
+$`\operatorname{cL}(j)`, the boundaries of the cone in degree $`j` have the basis
+$`d(\operatorname{inlX}(\psi^{-1}(\operatorname{cL}(j))))`, with the lifts
+$`\operatorname{inlX}(\psi^{-1}(\operatorname{cL}(j)))`. In degree $`j + 1` the boundary basis is
+$`\operatorname{inrX}(\operatorname{cL}(j + 1))` plus vectors of $`\operatorname{inlX}(K_j)`, which
+the lifts span, so the bracket is block triangular, with the determinant $`\det (\psi_j)^{-1}` of
+$`\psi^{-1}(\operatorname{cL}(j))` in the basis $`\operatorname{cK}(j)` on its diagonal
+({name}`AlternatingMap.map_append_add_of_mem_span`). Hence
+$`\tau(\operatorname{cone}(\psi)) = \prod_j \det(\psi_j)^{-(-1)^j}`, with no sign
+({forward}`HomologicalComplex.reidemeisterTorsion_homotopyCofiber_of_forall_bijective`). For
+instance the cone of $`1 - t \varphi`, for a chain endomorphism $`\varphi`, is the algebraic mapping
+torus of $`\varphi` (see
+{module -checked}`TauCeti.Algebra.Homology.ReidemeisterTorsion.MappingTorus`).
 
 ## Main declarations
 
-* `HomologicalComplex.reidemeisterTorsion_eq_mul_inv_of_shift`: the torsion of a shifted complex
-  is, up to sign, the inverse of the torsion of the original complex.
-* `HomologicalComplex.reidemeisterTorsion_homotopyCofiber`: the torsion of a mapping cone.
-* `HomologicalComplex.reidemeisterTorsion_eq_mul_of_quasiIso`: the change of the torsion under a
-  quasi-isomorphism of based complexes.
-* `HomologicalComplex.reidemeisterTorsion_homotopyCofiber_eq_reidemeisterTorsionWithHomology`: the
-  torsion of the acyclic mapping cone of a chain map carrying bases to cycles representing homology
-  bases is the torsion of the complex with these homology bases.
-* `HomologicalComplex.reidemeisterTorsion_homotopyCofiber_of_forall_bijective`: the torsion of
-  the mapping cone of a chain map bijective in every degree.
+* {forward}`HomologicalComplex.reidemeisterTorsion_eq_mul_inv_of_shift`: the torsion of a shifted
+  complex is, up to sign, the inverse of the torsion of the original complex.
+* {forward}`HomologicalComplex.reidemeisterTorsion_homotopyCofiber`: the torsion of a mapping cone.
+* {forward}`HomologicalComplex.reidemeisterTorsion_eq_mul_of_quasiIso`: the change of the torsion
+  under a quasi-isomorphism of based complexes.
+* {forward}`HomologicalComplex.reidemeisterTorsion_homotopyCofiber_eq_reidemeisterTorsionWithHomology`:
+  the torsion of the acyclic mapping cone of a chain map carrying bases to cycles representing
+  homology bases is the torsion of the complex with these homology bases.
+* {forward}`HomologicalComplex.reidemeisterTorsion_homotopyCofiber_of_forall_bijective`: the torsion
+  of the mapping cone of a chain map bijective in every degree.
 
 ## References
 
-* J. Milnor, *Whitehead torsion*, Bull. Amer. Math. Soc. 72 (1966), §3.
-* V. Turaev, *Introduction to combinatorial torsions*, Birkhäuser 2001, §1 and §3.
+* J. Milnor, _Whitehead torsion_, Bull. Amer. Math. Soc. 72 (1966), §3.
+* V. Turaev, _Introduction to combinatorial torsions_, Birkhäuser 2001, §1 and §3.
 -/
 
 public section
@@ -118,9 +130,10 @@ variable {n m : ℤ → ℕ} (c : ∀ i, Basis (Fin (n i)) F (C.X i))
   (hd : ∀ i k, e i (d (i + 1) k) = c i (Fin.cast (hm i) k))
 
 include he hd in
-/-- The bracket of `C` in degree `j + 1`, computed with the images under `e` of boundary bases of
-`D` and with the negated images of lifts in `D`, is `(-1) ^ q` times the bracket of `D` in degree
-`j + 2`, where `q` is the dimension of the boundaries of `D` in degree `j + 1`. -/
+/-- The bracket of {lean}`C` in degree $`j + 1`, computed with the images under {lean}`e` of
+boundary bases of {lean}`D` and with the negated images of lifts in {lean}`D`, is $`(-1)^q` times
+the bracket of {lean}`D` in degree $`j + 2`, where {lean}`q` is the dimension of the boundaries of
+{lean}`D` in degree $`j + 1`. -/
 private theorem torsionBracket_of_shift {j : ℤ} (h : D.ExactAt (j + 1 + 1))
     (h' : C.ExactAt (j + 1)) {p q : ℕ}
     (b₁ : Basis (Fin p) F (LinearMap.range (D.d (j + 1 + 1 + 1) (j + 1 + 1)).hom))
@@ -135,12 +148,13 @@ private theorem torsionBracket_of_shift {j : ℤ} (h : D.ExactAt (j + 1 + 1))
     (fun k ↦ by simp [hd]) (fun k ↦ by simp) (-1) fun k ↦ by simp
 
 include he hd in
-/-- **The torsion of a shifted complex.** Let `D` be the complex `C` shifted up by one degree with
-negated differentials: there are isomorphisms `e i : D.X (i + 1) ≃ C.X i` under which the
-differential of `D` becomes the negative of that of `C`, and `e i` sends the basis `d (i + 1)` of
-`D.X (i + 1)` to the basis `c i` of `C.X i`. Then `τ(D) = ε · τ(C)⁻¹`, where
-`ε = ∏ⱼ (-1) ^ (dim Bⱼ)` and `Bⱼ ⊆ Cⱼ` is the space of boundaries of `C` in degree `j`. This holds
-for every complex, both sides being `0` when `C` is not acyclic or is unbounded. -/
+/-- *The torsion of a shifted complex.* Let {lean}`D` be the complex {lean}`C` shifted up by one
+degree with negated differentials: there are isomorphisms $`e(i) : D_{i+1} \simeq C_i` under which
+the differential of {lean}`D` becomes the negative of that of {lean}`C`, and $`e(i)` sends the basis
+$`d(i + 1)` of $`D_{i+1}` to the basis $`c(i)` of $`C_i`. Then
+$`\tau(D) = \varepsilon \cdot \tau(C)^{-1}`, where $`\varepsilon = \prod_j (-1)^{\dim B_j}` and
+$`B_j \subseteq C_j` is the space of boundaries of {lean}`C` in degree $`j`. This holds for every
+complex, both sides being $`0` when {lean}`C` is not acyclic or is unbounded. -/
 theorem reidemeisterTorsion_eq_mul_inv_of_shift :
     D.reidemeisterTorsion d =
       (∏ᶠ j : ℤ, (-1 : F) ^ finrank F (LinearMap.range (C.d (j + 1) j).hom)) *
@@ -209,13 +223,14 @@ section MappingCone
 open Limits ZeroObject
 
 open homotopyCofiber in
-/-- **The torsion of a mapping cone.** Let `φ : K ⟶ L` be a chain map of based complexes with `K`
-acyclic, and give its mapping cone `homotopyCofiber φ`, whose term in degree `i` is
-`K.X (i - 1) ⊞ L.X i`, the basis `homotopyCofiber.basis` made of the basis of `L.X i` followed by
-that of `K.X (i - 1)`. Then `τ(cone φ) = ε · τ(L) · τ(K)⁻¹`, with the sign
-`ε = ∏ⱼ (-1) ^ (dim B(K)ⱼ · (dim B(L)ⱼ + 1))` given by the dimensions of the boundaries
-`B(K)ⱼ ⊆ Kⱼ` and `B(L)ⱼ ⊆ Lⱼ`. When `L` is not acyclic, neither is the cone, and both sides
-are `0`. -/
+/-- *The torsion of a mapping cone.* Let $`\varphi : K \longrightarrow L` be a chain map of based
+complexes with {lean}`K` acyclic, and give its mapping cone {lean}`homotopyCofiber φ`, whose term in
+degree $`i` is $`K_{i-1} \oplus L_i`, the basis {name}`homotopyCofiber.basis` made of the basis of
+$`L_i` followed by that of $`K_{i-1}`. Then
+$`\tau(\operatorname{cone}(\varphi)) = \varepsilon \cdot \tau(L) \cdot \tau(K)^{-1}`, with the sign
+$`\varepsilon = \prod_j (-1)^{\dim B(K)_j \cdot (\dim B(L)_j + 1)}` given by the dimensions of the
+boundaries $`B(K)_j \subseteq K_j` and $`B(L)_j \subseteq L_j`. When {lean}`L` is not acyclic,
+neither is the cone, and both sides are $`0`. -/
 theorem reidemeisterTorsion_homotopyCofiber {K L : ChainComplex (ModuleCat F) ℤ} (φ : K ⟶ L)
     {nK nL : ℤ → ℕ} (cK : ∀ i, Basis (Fin (nK i)) F (K.X i))
     (cL : ∀ i, Basis (Fin (nL i)) F (L.X i)) (hK : K.Acyclic) :
@@ -267,13 +282,15 @@ theorem reidemeisterTorsion_homotopyCofiber {K L : ChainComplex (ModuleCat F) �
   ring
 
 open homotopyCofiber in
-/-- **The torsion under a quasi-isomorphism.** The torsion of based complexes is not invariant
-under quasi-isomorphisms, nor even under chain homotopy equivalences; it changes by the torsion of
-the mapping cone. If `φ : K ⟶ L` is a quasi-isomorphism of based complexes with `K` bounded, then
-`τ(L) = ε · τ(cone φ) · τ(K)`, where the mapping cone has the basis `homotopyCofiber.basis` and
-`ε = ∏ⱼ (-1) ^ (dim B(K)ⱼ · (dim B(L)ⱼ + 1))` is the sign of
-`HomologicalComplex.reidemeisterTorsion_homotopyCofiber`. When `K` is not acyclic, neither is `L`,
-and both sides are `0`. -/
+/-- *The torsion under a quasi-isomorphism.* The torsion of based complexes is not invariant under
+quasi-isomorphisms, nor even under chain homotopy equivalences; it changes by the torsion of the
+mapping cone. If $`\varphi : K \longrightarrow L` is a quasi-isomorphism of based complexes with
+{lean}`K` bounded, then
+$`\tau(L) = \varepsilon \cdot \tau(\operatorname{cone}(\varphi)) \cdot \tau(K)`, where the mapping
+cone has the basis {name}`homotopyCofiber.basis` and
+$`\varepsilon = \prod_j (-1)^{\dim B(K)_j \cdot (\dim B(L)_j + 1)}` is the sign of
+{name}`HomologicalComplex.reidemeisterTorsion_homotopyCofiber`. When {lean}`K` is not acyclic,
+neither is {lean}`L`, and both sides are $`0`. -/
 theorem reidemeisterTorsion_eq_mul_of_quasiIso {K L : ChainComplex (ModuleCat F) ℤ} (φ : K ⟶ L)
     [QuasiIso φ] {nK nL : ℤ → ℕ} (cK : ∀ i, Basis (Fin (nK i)) F (K.X i))
     (cL : ∀ i, Basis (Fin (nL i)) F (L.X i)) (hn : {i | nK i ≠ 0}.Finite) :
@@ -310,8 +327,9 @@ variable {C G : ChainComplex (ModuleCat F) ℤ} (ζ : G ⟶ C) (hG : ∀ i j, G.
   (y : ∀ i, Fin (m i) → C.cycles i) (hy : ∀ i k, C.homologyπ i (y i k) = h i k)
   (hζ : ∀ i k, C.iCycles i (y i k) = ζ.f i (g i k))
 
-/-- The basis of the boundaries of the mapping cone in degree `j`: a basis of the boundaries `Bⱼ`
-of `C` followed by the cycles representing the homology basis `h j`, included into the cone. -/
+/-- The basis of the boundaries of the mapping cone in degree {lean}`j`: a basis of the boundaries
+$`B_j` of {lean}`C` followed by the cycles representing the homology basis {lean}`h j`, included
+into the cone. -/
 private def coneBoundaryBasis {n : ℤ → ℕ} (c : ∀ i, Basis (Fin (n i)) F (C.X i)) (j : ℤ) :
     Basis (Fin (finrank F (LinearMap.range (C.d (j + 1) j).hom) + m j)) F
       (LinearMap.range ((homotopyCofiber ζ).d (j + 1) j).hom) :=
@@ -331,7 +349,7 @@ private theorem coe_coneBoundaryBasis {n : ℤ → ℕ} (c : ∀ i, Basis (Fin (
         (fun k ↦ C.iCycles j (y j k)) k) := by
   induction k using Fin.addCases <;> simp [coneBoundaryBasis]
 
-/-- Lifts to the mapping cone of the basis `coneBoundaryBasis` of its boundaries. -/
+/-- Lifts to the mapping cone of the basis {name}`coneBoundaryBasis` of its boundaries. -/
 private def coneLift {n : ℤ → ℕ} (c : ∀ i, Basis (Fin (n i)) F (C.X i)) (j : ℤ) :
     Fin (finrank F (LinearMap.range (C.d (j + 1) j).hom) + m j) → (homotopyCofiber ζ).X (j + 1) :=
   Fin.append (fun k ↦ (inrX ζ (j + 1)).hom (chosenBoundaryLift C c (j + 1) j k))
@@ -345,8 +363,8 @@ private theorem coneLift_spec {n : ℤ → ℕ} (c : ∀ i, Basis (Fin (n i)) F 
   | left k => simp [coneLift, chosenBoundaryLift_spec]
   | right k => simp [coneLift, inlX_d_apply_of_d_eq_zero ζ _ (hG _ _), hζ]
 
-/-- Including the basis of `G.X a` into the mapping cone along `a = j`; the degrees `j` and
-`j + 1 - 1` are only propositionally equal. -/
+/-- Including the basis of {lean}`G.X a` into the mapping cone along $`a = j`; the degrees {lean}`j`
+and $`j + 1 - 1` are only propositionally equal. -/
 private theorem inlX_hom_cast {j a : ℤ} (ha : a = j) (k : Fin (m a))
     (h₁ : (ComplexShape.down ℤ).Rel (j + 1) a) (h₂ : (ComplexShape.down ℤ).Rel (j + 1) j) :
     (inlX ζ j (j + 1) h₂).hom (g j (Fin.cast (by rw [ha]) k)) =
@@ -355,7 +373,7 @@ private theorem inlX_hom_cast {j a : ℤ} (ha : a = j) (k : Fin (m a))
   rfl
 
 include hG hy hζ in
-/-- The brackets of the mapping cone are the brackets of `C` with its homology bases. -/
+/-- The brackets of the mapping cone are the brackets of {lean}`C` with its homology bases. -/
 private theorem torsionBracket_coneBoundaryBasis {n : ℤ → ℕ}
     (c : ∀ i, Basis (Fin (n i)) F (C.X i)) (j : ℤ) (hj : (homotopyCofiber ζ).ExactAt (j + 1)) :
     torsionBracket (basis ζ g c) (by simp) (by simp) hj
@@ -398,13 +416,14 @@ private theorem torsionBracket_coneBoundaryBasis {n : ℤ → ℕ}
     exact inlX_hom_cast ζ g (add_sub_cancel_right j 1) k _ _
 
 include hG hy hζ in
-/-- **The torsion with homology bases is the torsion of a mapping cone.** Let `ζ : G ⟶ C` be a
-chain map from a complex `G` with zero differential, with bases `g i` of `G.X i`, which carries
-each basis vector `g i k` to a cycle representing the vector `h i k` of a basis of `Hᵢ(C)`. Then
-the mapping cone of `ζ` is acyclic (`acyclic_homotopyCofiber_of_bijective`, applied to
-`moduleCatHomologyClass_bijective_of_basis`), and its torsion, for
-the basis `homotopyCofiber.basis` made of the basis of `C.X i` followed by that of `G.X (i - 1)`,
-is the torsion `τ(C, c, h)` of `C` with the homology bases `h`. -/
+/-- *The torsion with homology bases is the torsion of a mapping cone.* Let
+$`\zeta : G \longrightarrow C` be a chain map from a complex {lean}`G` with zero differential, with
+bases $`g(i)` of $`G_i`, which carries each basis vector $`g(i, k)` to a cycle representing the
+vector $`h(i, k)` of a basis of $`H_i(C)`. Then the mapping cone of {lean}`ζ` is acyclic
+({name}`acyclic_homotopyCofiber_of_bijective`, applied to
+{name}`moduleCatHomologyClass_bijective_of_basis`), and its torsion, for the basis
+{name}`homotopyCofiber.basis` made of the basis of $`C_i` followed by that of $`G_{i-1}`, is the
+torsion $`\tau(C, c, h)` of {lean}`C` with the homology bases {lean}`h`. -/
 theorem reidemeisterTorsion_homotopyCofiber_eq_reidemeisterTorsionWithHomology {n : ℤ → ℕ}
     (c : ∀ i, Basis (Fin (n i)) F (C.X i)) :
     (homotopyCofiber ζ).reidemeisterTorsion (basis ζ g c) =
@@ -442,8 +461,9 @@ open homotopyCofiber
 
 variable {K L : ChainComplex (ModuleCat F) ℤ} (ψ : K ⟶ L) (hψ : ∀ i, Function.Bijective (ψ.f i).hom)
 
-/-- The map `l ↦ d (inlX (ψ⁻¹ l))` from `L.X j` to the mapping cone in degree `j`, for a chain map
-`ψ` bijective in every degree. Its image is the space of boundaries of the cone in degree `j`. -/
+/-- The map $`l \mapsto d(\operatorname{inlX}(\psi^{-1}(l)))` from {lean}`L.X j` to the mapping cone
+in degree {lean}`j`, for a chain map {lean}`ψ` bijective in every degree. Its image is the space of
+boundaries of the cone in degree {lean}`j`. -/
 private def bijConeBoundaryMap (j : ℤ) : L.X j →ₗ[F] (homotopyCofiber ψ).X j :=
   ((homotopyCofiber ψ).d (j + 1) j).hom ∘ₗ (inlX ψ j (j + 1) (by simp)).hom ∘ₗ
     (LinearEquiv.ofBijective (ψ.f j).hom (hψ j)).symm.toLinearMap
@@ -485,8 +505,8 @@ private theorem range_bijConeBoundaryMap (j : ℤ) :
     d_comp_d_apply, map_zero, map_zero, sub_zero]
   simp [bijConeBoundaryMap, XEquiv_symm_apply]
 
-/-- The basis of the boundaries of the mapping cone in degree `j` made of the vectors
-`d (inlX (ψ⁻¹ (cL j k)))`. -/
+/-- The basis of the boundaries of the mapping cone in degree {lean}`j` made of the vectors
+$`d(\operatorname{inlX}(\psi^{-1}(\operatorname{cL}(j, k))))`. -/
 private def bijConeBoundaryBasis {n : ℤ → ℕ} (cL : ∀ i, Basis (Fin (n i)) F (L.X i)) (j : ℤ) :
     Basis (Fin (n j)) F (LinearMap.range ((homotopyCofiber ψ).d (j + 1) j).hom) :=
   (cL j).map ((LinearEquiv.ofInjective _ (bijConeBoundaryMap_injective ψ hψ j)).trans
@@ -499,13 +519,13 @@ private theorem coe_bijConeBoundaryBasis {n : ℤ → ℕ} (cL : ∀ i, Basis (F
   rw [bijConeBoundaryBasis, Basis.map_apply, LinearEquiv.trans_apply, LinearEquiv.coe_ofEq_apply,
     LinearEquiv.ofInjective_apply]
 
-/-- The basis `ψ⁻¹ (cL i)` of `K.X i`. -/
+/-- The basis $`\psi^{-1}(\operatorname{cL}(i))` of {lean}`K.X i`. -/
 private def bijBasis {n : ℤ → ℕ} (cL : ∀ i, Basis (Fin (n i)) F (L.X i)) (i : ℤ) :
     Basis (Fin (n i)) F (K.X i) :=
   (cL i).map (LinearEquiv.ofBijective (ψ.f i).hom (hψ i)).symm
 
-/-- The lifts `inlX (ψ⁻¹ (cL j k))` to the cone in degree `j + 1` of the basis
-`bijConeBoundaryBasis` of its boundaries in degree `j`. -/
+/-- The lifts $`\operatorname{inlX}(\psi^{-1}(\operatorname{cL}(j, k)))` to the cone in degree
+$`j + 1` of the basis {name}`bijConeBoundaryBasis` of its boundaries in degree {lean}`j`. -/
 private def bijConeLift {n : ℤ → ℕ} (cL : ∀ i, Basis (Fin (n i)) F (L.X i)) (j : ℤ)
     (k : Fin (n j)) : (homotopyCofiber ψ).X (j + 1) :=
   (inlX ψ j (j + 1) (by simp)).hom (bijBasis ψ hψ cL j k)
@@ -520,8 +540,9 @@ private theorem bijConeLift_spec {n : ℤ → ℕ} (cL : ∀ i, Basis (Fin (n i)
 variable {n : ℤ → ℕ} (cK : ∀ i, Basis (Fin (n i)) F (K.X i))
   (cL : ∀ i, Basis (Fin (n i)) F (L.X i))
 
-/-- The determinant of the basis `ψ⁻¹ (cL i)` with respect to `cK i` is the inverse of the
-determinant of the matrix of `ψ.f i` in the bases `cK i` and `cL i`. -/
+/-- The determinant of the basis $`\psi^{-1}(\operatorname{cL}(i))` with respect to {lean}`cK i` is
+the inverse of the determinant of the matrix of {lean}`ψ.f i` in the bases {lean}`cK i` and
+{lean}`cL i`. -/
 private theorem det_bijBasis (i : ℤ) :
     (cK i).det (bijBasis ψ hψ cL i) =
       (LinearMap.toMatrix (cK i) (cL i) (ψ.f i).hom).det⁻¹ := by
@@ -535,7 +556,8 @@ private theorem det_bijBasis (i : ℤ) :
   rw [he, bijBasis, Basis.coe_map, ← Basis.det_map]
   exact eq_inv_of_mul_eq_one_left (by rw [Basis.det_mul_det, Basis.det_self])
 
-/-- Every vector of `inlX (K.X j)` is a linear combination of the lifts `inlX (ψ⁻¹ (cL j))`. -/
+/-- Every vector of $`\operatorname{inlX}(K_j)` is a linear combination of the lifts
+$`\operatorname{inlX}(\psi^{-1}(\operatorname{cL}(j)))`. -/
 private theorem inlX_mem_span_range_bijConeLift (j : ℤ)
     (hrel : (ComplexShape.down ℤ).Rel (j + 1) j) (y : K.X j) : (inlX ψ j (j + 1) hrel).hom y ∈
       Submodule.span F (Set.range (bijConeLift ψ hψ cL j)) := by
@@ -546,8 +568,9 @@ private theorem inlX_mem_span_range_bijConeLift (j : ℤ)
   rw [this, Submodule.span_image, (bijBasis ψ hψ cL j).span_eq]
   exact Submodule.mem_map_of_mem Submodule.mem_top
 
-/-- The boundary basis of the mapping cone in degree `j + 1` is `inrX (cL (j + 1))` minus the
-vectors `inlX (ψ⁻¹ (d (cL (j + 1))))` of `inlX (K.X j)`. -/
+/-- The boundary basis of the mapping cone in degree $`j + 1` is
+$`\operatorname{inrX}(\operatorname{cL}(j + 1))` minus the vectors
+$`\operatorname{inlX}(\psi^{-1}(d(\operatorname{cL}(j + 1))))` of $`\operatorname{inlX}(K_j)`. -/
 private theorem coe_bijConeBoundaryBasis_add_one (j : ℤ)
     (hrel : (ComplexShape.down ℤ).Rel (j + 1) j) :
     (fun k ↦ (bijConeBoundaryBasis ψ hψ cL (j + 1) k : (homotopyCofiber ψ).X (j + 1))) =
@@ -559,8 +582,8 @@ private theorem coe_bijConeBoundaryBasis_add_one (j : ℤ)
   rw [coe_bijConeBoundaryBasis, bijConeBoundaryMap_apply ψ hψ hrel, Pi.add_apply, sub_eq_add_neg]
 
 include hψ in
-/-- The bracket of the mapping cone in degree `j + 1` is the inverse of the determinant of the
-matrix of `ψ.f j`. -/
+/-- The bracket of the mapping cone in degree $`j + 1` is the inverse of the determinant of the
+matrix of {lean}`ψ.f j`. -/
 private theorem torsionBracket_bijConeBoundaryBasis (j : ℤ)
     (hj : (homotopyCofiber ψ).ExactAt (j + 1)) :
     torsionBracket (basis ψ cK cL) (by simp) (by simp) hj (bijConeBoundaryBasis ψ hψ cL (j + 1))
@@ -597,14 +620,16 @@ private theorem torsionBracket_bijConeBoundaryBasis (j : ℤ)
     (add_sub_cancel_right j 1)
 
 include hψ in
-/-- **The torsion of the mapping cone of a degreewise isomorphism.** Let `ψ : K ⟶ L` be a chain
-map of based complexes over a field that is bijective in every degree, with bases `cK i` of `K.X i`
-and `cL i` of `L.X i` of the same size, only finitely many of them nonempty. Its mapping cone is
-acyclic, and its torsion, for the basis `homotopyCofiber.basis` made of the basis of `L.X i`
-followed by that of `K.X (i - 1)`, is `∏ᵢ det (ψᵢ) ^ (-(-1) ^ i)`, where `det (ψᵢ)` is the
-determinant of the matrix of `ψ.f i` in the bases `cK i` and `cL i`. Neither `K` nor `L` need be
-acyclic. For complexes `K` and `L` concentrated in degree `0` with `K₀ = L₀ = F`, the cone is the
-two-term complex `F —ψ₀→ F` in degrees `1` and `0`, of torsion `ψ₀⁻¹`. -/
+/-- *The torsion of the mapping cone of a degreewise isomorphism.* Let $`\psi : K \longrightarrow L`
+be a chain map of based complexes over a field that is bijective in every degree, with bases
+$`\operatorname{cK}(i)` of $`K_i` and $`\operatorname{cL}(i)` of $`L_i` of the same size, only
+finitely many of them nonempty. Its mapping cone is acyclic, and its torsion, for the basis
+{name}`homotopyCofiber.basis` made of the basis of $`L_i` followed by that of $`K_{i-1}`, is
+$`\prod_i \det(\psi_i)^{-(-1)^i}`, where $`\det (\psi_i)` is the determinant of the matrix of
+$`\psi_i` in the bases $`\operatorname{cK}(i)` and $`\operatorname{cL}(i)`. Neither {lean}`K` nor
+{lean}`L` need be acyclic. For complexes {lean}`K` and {lean}`L` concentrated in degree $`0` with
+$`K_0 = L_0 = F`, the cone is the two-term complex $`F \xrightarrow{\psi_0} F` in degrees $`1` and
+$`0`, of torsion $`\psi_0^{-1}`. -/
 theorem reidemeisterTorsion_homotopyCofiber_of_forall_bijective (hn : {i | n i ≠ 0}.Finite) :
     (homotopyCofiber ψ).reidemeisterTorsion (basis ψ cK cL) =
       (∏ᶠ i : ℤ, (LinearMap.toMatrix (cK i) (cL i) (ψ.f i).hom).det ^ (i.negOnePow : ℤ))⁻¹ := by

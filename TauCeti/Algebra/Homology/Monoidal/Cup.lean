@@ -10,67 +10,79 @@ public import Mathlib.CategoryTheory.Monoidal.Closed.Braided
 public import TauCeti.Algebra.Homology.LinearYoneda
 public import TauCeti.Algebra.Homology.ModuleCat.Bilinear
 public import TauCeti.Algebra.Homology.Monoidal.Tensor.Cochain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cup products of cochains along a diagonal
 
-Let `C` be a `k`-linear preadditive monoidal category, let `A`, `B` and `E` be chain complexes in
-`C` indexed by `ℕ` such that the tensor product `A ⊗ B` exists, and let `D : E ⟶ A ⊗ B` be a chain
-map, a *diagonal*.
-Given a pairing `μ : M ⊗ N ⟶ P` of coefficient objects, a cochain `φ : A_p ⟶ M` and a cochain
-`ψ : B_q ⟶ N` have the cup product `φ ⌣ ψ : E_n ⟶ P`, for `p + q = n`: the degree-`n` component
-of `D`, followed by the projection of `(A ⊗ B)_n` onto its summand `A_p ⊗ B_q`, by `φ ⊗ ψ` and by
-`μ`.  Since `D` is a chain map and the tensor product carries the Koszul signs, it satisfies the
-Leibniz rule `(φ ⌣ ψ) ∘ d = (φ ∘ d) ⌣ ψ + (-1)^p φ ⌣ (ψ ∘ d)`.  When `C` is moreover abelian, a
-cocycle cupped with a cocycle is a cocycle, a coboundary cupped with a cocycle (in either order)
-is a coboundary, and the cup product descends to a `k`-bilinear map
-`Hᵖ(Hom(A, M)) × H^q(Hom(B, N)) ⟶ Hⁿ(Hom(E, P))` on the cohomology of the complexes
-`ChainComplex.linearYonedaObj`, an instance of the general product on cohomology
-`TauCeti.CochainComplex.moduleCatHomologyMap₂`.  It is natural along maps of diagonals.
+Let $`C` be a $`k`-linear preadditive monoidal category, let $`A`, $`B` and $`E` be chain complexes
+in $`C` indexed by $`\mathbb{N}` such that the tensor product $`A \otimes B` exists, and let
+$`D : E \longrightarrow A \otimes B` be a chain map, a _diagonal_. Given a pairing
+$`\mu : M \otimes N \longrightarrow P` of coefficient objects, a cochain
+$`\varphi : A_p \longrightarrow M` and a cochain $`\psi : B_q \longrightarrow N` have the cup
+product $`\varphi \smile \psi : E_n \longrightarrow P`, for $`p + q = n`: the degree-$`n` component
+of $`D`, followed by the projection of $`(A \otimes B)_n` onto its summand $`A_p \otimes B_q`, by
+$`\varphi \otimes \psi` and by $`\mu`. Since $`D` is a chain map and the tensor product carries the
+Koszul signs, it satisfies the Leibniz rule
+$`(\varphi \smile \psi) \circ d = (\varphi \circ d) \smile \psi + (-1)^p \, \varphi \smile (\psi \circ d)`.
+When $`C` is moreover abelian, a cocycle cupped with a cocycle is a cocycle, a coboundary cupped
+with a cocycle (in either order) is a coboundary, and the cup product descends to a $`k`-bilinear
+map
+$`H^p(\operatorname{Hom}(A, M)) \times H^q(\operatorname{Hom}(B, N)) \longrightarrow H^n(\operatorname{Hom}(E, P))`
+on the cohomology of the complexes {name}`ChainComplex.linearYonedaObj`, an instance of the general
+product on cohomology {name}`TauCeti.CochainComplex.moduleCatHomologyMap₂`. It is natural along maps
+of diagonals.
 
-The singular cup product is the case where `D` is the Alexander–Whitney map precomposed with the
-diagonal of a space; there `φ ⌣ ψ` evaluates a singular simplex on its front `p`-face and its back
-`q`-face.
+The singular cup product is the case where $`D` is the Alexander–Whitney map precomposed with the
+diagonal of a space; there $`\varphi \smile \psi` evaluates a singular simplex on its front
+$`p`-face and its back $`q`-face.
 
-When the terms of `A` and `B` are projective, a short exact sequence of coefficients
-`0 ⟶ M₁ ⟶ M₂ ⟶ M₃ ⟶ 0` gives a short exact sequence of cochain complexes `Hom(A, Mᵢ)` and a
-connecting morphism `δ`, which for singular cochains is the Bockstein homomorphism. For two such
-sequences and pairings `μ₁₃ : M₁ ⊗ N₃ ⟶ P` and `μ₃₁ : M₃ ⊗ N₁ ⟶ P` which both come from one
-pairing `μ : M₂ ⊗ N₂ ⟶ P`, the Leibniz rule applied to lifts of two
-cocycles to `M₂` and `N₂` gives `δ x ⌣ y = (-1)^(p + 1) • x ⌣ δ y`
-(`TauCeti.ChainComplex.cup_δ_eq_zsmul`).
-When moreover the pairings take values in a third short exact sequence
-`0 ⟶ P₁ ⟶ P₂ ⟶ P₃ ⟶ 0`, with `μ : M₂ ⊗ N₂ ⟶ P₂` inducing a pairing `μ₃₃ : M₃ ⊗ N₃ ⟶ P₃` and
-mapping `M₁ ⊗ N₂` and `M₂ ⊗ N₁` into `P₁`, the connecting morphism is a derivation of the cup
-product, `δ (x ⌣ y) = δ x ⌣ y + (-1)ᵖ • x ⌣ δ y` (`TauCeti.ChainComplex.δ_cup`), an instance of the
-same rule for products of cochains (`TauCeti.CochainComplex.δ_moduleCatHomologyMap₂`).
+When the terms of $`A` and $`B` are projective, a short exact sequence of coefficients
+$`0 \longrightarrow M_1 \longrightarrow M_2 \longrightarrow M_3 \longrightarrow 0` gives a short
+exact sequence of cochain complexes $`\operatorname{Hom}(A, M_i)` and a connecting morphism
+$`\delta`, which for singular cochains is the Bockstein homomorphism. For two such sequences and
+pairings $`\mu_{13} : M_1 \otimes N_3 \longrightarrow P` and
+$`\mu_{31} : M_3 \otimes N_1 \longrightarrow P` which both come from one pairing
+$`\mu : M_2 \otimes N_2 \longrightarrow P`, the Leibniz rule applied to lifts of two cocycles to
+$`M_2` and $`N_2` gives $`\delta x \smile y = (-1)^{p + 1} \cdot x \smile \delta y`
+({forward}`TauCeti.ChainComplex.cup_δ_eq_zsmul`). When moreover the pairings take values in a third
+short exact sequence
+$`0 \longrightarrow P_1 \longrightarrow P_2 \longrightarrow P_3 \longrightarrow 0`, with
+$`\mu : M_2 \otimes N_2 \longrightarrow P_2` inducing a pairing
+$`\mu_{33} : M_3 \otimes N_3 \longrightarrow P_3` and mapping $`M_1 \otimes N_2` and
+$`M_2 \otimes N_1` into $`P_1`, the connecting morphism is a derivation of the cup product,
+$`\delta (x \smile y) = \delta x \smile y + (-1)^p \cdot x \smile \delta y`
+({forward}`TauCeti.ChainComplex.δ_cup`), an instance of the same rule for products of cochains
+({name}`TauCeti.CochainComplex.δ_moduleCatHomologyMap₂`).
 
 ## Main definitions and results
 
-* `TauCeti.ChainComplex.cupCochain`: the cup product of cochains.
-* `TauCeti.ChainComplex.d_comp_cupCochain`: the Leibniz rule.
-* `TauCeti.ChainComplex.cupCochain_naturality`: naturality along a map of diagonals.
-* `TauCeti.ChainComplex.cupCochain_whiskerLeft_comp`,
-  `TauCeti.ChainComplex.cupCochain_whiskerRight_comp` and `TauCeti.ChainComplex.cupCochain_comp`:
-  changing the pairing along maps of coefficients.
-* `TauCeti.ChainComplex.cupCycles`: the cup product of cocycles.
-* `TauCeti.ChainComplex.cup`: the cup product on cohomology, with
-  `TauCeti.ChainComplex.cup_homologyπ` computing it on classes of cocycles and
-  `TauCeti.ChainComplex.cup_naturality` its naturality.
-* `TauCeti.ChainComplex.cup_homologyMap_linearYonedaObjMap_left`,
-  `TauCeti.ChainComplex.cup_homologyMap_linearYonedaObjMap_right` and
-  `TauCeti.ChainComplex.homologyMap_linearYonedaObjMap_cup`: changing the coefficients of either
-  factor, or of the product, is changing the pairing.
-* `TauCeti.ChainComplex.cup_δ_eq_zsmul`: the cup product of a connecting morphism with a
-  class, `δ x ⌣ y = (-1)^(p + 1) • x ⌣ δ y`.
-* `TauCeti.ChainComplex.δ_cup`: the connecting morphism is a derivation of the cup product,
-  `δ (x ⌣ y) = δ x ⌣ y + (-1)ᵖ • x ⌣ δ y`.
+* {forward}`TauCeti.ChainComplex.cupCochain`: the cup product of cochains.
+* {forward}`TauCeti.ChainComplex.d_comp_cupCochain`: the Leibniz rule.
+* {forward}`TauCeti.ChainComplex.cupCochain_naturality`: naturality along a map of diagonals.
+* {forward}`TauCeti.ChainComplex.cupCochain_whiskerLeft_comp`,
+  {forward}`TauCeti.ChainComplex.cupCochain_whiskerRight_comp` and
+  {forward}`TauCeti.ChainComplex.cupCochain_comp`: changing the pairing along maps of coefficients.
+* {forward}`TauCeti.ChainComplex.cupCycles`: the cup product of cocycles.
+* {forward}`TauCeti.ChainComplex.cup`: the cup product on cohomology, with
+  {forward}`TauCeti.ChainComplex.cup_homologyπ` computing it on classes of cocycles and
+  {forward}`TauCeti.ChainComplex.cup_naturality` its naturality.
+* {forward}`TauCeti.ChainComplex.cup_homologyMap_linearYonedaObjMap_left`,
+  {forward}`TauCeti.ChainComplex.cup_homologyMap_linearYonedaObjMap_right` and
+  {forward}`TauCeti.ChainComplex.homologyMap_linearYonedaObjMap_cup`: changing the coefficients of
+  either factor, or of the product, is changing the pairing.
+* {forward}`TauCeti.ChainComplex.cup_δ_eq_zsmul`: the cup product of a connecting morphism with a
+  class, $`\delta x \smile y = (-1)^{p + 1} \cdot x \smile \delta y`.
+* {forward}`TauCeti.ChainComplex.δ_cup`: the connecting morphism is a derivation of the cup product,
+  $`\delta (x \smile y) = \delta x \smile y + (-1)^p \cdot x \smile \delta y`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.2, Lemma 3.6, and Section 3.E.
-* A. Conway, S. Friedl and G. Herrmann, *Linking forms revisited*, Pure Appl. Math. Q. 12 (2016),
+* A. Conway, S. Friedl and G. Herrmann, _Linking forms revisited_, Pure Appl. Math. Q. 12 (2016),
   Lemma 2.6.
 -/
 
@@ -91,10 +103,12 @@ variable [Preadditive C] [MonoidalCategory C] [MonoidalPreadditive C] {A B E : C
   (D : E ⟶ HomologicalComplex.tensorObj A B) (μ : M ⊗ N ⟶ P)
 
 variable (k) in
-/-- **The cup product of cochains** along the diagonal `D : E ⟶ A ⊗ B`: for `p + q = n`, the
-`k`-bilinear map sending cochains `φ : A_p ⟶ M` and `ψ : B_q ⟶ N` to the cochain
-`E_n ⟶ (A ⊗ B)_n ⟶ P`, the component of `D` followed by the tensor product of cochains
-`TauCeti.ChainComplex.tensorCochain`, which projects to `A_p ⊗ B_q` and applies `φ ⊗ ψ` and `μ`. -/
+/-- *The cup product of cochains* along the diagonal $`D : E \longrightarrow A \otimes B`: for
+$`p + q = n`, the {lean}`k`-bilinear map sending cochains $`\varphi : A_p \longrightarrow M` and
+$`\psi : B_q \longrightarrow N` to the cochain
+$`E_n \longrightarrow (A \otimes B)_n \longrightarrow P`, the component of {lean}`D` followed by the
+tensor product of cochains {name}`TauCeti.ChainComplex.tensorCochain`, which projects to
+$`A_p \otimes B_q` and applies $`\varphi \otimes \psi` and {lean}`μ`. -/
 def cupCochain (p q n : ℕ) (_ : p + q = n) :
     (A.X p ⟶ M) →ₗ[k] (B.X q ⟶ N) →ₗ[k] (E.X n ⟶ P) :=
   LinearMap.mk₂ k (fun (φ : A.X p ⟶ M) (ψ : B.X q ⟶ N) ↦ D.f n ≫ tensorCochain μ φ ψ n)
@@ -110,8 +124,9 @@ lemma cupCochain_apply (p q n : ℕ) (h : p + q = n) (φ : A.X p ⟶ M) (ψ : B.
     cupCochain k D μ p q n h φ ψ = D.f n ≫ tensorCochain μ φ ψ n :=
   LinearMap.mk₂_apply ..
 
-/-- **The Leibniz rule for the cup product**: `(φ ⌣ ψ) ∘ d = (φ ∘ d) ⌣ ψ + (-1)^p φ ⌣ (ψ ∘ d)`
-for a cochain `φ` of degree `p`. -/
+/-- *The Leibniz rule for the cup product*:
+$`(\varphi \smile \psi) \circ d = (\varphi \circ d) \smile \psi + (-1)^p \, \varphi \smile (\psi \circ d)`
+for a cochain {lean}`φ` of degree {lean}`p`. -/
 lemma d_comp_cupCochain (p q n : ℕ) (h : p + q = n) (φ : A.X p ⟶ M) (ψ : B.X q ⟶ N) :
     E.d (n + 1) n ≫ cupCochain k D μ p q n h φ ψ =
       cupCochain k D μ (p + 1) q (n + 1) (by omega) (A.d (p + 1) p ≫ φ) ψ +
@@ -119,9 +134,10 @@ lemma d_comp_cupCochain (p q n : ℕ) (h : p + q = n) (φ : A.X p ⟶ M) (ψ : B
   rw [cupCochain_apply, cupCochain_apply, cupCochain_apply, ← D.comm_assoc,
     d_comp_tensorCochain, Preadditive.comp_add, Preadditive.comp_zsmul]
 
-/-- **Naturality of the cup product of cochains** along a map of diagonals: if chain maps
-`e : E' ⟶ E`, `f : A' ⟶ A` and `g : B' ⟶ B` satisfy `e ≫ D = D' ≫ (f ⊗ g)`, then cupping the
-pulled-back cochains along `D'` is pulling back their cup product along `D`. -/
+/-- *Naturality of the cup product of cochains* along a map of diagonals: if chain maps
+$`e : E' \longrightarrow E`, $`f : A' \longrightarrow A` and $`g : B' \longrightarrow B` satisfy
+$`e \gg D = D' \gg (f \otimes g)`, then cupping the pulled-back cochains along {lean}`D'` is pulling
+back their cup product along {lean}`D`. -/
 lemma cupCochain_naturality {A' B' E' : ChainComplex C ℕ} [A'.HasTensor B']
     (D' : E' ⟶ HomologicalComplex.tensorObj A' B') (e : E' ⟶ E) (f : A' ⟶ A) (g : B' ⟶ B)
     (hD : e ≫ D = D' ≫ HomologicalComplex.tensorHom f g) (p q n : ℕ) (h : p + q = n)
@@ -130,22 +146,22 @@ lemma cupCochain_naturality {A' B' E' : ChainComplex C ℕ} [A'.HasTensor B']
   rw [cupCochain_apply, cupCochain_apply, ← tensorHom_f_comp_tensorCochain, ← Category.assoc,
     ← HomologicalComplex.comp_f, ← hD, HomologicalComplex.comp_f, Category.assoc]
 
-/-- The cup product of cochains along the pairing `(M ◁ f) ≫ μ'` is the cup product along `μ'` with
-the second cochain postcomposed with `f`. -/
+/-- The cup product of cochains along the pairing {lean}`(M ◁ f) ≫ μ'` is the cup product along
+{lean}`μ'` with the second cochain postcomposed with {lean}`f`. -/
 lemma cupCochain_whiskerLeft_comp {N' : C} (f : N ⟶ N') (μ' : M ⊗ N' ⟶ P) (p q n : ℕ)
     (h : p + q = n) (φ : A.X p ⟶ M) (ψ : B.X q ⟶ N) :
     cupCochain k D ((M ◁ f) ≫ μ') p q n h φ ψ = cupCochain k D μ' p q n h φ (ψ ≫ f) := by
   rw [cupCochain_apply, cupCochain_apply, tensorCochain_whiskerLeft_comp]
 
-/-- The cup product of cochains along the pairing `(f ▷ N) ≫ μ'` is the cup product along `μ'` with
-the first cochain postcomposed with `f`. -/
+/-- The cup product of cochains along the pairing {lean}`(f ▷ N) ≫ μ'` is the cup product along
+{lean}`μ'` with the first cochain postcomposed with {lean}`f`. -/
 lemma cupCochain_whiskerRight_comp {M' : C} (f : M ⟶ M') (μ' : M' ⊗ N ⟶ P) (p q n : ℕ)
     (h : p + q = n) (φ : A.X p ⟶ M) (ψ : B.X q ⟶ N) :
     cupCochain k D ((f ▷ N) ≫ μ') p q n h φ ψ = cupCochain k D μ' p q n h (φ ≫ f) ψ := by
   rw [cupCochain_apply, cupCochain_apply, tensorCochain_whiskerRight_comp]
 
-/-- The cup product of cochains along the pairing `μ ≫ g` is the cup product along `μ` postcomposed
-with `g`. -/
+/-- The cup product of cochains along the pairing $`\mu \gg g` is the cup product along {lean}`μ`
+postcomposed with {lean}`g`. -/
 lemma cupCochain_comp {P' : C} (g : P ⟶ P') (p q n : ℕ) (h : p + q = n) (φ : A.X p ⟶ M)
     (ψ : B.X q ⟶ N) :
     cupCochain k D μ p q n h φ ψ ≫ g = cupCochain k D (μ ≫ g) p q n h φ ψ := by
@@ -160,15 +176,16 @@ variable [Abelian C] [MonoidalCategory C] [MonoidalPreadditive C] {A B E : Chain
   (D : E ⟶ HomologicalComplex.tensorObj A B) (μ : M ⊗ N ⟶ P)
 
 variable (k) in
-/-- The cup product of cochains `TauCeti.ChainComplex.cupCochain`, as a bilinear map of the
-cochain modules of the complexes `Hom(-, -)`. -/
+/-- The cup product of cochains {name}`TauCeti.ChainComplex.cupCochain`, as a bilinear map of the
+cochain modules of the complexes $`\operatorname{Hom}(-, -)`. -/
 private def cupCochainHom (p q n : ℕ) (h : p + q = n) :
     (A.linearYonedaObj k M).X p →ₗ[k] (B.linearYonedaObj k N).X q →ₗ[k]
       (E.linearYonedaObj k P).X n :=
   cupCochain k D μ p q n h
 
-/-- The Leibniz rule `TauCeti.ChainComplex.d_comp_cupCochain` in the cochain modules of the
-complexes `Hom(-, -)`, in the form required by `TauCeti.CochainComplex.moduleCatHomologyMap₂`. -/
+/-- The Leibniz rule {name}`TauCeti.ChainComplex.d_comp_cupCochain` in the cochain modules of the
+complexes $`\operatorname{Hom}(-, -)`, in the form required by
+{name}`TauCeti.CochainComplex.moduleCatHomologyMap₂`. -/
 private lemma d_cupCochainHom (p q n : ℕ) (h : p + q = n) (φ : (A.linearYonedaObj k M).X p)
     (ψ : (B.linearYonedaObj k N).X q) :
     ((E.linearYonedaObj k P).d n (n + 1)).hom (cupCochainHom k D μ p q n h φ ψ) =
@@ -180,16 +197,17 @@ private lemma d_cupCochainHom (p q n : ℕ) (h : p + q = n) (φ : (A.linearYoned
   simp only [cupCochainHom, linearYonedaObj_d_apply]
   exact d_comp_cupCochain D μ p q n h φ ψ
 
-/-- Changing the coefficients of a product of cochains along `g : P ⟶ P'` is cupping along the
-pairing `μ ≫ g`. -/
+/-- Changing the coefficients of a product of cochains along $`g : P \longrightarrow P'` is cupping
+along the pairing $`\mu \gg g`. -/
 private lemma linearYonedaObjMap_cupCochainHom {P' : C} (g : P ⟶ P') (p q n : ℕ) (h : p + q = n)
     (φ : (A.linearYonedaObj k M).X p) (ψ : (B.linearYonedaObj k N).X q) :
     ((E.linearYonedaObjMap k g).f n).hom (cupCochainHom k D μ p q n h φ ψ) =
       cupCochainHom k D (μ ≫ g) p q n h φ ψ :=
   (E.linearYonedaObjMap_f_hom_apply k g n _).trans (cupCochain_comp D μ g p q n h φ ψ)
 
-/-- Changing the coefficients of the first factor along `f : M ⟶ M'` and cupping along
-`μ' : M' ⊗ N ⟶ P` is cupping along the pairing `(f ▷ N) ≫ μ'`, on cochains. -/
+/-- Changing the coefficients of the first factor along $`f : M \longrightarrow M'` and cupping
+along $`\mu' : M' \otimes N \longrightarrow P` is cupping along the pairing {lean}`(f ▷ N) ≫ μ'`, on
+cochains. -/
 private lemma cupCochainHom_linearYonedaObjMap_left {M' : C} (f : M ⟶ M') (μ' : M' ⊗ N ⟶ P)
     (p q n : ℕ) (h : p + q = n) (φ : (A.linearYonedaObj k M).X p)
     (ψ : (B.linearYonedaObj k N).X q) :
@@ -198,8 +216,9 @@ private lemma cupCochainHom_linearYonedaObjMap_left {M' : C} (f : M ⟶ M') (μ'
   (congrArg (cupCochain k D μ' p q n h · ψ) (A.linearYonedaObjMap_f_hom_apply k f p φ)).trans
     (cupCochain_whiskerRight_comp D f μ' p q n h φ ψ).symm
 
-/-- Changing the coefficients of the second factor along `f : N ⟶ N'` and cupping along
-`μ' : M ⊗ N' ⟶ P` is cupping along the pairing `(M ◁ f) ≫ μ'`, on cochains. -/
+/-- Changing the coefficients of the second factor along $`f : N \longrightarrow N'` and cupping
+along $`\mu' : M \otimes N' \longrightarrow P` is cupping along the pairing {lean}`(M ◁ f) ≫ μ'`, on
+cochains. -/
 private lemma cupCochainHom_linearYonedaObjMap_right {N' : C} (f : N ⟶ N') (μ' : M ⊗ N' ⟶ P)
     (p q n : ℕ) (h : p + q = n) (φ : (A.linearYonedaObj k M).X p)
     (ψ : (B.linearYonedaObj k N).X q) :
@@ -209,9 +228,9 @@ private lemma cupCochainHom_linearYonedaObjMap_right {N' : C} (f : N ⟶ N') (μ
     (cupCochain_whiskerLeft_comp D f μ' p q n h φ ψ).symm
 
 variable (k) in
-/-- **The cup product of cocycles**: the cup product `TauCeti.ChainComplex.cupCochain` of the
+/-- *The cup product of cocycles*: the cup product {name}`TauCeti.ChainComplex.cupCochain` of the
 underlying cochains, which is a cocycle by the Leibniz rule
-(`TauCeti.ChainComplex.iCycles_cupCycles`). -/
+({forward}`TauCeti.ChainComplex.iCycles_cupCycles`). -/
 def cupCycles (p q n : ℕ) (h : p + q = n) :
     (A.linearYonedaObj k M).cycles p →ₗ[k] (B.linearYonedaObj k N).cycles q →ₗ[k]
       (E.linearYonedaObj k P).cycles n :=
@@ -228,17 +247,18 @@ lemma iCycles_cupCycles (p q n : ℕ) (h : p + q = n) (a : (A.linearYonedaObj k 
   TauCeti.CochainComplex.iCycles_moduleCatCyclesMap₂ _ _ p q n h a b
 
 variable (k) in
-/-- **The cup product on cohomology**, `Hᵖ(Hom(A, M)) × H^q(Hom(B, N)) ⟶ Hⁿ(Hom(E, P))` for
-`p + q = n`, along the diagonal `D : E ⟶ A ⊗ B` and the pairing `μ : M ⊗ N ⟶ P`: the class of
-`a ⌣ b` on the classes of cocycles `a` and `b` (`TauCeti.ChainComplex.cup_homologyπ`). It is the
-product on cohomology `TauCeti.CochainComplex.moduleCatHomologyMap₂` of the cup product of
-cochains. -/
+/-- *The cup product on cohomology*,
+$`H^p(\operatorname{Hom}(A, M)) \times H^q(\operatorname{Hom}(B, N)) \longrightarrow H^n(\operatorname{Hom}(E, P))`
+for $`p + q = n`, along the diagonal $`D : E \longrightarrow A \otimes B` and the pairing
+$`\mu : M \otimes N \longrightarrow P`: the class of $`a \smile b` on the classes of cocycles $`a`
+and $`b` ({forward}`TauCeti.ChainComplex.cup_homologyπ`). It is the product on cohomology
+{name}`TauCeti.CochainComplex.moduleCatHomologyMap₂` of the cup product of cochains. -/
 def cup (p q n : ℕ) (h : p + q = n) :
     (A.linearYonedaObj k M).homology p →ₗ[k] (B.linearYonedaObj k N).homology q →ₗ[k]
       (E.linearYonedaObj k P).homology n :=
   TauCeti.CochainComplex.moduleCatHomologyMap₂ (cupCochainHom k D μ) (d_cupCochainHom D μ) p q n h
 
-/-- **The cup product on classes**: the cup product of the classes of two cocycles is the class of
+/-- *The cup product on classes*: the cup product of the classes of two cocycles is the class of
 their cup product. -/
 @[simp]
 lemma cup_homologyπ (p q n : ℕ) (h : p + q = n) (a : (A.linearYonedaObj k M).cycles p)
@@ -248,9 +268,10 @@ lemma cup_homologyπ (p q n : ℕ) (h : p + q = n) (a : (A.linearYonedaObj k M).
       (E.linearYonedaObj k P).homologyπ n (cupCycles k D μ p q n h a b) :=
   TauCeti.CochainComplex.moduleCatHomologyMap₂_homologyπ _ _ p q n h a b
 
-/-- **Naturality of the cup product on cohomology** along a map of diagonals: if chain maps
-`e : E' ⟶ E`, `f : A' ⟶ A` and `g : B' ⟶ B` satisfy `e ≫ D = D' ≫ (f ⊗ g)`, then the cup product
-along `D'` of the pulled-back classes is the pull-back of the cup product along `D`. -/
+/-- *Naturality of the cup product on cohomology* along a map of diagonals: if chain maps
+$`e : E' \longrightarrow E`, $`f : A' \longrightarrow A` and $`g : B' \longrightarrow B` satisfy
+$`e \gg D = D' \gg (f \otimes g)`, then the cup product along {lean}`D'` of the pulled-back classes
+is the pull-back of the cup product along {lean}`D`. -/
 lemma cup_naturality {A' B' E' : ChainComplex C ℕ} [A'.HasTensor B']
     (D' : E' ⟶ HomologicalComplex.tensorObj A' B') (e : E' ⟶ E) (f : A' ⟶ A) (g : B' ⟶ B)
     (hD : e ≫ D = D' ≫ HomologicalComplex.tensorHom f g) (p q n : ℕ) (h : p + q = n)
@@ -291,8 +312,8 @@ lemma cup_eq_of_homotopy {D' : E ⟶ HomologicalComplex.tensorObj A B}
     ((ConcreteCategory.congr_hom ((H.linearYonedaFunctorMap k P).homologyMap_eq n) _).trans
       hD'.symm)
 
-/-- Changing the coefficients of the first factor along `f : M ⟶ M'` and cupping along
-`μ' : M' ⊗ N ⟶ P` is cupping along the pairing `(f ▷ N) ≫ μ'`. -/
+/-- Changing the coefficients of the first factor along $`f : M \longrightarrow M'` and cupping
+along $`\mu' : M' \otimes N \longrightarrow P` is cupping along the pairing {lean}`(f ▷ N) ≫ μ'`. -/
 lemma cup_homologyMap_linearYonedaObjMap_left {M' : C} (f : M ⟶ M') (μ' : M' ⊗ N ⟶ P)
     (p q n : ℕ) (h : p + q = n) (a : (A.linearYonedaObj k M).homology p)
     (b : (B.linearYonedaObj k N).homology q) :
@@ -306,8 +327,8 @@ lemma cup_homologyMap_linearYonedaObjMap_left {M' : C} (f : M ⟶ M') (μ' : M' 
   rw [iCycles_cupCycles, iCycles_cupCycles, A.iCycles_cyclesMap_linearYonedaObjMap_apply k]
   exact (cupCochain_whiskerRight_comp D f μ' p q n h _ _).symm
 
-/-- Changing the coefficients of the second factor along `f : N ⟶ N'` and cupping along
-`μ' : M ⊗ N' ⟶ P` is cupping along the pairing `(M ◁ f) ≫ μ'`. -/
+/-- Changing the coefficients of the second factor along $`f : N \longrightarrow N'` and cupping
+along $`\mu' : M \otimes N' \longrightarrow P` is cupping along the pairing {lean}`(M ◁ f) ≫ μ'`. -/
 lemma cup_homologyMap_linearYonedaObjMap_right {N' : C} (f : N ⟶ N') (μ' : M ⊗ N' ⟶ P)
     (p q n : ℕ) (h : p + q = n) (a : (A.linearYonedaObj k M).homology p)
     (b : (B.linearYonedaObj k N).homology q) :
@@ -321,8 +342,8 @@ lemma cup_homologyMap_linearYonedaObjMap_right {N' : C} (f : N ⟶ N') (μ' : M 
   rw [iCycles_cupCycles, iCycles_cupCycles, B.iCycles_cyclesMap_linearYonedaObjMap_apply k]
   exact (cupCochain_whiskerLeft_comp D f μ' p q n h _ _).symm
 
-/-- Changing the coefficients of a cup product along `g : P ⟶ P'` is cupping along the pairing
-`μ ≫ g`. -/
+/-- Changing the coefficients of a cup product along $`g : P \longrightarrow P'` is cupping along
+the pairing $`\mu \gg g`. -/
 lemma homologyMap_linearYonedaObjMap_cup {P' : C} (g : P ⟶ P') (p q n : ℕ) (h : p + q = n)
     (a : (A.linearYonedaObj k M).homology p) (b : (B.linearYonedaObj k N).homology q) :
     homologyMap (E.linearYonedaObjMap k g) n (cup k D μ p q n h a b) =
@@ -345,16 +366,20 @@ variable [Abelian C] [MonoidalCategory C] [MonoidalPreadditive C] {A B E : Chain
   {S S' : ShortComplex C} (hS : S.ShortExact) (hS' : S'.ShortExact) {P : C}
   (μ : S.X₂ ⊗ S'.X₂ ⟶ P) (μ₁₃ : S.X₁ ⊗ S'.X₃ ⟶ P) (μ₃₁ : S.X₃ ⊗ S'.X₁ ⟶ P)
 
-/-- **Moving a connecting morphism across a cup product.** Let
-`0 ⟶ M₁ ⟶ M₂ ⟶ M₃ ⟶ 0` and `0 ⟶ N₁ ⟶ N₂ ⟶ N₃ ⟶ 0` be short exact sequences of coefficients, with
-connecting morphisms `δ` on the cohomology of `Hom(A, -)` and `Hom(B, -)`, whose terms are
-projective. Let `μ : M₂ ⊗ N₂ ⟶ P` be a pairing whose restriction to `M₁ ⊗ N₂` factors through
-`μ₁₃ : M₁ ⊗ N₃ ⟶ P` and whose restriction to `M₂ ⊗ N₁` factors through `μ₃₁ : M₃ ⊗ N₁ ⟶ P`.
-Then for `x ∈ Hᵖ(Hom(A, M₃))` and `y ∈ H^q(Hom(B, N₃))`,
+/-- *Moving a connecting morphism across a cup product.* Let
+$`0 \longrightarrow M_1 \longrightarrow M_2 \longrightarrow M_3 \longrightarrow 0` and
+$`0 \longrightarrow N_1 \longrightarrow N_2 \longrightarrow N_3 \longrightarrow 0` be short exact
+sequences of coefficients, with connecting morphisms $`\delta` on the cohomology of
+$`\operatorname{Hom}(A, -)` and $`\operatorname{Hom}(B, -)`, whose terms are projective. Let
+$`\mu : M_2 \otimes N_2 \longrightarrow P` be a pairing whose restriction to $`M_1 \otimes N_2`
+factors through $`\mu_{13} : M_1 \otimes N_3 \longrightarrow P` and whose restriction to
+$`M_2 \otimes N_1` factors through $`\mu_{31} : M_3 \otimes N_1 \longrightarrow P`. Then for
+$`x \in H^p(\operatorname{Hom}(A, M_3))` and $`y \in H^q(\operatorname{Hom}(B, N_3))`,
 
-`δ x ⌣ y = (-1)^(p + 1) • x ⌣ δ y`   in `H^(p + q + 1)(Hom(E, P))`,
+$`\delta x \smile y = (-1)^{p + 1} \cdot x \smile \delta y` in
+$`H^{p + q + 1}(\operatorname{Hom}(E, P))`,
 
-the cup products being taken along `D` with the pairings `μ₁₃` and `μ₃₁`. -/
+the cup products being taken along {lean}`D` with the pairings {lean}`μ₁₃` and {lean}`μ₃₁`. -/
 theorem cup_δ_eq_zsmul (hμ₁₃ : (S.f ▷ S'.X₂) ≫ μ = (S.X₁ ◁ S'.g) ≫ μ₁₃)
     (hμ₃₁ : (S.X₂ ◁ S'.f) ≫ μ = (S.g ▷ S'.X₁) ≫ μ₃₁) (p q p' q' n : ℕ) (hp : p + 1 = p')
     (hq : q + 1 = q') (h₁ : p' + q = n) (h₂ : p + q' = n)
@@ -406,17 +431,24 @@ variable [Abelian C] [MonoidalCategory C] [MonoidalPreadditive C] {A B E : Chain
   (hS' : S'.ShortExact) (hS'' : S''.ShortExact) (μ : S.X₂ ⊗ S'.X₂ ⟶ S''.X₂)
   (μ₃₃ : S.X₃ ⊗ S'.X₃ ⟶ S''.X₃) (μ₁₃ : S.X₁ ⊗ S'.X₃ ⟶ S''.X₁) (μ₃₁ : S.X₃ ⊗ S'.X₁ ⟶ S''.X₁)
 
-/-- **The connecting morphism is a derivation of the cup product.** Let
-`0 ⟶ M₁ ⟶ M₂ ⟶ M₃ ⟶ 0`, `0 ⟶ N₁ ⟶ N₂ ⟶ N₃ ⟶ 0` and `0 ⟶ P₁ ⟶ P₂ ⟶ P₃ ⟶ 0` be short exact
-sequences of coefficients, with connecting morphisms `δ` on the cohomology of `Hom(A, -)`,
-`Hom(B, -)` and `Hom(E, -)`, whose terms are projective. Let `μ : M₂ ⊗ N₂ ⟶ P₂` be a pairing which
-induces `μ₃₃ : M₃ ⊗ N₃ ⟶ P₃` on the quotients, and whose restrictions to `M₁ ⊗ N₂` and `M₂ ⊗ N₁`
-factor through `μ₁₃ : M₁ ⊗ N₃ ⟶ P₁` and `μ₃₁ : M₃ ⊗ N₁ ⟶ P₁` followed by `P₁ ⟶ P₂`. Then for
-`x ∈ Hᵖ(Hom(A, M₃))` and `y ∈ H^q(Hom(B, N₃))`,
+/-- *The connecting morphism is a derivation of the cup product.* Let
+$`0 \longrightarrow M_1 \longrightarrow M_2 \longrightarrow M_3 \longrightarrow 0`,
+$`0 \longrightarrow N_1 \longrightarrow N_2 \longrightarrow N_3 \longrightarrow 0` and
+$`0 \longrightarrow P_1 \longrightarrow P_2 \longrightarrow P_3 \longrightarrow 0` be short exact
+sequences of coefficients, with connecting morphisms $`\delta` on the cohomology of
+$`\operatorname{Hom}(A, -)`, $`\operatorname{Hom}(B, -)` and $`\operatorname{Hom}(E, -)`, whose
+terms are projective. Let $`\mu : M_2 \otimes N_2 \longrightarrow P_2` be a pairing which induces
+$`\mu_{33} : M_3 \otimes N_3 \longrightarrow P_3` on the quotients, and whose restrictions to
+$`M_1 \otimes N_2` and $`M_2 \otimes N_1` factor through
+$`\mu_{13} : M_1 \otimes N_3 \longrightarrow P_1` and
+$`\mu_{31} : M_3 \otimes N_1 \longrightarrow P_1` followed by $`P_1 \longrightarrow P_2`. Then for
+$`x \in H^p(\operatorname{Hom}(A, M_3))` and $`y \in H^q(\operatorname{Hom}(B, N_3))`,
 
-`δ (x ⌣ y) = δ x ⌣ y + (-1)ᵖ • x ⌣ δ y`   in `H^(p + q + 1)(Hom(E, P₁))`,
+$`\delta (x \smile y) = \delta x \smile y + (-1)^p \cdot x \smile \delta y` in
+$`H^{p + q + 1}(\operatorname{Hom}(E, P_1))`,
 
-the cup products being taken along `D` with the pairings `μ₃₃`, `μ₁₃` and `μ₃₁`. -/
+the cup products being taken along {lean}`D` with the pairings {lean}`μ₃₃`, {lean}`μ₁₃` and
+{lean}`μ₃₁`. -/
 theorem δ_cup (hμ₃₃ : μ ≫ S''.g = (S.g ⊗ₘ S'.g) ≫ μ₃₃)
     (hμ₁₃ : (S.f ▷ S'.X₂) ≫ μ = (S.X₁ ◁ S'.g) ≫ μ₁₃ ≫ S''.f)
     (hμ₃₁ : (S.X₂ ◁ S'.f) ≫ μ = (S.g ▷ S'.X₁) ≫ μ₃₁ ≫ S''.f) (p q n : ℕ) (h : p + q = n)

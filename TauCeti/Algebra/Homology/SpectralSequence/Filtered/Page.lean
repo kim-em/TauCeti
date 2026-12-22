@@ -7,70 +7,76 @@ module
 
 public import TauCeti.Algebra.Homology.SpectralObject.Image
 public import TauCeti.Algebra.Homology.SpectralSequence.Filtered.FirstPage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pages of the spectral sequence of a filtered complex through representatives
 
-Let `G : EInt ⥤ CochainComplex C ℤ` be a functor whose transition maps are monomorphisms, for
-instance the functor `CochainComplex.filtrationFunctor F hF` of an increasing filtration `F` of a
-cochain complex `K`, and write `G_b/G_a` for the cokernel of `G_a ⟶ G_b`. On page `r ≥ 2` of the
-spectral sequence `CochainComplex.spectralSequence G`, the object at `(p, q)` is the image of the
-map
+Let $`G \colon \operatorname{EInt} \longrightarrow \operatorname{CochainComplex}(C, \mathbb{Z})` be
+a functor whose transition maps are monomorphisms, for instance the functor
+{name}`CochainComplex.filtrationFunctor` applied to $`F` and $`hF` of an increasing filtration $`F`
+of a cochain complex $`K`, and write $`G_b/G_a` for the cokernel of $`G_a \longrightarrow G_b`. On
+page $`r \ge 2` of the spectral sequence {name}`CochainComplex.spectralSequence` of $`G`, the object
+at $`(p, q)` is the image of the map
 
-`H^{p+q}(G_{q+1}/G_{q-r+2}) ⟶ H^{p+q}(G_{q+r-1}/G_q)`
+$`H^{p+q}(G_{q+1}/G_{q-r+2}) \longrightarrow H^{p+q}(G_{q+r-1}/G_q)`
 
-induced by the inclusions `G_{q-r+2} ⊆ G_q` and `G_{q+1} ⊆ G_{q+r-1}`
-(`CochainComplex.spectralSequencePageXIsoImage`). The map factors as the epimorphism
-`CochainComplex.toSpectralSequencePageX` onto the page object followed by the monomorphism
-`CochainComplex.fromSpectralSequencePageX`
-(`CochainComplex.toSpectralSequencePageX_fromSpectralSequencePageX`).
-So the elements of `H^{p+q}(G_{q+1}/G_{q-r+2})` represent the elements of the page object, and two
+induced by the inclusions $`G_{q-r+2} \subseteq G_q` and $`G_{q+1} \subseteq G_{q+r-1}`
+({forward}`CochainComplex.spectralSequencePageXIsoImage`). The map factors as the epimorphism
+{forward}`CochainComplex.toSpectralSequencePageX` onto the page object followed by the monomorphism
+{forward}`CochainComplex.fromSpectralSequencePageX`
+({forward}`CochainComplex.toSpectralSequencePageX_fromSpectralSequencePageX`).
+So the elements of $`H^{p+q}(G_{q+1}/G_{q-r+2})` represent the elements of the page object, and two
 representatives give the same element exactly when they have the same image in
-`H^{p+q}(G_{q+r-1}/G_q)`. For a filtration of a complex of modules, these representatives are the
-classes of the elements `x ∈ G_{q+1}` with `dx ∈ G_{q-r+2}`.
+$`H^{p+q}(G_{q+r-1}/G_q)`. For a filtration of a complex of modules, these representatives are the
+classes of the elements $`x \in G_{q+1}` with $`dx \in G_{q-r+2}`.
 
-The differential `d_r` from `(p, q)` to `(p + r, q - r + 1)` is computed on representatives
-(`CochainComplex.toSpectralSequencePageX_d`): it sends the element represented by
-`x ∈ H^{p+q}(G_{q+1}/G_{q-r+2})` to the element represented by
-`δ x ∈ H^{p+q+1}(G_{q-r+2}/G_{q-2r+3})`, where `δ` is the connecting map of the short exact
-sequence of quotients `G_{q-r+2}/G_{q-2r+3} ⟶ G_{q+1}/G_{q-2r+3} ⟶ G_{q+1}/G_{q-r+2}`.
-Concretely, for a filtration of a complex of modules and a representative given by `x ∈ G_{q+1}`
-with `dx ∈ G_{q-r+2}`, the image is represented by the class of `dx`. For `r = 2` the quotients are
-the graded pieces and `δ` is the connecting map of
-`CochainComplex.spectralSequence_first_page_d_eq`.
-Dually, `d_r` followed by `CochainComplex.fromSpectralSequencePageX` is
-`CochainComplex.fromSpectralSequencePageX` followed by the connecting map
-`H^{p+q}(G_{q+r-1}/G_q) ⟶ H^{p+q+1}(G_q/G_{q-r+1})`
-(`CochainComplex.d_fromSpectralSequencePageX`).
+The differential $`d_r` from $`(p, q)` to $`(p + r, q - r + 1)` is computed on representatives
+({forward}`CochainComplex.toSpectralSequencePageX_d`): it sends the element represented by
+$`x \in H^{p+q}(G_{q+1}/G_{q-r+2})` to the element represented by
+$`\delta x \in H^{p+q+1}(G_{q-r+2}/G_{q-2r+3})`, where $`\delta` is the connecting map of the short
+exact sequence of quotients
+$`G_{q-r+2}/G_{q-2r+3} \longrightarrow G_{q+1}/G_{q-2r+3} \longrightarrow G_{q+1}/G_{q-r+2}`.
+Concretely, for a filtration of a complex of modules and a representative given by $`x \in G_{q+1}`
+with $`dx \in G_{q-r+2}`, the image is represented by the class of $`dx`. For $`r = 2` the quotients
+are the graded pieces and $`\delta` is the connecting map of
+{name}`CochainComplex.spectralSequence_first_page_d_eq`. Dually, $`d_r` followed by
+{forward}`CochainComplex.fromSpectralSequencePageX` is
+{forward}`CochainComplex.fromSpectralSequencePageX` followed by the connecting map
+$`H^{p+q}(G_{q+r-1}/G_q) \longrightarrow H^{p+q+1}(G_q/G_{q-r+1})`
+({forward}`CochainComplex.d_fromSpectralSequencePageX`).
 
 The indices of the quotients are given as integers together with equations, so that the
 statements apply to any expressions for them.
 
 ## Main definitions
 
-* `CochainComplex.cokernelMapOfLE`: for `a ≤ b ≤ c`, the map `G_c/G_a ⟶ G_c/G_b` of quotients of
-  stages induced by `G_a ⟶ G_b`.
-* `CochainComplex.toSpectralSequencePageX`: the epimorphism from `H^n(G_{q+1}/G_{q-r+2})` onto the
-  object at `(p, q)` of page `r`.
-* `CochainComplex.fromSpectralSequencePageX`: the monomorphism from the object at `(p, q)` of
-  page `r` to `H^n(G_{q+r-1}/G_q)`.
-* `CochainComplex.spectralSequencePageXIsoImage`: the page object is the image of
-  `H^n(G_{q+1}/G_{q-r+2}) ⟶ H^n(G_{q+r-1}/G_q)`.
+* {forward}`CochainComplex.cokernelMapOfLE`: for $`a \le b \le c`, the map
+  $`G_c/G_a \longrightarrow G_c/G_b` of quotients of stages induced by $`G_a \longrightarrow G_b`.
+* {forward}`CochainComplex.toSpectralSequencePageX`: the epimorphism from $`H^n(G_{q+1}/G_{q-r+2})`
+  onto the object at $`(p, q)` of page $`r`.
+* {forward}`CochainComplex.fromSpectralSequencePageX`: the monomorphism from the object at $`(p, q)`
+  of page $`r` to $`H^n(G_{q+r-1}/G_q)`.
+* {forward}`CochainComplex.spectralSequencePageXIsoImage`: the page object is the image of
+  $`H^n(G_{q+1}/G_{q-r+2}) \longrightarrow H^n(G_{q+r-1}/G_q)`.
 
 ## Main results
 
-* `CochainComplex.toSpectralSequencePageX_fromSpectralSequencePageX`: the two maps compose to the
-  map induced by the inclusions.
-* `CochainComplex.toSpectralSequencePageX_eq`, `CochainComplex.fromSpectralSequencePageX_eq`: the
-  two maps through the spectral object, with any expressions for the indices and degrees.
-* `CochainComplex.toSpectralSequencePageX_d`, `CochainComplex.d_fromSpectralSequencePageX`: the
-  differentials on representatives.
+* {forward}`CochainComplex.toSpectralSequencePageX_fromSpectralSequencePageX`: the two maps compose
+  to the map induced by the inclusions.
+* {forward}`CochainComplex.toSpectralSequencePageX_eq`,
+  {forward}`CochainComplex.fromSpectralSequencePageX_eq`: the two maps through the spectral object,
+  with any expressions for the indices and degrees.
+* {forward}`CochainComplex.toSpectralSequencePageX_d`,
+  {forward}`CochainComplex.d_fromSpectralSequencePageX`: the differentials on representatives.
 
 ## References
 
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge Studies in Advanced
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge Studies in Advanced
   Mathematics 58, Cambridge University Press, 2001, §2.2, proof of Theorem 2.6.
-* C. A. Weibel, *An introduction to homological algebra*, Cambridge Studies in Advanced
+* C. A. Weibel, _An introduction to homological algebra_, Cambridge Studies in Advanced
   Mathematics 38, Cambridge University Press, 1994, §5.4.
 -/
 
@@ -84,16 +90,17 @@ namespace CochainComplex
 
 variable {C : Type*} [Category* C] [Abelian C] (G : EInt ⥤ CochainComplex C ℤ)
 
-/-- For stages `a ≤ b ≤ c`, the map `G_c/G_a ⟶ G_c/G_b` of quotients of stages of `G` induced by
-the transition map `G_a ⟶ G_b`. -/
+/-- For stages $`a \le b \le c`, the map $`G_c/G_a \longrightarrow G_c/G_b` of quotients of stages
+of {lean}`G` induced by the transition map $`G_a \longrightarrow G_b`. -/
 noncomputable abbrev cokernelMapOfLE {a b c : ℤ} (hab : a ≤ b) (hbc : b ≤ c) :
     cokernel (G.map (eIntHomOfLE (hab.trans hbc))) ⟶ cokernel (G.map (eIntHomOfLE hbc)) :=
   cokernel.map _ _ (G.map (eIntHomOfLE hab)) (𝟙 _) (by rw [Category.comp_id, ← G.map_comp]; rfl)
 
 variable [∀ {a b : EInt} (f : a ⟶ b), Mono (G.map f)]
 
-/-- The epimorphism from `H^n(G_{i₂}/G_{i₀})` onto the object at `pq = (p, q)` of page `r` of the
-spectral sequence of `G`, where `i₀ = q - r + 2`, `i₂ = q + 1` and `n = p + q`. -/
+/-- The epimorphism from $`H^n(G_{i_2}/G_{i_0})` onto the object at {lean}`pq` $`= (p, q)` of page
+{lean}`r` of the spectral sequence of {lean}`G`, where $`i_0 = q - r + 2`, $`i_2 = q + 1` and
+$`n = p + q`. -/
 noncomputable def toSpectralSequencePageX (r : ℤ) (hr : 2 ≤ r) (pq : ℤ × ℤ) (i₀ i₂ : ℤ)
     (h₀ : i₀ = pq.2 - r + 2) (h₂ : i₂ = pq.2 + 1) (n : ℤ) (hn : n = pq.1 + pq.2) :
     (cokernel (G.map (eIntHomOfLE (show i₀ ≤ i₂ by lia)))).homology n ⟶
@@ -113,8 +120,9 @@ instance (r : ℤ) (hr : 2 ≤ r) (pq : ℤ × ℤ) (i₀ i₂ : ℤ) (h₀ : i�
   rw [toSpectralSequencePageX]
   infer_instance
 
-/-- The monomorphism from the object at `pq = (p, q)` of page `r` of the spectral sequence of `G`
-to `H^n(G_{i₃}/G_{i₁})`, where `i₁ = q`, `i₃ = q + r - 1` and `n = p + q`. -/
+/-- The monomorphism from the object at {lean}`pq` $`= (p, q)` of page {lean}`r` of the spectral
+sequence of {lean}`G` to $`H^n(G_{i_3}/G_{i_1})`, where $`i_1 = q`, $`i_3 = q + r - 1` and
+$`n = p + q`. -/
 noncomputable def fromSpectralSequencePageX (r : ℤ) (hr : 2 ≤ r) (pq : ℤ × ℤ) (i₁ i₃ : ℤ)
     (h₁ : i₁ = pq.2) (h₃ : i₃ = pq.2 + r - 1) (n : ℤ) (hn : n = pq.1 + pq.2) :
     ((spectralSequence G).page r).X pq ⟶
@@ -133,9 +141,10 @@ instance (r : ℤ) (hr : 2 ≤ r) (pq : ℤ × ℤ) (i₁ i₃ : ℤ) (h₁ : i�
   rw [fromSpectralSequencePageX]
   infer_instance
 
-/-- The epimorphism `toSpectralSequencePageX` followed by the monomorphism
-`fromSpectralSequencePageX` is the map `H^n(G_{i₂}/G_{i₀}) ⟶ H^n(G_{i₃}/G_{i₁})` induced by the
-transition maps `G_{i₀} ⟶ G_{i₁}` and `G_{i₂} ⟶ G_{i₃}`. -/
+/-- The epimorphism {name}`toSpectralSequencePageX` followed by the monomorphism
+{name}`fromSpectralSequencePageX` is the map
+$`H^n(G_{i_2}/G_{i_0}) \longrightarrow H^n(G_{i_3}/G_{i_1})` induced by the transition maps
+$`G_{i_0} \longrightarrow G_{i_1}` and $`G_{i_2} \longrightarrow G_{i_3}`. -/
 @[reassoc (attr := simp)]
 lemma toSpectralSequencePageX_fromSpectralSequencePageX (r : ℤ) (hr : 2 ≤ r) (pq : ℤ × ℤ)
     (i₀ i₁ i₂ i₃ : ℤ) (h₀ : i₀ = pq.2 - r + 2) (h₁ : i₁ = pq.2) (h₂ : i₂ = pq.2 + 1)
@@ -153,10 +162,10 @@ lemma toSpectralSequencePageX_fromSpectralSequencePageX (r : ℤ) (hr : 2 ≤ r)
   -- inclusions `G_{i₀} ⟶ G_{i₁}` and `G_{i₂} ⟶ G_{i₃}` by definition.
   rfl
 
-/-- **The objects of the pages of the spectral sequence of `G` as images.** On page `r ≥ 2`, the
-object at `pq = (p, q)` is the image of the map `H^n(G_{i₂}/G_{i₀}) ⟶ H^n(G_{i₃}/G_{i₁})` induced by
-the transition maps, where `i₀ = q - r + 2`, `i₁ = q`, `i₂ = q + 1`, `i₃ = q + r - 1` and
-`n = p + q`. -/
+/-- *The objects of the pages of the spectral sequence of {lean}`G` as images.* On page $`r \ge 2`,
+the object at {lean}`pq` $`= (p, q)` is the image of the map
+$`H^n(G_{i_2}/G_{i_0}) \longrightarrow H^n(G_{i_3}/G_{i_1})` induced by the transition maps, where
+$`i_0 = q - r + 2`, $`i_1 = q`, $`i_2 = q + 1`, $`i_3 = q + r - 1` and $`n = p + q`. -/
 noncomputable def spectralSequencePageXIsoImage (r : ℤ) (hr : 2 ≤ r) (pq : ℤ × ℤ)
     (i₀ i₁ i₂ i₃ : ℤ) (h₀ : i₀ = pq.2 - r + 2) (h₁ : i₁ = pq.2) (h₂ : i₂ = pq.2 + 1)
     (h₃ : i₃ = pq.2 + r - 1) (n : ℤ) (hn : n = pq.1 + pq.2) :
@@ -169,8 +178,8 @@ noncomputable def spectralSequencePageXIsoImage (r : ℤ) (hr : 2 ≤ r) (pq : �
   image.isoStrongEpiMono _ _
     (toSpectralSequencePageX_fromSpectralSequencePageX G r hr pq i₀ i₁ i₂ i₃ h₀ h₁ h₂ h₃ n hn)
 
-/-- Through `spectralSequencePageXIsoImage`, the epimorphism `toSpectralSequencePageX` is the
-factorization through the image. -/
+/-- Through {name}`spectralSequencePageXIsoImage`, the epimorphism {name}`toSpectralSequencePageX`
+is the factorization through the image. -/
 @[reassoc (attr := simp)]
 lemma toSpectralSequencePageX_spectralSequencePageXIsoImage_hom (r : ℤ) (hr : 2 ≤ r)
     (pq : ℤ × ℤ) (i₀ i₁ i₂ i₃ : ℤ) (h₀ : i₀ = pq.2 - r + 2) (h₁ : i₁ = pq.2)
@@ -180,8 +189,8 @@ lemma toSpectralSequencePageX_spectralSequencePageXIsoImage_hom (r : ℤ) (hr : 
       factorThruImage _ := by
   simp [← cancel_mono (image.ι _), spectralSequencePageXIsoImage]
 
-/-- Through `spectralSequencePageXIsoImage`, the monomorphism `fromSpectralSequencePageX` is the
-inclusion of the image. -/
+/-- Through {name}`spectralSequencePageXIsoImage`, the monomorphism
+{name}`fromSpectralSequencePageX` is the inclusion of the image. -/
 @[reassoc (attr := simp)]
 lemma spectralSequencePageXIsoImage_hom_ι (r : ℤ) (hr : 2 ≤ r) (pq : ℤ × ℤ)
     (i₀ i₁ i₂ i₃ : ℤ) (h₀ : i₀ = pq.2 - r + 2) (h₁ : i₁ = pq.2) (h₂ : i₂ = pq.2 + 1)
@@ -192,8 +201,9 @@ lemma spectralSequencePageXIsoImage_hom_ι (r : ℤ) (hr : 2 ≤ r) (pq : ℤ ×
   image.isoStrongEpiMono_hom_comp_ι _ _
     (toSpectralSequencePageX_fromSpectralSequencePageX G r hr pq i₀ i₁ i₂ i₃ h₀ h₁ h₂ h₃ n hn)
 
-/-- `toSpectralSequencePageX` computed with other expressions `j₁`, `j₃`, `m₀` and `m₂` for the
-indices `q` and `q + r - 1` of the page object and for the degrees `n - 1` and `n + 1`. -/
+/-- {name}`toSpectralSequencePageX` computed with other expressions {lean}`j₁`, {lean}`j₃`,
+{lean}`m₀` and {lean}`m₂` for the indices $`q` and $`q + r - 1` of the page object and for the
+degrees $`n - 1` and $`n + 1`. -/
 lemma toSpectralSequencePageX_eq (r : ℤ) (hr : 2 ≤ r) (pq : ℤ × ℤ) (i₀ i₂ : ℤ)
     (h₀ : i₀ = pq.2 - r + 2) (h₂ : i₂ = pq.2 + 1) (n : ℤ) (hn : n = pq.1 + pq.2) (j₁ j₃ : ℤ)
     (h₁ : j₁ = pq.2) (h₃ : j₃ = pq.2 + r - 1) (m₀ m₂ : ℤ) (hm₀ : m₀ = n - 1)
@@ -209,8 +219,9 @@ lemma toSpectralSequencePageX_eq (r : ℤ) (hr : 2 ≤ r) (pq : ℤ × ℤ) (i�
   subst h₁ h₃ hm₀ hm₂
   rfl
 
-/-- `fromSpectralSequencePageX` computed with other expressions `j₀`, `j₂`, `m₀` and `m₂` for the
-indices `q - r + 2` and `q + 1` of the page object and for the degrees `n - 1` and `n + 1`. -/
+/-- {name}`fromSpectralSequencePageX` computed with other expressions {lean}`j₀`, {lean}`j₂`,
+{lean}`m₀` and {lean}`m₂` for the indices $`q - r + 2` and $`q + 1` of the page object and for the
+degrees $`n - 1` and $`n + 1`. -/
 lemma fromSpectralSequencePageX_eq (r : ℤ) (hr : 2 ≤ r) (pq : ℤ × ℤ) (i₁ i₃ : ℤ)
     (h₁ : i₁ = pq.2) (h₃ : i₃ = pq.2 + r - 1) (n : ℤ) (hn : n = pq.1 + pq.2) (j₀ j₂ : ℤ)
     (h₀ : j₀ = pq.2 - r + 2) (h₂ : j₂ = pq.2 + 1) (m₀ m₂ : ℤ) (hm₀ : m₀ = n - 1)
@@ -226,11 +237,11 @@ lemma fromSpectralSequencePageX_eq (r : ℤ) (hr : 2 ≤ r) (pq : ℤ × ℤ) (i
   subst h₀ h₂ hm₀ hm₂
   rfl
 
-/-- **The differentials of the spectral sequence of `G` on representatives.** On page `r ≥ 2`, the
-differential from `(p, q)` to `(p + r, q - r + 1)` sends the element represented by
-`x ∈ H^n(G_c/G_b)` to the element represented by `δ x ∈ H^{n+1}(G_b/G_a)`, where `a = q - 2r + 3`,
-`b = q - r + 2`, `c = q + 1`, `n = p + q`, and `δ` is the connecting map of the short exact
-sequence `G_b/G_a ⟶ G_c/G_a ⟶ G_c/G_b`. -/
+/-- *The differentials of the spectral sequence of {lean}`G` on representatives.* On page
+$`r \ge 2`, the differential from $`(p, q)` to $`(p + r, q - r + 1)` sends the element represented
+by $`x \in H^n(G_c/G_b)` to the element represented by $`\delta x \in H^{n+1}(G_b/G_a)`, where
+$`a = q - 2r + 3`, $`b = q - r + 2`, $`c = q + 1`, $`n = p + q`, and $`\delta` is the connecting map
+of the short exact sequence $`G_b/G_a \longrightarrow G_c/G_a \longrightarrow G_c/G_b`. -/
 @[reassoc]
 theorem toSpectralSequencePageX_d (r : ℤ) (hr : 2 ≤ r) (p q a b c : ℤ) (ha : a = q - 2 * r + 3)
     (hb : b = q - r + 2) (hc : c = q + 1) (n : ℤ) (hn : n = p + q) :
@@ -258,12 +269,12 @@ theorem toSpectralSequencePageX_d (r : ℤ) (hr : 2 ≤ r) (p q a b c : ℤ) (ha
     (p + q - 1) (p + q) (p + q + 1) (p + q + 2) rfl,
     spectralObjectHIsoCokernel_inv_comp_spectralObject_δ_assoc]
 
-/-- **The differentials of the spectral sequence of `G`, dually.** On page `r ≥ 2`, the
-differential from `(p, q)` to `(p + r, q - r + 1)` followed by
-`fromSpectralSequencePageX : E_r^{p+r,q-r+1} ⟶ H^{n+1}(G_b/G_a)` is
-`fromSpectralSequencePageX : E_r^{p,q} ⟶ H^n(G_c/G_b)` followed by the connecting map `δ` of the
-short exact sequence `G_b/G_a ⟶ G_c/G_a ⟶ G_c/G_b`, where `a = q - r + 1`, `b = q`,
-`c = q + r - 1` and `n = p + q`. -/
+/-- *The differentials of the spectral sequence of {lean}`G`, dually.* On page $`r \ge 2`, the
+differential from $`(p, q)` to $`(p + r, q - r + 1)` followed by {name}`fromSpectralSequencePageX`
+$`\colon E_r^{p+r,q-r+1} \longrightarrow H^{n+1}(G_b/G_a)` is {name}`fromSpectralSequencePageX`
+$`\colon E_r^{p,q} \longrightarrow H^n(G_c/G_b)` followed by the connecting map $`\delta` of the
+short exact sequence $`G_b/G_a \longrightarrow G_c/G_a \longrightarrow G_c/G_b`, where
+$`a = q - r + 1`, $`b = q`, $`c = q + r - 1` and $`n = p + q`. -/
 @[reassoc]
 theorem d_fromSpectralSequencePageX (r : ℤ) (hr : 2 ≤ r) (p q a b c : ℤ) (ha : a = q - r + 1)
     (hb : b = q) (hc : c = q + r - 1) (n : ℤ) (hn : n = p + q) :

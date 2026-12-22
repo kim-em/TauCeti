@@ -8,32 +8,37 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.ChangeOfRings
 public import TauCeti.Algebra.Homology.ModuleCat.KFlat.BaseChange
 public import TauCeti.Algebra.Homology.ModuleCat.Perfect.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of perfect complexes
 
-Let `f : R →+* S` be a homomorphism of commutative rings. Derived extension of scalars
-`- ⊗^L_R S : D(R) ⥤ D(S)` carries perfect complexes to perfect complexes
-(`TauCeti.DerivedDeRham.IsPerfect.baseChange`). A perfect complex `K` is represented by a bounded
-complex `P` of finitely generated projective `R`-modules. Such a `P` is K-flat, so termwise
-extension of scalars `S ⊗_R P` computes `K ⊗^L_R S`, and `S ⊗_R P` is again a bounded complex of
-finitely generated projective `S`-modules. The statement holds for every left derived functor of
-termwise scalar extension, in particular for `TauCeti.derivedExtendScalars f`.
+Let $`f : R \to S` be a homomorphism of commutative rings. Derived extension of scalars
+$`- \otimes^{L}_R S : D(R) \to D(S)` carries perfect complexes to perfect complexes
+({forward}`TauCeti.DerivedDeRham.IsPerfect.baseChange`). A perfect complex $`K` is represented by a
+bounded complex $`P` of finitely generated projective $`R`-modules. Such a $`P` is K-flat, so
+termwise extension of scalars $`S \otimes_R P` computes $`K \otimes^{L}_R S`, and $`S \otimes_R P`
+is again a bounded complex of finitely generated projective $`S`-modules. The statement holds for
+every left derived functor of termwise scalar extension, in particular for
+{name}`TauCeti.derivedExtendScalars` applied to $`f`.
 
-Consequently, termwise extension of scalars of any K-flat model of a perfect complex, for
-instance a bounded-above complex of flat modules
-(`CochainComplex.isKFlat_of_boundedAbove_flat_moduleCat`), is perfect
-(`CochainComplex.isPerfect_Q_obj_complexBaseChange_obj`). Some flatness of the model is needed:
-the acyclic complex of `ℤ/4`-modules with every term `ℤ/4` and every differential multiplication
-by `2` is zero, hence perfect, in `D(ℤ/4)`, but its termwise reduction modulo `2` has zero
-differentials and cohomology `ℤ/2` in every degree, so it is not perfect.
+Consequently, termwise extension of scalars of any K-flat model of a perfect complex, for instance a
+bounded-above complex of flat modules
+({name}`CochainComplex.isKFlat_of_boundedAbove_flat_moduleCat`), is perfect
+({forward}`CochainComplex.isPerfect_Q_obj_complexBaseChange_obj`). Some flatness of the model is
+needed: the acyclic complex of $`\mathbb{Z}/4`-modules with every term $`\mathbb{Z}/4` and every
+differential multiplication by $`2` is zero, hence perfect, in $`D(\mathbb{Z}/4)`, but its termwise
+reduction modulo $`2` has zero differentials and cohomology $`\mathbb{Z}/2` in every degree, so it
+is not perfect.
 
 ## Main results
 
-* `TauCeti.DerivedDeRham.IsPerfect.baseChange`: every left derived functor of termwise scalar
-  extension along `f` sends perfect complexes to perfect complexes.
-* `CochainComplex.isPerfect_Q_obj_complexBaseChange_obj`: the termwise scalar extension of a
-  K-flat complex representing a perfect complex is perfect.
+* {forward}`TauCeti.DerivedDeRham.IsPerfect.baseChange`: every left derived functor of termwise
+  scalar extension along $`f` sends perfect complexes to perfect complexes.
+* {forward}`CochainComplex.isPerfect_Q_obj_complexBaseChange_obj`: the termwise scalar extension of
+  a K-flat complex representing a perfect complex is perfect.
 
 ## References
 
@@ -53,10 +58,10 @@ variable {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S)
 
 namespace TauCeti.DerivedDeRham
 
-/-- **Base change of perfect complexes.** For a homomorphism `f : R →+* S` of commutative rings,
-every left derived functor `(G, α)` of termwise scalar extension along `f`, such as
-`TauCeti.derivedExtendScalars f`, sends perfect complexes of `R`-modules to perfect complexes of
-`S`-modules. -/
+/-- *Base change of perfect complexes.* For a homomorphism {lean}`f : R →+* S` of commutative rings,
+every left derived functor $`(G, \alpha)` of termwise scalar extension along {lean}`f`, such as
+{lean}`TauCeti.derivedExtendScalars f`, sends perfect complexes of {lean}`R`-modules to perfect
+complexes of {lean}`S`-modules. -/
 theorem IsPerfect.baseChange {K : DerivedCategory (ModuleCat.{u} R)} (hK : IsPerfect R K)
     (G : DerivedCategory (ModuleCat.{u} R) ⥤ DerivedCategory (ModuleCat.{u} S))
     (α : Q ⋙ G ⟶ complexBaseChange f ⋙ Q)
@@ -83,10 +88,10 @@ namespace CochainComplex
 
 open TauCeti TauCeti.DerivedDeRham
 
-/-- **Termwise base change of a K-flat model of a perfect complex.** If a K-flat complex `P` of
-`R`-modules, for instance a bounded-above complex of flat modules, represents a perfect complex,
-then its termwise scalar extension along `f : R →+* S` represents a perfect complex of
-`S`-modules. -/
+/-- *Termwise base change of a K-flat model of a perfect complex.* If a K-flat complex {lean}`P` of
+{lean}`R`-modules, for instance a bounded-above complex of flat modules, represents a perfect
+complex, then its termwise scalar extension along {lean}`f : R →+* S` represents a perfect complex
+of {lean}`S`-modules. -/
 theorem isPerfect_Q_obj_complexBaseChange_obj (P : CochainComplex (ModuleCat.{u} R) ℤ)
     [P.IsKFlat] (hP : IsPerfect R (Q.obj P)) :
     IsPerfect S (Q.obj ((complexBaseChange f).obj P)) :=

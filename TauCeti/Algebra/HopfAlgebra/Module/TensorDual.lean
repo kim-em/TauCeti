@@ -8,17 +8,19 @@ module
 public import TauCeti.Algebra.HopfAlgebra.Module.Dual
 import TauCeti.Algebra.HopfAlgebra.Antipode
 
+set_option doc.verso true
+
 /-!
 # Reversed tensor products of contragredient modules
 
 The dual of a tensor product of finite projective Hopf modules is the reversed tensor
 product of their duals. The comparison extends the ordinary product of functionals and
 is an intertwiner because the antipode reverses the coproduct. Its underlying linear
-equivalence uses Mathlib’s `TensorProduct.dualDistribEquiv`.
+equivalence uses Mathlib’s {name}`TensorProduct.dualDistribEquiv`.
 
 ## References
 
-* C. Kassel, *Quantum Groups*, Section III.3, for contragredient modules.
+* C. Kassel, _Quantum Groups_, Section III.3, for contragredient modules.
 -/
 
 public noncomputable section
@@ -63,8 +65,8 @@ private theorem tensorDualLinearEquiv_smul (a : H) (t : Tensor k H (Dual k H N) 
       simp [tensorDualLinearEquiv_tmul, r]
 
 /-- The reversed tensor product of contragredients is the contragredient of the tensor
-product, with its coproduct action. On pure tensors it sends `φ ⊗ ψ` to
-`x ⊗ y ↦ ψ(x) φ(y)`. -/
+product, with its coproduct action. On pure tensors it sends $`\varphi \otimes \psi` to
+$`x \otimes y \mapsto \psi(x) \varphi(y)`. -/
 def tensorDualEquiv :
     Tensor k H (Dual k H N) (Dual k H M) ≃ₗ[H] Dual k H (Tensor k H M N) :=
   { tensorDualLinearEquiv k H M N with

@@ -16,68 +16,76 @@ import TauCeti.Algebra.Homology.ShortComplex.Splitting
 import TauCeti.Data.Fin.Tuple.Basic
 import TauCeti.LinearAlgebra.Alternating.Append
 import TauCeti.LinearAlgebra.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicativity of Reidemeister torsion with homology bases
 
-Let `0 ⟶ S.X₁ ⟶ S.X₂ ⟶ S.X₃ ⟶ 0` be a short exact sequence of `ℤ`-graded chain complexes of
-vector spaces over a field `F`, with compatible chain bases `(c₁, c₃, c₂)` and chosen homology
-bases `(h₁, h₂, h₃)`. Its long exact homology sequence is the acyclic chain complex
-`CategoryTheory.ShortComplex.ShortExact.homologySequenceComplex`, with `Hᵢ(S.X₁)`, `Hᵢ(S.X₂)` and
-`Hᵢ(S.X₃)` in degrees `3i + 2`, `3i + 1` and `3i`, based by
-`ChainComplex.interleave.basis _ _ _ h₁ h₂ h₃`.
+Let $`0 \to X_1 \to X_2 \to X_3 \to 0` (the short complex $`S`) be a short exact sequence of
+$`\mathbb{Z}`-graded chain complexes of vector spaces over a field $`F`, with compatible chain bases
+$`(c_1, c_3, c_2)` and chosen homology bases $`(h_1, h_2, h_3)`. Its long exact homology sequence is
+the acyclic chain complex {name}`CategoryTheory.ShortComplex.ShortExact.homologySequenceComplex`,
+with $`H_i(X_1)`, $`H_i(X_2)` and $`H_i(X_3)` in degrees $`3i + 2`, $`3i + 1` and $`3i`, based by
+the interleaved basis built from $`h_1`, $`h_2` and $`h_3`.
 
 This file proves Milnor's multiplicativity formula
-(`HomologicalComplex.reidemeisterTorsionWithHomology_eq_mul_of_shortExact`):
+({forward}`HomologicalComplex.reidemeisterTorsionWithHomology_eq_mul_of_shortExact`):
 
-`τ(S.X₂, c₂, h₂) = ε · τ(S.X₁, c₁, h₁) · τ(S.X₃, c₃, h₃) · τ(H, (h₁, h₂, h₃))`,
+$`\tau(X_2, c_2, h_2) = \varepsilon \cdot \tau(X_1, c_1, h_1) \cdot \tau(X_3, c_3, h_3) \cdot \tau(H, (h_1, h_2, h_3))`,
 
-where `H` is the based long exact homology sequence and `ε` is the Koszul sign recording the block
-exchanges between the boundaries of `S.X₃` and `S.X₁` and the images of the induced maps on
-homology: in degree `j + 1`, the exponent of `-1` is
-`dim B₃,ⱼ₊₁ · dim im Hⱼ₊₁(S.f) + (dim B₃,ⱼ₊₁ + dim im Hⱼ₊₁(S.g)) · dim B₁,ⱼ`.
+where $`H` is the based long exact homology sequence and $`\varepsilon` is the Koszul sign recording
+the block exchanges between the boundaries of $`X_3` and $`X_1` and the images of the induced maps
+on homology: in degree $`j + 1`, the exponent of $`-1` is
+$`\dim B_{3,j+1} \cdot \dim \operatorname{im} H_{j+1}(f) + (\dim B_{3,j+1} + \dim \operatorname{im} H_{j+1}(g)) \cdot \dim B_{1,j}`.
 
-When the homology ranks have finite support, the torsion `τ(H, (h₁, h₂, h₃))` is nonzero
-(`CategoryTheory.ShortComplex.ShortExact.reidemeisterTorsion_homologySequenceComplex_ne_zero`).
-Replacing `(h₁, h₂, h₃)` by `(h₁', h₂', h₃')` multiplies `τ(H, (h₁, h₂, h₃))` by the alternating
-product of the three basis-change determinants
-(`reidemeisterTorsion_homologySequenceComplex_eq_mul_finprod_det`), specializing the general
-interleaved-complex torsion formulas in `TauCeti.Algebra.Homology.ReidemeisterTorsion.Interleave`.
+When the homology ranks have finite support, the torsion $`\tau(H, (h_1, h_2, h_3))` is nonzero
+({forward}`CategoryTheory.ShortComplex.ShortExact.reidemeisterTorsion_homologySequenceComplex_ne_zero`).
+Replacing $`(h_1, h_2, h_3)` by $`(h_1', h_2', h_3')` multiplies $`\tau(H, (h_1, h_2, h_3))` by the
+alternating product of the three basis-change determinants
+({forward (full := CategoryTheory.ShortComplex.ShortExact.reidemeisterTorsion_homologySequenceComplex_eq_mul_finprod_det)}`reidemeisterTorsion_homologySequenceComplex_eq_mul_finprod_det`),
+specializing the general interleaved-complex torsion formulas in
+{module}`TauCeti.Algebra.Homology.ReidemeisterTorsion.Interleave`.
 
-When the homology bases `(h₁, h₃, h₂)` are compatible in every degree—so that `h₂ i` lists the
-images under `Hᵢ(S.f)` of `h₁ i` followed by lifts through `Hᵢ(S.g)` of `h₃ i`—the connecting
-morphisms vanish; when in addition the homology ranks have finite support, `τ(H) = 1`
-(`CategoryTheory.ShortComplex.ShortExact.reidemeisterTorsion_homologySequenceComplex_eq_one`), and
-in general the torsion of `S.X₂` is `ε · τ(S.X₁) · τ(S.X₃)`
-(`HomologicalComplex.reidemeisterTorsionWithHomology_eq_mul_of_shortExact_of_homology`, with both
-sides vanishing when `S.X₂` is unbounded). This specializes further to short exact sequences with
-one acyclic outer term
-(`HomologicalComplex.reidemeisterTorsionWithHomology_eq_mul_of_shortExact_of_acyclic_X₃`,
-`HomologicalComplex.reidemeisterTorsionWithHomology_eq_mul_of_shortExact_of_acyclic_X₁`) and to
-biproducts `C₁ ⊞ C₃` (`HomologicalComplex.reidemeisterTorsionWithHomology_biprod`).
+When the homology bases $`(h_1, h_3, h_2)` are compatible in every degree—so that $`h_2 i` lists the
+images under $`H_i(f)` of $`h_1 i` followed by lifts through $`H_i(g)` of $`h_3 i`—the connecting
+morphisms vanish; when in addition the homology ranks have finite support, $`\tau(H) = 1`
+({forward}`CategoryTheory.ShortComplex.ShortExact.reidemeisterTorsion_homologySequenceComplex_eq_one`),
+and in general the torsion of $`X_2` is $`\varepsilon \cdot \tau(X_1) \cdot \tau(X_3)`
+({forward}`HomologicalComplex.reidemeisterTorsionWithHomology_eq_mul_of_shortExact_of_homology`,
+with both sides vanishing when $`X_2` is unbounded). This specializes further to short exact
+sequences with one acyclic outer term
+({forward}`HomologicalComplex.reidemeisterTorsionWithHomology_eq_mul_of_shortExact_of_acyclic_X₃`,
+{forward}`HomologicalComplex.reidemeisterTorsionWithHomology_eq_mul_of_shortExact_of_acyclic_X₁`)
+and to biproducts $`C_1 \boxplus C_3`
+({forward}`HomologicalComplex.reidemeisterTorsionWithHomology_biprod`).
 
 ## Main declarations
 
-* `CategoryTheory.ShortComplex.ShortExact.reidemeisterTorsion_homologySequenceComplex_ne_zero`,
-  `reidemeisterTorsion_homologySequenceComplex_eq_mul_finprod_det`, and
-  `reidemeisterTorsion_homologySequenceComplex_eq_one`: nonvanishing (when the homology ranks have
-  finite support), basis change, and triviality (for compatible homology bases of finitely
-  supported rank) of the torsion of the based long exact homology sequence.
-* `HomologicalComplex.reidemeisterTorsionWithHomology_eq_mul_of_shortExact`: Milnor's
+* {forward}`CategoryTheory.ShortComplex.ShortExact.reidemeisterTorsion_homologySequenceComplex_ne_zero`,
+  {forward (full := CategoryTheory.ShortComplex.ShortExact.reidemeisterTorsion_homologySequenceComplex_eq_mul_finprod_det)}`reidemeisterTorsion_homologySequenceComplex_eq_mul_finprod_det`,
+  and
+  {forward (full := CategoryTheory.ShortComplex.ShortExact.reidemeisterTorsion_homologySequenceComplex_eq_one)}`reidemeisterTorsion_homologySequenceComplex_eq_one`:
+  nonvanishing (when the homology ranks have finite support), basis change, and triviality (for
+  compatible homology bases of finitely supported rank) of the torsion of the based long exact
+  homology sequence.
+* {forward}`HomologicalComplex.reidemeisterTorsionWithHomology_eq_mul_of_shortExact`: Milnor's
   multiplicativity formula for torsion with homology bases in a short exact sequence.
-* `HomologicalComplex.reidemeisterTorsionWithHomology_eq_mul_of_shortExact_of_homology`: the case
-  of compatible homology bases.
-* `HomologicalComplex.reidemeisterTorsionWithHomology_eq_mul_of_shortExact_of_acyclic_X₃` and
-  `HomologicalComplex.reidemeisterTorsionWithHomology_eq_mul_of_shortExact_of_acyclic_X₁`: the
-  cases where one outer complex is acyclic.
-* `HomologicalComplex.reidemeisterTorsionWithHomology_biprod`: the torsion with homology bases of a
-  direct sum `C₁ ⊞ C₃`.
+* {forward}`HomologicalComplex.reidemeisterTorsionWithHomology_eq_mul_of_shortExact_of_homology`:
+  the case of compatible homology bases.
+* {forward}`HomologicalComplex.reidemeisterTorsionWithHomology_eq_mul_of_shortExact_of_acyclic_X₃`
+  and
+  {forward}`HomologicalComplex.reidemeisterTorsionWithHomology_eq_mul_of_shortExact_of_acyclic_X₁`:
+  the cases where one outer complex is acyclic.
+* {forward}`HomologicalComplex.reidemeisterTorsionWithHomology_biprod`: the torsion with homology
+  bases of a direct sum $`C_1 \boxplus C_3`.
 
 ## References
 
-* J. Milnor, *Whitehead torsion*, Bull. Amer. Math. Soc. 72 (1966), §3, Theorem 3.2.
-* V. Turaev, *Introduction to combinatorial torsions*, Birkhäuser 2001, Theorem 1.14.
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*, Forum Math. 14 (2002),
+* J. Milnor, _Whitehead torsion_, Bull. Amer. Math. Soc. 72 (1966), §3, Theorem 3.2.
+* V. Turaev, _Introduction to combinatorial torsions_, Birkhäuser 2001, Theorem 1.14.
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_, Forum Math. 14 (2002),
   Appendix A, Proposition A.2.
 -/
 
@@ -105,9 +113,9 @@ theorem reidemeisterTorsion_homologySequenceComplex_ne_zero {m₁ m₂ m₃ : �
     (ChainComplex.interleave.finite_setOf_rank_ne_zero h₁ h₂ h₃)
     hS.acyclic_homologySequenceComplex
 
-/-- Replacing the homology bases `(b₁, b₂, b₃)` in the based long exact homology sequence by
-`(b₁', b₂', b₃')` multiplies its Reidemeister torsion by the alternating determinants of the three
-families. -/
+/-- Replacing the homology bases $`(b_1, b_2, b_3)` in the based long exact homology sequence by
+$`(b_1', b_2', b_3')` multiplies its Reidemeister torsion by the alternating determinants of the
+three families. -/
 theorem reidemeisterTorsion_homologySequenceComplex_eq_mul_finprod_det {m₁ m₂ m₃ : ℤ → ℕ}
     (b₁ b₁' : ∀ i, Basis (Fin (m₁ i)) F (S.X₁.homology i))
     (b₂ b₂' : ∀ i, Basis (Fin (m₂ i)) F (S.X₂.homology i))
@@ -124,10 +132,10 @@ theorem reidemeisterTorsion_homologySequenceComplex_eq_mul_finprod_det {m₁ m�
     (g := fun i ↦ HomologicalComplex.homologyMap S.g i)
     (δ := fun i ↦ hS.δ (i + 1) i rfl) _ _ _ b₁ b₁' b₂ b₂' b₃ b₃'
 
-/-- When the homology bases `(b₁, b₃, b₂)` of a short exact sequence of chain complexes are
-compatible in every degree—so that `b₂ i` consists of the images under `Hᵢ(S.f)` of `b₁ i`
-followed by lifts through `Hᵢ(S.g)` of `b₃ i`—and the homology ranks have finite support, the
-based long exact homology sequence has Reidemeister torsion `1`. -/
+/-- When the homology bases $`(b_1, b_3, b_2)` of a short exact sequence of chain complexes are
+compatible in every degree—so that $`b_2 i` consists of the images under $`H_i(f)` of $`b_1 i`
+followed by lifts through $`H_i(g)` of $`b_3 i`—and the homology ranks have finite support, the
+based long exact homology sequence has Reidemeister torsion $`1`. -/
 theorem reidemeisterTorsion_homologySequenceComplex_eq_one {m₁ m₃ : ℤ → ℕ}
     (b₁ : ∀ i, Basis (Fin (m₁ i)) F (S.X₁.homology i))
     (b₃ : ∀ i, Basis (Fin (m₃ i)) F (S.X₃.homology i))
@@ -190,9 +198,10 @@ section BoundaryBasis
 variable {S : ShortComplex (ChainComplex (ModuleCat F) ℤ)} (hS : S.ShortExact) {j : ℤ}
   {p₁ r₁ p₃ : ℕ}
 
-/-- The basis of the boundaries `B₂,ⱼ ⊆ S.X₂.X j` assembled from a basis `b₁` of `B₁,ⱼ`, cycles
-`z₁` of `S.X₁` whose classes form a basis `u₁` of `im δⱼ` and whose images in `S.X₂` are the
-boundaries of `w`, and lifts `t` to `S.X₂.X (j + 1)` of lifts of a basis `b₃` of `B₃,ⱼ`. -/
+/-- The basis of the boundaries $`B_{2,j}` ⊆ {lean}`S.X₂.X j` assembled from a basis {lean}`b₁` of
+$`B_{1,j}`, cycles {lean}`z₁` of {lean}`S.X₁` whose classes form a basis {lean}`u₁` of
+$`im \delta_j` and whose images in {lean}`S.X₂` are the boundaries of {lean}`w`, and lifts {lean}`t`
+to {lean}`S.X₂.X (j + 1)` of lifts of a basis {lean}`b₃` of $`B_{3,j}`. -/
 private def shortExactBoundaryBasisWithHomology
     (hf : Function.Injective (S.f.f j).hom) (hfg : Function.Exact (S.f.f j).hom (S.g.f j).hom)
     (b₁ : Basis (Fin p₁) F (LinearMap.range (S.X₁.d (j + 1) j).hom))
@@ -257,10 +266,10 @@ private theorem coe_shortExactBoundaryBasisWithHomology_d
 
 end BoundaryBasis
 
-/-- The bracket of `S.X₂` in degree `j + 1`, computed with `shortExactBoundaryBasisWithHomology`
-and homology representatives adapted to the long exact homology sequence, equals the product of the
-corresponding brackets of `S.X₁` and `S.X₃` up to the six-block Koszul sign
-`(-1) ^ (p₃₁ * r₂₁ + (p₃₁ + r₃₁) * p₁₀)`. -/
+/-- The bracket of {lean}`S.X₂` in degree $`j + 1`, computed with
+{name}`shortExactBoundaryBasisWithHomology` and homology representatives adapted to the long exact
+homology sequence, equals the product of the corresponding brackets of {lean}`S.X₁` and {lean}`S.X₃`
+up to the six-block Koszul sign $`(-1)^{p_{31} \cdot r_{21} + (p_{31} + r_{31}) \cdot p_{10}}`. -/
 private theorem torsionBracketWithHomology_shortExact
     {S : ShortComplex (ChainComplex (ModuleCat F) ℤ)} (hS : S.ShortExact)
     {n₁ n₃ : ℤ → ℕ}
@@ -465,9 +474,9 @@ private theorem reidemeisterTorsionWithHomology_eq_mul_of_not_finite
     simp [reidemeisterTorsionWithHomology_of_not_finite C₃ c₃ h₃ hn₃]
   · simp [reidemeisterTorsionWithHomology_of_not_finite C₁ c₁ h₁ hn₁]
 
-/-- Multiplying the six-block bracket identity over `j : ℤ` relates `τ(S.X₂, c₂, h₂')` to
-`τ(S.X₁, c₁, h₁') · τ(S.X₃, c₃, h₃')` for homology bases `(h₁', h₂', h₃')` represented by
-simultaneously lifted cycles. -/
+/-- Multiplying the six-block bracket identity over $`j : \mathbb{Z}` relates
+$`\tau(X_2, c_2, h_2')` to $`\tau(X_1, c_1, h_1') \cdot \tau(X_3, c_3, h_3')` for homology bases
+$`(h_1', h_2', h_3')` represented by simultaneously lifted cycles. -/
 private theorem reidemeisterTorsionWithHomology_eq_mul_of_adapted_cycles
     {S : ShortComplex (ChainComplex (ModuleCat F) ℤ)} (hS : S.ShortExact)
     {n₁ n₃ m₁ m₂ m₃ r₁ r₂ r₃ : ℤ → ℕ}
@@ -590,10 +599,11 @@ private theorem reidemeisterTorsionWithHomology_eq_mul_of_adapted_cycles
   congr 1
   rcases Int.units_eq_one_or j.negOnePow with hj | hj <;> simp [hj, ← inv_pow]
 
-/-- For a bounded short exact sequence of chain complexes with compatible chain bases `(c₁, c₃, c₂)`
-and given bases `(u₁, u₂, u₃)` of the images of the maps in the long exact homology sequence, there
-exist adapted homology bases `(h₁', h₂', h₃')` for which `τ(H, (h₁', h₂', h₃')) = 1` and
-`τ(S.X₂, c₂, h₂') = ε · (τ(S.X₁, c₁, h₁') · τ(S.X₃, c₃, h₃'))`. -/
+/-- For a bounded short exact sequence of chain complexes with compatible chain bases
+$`(c_1, c_3, c_2)` and given bases $`(u_1, u_2, u_3)` of the images of the maps in the long exact
+homology sequence, there exist adapted homology bases $`(h_1', h_2', h_3')` for which
+$`\tau(H, (h_1', h_2', h_3')) = 1` and
+$`\tau(X_2, c_2, h_2') = \varepsilon \cdot (\tau(X_1, c_1, h_1') \cdot \tau(X_3, c_3, h_3'))`. -/
 private theorem exists_adapted_homology_bases
     {S : ShortComplex (ChainComplex (ModuleCat F) ℤ)} (hS : S.ShortExact)
     {n₁ n₃ m₁ m₂ m₃ r₁ r₂ r₃ : ℤ → ℕ}
@@ -727,17 +737,17 @@ private theorem exists_adapted_homology_bases
         induction l using Fin.addCases <;>
           simp [h₃Aux, h₃Raw, ← moduleCat_homologyMap_homologyπ, hz₂₂, hs₂_hom, hz₃₂])
 
-/-- **Milnor's multiplicativity theorem for Reidemeister torsion with homology bases.**
-Let `0 ⟶ S.X₁ ⟶ S.X₂ ⟶ S.X₃ ⟶ 0` be a short exact sequence of `ℤ`-graded chain complexes of
-vector spaces over `F` with compatible chain bases `(c₁, c₃, c₂)` and homology bases
-`(h₁, h₂, h₃)`. Then
+/-- *Milnor's multiplicativity theorem for Reidemeister torsion with homology bases.* Let
+$`0 \to X_1 \to X_2 \to X_3 \to 0` (the short complex $`S`) be a short exact sequence of
+$`\mathbb{Z}`-graded chain complexes of vector spaces over {lean}`F` with compatible chain bases
+$`(c_1, c_3, c_2)` and homology bases $`(h_1, h_2, h_3)`. Then
 
-`τ(S.X₂, c₂, h₂) = ε · τ(S.X₁, c₁, h₁) · τ(S.X₃, c₃, h₃) · τ(H, (h₁, h₂, h₃))`,
+$`\tau(X_2, c_2, h_2) = \varepsilon \cdot \tau(X_1, c_1, h_1) \cdot \tau(X_3, c_3, h_3) \cdot \tau(H, (h_1, h_2, h_3))`,
 
-where `H = hS.homologySequenceComplex` is the based long exact homology sequence and `ε` is the
-product over `j : ℤ` of
-`(-1) ^ (dim B₃,ⱼ₊₁ · dim im Hⱼ₊₁(S.f) + (dim B₃,ⱼ₊₁ + dim im Hⱼ₊₁(S.g)) · dim B₁,ⱼ)`.
-Both sides vanish when `S.X₂` is unbounded. -/
+where $`H` = {lean}`hS.homologySequenceComplex` is the based long exact homology sequence and
+$`\varepsilon` is the product over $`j : \mathbb{Z}` of
+$`(-1)^{\dim B_{3,j+1} \cdot \dim \operatorname{im} H_{j+1}(f) + (\dim B_{3,j+1} + \dim \operatorname{im} H_{j+1}(g)) \cdot \dim B_{1,j}}`.
+Both sides vanish when {lean}`S.X₂` is unbounded. -/
 theorem reidemeisterTorsionWithHomology_eq_mul_of_shortExact
     {S : ShortComplex (ChainComplex (ModuleCat F) ℤ)} (hS : S.ShortExact)
     {n₁ n₃ m₁ m₂ m₃ : ℤ → ℕ}
@@ -795,14 +805,15 @@ theorem reidemeisterTorsionWithHomology_eq_mul_of_shortExact
   rw [hX₂, hadapt, hX₁, hX₃, hH]
   ring
 
-/-- **Multiplicativity of torsion with compatible homology bases.**
-Let `0 ⟶ S.X₁ ⟶ S.X₂ ⟶ S.X₃ ⟶ 0` be a short exact sequence of chain complexes with compatible
-chain bases `(c₁, c₃, c₂)` and compatible homology bases `(h₁, h₃, h₂)`, so that `h₂ i` lists the
-images under `Hᵢ(S.f)` of `h₁ i` followed by lifts through `Hᵢ(S.g)` of `h₃ i`. When the homology
-ranks have finite support, `τ(H) = 1`, and unconditionally
-`τ(S.X₂, c₂, h₂) = ε · τ(S.X₁, c₁, h₁) · τ(S.X₃, c₃, h₃)` (both sides vanish when `S.X₂` is
-unbounded), with the sign `ε` given by the dimensions of the boundaries and homology groups of
-`S.X₁` and `S.X₃`. -/
+/-- *Multiplicativity of torsion with compatible homology bases.* Let
+$`0 \to X_1 \to X_2 \to X_3 \to 0` (the short complex $`S`) be a short exact sequence of chain
+complexes with compatible chain bases $`(c_1, c_3, c_2)` and compatible homology bases
+$`(h_1, h_3, h_2)`, so that $`h_2 i` lists the images under $`H_i(f)` of $`h_1 i` followed by lifts
+through $`H_i(g)` of $`h_3 i`. When the homology ranks have finite support, $`\tau(H) = 1`, and
+unconditionally
+$`\tau(X_2, c_2, h_2) = \varepsilon \cdot \tau(X_1, c_1, h_1) \cdot \tau(X_3, c_3, h_3)` (both sides
+vanish when {lean}`S.X₂` is unbounded), with the sign $`\varepsilon` given by the dimensions of the
+boundaries and homology groups of {lean}`S.X₁` and {lean}`S.X₃`. -/
 theorem reidemeisterTorsionWithHomology_eq_mul_of_shortExact_of_homology
     {S : ShortComplex (ChainComplex (ModuleCat F) ℤ)} (hS : S.ShortExact)
     {n₁ n₃ m₁ m₃ : ℤ → ℕ}
@@ -845,12 +856,12 @@ theorem reidemeisterTorsionWithHomology_eq_mul_of_shortExact_of_homology
       (finite_homology_of_finite c₂ h₂ hn), mul_one]
   simp only [hrk_f, hrk_g]
 
-/-- **Multiplicativity of torsion when the quotient complex is acyclic.**
-Let `0 ⟶ S.X₁ ⟶ S.X₂ ⟶ S.X₃ ⟶ 0` be a short exact sequence of chain complexes with `S.X₃` acyclic,
-compatible chain bases `(c₁, c₃, c₂)`, and homology bases `h₁` of `S.X₁` and `h₂` of `S.X₂` matched
-by the isomorphism `Hᵢ(S.f)`. Then
-`τ(S.X₂, c₂, h₂) = ε · τ(S.X₁, c₁, h₁) · τ(S.X₃, c₃)`, where
-`ε = ∏ⱼ (-1) ^ (dim B₃,ⱼ₊₁ · (dim Hⱼ₊₁(S.X₁) + dim B₁,ⱼ))`. -/
+/-- *Multiplicativity of torsion when the quotient complex is acyclic.* Let
+$`0 \to X_1 \to X_2 \to X_3 \to 0` (the short complex $`S`) be a short exact sequence of chain
+complexes with {lean}`S.X₃` acyclic, compatible chain bases $`(c_1, c_3, c_2)`, and homology bases
+{lean}`h₁` of {lean}`S.X₁` and {lean}`h₂` of {lean}`S.X₂` matched by the isomorphism $`H_i(f)`. Then
+$`\tau(X_2, c_2, h_2) = \varepsilon \cdot \tau(X_1, c_1, h_1) \cdot \tau(X_3, c_3)`, where
+$`\varepsilon = \prod_j (-1)^{\dim B_{3,j+1} \cdot (\dim H_{j+1}(X_1) + \dim B_{1,j})}`. -/
 theorem reidemeisterTorsionWithHomology_eq_mul_of_shortExact_of_acyclic_X₃
     {S : ShortComplex (ChainComplex (ModuleCat F) ℤ)} (hS : S.ShortExact) (hX₃ : S.X₃.Acyclic)
     {n₁ n₃ m : ℤ → ℕ}
@@ -881,12 +892,12 @@ theorem reidemeisterTorsionWithHomology_eq_mul_of_shortExact_of_acyclic_X₃
   have hrk₃ : finrank F (S.X₃.homology (j + 1)) = 0 := finrank_zero_of_subsingleton
   rw [hrk₃, add_zero, Nat.mul_add]
 
-/-- **Multiplicativity of torsion when the subcomplex is acyclic.**
-Let `0 ⟶ S.X₁ ⟶ S.X₂ ⟶ S.X₃ ⟶ 0` be a short exact sequence of chain complexes with `S.X₁` acyclic,
-compatible chain bases `(c₁, c₃, c₂)`, and homology bases `h₂` of `S.X₂` and `h₃` of `S.X₃` matched
-by the isomorphism `Hᵢ(S.g)`. Then
-`τ(S.X₂, c₂, h₂) = ε · τ(S.X₁, c₁) · τ(S.X₃, c₃, h₃)`, where
-`ε = ∏ⱼ (-1) ^ ((dim B₃,ⱼ₊₁ + dim Hⱼ₊₁(S.X₃)) · dim B₁,ⱼ)`. -/
+/-- *Multiplicativity of torsion when the subcomplex is acyclic.* Let
+$`0 \to X_1 \to X_2 \to X_3 \to 0` (the short complex $`S`) be a short exact sequence of chain
+complexes with {lean}`S.X₁` acyclic, compatible chain bases $`(c_1, c_3, c_2)`, and homology bases
+{lean}`h₂` of {lean}`S.X₂` and {lean}`h₃` of {lean}`S.X₃` matched by the isomorphism $`H_i(g)`. Then
+$`\tau(X_2, c_2, h_2) = \varepsilon \cdot \tau(X_1, c_1) \cdot \tau(X_3, c_3, h_3)`, where
+$`\varepsilon = \prod_j (-1)^{(\dim B_{3,j+1} + \dim H_{j+1}(X_3)) \cdot \dim B_{1,j}}`. -/
 theorem reidemeisterTorsionWithHomology_eq_mul_of_shortExact_of_acyclic_X₁
     {S : ShortComplex (ChainComplex (ModuleCat F) ℤ)} (hS : S.ShortExact) (hX₁ : S.X₁.Acyclic)
     {n₁ n₃ m : ℤ → ℕ}
@@ -917,12 +928,14 @@ theorem reidemeisterTorsionWithHomology_eq_mul_of_shortExact_of_acyclic_X₁
   have hrk₁ : finrank F (S.X₁.homology (j + 1)) = 0 := finrank_zero_of_subsingleton
   rw [hrk₁, mul_zero, zero_add]
 
-/-- **Torsion with homology bases of a direct sum.**
-For two chain complexes `C₁` and `C₃` of vector spaces over `F` with chain bases `c₁`, `c₃` and
-homology bases `h₁`, `h₃`, the biproduct `C₁ ⊞ C₃`, based on chains by `biprodXBasis` and on
-homology by `biprodHomologyBasis`, has torsion
-`τ(C₁ ⊞ C₃) = ε · τ(C₁, c₁, h₁) · τ(C₃, c₃, h₃)`, where `ε` is the product over `j : ℤ` of
-`(-1) ^ (dim B₃,ⱼ₊₁ · dim Hⱼ₊₁(C₁) + (dim B₃,ⱼ₊₁ + dim Hⱼ₊₁(C₃)) · dim B₁,ⱼ)`. -/
+/-- *Torsion with homology bases of a direct sum.* For two chain complexes {lean}`C₁` and {lean}`C₃`
+of vector spaces over {lean}`F` with chain bases {lean}`c₁`, {lean}`c₃` and homology bases
+{lean}`h₁`, {lean}`h₃`, the biproduct {lean}`C₁ ⊞ C₃`, based on chains by {name}`biprodXBasis` and
+on homology by {name}`biprodHomologyBasis`, has torsion
+$`\tau(C_1 \boxplus C_3) = \varepsilon \cdot \tau(C_1, c_1, h_1) \cdot \tau(C_3, c_3, h_3)`, where
+$`\varepsilon` is the product over $`j : \mathbb{Z}` of
+$`(-1)^{\dim B_{3,j+1} \cdot \dim H_{j+1}(C_1) + (\dim B_{3,j+1} + \dim H_{j+1}(C_3)) \cdot \dim B_{1,j}}`.
+-/
 theorem reidemeisterTorsionWithHomology_biprod {C₁ C₃ : ChainComplex (ModuleCat F) ℤ}
     {n₁ n₃ m₁ m₃ : ℤ → ℕ}
     (c₁ : ∀ i, Basis (Fin (n₁ i)) F (C₁.X i))

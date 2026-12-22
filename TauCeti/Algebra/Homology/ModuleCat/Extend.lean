@@ -9,35 +9,42 @@ public import Mathlib.Algebra.Homology.Embedding.ExtendHomology
 public import TauCeti.Algebra.Homology.Embedding.DownNatDownInt
 public import TauCeti.Algebra.Homology.ModuleCat.Basic
 public import Mathlib.LinearAlgebra.Matrix.ToLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extended complexes of modules: homology classes and bases
 
-Mathlib identifies the homology of a complex `K` in degree `j` with the homology of its extension
-`K.extend e` along an embedding `e` of complex shapes in degree `e.f j`
-(`HomologicalComplex.extendHomologyIso`). For complexes of modules, this file describes the
-inverse of that identification on classes of cycles: it sends the class of a cycle `x` of `K` to
-the class of `x`, regarded as an element of `K.extend e` through `HomologicalComplex.extendXIso`.
+Mathlib identifies the homology of a complex $`K` in degree $`j` with the homology of its extension
+{name}`HomologicalComplex.extend` along an embedding $`e` of complex shapes in degree
+{name}`ComplexShape.Embedding.f` of $`e` at $`j` ({name}`HomologicalComplex.extendHomologyIso`).
+For complexes of modules, this file describes the inverse of that identification on classes of
+cycles: it sends the class of a cycle $`x` of $`K` to the class of $`x`, regarded as an element of
+the extension of $`K` along $`e` through {name}`HomologicalComplex.extendXIso`.
 
-A chain complex of modules indexed by `ℕ` with ordered bases `b n : Basis (Fin (k n)) R (K.X n)`
-extends by zero to a chain complex indexed by `ℤ` along `ComplexShape.embeddingDownNatDownInt`.
-Its terms have the bases `ChainComplex.extendBasis b`, of ranks `TauCeti.extendRank k` (the
-ranks `k` in nonnegative degrees, `0` in negative ones), and in these bases its differentials have
-the matrices of the differentials of `K` (`ChainComplex.toMatrix_extend_d`). This is how a based
-complex indexed by `ℕ`, such as a cellular chain complex, becomes a based complex indexed by `ℤ`,
-the form taken by based-complex constructions such as `HomologicalComplex.matrixBaseChange`.
+A chain complex of modules indexed by $`\mathbb{N}` with ordered bases
+$`b(n) : \operatorname{Basis}(\operatorname{Fin}(k(n)), R, K_n)` extends by zero to a chain complex
+indexed by $`\mathbb{Z}` along {name}`ComplexShape.embeddingDownNatDownInt`. Its terms have the
+bases {forward}`ChainComplex.extendBasis`, of ranks {forward_lean}`TauCeti.extendRank k` (the ranks
+$`k` in nonnegative degrees, $`0` in negative ones), and in these bases its differentials have the
+matrices of the differentials of $`K` ({forward}`ChainComplex.toMatrix_extend_d`). This is how a
+based complex indexed by $`\mathbb{N}`, such as a cellular chain complex, becomes a based complex
+indexed by $`\mathbb{Z}`, the form taken by based-complex constructions such as
+{name (scope := "TauCeti.Algebra.Homology.ModuleCat.MatrixBaseChange")}`HomologicalComplex.matrixBaseChange`.
 
 ## Main definitions
 
-* `TauCeti.extendRank`: the ranks of a based complex indexed by `ℕ`, extended by zero to `ℤ`.
-* `ChainComplex.extendBasis`: the bases of its extension to `ℤ`.
+* {forward}`TauCeti.extendRank`: the ranks of a based complex indexed by $`\mathbb{N}`, extended by
+  zero to $`\mathbb{Z}`.
+* {forward}`ChainComplex.extendBasis`: the bases of its extension to $`\mathbb{Z}`.
 
 ## Main results
 
-* `HomologicalComplex.extendHomologyIso_inv_homologyπ_moduleCatCyclesMk`: the class of a cycle is
-  sent to the class of the same element of the extended complex.
-* `ChainComplex.extendBasis_repr_extend_d`, `ChainComplex.toMatrix_extend_d`: the differentials of
-  the extension have the coordinates and matrices of those of `K`.
+* {forward}`HomologicalComplex.extendHomologyIso_inv_homologyπ_moduleCatCyclesMk`: the class of a
+  cycle is sent to the class of the same element of the extended complex.
+* {forward}`ChainComplex.extendBasis_repr_extend_d`, {forward}`ChainComplex.toMatrix_extend_d`: the
+  differentials of the extension have the coordinates and matrices of those of $`K`.
 -/
 
 public section
@@ -49,8 +56,9 @@ namespace HomologicalComplex
 variable {R : Type*} [Ring R] {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'}
   (K : HomologicalComplex (ModuleCat R) c) (e : c.Embedding c')
 
-/-- The identification of the homology of a complex of modules with that of its extension sends
-the class of a cycle `x` to the class of `x`, regarded as an element of the extended complex. -/
+/-- The identification of the homology of a complex of modules with that of its extension sends the
+class of a cycle {lean}`x` to the class of {lean}`x`, regarded as an element of the extended
+complex. -/
 lemma extendHomologyIso_inv_homologyπ_moduleCatCyclesMk {j : ι} {j' : ι'} (hj' : e.f j = j')
     (x : K.X j) (k : ι) (hk : c.next j = k) (hx : K.d j k x = 0) (k' : ι')
     (hk' : c'.next j' = k') (hx' : (K.extend e).d j' k' ((K.extendXIso e hj').inv x) = 0) :
@@ -66,11 +74,11 @@ end HomologicalComplex
 
 namespace TauCeti
 
-/-- The ranks `k` of a based chain complex indexed by `ℕ`, extended by zero to the negative
-integers. These are the ranks of its extension to `ℤ` along
-`ComplexShape.embeddingDownNatDownInt`, in the bases `ChainComplex.extendBasis`. Its body is
-exposed so that in degree `n ≥ 0` it is `k n` definitionally, which types the basis
-`ChainComplex.extendBasis` in that degree. -/
+/-- The ranks {lean}`k` of a based chain complex indexed by $`\mathbb{N}`, extended by zero to the
+negative integers. These are the ranks of its extension to $`\mathbb{Z}` along
+{name}`ComplexShape.embeddingDownNatDownInt`, in the bases {forward}`ChainComplex.extendBasis`. Its
+body is exposed so that in degree $`n \ge 0` it is $`k(n)` definitionally, which types the basis
+{forward}`ChainComplex.extendBasis` in that degree. -/
 @[expose, reducible] def extendRank (k : ℕ → ℕ) : ℤ → ℕ
   | .ofNat n => k n
   | .negSucc _ => 0
@@ -93,10 +101,10 @@ open ComplexShape TauCeti
 variable {R : Type*} [Ring R] (K : ChainComplex (ModuleCat R) ℕ) {k : ℕ → ℕ}
   (b : ∀ n, Basis (Fin (k n)) R (K.X n))
 
-/-- Bases `b n` of the terms of a chain complex of modules indexed by `ℕ` give bases of its
-extension by zero to `ℤ` along `ComplexShape.embeddingDownNatDownInt`: in degree `n ≥ 0` the basis
-`b n`, transported along `HomologicalComplex.extendXIso`, and the empty basis of the zero module
-in negative degrees. -/
+/-- Bases $`b(n)` of the terms of a chain complex of modules indexed by $`\mathbb{N}` give bases of
+its extension by zero to $`\mathbb{Z}` along {name}`ComplexShape.embeddingDownNatDownInt`: in degree
+$`n \ge 0` the basis $`b(n)`, transported along {name}`HomologicalComplex.extendXIso`, and the empty
+basis of the zero module in negative degrees. -/
 noncomputable def extendBasis :
     ∀ i : ℤ, Basis (Fin (extendRank k i)) R ((K.extend embeddingDownNatDownInt).X i)
   | .ofNat n =>
@@ -107,25 +115,25 @@ noncomputable def extendBasis :
       (K.isZero_extend_embeddingDownNatDownInt_X (Int.negSucc_lt_zero m))
     Basis.empty (ι := Fin 0) _
 
-/-- In degree `n ≥ 0`, the basis `ChainComplex.extendBasis` is the basis `b n`, transported along
-`HomologicalComplex.extendXIso`. -/
+/-- In degree $`n \ge 0`, the basis {name}`ChainComplex.extendBasis` is the basis {lean}`b n`,
+transported along {name}`HomologicalComplex.extendXIso`. -/
 lemma extendBasis_natCast_apply (n : ℕ) (j : Fin (extendRank k n)) :
     K.extendBasis b n j =
       (K.extendXIso embeddingDownNatDownInt (embeddingDownNatDownInt_f n)).inv.hom (b n j) :=
   (rfl)
 
-/-- The coordinates of a vector of the extension in degree `n ≥ 0`, in the basis
-`ChainComplex.extendBasis`, are the coordinates in the basis `b n` of the corresponding vector of
-`K`. -/
+/-- The coordinates of a vector of the extension in degree $`n \ge 0`, in the basis
+{name}`ChainComplex.extendBasis`, are the coordinates in the basis {lean}`b n` of the corresponding
+vector of {lean}`K`. -/
 lemma extendBasis_natCast_repr (n : ℕ) (x : (K.extend embeddingDownNatDownInt).X n) :
     (K.extendBasis b n).repr x =
       (b n).repr
         ((K.extendXIso embeddingDownNatDownInt (embeddingDownNatDownInt_f n)).hom.hom x) :=
   (rfl)
 
-/-- The differential of the extension sends a basis vector of `ChainComplex.extendBasis` in degree
-`i ≥ 0` to the vector whose coordinates in degree `j ≥ 0` are those of the image of the
-corresponding basis vector under the differential of `K`. -/
+/-- The differential of the extension sends a basis vector of {name}`ChainComplex.extendBasis` in
+degree $`i \ge 0` to the vector whose coordinates in degree $`j \ge 0` are those of the image of the
+corresponding basis vector under the differential of {lean}`K`. -/
 theorem extendBasis_repr_extend_d (i j : ℕ) (q : Fin (extendRank k i)) :
     (K.extendBasis b j).repr ((K.extend embeddingDownNatDownInt).d i j (K.extendBasis b i q)) =
       (b j).repr (K.d i j (b i q)) := by
@@ -135,9 +143,10 @@ theorem extendBasis_repr_extend_d (i j : ℕ) (q : Fin (extendRank k i)) :
   rw [ModuleCat.hom_inv_apply, ModuleCat.hom_inv_apply]
 
 omit [Ring R] in
-/-- **The extension to `ℤ` keeps the matrices of the differentials**: in the bases
-`ChainComplex.extendBasis`, the differential of the extension from degree `i` to degree `j` has
-the matrix of the differential of `K` in the bases `b i` and `b j`. -/
+/-- *The extension to $`\mathbb{Z}` keeps the matrices of the differentials*: in the bases
+{name}`ChainComplex.extendBasis`, the differential of the extension from degree {lean}`i` to degree
+{lean}`j` has the matrix of the differential of {lean}`K` in the bases {lean}`b i` and {lean}`b j`.
+-/
 theorem toMatrix_extend_d {R : Type*} [CommRing R] (K : ChainComplex (ModuleCat R) ℕ)
     (b : ∀ n, Basis (Fin (k n)) R (K.X n)) (i j : ℕ) :
     LinearMap.toMatrix (K.extendBasis b i) (K.extendBasis b j)

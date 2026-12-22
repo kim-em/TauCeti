@@ -13,6 +13,9 @@ import Mathlib.RingTheory.Finiteness.Prod
 import TauCeti.Algebra.Homology.ModuleCat.Exact
 public import Mathlib.RingTheory.Finiteness.Basic
 public import Mathlib.RingTheory.Noetherian.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perfect complexes of modules
@@ -29,9 +32,9 @@ projective terms. This is the elementary finite-model input to lifting and inver
 arguments for perfect complexes.
 
 The cohomology of a perfect object is nonzero in only finitely many degrees
-(`TauCeti.DerivedDeRham.IsPerfect.finite_setOf_not_isZero_homology`), and, over a left
+({forward}`TauCeti.DerivedDeRham.IsPerfect.finite_setOf_not_isZero_homology`), and, over a left
 noetherian ring, finitely generated in each degree
-(`TauCeti.DerivedDeRham.IsPerfect.moduleFinite_homology`).
+({forward}`TauCeti.DerivedDeRham.IsPerfect.moduleFinite_homology`).
 
 ## References
 
@@ -54,7 +57,7 @@ namespace TauCeti.DerivedDeRham
 
 variable (A : Type u) [Ring A] [HasDerivedCategory.{w} (ModuleCat.{v} A)]
 
-/-- A perfect object of the derived category of left `A`-modules has a bounded representative
+/-- A perfect object of the derived category of left {lean}`A`-modules has a bounded representative
 whose terms are finitely generated projective modules. -/
 def IsPerfect (K : DerivedCategory (ModuleCat.{v} A)) : Prop :=
   ∃ P : CochainComplex (ModuleCat.{v} A) ℤ, CochainComplex.bounded _ P ∧

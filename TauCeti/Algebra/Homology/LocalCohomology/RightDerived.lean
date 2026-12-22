@@ -13,44 +13,54 @@ public import TauCeti.CategoryTheory.Abelian.Injective.Ext
 public import TauCeti.CategoryTheory.Abelian.RightDerived.Colimit
 import Mathlib.Algebra.Category.ModuleCat.FilteredColimits
 import TauCeti.Algebra.Module.Torsion.QuotientLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Local cohomology is the right derived functor of `J`-power torsion
+# Local cohomology is the right derived functor of $`J`-power torsion
 
-Let `R` be a commutative ring and `J` an ideal of `R`. The `J`-power torsion functor
-`Γ_J(M) = ⋃ₙ (0 :_M Jⁿ)` (`localCohomology.torsionFunctor J`) sends a module to its `J`-primary
-component `Ideal.primaryComponent M J`, the elements killed by a power of `J`. Mathlib defines the
-local cohomology module `H^i_J(M) = (localCohomology J i).obj M` as the colimit over `n` of the
-modules `Extⁱ(R ⧸ Jⁿ, M)`. This file proves that `H^i_J` is the `i`-th right derived functor of
-`Γ_J` (`localCohomology.isoRightDerivedTorsionFunctor`), naturally in the module.
+Let $`R` be a commutative ring and $`J` an ideal of $`R`. The $`J`-power torsion functor
+$`\Gamma_J(M) = \bigcup_n (0 :_M J^n)` ({forward}`localCohomology.torsionFunctor` applied to $`J`)
+sends a module to its $`J`-primary component {name}`Ideal.primaryComponent` of $`M` and $`J`, the
+elements killed by a power of $`J`. Mathlib defines the local cohomology module $`H^i_J(M)`, the
+object at $`M` of the functor {name}`localCohomology` applied to $`J` and $`i` as the colimit over
+$`n` of the modules $`\operatorname{Ext}^i(R / J^n, M)`. This file proves that $`H^i_J` is the
+$`i`-th right derived functor of $`\Gamma_J`
+({forward}`localCohomology.isoRightDerivedTorsionFunctor`), naturally in the module.
 
-Evaluation at `1` identifies `Hom(R ⧸ Jⁿ, M)` with the elements of `M` killed by `Jⁿ`, so `Γ_J`
-is the filtered colimit of the functors `Hom(R ⧸ Jⁿ, -)` (`localCohomology.isColimitTorsionCocone`).
-Right derived functors commute with filtered colimits of functors of modules, because filtered
-colimits of modules are exact (`CategoryTheory.Limits.Cocone.isColimitRightDerived`), and the
-right derived functors of `Hom(R ⧸ Jⁿ, -)` are the groups `Extⁱ(R ⧸ Jⁿ, -)`
-(`CategoryTheory.rightDerivedLinearCoyonedaIsoExt`). On the term of index `n` of the colimit the
-comparison is the map `Extⁱ(R ⧸ Jⁿ, M) ⟶ Rⁱ Γ_J(M)` induced by evaluation at `1`
-(`localCohomology.ι_isoRightDerivedTorsionFunctor_hom`).
+Evaluation at $`1` identifies $`\operatorname{Hom}(R / J^n, M)` with the elements of $`M` killed by
+$`J^n`, so $`\Gamma_J` is the filtered colimit of the functors $`\operatorname{Hom}(R / J^n, -)`
+({forward}`localCohomology.isColimitTorsionCocone`). Right derived functors commute with filtered
+colimits of functors of modules, because filtered colimits of modules are exact
+({name}`CategoryTheory.Limits.Cocone.isColimitRightDerived`), and the right derived functors of
+$`\operatorname{Hom}(R / J^n, -)` are the groups $`\operatorname{Ext}^i(R / J^n, -)`
+({name}`CategoryTheory.rightDerivedLinearCoyonedaIsoExt`). On the term of index $`n` of the colimit
+the comparison is the map $`\operatorname{Ext}^i(R / J^n, M) \longrightarrow R^i \Gamma_J(M)`
+induced by evaluation at $`1` ({forward}`localCohomology.ι_isoRightDerivedTorsionFunctor_hom`).
 
 No Noetherian or finiteness hypothesis is needed: the comparison holds for every ideal of every
-commutative ring. Such hypotheses enter only when `Rⁱ Γ_J(M)` is compared with the cohomology of
-`M~` on `Spec R` with supports in `V(J)`.
+commutative ring. Such hypotheses enter only when $`R^i \Gamma_J(M)` is compared with the cohomology
+of $`\widetilde{M}` on $`\operatorname{Spec} R` with supports in $`V(J)`.
 
 ## Main definitions
 
-* `localCohomology.torsionFunctor J`: the `J`-power torsion functor `M ↦ Γ_J(M)`.
-* `localCohomology.homToTorsionFunctor J n`: evaluation at `1`, `Hom(R ⧸ Jⁿ, -) ⟶ Γ_J`.
-* `localCohomology.torsionCocone J`: the cocone of these maps over the diagram `n ↦ Hom(R ⧸ Jⁿ, -)`.
-* `localCohomology.isoRightDerivedTorsionFunctor J i`: the natural isomorphism
-  `H^i_J ≅ Rⁱ Γ_J`.
+* {forward}`localCohomology.torsionFunctor` applied to $`J`: the $`J`-power torsion functor
+  $`M \mapsto \Gamma_J(M)`.
+* {forward}`localCohomology.homToTorsionFunctor` applied to $`J` and $`n`: evaluation at $`1`,
+  $`\operatorname{Hom}(R / J^n, -) \longrightarrow \Gamma_J`.
+* {forward}`localCohomology.torsionCocone` applied to $`J`: the cocone of these maps over the
+  diagram $`n \mapsto \operatorname{Hom}(R / J^n, -)`.
+* {forward}`localCohomology.isoRightDerivedTorsionFunctor` applied to $`J` and $`i`: the natural
+  isomorphism $`H^i_J \cong R^i \Gamma_J`.
 
 ## Main results
 
-* `localCohomology.isColimitTorsionCocone`: `Γ_J(M) = colim_n Hom(R ⧸ Jⁿ, M)` for every module `M`.
-* `localCohomology.ι_isoRightDerivedTorsionFunctor_hom`: the isomorphism `H^i_J ≅ Rⁱ Γ_J` on the
-  term `Extⁱ(R ⧸ Jⁿ, -)` of the colimit.
-* `localCohomology.linear_localCohomology`: as a consequence, `H^i_J` is `R`-linear.
+* {forward}`localCohomology.isColimitTorsionCocone`:
+  $`\Gamma_J(M) = \operatorname{colim}_n \operatorname{Hom}(R / J^n, M)` for every module $`M`.
+* {forward}`localCohomology.ι_isoRightDerivedTorsionFunctor_hom`: the isomorphism
+  $`H^i_J \cong R^i \Gamma_J` on the term $`\operatorname{Ext}^i(R / J^n, -)` of the colimit.
+* {forward}`localCohomology.linear_localCohomology`: as a consequence, $`H^i_J` is $`R`-linear.
 
 ## References
 
@@ -70,8 +80,8 @@ namespace localCohomology
 
 variable {R : Type u} [CommRing R] (J : Ideal R)
 
-/-- The `J`-power torsion functor `Γ_J`, sending a module `M` to its `J`-primary component
-`⋃ₙ (0 :_M Jⁿ)`, the submodule of elements killed by a power of `J`. -/
+/-- The {lean}`J`-power torsion functor $`\Gamma_J`, sending a module $`M` to its {lean}`J`-primary
+component $`\bigcup_n (0 :_M J^n)`, the submodule of elements killed by a power of {lean}`J`. -/
 -- Exposed: elements of `Γ_J(M)` are used as elements of `Ideal.primaryComponent M J`.
 @[expose]
 noncomputable def torsionFunctor : ModuleCat.{u} R ⥤ ModuleCat.{u} R where
@@ -93,14 +103,15 @@ instance : (torsionFunctor J).Additive where
     ext
     rfl
 
-/-- The `J`-power torsion functor is `R`-linear. -/
+/-- The {lean}`J`-power torsion functor is {lean}`R`-linear. -/
 instance linear_torsionFunctor : (torsionFunctor J).Linear R where
   map_smul {_ _} _ _ := by
     ext
     rfl
 
-/-- Evaluation at `1`, the natural map `Hom(R ⧸ Jⁿ, M) ⟶ Γ_J(M)`: a map `R ⧸ Jⁿ ⟶ M` sends `1` to
-an element killed by `Jⁿ`. -/
+/-- Evaluation at $`1`, the natural map
+$`\operatorname{Hom}(R / J^n, M) \longrightarrow \Gamma_J(M)`: a map $`R / J^n \longrightarrow M`
+sends $`1` to an element killed by $`J^n`. -/
 noncomputable def homToTorsionFunctor (n : ℕ) :
     (linearCoyoneda R (ModuleCat.{u} R)).obj (op (ModuleCat.of R (R ⧸ J ^ n))) ⟶
       torsionFunctor J where
@@ -115,7 +126,7 @@ noncomputable def homToTorsionFunctor (n : ℕ) :
     exact ((J ^ n).coe_quotientLinearMapEquivTorsionBySet_apply _ (f ≫ g).hom).trans
       (congrArg g ((J ^ n).coe_quotientLinearMapEquivTorsionBySet_apply _ f.hom)).symm
 
-/-- Evaluation at `1` sends a map `f : R ⧸ Jⁿ ⟶ M` to `f 1`. -/
+/-- Evaluation at $`1` sends a map $`f : R / J^n \longrightarrow M` to {lean}`f 1`. -/
 -- Not `@[simp]`: `simp` rewrites the carrier `Hom(R ⧸ Jⁿ, M)` of `f` in the left-hand side
 -- (`CategoryTheory.linearCoyoneda_obj_obj_carrier`), so it is not in simp normal form.
 lemma coe_homToTorsionFunctor_app_apply (n : ℕ) (M : ModuleCat.{u} R)
@@ -123,7 +134,7 @@ lemma coe_homToTorsionFunctor_app_apply (n : ℕ) (M : ModuleCat.{u} R)
     Subtype.val ((homToTorsionFunctor J n).app M f) = f (1 : R ⧸ J ^ n) :=
   (J ^ n).coe_quotientLinearMapEquivTorsionBySet_apply M f.hom
 
-/-- Evaluation at `1` is injective: a map out of `R ⧸ Jⁿ` is determined by the image of `1`. -/
+/-- Evaluation at $`1` is injective: a map out of $`R / J^n` is determined by the image of $`1`. -/
 lemma homToTorsionFunctor_app_injective (n : ℕ) (M : ModuleCat.{u} R) :
     Function.Injective ((homToTorsionFunctor J n).app M) := by
   intro (f : ModuleCat.of R (R ⧸ J ^ n) ⟶ M) (g : ModuleCat.of R (R ⧸ J ^ n) ⟶ M) h
@@ -132,8 +143,9 @@ lemma homToTorsionFunctor_app_injective (n : ℕ) (M : ModuleCat.{u} R) :
   exact ModuleCat.hom_ext (((J ^ n).quotientLinearMapEquivTorsionBySet M).injective
     (Subtype.ext (by simpa only [Ideal.coe_quotientLinearMapEquivTorsionBySet_apply] using h1)))
 
-/-- The cocone exhibiting `Γ_J` as the colimit of the functors `Hom(R ⧸ Jⁿ, -)`, with legs the
-evaluations at `1` (`localCohomology.homToTorsionFunctor`). -/
+/-- The cocone exhibiting $`\Gamma_J` as the colimit of the functors
+$`\operatorname{Hom}(R / J^n, -)`, with legs the evaluations at $`1`
+({name}`localCohomology.homToTorsionFunctor`). -/
 -- Exposed: the type of its legs is computed from the indexing diagram.
 @[expose]
 noncomputable def torsionCocone :
@@ -163,9 +175,9 @@ lemma torsionCocone_ι_app (t : ℕᵒᵖᵒᵖ) :
     (torsionCocone J).ι.app t = homToTorsionFunctor J t.unop.unop :=
   (rfl)
 
-/-- `Γ_J(M)` is the colimit of the modules `Hom(R ⧸ Jⁿ, M)` along evaluation at `1`: every element
-killed by a power of `J` is the image of `1` under a map from some `R ⧸ Jⁿ`, and the evaluation
-maps are injective. -/
+/-- $`\Gamma_J(M)` is the colimit of the modules $`\operatorname{Hom}(R / J^n, M)` along evaluation
+at $`1`: every element killed by a power of {lean}`J` is the image of $`1` under a map from some
+$`R / J^n`, and the evaluation maps are injective. -/
 noncomputable def isColimitTorsionCocone (M : ModuleCat.{u} R) :
     IsColimit (((evaluation _ _).obj M).mapCocone (torsionCocone J)) := by
   -- The forgetful functor reflects colimits indexed by `ℕᵒᵖᵒᵖ`, which is filtered and lives in
@@ -194,14 +206,14 @@ noncomputable def isColimitTorsionCocone (M : ModuleCat.{u} R) :
       (IsFiltered.leftToMax i j) x).trans (h.trans (Cocone.w_apply
         (((evaluation _ _).obj M).mapCocone (torsionCocone J)) (IsFiltered.rightToMax i j) y).symm)
 
-/-- The functors `Hom(R ⧸ Jⁿ, -)` are additive. -/
+/-- The functors $`\operatorname{Hom}(R / J^n, -)` are additive. -/
 instance (t : ℕᵒᵖᵒᵖ) :
     (((ringModIdeals (idealPowersDiagram J)).op ⋙ linearCoyoneda R (ModuleCat.{u} R)).obj
       t).Additive :=
   inferInstanceAs ((linearCoyoneda R (ModuleCat.{u} R)).obj _).Additive
 
-/-- The diagram of the right derived functors of the `Hom(R ⧸ Jⁿ, -)` is the diagram of the
-`Extⁱ(R ⧸ Jⁿ, -)` defining local cohomology. -/
+/-- The diagram of the right derived functors of the $`\operatorname{Hom}(R / J^n, -)` is the
+diagram of the $`\operatorname{Ext}^i(R / J^n, -)` defining local cohomology. -/
 private noncomputable def rightDerivedDiagramIsoDiagram (i : ℕ) :
     ((ringModIdeals (idealPowersDiagram J)).op ⋙
         linearCoyoneda R (ModuleCat.{u} R)).rightDerivedDiagram i ≅
@@ -209,10 +221,11 @@ private noncomputable def rightDerivedDiagramIsoDiagram (i : ℕ) :
   NatIso.ofComponents (fun _ ↦ rightDerivedLinearCoyonedaIsoExt R _ i) fun _ ↦
     rightDerivedLinearCoyonedaIsoExt_hom_naturality_left R _ _ i
 
-/-- **Local cohomology is derived torsion.** For any commutative ring `R` and ideal `J`, the local
-cohomology functor `H^i_J`, the colimit of the `Extⁱ(R ⧸ Jⁿ, -)`, is naturally isomorphic to the
-`i`-th right derived functor of the `J`-power torsion functor `Γ_J`. On the term of index `n` it
-is the map induced by evaluation at `1` (`localCohomology.ι_isoRightDerivedTorsionFunctor_hom`). -/
+/-- *Local cohomology is derived torsion.* For any commutative ring {lean}`R` and ideal {lean}`J`,
+the local cohomology functor $`H^i_J`, the colimit of the $`\operatorname{Ext}^i(R / J^n, -)`, is
+naturally isomorphic to the {lean}`i`-th right derived functor of the {lean}`J`-power torsion
+functor $`\Gamma_J`. On the term of index $`n` it is the map induced by evaluation at $`1`
+({forward}`localCohomology.ι_isoRightDerivedTorsionFunctor_hom`). -/
 noncomputable def isoRightDerivedTorsionFunctor (i : ℕ) :
     localCohomology J i ≅ (torsionFunctor J).rightDerived i :=
   have : (torsionCocone J).pt.Additive := inferInstanceAs (torsionFunctor J).Additive
@@ -220,15 +233,16 @@ noncomputable def isoRightDerivedTorsionFunctor (i : ℕ) :
     colimit.isoColimitCocone
       ⟨_, (torsionCocone J).isColimitRightDerived (isColimitTorsionCocone J) i⟩
 
-/-- Local cohomology is `R`-linear: as a right derived functor of the `R`-linear functor `Γ_J`
-(`localCohomology.isoRightDerivedTorsionFunctor`), multiplication by `r` on `M` induces
-multiplication by `r` on `H^i_J(M)`. -/
+/-- Local cohomology is {lean}`R`-linear: as a right derived functor of the {lean}`R`-linear functor
+$`\Gamma_J` ({name}`localCohomology.isoRightDerivedTorsionFunctor`), multiplication by $`r` on $`M`
+induces multiplication by $`r` on $`H^i_J(M)`. -/
 instance linear_localCohomology (i : ℕ) : (localCohomology J i).Linear R :=
   Functor.linear_of_iso R (isoRightDerivedTorsionFunctor J i).symm
 
-/-- On the term `Extⁱ(R ⧸ Jⁿ, -)` of the colimit defining `H^i_J`, the isomorphism
-`H^i_J ≅ Rⁱ Γ_J` is the map `Extⁱ(R ⧸ Jⁿ, -) ≅ Rⁱ Hom(R ⧸ Jⁿ, -) ⟶ Rⁱ Γ_J` induced by evaluation
-at `1`. -/
+/-- On the term $`\operatorname{Ext}^i(R / J^n, -)` of the colimit defining $`H^i_J`, the
+isomorphism $`H^i_J \cong R^i \Gamma_J` is the map
+$`\operatorname{Ext}^i(R / J^n, -) \cong R^i \operatorname{Hom}(R / J^n, -) \longrightarrow R^i \Gamma_J`
+induced by evaluation at $`1`. -/
 @[reassoc]
 lemma ι_isoRightDerivedTorsionFunctor_hom (i n : ℕ) :
     colimit.ι (diagram (idealPowersDiagram J) i) (op (op n)) ≫

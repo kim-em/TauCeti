@@ -7,43 +7,50 @@ module
 
 public import Mathlib.Algebra.Homology.SpectralSequence.Basic
 public import TauCeti.Algebra.Homology.Embedding.Restriction.Surjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reindexing spectral sequences
 
-A spectral sequence `E` with pages `E_r` indexed by `κ`, whose differentials on page `r` follow
-the complex shape `c r`, can be read in other coordinates. Given a shift `d : ℤ` of the page
-numbers and a bijection `f : κ' ≃ κ` of the index types which identifies the shape `c' r` with
-`c (r + d)` for every `r`, the **reindexed spectral sequence** `E.reindex d f hf hd` has page `r`
-equal to page `r + d` of `E`, with its object at `i : κ'` the object of `E` at `f i`
-(`CategoryTheory.SpectralSequence.reindex_page_X`) and the same differentials
-(`CategoryTheory.SpectralSequence.reindex_page_d`; read through the identifications
-`CategoryTheory.SpectralSequence.reindexPageXIso` of the objects, this is
-`CategoryTheory.SpectralSequence.reindex_page_d_eq` and
-`CategoryTheory.SpectralSequence.reindexPageXIso_hom_d`). Morphisms of spectral sequences are
-reindexed componentwise (`CategoryTheory.SpectralSequence.reindexFunctor`).
+A spectral sequence $`E` with pages $`E_r` indexed by $`\kappa`, whose differentials on page $`r`
+follow the complex shape $`c(r)`, can be read in other coordinates. Given a shift $`d : \mathbb{Z}`
+of the page numbers and a bijection $`f : \kappa' \simeq \kappa` of the index types which identifies
+the shape $`c'(r)` with $`c(r + d)` for every $`r`, the *reindexed spectral sequence*
+{forward}`CategoryTheory.SpectralSequence.reindex` applied to $`E`, $`d`, $`f` and the hypotheses hf
+and hd (written E.reindex d f hf hd) has page $`r` equal to page $`r + d` of $`E`, with its object
+at $`i : \kappa'` the object of $`E` at $`f(i)`
+({forward}`CategoryTheory.SpectralSequence.reindex_page_X`) and the same differentials
+({forward}`CategoryTheory.SpectralSequence.reindex_page_d`; read through the identifications
+{forward}`CategoryTheory.SpectralSequence.reindexPageXIso` of the objects, this is
+{forward}`CategoryTheory.SpectralSequence.reindex_page_d_eq` and
+{forward}`CategoryTheory.SpectralSequence.reindexPageXIso_hom_d`). Morphisms of spectral sequences
+are reindexed componentwise ({forward}`CategoryTheory.SpectralSequence.reindexFunctor`).
 
 This is how one spectral sequence is written in the indexing conventions of different sources:
 for instance the spectral sequence of a filtered cochain complex, which Mathlib numbers so that
-its first page is page `2` and its objects sit at bidegrees adapted to the spectral object it
-comes from, is turned into the classical homological or cohomological `E₁` spectral sequence of
-the filtration by an affine bijection of `ℤ × ℤ` and a page shift by `1`.
+its first page is page $`2` and its objects sit at bidegrees adapted to the spectral object it
+comes from, is turned into the classical homological or cohomological $`E_1` spectral sequence of
+the filtration by an affine bijection of $`\mathbb{Z} \times \mathbb{Z}` and a page shift by $`1`.
 
-The pages are the restrictions of the pages of `E` along the embeddings of complex shapes defined
-by `f` (`ComplexShape.Embedding.mk'`). These embeddings are surjective, so the comparison of the
-homology of a page with the next page is `HomologicalComplex.restrictionHomologyIsoOfSurjective`
-followed by that of `E`; on cycles, it sends the class of a cycle at `j` to the class of the same
-cycle at `f j` (`CategoryTheory.SpectralSequence.liftCycles_homologyπ_reindex_iso_hom`).
+The pages are the restrictions of the pages of $`E` along the embeddings of complex shapes defined
+by $`f` ({name}`ComplexShape.Embedding.mk'`). These embeddings are surjective, so the comparison of
+the homology of a page with the next page is
+{name}`HomologicalComplex.restrictionHomologyIsoOfSurjective` followed by that of $`E`; on cycles,
+it sends the class of a cycle at $`j` to the class of the same cycle at $`f(j)`
+({forward}`CategoryTheory.SpectralSequence.liftCycles_homologyπ_reindex_iso_hom`).
 
 ## Main definitions
 
-* `CategoryTheory.SpectralSequence.reindex`: the reindexed spectral sequence.
-* `CategoryTheory.SpectralSequence.reindexFunctor`: reindexing as a functor.
+* {forward}`CategoryTheory.SpectralSequence.reindex`: the reindexed spectral sequence.
+* {forward}`CategoryTheory.SpectralSequence.reindexFunctor`: reindexing as a functor.
 
-A page shift `d` with `r₀ ≤ r₀' + d` may also drop pages: for `d = 0` and `f` the identity,
-`E.reindex 0 (Equiv.refl κ) _ hd` keeps the pages `r ≥ r₀'` of `E`. The induced morphisms only see
-those pages (`CategoryTheory.SpectralSequence.reindexMap_congr`), so morphisms of spectral sequences
-that agree from page `r₀'` on are identified.
+A page shift $`d` with $`r_0 \le r_0' + d` may also drop pages: for $`d = 0` and $`f` the identity,
+{forward_lean (ns := CategoryTheory.SpectralSequence)}`E.reindex 0 (Equiv.refl κ) _ h`, where
+$`h` proves $`r_0 \le r_0' + 0`, keeps the pages $`r \ge r_0'` of $`E`. The induced morphisms only
+see those pages ({forward}`CategoryTheory.SpectralSequence.reindexMap_congr`), so morphisms of
+spectral sequences that agree from page $`r_0'` on are identified.
 -/
 
 public section
@@ -56,9 +63,10 @@ variable {C : Type*} [Category* C] [Abelian C] {κ κ' : Type*} {c : ℤ → Com
   {c' : ℤ → ComplexShape κ'} {r₀ r₀' : ℤ} (d : ℤ) (f : κ' ≃ κ)
   (hf : ∀ r i j, (c' r).Rel i j ↔ (c (r + d)).Rel (f i) (f j)) (hd : r₀ ≤ r₀' + d)
 
-/-- The **reindexed spectral sequence**: page `r` is page `r + d` of `E`, with its object at
-`i : κ'` the object of `E` at `f i`. Here `f : κ' ≃ κ` identifies the complex shape `c' r` of the
-`r`th page with the complex shape `c (r + d)` of the `(r + d)`th page of `E`. -/
+/-- The *reindexed spectral sequence*: page $`r` is page $`r + d` of {lean}`E`, with its object at
+$`i : \kappa'` the object of {lean}`E` at $`f(i)`. Here $`f : \kappa' \simeq \kappa` identifies the
+complex shape $`c'(r)` of the $`r`th page with the complex shape $`c(r + d)` of the $`(r + d)`th
+page of {lean}`E`. -/
 @[expose]
 noncomputable def reindex (E : SpectralSequence C c r₀) : SpectralSequence C c' r₀' where
   page r hr := (E.page (r + d)).restriction (ComplexShape.Embedding.mk' _ _ f f.injective (hf r))
@@ -85,15 +93,15 @@ lemma reindex_iso (r r' : ℤ) (j : κ') (hrr' : r + 1 = r') (hr : r₀' ≤ r) 
         E.iso (r + d) (r' + d) (f j) :=
   (rfl)
 
-/-- The object at `j` of page `r` of the reindexed spectral sequence is the object at `f j` of
-page `r + d` of `E`. -/
+/-- The object at {lean}`j` of page {lean}`r` of the reindexed spectral sequence is the object at
+{lean}`f j` of page $`r + d` of {lean}`E`. -/
 noncomputable def reindexPageXIso (r r' : ℤ) (hr : r₀' ≤ r) (hr' : r + d = r') (j : κ')
     (i : κ) (hj : f j = i) :
     ((E.reindex d f hf hd).page r hr).X j ≅ (E.page r').X i :=
   eqToIso (by subst hr' hj; rfl)
 
-/-- Under the identifications `CategoryTheory.SpectralSequence.reindexPageXIso` of its objects, the
-differentials of the reindexed spectral sequence are those of `E`. -/
+/-- Under the identifications {name}`CategoryTheory.SpectralSequence.reindexPageXIso` of its
+objects, the differentials of the reindexed spectral sequence are those of {lean}`E`. -/
 lemma reindex_page_d_eq (r r' : ℤ) (hr : r₀' ≤ r) (hr' : r + d = r') (i j : κ') (a b : κ)
     (ha : f i = a) (hb : f j = b) :
     ((E.reindex d f hf hd).page r hr).d i j =
@@ -103,8 +111,8 @@ lemma reindex_page_d_eq (r r' : ℤ) (hr : r₀' ≤ r) (hr' : r + d = r') (i j 
   rw [reindexPageXIso, reindexPageXIso, eqToIso.hom, eqToIso.inv]
   exact (conj_eqToHom_iff_heq' _ _ _ _).2 .rfl
 
-/-- The identifications `CategoryTheory.SpectralSequence.reindexPageXIso` commute with the
-differentials of the reindexed spectral sequence and of `E`. -/
+/-- The identifications {name}`CategoryTheory.SpectralSequence.reindexPageXIso` commute with the
+differentials of the reindexed spectral sequence and of {lean}`E`. -/
 @[reassoc]
 lemma reindexPageXIso_hom_d (r r' : ℤ) (hr : r₀' ≤ r) (hr' : r + d = r') (i j : κ') (a b : κ)
     (ha : f i = a) (hb : f j = b) :
@@ -114,16 +122,18 @@ lemma reindexPageXIso_hom_d (r r' : ℤ) (hr : r₀' ≤ r) (hr' : r + d = r') (
   rw [E.reindex_page_d_eq d f hf hd r r' hr hr' i j a b ha hb, Category.assoc, Category.assoc,
     Iso.inv_hom_id, Category.comp_id]
 
-/-- At the page `r + d` of `E` and the index `f j`, the identification `reindexPageXIso` of the
-object at `j` of page `r` of the reindexed spectral sequence is the identity. -/
+/-- At the page $`r + d` of {lean}`E` and the index {lean}`f j`, the identification
+{name}`reindexPageXIso` of the object at {lean}`j` of page {lean}`r` of the reindexed spectral
+sequence is the identity. -/
 @[simp]
 lemma reindexPageXIso_hom_self (r : ℤ) (hr : r₀' ≤ r) (j : κ') :
     (E.reindexPageXIso d f hf hd r (r + d) hr rfl j (f j) rfl).hom = 𝟙 _ := by
   rw [reindexPageXIso, eqToIso.hom]
   exact eqToHom_refl _ _
 
-/-- The computation of `liftCycles_homologyπ_reindex_iso_hom` on the pages `r + d` and `r' + d`
-of `E`, at the index `f j`, where the identifications `reindexPageXIso` are identities. -/
+/-- The computation of {forward}`liftCycles_homologyπ_reindex_iso_hom` on the pages $`r + d` and
+$`r' + d` of {lean}`E`, at the index {lean}`f j`, where the identifications {name}`reindexPageXIso`
+are identities. -/
 @[reassoc]
 private lemma liftCycles_homologyπ_reindex_iso_hom_aux {A : C} (r r' : ℤ) (hrr' : r + 1 = r')
     (hr : r₀' ≤ r) (j k : κ') (hk : (c' r).next j = k) (x : A ⟶ (E.page (r + d)).X (f j))
@@ -148,10 +158,10 @@ private lemma liftCycles_homologyπ_reindex_iso_hom_aux {A : C} (r r' : ℤ) (hr
         -- agree by definition of `HomologicalComplex.restriction` (`reindex_page_d`).
         rfl)
 
-/-- On cycles, the identification of the homology of page `r` of the reindexed spectral sequence
-with page `r'` is that of `E` on pages `s = r + d` and `s' = r' + d`: through the identifications
-`reindexPageXIso` of the objects, the class of a cycle `x` at `j` is sent to the image of the class
-of the same cycle at `i = f j`. -/
+/-- On cycles, the identification of the homology of page {lean}`r` of the reindexed spectral
+sequence with page {lean}`r'` is that of {lean}`E` on pages $`s = r + d` and $`s' = r' + d`: through
+the identifications {name}`reindexPageXIso` of the objects, the class of a cycle {lean}`x` at
+{lean}`j` is sent to the image of the class of the same cycle at {lean}`i = f j`. -/
 @[reassoc]
 lemma liftCycles_homologyπ_reindex_iso_hom {A : C} (r r' : ℤ) (hrr' : r + 1 = r')
     (hr : r₀' ≤ r) (s s' : ℤ) (hs : r + d = s) (hs' : r' + d = s') (j k : κ') (i l : κ)
@@ -184,8 +194,8 @@ lemma liftCycles_homologyπ_reindex_iso_hom {A : C} (r r' : ℤ) (hrr' : r + 1 =
 
 variable {E} {E' E'' : SpectralSequence C c r₀}
 
-/-- The square expressing that the morphism of restricted pages induced by `φ` commutes with the
-comparisons of the homology of a page with the next page of the reindexed spectral sequences. -/
+/-- The square expressing that the morphism of restricted pages induced by {lean}`φ` commutes with
+the comparisons of the homology of a page with the next page of the reindexed spectral sequences. -/
 lemma homologyMap_restrictionMap_comp_iso_hom (φ : E ⟶ E') (r r' : ℤ) (j : κ')
     (hrr' : r + 1 = r') (hr : r₀' ≤ r) :
     HomologicalComplex.homologyMap (HomologicalComplex.restrictionMap (φ.hom (r + d))
@@ -212,8 +222,8 @@ lemma reindexMap_hom_f (φ : E ⟶ E') (r : ℤ) (hr : r₀' ≤ r) (j : κ') :
     ((reindexMap d f hf hd φ).hom r hr).f j = (φ.hom (r + d)).f (f j) :=
   (rfl)
 
-/-- Under the identifications `CategoryTheory.SpectralSequence.reindexPageXIso` of its objects, the
-morphism of reindexed spectral sequences induced by `φ` is `φ` itself. -/
+/-- Under the identifications {name}`CategoryTheory.SpectralSequence.reindexPageXIso` of its
+objects, the morphism of reindexed spectral sequences induced by {lean}`φ` is {lean}`φ` itself. -/
 @[reassoc]
 lemma reindexMap_hom_f_comp_reindexPageXIso_hom (φ : E ⟶ E') (r r' : ℤ) (hr : r₀' ≤ r)
     (hr' : r + d = r') (j : κ') (i : κ) (hj : f j = i) :
@@ -224,8 +234,8 @@ lemma reindexMap_hom_f_comp_reindexPageXIso_hom (φ : E ⟶ E') (r r' : ℤ) (hr
   -- Both identifications are `eqToHom` of an equality of definitionally equal objects.
   exact (Category.comp_id _).trans (Category.id_comp _).symm
 
-/-- The morphism of reindexed spectral sequences induced by `φ` only depends on the pages `r + d`
-of `φ` with `r₀' ≤ r`, the pages that the reindexed spectral sequences keep. -/
+/-- The morphism of reindexed spectral sequences induced by {lean}`φ` only depends on the pages
+$`r + d` of {lean}`φ` with $`r_0' \le r`, the pages that the reindexed spectral sequences keep. -/
 lemma reindexMap_congr {φ φ' : E ⟶ E'} (h : ∀ r (hr : r₀' ≤ r), φ.hom (r + d) = φ'.hom (r + d)) :
     reindexMap d f hf hd φ = reindexMap d f hf hd φ' := by
   ext r hr j

@@ -7,33 +7,36 @@ module
 
 public import Mathlib.Algebra.Homology.SpectralSequence.Basic
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The second page of a spectral sequence from a model of its first page
 
-Let `E` be a cohomological spectral sequence whose first page is numbered `2`, as are those of
-filtered complexes and bicomplexes in Mathlib's conventions. Its differentials on the page `2` go
-from `(a, b)` to `(a + 2, b - 1)`, so they preserve the lines `a + 2b = -k`. Suppose that along
-such a line, parametrised by `p : ℕ` as `(-k - 2p, p)`, the objects of the page `2` are identified
-with the terms of a chain complex `H` indexed by `ℕ`, so that the differentials correspond up to a
-fixed sign `ε : ℤˣ`, and that the object of the line at `p = -1`, the point `(-k + 2, -1)` which
-is the target of the differential leaving `(-k, 0)`, vanishes. Then the object at `(-k - 2p, p)`
-of the next page (numbered `3`), which is the homology of the page `2`, is the homology of `H` in
-degree `p`
-(`CategoryTheory.SpectralSequence.pageThreeXIsoHomology`). On classes of cycles of the page `2`,
-the identification is the class of the corresponding cycle of `H`
-(`CategoryTheory.SpectralSequence.homologyπ_pageThreeXIsoHomology_hom`).
+Let $`E` be a cohomological spectral sequence whose first page is numbered $`2`, as are those of
+filtered complexes and bicomplexes in Mathlib's conventions. Its differentials on the page $`2` go
+from $`(a, b)` to $`(a + 2, b - 1)`, so they preserve the lines $`a + 2b = -k`. Suppose that along
+such a line, parametrised by $`p : \mathbb{N}` as $`(-k - 2p, p)`, the objects of the page $`2` are
+identified with the terms of a chain complex $`H` indexed by $`\mathbb{N}`, so that the
+differentials correspond up to a fixed sign $`\varepsilon : \mathbb{Z}^x`, and that the object of
+the line at $`p = -1`, the point $`(-k + 2, -1)` which is the target of the differential leaving
+$`(-k, 0)`, vanishes. Then the object at $`(-k - 2p, p)` of the next page (numbered $`3`), which is
+the homology of the page $`2`, is the homology of $`H` in degree $`p`
+({forward}`CategoryTheory.SpectralSequence.pageThreeXIsoHomology`). On classes of cycles of the page
+$`2`, the identification is the class of the corresponding cycle of $`H`
+({forward}`CategoryTheory.SpectralSequence.homologyπ_pageThreeXIsoHomology_hom`).
 
-This is the form in which the classical `E₂` term of a first-quadrant spectral sequence is
+This is the form in which the classical $`E_2` term of a first-quadrant spectral sequence is
 computed: the first page is a family of complexes of homology objects whose differentials are
 induced by the data, and the second page is their homology. For the spectral sequence of the
 column filtration of a first-quadrant bicomplex, see
-`TauCeti.Algebra.Homology.SpectralSequence.Bicomplex.SecondPage`.
+{module -checked}`TauCeti.Algebra.Homology.SpectralSequence.Bicomplex.SecondPage`.
 
 ## References
 
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge University Press, 1994,
-  Definition 5.2.1 (the page `E^{r+1}` is the homology of the page `E^r`).
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge University Press, 1994,
+  Definition 5.2.1 (the page $`E^{r+1}` is the homology of the page $`E^r`).
 -/
 
 public section
@@ -52,9 +55,9 @@ variable {C : Type*} [Category* C] [Abelian C] (E : E₂CohomologicalSpectralSeq
       (-(k : ℤ) - 2 * p, p) ≫ (e p).hom = ε • H.d (p + 1) p)
   (h₀ : IsZero ((E.page 2 le_rfl).X (-(k : ℤ) + 2, -1)))
 
-/-- The comparison of the target `(-k - 2p + 2, p - 1)` of the differential leaving `(-k - 2p, p)`
-on the page `2` with the term of `H` in degree `p - 1`: zero for `p = 0`, where the source vanishes
-by `h₀`, and otherwise `ε⁻¹` times the identification `e (p - 1)`. -/
+/-- The comparison of the target $`(-k - 2p + 2, p - 1)` of the differential leaving $`(-k - 2p, p)`
+on the page $`2` with the term of {lean}`H` in degree $`p - 1`: zero for $`p = 0`, where the source
+vanishes by $`h_0`, and otherwise $`\varepsilon^{-1}` times the identification {lean}`e (p - 1)`. -/
 private def pageTwoXToChainComplexX : (p : ℕ) →
     ((E.page 2 le_rfl).X (-(k : ℤ) - 2 * p + 2, (p : ℤ) - 1) ⟶ H.X (p - 1))
   | 0 => 0
@@ -62,8 +65,8 @@ private def pageTwoXToChainComplexX : (p : ℕ) →
       H.XIsoOfEq (by omega))).hom
 
 include h₀ in
-/-- The comparison `pageTwoXToChainComplexX` is a monomorphism: its source is zero for `p = 0`, and
-it is an isomorphism otherwise. -/
+/-- The comparison {name}`pageTwoXToChainComplexX` is a monomorphism: its source is zero for
+$`p = 0`, and it is an isomorphism otherwise. -/
 private lemma mono_pageTwoXToChainComplexX (p : ℕ) :
     Mono (pageTwoXToChainComplexX E H k ε e p) := by
   cases p with
@@ -72,8 +75,8 @@ private lemma mono_pageTwoXToChainComplexX (p : ℕ) :
   | succ s => exact inferInstanceAs (Mono ((ε⁻¹ • _ : _ ≅ _).hom))
 
 include he in
-/-- The differential leaving `(-k - 2p, p)`, followed by `pageTwoXToChainComplexX`, is the
-differential of `H` leaving degree `p`, transported along `e p`. -/
+/-- The differential leaving $`(-k - 2p, p)`, followed by {name}`pageTwoXToChainComplexX`, is the
+differential of {lean}`H` leaving degree {lean}`p`, transported along {lean}`e p`. -/
 private lemma d_pageTwoXToChainComplexX (p : ℕ) :
     (E.page 2 le_rfl).d (-(k : ℤ) - 2 * p, p) (-(k : ℤ) - 2 * p + 2, (p : ℤ) - 1) ≫
         pageTwoXToChainComplexX E H k ε e p = (e p).hom ≫ H.d p (p - 1) := by
@@ -91,9 +94,9 @@ private lemma d_pageTwoXToChainComplexX (p : ℕ) :
     rw [reassoc_of% h]
     simp [Units.smul_def, Preadditive.comp_zsmul, smul_smul, ← Units.val_mul]
 
-/-- The morphism from the short complex of the page `2` around `(-k - 2p, p)` to the short complex
-of `H` around degree `p`. Its first two components are isomorphisms, and its third is a
-monomorphism (`mono_pageTwoXToChainComplexX`). -/
+/-- The morphism from the short complex of the page $`2` around $`(-k - 2p, p)` to the short complex
+of {lean}`H` around degree {lean}`p`. Its first two components are isomorphisms, and its third is a
+monomorphism ({name}`mono_pageTwoXToChainComplexX`). -/
 private def pageTwoShortComplexHom (p : ℕ) :
     (E.page 2 le_rfl).sc' (-(k : ℤ) - 2 * ((p + 1 : ℕ) : ℤ), (p + 1 : ℕ)) (-(k : ℤ) - 2 * p, p)
         (-(k : ℤ) - 2 * p + 2, (p : ℤ) - 1) ⟶ H.sc' (p + 1) p (p - 1) where
@@ -109,7 +112,7 @@ private def pageTwoShortComplexHom (p : ℕ) :
   comm₂₃ := (d_pageTwoXToChainComplexX E H k ε e he p).symm
 
 include h₀ in
-/-- The short complex morphism `pageTwoShortComplexHom` induces an isomorphism in homology. -/
+/-- The short complex morphism {name}`pageTwoShortComplexHom` induces an isomorphism in homology. -/
 private lemma isIso_homologyMap_pageTwoShortComplexHom (p : ℕ) :
     IsIso (ShortComplex.homologyMap (pageTwoShortComplexHom E H k ε e he p)) :=
   have := mono_pageTwoXToChainComplexX E H k ε e h₀ p
@@ -117,11 +120,11 @@ private lemma isIso_homologyMap_pageTwoShortComplexHom (p : ℕ) :
     (inferInstanceAs (Epi (ε • e (p + 1)).hom)) (inferInstanceAs (IsIso (e p).hom))
     (inferInstanceAs (Mono (pageTwoXToChainComplexX E H k ε e p)))
 
-/-- **The second page from a model of the first page.** If, along the line `(-k - 2p, p)`, the
-objects of the page `2` of `E` are the terms of a chain complex `H`, compatibly with the
-differentials up to a sign `ε`, and the object of the line at `p = -1`, the point `(-k + 2, -1)`
-which is the target of the differential leaving `(-k, 0)`, vanishes, then the object at
-`(-k - 2p, p)` of the page `3` is the homology of `H` in degree `p`. -/
+/-- *The second page from a model of the first page.* If, along the line $`(-k - 2p, p)`, the
+objects of the page $`2` of {lean}`E` are the terms of a chain complex {lean}`H`, compatibly with
+the differentials up to a sign {lean}`ε`, and the object of the line at $`p = -1`, the point
+$`(-k + 2, -1)` which is the target of the differential leaving $`(-k, 0)`, vanishes, then the
+object at $`(-k - 2p, p)` of the page $`3` is the homology of {lean}`H` in degree {lean}`p`. -/
 def pageThreeXIsoHomology (p : ℕ) : (E.page 3).X (-(k : ℤ) - 2 * p, p) ≅ H.homology p :=
   have := isIso_homologyMap_pageTwoShortComplexHom E H k ε e he h₀ p
   (E.iso 2 3 (-(k : ℤ) - 2 * p, p)).symm ≪≫
@@ -133,17 +136,17 @@ def pageThreeXIsoHomology (p : ℕ) : (E.page 3).X (-(k : ℤ) - 2 * p, p) ≅ H
     (H.homologyIsoSc' (p + 1) p (p - 1) (by simp) (by cases p <;> simp)).symm
 
 include he in
-/-- A cycle of the page `2` at `(-k - 2p, p)` is sent by the identification `e p` to a cycle of
-`H` in degree `p`. -/
+/-- A cycle of the page $`2` at $`(-k - 2p, p)` is sent by the identification {lean}`e p` to a cycle
+of {lean}`H` in degree {lean}`p`. -/
 @[reassoc]
 lemma iCycles_pageTwo_comp_hom_d (p : ℕ) :
     (E.page 2 le_rfl).iCycles (-(k : ℤ) - 2 * p, p) ≫ (e p).hom ≫ H.d p (p - 1) = 0 := by
   rw [← d_pageTwoXToChainComplexX E H k ε e he p, HomologicalComplex.iCycles_d_assoc, zero_comp]
 
-/-- **The second-page identification on classes of cycles.** The class on the page `3` of a cycle
-`z` of the page `2` at `(-k - 2p, p)` is sent by
-`CategoryTheory.SpectralSequence.pageThreeXIsoHomology` to the class in the homology of `H` of the
-cycle `(e p).hom z`. -/
+/-- *The second-page identification on classes of cycles.* The class on the page $`3` of a cycle
+$`z` of the page $`2` at $`(-k - 2p, p)` is sent by
+{name}`CategoryTheory.SpectralSequence.pageThreeXIsoHomology` to the class in the homology of
+{lean}`H` of the cycle {lean}`(e p).hom` applied to $`z`. -/
 @[reassoc]
 lemma homologyπ_pageThreeXIsoHomology_hom (p : ℕ) :
     (E.page 2 le_rfl).homologyπ (-(k : ℤ) - 2 * p, p) ≫ (E.iso 2 3 (-(k : ℤ) - 2 * p, p)).hom ≫
@@ -161,11 +164,12 @@ lemma homologyπ_pageThreeXIsoHomology_hom (p : ℕ) :
   rw [← cancel_mono (H.iCycles p)]
   simp [pageTwoShortComplexHom]
 
-/-- **Naturality of the second-page identification.** Let `F : E ⟶ E'` be a morphism of spectral
-sequences whose component on the page `2` at `(-k - 2p, p)` corresponds, under the identifications
-`e p` and `e' p`, to the component in degree `p` of a chain map `T : H ⟶ H'`. Then its component on
-the page `3` corresponds, under `CategoryTheory.SpectralSequence.pageThreeXIsoHomology`, to the map
-induced by `T` on homology in degree `p`. -/
+/-- *Naturality of the second-page identification.* Let $`F : E \longrightarrow E'` be a morphism of
+spectral sequences whose component on the page $`2` at $`(-k - 2p, p)` corresponds, under the
+identifications {lean}`e p` and {lean}`e' p`, to the component in degree {lean}`p` of a chain map
+$`T : H \longrightarrow H'`. Then its component on the page $`3` corresponds, under
+{name}`CategoryTheory.SpectralSequence.pageThreeXIsoHomology`, to the map induced by {lean}`T` on
+homology in degree {lean}`p`. -/
 lemma pageThreeXIsoHomology_hom_naturality {E' : E₂CohomologicalSpectralSequence C}
     {H' : ChainComplex C ℕ} {ε' : ℤˣ}
     {e' : ∀ p : ℕ, (E'.page 2 le_rfl).X (-(k : ℤ) - 2 * p, p) ≅ H'.X p}

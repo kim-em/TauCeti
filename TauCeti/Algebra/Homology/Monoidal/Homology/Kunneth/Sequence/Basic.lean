@@ -12,73 +12,84 @@ public import TauCeti.CategoryTheory.Monoidal.Tor.Basic
 import TauCeti.Algebra.Homology.ModuleCat.FlatCycles
 import TauCeti.Algebra.Homology.ShortComplex.Exact
 import TauCeti.Algebra.Homology.ShortComplex.Flat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Künneth short exact sequence
 
-Let `K` and `L` be chain complexes of modules over a commutative ring `R`, with differentials
-`d : C_{q+1} ⟶ C_q` indexed by an additive cancellative commutative monoid `I` with a `1` which
-carries tensor signs on `ComplexShape.down I`, and suppose that the cycles `Z_q(L)` and the
-quotients `L_q / Z_q(L)` are projective.  The index may be `ℕ`, for instance; the sums below
-run over all pairs `(p, q)` in `I` with the given sum.  The quotient `L_q / Z_q(L)` is the module
-of boundaries `B_{q-1}(L)`, so the projectivity holds for every complex of projective modules
-over a principal ideal domain
-(`HomologicalComplex.free_cycles_of_isPrincipalIdealRing` and
-`HomologicalComplex.free_cokernel_iCycles_of_isPrincipalIdealRing`), for instance for singular
-chains with integer coefficients. More generally, both projectivity hypotheses are found by
-instance search for a complex of projective modules when every module has projective dimension
-at most one (`HomologicalComplex.projective_cycles_of_hasProjectiveDimensionLE_one` and
-`HomologicalComplex.projective_cokernel_iCycles_of_hasProjectiveDimensionLE_one`). Then the
-**Künneth sequence**
+Let $`K` and $`L` be chain complexes of modules over a commutative ring $`R`, with differentials
+$`d : C_{q+1} \longrightarrow C_q` indexed by an additive cancellative commutative monoid $`I` with
+a $`1` which carries tensor signs on {name}`ComplexShape.down` of $`I`, and suppose that the cycles
+$`Z_q(L)` and the quotients $`L_q / Z_q(L)` are projective. The index may be $`\mathbb{N}`, for
+instance; the sums below run over all pairs $`(p, q)` in $`I` with the given sum. The quotient
+$`L_q / Z_q(L)` is the module of boundaries $`B_{q-1}(L)`, so the projectivity holds for every
+complex of projective modules over a principal ideal domain
+({name (scope := "TauCeti.Algebra.Homology.PrincipalIdealRing")}`HomologicalComplex.free_cycles_of_isPrincipalIdealRing`
+and
+{name (scope := "TauCeti.Algebra.Homology.PrincipalIdealRing")}`HomologicalComplex.free_cokernel_iCycles_of_isPrincipalIdealRing`),
+for instance for singular chains with integer coefficients. More generally, both projectivity
+hypotheses are found by instance search for a complex of projective modules when every module has
+projective dimension at most one
+({name}`HomologicalComplex.projective_cycles_of_hasProjectiveDimensionLE_one` and
+{name}`HomologicalComplex.projective_cokernel_iCycles_of_hasProjectiveDimensionLE_one`). Then the
+*Künneth sequence*
 
-`0 ⟶ ⨁_{p + q = m + 1} Hₚ(K) ⊗ H_q(L) ⟶ Hₘ₊₁(K ⊗ L) ⟶ ⨁_{p + q = m} Tor₁(Hₚ(K), H_q(L)) ⟶ 0`
+$`0 \longrightarrow \bigoplus_{p + q = m + 1} H_p(K) \otimes H_q(L) \longrightarrow H_{m+1}(K \otimes L) \longrightarrow \bigoplus_{p + q = m} \operatorname{Tor}_1(H_p(K), H_q(L)) \longrightarrow 0`
 
-is exact (`HomologicalComplex.homologyKunnethShortComplex_shortExact`), where the first map is
-the Künneth map `HomologicalComplex.homologyKunneth` assembled from the cross products, and `Tor₁`
-is Mathlib's `CategoryTheory.Tor`.  No hypothesis is imposed on `K`, and no finiteness on the
-complexes: coproducts of modules are exact.  Moreover, injectivity of the Künneth map
-(`HomologicalComplex.mono_homologyKunneth`) already holds when `Z_q(L)` and `L_q / Z_q(L)` are
-merely flat.
+is exact ({forward}`HomologicalComplex.homologyKunnethShortComplex_shortExact`), where the first map
+is the Künneth map {name}`HomologicalComplex.homologyKunneth` assembled from the cross products, and
+$`\operatorname{Tor}_1` is Mathlib's {name}`CategoryTheory.Tor`. No hypothesis is imposed on $`K`,
+and no finiteness on the complexes: coproducts of modules are exact. Moreover, injectivity of the
+Künneth map ({forward}`HomologicalComplex.mono_homologyKunneth`) already holds when $`Z_q(L)` and
+$`L_q / Z_q(L)` are merely flat.
 
-The second map `HomologicalComplex.homologyToTor` is induced by the projection of `L` onto
-`L / Z(L)`, through the identification of `Tor₁(Hₚ(K), H_q(L))` given by the projective
-presentation `0 ⟶ H_{q+1}(L / Z(L)) ⟶ H_q(Z(L)) ⟶ H_q(L) ⟶ 0`
-(`HomologicalComplex.homologyPresentation`).  It is characterized by its composite with the
-monomorphism `HomologicalComplex.homologyTorToHomologyQuotient` into `Hₘ₊₁(K ⊗ (L / Z(L)))`
-(`HomologicalComplex.homologyToTor_comp_homologyTorToHomologyQuotient` and
-`HomologicalComplex.homologyToTor_unique`).  It is natural in both complexes
-(`HomologicalComplex.homologyToTor_naturality`), as is the Künneth map, so the Künneth sequence is
-natural in `K` and `L`: chain maps induce morphisms of Künneth short complexes
-(`HomologicalComplex.homologyKunnethShortComplexMap`).
+The second map {forward}`HomologicalComplex.homologyToTor` is induced by the projection of $`L` onto
+$`L / Z(L)`, through the identification of $`\operatorname{Tor}_1(H_p(K), H_q(L))` given by the
+projective presentation
+$`0 \longrightarrow H_{q+1}(L / Z(L)) \longrightarrow H_q(Z(L)) \longrightarrow H_q(L) \longrightarrow 0`
+({name}`HomologicalComplex.homologyPresentation`). It is characterized by its composite with the
+monomorphism {forward}`HomologicalComplex.homologyTorToHomologyQuotient` into
+$`H_{m+1}(K \otimes (L / Z(L)))`
+({forward}`HomologicalComplex.homologyToTor_comp_homologyTorToHomologyQuotient` and
+{forward}`HomologicalComplex.homologyToTor_unique`). It is natural in both complexes
+({forward}`HomologicalComplex.homologyToTor_naturality`), as is the Künneth map, so the Künneth
+sequence is natural in $`K` and $`L`: chain maps induce morphisms of Künneth short complexes
+({forward}`HomologicalComplex.homologyKunnethShortComplexMap`).
 
-If the cycles of `K` split off its terms as well, for instance when `K` is also a complex of
+If the cycles of $`K` split off its terms as well, for instance when $`K` is also a complex of
 projective modules over a principal ideal domain, the Künneth map is a split monomorphism and the
-sequence splits (`HomologicalComplex.homologyKunnethShortComplexSplitting`).  The splitting is
-built from chosen splittings of the cycles and need not be natural in `K` and `L`.
+sequence splits ({forward}`HomologicalComplex.homologyKunnethShortComplexSplitting`). The splitting
+is built from chosen splittings of the cycles and need not be natural in $`K` and $`L`.
 
 ## Main definitions and results
 
-* `HomologicalComplex.homologyTor`: the module `⨁_{p + q = m} Tor₁(Hₚ(K), H_q(L))`.
-* `HomologicalComplex.mono_homologyKunneth`: the Künneth map is a monomorphism in every degree
-  when `Z_q(L)` and `L_q / Z_q(L)` are flat.
-* `HomologicalComplex.isIso_homologyKunneth_of_flat_homology`: the Künneth map is an isomorphism in
-  every degree when `Z_q(L)`, `L_q / Z_q(L)`, and the homology of `K` are flat.
-* `HomologicalComplex.homologyToTor`: the map `Hₘ₊₁(K ⊗ L) ⟶ ⨁_{p + q = m} Tor₁(Hₚ(K), H_q(L))`.
-* `HomologicalComplex.homologyTorToHomologyQuotient`: the inclusion
-  `⨁_{p + q = m} Tor₁(Hₚ(K), H_q(L)) ⟶ Hₘ₊₁(K ⊗ (L / Z(L)))` characterizing `homologyToTor`.
-* `HomologicalComplex.homologyKunnethShortComplex`: the Künneth short complex.
-* `HomologicalComplex.homologyKunnethShortComplex_shortExact`: **the Künneth short exact sequence**.
-* `HomologicalComplex.homologyTorToHomologyQuotient_naturality` and
-  `HomologicalComplex.homologyToTor_naturality`: naturality in both complexes.
-* `HomologicalComplex.homologyKunnethShortComplexMap`: the morphism of Künneth short complexes
-  induced by a pair of chain maps.
-* `HomologicalComplex.homologyKunnethShortComplexSplitting`: its splitting when the cycles of `K`
-  split off as well.
+* {forward}`HomologicalComplex.homologyTor`: the module
+  $`\bigoplus_{p + q = m} \operatorname{Tor}_1(H_p(K), H_q(L))`.
+* {forward}`HomologicalComplex.mono_homologyKunneth`: the Künneth map is a monomorphism in every
+  degree when $`Z_q(L)` and $`L_q / Z_q(L)` are flat.
+* {forward}`HomologicalComplex.isIso_homologyKunneth_of_flat_homology`: the Künneth map is an
+  isomorphism in every degree when $`Z_q(L)`, $`L_q / Z_q(L)`, and the homology of $`K` are flat.
+* {forward}`HomologicalComplex.homologyToTor`: the map
+  $`H_{m+1}(K \otimes L) \longrightarrow \bigoplus_{p + q = m} \operatorname{Tor}_1(H_p(K), H_q(L))`.
+* {forward}`HomologicalComplex.homologyTorToHomologyQuotient`: the inclusion
+  $`\bigoplus_{p + q = m} \operatorname{Tor}_1(H_p(K), H_q(L)) \longrightarrow H_{m+1}(K \otimes (L / Z(L)))`
+  characterizing {forward (full := HomologicalComplex.homologyToTor)}`homologyToTor`.
+* {forward}`HomologicalComplex.homologyKunnethShortComplex`: the Künneth short complex.
+* {forward}`HomologicalComplex.homologyKunnethShortComplex_shortExact`: *the Künneth short exact
+  sequence*.
+* {forward}`HomologicalComplex.homologyTorToHomologyQuotient_naturality` and
+  {forward}`HomologicalComplex.homologyToTor_naturality`: naturality in both complexes.
+* {forward}`HomologicalComplex.homologyKunnethShortComplexMap`: the morphism of Künneth short
+  complexes induced by a pair of chain maps.
+* {forward}`HomologicalComplex.homologyKunnethShortComplexSplitting`: its splitting when the cycles
+  of $`K` split off as well.
 
 ## References
 
-* C. Weibel, *An Introduction to Homological Algebra*, Theorem 3.6.3, the Künneth formula.
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* C. Weibel, _An Introduction to Homological Algebra_, Theorem 3.6.3, the Künneth formula.
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.B, Theorem 3B.5.
 -/
 
@@ -97,8 +108,9 @@ section HomologyTor
 variable {R : Type u} [CommRing R] {I : Type*} [AddRightCancelSemigroup I] [One I] [Small.{u} I]
   (K L : ChainComplex (ModuleCat.{u} R) I)
 
-/-- The module `⨁_{p + q = m} Tor₁(Hₚ(K), H_q(L))`, the third term of the Künneth short exact
-sequence (`HomologicalComplex.homologyKunnethShortComplex_shortExact`). -/
+/-- The module $`\bigoplus_{p + q = m} \operatorname{Tor}_1(H_p(K), H_q(L))`, the third term of the
+Künneth short exact sequence ({forward}`HomologicalComplex.homologyKunnethShortComplex_shortExact`).
+-/
 abbrev homologyTor (m : I) : ModuleCat.{u} R :=
   GradedObject.mapBifunctorMapObj (Tor (ModuleCat.{u} R) 1) (fun x ↦ x.1 + x.2)
     (fun p ↦ K.homology p) (fun q ↦ L.homology q) m
@@ -143,8 +155,9 @@ private lemma whiskerLeft_homologyPresentation_zero (x : I × I) :
   rw [← whiskerLeft_comp, (L.homologyPresentation (x.2 + 1) x.2 (by simp)).zero,
     MonoidalPreadditive.whiskerLeft_zero]
 
-/-- The graded short complex `Hₚ(K) ⊗ H_{q+1}(L / Z(L)) ⟶ Hₚ(K) ⊗ H_q(Z(L)) ⟶ Hₚ(K) ⊗ H_q(L)`
-indexed by `(p, q)`. -/
+/-- The graded short complex
+$`H_p(K) \otimes H_{q+1}(L / Z(L)) \longrightarrow H_p(K) \otimes H_q(Z(L)) \longrightarrow H_p(K) \otimes H_q(L)`
+indexed by $`(p, q)`. -/
 private def tensorShortComplex : ShortComplex (GradedObject (I × I) (ModuleCat.{u} R)) :=
   ShortComplex.mk
     (((GradedObject.mapBifunctor (curriedTensor _) I I).obj (fun p ↦ K.homology p)).map
@@ -164,9 +177,11 @@ private lemma tensorShortComplex_exact (x : I × I) :
 
 variable [∀ q, Projective (cokernel (L.iCycles q))] [∀ q, Projective (L.cycles q)]
 
-/-- The summand inclusion `Tor₁(Hₚ(K), H_q(L)) ⟶ Hₚ(K) ⊗ H_{q+1}(L / Z(L))`, identifying `Tor₁`
-with the kernel of `Hₚ(K) ⊗ H_{q+1}(L / Z(L)) ⟶ Hₚ(K) ⊗ H_q(Z(L))` through the projective
-presentation `HomologicalComplex.homologyPresentation`. -/
+/-- The summand inclusion
+$`\operatorname{Tor}_1(H_p(K), H_q(L)) \longrightarrow H_p(K) \otimes H_{q+1}(L / Z(L))`,
+identifying $`\operatorname{Tor}_1` with the kernel of
+$`H_p(K) \otimes H_{q+1}(L / Z(L)) \longrightarrow H_p(K) \otimes H_q(Z(L))` through the projective
+presentation {name}`HomologicalComplex.homologyPresentation`. -/
 private def torι (x : I × I) :
     ((Tor (ModuleCat.{u} R) 1).obj (K.homology x.1)).obj (L.homology x.2) ⟶
       K.homology x.1 ⊗ (L.homologyPresentation (x.2 + 1) x.2 (by simp)).X₁ :=
@@ -177,15 +192,16 @@ private lemma torι_comp (x : I × I) :
     torι K L x ≫ (K.homology x.1 ◁ (L.homologyPresentation (x.2 + 1) x.2 (by simp)).f) = 0 := by
   simp [torι]
 
-/-- The inclusions `torι`, as a morphism of graded objects indexed by `(p, q)`. -/
+/-- The inclusions {name}`torι`, as a morphism of graded objects indexed by $`(p, q)`. -/
 private def torGradedι : ((GradedObject.mapBifunctor (Tor (ModuleCat.{u} R) 1) I I).obj
       (fun p ↦ K.homology p)).obj (fun q ↦ L.homology q) ⟶
     ((GradedObject.mapBifunctor (curriedTensor (ModuleCat.{u} R)) I I).obj
       (fun p ↦ K.homology p)).obj (fun q ↦ (L.homologyPresentation (q + 1) q (by simp)).X₁) :=
   fun x ↦ torι K L x
 
-/-- The graded short complex `Tor₁(Hₚ(K), H_q(L)) ⟶ Hₚ(K) ⊗ H_{q+1}(L / Z(L)) ⟶ Hₚ(K) ⊗ H_q(Z(L))`
-indexed by `(p, q)`. -/
+/-- The graded short complex
+$`\operatorname{Tor}_1(H_p(K), H_q(L)) \longrightarrow H_p(K) \otimes H_{q+1}(L / Z(L)) \longrightarrow H_p(K) \otimes H_q(Z(L))`
+indexed by $`(p, q)`. -/
 private def torShortComplex : ShortComplex (GradedObject (I × I) (ModuleCat.{u} R)) :=
   ShortComplex.mk (torGradedι K L) (tensorShortComplex K L).f (funext (torι_comp K L))
 
@@ -203,7 +219,7 @@ private lemma torShortComplex_exact (x : I × I) :
   · exact (Iso.inv_hom_id_assoc _ _).trans (Category.comp_id _).symm
   · exact (Category.id_comp _).trans (Category.comp_id _).symm
 
-/-- The inclusion `torι` is natural. -/
+/-- The inclusion {name}`torι` is natural. -/
 private lemma torι_naturality {K L K' L' : ChainComplex (ModuleCat.{u} R) I}
     [∀ q, Projective (cokernel (L.iCycles q))] [∀ q, Projective (L.cycles q)]
     [∀ q, Projective (cokernel (L'.iCycles q))] [∀ q, Projective (L'.cycles q)]
@@ -230,14 +246,16 @@ section Summed
 
 variable [AddRightCancelMonoid I] [One I] [Small.{u} I] (K L : ChainComplex (ModuleCat.{u} R) I)
 
-/-- The map `⨁ Hₚ(K) ⊗ H_{q+1}(L / Z(L)) ⟶ ⨁ Hₚ(K) ⊗ H_q(Z(L))` of degree `m` induced by the
-connecting morphisms of `0 ⟶ Z(L) ⟶ L ⟶ L / Z(L) ⟶ 0`. -/
+/-- The map
+$`\bigoplus H_p(K) \otimes H_{q+1}(L / Z(L)) \longrightarrow \bigoplus H_p(K) \otimes H_q(Z(L))` of
+degree {lean}`m` induced by the connecting morphisms of
+$`0 \longrightarrow Z(L) \longrightarrow L \longrightarrow L / Z(L) \longrightarrow 0`. -/
 private abbrev tensorδ (m : I) :=
   GradedObject.Monoidal.tensorHom (𝟙 (fun p ↦ K.homology p))
     (fun q ↦ (L.homologyPresentation (q + 1) q (by simp)).f) m
 
-/-- The map `⨁ Hₚ(K) ⊗ H_q(Z(L)) ⟶ ⨁ Hₚ(K) ⊗ H_q(L)` of degree `m` induced by the inclusion of
-the cycles. -/
+/-- The map $`\bigoplus H_p(K) \otimes H_q(Z(L)) \longrightarrow \bigoplus H_p(K) \otimes H_q(L)` of
+degree {lean}`m` induced by the inclusion of the cycles. -/
 private abbrev tensorπ (m : I) :=
   GradedObject.Monoidal.tensorHom (𝟙 (fun p ↦ K.homology p))
     (fun q ↦ (L.homologyPresentation (q + 1) q (by simp)).g) m
@@ -246,7 +264,8 @@ private lemma tensorδ_comp_tensorπ (m : I) : tensorδ K L m ≫ tensorπ K L m
   refine GradedObject.Monoidal.tensorObj_ext _ _ fun p q h ↦ ?_
   simp [← whiskerLeft_comp_assoc]
 
-/-- Right exactness of the tensor product: `⨁ Hₚ(K) ⊗ H_q(L)` is the cokernel of `tensorδ`. -/
+/-- Right exactness of the tensor product: $`\bigoplus H_p(K) \otimes H_q(L)` is the cokernel of
+{name}`tensorδ`. -/
 private lemma tensorπ_exact (m : I) :
     (ShortComplex.mk _ _ (tensorδ_comp_tensorπ K L m)).Exact := by
   refine (ShortComplex.exact_iff_of_iso ?_).1
@@ -271,7 +290,9 @@ private instance (m : I) : Epi (tensorπ K L m) := by
 
 variable [∀ q, Projective (cokernel (L.iCycles q))] [∀ q, Projective (L.cycles q)]
 
-/-- The inclusion `⨁ Tor₁(Hₚ(K), H_q(L)) ⟶ ⨁ Hₚ(K) ⊗ H_{q+1}(L / Z(L))` of degree `m`. -/
+/-- The inclusion
+$`\bigoplus \operatorname{Tor}_1(H_p(K), H_q(L)) \longrightarrow \bigoplus H_p(K) \otimes H_{q+1}(L / Z(L))`
+of degree {lean}`m`. -/
 private def torToTensor (m : I) :
     homologyTor K L m ⟶ GradedObject.Monoidal.tensorObj (fun p ↦ K.homology p)
       (fun q ↦ L.cyclesComplexShortComplex.X₃.homology (q + 1)) m :=
@@ -286,7 +307,7 @@ private lemma torToTensor_comp_tensorδ (m : I) : torToTensor K L m ≫ tensorδ
     (torShortComplex K L).zero]
   exact zero_comp.trans comp_zero.symm
 
-/-- `⨁ Tor₁(Hₚ(K), H_q(L))` is the kernel of `tensorδ`. -/
+/-- $`\bigoplus \operatorname{Tor}_1(H_p(K), H_q(L))` is the kernel of {name}`tensorδ`. -/
 private lemma torToTensor_exact (m : I) :
     (ShortComplex.mk _ _ (torToTensor_comp_tensorδ K L m)).Exact := by
   refine (ShortComplex.exact_iff_of_iso ?_).1
@@ -304,12 +325,14 @@ private instance (m : I) : Mono (torToTensor K L m) := by
       (K.homology x.1)).hom (kernel.ι _)
   exact GradedObject.mono_mapMap _ _ m
 
-/-- `⨁ Tor₁(Hₚ(K), H_q(L))` is the kernel of `tensorδ`, as a limit. -/
+/-- $`\bigoplus \operatorname{Tor}_1(H_p(K), H_q(L))` is the kernel of {name}`tensorδ`, as a limit.
+-/
 private def torIsKernel (m : I) :
     IsLimit (KernelFork.ofι (torToTensor K L m) (torToTensor_comp_tensorδ K L m)) :=
   (torToTensor_exact K L m).fIsKernel
 
-/-- On the summand `Tor₁(Hₚ(K), H_q(L))`, `torToTensor` is the inclusion `torι`. -/
+/-- On the summand $`\operatorname{Tor}_1(H_p(K), H_q(L))`, {name}`torToTensor` is the inclusion
+{name}`torι`. -/
 @[reassoc]
 private lemma ι_torToTensor (p q m : I) (h : p + q = m) :
     GradedObject.ιMapBifunctorMapObj (Tor (ModuleCat.{u} R) 1) (fun x ↦ x.1 + x.2)
@@ -321,7 +344,7 @@ private lemma ι_torToTensor (p q m : I) (h : p + q = m) :
   erw [GradedObject.ι_mapMap]
   rfl
 
-/-- The inclusion `torToTensor` is natural. -/
+/-- The inclusion {name}`torToTensor` is natural. -/
 @[reassoc]
 private lemma torToTensor_naturality {K L K' L' : ChainComplex (ModuleCat.{u} R) I}
     [∀ q, Projective (cokernel (L.iCycles q))] [∀ q, Projective (L.cycles q)]
@@ -348,8 +371,8 @@ section Sign
 
 variable (K L : ChainComplex (ModuleCat.{u} R) I)
 
-/-- Multiplication by the sign `ε(p)` of the tensor product of chain complexes (`(-1)ᵖ` for `ℕ`)
-on the summand `Hₚ(K) ⊗ H_{q+1}(L / Z(L))`. -/
+/-- Multiplication by the sign $`\varepsilon(p)` of the tensor product of chain complexes ($`(-1)^p`
+for $`\mathbb{N}`) on the summand $`H_p(K) \otimes H_{q+1}(L / Z(L))`. -/
 private abbrev signHom (m : I) :=
   GradedObject.Monoidal.tensorHom (homologySign K)
     (𝟙 (fun q ↦ L.cyclesComplexShortComplex.X₃.homology (q + 1))) m
@@ -365,19 +388,22 @@ end Sign
 
 variable [DecidableEq I] (K L : ChainComplex (ModuleCat.{u} R) I)
 
-/-- The reindexing `⨁ Hₚ(K) ⊗ H_{q+1}(L / Z(L)) ≅ ⨁ Hₚ(K) ⊗ H_q(L / Z(L))` from degree `m` to
-degree `m + 1`, which holds since `H_q(L / Z(L)) = 0` when `q` is not of the form `q' + 1`. -/
+/-- The reindexing
+$`\bigoplus H_p(K) \otimes H_{q+1}(L / Z(L)) \cong \bigoplus H_p(K) \otimes H_q(L / Z(L))` from
+degree {lean}`m` to degree $`m + 1`, which holds since $`H_q(L / Z(L)) = 0` when $`q` is not of the
+form $`q' + 1`. -/
 private abbrev succIso (m : I) :=
   GradedObject.Monoidal.tensorObjSuccIso (fun p ↦ K.homology p)
     (fun q ↦ L.cyclesComplexShortComplex.X₃.homology q)
     (fun _ ↦ L.isZero_homology_cyclesComplexShortComplex_X₃_of_forall_add_one_ne) m
 
-/-- The identification of the middle term `K ⊗ L` of `K ⊗ Z(L) ⟶ K ⊗ L ⟶ K ⊗ (L / Z(L))`. -/
+/-- The identification of the middle term $`K \otimes L` of
+$`K \otimes Z(L) \longrightarrow K \otimes L \longrightarrow K \otimes (L / Z(L))`. -/
 private abbrev middleIso (n : I) :
     (tensorObj K L.cyclesComplexShortComplex.X₂).homology n ≅ (tensorObj K L).homology n :=
   eqToIso (congrArg (fun M ↦ (tensorObj K M).homology n) L.cyclesComplexShortComplex_X₂)
 
-/-- The inclusion of the cycles of `L`, read through the Künneth maps. -/
+/-- The inclusion of the cycles of {lean}`L`, read through the Künneth maps. -/
 private lemma tensorπ_comp_homologyKunneth (n : I) :
     tensorπ K L n ≫ homologyKunneth K L n =
       homologyKunneth K L.cyclesComplexShortComplex.X₁ n ≫
@@ -407,7 +433,7 @@ variable [∀ q, Module.Flat R (L.cycles q)]
 private instance (n : I) : IsIso (homologyKunneth K L.cyclesComplexShortComplex.X₁ n) :=
   isIso_homologyKunneth_of_d_eq_zero_of_flat_right _ _ (by simp) n
 
-/-- The inclusion of the cycles, read through the Künneth isomorphism for `Z(L)`. -/
+/-- The inclusion of the cycles, read through the Künneth isomorphism for $`Z(L)`. -/
 @[reassoc]
 private lemma inv_homologyKunneth_comp_tensorπ (n : I) :
     inv (homologyKunneth K L.cyclesComplexShortComplex.X₁ n) ≫
@@ -422,17 +448,19 @@ section FlatQuotient
 
 variable [∀ q, Module.Flat R (cokernel (L.iCycles q) : ModuleCat.{u} R)]
 
-/-- `K ⊗ Z(L) ⟶ K ⊗ L ⟶ K ⊗ (L / Z(L))` is short exact: in each degree `0 ⟶ Z_q(L) ⟶ L_q ⟶
-L_q / Z_q(L) ⟶ 0` is short exact with flat cokernel, so tensoring with `Kₚ` preserves its
-exactness. -/
+/-- $`K \otimes Z(L) \longrightarrow K \otimes L \longrightarrow K \otimes (L / Z(L))` is short
+exact: in each degree
+$`0 \longrightarrow Z_q(L) \longrightarrow L_q \longrightarrow L_q / Z_q(L) \longrightarrow 0` is
+short exact with flat cokernel, so tensoring with $`K_p` preserves its exactness. -/
 private lemma shortExact_tensorLeft_cycles :
     (tensorLeftShortComplex K L.cyclesComplexShortComplex).ShortExact :=
   shortExact_tensorLeftShortComplex_of_degreewise K fun p q ↦
     ((shortExact_iff_degreewise_shortExact _).1
       L.cyclesComplexShortComplex_shortExact q).map_tensorLeft_of_flat (K.X p)
 
-/-- The connecting morphism of `K ⊗ Z(L) ⟶ K ⊗ L ⟶ K ⊗ (L / Z(L))`, read through the Künneth
-maps. -/
+/-- The connecting morphism of
+$`K \otimes Z(L) \longrightarrow K \otimes L \longrightarrow K \otimes (L / Z(L))`, read through the
+Künneth maps. -/
 private lemma homologyKunneth_comp_δ_cycles (m : I) :
     homologyKunneth K L.cyclesComplexShortComplex.X₃ (m + 1) ≫
         (shortExact_tensorLeft_cycles K L).δ (m + 1) m (by simp) =
@@ -446,8 +474,10 @@ private lemma homologyKunneth_comp_δ_cycles (m : I) :
 private instance (n : I) : IsIso (homologyKunneth K L.cyclesComplexShortComplex.X₃ n) :=
   isIso_homologyKunneth_of_d_eq_zero_of_flat_right _ _ (by simp) n
 
-/-- The identification `Hₙ₊₁(K ⊗ (L / Z(L))) ≅ ⨁ Hₚ(K) ⊗ H_{q+1}(L / Z(L))` of degree `n`: the
-inverse Künneth isomorphism, the reindexing `succIso` and the sign `ε(p)`. -/
+/-- The identification
+$`H_{n+1}(K \otimes (L / Z(L))) \cong \bigoplus H_p(K) \otimes H_{q+1}(L / Z(L))` of degree
+{lean}`n`: the inverse Künneth isomorphism, the reindexing {name}`succIso` and the sign
+$`\varepsilon(p)`. -/
 private def quotientIso (n : I) :
     (tensorObj K L.cyclesComplexShortComplex.X₃).homology (n + 1) ≅
       GradedObject.Monoidal.tensorObj (fun p ↦ K.homology p)
@@ -455,7 +485,7 @@ private def quotientIso (n : I) :
   (asIso (homologyKunneth K L.cyclesComplexShortComplex.X₃ (n + 1))).symm ≪≫
     (succIso K L n).symm ≪≫ asIso (signHom K L n)
 
-/-- The identification `quotientIso` is natural. -/
+/-- The identification {name}`quotientIso` is natural. -/
 @[reassoc]
 private lemma quotientIso_hom_naturality {K L K' L' : ChainComplex (ModuleCat.{u} R) I}
     [∀ q, Module.Flat R (cokernel (L.iCycles q) : ModuleCat.{u} R)]
@@ -485,8 +515,9 @@ section Flat
 variable [∀ q, Module.Flat R (cokernel (L.iCycles q) : ModuleCat.{u} R)]
   [∀ q, Module.Flat R (L.cycles q)]
 
-/-- The connecting morphism of `K ⊗ Z(L) ⟶ K ⊗ L ⟶ K ⊗ (L / Z(L))` is `tensorδ`, read through
-`quotientIso` and the Künneth isomorphism for `Z(L)`. -/
+/-- The connecting morphism of
+$`K \otimes Z(L) \longrightarrow K \otimes L \longrightarrow K \otimes (L / Z(L))` is
+{name}`tensorδ`, read through {name}`quotientIso` and the Künneth isomorphism for $`Z(L)`. -/
 private lemma quotientIso_hom_comp_tensorδ (n : I) :
     (quotientIso K L n).hom ≫ tensorδ K L n =
       (shortExact_tensorLeft_cycles K L).δ (n + 1) n (by simp) ≫
@@ -495,8 +526,10 @@ private lemma quotientIso_hom_comp_tensorδ (n : I) :
   simp only [quotientIso, Iso.trans_hom, Iso.symm_hom, asIso_inv, asIso_hom, Category.assoc,
     IsIso.inv_hom_id, Category.comp_id, ← homologyKunneth_comp_δ_cycles, IsIso.inv_hom_id_assoc]
 
-/-- In the long exact homology sequence of `K ⊗ Z(L) ⟶ K ⊗ L ⟶ K ⊗ (L / Z(L))`, the piece
-`Hₙ₊₁(K ⊗ (L / Z(L))) ⟶ Hₙ(K ⊗ Z(L)) ⟶ Hₙ(K ⊗ L)`, read through the Künneth isomorphisms. -/
+/-- In the long exact homology sequence of
+$`K \otimes Z(L) \longrightarrow K \otimes L \longrightarrow K \otimes (L / Z(L))`, the piece
+$`H_{n+1}(K \otimes (L / Z(L))) \longrightarrow H_n(K \otimes Z(L)) \longrightarrow H_n(K \otimes L)`,
+read through the Künneth isomorphisms. -/
 private lemma tensorδ_exact_homologyKunneth (n : I) :
     (ShortComplex.mk (tensorδ K L n) (tensorπ K L n ≫ homologyKunneth K L n)
       (by rw [← Category.assoc, tensorδ_comp_tensorπ, zero_comp])).Exact :=
@@ -509,16 +542,17 @@ private lemma tensorδ_exact_homologyKunneth (n : I) :
     (inv_homologyKunneth_comp_tensorπ K L n))).1
     ((shortExact_tensorLeft_cycles K L).homology_exact₁ (n + 1) n (by simp))
 
-/-- **The Künneth map is a monomorphism** when the cycles and the quotients `L_q / Z_q(L)` of `L`
-are flat, for instance for a complex `L` of projective modules over a principal ideal domain.  No
-hypothesis is imposed on `K`; compare `HomologicalComplex.isSplitMono_homologyKunneth`, which
-assumes that the cycles of both complexes split off and gives a split monomorphism. -/
+/-- *The Künneth map is a monomorphism* when the cycles and the quotients $`L_q / Z_q(L)` of
+{lean}`L` are flat, for instance for a complex {lean}`L` of projective modules over a principal
+ideal domain. No hypothesis is imposed on {lean}`K`; compare
+{name}`HomologicalComplex.isSplitMono_homologyKunneth`, which assumes that the cycles of both
+complexes split off and gives a split monomorphism. -/
 theorem mono_homologyKunneth (n : I) : Mono (homologyKunneth K L n) :=
   -- the cokernel of `tensorδ` is `⨁ Hₚ(K) ⊗ H_q(L)`, and the induced map is the Künneth map
   (tensorπ_exact K L n).mono_of_exact_comp _ _ (tensorδ_exact_homologyKunneth K L n)
 
-/-- The map `Hₘ₊₁(K ⊗ L) ⟶ ⨁ Hₚ(K) ⊗ H_{q+1}(L / Z(L))` induced by the projection of `L` onto
-`L / Z(L)`, read through `quotientIso`. -/
+/-- The map $`H_{m+1}(K \otimes L) \longrightarrow \bigoplus H_p(K) \otimes H_{q+1}(L / Z(L))`
+induced by the projection of {lean}`L` onto $`L / Z(L)`, read through {name}`quotientIso`. -/
 private def toTensorQuotient (m : I) :
     (tensorObj K L).homology (m + 1) ⟶ GradedObject.Monoidal.tensorObj (fun p ↦ K.homology p)
       (fun q ↦ L.cyclesComplexShortComplex.X₃.homology (q + 1)) m :=
@@ -538,8 +572,10 @@ private lemma homologyKunneth_comp_toTensorQuotient (m : I) :
     toTensorQuotient, Iso.hom_inv_id_assoc, ← homologyMap_comp_assoc,
     (tensorLeftShortComplex K L.cyclesComplexShortComplex).zero, homologyMap_zero, zero_comp]
 
-/-- In the long exact homology sequence of `K ⊗ Z(L) ⟶ K ⊗ L ⟶ K ⊗ (L / Z(L))`, the piece
-`Hₘ₊₁(K ⊗ L) ⟶ Hₘ₊₁(K ⊗ (L / Z(L))) ⟶ Hₘ(K ⊗ Z(L))`, read through the Künneth isomorphisms. -/
+/-- In the long exact homology sequence of
+$`K \otimes Z(L) \longrightarrow K \otimes L \longrightarrow K \otimes (L / Z(L))`, the piece
+$`H_{m+1}(K \otimes L) \longrightarrow H_{m+1}(K \otimes (L / Z(L))) \longrightarrow H_m(K \otimes Z(L))`,
+read through the Künneth isomorphisms. -/
 private lemma toTensorQuotient_exact (m : I) :
     (ShortComplex.mk _ _ (toTensorQuotient_comp_tensorδ K L m)).Exact :=
   (ShortComplex.exact_iff_of_epi_of_isIso_of_mono (ShortComplex.Hom.mk
@@ -550,9 +586,11 @@ private lemma toTensorQuotient_exact (m : I) :
     (by simp [toTensorQuotient]) (quotientIso_hom_comp_tensorδ K L m))).1
     ((shortExact_tensorLeft_cycles K L).homology_exact₃ (m + 1) m (by simp))
 
-/-- In the long exact homology sequence of `K ⊗ Z(L) ⟶ K ⊗ L ⟶ K ⊗ (L / Z(L))`, the piece
-`Hₘ₊₁(K ⊗ Z(L)) ⟶ Hₘ₊₁(K ⊗ L) ⟶ Hₘ₊₁(K ⊗ (L / Z(L)))`, read through the Künneth maps: its first
-term becomes its quotient `⨁_{p + q = m + 1} Hₚ(K) ⊗ H_q(L)` and its first map the Künneth map. -/
+/-- In the long exact homology sequence of
+$`K \otimes Z(L) \longrightarrow K \otimes L \longrightarrow K \otimes (L / Z(L))`, the piece
+$`H_{m+1}(K \otimes Z(L)) \longrightarrow H_{m+1}(K \otimes L) \longrightarrow H_{m+1}(K \otimes (L / Z(L)))`,
+read through the Künneth maps: its first term becomes its quotient
+$`\bigoplus_{p + q = m + 1} H_p(K) \otimes H_q(L)` and its first map the Künneth map. -/
 private lemma homologyKunneth_exact_toTensorQuotient (m : I) :
     (ShortComplex.mk _ _ (homologyKunneth_comp_toTensorQuotient K L m)).Exact :=
   -- the comparison maps from the long exact sequence are an epimorphism and two isomorphisms;
@@ -565,10 +603,10 @@ private lemma homologyKunneth_exact_toTensorQuotient (m : I) :
     (by simp [toTensorQuotient])) (epi_comp _ _) (Iso.isIso_hom _) (IsIso.mono_of_iso _)).1
     ((shortExact_tensorLeft_cycles K L).homology_exact₂ (m + 1))
 
-/-- **The Künneth theorem when the first factor has flat homology.**  If the cycles `Z_q(L)` and
-the quotients `L_q / Z_q(L)` are flat and every homology module `Hₚ(K)` is flat, then the Künneth
-map `⨁_{p + q = n} Hₚ(K) ⊗ H_q(L) ⟶ Hₙ(K ⊗ L)` is an isomorphism in every degree `n`.  No
-hypothesis is placed on the homology of `L`. -/
+/-- *The Künneth theorem when the first factor has flat homology.* If the cycles $`Z_q(L)` and the
+quotients $`L_q / Z_q(L)` are flat and every homology module $`H_p(K)` is flat, then the Künneth map
+$`\bigoplus_{p + q = n} H_p(K) \otimes H_q(L) \longrightarrow H_n(K \otimes L)` is an isomorphism in
+every degree {lean}`n`. No hypothesis is placed on the homology of {lean}`L`. -/
 theorem isIso_homologyKunneth_of_flat_homology [∀ p, Module.Flat R (K.homology p)] (n : I) :
     IsIso (homologyKunneth K L n) := by
   have := mono_homologyKunneth K L n
@@ -603,12 +641,13 @@ section Projective
 
 variable [∀ q, Projective (cokernel (L.iCycles q))] [∀ q, Projective (L.cycles q)]
 
-/-- The inclusion `⨁_{p + q = m} Tor₁(Hₚ(K), H_q(L)) ⟶ Hₘ₊₁(K ⊗ (L / Z(L)))` which characterizes
-`HomologicalComplex.homologyToTor`
-(`HomologicalComplex.homologyToTor_comp_homologyTorToHomologyQuotient`): the inclusion of
-`Tor₁(Hₚ(K), H_q(L))` into `Hₚ(K) ⊗ H_{q+1}(L / Z(L))` given by the projective presentation
-`HomologicalComplex.homologyPresentation`, followed by the sign `ε(p)` and the Künneth isomorphism
-of `K` and `L / Z(L)`. -/
+/-- The inclusion
+$`\bigoplus_{p + q = m} \operatorname{Tor}_1(H_p(K), H_q(L)) \longrightarrow H_{m+1}(K \otimes (L / Z(L)))`
+which characterizes {forward}`HomologicalComplex.homologyToTor`
+({forward}`HomologicalComplex.homologyToTor_comp_homologyTorToHomologyQuotient`): the inclusion of
+$`\operatorname{Tor}_1(H_p(K), H_q(L))` into $`H_p(K) \otimes H_{q+1}(L / Z(L))` given by the
+projective presentation {name}`HomologicalComplex.homologyPresentation`, followed by the sign
+$`\varepsilon(p)` and the Künneth isomorphism of {lean}`K` and $`L / Z(L)`. -/
 def homologyTorToHomologyQuotient (m : I) :
     homologyTor K L m ⟶ (tensorObj K L.cyclesComplexShortComplex.X₃).homology (m + 1) :=
   torToTensor K L m ≫ (quotientIso K L m).inv
@@ -617,12 +656,15 @@ instance (m : I) : Mono (homologyTorToHomologyQuotient K L m) := by
   rw [homologyTorToHomologyQuotient]
   infer_instance
 
-/-- The second map `Hₘ₊₁(K ⊗ L) ⟶ ⨁_{p + q = m} Tor₁(Hₚ(K), H_q(L))` of the Künneth short exact
-sequence (`HomologicalComplex.homologyKunnethShortComplex_shortExact`).  It is induced by the
-projection of `L` onto `L / Z(L)`: its image lies in the kernel of the map
-`⨁ Hₚ(K) ⊗ H_{q+1}(L / Z(L)) ⟶ ⨁ Hₚ(K) ⊗ H_q(Z(L))` given by the connecting morphisms, and this
-kernel is `⨁ Tor₁(Hₚ(K), H_q(L))` through the projective presentations
-`HomologicalComplex.homologyPresentation`. -/
+/-- The second map
+$`H_{m+1}(K \otimes L) \longrightarrow \bigoplus_{p + q = m} \operatorname{Tor}_1(H_p(K), H_q(L))`
+of the Künneth short exact sequence
+({forward}`HomologicalComplex.homologyKunnethShortComplex_shortExact`). It is induced by the
+projection of {lean}`L` onto $`L / Z(L)`: its image lies in the kernel of the map
+$`\bigoplus H_p(K) \otimes H_{q+1}(L / Z(L)) \longrightarrow \bigoplus H_p(K) \otimes H_q(Z(L))`
+given by the connecting morphisms, and this kernel is
+$`\bigoplus \operatorname{Tor}_1(H_p(K), H_q(L))` through the projective presentations
+{name}`HomologicalComplex.homologyPresentation`. -/
 def homologyToTor (m : I) : (tensorObj K L).homology (m + 1) ⟶ homologyTor K L m :=
   (torIsKernel K L m).lift (KernelFork.ofι _ (toTensorQuotient_comp_tensorδ K L m))
 
@@ -631,9 +673,10 @@ private lemma homologyToTor_comp_torToTensor (m : I) :
     homologyToTor K L m ≫ torToTensor K L m = toTensorQuotient K L m :=
   Fork.IsLimit.lift_ι (torIsKernel K L m)
 
-/-- `HomologicalComplex.homologyToTor` followed by the inclusion
-`HomologicalComplex.homologyTorToHomologyQuotient` is the map `Hₘ₊₁(K ⊗ L) ⟶ Hₘ₊₁(K ⊗ (L / Z(L)))`
-induced by the projection of `L` onto `L / Z(L)`. -/
+/-- {name}`HomologicalComplex.homologyToTor` followed by the inclusion
+{name}`HomologicalComplex.homologyTorToHomologyQuotient` is the map
+$`H_{m+1}(K \otimes L) \longrightarrow H_{m+1}(K \otimes (L / Z(L)))` induced by the projection of
+{lean}`L` onto $`L / Z(L)`. -/
 @[reassoc (attr := simp)]
 lemma homologyToTor_comp_homologyTorToHomologyQuotient (m : I) :
     homologyToTor K L m ≫ homologyTorToHomologyQuotient K L m =
@@ -642,9 +685,9 @@ lemma homologyToTor_comp_homologyTorToHomologyQuotient (m : I) :
         homologyMap (tensorLeftShortComplex K L.cyclesComplexShortComplex).g (m + 1) := by
   simp [homologyTorToHomologyQuotient, homologyToTor_comp_torToTensor_assoc, toTensorQuotient]
 
-/-- `HomologicalComplex.homologyToTor` is the unique morphism whose composite with
-`HomologicalComplex.homologyTorToHomologyQuotient` is the map induced by the projection of `L`
-onto `L / Z(L)`. -/
+/-- {name}`HomologicalComplex.homologyToTor` is the unique morphism whose composite with
+{name}`HomologicalComplex.homologyTorToHomologyQuotient` is the map induced by the projection of
+{lean}`L` onto $`L / Z(L)`. -/
 lemma homologyToTor_unique {m : I} (f : (tensorObj K L).homology (m + 1) ⟶ homologyTor K L m)
     (hf : f ≫ homologyTorToHomologyQuotient K L m =
       eqToHom (congrArg (fun M ↦ (tensorObj K M).homology (m + 1))
@@ -654,7 +697,8 @@ lemma homologyToTor_unique {m : I} (f : (tensorObj K L).homology (m + 1) ⟶ hom
   rw [← cancel_mono (homologyTorToHomologyQuotient K L m), hf,
     homologyToTor_comp_homologyTorToHomologyQuotient]
 
-/-- The Künneth map followed by the map to `⨁ Tor₁(Hₚ(K), H_q(L))` vanishes. -/
+/-- The Künneth map followed by the map to $`\bigoplus \operatorname{Tor}_1(H_p(K), H_q(L))`
+vanishes. -/
 @[reassoc (attr := simp)]
 lemma homologyKunneth_comp_homologyToTor (m : I) :
     homologyKunneth K L (m + 1) ≫ homologyToTor K L m = 0 := by
@@ -662,27 +706,28 @@ lemma homologyKunneth_comp_homologyToTor (m : I) :
     homologyKunneth_comp_toTensorQuotient, zero_comp]
 
 /-- The Künneth short complex
-`⨁_{p + q = m + 1} Hₚ(K) ⊗ H_q(L) ⟶ Hₘ₊₁(K ⊗ L) ⟶ ⨁_{p + q = m} Tor₁(Hₚ(K), H_q(L))`, formed by
-the Künneth map and `HomologicalComplex.homologyToTor`. -/
+$`\bigoplus_{p + q = m + 1} H_p(K) \otimes H_q(L) \longrightarrow H_{m+1}(K \otimes L) \longrightarrow \bigoplus_{p + q = m} \operatorname{Tor}_1(H_p(K), H_q(L))`,
+formed by the Künneth map and {name}`HomologicalComplex.homologyToTor`. -/
 abbrev homologyKunnethShortComplex (m : I) : ShortComplex (ModuleCat.{u} R) :=
   ShortComplex.mk _ _ (homologyKunneth_comp_homologyToTor K L m)
 
-/-- The second map `HomologicalComplex.homologyToTor` of the Künneth short complex is an
+/-- The second map {name}`HomologicalComplex.homologyToTor` of the Künneth short complex is an
 epimorphism. -/
 private lemma epi_homologyToTor (m : I) : Epi (homologyToTor K L m) :=
   -- `homologyToTor` is the lift of `toTensorQuotient` to the kernel `torToTensor` of
   -- `tensorδ`, an epimorphism since `toTensorQuotient` and `tensorδ` are exact
   (toTensorQuotient_exact K L m).epi_lift_of_isLimit (torIsKernel K L m)
 
-/-- **The Künneth short exact sequence.**  Let `K` and `L` be chain complexes of modules over a
-commutative ring, indexed by `ℕ` or by any additive cancellative commutative monoid with a `1`
-carrying tensor signs, such that the cycles `Z_q(L)` and the quotients `L_q / Z_q(L)` are
-projective, for instance a complex `L` of projective modules over a principal ideal domain.
-Then
+/-- *The Künneth short exact sequence.* Let {lean}`K` and {lean}`L` be chain complexes of modules
+over a commutative ring, indexed by $`\mathbb{N}` or by any additive cancellative commutative monoid
+with a $`1` carrying tensor signs, such that the cycles $`Z_q(L)` and the quotients $`L_q / Z_q(L)`
+are projective, for instance a complex {lean}`L` of projective modules over a principal ideal
+domain. Then
 
-`0 ⟶ ⨁_{p + q = m + 1} Hₚ(K) ⊗ H_q(L) ⟶ Hₘ₊₁(K ⊗ L) ⟶ ⨁_{p + q = m} Tor₁(Hₚ(K), H_q(L)) ⟶ 0`
+$`0 \longrightarrow \bigoplus_{p + q = m + 1} H_p(K) \otimes H_q(L) \longrightarrow H_{m+1}(K \otimes L) \longrightarrow \bigoplus_{p + q = m} \operatorname{Tor}_1(H_p(K), H_q(L)) \longrightarrow 0`
 
-is exact, the first map being the Künneth map and the second `HomologicalComplex.homologyToTor`.
+is exact, the first map being the Künneth map and the second
+{name}`HomologicalComplex.homologyToTor`.
 -/
 theorem homologyKunnethShortComplex_shortExact (m : I) :
     (homologyKunnethShortComplex K L m).ShortExact where
@@ -713,9 +758,10 @@ variable {K L} {K' L' : ChainComplex (ModuleCat.{u} R) I}
   [∀ q, Projective (cokernel (L'.iCycles q))] [∀ q, Projective (L'.cycles q)]
   (φ : K ⟶ K') (ψ : L ⟶ L')
 
-/-- **Naturality of the inclusion characterizing `HomologicalComplex.homologyToTor`**: for chain
-maps `φ : K ⟶ K'` and `ψ : L ⟶ L'`, the inclusion
-`⨁ Tor₁(Hₚ(K), H_q(L)) ⟶ Hₘ₊₁(K ⊗ (L / Z(L)))` commutes with the maps induced by `φ` and `ψ`. -/
+/-- *Naturality of the inclusion characterizing {name}`HomologicalComplex.homologyToTor`*: for chain
+maps $`\varphi : K \longrightarrow K'` and $`\psi : L \longrightarrow L'`, the inclusion
+$`\bigoplus \operatorname{Tor}_1(H_p(K), H_q(L)) \longrightarrow H_{m+1}(K \otimes (L / Z(L)))`
+commutes with the maps induced by {lean}`φ` and {lean}`ψ`. -/
 @[reassoc]
 lemma homologyTorToHomologyQuotient_naturality (m : I) :
     GradedObject.mapBifunctorMapMap (Tor (ModuleCat.{u} R) 1) (fun x ↦ x.1 + x.2)
@@ -728,11 +774,13 @@ lemma homologyTorToHomologyQuotient_naturality (m : I) :
   congr 1
   rw [Iso.eq_inv_comp, quotientIso_hom_naturality_assoc, Iso.hom_inv_id, Category.comp_id]
 
-/-- **Naturality of the Künneth short exact sequence**: the map
-`HomologicalComplex.homologyToTor` to `⨁_{p + q = m} Tor₁(Hₚ(K), H_q(L))` is natural in both
-complexes.  Together with the naturality of the Künneth map
-(`HomologicalComplex.homologyKunneth_naturality`), this makes the Künneth short exact sequence
-natural in `K` and `L` (`HomologicalComplex.homologyKunnethShortComplexMap`). -/
+/-- *Naturality of the Künneth short exact sequence*: the map
+{name}`HomologicalComplex.homologyToTor` to
+$`\bigoplus_{p + q = m} \operatorname{Tor}_1(H_p(K), H_q(L))` is natural in both complexes. Together
+with the naturality of the Künneth map ({name}`HomologicalComplex.homologyKunneth_naturality`), this
+makes the Künneth short exact sequence natural in {lean}`K` and {lean}`L`
+({forward}`HomologicalComplex.homologyKunnethShortComplexMap`).
+-/
 @[reassoc]
 theorem homologyToTor_naturality (m : I) :
     homologyMap (tensorHom φ ψ) (m + 1) ≫ homologyToTor K' L' m =
@@ -756,10 +804,12 @@ theorem homologyToTor_naturality (m : I) :
       L'.cyclesComplexShortComplex_X₂ _ (cyclesComplexShortComplexMap_τ₂ ψ) (m + 1),
     ← homologyMap_comp, hcomm]
 
-/-- The morphism of Künneth short complexes induced by chain maps `φ : K ⟶ K'` and `ψ : L ⟶ L'`:
-the maps `Hₚ(φ) ⊗ H_q(ψ)` on `⨁ Hₚ(K) ⊗ H_q(L)`, the map induced by `φ ⊗ ψ` on `Hₘ₊₁(K ⊗ L)` and
-`Tor₁(Hₚ(φ), H_q(ψ))` on `⨁ Tor₁(Hₚ(K), H_q(L))`.  Together with
-`HomologicalComplex.homologyKunnethShortComplex_shortExact` this makes the Künneth short exact
+/-- The morphism of Künneth short complexes induced by chain maps $`\varphi : K \longrightarrow K'`
+and $`\psi : L \longrightarrow L'`: the maps $`H_p(\varphi) \otimes H_q(\psi)` on
+$`\bigoplus H_p(K) \otimes H_q(L)`, the map induced by $`\varphi \otimes \psi` on
+$`H_{m+1}(K \otimes L)` and $`\operatorname{Tor}_1(H_p(\varphi), H_q(\psi))` on
+$`\bigoplus \operatorname{Tor}_1(H_p(K), H_q(L))`. Together with
+{name}`HomologicalComplex.homologyKunnethShortComplex_shortExact` this makes the Künneth short exact
 sequence natural in both complexes. -/
 def homologyKunnethShortComplexMap (m : I) :
     homologyKunnethShortComplex K L m ⟶ homologyKunnethShortComplex K' L' m where
@@ -770,7 +820,8 @@ def homologyKunnethShortComplexMap (m : I) :
   comm₁₂ := homologyKunneth_naturality φ ψ (m + 1)
   comm₂₃ := homologyToTor_naturality φ ψ m
 
-/-- On `⨁ Hₚ(K) ⊗ H_q(L)`, the morphism of Künneth short complexes is `Hₚ(φ) ⊗ H_q(ψ)`. -/
+/-- On $`\bigoplus H_p(K) \otimes H_q(L)`, the morphism of Künneth short complexes is
+$`H_p(\varphi) \otimes H_q(\psi)`. -/
 @[simp]
 lemma homologyKunnethShortComplexMap_τ₁ (m : I) :
     (homologyKunnethShortComplexMap φ ψ m).τ₁ =
@@ -778,14 +829,15 @@ lemma homologyKunnethShortComplexMap_τ₁ (m : I) :
         (m + 1) :=
   (rfl)
 
-/-- On `Hₘ₊₁(K ⊗ L)`, the morphism of Künneth short complexes is the map induced by `φ ⊗ ψ`. -/
+/-- On $`H_{m+1}(K \otimes L)`, the morphism of Künneth short complexes is the map induced by
+$`\varphi \otimes \psi`. -/
 @[simp]
 lemma homologyKunnethShortComplexMap_τ₂ (m : I) :
     (homologyKunnethShortComplexMap φ ψ m).τ₂ = homologyMap (tensorHom φ ψ) (m + 1) :=
   (rfl)
 
-/-- On `⨁ Tor₁(Hₚ(K), H_q(L))`, the morphism of Künneth short complexes is
-`Tor₁(Hₚ(φ), H_q(ψ))`. -/
+/-- On $`\bigoplus \operatorname{Tor}_1(H_p(K), H_q(L))`, the morphism of Künneth short complexes is
+$`\operatorname{Tor}_1(H_p(\varphi), H_q(\psi))`. -/
 @[simp]
 lemma homologyKunnethShortComplexMap_τ₃ (m : I) :
     (homologyKunnethShortComplexMap φ ψ m).τ₃ =
@@ -799,11 +851,11 @@ section Splitting
 
 variable [∀ p, IsSplitMono (K.iCycles p)]
 
-/-- **The Künneth short exact sequence splits** when, in addition, the cycles of `K` split off its
-terms; for instance for complexes `K` and `L` of projective modules over a principal ideal domain.
-The splitting comes from a retraction of the Künneth map
-(`HomologicalComplex.isSplitMono_homologyKunneth`) built from chosen splittings of the cycles, so
-it need not be natural in `K` and `L`. -/
+/-- *The Künneth short exact sequence splits* when, in addition, the cycles of {lean}`K` split off
+its terms; for instance for complexes {lean}`K` and {lean}`L` of projective modules over a principal
+ideal domain. The splitting comes from a retraction of the Künneth map
+({name}`HomologicalComplex.isSplitMono_homologyKunneth`) built from chosen splittings of the cycles,
+so it need not be natural in {lean}`K` and {lean}`L`. -/
 def homologyKunnethShortComplexSplitting (m : I) : (homologyKunnethShortComplex K L m).Splitting :=
   have := isSplitMono_homologyKunneth K L (m + 1)
   .ofExactOfRetraction _ (homologyKunnethShortComplex_shortExact K L m).exact

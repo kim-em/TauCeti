@@ -14,57 +14,67 @@ import TauCeti.Algebra.Coalgebra.Comodule.Conjugate
 import TauCeti.Algebra.Coalgebra.Comodule.Unitary.SchurOrthogonality
 import TauCeti.Algebra.HopfAlgebra.Integral.CompactType
 import TauCeti.Data.Matrix.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The modular automorphism of an algebraic Haar functional
 
-Let `h` be an algebraic Haar functional (`TauCeti.AlgebraicHaar`) on a complex Hopf star algebra
-`A`. Then there is exactly one algebra automorphism `θ` of `A` with `h (a * b) = h (b * θ a)` for
-all `a` and `b` (`TauCeti.haar_modular_automorphism`). This is the modular automorphism of the
-Haar functional; `h` is a trace exactly when `θ` is the identity
-(`TauCeti.AlgebraicHaar.modularAut_eq_refl_iff`).
+Let $`h` be an algebraic Haar functional ({name}`TauCeti.AlgebraicHaar`) on a complex Hopf star
+algebra $`A`. Then there is exactly one algebra automorphism $`\theta` of $`A` with
+$`h(a \cdot b) = h(b \cdot \theta(a))` for all $`a` and $`b`
+({forward}`TauCeti.haar_modular_automorphism`). This is the modular automorphism of the Haar
+functional; $`h` is a trace exactly when $`\theta` is the identity
+({forward}`TauCeti.AlgebraicHaar.modularAut_eq_refl_iff`).
 
 Uniqueness is algebraic faithfulness of the invariant integral. Existence uses the Peter–Weyl
-structure of `A`: `A` is spanned by the coefficient spaces `P` of its simple comodules, which are
+structure of $`A`: $`A` is spanned by the coefficient spaces $`P` of its simple comodules, which are
 finite-dimensional. Haar orthogonality of distinct blocks
-(`TauCeti.AlgebraicHaar.map_star_mul_eq_zero_of_mem_simpleCoefficientSubmodules`) shows that for
-`a, c ∈ P` both functionals `h (a * ·)` and `h (· * c)` vanish off the conjugate block `star P`.
-By faithfulness, `a ↦ h (a * ·)` and `c ↦ h (· * c)` are then two injective linear maps from `P`
-into the dual of `star P`, and the same maps for `star P` give the reverse dimension inequality.
-So both maps are bijective, and every `h (a * ·)` is some `h (· * c)` with `c` in the same block.
-In particular `θ` preserves every simple coefficient space
-(`TauCeti.AlgebraicHaar.modularAut_mem_of_mem_simpleCoefficientSubmodules`).
+({name}`TauCeti.AlgebraicHaar.map_star_mul_eq_zero_of_mem_simpleCoefficientSubmodules`) shows that
+for $`a, c \in P` both functionals $`h(a \cdot \cdot)` and $`h(\cdot \cdot c)` vanish off the
+conjugate block $`\operatorname{star}(P)`. By faithfulness, $`a \mapsto h(a \cdot \cdot)` and
+$`c \mapsto h(\cdot \cdot c)` are then two injective linear maps from $`P` into the dual of
+$`\operatorname{star}(P)`, and the same maps for $`\operatorname{star}(P)` give the reverse
+dimension inequality. So both maps are bijective, and every $`h(a \cdot \cdot)` is some
+$`h(\cdot \cdot c)` with $`c` in the same block. In particular $`\theta` preserves every simple
+coefficient space
+({forward}`TauCeti.AlgebraicHaar.modularAut_mem_of_mem_simpleCoefficientSubmodules`).
 
-On the coefficient matrix `u` of a simple comodule in a basis where `u` is unitary, `θ` acts by
-`θ(u) = F u F`, where `F` is the transpose of the normalized unitarizing matrix `Ft` of weighted
-Schur orthogonality (`TauCeti.AlgebraicHaar.map_modularAut_coefficientMatrix`). Both sides lie in
-the coefficient space of `u`, and the Schur orthogonality relations show that they pair in the same
-way with every `star (u k l)`. So their difference `x` lies in that space and has
-`h (star x * x) = 0`, and faithfulness of `h` identifies them.
+On the coefficient matrix $`u` of a simple comodule in a basis where $`u` is unitary, $`\theta` acts
+by $`\theta(u) = F u F`, where $`F` is the transpose of the normalized unitarizing matrix $`Ft` of
+weighted Schur orthogonality ({forward}`TauCeti.AlgebraicHaar.map_modularAut_coefficientMatrix`).
+Both sides lie in the coefficient space of $`u`, and the Schur orthogonality relations show that
+they pair in the same way with every $`\operatorname{star}(u(k, l))`. So their difference $`x` lies
+in that space and has $`h(\operatorname{star}(x) \cdot x) = 0`, and faithfulness of $`h` identifies
+them.
 
-The construction of `θ` as an algebra automorphism adapts that of the Nakayama automorphism of a
-Frobenius functional (`LinearMap.IsFrobeniusFunctional.nakayamaAut`): a linear map characterized by
-the pairing identity, made unital and multiplicative by faithfulness. In infinite dimension there
-is no perfect pairing, and the block-dimension argument above takes its place.
+The construction of $`\theta` as an algebra automorphism adapts that of the Nakayama automorphism of
+a Frobenius functional
+({name (scope := "TauCeti.Algebra.Algebra.Frobenius.Basic")}`LinearMap.IsFrobeniusFunctional.nakayamaAut`):
+a linear map characterized by the pairing identity, made unital and multiplicative by faithfulness.
+In infinite dimension there is no perfect pairing, and the block-dimension argument above takes its
+place.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicHaar.modularAut`: the modular automorphism `θ` of an algebraic Haar
-  functional, characterized by `TauCeti.AlgebraicHaar.apply_mul_modularAut` and
-  `TauCeti.AlgebraicHaar.coe_modularAut_eq`.
-* `TauCeti.haar_modular_automorphism`: there is exactly one algebra automorphism `θ` with
-  `h (a * b) = h (b * θ a)`.
-* `TauCeti.AlgebraicHaar.star_modularAut`: `star (θ a) = θ⁻¹ (star a)`.
-* `TauCeti.AlgebraicHaar.modularAut_eq_refl_iff`: `θ` is the identity if and only if `h` is a
-  trace.
-* `TauCeti.AlgebraicHaar.map_modularAut_coefficientMatrix`: `θ(u) = F u F` on a unitary
-  coefficient matrix of a simple comodule.
+* {forward}`TauCeti.AlgebraicHaar.modularAut`: the modular automorphism $`\theta` of an algebraic
+  Haar functional, characterized by {forward}`TauCeti.AlgebraicHaar.apply_mul_modularAut` and
+  {forward}`TauCeti.AlgebraicHaar.coe_modularAut_eq`.
+* {forward}`TauCeti.haar_modular_automorphism`: there is exactly one algebra automorphism $`\theta`
+  with $`h(a \cdot b) = h(b \cdot \theta(a))`.
+* {forward}`TauCeti.AlgebraicHaar.star_modularAut`:
+  $`\operatorname{star}(\theta(a)) = \theta^{-1}(\operatorname{star}(a))`.
+* {forward}`TauCeti.AlgebraicHaar.modularAut_eq_refl_iff`: $`\theta` is the identity if and only if
+  $`h` is a trace.
+* {forward}`TauCeti.AlgebraicHaar.map_modularAut_coefficientMatrix`: $`\theta(u) = F u F` on a
+  unitary coefficient matrix of a simple comodule.
 
 ## References
 
-* S. Neshveyev and L. Tuset, *Compact Quantum Groups and Their Representation Categories*, SMF,
+* S. Neshveyev and L. Tuset, _Compact Quantum Groups and Their Representation Categories_, SMF,
   2013, Theorem 1.7.3.
-* T. Timmermann, *An Invitation to Quantum Groups and Duality*, EMS, 2008, Section 3.2.
+* T. Timmermann, _An Invitation to Quantum Groups and Duality_, EMS, 2008, Section 3.2.
 -/
 
 public section
@@ -83,7 +93,8 @@ namespace AlgebraicHaar
 
 variable (h : AlgebraicHaar A)
 
-/-- An identity `h (a * y) = h (y * c)` holding on every simple coefficient space holds on `A`. -/
+/-- An identity {lean}`h (a * y) = h (y * c)` holding on every simple coefficient space holds on
+{lean}`A`. -/
 private theorem apply_mul_eq_apply_mul_of_forall_mem {a c : A}
     (H : ∀ P ∈ simpleCoefficientSubmodules ℂ A, ∀ y ∈ P, h (a * y) = h (y * c)) (y : A) :
     h (a * y) = h (y * c) := by
@@ -94,13 +105,15 @@ private theorem apply_mul_eq_apply_mul_of_forall_mem {a c : A}
 
 section Block
 
-/-! Throughout this section `P` and `P'` are simple coefficient spaces with `P' = star P`. -/
+/-! Throughout this section $`P` and $`P'` are simple coefficient spaces with
+$`P' = \operatorname{star}(P)`. -/
 
 variable {P P' : Submodule ℂ A} (hP : P ∈ simpleCoefficientSubmodules ℂ A)
   (hP' : P' ∈ simpleCoefficientSubmodules ℂ A) (hstar : ∀ x, x ∈ P' ↔ star x ∈ P)
 
 include hP' hstar in
-/-- For `a ∈ P`, the functional `h (a * ·)` vanishes on every simple block other than `star P`. -/
+/-- For $`a \in P`, the functional $`h(a \cdot \cdot)` vanishes on every simple block other than
+$`\operatorname{star}(P)`. -/
 private theorem apply_mul_eq_zero_of_ne {Q : Submodule ℂ A}
     (hQ : Q ∈ simpleCoefficientSubmodules ℂ A) (hQP' : Q ≠ P') {a y : A} (ha : a ∈ P)
     (hy : y ∈ Q) : h (a * y) = 0 := by
@@ -108,7 +121,8 @@ private theorem apply_mul_eq_zero_of_ne {Q : Submodule ℂ A}
     ((hstar (star a)).mpr (by simpa using ha)) hy
 
 include hP hstar in
-/-- For `c ∈ P`, the functional `h (· * c)` vanishes on every simple block other than `star P`. -/
+/-- For $`c \in P`, the functional $`h(\cdot \cdot c)` vanishes on every simple block other than
+$`\operatorname{star}(P)`. -/
 private theorem apply_mul_eq_zero_of_ne' {Q : Submodule ℂ A}
     (hQ : Q ∈ simpleCoefficientSubmodules ℂ A) (hQP' : Q ≠ P') {c y : A} (hc : c ∈ P)
     (hy : y ∈ Q) : h (y * c) = 0 := by
@@ -119,7 +133,8 @@ private theorem apply_mul_eq_zero_of_ne' {Q : Submodule ℂ A}
     (by simpa using hy) hc
 
 include hP hP' hstar in
-/-- For `a, c ∈ P`, the identity `h (a * y) = h (y * c)` on `star P` holds on all of `A`. -/
+/-- For $`a, c \in P`, the identity {lean}`h (a * y) = h (y * c)` on $`\operatorname{star}(P)` holds
+on all of {lean}`A`. -/
 private theorem apply_mul_eq_apply_mul_of_forall_mem_star {a c : A} (ha : a ∈ P) (hc : c ∈ P)
     (H : ∀ y ∈ P', h (a * y) = h (y * c)) (y : A) : h (a * y) = h (y * c) :=
   h.apply_mul_eq_apply_mul_of_forall_mem (fun Q hQ y hy ↦ by
@@ -128,7 +143,7 @@ private theorem apply_mul_eq_apply_mul_of_forall_mem_star {a c : A} (ha : a ∈ 
     · rw [h.apply_mul_eq_zero_of_ne hP' hstar hQ hQP' ha hy,
         h.apply_mul_eq_zero_of_ne' hP hstar hQ hQP' hc hy]) y
 
-/-- The Haar pairing `(a, y) ↦ h (a * y)`. -/
+/-- The Haar pairing {lean}`fun (a y : A) => h (a * y)`. -/
 private noncomputable def pairing : A →ₗ[ℂ] A →ₗ[ℂ] ℂ :=
   (LinearMap.mul ℂ A).compr₂ h.toLinearMap
 
@@ -136,7 +151,7 @@ omit [StarModule ℂ A] [StarCoalgebra ℂ A] in
 private theorem pairing_apply (a y : A) : h.pairing a y = h (a * y) := (rfl)
 
 include hP hP' hstar in
-/-- Left multiplication into the dual of `star P` is injective on `P`. -/
+/-- Left multiplication into the dual of $`\operatorname{star}(P)` is injective on {lean}`P`. -/
 private theorem injective_pairing_domRestrict₁₂ :
     Function.Injective (h.pairing.domRestrict₁₂ P P') := by
   refine (injective_iff_map_eq_zero _).mpr fun a ha ↦ Subtype.ext ?_
@@ -146,7 +161,7 @@ private theorem injective_pairing_domRestrict₁₂ :
       simpa [pairing_apply, LinearMap.domRestrict₁₂_apply] using LinearMap.congr_fun ha ⟨y, hy⟩) y
 
 include hP hP' hstar in
-/-- Right multiplication into the dual of `star P` is injective on `P`. -/
+/-- Right multiplication into the dual of $`\operatorname{star}(P)` is injective on {lean}`P`. -/
 private theorem injective_pairing_flip_domRestrict₁₂ :
     Function.Injective (h.pairing.flip.domRestrict₁₂ P P') := by
   refine (injective_iff_map_eq_zero _).mpr fun c hc ↦ Subtype.ext ?_
@@ -170,7 +185,8 @@ private theorem finrank_dual_eq : finrank ℂ P = finrank ℂ (Module.Dual ℂ P
     h.finrank_le_finrank hP' hP fun x ↦ by rw [hstar, star_star]
 
 include hP hP' hstar in
-/-- Every functional `h (a * ·)` with `a ∈ P` is a functional `h (· * c)` with `c ∈ P`. -/
+/-- Every functional $`h(a \cdot \cdot)` with $`a \in P` is a functional $`h(\cdot \cdot c)` with
+$`c \in P`. -/
 private theorem exists_mem_forall_apply_mul_eq {a : A} (ha : a ∈ P) :
     ∃ c ∈ P, ∀ y, h (a * y) = h (y * c) := by
   have := finite_of_mem_simpleCoefficientSubmodules hP
@@ -183,7 +199,8 @@ private theorem exists_mem_forall_apply_mul_eq {a : A} (ha : a ∈ P) :
   simpa [pairing_apply, LinearMap.domRestrict₁₂_apply] using (LinearMap.congr_fun hc ⟨y, hy⟩).symm
 
 include hP hP' hstar in
-/-- Every functional `h (· * c)` with `c ∈ P` is a functional `h (a * ·)` with `a ∈ P`. -/
+/-- Every functional $`h(\cdot \cdot c)` with $`c \in P` is a functional $`h(a \cdot \cdot)` with
+$`a \in P`. -/
 private theorem exists_mem_forall_apply_mul_eq' {c : A} (hc : c ∈ P) :
     ∃ a ∈ P, ∀ y, h (a * y) = h (y * c) := by
   have := finite_of_mem_simpleCoefficientSubmodules hP
@@ -220,20 +237,21 @@ private theorem exists_forall_apply_mul_eq' (c : A) : ∃ a, ∀ y, h (a * y) = 
     exact ⟨a + a', fun y ↦ by simp [add_mul, mul_add, ha, ha']⟩
 
 omit [StarModule ℂ A] [StarCoalgebra ℂ A] in
-/-- Faithfulness of `h` in the second factor. -/
+/-- Faithfulness of {lean}`h` in the second factor. -/
 private theorem eq_of_forall_apply_mul_eq {c c' : A} (H : ∀ y, h (y * c) = h (y * c')) :
     c = c' :=
   sub_eq_zero.mp <| h.isLeftInvariantIntegral.eq_zero_of_forall_mul_eq_zero
     h.toLinearMap_ne_zero fun y ↦ by simp [mul_sub, H]
 
 omit [StarModule ℂ A] [StarCoalgebra ℂ A] in
-/-- Faithfulness of `h` in the first factor. -/
+/-- Faithfulness of {lean}`h` in the first factor. -/
 private theorem eq_of_forall_apply_mul_eq' {a a' : A} (H : ∀ y, h (a * y) = h (a' * y)) :
     a = a' :=
   sub_eq_zero.mp <| h.isRightInvariantIntegral.eq_zero_of_forall_mul_eq_zero
     h.toLinearMap_ne_zero fun y ↦ by simp [sub_mul, H]
 
-/-- The modular map: `a` goes to the element pairing from the right as `a` pairs from the left. -/
+/-- The modular map: {lean}`a` goes to the element pairing from the right as {lean}`a` pairs from
+the left. -/
 private noncomputable def modularFun (a : A) : A := (h.exists_forall_apply_mul_eq a).choose
 
 private theorem apply_mul_modularFun (a y : A) : h (y * h.modularFun a) = h (a * y) :=
@@ -253,9 +271,10 @@ private theorem apply_mul_modularLinearMap (a y : A) :
     h (y * h.modularLinearMap a) = h (a * y) :=
   h.apply_mul_modularFun a y
 
-/-- The **modular automorphism** of an algebraic Haar functional `h`: the unique map `θ` with
-`h (b * θ a) = h (a * b)` for all `a` and `b` (`TauCeti.AlgebraicHaar.apply_mul_modularAut`,
-`TauCeti.AlgebraicHaar.coe_modularAut_eq`). It is an algebra automorphism. -/
+/-- The *modular automorphism* of an algebraic Haar functional {lean}`h`: the unique map $`\theta`
+with $`h(b \cdot \theta(a)) = h(a \cdot b)` for all $`a` and $`b`
+({forward}`TauCeti.AlgebraicHaar.apply_mul_modularAut`,
+{forward}`TauCeti.AlgebraicHaar.coe_modularAut_eq`). It is an algebra automorphism. -/
 noncomputable def modularAut : A ≃ₐ[ℂ] A :=
   AlgEquiv.ofBijective
     (AlgHom.ofLinearMap h.modularLinearMap
@@ -272,12 +291,13 @@ noncomputable def modularAut : A ≃ₐ[ℂ] A :=
         exact ⟨a, h.eq_of_forall_apply_mul_eq fun y ↦ by
           rw [AlgHom.ofLinearMap_apply, apply_mul_modularLinearMap, ha]⟩⟩
 
-/-- The defining identity of the modular automorphism: `h (b * θ a) = h (a * b)`. -/
+/-- The defining identity of the modular automorphism: $`h(b \cdot \theta(a)) = h(a \cdot b)`. -/
 @[simp]
 theorem apply_mul_modularAut (a b : A) : h (b * h.modularAut a) = h (a * b) :=
   h.apply_mul_modularLinearMap a b
 
-/-- The defining identity of the inverse modular automorphism: `h (θ⁻¹ a * b) = h (b * a)`. -/
+/-- The defining identity of the inverse modular automorphism:
+$`h(\theta^{-1}(a) \cdot b) = h(b \cdot a)`. -/
 @[simp]
 theorem apply_modularAut_symm_mul (a b : A) : h (h.modularAut.symm a * b) = h (b * a) := by
   simpa using (h.apply_mul_modularAut (h.modularAut.symm a) b).symm
@@ -292,8 +312,8 @@ theorem apply_modularAut (a : A) : h (h.modularAut a) = h a := by
 theorem apply_modularAut_symm (a : A) : h (h.modularAut.symm a) = h a := by
   simpa using (h.apply_modularAut (h.modularAut.symm a)).symm
 
-/-- **Uniqueness of the modular automorphism.** Any map `σ` with `h (b * σ a) = h (a * b)` is the
-modular automorphism. -/
+/-- *Uniqueness of the modular automorphism.* Any map {lean}`σ` with
+$`h(b \cdot \sigma(a)) = h(a \cdot b)` is the modular automorphism. -/
 theorem coe_modularAut_eq {σ : A → A} (hσ : ∀ a b, h (b * σ a) = h (a * b)) :
     ⇑h.modularAut = σ :=
   funext fun a ↦ h.eq_of_forall_apply_mul_eq fun b ↦ by rw [apply_mul_modularAut, hσ]
@@ -307,7 +327,7 @@ theorem modularAut_mem_of_mem_simpleCoefficientSubmodules {P : Submodule ℂ A}
     rw [apply_mul_modularAut, hc]]
 
 /-- The modular automorphism intertwines the involution with its inverse:
-`star (θ a) = θ⁻¹ (star a)`. -/
+$`\operatorname{star}(\theta(a)) = \theta^{-1}(\operatorname{star}(a))`. -/
 theorem star_modularAut (a : A) : star (h.modularAut a) = h.modularAut.symm (star a) := by
   refine h.modularAut.injective (h.eq_of_forall_apply_mul_eq fun b ↦ ?_)
   -- `h (b * θ (star (θ a))) = h (star (star b * θ a)) = h (star (a * star b)) = h (b * star a)`.
@@ -329,8 +349,9 @@ open scoped ComplexOrder
 variable {M ι : Type*} [AddCommGroup M] [Module ℂ M] [Comodule ℂ A M]
   [IsSimpleOrder (Subcomodule ℂ A M)] [Fintype ι] [DecidableEq ι]
 
-/-- By Schur orthogonality, `F u F` pairs with the starred coefficients as `θ(u)` does:
-`h (star (u k l) * (F u F) i j) = h (u i j * star (u k l))`. -/
+/-- By Schur orthogonality, $`F u F` pairs with the starred coefficients as $`\theta(u)` does:
+$`h(\operatorname{star}(u(k, l)) \cdot (F(u, F))(i, j)) = h(u(i, j) \cdot \operatorname{star}(u(k, l)))`.
+-/
 private theorem apply_star_mul_transpose_mul_mul (b : Basis ι ℂ M)
     (hu : coefficientMatrix (C := A) b ∈ unitary (Matrix ι ι A)) (i j k l : ι) :
     h (star (coefficientMatrix (C := A) b k l) *
@@ -360,10 +381,10 @@ private theorem apply_star_mul_transpose_mul_mul (b : Basis ι ℂ M)
   · simp
   · simp [hik, hik.symm]
 
-/-- **The modular automorphism on a unitary coefficient matrix.** If `u` is the coefficient matrix
-of a simple comodule in a basis where it is unitary, then `θ(u) = F u F`, where `F` is the
-transpose of the normalized unitarizing matrix `Ft` of weighted Schur orthogonality
-(`TauCeti.AlgebraicHaar.apply_coefficientMatrix_mul_star`). -/
+/-- *The modular automorphism on a unitary coefficient matrix.* If $`u` is the coefficient matrix
+of a simple comodule in a basis where it is unitary, then $`\theta(u) = F u F`, where $`F` is the
+transpose of the normalized unitarizing matrix $`Ft` of weighted Schur orthogonality
+({name}`TauCeti.AlgebraicHaar.apply_coefficientMatrix_mul_star`). -/
 theorem map_modularAut_coefficientMatrix (b : Basis ι ℂ M)
     (hu : coefficientMatrix (C := A) b ∈ unitary (Matrix ι ι A)) :
     (coefficientMatrix (C := A) b).map h.modularAut =
@@ -399,9 +420,10 @@ end CoefficientMatrix
 
 end AlgebraicHaar
 
-/-- **The modular automorphism of the Haar functional.** For an algebraic Haar functional `h` on
-a complex Hopf star algebra `A`, there is exactly one algebra automorphism `θ` of `A` with
-`h (a * b) = h (b * θ a)` for all `a` and `b`, namely `TauCeti.AlgebraicHaar.modularAut`. -/
+/-- *The modular automorphism of the Haar functional.* For an algebraic Haar functional {lean}`h` on
+a complex Hopf star algebra {lean}`A`, there is exactly one algebra automorphism $`\theta` of
+{lean}`A` with $`h(a \cdot b) = h(b \cdot \theta(a))` for all $`a` and $`b`, namely
+{name}`TauCeti.AlgebraicHaar.modularAut`. -/
 theorem haar_modular_automorphism (h : AlgebraicHaar A) :
     ∃! θ : A ≃ₐ[ℂ] A, ∀ a b, h (a * b) = h (b * θ a) :=
   ⟨h.modularAut, fun a b ↦ (h.apply_mul_modularAut a b).symm, fun θ hθ ↦ AlgEquiv.ext fun a ↦

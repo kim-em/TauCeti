@@ -13,88 +13,94 @@ public import TauCeti.LinearAlgebra.Trace.Exact
 import TauCeti.Algebra.Polynomial.Reverse
 import TauCeti.Algebra.BigOperators.Finprod
 import TauCeti.LinearAlgebra.Charpoly.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hopf trace formula and its determinant form
 
-Let `φ : K ⟶ K` be a chain endomorphism of a complex of vector spaces over a field `k`. In each
-degree `n`, write `Bₙ = im (K.X p ⟶ K.X n)` for the boundaries, with `p = c.prev n`, and
-`Zₙ = ker (K.X n ⟶ K.X m)` for the kernel of the outgoing differential, with `m = c.next n`. The
-two short exact sequences
+Let $`\varphi : K \longrightarrow K` be a chain endomorphism of a complex of vector spaces over a
+field $`k`. In each degree $`n`, write $`B_n = \operatorname{im}(K_p \longrightarrow K_n)` for the
+boundaries, with $`p` given by {name}`ComplexShape.prev` of $`c` at $`n`, and
+$`Z_n = \ker(K_n \longrightarrow K_m)` for the kernel of the outgoing differential, with $`m` given
+by {name}`ComplexShape.next` of $`c` at $`n`. The two short exact sequences
 
-```text
+```
 0 → Zₙ → K.X n → Bₘ → 0      and      0 → Bₙ → Zₙ → Hₙ(K) → 0
 ```
 
-are respected by `φ`, and the trace is additive along short exact sequences. When `K.X n` is
+are respected by $`\varphi`, and the trace is additive along short exact sequences. When $`K_n` is
 finite-dimensional this gives
 
-```text
+```
 tr (φₙ) = tr (Hₙ(φ)) + tr (φ | Bₙ) + tr (φ | Bₘ)
 ```
 
-(`HomologicalComplex.trace_f_eq_trace_homologyMap_add`), where `φ | B` is the restriction
-`HomologicalComplex.Hom.boundaryMap` of `φ` to the boundaries.
+({forward}`HomologicalComplex.trace_f_eq_trace_homologyMap_add`), where $`\varphi | B` is the
+restriction {name}`HomologicalComplex.Hom.boundaryMap` of $`\varphi` to the boundaries.
 
-For a chain complex indexed by `ℕ`, with differentials `Kₙ₊₁ ⟶ Kₙ`, the alternating sum of these
-identities telescopes: up to degree `n` the alternating sums of the traces of `φ` on the terms and
-on the homology differ by `(-1)ⁿ tr (φ | Bₙ)`
-(`ChainComplex.sum_range_trace_f_eq_sum_range_trace_homologyMap_add`). If the differential
-`Kₙ₊₁ ⟶ Kₙ` vanishes, for instance if `Kₙ₊₁ = 0`, this last term vanishes and we obtain the
-**Hopf trace formula**
+For a chain complex indexed by $`\mathbb{N}`, with differentials $`K_{n+1} \longrightarrow K_n`, the
+alternating sum of these identities telescopes: up to degree $`n` the alternating sums of the traces
+of $`\varphi` on the terms and on the homology differ by $`(-1)^n tr (\varphi | B_n)`
+({forward}`ChainComplex.sum_range_trace_f_eq_sum_range_trace_homologyMap_add`). If the differential
+$`K_{n+1} \longrightarrow K_n` vanishes, for instance if $`K_{n+1} = 0`, this last term vanishes and
+we obtain the *Hopf trace formula*
 
-```text
+```
 ∑ᵢ₌₀ⁿ (-1)ⁱ tr (φᵢ) = ∑ᵢ₌₀ⁿ (-1)ⁱ tr (Hᵢ(φ))
 ```
 
-(`ChainComplex.sum_range_trace_f_eq_sum_range_trace_homologyMap`). Applied to the simplicial or
-cellular chains of a finite complex and a chain map inducing a given map on homology, the right
-side is the Lefschetz number of that map; this is how the Lefschetz fixed point theorem computes
-the Lefschetz number from a chain-level trace. For `φ = 𝟙 K` the traces are dimensions and the
-formula is the Euler–Poincaré formula
-`ChainComplex.sum_range_finrank_X_eq_sum_range_finrank_homology`.
+({forward}`ChainComplex.sum_range_trace_f_eq_sum_range_trace_homologyMap`). Applied to the
+simplicial or cellular chains of a finite complex and a chain map inducing a given map on homology,
+the right side is the Lefschetz number of that map; this is how the Lefschetz fixed point theorem
+computes the Lefschetz number from a chain-level trace. For $`\varphi = 𝟙 K` the traces are
+dimensions and the formula is the Euler–Poincaré formula
+{name (scope := "TauCeti.Algebra.Homology.EulerCharacteristic.ChainComplex")}`ChainComplex.sum_range_finrank_X_eq_sum_range_finrank_homology`.
 
-**The determinant form.** The characteristic polynomial `χ` is multiplicative along short exact
-sequences (`LinearMap.charpoly_eq_mul_of_exact`), so the same two sequences give, in every
+*The determinant form.* The characteristic polynomial $`\chi` is multiplicative along short exact
+sequences ({name}`LinearMap.charpoly_eq_mul_of_exact`), so the same two sequences give, in every
 characteristic,
 
-```text
+```
 χ(φₙ) = χ(Hₙ(φ)) · χ(φ | Bₙ) · χ(φ | Bₘ)
 ```
 
-(`HomologicalComplex.charpoly_f_eq_charpoly_homologyMap_mul`). For a chain complex indexed by `ℕ`
-with finite-dimensional terms, the alternating products of these identities telescope
-(`ChainComplex.prod_charpoly_f_mul_prod_charpoly_homologyMap_mul`), and when `Kₙ₊₁ ⟶ Kₙ` vanishes
+({forward}`HomologicalComplex.charpoly_f_eq_charpoly_homologyMap_mul`). For a chain complex indexed
+by $`\mathbb{N}` with finite-dimensional terms, the alternating products of these identities
+telescope ({forward}`ChainComplex.prod_charpoly_f_mul_prod_charpoly_homologyMap_mul`), and when
+$`K_{n+1} \longrightarrow K_n` vanishes
 
-```text
+```
 ∏ᵢ₌₀ⁿ χ(φᵢ) ^ (-1) ^ i = ∏ᵢ₌₀ⁿ χ(Hᵢ(φ)) ^ (-1) ^ i,
 ```
 
-stated without inverses (`ChainComplex.prod_charpoly_f_mul_prod_charpoly_homologyMap`). Reversing
-the polynomials gives the same identity for the determinants `det (1 - X φ)`
-(`ChainComplex.prod_reverse_charpoly_f_mul_prod_reverse_charpoly_homologyMap`): the alternating
-product of the `det (1 - X φᵢ)` over the chain groups, the form in which a chain map enters the
-torsion of a mapping torus, agrees with the product over the homology. Together with the
-trace–determinant formula on the homology (`LinearMap.subst_exp_mul_prod_even_eq_prod_odd`),
-this computes the homological zeta function `exp (∑ⱼ L j Xʲ / j)` of the action of `φ` on homology
-from the chain map alone (`ChainComplex.subst_exp_mul_prod_even_eq_prod_odd`).
+stated without inverses ({forward}`ChainComplex.prod_charpoly_f_mul_prod_charpoly_homologyMap`).
+Reversing the polynomials gives the same identity for the determinants $`\det(1 - X(\varphi))`
+({forward}`ChainComplex.prod_reverse_charpoly_f_mul_prod_reverse_charpoly_homologyMap`): the
+alternating product of the $`\det(1 - X(\varphi_i))` over the chain groups, the form in which a
+chain map enters the torsion of a mapping torus, agrees with the product over the homology. Together
+with the trace–determinant formula on the homology
+({name}`LinearMap.subst_exp_mul_prod_even_eq_prod_odd`), this computes the homological zeta function
+$`\exp\left(\sum_j L(j) X^j / j\right)` of the action of $`\varphi` on homology from the chain map
+alone ({forward}`ChainComplex.subst_exp_mul_prod_even_eq_prod_odd`).
 
-Evaluating the reversed polynomials at a scalar `t` gives
-`det (1 - t φₙ) = det (1 - t Hₙ(φ)) · det (1 - t φ | Bₙ) · det (1 - t φ | Bₘ)`
-(`HomologicalComplex.det_one_sub_smul_f_eq_mul`). For a bounded chain complex indexed by `ℤ` with
-`det (1 - t φᵢ) ≠ 0` in every degree, the boundary factors are nonzero and telescope in the
-alternating product, so
+Evaluating the reversed polynomials at a scalar $`t` gives
+$`\det (1 - t \varphi_n) = \det (1 - t H_n(\varphi)) \cdot \det (1 - t \varphi | B_n) \cdot \det (1 - t \varphi | B_m)`
+({forward}`HomologicalComplex.det_one_sub_smul_f_eq_mul`). For a bounded chain complex indexed by
+$`\mathbb{Z}` with $`\det(1 - t(\varphi_i)) \ne 0` in every degree, the boundary factors are nonzero
+and telescope in the alternating product, so
 
-```text
+```
 ∏ᵢ det (1 - t φᵢ) ^ (-1) ^ i = ∏ᵢ det (1 - t Hᵢ(φ)) ^ (-1) ^ i
 ```
 
-(`ChainComplex.finprod_det_one_sub_smul_f_zpow_eq_finprod_homologyMap`), the form used for the
-torsion of the mapping cone of `1 - t φ`.
+({forward}`ChainComplex.finprod_det_one_sub_smul_f_zpow_eq_finprod_homologyMap`), the form used for
+the torsion of the mapping cone of $`1 - t \varphi`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 2.C, proof of
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 2.C, proof of
   Theorem 2C.3 (the Hopf trace formula), pp. 180–181.
 -/
 
@@ -109,8 +115,8 @@ namespace HomologicalComplex
 variable {k : Type u} [Field k] {ι : Type*} {c : ComplexShape ι}
   {K : HomologicalComplex (ModuleCat.{v} k) c}
 
-/-- The trace of `φ` on `K.X n` is its trace on the kernel `Zₙ` of the differential `K.d n m` plus
-its trace on the image `Bₘ` of that differential. -/
+/-- The trace of {lean}`φ` on {lean}`K.X n` is its trace on the kernel $`Z_n` of the differential
+{lean}`K.d n m` plus its trace on the image $`B_m` of that differential. -/
 private theorem trace_f_eq_trace_restrict_ker_add (φ : K ⟶ K) (n m : ι)
     [Module.Finite k (K.X n)] :
     trace k (K.X n) (φ.f n).hom = trace k (ker (K.d n m).hom)
@@ -121,8 +127,8 @@ private theorem trace_f_eq_trace_restrict_ker_add (φ : K ⟶ K) (n m : ι)
     (LinearMap.ext fun x ↦ Subtype.ext (by simp [Hom.comm_apply]))
   rw [LinearMap.exact_iff, ker_rangeRestrict, Submodule.range_subtype]
 
-/-- The trace of `φ` on the kernel `Zₙ` of the differential `K.d n m` is its trace on the image
-`Bₙ` of the incoming differential `K.d p n` plus the trace of `Hₙ(φ)`. -/
+/-- The trace of {lean}`φ` on the kernel $`Z_n` of the differential {lean}`K.d n m` is its trace on
+the image $`B_n` of the incoming differential {lean}`K.d p n` plus the trace of $`H_n(\varphi)`. -/
 private theorem trace_restrict_ker_eq_trace_boundaryMap_add (φ : K ⟶ K) {p n m : ι}
     (hp : c.prev n = p) (hm : c.next n = m) [Module.Finite k (K.X n)] :
     trace k (ker (K.d n m).hom)
@@ -133,9 +139,11 @@ private theorem trace_restrict_ker_eq_trace_boundaryMap_add (φ : K ⟶ K) {p n 
     (LinearMap.ext fun x ↦ Subtype.ext (φ.coe_boundaryMap p n x).symm)
     (LinearMap.ext fun z ↦ (homologyMap_moduleCatKerHomologyClass hm φ z).symm)
 
-/-- The trace of a chain endomorphism `φ` on a finite-dimensional term `K.X n` is the sum of its
-trace on the homology `Hₙ(K)`, its trace on the boundaries `Bₙ = im (K.X p ⟶ K.X n)` and its
-trace on the boundaries `Bₘ = im (K.X n ⟶ K.X m)`, where `p = c.prev n` and `m = c.next n`. -/
+/-- The trace of a chain endomorphism {lean}`φ` on a finite-dimensional term {lean}`K.X n` is the
+sum of its trace on the homology $`H_n(K)`, its trace on the boundaries
+$`B_n = \operatorname{im}(K_p \longrightarrow K_n)` and its trace on the boundaries
+$`B_m = \operatorname{im}(K_n \longrightarrow K_m)`, where {lean}`p = c.prev n` and
+{lean}`m = c.next n`. -/
 theorem trace_f_eq_trace_homologyMap_add (φ : K ⟶ K) {p n m : ι} (hp : c.prev n = p)
     (hm : c.next n = m) [Module.Finite k (K.X n)] :
     trace k (K.X n) (φ.f n).hom = trace k (K.homology n) (homologyMap φ n).hom +
@@ -151,7 +159,8 @@ open HomologicalComplex (homologyMap)
 
 variable {k : Type u} [Field k] {K : ChainComplex (ModuleCat.{v} k) ℕ} (φ : K ⟶ K)
 
-/-- In degree `0`, every element is a cycle, so `tr (φ₀) = tr (H₀(φ)) + tr (φ | im (K₁ ⟶ K₀))`. -/
+/-- In degree $`0`, every element is a cycle, so
+$`tr (\varphi_0) = tr (H_0(\varphi)) + tr (\varphi | im (K_1 \longrightarrow K_0))`. -/
 theorem trace_f_zero [Module.Finite k (K.X 0)] :
     trace k (K.X 0) (φ.f 0).hom = trace k (K.homology 0) (homologyMap φ 0).hom +
       trace k _ (φ.boundaryMap 1 0) := by
@@ -159,18 +168,19 @@ theorem trace_f_zero [Module.Finite k (K.X 0)] :
     ChainComplex.next_nat_zero, φ.boundaryMap_eq_zero (K.shape 0 0 (by simp)), map_zero,
     add_zero]
 
-/-- In degree `n + 1`, `tr (φₙ₊₁) = tr (Hₙ₊₁(φ)) + tr (φ | im (Kₙ₊₂ ⟶ Kₙ₊₁)) +
-tr (φ | im (Kₙ₊₁ ⟶ Kₙ))`. -/
+/-- In degree $`n + 1`,
+$`\operatorname{tr}(\varphi_{n+1}) = \operatorname{tr}(H_{n+1}(\varphi)) + \operatorname{tr}(\varphi|_{\operatorname{im}(K_{n+2} \longrightarrow K_{n+1})}) + \operatorname{tr}(\varphi|_{\operatorname{im}(K_{n+1} \longrightarrow K_n)})`.
+-/
 theorem trace_f_succ (n : ℕ) [Module.Finite k (K.X (n + 1))] :
     trace k (K.X (n + 1)) (φ.f (n + 1)).hom =
       trace k (K.homology (n + 1)) (homologyMap φ (n + 1)).hom +
         trace k _ (φ.boundaryMap (n + 2) (n + 1)) + trace k _ (φ.boundaryMap (n + 1) n) :=
   HomologicalComplex.trace_f_eq_trace_homologyMap_add φ (by simp) (ChainComplex.next_nat_succ n)
 
-/-- If the terms of `K` through degree `n` are finite-dimensional, the alternating sums up to
-degree `n` of the traces of a chain endomorphism `φ` on the terms and on the homology of `K`
-differ by the trace of `φ` on the boundaries `im (Kₙ₊₁ ⟶ Kₙ)` in degree `n`, with sign
-`(-1)ⁿ`. -/
+/-- If the terms of {lean}`K` through degree {lean}`n` are finite-dimensional, the alternating sums
+up to degree {lean}`n` of the traces of a chain endomorphism {lean}`φ` on the terms and on the
+homology of {lean}`K` differ by the trace of {lean}`φ` on the boundaries
+$`im (K_{n+1} \longrightarrow K_n)` in degree {lean}`n`, with sign $`(-1)^n`. -/
 theorem sum_range_trace_f_eq_sum_range_trace_homologyMap_add (n : ℕ)
     (hfinite : ∀ i ≤ n, Module.Finite k (K.X i)) :
     ∑ i ∈ Finset.range (n + 1), (-1 : k) ^ i * trace k (K.X i) (φ.f i).hom =
@@ -186,9 +196,10 @@ theorem sum_range_trace_f_eq_sum_range_trace_homologyMap_add (n : ℕ)
       Finset.sum_range_succ _ (n + 1), trace_f_succ]
     ring
 
-/-- **The Hopf trace formula.** If the terms of `K` through degree `n` are finite-dimensional and
-the differential `Kₙ₊₁ ⟶ Kₙ` vanishes, then the alternating sums up to degree `n` of the traces
-of a chain endomorphism `φ` on the terms and on the homology of `K` agree. -/
+/-- *The Hopf trace formula.* If the terms of {lean}`K` through degree {lean}`n` are
+finite-dimensional and the differential $`K_{n+1} \longrightarrow K_n` vanishes, then the
+alternating sums up to degree {lean}`n` of the traces of a chain endomorphism {lean}`φ` on the terms
+and on the homology of {lean}`K` agree. -/
 theorem sum_range_trace_f_eq_sum_range_trace_homologyMap {n : ℕ}
     (hfinite : ∀ i ≤ n, Module.Finite k (K.X i)) (hn : K.d (n + 1) n = 0) :
     ∑ i ∈ Finset.range (n + 1), (-1 : k) ^ i * trace k (K.X i) (φ.f i).hom =
@@ -207,8 +218,8 @@ open Polynomial
 variable {k : Type u} [Field k] {ι : Type*} {c : ComplexShape ι}
   {K : HomologicalComplex (ModuleCat.{v} k) c}
 
-/-- The characteristic polynomial of `φ` on `K.X n` is the product of those on the kernel `Zₙ` of
-the differential `K.d n m` and on its image `Bₘ`. -/
+/-- The characteristic polynomial of {lean}`φ` on {lean}`K.X n` is the product of those on the
+kernel $`Z_n` of the differential {lean}`K.d n m` and on its image $`B_m`. -/
 private theorem charpoly_f_eq_charpoly_restrict_ker_mul (φ : K ⟶ K) (n m : ι)
     [Module.Finite k (K.X n)] :
     (φ.f n).hom.charpoly = ((φ.f n).hom.restrict (p := ker (K.d n m).hom)
@@ -219,8 +230,9 @@ private theorem charpoly_f_eq_charpoly_restrict_ker_mul (φ : K ⟶ K) (n m : ι
     (LinearMap.ext fun x ↦ Subtype.ext (by simp [Hom.comm_apply]))
   rw [LinearMap.exact_iff, ker_rangeRestrict, Submodule.range_subtype]
 
-/-- The characteristic polynomial of `φ` on the kernel `Zₙ` of the differential `K.d n m` is the
-product of those on the image `Bₙ` of the incoming differential `K.d p n` and of `Hₙ(φ)`. -/
+/-- The characteristic polynomial of {lean}`φ` on the kernel $`Z_n` of the differential
+{lean}`K.d n m` is the product of those on the image $`B_n` of the incoming differential
+{lean}`K.d p n` and of $`H_n(\varphi)`. -/
 private theorem charpoly_restrict_ker_eq_charpoly_boundaryMap_mul (φ : K ⟶ K) {p n m : ι}
     (hp : c.prev n = p) (hm : c.next n = m) [Module.Finite k (K.X n)] :
     ((φ.f n).hom.restrict (p := ker (K.d n m).hom) (q := ker (K.d n m).hom)
@@ -231,10 +243,11 @@ private theorem charpoly_restrict_ker_eq_charpoly_boundaryMap_mul (φ : K ⟶ K)
     (LinearMap.ext fun x ↦ Subtype.ext (φ.coe_boundaryMap p n x).symm)
     (LinearMap.ext fun z ↦ (homologyMap_moduleCatKerHomologyClass hm φ z).symm)
 
-/-- The characteristic polynomial of a chain endomorphism `φ` on a finite-dimensional term
-`K.X n` is the product of those of `φ` on the homology `Hₙ(K)`, on the boundaries
-`Bₙ = im (K.X p ⟶ K.X n)` and on the boundaries `Bₘ = im (K.X n ⟶ K.X m)`, where `p = c.prev n`
-and `m = c.next n`. -/
+/-- The characteristic polynomial of a chain endomorphism {lean}`φ` on a finite-dimensional term
+{lean}`K.X n` is the product of those of {lean}`φ` on the homology $`H_n(K)`, on the boundaries
+$`B_n = \operatorname{im}(K_p \longrightarrow K_n)` and on the boundaries
+$`B_m = \operatorname{im}(K_n \longrightarrow K_m)`, where {lean}`p = c.prev n` and
+{lean}`m = c.next n`. -/
 theorem charpoly_f_eq_charpoly_homologyMap_mul (φ : K ⟶ K) {p n m : ι} (hp : c.prev n = p)
     (hm : c.next n = m) [Module.Finite k (K.X n)] :
     (φ.f n).hom.charpoly = (homologyMap φ n).hom.charpoly * (φ.boundaryMap p n).charpoly *
@@ -243,8 +256,9 @@ theorem charpoly_f_eq_charpoly_homologyMap_mul (φ : K ⟶ K) {p n m : ι} (hp :
     charpoly_restrict_ker_eq_charpoly_boundaryMap_mul φ hp hm,
     mul_comm (φ.boundaryMap p n).charpoly]
 
-/-- The characteristic polynomial of `φ` on the boundaries `im (K.X i ⟶ K.X j)` is one when the
-differential `K.d i j` vanishes. -/
+/-- The characteristic polynomial of {lean}`φ` on the boundaries
+$`\operatorname{im}(K_i \longrightarrow K_j)` is one when the differential {lean}`K.d i j` vanishes.
+-/
 theorem Hom.charpoly_boundaryMap_eq_one (φ : K ⟶ K) {i j : ι} [Module.Finite k (K.X j)]
     (h : K.d i j = 0) : (φ.boundaryMap i j).charpoly = 1 := by
   have : Subsingleton (LinearMap.range (K.d i j).hom) := by
@@ -252,9 +266,11 @@ theorem Hom.charpoly_boundaryMap_eq_one (φ : K ⟶ K) {i j : ι} [Module.Finite
     infer_instance
   exact charpoly_eq_one_of_subsingleton _
 
-/-- The determinant of `1 - t φ` on a finite-dimensional term `K.X n` is the product of those on
-the homology `Hₙ(K)`, on the boundaries `Bₙ = im (K.X p ⟶ K.X n)` and on the boundaries
-`Bₘ = im (K.X n ⟶ K.X m)`, where `p = c.prev n` and `m = c.next n`. -/
+/-- The determinant of $`1 - t \varphi` on a finite-dimensional term {lean}`K.X n` is the product of
+those on the homology $`H_n(K)`, on the boundaries
+$`B_n = \operatorname{im}(K_p \longrightarrow K_n)` and on the boundaries
+$`B_m = \operatorname{im}(K_n \longrightarrow K_m)`, where {lean}`p = c.prev n` and
+{lean}`m = c.next n`. -/
 theorem det_one_sub_smul_f_eq_mul (φ : K ⟶ K) {p n m : ι} (hp : c.prev n = p)
     (hm : c.next n = m) [Module.Finite k (K.X n)] (t : k) :
     LinearMap.det (1 - t • (φ.f n).hom) = LinearMap.det (1 - t • (homologyMap φ n).hom) *
@@ -272,16 +288,17 @@ open Polynomial
 
 variable {k : Type u} [Field k] {K : ChainComplex (ModuleCat.{v} k) ℕ} (φ : K ⟶ K)
 
-/-- In degree `0`, every element is a cycle, so the characteristic polynomial of `φ₀` is the
-product of those of `H₀(φ)` and of `φ | im (K₁ ⟶ K₀)`. -/
+/-- In degree $`0`, every element is a cycle, so the characteristic polynomial of $`\varphi_0` is
+the product of those of $`H_0(\varphi)` and of $`\varphi | im (K_1 \longrightarrow K_0)`. -/
 theorem charpoly_f_zero [Module.Finite k (K.X 0)] :
     (φ.f 0).hom.charpoly =
       (homologyMap φ 0).hom.charpoly * (φ.boundaryMap 1 0).charpoly := by
   rw [HomologicalComplex.charpoly_f_eq_charpoly_homologyMap_mul φ (p := 1) (by simp)
     ChainComplex.next_nat_zero, φ.charpoly_boundaryMap_eq_one (K.shape 0 0 (by simp)), mul_one]
 
-/-- In degree `n + 1`, the characteristic polynomial of `φₙ₊₁` is the product of those of
-`Hₙ₊₁(φ)`, of `φ | im (Kₙ₊₂ ⟶ Kₙ₊₁)` and of `φ | im (Kₙ₊₁ ⟶ Kₙ)`. -/
+/-- In degree $`n + 1`, the characteristic polynomial of $`\varphi_{n+1}` is the product of those of
+$`H_{n+1}(\varphi)`, of $`\varphi | im (K_{n+2} \longrightarrow K_{n+1})` and of
+$`\varphi | im (K_{n+1} \longrightarrow K_n)`. -/
 theorem charpoly_f_succ (n : ℕ) [Module.Finite k (K.X (n + 1))] :
     (φ.f (n + 1)).hom.charpoly = (homologyMap φ (n + 1)).hom.charpoly *
       (φ.boundaryMap (n + 2) (n + 1)).charpoly * (φ.boundaryMap (n + 1) n).charpoly :=
@@ -290,11 +307,11 @@ theorem charpoly_f_succ (n : ℕ) [Module.Finite k (K.X (n + 1))] :
 
 variable [∀ i, Module.Finite k (K.X i)]
 
-/-- Up to degree `n`, the product of the characteristic polynomials of a chain endomorphism `φ`
-on the terms of even degree and on the homology in odd degree, and the product of those on the
-terms of odd degree and on the homology in even degree, agree up to the characteristic polynomial
-of `φ` on the boundaries `im (Kₙ₊₁ ⟶ Kₙ)`: this factor multiplies the second product when `n` is
-even and the first when `n` is odd. -/
+/-- Up to degree {lean}`n`, the product of the characteristic polynomials of a chain endomorphism
+{lean}`φ` on the terms of even degree and on the homology in odd degree, and the product of those on
+the terms of odd degree and on the homology in even degree, agree up to the characteristic
+polynomial of {lean}`φ` on the boundaries $`im (K_{n+1} \longrightarrow K_n)`: this factor
+multiplies the second product when {lean}`n` is even and the first when {lean}`n` is odd. -/
 theorem prod_charpoly_f_mul_prod_charpoly_homologyMap_mul (n : ℕ) :
     (∏ i ∈ Finset.range (n + 1) with Even i, (φ.f i).hom.charpoly) *
         (∏ i ∈ Finset.range (n + 1) with Odd i, (homologyMap φ i).hom.charpoly) *
@@ -314,10 +331,12 @@ theorem prod_charpoly_f_mul_prod_charpoly_homologyMap_mul (n : ℕ) :
       linear_combination (homologyMap φ (n + 1)).hom.charpoly *
         (φ.boundaryMap (n + 2) (n + 1)).charpoly * ih
 
-/-- **The Hopf trace formula, determinant form.** If the terms of `K` are finite-dimensional and
-the differential `Kₙ₊₁ ⟶ Kₙ` vanishes, then up to degree `n` the alternating products of the
-characteristic polynomials of a chain endomorphism `φ` on the terms and on the homology of `K`
-agree: `∏ᵢ χ(φᵢ) ^ (-1) ^ i = ∏ᵢ χ(Hᵢ(φ)) ^ (-1) ^ i`, stated without inverses. -/
+/-- *The Hopf trace formula, determinant form.* If the terms of {lean}`K` are finite-dimensional and
+the differential $`K_{n+1} \longrightarrow K_n` vanishes, then up to degree {lean}`n` the
+alternating products of the characteristic polynomials of a chain endomorphism {lean}`φ` on the
+terms and on the homology of {lean}`K` agree:
+$`\prod_i \chi(\varphi_i)^{(-1)^i} = \prod_i \chi(H_i(\varphi))^{(-1)^i}`, stated without inverses.
+-/
 theorem prod_charpoly_f_mul_prod_charpoly_homologyMap {n : ℕ} (hn : K.d (n + 1) n = 0) :
     (∏ i ∈ Finset.range (n + 1) with Even i, (φ.f i).hom.charpoly) *
         ∏ i ∈ Finset.range (n + 1) with Odd i, (homologyMap φ i).hom.charpoly =
@@ -326,10 +345,11 @@ theorem prod_charpoly_f_mul_prod_charpoly_homologyMap {n : ℕ} (hn : K.d (n + 1
   simpa only [φ.charpoly_boundaryMap_eq_one hn, ite_self, mul_one] using
     prod_charpoly_f_mul_prod_charpoly_homologyMap_mul φ n
 
-/-- **The Hopf trace formula, in the form `det (1 - X φ)`.** If the terms of `K` are
-finite-dimensional and the differential `Kₙ₊₁ ⟶ Kₙ` vanishes, then up to degree `n` the
-alternating products of the polynomials `det (1 - X φ)` of a chain endomorphism `φ` on the terms
-and on the homology of `K` agree, stated without inverses. -/
+/-- *The Hopf trace formula, in the form $`\det(1 - X(\varphi))`.* If the terms of {lean}`K` are
+finite-dimensional and the differential $`K_{n+1} \longrightarrow K_n` vanishes, then up to degree
+{lean}`n` the alternating products of the polynomials $`\det(1 - X(\varphi))` of a chain
+endomorphism {lean}`φ` on the terms and on the homology of {lean}`K` agree, stated without inverses.
+-/
 theorem prod_reverse_charpoly_f_mul_prod_reverse_charpoly_homologyMap {n : ℕ}
     (hn : K.d (n + 1) n = 0) :
     (∏ i ∈ Finset.range (n + 1) with Even i, (φ.f i).hom.charpoly.reverse) *
@@ -340,13 +360,14 @@ theorem prod_reverse_charpoly_f_mul_prod_reverse_charpoly_homologyMap {n : ℕ}
     congrArg reverse (prod_charpoly_f_mul_prod_charpoly_homologyMap φ hn)
 
 open PowerSeries in
-/-- **The homological zeta function from the chains.** Let the terms of `K` be finite-dimensional
-over a field of characteristic zero, and let the differential `Kₙ₊₁ ⟶ Kₙ` vanish. Let
-`L j = ∑ᵢ (-1) ^ i tr (Hᵢ(φ) ^ j)`, the sum over the degrees `i ≤ n`, be the Lefschetz numbers of
-the action of a chain endomorphism `φ` on the homology of `K`. Then `exp (∑ⱼ L j Xʲ / j)` is the
-alternating product `∏ᵢ det (1 - X φᵢ) ^ (-1) ^ (i + 1)` over the terms of `K`, stated without
-inverses: multiplied by the factors of even degree it is the product of the factors of odd
-degree. -/
+/-- *The homological zeta function from the chains.* Let the terms of {lean}`K` be
+finite-dimensional over a field of characteristic zero, and let the differential
+$`K_{n+1} \longrightarrow K_n` vanish. Let
+$`L(j) = \sum_i (-1)^i \operatorname{tr}(H_i(\varphi)^j)`, the sum over the degrees $`i \le n`, be
+the Lefschetz numbers of the action of a chain endomorphism {lean}`φ` on the homology of {lean}`K`.
+Then $`\exp\left(\sum_j L(j) X^j / j\right)` is the alternating product
+$`\prod_i \det(1 - X \varphi_i)^{(-1)^{i+1}}` over the terms of {lean}`K`, stated without inverses:
+multiplied by the factors of even degree it is the product of the factors of odd degree. -/
 theorem subst_exp_mul_prod_even_eq_prod_odd [Algebra ℚ k] {n : ℕ} (hn : K.d (n + 1) n = 0) :
     (exp k).subst (PowerSeries.mk fun j ↦ (j : ℚ)⁻¹ • ∑ i ∈ Finset.range (n + 1),
         (-1) ^ i * trace k (K.homology i) ((homologyMap φ i).hom ^ j)) *
@@ -373,7 +394,7 @@ theorem subst_exp_mul_prod_even_eq_prod_odd [Algebra ℚ k] {n : ℕ} (hn : K.d 
 
 end ChainComplex
 
-/-! ### Bounded complexes indexed by `ℤ` -/
+/-! ### Bounded complexes indexed by $`\mathbb{Z}` -/
 
 namespace ChainComplex
 
@@ -382,11 +403,13 @@ open HomologicalComplex
 variable {k : Type u} [Field k] {K : ChainComplex (ModuleCat.{v} k) ℤ}
   [∀ i, Module.Finite k (K.X i)]
 
-/-- **The Hopf trace formula for `det (1 - t φ)` on a bounded complex indexed by `ℤ`.** Let the
-terms of `K` be finite-dimensional, only finitely many of them nonzero, and let `φ` be a chain
-endomorphism with `det (1 - t φᵢ) ≠ 0` in every degree. Then the alternating products of the
-determinants of `1 - t φ` on the terms and on the homology of `K` agree:
-`∏ᵢ det (1 - t φᵢ) ^ (-1) ^ i = ∏ᵢ det (1 - t Hᵢ(φ)) ^ (-1) ^ i`. -/
+/-- *The Hopf trace formula for $`\det(1 - t(\varphi))` on a bounded complex indexed by
+$`\mathbb{Z}`.* Let the terms of {lean}`K` be finite-dimensional, only finitely many of them
+nonzero, and let {lean}`φ` be a chain endomorphism with $`\det(1 - t(\varphi_i)) \ne 0` in every
+degree. Then the alternating products of the determinants of $`1 - t \varphi` on the terms and on
+the homology of {lean}`K` agree:
+$`\prod_i \det(1 - t \varphi_i)^{(-1)^i} = \prod_i \det(1 - t H_i(\varphi))^{(-1)^i}`.
+-/
 theorem finprod_det_one_sub_smul_f_zpow_eq_finprod_homologyMap (φ : K ⟶ K) (t : k)
     (hK : {i | Module.finrank k (K.X i) ≠ 0}.Finite)
     (ht : ∀ i, LinearMap.det (1 - t • (φ.f i).hom) ≠ 0) :

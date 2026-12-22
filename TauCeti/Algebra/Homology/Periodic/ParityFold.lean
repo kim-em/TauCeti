@@ -10,45 +10,51 @@ public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.Data.ZMod.Basic
 import TauCeti.Algebra.Homology.ModuleCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Folding a bounded complex into a two-periodic complex
 
-Let `C` be a `ℤ`-graded chain complex of modules, vanishing outside a finite set `S` of degrees.
-Reading its degrees modulo two folds it into a two-periodic complex, the **parity fold**
-`ChainComplex.parityFold C S`: its term of parity `r` is the product `∏ C.X j` over the degrees
-`j ∈ S` of parity `r` (`ChainComplex.parityFoldDegrees S r`), and its differentials are those of
-`C`. This is how the finite parity complex of a Floer–Novikov theory whose relative grading is an
-integer grading relates to that integer complex.
+Let $`C` be a $`\mathbb{Z}`-graded chain complex of modules, vanishing outside a finite set $`S` of
+degrees. Reading its degrees modulo two folds it into a two-periodic complex, the *parity fold*
+{forward}`ChainComplex.parityFold` of $`C` and $`S`: its term of parity $`r` is the product
+$`\prod_j C_j` over the degrees $`j \in S` of parity $`r`
+({forward_lean}`ChainComplex.parityFoldDegrees S r`), and its differentials are those of $`C`. This
+is how the finite parity complex of a Floer–Novikov theory whose relative grading is an integer
+grading relates to that integer complex.
 
-The parity fold is exact in parity `r` exactly when `C` is exact in every degree of parity `r`
-(`ChainComplex.parityFold_exactAt_iff`), so it is acyclic exactly when `C` is
-(`ChainComplex.parityFold_acyclic_iff`). More precisely, its cycles and its homology in parity `r`
-are the products of the cycles and of the homologies of `C` in the degrees of `S` of parity `r`
-(`ChainComplex.parityFoldCyclesEquiv`, `ChainComplex.parityFoldHomologyEquiv`): the differential
-into a degree `j` of the fold only involves the degree `j + 1` of `C`, and the differential out of
-it only the degree `j - 1`. This identifies the determinant lines of the homology of the fold with
-those of the homology of `C`.
+The parity fold is exact in parity $`r` exactly when $`C` is exact in every degree of parity $`r`
+({forward}`ChainComplex.parityFold_exactAt_iff`), so it is acyclic exactly when $`C` is
+({forward}`ChainComplex.parityFold_acyclic_iff`). More precisely, its cycles and its homology in
+parity $`r` are the products of the cycles and of the homologies of $`C` in the degrees of $`S` of
+parity $`r` ({forward}`ChainComplex.parityFoldCyclesEquiv`,
+{forward}`ChainComplex.parityFoldHomologyEquiv`): the differential into a degree $`j` of the fold
+only involves the degree $`j + 1` of $`C`, and the differential out of it only the degree $`j - 1`.
+This identifies the determinant lines of the homology of the fold with those of the homology of
+$`C`.
 
-The compression of cochain complexes `TauCeti.PeriodicComplex.compression` folds an
-integer-indexed complex in any category through coproducts. The parity fold is the concrete form
-of this construction for chain complexes of modules vanishing outside `S`, a finite product, whose
-explicit product bases the torsion of the fold needs (see
-`TauCeti.Algebra.Homology.ReidemeisterTorsion.Periodic.Fold`).
+The compression of cochain complexes
+{name (scope := "TauCeti.Algebra.Homology.Periodic.Compression.Basic")}`TauCeti.PeriodicComplex.compression`
+folds an integer-indexed complex in any category through coproducts. The parity fold is the concrete
+form of this construction for chain complexes of modules vanishing outside $`S`, a finite product,
+whose explicit product bases the torsion of the fold needs (see
+{module -checked}`TauCeti.Algebra.Homology.ReidemeisterTorsion.Periodic.Fold`).
 
 ## Main definitions
 
-* `ChainComplex.parityFold C S`: the two-periodic complex obtained by reading the degrees of `C`
-  in `S` modulo two.
+* {forward}`ChainComplex.parityFold` of $`C` and $`S`: the two-periodic complex obtained by reading
+  the degrees of $`C` in $`S` modulo two.
 
 ## Main results
 
-* `ChainComplex.parityFoldCyclesEquiv`, `ChainComplex.parityFoldHomologyEquiv`: the cycles and the
-  homology of the parity fold in parity `r` are the products of those of `C` in the degrees of
-  parity `r`.
-* `ChainComplex.parityFold_exactAt_iff`: the parity fold is exact in parity `r` exactly when `C`
-  is exact in every degree of parity `r`.
-* `ChainComplex.parityFold_acyclic_iff`: the parity fold is acyclic exactly when `C` is.
+* {forward}`ChainComplex.parityFoldCyclesEquiv`, {forward}`ChainComplex.parityFoldHomologyEquiv`:
+  the cycles and the homology of the parity fold in parity $`r` are the products of those of $`C` in
+  the degrees of parity $`r`.
+* {forward}`ChainComplex.parityFold_exactAt_iff`: the parity fold is exact in parity $`r` exactly
+  when $`C` is exact in every degree of parity $`r`.
+* {forward}`ChainComplex.parityFold_acyclic_iff`: the parity fold is acyclic exactly when $`C` is.
 
 ## References
 
@@ -68,16 +74,16 @@ namespace ChainComplex
 
 variable {R : Type*} [Ring R] (C : ChainComplex (ModuleCat R) ℤ) (S : Finset ℤ)
 
-/-- The degrees in `S` of parity `r`. -/
+/-- The degrees in {lean}`S` of parity {lean}`r`. -/
 abbrev parityFoldDegrees (r : ZMod 2) : Finset ℤ :=
   S.filter fun j ↦ (j : ZMod 2) = r
 
-/-- A differential of `C` between degrees that are not consecutive vanishes. -/
+/-- A differential of {lean}`C` between degrees that are not consecutive vanishes. -/
 private theorem d_eq_zero_of_ne {i k : ℤ} (h : i ≠ k + 1) : C.d i k = 0 :=
   C.shape _ _ fun h' ↦ h (by rw [ComplexShape.down_Rel] at h'; omega)
 
 variable {S} in
-/-- A differential of `C` between degrees whose parities are not consecutive vanishes. -/
+/-- A differential of {lean}`C` between degrees whose parities are not consecutive vanishes. -/
 private theorem d_eq_zero_of_parity {r s : ZMod 2} (hrs : r + 1 ≠ s) (i : parityFoldDegrees S r)
     (j : parityFoldDegrees S s) : C.d i j = 0 :=
   C.shape _ _ fun hij ↦ hrs <| by
@@ -90,10 +96,10 @@ private theorem d_eq_zero_of_parity {r s : ZMod 2} (hrs : r + 1 ≠ s) (i : pari
     rw [hi, hj] at h
     rw [← h, add_assoc, CharTwo.add_self_eq_zero, add_zero]
 
-/-- The **parity fold** of a chain complex `C` along a finite set `S` of degrees: the two-periodic
-complex whose term of parity `r` is the product of the terms `C.X j` for the degrees `j ∈ S` of
-parity `r`, with the differentials of `C` between them. When `C` vanishes outside `S`, this is the
-sum over each parity class of the terms of `C`. -/
+/-- The *parity fold* of a chain complex {lean}`C` along a finite set {lean}`S` of degrees: the
+two-periodic complex whose term of parity $`r` is the product of the terms $`C_j` for the degrees
+$`j \in S` of parity $`r`, with the differentials of {lean}`C` between them. When {lean}`C` vanishes
+outside {lean}`S`, this is the sum over each parity class of the terms of {lean}`C`. -/
 -- Implicitly reducible so that its terms unfold to the products `∀ j, C.X j` when vectors of
 -- these products are fed to its differentials.
 @[expose, implicit_reducible]
@@ -117,15 +123,15 @@ def parityFold : HomologicalComplex (ModuleCat R) (ComplexShape.up (ZMod 2)) whe
     exact Finset.sum_eq_zero fun i _ ↦ Finset.sum_eq_zero fun j _ ↦
       HomologicalComplex.d_comp_d_apply C _ _ _ _
 
-/-- The component in degree `j` of the differential of the parity fold. -/
+/-- The component in degree {lean}`j` of the differential of the parity fold. -/
 @[simp]
 theorem parityFold_d_apply (r s : ZMod 2) (x : (C.parityFold S).X r) (j : parityFoldDegrees S s) :
     ((C.parityFold S).d r s).hom x j = ∑ i : parityFoldDegrees S r, (C.d i j).hom (x i) := by
   simp only [parityFold, ModuleCat.hom_ofHom]
   exact LinearMap.sum_apply _ _ x
 
-/-- The component in degree `k` of the differential of the parity fold only sees the component of
-`x` in degree `k + 1`. -/
+/-- The component in degree {lean}`k` of the differential of the parity fold only sees the component
+of {lean}`x` in degree $`k + 1`. -/
 theorem parityFold_d_apply_of_eq_add_one {r s : ZMod 2} (x : (C.parityFold S).X r)
     (i : parityFoldDegrees S r) (k : parityFoldDegrees S s) (hik : (i : ℤ) = k + 1) :
     ((C.parityFold S).d r s).hom x k = (C.d i k).hom (x i) := by
@@ -133,7 +139,8 @@ theorem parityFold_d_apply_of_eq_add_one {r s : ZMod 2} (x : (C.parityFold S).X 
     rw [d_eq_zero_of_ne C fun h ↦ hi' (Subtype.ext (by omega)), ModuleCat.hom_zero,
       LinearMap.zero_apply]) (by simp)]
 
-/-- The component in degree `k` of the differential of the parity fold vanishes when `k + 1 ∉ S`. -/
+/-- The component in degree {lean}`k` of the differential of the parity fold vanishes when
+$`k + 1 \notin S`. -/
 theorem parityFold_d_apply_of_add_one_notMem {r s : ZMod 2} (x : (C.parityFold S).X r)
     (k : parityFoldDegrees S s) (hk : (k : ℤ) + 1 ∉ S) :
     ((C.parityFold S).d r s).hom x k = 0 := by
@@ -142,8 +149,8 @@ theorem parityFold_d_apply_of_add_one_notMem {r s : ZMod 2} (x : (C.parityFold S
     rw [d_eq_zero_of_ne C fun h ↦ hk (h ▸ (Finset.mem_filter.1 i.property).1), ModuleCat.hom_zero,
       LinearMap.zero_apply]
 
-/-- The component in degree `j` of the differential of the parity fold on a vector concentrated in
-one degree `i`. -/
+/-- The component in degree {lean}`j` of the differential of the parity fold on a vector
+concentrated in one degree {lean}`i`. -/
 theorem parityFold_d_single_apply {r s : ZMod 2} (i : parityFoldDegrees S r) (z : C.X i)
     (j : parityFoldDegrees S s) :
     ((C.parityFold S).d r s).hom (Pi.single i z) j = (C.d i j).hom z := by
@@ -151,15 +158,15 @@ theorem parityFold_d_single_apply {r s : ZMod 2} (i : parityFoldDegrees S r) (z 
   rw [Finset.sum_eq_single i (fun i' _ hi' ↦ by
     rw [Pi.single_eq_of_ne hi', map_zero]) (by simp), Pi.single_eq_same]
 
-/-- The differential of the parity fold on a vector concentrated in degree `i` has no component in
-a degree `j` with `i ≠ j + 1`. -/
+/-- The differential of the parity fold on a vector concentrated in degree {lean}`i` has no
+component in a degree {lean}`j` with $`i \ne j + 1`. -/
 theorem parityFold_d_single_apply_of_ne {r s : ZMod 2} (i : parityFoldDegrees S r) (z : C.X i)
     (j : parityFoldDegrees S s) (h : (i : ℤ) ≠ j + 1) :
     ((C.parityFold S).d r s).hom (Pi.single i z) j = 0 := by
   rw [parityFold_d_single_apply, d_eq_zero_of_ne C h, ModuleCat.hom_zero, LinearMap.zero_apply]
 
-/-- The differential of the parity fold carries a vector concentrated in degree `k + 1` to the
-vector concentrated in degree `k` given by the differential of `C`. -/
+/-- The differential of the parity fold carries a vector concentrated in degree $`k + 1` to the
+vector concentrated in degree {lean}`k` given by the differential of {lean}`C`. -/
 theorem parityFold_d_single {r s : ZMod 2} (i : parityFoldDegrees S r)
     (k : parityFoldDegrees S s) (hik : (i : ℤ) = k + 1) (z : C.X i) :
     ((C.parityFold S).d r s).hom (Pi.single i z) = Pi.single k ((C.d i k).hom z) := by
@@ -170,8 +177,8 @@ theorem parityFold_d_single {r s : ZMod 2} (i : parityFoldDegrees S r)
   · rw [Pi.single_eq_of_ne hj, parityFold_d_single_apply_of_ne C S i z j fun h ↦
       hj (Subtype.ext (by omega))]
 
-/-- The differential of the parity fold kills a vector concentrated in degree `i` whose component
-is a cycle of `C`. -/
+/-- The differential of the parity fold kills a vector concentrated in degree {lean}`i` whose
+component is a cycle of {lean}`C`. -/
 theorem parityFold_d_single_eq_zero {r s : ZMod 2} (i : parityFoldDegrees S r)
     (z : C.X i) (hz : (C.d i (i - 1)).hom z = 0) :
     ((C.parityFold S).d r s).hom (Pi.single i z) = 0 := by
@@ -188,26 +195,27 @@ section Acyclic
 
 variable {C S}
 
-/-- A degree of parity `r` shifted by one has parity `r + 1`. -/
+/-- A degree of parity {lean}`r` shifted by one has parity $`r + 1`. -/
 theorem mem_parityFoldDegrees_add_one {r : ZMod 2} {j : ℤ}
     (hj : j ∈ parityFoldDegrees S r) (h : j + 1 ∈ S) : j + 1 ∈ parityFoldDegrees S (r + 1) :=
   Finset.mem_filter.2 ⟨h, by push_cast; rw [(Finset.mem_filter.1 hj).2]⟩
 
-/-- A degree of parity `r` shifted by minus one has parity `r + 1`. -/
+/-- A degree of parity {lean}`r` shifted by minus one has parity $`r + 1`. -/
 theorem mem_parityFoldDegrees_sub_one {r : ZMod 2} {j : ℤ}
     (hj : j ∈ parityFoldDegrees S r) (h : j - 1 ∈ S) : j - 1 ∈ parityFoldDegrees S (r + 1) :=
   Finset.mem_filter.2 ⟨h, by push_cast; rw [(Finset.mem_filter.1 hj).2, CharTwo.sub_eq_add]⟩
 
 variable (S) in
-/-- The vector of the parity fold concentrated in degree `j + 1` with component `z`, or `0` when
-`j + 1 ∉ S`. -/
+/-- The vector of the parity fold concentrated in degree $`j + 1` with component {lean}`z`, or $`0`
+when $`j + 1 \notin S`. -/
 private def foldSingleSucc {r : ZMod 2} (j : parityFoldDegrees S r) (z : C.X (j + 1)) :
     (C.parityFold S).X (r + 1) :=
   if h : (j : ℤ) + 1 ∈ S then Pi.single ⟨j + 1, mem_parityFoldDegrees_add_one j.property h⟩ z
   else 0
 
-/-- If `C` vanishes outside `S`, the differential of the parity fold carries
-`foldSingleSucc S j z` to the vector concentrated in degree `j` given by the differential of `C`. -/
+/-- If {lean}`C` vanishes outside {lean}`S`, the differential of the parity fold carries
+{lean}`foldSingleSucc S j z` to the vector concentrated in degree {lean}`j` given by the
+differential of {lean}`C`. -/
 private theorem parityFold_d_foldSingleSucc (hS : ∀ j ∉ S, IsZero (C.X j)) {r : ZMod 2}
     (j : parityFoldDegrees S r) (z : C.X (j + 1)) :
     ((C.parityFold S).d (r + 1) r).hom (foldSingleSucc S j z) =
@@ -221,7 +229,8 @@ private theorem parityFold_d_foldSingleSucc (hS : ∀ j ∉ S, IsZero (C.X j)) {
     rw [this, map_zero, (ModuleCat.subsingleton_of_isZero (hS _ h)).elim z 0, map_zero,
       Pi.single_zero]
 
-/-- If `C` vanishes outside `S`, every component of a cycle of the parity fold is a cycle of `C`. -/
+/-- If {lean}`C` vanishes outside {lean}`S`, every component of a cycle of the parity fold is a
+cycle of {lean}`C`. -/
 private theorem d_apply_eq_zero_of_parityFold_d_eq_zero (hS : ∀ j ∉ S, IsZero (C.X j))
     {r : ZMod 2} {x : (C.parityFold S).X r} (hx : ((C.parityFold S).d r (r + 1)).hom x = 0)
     (j : parityFoldDegrees S r) : (C.d j (j - 1)).hom (x j) = 0 := by
@@ -231,7 +240,7 @@ private theorem d_apply_eq_zero_of_parityFold_d_eq_zero (hS : ∀ j ∉ S, IsZer
       (congrFun hx _)
   · exact (ModuleCat.subsingleton_of_isZero (hS _ hj)).elim _ _
 
-/-- Every component of a boundary of the parity fold is a boundary of `C`. -/
+/-- Every component of a boundary of the parity fold is a boundary of {lean}`C`. -/
 private theorem exists_d_eq_of_parityFold_d_eq {r : ZMod 2} {x : (C.parityFold S).X r}
     {y : (C.parityFold S).X (r + 1)} (hy : ((C.parityFold S).d (r + 1) r).hom y = x)
     (j : parityFoldDegrees S r) : ∃ w : C.X (j + 1), (C.d (j + 1) j).hom w = x j := by
@@ -243,8 +252,8 @@ private theorem exists_d_eq_of_parityFold_d_eq {r : ZMod 2} {x : (C.parityFold S
   · rw [parityFold_d_apply_of_add_one_notMem C S y j h] at hj
     exact ⟨0, by rw [map_zero, hj]⟩
 
-/-- If `C` vanishes outside `S`, a vector of the parity fold each of whose components is a boundary
-of `C` is a boundary of the parity fold. -/
+/-- If {lean}`C` vanishes outside {lean}`S`, a vector of the parity fold each of whose components is
+a boundary of {lean}`C` is a boundary of the parity fold. -/
 private theorem exists_parityFold_d_eq (hS : ∀ j ∉ S, IsZero (C.X j)) {r : ZMod 2}
     {x : (C.parityFold S).X r}
     (h : ∀ j : parityFoldDegrees S r, ∃ w : C.X (j + 1), (C.d (j + 1) j).hom w = x j) :
@@ -255,7 +264,7 @@ private theorem exists_parityFold_d_eq (hS : ∀ j ∉ S, IsZero (C.X j)) {r : Z
   conv_rhs => rw [← Finset.univ_sum_single x]
   exact Finset.sum_congr rfl fun j _ ↦ by rw [parityFold_d_foldSingleSucc hS, hw]
 
-/-- Exactness of the parity fold in parity `r`, on elements. -/
+/-- Exactness of the parity fold in parity {lean}`r`, on elements. -/
 private theorem parityFold_exactAt_iff_forall (r : ZMod 2) :
     (C.parityFold S).ExactAt r ↔ ∀ x, ((C.parityFold S).d r (r + 1)).hom x = 0 →
       ∃ y, ((C.parityFold S).d (r + 1) r).hom y = x := by
@@ -267,8 +276,8 @@ private theorem parityFold_exactAt_iff_forall (r : ZMod 2) :
   -- `ModuleCat.Hom.hom` for morphisms of modules.
   rfl
 
-/-- If the parity fold is exact in parity `r`, then `C` is exact in every degree of `S` of
-parity `r`. -/
+/-- If the parity fold is exact in parity {lean}`r`, then {lean}`C` is exact in every degree of
+{lean}`S` of parity {lean}`r`. -/
 private theorem exactAt_of_parityFold_exactAt {r : ZMod 2} (hP : (C.parityFold S).ExactAt r)
     {j : ℤ} (hj : j ∈ parityFoldDegrees S r) : C.ExactAt j := by
   rw [HomologicalComplex.exactAt_iff' _ (j + 1) j (j - 1) (by simp) (by simp),
@@ -281,8 +290,8 @@ private theorem exactAt_of_parityFold_exactAt {r : ZMod 2} (hP : (C.parityFold S
   obtain ⟨w, hw⟩ := exists_d_eq_of_parityFold_d_eq hy ⟨j, hj⟩
   exact ⟨w, hw.trans (Pi.single_eq_same _ _)⟩
 
-/-- If `C` vanishes outside `S` and is exact in every degree of `S` of parity `r`, then the parity
-fold is exact in parity `r`. -/
+/-- If {lean}`C` vanishes outside {lean}`S` and is exact in every degree of {lean}`S` of parity
+{lean}`r`, then the parity fold is exact in parity {lean}`r`. -/
 private theorem parityFold_exactAt_of_exactAt (hS : ∀ j ∉ S, IsZero (C.X j)) {r : ZMod 2}
     (hC : ∀ j ∈ parityFoldDegrees S r, C.ExactAt j) : (C.parityFold S).ExactAt r := by
   rw [parityFold_exactAt_iff_forall]
@@ -293,13 +302,14 @@ private theorem parityFold_exactAt_of_exactAt (hS : ∀ j ∉ S, IsZero (C.X j))
     ShortComplex.moduleCat_exact_iff] at hj
   exact hj _ (d_apply_eq_zero_of_parityFold_d_eq_zero hS hx j)
 
-/-- The parity fold is exact in parity `r` exactly when `C` is exact in every degree of `S` of
-parity `r`, provided `C` vanishes outside `S`. -/
+/-- The parity fold is exact in parity {lean}`r` exactly when {lean}`C` is exact in every degree of
+{lean}`S` of parity {lean}`r`, provided {lean}`C` vanishes outside {lean}`S`. -/
 theorem parityFold_exactAt_iff (hS : ∀ j ∉ S, IsZero (C.X j)) (r : ZMod 2) :
     (C.parityFold S).ExactAt r ↔ ∀ j ∈ parityFoldDegrees S r, C.ExactAt j :=
   ⟨fun hP _ hj ↦ exactAt_of_parityFold_exactAt hP hj, parityFold_exactAt_of_exactAt hS⟩
 
-/-- The parity fold of a complex vanishing outside `S` is acyclic exactly when the complex is. -/
+/-- The parity fold of a complex vanishing outside {lean}`S` is acyclic exactly when the complex is.
+-/
 theorem parityFold_acyclic_iff (hS : ∀ j ∉ S, IsZero (C.X j)) :
     (C.parityFold S).Acyclic ↔ C.Acyclic := by
   refine ⟨fun h j ↦ ?_, fun h r ↦ (parityFold_exactAt_iff hS r).2 fun j _ ↦ h j⟩
@@ -313,16 +323,18 @@ section Homology
 
 variable {C S} (hS : ∀ j ∉ S, IsZero (C.X j)) (r : ZMod 2)
 
-/-- A family of cycles of `C` in the degrees of parity `r` is a cycle of the parity fold. -/
+/-- A family of cycles of {lean}`C` in the degrees of parity {lean}`r` is a cycle of the parity
+fold. -/
 private theorem parityFold_d_iCycles_eq_zero (z : ∀ j : parityFoldDegrees S r, C.cycles j) :
     ((C.parityFold S).d r (r + 1)).hom (fun j ↦ C.iCycles j (z j)) = 0 := by
   funext k
   rw [parityFold_d_apply]
   exact Finset.sum_eq_zero fun i _ ↦ C.moduleCat_d_iCycles_apply _ _ _
 
-/-- If `C` vanishes outside `S`, the cycles of its parity fold in parity `r` are the families of
-cycles of `C` in the degrees of `S` of parity `r`: a cycle of the fold has a cycle of `C` as each
-component (`ChainComplex.iCycles_parityFoldCyclesEquiv_apply`). -/
+/-- If {lean}`C` vanishes outside {lean}`S`, the cycles of its parity fold in parity {lean}`r` are
+the families of cycles of {lean}`C` in the degrees of {lean}`S` of parity {lean}`r`: a cycle of the
+fold has a cycle of {lean}`C` as each component
+({forward}`ChainComplex.iCycles_parityFoldCyclesEquiv_apply`). -/
 def parityFoldCyclesEquiv :
     (C.parityFold S).cycles r ≃ₗ[R] ∀ j : parityFoldDegrees S r, C.cycles j where
   toFun x j := C.moduleCatCyclesMk ((C.parityFold S).iCycles r x j) (j - 1) (by simp)
@@ -344,29 +356,29 @@ def parityFoldCyclesEquiv :
   right_inv z := funext fun j ↦ C.moduleCat_iCycles_injective j <| by
     simp only [HomologicalComplex.iCycles_moduleCatCyclesMk]
 
-/-- The component in degree `j` of a cycle `x` of the parity fold is the cycle
-`parityFoldCyclesEquiv hS r x j` of `C`. -/
+/-- The component in degree {lean}`j` of a cycle {lean}`x` of the parity fold is the cycle
+{lean}`parityFoldCyclesEquiv hS r x j` of {lean}`C`. -/
 @[simp]
 theorem iCycles_parityFoldCyclesEquiv_apply (x : (C.parityFold S).cycles r)
     (j : parityFoldDegrees S r) :
     C.iCycles j (parityFoldCyclesEquiv hS r x j) = (C.parityFold S).iCycles r x j :=
   HomologicalComplex.iCycles_moduleCatCyclesMk ..
 
-/-- The cycle of the parity fold made of a family `z` of cycles of `C` has the cycles `z j` as
-its components. -/
+/-- The cycle of the parity fold made of a family {lean}`z` of cycles of {lean}`C` has the cycles
+{lean}`z j` as its components. -/
 @[simp]
 theorem iCycles_parityFoldCyclesEquiv_symm_apply (z : ∀ j : parityFoldDegrees S r, C.cycles j)
     (j : parityFoldDegrees S r) :
     (C.parityFold S).iCycles r ((parityFoldCyclesEquiv hS r).symm z) j = C.iCycles j (z j) := by
   rw [← iCycles_parityFoldCyclesEquiv_apply hS, LinearEquiv.apply_symm_apply]
 
-/-- The class map of the families of cycles of `C` onto the families of homology classes. -/
+/-- The class map of the families of cycles of {lean}`C` onto the families of homology classes. -/
 private abbrev piHomologyπ :
     (∀ j : parityFoldDegrees S r, C.cycles j) →ₗ[R] ∀ j : parityFoldDegrees S r, C.homology j :=
   LinearMap.piMap fun j ↦ (C.homologyπ j).hom
 
 /-- A cycle of the parity fold is a boundary exactly when each of its components is a boundary
-of `C`. -/
+of {lean}`C`. -/
 private theorem map_ker_homologyπ_parityFoldCyclesEquiv :
     (LinearMap.ker ((C.parityFold S).homologyπ r).hom).map
         (parityFoldCyclesEquiv hS r :
@@ -386,9 +398,10 @@ private theorem map_ker_homologyπ_parityFoldCyclesEquiv :
     rw [iCycles_parityFoldCyclesEquiv_symm_apply]
     exact (C.moduleCat_homologyπ_eq_zero_iff_exists_d_eq (by simp) (z j)).1 (congrFun h j)
 
-/-- If `C` vanishes outside `S`, the homology of its parity fold in parity `r` is the product of
-the homologies of `C` in the degrees of `S` of parity `r`: the class of a cycle of the fold goes to
-the classes of its components (`ChainComplex.parityFoldHomologyEquiv_homologyπ`). -/
+/-- If {lean}`C` vanishes outside {lean}`S`, the homology of its parity fold in parity {lean}`r` is
+the product of the homologies of {lean}`C` in the degrees of {lean}`S` of parity {lean}`r`: the
+class of a cycle of the fold goes to the classes of its components
+({forward}`ChainComplex.parityFoldHomologyEquiv_homologyπ`). -/
 def parityFoldHomologyEquiv :
     (C.parityFold S).homology r ≃ₗ[R] ∀ j : parityFoldDegrees S r, C.homology j :=
   (((C.parityFold S).homologyπ r).hom.quotKerEquivOfSurjective
@@ -399,8 +412,8 @@ def parityFoldHomologyEquiv :
       rw [LinearMap.coe_piMap]
       exact Function.Surjective.piMap fun j ↦ C.moduleCat_homologyπ_surjective j)
 
-/-- The class of a cycle `x` of the parity fold corresponds to the family of the classes of its
-components. -/
+/-- The class of a cycle {lean}`x` of the parity fold corresponds to the family of the classes of
+its components. -/
 @[simp]
 theorem parityFoldHomologyEquiv_homologyπ (x : (C.parityFold S).cycles r) :
     parityFoldHomologyEquiv hS r ((C.parityFold S).homologyπ r x) =
@@ -408,8 +421,8 @@ theorem parityFoldHomologyEquiv_homologyπ (x : (C.parityFold S).cycles r) :
   funext j
   simp [parityFoldHomologyEquiv, LinearMap.quotKerEquivOfSurjective_symm_apply]
 
-/-- The family of the classes of cycles `z j` of `C` corresponds to the class of the cycle of the
-parity fold made of them. -/
+/-- The family of the classes of cycles $`z(j)` of {lean}`C` corresponds to the class of the cycle
+of the parity fold made of them. -/
 theorem parityFoldHomologyEquiv_symm_apply (z : ∀ j : parityFoldDegrees S r, C.cycles j) :
     (parityFoldHomologyEquiv hS r).symm (fun j : parityFoldDegrees S r ↦ C.homologyπ j (z j)) =
       (C.parityFold S).homologyπ r ((parityFoldCyclesEquiv hS r).symm z) := by

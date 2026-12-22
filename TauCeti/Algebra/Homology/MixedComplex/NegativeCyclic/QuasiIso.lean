@@ -8,41 +8,47 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Limits
 public import TauCeti.Algebra.Homology.MixedComplex.NegativeCyclic.Basic
 public import TauCeti.Algebra.Homology.ModuleCat.QuasiIso
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasi-isomorphism invariance of negative cyclic homology
 
-A morphism `f : M ⟶ N` of mixed complexes of modules whose underlying `b`-chain map is a
-quasi-isomorphism induces a quasi-isomorphism `CC⁻(f) : CC⁻(M) ⟶ CC⁻(N)` of negative cyclic
-complexes (`TauCeti.MixedComplex.quasiIso_negativeCyclicMap`), hence isomorphisms
-`HC⁻_n(M) ≅ HC⁻_n(N)` in every degree `n ∈ ℤ`.
+A morphism $`f : M \longrightarrow N` of mixed complexes of modules whose underlying $`b`-chain map
+is a quasi-isomorphism induces a quasi-isomorphism
+$`\operatorname{CC}^-(f) \colon \operatorname{CC}^-(M) \longrightarrow \operatorname{CC}^-(N)` of
+negative cyclic complexes ({forward}`TauCeti.MixedComplex.quasiIso_negativeCyclicMap`), hence
+isomorphisms $`\operatorname{HC}^-_n(M) \cong \operatorname{HC}^-_n(N)` in every degree
+$`n \in \mathbb{Z}`.
 
 Mixed complexes are unbounded in both directions, so there is no induction on the degree. The
-argument runs along the complete `u`-adic filtration instead, one power of `u` at a time, and
-uses that `CC⁻` is a product totalisation. A chain map of complexes of modules is a
+argument runs along the complete $`u`-adic filtration instead, one power of $`u` at a time, and uses
+that $`\operatorname{CC}^-` is a product totalisation. A chain map of complexes of modules is a
 quasi-isomorphism exactly when every relative cycle is a relative boundary
-(`ChainComplex.moduleCat_quasiIso_iff`). Given a relative cycle `(x, y)` of `CC⁻(f)`, the
-coefficients `(u_a, v_a)` of a relative boundary `(d u, f u + d v) = (x, y)` are found by
-induction on `a`. The coefficient of `u ^ (a + 1)` asks that
-`(x_{a + 1} - B u_a, y_{a + 1} - B v_a)` be the relative boundary of `(u_{a + 1}, v_{a + 1})` for
-`f`, and the relations `b B + B b = 0` and `B² = 0` show that it is a relative cycle of `f`, so
-`(u_{a + 1}, v_{a + 1})` exists because `f` is a quasi-isomorphism. The infinitely many choices
-assemble into elements of `CC⁻` because its terms are products. The same argument fails for the
-direct-sum totalisation `CC`, whose elements have finitely many nonzero coefficients.
+({name}`ChainComplex.moduleCat_quasiIso_iff`). Given a relative cycle $`(x, y)` of
+$`\operatorname{CC}^-(f)`, the coefficients $`(u_a, v_a)` of a relative boundary
+$`(d u, f u + d v) = (x, y)` are found by induction on $`a`. The coefficient of $`u^{a + 1}` asks
+that $`(x_{a + 1} - B u_a, y_{a + 1} - B v_a)` be the relative boundary of $`(u_{a + 1}, v_{a + 1})`
+for $`f`, and the relations $`b B + B b = 0` and $`B^2 = 0` show that it is a relative cycle of
+$`f`, so $`(u_{a + 1}, v_{a + 1})` exists because $`f` is a quasi-isomorphism. The infinitely many
+choices assemble into elements of $`\operatorname{CC}^-` because its terms are products. The same
+argument fails for the direct-sum totalisation $`\operatorname{CC}`, whose elements have finitely
+many nonzero coefficients.
 
 ## Main results
 
-* `TauCeti.MixedComplex.quasiIso_negativeCyclicMap`: a quasi-isomorphism of mixed complexes of
-  modules induces a quasi-isomorphism of negative cyclic complexes.
-* `TauCeti.MixedComplex.B_d_apply_of_eq`, `TauCeti.MixedComplex.negativeCyclic_d_π_succ_apply`:
-  `b B + B b = 0` and the `u ^ (a + 1)`-coefficient of the differential of `CC⁻`, on elements of
-  modules.
+* {forward}`TauCeti.MixedComplex.quasiIso_negativeCyclicMap`: a quasi-isomorphism of mixed complexes
+  of modules induces a quasi-isomorphism of negative cyclic complexes.
+* {forward}`TauCeti.MixedComplex.B_d_apply_of_eq`,
+  {forward}`TauCeti.MixedComplex.negativeCyclic_d_π_succ_apply`: $`b B + B b = 0` and the
+  $`u^{a + 1}`-coefficient of the differential of $`\operatorname{CC}^-`, on elements of modules.
 
 ## References
 
-* J.-L. Loday and D. Quillen, *Cyclic homology and the Lie algebra homology of matrices*,
+* J.-L. Loday and D. Quillen, _Cyclic homology and the Lie algebra homology of matrices_,
   Comment. Math. Helv. 59 (1984), Definition, p. 568.
-* M. Hoyois, *The homotopy fixed points of the circle action on Hochschild homology*,
+* M. Hoyois, _The homotopy fixed points of the circle action on Hochschild homology_,
   arXiv:1506.07123v2, §2, p. 4.
 -/
 
@@ -62,13 +68,14 @@ section Elements
 
 /-! ### Elements of mixed complexes of modules
 
-The element forms of `b B + B b = 0` and of the `u ^ (a + 1)`-coefficient of the differential of
-`CC⁻` split a sum of morphisms into a sum of elements, so they are stated for modules. -/
+The element forms of $`b B + B b = 0` and of the $`u^{a + 1}`-coefficient of the differential of
+$`\operatorname{CC}^-` split a sum of morphisms into a sum of elements, so they are stated for
+modules. -/
 
 variable (M : MixedComplex (ModuleCat.{v} R))
 
-/-- `b B + B b = 0` on elements of modules: for `j = i - 1`, `j' = i + 1` and `k = i`, `b (B z)`
-is `-(B (b z))`. -/
+/-- $`b B + B b = 0` on elements of modules: for $`j = i - 1`, $`j' = i + 1` and $`k = i`,
+$`b(B(z))` is $`-(B(b(z)))`. -/
 lemma B_d_apply_of_eq {i j j' k : ℤ} (hj : j = i - 1) (hj' : j' = i + 1) (hk : k = i)
     (z : M.complex.X i) :
     M.complex.d j' k (M.B i j' z) = -M.B j k (M.complex.d i j z) := by
@@ -77,8 +84,8 @@ lemma B_d_apply_of_eq {i j j' k : ℤ} (hj : j = i - 1) (hj' : j' = i + 1) (hk :
     Function.comp_apply, ModuleCat.hom_zero, LinearMap.zero_apply] at h
   exact eq_neg_of_add_eq_zero_right h
 
-/-- The `u ^ (a + 1)`-coefficient of the differential of `CC⁻(M)` is `b x_{a + 1} + B x_a`, on
-elements of modules. -/
+/-- The $`u^{a + 1}`-coefficient of the differential of $`\operatorname{CC}^-(M)` is
+$`b x_{a + 1} + B x_a`, on elements of modules. -/
 lemma negativeCyclic_d_π_succ_apply (n m : ℤ) (a : ℕ) (x : M.negativeCyclic.X n) :
     M.negativeCyclicπ m (a + 1) (M.negativeCyclic.d n m x) =
       M.complex.d _ _ (M.negativeCyclicπ n (a + 1) x) + M.B _ _ (M.negativeCyclicπ n a x) := by
@@ -89,12 +96,13 @@ end Elements
 
 variable {M N : MixedComplex (ModuleCat.{v} R)} (f : M ⟶ N)
 
-/-- **The `u`-adic induction.** Let `f` be a quasi-isomorphism of mixed complexes of modules and
-let `h = i + 1`, `i = j + 1`, `j = k + 1`. Let `x'_a ∈ M_{j + 2 a}` and `y'_a ∈ N_{i + 2 a}` be the
-coefficients of a relative cycle of `CC⁻(f)`: `b x'_0 = 0`, `b x'_{a + 1} = -B x'_a`,
-`b y'_0 = f x'_0` and `b y'_{a + 1} = f x'_{a + 1} - B y'_a`. Then there are `u_a ∈ M_{i + 2 a}`
-and `v_a ∈ N_{h + 2 a}` with `b u_0 = x'_0`, `f u_0 + b v_0 = y'_0`,
-`b u_{a + 1} + B u_a = x'_{a + 1}` and `f u_{a + 1} + b v_{a + 1} + B v_a = y'_{a + 1}`: the
+/-- *The $`u`-adic induction.* Let {lean}`f` be a quasi-isomorphism of mixed complexes of modules
+and let $`h = i + 1`, $`i = j + 1`, $`j = k + 1`. Let $`x'_a \in M_{j + 2 a}` and
+$`y'_a \in N_{i + 2 a}` be the coefficients of a relative cycle of $`\operatorname{CC}^-(f)`:
+$`b x'_0 = 0`, $`b x'_{a + 1} = -B x'_a`, $`b y'_0 = f x'_0` and
+$`b y'_{a + 1} = f x'_{a + 1} - B y'_a`. Then there are $`u_a \in M_{i + 2 a}` and
+$`v_a \in N_{h + 2 a}` with $`b u_0 = x'_0`, $`f u_0 + b v_0 = y'_0`,
+$`b u_{a + 1} + B u_a = x'_{a + 1}` and $`f u_{a + 1} + b v_{a + 1} + B v_a = y'_{a + 1}`: the
 coefficients of a relative boundary. -/
 private lemma exists_coefficients_relative_boundary (hf : QuasiIso f.hom) {h i j k : ℤ}
     (hh : h = i + 1) (hi : i = j + 1) (hj : j = k + 1) (x' : ∀ a : ℕ, M.complex.X (j + 2 * a))
@@ -151,10 +159,12 @@ private lemma exists_coefficients_relative_boundary (hf : QuasiIso f.hom) {h i j
   exact ⟨fun a ↦ (s a).val.1, fun a ↦ (s a).val.2, ⟨hu₀, hv₀⟩,
     fun a ↦ hnext a (s a).val (s a).property⟩
 
-/-- **Relative cycles of `CC⁻(f)` are relative boundaries.** If `f` is a quasi-isomorphism of
-mixed complexes of modules, then for degrees `h = i + 1`, `i = j + 1`, `j = k + 1`, whenever
-`x : CC⁻(M)_j` and `y : CC⁻(N)_i` satisfy `d x = 0` and `d y = CC⁻(f) x`, there are
-`u : CC⁻(M)_i` and `v : CC⁻(N)_h` with `d u = x` and `CC⁻(f) u + d v = y`. -/
+/-- *Relative cycles of $`\operatorname{CC}^-(f)` are relative boundaries.* If {lean}`f` is a
+quasi-isomorphism of mixed complexes of modules, then for degrees $`h = i + 1`, $`i = j + 1`,
+$`j = k + 1`, whenever $`x \in \operatorname{CC}^-(M)_j` and $`y \in \operatorname{CC}^-(N)_i`
+satisfy $`d x = 0` and $`d y = \operatorname{CC}^-(f)(x)`, there are
+$`u \in \operatorname{CC}^-(M)_i` and $`v \in \operatorname{CC}^-(N)_h` with $`d u = x` and
+$`\operatorname{CC}^-(f)(u) + d v = y`. -/
 private lemma exists_negativeCyclic_d_eq_and_add_eq (hf : QuasiIso f.hom) {h i j k : ℤ}
     (hh : h = i + 1) (hi : i = j + 1) (hj : j = k + 1) (x : M.negativeCyclic.X j)
     (hx : M.negativeCyclic.d j k x = 0) (y : N.negativeCyclic.X i)
@@ -191,10 +201,11 @@ private lemma exists_negativeCyclic_d_eq_and_add_eq (hf : QuasiIso f.hom) {h i j
         hv, hv, ← add_assoc]
       exact (hs a).2
 
-/-- **Quasi-isomorphism invariance of negative cyclic homology.** A morphism of mixed complexes of
-modules whose underlying `b`-chain map is a quasi-isomorphism induces a quasi-isomorphism
-`CC⁻(M) ⟶ CC⁻(N)` of negative cyclic complexes, hence isomorphisms `HC⁻_n(M) ≅ HC⁻_n(N)` for
-every `n ∈ ℤ`. -/
+/-- *Quasi-isomorphism invariance of negative cyclic homology.* A morphism of mixed complexes of
+modules whose underlying $`b`-chain map is a quasi-isomorphism induces a quasi-isomorphism
+$`\operatorname{CC}^-(M) \longrightarrow \operatorname{CC}^-(N)` of negative cyclic complexes, hence
+isomorphisms $`\operatorname{HC}^-_n(M) \cong \operatorname{HC}^-_n(N)` for every
+$`n \in \mathbb{Z}`. -/
 theorem quasiIso_negativeCyclicMap {f : M ⟶ N} (hf : quasiIso _ f) :
     QuasiIso (negativeCyclicMap f) :=
   (ChainComplex.moduleCat_quasiIso_iff _).2 fun _ _ _ _ hh hi hj x hx y hy ↦

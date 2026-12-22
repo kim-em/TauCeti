@@ -7,43 +7,50 @@ module
 
 public import TauCeti.Algebra.Homology.LinearYoneda
 public import TauCeti.Algebra.Homology.ModuleCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kronecker map from cohomology to morphisms out of homology
 
-Let `X` be a chain complex in a `k`-linear abelian category `C` and let `Y : C`. A cocycle of the
-cochain complex `Hom(X, Y)` (`ChainComplex.linearYonedaObj`) of degree `i` is a morphism
-`φ : Xᵢ ⟶ Y` vanishing on boundaries, so its restriction to the cycles of `X` descends to a
-morphism `Hᵢ(X) ⟶ Y`; the restriction of a coboundary to the cycles is zero. This gives the
-`k`-linear **Kronecker map** `Hⁱ(Hom(X, Y)) →ₗ[k] (Hᵢ(X) ⟶ Y)`, which evaluates cohomology classes
-on homology classes. It is natural in both `X` and `Y`.
+Let $`X` be a chain complex in a $`k`-linear abelian category $`C` and let $`Y : C`. A cocycle of
+the cochain complex $`\operatorname{Hom}(X, Y)` ({name}`ChainComplex.linearYonedaObj`) of degree
+$`i` is a morphism $`\varphi : X_i \longrightarrow Y` vanishing on boundaries, so its restriction to
+the cycles of $`X` descends to a morphism $`H_i(X) \longrightarrow Y`; the restriction of a
+coboundary to the cycles is zero. This gives the $`k`-linear *Kronecker map*
+$`H^i(\operatorname{Hom}(X, Y)) \to_{k} (H_i(X) \longrightarrow Y)`,
+which evaluates cohomology classes on homology classes. It is natural in both $`X` and $`Y`.
 
-When `Y` is an injective object the Kronecker map is a `k`-linear equivalence
-`Hⁱ(Hom(X, Y)) ≃ₗ[k] (Hᵢ(X) ⟶ Y)`. This is the universal coefficient theorem in the case where
-its `Ext¹`-term vanishes, as it does for an injective coefficient object, such as a vector space
-over a field.
+When $`Y` is an injective object the Kronecker map is a $`k`-linear equivalence
+$`H^i(\operatorname{Hom}(X, Y)) \simeq_{k} (H_i(X) \longrightarrow Y)`. This is the universal
+coefficient theorem in the case where its $`\operatorname{Ext}^1`-term vanishes, as it does for an
+injective coefficient object, such as a vector space over a field.
 
 ## Main definitions and results
 
-* `TauCeti.ChainComplex.kronecker`: the Kronecker map, with
-  `TauCeti.ChainComplex.kronecker_homologyπ` computing it on classes of cycles and cocycles (and
-  `TauCeti.ChainComplex.kronecker_homologyπ_homologyπ` its elementwise form for complexes of
-  modules) and `TauCeti.ChainComplex.kronecker_naturality` its naturality.
-* `TauCeti.ChainComplex.homologyClassOfComp`: the class of the cocycle `f ≫ g` for a cochain
-  `f : Xᵢ ⟶ A` vanishing on boundaries, with
-  `TauCeti.ChainComplex.homologyπ_kronecker_homologyClassOfComp` computing its Kronecker image.
-* `TauCeti.ChainComplex.kroneckerSection`: a `k`-linear right inverse of the Kronecker map, built
-  from a retraction of the inclusion of the cycles, with
-  `TauCeti.ChainComplex.kronecker_surjective_of_isSplitMono`.
-* `TauCeti.ChainComplex.kronecker_bijective` and `TauCeti.ChainComplex.kroneckerEquiv`: for an
-  injective object `Y`, the Kronecker map is a `k`-linear equivalence.
-* `TauCeti.ChainComplex.kronecker_bijective_of_isIso`: the Kronecker map is bijective in a degree
-  without outgoing differential, such as degree zero of a chain complex indexed by `ℕ`.
+* {forward}`TauCeti.ChainComplex.kronecker`: the Kronecker map, with
+  {forward}`TauCeti.ChainComplex.kronecker_homologyπ` computing it on classes of cycles and cocycles
+  (and {forward}`TauCeti.ChainComplex.kronecker_homologyπ_homologyπ` its elementwise form for
+  complexes of modules) and {forward}`TauCeti.ChainComplex.kronecker_naturality` its naturality.
+* {forward}`TauCeti.ChainComplex.homologyClassOfComp`: the class of the cocycle $`f \gg g` for a
+  cochain $`f : X_i \longrightarrow A` vanishing on boundaries, with
+  {forward}`TauCeti.ChainComplex.homologyπ_kronecker_homologyClassOfComp` computing its Kronecker
+  image.
+* {forward}`TauCeti.ChainComplex.kroneckerSection`: a $`k`-linear right inverse of the Kronecker
+  map, built from a retraction of the inclusion of the cycles, with
+  {forward}`TauCeti.ChainComplex.kronecker_surjective_of_isSplitMono`.
+* {forward}`TauCeti.ChainComplex.kronecker_bijective` and
+  {forward}`TauCeti.ChainComplex.kroneckerEquiv`: for an injective object $`Y`, the Kronecker map is
+  a $`k`-linear equivalence.
+* {forward}`TauCeti.ChainComplex.kronecker_bijective_of_isIso`: the Kronecker map is bijective in a
+  degree without outgoing differential, such as degree zero of a chain complex indexed by
+  $`\mathbb{N}`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Section 3.1, the map `h : Hⁿ(C; G) → Hom(Hₙ(C), G)` and the universal coefficient theorem.
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf), Section 3.1,
+  the map $`h : H^n(C; G) \to \operatorname{Hom}(H_n(C), G)` and the universal coefficient theorem.
 -/
 
 public section
@@ -57,8 +64,8 @@ namespace TauCeti.ChainComplex
 variable {C : Type*} [Category* C] [Abelian C] {α : Type*} [AddRightCancelSemigroup α] [One α]
   {k : Type*} [Ring k] [Linear k C] {X : ChainComplex C α} {Y : C}
 
-/-- The morphism `Hᵢ(X) ⟶ Y` induced by a cocycle of `Hom(X, Y)`: the cocycle vanishes on
-boundaries, so it factors through the opcycles of `X`. -/
+/-- The morphism $`H_i(X) \longrightarrow Y` induced by a cocycle of $`\operatorname{Hom}(X, Y)`:
+the cocycle vanishes on boundaries, so it factors through the opcycles of {name}`X`. -/
 private def kroneckerOfCycles (i : α) (φ : (X.linearYonedaObj k Y).cycles i) :
     X.homology i ⟶ Y :=
   X.homologyι i ≫ X.descOpcycles ((X.linearYonedaObj k Y).iCycles i φ)
@@ -72,7 +79,7 @@ private lemma homologyπ_kroneckerOfCycles (i : α) (φ : (X.linearYonedaObj k Y
   exact congrArg (X.iCycles i ≫ ·) (X.p_descOpcycles _ _ _ _)
 
 variable (k X Y) in
-/-- The Kronecker map on cocycles, as a morphism of `k`-modules. -/
+/-- The Kronecker map on cocycles, as a morphism of {lean}`k`-modules. -/
 private def kroneckerCyclesHom (i : α) :
     (X.linearYonedaObj k Y).cycles i ⟶ ModuleCat.of k (X.homology i ⟶ Y) :=
   ModuleCat.ofHom (X := (X.linearYonedaObj k Y).cycles i)
@@ -93,7 +100,7 @@ private lemma kroneckerOfCycles_toCycles (i j : α) (x : (X.linearYonedaObj k Y)
     linearYonedaObj_iCycles_toCycles_apply, comp_zero]
   exact (X.iCycles_d_assoc i j x).trans zero_comp
 
-/-- The Kronecker map on cocycles, as a morphism of `k`-modules, vanishes on coboundaries. -/
+/-- The Kronecker map on cocycles, as a morphism of {lean}`k`-modules, vanishes on coboundaries. -/
 private lemma toCycles_comp_kroneckerCyclesHom (i : α) :
     (X.linearYonedaObj k Y).toCycles ((ComplexShape.up α).prev i) i ≫
       kroneckerCyclesHom k X Y i = 0 := by
@@ -101,15 +108,16 @@ private lemma toCycles_comp_kroneckerCyclesHom (i : α) :
   exact kroneckerOfCycles_toCycles i _ x
 
 variable (k X Y) in
-/-- **The Kronecker map** `Hⁱ(Hom(X, Y)) →ₗ[k] (Hᵢ(X) ⟶ Y)`: the class of a cocycle `φ` is sent to
-the morphism which on the class of a cycle is `φ` evaluated on that cycle
-(`TauCeti.ChainComplex.kronecker_homologyπ`). -/
+/-- *The Kronecker map* $`H^i(\operatorname{Hom}(X, Y)) \to_{k} (H_i(X) \longrightarrow Y)`:
+the class of a cocycle $`\varphi` is sent to the morphism which on the class of a cycle is
+$`\varphi` evaluated on that cycle
+({forward}`TauCeti.ChainComplex.kronecker_homologyπ`). -/
 def kronecker (i : α) : (X.linearYonedaObj k Y).homology i →ₗ[k] (X.homology i ⟶ Y) :=
   (CokernelCofork.IsColimit.desc' ((X.linearYonedaObj k Y).homologyIsCokernel _ i rfl)
     (kroneckerCyclesHom k X Y i) (toCycles_comp_kroneckerCyclesHom i)).val.hom
 
-/-- **The Kronecker map on classes**: evaluating the class of a cocycle `φ` on the class of a
-cycle is evaluating `φ` on the cycle. -/
+/-- *The Kronecker map on classes*: evaluating the class of a cocycle {lean}`φ` on the class of a
+cycle is evaluating {lean}`φ` on the cycle. -/
 @[reassoc (attr := simp)]
 lemma kronecker_homologyπ (i : α) (φ : (X.linearYonedaObj k Y).cycles i) :
     X.homologyπ i ≫ kronecker k X Y i ((X.linearYonedaObj k Y).homologyπ i φ) =
@@ -120,8 +128,8 @@ lemma kronecker_homologyπ (i : α) (φ : (X.linearYonedaObj k Y).cycles i) :
   rw [kronecker]
   exact (congrArg (X.homologyπ i ≫ ·) hfac).trans (homologyπ_kroneckerOfCycles i φ)
 
-/-- **Naturality of the Kronecker map**: evaluating the pull-back of a class along a chain map
-`f : X' ⟶ X` is evaluating the class after pushing forward along `f`. -/
+/-- *Naturality of the Kronecker map*: evaluating the pull-back of a class along a chain map
+$`f : X' \longrightarrow X` is evaluating the class after pushing forward along {lean}`f`. -/
 lemma kronecker_naturality {X' : ChainComplex C α} (f : X' ⟶ X) (i : α)
     (x : (X.linearYonedaObj k Y).homology i) :
     kronecker k X' Y i
@@ -145,8 +153,9 @@ lemma kronecker_coefficient_naturality {Z : C} (g : Y ⟶ Z) (i : α)
     X.iCycles_cyclesMap_linearYonedaObjMap_apply k]
 
 variable (k Y) in
-/-- For a morphism `f : Xᵢ ⟶ A` vanishing on the boundaries coming from `Xᵢ₊₁`, the `k`-linear map
-sending `g : A ⟶ Y` to the cocycle `f ≫ g` of `Hom(X, Y)`. -/
+/-- For a morphism $`f : X_i \longrightarrow A` vanishing on the boundaries coming from $`X_{i+1}`,
+the {lean}`k`-linear map sending $`g : A \longrightarrow Y` to the cocycle $`f \gg g` of
+$`\operatorname{Hom}(X, Y)`. -/
 def cocycleOfComp {i : α} {A : C} (f : X.X i ⟶ A)
     (hf : X.d ((ComplexShape.up α).next i) i ≫ f = 0) :
     (A ⟶ Y) →ₗ[k] (X.linearYonedaObj k Y).cycles i :=
@@ -159,7 +168,7 @@ def cocycleOfComp {i : α} {A : C} (f : X.X i ⟶ A)
 
 -- Not `@[simp]`: `ChainComplex.linearYonedaObj_X` rewrites a type appearing in the coercion on
 -- the left-hand side, so tagging this theorem is a `simpNF` violation.
-/-- The cocycle `cocycleOfComp k Y f hf g` has underlying cochain `f ≫ g`. -/
+/-- The cocycle {lean}`cocycleOfComp k Y f hf g` has underlying cochain $`f \gg g`. -/
 lemma iCycles_cocycleOfComp {i : α} {A : C} (f : X.X i ⟶ A)
     (hf : X.d ((ComplexShape.up α).next i) i ≫ f = 0) (g : A ⟶ Y) :
     (X.linearYonedaObj k Y).iCycles i (cocycleOfComp k Y f hf g) = f ≫ g := by
@@ -168,15 +177,16 @@ lemma iCycles_cocycleOfComp {i : α} {A : C} (f : X.X i ⟶ A)
     (ModuleCat.ofHom (Linear.leftComp k Y f)) _ rfl _) g
 
 variable (k Y) in
-/-- For a morphism `f : Xᵢ ⟶ A` vanishing on the boundaries coming from `Xᵢ₊₁`, the `k`-linear map
-sending `g : A ⟶ Y` to the cohomology class of the cocycle `f ≫ g` of `Hom(X, Y)`. -/
+/-- For a morphism $`f : X_i \longrightarrow A` vanishing on the boundaries coming from $`X_{i+1}`,
+the {lean}`k`-linear map sending $`g : A \longrightarrow Y` to the cohomology class of the cocycle
+$`f \gg g` of $`\operatorname{Hom}(X, Y)`. -/
 def homologyClassOfComp {i : α} {A : C} (f : X.X i ⟶ A)
     (hf : X.d ((ComplexShape.up α).next i) i ≫ f = 0) :
     (A ⟶ Y) →ₗ[k] (X.linearYonedaObj k Y).homology i :=
   ((X.linearYonedaObj k Y).homologyπ i).hom ∘ₗ cocycleOfComp k Y f hf
 
-/-- `homologyClassOfComp k Y f hf g` is the class of any cocycle with underlying cochain
-`f ≫ g`. -/
+/-- {lean}`homologyClassOfComp k Y f hf g` is the class of any cocycle with underlying cochain
+$`f \gg g`. -/
 lemma homologyClassOfComp_eq {i : α} {A : C} (f : X.X i ⟶ A)
     (hf : X.d ((ComplexShape.up α).next i) i ≫ f = 0) (g : A ⟶ Y)
     (φ : (X.linearYonedaObj k Y).cycles i) (hφ : (X.linearYonedaObj k Y).iCycles i φ = f ≫ g) :
@@ -184,8 +194,8 @@ lemma homologyClassOfComp_eq {i : α} {A : C} (f : X.X i ⟶ A)
   congrArg ((X.linearYonedaObj k Y).homologyπ i) (HomologicalComplex.moduleCat_iCycles_injective
     _ _ ((iCycles_cocycleOfComp f hf g).trans hφ.symm))
 
-/-- The Kronecker map sends `homologyClassOfComp k Y f hf g` to the morphism `Hᵢ(X) ⟶ Y` which on
-cycles is `f ≫ g`. -/
+/-- The Kronecker map sends {lean}`homologyClassOfComp k Y f hf g` to the morphism
+$`H_i(X) \longrightarrow Y` which on cycles is $`f \gg g`. -/
 @[reassoc (attr := simp)]
 lemma homologyπ_kronecker_homologyClassOfComp {i : α} {A : C} (f : X.X i ⟶ A)
     (hf : X.d ((ComplexShape.up α).next i) i ≫ f = 0) (g : A ⟶ Y) :
@@ -193,8 +203,8 @@ lemma homologyπ_kronecker_homologyClassOfComp {i : α} {A : C} (f : X.X i ⟶ A
   rw [homologyClassOfComp_eq f hf g _ (iCycles_cocycleOfComp f hf g), kronecker_homologyπ,
     iCycles_cocycleOfComp]
 
-/-- For an injective object `Y`, every morphism `Hᵢ(X) ⟶ Y` is the evaluation of a cohomology
-class: it extends from the cycles of `X` to a cochain, which is a cocycle. -/
+/-- For an injective object {lean}`Y`, every morphism $`H_i(X) \longrightarrow Y` is the evaluation
+of a cohomology class: it extends from the cycles of {name}`X` to a cochain, which is a cocycle. -/
 private lemma kronecker_surjective [Injective Y] (i : α) :
     Function.Surjective (kronecker k X Y i) := fun g ↦
   -- extend `g`, viewed on the cycles, along the monomorphism from the cycles into `Xᵢ`
@@ -204,7 +214,7 @@ private lemma kronecker_surjective [Injective Y] (i : α) :
     rw [← cancel_epi (X.homologyπ i), homologyπ_kronecker_homologyClassOfComp, Category.comp_id,
       Injective.comp_factorThru]⟩
 
-/-- For an injective object `Y`, a cohomology class evaluating to zero is zero: a cocycle
+/-- For an injective object {lean}`Y`, a cohomology class evaluating to zero is zero: a cocycle
 vanishing on the cycles factors through the outgoing differential, so it is a coboundary. -/
 private lemma kronecker_injective [Injective Y] (i : α) :
     Function.Injective (kronecker k X Y i) := by
@@ -228,64 +238,70 @@ private lemma kronecker_injective [Injective Y] (i : α) :
   rw [← hφ]
   exact linearYonedaObj_homologyπ_toCycles_apply j i b
 
-/-- **The universal coefficient theorem for injective coefficients**: for an injective object `Y`,
-the Kronecker map `Hⁱ(Hom(X, Y)) →ₗ[k] (Hᵢ(X) ⟶ Y)` is bijective. -/
+/-- *The universal coefficient theorem for injective coefficients*: for an injective object
+{lean}`Y`, the Kronecker map
+$`H^i(\operatorname{Hom}(X, Y)) \to_{k} (H_i(X) \longrightarrow Y)` is bijective. -/
 theorem kronecker_bijective [Injective Y] (i : α) : Function.Bijective (kronecker k X Y i) :=
   ⟨kronecker_injective i, kronecker_surjective i⟩
 
 variable (k X Y) in
-/-- The Kronecker map as a `k`-linear equivalence `Hⁱ(Hom(X, Y)) ≃ₗ[k] (Hᵢ(X) ⟶ Y)`, for an
-injective object `Y`. -/
+/-- The Kronecker map as a {lean}`k`-linear equivalence
+$`H^i(\operatorname{Hom}(X, Y)) \simeq_{k} (H_i(X) \longrightarrow Y)`, for an injective object
+{lean}`Y`. -/
 def kroneckerEquiv [Injective Y] (i : α) :
     (X.linearYonedaObj k Y).homology i ≃ₗ[k] (X.homology i ⟶ Y) :=
   LinearEquiv.ofBijective (kronecker k X Y i) (kronecker_bijective i)
 
-/-- The equivalence `TauCeti.ChainComplex.kroneckerEquiv` is the Kronecker map. -/
+/-- The equivalence {name}`TauCeti.ChainComplex.kroneckerEquiv` is the Kronecker map. -/
 @[simp]
 lemma kroneckerEquiv_apply [Injective Y] (i : α) (x : (X.linearYonedaObj k Y).homology i) :
     kroneckerEquiv k X Y i x = kronecker k X Y i x :=
   (rfl)
 
-/-- The cochain `Xᵢ ⟶ Zᵢ ⟶ Hᵢ(X)` built from a retraction of the inclusion of the cycles vanishes
-on boundaries. -/
+/-- The cochain $`X_i \longrightarrow Z_i \longrightarrow H_i(X)` built from a retraction of the
+inclusion of the cycles vanishes on boundaries. -/
 @[reassoc (attr := simp)]
 lemma d_comp_retraction_iCycles_comp_homologyπ (j i : α) [IsSplitMono (X.iCycles i)] :
     X.d j i ≫ retraction (X.iCycles i) ≫ X.homologyπ i = 0 := by
   rw [← X.toCycles_i, Category.assoc, IsSplitMono.id_assoc, toCycles_comp_homologyπ]
 
 variable (k X Y) in
-/-- **The splitting of the universal coefficient sequence**: given a retraction of the inclusion
-of the cycles `Zᵢ ⟶ Xᵢ`, the `k`-linear right inverse of the Kronecker map sending `g : Hᵢ(X) ⟶ Y`
-to the class of the cocycle `Xᵢ ⟶ Zᵢ ⟶ Hᵢ(X) ⟶ Y`. It depends on the chosen retraction. -/
+/-- *The splitting of the universal coefficient sequence*: given a retraction of the inclusion of
+the cycles $`Z_i \longrightarrow X_i`, the {lean}`k`-linear right inverse of the Kronecker map
+sending $`g : H_i(X) \longrightarrow Y` to the class of the cocycle
+$`X_i \longrightarrow Z_i \longrightarrow H_i(X) \longrightarrow Y`. It depends on the chosen
+retraction. -/
 def kroneckerSection (i : α) [IsSplitMono (X.iCycles i)] :
     (X.homology i ⟶ Y) →ₗ[k] (X.linearYonedaObj k Y).homology i :=
   homologyClassOfComp k Y (retraction (X.iCycles i) ≫ X.homologyπ i)
     (d_comp_retraction_iCycles_comp_homologyπ _ i)
 
-/-- `kroneckerSection k X Y i g` is the class of the cocycle `Xᵢ ⟶ Zᵢ ⟶ Hᵢ(X) ⟶ Y` built from the
-chosen retraction of the cycles. -/
+/-- {lean}`kroneckerSection k X Y i g` is the class of the cocycle
+$`X_i \longrightarrow Z_i \longrightarrow H_i(X) \longrightarrow Y` built from the chosen retraction
+of the cycles. -/
 lemma kroneckerSection_apply (i : α) [IsSplitMono (X.iCycles i)] (g : X.homology i ⟶ Y)
     (φ : (X.linearYonedaObj k Y).cycles i)
     (hφ : (X.linearYonedaObj k Y).iCycles i φ = retraction (X.iCycles i) ≫ X.homologyπ i ≫ g) :
     kroneckerSection k X Y i g = (X.linearYonedaObj k Y).homologyπ i φ :=
   homologyClassOfComp_eq _ _ g φ (hφ.trans (Category.assoc ..).symm)
 
-/-- `TauCeti.ChainComplex.kroneckerSection` is a right inverse of the Kronecker map. -/
+/-- {name}`TauCeti.ChainComplex.kroneckerSection` is a right inverse of the Kronecker map. -/
 @[simp]
 lemma kronecker_kroneckerSection (i : α) [IsSplitMono (X.iCycles i)] (g : X.homology i ⟶ Y) :
     kronecker k X Y i (kroneckerSection k X Y i g) = g := by
   rw [← cancel_epi (X.homologyπ i), kroneckerSection, homologyπ_kronecker_homologyClassOfComp,
     Category.assoc, IsSplitMono.id_assoc]
 
-/-- If the inclusion of the cycles `Zᵢ ⟶ Xᵢ` is a split monomorphism, then every morphism
-`Hᵢ(X) ⟶ Y` is the evaluation of a cohomology class of `Hom(X, Y)`. -/
+/-- If the inclusion of the cycles $`Z_i \longrightarrow X_i` is a split monomorphism, then every
+morphism $`H_i(X) \longrightarrow Y` is the evaluation of a cohomology class of
+$`\operatorname{Hom}(X, Y)`. -/
 theorem kronecker_surjective_of_isSplitMono (i : α) [IsSplitMono (X.iCycles i)] :
     Function.Surjective (kronecker k X Y i) :=
   fun g ↦ ⟨kroneckerSection k X Y i g, kronecker_kroneckerSection i g⟩
 
-/-- If the inclusion of the cycles `Zᵢ ⟶ Xᵢ` is an isomorphism, as in degree zero of a chain
-complex indexed by `ℕ`, the Kronecker map is injective: a cocycle vanishing on the cycles is
-zero. -/
+/-- If the inclusion of the cycles $`Z_i \longrightarrow X_i` is an isomorphism, as in degree zero
+of a chain complex indexed by $`\mathbb{N}`, the Kronecker map is injective: a cocycle vanishing on
+the cycles is zero. -/
 theorem kronecker_injective_of_isIso (i : α) [IsIso (X.iCycles i)] :
     Function.Injective (kronecker k X Y i) := by
   rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
@@ -298,9 +314,11 @@ theorem kronecker_injective_of_isIso (i : α) [IsIso (X.iCycles i)] :
   rw [HomologicalComplex.moduleCat_iCycles_injective _ _ ((ha.trans ha0).trans (map_zero _).symm),
     map_zero]
 
-/-- **The Kronecker map in the absence of outgoing differentials**: if the inclusion of the cycles
-`Zᵢ ⟶ Xᵢ` is an isomorphism, as in degree zero of a chain complex indexed by `ℕ`, the Kronecker
-map `Hⁱ(Hom(X, Y)) →ₗ[k] (Hᵢ(X) ⟶ Y)` is bijective, for every object `Y`. -/
+/-- *The Kronecker map in the absence of outgoing differentials*: if the inclusion of the cycles
+$`Z_i \longrightarrow X_i` is an isomorphism, as in degree zero of a chain complex indexed by
+$`\mathbb{N}`, the Kronecker map
+$`H^i(\operatorname{Hom}(X, Y)) \to_{k} (H_i(X) \longrightarrow Y)` is bijective,
+for every object {lean}`Y`. -/
 theorem kronecker_bijective_of_isIso (i : α) [IsIso (X.iCycles i)] :
     Function.Bijective (kronecker k X Y i) :=
   ⟨kronecker_injective_of_isIso i, kronecker_surjective_of_isSplitMono i⟩
@@ -314,9 +332,9 @@ universe u
 variable {k : Type u} [CommRing k] {α : Type*} [AddRightCancelSemigroup α] [One α]
   {X : ChainComplex (ModuleCat.{u} k) α} {Y : ModuleCat.{u} k}
 
-/-- **The Kronecker map on classes, elementwise**: for a complex of `k`-modules, evaluating the
-class of a cocycle `φ` on the class of a cycle `x` is `φ` evaluated on the underlying chain of
-`x`. -/
+/-- *The Kronecker map on classes, elementwise*: for a complex of {lean}`k`-modules, evaluating the
+class of a cocycle {lean}`φ` on the class of a cycle {lean}`x` is {lean}`φ` evaluated on the
+underlying chain of {lean}`x`. -/
 @[simp]
 lemma kronecker_homologyπ_homologyπ (i : α) (φ : (X.linearYonedaObj k Y).cycles i)
     (x : X.cycles i) :

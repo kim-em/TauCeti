@@ -9,38 +9,41 @@ public import TauCeti.Algebra.Homology.ShortComplex.Splice
 public import TauCeti.Algebra.Homology.TotallyAcyclic.Abelian.Ext
 public import TauCeti.CategoryTheory.Exact.ExtOrthogonal
 public import TauCeti.CategoryTheory.Exact.Resolution.Complete.Horseshoe
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extensions of Gorenstein-projective objects
 
-In an abelian category `C`, the Gorenstein-projective objects are closed under extensions: the
+In an abelian category $`C`, the Gorenstein-projective objects are closed under extensions: the
 middle term of a short exact sequence with Gorenstein-projective outer terms is
 Gorenstein-projective.
 
 The proof reuses the horseshoe lemma for complete resolutions in an exact category
-(`TauCeti.ExactStructure.CompleteResolution.horseshoe`). It is applied to the extension-closed
-full subcategory of the objects `X` with `Ext¹(X, Q) = 0` for every projective `Q`
-(`CategoryTheory.ObjectProperty.extLeftOrthogonal`), with the exact structure inherited from
-`C`. There the projective objects of `C` are projective-injective, so a
-totally acyclic complex of projectives is a complete resolution in this exact category; and the
-middle resolution produced by the horseshoe has projective terms, since they split as biproducts
-of the terms of the outer ones. Conversely a splice of short exact sequences with projective
-middle terms and `Ext¹(-, Q)`-orthogonal ends is a totally acyclic complex of projectives
-(`CochainComplex.isTotallyAcyclicProjective_splice`).
+({name}`TauCeti.ExactStructure.CompleteResolution.horseshoe`). It is applied to the extension-closed
+full subcategory of the objects $`X` with $`\operatorname{Ext}^1(X, Q) = 0` for every projective
+$`Q` ({name}`CategoryTheory.ObjectProperty.extLeftOrthogonal`), with the exact structure inherited
+from $`C`. There the projective objects of $`C` are projective-injective, so a totally acyclic
+complex of projectives is a complete resolution in this exact category; and the middle resolution
+produced by the horseshoe has projective terms, since they split as biproducts of the terms of the
+outer ones. Conversely a splice of short exact sequences with projective middle terms and
+$`\operatorname{Ext}^1(-, Q)`-orthogonal ends is a totally acyclic complex of projectives
+({forward}`CochainComplex.isTotallyAcyclicProjective_splice`).
 
 ## Main results
 
-* `CochainComplex.IsTotallyAcyclicProjective.extLeftOrthogonal_cycles`: the cycles of a totally
-  acyclic complex of projectives have no higher extensions by projectives.
-* `CochainComplex.isTotallyAcyclicProjective_splice`: a splice of short exact sequences with
-  projective middle terms and ends without extensions by projectives is totally acyclic.
-* `CategoryTheory.isGorensteinProjective_X₂_of_shortExact`: Gorenstein-projective objects are
-  closed under extensions.
+* {forward}`CochainComplex.IsTotallyAcyclicProjective.extLeftOrthogonal_cycles`: the cycles of a
+  totally acyclic complex of projectives have no higher extensions by projectives.
+* {forward}`CochainComplex.isTotallyAcyclicProjective_splice`: a splice of short exact sequences
+  with projective middle terms and ends without extensions by projectives is totally acyclic.
+* {forward}`CategoryTheory.isGorensteinProjective_X₂_of_shortExact`: Gorenstein-projective objects
+  are closed under extensions.
 
 ## References
 
-* Edgar E. Enochs and Overtoun M. G. Jenda, *Relative Homological Algebra*, de Gruyter
-  Expositions in Mathematics **30** (2000), Theorem 10.2.8.
+* Edgar E. Enochs and Overtoun M. G. Jenda, _Relative Homological Algebra_, de Gruyter
+  Expositions in Mathematics *30* (2000), Theorem 10.2.8.
 -/
 
 public section
@@ -57,8 +60,8 @@ variable [HasExt.{w} C] (S : ℤ → ShortComplex C) (e : ∀ n, (S n).X₃ ≅ 
   (hS : ∀ n, (S n).ShortExact)
 include hS
 
-/-- **Splices of orthogonal short exact sequences are totally acyclic**: splicing short exact
-sequences `Sⁿ` with projective middle terms, whose end terms have no extensions by projective
+/-- *Splices of orthogonal short exact sequences are totally acyclic*: splicing short exact
+sequences $`S^n` with projective middle terms, whose end terms have no extensions by projective
 objects, gives a totally acyclic complex of projectives. -/
 lemma isTotallyAcyclicProjective_splice (hproj : ∀ n, Projective (S n).X₂)
     (hext : ∀ n (Q : C) [Projective Q] (x : Ext.{w} (S n).X₃ Q 1), x = 0) :
@@ -87,7 +90,7 @@ variable {P : CochainComplex C ℤ} (hP : P.IsTotallyAcyclicProjective)
 include hP
 
 omit hS in
-/-- The cycles of a totally acyclic complex of projectives lie in the `Ext`-left-orthogonal of
+/-- The cycles of a totally acyclic complex of projectives lie in the {name}`Ext`-left-orthogonal of
 the projective objects in every positive degree. -/
 theorem extLeftOrthogonal_cycles (k : ℤ) (i : ℕ) :
     (isProjective C).extLeftOrthogonal (i + 1) (P.cycles k) :=
@@ -139,7 +142,7 @@ private lemma isTotallyAcyclicProjective_splice_completeResolution
 
 end Orthogonal
 
-/-- **Gorenstein-projective objects are closed under extensions**: the middle term of a short
+/-- *Gorenstein-projective objects are closed under extensions*: the middle term of a short
 exact sequence whose outer terms are Gorenstein-projective is Gorenstein-projective. -/
 theorem isGorensteinProjective_X₂_of_shortExact {S : ShortComplex C} (hS : S.ShortExact)
     (h₁ : isGorensteinProjective C S.X₁) (h₃ : isGorensteinProjective C S.X₃) :

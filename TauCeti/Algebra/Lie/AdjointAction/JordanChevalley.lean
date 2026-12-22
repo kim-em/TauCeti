@@ -8,36 +8,40 @@ module
 public import Mathlib.Algebra.Lie.AdjointAction.JordanChevalley
 public import Mathlib.Algebra.Central.End
 import TauCeti.Algebra.Lie.AdjointAction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ad-nilpotent endomorphisms
 
 The adjoint action of an associative algebra does not see its centre, so the adjoint action of a
 central element, such as a scalar, plus a nilpotent element is nilpotent
-(`IsNilpotent.ad_of_sub_of_mem_center`, over any commutative ring).
-For the endomorphisms of a finite-dimensional vector space over a perfect field this is the only
-way `ad f` can be nilpotent: the semisimple part `s` of the Jordan–Chevalley decomposition
-`f = n + s` has a semisimple adjoint action, which is also nilpotent since it is `ad f - ad n`.
-Hence `ad s = 0`, so `s` is central, hence a scalar.
+({name}`IsNilpotent.ad_of_sub_of_mem_center`, over any commutative ring). For the endomorphisms of a
+finite-dimensional vector space over a perfect field this is the only way $`\operatorname{ad}(f)`
+can be nilpotent: the semisimple part $`s` of the Jordan–Chevalley decomposition $`f = n + s` has a
+semisimple adjoint action, which is also nilpotent since it is
+$`\operatorname{ad}(f) - \operatorname{ad}(n)`. Hence $`\operatorname{ad}(s) = 0`, so $`s` is
+central, hence a scalar.
 
 This is the general linear instance of the fact that, in a reductive Lie algebra, ad-nilpotence
 alone allows an arbitrary central component. The trace-zero version, where the central component
 is forced to vanish when the matrix size is nonzero in the field, is in
-`TauCeti.Algebra.Lie.GeneralLinear.AdNilpotent`.
+{module -checked}`TauCeti.Algebra.Lie.GeneralLinear.AdNilpotent`.
 
-The perfectness hypothesis cannot be dropped: if `K` has characteristic `p` and `a ∈ K` is not a
-`p`-th power, the companion matrix `f` of `X ^ p - a` satisfies `ad f ^ p = ad (f ^ p) = 0`, but
-`(f - c) ^ p = (a - c ^ p) • 1 ≠ 0` for every `c : K`.
+The perfectness hypothesis cannot be dropped: if $`K` has characteristic $`p` and $`a \in K` is not
+a $`p`-th power, the companion matrix $`f` of $`X^p - a` satisfies $`ad f^p = ad (f^p) = 0`, but
+$`(f - c)^p = (a - c^p) \cdot 1 \ne 0` for every $`c : K`.
 
 ## Main statements
 
-* `TauCeti.LieAlgebra.isNilpotent_ad_iff_exists_isNilpotent_sub_algebraMap`: over a perfect field,
-  an endomorphism of a finite-dimensional space is ad-nilpotent exactly when it is a scalar plus a
-  nilpotent endomorphism.
+* {forward}`TauCeti.LieAlgebra.isNilpotent_ad_iff_exists_isNilpotent_sub_algebraMap`: over a perfect
+  field, an endomorphism of a finite-dimensional space is ad-nilpotent exactly when it is a scalar
+  plus a nilpotent endomorphism.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §4.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §4.2.
 -/
 
 public section
@@ -50,9 +54,9 @@ variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
 
 open Module
 
-/-- **Ad-nilpotent endomorphisms.** Over a perfect field, the adjoint action of an endomorphism `f`
-of a finite-dimensional vector space is nilpotent exactly when `f` is a scalar plus a nilpotent
-endomorphism. -/
+/-- *Ad-nilpotent endomorphisms.* Over a perfect field, the adjoint action of an endomorphism
+{lean}`f` of a finite-dimensional vector space is nilpotent exactly when {lean}`f` is a scalar plus
+a nilpotent endomorphism. -/
 theorem isNilpotent_ad_iff_exists_isNilpotent_sub_algebraMap [PerfectField K]
     [FiniteDimensional K V] {f : End K V} :
     IsNilpotent (LieAlgebra.ad K (End K V) f) ↔

@@ -13,46 +13,60 @@ public import TauCeti.Algebra.Homology.Embedding.TruncLE
 public import TauCeti.Algebra.Homology.Monoidal.Summand
 public import TauCeti.Algebra.Homology.Monoidal.Tensor.Differential
 import TauCeti.Algebra.Homology.ComplexShape.Signs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The good truncation is lax monoidal
 
-The good truncation `τ_{≥ 0}` sends a cochain complex `K` of `R`-modules indexed by `ℤ` to the
-chain complex indexed by `ℕ` with `K^{-n}` in degree `n > 0` and the cycles `Z⁰ K` in degree `0`;
-in Mathlib it is the canonical truncation `K.truncLE' ComplexShape.embeddingDownNat`, the functor
-`ComplexShape.embeddingDownNat.truncLE'Functor (ModuleCat R)`.  This file makes that functor lax
-monoidal for the tensor products of complexes of `HomologicalComplex.monoidalCategory` on both
+The good truncation $`\tau_{\ge 0}` sends a cochain complex $`K` of $`R`-modules indexed by
+$`\mathbb{Z}` to the chain complex indexed by $`\mathbb{N}` with $`K^{-n}` in degree $`n > 0` and
+the cycles $`Z^0 K` in degree $`0`; in Mathlib it is the canonical truncation
+{name}`HomologicalComplex.truncLE'` of $`K` along {name}`ComplexShape.embeddingDownNat`, the functor
+{name (full := ComplexShape.Embedding.truncLE'Functor)}`truncLE'Functor` of
+{name}`ComplexShape.embeddingDownNat` on {name}`ModuleCat` $`R`. This file makes that functor lax
+monoidal for the tensor products of complexes of {name}`HomologicalComplex.monoidalCategory` on both
 sides.
 
-The tensorator `τ_{≥ 0} K ⊗ τ_{≥ 0} L ⟶ τ_{≥ 0} (K ⊗ L)` is the inclusion of the summands
-`(τ_{≥ 0} K)_p ⊗ (τ_{≥ 0} L)_q ⟶ K^{-p} ⊗ L^{-q}` into `(K ⊗ L)^{-(p + q)}`.  It is a chain map
-because the cycles in degree `0` are killed by the differential, and its degree-`0` component
-lands in the cycles of `K ⊗ L` by the Leibniz rule; the Koszul signs `(-1)^p` of the two tensor
-products agree since `(-1)^{-p} = (-1)^p`.  The unit is the identity of `R` in degree `0`.
+The tensorator $`\tau_{\ge 0} K \otimes \tau_{\ge 0} L \longrightarrow \tau_{\ge 0} (K \otimes L)`
+is the inclusion of the summands
+$`(\tau_{\ge 0} K)_p \otimes (\tau_{\ge 0} L)_q \longrightarrow K^{-p} \otimes L^{-q}` into
+$`(K \otimes L)^{-(p + q)}`. It is a chain map because the cycles in degree $`0` are killed by the
+differential, and its degree-$`0` component lands in the cycles of $`K \otimes L` by the Leibniz
+rule; the Koszul signs $`(-1)^p` of the two tensor products agree since $`(-1)^{-p} = (-1)^p`. The
+unit is the identity of $`R` in degree $`0`.
 
 Composed with the lax monoidal Dold–Kan functor and the forgetful functor to simplicial sets, this
 turns a differential graded category into a simplicially enriched category whose mapping simplicial
-sets are `DK(τ_{≥ 0} Hom(x, y))` (Lurie, *Higher Algebra*, Construction 1.3.1.13).
+sets are $`\operatorname{DK}(\tau_{\ge 0} \operatorname{Hom}(x, y))` (Lurie, _Higher Algebra_,
+Construction 1.3.1.13).
 
 ## Main definitions and results
 
-* `CochainComplex.tensorTruncLE'ToRestriction`: the chain map
-  `τ_{≥ 0} K ⊗ τ_{≥ 0} L ⟶ (K ⊗ L).restriction embeddingDownNat` on summands.
-* `CochainComplex.truncLE'TensorHom`: the tensorator `τ_{≥ 0} K ⊗ τ_{≥ 0} L ⟶ τ_{≥ 0} (K ⊗ L)`.
-* `CochainComplex.truncLE'Unit`: the unit `𝟙_ ⟶ τ_{≥ 0} 𝟙_`.
-* The instance `(ComplexShape.embeddingDownNat.truncLE'Functor (ModuleCat R)).LaxMonoidal`.
+* {forward}`CochainComplex.tensorTruncLE'ToRestriction`: the chain map
+  $`\tau_{\ge 0} K \otimes \tau_{\ge 0} L \longrightarrow` the
+  {name}`HomologicalComplex.restriction` of $`K \otimes L` along
+  {name}`ComplexShape.embeddingDownNat` on summands.
+* {forward}`CochainComplex.truncLE'TensorHom`: the tensorator
+  $`\tau_{\ge 0} K \otimes \tau_{\ge 0} L \longrightarrow \tau_{\ge 0} (K \otimes L)`.
+* {forward}`CochainComplex.truncLE'Unit`: the unit
+  $`\mathbb{1} \longrightarrow \tau_{\ge 0} \mathbb{1}`.
+* The instance {name}`CategoryTheory.Functor.LaxMonoidal` for
+  {name (full := ComplexShape.Embedding.truncLE'Functor)}`truncLE'Functor` of
+  {name}`ComplexShape.embeddingDownNat` on {name}`ModuleCat` $`R`.
 
 ## Implementation notes
 
-The coefficients are `R`-modules. The lax monoidal truncation uses the monoidal structure
-`HomologicalComplex.monoidalCategory` on all cochain complexes indexed by `ℤ`, which needs countable
-coproducts commuting with the tensor product, and `ModuleCat R` provides these. `R`-modules are
-also the coefficients of a differential graded category.
+The coefficients are $`R`-modules. The lax monoidal truncation uses the monoidal structure
+{name}`HomologicalComplex.monoidalCategory` on all cochain complexes indexed by $`\mathbb{Z}`, which
+needs countable coproducts commuting with the tensor product, and {name}`ModuleCat` $`R` provides
+these. $`R`-modules are also the coefficients of a differential graded category.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Construction 1.3.1.13.
-* C. Weibel, *An introduction to homological algebra*, §1.2.7, for the good truncation.
+* J. Lurie, _Higher Algebra_, Construction 1.3.1.13.
+* C. Weibel, _An introduction to homological algebra_, §1.2.7, for the good truncation.
 -/
 
 public section
@@ -65,9 +79,10 @@ namespace CochainComplex
 
 variable {R : Type v} [CommRing R] (K L : CochainComplex (ModuleCat.{v} R) ℤ)
 
-/-- The degree-`n` component of `CochainComplex.tensorTruncLE'ToRestriction`: on the summand
-`(τ_{≥ 0} K)_p ⊗ (τ_{≥ 0} L)_q` it is the tensor product of the inclusions into `K^{-p}` and
-`L^{-q}`, followed by the inclusion of `K^{-p} ⊗ L^{-q}` into `(K ⊗ L)^{-n}`. -/
+/-- The degree-{lean}`n` component of {forward}`CochainComplex.tensorTruncLE'ToRestriction`: on the
+summand $`(\tau_{\ge 0} K)_p \otimes (\tau_{\ge 0} L)_q` it is the tensor product of the inclusions
+into $`K^{-p}` and $`L^{-q}`, followed by the inclusion of $`K^{-p} \otimes L^{-q}` into
+$`(K \otimes L)^{-n}`. -/
 noncomputable def tensorTruncLE'ToRestrictionX (n : ℕ) :
     (K.truncLE' embeddingDownNat ⊗ L.truncLE' embeddingDownNat).X n ⟶
       ((K ⊗ L).restriction embeddingDownNat).X n :=
@@ -76,7 +91,7 @@ noncomputable def tensorTruncLE'ToRestrictionX (n : ℕ) :
       ((K ⊗ L).restrictionXIso embeddingDownNat (embeddingDownNat_f n)).inv)
 
 variable {K L} in
-/-- `CochainComplex.tensorTruncLE'ToRestrictionX` on the summand of bidegree `(p, q)`. -/
+/-- {name}`CochainComplex.tensorTruncLE'ToRestrictionX` on the summand of bidegree $`(p, q)`. -/
 @[reassoc (attr := simp)]
 lemma ι_tensorTruncLE'ToRestrictionX (p q n : ℕ) (h : p + q = n) :
     ιTensorObj (K.truncLE' embeddingDownNat) (L.truncLE' embeddingDownNat) p q n h ≫
@@ -135,9 +150,11 @@ private lemma tensorTruncLE'ToRestrictionX_comm (j : ℕ) :
       MonoidalPreadditive.zero_tensor, MonoidalPreadditive.tensor_zero, zero_comp, smul_zero,
       zero_add, add_zero]
 
-/-- The chain map `τ_{≥ 0} K ⊗ τ_{≥ 0} L ⟶ (K ⊗ L).restriction embeddingDownNat` given on the
-summand `(τ_{≥ 0} K)_p ⊗ (τ_{≥ 0} L)_q` by the inclusion into `K^{-p} ⊗ L^{-q}`; it factors through
-the good truncation `τ_{≥ 0} (K ⊗ L)` as `CochainComplex.truncLE'TensorHom`. -/
+/-- The chain map $`\tau_{\ge 0} K \otimes \tau_{\ge 0} L \longrightarrow` the
+{name}`HomologicalComplex.restriction` of $`K \otimes L` along {name}`ComplexShape.embeddingDownNat`
+given on the summand $`(\tau_{\ge 0} K)_p \otimes (\tau_{\ge 0} L)_q` by the inclusion into
+$`K^{-p} \otimes L^{-q}`; it factors through the good truncation $`\tau_{\ge 0} (K \otimes L)` as
+{forward}`CochainComplex.truncLE'TensorHom`. -/
 noncomputable def tensorTruncLE'ToRestriction :
     K.truncLE' embeddingDownNat ⊗ L.truncLE' embeddingDownNat ⟶
       (K ⊗ L).restriction embeddingDownNat where
@@ -146,14 +163,14 @@ noncomputable def tensorTruncLE'ToRestriction :
     obtain rfl : i = j + 1 := by simpa using hij.symm
     exact tensorTruncLE'ToRestrictionX_comm K L j
 
-/-- The components of `CochainComplex.tensorTruncLE'ToRestriction`. -/
+/-- The components of {name}`CochainComplex.tensorTruncLE'ToRestriction`. -/
 @[simp]
 lemma tensorTruncLE'ToRestriction_f (n : ℕ) :
     (tensorTruncLE'ToRestriction K L).f n = tensorTruncLE'ToRestrictionX K L n :=
   (rfl)
 
-/-- The degree-`0` component of `CochainComplex.tensorTruncLE'ToRestriction` lands in the cycles
-of `K ⊗ L`: it is killed by the differential, by the Leibniz rule. -/
+/-- The degree-$`0` component of {name}`CochainComplex.tensorTruncLE'ToRestriction` lands in the
+cycles of $`K \otimes L`: it is killed by the differential, by the Leibniz rule. -/
 lemma tensorTruncLE'ToRestriction_f_zero_comp_d (i' : ℤ) (hi' : embeddingDownNat.f 0 = i')
     (j' : ℤ) :
     (tensorTruncLE'ToRestriction K L).f 0 ≫
@@ -173,8 +190,10 @@ lemma tensorTruncLE'ToRestriction_f_zero_comp_d (i' : ℤ) (hi' : embeddingDownN
       MonoidalPreadditive.tensor_zero, zero_comp, smul_zero, add_zero]
   · rw [(K ⊗ L).shape _ _ (by simpa using hj), comp_zero, comp_zero]
 
-/-- The tensorator of the good truncation, `τ_{≥ 0} K ⊗ τ_{≥ 0} L ⟶ τ_{≥ 0} (K ⊗ L)`: the
-factorization of `CochainComplex.tensorTruncLE'ToRestriction` through `τ_{≥ 0} (K ⊗ L)`. -/
+/-- The tensorator of the good truncation,
+$`\tau_{\ge 0} K \otimes \tau_{\ge 0} L \longrightarrow \tau_{\ge 0} (K \otimes L)`: the
+factorization of {name}`CochainComplex.tensorTruncLE'ToRestriction` through
+$`\tau_{\ge 0} (K \otimes L)`. -/
 noncomputable def truncLE'TensorHom :
     K.truncLE' embeddingDownNat ⊗ L.truncLE' embeddingDownNat ⟶
       (K ⊗ L).truncLE' embeddingDownNat :=
@@ -182,8 +201,9 @@ noncomputable def truncLE'TensorHom :
     obtain rfl := (boundaryLE_embeddingDownNat_iff i).1 hi
     exact tensorTruncLE'ToRestriction_f_zero_comp_d K L i' hi' j')
 
-/-- The tensorator of the good truncation, followed by the inclusion of `τ_{≥ 0} (K ⊗ L)` into the
-restriction of `K ⊗ L`, is `CochainComplex.tensorTruncLE'ToRestriction`. -/
+/-- The tensorator of the good truncation, followed by the inclusion of
+$`\tau_{\ge 0} (K \otimes L)` into the restriction of $`K \otimes L`, is
+{name}`CochainComplex.tensorTruncLE'ToRestriction`. -/
 @[reassoc (attr := simp)]
 lemma truncLE'TensorHom_truncLE'ToRestriction :
     truncLE'TensorHom K L ≫ (K ⊗ L).truncLE'ToRestriction embeddingDownNat =
@@ -191,8 +211,8 @@ lemma truncLE'TensorHom_truncLE'ToRestriction :
   liftTruncLE'_truncLE'ToRestriction _ _
 
 variable {K L} in
-/-- On the summand `(τ_{≥ 0} K)_p ⊗ (τ_{≥ 0} L)_q`, the tensorator of the good truncation is the
-tensor product of the inclusions into `K^{-p}` and `L^{-q}`. -/
+/-- On the summand $`(\tau_{\ge 0} K)_p \otimes (\tau_{\ge 0} L)_q`, the tensorator of the good
+truncation is the tensor product of the inclusions into $`K^{-p}` and $`L^{-q}`. -/
 @[reassoc (attr := simp)]
 lemma ι_truncLE'TensorHom_f_truncLE'ToX (p q n : ℕ) (h : p + q = n) :
     ιTensorObj (K.truncLE' embeddingDownNat) (L.truncLE' embeddingDownNat) p q n h ≫
@@ -203,8 +223,8 @@ lemma ι_truncLE'TensorHom_f_truncLE'ToX (p q n : ℕ) (h : p + q = n) :
   simp [truncLE'ToX_def, reassoc_of% this]
 
 variable (R) in
-/-- The unit of the good truncation, `𝟙_ ⟶ τ_{≥ 0} 𝟙_`: the identity of `R`, viewed as a cycle in
-degree `0` of the unit complex. -/
+/-- The unit of the good truncation, $`\mathbb{1} \longrightarrow \tau_{\ge 0} \mathbb{1}`: the
+identity of {lean}`R`, viewed as a cycle in degree $`0` of the unit complex. -/
 noncomputable def truncLE'Unit :
     𝟙_ (ChainComplex (ModuleCat.{v} R) ℕ) ⟶
       (𝟙_ (CochainComplex (ModuleCat.{v} R) ℤ)).truncLE' embeddingDownNat :=
@@ -218,8 +238,8 @@ noncomputable def truncLE'Unit :
       rw [hd, comp_zero, comp_zero])
 
 variable (R) in
-/-- In degree `0`, the unit of the good truncation is the identity of `R`, up to the canonical
-isomorphisms with the degree-`0` terms of the two unit complexes. -/
+/-- In degree $`0`, the unit of the good truncation is the identity of {lean}`R`, up to the
+canonical isomorphisms with the degree-$`0` terms of the two unit complexes. -/
 @[reassoc (attr := simp)]
 lemma truncLE'Unit_f_truncLE'ToX :
     (truncLE'Unit R).f 0 ≫ (𝟙_ (CochainComplex (ModuleCat.{v} R) ℤ)).truncLE'ToX 0 =
@@ -307,9 +327,9 @@ private lemma rightUnitor_inv_truncLE'Unit_truncLE'TensorHom :
     rightUnitor_inv_comp_tensorHom_assoc, whiskerLeft_singleObjXIsoOfEq_inv_ι]
 
 variable (R) in
-/-- The good truncation `τ_{≥ 0}` from cochain complexes of `R`-modules indexed by `ℤ` to chain
-complexes indexed by `ℕ` is lax monoidal, with unit `CochainComplex.truncLE'Unit` and tensorator
-`CochainComplex.truncLE'TensorHom`. -/
+/-- The good truncation $`\tau_{\ge 0}` from cochain complexes of {lean}`R`-modules indexed by
+$`\mathbb{Z}` to chain complexes indexed by $`\mathbb{N}` is lax monoidal, with unit
+{name}`CochainComplex.truncLE'Unit` and tensorator {name}`CochainComplex.truncLE'TensorHom`. -/
 noncomputable instance truncLE'FunctorLaxMonoidal :
     (embeddingDownNat.truncLE'Functor (ModuleCat.{v} R)).LaxMonoidal where
   ε := truncLE'Unit R
@@ -341,13 +361,14 @@ noncomputable instance truncLE'FunctorLaxMonoidal :
     exact (((Iso.inv_comp_eq _).1 h).trans (Category.comp_id _)).symm
 
 variable (R) in
-/-- The unit of the lax monoidal good truncation is `CochainComplex.truncLE'Unit`. -/
+/-- The unit of the lax monoidal good truncation is {name}`CochainComplex.truncLE'Unit`. -/
 @[simp]
 lemma truncLE'Functor_ε :
     Functor.LaxMonoidal.ε (embeddingDownNat.truncLE'Functor (ModuleCat.{v} R)) = truncLE'Unit R :=
   (rfl)
 
-/-- The tensorator of the lax monoidal good truncation is `CochainComplex.truncLE'TensorHom`. -/
+/-- The tensorator of the lax monoidal good truncation is {name}`CochainComplex.truncLE'TensorHom`.
+-/
 @[simp]
 lemma truncLE'Functor_μ :
     Functor.LaxMonoidal.μ (embeddingDownNat.truncLE'Functor (ModuleCat.{v} R)) K L =

@@ -8,42 +8,52 @@ module
 public import Mathlib.Algebra.Homology.Opposite
 public import Mathlib.Algebra.Homology.ShortComplex.PreservesHomology
 public import Mathlib.CategoryTheory.Abelian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homology of opposite and unopposite complexes
 
-For a homological complex `K` in an opposite category `Vᵒᵖ`, Mathlib identifies the homology of
-the complex `K.unop` in `V` with the unopposite of the homology of `K`
-(`HomologicalComplex.homologyUnop`), and proves that the analogous identification
-`HomologicalComplex.homologyOp` is natural (`HomologicalComplex.homologyOp_hom_naturality`).
-This file records the naturality of `homologyUnop` itself.
+For a homological complex $`K` in an opposite category $`V^{\mathrm{op}}`, Mathlib identifies the
+homology of the complex $`K^{\mathrm{unop}}` in $`V` with the unopposite of the homology of $`K`
+({name}`HomologicalComplex.homologyUnop`), and proves that the analogous identification
+{name}`HomologicalComplex.homologyOp` is natural
+({name}`HomologicalComplex.homologyOp_hom_naturality`). This file records the naturality of
+{name (full := HomologicalComplex.homologyUnop)}`homologyUnop` itself.
 
-It is what lets a morphism of chain complexes of projectives, read through the contravariant
-functor `Hom(-, Y)`, be compared with the induced map on the cohomology of the `Hom`-complexes:
-Mathlib's computation of `Ext` from a projective resolution passes through `homologyUnop`.
+It is what lets a morphism of chain complexes of projectives, read through the contravariant functor
+$`\operatorname{Hom}(-, Y)`, be compared with the induced map on the cohomology of the
+$`\operatorname{Hom}`-complexes: Mathlib's computation of $`\operatorname{Ext}` from a projective
+resolution passes through {name (full := HomologicalComplex.homologyUnop)}`homologyUnop`.
 
 The file also compares homology across an exact contravariant functor. Given functors
-`M : A ⥤ B`, `L : Aᵒᵖ ⥤ D` and an exact functor `H : Bᵒᵖ ⥤ D` with `e : M.op ⋙ H ≅ L`,
-applying `H` to the homology of the complex `M(K)` computes the homology of the complex `L(K.op)`,
-naturally in the complex `K` and in compatible natural transformations of `M` and `L`. For
-instance, with `H = Hom(-, E)` for an injective `E`, this identifies the dual of the homology of a
-complex with the cohomology of its dual complex.
+$`M \colon A \to B`, $`L \colon A^{\mathrm{op}} \to D` and an exact functor
+$`H \colon B^{\mathrm{op}} \to D` with $`e \colon H \circ M^{\mathrm{op}} \cong L`, applying $`H` to
+the homology of the complex $`M(K)` computes the homology of the complex $`L(K^{\mathrm{op}})`,
+naturally in the complex $`K` and in compatible natural transformations of $`M` and $`L`. For
+instance, with $`H = \operatorname{Hom}(-, E)` for an injective $`E`, this identifies the dual of
+the homology of a complex with the cohomology of its dual complex.
 
 ## Main results
 
-* `TauCeti.HomologicalComplex.homologyUnop_inv_naturality`: the inverse of `homologyUnop` is
-  natural in the complex.
-* `HomologicalComplex.cyclesOpIso_inv_op_iCycles`: the identification of the cycles of
-  `K.op` with the opposite of the opcycles of `K` turns the inclusion of the cycles into the
-  opposite of the projection onto the opcycles.
-* `HomologicalComplex.opMapHomologicalComplexIso`: for `e : M.op ⋙ H ≅ L`, the complexes
-  obtained by applying `H` to the opposite of `M(K)` and `L` to `K.op` are isomorphic.
-* `HomologicalComplex.opHomologyCompIso`: for an exact `H`, applying `H` to the homology of
-  `M(K)` computes the homology of `L(K.op)`.
-* `HomologicalComplex.opHomologyCompIso_naturality`, with the special cases
-  `opHomologyCompIso_naturality_complex` and `opHomologyCompIso_naturality_functor`:
-  `opHomologyCompIso` is natural in compatible chain maps, in particular in the complex and in
-  compatible natural transformations of the functors.
+* {forward}`TauCeti.HomologicalComplex.homologyUnop_inv_naturality`: the inverse of
+  {name (full := HomologicalComplex.homologyUnop)}`homologyUnop` is natural in the complex.
+* {forward}`HomologicalComplex.cyclesOpIso_inv_op_iCycles`: the identification of the cycles of
+  $`K^{\mathrm{op}}` with the opposite of the opcycles of $`K` turns the inclusion of the cycles
+  into the opposite of the projection onto the opcycles.
+* {forward}`HomologicalComplex.opMapHomologicalComplexIso`: for
+  $`e \colon H \circ M^{\mathrm{op}} \cong L`, the complexes obtained by applying $`H` to the
+  opposite of $`M(K)` and $`L` to $`K^{\mathrm{op}}` are isomorphic.
+* {forward}`HomologicalComplex.opHomologyCompIso`: for an exact $`H`, applying $`H` to the homology
+  of $`M(K)` computes the homology of $`L(K^{\mathrm{op}})`.
+* {forward}`HomologicalComplex.opHomologyCompIso_naturality`, with the special cases
+  {forward (full := HomologicalComplex.opHomologyCompIso_naturality_complex)}`opHomologyCompIso_naturality_complex`
+  and
+  {forward (full := HomologicalComplex.opHomologyCompIso_naturality_functor)}`opHomologyCompIso_naturality_functor`:
+  {forward (full := HomologicalComplex.opHomologyCompIso)}`opHomologyCompIso` is natural in
+  compatible chain maps, in particular in the complex and in compatible natural transformations of
+  the functors.
 -/
 
 public section
@@ -54,9 +64,9 @@ namespace TauCeti.HomologicalComplex
 
 variable {V : Type*} [Category* V] [Limits.HasZeroMorphisms V] {ι : Type*} {c : ComplexShape ι}
 
-/-- **`homologyUnop` is natural.** For a morphism `φ : K ⟶ L` of complexes in `Vᵒᵖ`, the square
-comparing the unopposite of `homologyMap φ` with the homology map of the unopposite morphism
-`L.unop ⟶ K.unop` commutes. -/
+/-- *{name}`homologyUnop` is natural.* For a morphism $`\varphi : K \longrightarrow L` of complexes
+in $`V^{\mathrm{op}}`, the square comparing the unopposite of {lean}`homologyMap φ` with the
+homology map of the unopposite morphism {lean}`L.unop ⟶ K.unop` commutes. -/
 @[reassoc]
 theorem homologyUnop_inv_naturality {K L : HomologicalComplex Vᵒᵖ c} (φ : K ⟶ L) (i : ι)
     [K.HasHomology i] [L.HasHomology i] :
@@ -73,9 +83,9 @@ namespace HomologicalComplex
 
 variable {V : Type*} [Category* V] [Limits.HasZeroMorphisms V] {ι : Type*} {c : ComplexShape ι}
 
-/-- The inverse of the identification of the cycles of `K.op` with the opposite of the opcycles of
-`K`, followed by the inclusion of the cycles of `K.op`, is the opposite of the projection onto the
-opcycles. -/
+/-- The inverse of the identification of the cycles of {lean}`K.op` with the opposite of the
+opcycles of {lean}`K`, followed by the inclusion of the cycles of {lean}`K.op`, is the opposite of
+the projection onto the opcycles. -/
 @[reassoc (attr := simp)]
 theorem cyclesOpIso_inv_op_iCycles (K : HomologicalComplex V c) (i : ι) [K.HasHomology i] :
     (K.cyclesOpIso i).inv ≫ K.op.iCycles i = (K.pOpcycles i).op :=
@@ -86,8 +96,8 @@ section OpHomologyComp
 
 open CategoryTheory.Category CategoryTheory.Limits Opposite
 
-/-- Given `e : M.op ⋙ H ≅ L`, applying `H` to the opposite of `M(K)` agrees degreewise with
-applying `L` to `K.op`. -/
+/-- Given {lean}`e : M.op ⋙ H ≅ L`, applying {lean}`H` to the opposite of $`M(K)` agrees degreewise
+with applying {lean}`L` to {lean}`K.op`. -/
 noncomputable def opMapHomologicalComplexIso {A B D : Type*}
     [Category* A] [Category* B] [Category* D]
     [HasZeroMorphisms A] [HasZeroMorphisms B] [HasZeroMorphisms D]
@@ -100,7 +110,7 @@ noncomputable def opMapHomologicalComplexIso {A B D : Type*}
     simpa only [Functor.mapHomologicalComplex_obj_d, HomologicalComplex.op_d, Functor.comp_map,
       Functor.op_map, Quiver.Hom.unop_op, Iso.app_hom] using (e.hom.naturality (K.d j i).op).symm
 
-/-- The components of `opMapHomologicalComplexIso e K` are the components of `e`. -/
+/-- The components of {lean}`opMapHomologicalComplexIso e K` are the components of {lean}`e`. -/
 @[simp]
 theorem opMapHomologicalComplexIso_hom_f {A B D : Type*}
     [Category* A] [Category* B] [Category* D]
@@ -111,8 +121,8 @@ theorem opMapHomologicalComplexIso_hom_f {A B D : Type*}
     (opMapHomologicalComplexIso e K).hom.f i = e.hom.app (op (K.X i)) := by
   simp only [opMapHomologicalComplexIso, Hom.isoOfComponents_hom_f, Iso.app_hom]
 
-/-- The components of the inverse of `opMapHomologicalComplexIso e K` are the components of the
-inverse of `e`. -/
+/-- The components of the inverse of {lean}`opMapHomologicalComplexIso e K` are the components of
+the inverse of {lean}`e`. -/
 @[simp]
 theorem opMapHomologicalComplexIso_inv_f {A B D : Type*}
     [Category* A] [Category* B] [Category* D]
@@ -123,8 +133,8 @@ theorem opMapHomologicalComplexIso_inv_f {A B D : Type*}
     (opMapHomologicalComplexIso e K).inv.f i = e.inv.app (op (K.X i)) := by
   simp only [opMapHomologicalComplexIso, Hom.isoOfComponents_inv_f, Iso.app_inv]
 
-/-- For an exact contravariant functor `H : Bᵒᵖ ⥤ D` and `e : M.op ⋙ H ≅ L`, applying `H` to the
-homology of `M(K)` computes the homology of `L(K.op)`. -/
+/-- For an exact contravariant functor {lean}`H : Bᵒᵖ ⥤ D` and {lean}`e : M.op ⋙ H ≅ L`, applying
+{lean}`H` to the homology of $`M(K)` computes the homology of $`L(K^{\mathrm{op}})`. -/
 noncomputable def opHomologyCompIso {A B D : Type*} [Category* A] [Category* B] [Category* D]
     [HasZeroMorphisms A] [Abelian B] [Abelian D] {M : A ⥤ B} {H : Bᵒᵖ ⥤ D} {L : Aᵒᵖ ⥤ D}
     [M.PreservesZeroMorphisms] [H.Additive] [H.PreservesHomology] [L.PreservesZeroMorphisms]
@@ -136,8 +146,8 @@ noncomputable def opHomologyCompIso {A B D : Type*} [Category* A] [Category* B] 
     ((KM.op.sc n).mapHomologyIso H).symm ≪≫
     homologyMapIso (opMapHomologicalComplexIso e K) n
 
-/-- General naturality of `opHomologyCompIso`: any compatible pair of chain maps between the
-`M`-mapped and `L`-mapped complexes commutes with `opHomologyCompIso`. -/
+/-- General naturality of {name}`opHomologyCompIso`: any compatible pair of chain maps between the
+$`M`-mapped and $`L`-mapped complexes commutes with {name}`opHomologyCompIso`. -/
 theorem opHomologyCompIso_naturality {A B D : Type*} [Category* A] [Category* B] [Category* D]
     [HasZeroMorphisms A] [Abelian B] [Abelian D]
     {M₁ M₂ : A ⥤ B} {H : Bᵒᵖ ⥤ D} {L₁ L₂ : Aᵒᵖ ⥤ D}
@@ -172,7 +182,7 @@ theorem opHomologyCompIso_naturality {A B D : Type*} [Category* A] [Category* B]
   rw [← assoc, ← H.map_comp, h0, H.map_comp, assoc, reassoc_of% h1,
     homologyMapIso_hom, homologyMapIso_hom, h2, assoc, assoc]
 
-/-- Naturality of `opHomologyCompIso` in a morphism of complexes. -/
+/-- Naturality of {name}`opHomologyCompIso` in a morphism of complexes. -/
 theorem opHomologyCompIso_naturality_complex {A B D : Type*} [Category* A] [Category* B]
     [Category* D] [HasZeroMorphisms A] [Abelian B] [Abelian D]
     {M : A ⥤ B} {H : Bᵒᵖ ⥤ D} {L : Aᵒᵖ ⥤ D}
@@ -190,7 +200,7 @@ theorem opHomologyCompIso_naturality_complex {A B D : Type*} [Category* A] [Cate
         Functor.mapHomologicalComplex_map_f, opFunctor_map_f, Functor.comp_map, Functor.op_map,
         Quiver.Hom.unop_op] using e.hom.naturality (φ.f i).op) n
 
-/-- Naturality of `opHomologyCompIso` in compatible natural transformations of functors. -/
+/-- Naturality of {name}`opHomologyCompIso` in compatible natural transformations of functors. -/
 theorem opHomologyCompIso_naturality_functor {A B D : Type*} [Category* A] [Category* B]
     [Category* D] [HasZeroMorphisms A] [Abelian B] [Abelian D]
     {M₁ M₂ : A ⥤ B} {H : Bᵒᵖ ⥤ D} {L₁ L₂ : Aᵒᵖ ⥤ D}

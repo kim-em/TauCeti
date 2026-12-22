@@ -10,64 +10,71 @@ public import Mathlib.Algebra.Homology.Linear
 public import Mathlib.Algebra.Ring.NegOnePow
 public import TauCeti.Algebra.Homology.LinearHomComplex.ChainDual
 public import TauCeti.Algebra.Module.Involution.FormDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dual complex with coefficients in a module with involution
 
-Let `J` be a module with involution on `M` over a ring `R`, and write `D P = Hom_R(P, M)` for the
-coefficient dual of a left module (`TauCeti.ModuleWithInvolution.FormDual`), a left module through
-the second action. The **dual complex** `DC` of a chain complex `C` of left `R`-modules indexed by
-`ℤ` has `(DC)_p = D(C_(-p))`, and differential `d f = (-1)^(p + 1) f ∘ d_C` on a functional `f` of
-degree `p`. Up to the sign convention for its differential, this is Ranicki's dual complex
-`C^(-*)` with coefficients in `M`: the source of the map `DC → C` underlying an `n`-dimensional
-symmetric structure.
+Let $`J` be a module with involution on $`M` over a ring $`R`, and write
+$`D P = \operatorname{Hom}_R(P, M)` for the coefficient dual of a left module
+({name}`TauCeti.ModuleWithInvolution.FormDual`), a left module through the second action. The *dual
+complex* $`DC` of a chain complex $`C` of left $`R`-modules indexed by $`\mathbb{Z}` has
+$`(DC)_p = D(C_{-p})`, and differential $`d f = (-1)^{p + 1} f \circ d_C` on a functional $`f` of
+degree $`p`. Up to the sign convention for its differential, this is Ranicki's dual complex
+$`C^{-\cdot}` with coefficients in $`M`: the source of the map $`DC \to C` underlying an
+$`n`-dimensional symmetric structure.
 
-The sign convention is that of the ordinary dual `ChainComplex.linearDual` over a commutative
-ring, which is the case of the coefficient `R` with the identity involution
-(`TauCeti.ModuleWithInvolution.formDualComplexTrivialIso`).
+The sign convention is that of the ordinary dual {name}`ChainComplex.linearDual` over a commutative
+ring, which is the case of the coefficient $`R` with the identity involution
+({forward}`TauCeti.ModuleWithInvolution.formDualComplexTrivialIso`).
 
-**The bidual map.** The signed evaluation `x ↦ (-1)^|x| (f ↦ J (f x))` is a morphism of complexes
-`C ⟶ DDC` (`TauCeti.ModuleWithInvolution.formDualComplexEval`). It is natural and satisfies the
-triangle identity with the dual of a map, and it is an isomorphism exactly when coefficient
-evaluation `P → DDP` is bijective on every term. This holds for complexes of finitely generated
-projective modules as soon as the second action identifies `R` with `End_R(M)`, as it does for an
-invertible coefficient. The signed evaluation and its proofs follow the bidual map
-`ChainComplex.bidualHom` of the ordinary dual, in
-`TauCeti/Algebra/Homology/LinearHomComplex/ChainDual.lean`.
+*The bidual map.* The signed evaluation $`x \mapsto (-1)^{|x|} (f \mapsto J(f(x)))` is a morphism of
+complexes $`C \longrightarrow DDC` ({forward}`TauCeti.ModuleWithInvolution.formDualComplexEval`). It
+is natural and satisfies the triangle identity with the dual of a map, and it is an isomorphism
+exactly when coefficient evaluation $`P \to DDP` is bijective on every term. This holds for
+complexes of finitely generated projective modules as soon as the second action identifies $`R` with
+$`\operatorname{End}_R(M)`, as it does for an invertible coefficient. The signed evaluation and its
+proofs follow the bidual map {name}`ChainComplex.bidualHom` of the ordinary dual, in
+{module}`TauCeti.Algebra.Homology.LinearHomComplex.ChainDual`.
 
-The dual of a complex of finitely generated projective modules is again one when `M` is finitely
-generated projective, by the instances `TauCeti.ModuleWithInvolution.FormDual.finite` and
-`TauCeti.ModuleWithInvolution.FormDual.projective` on its terms.
+The dual of a complex of finitely generated projective modules is again one when $`M` is finitely
+generated projective, by the instances {name}`TauCeti.ModuleWithInvolution.FormDual.finite` and
+{name}`TauCeti.ModuleWithInvolution.FormDual.projective` on its terms.
 
-**Homotopy invariance.** Dualizing takes chain homotopies to chain homotopies, so the dual of a
+*Homotopy invariance.* Dualizing takes chain homotopies to chain homotopies, so the dual of a
 homotopy equivalence is a homotopy equivalence
-(`HomotopyEquiv.formDualComplex`). Ranicki's constructions are therefore independent of the
+({forward}`HomotopyEquiv.formDualComplex`). Ranicki's constructions are therefore independent of the
 chosen projective model of a complex.
 
 ## Main definitions
 
-* `TauCeti.ModuleWithInvolution.formDualComplex`: the dual complex `DC`.
-* `TauCeti.ModuleWithInvolution.formDualComplexMap`: the dual `DL ⟶ DK` of a morphism `K ⟶ L`.
-* `TauCeti.ModuleWithInvolution.formDualComplexEval`: the bidual map `C ⟶ DDC`.
-* `Homotopy.formDualComplexMap`: the dual of a chain homotopy.
-* `HomotopyEquiv.formDualComplex`: the dual of a homotopy equivalence.
-* `TauCeti.ModuleWithInvolution.formDualComplexTrivialIso`: for the identity involution on `R`
-  over a commutative ring, the dual complex is the ordinary dual `ChainComplex.linearDual`.
+* {forward}`TauCeti.ModuleWithInvolution.formDualComplex`: the dual complex $`DC`.
+* {forward}`TauCeti.ModuleWithInvolution.formDualComplexMap`: the dual $`DL \longrightarrow DK` of a
+  morphism $`K \longrightarrow L`.
+* {forward}`TauCeti.ModuleWithInvolution.formDualComplexEval`: the bidual map
+  $`C \longrightarrow DDC`.
+* {forward}`Homotopy.formDualComplexMap`: the dual of a chain homotopy.
+* {forward}`HomotopyEquiv.formDualComplex`: the dual of a homotopy equivalence.
+* {forward}`TauCeti.ModuleWithInvolution.formDualComplexTrivialIso`: for the identity involution on
+  $`R` over a commutative ring, the dual complex is the ordinary dual
+  {name}`ChainComplex.linearDual`.
 
 ## Main results
 
-* `TauCeti.ModuleWithInvolution.formDualComplexEval_naturality` and
-  `TauCeti.ModuleWithInvolution.formDualComplexEval_comp_formDualComplexMap_formDualComplexEval`:
+* {forward}`TauCeti.ModuleWithInvolution.formDualComplexEval_naturality` and
+  {forward}`TauCeti.ModuleWithInvolution.formDualComplexEval_comp_formDualComplexMap_formDualComplexEval`:
   naturality and the triangle identity of the bidual map.
-* `TauCeti.ModuleWithInvolution.isIso_formDualComplexEval_iff`: the bidual map is an isomorphism
-  exactly when coefficient evaluation is bijective on every term.
-* `TauCeti.ModuleWithInvolution.isIso_formDualComplexEval`: it is an isomorphism for complexes of
-  finitely generated projective modules when the second action is bijective.
+* {forward}`TauCeti.ModuleWithInvolution.isIso_formDualComplexEval_iff`: the bidual map is an
+  isomorphism exactly when coefficient evaluation is bijective on every term.
+* {forward}`TauCeti.ModuleWithInvolution.isIso_formDualComplexEval`: it is an isomorphism for
+  complexes of finitely generated projective modules when the second action is bijective.
 
 ## References
 
-* A. Ranicki, *The algebraic theory of surgery I. Foundations*, Proc. London Math. Soc. (3) 40
-  (1980), 87–192, §1, pp. 96–104 (the dual complex `C^(-*)` and the duality isomorphism).
+* A. Ranicki, _The algebraic theory of surgery I. Foundations_, Proc. London Math. Soc. (3) 40
+  (1980), 87–192, §1, pp. 96–104 (the dual complex $`C^{-\cdot}` and the duality isomorphism).
 * B. Calmès, E. Dotto, Y. Harpaz, F. Hebestreit, M. Land, K. Moi, D. Nardin, T. Nikolaus and
   W. Steimle, *Hermitian K-theory for stable ∞-categories III: Grothendieck–Witt groups of
   rings*, arXiv:2009.07225v4, Definition 1.2.19.
@@ -86,11 +93,11 @@ namespace TauCeti.ModuleWithInvolution
 variable {R : Type u} [Ring R] {M : Type v} [AddCommGroup M] [Module R M]
   (J : ModuleWithInvolution R M)
 
-/-- The **dual complex** `DC` of a chain complex `C` of left `R`-modules, with coefficients in the
-module with involution `J`: in degree `p` the coefficient dual `Hom_R(C_(-p), M)`, with
-differential `d f = (-1)^(p + 1) f ∘ d_C` on a functional `f` of degree `p`. It is an abbreviation
-whose terms are the coefficient duals themselves, so that its elements are `M`-valued
-functionals. -/
+/-- The *dual complex* $`DC` of a chain complex {lean}`C` of left {lean}`R`-modules, with
+coefficients in the module with involution {lean}`J`: in degree $`p` the coefficient dual
+$`\operatorname{Hom}_R(C_{-p}, M)`, with differential $`d f = (-1)^{p + 1} f \circ d_C` on a
+functional $`f` of degree $`p`. It is an abbreviation whose terms are the coefficient duals
+themselves, so that its elements are {lean}`M`-valued functionals. -/
 abbrev formDualComplex (C : ChainComplex (ModuleCat.{v} R) ℤ) : ChainComplex (ModuleCat.{v} R) ℤ
     where
   X p := ModuleCat.of R (J.FormDual (C.X (-p)))
@@ -105,22 +112,22 @@ abbrev formDualComplex (C : ChainComplex (ModuleCat.{v} R) ℤ) : ChainComplex (
 
 variable {J} {K L N : ChainComplex (ModuleCat.{v} R) ℤ}
 
-/-- The differential of the dual complex is `(-1)^(p + 1)` times the dual of `d_C`. -/
+/-- The differential of the dual complex is $`(-1)^{p + 1}` times the dual of $`d_C`. -/
 theorem formDualComplex_d (p q : ℤ) :
     (J.formDualComplex K).d p q =
       (p + 1).negOnePow • ModuleCat.ofHom (J.formDualMap (K.d (-q) (-p)).hom) :=
   (rfl)
 
-/-- **The differential of the dual complex.** On a functional `f` of degree `p`, the differential
-is `d f = (-1)^(p + 1) f ∘ d_C`. -/
+/-- *The differential of the dual complex.* On a functional {lean}`f` of degree {lean}`p`, the
+differential is $`d f = (-1)^{p + 1} f \circ d_C`. -/
 theorem formDualComplex_d_apply (p q : ℤ) (f : (J.formDualComplex K).X p) (x : K.X (-q)) :
     ((J.formDualComplex K).d p q).hom f x = (p + 1).negOnePow • f ((K.d (-q) (-p)).hom x) := by
   rw [formDualComplex_d]
   simp [Units.smul_def]
 
 variable (K) in
-/-- Moving a functional of `DC` from degree `p` to degree `q = p` reads it on `C_(-q)` through
-`C_(-q) = C_(-p)`. -/
+/-- Moving a functional of $`DC` from degree {lean}`p` to degree $`q = p` reads it on $`C_{-q}`
+through $`C_{-q} = C_{-p}`. -/
 theorem formDualComplex_XIsoOfEq_hom_apply {p q : ℤ} (h : p = q)
     (f : (J.formDualComplex K).X p) (x : K.X (-q)) :
     ((J.formDualComplex K).XIsoOfEq h).hom.hom f x =
@@ -129,8 +136,8 @@ theorem formDualComplex_XIsoOfEq_hom_apply {p q : ℤ} (h : p = q)
   simp
 
 variable (K) in
-/-- The dual complex vanishes in degree `p` when `C` vanishes in degree `-p`. In particular the
-dual of a complex concentrated in degrees `[0, n]` is concentrated in degrees `[-n, 0]`. -/
+/-- The dual complex vanishes in degree {lean}`p` when $`C` vanishes in degree $`-p`. In particular
+the dual of a complex concentrated in degrees $`[0, n]` is concentrated in degrees $`[-n, 0]`. -/
 theorem isZero_formDualComplex_X {p : ℤ} (h : IsZero (K.X (-p))) :
     IsZero ((J.formDualComplex K).X p) := by
   rw [ModuleCat.isZero_iff_subsingleton] at h ⊢
@@ -138,20 +145,21 @@ theorem isZero_formDualComplex_X {p : ℤ} (h : IsZero (K.X (-p))) :
   rw [Subsingleton.elim x 0, map_zero, map_zero]
 
 variable (J) in
-/-- The dual `DL ⟶ DK` of a morphism of chain complexes `φ : K ⟶ L`, precomposing functionals
-with `φ`. -/
+/-- The dual $`DL \longrightarrow DK` of a morphism of chain complexes
+$`\varphi : K \longrightarrow L`, precomposing functionals with {lean}`φ`. -/
 def formDualComplexMap (φ : K ⟶ L) : J.formDualComplex L ⟶ J.formDualComplex K where
   f p := ModuleCat.ofHom (J.formDualMap (φ.f (-p)).hom)
   comm' p q _ := by
     simp only [Linear.comp_units_smul, Linear.units_smul_comp,
       ← ModuleCat.ofHom_comp, ← formDualMap_comp, ← ModuleCat.hom_comp, φ.comm]
 
-/-- The component of the dual of `φ` in degree `p` is the dual of `φ` in degree `-p`. -/
+/-- The component of the dual of {lean}`φ` in degree {lean}`p` is the dual of {lean}`φ` in degree
+$`-p`. -/
 theorem formDualComplexMap_f (φ : K ⟶ L) (p : ℤ) :
     (J.formDualComplexMap φ).f p = ModuleCat.ofHom (J.formDualMap (φ.f (-p)).hom) :=
   (rfl)
 
-/-- The dual of `φ` sends a functional `f` on `L_(-p)` to `f ∘ φ`. -/
+/-- The dual of {lean}`φ` sends a functional {lean}`f` on $`L_{-p}` to $`f \circ \varphi`. -/
 @[simp]
 theorem formDualComplexMap_f_apply (φ : K ⟶ L) (p : ℤ) (f : (J.formDualComplex L).X p)
     (x : K.X (-p)) :
@@ -201,9 +209,9 @@ theorem formDualComplexMap_sub (φ ψ : K ⟶ L) :
 /-! ### The bidual map -/
 
 variable (J K) in
-/-- The **bidual map** `C ⟶ DDC` of a chain complex, sending `x` of degree `p` to the functional
-`f ↦ (-1)ᵖ J (f x)` on `(DC)_(-p)`, whose elements are the functionals on `C_(-(-p)) = C_p`. The
-sign makes coefficient evaluation a morphism of complexes. -/
+/-- The *bidual map* $`C \longrightarrow DDC` of a chain complex, sending $`x` of degree $`p` to the
+functional $`f \mapsto (-1)^p J(f(x))` on $`(DC)_{-p}`, whose elements are the functionals on
+$`C_{-(-p)} = C_p`. The sign makes coefficient evaluation a morphism of complexes. -/
 def formDualComplexEval : K ⟶ J.formDualComplex (J.formDualComplex K) where
   f p := p.negOnePow • ModuleCat.ofHom
     (J.formDualEval (K.X (-(-p))) ∘ₗ (K.XIsoOfEq (neg_neg p).symm).hom.hom)
@@ -225,15 +233,15 @@ def formDualComplexEval : K ⟶ J.formDualComplex (J.formDualComplex K) where
     rw [← Int.negOnePow_add, ← Int.negOnePow_add, Int.negOnePow_eq_iff]
     exact ⟨2, by omega⟩
 
-/-- The component of the bidual map in degree `p` is `(-1)ᵖ` times coefficient evaluation, with
-`C_p` read as `C_(-(-p))`. -/
+/-- The component of the bidual map in degree {lean}`p` is $`(-1)^p` times coefficient evaluation,
+with $`C_p` read as $`C_{-(-p)}`. -/
 theorem formDualComplexEval_f (p : ℤ) :
     (J.formDualComplexEval K).f p = p.negOnePow • ModuleCat.ofHom
       (J.formDualEval (K.X (-(-p))) ∘ₗ (K.XIsoOfEq (neg_neg p).symm).hom.hom) :=
   (rfl)
 
-/-- The bidual map sends `x` of degree `p` to the functional `f ↦ (-1)ᵖ J (f x)`, with `x` read in
-`C_(-(-p))`. -/
+/-- The bidual map sends {lean}`x` of degree {lean}`p` to the functional
+$`f \mapsto (-1)^p J(f(x))`, with {lean}`x` read in $`C_{-(-p)}`. -/
 @[simp]
 theorem formDualComplexEval_f_apply (p : ℤ) (x : K.X p) (f : (J.formDualComplex K).X (-p)) :
     ((J.formDualComplexEval K).f p).hom x f =
@@ -241,8 +249,8 @@ theorem formDualComplexEval_f_apply (p : ℤ) (x : K.X p) (f : (J.formDualComple
   rw [formDualComplexEval_f]
   simp [Units.smul_def]
 
-/-- **Naturality of the bidual map.** For a morphism `φ : K ⟶ L`, the square formed by `φ`, its
-double dual and the two bidual maps commutes. -/
+/-- *Naturality of the bidual map.* For a morphism $`\varphi : K \longrightarrow L`, the square
+formed by {lean}`φ`, its double dual and the two bidual maps commutes. -/
 @[reassoc]
 theorem formDualComplexEval_naturality (φ : K ⟶ L) :
     φ ≫ J.formDualComplexEval L =
@@ -254,8 +262,8 @@ theorem formDualComplexEval_naturality (φ : K ⟶ L) :
     formDualComplexMap_f_apply]
   exact congr(p.negOnePow • J (f ($(XIsoOfEq_hom_naturality φ (neg_neg p).symm).hom x)))
 
-/-- **The triangle identity.** The bidual map of the dual complex, followed by the dual of the
-bidual map of `C`, is the identity of `DC`. -/
+/-- *The triangle identity.* The bidual map of the dual complex, followed by the dual of the
+bidual map of $`C`, is the identity of $`DC`. -/
 @[reassoc (attr := simp)]
 theorem formDualComplexEval_comp_formDualComplexMap_formDualComplexEval :
     J.formDualComplexEval (J.formDualComplex K) ≫ J.formDualComplexMap (J.formDualComplexEval K) =
@@ -268,8 +276,8 @@ theorem formDualComplexEval_comp_formDualComplexMap_formDualComplexEval :
     formDualComplex_XIsoOfEq_hom_apply]
   simp [Units.smul_def, smul_smul, ← Units.val_mul, ← LinearMap.comp_apply, ← ModuleCat.hom_comp]
 
-/-- The component of the bidual map in degree `p` is bijective exactly when coefficient evaluation
-`C_p → DDC_p` is. -/
+/-- The component of the bidual map in degree {lean}`p` is bijective exactly when coefficient
+evaluation $`C_p \to DDC_p` is. -/
 theorem bijective_formDualComplexEval_f_iff (p : ℤ) :
     Function.Bijective ((J.formDualComplexEval K).f p).hom ↔
       Function.Bijective (J.formDualEval (K.X p)) := by
@@ -286,8 +294,8 @@ theorem bijective_formDualComplexEval_f_iff (p : ℤ) :
     subst hq; rfl
   exact key (neg_neg p)
 
-/-- **The bidual map is an isomorphism exactly when coefficient evaluation is bijective on every
-term.** -/
+/-- *The bidual map is an isomorphism exactly when coefficient evaluation is bijective on every
+term.* -/
 theorem isIso_formDualComplexEval_iff :
     IsIso (J.formDualComplexEval K) ↔ ∀ p, Function.Bijective (J.formDualEval (K.X p)) := by
   simp only [← bijective_formDualComplexEval_f_iff]
@@ -297,16 +305,16 @@ theorem isIso_formDualComplexEval_iff :
   exact HomologicalComplex.Hom.isIso_of_components _
 
 /-- For a complex of finitely generated projective modules, the bidual map is an isomorphism of
-complexes as soon as the second action identifies `R` with `End_R(M)`, for instance when `J` is
-invertible. -/
+complexes as soon as the second action identifies {lean}`R` with $`\operatorname{End}_R(M)`, for
+instance when {lean}`J` is invertible. -/
 theorem isIso_formDualComplexEval [∀ p, Module.Finite R (K.X p)]
     [∀ p, Module.Projective R (K.X p)] (h : Function.Bijective J.secondAction) :
     IsIso (J.formDualComplexEval K) :=
   isIso_formDualComplexEval_iff.2 fun _ ↦ J.formDualEval_bijective h
 
-/-- When the bidual map is an isomorphism, its inverse sends a functional `y` of degree `p` on `DC`
-to the element `x` of `C_p` with `J (f x) = (-1)ᵖ y f` for every functional `f` on `(DC)_(-p)`,
-with `x` read in `C_(-(-p))`. -/
+/-- When the bidual map is an isomorphism, its inverse sends a functional {lean}`y` of degree
+{lean}`p` on $`DC` to the element $`x` of $`C_p` with $`J (f x) = (-1)^p y f` for every functional
+{lean}`f` on $`(DC)_{-p}`, with $`x` read in $`C_{-(-p)}`. -/
 theorem inv_formDualComplexEval_f_apply [IsIso (J.formDualComplexEval K)] (p : ℤ)
     (y : (J.formDualComplex (J.formDualComplex K)).X p) (f : (J.formDualComplex K).X (-p)) :
     J (f ((K.XIsoOfEq (neg_neg p).symm).hom.hom (((inv (J.formDualComplexEval K)).f p).hom y))) =
@@ -323,9 +331,9 @@ variable {S : Type u} [CommRing S]
 
 variable (K : ChainComplex (ModuleCat.{u} S) ℤ)
 
-/-- **The dual complex for the identity involution.** For the coefficient `S` with the identity
-involution, the dual complex is the ordinary dual complex `ChainComplex.linearDual`, with the same
-sign convention. -/
+/-- *The dual complex for the identity involution.* For the coefficient {lean}`S` with the identity
+involution, the dual complex is the ordinary dual complex {name}`ChainComplex.linearDual`, with the
+same sign convention. -/
 def formDualComplexTrivialIso : (trivial S S).formDualComplex K ≅ K.linearDual :=
   HomologicalComplex.Hom.isoOfComponents (fun p ↦ (formDualTrivialEquiv (K.X (-p))).toModuleIso)
     fun p q _ ↦ by
@@ -353,8 +361,9 @@ open TauCeti.ModuleWithInvolution
 variable {R : Type u} [Ring R] {M : Type v} [AddCommGroup M] [Module R M]
   {K L : ChainComplex (ModuleCat.{v} R) ℤ} {φ ψ : K ⟶ L}
 
-/-- The **dual of a chain homotopy** `h` from `φ` to `ψ`: the chain homotopy from `Dφ` to `Dψ`
-whose component `D(L_(-p)) → D(K_(-p-1))` is `(-1)ᵖ` times the dual of `h : K_(-p-1) → L_(-p)`. -/
+/-- The *dual of a chain homotopy* {lean}`h` from {lean}`φ` to {lean}`ψ`: the chain homotopy from
+$`D\varphi` to $`D\psi` whose component $`D(L_{-p}) \to D(K_{-p-1})` is $`(-1)^p` times the dual of
+$`h : K_{-p-1} \to L_{-p}`. -/
 def formDualComplexMap (h : Homotopy φ ψ) (J : TauCeti.ModuleWithInvolution R M) :
     Homotopy (J.formDualComplexMap φ) (J.formDualComplexMap ψ) where
   hom p q := p.negOnePow • ModuleCat.ofHom (J.formDualMap (h.hom (-q) (-p)).hom)
@@ -392,7 +401,7 @@ open TauCeti.ModuleWithInvolution
 variable {R : Type u} [Ring R] {M : Type v} [AddCommGroup M] [Module R M]
   {K L : ChainComplex (ModuleCat.{v} R) ℤ}
 
-/-- **The dual of a homotopy equivalence** `K ≃ L` is a homotopy equivalence `DL ≃ DK`. -/
+/-- *The dual of a homotopy equivalence* $`K \simeq L` is a homotopy equivalence $`DL \simeq DK`. -/
 def formDualComplex (e : HomotopyEquiv K L) (J : TauCeti.ModuleWithInvolution R M) :
     HomotopyEquiv (J.formDualComplex L) (J.formDualComplex K) where
   hom := J.formDualComplexMap e.hom

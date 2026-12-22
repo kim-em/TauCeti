@@ -8,62 +8,67 @@ module
 public import Mathlib.Order.WellFoundedSet
 public import TauCeti.Algebra.Homology.SquareZero
 import TauCeti.LinearAlgebra.Pi.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Triangular differentials on products
 
-Let `M i` be modules indexed by a type `ι` carrying a strict order `r`, typically `<` or `>` on
-`ℤ`. A linear map `f` from `∏ᵢ M i` to `∏ᵢ N i` is *triangular* with respect to `r`
-(`LinearMap.IsTriangular`) when each coordinate `(f x) t` depends only on the coordinates `x t`
-and `x s` with `r s t`; for `r = (· < ·)` these are the lower triangular maps. Its *diagonal block*
-at `t` (`LinearMap.diagonalBlock`) is the map `M t → N t`, `m ↦ (f (Pi.single t m)) t`. On a
-direct product, as opposed to a direct sum, a triangular differential behaves like a differential
-on a complete filtered module: the products of the `M s` over the sets `{s | ¬r s t}` form a
-filtration whose associated graded pieces are the `M t` with the diagonal blocks as differentials,
-and every element is the limit of its truncations.
+Let $`M(i)` be modules indexed by a type $`\iota` carrying a strict order $`r`, typically $`<` or
+$`>` on $`\mathbb{Z}`. A linear map $`f` from $`\prod_i M(i)` to $`\prod_i N(i)` is _triangular_
+with respect to $`r` ({forward}`LinearMap.IsTriangular`) when each coordinate $`f(x)(t)` depends
+only on the coordinates $`x(t)` and $`x(s)` with $`r(s, t)`; for $`r = (\cdot < \cdot)` these are
+the lower triangular maps. Its _diagonal block_ at $`t` ({forward}`LinearMap.diagonalBlock`) is the
+map $`M t \to N t`, $`m \mapsto f(\operatorname{Pi.single}(t, m))(t)`. On a direct product, as
+opposed to a direct sum, a triangular differential behaves like a differential on a complete
+filtered module: the products of the $`M(s)` over the sets $`\{s \mid \neg r(s, t)\}` form a
+filtration whose associated graded pieces are the $`M(t)` with the diagonal blocks as
+differentials, and every element is the limit of its truncations.
 
-The main result is the corresponding comparison theorem. If `δ` is a square-zero triangular
-endomorphism and its diagonal blocks are exact on a set `T` of indices, closed upwards under `r`
-and on which `r` is well-founded, then every cycle of `δ` supported on `T` is the boundary of an
-element supported on `T`
-(`LinearMap.IsTriangular.exists_apply_eq_of_ker_diagonalBlock_le_range`). The primitive is built
-coordinate by coordinate, by well-founded recursion: after solving at the indices `s` with
-`r s t`, the remaining error is a cycle vanishing there, so its coordinate at `t` is a cycle of the
-diagonal block at `t`, which is a boundary. No finiteness is needed, since the coordinates of a
-product can be chosen independently. When `r` is well-founded on all of `ι`, a square-zero
+The main result is the corresponding comparison theorem. If $`\delta` is a square-zero triangular
+endomorphism and its diagonal blocks are exact on a set $`T` of indices, closed upwards under $`r`
+and on which $`r` is well-founded, then every cycle of $`\delta` supported on $`T` is the boundary
+of an element supported on $`T`
+({forward}`LinearMap.IsTriangular.exists_apply_eq_of_ker_diagonalBlock_le_range`). The primitive is
+built coordinate by coordinate, by well-founded recursion: after solving at the indices $`s` with
+$`r(s, t)`, the remaining error is a cycle vanishing there, so its coordinate at $`t` is a cycle of
+the diagonal block at $`t`, which is a boundary. No finiteness is needed, since the coordinates of a
+product can be chosen independently. When $`r` is well-founded on all of $`\iota`, a square-zero
 triangular endomorphism with exact diagonal blocks is exact
-(`LinearMap.IsTriangular.ker_le_range`).
+({forward}`LinearMap.IsTriangular.ker_le_range`).
 
-For chain maps this is the statement that a triangular chain map between products whose
-diagonal blocks are quasi-isomorphisms is a quasi-isomorphism, phrased through the mapping cone
-`LinearMap.mappingCone`, which is exact exactly for quasi-isomorphisms
-(`LinearMap.ker_le_range_mappingCone_iff`): the mapping cone of a triangular chain map is
-triangular in the coordinates `A i × B i`, with the mapping cones of the diagonal blocks as its own
-diagonal blocks (`LinearMap.IsTriangular.exists_mappingCone_eq`).
+For chain maps this is the statement that a triangular chain map between products whose diagonal
+blocks are quasi-isomorphisms is a quasi-isomorphism, phrased through the mapping cone
+{name}`LinearMap.mappingCone`, which is exact exactly for quasi-isomorphisms
+({name}`LinearMap.ker_le_range_mappingCone_iff`): the mapping cone of a triangular chain map is
+triangular in the coordinates $`A i \times B i`, with the mapping cones of the diagonal blocks as
+its own diagonal blocks ({forward}`LinearMap.IsTriangular.exists_mappingCone_eq`).
 
 This is the algebraic input for truncating infinite mapping cones of Heegaard Floer theory, such
 as the integer surgery mapping cone, whose completed versions are direct products
-(`TauCeti.Algebra.Homology.SquareZero.SurgeryCone`).
+({module -checked}`TauCeti.Algebra.Homology.SquareZero.SurgeryCone`).
 
 ## Main definitions
 
-* `LinearMap.diagonalBlock`: the diagonal block `M t → N t` of a linear map between products.
-* `LinearMap.IsTriangular r`: the coordinate of `f x` at `t` depends only on the coordinates of
-  `x` at `t` and at the indices `s` with `r s t`.
+* {forward}`LinearMap.diagonalBlock`: the diagonal block $`M t \to N t` of a linear map between
+  products.
+* {forward}`LinearMap.IsTriangular` $`r`: the coordinate of $`f(x)` at $`t` depends only on the
+  coordinates of $`x` at $`t` and at the indices $`s` with $`r(s, t)`.
 
 ## Main results
 
-* `LinearMap.IsTriangular.exists_apply_eq_of_ker_diagonalBlock_le_range`: a cycle supported on an
-  upward closed well-founded set of indices on which the diagonal blocks are exact is the boundary
-  of an element supported there.
-* `LinearMap.IsTriangular.ker_le_range`: for a well-founded strict order, exactness of the
+* {forward}`LinearMap.IsTriangular.exists_apply_eq_of_ker_diagonalBlock_le_range`: a cycle supported
+  on an upward closed well-founded set of indices on which the diagonal blocks are exact is the
+  boundary of an element supported there.
+* {forward}`LinearMap.IsTriangular.ker_le_range`: for a well-founded strict order, exactness of the
   diagonal blocks implies exactness.
-* `LinearMap.IsTriangular.exists_mappingCone_eq`: the same for the mapping cone of a triangular
-  chain map whose diagonal blocks have exact mapping cones.
+* {forward}`LinearMap.IsTriangular.exists_mappingCone_eq`: the same for the mapping cone of a
+  triangular chain map whose diagonal blocks have exact mapping cones.
 
 ## References
 
-* C. A. Weibel, *An Introduction to Homological Algebra*, Section 5.5 (the complete convergence
+* C. A. Weibel, _An Introduction to Homological Algebra_, Section 5.5 (the complete convergence
   theorem for filtered complexes), of which this is the elementary product case.
 -/
 
@@ -82,8 +87,9 @@ section DiagonalBlock
 
 variable [DecidableEq ι]
 
-/-- The diagonal block at `t` of a linear map `f` between products: the map `M t → N t` sending
-`m` to the coordinate at `t` of `f (Pi.single t m)`. -/
+/-- The diagonal block at {lean}`t` of a linear map {lean}`f` between products: the map
+{lean}`M t → N t` sending $`m` to the coordinate at {lean}`t` of
+$`f(\operatorname{Pi.single}(t, m))`, that is, {lean}`fun m => f (Pi.single t m) t`. -/
 def diagonalBlock (f : (Π i, M i) →ₗ[S] Π i, N i) (t : ι) : M t →ₗ[S] N t :=
   proj t ∘ₗ f ∘ₗ single S M t
 
@@ -114,10 +120,10 @@ section Triangular
 
 variable (r : ι → ι → Prop)
 
-/-- A linear map `f` between products is *triangular* with respect to a relation `r` on the
-indices when the coordinate of `f x` at `t` depends only on the coordinates of `x` at `t` and at
-the indices `s` with `r s t`: it vanishes as soon as these coordinates do. For `r = (· < ·)` these
-are the lower triangular maps. -/
+/-- A linear map {lean}`f` between products is _triangular_ with respect to a relation {lean}`r` on
+the indices when the coordinate of $`f(x)` at $`t` depends only on the coordinates of $`x` at $`t`
+and at the indices $`s` with $`r(s, t)`: it vanishes as soon as these coordinates do. For
+$`r = (\cdot < \cdot)` these are the lower triangular maps. -/
 def IsTriangular (f : (Π i, M i) →ₗ[S] Π i, N i) : Prop :=
   ∀ x t, (∀ s, r s t → x s = 0) → x t = 0 → f x t = 0
 
@@ -145,8 +151,8 @@ theorem IsTriangular.comp [IsTrans ι r] {g : (Π i, N i) →ₗ[S] Π i, P i}
   fun x t hx hxt ↦ hg (f x) t (fun s hs ↦ hf x s (fun u hu ↦ hx u (_root_.trans hu hs))
     (hx s hs)) (hf x t hx hxt)
 
-/-- The coordinate at `t` of the image of a triangular map only depends on the coordinates at `t`
-and at the indices `s` with `r s t`. -/
+/-- The coordinate at {lean}`t` of the image of a triangular map only depends on the coordinates at
+{lean}`t` and at the indices $`s` with $`r(s, t)`. -/
 theorem IsTriangular.apply_eq_apply {f : (Π i, M i) →ₗ[S] Π i, N i} (hf : f.IsTriangular r)
     {x y : Π i, M i} {t : ι} (hxy : ∀ s, r s t → x s = y s) (hxyt : x t = y t) :
     f x t = f y t := by
@@ -155,8 +161,9 @@ theorem IsTriangular.apply_eq_apply {f : (Π i, M i) →ₗ[S] Π i, N i} (hf : 
 
 variable [DecidableEq ι]
 
-/-- If `x` vanishes at the indices `s` with `r s t`, the coordinate at `t` of the image of `x`
-under a triangular map is the diagonal block at `t` applied to the coordinate of `x` at `t`. -/
+/-- If {lean}`x` vanishes at the indices $`s` with $`r(s, t)`, the coordinate at {lean}`t` of the
+image of {lean}`x` under a triangular map is the diagonal block at {lean}`t` applied to the
+coordinate of {lean}`x` at {lean}`t`. -/
 theorem IsTriangular.apply_eq_diagonalBlock [Std.Irrefl r] {f : (Π i, M i) →ₗ[S] Π i, N i}
     (hf : f.IsTriangular r) {x : Π i, M i} {t : ι} (hx : ∀ s, r s t → x s = 0) :
     f x t = f.diagonalBlock t (x t) := by
@@ -192,7 +199,7 @@ variable {r : ι → ι → Prop} {M : ι → Type*} [∀ i, AddCommGroup (M i)]
   {δ : (Π i, M i) →ₗ[S] Π i, M i}
 
 open Classical in
-/-- The truncation of `x` to the indices `s` with `r s t`. -/
+/-- The truncation of {lean}`x` to the indices $`s` with $`r(s, t)`. -/
 private noncomputable def truncBelow (r : ι → ι → Prop) (x : Π i, M i) (t : ι) : Π i, M i :=
   fun s ↦ if r s t then x s else 0
 
@@ -204,8 +211,8 @@ private theorem truncBelow_of_not_rel {x : Π i, M i} {s t : ι} (h : ¬r s t) :
     truncBelow r x t s = 0 := by
   simp [truncBelow, h]
 
-/-- A family can be defined coordinatewise by well-founded recursion along `r` on `T`: its
-coordinate at `t ∈ T` is any prescribed function of its truncation below `t`. -/
+/-- A family can be defined coordinatewise by well-founded recursion along {lean}`r` on {lean}`T`:
+its coordinate at $`t \in T` is any prescribed function of its truncation below $`t`. -/
 private theorem exists_eq_truncBelow {T : Set ι} (hwf : T.WellFoundedOn r)
     (G : ∀ t, (Π i, M i) → M t) :
     ∃ w : Π i, M i, (∀ s ∉ T, w s = 0) ∧ ∀ t ∈ T, w t = G t (truncBelow r w t) := by
@@ -230,8 +237,8 @@ private theorem exists_eq_truncBelow {T : Set ι} (hwf : T.WellFoundedOn r)
 
 variable [DecidableEq ι]
 
-/-- The coordinate at `t` of `δ w` splits into the contribution of the coordinates of `w` below `t`
-and the diagonal block at `t`. -/
+/-- The coordinate at {lean}`t` of {lean}`δ w` splits into the contribution of the coordinates of
+{lean}`w` below {lean}`t` and the diagonal block at {lean}`t`. -/
 private theorem IsTriangular.apply_eq_truncBelow_add [IsStrictOrder ι r]
     (hδ : δ.IsTriangular r) (w : Π i, M i) (t : ι) :
     δ w t = δ (truncBelow r w t) t + δ.diagonalBlock t (w t) := by
@@ -240,11 +247,12 @@ private theorem IsTriangular.apply_eq_truncBelow_add [IsStrictOrder ι r]
     simp [truncBelow_of_not_rel (irrefl t)]
   rw [← h1, ← Pi.add_apply, ← map_add, add_sub_cancel]
 
-/-- **Exactness of a triangular differential with exact diagonal blocks.** Let `r` be a strict
-order on the indices, `δ` a square-zero endomorphism of a product of modules which is triangular
-with respect to `r`, and `T` a set of indices, closed upwards under `r` and on which `r` is
-well-founded, such that the diagonal block of `δ` at each `t ∈ T` is exact. Then every cycle of
-`δ` supported on `T` is the image under `δ` of an element supported on `T`. -/
+/-- *Exactness of a triangular differential with exact diagonal blocks.* Let {lean}`r` be a strict
+order on the indices, {lean}`δ` a square-zero endomorphism of a product of modules which is
+triangular with respect to {lean}`r`, and {lean}`T` a set of indices, closed upwards under {lean}`r`
+and on which {lean}`r` is well-founded, such that the diagonal block of {lean}`δ` at each $`t \in T`
+is exact. Then every cycle of {lean}`δ` supported on {lean}`T` is the image under {lean}`δ` of an
+element supported on {lean}`T`. -/
 theorem IsTriangular.exists_apply_eq_of_ker_diagonalBlock_le_range [IsStrictOrder ι r]
     (hδ : δ.IsTriangular r) (hδδ : δ ∘ₗ δ = 0) {T : Set ι}
     (hT : ∀ ⦃s t⦄, r s t → s ∈ T → t ∈ T) (hwf : T.WellFoundedOn r)
@@ -291,7 +299,7 @@ theorem IsTriangular.exists_apply_eq_of_ker_diagonalBlock_le_range [IsStrictOrde
   rw [Pi.sub_apply, hδ.apply_eq_truncBelow_add, hw t ht, hg t _ ht hyt]
   abel
 
-/-- **A triangular differential with exact diagonal blocks is exact**, for a well-founded strict
+/-- *A triangular differential with exact diagonal blocks is exact*, for a well-founded strict
 order on the indices. -/
 theorem IsTriangular.ker_le_range [IsStrictOrder ι r] (hδ : δ.IsTriangular r)
     (hδδ : δ ∘ₗ δ = 0) (hwf : WellFounded r)
@@ -312,13 +320,13 @@ variable {r : ι → ι → Prop} {A B : ι → Type*} [∀ i, AddCommGroup (A i
 
 variable [DecidableEq ι]
 
-/-- **A triangular chain map with quasi-isomorphisms as diagonal blocks.** Let `r` be a strict
-order on the indices and `f` a chain map between products with square-zero differentials, all
-three triangular with respect to `r`, and let `T` be a set of indices, closed upwards under `r`
-and on which `r` is well-founded, such that at each `t ∈ T` the mapping cone of the diagonal block
-of `f` is exact (that is, the diagonal block is a quasi-isomorphism,
-`LinearMap.ker_le_range_mappingCone_iff`). Then every cycle of the mapping cone of `f` supported
-on `T` is the boundary of an element supported on `T`. -/
+/-- *A triangular chain map with quasi-isomorphisms as diagonal blocks.* Let {lean}`r` be a strict
+order on the indices and {lean}`f` a chain map between products with square-zero differentials, all
+three triangular with respect to {lean}`r`, and let {lean}`T` be a set of indices, closed upwards
+under {lean}`r` and on which {lean}`r` is well-founded, such that at each $`t \in T` the mapping
+cone of the diagonal block of {lean}`f` is exact (that is, the diagonal block is a
+quasi-isomorphism, {name}`LinearMap.ker_le_range_mappingCone_iff`). Then every cycle of the mapping
+cone of {lean}`f` supported on {lean}`T` is the boundary of an element supported on {lean}`T`. -/
 theorem IsTriangular.exists_mappingCone_eq [IsStrictOrder ι r] {dA : (Π i, A i) →ₗ[S] Π i, A i}
     {dB : (Π i, B i) →ₗ[S] Π i, B i} {f : (Π i, A i) →ₗ[S] Π i, B i}
     (hdA : dA.IsTriangular r) (hdB : dB.IsTriangular r) (hf : f.IsTriangular r)

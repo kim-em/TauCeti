@@ -10,21 +10,23 @@ public import Mathlib.Algebra.Lie.BaseChange
 import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 import Mathlib.RingTheory.TensorProduct.IsBaseChangeHom
 
+set_option doc.verso true
+
 /-!
 # Absolute irreducibility from a full enveloping-algebra image
 
 If the enveloping algebra of a nonzero Lie module acts as every linear operator, that module
 remains irreducible after any field extension. A nonzero submodule after scalar extension is
 invariant under the extended enveloping operators. Applying the extension of a suitable linear
-operator to a nonzero vector yields every `1 ⊗ m`, so the submodule is the whole module.
+operator to a nonzero vector yields every $`1 \otimes m`, so the submodule is the whole module.
 
 Together with Jacobson density, this criterion proves absolute irreducibility from a scalar
 commutant without requiring the original field to be algebraically closed.
 
 ## References
 
-* N. Jacobson, *Basic Algebra II*, Chapter 4 (the density theorem).
-* J. C. Jantzen, *Representations of Algebraic Groups*, Part II, §1.
+* N. Jacobson, _Basic Algebra II_, Chapter 4 (the density theorem).
+* J. C. Jantzen, _Representations of Algebraic Groups_, Part II, §1.
 -/
 
 public section

@@ -10,46 +10,57 @@ public import TauCeti.Algebra.Homology.HomotopyCategory.Bounded.Generation
 public import TauCeti.Algebra.Homology.Periodic.Acyclic
 public import TauCeti.Algebra.Homology.TotalComplex.AcyclicAssembly
 public import TauCeti.Algebra.Homology.TotalComplex.Additive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Totalization of periodic double complexes
 
-Let `K` be a double complex `X^(p,q)` with `p ∈ ℤ` and `q ∈ ZMod n`, that is, a cochain complex
-`HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up (ZMod n))` whose terms `K.X p` are
-`n`-periodic complexes `X^(p,•)` and whose differentials `d_h : X^(p,q) ⟶ X^(p+1,q)` are maps of
-periodic complexes. With the total complex shape
-`ComplexShape.totalComplexShapeUpIntUpZMod`, its total complex is the `n`-periodic complex with
-`Tot^r = ⨁_(p + q = r) X^(p,q)` and differential `d_h + (-1)^p d_v` on `X^(p,q)`. When only
-finitely many of the periodic complexes `K.X p` are nonzero, each of these sums is finite, so the
-total complex exists in any category with finite coproducts
-(`HomologicalComplex₂.hasTotal_zmod_of_bounded`). Such double complexes are the bounded cochain
-complexes `CochainComplex.Bounded (CochainComplex C (ZMod n))`, and totalization is an additive
-functor on them (`TauCeti.PeriodicComplex.totalizationFunctor`).
+Let $`K` be a double complex $`X^{p,q}` with $`p \in \mathbb{Z}` and
+$`q \in \operatorname{ZMod}(n)`, that is, a cochain complex
+{lean}`fun (C : Type*) [CategoryTheory.Category C]
+  [CategoryTheory.Limits.HasZeroMorphisms C] (n : ℕ) =>
+  HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up (ZMod n))` whose terms $`X^{p,\cdot}`
+are $`n`-periodic complexes $`X^{p,\cdot}` and whose differentials
+$`d_h : X^{p,q} \longrightarrow X^{p+1,q}` are maps of periodic complexes. With the total complex
+shape {name}`ComplexShape.totalComplexShapeUpIntUpZMod`, its total complex is the $`n`-periodic
+complex with $`\operatorname{Tot}^r = \bigoplus_{p + q = r} X^{p,q}` and differential
+$`d_h + (-1)^p d_v` on $`X^{p,q}`. When only finitely many of the periodic complexes $`X^{p,\cdot}`
+are nonzero, each of these sums is finite, so the total complex exists in any category with finite
+coproducts ({forward}`HomologicalComplex₂.hasTotal_zmod_of_bounded`). Such double complexes are the
+bounded cochain complexes
+{lean}`fun (C : Type*) [CategoryTheory.Category C]
+  [CategoryTheory.Limits.HasZeroMorphisms C] (n : ℕ) =>
+  CochainComplex.Bounded (CochainComplex C (ZMod n))`, and totalization is
+an additive functor on them ({forward}`TauCeti.PeriodicComplex.totalizationFunctor`).
 
-In an abelian category, a bounded double complex whose periodic complexes `K.X p` are all acyclic
-has an acyclic total complex (`HomologicalComplex₂.acyclic_total_zmod_of_bounded`). As for
-double complexes indexed by `ℤ × ℤ` (`HomologicalComplex₂.acyclic_total_of_finite_antidiagonals`),
-the proof splits off one column at a time by the degreewise split short exact sequences
-`σ^{≥ a + 1} K ⟶ K ⟶ σ^{≤ a} K` of brutal truncations, and uses that a double complex
-concentrated in the column `c` has as total complex that column shifted by `-c`
-(`HomologicalComplex₂.shiftIsoTotalZModOfIsZero`), for the shift of periodic complexes.
+In an abelian category, a bounded double complex whose periodic complexes $`X^{p,\cdot}` are all
+acyclic has an acyclic total complex ({forward}`HomologicalComplex₂.acyclic_total_zmod_of_bounded`).
+As for double complexes indexed by $`\mathbb{Z} \times \mathbb{Z}`
+({name}`HomologicalComplex₂.acyclic_total_of_finite_antidiagonals`), the proof splits off one column
+at a time by the degreewise split short exact sequences
+$`\sigma^{\ge a + 1} K \longrightarrow K \longrightarrow \sigma^{\le a} K` of brutal truncations,
+and uses that a double complex concentrated in the column $`c` has as total complex that column
+shifted by $`-c` ({forward}`HomologicalComplex₂.shiftIsoTotalZModOfIsZero`), for the shift of
+periodic complexes.
 
 ## Main definitions and results
 
-* `HomologicalComplex₂.hasTotal_zmod_of_bounded`: a double complex of periodic complexes with
-  finitely many nonzero columns has a total complex.
-* `HomologicalComplex₂.shiftIsoTotalZModOfIsZero`: the total complex of a double complex
-  concentrated in the column `c` is that column shifted by `-c`.
-* `HomologicalComplex₂.acyclic_total_zmod_of_bounded`: the totalization of a bounded double
+* {forward}`HomologicalComplex₂.hasTotal_zmod_of_bounded`: a double complex of periodic complexes
+  with finitely many nonzero columns has a total complex.
+* {forward}`HomologicalComplex₂.shiftIsoTotalZModOfIsZero`: the total complex of a double complex
+  concentrated in the column $`c` is that column shifted by $`-c`.
+* {forward}`HomologicalComplex₂.acyclic_total_zmod_of_bounded`: the totalization of a bounded double
   complex of acyclic periodic complexes is acyclic.
-* `TauCeti.PeriodicComplex.totalizationFunctor`: totalization as an additive functor from bounded
-  double complexes of periodic complexes to periodic complexes.
+* {forward}`TauCeti.PeriodicComplex.totalizationFunctor`: totalization as an additive functor from
+  bounded double complexes of periodic complexes to periodic complexes.
 
 ## References
 
-* T. Stai, *The triangulated hull of periodic complexes*, Mathematical Research Letters **25**
+* T. Stai, _The triangulated hull of periodic complexes_, Mathematical Research Letters *25*
   (2018), 199–236, Sections 3.1–3.4.
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge University Press, 1994,
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge University Press, 1994,
   Section 2.7, for the acyclic assembly lemma.
 -/
 
@@ -67,8 +78,9 @@ section HasFiniteCoproducts
 
 variable [Preadditive C] [HasFiniteCoproducts C]
 
-/-- A double complex of `n`-periodic complexes with only finitely many nonzero columns `K.X p`
-has a total complex: each degree `r` meets each column in the single term `(p, r - p)`. -/
+/-- A double complex of {lean}`n`-periodic complexes with only finitely many nonzero columns
+$`X^{p,\cdot}` has a total complex: each degree $`r` meets each column in the single term
+$`(p, r - p)`. -/
 lemma hasTotal_zmod_of_bounded
     {K : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up (ZMod n))}
     (hK : CochainComplex.bounded _ K) : K.HasTotal (ComplexShape.up (ZMod n)) := by
@@ -85,8 +97,8 @@ variable [Preadditive C]
   (L : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up (ZMod n)))
   [L.HasTotal (ComplexShape.up (ZMod n))] (c : ℤ) (hL : ∀ p, p ≠ c → IsZero (L.X p))
 
-/-- On the term `(p, q)`, the differential of the total complex of a double complex of
-`n`-periodic complexes is `d_h + (-1)^p d_v`. -/
+/-- On the term $`(p, q)`, the differential of the total complex of a double complex of
+{lean}`n`-periodic complexes is $`d_h + (-1)^p d_v`. -/
 lemma ιTotal_zmod_d (p : ℤ) (q r r' : ZMod n)
     (h : ComplexShape.π (ComplexShape.up ℤ) (ComplexShape.up (ZMod n)) (ComplexShape.up (ZMod n))
       (p, q) = r) (h' : r + 1 = r') :
@@ -104,10 +116,10 @@ lemma ιTotal_zmod_d (p : ℤ) (q r r' : ZMod n)
     d₂_eq L (ComplexShape.up (ZMod n)) p (rfl : (ComplexShape.up (ZMod n)).Rel q (q + 1)) r'
     (by subst h h'; simp only [ComplexShape.π_up_int_up_zmod]; abel)]
 
-/-- The total complex of a double complex of `n`-periodic complexes concentrated in the column `c`
-is that column shifted by `-c`: in degree `r` the isomorphism is the inclusion of the term
-`(c, r - c)`. The sign `(-1)ᶜ` of the total differential on the column `c` is the sign of the
-differential of the shift by `-c`. -/
+/-- The total complex of a double complex of {lean}`n`-periodic complexes concentrated in the column
+{lean}`c` is that column shifted by $`-c`: in degree $`r` the isomorphism is the inclusion of the
+term $`(c, r - c)`. The sign $`(-1)^c` of the total differential on the column {lean}`c` is the sign
+of the differential of the shift by $`-c`. -/
 def shiftIsoTotalZModOfIsZero :
     (L.X c)⟦-c⟧ ≅ L.total (ComplexShape.up (ZMod n)) :=
   HomologicalComplex.Hom.isoOfComponents
@@ -136,8 +148,8 @@ def shiftIsoTotalZModOfIsZero :
       simp [total_d, d₁_eq L _ h₁ _ _ h₁', hc.eq_of_tgt ((L.d c (c + 1)).f _) 0,
         d₂_eq L _ c h₂ _ h₂', Int.negOnePow_neg])
 
-/-- In degree `r`, the isomorphism `shiftIsoTotalZModOfIsZero` is the inclusion of the term
-`(c, r - c)` into the total complex. -/
+/-- In degree {lean}`r`, the isomorphism {name}`shiftIsoTotalZModOfIsZero` is the inclusion of the
+term $`(c, r - c)` into the total complex. -/
 @[simp]
 lemma shiftIsoTotalZModOfIsZero_hom_f (r : ZMod n) :
     (L.shiftIsoTotalZModOfIsZero c hL).hom.f r =
@@ -145,8 +157,8 @@ lemma shiftIsoTotalZModOfIsZero_hom_f (r : ZMod n) :
   simp [shiftIsoTotalZModOfIsZero]
 
 include hL in
-/-- The total complex of a double complex of `n`-periodic complexes concentrated in the column `c`
-is acyclic when that column is. -/
+/-- The total complex of a double complex of {lean}`n`-periodic complexes concentrated in the column
+{lean}`c` is acyclic when that column is. -/
 lemma acyclic_total_zmod_of_isZero (hc : (L.X c).Acyclic) :
     (L.total (ComplexShape.up (ZMod n))).Acyclic := fun r ↦
   (((TauCeti.PeriodicComplex.shift_acyclic_iff C n _ (-c)).2 hc) r).of_iso
@@ -158,9 +170,9 @@ section Abelian
 
 variable [Abelian C]
 
-/-- **Totalization of acyclic periodic complexes.** In an abelian category, let `K` be a double
-complex of `n`-periodic complexes `K.X p`, only finitely many of them nonzero. If every `K.X p` is
-acyclic, then the total complex of `K` is acyclic. -/
+/-- *Totalization of acyclic periodic complexes.* In an abelian category, let {lean}`K` be a double
+complex of {lean}`n`-periodic complexes $`X^{p,\cdot}`, only finitely many of them nonzero. If every
+$`X^{p,\cdot}` is acyclic, then the total complex of {lean}`K` is acyclic. -/
 theorem acyclic_total_zmod_of_bounded
     (K : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up (ZMod n)))
     [K.HasTotal (ComplexShape.up (ZMod n))] (hK : CochainComplex.bounded _ K)
@@ -205,10 +217,10 @@ instance (K : CochainComplex.Bounded (CochainComplex C (ZMod n))) :
     HomologicalComplex₂.HasTotal K.obj (ComplexShape.up (ZMod n)) :=
   HomologicalComplex₂.hasTotal_zmod_of_bounded K.property
 
-/-- The totalization of bounded double complexes of `n`-periodic complexes: a cochain complex
-`K` of `n`-periodic complexes with finitely many nonzero terms is sent to the `n`-periodic complex
-with `⨁_(p + q = r) (K.X p).X q` in degree `r` and differential `d_h + (-1)^p d_v` on
-`(K.X p).X q`. -/
+/-- The totalization of bounded double complexes of {lean}`n`-periodic complexes: a cochain complex
+$`K` of {lean}`n`-periodic complexes with finitely many nonzero terms is sent to the
+{lean}`n`-periodic complex with $`\bigoplus_{p + q = r} K^{p,q}` in degree $`r` and differential
+$`d_h + (-1)^p d_v` on $`K^{p,q}`. -/
 def totalizationFunctor :
     CochainComplex.Bounded (CochainComplex C (ZMod n)) ⥤ CochainComplex C (ZMod n) where
   obj K := HomologicalComplex₂.total K.obj (ComplexShape.up (ZMod n))

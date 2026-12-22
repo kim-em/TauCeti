@@ -8,21 +8,24 @@ module
 public import Mathlib.Algebra.Homology.SingleHomology
 public import Mathlib.CategoryTheory.Preadditive.Projective.Basic
 public import TauCeti.Algebra.Homology.Homotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chain maps from a projective object placed in one degree
 
-Let `P` be a projective object of an abelian category, placed in degree `n` of a cochain complex,
-and let `L` be any cochain complex. Chain maps from `P` placed in degree `n` to `L` are determined
-up to homotopy by their effect on `Hⁿ`:
+Let $`P` be a projective object of an abelian category, placed in degree $`n` of a cochain complex,
+and let $`L` be any cochain complex. Chain maps from $`P` placed in degree $`n` to $`L` are
+determined up to homotopy by their effect on $`H^n`:
 
-* every morphism `P ⟶ Hⁿ(L)` is the cohomology of such a chain map
-  (`CochainComplex.exists_homologyMap_eq_of_projective`);
-* such a chain map which vanishes on `Hⁿ` is null-homotopic
-  (`CochainComplex.nonempty_homotopy_zero_of_homologyMap_eq_zero`).
+* every morphism $`P \longrightarrow H^n(L)` is the cohomology of such a chain map
+  ({forward}`CochainComplex.exists_homologyMap_eq_of_projective`);
+* such a chain map which vanishes on $`H^n` is null-homotopic
+  ({forward}`CochainComplex.nonempty_homotopy_zero_of_homologyMap_eq_zero`).
 
-Both statements lift along the epimorphisms `Zⁿ(L) ⟶ Hⁿ(L)` and `Lⁿ⁻¹ ⟶ Bⁿ(L)` from the
-projective `P`. No boundedness of `L` is needed.
+Both statements lift along the epimorphisms $`Z^n(L) \longrightarrow H^n(L)` and
+$`L^{n-1} \longrightarrow B^n(L)` from the projective $`P`. No boundedness of $`L` is needed.
 -/
 
 public section
@@ -36,8 +39,9 @@ namespace CochainComplex
 variable {C : Type u} [Category.{v} C] [Abelian C] {P : C} [Projective P]
   {L : CochainComplex C ℤ} {n : ℤ}
 
-/-- Every morphism from a projective object `P` to `Hⁿ(L)` is the cohomology of a chain map from
-`P` placed in degree `n` to `L`, up to the identification `Hⁿ(P[-n]) ≅ P`. -/
+/-- Every morphism from a projective object {lean}`P` to $`H^n(L)` is the cohomology of a chain map
+from {lean}`P` placed in degree {lean}`n` to {lean}`L`, up to the identification
+$`H^n(P[-n]) \cong P`. -/
 lemma exists_homologyMap_eq_of_projective (α : P ⟶ L.homology n) :
     ∃ g : (singleFunctor C n).obj P ⟶ L,
       homologyMap g n = (singleObjHomologySelfIso _ n P).hom ≫ α := by
@@ -51,8 +55,8 @@ lemma exists_homologyMap_eq_of_projective (α : P ⟶ L.homology n) :
   rw [← cancel_epi (((single C _ n).obj P).homologyπ n), homologyπ_naturality, hc,
     homologyπ_singleObjHomologySelfIso_hom_assoc, Category.assoc, hβ]
 
-/-- A chain map from a projective object `P` placed in degree `n` which vanishes on `Hⁿ` is
-null-homotopic. -/
+/-- A chain map from a projective object {lean}`P` placed in degree {lean}`n` which vanishes on
+$`H^n` is null-homotopic. -/
 lemma nonempty_homotopy_zero_of_homologyMap_eq_zero
     (g : (singleFunctor C n).obj P ⟶ L) (hg : homologyMap g n = 0) :
     Nonempty (Homotopy g 0) := by

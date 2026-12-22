@@ -7,18 +7,21 @@ module
 
 public import Mathlib.Algebra.Category.Grp.Zero
 public import Mathlib.Algebra.Homology.HomotopyCategory.HomComplexCohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomology of Hom complexes
 
-Mathlib's cohomology-class equivalence identifies exactness of a Hom complex with the
-subsingleton condition on its cohomology classes, so that exactness in degree `0` makes every
-morphism null-homotopic (`TauCeti.nonempty_homotopy_zero_of_exactAt_homComplex`). No abelian
+Mathlib's cohomology-class equivalence identifies exactness of a Hom complex with the subsingleton
+condition on its cohomology classes, so that exactness in degree $`0` makes every morphism
+null-homotopic ({forward}`TauCeti.nonempty_homotopy_zero_of_exactAt_homComplex`). No abelian
 hypothesis on the category is needed.
 
-In an `R`-linear category, Mathlib's identification of cohomology classes of degree `n` with
-morphisms `K ⟶ L⟦n⟧` in the homotopy category is `R`-linear
-(`CochainComplex.HomComplex.CohomologyClass.homLinearEquiv`).
+In an $`R`-linear category, Mathlib's identification of cohomology classes of degree $`n` with
+morphisms $`K \longrightarrow L[n]` in the homotopy category is $`R`-linear
+({forward}`CochainComplex.HomComplex.CohomologyClass.homLinearEquiv`).
 -/
 
 public section
@@ -32,16 +35,16 @@ universe v u
 variable {C : Type u} [Category.{v} C] [Preadditive C]
   {K L : CochainComplex C ℤ}
 
-/-- A Hom complex is exact in degree `n` precisely when its degree-`n` cohomology classes
-form a subsingleton. -/
+/-- A Hom complex is exact in degree {lean}`n` precisely when its degree-{lean}`n` cohomology
+classes form a subsingleton. -/
 theorem exactAt_homComplex_iff_subsingleton_cohomologyClass (n : ℤ) :
     (HomComplex K L).ExactAt n ↔ Subsingleton (CohomologyClass K L n) := by
   rw [HomologicalComplex.exactAt_iff_isZero_homology,
     AddCommGrpCat.isZero_iff_subsingleton,
     (homologyAddEquiv K L n).toEquiv.subsingleton_congr]
 
-/-- If the Hom complex from `K` to `L` is exact in degree `0`, then every morphism `K ⟶ L` is
-null-homotopic. -/
+/-- If the Hom complex from {lean}`K` to {lean}`L` is exact in degree $`0`, then every morphism
+$`K \longrightarrow L` is null-homotopic. -/
 theorem nonempty_homotopy_zero_of_exactAt_homComplex (h : (HomComplex K L).ExactAt 0)
     (f : K ⟶ L) : Nonempty (Homotopy f 0) := by
   have := (exactAt_homComplex_iff_subsingleton_cohomologyClass 0).1 h
@@ -59,9 +62,9 @@ variable {C : Type u} [Category.{v} C] [Preadditive C]
 
 variable (R : Type*) [Ring R] [Linear R C] (K L : CochainComplex C ℤ) (n : ℤ)
 
-/-- Cohomology classes of degree `n` of the Hom complex from `K` to `L` are the morphisms
-`K ⟶ L⟦n⟧` in the homotopy category, as `R`-modules. This is the `R`-linear form of Mathlib's
-`CochainComplex.HomComplex.CohomologyClass.homAddEquiv`. -/
+/-- Cohomology classes of degree {lean}`n` of the Hom complex from {lean}`K` to {lean}`L` are the
+morphisms {lean}`K ⟶ L⟦n⟧` in the homotopy category, as {lean}`R`-modules. This is the
+{lean}`R`-linear form of Mathlib's {name}`CochainComplex.HomComplex.CohomologyClass.homAddEquiv`. -/
 noncomputable def homLinearEquiv :
     CohomologyClass K L n ≃ₗ[R]
       ((HomotopyCategory.quotient C _).obj K ⟶ (HomotopyCategory.quotient C _).obj (L⟦n⟧)) :=

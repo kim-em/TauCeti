@@ -10,28 +10,35 @@ public import Mathlib.RingTheory.Bialgebra.Equiv
 public import Mathlib.Algebra.Module.Submodule.Equiv
 public import TauCeti.Algebra.Bialgebra.Coop
 public import TauCeti.Algebra.Bialgebra.MulOpposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral submodules of a bialgebra
 
-The left integrals satisfy `h * t = ε(h) • t`; right integrals satisfy the reversed
-identity. Both submodules include zero, and no normalization of the counit is imposed.
-They are defined over a commutative semiring, without a finite generation assumption.
-Since `h * t = ε(h) • t`, the left integrals also form a left ideal, `leftIntegralIdeal`.
+The left integrals satisfy $`h \cdot t = \varepsilon(h) \cdot t`; right integrals satisfy the
+reversed identity. Both submodules include zero, and no normalization of the counit is imposed. They
+are defined over a commutative semiring, without a finite generation assumption. Since
+$`h \cdot t = \varepsilon(h) \cdot t`, the left integrals also form a left ideal,
+{forward (full := TauCeti.leftIntegralIdeal)}`leftIntegralIdeal`.
 
-Bialgebra isomorphisms identify integral submodules. The antipode takes left integrals
-to right integrals and conversely; if it is bijective, it identifies the two submodules.
-For a left integral `t`, `rTensor_mulLeft_lTensor_antipode_comul_of_mem_leftIntegral` gives the
-tensor–antipode commutation identity `(x * t₁) ⊗ S(t₂) = t₁ ⊗ (S(t₂) * x)`, which underlies the
-dual-basis partner formulas. We also record integral correspondences under `TauCeti.Coop`
-(`TauCeti.Coop.mk_mem_leftIntegral_iff`, `TauCeti.Coop.mk_mem_rightIntegral_iff`) and `ᵐᵒᵖ`
-(`MulOpposite.op_mem_leftIntegral_iff`, `MulOpposite.op_mem_rightIntegral_iff`).
-These comparisons allow existence and dimension results for integrals to be transferred
-between presentations and between the two handedness conventions.
+Bialgebra isomorphisms identify integral submodules. The antipode takes left integrals to right
+integrals and conversely; if it is bijective, it identifies the two submodules. For a left integral
+$`t`,
+{forward (full := TauCeti.rTensor_mulLeft_lTensor_antipode_comul_of_mem_leftIntegral)}`rTensor_mulLeft_lTensor_antipode_comul_of_mem_leftIntegral`
+gives the tensor–antipode commutation identity
+$`(x \cdot t_1) \otimes S(t_2) = t_1 \otimes (S(t_2) \cdot x)`, which underlies the dual-basis
+partner formulas. We also record integral correspondences under {name}`TauCeti.Coop`
+({forward}`TauCeti.Coop.mk_mem_leftIntegral_iff`, {forward}`TauCeti.Coop.mk_mem_rightIntegral_iff`)
+and $`H^{\mathrm{mop}}` ({forward}`MulOpposite.op_mem_leftIntegral_iff`,
+{forward}`MulOpposite.op_mem_rightIntegral_iff`). These comparisons allow existence and dimension
+results for integrals to be transferred between presentations and between the two handedness
+conventions.
 
 ## References
 
-* S. Montgomery, *Hopf Algebras and Their Actions on Rings*, Chapter 2.
+* S. Montgomery, _Hopf Algebras and Their Actions on Rings_, Chapter 2.
 -/
 
 public section
@@ -94,10 +101,10 @@ theorem mul_mem_rightIntegral {t : H} (ht : t ∈ rightIntegral R H) (a : H) :
   rw [mul_assoc, ht h, mul_smul_comm]
 
 variable (R H) in
-/-- The left integrals as a left ideal of `H`: left multiplication by `h` acts on a left integral
-as the scalar `ε(h)`. The quotient `H ⧸ leftIntegralIdeal R H` is the module whose tensor
-products model the suspension in the stable module category of a finite-dimensional Hopf
-algebra. -/
+/-- The left integrals as a left ideal of {lean}`H`: left multiplication by $`h` acts on a left
+integral as the scalar $`\varepsilon(h)`. The quotient $`H / \operatorname{leftIntegralIdeal}(R, H)`
+is the module whose tensor products model the suspension in the stable module category of a
+finite-dimensional Hopf algebra. -/
 def leftIntegralIdeal : Submodule H H where
   carrier := leftIntegral R H
   zero_mem' := (leftIntegral R H).zero_mem
@@ -110,7 +117,7 @@ def leftIntegralIdeal : Submodule H H where
 theorem mem_leftIntegralIdeal {t : H} : t ∈ leftIntegralIdeal R H ↔ t ∈ leftIntegral R H :=
   Iff.rfl
 
-/-- The left integral ideal has the left integrals as its underlying `R`-submodule. -/
+/-- The left integral ideal has the left integrals as its underlying {lean}`R`-submodule. -/
 @[simp]
 theorem restrictScalars_leftIntegralIdeal :
     (leftIntegralIdeal R H).restrictScalars R = leftIntegral R H :=
@@ -267,9 +274,9 @@ private theorem leftIntegralPhi_assoc_symm_lTensor_comul (t : H) (w : H ⊗[R] H
       LinearMap.ext fun y ↦ by simp [Algebra.algebraMap_eq_smul_one]
     simp [leftIntegralPhi_assoc_symm_tmul, hmulR, LinearMap.lTensor_smul, LinearMap.rTensor_smul]
 
-/-- For a left integral `t`, multiplying the first coproduct leg on the left by `x` after
-applying `S` to the second leg equals multiplying `S(t₂)` on the right by `x`:
-`x * t₁ ⊗ S(t₂) = t₁ ⊗ S(t₂) * x`. -/
+/-- For a left integral {lean}`t`, multiplying the first coproduct leg on the left by {lean}`x`
+after applying $`S` to the second leg equals multiplying $`S(t_2)` on the right by {lean}`x`:
+$`x \cdot t_1 \otimes S(t_2) = t_1 \otimes S(t_2) \cdot x`. -/
 theorem rTensor_mulLeft_lTensor_antipode_comul_of_mem_leftIntegral
     {t : H} (ht : t ∈ leftIntegral R H) (x : H) :
     (LinearMap.mulLeft R x).rTensor H ((antipode R).lTensor H (comul t)) =
@@ -295,7 +302,7 @@ open Coalgebra TauCeti
 
 variable {R H : Type*} [CommSemiring R] [Semiring H] [Bialgebra R H]
 
-/-- Left integrals in `Coop H` are the same elements as left integrals in `H`. -/
+/-- Left integrals in {lean}`Coop H` are the same elements as left integrals in {lean}`H`. -/
 @[simp]
 theorem mk_mem_leftIntegral_iff {t : H} :
     mk t ∈ leftIntegral R (Coop H) ↔ t ∈ leftIntegral R H := by
@@ -307,7 +314,7 @@ theorem mk_mem_leftIntegral_iff {t : H} :
     induction h with | mk h =>
     exact ext (by simpa only [val_mul, val_smul, val_mk, counit_mk] using ht h)
 
-/-- Right integrals in `Coop H` are the same elements as right integrals in `H`. -/
+/-- Right integrals in {lean}`Coop H` are the same elements as right integrals in {lean}`H`. -/
 @[simp]
 theorem mk_mem_rightIntegral_iff {t : H} :
     mk t ∈ rightIntegral R (Coop H) ↔ t ∈ rightIntegral R H := by
@@ -327,7 +334,7 @@ open Coalgebra TauCeti
 
 variable {R H : Type*} [CommSemiring R] [Semiring H] [Bialgebra R H]
 
-/-- Left integrals in `Hᵐᵒᵖ` correspond to right integrals in `H`. -/
+/-- Left integrals in $`H^{mop}` correspond to right integrals in {lean}`H`. -/
 @[simp]
 theorem op_mem_leftIntegral_iff {t : H} :
     op t ∈ leftIntegral R Hᵐᵒᵖ ↔ t ∈ rightIntegral R H := by
@@ -337,7 +344,7 @@ theorem op_mem_leftIntegral_iff {t : H} :
   induction h using MulOpposite.rec' with | h h =>
   simpa only [← op_mul, counit_op, op_smul] using congrArg op (ht h)
 
-/-- Right integrals in `Hᵐᵒᵖ` correspond to left integrals in `H`. -/
+/-- Right integrals in $`H^{mop}` correspond to left integrals in {lean}`H`. -/
 @[simp]
 theorem op_mem_rightIntegral_iff {t : H} :
     op t ∈ rightIntegral R Hᵐᵒᵖ ↔ t ∈ leftIntegral R H := by

@@ -15,17 +15,19 @@ import TauCeti.Algebra.Homology.ShortComplex.ShortExact
 import TauCeti.LinearAlgebra.Submodule.Quotient
 import TauCeti.RingTheory.AdicCompletion.Basic
 
+set_option doc.verso true
+
 /-!
 # Homology and reduction by powers of a regular scalar
 
-For a complex `K` of modules on which `r` acts injectively termwise, the homology of
-`K / rⁿ K` differs from `H(K) / rⁿ H(K)` by torsion in the next degree. As `n` decreases,
-the transition on this error term is multiplication by `r`. Thus if the terms are derived
-`(r)`-complete, the error disappears in the inverse limit: the next homology is itself
-derived complete and admits no nonzero compatible sequence of `r`-power roots.
+For a complex $`K` of modules on which $`r` acts injectively termwise, the homology of
+$`K / r^n K` differs from $`H(K) / r^n H(K)` by torsion in the next degree. As $`n` decreases,
+the transition on this error term is multiplication by $`r`. Thus if the terms are derived
+$`(r)`-complete, the error disappears in the inverse limit: the next homology is itself
+derived complete and admits no nonzero compatible sequence of $`r`-power roots.
 
 This gives the control argument of Lue Pan, *On locally analytic vectors of the completed
-cohomology of modular curves*, Lemma 4.4.4, using `TauCeti.IsDerivedComplete` and the
+cohomology of modular curves*, Lemma 4.4.4, using {name}`TauCeti.IsDerivedComplete` and the
 homology sequence of the cokernel of scalar multiplication. We index powers starting at
 zero (the zero quotient). No boundedness of the complex is required.
 -/
@@ -53,7 +55,7 @@ namespace HomologicalComplex
 
 variable (K : HomologicalComplex (ModuleCat.{v} R) c) (r : R)
 
-/-- The reduction from exponent `n + 1` to exponent `n` on quotient complexes. -/
+/-- The reduction from exponent $`n + 1` to exponent {lean}`n` on quotient complexes. -/
 def reductionSucc (n : ℕ) : cokernel (r ^ (n + 1) • 𝟙 K) ⟶ cokernel (r ^ n • 𝟙 K) :=
   cokernel.map _ _ (r • 𝟙 K) (𝟙 K) (by simp [pow_succ, mul_smul])
 
@@ -63,14 +65,14 @@ theorem π_reductionSucc (n : ℕ) :
     cokernel.π (r ^ (n + 1) • 𝟙 K) ≫ K.reductionSucc r n = cokernel.π (r ^ n • 𝟙 K) := by
   simp [reductionSucc]
 
-/-- The homology of the reductions of `K`, with the maps induced by reduction. The
-abbreviation lets `Functor.ofOpSequence_obj` simplify each level to the homology of the
+/-- The homology of the reductions of {lean}`K`, with the maps induced by reduction. The
+abbreviation lets {name}`Functor.ofOpSequence_obj` simplify each level to the homology of the
 corresponding cokernel. -/
 abbrev homologyReductionTower (i : ι) : ModuleTower.{v} R :=
   Functor.ofOpSequence (X := fun n ↦ (cokernel (r ^ n • 𝟙 K)).homology i)
     (fun n ↦ homologyMap (K.reductionSucc r n) i)
 
-/-- The transition on homology is induced by `reductionSucc`. -/
+/-- The transition on homology is induced by {name}`reductionSucc`. -/
 @[simp]
 theorem homologyReductionTower_transition (i : ι) (n : ℕ) :
     (K.homologyReductionTower r i).transition n = (homologyMap (K.reductionSucc r n) i).hom := by
@@ -85,7 +87,7 @@ def homologyToLimReduction (i : ι) : K.homology i →ₗ[R] (K.homologyReductio
       exact congrArg ModuleCat.Hom.hom ((homologyMap_comp _ _ i).symm.trans
         (congrArg (fun f ↦ homologyMap f i) (K.π_reductionSucc r n)))
 
-/-- The comparison at coordinate `n` is induced by the quotient map. -/
+/-- The comparison at coordinate {lean}`n` is induced by the quotient map. -/
 @[simp]
 theorem coe_homologyToLimReduction_apply (i : ι) (x : K.homology i) (n : ℕ) :
     (K.homologyToLimReduction r i x).val n =
@@ -114,7 +116,7 @@ theorem ker_homologyMap_cokernel_π_smul_id (i : ι) :
   -- The linear map for the pointwise action is `r • LinearMap.id`.
   exact (Submodule.map_top _).symm
 
-/-- The image of the Bockstein connecting map consists precisely of the `r`-torsion. -/
+/-- The image of the Bockstein connecting map consists precisely of the {lean}`r`-torsion. -/
 theorem range_δ_smul_id_cokernel (i j : ι) (hij : c.Rel i j) :
     ((K.shortExact_smul_id_cokernel h).δ i j hij).hom.range =
       Submodule.torsionBy R (K.homology j) r := by
@@ -123,7 +125,7 @@ theorem range_δ_smul_id_cokernel (i j : ι) (hij : c.Rel i j) :
   exact he
 
 /-- The transition on the torsion terms of the Bockstein sequences is multiplication by
-`r`, not inclusion. -/
+{lean}`r`, not inclusion. -/
 @[reassoc]
 theorem homologyMap_reductionSucc_δ (i j : ι) (hij : c.Rel i j) (n : ℕ) :
     homologyMap (K.reductionSucc r n) i ≫
@@ -151,8 +153,8 @@ theorem ker_homologyToLimReduction (i : ι) :
   exact iInf_congr fun n ↦ K.ker_homologyMap_cokernel_π_smul_id (fun a ↦ (h a).pow n) i
 
 include h in
-/-- Two classes agree at level `n` of the comparison exactly when they are congruent
-modulo the `n`th power of the principal ideal `(r)`. -/
+/-- Two classes agree at level {lean}`n` of the comparison exactly when they are congruent
+modulo the {lean}`n`th power of the principal ideal $`(r)`. -/
 theorem limπ_homologyToLimReduction_eq_iff_smodEq (i : ι) (n : ℕ) (u v : K.homology i) :
     (K.homologyReductionTower r i).limπ n (K.homologyToLimReduction r i u) =
       (K.homologyReductionTower r i).limπ n (K.homologyToLimReduction r i v) ↔
@@ -164,9 +166,9 @@ theorem limπ_homologyToLimReduction_eq_iff_smodEq (i : ι) (n : ℕ) (u v : K.h
 
 variable {i j : ι} (hij : c.Rel i j)
 
-/-- If `r` acts injectively on each term of `K` and `telescope (K.homology j) r` is injective,
-the Bockstein connecting map at each level sends the corresponding class of any compatible
-family in the homology of the reductions to zero. -/
+/-- If {lean}`r` acts injectively on each term of {lean}`K` and {lean}`telescope (K.homology j) r`
+is injective, the Bockstein connecting map at each level sends the corresponding class of any
+compatible family in the homology of the reductions to zero. -/
 theorem δ_limπ_homologyReductionTower_eq_zero (hj : Function.Injective (telescope (K.homology j) r))
     (x : (K.homologyReductionTower r i).lim) (n : ℕ) :
     ((K.shortExact_smul_id_cokernel fun a ↦ (h a).pow n).δ i j hij).hom
@@ -211,13 +213,13 @@ theorem homologyToLimReduction_surjective
   obtain ⟨y, hy⟩ := hi.prec' z hz'
   exact ⟨y, F.lim_ext fun n ↦ ((he n _ _).mpr (hy n)).symm.trans (hz n)⟩
 
-/-- Suppose `r` acts injectively on each term of `K` and `c.Rel i j`. If `H_i(K)` is
-`(r)`-adically precomplete and `telescope (K.homology j) r` is injective, the comparison
-identifies the `(r)`-adic completion of `H_i(K)` with the inverse limit of `H_i(K / rⁿ K)`.
+/-- Suppose {lean}`r` acts injectively on each term of {lean}`K` and {lean}`c.Rel i j`. If $`H_i(K)`
+is $`(r)`-adically precomplete and {lean}`telescope (K.homology j) r` is injective, the comparison
+identifies the $`(r)`-adic completion of $`H_i(K)` with the inverse limit of $`H_i(K / r^n K)`.
 
-Termwise derived `(r)`-completeness implies precompleteness and telescope injectivity via
-`ShortComplex.isDerivedComplete_homology`, `IsDerivedComplete.isPrecomplete` and
-`IsDerivedComplete.bijective`. -/
+Termwise derived $`(r)`-completeness implies precompleteness and telescope injectivity via
+{name}`ShortComplex.isDerivedComplete_homology`, {name}`IsDerivedComplete.isPrecomplete` and
+{name}`IsDerivedComplete.bijective`. -/
 def adicCompletionHomologyEquiv (hi : IsPrecomplete (Ideal.span {r}) (K.homology i))
     (hj : Function.Injective (telescope (K.homology j) r)) :
     AdicCompletion (Ideal.span {r}) (K.homology i) ≃ₗ[R] (K.homologyReductionTower r i).lim :=
@@ -234,10 +236,10 @@ theorem adicCompletionHomologyEquiv_of (hi : IsPrecomplete (Ideal.span {r}) (K.h
   LinearMap.equivOfSurjectiveOfKerEq_apply _ _ _ _ _ x
 
 include h hij in
-/-- **Integral control** (Pan, Lemma 4.4.4). Suppose `c.Rel i j` and each term of `K` is
-derived `(r)`-complete with `r` acting injectively. If the inverse limit of `H_i(K / rⁿ K)`
-has bounded `r`-power torsion, then `H_i(K)` is classically `(r)`-adically complete.
-The torsion bound is only needed in degree `i`. -/
+/-- *Integral control* (Pan, Lemma 4.4.4). Suppose {lean}`c.Rel i j` and each term of {lean}`K` is
+derived $`(r)`-complete with {lean}`r` acting injectively. If the inverse limit of $`H_i(K / r^n K)`
+has bounded {lean}`r`-power torsion, then $`H_i(K)` is classically $`(r)`-adically complete.
+The torsion bound is only needed in degree {lean}`i`. -/
 theorem isAdicComplete_homology_of_bounded_torsion
     (hc : ∀ a, IsDerivedComplete (Ideal.span {r}) (K.X a)) {k : ℕ}
     (ht : ∀ x : (K.homologyReductionTower r i).lim, r ^ (k + 1) • x = 0 → r ^ k • x = 0) :
@@ -254,9 +256,9 @@ theorem isAdicComplete_homology_of_bounded_torsion
   rw [← map_smul, hx, map_zero]
 
 include h hij in
-/-- Suppose `c.Rel i j` and each term of `K` is derived `(r)`-complete with `r` acting
-injectively. If the inverse limit of `H_i(K / rⁿ K)` has bounded `r`-power torsion,
-reduction maps `H_i(K)` bijectively onto that limit (Pan, Lemma 4.4.4). -/
+/-- Suppose {lean}`c.Rel i j` and each term of {lean}`K` is derived $`(r)`-complete with {lean}`r`
+acting injectively. If the inverse limit of $`H_i(K / r^n K)` has bounded {lean}`r`-power torsion,
+reduction maps $`H_i(K)` bijectively onto that limit (Pan, Lemma 4.4.4). -/
 theorem homologyToLimReduction_bijective_of_bounded_torsion
     (hc : ∀ a, IsDerivedComplete (Ideal.span {r}) (K.X a)) {k : ℕ}
     (ht : ∀ x : (K.homologyReductionTower r i).lim, r ^ (k + 1) • x = 0 → r ^ k • x = 0) :

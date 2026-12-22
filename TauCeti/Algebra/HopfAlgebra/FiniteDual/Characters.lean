@@ -11,22 +11,24 @@ public import Mathlib.RingTheory.Bialgebra.GroupLike
 public import Mathlib.LinearAlgebra.TensorProduct.Projective
 public import TauCeti.RingTheory.IntegralClosure.CharacterDescent
 import TauCeti.Algebra.Coalgebra.Convolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characters of the convolution dual
 
-Evaluation identifies the group-like elements of a finite projective coalgebra with the
-algebra homomorphisms from its convolution dual to the base. No multiplication on the
-coalgebra is required. Over a commutative ring integrally closed in an extension, every
-extension-valued character descends uniquely to the base, so it too is evaluation at a
-unique group-like element. Dually, the algebra homomorphisms from a finite projective bialgebra
-to the base are exactly the group-like elements of its convolution dual
-(`TauCeti.ConvolutionDual.algHomMulEquivGroupLike`): the points of a finite locally free group are
-the characters of its Cartier dual.
+Evaluation identifies the group-like elements of a finite projective coalgebra with the algebra
+homomorphisms from its convolution dual to the base. No multiplication on the coalgebra is required.
+Over a commutative ring integrally closed in an extension, every extension-valued character descends
+uniquely to the base, so it too is evaluation at a unique group-like element. Dually, the algebra
+homomorphisms from a finite projective bialgebra to the base are exactly the group-like elements of
+its convolution dual ({forward}`TauCeti.ConvolutionDual.algHomMulEquivGroupLike`): the points of a
+finite locally free group are the characters of its Cartier dual.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Section 11.c and Aside 11.17,
+* J. S. Milne, _Algebraic Groups_ (2017), Section 11.c and Aside 11.17,
   https://www.jmilne.org/math/Books/iAG2017.pdf.
 -/
 
@@ -169,7 +171,7 @@ section Points
 variable (R A : Type*) [CommSemiring R] [Semiring A] [Bialgebra R A]
   [Module.Finite R A] [Module.Projective R A]
 
-/-- An algebra homomorphism `A → R` is a group-like element of the convolution dual: the dual
+/-- An algebra homomorphism $`A \to R` is a group-like element of the convolution dual: the dual
 comultiplication transposes multiplication, and the dual counit is evaluation at one. -/
 theorem isGroupLikeElem_toConv_toLinearMap (x : A →ₐ[R] R) :
     IsGroupLikeElem R (WithConv.toConv x.toLinearMap : ConvolutionDual R A) where
@@ -189,10 +191,11 @@ private noncomputable def algHomOfGroupLike (g : GroupLike R (ConvolutionDual R 
       rw [← dualDistribEquiv_comul_apply, g.isGroupLikeElem_val.comul_eq_tmul_self,
         dualDistribEquiv_tmul_apply])
 
-/-- **Points of `Spec A` are characters of its dual.** The `R`-points of the affine monoid
-represented by a finite projective bialgebra `A`, with convolution multiplication, are the
-group-like elements of the convolution dual of `A`. For a finite locally free commutative group
-`H = Spec A` these are the characters of the Cartier dual of `H`. -/
+/-- *Points of $`\operatorname{Spec} A` are characters of its dual.* The {lean}`R`-points of the
+affine monoid represented by a finite projective bialgebra {lean}`A`, with convolution
+multiplication, are the group-like elements of the convolution dual of {lean}`A`. For a finite
+locally free commutative group $`H = \operatorname{Spec} A` these are the characters of the Cartier
+dual of $`H`. -/
 noncomputable def algHomMulEquivGroupLike :
     WithConv (A →ₐ[R] R) ≃* GroupLike R (ConvolutionDual R A) where
   toFun x := ⟨WithConv.toConv x.ofConv.toLinearMap, isGroupLikeElem_toConv_toLinearMap R A x.ofConv⟩

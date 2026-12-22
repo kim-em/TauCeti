@@ -7,21 +7,24 @@ module
 
 public import Mathlib.Algebra.Homology.HomotopyCategory.Acyclic
 public import TauCeti.Algebra.Homology.HomotopyCategory.Bounded.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Acyclic objects and quasi-isomorphisms in the bounded homotopy category
 
-Let `C` be an abelian category. This file defines the acyclic objects
-`TauCeti.HomotopyCategory.Bounded.subcategoryAcyclic` and the quasi-isomorphisms
-`TauCeti.HomotopyCategory.Bounded.quasiIso` of the homotopy category of bounded cochain
+Let $`C` be an abelian category. This file defines the acyclic objects
+{forward}`TauCeti.HomotopyCategory.Bounded.subcategoryAcyclic` and the quasi-isomorphisms
+{forward}`TauCeti.HomotopyCategory.Bounded.quasiIso` of the homotopy category of bounded cochain
 complexes, by restriction along the inclusion into the homotopy category. A morphism is a
 quasi-isomorphism exactly when its cone is acyclic
-(`TauCeti.HomotopyCategory.Bounded.quasiIso_eq_subcategoryAcyclic_trW`), so the
+({forward}`TauCeti.HomotopyCategory.Bounded.quasiIso_eq_subcategoryAcyclic_trW`), so the
 quasi-isomorphisms are compatible with the shift.
 
 ## References
 
-* Mathlib's `Mathlib/Algebra/Homology/HomotopyCategory/Plus.lean`, which defines the
+* Mathlib's {module}`Mathlib.Algebra.Homology.HomotopyCategory.Plus`, which defines the
   corresponding notions for bounded below complexes.
 -/
 
@@ -39,7 +42,7 @@ namespace HomotopyCategory.Bounded
 
 variable (C)
 
-/-- The property of objects of `TauCeti.HomotopyCategory.Bounded C` which are acyclic. -/
+/-- The property of objects of {lean}`TauCeti.HomotopyCategory.Bounded C` which are acyclic. -/
 abbrev subcategoryAcyclic : ObjectProperty (HomotopyCategory.Bounded C) :=
   (_root_.HomotopyCategory.subcategoryAcyclic C).inverseImage (ι C)
 

@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Homology.ModuleCat.FlatQuotient
 import TauCeti.RingTheory.LocalProperties.Fiber.Surjectivity
 
+set_option doc.verso true
+
 /-!
 # The homology base change locus for complexes of modules
 
@@ -18,7 +20,7 @@ This applies to the bounded finite projective complexes used for cohomology and 
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Theorem III.12.11.
+* R. Hartshorne, _Algebraic Geometry_, Theorem III.12.11.
 -/
 
 public section

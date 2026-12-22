@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.BaseChange.Basic
 public import TauCeti.LinearAlgebra.Complex.Module
 
+set_option doc.verso true
+
 /-!
 # The underlying linear equivalence of a scalar-restricted complex Lie algebra
 
@@ -17,7 +19,7 @@ parent and the corresponding real module, with the original forward and inverse 
 
 ## References
 
-* J. Hilgert and K.-H. Neeb, *Structure and Geometry of Lie Groups*, Springer Monographs in
+* J. Hilgert and K.-H. Neeb, _Structure and Geometry of Lie Groups_, Springer Monographs in
   Mathematics (2012), §15.1, Definition 15.1.1.
 -/
 

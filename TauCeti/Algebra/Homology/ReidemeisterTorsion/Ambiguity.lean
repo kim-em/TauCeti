@@ -11,24 +11,29 @@ public import Mathlib.Algebra.Group.Subgroup.Map
 public import Mathlib.Algebra.Ring.Units
 public import Mathlib.Algebra.GroupWithZero.Units.Basic
 public import Mathlib.Algebra.Ring.Int.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torsion classes modulo signs and deck monomials
 
-A homomorphism `m : G →* Aˣ` specifies the deck monomials in a commutative ring `A`.
-`TorsionClass m` is the orbit quotient of **all** of `A` by multiplication by
-`±m g`, not a quotient of its units. In particular, it accommodates torsions
-with some zero field components. Multiplication descends, but addition generally does not.
+A homomorphism $`m` from $`G` to the units $`A^\times` specifies the deck monomials in a commutative
+ring $`A`. {forward}`TorsionClass` of $`m` is the orbit quotient of *all* of $`A` by multiplication
+by $`\pm m g`, not a quotient of its units. In particular, it accommodates torsions with some zero
+field components. Multiplication descends, but addition generally does not.
 
-The representative criterion `TorsionClass.mk_eq_mk_iff` makes the ambiguity explicit.
-`TorsionClass.map` transports classes along ring homomorphisms respecting monomials;
-an injective ring homomorphism induces an injective map when the deck group is unchanged.
-The zero pattern in every ring image is invariant under the ambiguity.
+The representative criterion
+{forward (full := TauCeti.TorsionClass.mk_eq_mk_iff)}`TorsionClass.mk_eq_mk_iff` makes the ambiguity
+explicit. {forward (full := TauCeti.TorsionClass.map)}`TorsionClass.map` transports classes along
+ring homomorphisms respecting monomials; an injective ring homomorphism induces an injective map
+when the deck group is unchanged. The zero pattern in every ring image is invariant under the
+ambiguity.
 
 ## References
 
-* V. Turaev, *Introduction to Combinatorial Torsions*, Birkhäuser 2001, Chapter I.
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*, Forum Math. 14 (2002),
+* V. Turaev, _Introduction to Combinatorial Torsions_, Birkhäuser 2001, Chapter I.
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_, Forum Math. 14 (2002),
   Section 2.
 -/
 
@@ -189,7 +194,7 @@ theorem mk_mul_monomial (g : G) (a : A) : mk m (a * (m g : A)) = mk m a := by
 theorem mk_monomial (g : G) : mk m (m g) = 1 := by
   simpa using mk_monomial_mul m g 1
 
-/-- The signs `±1`, the integer units, have class one. -/
+/-- The signs $`\pm1`, the integer units, have class one. -/
 @[simp]
 theorem mk_intCast_units (s : ℤˣ) : mk m ((s : ℤ) : A) = 1 := by
   rcases Int.units_eq_one_or s with rfl | rfl <;> simp
@@ -201,8 +206,8 @@ theorem mk_coe_eq_one_iff (u : Aˣ) : mk m u = 1 ↔ u ∈ signedMonomialSubgrou
   refine ⟨fun ⟨v, hv, h⟩ ↦ ?_, fun hu ↦ ⟨u, hu, (mul_one _).symm⟩⟩
   rwa [Units.ext (h.trans (mul_one _))]
 
-/-- The inverse of a unit has trivial class exactly when the unit has trivial class. Not `@[simp]`:
-`mk_coe_eq_one_iff` and `inv_mem_iff` already prove it. -/
+/-- The inverse of a unit has trivial class exactly when the unit has trivial class. Not
+{attr}`@[simp]`: {name}`mk_coe_eq_one_iff` and {name}`inv_mem_iff` already prove it. -/
 theorem mk_inv_eq_one_iff (u : Aˣ) : mk m ↑u⁻¹ = 1 ↔ mk m u = 1 := by
   rw [mk_coe_eq_one_iff, mk_coe_eq_one_iff, inv_mem_iff]
 

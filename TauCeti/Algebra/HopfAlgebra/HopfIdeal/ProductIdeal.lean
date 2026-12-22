@@ -8,24 +8,29 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.FunctorOfPoints
 public import TauCeti.Algebra.Bialgebra.ProductIdeal
 public import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hopf ideals and the product of ideals
 
-A Hopf ideal `P` of a Hopf algebra `H` is contained in its product ideal with itself, the preimage
-of `P ⊗ H + H ⊗ P` under the comultiplication, and it is stable under the antipode. On points with
-values in a commutative algebra this says that the points vanishing on `P` are closed under
-convolution products and inverses: they form a subgroup of the convolution group.
+A Hopf ideal $`P` of a Hopf algebra $`H` is contained in its product ideal with itself, the preimage
+of $`P \otimes H + H \otimes P` under the comultiplication, and it is stable under the antipode. On
+points with values in a commutative algebra this says that the points vanishing on $`P` are closed
+under convolution products and inverses: they form a subgroup of the convolution group.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.toIdeal_le_productIdeal`: a Hopf ideal lies in its product ideal with itself.
-* `TauCeti.HopfIdeal.toIdeal_le_ker_convMul`, `TauCeti.HopfIdeal.toIdeal_le_ker_convInv`: the
-  points vanishing on a Hopf ideal are closed under convolution products and inverses.
+* {forward}`TauCeti.HopfIdeal.toIdeal_le_productIdeal`: a Hopf ideal lies in its product ideal with
+  itself.
+* {forward}`TauCeti.HopfIdeal.toIdeal_le_ker_convMul`,
+  {forward}`TauCeti.HopfIdeal.toIdeal_le_ker_convInv`: the points vanishing on a Hopf ideal are
+  closed under convolution products and inverses.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, Section I.2.2.
+* A. Borel, _Linear Algebraic Groups_, Section I.2.2.
 -/
 
 public section

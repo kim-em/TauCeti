@@ -13,63 +13,71 @@ import Mathlib.LinearAlgebra.Prod
 import TauCeti.Algebra.Lie.CartanInvolution.Prod
 import TauCeti.Algebra.Lie.CompactRealForm.Commute
 import TauCeti.LinearAlgebra.Dimension.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real rank of a real Lie algebra
 
-For a Cartan involution `θ` of a real Lie algebra `L` and a maximal abelian subspace `𝔞` of the
-`-1`-eigenspace `𝔭` of `θ`, the dimension of `𝔞` does not depend on the choices; the common value
-is the *real rank* of `L`. This file defines the real rank without making a choice, as the
-supremum of `finrank ℝ 𝔞` over all Cartan involutions `θ` and all maximal abelian subspaces `𝔞` of
-their `𝔭`. A real Lie algebra with no Cartan involution, for instance one that is not semisimple,
-has real rank `0` because the supremum is empty.
+For a Cartan involution $`\theta` of a real Lie algebra $`L` and a maximal abelian subspace
+$`\mathfrak{a}` of the $`-1`-eigenspace $`\mathfrak{p}` of $`\theta`, the dimension of
+$`\mathfrak{a}` does not depend on the choices; the common value is the _real rank_ of $`L`. This
+file defines the real rank without making a choice, as the supremum of
+$`\operatorname{finrank}(\mathbb{R}, \mathfrak{a})` over all Cartan involutions $`\theta` and all
+maximal abelian subspaces $`\mathfrak{a}` of their $`\mathfrak{p}`. A real Lie algebra with no
+Cartan involution, for instance one that is not semisimple, has real rank $`0` because the supremum
+is empty.
 
-Transporting a Cartan involution `θ` of `L` along a Lie algebra isomorphism `e : L ≃ L'` to
-`e ∘ θ ∘ e⁻¹` gives a Cartan involution of `L'` (`LieEquiv.IsCartanInvolution.conj`), with
-`-1`-eigenspace the image of that of `θ` and the images of maximal abelian subspaces maximal
-abelian (`LieEquiv.IsMaximalAbelianInP.map`), so the real rank is invariant under
-isomorphism. A Cartan involution shows that the real rank vanishes exactly when the Killing form
-is negative definite.
+Transporting a Cartan involution $`\theta` of $`L` along a Lie algebra isomorphism
+$`e : L \simeq L'` to $`e \circ \theta \circ e^{-1}` gives a Cartan involution of $`L'`
+({name}`LieEquiv.IsCartanInvolution.conj`), with $`-1`-eigenspace the image of that of $`\theta` and
+the images of maximal abelian subspaces maximal abelian ({name}`LieEquiv.IsMaximalAbelianInP.map`),
+so the real rank is invariant under isomorphism. A Cartan involution shows that the real rank
+vanishes exactly when the Killing form is negative definite.
 
 The real rank is additive over products of real Lie algebras with nondegenerate Killing form. A
-Cartan involution of `L × L'` is a product `θ × θ'` of Cartan involutions of the factors
-(`LieEquiv.IsCartanInvolution.exists_eq_prodCongr`), with `𝔭 = 𝔭_θ × 𝔭_θ'`; the projections of an
-abelian subspace of `𝔭` to the factors are abelian, which bounds the real rank of the product by
-the sum. Conversely the product of maximal abelian subspaces of `𝔭_θ` and `𝔭_θ'` is an abelian
-subspace of `𝔭`. Without nondegeneracy the sum can be larger: `𝔰𝔩₂(ℝ) × ℝ` is not semisimple, so
-it has real rank `0`.
+Cartan involution of $`L \times L'` is a product $`\theta \times \theta'` of Cartan involutions of
+the factors ({name}`LieEquiv.IsCartanInvolution.exists_eq_prodCongr`), with
+$`\mathfrak{p} = \mathfrak{p}_{\theta} \times \mathfrak{p}_{\theta}'`; the projections of an abelian
+subspace of $`\mathfrak{p}` to the factors are abelian, which bounds the real rank of the product by
+the sum. Conversely the product of maximal abelian subspaces of $`\mathfrak{p}_{\theta}` and
+$`\mathfrak{p}_{\theta}'` is an abelian subspace of $`\mathfrak{p}`. Without nondegeneracy the sum
+can be larger: $`\mathfrak{sl}_2(\mathbb{R}) \times \mathbb{R}` is not semisimple, so it has real
+rank $`0`.
 
 That every choice attains the supremum (conjugacy of the maximal abelian subspaces and of the
 Cartan involutions) is not proved here.
 
 ## Main definitions
 
-* `LieAlgebra.realRankSet`: the dimensions of the maximal abelian subspaces of the `𝔭` of the
-  Cartan involutions, whose supremum is the real rank.
-* `LieAlgebra.realRank`: the real rank of a real Lie algebra.
+* {forward}`LieAlgebra.realRankSet`: the dimensions of the maximal abelian subspaces of the
+  $`\mathfrak{p}` of the Cartan involutions, whose supremum is the real rank.
+* {forward}`LieAlgebra.realRank`: the real rank of a real Lie algebra.
 
 ## Main results
 
-* `LieAlgebra.finrank_le_realRank`: every maximal abelian subspace of `𝔭` has dimension at most
-  the real rank.
-* `LieAlgebra.realRank_le_iff`: the real rank is at most `n` exactly when every such maximal
-  abelian subspace has dimension at most `n`.
-* `LieAlgebra.exists_finrank_eq_realRank`: given a Cartan involution, the supremum defining the
-  real rank is attained.
-* `LieAlgebra.realRank_eq_zero_of_forall_not_isCartanInvolution`: without a Cartan involution the
-  real rank is `0`.
-* `LieAlgebra.realRank_congr`: the real rank is invariant under isomorphism.
-* `LieAlgebra.realRank_eq_zero_of_killingForm_neg`: a real Lie algebra with negative definite
-  Killing form (a compact one) has real rank `0`.
-* `LieAlgebra.realRank_eq_zero_iff_of_isCartanInvolution`: given a Cartan involution, the real
-  rank is `0` exactly when the Killing form is negative definite.
-* `LieAlgebra.realRank_prod_le`: the real rank of a product is at most the sum of the real ranks.
-* `LieAlgebra.realRank_prod`: the real rank is additive over products of real Lie algebras with
-  nondegenerate Killing form.
+* {forward}`LieAlgebra.finrank_le_realRank`: every maximal abelian subspace of $`\mathfrak{p}` has
+  dimension at most the real rank.
+* {forward}`LieAlgebra.realRank_le_iff`: the real rank is at most $`n` exactly when every such
+  maximal abelian subspace has dimension at most $`n`.
+* {forward}`LieAlgebra.exists_finrank_eq_realRank`: given a Cartan involution, the supremum defining
+  the real rank is attained.
+* {forward}`LieAlgebra.realRank_eq_zero_of_forall_not_isCartanInvolution`: without a Cartan
+  involution the real rank is $`0`.
+* {forward}`LieAlgebra.realRank_congr`: the real rank is invariant under isomorphism.
+* {forward}`LieAlgebra.realRank_eq_zero_of_killingForm_neg`: a real Lie algebra with negative
+  definite Killing form (a compact one) has real rank $`0`.
+* {forward}`LieAlgebra.realRank_eq_zero_iff_of_isCartanInvolution`: given a Cartan involution, the
+  real rank is $`0` exactly when the Killing form is negative definite.
+* {forward}`LieAlgebra.realRank_prod_le`: the real rank of a product is at most the sum of the real
+  ranks.
+* {forward}`LieAlgebra.realRank_prod`: the real rank is additive over products of real Lie algebras
+  with nondegenerate Killing form.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Chapter VI, §4.
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, 2nd ed., Chapter VI, §4.
 -/
 
 public section
@@ -80,22 +88,24 @@ namespace LieAlgebra
 
 variable (L : Type*) [LieRing L] [LieAlgebra ℝ L]
 
-/-- The dimensions `finrank ℝ 𝔞` of the maximal abelian subspaces `𝔞` of the `-1`-eigenspaces `𝔭`
-of the Cartan involutions `θ` of `L`; the real rank is their supremum. -/
+/-- The dimensions $`\operatorname{finrank}(\mathbb{R}, \mathfrak{a})` of the maximal abelian
+subspaces $`\mathfrak{a}` of the $`-1`-eigenspaces $`\mathfrak{p}` of the Cartan involutions
+$`\theta` of {lean}`L`; the real rank is their supremum. -/
 def realRankSet : Set ℕ :=
   {n | ∃ θ : L ≃ₗ⁅ℝ⁆ L, θ.IsCartanInvolution ∧
     ∃ 𝔞 : Submodule ℝ L, θ.IsMaximalAbelianInP 𝔞 ∧ finrank ℝ 𝔞 = n}
 
 variable {L} in
-/-- Unfolds membership in `realRankSet`. -/
+/-- Unfolds membership in {name}`realRankSet`. -/
 theorem mem_realRankSet {n : ℕ} : n ∈ realRankSet L ↔ ∃ θ : L ≃ₗ⁅ℝ⁆ L, θ.IsCartanInvolution ∧
     ∃ 𝔞 : Submodule ℝ L, θ.IsMaximalAbelianInP 𝔞 ∧ finrank ℝ 𝔞 = n :=
   Iff.rfl
 
-/-- The **real rank** of a real Lie algebra: the supremum of `finrank ℝ 𝔞` over the Cartan
-involutions `θ` of `L` and the maximal abelian subspaces `𝔞` of their `-1`-eigenspaces `𝔭`.
-Written as a supremum so that it makes no choice. A real Lie algebra with no Cartan involution,
-for instance one that is not semisimple, has real rank `0`. -/
+/-- The *real rank* of a real Lie algebra: the supremum of
+$`\operatorname{finrank}(\mathbb{R}, \mathfrak{a})` over the Cartan involutions $`\theta` of
+{lean}`L` and the maximal abelian subspaces $`\mathfrak{a}` of their $`-1`-eigenspaces
+$`\mathfrak{p}`. Written as a supremum so that it makes no choice. A real Lie algebra with no Cartan
+involution, for instance one that is not semisimple, has real rank $`0`. -/
 noncomputable def realRank : ℕ :=
   sSup (realRankSet L)
 
@@ -104,7 +114,7 @@ theorem realRank_def : realRank L = sSup (realRankSet L) :=
 
 variable {L}
 
-/-- Every value in the supremum defining the real rank is at most `finrank ℝ L`. -/
+/-- Every value in the supremum defining the real rank is at most {lean}`finrank ℝ L`. -/
 private theorem le_finrank_of_mem {n : ℕ} (hn : n ∈ realRankSet L) : n ≤ finrank ℝ L := by
   obtain ⟨θ, hθ, 𝔞, -, rfl⟩ := hn
   have := hθ.finiteDimensional
@@ -117,14 +127,14 @@ private theorem bddAbove_realRankSet : BddAbove (realRankSet L) :=
 theorem realRank_le_finrank : realRank L ≤ finrank ℝ L :=
   csSup_le' fun _ ↦ le_finrank_of_mem
 
-/-- Every maximal abelian subspace of the `-1`-eigenspace of a Cartan involution has dimension
+/-- Every maximal abelian subspace of the $`-1`-eigenspace of a Cartan involution has dimension
 at most the real rank. -/
 theorem finrank_le_realRank {θ : L ≃ₗ⁅ℝ⁆ L} (hθ : θ.IsCartanInvolution) {𝔞 : Submodule ℝ L}
     (h𝔞 : θ.IsMaximalAbelianInP 𝔞) : finrank ℝ 𝔞 ≤ realRank L :=
   le_csSup bddAbove_realRankSet ⟨θ, hθ, 𝔞, h𝔞, rfl⟩
 
-/-- The real rank is at most `n` exactly when every maximal abelian subspace of the
-`-1`-eigenspace of every Cartan involution has dimension at most `n`. -/
+/-- The real rank is at most {lean}`n` exactly when every maximal abelian subspace of the
+$`-1`-eigenspace of every Cartan involution has dimension at most {lean}`n`. -/
 theorem realRank_le_iff {n : ℕ} : realRank L ≤ n ↔ ∀ θ : L ≃ₗ⁅ℝ⁆ L, θ.IsCartanInvolution →
     ∀ 𝔞 : Submodule ℝ L, θ.IsMaximalAbelianInP 𝔞 → finrank ℝ 𝔞 ≤ n := by
   refine ⟨fun h θ hθ 𝔞 h𝔞 ↦ (finrank_le_realRank hθ h𝔞).trans h, fun h ↦ csSup_le' ?_⟩
@@ -132,19 +142,19 @@ theorem realRank_le_iff {n : ℕ} : realRank L ≤ n ↔ ∀ θ : L ≃ₗ⁅ℝ
   exact h θ hθ 𝔞 h𝔞
 
 /-- Given a Cartan involution, the supremum defining the real rank is attained: some Cartan
-involution has a maximal abelian subspace of its `-1`-eigenspace of dimension the real rank. -/
+involution has a maximal abelian subspace of its $`-1`-eigenspace of dimension the real rank. -/
 theorem exists_finrank_eq_realRank {θ : L ≃ₗ⁅ℝ⁆ L} (hθ : θ.IsCartanInvolution) :
     ∃ θ' : L ≃ₗ⁅ℝ⁆ L, θ'.IsCartanInvolution ∧
       ∃ 𝔞 : Submodule ℝ L, θ'.IsMaximalAbelianInP 𝔞 ∧ finrank ℝ 𝔞 = realRank L := by
   obtain ⟨𝔞, h𝔞⟩ := θ.exists_isMaximalAbelianInP
   exact Nat.sSup_mem (s := realRankSet L) ⟨_, θ, hθ, 𝔞, h𝔞, rfl⟩ bddAbove_realRankSet
 
-/-- A real Lie algebra with no Cartan involution has real rank `0`. -/
+/-- A real Lie algebra with no Cartan involution has real rank $`0`. -/
 theorem realRank_eq_zero_of_forall_not_isCartanInvolution
     (h : ∀ θ : L ≃ₗ⁅ℝ⁆ L, ¬ θ.IsCartanInvolution) : realRank L = 0 :=
   Nat.eq_zero_of_le_zero (realRank_le_iff.mpr fun θ hθ ↦ absurd hθ (h θ))
 
-/-- A real Lie algebra that is not semisimple has real rank `0`. -/
+/-- A real Lie algebra that is not semisimple has real rank $`0`. -/
 theorem realRank_eq_zero_of_not_isSemisimple (h : ¬ IsSemisimple ℝ L) : realRank L = 0 :=
   realRank_eq_zero_of_forall_not_isCartanInvolution fun _ hθ ↦ h hθ.isSemisimple
 
@@ -160,15 +170,15 @@ theorem realRank_congr {L' : Type*} [LieRing L'] [LieAlgebra ℝ L'] (e : L ≃�
     realRank L = realRank L' := by
   rw [realRank_def, realRank_def, (subset_of_equiv e).antisymm (subset_of_equiv e.symm)]
 
-/-- A real Lie algebra with negative definite Killing form, a compact one, has real rank `0`:
-for every Cartan involution `𝔭 = 0`. -/
+/-- A real Lie algebra with negative definite Killing form, a compact one, has real rank $`0`:
+for every Cartan involution $`\mathfrak{p} = 0`. -/
 theorem realRank_eq_zero_of_killingForm_neg (h : ∀ x : L, x ≠ 0 → killingForm ℝ L x x < 0) :
     realRank L = 0 := by
   refine Nat.eq_zero_of_le_zero (realRank_le_iff.mpr fun θ hθ 𝔞 h𝔞 ↦ ?_)
   have h𝔞0 : 𝔞 = ⊥ := eq_bot_iff.mpr (h𝔞.le_cartanP.trans (hθ.cartanP_eq_bot_iff.mpr h).le)
   rw [h𝔞0, finrank_bot]
 
-/-- Given a Cartan involution, a real Lie algebra has real rank `0` exactly when its Killing form
+/-- Given a Cartan involution, a real Lie algebra has real rank $`0` exactly when its Killing form
 is negative definite, that is, when it is compact. -/
 theorem realRank_eq_zero_iff_of_isCartanInvolution {θ : L ≃ₗ⁅ℝ⁆ L} (hθ : θ.IsCartanInvolution) :
     realRank L = 0 ↔ ∀ x : L, x ≠ 0 → killingForm ℝ L x x < 0 := by
@@ -228,7 +238,7 @@ private theorem add_realRank_le_realRank_prod {θ : L ≃ₗ⁅ℝ⁆ L} (hθ : 
     _ ≤ finrank ℝ 𝔄 := Submodule.finrank_mono hle
     _ ≤ realRank (L × L') := finrank_le_realRank (hθ₁.prodCongr hθ₂) h𝔄
 
-/-- **The real rank is additive over products** of real Lie algebras with nondegenerate Killing
+/-- *The real rank is additive over products* of real Lie algebras with nondegenerate Killing
 form. -/
 theorem realRank_prod [IsKilling ℝ L] [IsKilling ℝ L'] :
     realRank (L × L') = realRank L + realRank L' :=

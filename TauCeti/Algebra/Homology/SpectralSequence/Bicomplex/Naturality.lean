@@ -7,50 +7,55 @@ module
 
 public import TauCeti.Algebra.Homology.SpectralSequence.Bicomplex.Basic
 public import TauCeti.Algebra.Homology.SpectralSequence.Filtered.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the spectral sequences of a first-quadrant bicomplex
 
-A morphism `φ : K ⟶ L` of first-quadrant bicomplexes induces a morphism of total complexes which
-sends the rows `< q` of `K` into the rows `< q` of `L` (`HomologicalComplex₂.rowFiltration_factors`,
-through `HomologicalComplex₂.mapTotalRowsGE`). It therefore induces a morphism of the filtration
-functors of the row filtrations (`HomologicalComplex₂.rowFiltrationFunctorMap`), of
-their spectral objects (`HomologicalComplex₂.rowFiltrationSpectralObjectMap`) and of their spectral
-sequences (`HomologicalComplex₂.rowFiltrationSpectralSequenceMap`), compatibly with identities and
-composition. On the abutment, identified with the homology of the total complex by
-`HomologicalComplex₂.rowFiltrationAbutmentIso`, the morphism of spectral objects is the map induced
-on homology by the morphism of total complexes
-(`HomologicalComplex₂.rowFiltrationSpectralObjectMap_abutment_naturality`).
+A morphism $`\varphi : K \longrightarrow L` of first-quadrant bicomplexes induces a morphism of
+total complexes which sends the rows $`< q` of $`K` into the rows $`< q` of $`L`
+({forward}`HomologicalComplex₂.rowFiltration_factors`, through
+{name}`HomologicalComplex₂.mapTotalRowsGE`). It therefore induces a morphism of the filtration
+functors of the row filtrations ({forward}`HomologicalComplex₂.rowFiltrationFunctorMap`), of their
+spectral objects ({forward}`HomologicalComplex₂.rowFiltrationSpectralObjectMap`) and of their
+spectral sequences ({forward}`HomologicalComplex₂.rowFiltrationSpectralSequenceMap`), compatibly
+with identities and composition. On the abutment, identified with the homology of the total complex
+by {name}`HomologicalComplex₂.rowFiltrationAbutmentIso`, the morphism of spectral objects is the map
+induced on homology by the morphism of total complexes
+({forward}`HomologicalComplex₂.rowFiltrationSpectralObjectMap_abutment_naturality`).
 
 Applied to the flipped morphism, this gives the same for the column filtrations; on the abutment,
-identified by `HomologicalComplex₂.columnFiltrationAbutmentIso`, it is again the map induced on
-the homology of the original total complexes
-(`HomologicalComplex₂.columnFiltrationSpectralObjectMap_abutment_naturality`).
+identified by {name}`HomologicalComplex₂.columnFiltrationAbutmentIso`, it is again the map induced
+on the homology of the original total complexes
+({forward}`HomologicalComplex₂.columnFiltrationSpectralObjectMap_abutment_naturality`).
 
 On the first page, identified with the homology of the rows, the morphism of spectral sequences is
 the map induced in homology by the morphisms of rows
-(`HomologicalComplex₂.rowFiltrationSpectralSequenceFirstPageXIso_hom_naturality`). This comes from
-the naturality of the identification of the graded pieces of the row filtration with the rows
-(`HomologicalComplex₂.rowFiltrationGradedIso_hom_naturality`). For the column filtrations, it is
-the map induced in homology by the components `φ.f p` on the columns
-(`HomologicalComplex₂.columnFiltrationSpectralSequenceFirstPageXIso_hom_naturality`).
+({forward}`HomologicalComplex₂.rowFiltrationSpectralSequenceFirstPageXIso_hom_naturality`). This
+comes from the naturality of the identification of the graded pieces of the row filtration with the
+rows ({forward}`HomologicalComplex₂.rowFiltrationGradedIso_hom_naturality`). For the column
+filtrations, it is the map induced in homology by the components $`\varphi_p` of $`\varphi`
+on the columns
+({forward}`HomologicalComplex₂.columnFiltrationSpectralSequenceFirstPageXIso_hom_naturality`).
 
 ## Main definitions and results
 
-* `HomologicalComplex₂.rowFiltrationFunctorMap`,
-  `HomologicalComplex₂.rowFiltrationSpectralObjectMap`,
-  `HomologicalComplex₂.rowFiltrationSpectralSequenceMap`: the induced morphisms, compatible
+* {forward}`HomologicalComplex₂.rowFiltrationFunctorMap`,
+  {forward}`HomologicalComplex₂.rowFiltrationSpectralObjectMap`,
+  {forward}`HomologicalComplex₂.rowFiltrationSpectralSequenceMap`: the induced morphisms, compatible
   with identities and composition, and their column versions
-  `HomologicalComplex₂.columnFiltrationSpectralObjectMap`,
-  `HomologicalComplex₂.columnFiltrationSpectralSequenceMap`, the latter described by
-  `HomologicalComplex₂.columnFiltrationSpectralSequenceMap_eq`.
-* `HomologicalComplex₂.rowFiltrationSpectralObjectMap_abutment_naturality`,
-  `HomologicalComplex₂.columnFiltrationSpectralObjectMap_abutment_naturality`: the induced
+  {forward}`HomologicalComplex₂.columnFiltrationSpectralObjectMap`,
+  {forward}`HomologicalComplex₂.columnFiltrationSpectralSequenceMap`, the latter described by
+  {forward}`HomologicalComplex₂.columnFiltrationSpectralSequenceMap_eq`.
+* {forward}`HomologicalComplex₂.rowFiltrationSpectralObjectMap_abutment_naturality`,
+  {forward}`HomologicalComplex₂.columnFiltrationSpectralObjectMap_abutment_naturality`: the induced
   morphisms on the abutments.
-* `HomologicalComplex₂.rowFiltrationSpectralSequenceFirstPageXIsoTotalRow_hom_naturality`,
-  `HomologicalComplex₂.rowFiltrationSpectralSequenceFirstPageXIso_hom_naturality`,
-  `HomologicalComplex₂.columnFiltrationSpectralSequenceFirstPageXIso_hom_naturality`: the induced
-  morphisms on the first pages.
+* {forward}`HomologicalComplex₂.rowFiltrationSpectralSequenceFirstPageXIsoTotalRow_hom_naturality`,
+  {forward}`HomologicalComplex₂.rowFiltrationSpectralSequenceFirstPageXIso_hom_naturality`,
+  {forward}`HomologicalComplex₂.columnFiltrationSpectralSequenceFirstPageXIso_hom_naturality`: the
+  induced morphisms on the first pages.
 -/
 
 public section
@@ -65,7 +70,7 @@ variable {C : Type*} [Category* C] [Abelian C]
 
 variable {K L M : HomologicalComplex₂ C (down ℕ) (down ℕ)} (φ : K ⟶ L) (ψ : L ⟶ M)
 
-/-- A morphism of bicomplexes sends the rows `< q` of the total complex into the rows `< q`. -/
+/-- A morphism of bicomplexes sends the rows $`< q` of the total complex into the rows $`< q`. -/
 lemma rowFiltration_factors (q : ℤ) :
     (L.rowFiltration q).Factors ((K.rowFiltration q).arrow ≫
       HomologicalComplex.extendMap (total.map φ (down ℕ)) embeddingDownNat) := by
@@ -94,7 +99,7 @@ lemma rowFiltrationFunctorMap_app_comp (a : EInt) :
         HomologicalComplex.extendMap (total.map φ (down ℕ)) embeddingDownNat :=
   CochainComplex.filtrationFunctorMap_app_comp _ _ a
 
-/-- The morphism `HomologicalComplex₂.rowFiltrationFunctorMap φ` is the morphism of filtration
+/-- The morphism {lean}`HomologicalComplex₂.rowFiltrationFunctorMap φ` is the morphism of filtration
 functors induced by the morphism of total complexes. -/
 lemma rowFiltrationFunctorMap_def :
     rowFiltrationFunctorMap φ =
@@ -161,8 +166,8 @@ abbrev columnFiltrationSpectralSequenceMap :
     K.columnFiltrationSpectralSequence ⟶ L.columnFiltrationSpectralSequence :=
   rowFiltrationSpectralSequenceMap ((flipFunctor C _ _).map φ)
 
-/-- The morphism of the spectral sequences of the column filtrations is that of the row
-filtrations along the morphism `K.flip ⟶ L.flip` of flipped bicomplexes induced by `φ`. -/
+/-- The morphism of the spectral sequences of the column filtrations is that of the row filtrations
+along the morphism {lean}`K.flip ⟶ L.flip` of flipped bicomplexes induced by {lean}`φ`. -/
 lemma columnFiltrationSpectralSequenceMap_eq :
     columnFiltrationSpectralSequenceMap φ =
       rowFiltrationSpectralSequenceMap (K := K.flip) (L := L.flip) ((flipFunctor C _ _).map φ) :=
@@ -197,9 +202,9 @@ lemma columnFiltrationSpectralSequenceMap_comp :
     rowFiltrationSpectralSequenceMap_comp]
 
 open CochainComplex in
-/-- **Naturality on the abutment.** Through `HomologicalComplex₂.rowFiltrationAbutmentIso`, the
-morphism of spectral objects induced by `φ` is, on the abutment in degree `-n`, the map induced on
-the homology of the total complexes in degree `n`. -/
+/-- *Naturality on the abutment.* Through {name}`HomologicalComplex₂.rowFiltrationAbutmentIso`, the
+morphism of spectral objects induced by {lean}`φ` is, on the abutment in degree $`-n`, the map
+induced on the homology of the total complexes in degree {lean}`n`. -/
 @[reassoc]
 lemma rowFiltrationSpectralObjectMap_abutment_naturality (n : ℕ) :
     ((rowFiltrationSpectralObjectMap φ).hom (-n)).app
@@ -211,10 +216,10 @@ lemma rowFiltrationSpectralObjectMap_abutment_naturality (n : ℕ) :
   simpa only [Iso.trans_hom] using
     filtrationAbutmentIso_trans_extendHomologyIso_hom_naturality _ _ _ _
 
-/-- **Naturality on the abutment of the column filtration.** Through
-`HomologicalComplex₂.columnFiltrationAbutmentIso`, the morphism of spectral objects of the column
-filtrations induced by `φ` is, on the abutment in degree `-n`, the map induced on the homology of
-the total complexes in degree `n`. -/
+/-- *Naturality on the abutment of the column filtration.* Through
+{name}`HomologicalComplex₂.columnFiltrationAbutmentIso`, the morphism of spectral objects of the
+column filtrations induced by {lean}`φ` is, on the abutment in degree $`-n`, the map induced on the
+homology of the total complexes in degree {lean}`n`. -/
 @[reassoc]
 lemma columnFiltrationSpectralObjectMap_abutment_naturality (n : ℕ) :
     ((columnFiltrationSpectralObjectMap φ).hom (-n)).app
@@ -234,9 +239,10 @@ lemma columnFiltrationSpectralObjectMap_abutment_naturality (n : ℕ) :
 
 /-! ### The first page -/
 
-/-- The identification `HomologicalComplex₂.rowFiltrationGradedIso` of the graded pieces of the row
-filtration with the rows is natural: the morphism of graded pieces induced by
-`HomologicalComplex₂.rowFiltrationFunctorMap φ` is the morphism of rows `mapTotalRow s φ`. -/
+/-- The identification {name}`HomologicalComplex₂.rowFiltrationGradedIso` of the graded pieces of
+the row filtration with the rows is natural: the morphism of graded pieces induced by
+{lean}`HomologicalComplex₂.rowFiltrationFunctorMap φ` is the morphism of rows
+{lean}`mapTotalRow s φ`. -/
 @[reassoc]
 lemma rowFiltrationGradedIso_hom_naturality (s : ℕ) :
     cokernel.map
@@ -259,9 +265,10 @@ lemma rowFiltrationGradedIso_hom_naturality (s : ℕ) :
     ← HomologicalComplex.extendMap_comp, ← HomologicalComplex.extendMap_comp,
     toTotalRowsGE_naturality]
 
-/-- **The morphism of spectral sequences of the row filtrations on the first page**, through the
-identifications `HomologicalComplex₂.rowFiltrationSpectralSequenceFirstPageXIsoTotalRow`: it is the
-map induced in homology by the morphism of rows `HomologicalComplex₂.mapTotalRow s φ`. -/
+/-- *The morphism of spectral sequences of the row filtrations on the first page*, through the
+identifications {name}`HomologicalComplex₂.rowFiltrationSpectralSequenceFirstPageXIsoTotalRow`: it
+is the map induced in homology by the morphism of rows {lean}`HomologicalComplex₂.mapTotalRow s φ`.
+-/
 @[reassoc]
 lemma rowFiltrationSpectralSequenceFirstPageXIsoTotalRow_hom_naturality (p : ℤ) (s : ℕ) :
     ((rowFiltrationSpectralSequenceMap φ).hom 2).f (p, s) ≫
@@ -276,9 +283,10 @@ lemma rowFiltrationSpectralSequenceFirstPageXIsoTotalRow_hom_naturality (p : ℤ
     ← HomologicalComplex.homologyMap_comp, rowFiltrationGradedIso_hom_naturality,
     HomologicalComplex.homologyMap_comp, Category.assoc]
 
-/-- **The morphism of spectral sequences of the row filtrations on the first page**: through the
-identifications `HomologicalComplex₂.rowFiltrationSpectralSequenceFirstPageXIso` of the first pages
-with the homology of the rows, it is the map induced in homology by the morphism of rows `s`. -/
+/-- *The morphism of spectral sequences of the row filtrations on the first page*: through the
+identifications {name}`HomologicalComplex₂.rowFiltrationSpectralSequenceFirstPageXIso` of the first
+pages with the homology of the rows, it is the map induced in homology by the morphism of rows
+{lean}`s`. -/
 @[reassoc]
 lemma rowFiltrationSpectralSequenceFirstPageXIso_hom_naturality (p : ℤ) (s k : ℕ)
     (hp : p + 2 * s + k = 0) :
@@ -292,10 +300,10 @@ lemma rowFiltrationSpectralSequenceFirstPageXIso_hom_naturality (p : ℤ) (s k :
     HomologicalComplex.extendHomologyIso_hom_naturality_assoc,
     totalRowHomologyIso_hom_naturality, Category.assoc]
 
-/-- **The morphism of spectral sequences of the column filtrations on the first page**: through
-the identifications `HomologicalComplex₂.columnFiltrationSpectralSequenceFirstPageXIso` of the
+/-- *The morphism of spectral sequences of the column filtrations on the first page*: through
+the identifications {name}`HomologicalComplex₂.columnFiltrationSpectralSequenceFirstPageXIso` of the
 first pages with the homology of the columns, it is the map induced in homology by the component
-`φ.f p` of `φ` on the columns `p`. -/
+{lean}`φ.f p` of {lean}`φ` on the columns {lean}`p`. -/
 @[reassoc]
 lemma columnFiltrationSpectralSequenceFirstPageXIso_hom_naturality (p k : ℕ) :
     ((columnFiltrationSpectralSequenceMap φ).hom 2).f (-(k : ℤ) - 2 * p, p) ≫

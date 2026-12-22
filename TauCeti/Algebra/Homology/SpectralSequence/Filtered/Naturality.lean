@@ -11,77 +11,87 @@ public import TauCeti.Algebra.Homology.SpectralObject.Naturality
 public import TauCeti.Algebra.Homology.SpectralObject.SpectralSequenceMap
 public import TauCeti.Algebra.Homology.SpectralSequence.Filtered.Convergence
 public import TauCeti.Algebra.Homology.SpectralSequence.Filtered.Page
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the spectral object and spectral sequence of a filtered complex
 
-A natural transformation `α : F ⟶ G` of functors `ι ⥤ CochainComplex C ℤ` induces a morphism of
-spectral objects `CochainComplex.spectralObjectMap α` (in
-`TauCeti.Algebra.Homology.SpectralSequence.Filtered.SpectralObject`), which on `H^n(f)` is the map
-in cohomology of the induced morphism of mapping cones. When `F.map f` and `G.map f` are
+A natural transformation $`\alpha : F \longrightarrow G` of functors from $`\iota` to cochain
+complexes in $`C` indexed by $`\mathbb{Z}` induces a morphism of spectral objects
+{name}`CochainComplex.spectralObjectMap` $`\alpha` (in
+{module}`TauCeti.Algebra.Homology.SpectralSequence.Filtered.SpectralObject`), which on $`H^n(f)` is
+the map in cohomology of the induced morphism of mapping cones. When $`F(f)` and $`G(f)` are
 monomorphisms, for instance for a morphism of filtrations, it is the map in cohomology of the
 induced morphism of cokernels, that is, of graded pieces
-(`CochainComplex.spectralObjectMap_hom_app_spectralObjectHIsoCokernel_hom`).
+({forward}`CochainComplex.spectralObjectMap_hom_app_spectralObjectHIsoCokernel_hom`).
 
-A morphism of complexes `f : K ⟶ L` sending each piece `F n` of an increasing filtration of `K`
-into the piece `G n` of an increasing filtration of `L` induces a morphism of their functors
-`CochainComplex.filtrationFunctorMap f hf : filtrationFunctor F hF ⟶ filtrationFunctor G hG`,
-compatibly with identities and composition, and hence, through `spectralObjectMap`, a morphism of
-their spectral sequences. On the first page, whose objects are the cohomology of graded pieces,
+A morphism of complexes $`f : K \longrightarrow L` sending each piece $`F(n)` of an increasing
+filtration of $`K` into the piece $`G(n)` of an increasing filtration of $`L` induces a morphism of
+their functors {forward}`CochainComplex.filtrationFunctorMap` of $`f` and the factorization
+hypothesis hf, a morphism from {name}`CochainComplex.filtrationFunctor` of $`F` and hF to
+{name}`CochainComplex.filtrationFunctor` of $`G` and hG, compatibly with identities and composition,
+and hence, through {name (full := CochainComplex.spectralObjectMap)}`spectralObjectMap`, a morphism
+of their spectral sequences. On the first page, whose objects are the cohomology of graded pieces,
 that morphism is the map in cohomology of the induced morphisms of graded pieces
-(`CochainComplex.spectralSequenceFirstPageXIsoCokernel_hom_naturality`).
-On a later page `r`, whose object at `(p, q)` is represented by elements of the cohomology of the
-quotient `F_{q+1}/F_{q-r+2}` (in `TauCeti.Algebra.Homology.SpectralSequence.Filtered.Page`), the
-morphism sends the element represented by `x` to the element represented by the image of `x` under
-the induced morphism of quotients (`CochainComplex.toSpectralSequencePageX_naturality`), and
-dually through the embeddings (`CochainComplex.fromSpectralSequencePageX_naturality`). On the
-abutment, identified with the cohomology of the filtered complex by `filtrationAbutmentIso`, the
-morphism of spectral objects is the map in cohomology of the morphism of complexes
-(`CochainComplex.spectralObjectMap_filtrationFunctorMap_hom_app_comp_filtrationAbutmentIso_hom`),
-and on the pieces of the image filtrations it is the map `H^n(F_q) ⟶ H^n(G_q)`
-(`CochainComplex.toFiltrationAbutmentFiltration_naturality`). For finite filtrations, the morphism
-of spectral sequences induced by a morphism of filtrations is the induced map on the graded pieces
-of the abutments (`CochainComplex.filtrationSpectralSequencePageXIsoGradedOfFinite_hom_naturality`).
+({forward}`CochainComplex.spectralSequenceFirstPageXIsoCokernel_hom_naturality`). On a later page
+$`r`, whose object at $`(p, q)` is represented by elements of the cohomology of the quotient
+$`F_{q+1}/F_{q-r+2}` (in {module}`TauCeti.Algebra.Homology.SpectralSequence.Filtered.Page`), the
+morphism sends the element represented by $`x` to the element represented by the image of $`x` under
+the induced morphism of quotients ({forward}`CochainComplex.toSpectralSequencePageX_naturality`),
+and dually through the embeddings ({forward}`CochainComplex.fromSpectralSequencePageX_naturality`).
+On the abutment, identified with the cohomology of the filtered complex by
+{name (full := CochainComplex.filtrationAbutmentIso)}`filtrationAbutmentIso`, the morphism of
+spectral objects is the map in cohomology of the morphism of complexes
+({forward}`CochainComplex.spectralObjectMap_filtrationFunctorMap_hom_app_comp_filtrationAbutmentIso_hom`),
+and on the pieces of the image filtrations it is the map $`H^n(F_q) \longrightarrow H^n(G_q)`
+({forward}`CochainComplex.toFiltrationAbutmentFiltration_naturality`). For finite filtrations, the
+morphism of spectral sequences induced by a morphism of filtrations is the induced map on the graded
+pieces of the abutments
+({forward}`CochainComplex.filtrationSpectralSequencePageXIsoGradedOfFinite_hom_naturality`).
 
-A natural transformation whose components are quasi-isomorphisms induces an isomorphism of
-spectral objects (`CochainComplex.isIso_spectralObjectMap`): on each `H^n(f)` it is the map in
+A natural transformation whose components are quasi-isomorphisms induces an isomorphism of spectral
+objects ({forward}`CochainComplex.isIso_spectralObjectMap`): on each $`H^n(f)` it is the map in
 cohomology of a morphism of mapping cones, which is a quasi-isomorphism by the five lemma
-(`CochainComplex.mappingCone.quasiIso_map`).
+({name}`CochainComplex.mappingCone.quasiIso_map`).
 
 ## Main definitions
 
-* `CochainComplex.filtrationFunctorMap`: the morphism of filtration functors induced by a
+* {forward}`CochainComplex.filtrationFunctorMap`: the morphism of filtration functors induced by a
   morphism of filtered complexes.
 
 ## Main results
 
-* `CochainComplex.isIso_spectralObjectMap`: a natural transformation by quasi-isomorphisms induces
-  an isomorphism of spectral objects.
-* `CochainComplex.spectralObjectMap_hom_app_spectralObjectHIsoCokernel_hom`: on graded pieces,
-  the morphism of spectral objects is the map in cohomology of the morphism of cokernels.
-* `CochainComplex.spectralObjectMap_hom_app_spectralObjectHBotIso_hom`: on `H^n(⊥ ≤ a)`, when
-  the objects at `⊥` are zero, the morphism of spectral objects is the map in cohomology of the
-  component at `a`.
-* `CochainComplex.spectralSequenceFirstPageXIsoCokernel_hom_naturality`:
+* {forward}`CochainComplex.isIso_spectralObjectMap`: a natural transformation by quasi-isomorphisms
+  induces an isomorphism of spectral objects.
+* {forward}`CochainComplex.spectralObjectMap_hom_app_spectralObjectHIsoCokernel_hom`: on graded
+  pieces, the morphism of spectral objects is the map in cohomology of the morphism of cokernels.
+* {forward}`CochainComplex.spectralObjectMap_hom_app_spectralObjectHBotIso_hom`: on
+  $`H^n(\bot \le a)`, when the objects at {lean}`(⊥ : EInt)` are zero, the morphism of spectral
+  objects is the map in cohomology of the component at $`a`.
+* {forward}`CochainComplex.spectralSequenceFirstPageXIsoCokernel_hom_naturality`:
   on the first page, the morphism of spectral sequences is the map in cohomology of the morphism
   of graded pieces.
-* `CochainComplex.toSpectralSequencePageX_naturality`,
-  `CochainComplex.fromSpectralSequencePageX_naturality`: on every page `r ≥ 2`, the morphism of
-  spectral sequences is the map in cohomology of the morphism of quotients, on representatives and
-  through the embeddings.
-* `CochainComplex.filtrationFunctorMap_id`, `CochainComplex.filtrationFunctorMap_comp`:
-  functoriality of `filtrationFunctorMap`.
-* `CochainComplex.quasiIso_filtrationFunctorMap_app`: a quasi-isomorphism of filtered complexes
-  restricting to quasi-isomorphisms of the stages indexed by `ℤ` does so on all stages.
-* `CochainComplex.spectralObjectMap_filtrationFunctorMap_hom_app_comp_filtrationAbutmentIso_hom`:
+* {forward}`CochainComplex.toSpectralSequencePageX_naturality`,
+  {forward}`CochainComplex.fromSpectralSequencePageX_naturality`: on every page $`r \ge 2`, the
+  morphism of spectral sequences is the map in cohomology of the morphism of quotients, on
+  representatives and through the embeddings.
+* {forward}`CochainComplex.filtrationFunctorMap_id`,
+  {forward}`CochainComplex.filtrationFunctorMap_comp`: functoriality of
+  {forward (full := CochainComplex.filtrationFunctorMap)}`filtrationFunctorMap`.
+* {forward}`CochainComplex.quasiIso_filtrationFunctorMap_app`: a quasi-isomorphism of filtered
+  complexes restricting to quasi-isomorphisms of the stages indexed by $`\mathbb{Z}` does so on all
+  stages.
+* {forward}`CochainComplex.spectralObjectMap_filtrationFunctorMap_hom_app_comp_filtrationAbutmentIso_hom`:
   on the abutment, the morphism of spectral objects is the map in cohomology of the morphism of
   complexes.
-* `CochainComplex.filtrationAbutmentIso_trans_extendHomologyIso_hom_naturality`: the same for
-  complexes extended along an embedding of complex shapes, through the identification of the
+* {forward}`CochainComplex.filtrationAbutmentIso_trans_extendHomologyIso_hom_naturality`: the same
+  for complexes extended along an embedding of complex shapes, through the identification of the
   abutment with the homology of the unextended complex.
-* `CochainComplex.toFiltrationAbutmentFiltration_naturality`,
-  `CochainComplex.filtrationSpectralSequencePageXIsoGradedOfFinite_hom_naturality`: naturality of
-  the filtration of the abutment and of strong convergence for finite filtrations.
+* {forward}`CochainComplex.toFiltrationAbutmentFiltration_naturality`,
+  {forward}`CochainComplex.filtrationSpectralSequencePageXIsoGradedOfFinite_hom_naturality`:
+  naturality of the filtration of the abutment and of strong convergence for finite filtrations.
 -/
 
 public section
@@ -93,8 +103,8 @@ namespace CochainComplex
 variable {C : Type*} [Category* C] [Abelian C] {ι : Type*} [Category* ι]
   {F G : ι ⥤ CochainComplex C ℤ}
 
-/-- On `H^n(f)`, for monomorphisms `F.map f` and `G.map f`, the morphism of spectral objects
-induced by `α` is the map in cohomology of the induced morphism of cokernels. -/
+/-- On $`H^n(f)`, for monomorphisms {lean}`F.map f` and {lean}`G.map f`, the morphism of spectral
+objects induced by {lean}`α` is the map in cohomology of the induced morphism of cokernels. -/
 lemma spectralObjectMap_hom_app_spectralObjectHIsoCokernel_hom (α : F ⟶ G) {i j : ι}
     (f : i ⟶ j) [Mono (F.map f)] [Mono (G.map f)] (n : ℤ) :
     ((spectralObjectMap α).hom n).app (mk₁ f) ≫ (spectralObjectHIsoCokernel G f n).hom =
@@ -118,9 +128,9 @@ lemma spectralObjectMap_hom_app_spectralObjectHIsoCokernel_hom (α : F ⟶ G) {i
     (Category.assoc _ _ _).trans <|
     (congrArg ((spectralObjectHIso F f n).hom ≫ ·) key).trans (Category.assoc _ _ _).symm
 
-/-- Through `spectralObjectHBotIso`, which identifies `H^n(⊥ ≤ a)` with `H^n` of the object at
-`a` when the object at `⊥` is zero, the morphism of spectral objects induced by `α` is the map in
-cohomology of `α.app a`. -/
+/-- Through {name}`spectralObjectHBotIso`, which identifies $`H^n(\bot \le a)` with $`H^n` of the
+object at {lean}`a` when the object at {lean}`(⊥ : EInt)` is zero, the morphism of spectral objects
+induced by {lean}`α` is the map in cohomology of {lean}`α.app a`. -/
 @[reassoc]
 lemma spectralObjectMap_hom_app_spectralObjectHBotIso_hom {F G : EInt ⥤ CochainComplex C ℤ}
     (hF : IsZero (F.obj ⊥)) (hG : IsZero (G.obj ⊥)) (α : F ⟶ G) (a : EInt) (n : ℤ) :
@@ -136,9 +146,9 @@ lemma spectralObjectMap_hom_app_spectralObjectHBotIso_hom {F G : EInt ⥤ Cochai
   rw [← cancel_epi (cokernel.π _)]
   simp
 
-/-- **A quasi-isomorphism of functors to cochain complexes induces an isomorphism of spectral
-objects.** If every component of `α : F ⟶ G` is a quasi-isomorphism, then `spectralObjectMap α`
-is an isomorphism. -/
+/-- *A quasi-isomorphism of functors to cochain complexes induces an isomorphism of spectral
+objects.* If every component of $`\alpha : F \longrightarrow G` is a quasi-isomorphism, then
+{lean}`spectralObjectMap α` is an isomorphism. -/
 instance isIso_spectralObjectMap (α : F ⟶ G) [∀ i, QuasiIso (α.app i)] :
     IsIso (spectralObjectMap α) := by
   refine Abelian.SpectralObject.isIso_of_isIso_hom_app _ fun n i j f ↦ ?_
@@ -153,9 +163,9 @@ variable {K L N : CochainComplex C ℤ} {F : ℤ → Subobject K} {hF : Monotone
   {G : ℤ → Subobject L} {hG : Monotone G} {H : ℤ → Subobject N} {hH : Monotone H}
 
 variable (hF hG) in
-/-- **The morphism of filtration functors induced by a morphism of filtered complexes**: a
-morphism `f : K ⟶ L` sending each piece `F n` into `G n` restricts to morphisms
-`F n ⟶ G n`, natural in `n`. -/
+/-- *The morphism of filtration functors induced by a morphism of filtered complexes*: a
+morphism $`f : K \longrightarrow L` sending each piece $`F(n)` into $`G(n)` restricts to morphisms
+$`F n \longrightarrow G n`, natural in $`n`. -/
 noncomputable def filtrationFunctorMap (f : K ⟶ L) (hf : ∀ n, (G n).Factors ((F n).arrow ≫ f)) :
     filtrationFunctor F hF ⟶ filtrationFunctor G hG where
   app a := (filtrationFunctorObjIso F hF a).hom ≫
@@ -169,7 +179,7 @@ noncomputable def filtrationFunctorMap (f : K ⟶ L) (hf : ∀ n, (G n).Factors 
     rw [← Category.assoc, filtrationFunctor_map_comp_objIso_hom, Category.assoc,
       ← Category.assoc _ _ f, Subobject.ofLE_arrow]
 
-/-- The components of `filtrationFunctorMap f hf` are the restrictions of `f`. -/
+/-- The components of {lean}`filtrationFunctorMap hF hG f hf` are the restrictions of {lean}`f`. -/
 @[reassoc (attr := simp)]
 lemma filtrationFunctorMap_app_comp (f : K ⟶ L) (hf : ∀ n, (G n).Factors ((F n).arrow ≫ f))
     (a : EInt) :
@@ -178,7 +188,7 @@ lemma filtrationFunctorMap_app_comp (f : K ⟶ L) (hf : ∀ n, (G n).Factors ((F
       (filtrationFunctorObjIso F hF a).hom ≫ (filtrationEInt F a).arrow ≫ f := by
   simp [filtrationFunctorMap]
 
-/-- `filtrationFunctorMap` only depends on the morphism of complexes. -/
+/-- {name}`filtrationFunctorMap` only depends on the morphism of complexes. -/
 lemma filtrationFunctorMap_congr {f f' : K ⟶ L} (e : f = f')
     (hf : ∀ n, (G n).Factors ((F n).arrow ≫ f)) :
     filtrationFunctorMap hF hG f hf = filtrationFunctorMap hF hG f' (e ▸ hf) := by
@@ -195,7 +205,7 @@ lemma filtrationFunctorMap_id (hf : ∀ n, (F n).Factors ((F n).arrow ≫ 𝟙 K
     NatTrans.id_app, Category.id_comp, Category.comp_id]
 
 /-- A composite of morphisms of filtered complexes induces the composite of the morphisms of
-filtration functors.  Not `@[simp]`: the intermediate filtration cannot be inferred from the
+filtration functors.  Not {attr}`@[simp]`: the intermediate filtration cannot be inferred from the
 left-hand side. -/
 lemma filtrationFunctorMap_comp (f : K ⟶ L) (g : L ⟶ N)
     (hf : ∀ n, (G n).Factors ((F n).arrow ≫ f)) (hg : ∀ n, (H n).Factors ((G n).arrow ≫ g))
@@ -208,8 +218,9 @@ lemma filtrationFunctorMap_comp (f : K ⟶ L) (g : L ⟶ N)
     NatTrans.comp_app, Category.assoc, filtrationFunctorMap_app_comp,
     filtrationFunctorMap_app_comp_assoc]
 
-/-- The stage at `⊤` of the morphism of filtration functors induced by `f : K ⟶ L` is a
-quasi-isomorphism exactly when `f` is: the stages at `⊤` are `K` and `L`. -/
+/-- The stage at {lean}`(⊤ : EInt)` of the morphism of filtration functors induced by
+$`f : K \longrightarrow L` is a quasi-isomorphism exactly when {lean}`f` is: the stages at
+{lean}`(⊤ : EInt)` are {lean}`K` and {lean}`L`. -/
 lemma quasiIso_filtrationFunctorMap_app_top_iff (f : K ⟶ L)
     (hf : ∀ n, (G n).Factors ((F n).arrow ≫ f)) :
     QuasiIso ((filtrationFunctorMap hF hG f hf).app ⊤) ↔ QuasiIso f := by
@@ -221,9 +232,10 @@ lemma quasiIso_filtrationFunctorMap_app_top_iff (f : K ⟶ L)
     ((filtrationFunctorObjIso G hG ⊤).hom ≫ (filtrationEInt G ⊤).arrow),
     filtrationFunctorMap_app_comp, ← Category.assoc, quasiIso_iff_comp_left]
 
-/-- A quasi-isomorphism of filtered complexes `f : K ⟶ L` which restricts to quasi-isomorphisms
-`F n ⟶ G n` on every stage restricts to quasi-isomorphisms on every stage indexed by `EInt`: the
-stages at `⊥` are zero and those at `⊤` are `K` and `L`. -/
+/-- A quasi-isomorphism of filtered complexes $`f : K \longrightarrow L` which restricts to
+quasi-isomorphisms $`F n \longrightarrow G n` on every stage restricts to quasi-isomorphisms on
+every stage indexed by {name}`EInt`: the stages at {lean}`(⊥ : EInt)` are zero and those at
+{lean}`(⊤ : EInt)` are {lean}`K` and {lean}`L`. -/
 lemma quasiIso_filtrationFunctorMap_app (f : K ⟶ L) (hf : ∀ n, (G n).Factors ((F n).arrow ≫ f))
     [QuasiIso f] (h : ∀ n : ℤ, QuasiIso ((filtrationFunctorMap hF hG f hf).app n)) (a : EInt) :
     QuasiIso ((filtrationFunctorMap hF hG f hf).app a) := by
@@ -236,9 +248,9 @@ lemma quasiIso_filtrationFunctorMap_app (f : K ⟶ L) (hf : ∀ n, (G n).Factors
   | coe n => exact h n
   | top => exact (quasiIso_filtrationFunctorMap_app_top_iff f hf).2 inferInstance
 
-/-- **The induced morphism on the abutment.** Through `filtrationAbutmentIso`, which identifies
-the abutment `H^n(⊥ ≤ ⊤)` with `H^n(K)`, the morphism of spectral objects induced by a morphism
-`f : K ⟶ L` of filtered complexes is the map `H^n(f)`. -/
+/-- *The induced morphism on the abutment.* Through {name}`filtrationAbutmentIso`, which identifies
+the abutment $`H^n(\bot \le \top)` with $`H^n(K)`, the morphism of spectral objects induced by a
+morphism $`f : K \longrightarrow L` of filtered complexes is the map $`H^n(f)`. -/
 @[reassoc]
 lemma spectralObjectMap_filtrationFunctorMap_hom_app_comp_filtrationAbutmentIso_hom (f : K ⟶ L)
     (hf : ∀ n, (G n).Factors ((F n).arrow ≫ f)) (n : ℤ) :
@@ -260,11 +272,12 @@ variable {ι' : Type*} {c : ComplexShape ι'} (e : c.Embedding (ComplexShape.up 
   {K L : HomologicalComplex C c} {F : ℤ → Subobject (K.extend e)} {hF : Monotone F}
   {G : ℤ → Subobject (L.extend e)} {hG : Monotone G}
 
-/-- **The induced morphism on the abutment of an extended complex.** For filtered complexes
-extended from complexes `K` and `L` along an embedding `e` of complex shapes, through
-`filtrationAbutmentIso` followed by `HomologicalComplex.extendHomologyIso`, which identify the
-abutment in degree `e.f j` with the homology of `K` in degree `j`, the morphism of spectral objects
-induced by the extension of `φ : K ⟶ L` is the map induced by `φ` in homology. -/
+/-- *The induced morphism on the abutment of an extended complex.* For filtered complexes extended
+from complexes {lean}`K` and {lean}`L` along an embedding {lean}`e` of complex shapes, through
+{name}`filtrationAbutmentIso` followed by {name}`HomologicalComplex.extendHomologyIso`, which
+identify the abutment in degree {lean}`e.f j` with the homology of {lean}`K` in degree {lean}`j`,
+the morphism of spectral objects induced by the extension of $`\varphi : K \longrightarrow L` is the
+map induced by {lean}`φ` in homology. -/
 @[reassoc]
 lemma filtrationAbutmentIso_trans_extendHomologyIso_hom_naturality (φ : K ⟶ L)
     (hφ : ∀ n, (G n).Factors ((F n).arrow ≫ HomologicalComplex.extendMap φ e)) {j : ι'} {n : ℤ}
@@ -284,11 +297,12 @@ section FirstPage
 
 variable {F G : EInt ⥤ CochainComplex C ℤ}
 
-/-- **The morphism of spectral sequences on the first page.** Let `α : F ⟶ G` be a morphism of
-functors `EInt ⥤ CochainComplex C ℤ` whose transition maps `F_q ⟶ F_{q+1}` and `G_q ⟶ G_{q+1}`
-are monomorphisms. On the first page, whose object at `(p, q)` is the cohomology
-`H^{p+q}(F_{q+1}/F_q)` of a graded piece, the morphism of spectral sequences induced by `α` is the
-map in cohomology of the induced morphism of graded pieces `F_{q+1}/F_q ⟶ G_{q+1}/G_q`. -/
+/-- *The morphism of spectral sequences on the first page.* Let $`\alpha : F \longrightarrow G` be a
+morphism of functors {lean}`EInt ⥤ CochainComplex C ℤ` whose transition maps
+$`F_q \longrightarrow F_{q+1}` and $`G_q \longrightarrow G_{q+1}` are monomorphisms. On the first
+page, whose object at $`(p, q)` is the cohomology $`H^{p+q}(F_{q+1}/F_q)` of a graded piece, the
+morphism of spectral sequences induced by {lean}`α` is the map in cohomology of the induced morphism
+of graded pieces $`F_{q+1}/F_q \longrightarrow G_{q+1}/G_q`. -/
 @[reassoc]
 lemma spectralSequenceFirstPageXIsoCokernel_hom_naturality
     (α : F ⟶ G) (pq : ℤ × ℤ) (i₁ i₂ : ℤ) (hi₁ : i₁ = pq.2) (hi₂ : i₂ = pq.2 + 1) (n : ℤ)
@@ -317,11 +331,12 @@ open TauCeti (eIntHomOfLE)
 variable {F G : EInt ⥤ CochainComplex C ℤ} [∀ {a b : EInt} (f : a ⟶ b), Mono (F.map f)]
   [∀ {a b : EInt} (f : a ⟶ b), Mono (G.map f)]
 
-/-- **The morphism of spectral sequences on representatives.** Let `α : F ⟶ G` be a morphism of
-functors `EInt ⥤ CochainComplex C ℤ` whose transition maps are monomorphisms. On page `r ≥ 2`, the
-morphism of spectral sequences induced by `α` sends the element of the object at `(p, q)`
-represented by `x ∈ H^n(F_{i₂}/F_{i₀})` to the element represented by the image of `x` in
-`H^n(G_{i₂}/G_{i₀})`, where `i₀ = q - r + 2`, `i₂ = q + 1` and `n = p + q`. -/
+/-- *The morphism of spectral sequences on representatives.* Let $`\alpha : F \longrightarrow G` be
+a morphism of functors {lean}`EInt ⥤ CochainComplex C ℤ` whose transition maps are monomorphisms. On
+page $`r \ge 2`, the morphism of spectral sequences induced by {lean}`α` sends the element of the
+object at $`(p, q)` represented by $`x \in H^n(F_{i_2}/F_{i_0})` to the element represented by the
+image of $`x` in $`H^n(G_{i_2}/G_{i_0})`, where $`i_0 = q - r + 2`, $`i_2 = q + 1` and $`n = p + q`.
+-/
 @[reassoc]
 lemma toSpectralSequencePageX_naturality (α : F ⟶ G) (r : ℤ) (hr : 2 ≤ r) (pq : ℤ × ℤ)
     (i₀ i₂ : ℤ) (h₀ : i₀ = pq.2 - r + 2) (h₂ : i₂ = pq.2 + 1) (n : ℤ) (hn : n = pq.1 + pq.2) :
@@ -345,12 +360,12 @@ lemma toSpectralSequencePageX_naturality (α : F ⟶ G) (r : ℤ) (hr : 2 ≤ r)
   rw [← Iso.eq_comp_inv, Category.assoc, ← Iso.inv_comp_eq] at key
   rw [reassoc_of% key]
 
-/-- **The morphism of spectral sequences through the embeddings.** Let `α : F ⟶ G` be a morphism
-of functors `EInt ⥤ CochainComplex C ℤ` whose transition maps are monomorphisms. On page `r ≥ 2`,
-the morphism of spectral sequences induced by `α` at `(p, q)`, followed by the embedding of the
-object into `H^n(G_{i₃}/G_{i₁})`, is the embedding into `H^n(F_{i₃}/F_{i₁})` followed by the map
-in cohomology of the induced morphism of quotients, where `i₁ = q`, `i₃ = q + r - 1` and
-`n = p + q`. -/
+/-- *The morphism of spectral sequences through the embeddings.* Let $`\alpha : F \longrightarrow G`
+be a morphism of functors {lean}`EInt ⥤ CochainComplex C ℤ` whose transition maps are monomorphisms.
+On page $`r \ge 2`, the morphism of spectral sequences induced by {lean}`α` at $`(p, q)`, followed
+by the embedding of the object into $`H^n(G_{i_3}/G_{i_1})`, is the embedding into
+$`H^n(F_{i_3}/F_{i_1})` followed by the map in cohomology of the induced morphism of quotients,
+where $`i_1 = q`, $`i_3 = q + r - 1` and $`n = p + q`. -/
 @[reassoc]
 lemma fromSpectralSequencePageX_naturality (α : F ⟶ G) (r : ℤ) (hr : 2 ≤ r) (pq : ℤ × ℤ)
     (i₁ i₃ : ℤ) (h₁ : i₁ = pq.2) (h₃ : i₃ = pq.2 + r - 1) (n : ℤ) (hn : n = pq.1 + pq.2) :
@@ -379,10 +394,11 @@ section ConvergenceNaturality
 variable {K L : CochainComplex C ℤ} {F : ℤ → Subobject K} {hF : Monotone F}
   {G : ℤ → Subobject L} {hG : Monotone G}
 
-/-- **The filtration of the abutment is natural.** Let `f : K ⟶ L` send each piece `F_q` into
-`G_q`. The epimorphisms `toFiltrationAbutmentFiltration` from `H^n(F_q)` and `H^n(G_q)` onto the
-`q`th pieces of the filtrations of the abutments intertwine the map `H^n(F_q) ⟶ H^n(G_q)` induced
-by the restriction of `f` with the map induced by `f` on these pieces. -/
+/-- *The filtration of the abutment is natural.* Let $`f : K \longrightarrow L` send each piece
+$`F_q` into $`G_q`. The epimorphisms {name}`toFiltrationAbutmentFiltration` from $`H^n(F_q)` and
+$`H^n(G_q)` onto the {lean}`q`th pieces of the filtrations of the abutments intertwine the map
+$`H^n(F_q) \longrightarrow H^n(G_q)` induced by the restriction of {lean}`f` with the map induced by
+{lean}`f` on these pieces. -/
 @[reassoc]
 lemma toFiltrationAbutmentFiltration_naturality (f : K ⟶ L)
     (hf : ∀ q, (G q).Factors ((F q).arrow ≫ f)) (q n : ℤ) :
@@ -399,12 +415,13 @@ lemma toFiltrationAbutmentFiltration_naturality (f : K ⟶ L)
     toFiltrationAbutmentFiltration_comp_filtrationAbutmentIso_hom_assoc,
     ← HomologicalComplex.homologyMap_comp, Subobject.factorThru_arrow]
 
-/-- **Strong convergence for finite filtrations is natural.** Let `α` be a morphism between the
-functors of increasing filtrations `F` of `K` and `G` of `L` with `F_a = G_a = ⊥` and
-`F_b = G_b = ⊤`. Through `filtrationSpectralSequencePageXIsoGradedOfFinite`, the morphism of
-spectral sequences induced by `α` is, on the object at `(p, q)` of every page `r ≥ 2` with
-`q - r + 2 ≤ a` and `b ≤ q + r - 1`, the map induced by `α` on the graded pieces
-`F_{q+1} H^{p+q} / F_q H^{p+q}` of the filtrations of the abutments. -/
+/-- *Strong convergence for finite filtrations is natural.* Let {lean}`α` be a morphism between the
+functors of increasing filtrations {lean}`F` of {lean}`K` and {lean}`G` of {lean}`L` with
+$`F_a = G_a = \bot` and $`F_b = G_b = \top`. Through
+{name}`filtrationSpectralSequencePageXIsoGradedOfFinite`, the morphism of spectral sequences induced
+by {lean}`α` is, on the object at $`(p, q)` of every page $`r \ge 2` with $`q - r + 2 \le a` and
+$`b \le q + r - 1`, the map induced by {lean}`α` on the graded pieces
+$`F_{q+1} H^{p+q} / F_q H^{p+q}` of the filtrations of the abutments. -/
 @[reassoc]
 lemma filtrationSpectralSequencePageXIsoGradedOfFinite_hom_naturality
     (α : filtrationFunctor F hF ⟶ filtrationFunctor G hG) {a b : ℤ} (hFa : F a = ⊥)

@@ -7,26 +7,30 @@ module
 
 public import TauCeti.Algebra.Homology.Periodic.Exact.DerivedCategory
 public import TauCeti.Algebra.Homology.Periodic.Derived
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The periodic derived category of an abelian category as an exact category
 
-Let `A` be an abelian category with its canonical exact structure, whose conflations are the
-short exact sequences. A periodic complex is exact-acyclic for this structure exactly when it is
-acyclic, that is, has zero homology in every residue class
-(`TauCeti.ExactStructure.abelian_periodicAcyclic_iff`). Hence the exact-acyclic objects of the
-periodic homotopy category `K_n(A)` are its acyclic objects
-(`TauCeti.ExactStructure.abelian_periodicHomotopyAcyclic_eq`), and the periodic derived category
-of the exact category `A`, `TauCeti.ExactStructure.PeriodicDerivedCategory`, is equivalent to the
-periodic derived category of the abelian category `A`, `TauCeti.PeriodicComplex.DerivedCategory`,
-by a triangle functor commuting with the localization functors from `K_n(A)`
-(`TauCeti.ExactStructure.PeriodicDerivedCategory.toDerivedCategory`).
+Let $`A` be an abelian category with its canonical exact structure, whose conflations are the short
+exact sequences. A periodic complex is exact-acyclic for this structure exactly when it is acyclic,
+that is, has zero homology in every residue class
+({forward}`TauCeti.ExactStructure.abelian_periodicAcyclic_iff`). Hence the exact-acyclic objects of
+the periodic homotopy category $`K_n(A)` are its acyclic objects
+({forward}`TauCeti.ExactStructure.abelian_periodicHomotopyAcyclic_eq`), and the periodic derived
+category of the exact category $`A`, {name}`TauCeti.ExactStructure.PeriodicDerivedCategory`, is
+equivalent to the periodic derived category of the abelian category $`A`,
+{name}`TauCeti.PeriodicComplex.DerivedCategory`, by a triangle functor commuting with the
+localization functors from $`K_n(A)`
+({forward}`TauCeti.ExactStructure.PeriodicDerivedCategory.toDerivedCategory`).
 
 ## References
 
-* B. Keller, *Chain complexes and stable categories*, Manuscripta Mathematica **67** (1990),
+* B. Keller, _Chain complexes and stable categories_, Manuscripta Mathematica *67* (1990),
   379–417, Sections 1–4.
-* T. Stai, *The triangulated hull of periodic complexes*, Mathematical Research Letters **25**
+* T. Stai, _The triangulated hull of periodic complexes_, Mathematical Research Letters *25*
   (2018), 199–236, Sections 3.1–3.4.
 -/
 
@@ -44,8 +48,8 @@ open PeriodicComplex
 
 variable (A : Type u) [Category.{v} A] [Abelian A] {n : ℕ}
 
-/-- **For the canonical exact structure on an abelian category, a periodic complex is
-exact-acyclic exactly when it is acyclic**, that is, has zero homology in every residue class. -/
+/-- *For the canonical exact structure on an abelian category, a periodic complex is
+exact-acyclic exactly when it is acyclic*, that is, has zero homology in every residue class. -/
 theorem abelian_periodicAcyclic_iff (K : CochainComplex A (ZMod n)) :
     (abelian A).periodicAcyclic n K ↔ K.Acyclic := by
   rw [periodicAcyclic_iff_acyclic_unfoldFunctor_obj, abelian_acyclic_iff,
@@ -66,9 +70,9 @@ theorem abelian_periodicHomotopyAcyclic_eq :
 
 namespace PeriodicDerivedCategory
 
-/-- The comparison from the periodic derived category of the exact category `A` to the periodic
-derived category of the abelian category `A`, induced by the identity of `K_n(A)`. It is an
-equivalence of triangulated categories. -/
+/-- The comparison from the periodic derived category of the exact category {lean}`A` to the
+periodic derived category of the abelian category {lean}`A`, induced by the identity of $`K_n(A)`.
+It is an equivalence of triangulated categories. -/
 noncomputable def toDerivedCategory :
     (abelian A).PeriodicDerivedCategory n ⥤ PeriodicComplex.DerivedCategory A n :=
   (ObjectProperty.trWLocalizerMorphismOfLE

@@ -10,55 +10,71 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Fixed.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.TensorProduct
 public import TauCeti.Algebra.HopfAlgebra.Antipode
 import TauCeti.Algebra.Coalgebra.Comodule.Inverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Right Hopf modules and the fundamental theorem
 
-Let `H` be a bialgebra over a commutative semiring `R`. A **right `H`-Hopf module** is an
-`R`-module `M` carrying both a right `H`-action (`Module Hᵐᵒᵖ M` compatible with `R`) and a right
-`H`-coaction (`Comodule R H M`) such that the right action `M ⊗[R] H → M` is a morphism of right
-`H`-comodules for the diagonal tensor-product coaction:
+Let $`H` be a bialgebra over a commutative semiring $`R`. A *right $`H`-Hopf module* is an
+$`R`-module $`M` carrying both a right $`H`-action (a {name}`Module` structure of $`M` over
+$`H^{\mathrm{mop}}` compatible with $`R`) and a right $`H`-coaction (a {name}`TauCeti.Comodule`
+structure on $`M` over $`R` and $`H`) such that the right action $`M \otimes_{R} H \to M` is a
+morphism of right $`H`-comodules for the diagonal tensor-product coaction:
 
-`ρ(m ◃ h) = ∑ (m₀ ◃ h₁) ⊗ (m₁ h₂)`.
+$`\rho(m \triangleleft h) = \sum (m_0 \triangleleft h_1) \otimes (m_1 h_2)`.
 
-For any `R`-module `N`, the cofree comodule `N ⊗[R] H`, with `H` acting by right multiplication on
-the second tensor factor, is the model example (`Comodule.cofreeRightModule`,
-`Comodule.isRightHopfModule_cofree`); its fixed subcomodule of coinvariant elements is identified
-with `N` in `TauCeti.Algebra.Coalgebra.Comodule.Cofree.Fixed`.
+For any $`R`-module $`N`, the cofree comodule $`N \otimes_{R} H`, with $`H` acting by right
+multiplication on the second tensor factor, is the model example
+({forward (full := TauCeti.Comodule.cofreeRightModule)}`Comodule.cofreeRightModule`,
+{forward (full := TauCeti.Comodule.isRightHopfModule_cofree)}`Comodule.isRightHopfModule_cofree`);
+its fixed subcomodule of coinvariant elements is identified with $`N` in
+{module -checked}`TauCeti.Algebra.Coalgebra.Comodule.Cofree.Fixed`.
 
-When `H` is a Hopf algebra, every right `H`-Hopf module is canonically of this form. The
-coinvariant projection `coinvariantProj` sends `m` to `∑ m₀ ◃ S(m₁)`, lands in
-`Comodule.fixedSubcomodule R H M`, transforms by the counit under the right `H`-action, and fixes
-coinvariants; in particular `Comodule.fixedSubcomodule R H M` is an `R`-linear retract of `M`, so
-it inherits projectivity and finite generation over `R`. Combining `toFixedSubcomodule` with the
-coaction gives the **Fundamental Theorem of Hopf Modules** (`coinvariantTensorEquiv`):
+When $`H` is a Hopf algebra, every right $`H`-Hopf module is canonically of this form. The
+coinvariant projection {forward (full := TauCeti.RightHopfModule.coinvariantProj)}`coinvariantProj`
+sends $`m` to $`\sum m_0 \triangleleft S(m_1)`, lands in {name}`TauCeti.Comodule.fixedSubcomodule`
+of $`R`, $`H`, $`M`, transforms by the counit under the right $`H`-action, and fixes coinvariants;
+in particular {name}`TauCeti.Comodule.fixedSubcomodule` of $`R`, $`H`, $`M` is an $`R`-linear
+retract of $`M`, so it inherits projectivity and finite generation over $`R`. Combining
+{forward (full := TauCeti.RightHopfModule.toFixedSubcomodule)}`toFixedSubcomodule` with the coaction
+gives the *Fundamental Theorem of Hopf Modules*
+({forward (full := TauCeti.RightHopfModule.coinvariantTensorEquiv)}`coinvariantTensorEquiv`):
 
-`Comodule.fixedSubcomodule R H M ⊗[R] H ≃ₗ[R] M`,
+$`\operatorname{fixedSubcomodule}(R, H, M) \otimes_{R} H \simeq_{R} M` (an $`R`-linear equivalence),
 
-sending `n ⊗ h` to `n ◃ h`, and intertwining both the right `H`-actions and the right
-`H`-coactions. No subtraction on `R`, finiteness on `H`, or bijectivity of the antipode is needed.
+sending $`n \otimes h` to $`n \triangleleft h`, and intertwining both the right $`H`-actions and the
+right $`H`-coactions. No subtraction on $`R`, finiteness on $`H`, or bijectivity of the antipode is
+needed.
 
 ## Main declarations
 
-* `TauCeti.RightHopfModule.opSMulTensor`: the right `H`-action bundled as `M ⊗[R] H →ₗ[R] M`.
-* `TauCeti.IsRightHopfModule`: Prop-valued compatibility class making `M` a right `H`-Hopf module.
-* `TauCeti.Comodule.cofreeRightModule`, `TauCeti.Comodule.isRightHopfModule_cofree`: the model
-  right `H`-Hopf module structure on `N ⊗[R] H`.
-* `TauCeti.RightHopfModule.coinvariantProj` and `TauCeti.RightHopfModule.toFixedSubcomodule`: the
-  projection `m ↦ ∑ m₀ ◃ S(m₁)` onto coinvariants, with
-  `TauCeti.RightHopfModule.projective_fixedSubcomodule` and
-  `TauCeti.RightHopfModule.finite_fixedSubcomodule`.
-* `TauCeti.RightHopfModule.coinvariantTensorEquiv`: the fundamental isomorphism
-  `Comodule.fixedSubcomodule R H M ⊗[R] H ≃ₗ[R] M`, together with its right-module and
-  right-comodule equivariance (`coinvariantTensorEquiv_tmul_mul`, `coinvariantTensorComoduleHom`,
-  `coinvariantTensorSymmComoduleHom`).
+* {forward}`TauCeti.RightHopfModule.opSMulTensor`: the right $`H`-action bundled as
+  an $`R`-linear map from $`M \otimes_{R} H` to $`M`.
+* {forward}`TauCeti.IsRightHopfModule`: Prop-valued compatibility class making $`M` a right
+  $`H`-Hopf module.
+* {forward}`TauCeti.Comodule.cofreeRightModule`,
+  {forward}`TauCeti.Comodule.isRightHopfModule_cofree`: the model right $`H`-Hopf module structure
+  on $`N \otimes_{R} H`.
+* {forward}`TauCeti.RightHopfModule.coinvariantProj` and
+  {forward}`TauCeti.RightHopfModule.toFixedSubcomodule`: the projection
+  $`m \mapsto \sum m_0 \triangleleft S(m_1)` onto coinvariants, with
+  {forward}`TauCeti.RightHopfModule.projective_fixedSubcomodule` and
+  {forward}`TauCeti.RightHopfModule.finite_fixedSubcomodule`.
+* {forward}`TauCeti.RightHopfModule.coinvariantTensorEquiv`: the fundamental isomorphism
+  $`\operatorname{fixedSubcomodule}(R, H, M) \otimes_{R} H \simeq_{R} M` (an $`R`-linear
+  equivalence), together with its right-module and right-comodule equivariance
+  ({forward (full := TauCeti.RightHopfModule.coinvariantTensorEquiv_tmul_mul)}`coinvariantTensorEquiv_tmul_mul`,
+  {forward (full := TauCeti.RightHopfModule.coinvariantTensorComoduleHom)}`coinvariantTensorComoduleHom`,
+  {forward (full := TauCeti.RightHopfModule.coinvariantTensorSymmComoduleHom)}`coinvariantTensorSymmComoduleHom`).
 
 ## References
 
-* R. G. Larson and M. E. Sweedler, *An associative orthogonal bilinear form for Hopf algebras*,
+* R. G. Larson and M. E. Sweedler, _An associative orthogonal bilinear form for Hopf algebras_,
   Amer. J. Math. 91 (1969), 75–94, Proposition 1.
-* M. E. Sweedler, *Hopf Algebras*, W. A. Benjamin, 1969, Theorem 4.1.1.
-* S. Montgomery, *Hopf Algebras and Their Actions on Rings*, CBMS Regional Conference Series in
+* M. E. Sweedler, _Hopf Algebras_, W. A. Benjamin, 1969, Theorem 4.1.1.
+* S. Montgomery, _Hopf Algebras and Their Actions on Rings_, CBMS Regional Conference Series in
   Mathematics 82, 1993, Section 1.9, Theorem 1.9.4.
 -/
 
@@ -78,8 +94,8 @@ variable (R : Type u) (H : Type v) (M : Type w)
 variable [CommSemiring R] [Semiring H] [Algebra R H]
 variable [AddCommMonoid M] [Module R M] [Module Hᵐᵒᵖ M] [IsScalarTower R Hᵐᵒᵖ M]
 
-/-- The right `H`-action on `M`, bundled as an `R`-linear map `M ⊗[R] H →ₗ[R] M` sending `m ⊗ h`
-to `op h • m`. -/
+/-- The right {lean}`H`-action on {lean}`M`, bundled as an {lean}`R`-linear map
+{lean}`M ⊗[R] H →ₗ[R] M` sending $`m \otimes h` to $`op h \cdot m`. -/
 def opSMulTensor : M ⊗[R] H →ₗ[R] M :=
   TensorProduct.lift <| LinearMap.mk₂ R (fun m h => MulOpposite.op h • m)
     (fun m₁ m₂ h => smul_add (MulOpposite.op h) m₁ m₂)
@@ -89,13 +105,14 @@ def opSMulTensor : M ⊗[R] H →ₗ[R] M :=
 
 variable {R H M}
 
-/-- On a pure tensor, `opSMulTensor` acts on the vector leg by the opposite of the algebra leg. -/
+/-- On a pure tensor, {name}`opSMulTensor` acts on the vector leg by the opposite of the algebra
+leg. -/
 @[simp]
 theorem opSMulTensor_tmul (m : M) (h : H) :
     opSMulTensor R H M (m ⊗ₜ[R] h) = MulOpposite.op h • m := (rfl)
 
-/-- Associativity of the right `H`-action in tensor-product form: acting sequentially by the two
-`H` factors agrees with multiplying them in `H` before acting. -/
+/-- Associativity of the right {lean}`H`-action in tensor-product form: acting sequentially by the
+two {lean}`H` factors agrees with multiplying them in {lean}`H` before acting. -/
 theorem opSMulTensor_assoc :
     opSMulTensor R H M ∘ₗ (opSMulTensor R H M).rTensor H ∘ₗ
         (TensorProduct.assoc R M H H).symm.toLinearMap =
@@ -113,14 +130,14 @@ end Action
 
 end RightHopfModule
 
-/-- Compatibility between a right `H`-module structure and a right `H`-comodule structure on `M`
-over a bialgebra `H`: coacting after acting by `h` agrees with the diagonal coaction on `M ⊗[R] H`
-followed by the right action on the module leg. -/
+/-- Compatibility between a right {lean}`H`-module structure and a right {lean}`H`-comodule
+structure on {lean}`M` over a bialgebra {lean}`H`: coacting after acting by $`h` agrees with the
+diagonal coaction on $`M \otimes_{R} H` followed by the right action on the module leg. -/
 class IsRightHopfModule (R : Type u) (H : Type v) (M : Type w)
     [CommSemiring R] [Semiring H] [Bialgebra R H]
     [AddCommMonoid M] [Module R M] [Module Hᵐᵒᵖ M] [IsScalarTower R Hᵐᵒᵖ M]
     [Comodule R H M] : Prop where
-  /-- Coaction distributes diagonally over the right `H`-action. -/
+  /-- Coaction distributes diagonally over the right {lean}`H`-action. -/
   coact_op_smul (h : H) (m : M) :
     Comodule.coact (R := R) (C := H) (MulOpposite.op h • m) =
       (RightHopfModule.opSMulTensor R H M).rTensor H
@@ -136,8 +153,8 @@ variable [CommSemiring R] [Semiring H] [Bialgebra R H]
 variable [AddCommMonoid M] [Module R M] [Module Hᵐᵒᵖ M] [IsScalarTower R Hᵐᵒᵖ M]
 variable [Comodule R H M] [IsRightHopfModule R H M]
 
-/-- Sweedler-sum form of the right Hopf-module law for a representation of `Δ(h)` and a sum
-expression for `coact m`. -/
+/-- Sweedler-sum form of the right Hopf-module law for a representation of $`\Delta(h)` and a sum
+expression for $`\operatorname{coact}(m)`. -/
 theorem coact_op_smul_eq_sum {h : H} {m : M} {ι κ : Type*}
     (s : Finset ι) (m₀ : ι → M) (m₁ : ι → H)
     (hm : ∑ i ∈ s, m₀ i ⊗ₜ[R] m₁ i = Comodule.coact (R := R) (C := H) m)
@@ -148,8 +165,8 @@ theorem coact_op_smul_eq_sum {h : H} {m : M} {ι κ : Type*}
   rw [IsRightHopfModule.coact_op_smul, ← hm, ← rh.eq, TensorProduct.sum_tmul]
   simp [TensorProduct.tmul_sum, map_sum]
 
-/-- Acting on a coinvariant vector `m` by `h` produces a vector whose coaction is
-`∑ (m ◃ h₁) ⊗ h₂`. -/
+/-- Acting on a coinvariant vector {lean}`m` by {lean}`h` produces a vector whose coaction is
+$`\sum (m \triangleleft h_1) \otimes h_2`. -/
 theorem coact_op_smul_of_mem_fixedSubcomodule {m : M}
     (hm : m ∈ Comodule.fixedSubcomodule R H M) (h : H) :
     Comodule.coact (R := R) (C := H) (MulOpposite.op h • m) =
@@ -161,8 +178,8 @@ theorem coact_op_smul_of_mem_fixedSubcomodule {m : M}
   | tmul h₁ h₂ => simp
 
 variable (R H M) in
-/-- The right action `M ⊗[R] H → M` of a right `H`-Hopf module, bundled as a morphism of right
-`H`-comodules from the diagonal tensor-product comodule. -/
+/-- The right action $`M \otimes_{R} H \to M` of a right {lean}`H`-Hopf module, bundled as a
+morphism of right {lean}`H`-comodules from the diagonal tensor-product comodule. -/
 def opSMulHom :
     letI := Comodule.tensor R H M H
     Comodule.Hom R H (M ⊗[R] H) M :=
@@ -174,13 +191,13 @@ def opSMulHom :
         Comodule.tensorCoact_tmul, Comodule.instSelf_coact, LinearMap.rTensor_def] using
         (IsRightHopfModule.coact_op_smul h m).symm }
 
-/-- The underlying linear map of `opSMulHom` is `opSMulTensor`. -/
+/-- The underlying linear map of {name}`opSMulHom` is {name}`opSMulTensor`. -/
 @[simp]
 theorem opSMulHom_toLinearMap :
     letI := Comodule.tensor R H M H
     (opSMulHom R H M).toLinearMap = opSMulTensor R H M := (rfl)
 
-/-- Pointwise evaluation of `opSMulHom` agrees with `opSMulTensor`. -/
+/-- Pointwise evaluation of {name}`opSMulHom` agrees with {name}`opSMulTensor`. -/
 @[simp]
 theorem opSMulHom_apply (z : M ⊗[R] H) :
     letI := Comodule.tensor R H M H
@@ -197,10 +214,11 @@ section Cofree
 variable (R : Type u) (H : Type v) (N : Type w)
 variable [CommSemiring R] [Semiring H] [AddCommMonoid N] [Module R N]
 
-/-- The right `H`-module structure on `N ⊗[R] H` acting by right multiplication on the `H` factor.
+/-- The right {lean}`H`-module structure on $`N \otimes_{R} H` acting by right multiplication on the
+{lean}`H` factor.
 
-Like `Comodule.cofree`, this is an explicit definition rather than a global instance so it cannot
-compete with other module actions on tensor products. -/
+Like {name}`Comodule.cofree`, this is an explicit definition rather than a global instance so it
+cannot compete with other module actions on tensor products. -/
 @[implicit_reducible]
 def cofreeRightModule [Algebra R H] : Module Hᵐᵒᵖ (N ⊗[R] H) :=
   Module.compHom (N ⊗[R] H)
@@ -213,12 +231,13 @@ variable [Algebra R H]
 attribute [local instance] cofreeRightModule
 
 variable {R H N} in
-/-- On pure tensors, the cofree right `H`-action multiplies the right tensor factor on the right. -/
+/-- On pure tensors, the cofree right {lean}`H`-action multiplies the right tensor factor on the
+right. -/
 @[simp]
 theorem cofreeRightModule_op_smul_tmul (h : H) (n : N) (x : H) :
     MulOpposite.op h • (n ⊗ₜ[R] x) = n ⊗ₜ[R] (x * h) := (rfl)
 
-/-- Scalar compatibility of the right `H`-action on `N ⊗[R] H` with `R`. -/
+/-- Scalar compatibility of the right {lean}`H`-action on $`N \otimes_{R} H` with {lean}`R`. -/
 instance cofreeRightIsScalarTower : IsScalarTower R Hᵐᵒᵖ (N ⊗[R] H) :=
   IsScalarTower.of_algebraMap_smul fun r z =>
     (LinearMap.congr_fun
@@ -234,8 +253,8 @@ variable [Bialgebra R H]
 
 attribute [local instance] cofree cofreeRightModule
 
-/-- The cofree comodule `N ⊗[R] H` with right multiplication on the `H` factor is a right
-`H`-Hopf module. -/
+/-- The cofree comodule $`N \otimes_{R} H` with right multiplication on the {lean}`H` factor is a
+right {lean}`H`-Hopf module. -/
 theorem isRightHopfModule_cofree : IsRightHopfModule R H (N ⊗[R] H) where
   coact_op_smul h z := by
     induction z using TensorProduct.inductionOn with
@@ -269,21 +288,23 @@ variable [CommSemiring R] [Semiring H] [_root_.HopfAlgebra R H]
 variable [AddCommMonoid M] [Module R M] [Module Hᵐᵒᵖ M] [IsScalarTower R Hᵐᵒᵖ M]
 variable [Comodule R H M]
 
-/-- The coinvariant projection `m ↦ ∑ m₀ ◃ S(m₁)` on a right `H`-Hopf module. -/
+/-- The coinvariant projection $`m \mapsto \sum m_0 \triangleleft S(m_1)` on a right {lean}`H`-Hopf
+module. -/
 def coinvariantProj : M →ₗ[R] M :=
   opSMulTensor R H M ∘ₗ (HopfAlgebra.antipode R).lTensor M ∘ₗ
     Comodule.coact (R := R) (C := H) (M := M)
 
 variable {R H M}
 
-/-- Pointwise formula for `coinvariantProj` in terms of `opSMulTensor`, the antipode, and the
-coaction. -/
+/-- Pointwise formula for {name}`coinvariantProj` in terms of {name}`opSMulTensor`, the antipode,
+and the coaction. -/
 theorem coinvariantProj_apply (m : M) :
     coinvariantProj R H M m =
       opSMulTensor R H M
         ((HopfAlgebra.antipode R).lTensor M (Comodule.coact (R := R) (C := H) m)) := (rfl)
 
-/-- Sweedler-sum form of `coinvariantProj` for any finite sum presentation of `coact m`. -/
+/-- Sweedler-sum form of {name}`coinvariantProj` for any finite sum presentation of
+$`\operatorname{coact}(m)`. -/
 theorem coinvariantProj_eq_sum {m : M} {ι : Type*} (s : Finset ι) (m₀ : ι → M) (m₁ : ι → H)
     (hm : ∑ i ∈ s, m₀ i ⊗ₜ[R] m₁ i = Comodule.coact (R := R) (C := H) m) :
     coinvariantProj R H M m =
@@ -316,9 +337,10 @@ private theorem antipodeCombineContract_assoc_rTensor_comul (n : M) (w : H ⊗[R
           (MulOpposite.op (HopfAlgebra.antipode R d)) n)
 
 omit [Comodule R H M] in
-/-- Universal tensor identity underlying `coact_coinvariantProj`: after applying
-`(id ⊗ Δ) ∘ assoc⁻¹` to `z : M ⊗[R] H`, applying `Δ ∘ S` on the outer `H` leg and combining cancels
-the middle antipode pair to `1` on the right factor. -/
+/-- Universal tensor identity underlying {forward}`coact_coinvariantProj`: after applying
+$`(\operatorname{id} \otimes \Delta) \circ \operatorname{assoc}^{-1}` to $`z : M \otimes_{R} H`,
+applying $`\Delta \circ S` on the outer {lean}`H` leg and combining cancels the middle antipode pair
+to $`1` on the right factor. -/
 private theorem opSMulTensor_tensorCombine_antipode_comul (z : M ⊗[R] H) :
     (opSMulTensor R H M).rTensor H
         (Comodule.tensorCombine (R := R) (C := H) (M := M) (N := H)
@@ -354,8 +376,9 @@ theorem coinvariantProj_eq_self {m : M} (hm : m ∈ Comodule.fixedSubcomodule R 
 
 variable [IsRightHopfModule R H M]
 
-/-- Every value of `coinvariantProj` has trivial right `H`-coaction:
-`coact (coinvariantProj m) = coinvariantProj m ⊗ 1`. -/
+/-- Every value of {name}`coinvariantProj` has trivial right {lean}`H`-coaction:
+$`\operatorname{coact}(\operatorname{coinvariantProj}(m)) = \operatorname{coinvariantProj}(m) \otimes 1`.
+-/
 @[simp]
 theorem coact_coinvariantProj (m : M) :
     Comodule.coact (R := R) (C := H) (coinvariantProj R H M m) =
@@ -384,13 +407,13 @@ theorem coact_coinvariantProj (m : M) :
   rw [← Comodule.coassoc_symm_apply]
   exact opSMulTensor_tensorCombine_antipode_comul (Comodule.coact (R := R) (C := H) m)
 
-/-- The coinvariant projection lands in `Comodule.fixedSubcomodule R H M`. -/
+/-- The coinvariant projection lands in {lean}`Comodule.fixedSubcomodule R H M`. -/
 theorem coinvariantProj_mem_fixedSubcomodule (m : M) :
     coinvariantProj R H M m ∈ Comodule.fixedSubcomodule R H M :=
   Comodule.mem_fixedSubcomodule.mpr (coact_coinvariantProj m)
 
-/-- Right `H`-actions are sent to counit scalar multiplications by `coinvariantProj`:
-`P(m ◃ h) = ε(h) • P(m)`. -/
+/-- Right {lean}`H`-actions are sent to counit scalar multiplications by {name}`coinvariantProj`:
+$`P(m \triangleleft h) = \varepsilon(h) \cdot P(m)`. -/
 @[simp]
 theorem coinvariantProj_op_smul (h : H) (m : M) :
     coinvariantProj R H M (MulOpposite.op h • m) =
@@ -423,24 +446,27 @@ theorem coinvariantProj_idem (m : M) :
   coinvariantProj_eq_self (coinvariantProj_mem_fixedSubcomodule m)
 
 variable (R H M) in
-/-- The coinvariant projection with codomain restricted to `Comodule.fixedSubcomodule R H M`. -/
+/-- The coinvariant projection with codomain restricted to {lean}`Comodule.fixedSubcomodule R H M`.
+-/
 def toFixedSubcomodule : M →ₗ[R] Comodule.fixedSubcomodule R H M :=
   (coinvariantProj R H M).codRestrict (Comodule.fixedSubcomodule R H M).toSubmodule
     coinvariantProj_mem_fixedSubcomodule
 
-/-- Coercing `toFixedSubcomodule m` back to `M` gives `coinvariantProj R H M m`. -/
+/-- Coercing {forward_lean}`toFixedSubcomodule m` back to {lean}`M` gives
+{lean}`coinvariantProj R H M m`. -/
 @[simp]
 theorem coe_toFixedSubcomodule (m : M) :
     (toFixedSubcomodule R H M m : M) = coinvariantProj R H M m :=
   LinearMap.codRestrict_apply _ _ m
 
-/-- On coinvariant vectors, `toFixedSubcomodule` is the identity. -/
+/-- On coinvariant vectors, {name}`toFixedSubcomodule` is the identity. -/
 @[simp]
 theorem toFixedSubcomodule_coe (n : Comodule.fixedSubcomodule R H M) :
     toFixedSubcomodule R H M (n : M) = n :=
   Subtype.ext ((coe_toFixedSubcomodule (n : M)).trans (coinvariantProj_eq_self n.property))
 
-/-- Right `H`-actions are sent to counit scalar multiplications by `toFixedSubcomodule`. -/
+/-- Right {lean}`H`-actions are sent to counit scalar multiplications by {name}`toFixedSubcomodule`.
+-/
 @[simp]
 theorem toFixedSubcomodule_op_smul (h : H) (m : M) :
     toFixedSubcomodule R H M (MulOpposite.op h • m) =
@@ -449,16 +475,16 @@ theorem toFixedSubcomodule_op_smul (h : H) (m : M) :
   simp
 
 variable (R H M) in
-/-- The coinvariant subcomodule of a projective right `H`-Hopf module is projective over `R`, being
-split off `M` by `toFixedSubcomodule`. -/
+/-- The coinvariant subcomodule of a projective right {lean}`H`-Hopf module is projective over
+{lean}`R`, being split off {lean}`M` by {name}`toFixedSubcomodule`. -/
 theorem projective_fixedSubcomodule [Module.Projective R M] :
     Module.Projective R (Comodule.fixedSubcomodule R H M) :=
   Module.Projective.of_split (SMulMemClass.subtype (Comodule.fixedSubcomodule R H M))
     (toFixedSubcomodule R H M) (LinearMap.ext toFixedSubcomodule_coe)
 
 variable (R H M) in
-/-- The coinvariant subcomodule of a finitely generated right `H`-Hopf module is finitely generated
-over `R`, being a surjective image of `M` under `toFixedSubcomodule`. -/
+/-- The coinvariant subcomodule of a finitely generated right {lean}`H`-Hopf module is finitely
+generated over {lean}`R`, being a surjective image of {lean}`M` under {name}`toFixedSubcomodule`. -/
 theorem finite_fixedSubcomodule [Module.Finite R M] :
     Module.Finite R (Comodule.fixedSubcomodule R H M) :=
   Module.Finite.of_surjective (toFixedSubcomodule R H M) fun n => ⟨n, toFixedSubcomodule_coe n⟩
@@ -520,9 +546,11 @@ private theorem toFixedSubcomodule_coact_opSMul (n : Comodule.fixedSubcomodule R
   simp
 
 variable (R H M) in
-/-- **Fundamental Theorem of Hopf Modules** (Larson–Sweedler): a right `H`-Hopf module `M` over a
-Hopf algebra `H` is canonically isomorphic to `Comodule.fixedSubcomodule R H M ⊗[R] H` via the
-action map `n ⊗ h ↦ op h • n`, with inverse `m ↦ ∑ toFixedSubcomodule(m₀) ⊗ m₁`. -/
+/-- *Fundamental Theorem of Hopf Modules* (Larson–Sweedler): a right {lean}`H`-Hopf module {lean}`M`
+over a Hopf algebra {lean}`H` is canonically isomorphic to
+{lean}`Comodule.fixedSubcomodule R H M ⊗[R] H` via the action map
+$`n \otimes h \mapsto op h \cdot n`, with inverse
+$`m \mapsto \sum \operatorname{toFixedSubcomodule}(m_0) \otimes m_1`. -/
 def coinvariantTensorEquiv : Comodule.fixedSubcomodule R H M ⊗[R] H ≃ₗ[R] M :=
   LinearEquiv.ofLinearMap
     (opSMulTensor R H M ∘ₗ
@@ -535,27 +563,28 @@ def coinvariantTensorEquiv : Comodule.fixedSubcomodule R H M ⊗[R] H ≃ₗ[R] 
       simpa only [LinearMap.comp_apply, LinearMap.rTensor_tmul, SMulMemClass.subtype_apply,
         opSMulTensor_tmul, LinearMap.id_apply] using toFixedSubcomodule_coact_opSMul n h)
 
-/-- On pure tensors, `coinvariantTensorEquiv` acts on the coinvariant vector by the Hopf-algebra
-factor. -/
+/-- On pure tensors, {name}`coinvariantTensorEquiv` acts on the coinvariant vector by the
+Hopf-algebra factor. -/
 @[simp]
 theorem coinvariantTensorEquiv_tmul (n : Comodule.fixedSubcomodule R H M) (h : H) :
     coinvariantTensorEquiv R H M (n ⊗ₜ[R] h) = MulOpposite.op h • (n : M) := (rfl)
 
-/-- The inverse of `coinvariantTensorEquiv` applies `toFixedSubcomodule` to the left leg of the
-coaction. -/
+/-- The inverse of {name}`coinvariantTensorEquiv` applies {name}`toFixedSubcomodule` to the left leg
+of the coaction. -/
 @[simp]
 theorem coinvariantTensorEquiv_symm_apply (m : M) :
     (coinvariantTensorEquiv R H M).symm m =
       (toFixedSubcomodule R H M).rTensor H (Comodule.coact (R := R) (C := H) m) := (rfl)
 
-/-- `coinvariantTensorEquiv` is equivariant for right multiplication on the `H` factor. -/
+/-- {name}`coinvariantTensorEquiv` is equivariant for right multiplication on the {lean}`H` factor.
+-/
 theorem coinvariantTensorEquiv_tmul_mul (n : Comodule.fixedSubcomodule R H M) (x h : H) :
     coinvariantTensorEquiv R H M (n ⊗ₜ[R] (x * h)) =
       MulOpposite.op h • coinvariantTensorEquiv R H M (n ⊗ₜ[R] x) := by
   simp [MulOpposite.op_mul, mul_smul]
 
-/-- With `Comodule.cofreeRightModule`, `coinvariantTensorEquiv` intertwines the right `H`-actions
-on all tensors. -/
+/-- With {name}`Comodule.cofreeRightModule`, {name}`coinvariantTensorEquiv` intertwines the right
+{lean}`H`-actions on all tensors. -/
 theorem coinvariantTensorEquiv_op_smul (h : H)
     (z : Comodule.fixedSubcomodule R H M ⊗[R] H) :
     letI := Comodule.cofreeRightModule R H (Comodule.fixedSubcomodule R H M)
@@ -568,16 +597,16 @@ theorem coinvariantTensorEquiv_op_smul (h : H)
 
 variable (R H M) in
 /-- The inverse in the Fundamental Theorem of Hopf Modules, bundled as a morphism of right
-`H`-comodules from `M` to the cofree comodule on `Comodule.fixedSubcomodule R H M`: it is the
-cofree lift of `toFixedSubcomodule`. -/
+{lean}`H`-comodules from {lean}`M` to the cofree comodule on
+{lean}`Comodule.fixedSubcomodule R H M`: it is the cofree lift of {name}`toFixedSubcomodule`. -/
 def coinvariantTensorSymmComoduleHom :
     letI := Comodule.cofree R H (Comodule.fixedSubcomodule R H M)
     Comodule.Hom R H M (Comodule.fixedSubcomodule R H M ⊗[R] H) :=
   letI := Comodule.cofree R H (Comodule.fixedSubcomodule R H M)
   Comodule.Hom.cofreeLift (C := H) (toFixedSubcomodule R H M)
 
-/-- The underlying linear map of `coinvariantTensorSymmComoduleHom` is
-`(coinvariantTensorEquiv R H M).symm`. -/
+/-- The underlying linear map of {name}`coinvariantTensorSymmComoduleHom` is
+{lean}`(coinvariantTensorEquiv R H M).symm`. -/
 @[simp]
 theorem coinvariantTensorSymmComoduleHom_toLinearMap :
     letI := Comodule.cofree R H (Comodule.fixedSubcomodule R H M)
@@ -586,8 +615,8 @@ theorem coinvariantTensorSymmComoduleHom_toLinearMap :
   ext m
   simp [coinvariantTensorSymmComoduleHom]
 
-/-- Pointwise evaluation of `coinvariantTensorSymmComoduleHom` agrees with
-`(coinvariantTensorEquiv R H M).symm`. -/
+/-- Pointwise evaluation of {name}`coinvariantTensorSymmComoduleHom` agrees with
+{lean}`(coinvariantTensorEquiv R H M).symm`. -/
 @[simp]
 theorem coinvariantTensorSymmComoduleHom_apply (m : M) :
     letI := Comodule.cofree R H (Comodule.fixedSubcomodule R H M)
@@ -596,8 +625,9 @@ theorem coinvariantTensorSymmComoduleHom_apply (m : M) :
   simp [coinvariantTensorSymmComoduleHom]
 
 variable (R H M) in
-/-- The forward direction of the Fundamental Theorem of Hopf Modules, bundled as a morphism of
-right `H`-comodules from the cofree comodule on `Comodule.fixedSubcomodule R H M` to `M`. -/
+/-- The forward direction of the Fundamental Theorem of Hopf Modules, bundled as a morphism of right
+{lean}`H`-comodules from the cofree comodule on {lean}`Comodule.fixedSubcomodule R H M` to
+{lean}`M`. -/
 def coinvariantTensorComoduleHom :
     letI := Comodule.cofree R H (Comodule.fixedSubcomodule R H M)
     Comodule.Hom R H (Comodule.fixedSubcomodule R H M ⊗[R] H) M :=
@@ -612,21 +642,23 @@ def coinvariantTensorComoduleHom :
           rw [coinvariantTensorSymmComoduleHom_toLinearMap]
           exact (coinvariantTensorEquiv R H M).symm_comp) }
 
-/-- The underlying linear map of `coinvariantTensorComoduleHom` is `coinvariantTensorEquiv`. -/
+/-- The underlying linear map of {name}`coinvariantTensorComoduleHom` is
+{name}`coinvariantTensorEquiv`. -/
 @[simp]
 theorem coinvariantTensorComoduleHom_toLinearMap :
     letI := Comodule.cofree R H (Comodule.fixedSubcomodule R H M)
     (coinvariantTensorComoduleHom R H M).toLinearMap =
       (coinvariantTensorEquiv R H M).toLinearMap := (rfl)
 
-/-- Pointwise evaluation of `coinvariantTensorComoduleHom` agrees with `coinvariantTensorEquiv`. -/
+/-- Pointwise evaluation of {name}`coinvariantTensorComoduleHom` agrees with
+{name}`coinvariantTensorEquiv`. -/
 @[simp]
 theorem coinvariantTensorComoduleHom_apply (z : Comodule.fixedSubcomodule R H M ⊗[R] H) :
     letI := Comodule.cofree R H (Comodule.fixedSubcomodule R H M)
     coinvariantTensorComoduleHom R H M z = coinvariantTensorEquiv R H M z := (rfl)
 
-/-- `coinvariantTensorComoduleHom` is a left inverse to `coinvariantTensorSymmComoduleHom` as a
-morphism of right `H`-comodules. -/
+/-- {name}`coinvariantTensorComoduleHom` is a left inverse to
+{name}`coinvariantTensorSymmComoduleHom` as a morphism of right {lean}`H`-comodules. -/
 @[simp]
 theorem coinvariantTensorComoduleHom_comp_coinvariantTensorSymmComoduleHom :
     letI := Comodule.cofree R H (Comodule.fixedSubcomodule R H M)
@@ -638,8 +670,8 @@ theorem coinvariantTensorComoduleHom_comp_coinvariantTensorSymmComoduleHom :
       coinvariantTensorSymmComoduleHom_toLinearMap, Comodule.Hom.id_toLinearMap]
     exact (coinvariantTensorEquiv R H M).comp_symm
 
-/-- `coinvariantTensorSymmComoduleHom` is a left inverse to `coinvariantTensorComoduleHom` as a
-morphism of right `H`-comodules. -/
+/-- {name}`coinvariantTensorSymmComoduleHom` is a left inverse to
+{name}`coinvariantTensorComoduleHom` as a morphism of right {lean}`H`-comodules. -/
 @[simp]
 theorem coinvariantTensorSymmComoduleHom_comp_coinvariantTensorComoduleHom :
     letI := Comodule.cofree R H (Comodule.fixedSubcomodule R H M)

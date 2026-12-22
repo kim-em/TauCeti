@@ -8,30 +8,36 @@ module
 public import TauCeti.Algebra.Homology.TotallyAcyclic.Basic
 public import TauCeti.Algebra.Homology.ShortComplex.Splice
 public import TauCeti.LinearAlgebra.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complete resolutions from syzygies and cosyzygies
 
-Let `A` be a ring. Splicing short exact sequences `0 ⟶ Xₙ ⟶ Pₙ ⟶ Xₙ₊₁ ⟶ 0` of `A`-modules, with
-`Pₙ` finitely generated projective and every functional on `Xₙ` extending to `Pₙ`, gives a totally
-acyclic complex: it is acyclic, and its `A`-dual is acyclic because a functional on `Pₙ` vanishing
-on `Xₙ` factors through `Xₙ₊₁`, where it extends to `Pₙ₊₁`.
+Let $`A` be a ring. Splicing short exact sequences
+$`0 \longrightarrow X_n \longrightarrow P_n \longrightarrow X_{n+1} \longrightarrow 0` of
+$`A`-modules, with $`P_n` finitely generated projective and every functional on $`X_n` extending to
+$`P_n`, gives a totally acyclic complex: it is acyclic, and its $`A`-dual is acyclic because a
+functional on $`P_n` vanishing on $`X_n` factors through $`X_{n+1}`, where it extends to $`P_{n+1}`.
 
-Consequently, a module is Gorenstein-projective as soon as it lies in a class `R` of modules that
-admit such sequences `0 ⟶ X ⟶ P ⟶ X' ⟶ 0` with `X'` again in `R` (cosyzygies), inside a class `L`
-of modules that admit such sequences `0 ⟶ X' ⟶ P ⟶ X ⟶ 0` with `X'` again in `L` (syzygies).
+Consequently, a module is Gorenstein-projective as soon as it lies in a class $`R` of modules that
+admit such sequences $`0 \longrightarrow X \longrightarrow P \longrightarrow X' \longrightarrow 0`
+with $`X'` again in $`R` (cosyzygies), inside a class $`L` of modules that admit such sequences
+$`0 \longrightarrow X' \longrightarrow P \longrightarrow X \longrightarrow 0` with $`X'` again in
+$`L` (syzygies).
 
 ## Main definitions
 
-* `CategoryTheory.ShortComplex.IsCompleteResolutionStep`: a short exact sequence with finitely
-  generated projective middle term, along which functionals extend.
+* {forward}`CategoryTheory.ShortComplex.IsCompleteResolutionStep`: a short exact sequence with
+  finitely generated projective middle term, along which functionals extend.
 
 ## Main results
 
-* `CochainComplex.isTotallyAcyclic_splice`: a splice of short exact sequences with finitely
+* {forward}`CochainComplex.isTotallyAcyclic_splice`: a splice of short exact sequences with finitely
   generated projective middle terms, along which functionals extend, is totally acyclic.
-* `TauCeti.isGorensteinProjective_of_isCompleteResolutionStep`: modules with iterated syzygies
-  and cosyzygies of this form are Gorenstein-projective.
+* {forward}`TauCeti.isGorensteinProjective_of_isCompleteResolutionStep`: modules with iterated
+  syzygies and cosyzygies of this form are Gorenstein-projective.
 -/
 
 public section
@@ -45,7 +51,7 @@ namespace CochainComplex
 variable {A : Type u} [Ring A] (S : ℤ → ShortComplex (ModuleCat.{v} A))
   (e : ∀ n, (S n).X₃ ≅ (S (n + 1)).X₁)
 
-/-- **Splices along which functionals extend are totally acyclic**: splicing short exact
+/-- *Splices along which functionals extend are totally acyclic*: splicing short exact
 sequences with finitely generated projective middle terms, such that every functional on the
 first term of each sequence extends to the middle term, gives a totally acyclic complex. -/
 theorem isTotallyAcyclic_splice (hS : ∀ n, (S n).ShortExact)
@@ -89,8 +95,9 @@ namespace CategoryTheory.ShortComplex
 
 variable {A : Type u} [Ring A]
 
-/-- A short exact sequence `0 ⟶ X₁ ⟶ P ⟶ X₃ ⟶ 0` with `P` finitely generated projective, along
-which every functional on `X₁` extends to `P`. -/
+/-- A short exact sequence
+$`0 \longrightarrow X_1 \longrightarrow P \longrightarrow X_3 \longrightarrow 0` with $`P` finitely
+generated projective, along which every functional on {name}`X₁` extends to $`P`. -/
 structure IsCompleteResolutionStep (S : ShortComplex (ModuleCat.{v} A)) : Prop where
   shortExact : S.ShortExact
   finite : Module.Finite A S.X₂
@@ -103,11 +110,13 @@ namespace TauCeti
 
 variable {A : Type u} [Ring A]
 
-/-- **Gorenstein-projective modules from syzygies and cosyzygies.** Let `R ≤ L` be classes of
-modules. Suppose every module `X` in `L` is the last term of a sequence `0 ⟶ X' ⟶ P ⟶ X ⟶ 0` with
-`X'` in `L`, and every `X` in `R` is the first term of a sequence `0 ⟶ X ⟶ P ⟶ X' ⟶ 0` with `X'` in
-`R`, where `P` is finitely generated projective and functionals extend from the first term to `P`.
-Then every module in `R` is Gorenstein-projective. -/
+/-- *Gorenstein-projective modules from syzygies and cosyzygies.* Let $`R \le L` be classes of
+modules. Suppose every module $`X` in {lean}`L` is the last term of a sequence
+$`0 \longrightarrow X' \longrightarrow P \longrightarrow X \longrightarrow 0` with $`X'` in
+{lean}`L`, and every $`X` in {lean}`R` is the first term of a sequence
+$`0 \longrightarrow X \longrightarrow P \longrightarrow X' \longrightarrow 0` with $`X'` in
+{lean}`R`, where $`P` is finitely generated projective and functionals extend from the first term to
+$`P`. Then every module in {lean}`R` is Gorenstein-projective. -/
 theorem isGorensteinProjective_of_isCompleteResolutionStep (L R : ObjectProperty (ModuleCat.{v} A))
     (hRL : R ≤ L)
     (hL : ∀ X, L X → ∃ S : ShortComplex (ModuleCat.{v} A), S.IsCompleteResolutionStep ∧ L S.X₁ ∧

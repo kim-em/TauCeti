@@ -12,57 +12,61 @@ public import TauCeti.Algebra.Homology.ModuleCat.KFlat.DerivabilityStructure
 public import TauCeti.Algebra.Homology.ModuleCat.KFlat.Resolution
 public import TauCeti.Algebra.Homology.ModuleCat.KInjective
 public import TauCeti.Algebra.Homology.Monoidal.KFlat.LeftDerivedTensor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derived tensor–Hom adjunction for modules
 
-Let `A` be a commutative ring and `L` an object of the unbounded derived category `D(A)` of
-`A`-modules. For every left derived bifunctor `T` of the totalized tensor product of complexes
-(one exists by `TauCeti.hasLeftDerivedFunctor₂_tensor`), the functor `K ↦ T(K, L) = K ⊗^L_A L` is
-left adjoint to the derived Hom functor `M ↦ RHom_A(L, M)` of `TauCeti.derivedHom`:
+Let $`A` be a commutative ring and $`L` an object of the unbounded derived category $`D(A)` of
+$`A`-modules. For every left derived bifunctor $`T` of the totalized tensor product of complexes
+(one exists by {name}`TauCeti.hasLeftDerivedFunctor₂_tensor`), the functor
+$`K \mapsto T(K, L) = K \otimes^{L}_A L` is left adjoint to the derived Hom functor
+$`M \mapsto \operatorname{RHom}_A(L, M)` of {name}`TauCeti.derivedHom`:
 
-`Hom_{D(A)}(K ⊗^L_A L, M) ≃ Hom_{D(A)}(K, RHom_A(L, M))`
+$`\operatorname{Hom}_{D(A)}(K \otimes^{L}_A L, M) \simeq \operatorname{Hom}_{D(A)}(K, \operatorname{RHom}_A(L, M))`
 
-naturally in `K` and `M` (`TauCeti.derivedTensorHomAdj`). No boundedness or perfectness of `K`,
-`L` or `M` is assumed.
+naturally in $`K` and $`M` ({forward}`TauCeti.derivedTensorHomAdj`). No boundedness or perfectness
+of $`K`, $`L` or $`M` is assumed.
 
-The construction follows the Stacks Project. Represent `L` by a K-flat complex `P`. Currying is an
-adjunction `- ⊗ P ⊣ Hom(P, -)` on the homotopy category of complexes
-(`TauCeti.tensorRightLinearHomComplexHomotopyAdjunction`). Composing it with the adjunction
-`DerivedCategory.Qh ⊣ TauCeti.kInjectiveReplacement` gives an adjunction between the homotopy
-category and `D(A)`. Since `P` is K-flat, `- ⊗ P` computes `T(-, P)`
-(`TauCeti.qhCompFlipObjIsoOfIsKFlat`), and since `Hom(P, I)` is
-K-injective for K-injective `I`, the right adjoint takes values in the image of the fully faithful
-functor `TauCeti.kInjectiveReplacement`. Restricting along that functor gives the model adjunction
-`TauCeti.derivedTensorHomAdjOfIsKFlat`. Finally, when `P` maps quasi-isomorphically to the
-K-injective replacement of `L`, precomposition identifies `Hom(P, I)` with `RHom_A(L, -)`
-(`TauCeti.derivedHomObjIsoOfQuasiIso`).
+The construction follows the Stacks Project. Represent $`L` by a K-flat complex $`P`. Currying is an
+adjunction $`- \otimes P \dashv \operatorname{Hom}(P, -)` on the homotopy category of complexes
+({name}`TauCeti.tensorRightLinearHomComplexHomotopyAdjunction`). Composing it with the adjunction
+{name}`DerivedCategory.Qh` $`\dashv` {name}`TauCeti.kInjectiveReplacement` gives an adjunction
+between the homotopy category and $`D(A)`. Since $`P` is K-flat, $`- \otimes P` computes $`T(-, P)`
+({name}`TauCeti.qhCompFlipObjIsoOfIsKFlat`), and since $`\operatorname{Hom}(P, I)` is K-injective
+for K-injective $`I`, the right adjoint takes values in the image of the fully faithful functor
+{name}`TauCeti.kInjectiveReplacement`. Restricting along that functor gives the model adjunction
+{forward}`TauCeti.derivedTensorHomAdjOfIsKFlat`. Finally, when $`P` maps quasi-isomorphically to the
+K-injective replacement of $`L`, precomposition identifies $`\operatorname{Hom}(P, I)` with
+$`\operatorname{RHom}_A(L, -)` ({name}`TauCeti.derivedHomObjIsoOfQuasiIso`).
 
 ## Main definitions
 
-* `TauCeti.derivedTensorHomAdjOfIsKFlat`: for a K-flat complex `P`, the adjunction between
-  `T(-, P)` and the Hom complex out of `P` into K-injective replacements.
-* `TauCeti.derivedTensorHomAdjOfQuasiIso`: the derived tensor–Hom adjunction
-  `T(-, L) ⊣ RHom_A(L, -)` built from a given K-flat complex with a quasi-isomorphism to the
-  K-injective replacement of `L`.
-* `TauCeti.derivedTensorHomAdj`: the derived tensor–Hom adjunction `T(-, L) ⊣ RHom_A(L, -)`, built
-  from a chosen such model.
+* {forward}`TauCeti.derivedTensorHomAdjOfIsKFlat`: for a K-flat complex $`P`, the adjunction between
+  $`T(-, P)` and the Hom complex out of $`P` into K-injective replacements.
+* {forward}`TauCeti.derivedTensorHomAdjOfQuasiIso`: the derived tensor–Hom adjunction
+  $`T(-, L) \dashv \operatorname{RHom}_A(L, -)` built from a given K-flat complex with a
+  quasi-isomorphism to the K-injective replacement of $`L`.
+* {forward}`TauCeti.derivedTensorHomAdj`: the derived tensor–Hom adjunction
+  $`T(-, L) \dashv \operatorname{RHom}_A(L, -)`, built from a chosen such model.
 
 ## Main results
 
-* `TauCeti.nonempty_derivedTensorHomAdj`: the functor `T(-, L)` is left adjoint to
-  `RHom_A(L, -)`.
-* `TauCeti.exists_derivedTensorHomAdj_eq`: `TauCeti.derivedTensorHomAdj` is
-  `TauCeti.derivedTensorHomAdjOfQuasiIso` for some K-flat model.
-* `TauCeti.derivedTensorHomAdjOfIsKFlat_homEquiv` and
-  `TauCeti.derivedTensorHomAdjOfQuasiIso_homEquiv`: the bijections of these adjunctions, in terms
-  of currying on homotopy categories.
+* {forward}`TauCeti.nonempty_derivedTensorHomAdj`: the functor $`T(-, L)` is left adjoint to
+  $`\operatorname{RHom}_A(L, -)`.
+* {forward}`TauCeti.exists_derivedTensorHomAdj_eq`: {forward}`TauCeti.derivedTensorHomAdj` is
+  {forward}`TauCeti.derivedTensorHomAdjOfQuasiIso` for some K-flat model.
+* {forward}`TauCeti.derivedTensorHomAdjOfIsKFlat_homEquiv` and
+  {forward}`TauCeti.derivedTensorHomAdjOfQuasiIso_homEquiv`: the bijections of these adjunctions, in
+  terms of currying on homotopy categories.
 
 ## References
 
 * [Stacks Project, Lemma 15.73.1 (Tag 0A5Y)](https://stacks.math.columbia.edu/tag/0A5Y) and
   [Stacks Project, Lemma 15.75.1 (Tag 0A65)](https://stacks.math.columbia.edu/tag/0A65).
-* N. Spaltenstein, *Resolutions of unbounded complexes*, Compositio Math. 65 (1988), 121–154.
+* N. Spaltenstein, _Resolutions of unbounded complexes_, Compositio Math. 65 (1988), 121–154.
 -/
 
 public section
@@ -87,9 +91,9 @@ variable (T : DerivedCategory (ModuleCat.{u} A) ⥤ DerivedCategory (ModuleCat.{
 
 include α
 
-/-- **Tensor–Hom adjunction on K-flat models.** For a K-flat complex `P`, the derived tensor
-product `T(-, P)` is left adjoint to the functor sending `M` to the Hom complex out of `P` into
-the K-injective replacement of `M`. -/
+/-- *Tensor–Hom adjunction on K-flat models.* For a K-flat complex {lean}`P`, the derived tensor
+product $`T(-, P)` is left adjoint to the functor sending $`M` to the Hom complex out of {lean}`P`
+into the K-injective replacement of $`M`. -/
 def derivedTensorHomAdjOfIsKFlat (P : CochainComplex (ModuleCat.{u} A) ℤ) [P.IsKFlat] :
     T.flip.obj (Q.obj P) ⊣ kInjectiveReplacement (ModuleCat.{u} A) ⋙
       (linearHomComplexHomotopyFunctor A (ModuleCat.{u} A)).obj
@@ -109,11 +113,11 @@ def derivedTensorHomAdjOfIsKFlat (P : CochainComplex (ModuleCat.{u} A) ℤ) [P.I
           (isKInjective_linearHomComplex (L := P) ((kInjectiveReplacement _).obj M).as))))
       (fun _ ↦ (kInjectiveReplacementAdjunction _).unit.naturality _))
 
-/-- Under the fully faithful functor `kInjectiveReplacement`, the bijection of
-`derivedTensorHomAdjOfIsKFlat` is currying on homotopy categories
-(`tensorRightLinearHomComplexHomotopyAdjunction`) composed with the adjunction
-`Qh ⊣ kInjectiveReplacement`, after identifying `T(X, P)` with the tensor product of the
-K-injective replacement of `X` with `P` (`qhCompFlipObjIsoOfIsKFlat`). -/
+/-- Under the fully faithful functor {name}`kInjectiveReplacement`, the bijection of
+{name}`derivedTensorHomAdjOfIsKFlat` is currying on homotopy categories
+({name}`tensorRightLinearHomComplexHomotopyAdjunction`) composed with the adjunction {name}`Qh`
+$`\dashv` {name}`kInjectiveReplacement`, after identifying $`T(X, P)` with the tensor product of the
+K-injective replacement of {lean}`X` with {lean}`P` ({name}`qhCompFlipObjIsoOfIsKFlat`). -/
 lemma derivedTensorHomAdjOfIsKFlat_homEquiv (P : CochainComplex (ModuleCat.{u} A) ℤ) [P.IsKFlat]
     (X Y : DerivedCategory (ModuleCat.{u} A)) (f : (T.flip.obj (Q.obj P)).obj X ⟶ Y) :
     (kInjectiveReplacement _).map ((derivedTensorHomAdjOfIsKFlat T α P).homEquiv X Y f) =
@@ -129,12 +133,13 @@ lemma derivedTensorHomAdjOfIsKFlat_homEquiv (P : CochainComplex (ModuleCat.{u} A
     Functor.FullyFaithful.map_preimage]
   simp [Adjunction.homEquiv_unit]
 
-/-- **The derived tensor–Hom adjunction on a K-flat model.** For every left derived bifunctor `T`
-of the tensor product of complexes of `A`-modules, every `L` in `D(A)` and every K-flat complex
-`P` with a quasi-isomorphism `p` to the K-injective replacement of `L`, the functor
-`K ↦ T(K, L)` is left adjoint to the derived Hom functor `M ↦ RHom_A(L, M)`. It is
-`derivedTensorHomAdjOfIsKFlat` transported along the identification of `Q.obj P` with `L` and
-along `derivedHomObjIsoOfQuasiIso`. -/
+/-- *The derived tensor–Hom adjunction on a K-flat model.* For every left derived bifunctor
+{lean}`T` of the tensor product of complexes of {lean}`A`-modules, every {lean}`L` in $`D(A)` and
+every K-flat complex {lean}`P` with a quasi-isomorphism {lean}`p` to the K-injective replacement of
+{lean}`L`, the functor $`K \mapsto T(K, L)` is left adjoint to the derived Hom functor
+$`M \mapsto \operatorname{RHom}_A(L, M)`. It is {name}`derivedTensorHomAdjOfIsKFlat` transported
+along the identification of {lean}`Q.obj P` with {lean}`L` and along
+{name}`derivedHomObjIsoOfQuasiIso`. -/
 def derivedTensorHomAdjOfQuasiIso (L : DerivedCategory (ModuleCat.{u} A))
     {P : CochainComplex (ModuleCat.{u} A) ℤ} [P.IsKFlat]
     (p : P ⟶ ((kInjectiveReplacement _).obj L).as) [QuasiIso p] :
@@ -144,8 +149,9 @@ def derivedTensorHomAdjOfQuasiIso (L : DerivedCategory (ModuleCat.{u} A))
       (quotientCompQhIso _).app _ ≪≫ (asIso (Q.map p)).symm)).symm).ofNatIsoRight
     (derivedHomObjIsoOfQuasiIso A L p).symm
 
-/-- The bijection of `derivedTensorHomAdjOfQuasiIso` is that of `derivedTensorHomAdjOfIsKFlat`,
-conjugated by the identification of `Q.obj P` with `L` and by `derivedHomObjIsoOfQuasiIso`. -/
+/-- The bijection of {name}`derivedTensorHomAdjOfQuasiIso` is that of
+{name}`derivedTensorHomAdjOfIsKFlat`, conjugated by the identification of {lean}`Q.obj P` with
+{lean}`L` and by {name}`derivedHomObjIsoOfQuasiIso`. -/
 lemma derivedTensorHomAdjOfQuasiIso_homEquiv (L : DerivedCategory (ModuleCat.{u} A))
     {P : CochainComplex (ModuleCat.{u} A) ℤ} [P.IsKFlat]
     (p : P ⟶ ((kInjectiveReplacement _).obj L).as) [QuasiIso p]
@@ -158,10 +164,11 @@ lemma derivedTensorHomAdjOfQuasiIso_homEquiv (L : DerivedCategory (ModuleCat.{u}
   simp [derivedTensorHomAdjOfQuasiIso, Adjunction.homEquiv_ofNatIsoLeft_apply,
     Adjunction.homEquiv_ofNatIsoRight_apply]
 
-/-- **The derived tensor–Hom adjunction.** For every left derived bifunctor `T` of the tensor
-product of complexes of `A`-modules and every `L` in `D(A)`, the functor `K ↦ T(K, L)` is left
-adjoint to the derived Hom functor `M ↦ RHom_A(L, M)`. It is `derivedTensorHomAdjOfQuasiIso` for
-a chosen K-flat complex with a quasi-isomorphism to the K-injective replacement of `L`. -/
+/-- *The derived tensor–Hom adjunction.* For every left derived bifunctor {lean}`T` of the tensor
+product of complexes of {lean}`A`-modules and every {lean}`L` in $`D(A)`, the functor
+$`K \mapsto T(K, L)` is left adjoint to the derived Hom functor
+$`M \mapsto \operatorname{RHom}_A(L, M)`. It is {name}`derivedTensorHomAdjOfQuasiIso` for a chosen
+K-flat complex with a quasi-isomorphism to the K-injective replacement of {lean}`L`. -/
 def derivedTensorHomAdj (L : DerivedCategory (ModuleCat.{u} A)) :
     T.flip.obj L ⊣ (derivedHom A (ModuleCat.{u} A)).obj (op L) :=
   let h := CochainComplex.exists_quasiIso_isKFlat_moduleCat ((kInjectiveReplacement _).obj L).as
@@ -169,19 +176,20 @@ def derivedTensorHomAdj (L : DerivedCategory (ModuleCat.{u} A)) :
   have : QuasiIso h.choose_spec.choose := h.choose_spec.choose_spec.1
   derivedTensorHomAdjOfQuasiIso T α L h.choose_spec.choose
 
-/-- The adjunction `derivedTensorHomAdj` is `derivedTensorHomAdjOfQuasiIso` for some K-flat
-complex `P` with a quasi-isomorphism `p` to the K-injective replacement of `L`, so its bijection
-is described by `derivedTensorHomAdjOfQuasiIso_homEquiv`. -/
+/-- The adjunction {name}`derivedTensorHomAdj` is {name}`derivedTensorHomAdjOfQuasiIso` for some
+K-flat complex $`P` with a quasi-isomorphism $`p` to the K-injective replacement of {lean}`L`, so
+its bijection is described by {name}`derivedTensorHomAdjOfQuasiIso_homEquiv`. -/
 lemma exists_derivedTensorHomAdj_eq (L : DerivedCategory (ModuleCat.{u} A)) :
     ∃ (P : CochainComplex (ModuleCat.{u} A) ℤ) (_ : P.IsKFlat)
       (p : P ⟶ ((kInjectiveReplacement _).obj L).as) (_ : QuasiIso p),
       derivedTensorHomAdj T α L = derivedTensorHomAdjOfQuasiIso T α L p :=
   ⟨_, _, _, _, rfl⟩
 
-/-- **The derived tensor–Hom adjunction.** For every left derived bifunctor `T` of the tensor
-product of complexes of `A`-modules and every `L` in `D(A)`, the functor `K ↦ T(K, L)` is left
-adjoint to `M ↦ RHom_A(L, M)`, so that `Hom(K ⊗^L L, M) ≃ Hom(K, RHom_A(L, M))` naturally in `K`
-and `M`. No boundedness or perfectness of `L` is assumed. -/
+/-- *The derived tensor–Hom adjunction.* For every left derived bifunctor {lean}`T` of the tensor
+product of complexes of {lean}`A`-modules and every {lean}`L` in $`D(A)`, the functor
+$`K \mapsto T(K, L)` is left adjoint to $`M \mapsto \operatorname{RHom}_A(L, M)`, so that
+$`\operatorname{Hom}(K \otimes^{L} L, M) \simeq \operatorname{Hom}(K, \operatorname{RHom}_A(L, M))`
+naturally in $`K` and $`M`. No boundedness or perfectness of {lean}`L` is assumed. -/
 theorem nonempty_derivedTensorHomAdj (L : DerivedCategory (ModuleCat.{u} A)) :
     Nonempty (T.flip.obj L ⊣ (derivedHom A (ModuleCat.{u} A)).obj (op L)) :=
   ⟨derivedTensorHomAdj T α L⟩

@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Homology.HomologicalComplexLimits
 public import Mathlib.Algebra.Homology.ShortComplex.PreservesHomology
 
+set_option doc.verso true
+
 /-!
 # Homology in the category of homological complexes
 
@@ -15,10 +17,11 @@ If a category with equalizers and coequalizers has homology, so does its categor
 of homological complexes. The comparison between left and right homology is an
 isomorphism because it is an isomorphism after evaluation in every degree.
 
-This permits categorical exactness statements about sequences of complexes even when
-the coefficient category is not abelian, as for topological modules. Mathlib's
-`ShortComplex.map_leftRightHomologyComparison'` transports the comparison to each degree,
-and `HomologicalComplex.Hom.isIso_of_components` assembles the resulting isomorphisms.
+This permits categorical exactness statements about sequences of complexes even when the coefficient
+category is not abelian, as for topological modules. Mathlib's
+{name (full := CategoryTheory.ShortComplex.map_leftRightHomologyComparison')}`ShortComplex.map_leftRightHomologyComparison'`
+transports the comparison to each degree, and {name}`HomologicalComplex.Hom.isIso_of_components`
+assembles the resulting isomorphisms.
 -/
 
 public section

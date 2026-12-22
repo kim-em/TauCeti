@@ -8,27 +8,33 @@ module
 public import TauCeti.Algebra.Homology.Curved.HomComplex
 public import TauCeti.Algebra.Homology.Periodic.Duplex.Basic
 public import TauCeti.Algebra.Homology.Periodic.HomComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hom complex of two-periodic complexes as even and odd maps
 
-For two-periodic complexes `K` and `L`, the two pieces of the Hom complex
-`TauCeti.PeriodicComplex.homComplex K L` are the even and the odd maps between the curved
-duplexes of curvature zero attached to `K` and `L` (`TauCeti.CurvedDuplex.ofPeriodicComplex`):
-a cochain of degree `0` is a pair of maps `K.X 0 ⟶ L.X 0`, `K.X 1 ⟶ L.X 1` preserving parity
-(`TauCeti.PeriodicComplex.HomComplex.cochainZeroLinearEquiv`), and a cochain of degree `1` is a
-pair of maps `K.X 0 ⟶ L.X 1`, `K.X 1 ⟶ L.X 0` reversing it
-(`TauCeti.PeriodicComplex.HomComplex.cochainOneLinearEquiv`). Under these identifications the
-differential of the periodic Hom complex is the graded commutator of the duplex Hom complex
-`TauCeti.CurvedDuplex.homComplex`
-(`TauCeti.PeriodicComplex.HomComplex.cochainOneLinearEquiv_δ`,
-`TauCeti.PeriodicComplex.HomComplex.cochainZeroLinearEquiv_δ`), so the two constructions of the
-Hom complex agree at period two.
+For two-periodic complexes $`K` and $`L`, the two pieces of the Hom complex
+{name}`TauCeti.PeriodicComplex.homComplex` of $`K` and $`L` are the even and the odd maps between
+the curved duplexes of curvature zero attached to $`K` and $`L`
+({name}`TauCeti.CurvedDuplex.ofPeriodicComplex`): a cochain of degree $`0` is a pair of maps
+$`K_0 \to L_0` (from the degree $`0` object of $`K` to the degree $`0` object of $`L`),
+$`K_1 \to L_1` (from the degree $`1` object of $`K` to the degree $`1` object of $`L`) preserving
+parity ({forward}`TauCeti.PeriodicComplex.HomComplex.cochainZeroLinearEquiv`), and a cochain of
+degree $`1` is a pair of maps $`K_0 \to L_1` (from the degree $`0` object of $`K` to the degree $`1`
+object of $`L`), $`K_1 \to L_0` (from the degree $`1` object of $`K` to the degree $`0` object of
+$`L`) reversing it ({forward}`TauCeti.PeriodicComplex.HomComplex.cochainOneLinearEquiv`). Under
+these identifications the differential of the periodic Hom complex is the graded commutator of the
+duplex Hom complex {name}`TauCeti.CurvedDuplex.homComplex`
+({forward}`TauCeti.PeriodicComplex.HomComplex.cochainOneLinearEquiv_δ`,
+{forward}`TauCeti.PeriodicComplex.HomComplex.cochainZeroLinearEquiv_δ`), so the two constructions of
+the Hom complex agree at period two.
 
 ## References
 
 * I. Frenkel, M. Khovanov, O. Schiffmann, *Homological realization of Nakajima varieties and Weyl
-  group actions*, Compos. Math. **141** (2005), 1479–1503, Sections 2–3.
+  group actions*, Compos. Math. *141* (2005), 1479–1503, Sections 2–3.
 -/
 
 public section
@@ -44,8 +50,8 @@ open CurvedDuplex
 variable {C : Type u} [Category.{v} C] [Preadditive C] {R : Type*} [CommRing R] [Linear R C]
   (K L : CochainComplex C (ZMod 2))
 
-/-- Cochains of degree `0` between two-periodic complexes are the even maps between the
-attached duplexes: pairs of maps in degrees `0` and `1`. -/
+/-- Cochains of degree $`0` between two-periodic complexes are the even maps between the
+attached duplexes: pairs of maps in degrees $`0` and $`1`. -/
 def cochainZeroLinearEquiv :
     Cochain K L 0 ≃ₗ[R]
       EvenCochain ((ofPeriodicComplex C R).obj K) ((ofPeriodicComplex C R).obj L) where
@@ -80,8 +86,8 @@ theorem cochainZeroLinearEquiv_symm_v_one_one
     ((cochainZeroLinearEquiv (R := R) K L).symm f).v 1 1 (add_zero 1) = f.2 :=
   Cochain.ofHoms_v _ 1
 
-/-- Cochains of degree `1` between two-periodic complexes are the odd maps between the attached
-duplexes: pairs of maps from degree `0` to degree `1` and from degree `1` to degree `0`. -/
+/-- Cochains of degree $`1` between two-periodic complexes are the odd maps between the attached
+duplexes: pairs of maps from degree $`0` to degree $`1` and from degree $`1` to degree $`0`. -/
 def cochainOneLinearEquiv :
     Cochain K L 1 ≃ₗ[R]
       OddCochain ((ofPeriodicComplex C R).obj K) ((ofPeriodicComplex C R).obj L) where
@@ -120,14 +126,14 @@ theorem cochainOneLinearEquiv_symm_v_one_zero
     ((cochainOneLinearEquiv (R := R) K L).symm f).v 1 0 (by decide) = f.2 :=
   (rfl)
 
-/-- On cochains of degree `0`, the differential of the periodic Hom complex is the even
+/-- On cochains of degree $`0`, the differential of the periodic Hom complex is the even
 differential of the duplex Hom complex. -/
 theorem cochainOneLinearEquiv_δ (z : Cochain K L 0) :
     cochainOneLinearEquiv (R := R) K L (δ 0 1 z) =
       evenDifferential _ _ (cochainZeroLinearEquiv (R := R) K L z) := by
   ext <;> simp
 
-/-- On cochains of degree `1`, the differential of the periodic Hom complex is the odd
+/-- On cochains of degree $`1`, the differential of the periodic Hom complex is the odd
 differential of the duplex Hom complex. -/
 theorem cochainZeroLinearEquiv_δ (z : Cochain K L 1) :
     cochainZeroLinearEquiv (R := R) K L (δ 1 0 z) =

@@ -7,17 +7,20 @@ module
 
 public import Mathlib.Algebra.Homology.SpectralSequence.Basic
 public import TauCeti.Algebra.Homology.ShortComplex.Colimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Colimits of spectral sequences
 
-Let `C` be an abelian category in which colimits of shape `J` exist and are exact. Then a diagram
-`F : J ⥤ SpectralSequence C c r₀` of spectral sequences has a colimit, computed page by page: the
-`r`th page of the colimit is the colimit of the `r`th pages, and, since homology commutes with
-exact colimits, the homology of this colimit page is the colimit of the homologies of the pages,
-which is the colimit of the next pages. In particular every page functor preserves colimits of
-shape `J`; for a filtered diagram in a category of modules, the `E²` page of the colimit is the
-colimit of the `E²` pages.
+Let $`C` be an abelian category in which colimits of shape $`J` exist and are exact. Then a diagram
+a functor $`F` from $`J` to {name}`CategoryTheory.SpectralSequence` $`C`, $`c`, $`r_0` of spectral
+sequences has a colimit, computed page by page: the $`r`th page of the colimit is the colimit of the
+$`r`th pages, and, since homology commutes with exact colimits, the homology of this colimit page is
+the colimit of the homologies of the pages, which is the colimit of the next pages. In particular
+every page functor preserves colimits of shape $`J`; for a filtered diagram in a category of
+modules, the $`E^2` page of the colimit is the colimit of the $`E^2` pages.
 
 This is how a spectral sequence is assembled from a direct system of spectral sequences, as for
 the spectral sequence of symplectic homology with DG coefficients, the colimit over admissible
@@ -25,29 +28,31 @@ Hamiltonians of the spectral sequences of the Floer complexes (Barraud–Damian�
 Theorem 3.49).
 
 Conversely, a cocone of spectral sequences is a colimit as soon as its cocones of pages are
-(`CategoryTheory.SpectralSequence.isColimitOfPage`), and, when colimits of shape `J` are exact, as
-soon as its cocone of initial pages is: the later pages are then colimits as well
-(`CategoryTheory.SpectralSequence.isColimitPageOfLE`). So the initial page functor reflects
-colimits of shape `J`.
+({forward}`CategoryTheory.SpectralSequence.isColimitOfPage`), and, when colimits of shape $`J` are
+exact, as soon as its cocone of initial pages is: the later pages are then colimits as well
+({forward}`CategoryTheory.SpectralSequence.isColimitPageOfLE`). So the initial page functor reflects
+colimits of shape $`J`.
 
 ## Main results
 
-* `CategoryTheory.SpectralSequence.isColimitOfPage`: a cocone of spectral sequences whose cocones
-  of pages are colimits is a colimit.
-* `CategoryTheory.SpectralSequence.hasColimitsOfShape`: when colimits of shape `J` in `C` exist and
-  are exact, spectral sequences in `C` have colimits of shape `J`, computed page by page.
-* `CategoryTheory.SpectralSequence.preservesColimitsOfShape_pageFunctor`: every page functor
-  preserves them.
-* `CategoryTheory.SpectralSequence.isColimitPageOfLE`: if the cocone of `r`th pages of a cocone
-  of spectral sequences is a colimit, so is its cocone of `r'`th pages for every `r ≤ r'`.
-* `CategoryTheory.SpectralSequence.reflectsColimitsOfShape_pageFunctor`: the functor of the initial
-  page reflects colimits of shape `J`.
+* {forward}`CategoryTheory.SpectralSequence.isColimitOfPage`: a cocone of spectral sequences whose
+  cocones of pages are colimits is a colimit.
+* {forward}`CategoryTheory.SpectralSequence.hasColimitsOfShape`: when colimits of shape $`J` in $`C`
+  exist and are exact, spectral sequences in $`C` have colimits of shape $`J`, computed page by
+  page.
+* {forward}`CategoryTheory.SpectralSequence.preservesColimitsOfShape_pageFunctor`: every page
+  functor preserves them.
+* {forward}`CategoryTheory.SpectralSequence.isColimitPageOfLE`: if the cocone of $`r`th pages of a
+  cocone of spectral sequences is a colimit, so is its cocone of $`r'`th pages for every
+  $`r \le r'`.
+* {forward}`CategoryTheory.SpectralSequence.reflectsColimitsOfShape_pageFunctor`: the functor of the
+  initial page reflects colimits of shape $`J`.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, Theorem 3.49.
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge University Press, 1994,
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge University Press, 1994,
   Theorem 2.6.15 (filtered colimits of modules are exact).
 -/
 
@@ -64,10 +69,10 @@ section IsColimit
 
 variable [HasColimitsOfShape J C]
 
-/-- Morphisms of pages from the cocone point of `s` to that of `t`, compatible with the legs,
-commute with the identifications of the homology of a page with the next page, provided the
-cocone of `r'`th pages of `s` is a colimit: after each leg of `s`, both sides become the
-identification for `F.obj j` followed by the leg of `t`. -/
+/-- Morphisms of pages from the cocone point of {lean}`s` to that of {lean}`t`, compatible with the
+legs, commute with the identifications of the homology of a page with the next page, provided the
+cocone of {lean}`r'`th pages of {lean}`s` is a colimit: after each leg of {lean}`s`, both sides
+become the identification for {lean}`F.obj` at $`j` followed by the leg of {lean}`t`. -/
 private lemma comm_of_isColimit {s t : Cocone F}
     (D : ∀ (r : ℤ) (hr : r₀ ≤ r), s.pt.page r hr ⟶ t.pt.page r hr)
     (hD : ∀ j (r : ℤ) (hr : r₀ ≤ r), (s.ι.app j).hom r hr ≫ D r hr = (t.ι.app j).hom r hr)
@@ -90,7 +95,7 @@ private lemma comm_of_isColimit {s t : Cocone F}
     Hom.comm (E' := t.pt) (t.ι.app j) r r' pq hrr' hr]
   simp [← HomologicalComplex.comp_f, hD]
 
-/-- **A cocone of spectral sequences is a colimit if its cocones of pages are.** The descended
+/-- *A cocone of spectral sequences is a colimit if its cocones of pages are.* The descended
 morphism is the descended morphism of pages on every page. -/
 noncomputable def isColimitOfPage (s : Cocone F)
     (hs : ∀ (r : ℤ) (hr : r₀ ≤ r), IsColimit ((pageFunctor C c r₀ r hr).mapCocone s)) :
@@ -115,10 +120,10 @@ section Exact
 
 variable [HasColimitsOfShape J C] [HasExactColimitsOfShape J C]
 
-/-- The cocone of `r'`th pages of a cocone `s` of spectral sequences is a colimit if its cocone
-of `r`th pages is, for `r + 1 = r'`: in each position, the homology of the colimit page is the
-colimit of the homologies, since homology commutes with exact colimits, and it is identified with
-the next page, compatibly with the legs. -/
+/-- The cocone of {lean}`r'`th pages of a cocone {lean}`s` of spectral sequences is a colimit if its
+cocone of {lean}`r`th pages is, for $`r + 1 = r'`: in each position, the homology of the colimit
+page is the colimit of the homologies, since homology commutes with exact colimits, and it is
+identified with the next page, compatibly with the legs. -/
 private noncomputable def isColimitPageOfSucc (s : Cocone F) (r r' : ℤ) (hrr' : r + 1 = r')
     (hr : r₀ ≤ r) (hs : IsColimit ((pageFunctor C c r₀ r hr).mapCocone s)) :
     IsColimit ((pageFunctor C c r₀ r' (by lia)).mapCocone s) :=
@@ -136,9 +141,9 @@ private noncomputable def isColimitPageOfSucc (s : Cocone F) (r r' : ℤ) (hrr' 
           ((Iso.inv_comp_eq _).2 ((s.ι.app j).comm r r' pq hrr' hr))))
       (isColimitOfPreserves (HomologicalComplex.homologyFunctor C (c r) pq) hs)
 
-/-- **Later pages of a colimit.** When colimits of shape `J` are exact, if the cocone of `r`th
-pages of a cocone of spectral sequences is a colimit, then so is its cocone of `r'`th pages for
-every `r' ≥ r`. -/
+/-- *Later pages of a colimit.* When colimits of shape {lean}`J` are exact, if the cocone of
+{lean}`r`th pages of a cocone of spectral sequences is a colimit, then so is its cocone of
+{lean}`r'`th pages for every $`r' \ge r`. -/
 noncomputable def isColimitPageOfLE (s : Cocone F) (r : ℤ) (hr : r₀ ≤ r)
     (hs : IsColimit ((pageFunctor C c r₀ r hr).mapCocone s)) (r' : ℤ) (hrr' : r ≤ r') :
     IsColimit ((pageFunctor C c r₀ r' (hr.trans hrr')).mapCocone s) := by
@@ -146,17 +151,17 @@ noncomputable def isColimitPageOfLE (s : Cocone F) (r : ℤ) (hr : r₀ ≤ r)
   | base => exact hs
   | succ r' hrr' ih => exact isColimitPageOfSucc s r' (r' + 1) rfl (hr.trans hrr') ih
 
-/-- When colimits of shape `J` are exact, the functor sending a spectral sequence to its initial
-page reflects colimits of shape `J`: a cocone of spectral sequences whose cocone of initial pages
-is a colimit is a colimit. -/
+/-- When colimits of shape {lean}`J` are exact, the functor sending a spectral sequence to its
+initial page reflects colimits of shape {lean}`J`: a cocone of spectral sequences whose cocone of
+initial pages is a colimit is a colimit. -/
 instance reflectsColimitsOfShape_pageFunctor :
     ReflectsColimitsOfShape J (pageFunctor C c r₀ r₀) where
   reflectsColimit {_} := ⟨fun {s} hs ↦ ⟨isColimitOfPage s fun r hr ↦
     isColimitPageOfLE s r₀ le_rfl hs r hr⟩⟩
 
-/-- The identification of the homology of the colimit of the `r`th pages of a diagram of spectral
-sequences with the colimit of the `r'`th pages, for `r + 1 = r'`: both are colimits of the
-pointwise homology of the `r`th pages, since homology commutes with exact colimits. -/
+/-- The identification of the homology of the colimit of the {lean}`r`th pages of a diagram of
+spectral sequences with the colimit of the {lean}`r'`th pages, for $`r + 1 = r'`: both are colimits
+of the pointwise homology of the {lean}`r`th pages, since homology commutes with exact colimits. -/
 private noncomputable def colimitPageHomologyIso (F : J ⥤ SpectralSequence C c r₀) (r r' : ℤ)
     (pq : κ) (hrr' : r + 1 = r') (hr : r₀ ≤ r) :
     (colimit (F ⋙ pageFunctor C c r₀ r)).homology pq ≅
@@ -168,10 +173,10 @@ private noncomputable def colimitPageHomologyIso (F : J ⥤ SpectralSequence C c
       (colimit.isColimit (F ⋙ pageFunctor C c r₀ r' (by lia))))
     (Functor.isoWhiskerLeft F (pageHomologyNatIso C c r₀ r r' pq hrr' hr))
 
-/-- The legs of the colimit of the `r`th pages and of the `r'`th pages are compatible with
-`colimitPageHomologyIso` and the identifications for the `F.obj j`. The statement is that of
-`IsColimit.comp_coconePointsIsoOfNatIso_hom` with the components of `pageHomologyNatIso`
-and the legs of the evaluated colimit cocones unfolded. -/
+/-- The legs of the colimit of the {lean}`r`th pages and of the {lean}`r'`th pages are compatible
+with {name}`colimitPageHomologyIso` and the identifications for the {lean}`F.obj j`. The statement
+is that of {name}`IsColimit.comp_coconePointsIsoOfNatIso_hom` with the components of
+{name}`pageHomologyNatIso` and the legs of the evaluated colimit cocones unfolded. -/
 private lemma homologyMap_ι_colimitPageHomologyIso_hom (F : J ⥤ SpectralSequence C c r₀)
     (r r' : ℤ) (pq : κ) (hrr' : r + 1 = r') (hr : r₀ ≤ r) (j : J) :
     HomologicalComplex.homologyMap (colimit.ι (F ⋙ pageFunctor C c r₀ r) j) pq ≫
@@ -185,9 +190,9 @@ private lemma homologyMap_ι_colimitPageHomologyIso_hom (F : J ⥤ SpectralSeque
     (Functor.isoWhiskerLeft F (pageHomologyNatIso C c r₀ r r' pq hrr' hr)) j
 
 variable (F) in
-/-- The pagewise colimit of a diagram `F` of spectral sequences, when colimits of shape `J`
-are exact: its `r`th page is the colimit of the `r`th pages of the spectral sequences `F.obj j`,
-and its legs are the colimit inclusions of pages. -/
+/-- The pagewise colimit of a diagram {lean}`F` of spectral sequences, when colimits of shape
+{lean}`J` are exact: its $`r`th page is the colimit of the $`r`th pages of the spectral sequences
+{lean}`F.obj` at $`j`, and its legs are the colimit inclusions of pages. -/
 private noncomputable def colimitCocone : Cocone F where
   pt :=
     { page r hr := colimit (F ⋙ pageFunctor C c r₀ r hr)
@@ -207,12 +212,12 @@ variable (F) in
 private noncomputable def isColimitColimitCocone : IsColimit (colimitCocone F) :=
   isColimitOfPage _ fun r hr ↦ colimit.isColimit (F ⋙ pageFunctor C c r₀ r hr)
 
-/-- When colimits of shape `J` in `C` exist and are exact, so do colimits of shape `J` of spectral
-sequences in `C`. -/
+/-- When colimits of shape {lean}`J` in {lean}`C` exist and are exact, so do colimits of shape
+{lean}`J` of spectral sequences in {lean}`C`. -/
 instance hasColimitsOfShape : HasColimitsOfShape J (SpectralSequence C c r₀) where
   has_colimit F := ⟨⟨⟨colimitCocone F, isColimitColimitCocone F⟩⟩⟩
 
-/-- When colimits of shape `J` are exact, every page of a colimit of spectral sequences is the
+/-- When colimits of shape {lean}`J` are exact, every page of a colimit of spectral sequences is the
 colimit of the pages. -/
 instance preservesColimitsOfShape_pageFunctor (r : ℤ) (hr : r₀ ≤ r) :
     PreservesColimitsOfShape J (pageFunctor C c r₀ r hr) where

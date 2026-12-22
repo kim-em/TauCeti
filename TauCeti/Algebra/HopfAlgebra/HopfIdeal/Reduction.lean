@@ -7,11 +7,14 @@ module
 
 public import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Basic
 public import TauCeti.RingTheory.Ideal.Quotient.Nilpotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduction of commutative Hopf algebras
 
-Let `H` be a commutative Hopf algebra over a reduced commutative ring. Its nilradical is
+Let $`H` be a commutative Hopf algebra over a reduced commutative ring. Its nilradical is
 automatically stable under the counit and antipode. It is stable under comultiplication provided
 the tensor square of the reduced algebra is reduced: the image of a nilpotent element under
 comultiplication is nilpotent, hence vanishes in that tensor square. Thus reducedness of this
@@ -24,17 +27,17 @@ commutative-algebra input.
 
 ## Main declarations
 
-* `TauCeti.HopfIdeal.reduction`: the nilradical, packaged as a Hopf ideal.
-* `TauCeti.HopfIdeal.reduction_toIdeal`: its underlying ideal is the nilradical.
-* `TauCeti.HopfIdeal.mem_reduction`: membership is nilpotence.
-* `TauCeti.HopfIdeal.isReduced_quotient_reduction`: the quotient is reduced.
-* `TauCeti.HopfIdeal.reduction_le_of_isReduced_quotient`: its minimality among Hopf ideals with
-  reduced quotient.
+* {forward}`TauCeti.HopfIdeal.reduction`: the nilradical, packaged as a Hopf ideal.
+* {forward}`TauCeti.HopfIdeal.reduction_toIdeal`: its underlying ideal is the nilradical.
+* {forward}`TauCeti.HopfIdeal.mem_reduction`: membership is nilpotence.
+* {forward}`TauCeti.HopfIdeal.isReduced_quotient_reduction`: the quotient is reduced.
+* {forward}`TauCeti.HopfIdeal.reduction_le_of_isReduced_quotient`: its minimality among Hopf ideals
+  with reduced quotient.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §11.4.
-* J. S. Milne, *Algebraic Groups* (2017), §1.f.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §11.4.
+* J. S. Milne, _Algebraic Groups_ (2017), §1.f.
 -/
 
 public section

@@ -9,21 +9,24 @@ public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.Data.ZMod.Defs
 import Mathlib.Data.ZMod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Acyclic parity complexes of modules
 
-A *parity complex* of modules over a ring `R` is a chain complex `C` indexed by `ZMod 2`: an even
-module `C₀`, an odd module `C₁`, and differentials `C₁ → C₀` and `C₀ → C₁` whose composites
-vanish. This file describes when such a complex is acyclic.
+A _parity complex_ of modules over a ring $`R` is a chain complex $`C` indexed by {lean}`ZMod 2`: an
+even module $`C_0`, an odd module $`C_1`, and differentials $`C_1 \to C_0` and $`C_0 \to C_1` whose
+composites vanish. This file describes when such a complex is acyclic.
 
 ## Main statements
 
-* `HomologicalComplex.acyclic_iff_range_eq_ker`: a parity complex is acyclic exactly when the
-  image of each differential is the kernel of the other one.
-* `HomologicalComplex.acyclic_iff_bijective_d_one_zero`,
-  `HomologicalComplex.acyclic_iff_bijective_d_zero_one`: when one differential vanishes, the
-  complex is acyclic exactly when the other one is bijective.
+* {forward}`HomologicalComplex.acyclic_iff_range_eq_ker`: a parity complex is acyclic exactly when
+  the image of each differential is the kernel of the other one.
+* {forward}`HomologicalComplex.acyclic_iff_bijective_d_one_zero`,
+  {forward}`HomologicalComplex.acyclic_iff_bijective_d_zero_one`: when one differential vanishes,
+  the complex is acyclic exactly when the other one is bijective.
 -/
 
 public section

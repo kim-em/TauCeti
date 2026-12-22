@@ -10,60 +10,64 @@ public import TauCeti.Algebra.Homology.ReidemeisterTorsion.Periodic.Homology
 import TauCeti.Algebra.Homology.ModuleCat.Finrank
 import TauCeti.LinearAlgebra.Alternating.Basic
 import TauCeti.LinearAlgebra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The torsion of the parity fold of a bounded complex
 
-Let `C` be a `ℤ`-graded chain complex of vector spaces, vanishing outside a finite set `S` of
-degrees, and let `ChainComplex.parityFold C S` be its parity fold, the two-periodic complex whose
-term of parity `r` is the product `∏ C.X j` over the degrees `j ∈ S` of parity `r`
-(`TauCeti.Algebra.Homology.Periodic.ParityFold`). This is how the finite parity complex of a
-Floer–Novikov theory whose relative grading is an integer grading relates to that integer complex.
+Let $`C` be a $`\mathbb{Z}`-graded chain complex of vector spaces, vanishing outside a finite set
+$`S` of degrees, and let {name}`ChainComplex.parityFold` of $`C` and $`S` be its parity fold, the
+two-periodic complex whose term of parity $`r` is the product $`\prod C_j` over the degrees
+$`j \in S` of parity $`r` ({module}`TauCeti.Algebra.Homology.Periodic.ParityFold`). This is how the
+finite parity complex of a Floer–Novikov theory whose relative grading is an integer grading relates
+to that integer complex.
 
-Give each `C.X j` a basis `c j`, and the term of parity `r` of the fold the basis made of the bases
-`c j` of the degrees of parity `r`, in an order `e r` (`ChainComplex.parityFoldBasis`). In these
-bases the matrices of the differentials of the fold are made of those of `C`
-(`ChainComplex.toMatrix_parityFold_d`), over any commutative ring. Over a field, give each
-homology group `H_j(C)` a basis `h j`. The homology of parity `r` of the fold is the product of the
-`H_j(C)` over the degrees of parity `r` (`ChainComplex.parityFoldHomologyEquiv`);
-give it the basis made of the bases `h j`, in an order `f r`
-(`ChainComplex.parityFoldHomologyBasis`). Then the torsion with based homology
-`HomologicalComplex.parityTorsionWithHomology` of the two-periodic complex is, up to sign, the
-torsion with based homology `HomologicalComplex.reidemeisterTorsionWithHomology` of `C`
-(`ChainComplex.parityTorsionWithHomology_parityFold_eq_reidemeisterTorsionWithHomology_or_eq_neg`),
-whether or not `C` is acyclic. For an acyclic complex the homology bases are empty, and this says
-that the torsion `HomologicalComplex.parityTorsion` of the based fold is, up to sign, the
-Reidemeister torsion `HomologicalComplex.reidemeisterTorsion` of `C`
-(`ChainComplex.homologicalComplex_parityTorsion_parityFold_eq_reidemeisterTorsion_or_eq_neg`).
+Give each $`C_j` a basis $`c_j`, and the term of parity $`r` of the fold the basis made of the bases
+$`c_j` of the degrees of parity $`r`, in an order $`e_r` ({forward}`ChainComplex.parityFoldBasis`).
+In these bases the matrices of the differentials of the fold are made of those of $`C`
+({forward}`ChainComplex.toMatrix_parityFold_d`), over any commutative ring. Over a field, give each
+homology group $`H_j(C)` a basis $`h_j`. The homology of parity $`r` of the fold is the product of
+the $`H_j(C)` over the degrees of parity $`r` ({name}`ChainComplex.parityFoldHomologyEquiv`); give
+it the basis made of the bases $`h_j`, in an order $`f_r`
+({forward}`ChainComplex.parityFoldHomologyBasis`). Then the torsion with based homology
+{name}`HomologicalComplex.parityTorsionWithHomology` of the two-periodic complex is, up to sign, the
+torsion with based homology {name}`HomologicalComplex.reidemeisterTorsionWithHomology` of $`C`
+({forward}`ChainComplex.parityTorsionWithHomology_parityFold_eq_reidemeisterTorsionWithHomology_or_eq_neg`),
+whether or not $`C` is acyclic. For an acyclic complex the homology bases are empty, and this says
+that the torsion {name}`HomologicalComplex.parityTorsion` of the based fold is, up to sign, the
+Reidemeister torsion {name}`HomologicalComplex.reidemeisterTorsion` of $`C`
+({forward}`ChainComplex.homologicalComplex_parityTorsion_parityFold_eq_reidemeisterTorsion_or_eq_neg`).
 
-Both torsions are made of the same brackets: the torsion of `C` is the alternating product
-`∏ⱼ [bⱼ zⱼ sⱼ₋₁ / cⱼ] ^ ((-1) ^ (j + 1))`, the brackets of odd degrees in the numerator, and the
-torsion of the fold is the bracket of its odd term over the bracket of its even term. Taking the
-bases of the boundaries, the homology representatives and the lifts of the fold to be those of
-`C`, each concentrated in its degree, the vectors whose determinant is the bracket of the fold in
-parity `r` are those of the brackets of `C` in the degrees of parity `r`, each concentrated in its
-degree, in another order. The determinant of such a block family in the product basis is the
-product of the determinants of the blocks (`Module.Basis.det_pi_single`), and the reordering
-contributes a sign. The sign depends on the orders `e`, `f` and on the dimensions of the boundaries
-and the homology, and torsions of parity complexes are in any case only defined up to sign when
-their bases come from unordered generators; reordering the bases changes the torsion of the fold by
-the signs of the permutations (`HomologicalComplex.parityTorsion_reindex`).
+Both torsions are made of the same brackets: the torsion of $`C` is the alternating product
+$`\prod_j [b_j z_j s_{j-1} / c_j]^{(-1)^{j+1}}`, the brackets of odd degrees in the numerator, and
+the torsion of the fold is the bracket of its odd term over the bracket of its even term. Taking the
+bases of the boundaries, the homology representatives and the lifts of the fold to be those of $`C`,
+each concentrated in its degree, the vectors whose determinant is the bracket of the fold in parity
+$`r` are those of the brackets of $`C` in the degrees of parity $`r`, each concentrated in its
+degree, in another order. The determinant of such a block family in the product basis is the product
+of the determinants of the blocks ({name}`Module.Basis.det_pi_single`), and the reordering
+contributes a sign. The sign depends on the orders $`e`, $`f` and on the dimensions of the
+boundaries and the homology, and torsions of parity complexes are in any case only defined up to
+sign when their bases come from unordered generators; reordering the bases changes the torsion of
+the fold by the signs of the permutations ({name}`HomologicalComplex.parityTorsion_reindex`).
 
 ## Main definitions
 
-* `ChainComplex.parityFoldBasis S c e`: the bases of the parity fold made of the bases `c j` of the
-  terms of `C`.
-* `ChainComplex.parityFoldHomologyBasis h f hS`: the bases of the homology of the parity fold made
-  of the bases `h j` of the homologies of `C`.
+* {forward}`ChainComplex.parityFoldBasis` applied to $`S`, $`c` and $`e`: the bases of the parity
+  fold made of the bases $`c_j` of the terms of $`C`.
+* {forward}`ChainComplex.parityFoldHomologyBasis` applied to $`h`, $`f` and $`hS`: the bases of the
+  homology of the parity fold made of the bases $`h_j` of the homologies of $`C`.
 
 ## Main results
 
-* `ChainComplex.toMatrix_parityFold_d`: the matrices of the differentials of the based parity fold
-  are made of the matrices of the differentials of `C`.
-* `ChainComplex.parityTorsionWithHomology_parityFold_eq_reidemeisterTorsionWithHomology_or_eq_neg`:
-  the torsion with based homology of the parity fold is, up to sign, that of `C`.
-* `ChainComplex.homologicalComplex_parityTorsion_parityFold_eq_reidemeisterTorsion_or_eq_neg`:
-  the torsion of the based parity fold is, up to sign, the Reidemeister torsion of `C`.
+* {forward}`ChainComplex.toMatrix_parityFold_d`: the matrices of the differentials of the based
+  parity fold are made of the matrices of the differentials of $`C`.
+* {forward}`ChainComplex.parityTorsionWithHomology_parityFold_eq_reidemeisterTorsionWithHomology_or_eq_neg`:
+  the torsion with based homology of the parity fold is, up to sign, that of $`C`.
+* {forward}`ChainComplex.homologicalComplex_parityTorsion_parityFold_eq_reidemeisterTorsion_or_eq_neg`:
+  the torsion of the based parity fold is, up to sign, the Reidemeister torsion of $`C`.
 
 ## References
 
@@ -71,7 +75,7 @@ the signs of the permutations (`HomologicalComplex.parityTorsion_reindex`).
   invariants of 3-manifolds*, Topology 38 (1999), §2.
 * Y.-J. Lee, *Reidemeister torsion in Floer–Novikov theory and counting pseudo-holomorphic
   tori, I*, J. Symplectic Geom. 3 (2005), §2.
-* J. Milnor, *Whitehead torsion*, Bull. Amer. Math. Soc. 72 (1966), §3.
+* J. Milnor, _Whitehead torsion_, Bull. Amer. Math. Soc. 72 (1966), §3.
 -/
 
 public section
@@ -90,35 +94,36 @@ variable {F : Type*} [Field F] {C : ChainComplex (ModuleCat F) ℤ} {S : Finset 
   {n : ℤ → ℕ}
   (c : ∀ i, Basis (Fin (n i)) F (C.X i))
 
-/-- The boundaries of `C` vanish in a degree outside `S`. -/
+/-- The boundaries of {lean}`C` vanish in a degree outside {lean}`S`. -/
 private theorem finrank_range_d_eq_zero_of_notMem (hS : ∀ j ∉ S, IsZero (C.X j)) {i k : ℤ}
     (hk : k ∉ S) : finrank F (LinearMap.range (C.d i k).hom) = 0 := by
   have := ModuleCat.subsingleton_of_isZero (hS k hk)
   exact Module.finrank_zero_of_subsingleton
 
-/-- The boundaries of `C` vanish out of a degree outside `S`. -/
+/-- The boundaries of {lean}`C` vanish out of a degree outside {lean}`S`. -/
 private theorem finrank_range_d_eq_zero_of_notMem_left (hS : ∀ j ∉ S, IsZero (C.X j))
     {i k : ℤ} (hi : i ∉ S) : finrank F (LinearMap.range (C.d i k).hom) = 0 := by
   have := ModuleCat.subsingleton_of_isZero (hS i hi)
   rw [LinearMap.range_eq_bot.2 (Subsingleton.elim _ _), finrank_bot]
 
 variable (S) in
-/-- The chosen lifts of the boundaries of `C` out of the degrees of parity `r`, as vectors of the
-parity fold concentrated in one degree. -/
+/-- The chosen lifts of the boundaries of {lean}`C` out of the degrees of parity {lean}`r`, as
+vectors of the parity fold concentrated in one degree. -/
 private def foldLift (r : ZMod 2)
     (t : Σ i : parityFoldDegrees S r, Fin (finrank F (LinearMap.range (C.d i (i - 1)).hom))) :
     ∀ j : parityFoldDegrees S r, C.X j :=
   Pi.single t.fst (chosenBoundaryLift C c t.fst (t.fst - 1) t.snd)
 
 variable (S) in
-/-- The images in the parity fold of the chosen lifts `foldLift`: the chosen bases of the
-boundaries of `C` into the degrees of parity `s`, as vectors concentrated in one degree. -/
+/-- The images in the parity fold of the chosen lifts {name}`foldLift`: the chosen bases of the
+boundaries of {lean}`C` into the degrees of parity {lean}`s`, as vectors concentrated in one degree.
+-/
 private def foldBoundary (r s : ZMod 2)
     (t : Σ i : parityFoldDegrees S r, Fin (finrank F (LinearMap.range (C.d i (i - 1)).hom))) :
     ∀ j : parityFoldDegrees S s, C.X j :=
   ((C.parityFold S).d r s).hom (foldLift S c r t)
 
-/-- The components of the vectors `foldBoundary`. -/
+/-- The components of the vectors {name}`foldBoundary`. -/
 private theorem foldBoundary_apply {r s : ZMod 2} (i : parityFoldDegrees S r)
     (l : Fin (finrank F (LinearMap.range (C.d i (i - 1)).hom))) (k : parityFoldDegrees S s) :
     foldBoundary S c r s ⟨i, l⟩ k = (C.d i k).hom (chosenBoundaryLift C c i (i - 1) l) :=
@@ -133,7 +138,8 @@ private theorem foldBoundary_eq {r s : ZMod 2} (i : parityFoldDegrees S r)
       Pi.single k ((C.d i k).hom (chosenBoundaryLift C c i (i - 1) l)) :=
   parityFold_d_single C S i k hik _
 
-/-- If `C` vanishes outside `S`, the vectors `foldBoundary` are linearly independent. -/
+/-- If {lean}`C` vanishes outside {lean}`S`, the vectors {name}`foldBoundary` are linearly
+independent. -/
 private theorem linearIndependent_foldBoundary (hS : ∀ j ∉ S, IsZero (C.X j)) {r s : ZMod 2}
     (hrs : r + 1 = s) : LinearIndependent F (foldBoundary S c r s) := by
   classical
@@ -156,7 +162,7 @@ private theorem linearIndependent_foldBoundary (hS : ∀ j ∉ S, IsZero (C.X j)
     ((chosenBoundaryBasis C c i (i - 1)).linearIndependent.map' _ (Submodule.ker_subtype _))
     (fun l ↦ g ⟨i, l⟩) hk l
 
-/-- The vectors `foldBoundary` span the boundaries of the parity fold. -/
+/-- The vectors {name}`foldBoundary` span the boundaries of the parity fold. -/
 private theorem span_foldBoundary {r s : ZMod 2} :
     Submodule.span F (Set.range (foldBoundary S c r s)) =
       LinearMap.range ((C.parityFold S).d r s).hom := by
@@ -191,7 +197,7 @@ private theorem span_foldBoundary {r s : ZMod 2} :
     rw [map_smul]
     exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨⟨i, l⟩, rfl⟩)
 
-/-- The basis of the boundaries of the parity fold made of the vectors `foldBoundary`. -/
+/-- The basis of the boundaries of the parity fold made of the vectors {name}`foldBoundary`. -/
 private def foldBoundaryBasis (hS : ∀ j ∉ S, IsZero (C.X j)) {r s : ZMod 2} (hrs : r + 1 = s) :
     Basis (Fin (Fintype.card (Σ i : parityFoldDegrees S r,
       Fin (finrank F (LinearMap.range (C.d i (i - 1)).hom))))) F
@@ -206,7 +212,7 @@ private theorem coe_foldBoundaryBasis (hS : ∀ j ∉ S, IsZero (C.X j)) {r s : 
   simp only [foldBoundaryBasis, Basis.reindex_apply, Basis.map_apply, LinearEquiv.coe_ofEq_apply,
     Basis.span_apply]
 
-/-- The lifts `foldLift` are lifts of the basis `foldBoundaryBasis`. -/
+/-- The lifts {name}`foldLift` are lifts of the basis {name}`foldBoundaryBasis`. -/
 private theorem foldLift_spec (hS : ∀ j ∉ S, IsZero (C.X j)) {r s : ZMod 2} (hrs : r + 1 = s)
     (t) : ((C.parityFold S).d r s).hom ((foldLift S c r ∘ (Fintype.equivFin _).symm) t) =
       foldBoundaryBasis c hS hrs t :=
@@ -221,20 +227,20 @@ variable {R : Type*} [Ring R] {C : ChainComplex (ModuleCat R) ℤ} {S : Finset �
   (e : ∀ r, (Σ j : parityFoldDegrees S r, Fin (n j)) ≃ Fin (m r))
 
 variable (S) in
-/-- The basis of the term of parity `r` of the parity fold made of the bases `c j` of the terms of
-`C` of parity `r`, ordered by `e r`. -/
+/-- The basis of the term of parity {lean}`r` of the parity fold made of the bases $`c_j` of the
+terms of {lean}`C` of parity {lean}`r`, ordered by {lean}`e r`. -/
 def parityFoldBasis (r : ZMod 2) : Basis (Fin (m r)) R ((C.parityFold S).X r) :=
   (Pi.basis fun j : parityFoldDegrees S r ↦ c j).reindex (e r)
 
-/-- The basis vectors of `parityFoldBasis` are the basis vectors of the terms of `C`, each
-concentrated in its degree. -/
+/-- The basis vectors of {name}`parityFoldBasis` are the basis vectors of the terms of {lean}`C`,
+each concentrated in its degree. -/
 @[simp]
 theorem parityFoldBasis_apply (r : ZMod 2) (t : Fin (m r)) :
     parityFoldBasis S c e r t = Pi.single ((e r).symm t).fst (c _ ((e r).symm t).snd) := by
   rw [parityFoldBasis, Basis.reindex_apply, Pi.basis_apply]
 
-/-- The coordinates of a vector in `parityFoldBasis` are the coordinates of its components in the
-bases of the terms of `C`. -/
+/-- The coordinates of a vector in {name}`parityFoldBasis` are the coordinates of its components in
+the bases of the terms of {lean}`C`. -/
 @[simp]
 theorem parityFoldBasis_repr (r : ZMod 2) (x : (C.parityFold S).X r) (t : Fin (m r)) :
     (parityFoldBasis S c e r).repr x t = (c _).repr (x ((e r).symm t).fst) ((e r).symm t).snd := by
@@ -242,10 +248,11 @@ theorem parityFoldBasis_repr (r : ZMod 2) (x : (C.parityFold S).X r) (t : Fin (m
 
 end Basis
 
-/-- **The matrices of the differentials of the based parity fold.** In the bases
-`parityFoldBasis`, the entry of the differential of the parity fold at the basis vectors
-`(j, a)` of parity `r` and `(k, b)` of parity `s` is the entry at `a` and `b` of the matrix of the
-differential `C.d j k` in the bases `c j` and `c k`. -/
+/-- *The matrices of the differentials of the based parity fold.* In the bases
+{name}`parityFoldBasis`, the entry of the differential of the parity fold at the basis vectors
+$`(j, a)` of parity {lean}`r` and $`(k, b)` of parity {lean}`s` is the entry at $`a` and $`b` of the
+matrix of the differential {name}`HomologicalComplex.d` of {lean}`C` from $`j` to $`k` in the bases
+$`c_j` and $`c_k`. -/
 theorem toMatrix_parityFold_d {R : Type*} [CommRing R] {C : ChainComplex (ModuleCat R) ℤ}
     {S : Finset ℤ} {n : ℤ → ℕ} (c : ∀ i, Basis (Fin (n i)) R (C.X i)) {m : ZMod 2 → ℕ}
     (e : ∀ r, (Σ j : parityFoldDegrees S r, Fin (n j)) ≃ Fin (m r)) (r s : ZMod 2)
@@ -270,16 +277,16 @@ variable {F : Type*} [Field F] {C : ChainComplex (ModuleCat F) ℤ} {S : Finset 
 variable {k : ℤ → ℕ} (h : ∀ i, Basis (Fin (k i)) F (C.homology i)) {μ : ZMod 2 → ℕ}
   (f : ∀ r, (Σ j : parityFoldDegrees S r, Fin (k j)) ≃ Fin (μ r))
 
-/-- The basis of the homology of parity `r` of the parity fold made of the bases `h j` of the
-homologies of `C` in the degrees of parity `r`, ordered by `f r`, through the identification
-`ChainComplex.parityFoldHomologyEquiv` of that homology with their product. -/
+/-- The basis of the homology of parity {lean}`r` of the parity fold made of the bases $`h_j` of the
+homologies of {lean}`C` in the degrees of parity {lean}`r`, ordered by {lean}`f r`, through the
+identification {name}`ChainComplex.parityFoldHomologyEquiv` of that homology with their product. -/
 def parityFoldHomologyBasis (hS : ∀ j ∉ S, IsZero (C.X j)) (r : ZMod 2) :
     Basis (Fin (μ r)) F ((C.parityFold S).homology r) :=
   ((Pi.basis fun j : parityFoldDegrees S r ↦ h j).reindex (f r)).map
     (parityFoldHomologyEquiv hS r).symm
 
-/-- The basis vectors of `parityFoldHomologyBasis` are the classes corresponding to the basis
-vectors of the homologies of `C`, each concentrated in its degree. -/
+/-- The basis vectors of {name}`parityFoldHomologyBasis` are the classes corresponding to the basis
+vectors of the homologies of {lean}`C`, each concentrated in its degree. -/
 @[simp]
 theorem parityFoldHomologyBasis_apply (hS : ∀ j ∉ S, IsZero (C.X j)) (r : ZMod 2)
     (t : Fin (μ r)) :
@@ -288,9 +295,9 @@ theorem parityFoldHomologyBasis_apply (hS : ∀ j ∉ S, IsZero (C.X j)) (r : ZM
         (Pi.single ((f r).symm t).fst (h _ ((f r).symm t).snd)) := by
   rw [parityFoldHomologyBasis, Basis.map_apply, Basis.reindex_apply, Pi.basis_apply]
 
-/-- The coordinates of a homology class in `parityFoldHomologyBasis` are the coordinates of its
-components, through `ChainComplex.parityFoldHomologyEquiv`, in the bases of the homologies of
-`C`. -/
+/-- The coordinates of a homology class in {name}`parityFoldHomologyBasis` are the coordinates of
+its components, through {name}`ChainComplex.parityFoldHomologyEquiv`, in the bases of the homologies
+of {lean}`C`. -/
 @[simp]
 theorem parityFoldHomologyBasis_repr (hS : ∀ j ∉ S, IsZero (C.X j)) (r : ZMod 2)
     (x : (C.parityFold S).homology r) (t : Fin (μ r)) :
@@ -299,15 +306,15 @@ theorem parityFoldHomologyBasis_repr (hS : ∀ j ∉ S, IsZero (C.X j)) (r : ZMo
   rw [parityFoldHomologyBasis, Basis.map_repr, LinearEquiv.trans_apply, LinearEquiv.symm_symm,
     Basis.repr_reindex_apply, Pi.basis_repr]
 
-/-- The chosen cycles of `C` representing the homology bases `h j`, each concentrated in its
+/-- The chosen cycles of {lean}`C` representing the homology bases $`h_j`, each concentrated in its
 degree, as cycles of the parity fold. -/
 private def foldCycle (hS : ∀ j ∉ S, IsZero (C.X j)) (r : ZMod 2) (t : Fin (μ r)) :
     (C.parityFold S).cycles r :=
   (parityFoldCyclesEquiv hS r).symm
     (Pi.single ((f r).symm t).fst (chosenCycle C h _ ((f r).symm t).snd))
 
-/-- The cycles `foldCycle` represent the basis `parityFoldHomologyBasis` of the homology of the
-parity fold. -/
+/-- The cycles {name}`foldCycle` represent the basis {name}`parityFoldHomologyBasis` of the homology
+of the parity fold. -/
 private theorem foldCycle_spec (hS : ∀ j ∉ S, IsZero (C.X j)) (r : ZMod 2) (t : Fin (μ r)) :
     (C.parityFold S).homologyπ r (foldCycle h f hS r t) = parityFoldHomologyBasis h f hS r t := by
   rw [foldCycle, ← parityFoldHomologyEquiv_symm_apply, parityFoldHomologyBasis_apply]
@@ -318,8 +325,8 @@ private theorem foldCycle_spec (hS : ∀ j ∉ S, IsZero (C.X j)) (r : ZMod 2) (
     simp [chosenCycle_spec]
   · simp [Pi.single_eq_of_ne hj]
 
-/-- The cycle `foldCycle` is the chosen representative of a homology basis vector of `C`,
-concentrated in its degree. -/
+/-- The cycle {name}`foldCycle` is the chosen representative of a homology basis vector of
+{lean}`C`, concentrated in its degree. -/
 private theorem iCycles_foldCycle (hS : ∀ j ∉ S, IsZero (C.X j)) (r : ZMod 2) (t : Fin (μ r)) :
     (C.parityFold S).iCycles r (foldCycle h f hS r t) =
       Pi.single ((f r).symm t).fst (C.iCycles _ (chosenCycle C h _ ((f r).symm t).snd)) := by
@@ -330,17 +337,17 @@ private theorem iCycles_foldCycle (hS : ∀ j ∉ S, IsZero (C.X j)) (r : ZMod 2
     simp
   · simp [Pi.single_eq_of_ne hj]
 
-/-- The bracket of `C` in degree `j`, for the chosen bases of the boundaries, the chosen
-representatives of the homology basis `h j` and the chosen lifts. -/
+/-- The bracket of {lean}`C` in degree {lean}`j`, for the chosen bases of the boundaries, the chosen
+representatives of the homology basis {lean}`h j` and the chosen lifts. -/
 private def chosenBracket (j : ℤ) : F :=
   torsionBracketWithHomology c (ChainComplex.prev ℤ j) (ChainComplex.next ℤ j)
     (chosenBoundaryBasis C c (j + 1) j) (h j) (chosenCycle C h j) (chosenCycle_spec C h j)
     (chosenBoundaryBasis C c j (j - 1)) (chosenBoundaryLift C c j (j - 1))
     (chosenBoundaryLift_spec C c j (j - 1))
 
-/-- The family of vectors of `C.X j` whose determinant is the bracket `chosenBracket`: the chosen
-basis of the boundaries, followed by the chosen representatives of the homology basis and by the
-chosen lifts. -/
+/-- The family of vectors of {lean}`C.X j` whose determinant is the bracket {name}`chosenBracket`:
+the chosen basis of the boundaries, followed by the chosen representatives of the homology basis and
+by the chosen lifts. -/
 private def chosenBracketFamily (j : ℤ) : Fin (n j) → C.X j :=
   Fin.append (Fin.append (fun l ↦ (chosenBoundaryBasis C c (j + 1) j l : C.X j))
       fun l ↦ C.iCycles j (chosenCycle C h j l)) (chosenBoundaryLift C c j (j - 1)) ∘
@@ -359,8 +366,8 @@ private theorem linearIndependent_chosenBracketFamily (j : ℤ) :
     rw [← chosenBracket_eq_det]
     exact HomologicalComplex.torsionBracketWithHomology_ne_zero c _ _ _ _ _ _ _ _ _))).1
 
-/-- The vectors of the brackets of `C` in the degrees of parity `r`, each concentrated in its
-degree, are distinct. -/
+/-- The vectors of the brackets of {lean}`C` in the degrees of parity {lean}`r`, each concentrated
+in its degree, are distinct. -/
 private theorem injective_single_chosenBracketFamily (r : ZMod 2) :
     Function.Injective fun x : Σ j : parityFoldDegrees S r, Fin (n j) ↦
       (Pi.single x.fst (chosenBracketFamily c h x.fst x.snd) :
@@ -374,14 +381,16 @@ private theorem injective_single_chosenBracketFamily (r : ZMod 2) :
     simp only [Pi.single_eq_same, Pi.single_eq_of_ne hj] at this
     exact ((linearIndependent_chosenBracketFamily c h j).ne_zero a this).elim
 
-/-- In `ZMod 2`, the parity following the parity `s` following `r` is `r` again. -/
+/-- In {lean}`ZMod 2`, the parity following the parity {lean}`s` following {lean}`r` is {lean}`r`
+again. -/
 private theorem add_one_eq_of_add_one_eq {r s : ZMod 2} (h : r + 1 = s) : s + 1 = r := by
   rw [← h, CharTwo.add_cancel_right]
 
-/-- Every vector of a bracket of `C` in a degree `j` of parity `r`, concentrated in degree `j`, is a
-vector of the family of the bracket of the parity fold in parity `r`: a basis vector of the
-boundaries of `C.X j` is the image of a chosen lift out of degree `j + 1`, a representative of the
-homology basis is a cycle `foldCycle`, and a lift out of degree `j` is a chosen lift. -/
+/-- Every vector of a bracket of {lean}`C` in a degree {lean}`j` of parity {lean}`r`, concentrated
+in degree {lean}`j`, is a vector of the family of the bracket of the parity fold in parity
+{lean}`r`: a basis vector of the boundaries of {lean}`C.X j` is the image of a chosen lift out of
+degree $`j + 1`, a representative of the homology basis is a cycle {name}`foldCycle`, and a lift out
+of degree {lean}`j` is a chosen lift. -/
 private theorem exists_foldBracket_eq (hS : ∀ j ∉ S, IsZero (C.X j)) {r s : ZMod 2}
     (hrs : r + 1 = s) (j : parityFoldDegrees S r) (a : Fin (n j)) :
     ∃ u, Fin.append (Fin.append (fun l ↦
@@ -425,11 +434,12 @@ private theorem exists_foldBracket_eq (hS : ∀ j ∉ S, IsZero (C.X j)) {r s : 
     rw [Fin.append_right, Function.comp_apply, Equiv.symm_apply_apply, Fin.append_right,
       foldLift]
 
-/-- **The brackets of the parity fold.** In parity `r`, with the boundary bases `foldBoundaryBasis`,
-the representatives `foldCycle` of the homology basis `parityFoldHomologyBasis` and the lifts
-`foldLift`, the bracket of the parity fold is, up to sign, the product of the brackets of `C` in
-the degrees of `S` of parity `r`: the vectors whose determinant it is are those of the brackets of
-`C`, each concentrated in its degree, in another order. -/
+/-- *The brackets of the parity fold.* In parity {lean}`r`, with the boundary bases
+{name}`foldBoundaryBasis`, the representatives {name}`foldCycle` of the homology basis
+{name}`parityFoldHomologyBasis` and the lifts {name}`foldLift`, the bracket of the parity fold is,
+up to sign, the product of the brackets of {lean}`C` in the degrees of {lean}`S` of parity
+{lean}`r`: the vectors whose determinant it is are those of the brackets of {lean}`C`, each
+concentrated in its degree, in another order. -/
 private theorem torsionBracketWithHomology_parityFoldBasis (hS : ∀ j ∉ S, IsZero (C.X j))
     {r s : ZMod 2} (hrs : r + 1 = s) :
     ∃ ε : ℤˣ, torsionBracketWithHomology (parityFoldBasis S c e)
@@ -461,7 +471,8 @@ private theorem torsionBracketWithHomology_parityFoldBasis (hS : ∀ j ∉ S, Is
   obtain ⟨u, hu⟩ := exists_foldBracket_eq c h f hS hrs x.fst x.snd
   exact ⟨(e r).symm (Fin.cast hn.symm u), by simp [hu]⟩
 
-/-- The bracket of `C` in degree `j` does not depend on how the degree `j - 1` is written. -/
+/-- The bracket of {lean}`C` in degree {lean}`j` does not depend on how the degree $`j - 1` is
+written. -/
 private theorem torsionBracketWithHomology_chosen_congr {j k k' : ℤ}
     (hk : (ComplexShape.down ℤ).next j = k) (hk' : (ComplexShape.down ℤ).next j = k') :
     torsionBracketWithHomology c (ChainComplex.prev ℤ j) hk (chosenBoundaryBasis C c (j + 1) j)
@@ -473,8 +484,8 @@ private theorem torsionBracketWithHomology_chosen_congr {j k k' : ℤ}
   obtain rfl : k = k' := hk.symm.trans hk'
   rfl
 
-/-- The torsion with based homology of a complex vanishing outside `S` is the product of its
-brackets in the odd degrees of `S` over the product of its brackets in the even degrees. -/
+/-- The torsion with based homology of a complex vanishing outside {lean}`S` is the product of its
+brackets in the odd degrees of {lean}`S` over the product of its brackets in the even degrees. -/
 private theorem reidemeisterTorsionWithHomology_eq_prod_mul_inv_prod (hS : ∀ j ∉ S, n j = 0) :
     C.reidemeisterTorsionWithHomology c h = (∏ j : parityFoldDegrees S 1, chosenBracket c h j) *
       (∏ j : parityFoldDegrees S 0, chosenBracket c h j)⁻¹ := by
@@ -518,12 +529,12 @@ private theorem reidemeisterTorsionWithHomology_eq_prod_mul_inv_prod (hS : ∀ j
     ← Finset.prod_coe_sort (parityFoldDegrees S 1),
     ← Finset.prod_coe_sort (parityFoldDegrees S 0)]
 
-/-- **The torsion with based homology of the parity fold.** Let `C` be a chain complex of vector
-spaces over a field, vanishing outside the finite set of degrees `S`, based by `c` and with
-homology based by `h`. Give each term of its parity fold the basis made of the bases of the terms
-of `C` of that parity, in any order `e`, and each homology group of the fold the basis made of the
-bases of the homologies of `C` of that parity, in any order `f`. Then the torsion with based
-homology of the parity fold is, up to sign, that of `C`. -/
+/-- *The torsion with based homology of the parity fold.* Let {lean}`C` be a chain complex of vector
+spaces over a field, vanishing outside the finite set of degrees {lean}`S`, based by {lean}`c` and
+with homology based by {lean}`h`. Give each term of its parity fold the basis made of the bases of
+the terms of {lean}`C` of that parity, in any order {lean}`e`, and each homology group of the fold
+the basis made of the bases of the homologies of {lean}`C` of that parity, in any order {lean}`f`.
+Then the torsion with based homology of the parity fold is, up to sign, that of {lean}`C`. -/
 theorem parityTorsionWithHomology_parityFold_eq_reidemeisterTorsionWithHomology_or_eq_neg
     (hS : ∀ j ∉ S, IsZero (C.X j)) :
     (C.parityFold S).parityTorsionWithHomology (parityFoldBasis S c e)
@@ -544,11 +555,11 @@ theorem parityTorsionWithHomology_parityFold_eq_reidemeisterTorsionWithHomology_
   rcases Int.units_eq_one_or ε₁ with rfl | rfl <;>
     rcases Int.units_eq_one_or ε₀ with rfl | rfl <;> simp [neg_mul, mul_neg, inv_neg]
 
-/-- **The torsion of the parity fold.** Let `C` be a chain complex of vector spaces over a field,
-based by `c` and vanishing outside the finite set of degrees `S`, and give each term of its parity
-fold the basis made of the bases of the terms of `C` of that parity, in any order `e`. Then the
-torsion of the parity fold is, up to sign, the Reidemeister torsion of `C`. Both vanish when `C` is
-not acyclic. -/
+/-- *The torsion of the parity fold.* Let {lean}`C` be a chain complex of vector spaces over a
+field, based by {lean}`c` and vanishing outside the finite set of degrees {lean}`S`, and give each
+term of its parity fold the basis made of the bases of the terms of {lean}`C` of that parity, in any
+order {lean}`e`. Then the torsion of the parity fold is, up to sign, the Reidemeister torsion of
+{lean}`C`. Both vanish when {lean}`C` is not acyclic. -/
 theorem homologicalComplex_parityTorsion_parityFold_eq_reidemeisterTorsion_or_eq_neg
     (hS : ∀ j ∉ S, n j = 0) :
     (C.parityFold S).parityTorsion (parityFoldBasis S c e) = C.reidemeisterTorsion c ∨

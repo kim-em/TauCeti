@@ -7,15 +7,18 @@ module
 
 public import TauCeti.Algebra.HopfAlgebra.InverseAntipode
 
+set_option doc.verso true
+
 /-!
 # Algebraic cancellation in Hopf algebras
 
-The canonical maps `a ⊗ b ↦ Δ(a) (1 ⊗ b)` and `a ⊗ b ↦ (a ⊗ 1) Δ(b)`
-are linear equivalences, with inverses given by the antipode. For a bijective
-antipode we also construct `a ⊗ b ↦ Δ(a) (b ⊗ 1)` and its inverse using `S⁻¹`.
-Consequently, both `Δ(H) (1 ⊗ H)` and `Δ(H) (H ⊗ 1)` span the tensor square.
-For Hopf star algebras, bijectivity is supplied by
-`TauCeti.HopfAlgebra.antipode_bijective`.
+The canonical maps $`a \otimes b \mapsto \Delta(a) (1 \otimes b)` and
+$`a \otimes b \mapsto (a \otimes 1) \Delta(b)` are linear equivalences, with inverses given by the
+antipode. For a bijective antipode we also construct $`a \otimes b \mapsto \Delta(a) (b \otimes 1)`
+and its inverse using $`S^{-1}`. Consequently, both $`\Delta(H) (1 \otimes H)` and
+$`\Delta(H) (H \otimes 1)` span the tensor square. For Hopf star algebras, bijectivity is supplied
+by
+{name (scope := "TauCeti.QuantumGroups.QuantizedEnvelopingAlgebra.Hopf")}`TauCeti.HopfAlgebra.antipode_bijective`.
 
 These are linear equivalences, not algebra equivalences: the Hopf algebra need
 not be commutative. The span statements supply algebraic surjectivity for the
@@ -23,7 +26,7 @@ regular corepresentation before completion in a Haar inner product.
 
 ## References
 
-* C. Kassel, *Quantum Groups*, Chapter III, for the antipode cancellation identities.
+* C. Kassel, _Quantum Groups_, Chapter III, for the antipode cancellation identities.
 -/
 
 public section
@@ -68,7 +71,8 @@ private theorem rightCanonicalWith_one :
     map_sum, TensorProduct.sum_tmul, TensorProduct.smul_tmul', -sum_tmul_counit_eq] using hc
 
 /-- The canonical right cancellation equivalence of a Hopf algebra. Its forward map is
-`a ⊗ b ↦ Δ(a) (1 ⊗ b)` and its inverse uses the antipode on the second coproduct leg. -/
+$`a \otimes b \mapsto \Delta(a) (1 \otimes b)` and its inverse uses the antipode on the second
+coproduct leg. -/
 noncomputable def comulMulRightEquiv : H ⊗[R] H ≃ₗ[R] H ⊗[R] H :=
   LinearEquiv.ofLinearMap (rightCanonicalWith LinearMap.id)
     (rightCanonicalWith (HopfAlgebraStruct.antipode R))
@@ -92,7 +96,7 @@ theorem comulMulRightEquiv_symm_tmul (a b : H) :
   simp [comulMulRightEquiv, rightCanonicalWith_tmul, ← (ℛ R a).eq,
     map_sum, Finset.sum_mul, Algebra.TensorProduct.tmul_mul_tmul]
 
-/-- Algebraic right cancellation: the span of `Δ(H) (1 ⊗ H)` is the whole tensor square.
+/-- Algebraic right cancellation: the span of $`\Delta(H) (1 \otimes H)` is the whole tensor square.
 This is a span assertion, not surjectivity of the map on pairs of elements. -/
 theorem span_comul_mul_one_tmul :
     Submodule.span R {x : H ⊗[R] H | ∃ a b, Coalgebra.comul (R := R) a * (1 ⊗ₜ[R] b) = x} =
@@ -144,8 +148,8 @@ private theorem leftCanonicalWith_one :
   simpa [leftCanonicalWith_tmul, Algebra.algebraMap_eq_smul_one,
     TensorProduct.tmul_sum, TensorProduct.tmul_smul, TensorProduct.smul_tmul'] using hc
 
-/-- The canonical equivalence `a ⊗ b ↦ (a ⊗ 1) Δ(b)`. Unlike cancellation with
-`Δ(a) (b ⊗ 1)`, this orientation does not require a bijective antipode. -/
+/-- The canonical equivalence $`a \otimes b \mapsto (a \otimes 1) \Delta(b)`. Unlike cancellation
+with $`\Delta(a) (b \otimes 1)`, this orientation does not require a bijective antipode. -/
 noncomputable def leftMulComulEquiv : H ⊗[R] H ≃ₗ[R] H ⊗[R] H :=
   LinearEquiv.ofLinearMap (leftCanonicalWith LinearMap.id)
     (leftCanonicalWith (HopfAlgebraStruct.antipode R))
@@ -173,7 +177,7 @@ section Bijective
 
 variable (hS : Function.Bijective (HopfAlgebraStruct.antipode R : H →ₗ[R] H))
 
-/-- Left cancellation `a ⊗ b ↦ Δ(a) (b ⊗ 1)` for a bijective antipode.
+/-- Left cancellation $`a \otimes b \mapsto \Delta(a) (b \otimes 1)` for a bijective antipode.
 The inverse uses the inverse antipode and the reversed coproduct. -/
 noncomputable def comulMulLeftEquiv : H ⊗[R] H ≃ₗ[R] H ⊗[R] H :=
   (TensorProduct.comm R H H).trans <|
@@ -195,7 +199,7 @@ theorem comulMulLeftEquiv_tmul (a b : H) :
   simp [← (ℛ R a).eq, map_sum, Finset.sum_mul, Finset.mul_sum,
     ← _root_.HopfAlgebra.antipode_mul_antidistrib, Algebra.TensorProduct.tmul_mul_tmul]
 
-/-- The inverse left cancellation map uses the reversed coproduct and `S⁻¹`. -/
+/-- The inverse left cancellation map uses the reversed coproduct and $`S^{-1}`. -/
 @[simp]
 theorem comulMulLeftEquiv_symm_tmul (a b : H) :
     (comulMulLeftEquiv hS).symm (a ⊗ₜ[R] b) =
@@ -215,7 +219,7 @@ theorem comulMulLeftEquiv_symm_tmul (a b : H) :
     inverseAntipode_mul, Algebra.TensorProduct.tmul_mul_tmul]
 
 include hS in
-/-- Algebraic left cancellation: the span of `Δ(H) (H ⊗ 1)` is the tensor square. -/
+/-- Algebraic left cancellation: the span of $`\Delta(H) (H \otimes 1)` is the tensor square. -/
 theorem span_comul_mul_tmul_one :
     Submodule.span R {x : H ⊗[R] H | ∃ a b, Coalgebra.comul (R := R) a * (b ⊗ₜ[R] 1) = x} =
       ⊤ := by

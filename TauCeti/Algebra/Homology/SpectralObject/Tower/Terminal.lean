@@ -10,31 +10,42 @@ public import TauCeti.Algebra.Homology.SpectralObject.SpectralSequenceMap
 public import TauCeti.Algebra.Homology.SpectralObject.Tower.FirstPage
 public import TauCeti.Algebra.Homology.SpectralObject.Stabilization
 public import TauCeti.Algebra.Homology.SpectralSequence.LimitPage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Terminal cycles and boundaries of a spectral object
 
-The endpoint differentials at bottom and top define cycles and boundaries in the initial
-page. Their subquotient is the spectral object's `EInfty`. They bound the cycle and boundary
-towers even if neither tower stabilizes.
+The endpoint differentials at bottom and top define cycles and boundaries in the initial page. Their
+subquotient is the spectral object's
+{name (full := CategoryTheory.Abelian.SpectralObject.EInfty)}`EInfty`. They bound the cycle and
+boundary towers even if neither tower stabilizes.
 
-The file also proves when the towers reach these bounds at a position `(p, q)`, where
-`n = p + q`. If `H^{n+1}(⊥ ≤ i)` vanishes for an integer `i ≤ q`, the cycles equal the terminal
-cycles from page `q - i + 2` on, so the terminal cycles are the greatest lower bound of the cycle
-tower (`isGLB_terminalCycles_of_isZero`). If `H^n(i' ≤ j) ⟶ H^n(i' ≤ ⊤)` is a monomorphism
-for some `i' ≤ q`, for instance `i' = ⊥`, and an integer `j ≥ q + 1`, the boundaries equal the
-terminal boundaries from page `j - q + 1` on. Together these give the page
-`max (q - i + 2) (j - q + 1)` from which the spectral sequence stabilises at `(p, q)`
-(`stabilisesAt_of_vanishing_of_mono`).
+The file also proves when the towers reach these bounds at a position $`(p, q)`, where $`n = p + q`.
+If $`H^{n+1}(\bot \le i)` vanishes for an integer $`i \le q`, the cycles equal the terminal cycles
+from page $`q - i + 2` on, so the terminal cycles are the greatest lower bound of the cycle tower
+({forward (full := CategoryTheory.Abelian.SpectralObject.isGLB_terminalCycles_of_isZero)}`isGLB_terminalCycles_of_isZero`).
+If $`H^n(i' \le j) \longrightarrow H^n(i' \le \top)` is a monomorphism for some $`i' \le q`, for
+instance $`i' = \bot`, and an integer $`j \ge q + 1`, the boundaries equal the terminal boundaries
+from page $`j - q + 1` on. Together these give the page {forward_lean}`max (q - i + 2) (j - q + 1)`
+from which the spectral sequence stabilises at $`(p, q)`
+({forward (full := CategoryTheory.Abelian.SpectralObject.stabilisesAt_of_vanishing_of_mono)}`stabilisesAt_of_vanishing_of_mono`).
 
-A morphism `φ : X ⟶ Y` of spectral objects maps the terminal presentation of `X.EInfty q n` to
-that of `Y.EInfty q n` through the morphism of initial pages, over `EMap φ`
-(`terminalPresentation_mapsTo`); in particular it maps terminal cycles and boundaries into
-terminal cycles and boundaries (`terminalCycles_le_pullback`, `terminalBoundaries_le_pullback`).
+A morphism $`\varphi : X \longrightarrow Y` of spectral objects maps the terminal presentation of
+$`\operatorname{EInfty}(X, q, n)` to that of $`\operatorname{EInfty}(Y, q, n)` through the morphism
+of initial pages, over $`\operatorname{EMap}(\varphi)`
+({forward (full := CategoryTheory.Abelian.SpectralObject.terminalPresentation_mapsTo)}`terminalPresentation_mapsTo`);
+in particular it maps terminal cycles and boundaries into terminal cycles and boundaries
+({forward (full := CategoryTheory.Abelian.SpectralObject.terminalCycles_le_pullback)}`terminalCycles_le_pullback`,
+{forward (full := CategoryTheory.Abelian.SpectralObject.terminalBoundaries_le_pullback)}`terminalBoundaries_le_pullback`).
 Where the infinite cycles and boundaries are the terminal ones, the comparison
-`limitPageIsoEInfty` of the limit page with `X.EInfty q n` is the isomorphism between two
-presentations by the same subobjects (`limitPageIsoEInfty_eq_isoOfEq`), so it intertwines the map
-of limit pages induced by `φ` with `EMap φ` (`limitPageMap_comp_limitPageIsoEInfty_hom`).
+{forward (full := CategoryTheory.Abelian.SpectralObject.limitPageIsoEInfty)}`limitPageIsoEInfty` of
+the limit page with {name (full := CategoryTheory.Abelian.SpectralObject.EInfty)}`EInfty` of $`X` at
+$`q` and $`n` is the isomorphism between two presentations by the same subobjects
+({forward (full := CategoryTheory.Abelian.SpectralObject.limitPageIsoEInfty_eq_isoOfEq)}`limitPageIsoEInfty_eq_isoOfEq`),
+so it intertwines the map of limit pages induced by $`\varphi` with $`\operatorname{EMap}(\varphi)`
+({forward (full := CategoryTheory.Abelian.SpectralObject.limitPageMap_comp_limitPageIsoEInfty_hom)}`limitPageMap_comp_limitPageIsoEInfty_hom`).
 
 See the Stacks Project, Tags 012Q and 012V, for filtered complexes.
 -/
@@ -192,9 +203,9 @@ theorem cyclesSubobject_eq_terminalCycles_of_vanishing_at (pq : ℤ × ℤ) {i r
   exact h.of_iso ((X.H _).mapIso (ComposableArrows.isoMk₁ (Iso.refl _)
     (eqToIso (congrArg (fun j : ℤ ↦ (j : EInt)) he)) (Subsingleton.elim _ _)))
 
-/-- **The terminal cycles are the infinite cycles under a bottom vanishing.** Let `n = p + q`. If
-`H^{n+1}(⊥ ≤ i)` vanishes for an integer `i ≤ q`, the terminal cycles at `(p, q)` are the
-greatest lower bound of the cycle tower, which reaches them from the page `q - i + 2` on. -/
+/-- *The terminal cycles are the infinite cycles under a bottom vanishing.* Let $`n = p + q`. If
+$`H^{n+1}(\bot \le i)` vanishes for an integer $`i \le q`, the terminal cycles at $`(p, q)` are the
+greatest lower bound of the cycle tower, which reaches them from the page $`q - i + 2` on. -/
 theorem isGLB_terminalCycles_of_isZero (pq : ℤ × ℤ) {i : ℤ} (hi : i ≤ pq.2)
     (h : IsZero ((X.H (pq.1 + pq.2 + 1)).obj
       (mk₁ (homOfLE (bot_le : (⊥ : EInt) ≤ (i : EInt)))))) :
@@ -206,9 +217,10 @@ theorem isGLB_terminalCycles_of_isZero (pq : ℤ × ℤ) {i : ℤ} (hi : i ≤ p
   · rw [← X.cyclesSubobject_eq_terminalCycles_of_vanishing_at pq hi le_rfl h]
     exact hZ ⟨⟨pq.2 - i + 2, by lia⟩, rfl⟩
 
-/-- **Boundary-side stabilization.** If `H^n(i ≤ j) ⟶ H^n(i ≤ ⊤)` is a monomorphism for some
-`i ≤ q` and an integer `j ≥ q + 1`, where `n = p + q`, then the boundaries `B_r(p, q)` are the
-terminal boundaries for every `r ≥ j - q + 1`. The case `i = ⊥` is the classical criterion. -/
+/-- *Boundary-side stabilization.* If $`H^n(i \le j) \longrightarrow H^n(i \le \top)` is a
+monomorphism for some $`i \le q` and an integer $`j \ge q + 1`, where $`n = p + q`, then the
+boundaries $`B_r(p, q)` are the terminal boundaries for every $`r \ge j - q + 1`. The case
+$`i = \bot` is the classical criterion. -/
 theorem boundariesSubobject_eq_terminalBoundaries_of_mono (pq : ℤ × ℤ) {i : EInt} {j r : ℤ}
     (hi : i ≤ (pq.2 : EInt)) (hj : pq.2 + 1 ≤ j) (hr : j - pq.2 + 1 ≤ r)
     (h : Mono ((X.H (pq.1 + pq.2)).map
@@ -246,9 +258,9 @@ theorem boundariesSubobject_eq_terminalBoundaries_of_mono (pq : ℤ × ℤ) {i :
   -- Morphisms of arrows in a preorder are unique.
   congr 2
 
-/-- **Boundary-side stabilization from vanishing.** If `H^{n-1}(j ≤ ⊤) = 0` for an integer
-`j ≥ q + 1`, where `n = p + q`, then `B_r(p, q)` is the terminal boundaries for every
-`r ≥ j - q + 1`. -/
+/-- *Boundary-side stabilization from vanishing.* If $`H^{n-1}(j \le \top) = 0` for an integer
+$`j \ge q + 1`, where $`n = p + q`, then $`B_r(p, q)` is the terminal boundaries for every
+$`r \ge j - q + 1`. -/
 theorem boundariesSubobject_eq_terminalBoundaries_of_top_vanishing (pq : ℤ × ℤ) {j r : ℤ}
     (hj : pq.2 + 1 ≤ j) (hr : j - pq.2 + 1 ≤ r)
     (h : IsZero ((X.H (pq.1 + pq.2 - 1)).obj
@@ -257,10 +269,10 @@ theorem boundariesSubobject_eq_terminalBoundaries_of_top_vanishing (pq : ℤ × 
   X.boundariesSubobject_eq_terminalBoundaries_of_mono pq bot_le hj hr
     (X.mono_H_map_twoδ₂Toδ₁' (pq.1 + pq.2 - 1) (pq.1 + pq.2) (by omega) ⊥ j ⊤ bot_le le_top h)
 
-/-- **Stabilization at a position.** If `H^{n+1}(⊥ ≤ i) = 0` for an integer `i ≤ q` and
-`H^n(i' ≤ j) ⟶ H^n(i' ≤ ⊤)` is a monomorphism for some `i' ≤ q` and an integer `j ≥ q + 1`,
-where `n = p + q`, then the spectral sequence stabilises at `(p, q)` from the page
-`max (q - i + 2) (j - q + 1)`. -/
+/-- *Stabilization at a position.* If $`H^{n+1}(\bot \le i) = 0` for an integer $`i \le q` and
+$`H^n(i' \le j) \longrightarrow H^n(i' \le \top)` is a monomorphism for some $`i' \le q` and an
+integer $`j \ge q + 1`, where $`n = p + q`, then the spectral sequence stabilises at $`(p, q)` from
+the page {forward_lean}`max (q - i + 2) (j - q + 1)`. -/
 theorem stabilisesAt_of_vanishing_of_mono (pq : ℤ × ℤ) {i j : ℤ} {i' : EInt} (hi : i ≤ pq.2)
     (hi' : i' ≤ (pq.2 : EInt)) (hj : pq.2 + 1 ≤ j)
     (hZ : IsZero ((X.H (pq.1 + pq.2 + 1)).obj
@@ -455,15 +467,15 @@ section Naturality
 
 variable {X} {Y : SpectralObject C EInt} (φ : X ⟶ Y) (pq : ℤ × ℤ)
 
-/-- The morphism of terminal short complexes induced by a morphism `φ` of spectral objects. -/
+/-- The morphism of terminal short complexes induced by a morphism {lean}`φ` of spectral objects. -/
 noncomputable abbrev terminalShortComplexMap :
     X.terminalShortComplex pq ⟶ Y.terminalShortComplex pq :=
   shortComplexMapOfHom φ (homOfLE (bot_le : (⊥ : EInt) ≤ pq.2))
     (homOfLE (coe_le_coe_add_one pq.2)) (homOfLE (le_top : ((pq.2 + 1 : ℤ) : EInt) ≤ ⊤))
     (pq.1 + pq.2 - 1) (pq.1 + pq.2) (pq.1 + pq.2 + 1) (by lia) (by lia)
 
-/-- On the initial page, the morphism of spectral sequences induced by `φ` is the component of
-`φ` on `H^n(q ≤ q + 1)`, through the terminal middle isomorphisms. -/
+/-- On the initial page, the morphism of spectral sequences induced by {lean}`φ` is the component of
+{lean}`φ` on $`H^n(q \le q + 1)`, through the terminal middle isomorphisms. -/
 @[reassoc]
 theorem spectralSequencePageXMap_comp_terminalMiddleIso_hom :
     spectralSequencePageXMap E₂ φ 2 le_rfl pq ≫ (Y.terminalMiddleIso pq).hom =
@@ -471,7 +483,7 @@ theorem spectralSequencePageXMap_comp_terminalMiddleIso_hom :
   rw [shortComplexMapOfHom_τ₂]
   exact spectralSequencePageXMap_comp_spectralSequenceFirstPageXIso_hom E₂ φ pq _ _ rfl rfl _ rfl
 
-/-- The morphism of terminal page complexes induced by `φ`: the page map in the middle. -/
+/-- The morphism of terminal page complexes induced by {lean}`φ`: the page map in the middle. -/
 private noncomputable def terminalPageComplexMap :
     X.terminalPageComplex pq ⟶ Y.terminalPageComplex pq where
   τ₁ := (terminalShortComplexMap φ pq).τ₁
@@ -489,8 +501,9 @@ private noncomputable def terminalPageComplexMap :
       spectralSequencePageXMap_comp_terminalMiddleIso_hom_assoc]
     exact congrArg ((X.terminalMiddleIso pq).hom ≫ ·) (terminalShortComplexMap φ pq).comm₂₃
 
-/-- **Naturality of the terminal presentation.** The morphism of initial pages induced by `φ` maps
-the terminal presentation of `X.EInfty q n` to that of `Y.EInfty q n`, over `EMap φ`. -/
+/-- *Naturality of the terminal presentation.* The morphism of initial pages induced by {lean}`φ`
+maps the terminal presentation of $`\operatorname{EInfty}(X, q, n)` to that of
+$`\operatorname{EInfty}(Y, q, n)`, over {lean}`EMap φ`. -/
 theorem terminalPresentation_mapsTo :
     (X.terminalPresentation pq).MapsTo (Y.terminalPresentation pq)
       (spectralSequencePageXMap E₂ φ 2 le_rfl pq)
@@ -514,24 +527,24 @@ theorem terminalPresentation_mapsTo :
   · exact spectralSequencePageXMap_comp_terminalMiddleIso_hom φ pq
   · exact (Category.comp_id _).trans (Category.id_comp _).symm
 
-/-- **Naturality of the terminal cycles**: the morphism of initial pages induced by `φ` maps the
-terminal cycles of `X` into those of `Y`. -/
+/-- *Naturality of the terminal cycles*: the morphism of initial pages induced by {lean}`φ` maps the
+terminal cycles of {lean}`X` into those of {lean}`Y`. -/
 theorem terminalCycles_le_pullback :
     X.terminalCycles pq ≤
       (Subobject.pullback (spectralSequencePageXMap E₂ φ 2 le_rfl pq)).obj (Y.terminalCycles pq) :=
   by simpa using (terminalPresentation_mapsTo φ pq).Z_le_pullback
 
-/-- **Naturality of the terminal boundaries**: the morphism of initial pages induced by `φ` maps
-the terminal boundaries of `X` into those of `Y`. -/
+/-- *Naturality of the terminal boundaries*: the morphism of initial pages induced by {lean}`φ` maps
+the terminal boundaries of {lean}`X` into those of {lean}`Y`. -/
 theorem terminalBoundaries_le_pullback :
     X.terminalBoundaries pq ≤
       (Subobject.pullback (spectralSequencePageXMap E₂ φ 2 le_rfl pq)).obj
         (Y.terminalBoundaries pq) :=
   by simpa using (terminalPresentation_mapsTo φ pq).B_le_pullback
 
-/-- **Naturality of the comparison with the terminal term.** Where both limit pages are the
-terminal terms, the comparisons `limitPageIsoEInfty` intertwine the map of limit pages induced by
-`φ` with the map `EMap φ` of terminal terms. -/
+/-- *Naturality of the comparison with the terminal term.* Where both limit pages are the terminal
+terms, the comparisons {name}`limitPageIsoEInfty` intertwine the map of limit pages induced by
+{lean}`φ` with the map {lean}`EMap φ` of terminal terms. -/
 @[reassoc]
 theorem limitPageMap_comp_limitPageIsoEInfty_hom [(X.spectralSequence E₂).HasLimitPageAt pq]
     [(Y.spectralSequence E₂).HasLimitPageAt pq]

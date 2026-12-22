@@ -8,25 +8,28 @@ module
 public import Mathlib.Basic.Real.Basic
 public import TauCeti.Algebra.Lie.CartanInvolution.Reductive.Basic
 import TauCeti.Algebra.Lie.Killing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cartan involutions on abelian Lie algebras
 
-Every involutive automorphism of an abelian Lie algebra is a reductive Cartan involution, since
-its derived ideal is `⊥` (`LieEquiv.isReductiveCartanInvolution_iff_of_isLieAbelian`), whereas by
-`LieEquiv.IsCartanInvolution.not_isLieAbelian` no automorphism of a nontrivial abelian Lie algebra
-is a (semisimple) Cartan involution.
+Every involutive automorphism of an abelian Lie algebra is a reductive Cartan involution, since its
+derived ideal is $`\bot` ({forward}`LieEquiv.isReductiveCartanInvolution_iff_of_isLieAbelian`),
+whereas by {name}`LieEquiv.IsCartanInvolution.not_isLieAbelian` no automorphism of a nontrivial
+abelian Lie algebra is a (semisimple) Cartan involution.
 
-In particular, on `ℝ` with the commutator bracket, `LieEquiv.refl` is a reductive Cartan involution
-(`LieEquiv.isReductiveCartanInvolution_refl_real`), contrasting with
-`TauCeti.not_isCartanInvolution_real`.
+In particular, on $`\mathbb{R}` with the commutator bracket, {name}`LieEquiv.refl` is a reductive
+Cartan involution ({forward}`LieEquiv.isReductiveCartanInvolution_refl_real`), contrasting with
+{name (scope := "TauCeti.Examples.Algebra.Lie.CartanInvolution.SlTwo")}`TauCeti.not_isCartanInvolution_real`.
 
 ## Main results
 
-* `LieEquiv.isReductiveCartanInvolution_iff_of_isLieAbelian`: on an abelian Lie algebra, an
+* {forward}`LieEquiv.isReductiveCartanInvolution_iff_of_isLieAbelian`: on an abelian Lie algebra, an
   automorphism is a reductive Cartan involution iff it is involutive.
-* `LieEquiv.isReductiveCartanInvolution_refl_real`: `LieEquiv.refl` on `ℝ` is a reductive Cartan
-  involution.
+* {forward}`LieEquiv.isReductiveCartanInvolution_refl_real`: {name}`LieEquiv.refl` on $`\mathbb{R}`
+  is a reductive Cartan involution.
 -/
 
 public section
@@ -40,7 +43,7 @@ section Abelian
 variable {K L : Type*} [Field K] [LinearOrder K] [LieRing L] [LieAlgebra K L]
 
 /-- On an abelian Lie algebra, an automorphism is a reductive Cartan involution if and only if it
-is involutive (its derived ideal is `⊥`). -/
+is involutive (its derived ideal is {lean}`(⊥ : LieIdeal K L)`). -/
 theorem isReductiveCartanInvolution_iff_of_isLieAbelian [IsLieAbelian L] (θ : L ≃ₗ⁅K⁆ L) :
     θ.IsReductiveCartanInvolution ↔ Function.Involutive θ := by
   have hbot : derivedSeries K L 1 = ⊥ :=
@@ -59,7 +62,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 local instance : IsLieAbelian ℝ := isMulCommutative_iff_isLieAbelian.mp inferInstance
 
-/-- On `ℝ` with the commutator bracket, the identity is a reductive Cartan involution. -/
+/-- On $`\mathbb{R}` with the commutator bracket, the identity is a reductive Cartan involution. -/
 theorem isReductiveCartanInvolution_refl_real :
     (LieEquiv.refl : ℝ ≃ₗ⁅ℝ⁆ ℝ).IsReductiveCartanInvolution :=
   (isReductiveCartanInvolution_iff_of_isLieAbelian LieEquiv.refl).mpr fun _ ↦ rfl

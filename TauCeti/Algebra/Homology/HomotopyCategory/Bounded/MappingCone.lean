@@ -6,20 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.HomotopyCategory.Bounded.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mapping-cone triangles of bounded complexes
 
-The mapping cone of a morphism `φ : K ⟶ L` of bounded cochain complexes is bounded, so Mathlib's
-mapping-cone triangle `K ⟶ L ⟶ cone φ ⟶ K⟦1⟧` is a triangle of bounded complexes,
-`CochainComplex.Bounded.mappingConeTriangle φ`. Its image in the bounded homotopy category is
-distinguished, and every distinguished triangle there is isomorphic to such an image
-(`TauCeti.HomotopyCategory.Bounded.mem_distTriang_iff`). This is the bounded counterpart of the
-definition of the distinguished triangles of Mathlib's `HomotopyCategory C (.up ℤ)`.
+The mapping cone of a morphism $`\varphi : K \longrightarrow L` of bounded cochain complexes is
+bounded, so Mathlib's mapping-cone triangle
+$`K \longrightarrow L \longrightarrow \operatorname{cone}(\varphi) \longrightarrow K[1]` is a
+triangle of bounded complexes, {forward}`CochainComplex.Bounded.mappingConeTriangle` applied to
+$`\varphi`. Its image in the bounded homotopy category is distinguished, and every distinguished
+triangle there is isomorphic to such an image
+({forward}`TauCeti.HomotopyCategory.Bounded.mem_distTriang_iff`). This is the bounded counterpart
+of the definition of the distinguished triangles of Mathlib's {name}`HomotopyCategory`
+of $`C` for the complex shape {lean}`ComplexShape.up ℤ`.
 
 Consequently a functor out of the bounded homotopy category which commutes with the shift is a
-triangle functor as soon as it sends the images of bounded mapping-cone triangles to
-distinguished triangles (`TauCeti.HomotopyCategory.Bounded.isTriangulated_of_mappingConeTriangle`).
+triangle functor as soon as it sends the images of bounded mapping-cone triangles to distinguished
+triangles ({forward}`TauCeti.HomotopyCategory.Bounded.isTriangulated_of_mappingConeTriangle`).
 -/
 
 public section
@@ -39,10 +45,12 @@ noncomputable abbrev mappingCone : CochainComplex.Bounded C :=
   ⟨CochainComplex.mappingCone φ.hom,
     CochainComplex.bounded_mappingCone φ.hom K.property L.property⟩
 
-/-- The mapping-cone triangle `K ⟶ L ⟶ cone φ ⟶ K⟦1⟧` of a morphism of bounded cochain
-complexes. Its third morphism is induced by the cocycle `-mappingCone.fst φ`, as in Mathlib's
-`CochainComplex.mappingCone.triangle`, which is its image in all cochain complexes
-(`CochainComplex.Bounded.ιMapTriangleMappingConeTriangleIso`). -/
+/-- The mapping-cone triangle
+$`K \longrightarrow L \longrightarrow \operatorname{cone}(\varphi) \longrightarrow K[1]` of a
+morphism of bounded cochain complexes. Its third morphism is induced by the cocycle the negative of
+{name}`CochainComplex.mappingCone.fst` of $`\varphi`, as in Mathlib's
+{name}`CochainComplex.mappingCone.triangle`, which is its image in all cochain complexes
+({forward}`CochainComplex.Bounded.ιMapTriangleMappingConeTriangleIso`). -/
 -- The morphisms are typed by the vertices, so the vertices must compute for consumers.
 @[expose, implicit_reducible, simps! obj₁ obj₂ obj₃ mor₁ mor₂ mor₃]
 noncomputable def mappingConeTriangle : Triangle (CochainComplex.Bounded C) :=

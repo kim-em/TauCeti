@@ -7,42 +7,48 @@ module
 
 public import TauCeti.Algebra.Homology.HomologicalComplex.Projective.Replacement
 public import TauCeti.Algebra.Homology.Periodic.GlobalDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Periodic complexes of projectives model the periodic derived category
 
 In an abelian category with enough projectives, every periodic complex whose terms have bounded
-projective dimension receives a quasi-isomorphism from a periodic complex with projective terms,
-as a special case of `HomologicalComplex.exists_quasiIso_of_hasProjectiveDimensionLT` for complexes
-of any shape in which every index is both the source and the target of a relation. When every
-object has projective dimension `< d`, periodic complexes of projectives are moreover homotopically
-projective, so passage to the periodic derived category is fully faithful on them. Together these
-give the equivalence `K_n(proj C) ≌ D_n(C)` between the full subcategory of the periodic homotopy
-category on the complexes with projective terms and the periodic derived category
-(`TauCeti.PeriodicComplex.DerivedCategory.projectiveEquivalence`). For a finite-dimensional
-algebra `Λ` of finite global dimension, applied to finitely generated modules, this is the
-equivalence `D_n(mod Λ) ≌ K_n(proj Λ)` of Stai.
+projective dimension receives a quasi-isomorphism from a periodic complex with projective terms, as
+a special case of {name}`HomologicalComplex.exists_quasiIso_of_hasProjectiveDimensionLT` for
+complexes of any shape in which every index is both the source and the target of a relation. When
+every object has projective dimension $`< d`, periodic complexes of projectives are moreover
+homotopically projective, so passage to the periodic derived category is fully faithful on them.
+Together these give the equivalence $`K_n(\operatorname{proj} C) \simeq D_n(C)` between the full
+subcategory of the periodic homotopy category on the complexes with projective terms and the
+periodic derived category
+({forward}`TauCeti.PeriodicComplex.DerivedCategory.projectiveEquivalence`). For a finite-dimensional
+algebra $`\Lambda` of finite global dimension, applied to finitely generated modules, this is the
+equivalence $`D_n(\operatorname{mod} \Lambda) \simeq K_n(\operatorname{proj} \Lambda)` of Stai.
 
-The finite global dimension hypothesis cannot be dropped from the equivalence: over the dual
-numbers `k[ε]`, multiplication by `ε` on `k[ε]` is a periodic complex of free modules which is
-acyclic but not contractible, so it is nonzero in the periodic homotopy category and zero in the
-periodic derived category (`TauCeti.not_isHomotopicallyProjective_dualNumberPeriodicComplex`).
+The finite global dimension hypothesis cannot be dropped from the equivalence: over the dual numbers
+$`k[\varepsilon]`, multiplication by $`\varepsilon` on $`k[\varepsilon]` is a periodic complex of
+free modules which is acyclic but not contractible, so it is nonzero in the periodic homotopy
+category and zero in the periodic derived category
+({name (scope := "TauCeti.Algebra.Homology.Periodic.Examples")}`TauCeti.not_isHomotopicallyProjective_dualNumberPeriodicComplex`).
 
 ## Main definitions
 
-* `TauCeti.PeriodicComplex.subcategoryDegreewiseProjective`: the periodic complexes with
+* {forward}`TauCeti.PeriodicComplex.subcategoryDegreewiseProjective`: the periodic complexes with
   projective terms, as objects of the periodic homotopy category.
-* `TauCeti.PeriodicComplex.DerivedCategory.projectiveEquivalence`: in finite global dimension, the
-  equivalence between that full subcategory and the periodic derived category.
+* {forward}`TauCeti.PeriodicComplex.DerivedCategory.projectiveEquivalence`: in finite global
+  dimension, the equivalence between that full subcategory and the periodic derived category.
 
 ## Main results
 
-* `TauCeti.PeriodicComplex.DerivedCategory.isEquivalence_ι_comp_Qh`: in finite global dimension,
-  the periodic Verdier localization restricts to an equivalence on complexes of projectives.
+* {forward}`TauCeti.PeriodicComplex.DerivedCategory.isEquivalence_ι_comp_Qh`: in finite global
+  dimension, the periodic Verdier localization restricts to an equivalence on complexes of
+  projectives.
 
 ## References
 
-* T. Stai, *The triangulated hull of periodic complexes*, Mathematical Research Letters **25**
+* T. Stai, _The triangulated hull of periodic complexes_, Mathematical Research Letters *25*
   (2018), 199–236, Section 3.
 -/
 
@@ -57,14 +63,14 @@ open CategoryTheory CategoryTheory.Limits HomologicalComplex
 variable {C : Type u} [Category.{v} C] [Abelian C] {n : ℕ}
 
 variable (C n) in
-/-- The periodic complexes with projective terms, as objects of the periodic homotopy category.
-Its full subcategory models the periodic homotopy category `K_n(proj C)` of the projective
-objects of `C`: its morphisms are the chain maps up to homotopy. -/
+/-- The periodic complexes with projective terms, as objects of the periodic homotopy category. Its
+full subcategory models the periodic homotopy category $`K_n(\operatorname{proj}(C))` of the
+projective objects of {lean}`C`: its morphisms are the chain maps up to homotopy. -/
 def subcategoryDegreewiseProjective :
     ObjectProperty (HomotopyCategory C (ComplexShape.up (ZMod n))) :=
   fun K ↦ ∀ i, Projective (K.as.X i)
 
-/-- Membership in `subcategoryDegreewiseProjective` is projectivity of every term. -/
+/-- Membership in {name}`subcategoryDegreewiseProjective` is projectivity of every term. -/
 theorem mem_subcategoryDegreewiseProjective_iff
     (K : HomotopyCategory C (ComplexShape.up (ZMod n))) :
     subcategoryDegreewiseProjective C n K ↔ ∀ i, Projective (K.as.X i) :=
@@ -94,7 +100,7 @@ namespace DerivedCategory
 variable (C n)
 
 /-- In an abelian category with enough projectives in which every object has projective dimension
-`< d`, the periodic Verdier localization restricts to an equivalence from the full subcategory of
+$`< d`, the periodic Verdier localization restricts to an equivalence from the full subcategory of
 periodic complexes of projectives to the periodic derived category. -/
 theorem isEquivalence_ι_comp_Qh (d : ℕ) (hd : ∀ X : C, HasProjectiveDimensionLT X d) :
     ((subcategoryDegreewiseProjective C n).ι ⋙ Qh C n).IsEquivalence := by
@@ -122,15 +128,15 @@ theorem isEquivalence_ι_comp_Qh (d : ℕ) (hd : ∀ X : C, HasProjectiveDimensi
   exact { }
 
 /-- In an abelian category with enough projectives in which every object has projective dimension
-`< d`, the full subcategory `K_n(proj C)` of the periodic homotopy category on the complexes with
-projective terms is equivalent to the periodic derived category `D_n(C)`, by the periodic Verdier
-localization. -/
+$`< d`, the full subcategory $`K_n(\operatorname{proj}(C))` of the periodic homotopy category on the
+complexes with projective terms is equivalent to the periodic derived category $`D_n(C)`, by the
+periodic Verdier localization. -/
 noncomputable def projectiveEquivalence (d : ℕ) (hd : ∀ X : C, HasProjectiveDimensionLT X d) :
     (subcategoryDegreewiseProjective C n).FullSubcategory ≌ DerivedCategory C n :=
   have := isEquivalence_ι_comp_Qh C n d hd
   ((subcategoryDegreewiseProjective C n).ι ⋙ Qh C n).asEquivalence
 
-/-- The functor of `projectiveEquivalence` is the periodic Verdier localization. -/
+/-- The functor of {name}`projectiveEquivalence` is the periodic Verdier localization. -/
 @[simp]
 theorem projectiveEquivalence_functor (d : ℕ) (hd : ∀ X : C, HasProjectiveDimensionLT X d) :
     (projectiveEquivalence C n d hd).functor = (subcategoryDegreewiseProjective C n).ι ⋙ Qh C n :=

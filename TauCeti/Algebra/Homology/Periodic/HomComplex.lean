@@ -11,61 +11,70 @@ public import Mathlib.Algebra.Module.Pi
 public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.Ring
 public import TauCeti.Data.ZMod.NegOnePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hom complex of two periodic complexes
 
-Let `K` and `L` be `n`-periodic complexes, that is cochain complexes indexed by `ZMod n`, in a
-preadditive category. A *cochain of degree `r : ZMod n`* from `K` to `L` is a family of maps
-`K.X p ⟶ L.X q` for all `p q : ZMod n` with `p + r = q`
-(`TauCeti.PeriodicComplex.HomComplex.Cochain`). These form an abelian group, and a module when
-the category is linear.
+Let $`K` and $`L` be $`n`-periodic complexes, that is cochain complexes indexed by
+{forward_lean}`ZMod n`, in a preadditive category. A _cochain of degree
+{forward_lean}`(r : ZMod n)`_ from $`K` to $`L` is a family of maps $`K^p \to L^q` for all $`p` and
+$`q` in {forward_lean}`ZMod n` with $`p + r = q`
+({forward}`TauCeti.PeriodicComplex.HomComplex.Cochain`). These form an abelian group, and a module
+when the category is linear.
 
-When `n` is even, the sign `(-1)^r` is well defined on `ZMod n` (`ZMod.negOnePow`), and the
-differential `δ(f) = d_L ∘ f - (-1)^r f ∘ d_K` of a cochain `f` of degree `r`
-(`TauCeti.PeriodicComplex.HomComplex.δ`) squares to zero
-(`TauCeti.PeriodicComplex.HomComplex.δ_δ`). The cochains therefore form an `n`-periodic complex
-of abelian groups, the Hom complex `TauCeti.PeriodicComplex.homComplex K L`. Its degree-zero
-cocycles are the morphisms of periodic complexes
-(`TauCeti.PeriodicComplex.HomComplex.homAddEquivCocycle`), and a morphism is a degree-zero
+When $`n` is even, the sign $`(-1)^r` is well defined on {forward_lean}`ZMod n`
+({name}`ZMod.negOnePow`), and the differential $`\delta(f) = d_L \circ f - (-1)^r f \circ d_K` of a
+cochain $`f` of degree $`r` ({forward}`TauCeti.PeriodicComplex.HomComplex.δ`) squares to zero
+({forward}`TauCeti.PeriodicComplex.HomComplex.δ_δ`). The cochains therefore form an $`n`-periodic
+complex of abelian groups, the Hom complex {forward}`TauCeti.PeriodicComplex.homComplex` of $`K` and
+$`L`. Its degree-zero cocycles are the morphisms of periodic complexes
+({forward}`TauCeti.PeriodicComplex.HomComplex.homAddEquivCocycle`), and a morphism is a degree-zero
 coboundary exactly when it is null-homotopic
-(`TauCeti.PeriodicComplex.HomComplex.ofHom_mem_coboundary_iff`): degree-zero cocycles modulo
-coboundaries are morphisms modulo null-homotopic morphisms.
+({forward}`TauCeti.PeriodicComplex.HomComplex.ofHom_mem_coboundary_iff`): degree-zero cocycles
+modulo coboundaries are morphisms modulo null-homotopic morphisms.
 
-For odd `n` there is no sign function on `ZMod n` which alternates along `p ↦ p + 1`
-(`ZMod.apply_intCast_eq_negOnePow` at the class of `n`), and only closed degree-zero maps and
-homotopies make sense; this file imposes `2 ∣ n` exactly where the sign enters.
+For odd $`n` there is no sign function on {forward_lean}`ZMod n` which alternates along
+$`p \mapsto p + 1` ({name}`ZMod.apply_intCast_eq_negOnePow` at the class of $`n`), and only closed
+degree-zero maps and homotopies make sense; this file imposes $`2 \mid n` exactly where the sign
+enters.
 
-The construction follows Joël Riou's Hom complex of cochain complexes indexed by `ℤ`,
-`CochainComplex.HomComplex` in `Mathlib.Algebra.Homology.HomotopyCategory.HomComplex`, with the
-same sign conventions and the same encoding of cochains by triplets `⟨p, q, hpq⟩`.
+The construction follows Joël Riou's Hom complex of cochain complexes indexed by $`\mathbb{Z}`,
+{name (scope := "Mathlib.Algebra.Homology.HomotopyCategory.HomComplex")}`CochainComplex.HomComplex`
+in {module -checked}`Mathlib.Algebra.Homology.HomotopyCategory.HomComplex`, with the same sign
+conventions and the same encoding of cochains by triplets $`\langle p, q, \mathit{hpq} \rangle`.
 
 ## Main definitions
 
-* `TauCeti.PeriodicComplex.HomComplex.Cochain`: cochains of degree `r : ZMod n`.
-* `TauCeti.PeriodicComplex.HomComplex.Cochain.ofHom`,
-  `TauCeti.PeriodicComplex.HomComplex.Cochain.ofHomotopy`: the cochains of degree `0` and `-1`
-  attached to a morphism and to a homotopy.
-* `TauCeti.PeriodicComplex.HomComplex.δ`: the differential, for `n` even.
-* `TauCeti.PeriodicComplex.homComplex`: the Hom complex, an `n`-periodic complex of abelian
-  groups.
-* `TauCeti.PeriodicComplex.HomComplex.cocycle`, `TauCeti.PeriodicComplex.HomComplex.coboundary`:
-  the cocycles and coboundaries of degree `r`.
+* {forward}`TauCeti.PeriodicComplex.HomComplex.Cochain`: cochains of degree
+  {forward_lean}`(r : ZMod n)`.
+* {forward}`TauCeti.PeriodicComplex.HomComplex.Cochain.ofHom`,
+  {forward}`TauCeti.PeriodicComplex.HomComplex.Cochain.ofHomotopy`: the cochains of degree $`0` and
+  $`-1` attached to a morphism and to a homotopy.
+* {forward}`TauCeti.PeriodicComplex.HomComplex.δ`: the differential, for $`n` even.
+* {forward}`TauCeti.PeriodicComplex.homComplex`: the Hom complex, an $`n`-periodic complex of
+  abelian groups.
+* {forward}`TauCeti.PeriodicComplex.HomComplex.cocycle`,
+  {forward}`TauCeti.PeriodicComplex.HomComplex.coboundary`: the cocycles and coboundaries of degree
+  $`r`.
 
 ## Main results
 
-* `TauCeti.PeriodicComplex.HomComplex.δ_δ`: the differential squares to zero.
-* `TauCeti.PeriodicComplex.HomComplex.homAddEquivCocycle`: degree-zero cocycles are morphisms.
-* `TauCeti.PeriodicComplex.HomComplex.equivHomotopy`: homotopies between two morphisms are the
-  cochains of degree `-1` whose differential is their difference.
-* `TauCeti.PeriodicComplex.HomComplex.ofHom_mem_coboundary_iff`: degree-zero coboundaries are the
-  null-homotopic morphisms.
+* {forward}`TauCeti.PeriodicComplex.HomComplex.δ_δ`: the differential squares to zero.
+* {forward}`TauCeti.PeriodicComplex.HomComplex.homAddEquivCocycle`: degree-zero cocycles are
+  morphisms.
+* {forward}`TauCeti.PeriodicComplex.HomComplex.equivHomotopy`: homotopies between two morphisms are
+  the cochains of degree $`-1` whose differential is their difference.
+* {forward}`TauCeti.PeriodicComplex.HomComplex.ofHom_mem_coboundary_iff`: degree-zero coboundaries
+  are the null-homotopic morphisms.
 
 ## References
 
-* Torkil Stai, *The triangulated hull of periodic complexes*, Mathematical Research Letters
-  **25** (2018), 199–236, Section 3.
-* Brian Conrad, *Grothendieck duality and base change*, Lecture Notes in Mathematics **1750**,
+* Torkil Stai, _The triangulated hull of periodic complexes_, Mathematical Research Letters
+  *25* (2018), 199–236, Section 3.
+* Brian Conrad, _Grothendieck duality and base change_, Lecture Notes in Mathematics *1750*,
   Springer (2000), introduction, for the sign conventions.
 -/
 
@@ -86,19 +95,20 @@ namespace HomComplex
 -- group structure and the component lemmas `Cochain.mk_v`, `Cochain.add_v`, … are definitional.
 @[expose] public section CochainEncoding
 
-/-- A term of `HomComplex.Triplet r` is a pair `p q : ZMod n` with `p + r = q`. This type makes
-the abelian group structure on cochains a `Pi` instance. -/
+/-- A term of {lean}`HomComplex.Triplet r` is a pair $`p` and $`q` in {forward_lean}`ZMod n` with
+$`p + r = q`. This type makes the abelian group structure on cochains a {name}`Pi.addCommGroup`
+instance. -/
 structure Triplet (r : ZMod n) where
   /-- The source degree. -/
   p : ZMod n
   /-- The target degree. -/
   q : ZMod n
-  /-- The two degrees differ by `r`. -/
+  /-- The two degrees differ by {lean}`r`. -/
   hpq : p + r = q
 
 variable (K L) in
-/-- A cochain of degree `r : ZMod n` from `K` to `L`: a map `K.X p ⟶ L.X q` for all
-`p q : ZMod n` with `p + r = q`. -/
+/-- A cochain of degree {lean}`r : ZMod n` from {lean}`K` to {lean}`L`: a map $`K^p \to L^q` for
+all $`p` and $`q` in {forward_lean}`ZMod n` with $`p + r = q`. -/
 def Cochain (r : ZMod n) : Type v := ∀ T : Triplet r, K.X T.p ⟶ L.X T.q
 
 namespace Cochain
@@ -109,11 +119,11 @@ variable (K L r) in
 -- The `SMul` instance is listed first to avoid a `zsmul` diamond, as in Mathlib's `Cochain`.
 deriving instance SMul R, AddCommGroup, Module R for Cochain K L r
 
-/-- Constructs a cochain from its values on all `p q` with `p + r = q`. -/
+/-- Constructs a cochain from its values on all $`p` and $`q` with $`p + r = q`. -/
 def mk (v : ∀ (p q : ZMod n) (_ : p + r = q), K.X p ⟶ L.X q) : Cochain K L r :=
   fun ⟨p, q, hpq⟩ ↦ v p q hpq
 
-/-- The value of a cochain at `p q` with `p + r = q`. -/
+/-- The value of a cochain at $`p` and $`q` with $`p + r = q`. -/
 def v (z : Cochain K L r) (p q : ZMod n) (hpq : p + r = q) : K.X p ⟶ L.X q :=
   z ⟨p, q, hpq⟩
 
@@ -139,7 +149,7 @@ theorem ext {z₁ z₂ : Cochain K L r} (h : ∀ p q hpq, z₁.v p q hpq = z₂.
   funext ⟨p, q, hpq⟩
   exact h p q hpq
 
-/-- A cochain of degree `0` is determined by its values `K.X p ⟶ L.X p`. -/
+/-- A cochain of degree $`0` is determined by its values {lean}`∀ p, K.X p ⟶ L.X p`. -/
 @[ext 1100]
 theorem ext₀ {z₁ z₂ : Cochain K L 0}
     (h : ∀ p, z₁.v p p (add_zero p) = z₂.v p p (add_zero p)) : z₁ = z₂ := by
@@ -176,7 +186,7 @@ theorem units_smul_v (k : Rˣ) (z : Cochain K L r) (p q : ZMod n) (hpq : p + r =
     (k • z).v p q hpq = k • z.v p q hpq :=
   rfl
 
-/-- The cochain of degree `0` given by a family of maps `K.X p ⟶ L.X p`. -/
+/-- The cochain of degree $`0` given by a family of maps {lean}`∀ p, K.X p ⟶ L.X p`. -/
 def ofHoms (ψ : ∀ p, K.X p ⟶ L.X p) : Cochain K L 0 :=
   Cochain.mk fun p q hpq ↦ ψ p ≫ eqToHom (by rw [← hpq, add_zero])
 
@@ -185,7 +195,7 @@ theorem ofHoms_v (ψ : ∀ p, K.X p ⟶ L.X p) (p : ZMod n) :
     (ofHoms ψ).v p p (add_zero p) = ψ p := by
   simp [ofHoms]
 
-/-- The cochain of degree `0` given by a morphism of periodic complexes. -/
+/-- The cochain of degree $`0` given by a morphism of periodic complexes. -/
 def ofHom (φ : K ⟶ L) : Cochain K L 0 :=
   ofHoms fun p ↦ φ.f p
 
@@ -223,7 +233,7 @@ theorem ofHom_injective : Function.Injective (ofHom : (K ⟶ L) → Cochain K L 
     ext p
     simpa using congr_v h p p (add_zero p)
 
-/-- The cochain of degree `-1` given by a homotopy between two morphisms. -/
+/-- The cochain of degree $`-1` given by a homotopy between two morphisms. -/
 def ofHomotopy {φ₁ φ₂ : K ⟶ L} (ho : Homotopy φ₁ φ₂) : Cochain K L (-1) :=
   Cochain.mk fun p q _ ↦ ho.hom p q
 
@@ -238,14 +248,15 @@ section Differential
 
 variable [Fact (2 ∣ n)] (r s : ZMod n)
 
-/-- The differential of the Hom complex: for a cochain `z` of degree `r` and `r + 1 = s`,
-`δ r s z = d_L ∘ z + (-1)^s z ∘ d_K`, that is `d_L ∘ z - (-1)^r z ∘ d_K`. It is zero unless
-`r + 1 = s` (`TauCeti.PeriodicComplex.HomComplex.δ_shape`). -/
+/-- The differential of the Hom complex: for a cochain {lean}`z` of degree {lean}`r` and
+$`r + 1 = s`, $`\delta r s z = d_L \circ z + (-1)^s z \circ d_K`, that is
+$`d_L \circ z - (-1)^r z \circ d_K`. It is zero unless $`r + 1 = s`
+({forward}`TauCeti.PeriodicComplex.HomComplex.δ_shape`). -/
 def δ (z : Cochain K L r) : Cochain K L s :=
   Cochain.mk fun p q hpq ↦ z.v p (p + r) rfl ≫ L.d (p + r) q +
     s.negOnePow • K.d p (p + s - r) ≫ z.v (p + s - r) q (by rw [sub_add_cancel, hpq])
 
-/-- The components of `δ r s z`, with the intermediate degrees `q - 1` and `p + 1` chosen
+/-- The components of {lean}`δ r s z`, with the intermediate degrees $`q - 1` and $`p + 1` chosen
 freely. -/
 theorem δ_v (hrs : r + 1 = s) (z : Cochain K L r) (p q : ZMod n) (hpq : p + s = q)
     (q₁ q₂ : ZMod n) (hq₁ : q₁ = q - 1) (hq₂ : p + 1 = q₂) :
@@ -305,7 +316,7 @@ theorem δ_neg (z : Cochain K L r) : δ r s (-z) = -δ r s z :=
 theorem δ_smul (k : R) (z : Cochain K L r) : δ r s (k • z) = k • δ r s z :=
   (δHom R K L r s).map_smul k z
 
-/-- **The differential of the Hom complex squares to zero.** -/
+/-- *The differential of the Hom complex squares to zero.* -/
 @[simp]
 theorem δ_δ (r₀ r₁ r₂ : ZMod n) (z : Cochain K L r₀) : δ r₁ r₂ (δ r₀ r₁ z) = 0 := by
   by_cases h₁₂ : r₁ + 1 = r₂
@@ -325,7 +336,7 @@ theorem δ_δ (r₀ r₁ r₂ : ZMod n) (z : Cochain K L r₀) : δ r₁ r₂ (�
     zero_add, Cochain.zero_v]
   abel
 
-/-- In degree `0`, the differential is the commutator `z ∘ d_K` against `d_L ∘ z`. -/
+/-- In degree $`0`, the differential is the commutator $`z \circ d_K` against $`d_L \circ z`. -/
 @[simp]
 theorem δ_zero_cochain_v (z : Cochain K L 0) (p q : ZMod n) (hpq : p + 1 = q) :
     (δ 0 1 z).v p q hpq =
@@ -343,7 +354,8 @@ theorem δ_ofHom (φ : K ⟶ L) : δ 0 s (Cochain.ofHom φ) = 0 := by
     simp [φ.comm]
   · exact δ_shape _ _ h _
 
-/-- The differential of the cochain of a homotopy from `φ₁` to `φ₂` is `φ₁ - φ₂`. -/
+/-- The differential of the cochain of a homotopy from {lean}`φ₁` to {lean}`φ₂` is
+$`\varphi_1 - \varphi_2`. -/
 @[simp]
 theorem δ_ofHomotopy {φ₁ φ₂ : K ⟶ L} (ho : Homotopy φ₁ φ₂) :
     δ (-1) 0 (Cochain.ofHomotopy ho) = Cochain.ofHom φ₁ - Cochain.ofHom φ₂ := by
@@ -357,7 +369,7 @@ theorem δ_ofHomotopy {φ₁ φ₂ : K ⟶ L} (ho : Homotopy φ₁ φ₂) :
     Cochain.ofHom_v, eq]
   abel
 
-/-- The differential of a cochain of degree `-1` is the null-homotopic morphism it defines. -/
+/-- The differential of a cochain of degree $`-1` is the null-homotopic morphism it defines. -/
 theorem δ_neg_one_cochain (z : Cochain K L (-1)) :
     δ (-1) 0 z = Cochain.ofHom (Homotopy.nullHomotopicMap' fun i j hij ↦
       z.v i j (by rw [ComplexShape.up_Rel] at hij; rw [← hij, add_neg_cancel_right])) := by
@@ -378,8 +390,9 @@ open HomComplex
 variable [Fact (2 ∣ n)]
 
 variable (K L) in
-/-- **The Hom complex** of two `n`-periodic complexes, for `n` even: the `n`-periodic complex of
-abelian groups with the cochains of degree `r` in degree `r` and differential `δ`. -/
+/-- *The Hom complex* of two {lean}`n`-periodic complexes, for {lean}`n` even: the
+{lean}`n`-periodic complex of abelian groups with the cochains of degree $`r` in degree $`r` and
+differential {name}`δ`. -/
 @[expose, simps! X d_hom_apply]
 def homComplex : CochainComplex AddCommGrpCat (ZMod n) where
   X r := AddCommGrpCat.of (Cochain K L r)
@@ -395,11 +408,11 @@ namespace HomComplex
 
 variable (K L)
 
-/-- The cocycles of degree `r`: the cochains whose differential vanishes. -/
+/-- The cocycles of degree {lean}`r`: the cochains whose differential vanishes. -/
 def cocycle (r : ZMod n) : AddSubgroup (Cochain K L r) :=
   (δHom ℤ K L r (r + 1)).toAddMonoidHom.ker
 
-/-- The coboundaries of degree `r`: the differentials of cochains of degree `r - 1`. -/
+/-- The coboundaries of degree {lean}`r`: the differentials of cochains of degree $`r - 1`. -/
 def coboundary (r : ZMod n) : AddSubgroup (Cochain K L r) :=
   (δHom ℤ K L (r - 1) r).toAddMonoidHom.range
 
@@ -427,7 +440,7 @@ theorem ofHom_mem_cocycle (φ : K ⟶ L) : Cochain.ofHom φ ∈ cocycle K L 0 :=
   rw [mem_cocycle_iff (zero_add 1)]
   exact δ_ofHom _ φ
 
-/-- The morphism of periodic complexes given by a cocycle of degree `0`. -/
+/-- The morphism of periodic complexes given by a cocycle of degree $`0`. -/
 def homOfCocycle (z : cocycle K L 0) : K ⟶ L where
   f p := (z : Cochain K L 0).v p p (add_zero p)
   comm' p q hpq := by
@@ -441,8 +454,8 @@ theorem homOfCocycle_f (z : cocycle K L 0) (p : ZMod n) :
   (rfl)
 
 variable (K L) in
-/-- **Degree-zero cocycles are morphisms**: taking the cochain of a morphism identifies the
-morphisms of periodic complexes with the cocycles of degree `0` of the Hom complex. -/
+/-- *Degree-zero cocycles are morphisms*: taking the cochain of a morphism identifies the
+morphisms of periodic complexes with the cocycles of degree $`0` of the Hom complex. -/
 def homAddEquivCocycle : (K ⟶ L) ≃+ cocycle K L 0 where
   toFun φ := ⟨Cochain.ofHom φ, ofHom_mem_cocycle φ⟩
   invFun := homOfCocycle
@@ -467,8 +480,8 @@ theorem homAddEquivCocycle_symm_apply (z : cocycle K L 0) :
   (rfl)
 
 variable (K L) in
-/-- Homotopies from `φ₁` to `φ₂` are the cochains `z` of degree `-1` with
-`φ₁ = δ z + φ₂`. -/
+/-- Homotopies from {lean}`φ₁` to {lean}`φ₂` are the cochains $`z` of degree $`-1` with
+$`\varphi_1 = \delta z + \varphi_2`. -/
 def equivHomotopy (φ₁ φ₂ : K ⟶ L) :
     Homotopy φ₁ φ₂ ≃
       {z : Cochain K L (-1) // Cochain.ofHom φ₁ = δ (-1) 0 z + Cochain.ofHom φ₂} where
@@ -505,7 +518,7 @@ theorem equivHomotopy_symm_apply_hom {φ₁ φ₂ : K ⟶ L}
     ((equivHomotopy K L φ₁ φ₂).symm z).hom i j = z.val.v i j hij :=
   dite_eq_left hij
 
-/-- **Degree-zero coboundaries are the null-homotopic morphisms.** -/
+/-- *Degree-zero coboundaries are the null-homotopic morphisms.* -/
 theorem ofHom_mem_coboundary_iff (φ : K ⟶ L) :
     Cochain.ofHom φ ∈ coboundary K L 0 ↔ Nonempty (Homotopy φ 0) := by
   rw [mem_coboundary_iff (neg_add_cancel 1)]

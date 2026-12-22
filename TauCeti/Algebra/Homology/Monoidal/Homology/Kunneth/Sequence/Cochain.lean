@@ -10,56 +10,64 @@ public import TauCeti.Algebra.Homology.Monoidal.Tensor.Regrade
 public import TauCeti.CategoryTheory.GradedObject.Monoidal
 import TauCeti.Algebra.Homology.Bifunctor.Basic
 import TauCeti.CategoryTheory.Monoidal.Epi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Künneth short exact sequence of cochain complexes
 
-Let `K` and `L` be cochain complexes of modules over a commutative ring `R`, indexed by `ℤ`, with
-differentials `d : Cⁿ ⟶ Cⁿ⁺¹`, and suppose that the cycles `Z^q(L)` and the quotients
-`L^q / Z^q(L)` are projective, for instance a complex `L` of projective modules over a principal
-ideal domain. Then the **Künneth sequence**
+Let $`K` and $`L` be cochain complexes of modules over a commutative ring $`R`, indexed by
+$`\mathbb{Z}`, with differentials $`d : C^n \longrightarrow C^{n+1}`, and suppose that the cycles
+$`Z^q(L)` and the quotients $`L^q / Z^q(L)` are projective, for instance a complex $`L` of
+projective modules over a principal ideal domain. Then the *Künneth sequence*
 
-`0 ⟶ ⨁_{p + q = n} Hᵖ(K) ⊗ H^q(L) ⟶ Hⁿ(K ⊗ L) ⟶ ⨁_{p + q = n + 1} Tor₁(Hᵖ(K), H^q(L)) ⟶ 0`
+$`0 \to \bigoplus_{p + q = n} H^p(K) \otimes H^q(L) \to H^n(K \otimes L) \to \bigoplus_{p + q = n + 1} \operatorname{Tor}_1(H^p(K), H^q(L)) \to 0`
 
-is exact (`CochainComplex.homologyKunnethShortComplex_shortExact`). Here `K ⊗ L` carries the
-differential `d (x ⊗ y) = d x ⊗ y + (-1)ᵖ x ⊗ d y` on `Kᵖ ⊗ L^q`, the first map is the Künneth map
-`HomologicalComplex.homologyKunneth` assembled from the cross products, and `Tor₁` is Mathlib's
-`CategoryTheory.Tor`. The `Tor` term sits in degree `n + 1` because the differential raises the
-degree: in the homological grading `H_k = H⁻ᵏ` it is the usual term
-`⨁_{a + b = k - 1} Tor₁(H_a(K), H_b(L))` of the Künneth sequence of `H_k(K ⊗ L)`.
+is exact ({forward}`CochainComplex.homologyKunnethShortComplex_shortExact`). Here $`K \otimes L`
+carries the differential $`d (x \otimes y) = d x \otimes y + (-1)^p x \otimes d y` on
+$`K^p \otimes L^q`, the first map is the Künneth map {name}`HomologicalComplex.homologyKunneth`
+assembled from the cross products, and $`\operatorname{Tor}_1` is Mathlib's
+{name}`CategoryTheory.Tor`. The $`\operatorname{Tor}` term sits in degree $`n + 1` because the
+differential raises the degree: in the homological grading $`H_k = H^{-k}` it is the usual term
+$`\bigoplus_{a + b = k - 1} \operatorname{Tor}_1(H_a(K), H_b(L))` of the Künneth sequence of
+$`H_k(K \otimes L)`.
 
 This is the counterpart for cochain complexes of the Künneth sequence of chain complexes
-(`HomologicalComplex.homologyKunnethShortComplex_shortExact`), from which it is deduced. A cochain
-complex `K` is read as the chain complex `K⁻` with `K⁻ᵢ = K⁻ⁱ`, its restriction along
-`ComplexShape.embeddingDownIntUpInt`, whose homology in degree `i` is that of `K` in degree `-i`
-(`CochainComplex.restrictionDownIntUpIntHomologyIso`). Regrading `K⁻` by `0` gives back `K`
-(`CochainComplex.regradeRestrictionDownIntUpIntIso`), and the regrading by `0` commutes with tensor
-products without signs (`ChainComplex.regradeTensorIso`), so `Hⁿ(K ⊗ L)` is `H₋ₙ(K⁻ ⊗ L⁻)`
-(`CochainComplex.restrictionTensorHomologyIso`). Under these identifications the cross products of
-`K⁻` and `L⁻` are those of `K` and `L`
-(`CochainComplex.homologyCross_comp_restrictionTensorHomologyIso_hom`), and the coproducts over
-`p + q = -n` of the summands for `K⁻` and `L⁻` are the coproducts over `a + b = n` of those for `K`
-and `L` (`CochainComplex.restrictionHomologyBifunctorIso`, through
-`CategoryTheory.GradedObject.mapBifunctorMapObjNegIso`). So the Künneth short complex of `K⁻` and
-`L⁻` in degree `-n` is isomorphic to that of `K` and `L` in degree `n`
-(`CochainComplex.restrictionHomologyKunnethShortComplexIso`).
+({name}`HomologicalComplex.homologyKunnethShortComplex_shortExact`), from which it is deduced. A
+cochain complex $`K` is read as the chain complex $`K^-` with $`K^-_i = K^{-i}`, its restriction
+along {name}`ComplexShape.embeddingDownIntUpInt`, whose homology in degree $`i` is that of $`K` in
+degree $`-i` ({name}`CochainComplex.restrictionDownIntUpIntHomologyIso`). Regrading $`K^-` by $`0`
+gives back $`K` ({name}`CochainComplex.regradeRestrictionDownIntUpIntIso`), and the regrading by
+$`0` commutes with tensor products without signs ({name}`ChainComplex.regradeTensorIso`), so
+$`H^n(K \otimes L)` is $`H_{-n}(K^- \otimes L^-)`
+({forward}`CochainComplex.restrictionTensorHomologyIso`). Under these identifications the cross
+products of $`K^-` and $`L^-` are those of $`K` and $`L`
+({forward}`CochainComplex.homologyCross_comp_restrictionTensorHomologyIso_hom`), and the coproducts
+over $`p + q = -n` of the summands for $`K^-` and $`L^-` are the coproducts over $`a + b = n` of
+those for $`K` and $`L` ({forward}`CochainComplex.restrictionHomologyBifunctorIso`, through
+{name}`CategoryTheory.GradedObject.mapBifunctorMapObjNegIso`). So the Künneth short complex of
+$`K^-` and $`L^-` in degree $`-n` is isomorphic to that of $`K` and $`L` in degree $`n`
+({forward}`CochainComplex.restrictionHomologyKunnethShortComplexIso`).
 
 ## Main definitions and results
 
-* `CochainComplex.homologyTor`: the module `⨁_{p + q = n} Tor₁(Hᵖ(K), H^q(L))`.
-* `CochainComplex.homologyToTor`: the map `Hⁿ(K ⊗ L) ⟶ ⨁_{p + q = n + 1} Tor₁(Hᵖ(K), H^q(L))`,
-  characterized by `CochainComplex.restrictionTensorHomologyIso_hom_comp_homologyToTor`.
-* `CochainComplex.homologyKunnethShortComplex` and
-  `CochainComplex.homologyKunnethShortComplex_shortExact`: **the Künneth short exact sequence** of
-  cochain complexes.
-* `CochainComplex.isIso_homologyKunneth_of_d_eq_zero_of_flat`: the Künneth map is an isomorphism
-  when `K` has zero differentials and flat terms, over any commutative ring.
-* `CochainComplex.homologyKunnethShortComplexSplitting`: its splitting when the cycles of `K` split
-  off as well.
+* {forward}`CochainComplex.homologyTor`: the module
+  $`\bigoplus_{p + q = n} \operatorname{Tor}_1(H^p(K), H^q(L))`.
+* {forward}`CochainComplex.homologyToTor`: the map
+  $`H^n(K \otimes L) \to \bigoplus_{p + q = n + 1} \operatorname{Tor}_1(H^p(K), H^q(L))`,
+  characterized by {forward}`CochainComplex.restrictionTensorHomologyIso_hom_comp_homologyToTor`.
+* {forward}`CochainComplex.homologyKunnethShortComplex` and
+  {forward}`CochainComplex.homologyKunnethShortComplex_shortExact`: *the Künneth short exact
+  sequence* of cochain complexes.
+* {forward}`CochainComplex.isIso_homologyKunneth_of_d_eq_zero_of_flat`: the Künneth map is an
+  isomorphism when $`K` has zero differentials and flat terms, over any commutative ring.
+* {forward}`CochainComplex.homologyKunnethShortComplexSplitting`: its splitting when the cycles of
+  $`K` split off as well.
 
 ## References
 
-* C. Weibel, *An Introduction to Homological Algebra*, Theorem 3.6.3, the Künneth formula.
+* C. Weibel, _An Introduction to Homological Algebra_, Theorem 3.6.3, the Künneth formula.
 -/
 
 public section
@@ -74,12 +82,13 @@ universe u
 
 variable {R : Type u} [CommRing R] (K L : CochainComplex (ModuleCat.{u} R) ℤ)
 
-/-! ### The tensor product of the restrictions along `n ↦ -n` -/
+/-! ### The tensor product of the restrictions along $`n \mapsto -n` -/
 
-/-- The homology of the tensor product of the chain complexes `K⁻` and `L⁻`, with `K⁻ᵢ = K⁻ⁱ` and
-`L⁻ᵢ = L⁻ⁱ`, in degree `j` is the homology of the tensor product of the cochain complexes `K` and
-`L` in degree `n = -j`. It is induced by `ChainComplex.regradeTensorIso` and
-`CochainComplex.regradeRestrictionDownIntUpIntIso`, which carry no signs. -/
+/-- The homology of the tensor product of the chain complexes $`K^-` and $`L^-`, with
+$`K^-_i = K^{-i}` and $`L^-_i = L^{-i}`, in degree {lean}`j` is the homology of the tensor product
+of the cochain complexes {lean}`K` and {lean}`L` in degree $`n = -j`. It is induced by
+{name}`ChainComplex.regradeTensorIso` and {name}`CochainComplex.regradeRestrictionDownIntUpIntIso`,
+which carry no signs. -/
 def restrictionTensorHomologyIso (j n : ℤ) (h : j + n = 0) :
     (HomologicalComplex.tensorObj (K.restriction embeddingDownIntUpInt)
         (L.restriction embeddingDownIntUpInt)).homology j ≅
@@ -100,8 +109,9 @@ def restrictionTensorHomologyIso (j n : ℤ) (h : j + n = 0) :
         hom_inv_id := by simp [← mapBifunctorMap_comp]
         inv_hom_id := by simp [← mapBifunctorMap_comp] }) n
 
-/-- On the summand `K⁻_p ⊗ L⁻_q`, the map of complexes inducing `restrictionTensorHomologyIso` is
-the inclusion of the summand `K^(-p) ⊗ L^(-q)` of `K ⊗ L`. -/
+/-- On the summand $`K^-_p \otimes L^-_q`, the map of complexes inducing
+{name}`restrictionTensorHomologyIso` is the inclusion of the summand $`K^{-p} \otimes L^{-q}` of
+$`K \otimes L`. -/
 private lemma ιTensorObj_comp_restrictionTensorHom_f (p q j n : ℤ) (hpq : p + q = j)
     (h : j + n = 0) :
     ιTensorObj (K.restriction embeddingDownIntUpInt) (L.restriction embeddingDownIntUpInt)
@@ -125,8 +135,9 @@ private lemma ιTensorObj_comp_restrictionTensorHom_f (p q j n : ℤ) (hpq : p +
     restrictionXIso_inv_comp_regradeRestrictionDownIntUpIntIso_hom_f]
   rw [← tensorHom_comp_tensorHom_assoc, XIsoOfEq_hom_tensorHom_XIsoOfEq_hom_ιTensorObj]
 
-/-- On cycles, the map inducing `restrictionTensorHomologyIso` sends the product of cycles of `K⁻`
-and `L⁻` to that of `K` and `L`, through `Z_p(K⁻) ≅ Z^(-p)(K)` and `Z_q(L⁻) ≅ Z^(-q)(L)`. -/
+/-- On cycles, the map inducing {name}`restrictionTensorHomologyIso` sends the product of cycles of
+$`K^-` and $`L^-` to that of {lean}`K` and {lean}`L`, through $`Z_p(K^-) \cong Z^{-p}(K)` and
+$`Z_q(L^-) \cong Z^{-q}(L)`. -/
 @[reassoc]
 private lemma cyclesCross_comp_restrictionTensorCyclesMap (p q j n : ℤ) (hpq : p + q = j)
     (h : j + n = 0) :
@@ -148,9 +159,11 @@ private lemma cyclesCross_comp_restrictionTensorCyclesMap (p q j n : ℤ) (hpq :
     ιTensorObj_comp_restrictionTensorHom_f K L p q j n hpq h, tensorHom_comp_tensorHom_assoc,
     restrictionDownIntUpIntCyclesIso_hom_iCycles]
 
-/-- **The cross products of `K⁻` and `L⁻` are those of `K` and `L`.** Under the identifications
-`Hₚ(K⁻) ≅ H^(-p)(K)`, `H_q(L⁻) ≅ H^(-q)(L)` and `Hⱼ(K⁻ ⊗ L⁻) ≅ H^(-j)(K ⊗ L)`, the cross product
-`Hₚ(K⁻) ⊗ H_q(L⁻) ⟶ Hⱼ(K⁻ ⊗ L⁻)` is the cross product `H^(-p)(K) ⊗ H^(-q)(L) ⟶ H^(-j)(K ⊗ L)`. -/
+/-- *The cross products of $`K^-` and $`L^-` are those of {lean}`K` and {lean}`L`.* Under the
+identifications $`H_p(K^-) \cong H^{-p}(K)`, $`H_q(L^-) \cong H^{-q}(L)` and
+$`H_j(K^- \otimes L^-) \cong H^{-j}(K \otimes L)`, the cross product
+$`H_p(K^-) \otimes H_q(L^-) \longrightarrow H_j(K^- \otimes L^-)` is the cross product
+$`H^{-p}(K) \otimes H^{-q}(L) \longrightarrow H^{-j}(K \otimes L)`. -/
 theorem homologyCross_comp_restrictionTensorHomologyIso_hom (p q j n : ℤ) (hpq : p + q = j)
     (h : j + n = 0) :
     homologyCross (K.restriction embeddingDownIntUpInt) (L.restriction embeddingDownIntUpInt)
@@ -180,16 +193,16 @@ theorem homologyCross_comp_restrictionTensorHomologyIso_hom (p q j n : ℤ) (hpq
     homologyπ_restrictionHomologyIso_inv_assoc, homologyπ_naturality,
     cyclesCross_comp_restrictionTensorCyclesMap_assoc K L p q j n hpq h]
 
-/-- The graded object of the homology of the chain complex `K⁻`, with `K⁻ᵢ = K⁻ⁱ`, is that of the
-cochain complex `K` reindexed by `p ↦ -p`. -/
+/-- The graded object of the homology of the chain complex $`K^-`, with $`K^-_i = K^{-i}`, is that
+of the cochain complex {lean}`K` reindexed by $`p \mapsto -p`. -/
 private def restrictionHomologyGradedIso :
     (fun p ↦ (K.restriction embeddingDownIntUpInt).homology p) ≅ fun p ↦ K.homology (-p) :=
   GradedObject.isoMk _ _ fun p ↦ K.restrictionDownIntUpIntHomologyIso p (-p) (add_neg_cancel p)
 
-/-- For a bifunctor `F`, the coproduct of the `F(Hₚ(K⁻), H_q(L⁻))` with `p + q = j` is the coproduct
-of the `F(Hᵃ(K), Hᵇ(L))` with `a + b = n`, for `j + n = 0`, through `Hₚ(K⁻) ≅ H^(-p)(K)` and
-`H_q(L⁻) ≅ H^(-q)(L)`. For the tensor product and for `Tor₁` these are the outer terms of the
-Künneth sequences. -/
+/-- For a bifunctor {lean}`F`, the coproduct of the $`F(H_p(K^-), H_q(L^-))` with $`p + q = j` is
+the coproduct of the $`F(H^a(K), H^b(L))` with $`a + b = n`, for $`j + n = 0`, through
+$`H_p(K^-) \cong H^{-p}(K)` and $`H_q(L^-) \cong H^{-q}(L)`. For the tensor product and for
+$`\operatorname{Tor}_1` these are the outer terms of the Künneth sequences. -/
 def restrictionHomologyBifunctorIso {C : Type*} [Category* C]
     (F : ModuleCat.{u} R ⥤ ModuleCat.{u} R ⥤ C) [HasCoproducts.{0} C] (j n : ℤ) (h : j + n = 0) :
     GradedObject.mapBifunctorMapObj F (fun x ↦ x.1 + x.2)
@@ -201,8 +214,9 @@ def restrictionHomologyBifunctorIso {C : Type*} [Category* C]
       (restrictionHomologyGradedIso K) (restrictionHomologyGradedIso L)) j ≪≫
     GradedObject.mapBifunctorMapObjNegIso F (fun p ↦ K.homology p) (fun q ↦ L.homology q) h
 
-/-- `restrictionHomologyBifunctorIso` sends the summand of `p` and `q` to the summand of `-p` and
-`-q`, through the identifications `Hₚ(K⁻) ≅ H^(-p)(K)` and `H_q(L⁻) ≅ H^(-q)(L)`. -/
+/-- {name}`restrictionHomologyBifunctorIso` sends the summand of {lean}`p` and {lean}`q` to the
+summand of $`-p` and $`-q`, through the identifications $`H_p(K^-) \cong H^{-p}(K)` and
+$`H_q(L^-) \cong H^{-q}(L)`. -/
 @[reassoc (attr := simp)]
 lemma ι_restrictionHomologyBifunctorIso_hom {C : Type*} [Category* C]
     (F : ModuleCat.{u} R ⥤ ModuleCat.{u} R ⥤ C) [HasCoproducts.{0} C] (j n : ℤ) (h : j + n = 0)
@@ -219,8 +233,9 @@ lemma ι_restrictionHomologyBifunctorIso_hom {C : Type*} [Category* C]
     restrictionHomologyGradedIso,
     GradedObject.ι_mapBifunctorMapObjNegIso_hom F (fun p ↦ K.homology p) (fun q ↦ L.homology q) h]
 
-/-- **The Künneth map of `K⁻` and `L⁻` in degree `j` is that of `K` and `L` in degree `n = -j`**,
-through `restrictionHomologyBifunctorIso` and `restrictionTensorHomologyIso`. -/
+/-- *The Künneth map of $`K^-` and $`L^-` in degree {lean}`j` is that of {lean}`K` and {lean}`L` in
+degree $`n = -j`*, through {name}`restrictionHomologyBifunctorIso` and
+{name}`restrictionTensorHomologyIso`. -/
 theorem homologyKunneth_comp_restrictionTensorHomologyIso_hom (j n : ℤ) (h : j + n = 0) :
     homologyKunneth (K.restriction embeddingDownIntUpInt) (L.restriction embeddingDownIntUpInt) j ≫
         (restrictionTensorHomologyIso K L j n h).hom =
@@ -234,7 +249,8 @@ theorem homologyKunneth_comp_restrictionTensorHomologyIso_hom (j n : ℤ) (h : j
   rw [← ι_homologyKunneth K L n (-p) (-q), curriedTensor_map_app, curriedTensor_obj_map,
     tensorHom_def_assoc, GradedObject.Monoidal.ιTensorObj]
 
-/-- The Künneth map of `K` and `L` in degree `n` is that of `K⁻` and `L⁻` in degree `j = -n`. -/
+/-- The Künneth map of {lean}`K` and {lean}`L` in degree {lean}`n` is that of $`K^-` and $`L^-` in
+degree $`j = -n`. -/
 @[reassoc]
 theorem homologyKunneth_comp_restrictionTensorHomologyIso_inv (j n : ℤ) (h : j + n = 0) :
     homologyKunneth K L n ≫ (restrictionTensorHomologyIso K L j n h).inv =
@@ -246,8 +262,9 @@ theorem homologyKunneth_comp_restrictionTensorHomologyIso_inv (j n : ℤ) (h : j
 
 /-! ### The Künneth sequence -/
 
-/-- The module `⨁_{p + q = n} Tor₁(Hᵖ(K), H^q(L))`, the third term of the Künneth short exact
-sequence of cochain complexes (`CochainComplex.homologyKunnethShortComplex_shortExact`). -/
+/-- The module $`\bigoplus_{p + q = n} \operatorname{Tor}_1(H^p(K), H^q(L))`, the third term of the
+Künneth short exact sequence of cochain complexes
+({forward}`CochainComplex.homologyKunnethShortComplex_shortExact`). -/
 abbrev homologyTor (n : ℤ) : ModuleCat.{u} R :=
   GradedObject.mapBifunctorMapObj (Tor (ModuleCat.{u} R) 1) (fun x ↦ x.1 + x.2)
     (fun p ↦ K.homology p) (fun q ↦ L.homology q) n
@@ -256,11 +273,15 @@ section Projective
 
 variable [∀ q, Projective (cokernel (L.iCycles q))] [∀ q, Projective (L.cycles q)]
 
-/-- The second map `Hⁿ(K ⊗ L) ⟶ ⨁_{p + q = n + 1} Tor₁(Hᵖ(K), H^q(L))` of the Künneth short exact
-sequence of cochain complexes (`CochainComplex.homologyKunnethShortComplex_shortExact`). It is the
-map `HomologicalComplex.homologyToTor` of the chain complexes `K⁻` and `L⁻`, with `K⁻ᵢ = K⁻ⁱ` and
-`L⁻ᵢ = L⁻ⁱ`, read through `Hⁿ(K ⊗ L) ≅ H₋ₙ(K⁻ ⊗ L⁻)` and `Hₚ(K⁻) ≅ H^(-p)(K)`, `H_q(L⁻) ≅ H^(-q)(L)`
-(`CochainComplex.restrictionTensorHomologyIso_hom_comp_homologyToTor`). -/
+/-- The second map
+$`H^n(K \otimes L) \to \bigoplus_{p + q = n + 1} \operatorname{Tor}_1(H^p(K), H^q(L))` of the
+Künneth short exact sequence of cochain complexes
+({forward}`CochainComplex.homologyKunnethShortComplex_shortExact`). It is the map
+{name}`HomologicalComplex.homologyToTor` of the chain complexes $`K^-` and $`L^-`, with
+$`K^-_i = K^{-i}` and $`L^-_i = L^{-i}`, read through
+$`H^n(K \otimes L) \cong H_{-n}(K^- \otimes L^-)` and $`H_p(K^-) \cong H^{-p}(K)`,
+$`H_q(L^-) \cong H^{-q}(L)`
+({forward}`CochainComplex.restrictionTensorHomologyIso_hom_comp_homologyToTor`). -/
 def homologyToTor (n : ℤ) :
     (HomologicalComplex.tensorObj K L).homology n ⟶ homologyTor K L (n + 1) :=
   (restrictionTensorHomologyIso K L (-(n + 1) + 1) n (by omega)).inv ≫
@@ -268,9 +289,9 @@ def homologyToTor (n : ℤ) :
       (L.restriction embeddingDownIntUpInt) (-(n + 1)) ≫
     (restrictionHomologyBifunctorIso K L (Tor _ 1) (-(n + 1)) (n + 1) (by omega)).hom
 
-/-- **The characterization of `CochainComplex.homologyToTor`**: under the identifications of
-`H₋ₙ(K⁻ ⊗ L⁻)` with `Hⁿ(K ⊗ L)` and of the `Tor₁` terms, it is the map
-`HomologicalComplex.homologyToTor` of the chain complexes `K⁻` and `L⁻`. -/
+/-- *The characterization of {name}`CochainComplex.homologyToTor`*: under the identifications of
+$`H_{-n}(K^- \otimes L^-)` with $`H^n(K \otimes L)` and of the $`\operatorname{Tor}_1` terms, it is
+the map {name}`HomologicalComplex.homologyToTor` of the chain complexes $`K^-` and $`L^-`. -/
 @[reassoc (attr := simp)]
 lemma restrictionTensorHomologyIso_hom_comp_homologyToTor (n : ℤ) :
     (restrictionTensorHomologyIso K L (-(n + 1) + 1) n (by omega)).hom ≫ homologyToTor K L n =
@@ -279,7 +300,8 @@ lemma restrictionTensorHomologyIso_hom_comp_homologyToTor (n : ℤ) :
         (restrictionHomologyBifunctorIso K L (Tor _ 1) (-(n + 1)) (n + 1) (by omega)).hom := by
   rw [homologyToTor, Iso.hom_inv_id_assoc]
 
-/-- The Künneth map followed by the map to `⨁ Tor₁(Hᵖ(K), H^q(L))` vanishes. -/
+/-- The Künneth map followed by the map to $`\bigoplus \operatorname{Tor}_1(H^p(K), H^q(L))`
+vanishes. -/
 @[reassoc (attr := simp)]
 lemma homologyKunneth_comp_homologyToTor (n : ℤ) :
     homologyKunneth K L n ≫ homologyToTor K L n = 0 := by
@@ -287,14 +309,14 @@ lemma homologyKunneth_comp_homologyToTor (n : ℤ) :
     HomologicalComplex.homologyKunneth_comp_homologyToTor_assoc, zero_comp, comp_zero]
 
 /-- The Künneth short complex of cochain complexes
-`⨁_{p + q = n} Hᵖ(K) ⊗ H^q(L) ⟶ Hⁿ(K ⊗ L) ⟶ ⨁_{p + q = n + 1} Tor₁(Hᵖ(K), H^q(L))`, formed by
-the Künneth map and `CochainComplex.homologyToTor`. -/
+$`\bigoplus_{p + q = n} H^p(K) \otimes H^q(L) \to H^n(K \otimes L) \to \bigoplus_{p + q = n + 1} \operatorname{Tor}_1(H^p(K), H^q(L))`,
+formed by the Künneth map and {name}`CochainComplex.homologyToTor`. -/
 abbrev homologyKunnethShortComplex (n : ℤ) : ShortComplex (ModuleCat.{u} R) :=
   ShortComplex.mk _ _ (homologyKunneth_comp_homologyToTor K L n)
 
-/-- The Künneth short complex of the chain complexes `K⁻` and `L⁻`, with `K⁻ᵢ = K⁻ⁱ` and
-`L⁻ᵢ = L⁻ⁱ`, with its `Tor₁` term in degree `-(n + 1)`, is isomorphic to the Künneth short complex
-of the cochain complexes `K` and `L` in degree `n`. -/
+/-- The Künneth short complex of the chain complexes $`K^-` and $`L^-`, with $`K^-_i = K^{-i}` and
+$`L^-_i = L^{-i}`, with its $`\operatorname{Tor}_1` term in degree $`-(n + 1)`, is isomorphic to the
+Künneth short complex of the cochain complexes {lean}`K` and {lean}`L` in degree {lean}`n`. -/
 def restrictionHomologyKunnethShortComplexIso (n : ℤ) :
     HomologicalComplex.homologyKunnethShortComplex (K.restriction embeddingDownIntUpInt)
         (L.restriction embeddingDownIntUpInt) (-(n + 1)) ≅
@@ -305,14 +327,15 @@ def restrictionHomologyKunnethShortComplexIso (n : ℤ) :
     (homologyKunneth_comp_restrictionTensorHomologyIso_hom K L _ n _).symm
     (restrictionTensorHomologyIso_hom_comp_homologyToTor K L n)
 
-/-- **The Künneth short exact sequence of cochain complexes.** Let `K` and `L` be cochain complexes
-of modules over a commutative ring, indexed by `ℤ`, such that the cycles `Z^q(L)` and the quotients
-`L^q / Z^q(L)` are projective, for instance a complex `L` of projective modules over a principal
-ideal domain. Then
+/-- *The Künneth short exact sequence of cochain complexes.* Let {lean}`K` and {lean}`L` be cochain
+complexes of modules over a commutative ring, indexed by $`\mathbb{Z}`, such that the cycles
+$`Z^q(L)` and the quotients $`L^q / Z^q(L)` are projective, for instance a complex {lean}`L` of
+projective modules over a principal ideal domain. Then
 
-`0 ⟶ ⨁_{p + q = n} Hᵖ(K) ⊗ H^q(L) ⟶ Hⁿ(K ⊗ L) ⟶ ⨁_{p + q = n + 1} Tor₁(Hᵖ(K), H^q(L)) ⟶ 0`
+$`0 \to \bigoplus_{p + q = n} H^p(K) \otimes H^q(L) \to H^n(K \otimes L) \to \bigoplus_{p + q = n + 1} \operatorname{Tor}_1(H^p(K), H^q(L)) \to 0`
 
-is exact, the first map being the Künneth map and the second `CochainComplex.homologyToTor`. -/
+is exact, the first map being the Künneth map and the second {name}`CochainComplex.homologyToTor`.
+-/
 theorem homologyKunnethShortComplex_shortExact (n : ℤ) :
     (homologyKunnethShortComplex K L n).ShortExact :=
   ShortComplex.shortExact_of_iso (restrictionHomologyKunnethShortComplexIso K L n)
@@ -322,11 +345,11 @@ section Splitting
 
 variable [∀ p, IsSplitMono (K.iCycles p)]
 
-/-- **The Künneth short exact sequence of cochain complexes splits** when, in addition, the cycles
-of `K` split off its terms; for instance for complexes `K` and `L` of projective modules over a
-principal ideal domain. The splitting is transported from that of the chain complexes `K⁻` and `L⁻`
-(`HomologicalComplex.homologyKunnethShortComplexSplitting`), which is built from chosen splittings
-of the cycles and need not be natural in `K` and `L`. -/
+/-- *The Künneth short exact sequence of cochain complexes splits* when, in addition, the cycles of
+{lean}`K` split off its terms; for instance for complexes {lean}`K` and {lean}`L` of projective
+modules over a principal ideal domain. The splitting is transported from that of the chain complexes
+$`K^-` and $`L^-` ({name}`HomologicalComplex.homologyKunnethShortComplexSplitting`), which is built
+from chosen splittings of the cycles and need not be natural in {lean}`K` and {lean}`L`. -/
 def homologyKunnethShortComplexSplitting (n : ℤ) :
     (homologyKunnethShortComplex K L n).Splitting :=
   (HomologicalComplex.homologyKunnethShortComplexSplitting _ _ _).ofIso
@@ -338,12 +361,12 @@ end Projective
 
 /-! ### A factor with zero differentials and flat terms -/
 
-/-- **The Künneth theorem for cochain complexes when one factor has zero differentials and flat
-terms.** If `K` is a cochain complex of flat modules with zero differentials, so that
-`Hᵖ(K) = Kᵖ`, then for every cochain complex `L` the Künneth map
-`⨁_{p + q = n} Hᵖ(K) ⊗ H^q(L) ⟶ Hⁿ(K ⊗ L)` is an isomorphism. This is the counterpart of
-`HomologicalComplex.isIso_homologyKunneth_of_d_eq_zero_of_flat` for chain complexes, read through
-`Hⁿ(K ⊗ L) ≅ H₋ₙ(K⁻ ⊗ L⁻)` as above. -/
+/-- *The Künneth theorem for cochain complexes when one factor has zero differentials and flat
+terms.* If {lean}`K` is a cochain complex of flat modules with zero differentials, so that
+$`H^p(K) = K^p`, then for every cochain complex {lean}`L` the Künneth map
+$`\bigoplus_{p + q = n} H^p(K) \otimes H^q(L) \to H^n(K \otimes L)` is an isomorphism. This is the
+counterpart of {name}`HomologicalComplex.isIso_homologyKunneth_of_d_eq_zero_of_flat` for chain
+complexes, read through $`H^n(K \otimes L) \cong H_{-n}(K^- \otimes L^-)` as above. -/
 theorem isIso_homologyKunneth_of_d_eq_zero_of_flat [∀ p, Module.Flat R (K.X p)]
     (hK : ∀ i j, K.d i j = 0) (n : ℤ) : IsIso (homologyKunneth K L n) := by
   have : ∀ p, Module.Flat R ((K.restriction embeddingDownIntUpInt).X p) := fun p ↦

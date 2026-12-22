@@ -8,30 +8,34 @@ module
 public import TauCeti.Algebra.Homology.ModuleCat.DerivedCategory.Compact
 
 import TauCeti.LinearAlgebra.End.LocallyNilpotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps from compact objects to power torsion objects
 
-Let `A` be a commutative ring, `f` an element of `A`, and `N` an object of the derived category
-`D(A)` whose cohomology modules are `f`-power torsion: each element of each cohomology module is
-killed by some power of `f`. Then every map from a compact object `E` of `D(A)` to `N` is killed
-by a power of `f` (`TauCeti.IsCompactForCoproducts.exists_pow_smul_eq_zero`). In general the power
-depends on the map, not only on `E` and `N`. This is the input from commutative algebra for
-extending perfect objects and their morphisms from a quasi-compact open of an affine scheme.
+Let $`A` be a commutative ring, $`f` an element of $`A`, and $`N` an object of the derived category
+$`D(A)` whose cohomology modules are $`f`-power torsion: each element of each cohomology module is
+killed by some power of $`f`. Then every map from a compact object $`E` of $`D(A)` to $`N` is killed
+by a power of $`f` ({forward}`TauCeti.IsCompactForCoproducts.exists_pow_smul_eq_zero`). In general
+the power depends on the map, not only on $`E` and $`N`. This is the input from commutative algebra
+for extending perfect objects and their morphisms from a quasi-compact open of an affine scheme.
 
-The proof considers the coproduct of countably many copies of `N` and its shift `s`, which sends
-the copy indexed by `i` to the copy indexed by `i + 1`. The map `𝟙 - f • s` is the first map of the
-telescope of the sequence `N → N → ⋯` with transition maps `f`, and it is an isomorphism:
-maps from a shift of the regular module `A` into the coproduct are the families of cohomology
-classes of `N` with finite support, each killed by a power of `f`, so `f • s` is locally nilpotent
-on them. Since the shifts of `A` detect isomorphisms, the claim follows from
-`TauCeti.IsCompactForCoproducts.exists_pow_smul_eq_zero_of_isIso`. The coproduct is indexed by
-`ULift ℕ` rather than by `ℕ` as in `CategoryTheory.Functor.telescopeShortComplex`, because
-compactness concerns coproducts indexed by types in the universe of the morphisms.
+The proof considers the coproduct of countably many copies of $`N` and its shift $`s`, which sends
+the copy indexed by $`i` to the copy indexed by $`i + 1`. The map $`𝟙 - f \cdot s` is the first map
+of the telescope of the sequence $`N \to N \to \cdots` with transition maps $`f`, and it is an
+isomorphism: maps from a shift of the regular module $`A` into the coproduct are the families of
+cohomology classes of $`N` with finite support, each killed by a power of $`f`, so $`f \cdot s` is
+locally nilpotent on them. Since the shifts of $`A` detect isomorphisms, the claim follows from
+{name}`TauCeti.IsCompactForCoproducts.exists_pow_smul_eq_zero_of_isIso`. The coproduct is indexed by
+{lean}`ULift ℕ` rather than by $`\mathbb{N}` as in
+{name}`CategoryTheory.Functor.telescopeShortComplex`, because compactness concerns coproducts
+indexed by types in the universe of the morphisms.
 
-For the regular module placed in a single degree `d`, the conclusion for all maps is equivalent to
-the hypothesis on the cohomology module in degree `d`
-(`TauCeti.isTorsion'_homologyFunctor_obj_iff`).
+For the regular module placed in a single degree $`d`, the conclusion for all maps is equivalent to
+the hypothesis on the cohomology module in degree $`d`
+({name}`TauCeti.isTorsion'_homologyFunctor_obj_iff`).
 
 ## References
 
@@ -49,8 +53,8 @@ namespace TauCeti
 
 variable {A : Type u} [CommRing A] [HasDerivedCategory.{u} (ModuleCat.{u} A)]
 
-/-- If the cohomology of `N` is `f`-power torsion, then `𝟙 - f • s` is an isomorphism, where `s`
-is the shift of the countable coproduct of copies of `N`. -/
+/-- If the cohomology of {lean}`N` is {lean}`f`-power torsion, then $`𝟙 - f \cdot s` is an
+isomorphism, where $`s` is the shift of the countable coproduct of copies of {lean}`N`. -/
 private lemma isIso_one_sub_smul_sigmaDesc {N : DerivedCategory (ModuleCat.{u} A)} (f : A)
     (hN : ∀ d : ℤ,
       Module.IsTorsion' ((homologyFunctor (ModuleCat A) d).obj N) (Submonoid.powers f)) :
@@ -90,9 +94,9 @@ private lemma isIso_one_sub_smul_sigmaDesc {N : DerivedCategory (ModuleCat.{u} A
   rw [Functor.comp_map] at this
   exact isIso_of_reflects_iso _ (forget₂ (ModuleCat A) AddCommGrpCat)
 
-/-- Let `N` be an object of the derived category of a commutative ring `A` whose cohomology
-modules are `f`-power torsion. Then every map from a compact object to `N` is killed by a power
-of `f`. -/
+/-- Let {lean}`N` be an object of the derived category of a commutative ring {lean}`A` whose
+cohomology modules are {lean}`f`-power torsion. Then every map from a compact object to {lean}`N` is
+killed by a power of {lean}`f`. -/
 theorem IsCompactForCoproducts.exists_pow_smul_eq_zero {E N : DerivedCategory (ModuleCat.{u} A)}
     (hE : IsCompactForCoproducts E) (f : A)
     (hN : ∀ d : ℤ,

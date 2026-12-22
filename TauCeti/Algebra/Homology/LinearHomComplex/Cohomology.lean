@@ -7,19 +7,23 @@ module
 
 public import TauCeti.Algebra.Homology.HomotopyCategory.HomComplex.Cohomology
 public import TauCeti.Algebra.Homology.LinearHomComplex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomology of linear Hom complexes
 
 In a linear preadditive category, Mathlib's cohomology-class equivalences show that the
-additive Hom complex and `CochainComplex.linearHomComplex` are exact in the same degrees,
+additive Hom complex and {name}`CochainComplex.linearHomComplex` are exact in the same degrees,
 and hence are acyclic together. No abelian hypothesis on the category is needed.
 
-The `n`-th cohomology of `CochainComplex.linearHomComplex R K L` is the `R`-module of morphisms
-`K ⟶ L⟦n⟧` in the homotopy category (`TauCeti.linearHomComplexHomologyLinearEquiv`). This
-identification is natural: the maps induced on cohomology by postcomposition and precomposition
-with chain maps correspond to composition in the homotopy category. The naturality rests on
-`CochainComplex.HomComplex.homologyLinearEquiv_homologyMap_symm_mk`, which computes the map
+The $`n`-th cohomology of {forward_lean}`CochainComplex.linearHomComplex R K L` is the
+$`R`-module of morphisms $`K \longrightarrow L[\![n]\!]` in the homotopy category
+({forward}`TauCeti.linearHomComplexHomologyLinearEquiv`). This identification is natural: the maps
+induced on cohomology by postcomposition and precomposition with chain maps correspond to
+composition in the homotopy category. The naturality rests on
+{forward}`CochainComplex.HomComplex.homologyLinearEquiv_homologyMap_symm_mk`, which computes the map
 induced on cohomology classes by any chain map of linear Hom complexes.
 -/
 
@@ -33,9 +37,9 @@ namespace CochainComplex.HomComplex
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] (R : Type w) [Ring R] [Linear R C]
 
-/-- A chain map `Φ` of linear Hom complexes acts on cohomology classes through its action on
-cocycles: under `CochainComplex.HomComplex.homologyLinearEquiv`, the map induced by `Φ` in
-degree `n` sends the class of a cocycle `x` to the class of the cocycle `Φ x`. -/
+/-- A chain map {lean}`Φ` of linear Hom complexes acts on cohomology classes through its action on
+cocycles: under {name}`CochainComplex.HomComplex.homologyLinearEquiv`, the map induced by {lean}`Φ`
+in degree {lean}`n` sends the class of a cocycle {lean}`x` to the class of the cocycle $`\Phi x`. -/
 theorem homologyLinearEquiv_homologyMap_symm_mk {K L K' L' : CochainComplex C ℤ}
     (Φ : linearHomComplex R K L ⟶ linearHomComplex R K' L') {n : ℤ} (x : Cocycle K L n)
     (y : Cocycle K' L' n) (hy : (y : Cochain K' L' n) = (Φ.f n).hom (x : Cochain K L n)) :
@@ -78,15 +82,15 @@ theorem acyclic_linearHomComplex_iff :
     (CochainComplex.linearHomComplex R K L).Acyclic ↔ (HomComplex K L).Acyclic :=
   forall_congr' fun n ↦ exactAt_linearHomComplex_iff R n
 
-/-- The `n`-th cohomology of the linear Hom complex from `F` to `G` is the `R`-module of
-morphisms `F ⟶ G⟦n⟧` in the homotopy category. -/
+/-- The {lean}`n`-th cohomology of the linear Hom complex from {lean}`F` to {lean}`G` is the
+{lean}`R`-module of morphisms {lean}`F ⟶ G⟦n⟧` in the homotopy category. -/
 noncomputable def linearHomComplexHomologyLinearEquiv (F G : CochainComplex C ℤ) (n : ℤ) :
     (linearHomComplex R F G).homology n ≃ₗ[R]
       ((HomotopyCategory.quotient C _).obj F ⟶ (HomotopyCategory.quotient C _).obj (G⟦n⟧)) :=
   homologyLinearEquiv R F G n ≪≫ₗ CohomologyClass.homLinearEquiv R F G n
 
-/-- The class of a cocycle `x` of degree `n` corresponds to the homotopy class of the chain map
-`K ⟶ L⟦n⟧` defined by `x`. -/
+/-- The class of a cocycle {lean}`x` of degree {lean}`n` corresponds to the homotopy class of the
+chain map {lean}`K ⟶ L⟦n⟧` defined by {lean}`x`. -/
 @[simp]
 theorem linearHomComplexHomologyLinearEquiv_symm_mk {n : ℤ} (x : Cocycle K L n) :
     linearHomComplexHomologyLinearEquiv R K L n
@@ -94,8 +98,8 @@ theorem linearHomComplexHomologyLinearEquiv_symm_mk {n : ℤ} (x : Cocycle K L n
       (HomotopyCategory.quotient C _).map (Cocycle.equivHomShift.symm x) := by
   simp [linearHomComplexHomologyLinearEquiv]
 
-/-- Postcomposition by a chain map `g : L ⟶ L'` acts on the cohomology of linear Hom complexes
-by composition with `g⟦n⟧` in the homotopy category. -/
+/-- Postcomposition by a chain map $`g : L \longrightarrow L'` acts on the cohomology of linear Hom
+complexes by composition with {lean}`g⟦n⟧'` in the homotopy category. -/
 theorem linearHomComplexHomologyLinearEquiv_homologyMap_postcomp {L' : CochainComplex C ℤ}
     (g : L ⟶ L') {n : ℤ} (z : (linearHomComplex R K L).homology n) :
     linearHomComplexHomologyLinearEquiv R K L' n
@@ -109,8 +113,8 @@ theorem linearHomComplexHomologyLinearEquiv_homologyMap_postcomp {L' : CochainCo
     LinearEquiv.trans_apply, homologyLinearEquiv_homologyMap_symm_mk R _ x (x.postcomp g) (by simp),
     CohomologyClass.homLinearEquiv_mk]
 
-/-- Precomposition by a chain map `f : K' ⟶ K` acts on the cohomology of linear Hom complexes
-by precomposition with `f` in the homotopy category. -/
+/-- Precomposition by a chain map $`f : K' \longrightarrow K` acts on the cohomology of linear Hom
+complexes by precomposition with {lean}`f` in the homotopy category. -/
 theorem linearHomComplexHomologyLinearEquiv_homologyMap_precomp {K' : CochainComplex C ℤ}
     (f : K' ⟶ K) {n : ℤ} (z : (linearHomComplex R K L).homology n) :
     linearHomComplexHomologyLinearEquiv R K' L n

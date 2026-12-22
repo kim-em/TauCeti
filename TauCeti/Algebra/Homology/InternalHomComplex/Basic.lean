@@ -9,49 +9,55 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Countable
 public import Mathlib.CategoryTheory.Monoidal.Closed.Basic
 public import Mathlib.CategoryTheory.Monoidal.Preadditive
 public import TauCeti.Algebra.Homology.HomotopyCategory.HomComplex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The internal Hom complex of two cochain complexes
 
-Let `C` be a closed monoidal preadditive category with countable products. For cochain complexes
-`K` and `L` in `C`, the internal Hom complex `𝓗om^•(K, L)` has degree `n` term
+Let $`C` be a closed monoidal preadditive category with countable products. For cochain complexes
+$`K` and $`L` in $`C`, the internal Hom complex $`\mathcal{H}om^{\bullet}(K, L)` has degree $`n`
+term
 
-`∏_{p + n = q} 𝓗om(K^p, L^q)`,
+$`\prod_{p + n = q} \mathcal{H}om(K^p, L^q)`,
 
-the product of the internal Homs `ihom (K.X p)` evaluated at `L.X q`. Its differential is the
-internal version of the differential `δ z = d_L ∘ z + (-1)^{n+1} z ∘ d_K` of Mathlib's Hom
-complex `CochainComplex.HomComplex`.
+the product of the internal Homs $`\operatorname{ihom}(K^p)` evaluated at $`L^q`. Its differential
+is the internal version of the differential $`\delta z = d_L \circ z + (-1)^{n+1} z \circ d_K` of
+Mathlib's Hom complex {name}`CochainComplex.HomComplex`.
 
-Rather than writing the differential down in components, we characterize everything by the
-universal property of the degree `n` term. Morphisms `T ⟶ 𝓗om^n(K, L)` from an object `T` are
-the same as degree `n` cochains `K ⊗ T ⟶ L`, where `K ⊗ T` is the complex obtained by tensoring
-`K` on the right with `T` (`CochainComplex.internalHomComplexHomEquiv`); this is the
-tensor-Hom adjunction applied to every factor of the product. The differential, and the maps
-induced by morphisms of complexes, are the unique morphisms which correspond to Mathlib's
-differential `CochainComplex.HomComplex.δ` and to composition of cochains under this
-identification, naturally in `T`. All identities between them, including `d ∘ d = 0`, are thus
-inherited from the identities between cochains.
+Rather than writing the differential down in components, we characterize everything by the universal
+property of the degree $`n` term. Morphisms $`T \longrightarrow \mathcal{H}om^n(K, L)` from an
+object $`T` are the same as degree $`n` cochains $`K \otimes T \longrightarrow L`, where
+$`K \otimes T` is the complex obtained by tensoring $`K` on the right with $`T`
+({forward}`CochainComplex.internalHomComplexHomEquiv`); this is the tensor-Hom adjunction applied to
+every factor of the product. The differential, and the maps induced by morphisms of complexes, are
+the unique morphisms which correspond to Mathlib's differential {name}`CochainComplex.HomComplex.δ`
+and to composition of cochains under this identification, naturally in $`T`. All identities between
+them, including $`d \circ d = 0`, are thus inherited from the identities between cochains.
 
-For `C = X.Modules` this is the Hom complex of complexes of `𝒪_X`-modules of
-[Stacks, Section 20.41 (0A8K)].
+For $`C` the category
+{name (scope := "Mathlib.AlgebraicGeometry.Modules.Sheaf")}`AlgebraicGeometry.Scheme.Modules` of a
+scheme $`X` this is the Hom complex of complexes of $`\mathcal{O}_X`-modules of \[Stacks, Section
+20.41 (0A8K)\].
 
 ## Main definitions
 
-* `CochainComplex.internalHomComplex K L`: the internal Hom complex.
-* `CochainComplex.internalHomComplexHomEquiv`: morphisms into its degree `n` term are degree `n`
-  cochains `K ⊗ T ⟶ L`.
-* `TauCeti.internalHomComplexPrecomp` and `TauCeti.internalHomComplexPostcomp`: the maps induced
-  by morphisms of complexes in the source and in the target.
-* `TauCeti.internalHomComplexFunctor C`: the internal Hom complex as a bifunctor, contravariant in
-  the source and covariant in the target.
+* {forward}`CochainComplex.internalHomComplex` applied to $`K` and $`L`: the internal Hom complex.
+* {forward}`CochainComplex.internalHomComplexHomEquiv`: morphisms into its degree $`n` term are
+  degree $`n` cochains $`K \otimes T \longrightarrow L`.
+* {forward}`TauCeti.internalHomComplexPrecomp` and {forward}`TauCeti.internalHomComplexPostcomp`:
+  the maps induced by morphisms of complexes in the source and in the target.
+* {forward}`TauCeti.internalHomComplexFunctor` applied to $`C`: the internal Hom complex as a
+  bifunctor, contravariant in the source and covariant in the target.
 
 ## References
 
 * [Stacks Project, Section 15.73 (0A8H)](https://stacks.math.columbia.edu/tag/0A8H): the Hom
   complex of complexes of modules.
 * [Stacks Project, Section 20.41 (0A8K)](https://stacks.math.columbia.edu/tag/0A8K): the Hom
-  complex of complexes of `𝒪_X`-modules.
-* Joël Riou's Mathlib Hom complex `CochainComplex.HomComplex`, whose cochains and differential
+  complex of complexes of $`\mathcal{O}_X`-modules.
+* Joël Riou's Mathlib Hom complex {name}`CochainComplex.HomComplex`, whose cochains and differential
   the internal Hom complex represents.
 -/
 
@@ -72,12 +78,13 @@ namespace InternalHomComplex
 
 variable (K L : CochainComplex C ℤ)
 
-/-- The degree `n` term `∏_{p + n = q} 𝓗om(K^p, L^q)` of the internal Hom complex. -/
+/-- The degree {lean}`n` term $`\prod_{p + n = q} \mathcal{H}om(K^p, L^q)` of the internal Hom
+complex. -/
 private abbrev X (n : ℤ) : C :=
   ∏ᶜ fun T : Triplet n ↦ (ihom (K.X T.p)).obj (L.X T.q)
 
-/-- Morphisms into the degree `n` term of the internal Hom complex are degree `n` cochains from
-the complex `K ⊗ T` to `L`. -/
+/-- Morphisms into the degree {lean}`n` term of the internal Hom complex are degree {lean}`n`
+cochains from the complex $`K \otimes T` to {lean}`L`. -/
 private def homEquiv (T : C) (n : ℤ) :
     (T ⟶ X K L n) ≃+ Cochain (((tensorRight T).mapHomologicalComplex _).obj K) L n where
   toFun φ := Cochain.mk fun p q hpq ↦
@@ -112,7 +119,8 @@ private lemma homEquiv_comp {T' T : C} {n : ℤ} (g : T' ⟶ T) (φ : T ⟶ X K 
   ext p q hpq
   simp [homEquiv_v, uncurry_natural_left]
 
-/-- The differential of the internal Hom complex, characterized by `homEquiv_comp_d`. -/
+/-- The differential of the internal Hom complex, characterized by
+{forward}`CochainComplex.InternalHomComplex.homEquiv_comp_d`. -/
 private def d (n m : ℤ) : X K L n ⟶ X K L m :=
   (homEquiv K L _ m).symm (δ n m (homEquiv K L _ n (𝟙 _)))
 
@@ -131,12 +139,13 @@ open InternalHomComplex
 
 variable (K L : CochainComplex C ℤ)
 
-/-- The internal Hom complex `𝓗om^•(K, L)` of two cochain complexes in a closed monoidal
-preadditive category with countable products. Its degree `n` term is
-`∏_{p + n = q} 𝓗om(K^p, L^q)`, and morphisms into it from an object `T` are the degree `n`
-cochains `K ⊗ T ⟶ L` (`CochainComplex.internalHomComplexHomEquiv`), compatibly with the
-differentials (`CochainComplex.internalHomComplexHomEquiv_comp_d`) and naturally in `T`
-(`CochainComplex.internalHomComplexHomEquiv_comp`). -/
+/-- The internal Hom complex $`\mathcal{H}om^{\bullet}(K, L)` of two cochain complexes in a closed
+monoidal preadditive category with countable products. Its degree $`n` term is
+$`\prod_{p + n = q} \mathcal{H}om(K^p, L^q)`, and morphisms into it from an object $`T` are the
+degree $`n` cochains $`K \otimes T \longrightarrow L`
+({forward}`CochainComplex.internalHomComplexHomEquiv`), compatibly with the differentials
+({forward}`CochainComplex.internalHomComplexHomEquiv_comp_d`) and naturally in $`T`
+({forward}`CochainComplex.internalHomComplexHomEquiv_comp`). -/
 def internalHomComplex : CochainComplex C ℤ where
   X := InternalHomComplex.X K L
   d := InternalHomComplex.d
@@ -145,15 +154,15 @@ def internalHomComplex : CochainComplex C ℤ where
   d_comp_d' n m k _ _ := (homEquiv K L _ k).injective (by
     rw [homEquiv_comp_d, homEquiv_d, δ_δ, map_zero])
 
-/-- The projection from the degree `n` term `∏_{p + n = q} 𝓗om(K^p, L^q)` of the internal Hom
-complex to its factor `𝓗om(K^p, L^q)`. -/
+/-- The projection from the degree {lean}`n` term $`\prod_{p + n = q} \mathcal{H}om(K^p, L^q)` of
+the internal Hom complex to its factor $`\mathcal{H}om(K^p, L^q)`. -/
 def internalHomComplexπ (n p q : ℤ) (hpq : p + n = q) :
     (internalHomComplex K L).X n ⟶ (ihom (K.X p)).obj (L.X q) :=
   Pi.π (fun t : Triplet n ↦ (ihom (K.X t.p)).obj (L.X t.q)) ⟨p, q, hpq⟩
 
-/-- Morphisms from `T` into the degree `n` term of the internal Hom complex `𝓗om^•(K, L)` are the
-degree `n` cochains from `K ⊗ T` to `L`: this is the tensor-Hom adjunction in every factor of the
-product. -/
+/-- Morphisms from {lean}`T` into the degree {lean}`n` term of the internal Hom complex
+$`\mathcal{H}om^{\bullet}(K, L)` are the degree {lean}`n` cochains from $`K \otimes T` to {lean}`L`:
+this is the tensor-Hom adjunction in every factor of the product. -/
 def internalHomComplexHomEquiv (T : C) (n : ℤ) :
     (T ⟶ (internalHomComplex K L).X n) ≃+
       Cochain (((tensorRight T).mapHomologicalComplex _).obj K) L n :=
@@ -161,7 +170,7 @@ def internalHomComplexHomEquiv (T : C) (n : ℤ) :
 
 variable {K L}
 
-/-- The component of the cochain attached to `φ` is the uncurried projection of `φ`. -/
+/-- The component of the cochain attached to {lean}`φ` is the uncurried projection of {lean}`φ`. -/
 lemma internalHomComplexHomEquiv_v {T : C} {n : ℤ} (φ : T ⟶ (internalHomComplex K L).X n)
     (p q : ℤ) (hpq : p + n = q) :
     (internalHomComplexHomEquiv K L T n φ).v p q hpq =
@@ -177,7 +186,8 @@ lemma internalHomComplexHomEquiv_symm_comp_π {T : C} {n : ℤ}
       curry (z.v p q hpq) :=
   homEquiv_symm_comp_π z p q hpq
 
-/-- The identification `internalHomComplexHomEquiv` is natural in the test object `T`. -/
+/-- The identification {name}`internalHomComplexHomEquiv` is natural in the test object {lean}`T`.
+-/
 lemma internalHomComplexHomEquiv_comp {T' T : C} {n : ℤ} (g : T' ⟶ T)
     (φ : T ⟶ (internalHomComplex K L).X n) :
     internalHomComplexHomEquiv K L T' n (g ≫ φ) =
@@ -185,8 +195,8 @@ lemma internalHomComplexHomEquiv_comp {T' T : C} {n : ℤ} (g : T' ⟶ T)
         (internalHomComplexHomEquiv K L T n φ) (zero_add n) :=
   homEquiv_comp g φ
 
-/-- Under `internalHomComplexHomEquiv`, the differential of the internal Hom complex is Mathlib's
-differential of cochains. -/
+/-- Under {name}`internalHomComplexHomEquiv`, the differential of the internal Hom complex is
+Mathlib's differential of cochains. -/
 @[simp]
 lemma internalHomComplexHomEquiv_comp_d {T : C} {n : ℤ} (φ : T ⟶ (internalHomComplex K L).X n)
     (m : ℤ) :
@@ -215,8 +225,8 @@ open CochainComplex
 
 variable {K₁ K₂ K₃ L₁ L₂ L₃ : CochainComplex C ℤ}
 
-/-- The cochain `(f ⊗ T) ∘ z` attached to a morphism `f : K₁ ⟶ K₂` and a cochain
-`z : K₂ ⊗ T ⟶ L` of degree `n`. -/
+/-- The cochain $`(f \otimes T) \circ z` attached to a morphism $`f : K_1 \longrightarrow K_2` and a
+cochain $`z : K_2 \otimes T \longrightarrow L` of degree {lean}`n`. -/
 private abbrev precompCochain (f : K₁ ⟶ K₂) {L : CochainComplex C ℤ} {T : C} {n : ℤ}
     (z : Cochain (((tensorRight T).mapHomologicalComplex _).obj K₂) L n) :
     Cochain (((tensorRight T).mapHomologicalComplex _).obj K₁) L n :=
@@ -234,9 +244,10 @@ private lemma ofHom_whiskerLeft_comp_precompCochain (f : K₁ ⟶ K₂) {L : Coc
   ext p q hpq
   simp [whisker_exchange_assoc]
 
-/-- Precomposition with a morphism `f : K₁ ⟶ K₂` of cochain complexes, as a morphism
-`𝓗om^•(K₂, L) ⟶ 𝓗om^•(K₁, L)` of internal Hom complexes. It is characterized by
-`TauCeti.internalHomComplexHomEquiv_comp_precomp_f`. -/
+/-- Precomposition with a morphism $`f : K_1 \longrightarrow K_2` of cochain complexes, as a
+morphism $`\mathcal{H}om^{\bullet}(K_2, L) \longrightarrow \mathcal{H}om^{\bullet}(K_1, L)` of
+internal Hom complexes. It is characterized by
+{forward}`TauCeti.internalHomComplexHomEquiv_comp_precomp_f`. -/
 def internalHomComplexPrecomp (f : K₁ ⟶ K₂) (L : CochainComplex C ℤ) :
     internalHomComplex K₂ L ⟶ internalHomComplex K₁ L where
   f n := (internalHomComplexHomEquiv K₁ L _ n).symm
@@ -247,8 +258,8 @@ def internalHomComplexPrecomp (f : K₁ ⟶ K₂) (L : CochainComplex C ℤ) :
       ofHom_whiskerLeft_comp_precompCochain, ← internalHomComplexHomEquiv_comp,
       Category.comp_id, ← internalHomComplexHomEquiv_comp_d, Category.id_comp])
 
-/-- Under `internalHomComplexHomEquiv`, precomposition with `f` acts on cochains by precomposition
-with `f ⊗ T`. -/
+/-- Under {name}`internalHomComplexHomEquiv`, precomposition with {lean}`f` acts on cochains by
+precomposition with $`f \otimes T`. -/
 @[simp]
 lemma internalHomComplexHomEquiv_comp_precomp_f (f : K₁ ⟶ K₂) {L : CochainComplex C ℤ} {T : C}
     {n : ℤ} (φ : T ⟶ (internalHomComplex K₂ L).X n) :
@@ -259,9 +270,10 @@ lemma internalHomComplexHomEquiv_comp_precomp_f (f : K₁ ⟶ K₂) {L : Cochain
     ofHom_whiskerLeft_comp_precompCochain, ← internalHomComplexHomEquiv_comp,
     Category.comp_id]
 
-/-- Postcomposition with a morphism `g : L₁ ⟶ L₂` of cochain complexes, as a morphism
-`𝓗om^•(K, L₁) ⟶ 𝓗om^•(K, L₂)` of internal Hom complexes. It is characterized by
-`TauCeti.internalHomComplexHomEquiv_comp_postcomp_f`. -/
+/-- Postcomposition with a morphism $`g : L_1 \longrightarrow L_2` of cochain complexes, as a
+morphism $`\mathcal{H}om^{\bullet}(K, L_1) \longrightarrow \mathcal{H}om^{\bullet}(K, L_2)` of
+internal Hom complexes. It is characterized by
+{forward}`TauCeti.internalHomComplexHomEquiv_comp_postcomp_f`. -/
 def internalHomComplexPostcomp (K : CochainComplex C ℤ) (g : L₁ ⟶ L₂) :
     internalHomComplex K L₁ ⟶ internalHomComplex K L₂ where
   f n := (internalHomComplexHomEquiv K L₂ _ n).symm
@@ -272,8 +284,8 @@ def internalHomComplexPostcomp (K : CochainComplex C ℤ) (g : L₁ ⟶ L₂) :
       ← Cochain.comp_assoc_of_first_is_zero_cochain, ← internalHomComplexHomEquiv_comp,
       Category.comp_id, ← internalHomComplexHomEquiv_comp_d, Category.id_comp])
 
-/-- Under `internalHomComplexHomEquiv`, postcomposition with `g` acts on cochains by
-postcomposition with `g`. -/
+/-- Under {name}`internalHomComplexHomEquiv`, postcomposition with {lean}`g` acts on cochains by
+postcomposition with {lean}`g`. -/
 @[simp]
 lemma internalHomComplexHomEquiv_comp_postcomp_f {K : CochainComplex C ℤ} (g : L₁ ⟶ L₂) {T : C}
     {n : ℤ} (φ : T ⟶ (internalHomComplex K L₁).X n) :

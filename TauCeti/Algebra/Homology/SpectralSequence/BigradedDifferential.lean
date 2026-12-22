@@ -6,62 +6,82 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.Quotient.Bilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Cohomology of a differential of bidegree `(r, 1)`, and its products
+# Cohomology of a differential of bidegree $`(r, 1)`, and its products
 
-Let `E^{s,n}`, `s ∈ ℤ`, `n ∈ ℕ`, be modules over a commutative ring `R`, with linear maps
-`d : E^{s,n} → E^{s',n+1}` for `s' = s + r`, as on page `r` of a spectral sequence in filtration
-degree `s` and total degree `n`. This file defines the `d`-cycles
-(`TauCeti.BigradedDifferential.cycles`), the `d`-boundaries
-(`TauCeti.BigradedDifferential.boundaries`) and the cohomology `ker d / im d`
-(`TauCeti.BigradedDifferential.homology`) at each `(s, n)`. This differs from `LinearMap.cohomology`
-of `TauCeti.Algebra.Homology.SquareZero.Graded`, whose pieces are submodules of one module graded
-by a single degree: here each bidegree `(s, n)` carries its own module, such as a page of a
-spectral sequence, which is a quotient of a different module in each bidegree.
+Let $`E^{s,n}`, $`s \in \mathbb{Z}`, $`n \in \mathbb{N}`, be modules over a commutative ring $`R`,
+with linear maps $`d : E^{s,n} \to E^{s',n+1}` for $`s' = s + r`, as on page $`r` of a spectral
+sequence in filtration degree $`s` and total degree $`n`. This file defines the $`d`-cycles
+({forward}`TauCeti.BigradedDifferential.cycles`), the $`d`-boundaries
+({forward}`TauCeti.BigradedDifferential.boundaries`) and the cohomology
+$`\ker d / \operatorname{im} d` ({forward}`TauCeti.BigradedDifferential.homology`) at each
+$`(s, n)`. This differs from
+{name (scope := "TauCeti.Algebra.Homology.SquareZero.Graded")}`LinearMap.cohomology` of
+{module -checked}`TauCeti.Algebra.Homology.SquareZero.Graded`, whose pieces are submodules of one
+module graded by a single degree: here each bidegree $`(s, n)` carries its own module, such as a
+page of a spectral sequence, which is a quotient of a different module in each bidegree.
 
-A family of maps `φ : E^{s,n} → E'^{s,n}` commuting with the differentials sends cycles to cycles
-and boundaries to boundaries, so it induces a map on cohomology
-(`TauCeti.BigradedDifferential.homologyMap`), compatibly with identities and composites. This is
-how a map of filtered complexes acts on the cohomology of each page of their spectral sequences.
+A family of maps $`\varphi : E^{s,n} \to E'^{s,n}` commuting with the differentials sends cycles to
+cycles and boundaries to boundaries, so it induces a map on cohomology
+({forward}`TauCeti.BigradedDifferential.homologyMap`), compatibly with identities and composites.
+This is how a map of filtered complexes acts on the cohomology of each page of their spectral
+sequences.
 
-Now let `E₁`, `E₂`, `E₀` carry such differentials `d₁`, `d₂`, `d₀`, and let
-`m : E₁^{s,p} × E₂^{t,q} → E₀^{s+t,p+q}` be a family of bilinear maps obeying the Leibniz rule
+Now let $`E_1`, $`E_2`, $`E_0` carry such differentials $`d_1`, $`d_2`, $`d_0`, and let
+$`m : E_1^{s,p} \times E_2^{t,q} \to E_0^{s+t,p+q}` be a family of bilinear maps obeying the Leibniz
+rule
 
-`d₀ (m x y) = m (d₁ x) y + (-1)ᵖ m x (d₂ y)`   for `x` of total degree `p`.
+$`d_0 (m x y) = m (d_1 x) y + (-1)^p m x (d_2 y)`   for $`x` of total degree $`p`.
 
 Then the product of two cycles is a cycle, and the product of a boundary with a cycle, in either
-order, is a boundary. So `m` descends to a product on cohomology
-(`TauCeti.BigradedDifferential.homologyProduct`), computed on classes by the product of
-representing cycles (`TauCeti.BigradedDifferential.homologyProduct_mk`). The product is natural:
-maps commuting with the differentials and carrying one product to another carry the induced
-products on cohomology to each other (`TauCeti.BigradedDifferential.homologyMap_homologyProduct`).
-The products on the second
+order, is a boundary. So $`m` descends to a product on cohomology
+({forward}`TauCeti.BigradedDifferential.homologyProduct`), computed on classes by the product of
+representing cycles ({forward}`TauCeti.BigradedDifferential.homologyProduct_mk`). The product is
+natural: maps commuting with the differentials and carrying one product to another carry the induced
+products on cohomology to each other
+({forward}`TauCeti.BigradedDifferential.homologyMap_homologyProduct`). The products on the second
 page and on the cohomology of every page of a multiplicatively filtered complex, in
-`TauCeti.Algebra.Homology.SpectralSequence.Filtered.Multiplicative`, are instances.
+{module -checked}`TauCeti.Algebra.Homology.SpectralSequence.Filtered.Multiplicative`, are instances.
 
 ## Main definitions
 
-In the namespace `TauCeti.BigradedDifferential`:
+In the namespace {forward}`TauCeti.BigradedDifferential`:
 
-* `cycles`, `boundaries`, `homology`: the cohomology `ker d / im d` at `(s, n)`.
-* `cyclesMap`, `homologyMap`: the maps on cycles and on cohomology induced by a family of maps
-  commuting with the differentials.
-* `cyclesProduct`: the product of cycles.
-* `homologyProduct`: the product on cohomology.
+* {forward (full := TauCeti.BigradedDifferential.cycles)}`cycles`,
+  {forward (full := TauCeti.BigradedDifferential.boundaries)}`boundaries`,
+  {forward (full := TauCeti.BigradedDifferential.homology)}`homology`: the cohomology
+  $`\ker d / \operatorname{im} d` at $`(s, n)`.
+* {forward (full := TauCeti.BigradedDifferential.cyclesMap)}`cyclesMap`,
+  {forward (full := TauCeti.BigradedDifferential.homologyMap)}`homologyMap`: the maps on cycles and
+  on cohomology induced by a family of maps commuting with the differentials.
+* {forward (full := TauCeti.BigradedDifferential.cyclesProduct)}`cyclesProduct`: the product of
+  cycles.
+* {forward (full := TauCeti.BigradedDifferential.homologyProduct)}`homologyProduct`: the product on
+  cohomology.
 
 ## Main results
 
-* `boundaries_le_cycles`: boundaries are cycles when `d ∘ d = 0`.
-* `product_mem_cycles`, `product_mem_boundaries_left`, `product_mem_boundaries_right`: the
-  Leibniz rule makes products of cycles cycles, and products of boundaries with cycles boundaries.
-* `homologyProduct_mk`: the product on cohomology on classes of cycles.
-* `homologyMap_comp`: the map on cohomology of a composite is the composite of the maps.
-* `homologyMap_homologyProduct`: the product on cohomology is natural.
+* {forward (full := TauCeti.BigradedDifferential.boundaries_le_cycles)}`boundaries_le_cycles`:
+  boundaries are cycles when $`d \circ d = 0`.
+* {forward (full := TauCeti.BigradedDifferential.product_mem_cycles)}`product_mem_cycles`,
+  {forward (full := TauCeti.BigradedDifferential.product_mem_boundaries_left)}`product_mem_boundaries_left`,
+  {forward (full := TauCeti.BigradedDifferential.product_mem_boundaries_right)}`product_mem_boundaries_right`:
+  the Leibniz rule makes products of cycles cycles, and products of boundaries with cycles
+  boundaries.
+* {forward (full := TauCeti.BigradedDifferential.homologyProduct_mk)}`homologyProduct_mk`: the
+  product on cohomology on classes of cycles.
+* {forward (full := TauCeti.BigradedDifferential.homologyMap_comp)}`homologyMap_comp`: the map on
+  cohomology of a composite is the composite of the maps.
+* {forward (full := TauCeti.BigradedDifferential.homologyMap_homologyProduct)}`homologyMap_homologyProduct`:
+  the product on cohomology is natural.
 
 ## References
 
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Chapter 2: the spectral sequence
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Chapter 2: the spectral sequence
   of a filtered differential graded module, and its products for a filtered differential graded
   algebra.
 -/
@@ -81,12 +101,12 @@ section Homology
 variable {E : ℤ → ℕ → Type*} [∀ s n, AddCommGroup (E s n)] [∀ s n, Module R (E s n)] {r : ℤ}
   (d : ∀ s s' : ℤ, s + r = s' → ∀ n : ℕ, E s n →ₗ[R] E s' (n + 1))
 
-/-- The `d`-cycles of `E^{s,n}`: the kernel of `d : E^{s,n} → E^{s+r,n+1}`. -/
+/-- The {lean}`d`-cycles of $`E^{s,n}`: the kernel of $`d : E^{s,n} \to E^{s+r,n+1}`. -/
 def cycles (s : ℤ) (n : ℕ) : Submodule R (E s n) :=
   LinearMap.ker (d s (s + r) rfl n)
 
-/-- The `d`-boundaries of `E^{s,n}`: the image of `d : E^{s-r,n-1} → E^{s,n}`, and `0` in total
-degree `0`. -/
+/-- The {lean}`d`-boundaries of $`E^{s,n}`: the image of $`d : E^{s-r,n-1} \to E^{s,n}`, and $`0` in
+total degree $`0`. -/
 def boundaries (s : ℤ) : ∀ n : ℕ, Submodule R (E s n)
   | 0 => ⊥
   | n + 1 => LinearMap.range (d (s - r) s (by omega) n)
@@ -114,7 +134,7 @@ theorem boundaries_le_cycles
     rintro _ ⟨w, rfl⟩
     exact hd (s - r) s (s + r) (by omega) rfl n w
 
-/-- The cohomology `ker d / im d` at `(s, n)`. -/
+/-- The cohomology $`\ker d / \operatorname{im} d` at $`(s, n)`. -/
 abbrev homology (s : ℤ) (n : ℕ) : Type _ :=
   cycles d s n ⧸ (boundaries d s n).comap (cycles d s n).subtype
 
@@ -152,7 +172,7 @@ theorem map_mem_boundaries {s : ℤ} {n : ℕ} {x : E s n} (hx : x ∈ boundarie
     obtain ⟨w, rfl⟩ := (mem_boundaries_succ_iff d x).1 hx
     exact (mem_boundaries_succ_iff d' _).2 ⟨φ (s - r) n w, hφ _ _ _ _ w⟩
 
-/-- The map of cycles `ker d → ker d'` induced by a family of maps commuting with the
+/-- The map of cycles $`\ker d \to \ker d'` induced by a family of maps commuting with the
 differentials. -/
 def cyclesMap (s : ℤ) (n : ℕ) : cycles d s n →ₗ[R] cycles d' s n :=
   (φ s n).restrict fun _ hx ↦ map_mem_cycles φ hφ hx
@@ -162,7 +182,7 @@ theorem coe_cyclesMap_apply (s : ℤ) (n : ℕ) (x : cycles d s n) :
     (cyclesMap φ hφ s n x : E' s n) = φ s n x :=
   (rfl)
 
-/-- **The map on cohomology** `ker d / im d → ker d' / im d'` induced by a family of maps
+/-- *The map on cohomology* $`\ker d / im d \to \ker d' / im d'` induced by a family of maps
 commuting with the differentials. -/
 def homologyMap (s : ℤ) (n : ℕ) : homology d s n →ₗ[R] homology d' s n :=
   Submodule.mapQ _ _ (cyclesMap φ hφ s n) fun _ hx ↦ map_mem_boundaries φ hφ hx
@@ -259,7 +279,7 @@ theorem product_mem_boundaries_right {s t u : ℤ} (hu : s + t = u) {p q n : ℕ
       (by omega) (by omega) rfl (by omega) (by omega), (mem_cycles_iff d₁ x).1 hx]
     simp [smul_smul, ← mul_pow]
 
-/-- The product of cycles `ker d₁ × ker d₂ → ker d₀`. -/
+/-- The product of cycles $`\ker d_1 \times \ker d_2 \to \ker d_0`. -/
 def cyclesProduct (s t u : ℤ) (hu : s + t = u) (p q n : ℕ) (h : p + q = n) :
     cycles d₁ s p →ₗ[R] cycles d₂ t q →ₗ[R] cycles d₀ u n :=
   LinearMap.mk₂ R
@@ -273,8 +293,8 @@ theorem coe_cyclesProduct_apply (s t u : ℤ) (hu : s + t = u) (p q n : ℕ) (h 
     (cyclesProduct m hm s t u hu p q n h x y : E₀ u n) = m s t u hu p q n h x y :=
   (rfl)
 
-/-- **The product on cohomology** `H^{s,p}(E₁) × H^{t,q}(E₂) → H^{u,n}(E₀)`, for `u = s + t` and
-`n = p + q`, induced by a family of bilinear maps obeying the Leibniz rule. -/
+/-- *The product on cohomology* $`H^{s,p}(E_1) \times H^{t,q}(E_2) \to H^{u,n}(E_0)`, for
+$`u = s + t` and $`n = p + q`, induced by a family of bilinear maps obeying the Leibniz rule. -/
 def homologyProduct (s t u : ℤ) (hu : s + t = u) (p q n : ℕ) (h : p + q = n) :
     homology d₁ s p →ₗ[R] homology d₂ t q →ₗ[R] homology d₀ u n :=
   LinearMap.liftQ₂ _ _ ((cyclesProduct m hm s t u hu p q n h).compr₂ (Submodule.mkQ _))
@@ -291,9 +311,10 @@ theorem homologyProduct_mk (s t u : ℤ) (hu : s + t = u) (p q n : ℕ) (h : p +
       Submodule.Quotient.mk (cyclesProduct m hm s t u hu p q n h x y) :=
   (rfl)
 
-/-- **The product on cohomology is natural**: if families of maps `φ₁`, `φ₂`, `φ₀` commuting with
-the differentials carry the product `m` to the product `m'`, `φ₀ (m x y) = m' (φ₁ x) (φ₂ y)`, then
-the induced maps on cohomology carry the induced products to each other. -/
+/-- *The product on cohomology is natural*: if families of maps {lean}`φ₁`, {lean}`φ₂`, {lean}`φ₀`
+commuting with the differentials carry the product {lean}`m` to the product {lean}`m'`,
+$`\varphi_0(m(x, y)) = m'(\varphi_1(x), \varphi_2(y))`, then the induced maps on cohomology carry
+the induced products to each other. -/
 theorem homologyMap_homologyProduct {F₁ F₂ F₀ : ℤ → ℕ → Type*} [∀ s n, AddCommGroup (F₁ s n)]
     [∀ s n, Module R (F₁ s n)] [∀ s n, AddCommGroup (F₂ s n)] [∀ s n, Module R (F₂ s n)]
     [∀ s n, AddCommGroup (F₀ s n)] [∀ s n, Module R (F₀ s n)]

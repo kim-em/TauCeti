@@ -7,55 +7,64 @@ module
 
 public import TauCeti.Algebra.Homology.LinearHomComplex.Sewing
 public import TauCeti.CategoryTheory.Monoidal.Braided.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluating the dual of a tensor product
 
-Let `A`, `B`, `U` and `L` be cochain complexes of modules over a commutative ring `R`, with dual
-complexes `A∨ = Hom(A, R[0])`. This file reads the comparison `B∨ ⊗ A∨ ⟶ (A ⊗ B)∨`
-(`TauCeti.linearHomComplexDualDistrib`) through the evaluations of tensor product pairings.
+Let $`A`, $`B`, $`U` and $`L` be cochain complexes of modules over a commutative ring $`R`, with
+dual complexes $`A\lor = \operatorname{Hom}(A, R[0])`. This file reads the comparison
+$`B\lor \otimes A\lor \longrightarrow (A \otimes B)\lor`
+({name}`TauCeti.linearHomComplexDualDistrib`) through the evaluations of tensor product pairings.
 
-* **Functionals on tensor products.** Two maps `(X ⊗ Y) ⊗ (Z ⊗ W) ⟶ R[0]` agree once they agree on
-  the pure tensors `(x ⊗ y) ⊗ (z ⊗ w)` of total degree zero
-  (`TauCeti.tensorObj_tensorObj_hom_ext`).
-* **The dual of a tensor product.** The comparison, `(g ⊗ f)(a ⊗ b) = f(a) g(b)`
-  (`TauCeti.linearDualXEquiv_dualDistrib_ιTensorObj_tmul`), followed by the evaluation of
-  `A ⊗ B`, is the evaluation of the tensor product pairing: contract `A∨ ⊗ A`, then `B∨ ⊗ B`, with
-  no sign (`TauCeti.linearHomComplexDualDistrib_whiskerRight_comp_linearHomComplexEvaluation`).
-  This is the evaluation of Mathlib's `CategoryTheory.ExactPairing.tensor` of the pairings
-  `(A, A∨)` and `(B, B∨)`, written out as a composite
-  (`CategoryTheory.ExactPairing.tensor_evaluation_eq_comp`), but it holds for all complexes.
-* **With the bidual map and right evaluations.** For `m = U ⊗ L∨`, the right evaluation of `m`
-  against the image of `L ⊗ U∨` under `j ⊗ U∨`, for the bidual map `j : L ⟶ L∨∨`, followed by the
-  comparison `L∨∨ ⊗ U∨ ⟶ m∨`, is the nested contraction of `L∨ ⊗ L` by the evaluation and of
-  `U ⊗ U∨` by the right evaluation, as stated in
-  `TauCeti.whiskerLeft_bidualHom_linearHomComplexDualDistrib_comp_linearHomComplexRightEvaluation`.
-  It is the braided form of the previous identity, once `j` followed by the evaluation of `L∨` is
-  read as the right evaluation of `L`
-  (`TauCeti.bidualHom_whiskerRight_comp_linearHomComplexEvaluation`), through the braiding of a
-  nested contraction (`TauCeti.braiding_comp_whiskerLeft_whiskerRight_comp`) in the symmetric
-  category of complexes.
+* *Functionals on tensor products.* Two maps
+  $`(X \otimes Y) \otimes (Z \otimes W) \longrightarrow R[0]` agree once they agree on the pure
+  tensors $`(x \otimes y) \otimes (z \otimes w)` of total degree zero
+  ({forward}`TauCeti.tensorObj_tensorObj_hom_ext`).
+* *The dual of a tensor product.* The comparison, $`(g \otimes f)(a \otimes b) = f(a) g(b)`
+  ({forward}`TauCeti.linearDualXEquiv_dualDistrib_ιTensorObj_tmul`), followed by the evaluation of
+  $`A \otimes B`, is the evaluation of the tensor product pairing: contract $`A\lor \otimes A`, then
+  $`B\lor \otimes B`, with no sign
+  ({forward}`TauCeti.linearHomComplexDualDistrib_whiskerRight_comp_linearHomComplexEvaluation`).
+  This is the evaluation of Mathlib's {name}`CategoryTheory.ExactPairing.tensor` of the pairings
+  $`(A, A\lor)` and $`(B, B\lor)`, written out as a composite
+  ({name (scope := "TauCeti.CategoryTheory.Monoidal.Rigid.Mate")}`CategoryTheory.ExactPairing.tensor_evaluation_eq_comp`),
+  but it holds for all complexes.
+* *With the bidual map and right evaluations.* For $`m = U \otimes L\lor`, the right evaluation of
+  $`m` against the image of $`L \otimes U\lor` under $`j \otimes U\lor`, for the bidual map
+  $`j : L \longrightarrow L\lor\lor`, followed by the comparison
+  $`L\lor\lor \otimes U\lor \longrightarrow m\lor`, is the nested contraction of $`L\lor \otimes L`
+  by the evaluation and of $`U \otimes U\lor` by the right evaluation, as stated in
+  {forward}`TauCeti.whiskerLeft_bidualHom_linearHomComplexDualDistrib_comp_linearHomComplexRightEvaluation`.
+  It is the braided form of the previous identity, once $`j` followed by the evaluation of $`L\lor`
+  is read as the right evaluation of $`L`
+  ({name}`TauCeti.bidualHom_whiskerRight_comp_linearHomComplexEvaluation`), through the braiding of
+  a nested contraction ({name}`TauCeti.braiding_comp_whiskerLeft_whiskerRight_comp`) in the
+  symmetric category of complexes.
 
-The last identity is the one used to read the positive-plane operator `o ⟶ U ⊗ λ∨` of Floer
-theory, into the shifted Morse complex, through the positive bidual map of `λ`
-(`TauCeti.Floer.positivePlaneOperator_whiskerRight_comp`).
+The last identity is the one used to read the positive-plane operator
+$`o \longrightarrow U \otimes \lambda\lor` of Floer theory, into the shifted Morse complex, through
+the positive bidual map of $`\lambda`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Cap.OrientationLine.PlaneReadout")}`TauCeti.Floer.positivePlaneOperator_whiskerRight_comp`).
 
 ## Main results
 
-* `TauCeti.tensorObj_tensorObj_hom_ext`: functionals on `(X ⊗ Y) ⊗ (Z ⊗ W)` are determined by
-  their values on pure tensors.
-* `TauCeti.linearDualXEquiv_dualDistrib_ιTensorObj_tmul`: the form `(g ⊗ f)(x ⊗ y) = f(x) g(y)` on a
-  pure tensor of matching degrees.
-* `TauCeti.linearHomComplexDualDistrib_whiskerRight_comp_linearHomComplexEvaluation`: the dual of a
-  tensor product evaluates as the tensor product pairing.
-* `TauCeti.whiskerLeft_bidualHom_linearHomComplexDualDistrib_comp_linearHomComplexRightEvaluation`:
-  the right evaluation of `U ⊗ L∨` against `L ⊗ U∨` is the nested contraction.
+* {forward}`TauCeti.tensorObj_tensorObj_hom_ext`: functionals on
+  $`(X \otimes Y) \otimes (Z \otimes W)` are determined by their values on pure tensors.
+* {forward}`TauCeti.linearDualXEquiv_dualDistrib_ιTensorObj_tmul`: the form
+  $`(g \otimes f)(x \otimes y) = f(x) g(y)` on a pure tensor of matching degrees.
+* {forward}`TauCeti.linearHomComplexDualDistrib_whiskerRight_comp_linearHomComplexEvaluation`: the
+  dual of a tensor product evaluates as the tensor product pairing.
+* {forward}`TauCeti.whiskerLeft_bidualHom_linearHomComplexDualDistrib_comp_linearHomComplexRightEvaluation`:
+  the right evaluation of $`U \otimes L\lor` against $`L \otimes U\lor` is the nested contraction.
 
 ## References
 
-* C. A. Weibel, *An introduction to homological algebra*, Section 2.7, on the Hom and tensor
+* C. A. Weibel, _An introduction to homological algebra_, Section 2.7, on the Hom and tensor
   complexes and their sign conventions.
-* P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor categories*, Mathematical Surveys and
+* P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, _Tensor categories_, Mathematical Surveys and
   Monographs 205, AMS, 2015, Sections 2.10 and 8.9, on exact pairings of tensor products and the
   braiding.
 -/
@@ -79,9 +88,9 @@ private lemma eq_of_singleObjXSelf_hom_eq {u w : (𝟙_ (CochainComplex (ModuleC
   simpa using
     congrArg (HomologicalComplex.singleObjXSelf (.up ℤ) 0 (𝟙_ (ModuleCat.{v} R))).inv.hom h
 
-/-- **The pairing of two forms with a tensor product.** For forms `f` on `Aᵃ` and `g` on `Bᵇ`, the
-form `(g ⊗ f)(x ⊗ y) = f(x) g(y)` of `Cochain.dualDistrib` takes the value `f(x) g(y)` on `x ⊗ y`,
-with no sign. -/
+/-- *The pairing of two forms with a tensor product.* For forms {lean}`f` on $`A^a` and {lean}`g` on
+$`B^b`, the form $`(g \otimes f)(x \otimes y) = f(x) g(y)` of {name}`Cochain.dualDistrib` takes the
+value $`f(x) g(y)` on $`x \otimes y`, with no sign. -/
 theorem linearDualXEquiv_dualDistrib_ιTensorObj_tmul {A B : CochainComplex (ModuleCat.{v} R) ℤ}
     {a b n : ℤ} (g : Cochain B (𝟙_ _) (-b)) (f : Cochain A (𝟙_ _) (-a)) (hn : -b + -a = n)
     (h : a + b + n = 0) (x : A.X a) (y : B.X b) :
@@ -100,8 +109,8 @@ theorem linearDualXEquiv_dualDistrib_ιTensorObj_tmul {A B : CochainComplex (Mod
   -- tensor unit of modules.
   rfl
 
-/-- The pairing of a form `f` of degree `s` with an element `x` of degree `a`, for `a + s ≠ 0`,
-vanishes, and so does the form `(g ⊗ f)(x ⊗ y)`. -/
+/-- The pairing of a form {lean}`f` of degree {lean}`s` with an element {lean}`x` of degree
+{lean}`a`, for $`a + s \ne 0`, vanishes, and so does the form $`(g \otimes f)(x \otimes y)`. -/
 private lemma linearDualXEquiv_dualDistrib_ιTensorObj_tmul_eq_zero
     {A B : CochainComplex (ModuleCat.{v} R) ℤ} {r s a b i n : ℤ} (g : Cochain B (𝟙_ _) r)
     (f : Cochain A (𝟙_ _) s) (hn : r + s = n) (hab : a + b = i) (h : i + n = 0)
@@ -119,8 +128,8 @@ private lemma linearDualXEquiv_dualDistrib_ιTensorObj_tmul_eq_zero
     LinearMap.comp_apply, hv]
   simp
 
-/-- Two maps `(X ⊗ Y) ⊗ (Z ⊗ W) ⟶ R[0]` agree as soon as they agree on the pure tensors
-`(x ⊗ y) ⊗ (z ⊗ w)` of total degree zero. -/
+/-- Two maps $`(X \otimes Y) \otimes (Z \otimes W) \longrightarrow R[0]` agree as soon as they agree
+on the pure tensors $`(x \otimes y) \otimes (z \otimes w)` of total degree zero. -/
 theorem tensorObj_tensorObj_hom_ext {X Y Z W : CochainComplex (ModuleCat.{v} R) ℤ}
     {φ ψ : (X ⊗ Y) ⊗ (Z ⊗ W) ⟶ 𝟙_ _}
     (h : ∀ (r s a b : ℤ) (h : r + s + (a + b) = 0) (x : X.X r) (y : Y.X s) (z : Z.X a)
@@ -152,9 +161,10 @@ theorem tensorObj_tensorObj_hom_ext {X Y Z W : CochainComplex (ModuleCat.{v} R) 
   subst hj hrs hab
   exact h r s a b (by omega) x y z w
 
-/-- **The dual of a tensor product evaluates as the tensor product pairing.** The comparison
-`B∨ ⊗ A∨ ⟶ (A ⊗ B)∨`, `(g ⊗ f)(a ⊗ b) = f(a) g(b)`, followed by the evaluation of `A ⊗ B`, first
-contracts `A∨ ⊗ A` and then `B∨ ⊗ B` by the evaluations of `A` and `B`, with no sign. -/
+/-- *The dual of a tensor product evaluates as the tensor product pairing.* The comparison
+$`B\lor \otimes A\lor \longrightarrow (A \otimes B)\lor`, $`(g \otimes f)(a \otimes b) = f(a) g(b)`,
+followed by the evaluation of $`A \otimes B`, first contracts $`A\lor \otimes A` and then
+$`B\lor \otimes B` by the evaluations of {lean}`A` and {lean}`B`, with no sign. -/
 @[reassoc]
 theorem linearHomComplexDualDistrib_whiskerRight_comp_linearHomComplexEvaluation
     (A B : CochainComplex (ModuleCat.{v} R) ℤ) :
@@ -200,9 +210,10 @@ theorem linearHomComplexDualDistrib_whiskerRight_comp_linearHomComplexEvaluation
     simp
 
 /-- The unbraided form of
-`TauCeti.whiskerLeft_bidualHom_linearHomComplexDualDistrib_comp_linearHomComplexRightEvaluation`:
-the image of `L ⊗ U∨` in the dual of `U ⊗ L∨`, evaluated, is the nested contraction of `U∨ ⊗ U` by
-the evaluation and of `L ⊗ L∨` by the right evaluation. -/
+{forward}`TauCeti.whiskerLeft_bidualHom_linearHomComplexDualDistrib_comp_linearHomComplexRightEvaluation`:
+the image of $`L \otimes U\lor` in the dual of $`U \otimes L\lor`, evaluated, is the nested
+contraction of $`U\lor \otimes U` by the evaluation and of $`L \otimes L\lor` by the right
+evaluation. -/
 private lemma bidualHom_linearHomComplexDualDistrib_whiskerRight_comp_linearHomComplexEvaluation
     (U L : CochainComplex (ModuleCat.{v} R) ℤ) :
     (bidualHom L ▷ linearDual R U ≫ linearHomComplexDualDistrib R U (linearDual R L)) ▷
@@ -218,10 +229,11 @@ private lemma bidualHom_linearHomComplexDualDistrib_whiskerRight_comp_linearHomC
   simp only [whisker_exchange_assoc]
   rfl
 
-/-- **The right evaluation of `U ⊗ L∨` against `L ⊗ U∨`.** Map `L ⊗ U∨` to the dual of
-`m = U ⊗ L∨` by the bidual map of `L` and the comparison `L∨∨ ⊗ U∨ ⟶ (U ⊗ L∨)∨`. Then the right
-evaluation of `m` against it is the nested contraction: `L∨ ⊗ L` by the evaluation of `L`, then
-`U ⊗ U∨` by the right evaluation of `U`. -/
+/-- *The right evaluation of $`U \otimes L\lor` against $`L \otimes U\lor`.* Map $`L \otimes U\lor`
+to the dual of $`m = U \otimes L\lor` by the bidual map of {lean}`L` and the comparison
+$`L\lor\lor \otimes U\lor \longrightarrow (U \otimes L\lor)\lor`. Then the right evaluation of $`m`
+against it is the nested contraction: $`L\lor \otimes L` by the evaluation of {lean}`L`, then
+$`U \otimes U\lor` by the right evaluation of {lean}`U`. -/
 @[reassoc]
 theorem whiskerLeft_bidualHom_linearHomComplexDualDistrib_comp_linearHomComplexRightEvaluation
     (U L : CochainComplex (ModuleCat.{v} R) ℤ) :

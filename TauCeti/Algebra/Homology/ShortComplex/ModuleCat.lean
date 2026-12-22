@@ -11,21 +11,25 @@ public import Mathlib.LinearAlgebra.Dual.Defs
 public import TauCeti.LinearAlgebra.Exact
 public import TauCeti.LinearAlgebra.Dual.FiniteProjective
 public import Mathlib.Algebra.Category.ModuleCat.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homology of short complexes of modules
 
-For a short complex `X₁ ⟶ X₂ ⟶ X₃` of modules, its homology is the kernel of the second map
-modulo the range of the first.  The projection of Mathlib's explicit left homology data
-`S.moduleCatLeftHomologyData` from the kernel onto the homology is surjective, and identifies two
-elements exactly when their difference is in the range of the first map
-(`CategoryTheory.ShortComplex.moduleCatLeftHomologyData_π_hom_eq_iff`).  A cycle `c` gives the
-linear map `r ↦ [r • c]` into the homology (`CategoryTheory.ShortComplex.moduleCatCycleMap`), whose
-kernel consists of the `r` with `r • c` a boundary, and which is onto when every cycle differs
-from a multiple of `c` by a boundary.  When the third term is
-torsion-free, a vector with a regular multiple in that range is a cycle
-(`CategoryTheory.ShortComplex.mem_ker_g_of_smul_mem_range_f`).  This file also records two
-finiteness consequences of that description:
+For a short complex $`X_1 \longrightarrow X_2 \longrightarrow X_3` of modules, its homology is the
+kernel of the second map modulo the range of the first. The projection of Mathlib's explicit left
+homology data {name}`CategoryTheory.ShortComplex.moduleCatLeftHomologyData` of $`S` from the kernel
+onto the homology is surjective, and identifies two elements exactly when their difference is in the
+range of the first map
+({forward}`CategoryTheory.ShortComplex.moduleCatLeftHomologyData_π_hom_eq_iff`). A cycle $`c` gives
+the linear map $`r \mapsto [r \cdot c]` into the homology
+({forward}`CategoryTheory.ShortComplex.moduleCatCycleMap`), whose kernel consists of the $`r` with
+$`r \cdot c` a boundary, and which is onto when every cycle differs from a multiple of $`c` by a
+boundary. When the third term is torsion-free, a vector with a regular multiple in that range is a
+cycle ({forward}`CategoryTheory.ShortComplex.mem_ker_g_of_smul_mem_range_f`). This file also records
+two finiteness consequences of that description:
 
 * over a ring for which the middle module is noetherian, the homology is finitely generated;
 * over a ring satisfying the strong rank condition, when the middle term is finite, the
@@ -33,24 +37,26 @@ finiteness consequences of that description:
   (for instance a division ring or a commutative domain), the rank of the homology plus the rank
   of the range of the first map is the rank of the kernel of the second.
 
-It also defines the `A`-dual `X₃* ⟶ X₂* ⟶ X₁*` of a short complex of left `A`-modules, a short
-complex of right `A`-modules (`CategoryTheory.ShortComplex.moduleCatOpDual`), and shows that the
-dual of a short exact sequence is short exact when every functional on `X₁` extends to `X₂`
-(`CategoryTheory.ShortComplex.ShortExact.moduleCatOpDual`). Finally, it identifies the two maps of
-Mathlib's conjugated short complex `ModuleCat.shortComplexOfConj`
-(`ModuleCat.shortComplexOfConj_f`, `ModuleCat.shortComplexOfConj_g`); the first is a monomorphism
-when the original map is injective (`ModuleCat.mono_shortComplexOfConj_f`).
+It also defines the $`A`-dual $`X_3^* \longrightarrow X_2^* \longrightarrow X_1^*` of a short
+complex of left $`A`-modules, a short complex of right $`A`-modules
+({forward}`CategoryTheory.ShortComplex.moduleCatOpDual`), and shows that the dual of a short exact
+sequence is short exact when every functional on $`X_1` extends to $`X_2`
+({forward}`CategoryTheory.ShortComplex.ShortExact.moduleCatOpDual`). Finally, it identifies the two
+maps of Mathlib's conjugated short complex {name}`ModuleCat.shortComplexOfConj`
+({forward}`ModuleCat.shortComplexOfConj_f`, {forward}`ModuleCat.shortComplexOfConj_g`); the first is
+a monomorphism when the original map is injective ({forward}`ModuleCat.mono_shortComplexOfConj_f`).
 
-Lastly, for an element `a` of the ring, the property of fixing no nonzero vector passes back along
-an injective linear map (`LinearMap.eq_zero_of_smul_eq_self_of_injective`) and forward along a
-surjective one with finite source (`LinearMap.eq_zero_of_smul_eq_self_of_surjective`). So both
-ends of a short exact sequence whose middle term is finite, killed by `n` and fixes no nonzero
-vector under `a` have these properties too
-(`ShortExact.moduleCat_finite_and_nsmul_eq_zero_and_eq_zero_of_smul_eq_self`).
+Lastly, for an element $`a` of the ring, the property of fixing no nonzero vector passes back along
+an injective linear map ({forward}`LinearMap.eq_zero_of_smul_eq_self_of_injective`) and forward
+along a surjective one with finite source
+({forward}`LinearMap.eq_zero_of_smul_eq_self_of_surjective`). So both ends of a short exact sequence
+whose middle term is finite, killed by $`n` and fixes no nonzero vector under $`a` have these
+properties too
+({forward (full := CategoryTheory.ShortComplex.ShortExact.moduleCat_finite_and_nsmul_eq_zero_and_eq_zero_of_smul_eq_self)}`ShortExact.moduleCat_finite_and_nsmul_eq_zero_and_eq_zero_of_smul_eq_self`).
 
 ## References
 
-* Charles A. Weibel, *An Introduction to Homological Algebra*, Sections 1.1 and 1.3.
+* Charles A. Weibel, _An Introduction to Homological Algebra_, Sections 1.1 and 1.3.
 -/
 
 public section
@@ -63,15 +69,15 @@ namespace LinearMap
 
 variable {A M N : Type*} [Semiring A] [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N]
 
-/-- If `a` fixes no nonzero vector of `N`, it fixes no nonzero vector of a module mapped
-injectively into `N`. -/
+/-- If {lean}`a` fixes no nonzero vector of {lean}`N`, it fixes no nonzero vector of a module mapped
+injectively into {lean}`N`. -/
 theorem eq_zero_of_smul_eq_self_of_injective (f : M →ₗ[A] N) (hf : Function.Injective f) {a : A}
     (ha : ∀ n : N, a • n = n → n = 0) (m : M) (hm : a • m = m) : m = 0 :=
   hf (by rw [map_zero]; exact ha _ (by rw [← map_smul, hm]))
 
-/-- If `a` fixes no nonzero vector of a finite module `M`, it fixes no nonzero vector of a quotient
-of `M`. The map `x ↦ a • x - x` is injective on the finite module `M`, hence surjective, so it is
-surjective, hence injective, on the finite quotient. -/
+/-- If {lean}`a` fixes no nonzero vector of a finite module {lean}`M`, it fixes no nonzero vector of
+a quotient of {lean}`M`. The map $`x \mapsto a \cdot x - x` is injective on the finite module
+{lean}`M`, hence surjective, so it is surjective, hence injective, on the finite quotient. -/
 theorem eq_zero_of_smul_eq_self_of_surjective [Finite M] (f : M →ₗ[A] N)
     (hf : Function.Surjective f) {a : A} (ha : ∀ m : M, a • m = m → m = 0) (n : N)
     (hn : a • n = n) : n = 0 := by
@@ -114,9 +120,10 @@ theorem mem_ker_g_of_smul_mem_range_f {R : Type u} [Ring R] {S : ShortComplex (M
 
 variable {k : Type u} [Ring k] [StrongRankCondition k]
 
-/-- For a short complex `X₁ ⟶ X₂ ⟶ X₃` of modules with `X₂` finite, over a ring satisfying
-rank-nullity and the strong rank condition (for instance a division ring or a commutative domain),
-the rank of the homology plus the rank of `im f` is the rank of `ker g`. -/
+/-- For a short complex $`X_1 \longrightarrow X_2 \longrightarrow X_3` of modules with {name}`X₂`
+finite, over a ring satisfying rank-nullity and the strong rank condition (for instance a division
+ring or a commutative domain), the rank of the homology plus the rank of $`\operatorname{im} f` is
+the rank of $`\ker g`. -/
 theorem finrank_homology_add_finrank_range_f [HasRankNullity.{v} k]
     (S : ShortComplex (ModuleCat.{v} k)) [Module.Finite k S.X₂] :
     finrank k S.homology + finrank k (LinearMap.range S.f.hom) =
@@ -161,21 +168,21 @@ lemma moduleCatLeftHomologyData_π_hom_surjective :
     Function.Surjective S.moduleCatLeftHomologyData.π.hom :=
   (ModuleCat.epi_iff_surjective _).1 inferInstance
 
-/-- The linear map sending `r : R` to the homology class of `r • c`, for a cycle `c` of a short
-complex of modules. -/
+/-- The linear map sending $`r : R` to the homology class of $`r \cdot c`, for a cycle {lean}`c` of
+a short complex of modules. -/
 noncomputable def moduleCatCycleMap (c : LinearMap.ker S.g.hom) : R →ₗ[R] S.homology :=
   S.moduleCatHomologyIso.inv.hom ∘ₗ
     LinearMap.toSpanSingleton R _ (S.moduleCatLeftHomologyData.π.hom c)
 
-/-- The cycle map sends `r` to the image of the class of `r • c` in the explicit
+/-- The cycle map sends {lean}`r` to the image of the class of $`r \cdot c` in the explicit
 cycles-modulo-boundaries model of the homology. -/
 lemma moduleCatCycleMap_apply (c : LinearMap.ker S.g.hom) (r : R) :
     S.moduleCatCycleMap c r =
       S.moduleCatHomologyIso.inv.hom (S.moduleCatLeftHomologyData.π.hom (r • c)) := by
   simp [moduleCatCycleMap]
 
-/-- An element maps to zero under the cycle map of `c` exactly when its multiple of `c` is a
-boundary. -/
+/-- An element maps to zero under the cycle map of {lean}`c` exactly when its multiple of {lean}`c`
+is a boundary. -/
 @[simp]
 lemma moduleCatCycleMap_apply_eq_zero_iff (c : LinearMap.ker S.g.hom) (r : R) :
     S.moduleCatCycleMap c r = 0 ↔ r • (c : S.X₂) ∈ LinearMap.range S.f.hom := by
@@ -184,8 +191,9 @@ lemma moduleCatCycleMap_apply_eq_zero_iff (c : LinearMap.ker S.g.hom) (r : R) :
   rw [← map_zero S.moduleCatLeftHomologyData.π.hom, moduleCatLeftHomologyData_π_hom_eq_iff]
   simp
 
-/-- The class of a cycle `c` generates the homology, in the sense that the cycle map of `c` is
-surjective, as soon as every cycle differs from a multiple of `c` by a boundary. -/
+/-- The class of a cycle {lean}`c` generates the homology, in the sense that the cycle map of
+{lean}`c` is surjective, as soon as every cycle differs from a multiple of {lean}`c` by a boundary.
+-/
 theorem moduleCatCycleMap_surjective (c : LinearMap.ker S.g.hom)
     (hgen : ∀ z : LinearMap.ker S.g.hom,
       ∃ r : R, (z : S.X₂) - r • (c : S.X₂) ∈ LinearMap.range S.f.hom) :
@@ -203,9 +211,10 @@ section OpDual
 
 variable {A : Type u} [Ring A] (S : ShortComplex (ModuleCat.{v} A))
 
-/-- The `A`-dual `X₃* ⟶ X₂* ⟶ X₁*` of a short complex of left `A`-modules, a short complex of
-right `A`-modules, that is, of `Aᵐᵒᵖ`-modules. Both maps are precomposition. The body is exposed so
-that the `simps` lemmas for the two maps can be stated between the dual modules. -/
+/-- The {lean}`A`-dual $`X_3^* \longrightarrow X_2^* \longrightarrow X_1^*` of a short complex of
+left {lean}`A`-modules, a short complex of right {lean}`A`-modules, that is, of $`A^{mop}`-modules.
+Both maps are precomposition. The body is exposed so that the {attr}`simps` lemmas for the two maps
+can be stated between the dual modules. -/
 @[expose, simps X₁ X₂ X₃ f g]
 noncomputable def moduleCatOpDual : ShortComplex (ModuleCat.{max u v} Aᵐᵒᵖ) where
   X₁ := ModuleCat.of Aᵐᵒᵖ (Module.Dual A S.X₃)
@@ -224,8 +233,9 @@ instance [Module.Finite A S.X₂] [Module.Projective A S.X₂] : Projective S.mo
 
 variable {S}
 
-/-- **Dualizing a short exact sequence**: if every functional on `X₁` extends to `X₂`, the dual
-`0 ⟶ X₃* ⟶ X₂* ⟶ X₁* ⟶ 0` of a short exact sequence is short exact. -/
+/-- *Dualizing a short exact sequence*: if every functional on {name}`X₁` extends to {name}`X₂`, the
+dual $`0 \longrightarrow X_3^* \longrightarrow X_2^* \longrightarrow X_1^* \longrightarrow 0` of a
+short exact sequence is short exact. -/
 theorem ShortExact.moduleCatOpDual (hS : S.ShortExact)
     (hext : Function.Surjective (S.f.hom.lcomp Aᵐᵒᵖ A)) : S.moduleCatOpDual.ShortExact :=
   ModuleCat.shortComplex_shortExact _
@@ -235,9 +245,9 @@ theorem ShortExact.moduleCatOpDual (hS : S.ShortExact)
 
 end OpDual
 
-/-- **The ends of a short exact sequence stay in the class.** If the middle term of a short exact
-sequence of `A`-modules is finite, killed by `n` and fixes no nonzero vector under `a`, then so
-are both ends. -/
+/-- *The ends of a short exact sequence stay in the class.* If the middle term of a short exact
+sequence of {lean}`A`-modules is finite, killed by {lean}`n` and fixes no nonzero vector under
+{lean}`a`, then so are both ends. -/
 theorem ShortExact.moduleCat_finite_and_nsmul_eq_zero_and_eq_zero_of_smul_eq_self {A : Type*}
     [Ring A] {S : ShortComplex (ModuleCat A)} (hS : S.ShortExact) [_root_.Finite S.X₂] {n : ℕ}
     (hn : ∀ m : S.X₂, n • m = 0) {a : A} (ha : ∀ m : S.X₂, a • m = m → m = 0) :
@@ -262,21 +272,24 @@ variable {R : Type u} [Ring R] {M N L : Type v} [AddCommGroup M] [AddCommGroup N
   [AddCommGroup L'] [Module R M'] [Module R N'] [Module R L'] (eM : M ≃ₗ[R] M') (eN : N ≃ₗ[R] N')
   (eL : L ≃ₗ[R] L') {f : M' →ₗ[R] N'} {g : N' →ₗ[R] L'}
 
-/-- The first map of `ModuleCat.shortComplexOfConj` is `f` conjugated by the equivalences. -/
+/-- The first map of {name}`ModuleCat.shortComplexOfConj` is {lean}`f` conjugated by the
+equivalences. -/
 @[simp]
 theorem shortComplexOfConj_f (eq0 : g ∘ₗ f = 0) :
     (shortComplexOfConj eM eN eL f g eq0).f =
       ofHom (eN.symm.toLinearMap ∘ₗ f ∘ₗ eM.toLinearMap) :=
   (rfl)
 
-/-- The second map of `ModuleCat.shortComplexOfConj` is `g` conjugated by the equivalences. -/
+/-- The second map of {name}`ModuleCat.shortComplexOfConj` is {lean}`g` conjugated by the
+equivalences. -/
 @[simp]
 theorem shortComplexOfConj_g (eq0 : g ∘ₗ f = 0) :
     (shortComplexOfConj eM eN eL f g eq0).g =
       ofHom (eL.symm.toLinearMap ∘ₗ g ∘ₗ eN.toLinearMap) :=
   (rfl)
 
-/-- The first map of `ModuleCat.shortComplexOfConj` is a monomorphism when `f` is injective. -/
+/-- The first map of {name}`ModuleCat.shortComplexOfConj` is a monomorphism when {lean}`f` is
+injective. -/
 theorem mono_shortComplexOfConj_f (eq0 : g ∘ₗ f = 0) (hf : Function.Injective f) :
     Mono (shortComplexOfConj eM eN eL f g eq0).f := by
   rw [shortComplexOfConj_f, ModuleCat.mono_iff_injective]

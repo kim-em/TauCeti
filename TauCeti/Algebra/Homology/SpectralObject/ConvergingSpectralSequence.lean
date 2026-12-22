@@ -7,29 +7,35 @@ module
 
 public import TauCeti.Algebra.Homology.SpectralObject.StrongConvergence
 public import TauCeti.Algebra.Homology.SpectralSequence.Convergence.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of spectral objects as morphisms of converging spectral sequences
 
-A spectral object `X` indexed by `EInt` with convergence bounds in every degree of a set `I`
-gives a spectral sequence weakly converging in degrees `I` to its filtered abutment
-(`CategoryTheory.Abelian.SpectralObject.strongConvergenceOfHasConvergenceBounds`). A morphism
-`φ : X ⟶ Y` of such spectral objects induces a morphism of weakly converging spectral sequences
-`(spectralSequenceMap φ, filteredAbutmentFunctor.map φ)`: the comparison isomorphisms
-`E_∞ ≅ gr` are composites of maps from a late page onto `E∞`, an `eqToIso` and `EInftyIsoGr`,
-each natural in `φ`. The construction is functorial.
+A spectral object $`X` indexed by {name}`EInt` with convergence bounds in every degree of a set $`I`
+gives a spectral sequence weakly converging in degrees $`I` to its filtered abutment
+({name}`CategoryTheory.Abelian.SpectralObject.strongConvergenceOfHasConvergenceBounds`). A morphism
+$`\varphi : X \longrightarrow Y` of such spectral objects induces a morphism of weakly converging
+spectral sequences
+$`(\operatorname{spectralSequenceMap}(\varphi), \operatorname{filteredAbutmentFunctor}(\varphi))`:
+the comparison isomorphisms $`E_{\infty} \cong gr` are composites of maps from a late page onto
+$`E_{\infty}`, an {name}`CategoryTheory.eqToIso` and
+{name}`CategoryTheory.Abelian.SpectralObject.EInftyIsoGr`, each natural in $`\varphi`. The
+construction is functorial.
 
 ## Main definitions
 
-* `CategoryTheory.Abelian.SpectralObject.weaklyConvergingSpectralSequence`: the weakly
-  converging spectral sequence of a spectral object with convergence bounds in degrees `I`.
-* `CategoryTheory.Abelian.SpectralObject.weaklyConvergingSpectralSequenceMap`: the morphism of
-  weakly converging spectral sequences induced by a morphism of spectral objects.
+* {forward}`CategoryTheory.Abelian.SpectralObject.weaklyConvergingSpectralSequence`: the weakly
+  converging spectral sequence of a spectral object with convergence bounds in degrees $`I`.
+* {forward}`CategoryTheory.Abelian.SpectralObject.weaklyConvergingSpectralSequenceMap`: the morphism
+  of weakly converging spectral sequences induced by a morphism of spectral objects.
 
 ## Main results
 
-* `CategoryTheory.Abelian.SpectralObject.weaklyConvergingSpectralSequenceMap_id`,
-  `CategoryTheory.Abelian.SpectralObject.weaklyConvergingSpectralSequenceMap_comp`:
+* {forward}`CategoryTheory.Abelian.SpectralObject.weaklyConvergingSpectralSequenceMap_id`,
+  {forward}`CategoryTheory.Abelian.SpectralObject.weaklyConvergingSpectralSequenceMap_comp`:
   functoriality.
 -/
 
@@ -41,8 +47,9 @@ namespace CategoryTheory.Abelian.SpectralObject
 
 variable {C : Type*} [Category* C] [Abelian C] {I : Set ℤ}
 
-/-- The spectral sequence of a spectral object `X` indexed by `EInt` with convergence bounds in
-every degree of `I`, weakly converging in degrees `I` to its filtered abutment. -/
+/-- The spectral sequence of a spectral object {lean}`X` indexed by {name}`EInt` with convergence
+bounds in every degree of {lean}`I`, weakly converging in degrees {lean}`I` to its filtered
+abutment. -/
 noncomputable def weaklyConvergingSpectralSequence (X : SpectralObject C EInt) (I : Set ℤ)
     (h : ∀ n ∈ I, ∃ a b, X.HasConvergenceBounds n a b) :
     TauCeti.WeaklyConvergingSpectralSequence C (TauCeti.BidegreeAssignment.cohomological 2) I where
@@ -62,8 +69,8 @@ lemma weaklyConvergingSpectralSequence_H (X : SpectralObject C EInt)
     (X.weaklyConvergingSpectralSequence I h).H = X.filteredAbutment :=
   rfl
 
-/-- The comparison isomorphisms of `X.weaklyConvergingSpectralSequence I h` can be computed from
-any convergence bounds in the given degree. -/
+/-- The comparison isomorphisms of {lean}`X.weaklyConvergingSpectralSequence I h` can be computed
+from any convergence bounds in the given degree. -/
 lemma weaklyConvergingSpectralSequence_V_comparison (X : SpectralObject C EInt)
     (h : ∀ n ∈ I, ∃ a b, X.HasConvergenceBounds n a b) (pq : ℤ × ℤ) (hpq : pq.1 + pq.2 ∈ I)
     {a b : ℤ} (hab : X.HasConvergenceBounds (pq.1 + pq.2) a b) :
@@ -72,9 +79,10 @@ lemma weaklyConvergingSpectralSequence_V_comparison (X : SpectralObject C EInt)
 
 variable {X Y Z : SpectralObject C EInt}
 
-/-- The morphism of weakly converging spectral sequences induced by a morphism `φ : X ⟶ Y` of
-spectral objects with convergence bounds in degrees `I`: the morphism of spectral sequences
-`spectralSequenceMap φ` together with the filtered morphisms of the abutments. -/
+/-- The morphism of weakly converging spectral sequences induced by a morphism
+$`\varphi : X \longrightarrow Y` of spectral objects with convergence bounds in degrees {lean}`I`:
+the morphism of spectral sequences $`\operatorname{spectralSequenceMap}(\varphi)` together with the
+filtered morphisms of the abutments. -/
 noncomputable def weaklyConvergingSpectralSequenceMap (φ : X ⟶ Y)
     (hX : ∀ n ∈ I, ∃ a b, X.HasConvergenceBounds n a b)
     (hY : ∀ n ∈ I, ∃ a b, Y.HasConvergenceBounds n a b) :

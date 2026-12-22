@@ -8,13 +8,16 @@ module
 public import Mathlib.RingTheory.HopfAlgebra.Convolution
 public import TauCeti.Algebra.Coalgebra.Convolution
 import Mathlib.Algebra.Group.Units.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Antipode identities for Hopf algebras
 
 The antipode of a Hopf algebra is an antihomomorphism for both its algebra and coalgebra
 structures. Mathlib already proves the multiplicative statement directly, as
-`HopfAlgebra.antipode_mul_antidistrib`. This file records the coalgebraic statement: applying
+{name}`HopfAlgebra.antipode_mul_antidistrib`. This file records the coalgebraic statement: applying
 the antipode before comultiplication is the same as comultiplying, swapping the two tensor
 factors, and applying the antipode to each factor.
 
@@ -25,52 +28,59 @@ commutative affine group.
 
 ## Main declarations
 
-* `TauCeti.HopfAlgebra.antipode_algebraMap`: the antipode fixes scalars.
-* `TauCeti.HopfAlgebra.antipode_comul_antidistrib`: the identity as an equality of linear maps.
-* `TauCeti.HopfAlgebra.antipode_comul_antidistrib_apply`: the pointwise form.
-* `TauCeti.HopfAlgebra.antipode_antipode`: the antipode of a commutative Hopf algebra is
+* {forward}`TauCeti.HopfAlgebra.antipode_algebraMap`: the antipode fixes scalars.
+* {forward}`TauCeti.HopfAlgebra.antipode_comul_antidistrib`: the identity as an equality of linear
+  maps.
+* {forward}`TauCeti.HopfAlgebra.antipode_comul_antidistrib_apply`: the pointwise form.
+* {forward}`TauCeti.HopfAlgebra.antipode_antipode`: the antipode of a commutative Hopf algebra is
   involutive.
-* `TauCeti.HopfAlgebra.antipode_antipode_of_isCocomm`,
-  `TauCeti.HopfAlgebra.antipode_involutive_of_isCocomm`,
-  `TauCeti.HopfAlgebra.antipode_bijective_of_isCocomm`: the antipode of a cocommutative Hopf
-  algebra is involutive, hence bijective.
-* `TauCeti.HopfAlgebra.isUnit_antipode_iff_of_isCocomm`: the antipode of a cocommutative Hopf
-  algebra preserves and reflects units.
-* `TauCeti.HopfAlgebra.antipodeAlgEquiv`: the antipode as an algebra equivalence in the
+* {forward}`TauCeti.HopfAlgebra.antipode_antipode_of_isCocomm`,
+  {forward}`TauCeti.HopfAlgebra.antipode_involutive_of_isCocomm`,
+  {forward}`TauCeti.HopfAlgebra.antipode_bijective_of_isCocomm`: the antipode of a cocommutative
+  Hopf algebra is involutive, hence bijective.
+* {forward}`TauCeti.HopfAlgebra.isUnit_antipode_iff_of_isCocomm`: the antipode of a cocommutative
+  Hopf algebra preserves and reflects units.
+* {forward}`TauCeti.HopfAlgebra.antipodeAlgEquiv`: the antipode as an algebra equivalence in the
   commutative case.
-* `TauCeti.HopfAlgebra.antipodeAlgEquiv_toAlgHom`: the underlying algebra homomorphism is
+* {forward}`TauCeti.HopfAlgebra.antipodeAlgEquiv_toAlgHom`: the underlying algebra homomorphism is
   Mathlib's antipode algebra homomorphism.
-* `TauCeti.HopfAlgebra.antipodeAlgEquiv_symm`: the antipode equivalence is its own inverse.
-* `TauCeti.HopfAlgebra.antipodeBialgHom`: inversion as a bialgebra endomorphism in the
+* {forward}`TauCeti.HopfAlgebra.antipodeAlgEquiv_symm`: the antipode equivalence is its own inverse.
+* {forward}`TauCeti.HopfAlgebra.antipodeBialgHom`: inversion as a bialgebra endomorphism in the
   commutative and cocommutative case.
-* `Coalgebra.Repr.antipode`: swapping legs and applying the antipode represents `Δ (S c)`.
+* {forward}`Coalgebra.Repr.antipode`: swapping legs and applying the antipode represents
+  $`\Delta(S(c))`.
 
 ## Implementation notes
 
-The proof of `antipode_comul_antidistrib` takes place in the convolution monoid of linear maps
-from the Hopf algebra to its tensor square. Comultiplication factors as the convolution product
-of the two canonical tensor inclusions, and postcomposing Mathlib's antipode convolution
-identity `LinearMap.antipode_mul_id` with those inclusions exhibits the proposed opposite
-comultiplication as a left inverse of comultiplication. Mathlib's
-`LinearMap.comul_right_inv` supplies the matching right inverse, so uniqueness of inverses
-finishes the proof.
+The proof of
+{forward (full := TauCeti.HopfAlgebra.antipode_comul_antidistrib)}`antipode_comul_antidistrib` takes
+place in the convolution monoid of linear maps from the Hopf algebra to its tensor square.
+Comultiplication factors as the convolution product of the two canonical tensor inclusions, and
+postcomposing Mathlib's antipode convolution identity {name}`LinearMap.antipode_mul_id` with those
+inclusions exhibits the proposed opposite comultiplication as a left inverse of comultiplication.
+Mathlib's {name}`LinearMap.comul_right_inv` supplies the matching right inverse, so uniqueness of
+inverses finishes the proof.
 
-In the commutative case, the involutivity proof uses `inv_inv` in Mathlib's convolution group on
-algebra maps; the private lemma `ofConv_inv` isolates the single definitional unfolding of
-`AlgHom.convInv` needed to read that group identity as the pointwise equation `S (S x) = x`. In the
-cocommutative case (`antipode_antipode_of_isCocomm`), `S ∘ₗ S` is shown to be a right convolution
-inverse of `S` in `WithConv (C →ₗ[R] C)` and compared with the left convolution inverse `id` via
-`left_inv_eq_right_inv`.
+In the commutative case, the involutivity proof uses {name}`inv_inv` in Mathlib's convolution group
+on algebra maps; the private lemma {forward}`TauCeti.HopfAlgebra.ofConv_inv` isolates the single
+definitional unfolding of {name}`AlgHom.convInv` needed to read that group identity as the pointwise
+equation $`S(S(x)) = x`. In the cocommutative case
+({forward (full := TauCeti.HopfAlgebra.antipode_antipode_of_isCocomm)}`antipode_antipode_of_isCocomm`),
+$`S \circ S` is shown to be a right convolution inverse of $`S` in the convolution monoid of
+$`R`-linear endomorphisms of $`C` and compared with the left convolution inverse {name}`id` via
+{name}`left_inv_eq_right_inv`.
 
 ## References
 
 The anti-coalgebra identity and involutivity in the commutative or cocommutative case are standard;
-see Sweedler, *Hopf Algebras*, Chapter 4, Proposition 4.0.1 for the anti-(co)algebra identity and
+see Sweedler, _Hopf Algebras_, Chapter 4, Proposition 4.0.1 for the anti-(co)algebra identity and
 Proposition 4.0.6 for involutivity. Mathlib formalizes these results for Hopf objects in a braided
-monoidal category as `CategoryTheory.HopfObj.antipode_comul` and
-`CategoryTheory.HopfObj.antipode_antipode`. The proofs below are ring-level analogues, stated for
-`HopfAlgebra R C` and `HopfAlgebra R A` so they apply directly to the bundled ring-theoretic
-antipode APIs.
+monoidal category as
+{name (scope := "Mathlib.CategoryTheory.Monoidal.Hopf_")}`CategoryTheory.HopfObj.antipode_comul` and
+{name (scope := "Mathlib.CategoryTheory.Monoidal.Hopf_")}`CategoryTheory.HopfObj.antipode_antipode`.
+The proofs below are ring-level analogues, stated for a {name}`HopfAlgebra` structure on $`C` over
+$`R` and a {name}`HopfAlgebra` structure on $`A` over $`R` so they apply directly to the bundled
+ring-theoretic antipode APIs.
 -/
 
 public section
@@ -111,8 +121,8 @@ section Commutative
 
 variable {A : Type v} [CommSemiring A] [_root_.HopfAlgebra R A]
 
-/-- By the definition of `AlgHom.convInv`, convolution inversion composes an algebra map with
-the antipode. This isolates the definitional unfolding used in `antipode_antipode`. -/
+/-- By the definition of {name}`AlgHom.convInv`, convolution inversion composes an algebra map with
+the antipode. This isolates the definitional unfolding used in {forward}`antipode_antipode`. -/
 private lemma ofConv_inv (f : WithConv (A →ₐ[R] A)) :
     (f⁻¹).ofConv = f.ofConv.comp (_root_.HopfAlgebra.antipodeAlgHom R A) :=
   rfl
@@ -168,8 +178,8 @@ end Commutative
 
 section Cocommutative
 
-/-- Antimultiplicativity of the antipode rewrites `S(y) * S(S(x))` as `S(S(x) * y)` on any tensor
-in `C ⊗[R] C`. -/
+/-- Antimultiplicativity of the antipode rewrites $`S(y) \cdot S(S(x))` as $`S(S(x) \cdot y)` on any
+tensor in $`C \otimes_{R} C`. -/
 private lemma mul_map_antipode_comp_antipode_comm (t : C ⊗[R] C) :
     LinearMap.mul' R C (TensorProduct.map (antipode R) (antipode R ∘ₗ antipode R)
       (TensorProduct.comm R C C t)) =
@@ -180,7 +190,7 @@ private lemma mul_map_antipode_comp_antipode_comm (t : C ⊗[R] C) :
 
 variable [Coalgebra.IsCocomm R C]
 
-/-- In a cocommutative Hopf algebra, `S ∘ S` is a right convolution inverse of `S`. -/
+/-- In a cocommutative Hopf algebra, $`S \circ S` is a right convolution inverse of $`S`. -/
 private lemma antipode_convMul_antipode_comp_antipode :
     (toConv (antipode R) : WithConv (C →ₗ[R] C)) * toConv (antipode R ∘ₗ antipode R) = 1 := by
   apply WithConv.ofConv_injective
@@ -190,7 +200,7 @@ private lemma antipode_convMul_antipode_comp_antipode :
   simpa [LinearMap.convMul_apply, LinearMap.convOne_apply, Algebra.algebraMap_eq_smul_one] using h
 
 /-- In a cocommutative Hopf algebra, applying the antipode twice is the identity
-(Sweedler, *Hopf Algebras*, Proposition 4.0.6). -/
+(Sweedler, _Hopf Algebras_, Proposition 4.0.6). -/
 @[simp]
 theorem antipode_antipode_of_isCocomm (c : C) :
     HopfAlgebraStruct.antipode R (HopfAlgebraStruct.antipode R c) = c := by
@@ -209,7 +219,7 @@ theorem antipode_bijective_of_isCocomm :
     Function.Bijective (HopfAlgebra.antipode R : C →ₗ[R] C) :=
   antipode_involutive_of_isCocomm.bijective
 
-/-- **The antipode of a cocommutative Hopf algebra preserves units, and reflects them**: it
+/-- *The antipode of a cocommutative Hopf algebra preserves units, and reflects them*: it
 reverses products, and it is involutive. -/
 @[simp]
 theorem isUnit_antipode_iff_of_isCocomm {c : C} :
@@ -219,8 +229,10 @@ theorem isUnit_antipode_iff_of_isCocomm {c : C} :
 
 end Cocommutative
 
-/-- Postcomposing the antipode convolution identity `LinearMap.antipode_mul_id` with an algebra
-homomorphism `f`: the map `f ∘ₗ antipode` is a left convolution inverse of `f`. -/
+/-- Postcomposing the antipode convolution identity {name}`LinearMap.antipode_mul_id` with an
+algebra homomorphism {lean}`f`: the map {lean}`f.toLinearMap ∘ₗ antipode R` is a left convolution
+inverse of {lean}`f`.
+-/
 private lemma algHom_comp_antipode_mul_self {D : Type w} [Semiring D] [Algebra R D]
     (f : C →ₐ[R] D) :
     (toConv (f.toLinearMap ∘ₗ antipode R) : WithConv (C →ₗ[R] D)) *
@@ -244,12 +256,13 @@ section AlgebraCoalgebra
 variable {R : Type u} {C : Type v} [CommSemiring R] [Semiring C] [Algebra R C]
   [_root_.CoalgebraStruct R C]
 
-/-- **Swapping the legs of `Δ` and applying `S` to each is the reversed convolution product.**
-For any linear endomorphism `S`, precomposing the two inclusions with `S` and multiplying them in
-the opposite order gives `(S ⊗ S) ∘ swap ∘ Δ`.
+/-- *Swapping the legs of $`\Delta` and applying {lean}`S` to each is the reversed convolution
+product.* For any linear endomorphism {lean}`S`, precomposing the two inclusions with {lean}`S` and
+multiplying them in the opposite order gives
+$`(S \otimes S) \circ \operatorname{swap} \circ \Delta`.
 
-Nothing about `S` is assumed — the identity is natural in it — so it is stated for an arbitrary
-`S : C →ₗ[R] C` and specialized to the antipode at the call site. -/
+Nothing about {lean}`S` is assumed — the identity is natural in it — so it is stated for an
+arbitrary {lean}`S : C →ₗ[R] C` and specialized to the antipode at the call site. -/
 private lemma map_comp_comm_comp_comul_eq_convMul (S : C →ₗ[R] C) :
     (toConv (TensorProduct.map S S ∘ₗ
         (TensorProduct.comm R C C).toLinearMap ∘ₗ Coalgebra.comul) :
@@ -272,8 +285,8 @@ private lemma map_comp_comm_comp_comul_eq_convMul (S : C →ₗ[R] C) :
 
 end AlgebraCoalgebra
 
-/-- **The right-hand side of `antipode_comul_antidistrib` is a left convolution inverse of
-comultiplication.** -/
+/-- *The right-hand side of {forward}`antipode_comul_antidistrib` is a left convolution inverse of
+comultiplication.* -/
 private lemma antipode_comul_antidistrib_rhs_mul_comul :
     (toConv (TensorProduct.map (antipode R) (antipode R) ∘ₗ
         (TensorProduct.comm R C C).toLinearMap ∘ₗ Coalgebra.comul) :
@@ -301,7 +314,7 @@ private lemma antipode_comul_antidistrib_rhs_mul_comul :
 
 /-- The antipode reverses comultiplication: after comultiplication, swap the tensor factors
 and apply the antipode to each of them. This is the coalgebraic counterpart of
-`HopfAlgebra.antipode_mul_antidistrib`. -/
+{name}`HopfAlgebra.antipode_mul_antidistrib`. -/
 theorem antipode_comul_antidistrib :
     Coalgebra.comul ∘ₗ antipode R =
       TensorProduct.map (antipode R) (antipode R) ∘ₗ
@@ -310,7 +323,7 @@ theorem antipode_comul_antidistrib :
     (left_inv_eq_right_inv antipode_comul_antidistrib_rhs_mul_comul
       LinearMap.comul_right_inv)).symm
 
-/-- Pointwise form of `antipode_comul_antidistrib`. -/
+/-- Pointwise form of {name}`antipode_comul_antidistrib`. -/
 @[simp]
 theorem antipode_comul_antidistrib_apply (c : C) :
     Coalgebra.comul (antipode R c) =
@@ -363,8 +376,8 @@ section Repr
 variable {R C ι : Type*} [CommSemiring R] [Semiring C] [HopfAlgebra R C] {c : C}
   (𝓡 : Coalgebra.Repr R c ι)
 
-/-- Swapping the legs of a representation `Δ c = ∑ xᵢ ⊗ yᵢ` and applying the antipode to each leg
-gives the representation `Δ (S c) = ∑ S yᵢ ⊗ S xᵢ`. -/
+/-- Swapping the legs of a representation $`\Delta(c) = \sum_i x_i \otimes y_i` and applying the
+antipode to each leg gives the representation $`\Delta(S(c)) = \sum_i S(y_i) \otimes S(x_i)`. -/
 def Coalgebra.Repr.antipode : Coalgebra.Repr R (HopfAlgebra.antipode R c) ι where
   index := 𝓡.index
   left i := HopfAlgebra.antipode R (𝓡.right i)
@@ -373,16 +386,16 @@ def Coalgebra.Repr.antipode : Coalgebra.Repr R (HopfAlgebra.antipode R c) ι whe
     rw [TauCeti.HopfAlgebra.antipode_comul_antidistrib_apply, ← 𝓡.eq, map_sum, map_sum]
     simp
 
-/-- The index finset of `𝓡.antipode` is `𝓡.index`. -/
+/-- The index finset of {lean}`𝓡.antipode` is {lean}`𝓡.index`. -/
 @[simp]
 theorem Coalgebra.Repr.antipode_index : 𝓡.antipode.index = 𝓡.index := (rfl)
 
-/-- The `i`-th left leg of `𝓡.antipode` is the antipode of `𝓡.right i`. -/
+/-- The {lean}`i`-th left leg of {lean}`𝓡.antipode` is the antipode of {lean}`𝓡.right i`. -/
 @[simp]
 theorem Coalgebra.Repr.antipode_left (i : ι) :
     𝓡.antipode.left i = HopfAlgebra.antipode R (𝓡.right i) := (rfl)
 
-/-- The `i`-th right leg of `𝓡.antipode` is the antipode of `𝓡.left i`. -/
+/-- The {lean}`i`-th right leg of {lean}`𝓡.antipode` is the antipode of {lean}`𝓡.left i`. -/
 @[simp]
 theorem Coalgebra.Repr.antipode_right (i : ι) :
     𝓡.antipode.right i = HopfAlgebra.antipode R (𝓡.left i) := (rfl)

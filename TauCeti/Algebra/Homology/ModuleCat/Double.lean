@@ -7,17 +7,20 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Abelian
 public import Mathlib.Algebra.Homology.Double
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two-term complexes of modules and scalars
 
-This file collects facts about Mathlib's two-term complexes `HomologicalComplex.double φ h` of
-modules that involve scalar multiplication.
+This file collects facts about Mathlib's two-term complexes {name}`HomologicalComplex.double` φ h
+(built from a map φ and a relation h) of modules that involve scalar multiplication.
 
 ## Main results
 
-* `HomologicalComplex.isSMulRegular_double_X`: multiplication by `f` is injective on the terms of
-  a two-term complex if it is on its two nonzero terms.
+* {forward}`HomologicalComplex.isSMulRegular_double_X`: multiplication by $`f` is injective on the
+  terms of a two-term complex if it is on its two nonzero terms.
 -/
 
 public section
@@ -33,8 +36,8 @@ section Ring
 variable {R : Type u} [Ring R] {X₀ X₁ : ModuleCat.{v} R} (φ : X₀ ⟶ X₁) {ι : Type*}
   {c : ComplexShape ι} {i₀ i₁ : ι} (h : c.Rel i₀ i₁) {f : R}
 
-/-- Multiplication by `f` is injective on every term of the two-term complex `[X₀ --φ--> X₁]` when
-it is injective on `X₀` and on `X₁`. -/
+/-- Multiplication by {lean}`f` is injective on every term of the two-term complex
+$`[X_0 --\varphi-\to X_1]` when it is injective on {lean}`X₀` and on {lean}`X₁`. -/
 lemma isSMulRegular_double_X (h₀ : IsSMulRegular X₀ f) (h₁ : IsSMulRegular X₁ f) (k : ι) :
     IsSMulRegular ((double φ h).X k) f := by
   by_cases hk₀ : k = i₀

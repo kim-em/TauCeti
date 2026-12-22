@@ -9,50 +9,53 @@ public import Mathlib.LinearAlgebra.Finsupp.SumProd
 public import TauCeti.Algebra.Homology.SquareZero
 public import TauCeti.Data.Finsupp.Weight
 public import TauCeti.RingTheory.MvPolynomial.ConstantCoeffReduction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded complexes of free modules over a polynomial ring modulo the variables
 
-Let `S = R[V_v : v ∈ σ]` be a polynomial ring and let `d` be a square-zero `S`-linear
-endomorphism of the free module `ι →₀ S`. Setting every variable to zero, that is, applying
-`MvPolynomial.constantCoeff` to every coordinate, turns `d` into an `R`-linear endomorphism `d₀`
-of `ι →₀ R`, determined by `d₀ ∘ ρ = ρ ∘ d` for the reduction `ρ`. This file proves a graded
-Nakayama lemma for such complexes: if each generator `i` carries an integer degree `g i`, the
-degrees `g i` are bounded above, every variable `V_v` has negative degree `w v`, and `d` is
-homogeneous of some degree `r`, then `d` is exact as soon as `d₀` is
-(`LinearMap.ker_le_range_of_mapRange_constantCoeff`). Applied to mapping cones, a homogeneous
-chain map `f` between two such complexes induces a bijection on homology as soon as its reduction
-`f₀` does (`LinearMap.homologyMap_bijective_of_mapRange_constantCoeff`).
+Let $`S = R[V_v : v \in \sigma]` be a polynomial ring and let $`d` be a square-zero $`S`-linear
+endomorphism of the free module $`\iota \to_0 S`. Setting every variable to zero, that is, applying
+{name}`MvPolynomial.constantCoeff` to every coordinate, turns $`d` into an $`R`-linear endomorphism
+$`d_0` of $`\iota \to_0 R`, determined by $`d_0 \circ \rho = \rho \circ d` for the reduction
+$`\rho`. This file proves a graded Nakayama lemma for such complexes: if each generator $`i` carries
+an integer degree $`g(i)`, the degrees $`g(i)` are bounded above, every variable $`V_v` has negative
+degree $`w(v)`, and $`d` is homogeneous of some degree $`r`, then $`d` is exact as soon as $`d_0` is
+({forward}`LinearMap.ker_le_range_of_mapRange_constantCoeff`). Applied to mapping cones, a
+homogeneous chain map $`f` between two such complexes induces a bijection on homology as soon as its
+reduction $`f_0` does ({forward}`LinearMap.homologyMap_bijective_of_mapRange_constantCoeff`).
 
-This is the algebraic input for deducing statements about the unblocked grid complexes `GC⁻`
-over `𝔽₂[V₀, …, V_{n-1}]` from the fully blocked complexes, in which every variable is set to
-zero: there the generators are the finitely many grid states, the variables lower the Maslov
-grading by two, and the differentials lower it by one.
+This is the algebraic input for deducing statements about the unblocked grid complexes
+$`\mathit{GC}^-` over $`\mathbb{F}_2[V_0, \ldots, V_{n-1}]` from the fully blocked complexes, in
+which every variable is set to zero: there the generators are the finitely many grid states, the
+variables lower the Maslov grading by two, and the differentials lower it by one.
 
-The proof filters a cycle `z` by the powers of the ideal `J = (V_v : v ∈ σ)`. If `z` lies in
-`J ^ k • (ι →₀ S)`, its coefficients at the monomials `V ^ e` of total degree `k` form cycles of
-`d₀`, since the higher terms of the matrix coefficients of `d` only contribute to monomials of
-larger degree. Choosing primitives of these cycles under `d₀` corrects `z` by a boundary into
-`J ^ (k + 1) • (ι →₀ S)`. The grading makes this process stop: the primitives can be chosen of
-degree at least a fixed bound, while an element of `J ^ k • (ι →₀ S)` has degree at most
-`max g - k`.
+The proof filters a cycle $`z` by the powers of the ideal $`J = (V_v : v \in \sigma)`. If $`z` lies
+in $`J^k \cdot (\iota \to_0 S)`, its coefficients at the monomials $`V^e` of total degree $`k` form
+cycles of $`d_0`, since the higher terms of the matrix coefficients of $`d` only contribute to
+monomials of larger degree. Choosing primitives of these cycles under $`d_0` corrects $`z` by a
+boundary into $`J^{k+1} \cdot (\iota \to_0 S)`. The grading makes this process stop: the primitives
+can be chosen of degree at least a fixed bound, while an element of $`J^k \cdot (\iota \to_0 S)` has
+degree at most $`\max g - k`.
 
-Without the grading the statement fails: on `S = R[V]`, multiplication by `1 + V` is a chain map
-from `S` to itself, both with zero differential, which becomes the identity after setting `V = 0`
+Without the grading the statement fails: on $`S = R[V]`, multiplication by $`1 + V` is a chain map
+from $`S` to itself, both with zero differential, which becomes the identity after setting $`V = 0`
 but is not surjective.
 
 ## Main results
 
-* `LinearMap.ker_le_range_of_mapRange_constantCoeff`: a graded square-zero endomorphism of a free
-  module over a polynomial ring is exact if its reduction modulo the variables is.
-* `LinearMap.homologyMap_bijective_of_mapRange_constantCoeff`: a graded chain map between such
-  complexes induces a bijection on homology if its reduction modulo the variables does.
+* {forward}`LinearMap.ker_le_range_of_mapRange_constantCoeff`: a graded square-zero endomorphism of
+  a free module over a polynomial ring is exact if its reduction modulo the variables is.
+* {forward}`LinearMap.homologyMap_bijective_of_mapRange_constantCoeff`: a graded chain map between
+  such complexes induces a bijection on homology if its reduction modulo the variables does.
 
 ## References
 
-The graded homological algebra over `𝔽[V₁, …, Vₙ]` in which this reduction is used is that of
-P. Ozsváth, A. Stipsicz, Z. Szabó, *Grid Homology for Knots and Links*, AMS Mathematical Surveys
-and Monographs 208, 2015, Appendix A.
+The graded homological algebra over $`\mathbb{F}[V_1, \ldots, V_n]` in which this reduction is used
+is that of P. Ozsváth, A. Stipsicz, Z. Szabó, _Grid Homology for Knots and Links_, AMS Mathematical
+Surveys and Monographs 208, 2015, Appendix A.
 -/
 
 public section
@@ -71,7 +74,8 @@ variable [CommRing R]
   {d : (ι →₀ MvPolynomial σ R) →ₗ[MvPolynomial σ R] (ι →₀ MvPolynomial σ R)}
   {d₀ : (ι →₀ R) →ₗ[R] (ι →₀ R)} {w : σ → ℤ} {g : ι → ℤ} {r : ℤ}
 
-/-- A chain all of whose terms `V ^ e • single i a` have degree `g i + weight w e` at least `a`. -/
+/-- A chain all of whose terms $`V^e \cdot \operatorname{single}(i, a)` have degree
+$`g(i) + \operatorname{weight}(w, e)` at least {lean}`a`. -/
 private def DegreeGE (w : σ → ℤ) (g : ι → ℤ) (a : ℤ) (z : ι →₀ MvPolynomial σ R) : Prop :=
   ∀ i e, (z i).coeff e ≠ 0 → a ≤ g i + weight w e
 
@@ -83,7 +87,7 @@ private theorem DegreeGE.sub {a : ℤ} {z z' : ι →₀ MvPolynomial σ R} (hz 
   · exact hz' i e fun h' ↦ he (by rw [h, h', sub_zero])
   · exact hz i e h
 
-/-- A homogeneous map of degree `r` raises lower bounds on degrees by `r`. -/
+/-- A homogeneous map of degree {lean}`r` raises lower bounds on degrees by {lean}`r`. -/
 private theorem DegreeGE.apply
     (hhom : ∀ i j, IsWeightedHomogeneous w (d (Finsupp.single i 1) j) (g i + r - g j)) {a : ℤ}
     {z : ι →₀ MvPolynomial σ R} (hz : DegreeGE w g a z) : DegreeGE w g (a + r) (d z) := by
@@ -99,7 +103,8 @@ private theorem DegreeGE.apply
   rw [← hbc, map_add]
   omega
 
-/-- An element of `J ^ k • (ι →₀ S)` of degree at least `a` vanishes once `k > max g - a`. -/
+/-- An element of $`J^k \cdot (\iota \to_0 S)` of degree at least {lean}`a` vanishes once
+{lean}`k > max g - a`. -/
 private theorem DegreeGE.eq_zero (hw : ∀ v, w v < 0) {G : ℤ} (hG : ∀ i, g i ≤ G) {a : ℤ}
     {k : ℕ} (hk : G - a < k) {z : ι →₀ MvPolynomial σ R} (hz : DegreeGE w g a z)
     (hzk : ∀ i, z i ∈ idealOfVars σ R ^ k) : z = 0 := by
@@ -117,9 +122,10 @@ variable (hw : ∀ v, w v < 0)
   (hhom : ∀ i j, IsWeightedHomogeneous w (d (Finsupp.single i 1) j) (g i + r - g j))
 include hhom
 
-/-- The coefficients of a cycle `z` at the monomials of total degree `k` have primitives `u' e`,
-which can be chosen so that each nonzero coefficient `u' e i` satisfies `a ≤ g i + r + weight w e`:
-the generator `i` has degree `g i`, shifted by `r` and by the weight of the monomial `e`. -/
+/-- The coefficients of a cycle {lean}`z` at the monomials of total degree {lean}`k` have primitives
+$`u'(e)`, which can be chosen so that each nonzero coefficient $`u'(e)(i)` satisfies
+$`a \le g(i) + r + \operatorname{weight}(w, e)`: the generator $`i` has degree $`g(i)`, shifted by
+{lean}`r` and by the weight of the monomial $`e`. -/
 private theorem exists_primitive_constantCoeffReduction
     (hexact : ker d.constantCoeffReduction ≤ range d.constantCoeffReduction) {k : ℕ}
     {a : ℤ} {z : ι →₀ MvPolynomial σ R} (hz : d z = 0) (hza : DegreeGE w g a z)
@@ -147,8 +153,10 @@ private theorem exists_primitive_constantCoeffReduction
   by_contra h
   exact hi (by simp [u', h])
 
-/-- One step of the filtration argument: a cycle in `J ^ k • (ι →₀ S)` of degree at least `a` is
-congruent modulo `J ^ (k + 1) • (ι →₀ S)` to a boundary of a chain of degree at least `a - r`. -/
+/-- One step of the filtration argument: a cycle in $`J^k \cdot (\iota \to_0 S)` of degree at least
+{lean}`a` is congruent modulo $`J^{k+1} \cdot (\iota \to_0 S)` to a boundary of a chain of degree at
+least $`a - r`.
+-/
 private theorem exists_sub_apply_mem_pow_idealOfVars
     (hexact : ker d.constantCoeffReduction ≤ range d.constantCoeffReduction) {k : ℕ}
     {a : ℤ} {z : ι →₀ MvPolynomial σ R} (hz : d z = 0) (hza : DegreeGE w g a z)
@@ -201,12 +209,13 @@ private theorem exists_sub_apply_mem_pow_idealOfVars
         rw [this, map_zero, zero_apply, hE he heE]
 
 omit hhom in
-/-- **Graded Nakayama lemma for free complexes over a polynomial ring.** Let `d` be a square-zero
-endomorphism of the free module `ι →₀ R[V_v : v ∈ σ]` which is homogeneous of degree `r` when the
-generator `i` has degree `g i` and the variable `V_v` has negative degree `w v`, with the degrees
-`g i` bounded above. If the reduction `d₀` of `d` modulo the variables, the endomorphism of
-`ι →₀ R` with `d₀ ∘ ρ = ρ ∘ d` for `ρ` the coordinatewise constant coefficient, is exact, then so
-is `d`. -/
+/-- *Graded Nakayama lemma for free complexes over a polynomial ring.* Let {lean}`d` be a
+square-zero endomorphism of the free module $`\iota \to_0 R[V_v : v \in \sigma]` which is
+homogeneous of degree {lean}`r` when the generator $`i` has degree $`g(i)` and the variable $`V_v`
+has negative degree $`w(v)`, with the degrees $`g(i)` bounded above. If the reduction {lean}`d₀` of
+{lean}`d` modulo the variables, the endomorphism of {lean}`ι →₀ R` with
+$`d_0 \circ \rho = \rho \circ d` for $`\rho` the coordinatewise constant coefficient, is exact, then
+so is {lean}`d`. -/
 theorem ker_le_range_of_mapRange_constantCoeff
     (d : (ι →₀ MvPolynomial σ R) →ₗ[MvPolynomial σ R] (ι →₀ MvPolynomial σ R))
     (hw : ∀ v, w v < 0)
@@ -258,14 +267,15 @@ variable {d : (ι →₀ MvPolynomial σ R) →ₗ[MvPolynomial σ R] (ι →₀
   {d₀ : (ι →₀ R) →ₗ[R] (ι →₀ R)} {e₀ : (κ →₀ R) →ₗ[R] (κ →₀ R)} {f₀ : (ι →₀ R) →ₗ[R] (κ →₀ R)}
   {w : σ → ℤ} {g : ι → ℤ} {g' : κ → ℤ} {r δ : ℤ}
 
-/-- **Quasi-isomorphisms of graded free complexes over a polynomial ring are detected modulo the
-variables.** Let `d` and `e` be square-zero endomorphisms of the free modules `ι →₀ S` and
-`κ →₀ S` over `S = R[V_v : v ∈ σ]`, and `f` a chain map between them. Suppose the generators
-carry degrees `g i` and `g' j`, bounded above, the variables `V_v` have negative degrees `w v`, the
-maps `d` and `e` are homogeneous of the same degree `r`, and `f` is homogeneous of degree `δ`. If
-the reduction `f₀` of `f` modulo the variables induces a bijection from the homology of the
-reduction `d₀` of `d` to that of the reduction `e₀` of `e`, then `f` induces a bijection on
-homology. -/
+/-- *Quasi-isomorphisms of graded free complexes over a polynomial ring are detected modulo the
+variables.* Let {lean}`d` and {lean}`e` be square-zero endomorphisms of the free modules
+$`\iota \to_0 S` and $`\kappa \to_0 S` over $`S = R[V_v : v \in \sigma]`, and {lean}`f` a chain map
+between them. Suppose the generators carry degrees $`g(i)` and $`g'(j)`, bounded above, the
+variables $`V_v` have negative degrees $`w(v)`, the maps {lean}`d` and {lean}`e` are homogeneous of
+the same degree {lean}`r`, and {lean}`f` is homogeneous of degree {lean}`δ`. If the reduction
+{lean}`f₀` of {lean}`f` modulo the variables induces a bijection from the homology of the reduction
+{lean}`d₀` of {lean}`d` to that of the reduction {lean}`e₀` of {lean}`e`, then {lean}`f` induces a
+bijection on homology. -/
 theorem homologyMap_bijective_of_mapRange_constantCoeff
     (f : (ι →₀ MvPolynomial σ R) →ₗ[MvPolynomial σ R] (κ →₀ MvPolynomial σ R))
     (hw : ∀ v, w v < 0)

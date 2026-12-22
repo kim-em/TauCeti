@@ -7,51 +7,58 @@ module
 
 public import TauCeti.Algebra.Homology.SpectralSequence.Bicomplex.Basic
 public import TauCeti.Algebra.Homology.SpectralSequence.Filtered.FirstPage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first differential of the spectral sequences of a bicomplex
 
-Let `K` be a first-quadrant bicomplex, with homological differentials, in an abelian category.
-The first page (numbered `2` in Mathlib's indexing) of the spectral sequence of the filtration of
-its total complex by rows (`HomologicalComplex₂.rowFiltrationSpectralSequence`) is the homology of
-the rows (`HomologicalComplex₂.rowFiltrationSpectralSequenceFirstPageXIso`): its object at
-`(p, s)` with `p + 2s + k = 0` is the homology in degree `k` of the row `s`. This file shows that
-the differential of this page, from the row `s + 1` to the row `s`, is induced by the vertical
-differentials, up to the sign `(-1)^k`
-(`HomologicalComplex₂.rowFiltrationSpectralSequence_page_two_d`). The rows of `K` are the columns
-`K.flip.X s` of the flipped bicomplex, and the map they induce is the differential
-`K.flip.d (s + 1) s`; the statement conjugates its homology map by the identifications
-`HomologicalComplex₂.flipRowIso` of `K.flip`, which are identities.
+Let $`K` be a first-quadrant bicomplex, with homological differentials, in an abelian category. The
+first page (numbered $`2` in Mathlib's indexing) of the spectral sequence of the filtration of its
+total complex by rows ({name}`HomologicalComplex₂.rowFiltrationSpectralSequence`) is the homology of
+the rows ({name}`HomologicalComplex₂.rowFiltrationSpectralSequenceFirstPageXIso`): its object at
+$`(p, s)` with $`p + 2s + k = 0` is the homology in degree $`k` of the row $`s`. This file shows
+that the differential of this page, from the row $`s + 1` to the row $`s`, is induced by the
+vertical differentials, up to the sign $`(-1)^k`
+({forward}`HomologicalComplex₂.rowFiltrationSpectralSequence_page_two_d`). The rows of $`K` are the
+columns $`\operatorname{flip}(K)_s` of the flipped bicomplex, and the map they induce is the
+differential $`d_{s+1,s}` of {name}`HomologicalComplex₂.flip` of $`K`; the statement conjugates its
+homology map by the identifications {name}`HomologicalComplex₂.flipRowIso` of
+$`\operatorname{flip}(K)`, which are identities.
 
-The sign comes from the convention `d₁ + (-1)^p d₂` for the differential of the total complex on
-the summand `(K.X p).X q`. The differential is the connecting map of the short exact sequence
-`row s ⟶ Tot (rows ≥ s) ⟶ Tot (rows ≥ s + 1)`
-(`HomologicalComplex₂.totalRowHomologyIso_inv_homologyMap_totalRowι_δ`): a cycle `x` of the row
-`s + 1` in horizontal degree `k` lifts to itself in `Tot (rows ≥ s)`, whose differential is
-`(-1)^k` times its vertical differential, in the row `s`.
+The sign comes from the convention $`d_1 + (-1)^p d_2` for the differential of the total complex on
+the summand $`(K_p)_q`. The differential is the connecting map of the short exact sequence
+$`\operatorname{row}(s) \longrightarrow \operatorname{Tot}(\text{rows} \ge s) \longrightarrow \operatorname{Tot}(\text{rows} \ge s + 1)`
+({forward}`HomologicalComplex₂.totalRowHomologyIso_inv_homologyMap_totalRowι_δ`): a cycle $`x` of
+the row $`s + 1` in horizontal degree $`k` lifts to itself in
+$`\operatorname{Tot}(\text{rows} \ge s)`, whose differential is $`(-1)^k` times its vertical
+differential, in the row $`s`.
 
-Applied to the flipped bicomplex `K.flip`, whose rows are the columns `K.X p` of `K`, this says
-that the first differential of `HomologicalComplex₂.columnFiltrationSpectralSequence`, from the
-column `p + 1` to the column `p`, is `(-1)^k` times the map induced on homology in degree `k` by
-the horizontal differential `K.d (p + 1) p`
-(`HomologicalComplex₂.columnFiltrationSpectralSequence_page_two_d`). Here `k` is the vertical
-degree, which is the horizontal degree of `K.flip`.
+Applied to the flipped bicomplex $`\operatorname{flip}(K)`, whose rows are the columns $`K_p` of
+$`K`, this says that the first differential of
+{name}`HomologicalComplex₂.columnFiltrationSpectralSequence`, from the column $`p + 1` to the column
+$`p`, is $`(-1)^k` times the map induced on homology in degree $`k` by the horizontal differential
+$`d_{p+1,p} \colon K_{p+1} \to K_p`
+({forward}`HomologicalComplex₂.columnFiltrationSpectralSequence_page_two_d`).
+Here $`k` is the vertical degree, which is the horizontal degree of $`\operatorname{flip}(K)`.
 
 ## Main results
 
-* `HomologicalComplex₂.totalRowHomologyIso_inv_homologyMap_totalRowι_δ`: the connecting map of
-  `row s ⟶ Tot (rows ≥ s) ⟶ Tot (rows ≥ s + 1)`, restricted to the row `s + 1`, is induced by the
-  vertical differentials, with the sign `(-1)^k`.
-* `HomologicalComplex₂.rowFiltrationSpectralSequence_page_two_d`: the first differential of the
-  spectral sequence of the row filtration.
-* `HomologicalComplex₂.columnFiltrationSpectralSequence_page_two_d`: the first differential of
-  the spectral sequence of the column filtration.
+* {forward}`HomologicalComplex₂.totalRowHomologyIso_inv_homologyMap_totalRowι_δ`: the connecting map
+  of
+  $`\operatorname{row}(s) \longrightarrow \operatorname{Tot}(\text{rows} \ge s) \longrightarrow \operatorname{Tot}(\text{rows} \ge s + 1)`,
+  restricted to the row $`s + 1`, is induced by the vertical differentials, with the sign $`(-1)^k`.
+* {forward}`HomologicalComplex₂.rowFiltrationSpectralSequence_page_two_d`: the first differential of
+  the spectral sequence of the row filtration.
+* {forward}`HomologicalComplex₂.columnFiltrationSpectralSequence_page_two_d`: the first differential
+  of the spectral sequence of the column filtration.
 
 ## References
 
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge University Press, 1994,
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge University Press, 1994,
   Section 5.6.
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge University Press, 2001,
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge University Press, 2001,
   Theorem 2.15.
 -/
 
@@ -65,7 +72,7 @@ namespace HomologicalComplex₂
 
 variable {C : Type*} [Category* C] [Abelian C] (K : HomologicalComplex₂ C (down ℕ) (down ℕ))
 
-/-! ### The connecting map of a row and the rows above it -/
+/-! # The connecting map of a row and the rows above it -/
 
 /-- The horizontal part of the differential of the total complex vanishes on the cycles of a
 row. -/
@@ -80,8 +87,9 @@ lemma iCycles_d₁ (s k n : ℕ) :
     simp only [Functor.mapHomologicalComplex_obj_d, HomologicalComplex.eval_map] at this
     rw [reassoc_of% this, zero_comp, smul_zero]
 
-/-- On a cycle of the row `s + 1` in horizontal degree `k`, the differential of the total complex
-of the rows `≥ s` is `(-1)^k` times the vertical differential, which lands in the row `s`. -/
+/-- On a cycle of the row $`s + 1` in horizontal degree {lean}`k`, the differential of the total
+complex of the rows $`\ge s` is $`(-1)^k` times the vertical differential, which lands in the row
+{lean}`s`. -/
 lemma iCycles_ιTotalRowsGE_d (s k : ℕ) :
     (((HomologicalComplex.eval C (down ℕ) (s + 1)).mapHomologicalComplex (down ℕ)).obj
         K).iCycles k ≫
@@ -99,9 +107,10 @@ lemma iCycles_ιTotalRowsGE_d (s k : ℕ) :
   rw [d₂_eq K _ _ (ComplexShape.down_mk _ _ rfl) _ (by simp)]
   simp [ComplexShape.ε_down_ℕ, Units.smul_def]
 
-/-- The connecting map of `row s ⟶ Tot (rows ≥ s) ⟶ Tot (rows ≥ s + 1)`, restricted to the row
-`s + 1`, for any chain map `φ` from the row `s + 1` to the row `s` with the vertical differentials
-as components. -/
+/-- The connecting map of
+$`\operatorname{row}(s) \longrightarrow \operatorname{Tot}(\text{rows} \ge s) \longrightarrow \operatorname{Tot}(\text{rows} \ge s + 1)`,
+restricted to the row $`s + 1`, for any chain map {lean}`φ` from the row $`s + 1` to the row
+{lean}`s` with the vertical differentials as components. -/
 private lemma totalRowHomologyIso_inv_homologyMap_totalRowι_δ_of_f (s k : ℕ)
     (φ : ((HomologicalComplex.eval C (down ℕ) (s + 1)).mapHomologicalComplex (down ℕ)).obj K ⟶
       ((HomologicalComplex.eval C (down ℕ) s).mapHomologicalComplex (down ℕ)).obj K)
@@ -142,8 +151,8 @@ private lemma totalRowHomologyIso_inv_homologyMap_totalRowι_δ_of_f (s k : ℕ)
   simp only [Preadditive.zsmul_comp, Preadditive.comp_zsmul, Category.assoc]
   rw [homologyπ_totalRowHomologyIso_hom_assoc, HomologicalComplex.homologyπ_naturality]
 
-/-- The rows of `K` are the columns `K.flip.X s` of the flipped bicomplex, and the chain map
-between them induced by the vertical differentials is `K.flip.d (s + 1) s`. -/
+/-- The rows of {lean}`K` are the columns {lean}`K.flip.X s` of the flipped bicomplex, and the chain
+map between them induced by the vertical differentials is {lean}`K.flip.d (s + 1) s`. -/
 private lemma flipRowIso_hom_d_flipRowIso_inv_f (s p : ℕ) :
     ((K.flip.flipRowIso (s + 1)).hom ≫ K.flip.d (s + 1) s ≫ (K.flip.flipRowIso s).inv).f p =
       (K.X p).d (s + 1) s := by
@@ -151,11 +160,12 @@ private lemma flipRowIso_hom_d_flipRowIso_inv_f (s p : ℕ) :
   -- The identities are those of `(K.X p).X (s + 1)` and `(K.X p).X s`, up to unfolding `flip`.
   exact (Category.id_comp _).trans (Category.comp_id _)
 
-/-- **The connecting map of a row and the rows above it.** For the short exact sequence
-`row s ⟶ Tot (rows ≥ s) ⟶ Tot (rows ≥ s + 1)`, the connecting map restricted to the row `s + 1`
-is, in horizontal degree `k`, `(-1)^k` times the map induced on homology by the vertical
-differentials, that is by the differential `K.flip.d (s + 1) s` of the flipped bicomplex, whose
-columns `K.flip.X s` are the rows of `K` (`HomologicalComplex₂.flipRowIso` applied to `K.flip`). -/
+/-- *The connecting map of a row and the rows above it.* For the short exact sequence
+$`\operatorname{row}(s) \longrightarrow \operatorname{Tot}(\text{rows} \ge s) \longrightarrow \operatorname{Tot}(\text{rows} \ge s + 1)`,
+the connecting map restricted to the row $`s + 1` is, in horizontal degree {lean}`k`, $`(-1)^k`
+times the map induced on homology by the vertical differentials, that is by the differential
+{lean}`K.flip.d (s + 1) s` of the flipped bicomplex, whose columns {lean}`K.flip.X s` are the rows
+of {lean}`K` ({name}`HomologicalComplex₂.flipRowIso` applied to {lean}`K.flip`). -/
 theorem totalRowHomologyIso_inv_homologyMap_totalRowι_δ (s k : ℕ) :
     (K.totalRowHomologyIso (s + 1) k).inv ≫
       HomologicalComplex.homologyMap (K.totalRowι (s + 1)) (k + (s + 1)) ≫
@@ -170,10 +180,10 @@ theorem totalRowHomologyIso_inv_homologyMap_totalRowι_δ (s k : ℕ) :
       ((HomologicalComplex.homologyMap_comp _ _ _).trans
         (congrArg _ (HomologicalComplex.homologyMap_comp _ _ _))))
 
-/-! ### Comparison with the graded pieces of the row filtration -/
+/-! # Comparison with the graded pieces of the row filtration -/
 
-/-- The rows `< s` of the total complex are killed by the projection onto the total complex of
-the rows `≥ s`. -/
+/-- The rows $`< s` of the total complex are killed by the projection onto the total complex of
+the rows $`\ge s`. -/
 lemma filtrationFunctorArrow_extendMap_toTotalRowsGE (s : ℕ) :
     CochainComplex.filtrationFunctorArrow K.rowFiltration K.monotone_rowFiltration
         ((s : ℤ) : EInt) ≫
@@ -183,8 +193,9 @@ lemma filtrationFunctorArrow_extendMap_toTotalRowsGE (s : ℕ) :
     rowFiltration_natCast]
   exact kernelSubobject_arrow_comp _
 
-/-- The map `F_{s+1}/F_s ⟶ row s`, the index `s + 1` of the filtration being written
-`((s + 1 : ℕ) : ℤ)`, induced by `HomologicalComplex₂.rowFiltrationGradedIso`. -/
+/-- The map $`F_{s+1}/F_s \longrightarrow \operatorname{row}(s)`, the index $`s + 1` of the
+filtration being written $`((s + 1 : \mathbb{N}) : \mathbb{Z})`, induced by
+{name}`HomologicalComplex₂.rowFiltrationGradedIso`. -/
 private def rowFiltrationGradedToTotalRow (s : ℕ) :
     cokernel ((CochainComplex.filtrationFunctor K.rowFiltration K.monotone_rowFiltration).map
       (homOfLE (CochainComplex.coe_le_coe_of_eq_add_one (rfl : (s : ℤ) = s)
@@ -195,7 +206,8 @@ private def rowFiltrationGradedToTotalRow (s : ℕ) :
     (by rw [Category.id_comp, ← Functor.map_comp]; exact congrArg _ (Subsingleton.elim _ _)) ≫
     (K.rowFiltrationGradedIso s).hom
 
-/-- The map `F_{s+2}/F_s ⟶ Tot (rows ≥ s)` induced by the projection of the total complex. -/
+/-- The map $`F_{s+2}/F_s \longrightarrow \operatorname{Tot}(\text{rows} \ge s)` induced by the
+projection of the total complex. -/
 private def rowFiltrationCokernelToTotalRowsGE (s : ℕ) :
     cokernel ((CochainComplex.filtrationFunctor K.rowFiltration K.monotone_rowFiltration).map
       (homOfLE (CochainComplex.coe_le_coe_of_eq_add_one (rfl : (s : ℤ) = s)
@@ -243,8 +255,11 @@ private lemma rowFiltrationCokernelToTotalRowsGE_comp_extendMap_totalRowsGEMap (
   rw [← cancel_epi (cokernel.π _), cokernel.π_desc_assoc]
   simp [rowFiltrationCokernelToTotalRowsGE, ← HomologicalComplex.extendMap_comp]
 
-/-- The morphism from the short exact sequence `F_{s+1}/F_s ⟶ F_{s+2}/F_s ⟶ F_{s+2}/F_{s+1}` of
-graded pieces of the row filtration to `row s ⟶ Tot (rows ≥ s) ⟶ Tot (rows ≥ s + 1)`. -/
+/-- The morphism from the short exact sequence
+$`F_{s+1}/F_s \longrightarrow F_{s+2}/F_s \longrightarrow F_{s+2}/F_{s+1}` of graded pieces of the
+row filtration to
+$`\operatorname{row}(s) \longrightarrow \operatorname{Tot}(\text{rows} \ge s) \longrightarrow \operatorname{Tot}(\text{rows} \ge s + 1)`.
+-/
 private def rowFiltrationShortComplexHom (s : ℕ) :
     TauCeti.cokernelCompSequence
       ((CochainComplex.filtrationFunctor K.rowFiltration K.monotone_rowFiltration).map
@@ -270,10 +285,11 @@ private lemma rowFiltrationShortComplexHom_τ₃ (s : ℕ) :
   (rfl)
 
 /-- Under the identifications
-`HomologicalComplex₂.rowFiltrationSpectralSequenceFirstPageXIsoTotalRow` of the first page with
-the homology of the rows placed in the degrees of the total complex, the first differential from
-the row `s + 1` to the row `s` is the connecting map of the short exact sequence
-`row s ⟶ Tot (rows ≥ s) ⟶ Tot (rows ≥ s + 1)`, restricted to the row `s + 1`. -/
+{name}`HomologicalComplex₂.rowFiltrationSpectralSequenceFirstPageXIsoTotalRow` of the first page
+with the homology of the rows placed in the degrees of the total complex, the first differential
+from the row $`s + 1` to the row {lean}`s` is the connecting map of the short exact sequence
+$`\operatorname{row}(s) \longrightarrow \operatorname{Tot}(\text{rows} \ge s) \longrightarrow \operatorname{Tot}(\text{rows} \ge s + 1)`,
+restricted to the row $`s + 1`. -/
 lemma rowFiltrationSpectralSequence_page_two_d_totalRow (p : ℤ) (s : ℕ) :
     (K.rowFiltrationSpectralSequenceFirstPageXIsoTotalRow p (s + 1)).inv ≫
       (K.rowFiltrationSpectralSequence.page 2).d (p, (s + 1 : ℕ)) (p + 2, s) ≫
@@ -310,8 +326,8 @@ lemma rowFiltrationSpectralSequence_page_two_d_totalRow (p : ℤ) (s : ℕ) :
   rw [← hτ₃, Category.assoc, ← hφ, rowFiltrationShortComplexHom_τ₁, rowFiltrationGradedToTotalRow,
     ← HomologicalComplex.homologyMap_comp]
 
-/-- The form of `HomologicalComplex₂.rowFiltrationSpectralSequence_page_two_d_totalRow` in which
-the homology of the rows placed in the degrees of the total complex, regarded as cochain
+/-- The form of {name}`HomologicalComplex₂.rowFiltrationSpectralSequence_page_two_d_totalRow` in
+which the homology of the rows placed in the degrees of the total complex, regarded as cochain
 complexes, is identified with that of the chain complexes. -/
 lemma rowFiltrationSpectralSequence_page_two_d_totalRow_extendHomologyIso (p : ℤ) (s k : ℕ)
     (hp : p + 2 * ((s + 1 : ℕ) : ℤ) + k = 0) :
@@ -342,10 +358,11 @@ lemma rowFiltrationSpectralSequence_page_two_d_totalRow_extendHomologyIso (p : �
     _ = _ := (Category.assoc _ _ _).symm.trans
         ((congrArg (· ≫ _) hι).trans (Category.assoc _ _ _))
 
-/-! ### The first differentials -/
+/-! # The first differentials -/
 
-/-- The first differential of the spectral sequence of the row filtration, for any chain map `φ`
-from the row `s + 1` to the row `s` with the vertical differentials as components. -/
+/-- The first differential of the spectral sequence of the row filtration, for any chain map
+{lean}`φ` from the row $`s + 1` to the row {lean}`s` with the vertical differentials as components.
+-/
 private lemma rowFiltrationSpectralSequence_page_two_d_of_f (p p' : ℤ) (s k : ℕ)
     (hp : p + 2 * ((s + 1 : ℕ) : ℤ) + k = 0) (hp' : p' + 2 * (s : ℤ) + k = 0)
     (φ : ((HomologicalComplex.eval C (down ℕ) (s + 1)).mapHomologicalComplex (down ℕ)).obj K ⟶
@@ -364,13 +381,14 @@ private lemma rowFiltrationSpectralSequence_page_two_d_of_f (p p' : ℤ) (s k : 
     Iso.inv_hom_id_assoc]
   exact K.totalRowHomologyIso_inv_homologyMap_totalRowι_δ_of_f s k φ hφ
 
-/-- **The first differential of the spectral sequence of the row filtration.** On the first page
-(numbered `2`), the differential from `(p, s + 1)` to `(p', s)`, where `p + 2(s + 1) + k = 0` and
-`p' + 2s + k = 0`, is, under the identifications
-`HomologicalComplex₂.rowFiltrationSpectralSequenceFirstPageXIso` with the homology of the rows in
-degree `k`, the map induced by the vertical differentials `(K.X p).d (s + 1) s`, multiplied by
-`(-1)^k`. This map is the differential `K.flip.d (s + 1) s` of the flipped bicomplex, whose columns
-`K.flip.X s` are the rows of `K` (`HomologicalComplex₂.flipRowIso` applied to `K.flip`). -/
+/-- *The first differential of the spectral sequence of the row filtration.* On the first page
+(numbered $`2`), the differential from $`(p, s + 1)` to $`(p', s)`, where $`p + 2(s + 1) + k = 0`
+and $`p' + 2s + k = 0`, is, under the identifications
+{name}`HomologicalComplex₂.rowFiltrationSpectralSequenceFirstPageXIso` with the homology of the rows
+in degree {lean}`k`, the map induced by the vertical differentials $`d_{K_p}(s + 1, s)`, multiplied
+by $`(-1)^k`. This map is the differential {lean}`K.flip.d (s + 1) s` of the flipped bicomplex,
+whose columns {lean}`K.flip.X s` are the rows of {lean}`K` ({name}`HomologicalComplex₂.flipRowIso`
+applied to {lean}`K.flip`). -/
 theorem rowFiltrationSpectralSequence_page_two_d (p p' : ℤ) (s k : ℕ)
     (hp : p + 2 * ((s + 1 : ℕ) : ℤ) + k = 0) (hp' : p' + 2 * (s : ℤ) + k = 0) :
     (K.rowFiltrationSpectralSequenceFirstPageXIso p (s + 1) k hp).inv ≫
@@ -385,11 +403,11 @@ theorem rowFiltrationSpectralSequence_page_two_d (p p' : ℤ) (s k : ℕ)
       ((HomologicalComplex.homologyMap_comp _ _ _).trans
         (congrArg _ (HomologicalComplex.homologyMap_comp _ _ _))))
 
-/-- **The first differential of the spectral sequence of the column filtration.** On the first
-page (numbered `2`), the differential from `(-k - 2(p + 1), p + 1)` to `(-k - 2p, p)` is, under
-the identifications `HomologicalComplex₂.columnFiltrationSpectralSequenceFirstPageXIso` with the
-vertical homology of the columns in degree `k`, the map induced by the horizontal differential
-`K.d (p + 1) p : K.X (p + 1) ⟶ K.X p`, multiplied by `(-1)^k`. -/
+/-- *The first differential of the spectral sequence of the column filtration.* On the first page
+(numbered $`2`), the differential from $`(-k - 2(p + 1), p + 1)` to $`(-k - 2p, p)` is, under the
+identifications {name}`HomologicalComplex₂.columnFiltrationSpectralSequenceFirstPageXIso` with the
+vertical homology of the columns in degree {lean}`k`, the map induced by the horizontal differential
+{lean}`K.d (p + 1) p : K.X (p + 1) ⟶ K.X p`, multiplied by $`(-1)^k`. -/
 theorem columnFiltrationSpectralSequence_page_two_d (p k : ℕ) :
     (K.columnFiltrationSpectralSequenceFirstPageXIso (p + 1) k).inv ≫
       (K.columnFiltrationSpectralSequence.page 2).d

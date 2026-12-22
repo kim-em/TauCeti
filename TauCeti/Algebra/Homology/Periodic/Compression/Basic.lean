@@ -9,35 +9,39 @@ public import Mathlib.CategoryTheory.GradedObject
 public import TauCeti.Algebra.Homology.HomotopyCategory.Bounded.Basic
 public import TauCeti.CategoryTheory.Limits.Shapes.Products
 public import TauCeti.CategoryTheory.Preadditive.Projective.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compression of bounded complexes to periodic complexes
 
-The `n`-periodic compression `Δₙ` folds an integer-indexed cochain complex `K` into a
-`ZMod n`-indexed one:
-`(Δₙ K)^r = ⨁_{i ≡ r mod n} K^i`, with differential induced by the differentials of `K`.
-No signs are introduced. The coproduct over a residue class is Mathlib's
-`CategoryTheory.GradedObject.mapObj` along the reduction `ℤ → ZMod n`, so the construction
-`TauCeti.PeriodicComplex.compression` applies to every complex with these coproducts
-(`TauCeti.PeriodicComplex.HasCompression`). A bounded complex has them in any category with zero
-morphisms and finite coproducts, since only finitely many of its terms are nonzero.
-The summand inclusions `TauCeti.PeriodicComplex.ιCompression` and the summand projections
-`TauCeti.PeriodicComplex.πCompression` intertwine the differentials of `K` and of its compression.
-The compression of a complex of projective objects has projective terms.
+The $`n`-periodic compression $`\Delta_n` folds an integer-indexed cochain complex $`K` into a
+{forward_lean}`ZMod n`-indexed one: $`(\Delta_n K)^r = \bigoplus_{i \equiv r \bmod n} K^i`, with
+differential induced by the differentials of $`K`. No signs are introduced. The coproduct over a
+residue class is Mathlib's {name}`CategoryTheory.GradedObject.mapObj` along the reduction
+{forward_lean}`ℤ → ZMod n`, so the construction {forward}`TauCeti.PeriodicComplex.compression`
+applies to every complex with these coproducts ({forward}`TauCeti.PeriodicComplex.HasCompression`).
+A bounded complex has them in any category with zero morphisms and finite coproducts, since only
+finitely many of its terms are nonzero. The summand inclusions
+{forward}`TauCeti.PeriodicComplex.ιCompression` and the summand projections
+{forward}`TauCeti.PeriodicComplex.πCompression` intertwine the differentials of $`K` and of its
+compression. The compression of a complex of projective objects has projective terms.
 
 Compression is functorial, additive, and carries homotopies to homotopies. Consequently the
-compression functor on bounded complexes, `TauCeti.PeriodicComplex.compressionFunctor`, descends
-to `TauCeti.PeriodicComplex.homotopyCompressionFunctor` from the bounded homotopy category to the
-`n`-periodic homotopy category. For `n = 0`, when `ZMod 0` is integer indexing, every residue
-class is a single degree.
+compression functor on bounded complexes, {forward}`TauCeti.PeriodicComplex.compressionFunctor`,
+descends to {forward}`TauCeti.PeriodicComplex.homotopyCompressionFunctor` from the bounded homotopy
+category to the $`n`-periodic homotopy category. For $`n = 0`, when {lean}`ZMod 0` is integer
+indexing, every residue class is a single degree.
 
 The construction follows Mathlib's total complex of a bicomplex
-(`Mathlib.Algebra.Homology.TotalComplex`), which also assembles a complex from coproducts
-`GradedObject.mapObj` with differentials defined summand by summand.
+({module -checked}`Mathlib.Algebra.Homology.TotalComplex`), which also assembles a complex from
+coproducts {name (full := CategoryTheory.GradedObject.mapObj)}`GradedObject.mapObj` with
+differentials defined summand by summand.
 
 ## References
 
-* T. Stai, *The triangulated hull of periodic complexes*, Mathematical Research Letters **25**
+* T. Stai, _The triangulated hull of periodic complexes_, Mathematical Research Letters *25*
   (2018), 199–236, Section 3.3.
 -/
 
@@ -57,26 +61,26 @@ section HasZeroMorphisms
 
 variable [HasZeroMorphisms C] (n : ℕ)
 
-/-- A cochain complex has an `n`-periodic compression when, for every residue class modulo `n`,
-its terms in the degrees of that class have a coproduct. -/
+/-- A cochain complex has an {lean}`n`-periodic compression when, for every residue class modulo
+{lean}`n`, its terms in the degrees of that class have a coproduct. -/
 abbrev HasCompression (K : CochainComplex C ℤ) : Prop :=
   GradedObject.HasMap K.X (fun i : ℤ ↦ (i : ZMod n))
 
 variable (K L M : CochainComplex C ℤ) [HasCompression n K] [HasCompression n L]
   [HasCompression n M]
 
-/-- The differential of the compression: on the summand of degree `i`, the differential of `K`
-followed by the inclusion of the summand of degree `i + 1`, or zero if that summand does not
-lie in the target. -/
+/-- The differential of the compression: on the summand of degree $`i`, the differential of
+{lean}`K` followed by the inclusion of the summand of degree $`i + 1`, or zero if that summand does
+not lie in the target. -/
 private noncomputable def compressionDifferential (r s : ZMod n) :
     GradedObject.mapObj K.X (fun i : ℤ ↦ (i : ZMod n)) r ⟶
       GradedObject.mapObj K.X (fun i : ℤ ↦ (i : ZMod n)) s :=
   GradedObject.descMapObj _ _ fun i _ ↦
     K.d i (i + 1) ≫ GradedObject.ιMapObjOrZero K.X _ (i + 1) s
 
-/-- The `n`-periodic compression of an integer-indexed cochain complex: its term of residue `r`
-is the coproduct of the terms of `K` in the degrees congruent to `r` modulo `n`, and its
-differential is induced by the differentials of `K`. -/
+/-- The {lean}`n`-periodic compression of an integer-indexed cochain complex: its term of residue
+$`r` is the coproduct of the terms of {lean}`K` in the degrees congruent to $`r` modulo {lean}`n`,
+and its differential is induced by the differentials of {lean}`K`. -/
 -- Implicitly reducible so that its terms unfold to the coproducts `GradedObject.mapObj` when
 -- morphisms built on those coproducts are composed with its differentials.
 @[implicit_reducible]
@@ -94,7 +98,8 @@ noncomputable def compression : HomologicalComplex C (ComplexShape.up (ZMod n)) 
     · simp [compressionDifferential, GradedObject.ιMapObjOrZero_eq _ _ _ _ hs]
     · simp [compressionDifferential, GradedObject.ιMapObjOrZero_eq_zero _ _ _ _ hs]
 
-/-- The inclusion of the term of degree `i` into the term of its residue in the compression. -/
+/-- The inclusion of the term of degree {lean}`i` into the term of its residue in the compression.
+-/
 noncomputable def ιCompression (i : ℤ) (r : ZMod n) (hi : (i : ZMod n) = r) :
     K.X i ⟶ (compression n K).X r :=
   GradedObject.ιMapObj K.X _ i r hi
@@ -106,7 +111,7 @@ noncomputable def compressionDesc {r : ZMod n} {A : C}
     (compression n K).X r ⟶ A :=
   GradedObject.descMapObj K.X _ f
 
-/-- The morphism induced by `compressionDesc` restricts to the prescribed morphism on each
+/-- The morphism induced by {name}`compressionDesc` restricts to the prescribed morphism on each
 summand. -/
 @[reassoc (attr := simp)]
 lemma ιCompression_compressionDesc {r : ZMod n} {A : C}
@@ -128,8 +133,8 @@ coproduct of projective objects. -/
 instance [∀ i, Projective (K.X i)] (r : ZMod n) : Projective ((compression n K).X r) :=
   Projective.of_isColimit_cofan (GradedObject.isColimitCofanMapObj K.X (fun i : ℤ ↦ (i : ZMod n)) r)
 
-/-- On the summand of degree `i`, the differential of the compression is the differential of
-`K` into degree `i + 1`. -/
+/-- On the summand of degree {lean}`i`, the differential of the compression is the differential of
+{lean}`K` into degree $`i + 1`. -/
 @[reassoc]
 lemma ιCompression_d (i j : ℤ) (hij : i + 1 = j) (r s : ZMod n) (hi : (i : ZMod n) = r)
     (hj : (j : ZMod n) = s) :
@@ -157,39 +162,40 @@ lemma ιCompression_XIsoOfEq_hom (i : ℤ) {r s : ZMod n} (h : r = s) (hi : (i :
   subst h
   simp
 
-/-- The projection of the term of residue `r` of the compression onto the term of degree `j`
-of `K`; it is zero when `j` does not lie in the residue class `r`. -/
+/-- The projection of the term of residue {lean}`r` of the compression onto the term of degree
+{lean}`j` of {lean}`K`; it is zero when {lean}`j` does not lie in the residue class {lean}`r`. -/
 noncomputable def πCompression (r : ZMod n) (j : ℤ) :
     (compression n K).X r ⟶ K.X j :=
   compressionDesc n K fun i _ ↦ if h : i = j then eqToHom (congrArg K.X h) else 0
 
-/-- The inclusion of the term of degree `j` of `K` into the term of residue `r` of the
-compression; it is zero when `j` does not lie in the residue class `r`. -/
+/-- The inclusion of the term of degree {lean}`j` of {lean}`K` into the term of residue {lean}`r` of
+the compression; it is zero when {lean}`j` does not lie in the residue class {lean}`r`. -/
 noncomputable def ιCompressionOrZero (j : ℤ) (r : ZMod n) :
     K.X j ⟶ (compression n K).X r :=
   GradedObject.ιMapObjOrZero K.X _ j r
 
-/-- On a degree in the residue class `r`, `ιCompressionOrZero` is the summand inclusion. -/
+/-- On a degree in the residue class {lean}`r`, {name}`ιCompressionOrZero` is the summand inclusion.
+-/
 @[simp]
 lemma ιCompressionOrZero_eq (j : ℤ) (r : ZMod n) (h : (j : ZMod n) = r) :
     ιCompressionOrZero n K j r = ιCompression n K j r h :=
   GradedObject.ιMapObjOrZero_eq _ _ _ _ h
 
-/-- On a degree outside the residue class `r`, `ιCompressionOrZero` is zero. -/
+/-- On a degree outside the residue class {lean}`r`, {name}`ιCompressionOrZero` is zero. -/
 @[simp]
 lemma ιCompressionOrZero_eq_zero (j : ℤ) (r : ZMod n) (h : (j : ZMod n) ≠ r) :
     ιCompressionOrZero n K j r = 0 :=
   GradedObject.ιMapObjOrZero_eq_zero _ _ _ _ h
 
-/-- The projection onto the summand of degree `j` restricts to the identity on that summand and to
-zero on the other summands. -/
+/-- The projection onto the summand of degree {lean}`j` restricts to the identity on that summand
+and to zero on the other summands. -/
 @[reassoc (attr := simp)]
 lemma ιCompression_πCompression (i : ℤ) (r : ZMod n) (hi : (i : ZMod n) = r) (j : ℤ) :
     ιCompression n K i r hi ≫ πCompression n K r j =
       if h : i = j then eqToHom (congrArg K.X h) else 0 :=
   ιCompression_compressionDesc n K _ i hi
 
-/-- On a degree outside the residue class `r`, `πCompression` is zero. -/
+/-- On a degree outside the residue class {lean}`r`, {name}`πCompression` is zero. -/
 @[simp]
 lemma πCompression_eq_zero (r : ZMod n) (j : ℤ) (h : (j : ZMod n) ≠ r) :
     πCompression n K r j = 0 := by
@@ -199,14 +205,15 @@ lemma πCompression_eq_zero (r : ZMod n) (j : ℤ) (h : (j : ZMod n) ≠ r) :
     exact h hi
   simp [hij]
 
-/-- The term of degree `j` of `K` is a retract of the term of its residue in the compression. -/
+/-- The term of degree {lean}`j` of {lean}`K` is a retract of the term of its residue in the
+compression. -/
 @[reassoc]
 lemma ιCompressionOrZero_πCompression (j : ℤ) (r : ZMod n) (hj : (j : ZMod n) = r) :
     ιCompressionOrZero n K j r ≫ πCompression n K r j = 𝟙 _ := by
   simp [ιCompressionOrZero_eq n K j r hj]
 
-/-- Including the term of degree `i` into the compression and projecting onto the term of a
-different degree `j` gives zero. -/
+/-- Including the term of degree {lean}`i` into the compression and projecting onto the term of a
+different degree {lean}`j` gives zero. -/
 @[reassoc]
 lemma ιCompressionOrZero_πCompression_of_ne {i j : ℤ} (r : ZMod n) (hij : i ≠ j) :
     ιCompressionOrZero n K i r ≫ πCompression n K r j = 0 := by
@@ -214,8 +221,8 @@ lemma ιCompressionOrZero_πCompression_of_ne {i j : ℤ} (r : ZMod n) (hij : i 
   · simp [ιCompressionOrZero_eq n K i r hi, hij]
   · simp [hi]
 
-/-- The projections onto the summands of degrees `i` and `j = i + 1` intertwine the differentials
-of the compression and of `K`. -/
+/-- The projections onto the summands of degrees {lean}`i` and $`j = i + 1` intertwine the
+differentials of the compression and of {lean}`K`. -/
 @[reassoc]
 lemma d_πCompression (r s : ZMod n) (hrs : r + 1 = s) (i j : ℤ) (hij : i + 1 = j) :
     (compression n K).d r s ≫ πCompression n K s j =
@@ -230,8 +237,8 @@ lemma d_πCompression (r s : ZMod n) (hrs : r + 1 = s) (i j : ℤ) (hij : i + 1 
   · have hkj : k + 1 ≠ j := by omega
     simp [hki, hkj]
 
-/-- The inclusions of the summands of degrees `i` and `j = i + 1` intertwine the differentials
-of `K` and of the compression. -/
+/-- The inclusions of the summands of degrees {lean}`i` and $`j = i + 1` intertwine the
+differentials of {lean}`K` and of the compression. -/
 @[reassoc]
 lemma ιCompressionOrZero_d (r s : ZMod n) (hrs : r + 1 = s) (i j : ℤ) (hij : i + 1 = j) :
     ιCompressionOrZero n K i r ≫ (compression n K).d r s =
@@ -257,7 +264,7 @@ noncomputable def compressionMap (f : K ⟶ L) : compression n K ⟶ compression
     ext i hi
     simp [compressionDifferential]
 
-/-- A morphism of compressions acts on the summand of degree `i` by the component of the
+/-- A morphism of compressions acts on the summand of degree {lean}`i` by the component of the
 original morphism. -/
 @[reassoc (attr := simp)]
 lemma ιCompression_compressionMap_f (f : K ⟶ L) (i : ℤ) (r : ZMod n) (hi : (i : ZMod n) = r) :
@@ -315,9 +322,9 @@ lemma compressionMap_add (f g : K ⟶ L) :
   simp [Preadditive.comp_add, Preadditive.add_comp]
 
 variable (K) in
-/-- If every nonzero term of `K` in the residue class `r` has degree in `T`, the identity of the
-term of residue `r` of the compression is the sum over `T` of the composites of the projections
-and inclusions. -/
+/-- If every nonzero term of {lean}`K` in the residue class {lean}`r` has degree in {lean}`T`, the
+identity of the term of residue {lean}`r` of the compression is the sum over {lean}`T` of the
+composites of the projections and inclusions. -/
 lemma sum_πCompression_ιCompressionOrZero (r : ZMod n) (T : Finset ℤ)
     (hT : ∀ i : ℤ, (i : ZMod n) = r → i ∉ T → IsZero (K.X i)) :
     ∑ j ∈ T, πCompression n K r j ≫ ιCompressionOrZero n K j r = 𝟙 _ := by
@@ -332,8 +339,8 @@ lemma sum_πCompression_ιCompressionOrZero (r : ZMod n) (T : Finset ℤ)
 
 variable {f g : K ⟶ L}
 
-/-- The components of the compressed homotopy: on the summand of degree `i`, the homotopy into
-degree `i - 1`, or zero if that summand does not lie in the target. -/
+/-- The components of the compressed homotopy: on the summand of degree $`i`, the homotopy into
+degree $`i - 1`, or zero if that summand does not lie in the target. -/
 private noncomputable def compressionHomotopyHom (h : Homotopy f g) (r s : ZMod n) :
     (compression n K).X r ⟶ (compression n L).X s :=
   GradedObject.descMapObj _ _ fun i _ ↦
@@ -376,7 +383,8 @@ noncomputable def compressionHomotopy (h : Homotopy f g) :
     rw [h.comm i, dNext_eq _ hi₂, prevD_eq _ hi₃]
     simp only [Preadditive.add_comp, Category.assoc]
 
-/-- On the summand of degree `i`, the compressed homotopy is the homotopy into degree `i - 1`. -/
+/-- On the summand of degree {lean}`i`, the compressed homotopy is the homotopy into degree
+$`i - 1`. -/
 @[reassoc]
 lemma ιCompression_compressionHomotopy_hom (h : Homotopy f g) (i j : ℤ) (hij : j + 1 = i)
     (r s : ZMod n) (hi : (i : ZMod n) = r) (hj : (j : ZMod n) = s) :
@@ -398,7 +406,7 @@ section Bounded
 
 variable [HasZeroMorphisms C] [HasFiniteCoproducts C] (n : ℕ)
 
-/-- A bounded cochain complex has an `n`-periodic compression: each residue class meets its
+/-- A bounded cochain complex has an {lean}`n`-periodic compression: each residue class meets its
 support in finitely many degrees. -/
 lemma hasCompression_of_bounded {K : CochainComplex C ℤ} (hK : CochainComplex.bounded C K) :
     HasCompression n K := fun r ↦ by
@@ -411,7 +419,7 @@ lemma hasCompression_of_bounded {K : CochainComplex C ℤ} (hK : CochainComplex.
 instance (K : CochainComplex.Bounded C) : HasCompression n K.obj :=
   hasCompression_of_bounded n K.property
 
-/-- The `n`-periodic compression of bounded cochain complexes. -/
+/-- The {lean}`n`-periodic compression of bounded cochain complexes. -/
 noncomputable def compressionFunctor :
     CochainComplex.Bounded C ⥤ HomologicalComplex C (ComplexShape.up (ZMod n)) where
   obj K := compression n K.obj
@@ -447,7 +455,7 @@ section Homotopy
 variable [Preadditive C] (n : ℕ)
 
 /-- The compression of a morphism in the homotopy category, computed through any representing
-chain map; see `quotientCompressionMap_eq`. -/
+chain map; see {forward}`quotientCompressionMap_eq`. -/
 noncomputable def quotientCompressionMap {K L : CochainComplex C ℤ} [HasCompression n K]
     [HasCompression n L]
     (φ : (HomotopyCategory.quotient C _).obj K ⟶ (HomotopyCategory.quotient C _).obj L) :
@@ -502,14 +510,15 @@ noncomputable def quotientCompressionIso
   hom_inv_id := by rw [← quotientCompressionMap_comp, e.hom_inv_id, quotientCompressionMap_id]
   inv_hom_id := by rw [← quotientCompressionMap_comp, e.inv_hom_id, quotientCompressionMap_id]
 
-/-- The forward map of `quotientCompressionIso` compresses the forward map of the isomorphism. -/
+/-- The forward map of {name}`quotientCompressionIso` compresses the forward map of the isomorphism.
+-/
 @[simp]
 lemma quotientCompressionIso_hom
     (e : (HomotopyCategory.quotient C _).obj K ≅ (HomotopyCategory.quotient C _).obj L) :
     (quotientCompressionIso n e).hom = quotientCompressionMap n e.hom :=
   (rfl)
 
-/-- The inverse of `quotientCompressionIso` compresses the inverse of the isomorphism. -/
+/-- The inverse of {name}`quotientCompressionIso` compresses the inverse of the isomorphism. -/
 @[simp]
 lemma quotientCompressionIso_inv
     (e : (HomotopyCategory.quotient C _).obj K ≅ (HomotopyCategory.quotient C _).obj L) :
@@ -523,7 +532,7 @@ variable [HasFiniteCoproducts C]
 instance (K : HomotopyCategory.Bounded C) : HasCompression n (rep K) :=
   hasCompression_of_bounded n (HomotopyCategory.Bounded.bounded_rep K)
 
-/-- The `n`-periodic compression of bounded cochain complexes, descended to their homotopy
+/-- The {lean}`n`-periodic compression of bounded cochain complexes, descended to their homotopy
 category. It sends the class of a bounded complex to the class of its compression. -/
 noncomputable def homotopyCompressionFunctor :
     HomotopyCategory.Bounded C ⥤ HomotopyCategory C (ComplexShape.up (ZMod n)) where
@@ -587,7 +596,7 @@ noncomputable def quotientCompHomotopyCompressionFunctorIso :
         simp [HomotopyCategory.Bounded.quotient_map_hom]
       exact key)
 
-/-- The component of `quotientCompHomotopyCompressionFunctorIso` at a bounded complex is the
+/-- The component of {name}`quotientCompHomotopyCompressionFunctorIso` at a bounded complex is the
 compression of the identification of the class of its underlying complex, after transporting
 along the object equations. -/
 lemma quotientCompHomotopyCompressionFunctorIso_hom_app (K : CochainComplex.Bounded C) :
@@ -601,9 +610,8 @@ lemma quotientCompHomotopyCompressionFunctorIso_hom_app (K : CochainComplex.Boun
   change quotientCompressionMap n _ = 𝟙 _ ≫ _ ≫ 𝟙 _
   simp
 
-/-- The inverse component of `quotientCompHomotopyCompressionFunctorIso` at a bounded complex is
-the compression of the inverse identification, after transporting along the object
-equations. -/
+/-- The inverse component of {name}`quotientCompHomotopyCompressionFunctorIso` at a bounded complex
+is the compression of the inverse identification, after transporting along the object equations. -/
 lemma quotientCompHomotopyCompressionFunctorIso_inv_app (K : CochainComplex.Bounded C) :
     (quotientCompHomotopyCompressionFunctorIso n).inv.app K =
       eqToHom (congrArg (HomotopyCategory.quotient C _).obj (compressionFunctor_obj n K)) ≫

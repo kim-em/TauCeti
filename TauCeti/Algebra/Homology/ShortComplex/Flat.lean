@@ -9,23 +9,30 @@ public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Symmetric
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.RingTheory.Flat.Basic
 import Mathlib.RingTheory.Flat.Equalizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensoring short exact sequences of modules with flat third term
 
-If `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` is a short exact sequence of modules over a commutative ring `R` and
-`X₃` is flat, then tensoring on either side with any `R`-module preserves short exactness:
-tensoring is right exact, and flatness of `X₃` preserves injectivity of `X₁ ⟶ X₂`
-(`LinearMap.lTensor_injective_of_exact_of_flat`).
+If $`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` is a short
+exact sequence of modules over a commutative ring $`R` and $`X_3` is flat, then tensoring on either
+side with any $`R`-module preserves short exactness: tensoring is right exact, and flatness of
+$`X_3` preserves injectivity of $`X_1 \longrightarrow X_2`
+({name}`LinearMap.lTensor_injective_of_exact_of_flat`).
 
 ## Main results
 
-* `CategoryTheory.ShortComplex.ShortExact.lTensor_of_flat`: tensoring a short exact sequence with
-  flat third term on the left with any `R`-module (in an arbitrary universe) is short exact.
-* `CategoryTheory.ShortComplex.ShortExact.map_tensorLeft_of_flat`: applying `tensorLeft M` to a
-  short exact sequence in `ModuleCat R` with flat third term preserves short exactness.
-* `CategoryTheory.ShortComplex.ShortExact.map_tensorRight_of_flat`: applying `tensorRight M` to a
-  short exact sequence in `ModuleCat R` with flat third term preserves short exactness.
+* {forward}`CategoryTheory.ShortComplex.ShortExact.lTensor_of_flat`: tensoring a short exact
+  sequence with flat third term on the left with any $`R`-module (in an arbitrary universe) is short
+  exact.
+* {forward}`CategoryTheory.ShortComplex.ShortExact.map_tensorLeft_of_flat`: applying
+  $`\operatorname{tensorLeft}(M)` to a short exact sequence in {name}`ModuleCat` $`R` with flat
+  third term preserves short exactness.
+* {forward}`CategoryTheory.ShortComplex.ShortExact.map_tensorRight_of_flat`: applying
+  $`\operatorname{tensorRight}(M)` to a short exact sequence in {name}`ModuleCat` $`R` with flat
+  third term preserves short exactness.
 -/
 
 public section
@@ -37,8 +44,8 @@ universe u v w
 
 namespace CategoryTheory.ShortComplex.ShortExact
 
-/-- Tensoring a short exact sequence of `R`-modules with flat third term on the left with any
-`R`-module `Q` yields a short exact sequence of `R`-modules. -/
+/-- Tensoring a short exact sequence of {lean}`R`-modules with flat third term on the left with any
+{lean}`R`-module {lean}`Q` yields a short exact sequence of {lean}`R`-modules. -/
 theorem lTensor_of_flat {R : Type u} [CommRing R] {X : ShortComplex (ModuleCat.{w} R)}
     (hX : X.ShortExact) [Module.Flat R X.X₃] (Q : Type v) [AddCommGroup Q] [Module R Q] :
     (ShortComplex.mk (ModuleCat.ofHom (X.f.hom.lTensor Q)) (ModuleCat.ofHom (X.g.hom.lTensor Q))
@@ -54,8 +61,8 @@ theorem lTensor_of_flat {R : Type u} [CommRing R] {X : ShortComplex (ModuleCat.{
   · rw [ModuleCat.epi_iff_surjective]
     exact LinearMap.lTensor_surjective Q hg
 
-/-- Tensoring a short exact sequence of `R`-modules with flat third term on the left with any
-`R`-module `M` preserves short exactness. -/
+/-- Tensoring a short exact sequence of {lean}`R`-modules with flat third term on the left with any
+{lean}`R`-module {lean}`M` preserves short exactness. -/
 theorem map_tensorLeft_of_flat {R : Type u} [CommRing R] {X : ShortComplex (ModuleCat.{u} R)}
     (hX : X.ShortExact) [Module.Flat R X.X₃] (M : ModuleCat.{u} R) :
     (X.map (tensorLeft M)).ShortExact :=
@@ -65,8 +72,8 @@ theorem map_tensorLeft_of_flat {R : Type u} [CommRing R] {X : ShortComplex (Modu
       (by ext; simp [ModuleCat.hom_whiskerLeft]))
     (hX.lTensor_of_flat M)
 
-/-- Tensoring a short exact sequence of `R`-modules with flat third term on the right with any
-`R`-module `M` preserves short exactness. -/
+/-- Tensoring a short exact sequence of {lean}`R`-modules with flat third term on the right with any
+{lean}`R`-module {lean}`M` preserves short exactness. -/
 theorem map_tensorRight_of_flat {R : Type u} [CommRing R] {X : ShortComplex (ModuleCat.{u} R)}
     (hX : X.ShortExact) [Module.Flat R X.X₃] (M : ModuleCat.{u} R) :
     (X.map (tensorRight M)).ShortExact :=

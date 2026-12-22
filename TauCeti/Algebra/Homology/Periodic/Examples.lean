@@ -12,24 +12,29 @@ public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import TauCeti.Algebra.Homology.Periodic.DifferentialModule.Basic
 public import TauCeti.Algebra.Homology.Periodic.ProjectiveFlag
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Acyclic differential modules need not be contractible
 
-Over the dual numbers over any commutative ring `k`, multiplication by `ε` gives a differential
-module whose one-periodic complex is exact and whose underlying module is free. When `k` is
-nontrivial, no linear homotopy contracts the differential. This example separates acyclicity from
-contractibility at the boundary between homotopy and derived categories: the one-periodic complex
-is nonzero in the periodic homotopy category but zero in the periodic derived category. Since
-it is acyclic and not contractible, it is not homotopically projective, although its unique term
-is projective (`dualNumberDifferentialModule_projective`). Thus acyclicity does not imply
-contractibility, and projectivity of the terms does not imply homotopical projectivity. For the
-same reason the complex has no projective flag (`not_hasProjectiveFlag_dualNumberPeriodicComplex`).
+Over the dual numbers over any commutative ring $`k`, multiplication by $`\varepsilon` gives a
+differential module whose one-periodic complex is exact and whose underlying module is free. When
+$`k` is nontrivial, no linear homotopy contracts the differential. This example separates acyclicity
+from contractibility at the boundary between homotopy and derived categories: the one-periodic
+complex is nonzero in the periodic homotopy category but zero in the periodic derived category.
+Since it is acyclic and not contractible, it is not homotopically projective, although its unique
+term is projective
+({forward (full := TauCeti.dualNumberDifferentialModule_projective)}`dualNumberDifferentialModule_projective`).
+Thus acyclicity does not imply contractibility, and projectivity of the terms does not imply
+homotopical projectivity. For the same reason the complex has no projective flag
+({forward (full := TauCeti.not_hasProjectiveFlag_dualNumberPeriodicComplex)}`not_hasProjectiveFlag_dualNumberPeriodicComplex`).
 
 ## References
 
 * Luchezar L. Avramov, Ragnar-Olaf Buchweitz and Srikanth Iyengar, *Class and rank of differential
-  modules*, Inventiones Mathematicae **169** (2007), 1–35, Sections 1–2.
+  modules*, Inventiones Mathematicae *169* (2007), 1–35, Sections 1–2.
 -/
 
 public section
@@ -38,13 +43,13 @@ namespace TauCeti
 
 open CategoryTheory CategoryTheory.Limits
 
-/-- The algebra of dual numbers over `k`. -/
+/-- The algebra of dual numbers over {lean}`k`. -/
 abbrev DualNumbers (k : Type*) := DualNumber k
 
 variable {k : Type*} [CommRing k]
 
 /-- The differential module on the regular dual-number module with differential multiplication
-by `ε`. -/
+by $`\varepsilon`. -/
 def dualNumberDifferentialModule : DifferentialModule (ModuleCat (DualNumbers k)) where
   X := ModuleCat.of (DualNumbers k) (DualNumbers k)
   d := ModuleCat.ofHom
@@ -60,7 +65,7 @@ def dualNumberDifferentialModule : DifferentialModule (ModuleCat (DualNumbers k)
     (dualNumberDifferentialModule (k := k)).X =
       ModuleCat.of (DualNumbers k) (DualNumbers k) := (rfl)
 
-/-- Transported to the regular module, the differential is multiplication by `ε`. -/
+/-- Transported to the regular module, the differential is multiplication by $`\varepsilon`. -/
 @[simp] theorem dualNumberDifferentialModule_d :
     eqToHom (dualNumberDifferentialModule_X (k := k)).symm ≫
       (dualNumberDifferentialModule (k := k)).d ≫
@@ -70,7 +75,7 @@ def dualNumberDifferentialModule : DifferentialModule (ModuleCat (DualNumbers k)
   cases dualNumberDifferentialModule_X (k := k)
   rfl
 
-/-- The differential sends `x` to `x * ε`. -/
+/-- The differential sends {lean}`x` to $`x \cdot \varepsilon`. -/
 theorem dualNumberDifferentialModule_d_apply (x : DualNumbers k) :
     ((eqToHom (dualNumberDifferentialModule_X (k := k)).symm ≫
       (dualNumberDifferentialModule (k := k)).d ≫
@@ -79,7 +84,7 @@ theorem dualNumberDifferentialModule_d_apply (x : DualNumbers k) :
         ModuleCat.of (DualNumbers k) (DualNumbers k)) x = x * DualNumber.eps := by
   simp [LinearMap.toSpanSingleton_apply, smul_eq_mul]
 
-/-- The underlying module of `dualNumberDifferentialModule` is projective. -/
+/-- The underlying module of {name}`dualNumberDifferentialModule` is projective. -/
 theorem dualNumberDifferentialModule_projective :
     Projective (dualNumberDifferentialModule (k := k)).X := by
   -- Expose the regular module so its projectivity can be supplied by the free module instance.
@@ -88,7 +93,7 @@ theorem dualNumberDifferentialModule_projective :
     Module.Projective.of_basis (Module.Free.chooseBasis (DualNumbers k) (DualNumbers k))
   exact inferInstance
 
-/-- The one-periodic complex associated to multiplication by `ε` on the dual numbers. -/
+/-- The one-periodic complex associated to multiplication by $`\varepsilon` on the dual numbers. -/
 abbrev dualNumberPeriodicComplex :=
   (DifferentialModule.toOnePeriodicComplex (ModuleCat (DualNumbers k))).obj
     dualNumberDifferentialModule
@@ -105,8 +110,8 @@ theorem dualNumberPeriodicComplex_acyclic :
   intro x hx
   exact (dualNumber_mul_eps_exact x).mp hx
 
-/-- Multiplication by `ε` on the regular module admits no contracting homotopy: there is no
-linear map `h` with `d h + h d = 1`. -/
+/-- Multiplication by $`\varepsilon` on the regular module admits no contracting homotopy: there is
+no linear map $`h` with $`d h + h d = 1`. -/
 theorem dualNumberDifferentialModule_not_contractible [Nontrivial k] :
     ¬ ∃ h : (DualNumbers k) →ₗ[DualNumbers k] (DualNumbers k),
       LinearMap.id =
@@ -151,7 +156,7 @@ theorem isZero_Q_obj_dualNumberPeriodicComplex :
   PeriodicComplex.DerivedCategory.isZero_Q_obj _ _ _ dualNumberPeriodicComplex_acyclic
 
 /-- The dual-number periodic complex is not homotopically projective, although its unique term is
-projective by `dualNumberDifferentialModule_projective`. -/
+projective by {name}`dualNumberDifferentialModule_projective`. -/
 theorem not_isHomotopicallyProjective_dualNumberPeriodicComplex [Nontrivial k] :
     ¬ PeriodicComplex.IsHomotopicallyProjective (dualNumberPeriodicComplex (k := k)) := by
   intro h
@@ -161,7 +166,7 @@ theorem not_isHomotopicallyProjective_dualNumberPeriodicComplex [Nontrivial k] :
     ⟨h, dualNumberPeriodicComplex_acyclic⟩
 
 /-- The dual-number periodic complex has no projective flag, although its unique term is
-projective by `dualNumberDifferentialModule_projective`. -/
+projective by {name}`dualNumberDifferentialModule_projective`. -/
 theorem not_hasProjectiveFlag_dualNumberPeriodicComplex [Nontrivial k] :
     ¬ PeriodicComplex.HasProjectiveFlag (dualNumberPeriodicComplex (k := k)) :=
   fun h ↦ not_isHomotopicallyProjective_dualNumberPeriodicComplex h.isHomotopicallyProjective

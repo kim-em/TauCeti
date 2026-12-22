@@ -14,46 +14,50 @@ public import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Basic
 import Mathlib.RingTheory.Nilpotent.Defs
 import TauCeti.Algebra.Bialgebra.Hom.Basic
 import TauCeti.RingTheory.Flat.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernels of Hopf algebra morphisms
 
 A morphism of Hopf algebras over a commutative semiring has a Hopf-ideal kernel whenever
-comultiplication carries its kernel into `ker f ⊗ H + H ⊗ ker f`; the counit and antipode
-conditions are automatic. Over a commutative ring, this file gives two sufficient conditions
-for that comultiplication property. Surjectivity provides the exactness needed to
-identify the kernel of the tensor-square map with `ker f ⊗ H + H ⊗ ker f`. Alternatively,
-flatness of the codomain and `H / ker f` makes the tensor square of the injective factor through
-`H / ker f` injective. This second construction needs no surjectivity hypothesis and applies
-in particular over fields, where every module is flat.
+comultiplication carries its kernel into $`\ker f \otimes H + H \otimes \ker f`; the counit and
+antipode conditions are automatic. Over a commutative ring, this file gives two sufficient
+conditions for that comultiplication property. Surjectivity provides the exactness needed to
+identify the kernel of the tensor-square map with $`\ker f \otimes H + H \otimes \ker f`.
+Alternatively, flatness of the codomain and $`H / \ker f` makes the tensor square of the injective
+factor through $`H / \ker f` injective. This second construction needs no surjectivity hypothesis
+and applies in particular over fields, where every module is flat.
 
 ## Main declarations
 
-* `BialgHom.kerOfComul`: the kernel Hopf ideal from the comultiplication condition,
+* {forward}`BialgHom.kerOfComul`: the kernel Hopf ideal from the comultiplication condition,
   over a commutative semiring.
-* `TauCeti.HopfIdeal.kerOfSurjective`: the Hopf ideal given by the kernel of a surjective bialgebra
-  morphism.
-* `TauCeti.HopfIdeal.ker`: the kernel Hopf ideal of a bialgebra morphism with flat codomain and
-  flat kernel quotient.
-* `TauCeti.HopfIdeal.ker_le_ker_comp`: a Hopf kernel grows under postcomposition.
-* `TauCeti.HopfIdeal.kerOfSurjective_eq_ker`: comparison of the two constructions when both apply.
-* `TauCeti.HopfIdeal.kerOfSurjective_toIdeal` and
-  `TauCeti.HopfIdeal.mem_kerOfSurjective`: its characteristic API.
-* `TauCeti.HopfIdeal.kerLiftBialgHom`: the induced bialgebra morphism from the quotient by
+* {forward}`TauCeti.HopfIdeal.kerOfSurjective`: the Hopf ideal given by the kernel of a surjective
+  bialgebra morphism.
+* {forward}`TauCeti.HopfIdeal.ker`: the kernel Hopf ideal of a bialgebra morphism with flat codomain
+  and flat kernel quotient.
+* {forward}`TauCeti.HopfIdeal.ker_le_ker_comp`: a Hopf kernel grows under postcomposition.
+* {forward}`TauCeti.HopfIdeal.kerOfSurjective_eq_ker`: comparison of the two constructions when both
+  apply.
+* {forward}`TauCeti.HopfIdeal.kerOfSurjective_toIdeal` and
+  {forward}`TauCeti.HopfIdeal.mem_kerOfSurjective`: its characteristic API.
+* {forward}`TauCeti.HopfIdeal.kerLiftBialgHom`: the induced bialgebra morphism from the quotient by
   the kernel of a surjective morphism.
-* `TauCeti.HopfIdeal.kerLiftBialgEquiv`: the resulting bialgebra equivalence from the quotient
-  by the kernel to the codomain.
-* `TauCeti.HopfIdeal.isReduced_quotient_kerOfSurjective`: the kernel quotient is reduced when
-  the codomain is.
-* `TauCeti.HopfIdeal.kerOfSurjective_mkBialgHom`: the kernel of the quotient morphism by `I`
-  is `I`.
-* `TauCeti.HopfIdeal.ofIsHopfIdeal`: a two-sided ideal satisfying Mathlib's `Ideal.IsHopfIdeal`,
-  as a `HopfIdeal`.
+* {forward}`TauCeti.HopfIdeal.kerLiftBialgEquiv`: the resulting bialgebra equivalence from the
+  quotient by the kernel to the codomain.
+* {forward}`TauCeti.HopfIdeal.isReduced_quotient_kerOfSurjective`: the kernel quotient is reduced
+  when the codomain is.
+* {forward}`TauCeti.HopfIdeal.kerOfSurjective_mkBialgHom`: the kernel of the quotient morphism by
+  $`I` is $`I`.
+* {forward}`TauCeti.HopfIdeal.ofIsHopfIdeal`: a two-sided ideal satisfying Mathlib's
+  {name}`Ideal.IsHopfIdeal`, as a {forward_lean (ns := TauCeti.HopfIdeal)}`HopfIdeal`.
 
 ## References
 
 The construction is the standard kernel Hopf ideal. The tensor-kernel exactness steps use
-Mathlib's `Algebra.TensorProduct.map_ker` and flatness API.
+Mathlib's {name}`Algebra.TensorProduct.map_ker` and flatness API.
 
 -/
 
@@ -73,8 +77,8 @@ variable {R : Type u} {H : Type v} {K : Type w}
 variable [CommSemiring R] [Semiring H] [Semiring K]
 variable [HopfAlgebra R H] [HopfAlgebra R K]
 
-/-- The kernel of a bialgebra morphism as a Hopf ideal, assuming comultiplication carries
-its kernel into `ker f ⊗ H + H ⊗ ker f`. The counit and antipode conditions follow from
+/-- The kernel of a bialgebra morphism as a Hopf ideal, assuming comultiplication carries its kernel
+into $`\ker f \otimes H + H \otimes \ker f`. The counit and antipode conditions follow from
 preservation of the Hopf structure. This construction works over commutative semirings. -/
 def kerOfComul (f : H →ₐc[R] K)
     (hcomul : ∀ ⦃x : H⦄, x ∈ RingHom.ker ((f : H →ₐ[R] K) : H →+* K) →
@@ -89,13 +93,13 @@ def kerOfComul (f : H →ₐc[R] K)
       have hfx : f x = 0 := RingHom.mem_ker.mp hx
       simp [hfx])
 
-/-- The underlying ideal of `kerOfComul` is the ordinary morphism kernel. -/
+/-- The underlying ideal of {name}`kerOfComul` is the ordinary morphism kernel. -/
 @[simp]
 theorem kerOfComul_toIdeal (f : H →ₐc[R] K) (hcomul) :
     (kerOfComul f hcomul).toIdeal = RingHom.ker ((f : H →ₐ[R] K) : H →+* K) :=
   (rfl)
 
-/-- Membership in `kerOfComul` is vanishing under the morphism. -/
+/-- Membership in {name}`kerOfComul` is vanishing under the morphism. -/
 @[simp]
 theorem mem_kerOfComul (f : H →ₐc[R] K) (hcomul) {x : H} :
     x ∈ kerOfComul f hcomul ↔ f x = 0 := by
@@ -200,7 +204,7 @@ theorem ker_eq_bot_iff (f : H →ₐc[R] K) [Module.Flat R (H ⧸ RingHom.ker (f
     ker f = ⊥ ↔ Function.Injective f :=
   f.kerOfComul_eq_bot_iff _
 
-/-- The kernel of the quotient bialgebra morphism by `I` is `I`. -/
+/-- The kernel of the quotient bialgebra morphism by {lean}`I` is {lean}`I`. -/
 @[simp]
 theorem ker_mkBialgHom (I : HopfIdeal R H)
     [Module.Flat R (H ⧸ I.toIdeal)] :
@@ -263,7 +267,8 @@ theorem kerLiftBialgEquiv_apply (f : H →ₐc[R] K) (hf : Function.Surjective f
     kerLiftBialgEquiv f hf q = kerLiftBialgHom f hf q := by
   rw [kerLiftBialgEquiv, BialgEquiv.ofBijective_apply]
 
-/-- The inverse of the kernel quotient equivalence sends `f x` to the quotient class of `x`. -/
+/-- The inverse of the kernel quotient equivalence sends {lean}`f x` to the quotient class of
+{lean}`x`. -/
 @[simp]
 theorem kerLiftBialgEquiv_symm_apply (f : H →ₐc[R] K) (hf : Function.Surjective f) (x : H) :
     (kerLiftBialgEquiv f hf).symm (f x) = Ideal.Quotient.mk (kerOfSurjective f hf).toIdeal x :=
@@ -285,7 +290,7 @@ theorem isReduced_quotient_kerOfSurjective [IsReduced K] (f : H →ₐc[R] K)
     (hf : Function.Surjective f) : IsReduced (H ⧸ (kerOfSurjective f hf).toIdeal) :=
   isReduced_of_injective (kerLiftBialgHom f hf) (kerLiftBialgHom_bijective f hf).injective
 
-/-- The Hopf-ideal kernel of the quotient morphism by `I` is `I`. -/
+/-- The Hopf-ideal kernel of the quotient morphism by {lean}`I` is {lean}`I`. -/
 @[simp]
 theorem kerOfSurjective_mkBialgHom (I : HopfIdeal R H) :
     kerOfSurjective (Bialgebra.Quotient.mkBialgHom I.toIdeal)
@@ -295,8 +300,8 @@ theorem kerOfSurjective_mkBialgHom (I : HopfIdeal R H) :
   rw [Bialgebra.Quotient.mkBialgHom_apply, Ideal.Quotient.eq_zero_iff_mem, mem_toIdeal]
 
 variable (R) in
-/-- A two-sided ideal which is a Hopf ideal in Mathlib's sense (`Ideal.IsHopfIdeal`), as a
-`HopfIdeal`. This is the converse of the bridge instance `HopfIdeal.instIsHopfIdeal`. -/
+/-- A two-sided ideal which is a Hopf ideal in Mathlib's sense ({name}`Ideal.IsHopfIdeal`), as a
+{name}`HopfIdeal`. This is the converse of the bridge instance {name}`HopfIdeal.instIsHopfIdeal`. -/
 def ofIsHopfIdeal (I : Ideal H) [I.IsTwoSided] [I.IsHopfIdeal R] : HopfIdeal R H :=
   ofIdeal I
     (fun x hx ↦ by
@@ -311,19 +316,19 @@ def ofIsHopfIdeal (I : Ideal H) [I.IsTwoSided] [I.IsHopfIdeal R] : HopfIdeal R H
     (fun _ hx ↦ Submodule.IsCoideal.counit_eq_zero (I := I.restrictScalars R) hx)
     (fun _ hx ↦ Ideal.IsHopfIdeal.antipode_mem hx)
 
-/-- The underlying ideal of `HopfIdeal.ofIsHopfIdeal R I` is `I`. -/
+/-- The underlying ideal of {lean}`HopfIdeal.ofIsHopfIdeal R I` is {lean}`I`. -/
 @[simp]
 theorem ofIsHopfIdeal_toIdeal (I : Ideal H) [I.IsTwoSided] [I.IsHopfIdeal R] :
     (ofIsHopfIdeal R I).toIdeal = I :=
   (rfl)
 
-/-- The elements of `HopfIdeal.ofIsHopfIdeal R I` are those of `I`. -/
+/-- The elements of {lean}`HopfIdeal.ofIsHopfIdeal R I` are those of {lean}`I`. -/
 @[simp]
 theorem mem_ofIsHopfIdeal {I : Ideal H} [I.IsTwoSided] [I.IsHopfIdeal R] {x : H} :
     x ∈ ofIsHopfIdeal R I ↔ x ∈ I :=
   Iff.rfl
 
-/-- A Hopf ideal is recovered from its underlying ideal by `HopfIdeal.ofIsHopfIdeal`. -/
+/-- A Hopf ideal is recovered from its underlying ideal by {name}`HopfIdeal.ofIsHopfIdeal`. -/
 @[simp]
 theorem ofIsHopfIdeal_toIdeal_eq (I : HopfIdeal R H) : ofIsHopfIdeal R I.toIdeal = I :=
   ext fun _ ↦ Iff.rfl

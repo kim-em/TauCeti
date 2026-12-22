@@ -10,56 +10,65 @@ public import Mathlib.Algebra.Ring.NegOnePow
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
 import Mathlib.CategoryTheory.Linear.Basic
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy fixed points of a chain complex with an involution
 
-Let `X` be a chain complex indexed by `ℤ` with an involution `T`, a chain map with `T ∘ T = 1`.
-Its homotopy fixed points `X^{hC₂} = Hom_{ℤ[C₂]}(W, X)` are formed with the standard free
-resolution `W` of `ℤ` over `ℤ[C₂]`, which has `W_s = ℤ[C₂]` for `s ≥ 0` and differential
-`1 + (-1)ˢ T : W_s → W_{s - 1}`. Concretely, the term of `X^{hC₂}` in degree `n` is the product
-`∏_{s ≥ 0} X_{n + s}`, and the differential sends a family `φ = (φ_s)_s` to the family with
-coefficients
+Let $`X` be a chain complex indexed by $`\mathbb{Z}` with an involution $`T`, a chain map with
+$`T \circ T = 1`. Its homotopy fixed points $`X^{hC_2} = \operatorname{Hom}_{\mathbb{Z}[C_2]}(W, X)`
+are formed with the standard free resolution $`W` of $`\mathbb{Z}` over $`\mathbb{Z}[C_2]`, which
+has $`W_s = \mathbb{Z}[C_2]` for $`s \ge 0` and differential $`1 + (-1)^s T : W_s \to W_{s - 1}`.
+Concretely, the term of $`X^{hC_2}` in degree $`n` is the product $`\prod_{s \ge 0} X_{n + s}`, and
+the differential sends a family $`\varphi = (\varphi_s)_s` to the family with coefficients
 
-* `d φ₀` in position `0`, and
-* `d φ_{s + 1} + (-1)^(n + s) (φ_s + (-1)^(s + 1) T φ_s)` in position `s + 1`.
+* $`d \varphi_0` in position $`0`, and
+* $`d \varphi_{s + 1} + (-1)^{n + s} (\varphi_s + (-1)^{s + 1} T \varphi_s)` in position $`s + 1`.
 
-It squares to zero because `d² = 0`, `T` commutes with `d`, the sign `(-1)^(n + s)` changes with
-the degree `n`, and `(1 + (-1)ˢ T)(1 - (-1)ˢ T) = 1 - T² = 0`. The totalisation is a product: the
-family is infinite in every degree.
+It squares to zero because $`d^2 = 0`, $`T` commutes with $`d`, the sign $`(-1)^{n + s}` changes
+with the degree $`n`, and $`(1 + (-1)^s T)(1 - (-1)^s T) = 1 - T^2 = 0`. The totalisation is a
+product: the family is infinite in every degree.
 
-The groups `Hₙ(X^{hC₂})` are Ranicki's `Q`-groups. For a complex `C` of finitely generated
-projective modules, with the involution of `Hom_R(DC, C)` transposing a map, an `n`-cycle of
-`Hom_R(DC, C)^{hC₂}` is an `n`-dimensional symmetric structure on `C`: a map `φ₀ : DC → C` of
-degree `n`, a homotopy `φ₁` from `φ₀` to its transpose, and higher coherences `φ_s`. This file
-gives the construction for any complex with an involution in a preadditive category with
-countable products, through its coefficients `φ ↦ φ_s` and the morphisms with prescribed
-coefficients, its functoriality in equivariant chain maps, the chain map `X^{hC₂} → X` extracting
-`φ₀`, and the description of the cycles by the equations above.
+The groups $`H_n(X^{hC_2})` are Ranicki's $`Q`-groups. For a complex $`C` of finitely generated
+projective modules, with the involution of $`\operatorname{Hom}_R(DC, C)` transposing a map, an
+$`n`-cycle of $`\operatorname{Hom}_R(DC, C)^{hC_2}` is an $`n`-dimensional symmetric structure on
+$`C`: a map $`\varphi_0 : DC \to C` of degree $`n`, a homotopy $`\varphi_1` from $`\varphi_0` to its
+transpose, and higher coherences $`\varphi_s`. This file gives the construction for any complex with
+an involution in a preadditive category with countable products, through its coefficients
+$`\varphi \mapsto \varphi_s` and the morphisms with prescribed coefficients, its functoriality in
+equivariant chain maps, the chain map $`X^{hC_2} \to X` extracting $`\varphi_0`, and the description
+of the cycles by the equations above.
 
 ## Main definitions
 
-* `ChainComplex.homotopyFixedPoints`: the complex `X^{hC₂}` of a complex with an involution.
-* `ChainComplex.homotopyFixedPointsCoeff`: the coefficient `φ ↦ φ_s`, from degree `n` to
-  `X_{n + s}`.
-* `ChainComplex.homotopyFixedPointsLift`: the morphism into `X^{hC₂}` with given coefficients.
-* `ChainComplex.homotopyFixedPointsMap`: the chain map induced by an equivariant chain map.
-* `ChainComplex.homotopyFixedPointsπ`: the chain map `X^{hC₂} ⟶ X` taking `φ` to `φ₀`.
+* {forward}`ChainComplex.homotopyFixedPoints`: the complex $`X^{hC_2}` of a complex with an
+  involution.
+* {forward}`ChainComplex.homotopyFixedPointsCoeff`: the coefficient $`\varphi \mapsto \varphi_s`,
+  from degree $`n` to $`X_{n + s}`.
+* {forward}`ChainComplex.homotopyFixedPointsLift`: the morphism into $`X^{hC_2}` with given
+  coefficients.
+* {forward}`ChainComplex.homotopyFixedPointsMap`: the chain map induced by an equivariant chain map.
+* {forward}`ChainComplex.homotopyFixedPointsπ`: the chain map $`X^{hC_2} \longrightarrow X` taking
+  $`\varphi` to $`\varphi_0`.
 
 ## Main results
 
-* `ChainComplex.homotopyFixedPoints_d_coeff_zero`,
-  `ChainComplex.homotopyFixedPoints_d_coeff_succ`: the coefficients of the differential.
-* `ChainComplex.comp_homotopyFixedPoints_d_eq_zero_iff`: a family `φ` is a cycle exactly when
-  `d φ₀ = 0` and `d φ_{s + 1} + (-1)^(n + s) (φ_s + (-1)^(s + 1) T φ_s) = 0` for all `s`.
-* `ChainComplex.homotopyFixedPointsMap_id`, `ChainComplex.homotopyFixedPointsMap_comp`:
-  functoriality.
-* `ChainComplex.homotopyFixedPointsMap_comp_homotopyFixedPointsπ`: naturality of `φ ↦ φ₀`.
+* {forward}`ChainComplex.homotopyFixedPoints_d_coeff_zero`,
+  {forward}`ChainComplex.homotopyFixedPoints_d_coeff_succ`: the coefficients of the differential.
+* {forward}`ChainComplex.comp_homotopyFixedPoints_d_eq_zero_iff`: a family $`\varphi` is a cycle
+  exactly when $`d \varphi_0 = 0` and
+  $`d \varphi_{s + 1} + (-1)^{n + s} (\varphi_s + (-1)^{s + 1} T \varphi_s) = 0` for all $`s`.
+* {forward}`ChainComplex.homotopyFixedPointsMap_id`,
+  {forward}`ChainComplex.homotopyFixedPointsMap_comp`: functoriality.
+* {forward}`ChainComplex.homotopyFixedPointsMap_comp_homotopyFixedPointsπ`: naturality of
+  $`\varphi \mapsto \varphi_0`.
 
 ## References
 
-* A. Ranicki, *The algebraic theory of surgery I. Foundations*, Proc. London Math. Soc. (3) 40
-  (1980), 87–192, §1, pp. 96–104 (the standard resolution `W` and the `Q`-groups).
+* A. Ranicki, _The algebraic theory of surgery I. Foundations_, Proc. London Math. Soc. (3) 40
+  (1980), 87–192, §1, pp. 96–104 (the standard resolution $`W` and the $`Q`-groups).
 * B. Calmès, E. Dotto, Y. Harpaz, F. Hebestreit, M. Land, K. Moi, D. Nardin, T. Nikolaus and
   W. Steimle, *Hermitian K-theory for stable ∞-categories III: Grothendieck–Witt groups of
   rings*, arXiv:2009.07225v4, Definition 1.2.19.
@@ -77,14 +86,15 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasProductsOfShape ℕ C
 
 variable (X : ChainComplex C ℤ) (T : X ⟶ X)
 
-/-- The endomorphism `1 + (-1)^k T` of `X_p`: the differential `W_k → W_{k - 1}` of the standard
-resolution `W`, acting on `X`. -/
+/-- The endomorphism $`1 + (-1)^k T` of $`X_p`: the differential $`W_k \to W_{k - 1}` of the
+standard resolution $`W`, acting on {lean}`X`. -/
 private def resolutionD (k : ℕ) (p : ℤ) : X.X p ⟶ X.X p :=
   𝟙 _ + (-1 : ℤ) ^ k • T.f p
 
-/-- The `s`-th coefficient of the differential of `X^{hC₂}` from degree `n` to degree `m`: `d φ₀`
-for `s = 0`, and `d φ_{s + 1} + (-1)^(n + s) (φ_s + (-1)^(s + 1) T φ_s)` for `s + 1`, the second
-term being present only when `m + 1 = n`. -/
+/-- The {lean}`s`-th coefficient of the differential of $`X^{hC_2}` from degree {lean}`n` to degree
+{lean}`m`: $`d \varphi_0` for $`s = 0`, and
+$`d \varphi_{s + 1} + (-1)^{n + s} (\varphi_s + (-1)^{s + 1} T \varphi_s)` for $`s + 1`, the second
+term being present only when $`m + 1 = n`. -/
 private noncomputable def homotopyFixedPointsDCoeff (n m : ℤ) :
     (s : ℕ) → ((∏ᶜ fun s : ℕ ↦ X.X (n + s)) ⟶ X.X (m + s))
   | 0 => Pi.π _ 0 ≫ X.d _ _
@@ -111,7 +121,8 @@ private lemma homotopyFixedPointsDCoeff_succ_of_ne {n m : ℤ} (h : m + 1 ≠ n)
       Pi.π (fun s : ℕ ↦ X.X (n + s)) (s + 1) ≫ X.d _ _ := by
   rw [homotopyFixedPointsDCoeff, dite_eq_right (by push_cast; omega), add_zero]
 
-/-- The differential of `X^{hC₂}` vanishes between degrees `n` and `m` unless `m + 1 = n`. -/
+/-- The differential of $`X^{hC_2}` vanishes between degrees {lean}`n` and {lean}`m` unless
+$`m + 1 = n`. -/
 private lemma pi_lift_homotopyFixedPointsDCoeff_eq_zero {n m : ℤ} (h : m + 1 ≠ n) :
     Pi.lift (homotopyFixedPointsDCoeff X T n m) = 0 := by
   refine Pi.hom_ext _ _ fun s ↦ ?_
@@ -121,14 +132,15 @@ private lemma pi_lift_homotopyFixedPointsDCoeff_eq_zero {n m : ℤ} (h : m + 1 �
       X.shape (n + ((s : ℤ) + 1)) (m + ((s : ℤ) + 1)) (by simp; omega)]
 
 omit [HasProductsOfShape ℕ C] in
-/-- The factor `1 + (-1)^k T` commutes with the differential of `X`, because `T` is a chain map. -/
+/-- The factor $`1 + (-1)^k T` commutes with the differential of {lean}`X`, because {lean}`T` is a
+chain map. -/
 private lemma resolutionD_comp_d (k : ℕ) (p q : ℤ) :
     resolutionD X T k p ≫ X.d p q = X.d p q ≫ resolutionD X T k q := by
   simp [resolutionD, Preadditive.add_comp, Preadditive.comp_add]
 
 omit [HasProductsOfShape ℕ C] in
-/-- Consecutive factors `1 + (-1)^k T` and `1 + (-1)^(k + 1) T` compose to `1 - T² = 0`: the
-standard resolution `W` is a complex. -/
+/-- Consecutive factors $`1 + (-1)^k T` and $`1 + (-1)^{k + 1} T` compose to $`1 - T^2 = 0`: the
+standard resolution $`W` is a complex. -/
 private lemma resolutionD_comp_resolutionD_succ_eq_zero (hT : T ≫ T = 𝟙 X) (k : ℕ) {p q : ℤ}
     (h : p = q) :
     resolutionD X T k p ≫ (X.XIsoOfEq h).hom ≫ resolutionD X T (k + 1) q = 0 := by
@@ -140,9 +152,10 @@ private lemma resolutionD_comp_resolutionD_succ_eq_zero (hT : T ≫ T = 𝟙 X) 
     Linear.comp_smul, hTp]
   match_scalars <;> rcases neg_one_pow_eq_or ℤ k with h | h <;> simp [pow_succ, h]
 
-/-- The differential of `X^{hC₂}` squares to zero: in `d (d φ)` the terms in `d (d φ_s)` cancel by
-`d² = 0`, those in `d φ_{s - 1}` because the sign `(-1)^(n + s)` changes with `n`, and those in
-`φ_{s - 2}` because consecutive factors `1 + (-1)ˢ T` compose to zero. -/
+/-- The differential of $`X^{hC_2}` squares to zero: in $`d (d \varphi)` the terms in
+$`d (d \varphi_s)` cancel by $`d^2 = 0`, those in $`d \varphi_{s - 1}` because the sign
+$`(-1)^{n + s}` changes with $`n`, and those in $`\varphi_{s - 2}` because consecutive factors
+$`1 + (-1)^s T` compose to zero. -/
 private lemma pi_lift_homotopyFixedPointsDCoeff_comp (hT : T ≫ T = 𝟙 X) (l : ℤ) :
     Pi.lift (homotopyFixedPointsDCoeff X T (l + 1 + 1) (l + 1)) ≫
       Pi.lift (homotopyFixedPointsDCoeff X T (l + 1) l) = 0 := by
@@ -162,10 +175,11 @@ private lemma pi_lift_homotopyFixedPointsDCoeff_comp (hT : T ≫ T = 𝟙 X) (l 
       resolutionD_comp_resolutionD_succ_eq_zero X T hT, smul_zero, add_zero] <;>
     rw [hε, neg_add_cancel]
 
-/-- The **homotopy fixed points** `X^{hC₂} = Hom_{ℤ[C₂]}(W, X)` of a chain complex `X` with an
-involution `T`, for the standard free resolution `W` of `ℤ` over `ℤ[C₂]`: the term in degree `n`
-is `∏_{s ≥ 0} X_{n + s}`, and the differential takes `φ` to the family with coefficients `d φ₀`
-and `d φ_{s + 1} + (-1)^(n + s) (φ_s + (-1)^(s + 1) T φ_s)` (Ranicki, §1). -/
+/-- The *homotopy fixed points* $`X^{hC_2} = \operatorname{Hom}_{\mathbb{Z}[C_2]}(W, X)` of a chain
+complex {lean}`X` with an involution {lean}`T`, for the standard free resolution $`W` of
+$`\mathbb{Z}` over $`\mathbb{Z}[C_2]`: the term in degree $`n` is $`\prod_{s \ge 0} X_{n + s}`, and
+the differential takes $`\varphi` to the family with coefficients $`d \varphi_0` and
+$`d \varphi_{s + 1} + (-1)^{n + s} (\varphi_s + (-1)^{s + 1} T \varphi_s)` (Ranicki, §1). -/
 noncomputable def homotopyFixedPoints (hT : T ≫ T = 𝟙 X) : ChainComplex C ℤ where
   X n := ∏ᶜ fun s : ℕ ↦ X.X (n + s)
   d n m := Pi.lift (homotopyFixedPointsDCoeff X T n m)
@@ -177,46 +191,48 @@ noncomputable def homotopyFixedPoints (hT : T ≫ T = 𝟙 X) : ChainComplex C �
 
 variable (hT : T ≫ T = 𝟙 X)
 
-/-- The coefficient `φ_s ∈ X_{n + s}` of an element `φ` of `X^{hC₂}` in degree `n`. -/
+/-- The coefficient $`\varphi_s \in X_{n + s}` of an element $`\varphi` of $`X^{hC_2}` in degree
+{lean}`n`. -/
 noncomputable def homotopyFixedPointsCoeff (n : ℤ) (s : ℕ) :
     (X.homotopyFixedPoints T hT).X n ⟶ X.X (n + s) :=
   Pi.π (fun s : ℕ ↦ X.X (n + s)) s
 
-/-- The morphism into `X^{hC₂}` in degree `n` with prescribed coefficients `φ_s`. -/
+/-- The morphism into $`X^{hC_2}` in degree {lean}`n` with prescribed coefficients $`\varphi_s`. -/
 noncomputable def homotopyFixedPointsLift (n : ℤ) {Z : C} (φ : (s : ℕ) → (Z ⟶ X.X (n + s))) :
     Z ⟶ (X.homotopyFixedPoints T hT).X n :=
   Pi.lift φ
 
-/-- The coefficients of `homotopyFixedPointsLift` are the prescribed ones. -/
+/-- The coefficients of {name}`homotopyFixedPointsLift` are the prescribed ones. -/
 @[reassoc (attr := simp)]
 lemma homotopyFixedPointsLift_coeff (n : ℤ) {Z : C} (φ : (s : ℕ) → (Z ⟶ X.X (n + s))) (s : ℕ) :
     X.homotopyFixedPointsLift T hT n φ ≫ X.homotopyFixedPointsCoeff T hT n s = φ s :=
   Pi.lift_comp_π _ _
 
 variable {X T hT} in
-/-- Morphisms into `X^{hC₂}` agree when all their coefficients agree. -/
+/-- Morphisms into $`X^{hC_2}` agree when all their coefficients agree. -/
 @[ext]
 lemma homotopyFixedPoints_hom_ext {n : ℤ} {Z : C} {f g : Z ⟶ (X.homotopyFixedPoints T hT).X n}
     (h : ∀ s, f ≫ X.homotopyFixedPointsCoeff T hT n s = g ≫ X.homotopyFixedPointsCoeff T hT n s) :
     f = g :=
   Pi.hom_ext _ _ h
 
-/-- Precomposing `homotopyFixedPointsLift` precomposes each coefficient. -/
+/-- Precomposing {name}`homotopyFixedPointsLift` precomposes each coefficient. -/
 @[reassoc]
 lemma comp_homotopyFixedPointsLift (n : ℤ) {Z Z' : C} (g : Z' ⟶ Z)
     (φ : (s : ℕ) → (Z ⟶ X.X (n + s))) :
     g ≫ X.homotopyFixedPointsLift T hT n φ = X.homotopyFixedPointsLift T hT n fun s ↦ g ≫ φ s :=
   homotopyFixedPoints_hom_ext fun s ↦ by simp
 
-/-- The coefficient `φ₀` of the differential of `X^{hC₂}` is `d φ₀`. -/
+/-- The coefficient $`\varphi_0` of the differential of $`X^{hC_2}` is $`d \varphi_0`. -/
 @[reassoc (attr := simp)]
 lemma homotopyFixedPoints_d_coeff_zero (n m : ℤ) :
     (X.homotopyFixedPoints T hT).d n m ≫ X.homotopyFixedPointsCoeff T hT m 0 =
       X.homotopyFixedPointsCoeff T hT n 0 ≫ X.d _ _ :=
   Pi.lift_comp_π _ _
 
-/-- The coefficient `φ_{s + 1}` of the differential of `X^{hC₂}` from degree `n` to degree
-`m = n - 1` is `d φ_{s + 1} + (-1)^(n + s) (φ_s + (-1)^(s + 1) T φ_s)`. -/
+/-- The coefficient $`\varphi_{s + 1}` of the differential of $`X^{hC_2}` from degree {lean}`n` to
+degree $`m = n - 1` is $`d \varphi_{s + 1} + (-1)^{n + s} (\varphi_s + (-1)^{s + 1} T \varphi_s)`.
+-/
 @[reassoc (attr := simp)]
 lemma homotopyFixedPoints_d_coeff_succ {n m : ℤ} (h : m + 1 = n) (s : ℕ) :
     (X.homotopyFixedPoints T hT).d n m ≫ X.homotopyFixedPointsCoeff T hT m (s + 1) =
@@ -229,10 +245,11 @@ lemma homotopyFixedPoints_d_coeff_succ {n m : ℤ} (h : m + 1 = n) (s : ℕ) :
     -- `(X.homotopyFixedPoints T hT).X n` is `∏ᶜ fun s ↦ X.X (n + s)` by definition.
     rfl
 
-/-- A morphism `φ` into `X^{hC₂}` in degree `n`, with coefficients `φ_s`, is killed by the
-differential to degree `m = n - 1` exactly when `d φ₀ = 0` and
-`d φ_{s + 1} + (-1)^(n + s) (φ_s + (-1)^(s + 1) T φ_s) = 0` for every `s`. For `φ` an element of a
-module, these are Ranicki's equations for an `n`-dimensional symmetric structure. -/
+/-- A morphism {lean}`φ` into $`X^{hC_2}` in degree {lean}`n`, with coefficients $`\varphi_s`, is
+killed by the differential to degree $`m = n - 1` exactly when $`d \varphi_0 = 0` and
+$`d \varphi_{s + 1} + (-1)^{n + s} (\varphi_s + (-1)^{s + 1} T \varphi_s) = 0` for every $`s`. For
+{lean}`φ` an element of a module, these are Ranicki's equations for an {lean}`n`-dimensional
+symmetric structure. -/
 lemma comp_homotopyFixedPoints_d_eq_zero_iff {n m : ℤ} (h : m + 1 = n) {Z : C}
     (φ : Z ⟶ (X.homotopyFixedPoints T hT).X n) :
     φ ≫ (X.homotopyFixedPoints T hT).d n m = 0 ↔
@@ -257,12 +274,13 @@ variable {Y Z : ChainComplex C ℤ} {T' : Y ⟶ Y} {hT' : T' ≫ T' = 𝟙 Y} {T
   {hT'' : T'' ≫ T'' = 𝟙 Z}
 
 variable (hT hT') in
-/-- The degree `n` part of the chain map `X^{hC₂} ⟶ Y^{hC₂}` induced by `f : X ⟶ Y`. -/
+/-- The degree {lean}`n` part of the chain map $`X^{hC_2} \longrightarrow Y^{hC_2}` induced by
+$`f : X \longrightarrow Y`. -/
 private noncomputable def homotopyFixedPointsMapF (f : X ⟶ Y) (n : ℤ) :
     (X.homotopyFixedPoints T hT).X n ⟶ (Y.homotopyFixedPoints T' hT').X n :=
   Limits.Pi.map fun s : ℕ ↦ f.f (n + s)
 
-/-- The degree `n` part of the induced chain map acts on each coefficient. -/
+/-- The degree {lean}`n` part of the induced chain map acts on each coefficient. -/
 @[reassoc (attr := simp)]
 private lemma homotopyFixedPointsMapF_coeff (f : X ⟶ Y) (n : ℤ) (s : ℕ) :
     homotopyFixedPointsMapF hT hT' f n ≫ Y.homotopyFixedPointsCoeff T' hT' n s =
@@ -270,8 +288,8 @@ private lemma homotopyFixedPointsMapF_coeff (f : X ⟶ Y) (n : ℤ) (s : ℕ) :
   Limits.Pi.map_π (fun s : ℕ ↦ f.f (n + s)) s
 
 variable (hT hT') in
-/-- The chain map `X^{hC₂} ⟶ Y^{hC₂}` induced by a chain map `f : X ⟶ Y` commuting with the
-involutions, acting on each coefficient. -/
+/-- The chain map $`X^{hC_2} \longrightarrow Y^{hC_2}` induced by a chain map
+$`f : X \longrightarrow Y` commuting with the involutions, acting on each coefficient. -/
 noncomputable def homotopyFixedPointsMap (f : X ⟶ Y) (hf : T ≫ f = f ≫ T') :
     X.homotopyFixedPoints T hT ⟶ Y.homotopyFixedPoints T' hT' where
   f := homotopyFixedPointsMapF hT hT' f
@@ -295,7 +313,7 @@ lemma homotopyFixedPointsMap_f_coeff (f : X ⟶ Y) (hf : T ≫ f = f ≫ T') (n 
   homotopyFixedPointsMapF_coeff f n s
 
 variable (hT) in
-/-- The identity induces the identity of `X^{hC₂}`. -/
+/-- The identity induces the identity of $`X^{hC_2}`. -/
 @[simp]
 lemma homotopyFixedPointsMap_id :
     homotopyFixedPointsMap hT hT (𝟙 X) (by simp) = 𝟙 (X.homotopyFixedPoints T hT) := by
@@ -312,20 +330,21 @@ lemma homotopyFixedPointsMap_comp (f : X ⟶ Y) (hf : T ≫ f = f ≫ T') (g : Y
   simp
 
 variable (X T hT) in
-/-- The chain map `X^{hC₂} ⟶ X` taking a family `φ` to its coefficient `φ₀`. For
-`X = Hom_R(DC, C)` it takes a symmetric structure to its underlying map `DC → C`. -/
+/-- The chain map $`X^{hC_2} \longrightarrow X` taking a family $`\varphi` to its coefficient
+$`\varphi_0`. For $`X = \operatorname{Hom}_R(DC, C)` it takes a symmetric structure to its
+underlying map $`DC \to C`. -/
 noncomputable def homotopyFixedPointsπ : X.homotopyFixedPoints T hT ⟶ X where
   f n := X.homotopyFixedPointsCoeff T hT n 0 ≫ (X.XIsoOfEq (by simp)).hom
   comm' _ _ _ := by simp
 
-/-- The chain map `X^{hC₂} ⟶ X` is the coefficient `φ₀`. -/
+/-- The chain map $`X^{hC_2} \longrightarrow X` is the coefficient $`\varphi_0`. -/
 @[simp]
 lemma homotopyFixedPointsπ_f (n : ℤ) :
     (X.homotopyFixedPointsπ T hT).f n =
       X.homotopyFixedPointsCoeff T hT n 0 ≫ (X.XIsoOfEq (by simp)).hom :=
   (rfl)
 
-/-- The coefficient `φ₀` is natural in equivariant chain maps. -/
+/-- The coefficient $`\varphi_0` is natural in equivariant chain maps. -/
 @[reassoc (attr := simp)]
 lemma homotopyFixedPointsMap_comp_homotopyFixedPointsπ (f : X ⟶ Y) (hf : T ≫ f = f ≫ T') :
     homotopyFixedPointsMap hT hT' f hf ≫ Y.homotopyFixedPointsπ T' hT' =

@@ -6,22 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.SesquilinearForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quadratic representation of a Jordan algebra
 
-Write `L x` for left multiplication by `x`. The quadratic representation
-`quadratic R x` is the operator `2 (L x)² - L (x * x)`, where the operator square
-denotes composition. It is even and, when multiplication is bilinear, homogeneous
-of degree two. In a unital algebra, `quadratic R 1` is the identity and
-`quadratic R x 1 = x * x`.
+Write $`L(x)` for left multiplication by $`x`. The quadratic representation
+$`\operatorname{quadratic}(R, x)` is the operator $`2 (L(x))^2 - L(x \cdot x)`, where the operator
+square denotes composition. It is even and, when multiplication is bilinear, homogeneous of degree
+two. In a unital algebra, $`\operatorname{quadratic}(R, 1)` is the identity and
+$`\operatorname{quadratic}(R, x)(1) = x \cdot x`.
 
-If a module-valued bilinear map satisfies `B (x * y) z = B y (x * z)`
-for all `x`, `y` and `z`, then `L x` and `quadratic R x` are self-adjoint for that map
-(`isSelfAdjoint_mulLeft` and `isSelfAdjoint_quadratic`). This applies in particular to
-the trace form of a finite-dimensional real Jordan algebra.
+If a module-valued bilinear map satisfies $`B(x \cdot y, z) = B(y, x \cdot z)` for all $`x`, $`y`
+and $`z`, then $`L(x)` and $`\operatorname{quadratic}(R, x)` are self-adjoint for that map
+({forward (full := TauCeti.Jordan.isSelfAdjoint_mulLeft)}`isSelfAdjoint_mulLeft` and
+{forward (full := TauCeti.Jordan.isSelfAdjoint_quadratic)}`isSelfAdjoint_quadratic`). This applies
+in particular to the trace form of a finite-dimensional real Jordan algebra.
 
-See Faraut and Korányi, *Analysis on Symmetric Cones*, §II.3 for the quadratic
+See Faraut and Korányi, _Analysis on Symmetric Cones_, §II.3 for the quadratic
 representation and §III.1 for the Euclidean setting.
 -/
 
@@ -33,9 +37,9 @@ variable (R : Type*) {J : Type*} [CommSemiring R]
 
 variable {R} [NonUnitalNonAssocSemiring J] [Module R J] [SMulCommClass R J J]
   {M : Type*} [AddCommMonoid M] [Module R M] {B : J →ₗ[R] J →ₗ[R] M} in
-/-- Left multiplication is self-adjoint for a module-valued bilinear map `B` with
-`B (x * y) z = B y (x * z)` for all `x`, `y` and `z`. When the product is commutative,
-this is associativity of `B`. -/
+/-- Left multiplication is self-adjoint for a module-valued bilinear map {lean}`B` with
+$`B(x \cdot y, z) = B(y, x \cdot z)` for all {lean}`x`, {lean}`y` and $`z`. When the product is
+commutative, this is associativity of {lean}`B`. -/
 theorem isSelfAdjoint_mulLeft (hB : ∀ x y z, B (x * y) z = B y (x * z)) (x : J) :
     B.IsSelfAdjoint (LinearMap.mulLeft R x) := by
   intro y z
@@ -80,9 +84,9 @@ theorem quadratic_smul [IsScalarTower R J J] (r : R) (x : J) :
 
 variable {R} {M : Type*} [AddCommMonoid M] [Module R M] {B : J →ₗ[R] J →ₗ[R] M}
 
-/-- The quadratic representation is self-adjoint for a module-valued bilinear map `B` with
-`B (x * y) z = B y (x * z)` for all `x`, `y` and `z`. When the product is commutative,
-this is associativity of `B`. -/
+/-- The quadratic representation is self-adjoint for a module-valued bilinear map {lean}`B` with
+$`B(x \cdot y, z) = B(y, x \cdot z)` for all {lean}`x`, {lean}`y` and $`z`. When the product is
+commutative, this is associativity of {lean}`B`. -/
 theorem isSelfAdjoint_quadratic (hB : ∀ x y z, B (x * y) z = B y (x * z)) (x : J) :
     B.IsSelfAdjoint (quadratic R x) := by
   intro y z
@@ -102,7 +106,7 @@ theorem quadratic_one : quadratic R (1 : J) = 1 := by
   ext y
   simp [quadratic_apply, two_smul]
 
-/-- Applying the quadratic representation of `x` to the unit gives the square of `x`. -/
+/-- Applying the quadratic representation of {lean}`x` to the unit gives the square of {lean}`x`. -/
 @[simp]
 theorem quadratic_apply_one (x : J) : quadratic R x 1 = x * x := by
   simp [quadratic_apply, two_smul]

@@ -7,33 +7,42 @@ module
 
 public import TauCeti.Algebra.Homology.Embedding.DownNatDownInt
 public import TauCeti.Algebra.Homology.MixedComplex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Mixed complexes graded by `ℕ`, extended by zero
+# Mixed complexes graded by $`\mathbb{N}`, extended by zero
 
 A mixed complex graded by the natural numbers, such as the normalized Hochschild complex of an
-algebra with Connes' operator, is a chain complex `K` indexed by `ℕ` with maps
-`B a b : K_a ⟶ K_b`, zero unless `b = a + 1`, such that `B ∘ B = 0`, `b B + B b = 0` in positive
-degrees and `b B = 0` from degree `0` to degree `0`. Extending `K` by zero into negative degrees
-(`HomologicalComplex.extend` along `ComplexShape.embeddingDownNatDownInt`, the inclusion
-`ℕ → ℤ`) and `B` by zero gives a mixed complex graded by `ℤ`, `TauCeti.MixedComplex.extendNat`.
-In degree `0` the relation `b B + B b = 0` becomes `b B = 0`, because the outgoing `b` lands in
-the zero object in degree `-1`.
+algebra with Connes' operator, is a chain complex $`K` indexed by $`\mathbb{N}` with maps
+$`B a b : K_a \longrightarrow K_b`, zero unless $`b = a + 1`, such that $`B \circ B = 0`,
+$`b B + B b = 0` in positive degrees and $`b B = 0` from degree $`0` to degree $`0`. Extending $`K`
+by zero into negative degrees ({name}`HomologicalComplex.extend` along
+{name}`ComplexShape.embeddingDownNatDownInt`, the inclusion $`\mathbb{N} \to \mathbb{Z}`) and
+{forward (full := TauCeti.MixedComplex.extendNatAux.B)}`B` by zero gives a mixed complex graded by
+$`\mathbb{Z}`, {forward}`TauCeti.MixedComplex.extendNat`. In degree $`0` the relation
+$`b B + B b = 0` becomes $`b B = 0`, because the outgoing $`b` lands in the zero object in degree
+$`-1`.
 
 ## Main definitions
 
-* `TauCeti.MixedComplex.extendNat`: the extension by zero of an `ℕ`-graded mixed complex.
+* {forward}`TauCeti.MixedComplex.extendNat`: the extension by zero of an $`\mathbb{N}`-graded mixed
+  complex.
 
 ## Main results
 
-* `TauCeti.MixedComplex.extendNat_complex`: its underlying `b`-complex is `K.extend`.
-* `TauCeti.MixedComplex.extendNat_B_natCast`: its operator `B` in natural degrees.
-* `TauCeti.MixedComplex.extendNat_B_of_neg_left`, `TauCeti.MixedComplex.extendNat_B_of_neg_right`:
-  its operator `B` vanishes on and into negative degrees.
+* {forward}`TauCeti.MixedComplex.extendNat_complex`: its underlying $`b`-complex is
+  {name}`HomologicalComplex.extend` of $`K` along {name}`ComplexShape.embeddingDownNatDownInt`.
+* {forward}`TauCeti.MixedComplex.extendNat_B_natCast`: its operator
+  {forward (full := TauCeti.MixedComplex.extendNatAux.B)}`B` in natural degrees.
+* {forward}`TauCeti.MixedComplex.extendNat_B_of_neg_left`,
+  {forward}`TauCeti.MixedComplex.extendNat_B_of_neg_right`: its operator
+  {forward (full := TauCeti.MixedComplex.extendNatAux.B)}`B` vanishes on and into negative degrees.
 
 ## References
 
-* M. Hoyois, *The homotopy fixed points of the circle action on Hochschild homology*,
+* M. Hoyois, _The homotopy fixed points of the circle action on Hochschild homology_,
   arXiv:1506.07123v2, §2, p. 5.
 -/
 
@@ -57,8 +66,8 @@ namespace extendNatAux
 
 variable (K : ChainComplex C ℕ) (BK : ∀ a b : ℕ, K.X a ⟶ K.X b)
 
-/-- Auxiliary definition for `TauCeti.MixedComplex.extendNat`: the extension of `B` by zero, on the
-degrees `Option ℕ` of `HomologicalComplex.extend`. -/
+/-- Auxiliary definition for {forward}`TauCeti.MixedComplex.extendNat`: the extension of {name}`B`
+by zero, on the degrees {lean}`Option ℕ` of {name}`HomologicalComplex.extend`. -/
 noncomputable def B : ∀ i j : Option ℕ, HomologicalComplex.extend.X K i ⟶
     HomologicalComplex.extend.X K j
   | some a, some b => BK a b
@@ -81,8 +90,8 @@ private lemma B_none_right (i j : Option ℕ) (hj : j = none) : B K BK i j = 0 :
   subst hj
   cases i <;> rfl
 
-/-- Auxiliary definition for `TauCeti.MixedComplex.extendNat`: the extension of `B` by zero, on the
-extended complex. -/
+/-- Auxiliary definition for {forward}`TauCeti.MixedComplex.extendNat`: the extension of {name}`B`
+by zero, on the extended complex. -/
 noncomputable def extendB (i j : ℤ) : (K.extend e).X i ⟶ (K.extend e).X j :=
   B K BK ((e).r i) ((e).r j)
 
@@ -113,10 +122,11 @@ section extendNat
 variable (K : ChainComplex C ℕ) (BK : ∀ a b : ℕ, K.X a ⟶ K.X b)
 
 open HomologicalComplex extendNatAux in
-/-- **Extension by zero of an `ℕ`-graded mixed complex.** A chain complex `K` indexed by `ℕ` with
-maps `B a b : K_a ⟶ K_b`, zero unless `b = a + 1`, such that `B ∘ B = 0`, `b B + B b = 0` in
-positive degrees and `b ∘ B = 0` from degree `0`, extends by zero to a mixed complex graded by
-`ℤ` whose underlying `b`-complex is `K.extend`. -/
+/-- *Extension by zero of an $`\mathbb{N}`-graded mixed complex.* A chain complex {lean}`K` indexed
+by $`\mathbb{N}` with maps $`B a b : K_a \longrightarrow K_b`, zero unless $`b = a + 1`, such that
+$`B \circ B = 0`, $`b B + B b = 0` in positive degrees and $`b \circ B = 0` from degree $`0`,
+extends by zero to a mixed complex graded by $`\mathbb{Z}` whose underlying $`b`-complex is
+{lean}`K.extend`. -/
 noncomputable def extendNat (shape_BK : ∀ a b, a + 1 ≠ b → BK a b = 0)
     (BK_BK : ∀ a b c, BK a b ≫ BK b c = 0)
     (d_BK_add_BK_d :
@@ -163,7 +173,7 @@ lemma extendNat_complex :
     (extendNat K BK shape_BK BK_BK d_BK_add_BK_d BK_d_zero).complex = K.extend e :=
   rfl
 
-/-- In natural degrees, `B` of `extendNat` is the given `B`. -/
+/-- In natural degrees, {name}`B` of {name}`extendNat` is the given {name}`B`. -/
 lemma extendNat_B_natCast (a b : ℕ) :
     (extendNat K BK shape_BK BK_BK d_BK_add_BK_d BK_d_zero).B a b =
       (K.extendXIso e (embeddingDownNatDownInt_f a)).hom ≫ BK a b ≫

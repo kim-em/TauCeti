@@ -11,34 +11,41 @@ public import Mathlib.Algebra.DirectSum.Module
 public import Mathlib.Basic.Real.Basic
 import TauCeti.Algebra.Lie.AdjointAction.Basic
 import TauCeti.Algebra.Lie.CartanInvolution.Spectral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The restricted root space decomposition
 
-Let `θ` be a Cartan involution of a real Lie algebra `𝔤₀` and `𝔞` an abelian subspace of the
-`-1`-eigenspace `𝔭` of `θ`. The operators `ad H`, `H ∈ 𝔞`, commute, and each is self-adjoint for
-the positive definite twisted Killing form `B_θ(x, y) = -B(x, θ y)`, hence diagonalizable over `ℝ`.
-So they are simultaneously diagonalizable, and `𝔤₀` is the internal direct sum of the restricted
-root spaces `𝔤_λ`, `λ ∈ 𝔞*`:
+Let $`\theta` be a Cartan involution of a real Lie algebra $`\mathfrak{g}_0` and $`\mathfrak{a}` an
+abelian subspace of the $`-1`-eigenspace $`\mathfrak{p}` of $`\theta`. The operators
+$`\operatorname{ad}(H)`, $`H \in \mathfrak{a}`, commute, and each is self-adjoint for the positive
+definite twisted Killing form $`B_{\theta}(x, y) = -B(x, \theta y)`, hence diagonalizable over
+$`\mathbb{R}`. So they are simultaneously diagonalizable, and $`\mathfrak{g}_0` is the internal
+direct sum of the restricted root spaces $`\mathfrak{g}_{\lambda}`, $`\lambda \in \mathfrak{a}^*`:
 
-`𝔤₀ = 𝔤_0 ⊕ ⨁_{λ ∈ Σ} 𝔤_λ`.
+$`\mathfrak{g}_0 = \mathfrak{g}_0 \oplus \bigoplus_{\lambda \in \Sigma} \mathfrak{g}_{\lambda}`.
 
 This is the direct route of Knapp's construction, which needs no group: only the joint eigenspaces
-of `ad 𝔞` for linear eigenvalue functions are nonzero, since `ad` is linear.
+of $`ad \mathfrak{a}` for linear eigenvalue functions are nonzero, since {name}`LieAlgebra.ad` is
+linear.
 
 ## Main results
 
-* `LieEquiv.IsCartanInvolution.iSup_restrictedRootSpace_eq_top`: the restricted root spaces of an
-  abelian subspace of `𝔭` span `𝔤₀`.
-* `LieEquiv.IsCartanInvolution.isNilpotent_ad_of_mem_restrictedRootSpace`: consequently `ad x`
-  is nilpotent for `x` in the restricted root space of a nonzero functional.
-* `LieEquiv.IsCartanInvolution.isInternal_restrictedRootSpace`: `𝔤₀` is their internal direct sum.
-* `LieEquiv.IsCartanInvolution.restrictedRootSpace_zero_sup_iSup_restrictedRoots_eq_top`:
-  `𝔤₀ = 𝔤_0 + ∑_{λ ∈ Σ} 𝔤_λ`.
+* {forward}`LieEquiv.IsCartanInvolution.iSup_restrictedRootSpace_eq_top`: the restricted root spaces
+  of an abelian subspace of $`\mathfrak{p}` span $`\mathfrak{g}_0`.
+* {forward}`LieEquiv.IsCartanInvolution.isNilpotent_ad_of_mem_restrictedRootSpace`: consequently
+  $`\operatorname{ad}(x)` is nilpotent for $`x` in the restricted root space of a nonzero
+  functional.
+* {forward}`LieEquiv.IsCartanInvolution.isInternal_restrictedRootSpace`: $`\mathfrak{g}_0` is their
+  internal direct sum.
+* {forward}`LieEquiv.IsCartanInvolution.restrictedRootSpace_zero_sup_iSup_restrictedRoots_eq_top`:
+  $`\mathfrak{g}_0 = \mathfrak{g}_0 + \sum_{\lambda \in \Sigma} \mathfrak{g}_{\lambda}`.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Chapter VI, §4.
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, 2nd ed., Chapter VI, §4.
 -/
 
 public section
@@ -51,9 +58,9 @@ open Submodule
 
 variable {L : Type*} [LieRing L] [LieAlgebra ℝ L] {θ : L ≃ₗ⁅ℝ⁆ L} {𝔞 : Submodule ℝ L}
 
-/-- **The restricted root spaces span.** For a Cartan involution `θ` of a real Lie algebra and an
-abelian subspace `𝔞` of `𝔭`, the restricted root spaces `𝔤_λ`, `λ ∈ 𝔞*`, span the Lie
-algebra. -/
+/-- *The restricted root spaces span.* For a Cartan involution {lean}`θ` of a real Lie algebra and
+an abelian subspace {lean}`𝔞` of $`\mathfrak{p}`, the restricted root spaces
+$`\mathfrak{g}_{\lambda}`, $`\lambda \in \mathfrak{a}^*`, span the Lie algebra. -/
 theorem iSup_restrictedRootSpace_eq_top (hθ : θ.IsCartanInvolution) (h𝔞 : 𝔞 ≤ θ.cartanP)
     (hab : ∀ x ∈ 𝔞, ∀ y ∈ 𝔞, ⁅x, y⁆ = 0) : ⨆ μ : Dual ℝ 𝔞, 𝔞.restrictedRootSpace μ = ⊤ := by
   have : FiniteDimensional ℝ L := hθ.finiteDimensional
@@ -67,8 +74,9 @@ theorem iSup_restrictedRootSpace_eq_top (hθ : θ.IsCartanInvolution) (h𝔞 : �
   obtain ⟨μ, rfl⟩ := exists_dual_eq_of_iInf_eigenspace_ne_bot hχ
   exact le_iSup_of_le μ restrictedRootSpace_eq_iInf.ge
 
-/-- For a Cartan involution `θ` of a real Lie algebra and an abelian subspace `𝔞` of `𝔭`, `ad x`
-is nilpotent for `x` in the restricted root space of a nonzero functional. -/
+/-- For a Cartan involution {lean}`θ` of a real Lie algebra and an abelian subspace {lean}`𝔞` of
+$`\mathfrak{p}`, {forward_lean}`ad x` is nilpotent for {lean}`x` in the restricted root space of a
+nonzero functional. -/
 theorem isNilpotent_ad_of_mem_restrictedRootSpace (hθ : θ.IsCartanInvolution)
     (h𝔞 : 𝔞 ≤ θ.cartanP) (hab : ∀ x ∈ 𝔞, ∀ y ∈ 𝔞, ⁅x, y⁆ = 0) {μ : Dual ℝ 𝔞} (hμ : μ ≠ 0)
     {x : L} (hx : x ∈ 𝔞.restrictedRootSpace μ) : IsNilpotent (ad ℝ L x) :=
@@ -77,17 +85,18 @@ theorem isNilpotent_ad_of_mem_restrictedRootSpace (hθ : θ.IsCartanInvolution)
     hμ hx
 
 open scoped Classical in
-/-- **The restricted root space decomposition.** For a Cartan involution `θ` of a real Lie algebra
-and an abelian subspace `𝔞` of `𝔭`, the Lie algebra is the internal direct sum of the restricted
-root spaces `𝔤_λ`, `λ ∈ 𝔞*`. -/
+/-- *The restricted root space decomposition.* For a Cartan involution {lean}`θ` of a real Lie
+algebra and an abelian subspace {lean}`𝔞` of $`\mathfrak{p}`, the Lie algebra is the internal direct
+sum of the restricted root spaces $`\mathfrak{g}_{\lambda}`, $`\lambda \in \mathfrak{a}^*`. -/
 theorem isInternal_restrictedRootSpace (hθ : θ.IsCartanInvolution) (h𝔞 : 𝔞 ≤ θ.cartanP)
     (hab : ∀ x ∈ 𝔞, ∀ y ∈ 𝔞, ⁅x, y⁆ = 0) : DirectSum.IsInternal 𝔞.restrictedRootSpace :=
   DirectSum.isInternal_submodule_of_iSupIndep_of_iSup_eq_top iSupIndep_restrictedRootSpace
     (hθ.iSup_restrictedRootSpace_eq_top h𝔞 hab)
 
-/-- **`𝔤₀ = 𝔤_0 + ∑_{λ ∈ Σ} 𝔤_λ`.** For a Cartan involution `θ` of a real Lie algebra and an
-abelian subspace `𝔞` of `𝔭`, the Lie algebra is spanned by the centralizer `𝔤_0` of `𝔞` and the
-restricted root spaces of the restricted roots. -/
+/-- *$`\mathfrak{g}_0 = \mathfrak{g}_0 + \sum_{\lambda \in \Sigma} \mathfrak{g}_{\lambda}`.* For a
+Cartan involution {lean}`θ` of a real Lie algebra and an abelian subspace {lean}`𝔞` of
+$`\mathfrak{p}`, the Lie algebra is spanned by the centralizer $`\mathfrak{g}_0` of {lean}`𝔞` and
+the restricted root spaces of the restricted roots. -/
 theorem restrictedRootSpace_zero_sup_iSup_restrictedRoots_eq_top (hθ : θ.IsCartanInvolution)
     (h𝔞 : 𝔞 ≤ θ.cartanP) (hab : ∀ x ∈ 𝔞, ∀ y ∈ 𝔞, ⁅x, y⁆ = 0) :
     𝔞.restrictedRootSpace 0 ⊔ ⨆ μ ∈ 𝔞.restrictedRoots, 𝔞.restrictedRootSpace μ = ⊤ := by

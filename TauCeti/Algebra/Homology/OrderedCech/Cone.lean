@@ -10,31 +10,37 @@ public import Mathlib.Algebra.Homology.Single
 public import TauCeti.Algebra.Homology.OrderedCech
 
 import TauCeti.Data.Finset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ordered Čech complex of a cone
 
-Let `F : (Finset ι)ᵒᵖ ⥤ C` be a functor on the finite sets of a linearly ordered type, and let `v`
-be an index such that adjoining `v` to a nonempty set `s` does not change the value of `F`: the
-restriction `F(s ∪ {v}) ⟶ F(s)` is an isomorphism. Then the ordered Čech complex of `F` is chain
-homotopy equivalent to `F({v})`, placed in degree `0`
-(`CategoryTheory.Functor.orderedCechHomotopyEquivOfVertex`).
+Let $`F \colon (\operatorname{Finset} \iota)^{\mathrm{op}} \to C` be a functor on the finite sets of
+a linearly ordered type, and let $`v` be an index such that adjoining $`v` to a nonempty set $`s`
+does not change the value of $`F`: the restriction $`F(s \cup \{v\}) \to F(s)` is an isomorphism.
+Then the ordered Čech complex of $`F` is chain homotopy equivalent to $`F(\{v\})`, placed in degree
+$`0` ({forward}`CategoryTheory.Functor.orderedCechHomotopyEquivOfVertex`).
 
-The contracting homotopy sends the summand `F(s)` to `± F(s ∪ {v})` through the inverse of the
-restriction, the cone with vertex `v`. The augmentation sends the summand `F({i})` to `F({v})`
-through `F({i}) ≅ F({i, v}) ⟶ F({v})`, so it is the identity on the summand `F({v})`
-(`CategoryTheory.Functor.orderedCechComplexι_orderedCechHomotopyEquivOfVertex_hom_f_zero`). Its
-section is the summand inclusion of `F({v})`
-(`CategoryTheory.Functor.orderedCechHomotopyEquivOfVertex_inv_f_zero`).
+The contracting homotopy sends the summand $`F(s)` to $`\pm F(s \cup \{v\})` through the inverse of
+the restriction, the cone with vertex $`v`. The augmentation sends the summand $`F(\{i\})` to
+$`F(\{v\})` through $`F(\{i\}) \cong F(\{i, v\}) \to F(\{v\})`, so it is the identity on the summand
+$`F(\{v\})`
+({forward}`CategoryTheory.Functor.orderedCechComplexι_orderedCechHomotopyEquivOfVertex_hom_f_zero`).
+Its section is the summand inclusion of $`F(\{v\})`
+({forward}`CategoryTheory.Functor.orderedCechHomotopyEquivOfVertex_inv_f_zero`).
 
-The argument adapts the cone of `TauCeti.freeCechHomotopyEquiv`
-(`TauCeti/Algebra/Homology/OrderedCech/Cover.lean`), where the vertex of the cone depends on the
-point of the cover.
+The argument adapts the cone of
+{name (scope := "TauCeti.Algebra.Homology.OrderedCech.Cover")}`TauCeti.freeCechHomotopyEquiv`
+({module -checked}`TauCeti.Algebra.Homology.OrderedCech.Cover`), where the vertex of the cone
+depends on the point of the cover.
 
 ## Main definitions
 
-* `CategoryTheory.Functor.orderedCechHomotopyEquivOfVertex F v hF`: the chain homotopy
-  equivalence between the ordered Čech complex of `F` and `F({v})` in degree `0`.
+* {forward}`CategoryTheory.Functor.orderedCechHomotopyEquivOfVertex` applied to $`F`, $`v` and
+  $`hF`: the chain homotopy equivalence between the ordered Čech complex of $`F` and $`F(\{v\})` in
+  degree $`0`.
 -/
 
 public section
@@ -56,12 +62,12 @@ namespace OrderedCechCone
 
 /-! ### The contracting homotopy
 
-The proof works with the summand inclusions `single F p t`, which are defined for every finite set
-`t` and vanish unless `t` has `p + 1` elements, so that sums over the elements of a set need no
-cardinality proofs. -/
+The proof works with the summand inclusions {name}`single` applied to $`F`, $`p` and $`t`, which are
+defined for every finite set $`t` and vanish unless $`t` has $`p + 1` elements, so that sums over
+the elements of a set need no cardinality proofs. -/
 
-/-- The inclusion of the summand `F(t)` in degree `p`; it vanishes when `t` does not have `p + 1`
-elements. -/
+/-- The inclusion of the summand $`F(t)` in degree {lean}`p`; it vanishes when {lean}`t` does not
+have $`p + 1` elements. -/
 private def single (p : ℕ) (t : Finset ι) : F.obj (op t) ⟶ F.orderedCechComplex.X p :=
   if ht : #t = p + 1 then F.orderedCechComplexι ⟨t, ht⟩ else 0
 
@@ -98,8 +104,8 @@ private lemma single_d {p : ℕ} {s : Finset ι} (hs : #s = p + 1 + 1) :
 
 variable (v : ι) (hF : ∀ s : Finset ι, s.Nonempty → IsIso (F.map (homOfLE (subset_insert v s)).op))
 
-/-- The inverse `F(s) ⟶ F(s ∪ {v})` of the restriction for a nonempty set `s`, and zero for the
-empty set. -/
+/-- The inverse $`F(s) \to F(s \cup \{v\})` of the restriction for a nonempty set {lean}`s`, and
+zero for the empty set. -/
 private def cone (s : Finset ι) : F.obj (op s) ⟶ F.obj (op (insert v s)) :=
   if h : s.Nonempty then
     haveI := hF s h
@@ -124,14 +130,14 @@ private lemma cone_map_insert {s t : Finset ι} (h : t ⊆ s) (ht : t.Nonempty) 
   conv_rhs => rw [← Category.id_comp (F.map _), ← cone_map F v hF (ht.mono h), Category.assoc,
     ← F.map_comp, ← op_comp, homOfLE_comp]
 
-/-- When `v ∈ s` the cone is the identity of `F(s) = F(s ∪ {v})`. -/
+/-- When $`v \in s` the cone is the identity of $`F(s) = F(s \cup \{v\})`. -/
 private lemma cone_single_of_mem {p : ℕ} {s : Finset ι} (hs : s.Nonempty) (hc : v ∈ s) :
     cone F v hF s ≫ single F p (insert v s) = single F p s := by
   rw [← map_single_of_eq F (subset_insert v s) (insert_eq_of_mem hc).symm, ← Category.assoc,
     cone_map F v hF hs, Category.id_comp]
 
-/-- The components of the contracting homotopy: the summand `F(s)` goes to `± F(s ∪ {v})`. The
-sign makes `v` the vertex of a cone. -/
+/-- The components of the contracting homotopy: the summand $`F(s)` goes to $`\pm F(s \cup \{v\})`.
+The sign makes {lean}`v` the vertex of a cone. -/
 private def homotopy (p j : ℕ) : F.orderedCechComplex.X p ⟶ F.orderedCechComplex.X j :=
   F.orderedCechComplexDesc fun s ↦ ((-1 : ℤ) ^ #{k ∈ s.val | k < v}) •
     (cone F v hF s.val ≫ single F j (insert v s.val))
@@ -141,8 +147,9 @@ private lemma single_homotopy {p : ℕ} (j : ℕ) {s : Finset ι} (hs : #s = p +
       ((-1 : ℤ) ^ #{k ∈ s | k < v}) • (cone F v hF s ≫ single F j (insert v s)) := by
   rw [single_of_card_eq F hs, homotopy, ι_orderedCechComplexDesc]
 
-/-- The sum `∑ₖ ± F((s ∖ {k}) ∪ {v})` over `k ∈ s`, which is both the homotopy after the
-differential on `F(s)` and the remainder of the differential after the homotopy. -/
+/-- The sum $`\sum_k \pm F((s \setminus \{k\}) \cup \{v\})` over $`k \in s`, which is both the
+homotopy after the differential on $`F(s)` and the remainder of the differential after the homotopy.
+-/
 private def coneFace (p : ℕ) (s : Finset ι) : F.obj (op s) ⟶ F.orderedCechComplex.X p :=
   ∑ k ∈ s, ((-1 : ℤ) ^ #{j ∈ s | j < k} * (-1) ^ #{j ∈ s.erase k | j < v}) •
     (cone F v hF s ≫ F.map (homOfLE (insert_subset_insert v (erase_subset k s))).op ≫
@@ -197,8 +204,8 @@ private lemma coneFace_of_mem {p : ℕ} {s : Finset ι} (hs : #s = p + 1) (hc : 
       comp_zero, comp_zero, smul_zero]
   · exact fun h ↦ (h hc).elim
 
-/-- The map `F({i}) ≅ F({i, v}) ⟶ F({v})` for a singleton `s = {i}`, and more generally the
-restriction to `F({v})` after the cone. -/
+/-- The map $`F(\{i\}) \cong F(\{i, v\}) \to F(\{v\})` for a singleton $`s = \{i\}`, and more
+generally the restriction to $`F(\{v\})` after the cone. -/
 private def toVertex (s : Finset ι) : F.obj (op s) ⟶ F.obj (op {v}) :=
   cone F v hF s ≫ F.map (homOfLE (singleton_subset_iff.2 (mem_insert_self v s))).op
 
@@ -212,7 +219,7 @@ omit [HasCoproducts.{w} C] in
 private lemma toVertex_singleton : toVertex F v hF {v} = 𝟙 _ :=
   cone_map F v hF (singleton_nonempty v)
 
-/-- In degree `0` the cone face of `F({i})` is the restriction to the summand `F({v})`. -/
+/-- In degree $`0` the cone face of $`F(\{i\})` is the restriction to the summand $`F(\{v\})`. -/
 private lemma coneFace_zero {s : Finset ι} (hs : #s = 0 + 1) :
     coneFace F v hF 0 s = toVertex F v hF s ≫ single F 0 {v} := by
   obtain ⟨i, rfl⟩ := card_eq_one.1 hs
@@ -220,7 +227,7 @@ private lemma coneFace_zero {s : Finset ι} (hs : #s = 0 + 1) :
     (by rw [erase_singleton, insert_empty]), toVertex, Category.assoc]
   simp [filter_singleton]
 
-/-- The augmentation in degree `0`, sending the summand `F({i})` to `F({v})`. -/
+/-- The augmentation in degree $`0`, sending the summand $`F(\{i\})` to $`F(\{v\})`. -/
 private def augmentationX : F.orderedCechComplex.X 0 ⟶ F.obj (op {v}) :=
   F.orderedCechComplexDesc fun s ↦ toVertex F v hF s.val
 
@@ -247,11 +254,11 @@ private lemma d_augmentationX : F.orderedCechComplex.d 1 0 ≫ augmentationX F v
 
 variable [HasZeroObject C]
 
-/-- The augmentation of the ordered Čech complex onto `F({v})`, placed in degree `0`. -/
+/-- The augmentation of the ordered Čech complex onto $`F(\{v\})`, placed in degree $`0`. -/
 private def augmentation : F.orderedCechComplex ⟶ (ChainComplex.single₀ C).obj (F.obj (op {v})) :=
   (ChainComplex.toSingle₀Equiv _ _).symm ⟨augmentationX F v hF, d_augmentationX F v hF⟩
 
-/-- The section of the augmentation: `F({v})` is the summand of `{v}`. -/
+/-- The section of the augmentation: $`F(\{v\})` is the summand of {lean}`({v} : Finset ι)`. -/
 private def coneSection : (ChainComplex.single₀ C).obj (F.obj (op {v})) ⟶ F.orderedCechComplex :=
   (ChainComplex.fromSingle₀Equiv _ _).symm (single F 0 {v})
 
@@ -307,10 +314,10 @@ open OrderedCechCone
 
 variable [HasZeroObject C]
 
-/-- **The ordered Čech complex of a cone is contractible onto its vertex.** If adjoining the index
-`v` to a nonempty set `s` does not change the value of `F`, in that the restriction
-`F(s ∪ {v}) ⟶ F(s)` is an isomorphism, then the ordered Čech complex of `F` is chain homotopy
-equivalent to `F({v})`, placed in degree `0`. -/
+/-- *The ordered Čech complex of a cone is contractible onto its vertex.* If adjoining the index
+{lean}`v` to a nonempty set $`s` does not change the value of {lean}`F`, in that the restriction
+$`F(s \cup \{v\}) \to F(s)` is an isomorphism, then the ordered Čech complex of {lean}`F` is chain
+homotopy equivalent to $`F(\{v\})`, placed in degree $`0`. -/
 def orderedCechHomotopyEquivOfVertex (v : ι)
     (hF : ∀ s : Finset ι, s.Nonempty → IsIso (F.map (homOfLE (subset_insert v s)).op)) :
     HomotopyEquiv F.orderedCechComplex ((ChainComplex.single₀ C).obj (F.obj (op {v}))) where
@@ -321,9 +328,9 @@ def orderedCechHomotopyEquivOfVertex (v : ι)
       (Homotopy.nullHomotopy' _))).symm
   homotopyInvHomId := Homotopy.ofEq (coneSectioncomp_augmentation F v hF)
 
-/-- The homotopy equivalence `Functor.orderedCechHomotopyEquivOfVertex` is the identity on the
-summand `F({v})` of the degree `0` term, followed by the identification of `F({v})` with the degree
-`0` term of the single complex. -/
+/-- The homotopy equivalence {name}`Functor.orderedCechHomotopyEquivOfVertex` is the identity on the
+summand $`F(\{v\})` of the degree $`0` term, followed by the identification of $`F(\{v\})` with the
+degree $`0` term of the single complex. -/
 @[reassoc (attr := simp)]
 lemma orderedCechComplexι_orderedCechHomotopyEquivOfVertex_hom_f_zero (v : ι)
     (hF : ∀ s : Finset ι, s.Nonempty → IsIso (F.map (homOfLE (subset_insert v s)).op)) :
@@ -334,8 +341,8 @@ lemma orderedCechComplexι_orderedCechHomotopyEquivOfVertex_hom_f_zero (v : ι)
     ← single_of_card_eq F (card_singleton v)]
   exact (single_augmentation_f_zero F v hF (card_singleton v)).trans (toVertex_singleton F v hF)
 
-/-- The inverse of the homotopy equivalence `Functor.orderedCechHomotopyEquivOfVertex` is, in
-degree `0`, the inclusion of the summand `F({v})`. -/
+/-- The inverse of the homotopy equivalence {name}`Functor.orderedCechHomotopyEquivOfVertex` is, in
+degree $`0`, the inclusion of the summand $`F(\{v\})`. -/
 @[simp, reassoc]
 lemma orderedCechHomotopyEquivOfVertex_inv_f_zero (v : ι)
     (hF : ∀ s : Finset ι, s.Nonempty → IsIso (F.map (homOfLE (subset_insert v s)).op)) :

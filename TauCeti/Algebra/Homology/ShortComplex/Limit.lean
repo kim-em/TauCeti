@@ -12,6 +12,9 @@ public import Mathlib.Algebra.Homology.HomologicalComplexLimits
 public import Mathlib.Algebra.Homology.QuasiIso
 public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Basic
 public import TauCeti.Algebra.Homology.ShortComplex.PreservesHomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homology and exact limits
@@ -22,41 +25,49 @@ quasi-isomorphisms is a quasi-isomorphism when limits of that shape are exact.
 
 ## Main results
 
-* `TauCeti.shortComplexHomologyFunctor_preservesLimitsOfShape`: homology of short complexes
+* {forward}`TauCeti.shortComplexHomologyFunctor_preservesLimitsOfShape`: homology of short complexes
   preserves limits of any exact shape.
-* `TauCeti.homologicalComplexShortComplexFunctor_preservesLimitsOfShape`: the short complex
+* {forward}`TauCeti.homologicalComplexShortComplexFunctor_preservesLimitsOfShape`: the short complex
   associated to a homological complex preserves all existing limits.
-* `TauCeti.homologicalComplexHomologyFunctor_preservesLimitsOfShape`: homology of homological
-  complexes preserves limits of any exact shape.
-* `TauCeti.quasiIso_limMap`: a limit of quasi-isomorphisms of homological complexes is a
+* {forward}`TauCeti.homologicalComplexHomologyFunctor_preservesLimitsOfShape`: homology of
+  homological complexes preserves limits of any exact shape.
+* {forward}`TauCeti.quasiIso_limMap`: a limit of quasi-isomorphisms of homological complexes is a
   quasi-isomorphism when limits of that shape are exact.
-* `TauCeti.quasiIso_pi_map`: a product of quasi-isomorphisms of homological complexes is a
+* {forward}`TauCeti.quasiIso_pi_map`: a product of quasi-isomorphisms of homological complexes is a
   quasi-isomorphism when products of that shape are exact.
 
 ## Implementation notes
 
-A diagram `F : J ⥤ ShortComplex C` corresponds under `ShortComplex.functorEquivalence` to a short
-complex `S` of diagrams. The limiting cone used here is the image of `S` under
-`lim : (J ⥤ C) ⥤ C`, with legs assembled from the counit of that equivalence. Working with the
-counit rather than with the definitional identification of this cone with `ShortComplex.limitCone`
-keeps every intermediate statement well typed for `rw` and `simp`: in a general category, unlike in
-a concrete one, neither the unit laws nor associativity hold definitionally, so the composites
-appearing here cannot be manipulated by `rfl` alone.
+A diagram $`F : J \rightsquigarrow \operatorname{ShortComplex}(C)` corresponds under
+{name (full := CategoryTheory.ShortComplex.functorEquivalence)}`ShortComplex.functorEquivalence` to
+a short complex $`S` of diagrams. The limiting cone used here is the image of $`S` under
+{name (full := CategoryTheory.Limits.lim)}`lim`, a functor from $`J`-indexed diagrams in $`C` to
+$`C`,, with legs assembled from the counit of that equivalence. Working with the counit rather than
+with the definitional identification of this cone with
+{name (full := CategoryTheory.ShortComplex.limitCone)}`ShortComplex.limitCone` keeps every
+intermediate statement well typed for {tactic}`rw` and {tactic}`simp`: in a general category, unlike
+in a concrete one, neither the unit laws nor associativity hold definitionally, so the composites
+appearing here cannot be manipulated by {name}`rfl` alone.
 
-Exactness of `J`-shaped limits makes `lim` preserve homology, identifying the homology of this cone
-with the chosen limit of the pointwise homology diagram.
+Exactness of $`J`-shaped limits makes $`\lim` preserve homology, identifying the homology of this
+cone with the chosen limit of the pointwise homology diagram.
 
 ## Sources
 
-This file is the exact-limit dual of `TauCeti/Algebra/Homology/ShortComplex/Colimit`, and follows
-that file's exact-colimit construction step for step. The formal inputs are Joël Riou's short
-complex API in Mathlib — `ShortComplex.functorEquivalence` in
-`Mathlib/Algebra/Homology/ShortComplex/FunctorEquivalence`, `ShortComplex.isLimitOfIsLimitπ` in
-`Mathlib/Algebra/Homology/ShortComplex/Limits`, `ShortComplex.mapHomologyIso` and
-`NatTrans.app_homology` in `Mathlib/Algebra/Homology/ShortComplex/PreservesHomology` and
-`Mathlib/Algebra/Homology/ShortComplex/HomologicalComplex` — together with the exactness class
-`HasExactLimitsOfShape` of Dagur Asgeirsson, Isaac Hernando, Coleton Kotch and Adam Topaz in
-`Mathlib/CategoryTheory/Abelian/GrothendieckAxioms/Basic`.
+This file is the exact-limit dual of TauCeti.Algebra.Homology.ShortComplex.Colimit, and follows that
+file's exact-colimit construction step for step. The formal inputs are Joël Riou's short complex API
+in Mathlib —
+{name (full := CategoryTheory.ShortComplex.functorEquivalence)}`ShortComplex.functorEquivalence` in
+{module}`Mathlib.Algebra.Homology.ShortComplex.FunctorEquivalence`,
+{name (full := CategoryTheory.ShortComplex.isLimitOfIsLimitπ)}`ShortComplex.isLimitOfIsLimitπ` in
+{module}`Mathlib.Algebra.Homology.ShortComplex.Limits`,
+{name (full := CategoryTheory.ShortComplex.mapHomologyIso)}`ShortComplex.mapHomologyIso` and
+{name (full := CategoryTheory.NatTrans.app_homology)}`NatTrans.app_homology` in
+{module}`Mathlib.Algebra.Homology.ShortComplex.PreservesHomology` and
+{module}`Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex` — together with the exactness
+class {name (full := CategoryTheory.HasExactLimitsOfShape)}`HasExactLimitsOfShape` of Dagur
+Asgeirsson, Isaac Hernando, Coleton Kotch and Adam Topaz in
+{module}`Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Basic`.
 -/
 
 public section
@@ -89,8 +100,8 @@ private theorem lim_π_comp_mapNatTrans_evaluation
       evaluation_map_app, lim.π_app] <;>
     exact limit.w _ f
 
-/-- The cone on `F : J ⥤ ShortComplex C` obtained by applying `lim` to the associated short
-complex of diagrams. -/
+/-- The cone on {lean}`F : J ⥤ ShortComplex C` obtained by applying {name}`lim` to the associated
+short complex of diagrams. -/
 private noncomputable def shortComplexLimCone (F : J ⥤ ShortComplex C) : Cone F where
   pt := ((ShortComplex.functorEquivalence J C).inverse.obj F).map lim
   π :=
@@ -104,9 +115,9 @@ private noncomputable def shortComplexLimCone (F : J ⥤ ShortComplex C) : Cone 
           ← Category.assoc]
         exact congrArg (· ≫ _) (lim_π_comp_mapNatTrans_evaluation F f).symm }
 
-/-- The cone `shortComplexLimCone F` is limiting: each of its three components is the chosen limit
-cone of the corresponding diagram in `C`, up to the identities contributed by the counit of
-`ShortComplex.functorEquivalence`. -/
+/-- The cone {lean}`shortComplexLimCone F` is limiting: each of its three components is the chosen
+limit cone of the corresponding diagram in {lean}`C`, up to the identities contributed by the counit
+of {name}`ShortComplex.functorEquivalence`. -/
 private noncomputable def isLimitShortComplexLimCone (F : J ⥤ ShortComplex C) :
     IsLimit (shortComplexLimCone F) :=
   ShortComplex.isLimitOfIsLimitπ _
@@ -156,8 +167,8 @@ private theorem shortComplexHomologyLimit_compatibility
   rw [ShortComplex.homologyMap_comp, ← Category.assoc, ← Category.assoc,
     shortComplex_mapHomologyIso_limit]
 
-/-- Homology of the limit cone `shortComplexLimCone F` is the chosen limit of the pointwise
-homology diagram of `F`. -/
+/-- Homology of the limit cone {lean}`shortComplexLimCone F` is the chosen limit of the pointwise
+homology diagram of {lean}`F`. -/
 private noncomputable def shortComplexHomologyLimitConeIso (F : J ⥤ ShortComplex C) :
     (Cone.postcompose (ShortComplex.homologyDiagramIso F).inv).obj
         (limit.cone ((ShortComplex.functorEquivalence J C).inverse.obj F).homology) ≅
@@ -207,9 +218,9 @@ instance homologicalComplexHomologyFunctor_preservesLimitsOfShape :
 
 variable {c}
 
-/-- **Limits of quasi-isomorphisms.** If limits of shape `J` are exact, a morphism of `J`-shaped
-diagrams of homological complexes which is a quasi-isomorphism at every index induces a
-quasi-isomorphism on limits: homology commutes with these limits. -/
+/-- *Limits of quasi-isomorphisms.* If limits of shape {lean}`J` are exact, a morphism of
+{lean}`J`-shaped diagrams of homological complexes which is a quasi-isomorphism at every index
+induces a quasi-isomorphism on limits: homology commutes with these limits. -/
 theorem quasiIso_limMap {F G : J ⥤ HomologicalComplex C c} (φ : F ⟶ G)
     (hφ : ∀ j, QuasiIso (φ.app j)) : QuasiIso (limMap φ) := by
   rw [quasiIso_iff]
@@ -226,7 +237,7 @@ theorem quasiIso_limMap {F G : J ⥤ HomologicalComplex C c} (φ : F ⟶ G)
 
 end
 
-/-- **Products of quasi-isomorphisms.** If products indexed by `β` are exact, the product of a
+/-- *Products of quasi-isomorphisms.* If products indexed by {lean}`β` are exact, the product of a
 family of quasi-isomorphisms of homological complexes is a quasi-isomorphism. -/
 theorem quasiIso_pi_map [Abelian C] {I : Type*} {c : ComplexShape I}
     {β : Type w} [HasLimitsOfShape (Discrete β) C]

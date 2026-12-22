@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Algebra.Unitization.NonAssoc
 public import Mathlib.Algebra.Jordan.Basic
 import TauCeti.Algebra.Group.Action.Basic
 
+set_option doc.verso true
+
 /-!
 # Adjoining a unit to a Jordan algebra
 

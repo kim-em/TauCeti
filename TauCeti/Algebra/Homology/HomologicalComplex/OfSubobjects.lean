@@ -11,22 +11,26 @@ public import Mathlib.CategoryTheory.Subobject.Limits
 
 import Mathlib.CategoryTheory.Abelian.Refinements
 import TauCeti.CategoryTheory.Abelian.ImageSubobject
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subcomplexes from subobjects of the terms
 
-Let `K` be a homological complex and let `S i` be a subobject of `K.X i` for every index `i`,
-such that every differential `K.d i j` maps `S i` into `S j`. Then
-`HomologicalComplex.ofSubobjects K S hS` is the complex with terms `S i` and the restricted
-differentials, and `HomologicalComplex.ofSubobjectsι K S hS` is its inclusion into `K`, a
-monomorphism of complexes. A morphism of complexes into `K` whose components factor through the
-subobjects `S i` lifts uniquely to this subcomplex (`HomologicalComplex.ofSubobjectsLift`).
+Let $`K` be a homological complex and let $`S(i)` be a subobject of the term $`K_i` for every
+index $`i`, such that every differential $`d_{i j}` maps $`S(i)` into $`S(j)`. Then
+{forward}`HomologicalComplex.ofSubobjects` applied to $`K`, $`S` and hS is the complex with terms
+$`S(i)` and the restricted differentials, and {forward}`HomologicalComplex.ofSubobjectsι` applied
+to the same data is its inclusion into $`K`, a monomorphism of complexes. A morphism of complexes
+into $`K` whose components factor through the subobjects $`S(i)` lifts uniquely to this subcomplex
+({forward}`HomologicalComplex.ofSubobjectsLift`).
 
-In an abelian category, this subcomplex is exact in degree `j` exactly when the intersection of
-`S j` with the cycles of `K` is contained in the image of `S i` under the differential
-(`HomologicalComplex.exactAt_ofSubobjects_iff`). In terms of generalized elements, every cycle of
-`K` in `S j` is the differential of an element of `S i` up to an epimorphic refinement. This is
-how acyclic subcomplexes are built degree by degree.
+In an abelian category, this subcomplex is exact in degree $`j` exactly when the intersection of
+$`S(j)` with the cycles of $`K` is contained in the image of $`S(i)` under the differential
+({forward}`HomologicalComplex.exactAt_ofSubobjects_iff`). In terms of generalized elements, every
+cycle of $`K` in $`S(j)` is the differential of an element of $`S(i)` up to an epimorphic
+refinement. This is how acyclic subcomplexes are built degree by degree.
 -/
 
 public section
@@ -51,8 +55,8 @@ private lemma factors_arrow_comp_d_of_subobjects (i j : ι) :
   · rw [K.shape i j h, comp_zero]
     exact Subobject.factors_zero
 
-/-- The subcomplex of `K` whose terms are the subobjects `S i`, when every differential `K.d i j`
-maps `S i` into `S j`. -/
+/-- The subcomplex of {lean}`K` whose terms are the subobjects $`S(i)`, when every differential
+$`d_{i j}` maps $`S(i)` into $`S(j)`. -/
 noncomputable def ofSubobjects : HomologicalComplex C c where
   X i := S i
   d i j := (S j).factorThru _ (K.factors_arrow_comp_d_of_subobjects S hS i j)
@@ -63,11 +67,11 @@ noncomputable def ofSubobjects : HomologicalComplex C c where
     ext
     simp
 
-/-- The terms of `K.ofSubobjects S hS` are the subobjects `S i`. -/
+/-- The terms of {lean}`K.ofSubobjects S hS` are the subobjects {lean}`S i`. -/
 noncomputable def ofSubobjectsXIso (i : ι) : (K.ofSubobjects S hS).X i ≅ (S i : C) :=
   Iso.refl _
 
-/-- The inclusion of the subcomplex `K.ofSubobjects S hS` into `K`. -/
+/-- The inclusion of the subcomplex {lean}`K.ofSubobjects S hS` into {lean}`K`. -/
 noncomputable def ofSubobjectsι : K.ofSubobjects S hS ⟶ K where
   f i := (S i).arrow
   comm' i j _ := by simp [ofSubobjects]
@@ -90,8 +94,8 @@ instance : Mono (K.ofSubobjectsι S hS) :=
   mono_of_mono_f _ inferInstance
 
 variable {K S} in
-/-- A morphism of complexes `f : L ⟶ K` whose components factor through the subobjects `S i`
-lifts to the subcomplex `K.ofSubobjects S hS`. -/
+/-- A morphism of complexes $`f : L \longrightarrow K` whose components factor through the
+subobjects $`S(i)` lifts to the subcomplex {lean}`K.ofSubobjects S hS`. -/
 noncomputable def ofSubobjectsLift {L : HomologicalComplex C c} (f : L ⟶ K)
     (hf : ∀ i, (S i).Factors (f.f i)) : L ⟶ K.ofSubobjects S hS where
   f i := (S i).factorThru _ (hf i) ≫ (K.ofSubobjectsXIso S hS i).inv
@@ -106,8 +110,8 @@ lemma ofSubobjectsLift_ofSubobjectsι {L : HomologicalComplex C c} (f : L ⟶ K)
   ext i
   simp [ofSubobjectsLift]
 
-/-- The lift `ofSubobjectsLift hS f hf` is the unique morphism whose composite with the
-inclusion `K.ofSubobjectsι S hS` is `f`. -/
+/-- The lift {lean}`ofSubobjectsLift hS f hf` is the unique morphism whose composite with the
+inclusion {lean}`K.ofSubobjectsι S hS` is {lean}`f`. -/
 lemma ofSubobjectsLift_unique {L : HomologicalComplex C c} (f : L ⟶ K)
     (hf : ∀ i, (S i).Factors (f.f i)) (g : L ⟶ K.ofSubobjects S hS)
     (hg : g ≫ K.ofSubobjectsι S hS = f) : g = ofSubobjectsLift hS f hf := by
@@ -124,8 +128,9 @@ end HasZeroMorphisms
 variable [Abelian C] (K : HomologicalComplex C c) (S : ∀ i, Subobject (K.X i))
   (hS : ∀ i j, c.Rel i j → (S j).Factors ((S i).arrow ≫ K.d i j))
 
-/-- The subcomplex `K.ofSubobjects S hS` is exact in degree `j` if and only if the intersection
-of `S j` with the cycles of `K` is contained in the image of `S i` under the differential. -/
+/-- The subcomplex {lean}`K.ofSubobjects S hS` is exact in degree {lean}`j` if and only if the
+intersection of {lean}`S j` with the cycles of {lean}`K` is contained in the image of {lean}`S i`
+under the differential. -/
 lemma exactAt_ofSubobjects_iff {i j k : ι} (hij : c.Rel i j) (hjk : c.Rel j k) :
     (K.ofSubobjects S hS).ExactAt j ↔
       S j ⊓ kernelSubobject (K.d j k) ≤ (Subobject.exists (K.d i j)).obj (S i) := by

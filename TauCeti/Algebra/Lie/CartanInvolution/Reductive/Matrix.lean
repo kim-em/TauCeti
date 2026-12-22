@@ -9,28 +9,35 @@ public import TauCeti.Algebra.Lie.CartanInvolution.Matrix
 public import TauCeti.Algebra.Lie.CartanInvolution.Reductive.Basic
 import TauCeti.Algebra.Lie.Reductive.AdjointClosed
 import TauCeti.Algebra.Lie.Solvable.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lie algebras of matrices closed under conjugate transpose are reductive
 
-Let `𝕜` be `ℝ` or `ℂ` and let `L` be a real Lie subalgebra of `𝔤𝔩_n(𝕜)` closed under conjugate
-transpose. For the inner product `⟪X, Y⟫ = Re tr(X Yᴴ)` the adjoint of `ad X` is `ad Xᴴ`
-(`LieSubalgebra.isAdjointPair_reTraceForm_ad`), so the reductivity criterion for forms closed under
-adjoints (`LinearMap.BilinForm.hasTrivialRadical_derivedSeries_one_of_adjointClosed`) shows that
-the derived algebra `⁅L, L⁆` has trivial radical. As a Lie subalgebra of `𝔤𝔩_n(𝕜)`, `⁅L, L⁆` is
-again closed under conjugate transpose, so `X ↦ -Xᴴ` is a Cartan involution of it (Knapp,
-Prop. 6.28, `LieSubalgebra.isCartanInvolution_restrictNegConjTranspose`).
+Let $`\mathbb{k}` be $`\mathbb{R}` or $`\mathbb{C}` and let $`L` be a real Lie subalgebra of
+$`\mathfrak{gl}_n(\mathbb{k})` closed under conjugate transpose. For the inner product
+$`\langle X, Y\rangle = \operatorname{Re}\operatorname{tr}(X Y^H)` the adjoint of
+$`\operatorname{ad}(X)` is $`\operatorname{ad}(X^H)`
+({name}`LieSubalgebra.isAdjointPair_reTraceForm_ad`), so the reductivity criterion for forms closed
+under adjoints ({name}`LinearMap.BilinForm.hasTrivialRadical_derivedSeries_one_of_adjointClosed`)
+shows that the derived algebra $`[L, L]` has trivial radical. As a Lie subalgebra of
+$`\mathfrak{gl}_n(\mathbb{k})`, $`[L, L]` is again closed under conjugate transpose, so
+$`X \mapsto -X^H` is a Cartan involution of it (Knapp, Prop. 6.28,
+{name}`LieSubalgebra.isCartanInvolution_restrictNegConjTranspose`).
 
-Hence `X ↦ -Xᴴ` is a reductive Cartan involution of `L`
-(`LieSubalgebra.isReductiveCartanInvolution_restrictNegConjTranspose`). Through the API of
-`LieEquiv.IsReductiveCartanInvolution`, `L` is reductive and splits as `L = 𝔷(L) ⊕ ⁅L, L⁆` with
-`⁅L, L⁆` semisimple. For `𝕜 = ℝ` this applies to every Lie algebra of real matrices closed under
-transposition, with `θ X = -Xᵀ`, such as the Lie algebra of a closed subgroup of `GL(n, ℝ)` stable
-under transposition.
+Hence $`X \mapsto -X^H` is a reductive Cartan involution of $`L`
+({forward}`LieSubalgebra.isReductiveCartanInvolution_restrictNegConjTranspose`). Through the API of
+{name}`LieEquiv.IsReductiveCartanInvolution`, $`L` is reductive and splits as
+$`L = \mathfrak{z}(L) \oplus [L, L]` with $`[L, L]` semisimple. For $`\mathbb{k} = \mathbb{R}` this
+applies to every Lie algebra of real matrices closed under transposition, with $`\theta X = -X^T`,
+such as the Lie algebra of a closed subgroup of $`\operatorname{GL}(n, \mathbb{R})` stable under
+transposition.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Progress in Mathematics 140,
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, 2nd ed., Progress in Mathematics 140,
   Birkhäuser, 2002, Chapter I, §8, Chapter VI, §2, Proposition 6.28, and Chapter VII, §2.
 -/
 
@@ -48,8 +55,9 @@ variable {𝕜 n : Type*} [RCLike 𝕜] [Fintype n] [DecidableEq n]
   (L : LieSubalgebra ℝ (Matrix n n 𝕜)) (hL : ∀ X ∈ L, Xᴴ ∈ L)
 include hL
 
-/-- On a real Lie subalgebra of `𝔤𝔩_n(𝕜)` closed under conjugate transpose, the adjoint of every
-`ad x` for `Re tr(X Yᴴ)` is the inner derivation `ad xᴴ`. -/
+/-- On a real Lie subalgebra of $`\mathfrak{gl}_n(\mathbb{k})` closed under conjugate transpose, the
+adjoint of every {forward_lean}`ad x` for $`\operatorname{Re}\operatorname{tr}(X Y^H)` is the inner
+derivation $`\operatorname{ad}(x^H)`. -/
 private theorem exists_isAdjointPair_reTraceForm (x : L) :
     ∃ x' : L, LinearMap.IsAdjointPair L.reTraceForm L.reTraceForm
       (LieModule.toEnd ℝ L L x') (LieModule.toEnd ℝ L L x) := by
@@ -59,9 +67,9 @@ private theorem exists_isAdjointPair_reTraceForm (x : L) :
   rw [hx] at h
   exact ⟨_, h⟩
 
-/-- **A real Lie algebra of matrices closed under conjugate transpose is reductive**: `X ↦ -Xᴴ`
-is a reductive Cartan involution of it, that is, its restriction to `⁅L, L⁆` is a Cartan
-involution. -/
+/-- *A real Lie algebra of matrices closed under conjugate transpose is reductive*:
+$`X \mapsto -X^H` is a reductive Cartan involution of it, that is, its restriction to $`[L, L]` is a
+Cartan involution. -/
 theorem isReductiveCartanInvolution_restrictNegConjTranspose :
     (L.restrictNegConjTranspose hL).IsReductiveCartanInvolution := by
   set D := derivedSeries ℝ L 1

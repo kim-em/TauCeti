@@ -10,103 +10,129 @@ public import Mathlib.Algebra.Homology.HomotopyCategory.Pretriangulated
 public import TauCeti.Algebra.Homology.HomotopyCategory.HomComplex.Basic
 public import TauCeti.Algebra.Homology.HomotopyCofiber
 public import TauCeti.Algebra.Homology.Homotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mapping cones and homotopy equivalences
 
-The standard null-homotopy of `f ≫ mappingCone.inr f` has components given by
-`mappingCone.inl f`. This file exposes that homotopy and the component formulas relating
-Mathlib's mapping-cone API to its underlying homotopy-cofiber construction.
+The standard null-homotopy of the composite of $`f` with
+{name (full := CochainComplex.mappingCone.inr)}`mappingCone.inr` applied to $`f` has components
+given by {name (full := CochainComplex.mappingCone.inl)}`mappingCone.inl` applied to $`f`. This
+file exposes that homotopy and the component formulas relating Mathlib's mapping-cone API to its
+underlying homotopy-cofiber construction.
 
-For Mathlib's `mappingCone.mapOfHomotopy`, the component formulas retain the specified square
-homotopy. These maps compose using `Homotopy.compSquare`, and a specified degree-minus-two
-cochain whose differential is the difference of two square homotopies induces a homotopy
-of the cone maps (`mapOfHomotopyHomotopy`). This uses Joël Riou's `mappingCone.descHomotopy`.
+For Mathlib's {name (full := CochainComplex.mappingCone.mapOfHomotopy)}`mappingCone.mapOfHomotopy`,
+the component formulas retain the specified square homotopy. These maps compose using
+{name}`Homotopy.compSquare`, and a specified degree-minus-two cochain whose differential is the
+difference of two square homotopies induces a homotopy of the cone maps
+({forward (full := CochainComplex.mappingCone.mapOfHomotopyHomotopy)}`mapOfHomotopyHomotopy`). This
+uses Joël Riou's {name (full := CochainComplex.mappingCone.descHomotopy)}`mappingCone.descHomotopy`.
 
-A morphism of cochain complexes `f : K ⟶ L` sits in the distinguished triangle
-`K ⟶ L ⟶ cone f ⟶ K⟦1⟧` of the homotopy category. In a pretriangulated category the third
-object of a distinguished triangle is zero exactly when its first morphism is an isomorphism, so
-the mapping cone of `f` is zero in the homotopy category as soon as `f` becomes an isomorphism
-there, in particular when `f` is a homotopy equivalence. Being zero in the homotopy category means
-that the identity is null-homotopic, which is the form in which this file records the statement.
-In an abelian category the same triangle shows that `f` is a quasi-isomorphism exactly when its
-mapping cone is acyclic, since the quasi-isomorphisms of the homotopy category are the morphisms
-whose cones are acyclic.
+A morphism of cochain complexes $`f : K \longrightarrow L` sits in the distinguished triangle
+$`K \longrightarrow L \longrightarrow \operatorname{cone}(f) \longrightarrow K[1]` of the homotopy
+category. In a pretriangulated category the third object of a distinguished triangle is zero exactly
+when its first morphism is an isomorphism, so the mapping cone of $`f` is zero in the homotopy
+category as soon as $`f` becomes an isomorphism there, in particular when $`f` is a homotopy
+equivalence. Being zero in the homotopy category means that the identity is null-homotopic, which is
+the form in which this file records the statement. In an abelian category the same triangle shows
+that $`f` is a quasi-isomorphism exactly when its mapping cone is acyclic, since the
+quasi-isomorphisms of the homotopy category are the morphisms whose cones are acyclic.
 
 ## Main results
 
-* `CochainComplex.mappingCone.inl_v_fst_v_apply`, `inl_v_snd_v_apply`, `inr_f_fst_v_apply` and
-  `inr_f_snd_v_apply`: the composites of the inclusions and the projections, on elements.
-* `CochainComplex.mappingCone.inrCompHomotopy`: the standard null-homotopy of the composite of
-  `f` with the right inclusion into its mapping cone; as a cochain it is `mappingCone.inl f`
-  (`CochainComplex.mappingCone.ofHomotopy_inrCompHomotopy`).
-* `CochainComplex.mappingCone.lift_comp_triangle_mor₃`: the composite of a lift into a mapping cone
-  with the third morphism of its triangle.
-* `CochainComplex.mappingCone.nonempty_homotopy_id_zero_of_isIso_quotient_map`: the mapping cone
-  of a morphism inverted by the homotopy category is contractible.
-* `CochainComplex.mappingCone.nonempty_homotopy_id_zero_of_homotopyEquiv`: the mapping cone of a
-  homotopy equivalence is contractible.
-* `CochainComplex.quasiIso_iff_acyclic_mappingCone`: in an abelian category, a morphism is a
-  quasi-isomorphism exactly when its mapping cone is acyclic.
-* `CochainComplex.mappingCone.isIso_inr_of_isZero` and
-  `CochainComplex.mappingCone.isIso_triangle_mor₃_of_isZero`: the mapping cone of `0 ⟶ L` is `L`,
-  and the mapping cone of `K ⟶ 0` is `K⟦1⟧`.
-* `CochainComplex.mappingCone.isIso_map_f`: the map of mapping cones induced by a commutative
-  square is an isomorphism in each degree where the vertical maps are.
-* `CochainComplex.mappingCone.mapHomotopy`: homotopies of the vertical maps of a commutative
-  square, compatible with its horizontal maps, induce a homotopy of the maps of mapping cones.
-* `CategoryTheory.ShortComplex.Splitting.mappingConeGHomotopyEquiv`: for a short complex of
-  cochain complexes split by chain maps, the mapping cone of the split epimorphism `S.g` is
-  homotopy equivalent to `S.X₁⟦1⟧`.
-* `HomotopyEquiv.shift`: the shift of a homotopy equivalence of cochain complexes.
+* {forward}`CochainComplex.mappingCone.inl_v_fst_v_apply`,
+  {forward (full := CochainComplex.mappingCone.inl_v_snd_v_apply)}`inl_v_snd_v_apply`,
+  {forward (full := CochainComplex.mappingCone.inr_f_fst_v_apply)}`inr_f_fst_v_apply` and
+  {forward (full := CochainComplex.mappingCone.inr_f_snd_v_apply)}`inr_f_snd_v_apply`: the
+  composites of the inclusions and the projections, on elements.
+* {forward}`CochainComplex.mappingCone.inrCompHomotopy`: the standard null-homotopy of the composite
+  of $`f` with the right inclusion into its mapping cone; as a cochain it is
+  {name (full := CochainComplex.mappingCone.inl)}`mappingCone.inl` applied to $`f`
+  ({forward}`CochainComplex.mappingCone.ofHomotopy_inrCompHomotopy`).
+* {forward}`CochainComplex.mappingCone.lift_comp_triangle_mor₃`: the composite of a lift into a
+  mapping cone with the third morphism of its triangle.
+* {forward}`CochainComplex.mappingCone.nonempty_homotopy_id_zero_of_isIso_quotient_map`: the mapping
+  cone of a morphism inverted by the homotopy category is contractible.
+* {forward}`CochainComplex.mappingCone.nonempty_homotopy_id_zero_of_homotopyEquiv`: the mapping cone
+  of a homotopy equivalence is contractible.
+* {forward}`CochainComplex.quasiIso_iff_acyclic_mappingCone`: in an abelian category, a morphism is
+  a quasi-isomorphism exactly when its mapping cone is acyclic.
+* {forward}`CochainComplex.mappingCone.isIso_inr_of_isZero` and
+  {forward}`CochainComplex.mappingCone.isIso_triangle_mor₃_of_isZero`: the mapping cone of
+  $`0 \longrightarrow L` is $`L`, and the mapping cone of $`K \longrightarrow 0` is $`K[1]`.
+* {forward}`CochainComplex.mappingCone.isIso_map_f`: the map of mapping cones induced by a
+  commutative square is an isomorphism in each degree where the vertical maps are.
+* {forward}`CochainComplex.mappingCone.mapHomotopy`: homotopies of the vertical maps of a
+  commutative square, compatible with its horizontal maps, induce a homotopy of the maps of mapping
+  cones.
+* {forward}`CategoryTheory.ShortComplex.Splitting.mappingConeGHomotopyEquiv`: for a short complex of
+  cochain complexes split by chain maps, the mapping cone of the split epimorphism
+  {name (full := CategoryTheory.ShortComplex.g)}`ShortComplex.g` of $`S` is homotopy equivalent to
+  {name (full := CategoryTheory.ShortComplex.X₁)}`ShortComplex.X₁` of $`S`, shifted by $`1`.
+* {forward}`HomotopyEquiv.shift`: the shift of a homotopy equivalence of cochain complexes.
 
 ## Mapping cones of natural transformations and shifts
 
-Mathlib's `CochainComplex.mappingCone.shiftIso φ n : (mappingCone φ)⟦n⟧ ≅ mappingCone (φ⟦n⟧')`
-multiplies the first component by `(-1)^n`. This file proves that it is natural in commutative
-squares and compatible with the isomorphisms `shiftFunctorZero` and `shiftFunctorAdd`. For a
-natural transformation `τ : F ⟶ G` of functors `D ⥤ CochainComplex C ℤ`, the mapping cones
-`X ↦ mappingCone (τ.app X)` form a functor `NatTrans.mappingConeFunctor τ`. When `F`, `G` and
-`τ` commute with the shifts of `D` and of cochain complexes, so does this functor: its
-commutation isomorphism at `X` is the map of mapping cones induced by those of `F` and `G`,
-followed by the inverse of `shiftIso`. For instance, the homotopy limit `Cone(δ)[-1]` of a
-complex of towers of modules is built from such a functor.
+Mathlib's isomorphism {name}`CochainComplex.mappingCone.shiftIso` $`\varphi` $`n` of
+$`\operatorname{mappingCone}(\varphi)[n]` with $`\operatorname{mappingCone}(\varphi[n])`
+multiplies the first component by $`(-1)^n`. This file proves that it is natural in commutative
+squares and compatible with the isomorphisms
+{forward_lean (ns := CategoryTheory.ShortComplex.Splitting)}`shiftFunctorZero` and
+{forward_lean (ns := CategoryTheory.ShortComplex.Splitting)}`shiftFunctorAdd`. For a natural
+transformation $`\tau : F \longrightarrow G` of functors from $`D` to
+$`\operatorname{CochainComplex}(C, \mathbb{Z})`, the mapping cones
+$`X \mapsto \operatorname{mappingCone}(\tau_X)` form a functor
+{forward (full := CategoryTheory.NatTrans.mappingConeFunctor)}`NatTrans.mappingConeFunctor`
+applied to $`\tau`. When $`F`, $`G` and $`\tau` commute with the shifts of $`D` and of cochain
+complexes, so does this functor: its commutation isomorphism at $`X` is the map of mapping cones
+induced by those of $`F` and $`G`, followed by the inverse of
+{name}`CochainComplex.mappingCone.shiftIso`. For instance, the homotopy limit
+$`\operatorname{Cone}(\delta)[-1]` of a complex of towers of modules is built from such a functor.
 
-* `CochainComplex.mappingCone.shiftIso_hom_naturality`,
-  `CochainComplex.mappingCone.shiftFunctorZero_inv_app_shiftIso_hom` and
-  `CochainComplex.mappingCone.shiftFunctorAdd_inv_app_shiftIso_hom`: naturality and coherence
-  of `shiftIso`.
-* `CochainComplex.mappingCone.mapIso`: the isomorphism of mapping cones induced by an
+* {forward}`CochainComplex.mappingCone.shiftIso_hom_naturality`,
+  {forward}`CochainComplex.mappingCone.shiftFunctorZero_inv_app_shiftIso_hom` and
+  {forward}`CochainComplex.mappingCone.shiftFunctorAdd_inv_app_shiftIso_hom`: naturality and
+  coherence of {name}`CochainComplex.mappingCone.shiftIso`.
+* {forward}`CochainComplex.mappingCone.mapIso`: the isomorphism of mapping cones induced by an
   isomorphism of arrows.
-* `NatTrans.mappingConeFunctor`: the mapping cone of a natural transformation, as a functor, which
-  commutes with the shifts when `τ` does.
+* {forward (full := CategoryTheory.NatTrans.mappingConeFunctor)}`NatTrans.mappingConeFunctor`: the
+  mapping cone of a natural transformation, as a functor, which commutes with the shifts when
+  $`\tau` does.
 
 ## Mapping cones of maps of mapping cones
 
-A commutative square `a ≫ v = u ≫ b` of cochain complexes, with `a : X₁ ⟶ X₂`, `b : Y₁ ⟶ Y₂`,
-`u : X₁ ⟶ Y₁` and `v : X₂ ⟶ Y₂`, induces maps of mapping cones `cone a ⟶ cone b` and
-`cone u ⟶ cone v`. Their mapping cones are isomorphic: in degree `n` both are
-`X₁ⁿ⁺² ⊕ X₂ⁿ⁺¹ ⊕ Y₁ⁿ⁺¹ ⊕ Y₂ⁿ`, and the isomorphism changes the sign of the first summand. It is
-compatible with the right inclusions of `cone v` and with the third morphisms of the mapping cone
-triangles. It is built with Joël Riou's `mappingCone.lift` and `mappingCone.descCocycle`.
+A commutative square $`a \gg v = u \gg b` of cochain complexes, with $`a : X_1 \longrightarrow X_2`,
+$`b : Y_1 \longrightarrow Y_2`, $`u : X_1 \longrightarrow Y_1` and $`v : X_2 \longrightarrow Y_2`,
+induces maps of mapping cones $`\operatorname{cone}(a) \longrightarrow \operatorname{cone}(b)` and
+$`\operatorname{cone}(u) \longrightarrow \operatorname{cone}(v)`. Their mapping cones are
+isomorphic: in degree $`n` both are $`X_1^{n+2} \oplus X_2^{n+1} \oplus Y_1^{n+1} \oplus Y_2^n`, and
+the isomorphism changes the sign of the first summand. It is compatible with the right inclusions of
+$`\operatorname{cone}(v)` and with the third morphisms of the mapping cone triangles. It is built
+with Joël Riou's {name (full := CochainComplex.mappingCone.lift)}`mappingCone.lift` and
+{name (full := CochainComplex.mappingCone.descCocycle)}`mappingCone.descCocycle`.
 
-For a natural transformation `α : F ⟶ G` of additive functors, the mapping cone of the induced
-natural transformation of functors on cochain complexes, evaluated at the mapping cone of `φ`,
-is such a mapping cone of a map of mapping cones, after Mathlib's identification
-`mappingCone.mapHomologicalComplexIso` of `F (cone φ)` with `cone (F φ)`. Hence the functor
-`NatTrans.mappingConeFunctor` sends mapping cone triangles to mapping cone triangles, compatibly
-with its commutation with the shifts, as Mathlib's `CochainComplex.mappingCone.mapTriangleIso`
-does for a single additive functor.
+For a natural transformation $`\alpha : F \longrightarrow G` of additive functors, the mapping cone
+of the induced natural transformation of functors on cochain complexes, evaluated at the mapping
+cone of $`\varphi`, is such a mapping cone of a map of mapping cones, after Mathlib's identification
+{name (full := CochainComplex.mappingCone.mapHomologicalComplexIso)}`mappingCone.mapHomologicalComplexIso`
+of $`F(\operatorname{cone}(\varphi))` with $`\operatorname{cone}(F(\varphi))`. Hence the functor
+{forward (full := CategoryTheory.NatTrans.mappingConeFunctor)}`NatTrans.mappingConeFunctor` sends
+mapping cone triangles to mapping cone triangles, compatibly with its commutation with the shifts,
+as Mathlib's {name}`CochainComplex.mappingCone.mapTriangleIso` does for a single additive functor.
 
-* `CochainComplex.mappingCone.transposeIso`: the isomorphism between the mapping cones of
-  `cone a ⟶ cone b` and of `cone u ⟶ cone v`.
-* `CochainComplex.mappingCone.map_inr_inr_comp_transposeHom` and
-  `CochainComplex.mappingCone.map_triangle_mor₃_comp_shiftIso_inv`: its compatibility with the
-  mapping cone triangles.
-* `CochainComplex.mappingCone.mapHomologicalComplexIso_hom_naturality`: naturality of
-  `mapHomologicalComplexIso` in the additive functor.
-* `NatTrans.mappingConeFunctorMapTriangleIso`: the image of a mapping cone triangle by the mapping
-  cone functor of a natural transformation of additive functors.
+* {forward}`CochainComplex.mappingCone.transposeIso`: the isomorphism between the mapping cones of
+  $`\operatorname{cone}(a) \longrightarrow \operatorname{cone}(b)` and of
+  $`\operatorname{cone}(u) \longrightarrow \operatorname{cone}(v)`.
+* {forward}`CochainComplex.mappingCone.map_inr_inr_comp_transposeHom` and
+  {forward}`CochainComplex.mappingCone.map_triangle_mor₃_comp_shiftIso_inv`: its compatibility with
+  the mapping cone triangles.
+* {forward}`CochainComplex.mappingCone.mapHomologicalComplexIso_hom_naturality`: naturality of
+  {name}`CochainComplex.mappingCone.mapHomologicalComplexIso` in the additive functor.
+* {forward (full := CategoryTheory.NatTrans.mappingConeFunctorMapTriangleIso)}`NatTrans.mappingConeFunctorMapTriangleIso`:
+  the image of a mapping cone triangle by the mapping cone functor of a natural transformation of
+  additive functors.
 -/
 
 public section
@@ -126,51 +152,52 @@ section HasHomotopyCofiber
 
 variable [HasHomotopyCofiber f]
 
-/-- The components of `mappingCone.inl` are the left inclusions of the underlying homotopy
+/-- The components of {name}`mappingCone.inl` are the left inclusions of the underlying homotopy
 cofiber. -/
 lemma inl_v_eq_inlX (i j : ℤ) (hij : j + 1 = i) :
     (inl f).v i j (by omega) = homotopyCofiber.inlX f i j hij :=
   rfl
 
-/-- The standard null-homotopy of `f ≫ mappingCone.inr f`, whose components are those of
-`mappingCone.inl f`. -/
+/-- The standard null-homotopy of {lean}`f ≫ mappingCone.inr f`, whose components are those of
+{lean}`mappingCone.inl f`. -/
 noncomputable def inrCompHomotopy : Homotopy (f ≫ inr f) 0 :=
   homotopyCofiber.inrCompHomotopy f fun j ↦ ⟨j - 1, by simp⟩
 
-/-- The components of the standard null-homotopy of `f ≫ mappingCone.inr f`. -/
+/-- The components of the standard null-homotopy of {lean}`f ≫ mappingCone.inr f`. -/
 lemma inrCompHomotopy_hom (i j : ℤ) (hij : j + 1 = i) :
     (inrCompHomotopy f).hom i j = (inl f).v i j (by omega) := by
   rw [inl_v_eq_inlX f i j hij]
   exact homotopyCofiber.inrCompHomotopy_hom f _ i j hij
 
-/-- As a cochain, the standard null-homotopy of `f ≫ mappingCone.inr f` is `mappingCone.inl f`. -/
+/-- As a cochain, the standard null-homotopy of {lean}`f ≫ mappingCone.inr f` is
+{lean}`mappingCone.inl f`. -/
 @[simp]
 lemma ofHomotopy_inrCompHomotopy : HomComplex.Cochain.ofHomotopy (inrCompHomotopy f) = inl f :=
   HomComplex.Cochain.ext _ _ fun p q hpq ↦ inrCompHomotopy_hom f p q (by omega)
 
-/-- A variant of `inl_v_fst_v` with an arbitrary target degree. -/
+/-- A variant of {name}`inl_v_fst_v` with an arbitrary target degree. -/
 @[reassoc]
 lemma inl_v_fst_v' (p q r : ℤ) (h₁ : p + -1 = q) (h₂ : q + 1 = r) :
     (inl f).v p q h₁ ≫ (fst f).val.v q r h₂ = (K.XIsoOfEq (show p = r by lia)).hom := by
   obtain rfl : r = p := by lia
   simp
 
-/-- A variant of `inl_v_snd_v` with an arbitrary target degree. -/
+/-- A variant of {name}`inl_v_snd_v` with an arbitrary target degree. -/
 @[reassoc]
 lemma inl_v_snd_v' (p q r : ℤ) (h₁ : p + -1 = q) (h₂ : q + 0 = r) :
     (inl f).v p q h₁ ≫ (snd f).v q r h₂ = 0 := by
   obtain rfl : r = q := by lia
   simp
 
-/-- A variant of `inr_f_snd_v` with an arbitrary target degree. -/
+/-- A variant of {name}`inr_f_snd_v` with an arbitrary target degree. -/
 @[reassoc]
 lemma inr_f_snd_v' (p q : ℤ) (h : p + 0 = q) :
     (inr f).f p ≫ (snd f).v p q h = (L.XIsoOfEq (show p = q by lia)).hom := by
   obtain rfl : q = p := by lia
   simp
 
-/-- The inclusion `mappingCone.inr f` of `L` into the mapping cone of `f : K ⟶ L` is a
-monomorphism: it is the inclusion `homotopyCofiber.inr f`. -/
+/-- The inclusion {lean}`mappingCone.inr f` of {lean}`L` into the mapping cone of
+$`f : K \longrightarrow L` is a monomorphism: it is the inclusion {lean}`homotopyCofiber.inr f`. -/
 instance mono_inr : Mono (inr f) :=
   inferInstanceAs (Mono (homotopyCofiber.inr f))
 
@@ -203,7 +230,7 @@ lemma isIso_triangle_mor₃_of_isZero (hL : IsZero L) : IsIso (triangle f).mor�
 
 open HomComplex in
 /-- The left inclusion of the mapping cone followed by the third morphism of the mapping cone
-triangle is minus the degree `-1` cochain from `K` to `K⟦1⟧` given by the identity. -/
+triangle is minus the degree $`-1` cochain from {lean}`K` to {lean}`K⟦1⟧` given by the identity. -/
 lemma inl_comp_triangle_mor₃ :
     (inl f).comp (Cochain.ofHom (triangle f).mor₃) (add_zero (-1)) =
       -(Cochain.ofHom (𝟙 K)).rightShift 1 (-1) (by lia) := by
@@ -255,8 +282,8 @@ open HomComplex
 variable {M : CochainComplex C ℤ} (f₁ f₂ : mappingCone f ⟶ M) (γ₁ : Cochain K M (-2))
   (γ₂ : Cochain L M (-1))
 
-/-- The components of `descHomotopy f f₁ f₂ γ₁ γ₂ h₁ h₂` are those of the cochain
-`descCochain f γ₁ γ₂`. -/
+/-- The components of {lean}`descHomotopy f f₁ f₂ γ₁ γ₂ h₁ h₂` are those of the cochain
+{lean}`descCochain f γ₁ γ₂`. -/
 lemma descHomotopy_hom
     (h₁ : (inl f).comp (Cochain.ofHom f₁) (add_zero (-1)) =
       δ (-2) (-1) γ₁ + (Cochain.ofHom f).comp γ₂ (zero_add (-1)) +
@@ -362,7 +389,7 @@ open HomComplex
 variable {K₁ L₁ K₂ L₂ : CochainComplex C ℤ} (φ₁ : K₁ ⟶ L₁) (φ₂ : K₂ ⟶ L₂)
   (a : K₁ ⟶ K₂) (b : L₁ ⟶ L₂) (comm : φ₁ ≫ b = a ≫ φ₂)
 
-/-- The components of `mappingCone.map` on the left inclusion. -/
+/-- The components of {name}`mappingCone.map` on the left inclusion. -/
 @[reassoc (attr := simp)]
 lemma inl_v_map_f (p q : ℤ) (hpq : p + -1 = q) :
     (inl φ₁).v p q hpq ≫ (map φ₁ φ₂ a b comm).f q = a.f p ≫ (inl φ₂).v p q hpq := by
@@ -395,12 +422,13 @@ noncomputable def mapIso {φ₁ : K₁ ⟶ L₁} {φ₂ : K₂ ⟶ L₂} (e₁ :
 
 section MapHomotopy
 
-/-- **Homotopic squares induce homotopic maps of mapping cones.** Homotopies `ha` from `a` to `a'`
-and `hb` from `b` to `b'` which commute with `φ₁` and `φ₂`, in the sense that
-`φ₁ ≫ hb = ha ≫ φ₂` in every pair of degrees, induce a homotopy from the map of mapping cones of
-the square `(a, b)` to that of the square `(a', b')`. On the shifted source it is `-ha` followed
-by the left inclusion, and on the target it is `hb` followed by the right inclusion
-(`inl_v_mapHomotopy_hom`, `inr_f_mapHomotopy_hom`). -/
+/-- *Homotopic squares induce homotopic maps of mapping cones.* Homotopies {lean}`ha` from {lean}`a`
+to {lean}`a'` and {lean}`hb` from {lean}`b` to {lean}`b'` which commute with {lean}`φ₁` and
+{lean}`φ₂`, in the sense that $`\varphi_1 \gg hb = ha \gg \varphi_2` in every pair of degrees,
+induce a homotopy from the map of mapping cones of the square $`(a, b)` to that of the square
+$`(a', b')`. On the shifted source it is the negative of {lean}`ha` followed by the left inclusion,
+and on the target it is {lean}`hb` followed by the right inclusion
+({forward}`inl_v_mapHomotopy_hom`, {forward}`inr_f_mapHomotopy_hom`). -/
 noncomputable def mapHomotopy {a' : K₁ ⟶ K₂} {b' : L₁ ⟶ L₂} (comm' : φ₁ ≫ b' = a' ≫ φ₂)
     (ha : Homotopy a a') (hb : Homotopy b b')
     (h : ∀ p q, φ₁.f p ≫ hb.hom p q = ha.hom p q ≫ φ₂.f q) :
@@ -427,8 +455,8 @@ variable {a' : K₁ ⟶ K₂} {b' : L₁ ⟶ L₂} (comm' : φ₁ ≫ b' = a' �
   (ha : Homotopy a a') (hb : Homotopy b b')
   (h : ∀ p q, φ₁.f p ≫ hb.hom p q = ha.hom p q ≫ φ₂.f q)
 
-/-- On the shifted source, the homotopy of maps of mapping cones is `-ha` followed by the left
-inclusion. -/
+/-- On the shifted source, the homotopy of maps of mapping cones is the negative of {lean}`ha`
+followed by the left inclusion. -/
 @[reassoc (attr := simp)]
 lemma inl_v_mapHomotopy_hom (p q r : ℤ) (hpq : p + -1 = q) (hqr : q + -1 = r) :
     (inl φ₁).v p q hpq ≫ (mapHomotopy φ₁ φ₂ a b comm comm' ha hb h).hom q r =
@@ -436,7 +464,7 @@ lemma inl_v_mapHomotopy_hom (p q r : ℤ) (hpq : p + -1 = q) (hqr : q + -1 = r) 
   rw [mapHomotopy, descHomotopy_hom _ _ _ _ _ _ _ q r hqr, inl_v_descCochain_v]
   simp [Cochain.comp_v _ _ _ p q r hpq hqr, Cochain.ofHomotopy]
 
-/-- On the target, the homotopy of maps of mapping cones is `hb` followed by the right
+/-- On the target, the homotopy of maps of mapping cones is {lean}`hb` followed by the right
 inclusion. -/
 @[reassoc (attr := simp)]
 lemma inr_f_mapHomotopy_hom (p q : ℤ) :
@@ -449,7 +477,7 @@ lemma inr_f_mapHomotopy_hom (p q : ℤ) :
 
 end MapHomotopy
 
-/-- The first component of `mappingCone.shiftIso` carries the sign `(-1)^n`. -/
+/-- The first component of {name}`mappingCone.shiftIso` carries the sign $`(-1)^n`. -/
 @[reassoc (attr := simp)]
 lemma shiftIso_hom_f_fst_v (n p q : ℤ) (hpq : p + 1 = q) :
     (shiftIso f n).hom.f p ≫ (fst (f⟦n⟧')).val.v p q hpq =
@@ -462,7 +490,8 @@ lemma shiftIso_hom_f_snd_v (n p : ℤ) :
       (snd f).v (p + n) (p + n) (add_zero _) := by
   simp [shiftIso, Cochain.shift_v']
 
-/-- The inverse of `mappingCone.shiftIso` also carries the sign `(-1)^n` on the first component. -/
+/-- The inverse of {name}`mappingCone.shiftIso` also carries the sign $`(-1)^n` on the first
+component. -/
 @[reassoc (attr := simp)]
 lemma shiftIso_inv_f_fst_v (n p q : ℤ) (hpq : p + 1 = q) :
     (shiftIso f n).inv.f p ≫ (fst f).val.v (p + n) (q + n) (by lia) =
@@ -470,7 +499,7 @@ lemma shiftIso_inv_f_fst_v (n p q : ℤ) (hpq : p + 1 = q) :
   rw [← cancel_epi ((shiftIso f n).hom.f p)]
   simp [← HomologicalComplex.comp_f_assoc, smul_smul]
 
-/-- `shiftIso` is natural in commutative squares. -/
+/-- {name}`shiftIso` is natural in commutative squares. -/
 @[reassoc]
 lemma shiftIso_hom_naturality (n : ℤ) :
     (map φ₁ φ₂ a b comm)⟦n⟧' ≫ (shiftIso φ₂ n).hom =
@@ -480,7 +509,7 @@ lemma shiftIso_hom_naturality (n : ℤ) :
   rw [ext_to_iff _ p (p + 1) rfl]
   constructor <;> simp
 
-/-- `shiftIso` for the shift by `0` is induced by `shiftFunctorZero`. -/
+/-- {name}`shiftIso` for the shift by $`0` is induced by {name}`shiftFunctorZero`. -/
 @[reassoc]
 lemma shiftFunctorZero_inv_app_shiftIso_hom :
     (shiftFunctorZero _ ℤ).inv.app (mappingCone f) ≫ (shiftIso f 0).hom =
@@ -492,8 +521,8 @@ lemma shiftFunctorZero_inv_app_shiftIso_hom :
     simp [shiftFunctorZero_inv_app_f, Cochain.XIsoOfEq_hom_comp_v, inl_v_snd_v', inr_f_snd_v',
       inl_v_fst_v']
 
-/-- `shiftIso` for the shift by `a + b` is obtained from those for `a` and `b`, through
-`shiftFunctorAdd`. -/
+/-- {name}`shiftIso` for the shift by $`a + b` is obtained from those for {lean}`a` and {lean}`b`,
+through {name}`shiftFunctorAdd`. -/
 @[reassoc]
 lemma shiftFunctorAdd_inv_app_shiftIso_hom (a b : ℤ) :
     (shiftFunctorAdd _ a b).inv.app (mappingCone f) ≫ (shiftIso f (a + b)).hom =
@@ -515,11 +544,14 @@ open HomComplex
 variable {X₁ X₂ Y₁ Y₂ : CochainComplex C ℤ} (a : X₁ ⟶ X₂) (b : Y₁ ⟶ Y₂) (u : X₁ ⟶ Y₁)
   (v : X₂ ⟶ Y₂) (comm : a ≫ v = u ≫ b)
 
-/-- For a commutative square `a ≫ v = u ≫ b` of cochain complexes, the comparison morphism
-between the mapping cones of the maps `cone a ⟶ cone b` and `cone u ⟶ cone v` induced by the
-square. In degree `n` both mapping cones are `X₁ⁿ⁺² ⊕ X₂ⁿ⁺¹ ⊕ Y₁ⁿ⁺¹ ⊕ Y₂ⁿ`, and the comparison
-is the identity on these summands except for the sign `-1` on `X₁ⁿ⁺²`. It is an isomorphism,
-`mappingCone.transposeIso`, whose inverse is the comparison for the transposed square. -/
+/-- For a commutative square $`a \gg v = u \gg b` of cochain complexes, the comparison morphism
+between the mapping cones of the maps
+$`\operatorname{cone}(a) \longrightarrow \operatorname{cone}(b)` and
+$`\operatorname{cone}(u) \longrightarrow \operatorname{cone}(v)` induced by the square. In degree
+$`n` both mapping cones are $`X_1^{n+2} \oplus X_2^{n+1} \oplus Y_1^{n+1} \oplus Y_2^n`, and the
+comparison is the identity on these summands except for the sign $`-1` on $`X_1^{n+2}`. It is an
+isomorphism, {forward}`mappingCone.transposeIso`, whose inverse is the comparison for the transposed
+square. -/
 noncomputable def transposeHom :
     mappingCone (map a b u v comm) ⟶ mappingCone (map u v a b comm.symm) :=
   lift _ (descCocycle _ (-(fst a).val.comp (inl u) (add_neg_cancel 1))
@@ -537,7 +569,7 @@ noncomputable def transposeHom :
         inl_v_d_assoc _ (p + 2) (p + 1) (p + 3) (by lia) (by lia),
         Cochain.comp_v _ _ (add_neg_cancel 1) (p + 1) (p + 2) (p + 1) (by lia) (by lia)])
 
-/-- The comparison for the transposed square is inverse to `mappingCone.transposeHom`. -/
+/-- The comparison for the transposed square is inverse to {name}`mappingCone.transposeHom`. -/
 @[reassoc (attr := simp)]
 lemma transposeHom_comp_transposeHom :
     transposeHom a b u v comm ≫ transposeHom u v a b comm.symm = 𝟙 _ := by
@@ -546,8 +578,9 @@ lemma transposeHom_comp_transposeHom :
     Cochain.comp_v _ _ (add_neg_cancel 1) (n + 1) (n + 2) (n + 1) (by lia) (by lia),
     ext_from_iff _ (n + 2) (n + 1) (by lia)]
 
-/-- The mapping cone of the map `cone a ⟶ cone b` of mapping cones induced by a commutative
-square `a ≫ v = u ≫ b` is isomorphic to the mapping cone of the map `cone u ⟶ cone v`. -/
+/-- The mapping cone of the map $`\operatorname{cone}(a) \longrightarrow \operatorname{cone}(b)` of
+mapping cones induced by a commutative square $`a \gg v = u \gg b` is isomorphic to the mapping cone
+of the map $`\operatorname{cone}(u) \longrightarrow \operatorname{cone}(v)`. -/
 noncomputable def transposeIso :
     mappingCone (map a b u v comm) ≅ mappingCone (map u v a b comm.symm) where
   hom := transposeHom a b u v comm
@@ -563,9 +596,10 @@ lemma transposeIso_hom : (transposeIso a b u v comm).hom = transposeHom a b u v 
 lemma transposeIso_inv : (transposeIso a b u v comm).inv = transposeHom u v a b comm.symm :=
   (rfl)
 
-/-- Under `mappingCone.transposeHom`, the map `cone v ⟶ cone (cone a ⟶ cone b)` induced by the
-right inclusions becomes the right inclusion of `cone v` in the mapping cone of
-`cone u ⟶ cone v`. -/
+/-- Under {name}`mappingCone.transposeHom`, the map
+$`\operatorname{cone}(v) \longrightarrow \operatorname{cone}(\operatorname{cone}(a) \longrightarrow \operatorname{cone}(b))`
+induced by the right inclusions becomes the right inclusion of $`\operatorname{cone}(v)` in the
+mapping cone of $`\operatorname{cone}(u) \longrightarrow \operatorname{cone}(v)`. -/
 @[reassoc (attr := simp)]
 lemma map_inr_inr_comp_transposeHom :
     map v (map a b u v comm) (inr a) (inr b) (by ext; simp) ≫
@@ -575,10 +609,11 @@ lemma map_inr_inr_comp_transposeHom :
   simp [transposeHom, ext_from_iff _ (n + 1) n rfl, ext_to_iff _ n (n + 1) rfl,
     Cochain.comp_v _ _ (add_neg_cancel 1) (n + 1) (n + 2) (n + 1) (by lia) (by lia)]
 
-/-- Under `mappingCone.transposeHom`, the map `cone (cone a ⟶ cone b) ⟶ cone (u⟦1⟧')` induced
-by the third morphisms of the mapping cone triangles of `a` and `b`, followed by
-`mappingCone.shiftIso`, becomes the third morphism of the mapping cone triangle of
-`cone u ⟶ cone v`. -/
+/-- Under {name}`mappingCone.transposeHom`, the map
+$`\operatorname{cone}(\operatorname{cone}(a) \longrightarrow \operatorname{cone}(b)) \longrightarrow \operatorname{cone}(u[1])`
+induced by the third morphisms of the mapping cone triangles of {lean}`a` and {lean}`b`, followed by
+{name}`mappingCone.shiftIso`, becomes the third morphism of the mapping cone triangle of
+$`\operatorname{cone}(u) \longrightarrow \operatorname{cone}(v)`. -/
 @[reassoc]
 lemma map_triangle_mor₃_comp_shiftIso_inv :
     map (map a b u v comm) (u⟦(1 : ℤ)⟧') (triangle a).mor₃ (triangle b).mor₃
@@ -600,8 +635,8 @@ section Map
 variable {K₁ L₁ K₂ L₂ : CochainComplex C ℤ} (φ₁ : K₁ ⟶ L₁) (φ₂ : K₂ ⟶ L₂) (a : K₁ ⟶ K₂)
   (b : L₁ ⟶ L₂) (comm : φ₁ ≫ b = a ≫ φ₂)
 
-/-- The map of mapping cones induced by a commutative square is an isomorphism in degree `p` when
-the vertical maps are isomorphisms in degrees `p + 1` (on the sources) and `p` (on the
+/-- The map of mapping cones induced by a commutative square is an isomorphism in degree {lean}`p`
+when the vertical maps are isomorphisms in degrees $`p + 1` (on the sources) and {lean}`p` (on the
 targets). -/
 lemma isIso_map_f (p q : ℤ) (hpq : p + 1 = q) [IsIso (a.f q)] [IsIso (b.f p)] :
     IsIso ((map φ₁ φ₂ a b comm).f p) := by
@@ -619,8 +654,8 @@ section MapHomologicalComplex
 variable {D : Type*} [Category* D] [Preadditive D] [HasBinaryBiproducts D] {F G : C ⥤ D}
   [F.Additive] [G.Additive] (α : F ⟶ G)
 
-/-- The identification `mappingCone.mapHomologicalComplexIso` of the image of a mapping cone by
-an additive functor with the mapping cone of the image is natural in the additive functor. -/
+/-- The identification {name}`mappingCone.mapHomologicalComplexIso` of the image of a mapping cone
+by an additive functor with the mapping cone of the image is natural in the additive functor. -/
 @[reassoc]
 lemma mapHomologicalComplexIso_hom_naturality :
     (NatTrans.mapHomologicalComplex α _).app (mappingCone f) ≫
@@ -659,8 +694,8 @@ open CategoryTheory CochainComplex CochainComplex.mappingCone
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasBinaryBiproducts C]
   {D : Type*} [Category* D] {F G : D ⥤ CochainComplex C ℤ} (τ : F ⟶ G)
 
-/-- The mapping cone of a natural transformation `τ : F ⟶ G` of functors with values in
-cochain complexes, as the functor `X ↦ mappingCone (τ.app X)`. -/
+/-- The mapping cone of a natural transformation $`\tau : F \longrightarrow G` of functors with
+values in cochain complexes, as the functor $`X \mapsto \operatorname{mappingCone}(\tau_X)`. -/
 @[expose, simps]
 noncomputable def mappingConeFunctor : D ⥤ CochainComplex C ℤ where
   obj X := mappingCone (τ.app X)
@@ -674,9 +709,9 @@ noncomputable def mappingConeFunctor : D ⥤ CochainComplex C ℤ where
 
 variable [HasShift D ℤ] [F.CommShift ℤ] [G.CommShift ℤ] [NatTrans.CommShift τ ℤ]
 
-/-- The isomorphism `mappingCone (τ.app (X⟦a⟧)) ≅ (mappingCone (τ.app X))⟦a⟧`: the map of
-mapping cones induced by the commutation isomorphisms of `F` and `G`, followed by the inverse
-of `CochainComplex.mappingCone.shiftIso`. -/
+/-- The isomorphism {lean}`mappingCone (τ.app (X⟦a⟧)) ≅ (mappingCone (τ.app X))⟦a⟧`: the map of
+mapping cones induced by the commutation isomorphisms of {lean}`F` and {lean}`G`, followed by the
+inverse of {name}`CochainComplex.mappingCone.shiftIso`. -/
 noncomputable def mappingConeFunctorShiftIso (a : ℤ) (X : D) :
     mappingCone (τ.app (X⟦a⟧)) ≅ (mappingCone (τ.app X))⟦a⟧ :=
   mapIso ((F.commShiftIso a).app X) ((G.commShiftIso a).app X)
@@ -688,8 +723,8 @@ lemma mappingConeFunctorShiftIso_hom (a : ℤ) (X : D) :
         (NatTrans.shift_app_comm τ a X).symm ≫ (shiftIso (τ.app X) a).inv :=
   (rfl)
 
-/-- Followed by `shiftIso`, `NatTrans.mappingConeFunctorShiftIso` is the map of mapping cones
-induced by the commutation isomorphisms of `F` and `G`. -/
+/-- Followed by {name}`shiftIso`, {name}`NatTrans.mappingConeFunctorShiftIso` is the map of mapping
+cones induced by the commutation isomorphisms of {lean}`F` and {lean}`G`. -/
 @[reassoc (attr := simp)]
 lemma mappingConeFunctorShiftIso_hom_comp_shiftIso_hom (a : ℤ) (X : D) :
     (mappingConeFunctorShiftIso τ a X).hom ≫ (shiftIso (τ.app X) a).hom =
@@ -697,7 +732,7 @@ lemma mappingConeFunctorShiftIso_hom_comp_shiftIso_hom (a : ℤ) (X : D) :
         (NatTrans.shift_app_comm τ a X).symm := by
   simp [mappingConeFunctorShiftIso]
 
-/-- The isomorphisms `NatTrans.mappingConeFunctorShiftIso` are natural. -/
+/-- The isomorphisms {name}`NatTrans.mappingConeFunctorShiftIso` are natural. -/
 lemma mappingConeFunctorShiftIso_hom_naturality (a : ℤ) {X Y : D} (f : X ⟶ Y) :
     map _ _ (F.map (f⟦a⟧')) (G.map (f⟦a⟧')) (τ.naturality _).symm ≫
         (mappingConeFunctorShiftIso τ a Y).hom =
@@ -733,7 +768,7 @@ private lemma mappingConeFunctorShiftIso_add (a b : ℤ) (X : D) :
   congr 1 <;> simp [Functor.commShiftIso_add]
 
 /-- The mapping cone of a natural transformation compatible with the shifts commutes with the
-shifts, through `NatTrans.mappingConeFunctorShiftIso`. -/
+shifts, through {name}`NatTrans.mappingConeFunctorShiftIso`. -/
 noncomputable instance : (mappingConeFunctor τ).CommShift ℤ where
   commShiftIso a := NatIso.ofComponents (mappingConeFunctorShiftIso τ a)
     (fun f ↦ mappingConeFunctorShiftIso_hom_naturality τ a f)
@@ -790,11 +825,11 @@ private lemma mappingConeFunctorMapTriangleIso_comm₃ :
   -- The two sides differ only by `(triangle φ).obj₃ = mappingCone φ`, which holds by definition.
   rfl
 
-/-- For a natural transformation `α : F ⟶ G` of additive functors, the mapping cone functor
-`K ↦ mappingCone (α.app K)` of the induced natural transformation of functors on cochain
-complexes sends the mapping cone triangle of `φ` to the mapping cone triangle of its image,
-compatibly with its commutation with the shifts. This extends Mathlib's
-`CochainComplex.mappingCone.mapTriangleIso`, the case of a single additive functor. -/
+/-- For a natural transformation $`\alpha : F \longrightarrow G` of additive functors, the mapping
+cone functor $`K \mapsto \operatorname{mappingCone}(\alpha_K)` of the induced natural transformation
+of functors on cochain complexes sends the mapping cone triangle of {lean}`φ` to the mapping cone
+triangle of its image, compatibly with its commutation with the shifts. This extends Mathlib's
+{name}`CochainComplex.mappingCone.mapTriangleIso`, the case of a single additive functor. -/
 noncomputable def mappingConeFunctorMapTriangleIso :
     (mappingConeFunctor (NatTrans.mapHomologicalComplex α (ComplexShape.up ℤ))).mapTriangle.obj
         (triangle φ) ≅
@@ -852,8 +887,8 @@ namespace HomotopyEquiv
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] {K L : CochainComplex C ℤ}
 
-/-- The shift `K⟦n⟧ ≃ L⟦n⟧` of a homotopy equivalence `K ≃ L` of cochain complexes, with the
-homotopies shifted by Mathlib's `Homotopy.shift`. -/
+/-- The shift $`K[n] \simeq L[n]` of a homotopy equivalence $`K \simeq L` of cochain complexes, with
+the homotopies shifted by Mathlib's {name}`Homotopy.shift`. -/
 noncomputable def shift (e : HomotopyEquiv K L) (n : ℤ) : HomotopyEquiv (K⟦n⟧) (L⟦n⟧) where
   hom := e.hom⟦n⟧'
   inv := e.inv⟦n⟧'
@@ -882,13 +917,14 @@ open CochainComplex HomComplex CochainComplex.mappingCone
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasBinaryBiproducts C]
   {S : ShortComplex (CochainComplex C ℤ)} (σ : S.Splitting)
 
-/-- For a short complex of cochain complexes `S` split by chain maps, the mapping cone of the split
-epimorphism `S.g` is homotopy equivalent to `S.X₁⟦1⟧`. This is dual to
-`CategoryTheory.ShortComplex.Splitting.homotopyCofiberHomotopyEquiv`, which identifies the mapping
-cone of `S.f` with `S.X₃`. The map from the cone is the third morphism of the mapping cone triangle
-followed by the shifted retraction, and its homotopy inverse is `S.f` shifted into the first
-summand of the cone. One composite is the identity, and the other is homotopic to the identity
-through the homotopy which sends the `S.X₃`-summand of the cone to its `S.X₂`-summand by `-σ.s`. -/
+/-- For a short complex of cochain complexes {lean}`S` split by chain maps, the mapping cone of the
+split epimorphism {lean}`S.g` is homotopy equivalent to {lean}`S.X₁⟦1⟧`. This is dual to
+{name}`CategoryTheory.ShortComplex.Splitting.homotopyCofiberHomotopyEquiv`, which identifies the
+mapping cone of {lean}`S.f` with {lean}`S.X₃`. The map from the cone is the third morphism of the
+mapping cone triangle followed by the shifted retraction, and its homotopy inverse is {lean}`S.f`
+shifted into the first summand of the cone. One composite is the identity, and the other is
+homotopic to the identity through the homotopy which sends the {lean}`S.X₃`-summand of the cone to
+its {lean}`S.X₂`-summand by {lean}`-σ.s`. -/
 noncomputable def mappingConeGHomotopyEquiv :
     _root_.HomotopyEquiv (mappingCone S.g) (S.X₁⟦(1 : ℤ)⟧) where
   hom := (mappingCone.triangle S.g).mor₃ ≫ σ.r⟦(1 : ℤ)⟧'
@@ -913,15 +949,15 @@ noncomputable def mappingConeGHomotopyEquiv :
         Cochain.comp_v _ _ (add_neg_cancel 1) n (n + 1) n rfl (by lia),
         δ_zero_cochain_comp _ _ _ (neg_add_cancel 1), hrf, hsg]⟩
 
-/-- The map from the mapping cone in `mappingConeGHomotopyEquiv` is the third morphism of the
+/-- The map from the mapping cone in {name}`mappingConeGHomotopyEquiv` is the third morphism of the
 mapping cone triangle followed by the shifted retraction. -/
 @[simp]
 theorem mappingConeGHomotopyEquiv_hom :
     (σ.mappingConeGHomotopyEquiv).hom = (mappingCone.triangle S.g).mor₃ ≫ σ.r⟦(1 : ℤ)⟧' :=
   (rfl)
 
-/-- The homotopy inverse in `mappingConeGHomotopyEquiv` is `S.f` shifted into the first summand of
-the mapping cone. -/
+/-- The homotopy inverse in {name}`mappingConeGHomotopyEquiv` is {lean}`S.f` shifted into the first
+summand of the mapping cone. -/
 @[simp]
 theorem mappingConeGHomotopyEquiv_inv :
     (σ.mappingConeGHomotopyEquiv).inv =

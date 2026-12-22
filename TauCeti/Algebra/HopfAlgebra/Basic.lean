@@ -6,19 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.HopfAlgebra.Convolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hopf algebra morphisms
 
-Mathlib defines morphisms in `HopfAlgCat R` to be bialgebra morphisms; the missing
+Mathlib defines morphisms in $`\operatorname{HopfAlgCat}(R)` to be bialgebra morphisms; the missing
 algebraic fact is that such a morphism automatically preserves the antipode.
 We prove that here by the uniqueness of inverses in the convolution monoid.
 
 ## Main results
 
-* `BialgHomClass.coe_comp_antipode`: a bialgebra morphism between Hopf algebras commutes
+* {forward}`BialgHomClass.coe_comp_antipode`: a bialgebra morphism between Hopf algebras commutes
   with the antipodes as underlying linear maps.
-* `BialgHomClass.map_antipode`: a bialgebra morphism between Hopf algebras commutes with
+* {forward}`BialgHomClass.map_antipode`: a bialgebra morphism between Hopf algebras commutes with
   the antipodes, pointwise.
 
 ## References

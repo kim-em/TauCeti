@@ -8,33 +8,36 @@ module
 public import TauCeti.Algebra.Homology.ReidemeisterTorsion.SquareMinor
 public import Mathlib.Topology.Instances.Matrix
 public import Mathlib.Topology.Algebra.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of based Reidemeister torsion
 
-Consider bounded based chain complexes over a topological field, with fixed dimensions in
-each degree. If their differential matrices converge and a fixed square-minor splitting is
-invertible in the limit, the same splitting is eventually invertible. Consequently the
-complexes are eventually acyclic and their torsions converge to the limiting torsion.
-The bases and the underlying vector spaces may vary: only their coordinate matrices enter
-the convergence hypotheses. The convergence of a single square minor and of its determinant
-(`HomologicalComplex.tendsto_squareMinor`, `HomologicalComplex.tendsto_det_squareMinor`), and the
-convergence of the differential matrices after the bases are reordered
-(`HomologicalComplex.tendsto_toMatrix_reindex`), hold for complexes of any shape, and are shared
-with the two-periodic case in `TauCeti.Algebra.Homology.ReidemeisterTorsion.Periodic.Topology`.
+Consider bounded based chain complexes over a topological field, with fixed dimensions in each
+degree. If their differential matrices converge and a fixed square-minor splitting is invertible in
+the limit, the same splitting is eventually invertible. Consequently the complexes are eventually
+acyclic and their torsions converge to the limiting torsion. The bases and the underlying vector
+spaces may vary: only their coordinate matrices enter the convergence hypotheses. The convergence of
+a single square minor and of its determinant ({forward}`HomologicalComplex.tendsto_squareMinor`,
+{forward}`HomologicalComplex.tendsto_det_squareMinor`), and the convergence of the differential
+matrices after the bases are reordered ({forward}`HomologicalComplex.tendsto_toMatrix_reindex`),
+hold for complexes of any shape, and are shared with the two-periodic case in
+{module -checked}`TauCeti.Algebra.Homology.ReidemeisterTorsion.Periodic.Topology`.
 
 This is a local statement on a nonvanishing minor chart, not continuity of zero-extended
 torsion across a loss of acyclicity. Since every acyclic complex has such a chart after its bases
 are reordered, which changes every torsion by the same sign, torsion converges at every acyclic
-limit (`HomologicalComplex.tendsto_reidemeisterTorsion_of_acyclic`). It applies to
+limit ({forward}`HomologicalComplex.tendsto_reidemeisterTorsion_of_acyclic`). It applies to
 nonarchimedean fields as well as to real and complex fields; neither completeness nor a norm is
 needed.
 
 ## References
 
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*, Forum Math. 14 (2002),
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_, Forum Math. 14 (2002),
   Lemma 2.8 (continuity through nonvanishing minors).
-* V. Turaev, *Introduction to Combinatorial Torsions*, Chapter I, Section 2.
+* V. Turaev, _Introduction to Combinatorial Torsions_, Chapter I, Section 2.
 -/
 
 public section
@@ -56,8 +59,8 @@ variable {ι : Type*} {cs : ComplexShape ι} {n q p : ι → ℕ}
   {c : ∀ a i, Basis (Fin (n i)) F ((C a).X i)} {c₀ : ∀ i, Basis (Fin (n i)) F (C₀.X i)}
   {hn : ∀ i, n i = q i + p i} {i j : ι}
 
-/-- Entrywise convergence of the differential `Cⱼ → Cᵢ` implies convergence of its square minor.
-No topology on the chain modules or on their varying bases is required. -/
+/-- Entrywise convergence of the differential $`C_j \to C_i` implies convergence of its square
+minor. No topology on the chain modules or on their varying bases is required. -/
 theorem tendsto_squareMinor
     (hd : ∀ r k, Tendsto (fun a ↦ LinearMap.toMatrix (c a j) (c a i) ((C a).d j i).hom r k)
       l (𝓝 (LinearMap.toMatrix (c₀ j) (c₀ i) (C₀.d j i).hom r k)))
@@ -67,8 +70,8 @@ theorem tendsto_squareMinor
   simp only [squareMinor_apply, LinearMap.toMatrix_apply] at hd ⊢
   exact hd _ _
 
-/-- The determinant of the square minor of the differential `Cⱼ → Cᵢ` converges with the matrices
-of the differential. -/
+/-- The determinant of the square minor of the differential $`C_j \to C_i` converges with the
+matrices of the differential. -/
 theorem tendsto_det_squareMinor [IsTopologicalRing F]
     (hd : ∀ r k, Tendsto (fun a ↦ LinearMap.toMatrix (c a j) (c a i) ((C a).d j i).hom r k)
       l (𝓝 (LinearMap.toMatrix (c₀ j) (c₀ i) (C₀.d j i).hom r k)))
@@ -76,8 +79,8 @@ theorem tendsto_det_squareMinor [IsTopologicalRing F]
       (𝓝 (squareMinor c₀ hn i j h).det) :=
   (continuous_id.matrix_det.tendsto _).comp (tendsto_squareMinor hd h)
 
-/-- Entrywise convergence of the differential `Cⱼ → Cᵢ` persists when the bases in every degree
-are reordered by the same permutations `σ i`. -/
+/-- Entrywise convergence of the differential $`C_j \to C_i` persists when the bases in every degree
+are reordered by the same permutations {lean}`σ i`. -/
 theorem tendsto_toMatrix_reindex (σ : ∀ i, Equiv.Perm (Fin (n i)))
     (hd : ∀ r k, Tendsto (fun a ↦ LinearMap.toMatrix (c a j) (c a i) ((C a).d j i).hom r k)
       l (𝓝 (LinearMap.toMatrix (c₀ j) (c₀ i) (C₀.d j i).hom r k)))
@@ -167,11 +170,11 @@ theorem tendsto_reidemeisterTorsion_of_det_torsionMinor_ne_zero
   filter_upwards [eventually_det_torsionMinor_ne_zero hfin hd hA] with a ha
   rw [reidemeisterTorsion_eq_finprod_det_torsionMinor ha hfin, hprod (C a) (c a)]
 
-/-- **Torsion converges at an acyclic limit.** If the differential matrices of bounded based
-complexes converge to those of an acyclic complex `C₀`, then their torsions converge to the
-torsion of `C₀`. No square-minor chart is given: one exists after reordering the bases of `C₀`
-(`HomologicalComplex.acyclic_iff_exists_det_torsionMinor_ne_zero`), and reordering all bases in
-the same way multiplies every torsion by the same sign. -/
+/-- *Torsion converges at an acyclic limit.* If the differential matrices of bounded based complexes
+converge to those of an acyclic complex {lean}`C₀`, then their torsions converge to the torsion of
+{lean}`C₀`. No square-minor chart is given: one exists after reordering the bases of {lean}`C₀`
+({name}`HomologicalComplex.acyclic_iff_exists_det_torsionMinor_ne_zero`), and reordering all bases
+in the same way multiplies every torsion by the same sign. -/
 theorem tendsto_reidemeisterTorsion_of_acyclic
     (hfin : {i | n i ≠ 0}.Finite)
     (hd : ∀ j r k, Tendsto

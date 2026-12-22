@@ -8,23 +8,30 @@ module
 public import TauCeti.Algebra.Bialgebra.MulOpposite
 public import TauCeti.Algebra.Bialgebra.Coop
 public import TauCeti.Algebra.HopfAlgebra.InverseAntipode
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Opposite and co-opposite Hopf algebras
 
-For a Hopf algebra `H` over a commutative semiring `R`:
+For a Hopf algebra $`H` over a commutative semiring $`R`:
 
-* `(TauCeti.Coop H)ᵐᵒᵖ` is unconditionally a Hopf algebra (`MulOpposite.instHopfAlgebraCoop`)
-  whose antipode is induced directly from the antipode `S` of `H`.
-* When the antipode `S` of `H` is bijective, `Hᵐᵒᵖ` (`MulOpposite.hopfAlgebra`) carries a Hopf
-  algebra structure whose antipode is induced by `S⁻¹` (`TauCeti.HopfAlgebra.inverseAntipode`).
+* {forward_lean}`(TauCeti.Coop H)ᵐᵒᵖ` is unconditionally a Hopf algebra
+  ({forward}`MulOpposite.instHopfAlgebraCoop`) whose antipode is induced directly from the antipode
+  $`S` of $`H`.
+* When the antipode $`S` of $`H` is bijective, $`H^{mop}` ({forward}`MulOpposite.hopfAlgebra`)
+  carries a Hopf algebra structure whose antipode is induced by $`S^{-1}`
+  ({name}`TauCeti.HopfAlgebra.inverseAntipode`).
 
 ## Main declarations
 
-* `LinearEquiv.antipode_axioms_of_antimultiplicative`: transports the antipode axioms along an
-  anti-multiplicative linear equivalence.
-* `MulOpposite.instHopfAlgebraCoop`: the `HopfAlgebra` instance on `(Coop H)ᵐᵒᵖ`.
-* `MulOpposite.hopfAlgebra`: the `HopfAlgebra` structure on `Hᵐᵒᵖ` when `S` is bijective.
+* {forward}`LinearEquiv.antipode_axioms_of_antimultiplicative`: transports the antipode axioms along
+  an anti-multiplicative linear equivalence.
+* {forward}`MulOpposite.instHopfAlgebraCoop`: the {name}`HopfAlgebra` instance on
+  $`\operatorname{Coop}(H)^{mop}`.
+* {forward}`MulOpposite.hopfAlgebra`: the {name}`HopfAlgebra` structure on $`H^{mop}` when $`S` is
+  bijective.
 -/
 
 @[expose] public section
@@ -33,8 +40,9 @@ open scoped TensorProduct
 
 namespace LinearEquiv
 
-/-- Transports the left and right antipode axioms along an anti-multiplicative `R`-linear
-equivalence `e : K ≃ₗ[R] H` whose inverse commutes with comultiplication up to a map `f`. -/
+/-- Transports the left and right antipode axioms along an anti-multiplicative {lean}`R`-linear
+equivalence {lean}`e : K ≃ₗ[R] H` whose inverse commutes with comultiplication up to a map
+{lean}`f`. -/
 theorem antipode_axioms_of_antimultiplicative {R H K : Type*} [CommSemiring R]
     [Semiring H] [Bialgebra R H] [Semiring K] [Bialgebra R K]
     (e : K ≃ₗ[R] H) (S : H →ₗ[R] H)
@@ -161,7 +169,8 @@ private theorem mulOpposite_antipode_axioms
     (fun a ↦ TauCeti.HopfAlgebra.mul_inverseAntipode_lTensor_comm_comul_apply hS a)
     (fun a ↦ TauCeti.HopfAlgebra.mul_inverseAntipode_rTensor_comm_comul_apply hS a)
 
-/-- When the antipode `S` of `H` is bijective, `Hᵐᵒᵖ` is a Hopf algebra with antipode `S⁻¹`. -/
+/-- When the antipode $`S` of {lean}`H` is bijective, $`H^{mop}` is a Hopf algebra with antipode
+$`S^{-1}`. -/
 @[instance_reducible]
 noncomputable def hopfAlgebra
     (hS : Function.Bijective (HopfAlgebra.antipode R : H →ₗ[R] H)) :
@@ -173,7 +182,7 @@ noncomputable def hopfAlgebra
   mul_antipode_rTensor_comul := by exact (mulOpposite_antipode_axioms hS).1
   mul_antipode_lTensor_comul := by exact (mulOpposite_antipode_axioms hS).2
 
-/-- Action of the antipode on `Hᵐᵒᵖ` under `MulOpposite.hopfAlgebra`. -/
+/-- Action of the antipode on $`H^{mop}` under {name}`MulOpposite.hopfAlgebra`. -/
 @[simp]
 theorem antipode_op_hopfAlgebra
     (hS : Function.Bijective (HopfAlgebra.antipode R : H →ₗ[R] H)) (a : H) :

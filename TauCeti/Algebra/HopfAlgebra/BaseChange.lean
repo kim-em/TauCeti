@@ -6,19 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.HopfAlgebra.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the antipode
 
-Let `H` be a Hopf algebra over a commutative semiring `R`, and `A` a commutative `R`-algebra, so
-that `A ⊗[R] H` is an `A`-Hopf algebra. For an `R`-linear map `f : A → B` between two such
-algebras, in particular for an `R`-algebra map, the map `f ⊗ id : A ⊗[R] H → B ⊗[R] H` commutes
-with the antipodes.
+Let $`H` be a Hopf algebra over a commutative semiring $`R`, and $`A` a commutative $`R`-algebra, so
+that $`A \otimes_{R} H` is an $`A`-Hopf algebra. For an $`R`-linear map $`f : A \to B` between two
+such algebras, in particular for an $`R`-algebra map, the map
+$`f \otimes id : A \otimes_{R} H \to B \otimes_{R} H` commutes with the antipodes.
 
 ## Main results
 
-* `TensorProduct.antipode_rTensor`: the antipode of `B ⊗[R] H` on the image of `x ∈ A ⊗[R] H` is
-  the image of the antipode of `x`.
+* {forward}`TensorProduct.antipode_rTensor`: the antipode of $`B \otimes_{R} H` on the image of
+  $`x \in A \otimes_{R} H` is the image of the antipode of $`x`.
 -/
 
 public section
@@ -30,8 +33,8 @@ namespace TensorProduct
 variable {R A B H : Type*} [CommSemiring R] [CommSemiring A] [Algebra R A] [CommSemiring B]
   [Algebra R B] (f : A →ₗ[R] B)
 
-/-- For an `R`-linear map `f : A → B`, the map `f ⊗ id : A ⊗[R] H → B ⊗[R] H` commutes with the
-antipodes. -/
+/-- For an {lean}`R`-linear map $`f : A \to B`, the map
+$`f \otimes id : A \otimes_{R} H \to B \otimes_{R} H` commutes with the antipodes. -/
 theorem antipode_rTensor [Semiring H] [HopfAlgebra R H] (x : A ⊗[R] H) :
     antipode B (f.rTensor H x) = f.rTensor H (antipode A x) := by
   induction x using TensorProduct.inductionOn with

@@ -8,14 +8,18 @@ module
 public import Mathlib.Algebra.Homology.DerivedCategory.HomologySequence
 public import Mathlib.Algebra.Homology.DerivedCategory.KInjective
 public import TauCeti.Algebra.Homology.LinearHomComplex.Cohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linear Hom complex into a K-injective complex
 
-If `I` is a K-injective cochain complex, then the linear Hom complex `Hom^•(-, I)` sends
-quasi-isomorphisms to quasi-isomorphisms (`TauCeti.quasiIso_linearHomComplexPrecomp`): in degree
-`n` its cohomology is the group of morphisms `K ⟶ I⟦n⟧` in the homotopy category, which are the
-morphisms `K ⟶ I⟦n⟧` in the derived category since `I⟦n⟧` is K-injective.
+If $`I` is a K-injective cochain complex, then the linear Hom complex
+$`\operatorname{Hom}^\bullet(-, I)` sends quasi-isomorphisms to quasi-isomorphisms
+({forward}`TauCeti.quasiIso_linearHomComplexPrecomp`): in degree $`n` its cohomology is the group of
+morphisms $`K \longrightarrow I[\![n]\!]` in the homotopy category, which are the morphisms
+$`K \longrightarrow I[\![n]\!]` in the derived category since $`I[\![n]\!]` is K-injective.
 -/
 
 public section
@@ -28,8 +32,9 @@ namespace TauCeti
 
 variable (R : Type w) [Ring R] {C : Type u} [Category.{v} C] [Abelian C] [Linear R C]
 
-/-- Precomposition with a quasi-isomorphism `s : K' ⟶ K` induces a quasi-isomorphism
-`Hom^•(K, I) ⟶ Hom^•(K', I)` of linear Hom complexes into a K-injective complex `I`. -/
+/-- Precomposition with a quasi-isomorphism $`s : K' \longrightarrow K` induces a quasi-isomorphism
+$`\operatorname{Hom}^\bullet(K, I) \longrightarrow \operatorname{Hom}^\bullet(K', I)` of linear Hom
+complexes into a K-injective complex {lean}`I`. -/
 theorem quasiIso_linearHomComplexPrecomp {K' K : CochainComplex C ℤ} (s : K' ⟶ K) [QuasiIso s]
     (I : CochainComplex C ℤ) [I.IsKInjective] :
     QuasiIso (linearHomComplexPrecomp R s I) := by

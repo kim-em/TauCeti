@@ -7,13 +7,18 @@ module
 
 public import Mathlib.Algebra.Homology.ShortComplex.Preadditive
 
+set_option doc.verso true
+
 /-!
 # The projections of short complexes are additive
 
-In a preadditive category, the three projections `ShortComplex.π₁`, `ShortComplex.π₂` and
-`ShortComplex.π₃` from short complexes to their terms are additive functors, because morphisms of
-short complexes are added componentwise. In particular each component of a finite sum of
-morphisms of short complexes is the sum of the components (`CategoryTheory.Functor.map_sum`).
+In a preadditive category, the three projections
+{name (full := CategoryTheory.ShortComplex.π₁)}`ShortComplex.π₁`,
+{name (full := CategoryTheory.ShortComplex.π₂)}`ShortComplex.π₂` and
+{name (full := CategoryTheory.ShortComplex.π₃)}`ShortComplex.π₃` from short complexes to their terms
+are additive functors, because morphisms of short complexes are added componentwise. In particular
+each component of a finite sum of morphisms of short complexes is the sum of the components
+({name}`CategoryTheory.Functor.map_sum`).
 -/
 
 public section

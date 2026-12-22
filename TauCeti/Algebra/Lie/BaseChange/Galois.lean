@@ -7,50 +7,55 @@ module
 
 public import TauCeti.Algebra.Lie.BaseChange.Radical
 public import TauCeti.Algebra.TensorProduct.Galois
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Galois descent of Lie submodules and the nilradical under extension of scalars
 
-Let `E / K` be a Galois extension, possibly infinite, and let `L` be a Lie algebra over `K`. An
-automorphism `σ` of `E` over `K` acts on `E ⊗[K] L` through the scalar factor, by `σ ⊗ id`. This
-map is `σ`-semilinear and preserves brackets, so it carries ideals of `E ⊗[K] L` to ideals and
-nilpotent ideals to nilpotent ideals. Hence the nilradical of `E ⊗[K] L` is stable under the
-scalar-factor Galois action, and so is the extension of scalars of every Lie submodule.
+Let $`E / K` be a Galois extension, possibly infinite, and let $`L` be a Lie algebra over $`K`. An
+automorphism $`\sigma` of $`E` over $`K` acts on $`E \otimes_{K} L` through the scalar factor, by
+$`\sigma \otimes id`. This map is $`\sigma`-semilinear and preserves brackets, so it carries ideals
+of $`E \otimes_{K} L` to ideals and nilpotent ideals to nilpotent ideals. Hence the nilradical of
+$`E \otimes_{K} L` is stable under the scalar-factor Galois action, and so is the extension of
+scalars of every Lie submodule.
 
-Conversely, Galois descent of subspaces (`Submodule.baseChange_comap_eq_of_forall_map_mem`) says
-that a Galois-stable subspace of `E ⊗[K] M` is the extension of scalars of the vectors `m` with
-`1 ⊗ m` in it. For a Lie submodule of `E ⊗[K] M` that subspace of `M` is again a Lie submodule.
-So the Lie submodules arising by extension of scalars are exactly the Galois-stable ones.
+Conversely, Galois descent of subspaces ({name}`Submodule.baseChange_comap_eq_of_forall_map_mem`)
+says that a Galois-stable subspace of $`E \otimes_{K} M` is the extension of scalars of the vectors
+$`m` with $`1 \otimes m` in it. For a Lie submodule of $`E \otimes_{K} M` that subspace of $`M` is
+again a Lie submodule. So the Lie submodules arising by extension of scalars are exactly the
+Galois-stable ones.
 
 Applied to the nilradical, this gives the nilradical counterpart of
-`LieAlgebra.radical_baseChange`: the nilradical of `E ⊗[K] L` is extended from an ideal of `L`,
-and that ideal lies in the nilradical of `L` because membership in the nilradical may be tested
-after a field extension (`LieAlgebra.one_tmul_mem_nilradical_baseChange_iff`). With
-`LieAlgebra.baseChange_nilradical_le` this gives
+{name}`LieAlgebra.radical_baseChange`: the nilradical of $`E \otimes_{K} L` is extended from an
+ideal of $`L`, and that ideal lies in the nilradical of $`L` because membership in the nilradical
+may be tested after a field extension ({name}`LieAlgebra.one_tmul_mem_nilradical_baseChange_iff`).
+With {name}`LieAlgebra.baseChange_nilradical_le` this gives
 
-```text
+```
 nilradical E (E ⊗[K] L) = (nilradical K L).baseChange E.
 ```
 
-No characteristic hypothesis is needed. In characteristic zero an algebraic closure of `K` is
-Galois over `K` (Mathlib's `IsAlgClosure.isGalois`), so the nilradical commutes with extension of
-scalars to an algebraic closure, where Lie's theorem becomes available. Unlike the radical, the
-nilradical cannot be handled through the quotient `L ⧸ nilradical K L`, whose nilradical need not
-be trivial: for the two-dimensional nonabelian Lie algebra the nilradical is a line and the
-quotient is abelian.
+No characteristic hypothesis is needed. In characteristic zero an algebraic closure of $`K` is
+Galois over $`K` (Mathlib's {name}`IsAlgClosure.isGalois`), so the nilradical commutes with
+extension of scalars to an algebraic closure, where Lie's theorem becomes available. Unlike the
+radical, the nilradical cannot be handled through the quotient
+$`L / \operatorname{nilradical}(K, L)`, whose nilradical need not be trivial: for the
+two-dimensional nonabelian Lie algebra the nilradical is a line and the quotient is abelian.
 
 ## Main results
 
-* `LieSubmodule.existsUnique_baseChange_eq_iff_forall_map_mem`: along a Galois extension, the Lie
-  submodules of `E ⊗[K] M` that are extended from `M` are exactly those stable under the
-  scalar-factor Galois action, and each is extended from a unique Lie submodule of `M`.
-* `LieAlgebra.nilradical_baseChange`: **the nilradical of a Lie algebra commutes with extension of
-  scalars along a Galois extension**, with no finiteness hypothesis.
+* {forward}`LieSubmodule.existsUnique_baseChange_eq_iff_forall_map_mem`: along a Galois extension,
+  the Lie submodules of $`E \otimes_{K} M` that are extended from $`M` are exactly those stable
+  under the scalar-factor Galois action, and each is extended from a unique Lie submodule of $`M`.
+* {forward}`LieAlgebra.nilradical_baseChange`: *the nilradical of a Lie algebra commutes with
+  extension of scalars along a Galois extension*, with no finiteness hypothesis.
 
 ## References
 
-* [N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 1--3*][bourbaki1975], Chapter I, §5.
-* J. S. Milne, *Algebraic Groups* (2017), Appendix A.64, for Galois descent of subspaces.
+* {cite "bourbaki1975"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 1--3_], Chapter I, §5.
+* J. S. Milne, _Algebraic Groups_ (2017), Appendix A.64, for Galois descent of subspaces.
 -/
 
 public section
@@ -62,8 +67,8 @@ namespace LieSubmodule
 variable {K E L M : Type*} [Field K] [Field E] [Algebra K E] [IsGalois K E]
   [LieRing L] [LieAlgebra K L] [AddCommGroup M] [Module K M] [LieRingModule L M] [LieModule K L M]
 
-/-- The Lie submodule of `M` of the vectors `m` such that `1 ⊗ m` lies in a given Lie submodule of
-`E ⊗[K] M`. -/
+/-- The Lie submodule of {lean}`M` of the vectors $`m` such that $`1 \otimes m` lies in a given Lie
+submodule of $`E \otimes_{K} M`. -/
 private def descend (N : LieSubmodule E (E ⊗[K] L) (E ⊗[K] M)) : LieSubmodule K L M where
   toSubmodule := ((N : Submodule E (E ⊗[K] M)).restrictScalars K).comap (TensorProduct.mk K E M 1)
   lie_mem {x m} hm := by
@@ -71,9 +76,9 @@ private def descend (N : LieSubmodule E (E ⊗[K] L) (E ⊗[K] M)) : LieSubmodul
       rw [LieAlgebra.ExtendScalars.bracket_tmul, one_mul]
     exact (congrArg (· ∈ N) h).mpr (N.lie_mem hm)
 
-/-- **Galois descent of Lie submodules.** Along a Galois extension `E / K`, a Lie submodule of
-`E ⊗[K] M` is the extension of scalars of a Lie submodule of `M` exactly when it is stable under
-the scalar-factor Galois action, and that Lie submodule of `M` is then unique. -/
+/-- *Galois descent of Lie submodules.* Along a Galois extension $`E / K`, a Lie submodule of
+$`E \otimes_{K} M` is the extension of scalars of a Lie submodule of {lean}`M` exactly when it is
+stable under the scalar-factor Galois action, and that Lie submodule of {lean}`M` is then unique. -/
 theorem existsUnique_baseChange_eq_iff_forall_map_mem
     (N : LieSubmodule E (E ⊗[K] L) (E ⊗[K] M)) :
     (∃! N₀ : LieSubmodule K L M, N₀.baseChange E = N) ↔
@@ -100,11 +105,11 @@ section Galois
 variable (K L E : Type*) [Field K] [LieRing L] [LieAlgebra K L] [Field E] [Algebra K E]
   [IsGalois K E]
 
-/-- **The nilradical commutes with extension of scalars along a Galois extension.** For a Lie
-algebra `L` over `K` and a Galois extension `E / K`, both possibly infinite-dimensional, the
-nilradical of `E ⊗[K] L` is the extension of scalars of the nilradical of `L`. In characteristic
-zero this applies to an algebraic closure of `K`. The containment `⊇` is
-`LieAlgebra.baseChange_nilradical_le`, which holds for every coefficient algebra. -/
+/-- *The nilradical commutes with extension of scalars along a Galois extension.* For a Lie algebra
+{lean}`L` over {lean}`K` and a Galois extension $`E / K`, both possibly infinite-dimensional, the
+nilradical of $`E \otimes_{K} L` is the extension of scalars of the nilradical of {lean}`L`. In
+characteristic zero this applies to an algebraic closure of {lean}`K`. The containment $`\supseteq`
+is {name}`LieAlgebra.baseChange_nilradical_le`, which holds for every coefficient algebra. -/
 @[simp]
 theorem nilradical_baseChange :
     nilradical E (E ⊗[K] L) = (nilradical K L).baseChange E := by

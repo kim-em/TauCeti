@@ -13,24 +13,27 @@ public import TauCeti.Algebra.Category.ModuleCat.Generator
 public import Mathlib.Algebra.Category.ModuleCat.AB
 public import Mathlib.Algebra.Module.Torsion.Basic
 import TauCeti.Algebra.Homology.DerivedCategory.Linear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The regular module generates the unbounded derived category
 
 The regular module placed in degree zero has a coproduct-preserving additive Hom functor,
 and its integer shifts detect zero objects of the unbounded derived category. More generally,
-additive Hom from the regular module placed in degree `n` is the underlying abelian group
-of `n`-th cohomology, naturally in the target complex.
+additive Hom from the regular module placed in degree $`n` is the underlying abelian group
+of $`n`-th cohomology, naturally in the target complex.
 
 The lifted comparison works with any chosen derived hom universe. When that universe agrees
 with the module universe, it gives an unlifted comparison; the small-Hom derived category
-supplied by `CategoryTheory.IsGrothendieckAbelian.hasDerivedCategory` is one such choice.
+supplied by {name}`CategoryTheory.IsGrothendieckAbelian.hasDerivedCategory` is one such choice.
 No commutativity, finiteness or boundedness is required.
-The shift convention is cohomological: shifting `R[0]` by `-n` places it in degree `n`.
+The shift convention is cohomological: shifting $`R[0]` by $`-n` places it in degree $`n`.
 
-Over a commutative ring `A` and for `x` in `A`, the cohomology of `E` in degree `d` is `x`-power
-torsion exactly when every map from the regular module placed in degree `d` to `E` is killed by a
-power of `x` (`TauCeti.isTorsion'_homologyFunctor_obj_iff`).
+Over a commutative ring $`A` and for $`x` in $`A`, the cohomology of $`E` in degree $`d` is
+$`x`-power torsion exactly when every map from the regular module placed in degree $`d` to $`E` is
+killed by a power of $`x` ({forward}`TauCeti.isTorsion'_homologyFunctor_obj_iff`).
 
 This is the module case of compact generation in Stacks, Theorem 36.15.3 (Tag 09IS).
 -/
@@ -62,7 +65,7 @@ def derivedModuleCatPreadditiveCoyonedaRingLiftIso (n : ℤ) :
     isoWhiskerRight (isoWhiskerLeft _ (moduleCatPreadditiveCoyonedaRingIso R))
       AddCommGrpCat.uliftFunctor.{w, u}
 
-/-- The lifted regular-stalk comparison evaluates the cohomology map at `1`. -/
+/-- The lifted regular-stalk comparison evaluates the cohomology map at $`1`. -/
 @[simp]
 lemma derivedModuleCatPreadditiveCoyonedaRingLiftIso_hom_app_apply (n : ℤ)
     (E : DerivedCategory (ModuleCat.{u} R))
@@ -127,8 +130,9 @@ section Torsion
 variable {A : Type u} [CommRing A] [HasDerivedCategory.{w} (ModuleCat.{u} A)]
   {E : DerivedCategory (ModuleCat.{u} A)}
 
-/-- If the cohomology of `E` in degree `d` is power torsion for `x`, every map from the
-regular module placed in degree `d` to `E` is killed by a power of `x`. -/
+/-- If the cohomology of {lean}`E` in degree {lean}`d` is power torsion for {lean}`x`, every map
+from the regular module placed in degree {lean}`d` to {lean}`E` is killed by a power of {lean}`x`.
+-/
 theorem exists_pow_smul_eq_zero_single (x : A) (d : ℤ)
     (hE : Module.IsTorsion' ((homologyFunctor (ModuleCat A) d).obj E) (Submonoid.powers x))
     (a : (singleFunctor (ModuleCat A) d).obj (ModuleCat.of A A) ⟶ E) :
@@ -143,8 +147,9 @@ theorem exists_pow_smul_eq_zero_single (x : A) (d : ℤ)
   rw [ModuleCat.hom_smul, ModuleCat.hom_zero, LinearMap.smul_apply, LinearMap.zero_apply]
   exact hk
 
-/-- The cohomology of `E` in degree `d` is power torsion for `x` exactly when every map from the
-regular module placed in degree `d` to `E` is killed by a power of `x`. -/
+/-- The cohomology of {lean}`E` in degree {lean}`d` is power torsion for {lean}`x` exactly when
+every map from the regular module placed in degree {lean}`d` to {lean}`E` is killed by a power of
+{lean}`x`. -/
 theorem isTorsion'_homologyFunctor_obj_iff (x : A) (d : ℤ) :
     Module.IsTorsion' ((homologyFunctor (ModuleCat A) d).obj E) (Submonoid.powers x) ↔
       ∀ a : (singleFunctor (ModuleCat A) d).obj (ModuleCat.of A A) ⟶ E, ∃ k : ℕ, x ^ k • a = 0 := by
@@ -167,8 +172,8 @@ end Torsion
 
 variable [HasDerivedCategory.{u} (ModuleCat.{u} R)]
 
-/-- Additive Hom from the regular module in degree `n` is the underlying abelian group of
-`n`-th cohomology. -/
+/-- Additive Hom from the regular module in degree {lean}`n` is the underlying abelian group of
+{lean}`n`-th cohomology. -/
 def derivedModuleCatPreadditiveCoyonedaRingIso (n : ℤ) :
     preadditiveCoyoneda.obj (op ((singleFunctor (ModuleCat.{u} R) n).obj (ModuleCat.of R R))) ≅
       homologyFunctor (ModuleCat.{u} R) n ⋙ forget₂ (ModuleCat R) AddCommGrpCat :=
@@ -176,7 +181,7 @@ def derivedModuleCatPreadditiveCoyonedaRingIso (n : ℤ) :
     isoWhiskerLeft _ (moduleCatPreadditiveCoyonedaRingIso R)
 
 /-- The cohomology class corresponding to a derived morphism from the regular module is
-obtained by evaluating its cohomology map at `1`. -/
+obtained by evaluating its cohomology map at $`1`. -/
 @[simp]
 lemma derivedModuleCatPreadditiveCoyonedaRingIso_hom_app_apply (n : ℤ)
     (E : DerivedCategory (ModuleCat.{u} R))

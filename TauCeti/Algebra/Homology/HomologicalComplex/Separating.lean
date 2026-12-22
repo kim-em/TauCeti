@@ -11,13 +11,16 @@ public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.CategoryTheory.Generator.Basic
 public import Mathlib.CategoryTheory.Linear.Yoneda
 
+set_option doc.verso true
+
 /-!
 # Detecting acyclicity with a separating family
 
 A complex in an abelian category is acyclic if all its complexes of abelian groups
-`Hom(G, -)` are acyclic for `G` in a separating family. A cycle from `G` is then a boundary,
-so its class in homology vanishes; separation makes the homology projection zero.
-This criterion applies to any complex shape and needs no exactness of the functors `Hom(G, -)`.
+$`\operatorname{Hom}(G, -)` are acyclic for $`G` in a separating family. A cycle from $`G` is then a
+boundary, so its class in homology vanishes; separation makes the homology projection zero. This
+criterion applies to any complex shape and needs no exactness of the functors
+$`\operatorname{Hom}(G, -)`.
 -/
 
 public section
@@ -32,8 +35,8 @@ variable {C : Type u} [Category.{v} C] [Abelian C] {P : ObjectProperty C}
 
 namespace HomologicalComplex
 
-/-- A complex is acyclic if its images under the functors `Hom(G, -)`, for `G` in a separating
-family, are acyclic. -/
+/-- A complex is acyclic if its images under the functors $`\operatorname{Hom}(G, -)`, for $`G` in a
+separating family, are acyclic. -/
 theorem acyclic_of_isSeparating (hP : P.IsSeparating) {ι : Type*} {c : ComplexShape ι}
     (X : HomologicalComplex C c)
     (hX : ∀ G, P G → ((((linearCoyoneda ℤ C).obj (op G)).mapHomologicalComplex c).obj X).Acyclic) :

@@ -8,48 +8,56 @@ module
 public import Mathlib.RingTheory.HopfAlgebra.Basic
 public import Mathlib.LinearAlgebra.Dual.BaseChange
 public import TauCeti.Algebra.Coalgebra.Comodule.PointsAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Antipodes from the universal point action
 
-Let `B` be a commutative bialgebra over a commutative semiring `R`. The regular comodule `B`
-carries the action of the universal point `AlgHom.id R B`, the `B`-linear endomorphism
+Let $`B` be a commutative bialgebra over a commutative semiring $`R`. The regular comodule $`B`
+carries the action of the universal point {name}`AlgHom.id` (with $`R` and $`B`), the $`B`-linear
+endomorphism
 
-```text
+```
 T : B ⊗[R] B → B ⊗[R] B,    a ⊗ b ↦ a • ∑ b₍₂₎ ⊗ b₍₁₎
 ```
 
-(`TauCeti.Comodule.endOfPoint B (AlgHom.id R B)`). When `B` is a Hopf algebra, `T` is invertible,
-with inverse given by the antipode. This file proves the converse: if `T` is bijective, then
+({name}`TauCeti.Comodule.endOfPoint` applied to $`B` and {name}`AlgHom.id` of $`R` and $`B`). When
+$`B` is a Hopf algebra, $`T` is invertible, with inverse given by the antipode. This file proves the
+converse: if $`T` is bijective, then
 
-```text
+```
 S b = (id ⊗ ε) (T⁻¹ (1 ⊗ b))
 ```
 
-satisfies both antipode identities, so `B` is a Hopf algebra with antipode `S`. No other
+satisfies both antipode identities, so $`B` is a Hopf algebra with antipode $`S`. No other
 hypothesis is imposed: neither finiteness nor a field of scalars.
 
-The first identity `∑ S(b₍₁₎) b₍₂₎ = ε(b)` is the equation `T⁻¹ (T (1 ⊗ b)) = 1 ⊗ b`, read
-through `id ⊗ ε`. For the second, the first identity and coassociativity show that
-`a ⊗ b ↦ a • ∑ S(b₍₂₎) ⊗ b₍₁₎` is a left inverse of `T`; since `T` is bijective it is `T⁻¹`.
-Since `(id ⊗ ε) ∘ T` is multiplication, `T (T⁻¹ (1 ⊗ b)) = 1 ⊗ b` read through `id ⊗ ε` is
-`∑ b₍₁₎ S(b₍₂₎) = ε(b)`.
+The first identity $`\sum S(b_{(1)}) b_{(2)} = \varepsilon(b)` is the equation
+$`T^{-1} (T (1 \otimes b)) = 1 \otimes b`, read through $`id \otimes \varepsilon`. For the second,
+the first identity and coassociativity show that
+$`a \otimes b \mapsto a \bullet \sum S(b_{(2)}) \otimes b_{(1)}` is a left inverse of $`T`; since
+$`T` is bijective it is $`T^{-1}`. Since $`(id \otimes \varepsilon) \circ T` is multiplication,
+$`T (T^{-1} (1 \otimes b)) = 1 \otimes b` read through $`id \otimes \varepsilon` is
+$`\sum b_{(1)} S(b_{(2)}) = \varepsilon(b)`.
 
 This is how rigidity of finite comodules produces an antipode in Tannakian reconstruction: rigidity
 makes the point action invertible on every finite comodule, hence on the regular comodule.
 
 ## Main declarations
 
-* `TauCeti.HopfAlgebra.antipodeOfBijective`: the antipode `b ↦ (id ⊗ ε) (T⁻¹ (1 ⊗ b))`.
-* `TauCeti.HopfAlgebra.mul_antipodeOfBijective_rTensor_comul` and
-  `TauCeti.HopfAlgebra.mul_antipodeOfBijective_lTensor_comul`: the two antipode identities.
-* `TauCeti.HopfAlgebra.ofBijective`: the resulting Hopf algebra structure on `B`.
+* {forward}`TauCeti.HopfAlgebra.antipodeOfBijective`: the antipode
+  $`b \mapsto (id \otimes \varepsilon) (T^{-1} (1 \otimes b))`.
+* {forward}`TauCeti.HopfAlgebra.mul_antipodeOfBijective_rTensor_comul` and
+  {forward}`TauCeti.HopfAlgebra.mul_antipodeOfBijective_lTensor_comul`: the two antipode identities.
+* {forward}`TauCeti.HopfAlgebra.ofBijective`: the resulting Hopf algebra structure on $`B`.
 
 ## References
 
-* P. Deligne and J. S. Milne, *Tannakian categories*, in *Hodge cycles, motives, and Shimura
+* P. Deligne and J. S. Milne, _Tannakian categories_, in *Hodge cycles, motives, and Shimura
   varieties*, Lecture Notes in Math. 900 (1982), proof of Proposition 2.16 and Theorem 2.11.
-* J. S. Milne, *Algebraic Groups* (2017), §§3.c and 9.4, for the dictionary between antipodes
+* J. S. Milne, _Algebraic Groups_ (2017), §§3.c and 9.4, for the dictionary between antipodes
   and inverses of points.
 -/
 
@@ -63,7 +71,8 @@ universe u v
 
 variable {R : Type u} {B : Type v} [CommSemiring R] [CommSemiring B] [Bialgebra R B]
 
-/-- The universal point acts on the regular comodule by `a ⊗ b ↦ a • ∑ b₍₂₎ ⊗ b₍₁₎`. -/
+/-- The universal point acts on the regular comodule by
+$`a \otimes b \mapsto a \bullet \sum b_{(2)} \otimes b_{(1)}`. -/
 private theorem endOfPoint_id_tmul (a b : B) :
     Comodule.endOfPoint B (AlgHom.id R B) (a ⊗ₜ[R] b) =
       a • TensorProduct.comm R B B (comul (R := R) b) := by
@@ -90,14 +99,14 @@ private theorem baseChange_counit_endOfPoint_id (x : B ⊗[R] B) :
 variable (h : Function.Bijective (Comodule.endOfPoint B (AlgHom.id R B)))
 
 /-- The antipode of a commutative bialgebra on which the universal point acts bijectively:
-`S b = (id ⊗ ε) (T⁻¹ (1 ⊗ b))`, where `T` is the action of the universal point on the regular
-comodule. -/
+$`S b = (id \otimes \varepsilon) (T^{-1} (1 \otimes b))`, where $`T` is the action of the universal
+point on the regular comodule. -/
 noncomputable def antipodeOfBijective : B →ₗ[R] B :=
   (Module.Dual.baseChange B (counit (R := R) (A := B))).restrictScalars R ∘ₗ
     ((LinearEquiv.ofBijective _ h).symm.toLinearMap.restrictScalars R) ∘ₗ
       TensorProduct.mk R B B 1
 
-/-- The antipode is counit evaluation of the inverse universal point action on `1 ⊗ b`. -/
+/-- The antipode is counit evaluation of the inverse universal point action on $`1 \otimes b`. -/
 theorem antipodeOfBijective_apply (b : B) :
     antipodeOfBijective h b =
       Module.Dual.baseChange B (counit (R := R) (A := B))
@@ -119,7 +128,7 @@ private theorem mul'_rTensor_antipodeOfBijective (x : B ⊗[R] B) :
         LinearEquiv.map_smul, LinearMap.map_smul, smul_eq_mul, mul_comm,
         antipodeOfBijective_apply]
 
-/-- The first antipode identity: `∑ S(b₍₁₎) b₍₂₎ = ε(b)`. -/
+/-- The first antipode identity: $`\sum S(b_{(1)}) b_{(2)} = \varepsilon(b)`. -/
 theorem mul_antipodeOfBijective_rTensor_comul :
     LinearMap.mul' R B ∘ₗ (antipodeOfBijective h).rTensor B ∘ₗ comul =
       Algebra.linearMap R B ∘ₗ counit := by
@@ -131,7 +140,8 @@ theorem mul_antipodeOfBijective_rTensor_comul :
     LinearEquiv.ofBijective_symm_apply_apply, Module.Dual.baseChange_apply_tmul,
     LinearMap.comp_apply, Algebra.linearMap_apply, Algebra.algebraMap_eq_smul_one]
 
-/-- The candidate inverse `a ⊗ b ↦ a • ∑ S(b₍₂₎) ⊗ b₍₁₎` of the universal point action. -/
+/-- The candidate inverse $`a \otimes b \mapsto a \bullet \sum S(b_{(2)}) \otimes b_{(1)}` of the
+universal point action. -/
 private noncomputable def inverseCandidate : B ⊗[R] B →ₗ[B] B ⊗[R] B :=
   LinearMap.liftBaseChange B
     ((TensorProduct.comm R B B).toLinearMap ∘ₗ (antipodeOfBijective h).lTensor B ∘ₗ comul)
@@ -182,7 +192,8 @@ private theorem inverseCandidate_endOfPoint_id (x : B ⊗[R] B) :
       rw [endOfPoint_id_tmul, LinearMap.map_smul, hb, TensorProduct.smul_tmul', smul_eq_mul,
         mul_one]
 
-/-- The inverse of the universal point action is `a ⊗ b ↦ a • ∑ S(b₍₂₎) ⊗ b₍₁₎`. -/
+/-- The inverse of the universal point action is
+$`a \otimes b \mapsto a \bullet \sum S(b_{(2)}) \otimes b_{(1)}`. -/
 private theorem ofBijective_symm_one_tmul (b : B) :
     (LinearEquiv.ofBijective _ h).symm ((1 : B) ⊗ₜ[R] b) =
       TensorProduct.comm R B B ((antipodeOfBijective h).lTensor B (comul (R := R) b)) := by
@@ -190,7 +201,7 @@ private theorem ofBijective_symm_one_tmul (b : B) :
     ← inverseCandidate_endOfPoint_id h ((LinearEquiv.ofBijective _ h).symm _),
     LinearEquiv.apply_ofBijective_symm_apply]
 
-/-- The second antipode identity: `∑ b₍₁₎ S(b₍₂₎) = ε(b)`. -/
+/-- The second antipode identity: $`\sum b_{(1)} S(b_{(2)}) = \varepsilon(b)`. -/
 theorem mul_antipodeOfBijective_lTensor_comul :
     LinearMap.mul' R B ∘ₗ (antipodeOfBijective h).lTensor B ∘ₗ comul =
       Algebra.linearMap R B ∘ₗ counit := by
@@ -201,7 +212,7 @@ theorem mul_antipodeOfBijective_lTensor_comul :
     LinearMap.comp_apply, Algebra.linearMap_apply, Algebra.algebraMap_eq_smul_one]
 
 /-- A commutative bialgebra on which the universal point acts bijectively is a Hopf algebra, with
-antipode `TauCeti.HopfAlgebra.antipodeOfBijective`. This is not an instance because it depends
+antipode {name}`TauCeti.HopfAlgebra.antipodeOfBijective`. This is not an instance because it depends
 on the bijectivity proof. -/
 -- Exposed so that, once installed with `letI`, its bialgebra structure is recognised as the given
 -- one by instance synthesis.
@@ -211,8 +222,8 @@ noncomputable def ofBijective : HopfAlgebra R B where
   mul_antipode_rTensor_comul := mul_antipodeOfBijective_rTensor_comul h
   mul_antipode_lTensor_comul := mul_antipodeOfBijective_lTensor_comul h
 
-/-- The antipode of `TauCeti.HopfAlgebra.ofBijective` is
-`TauCeti.HopfAlgebra.antipodeOfBijective`. -/
+/-- The antipode of {name}`TauCeti.HopfAlgebra.ofBijective` is
+{name}`TauCeti.HopfAlgebra.antipodeOfBijective`. -/
 @[simp]
 theorem antipode_ofBijective :
     letI := ofBijective h

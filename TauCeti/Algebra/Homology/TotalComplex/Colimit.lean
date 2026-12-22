@@ -12,56 +12,61 @@ import TauCeti.Algebra.Homology.Embedding.StupidTrunc
 import TauCeti.Algebra.Homology.ShortComplex.Colimit
 import TauCeti.Algebra.Homology.TotalComplex.Basic
 import TauCeti.Algebra.Homology.TotalComplex.MappingCone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Colimits of double complexes and the half-plane acyclic assembly and comparison lemmas
 
-A cocone `s` over a diagram `G` of double complexes, all of which have total complexes, induces a
-cocone of total complexes (`CategoryTheory.Limits.Cocone.totalComplex`). In degree `n` the total
-complex is the coproduct of the terms on the antidiagonal `n`, and colimits commute with
+A cocone $`s` over a diagram $`G` of double complexes, all of which have total complexes, induces a
+cocone of total complexes ({forward}`CategoryTheory.Limits.Cocone.totalComplex`). In degree $`n` the
+total complex is the coproduct of the terms on the antidiagonal $`n`, and colimits commute with
 coproducts, so totalization sends a cocone which is a colimit cocone in each bidegree to a colimit
-cocone (`CategoryTheory.Limits.Cocone.isColimitTotalComplexOfEval`), for instance a colimit cocone
-when the category has colimits of its shape (`CategoryTheory.Limits.IsColimit.totalComplex`).
+cocone ({forward}`CategoryTheory.Limits.Cocone.isColimitTotalComplexOfEval`), for instance a colimit
+cocone when the category has colimits of its shape
+({forward}`CategoryTheory.Limits.IsColimit.totalComplex`).
 
 This gives the acyclic assembly lemma for the direct-sum total complex of a half-plane double
-complex indexed by `ℤ × ℤ` (`HomologicalComplex₂.acyclic_total_of_bounded`). Let the category be
-abelian with exact sequential colimits, and let `K` have exact columns and, for every `n`, vanish
-on the antidiagonal `n` in all large columns. Its truncations `σ^{≥ -m} K` to the columns
-`≥ -m` have only finitely many nonzero terms on each antidiagonal, so their total complexes are
-acyclic by the acyclic assembly lemma for finite antidiagonals
-(`HomologicalComplex₂.acyclic_total_of_finite_antidiagonals`). The double complex `K` is the
-colimit of these truncations (`CochainComplex.isColimitStupidTruncGESequenceCocone`), hence its
-total complex is the colimit of their total complexes, and cohomology commutes with exact
-sequential colimits. The same holds through the flip for exact rows and vanishing in all large
-rows. The direction of the vanishing matters: the double complex with
-`(K.X p).X (-p) = (K.X p).X (1 - p) = ℤ` for `p ≥ 0`, all other terms zero, joined by the
-identities `(K.X p).X (-p) ⟶ (K.X p).X (1 - p)` and `(K.X p).X (-p) ⟶ (K.X (p + 1)).X (-p)`, has
-exact columns and vanishes in all large negative columns, and the cohomology of its direct-sum
-total complex in degree `1` is `ℤ`.
+complex indexed by $`\mathbb{Z} \times \mathbb{Z}`
+({forward}`HomologicalComplex₂.acyclic_total_of_bounded`). Let the category be abelian with exact
+sequential colimits, and let $`K` have exact columns and, for every $`n`, vanish on the antidiagonal
+$`n` in all large columns. Its truncations $`\sigma^{\ge -m} K` to the columns $`\ge -m` have only
+finitely many nonzero terms on each antidiagonal, so their total complexes are acyclic by the
+acyclic assembly lemma for finite antidiagonals
+({name}`HomologicalComplex₂.acyclic_total_of_finite_antidiagonals`). The double complex $`K` is the
+colimit of these truncations ({name}`CochainComplex.isColimitStupidTruncGESequenceCocone`), hence
+its total complex is the colimit of their total complexes, and cohomology commutes with exact
+sequential colimits. The same holds through the flip for exact rows and vanishing in all large rows.
+The direction of the vanishing matters: the double complex with
+$`K^{p,-p} = K^{p,1-p} = \mathbb{Z}` for $`p \ge 0`, all other terms zero, joined by the
+identities $`K^{p,-p} \longrightarrow K^{p,1-p}` and $`K^{p,-p} \longrightarrow K^{p+1,-p}`, has
+exact columns and vanishes in all large negative columns, and the cohomology of its direct-sum total
+complex in degree $`1` is $`\mathbb{Z}`.
 
 The same colimit argument compares total complexes
-(`HomologicalComplex₂.quasiIso_total_map_of_bounded`). A morphism `φ` of double complexes which
-is a quasi-isomorphism on every column, between double complexes vanishing on each antidiagonal
-in all large columns, is the colimit of its truncations `σ^{≥ -m} φ`
-(`CochainComplex.stupidTruncGESequenceMap`). These have finite antidiagonals and are again
+({forward}`HomologicalComplex₂.quasiIso_total_map_of_bounded`). A morphism $`\varphi` of double
+complexes which is a quasi-isomorphism on every column, between double complexes vanishing on each
+antidiagonal in all large columns, is the colimit of its truncations $`\sigma^{\ge -m} \varphi`
+({name}`CochainComplex.stupidTruncGESequenceMap`). These have finite antidiagonals and are again
 quasi-isomorphisms on every column, so they induce quasi-isomorphisms of total complexes
-(`HomologicalComplex₂.quasiIso_total_map_of_finite_antidiagonals`), and so does their colimit
-(`TauCeti.quasiIso_of_isColimit`). The flip gives the form for rows.
+({name}`HomologicalComplex₂.quasiIso_total_map_of_finite_antidiagonals`), and so does their colimit
+({name}`TauCeti.quasiIso_of_isColimit`). The flip gives the form for rows.
 
 ## Main definitions and results
 
-* `CategoryTheory.Limits.Cocone.totalComplex`: the cocone of total complexes induced by a cocone
-  of double complexes.
-* `CategoryTheory.Limits.Cocone.isColimitTotalComplexOfEval`,
-  `CategoryTheory.Limits.IsColimit.totalComplex`: totalization preserves colimits.
-* `HomologicalComplex₂.acyclic_total_of_bounded`: the acyclic assembly lemma for the direct-sum
-  total complex of a half-plane double complex.
-* `HomologicalComplex₂.quasiIso_total_map_of_bounded`: the comparison of direct-sum total
+* {forward}`CategoryTheory.Limits.Cocone.totalComplex`: the cocone of total complexes induced by a
+  cocone of double complexes.
+* {forward}`CategoryTheory.Limits.Cocone.isColimitTotalComplexOfEval`,
+  {forward}`CategoryTheory.Limits.IsColimit.totalComplex`: totalization preserves colimits.
+* {forward}`HomologicalComplex₂.acyclic_total_of_bounded`: the acyclic assembly lemma for the
+  direct-sum total complex of a half-plane double complex.
+* {forward}`HomologicalComplex₂.quasiIso_total_map_of_bounded`: the comparison of direct-sum total
   complexes of half-plane double complexes.
 
 ## References
 
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge University Press, 1994,
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge University Press, 1994,
   Lemma 2.7.3, for double complexes of modules.
 * The Stacks Project, Tag 0133 (Homological Algebra, Lemma 25.4), for finite antidiagonals.
 -/
@@ -77,9 +82,9 @@ variable {J C : Type*} [Category* J] [Category* C] [Preadditive C] {I₁ I₂ I�
   [TotalComplexShape c₁ c₂ c₁₂] [DecidableEq I₁₂]
   {G : J ⥤ HomologicalComplex₂ C c₁ c₂} [∀ j, (G.obj j).HasTotal c₁₂]
 
-/-- The cocone of total complexes over `G.totalComplex c₁₂` induced by a cocone `s` of double
-complexes whose point has a total complex: its legs are the maps of total complexes induced by the
-legs of `s`. -/
+/-- The cocone of total complexes over {lean}`G.totalComplex c₁₂` induced by a cocone {lean}`s` of
+double complexes whose point has a total complex: its legs are the maps of total complexes induced
+by the legs of {lean}`s`. -/
 @[expose, simps]
 noncomputable def Cocone.totalComplex (s : Cocone G) [s.pt.HasTotal c₁₂] :
     Cocone (G.totalComplex c₁₂) where
@@ -90,9 +95,10 @@ noncomputable def Cocone.totalComplex (s : Cocone G) [s.pt.HasTotal c₁₂] :
         rw [s.w]
         exact (Category.comp_id _).symm) }
 
-/-- Colimits commute with totalization: if a cocone `s` of double complexes is a colimit cocone
-in each bidegree, the induced cocone of total complexes is a colimit cocone. In degree `n`, on the
-summand `(i₁, i₂)` of the antidiagonal `n`, it is the colimit cocone of the terms `(i₁, i₂)`. -/
+/-- Colimits commute with totalization: if a cocone {lean}`s` of double complexes is a colimit
+cocone in each bidegree, the induced cocone of total complexes is a colimit cocone. In degree $`n`,
+on the summand $`(i_1, i_2)` of the antidiagonal $`n`, it is the colimit cocone of the terms
+$`(i_1, i_2)`. -/
 noncomputable def Cocone.isColimitTotalComplexOfEval (s : Cocone G) [s.pt.HasTotal c₁₂]
     (h : ∀ i₁ i₂, IsColimit ((HomologicalComplex.eval _ c₁ i₁ ⋙
       HomologicalComplex.eval C c₂ i₂).mapCocone s)) : IsColimit (s.totalComplex c₁₂) :=
@@ -144,9 +150,9 @@ namespace HomologicalComplex₂
 
 variable {C : Type*} [Category* C] [Abelian C]
 
-/-- If a double complex `K` vanishes, for every `n`, on the antidiagonal `n` in all large columns,
-then each of its brutal truncations `σ^{≥ -m} K` to the columns `≥ -m` has finitely many nonzero
-terms on each antidiagonal. -/
+/-- If a double complex {lean}`K` vanishes, for every {lean}`n`, on the antidiagonal {lean}`n` in
+all large columns, then each of its brutal truncations $`\sigma^{\ge -m} K` to the columns $`\ge -m`
+has finitely many nonzero terms on each antidiagonal. -/
 private lemma finite_antidiagonals_stupidTruncGESequence_obj
     (K : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ))
     (hb : ∀ n : ℤ, ∃ b : ℤ, ∀ p, b < p → IsZero ((K.X p).X (n - p))) (m : ℕ) (n : ℤ) :
@@ -163,8 +169,9 @@ private lemma finite_antidiagonals_stupidTruncGESequence_obj
     ((HomologicalComplex.eval C _ (n - p)).mapIso
       (asIso ((kernel.ι (K.πStupidTrunc (ComplexShape.embeddingUpIntLE (-(m : ℤ) - 1)))).f p))))⟩
 
-/-- The truncations `σ^{≥ -m} K` of a double complex `K` vanishing on each antidiagonal in all
-large columns have direct-sum total complexes, and so has the point of their colimit cocone. -/
+/-- The truncations $`\sigma^{\ge -m} K` of a double complex {lean}`K` vanishing on each
+antidiagonal in all large columns have direct-sum total complexes, and so has the point of their
+colimit cocone. -/
 private lemma hasTotal_stupidTruncGESequence
     (K : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ))
     [K.HasTotal (ComplexShape.up ℤ)]
@@ -177,9 +184,9 @@ private lemma hasTotal_stupidTruncGESequence
       (finite_antidiagonals_stupidTruncGESequence_obj K hb m),
     inferInstanceAs (K.HasTotal _)⟩
 
-/-- The brutal truncation `σ^{≥ -m} φ` of a morphism `φ` of double complexes to the columns
-`≥ -m` is a quasi-isomorphism on every column when `φ` is: in the columns `≥ -m` it is `φ`, and
-in the others its source and target vanish. -/
+/-- The brutal truncation $`\sigma^{\ge -m} \varphi` of a morphism {lean}`φ` of double complexes to
+the columns $`\ge -m` is a quasi-isomorphism on every column when {lean}`φ` is: in the columns
+$`\ge -m` it is {lean}`φ`, and in the others its source and target vanish. -/
 private lemma quasiIso_stupidTruncGESequenceMap_app_f
     {K L : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ)} (φ : K ⟶ L)
     (hφ : ∀ p, QuasiIso (φ.f p)) (m : ℕ) (p : ℤ) :
@@ -201,7 +208,7 @@ private lemma quasiIso_stupidTruncGESequenceMap_app_f
 variable [HasColimitsOfShape ℕ C] [HasExactColimitsOfShape ℕ C]
 
 /-- The acyclic assembly lemma for the direct-sum total complex of a double complex with exact
-columns which, for every `n`, vanishes on the antidiagonal `n` in all large columns. -/
+columns which, for every $`n`, vanishes on the antidiagonal $`n` in all large columns. -/
 private lemma acyclic_total_of_bounded_of_columns
     (K : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ))
     [K.HasTotal (ComplexShape.up ℤ)] (hK : ∀ p, (K.X p).Acyclic)
@@ -233,8 +240,8 @@ private lemma acyclic_total_of_bounded_of_columns
     exact fun q ↦ (hK p q).of_iso (asIso ((ι m).f p)).symm
 
 /-- The comparison of direct-sum totals for a morphism of double complexes which is a
-quasi-isomorphism on every column, the source and target vanishing, for every `n`, on the
-antidiagonal `n` in all large columns. -/
+quasi-isomorphism on every column, the source and target vanishing, for every $`n`, on the
+antidiagonal $`n` in all large columns. -/
 private lemma quasiIso_total_map_of_bounded_of_columns
     {K L : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ)} (φ : K ⟶ L)
     [K.HasTotal (ComplexShape.up ℤ)] [L.HasTotal (ComplexShape.up ℤ)]
@@ -262,12 +269,12 @@ private lemma quasiIso_total_map_of_bounded_of_columns
   simp only [total.map_comp] at this
   exact this.symm
 
-/-- **The acyclic assembly lemma for the direct-sum total complex of a half-plane double
-complex.** In an abelian category with exact sequential colimits, let `K` be a double complex
-indexed by `ℤ × ℤ` which has a direct-sum total complex. If all columns `K.X p` are exact and, for
-every `n`, the terms `(K.X p).X (n - p)` vanish for all large `p`, or all rows `K.flip.X q` are
-exact and, for every `n`, the terms `(K.X (n - q)).X q` vanish for all large `q`, then the total
-complex of `K` is acyclic. -/
+/-- *The acyclic assembly lemma for the direct-sum total complex of a half-plane double complex.* In
+an abelian category with exact sequential colimits, let {lean}`K` be a double complex indexed by
+$`\mathbb{Z} \times \mathbb{Z}` which has a direct-sum total complex. If all columns
+$`K^{p,\bullet}` are exact and, for every $`n`, the terms $`K^{p,n-p}` vanish for all large $`p`, or
+all rows $`K^{\bullet,q}` are exact and, for every $`n`, the terms $`K^{n-q,q}` vanish for all large
+$`q`, then the total complex of {lean}`K` is acyclic. -/
 theorem acyclic_total_of_bounded
     (K : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ))
     [K.HasTotal (ComplexShape.up ℤ)]
@@ -282,12 +289,14 @@ theorem acyclic_total_of_bounded
     have hflip := acyclic_total_of_bounded_of_columns K.flip hK hb
     exact fun n ↦ (hflip n).of_iso (K.totalFlipIso (ComplexShape.up ℤ))
 
-/-- **Comparison of direct-sum totals in the half-plane cases.** In an abelian category with
-exact sequential colimits, let `φ : K ⟶ L` be a morphism of double complexes indexed by `ℤ × ℤ`
-which have direct-sum total complexes. Then `φ` induces a quasi-isomorphism of total complexes if
-it is a quasi-isomorphism on every column `K.X p ⟶ L.X p` and, for every `n`, the terms of `K`
-and `L` on the antidiagonal `n` vanish in all large columns, or if it is a quasi-isomorphism on
-every row `K.flip.X q ⟶ L.flip.X q` and, for every `n`, these terms vanish in all large rows. -/
+/-- *Comparison of direct-sum totals in the half-plane cases.* In an abelian category with exact
+sequential colimits, let $`\varphi : K \longrightarrow L` be a morphism of double complexes indexed
+by $`\mathbb{Z} \times \mathbb{Z}` which have direct-sum total complexes. Then {lean}`φ` induces a
+quasi-isomorphism of total complexes if it is a quasi-isomorphism on every column
+$`K^{p,\bullet} \longrightarrow L^{p,\bullet}` and, for every $`n`, the terms of {lean}`K` and
+{lean}`L` on the antidiagonal $`n` vanish in all large columns, or if it is a quasi-isomorphism on
+every row $`K^{\bullet,q} \longrightarrow L^{\bullet,q}` and, for every $`n`, these terms vanish in
+all large rows. -/
 theorem quasiIso_total_map_of_bounded
     {K L : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ)} (φ : K ⟶ L)
     [K.HasTotal (ComplexShape.up ℤ)] [L.HasTotal (ComplexShape.up ℤ)]

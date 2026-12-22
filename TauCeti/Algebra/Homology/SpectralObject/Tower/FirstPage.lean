@@ -9,41 +9,59 @@ public import Mathlib.Algebra.Homology.SpectralObject.FirstPage
 public import TauCeti.Algebra.Homology.SpectralObject.Image
 public import TauCeti.Algebra.Homology.SpectralObject.Tower.Basic
 public import TauCeti.CategoryTheory.Subobject.Image
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The towers of the spectral sequence of a spectral object through the first page
 
-Let `X` be a spectral object in an abelian category, indexed by a preorder `ι`, and let `data` be a
-recipe for spectral sequences starting on the page `r₀`, with `X.HasSpectralSequence data` and
-`data.HasFirstPageComputation`. Mathlib's `spectralSequenceFirstPageXIso` identifies the object at
-`pq` on the page `r₀` with `H^n(i₁ ≤ i₂)`, where `n = data.deg pq`, `i₁ = data.i₁ pq` and
-`i₂ = data.i₂ pq`. Write `i₀ = data.i₀ r pq` and `i₃ = data.i₃ r pq` for the outer indices on the
-page `r`. Through this identification, the cycle and boundary towers of
-`TauCeti/Algebra/Homology/SpectralObject/Tower/Basic.lean` are:
+Let $`X` be a spectral object in an abelian category, indexed by a preorder $`\iota`, and let
+$`\mathit{data}` be a recipe for spectral sequences starting on the page $`r_0`, such that $`X`
+has a spectral sequence for $`\mathit{data}`
+({name (full := CategoryTheory.Abelian.SpectralObject.HasSpectralSequence)}`HasSpectralSequence`)
+and $`\mathit{data}` satisfies
+{name (full := CategoryTheory.Abelian.SpectralObject.SpectralSequenceDataCore.HasFirstPageComputation)}`HasFirstPageComputation`.
+Mathlib's
+{name (full := CategoryTheory.Abelian.SpectralObject.spectralSequenceFirstPageXIso)}`spectralSequenceFirstPageXIso`
+identifies the object at $`pq` on the page $`r_0` with $`H^n(i_1 \le i_2)`, where
+$`n = \operatorname{deg}(pq)`, $`i_1 = i_1(pq)` and $`i_2 = i_2(pq)`. Write $`i_0 = i_0(r, pq)` and
+$`i_3 = i_3(r, pq)` for the outer indices on the page $`r`. Through this identification, the cycle
+and boundary towers of {module}`TauCeti.Algebra.Homology.SpectralObject.Tower.Basic` are:
 
-* `Z_r(pq)` is the kernel of the connecting map `δ : H^n(i₁ ≤ i₂) ⟶ H^{n+1}(i₀ ≤ i₁)`
-  (`SpectralObject.cyclesSubobject_spectralSequence_eq_kernelSubobject_δ`), equivalently the image
-  of `H^n(i₀ ≤ i₂) ⟶ H^n(i₁ ≤ i₂)`
-  (`SpectralObject.cyclesSubobject_spectralSequence_eq_imageSubobject`);
-* `B_r(pq)` is the image of the connecting map `δ : H^{n-1}(i₂ ≤ i₃) ⟶ H^n(i₁ ≤ i₂)`
-  (`SpectralObject.boundariesSubobject_spectralSequence_eq_imageSubobject_δ`), equivalently the
-  kernel of `H^n(i₁ ≤ i₂) ⟶ H^n(i₁ ≤ i₃)`
-  (`SpectralObject.boundariesSubobject_spectralSequence_eq_kernelSubobject`).
+* $`Z_r(pq)` is the kernel of the connecting map
+  $`\delta : H^n(i_1 \le i_2) \longrightarrow H^{n+1}(i_0 \le i_1)`
+  ({forward (full := CategoryTheory.Abelian.SpectralObject.cyclesSubobject_spectralSequence_eq_kernelSubobject_δ)}`SpectralObject.cyclesSubobject_spectralSequence_eq_kernelSubobject_δ`),
+  equivalently the image of $`H^n(i_0 \le i_2) \longrightarrow H^n(i_1 \le i_2)`
+  ({forward (full := CategoryTheory.Abelian.SpectralObject.cyclesSubobject_spectralSequence_eq_imageSubobject)}`SpectralObject.cyclesSubobject_spectralSequence_eq_imageSubobject`);
+* $`B_r(pq)` is the image of the connecting map
+  $`\delta : H^{n-1}(i_2 \le i_3) \longrightarrow H^n(i_1 \le i_2)`
+  ({forward (full := CategoryTheory.Abelian.SpectralObject.boundariesSubobject_spectralSequence_eq_imageSubobject_δ)}`SpectralObject.boundariesSubobject_spectralSequence_eq_imageSubobject_δ`),
+  equivalently the kernel of $`H^n(i_1 \le i_2) \longrightarrow H^n(i_1 \le i_3)`
+  ({forward (full := CategoryTheory.Abelian.SpectralObject.boundariesSubobject_spectralSequence_eq_kernelSubobject)}`SpectralObject.boundariesSubobject_spectralSequence_eq_kernelSubobject`).
 
-For `i ≤ i₀`, the kernel of `δ : H^n(i₁ ≤ i₂) ⟶ H^{n+1}(i ≤ i₁)` is contained in `Z_r(pq)`
-(`SpectralObject.kernelSubobject_δ_le_cyclesSubobject_spectralSequence`); for `ι = EInt` and
-`i = ⊥` it lies in every `Z_r`.
+For $`i \le i_0`, the kernel of $`\delta : H^n(i_1 \le i_2) \longrightarrow H^{n+1}(i \le i_1)` is
+contained in $`Z_r(pq)`
+({forward (full := CategoryTheory.Abelian.SpectralObject.kernelSubobject_δ_le_cyclesSubobject_spectralSequence)}`SpectralObject.kernelSubobject_δ_le_cyclesSubobject_spectralSequence`);
+for {forward_lean}`ι = EInt` and $`i = \bot` it lies in every $`Z_r`.
 
 The indices are given by equations, so that the statements specialize to each recipe with its
-explicit indices: for `coreE₂Cohomological` at `(p, q)`, `n = p + q`, `i₀ = q - r + 2`, `i₁ = q`,
-`i₂ = q + 1` and `i₃ = q + r - 1`; for `coreE₂CohomologicalFin l` the clamped indices
-`i₀ = max(0, q - r + 2)` and `i₃ = min(l, q + r - 1)`.
+explicit indices: for
+{forward_lean (ns := CategoryTheory.Abelian.SpectralObject)}`coreE₂Cohomological` at $`(p, q)`,
+$`n = p + q`, $`i_0 = q - r + 2`, $`i_1 = q`, $`i_2 = q + 1` and $`i_3 = q + r - 1`; for
+{forward_lean (ns := CategoryTheory.Abelian.SpectralObject)}`coreE₂CohomologicalFin l` the clamped
+indices $`i_0 = \max(0, q - r + 2)` and $`i_3 = \min(l, q + r - 1)`.
 
-The proof compares the embedding `X.fromE : E^n(i₀ ≤ i₁ ≤ i₂ ≤ i₃) ⟶ H^n(i₁ ≤ i₃)` with the first
-page identification (`SpectralObject.spectralSequenceFirstPageXIso_hom_eq`, through
-`SpectralObject.EIsoH_hom_eq_fromE`), and then uses the exact sequences
-`H^n(i₀ ≤ i₂) ⟶ H^n(i₁ ≤ i₂) ⟶ H^{n+1}(i₀ ≤ i₁)` and
-`H^{n-1}(i₂ ≤ i₃) ⟶ H^n(i₁ ≤ i₂) ⟶ H^n(i₁ ≤ i₃)` of the spectral object.
+The proof compares the embedding
+$`\operatorname{fromE} : E^n(i_0 \le i_1 \le i_2 \le i_3) \longrightarrow H^n(i_1 \le i_3)` with the
+first page identification
+({forward (full := CategoryTheory.Abelian.SpectralObject.spectralSequenceFirstPageXIso_hom_eq)}`SpectralObject.spectralSequenceFirstPageXIso_hom_eq`,
+through
+{name (full := CategoryTheory.Abelian.SpectralObject.EIsoH_hom_eq_fromE)}`SpectralObject.EIsoH_hom_eq_fromE`),
+and then uses the exact sequences
+$`H^n(i_0 \le i_2) \longrightarrow H^n(i_1 \le i_2) \longrightarrow H^{n+1}(i_0 \le i_1)` and
+$`H^{n-1}(i_2 \le i_3) \longrightarrow H^n(i_1 \le i_2) \longrightarrow H^n(i_1 \le i_3)` of the
+spectral object.
 
 ## References
 
@@ -61,11 +79,15 @@ variable {C ι κ : Type*} [Category* C] [Abelian C] [Preorder ι] (X : Spectral
   {c : ℤ → ComplexShape κ} {r₀ : ℤ} (data : SpectralSequenceDataCore ι c r₀)
   [data.HasFirstPageComputation] [X.HasSpectralSequence data] (pq : κ)
 
-/-- **The first page identification through the embedding `X.fromE`.** For any presentation
-`i₀ ≤ i₁ ≤ i₂ ≤ i₃` of the indices of `pq` on the page `r₀` (so that `i₀ = i₁` and `i₂ = i₃`), the
-isomorphism `spectralSequenceFirstPageXIso` onto `H^n(i₁ ≤ i₂)` is the identification with
-`E^n(i₀ ≤ i₁ ≤ i₂ ≤ i₃)`, followed by `X.fromE` into `H^n(i₁ ≤ i₃)` and by any morphism of arrows
-`H^n(i₁ ≤ i₃) ⟶ H^n(i₁ ≤ i₂)`. -/
+/-- *The first page identification through the embedding
+{name (scope := "TauCeti.Algebra.Homology.SpectralObject.Image")}`CategoryTheory.Abelian.SpectralObject.fromE`
+of $`X`.* For any presentation $`i_0 \le i_1 \le i_2 \le i_3` of the indices of {lean}`pq` on the
+page {lean}`r₀` (so that $`i_0 = i_1` and $`i_2 = i_3`), the isomorphism
+{name}`spectralSequenceFirstPageXIso` onto $`H^n(i_1 \le i_2)` is the identification with
+$`E^n(i_0 \le i_1 \le i_2 \le i_3)`, followed by
+{name (scope := "TauCeti.Algebra.Homology.SpectralObject.Image")}`CategoryTheory.Abelian.SpectralObject.fromE`
+of $`X` into $`H^n(i_1 \le i_3)` and by any morphism of arrows
+$`H^n(i_1 \le i_3) \longrightarrow H^n(i_1 \le i_2)`. -/
 lemma spectralSequenceFirstPageXIso_hom_eq (i₀ i₁ i₂ i₃ : ι) (h₀ : i₀ = data.i₀ r₀ pq)
     (h₁ : i₁ = data.i₁ pq) (h₂ : i₂ = data.i₂ pq) (h₃ : i₃ = data.i₃ r₀ pq) (n : ℤ)
     (hn : n = data.deg pq)
@@ -88,10 +110,10 @@ lemma spectralSequenceFirstPageXIso_hom_eq (i₀ i₁ i₂ i₃ : ι) (h₀ : i�
   -- preorder are unique.
   congr 2
 
-/-- **The cycle tower as an image, through the first page.** Through
-`spectralSequenceFirstPageXIso`, the cycles `Z_r(pq)` are the image of the map
-`H^n(i₀ ≤ i₂) ⟶ H^n(i₁ ≤ i₂)`, where `i₀ = data.i₀ r pq`, `i₁ = data.i₁ pq`, `i₂ = data.i₂ pq` and
-`n = data.deg pq`. -/
+/-- *The cycle tower as an image, through the first page.* Through
+{name}`spectralSequenceFirstPageXIso`, the cycles $`Z_r(pq)` are the image of the map
+$`H^n(i_0 \le i_2) \longrightarrow H^n(i_1 \le i_2)`, where {lean}`i₀ = data.i₀ r pq`,
+{lean}`i₁ = data.i₁ pq`, {lean}`i₂ = data.i₂ pq` and {lean}`n = data.deg pq`. -/
 theorem cyclesSubobject_spectralSequence_eq_imageSubobject (r : ℤ) (hr : r₀ ≤ r)
     (i₀ i₁ i₂ : ι) (h₀ : i₀ = data.i₀ r pq) (h₁ : i₁ = data.i₁ pq) (h₂ : i₂ = data.i₂ pq)
     (n : ℤ) (hn : n = data.deg pq) :
@@ -120,10 +142,10 @@ theorem cyclesSubobject_spectralSequence_eq_imageSubobject (r : ℤ) (hr : r₀ 
   -- Morphisms of arrows in a preorder are unique.
   congr 3
 
-/-- **The cycle tower as a kernel of `δ`, through the first page.** Through
-`spectralSequenceFirstPageXIso`, the cycles `Z_r(pq)` are the kernel of the connecting map
-`δ : H^n(i₁ ≤ i₂) ⟶ H^{n+1}(i₀ ≤ i₁)`, where `i₀ = data.i₀ r pq`, `i₁ = data.i₁ pq`,
-`i₂ = data.i₂ pq` and `n = data.deg pq`. -/
+/-- *The cycle tower as a kernel of {name}`δ`, through the first page.* Through
+{name}`spectralSequenceFirstPageXIso`, the cycles $`Z_r(pq)` are the kernel of the connecting map
+$`\delta : H^n(i_1 \le i_2) \longrightarrow H^{n+1}(i_0 \le i_1)`, where {lean}`i₀ = data.i₀ r pq`,
+{lean}`i₁ = data.i₁ pq`, {lean}`i₂ = data.i₂ pq` and {lean}`n = data.deg pq`. -/
 theorem cyclesSubobject_spectralSequence_eq_kernelSubobject_δ (r : ℤ) (hr : r₀ ≤ r)
     (i₀ i₁ i₂ : ι) (h₀ : i₀ = data.i₀ r pq) (h₁ : i₁ = data.i₁ pq) (h₂ : i₂ = data.i₂ pq)
     (n : ℤ) (hn : n = data.deg pq) :
@@ -134,10 +156,10 @@ theorem cyclesSubobject_spectralSequence_eq_kernelSubobject_δ (r : ℤ) (hr : r
   exact (X.exact₃ (homOfLE (data.le₀₁' r hr pq h₀ h₁)) (homOfLE (data.le₁₂' pq h₁ h₂)) _ rfl
     n (n + 1)).imageSubobject_comp_inv_eq_kernelSubobject_hom_comp _
 
-/-- **The boundary tower as a kernel, through the first page.** Through
-`spectralSequenceFirstPageXIso`, the boundaries `B_r(pq)` are the kernel of the map
-`H^n(i₁ ≤ i₂) ⟶ H^n(i₁ ≤ i₃)`, where `i₁ = data.i₁ pq`, `i₂ = data.i₂ pq`, `i₃ = data.i₃ r pq` and
-`n = data.deg pq`. -/
+/-- *The boundary tower as a kernel, through the first page.* Through
+{name}`spectralSequenceFirstPageXIso`, the boundaries $`B_r(pq)` are the kernel of the map
+$`H^n(i_1 \le i_2) \longrightarrow H^n(i_1 \le i_3)`, where {lean}`i₁ = data.i₁ pq`,
+{lean}`i₂ = data.i₂ pq`, {lean}`i₃ = data.i₃ r pq` and {lean}`n = data.deg pq`. -/
 theorem boundariesSubobject_spectralSequence_eq_kernelSubobject (r : ℤ) (hr : r₀ ≤ r)
     (i₁ i₂ i₃ : ι) (h₁ : i₁ = data.i₁ pq) (h₂ : i₂ = data.i₂ pq) (h₃ : i₃ = data.i₃ r pq)
     (n : ℤ) (hn : n = data.deg pq) :
@@ -161,10 +183,10 @@ theorem boundariesSubobject_spectralSequence_eq_kernelSubobject (r : ℤ) (hr : 
     congr 3
   simp only [boundariesSubobject_spectralSequence, h, kernelSubobject_comp_mono]
 
-/-- **The boundary tower as an image of `δ`, through the first page.** Through
-`spectralSequenceFirstPageXIso`, the boundaries `B_r(pq)` are the image of the connecting map
-`δ : H^{n-1}(i₂ ≤ i₃) ⟶ H^n(i₁ ≤ i₂)`, where `i₁ = data.i₁ pq`, `i₂ = data.i₂ pq`,
-`i₃ = data.i₃ r pq` and `n = data.deg pq`. -/
+/-- *The boundary tower as an image of {name}`δ`, through the first page.* Through
+{name}`spectralSequenceFirstPageXIso`, the boundaries $`B_r(pq)` are the image of the connecting map
+$`\delta : H^{n-1}(i_2 \le i_3) \longrightarrow H^n(i_1 \le i_2)`, where {lean}`i₁ = data.i₁ pq`,
+{lean}`i₂ = data.i₂ pq`, {lean}`i₃ = data.i₃ r pq` and {lean}`n = data.deg pq`. -/
 theorem boundariesSubobject_spectralSequence_eq_imageSubobject_δ (r : ℤ) (hr : r₀ ≤ r)
     (i₁ i₂ i₃ : ι) (h₁ : i₁ = data.i₁ pq) (h₂ : i₂ = data.i₂ pq) (h₃ : i₃ = data.i₃ r pq)
     (n : ℤ) (hn : n = data.deg pq) :
@@ -176,12 +198,13 @@ theorem boundariesSubobject_spectralSequence_eq_imageSubobject_δ (r : ℤ) (hr 
   exact ((X.exact₁ (homOfLE (data.le₁₂' pq h₁ h₂)) (homOfLE (data.le₂₃' r hr pq h₂ h₃)) _ rfl
     (n - 1) n).imageSubobject_comp_inv_eq_kernelSubobject_hom_comp _).symm
 
-/-- **Kernels of `δ` with a smaller source index lie in every cycle subobject.** For `i ≤ i₀`,
-through `spectralSequenceFirstPageXIso`, the kernel of the connecting map
-`δ : H^n(i₁ ≤ i₂) ⟶ H^{n+1}(i ≤ i₁)` is contained in `Z_r(pq)`, the kernel of
-`δ : H^n(i₁ ≤ i₂) ⟶ H^{n+1}(i₀ ≤ i₁)`, where `i₀ = data.i₀ r pq`: the second `δ` is the first one
-followed by the map `H^{n+1}(i ≤ i₁) ⟶ H^{n+1}(i₀ ≤ i₁)`. For `ι = EInt` and `i = ⊥`, this kernel
-lies in every `Z_r`, so in their intersection. -/
+/-- *Kernels of {name}`δ` with a smaller source index lie in every cycle subobject.* For
+$`i \le i_0`, through {name}`spectralSequenceFirstPageXIso`, the kernel of the connecting map
+$`\delta : H^n(i_1 \le i_2) \longrightarrow H^{n+1}(i \le i_1)` is contained in $`Z_r(pq)`, the
+kernel of $`\delta : H^n(i_1 \le i_2) \longrightarrow H^{n+1}(i_0 \le i_1)`, where
+$`i_0 = i_0(r, pq)`: the second {name}`δ` is the first one followed by the map
+$`H^{n+1}(i \le i_1) \longrightarrow H^{n+1}(i_0 \le i_1)`. For {forward_lean}`ι = EInt` and
+$`i = \bot`, this kernel lies in every $`Z_r`, so in their intersection. -/
 theorem kernelSubobject_δ_le_cyclesSubobject_spectralSequence (r : ℤ) (hr : r₀ ≤ r)
     (i i₁ i₂ : ι) (hi : i ≤ data.i₀ r pq) (h₁ : i₁ = data.i₁ pq) (h₂ : i₂ = data.i₂ pq)
     (n : ℤ) (hn : n = data.deg pq) :

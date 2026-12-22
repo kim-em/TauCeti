@@ -8,35 +8,45 @@ module
 public import Mathlib.Algebra.Homology.HomologySequenceLemmas
 public import Mathlib.CategoryTheory.Abelian.SerreClass.Localization
 import TauCeti.Algebra.Homology.ExactSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homology sequence modulo a Serre class
 
-Let `P` be a Serre class in an abelian category `C`, and let `φ : S₁ ⟶ S₂` be a morphism of short
-exact sequences `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` of homological complexes. The five lemma for the long
-exact homology sequences holds modulo `P`: if `φ.τ₁` and `φ.τ₃` induce isomorphisms modulo `P` on
-homology in degree `j`, `φ.τ₃` is an epimorphism modulo `P` in the degree before `j` and `φ.τ₁` a
-monomorphism modulo `P` in the degree after `j`, then `φ.τ₂` induces an isomorphism modulo `P` in
-degree `j` (`HomologicalComplex.HomologySequence.isoModSerre_homologyMap_τ₂`). For the class of zero
-objects this is Tau Ceti's `HomologicalComplex.HomologySequence.isIso_homologyMap_τ₂`, from
-`TauCeti.Algebra.Homology.HomologySequenceLemmas`.
+Let $`P` be a Serre class in an abelian category $`C`, and let $`\varphi : S_1 \longrightarrow S_2`
+be a morphism of short exact sequences
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` of homological
+complexes. The five lemma for the long exact homology sequences holds modulo $`P`: if the component
+{name (full := CategoryTheory.ShortComplex.Hom.τ₁)}`τ₁` of $`\varphi` and the component
+{name (full := CategoryTheory.ShortComplex.Hom.τ₃)}`τ₃` of $`\varphi` induce isomorphisms modulo
+$`P` on homology in degree $`j`, the component
+{name (full := CategoryTheory.ShortComplex.Hom.τ₃)}`τ₃` of $`\varphi` is an epimorphism modulo $`P`
+in the degree before $`j` and the component {name (full := CategoryTheory.ShortComplex.Hom.τ₁)}`τ₁`
+of $`\varphi` a monomorphism modulo $`P` in the degree after $`j`, then the component
+{name (full := CategoryTheory.ShortComplex.Hom.τ₂)}`τ₂` of $`\varphi` induces an isomorphism modulo
+$`P` in degree $`j` ({forward}`HomologicalComplex.HomologySequence.isoModSerre_homologyMap_τ₂`). For
+the class of zero objects this is Tau Ceti's
+{name (scope := "TauCeti.Algebra.Homology.HomologySequenceLemmas")}`HomologicalComplex.HomologySequence.isIso_homologyMap_τ₂`,
+from {module -checked}`TauCeti.Algebra.Homology.HomologySequenceLemmas`.
 
-The proof passes to the localization of `C` with respect to `P`, which is abelian and into which
+The proof passes to the localization of $`C` with respect to $`P`, which is abelian and into which
 the localization functor is exact, and applies the four lemmas there to the image of the long
 exact sequence. Exactness of that image is the general fact that a functor preserving homology
-sends exact sequences to exact sequences (`CategoryTheory.ComposableArrows.Exact.map`, from
-`TauCeti.Algebra.Homology.ExactSequence`).
+sends exact sequences to exact sequences ({name}`CategoryTheory.ComposableArrows.Exact.map`, from
+{module}`TauCeti.Algebra.Homology.ExactSequence`).
 
 ## Main results
 
-* `HomologicalComplex.HomologySequence.monoModSerre_homologyMap_τ₂`,
-  `HomologicalComplex.HomologySequence.epiModSerre_homologyMap_τ₂`,
-  `HomologicalComplex.HomologySequence.isoModSerre_homologyMap_τ₂`: the four and five lemmas
-  modulo a Serre class for the middle map.
+* {forward}`HomologicalComplex.HomologySequence.monoModSerre_homologyMap_τ₂`,
+  {forward}`HomologicalComplex.HomologySequence.epiModSerre_homologyMap_τ₂`,
+  {forward}`HomologicalComplex.HomologySequence.isoModSerre_homologyMap_τ₂`: the four and five
+  lemmas modulo a Serre class for the middle map.
 
 ## References
 
-* J.-P. Serre, *Groupes d'homotopie et classes de groupes abéliens*, Ann. of Math. 58 (1953),
+* J.-P. Serre, _Groupes d'homotopie et classes de groupes abéliens_, Ann. of Math. 58 (1953),
   258–294, Chapter I.
 -/
 
@@ -53,9 +63,9 @@ variable {C : Type u} {ι : Type*} [Category.{v} C] [Abelian C] {c : ComplexShap
   (hS₁ : S₁.ShortExact) (hS₂ : S₂.ShortExact)
   (P : ObjectProperty C) [P.IsSerreClass]
 
-/-- The localization of `C` with respect to a Serre class `P` is an exact functor to an abelian
-category which sends exactly the monomorphisms and epimorphisms modulo `P` to monomorphisms and
-epimorphisms. -/
+/-- The localization of {lean}`C` with respect to a Serre class {lean}`P` is an exact functor to an
+abelian category which sends exactly the monomorphisms and epimorphisms modulo {lean}`P` to
+monomorphisms and epimorphisms. -/
 private lemma exists_exact_functor :
     ∃ (D : Type u) (_ : Category.{max u v} D) (_ : Abelian D) (L : C ⥤ D) (_ : L.Additive)
       (_ : PreservesFiniteLimits L) (_ : PreservesFiniteColimits L),
@@ -72,9 +82,9 @@ private lemma exists_exact_functor :
 
 include hS₁ hS₂
 
-/-- The map `φ.τ₂` is a monomorphism modulo a Serre class `P` on homology in degree `j` if `φ.τ₁`
-and `φ.τ₃` are monomorphisms modulo `P` in degree `j` and `φ.τ₃` is an epimorphism modulo `P` in
-the degrees preceding `j`. -/
+/-- The map {lean}`φ.τ₂` is a monomorphism modulo a Serre class {lean}`P` on homology in degree
+{lean}`j` if {lean}`φ.τ₁` and {lean}`φ.τ₃` are monomorphisms modulo {lean}`P` in degree {lean}`j`
+and {lean}`φ.τ₃` is an epimorphism modulo {lean}`P` in the degrees preceding {lean}`j`. -/
 lemma monoModSerre_homologyMap_τ₂ (j : ι)
     (h₁ : ∀ i, c.Rel i j → P.epiModSerre (homologyMap φ.τ₃ i))
     (h₂ : P.monoModSerre (homologyMap φ.τ₁ j))
@@ -97,9 +107,9 @@ lemma monoModSerre_homologyMap_τ₂ (j : ι)
     exact mono_of_mono_of_mono_of_mono ((L.mapComposableArrows 2).map (mapComposableArrows₂ φ j))
       ((composableArrows₂_exact hS₁ j).map L) (Functor.map_mono L (homologyMap S₂.f j)) h₂ h₃
 
-/-- The map `φ.τ₂` is an epimorphism modulo a Serre class `P` on homology in degree `j` if `φ.τ₁`
-and `φ.τ₃` are epimorphisms modulo `P` in degree `j` and `φ.τ₁` is a monomorphism modulo `P` in
-the degrees following `j`. -/
+/-- The map {lean}`φ.τ₂` is an epimorphism modulo a Serre class {lean}`P` on homology in degree
+{lean}`j` if {lean}`φ.τ₁` and {lean}`φ.τ₃` are epimorphisms modulo {lean}`P` in degree {lean}`j` and
+{lean}`φ.τ₁` is a monomorphism modulo {lean}`P` in the degrees following {lean}`j`. -/
 lemma epiModSerre_homologyMap_τ₂ (j : ι)
     (h₁ : P.epiModSerre (homologyMap φ.τ₁ j))
     (h₂ : P.epiModSerre (homologyMap φ.τ₃ j))
@@ -122,10 +132,11 @@ lemma epiModSerre_homologyMap_τ₂ (j : ι)
     exact epi_of_epi_of_epi_of_epi ((L.mapComposableArrows 2).map (mapComposableArrows₂ φ j))
       ((composableArrows₂_exact hS₂ j).map L) (Functor.map_epi L (homologyMap S₁.g j)) h₁ h₂
 
-/-- **The five lemma modulo a Serre class for the middle map.** The map `φ.τ₂` is an isomorphism
-modulo a Serre class `P` on homology in degree `j` if `φ.τ₁` and `φ.τ₃` are isomorphisms modulo
-`P` in degree `j`, `φ.τ₃` is an epimorphism modulo `P` in the degrees preceding `j`, and `φ.τ₁` is
-a monomorphism modulo `P` in the degrees following `j`. -/
+/-- *The five lemma modulo a Serre class for the middle map.* The map {lean}`φ.τ₂` is an isomorphism
+modulo a Serre class {lean}`P` on homology in degree {lean}`j` if {lean}`φ.τ₁` and {lean}`φ.τ₃` are
+isomorphisms modulo {lean}`P` in degree {lean}`j`, {lean}`φ.τ₃` is an epimorphism modulo {lean}`P`
+in the degrees preceding {lean}`j`, and {lean}`φ.τ₁` is a monomorphism modulo {lean}`P` in the
+degrees following {lean}`j`. -/
 lemma isoModSerre_homologyMap_τ₂ (j : ι)
     (h₁ : ∀ i, c.Rel i j → P.epiModSerre (homologyMap φ.τ₃ i))
     (h₂ : P.isoModSerre (homologyMap φ.τ₁ j))

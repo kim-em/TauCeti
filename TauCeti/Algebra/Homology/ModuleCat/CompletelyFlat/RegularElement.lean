@@ -11,36 +11,39 @@ import TauCeti.Algebra.Category.ModuleCat.ExtendScalars.Quotient
 import TauCeti.Algebra.Category.ModuleCat.Quotient
 import TauCeti.Algebra.Homology.ModuleCat.KFlat.Basic
 import TauCeti.CategoryTheory.Abelian.LeftDerived
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complete Tor-amplitude of the quotient by a nonzerodivisor
 
-Let `f` be a nonzerodivisor of a commutative ring `A`. For every ideal `I` of `A`, the quotient
-`A ⧸ (f)`, placed in degree zero of `D(A)`, has `I`-complete Tor-amplitude in `[-1, 0]`. When
-`(f) ≠ A` it is nevertheless not `(f)`-completely flat: its derived reduction
-`A ⧸ (f) ⊗^L_A A ⧸ (f)` has nonzero cohomology `A ⧸ (f)` in degree `-1`, whereas a module placed
-in degree zero has none.
+Let $`f` be a nonzerodivisor of a commutative ring $`A`. For every ideal $`I` of $`A`, the quotient
+$`A / (f)`, placed in degree zero of $`D(A)`, has $`I`-complete Tor-amplitude in $`[-1, 0]`. When
+$`(f) \ne A` it is nevertheless not $`(f)`-completely flat: its derived reduction
+$`A / (f) \otimes^{L}_A A / (f)` has nonzero cohomology $`A / (f)` in degree $`-1`, whereas a module
+placed in degree zero has none.
 
-The derived reduction is computed on the two-term resolution `A --f--> A` of `A ⧸ (f)`, the
+The derived reduction is computed on the two-term resolution $`A --f-\to A` of $`A / (f)`, the
 projective resolution given by the short exact sequence
-`TauCeti.mulQuotientSpanSingletonShortComplex`
-(`CategoryTheory.ShortComplex.ShortExact.projectiveResolution`): it is K-flat, so the derived
-reduction is its degreewise reduction `A ⧸ (f) --0--> A ⧸ (f)`, whose differential vanishes
-because `f` maps to zero in `A ⧸ (f)`. For `A = ℤ` and `f = p` this shows that `F_p` is not
-`p`-completely flat over `ℤ`.
+{name}`TauCeti.mulQuotientSpanSingletonShortComplex`
+({name}`CategoryTheory.ShortComplex.ShortExact.projectiveResolution`): it is K-flat, so the derived
+reduction is its degreewise reduction $`A / (f) --0-\to A / (f)`, whose differential vanishes
+because $`f` maps to zero in $`A / (f)`. For $`A = \mathbb{Z}` and $`f = p` this shows that $`F_p`
+is not $`p`-completely flat over $`\mathbb{Z}`.
 
-Reducing the same resolution modulo any ideal `I` gives a K-flat complex of `A ⧸ I`-modules in
-degrees `-1` and `0`, so its derived tensor product with an `A ⧸ I`-module placed in degree zero
+Reducing the same resolution modulo any ideal $`I` gives a K-flat complex of $`A / I`-modules in
+degrees $`-1` and $`0`, so its derived tensor product with an $`A / I`-module placed in degree zero
 has cohomology only in these degrees.
 
 ## Main results
 
-* `TauCeti.DerivedDeRham.hasCompleteTorAmplitude_quotient`: `A ⧸ (f)` in degree zero has
-  `I`-complete Tor-amplitude in `[-1, 0]` for every ideal `I`.
-* `TauCeti.DerivedDeRham.not_isZero_homology_derivedReduction_quotient`: the derived reduction of
-  `A ⧸ (f)` has nonzero cohomology in degree `-1`.
-* `TauCeti.DerivedDeRham.not_isCompletelyFlat_quotient_self`: `A ⧸ (f)` in degree zero is not
-  `(f)`-completely flat.
+* {forward}`TauCeti.DerivedDeRham.hasCompleteTorAmplitude_quotient`: $`A / (f)` in degree zero has
+  $`I`-complete Tor-amplitude in $`[-1, 0]` for every ideal $`I`.
+* {forward}`TauCeti.DerivedDeRham.not_isZero_homology_derivedReduction_quotient`: the derived
+  reduction of $`A / (f)` has nonzero cohomology in degree $`-1`.
+* {forward}`TauCeti.DerivedDeRham.not_isCompletelyFlat_quotient_self`: $`A / (f)` in degree zero is
+  not $`(f)`-completely flat.
 -/
 
 public section
@@ -55,9 +58,9 @@ namespace TauCeti.DerivedDeRham
 
 variable {A : Type u} [CommRing A] {f : A} [HasDerivedCategory.{w} (ModuleCat.{u} A)]
 
-/-- **`A ⧸ (f)` has complete Tor-amplitude `[-1, 0]`.** For a nonzerodivisor `f` and every ideal
-`I`, the quotient `A ⧸ (f)` placed in degree zero of `D(A)` has `I`-complete Tor-amplitude in
-`[-1, 0]`. -/
+/-- *$`A / (f)` has complete Tor-amplitude $`[-1, 0]`.* For a nonzerodivisor {lean}`f` and every
+ideal {lean}`I`, the quotient $`A / (f)` placed in degree zero of $`D(A)` has {lean}`I`-complete
+Tor-amplitude in $`[-1, 0]`. -/
 theorem hasCompleteTorAmplitude_quotient (hf : f ∈ nonZeroDivisors A) (I : Ideal A)
     [HasDerivedCategory.{w'} (ModuleCat.{u} (A ⧸ I))] :
     HasCompleteTorAmplitude I (-1) 0
@@ -104,9 +107,9 @@ section
 
 variable [HasDerivedCategory.{w'} (ModuleCat.{u} (A ⧸ Ideal.span {f}))]
 
-/-- **The degree `-1` cohomology of the derived reduction of `A ⧸ (f)`.** For a nonzerodivisor
-`f` with `(f) ≠ A`, the derived reduction `A ⧸ (f) ⊗^L_A A ⧸ (f)` has nonzero cohomology in
-degree `-1`. -/
+/-- *The degree $`-1` cohomology of the derived reduction of $`A / (f)`.* For a nonzerodivisor
+{lean}`f` with $`(f) \ne A`, the derived reduction $`A / (f) \otimes^{L}_A A / (f)` has nonzero
+cohomology in degree $`-1`. -/
 theorem not_isZero_homology_derivedReduction_quotient (hf : f ∈ nonZeroDivisors A)
     (hI : Ideal.span {f} ≠ ⊤) :
     ¬ IsZero ((homologyFunctor (ModuleCat.{u} (A ⧸ Ideal.span {f})) (-1)).obj
@@ -148,9 +151,9 @@ theorem not_isZero_homology_derivedReduction_quotient (hf : f ∈ nonZeroDivisor
   exact Ideal.not_isZero_extendScalars_mk_of_ne_top hI
     (hB.of_iso (F.mapIso (R.cochainComplexXIso (-1) 1)).symm)
 
-/-- **`A ⧸ (f)` is not `(f)`-completely flat.** For a nonzerodivisor `f` with `(f) ≠ A`, the
-quotient `A ⧸ (f)` placed in degree zero of `D(A)` is not `(f)`-completely flat: its derived
-reduction has nonzero cohomology in degree `-1`, which a module placed in degree zero has not. -/
+/-- *$`A / (f)` is not $`(f)`-completely flat.* For a nonzerodivisor {lean}`f` with $`(f) \ne A`,
+the quotient $`A / (f)` placed in degree zero of $`D(A)` is not $`(f)`-completely flat: its derived
+reduction has nonzero cohomology in degree $`-1`, which a module placed in degree zero has not. -/
 theorem not_isCompletelyFlat_quotient_self (hf : f ∈ nonZeroDivisors A) (hI : Ideal.span {f} ≠ ⊤) :
     ¬ IsCompletelyFlat (Ideal.span {f})
       ((singleFunctor (ModuleCat.{u} A) 0).obj (ModuleCat.of A (A ⧸ Ideal.span {f}))) := by

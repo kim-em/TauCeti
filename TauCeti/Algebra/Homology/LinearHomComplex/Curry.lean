@@ -17,58 +17,70 @@ public import Mathlib.Algebra.Homology.HomotopyCategory.KInjective
 public import Mathlib.CategoryTheory.Localization.Adjunction
 public import TauCeti.Algebra.Homology.Monoidal.Summand
 public import TauCeti.Algebra.Homology.Monoidal.Tensor.Differential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hom complex out of a tensor product of complexes
 
-Let `K`, `L` and `M` be cochain complexes of modules over a commutative ring `R`. A cochain `w`
-of degree `n` from the tensor product `K ⊗ L` to `M` curries to the cochain
-`x ↦ (y ↦ w (x ⊗ y))` of degree `n` from `K` to the `R`-linear Hom complex `Hom(L, M)`, and this
-is a bijection. With Mathlib's conventions for the differential `δ` of cochains and for the
-differential `d (x ⊗ y) = d x ⊗ y + (-1)^p x ⊗ d y` of the tensor product, currying commutes with
-`δ` without any sign. It therefore gives an isomorphism of `R`-linear Hom complexes
+Let $`K`, $`L` and $`M` be cochain complexes of modules over a commutative ring $`R`. A cochain $`w`
+of degree $`n` from the tensor product $`K \otimes L` to $`M` curries to the cochain
+$`x \mapsto (y \mapsto w (x \otimes y))` of degree $`n` from $`K` to the $`R`-linear Hom complex
+$`\operatorname{Hom}(L, M)`, and this is a bijection. With Mathlib's conventions for the
+differential $`\delta` of cochains and for the differential
+$`d (x \otimes y) = d x \otimes y + (-1)^p x \otimes d y` of the tensor product, currying commutes
+with $`\delta` without any sign. It therefore gives an isomorphism of $`R`-linear Hom complexes
 
-`Hom(K ⊗ L, M) ≅ Hom(K, Hom(L, M))`,
+$`\operatorname{Hom}(K \otimes L, M) \cong \operatorname{Hom}(K, \operatorname{Hom}(L, M))`,
 
-natural in `K`, `L` and `M`. In degree zero its cocycles are the morphisms of complexes, and two
+natural in $`K`, $`L` and $`M`. In degree zero its cocycles are the morphisms of complexes, and two
 morphisms are homotopic exactly when their cocycles differ by a coboundary. So currying is a
-bijection `(K ⊗ L ⟶ M) ≃ (K ⟶ Hom(L, M))`, which makes tensoring on the right with `L` left
-adjoint to `Hom(L, -)`, and it preserves the homotopy relation. Both functors descend to homotopy
-categories, where `- ⊗ L` is the totalized tensor bifunctor
-`CategoryTheory.Functor.map₂HomotopyCategory` and `Hom(L, -)` is
-`TauCeti.linearHomComplexHomotopyFunctor`, so the adjunction descends along the localization
-`HomotopyCategory.quotient` (`CategoryTheory.Adjunction.localization`).
+bijection $`(K \otimes L \longrightarrow M) \simeq (K \longrightarrow \operatorname{Hom}(L, M))`,
+which makes tensoring on the right with $`L` left adjoint to $`\operatorname{Hom}(L, -)`, and it
+preserves the homotopy relation. Both functors descend to homotopy categories, where $`- \otimes L`
+is the totalized tensor bifunctor {name}`CategoryTheory.Functor.map₂HomotopyCategory` and
+$`\operatorname{Hom}(L, -)` is {name}`TauCeti.linearHomComplexHomotopyFunctor`, so the adjunction
+descends along the localization {name}`HomotopyCategory.quotient`
+({name}`CategoryTheory.Adjunction.localization`).
 
 This is the input from which the derived tensor-Hom adjunction on unbounded derived categories of
-modules is built: if `L` is K-flat and `I` is K-injective, then `Hom(L, I)` is K-injective, because
-a map from an acyclic complex `A` to `Hom(L, I)` uncurries to a map from the acyclic complex
-`A ⊗ L` to `I`.
+modules is built: if $`L` is K-flat and $`I` is K-injective, then $`\operatorname{Hom}(L, I)` is
+K-injective, because a map from an acyclic complex $`A` to $`\operatorname{Hom}(L, I)` uncurries to
+a map from the acyclic complex $`A \otimes L` to $`I`.
 
 ## Main definitions
 
-* `CochainComplex.HomComplex.Cochain.curry`: currying, as an `R`-linear equivalence of cochains.
-* `TauCeti.linearHomComplexCurryIso`: the isomorphism `Hom(K ⊗ L, M) ≅ Hom(K, Hom(L, M))` of
-  complexes of `R`-modules.
-* `TauCeti.linearHomComplexCurryRightIso`: the isomorphism `Hom(K ⊗ L, M) ≅ Hom(L, Hom(K, M))`
-  currying the right factor of the source, after the Koszul interchange `L ⊗ K ≅ K ⊗ L`.
-* `TauCeti.linearHomComplexHomEquiv`: the bijection `(K ⊗ L ⟶ M) ≃ (K ⟶ Hom(L, M))`, and
-  `TauCeti.linearHomComplexHomEquivHomotopy`, the corresponding bijection of homotopies.
-* `TauCeti.tensorRightLinearHomComplexAdjunction`: the adjunction `- ⊗ L ⊣ Hom(L, -)` on cochain
-  complexes of `R`-modules.
-* `TauCeti.tensorRightLinearHomComplexHomotopyAdjunction`: the same adjunction on homotopy
+* {forward}`CochainComplex.HomComplex.Cochain.curry`: currying, as an $`R`-linear equivalence of
+  cochains.
+* {forward}`TauCeti.linearHomComplexCurryIso`: the isomorphism
+  $`\operatorname{Hom}(K \otimes L, M) \cong \operatorname{Hom}(K, \operatorname{Hom}(L, M))` of
+  complexes of $`R`-modules.
+* {forward}`TauCeti.linearHomComplexCurryRightIso`: the isomorphism
+  $`\operatorname{Hom}(K \otimes L, M) \cong \operatorname{Hom}(L, \operatorname{Hom}(K, M))`
+  currying the right factor of the source, after the Koszul interchange
+  $`L \otimes K \cong K \otimes L`.
+* {forward}`TauCeti.linearHomComplexHomEquiv`: the bijection
+  $`(K \otimes L \longrightarrow M) \simeq (K \longrightarrow \operatorname{Hom}(L, M))`, and
+  {forward}`TauCeti.linearHomComplexHomEquivHomotopy`, the corresponding bijection of homotopies.
+* {forward}`TauCeti.tensorRightLinearHomComplexAdjunction`: the adjunction
+  $`- \otimes L \dashv \operatorname{Hom}(L, -)` on cochain complexes of $`R`-modules.
+* {forward}`TauCeti.tensorRightLinearHomComplexHomotopyAdjunction`: the same adjunction on homotopy
   categories.
 
 ## Main results
 
-* `CochainComplex.HomComplex.Cochain.δ_curry`: currying commutes with the differentials.
-* `TauCeti.linearHomComplexCurryIso_hom_naturality_fst`,
-  `TauCeti.linearHomComplexCurryIso_hom_naturality_snd` and
-  `TauCeti.linearHomComplexCurryIso_hom_naturality_target`: naturality in the three complexes.
-* `TauCeti.linearHomComplexCurryRightIso_hom_f_apply_v_apply`: currying the right factor is
-  `(-1)^(p r)` times evaluation at `x ⊗ ℓ`, for `x` in `Kᵖ` and `ℓ` in `Lʳ`, and
-  `TauCeti.linearHomComplexCurryRightIso_inv_f_apply_v_apply` evaluates its inverse.
-* `TauCeti.isKInjective_linearHomComplex`: the Hom complex from a K-flat complex to a K-injective
-  complex is K-injective.
+* {forward}`CochainComplex.HomComplex.Cochain.δ_curry`: currying commutes with the differentials.
+* {forward}`TauCeti.linearHomComplexCurryIso_hom_naturality_fst`,
+  {forward}`TauCeti.linearHomComplexCurryIso_hom_naturality_snd` and
+  {forward}`TauCeti.linearHomComplexCurryIso_hom_naturality_target`: naturality in the three
+  complexes.
+* {forward}`TauCeti.linearHomComplexCurryRightIso_hom_f_apply_v_apply`: currying the right factor is
+  $`(-1)^{p r}` times evaluation at $`x \otimes \mathcal{l}`, for $`x` in $`K^p` and $`\mathcal{l}`
+  in $`L^r`, and {forward}`TauCeti.linearHomComplexCurryRightIso_inv_f_apply_v_apply` evaluates its
+  inverse.
+* {forward}`TauCeti.isKInjective_linearHomComplex`: the Hom complex from a K-flat complex to a
+  K-injective complex is K-injective.
 
 ## References
 
@@ -88,7 +100,8 @@ namespace CochainComplex.HomComplex.Cochain
 
 variable {R : Type v} [CommRing R] {K L M : CochainComplex (ModuleCat.{v} R) ℤ} {n : ℤ}
 
-/-- The value `x ↦ (y ↦ w (x ⊗ y))` of the curried cochain on an element `x` of degree `p`. -/
+/-- The value $`x \mapsto (y \mapsto w (x \otimes y))` of the curried cochain on an element $`x` of
+degree {lean}`p`. -/
 private def curryAux (w : Cochain (K ⊗ L) M n) (p q : ℤ) (hpq : p + n = q) :
     K.X p →ₗ[R] Cochain L M q where
   toFun x := Cochain.mk fun a b hab => ModuleCat.ofHom
@@ -103,7 +116,8 @@ private def curryAux (w : Cochain (K ⊗ L) M n) (p q : ℤ) (hpq : p + n = q) :
       ModuleCat.hom_smul, smul_v, RingHom.id_apply]
     rw [← map_smul, TensorProduct.mk_apply, TensorProduct.mk_apply, TensorProduct.smul_tmul']
 
-/-- The curried form `x ↦ (y ↦ w (x ⊗ y))` of a cochain `w`, the forward map of `curry`. -/
+/-- The curried form $`x \mapsto (y \mapsto w (x \otimes y))` of a cochain {lean}`w`, the forward
+map of {forward}`curry`. -/
 private def curryFun (w : Cochain (K ⊗ L) M n) : Cochain K (linearHomComplex R L M) n :=
   Cochain.mk fun p q hpq => ModuleCat.ofHom (curryAux w p q hpq)
 
@@ -115,14 +129,16 @@ private lemma curryFun_v_hom_apply_v_hom_apply (w : Cochain (K ⊗ L) M n) {p q 
   subst hi
   rfl
 
-/-- The component `x ⊗ y ↦ z(x)(y)` of the uncurried cochain on the summand `K^p ⊗ L^a`. -/
+/-- The component $`x \otimes y \mapsto z(x)(y)` of the uncurried cochain on the summand
+$`K^p \otimes L^a`. -/
 private def uncurryAux (z : Cochain K (linearHomComplex R L M) n) (p a j : ℤ)
     (h : p + a + n = j) : K.X p ⊗ L.X a ⟶ M.X j :=
   ModuleCat.MonoidalCategory.tensorLift
     (fun x y => (((z.v p (p + n) rfl).hom x : Cochain L M (p + n)).v a j (by omega)).hom y)
     (fun _ _ _ => by simp) (fun _ _ _ => by simp) (fun _ _ _ => by simp) (fun _ _ _ => by simp)
 
-/-- The uncurried form `x ⊗ y ↦ z(x)(y)` of a cochain `z`, the inverse map of `curry`. -/
+/-- The uncurried form $`x \otimes y \mapsto z(x)(y)` of a cochain {lean}`z`, the inverse map of
+{forward}`curry`. -/
 private def uncurryFun (z : Cochain K (linearHomComplex R L M) n) : Cochain (K ⊗ L) M n :=
   Cochain.mk fun i j hij =>
     mapBifunctorDesc fun p a (h : p + a = i) => uncurryAux z p a j (by omega)
@@ -136,9 +152,10 @@ private lemma uncurryFun_v_hom_ιTensorObj_apply (z : Cochain K (linearHomComple
   rw [← LinearMap.comp_apply (ModuleCat.Hom.hom ((uncurryFun z).v i j hij)), ← ModuleCat.hom_comp,
     uncurryFun, mk_v, ι_mapBifunctorDesc, uncurryAux, ModuleCat.MonoidalCategory.tensorLift_tmul]
 
-/-- **Currying**, as an `R`-linear equivalence between the cochains of degree `n` from `K ⊗ L` to
-`M` and those from `K` to the `R`-linear Hom complex of `L` and `M`. It sends `w` to
-`x ↦ (y ↦ w (x ⊗ y))`, and its inverse sends `z` to `x ⊗ y ↦ z(x)(y)`. -/
+/-- *Currying*, as an {lean}`R`-linear equivalence between the cochains of degree {lean}`n` from
+$`K \otimes L` to {lean}`M` and those from {lean}`K` to the {lean}`R`-linear Hom complex of
+{lean}`L` and {lean}`M`. It sends $`w` to $`x \mapsto (y \mapsto w (x \otimes y))`, and its inverse
+sends $`z` to $`x \otimes y \mapsto z(x)(y)`. -/
 def curry : Cochain (K ⊗ L) M n ≃ₗ[R] Cochain K (linearHomComplex R L M) n where
   toFun := curryFun
   invFun := uncurryFun
@@ -158,16 +175,16 @@ def curry : Cochain (K ⊗ L) M n ≃ₗ[R] Cochain K (linearHomComplex R L M) n
     simp only [RingHom.id_apply, smul_linearHomComplex_v, ModuleCat.hom_smul, LinearMap.smul_apply,
       curryFun_v_hom_apply_v_hom_apply _ hpq x hab y rfl, Cochain.smul_v]
 
-/-- The curried cochain evaluated on `x` and then on `y` is the original cochain evaluated on the
-pure tensor `x ⊗ y`. -/
+/-- The curried cochain evaluated on {lean}`x` and then on {lean}`y` is the original cochain
+evaluated on the pure tensor $`x \otimes y`. -/
 lemma curry_v_hom_apply_v_hom_apply (w : Cochain (K ⊗ L) M n) {p q : ℤ} (hpq : p + n = q)
     (x : K.X p) {a b : ℤ} (hab : a + q = b) (y : L.X a) {i : ℤ} (hi : p + a = i) :
     (((curry w |>.v p q hpq).hom x : Cochain L M q).v a b hab).hom y =
       (w.v i b (by omega)).hom ((ιTensorObj K L p a i hi).hom (x ⊗ₜ y)) :=
   curryFun_v_hom_apply_v_hom_apply w hpq x hab y hi
 
-/-- The uncurried cochain evaluated on a pure tensor `x ⊗ y` is the original cochain evaluated on
-`x` and then on `y`. -/
+/-- The uncurried cochain evaluated on a pure tensor $`x \otimes y` is the original cochain
+evaluated on {lean}`x` and then on {lean}`y`. -/
 lemma curry_symm_v_hom_ιTensorObj_apply (z : Cochain K (linearHomComplex R L M) n) {i j : ℤ}
     (hij : i + n = j) {p a : ℤ} (h : p + a = i) (x : K.X p) (y : L.X a) {q : ℤ}
     (hpq : p + n = q) :
@@ -258,8 +275,9 @@ open CochainComplex HomComplex
 
 variable {R : Type v} [CommRing R] (K L M : CochainComplex (ModuleCat.{v} R) ℤ)
 
-/-- **The Hom complex out of a tensor product.** Currying identifies the `R`-linear Hom complex
-from `K ⊗ L` to `M` with the Hom complex from `K` to the `R`-linear Hom complex of `L` and `M`. -/
+/-- *The Hom complex out of a tensor product.* Currying identifies the {lean}`R`-linear Hom complex
+from $`K \otimes L` to {lean}`M` with the Hom complex from {lean}`K` to the {lean}`R`-linear Hom
+complex of {lean}`L` and {lean}`M`. -/
 def linearHomComplexCurryIso :
     linearHomComplex R (K ⊗ L) M ≅ linearHomComplex R K (linearHomComplex R L M) :=
   HomologicalComplex.Hom.isoOfComponents
@@ -335,21 +353,22 @@ section CurryRight
 
 variable (K L M)
 
-/-- **Currying the right factor.** A cochain `K ⊗ L ⟶ M` is precomposed with the Koszul
-interchange `L ⊗ K ≅ K ⊗ L` and curried into a cochain from `L` to `Hom(K, M)`. -/
+/-- *Currying the right factor.* A cochain $`K \otimes L \longrightarrow M` is precomposed with the
+Koszul interchange $`L \otimes K \cong K \otimes L` and curried into a cochain from {lean}`L` to
+$`\operatorname{Hom}(K, M)`. -/
 def linearHomComplexCurryRightIso :
     linearHomComplex R (K ⊗ L) M ≅ linearHomComplex R L (linearHomComplex R K M) :=
   ((linearHomComplexFunctor R).mapIso (β_ L K).op).app M ≪≫ linearHomComplexCurryIso L K M
 
-/-- Currying the right factor is precomposition with the interchange `L ⊗ K ⟶ K ⊗ L`, then
-currying. -/
+/-- Currying the right factor is precomposition with the interchange
+$`L \otimes K \longrightarrow K \otimes L`, then currying. -/
 theorem linearHomComplexCurryRightIso_hom :
     (linearHomComplexCurryRightIso K L M).hom =
       linearHomComplexPrecomp R (β_ L K).hom M ≫ (linearHomComplexCurryIso L K M).hom :=
   (rfl)
 
 /-- Uncurrying the right factor is uncurrying, then precomposition with the interchange
-`K ⊗ L ⟶ L ⊗ K`. -/
+$`K \otimes L \longrightarrow L \otimes K`. -/
 theorem linearHomComplexCurryRightIso_inv :
     (linearHomComplexCurryRightIso K L M).inv =
       (linearHomComplexCurryIso L K M).inv ≫ linearHomComplexPrecomp R (β_ L K).inv M :=
@@ -357,9 +376,10 @@ theorem linearHomComplexCurryRightIso_inv :
 
 variable {K L M}
 
-/-- **The Koszul sign of currying the right factor.** The curried form of a cochain `f` from
-`K ⊗ L` to `M` takes `ℓ` in `Lʳ` and `x` in `Kᵖ` to `(-1)^(p r)` times the value of `f` at `x ⊗ ℓ`:
-the Koszul sign of moving `ℓ` past `x`. -/
+/-- *The Koszul sign of currying the right factor.* The curried form of a cochain {lean}`f` from
+$`K \otimes L` to {lean}`M` takes $`\mathcal{l}` in $`L^r` and {lean}`x` in $`K^p` to $`(-1)^{p r}`
+times the value of {lean}`f` at $`x \otimes \mathcal{l}`: the Koszul sign of moving $`\mathcal{l}`
+past {lean}`x`. -/
 theorem linearHomComplexCurryRightIso_hom_f_apply_v_apply {m r p : ℤ}
     (f : (linearHomComplex R (K ⊗ L) M).X m) (l : L.X r) (x : K.X p) :
     ((((((linearHomComplexCurryRightIso K L M).hom.f m).hom f :
@@ -379,9 +399,10 @@ theorem linearHomComplexCurryRightIso_hom_f_apply_v_apply {m r p : ℤ}
   simp only [ModuleCat.hom_comp, LinearMap.comp_apply, braiding_eq_tensorBraiding, hβ, map_zsmul,
     mul_comm r p, Units.smul_def]
 
-/-- **The Koszul sign of uncurrying the right factor.** The uncurried form of a cochain
-`ℓ ↦ T_ℓ` from `L` to `Hom(K, M)` takes `x ⊗ ℓ`, for `x` in `Kᵖ` and `ℓ` in `Lʳ`, to `(-1)^(p r)`
-times `T_ℓ x`. -/
+/-- *The Koszul sign of uncurrying the right factor.* The uncurried form of a cochain
+$`\mathcal{l} \mapsto T_{\mathcal{l}}` from {lean}`L` to $`\operatorname{Hom}(K, M)` takes
+$`x \otimes \mathcal{l}`, for {lean}`x` in $`K^p` and $`\mathcal{l}` in $`L^r`, to $`(-1)^{p r}`
+times $`T_{\mathcal{l}} x`. -/
 @[simp]
 theorem linearHomComplexCurryRightIso_inv_f_apply_v_apply {m r p : ℤ}
     (T : (linearHomComplex R L (linearHomComplex R K M)).X m) (l : L.X r) (x : K.X p) :
@@ -403,8 +424,9 @@ end CurryRight
 
 variable (K L M)
 
-/-- **Tensor–Hom adjunction for complexes of modules.** Morphisms of complexes `K ⊗ L ⟶ M`
-correspond to morphisms `K ⟶ Hom(L, M)` into the `R`-linear Hom complex, by currying the
+/-- *Tensor–Hom adjunction for complexes of modules.* Morphisms of complexes
+$`K \otimes L \longrightarrow M` correspond to morphisms
+$`K \longrightarrow \operatorname{Hom}(L, M)` into the {lean}`R`-linear Hom complex, by currying the
 associated degree-zero cocycles. -/
 def linearHomComplexHomEquiv : (K ⊗ L ⟶ M) ≃ (K ⟶ linearHomComplex R L M) where
   toFun f := Cocycle.homOf (Cocycle.mk (Cochain.curry (Cochain.ofHom f)) 1 (zero_add 1)
@@ -416,20 +438,22 @@ def linearHomComplexHomEquiv : (K ⊗ L ⟶ M) ≃ (K ⟶ linearHomComplex R L M
 
 variable {K L M}
 
-/-- The cocycle of `linearHomComplexHomEquiv f` is the curried cocycle of `f`. -/
+/-- The cocycle of {lean}`linearHomComplexHomEquiv K L M f` is the curried cocycle of {lean}`f`. -/
 @[simp]
 lemma ofHom_linearHomComplexHomEquiv (f : K ⊗ L ⟶ M) :
     Cochain.ofHom (linearHomComplexHomEquiv K L M f) = Cochain.curry (Cochain.ofHom f) := by
   simp [linearHomComplexHomEquiv]
 
-/-- The cocycle of `(linearHomComplexHomEquiv K L M).symm g` is the uncurried cocycle of `g`. -/
+/-- The cocycle of {lean}`(linearHomComplexHomEquiv K L M).symm g` is the uncurried cocycle of
+{lean}`g`. -/
 @[simp]
 lemma ofHom_linearHomComplexHomEquiv_symm (g : K ⟶ linearHomComplex R L M) :
     Cochain.ofHom ((linearHomComplexHomEquiv K L M).symm g) =
       Cochain.curry.symm (Cochain.ofHom g) := by
   simp [linearHomComplexHomEquiv]
 
-/-- The curried morphism sends `x` of degree `p` to the cochain `y ↦ f (x ⊗ y)`. -/
+/-- The curried morphism sends {lean}`x` of degree {lean}`p` to the cochain
+$`y \mapsto f (x \otimes y)`. -/
 @[simp]
 lemma linearHomComplexHomEquiv_f_hom_apply_v_hom_apply (f : K ⊗ L ⟶ M) {p : ℤ} (x : K.X p)
     {a b : ℤ} (hab : a + p = b) (y : L.X a) :
@@ -440,7 +464,7 @@ lemma linearHomComplexHomEquiv_f_hom_apply_v_hom_apply (f : K ⊗ L ⟶ M) {p : 
   rw [Cochain.ofHom_v] at h
   rw [h, Cochain.curry_v_hom_apply_v_hom_apply _ _ _ _ _ (by omega : p + a = b), Cochain.ofHom_v]
 
-/-- The uncurried morphism sends `x ⊗ y` to `g(x)(y)`. -/
+/-- The uncurried morphism sends $`x \otimes y` to $`g(x)(y)`. -/
 @[simp]
 lemma linearHomComplexHomEquiv_symm_f_hom_ιTensorObj_apply (g : K ⟶ linearHomComplex R L M)
     {p a i : ℤ} (h : p + a = i) (x : K.X p) (y : L.X a) :
@@ -454,8 +478,8 @@ lemma linearHomComplexHomEquiv_symm_f_hom_ιTensorObj_apply (g : K ⟶ linearHom
 lemma linearHomComplexHomEquiv_zero : linearHomComplexHomEquiv K L M 0 = 0 :=
   Cochain.ofHom_injective (by simp)
 
-/-- Homotopies between morphisms `K ⊗ L ⟶ M` correspond to homotopies between their curried
-forms `K ⟶ Hom(L, M)`. -/
+/-- Homotopies between morphisms $`K \otimes L \longrightarrow M` correspond to homotopies between
+their curried forms $`K \longrightarrow \operatorname{Hom}(L, M)`. -/
 def linearHomComplexHomEquivHomotopy (f g : K ⊗ L ⟶ M) :
     Homotopy f g ≃
       Homotopy (linearHomComplexHomEquiv K L M f) (linearHomComplexHomEquiv K L M g) :=
@@ -465,7 +489,7 @@ def linearHomComplexHomEquivHomotopy (f g : K ⊗ L ⟶ M) :
       rw [Cochain.δ_curry, ← map_add, Cochain.curry.injective.eq_iff]).trans
       (Cochain.equivHomotopy _ _).symm
 
-/-- `linearHomComplexHomEquiv` is natural in the first tensor factor. -/
+/-- {name}`linearHomComplexHomEquiv` is natural in the first tensor factor. -/
 lemma linearHomComplexHomEquiv_naturality_left {K' : CochainComplex (ModuleCat.{v} R) ℤ}
     (f : K' ⟶ K) (g : K ⊗ L ⟶ M) :
     linearHomComplexHomEquiv K' L M (f ▷ L ≫ g) = f ≫ linearHomComplexHomEquiv K L M g :=
@@ -473,14 +497,14 @@ lemma linearHomComplexHomEquiv_naturality_left {K' : CochainComplex (ModuleCat.{
     simp only [ofHom_linearHomComplexHomEquiv, Cochain.ofHom_comp,
       Cochain.curry_ofHom_whiskerRight_comp])
 
-/-- `(linearHomComplexHomEquiv K L M).symm` is natural in the first tensor factor. -/
+/-- {lean}`(linearHomComplexHomEquiv K L M).symm` is natural in the first tensor factor. -/
 lemma linearHomComplexHomEquiv_symm_naturality_left {K' : CochainComplex (ModuleCat.{v} R) ℤ}
     (f : K' ⟶ K) (g : K ⟶ linearHomComplex R L M) :
     (linearHomComplexHomEquiv K' L M).symm (f ≫ g) =
       f ▷ L ≫ (linearHomComplexHomEquiv K L M).symm g := by
   rw [Equiv.symm_apply_eq, linearHomComplexHomEquiv_naturality_left, Equiv.apply_symm_apply]
 
-/-- `linearHomComplexHomEquiv` is natural in the target. -/
+/-- {name}`linearHomComplexHomEquiv` is natural in the target. -/
 lemma linearHomComplexHomEquiv_naturality_right {M' : CochainComplex (ModuleCat.{v} R) ℤ}
     (f : K ⊗ L ⟶ M) (g : M ⟶ M') :
     linearHomComplexHomEquiv K L M' (f ≫ g) =
@@ -490,7 +514,8 @@ lemma linearHomComplexHomEquiv_naturality_right {M' : CochainComplex (ModuleCat.
 
 variable (L)
 
-/-- Tensoring on the right with `L` is left adjoint to the `R`-linear Hom complex out of `L`. -/
+/-- Tensoring on the right with {lean}`L` is left adjoint to the {lean}`R`-linear Hom complex out of
+{lean}`L`. -/
 def tensorRightLinearHomComplexAdjunction :
     tensorRight L ⊣ (linearHomComplexFunctor R).obj (Opposite.op L) :=
   Adjunction.mkOfHomEquiv
@@ -503,9 +528,9 @@ lemma tensorRightLinearHomComplexAdjunction_homEquiv (K M : CochainComplex (Modu
     (tensorRightLinearHomComplexAdjunction L).homEquiv K M = linearHomComplexHomEquiv K L M := by
   rw [tensorRightLinearHomComplexAdjunction, Adjunction.mkOfHomEquiv_homEquiv]
 
-/-- On homotopy categories, tensoring on the right with the class of `L` is induced by tensoring
-complexes on the right with `L`. The square commutes on the nose, by
-`Functor.map₂HomotopyCategory`. -/
+/-- On homotopy categories, tensoring on the right with the class of {lean}`L` is induced by
+tensoring complexes on the right with {lean}`L`. The square commutes on the nose, by
+{name}`Functor.map₂HomotopyCategory`. -/
 private instance catCommSqTensorRightQuotient :
     CatCommSq (tensorRight L) (HomotopyCategory.quotient (ModuleCat.{v} R) (.up ℤ))
       (HomotopyCategory.quotient _ _)
@@ -513,9 +538,9 @@ private instance catCommSqTensorRightQuotient :
         ((HomotopyCategory.quotient _ _).obj L)) :=
   ⟨Iso.refl _⟩
 
-/-- On homotopy categories, the `R`-linear Hom complex out of the class of `L` is induced by the
-`R`-linear Hom complex out of `L`. The square commutes on the nose, by
-`linearHomComplexHomotopyFunctor`. -/
+/-- On homotopy categories, the {lean}`R`-linear Hom complex out of the class of {lean}`L` is
+induced by the {lean}`R`-linear Hom complex out of {lean}`L`. The square commutes on the nose, by
+{name}`linearHomComplexHomotopyFunctor`. -/
 private instance catCommSqLinearHomComplexFunctorQuotient :
     CatCommSq ((linearHomComplexFunctor R).obj (Opposite.op L))
       (HomotopyCategory.quotient (ModuleCat.{v} R) (.up ℤ)) (HomotopyCategory.quotient _ _)
@@ -523,11 +548,11 @@ private instance catCommSqLinearHomComplexFunctorQuotient :
         (Opposite.op ((HomotopyCategory.quotient _ _).obj L))) :=
   ⟨Iso.refl _⟩
 
-/-- **Tensor–Hom adjunction on homotopy categories.** Tensoring on the right with `L` is left
-adjoint to the `R`-linear Hom complex out of `L` on the homotopy category of complexes of
-`R`-modules: it is the localization (`Adjunction.localization`) of
-`tensorRightLinearHomComplexAdjunction` along `HomotopyCategory.quotient`, the localization at
-homotopy equivalences. -/
+/-- *Tensor–Hom adjunction on homotopy categories.* Tensoring on the right with {lean}`L` is left
+adjoint to the {lean}`R`-linear Hom complex out of {lean}`L` on the homotopy category of complexes
+of {lean}`R`-modules: it is the localization ({name}`Adjunction.localization`) of
+{name}`tensorRightLinearHomComplexAdjunction` along {name}`HomotopyCategory.quotient`, the
+localization at homotopy equivalences. -/
 def tensorRightLinearHomComplexHomotopyAdjunction :
     ((curriedTensor (ModuleCat.{v} R)).map₂HomotopyCategory (.up ℤ) (.up ℤ) (.up ℤ)).flip.obj
         ((HomotopyCategory.quotient _ _).obj L) ⊣
@@ -562,7 +587,8 @@ lemma tensorRightLinearHomComplexHomotopyAdjunction_homEquiv_quotient_map
 
 variable {L}
 
-/-- The `R`-linear Hom complex from a K-flat complex to a K-injective complex is K-injective. -/
+/-- The {lean}`R`-linear Hom complex from a K-flat complex to a K-injective complex is K-injective.
+-/
 instance isKInjective_linearHomComplex (I : CochainComplex (ModuleCat.{v} R) ℤ) [L.IsKFlat]
     [I.IsKInjective] : (linearHomComplex R L I).IsKInjective where
   nonempty_homotopy_zero {A} f hA := by

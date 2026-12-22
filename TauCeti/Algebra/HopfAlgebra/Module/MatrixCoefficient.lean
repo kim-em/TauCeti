@@ -7,33 +7,39 @@ module
 
 public import TauCeti.Algebra.Bialgebra.Module.MatrixCoefficient
 public import TauCeti.Algebra.HopfAlgebra.Module.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix coefficients composed with the antipode
 
-Let `H` be a Hopf algebra over a commutative semiring `R` with antipode `S`, and `M` an
-`H`-module. Precomposing a matrix coefficient `c_{φ,m}(a) = φ (a • m)` of `M` with `S` gives a
-matrix coefficient of the contragredient module `TauCeti.BialgebraModule.Dual R H M`, on which
-`a` acts by `(a • φ)(m) = φ (S(a) • m)`: with `ev_m` the evaluation at `m`,
+Let $`H` be a Hopf algebra over a commutative semiring $`R` with antipode $`S`, and $`M` an
+$`H`-module. Precomposing a matrix coefficient $`c_{\varphi,m}(a) = \varphi (a \cdot m)` of $`M`
+with $`S` gives a matrix coefficient of the contragredient module
+{name}`TauCeti.BialgebraModule.Dual` applied to $`R`, $`H` and $`M`, on which $`a` acts by
+$`(a \cdot \varphi)(m) = \varphi (S(a) \cdot m)`: with $`ev_m` the evaluation at $`m`,
 
-`c_{φ,m} ∘ S = c_{ev_m, φ}`.
+$`c_{\varphi,m} \circ S = c_{ev_m, \varphi}`.
 
-So the span of the matrix coefficients of a family of modules closed under contragredients is
-stable under precomposition with the antipode. Together with the multiplicativity of matrix
-coefficients in `TauCeti.Algebra.Bialgebra.Module.MatrixCoefficient`, this is the closure of the
+So the span of the matrix coefficients of a family of modules closed under contragredients is stable
+under precomposition with the antipode. Together with the multiplicativity of matrix coefficients in
+{module}`TauCeti.Algebra.Bialgebra.Module.MatrixCoefficient`, this is the closure of the
 representative functions of a Hopf algebra under its transposed antipode.
 
 ## Main results
 
-* `TauCeti.ConvolutionDual.matrixCoefficient_dual`: `c_{ev_m, φ} = c_{φ,m} ∘ S`.
-* `TauCeti.ConvolutionDual.comp_antipode_mem_matrixCoefficientSubmodule_dual`: precomposition with
-  the antipode maps the matrix coefficients of `M` into those of its contragredient.
+* {forward}`TauCeti.ConvolutionDual.matrixCoefficient_dual`:
+  $`c_{ev_m, \varphi} = c_{\varphi,m} \circ S`.
+* {forward}`TauCeti.ConvolutionDual.comp_antipode_mem_matrixCoefficientSubmodule_dual`:
+  precomposition with the antipode maps the matrix coefficients of $`M` into those of its
+  contragredient.
 
 ## References
 
-* J. C. Jantzen, *Lectures on Quantum Groups*, Graduate Studies in Mathematics 6, AMS, 1996,
+* J. C. Jantzen, _Lectures on Quantum Groups_, Graduate Studies in Mathematics 6, AMS, 1996,
   §7.11.
-* C. Kassel, *Quantum Groups*, Graduate Texts in Mathematics 155, Springer, 1995, Section III.5,
+* C. Kassel, _Quantum Groups_, Graduate Texts in Mathematics 155, Springer, 1995, Section III.5,
   for the contragredient action.
 -/
 
@@ -46,15 +52,15 @@ open BialgebraModule
 variable {R : Type*} (H : Type*) {M : Type*} [CommSemiring R] [Semiring H] [HopfAlgebra R H]
   [AddCommMonoid M] [Module R M] [Module H M] [IsScalarTower R H M]
 
-/-- The matrix coefficient of the contragredient module at a functional `φ`, for evaluation at
-`m`, is the matrix coefficient `c_{φ,m}` precomposed with the antipode. -/
+/-- The matrix coefficient of the contragredient module at a functional {lean}`φ`, for evaluation at
+{lean}`m`, is the matrix coefficient $`c_{\varphi,m}` precomposed with the antipode. -/
 theorem matrixCoefficient_dual (φ : Module.Dual R M) (m : M) :
     matrixCoefficient H (Module.Dual.eval R M m ∘ₗ (dualEquiv R H M).toLinearMap)
         ((dualEquiv R H M).symm φ) =
       WithConv.toConv ((matrixCoefficient H φ m).ofConv ∘ₗ HopfAlgebra.antipode R) :=
   WithConv.ofConv_injective <| LinearMap.ext fun a => by simp
 
-/-- Precomposition with the antipode sends the span of the matrix coefficients of `M` into the
+/-- Precomposition with the antipode sends the span of the matrix coefficients of {lean}`M` into the
 span of the matrix coefficients of its contragredient module. -/
 theorem comp_antipode_mem_matrixCoefficientSubmodule_dual {c : ConvolutionDual R H}
     (hc : c ∈ matrixCoefficientSubmodule R H M) :

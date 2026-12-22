@@ -10,46 +10,52 @@ public import TauCeti.Algebra.Homology.TotallyAcyclic.Abelian.Frobenius.Basic
 public import TauCeti.CategoryTheory.Exact.Resolution.Complete.Basic
 public import TauCeti.CategoryTheory.Exact.Stable.Functor.Equivalence
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.EnoughInjectives
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gorenstein-projective objects of a Frobenius abelian category
 
-Let `C` be an abelian category whose abelian exact structure is Frobenius: it has enough
+Let $`C` be an abelian category whose abelian exact structure is Frobenius: it has enough
 projectives and enough injectives, and the projective objects are the injective objects. The module
 category of a finite-dimensional algebra which is self-injective on both sides is the main example
-(`FGModuleCat.abelian_isFrobenius`).
+({name (scope := "TauCeti.Algebra.Category.FGModuleCat.Frobenius")}`FGModuleCat.abelian_isFrobenius`).
 
-Then every object of `C` is Gorenstein-projective
-(`CategoryTheory.isGorensteinProjective_of_isFrobenius`): splicing a complete resolution gives an
-acyclic complex of projectives, and it is totally acyclic because its cycles have no extensions by
-the projective objects, which are injective. Hence the inclusion of the Gorenstein-projective
-objects is an equivalence of exact categories, and induces a triangle equivalence between the
-stable category of Gorenstein-projective objects and the stable category of `C`, both triangulated
-by Happel's theorem (`CategoryTheory.GorensteinProjective.stableEquivalenceOfIsFrobenius`). Through
-it, Buchweitz's theorem for the Gorenstein-projective objects becomes a statement about the stable
-category of `C` itself.
+Then every object of $`C` is Gorenstein-projective
+({forward}`CategoryTheory.isGorensteinProjective_of_isFrobenius`): splicing a complete resolution
+gives an acyclic complex of projectives, and it is totally acyclic because its cycles have no
+extensions by the projective objects, which are injective. Hence the inclusion of the
+Gorenstein-projective objects is an equivalence of exact categories, and induces a triangle
+equivalence between the stable category of Gorenstein-projective objects and the stable category of
+$`C`, both triangulated by Happel's theorem
+({forward}`CategoryTheory.GorensteinProjective.stableEquivalenceOfIsFrobenius`). Through it,
+Buchweitz's theorem for the Gorenstein-projective objects becomes a statement about the stable
+category of $`C` itself.
 
 ## Main definitions
 
-* `CategoryTheory.GorensteinProjective.equivalenceOfIsFrobenius`: the inclusion
-  `Gproj C ⥤ C` as an equivalence, when the abelian exact structure of `C` is Frobenius.
-* `CategoryTheory.GorensteinProjective.stableEquivalenceOfIsFrobenius`: the induced equivalence of
-  stable categories.
+* {forward}`CategoryTheory.GorensteinProjective.equivalenceOfIsFrobenius`: the inclusion
+  $`\operatorname{Gproj}(C) \to C` as an equivalence, when the abelian exact structure of $`C` is
+  Frobenius.
+* {forward}`CategoryTheory.GorensteinProjective.stableEquivalenceOfIsFrobenius`: the induced
+  equivalence of stable categories.
 
 ## Main results
 
-* `CategoryTheory.isGorensteinProjective_of_isFrobenius`: in a Frobenius abelian category, every
-  object is Gorenstein-projective.
-* `CategoryTheory.GorensteinProjective.isConflationExact_equivalenceOfIsFrobenius_functor` and
-  `isConflationExact_equivalenceOfIsFrobenius_inverse`: the equivalence and its inverse preserve
-  conflations.
-* `CategoryTheory.GorensteinProjective.stableEquivalenceOfIsFrobenius_isTriangulated`: the stable
-  equivalence is a triangle equivalence for Happel's triangulations.
+* {forward}`CategoryTheory.isGorensteinProjective_of_isFrobenius`: in a Frobenius abelian category,
+  every object is Gorenstein-projective.
+* {forward}`CategoryTheory.GorensteinProjective.isConflationExact_equivalenceOfIsFrobenius_functor`
+  and
+  {forward (full := CategoryTheory.GorensteinProjective.isConflationExact_equivalenceOfIsFrobenius_inverse)}`isConflationExact_equivalenceOfIsFrobenius_inverse`:
+  the equivalence and its inverse preserve conflations.
+* {forward}`CategoryTheory.GorensteinProjective.stableEquivalenceOfIsFrobenius_isTriangulated`: the
+  stable equivalence is a triangle equivalence for Happel's triangulations.
 
 ## References
 
-* Ragnar-Olaf Buchweitz, *Maximal Cohen–Macaulay Modules and Tate Cohomology*, Mathematical
-  Surveys and Monographs **262**, American Mathematical Society (2021), Section 4.
+* Ragnar-Olaf Buchweitz, _Maximal Cohen–Macaulay Modules and Tate Cohomology_, Mathematical
+  Surveys and Monographs *262*, American Mathematical Society (2021), Section 4.
 * Dieter Happel, *Triangulated Categories in the Representation Theory of Finite Dimensional
   Algebras*, Chapter I, Section 2.
 -/
@@ -66,8 +72,8 @@ variable {C : Type u} [Category.{v} C] [Abelian C]
   (hE : (ExactStructure.abelian C).IsFrobenius)
 
 include hE in
-/-- **In a Frobenius abelian category every object is Gorenstein-projective**: if the abelian
-exact structure of `C` is Frobenius, every object of `C` is Gorenstein-projective. -/
+/-- *In a Frobenius abelian category every object is Gorenstein-projective*: if the abelian
+exact structure of {lean}`C` is Frobenius, every object of {lean}`C` is Gorenstein-projective. -/
 theorem isGorensteinProjective_of_isFrobenius (X : C) : isGorensteinProjective C X := by
   let := HasExt.standard C
   let r := hE.completeResolution X
@@ -87,8 +93,8 @@ namespace GorensteinProjective
 /-- The Frobenius exact structure on the Gorenstein-projective objects. -/
 local notation "hG" => (exactStructure_isFrobenius (C := C))
 
-/-- When the abelian exact structure of `C` is Frobenius, the inclusion of the Gorenstein-projective
-objects is an equivalence of categories. -/
+/-- When the abelian exact structure of {lean}`C` is Frobenius, the inclusion of the
+Gorenstein-projective objects is an equivalence of categories. -/
 @[expose, simps]
 noncomputable def equivalenceOfIsFrobenius : GorensteinProjective C ≌ C where
   functor := (isGorensteinProjective C).ι
@@ -138,8 +144,8 @@ theorem stableConflationExact_equivalenceOfIsFrobenius_inverse :
     (isConflationExact_equivalenceOfIsFrobenius_inverse hE)
     (isConflationExact_equivalenceOfIsFrobenius_functor hE)
 
-/-- **The stable category of a Frobenius abelian category is the stable category of its
-Gorenstein-projective objects.** When the abelian exact structure of `C` is Frobenius, the
+/-- *The stable category of a Frobenius abelian category is the stable category of its
+Gorenstein-projective objects.* When the abelian exact structure of {lean}`C` is Frobenius, the
 inclusion of the Gorenstein-projective objects induces an equivalence of stable categories. -/
 noncomputable abbrev stableEquivalenceOfIsFrobenius :
     (exactStructure C).ProjectiveStableCategory ≌
@@ -152,8 +158,8 @@ instance : (stableEquivalenceOfIsFrobenius hE).functor.Additive := by
   rw [StableConflationExact.stableEquivalence_functor, StableConflationExact.stableFunctor_eq_map]
   infer_instance
 
-/-- The stable equivalence `stableEquivalenceOfIsFrobenius` is a triangle equivalence for Happel's
-triangulations of the two stable categories. -/
+/-- The stable equivalence {name}`stableEquivalenceOfIsFrobenius` is a triangle equivalence for
+Happel's triangulations of the two stable categories. -/
 theorem stableEquivalenceOfIsFrobenius_isTriangulated :
     letI := (hG).stableHasShift
     letI := hE.stableHasShift

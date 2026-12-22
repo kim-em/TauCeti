@@ -7,49 +7,54 @@ module
 
 public import Mathlib.CategoryTheory.Enriched.Basic
 public import TauCeti.Algebra.Homology.LinearHomComplex.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cochain complexes enriched in their linear Hom complexes
 
-Let `C` be an `R`-linear preadditive category.  This file enriches
-`CochainComplex C ℤ` in `CochainComplex (ModuleCat R) ℤ`.  The enriched Hom object from `F` to
-`G` is `CochainComplex.linearHomComplex R F G`, and the enriched identity is the degree-zero
-cocycle associated to the identity morphism of `F`.
+Let $`C` be an $`R`-linear preadditive category. This file enriches
+$`\operatorname{CochainComplex}(C, \mathbb{Z})` in
+$`\operatorname{CochainComplex}(\operatorname{ModuleCat}(R), \mathbb{Z})`. The enriched Hom object
+from $`F` to $`G` is $`\operatorname{linearHomComplex}(R, F, G)`, and the enriched identity is the
+degree-zero cocycle associated to the identity morphism of $`F`.
 
 Mathlib's enriched-category convention orders composition as
 
-`Hom(F, G) ⊗ Hom(G, K) ⟶ Hom(F, K)`.
+$`\operatorname{Hom}(F, G) \otimes \operatorname{Hom}(G, K) \longrightarrow \operatorname{Hom}(F, K)`.
 
-The closed composition map `TauCeti.linearHomComplexComp` has the opposite factor order, dictated
-by the tensor differential and Keller's convention `m₂(g, f) = g ∘ f`.  The enriched composition
-therefore first applies the Koszul braiding.  On homogeneous cochains of degrees `p` and `q`, it
-sends `f ⊗ g` to `(-1)^(p*q) • (g ∘ f)`, exactly the bridge between Mathlib's factor order and
-Keller's operation.
+The closed composition map {name}`TauCeti.linearHomComplexComp` has the opposite factor order,
+dictated by the tensor differential and Keller's convention $`m_2(g, f) = g \circ f`. The enriched
+composition therefore first applies the Koszul braiding. On homogeneous cochains of degrees $`p` and
+$`q`, it sends $`f \otimes g` to $`(-1)^{p\cdot q} \cdot (g \circ f)`, exactly the bridge between
+Mathlib's factor order and Keller's operation.
 
 ## Main definitions
 
-* `TauCeti.linearHomComplexEnrichedComp`: composition in Mathlib's enriched-category factor order.
-* `TauCeti.linearHomComplexEnrichedCategory`: the enrichment of cochain complexes in their
-  `R`-linear Hom complexes.
+* {forward}`TauCeti.linearHomComplexEnrichedComp`: composition in Mathlib's enriched-category factor
+  order.
+* {forward}`TauCeti.linearHomComplexEnrichedCategory`: the enrichment of cochain complexes in their
+  $`R`-linear Hom complexes.
 
 ## Main results
 
-* `TauCeti.ι_linearHomComplexEnrichedComp`: enriched composition on a bidegree summand.
-* `TauCeti.cochainCompTensor_braiding_tmul`: the signed braided closed-composition expression on
-  pure tensors.
-* `TauCeti.linearHomComplexEnrichedCategory_hom`,
-  `TauCeti.linearHomComplexEnrichedCategory_eId`, and
-  `TauCeti.linearHomComplexEnrichedCategory_eComp`: the Hom, identity, and composition fields of
-  the enrichment.
+* {forward}`TauCeti.ι_linearHomComplexEnrichedComp`: enriched composition on a bidegree summand.
+* {forward}`TauCeti.cochainCompTensor_braiding_tmul`: the signed braided closed-composition
+  expression on pure tensors.
+* {forward}`TauCeti.linearHomComplexEnrichedCategory_hom`,
+  {forward}`TauCeti.linearHomComplexEnrichedCategory_eId`, and
+  {forward}`TauCeti.linearHomComplexEnrichedCategory_eComp`: the Hom, identity, and composition
+  fields of the enrichment.
 
 The enriched-category interface and totalized monoidal structure are supplied by Mathlib.
 The closed composition map and Koszul braiding come from the imported Tau Ceti modules.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.1.
-* B. Keller, *Deriving DG categories*, Section 1.
-* Kim Morrison's Mathlib `CategoryTheory.EnrichedCategory` interface.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.1.
+* B. Keller, _Deriving DG categories_, Section 1.
+* Kim Morrison's Mathlib {name}`CategoryTheory.EnrichedCategory` interface.
 -/
 
 public section
@@ -77,8 +82,8 @@ lemma linearHomComplexEnrichedComp_def (F G K : CochainComplex C ℤ) :
         linearHomComplexComp R F G K :=
   (rfl)
 
-/-- On the bidegree-`(p, q)` summand, enriched-order composition carries the Koszul sign
-`(-1)^(p*q)`, swaps the two module factors, and composes the resulting cochains. -/
+/-- On the bidegree-$`(p, q)` summand, enriched-order composition carries the Koszul sign
+$`(-1)^{p\cdot q}`, swaps the two module factors, and composes the resulting cochains. -/
 @[reassoc (attr := simp)]
 lemma ι_linearHomComplexEnrichedComp (F G K : CochainComplex C ℤ) (p q j : ℤ)
     (h : ComplexShape.π (ComplexShape.up ℤ) (ComplexShape.up ℤ)
@@ -117,8 +122,8 @@ lemma cochainCompTensor_braiding_tmul (F G K : CochainComplex C ℤ) (p q j : �
     ((p * q).negOnePow • z₁.comp z₂ _ : ModuleCat.of R (Cochain F K j))
   rw [cochainCompTensor_tmul]
 
-/-- Cochain complexes in an `R`-linear preadditive category are enriched in cochain complexes of
-`R`-modules through their `R`-linear Hom complexes. -/
+/-- Cochain complexes in an {lean}`R`-linear preadditive category are enriched in cochain complexes
+of {lean}`R`-modules through their {lean}`R`-linear Hom complexes. -/
 noncomputable instance linearHomComplexEnrichedCategory :
     EnrichedCategory (CochainComplex (ModuleCat.{v} R) ℤ) (CochainComplex C ℤ) where
   Hom := linearHomComplex R
@@ -143,7 +148,7 @@ noncomputable instance linearHomComplexEnrichedCategory :
         ((linearHomComplex R K L ◁ linearHomComplexComp R F G K) ≫
           linearHomComplexComp R F K L)
 
-/-- The enriched Hom object is the `R`-linear Hom complex. -/
+/-- The enriched Hom object is the {lean}`R`-linear Hom complex. -/
 @[simp]
 lemma linearHomComplexEnrichedCategory_hom (F G : CochainComplex C ℤ) :
     (F ⟶[CochainComplex (ModuleCat.{v} R) ℤ] G) = linearHomComplex R F G :=

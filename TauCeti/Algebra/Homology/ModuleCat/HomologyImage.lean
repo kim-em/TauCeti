@@ -6,39 +6,43 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.ModuleCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homology classes represented in a submodule
 
-Let `K` be a homological complex of modules and `V` a submodule of its degree-`n` term. The
-homology classes of degree `n` that are represented by a cycle lying in `V` form a submodule of
-the homology, `HomologicalComplex.moduleCatHomologyImage K n V`. When `V` is the degree-`n` term
-of a subcomplex, these are the classes in the image of the homology of the subcomplex, since a
-cycle of the subcomplex is exactly a cycle of `K` lying in it; the definition only needs the
-single submodule `V`, not the subcomplex.
+Let $`K` be a homological complex of modules and $`V` a submodule of its degree-$`n` term. The
+homology classes of degree $`n` that are represented by a cycle lying in $`V` form a submodule of
+the homology, {forward}`HomologicalComplex.moduleCatHomologyImage` applied to $`K`, $`n` and $`V`.
+When $`V` is the degree-$`n` term of a subcomplex, these are the classes in the image of the
+homology of the subcomplex, since a cycle of the subcomplex is exactly a cycle of $`K` lying in it;
+the definition only needs the single submodule $`V`, not the subcomplex.
 
 This is how a filtration of a complex by subcomplexes induces a filtration of its homology, the
 setting of action-filtered Floer homology and its spectral invariants. The construction is
-monotone in `V` and commutes with suprema of directed families of submodules, so a class
-represented in an increasing union is represented at some stage. A chain map carrying `V` into
-`W` carries the classes represented in `V` to classes represented in `W`.
+monotone in $`V` and commutes with suprema of directed families of submodules, so a class
+represented in an increasing union is represented at some stage. A chain map carrying $`V` into
+$`W` carries the classes represented in $`V` to classes represented in $`W`.
 
 ## Main definitions
 
-* `HomologicalComplex.moduleCatHomologyImage K n V`: the homology classes of degree `n`
-  represented by a cycle lying in `V`.
+* {forward}`HomologicalComplex.moduleCatHomologyImage` applied to $`K`, $`n` and $`V`: the homology
+  classes of degree $`n` represented by a cycle lying in $`V`.
 
 ## Main results
 
-* `HomologicalComplex.mem_moduleCatHomologyImage_iff`: membership means having a representing
-  cycle in `V`.
-* `HomologicalComplex.moduleCatHomologyImage_iSup_of_directed`: the construction commutes with
-  directed suprema.
-* `HomologicalComplex.moduleCatHomologyImage_le_iSup_Iio`: the construction preserves left
+* {forward}`HomologicalComplex.mem_moduleCatHomologyImage_iff`: membership means having a
+  representing cycle in $`V`.
+* {forward}`HomologicalComplex.moduleCatHomologyImage_iSup_of_directed`: the construction commutes
+  with directed suprema.
+* {forward}`HomologicalComplex.moduleCatHomologyImage_le_iSup_Iio`: the construction preserves left
   continuity of increasing families.
-* `HomologicalComplex.map_moduleCatHomologyImage_le`: chain maps respect the construction.
-* `HomologicalComplex.moduleCatHomologyImage_range_eq_range_homologyMap`: the classes represented
-  in the image of a chain map injective in the next degree are the image of its homology map.
+* {forward}`HomologicalComplex.map_moduleCatHomologyImage_le`: chain maps respect the construction.
+* {forward}`HomologicalComplex.moduleCatHomologyImage_range_eq_range_homologyMap`: the classes
+  represented in the image of a chain map injective in the next degree are the image of its homology
+  map.
 -/
 
 public section
@@ -50,22 +54,23 @@ namespace HomologicalComplex
 variable {R : Type*} [Ring R] {ι : Type*} {c : ComplexShape ι}
   (K : HomologicalComplex (ModuleCat R) c) (n : ι)
 
-/-- The homology classes of degree `n` of a complex of modules that are represented by a cycle
-lying in the submodule `V` of the degree-`n` term. When `V` is the degree-`n` term of a
-subcomplex, these are the classes coming from the homology of the subcomplex. -/
+/-- The homology classes of degree {lean}`n` of a complex of modules that are represented by a cycle
+lying in the submodule {lean}`V` of the degree-{lean}`n` term. When {lean}`V` is the
+degree-{lean}`n` term of a subcomplex, these are the classes coming from the homology of the
+subcomplex. -/
 noncomputable def moduleCatHomologyImage (V : Submodule R (K.X n)) : Submodule R (K.homology n) :=
   (V.comap (K.iCycles n).hom).map (K.homologyπ n).hom
 
 variable {K n}
 
-/-- A homology class lies in `K.moduleCatHomologyImage n V` exactly when it is represented by a
-cycle lying in `V`. -/
+/-- A homology class lies in {lean}`K.moduleCatHomologyImage n V` exactly when it is represented by
+a cycle lying in {lean}`V`. -/
 theorem mem_moduleCatHomologyImage_iff {V : Submodule R (K.X n)} {σ : K.homology n} :
     σ ∈ K.moduleCatHomologyImage n V ↔
       ∃ z : K.cycles n, K.iCycles n z ∈ V ∧ K.homologyπ n z = σ :=
   Iff.rfl
 
-/-- The class of a cycle lying in `V` is represented in `V`. -/
+/-- The class of a cycle lying in {lean}`V` is represented in {lean}`V`. -/
 theorem homologyπ_mem_moduleCatHomologyImage {V : Submodule R (K.X n)} {z : K.cycles n}
     (hz : K.iCycles n z ∈ V) : K.homologyπ n z ∈ K.moduleCatHomologyImage n V :=
   ⟨z, hz, rfl⟩
@@ -106,16 +111,16 @@ theorem moduleCatHomologyImage_iSup_of_directed {κ : Type*} (V : κ → Submodu
   obtain ⟨k, hk⟩ := (Submodule.mem_iSup_of_directed V hV).1 hz
   exact Submodule.mem_iSup_of_mem k (homologyπ_mem_moduleCatHomologyImage hk)
 
-/-- A left continuous increasing family of submodules, each `F a` lying in the union of the
-`F b` for `b < a`, induces a left continuous family of the classes they represent. -/
+/-- A left continuous increasing family of submodules, each {lean}`F a` lying in the union of the
+$`F(b)` for $`b < a`, induces a left continuous family of the classes they represent. -/
 theorem moduleCatHomologyImage_le_iSup_Iio {α : Type*} [LinearOrder α]
     {F : α → Submodule R (K.X n)} (hF : Monotone F) {a : α} (h : F a ≤ ⨆ b : Set.Iio a, F b) :
     K.moduleCatHomologyImage n (F a) ≤ ⨆ b : Set.Iio a, K.moduleCatHomologyImage n (F b) :=
   (moduleCatHomologyImage_mono K n h).trans_eq
     (moduleCatHomologyImage_iSup_of_directed _ (hF.comp (Subtype.val_monotone _)).directed_le)
 
-/-- A chain map carrying `V` into `W` in degree `n` carries the classes represented in `V` to
-classes represented in `W`. -/
+/-- A chain map carrying {lean}`V` into {lean}`W` in degree {lean}`n` carries the classes
+represented in {lean}`V` to classes represented in {lean}`W`. -/
 theorem map_moduleCatHomologyImage_le {L : HomologicalComplex (ModuleCat R) c} (φ : K ⟶ L)
     {V : Submodule R (K.X n)} {W : Submodule R (L.X n)} (h : V.map (φ.f n).hom ≤ W) :
     (K.moduleCatHomologyImage n V).map (homologyMap φ n).hom ≤ L.moduleCatHomologyImage n W := by
@@ -126,10 +131,11 @@ theorem map_moduleCatHomologyImage_le {L : HomologicalComplex (ModuleCat R) c} (
   rw [moduleCat_iCycles_cyclesMap_apply]
   exact h ⟨_, hz, rfl⟩
 
-/-- **Classes represented in the image of a chain map.** If a chain map `φ : L ⟶ K` is injective
-in degree `c.next n`, the classes of `K` represented in the image of `φ` in degree `n` are the
-image of the homology of `L`: a cycle of `K` lying in the image of `φ` is the image of a cycle of
-`L`. For the inclusion of a subcomplex, these are the classes coming from the subcomplex. -/
+/-- *Classes represented in the image of a chain map.* If a chain map
+$`\varphi : L \longrightarrow K` is injective in degree {lean}`c.next n`, the classes of {lean}`K`
+represented in the image of {lean}`φ` in degree {lean}`n` are the image of the homology of
+{lean}`L`: a cycle of {lean}`K` lying in the image of {lean}`φ` is the image of a cycle of
+{lean}`L`. For the inclusion of a subcomplex, these are the classes coming from the subcomplex. -/
 theorem moduleCatHomologyImage_range_eq_range_homologyMap
     {L : HomologicalComplex (ModuleCat R) c} (φ : L ⟶ K)
     (hφ : Function.Injective (φ.f (c.next n))) :

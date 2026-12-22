@@ -11,71 +11,75 @@ public import TauCeti.Algebra.Homology.SquareZero.Triangular
 import Mathlib.Data.Int.Interval
 import TauCeti.LinearAlgebra.Pi
 import TauCeti.LinearAlgebra.Pi.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Truncation of the integer surgery mapping cone
 
 The integer surgery formula of Ozsváth and Szabó computes the Heegaard Floer homology of the
-`n`-surgery on a knot as the homology of the mapping cone of a map
+$`n`-surgery on a knot as the homology of the mapping cone of a map
 
-`𝔻 = ∏ v_s + ∏ h_s : ∏_{s ∈ ℤ} A_s → ∏_{s ∈ ℤ} B_s`,
+$`\mathbb{D} = \prod v_s + \prod h_s : \prod_{s \in \mathbb{Z}} A_s \to \prod_{s \in \mathbb{Z}} B_s`,
 
-where `v_s : A_s → B_s` and `h_s : A_s → B_{s + n}` are chain maps. In the completed version of
-Manolescu and Ozsváth, which works over power series, the cone is formed from direct products, as
+where $`v_s : A_s \to B_s` and $`h_s : A_s \to B_{s + n}` are chain maps. In the completed version
+of Manolescu and Ozsváth, which works over power series, the cone is formed from direct products, as
 here. This file develops the algebra of this mapping cone for arbitrary families of differential
-modules `(A s, dA s)` and `(B s, dB s)` over a ring: the map `𝔻`
-(`TauCeti.surgeryConeMap`), with `(𝔻 a)_{s + n} = v_{s + n} (a_{s + n}) + h_s (a_s)`, and its
-mapping cone `LinearMap.mappingCone`, whose differential is
-`(a, b) ↦ (-dA a, 𝔻 a + dB b)`.
+modules $`(A(s), \operatorname{dA}(s))` and $`(B(s), \operatorname{dB}(s))` over a ring: the map
+$`\mathbb{D}` ({forward}`TauCeti.surgeryConeMap`), with
+$`(\mathbb{D} a)_{s + n} = v_{s + n} (a_{s + n}) + h_s (a_s)`, and its mapping cone
+{name}`LinearMap.mappingCone`, whose differential is
+$`(a, b) \mapsto (-\operatorname{dA}(a), \mathbb{D} a + \operatorname{dB}(b))`.
 
-For the knot complexes, `v_s` is a quasi-isomorphism for all large `s` and `h_s` for all small
-`s`. The cone then **truncates**: for `n > 0`, if `v_s` is a quasi-isomorphism for every `s > q`
-and `h_s` for every `s < p`, where `p + n ≤ q + 1`, then the mapping cone has the homology of its
-quotient by the far components (`TauCeti.surgeryConeTail`), the elements whose coordinates `a_s`
-with `p ≤ s ≤ q` and `b_t` with `p + n ≤ t ≤ q` vanish
-(`TauCeti.toQuotientHomology_surgeryConeTail_bijective`,
-`TauCeti.surgeryConeTruncationEquiv`). The quotient is the finite mapping cone of
-`∏_{p ≤ s ≤ q} A_s → ∏_{p + n ≤ t ≤ q} B_t`.
+For the knot complexes, $`v_s` is a quasi-isomorphism for all large $`s` and $`h_s` for all small
+$`s`. The cone then *truncates*: for $`n > 0`, if $`v_s` is a quasi-isomorphism for every $`s > q`
+and $`h_s` for every $`s < p`, where $`p + n \le q + 1`, then the mapping cone has the homology of
+its quotient by the far components ({forward}`TauCeti.surgeryConeTail`), the elements whose
+coordinates $`a_s` with $`p \le s \le q` and $`b_t` with $`p + n \le t \le q` vanish
+({forward}`TauCeti.toQuotientHomology_surgeryConeTail_bijective`,
+{forward}`TauCeti.surgeryConeTruncationEquiv`). The quotient is the finite mapping cone of
+$`\prod_{p \le s \le q} A_s \to \prod_{p + n \le t \le q} B_t`.
 
-The far components split into an upper part, the coordinates above `q`, and a lower part, the
-coordinates of `A` below `p` and of `B` below `p + n`, both subcomplexes. On the upper part `𝔻` is
-triangular for `<`, with the `v_s` as diagonal blocks, since `h_s` raises the index by `n > 0`;
-on the lower part, after reindexing `B` by `s ↦ s + n`, it is triangular for `>`, with the `h_s`
-as diagonal blocks. Both index sets are well-founded for the relevant order, so both parts are
-acyclic
-(`TauCeti.exists_mappingCone_surgeryConeMap_eq_of_upper`,
-`TauCeti.exists_mappingCone_surgeryConeMap_eq_of_lower`), by the exactness of triangular
-differentials on products (`LinearMap.IsTriangular.exists_mappingCone_eq`). This is where the
-direct products matter: the inverse of `𝔻` on the upper part is an infinite series in `h`, which
-converges coordinatewise on a product but not on a direct sum. The inequality `p + n ≤ q + 1`
-keeps the two parts disjoint; without it the conclusion fails, for instance when every `A_s` and
-`B_s` is the ring itself with zero differential, `v_s` and `h_s` are identities, `p = q = 0` and
-`n = 2`, where the homology of the mapping cone is free of rank `2` but that of the quotient is
-free of rank `1`.
+The far components split into an upper part, the coordinates above $`q`, and a lower part, the
+coordinates of $`A` below $`p` and of $`B` below $`p + n`, both subcomplexes. On the upper part
+$`\mathbb{D}` is triangular for $`<`, with the $`v_s` as diagonal blocks, since $`h_s` raises the
+index by $`n > 0`; on the lower part, after reindexing $`B` by $`s \mapsto s + n`, it is triangular
+for $`>`, with the $`h_s` as diagonal blocks. Both index sets are well-founded for the relevant
+order, so both parts are acyclic ({forward}`TauCeti.exists_mappingCone_surgeryConeMap_eq_of_upper`,
+{forward}`TauCeti.exists_mappingCone_surgeryConeMap_eq_of_lower`), by the exactness of triangular
+differentials on products ({name}`LinearMap.IsTriangular.exists_mappingCone_eq`). This is where the
+direct products matter: the inverse of $`\mathbb{D}` on the upper part is an infinite series in
+$`h`, which converges coordinatewise on a product but not on a direct sum. The inequality
+$`p + n \le q + 1` keeps the two parts disjoint; without it the conclusion fails, for instance when
+every $`A_s` and $`B_s` is the ring itself with zero differential, $`v_s` and $`h_s` are identities,
+$`p = q = 0` and $`n = 2`, where the homology of the mapping cone is free of rank $`2` but that of
+the quotient is free of rank $`1`.
 
 ## Main definitions
 
-* `TauCeti.surgeryConeMap v h`: the map `∏ v_s + ∏ h_s : ∏ A_s → ∏ B_s`.
-* `TauCeti.surgeryConeTail S A B n p q`: the far components of the mapping cone of `𝔻`, a
-  subcomplex.
-* `TauCeti.surgeryConeTruncationEquiv`: the isomorphism between the homology of the mapping cone
-  and the homology of its quotient by the far components.
+* {forward}`TauCeti.surgeryConeMap` of $`v` and $`h`: the map
+  $`\prod v_s + \prod h_s : \prod A_s \to \prod B_s`.
+* {forward}`TauCeti.surgeryConeTail` for $`S`, $`A`, $`B`, $`n`, $`p` and $`q`: the far components
+  of the mapping cone of $`\mathbb{D}`, a subcomplex.
+* {forward}`TauCeti.surgeryConeTruncationEquiv`: the isomorphism between the homology of the mapping
+  cone and the homology of its quotient by the far components.
 
 ## Main results
 
-* `TauCeti.exists_mappingCone_surgeryConeMap_eq_of_upper`: the upper part of the far components is
-  acyclic when the `v_s` are quasi-isomorphisms there.
-* `TauCeti.exists_mappingCone_surgeryConeMap_eq_of_lower`: the lower part is acyclic when the
-  `h_s` are quasi-isomorphisms there.
-* `TauCeti.toQuotientHomology_surgeryConeTail_bijective`: the truncation of the mapping cone is a
-  quasi-isomorphism.
+* {forward}`TauCeti.exists_mappingCone_surgeryConeMap_eq_of_upper`: the upper part of the far
+  components is acyclic when the $`v_s` are quasi-isomorphisms there.
+* {forward}`TauCeti.exists_mappingCone_surgeryConeMap_eq_of_lower`: the lower part is acyclic when
+  the $`h_s` are quasi-isomorphisms there.
+* {forward}`TauCeti.toQuotientHomology_surgeryConeTail_bijective`: the truncation of the mapping
+  cone is a quasi-isomorphism.
 
 ## References
 
-* P. Ozsváth and Z. Szabó, *Knot Floer homology and integer surgeries*, Algebr. Geom. Topol. **8**
+* P. Ozsváth and Z. Szabó, _Knot Floer homology and integer surgeries_, Algebr. Geom. Topol. *8*
   (2008), 101–153, [arXiv:math/0410300](https://arxiv.org/abs/math/0410300), Section 4 (the
   mapping cone and its truncation).
-* C. Manolescu and P. Ozsváth, *Heegaard Floer homology and integer surgeries on links*,
+* C. Manolescu and P. Ozsváth, _Heegaard Floer homology and integer surgeries on links_,
   [arXiv:1011.1317](https://arxiv.org/abs/1011.1317) (the completed mapping cone over power
   series, built from direct products).
 -/
@@ -93,13 +97,14 @@ section Map
 
 variable (v : ∀ s, A s →ₗ[S] B s) (h : ∀ s, A s →ₗ[S] B (s + n))
 
-/-- The map `𝔻 = ∏ v_s + ∏ h_s : ∏_s A_s → ∏_s B_s` of the integer surgery mapping cone, for maps
-`v_s : A_s → B_s` and `h_s : A_s → B_{s + n}`: the coordinate of `𝔻 a` at `s + n` is
-`v_{s + n} (a_{s + n}) + h_s (a_s)` (`TauCeti.surgeryConeMap_apply_add`). -/
+/-- The map $`\mathbb{D} = \prod v_s + \prod h_s : \prod_s A_s \to \prod_s B_s` of the integer
+surgery mapping cone, for maps $`v_s : A_s \to B_s` and $`h_s : A_s \to B_{s + n}`: the coordinate
+of $`\mathbb{D} a` at $`s + n` is $`v_{s + n} (a_{s + n}) + h_s (a_s)`
+({forward}`TauCeti.surgeryConeMap_apply_add`). -/
 noncomputable def surgeryConeMap : (Π s, A s) →ₗ[S] Π s, B s :=
   piMap v + (LinearEquiv.piCongrLeft S B (Equiv.addRight n)).toLinearMap ∘ₗ piMap h
 
-/-- The coordinate of `𝔻 a` at `s + n` is `v_{s + n} (a_{s + n}) + h_s (a_s)`. -/
+/-- The coordinate of $`\mathbb{D} a` at $`s + n` is $`v_{s + n} (a_{s + n}) + h_s (a_s)`. -/
 theorem surgeryConeMap_apply_add (a : Π s, A s) (s : ℤ) :
     surgeryConeMap v h a (s + n) = v (s + n) (a (s + n)) + h s (a s) := by
   simp only [surgeryConeMap, LinearMap.add_apply, Pi.add_apply, coe_piMap, Pi.map_apply,
@@ -107,11 +112,11 @@ theorem surgeryConeMap_apply_add (a : Π s, A s) (s : ℤ) :
   -- The second summand is the reindexing `e` applied to `piMap h a`, read at `e s = s + n`.
   exact LinearEquiv.piCongrLeft_apply_apply (R := S) B (Equiv.addRight n) (piMap h a) s
 
-/-- Every index is of the form `s + n`. -/
+/-- Every index is of the form $`s + n`. -/
 private theorem exists_eq_add (t : ℤ) : ∃ s, t = s + n := ⟨t - n, by ring⟩
 
 variable {v h} in
-/-- `𝔻` is a chain map when every `v_s` and `h_s` is one. -/
+/-- $`\mathbb{D}` is a chain map when every $`v_s` and $`h_s` is one. -/
 theorem surgeryConeMap_comp_piMap {dA : ∀ s, A s →ₗ[S] A s} {dB : ∀ s, B s →ₗ[S] B s}
     (hv : ∀ s, v s ∘ₗ dA s = dB s ∘ₗ v s) (hh : ∀ s, h s ∘ₗ dA s = dB (s + n) ∘ₗ h s) :
     surgeryConeMap v h ∘ₗ piMap dA = piMap dB ∘ₗ surgeryConeMap v h := by
@@ -120,8 +125,8 @@ theorem surgeryConeMap_comp_piMap {dA : ∀ s, A s →ₗ[S] A s} {dB : ∀ s, B
   simp only [comp_apply, surgeryConeMap_apply_add, coe_piMap, Pi.map_apply, map_add]
   rw [← comp_apply (v (s + n)), hv, ← comp_apply (h s), hh, comp_apply, comp_apply]
 
-/-- For `n ≥ 0`, `𝔻` is lower triangular: its coordinate at `t` only depends on the coordinates
-at the indices `s ≤ t`. -/
+/-- For $`n \ge 0`, $`\mathbb{D}` is lower triangular: its coordinate at {lean}`t` only depends on
+the coordinates at the indices $`s \le t`. -/
 theorem isTriangular_surgeryConeMap (hn : 0 ≤ n) :
     (surgeryConeMap v h).IsTriangular (· < ·) := by
   refine (isTriangular_iff _).mpr fun a t ha hat ↦ ?_
@@ -132,7 +137,7 @@ theorem isTriangular_surgeryConeMap (hn : 0 ≤ n) :
     · rwa [add_zero] at hat
   rw [surgeryConeMap_apply_add, hat, has, map_zero, map_zero, add_zero]
 
-/-- For `n ≠ 0`, the diagonal block of `𝔻` at `t` is `v_t`. -/
+/-- For $`n \ne 0`, the diagonal block of $`\mathbb{D}` at {lean}`t` is $`v_t`. -/
 theorem diagonalBlock_surgeryConeMap (hn : n ≠ 0) (t : ℤ) :
     (surgeryConeMap v h).diagonalBlock t = v t := by
   ext m
@@ -140,8 +145,8 @@ theorem diagonalBlock_surgeryConeMap (hn : n ≠ 0) (t : ℤ) :
   rw [diagonalBlock_apply, surgeryConeMap_apply_add, Pi.single_eq_same,
     Pi.single_eq_of_ne (by omega), map_zero, add_zero]
 
-/-- The map `𝔻` read with the target reindexed by `s ↦ s + n`: its coordinate at `s` is
-`h_s (a_s) + v_{s + n} (a_{s + n})`. Its diagonal blocks are the `h_s`. -/
+/-- The map $`\mathbb{D}` read with the target reindexed by $`s \mapsto s + n`: its coordinate at
+$`s` is $`h_s (a_s) + v_{s + n} (a_{s + n})`. Its diagonal blocks are the $`h_s`. -/
 private noncomputable def surgeryConeMapShift : (Π s, A s) →ₗ[S] Π s, B (s + n) :=
   (LinearEquiv.piCongrLeft S B (Equiv.addRight n)).symm.toLinearMap ∘ₗ surgeryConeMap v h
 
@@ -163,7 +168,7 @@ private theorem surgeryConeMapShift_comp_piMap {dA : ∀ s, A s →ₗ[S] A s}
   rw [← LinearMap.comp_apply (h s), hh, ← LinearMap.comp_apply (v (s + n)), hv,
     LinearMap.comp_apply, LinearMap.comp_apply]
 
-/-- For `n ≥ 0`, the reindexed map is triangular for the reverse order of `ℤ`. -/
+/-- For $`n \ge 0`, the reindexed map is triangular for the reverse order of $`\mathbb{Z}`. -/
 private theorem isTriangular_surgeryConeMapShift (hn : 0 ≤ n) :
     (surgeryConeMapShift v h).IsTriangular (· > ·) := by
   refine (isTriangular_iff _).mpr fun a t ha hat ↦ ?_
@@ -186,13 +191,14 @@ section Cone
 variable {dA : ∀ s, A s →ₗ[S] A s} {dB : ∀ s, B s →ₗ[S] B s}
   {v : ∀ s, A s →ₗ[S] B s} {h : ∀ s, A s →ₗ[S] B (s + n)}
 
-/-- The coordinate of the first factor of the mapping cone of `𝔻` at `s` is `-dA_s (a_s)`. -/
+/-- The coordinate of the first factor of the mapping cone of $`\mathbb{D}` at {lean}`s` is
+$`-\operatorname{dA}_s(a_s)`. -/
 theorem mappingCone_surgeryConeMap_fst_apply (x : (Π s, A s) × Π s, B s) (s : ℤ) :
     (mappingCone (piMap dA) (piMap dB) (surgeryConeMap v h) x).1 s = -dA s (x.1 s) := by
   simp
 
-/-- The coordinate of the second factor of the mapping cone of `𝔻` at `s + n` is
-`v_{s + n} (a_{s + n}) + h_s (a_s) + dB_{s + n} (b_{s + n})`. -/
+/-- The coordinate of the second factor of the mapping cone of $`\mathbb{D}` at $`s + n` is
+$`v_{s + n}(a_{s + n}) + h_s(a_s) + \operatorname{dB}_{s + n}(b_{s + n})`. -/
 theorem mappingCone_surgeryConeMap_snd_apply_add (x : (Π s, A s) × Π s, B s) (s : ℤ) :
     (mappingCone (piMap dA) (piMap dB) (surgeryConeMap v h) x).2 (s + n) =
       v (s + n) (x.1 (s + n)) + h s (x.1 s) + dB (s + n) (x.2 (s + n)) := by
@@ -202,7 +208,7 @@ variable (hdA : ∀ s, dA s ∘ₗ dA s = 0) (hdB : ∀ s, dB s ∘ₗ dB s = 0)
   (hv : ∀ s, v s ∘ₗ dA s = dB s ∘ₗ v s) (hh : ∀ s, h s ∘ₗ dA s = dB (s + n) ∘ₗ h s)
 
 include hdA hdB hv hh in
-/-- The mapping cone of `𝔻` squares to zero. -/
+/-- The mapping cone of $`\mathbb{D}` squares to zero. -/
 theorem mappingCone_surgeryConeMap_comp_self :
     mappingCone (piMap dA) (piMap dB) (surgeryConeMap v h) ∘ₗ
       mappingCone (piMap dA) (piMap dB) (surgeryConeMap v h) = 0 :=
@@ -210,10 +216,10 @@ theorem mappingCone_surgeryConeMap_comp_self :
     (surgeryConeMap_comp_piMap hv hh)
 
 include hdA hdB hv hh in
-/-- **The upper part of the surgery mapping cone is acyclic.** For `n > 0`, if `v_s` is a
-quasi-isomorphism for every `s > q`, then every cycle of the mapping cone of `𝔻` whose coordinates
-at the indices `s ≤ q` vanish is the boundary of an element whose coordinates at these indices
-vanish. -/
+/-- *The upper part of the surgery mapping cone is acyclic.* For $`n > 0`, if $`v_s` is a
+quasi-isomorphism for every $`s > q`, then every cycle of the mapping cone of $`\mathbb{D}` whose
+coordinates at the indices $`s \le q` vanish is the boundary of an element whose coordinates at
+these indices vanish. -/
 theorem exists_mappingCone_surgeryConeMap_eq_of_upper (hn : 0 < n) (q : ℤ)
     (hvq : ∀ s, q < s → Function.Bijective (homologyMap (v s) (hdA s) (hdB s) (hv s)))
     {x : (Π s, A s) × Π s, B s}
@@ -232,10 +238,10 @@ theorem exists_mappingCone_surgeryConeMap_eq_of_upper (hn : 0 < n) (q : ℤ)
   exact ⟨y, fun s hs ↦ hyq s (not_lt.mpr hs), hy⟩
 
 include hdA hdB hv hh in
-/-- **The lower part of the surgery mapping cone is acyclic.** For `n > 0`, if `h_s` is a
-quasi-isomorphism for every `s < p`, then every cycle of the mapping cone of `𝔻` whose coordinates
-`a_s` with `p ≤ s` and `b_t` with `p + n ≤ t` vanish is the boundary of an element whose
-coordinates at these indices vanish. -/
+/-- *The lower part of the surgery mapping cone is acyclic.* For $`n > 0`, if $`h_s` is a
+quasi-isomorphism for every $`s < p`, then every cycle of the mapping cone of $`\mathbb{D}` whose
+coordinates $`a_s` with $`p \le s` and $`b_t` with $`p + n \le t` vanish is the boundary of an
+element whose coordinates at these indices vanish. -/
 theorem exists_mappingCone_surgeryConeMap_eq_of_lower (hn : 0 < n) (p : ℤ)
     (hhp : ∀ s, s < p → Function.Bijective (homologyMap (h s) (hdA s) (hdB (s + n)) (hh s)))
     {x : (Π s, A s) × Π s, B s}
@@ -280,8 +286,8 @@ theorem exists_mappingCone_surgeryConeMap_eq_of_lower (hn : 0 < n) (p : ℤ)
     exact Prod.ext (congr($this.1).symm) (e.symm.injective (congr($this.2)).symm)
 
 /-- The far components of the mapping cone of the surgery map: the elements of
-`(∏_s A_s) × (∏_s B_s)` whose coordinates `a_s` with `p ≤ s ≤ q` and `b_t` with
-`p + n ≤ t ≤ q` vanish. -/
+$`(\prod_s A_s) \times (\prod_s B_s)` whose coordinates $`a_s` with $`p \le s \le q` and $`b_t` with
+$`p + n \le t \le q` vanish. -/
 def surgeryConeTail (S : Type*) [Ring S] (A B : ℤ → Type*) [∀ s, AddCommGroup (A s)]
     [∀ s, Module S (A s)] [∀ s, AddCommGroup (B s)] [∀ s, Module S (B s)] (n p q : ℤ) :
     Submodule S ((Π s, A s) × Π s, B s) where
@@ -298,7 +304,7 @@ theorem mem_surgeryConeTail {p q : ℤ} {x : (Π s, A s) × Π s, B s} :
       (∀ s, p ≤ s → s ≤ q → x.1 s = 0) ∧ ∀ t, p + n ≤ t → t ≤ q → x.2 t = 0 :=
   Iff.rfl
 
-/-- For `n ≥ 0`, the far components form a subcomplex of the mapping cone of `𝔻`. -/
+/-- For $`n \ge 0`, the far components form a subcomplex of the mapping cone of $`\mathbb{D}`. -/
 theorem surgeryConeTail_le_comap (hn : 0 ≤ n) (p q : ℤ) :
     surgeryConeTail S A B n p q ≤ (surgeryConeTail S A B n p q).comap
       (mappingCone (piMap dA) (piMap dB) (surgeryConeMap v h)) := by
@@ -310,11 +316,12 @@ theorem surgeryConeTail_le_comap (hn : 0 ≤ n) (p q : ℤ) :
     rw [mappingCone_surgeryConeMap_snd_apply_add, hx.1 _ (by omega) ht', hx.1 s (by omega)
       (by omega), hx.2 _ ht ht', map_zero, map_zero, map_zero, add_zero, add_zero]
 
-/-- The coordinates of `x` above `q`. -/
+/-- The coordinates of {lean}`x` above {lean}`q`. -/
 private def upperPart (q : ℤ) (x : (Π s, A s) × Π s, B s) : (Π s, A s) × Π s, B s :=
   (fun s ↦ if q < s then x.1 s else 0, fun t ↦ if q < t then x.2 t else 0)
 
-/-- For `n ≥ 0`, the boundary of the coordinates above `q` vanishes at or below `q`. -/
+/-- For $`n \ge 0`, the boundary of the coordinates above {lean}`q` vanishes at or below {lean}`q`.
+-/
 private theorem mappingCone_upperPart_of_le (hn : 0 ≤ n) {q : ℤ} (x : (Π s, A s) × Π s, B s)
     {s : ℤ} (hs : s ≤ q) :
     (mappingCone (piMap dA) (piMap dB) (surgeryConeMap v h) (upperPart q x)).1 s = 0 ∧
@@ -326,8 +333,8 @@ private theorem mappingCone_upperPart_of_le (hn : 0 ≤ n) {q : ℤ} (x : (Π s,
   · rw [mappingCone_surgeryConeMap_snd_apply_add]
     simp [upperPart, not_lt.mpr hs, not_lt.mpr (show r ≤ q by omega)]
 
-/-- For `p + n ≤ q + 1`, the boundary of an element whose coordinates `a_s` with `p ≤ s` and `b_t`
-with `p + n ≤ t` vanish also vanishes above `q`. -/
+/-- For $`p + n \le q + 1`, the boundary of an element whose coordinates $`a_s` with $`p \le s` and
+$`b_t` with $`p + n \le t` vanish also vanishes above {lean}`q`. -/
 private theorem mappingCone_apply_of_lt (hn : 0 ≤ n) {p q : ℤ} (hpq : p + n ≤ q + 1)
     {x : (Π s, A s) × Π s, B s} (hx₁ : ∀ s, p ≤ s → x.1 s = 0)
     (hx₂ : ∀ t, p + n ≤ t → x.2 t = 0) {s : ℤ} (hs : q < s) :
@@ -340,9 +347,10 @@ private theorem mappingCone_apply_of_lt (hn : 0 ≤ n) {p q : ℤ} (hpq : p + n 
       hx₂ _ (by omega), map_zero, map_zero, map_zero, add_zero, add_zero]
 
 include hdA hdB hv hh in
-/-- **Truncation of the surgery mapping cone.** For `n > 0` and `p + n ≤ q + 1`, if `v_s` is a
-quasi-isomorphism for every `s > q` and `h_s` for every `s < p`, then the quotient of the mapping
-cone of `𝔻` by its far components `TauCeti.surgeryConeTail` induces a bijection on homology. -/
+/-- *Truncation of the surgery mapping cone.* For $`n > 0` and $`p + n \le q + 1`, if $`v_s` is a
+quasi-isomorphism for every $`s > q` and $`h_s` for every $`s < p`, then the quotient of the mapping
+cone of $`\mathbb{D}` by its far components {name}`TauCeti.surgeryConeTail` induces a bijection on
+homology. -/
 theorem toQuotientHomology_surgeryConeTail_bijective (hn : 0 < n) {p q : ℤ} (hpq : p + n ≤ q + 1)
     (hvq : ∀ s, q < s → Function.Bijective (homologyMap (v s) (hdA s) (hdB s) (hv s)))
     (hhp : ∀ s, s < p → Function.Bijective (homologyMap (h s) (hdA s) (hdB (s + n)) (hh s))) :
@@ -383,10 +391,11 @@ theorem toQuotientHomology_surgeryConeTail_bijective (hn : 0 < n) {p q : ℤ} (h
     simp [(hyu _ ht').2, (hyl r (by omega)).2]
   · rw [map_add, hcyu, hcyl, show xu + xl = x by simp [xl]]
 
-/-- **Truncation of the surgery mapping cone**, as an isomorphism: for `n > 0` and
-`p + n ≤ q + 1`, if `v_s` is a quasi-isomorphism for every `s > q` and `h_s` for every `s < p`,
-the homology of the mapping cone of `𝔻` is the homology of its quotient by the far components
-`TauCeti.surgeryConeTail`, the finite mapping cone of `∏_{p ≤ s ≤ q} A_s → ∏_{p + n ≤ t ≤ q} B_t`.
+/-- *Truncation of the surgery mapping cone*, as an isomorphism: for $`n > 0` and
+$`p + n \le q + 1`, if $`v_s` is a quasi-isomorphism for every $`s > q` and $`h_s` for every
+$`s < p`, the homology of the mapping cone of $`\mathbb{D}` is the homology of its quotient by the
+far components {name}`TauCeti.surgeryConeTail`, the finite mapping cone of
+$`\prod_{p \le s \le q} A_s \to \prod_{p + n \le t \le q} B_t`.
 -/
 noncomputable def surgeryConeTruncationEquiv (hn : 0 < n) {p q : ℤ} (hpq : p + n ≤ q + 1)
     (hvq : ∀ s, q < s → Function.Bijective (homologyMap (v s) (hdA s) (hdB s) (hv s)))
@@ -399,8 +408,8 @@ noncomputable def surgeryConeTruncationEquiv (hn : 0 < n) {p q : ℤ} (hpq : p +
   LinearEquiv.ofBijective _ (toQuotientHomology_surgeryConeTail_bijective hdA hdB hv hh hn hpq hvq
     hhp)
 
-/-- `TauCeti.surgeryConeTruncationEquiv` sends the class of a cycle to its class modulo the far
-components. -/
+/-- {name}`TauCeti.surgeryConeTruncationEquiv` sends the class of a cycle to its class modulo the
+far components. -/
 @[simp]
 theorem surgeryConeTruncationEquiv_mk (hn : 0 < n) {p q : ℤ} (hpq : p + n ≤ q + 1)
     (hvq : ∀ s, q < s → Function.Bijective (homologyMap (v s) (hdA s) (hdB s) (hv s)))

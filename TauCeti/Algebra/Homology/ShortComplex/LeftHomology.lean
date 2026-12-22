@@ -6,17 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Homology.ShortComplex.QuasiIso
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complements on left homology
 
-Two facts about `ShortComplex.LeftHomologyMapData`: the compatibility `commf'` follows from the
-compatibility `commi` (`LeftHomologyMapData.commf'_of_commi`), and a variant of
-`LeftHomologyMapData.homologyMap_comm` where the left homology objects are replaced by isomorphic
-objects (`LeftHomologyMapData.homologyMap_comp_homologyIso_trans_hom`).
+Two facts about
+{name (full := CategoryTheory.ShortComplex.LeftHomologyMapData)}`ShortComplex.LeftHomologyMapData`:
+the compatibility {name (full := CategoryTheory.ShortComplex.LeftHomologyMapData.commf')}`commf'`
+follows from the compatibility
+{name (full := CategoryTheory.ShortComplex.LeftHomologyMapData.commi)}`commi`
+({forward (full := CategoryTheory.ShortComplex.LeftHomologyMapData.commf'_of_commi)}`LeftHomologyMapData.commf'_of_commi`),
+and a variant of
+{name (full := CategoryTheory.ShortComplex.LeftHomologyMapData.homologyMap_comm)}`LeftHomologyMapData.homologyMap_comm`
+where the left homology objects are replaced by isomorphic objects
+({forward (full := CategoryTheory.ShortComplex.LeftHomologyMapData.homologyMap_comp_homologyIso_trans_hom)}`LeftHomologyMapData.homologyMap_comp_homologyIso_trans_hom`).
 
 When the first differential is zero, homology is the kernel of the second differential, and
-`ShortComplex.isIso_kernel_map_of_quasiIso_of_f_eq_zero` expresses this for quasi-isomorphisms.
+{forward (full := CategoryTheory.ShortComplex.isIso_kernel_map_of_quasiIso_of_f_eq_zero)}`ShortComplex.isIso_kernel_map_of_quasiIso_of_f_eq_zero`
+expresses this for quasi-isomorphisms.
 -/
 
 public section
@@ -25,14 +35,14 @@ namespace CategoryTheory.ShortComplex.LeftHomologyMapData
 
 variable {C : Type*} [Category* C] [Limits.HasZeroMorphisms C] {S₁ S₂ : ShortComplex C}
 
-/-- The compatibility `commf'` of a left homology map data follows from the compatibility
-`commi`. -/
+/-- The compatibility {name}`commf'` of a left homology map data follows from the compatibility
+{name}`commi`. -/
 lemma commf'_of_commi {φ : S₁ ⟶ S₂} (h₁ : S₁.LeftHomologyData) (h₂ : S₂.LeftHomologyData)
     {φK : h₁.K ⟶ h₂.K} (commi : φK ≫ h₂.i = h₁.i ≫ φ.τ₂) :
     h₁.f' ≫ φK = φ.τ₁ ≫ h₂.f' := by
   simp [← cancel_mono h₂.i, commi, φ.comm₁₂]
 
-/-- A variant of `LeftHomologyMapData.homologyMap_comm` where the left homology objects are
+/-- A variant of {name}`LeftHomologyMapData.homologyMap_comm` where the left homology objects are
 replaced by isomorphic objects. -/
 lemma homologyMap_comp_homologyIso_trans_hom [S₁.HasHomology] [S₂.HasHomology] {φ : S₁ ⟶ S₂}
     {h₁ : S₁.LeftHomologyData} {h₂ : S₂.LeftHomologyData} (γ : LeftHomologyMapData φ h₁ h₂)

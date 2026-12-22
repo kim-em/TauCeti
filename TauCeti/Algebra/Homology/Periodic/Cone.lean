@@ -9,30 +9,33 @@ public import TauCeti.Algebra.Homology.Periodic.Shift
 public import TauCeti.CategoryTheory.Exact.HomologicalComplex
 public import TauCeti.Algebra.Homology.HomotopyCofiber
 
+set_option doc.verso true
+
 /-!
 # The mapping-cone conflation of periodic complexes
 
-Mathlib's `HomologicalComplex.homotopyCofiber` supplies mapping cones for arbitrary complex
-shapes. For a cyclic cochain complex its first projection is a chain map to the cochain shift:
-the differential on the shifted summand carries a minus sign. This gives the short complex
-`Y ⟶ homotopyCofiber f ⟶ X⟦1⟧`, split in every degree, for any map `f : X ⟶ Y`.
+Mathlib's {name}`HomologicalComplex.homotopyCofiber` supplies mapping cones for arbitrary complex
+shapes. For a cyclic cochain complex its first projection is a chain map to the cochain shift: the
+differential on the shifted summand carries a minus sign. This gives the short complex
+$`Y \longrightarrow \operatorname{homotopyCofiber}(f) \longrightarrow X[\![1]\!]`, split in every
+degree, for any map $`f : X \longrightarrow Y`.
 
 The sequence is a conflation for the degreewise extension of every exact structure on the base
-category, including the componentwise split structure. Taking `f` to be the identity gives
+category, including the componentwise split structure. Taking $`f` to be the identity gives
 the cone sequence used to compute suspension in the componentwise split exact category.
 The splitting is only degreewise: its retraction and section need not commute with differentials.
 
-All constructions also work at period zero, where `ZMod 0` is integer indexing; finite periodic
-complexes are obtained by taking a positive period.
+All constructions also work at period zero, where {lean}`ZMod 0` is integer indexing; finite
+periodic complexes are obtained by taking a positive period.
 
 ## References
 
-* B. Keller, *Chain complexes and stable categories*, Manuscripta Mathematica **67**
+* B. Keller, _Chain complexes and stable categories_, Manuscripta Mathematica *67*
   (1990), 379–417, Section 1.
-* T. Stai, *The triangulated hull of periodic complexes*, Mathematical Research Letters **25**
+* T. Stai, _The triangulated hull of periodic complexes_, Mathematical Research Letters *25*
   (2018), 199–236, Section 3.
 
-The cone and its component calculus are Mathlib's `HomologicalComplex.homotopyCofiber`.
+The cone and its component calculus are Mathlib's {name}`HomologicalComplex.homotopyCofiber`.
 -/
 
 public section
@@ -65,7 +68,7 @@ noncomputable def coneProjection (f : X ⟶ Y) : homotopyCofiber f ⟶ X⟦(1 : 
       subst a
       simpa using homotopyCofiber.d_fstX f i (i + 1) (i + 1 + 1) rfl rfl)
 
-/-- The projection in degree `i` is Mathlib's first cone projection. -/
+/-- The projection in degree {lean}`i` is Mathlib's first cone projection. -/
 @[simp]
 theorem coneProjection_f (f : X ⟶ Y) (i : ZMod n) :
     (coneProjection f).f i = homotopyCofiber.fstX f i (i + ((1 : ℤ) : ZMod n)) (by simp) := (rfl)
@@ -77,7 +80,8 @@ theorem coneInclusion_comp_coneProjection (f : X ⟶ Y) :
   ext i
   simp
 
-/-- The mapping-cone short complex `Y ⟶ homotopyCofiber f ⟶ X⟦1⟧`. -/
+/-- The mapping-cone short complex
+$`Y \longrightarrow \operatorname{homotopyCofiber}(f) \longrightarrow X[\![1]\!]`. -/
 -- The endpoints must compute when constructing morphisms and evaluated splittings.
 @[expose, implicit_reducible]
 noncomputable def coneSequence (f : X ⟶ Y) : ShortComplex (CochainComplex C (ZMod n)) :=

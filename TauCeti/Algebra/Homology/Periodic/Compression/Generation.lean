@@ -9,16 +9,19 @@ public import Mathlib.CategoryTheory.Triangulated.Generators
 public import TauCeti.Algebra.Homology.Periodic.Compression.Gradable
 public import TauCeti.Algebra.Homology.Periodic.FlagResolution
 
+set_option doc.verso true
+
 /-!
 # Compression generates the periodic derived category
 
-In an abelian category with enough projectives and a uniform finite bound on projective
-dimensions, every isomorphism-closed triangulated subcategory containing the compressions of
-bounded complexes, the gradable objects, is the entire positive-period derived category. This
-is generation by shifts and cones, without taking retracts or passing to an idempotent
-completion. In particular the thick envelope of the gradable objects is also the entire
-category. The gradable objects are the essential image of the derived orbit functor
-(`essImage_orbitDerivedCompressionFunctor`), so both statements apply to that image.
+In an abelian category with enough projectives and a uniform finite bound on projective dimensions,
+every isomorphism-closed triangulated subcategory containing the compressions of bounded complexes,
+the gradable objects, is the entire positive-period derived category. This is generation by shifts
+and cones, without taking retracts or passing to an idempotent completion. In particular the thick
+envelope of the gradable objects is also the entire category. The gradable objects are the essential
+image of the derived orbit functor
+({name (full := TauCeti.PeriodicComplex.essImage_orbitDerivedCompressionFunctor)}`essImage_orbitDerivedCompressionFunctor`),
+so both statements apply to that image.
 
 The proof uses projective flag resolutions. Every zero-differential layer of such a flag is
 itself the compression of a bounded complex, and degreewise split extensions give distinguished
@@ -28,10 +31,10 @@ modules over a finite-dimensional algebra of finite global dimension.
 
 ## References
 
-* T. Stai, *The triangulated hull of periodic complexes*, Mathematical Research Letters **25**
+* T. Stai, _The triangulated hull of periodic complexes_, Mathematical Research Letters *25*
   (2018), 199–236, Theorem 4.3.
-* L. L. Avramov, R.-O. Buchweitz and S. Iyengar, *Class and rank of differential modules*,
-  Inventiones Mathematicae **169** (2007), 1–35, Section 2 (projective flags).
+* L. L. Avramov, R.-O. Buchweitz and S. Iyengar, _Class and rank of differential modules_,
+  Inventiones Mathematicae *169* (2007), 1–35, Section 2 (projective flags).
 -/
 
 public section
@@ -70,7 +73,7 @@ private lemma mem_of_hasProjectiveFlag
 
 variable [EnoughProjectives C]
 
-/-- **Generation by compression, before idempotent completion.** In finite global dimension,
+/-- *Generation by compression, before idempotent completion.* In finite global dimension,
 every isomorphism-closed triangulated subcategory containing the gradable objects, the image of
 bounded derived compression, is the entire positive-period derived category. Only shifts and
 cones, not closure under retracts, are assumed of the subcategory. -/
@@ -91,7 +94,7 @@ theorem eq_top_of_gradable_le (d : ℕ) (hd : ∀ X : C, HasProjectiveDimensionL
 
 /-- In finite global dimension, the thick envelope of the gradable objects is the entire
 positive-period derived category. The stronger shift-and-cone generation statement is
-`eq_top_of_gradable_le`. -/
+{name}`eq_top_of_gradable_le`. -/
 theorem triangEnvelope_gradable_eq_top (d : ℕ) (hd : ∀ X : C, HasProjectiveDimensionLT X d) :
     (gradable C n).triangEnvelope = ⊤ :=
   eq_top_of_gradable_le d hd _ (ObjectProperty.le_triangEnvelope _)

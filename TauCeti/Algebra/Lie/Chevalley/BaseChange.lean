@@ -8,11 +8,13 @@ module
 public import TauCeti.Algebra.Lie.Chevalley.Basic
 public import Mathlib.Algebra.Lie.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Rationalized Chevalley brackets and the full Cartan lattice
 
 Scalar extension to ℚ preserves the commuting Cartan vectors and the opposite-root
-`sl₂` relations. Every rationalized Cartan vector remains in the integer span of
+$`sl_2` relations. Every rationalized Cartan vector remains in the integer span of
 any integral basis of the full cocharacter lattice. These facts allow integral
 straightening to use the actual coroot without choosing a central/coroot splitting.
 -/

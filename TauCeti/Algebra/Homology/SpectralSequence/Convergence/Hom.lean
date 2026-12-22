@@ -6,31 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.SpectralSequence.Convergence.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of weakly converging spectral sequences
 
-A weakly converging spectral sequence in degrees `I` (`TauCeti.WeaklyConvergingSpectralSequence`)
-bundles a spectral sequence `E`, a family `H` of decreasingly filtered abutments and a weak
-convergence structure `CategoryTheory.SpectralSequence.WeakConvergence E A I H`, whose comparison
-isomorphisms `β : E_∞(pq) ≅ gr^s H^n` identify the limit page at a position of total degree
-`n ∈ I` and filtration degree `s` with a graded piece of the abutment.
+A weakly converging spectral sequence in degrees $`I`
+({forward}`TauCeti.WeaklyConvergingSpectralSequence`) bundles a spectral sequence
+{forward (full := TauCeti.WeaklyConvergingSpectralSequence.E)}`E`, a family
+{forward (full := TauCeti.WeaklyConvergingSpectralSequence.H)}`H` of decreasingly filtered abutments
+and a weak convergence structure {name}`CategoryTheory.SpectralSequence.WeakConvergence` applied to
+$`E`, $`A`, $`I` and $`H`, whose comparison isomorphisms $`\beta : E_{\infty}(pq) \cong gr^s H^n`
+identify the limit page at a position of total degree $`n \in I` and filtration degree $`s` with a
+graded piece of the abutment.
 
-A morphism `(f, h)` of weakly converging spectral sequences is a morphism `f : E ⟶ E'` of spectral
-sequences together with filtered morphisms `h_n : H^n ⟶ H′^n` such that
-`E_∞(f, pq) ≫ β′ = β ≫ gr^s(h_n)` at every position of total degree `n ∈ I`. These form a category
-with forgetful functors to spectral sequences and to families of filtered objects, and restricting
-the set of degrees is a functor.
+A morphism $`(f, h)` of weakly converging spectral sequences is a morphism
+$`f : E \longrightarrow E'` of spectral sequences together with filtered morphisms
+$`h_n : H^n \longrightarrow H'^n` such that $`E_{\infty}(f, pq) \gg \beta' = \beta \gg gr^s(h_n)` at
+every position of total degree $`n \in I`. These form a category with forgetful functors to spectral
+sequences and to families of filtered objects, and restricting the set of degrees is a functor.
 
 ## Main definitions
 
-* `TauCeti.WeaklyConvergingSpectralSequence`: a weakly converging spectral sequence in degrees
-  `I`.
-* `TauCeti.WeaklyConvergingSpectralSequence.Hom`: a morphism of weakly converging spectral
+* {forward}`TauCeti.WeaklyConvergingSpectralSequence`: a weakly converging spectral sequence in
+  degrees $`I`.
+* {forward}`TauCeti.WeaklyConvergingSpectralSequence.Hom`: a morphism of weakly converging spectral
   sequences.
-* `TauCeti.WeaklyConvergingSpectralSequence.forgetSpectralSequence`,
-  `TauCeti.WeaklyConvergingSpectralSequence.forgetAbutment`: the forgetful functors.
-* `TauCeti.WeaklyConvergingSpectralSequence.restrictFunctor`: restriction of the set of degrees.
+* {forward}`TauCeti.WeaklyConvergingSpectralSequence.forgetSpectralSequence`,
+  {forward}`TauCeti.WeaklyConvergingSpectralSequence.forgetAbutment`: the forgetful functors.
+* {forward}`TauCeti.WeaklyConvergingSpectralSequence.restrictFunctor`: restriction of the set of
+  degrees.
 
 ## References
 
@@ -49,8 +56,10 @@ namespace TauCeti
 variable (C : Type u) [Category.{v} C] [Abelian C] {κ : Type w}
   {c : ℤ → ComplexShape κ} {r₀ : ℤ}
 
-/-- A spectral sequence `E` weakly converging in the total degrees `I`, for the bidegree
-assignment `A`, to a family `H` of decreasingly filtered objects. -/
+/-- A spectral sequence {forward (full := TauCeti.WeaklyConvergingSpectralSequence.E)}`E` weakly
+converging in the total degrees {lean}`I`, for the bidegree assignment {lean}`A`, to a family
+{forward (full := TauCeti.WeaklyConvergingSpectralSequence.H)}`H` of decreasingly filtered objects.
+-/
 structure WeaklyConvergingSpectralSequence (A : BidegreeAssignment c r₀) (I : Set ℤ) where
   /-- The spectral sequence. -/
   E : SpectralSequence C c r₀
@@ -63,9 +72,11 @@ namespace WeaklyConvergingSpectralSequence
 
 variable {C} {A : BidegreeAssignment c r₀} {I J : Set ℤ}
 
-/-- A **morphism of weakly converging spectral sequences** `(f, h)`: a morphism `f` of spectral
-sequences and filtered morphisms `h n` of the abutments, compatible with the comparison
-isomorphisms `E_∞ ≅ gr` at every position of total degree in `I`. -/
+/-- A *morphism of weakly converging spectral sequences* $`(f, h)`: a morphism
+{forward (full := TauCeti.WeaklyConvergingSpectralSequence.Hom.f)}`f` of spectral sequences and
+filtered morphisms {forward (full := TauCeti.WeaklyConvergingSpectralSequence.Hom.h)}`h` (one for
+each degree $`n`) of the abutments, compatible with the comparison isomorphisms
+$`E_{\infty} \cong gr` at every position of total degree in {lean}`I`. -/
 @[ext]
 structure Hom (X Y : WeaklyConvergingSpectralSequence C A I) where
   /-- The morphism of spectral sequences. -/
@@ -101,7 +112,7 @@ def Hom.comp {X Y Z : WeaklyConvergingSpectralSequence C A I} (φ : Hom X Y) (ψ
     simp only [SpectralSequence.limitPageMap_comp, Category.assoc, hψ, reassoc_of% hφ,
       CategoryTheory.Functor.map_comp]
 
-/-- Weakly converging spectral sequences in degrees `I` form a category: composition and
+/-- Weakly converging spectral sequences in degrees {lean}`I` form a category: composition and
 identities are those of the components. -/
 instance category : Category (WeaklyConvergingSpectralSequence C A I) where
   Hom := Hom
@@ -178,7 +189,7 @@ def Hom.restrict {X Y : WeaklyConvergingSpectralSequence C A I} (φ : X ⟶ Y) (
     exact hφ
 
 variable (A) in
-/-- **Restriction of the set of degrees is a functor.** -/
+/-- *Restriction of the set of degrees is a functor.* -/
 @[simps]
 def restrictFunctor (h : J ⊆ I) :
     WeaklyConvergingSpectralSequence C A I ⥤ WeaklyConvergingSpectralSequence C A J where
@@ -186,13 +197,14 @@ def restrictFunctor (h : J ⊆ I) :
   map φ := φ.restrict h
 
 variable (C A) in
-/-- Restricting along `J ⊆ I` and then forgetting the convergence is forgetting it. -/
+/-- Restricting along $`J \subseteq I` and then forgetting the convergence is forgetting it. -/
 lemma restrictFunctor_comp_forgetSpectralSequence (h : J ⊆ I) :
     restrictFunctor A h ⋙ forgetSpectralSequence C A J = forgetSpectralSequence C A I :=
   rfl
 
 variable (C A) in
-/-- Restricting along `J ⊆ I` and then forgetting to the abutments is forgetting to them. -/
+/-- Restricting along $`J \subseteq I` and then forgetting to the abutments is forgetting to them.
+-/
 lemma restrictFunctor_comp_forgetAbutment (h : J ⊆ I) :
     restrictFunctor A h ⋙ forgetAbutment C A J = forgetAbutment C A I :=
   rfl

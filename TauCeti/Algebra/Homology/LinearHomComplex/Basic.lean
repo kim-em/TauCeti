@@ -8,67 +8,76 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.Algebra.Homology.HomotopyCategory.HomComplex
 public import TauCeti.Algebra.Homology.HomotopyCategory.HomComplex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `R`-linear Hom complex of two cochain complexes
+# The $`R`-linear Hom complex of two cochain complexes
 
-Let `C` be an `R`-linear preadditive category and let `F` and `G` be cochain complexes in `C`.
-Mathlib's `CochainComplex.HomComplex.Cochain F G n` is the `R`-module of degree-`n` cochains from
-`F` to `G`, and `CochainComplex.HomComplex.δ` is the signed differential
-`δ z = d_G ∘ z + (-1)^{n+1} z ∘ d_F`, already known to be `R`-linear and square-zero.  Mathlib
-assembles this data into `CochainComplex.linearHomComplex R F G`, a cochain complex of
-`R`-modules, and `CochainComplex.HomComplex F G`, its additive-group-valued counterpart.
-This file supplies the comparison isomorphism and functoriality of the module-valued complex.
+Let $`C` be an $`R`-linear preadditive category and let $`F` and $`G` be cochain complexes in $`C`.
+Mathlib's {name}`CochainComplex.HomComplex.Cochain` $`F`, $`G`, $`n` is the $`R`-module of
+degree-$`n` cochains from $`F` to $`G`, and {name}`CochainComplex.HomComplex.δ` is the signed
+differential $`\delta z = d_G \circ z + (-1)^{n+1} z \circ d_F`, already known to be $`R`-linear and
+square-zero. Mathlib assembles this data into {name}`CochainComplex.linearHomComplex` $`R`, $`F`,
+$`G`, a cochain complex of $`R`-modules, and {name}`CochainComplex.HomComplex` $`F`, $`G`, its
+additive-group-valued counterpart. This file supplies the comparison isomorphism and functoriality
+of the module-valued complex.
 
-That complex is the object a differential graded category is enriched in: a DG category over `R`
-is a category enriched in `CochainComplex (ModuleCat R) ℤ`, and `CochainComplex C ℤ` is the
-motivating example.  The `AddCommGrpCat`-valued complex retains only the underlying
-`ℤ`-linearity, whereas a DG category over `R` requires the `R`-module structure on its Hom
-complexes.
+That complex is the object a differential graded category is enriched in: a DG category over $`R` is
+a category enriched in cochain complexes ({name}`CochainComplex`) indexed by $`\mathbb{Z}` of
+$`R`-modules ({name}`ModuleCat` $`R`), and the cochain complexes in $`C` indexed by $`\mathbb{Z}`
+are the motivating example. The {name}`AddCommGrpCat`-valued complex retains only the underlying
+$`\mathbb{Z}`-linearity, whereas a DG category over $`R` requires the $`R`-module structure on its
+Hom complexes.
 
 ## Main definitions
 
-* `TauCeti.linearHomComplexPrecomp` and `TauCeti.linearHomComplexPostcomp`: precomposition and
-  postcomposition by a morphism of cochain complexes, as morphisms of `R`-linear Hom complexes.
-* `TauCeti.linearHomComplexFunctor`: the two variances bundled into a bifunctor, contravariant in
-  the source and covariant in the target.
+* {forward}`TauCeti.linearHomComplexPrecomp` and {forward}`TauCeti.linearHomComplexPostcomp`:
+  precomposition and postcomposition by a morphism of cochain complexes, as morphisms of $`R`-linear
+  Hom complexes.
+* {forward}`TauCeti.linearHomComplexFunctor`: the two variances bundled into a bifunctor,
+  contravariant in the source and covariant in the target.
 
 ## Main results
 
-* `TauCeti.forget₂LinearHomComplexIso`: forgetting the `R`-module structure degreewise recovers
-  Mathlib's `CochainComplex.HomComplex`.
-* `CochainComplex.HomComplex.δ_v_apply_of_d_eq_zero` and
-  `CochainComplex.HomComplex.Cochain.v_apply_mem_ker_of_δ_eq_zero`: element-level formulas for the
-  differential of a cochain of complexes of modules on an element killed by the source
+* {forward}`TauCeti.forget₂LinearHomComplexIso`: forgetting the $`R`-module structure degreewise
+  recovers Mathlib's {name}`CochainComplex.HomComplex`.
+* {forward}`CochainComplex.HomComplex.δ_v_apply_of_d_eq_zero` and
+  {forward}`CochainComplex.HomComplex.Cochain.v_apply_mem_ker_of_δ_eq_zero`: element-level formulas
+  for the differential of a cochain of complexes of modules on an element killed by the source
   differential, and the resulting behaviour of closed degree-zero cochains on kernels.
-* `CochainComplex.HomComplex.Cochain.vLinearMap`: for complexes of modules over a commutative
-  ring, the component of a cochain on a single term, as a linear map into linear maps.
-* `CochainComplex.HomComplex.Cochain.vLinearMap_eq_zero_of_isZero`: that component vanishes on a
-  zero term of the source.
-* `CochainComplex.HomComplex.Cochain.smul_linearHomComplex_v` and
-  `CochainComplex.HomComplex.Cochain.zsmul_linearHomComplex_v`: the components of a scalar multiple
-  of an element of the `R`-linear Hom complex.
-* `CochainComplex.HomComplex.Cochain.ext_linearHomComplex`: a cochain from a complex of modules
-  to the Hom complex of two complexes of modules is determined by its values on pairs of elements.
+* {forward}`CochainComplex.HomComplex.Cochain.vLinearMap`: for complexes of modules over a
+  commutative ring, the component of a cochain on a single term, as a linear map into linear maps.
+* {forward}`CochainComplex.HomComplex.Cochain.vLinearMap_eq_zero_of_isZero`: that component vanishes
+  on a zero term of the source.
+* {forward}`CochainComplex.HomComplex.Cochain.smul_linearHomComplex_v` and
+  {forward}`CochainComplex.HomComplex.Cochain.zsmul_linearHomComplex_v`: the components of a scalar
+  multiple of an element of the $`R`-linear Hom complex.
+* {forward}`CochainComplex.HomComplex.Cochain.ext_linearHomComplex`: a cochain from a complex of
+  modules to the Hom complex of two complexes of modules is determined by its values on pairs of
+  elements.
 
-The cochain modules, the differential `δ`, its `R`-linearity and the Leibniz rule for composition
-are supplied by Mathlib.
+The cochain modules, the differential $`\delta`, its $`R`-linearity and the Leibniz rule for
+composition are supplied by Mathlib.
 
 ## Implementation notes
 
-Mathlib's `CochainComplex.linearHomComplex` is implicitly reducible, and
-`linearHomComplexFunctor` carries `@[expose]`, so their dependent component types elaborate
-against their advertised values.  The element-level API is normalized to
-`ModuleCat.of R (Cochain F G n)` and explicit `.hom` application.  Differential applications use
-Mathlib's `CochainComplex.linearHomComplex_d_hom_apply`.  The additional operations are sealed
-and used through their characteristic lemmas.
+Mathlib's {name}`CochainComplex.linearHomComplex` is implicitly reducible, and
+{forward (full := TauCeti.linearHomComplexFunctor)}`linearHomComplexFunctor` carries
+{attr}`@[expose]`, so their dependent component types elaborate against their advertised values. The
+element-level API is normalized to {name}`ModuleCat.of` $`R` applied to
+{name}`CochainComplex.HomComplex.Cochain` $`F`, $`G`, $`n`, and to explicit
+{name}`ModuleCat.Hom.hom` application. Differential applications use Mathlib's
+{name}`CochainComplex.linearHomComplex_d_hom_apply`. The additional operations are sealed and used
+through their characteristic lemmas.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Section 1.
-* Joël Riou's Mathlib constructions `CochainComplex.linearHomComplex` and
-  `CochainComplex.HomComplex`, with their cochain/`δ` API in
-  `Mathlib/Algebra/Homology/HomotopyCategory/HomComplex.lean`.
+* B. Keller, _Deriving DG categories_, Section 1.
+* Joël Riou's Mathlib constructions {name}`CochainComplex.linearHomComplex` and
+  {name}`CochainComplex.HomComplex`, with their cochain/$`\delta` API in
+  {module}`Mathlib.Algebra.Homology.HomotopyCategory.HomComplex`.
 -/
 
 public section
@@ -81,8 +90,8 @@ universe v u w
 
 variable (R : Type w) [Ring R] {C : Type u} [Category.{v} C] [Preadditive C] [Linear R C]
 
-/-- Forgetting the `R`-module structure of the `R`-linear Hom complex recovers Mathlib's
-`CochainComplex.HomComplex`. -/
+/-- Forgetting the {lean}`R`-module structure of the {lean}`R`-linear Hom complex recovers Mathlib's
+{name}`CochainComplex.HomComplex`. -/
 def forget₂LinearHomComplexIso (F G : CochainComplex C ℤ) :
     ((forget₂ (ModuleCat.{v} R) AddCommGrpCat.{v}).mapHomologicalComplex _).obj
         (linearHomComplex R F G) ≅ CochainComplex.HomComplex F G :=
@@ -118,16 +127,16 @@ private def cochainPostcomp (F : CochainComplex C ℤ) (ψ : G₁ ⟶ G₂) (n :
   map_add' z z' := Cochain.add_comp z z' _ (add_zero n)
   map_smul' r z := Cochain.smul_comp r z _ (add_zero n)
 
-/-- Precomposition by a morphism `φ : F₁ ⟶ F₂` of cochain complexes, as a morphism of `R`-linear
-Hom complexes.  It commutes with the differentials because `φ` is a cocycle, so that the second
-term of the Leibniz rule for `δ` vanishes. -/
+/-- Precomposition by a morphism $`\varphi : F_1 \longrightarrow F_2` of cochain complexes, as a
+morphism of {lean}`R`-linear Hom complexes. It commutes with the differentials because {lean}`φ` is
+a cocycle, so that the second term of the Leibniz rule for {name}`δ` vanishes. -/
 def linearHomComplexPrecomp (φ : F₁ ⟶ F₂) (G : CochainComplex C ℤ) :
     linearHomComplex R F₂ G ⟶ linearHomComplex R F₁ G where
   f n := ModuleCat.ofHom (cochainPrecomp R φ G n)
   comm' _ m _ := ModuleCat.hom_ext (LinearMap.ext fun z => δ_ofHom_comp φ z m)
 
-/-- Postcomposition by a morphism `ψ : G₁ ⟶ G₂` of cochain complexes, as a morphism of `R`-linear
-Hom complexes. -/
+/-- Postcomposition by a morphism $`\psi : G_1 \longrightarrow G_2` of cochain complexes, as a
+morphism of {lean}`R`-linear Hom complexes. -/
 def linearHomComplexPostcomp (F : CochainComplex C ℤ) (ψ : G₁ ⟶ G₂) :
     linearHomComplex R F G₁ ⟶ linearHomComplex R F G₂ where
   f n := ModuleCat.ofHom (cochainPostcomp R F ψ n)
@@ -209,7 +218,7 @@ lemma linearHomComplexPrecomp_postcomp_comm (φ : F₁ ⟶ F₂) (ψ : G₁ ⟶ 
   simp only [HomologicalComplex.comp_f, ModuleCat.hom_comp, LinearMap.coe_comp]
   exact Cochain.comp_assoc _ _ _ (zero_add n) (add_zero n) (by omega)
 
-/-- The `R`-linear Hom complex as a bifunctor: contravariant in the source cochain complex and
+/-- The {lean}`R`-linear Hom complex as a bifunctor: contravariant in the source cochain complex and
 covariant in the target one. -/
 @[expose, simps]
 def linearHomComplexFunctor :
@@ -262,8 +271,9 @@ theorem v_apply_mem_ker_of_δ_eq_zero {R : Type*} [Ring R] {K L : CochainComplex
     LinearMap.sub_apply, LinearMap.comp_apply, ha, map_zero, sub_zero, ModuleCat.hom_zero,
     LinearMap.zero_apply, LinearMap.mem_ker] using key
 
-/-- The component on `Kⁱ` of a cochain of degree `n` between complexes of modules over a
-commutative ring, as a linear map `Cochain K L n →ₗ[R] (Kⁱ →ₗ[R] Lʲ)`. -/
+/-- The component on $`K^i` of a cochain of degree {lean}`n` between complexes of modules over a
+commutative ring, as a linear map from {lean}`Cochain K L n` to the $`R`-linear maps from $`K^i` to
+$`L^j`. -/
 def vLinearMap {R : Type*} [CommRing R] (K L : CochainComplex (ModuleCat R) ℤ) (n i j : ℤ)
     (hij : i + n = j) : Cochain K L n →ₗ[R] (K.X i →ₗ[R] L.X j) where
   toFun z := (z.v i j hij).hom
@@ -291,7 +301,8 @@ variable {R : Type w} [Ring R] {C : Type u} [Category.{v} C] [Preadditive C] [Li
 `SMul` instances of `Cochain` only up to unfolding instances, so `Cochain.smul_v` does not fire on
 them under `rw` or `simp`.  The next two restatements are proved by `Cochain.smul_v` itself. -/
 
-/-- A scalar multiple of an element of the `R`-linear Hom complex has the scaled components. -/
+/-- A scalar multiple of an element of the {lean}`R`-linear Hom complex has the scaled components.
+-/
 @[simp]
 lemma smul_linearHomComplex_v (r : R) (z : (linearHomComplex R F G).X q) (a b : ℤ)
     (hab : a + q = b) :
@@ -299,7 +310,8 @@ lemma smul_linearHomComplex_v (r : R) (z : (linearHomComplex R F G).X q) (a b : 
       r • (z : Cochain F G q).v a b hab :=
   Cochain.smul_v r z a b hab
 
-/-- An integer multiple of an element of the `R`-linear Hom complex has the scaled components. -/
+/-- An integer multiple of an element of the {lean}`R`-linear Hom complex has the scaled components.
+-/
 @[simp]
 lemma zsmul_linearHomComplex_v (k : ℤ) (z : (linearHomComplex R F G).X q) (a b : ℤ)
     (hab : a + q = b) :
@@ -309,8 +321,8 @@ lemma zsmul_linearHomComplex_v (k : ℤ) (z : (linearHomComplex R F G).X q) (a b
 
 end LinearHomComplexSMul
 
-/-- Two cochains from `K` to the `R`-linear Hom complex of `L` and `M`, for complexes of modules,
-agree as soon as their values agree on all pairs of elements. -/
+/-- Two cochains from {lean}`K` to the {lean}`R`-linear Hom complex of {lean}`L` and {lean}`M`, for
+complexes of modules, agree as soon as their values agree on all pairs of elements. -/
 theorem ext_linearHomComplex {R : Type v} [CommRing R]
     {K L M : CochainComplex (ModuleCat.{v} R) ℤ} {n : ℤ}
     {z z' : Cochain K (linearHomComplex R L M) n}

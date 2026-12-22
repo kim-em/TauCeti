@@ -11,34 +11,43 @@ public import TauCeti.Algebra.Jordan.Derivation
 public import TauCeti.Algebra.Jordan.Peirce
 public import TauCeti.Algebra.Lie.Derivation.Trace
 import TauCeti.LinearAlgebra.Trace.Idempotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Jordan trace form
 
-The bilinear form `TauCeti.Jordan.traceForm R a b = tr(L_{a * b})` is symmetric and associative
-on a commutative Jordan algebra when `2` is invertible. Every derivation is skew for this form.
-The trace functional here is unnormalized: on a finite free unital algebra it takes the unit
-to the dimension, rather than the Jordan rank. Positive definiteness of the full trace
-form is treated in `TauCeti.Algebra.Jordan.Euclidean`.
+The bilinear form {forward}`TauCeti.Jordan.traceForm` applied to $`R`, $`a`, $`b`, given by
+$`\operatorname{traceForm}_R(a, b) = \operatorname{tr}(L_{a * b})` is symmetric and associative on a
+commutative Jordan algebra when $`2` is invertible. Every derivation is skew for this form. The
+trace functional here is unnormalized: on a finite free unital algebra it takes the unit to the
+dimension, rather than the Jordan rank. Positive definiteness of the full trace form is treated in
+{module -checked}`TauCeti.Algebra.Jordan.Euclidean`.
 
-The construction and statements are adapted from `EuclideanJordan/TraceForm.lean` in
+The construction and statements are adapted from [EuclideanJordan/TraceForm.lean][TraceForm] in
 Bryan Ehrlich's euclidean-jordan at revision a83407e4dbf73c77c31a2291c02f20b37a5ebbaf.
-We use the existing inner derivation theorem to prove associativity: `tr(L_{D a}) = 0`,
-applied to `D = [L_c, L_a]`, identifies the two bracketings. This replaces the source's
+We use the existing inner derivation theorem to prove associativity: $`tr(L_{D a}) = 0`,
+applied to $`D = [L_c, L_a]`, identifies the two bracketings. This replaces the source's
 quadrilinear expansion. Finite dimensionality is unnecessary because Mathlib's trace is total
 and vanishes when the module has no finite basis.
 
-For an algebra free over its scalars, `traceForm_inr_inr` restricts the trace form
-of the unitization to the original algebra.
+For an algebra free over its scalars,
+{forward (full := TauCeti.Jordan.traceForm_inr_inr)}`traceForm_inr_inr` restricts the trace form of
+the unitization to the original algebra.
 
 For an idempotent in a finite free Jordan algebra over a domain with two invertible,
-`mulTrace_eq_finrank_peirceSpace` computes its multiplication trace from the ranks of
-the Peirce spaces. If the domain is linearly ordered, `one_le_mulTrace_of_isIdempotentElem`
+{forward (full := TauCeti.Jordan.mulTrace_eq_finrank_peirceSpace)}`mulTrace_eq_finrank_peirceSpace`
+computes its multiplication trace from the ranks of the Peirce spaces. If the domain is linearly
+ordered,
+{forward (full := TauCeti.Jordan.one_le_mulTrace_of_isIdempotentElem)}`one_le_mulTrace_of_isIdempotentElem`
 bounds this trace below by one for every nonzero idempotent.
 
-The Peirce trace computation and the bound for nonzero idempotents have a formal
-precedent in `one_le_jtr_of_idem` in Bryan Ehrlich's
+The Peirce trace computation and the bound for nonzero idempotents have a formal precedent in the
+lemma bounding the Jordan trace of a nonzero idempotent below by one in Bryan Ehrlich's
 [euclidean-jordan](https://github.com/ehrlich-b/euclidean-jordan) (Apache-2.0).
+
+[TraceForm]: https://github.com/ehrlich-b/euclidean-jordan/blob/a83407e4dbf73c77c31a2291c02f20b37a5ebbaf/EuclideanJordan/TraceForm.lean
 -/
 
 noncomputable section
@@ -52,14 +61,14 @@ namespace Jordan
 variable (R : Type*) {A : Type*} [CommRing R] [NonUnitalNonAssocRing A] [Module R A]
   [SMulCommClass R A A] [IsScalarTower R A A]
 
-/-- The unnormalized trace functional `a ↦ tr(L_a)` of a non-associative algebra. -/
+/-- The unnormalized trace functional $`a \mapsto tr(L_a)` of a non-associative algebra. -/
 def mulTrace : A →ₗ[R] R := (LinearMap.trace R A).comp (LinearMap.mul R A)
 
 @[simp]
 theorem mulTrace_apply (a : A) : mulTrace R a = LinearMap.trace R A (LinearMap.mulLeft R a) :=
   (rfl)
 
-/-- The unnormalized Jordan trace form `(a, b) ↦ tr(L_{a * b})`. -/
+/-- The unnormalized Jordan trace form $`(a, b) \mapsto tr(L_{a \cdot b})`. -/
 def traceForm : A →ₗ[R] A →ₗ[R] R :=
   (LinearMap.mul R A).compr₂ (mulTrace R)
 

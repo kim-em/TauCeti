@@ -10,53 +10,60 @@ public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import TauCeti.Algebra.Homology.ModuleCat.Basic
 public import TauCeti.Algebra.Homology.GradedCochainComplex
 import TauCeti.Algebra.Module.GradedModule.Internal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasi-isomorphisms of complexes of modules, on elements
 
-A chain map `φ : K ⟶ L` of complexes of modules is a quasi-isomorphism in degree `n` exactly when
-every degree-`n` cycle of `L` is the image of a cycle of `K` up to a boundary, and every degree-`n`
-cycle of `K` whose image is a boundary is itself a boundary
-(`HomologicalComplex.moduleCat_quasiIsoAt_iff`, and `CochainComplex.moduleCat_quasiIsoAt_iff` for
-cochain complexes indexed by `ℤ`). These are surjectivity and injectivity of the
-induced map on homology, written on representatives; the first condition alone is surjectivity
-(`HomologicalComplex.moduleCat_epi_homologyMap_iff`). Read through these conditions, homology
-commutes with directed unions: a chain map which restricts to quasi-isomorphisms on the stages of a
-directed exhaustion of its source and target by subcomplexes is a quasi-isomorphism
-(`HomologicalComplex.moduleCat_quasiIso_of_forall_exists`). For chain complexes indexed by `ℤ`,
-the two conditions in all degrees combine into one: every relative cycle `(x, y)`, with `d x = 0`
-and `φ x = d y`, is a relative boundary `(d u, φ u + d v)` (`ChainComplex.moduleCat_quasiIso_iff`).
+A chain map $`\varphi : K \longrightarrow L` of complexes of modules is a quasi-isomorphism in
+degree $`n` exactly when every degree-$`n` cycle of $`L` is the image of a cycle of $`K` up to a
+boundary, and every degree-$`n` cycle of $`K` whose image is a boundary is itself a boundary
+({forward}`HomologicalComplex.moduleCat_quasiIsoAt_iff`, and
+{forward}`CochainComplex.moduleCat_quasiIsoAt_iff` for cochain complexes indexed by $`\mathbb{Z}`).
+These are surjectivity and injectivity of the induced map on homology, written on representatives;
+the first condition alone is surjectivity
+({forward}`HomologicalComplex.moduleCat_epi_homologyMap_iff`). Read through these conditions,
+homology commutes with directed unions: a chain map which restricts to quasi-isomorphisms on the
+stages of a directed exhaustion of its source and target by subcomplexes is a quasi-isomorphism
+({forward}`HomologicalComplex.moduleCat_quasiIso_of_forall_exists`). For chain complexes indexed by
+$`\mathbb{Z}`, the two conditions in all degrees combine into one: every relative cycle $`(x, y)`,
+with $`d x = 0` and $`\varphi x = d y`, is a relative boundary $`(d u, \varphi u + d v)`
+({forward}`ChainComplex.moduleCat_quasiIso_iff`).
 
-For the cochain complexes `TauCeti.gradedCochainComplex` assembled from graded modules, the two
-conditions in all degrees combine into one statement about homogeneous elements
-(`TauCeti.quasiIso_gradedCochainComplexHom_iff`): every relative cycle `(x, y)`, with `dM x = 0`
-and `f x = dN y`, is a relative boundary `(dM u, f u + dN v)`. This is the acyclicity of the
-mapping cone of `f`, written without constructing the cone, and it is the form in which a
-quasi-isomorphism can be propagated along a filtration one generator degree at a time. When the
-gradings come with decompositions, the same condition may be asked of all elements rather than
-homogeneous ones (`TauCeti.quasiIso_gradedCochainComplexHom_iff_forall_exists`).
+For the cochain complexes {name}`TauCeti.gradedCochainComplex` assembled from graded modules, the
+two conditions in all degrees combine into one statement about homogeneous elements
+({forward}`TauCeti.quasiIso_gradedCochainComplexHom_iff`): every relative cycle $`(x, y)`, with
+$`\operatorname{dM}(x) = 0` and $`f(x) = \operatorname{dN}(y)`, is a relative boundary
+$`(\operatorname{dM}(u), f(u) + \operatorname{dN}(v))`. This is the acyclicity of the mapping cone
+of $`f`, written without constructing the cone, and it is the form in which a quasi-isomorphism can
+be propagated along a filtration one generator degree at a time. When the gradings come with
+decompositions, the same condition may be asked of all elements rather than homogeneous ones
+({forward}`TauCeti.quasiIso_gradedCochainComplexHom_iff_forall_exists`).
 
 ## Main results
 
-* `HomologicalComplex.moduleCat_epi_homologyMap_iff`: surjectivity on homology in one degree, on
+* {forward}`HomologicalComplex.moduleCat_epi_homologyMap_iff`: surjectivity on homology in one
+  degree, on elements.
+* {forward}`HomologicalComplex.moduleCat_quasiIsoAt_iff`: quasi-isomorphisms in one degree, on
   elements.
-* `HomologicalComplex.moduleCat_quasiIsoAt_iff`: quasi-isomorphisms in one degree, on elements.
-* `CochainComplex.moduleCat_quasiIsoAt_iff`: the same for cochain complexes indexed by `ℤ`, with
-  neighbouring degrees `n - 1` and `n + 1`.
-* `ChainComplex.moduleCat_quasiIso_iff`: quasi-isomorphisms of chain complexes indexed by `ℤ` are
-  the maps whose relative cycles are relative boundaries.
-* `ChainComplex.quasiIsoAt_of_surjective_of_injective`: a chain map of complexes indexed by `ℕ`
-  that is bijective in degree `q`, surjective in degree `q + 1` and injective in degree `q - 1` is
-  a quasi-isomorphism in degree `q`.
-* `ChainComplex.finrank_homology_eq_of_surjective_of_injective`: such a chain map keeps the rank
-  of the homology in degree `q`.
-* `HomologicalComplex.moduleCat_quasiIso_of_forall_exists`: a chain map that restricts to
+* {forward}`CochainComplex.moduleCat_quasiIsoAt_iff`: the same for cochain complexes indexed by
+  $`\mathbb{Z}`, with neighbouring degrees $`n - 1` and $`n + 1`.
+* {forward}`ChainComplex.moduleCat_quasiIso_iff`: quasi-isomorphisms of chain complexes indexed by
+  $`\mathbb{Z}` are the maps whose relative cycles are relative boundaries.
+* {forward}`ChainComplex.quasiIsoAt_of_surjective_of_injective`: a chain map of complexes indexed by
+  $`\mathbb{N}` that is bijective in degree $`q`, surjective in degree $`q + 1` and injective in
+  degree $`q - 1` is a quasi-isomorphism in degree $`q`.
+* {forward}`ChainComplex.finrank_homology_eq_of_surjective_of_injective`: such a chain map keeps the
+  rank of the homology in degree $`q`.
+* {forward}`HomologicalComplex.moduleCat_quasiIso_of_forall_exists`: a chain map that restricts to
   quasi-isomorphisms on a directed exhaustion of its source and target by subcomplexes is a
   quasi-isomorphism.
-* `TauCeti.quasiIso_gradedCochainComplexHom_iff`: quasi-isomorphisms of graded cochain complexes
-  are the maps whose relative cycles are relative boundaries.
-* `TauCeti.quasiIso_gradedCochainComplexHom_iff_forall_exists`: the same on all elements, for
-  gradings with decompositions.
+* {forward}`TauCeti.quasiIso_gradedCochainComplexHom_iff`: quasi-isomorphisms of graded cochain
+  complexes are the maps whose relative cycles are relative boundaries.
+* {forward}`TauCeti.quasiIso_gradedCochainComplexHom_iff_forall_exists`: the same on all elements,
+  for gradings with decompositions.
 -/
 
 public section
@@ -68,9 +75,10 @@ namespace HomologicalComplex
 variable {R : Type*} [Ring R] {ι : Type*} {c : ComplexShape ι}
   {K L : HomologicalComplex (ModuleCat R) c}
 
-/-- **Surjectivity on homology for complexes of modules, on elements.** A chain map `φ` of
-complexes of modules induces an epimorphism on degree-`n` homology exactly when every degree-`n`
-cycle `y` of `L` is `φ x + d b` for a cycle `x` of `K`. Here `p = c.prev n` and `m = c.next n`. -/
+/-- *Surjectivity on homology for complexes of modules, on elements.* A chain map {lean}`φ` of
+complexes of modules induces an epimorphism on degree-{lean}`n` homology exactly when every
+degree-{lean}`n` cycle $`y` of {lean}`L` is $`\varphi x + d b` for a cycle $`x` of {lean}`K`. Here
+{lean}`p = c.prev n` and {lean}`m = c.next n`. -/
 theorem moduleCat_epi_homologyMap_iff (φ : K ⟶ L) {n p m : ι} (hp : c.prev n = p)
     (hm : c.next n = m) :
     Epi (homologyMap φ n) ↔
@@ -107,10 +115,11 @@ theorem moduleCat_epi_homologyMap_iff (φ : K ⟶ L) {n p m : ι} (hp : c.prev n
     exact L.moduleCat_homologyπ_eq_of_iCycles_sub_eq_d (-b) (by
       rw [iCycles_moduleCatCyclesMk, iCycles_moduleCatCyclesMk, map_neg, hb, neg_sub])
 
-/-- **Quasi-isomorphisms of complexes of modules, on elements.** A chain map `φ` of complexes of
-modules is a quasi-isomorphism in degree `n` exactly when every degree-`n` cycle `y` of `L` is
-`φ x + d b` for a cycle `x` of `K`, and every degree-`n` cycle `x` of `K` whose image `φ x` is a
-boundary is itself a boundary. Here `p = c.prev n` and `m = c.next n`. -/
+/-- *Quasi-isomorphisms of complexes of modules, on elements.* A chain map {lean}`φ` of complexes of
+modules is a quasi-isomorphism in degree {lean}`n` exactly when every degree-{lean}`n` cycle $`y` of
+{lean}`L` is $`\varphi x + d b` for a cycle $`x` of {lean}`K`, and every degree-{lean}`n` cycle $`x`
+of {lean}`K` whose image $`\varphi x` is a boundary is itself a boundary. Here {lean}`p = c.prev n`
+and {lean}`m = c.next n`. -/
 theorem moduleCat_quasiIsoAt_iff (φ : K ⟶ L) {n p m : ι} (hp : c.prev n = p)
     (hm : c.next n = m) :
     QuasiIsoAt φ n ↔
@@ -142,12 +151,13 @@ theorem moduleCat_quasiIsoAt_iff (φ : K ⟶ L) {n p m : ι} (hp : c.prev n = p)
     obtain ⟨b, hb⟩ := hz'
     exact (hzero x hx).2 (hinj x hx b hb)
 
-/-- **Quasi-isomorphisms pass to exhaustive unions, on elements.** Let `φ : K ⟶ L` be a chain map
-of complexes of modules, and let `φ' i : K' i ⟶ L' i` be quasi-isomorphisms with degreewise
-injective chain maps `a i : K' i ⟶ K` and `b i : L' i ⟶ L` intertwining `φ' i` with `φ`. If every
-element of `K` and every element of `L` lie in the images of `a i` and `b i` for a common index
-`i`, as for the inclusions of a directed family of subcomplexes exhausting `K` and `L`, then `φ`
-is a quasi-isomorphism.
+/-- *Quasi-isomorphisms pass to exhaustive unions, on elements.* Let
+$`\varphi : K \longrightarrow L` be a chain map of complexes of modules, and let
+$`\varphi' i : K' i \longrightarrow L' i` be quasi-isomorphisms with degreewise injective chain maps
+$`a i : K' i \longrightarrow K` and $`b i : L' i \longrightarrow L` intertwining $`\varphi' i` with
+{lean}`φ`. If every element of {lean}`K` and every element of {lean}`L` lie in the images of $`a i`
+and $`b i` for a common index $`i`, as for the inclusions of a directed family of subcomplexes
+exhausting {lean}`K` and {lean}`L`, then {lean}`φ` is a quasi-isomorphism.
 
 This is the commutation of homology with such directed unions, stated on elements. -/
 theorem moduleCat_quasiIso_of_forall_exists {ι' : Type*} (φ : K ⟶ L)
@@ -190,8 +200,8 @@ namespace CochainComplex
 
 variable {R : Type*} [Ring R]
 
-/-- `HomologicalComplex.moduleCat_quasiIsoAt_iff` for cochain complexes indexed by `ℤ`, where the
-neighbouring degrees of `n` are `n - 1` and `n + 1`. -/
+/-- {name}`HomologicalComplex.moduleCat_quasiIsoAt_iff` for cochain complexes indexed by
+$`\mathbb{Z}`, where the neighbouring degrees of {lean}`n` are $`n - 1` and $`n + 1`. -/
 theorem moduleCat_quasiIsoAt_iff {K L : CochainComplex (ModuleCat R) ℤ} (φ : K ⟶ L) (n : ℤ) :
     QuasiIsoAt φ n ↔
       (∀ y : L.X n, L.d n (n + 1) y = 0 →
@@ -206,13 +216,14 @@ namespace ChainComplex
 
 variable {R : Type*} [Ring R]
 
-/-- **Quasi-isomorphisms of `ℤ`-indexed chain complexes of modules, on relative cycles.** A chain
-map `φ : K ⟶ L` is a quasi-isomorphism exactly when every relative cycle is a relative boundary:
-for degrees with `h = i + 1`, `i = j + 1` and `j = k + 1`, whenever `x : K.X j` and `y : L.X i`
-satisfy `d x = 0` and `d y = φ x`, there are `u : K.X i` and `v : L.X h` with `d u = x` and
-`φ u + d v = y`. This is the acyclicity of the mapping cone of `φ`, written without constructing
-the cone. The degrees are arbitrary integers subject to the three equations, so the criterion
-applies to complexes whose terms are indexed by expressions in the degree. -/
+/-- *Quasi-isomorphisms of $`\mathbb{Z}`-indexed chain complexes of modules, on relative cycles.* A
+chain map $`\varphi : K \longrightarrow L` is a quasi-isomorphism exactly when every relative cycle
+is a relative boundary: for degrees with $`h = i + 1`, $`i = j + 1` and $`j = k + 1`, whenever
+$`x \in K_j` and $`y \in L_i` satisfy $`d x = 0` and $`d y = \varphi x`, there are $`u \in K_i` and
+$`v \in L_h` with $`d u = x` and $`\varphi u + d v = y`. This is the acyclicity of the mapping cone
+of {lean}`φ`, written without constructing the cone. The degrees are arbitrary integers subject to
+the three equations, so the criterion applies to complexes whose terms are indexed by expressions in
+the degree. -/
 theorem moduleCat_quasiIso_iff {K L : ChainComplex (ModuleCat R) ℤ} (φ : K ⟶ L) :
     QuasiIso φ ↔ ∀ h i j k : ℤ, h = i + 1 → i = j + 1 → j = k + 1 →
       ∀ x : K.X j, K.d j k x = 0 → ∀ y : L.X i, L.d i j y = φ.f j x →
@@ -244,10 +255,10 @@ theorem moduleCat_quasiIso_iff {K L : ChainComplex (ModuleCat R) ℤ} (φ : K �
       obtain ⟨u, hu, -⟩ := H (n + 1 + 1) (n + 1) n (n - 1) rfl rfl (by omega) x hx b hb
       exact ⟨u, hu⟩
 
-/-- A chain map of complexes of modules that is bijective in degree `q`, surjective in degree
-`q + 1` and injective in degree `q - 1` is a quasi-isomorphism in degree `q`. This is
-`HomologicalComplex.quasiIsoAt_of_epi_of_isIso_of_mono` for complexes of modules indexed by `ℕ`,
-where the degrees around `q` are `q + 1` and `q - 1`. -/
+/-- A chain map of complexes of modules that is bijective in degree {lean}`q`, surjective in degree
+$`q + 1` and injective in degree $`q - 1` is a quasi-isomorphism in degree {lean}`q`. This is
+{name}`HomologicalComplex.quasiIsoAt_of_epi_of_isIso_of_mono` for complexes of modules indexed by
+$`\mathbb{N}`, where the degrees around {lean}`q` are $`q + 1` and $`q - 1`. -/
 theorem quasiIsoAt_of_surjective_of_injective {K L : ChainComplex (ModuleCat R) ℕ} (f : K ⟶ L)
     {q : ℕ} (hsurj₁ : Function.Surjective (f.f (q + 1)).hom)
     (hsurj : Function.Surjective (f.f q).hom) (hinj : Function.Injective (f.f q).hom)
@@ -265,8 +276,8 @@ theorem quasiIsoAt_of_surjective_of_injective {K L : ChainComplex (ModuleCat R) 
     exact (ModuleCat.mono_iff_injective _).2 hinj₁
   exact HomologicalComplex.quasiIsoAt_of_epi_of_isIso_of_mono f q
 
-/-- A chain map of complexes of modules that is bijective in degree `q`, surjective in degree
-`q + 1` and injective in degree `q - 1` keeps the rank of the homology in degree `q`. -/
+/-- A chain map of complexes of modules that is bijective in degree {lean}`q`, surjective in degree
+$`q + 1` and injective in degree $`q - 1` keeps the rank of the homology in degree {lean}`q`. -/
 theorem finrank_homology_eq_of_surjective_of_injective {K L : ChainComplex (ModuleCat R) ℕ}
     (f : K ⟶ L) {q : ℕ} (hsurj₁ : Function.Surjective (f.f (q + 1)).hom)
     (hsurj : Function.Surjective (f.f q).hom) (hinj : Function.Injective (f.f q).hom)
@@ -288,8 +299,8 @@ variable {R : Type uR} {M N : Type uM} [Ring R] [AddCommGroup M] [Module R M]
   {𝒩 : ℤ → Submodule R N} {dN : N →ₗ[R] N}
   {hdegN : LinearMap.IsHomogeneous dN 𝒩 𝒩 1} {hsqN : ∀ p (x : 𝒩 p), dN (dN x) = 0}
 
-/-- The forward direction of `TauCeti.quasiIso_gradedCochainComplexHom_iff`: a quasi-isomorphism
-makes every relative cycle a relative boundary. -/
+/-- The forward direction of {forward}`TauCeti.quasiIso_gradedCochainComplexHom_iff`: a
+quasi-isomorphism makes every relative cycle a relative boundary. -/
 private theorem exists_relative_boundary_of_quasiIso_gradedCochainComplexHom (f : M →ₗ[R] N)
     (hf : LinearMap.IsHomogeneous f ℳ 𝒩 0) (hcomm : ∀ p (x : ℳ p), dN (f x) = f (dM x))
     (hq : QuasiIso (gradedCochainComplexHom (hdeg := hdeg) (hsq := hsq) (hdegN := hdegN)
@@ -335,8 +346,8 @@ private theorem exists_relative_boundary_of_quasiIso_gradedCochainComplexHom (f 
   · rw [map_add, hdb]
     abel
 
-/-- The reverse direction of `TauCeti.quasiIso_gradedCochainComplexHom_iff`: if every relative
-cycle is a relative boundary, the induced cochain map is a quasi-isomorphism. -/
+/-- The reverse direction of {forward}`TauCeti.quasiIso_gradedCochainComplexHom_iff`: if every
+relative cycle is a relative boundary, the induced cochain map is a quasi-isomorphism. -/
 private theorem quasiIso_gradedCochainComplexHom_of_exists_relative_boundary (f : M →ₗ[R] N)
     (hf : LinearMap.IsHomogeneous f ℳ 𝒩 0) (hcomm : ∀ p (x : ℳ p), dN (f x) = f (dM x))
     (H : ∀ n (x : M) (y : N), x ∈ ℳ (n + 1) → y ∈ 𝒩 n → dM x = 0 → f x = dN y →
@@ -373,11 +384,12 @@ private theorem quasiIso_gradedCochainComplexHom_of_exists_relative_boundary (f 
       (gradedCochainComplex_d_eq_iff (sub_add_cancel n 1) _ _).2 (by
         simpa only [LinearEquiv.apply_symm_apply] using hdu)⟩
 
-/-- **Quasi-isomorphisms of graded cochain complexes, on homogeneous elements.** The cochain map
-induced by a degree-preserving map `f` commuting with the differentials is a quasi-isomorphism
-exactly when every relative cycle is a relative boundary: whenever `x ∈ ℳ (n + 1)` and
-`y ∈ 𝒩 n` satisfy `dM x = 0` and `f x = dN y`, there are `u ∈ ℳ n` and `v ∈ 𝒩 (n - 1)` with
-`dM u = x` and `f u + dN v = y`. This is the acyclicity of the mapping cone of `f`. -/
+/-- *Quasi-isomorphisms of graded cochain complexes, on homogeneous elements.* The cochain map
+induced by a degree-preserving map {lean}`f` commuting with the differentials is a quasi-isomorphism
+exactly when every relative cycle is a relative boundary: whenever $`x \in \mathcal{M} (n + 1)` and
+$`y \in \mathcal{N} n` satisfy $`\operatorname{dM}(x) = 0` and $`f(x) = \operatorname{dN}(y)`, there
+are $`u \in \mathcal{M} n` and $`v \in \mathcal{N} (n - 1)` with $`\operatorname{dM}(u) = x` and
+$`f(u) + \operatorname{dN}(v) = y`. This is the acyclicity of the mapping cone of {lean}`f`. -/
 theorem quasiIso_gradedCochainComplexHom_iff (f : M →ₗ[R] N)
     (hf : LinearMap.IsHomogeneous f ℳ 𝒩 0) (hcomm : ∀ p (x : ℳ p), dN (f x) = f (dM x)) :
     QuasiIso (gradedCochainComplexHom (hdeg := hdeg) (hsq := hsq) (hdegN := hdegN)
@@ -387,14 +399,14 @@ theorem quasiIso_gradedCochainComplexHom_iff (f : M →ₗ[R] N)
   exact ⟨exists_relative_boundary_of_quasiIso_gradedCochainComplexHom f hf hcomm,
     quasiIso_gradedCochainComplexHom_of_exists_relative_boundary f hf hcomm⟩
 
-/-- **Quasi-isomorphisms of graded cochain complexes, on elements.** For gradings with
-decompositions, the cochain map induced by a degree-preserving map `f` commuting with the
-differentials is a quasi-isomorphism exactly when every relative cycle `(x, y)`, homogeneous or
-not, with `dM x = 0` and `f x = dN y`, is a relative boundary `(dM u, f u + dN v)`. A relative
-cycle splits into homogeneous ones
-(`TauCeti.exists_differential_eq_and_add_eq_of_forall_homogeneous`), and the homogeneous
+/-- *Quasi-isomorphisms of graded cochain complexes, on elements.* For gradings with decompositions,
+the cochain map induced by a degree-preserving map {lean}`f` commuting with the differentials is a
+quasi-isomorphism exactly when every relative cycle $`(x, y)`, homogeneous or not, with
+$`\operatorname{dM}(x) = 0` and $`f(x) = \operatorname{dN}(y)`, is a relative boundary
+$`(\operatorname{dM}(u), f(u) + \operatorname{dN}(v))`. A relative cycle splits into homogeneous
+ones ({name}`TauCeti.exists_differential_eq_and_add_eq_of_forall_homogeneous`), and the homogeneous
 components of a relative boundary in the right degrees are again one
-(`TauCeti.exists_mem_relative_boundary_of_forall_exists`). -/
+({name}`TauCeti.exists_mem_relative_boundary_of_forall_exists`). -/
 theorem quasiIso_gradedCochainComplexHom_iff_forall_exists [DirectSum.Decomposition ℳ]
     [DirectSum.Decomposition 𝒩] (f : M →ₗ[R] N) (hf : LinearMap.IsHomogeneous f ℳ 𝒩 0)
     (hcomm : ∀ p (x : ℳ p), dN (f x) = f (dM x)) :

@@ -7,88 +7,96 @@ module
 
 public import TauCeti.Algebra.Homology.SpectralSequence.Filtered.Naturality
 import TauCeti.CategoryTheory.Subobject.FactorThru
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Filtered homotopies induce equal maps of spectral sequences
 
-Let `f g : K ⟶ L` be morphisms of cochain complexes which send each piece `F n` of an increasing
-filtration of `K` into the piece `G n` of an increasing filtration of `L`, and let `h` be a chain
-homotopy from `f` to `g` which is **filtered**: each of its components `Kᵖ ⟶ L^q` sends `(F n)ᵖ`
-into `(G n)^q`. Then `f` and `g` induce the same morphism of spectral objects
-(`CochainComplex.spectralObjectMap_filtrationFunctorMap_eq_of_homotopy`), and hence the same
-morphism of spectral sequences, on every page. Consequently a filtered
-homotopy equivalence induces an isomorphism of spectral objects
-(`CochainComplex.isIso_spectralObjectMap_filtrationFunctorMap`), and so of spectral sequences.
+Let $`f g : K \longrightarrow L` be morphisms of cochain complexes which send each piece $`F(n)` of
+an increasing filtration of $`K` into the piece $`G(n)` of an increasing filtration of $`L`, and let
+$`h` be a chain homotopy from $`f` to $`g` which is *filtered*: each of its components
+$`K^p \longrightarrow L^q` sends $`(F n)^p` into $`(G n)^q`. Then $`f` and $`g` induce the same
+morphism of spectral objects
+({forward}`CochainComplex.spectralObjectMap_filtrationFunctorMap_eq_of_homotopy`), and hence the
+same morphism of spectral sequences, on every page. Consequently a filtered homotopy equivalence
+induces an isomorphism of spectral objects
+({forward}`CochainComplex.isIso_spectralObjectMap_filtrationFunctorMap`), and so of spectral
+sequences.
 
 This is the homotopy half of the naturality of the spectral sequence of a filtered complex, whose
-functoriality in morphisms of filtered complexes is `CochainComplex.filtrationFunctorMap`. It is
-what makes the spectral sequence of a filtered complex independent of choices made only up to
+functoriality in morphisms of filtered complexes is {name}`CochainComplex.filtrationFunctorMap`. It
+is what makes the spectral sequence of a filtered complex independent of choices made only up to
 filtered homotopy, as for the filtered chain complexes of Morse and Floer theory.
 
-The proof applies `CochainComplex.spectralObjectMap_eq_of_homotopy`: two natural transformations
-`α β : F ⟶ G` of functors `ι ⥤ CochainComplex C ℤ` induce the same morphism of spectral objects as
-soon as there are homotopies from each `α.app i` to `β.app i` which commute with the transition
-maps. A filtered homotopy restricts to such homotopies between the maps of the pieces of the
-filtrations (`CochainComplex.filtrationFunctorHomotopy`), and these restrictions commute with the
-inclusions of the pieces.
+The proof applies {name}`CochainComplex.spectralObjectMap_eq_of_homotopy`: two natural
+transformations $`\alpha \beta : F \longrightarrow G` of functors
+$`\iota \to \operatorname{CochainComplex}(C, \mathbb{Z})` induce the same morphism of spectral
+objects as soon as there are homotopies from each $`\alpha_i` to $`\beta_i` which commute with the
+transition maps. A filtered homotopy restricts to such homotopies between the maps of the pieces of
+the filtrations ({forward}`CochainComplex.filtrationFunctorHomotopy`), and these restrictions
+commute with the inclusions of the pieces.
 
-A homotopy which only **raises the filtrations by at most `s`**, sending each `(F n)ᵖ` into
-`(G (n + s))^q`, need not give equal morphisms of spectral objects, nor equal maps on the first
-pages, but `f` and `g` still induce the same morphism on every page `r ≥ s + 2`
-(`CochainComplex.spectralSequenceMap_filtrationFunctorMap_hom_eq_of_homotopy`), that is, in the
-classical homological numbering in which Mathlib's page `r` is `E_{r-1}`, from `E_{s+1}` on. For
-`s = 1` this is the case of a cellular homotopy, which carries the `p`-skeleton into the
-`(p + 1)`-skeleton, and the maps agree from `E₂` on. Accordingly a homotopy equivalence of filtered
-complexes whose two homotopies raise the filtrations by at most `s` induces isomorphisms on the
-pages `r ≥ s + 2` (`CochainComplex.isIso_spectralSequenceMap_filtrationFunctorMap_hom`).
+A homotopy which only *raises the filtrations by at most $`s`*, sending each $`(F n)^p` into
+$`(G (n + s))^q`, need not give equal morphisms of spectral objects, nor equal maps on the first
+pages, but $`f` and $`g` still induce the same morphism on every page $`r \ge s + 2`
+({forward}`CochainComplex.spectralSequenceMap_filtrationFunctorMap_hom_eq_of_homotopy`), that is, in
+the classical homological numbering in which Mathlib's page $`r` is $`E_{r-1}`, from $`E_{s+1}` on.
+For $`s = 1` this is the case of a cellular homotopy, which carries the $`p`-skeleton into the
+$`(p + 1)`-skeleton, and the maps agree from $`E_2` on. Accordingly a homotopy equivalence of
+filtered complexes whose two homotopies raise the filtrations by at most $`s` induces isomorphisms
+on the pages $`r \ge s + 2`
+({forward}`CochainComplex.isIso_spectralSequenceMap_filtrationFunctorMap_hom`).
 
-The proof compares the two maps on representatives. The object at `(p, q)` of page `r` is the
-image of `H^n(F_{q+1}/F_{q-r+2}) ⟶ H^n(F_{q+r-1}/F_q)` (`CochainComplex.toSpectralSequencePageX`,
-`CochainComplex.fromSpectralSequencePageX`), so it suffices that `f` and `g` induce the same map
-`H^n(F_{q+1}/F_{q-r+2}) ⟶ H^n(G_{q+r-1}/G_q)`. For `r ≥ s + 2` the homotopy sends `F_{q+1}` into
-`G_{q+r-1}` and `F_{q-r+2}` into `G_q`, so it restricts (`Homotopy.restrict`) and descends
-(`Homotopy.descCokernel`) to a homotopy between the induced maps of quotient complexes.
+The proof compares the two maps on representatives. The object at $`(p, q)` of page $`r` is the
+image of $`H^n(F_{q+1}/F_{q-r+2}) \longrightarrow H^n(F_{q+r-1}/F_q)`
+({name}`CochainComplex.toSpectralSequencePageX`, {name}`CochainComplex.fromSpectralSequencePageX`),
+so it suffices that $`f` and $`g` induce the same map
+$`H^n(F_{q+1}/F_{q-r+2}) \longrightarrow H^n(G_{q+r-1}/G_q)`. For $`r \ge s + 2` the homotopy sends
+$`F_{q+1}` into $`G_{q+r-1}` and $`F_{q-r+2}` into $`G_q`, so it restricts
+({name}`Homotopy.restrict`) and descends ({name}`Homotopy.descCokernel`) to a homotopy between the
+induced maps of quotient complexes.
 
-On the abutments no condition on the homotopy is needed. The pieces `F_q H^n` of the filtration
-of the abutment are subobjects of the cohomology `H^n`, on which homotopic maps agree, so any
-homotopy from `f` to `g` gives equal maps on these pieces and on the graded pieces
-`F_{q+1} H^n / F_q H^n`
-(`CochainComplex.abutmentGradedMap_spectralObjectMap_filtrationFunctorMap_eq_of_homotopy`), even
-when the morphisms of spectral sequences differ on every page.
+On the abutments no condition on the homotopy is needed. The pieces $`F_q H^n` of the filtration of
+the abutment are subobjects of the cohomology $`H^n`, on which homotopic maps agree, so any homotopy
+from $`f` to $`g` gives equal maps on these pieces and on the graded pieces $`F_{q+1} H^n / F_q H^n`
+({forward}`CochainComplex.abutmentGradedMap_spectralObjectMap_filtrationFunctorMap_eq_of_homotopy`),
+even when the morphisms of spectral sequences differ on every page.
 
 ## Main definitions
 
-* `Homotopy.IsFiltered`: a homotopy is filtered when its components send each piece of the
+* {forward}`Homotopy.IsFiltered`: a homotopy is filtered when its components send each piece of the
   filtration of the source into the corresponding piece of that of the target.
-* `CochainComplex.filtrationFunctorHomotopy`: the restriction of a filtered homotopy to the pieces
-  of the filtrations.
+* {forward}`CochainComplex.filtrationFunctorHomotopy`: the restriction of a filtered homotopy to the
+  pieces of the filtrations.
 
 ## Main results
 
-* `CochainComplex.spectralObjectMap_filtrationFunctorMap_eq_of_homotopy`: filtered homotopic
-  morphisms of filtered complexes induce the same morphism of spectral objects, and so of spectral
-  sequences.
-* `CochainComplex.isIso_spectralObjectMap_filtrationFunctorMap`: a filtered homotopy equivalence
-  induces an isomorphism of spectral objects.
-* `CochainComplex.spectralSequenceMap_filtrationFunctorMap_hom_eq_of_homotopy`: morphisms of
-  filtered complexes homotopic through a homotopy raising the filtrations by at most `s` induce the
-  same morphism on every page `r ≥ s + 2`.
-* `CochainComplex.isIso_spectralSequenceMap_filtrationFunctorMap_hom`: a homotopy equivalence
-  through homotopies raising the filtrations by at most `s` induces isomorphisms on the pages
-  `r ≥ s + 2`.
-* `CochainComplex.opcyclesMapOfHom_spectralObjectMap_filtrationFunctorMap_eq_of_homotopy`,
-  `CochainComplex.abutmentGradedMap_spectralObjectMap_filtrationFunctorMap_eq_of_homotopy`:
+* {forward}`CochainComplex.spectralObjectMap_filtrationFunctorMap_eq_of_homotopy`: filtered
+  homotopic morphisms of filtered complexes induce the same morphism of spectral objects, and so of
+  spectral sequences.
+* {forward}`CochainComplex.isIso_spectralObjectMap_filtrationFunctorMap`: a filtered homotopy
+  equivalence induces an isomorphism of spectral objects.
+* {forward}`CochainComplex.spectralSequenceMap_filtrationFunctorMap_hom_eq_of_homotopy`: morphisms
+  of filtered complexes homotopic through a homotopy raising the filtrations by at most $`s` induce
+  the same morphism on every page $`r \ge s + 2`.
+* {forward}`CochainComplex.isIso_spectralSequenceMap_filtrationFunctorMap_hom`: a homotopy
+  equivalence through homotopies raising the filtrations by at most $`s` induces isomorphisms on the
+  pages $`r \ge s + 2`.
+* {forward}`CochainComplex.opcyclesMapOfHom_spectralObjectMap_filtrationFunctorMap_eq_of_homotopy`,
+  {forward}`CochainComplex.abutmentGradedMap_spectralObjectMap_filtrationFunctorMap_eq_of_homotopy`:
   homotopic morphisms of filtered complexes, through any homotopy, induce the same maps on the
   pieces and on the graded pieces of the filtrations of the abutments.
 
 ## References
 
-* H. Cartan, S. Eilenberg, *Homological Algebra*, Princeton University Press, 1956, Chapter XV,
+* H. Cartan, S. Eilenberg, _Homological Algebra_, Princeton University Press, 1956, Chapter XV,
   §3 (homotopies raising the filtration).
-* C. A. Weibel, *An introduction to homological algebra*, Cambridge Studies in Advanced
+* C. A. Weibel, _An introduction to homological algebra_, Cambridge Studies in Advanced
   Mathematics 38, Cambridge University Press, 1994, Section 5.4 (the spectral sequence of a
   filtered complex).
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge Studies in Advanced
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge Studies in Advanced
   Mathematics 58, Cambridge University Press, 2001, Section 2.2.
 -/
 
@@ -102,15 +110,16 @@ namespace Homotopy
 
 variable {K L : CochainComplex C ℤ} {f g : K ⟶ L}
 
-/-- A homotopy `h` between morphisms `K ⟶ L` of cochain complexes is **filtered** with respect to
-families `F` of subcomplexes of `K` and `G` of subcomplexes of `L` when each of its components
-`Kᵖ ⟶ L^q` sends `(F n)ᵖ` into `(G n)^q`; see `Homotopy.isFiltered_iff`. -/
+/-- A homotopy {lean}`h` between morphisms $`K \longrightarrow L` of cochain complexes is *filtered*
+with respect to families {lean}`F` of subcomplexes of {lean}`K` and {lean}`G` of subcomplexes of
+{lean}`L` when each of its components $`K^p \longrightarrow L^q` sends $`(F n)^p` into $`(G n)^q`;
+see {forward}`Homotopy.isFiltered_iff`. -/
 def IsFiltered (h : Homotopy f g) (F : ℤ → Subobject K) (G : ℤ → Subobject L) : Prop :=
   ∀ n p q, ∃ k : (F n : CochainComplex C ℤ).X p ⟶ (G n : CochainComplex C ℤ).X q,
     k ≫ (G n).arrow.f q = (F n).arrow.f p ≫ h.hom p q
 
-/-- A homotopy `h` is filtered exactly when, for all `n`, `p` and `q`, the restriction of its
-component `Kᵖ ⟶ L^q` to `(F n)ᵖ` factors through `(G n)^q`. -/
+/-- A homotopy {lean}`h` is filtered exactly when, for all $`n`, $`p` and $`q`, the restriction of
+its component $`K^p \longrightarrow L^q` to $`(F n)^p` factors through $`(G n)^q`. -/
 lemma isFiltered_iff {h : Homotopy f g} {F : ℤ → Subobject K} {G : ℤ → Subobject L} :
     h.IsFiltered F G ↔
       ∀ n p q, ∃ k : (F n : CochainComplex C ℤ).X p ⟶ (G n : CochainComplex C ℤ).X q,
@@ -128,9 +137,9 @@ variable {K L : CochainComplex C ℤ} {F : ℤ → Subobject K} {hF : Monotone F
   {hf : ∀ n, (G n).Factors ((F n).arrow ≫ f)} {hg : ∀ n, (G n).Factors ((F n).arrow ≫ g)}
 
 variable (hF hG) in
-/-- A filtered homotopy restricts to the pieces of the extensions of the filtrations to `EInt`:
-there it is automatic at `⊥`, where the source piece is zero, and at `⊤`, where the target piece
-is the whole complex. -/
+/-- A filtered homotopy restricts to the pieces of the extensions of the filtrations to
+{name}`EInt`: there it is automatic at {lean}`(⊥ : EInt)`, where the source piece is zero, and at
+{lean}`(⊤ : EInt)`, where the target piece is the whole complex. -/
 private lemma exists_comp_filtrationFunctorArrow_eq (h : Homotopy f g) (hh : h.IsFiltered F G)
     (a : EInt) (p q : ℤ) :
     ∃ k : ((filtrationFunctor F hF).obj a).X p ⟶ ((filtrationFunctor G hG).obj a).X q,
@@ -150,10 +159,12 @@ private lemma exists_comp_filtrationFunctorArrow_eq (h : Homotopy f g) (hh : h.I
       inv ((filtrationFunctorArrow G hG ⊤).f q), by simp⟩
 
 variable (hF hG) in
-/-- **The restriction of a filtered homotopy to the pieces of the filtrations.** A filtered
-homotopy `h` from `f` to `g` restricts, for every `a : EInt`, to a homotopy between the maps of
-the pieces at `a` of the filtrations, extended by `⊥` and `⊤`, which `f` and `g` induce. Its
-components are characterized by `filtrationFunctorHomotopy_hom_comp`. -/
+/-- *The restriction of a filtered homotopy to the pieces of the filtrations.* A filtered homotopy
+{lean}`h` from {lean}`f` to {lean}`g` restricts, for every {lean}`a : EInt`, to a homotopy between
+the maps of the pieces at {lean}`a` of the filtrations, extended by {lean}`(⊥ : EInt)` and
+{lean}`(⊤ : EInt)`, which {lean}`f` and {lean}`g` induce. Its components are characterized by
+{forward}`filtrationFunctorHomotopy_hom_comp`.
+-/
 noncomputable def filtrationFunctorHomotopy (h : Homotopy f g) (hh : h.IsFiltered F G)
     (a : EInt) :
     Homotopy ((filtrationFunctorMap hF hG f hf).app a) ((filtrationFunctorMap hF hG g hg).app a) :=
@@ -164,8 +175,8 @@ noncomputable def filtrationFunctorHomotopy (h : Homotopy f g) (hh : h.IsFiltere
 
 variable (hF hG) in
 /-- The components of the restriction of a filtered homotopy are those of the homotopy, on the
-pieces of the filtrations. Not `@[simp]`: `HomologicalComplex.comp_f` unfolds the abbreviation
-`filtrationFunctorArrow` in its left-hand side. -/
+pieces of the filtrations. Not {attr}`@[simp]`: {name}`HomologicalComplex.comp_f` unfolds the
+abbreviation {name}`filtrationFunctorArrow` in its left-hand side. -/
 @[reassoc]
 lemma filtrationFunctorHomotopy_hom_comp (h : Homotopy f g) (hh : h.IsFiltered F G) (a : EInt)
     (p q : ℤ) :
@@ -175,10 +186,11 @@ lemma filtrationFunctorHomotopy_hom_comp (h : Homotopy f g) (hh : h.IsFiltered F
   rw [filtrationFunctorHomotopy, Homotopy.restrict_hom]
   exact (exists_comp_filtrationFunctorArrow_eq hF hG h hh a p q).choose_spec
 
-/-- **Filtered homotopic maps induce the same morphism of spectral sequences.** Let `f` and `g`
-be morphisms of filtered complexes, sending each piece `F n` into `G n`, and `h` a homotopy from
-`f` to `g` whose components send each piece `F n` into `G n`. Then `f` and `g` induce the same
-morphism of spectral objects, and so the same morphism of spectral sequences on every page. -/
+/-- *Filtered homotopic maps induce the same morphism of spectral sequences.* Let {lean}`f` and
+{lean}`g` be morphisms of filtered complexes, sending each piece $`F(n)` into $`G(n)`, and {lean}`h`
+a homotopy from {lean}`f` to {lean}`g` whose components send each piece $`F(n)` into $`G(n)`. Then
+{lean}`f` and {lean}`g` induce the same morphism of spectral objects, and so the same morphism of
+spectral sequences on every page. -/
 theorem spectralObjectMap_filtrationFunctorMap_eq_of_homotopy (h : Homotopy f g)
     (hh : h.IsFiltered F G) :
     spectralObjectMap (filtrationFunctorMap hF hG f hf) =
@@ -189,12 +201,12 @@ theorem spectralObjectMap_filtrationFunctorMap_eq_of_homotopy (h : Homotopy f g)
   simp [filtrationFunctorHomotopy_hom_comp, ← HomologicalComplex.comp_f,
     ← HomologicalComplex.comp_f_assoc]
 
-/-- **A filtered homotopy equivalence induces an isomorphism of spectral objects.** Let
-`f : K ⟶ L` and `g : L ⟶ K` be morphisms of filtered complexes and `h₁`, `h₂` homotopies from
-`f ≫ g` to the identity of `K` and from `g ≫ f` to the identity of `L` whose components preserve
-the filtrations. Then the morphism of spectral objects induced by `f` is an isomorphism, and so is
-the morphism of spectral sequences it induces
-(`CategoryTheory.Abelian.SpectralObject.isIso_spectralSequenceMap`). -/
+/-- *A filtered homotopy equivalence induces an isomorphism of spectral objects.* Let
+$`f : K \longrightarrow L` and $`g : L \longrightarrow K` be morphisms of filtered complexes and
+{lean}`h₁`, {lean}`h₂` homotopies from $`f \gg g` to the identity of {lean}`K` and from $`g \gg f`
+to the identity of {lean}`L` whose components preserve the filtrations. Then the morphism of
+spectral objects induced by {lean}`f` is an isomorphism, and so is the morphism of spectral
+sequences it induces ({name}`CategoryTheory.Abelian.SpectralObject.isIso_spectralSequenceMap`). -/
 theorem isIso_spectralObjectMap_filtrationFunctorMap {g : L ⟶ K}
     {hg : ∀ n, (F n).Factors ((G n).arrow ≫ g)} (h₁ : Homotopy (f ≫ g) (𝟙 K))
     (hh₁ : h₁.IsFiltered F F) (h₂ : Homotopy (g ≫ f) (𝟙 L)) (hh₂ : h₂.IsFiltered G G) :
@@ -223,8 +235,8 @@ variable {K L : CochainComplex C ℤ} {F : ℤ → Subobject K} {hF : Monotone F
   {hf : ∀ n, (G n).Factors ((F n).arrow ≫ f)} {hg : ∀ n, (G n).Factors ((F n).arrow ≫ g)}
 
 variable (hF hG) in
-/-- A homotopy raising the filtrations by at most `s` sends the piece `F a` into every piece
-`G b` with `a + s ≤ b`. -/
+/-- A homotopy raising the filtrations by at most {lean}`s` sends the piece {lean}`F a` into every
+piece {lean}`G b` with $`a + s \le b`. -/
 private lemma exists_comp_filtrationFunctorArrow_eq_of_add_le (h : Homotopy f g) {s : ℤ}
     (hh : h.IsFiltered F fun n ↦ G (n + s)) {a b : ℤ} (hab : a + s ≤ b) (p q : ℤ) :
     ∃ k : ((filtrationFunctor F hF).obj a).X p ⟶ ((filtrationFunctor G hG).obj b).X q,
@@ -240,8 +252,9 @@ private lemma exists_comp_filtrationFunctorArrow_eq_of_add_le (h : Homotopy f g)
   rw [hle, hk]
 
 variable (hF hG) in
-/-- The restriction of a homotopy raising the filtrations by at most `s` to a homotopy between
-the maps `F a ⟶ G b` induced by `f` and `g`, for `a ≤ b` and `a + s ≤ b`. -/
+/-- The restriction of a homotopy raising the filtrations by at most {lean}`s` to a homotopy between
+the maps $`F a \longrightarrow G b` induced by {lean}`f` and {lean}`g`, for $`a \le b` and
+$`a + s \le b`. -/
 private noncomputable def filtrationFunctorHomotopyOfAddLE (h : Homotopy f g) {s : ℤ}
     (hh : h.IsFiltered F fun n ↦ G (n + s)) {a b : ℤ} (hab : a ≤ b) (hsab : a + s ≤ b) :
     Homotopy ((filtrationFunctorMap hF hG f hf).app a ≫
@@ -264,8 +277,9 @@ private lemma filtrationFunctorHomotopyOfAddLE_hom_comp (h : Homotopy f g) {s : 
   exact (exists_comp_filtrationFunctorArrow_eq_of_add_le hF hG h hh hsab p q).choose_spec
 
 variable (hF hG) in
-/-- The square through which a morphism of filtered complexes `u` induces the map of quotients
-`F_{i₂}/F_{i₀} ⟶ G_{i₃}/G_{i₁}`, for `i₀ ≤ i₁`, `i₀ ≤ i₂`, `i₁ ≤ i₃` and `i₂ ≤ i₃`. -/
+/-- The square through which a morphism of filtered complexes {lean}`u` induces the map of quotients
+$`F_{i_2}/F_{i_0} \longrightarrow G_{i_3}/G_{i_1}`, for $`i_0 \le i_1`, $`i_0 \le i_2`,
+$`i_1 \le i_3` and $`i_2 \le i_3`. -/
 private lemma filtrationFunctorMap_quotient_w (u : K ⟶ L)
     (hu : ∀ n, (G n).Factors ((F n).arrow ≫ u)) {i₀ i₁ i₂ i₃ : ℤ} (h₀₁ : i₀ ≤ i₁) (h₀₂ : i₀ ≤ i₂)
     (h₁₃ : i₁ ≤ i₃) (h₂₃ : i₂ ≤ i₃) :
@@ -280,9 +294,10 @@ private lemma filtrationFunctorMap_quotient_w (u : K ⟶ L)
     Subsingleton.elim (eIntHomOfLE h₀₂ ≫ eIntHomOfLE h₂₃) (eIntHomOfLE h₀₁ ≫ eIntHomOfLE h₁₃)]
 
 variable (hF hG) in
-/-- A homotopy raising the filtrations by at most `s` makes `f` and `g` induce the same map in
-cohomology `H^n(F_{i₂}/F_{i₀}) ⟶ H^n(G_{i₃}/G_{i₁})` as soon as `i₀ + s ≤ i₁` and `i₂ + s ≤ i₃`:
-it descends to a homotopy between the induced maps of quotients. -/
+/-- A homotopy raising the filtrations by at most {lean}`s` makes {lean}`f` and {lean}`g` induce the
+same map in cohomology $`H^n(F_{i_2}/F_{i_0}) \longrightarrow H^n(G_{i_3}/G_{i_1})` as soon as
+$`i_0 + s \le i_1` and $`i_2 + s \le i_3`: it descends to a homotopy between the induced maps of
+quotients. -/
 private lemma homologyMap_cokernelMap_eq_of_homotopy (h : Homotopy f g) {s : ℤ}
     (hh : h.IsFiltered F fun n ↦ G (n + s)) {i₀ i₁ i₂ i₃ : ℤ} (h₀₁ : i₀ ≤ i₁) (h₀₂ : i₀ ≤ i₂)
     (h₁₃ : i₁ ≤ i₃) (h₂₃ : i₂ ≤ i₃) (hs₀₁ : i₀ + s ≤ i₁) (hs₂₃ : i₂ + s ≤ i₃) (n : ℤ) :
@@ -315,12 +330,13 @@ private lemma homologyMap_cokernelMap_eq_of_homotopy (h : Homotopy f g) {s : ℤ
   rw [reassoc_of% e, ← HomologicalComplex.comp_f, cokernel.condition, HomologicalComplex.zero_f,
     comp_zero]
 
-/-- **Homotopies raising the filtration by `s` induce equal maps from page `s + 2` on.** Let `f`
-and `g` be morphisms of filtered complexes, sending each piece `F n` into `G n`, and `h` a
-homotopy from `f` to `g` whose components send each piece `F n` into `G (n + s)`. Then `f` and `g`
-induce the same morphism on every page `r ≥ s + 2` of the spectral sequences. In the classical
-homological numbering, in which Mathlib's page `r` is `E_{r - 1}`, they agree from `E_{s + 1}` on;
-for a homotopy raising the filtration by one, from `E₂` on. -/
+/-- *Homotopies raising the filtration by {lean}`s` induce equal maps from page $`s + 2` on.* Let
+{lean}`f` and {lean}`g` be morphisms of filtered complexes, sending each piece $`F(n)` into $`G(n)`,
+and {lean}`h` a homotopy from {lean}`f` to {lean}`g` whose components send each piece $`F(n)` into
+$`G(n + s)`. Then {lean}`f` and {lean}`g` induce the same morphism on every page $`r \ge s + 2` of
+the spectral sequences. In the classical homological numbering, in which Mathlib's page {lean}`r` is
+$`E_{r - 1}`, they agree from $`E_{s + 1}` on; for a homotopy raising the filtration by one, from
+$`E_2` on. -/
 theorem spectralSequenceMap_filtrationFunctorMap_hom_eq_of_homotopy (h : Homotopy f g) (s : ℤ)
     (hh : h.IsFiltered F fun n ↦ G (n + s)) (r : ℤ) (hr : 2 ≤ r) (hsr : s + 2 ≤ r) :
     (spectralSequenceMap coreE₂Cohomological
@@ -344,9 +360,9 @@ theorem spectralSequenceMap_filtrationFunctorMap_hom_eq_of_homotopy (h : Homotop
     (pq.1 + pq.2) using 2 <;>
   exact coequalizer.hom_ext (by simp [cokernel.map])
 
-/-- If `f ≫ g` is homotopic to the identity through a homotopy raising the filtration by at most
-`s`, then on every page `r ≥ s + 2` the map induced by `f` followed by that induced by `g` is the
-identity. -/
+/-- If $`f \gg g` is homotopic to the identity through a homotopy raising the filtration by at most
+{lean}`s`, then on every page $`r \ge s + 2` the map induced by {lean}`f` followed by that induced
+by {lean}`g` is the identity. -/
 private lemma spectralSequenceMap_filtrationFunctorMap_comp_hom_eq_id {g : L ⟶ K}
     {hg : ∀ n, (F n).Factors ((G n).arrow ≫ g)} (s : ℤ) (h : Homotopy (f ≫ g) (𝟙 K))
     (hh : h.IsFiltered F fun n ↦ F (n + s)) (r : ℤ) (hr : 2 ≤ r) (hsr : s + 2 ≤ r) :
@@ -361,11 +377,12 @@ private lemma spectralSequenceMap_filtrationFunctorMap_comp_hom_eq_id {g : L ⟶
     filtrationFunctorMap_id, spectralObjectMap_id, spectralSequenceMap_id,
     SpectralSequence.id_hom _ r hr]
 
-/-- **A homotopy equivalence raising the filtrations by `s` induces isomorphisms from page `s + 2`
-on.** Let `f : K ⟶ L` and `g : L ⟶ K` be morphisms of filtered complexes and `h₁`, `h₂` homotopies
-from `f ≫ g` to the identity of `K` and from `g ≫ f` to the identity of `L` whose components raise
-the filtrations by at most `s`. Then the morphism of spectral sequences induced by `f` is an
-isomorphism on every page `r ≥ s + 2`. -/
+/-- *A homotopy equivalence raising the filtrations by {lean}`s` induces isomorphisms from page
+$`s + 2` on.* Let $`f : K \longrightarrow L` and $`g : L \longrightarrow K` be morphisms of filtered
+complexes and {lean}`h₁`, {lean}`h₂` homotopies from $`f \gg g` to the identity of {lean}`K` and
+from $`g \gg f` to the identity of {lean}`L` whose components raise the filtrations by at most
+{lean}`s`. Then the morphism of spectral sequences induced by {lean}`f` is an isomorphism on every
+page $`r \ge s + 2`. -/
 theorem isIso_spectralSequenceMap_filtrationFunctorMap_hom {g : L ⟶ K}
     {hg : ∀ n, (F n).Factors ((G n).arrow ≫ g)} (s : ℤ) (h₁ : Homotopy (f ≫ g) (𝟙 K))
     (hh₁ : h₁.IsFiltered F fun n ↦ F (n + s)) (h₂ : Homotopy (g ≫ f) (𝟙 L))
@@ -386,11 +403,12 @@ variable {K L : CochainComplex C ℤ} {F : ℤ → Subobject K} {hF : Monotone F
   {G : ℤ → Subobject L} {hG : Monotone G} {f g : K ⟶ L}
   {hf : ∀ n, (G n).Factors ((F n).arrow ≫ f)} {hg : ∀ n, (G n).Factors ((F n).arrow ≫ g)}
 
-/-- **Homotopic maps induce the same maps on the filtrations of the abutments.** Let `f` and `g`
-be morphisms of filtered complexes, sending each piece `F n` into `G n`, which are homotopic
-through any homotopy, filtered or not. Then the maps `F_q H^n(K) ⟶ G_q H^n(L)` which they induce
-on the pieces of the filtrations of the abutments agree: these pieces are subobjects of the
-cohomology, on which `f` and `g` induce the same map. -/
+/-- *Homotopic maps induce the same maps on the filtrations of the abutments.* Let {lean}`f` and
+{lean}`g` be morphisms of filtered complexes, sending each piece {lean}`F n` into {lean}`G n`, which
+are homotopic through any homotopy, filtered or not. Then the maps
+$`F_q H^n(K) \longrightarrow G_q H^n(L)` which they induce on the pieces of the filtrations of the
+abutments agree: these pieces are subobjects of the cohomology, on which {lean}`f` and {lean}`g`
+induce the same map. -/
 theorem opcyclesMapOfHom_spectralObjectMap_filtrationFunctorMap_eq_of_homotopy
     (h : Homotopy f g) (q n : ℤ) :
     opcyclesMapOfHom (spectralObjectMap (filtrationFunctorMap hF hG f hf))
@@ -404,11 +422,11 @@ theorem opcyclesMapOfHom_spectralObjectMap_filtrationFunctorMap_eq_of_homotopy
     spectralObjectMap_filtrationFunctorMap_hom_app_comp_filtrationAbutmentIso_hom,
     h.homologyMap_eq]
 
-/-- **Homotopic maps induce the same maps on the graded pieces of the abutments.** Let `f` and `g`
-be morphisms of filtered complexes, sending each piece `F n` into `G n`, which are homotopic
-through any homotopy, filtered or not. Then the maps
-`F_{q+1} H^n(K) / F_q H^n(K) ⟶ G_{q+1} H^n(L) / G_q H^n(L)` which they induce agree, although the
-morphisms of spectral sequences they induce may differ on every page. -/
+/-- *Homotopic maps induce the same maps on the graded pieces of the abutments.* Let {lean}`f` and
+{lean}`g` be morphisms of filtered complexes, sending each piece {lean}`F n` into {lean}`G n`, which
+are homotopic through any homotopy, filtered or not. Then the maps
+$`F_{q+1} H^n(K) / F_q H^n(K) \longrightarrow G_{q+1} H^n(L) / G_q H^n(L)` which they induce agree,
+although the morphisms of spectral sequences they induce may differ on every page. -/
 theorem abutmentGradedMap_spectralObjectMap_filtrationFunctorMap_eq_of_homotopy
     (h : Homotopy f g) (q n : ℤ) :
     abutmentGradedMap (spectralObjectMap (filtrationFunctorMap hF hG f hf)) q n =
